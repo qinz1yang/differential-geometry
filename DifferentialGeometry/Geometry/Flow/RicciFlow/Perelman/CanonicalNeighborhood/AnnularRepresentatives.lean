@@ -137,9 +137,9 @@ private theorem tendsto_of_sub_tendsto_zero
   simpa only [sub_sub_cancel, sub_zero] using hf.sub hsub
 
 theorem FiniteHorn.AnnularConvergence.exists_curvature_rescaled_marked_representatives
-    {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : FiniteHorn g} {angles : EndAngles H}
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : FiniteHorn g} {angles : FiniteHorn.EndAngles H}
     [CompactSpace (UniformSpace.Completion angles.quotient)]
-    {ray : EndRay H.endpoint} {d : ℕ → ℝ} (C : AnnularConvergence H angles ray d)
+    {ray : EndRay H.endpoint} {d : ℕ → ℝ} (C : FiniteHorn.AnnularConvergence H angles ray d)
     {a b lambda A : ℝ} (ha : 0 < a) (ha1 : a < 1) (h1b : 1 < b)
     (hd : ∀ i, d i ∈ Ioc 0 ray.length)
     (hQ : ∀ i, 0 < metricScalarAt g (ray.point (d i)))
@@ -190,7 +190,7 @@ theorem FiniteHorn.AnnularConvergence.exists_curvature_rescaled_marked_represent
         (ray.point (d i)) (w i)) atTop (𝓝 (lambda * Metric.coneDistance o x)) := by
     apply hscaled.congr'
     exact Eventually.of_forall fun i =>
-      (rescaled_distance_eq_radial_scale_mul H (hQ i) (hd i).1
+      (FiniteHorn.rescaled_distance_eq_radial_scale_mul H (hQ i) (hd i).1
         (ray.point (d i)) (w i)).symm
   exact ⟨y, w, hyx, hrel, hscaled',
     hscaled'.eventually (eventually_lt_nhds hA)⟩

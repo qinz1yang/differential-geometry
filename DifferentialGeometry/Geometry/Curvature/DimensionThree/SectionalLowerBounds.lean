@@ -44,14 +44,14 @@ theorem secLower_iff_le_leastCurvatureOperatorEigenvalueAt
     obtain ⟨a, b, hgram, hval⟩ :=
       three_bivector_quadratic_realized (I := ThreeSpaceModel) g x hdim
         (metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := M) g x) cvec
-        (fun i => basis (bivectorIndex3 i).1) (fun i => basis (bivectorIndex3 i).2)
+        (fun i => basis (Tensor.LinearAlgebra.bivectorIndex3 i).1) (fun i => basis (Tensor.LinearAlgebra.bivectorIndex3 i).2)
     rw [hid] at hgram
     have hsec : c * (g.inner x a a * g.inner x b b - (g.inner x a b) ^ 2) ≤
         metricRm04StandardAt (I := ThreeSpaceModel) (M := M) g x a b b a := h x hx a b
     have hval' : metricRm04StandardAt (I := ThreeSpaceModel) (M := M) g x a b b a =
         algebraicCurvatureOperatorQuadraticEval (I := ThreeSpaceModel) (M := M)
           (metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := M) g x) cvec
-          (fun i => basis (bivectorIndex3 i).1) (fun i => basis (bivectorIndex3 i).2) := by
+          (fun i => basis (Tensor.LinearAlgebra.bivectorIndex3 i).1) (fun i => basis (Tensor.LinearAlgebra.bivectorIndex3 i).2) := by
       simpa only [metricRm04StandardAt, metricAlgebraicCurvatureTensorAt_coe] using hval
     rw [hval', hop, hgram, mul_one] at hsec
     exact hsec

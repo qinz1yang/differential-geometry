@@ -373,7 +373,7 @@ theorem blowup_core
   have hnoncompact : NoncompactSpace P.M :=
     DifferentialGeometry.Geometry.Comparison.Volume.noncompact_of_positive_ball_volume_lower P.metric P.basepoint (ENNReal.ofReal v) hv0
       hlimvol
-  have havr := asymptoticVolumeRatio_lower_of_ball_volume_lower P.metric P.basepoint
+  have havr := Geometry.Comparison.Volume.asymptoticVolumeRatio_lower_of_ball_volume_lower P.metric P.basepoint
     (ENNReal.ofReal v) hlimvol
   have hzero := ancientKappaThree_avr_eq_zero
     (flowOfMetric ancientTimeInterval P G hG) hanc (by simp [ThreeSpace]) hnoncompact 0

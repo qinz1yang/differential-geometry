@@ -28,7 +28,7 @@ private theorem exists_arm_mem_connectedComponentIn_compl_centralSphere
     {g : SmoothRiemannianMetric ThreeSpaceModel M} (hg : RiemannianMetricComplete g) {eps : ℝ} {x y : M}
     (nk : SpatialNeck g eps x) {D : ℝ} (hD : 7 < D)
     (hy : D ≤ Real.sqrt (metricScalarAt g x) * metricDistance g x y) :
-    ∃ a : MinimizingArm g x, D / Real.sqrt (metricScalarAt g x) ≤ a.length ∧
+    ∃ a : Topology.ThreeManifold.MinimizingArm g x, D / Real.sqrt (metricScalarAt g x) ≤ a.length ∧
       y ∈ connectedComponentIn (nk.map '' (univ ×ˢ ({0} : Set ℝ)))ᶜ y ∧
       a.point (D / Real.sqrt (metricScalarAt g x)) ∈
         connectedComponentIn (nk.map '' (univ ×ˢ ({0} : Set ℝ)))ᶜ y := by
@@ -59,7 +59,7 @@ private theorem exists_arm_mem_connectedComponentIn_compl_centralSphere
     rintro _ ⟨s, hs, rfl⟩ hS
     have hb := nk.central_sphere_subset_closedBall hS
     have hs0 : s ∈ Icc (0 : ℝ) a.length := ⟨hell0.trans hs.1, hs.2⟩
-    have he := DifferentialGeometry.Geometry.MinimizingArm.edistOf_eq a h0 hs0
+    have he := Topology.ThreeManifold.MinimizingArm.edistOf_eq a h0 hs0
     rw [a.start] at he
     change riemannianEDistOf g x (a.point s) ≤ ENNReal.ofReal (7 / sQ) at hb
     rw [he, zero_sub, abs_neg, abs_of_nonneg hs0.1] at hb
@@ -67,7 +67,7 @@ private theorem exists_arm_mem_connectedComponentIn_compl_centralSphere
     have h7 : 7 / sQ < ell := div_lt_div_of_pos_right hD hsQ
     linarith [hs.1]
   have hpre : IsPreconnected (a.point '' Icc ell a.length) :=
-    isPreconnected_Icc.image _ ((DifferentialGeometry.Geometry.MinimizingArm.continuousOn_point a).mono (Icc_subset_Icc_left hell0))
+    isPreconnected_Icc.image _ ((Topology.ThreeManifold.MinimizingArm.continuousOn_point a).mono (Icc_subset_Icc_left hell0))
   have hyT : y ∈ a.point '' Icc ell a.length := ⟨a.length, ⟨hellLen, le_rfl⟩, hend⟩
   have hpT : a.point ell ∈ a.point '' Icc ell a.length := ⟨ell, ⟨le_rfl, hellLen⟩, rfl⟩
   have hT := hpre.subset_connectedComponentIn hyT hsub
@@ -84,7 +84,7 @@ private theorem exists_minimizingArms_of_separating_centralSphere_of_le
     (hy : D ≤ Real.sqrt (metricScalarAt g x) * metricDistance g x y)
     (hz : D ≤ Real.sqrt (metricScalarAt g x) * metricDistance g x z)
     (hsep : z ∉ connectedComponentIn (nk.map '' (univ ×ˢ ({0} : Set ℝ)))ᶜ y) :
-    ∃ (arms : Fin 2 → MinimizingArm g x) (ell : Fin 2 → ℝ),
+    ∃ (arms : Fin 2 → Topology.ThreeManifold.MinimizingArm g x) (ell : Fin 2 → ℝ),
       (∀ j, ell j ∈ Ioc 0 (arms j).length) ∧
       (∀ j, Real.sqrt (metricScalarAt g x) * ell j ∈ Icc D (2 * D)) ∧
       Real.pi / 2 ≤ comparisonAngle (ell 0) (ell 1)
@@ -111,12 +111,12 @@ private theorem exists_minimizingArms_of_separating_centralSphere_of_le
   have hal : ell ∈ Icc 0 a.length := ⟨hellpos.le, ha⟩
   have hbl : ell ∈ Icc 0 b.length := ⟨hellpos.le, hb⟩
   have hpx : riemannianEDistOf g p x ≠ ⊤ := by
-    have he := DifferentialGeometry.Geometry.MinimizingArm.edistOf_eq a hal ha0
+    have he := Topology.ThreeManifold.MinimizingArm.edistOf_eq a hal ha0
     rw [a.start] at he
     rw [he]
     exact ENNReal.ofReal_ne_top
   have hxq : riemannianEDistOf g x q ≠ ⊤ := by
-    have he := DifferentialGeometry.Geometry.MinimizingArm.edistOf_eq b hb0 hbl
+    have he := Topology.ThreeManifold.MinimizingArm.edistOf_eq b hb0 hbl
     rw [b.start] at he
     rw [he]
     exact ENNReal.ofReal_ne_top
@@ -203,7 +203,7 @@ theorem SpatialNeck.exists_minimizingArms_of_separating_centralSphere
     (hy : D ≤ Real.sqrt (metricScalarAt g x) * metricDistance g x y)
     (hz : D ≤ Real.sqrt (metricScalarAt g x) * metricDistance g x z)
     (hsep : z ∉ connectedComponentIn (nk.map '' (univ ×ˢ ({0} : Set ℝ)))ᶜ y) :
-    ∃ (arms : Fin 2 → MinimizingArm g x) (ell : Fin 2 → ℝ),
+    ∃ (arms : Fin 2 → Topology.ThreeManifold.MinimizingArm g x) (ell : Fin 2 → ℝ),
       (∀ j, ell j ∈ Ioc 0 (arms j).length) ∧
       (∀ j, Real.sqrt (metricScalarAt g x) * ell j ∈ Icc D (2 * D)) ∧
       Real.pi / 2 ≤ comparisonAngle (ell 0) (ell 1)

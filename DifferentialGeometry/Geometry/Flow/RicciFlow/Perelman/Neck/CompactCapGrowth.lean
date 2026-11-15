@@ -18,9 +18,10 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (RecordedNeckSphere NeckFrontierState)
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.RecordedNeckSphere (map range_map mk)
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.NeckFrontierState (mk exists_outward_graph_of_neck)
+open DifferentialGeometry.Geometry.Neck (RecordedNeckSphere NeckFrontierState)
+open DifferentialGeometry.Geometry.Neck.RecordedNeckSphere (range_map mk)
+open DifferentialGeometry.Geometry.Neck.RecordedNeckSphere (map)
+open DifferentialGeometry.Geometry.Neck.NeckFrontierState (mk exists_outward_graph_of_neck)
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -35,7 +36,7 @@ private theorem CapCore.exists_extension_of_spatial_neck_frontier
     (hepsstep : eps ≤ Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, 0}))
     (hneck : Nonempty (SpatialNeck g eps (old.map (old.center, a)))) :
     ∃ (V : Set M) (p : M) (nk : SpatialNeck g eps p)
-      (A : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
+      (A : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞),
       Nonempty (CapCore V) ∧ W ⊆ V ∧ closure (interior V) = V ∧
       frontier V = range (fun q : Sphere 2 => nk.map (q, 3)) ∧
       p ∈ frontier W ∧

@@ -34,7 +34,7 @@ theorem kappa_noncollapsing_data_of_canonical_supplies_fine_cap (ε C1 C2 : ℝ)
     (hP2 : TimeDerivativeSupply F q.neckRadius Ctime)
     (hW : WeightedMinBound F q.delta (diagonalAccuracy q.delta) q.neckRadius Cw)
     (hB : SeedRegularBlock F q.delta (diagonalAccuracy q.delta) q.neckRadius
-      (weightedMinLengthConst Cw) Db blockKappa)
+      (weightedMinLengthConst Cw) Db LongTime.ureBlockKappa)
     (hact : ∀ n i b, CanonicalInsertion ((records n i).static b))
     (hfine : KappaFineScale P g q (diagonalAccuracy q.delta)
       (weightedMinLevel Cw) Ctime)
@@ -109,7 +109,7 @@ theorem kappa_noncollapsing_data_of_chain_fine_cap {pBase : CutoffParameters} {�
       ∀ {Cw Db : ℝ → ℝ},
       WeightedMinBound F q.delta (diagonalAccuracy q.delta) q.neckRadius Cw →
       SeedRegularBlock F q.delta (diagonalAccuracy q.delta) q.neckRadius
-        (weightedMinLengthConst Cw) Db blockKappa →
+        (weightedMinLengthConst Cw) Db LongTime.ureBlockKappa →
       (∀ n i b, CanonicalInsertion ((records n i).static b)) →
       KappaFineScale P g q (diagonalAccuracy q.delta)
         (weightedMinLevel Cw) Γ.Ctime →

@@ -48,7 +48,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 theorem WindowedModelWitness.minimizingArm_lift_on_prefix
     {delta kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S x t)
-    (a : MinimizingArm (S.base.metric t) x) {s : ℝ} (hs : s ∈ Icc 0 a.length)
+    (a : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s : ℝ} (hs : s ∈ Icc 0 a.length)
     (hbuffer : Real.sqrt (S.scalar t x) * s < modelRadius delta - 1) :
     ContinuousOn (fun v => W.embedding.symm (a.point v)) (Icc 0 s) ∧
       W.embedding.symm (a.point 0) = W.model.basepoint ∧
@@ -75,7 +75,7 @@ theorem WindowedModelWitness.minimizingArm_lift_on_prefix
     exact hya ▸ W.embedding.map_source' hy
   have hcont : ContinuousOn (fun v => W.embedding.symm (a.point v)) (Icc 0 s) :=
     W.embedding.symm.contMDiffOn_toFun.continuousOn.comp
-      ((DifferentialGeometry.Geometry.MinimizingArm.continuousOn_point a).mono (Icc_subset_Icc le_rfl hs.2)) htarget
+      ((Topology.ThreeManifold.MinimizingArm.continuousOn_point a).mono (Icc_subset_Icc le_rfl hs.2)) htarget
   have hp : W.model.basepoint ∈ W.embedding.source :=
     W.buffered_ball (by
       change riemannianEDistOf (W.model.S.base.metric 0) W.model.basepoint W.model.basepoint ≤ _
@@ -90,7 +90,7 @@ theorem WindowedModelWitness.minimizingArm_lift_on_prefix
 
 theorem WindowedModelWitness.exists_arm_crossing_of_separated_model_endpoints
     {delta kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S x t)
-    (a : MinimizingArm (S.base.metric t) x) {s : ℝ} (hs : s ∈ Ioc 0 a.length)
+    (a : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s : ℝ} (hs : s ∈ Ioc 0 a.length)
     (hbuffer : Real.sqrt (S.scalar t x) * s < modelRadius delta - 1)
     {T : Set W.model.M} (d : TwoSidedSeparation T)
     (hbase : W.model.basepoint ∈ d.negativeSide)
@@ -114,9 +114,9 @@ theorem WindowedModelWitness.exists_arm_crossing_of_separated_model_endpoints
 
 theorem WindowedModelWitness.exists_arm_slice_crossing_of_model_separation
     {delta kappa eps : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S x t)
-    (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder W.model.M ∞)
+    (F : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder W.model.M ∞)
     (neck : StrongNeck S eps x t) (hmap : neck.map = F.trans W.embedding)
-    (a : MinimizingArm (S.base.metric t) x) {s h : ℝ} (hs : s ∈ Ioc 0 a.length)
+    (a : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s h : ℝ} (hs : s ∈ Ioc 0 a.length)
     (hbuffer : Real.sqrt (S.scalar t x) * s < modelRadius delta - 1)
     (d : TwoSidedSeparation (F '' (univ ×ˢ ({h} : Set ℝ))))
     (hbase : W.model.basepoint ∈ d.negativeSide)
@@ -140,9 +140,9 @@ theorem WindowedModelWitness.exists_arm_slice_crossing_of_model_separation
 
 theorem WindowedModelWitness.exists_armNeckHeights_of_model_slice_separations
     {delta kappa alpha : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S x t)
-    (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder W.model.M ∞)
+    (F : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder W.model.M ∞)
     (neck : StrongNeck S (2 * alpha) x t) (hmap : neck.map = F.trans W.embedding)
-    (a b : MinimizingArm (S.base.metric t) x) {s v H : ℝ}
+    (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s v H : ℝ}
     (hs : s ∈ Ioc 0 a.length) (hv : v ∈ Ioc 0 b.length)
     (hsa : Real.sqrt (S.scalar t x) * s < modelRadius delta - 1)
     (hvb : Real.sqrt (S.scalar t x) * v < modelRadius delta - 1)
@@ -174,9 +174,9 @@ theorem WindowedModelWitness.exists_armNeckHeights_of_model_slice_separations
 
 theorem WindowedModelWitness.exists_transversePath_of_model_slice_separations
     {delta kappa alpha : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S x t)
-    (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder W.model.M ∞)
+    (F : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder W.model.M ∞)
     (neck : StrongNeck S (2 * alpha) x t) (hmap : neck.map = F.trans W.embedding)
-    (a b : MinimizingArm (S.base.metric t) x) {s v H : ℝ}
+    (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s v H : ℝ}
     (hs : s ∈ Ioc 0 a.length) (hv : v ∈ Ioc 0 b.length)
     (hsa : Real.sqrt (S.scalar t x) * s < modelRadius delta - 1)
     (hvb : Real.sqrt (S.scalar t x) * v < modelRadius delta - 1)
@@ -207,9 +207,9 @@ theorem WindowedModelWitness.exists_transversePath_of_model_slice_separations
 
 theorem WindowedModelWitness.exists_transversePath_of_opposite_model_slice_sides
     {delta kappa alpha : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S x t)
-    (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder W.model.M ∞)
+    (F : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder W.model.M ∞)
     (neck : StrongNeck S (2 * alpha) x t) (hmap : neck.map = F.trans W.embedding)
-    (a b : MinimizingArm (S.base.metric t) x) {s v H : ℝ}
+    (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s v H : ℝ}
     (hs : s ∈ Ioc 0 a.length) (hv : v ∈ Ioc 0 b.length)
     (hsa : Real.sqrt (S.scalar t x) * s < modelRadius delta - 1)
     (hvb : Real.sqrt (S.scalar t x) * v < modelRadius delta - 1)
@@ -248,11 +248,11 @@ theorem WindowedModelWitness.exists_transversePath_of_opposite_model_slice_sides
 
 theorem WindowedModelWitness.exists_transversePath_of_global_cylinder_axial_bounds
     {delta kappa alpha : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S x t)
-    (e : Diffeomorph CylinderModel ThreeSpaceModel Cylinder W.model.M ∞) (p : Sphere 2)
+    (e : Diffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder W.model.M ∞) (p : Sphere 2)
     (hmark : e (p, 0) = W.model.basepoint)
     (neck : StrongNeck S (2 * alpha) x t)
     (hmap : neck.map = e.toPartialDiffeomorph.trans W.embedding)
-    (a b : MinimizingArm (S.base.metric t) x) {s v H : ℝ}
+    (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s v H : ℝ}
     (hs : s ∈ Ioc 0 a.length) (hv : v ∈ Ioc 0 b.length)
     (hsa : Real.sqrt (S.scalar t x) * s < modelRadius delta - 1)
     (hvb : Real.sqrt (S.scalar t x) * v < modelRadius delta - 1)

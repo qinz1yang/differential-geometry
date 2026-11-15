@@ -48,7 +48,7 @@ theorem pointwise_curvature_derivative_bound_of_cap_or_trace (Hp : DifferentialG
         pp.delta = Hp.parameters.delta → pp.neckRadius = Hp.parameters.neckRadius →
         pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
         32 * (Dcap + 1) + 2 ≤ pp.modelRadius →
-        (∀ i hi b, linkedCanonicalWindow_O2 ((records i hi).static b)) →
+        (∀ i hi b, LongTime.linkedCanonicalWindow ((records i hi).static b)) →
       ∀ (y : s.stage.Carrier) (ρ : ℝ), 0 < ρ → metricScalarAt s.metric y ≤ C0 / ρ ^ 2 →
         (∃ (j : Fin (sliceHistory F s).eventCount)
             (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ)
@@ -73,7 +73,7 @@ theorem pointwise_curvature_derivative_bound_of_cap_or_trace (Hp : DifferentialG
         pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
         32 * (Dcap + 1) + 2 ≤ pp.modelRadius →
         pp.modelAccuracy ≤ ε₀ → 4 ≤ pp.modelOrder →
-        (∀ i hi b, linkedCanonicalWindow_O2 ((records i hi).static b)) →
+        (∀ i hi b, LongTime.linkedCanonicalWindow ((records i hi).static b)) →
       ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ → ρ ≤ b * Real.sqrt s.time →
         (∃ n, ∃ i : Fin (F.tower.history n).eventCount, ∃ h,
           (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time ∧
@@ -144,7 +144,7 @@ theorem pointwise_curvature_derivative_bound_of_cap_or_trace (Hp : DifferentialG
           change T₅ ≤ max (max T₁ T₂) (T₅ + θ) - θ
           linarith
         exact h1.trans hi))
-  have hlin' : ∀ i hi b, linkedCanonicalWindow_O2 ((records i hi).static b) :=
+  have hlin' : ∀ i hi b, LongTime.linkedCanonicalWindow ((records i hi).static b) :=
     fun i hi b => hlin _ _ b
   have hT₀₁ : T₁ ≤ T₀ := (le_max_left _ _).trans (le_max_left _ _)
   have hT₀₂ : T₂ ≤ T₀ := (le_max_right _ _).trans (le_max_left _ _)

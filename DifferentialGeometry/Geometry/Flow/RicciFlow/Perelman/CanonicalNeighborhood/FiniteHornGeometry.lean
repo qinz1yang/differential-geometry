@@ -78,8 +78,8 @@ structure StrongNeck {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceMode
   eps_pos : 0 < eps
   eps_small : eps < 1 / 11
   Q_pos : 0 < S.scalar t x
-  cylinder : CylinderReference
-  map : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞
+  cylinder : Geometry.Neck.CylinderReference
+  map : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞
   center : Sphere 2
   center_eq : map (center, 0) = x
   domain : Set.univ ×ˢ Set.Ioo (-eps⁻¹) eps⁻¹ ⊆ map.source
@@ -118,7 +118,7 @@ structure LocalCap {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel)
   center_inside : x ∈ interior core.carrier
   coreModel : CapCore core.carrier
   tube : Set M
-  tubeMap : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞
+  tubeMap : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞
   tube_domain : Set.univ ×ˢ Set.Icc (0 : ℝ) 1 ⊆ tubeMap.source
   tube_eq : tubeMap '' (Set.univ ×ˢ Set.Icc (0 : ℝ) 1) = tube
   union_eq : U = core.carrier ∪ tube

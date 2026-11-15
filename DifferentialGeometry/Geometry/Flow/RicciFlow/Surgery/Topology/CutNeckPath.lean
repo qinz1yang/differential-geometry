@@ -37,7 +37,7 @@ theorem exists_cut_neck_cylinder_stop_or_return_tolerance :
         (∀ i (q : TubeDomain), T.tube i q = (neck i).map (q.1,q.2.val)) →
         ∀ b : T.Boundary,
           let W := ⋃ i, T.tube i '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}
-          (∃ (R : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞) (p : M)
+          (∃ (R : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞) (p : M)
             (nk : SpatialNeck g eps p) (a : ℝ) (κ : Sphere 2 ≃ₘ⟮SphereModel,SphereModel⟯ Sphere 2),
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source ∧ |a| ≤ 4 ∧
             (∀ q : Sphere 2, R (q,0) = T.boundarySphere b q) ∧
@@ -51,7 +51,7 @@ theorem exists_cut_neck_cylinder_stop_or_return_tolerance :
                 ⋃ c : {c : T.Boundary // c ≠ b}, range (T.boundarySphere c.val) ∧
             ¬ Nonempty (SpatialNeck g eps (nk.map (nk.center,a)))) ∨
           (∃ (c : T.Boundary), c ≠ b ∧ ∃ (ρ : Sphere 2 ≃ₘ⟮SphereModel,SphereModel⟯ Sphere 2)
-            (R : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
+            (R : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞),
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source ∧
             (∀ q : Sphere 2, R (q,0) = T.boundarySphere b q) ∧
             (∀ q : Sphere 2, R (q,1) = T.boundarySphere c (ρ q)) ∧
@@ -144,7 +144,7 @@ theorem exists_cut_neck_standard_or_stopped_tolerance :
           let W := ⋃ i, T.tube i '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}
           (∀ q : Sphere 2, isPoincareStandard
             (N.component (ConnectedComponents.mk (C.coreInclusion (T.coreBoundarySphere b q)))).Carrier) ∨
-          (∃ (R : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M.Carrier ∞) (p : M.Carrier)
+          (∃ (R : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M.Carrier ∞) (p : M.Carrier)
             (nk : SpatialNeck g eps p) (a : ℝ) (κ : Sphere 2 ≃ₘ⟮SphereModel,SphereModel⟯ Sphere 2),
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source ∧ |a| ≤ 4 ∧
             (∀ q : Sphere 2, R (q,0) = T.boundarySphere b q) ∧

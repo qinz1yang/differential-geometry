@@ -605,7 +605,7 @@ theorem exists_scalar_bound_of_ancient_pointed_flow_limit_of_approximants_of_tim
             Ctime * metricScalarAt (h k n s) z ^ 2) →
       ∃ C : ℝ, ∀ t ≤ 0, ∀ x : P.M, metricScalarAt (G t) x ≤ C := by
   obtain ⟨η₀, hη₀, hslice⟩ :=
-    exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives.{w}
+    Geometry.Neck.exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives.{w}
   set alpha := min (η₀ / 2) (1 / 44) with halpha_def
   have halpha : 0 < alpha := lt_min (by positivity) (by norm_num)
   have h2α : 2 * alpha ≤ η₀ := by

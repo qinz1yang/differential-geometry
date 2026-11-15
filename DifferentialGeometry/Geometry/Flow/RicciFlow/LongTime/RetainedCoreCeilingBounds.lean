@@ -21,16 +21,16 @@ universe u
 namespace RetainedCoreHistory
 
 theorem hnotK_cww_at0 {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
-    0 < DifferentialGeometry.RicciFlow.LongTime.canonicalWitnessTimeCeiling.{u} ε ∧ 1 ≤ DifferentialGeometry.RicciFlow.LongTime.canonicalWitnessSpatialCeiling.{u} ε ∧
+    0 < LongTime.spatialWitnessTimeCeiling.{u} ε ∧ 1 ≤ LongTime.spatialWitnessCeiling.{u} ε ∧
     ∀ C : ℝ≥0,
     ∃ (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
       (∀ n, 0 < Cb n ∧ Cb n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
       (∀ n, 0 < ζ n ∧ ζ n ≤ 1 / ((n : ℝ) + 1)) ∧
       (∀ n, 0 < δ₀ n ∧ δ₀ n ≤ 1 / ((n : ℝ) + 1)) ∧
       (∀ n : ℕ, (n : ℝ) + 1 ≤ Rn n) ∧ (∀ n : ℕ, n + 2 ≤ m₀ n) ∧
-    ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0}, DifferentialGeometry.RicciFlow.LongTime.canonicalWitnessSpatialCeiling.{u} ε ≤ C1 →
-      DifferentialGeometry.RicciFlow.LongTime.canonicalWitnessSpatialCeiling.{u} ε ≤ C2 →
-      DifferentialGeometry.RicciFlow.LongTime.canonicalWitnessTimeCeiling.{u} ε ≤ Ctime →
+    ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0}, LongTime.spatialWitnessCeiling.{u} ε ≤ C1 →
+      LongTime.spatialWitnessCeiling.{u} ε ≤ C2 →
+      LongTime.spatialWitnessTimeCeiling.{u} ε ≤ Ctime →
     ∀ {K : ℕ → RetainedCoreHistory.{u}} {Tn : ℕ → ℝ}
       (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
       (y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier),
@@ -66,7 +66,7 @@ theorem hnotK_cww_at0 {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
           ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
           (σ n : ℝ) - (K n).time i.succ ≤
             (1 - 1 / ((n : ℝ) + 2)) * (((recordsK n i hi).static b).neck.scale)⁻¹) := by
-  unfold DifferentialGeometry.RicciFlow.LongTime.canonicalWitnessTimeCeiling DifferentialGeometry.RicciFlow.LongTime.canonicalWitnessSpatialCeiling
+  unfold LongTime.spatialWitnessTimeCeiling LongTime.spatialWitnessCeiling
   rw [dite_eq_left ⟨hε, hε'⟩, dite_eq_left ⟨hε, hε'⟩]
   exact Classical.choose_spec (Classical.choose_spec (hnotK_cww.{u} hε hε'))
 

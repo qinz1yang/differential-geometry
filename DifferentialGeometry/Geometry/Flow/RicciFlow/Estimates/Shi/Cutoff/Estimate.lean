@@ -308,8 +308,8 @@ private theorem cutWterms_nonpos
     (ht : t ∈ Set.Icc 0 B.T) (x : M)
     (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (he0 : 0 ≤ eps)
     (hsmall : 2 * eps * B.T * cutErrCoeff m ≤ 1) :
-    let beta := towerBeta B.c B.α (towerConst B.c B.α) m
-    let barTop := towerBarTop B.c (towerConst B.c B.α) m
+    let beta := BernsteinTower.towerBeta B.c B.α (towerConst B.c B.α) m
+    let barTop := BernsteinTower.towerBarTop B.c (towerConst B.c B.α) m
     (∑ k ∈ Finset.Ico 1 m, (
         BernsteinTower.Gcoef (I := I) B m k *
               ((k : Real) * t ^ (k - 1) * q ^ (k + 1) * B.w k t x) +
@@ -326,8 +326,8 @@ private theorem cutWterms_nonpos
             barTop * B.K * (t ^ m * q ^ (m + 1) * B.w m t x)) ≤ 0 := by
   classical
   dsimp only
-  set beta : Real := towerBeta B.c B.α (towerConst B.c B.α) m with hbeta
-  set barTop : Real := towerBarTop B.c (towerConst B.c B.α) m with hbarTop
+  set beta : Real := BernsteinTower.towerBeta B.c B.α (towerConst B.c B.α) m with hbeta
+  set barTop : Real := BernsteinTower.towerBarTop B.c (towerConst B.c B.α) m with hbarTop
   have ht0 : 0 ≤ t := ht.1
   have hT0 : 0 ≤ B.T := le_trans ht.1 ht.2
   have hbeta0 : 0 ≤ beta := by
@@ -516,7 +516,7 @@ private theorem cutWterms_nonpos
         mul_le_mul_of_nonneg_right
           (mul_le_mul_of_nonneg_left hKtq hbarTop0) hz0
   have hbetaEq : beta = barTop * B.α + (m : Real) := by
-    rw [hbeta, towerBeta, ← hbarTop]
+    rw [hbeta, BernsteinTower.towerBeta, ← hbarTop]
   have htop :
       BernsteinTower.Gcoef (I := I) B m m *
               ((m : Real) * t ^ (m - 1) * q ^ (m + 1) * B.w m t x) +
@@ -544,8 +544,8 @@ private theorem cutWsum_nonpos
     (ht : t ∈ Set.Icc 0 B.T) (x : M)
     (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (he0 : 0 ≤ eps)
     (hsmall : 2 * eps * B.T * cutErrCoeff m ≤ 1) :
-    let beta := towerBeta B.c B.α (towerConst B.c B.α) m
-    let barTop := towerBarTop B.c (towerConst B.c B.α) m
+    let beta := BernsteinTower.towerBeta B.c B.α (towerConst B.c B.α) m
+    let barTop := BernsteinTower.towerBarTop B.c (towerConst B.c B.α) m
     (∑ k ∈ Finset.range (m + 1),
         BernsteinTower.Gcoef (I := I) B m k *
           ((k : Real) * t ^ (k - 1) * q ^ (k + 1) * B.w k t x)) -
@@ -560,8 +560,8 @@ private theorem cutWsum_nonpos
           B.w 0 t x := by
   classical
   dsimp only
-  set beta : Real := towerBeta B.c B.α (towerConst B.c B.α) m with hbeta
-  set barTop : Real := towerBarTop B.c (towerConst B.c B.α) m with hbarTop
+  set beta : Real := BernsteinTower.towerBeta B.c B.α (towerConst B.c B.α) m with hbeta
+  set barTop : Real := BernsteinTower.towerBarTop B.c (towerConst B.c B.α) m with hbarTop
   have hcore := cutWterms_nonpos (I := I) B hm ht x hq0 hq1 he0 hsmall
   dsimp only at hcore
   rw [← hbeta, ← hbarTop] at hcore
@@ -969,8 +969,8 @@ private theorem GfunSupport_parabolic_le
         gradientFun (I := I) (G.metric t) (F t) y) x ∧
       parabolicOperatorWithDrift (I := I) G B.T
           (fun _ y ↦ (0 : TangentSpace I y)) F t x ≤
-        (towerBarTop B.c (towerConst B.c B.α) m +
-          towerBeta B.c B.α (towerConst B.c B.α) m *
+        (BernsteinTower.towerBarTop B.c (towerConst B.c B.α) m +
+          BernsteinTower.towerBeta B.c B.α (towerConst B.c B.α) m *
             ∑ i ∈ Finset.range m,
               BernsteinTower.towerFactCoeff m i *
                 BernsteinTower.towerBarGood B.c (towerConst B.c B.α) i) * B.K ^ 3 +
@@ -979,8 +979,8 @@ private theorem GfunSupport_parabolic_le
   dsimp only
   set q : Real := support.phi t x with hq
   set C : Nat → Real := towerConst B.c B.α with hC
-  set beta : Real := towerBeta B.c B.α C m with hbeta
-  set barTop : Real := towerBarTop B.c C m with hbarTop
+  set beta : Real := BernsteinTower.towerBeta B.c B.α C m with hbeta
+  set barTop : Real := BernsteinTower.towerBarTop B.c C m with hbarTop
   have hq0 : 0 ≤ q := by simpa only [hq, support.eq_at] using hchi.1
   have hq1 : q ≤ 1 := by simpa only [hq, support.eq_at] using hchi.2
   have hqpow_le : ∀ k : Nat, q ^ k ≤ 1 := by
@@ -1315,8 +1315,8 @@ theorem GfunCut_parabolic_le
     parabolicOperatorWithDrift (I := I) G B.T
         (fun _ y ↦ (0 : TangentSpace I y))
         (GfunCut (I := I) B cut m n) t x ≤
-      (towerBarTop B.c (towerConst B.c B.α) m +
-          towerBeta B.c B.α (towerConst B.c B.α) m *
+      (BernsteinTower.towerBarTop B.c (towerConst B.c B.α) m +
+          BernsteinTower.towerBeta B.c B.α (towerConst B.c B.α) m *
             ∑ i ∈ Finset.range m,
               BernsteinTower.towerFactCoeff m i *
                 BernsteinTower.towerBarGood B.c (towerConst B.c B.α) i) * B.K ^ 3 +
@@ -1436,10 +1436,10 @@ theorem estimate_cutoff_at
       exact B.initial_order_bound t ht x
     · classical
       set C : Nat → Real := towerConst B.c B.α with hC
-      set beta : Real := towerBeta B.c B.α C m with hbeta
+      set beta : Real := BernsteinTower.towerBeta B.c B.α C m with hbeta
       have hbeta0 : 0 ≤ beta := by
         simpa only [hbeta, hC] using towerBeta_nonneg B.reactionConstant_nonneg B.scale_nonneg m
-      set barTop : Real := towerBarTop B.c C m with hbarTop
+      set barTop : Real := BernsteinTower.towerBarTop B.c C m with hbarTop
       have hbarTop0 : 0 ≤ barTop := by
         simpa only [hbarTop, hC] using towerBarTop_nonneg B.reactionConstant_nonneg B.α m
       set aBar : Real := beta * (Nat.factorial (m - 1) : Real) * B.K ^ 2
@@ -1753,8 +1753,8 @@ theorem estimate_barrier_at
         B.initial_order_bound t ht x
     · classical
       set C : Nat → Real := towerConst B.c B.α with hC
-      set beta : Real := towerBeta B.c B.α C m with hbeta
-      set barTop : Real := towerBarTop B.c C m with hbarTop
+      set beta : Real := BernsteinTower.towerBeta B.c B.α C m with hbeta
+      set barTop : Real := BernsteinTower.towerBarTop B.c C m with hbarTop
       set aBar : Real := beta * (Nat.factorial (m - 1) : Real) * B.K ^ 2
         with haBar
       set bCore : Real :=

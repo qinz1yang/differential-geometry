@@ -24,10 +24,10 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   RealizedFiniteHorn.sigmaCompact
 
 theorem RealizedFiniteHorn.exists_original_source_rescaled_ball_capture
-    {X : FlowSequence.{u}} (H : RealizedFiniteHorn X) (angles : EndAngles H.horn)
-    (ray : EndRay H.horn.endpoint) (d : ℕ → ℝ)
+    {X : FlowSequence.{u}} (H : RealizedFiniteHorn X) (angles : Geometry.Neck.FiniteHorn.EndAngles H.horn)
+    (ray : Geometry.Neck.EndRay H.horn.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Ioc 0 ray.length) (hzero : Tendsto d atTop (𝓝 0))
-    (C : AnnularConvergence H.horn angles ray d) :
+    (C : Geometry.Neck.FiniteHorn.AnnularConvergence H.horn angles ray d) :
     ∃ R : ℝ, 0 < R ∧ ∀ᶠ i in atTop,
       ∃ hQ : 0 < metricScalarAt H.metric (ray.point (d i)),
         let g := scaleMetric (metricScalarAt H.metric (ray.point (d i))) hQ H.metric
@@ -79,7 +79,7 @@ theorem RealizedFiniteHorn.exists_original_source_rescaled_ball_capture
         have hs : 0 < Real.sqrt c := Real.sqrt_pos.mpr hc
         dsimp only [R] at hdist
         linarith only [hdist, hs]
-      have hrad := radial_ratio_mem_Ioo_of_rescaled_distance_lt H.horn ray hQ
+      have hrad := Geometry.Neck.FiniteHorn.radial_ratio_mem_Ioo_of_rescaled_distance_lt H.horn ray hQ
         (hd i) (by norm_num : (0 : ℝ) < 1 / 2) hci w hhalf
       exact ⟨by linarith only [hrad.1], by linarith only [hrad.2]⟩
   refine ⟨hQ, hK, ?_⟩
@@ -155,10 +155,10 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   RealizedFiniteHorn.sigmaCompact
 
 theorem RealizedFiniteHorn.exists_original_source_rescaled_diagonal
-    {X : FlowSequence.{u}} (H : RealizedFiniteHorn X) (angles : EndAngles H.horn)
-    (ray : EndRay H.horn.endpoint) (d : ℕ → ℝ)
+    {X : FlowSequence.{u}} (H : RealizedFiniteHorn X) (angles : Geometry.Neck.FiniteHorn.EndAngles H.horn)
+    (ray : Geometry.Neck.EndRay H.horn.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Ioc 0 ray.length) (hzero : Tendsto d atTop (𝓝 0))
-    (C : AnnularConvergence H.horn angles ray d) (lowerIndex : ℕ → ℕ) :
+    (C : Geometry.Neck.FiniteHorn.AnnularConvergence H.horn angles ray d) (lowerIndex : ℕ → ℕ) :
     ∃ N : ℕ, ∃ R : ℝ, ∃ j : ℕ → ℕ, 0 < R ∧ StrictMono j ∧
       StrictMono (H.subseq ∘ j) ∧ (∀ i, lowerIndex i ≤ j i) ∧
       ∃ hQ : ∀ n, 0 < metricScalarAt H.metric (ray.point (d (N + n))),
@@ -260,7 +260,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   RealizedFiniteHorn.charted RealizedFiniteHorn.smooth RealizedFiniteHorn.sigmaCompact
 
 variable {X : FlowSequence.{u}} (H : RealizedFiniteHorn X)
-  (ray : EndRay H.horn.endpoint) (d : ℕ → ℝ) (N : ℕ) (j : ℕ → ℕ)
+  (ray : Geometry.Neck.EndRay H.horn.endpoint) (d : ℕ → ℝ) (N : ℕ) (j : ℕ → ℕ)
   (hQ : ∀ i, 0 < metricScalarAt H.metric (ray.point (d (N + i))))
 
 def RealizedFiniteHorn.rescaledSourceSeq : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel where

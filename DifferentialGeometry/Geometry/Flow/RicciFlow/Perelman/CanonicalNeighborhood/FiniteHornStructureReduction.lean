@@ -136,8 +136,8 @@ theorem noSubsequenceCurvatureEscapeShell_iff_boundedAtDistanceShell_of_smallSca
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
-def EndChartSectionSubendCapture (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
-    (ray : EndRay H.endpoint) (d : ℕ → ℝ) : Prop :=
+def EndChartSectionSubendCapture (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+    (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ) : Prop :=
   ∀ e : ℝ, 0 < e → e < 1 / 10 → ∀ᶠ i in Filter.atTop, ∃ j : ℕ,
     H.subend j ⊆ {x : W | dist (x : UniformSpace.Completion W) H.endpoint < (1 + e) * d i} ∧
     ∀ (hx : ray.point (d i) ∈ H.subend (tailIndex g H)) (p : Sphere 2),
@@ -145,7 +145,7 @@ def EndChartSectionSubendCapture (g : SmoothRiemannianMetric ThreeSpaceModel W) 
 
 omit [SigmaCompactSpace W] in
 theorem hornRadialExitPositionAtEndChart_of_endChartSectionSubendCapture
-    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint)
     (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (h : EndChartSectionSubendCapture g H ray d) :
     HornRadialExitPositionAtEndChart g H ray d := by
@@ -156,7 +156,7 @@ theorem hornRadialExitPositionAtEndChart_of_endChartSectionSubendCapture
   by_contra hcon
   have hmem : x ∈ H.subend j := by
     by_contra hnot
-    exact absurd (GlobalNeckCrossSection.outer_side_of_center_in_subend g H
+    exact absurd (Geometry.Neck.GlobalNeckCrossSection.outer_side_of_center_in_subend g H
       (endChart g H (ray.point (d i)) hx).cross j (hjsec hx) x hnot) hcon
   have hlt : dist (x : UniformSpace.Completion W) H.endpoint < (1 + e / 2) * d i := hjball hmem
   have hmul : (1 + e / 2) * d i < (1 + e) * d i :=
@@ -164,17 +164,17 @@ theorem hornRadialExitPositionAtEndChart_of_endChartSectionSubendCapture
   linarith
 
 theorem finite_horn_barriers_of_endChartSectionSubendCapture
-    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) (endData : EndGeometry H)
-    (ray : EndRay H.endpoint) (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g) (endData : Geometry.Neck.FiniteHorn.EndGeometry H)
+    (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
       Filter.atTop Filter.atTop)
-    (h : EndChartSectionSubendCapture g H ray d) : Nonempty (HornBarriers H ray d) :=
+    (h : EndChartSectionSubendCapture g H ray d) : Nonempty (Geometry.Neck.FiniteHorn.HornBarriers H ray d) :=
   finite_horn_barriers_of_hornRadialExitPositionAtEndChart H endData ray d hd hzero hlarge
     (hornRadialExitPositionAtEndChart_of_endChartSectionSubendCapture H ray d hd h)
 
 theorem not_endChartTipSide_le_transverseScale {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : FiniteHorn g) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
+    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
@@ -225,7 +225,7 @@ theorem not_endChartTipSide_le_transverseScale {g : SmoothRiemannianMetric Three
 
 omit [SigmaCompactSpace W] in
 theorem endChartSectionSubendCapture_of_subendRadialNesting
-    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint)
     (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
       Filter.atTop Filter.atTop)
@@ -264,7 +264,7 @@ theorem endChartSectionSubendCapture_of_subendRadialNesting
   · refine hjsub ?_
     set E := endChart g H (ray.point (d i)) hx with hE
     have hsec : E.F (p, 0) ∈ E.cross.tube.sectionSet (1 / 2) := by
-      rw [← GlobalNeckTube.range_sectionMap E.cross.tube (1 / 2)]
+      rw [← Geometry.Neck.GlobalNeckTube.range_sectionMap E.cross.tube (1 / 2)]
       exact ⟨p, E.cross.center_eq p⟩
     have hbound := EndChart.section_diameter_le E _ hsec
     have htri := dist_triangle ((E.F (p, 0)) : UniformSpace.Completion W)

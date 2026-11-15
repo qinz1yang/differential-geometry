@@ -66,7 +66,7 @@ theorem spatialNeck_scaledBallVolume_le_half_euclideanBallVolume (nk : SpatialNe
       (show 1 + eps ≤ 2 by linarith [nk.eps_small]) 3
     norm_num at hc ⊢
     linarith
-  have hmodel : riemannianVolumeMeasure CylinderModel Cylinder (nk.cylinder.metric 0) K =
+  have hmodel : riemannianVolumeMeasure Geometry.Neck.CylinderModel Cylinder (nk.cylinder.metric 0) K =
       ENNReal.ofReal (960 * Real.pi) := by
     rw [Geometry.Neck.cylinder_metric_zero_eq_round]
     rw [Geometry.Measure.riemannianVolumeMeasure_roundCylinder_interval]
@@ -79,7 +79,7 @@ theorem spatialNeck_scaledBallVolume_le_half_euclideanBallVolume (nk : SpatialNe
       ≤ riemannianVolumeMeasure ThreeSpaceModel M (scaleMetric (metricScalarAt g p) nk.Q_pos g)
           (nk.map '' K) := measure_mono (spatialNeck_scaledBall_subset_cylinderImage nk heps)
     _ ≤ ENNReal.ofReal (Real.sqrt ((1 + eps) ^ 3)) *
-          riemannianVolumeMeasure CylinderModel Cylinder (nk.cylinder.metric 0) K := hvol
+          riemannianVolumeMeasure Geometry.Neck.CylinderModel Cylinder (nk.cylinder.metric 0) K := hvol
     _ ≤ ENNReal.ofReal 3 * ENNReal.ofReal (960 * Real.pi) :=
       mul_le_mul' (ENNReal.ofReal_le_ofReal hfactor) hmodel.le
     _ ≤ ENNReal.ofReal ((1 / 2 : ℝ) * euclideanThreeUnitBallVolume * 30 ^ 3) := by

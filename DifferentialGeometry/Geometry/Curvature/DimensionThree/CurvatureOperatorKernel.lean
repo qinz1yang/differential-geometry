@@ -115,43 +115,43 @@ omit [CompleteSpace E] [IsManifold I ∞ M] [T2Space M] in
 private theorem curvatureTwoFormBasisAt_pair_apply {x : M}
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x)) (i p : Fin 3) :
     (curvatureTwoFormBasisAt (I := I) basis i)
-        ![basis (DimensionThree.bivectorIndex3 p).1,
-          basis (DimensionThree.bivectorIndex3 p).2] =
+        ![basis (Tensor.LinearAlgebra.bivectorIndex3 p).1,
+          basis (Tensor.LinearAlgebra.bivectorIndex3 p).2] =
       if i = p then 1 else 0 := by
   have hpair :
-      ![basis (DimensionThree.bivectorIndex3 p).1,
-        basis (DimensionThree.bivectorIndex3 p).2] =
+      ![basis (Tensor.LinearAlgebra.bivectorIndex3 p).1,
+        basis (Tensor.LinearAlgebra.bivectorIndex3 p).2] =
         basis ∘ bivectorOrderEmbedding3 p := by
     funext a
     fin_cases p <;> fin_cases a <;>
-      simp [bivectorOrderEmbedding3, DimensionThree.bivectorIndex3, Fin.succAbove]
+      simp [bivectorOrderEmbedding3, Tensor.LinearAlgebra.bivectorIndex3, Fin.succAbove]
   rw [hpair, curvatureTwoFormBasisAt_ordered_apply]
 
 omit [CompleteSpace E] [IsManifold I ∞ M] [T2Space M] in
 private theorem curvatureTwoFormBasisAt_reversed_pair_apply {x : M}
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x)) (i p : Fin 3) :
     (curvatureTwoFormBasisAt (I := I) basis i)
-        ![basis (DimensionThree.bivectorIndex3 p).2,
-          basis (DimensionThree.bivectorIndex3 p).1] =
+        ![basis (Tensor.LinearAlgebra.bivectorIndex3 p).2,
+          basis (Tensor.LinearAlgebra.bivectorIndex3 p).1] =
       -(if i = p then 1 else 0) := by
   have hswap := (curvatureTwoFormBasisAt (I := I) basis i).map_swap
-    (v := ![basis (DimensionThree.bivectorIndex3 p).1,
-      basis (DimensionThree.bivectorIndex3 p).2])
+    (v := ![basis (Tensor.LinearAlgebra.bivectorIndex3 p).1,
+      basis (Tensor.LinearAlgebra.bivectorIndex3 p).2])
     (i := (0 : Fin 2)) (j := 1) (by decide)
   have hvector :
-      (![basis (DimensionThree.bivectorIndex3 p).1,
-        basis (DimensionThree.bivectorIndex3 p).2] ∘ Equiv.swap 0 1) =
-        ![basis (DimensionThree.bivectorIndex3 p).2,
-          basis (DimensionThree.bivectorIndex3 p).1] := by
+      (![basis (Tensor.LinearAlgebra.bivectorIndex3 p).1,
+        basis (Tensor.LinearAlgebra.bivectorIndex3 p).2] ∘ Equiv.swap 0 1) =
+        ![basis (Tensor.LinearAlgebra.bivectorIndex3 p).2,
+          basis (Tensor.LinearAlgebra.bivectorIndex3 p).1] := by
     funext a
     fin_cases a <;> rfl
   rw [hvector] at hswap
   change (curvatureTwoFormBasisAt (I := I) basis i)
-      ![basis (DimensionThree.bivectorIndex3 p).2,
-        basis (DimensionThree.bivectorIndex3 p).1] =
+      ![basis (Tensor.LinearAlgebra.bivectorIndex3 p).2,
+        basis (Tensor.LinearAlgebra.bivectorIndex3 p).1] =
     -(curvatureTwoFormBasisAt (I := I) basis i)
-      ![basis (DimensionThree.bivectorIndex3 p).1,
-        basis (DimensionThree.bivectorIndex3 p).2] at hswap
+      ![basis (Tensor.LinearAlgebra.bivectorIndex3 p).1,
+        basis (Tensor.LinearAlgebra.bivectorIndex3 p).2] at hswap
   rw [curvatureTwoFormBasisAt_pair_apply] at hswap
   exact hswap
 

@@ -20,7 +20,7 @@ variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_compact_complete_metric_depth :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ outer : ℕ, ∃ inner : ℕ,
         closure (H.subend inner) ⊆ H.subend outer ∧
         ∀ A B : Set W, IsCompact A → IsCompact B →
@@ -46,8 +46,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_compact_comp
   intro g H hdepth outer
   obtain ⟨j, hj, _hconnect⟩ := hmin g H ((le_max_right _ _).trans hdepth) outer
   obtain ⟨d, hd, hrays⟩ := Geometry.Neck.FiniteHorn.finiteHorn_exists_intrinsic_endRay_near_endpoint g H
-  obtain ⟨delta, hdelta, hball⟩ := finiteHorn_ball_subset_subend g H outer
-  obtain ⟨k, hk⟩ := finiteHorn_subend_radial_small g H
+  obtain ⟨delta, hdelta, hball⟩ := Geometry.Neck.FiniteHorn.finiteHorn_ball_subset_subend g H outer
+  obtain ⟨k, hk⟩ := Geometry.Neck.FiniteHorn.finiteHorn_subend_radial_small g H
     (lt_min hd (by positivity : 0 < delta / 8))
   have hmono : Antitone H.subend := antitone_nat_of_succ_le H.nested
   refine ⟨max j k, (closure_mono (hmono (le_max_left j k))).trans hj, ?_⟩
@@ -121,12 +121,12 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_compact_comp
     (fun z hz => heq z (hKU hz)) hle
     (fun gamma hsmooth hstart hend hnear s hs =>
       (htrap x hx y hy gamma hsmooth hstart hend hnear s hs).2)
-  refine ⟨hdist.trans (edist_eq_ofReal_dist g H x y), hpointTrap x hx y hy, ?_⟩
+  refine ⟨hdist.trans (Geometry.Neck.FiniteHorn.edist_eq_ofReal_dist g H x y), hpointTrap x hx y hy, ?_⟩
   simpa only [H.edist_eq_ofReal_dist] using htrap x hx y hy
 
 omit [SigmaCompactSpace W] in
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.auxiliary_sectional_nonnegative_of_distance_add
-    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
     (g' : SmoothRiemannianMetric ThreeSpaceModel W) {U : Set W}
     (hU : IsOpen U) (heq : ∀ z ∈ U, g'.inner z = g.inner z)
     (hle : ∀ z (v : TangentSpace ThreeSpaceModel z), g.inner z v v ≤ g'.inner z v v)
@@ -152,8 +152,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.auxiliary_sectional
   simpa only [zero_mul, metricRm04StandardAt_apply, hslots] using H.nonnegative z (mem_univ z) v w
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_compact_complete_metric_of_endRay_dist_lt_sum
-    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
-    (hsave : ∀ a b : EndRay H.endpoint,
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+    (hsave : ∀ a b : Geometry.Neck.EndRay H.endpoint,
       dist (a.point a.length) (b.point b.length) < a.length + b.length) :
     ∀ outer : ℕ, ∃ inner : ℕ,
         closure (H.subend inner) ⊆ H.subend outer ∧
@@ -189,8 +189,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_compact_
     rw [H.subend_eq outer]
     exact (closure_minimal hsub hclosed hz).trans_lt hjheight
   obtain ⟨d, hd, hrays⟩ := Geometry.Neck.FiniteHorn.finiteHorn_exists_intrinsic_endRay_near_endpoint g H
-  obtain ⟨delta, hdelta, hball⟩ := finiteHorn_ball_subset_subend g H outer
-  obtain ⟨k, hk⟩ := finiteHorn_subend_radial_small g H
+  obtain ⟨delta, hdelta, hball⟩ := Geometry.Neck.FiniteHorn.finiteHorn_ball_subset_subend g H outer
+  obtain ⟨k, hk⟩ := Geometry.Neck.FiniteHorn.finiteHorn_subend_radial_small g H
     (lt_min hd (by positivity : 0 < delta / 8))
   have hmono : Antitone H.subend := antitone_nat_of_succ_le H.nested
   refine ⟨max j k, (closure_mono (hmono (le_max_left j k))).trans hj, ?_⟩
@@ -264,7 +264,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_compact_
     (fun z hz => heq z (hKU hz)) hle
     (fun gamma hsmooth hstart hend hnear s hs =>
       (htrap x hx y hy gamma hsmooth hstart hend hnear s hs).2)
-  refine ⟨hdist.trans (edist_eq_ofReal_dist g H x y), hpointTrap x hx y hy, ?_⟩
+  refine ⟨hdist.trans (Geometry.Neck.FiniteHorn.edist_eq_ofReal_dist g H x y), hpointTrap x hx y hy, ?_⟩
   simpa only [H.edist_eq_ofReal_dist] using htrap x hx y hy
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

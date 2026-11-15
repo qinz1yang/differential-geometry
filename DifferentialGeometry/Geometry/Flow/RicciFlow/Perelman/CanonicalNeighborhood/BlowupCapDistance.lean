@@ -108,7 +108,7 @@ theorem BlowupLimit.eventually_deep_image
       Real.sqrt (S.scalar (t (L.subseq i)) (x (L.subseq i))) *
         metricDistance (S.base.metric (t (L.subseq i))) (x (L.subseq i)) (L.map i z) := by
     dsimp [gi]
-    simp only [rescaledMetric, parabolicTime_zero, metricDistance_scaleMetric, p, L.base_eq]
+    simp only [rescaledMetric, parabolicTime_zero, Geometry.Neck.metricDistance_scaleMetric, p, L.base_eq]
   rw [hscale] at hnormalized
   exact (div_le_iff₀ (Real.sqrt_pos.mpr (L.scale_pos i))).2 (by
     simpa only [mul_comm] using hnormalized)

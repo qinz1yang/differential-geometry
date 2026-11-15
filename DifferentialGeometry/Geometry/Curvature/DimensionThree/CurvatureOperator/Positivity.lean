@@ -34,8 +34,8 @@ theorem three_bivector_quadratic_realized (g : SmoothRiemannianMetric I M) (x : 
   classical
   obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt g x hdim
   let z : Fin 3 → ℝ := fun i => ∑ k : Fin n, c k *
-    (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-      basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1)
+    (basis.repr (v k) (Tensor.LinearAlgebra.bivectorIndex3 i).1 * basis.repr (w k) (Tensor.LinearAlgebra.bivectorIndex3 i).2 -
+      basis.repr (v k) (Tensor.LinearAlgebra.bivectorIndex3 i).2 * basis.repr (w k) (Tensor.LinearAlgebra.bivectorIndex3 i).1)
   obtain ⟨a₀, b₀, hab⟩ := exteriorPower.exists_wedge_coordinates z
   let a : TangentSpace I x := basis.equivFun.symm a₀
   let b : TangentSpace I x := basis.equivFun.symm b₀
@@ -43,11 +43,11 @@ theorem three_bivector_quadratic_realized (g : SmoothRiemannianMetric I M) (x : 
     congrFun (basis.equivFun.apply_symm_apply a₀) i
   have hb (i : Fin 3) : basis.repr b i = b₀ i :=
     congrFun (basis.equivFun.apply_symm_apply b₀) i
-  have hpair (i : Fin 3) : exteriorPower.pairIndex i = bivectorIndex3 i := by
-    fin_cases i <;> simp [exteriorPower.pairIndex, bivectorIndex3]
+  have hpair (i : Fin 3) : exteriorPower.pairIndex i = Tensor.LinearAlgebra.bivectorIndex3 i := by
+    fin_cases i <;> simp [exteriorPower.pairIndex, Tensor.LinearAlgebra.bivectorIndex3]
   have hcoord (i : Fin 3) :
-      basis.repr a (bivectorIndex3 i).1 * basis.repr b (bivectorIndex3 i).2 -
-        basis.repr a (bivectorIndex3 i).2 * basis.repr b (bivectorIndex3 i).1 = z i := by
+      basis.repr a (Tensor.LinearAlgebra.bivectorIndex3 i).1 * basis.repr b (Tensor.LinearAlgebra.bivectorIndex3 i).2 -
+        basis.repr a (Tensor.LinearAlgebra.bivectorIndex3 i).2 * basis.repr b (Tensor.LinearAlgebra.bivectorIndex3 i).1 = z i := by
     simpa only [ha, hb, hpair i] using hab i
   have hnorm : algebraicCurvatureIdentityQuadraticEval g
       (fun _ : Fin 1 => 1) (fun _ => a) (fun _ => b) =

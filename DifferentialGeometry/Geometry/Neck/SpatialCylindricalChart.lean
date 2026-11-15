@@ -91,7 +91,7 @@ def SpatialNeck.cylindricalChart (nk : SpatialNeck g eps p) :
     (z : nk.cylindricalChart.target) :
     (nk.cylindricalChart.chart.symm z : Cylinder) = nk.map.symm z := rfl
 
-private theorem cylinderReference_zero_eq_round (C : CylinderReference) :
+private theorem cylinderReference_zero_eq_round (C : Geometry.Neck.CylinderReference) :
     C.metric 0 = Geometry.Metric.roundCylinderMetric := by
   apply SmoothRiemannianMetric.ext_inner
   intro z v w
@@ -109,13 +109,13 @@ theorem SpatialNeck.cylindricalChart_metricCloseOn (nk : SpatialNeck g eps p) :
   let G := Diffeomorph.pullbackMetricCross
     (DifferentialGeometry.scaleMetric C.scale C.scale_pos (g.restrictOpen C.target)) C.chart
   let h := nk.cylinder.metric 0
-  have herror : metricTensorField (I := CylinderModel) G - metricTensorField (I := CylinderModel) (h.restrictOpen C.domain) =
-      restrictOpen0S 2 (I := CylinderModel) (V := C.domain) (nk.comparison.jet 0 0) := by
+  have herror : metricTensorField (I := Geometry.Neck.CylinderModel) G - metricTensorField (I := Geometry.Neck.CylinderModel) (h.restrictOpen C.domain) =
+      restrictOpen0S 2 (I := Geometry.Neck.CylinderModel) (V := C.domain) (nk.comparison.jet 0 0) := by
     apply DFunLike.ext
     intro z
     apply DFunLike.ext
     intro v
-    change (metricTensorField (I := CylinderModel) G - metricTensorField (I := CylinderModel) (h.restrictOpen C.domain)) z v =
+    change (metricTensorField (I := Geometry.Neck.CylinderModel) G - metricTensorField (I := Geometry.Neck.CylinderModel) (h.restrictOpen C.domain)) z v =
       nk.comparison.jet 0 0 z.val v
     erw [nk.comparison.jet_zero, nk.comparison.pullback_eq 0 z.val z.property]
     simp only [ContMDiffSection.coe_sub, Pi.sub_apply, Tensor0SSpace.sub_apply,

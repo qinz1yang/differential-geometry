@@ -174,7 +174,7 @@ theorem exists_disjoint_family_of_steps_of_thickening {P : OrientedThreeStage.{u
         (2 * (α i t)⁻¹) ⊆ sourceSlice (Ω i) t) ∧
       (∀ i t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α i t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (α i t)⁻¹),
-          scaledPullbackMetricError (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
+          LongTime.metricPullbackError (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
       (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice (Ω i) t,
         Nonempty (PersistentModelPatch F (model i) (start i) (α i)
           (sourceSlice (Ω i)) (map i) t x))) →
@@ -257,7 +257,7 @@ theorem exists_disjoint_family_of_steps_of_thickening {P : OrientedThreeStage.{u
         (2 * (α i t)⁻¹) ⊆ sourceSlice (Ω i) t) ∧
       (∀ i t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α i t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (α i t)⁻¹),
-          scaledPullbackMetricError (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
+          LongTime.metricPullbackError (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
       (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice (Ω i) t,
         Nonempty (PersistentModelPatch F (model i) (start i) (α i)
           (sourceSlice (Ω i)) (map i) t x))) →
@@ -270,7 +270,7 @@ theorem exists_disjoint_family_of_steps_of_thickening {P : OrientedThreeStage.{u
         sourceSlice Ω' t) ∧
       (∀ t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(β t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (β t)⁻¹),
-          scaledPullbackMetricError (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < β t) ∧
+          LongTime.metricPullbackError (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < β t) ∧
       (∀ t, start i ≤ t → (sourceSlice (Ω i) t : Set (model i).Carrier) ⊆
         riemannianBallOf (model i).metric (model i).basepoint (2 * β t)⁻¹))) →
               (∃ Td : ℝ, ∀ t (i j : Fin count) (hi : start i ≤ t) (hj : start j ≤ t), Td ≤ t → i ≠ j →
@@ -309,7 +309,7 @@ theorem exists_disjoint_family_of_steps_of_thickening {P : OrientedThreeStage.{u
             (∀ t, sH ≤ t → riemannianBallOf H.metric H.basepoint (2 * (αn t)⁻¹) ⊆ sourceSlice Ωn t) ∧
             (∀ t (ht : sH ≤ t), ∀ k : ℕ, k ≤ max K ⌈(αn t)⁻¹⌉₊ →
               ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (αn t)⁻¹),
-                scaledPullbackMetricError H (postMetric F.observation t) t⁻¹ (mapH t ht) k p < αn t) ∧
+                LongTime.metricPullbackError H (postMetric F.observation t) t⁻¹ (mapH t ht) k p < αn t) ∧
             (∀ t (_ht : sH ≤ t), ∀ x ∈ sourceSlice Ωn t,
               Nonempty (PersistentModelPatch F H sH αn (sourceSlice Ωn) mapH t x)) ∧
             (∃ (β : ℝ → ℝ) (Ω' : TopologicalSpace.Opens (ℝ × (H).Carrier)),
@@ -321,7 +321,7 @@ theorem exists_disjoint_family_of_steps_of_thickening {P : OrientedThreeStage.{u
         sourceSlice Ω' t) ∧
       (∀ t (ht : sH ≤ t), ∀ k : ℕ, k ≤ max K ⌈(β t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (H).metric (H).basepoint (2 * (β t)⁻¹),
-          scaledPullbackMetricError (H) (postMetric F.observation t) t⁻¹ (mapH t ht) k p < β t) ∧
+          LongTime.metricPullbackError (H) (postMetric F.observation t) t⁻¹ (mapH t ht) k p < β t) ∧
       (∀ t, sH ≤ t → (sourceSlice Ωn t : Set (H).Carrier) ⊆
         riemannianBallOf (H).metric (H).basepoint (2 * β t)⁻¹)) ∧
             ∃ Td : ℝ, ∀ t (i : Fin count) (hi : start i ≤ t) (hn : sH ≤ t), Td ≤ t →
@@ -343,7 +343,7 @@ theorem exists_disjoint_family_of_steps_of_thickening {P : OrientedThreeStage.{u
         (2 * (α i t)⁻¹) ⊆ sourceSlice (Ω i) t) ∧
       (∀ i t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α i t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (α i t)⁻¹),
-          scaledPullbackMetricError (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
+          LongTime.metricPullbackError (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
       (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice (Ω i) t,
         Nonempty (PersistentModelPatch F (model i) (start i) (α i)
           (sourceSlice (Ω i)) (map i) t x))) →       (∃ Td : ℝ, ∀ t (i j : Fin count) (hi : start i ≤ t) (hj : start j ≤ t), Td ≤ t → i ≠ j →
@@ -367,7 +367,7 @@ theorem exists_disjoint_family_of_steps_of_thickening {P : OrientedThreeStage.{u
         (2 * (α i t)⁻¹) ⊆ sourceSlice (Ω i) t) ∧
       (∀ i t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α i t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (α i t)⁻¹),
-          scaledPullbackMetricError (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
+          LongTime.metricPullbackError (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
       (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice (Ω i) t,
         Nonempty (PersistentModelPatch F (model i) (start i) (α i)
           (sourceSlice (Ω i)) (map i) t x)) ∧
@@ -391,7 +391,7 @@ theorem exists_disjoint_family_of_steps_of_thickening {P : OrientedThreeStage.{u
             (∀ t, y.2.1 ≤ t → riemannianBallOf y.1.metric y.1.basepoint (2 * (y.2.2.1 t)⁻¹) ⊆ sourceSlice y.2.2.2.1 t) ∧
             (∀ t (ht : y.2.1 ≤ t), ∀ k : ℕ, k ≤ max K ⌈(y.2.2.1 t)⁻¹⌉₊ →
               ∀ p ∈ riemannianBallOf y.1.metric y.1.basepoint (2 * (y.2.2.1 t)⁻¹),
-                scaledPullbackMetricError y.1 (postMetric F.observation t) t⁻¹ (y.2.2.2.2 t ht) k p < y.2.2.1 t) ∧
+                LongTime.metricPullbackError y.1 (postMetric F.observation t) t⁻¹ (y.2.2.2.2 t ht) k p < y.2.2.1 t) ∧
             (∀ t (_ht : y.2.1 ≤ t), ∀ x ∈ sourceSlice y.2.2.2.1 t,
               Nonempty (PersistentModelPatch F y.1 y.2.1 y.2.2.1 (sourceSlice y.2.2.2.1) y.2.2.2.2 t x)) ∧
             (∃ (β : ℝ → ℝ) (Ω' : TopologicalSpace.Opens (ℝ × (y.1).Carrier)),
@@ -403,7 +403,7 @@ theorem exists_disjoint_family_of_steps_of_thickening {P : OrientedThreeStage.{u
         sourceSlice Ω' t) ∧
       (∀ t (ht : y.2.1 ≤ t), ∀ k : ℕ, k ≤ max K ⌈(β t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (y.1).metric (y.1).basepoint (2 * (β t)⁻¹),
-          scaledPullbackMetricError (y.1) (postMetric F.observation t) t⁻¹ (y.2.2.2.2 t ht) k p < β t) ∧
+          LongTime.metricPullbackError (y.1) (postMetric F.observation t) t⁻¹ (y.2.2.2.2 t ht) k p < β t) ∧
       (∀ t, y.2.1 ≤ t → (sourceSlice y.2.2.2.1 t : Set (y.1).Carrier) ⊆
         riemannianBallOf (y.1).metric (y.1).basepoint (2 * β t)⁻¹))
   let PD : Y → Y → Prop := fun y y' => ∃ Td : ℝ, ∀ t (h : y.2.1 ≤ t) (h' : y'.2.1 ≤ t), Td ≤ t →

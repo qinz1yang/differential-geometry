@@ -28,7 +28,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 theorem exists_localCap_diagonal_slab
     (S : SolutionOn (I := ThreeSpaceModel) (M := M) ancientTimeInterval)
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ M)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, ThreeSpaceModel⟯ M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
       localPullMetric (Diffeomorph.pullbackMetricCross (S.base.metric t) d) cylinderDiagonalQuotientMap
         cylinderDiagonalQuotientMap_isLocalDiffeomorph =
@@ -51,7 +51,7 @@ theorem exists_localCap_diagonal_slab
     have hi : 1 < eps⁻¹ := (one_lt_inv₀ heps).mpr heps1
     simpa only [add_sub_cancel_left] using hi
   obtain ⟨K, tube, hK, ⟨core⟩, hpK, hKU, hmap, hdom, himage, hin, hout, hunion,
-      hoverlap, hfront, hdisjoint⟩ := exists_compact_domain_diagonal_slab_with_cap_core_and_collar d p hp
+      hoverlap, hfront, hdisjoint⟩ := Neck.exists_compact_domain_diagonal_slab_with_cap_core_and_collar d p hp
         (lt_add_one L)
   obtain ⟨nk, _hcenter, _hsource, hneckmap, chain, hcount, hchain⟩ :=
     exists_orderedNeckChain_diagonal_tube S d hmetric heps hsmall p.1 L (L + 1) hL

@@ -21,14 +21,14 @@ universe u v
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   RealizedFiniteHorn.metricSpace RealizedFiniteHorn.charted RealizedFiniteHorn.smooth
-  RealizedFiniteHorn.sigmaCompact EndAngles.metric
+  RealizedFiniteHorn.sigmaCompact Geometry.Neck.FiniteHorn.EndAngles.metric
 
 theorem RealizedFiniteHorn.exists_original_source_local_coneChart
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (H : RealizedFiniteHorn X.toFlowSequence)
-    (angles : EndAngles H.horn) [CompactSpace (UniformSpace.Completion angles.quotient)]
-    (ray : EndRay H.horn.endpoint) (d : ℕ → ℝ) (N : ℕ)
-    (C : AnnularConvergence H.horn angles ray d)
+    (angles : Geometry.Neck.FiniteHorn.EndAngles H.horn) [CompactSpace (UniformSpace.Completion angles.quotient)]
+    (ray : Geometry.Neck.EndRay H.horn.endpoint) (d : ℕ → ℝ) (N : ℕ)
+    (C : Geometry.Neck.FiniteHorn.AnnularConvergence H.horn angles ray d)
     (hd : ∀ i, d i ∈ Ioc 0 ray.length)
     (j psi nseq : ℕ → ℕ) (hpsi : StrictMono psi) (hnseq : StrictMono nseq)
     (hQ : ∀ n, 0 < metricScalarAt H.metric (ray.point (d (N + n))))
@@ -98,14 +98,14 @@ universe u v
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   RealizedFiniteHorn.metricSpace RealizedFiniteHorn.charted RealizedFiniteHorn.smooth
-  RealizedFiniteHorn.sigmaCompact EndAngles.metric
+  RealizedFiniteHorn.sigmaCompact Geometry.Neck.FiniteHorn.EndAngles.metric
 
 theorem RealizedFiniteHorn.false_of_original_source_nonnegative_local_flow_limit
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (H : RealizedFiniteHorn X.toFlowSequence)
-    (angles : EndAngles H.horn) [CompactSpace (UniformSpace.Completion angles.quotient)]
-    (ray : EndRay H.horn.endpoint) (d : ℕ → ℝ) (N : ℕ)
-    (C : AnnularConvergence H.horn angles ray d)
+    (angles : Geometry.Neck.FiniteHorn.EndAngles H.horn) [CompactSpace (UniformSpace.Completion angles.quotient)]
+    (ray : Geometry.Neck.EndRay H.horn.endpoint) (d : ℕ → ℝ) (N : ℕ)
+    (C : Geometry.Neck.FiniteHorn.AnnularConvergence H.horn angles ray d)
     (hd : ∀ i, d i ∈ Ioc 0 ray.length)
     (j psi nseq : ℕ → ℕ) (hpsi : StrictMono psi) (hnseq : StrictMono nseq)
     (hQ : ∀ n, 0 < metricScalarAt H.metric (ray.point (d (N + n))))
@@ -181,7 +181,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle RealizedFiniteHorn.metricSpace
   RealizedFiniteHorn.charted RealizedFiniteHorn.smooth RealizedFiniteHorn.sigmaCompact
-    EndAngles.metric
+    Geometry.Neck.FiniteHorn.EndAngles.metric
   PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
@@ -206,7 +206,7 @@ theorem exists_pos_not_nonempty_realizedFiniteHorn
   let ray := H.horn.axial
   obtain ⟨upper, _, hupper⟩ := H.curvatureUpper.upper
   obtain ⟨tau, lambda, htau, hlambda, _, hscale0⟩ :=
-    exists_tendsto_curvature_radial_scale H.horn ray H.radii H.radii_mem H.radii_zero hupper
+    Geometry.Neck.FiniteHorn.exists_tendsto_curvature_radial_scale H.horn ray H.radii H.radii_mem H.radii_zero hupper
   have hd0 : ∀ i, H.radii (tau i) ∈ Ioc 0 ray.length := fun i => H.radii_mem _
   have hzero0 : Tendsto (fun i => H.radii (tau i)) atTop (𝓝 0) :=
     H.radii_zero.comp htau.tendsto_atTop

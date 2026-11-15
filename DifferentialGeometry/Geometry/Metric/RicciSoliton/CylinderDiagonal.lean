@@ -46,7 +46,7 @@ private local instance : PreconnectedSpace Cylinder := by
   infer_instance
 
 private theorem cylinder_reference_zero_eq_shrinker :
-    cylinderReference.metric 0 = roundThreeCylinderShrinkerMetric := by
+    Neck.cylinderReference.metric 0 = roundThreeCylinderShrinkerMetric := by
   apply SmoothRiemannianMetric.ext_inner
   rintro ⟨y, s⟩ ⟨v, a⟩ ⟨w, b⟩
   change (cylinderMetric (scaleMetric (max (2 * (1 - 0)) 1) _
@@ -85,12 +85,12 @@ theorem cylinderDiagonalQuotientMap_edist_le
     zero_lt_one hquad z w
   simpa only [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] using h
 
-private theorem cylinderReference_axial_edist_le_static (C : CylinderReference)
+private theorem cylinderReference_axial_edist_le_static (C : Neck.CylinderReference)
     (p : Sphere 2) (a b : ℝ) :
     riemannianEDistOf (C.metric 0) (p, a) (p, b) ≤ ENNReal.ofReal |a - b| := by
   have hforward (a b : ℝ) (hab : a ≤ b) :
       riemannianEDistOf (C.metric 0) (p, a) (p, b) ≤ ENNReal.ofReal (b - a) := by
-    have hcurve : ContMDiffOn 𝓘(ℝ, ℝ) CylinderModel 1 (fun s : ℝ => (p, s)) (Icc a b) :=
+    have hcurve : ContMDiffOn 𝓘(ℝ, ℝ) Neck.CylinderModel 1 (fun s : ℝ => (p, s)) (Icc a b) :=
       contMDiffOn_const.prodMk contMDiffOn_id
     exact (edistOf_le_metricPathELength (C.metric 0) hab hcurve).trans
       (C.axial_metricPathELength_le p a b)
@@ -100,7 +100,7 @@ private theorem cylinderReference_axial_edist_le_static (C : CylinderReference)
     simpa only [abs_of_nonneg (sub_nonneg.mpr hba)] using hforward b a hba
 
 private theorem exists_cylinderReference_axial_distance_error_static :
-    ∃ D : ℝ, 0 < D ∧ ∀ (C : CylinderReference) (x y : Cylinder),
+    ∃ D : ℝ, 0 < D ∧ ∀ (C : Neck.CylinderReference) (x y : Cylinder),
       |((riemannianEDistOf (C.metric 0) x y).toReal - |x.2 - y.2|)| ≤ D := by
   obtain ⟨B, hB, hpaths⟩ := exists_roundSphere_path_length_bound
   refine ⟨Real.sqrt 2 * B, mul_pos (Real.sqrt_pos.mpr (by norm_num)) hB, ?_⟩
@@ -108,7 +108,7 @@ private theorem exists_cylinderReference_axial_distance_error_static :
   obtain ⟨gamma, hg0, hg1, hg, hlen⟩ := hpaths x.1 y.1
   have htrans : riemannianEDistOf (C.metric 0) x (y.1, x.2) ≤
       ENNReal.ofReal (Real.sqrt 2 * B) := by
-    have hcurve : ContMDiffOn 𝓘(ℝ, ℝ) CylinderModel 1 (fun s : ℝ => (gamma s, x.2)) (Icc 0 1) :=
+    have hcurve : ContMDiffOn 𝓘(ℝ, ℝ) Neck.CylinderModel 1 (fun s : ℝ => (gamma s, x.2)) (Icc 0 1) :=
       hg.prodMk contMDiffOn_const
     have hh := edistOf_le_metricPathELength (C.metric 0) (by norm_num : (0 : ℝ) ≤ 1) hcurve
     rw [hg0, hg1] at hh
@@ -141,11 +141,11 @@ theorem exists_cylinderDiagonalQuotient_distance_upper_constant :
       (riemannianEDistOf cylinderDiagonalQuotientMetric
         (cylinderDiagonalQuotientMap a) (cylinderDiagonalQuotientMap b)).toReal ≤
           |a.2 - b.2| + B := by
-    have hfin := riemannianEDistOf_ne_top (cylinderReference.metric 0) a b
+    have hfin := riemannianEDistOf_ne_top (Neck.cylinderReference.metric 0) a b
     have hproj := cylinderDiagonalQuotientMap_edist_le a b
     rw [← cylinder_reference_zero_eq_shrinker] at hproj
     have h := ENNReal.toReal_mono hfin hproj
-    have he := (abs_le.mp (herror cylinderReference a b)).2
+    have he := (abs_le.mp (herror Neck.cylinderReference a b)).2
     linarith
   have hflip (p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) :
       cylinderDiagonalQuotientMap (cylinderDiagonalDiffeomorph p) = cylinderDiagonalQuotientMap p :=
@@ -184,7 +184,7 @@ theorem exists_cylinderDiagonalQuotient_slab_ball_bound :
   have hdist := (hup z w).trans (add_le_add_left hheight B)
   have hfiniteSource : riemannianEDistOf roundThreeCylinderShrinkerMetric z w ≠ ⊤ := by
     rw [← cylinder_reference_zero_eq_shrinker]
-    exact riemannianEDistOf_ne_top (cylinderReference.metric 0) z w
+    exact riemannianEDistOf_ne_top (Neck.cylinderReference.metric 0) z w
   have hfinite : riemannianEDistOf cylinderDiagonalQuotientMetric
       (cylinderDiagonalQuotientMap z) (cylinderDiagonalQuotientMap w) ≠ ⊤ :=
     ne_top_of_le_ne_top hfiniteSource (cylinderDiagonalQuotientMap_edist_le z w)
@@ -238,7 +238,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 private theorem diagonal_metric_edist_eq
     (g : SmoothRiemannianMetric ThreeSpaceModel M)
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ M)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, ThreeSpaceModel⟯ M)
     (hmetric : Diffeomorph.pullbackMetricCross g d = cylinderDiagonalQuotientMetric)
     (p q : Cylinder) :
     riemannianEDistOf g (d (cylinderDiagonalQuotientMap p)) (d (cylinderDiagonalQuotientMap q)) =
@@ -251,7 +251,7 @@ private theorem diagonal_metric_edist_eq
 
 private theorem diagonal_tube_distance_lower
     (g : SmoothRiemannianMetric ThreeSpaceModel M)
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ M)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, ThreeSpaceModel⟯ M)
     (hmetric : Diffeomorph.pullbackMetricCross g d = cylinderDiagonalQuotientMetric)
     (p : Cylinder) {L R : ℝ} {y : M}
     (hy : y ∈ d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L R))) :
@@ -265,7 +265,7 @@ private theorem diagonal_tube_distance_lower
 
 private theorem diagonal_ball_subset_slab
     (g : SmoothRiemannianMetric ThreeSpaceModel M)
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ M)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, ThreeSpaceModel⟯ M)
     (hmetric : Diffeomorph.pullbackMetricCross g d = cylinderDiagonalQuotientMetric)
     (p : Cylinder) {R r : ℝ} (hr : r ≤ R - |p.2|) :
     riemannianBallOf g (d (cylinderDiagonalQuotientMap p)) r ⊆
@@ -307,7 +307,7 @@ theorem exists_diagonal_quotient_ball_slab_sandwich
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric ThreeSpaceModel M)
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ M)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, ThreeSpaceModel⟯ M)
     (hmetric : Diffeomorph.pullbackMetricCross g d = cylinderDiagonalQuotientMetric)
     (p : Cylinder) (H : ℝ) :
     ∃ L : ℝ, |p.2| < L ∧ max 10000 H < L - |p.2| ∧

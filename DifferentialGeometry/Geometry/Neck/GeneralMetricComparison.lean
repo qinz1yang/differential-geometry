@@ -21,7 +21,7 @@ open DifferentialGeometry.Tensor0SBundle
 noncomputable def toGeneralMetricComparison
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeSpaceModel ∞ M]
-    {h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder}
+    {h : ℝ → SmoothRiemannianMetric Geometry.Neck.CylinderModel Cylinder}
     {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : Cylinder → M}
     {U : Set Cylinder} {times : Set ℝ} {order : ℕ} {eps : ℝ}
     (C : MetricComparisonOn h g F U times order eps) :
@@ -37,7 +37,7 @@ noncomputable def toGeneralMetricComparison
 noncomputable def ofGeneralMetricComparison
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeSpaceModel ∞ M]
-    {h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder}
+    {h : ℝ → SmoothRiemannianMetric Geometry.Neck.CylinderModel Cylinder}
     {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : Cylinder → M}
     {U : Set Cylinder} {times : Set ℝ} {order : ℕ} {eps : ℝ}
     (C : DifferentialGeometry.MetricComparison h g F U times order eps) :

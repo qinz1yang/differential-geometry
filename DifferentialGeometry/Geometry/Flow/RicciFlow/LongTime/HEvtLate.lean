@@ -66,7 +66,7 @@ theorem hEvtLate {P : OrientedThreeStage.{u}} {g : P.Metric}
               ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U ∧
               IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) ∧
               ∀ k : ℕ, k ≤ n' + 1 → ∀ p ∈ riemannianClosedBallOf H.metric H.basepoint ξ⁻¹,
-                ckErr H H'.metric 1 f k p < ξ / 3) →
+                LongTime.metricPullbackError H H'.metric 1 f k p < ξ / 3) →
       ∀ (ξ : ℝ) (n' : ℕ), 0 < ξ → ∃ (ε R : ℝ) (k : ℕ), 0 < ε ∧ 0 < R ∧
         ∀ (t : ℕ → ℝ), Filter.Tendsto t Filter.atTop Filter.atTop →
         ∀ (q : (m : ℕ) → H.Carrier → (postStage F.observation (t m)).Carrier),
@@ -97,7 +97,7 @@ theorem hEvtLate {P : OrientedThreeStage.{u}} {g : P.Metric}
               ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U ∧
               IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) ∧
               ∀ k : ℕ, k ≤ n' + 1 → ∀ p ∈ riemannianClosedBallOf H.metric H.basepoint ξ⁻¹,
-                ckErr H H'.metric 1 f k p < ξ / 3
+                LongTime.metricPullbackError H H'.metric 1 f k p < ξ / 3
     := by
   classical
   intro hreg ξ n' hξ

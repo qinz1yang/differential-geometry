@@ -42,7 +42,7 @@ private theorem exists_minimizingArm_of_isCompact_closedBall (g : SmoothRiemanni
     {x y : M} {ell r : ℝ} (hell : 0 < ell) (hy : ENNReal.ofReal ell ≤ riemannianEDistOf g x y)
     (hy' : riemannianEDistOf g x y < ENNReal.ofReal r)
     (hK : IsCompact (riemannianClosedBallOf g x r)) :
-    ∃ a : MinimizingArm g x, ell ≤ a.length ∧ a.point a.length = y ∧
+    ∃ a : Topology.ThreeManifold.MinimizingArm g x, ell ≤ a.length ∧ a.point a.length = y ∧
       riemannianEDistOf g x y = ENNReal.ofReal a.length ∧
       ∀ s ∈ Icc 0 a.length, riemannianEDistOf g x (a.point s) = ENNReal.ofReal s := by
   obtain ⟨γ, h0, h1, _, hmin⟩ :=
@@ -73,7 +73,7 @@ private theorem exists_arm_point_mem_side {g : SmoothRiemannianMetric ThreeSpace
     {y : M} (hyW : y ∈ W)
     (hy : ENNReal.ofReal (D / Real.sqrt (metricScalarAt g x)) ≤ riemannianEDistOf g x y)
     (hy' : riemannianEDistOf g x y < ENNReal.ofReal r) :
-    ∃ a : MinimizingArm g x, D / Real.sqrt (metricScalarAt g x) ≤ a.length ∧
+    ∃ a : Topology.ThreeManifold.MinimizingArm g x, D / Real.sqrt (metricScalarAt g x) ≤ a.length ∧
       a.point (D / Real.sqrt (metricScalarAt g x)) ∈ W ∧
       riemannianEDistOf g x (a.point (D / Real.sqrt (metricScalarAt g x))) =
         ENNReal.ofReal (D / Real.sqrt (metricScalarAt g x)) := by
@@ -99,7 +99,7 @@ private theorem exists_arm_point_mem_side {g : SmoothRiemannianMetric ThreeSpace
       have h7 : 7 / sQ < ell := div_lt_div_of_pos_right hD hsQ
       linarith [hs.1]
   have hpre : IsPreconnected (a.point '' Icc ell a.length) :=
-    isPreconnected_Icc.image _ ((DifferentialGeometry.Geometry.MinimizingArm.continuousOn_point a).mono (Icc_subset_Icc_left hellpos.le))
+    isPreconnected_Icc.image _ ((Topology.ThreeManifold.MinimizingArm.continuousOn_point a).mono (Icc_subset_Icc_left hellpos.le))
   have hyT : y ∈ a.point '' Icc ell a.length := ⟨a.length, ⟨hla, le_rfl⟩, hend⟩
   have hpT : a.point ell ∈ a.point '' Icc ell a.length := ⟨ell, ⟨le_rfl, hla⟩, rfl⟩
   rcases hpre.subset_or_subset hW hW' hWW' hsub with hT | hT
@@ -117,7 +117,7 @@ theorem SpatialNeck.exists_minimizingArms_of_locally_separating_centralSphere
     (hy' : riemannianEDistOf g x y < ENNReal.ofReal r)
     (hz : ENNReal.ofReal (D / Real.sqrt (metricScalarAt g x)) ≤ riemannianEDistOf g x z)
     (hz' : riemannianEDistOf g x z < ENNReal.ofReal r) :
-    ∃ (arms : Fin 2 → MinimizingArm g x) (ell : Fin 2 → ℝ),
+    ∃ (arms : Fin 2 → Topology.ThreeManifold.MinimizingArm g x) (ell : Fin 2 → ℝ),
       (∀ j, ell j ∈ Ioc 0 (arms j).length) ∧
       (∀ j, Real.sqrt (metricScalarAt g x) * ell j ∈ Icc D (2 * D)) ∧
       Real.pi / 2 ≤ comparisonAngle (ell 0) (ell 1)
@@ -393,7 +393,7 @@ theorem exists_minimizingArms_of_horn_point :
           (∀ z ∈ riemannianBallOf D.terminal.metric N.center
               (5 * A / Real.sqrt (metricScalarAt D.terminal.metric N.center)),
             metricScalarAt D.terminal.metric z ≤ Cb * metricScalarAt D.terminal.metric N.center) →
-          ∃ (arms : Fin 2 → MinimizingArm D.terminal.metric N.center) (ell : Fin 2 → ℝ),
+          ∃ (arms : Fin 2 → Topology.ThreeManifold.MinimizingArm D.terminal.metric N.center) (ell : Fin 2 → ℝ),
             (∀ j, ell j ∈ Ioc 0 (arms j).length) ∧
             (∀ j, Real.sqrt (metricScalarAt D.terminal.metric N.center) * ell j ∈
               Icc A (2 * A)) ∧

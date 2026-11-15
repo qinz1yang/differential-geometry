@@ -102,11 +102,11 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_finrank_range
     rw [traceNormalizedCurvatureEndomorphism_toMatrix]
     ext i j
     change 2 * (C : Tensor04At (I := I) (M := M) x)
-        (fun k => ι (![b (bivectorIndex3 i).1, b (bivectorIndex3 i).2,
-          b (bivectorIndex3 j).2, b (bivectorIndex3 j).1] k)) =
+        (fun k => ι (![b (Tensor.LinearAlgebra.bivectorIndex3 i).1, b (Tensor.LinearAlgebra.bivectorIndex3 i).2,
+          b (Tensor.LinearAlgebra.bivectorIndex3 j).2, b (Tensor.LinearAlgebra.bivectorIndex3 j).1] k)) =
       2 * (C : Tensor04At (I := I) (M := M) x)
-        (vec4 (ι (b (bivectorIndex3 i).1)) (ι (b (bivectorIndex3 i).2))
-          (ι (b (bivectorIndex3 j).2)) (ι (b (bivectorIndex3 j).1)))
+        (vec4 (ι (b (Tensor.LinearAlgebra.bivectorIndex3 i).1)) (ι (b (Tensor.LinearAlgebra.bivectorIndex3 i).2))
+          (ι (b (Tensor.LinearAlgebra.bivectorIndex3 j).2)) (ι (b (Tensor.LinearAlgebra.bivectorIndex3 j).1)))
     congr 2
     ext k
     fin_cases k <;> rfl

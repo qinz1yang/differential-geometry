@@ -72,15 +72,15 @@ theorem solution_uhlenbeckCurvatureMatrix_continuousWithinAt_terminal
   refine continuousWithinAt_pi.mpr fun i => continuousWithinAt_pi.mpr fun j => ?_
   change ContinuousWithinAt
     (fun t => ∑ p : Fin 3, ∑ q : Fin 3, ∑ r : Fin 3, ∑ s : Fin 3,
-      iota t x (bivectorIndex3 i).1 p * iota t x (bivectorIndex3 i).2 q *
-        iota t x (bivectorIndex3 j).2 r * iota t x (bivectorIndex3 j).1 s *
+      iota t x (Tensor.LinearAlgebra.bivectorIndex3 i).1 p * iota t x (Tensor.LinearAlgebra.bivectorIndex3 i).2 q *
+        iota t x (Tensor.LinearAlgebra.bivectorIndex3 j).2 r * iota t x (Tensor.LinearAlgebra.bivectorIndex3 j).1 s *
         tensor04StandardAt (S.base.rm04 t x)
           (basisAt x p) (basisAt x q) (basisAt x r) (basisAt x s)) (Set.Iio b) b
   refine tendsto_finsetSum _ fun p _ => tendsto_finsetSum _ fun q _ =>
     tendsto_finsetSum _ fun r _ => tendsto_finsetSum _ fun s _ => ?_
-  exact ((((hiota (bivectorIndex3 i).1 p).mul
-    (hiota (bivectorIndex3 i).2 q)).mul (hiota (bivectorIndex3 j).2 r)).mul
-      (hiota (bivectorIndex3 j).1 s)).mul (hRm p q r s)
+  exact ((((hiota (Tensor.LinearAlgebra.bivectorIndex3 i).1 p).mul
+    (hiota (Tensor.LinearAlgebra.bivectorIndex3 i).2 q)).mul (hiota (Tensor.LinearAlgebra.bivectorIndex3 j).2 r)).mul
+      (hiota (Tensor.LinearAlgebra.bivectorIndex3 j).1 s)).mul (hRm p q r s)
 
 theorem exists_uhlenbeckFrame_with_terminal_curvature_continuity
     {T : ℝ} (hT : 0 < T)

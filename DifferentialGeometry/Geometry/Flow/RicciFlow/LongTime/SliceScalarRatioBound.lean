@@ -37,7 +37,7 @@ theorem sliceBound_U (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurge
           (p.delta = Hp.parameters.delta ∧ p.neckRadius = Hp.parameters.neckRadius ∧
             p.fixed = Hp.parameters.fixed ∧ p.recenterConstant = Hp.parameters.recenterConstant ∧
             32 * (Dcap + 1 + 4 * A) + 2 ≤ p.modelRadius ∧
-            (∀ i hi b, linkedCanonicalWindow_O2 ((records i hi).static b))) →
+            (∀ i hi b, LongTime.linkedCanonicalWindow ((records i hi).static b))) →
           ∀ y : s.stage.Carrier,
           (∃ (j : Fin (sliceHistory F s).eventCount)
               (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ)
@@ -219,7 +219,7 @@ theorem false_of_scalarRatio_tendsto_atTop (Hp : DifferentialGeometry.RicciFlow.
           (p.delta = Hp.parameters.delta ∧ p.neckRadius = Hp.parameters.neckRadius ∧
             p.fixed = Hp.parameters.fixed ∧ p.recenterConstant = Hp.parameters.recenterConstant ∧
             32 * (Dcap + 1 + 4 * A) + 2 ≤ p.modelRadius ∧
-            (∀ i hi b, linkedCanonicalWindow_O2 ((records i hi).static b))) →
+            (∀ i hi b, LongTime.linkedCanonicalWindow ((records i hi).static b))) →
           ∀ y : s.stage.Carrier,
           (∃ (j : Fin (sliceHistory F s).eventCount)
               (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ)

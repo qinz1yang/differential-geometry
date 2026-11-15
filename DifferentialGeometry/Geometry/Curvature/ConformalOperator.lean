@@ -154,8 +154,8 @@ private theorem correction_contraction (g : SmoothRiemannianMetric I M)
     (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) (hB : OrthonormalBasisAt g x B) (c : ConformalOperator.E3) :
     (∑ i : Fin 3, ∑ j : Fin 3, c i * c j *
       kulkarni (fun a b => g.inner x a b) (conformalCorrection g F x)
-        (B (bivectorIndex3 i).1) (B (bivectorIndex3 i).2)
-        (B (bivectorIndex3 j).2) (B (bivectorIndex3 j).1)) =
+        (B (Tensor.LinearAlgebra.bivectorIndex3 i).1) (B (Tensor.LinearAlgebra.bivectorIndex3 i).2)
+        (B (Tensor.LinearAlgebra.bivectorIndex3 j).2) (B (Tensor.LinearAlgebra.bivectorIndex3 j).1)) =
       hessFun g F x (bivectorNormalAt x B c) (bivectorNormalAt x B c) -
         laplacian (leviCivitaConnection g) g F x * ‖c‖ ^ 2 -
         (mvfderiv I F x (bivectorNormalAt x B c)) ^ 2 := by
@@ -163,7 +163,7 @@ private theorem correction_contraction (g : SmoothRiemannianMetric I M)
   have hBon : ∀ i j, g.inner x (B i) (B j) = if i = j then (1 : ℝ) else 0 := hB
   rw [show laplacian (leviCivitaConnection g) g F x = laplacian (leviCivitaConnection g) g F x from rfl]
   rw [laplacian_eq_sum_hessFun g F hF x B hBon]
-  simp only [Fin.sum_univ_three, bivectorIndex3, Fin.isValue, Fin.reduceEq, ↓reduceIte,
+  simp only [Fin.sum_univ_three, Tensor.LinearAlgebra.bivectorIndex3, Fin.isValue, Fin.reduceEq, ↓reduceIte,
     kulkarni, conformalCorrection, hBij, delta3]
   rw [inner_gradFun_self_eq_sum_sq g F x B hBon, EuclideanSpace.real_norm_sq_eq]
   simp only [Fin.sum_univ_three, bivectorNormalAt, map_add, map_sub, map_smul,
@@ -190,17 +190,17 @@ theorem traceNormalizedCurvatureOperatorAt_conformal_inner_self
           laplacian (leviCivitaConnection g) g F x * ‖c‖ ^ 2 -
           (mvfderiv I F x (bivectorNormalAt x B c)) ^ 2)) := by
   let R := fun i j : Fin 3 => metricRm04StandardAt g x
-    (B (bivectorIndex3 i).1) (B (bivectorIndex3 i).2)
-    (B (bivectorIndex3 j).2) (B (bivectorIndex3 j).1)
+    (B (Tensor.LinearAlgebra.bivectorIndex3 i).1) (B (Tensor.LinearAlgebra.bivectorIndex3 i).2)
+    (B (Tensor.LinearAlgebra.bivectorIndex3 j).2) (B (Tensor.LinearAlgebra.bivectorIndex3 j).1)
   let K := fun i j : Fin 3 =>
     kulkarni (fun a b => g.inner x a b) (conformalCorrection g F x)
-      (B (bivectorIndex3 i).1) (B (bivectorIndex3 i).2)
-      (B (bivectorIndex3 j).2) (B (bivectorIndex3 j).1)
+      (B (Tensor.LinearAlgebra.bivectorIndex3 i).1) (B (Tensor.LinearAlgebra.bivectorIndex3 i).2)
+      (B (Tensor.LinearAlgebra.bivectorIndex3 j).2) (B (Tensor.LinearAlgebra.bivectorIndex3 j).1)
   have hentry (i j : Fin 3) : metricRm04StandardAt (conformalMetricOfContDiff g F hF) x
-      (conformalBasisAt F x B (bivectorIndex3 i).1)
-      (conformalBasisAt F x B (bivectorIndex3 i).2)
-      (conformalBasisAt F x B (bivectorIndex3 j).2)
-      (conformalBasisAt F x B (bivectorIndex3 j).1) =
+      (conformalBasisAt F x B (Tensor.LinearAlgebra.bivectorIndex3 i).1)
+      (conformalBasisAt F x B (Tensor.LinearAlgebra.bivectorIndex3 i).2)
+      (conformalBasisAt F x B (Tensor.LinearAlgebra.bivectorIndex3 j).2)
+      (conformalBasisAt F x B (Tensor.LinearAlgebra.bivectorIndex3 j).1) =
       Real.exp (-(2 * F x)) * (R i j + K i j) := by
     simp only [conformalBasisAt_apply]
     rw [curvature_smul_four, full_conformal_curvature, ← mul_assoc, exp_four_normalization]

@@ -96,7 +96,7 @@ theorem geometric_cutoff_record_collar_point_edist_le {H : ObservedHistory.{u}} 
 theorem rfcB {H : ObservedHistory.{u}} {pp : CutoffParameters}
     {i : Fin H.eventCount} (R : GeometricCutoffRecord H i pp)
     (b : (H.event i).RetainedBoundaryIndex) {Dc : ℝ}
-    (hlink : linkedCanonicalWindow_O2 (R.static b)) (hacc : pp.modelAccuracy ≤ 3 / 4)
+    (hlink : LongTime.linkedCanonicalWindow (R.static b)) (hacc : pp.modelAccuracy ≤ 3 / 4)
     (hDc : StandardCap.transitionEnd + 2 ≤ Dc)
     (hD : StandardCap.transitionEnd + 3 < pp.modelRadius) :
     ∀ c : neckRetainedCollar (R.static b).delta, c.1.2 ≤ 1 →

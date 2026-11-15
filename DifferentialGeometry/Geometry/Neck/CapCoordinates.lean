@@ -57,7 +57,7 @@ theorem standardCapAngle_eq_angle (r : ℝ) :
     rw [standardCapEta_eq_smoothTransition]
     congr 1
     simp only [standardCapA0,
-      DifferentialGeometry.RicciFlow.StandardCap.transitionStart,
+      RicciFlow.Surgery.Topology.standardCapA0,
       DifferentialGeometry.RicciFlow.StandardCap.transitionEnd]
     ring
   simp only [standardCapAngle, DifferentialGeometry.RicciFlow.StandardCap.angle, one_div]
@@ -103,7 +103,7 @@ theorem standardCapConformalCoordinate_eq_conformalCoordinate (r : Ioi (0 : ℝ)
   simp only [standardCapConformalCoordinate,
     DifferentialGeometry.Geometry.Coordinates.conformalCoordinate, standardCapL,
     standardCapA0, DifferentialGeometry.RicciFlow.StandardCap.transitionEnd,
-    DifferentialGeometry.RicciFlow.StandardCap.transitionStart, div_eq_mul_inv]
+    RicciFlow.Surgery.Topology.standardCapA0, div_eq_mul_inv]
   simp only [standardCapWarp_eq_warpingFunction]
   rw [intervalIntegral.integral_const_mul]
 

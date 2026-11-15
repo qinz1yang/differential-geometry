@@ -53,7 +53,7 @@ theorem StrongNeck.axialReflection_map_ne (nk : StrongNeck S eps x t) :
     have hpt : nk.axialReflection.map (nk.center, (1 : ℝ)) = nk.map (nk.center, (1 : ℝ)) := by
       rw [h]
     rwa [StrongNeck.axialReflection_map, PartialDiffeomorph.trans_apply,
-      cylinderAxialReflection_apply] at hpt
+      Geometry.Neck.cylinderAxialReflection_apply] at hpt
   have hinj : (nk.center, (-1 : ℝ)) = (nk.center, (1 : ℝ)) := by
     have h2 : nk.map.invFun (nk.map (nk.center, (-1 : ℝ))) =
         nk.map.invFun (nk.map (nk.center, (1 : ℝ))) := by rw [hkey]
@@ -68,15 +68,15 @@ section ReflectionObstruction
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem not_cylinderCoOriented_of_map_eq_axialReflection (nk : StrongNeck S eps x t)
-    {Ψ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞}
-    (h : nk.axialReflection.map = Ψ.trans nk.map) : ¬ CylinderCoOriented Ψ := by
+    {Ψ : PartialDiffeomorph Geometry.Neck.CylinderModel Geometry.Neck.CylinderModel Cylinder Cylinder ∞}
+    (h : nk.axialReflection.map = Ψ.trans nk.map) : ¬ Geometry.Neck.CylinderCoOriented Ψ := by
   have hsource : (nk.axialReflection.map).source = (Ψ.trans nk.map).source :=
-    congrArg (fun Φ : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞ => Φ.source) h
-  have hmap : Ψ.trans nk.map = cylinderAxialReflection.trans nk.map := by
+    congrArg (fun Φ : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞ => Φ.source) h
+  have hmap : Ψ.trans nk.map = Geometry.Neck.cylinderAxialReflection.trans nk.map := by
     rw [← h, StrongNeck.axialReflection_map]
-  have hfun : ∀ z : Cylinder, nk.map (Ψ z) = nk.map (cylinderAxialReflection z) := by
+  have hfun : ∀ z : Cylinder, nk.map (Ψ z) = nk.map (Geometry.Neck.cylinderAxialReflection z) := by
     intro z
-    have hpt : (Ψ.trans nk.map) z = (cylinderAxialReflection.trans nk.map) z := by rw [hmap]
+    have hpt : (Ψ.trans nk.map) z = (Geometry.Neck.cylinderAxialReflection.trans nk.map) z := by rw [hmap]
     rwa [PartialDiffeomorph.trans_apply, PartialDiffeomorph.trans_apply] at hpt
   have hsrc0 : (nk.center, (0 : ℝ)) ∈ (nk.axialReflection.map).source :=
     nk.axialReflection.mem_source_of_abs_lt_inv (by rw [abs_zero]; exact inv_pos.mpr nk.eps_pos)
@@ -86,15 +86,15 @@ theorem not_cylinderCoOriented_of_map_eq_axialReflection (nk : StrongNeck S eps 
   have h0mem : (0 : ℝ) ∈ Set.Ioo (-eps⁻¹) eps⁻¹ :=
     ⟨by linarith [inv_pos.mpr nk.eps_pos], inv_pos.mpr nk.eps_pos⟩
   have hev : ∀ᶠ a in 𝓝 (0 : ℝ),
-      Ψ (nk.center, a) = cylinderAxialReflection (nk.center, a) := by
+      Ψ (nk.center, a) = Geometry.Neck.cylinderAxialReflection (nk.center, a) := by
     refine Filter.eventually_of_mem (Filter.inter_mem hwin (isOpen_Ioo.mem_nhds h0mem))
       fun a ha => ?_
     obtain ⟨hsrc, haIoo⟩ := ha
     have hsource_pt : (nk.center, a) ∈ (Ψ.trans nk.map).source := hsource ▸ hsrc
     rw [PartialDiffeomorph.trans_source] at hsource_pt
     obtain ⟨_, htarget⟩ := hsource_pt
-    have hrefl : cylinderAxialReflection (nk.center, a) ∈ nk.map.source := by
-      rw [cylinderAxialReflection_apply]
+    have hrefl : Geometry.Neck.cylinderAxialReflection (nk.center, a) ∈ nk.map.source := by
+      rw [Geometry.Neck.cylinderAxialReflection_apply]
       have h1 := nk.one_lt_inv_eps
       refine nk.domain ⟨trivial, ?_⟩
       constructor <;> linarith [haIoo.1, haIoo.2, h1]
@@ -106,7 +106,7 @@ theorem not_cylinderCoOriented_of_map_eq_axialReflection (nk : StrongNeck S eps 
     have hpt : (nk.center, (0 : ℝ)) ∈ (Ψ.trans nk.map).source := hsource ▸ hsrc0
     rw [PartialDiffeomorph.trans_source] at hpt
     exact hpt.1
-  exact not_cylinderCoOriented_of_eventuallyEq_axialReflection hmem hev
+  exact Geometry.Neck.not_cylinderCoOriented_of_eventuallyEq_axialReflection hmem hev
 
 end ReflectionObstruction
 
@@ -115,11 +115,11 @@ section PositiveInstance
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem StrongNeck.axialReflection_map_symm_apply (nk : StrongNeck S eps x t) {w : M}
     (hw : w ∈ nk.map.target) :
-    nk.axialReflection.map.symm w = cylinderAxialReflection.symm (nk.map.symm w) := by
+    nk.axialReflection.map.symm w = Geometry.Neck.cylinderAxialReflection.symm (nk.map.symm w) := by
   have hsrc : nk.map.symm w ∈ nk.map.source := nk.map.map_target' hw
   rw [StrongNeck.axialReflection_map]
   conv_lhs => rw [← nk.map.right_inv' hw]
-  exact PartialDiffeomorph.trans_symm_apply cylinderAxialReflection nk.map hsrc
+  exact PartialDiffeomorph.trans_symm_apply Geometry.Neck.cylinderAxialReflection nk.map hsrc
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem StrongNeck.axialReflection_transition_axial_fderiv_flip {nk₀ nk₁ : StrongNeck S eps x t}
@@ -136,7 +136,7 @@ theorem StrongNeck.axialReflection_transition_axial_fderiv_flip {nk₀ nk₁ : S
   have hev : (fun a : ℝ => (nk₁.axialReflection.map.symm (nk₀.map (z.1, a))).2) =ᶠ[𝓝 z.2]
       fun a : ℝ => -(nk₁.map.symm (nk₀.map (z.1, a))).2 := by
     refine Filter.eventually_of_mem hpre fun a ha => ?_
-    simp only [StrongNeck.axialReflection_map_symm_apply nk₁ ha, cylinderAxialReflection_symm_apply]
+    simp only [StrongNeck.axialReflection_map_symm_apply nk₁ ha, Geometry.Neck.cylinderAxialReflection_symm_apply]
   have hval : (fderiv ℝ (fun a : ℝ => -(nk₁.map.symm (nk₀.map (z.1, a))).2) z.2) 1 =
       -(fderiv ℝ (fun a : ℝ => (nk₁.map.symm (nk₀.map (z.1, a))).2) z.2) 1 := by
     have hfun : (fun a : ℝ => -(nk₁.map.symm (nk₀.map (z.1, a))).2) =

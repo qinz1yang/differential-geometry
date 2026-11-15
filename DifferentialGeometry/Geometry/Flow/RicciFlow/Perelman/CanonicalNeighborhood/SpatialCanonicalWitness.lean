@@ -50,7 +50,7 @@ structure SpatialLocalCap (g : SmoothRiemannianMetric ThreeSpaceModel M) (eps : 
   center_inside : x ∈ interior core.carrier
   coreModel : CapCore core.carrier
   tube : Set M
-  tubeMap : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞
+  tubeMap : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞
   tube_domain : Set.univ ×ˢ Set.Icc (0 : ℝ) 1 ⊆ tubeMap.source
   tube_eq : tubeMap '' (Set.univ ×ˢ Set.Icc (0 : ℝ) 1) = tube
   union_eq : U = core.carrier ∪ tube

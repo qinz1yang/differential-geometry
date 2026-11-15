@@ -529,7 +529,7 @@ omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
 
 omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [IsManifold ThreeSpaceModel ∞ N] [T2Space N]
   [SigmaCompactSpace N] in
-private theorem axial_fderiv_trans_eq (m₀ m₁ : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder N ∞)
+private theorem axial_fderiv_trans_eq (m₀ m₁ : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder N ∞)
     (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞) {z : Cylinder} (hz : z ∈ m₀.source)
     (hzs : m₀ z ∈ e.source) :
     fderiv ℝ (fun a : ℝ => ((m₁.trans e).symm ((m₀.trans e) (z.1, a))).2) z.2 1 =

@@ -36,7 +36,7 @@ universe u
 private theorem exists_homeomorph_annular_end
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [T2Space M]
-    (ann : ℕ → PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
+    (ann : ℕ → PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)
     (eta : ℕ → Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (F : ℕ → Cylinder → M)
     (hsource : ∀ n, univ ×ˢ Icc (0 : ℝ) 1 ⊆ (ann n).source)
     (hleft : ∀ n p, ann n (p, 0) = F n (p, 0))
@@ -575,7 +575,7 @@ private theorem exists_restricted_completion_endpoint
   have hupper : ∃ C : ℝ, 0 < C ∧ ∀ᶠ n in atTop,
       metricScalarAt g (γ (t n) : M) * (b - (t n : ℝ)) ^ 2 ≤ C := by
     obtain ⟨delta, hdelta, hcompactBall, hcoverBall⟩ := hball
-    obtain ⟨C, hC, hbound⟩ := exists_scalar_distance_upper_bound_of_convergent_neck_separators
+    obtain ⟨C, hC, hbound⟩ := Geometry.Neck.exists_scalar_distance_upper_bound_of_convergent_neck_separators
       (g.restrictOpen W) hmetricW hsecW hmissingW hdelta hcompactBall hcoverBall havoid
       hA hregion hKnhds hfrontNecks hcentersT hscalar
     refine ⟨C, hC, ?_⟩
@@ -606,7 +606,7 @@ private theorem exists_restricted_completion_endpoint
         DifferentialGeometry.Toponogov.limitingRadialAngle len (fun i => ray i) i j := rfl
     refine ⟨K, hK, ?_⟩
     let _ := K.metricSpace
-    have htb := totallyBounded_limiting_directions_of_convergent_neck_separators
+    have htb := Geometry.Neck.totallyBounded_limiting_directions_of_convergent_neck_separators
       (g.restrictOpen W) hmetricW hsecW hmissingW hcompactBall hcoverBall havoid
       hA hregion hKnhds hfrontNecks hcentersT hscalar
       (Eventually.of_forall (fun n => hc.trans_le (hquantW n (γ (t n)) (hcenters n))))
@@ -658,7 +658,7 @@ theorem exists_spatialNeck_sequence_with_punctured_completion
             LocallyFinite (fun n =>
               (nk n).map '' (univ ×ˢ Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹)) ∧
             ∃ eta : ℕ → Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
-              ∃ Ψ : ℕ → PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞,
+              ∃ Ψ : ℕ → PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞,
                 (∀ n, (univ ×ˢ Icc (0 : ℝ) 1 ⊆ (Ψ n).source) ∧
                   (∀ p, Ψ n (p, 0) = (nk n).map (p, 0)) ∧
                   (∀ p, Ψ n (p, 1) = (nk (n + 1)).map (eta n p, 0)) ∧
@@ -865,7 +865,7 @@ theorem exists_spatialNeck_sequence_with_punctured_completion
     apply le_trans _ hh
     nlinarith only [mul_le_mul_of_nonneg_left hquarter (sq_nonneg alpha⁻¹)]
   obtain ⟨t, nk, _ht0, hmono, hlim, hstep, _hcover, hgraph, hdisjoint, eta, ann, hannuli, hsep, hinterior, hinter, hseam⟩ :=
-    exists_spatialNeck_sequence_along_isometric_curve metric har (by linarith only [hsmall]) curve hcurve
+    Geometry.Neck.exists_spatialNeck_sequence_along_isometric_curve metric har (by linarith only [hsmall]) curve hcurve
       (fun tau => (hgood (incl tau) tau.property.1).map
         (fun nk => nk.mono (by linarith only [ha]) (by linarith only [hsmall]))) hquant'
   have htend : Tendsto (incl ∘ t) atTop

@@ -40,22 +40,22 @@ universe u
 theorem ckErr_one_eq_raw (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (g : SmoothRiemannianMetric (𝓡 3) N) (F : H.Carrier → N) (j : ℕ) (p : H.Carrier) :
-    ckErr H g 1 F j p = tensor0SFiberNorm H.metric p (2 + j)
+    LongTime.metricPullbackError H g 1 F j p = tensor0SFiberNorm H.metric p (2 + j)
       (iteratedMetricCovariantDerivative H.metric 2 (Geometry.Metric.Pullback.rawPullbackError g H.metric F) j p) := by
-  unfold ckErr Geometry.Metric.Pullback.rawPullbackError
+  unfold LongTime.metricPullbackError Geometry.Metric.Pullback.rawPullbackError
   simp only [one_smul]
 
 theorem ckErr_eq_scale (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (g : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (hc : 0 < c) (F : H.Carrier → N) (j : ℕ)
     (p : H.Carrier) :
-    ckErr H g c F j p = ckErr H (scaleMetric c hc g) 1 F j p := by
+    LongTime.metricPullbackError H g c F j p = LongTime.metricPullbackError H (scaleMetric c hc g) 1 F j p := by
   have h : ∀ q : H.Carrier, c • localPullInner (I := 𝓡 3) g F q =
       (1 : ℝ) • localPullInner (I := 𝓡 3) (scaleMetric c hc g) F q := by
     intro q
     ext v w
     simp [localPullInner_apply, scaleMetric_inner]
-  unfold ckErr
+  unfold LongTime.metricPullbackError
   simp only [h]
 
 def isoDiffeo {H H' : FiniteVolumeHyperbolicModel.{u}} (e : H.Carrier ≃ H'.Carrier)
@@ -75,7 +75,7 @@ theorem ckErr_comp_isometry_source (H H' : FiniteVolumeHyperbolicModel.{u})
     (hφ : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U')
     (hinj : ∀ y ∈ U', Function.Injective (mfderiv (𝓡 3) (𝓡 3) φ y))
     (c : ℝ) (hc : 0 < c) (j : ℕ) (p : H.Carrier) (hp : e p ∈ U') :
-    ckErr H gN c (fun q => φ (e q)) j p = ckErr H' gN c φ j (e p) := by
+    LongTime.metricPullbackError H gN c (fun q => φ (e q)) j p = LongTime.metricPullbackError H' gN c φ j (e p) := by
   have hinf : (∞ : WithTop ℕ∞) ≠ 0 := by decide
   rw [ckErr_eq_scale H gN c hc, ckErr_eq_scale H' gN c hc]
   set g := scaleMetric c hc gN

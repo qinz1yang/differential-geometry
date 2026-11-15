@@ -313,7 +313,7 @@ theorem det_fderiv_cornerOne_pos {a b β β' : ℝ} (hab : a < b) (hb : b ≤ 1)
     (σ.contDiffAt_angleCornerOne a b β β' hz1 hz2 hψ hpos1 hpos2).differentiableAt (by simp)
   have hργ : ∀ᶠ t in 𝓝 (0 : ℝ), ‖circ σ.vertexOne z t - σ.vertexOne‖ = ‖z - σ.vertexOne‖ :=
     Eventually.of_forall fun t => norm_circ_sub _ _ _
-  have key := det_fderiv_polar (c := ((3 / 2 : ℝ) : ℂ))
+  have key := Analysis.det_fderiv_polar (c := ((3 / 2 : ℝ) : ℂ))
     (S := innerRadial σ.p₁ a b σ.radOne) (ρ := fun u => ‖u - σ.vertexOne‖)
     (Θ := σ.angleCornerOne a b β β') (N := z - σ.vertexOne) hSd hρ hΘd
     (hasDerivAt_circ σ.vertexOne z) (circ_zero _ _) hργ hΘγ (hasDerivAt_norm_ray z σ.vertexOne)
@@ -538,7 +538,7 @@ theorem det_fderiv_cornerTwo_pos {a b β β' : ℝ} (hab : a < b) (hb : b ≤ 1)
     (σ.contDiffAt_angleCornerTwo a b β β' hz2 hz0 hψ hpos2 hpos0).differentiableAt (by simp)
   have hργ : ∀ᶠ t in 𝓝 (0 : ℝ), ‖circ σ.vertexTwo z t - σ.vertexTwo‖ = ‖z - σ.vertexTwo‖ :=
     Eventually.of_forall fun t => norm_circ_sub _ _ _
-  have key := det_fderiv_polar (c := ((-(3 / 2) : ℝ) : ℂ))
+  have key := Analysis.det_fderiv_polar (c := ((-(3 / 2) : ℝ) : ℂ))
     (S := innerRadial σ.p₂ a b σ.radTwo) (ρ := fun u => ‖u - σ.vertexTwo‖)
     (Θ := σ.angleCornerTwo a b β β') (N := z - σ.vertexTwo) hSd hρ hΘd
     (hasDerivAt_circ σ.vertexTwo z) (circ_zero _ _) hργ hΘγ (hasDerivAt_norm_ray z σ.vertexTwo)
@@ -801,7 +801,7 @@ theorem det_fderiv_cornerThree_pos {a b w δ : ℝ} (hab : a < b) (hb : b ≤ 1 
     exact h
   have hγ := hasDerivAt_circ 0 z
   rw [sub_zero] at hγ
-  have key := det_fderiv_polar (c := ((0 : ℝ) : ℂ))
+  have key := Analysis.det_fderiv_polar (c := ((0 : ℝ) : ℂ))
     (S := outerRadial σ.p₃ a b σ.radThree) (ρ := fun u : ℂ => ‖u‖)
     (Θ := σ.angleCornerThree a b w δ) (N := z) hSd hρ hΘd hγ (circ_zero _ _) hργ hΘγ hρN
     (hasDerivAt_comp_ray hΘd)

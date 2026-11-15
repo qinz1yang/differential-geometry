@@ -40,17 +40,17 @@ theorem mem_algebraicCurvatureOperatorNonnegativeCone_iff_forall_sectionalNonneg
       Module.finBasisOfFinrankEq Real (TangentSpace I x) hdim
     let z : Fin 3 → Real := fun i =>
       ∑ k : Fin n, c k *
-        (basis.repr (v k) (DimensionThree.bivectorIndex3 i).1 *
-          basis.repr (w k) (DimensionThree.bivectorIndex3 i).2 -
-          basis.repr (v k) (DimensionThree.bivectorIndex3 i).2 *
-            basis.repr (w k) (DimensionThree.bivectorIndex3 i).1)
+        (basis.repr (v k) (Tensor.LinearAlgebra.bivectorIndex3 i).1 *
+          basis.repr (w k) (Tensor.LinearAlgebra.bivectorIndex3 i).2 -
+          basis.repr (v k) (Tensor.LinearAlgebra.bivectorIndex3 i).2 *
+            basis.repr (w k) (Tensor.LinearAlgebra.bivectorIndex3 i).1)
     obtain ⟨a₀, b₀, hab₀⟩ := exteriorPower.exists_wedge_coordinates z
     have hpair (i : Fin 3) :
-        exteriorPower.pairIndex i = DimensionThree.bivectorIndex3 i := by
-      fin_cases i <;> simp [exteriorPower.pairIndex, DimensionThree.bivectorIndex3]
+        exteriorPower.pairIndex i = Tensor.LinearAlgebra.bivectorIndex3 i := by
+      fin_cases i <;> simp [exteriorPower.pairIndex, Tensor.LinearAlgebra.bivectorIndex3]
     have hab : ∀ i : Fin 3,
-        a₀ (DimensionThree.bivectorIndex3 i).1 * b₀ (DimensionThree.bivectorIndex3 i).2 -
-          a₀ (DimensionThree.bivectorIndex3 i).2 * b₀ (DimensionThree.bivectorIndex3 i).1 = z i := by
+        a₀ (Tensor.LinearAlgebra.bivectorIndex3 i).1 * b₀ (Tensor.LinearAlgebra.bivectorIndex3 i).2 -
+          a₀ (Tensor.LinearAlgebra.bivectorIndex3 i).2 * b₀ (Tensor.LinearAlgebra.bivectorIndex3 i).1 = z i := by
       intro i
       simpa only [hpair i] using hab₀ i
     let a : TangentSpace I x := basis.equivFun.symm a₀

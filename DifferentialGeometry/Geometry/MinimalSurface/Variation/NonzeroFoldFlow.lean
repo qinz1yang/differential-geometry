@@ -458,7 +458,7 @@ private theorem fold_meanTrace_of_harmonic_conformal
     (N) gN g F hFinterior hmetric z (htension z z.property)
   dsimp only [gN] at htrace
   have hb : ImmersedDiskDivergence.gramB g F z = 0 := (hconf z z.property).1
-  have hac : ImmersedDiskDivergence.gramA g F z =
+  have hac : Geometry.diskMapConformalCoefficient g F z =
       ImmersedDiskDivergence.gramC g F z := (hconf z z.property).2
   unfold ImmersedDiskDivergence.inducedMeanTrace
   simp only [hb, ← hac, mul_zero, zero_smul, sub_zero, ← smul_add, htrace, smul_zero]

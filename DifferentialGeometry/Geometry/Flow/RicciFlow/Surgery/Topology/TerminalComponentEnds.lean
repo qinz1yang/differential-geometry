@@ -53,12 +53,12 @@ theorem exists_smooth_saved_end_decomposition_on_noncompact_component :
           {x : U | metricScalarAt g x ≤ A} ⊆ interior K ∧
           {x : U | metricScalarAt g x ≤ ((D.parameters.protectedRadius D.endTime)^2)⁻¹}
             ⊆ interior K ∧
-          (∀ i, ContMDiffOn CylinderModel ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
+          (∀ i, ContMDiffOn Geometry.Neck.CylinderModel ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
             InjOn (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
             IsProperMap (fun z : Sphere 2 × ℝ≥0 => Θ i (z.1, z.2.val)) ∧
             (let V : TopologicalSpace.Opens Cylinder :=
               ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-             IsSmoothEmbedding CylinderModel ThreeSpaceModel ∞ (fun z : V => Θ i z)) ∧
+             IsSmoothEmbedding Geometry.Neck.CylinderModel ThreeSpaceModel ∞ (fun z : V => Θ i z)) ∧
             Θ i '' (univ ×ˢ Ici (0 : ℝ)) ∩ K = range (fun z => Θ i (z, 0)) ∧
             (∀ B : ℝ, ∃ T : ℝ≥0, ∀ (z : Sphere 2) (t : ℝ≥0),
               T ≤ t → B < metricScalarAt g (Θ i (z, t.val))) ∧
@@ -86,7 +86,7 @@ theorem exists_smooth_saved_end_decomposition_on_noncompact_component :
             ∀ z : Sphere 2 × symmetricOpenInterval (collar i).radius,
               0 ≤ z.2.val → (collar i).toFun z = Θ i (z.1, z.2.val) := by
   obtain ⟨η, hη, hproduce⟩ :=
-    exists_spatial_neck_smooth_saved_end_decomposition_covering_scalar_sublevel_tolerance.{u, v}
+    Geometry.Neck.exists_spatial_neck_smooth_saved_end_decomposition_covering_scalar_sublevel_tolerance.{u, v}
   refine ⟨η, hη, ?_⟩
   intro D δ ε A C Λ hδη hδε hA hC y hy hnoncompact U g ι _ point neck level W
     hW hreg hlow hprotected hupper hlevel hpair hfront hexterior

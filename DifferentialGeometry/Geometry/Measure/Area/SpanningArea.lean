@@ -39,7 +39,7 @@ open DifferentialGeometry.RicciFlow.Extinction.Width
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private def annulusParameter (z : annulusRectangle) : Annulus :=
+private def annulusParameter (z : Analysis.unitSquare) : Annulus :=
   (⟨z.1.re, z.2.1⟩, (z.1.im : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))
 
 private theorem annulusParameter_lipschitz : LipschitzWith 1 annulusParameter := by
@@ -58,11 +58,11 @@ private theorem annulusParameter_lipschitz : LipschitzWith 1 annulusParameter :=
         simpa only [Real.norm_eq_abs, dist_eq_norm, Complex.sub_im] using
           Complex.abs_im_le_norm (z.1 - w.1)
 
-private theorem annulusRectangle_convex : Convex ℝ annulusRectangle :=
+private theorem annulusRectangle_convex : Convex ℝ Analysis.unitSquare :=
   ((convex_Icc (0 : ℝ) 1).linear_preimage Complex.reLm).inter
     ((convex_Icc (0 : ℝ) 1).linear_preimage Complex.imLm)
 
-private theorem annulusRectangle_compact : IsCompact annulusRectangle := by
+private theorem annulusRectangle_compact : IsCompact Analysis.unitSquare := by
   change IsCompact (Icc (0 : ℝ) 1 ×ℂ Icc (0 : ℝ) 1)
   exact Metric.isCompact_of_isClosed_isBounded (isClosed_Icc.reProdIm isClosed_Icc)
     (isCompact_Icc.isBounded.reProdIm isCompact_Icc.isBounded)
@@ -969,7 +969,7 @@ private theorem integrable_parametricJacobian_compact_convex
 
 omit [CompactSpace Q] [T2Space Q] in
 private theorem annulusExtension_continuousOn (u : C(Annulus, Q)) :
-    ContinuousOn (annulusExtension u) annulusRectangle := by
+    ContinuousOn (annulusExtension u) Analysis.unitSquare := by
   apply continuousOn_iff_continuous_domRestrict.mpr
   exact (u.continuous.comp annulusParameter_lipschitz.continuous).congr
     (fun z => (annulusExtension_agrees u z.2).symm)
@@ -977,7 +977,7 @@ private theorem annulusExtension_continuousOn (u : C(Annulus, Q)) :
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace Q] [T2Space Q] in
 private theorem annulusExtension_metric_lipschitz (g : SmoothRiemannianMetric I Q)
     (u : LipschitzAnnulus g) :
-    ∃ L : ℝ≥0, ∀ z ∈ annulusRectangle, ∀ w ∈ annulusRectangle,
+    ∃ L : ℝ≥0, ∀ z ∈ Analysis.unitSquare, ∀ w ∈ Analysis.unitSquare,
       riemannianEDistOf g (annulusExtension u.map z) (annulusExtension u.map w) ≤
         (L : ℝ≥0∞) * edist z w := by
   obtain ⟨L, hL⟩ := u.isLipschitz
@@ -986,7 +986,7 @@ private theorem annulusExtension_metric_lipschitz (g : SmoothRiemannianMetric I 
   have h := hL (annulusParameter ⟨z, hz⟩) (annulusParameter ⟨w, hw⟩)
   apply h.trans
   apply mul_le_mul' le_rfl
-  have hq := annulusParameter_lipschitz (⟨z, hz⟩ : annulusRectangle) ⟨w, hw⟩
+  have hq := annulusParameter_lipschitz (⟨z, hz⟩ : Analysis.unitSquare) ⟨w, hw⟩
   simp only [ENNReal.coe_one, one_mul] at hq
   convert! hq using 1
 
@@ -1163,8 +1163,8 @@ theorem LipschitzDisk.integrable_jacobian (g : SmoothRiemannianMetric I Q)
 omit connectedQ in
 theorem LipschitzAnnulus.integrable_jacobian (g : SmoothRiemannianMetric I Q)
     (u : LipschitzAnnulus g) :
-    IntegrableOn (parametricJacobian g (annulusExtension u.map) annulusRectangle)
-      annulusRectangle := by
+    IntegrableOn (parametricJacobian g (annulusExtension u.map) Analysis.unitSquare)
+      Analysis.unitSquare := by
   exact integrable_parametricJacobian_compact_convex g (annulusExtension u.map)
     annulusRectangle_compact annulusRectangle_convex (annulusExtension_continuousOn u.map)
     (annulusExtension_metric_lipschitz g u)
@@ -1188,12 +1188,12 @@ omit connectedQ in
 theorem annulusArea_finite_decomposition (g : SmoothRiemannianMetric I Q)
     (u : LipschitzAnnulus g) {ι : Type*} [Fintype ι] (s : ι → Set ℂ)
     (hs : ∀ i, MeasurableSet (s i))
-    (hcover : annulusRectangle = ⋃ i, s i)
+    (hcover : Analysis.unitSquare = ⋃ i, s i)
     (hdisj : ∀ i j, i ≠ j → volume (s i ∩ s j) = 0) :
     annulusArea g u.map = ∑ i, ∫ z in s i,
-      parametricJacobian g (annulusExtension u.map) annulusRectangle z := by
+      parametricJacobian g (annulusExtension u.map) Analysis.unitSquare z := by
   have hi : IntegrableOn
-      (parametricJacobian g (annulusExtension u.map) annulusRectangle) (⋃ i, s i) := by
+      (parametricJacobian g (annulusExtension u.map) Analysis.unitSquare) (⋃ i, s i) := by
     rw [← hcover]
     exact u.integrable_jacobian g
   have h := integral_iUnion_ae (fun i => (hs i).nullMeasurableSet)
@@ -1238,15 +1238,15 @@ theorem parametricJacobian_ae_eq_riemannianAreaDensity_of_convex
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] [TopologicalSpace Q]
   [ChartedSpace H Q] [IsManifold I ∞ Q] finiteDimensionalE boundarylessI t2Q compactQ connectedQ in
 private theorem ae_annulusRectangle_interior :
-    ∀ᵐ z ∂volume.restrict annulusRectangle, z ∈ interior annulusRectangle := by
-  have hfront : volume (frontier annulusRectangle) = 0 :=
+    ∀ᵐ z ∂volume.restrict Analysis.unitSquare, z ∈ interior Analysis.unitSquare := by
+  have hfront : volume (frontier Analysis.unitSquare) = 0 :=
     annulusRectangle_convex.addHaar_frontier volume
-  have hdiff : volume (annulusRectangle \ interior annulusRectangle) = 0 := by
+  have hdiff : volume (Analysis.unitSquare \ interior Analysis.unitSquare) = 0 := by
     refine measure_mono_null ?_ hfront
     intro z hz
     rw [frontier, annulusRectangle_compact.isClosed.closure_eq]
     exact hz
-  have h : ∀ᵐ z ∂volume, z ∉ annulusRectangle \ interior annulusRectangle := by
+  have h : ∀ᵐ z ∂volume, z ∉ Analysis.unitSquare \ interior Analysis.unitSquare := by
     rw [ae_iff]
     simpa only [not_not, Set.ofPred_mem_eq] using hdiff
   filter_upwards [ae_restrict_mem annulusRectangle_compact.isClosed.measurableSet,
@@ -1255,7 +1255,7 @@ private theorem ae_annulusRectangle_interior :
 
 omit finiteDimensionalE boundarylessI t2Q compactQ connectedQ in
 private theorem annulusArea_eq_riemannianArea (g : SmoothRiemannianMetric I Q) (u : Annulus → Q) :
-    annulusArea g u = Geometry.riemannianArea g (annulusExtension u) annulusRectangle := by
+    annulusArea g u = Geometry.riemannianArea g (annulusExtension u) Analysis.unitSquare := by
   rw [annulusArea, Geometry.riemannianArea]
   refine integral_congr_ae ?_
   filter_upwards [ae_annulusRectangle_interior] with z hz
@@ -1514,7 +1514,7 @@ private theorem nearby_loop_annulus_standardModel_transport
         (Geometry.cylinderLift Φgeo) z]
       refine (Geometry.riemannianAreaDensity_congr g ?_).symm
       filter_upwards [isOpen_interior.mem_nhds hz] with w hw
-      have hwmem : w ∈ annulusRectangle := interior_subset hw
+      have hwmem : w ∈ Analysis.unitSquare := interior_subset hw
       rw [annulusExtension_agrees A.map hwmem,
         hA ⟨w.re, hwmem.1⟩ (w.im : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle), hΦgeop, Geometry.cylinderLift,
         hΦgeop]

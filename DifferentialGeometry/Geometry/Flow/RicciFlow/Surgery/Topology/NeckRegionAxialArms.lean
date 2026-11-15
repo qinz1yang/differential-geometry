@@ -26,7 +26,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem exists_minimizingArm_of_edist_ne_top (g : SmoothRiemannianMetric ThreeSpaceModel M)
     (hg : RiemannianMetricComplete g) {x y : M} (hxy : x ≠ y)
     (hfin : riemannianEDistOf g x y ≠ ⊤) :
-    ∃ a : MinimizingArm g x, a.length = metricDistance g x y ∧ a.point a.length = y := by
+    ∃ a : Topology.ThreeManifold.MinimizingArm g x, a.length = metricDistance g x y ∧ a.point a.length = y := by
   let C := connectedComponentOpen (I := ThreeSpaceModel) x
   have hyC : y ∈ (C : Set M) := by
     apply Geometry.Metric.edistOf_ball_subset_connCompOpen g x
@@ -93,14 +93,14 @@ theorem SpatialNeck.axial_metricDistance_bounds {g : SmoothRiemannianMetric Thre
     have h2 : ((z, 0) : Cylinder).2 = 0 := rfl
     exact ⟨mem_univ _, by constructor <;> linarith [h1.1, h1.2]⟩
   have hequiv : ∀ y ∈ riemannianClosedBallOf (nk.cylinder.metric 0) ((z, 0) : Cylinder) (6 * H),
-      ∀ v : TangentSpace CylinderModel y,
+      ∀ v : TangentSpace Geometry.Neck.CylinderModel y,
       (1 - eps) * (nk.cylinder.metric 0).inner y v v ≤
           (DifferentialGeometry.scaleMetric (metricScalarAt g x) nk.Q_pos g).inner (nk.map y)
-            (mfderiv CylinderModel ThreeSpaceModel (nk.map : Cylinder → M) y v)
-            (mfderiv CylinderModel ThreeSpaceModel (nk.map : Cylinder → M) y v) ∧
+            (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel (nk.map : Cylinder → M) y v)
+            (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel (nk.map : Cylinder → M) y v) ∧
         (DifferentialGeometry.scaleMetric (metricScalarAt g x) nk.Q_pos g).inner (nk.map y)
-            (mfderiv CylinderModel ThreeSpaceModel (nk.map : Cylinder → M) y v)
-            (mfderiv CylinderModel ThreeSpaceModel (nk.map : Cylinder → M) y v) ≤
+            (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel (nk.map : Cylinder → M) y v)
+            (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel (nk.map : Cylinder → M) y v) ≤
           (1 + eps) * (nk.cylinder.metric 0).inner y v v := by
     intro y hy v
     have hyU := hslab hy
@@ -216,7 +216,7 @@ private theorem axial_comparisonAngle_lower_bound {eps H a b c : ℝ}
 theorem SpatialNeck.exists_axial_minimizingArms {g : SmoothRiemannianMetric ThreeSpaceModel M}
     (hg : RiemannianMetricComplete g) {eps : ℝ} {x : M} (nk : SpatialNeck g eps x)
     {D : ℝ} (hD : 0 < D) (hDeps : 9 * D < eps⁻¹) :
-    ∃ (arms : Fin 2 → MinimizingArm g x) (ell : Fin 2 → ℝ),
+    ∃ (arms : Fin 2 → Topology.ThreeManifold.MinimizingArm g x) (ell : Fin 2 → ℝ),
       (∀ j, ell j ∈ Ioc 0 (arms j).length) ∧
       (∀ j, Real.sqrt (metricScalarAt g x) * ell j ∈ Icc D (2 * D)) ∧
       Real.arccos ((3 * eps - 1) / (1 + eps)) ≤ comparisonAngle (ell 0) (ell 1)
@@ -245,7 +245,7 @@ theorem SpatialNeck.exists_axial_minimizingArms {g : SmoothRiemannianMetric Thre
     refine nk.domain ⟨mem_univ _, abs_lt.mp (lt_of_le_of_lt hc ?_)⟩
     linarith only [hH, hHeps]
   have hzero : |(0 : ℝ)| ≤ 3 * D / 2 := by rw [abs_zero]; exact hH.le
-  have harm : ∀ j, ∃ a : MinimizingArm g x,
+  have harm : ∀ j, ∃ a : Topology.ThreeManifold.MinimizingArm g x,
       a.length = metricDistance g x (nk.map (nk.center, hgt j)) ∧
         a.point a.length = nk.map (nk.center, hgt j) := by
     intro j
@@ -290,7 +290,7 @@ theorem StrongNeck.exists_axial_minimizingArms {J : RealTimeInterval}
     {S : SolutionOn (I := ThreeSpaceModel) (M := M) J} {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S eps x t)
     (hg : RiemannianMetricComplete (S.base.metric t)) {D : ℝ} (hD : 0 < D)
     (hDeps : 9 * D < eps⁻¹) :
-    ∃ (arms : Fin 2 → MinimizingArm (S.base.metric t) x) (ell : Fin 2 → ℝ),
+    ∃ (arms : Fin 2 → Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) (ell : Fin 2 → ℝ),
       (∀ j, ell j ∈ Ioc 0 (arms j).length) ∧
       (∀ j, Real.sqrt (S.scalar t x) * ell j ∈ Icc D (2 * D)) ∧
       Real.arccos ((3 * eps - 1) / (1 + eps)) ≤ comparisonAngle (ell 0) (ell 1)

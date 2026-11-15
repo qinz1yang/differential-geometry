@@ -19,11 +19,11 @@ variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W]
 
 theorem finiteHorn_mem_range_of_mem_closure_subend (g : SmoothRiemannianMetric ThreeSpaceModel W)
-    (H : FiniteHorn g) (i : ℕ) {z : UniformSpace.Completion W}
+    (H : Geometry.Neck.FiniteHorn g) (i : ℕ) {z : UniformSpace.Completion W}
     (hz : z ∈ closure ((fun x : W => (x : UniformSpace.Completion W)) '' H.subend i))
     (hne : z ≠ H.endpoint) : z ∈ range (fun x : W => (x : UniformSpace.Completion W)) := by
   have hd : 0 < dist z H.endpoint := dist_pos.mpr hne
-  obtain ⟨j, hsmall⟩ := finiteHorn_subend_radial_small g H (half_pos hd)
+  obtain ⟨j, hsmall⟩ := Geometry.Neck.FiniteHorn.finiteHorn_subend_radial_small g H (half_pos hd)
   let K : Set W := H.tube.map '' (univ ×ˢ Icc (H.cutHeight j) (H.cutHeight i))
   have hK : IsCompact K := H.tube.isCompact_slab (H.cut_height_mem j).1 (H.cut_height_mem i).2
   have hKC : IsCompact ((fun x : W => (x : UniformSpace.Completion W)) '' K) :=
@@ -55,7 +55,7 @@ theorem finiteHorn_mem_range_of_mem_closure_subend (g : SmoothRiemannianMetric T
     linarith
 
 theorem finiteHorn_isCompact_radial_annulus (g : SmoothRiemannianMetric ThreeSpaceModel W)
-    (H : FiniteHorn g) (i : ℕ) {a : ℝ} (ha : 0 < a) :
+    (H : Geometry.Neck.FiniteHorn g) (i : ℕ) {a : ℝ} (ha : 0 < a) :
     IsCompact {x : W |
       (x : UniformSpace.Completion W) ∈
         closure ((fun y : W => (y : UniformSpace.Completion W)) '' H.subend i) ∧
@@ -65,7 +65,7 @@ theorem finiteHorn_isCompact_radial_annulus (g : SmoothRiemannianMetric ThreeSpa
       {z | a ≤ dist z H.endpoint}
   have hclosed : IsClosed {z : UniformSpace.Completion W | a ≤ dist z H.endpoint} :=
     isClosed_le continuous_const (continuous_id.dist continuous_const)
-  have hA : IsCompact A := (finiteHorn_isCompact_closure_subend g H i).inter_right hclosed
+  have hA : IsCompact A := (Geometry.Neck.FiniteHorn.finiteHorn_isCompact_closure_subend g H i).inter_right hclosed
   have hArange : A ⊆ range (fun x : W => (x : UniformSpace.Completion W)) := by
     intro z hz
     apply finiteHorn_mem_range_of_mem_closure_subend g H i hz.1
@@ -78,11 +78,11 @@ theorem finiteHorn_isCompact_radial_annulus (g : SmoothRiemannianMetric ThreeSpa
     hArange).mpr hA
 
 theorem finiteHorn_exists_isCompact_closedBall_endpoint (g : SmoothRiemannianMetric ThreeSpaceModel W)
-    (H : FiniteHorn g) :
+    (H : Geometry.Neck.FiniteHorn g) :
     ∃ r : ℝ, 0 < r ∧ IsCompact (Metric.closedBall H.endpoint r) := by
-  obtain ⟨delta, hdelta, hball⟩ := finiteHorn_ball_subset_subend g H 0
+  obtain ⟨delta, hdelta, hball⟩ := Geometry.Neck.FiniteHorn.finiteHorn_ball_subset_subend g H 0
   refine ⟨delta / 2, half_pos hdelta, ?_⟩
-  apply (finiteHorn_isCompact_closure_subend g H 0).of_isClosed_subset Metric.isClosed_closedBall
+  apply (Geometry.Neck.FiniteHorn.finiteHorn_isCompact_closure_subend g H 0).of_isClosed_subset Metric.isClosed_closedBall
   intro z hz
   change dist z H.endpoint ≤ delta / 2 at hz
   apply Metric.mem_closure_iff.mpr

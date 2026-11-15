@@ -1041,17 +1041,17 @@ theorem hamiltonIveyConvexMatrixRegionEuclidean_fiber_tangent
 
 def curvatureOperatorMatrixOfRicci (R : Fin 3 → Fin 3 → ℝ) :
     Matrix (Fin 3) (Fin 3) ℝ :=
-  fun i j => rm R (bivectorIndex3 i).1 (bivectorIndex3 i).2 (bivectorIndex3 j).2 (bivectorIndex3 j).1
+  fun i j => rm R (Tensor.LinearAlgebra.bivectorIndex3 i).1 (Tensor.LinearAlgebra.bivectorIndex3 i).2 (Tensor.LinearAlgebra.bivectorIndex3 j).2 (Tensor.LinearAlgebra.bivectorIndex3 j).1
 
 lemma curvatureOperatorReactionMatrix_eq_hamiltonIveyMatrixReaction
     (R : Fin 3 → Fin 3 → ℝ) (hR : ∀ i j, R i j = R j i) :
-    (fun i j : Fin 3 => -2 * Bsharp R (bivectorIndex3 i).1 (bivectorIndex3 i).2
-        (bivectorIndex3 j).2 (bivectorIndex3 j).1) =
+    (fun i j : Fin 3 => -2 * Bsharp R (Tensor.LinearAlgebra.bivectorIndex3 i).1 (Tensor.LinearAlgebra.bivectorIndex3 i).2
+        (Tensor.LinearAlgebra.bivectorIndex3 j).2 (Tensor.LinearAlgebra.bivectorIndex3 j).1) =
       hamiltonIveyMatrixReaction (curvatureOperatorMatrixOfRicci R) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [Bsharp, Bt, rm, curvatureOperatorMatrixOfRicci, hamiltonIveyMatrixReaction, Matrix.mul_apply,
-      Matrix.adjugate_apply, bivectorIndex3, kd, sc, Fin.sum_univ_three,
+      Matrix.adjugate_apply, Tensor.LinearAlgebra.bivectorIndex3, kd, sc, Fin.sum_univ_three,
       Matrix.det_fin_three, Matrix.updateRow_apply,
       hR] <;> ring
 

@@ -57,7 +57,7 @@ theorem exists_neckAlternatives_or_isCompact_of_survivor_maps :
             ENNReal.ofReal (max (2 * |C1|) C2 / Real.sqrt (metricScalarAt (h s) z))) ∨
         IsCompact (connectedComponent z) := by
   obtain ⟨D, hD, hcore⟩ :=
-    exists_neckAlternatives_or_isCompact_localPull_of_spatialCanonicalWitness.{u}
+    Geometry.Neck.exists_neckAlternatives_or_isCompact_localPull_of_spatialCanonicalWitness.{u}
   refine ⟨D, hD, ?_⟩
   intro H t R θ t₀ qs qW L hR eps C1 C2 hqs hL W h a ha f hf hinj hp hwit s hs hst₀ hreg z
     hcpt hlower hz hsmall

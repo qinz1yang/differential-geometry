@@ -908,7 +908,7 @@ theorem local_curvature_radius_gap_of_recent_cutoff_supply_with_witness_ceiling 
               ((((Ho n).recordsKRescale (hc n) (recordsK n) i hi).static b).neck.scale)⁻¹))) ∧
           (∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T)) :
-    localCurvatureRadiusGapWithWitnessCeiling F q (LongTime.p6FineEta ε) (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε))
+    ObservedHistory.localCurvatureRadiusGapWithSpatialCeilings F q (LongTime.p6FineEta ε) (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε))
       (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε))
       (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε)).toNNReal ε C1 C2 Ctime T₀ Qt := by
   obtain ⟨Phi, hPhi, hphi⟩ :=

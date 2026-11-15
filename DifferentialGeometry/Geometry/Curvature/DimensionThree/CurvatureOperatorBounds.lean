@@ -71,18 +71,18 @@ theorem curvatureOperatorLowerBoundAt_sqrt_normSq0S
       Real.sqrt (normSq0S (I := I) g x 4 A.1) := by
     intro i j
     have h := abs_component0S_le_sqrt_normSq0S (I := I) g basis hinv A.1
-      (slots4 (bivectorIndex3 i).1 (bivectorIndex3 i).2
-        (bivectorIndex3 j).2 (bivectorIndex3 j).1)
+      (slots4 (Tensor.LinearAlgebra.bivectorIndex3 i).1 (Tensor.LinearAlgebra.bivectorIndex3 i).2
+        (Tensor.LinearAlgebra.bivectorIndex3 j).2 (Tensor.LinearAlgebra.bivectorIndex3 j).1)
     change |rm04CompAt (I := I) basis A.1
-      (bivectorIndex3 i).1 (bivectorIndex3 i).2
-      (bivectorIndex3 j).2 (bivectorIndex3 j).1| ≤ _ at h
+      (Tensor.LinearAlgebra.bivectorIndex3 i).1 (Tensor.LinearAlgebra.bivectorIndex3 i).2
+      (Tensor.LinearAlgebra.bivectorIndex3 j).2 (Tensor.LinearAlgebra.bivectorIndex3 j).1| ≤ _ at h
     simpa only [rm04CompAt_apply, curvatureOperatorMatrixAt, tensor04StandardAt_apply] using h
   intro n c v w
   rw [algebraicCurvatureOperatorQuadraticEval_eq_bivectorQuad (I := I) x basis A c v w,
     algebraicCurvatureIdentityQuadraticEval_eq_bivectorNormSq (I := I) g x c v w basis horth]
   let b : Fin 3 → Real := fun i => ∑ k : Fin n, c k *
-    (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-      basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1)
+    (basis.repr (v k) (Tensor.LinearAlgebra.bivectorIndex3 i).1 * basis.repr (w k) (Tensor.LinearAlgebra.bivectorIndex3 i).2 -
+      basis.repr (v k) (Tensor.LinearAlgebra.bivectorIndex3 i).2 * basis.repr (w k) (Tensor.LinearAlgebra.bivectorIndex3 i).1)
   have hbound := matrix_quad_abs_le_of_component_bound
     (curvatureOperatorMatrixAt (I := I) x basis A) (Real.sqrt_nonneg _) hcomp b
   simp only [Fintype.card_fin, Nat.cast_ofNat] at hbound

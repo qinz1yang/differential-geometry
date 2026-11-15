@@ -703,8 +703,8 @@ private theorem regionSupportVector_sub
   simp only [matrixToEuclidean, curvatureOperatorMatrixAt]
   exact Tensor0SSpace.sub_apply 4 x (algebraicCurvatureTensorProjection (I := I) g x ν₁ : Tensor04At (I := I) (M := M) x)
     (algebraicCurvatureTensorProjection (I := I) g x ν₂ : Tensor04At (I := I) (M := M) x)
-    (vec4 (basisAt x (bivectorIndex3 ij.1).1) (basisAt x (bivectorIndex3 ij.1).2)
-      (basisAt x (bivectorIndex3 ij.2).2) (basisAt x (bivectorIndex3 ij.2).1))
+    (vec4 (basisAt x (Tensor.LinearAlgebra.bivectorIndex3 ij.1).1) (basisAt x (Tensor.LinearAlgebra.bivectorIndex3 ij.1).2)
+      (basisAt x (Tensor.LinearAlgebra.bivectorIndex3 ij.2).2) (basisAt x (Tensor.LinearAlgebra.bivectorIndex3 ij.2).1))
 
 omit [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M]
   [SigmaCompactSpace M] [T2Space M] in
@@ -875,8 +875,8 @@ private theorem fiberRegion_mem_iff_forall_normalDirections
       ext i j
       change tensor04StandardAt (I := I) (M := M)
         ((0 : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) : Tensor04At (I := I) (M := M) x)
-        (basisAt x (bivectorIndex3 i).1) (basisAt x (bivectorIndex3 i).2)
-        (basisAt x (bivectorIndex3 j).2) (basisAt x (bivectorIndex3 j).1) = 0
+        (basisAt x (Tensor.LinearAlgebra.bivectorIndex3 i).1) (basisAt x (Tensor.LinearAlgebra.bivectorIndex3 i).2)
+        (basisAt x (Tensor.LinearAlgebra.bivectorIndex3 j).2) (basisAt x (Tensor.LinearAlgebra.bivectorIndex3 j).1) = 0
       have hz : ((0 : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) : Tensor04At (I := I) (M := M) x) = 0 := by
         rfl
       rw [hz]
@@ -3116,11 +3116,11 @@ private theorem fiber_region_heat_reaction_on
         ContinuousOn (fun s : ℝ => (A s x).ofLp ij) (Set.Icc 0 T) := by
       intro ij
       have h := fiberRegion_pulledComponent_continuousOn_time (I := I) (M := M) hT S hS basisAt iota
-        hiotaCont x (bivectorIndex3 ij.1).1 (bivectorIndex3 ij.1).2 (bivectorIndex3 ij.2).2 (bivectorIndex3 ij.2).1
+        hiotaCont x (Tensor.LinearAlgebra.bivectorIndex3 ij.1).1 (Tensor.LinearAlgebra.bivectorIndex3 ij.1).2 (Tensor.LinearAlgebra.bivectorIndex3 ij.2).2 (Tensor.LinearAlgebra.bivectorIndex3 ij.2).1
       change ContinuousOn
         (fun s : ℝ ↦ pulledRmComp S basisAt iota s x
-          (bivectorIndex3 ij.1).1 (bivectorIndex3 ij.1).2
-          (bivectorIndex3 ij.2).2 (bivectorIndex3 ij.2).1) (Set.Icc 0 T)
+          (Tensor.LinearAlgebra.bivectorIndex3 ij.1).1 (Tensor.LinearAlgebra.bivectorIndex3 ij.1).2
+          (Tensor.LinearAlgebra.bivectorIndex3 ij.2).2 (Tensor.LinearAlgebra.bivectorIndex3 ij.2).1) (Set.Icc 0 T)
       exact h
     have hsum : ContinuousOn (fun s : ℝ => ∑ ij : Fin 3 × Fin 3,
         (A s x).ofLp ij * (w x (ν x)).ofLp ij) (Set.Icc 0 T) := by
@@ -3178,10 +3178,10 @@ private theorem fiber_region_heat_reaction_on
           ((uhlenbeckCurvatureOperatorMatrix roughLapD t x).ofLp ij +
             (uhlenbeckCurvatureOperatorReaction Bpull t x).ofLp ij) t := by
       intro ij
-      let a : Fin 3 := (bivectorIndex3 ij.1).1
-      let b : Fin 3 := (bivectorIndex3 ij.1).2
-      let c : Fin 3 := (bivectorIndex3 ij.2).2
-      let d : Fin 3 := (bivectorIndex3 ij.2).1
+      let a : Fin 3 := (Tensor.LinearAlgebra.bivectorIndex3 ij.1).1
+      let b : Fin 3 := (Tensor.LinearAlgebra.bivectorIndex3 ij.1).2
+      let c : Fin 3 := (Tensor.LinearAlgebra.bivectorIndex3 ij.2).2
+      let d : Fin 3 := (Tensor.LinearAlgebra.bivectorIndex3 ij.2).1
       have hd := hU_deriv t ht x a b c d
       have hA : (fun s : ℝ => (A s x).ofLp ij) = fun s : ℝ => pulledRmComp S basisAt iota s x a b c d := by
         funext s
@@ -3340,7 +3340,7 @@ private theorem fiber_region_heat_reaction_on
         unfold uhlenbeckCurvatureOperatorMatrix
         apply congrArg
         funext ij
-        exact (hcomp (bivectorIndex3 ij.1).1 (bivectorIndex3 ij.1).2 (bivectorIndex3 ij.2).2 (bivectorIndex3 ij.2).1).symm
+        exact (hcomp (Tensor.LinearAlgebra.bivectorIndex3 ij.1).1 (Tensor.LinearAlgebra.bivectorIndex3 ij.1).2 (Tensor.LinearAlgebra.bivectorIndex3 ij.2).2 (Tensor.LinearAlgebra.bivectorIndex3 ij.2).1).symm
       calc
         laplacianAt (I := I) (flowG (I := I) S) t (bundleInnerScalarization u ν t) x
             = inner0S (I := I) (S.base.metric t) x 4 R (η x) := hlap1
@@ -3646,11 +3646,11 @@ private theorem radialTransportTensorExtension_regionProjMatrix_eq_conj
     rw [radialTransportSectionTensor, dite_eq_left hy]
     change (A₀ : Tensor04At (I := I) (M := M) p)
         (fun a ↦ radialTransportInverseAt g p y hy
-          (vec4 (basisY (bivectorIndex3 i).1) (basisY (bivectorIndex3 i).2)
-            (basisY (bivectorIndex3 j).2) (basisY (bivectorIndex3 j).1) a)) =
+          (vec4 (basisY (Tensor.LinearAlgebra.bivectorIndex3 i).1) (basisY (Tensor.LinearAlgebra.bivectorIndex3 i).2)
+            (basisY (Tensor.LinearAlgebra.bivectorIndex3 j).2) (basisY (Tensor.LinearAlgebra.bivectorIndex3 j).1) a)) =
       (A₀ : Tensor04At (I := I) (M := M) p)
-        (vec4 (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-          (basis (bivectorIndex3 j).2) (basis (bivectorIndex3 j).1))
+        (vec4 (basis (Tensor.LinearAlgebra.bivectorIndex3 i).1) (basis (Tensor.LinearAlgebra.bivectorIndex3 i).2)
+          (basis (Tensor.LinearAlgebra.bivectorIndex3 j).2) (basis (Tensor.LinearAlgebra.bivectorIndex3 j).1))
     congr 1
     funext a
     fin_cases a <;>

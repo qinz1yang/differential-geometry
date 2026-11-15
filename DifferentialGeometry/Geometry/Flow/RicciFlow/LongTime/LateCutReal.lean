@@ -47,7 +47,7 @@ def realDec {K : ℕ} (B : BufferedPersistentCores F (K + 4))
       (sliceDec (TruncatedCutData.ofBuffered B (ceil_le_time B slices htimes j hj)
         base (level j) (two_le j) (hball j hj)) (ceil_le_time B slices htimes j hj))
   else fun C => (cutAlongTori ((slices j).stage.toClosedOrientedManifold.component C)
-    (emptyFamily _)).choose
+    (CollaredTorusFamily.empty _)).choose
 
 theorem realDec_eq {K : ℕ} (B : BufferedPersistentCores F (K + 4))
     (base : ∀ i : Fin B.count, HyperbolicTruncation (B.model i)) (level : ℕ → ℝ)

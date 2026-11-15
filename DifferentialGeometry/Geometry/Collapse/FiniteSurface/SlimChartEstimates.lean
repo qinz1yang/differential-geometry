@@ -148,7 +148,7 @@ theorem slimChart_properties_of_coordinate (g : SmoothRiemannianMetric I M)
   have hder : ∀ x ∈ ball p r, ∃ w : TangentSpace I x, g.inner x w w = 1 ∧
       3 / 4 < mvfderiv (I := I) η x w := by
     intro x hx
-    obtain ⟨w, hw, hlt⟩ := exists_unit_lt_mvfderiv_of_rankOne g hEnorm α h19 hrL.le hL3 hTR hβR hx
+    obtain ⟨w, hw, hlt⟩ := Geometry.exists_unit_lt_mvfderiv_of_rank_one g hEnorm α h19 hrL.le hL3 hTR hβR hx
     exact ⟨w, hw, hratio.trans_lt hlt⟩
   have hcpt : IsCompact (closedBall p r) := soul_isCompact_closedBall (I := I) g hEnorm p r
   have hηball : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ η (ball p L) := hη.mono (ball_subset_closedBall.trans hLO)

@@ -30,17 +30,17 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 private def strongNeckOfNormalizedCylinder
     (S : SolutionOn (I := ThreeSpaceModel) (M := M) ancientTimeInterval)
-    (e : Cylinder ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ M) (p : Sphere 2)
+    (e : Cylinder ≃ₘ⟮Neck.CylinderModel, ThreeSpaceModel⟯ M) (p : Sphere 2)
     (hscalar : S.scalar 0 (e (p, 0)) = 1)
-    (hmetric : ∀ s : ℝ, s ≤ 0 → ∀ y : Cylinder, ∀ v w : TangentSpace CylinderModel y,
+    (hmetric : ∀ s : ℝ, s ≤ 0 → ∀ y : Cylinder, ∀ v w : TangentSpace Neck.CylinderModel y,
       (Diffeomorph.pullbackMetricCross (S.base.metric s) e).inner y v w =
-        (cylinderReferenceMetric s).inner y v w)
+        (Neck.cylinderReferenceMetric s).inner y v w)
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) :
     StrongNeck S eps (e (p, 0)) 0 := by
-  let C : CylinderReference := {
+  let C : Neck.CylinderReference := {
     metric := fun s => Diffeomorph.pullbackMetricCross (S.base.metric s) e
     inner_eq := fun s hs y v w => (hmetric s hs y v w).trans
-      (cylinderReferenceMetric_inner s hs y v w) }
+      (Neck.cylinderReferenceMetric_inner s hs y v w) }
   have hQ : 0 < S.scalar 0 (e (p, 0)) := by rw [hscalar]; norm_num
   have hg : rescaledMetric S 0 (S.scalar 0 (e (p, 0))) hQ = S.base.metric := by
     funext s
@@ -77,7 +77,7 @@ private def strongNeckOfNormalizedCylinder
     simp only [metricTensorField_apply]
     constructor <;> nlinarith
   · intro a b hab s hs y hy
-    have hz : tensor02CovDerivNormWith (I := CylinderModel) a 0 (C.metric s) (C.metric s) y = 0 := by
+    have hz : tensor02CovDerivNormWith (I := Neck.CylinderModel) a 0 (C.metric s) (C.metric s) y = 0 := by
       rw [tensor02CovDerivNormWith, tensor02_cov_deriv_eq_cov_deriv_of_field,
         covDerivOfField_zero_tensor]
       simp only [ContMDiffSection.coe_zero, Pi.zero_apply, normSq0S, inner0S,
@@ -88,16 +88,16 @@ theorem exists_strongNeck_of_shrinkingCylinderCover_trivialModel
     (P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
     (C : ShrinkingCylinderCover P) (htrivial : C.TrivialModel)
     (hbase : PointedFlowScalarAtBase P 1) :
-    ∃ (p : Sphere 2) (e : Cylinder ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ P.M), e (p, 0) = P.basepoint ∧
+    ∃ (p : Sphere 2) (e : Cylinder ≃ₘ⟮Neck.CylinderModel, ThreeSpaceModel⟯ P.M), e (p, 0) = P.basepoint ∧
       (∀ s : ℝ, s ≤ 0 → Diffeomorph.pullbackMetricCross (P.S.base.metric s) e =
-        cylinderReferenceMetric s) ∧ ∀ eps : ℝ, 0 < eps → eps < 1 / 11 →
+        Neck.cylinderReferenceMetric s) ∧ ∀ eps : ℝ, 0 < eps → eps < 1 / 11 →
         ∃ N : StrongNeck P.S eps P.basepoint 0,
           N.map = e.toPartialDiffeomorph ∧ N.center = p := by
   obtain ⟨d, hd⟩ := htrivial.1
   have hproduct : ∀ t : ℝ, t ≤ 0 → ∀ (y : Sphere 2) (s : ℝ)
       (v w : TangentSpace SphereModel y) (a b : ℝ),
       (P.S.base.metric t).inner (d (y, s))
-        (mfderiv CylinderModel ThreeSpaceModel d (y, s) (v, a)) (mfderiv CylinderModel ThreeSpaceModel d (y, s) (w, b)) =
+        (mfderiv Neck.CylinderModel ThreeSpaceModel d (y, s) (v, a)) (mfderiv Neck.CylinderModel ThreeSpaceModel d (y, s) (w, b)) =
           2 * (C.extinctionTime - t) *
             (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner y v w + a * b := by
     have heq : (d : Cylinder → P.M) = C.projection := funext hd
@@ -106,11 +106,11 @@ theorem exists_strongNeck_of_shrinkingCylinderCover_trivialModel
     P.S.base.metric C.extinctionTime C.extinctionTime_pos d hproduct P.basepoint hbase
   have hscalar : P.S.scalar 0 (e (p, 0)) = 1 :=
     (congrArg (P.S.scalar 0) hmarked).trans hbase
-  have hinner : ∀ s : ℝ, s ≤ 0 → ∀ y : Cylinder, ∀ v w : TangentSpace CylinderModel y,
+  have hinner : ∀ s : ℝ, s ≤ 0 → ∀ y : Cylinder, ∀ v w : TangentSpace Neck.CylinderModel y,
       (Diffeomorph.pullbackMetricCross (P.S.base.metric s) e).inner y v w =
-        (cylinderReferenceMetric s).inner y v w := by
+        (Neck.cylinderReferenceMetric s).inner y v w := by
     intro s hs y v w
-    rw [Diffeomorph.pullbackMetricCross_inner, cylinderReferenceMetric_inner s hs]
+    rw [Diffeomorph.pullbackMetricCross_inner, Neck.cylinderReferenceMetric_inner s hs]
     exact hmetric s hs y.1 y.2 v.1 w.1 v.2 w.2
   refine ⟨p, e, hmarked, ?_, fun eps heps hsmall => ?_⟩
   · intro s hs
@@ -144,7 +144,7 @@ theorem localPullMetric_shrinkingCylinderCover_projection_translate
     (R t : ℝ) (ht : t ≤ 0) :
     localPullMetric (P.S.base.metric t) (C.projection ∘ cylinderLineTranslation R)
       (isLocalDiffeomorph_comp C.projection_local
-        (cylinderLineTranslation R).isLocalDiffeomorph) = cylinderReferenceMetric t := by
+        (cylinderLineTranslation R).isLocalDiffeomorph) = Neck.cylinderReferenceMetric t := by
   have hT : C.extinctionTime = 1 := C.extinctionTime_eq_one_of_scalar_at_base_one hbase
   refine SmoothRiemannianMetric.ext_inner ?_
   rintro ⟨x, s⟩ ⟨v, a⟩ ⟨w, b⟩
@@ -154,13 +154,13 @@ theorem localPullMetric_shrinkingCylinderCover_projection_translate
   exact (localPullMetric_inner (P.S.base.metric t)
     (C.projection ∘ cylinderLineTranslation R) _ (x, s) (v, a) (w, b)).trans
     ((C.projection_translate_metric R t ht x s v w a b).trans
-      (hnormalized.trans (cylinderReferenceMetric_inner t ht (x, s) (v, a) (w, b)).symm))
+      (hnormalized.trans (Neck.cylinderReferenceMetric_inner t ht (x, s) (v, a) (w, b)).symm))
 
 private def spatialNeckOfNormalizedCylinderProjection
     (P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
     (C : ShrinkingCylinderCover P) (hT : C.extinctionTime = 1)
     (p : Sphere 2) (R : ℝ)
-    (Phi : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder P.M ∞)
+    (Phi : PartialDiffeomorph Neck.CylinderModel ThreeSpaceModel Cylinder P.M ∞)
     (hPhi : (Phi : Cylinder → P.M) = C.projection ∘ cylinderLineTranslation R)
     (hsource : Phi.source = Set.univ ×ˢ Set.Ioi (-R))
     (hscalar : metricScalarAt (P.S.base.metric 0) (C.projection (p, R)) = 1)
@@ -171,32 +171,32 @@ private def spatialNeckOfNormalizedCylinderProjection
     change C.projection (p, 0 + R) = C.projection (p, R)
     rw [zero_add]
   have hderiv (x : Sphere 2) (s : ℝ) (v : TangentSpace SphereModel x) (a : ℝ) :
-      mfderiv CylinderModel ThreeSpaceModel Phi (x, s) (v, a) =
-        mfderiv CylinderModel ThreeSpaceModel C.projection (x, s + R) (v, a) := by
+      mfderiv Neck.CylinderModel ThreeSpaceModel Phi (x, s) (v, a) =
+        mfderiv Neck.CylinderModel ThreeSpaceModel C.projection (x, s + R) (v, a) := by
     rw [hPhi]
     have h := mfderiv_comp_apply (x, s)
       (C.projection_local.mdifferentiable (by decide) (cylinderLineTranslation R (x, s)))
       ((cylinderLineTranslation R).mdifferentiable (by decide) (x, s)) (v, a)
     rw [mfderiv_cylinderLineTranslation, cylinderLineTranslation_apply] at h
     exact h
-  have hmetric (y : Cylinder) (v w : TangentSpace CylinderModel y) :
+  have hmetric (y : Cylinder) (v w : TangentSpace Neck.CylinderModel y) :
       (P.S.base.metric 0).inner (Phi y)
-        (mfderiv CylinderModel ThreeSpaceModel Phi y v) (mfderiv CylinderModel ThreeSpaceModel Phi y w) =
-          (cylinderReferenceMetric 0).inner y v w := by
+        (mfderiv Neck.CylinderModel ThreeSpaceModel Phi y v) (mfderiv Neck.CylinderModel ThreeSpaceModel Phi y w) =
+          (Neck.cylinderReferenceMetric 0).inner y v w := by
     rcases y with ⟨x, s⟩
     rcases v with ⟨v, a⟩
     rcases w with ⟨w, b⟩
     rw [hderiv x s v a, hderiv x s w b, hPhi]
     change (P.S.base.metric 0).inner (C.projection (x, s + R))
-      (mfderiv CylinderModel ThreeSpaceModel C.projection (x, s + R) (v, a))
-      (mfderiv CylinderModel ThreeSpaceModel C.projection (x, s + R) (w, b)) = _
+      (mfderiv Neck.CylinderModel ThreeSpaceModel C.projection (x, s + R) (v, a))
+      (mfderiv Neck.CylinderModel ThreeSpaceModel C.projection (x, s + R) (w, b)) = _
     apply (C.projection_metric 0 le_rfl x (s + R) v w a b).trans
     rw [hT]
     change 2 * (1 - 0) * inner ℝ
       (show ThreeSpace from mfderiv SphereModel ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) x v)
       (show ThreeSpace from mfderiv SphereModel ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) x w) + a * b = _
     simpa only [sub_zero, mul_one] using
-      (cylinderReferenceMetric_zero_inner (x, s) (v, a) (w, b)).symm
+      (Neck.cylinderReferenceMetric_zero_inner (x, s) (v, a) (w, b)).symm
   have hQ : 0 < metricScalarAt (P.S.base.metric 0) (C.projection (p, R)) := by
     rw [hscalar]
     norm_num
@@ -209,13 +209,13 @@ private def spatialNeckOfNormalizedCylinderProjection
     eps_pos := heps
     eps_small := hsmall
     Q_pos := hQ
-    cylinder := cylinderReference
+    cylinder := Neck.cylinderReference
     map := Phi
     center := p
     center_eq := hcenter
     domain := ?_
     comparison := {
-      pullback := fun _ => metricTensorField (cylinderReferenceMetric 0)
+      pullback := fun _ => metricTensorField (Neck.cylinderReferenceMetric 0)
       pullback_eq := ?_
       jet := fun _ _ => 0
       jet_zero := ?_
@@ -229,16 +229,16 @@ private def spatialNeckOfNormalizedCylinderProjection
     rw [metricTensorField_apply, hg]
     exact (hmetric y (v 0) (v 1)).symm
   · intro s y v
-    simp [metricTensorField_apply, cylinderReference]
+    simp [metricTensorField_apply, Neck.cylinderReference]
   · intro b s hs y hy v
     simp
   · intro s hs y hy v
-    have hnn := HasCurvDerivBound.inner_self_nonneg (cylinderReferenceMetric 0) y v
-    simp only [metricTensorField_apply, cylinderReference]
+    have hnn := HasCurvDerivBound.inner_self_nonneg (Neck.cylinderReferenceMetric 0) y v
+    simp only [metricTensorField_apply, Neck.cylinderReference]
     constructor <;> nlinarith
   · intro a b hab s hs y hy
-    have hz : tensor02CovDerivNormWith (I := CylinderModel) a 0
-        (cylinderReferenceMetric 0) (cylinderReferenceMetric 0) y = 0 := by
+    have hz : tensor02CovDerivNormWith (I := Neck.CylinderModel) a 0
+        (Neck.cylinderReferenceMetric 0) (Neck.cylinderReferenceMetric 0) y = 0 := by
       rw [tensor02CovDerivNormWith, tensor02_cov_deriv_eq_cov_deriv_of_field,
         covDerivOfField_zero_tensor]
       simp only [ContMDiffSection.coe_zero, Pi.zero_apply, normSq0S, inner0S,

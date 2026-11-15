@@ -70,7 +70,7 @@ theorem SpatialNeck.exists_annulus_in_nearby_neck
     (hdisjoint : Disjoint (nk₀.map '' (univ ×ˢ ({0} : Set ℝ)))
       (nk₁.map '' (univ ×ˢ ({0} : Set ℝ)))) :
     ∃ eta : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
-      ∃ Ψ : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞,
+      ∃ Ψ : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞,
         (univ ×ˢ Icc (0 : ℝ) 1 ⊆ Ψ.source) ∧
         (∀ p, Ψ (p, 0) = nk₀.map (p, 0)) ∧
         (∀ p, Ψ (p, 1) = nk₁.map (eta p, 0)) ∧
@@ -143,7 +143,7 @@ theorem SpatialNeck.exists_annulus_in_intersection_closedBalls
     (hdisjoint : Disjoint (nk₀.map '' (univ ×ˢ ({0} : Set ℝ)))
       (nk₁.map '' (univ ×ˢ ({0} : Set ℝ)))) :
     ∃ eta : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
-      ∃ Ψ : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞,
+      ∃ Ψ : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞,
         (univ ×ˢ Icc (0 : ℝ) 1 ⊆ Ψ.source) ∧
         (∀ p, Ψ (p, 0) = nk₀.map (p, 0)) ∧
         (∀ p, Ψ (p, 1) = nk₁.map (eta p, 0)) ∧

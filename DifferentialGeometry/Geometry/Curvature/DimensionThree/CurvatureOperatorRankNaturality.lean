@@ -73,11 +73,11 @@ theorem metricCurvatureOperatorRankAt_localPull
   ext i j
   change metricRm04StandardAt (I := I) (M := M)
       (localPullMetric (I := I) (J := J) g f hf) x
-        (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-        (basis (bivectorIndex3 j).2) (basis (bivectorIndex3 j).1) =
+        (basis (Tensor.LinearAlgebra.bivectorIndex3 i).1) (basis (Tensor.LinearAlgebra.bivectorIndex3 i).2)
+        (basis (Tensor.LinearAlgebra.bivectorIndex3 j).2) (basis (Tensor.LinearAlgebra.bivectorIndex3 j).1) =
     metricRm04StandardAt (I := J) (M := N) g (f x)
-        (basis' (bivectorIndex3 i).1) (basis' (bivectorIndex3 i).2)
-        (basis' (bivectorIndex3 j).2) (basis' (bivectorIndex3 j).1)
+        (basis' (Tensor.LinearAlgebra.bivectorIndex3 i).1) (basis' (Tensor.LinearAlgebra.bivectorIndex3 i).2)
+        (basis' (Tensor.LinearAlgebra.bivectorIndex3 j).2) (basis' (Tensor.LinearAlgebra.bivectorIndex3 j).1)
   rw [metricRm04StandardAt_localPullMetric]
   simp only [basis', Module.Basis.map_apply]
   rfl

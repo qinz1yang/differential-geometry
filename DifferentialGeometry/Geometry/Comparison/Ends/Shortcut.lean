@@ -26,14 +26,14 @@ variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W]
 theorem exists_no_endpoint_shortcut_depth_uniform_in_manifold :
     ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (W : Type u) [MetricSpace W] [ChartedSpace ThreeSpace W]
-      [IsManifold ThreeSpaceModel ∞ W], ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
-      H₀ ≤ H.collarDepth → ∀ a b : EndRay H.endpoint,
+      [IsManifold ThreeSpaceModel ∞ W], ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Neck.FiniteHorn g),
+      H₀ ≤ H.collarDepth → ∀ a b : Neck.EndRay H.endpoint,
         dist (a.point a.length) (b.point b.length) < a.length + b.length := by
-  obtain ⟨D, hD, hshortcuts⟩ := exists_transverse_shortcuts_uniform_in_manifold.{u}
+  obtain ⟨D, hD, hshortcuts⟩ := Metric.exists_transverse_shortcuts_uniform_in_manifold.{u}
   refine ⟨4 * (D + 1), by positivity, ?_⟩
   intro W _ _ _ g H hdepth a b
   obtain ⟨w, C, F, p, G, _hcenter, hsource, hQ, ⟨cmp⟩, _hnear, haout, hbout⟩ :=
-    finiteHorn_exists_inner_collar g H (a.point a.length) (b.point b.length)
+    Neck.FiniteHorn.finiteHorn_exists_inner_collar g H (a.point a.length) (b.point b.length)
       (eta := 1) (by norm_num)
   obtain ⟨s, hs, q, hq⟩ := G.endRay_meets_center g H a haout
   obtain ⟨t, ht, r, hr⟩ := G.endRay_meets_center g H b hbout
@@ -52,10 +52,10 @@ theorem exists_no_endpoint_shortcut_depth_uniform_in_manifold :
   rw [hstart, hend, edistOf_scale, H.edist_eq_ofReal_dist,
     ← ENNReal.ofReal_mul (Real.sqrt_nonneg _)] at hdist
   have hreal := (ENNReal.ofReal_le_ofReal_iff hD.le).mp hdist
-  have hsbound := collar_endpoint_distance_lower_bound g H hQ C F cmp
+  have hsbound := Neck.FiniteHorn.collar_endpoint_distance_lower_bound g H hQ C F cmp
     (by linarith [H.neck_precision_small]) (by simp) H.collar_depth_pos
     hsource (fun _ hz => hz) q
-  have htbound := collar_endpoint_distance_lower_bound g H hQ C F cmp
+  have htbound := Neck.FiniteHorn.collar_endpoint_distance_lower_bound g H hQ C F cmp
     (by linarith [H.neck_precision_small]) (by simp) H.collar_depth_pos
     hsource (fun _ hz => hz) r
   rw [hq, a.radial s hs] at hsbound
@@ -78,8 +78,8 @@ theorem exists_no_endpoint_shortcut_depth_uniform_in_manifold :
   linarith
 
 theorem exists_no_endpoint_shortcut_depth :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
-      H₀ ≤ H.collarDepth → ∀ a b : EndRay H.endpoint,
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Neck.FiniteHorn g),
+      H₀ ≤ H.collarDepth → ∀ a b : Neck.EndRay H.endpoint,
         dist (a.point a.length) (b.point b.length) < a.length + b.length := by
   obtain ⟨H₀, hH₀, hsave⟩ := exists_no_endpoint_shortcut_depth_uniform_in_manifold
   exact ⟨H₀, hH₀, hsave W⟩

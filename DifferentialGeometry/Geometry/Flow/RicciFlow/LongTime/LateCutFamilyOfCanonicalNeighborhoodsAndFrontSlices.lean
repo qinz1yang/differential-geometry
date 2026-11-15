@@ -215,7 +215,7 @@ theorem exists_lateCutFamily_of_canonical_neighborhoods_and_front_slices {P : Or
         pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
         32 * (Dcap + 1) + 2 ≤ pp.modelRadius →
         pp.modelAccuracy ≤ εFr → 4 ≤ pp.modelOrder →
-        (∀ i hi b, linkedCanonicalWindow_O2 ((records i hi).static b)) →
+        (∀ i hi b, LongTime.linkedCanonicalWindow ((records i hi).static b)) →
       ∀ (j : Fin (sliceHistory F s).eventCount)
         (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ),
         ∀ y ∈ frontier (range ((sliceHistory F s).toHistory.event j).oldOutput),
@@ -232,7 +232,7 @@ theorem exists_lateCutFamily_of_canonical_neighborhoods_and_front_slices {P : Or
         pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
         32 * (Dcap + 1) + 2 ≤ pp.modelRadius →
         pp.modelAccuracy ≤ εc → 4 ≤ pp.modelOrder →
-        (∀ i hi b, linkedCanonicalWindow_O2 ((records i hi).static b)) →
+        (∀ i hi b, LongTime.linkedCanonicalWindow ((records i hi).static b)) →
       ∀ (j : Fin (sliceHistory F s).eventCount)
         (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ)
         (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex) (z : Manifold.ThreeBall),
@@ -251,7 +251,7 @@ theorem exists_lateCutFamily_of_canonical_neighborhoods_and_front_slices {P : Or
         pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
         32 * (Dcap + 1) + 2 ≤ pp.modelRadius →
         pp.modelAccuracy ≤ εH → 4 ≤ pp.modelOrder →
-        (∀ i hi b, linkedCanonicalWindow_O2 ((records i hi).static b)) →
+        (∀ i hi b, LongTime.linkedCanonicalWindow ((records i hi).static b)) →
       ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ → ρ ≤ bH * Real.sqrt s.time →
         (∃ n, ∃ i : Fin (F.tower.history n).eventCount, ∃ h,
           (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time ∧
@@ -299,7 +299,7 @@ theorem exists_lateCutFamily_of_canonical_neighborhoods_and_front_slices {P : Or
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
           (∀ k : ℕ, k ≤ n + 1 → ∀ p ∈ riemannianClosedBallOf H.metric o ξ⁻¹,
-            ckErr H H'.metric 1 f k p < ξ / 3) →
+            LongTime.metricPullbackError H H'.metric 1 f k p < ξ / 3) →
           ∃ e : H.Carrier ≃ H'.Carrier, ContMDiff (𝓡 3) (𝓡 3) ∞ e ∧
             ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm ∧
             (∀ p, localPullInner H'.metric e p = H.metric.inner p) ∧
@@ -372,7 +372,7 @@ theorem exists_lateCutFamily_of_canonical_neighborhoods_and_front_slices {P : Or
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U ∧
             IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) ∧
             ∀ k : ℕ, k ≤ n' + 1 → ∀ p ∈ riemannianClosedBallOf H.metric H.basepoint ξ⁻¹,
-              ckErr H H'.metric 1 f k p < ξ / 3)
+              LongTime.metricPullbackError H H'.metric 1 f k p < ξ / 3)
     (hMGL : ∃ a c : ℝ, 0 < a ∧ 0 < c ∧ ∀ H : FiniteVolumeHyperbolicModel.{u}, ∃ x : H.Carrier,
       ∀ y ∈ riemannianBallOf H.metric x a, ENNReal.ofReal c ≤ ballVolume H.metric y 2)
     (hdriftG : ∀ (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)

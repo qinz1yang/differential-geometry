@@ -34,7 +34,7 @@ theorem SpatialNeck.ball_subset_closed_slab
   have hslab : (univ ×ˢ Icc (-r) r : Set Cylinder) ⊆ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ := by
     intro z hz
     exact ⟨hz.1, (neg_lt_neg hreps).trans_le hz.2.1, hz.2.2.trans_lt hreps⟩
-  have h := collar_ball_subset_image nk.cylinder _ nk.map nk.comparison rfl
+  have h := Geometry.Neck.collar_ball_subset_image nk.cylinder _ nk.map nk.comparison rfl
     (by linarith [nk.eps_small]) (by simp) hr nk.domain hslab nk.center
   simpa only [nk.center_eq] using h
 
@@ -358,7 +358,7 @@ theorem exists_spatial_neck_anchored_overlap_estimates :
                   σ • Geometry.Operator.gradFun g nk₁.cylindricalChart.axial x)) ≤
                 369424 * eps := by
   obtain ⟨eta, heta, heta_small, hcontrol⟩ := exists_spatial_neck_intersection_tolerance.{u}
-  obtain ⟨D, hD, hosc⟩ := exists_spatial_neck_slab_oscillation_constant.{u}
+  obtain ⟨D, hD, hosc⟩ := Geometry.Neck.exists_spatial_neck_slab_oscillation_constant.{u}
   refine ⟨eta, 2 * D * 369424, heta, heta_small, by positivity, ?_⟩
   intro eps heps M _ _ _ _ g p₀ p₁ nk₀ nk₁ z hz₀ hz₁
   have hepspos := nk₀.eps_pos

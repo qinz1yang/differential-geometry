@@ -39,7 +39,7 @@ theorem exists_diagonal_basepoint_cap_transport
     (Phi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P rho)
     (Sm : SolutionOn (I := ThreeSpaceModel) (M := P.M) ancientTimeInterval) (hSm : IsSolutionOn Sm)
     [PreconnectedSpace P.M] (hcomplete : RiemannianMetricComplete (Sm.base.metric 0))
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ P.M)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, ThreeSpaceModel⟯ P.M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
       localPullMetric (Diffeomorph.pullbackMetricCross (Sm.base.metric t) d) cylinderDiagonalQuotientMap
         cylinderDiagonalQuotientMap_isLocalDiffeomorph =
@@ -203,7 +203,7 @@ theorem exists_diagonal_basepoint_canonical_transport
     (Phi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P rho)
     (Sm : SolutionOn (I := ThreeSpaceModel) (M := P.M) ancientTimeInterval) (hSm : IsSolutionOn Sm)
     [PreconnectedSpace P.M] (hcomplete : RiemannianMetricComplete (Sm.base.metric 0))
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ P.M)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, ThreeSpaceModel⟯ P.M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
       localPullMetric (Diffeomorph.pullbackMetricCross (Sm.base.metric t) d) cylinderDiagonalQuotientMap
         cylinderDiagonalQuotientMap_isLocalDiffeomorph =

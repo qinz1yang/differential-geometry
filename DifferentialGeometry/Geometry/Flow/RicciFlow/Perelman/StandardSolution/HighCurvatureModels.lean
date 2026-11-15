@@ -114,14 +114,14 @@ private theorem standard_late_slab_scaled_properties
       (standardParabolicNoncollapseCoeff / 1000000) (Real.sqrt (5000 * a)) hspat
     exact spatiallyKappaNoncollapsed_timeRestrict hsub hpara
 
-def standardModelKappa : ℝ := standardParabolicNoncollapseCoeff / 1000000 / modelNoncollapseFactor
+def standardModelKappa : ℝ := standardParabolicNoncollapseCoeff / 1000000 / CheegerGromovCompactness.modelNoncollapseFactor
 
 theorem standardModelKappa_pos : 0 < standardModelKappa :=
-  div_pos (div_pos standardParabolicNoncollapseCoeff_pos (by norm_num)) modelNoncollapseFactor_pos
+  div_pos (div_pos standardParabolicNoncollapseCoeff_pos (by norm_num)) CheegerGromovCompactness.modelNoncollapseFactor_pos
 
 theorem modelNoncollapseFactor_mul_standardModelKappa :
-    modelNoncollapseFactor * standardModelKappa = standardParabolicNoncollapseCoeff / 1000000 :=
-  mul_div_cancel₀ _ modelNoncollapseFactor_pos.ne'
+    CheegerGromovCompactness.modelNoncollapseFactor * standardModelKappa = standardParabolicNoncollapseCoeff / 1000000 :=
+  mul_div_cancel₀ _ CheegerGromovCompactness.modelNoncollapseFactor_pos.ne'
 
 theorem exists_standard_high_scalar_model_threshold
     {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) {τ : ℝ} (hτ : 0 < τ) :
@@ -178,7 +178,7 @@ theorem exists_standard_high_scalar_model_threshold
       pinching := hpin
       noncollapse := by
         change ParabolicallyKappaNoncollapsedBelowScale Z
-          (modelNoncollapseFactor * standardModelKappa) σ
+          (CheegerGromovCompactness.modelNoncollapseFactor * standardModelKappa) σ
         rw [modelNoncollapseFactor_mul_standardModelKappa]
         exact parabolicallyKappaNoncollapsedBelowScale_of_spatially hnoncollapse }
   have htimeU : parabolicTime a A U = t := by

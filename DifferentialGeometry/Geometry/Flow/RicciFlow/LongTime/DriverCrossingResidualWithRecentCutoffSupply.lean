@@ -245,7 +245,7 @@ def driverCrossingResidualWithNeckCeilingAndRecentCutoffSupply
 
 theorem driver_crossing_residual_with_recent_cutoff_supply_of_driver_crossing_residual_at_horizon {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-    {T₀ Qt : ℕ → ℝ} {a₀ : ℝ} (h : HgwResJFE_DT_J6R_C2 F q ε C1 C2 Ctime T₀ Qt a₀) :
+    {T₀ Qt : ℕ → ℝ} {a₀ : ℝ} (h : ObservedHistory.uniformDriverResidualAndFourfoldDepthCrossingWithRescaledSeedTime F q ε C1 C2 Ctime T₀ Qt a₀) :
     driverCrossingResidualWithRecentCutoffSupply F q ε C1 C2 Ctime T₀ Qt a₀ := by
   refine ⟨h.1, ?_⟩
   intro _records _hrcs _hTr A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT

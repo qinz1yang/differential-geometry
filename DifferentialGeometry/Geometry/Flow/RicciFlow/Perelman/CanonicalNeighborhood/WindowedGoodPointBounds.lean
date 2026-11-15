@@ -28,13 +28,13 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 def windowedGoodPointConstant (K : ℝ) : ℝ :=
-  max (9 * |windowedShiConstant K 1|)
-    (3 ^ 6 * |windowedShiConstant K 2| + 2 * 3 ^ 4 * windowedShiConstant K 0 ^ 2) + 1
+  max (9 * |Geometry.Neck.windowedShiConstant K 1|)
+    (3 ^ 6 * |Geometry.Neck.windowedShiConstant K 2| + 2 * 3 ^ 4 * Geometry.Neck.windowedShiConstant K 0 ^ 2) + 1
 
 theorem windowedGoodPointConstant_pos (K : ℝ) : 0 < windowedGoodPointConstant K := by
-  have hh := le_max_left (9 * |windowedShiConstant K 1|)
-    (3 ^ 6 * |windowedShiConstant K 2| + 2 * 3 ^ 4 * windowedShiConstant K 0 ^ 2)
-  have ha := abs_nonneg (windowedShiConstant K 1)
+  have hh := le_max_left (9 * |Geometry.Neck.windowedShiConstant K 1|)
+    (3 ^ 6 * |Geometry.Neck.windowedShiConstant K 2| + 2 * 3 ^ 4 * Geometry.Neck.windowedShiConstant K 0 ^ 2)
+  have ha := abs_nonneg (Geometry.Neck.windowedShiConstant K 1)
   dsimp [windowedGoodPointConstant]
   linarith
 
@@ -55,7 +55,7 @@ theorem WindowedModelWitness.scalar_gradient_bound
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   let Q := S.scalar t x
   have hQ : 0 < Q := W.scalar_pos
-  let B := windowedShiConstant K 1
+  let B := Geometry.Neck.windowedShiConstant K 1
   have hjet := W.terminal_curvature_derivative_bound hS heps4 hK hregular hmodel 1
   have hroot : Real.sqrt (nablaKRm04NormSqIntrinsic S 1 t x) ≤ Q * Real.sqrt Q * |B| := by
     have hh := Real.sqrt_le_sqrt hjet
@@ -66,7 +66,7 @@ theorem WindowedModelWitness.scalar_gradient_bound
     exact hh
   have hc : 9 * |B| ≤ 2 * windowedGoodPointConstant K := by
     have hh := le_max_left (9 * |B|)
-      (3 ^ 6 * |windowedShiConstant K 2| + 2 * 3 ^ 4 * windowedShiConstant K 0 ^ 2)
+      (3 ^ 6 * |Geometry.Neck.windowedShiConstant K 2| + 2 * 3 ^ 4 * Geometry.Neck.windowedShiConstant K 0 ^ 2)
     have hp := windowedGoodPointConstant_pos K
     dsimp [windowedGoodPointConstant, B] at *
     linarith
@@ -111,18 +111,18 @@ theorem WindowedModelWitness.normalized_interior_scalar_derivative_bound
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   rw [hdim] at hlap hric
   have hlap' : |laplacianAt (I := ThreeSpaceModel) (flowG P) r (P.scalar r) x| ≤
-      3 ^ 6 * |windowedShiConstant K 2| :=
+      3 ^ 6 * |Geometry.Neck.windowedShiConstant K 2| :=
     hlap.trans (mul_le_mul_of_nonneg_left (h2.trans (le_abs_self _)) (by norm_num))
   have hric' : normSq0S (I := ThreeSpaceModel) (P.family.metric r) x 2 (P.ricci r x) ≤
-      3 ^ 4 * windowedShiConstant K 0 ^ 2 :=
+      3 ^ 4 * Geometry.Neck.windowedShiConstant K 0 ^ 2 :=
     hric.trans (mul_le_mul_of_nonneg_left h0 (by norm_num))
-  have hc := le_max_right (9 * |windowedShiConstant K 1|)
-    (3 ^ 6 * |windowedShiConstant K 2| + 2 * 3 ^ 4 * windowedShiConstant K 0 ^ 2)
+  have hc := le_max_right (9 * |Geometry.Neck.windowedShiConstant K 1|)
+    (3 ^ 6 * |Geometry.Neck.windowedShiConstant K 2| + 2 * 3 ^ 4 * Geometry.Neck.windowedShiConstant K 0 ^ 2)
   rw [hd.deriv]
   calc
     _ ≤ |laplacianAt (I := ThreeSpaceModel) (flowG P) r (P.scalar r) x| +
         |2 * normSq0S (I := ThreeSpaceModel) (P.family.metric r) x 2 (P.ricci r x)| := abs_add_le _ _
-    _ ≤ 3 ^ 6 * |windowedShiConstant K 2| + 2 * 3 ^ 4 * windowedShiConstant K 0 ^ 2 := by
+    _ ≤ 3 ^ 6 * |Geometry.Neck.windowedShiConstant K 2| + 2 * 3 ^ 4 * Geometry.Neck.windowedShiConstant K 0 ^ 2 := by
       rw [abs_of_nonneg (mul_nonneg (by norm_num) hric0)]
       linarith
     _ ≤ windowedGoodPointConstant K := by

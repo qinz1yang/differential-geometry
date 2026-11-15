@@ -29,7 +29,7 @@ theorem exists_unit_area_plane_curvature_eq_leastCurvatureOperatorEigenvalueAt
   obtain ⟨c, hc, hmin⟩ := exists_leastCurvatureOperatorEigenvalueAt_rayleigh_minimizer
     g x basis horth A
   obtain ⟨v, w, hnorm, hcurv⟩ := three_bivector_quadratic_realized g x hdim A c
-    (fun i => basis (bivectorIndex3 i).1) (fun i => basis (bivectorIndex3 i).2)
+    (fun i => basis (Tensor.LinearAlgebra.bivectorIndex3 i).1) (fun i => basis (Tensor.LinearAlgebra.bivectorIndex3 i).2)
   exact ⟨v, w, hnorm.trans hc, hcurv.trans hmin⟩
 
 variable [T2Space M]

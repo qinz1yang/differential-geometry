@@ -19,15 +19,15 @@ open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
 
-attribute [local instance] FiniteHorn.ambientMetric
-attribute [local instance] EndAngles.metric
+attribute [local instance] Geometry.Neck.FiniteHorn.ambientMetric
+attribute [local instance] Geometry.Neck.FiniteHorn.EndAngles.metric
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 omit [SigmaCompactSpace W] in
-theorem not_unrestricted_neckEndScale {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g)
-    (ray : EndRay H.endpoint) (d : ℕ → ℝ) (hd : ∀ i, 0 < d i)
+theorem not_unrestricted_neckEndScale {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g)
+    (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ) (hd : ∀ i, 0 < d i)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0)) :
     ¬ (∀ a b : ℝ, -1 < a → a < b → b < 1 / 10 → ∀ᶠ i in Filter.atTop, ∃ j : ℕ,
       {x : W | dist (x : UniformSpace.Completion W) H.endpoint < (1 - a) * d i} ⊆ H.subend j ∧
@@ -60,7 +60,7 @@ theorem not_unrestricted_neckEndScale {g : SmoothRiemannianMetric ThreeSpaceMode
 
 omit [SigmaCompactSpace W] in
 theorem hornRadialExitPositionAtEndChart_of_neckEndScaleWindow
-    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) (ray : EndRay H.endpoint)
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint)
     (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
       Filter.atTop Filter.atTop)
@@ -91,7 +91,7 @@ theorem hornRadialExitPositionAtEndChart_of_neckEndScaleWindow
       div_sqrt_lt_mul_of_div_sqrt_mul_sq_lt hs_pos hdpos hspread
     have hdiam := endChart_section_diameter_le g H (ray.point (d i)) hx (E.F (q, 0))
       (by
-        rw [← GlobalNeckTube.range_sectionMap E.cross.tube (1 / 2),
+        rw [← Geometry.Neck.GlobalNeckTube.range_sectionMap E.cross.tube (1 / 2),
           show (fun r : Sphere 2 => E.cross.tube.map (r, 1 / 2)) =
             (fun r : Sphere 2 => E.F (r, 0)) from funext E.cross.center_eq]
         exact ⟨q, rfl⟩)
@@ -109,6 +109,6 @@ theorem hornRadialExitPositionAtEndChart_of_neckEndScaleWindow
       _ < (e / 2) * d i + d i := by linarith
       _ = (1 + e / 2) * d i := by ring
   have hout : x ∉ H.subend j := fun hmem => absurd (hsup hmem) (not_lt.mpr hxfar.le)
-  exact GlobalNeckCrossSection.outer_side_of_center_in_subend g H E.cross j hcenter x hout
+  exact Geometry.Neck.GlobalNeckCrossSection.outer_side_of_center_in_subend g H E.cross j hcenter x hout
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

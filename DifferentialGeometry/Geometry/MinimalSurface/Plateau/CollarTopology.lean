@@ -117,8 +117,8 @@ theorem exists_nhds_dichotomy {K : Set N} (hKcl : IsClosed K) {hi : ℝ} (hahi :
       (disjoint_compl_right.mono_left interior_subset) (hQΩ.trans hΩsub) ⟨p, hpQ, hpK⟩ hyQ
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ N] [T2Space N] in
-theorem cutoff_eq_zero_of_le {A r : ℝ} (hA : 0 < A) (hr : A ≤ r) : cutoff A r = 0 := by
-  have hnn : 0 ≤ cutoff A r := sub_nonneg.mpr (Real.smoothTransition.le_one _)
+theorem cutoff_eq_zero_of_le {A r : ℝ} (hA : 0 < A) (hr : A ≤ r) : Metric.smoothCutoff A r = 0 := by
+  have hnn : 0 ≤ Metric.smoothCutoff A r := sub_nonneg.mpr (Real.smoothTransition.le_one _)
   rcases hnn.lt_or_eq with h | h
   · exact absurd ((cutoff_pos_iff hA r).mp h) (not_lt.mpr hr)
   · exact h.symm
@@ -127,8 +127,8 @@ include hXc hρ hdρ hβ0 hβ1 hβeq in
 theorem contMDiff_collarDefining {K : Set N} (hKcl : IsClosed K) {hi : ℝ} (hahi : a < hi)
     (hhib : hi < b) (hKρ : K ⊆ {x | ρ x ≤ hi}) (hfr : frontier K ⊆ {x | ρ x = hi}) {c₀ : ℝ}
     (hc₀ : c₀ < hi) :
-    ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ (K.indicator fun x => cutoff (hi - c₀) (ρ x - c₀)) := by
-  set F : N → ℝ := fun x => cutoff (hi - c₀) (ρ x - c₀) with hF
+    ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ (K.indicator fun x => Metric.smoothCutoff (hi - c₀) (ρ x - c₀)) := by
+  set F : N → ℝ := fun x => Metric.smoothCutoff (hi - c₀) (ρ x - c₀) with hF
   have hFs : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ F :=
     (cutoff_smooth (hi - c₀)).contMDiff.comp (hρ.sub contMDiff_const)
   have hF0 : ∀ y, hi ≤ ρ y → F y = 0 := fun y hy =>
@@ -174,7 +174,7 @@ include hXc hρ hdρ hβeq in
 theorem collarDefining_pos_iff {K : Set N} (hKcl : IsClosed K) {hi : ℝ} (hahi : a < hi)
     (hhib : hi < b) (hKρ : K ⊆ {x | ρ x ≤ hi}) (hfr : frontier K ⊆ {x | ρ x = hi}) {c₀ : ℝ}
     (hc₀ : c₀ < hi) {x : N} :
-    x ∈ interior K ↔ 0 < K.indicator (fun x => cutoff (hi - c₀) (ρ x - c₀)) x := by
+    x ∈ interior K ↔ 0 < K.indicator (fun x => Metric.smoothCutoff (hi - c₀) (ρ x - c₀)) x := by
   constructor
   · intro hx
     rw [indicator_of_mem (interior_subset hx), cutoff_pos_iff (by linarith)]

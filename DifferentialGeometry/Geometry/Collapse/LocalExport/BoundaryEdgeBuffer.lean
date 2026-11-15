@@ -144,7 +144,7 @@ theorem LocalChartFamilyWithEdgeFamilyOn.edgeB_buffer [ProperSpace X]
     have hpC : p ∈ ball C.center (100 * Δ) := by rw [hcen']; exact hd
     have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
     have htest := C.test
-    obtain ⟨w, hw, hlt⟩ := exists_unit_lt_mvfderiv_of_rankOne gR hnR C.split htest
+    obtain ⟨w, hw, hlt⟩ := Geometry.exists_unit_lt_mvfderiv_of_rank_one gR hnR C.split htest
       (r := 100 * Δ) le_rfl (by linarith) (by linarith) (by linarith) hpC
     refine ⟨w, ?_, ?_⟩
     · have hw' : (ρ j)⁻¹ ^ 2 * g.inner p w w = 1 := hw

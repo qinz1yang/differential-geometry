@@ -168,8 +168,8 @@ private theorem terminal_surface_product_of_morse_product
       𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2)⟯ N :=
     (DifferentialGeometry.Topology.uliftDiffeomorph
       𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2) N).symm
-  let e := (morseModelEuclideanModelEquiv 2).toHomeomorph
-  let L := morseModelEuclideanModelEquiv 2
+  let e := (Topology.Morse.morseModelEuclideanModelEquiv 2).toHomeomorph
+  let L := Topology.Morse.morseModelEuclideanModelEquiv 2
   have hcompat : ∀ y : DifferentialGeometry.Topology.Morse.MorseModel 2,
       (𝓡 2) (e y) = L (𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2) y) :=
     fun _ => rfl

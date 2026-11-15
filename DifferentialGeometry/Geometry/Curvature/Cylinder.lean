@@ -29,14 +29,14 @@ theorem ricciTensor_cylinderMetric
     (ricciTensor_line_eq_zero _ x.2 v.2 w.2)).trans (add_zero _)
 
 theorem ricciSharp_cylinderReferenceMetric {s : ℝ} (hs : s ≤ 0) (y : Cylinder)
-    (v : TangentSpace CylinderModel y) :
-    ricciSharp (cylinderReferenceMetric s) y v = ((2 * (1 - s))⁻¹ • v.1, (0 : ℝ)) := by
+    (v : TangentSpace Neck.CylinderModel y) :
+    ricciSharp (Neck.cylinderReferenceMetric s) y v = ((2 * (1 - s))⁻¹ • v.1, (0 : ℝ)) := by
   have hmax : max (2 * (1 - s)) 1 = 2 * (1 - s) := max_eq_left (by linarith)
   have hc : 0 < 2 * (1 - s) := by linarith
   have hpos : (0 : ℝ) < max (2 * (1 - s)) 1 := lt_of_lt_of_le zero_lt_one (le_max_right _ _)
   let h := scaleMetric (I := SphereModel) (max (2 * (1 - s)) 1) hpos
     (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))
-  let g := cylinderReferenceMetric s
+  let g := Neck.cylinderReferenceMetric s
   apply DifferentialGeometry.Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq g
   intro w
   rw [inner_ricciSharp]

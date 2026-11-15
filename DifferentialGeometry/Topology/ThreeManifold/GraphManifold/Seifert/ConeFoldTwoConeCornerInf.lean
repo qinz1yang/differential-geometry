@@ -183,7 +183,7 @@ theorem det_fderiv_cornerInfC_ne_zero {ν : ℂ → ℝ} {ν' Y₁ Y₂ : ℝ} (
     have hF' : HasFDerivAt (σ.angleInfC ν) (fderiv ℝ (σ.angleInfC ν) z)
         (z + ((0 : ℝ) : ℂ) * I) := by simpa using hΘd.hasFDerivAt
     exact hF'.comp_hasDerivAt 0 hl
-  have hdet := det_fderiv_polar (c := 0) (S := outerProfile σ.constK Y₁ Y₂)
+  have hdet := Analysis.det_fderiv_polar (c := 0) (S := outerProfile σ.constK Y₁ Y₂)
     (ρ := fun u : ℂ => u.im) (Θ := σ.angleInfC ν) (V := 1) (N := I) hSd hρd hΘd hγ
     (by simp) hργ had hρN hΘN'
   have hfun : (fun u => (0 : ℂ) + ((outerProfile σ.constK Y₁ Y₂ u.im : ℝ) : ℂ) *

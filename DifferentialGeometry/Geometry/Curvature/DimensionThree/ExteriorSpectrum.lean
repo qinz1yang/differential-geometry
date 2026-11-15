@@ -97,8 +97,8 @@ theorem traceNormalizedCurvatureEndomorphism_metric_pullback_eigenvalues_last
     apply (hRg.eigenvalues_eq_eigenvalues_iff hdg
       (Matrix.isSymmetric_toEuclideanLin_iff.mpr hA) finrank_euclideanSpace).mpr
     rw [← Rg.toLinearMap.charpoly_toMatrix B.toBasis, traceNormalizedCurvatureEndomorphism_toMatrix]
-    have hmat : (fun i j => 2 * T ![b (bivectorIndex3 i).1, b (bivectorIndex3 i).2,
-        b (bivectorIndex3 j).2, b (bivectorIndex3 j).1]) = Rmat := by
+    have hmat : (fun i j => 2 * T ![b (Tensor.LinearAlgebra.bivectorIndex3 i).1, b (Tensor.LinearAlgebra.bivectorIndex3 i).2,
+        b (Tensor.LinearAlgebra.bivectorIndex3 j).2, b (Tensor.LinearAlgebra.bivectorIndex3 j).1]) = Rmat := by
       ext i j
       change 2 * T _ = 2 * T _
       congr 2

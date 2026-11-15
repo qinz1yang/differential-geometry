@@ -60,7 +60,7 @@ theorem scalar_bound_at_distance_of_local_volume_test_for_profile {P : OrientedT
 
 theorem scalar_bound_of_local_volume_test (w : ℝ) (hw : 0 < w) (C1 C2 : ℝ)
     (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) :
-    ∀ ε : ℝ, ε ≤ coneTolerance → ∀ A : ℝ, 0 < A → ∀ Cq : ℝ,
+    ∀ ε : ℝ, ε ≤ Surgery.Topology.coneAccuracy → ∀ A : ℝ, 0 < A → ∀ Cq : ℝ,
       ∃ Q Λ : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧
       ∀ (H : RetainedCoreHistory.{u})
         (_ : H.time (Fin.last H.eventCount) = H.horizon) {t : ℝ}

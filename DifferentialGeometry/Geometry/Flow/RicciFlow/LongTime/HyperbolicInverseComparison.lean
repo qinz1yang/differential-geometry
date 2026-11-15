@@ -29,14 +29,14 @@ theorem inverse_comparison : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (R ε : �
       ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U' → IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U' => φ x) →
       f H.basepoint = φ H'.basepoint →
       (∀ j : ℕ, j ≤ m → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R + 2),
-        ckErr H gN 1 f j p < δ) →
+        LongTime.metricPullbackError H gN 1 f j p < δ) →
       (∀ j : ℕ, j ≤ m → ∀ p ∈ riemannianBallOf H'.metric H'.basepoint (8 * R + 8),
-        ckErr H' gN 1 φ j p < δ) →
+        LongTime.metricPullbackError H' gN 1 φ j p < δ) →
       (∀ p ∈ riemannianBallOf H.metric H.basepoint R, f p ∈ φ '' (U' : Set H'.Carrier)) ∧
       ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fun p => Function.invFunOn φ U' (f p))
         (riemannianBallOf H.metric H.basepoint R) ∧
       ∀ j : ℕ, j ≤ j₀ → ∀ p ∈ riemannianBallOf H.metric H.basepoint R,
-        ckErr H H'.metric 1 (fun p => Function.invFunOn φ U' (f p)) j p < ε := by
+        LongTime.metricPullbackError H H'.metric 1 (fun p => Function.invFunOn φ U' (f p)) j p < ε := by
   intro H R ε j₀ hR hε
   obtain ⟨δ, hδ, hδ8, m, key⟩ := s7_of_hlift H R ε j₀ hR hε
   refine ⟨δ, hδ, m, ?_⟩

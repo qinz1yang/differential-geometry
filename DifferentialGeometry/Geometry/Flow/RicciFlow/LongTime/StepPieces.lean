@@ -62,7 +62,7 @@ theorem good_comp_isometry (H : FiniteVolumeHyperbolicModel.{u})
       rw [hW]; exact hemb
     exact hemb'.comp_diffeomorph (PartialDiffeomorph.toOpensDiffeo Φ hUΦ)
   · have hep : e p ∈ U' := hU' ⟨p, hp, rfl⟩
-    change ckErr H gN c (fun q => φ (e q)) k p < β
+    change LongTime.metricPullbackError H gN c (fun q => φ (e q)) k p < β
     rw [ckErr_comp_isometry_source H H e he he' hiso gN U' φ hφ hinj c hc k p hep]
     exact herr k hk (e p) ⟨p, hp, rfl⟩
 

@@ -321,8 +321,8 @@ theorem leastCurvatureOperatorEigenvalueAt_eventually_lt_add
   obtain ⟨c, hidentity, hoperator⟩ :=
     exists_leastCurvatureOperatorEigenvalueAt_rayleigh_minimizer
       (I := I) g x basis horth A
-  let v : Fin 3 → TangentSpace I x := fun i => basis (bivectorIndex3 i).1
-  let w : Fin 3 → TangentSpace I x := fun i => basis (bivectorIndex3 i).2
+  let v : Fin 3 → TangentSpace I x := fun i => basis (Tensor.LinearAlgebra.bivectorIndex3 i).1
+  let w : Fin 3 → TangentSpace I x := fun i => basis (Tensor.LinearAlgebra.bivectorIndex3 i).2
   have hidentity' : algebraicCurvatureIdentityQuadraticEval (I := I) g c v w = 1 := by
     exact hidentity
   have hoperator' : algebraicCurvatureOperatorQuadraticEval (I := I) A c v w =

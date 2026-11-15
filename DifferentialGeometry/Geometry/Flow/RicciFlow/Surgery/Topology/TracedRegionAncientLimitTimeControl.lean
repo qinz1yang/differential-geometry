@@ -33,8 +33,9 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology (ObservedHistory.scaleMetri
 namespace ObservedHistory
 
 open Perelman.CanonicalNeighborhood.FiniteHorn
-  (neg_two_mul_inner_le_metricRicciAt_of_curvatureOperatorLowerBoundAt
+  (
     parabolicallyKappaNoncollapsedBelowScale_of_local_pinching_flow_limit_of_time_lt)
+open DifferentialGeometry.Geometry.Curvature (neg_two_mul_inner_le_metricRicciAt_of_curvatureOperatorLowerBoundAt)
 
 universe u
 

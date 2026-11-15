@@ -18,7 +18,7 @@ variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_common_arms_depth :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ outer : ℕ, ∃ target middle : ℕ,
         closure (H.subend target) ⊆ H.subend middle ∧
         closure (H.subend middle) ⊆ H.subend outer ∧
@@ -127,8 +127,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_common_arms_
 
 omit [SigmaCompactSpace W] in
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_common_arms_of_endRay_dist_lt_sum
-    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
-    (hsave : ∀ a b : EndRay H.endpoint,
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+    (hsave : ∀ a b : Geometry.Neck.EndRay H.endpoint,
       dist (a.point a.length) (b.point b.length) < a.length + b.length) :
     ∀ outer : ℕ, ∃ target middle : ℕ,
         closure (H.subend target) ⊆ H.subend middle ∧

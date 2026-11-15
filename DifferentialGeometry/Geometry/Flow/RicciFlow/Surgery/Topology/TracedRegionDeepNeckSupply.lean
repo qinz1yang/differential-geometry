@@ -20,7 +20,8 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
   (SpatialCanonicalWitness SpatialCanonicalAlternative SpatialNeck neckModelTolerance
     neckModelTolerance_pos neckModelTolerance_le_smallness backgroundJetSmallness_ceil_lt_self
-    exists_spatialNeck_of_pointed_spatialNecks_on_compact_ball)
+)
+open DifferentialGeometry.CheegerGromovCompactness (exists_spatialNeck_of_pointed_spatialNecks_on_compact_ball)
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

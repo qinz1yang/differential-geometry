@@ -87,7 +87,7 @@ theorem canonicalAlternative_cap_of_tube_disjoint_ball [PreconnectedSpace M]
 
 omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
 theorem frontier_image_univ_prod_Icc {a b : ℝ} (hab : a ≤ b)
-    (Φ : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
+    (Φ : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)
     (hsub : Set.univ ×ˢ Set.Icc a b ⊆ Φ.source)
     (hci : IsClosed (Φ '' (Set.univ ×ˢ Set.Icc a b))) :
     frontier (Φ '' (Set.univ ×ˢ Set.Icc a b)) = Φ '' (Set.univ ×ˢ ({a, b} : Set ℝ)) := by

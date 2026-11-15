@@ -23,30 +23,30 @@ variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 omit [SigmaCompactSpace W] in
-noncomputable def subendRadialLevel (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
+noncomputable def subendRadialLevel (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
     (R : ℝ) : ℕ :=
   sInf {j : ℕ | H.subend j ⊆ {x : W | dist (x : UniformSpace.Completion W) H.endpoint < R}}
 
 omit [SigmaCompactSpace W] in
 theorem subend_subset_ball_subendRadialLevel (g : SmoothRiemannianMetric ThreeSpaceModel W)
-    (H : FiniteHorn g) {R : ℝ} (hR : 0 < R) :
+    (H : Geometry.Neck.FiniteHorn g) {R : ℝ} (hR : 0 < R) :
     H.subend (subendRadialLevel g H R) ⊆
       {x : W | dist (x : UniformSpace.Completion W) H.endpoint < R} :=
   Nat.sInf_mem (s := {j : ℕ | H.subend j ⊆
     {x : W | dist (x : UniformSpace.Completion W) H.endpoint < R}})
     (by
-      obtain ⟨j, hj⟩ := finiteHorn_subend_radial_small g H hR
+      obtain ⟨j, hj⟩ := Geometry.Neck.FiniteHorn.finiteHorn_subend_radial_small g H hR
       exact ⟨j, hj⟩)
 
 omit [SigmaCompactSpace W] in
-theorem subendRadialLevel_le (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) {R : ℝ}
+theorem subendRadialLevel_le (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) {R : ℝ}
     {j : ℕ} (h : H.subend j ⊆
       {x : W | dist (x : UniformSpace.Completion W) H.endpoint < R}) :
     subendRadialLevel g H R ≤ j :=
   Nat.sInf_le h
 
 omit [SigmaCompactSpace W] in
-theorem subendRadialLevel_mono (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) {R R' : ℝ}
+theorem subendRadialLevel_mono (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) {R R' : ℝ}
     (hR : 0 < R) (hRR' : R ≤ R') : subendRadialLevel g H R' ≤ subendRadialLevel g H R := by
   refine subendRadialLevel_le g H ?_
   refine Set.Subset.trans (subend_subset_ball_subendRadialLevel g H hR) ?_
@@ -54,7 +54,7 @@ theorem subendRadialLevel_mono (g : SmoothRiemannianMetric ThreeSpaceModel W) (H
   exact lt_of_lt_of_le hx hRR'
 
 omit [SigmaCompactSpace W] in
-theorem eventually_lt_subendRadialLevel (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
+theorem eventually_lt_subendRadialLevel (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
     (d : ℕ → ℝ) (hd : ∀ i, 0 < d i) (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     {e : ℝ} (he : 0 < e) (J : ℕ) :
     ∀ᶠ i in Filter.atTop, J < subendRadialLevel g H ((1 + e) * d i) := by
@@ -75,7 +75,7 @@ theorem eventually_lt_subendRadialLevel (g : SmoothRiemannianMetric ThreeSpaceMo
 
 omit [SigmaCompactSpace W] in
 theorem endChartSectionSubendCapture_iff_exists_tipSide_subendCover
-    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint)
     (d : ℕ → ℝ) :
     EndChartSectionSubendCapture g H ray d ↔
       ∀ e : ℝ, 0 < e → e < 1 / 10 → ∀ᶠ i in Filter.atTop, ∃ j : ℕ,
@@ -90,7 +90,7 @@ theorem endChartSectionSubendCapture_iff_exists_tipSide_subendCover
     obtain ⟨j, hball, hsec⟩ := hi
     refine ⟨j, hball, fun hx x hxle => ?_⟩
     by_contra hnot
-    exact absurd (GlobalNeckCrossSection.outer_side_of_center_in_subend g H
+    exact absurd (Geometry.Neck.GlobalNeckCrossSection.outer_side_of_center_in_subend g H
       (endChart g H (ray.point (d i)) hx).cross j (fun p => hsec hx p) x hnot)
       (not_lt.mpr hxle)
   · intro h e he he10
@@ -99,16 +99,16 @@ theorem endChartSectionSubendCapture_iff_exists_tipSide_subendCover
     refine ⟨j, hball, fun hx p => ?_⟩
     have hmemsec : (endChart g H (ray.point (d i)) hx).F (p, 0) ∈
         (endChart g H (ray.point (d i)) hx).cross.tube.sectionSet (1 / 2) := by
-      rw [← GlobalNeckTube.range_sectionMap
+      rw [← Geometry.Neck.GlobalNeckTube.range_sectionMap
         (endChart g H (ray.point (d i)) hx).cross.tube (1 / 2)]
       exact ⟨p, (endChart g H (ray.point (d i)) hx).cross.center_eq p⟩
-    have hheight := (GlobalNeckTube.mem_sectionSet_iff
+    have hheight := (Geometry.Neck.GlobalNeckTube.mem_sectionSet_iff
       (endChart g H (ray.point (d i)) hx).cross.tube (by norm_num) _).mp hmemsec
     exact htip hx _ hheight.le
 
 omit [SigmaCompactSpace W] in
 theorem subendRadialNesting_iff_radialLevelCover {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : FiniteHorn g) (d : ℕ → ℝ) (hd : ∀ i, 0 < d i) :
+    (H : Geometry.Neck.FiniteHorn g) (d : ℕ → ℝ) (hd : ∀ i, 0 < d i) :
     SubendRadialNesting g H d ↔
       ∀ e : ℝ, 0 < e → e < 1 / 10 → ∀ᶠ i in Filter.atTop,
         {x : W | dist (x : UniformSpace.Completion W) H.endpoint < (1 + e / 2) * d i} ⊆
@@ -126,7 +126,7 @@ theorem subendRadialNesting_iff_radialLevelCover {g : SmoothRiemannianMetric Thr
 
 omit [SigmaCompactSpace W] in
 theorem endChartSectionSubendCapture_of_radialLevelCover
-    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint)
     (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
       Filter.atTop Filter.atTop)
@@ -181,7 +181,7 @@ theorem endChartSectionSubendCapture_of_radialLevelCover
     rw [hsplit]
     exact mul_lt_mul_of_pos_left hspread hdpos
   have hsec : E.F (p, 0) ∈ E.cross.tube.sectionSet (1 / 2) := by
-    rw [← GlobalNeckTube.range_sectionMap E.cross.tube (1 / 2)]
+    rw [← Geometry.Neck.GlobalNeckTube.range_sectionMap E.cross.tube (1 / 2)]
     exact ⟨p, E.cross.center_eq p⟩
   have hbound := EndChart.section_diameter_le E _ hsec
   have htri := dist_triangle ((E.F (p, 0)) : UniformSpace.Completion W)
@@ -198,7 +198,7 @@ theorem endChartSectionSubendCapture_of_radialLevelCover
   exact lt_trans hstrict (mul_lt_mul_of_pos_right (by linarith) hdpos)
 
 theorem finite_horn_barriers_of_radialLevelCover {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : FiniteHorn g) (endData : EndGeometry H) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
+    (H : Geometry.Neck.FiniteHorn g) (endData : Geometry.Neck.FiniteHorn.EndGeometry H) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
@@ -206,12 +206,12 @@ theorem finite_horn_barriers_of_radialLevelCover {g : SmoothRiemannianMetric Thr
     (hcover : ∀ e : ℝ, 0 < e → e < 1 / 10 → ∀ᶠ i in Filter.atTop,
       {x : W | dist (x : UniformSpace.Completion W) H.endpoint < (1 + e / 2) * d i} ⊆
         H.subend (subendRadialLevel g H ((1 + e) * d i))) :
-    Nonempty (HornBarriers H ray d) :=
+    Nonempty (Geometry.Neck.FiniteHorn.HornBarriers H ray d) :=
   finite_horn_barriers_of_endChartSectionSubendCapture H endData ray d hd hzero hlarge
     (endChartSectionSubendCapture_of_radialLevelCover H ray d hd hlarge hcover)
 
 theorem ball_subset_subendRadialLevel_of_endChartSectionSubendCapture
-    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint)
     (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
@@ -232,7 +232,7 @@ theorem ball_subset_subendRadialLevel_of_endChartSectionSubendCapture
       x ∈ H.subend j := by
     intro x hxle
     by_contra hnot
-    exact absurd (GlobalNeckCrossSection.outer_side_of_center_in_subend g H
+    exact absurd (Geometry.Neck.GlobalNeckCrossSection.outer_side_of_center_in_subend g H
       (endChart g H (ray.point (d i)) hgood).cross j (fun p => hsec hgood p) x hnot)
       (not_lt.mpr hxle)
   refine Set.Subset.trans ?_ ((antitone_nat_of_succ_le H.nested) hle)

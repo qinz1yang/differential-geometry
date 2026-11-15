@@ -30,7 +30,7 @@ def GoodPointNeckArmStructure (kappa alpha theta epsStar Lmin Lmax : ℝ) : Prop
     (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
     (o : TangentOrientationSection M) (x : M) (t : ℝ),
     OrientedWitness S o epsStar kappa x t →
-    ∀ a b : MinimizingArm (S.base.metric t) x, ∀ s v : ℝ,
+    ∀ a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x, ∀ s v : ℝ,
       s ∈ Set.Ioc 0 a.length → v ∈ Set.Ioc 0 b.length →
       Real.sqrt (S.scalar t x) * s ∈ Set.Icc Lmin Lmax →
       Real.sqrt (S.scalar t x) * v ∈ Set.Icc Lmin Lmax →
@@ -86,7 +86,7 @@ theorem goodPointNeckArmStructure_of_epsStar_nonpos {kappa alpha theta epsStar L
 theorem twoArmNoReturnDepth_lt_inv_of_armNeckHeights {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] {D : RealTimeInterval}
     {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {alpha : ℝ} {x : M} {t : ℝ}
-    (neck : StrongNeck S (2 * alpha) x t) (a b : MinimizingArm (S.base.metric t) x) {s v : ℝ}
+    (neck : StrongNeck S (2 * alpha) x t) (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s v : ℝ}
     (h : ArmNeckHeights neck a b s v) : twoArmNoReturnDepth (M := M) < (2 * alpha)⁻¹ := by
   obtain ⟨p, q, k, l, _hpt, _hqt, _hkl, hk, hk', _hl, _hl'⟩ := h
   exact lt_of_le_of_lt hk hk'
@@ -94,7 +94,7 @@ theorem twoArmNoReturnDepth_lt_inv_of_armNeckHeights {M : Type u} [TopologicalSp
 theorem twoArmNoReturnDepth_le_four_mul_of_armNeckHeights {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] {D : RealTimeInterval}
     {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {alpha : ℝ} {x : M} {t : ℝ}
-    (neck : StrongNeck S (2 * alpha) x t) (a b : MinimizingArm (S.base.metric t) x) {s v : ℝ}
+    (neck : StrongNeck S (2 * alpha) x t) (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s v : ℝ}
     (hs : s ∈ Set.Icc 0 a.length) (h : ArmNeckHeights neck a b s v) :
     twoArmNoReturnDepth (M := M) ≤ 4 * (Real.sqrt (S.scalar t x) * s) := by
   obtain ⟨p, q, k, l, hpt, _hqt, _hkl, hk, hk', _hl, _hl'⟩ := h
@@ -114,7 +114,7 @@ theorem twoArmNoReturnDepth_le_four_mul_of_armNeckHeights {M : Type u} [Topologi
 theorem twoArmNoReturnDepth_le_four_mul_of_armNeckHeights_le {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] {D : RealTimeInterval}
     {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {alpha : ℝ} {x : M} {t Lmax : ℝ}
-    (neck : StrongNeck S (2 * alpha) x t) (a b : MinimizingArm (S.base.metric t) x) {s v : ℝ}
+    (neck : StrongNeck S (2 * alpha) x t) (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s v : ℝ}
     (hs : s ∈ Set.Icc 0 a.length) (h : ArmNeckHeights neck a b s v)
     (hsL : Real.sqrt (S.scalar t x) * s ≤ Lmax) :
     twoArmNoReturnDepth (M := M) ≤ 4 * Lmax := by

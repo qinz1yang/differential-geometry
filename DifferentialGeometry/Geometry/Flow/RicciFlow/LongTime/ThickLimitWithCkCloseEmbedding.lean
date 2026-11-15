@@ -57,7 +57,7 @@ theorem exists_thick_limit_with_ck_close_embedding {P : OrientedThreeStage.{u}} 
               ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U ∧
               IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) ∧
               ∀ k : ℕ, k ≤ n' + 1 → ∀ p ∈ riemannianClosedBallOf H.metric H.basepoint ξ⁻¹,
-                ckErr H H'.metric 1 f k p < ξ / 3) →
+                LongTime.metricPullbackError H H'.metric 1 f k p < ξ / 3) →
       ∀ (ξ : ℝ) (n' : ℕ), 0 < ξ → ∃ (ε R : ℝ) (k : ℕ), 0 < ε ∧ 0 < R ∧
         ∀ (t : ℕ → ℝ), Filter.Tendsto t Filter.atTop Filter.atTop →
         ∀ (q : (m : ℕ) → H.Carrier → (postStage F.observation (t m)).Carrier),
@@ -88,7 +88,7 @@ theorem exists_thick_limit_with_ck_close_embedding {P : OrientedThreeStage.{u}} 
               ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U ∧
               IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) ∧
               ∀ k : ℕ, k ≤ n' + 1 → ∀ p ∈ riemannianClosedBallOf H.metric H.basepoint ξ⁻¹,
-                ckErr H H'.metric 1 f k p < ξ / 3)
+                LongTime.metricPullbackError H H'.metric 1 f k p < ξ / 3)
     (hreg : ∀ (ξ : ℝ) (n' : ℕ), 0 < ξ → ∃ (ε R : ℝ) (k : ℕ), 0 < ε ∧ 0 < R ∧
         ∀ (t : ℕ → ℝ), Filter.Tendsto t Filter.atTop Filter.atTop →
         (∀ m, ∃ s : RegularSlice F.observation, s.time = t m) →
@@ -120,7 +120,7 @@ theorem exists_thick_limit_with_ck_close_embedding {P : OrientedThreeStage.{u}} 
               ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U ∧
               IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) ∧
               ∀ k : ℕ, k ≤ n' + 1 → ∀ p ∈ riemannianClosedBallOf H.metric H.basepoint ξ⁻¹,
-                ckErr H H'.metric 1 f k p < ξ / 3) :
+                LongTime.metricPullbackError H H'.metric 1 f k p < ξ / 3) :
     ∀ (ξ : ℝ) (n' : ℕ), 0 < ξ → ∃ (ε R : ℝ) (k : ℕ), 0 < ε ∧ 0 < R ∧
       ∀ (t : ℕ → ℝ), Filter.Tendsto t Filter.atTop Filter.atTop →
       ∀ (q : (m : ℕ) → H.Carrier → (postStage F.observation (t m)).Carrier),
@@ -151,7 +151,7 @@ theorem exists_thick_limit_with_ck_close_embedding {P : OrientedThreeStage.{u}} 
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U ∧
             IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) ∧
             ∀ k : ℕ, k ≤ n' + 1 → ∀ p ∈ riemannianClosedBallOf H.metric H.basepoint ξ⁻¹,
-              ckErr H H'.metric 1 f k p < ξ / 3 :=
+              LongTime.metricPullbackError H H'.metric 1 f k p < ξ / 3 :=
   hEvt hreg
 
 theorem exists_thick_limit_with_ck_close_embedding_of_eventual_compactness_and_regularity {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -196,7 +196,7 @@ theorem exists_thick_limit_with_ck_close_embedding_of_eventual_compactness_and_r
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U ∧
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) ∧
           ∀ k : ℕ, k ≤ n' + 1 → ∀ p ∈ riemannianClosedBallOf H.metric H.basepoint ξ⁻¹,
-            ckErr H H'.metric 1 f k p < ξ / 3)
+            LongTime.metricPullbackError H H'.metric 1 f k p < ξ / 3)
     (hEvt : (∀ (ξ : ℝ) (n' : ℕ), 0 < ξ → ∃ (ε R : ℝ) (k : ℕ), 0 < ε ∧ 0 < R ∧
         ∀ (t : ℕ → ℝ), Filter.Tendsto t Filter.atTop Filter.atTop →
         (∀ m, ∃ s : RegularSlice F.observation, s.time = t m) →
@@ -228,7 +228,7 @@ theorem exists_thick_limit_with_ck_close_embedding_of_eventual_compactness_and_r
               ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U ∧
               IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) ∧
               ∀ k : ℕ, k ≤ n' + 1 → ∀ p ∈ riemannianClosedBallOf H.metric H.basepoint ξ⁻¹,
-                ckErr H H'.metric 1 f k p < ξ / 3) →
+                LongTime.metricPullbackError H H'.metric 1 f k p < ξ / 3) →
       ∀ (ξ : ℝ) (n' : ℕ), 0 < ξ → ∃ (ε R : ℝ) (k : ℕ), 0 < ε ∧ 0 < R ∧
         ∀ (t : ℕ → ℝ), Filter.Tendsto t Filter.atTop Filter.atTop →
         ∀ (q : (m : ℕ) → H.Carrier → (postStage F.observation (t m)).Carrier),
@@ -259,7 +259,7 @@ theorem exists_thick_limit_with_ck_close_embedding_of_eventual_compactness_and_r
               ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U ∧
               IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) ∧
               ∀ k : ℕ, k ≤ n' + 1 → ∀ p ∈ riemannianClosedBallOf H.metric H.basepoint ξ⁻¹,
-                ckErr H H'.metric 1 f k p < ξ / 3) :
+                LongTime.metricPullbackError H H'.metric 1 f k p < ξ / 3) :
     ∀ (ξ : ℝ) (n' : ℕ), 0 < ξ → ∃ (ε R : ℝ) (k : ℕ), 0 < ε ∧ 0 < R ∧
       ∀ (t : ℕ → ℝ), Filter.Tendsto t Filter.atTop Filter.atTop →
       ∀ (q : (m : ℕ) → H.Carrier → (postStage F.observation (t m)).Carrier),
@@ -290,7 +290,7 @@ theorem exists_thick_limit_with_ck_close_embedding_of_eventual_compactness_and_r
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U ∧
             IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) ∧
             ∀ k : ℕ, k ≤ n' + 1 → ∀ p ∈ riemannianClosedBallOf H.metric H.basepoint ξ⁻¹,
-              ckErr H H'.metric 1 f k p < ξ / 3 :=
+              LongTime.metricPullbackError H H'.metric 1 f k p < ξ / 3 :=
   exists_thick_limit_with_ck_close_embedding F H wstar old Hold sold mold hEvt
     (thick_limit_regularity F H wstar old Hold sold mold hw hcpt hthickW hComp)
 

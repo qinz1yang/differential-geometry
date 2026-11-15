@@ -33,7 +33,7 @@ theorem exists_spatial_neck_first_frontier_annulus_tolerance :
         (∃ i, (nk.map '' {z : Cylinder | f z.1 ≤ z.2 ∧ z.2 ≤ 3} ∩
           range (fun q => (neck i).map (q, level i))).Nonempty) →
         ∃ i, ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (h : Sphere 2 → ℝ)
-          (A : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
+          (A : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞),
           ContMDiff SphereModel 𝓘(ℝ) ∞ h ∧ (∀ q, f q < h q) ∧
           (∃ q, h q ≤ 3) ∧ (∀ q, h q < 31 / 10) ∧
           univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source ∧
@@ -212,7 +212,7 @@ theorem exists_spatial_neck_return_deleting_frontier_tolerance :
         (∃ i, (nk.map '' {z : Cylinder | f z.1 ≤ z.2 ∧ z.2 ≤ 3} ∩
           range (fun q => (neck i).map (q, level i))).Nonempty) →
         ∃ i, ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2)
-          (A : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
+          (A : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞),
           univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source ∧
           (∀ q, A (q, 0) = nk.map (q, f q)) ∧
           (∀ q, A (q, 1) = (neck i).map (η q, level i)) ∧
@@ -369,7 +369,7 @@ theorem exists_spatial_neck_finite_frontier_step_tolerance :
           (∀ i, Disjoint (range (fun q => nk.map (q, f q)))
             (range (fun q => (neck i).map (q, level i)))) →
           (∃ δ : ℝ, 0 < δ ∧ ∀ t, 0 < t → t < δ → nk.map (nk.center, t) ∉ W) →
-          (∃ A : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞,
+          (∃ A : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞,
             (univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source) ∧
             (∀ q t, A (q, t) = nk.map (q, f q + (3 - f q) * t)) ∧
             (∀ q, A (q, 0) = nk.map (q, f q)) ∧
@@ -383,7 +383,7 @@ theorem exists_spatial_neck_finite_frontier_step_tolerance :
             nk.map '' (univ ×ˢ Icc (1 : ℝ) 2) ⊆
               (A '' (univ ×ˢ Icc (0 : ℝ) 1)) \ W) ∨
           (∃ i, ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2)
-            (A : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
+            (A : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞),
             (univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source) ∧
             (∀ q, A (q, 0) = nk.map (q, f q)) ∧
             (∀ q, A (q, 1) = (neck i).map (η q, level i)) ∧

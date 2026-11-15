@@ -26,7 +26,7 @@ def hasEventuallyLinkedCanonicalWindows (Hp : DifferentialGeometry.RicciFlow.Lon
     ∃ records : ∀ i : Fin (F.tower.history n).eventCount,
         T ≤ (F.tower.history n).time i.succ →
         GeometricCutoffRecord (F.tower.history n).toHistory i p,
-      ∀ i hi b, linkedCanonicalWindow_O2 ((records i hi).static b)
+      ∀ i hi b, LongTime.linkedCanonicalWindow ((records i hi).static b)
 
 theorem hasEventuallyLinkedCanonicalWindows.to_hasLateLargeCapWindows {Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ}
     (h : hasEventuallyLinkedCanonicalWindows Hp) : hasLateLargeCapWindows Hp := by

@@ -568,15 +568,15 @@ private theorem trace_normalized_reaction_matrix
   rw [trace_reaction_matrix]
   simp [traceNormalizedCurvatureOperatorMatrix3, curvatureOperatorMatrixOfRicci,
     Matrix.trace, Matrix.diag, Matrix.mul_apply, Fin.sum_univ_three,
-    bivectorIndex3, rm, kd, sc, normSq, hR 1 0, hR 2 0, hR 2 1]
+    Tensor.LinearAlgebra.bivectorIndex3, rm, kd, sc, normSq, hR 1 0, hR 2 0, hR 2 1]
   ring
 
 private theorem trace_reaction_curvature_matrix
     (R : Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ)
     (hR : AlgebraicCurvatureSymmetries3 R) :
     (curvatureOperatorReaction3 (fun i j =>
-      2 * R (bivectorIndex3 i).1 (bivectorIndex3 i).2
-        (bivectorIndex3 j).2 (bivectorIndex3 j).1)).trace =
+      2 * R (Tensor.LinearAlgebra.bivectorIndex3 i).1 (Tensor.LinearAlgebra.bivectorIndex3 i).2
+        (Tensor.LinearAlgebra.bivectorIndex3 j).2 (Tensor.LinearAlgebra.bivectorIndex3 j).1)).trace =
       2 * normSq (standardRicci3 R) := by
   let Ric := fun i j => -standardRicci3 R i j
   have hRic : ∀ i j, Ric i j = Ric j i := by
@@ -590,8 +590,8 @@ private theorem trace_reaction_curvature_matrix
     ring
   have h := trace_normalized_reaction_matrix Ric hRic
   change (curvatureOperatorReaction3 (fun i j =>
-    2 * rm Ric (bivectorIndex3 i).1 (bivectorIndex3 i).2
-      (bivectorIndex3 j).2 (bivectorIndex3 j).1)).trace = _ at h
+    2 * rm Ric (Tensor.LinearAlgebra.bivectorIndex3 i).1 (Tensor.LinearAlgebra.bivectorIndex3 i).2
+      (Tensor.LinearAlgebra.bivectorIndex3 j).2 (Tensor.LinearAlgebra.bivectorIndex3 j).1)).trace = _ at h
   rw [← hrep] at h
   simpa [Ric, normSq] using h
 

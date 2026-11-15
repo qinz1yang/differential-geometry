@@ -23,7 +23,7 @@ variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 theorem endChart_tipSide_pair_height_and_dist {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : FiniteHorn g) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
+    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
@@ -51,7 +51,7 @@ theorem endChart_tipSide_pair_height_and_dist {g : SmoothRiemannianMetric ThreeS
       rw [E.cross.center_eq, E.center]
     have hmemsec : ray.point (d i) ∈ E.cross.tube.sectionSet (1 / 2) :=
       ⟨(E.p, (1 / 2 : ℝ)), ⟨Set.mem_univ _, rfl⟩, hcenter⟩
-    exact (GlobalNeckTube.mem_sectionSet_iff E.cross.tube (by norm_num) _).mp hmemsec
+    exact (Geometry.Neck.GlobalNeckTube.mem_sectionSet_iff E.cross.tube (by norm_num) _).mp hmemsec
   have hdist : c * d i ≤ dist (ray.point ((1 - c) * d i)) (ray.point (d i)) := by
     have h := dist_triangle (ray.point (d i) : UniformSpace.Completion W)
       (ray.point ((1 - c) * d i) : UniformSpace.Completion W) H.endpoint

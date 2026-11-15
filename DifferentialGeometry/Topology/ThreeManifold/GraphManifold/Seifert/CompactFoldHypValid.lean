@@ -122,7 +122,7 @@ theorem det_fderiv_bridgeTwo_pos {z : ℂ} (hz : z ∈ domOneTwo σ)
   have hm0 : Complex.diskMoebius σ.vertexOne z ≠ 0 := norm_ne_zero_iff.1 hne
   have hρN : HasDerivAt (fun t : ℝ => hd σ 0 (z + t * hrad σ.vertexOne z)) (hd σ 0 z) 0 :=
     hasDerivAt_norm_mob_hrad hv1 hz1 hm0
-  have key := det_fderiv_polar (c := ((3 / 2 : ℝ) : ℂ)) hS hρ hΘd
+  have key := Analysis.det_fderiv_polar (c := ((3 / 2 : ℝ) : ℂ)) hS hρ hΘd
     (hasDerivAt_hcirc hv1 hz1) (hcirc_zero hv1 hz1) hργ hΘγ hρN (EuclidShape.hasDerivAt_comp_ray hΘd)
   rw [cross_I_mul] at key
   have hN : 0 < ‖hrad σ.vertexOne z‖ ^ 2 := by
@@ -179,7 +179,7 @@ theorem det_fderiv_bridgeOne_pos {z : ℂ} (hz : z ∈ domOneThree σ) :
     have := hasDerivAt_norm_mob_hrad h00 hz1 hm0
     simp only [mob_zero_left] at this
     exact this
-  have key := det_fderiv_polar (c := ((0 : ℝ) : ℂ)) hS hρ hΘd
+  have key := Analysis.det_fderiv_polar (c := ((0 : ℝ) : ℂ)) hS hρ hΘd
     (hasDerivAt_hcirc h00 hz1) (hcirc_zero h00 hz1) hργ hΘγ hρN (EuclidShape.hasDerivAt_comp_ray hΘd)
   rw [cross_I_mul] at key
   have hN : 0 < ‖hrad 0 z‖ ^ 2 := by
@@ -241,7 +241,7 @@ theorem det_fderiv_bridgeZero_pos {z : ℂ} (hz : z ∈ domZeroThree σ) :
     have := hasDerivAt_norm_mob_hrad h00 hz1 hm0
     simp only [mob_zero_left] at this
     exact this
-  have key := det_fderiv_polar (c := ((0 : ℝ) : ℂ)) hS hρ hΘd
+  have key := Analysis.det_fderiv_polar (c := ((0 : ℝ) : ℂ)) hS hρ hΘd
     (hasDerivAt_hcirc h00 hz1) (hcirc_zero h00 hz1) hργ hΘγ hρN (EuclidShape.hasDerivAt_comp_ray hΘd)
   rw [cross_I_mul] at key
   have hN : 0 < ‖hrad 0 z‖ ^ 2 := by

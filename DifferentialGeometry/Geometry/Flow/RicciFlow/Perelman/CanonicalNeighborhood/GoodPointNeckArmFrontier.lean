@@ -19,7 +19,7 @@ universe u
 def ArmNeckHeights {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeSpaceModel ∞ M] [T2Space M] {D : RealTimeInterval}
     {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {alpha : ℝ} {x : M} {t : ℝ}
-    (neck : StrongNeck S (2 * alpha) x t) (a b : MinimizingArm (S.base.metric t) x)
+    (neck : StrongNeck S (2 * alpha) x t) (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x)
     (s v : ℝ) : Prop :=
   ∃ (p q : Sphere 2) (k l : ℝ),
     a.point s = neck.map (p, k) ∧ b.point v = neck.map (q, l) ∧
@@ -31,7 +31,7 @@ theorem exists_transversePath_of_armNeckHeights {M : Type u} [TopologicalSpace M
     [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
     {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {alpha : ℝ}
     {x : M} {t : ℝ} (neck : StrongNeck S (2 * alpha) x t)
-    (a b : MinimizingArm (S.base.metric t) x) {s v : ℝ}
+    (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s v : ℝ}
     (hs : s ∈ Set.Ioc 0 a.length) (hv : v ∈ Set.Ioc 0 b.length)
     (h : ArmNeckHeights neck a b s v) :
     ∃ path : TransversePath (a.point a.length) (b.point b.length)
@@ -50,7 +50,7 @@ def GoodPointNeckArmFrontier (kappa alpha theta C epsStar : ℝ) (Lmin Lmax : �
     (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
     (o : TangentOrientationSection M) (x : M) (t : ℝ),
     OrientedWitness S o epsStar kappa x t →
-    ∀ a b : MinimizingArm (S.base.metric t) x, ∀ s v : ℝ,
+    ∀ a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x, ∀ s v : ℝ,
       s ∈ Set.Ioc 0 a.length → v ∈ Set.Ioc 0 b.length →
       Real.sqrt (S.scalar t x) * s ∈ Set.Icc Lmin Lmax →
       Real.sqrt (S.scalar t x) * v ∈ Set.Icc Lmin Lmax →
@@ -70,7 +70,7 @@ theorem good_point_neck_separation_of_frontier {kappa alpha theta C epsStar : �
       (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
       (o : TangentOrientationSection M) (x : M) (t : ℝ),
       OrientedWitness S o epsStar kappa x t →
-      ∀ a b : MinimizingArm (S.base.metric t) x, ∀ s v : ℝ,
+      ∀ a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x, ∀ s v : ℝ,
         s ∈ Set.Ioc 0 a.length → v ∈ Set.Ioc 0 b.length →
         Real.sqrt (S.scalar t x) * s ∈ Set.Icc Lmin Lmax →
         Real.sqrt (S.scalar t x) * v ∈ Set.Icc Lmin Lmax →

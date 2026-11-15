@@ -32,8 +32,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (metricScal
 
 namespace ObservedHistory
 
-open Perelman.CanonicalNeighborhood.FiniteHorn
-  (neg_two_mul_inner_le_metricRicciAt_of_curvatureOperatorLowerBoundAt)
+open DifferentialGeometry.Geometry.Curvature (neg_two_mul_inner_le_metricRicciAt_of_curvatureOperatorLowerBoundAt)
 
 universe u
 

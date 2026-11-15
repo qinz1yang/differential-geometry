@@ -42,7 +42,7 @@ theorem exists_bufferedCores {P : OrientedThreeStage.{u}} {g : P.Metric}
         (2 * (α i t)⁻¹) ⊆ sourceSlice (Ω i) t) ∧
       (∀ i t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α i t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (α i t)⁻¹),
-          scaledPullbackMetricError (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
+          LongTime.metricPullbackError (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
       (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice (Ω i) t,
         Nonempty (PersistentModelPatch F (model i) (start i) (α i)
           (sourceSlice (Ω i)) (map i) t x)) ∧

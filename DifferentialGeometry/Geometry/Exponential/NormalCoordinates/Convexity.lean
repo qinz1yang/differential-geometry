@@ -534,7 +534,7 @@ theorem intrinsicGeodesic_initial_velocity_eq_of_pullback_extension
     simpa only [MapsTo, Metric.mem_ball, dist_zero_right] using! hf
   by_contra huv
   obtain ⟨x₁, u₁, _, hu₁, _, T, hT, hperiod, hstay⟩ :=
-    exists_periodic_geodesic_of_expMapIntrinsic_eq gExt hcomplete hcore hnot x y u v
+    Exponential.exists_periodic_geodesic_of_two_short_geodesics gExt hcomplete hcore hnot x y u v
       hx hy huL hvL huEnd hvEnd huv
   let γ := intrinsicGeodesic gExt hExt x₁ u₁
   have hstrict : StrictConvexOn ℝ (Icc (0 : ℝ) (2 * T))

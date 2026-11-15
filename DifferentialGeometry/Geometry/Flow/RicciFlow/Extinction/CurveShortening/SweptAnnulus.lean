@@ -191,10 +191,10 @@ theorem CurveMap.annulusArea_sweptAnnulus_self (c : CurveMap M)
     DifferentialGeometry.Geometry.Measure.annulusArea g (c.sweptAnnulus g hc hs ⟨le_rfl, hs.2⟩).map = 0 := by
   let A := c.sweptAnnulus g hc hs ⟨le_rfl, hs.2⟩
   let U : ℂ → M := fun z => c.lift z.im s
-  have hconv : Convex ℝ DifferentialGeometry.Geometry.Measure.annulusRectangle :=
+  have hconv : Convex ℝ Analysis.unitSquare :=
     ((convex_Icc (0 : ℝ) 1).linear_preimage Complex.reLm).inter
       ((convex_Icc (0 : ℝ) 1).linear_preimage Complex.imLm)
-  have hext : EqOn (DifferentialGeometry.Geometry.Measure.annulusExtension A.map) U DifferentialGeometry.Geometry.Measure.annulusRectangle := by
+  have hext : EqOn (DifferentialGeometry.Geometry.Measure.annulusExtension A.map) U Analysis.unitSquare := by
     intro z hz
     rw [DifferentialGeometry.Geometry.Measure.annulusExtension_agrees _ hz]
     simp [A, CurveMap.sweptAnnulus, U, CurveMap.lift]
@@ -225,8 +225,8 @@ theorem CurveMap.annulusArea_sweptAnnulus_self (c : CurveMap M)
     exact le_of_eq (by ring)
   unfold DifferentialGeometry.Geometry.Measure.annulusArea
   apply integral_eq_zero_of_ae
-  filter_upwards [ae_restrict_mem (show MeasurableSet DifferentialGeometry.Geometry.Measure.annulusRectangle by
-      unfold DifferentialGeometry.Geometry.Measure.annulusRectangle; measurability),
+  filter_upwards [ae_restrict_mem (show MeasurableSet Analysis.unitSquare by
+      unfold Analysis.unitSquare; measurability),
     DifferentialGeometry.Geometry.Measure.parametricJacobian_ae_eq_riemannianAreaDensity_of_convex g U hconv]
     with z hz hzdensity
   exact ((DifferentialGeometry.Geometry.Measure.parametricJacobian_congr_on g hext hz).trans hzdensity).trans (hzero z)
@@ -297,18 +297,18 @@ private theorem CurveMap.annulusArea_sweptAnnulus_le_of_lt
     constructor
     · nlinarith [hv.1, hs.1]
     · nlinarith [hv.2, ht.2]
-  have hconv : Convex ℝ DifferentialGeometry.Geometry.Measure.annulusRectangle :=
+  have hconv : Convex ℝ Analysis.unitSquare :=
     ((convex_Icc (0 : ℝ) 1).linear_preimage Complex.reLm).inter
       ((convex_Icc (0 : ℝ) 1).linear_preimage Complex.imLm)
-  have hext : EqOn (DifferentialGeometry.Geometry.Measure.annulusExtension A.map) U DifferentialGeometry.Geometry.Measure.annulusRectangle := by
+  have hext : EqOn (DifferentialGeometry.Geometry.Measure.annulusExtension A.map) U Analysis.unitSquare := by
     intro z hz
     rw [DifferentialGeometry.Geometry.Measure.annulusExtension_agrees _ hz]
     rfl
   have hjac : DifferentialGeometry.Geometry.Measure.parametricJacobian (B.family.metric t)
-      (DifferentialGeometry.Geometry.Measure.annulusExtension A.map) DifferentialGeometry.Geometry.Measure.annulusRectangle =ᵐ[volume.restrict DifferentialGeometry.Geometry.Measure.annulusRectangle]
+      (DifferentialGeometry.Geometry.Measure.annulusExtension A.map) Analysis.unitSquare =ᵐ[volume.restrict Analysis.unitSquare]
         f := by
-    filter_upwards [ae_restrict_mem (show MeasurableSet DifferentialGeometry.Geometry.Measure.annulusRectangle by
-        unfold DifferentialGeometry.Geometry.Measure.annulusRectangle; measurability),
+    filter_upwards [ae_restrict_mem (show MeasurableSet Analysis.unitSquare by
+        unfold Analysis.unitSquare; measurability),
       DifferentialGeometry.Geometry.Measure.parametricJacobian_ae_eq_riemannianAreaDensity_of_convex
         (B.family.metric t) U hconv] with z hz hzdensity
     exact (DifferentialGeometry.Geometry.Measure.parametricJacobian_congr_on (B.family.metric t) hext hz).trans hzdensity

@@ -103,26 +103,26 @@ theorem NormalizedNeck.exists_spatialNeck
         (show ThreeSpace from mfderiv NeckCylinderModel ThreeModel F z.val w)
     rw [hder z v,hder z w,hF z,← N.scale_scalar]
     exact N.normalized_inner z v w
-  have hreference : (cylinderReferenceMetric 0).restrictOpen (neckBuffer δ) =
+  have hreference : (Geometry.Neck.cylinderReferenceMetric 0).restrictOpen (neckBuffer δ) =
       roundCylinderMetric.restrictOpen (neckBuffer δ) := by
     apply SmoothRiemannianMetric.ext_inner
     intro z v w
-    change (cylinderReferenceMetric 0).inner z.val v w = roundCylinderMetric.inner z.val v w
+    change (Geometry.Neck.cylinderReferenceMetric 0).inner z.val v w = roundCylinderMetric.inner z.val v w
     rw [roundCylinderMetric_eq_geometry,
       DifferentialGeometry.Geometry.Metric.roundCylinderMetric_inner]
-    have hh := cylinderReferenceMetric_inner 0 le_rfl z.val v w
+    have hh := Geometry.Neck.cylinderReferenceMetric_inner 0 le_rfl z.val v w
     apply hh.trans
     simp only [sub_zero,mul_one]
     rfl
   have hb (z : neckBuffer δ) (hz : z.val ∈ K) (a : ℕ) (ha : a ≤ ⌈eps⁻¹⌉₊) :
       metricDerivNorm a N.normalizedMetric
-        ((cylinderReferenceMetric 0).restrictOpen (neckBuffer δ))
-        ((cylinderReferenceMetric 0).restrictOpen (neckBuffer δ)) z ≤ eps := by
+        ((Geometry.Neck.cylinderReferenceMetric 0).restrictOpen (neckBuffer δ))
+        ((Geometry.Neck.cylinderReferenceMetric 0).restrictOpen (neckBuffer δ)) z ≤ eps := by
     rw [hreference]
     exact (metricDerivNorm_lt_of_sup_lt (isCompact_neckClosedTest δ) (ha.trans hk)
       N.normalizedMetric _ _ N.closeness (hKd z hz)).le.trans heps
   obtain ⟨cmp⟩ := DifferentialGeometry.Geometry.Metric.exists_metricComparisonOn_of_pullback_close
-    (cylinderReferenceMetric 0)
+    (Geometry.Neck.cylinderReferenceMetric 0)
     (scaleMetric (metricScalarAt g N.center) hQpos g)
     F (neckBuffer δ) N.normalizedMetric hlocal K hK hKU ⌈eps⁻¹⌉₊ hepspos.le hb {0}
   have hUK : (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ : Set NeckCylinder) ⊆ K :=
@@ -130,7 +130,7 @@ theorem NormalizedNeck.exists_spatialNeck
   refine ⟨{ eps_pos := hepspos
             eps_small := hsmall
             Q_pos := hQpos
-            cylinder := cylinderReference
+            cylinder := Geometry.Neck.cylinderReference
             map := F
             center := N.sphereMark
             center_eq := ?_

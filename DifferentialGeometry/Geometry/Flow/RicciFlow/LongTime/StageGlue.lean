@@ -28,8 +28,8 @@ theorem ckErr_congr_open (H : FiniteVolumeHyperbolicModel.{u}) {M' : Type u}
     (m : SmoothRiemannianMetric (𝓡 3) M') (f f' : H.Carrier → M') (W : Opens H.Carrier)
     (hff : ∀ q ∈ W, f q = f' q) (c : ℝ) (j : ℕ) (p : H.Carrier) (hp : p ∈ W) :
     metricPullbackError H m c f j p = metricPullbackError H m c f' j p := by
-  change ckErr H m c f j p = ckErr H m c f' j p
-  unfold ckErr
+  change LongTime.metricPullbackError H m c f j p = LongTime.metricPullbackError H m c f' j p
+  unfold LongTime.metricPullbackError
   congr 1
   refine iteratedMetricCovariantDerivative_congr_open H.metric _ _ W.isOpen ?_ j p hp
   intro q hq

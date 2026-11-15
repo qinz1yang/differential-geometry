@@ -86,7 +86,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.cylinderAxialShift_cooriented 
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.cylinderAxialShift_symm_axial_fderiv_pos (c : ℝ) (z : Cylinder) :
     0 < fderiv ℝ (fun a : ℝ => ((cylinderAxialShift c).symm (z.1, a)).2) z.2 1 :=
-  DifferentialGeometry.Geometry.CylinderCoOriented.axial_fderiv_symm_pos (cylinderAxialShift_cooriented c) (by trivial)
+  CylinderCoOriented.axial_fderiv_symm_pos (cylinderAxialShift_cooriented c) (by trivial)
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.cylinderAxialReflection_fiberPreserving :
     CylinderFiberPreserving cylinderAxialReflection := by
@@ -170,7 +170,7 @@ theorem CoOrientedNeckChain.transition_axial_fderiv_pos {V : Set M}
     PartialDiffeomorph.mem_target_of_mem_trans_target (c.necks i).map (c.reparam i j hij) hz
       (by rw [← hmap]; exact hzt)
   rw [PartialDiffeomorph.trans_symm_axial_fderiv hmap hz]
-  exact DifferentialGeometry.Geometry.CylinderCoOriented.axial_fderiv_symm_pos (c.reparam_cooriented i j hij) hzψ
+  exact CylinderCoOriented.axial_fderiv_symm_pos (c.reparam_cooriented i j hij) hzψ
 
 omit [T2Space M] [SigmaCompactSpace M] in
 noncomputable def CoOrientedNeckChain.toOrderedNeckChain {V : Set M}

@@ -25,7 +25,7 @@ variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
 variable [SigmaCompactSpace W]
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_deep_minimizer_depth :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ i : ℕ, ∃ j : ℕ, closure (H.subend j) ⊆ H.subend i ∧
         ∀ x ∈ H.subend j, ∀ y ∈ H.subend j,
         ∃ gamma : ℝ → W, gamma 0 = x ∧ gamma 1 = y ∧
@@ -39,8 +39,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_deep_minimiz
   let : IsManifold ThreeSpaceModel 1 W := IsManifold.of_le (n := (∞ : WithTop ℕ∞)) (by decide)
   let : T2Space (TangentBundle ThreeSpaceModel W) := inferInstance
   obtain ⟨d, hd, hrays⟩ := _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_exists_intrinsic_endRay_near_endpoint g H
-  obtain ⟨delta, hdelta, hball⟩ := finiteHorn_ball_subset_subend g H i
-  obtain ⟨j, hj⟩ := finiteHorn_subend_radial_small g H (lt_min hd (by positivity : 0 < delta / 8))
+  obtain ⟨delta, hdelta, hball⟩ := Geometry.Neck.FiniteHorn.finiteHorn_ball_subset_subend g H i
+  obtain ⟨j, hj⟩ := Geometry.Neck.FiniteHorn.finiteHorn_subend_radial_small g H (lt_min hd (by positivity : 0 < delta / 8))
   obtain ⟨k, hk⟩ := ((tendsto_order.1 H.cut_height_zero).2 _ (H.cut_height_mem i).1).exists
   have hkbuffer : closure (H.subend k) ⊆ H.subend i := by
     have hclosed : IsClosed {z : W | H.tube.height z ≤ H.cutHeight k} :=
@@ -163,8 +163,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_deep_minimiz
 
 omit [SigmaCompactSpace W] in
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_deep_minimizers_of_endRay_dist_lt_sum
-    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
-    (hsave : ∀ a b : EndRay H.endpoint,
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+    (hsave : ∀ a b : Geometry.Neck.EndRay H.endpoint,
       dist (a.point a.length) (b.point b.length) < a.length + b.length) :
     ∀ i : ℕ, ∃ j : ℕ, closure (H.subend j) ⊆ H.subend i ∧
         ∀ x ∈ H.subend j, ∀ y ∈ H.subend j,
@@ -183,8 +183,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_deep_min
   let : IsManifold ThreeSpaceModel 1 W := IsManifold.of_le (n := (∞ : WithTop ℕ∞)) (by decide)
   let : T2Space (TangentBundle ThreeSpaceModel W) := inferInstance
   obtain ⟨d, hd, hrays⟩ := _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_exists_intrinsic_endRay_near_endpoint g H
-  obtain ⟨delta, hdelta, hball⟩ := finiteHorn_ball_subset_subend g H i
-  obtain ⟨j, hj⟩ := finiteHorn_subend_radial_small g H (lt_min hd (by positivity : 0 < delta / 8))
+  obtain ⟨delta, hdelta, hball⟩ := Geometry.Neck.FiniteHorn.finiteHorn_ball_subset_subend g H i
+  obtain ⟨j, hj⟩ := Geometry.Neck.FiniteHorn.finiteHorn_subend_radial_small g H (lt_min hd (by positivity : 0 < delta / 8))
   obtain ⟨k, hk⟩ := ((tendsto_order.1 H.cut_height_zero).2 _ (H.cut_height_mem i).1).exists
   have hkbuffer : closure (H.subend k) ⊆ H.subend i := by
     have hclosed : IsClosed {z : W | H.tube.height z ≤ H.cutHeight k} :=

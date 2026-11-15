@@ -35,14 +35,14 @@ theorem eventually_exists_minimizingArms_comparisonAngle_lt
     (hrp : r < DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.metricDistance P.metric y p) (hrz : r < DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.metricDistance P.metric y z)
     (hθ : θ < comparisonAngle (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.metricDistance P.metric y p)
       (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.metricDistance P.metric y z) (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.metricDistance P.metric p z)) :
-    ∀ᶠ i in atTop, ∃ a b : DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.MinimizingArm (X.obj (f i)).metric (F.map i y),
+    ∀ᶠ i in atTop, ∃ a b : Topology.ThreeManifold.MinimizingArm (X.obj (f i)).metric (F.map i y),
       a.length = DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.metricDistance (X.obj (f i)).metric (F.map i y) (F.map i p) ∧
       b.length = DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.metricDistance (X.obj (f i)).metric (F.map i y) (F.map i z) ∧
       a.point a.length = F.map i p ∧ b.point b.length = F.map i z ∧
       r < a.length ∧ r < b.length ∧
       θ < comparisonAngle r r (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.metricDistance (X.obj (f i)).metric (a.point r) (b.point r)) := by
   classical
-  let E := fun i => ∃ a b : DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.MinimizingArm (X.obj (f i)).metric (F.map i y),
+  let E := fun i => ∃ a b : Topology.ThreeManifold.MinimizingArm (X.obj (f i)).metric (F.map i y),
       a.length = DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.metricDistance (X.obj (f i)).metric (F.map i y) (F.map i p) ∧
       b.length = DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.metricDistance (X.obj (f i)).metric (F.map i y) (F.map i z) ∧
       a.point a.length = F.map i p ∧ b.point b.length = F.map i z ∧

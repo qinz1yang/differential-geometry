@@ -117,7 +117,7 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_and_disjoint_neck_se
                             LocallyFinite (fun n =>
                               (nk n).map '' (univ ×ˢ Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹)) ∧
                             ∃ eta : ℕ → Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
-                              ∃ Ψ : ℕ → PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder L.M ∞,
+                              ∃ Ψ : ℕ → PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder L.M ∞,
                                 (∀ n, (univ ×ˢ Icc (0 : ℝ) 1 ⊆ (Ψ n).source) ∧
                                   (∀ p, Ψ n (p, 0) = (nk n).map (p, 0)) ∧
                                   (∀ p, Ψ n (p, 1) = (nk (n + 1)).map (eta n p, 0)) ∧

@@ -67,12 +67,12 @@ theorem traceNormalizedMetricCurvatureOperatorMatrixAt_eq_diagonal_of_curvature_
       ricciTensor_eq_half_scalar_sub_of_unit_curvature_nullity hdim g x (basis 2) he hunit,
       horth, horth, horth]
   ext i j
-  change 2 * metricRm04StandardAt g x (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-    (basis (bivectorIndex3 j).2) (basis (bivectorIndex3 j).1) = _
+  change 2 * metricRm04StandardAt g x (basis (Tensor.LinearAlgebra.bivectorIndex3 i).1) (basis (Tensor.LinearAlgebra.bivectorIndex3 i).2)
+    (basis (Tensor.LinearAlgebra.bivectorIndex3 j).2) (basis (Tensor.LinearAlgebra.bivectorIndex3 j).1) = _
   rw [metricRm04StdAt_eq_ricci3 g x hdim]
   simp only [hric]
   simp_rw [show ∀ i j, g.inner x (basis i) (basis j) = delta3 i j from horth]
-  fin_cases i <;> fin_cases j <;> simp [delta3, bivectorIndex3, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [delta3, Tensor.LinearAlgebra.bivectorIndex3, Matrix.diagonal]
   all_goals ring
 
 theorem sectionalCurvature_eq_half_scalar_of_orthonormal_curvature_nullity
@@ -115,9 +115,9 @@ theorem traceNormalizedCurvatureEndomorphism_apply_of_curvature_nullity
       b 2 ∈ curvatureOperatorImageAnnihilatorAt g x
         ⟨metricRm04At g x, metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩ →
       ∀ i : Fin 3, exteriorPower.traceNormalizedCurvatureEndomorphism T hT
-        (exteriorPower.ιMulti ℝ 2 ![b (bivectorIndex3 i).1, b (bivectorIndex3 i).2]) =
+        (exteriorPower.ιMulti ℝ 2 ![b (Tensor.LinearAlgebra.bivectorIndex3 i).1, b (Tensor.LinearAlgebra.bivectorIndex3 i).2]) =
         (if i = 0 then metricScalarAt g x else 0) •
-          exteriorPower.ιMulti ℝ 2 ![b (bivectorIndex3 i).1, b (bivectorIndex3 i).2] := by
+          exteriorPower.ιMulti ℝ 2 ![b (Tensor.LinearAlgebra.bivectorIndex3 i).1, b (Tensor.LinearAlgebra.bivectorIndex3 i).2] := by
   intro T hT
   let _ : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
   let _ : NormedAddCommGroup (TangentSpace I x) :=

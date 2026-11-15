@@ -583,7 +583,7 @@ theorem det_fderiv_cornerOne_pos {a b β β' : ℝ} (hab : a < b) (hβ : β < β
   have hm0 : diskMoebius σ.vertexOne z ≠ 0 := norm_ne_zero_iff.1 hne
   have hρN : HasDerivAt (fun t : ℝ => hd σ 0 (z + t * hrad σ.vertexOne z)) (hd σ 0 z) 0 :=
     hasDerivAt_norm_mob_hrad hv1 hz hm0
-  have key := det_fderiv_polar (c := ((3 / 2 : ℝ) : ℂ))
+  have key := Analysis.det_fderiv_polar (c := ((3 / 2 : ℝ) : ℂ))
     (S := hypInnerRadial σ.p₁ a b (tauOne σ)) (ρ := hd σ 0)
     (Θ := angleCornerOne σ a b β β') (N := hrad σ.vertexOne z) hSd hρ hΘd
     (hasDerivAt_hcirc hv1 hz) (hcirc_zero hv1 hz) hργ hΘγ hρN (EuclidShape.hasDerivAt_comp_ray hΘd)
@@ -809,7 +809,7 @@ theorem det_fderiv_cornerTwo_pos {a b β β' : ℝ} (hab : a < b) (hβ : β < β
   have hm0 : diskMoebius σ.vertexTwo z ≠ 0 := norm_ne_zero_iff.1 hne
   have hρN : HasDerivAt (fun t : ℝ => hd σ 1 (z + t * hrad σ.vertexTwo z)) (hd σ 1 z) 0 :=
     hasDerivAt_norm_mob_hrad hv2 hz hm0
-  have key := det_fderiv_polar (c := ((-(3 / 2) : ℝ) : ℂ))
+  have key := Analysis.det_fderiv_polar (c := ((-(3 / 2) : ℝ) : ℂ))
     (S := hypInnerRadial σ.p₂ a b (tauTwo σ)) (ρ := hd σ 1)
     (Θ := angleCornerTwo σ a b β β') (N := hrad σ.vertexTwo z) hSd hρ hΘd
     (hasDerivAt_hcirc hv2 hz) (hcirc_zero hv2 hz) hργ hΘγ hρN (EuclidShape.hasDerivAt_comp_ray hΘd)
@@ -1048,7 +1048,7 @@ theorem det_fderiv_cornerThree_pos {a b w δ : ℝ} (hab : a < b) (hb : b ≤ 1 
     have := hasDerivAt_norm_mob_hrad h00 hz hm0
     simp only [mob_zero_left] at this
     exact this
-  have key := det_fderiv_polar (c := ((0 : ℝ) : ℂ))
+  have key := Analysis.det_fderiv_polar (c := ((0 : ℝ) : ℂ))
     (S := hypOuterRadial σ.p₃ a b (tauThree σ)) (ρ := fun u : ℂ => ‖u‖)
     (Θ := angleCornerThree σ a b w δ) (N := hrad 0 z) hSd hρ hΘd
     (hasDerivAt_hcirc h00 hz) (hcirc_zero h00 hz) hργ hΘγ hρN (EuclidShape.hasDerivAt_comp_ray hΘd)

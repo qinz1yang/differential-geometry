@@ -73,7 +73,7 @@ theorem good_transport (H H' : FiniteVolumeHyperbolicModel.{u})
       rw [hW]; exact hemb
     exact hemb'.comp_diffeomorph (PartialDiffeomorph.toOpensDiffeo Φ hUΦ)
   · have hep : e p ∈ U := hU (hball p hp)
-    change ckErr H gN c (fun q => ψ (e q)) k p < δ
+    change LongTime.metricPullbackError H gN c (fun q => ψ (e q)) k p < δ
     rw [ckErr_comp_isometry_source H H' e he he' hiso gN U ψ hψ hinj c hc k p hep]
     exact herr k hk (e p) (hball p hp)
 

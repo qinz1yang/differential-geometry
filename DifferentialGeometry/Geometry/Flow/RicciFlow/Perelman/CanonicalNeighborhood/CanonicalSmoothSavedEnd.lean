@@ -43,17 +43,17 @@ theorem exists_spatial_neck_smooth_saved_end_decomposition_of_canonical_witnesse
             W ⊆ K ∧ IsCompact K ∧ IsConnected K ∧ closure (interior K) = K ∧ 0 < m ∧
             Function.Injective origin ∧ frontier K ⊆ frontier W ∧
             (∀ i z, Θ i (z, 0) = (neck (origin i)).map (z, level (origin i))) ∧
-            (∀ i, ContMDiffOn CylinderModel ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
+            (∀ i, ContMDiffOn Geometry.Neck.CylinderModel ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
               InjOn (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
               IsProperMap (fun z : Sphere 2 × ℝ≥0 => Θ i (z.1, z.2.val)) ∧
               (let U : TopologicalSpace.Opens Cylinder :=
                 ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-               IsSmoothEmbedding CylinderModel ThreeSpaceModel ∞ (fun z : U => Θ i z)) ∧
+               IsSmoothEmbedding Geometry.Neck.CylinderModel ThreeSpaceModel ∞ (fun z : U => Θ i z)) ∧
               Θ i '' (univ ×ˢ Ici (0 : ℝ)) ∩ K = range (fun z => Θ i (z, 0)) ∧
               (∀ B : ℝ, ∃ T : ℝ≥0, ∀ (z : Sphere 2) (s : ℝ≥0),
                 T ≤ s → B < S.scalar t (Θ i (z, s.val))) ∧
               ∃ (p : M) (nk : SpatialNeck (S.base.metric t) eps p)
-                (P : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
+                (P : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞),
                 p ∈ range (fun z => Θ i (z, 0)) ∧
                 univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source ∧
                 (∀ z t, t ∈ Icc (0 : ℝ) 1 → Θ i (z, t) = P (z, t)) ∧

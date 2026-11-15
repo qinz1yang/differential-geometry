@@ -43,7 +43,7 @@ theorem exists_windowedModelWitness_normalized_mixedCurvatureNorm_bound
           (parabolicSolution S t (S.scalar t x) W.scalar_pos W.time_mem) p q 0 x ≤ C := by
   classical
   obtain ⟨P, hP⟩ := exists_mixed_curvature_jet_polynomials.{u, 0, 0} 3 p q
-  refine ⟨1 + curvatureJetPolynomialNormBound P (windowedShiConstant K), ?_, ?_⟩
+  refine ⟨1 + curvatureJetPolynomialNormBound P (Geometry.Neck.windowedShiConstant K), ?_, ?_⟩
   · exact add_pos_of_pos_of_nonneg zero_lt_one (Real.sqrt_nonneg _)
   intro M _ _ _ _ _ D S hS eps kappa x t W heps hregular ht hmodel
   let F := parabolicSolution S t (S.scalar t x) W.scalar_pos W.time_mem
@@ -59,15 +59,15 @@ theorem exists_windowedModelWitness_normalized_mixedCurvatureNorm_bound
   obtain ⟨basis, hON⟩ := exists_orthonormalBasisAt (I := ThreeSpaceModel) (F.base.metric 0) x hdim
   obtain ⟨_, hcomp⟩ := hP F hF 0 hzero x basis
   have hjet (j : ℕ) : curvDerivNorm (I := ThreeSpaceModel) j (F.base.metric 0) x ≤
-      windowedShiConstant K j := by
+      Geometry.Neck.windowedShiConstant K j := by
     have hsq := W.normalized_terminal_curvature_derivative_bound
       hS heps hK hregular hmodel j
-    have hC : 0 ≤ windowedShiConstant K j :=
+    have hC : 0 ≤ Geometry.Neck.windowedShiConstant K j :=
       mul_nonneg (shiLocalUniformBound_nonneg _ _ _ _) (sourceCurvatureBound_pos 3 hK).le
     have hb := Real.sqrt_le_iff.mpr ⟨hC, hsq⟩
     exact (congrArg Real.sqrt (curvNormSq_eq (I := ThreeSpaceModel) F j 0 x)).le.trans hb
   have hb := norm_le_curvatureJetPolynomialNormBound F 0 basis hON P
-    (mixedCurvatureTensor F p q 0 x) hcomp (windowedShiConstant K) (fun j _ => hjet j)
+    (mixedCurvatureTensor F p q 0 x) hcomp (Geometry.Neck.windowedShiConstant K) (fun j _ => hjet j)
   exact hb.trans (le_add_of_nonneg_left zero_le_one)
 
 theorem exists_windowedModelWitness_mixedCurvatureNorm_bound

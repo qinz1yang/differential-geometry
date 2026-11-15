@@ -33,7 +33,7 @@ private theorem csInf_two_mul_matrix_rayleigh_eq
   have hquad (v : Fin 3 → ℝ) :
       (∑ i, ∑ j, v i * tensor04CurvatureOperatorMatrixAt B (metricRm04At g x) i j * v j) =
       algebraicCurvatureOperatorQuadraticEval A v
-        (fun i => B (bivectorIndex3 i).1) (fun i => B (bivectorIndex3 i).2) := by
+        (fun i => B (Tensor.LinearAlgebra.bivectorIndex3 i).1) (fun i => B (Tensor.LinearAlgebra.bivectorIndex3 i).2) := by
     rw [algebraicCurvatureOperatorQuadraticEval_eq_matrixQuad]
     apply Finset.sum_congr rfl
     intro i _
@@ -53,7 +53,7 @@ private theorem csInf_two_mul_matrix_rayleigh_eq
       · rw [hquad, heq]
     · rintro r ⟨v, hv, rfl⟩
       have hb := leastCurvatureOperatorEigenvalueAt_mul_identity_le g x B hB A v
-        (fun i => B (bivectorIndex3 i).1) (fun i => B (bivectorIndex3 i).2)
+        (fun i => B (Tensor.LinearAlgebra.bivectorIndex3 i).1) (fun i => B (Tensor.LinearAlgebra.bivectorIndex3 i).2)
       rw [algebraicCurvatureIdentityQuadraticEval_bivectorBasis g x B hB, hv, mul_one] at hb
       rw [hquad]
       exact mul_le_mul_of_nonneg_left hb (by norm_num)

@@ -30,8 +30,8 @@ variable [IsManifold I ∞ M]
 noncomputable def uhlenbeckCurvatureOperatorMatrix
     (pulledRm : FourComp M (Fin 3)) : Real → M → EuclideanSpace ℝ (Fin 3 × Fin 3) :=
   fun t x => WithLp.toLp 2 (fun ij : Fin 3 × Fin 3 =>
-    pulledRm t x (bivectorIndex3 ij.1).1 (bivectorIndex3 ij.1).2
-      (bivectorIndex3 ij.2).2 (bivectorIndex3 ij.2).1)
+    pulledRm t x (Tensor.LinearAlgebra.bivectorIndex3 ij.1).1 (Tensor.LinearAlgebra.bivectorIndex3 ij.1).2
+      (Tensor.LinearAlgebra.bivectorIndex3 ij.2).2 (Tensor.LinearAlgebra.bivectorIndex3 ij.2).1)
 
 noncomputable def uhlenbeckCurvatureOperatorMatrixAsMatrix
     (pulledRm : FourComp M (Fin 3)) : Real → M → Matrix (Fin 3) (Fin 3) Real :=
@@ -79,10 +79,10 @@ noncomputable def uhlenbeckCurvatureOperatorReaction
     (B : FourComp M (Fin 3)) :
     Real → M → EuclideanSpace ℝ (Fin 3 × Fin 3) :=
   fun t x => WithLp.toLp 2 (fun ij : Fin 3 × Fin 3 =>
-    let a := (bivectorIndex3 ij.1).1;
-    let b := (bivectorIndex3 ij.1).2;
-    let c := (bivectorIndex3 ij.2).2;
-    let d := (bivectorIndex3 ij.2).1;
+    let a := (Tensor.LinearAlgebra.bivectorIndex3 ij.1).1;
+    let b := (Tensor.LinearAlgebra.bivectorIndex3 ij.1).2;
+    let c := (Tensor.LinearAlgebra.bivectorIndex3 ij.2).2;
+    let d := (Tensor.LinearAlgebra.bivectorIndex3 ij.2).1;
     -2 * (B t x a b c d - B t x a b d c + B t x a c b d - B t x a d b c))
 
 omit [CompleteSpace E] in
@@ -92,8 +92,8 @@ theorem innerProductHeatReactionOn_of_uhlenbeckCurvatureOperator
     (pulledRm roughLapD B : FourComp M (Fin 3))
     (hU : UhlenbeckCurvatureEvolutionInFrameOn (D := D) pulledRm roughLapD B)
     (hlap : ∀ t : Real, t ∈ D.carrier → ∀ x : M, ∀ ij : Fin 3 × Fin 3,
-      roughLapD t x (bivectorIndex3 ij.1).1 (bivectorIndex3 ij.1).2
-          (bivectorIndex3 ij.2).2 (bivectorIndex3 ij.2).1 =
+      roughLapD t x (Tensor.LinearAlgebra.bivectorIndex3 ij.1).1 (Tensor.LinearAlgebra.bivectorIndex3 ij.1).2
+          (Tensor.LinearAlgebra.bivectorIndex3 ij.2).2 (Tensor.LinearAlgebra.bivectorIndex3 ij.2).1 =
         laplacianAt (I := I) G t
           (fun y : M => uhlenbeckCurvatureOperatorMatrix pulledRm t y ij) x)
     (hjoint : ContinuousOn (fun q : Real × M => uhlenbeckCurvatureOperatorMatrix pulledRm q.1 q.2)
@@ -109,10 +109,10 @@ theorem innerProductHeatReactionOn_of_uhlenbeckCurvatureOperator
     (u := uhlenbeckCurvatureOperatorMatrix pulledRm)
     (reaction := fun t x _ => uhlenbeckCurvatureOperatorReaction B t x) hjoint hsmooth ?_
   intro ij t ht x
-  let a := (bivectorIndex3 ij.1).1
-  let b := (bivectorIndex3 ij.1).2
-  let c := (bivectorIndex3 ij.2).2
-  let d := (bivectorIndex3 ij.2).1
+  let a := (Tensor.LinearAlgebra.bivectorIndex3 ij.1).1
+  let b := (Tensor.LinearAlgebra.bivectorIndex3 ij.1).2
+  let c := (Tensor.LinearAlgebra.bivectorIndex3 ij.2).2
+  let d := (Tensor.LinearAlgebra.bivectorIndex3 ij.2).1
   have hU' := hU ⟨t, ht⟩ x a b c d
   have hderivAt : HasDerivAt (fun s : Real => pulledRm s x a b c d)
       (uhlenbeckCurvatureEvolutionRHSInFrame roughLapD B (t : Real) x a b c d) (t : Real) :=

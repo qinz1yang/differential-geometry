@@ -71,13 +71,13 @@ open DifferentialGeometry.Geometry.Metric.Convergence (pullbackTensor02FieldCros
   tensor02CovDerivNormWith_pullbackTensor02FieldCross)
 
 private theorem cylinder_reference_pullback_translation
-    (C : CylinderReference) (a : ℝ) :
+    (C : Geometry.Neck.CylinderReference) (a : ℝ) :
     Diffeomorph.pullbackMetricCross (C.metric 0)
       (cylinderAxialDiffeomorph (I := SphereModel) (M := Sphere 2) a 1 (by norm_num)) = C.metric 0 := by
   let : T2Space (Sphere 2) := inferInstance
   let : T2Space Cylinder := inferInstance
   let : IsManifold SphereModel ∞ (Sphere 2) := inferInstance
-  let : IsManifold CylinderModel ∞ Cylinder := inferInstance
+  let : IsManifold Geometry.Neck.CylinderModel ∞ Cylinder := inferInstance
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   rw [Diffeomorph.pullbackMetricCross_inner,
@@ -90,8 +90,8 @@ private theorem cylinder_reference_pullback_translation
 
 private def comparisonPrecompCylinderTranslation
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-    (C : CylinderReference) (g : SmoothRiemannianMetric ThreeSpaceModel M)
-    (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
+    (C : Geometry.Neck.CylinderReference) (g : SmoothRiemannianMetric ThreeSpaceModel M)
+    (F : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)
     {U V : Set Cylinder} {order : ℕ} {eps : ℝ}
     (cmp : MetricComparisonOn (fun _ => C.metric 0) (fun _ => g) F U {0} order eps)
     (a : ℝ) (hV : ∀ y ∈ V,
@@ -104,15 +104,15 @@ private def comparisonPrecompCylinderTranslation
   let T := cylinderAxialDiffeomorph (I := SphereModel) (M := Sphere 2) a 1 (by norm_num)
   have hback : Diffeomorph.pullbackMetricCross (C.metric 0) T = C.metric 0 :=
     cylinder_reference_pullback_translation C a
-  have hinner (y : Cylinder) (v w : TangentSpace CylinderModel y) :
-      (C.metric 0).inner (T y) (mfderiv CylinderModel CylinderModel T y v) (mfderiv CylinderModel CylinderModel T y w) =
+  have hinner (y : Cylinder) (v w : TangentSpace Geometry.Neck.CylinderModel y) :
+      (C.metric 0).inner (T y) (mfderiv Geometry.Neck.CylinderModel Geometry.Neck.CylinderModel T y v) (mfderiv Geometry.Neck.CylinderModel Geometry.Neck.CylinderModel T y w) =
         (C.metric 0).inner y v w := by
     rw [← Diffeomorph.pullbackMetricCross_inner]
     exact congrArg (fun g => g.inner y v w) hback
-  have hder (y : Cylinder) (hy : y ∈ V) (v : TangentSpace CylinderModel y) :
-      mfderiv CylinderModel ThreeSpaceModel (partialDiffeomorphTransMixed T.toPartialDiffeomorph F) y v =
-        mfderiv CylinderModel ThreeSpaceModel F (T y) (mfderiv CylinderModel CylinderModel T y v) := by
-    change mfderiv CylinderModel ThreeSpaceModel (F ∘ T) y v = _
+  have hder (y : Cylinder) (hy : y ∈ V) (v : TangentSpace Geometry.Neck.CylinderModel y) :
+      mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel (partialDiffeomorphTransMixed T.toPartialDiffeomorph F) y v =
+        mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel F (T y) (mfderiv Geometry.Neck.CylinderModel Geometry.Neck.CylinderModel T y v) := by
+    change mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel (F ∘ T) y v = _
     exact mfderiv_comp_apply y (F.mdifferentiableAt (by simp) (hU (hV y hy)))
       (T.mdifferentiable (by simp) y) v
   refine {
@@ -132,10 +132,10 @@ private def comparisonPrecompCylinderTranslation
       hinner]
   · intro b s hs y hy v
     rw [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply]
-    have hh := cmp.jet_succ b s hs (T y) (hV y hy) (fun j => mfderiv CylinderModel CylinderModel T y (v j))
+    have hh := cmp.jet_succ b s hs (T y) (hV y hy) (fun j => mfderiv Geometry.Neck.CylinderModel Geometry.Neck.CylinderModel T y (v j))
     simpa only [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply] using hh
   · intro s hs y hy v
-    have hh := cmp.equivalence s hs (T y) (hV y hy) (mfderiv CylinderModel CylinderModel T y v)
+    have hh := cmp.equivalence s hs (T y) (hV y hy) (mfderiv Geometry.Neck.CylinderModel Geometry.Neck.CylinderModel T y v)
     simpa only [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply, hinner] using hh
   · intro j b hj s hs y hy
     have hh := Geometry.Metric.Convergence.tensor02CovDerivNormWith_pullbackTensor02FieldCross
@@ -159,7 +159,7 @@ theorem SpatialNeck.exists_at_coordinate_of_scalar_close
   let : T2Space (Sphere 2) := inferInstance
   let : T2Space Cylinder := inferInstance
   let : IsManifold SphereModel ∞ (Sphere 2) := inferInstance
-  let : IsManifold CylinderModel ∞ Cylinder := inferInstance
+  let : IsManifold Geometry.Neck.CylinderModel ∞ Cylinder := inferInstance
   let q := nk.map (u, a)
   let ratio := metricScalarAt g q / metricScalarAt g p
   have heta_nonneg : 0 ≤ eta := (abs_nonneg _).trans hratio

@@ -28,7 +28,7 @@ theorem exists_good_point_buffered_bounds_for_incoming_slabs
           (o : TangentOrientationSection P.Carrier) (x : P.Carrier) (t : ℝ),
           OrientedWitness G.flow o epsStar kappa x t →
           Nonempty (BufferedCanonical G.flow alpha C H x t) ∧
-          ∀ a b : MinimizingArm (G.flow.base.metric t) x, ∀ s v : ℝ,
+          ∀ a b : Topology.ThreeManifold.MinimizingArm (G.flow.base.metric t) x, ∀ s v : ℝ,
             s ∈ Set.Ioc 0 a.length → v ∈ Set.Ioc 0 b.length →
             Real.sqrt (G.flow.scalar t x) * s ∈ Set.Icc Lmin Lmax →
             Real.sqrt (G.flow.scalar t x) * v ∈ Set.Icc Lmin Lmax →

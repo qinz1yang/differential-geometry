@@ -65,7 +65,7 @@ theorem chart_step (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
       N ⊆ (extChartAt (𝓡 3) c).target ∧
       ∀ (U : Set H.Carrier) (Ψ : H.Carrier → H.Carrier), W ⊆ U →
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ Ψ U → Set.InjOn Ψ U →
-        (∀ j : ℕ, j ≤ k + 2 → ∀ p ∈ W, ckErr H H.metric 1 Ψ j p < δ) →
+        (∀ j : ℕ, j ≤ k + 2 → ∀ p ∈ W, LongTime.metricPullbackError H H.metric 1 Ψ j p < δ) →
         (∀ p ∈ W', riemannianEDistOf H.metric p (Ψ p) < ENNReal.ofReal θ) →
         (∀ x ∈ Kc, Ψ ((extChartAt (𝓡 3) c).symm x) ∈ (extChartAt (𝓡 3) c).source ∧
           ∀ j ≤ k, ‖iteratedFDeriv ℝ j (chartDisplacement (I := 𝓡 3) c Ψ) x‖ < ε) ∧

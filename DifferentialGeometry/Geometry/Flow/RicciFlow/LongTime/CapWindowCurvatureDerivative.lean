@@ -69,7 +69,7 @@ theorem pointwise_curvature_derivative_bound_of_capWindow_scalar_bound (Hp : Dif
       (p.delta = Hp.parameters.delta ∧ p.neckRadius = Hp.parameters.neckRadius ∧
         p.fixed = Hp.parameters.fixed ∧ p.recenterConstant = Hp.parameters.recenterConstant ∧
         32 * (Dcap + 1) + 2 ≤ p.modelRadius ∧
-        (∀ i hi b, linkedCanonicalWindow_O2 ((records i hi).static b))) →
+        (∀ i hi b, LongTime.linkedCanonicalWindow ((records i hi).static b))) →
       ∀ (y : s.stage.Carrier) (ρ : ℝ), 0 < ρ → metricScalarAt s.metric y ≤ C0 / ρ ^ 2 →
       (∃ (j : Fin (sliceHistory F s).eventCount)
           (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ)

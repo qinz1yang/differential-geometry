@@ -64,7 +64,7 @@ theorem thick_limit_regularity {P : OrientedThreeStage.{u}} {g : P.Metric}
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U ∧
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) ∧
           ∀ k : ℕ, k ≤ n' + 1 → ∀ p ∈ riemannianClosedBallOf H.metric H.basepoint ξ⁻¹,
-            ckErr H H'.metric 1 f k p < ξ / 3) :
+            LongTime.metricPullbackError H H'.metric 1 f k p < ξ / 3) :
     ∀ (ξ : ℝ) (n' : ℕ), 0 < ξ → ∃ (ε R : ℝ) (k : ℕ), 0 < ε ∧ 0 < R ∧
       ∀ (t : ℕ → ℝ), Filter.Tendsto t Filter.atTop Filter.atTop →
       (∀ m, ∃ s : RegularSlice F.observation, s.time = t m) →
@@ -96,7 +96,7 @@ theorem thick_limit_regularity {P : OrientedThreeStage.{u}} {g : P.Metric}
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U ∧
             IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) ∧
             ∀ k : ℕ, k ≤ n' + 1 → ∀ p ∈ riemannianClosedBallOf H.metric H.basepoint ξ⁻¹,
-              ckErr H H'.metric 1 f k p < ξ / 3 := by
+              LongTime.metricPullbackError H H'.metric 1 f k p < ξ / 3 := by
   intro ξ n' hξ
   obtain ⟨ε₀, R₀, k₀, hε₀, hR₀, hcore⟩ :=
     thick_limit_convergence F H wstar old Hold sold mold hw hcpt hthickW

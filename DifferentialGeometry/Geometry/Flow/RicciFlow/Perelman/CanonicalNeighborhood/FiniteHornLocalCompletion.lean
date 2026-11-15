@@ -19,7 +19,7 @@ variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 theorem finiteHorn_exists_local_complete_metric
-    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) :
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) :
     ∃ d : ℝ, 0 < d ∧ ∀ p : W,
       dist (p : UniformSpace.Completion W) H.endpoint < d →
       ∃ (g' : SmoothRiemannianMetric ThreeSpaceModel W) (r : ℝ) (U : Set W),
@@ -31,6 +31,6 @@ theorem finiteHorn_exists_local_complete_metric
           riemannianEDistOf g' x y = ENNReal.ofReal (dist x y) := by
   refine ⟨1, zero_lt_one, fun p _ => ?_⟩
   exact Geometry.exists_riemannianMetricComplete_eqOn_ball g
-    (fun x y => (edist_dist x y).trans (edist_eq_ofReal_dist g H x y).symm) p
+    (fun x y => (edist_dist x y).trans (Geometry.Neck.FiniteHorn.edist_eq_ofReal_dist g H x y).symm) p
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

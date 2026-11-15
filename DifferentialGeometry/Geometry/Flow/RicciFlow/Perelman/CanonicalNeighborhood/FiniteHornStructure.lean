@@ -34,23 +34,23 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
-attribute [local instance] FiniteHorn.ambientMetric
-attribute [local instance] EndAngles.metric
+attribute [local instance] Geometry.Neck.FiniteHorn.ambientMetric
+attribute [local instance] Geometry.Neck.FiniteHorn.EndAngles.metric
 
-structure AmbientEndIsometry {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) : Prop where
+structure AmbientEndIsometry {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g) : Prop where
   deep : ∃ i, (∀ x ∈ H.subend i, ∀ y ∈ H.subend i,
       dist x y = dist (H.inclusion x) (H.inclusion y)) ∧
     ∀ x ∈ H.subend i, dist (x : UniformSpace.Completion W) H.endpoint =
       dist (H.inclusion x) H.ambientEnd
 
 omit [SigmaCompactSpace W] in
-theorem finiteHorn_ambientEndIsometry {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) :
+theorem finiteHorn_ambientEndIsometry {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g) :
     AmbientEndIsometry H :=
   ⟨H.ambient_end_isometry⟩
 
 omit [SigmaCompactSpace W] in
 theorem finiteHorn_frontier_escape_of_ambientEndIsometry {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : FiniteHorn g) (hiso : AmbientEndIsometry H) :
+    (H : Geometry.Neck.FiniteHorn g) (hiso : AmbientEndIsometry H) :
     ∀ w : ℕ → W,
       Filter.Tendsto (fun i => (w i : UniformSpace.Completion W)) Filter.atTop
         (nhds H.endpoint) →
@@ -60,7 +60,7 @@ theorem finiteHorn_frontier_escape_of_ambientEndIsometry {g : SmoothRiemannianMe
   obtain ⟨δ, hδ, hfar⟩ := H.frontier_far
   intro w hw R hR
   have hmem : ∀ᶠ i in Filter.atTop, w i ∈ H.subend i₀ :=
-    finiteHorn_eventually_mem_subend g H hw i₀
+    Geometry.Neck.FiniteHorn.finiteHorn_eventually_mem_subend g H hw i₀
   have hsmall : ∀ᶠ i in Filter.atTop,
       dist (w i : UniformSpace.Completion W) H.endpoint < δ / (R + 1) := by
     have hpos : 0 < δ / (R + 1) := div_pos hδ (by linarith)
@@ -84,64 +84,64 @@ theorem finiteHorn_frontier_escape_of_ambientEndIsometry {g : SmoothRiemannianMe
   linarith
 
 theorem finite_horn_end_rays_of_ambientEndIsometry {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : FiniteHorn g) (hiso : AmbientEndIsometry H) : Nonempty (EndGeometry H) :=
-  ⟨{ unique_endpoint := finiteHorn_unique_endpoint g H
+    (H : Geometry.Neck.FiniteHorn g) (hiso : AmbientEndIsometry H) : Nonempty (Geometry.Neck.FiniteHorn.EndGeometry H) :=
+  ⟨{ unique_endpoint := Geometry.Neck.FiniteHorn.finiteHorn_unique_endpoint g H
      intrinsic_ambient := hiso.deep
      rays := Geometry.Neck.FiniteHorn.finiteHorn_intrinsic_rays g H
      frontier_escape := finiteHorn_frontier_escape_of_ambientEndIsometry H hiso }⟩
 
-theorem finite_horn_end_rays {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) :
-    Nonempty (EndGeometry H) :=
+theorem finite_horn_end_rays {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g) :
+    Nonempty (Geometry.Neck.FiniteHorn.EndGeometry H) :=
   finite_horn_end_rays_of_ambientEndIsometry H (finiteHorn_ambientEndIsometry H)
 
 theorem finite_horn_ray_approximation {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : FiniteHorn g) (_endData : EndGeometry H)
+    (H : Geometry.Neck.FiniteHorn g) (_endData : Geometry.Neck.FiniteHorn.EndGeometry H)
     (hdepth : hornEndGeometryDepth.{u} ≤ H.collarDepth) :
-    ∃ d : ℝ, 0 < d ∧ ∀ a b : EndRay H.endpoint,
+    ∃ d : ℝ, 0 < d ∧ ∀ a b : Geometry.Neck.EndRay H.endpoint,
       ∀ lo hi : Fin 2 → ℝ, (∀ k, 0 < lo k) → (∀ k, lo k ≤ hi k) →
       hi 0 ≤ a.length → hi 1 ≤ b.length → (∀ k, hi k ≤ d) →
-      Nonempty (RayApproximation H a b lo hi) := by
+      Nonempty (Geometry.Neck.FiniteHorn.RayApproximation H a b lo hi) := by
   obtain ⟨d, hd, happ⟩ := (hornEndGeometryDepth_spec W g H hdepth).1
   exact ⟨d, hd, fun a b lo hi hlo _ hia hib hid => happ a b lo hi hlo hia hib hid⟩
 
 theorem finite_horn_end_angle {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : FiniteHorn g) (_endData : EndGeometry H)
-    (hdepth : hornEndGeometryDepth.{u} ≤ H.collarDepth) : Nonempty (EndAngles H) :=
+    (H : Geometry.Neck.FiniteHorn g) (_endData : Geometry.Neck.FiniteHorn.EndGeometry H)
+    (hdepth : hornEndGeometryDepth.{u} ≤ H.collarDepth) : Nonempty (Geometry.Neck.FiniteHorn.EndAngles H) :=
   (hornEndGeometryDepth_spec W g H hdepth).2.1
 
 omit [SigmaCompactSpace W] in
 theorem finite_horn_direction_compactness {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : FiniteHorn g) (_endData : EndGeometry H) (angles : EndAngles H)
+    (H : Geometry.Neck.FiniteHorn g) (_endData : Geometry.Neck.FiniteHorn.EndGeometry H) (angles : Geometry.Neck.FiniteHorn.EndAngles H)
     (hnet : ScaleDirectionNet g H) (hsep : ScaleSeparatedEndRays g H) :
     letI := angles.metric
     TotallyBounded (Set.univ : Set angles.quotient) ∧
       CompactSpace (UniformSpace.Completion angles.quotient) ∧
-      ∃ a b : EndRay H.endpoint, 0 < angles.angle a b := by
+      ∃ a b : Geometry.Neck.EndRay H.endpoint, 0 < angles.angle a b := by
   have htb : TotallyBounded (Set.univ : Set angles.quotient) :=
     totallyBounded_quotient_of_scaleDirectionNet H angles hnet
   exact ⟨htb, Metric.compactSpace_completion_of_totallyBounded htb,
     exists_pos_angle_of_separatedEndRays H angles (separatedEndRays_of_scaleSeparated H angles hsep)⟩
 
 theorem finite_horn_cone_convergence {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : FiniteHorn g) (_endData : EndGeometry H) (angles : EndAngles H)
-    (ray : EndRay H.endpoint) (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
+    (H : Geometry.Neck.FiniteHorn g) (_endData : Geometry.Neck.FiniteHorn.EndGeometry H) (angles : Geometry.Neck.FiniteHorn.EndAngles H)
+    (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
-    (hreal : ConeDistanceRealization H angles ray d)
+    (hreal : Geometry.Neck.FiniteHorn.ConeDistanceRealization H angles ray d)
     (hdepth : hornEndGeometryDepth.{u} ≤ H.collarDepth) :
-    Nonempty (AnnularConvergence H angles ray d) :=
-  nonempty_annularConvergence_of_coneAnnulusRealization H angles ray d hd hzero
-    (coneAnnulusRealization_of_coneDistanceRealization
+    Nonempty (Geometry.Neck.FiniteHorn.AnnularConvergence H angles ray d) :=
+  Geometry.Neck.FiniteHorn.nonempty_annularConvergence_of_coneAnnulusRealization H angles ray d hd hzero
+    (Geometry.Neck.coneAnnulusRealization_of_coneDistanceRealization
       ((hornEndGeometryDepth_spec W g H hdepth).2.2 angles)
       hreal)
 
 omit [SigmaCompactSpace W] in
 theorem nonempty_hornBarriers_of_neckSectionBarrier {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : FiniteHorn g) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
-    (barrier : NeckSectionBarrier H ray d) : Nonempty (HornBarriers H ray d) := by
+    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
+    (barrier : Geometry.Neck.FiniteHorn.NeckSectionBarrier H ray d) : Nonempty (Geometry.Neck.FiniteHorn.HornBarriers H ray d) := by
   classical
   have hrange : ∀ i : ℕ, Set.range (fun p : Sphere 2 => (barrier.tube i).map (p, 1 / 2)) =
       (barrier.tube i).sectionSet (1 / 2) :=
-    fun i => GlobalNeckTube.range_sectionMap (barrier.tube i) (1 / 2)
+    fun i => Geometry.Neck.GlobalNeckTube.range_sectionMap (barrier.tube i) (1 / 2)
   refine ⟨{ sphere := fun i p => (barrier.tube i).map (p, 1 / 2)
             embedding := ?_
             smooth := ?_
@@ -184,15 +184,15 @@ theorem nonempty_hornBarriers_of_neckSectionBarrier {g : SmoothRiemannianMetric 
     obtain ⟨t, ht⟩ := hi c hc hd'
     exact ⟨t, (hrange i).symm ▸ ht⟩
 
-noncomputable def tailIndex (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) : ℕ :=
+noncomputable def tailIndex (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) : ℕ :=
   Classical.choose H.cylindrical_tail
 
 omit [SigmaCompactSpace W] in
-theorem tailIndex_spec (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) :
-    ∀ x ∈ H.subend (tailIndex g H), ∃ (cyl : CylinderReference)
-      (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder W ∞) (p : Sphere 2),
+theorem tailIndex_spec (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) :
+    ∀ x ∈ H.subend (tailIndex g H), ∃ (cyl : Geometry.Neck.CylinderReference)
+      (F : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder W ∞) (p : Sphere 2),
       F (p, 0) = x ∧
-      Nonempty (GlobalNeckCrossSection F H.subend H.axial.point H.axial.length) ∧
+      Nonempty (Geometry.Neck.GlobalNeckCrossSection F H.subend H.axial.point H.axial.length) ∧
       Set.univ ×ˢ Set.Icc (-H.collarDepth) H.collarDepth ⊆ F.source ∧
       ∃ hQ : 0 < metricScalarAt g x,
         Nonempty (MetricComparisonOn (fun _ => cyl.metric 0)
@@ -201,13 +201,13 @@ theorem tailIndex_spec (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Finit
           {0} (⌈H.neckPrecision⁻¹⌉₊) H.neckPrecision) :=
   Classical.choose_spec H.cylindrical_tail
 
-structure EndChart (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) (x : W)
+structure EndChart (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) (x : W)
     (hx : x ∈ H.subend (tailIndex g H)) where
-  cyl : CylinderReference
-  F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder W ∞
+  cyl : Geometry.Neck.CylinderReference
+  F : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder W ∞
   p : Sphere 2
   center : F (p, 0) = x
-  cross : GlobalNeckCrossSection F H.subend H.axial.point H.axial.length
+  cross : Geometry.Neck.GlobalNeckCrossSection F H.subend H.axial.point H.axial.length
   source_sub : Set.univ ×ˢ Set.Icc (-H.collarDepth) H.collarDepth ⊆ F.source
   Q_pos : 0 < metricScalarAt g x
   cmp : MetricComparisonOn (fun _ => cyl.metric 0)
@@ -216,7 +216,7 @@ structure EndChart (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHor
     {0} (⌈H.neckPrecision⁻¹⌉₊) H.neckPrecision
 
 omit [SigmaCompactSpace W] in
-noncomputable def endChart (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) (x : W)
+noncomputable def endChart (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) (x : W)
     (hx : x ∈ H.subend (tailIndex g H)) : EndChart g H x hx :=
   Classical.choice (show Nonempty (EndChart g H x hx) from by
     obtain ⟨cyl, F, p, hcenter, hG, hsource, hQ, hcmp⟩ := tailIndex_spec g H x hx
@@ -225,23 +225,23 @@ noncomputable def endChart (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : F
     exact ⟨⟨cyl, F, p, hcenter, G, hsource, hQ, cmp⟩⟩)
 
 omit [SigmaCompactSpace W] in
-noncomputable def neckTube (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
-    (ray : EndRay H.endpoint) (d : ℕ → ℝ) (i : ℕ) : GlobalNeckTube W := by
+noncomputable def neckTube (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+    (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ) (i : ℕ) : Geometry.Neck.GlobalNeckTube W := by
   classical
   exact if h : ray.point (d i) ∈ H.subend (tailIndex g H) then
     (endChart g H (ray.point (d i)) h).cross.tube
   else H.tube
 
 omit [SigmaCompactSpace W] in
-theorem eventually_mem_tail (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
-    (ray : EndRay H.endpoint) (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
+theorem eventually_mem_tail (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+    (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0)) :
     ∀ᶠ i in Filter.atTop, ray.point (d i) ∈ H.subend (tailIndex g H) := by
   have hdist : Filter.Tendsto
       (fun i => dist (ray.point (d i) : UniformSpace.Completion W) H.endpoint) Filter.atTop
       (nhds 0) := by
     simpa only [ray.radial _ (hd _)] using hzero
-  exact finiteHorn_eventually_mem_subend g H
+  exact Geometry.Neck.FiniteHorn.finiteHorn_eventually_mem_subend g H
     ((tendsto_iff_dist_tendsto_zero).mpr hdist) (tailIndex g H)
 
 noncomputable def transverseShortcutConstant (W : Type u) [MetricSpace W]
@@ -257,8 +257,8 @@ theorem transverseShortcutConstant_pos (W : Type u) [MetricSpace W]
 omit [SigmaCompactSpace W] in
 theorem transverseShortcutConstant_spec (W : Type u) [MetricSpace W]
     [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W] :
-    ∀ (C : CylinderReference) (h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder)
-      (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel W) (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder W ∞)
+    ∀ (C : Geometry.Neck.CylinderReference) (h : ℝ → SmoothRiemannianMetric Geometry.Neck.CylinderModel Cylinder)
+      (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel W) (F : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder W ∞)
       (U : Set Cylinder) (times : Set ℝ) (order : ℕ) (eps z : ℝ),
       MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 → 0 ≤ eps → eps ≤ 1 →
       0 ∈ times → U ⊆ F.source → (∀ y : Sphere 2, (y, z) ∈ U) → ∀ x y : Sphere 2,
@@ -269,14 +269,14 @@ theorem transverseShortcutConstant_spec (W : Type u) [MetricSpace W]
   (Classical.choose_spec (exists_uniform_transverse_shortcuts (M := W))).2
 
 omit [SigmaCompactSpace W] in
-theorem endChart_section_diameter_le (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
+theorem endChart_section_diameter_le (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
     (x : W) (hx : x ∈ H.subend (tailIndex g H)) :
     ∀ y ∈ (endChart g H x hx).cross.tube.sectionSet (1 / 2),
       dist x y ≤ transverseShortcutConstant W / Real.sqrt (metricScalarAt g x) := by
   set E := endChart g H x hx with hE
   intro y hy
   have hy' : y ∈ Set.range (fun q : Sphere 2 => E.F (q, (0 : ℝ))) := by
-    rw [← GlobalNeckTube.range_sectionMap E.cross.tube (1 / 2),
+    rw [← Geometry.Neck.GlobalNeckTube.range_sectionMap E.cross.tube (1 / 2),
       show (fun q : Sphere 2 => E.cross.tube.map (q, 1 / 2)) =
         (fun q : Sphere 2 => E.F (q, 0)) from funext E.cross.center_eq] at hy
     exact hy
@@ -304,13 +304,13 @@ theorem endChart_section_diameter_le (g : SmoothRiemannianMetric ThreeSpaceModel
   exact (le_div_iff₀ (Real.sqrt_pos.mpr E.Q_pos)).mpr (by linarith)
 
 omit [SigmaCompactSpace W] in
-theorem EndChart.section_diameter_le {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : FiniteHorn g}
+theorem EndChart.section_diameter_le {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : Geometry.Neck.FiniteHorn g}
     {x : W} {hx : x ∈ H.subend (tailIndex g H)} (E : EndChart g H x hx) :
     ∀ y ∈ E.cross.tube.sectionSet (1 / 2),
       dist x y ≤ transverseShortcutConstant W / Real.sqrt (metricScalarAt g x) := by
   intro y hy
   have hyspan : y ∈ Set.range (fun q : Sphere 2 => E.F (q, (0 : ℝ))) := by
-    rw [← GlobalNeckTube.range_sectionMap E.cross.tube (1 / 2)] at hy
+    rw [← Geometry.Neck.GlobalNeckTube.range_sectionMap E.cross.tube (1 / 2)] at hy
     simpa only [E.cross.center_eq] using hy
   obtain ⟨q, hq⟩ := hyspan
   rw [← hq]
@@ -357,7 +357,7 @@ theorem div_sqrt_lt_mul_of_div_sqrt_mul_sq_lt {L eta s d : ℝ} (hs : 0 < s) (hd
         field_simp
     _ < d * eta := mul_lt_mul_of_pos_left h hd
 
-def NeckEndScale (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) (ray : EndRay H.endpoint)
+def NeckEndScale (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint)
     (d : ℕ → ℝ) : Prop :=
   ∀ a b : ℝ, -1 < a → -b ≤ a → a < b → b < 1 / 10 → ∀ᶠ i in Filter.atTop, ∃ j : ℕ,
     {x : W | dist (x : UniformSpace.Completion W) H.endpoint < (1 - a) * d i} ⊆ H.subend j ∧
@@ -365,12 +365,12 @@ def NeckEndScale (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn 
     (∀ x ∈ H.subend j, (neckTube g H ray d i).height x < 1 / 2)
 
 omit [SigmaCompactSpace W] in
-theorem neckSectionBarrier_of_neckEndScale (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
-    (ray : EndRay H.endpoint) (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
+theorem neckSectionBarrier_of_neckEndScale (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+    (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
       Filter.atTop Filter.atTop)
-    (hscale : NeckEndScale g H ray d) : Nonempty (NeckSectionBarrier H ray d) := by
+    (hscale : NeckEndScale g H ray d) : Nonempty (Geometry.Neck.FiniteHorn.NeckSectionBarrier H ray d) := by
   classical
   refine ⟨neckTube g H ray d, ?_, ?_⟩
   · refine ⟨transverseShortcutConstant W, transverseShortcutConstant_pos W, ?_⟩
@@ -410,7 +410,7 @@ theorem neckSectionBarrier_of_neckEndScale (g : SmoothRiemannianMetric ThreeSpac
       intro q
       have hdiam := E.section_diameter_le (E.F (q, 0))
         (by
-          rw [← GlobalNeckTube.range_sectionMap E.cross.tube (1 / 2)]
+          rw [← Geometry.Neck.GlobalNeckTube.range_sectionMap E.cross.tube (1 / 2)]
           exact ⟨q, E.cross.center_eq q⟩)
       have hlt : dist (ray.point (d i)) (E.F (q, 0)) < (eta / 2) * d i := by
         rw [mul_comm (eta / 2) (d i)]
@@ -440,7 +440,7 @@ theorem neckSectionBarrier_of_neckEndScale (g : SmoothRiemannianMetric ThreeSpac
       rw [lt_div_iff₀ hdpos] at hc1
       exact (not_lt_of_ge (hmono.trans hc1).le) h
     have hh1 : 1 / 2 < E.cross.tube.height (c ⟨1, by simp⟩) :=
-      GlobalNeckCrossSection.outer_side_of_center_in_subend g H E.cross j1 hcenter_sub1 _
+      Geometry.Neck.GlobalNeckCrossSection.outer_side_of_center_in_subend g H E.cross j1 hcenter_sub1 _
         hout1
     let gamma : ℝ → W := fun t => c (Set.projIcc (0 : ℝ) 1 (by norm_num) t)
     have hcont : ContinuousOn gamma (Set.Icc (0 : ℝ) 1) :=
@@ -455,22 +455,22 @@ theorem neckSectionBarrier_of_neckEndScale (g : SmoothRiemannianMetric ThreeSpac
     have hmem' : c ⟨s, hs⟩ ∈ Set.range (fun q : Sphere 2 => E.F (q, (0 : ℝ))) := by
       rwa [show gamma s = c ⟨s, hs⟩ from by
         simp only [gamma, Set.projIcc_of_mem (by norm_num : (0 : ℝ) ≤ 1) hs]] at hmem
-    rw [htube, ← GlobalNeckTube.range_sectionMap E.cross.tube (1 / 2)]
+    rw [htube, ← Geometry.Neck.GlobalNeckTube.range_sectionMap E.cross.tube (1 / 2)]
     obtain ⟨q, hq⟩ := hmem'
     exact ⟨q, (E.cross.center_eq q).trans hq⟩
 
 omit [SigmaCompactSpace W] in
-theorem nonempty_hornBarriers_of_neckEndScale (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
-    (ray : EndRay H.endpoint) (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
+theorem nonempty_hornBarriers_of_neckEndScale (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+    (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
       Filter.atTop Filter.atTop)
-    (hscale : NeckEndScale g H ray d) : Nonempty (HornBarriers H ray d) := by
+    (hscale : NeckEndScale g H ray d) : Nonempty (Geometry.Neck.FiniteHorn.HornBarriers H ray d) := by
   obtain ⟨b⟩ := neckSectionBarrier_of_neckEndScale g H ray d hd hzero hlarge hscale
   exact nonempty_hornBarriers_of_neckSectionBarrier H ray d b
 
-def NeckEndScaleWindow (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
-    (ray : EndRay H.endpoint) (d : ℕ → ℝ) : Prop :=
+def NeckEndScaleWindow (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+    (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ) : Prop :=
   (∀ e : ℝ, 0 < e → e < 1 / 10 → ∀ᶠ i in Filter.atTop, ∃ j : ℕ,
     {x : W | dist (x : UniformSpace.Completion W) H.endpoint < (1 - e) * d i} ⊆ H.subend j ∧
     (∀ x ∈ H.subend j, (neckTube g H ray d i).height x < 1 / 2)) ∧
@@ -479,8 +479,8 @@ def NeckEndScaleWindow (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Finit
     H.subend j ⊆ {x : W | dist (x : UniformSpace.Completion W) H.endpoint < (1 + e) * d i})
 
 omit [SigmaCompactSpace W] in
-theorem neckEndScaleWindow_of_neckEndScale (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
-    (ray : EndRay H.endpoint) (d : ℕ → ℝ) (hscale : NeckEndScale g H ray d) :
+theorem neckEndScaleWindow_of_neckEndScale (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+    (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ) (hscale : NeckEndScale g H ray d) :
     NeckEndScaleWindow g H ray d := by
   constructor
   · intro e he he10
@@ -498,8 +498,8 @@ theorem neckEndScaleWindow_of_neckEndScale (g : SmoothRiemannianMetric ThreeSpac
     exact ⟨j, hsub, hsup⟩
 
 omit [SigmaCompactSpace W] in
-theorem neckEndScale_subend_eq_ball (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
-    (ray : EndRay H.endpoint) (d : ℕ → ℝ) (hscale : NeckEndScale g H ray d)
+theorem neckEndScale_subend_eq_ball (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+    (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ) (hscale : NeckEndScale g H ray d)
     {eta : ℝ} (heta : 0 < eta) (heta10 : eta < 1 / 10) :
     ∀ᶠ i in Filter.atTop, ∃ j : ℕ, H.subend j =
       {x : W | dist (x : UniformSpace.Completion W) H.endpoint < (1 + eta / 2) * d i} := by
@@ -513,12 +513,12 @@ theorem neckEndScale_subend_eq_ball (g : SmoothRiemannianMetric ThreeSpaceModel 
 
 omit [SigmaCompactSpace W] in
 theorem neckSectionBarrier_of_neckEndScaleWindow (g : SmoothRiemannianMetric ThreeSpaceModel W)
-    (H : FiniteHorn g) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
+    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
       Filter.atTop Filter.atTop)
-    (hscale : NeckEndScaleWindow g H ray d) : Nonempty (NeckSectionBarrier H ray d) := by
+    (hscale : NeckEndScaleWindow g H ray d) : Nonempty (Geometry.Neck.FiniteHorn.NeckSectionBarrier H ray d) := by
   classical
   refine ⟨neckTube g H ray d, ?_, ?_⟩
   · refine ⟨transverseShortcutConstant W, transverseShortcutConstant_pos W, ?_⟩
@@ -556,7 +556,7 @@ theorem neckSectionBarrier_of_neckEndScaleWindow (g : SmoothRiemannianMetric Thr
       rw [← hrad]
       have hdiam := endChart_section_diameter_le g H (ray.point (d i)) hgood (E.F (q, 0))
         (by
-          rw [← GlobalNeckTube.range_sectionMap E.cross.tube (1 / 2),
+          rw [← Geometry.Neck.GlobalNeckTube.range_sectionMap E.cross.tube (1 / 2),
             show (fun r : Sphere 2 => E.cross.tube.map (r, 1 / 2)) =
               (fun r : Sphere 2 => E.F (r, 0)) from funext E.cross.center_eq]
           exact ⟨q, rfl⟩)
@@ -591,7 +591,7 @@ theorem neckSectionBarrier_of_neckEndScaleWindow (g : SmoothRiemannianMetric Thr
       rw [lt_div_iff₀ hdpos] at hc1
       exact (not_lt_of_ge hc1.le) h
     have hh1 : 1 / 2 < E.cross.tube.height (c ⟨1, by simp⟩) :=
-      GlobalNeckCrossSection.outer_side_of_center_in_subend g H E.cross j1 hcenter_sub1 _
+      Geometry.Neck.GlobalNeckCrossSection.outer_side_of_center_in_subend g H E.cross j1 hcenter_sub1 _
         hout1
     let gamma : ℝ → W := fun t => c (Set.projIcc (0 : ℝ) 1 (by norm_num) t)
     have hcont : ContinuousOn gamma (Set.Icc (0 : ℝ) 1) :=
@@ -608,24 +608,24 @@ theorem neckSectionBarrier_of_neckEndScaleWindow (g : SmoothRiemannianMetric Thr
     have hmem' : c ⟨s, hs⟩ ∈ Set.range (fun q : Sphere 2 => E.F (q, (0 : ℝ))) := by
       rwa [show gamma s = c ⟨s, hs⟩ from by
         simp only [gamma, Set.projIcc_of_mem (by norm_num : (0 : ℝ) ≤ 1) hs]] at hmem
-    rw [htube, ← GlobalNeckTube.range_sectionMap E.cross.tube (1 / 2),
+    rw [htube, ← Geometry.Neck.GlobalNeckTube.range_sectionMap E.cross.tube (1 / 2),
       show (fun q : Sphere 2 => E.cross.tube.map (q, 1 / 2)) =
         (fun q : Sphere 2 => E.F (q, 0)) from funext E.cross.center_eq]
     exact hmem'
 
 omit [SigmaCompactSpace W] in
 theorem nonempty_hornBarriers_of_neckEndScaleWindow (g : SmoothRiemannianMetric ThreeSpaceModel W)
-    (H : FiniteHorn g) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
+    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
       Filter.atTop Filter.atTop)
-    (hscale : NeckEndScaleWindow g H ray d) : Nonempty (HornBarriers H ray d) := by
+    (hscale : NeckEndScaleWindow g H ray d) : Nonempty (Geometry.Neck.FiniteHorn.HornBarriers H ray d) := by
   obtain ⟨b⟩ := neckSectionBarrier_of_neckEndScaleWindow g H ray d hd hzero hlarge hscale
   exact nonempty_hornBarriers_of_neckSectionBarrier H ray d b
 
-def HornRadialPosition (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
-    (ray : EndRay H.endpoint) (d : ℕ → ℝ) : Prop :=
+def HornRadialPosition (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+    (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ) : Prop :=
   ∀ e : ℝ, 0 < e → e < 1 / 10 → ∀ᶠ i in Filter.atTop,
     (∀ x : W, dist (x : UniformSpace.Completion W) H.endpoint < (1 - e) * d i →
       (neckTube g H ray d i).height x < 1 / 2) ∧
@@ -634,10 +634,10 @@ def HornRadialPosition (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Finit
 
 omit [SigmaCompactSpace W] in
 theorem neckSectionBarrier_of_hornRadialPosition (g : SmoothRiemannianMetric ThreeSpaceModel W)
-    (H : FiniteHorn g) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
+    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
-    (hpos : HornRadialPosition g H ray d) : Nonempty (NeckSectionBarrier H ray d) := by
+    (hpos : HornRadialPosition g H ray d) : Nonempty (Geometry.Neck.FiniteHorn.NeckSectionBarrier H ray d) := by
   classical
   refine ⟨neckTube g H ray d, ?_, ?_⟩
   · refine ⟨transverseShortcutConstant W, transverseShortcutConstant_pos W, ?_⟩
@@ -684,14 +684,14 @@ theorem neckSectionBarrier_of_hornRadialPosition (g : SmoothRiemannianMetric Thr
     have hmem' : c ⟨s, hs⟩ ∈ Set.range (fun q : Sphere 2 => E.F (q, (0 : ℝ))) := by
       rwa [show gamma s = c ⟨s, hs⟩ from by
         simp only [gamma, Set.projIcc_of_mem (by norm_num : (0 : ℝ) ≤ 1) hs]] at hmem
-    rw [htube, ← GlobalNeckTube.range_sectionMap E.cross.tube (1 / 2),
+    rw [htube, ← Geometry.Neck.GlobalNeckTube.range_sectionMap E.cross.tube (1 / 2),
       show (fun q : Sphere 2 => E.cross.tube.map (q, 1 / 2)) =
         (fun q : Sphere 2 => E.F (q, 0)) from funext E.cross.center_eq]
     exact hmem'
 
 omit [SigmaCompactSpace W] in
 theorem hornRadialPosition_of_neckEndScaleWindow (g : SmoothRiemannianMetric ThreeSpaceModel W)
-    (H : FiniteHorn g) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
+    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
@@ -728,7 +728,7 @@ theorem hornRadialPosition_of_neckEndScaleWindow (g : SmoothRiemannianMetric Thr
       rw [← hrad]
       have hdiam := endChart_section_diameter_le g H (ray.point (d i)) hgood (E.F (q, 0))
         (by
-          rw [← GlobalNeckTube.range_sectionMap E.cross.tube (1 / 2),
+          rw [← Geometry.Neck.GlobalNeckTube.range_sectionMap E.cross.tube (1 / 2),
             show (fun r : Sphere 2 => E.cross.tube.map (r, 1 / 2)) =
               (fun r : Sphere 2 => E.F (r, 0)) from funext E.cross.center_eq]
           exact ⟨q, rfl⟩)
@@ -754,29 +754,29 @@ theorem hornRadialPosition_of_neckEndScaleWindow (g : SmoothRiemannianMetric Thr
       have h := hsup1 hmem
       have h' : dist (x : UniformSpace.Completion W) H.endpoint < (1 + e) * d i := h
       linarith
-    have h := GlobalNeckCrossSection.outer_side_of_center_in_subend g H E.cross j1 hcenter_sub1 x
+    have h := Geometry.Neck.GlobalNeckCrossSection.outer_side_of_center_in_subend g H E.cross j1 hcenter_sub1 x
       hout
     rwa [htube]
 
 omit [SigmaCompactSpace W] in
 theorem nonempty_hornBarriers_of_hornRadialPosition (g : SmoothRiemannianMetric ThreeSpaceModel W)
-    (H : FiniteHorn g) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
+    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
-    (hpos : HornRadialPosition g H ray d) : Nonempty (HornBarriers H ray d) := by
+    (hpos : HornRadialPosition g H ray d) : Nonempty (Geometry.Neck.FiniteHorn.HornBarriers H ray d) := by
   obtain ⟨b⟩ := neckSectionBarrier_of_hornRadialPosition g H ray d hd hzero hpos
   exact nonempty_hornBarriers_of_neckSectionBarrier H ray d b
 
 omit [SigmaCompactSpace W] in
 theorem finite_horn_barriers_of_hornRadialPosition {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : FiniteHorn g) (_endData : EndGeometry H) (ray : EndRay H.endpoint)
+    (H : Geometry.Neck.FiniteHorn g) (_endData : Geometry.Neck.FiniteHorn.EndGeometry H) (ray : Geometry.Neck.EndRay H.endpoint)
     (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
-    (hpos : HornRadialPosition g H ray d) : Nonempty (HornBarriers H ray d) :=
+    (hpos : HornRadialPosition g H ray d) : Nonempty (Geometry.Neck.FiniteHorn.HornBarriers H ray d) :=
   nonempty_hornBarriers_of_hornRadialPosition g H ray d hd hzero hpos
 
-theorem endChart_height_lt_half_of_dist_lt {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g)
-    (ray : EndRay H.endpoint) (d : ℕ → ℝ)
+theorem endChart_height_lt_half_of_dist_lt {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g)
+    (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
@@ -789,7 +789,7 @@ theorem endChart_height_lt_half_of_dist_lt {g : SmoothRiemannianMetric ThreeSpac
   classical
   obtain ⟨endData⟩ := finite_horn_end_rays H
   obtain ⟨raysIndex, hrays⟩ := endData.rays
-  obtain ⟨deepRadius, hdeepRadius, hdeepBall⟩ := finiteHorn_ball_subset_subend g H raysIndex
+  obtain ⟨deepRadius, hdeepRadius, hdeepBall⟩ := Geometry.Neck.FiniteHorn.finiteHorn_ball_subset_subend g H raysIndex
   intro e he he10
   have hlim : Filter.Tendsto (fun i => (1 - e) * d i) Filter.atTop (nhds 0) := by
     simpa using hzero.const_mul (1 - e)
@@ -830,7 +830,7 @@ theorem endChart_height_lt_half_of_dist_lt {g : SmoothRiemannianMetric ThreeSpac
     have hdeep : x ∈ H.subend raysIndex := hdeepBall x (by linarith [hxlt, hdi])
     obtain ⟨a, ha⟩ := hrays x hdeep
     obtain ⟨s, hs, p, hp⟩ :=
-      GlobalNeckCrossSection.endRay_meets_center g H E.cross a (by rw [ha]; exact hgt)
+      Geometry.Neck.GlobalNeckCrossSection.endRay_meets_center g H E.cross a (by rw [ha]; exact hgt)
     have hmem : a.point s ∈ E.cross.tube.sectionSet (1 / 2) := by
       refine ⟨(p, (1 / 2 : ℝ)), ⟨Set.mem_univ _, rfl⟩, ?_⟩
       rw [E.cross.center_eq, hp]
@@ -845,13 +845,13 @@ theorem endChart_height_lt_half_of_dist_lt {g : SmoothRiemannianMetric ThreeSpac
   have hne : E.cross.tube.height x ≠ 1 / 2 := by
     intro heq
     have hmem : x ∈ E.cross.tube.sectionSet (1 / 2) :=
-      (GlobalNeckTube.mem_sectionSet_iff E.cross.tube (by norm_num) x).mpr heq
+      (Geometry.Neck.GlobalNeckTube.mem_sectionSet_iff E.cross.tube (by norm_num) x).mpr heq
     have hout := hfar x hmem
     linarith [hout, hxlt]
   exact lt_of_le_of_ne hle hne
 
-def HornRadialExitPosition (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
-    (ray : EndRay H.endpoint) (d : ℕ → ℝ) : Prop :=
+def HornRadialExitPosition (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+    (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ) : Prop :=
   ∀ e : ℝ, 0 < e → e < 1 / 10 → ∀ᶠ i in Filter.atTop,
     ∀ (hx : ray.point (d i) ∈ H.subend (tailIndex g H))
       (E : EndChart g H (ray.point (d i)) hx), ∀ x : W,
@@ -859,7 +859,7 @@ def HornRadialExitPosition (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : F
         (1 / 2 : ℝ) < E.cross.tube.height x
 
 theorem hornRadialPosition_of_hornRadialExitPosition (g : SmoothRiemannianMetric ThreeSpaceModel W)
-    (H : FiniteHorn g) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
+    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
@@ -879,17 +879,17 @@ theorem hornRadialPosition_of_hornRadialExitPosition (g : SmoothRiemannianMetric
     exact hex hgood (endChart g H (ray.point (d i)) hgood) x hx
 
 theorem finite_horn_barriers_of_hornRadialExitPosition {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : FiniteHorn g) (endData : EndGeometry H) (ray : EndRay H.endpoint)
+    (H : Geometry.Neck.FiniteHorn g) (endData : Geometry.Neck.FiniteHorn.EndGeometry H) (ray : Geometry.Neck.EndRay H.endpoint)
     (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
       Filter.atTop Filter.atTop)
-    (hexit : HornRadialExitPosition g H ray d) : Nonempty (HornBarriers H ray d) :=
+    (hexit : HornRadialExitPosition g H ray d) : Nonempty (Geometry.Neck.FiniteHorn.HornBarriers H ray d) :=
   finite_horn_barriers_of_hornRadialPosition H endData ray d hd hzero
     (hornRadialPosition_of_hornRadialExitPosition g H ray d hd hzero hlarge hexit)
 
-def HornRadialExitPositionAtEndChart (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
-    (ray : EndRay H.endpoint) (d : ℕ → ℝ) : Prop :=
+def HornRadialExitPositionAtEndChart (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+    (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ) : Prop :=
   ∀ e : ℝ, 0 < e → e < 1 / 10 → ∀ᶠ i in Filter.atTop,
     ∀ (hx : ray.point (d i) ∈ H.subend (tailIndex g H)), ∀ x : W,
       (1 + e) * d i < dist (x : UniformSpace.Completion W) H.endpoint →
@@ -897,7 +897,7 @@ def HornRadialExitPositionAtEndChart (g : SmoothRiemannianMetric ThreeSpaceModel
 
 omit [SigmaCompactSpace W] in
 theorem hornRadialExitPositionAtEndChart_of_hornRadialExitPosition
-    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) (ray : EndRay H.endpoint)
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint)
     (d : ℕ → ℝ) (hexit : HornRadialExitPosition g H ray d) :
     HornRadialExitPositionAtEndChart g H ray d := by
   intro e he he10
@@ -906,7 +906,7 @@ theorem hornRadialExitPositionAtEndChart_of_hornRadialExitPosition
 
 omit [SigmaCompactSpace W] in
 theorem hornRadialExitPositionAtEndChart_iff_tipSide_closedBall
-    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) (ray : EndRay H.endpoint)
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint)
     (d : ℕ → ℝ) :
     HornRadialExitPositionAtEndChart g H ray d ↔
       ∀ e : ℝ, 0 < e → e < 1 / 10 → ∀ᶠ i in Filter.atTop,
@@ -922,7 +922,7 @@ theorem hornRadialExitPositionAtEndChart_iff_tipSide_closedBall
     exact (not_le.mpr hxgt) (hi hx x (not_lt.mp hcon))
 
 theorem hornRadialPosition_of_hornRadialExitPositionAtEndChart
-    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) (ray : EndRay H.endpoint)
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint)
     (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
@@ -941,12 +941,12 @@ theorem hornRadialPosition_of_hornRadialExitPositionAtEndChart
     exact hex hgood x hx
 
 theorem finite_horn_barriers_of_hornRadialExitPositionAtEndChart
-    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) (endData : EndGeometry H)
-    (ray : EndRay H.endpoint) (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g) (endData : Geometry.Neck.FiniteHorn.EndGeometry H)
+    (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
       Filter.atTop Filter.atTop)
-    (hexit : HornRadialExitPositionAtEndChart g H ray d) : Nonempty (HornBarriers H ray d) :=
+    (hexit : HornRadialExitPositionAtEndChart g H ray d) : Nonempty (Geometry.Neck.FiniteHorn.HornBarriers H ray d) :=
   finite_horn_barriers_of_hornRadialPosition H endData ray d hd hzero
     (hornRadialPosition_of_hornRadialExitPositionAtEndChart g H ray d hd hzero hlarge hexit)
 
@@ -956,17 +956,17 @@ open Filter _root_.Manifold Set DifferentialGeometry.Toponogov
 
 omit [SigmaCompactSpace W] in
 theorem eventually_endChart_tip_side_subset_subend {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    {ι : Type*} {l : Filter ι} (H : FiniteHorn g) (w : ι → W)
+    {ι : Type*} {l : Filter ι} (H : Geometry.Neck.FiniteHorn g) (w : ι → W)
     (hw : Filter.Tendsto (fun i => (w i : UniformSpace.Completion W))
       l (nhds H.endpoint)) (j : ℕ) :
     ∀ᶠ i in l,
       ∀ (hx : w i ∈ H.subend (tailIndex g H))
         (E : EndChart g H (w i) hx),
         {x : W | E.cross.tube.height x ≤ 1 / 2} ⊆ H.subend j := by
-  obtain ⟨delta, hdelta, hball⟩ := finiteHorn_ball_subset_subend g H j
+  obtain ⟨delta, hdelta, hball⟩ := Geometry.Neck.FiniteHorn.finiteHorn_ball_subset_subend g H j
   obtain ⟨k, hk⟩ := H.curvature_diverges
     ((2 * transverseShortcutConstant W / delta) ^ 2 + 1)
-  obtain ⟨deltaK, hdeltaK, hballK⟩ := finiteHorn_ball_subset_subend g H k
+  obtain ⟨deltaK, hdeltaK, hballK⟩ := Geometry.Neck.FiniteHorn.finiteHorn_ball_subset_subend g H k
   filter_upwards [hw.eventually (Metric.ball_mem_nhds H.endpoint hdeltaK),
     hw.eventually (Metric.ball_mem_nhds H.endpoint (half_pos hdelta))] with i hi hdi
   intro hx E x hxle
@@ -998,7 +998,7 @@ theorem eventually_endChart_tip_side_subset_subend {g : SmoothRiemannianMetric T
 
 omit [SigmaCompactSpace W] in
 theorem eventually_endChart_tip_side_radial_lt {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    {ι : Type*} {l : Filter ι} (H : FiniteHorn g) (w : ι → W)
+    {ι : Type*} {l : Filter ι} (H : Geometry.Neck.FiniteHorn g) (w : ι → W)
     (hw : Filter.Tendsto (fun i => (w i : UniformSpace.Completion W))
       l (nhds H.endpoint)) {R : ℝ} (hR : 0 < R) :
     ∀ᶠ i in l,
@@ -1006,19 +1006,19 @@ theorem eventually_endChart_tip_side_radial_lt {g : SmoothRiemannianMetric Three
         (E : EndChart g H (w i) hx), ∀ x : W,
         E.cross.tube.height x ≤ 1 / 2 →
           dist (x : UniformSpace.Completion W) H.endpoint < R := by
-  obtain ⟨j, hj⟩ := finiteHorn_subend_radial_small g H hR
+  obtain ⟨j, hj⟩ := Geometry.Neck.FiniteHorn.finiteHorn_subend_radial_small g H hR
   filter_upwards [eventually_endChart_tip_side_subset_subend H w hw j] with i hi
   intro hx E x hxle
   exact hj x (hi hx E hxle)
 
 omit [SigmaCompactSpace W] in
 theorem endRay_dist_lt_sum_of_scalar_radius_tendsto_atTop
-    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g)
-    (ray : EndRay H.endpoint) (d : ℕ → ℝ)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g)
+    (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
-      Filter.atTop Filter.atTop) (a b : EndRay H.endpoint) :
+      Filter.atTop Filter.atTop) (a b : Geometry.Neck.EndRay H.endpoint) :
     dist (a.point a.length) (b.point b.length) < a.length + b.length := by
   have hconv : Filter.Tendsto
       (fun i => (ray.point (d i) : UniformSpace.Completion W)) Filter.atTop
@@ -1043,7 +1043,7 @@ theorem endRay_dist_lt_sum_of_scalar_radius_tendsto_atTop
       exact hbig
     have h := div_sqrt_lt_mul_of_div_sqrt_mul_sq_lt E.Q_pos (hd i).1 hspread
     linarith
-  have houter (c : EndRay H.endpoint) (hRc : min a.length b.length / 2 < c.length) :
+  have houter (c : Geometry.Neck.EndRay H.endpoint) (hRc : min a.length b.length / 2 < c.length) :
       (1 / 2 : ℝ) < E.cross.tube.height (c.point c.length) := by
     apply lt_of_not_ge
     intro hc
@@ -1056,7 +1056,7 @@ theorem endRay_dist_lt_sum_of_scalar_radius_tendsto_atTop
     houter b (by linarith [min_le_right a.length b.length])
   obtain ⟨s, hs, p, hp⟩ := E.cross.endRay_meets_center g H a haout
   obtain ⟨t, ht, q, hq⟩ := E.cross.endRay_meets_center g H b hbout
-  have hnear (c : EndRay H.endpoint) (u : ℝ) (v : Sphere 2)
+  have hnear (c : Geometry.Neck.EndRay H.endpoint) (u : ℝ) (v : Sphere 2)
       (hv : E.F (v, 0) = c.point u) :
       dist (ray.point (d i)) (c.point u) ≤ transverseShortcutConstant W /
         Real.sqrt (metricScalarAt g (ray.point (d i))) := by
@@ -1094,12 +1094,12 @@ theorem endRay_dist_lt_sum_of_scalar_radius_tendsto_atTop
 
 omit [SigmaCompactSpace W] in
 theorem endRay_point_dist_div_tendsto_zero_of_scalar_radius_tendsto_atTop
-    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g)
-    (ray : EndRay H.endpoint) (d : ℕ → ℝ)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g)
+    (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
-      Filter.atTop Filter.atTop) (a : EndRay H.endpoint) :
+      Filter.atTop Filter.atTop) (a : Geometry.Neck.EndRay H.endpoint) :
     Filter.Tendsto (fun i => dist (ray.point (d i)) (a.point (d i)) / d i)
       Filter.atTop (nhds 0) := by
   have hconv : Filter.Tendsto
@@ -1145,13 +1145,13 @@ theorem endRay_point_dist_div_tendsto_zero_of_scalar_radius_tendsto_atTop
 
 omit [SigmaCompactSpace W] in
 theorem endComparisonAngle_tendsto_zero_of_scalar_radius_tendsto_atTop
-    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g)
-    (ray : EndRay H.endpoint) (d : ℕ → ℝ)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g)
+    (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
-      Filter.atTop Filter.atTop) (a : EndRay H.endpoint) :
-    Filter.Tendsto (fun i => endComparisonAngle ray a (d i) (d i))
+      Filter.atTop Filter.atTop) (a : Geometry.Neck.EndRay H.endpoint) :
+    Filter.Tendsto (fun i => Geometry.Neck.endComparisonAngle ray a (d i) (d i))
       Filter.atTop (nhds 0) := by
   have hdist := endRay_point_dist_div_tendsto_zero_of_scalar_radius_tendsto_atTop
     H ray d hd hzero hlarge a
@@ -1161,10 +1161,10 @@ theorem endComparisonAngle_tendsto_zero_of_scalar_radius_tendsto_atTop
     simpa only [zero_pow (by norm_num : (2 : ℕ) ≠ 0), zero_div, sub_zero] using
       ((tendsto_const_nhds (x := (1 : ℝ))).sub ((hdist.pow 2).div_const 2))
   have hlim := Real.continuous_arccos.continuousAt.tendsto.comp harg
-  have heq : (fun i => endComparisonAngle ray a (d i) (d i)) =
+  have heq : (fun i => Geometry.Neck.endComparisonAngle ray a (d i) (d i)) =
       (fun i => Real.arccos (1 - (dist (ray.point (d i)) (a.point (d i)) / d i) ^ 2 / 2)) := by
     funext i
-    unfold endComparisonAngle
+    unfold Geometry.Neck.endComparisonAngle
     congr 1
     field_simp [(hd i).1.ne']
     ring
@@ -1174,20 +1174,20 @@ theorem endComparisonAngle_tendsto_zero_of_scalar_radius_tendsto_atTop
 
 omit [SigmaCompactSpace W] in
 private theorem endRay_point_eq_of_scalar_radius_tendsto_atTop
-    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g)
-    (ray : EndRay H.endpoint) (d : ℕ → ℝ)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g)
+    (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Ioc 0 ray.length)
     (hzero : Tendsto d atTop (nhds 0))
     (hlarge : Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2) atTop atTop)
-    {D : ℝ} (hmono : ∀ a b : EndRay H.endpoint,
+    {D : ℝ} (hmono : ∀ a b : Geometry.Neck.EndRay H.endpoint,
       CoordinatewiseNonincreasingOn (endRayLength H.endpoint D a) (endRayLength H.endpoint D b)
         (radialComparisonAngle (endRayFamily H.endpoint) a b))
-    (a : EndRay H.endpoint) {s : ℝ}
+    (a : Geometry.Neck.EndRay H.endpoint) {s : ℝ}
     (hsray : s ∈ Ioc 0 (min ray.length D)) (hsa : s ≤ a.length) :
     ray.point s = a.point s := by
   have hsA : s ∈ Ioc 0 (min a.length D) := ⟨hsray.1, le_min hsa (hsray.2.trans (min_le_right _ _))⟩
   have hevent : ∀ᶠ i in atTop,
-      endComparisonAngle ray a s s ≤ endComparisonAngle ray a (d i) (d i) := by
+      Geometry.Neck.endComparisonAngle ray a s s ≤ Geometry.Neck.endComparisonAngle ray a (d i) (d i) := by
     filter_upwards [hzero.eventually (eventually_lt_nhds hsray.1)] with i hi
     have hiR : d i ∈ Ioc 0 (endRayLength H.endpoint D ray) :=
       ⟨(hd i).1, hi.le.trans hsray.2⟩
@@ -1196,7 +1196,7 @@ private theorem endRay_point_eq_of_scalar_radius_tendsto_atTop
     have h1 := (hmono ray a).1 hiR hsray hsA hi.le
     have h2 := (hmono ray a).2 hiR hiA hsA hi.le
     simpa only [radialComparisonAngle_endRay] using h1.trans h2
-  have hangle : endComparisonAngle ray a s s ≤ 0 :=
+  have hangle : Geometry.Neck.endComparisonAngle ray a s s ≤ 0 :=
     le_of_tendsto_of_tendsto tendsto_const_nhds
       (endComparisonAngle_tendsto_zero_of_scalar_radius_tendsto_atTop H ray d hd hzero hlarge a)
       hevent
@@ -1215,8 +1215,8 @@ private theorem endRay_point_eq_of_scalar_radius_tendsto_atTop
 
 omit [SigmaCompactSpace W] in
 theorem hornRadialExitPositionAtEndChart_of_scalar_radius_tendsto_atTop
-    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g)
-    (ray : EndRay H.endpoint) (d : ℕ → ℝ)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g)
+    (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Ioc 0 ray.length)
     (hzero : Tendsto d atTop (nhds 0))
     (hlarge : Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2) atTop atTop) :
@@ -1298,23 +1298,23 @@ theorem hornRadialExitPositionAtEndChart_of_scalar_radius_tendsto_atTop
 end
 
 theorem finite_horn_barriers {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : FiniteHorn g) (endData : EndGeometry H) (ray : EndRay H.endpoint)
+    (H : Geometry.Neck.FiniteHorn g) (endData : Geometry.Neck.FiniteHorn.EndGeometry H) (ray : Geometry.Neck.EndRay H.endpoint)
     (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
-      Filter.atTop Filter.atTop) : Nonempty (HornBarriers H ray d) := by
+      Filter.atTop Filter.atTop) : Nonempty (Geometry.Neck.FiniteHorn.HornBarriers H ray d) := by
   exact finite_horn_barriers_of_hornRadialExitPositionAtEndChart H endData ray d hd hzero hlarge
     (hornRadialExitPositionAtEndChart_of_scalar_radius_tendsto_atTop H ray d hd hzero hlarge)
 
-structure ScaleCurvatureUpperBound {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g)
-    (ray : EndRay H.endpoint) (d : ℕ → ℝ) : Prop where
+structure ScaleCurvatureUpperBound {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g)
+    (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ) : Prop where
   upper : ∃ C : ℝ, 0 < C ∧ ∀ᶠ i in Filter.atTop,
     metricScalarAt g (ray.point (d i)) * d i ^ 2 ≤ C
 
 omit [SigmaCompactSpace W] in
 theorem finite_horn_two_scale_comparison {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : FiniteHorn g) (_endData : EndGeometry H) (_angles : EndAngles H)
-    (ray : EndRay H.endpoint) (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
+    (H : Geometry.Neck.FiniteHorn g) (_endData : Geometry.Neck.FiniteHorn.EndGeometry H) (_angles : Geometry.Neck.FiniteHorn.EndAngles H)
+    (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hupper : ScaleCurvatureUpperBound H ray d) :
     ∃ c C : ℝ, 0 < c ∧ c ≤ C ∧ ∀ᶠ i in Filter.atTop,
@@ -1364,7 +1364,7 @@ structure RealizedFiniteHorn (X : FlowSequence.{u}) where
   [smooth : IsManifold ThreeSpaceModel ∞ space]
   [sigmaCompact : SigmaCompactSpace space]
   metric : SmoothRiemannianMetric ThreeSpaceModel space
-  horn : FiniteHorn metric
+  horn : Geometry.Neck.FiniteHorn metric
   subseq : ℕ → ℕ
   strictMono : StrictMono subseq
   maps : ∀ i, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel space (X.term (subseq i)).M ∞
@@ -1378,9 +1378,9 @@ structure RealizedFiniteHorn (X : FlowSequence.{u}) where
   radii_zero : Filter.Tendsto radii Filter.atTop (nhds 0)
   directionNet : ScaleDirectionNet metric horn
   separatedRays : ScaleSeparatedEndRays metric horn
-  coneRealization : ∀ (angles : EndAngles horn) (ray : EndRay horn.endpoint) (d : ℕ → ℝ),
+  coneRealization : ∀ (angles : Geometry.Neck.FiniteHorn.EndAngles horn) (ray : Geometry.Neck.EndRay horn.endpoint) (d : ℕ → ℝ),
     (∀ i, d i ∈ Set.Ioc 0 ray.length) → Filter.Tendsto d Filter.atTop (nhds 0) →
-    ConeDistanceRealization horn angles ray d
+    Geometry.Neck.FiniteHorn.ConeDistanceRealization horn angles ray d
   depth_ok : hornDepthThreshold.{u} ≤ horn.collarDepth
   curvatureUpper : ScaleCurvatureUpperBound horn horn.axial radii
 
@@ -1390,42 +1390,42 @@ attribute [local instance] RealizedFiniteHorn.metricSpace RealizedFiniteHorn.cha
 namespace RealizedFiniteHorn
 
 theorem end_rays {X : FlowSequence.{u}} (H : RealizedFiniteHorn X) :
-    Nonempty (EndGeometry H.horn) :=
+    Nonempty (Geometry.Neck.FiniteHorn.EndGeometry H.horn) :=
   finite_horn_end_rays H.horn
 
 theorem ray_approximation {X : FlowSequence.{u}} (H : RealizedFiniteHorn X)
-    (endData : EndGeometry H.horn) :
-    ∃ d : ℝ, 0 < d ∧ ∀ a b : EndRay H.horn.endpoint,
+    (endData : Geometry.Neck.FiniteHorn.EndGeometry H.horn) :
+    ∃ d : ℝ, 0 < d ∧ ∀ a b : Geometry.Neck.EndRay H.horn.endpoint,
       ∀ lo hi : Fin 2 → ℝ, (∀ k, 0 < lo k) → (∀ k, lo k ≤ hi k) →
       hi 0 ≤ a.length → hi 1 ≤ b.length → (∀ k, hi k ≤ d) →
-      Nonempty (RayApproximation H.horn a b lo hi) :=
+      Nonempty (Geometry.Neck.FiniteHorn.RayApproximation H.horn a b lo hi) :=
   finite_horn_ray_approximation H.horn endData
     (le_trans hornEndGeometryDepth_le_hornDepthThreshold.{u} H.depth_ok)
 
 theorem end_angle {X : FlowSequence.{u}} (H : RealizedFiniteHorn X)
-    (endData : EndGeometry H.horn) : Nonempty (EndAngles H.horn) :=
+    (endData : Geometry.Neck.FiniteHorn.EndGeometry H.horn) : Nonempty (Geometry.Neck.FiniteHorn.EndAngles H.horn) :=
   finite_horn_end_angle H.horn endData
     (le_trans hornEndGeometryDepth_le_hornDepthThreshold.{u} H.depth_ok)
 
 theorem direction_compactness {X : FlowSequence.{u}} (H : RealizedFiniteHorn X)
-    (endData : EndGeometry H.horn) (angles : EndAngles H.horn) :
+    (endData : Geometry.Neck.FiniteHorn.EndGeometry H.horn) (angles : Geometry.Neck.FiniteHorn.EndAngles H.horn) :
     letI := angles.metric
     TotallyBounded (Set.univ : Set angles.quotient) ∧
       CompactSpace (UniformSpace.Completion angles.quotient) ∧
-      ∃ a b : EndRay H.horn.endpoint, 0 < angles.angle a b :=
+      ∃ a b : Geometry.Neck.EndRay H.horn.endpoint, 0 < angles.angle a b :=
   finite_horn_direction_compactness H.horn endData angles H.directionNet H.separatedRays
 
 theorem cone_convergence {X : FlowSequence.{u}} (H : RealizedFiniteHorn X)
-    (endData : EndGeometry H.horn) (angles : EndAngles H.horn)
-    (ray : EndRay H.horn.endpoint) (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
+    (endData : Geometry.Neck.FiniteHorn.EndGeometry H.horn) (angles : Geometry.Neck.FiniteHorn.EndAngles H.horn)
+    (ray : Geometry.Neck.EndRay H.horn.endpoint) (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0)) :
-    Nonempty (AnnularConvergence H.horn angles ray d) :=
+    Nonempty (Geometry.Neck.FiniteHorn.AnnularConvergence H.horn angles ray d) :=
   finite_horn_cone_convergence H.horn endData angles ray d hd hzero
     (H.coneRealization angles ray d hd hzero)
     (le_trans hornEndGeometryDepth_le_hornDepthThreshold.{u} H.depth_ok)
 
 theorem two_scale_comparison {X : FlowSequence.{u}} (H : RealizedFiniteHorn X)
-    (endData : EndGeometry H.horn) (angles : EndAngles H.horn) :
+    (endData : Geometry.Neck.FiniteHorn.EndGeometry H.horn) (angles : Geometry.Neck.FiniteHorn.EndAngles H.horn) :
     ∃ c C : ℝ, 0 < c ∧ c ≤ C ∧ ∀ᶠ i in Filter.atTop,
       c ≤ metricScalarAt H.metric (H.horn.axial.point (H.radii i)) * H.radii i ^ 2 ∧
       metricScalarAt H.metric (H.horn.axial.point (H.radii i)) * H.radii i ^ 2 ≤ C :=
@@ -1493,9 +1493,9 @@ theorem finite_horn_construction {kappa sigma : ℝ} {Phi : ℝ → ℝ}
 theorem finite_horn_smooth_cone_patch {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (hkappa : 0 < kappa)
     (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
-    (H : RealizedFiniteHorn X.toFlowSequence) (endData : EndGeometry H.horn)
-    (angles : EndAngles H.horn)
-    (annuli : AnnularConvergence H.horn angles H.horn.axial H.radii)
+    (H : RealizedFiniteHorn X.toFlowSequence) (endData : Geometry.Neck.FiniteHorn.EndGeometry H.horn)
+    (angles : Geometry.Neck.FiniteHorn.EndAngles H.horn)
+    (annuli : Geometry.Neck.FiniteHorn.AnnularConvergence H.horn angles H.horn.axial H.radii)
     (bounds : ∃ c C : ℝ, 0 < c ∧ c ≤ C ∧ ∀ᶠ i in Filter.atTop,
       c ≤ metricScalarAt H.metric (H.horn.axial.point (H.radii i)) * H.radii i ^ 2 ∧
       metricScalarAt H.metric (H.horn.axial.point (H.radii i)) * H.radii i ^ 2 ≤ C) :

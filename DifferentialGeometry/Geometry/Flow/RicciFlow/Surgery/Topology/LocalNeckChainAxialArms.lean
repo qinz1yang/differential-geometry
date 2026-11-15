@@ -102,7 +102,7 @@ theorem exists_minimizingArms_of_localNeckChain {g : SmoothRiemannianMetric Thre
       Disjoint ((nk (k + 1)).map '' (univ ×ˢ ({0} : Set ℝ)))
         (connectedComponentIn ((nk k).map '' (univ ×ˢ ({0} : Set ℝ)))ᶜ (c i)))
     (hlong : 2 * D ≤ (Real.sqrt (1 - eps) * L - 14) * m) :
-    ∃ (arms : Fin 2 → MinimizingArm g (c m)) (ell : Fin 2 → ℝ),
+    ∃ (arms : Fin 2 → Topology.ThreeManifold.MinimizingArm g (c m)) (ell : Fin 2 → ℝ),
       (∀ j, ell j ∈ Ioc 0 (arms j).length) ∧
       (∀ j, Real.sqrt (metricScalarAt g (c m)) * ell j ∈ Icc D (2 * D)) ∧
       Real.arccos (9 / 2 * (14 / (Real.sqrt (1 - eps) * L)) - 1) ≤

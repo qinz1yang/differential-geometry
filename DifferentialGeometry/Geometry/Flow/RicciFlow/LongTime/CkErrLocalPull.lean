@@ -40,8 +40,8 @@ theorem ckErr_localPull (H : FiniteVolumeHyperbolicModel.{u}) {N M' : Type u}
     metricPullbackError H (localPullMetric (I := 𝓡 3) (J := 𝓡 3) m ψ hψ) c φ j p =
       metricPullbackError H m c (fun z => ψ (φ z)) j p := by
   have hinf : (∞ : WithTop ℕ∞) ≠ 0 := by decide
-  change ckErr H _ c φ j p = ckErr H m c _ j p
-  unfold ckErr
+  change LongTime.metricPullbackError H _ c φ j p = LongTime.metricPullbackError H m c _ j p
+  unfold LongTime.metricPullbackError
   congr 1
   refine iteratedMetricCovariantDerivative_congr_open H.metric _ _ W.isOpen ?_ j p hp
   intro q hq

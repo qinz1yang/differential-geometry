@@ -25,7 +25,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [T2Space M]
 
 theorem CapCore.nonempty_union_cylinder
-    {X : Set M} (cap : CapCore X) (T : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
+    {X : Set M} (cap : CapCore X) (T : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)
     (hT : univ ×ˢ Icc (0 : ℝ) 1 ⊆ T.source)
     (hfront : frontier X = range (fun q : Sphere 2 => T (q, 0)))
     (hside : ∀ q : Sphere 2, ∀ a ∈ Icc (0 : ℝ) 1, T (q, a) ∈ X → a = 0) :

@@ -60,7 +60,7 @@ theorem cap_scalar_lower {M : Type} {N : Type*} [TopologicalSpace M] [ChartedSpa
   linarith
 
 theorem one_le_transitionEnd : 1 ≤ StandardCap.transitionEnd := by
-  unfold StandardCap.transitionEnd StandardCap.transitionStart
+  unfold StandardCap.transitionEnd Surgery.Topology.standardCapA0
   have h2 : Real.sqrt 2 < 2 := by
     rw [Real.sqrt_lt' (by norm_num)]; norm_num
   have h0 : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)

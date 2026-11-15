@@ -151,7 +151,7 @@ theorem det_fderiv_compactOuterGerm_pos {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz :
     simp only [hΘ]
     rw [show (z + (t : ℂ) * z) * exp (-((α : ℂ) * I)) = ((1 + t : ℝ) : ℂ) * (r : ℂ) by
       rw [← hzr]; push_cast; ring, arg_real_mul _ ht', arg_ofReal_of_nonneg hr0.le]
-  have key := det_fderiv_polar (c := 0) (S := S) (ρ := fun u : ℂ => ‖u‖) (Θ := Θ) (N := z)
+  have key := Analysis.det_fderiv_polar (c := 0) (S := S) (ρ := fun u : ℂ => ‖u‖) (Θ := Θ) (N := z)
     hSd hρ hΘd hγd hγ0 hργ hΘγ hρN hΘN
   rw [← hfd] at key
   have hcross : z.re * (z * I).im - (z * I).re * z.im = r ^ 2 := by

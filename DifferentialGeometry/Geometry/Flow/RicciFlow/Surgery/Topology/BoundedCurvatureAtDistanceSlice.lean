@@ -283,7 +283,7 @@ theorem OrientedThreeStage.ClosedSlab.exists_rebase_chain {P : OrientedThreeStag
   have hball : ∀ (z : P.Carrier) (Q : ℝ), 0 < Q → q ≤ Q → f z ≤ Q →
       ∀ y : P.Carrier, riemannianEDistOf (A.flow.base.metric T) z y <
         ENNReal.ofReal
-          (DifferentialGeometry.Geometry.Metric.propagationRadius (Cgrad : ℝ) /
+          (Geometry.Comparison.localPropagationRadius (Cgrad : ℝ) /
             (2 * Real.sqrt (2 * Q))) → f y ≤ 6 * Q := by
     intro z Q hQ hqQ hzQ y hy
     have hy' : y ∈ riemannianBallOf (A.flow.base.metric T) z
@@ -293,7 +293,7 @@ theorem OrientedThreeStage.ClosedSlab.exists_rebase_chain {P : OrientedThreeStag
         ENNReal.ofReal
           (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.localPropagationRadius
             (Cgrad : ℝ) / (2 * Real.sqrt (2 * Q)))
-      simpa [DifferentialGeometry.Geometry.Metric.propagationRadius,
+      simpa [Geometry.Comparison.localPropagationRadius,
         DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.localPropagationRadius]
         using hy
     exact A.scalar_le_six_mul_on_ball_of_gradient_bound Cgrad hQ hqQ hgradient z hzQ y hy'

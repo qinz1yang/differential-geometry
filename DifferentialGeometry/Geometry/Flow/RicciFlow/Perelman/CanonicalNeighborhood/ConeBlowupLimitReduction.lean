@@ -216,7 +216,7 @@ theorem _root_.DifferentialGeometry.Geometry.Riemannian.exists_curvatureOperator
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.exists_metricScalarAt_ne_zero_of_finiteHorn {W : Type u} [MetricSpace W]
     [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
-    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) :
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g) :
     ∃ x : W, metricScalarAt g x ≠ 0 := by
   obtain ⟨i, hi⟩ := H.curvature_diverges 0
   obtain ⟨d, hd, _hdle, hmem⟩ := H.cofinal_axial i

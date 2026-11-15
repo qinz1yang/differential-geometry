@@ -19,8 +19,8 @@ variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_arm_subsequence_eq_endRay
-    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) :
-    ∃ d : ℝ, 0 < d ∧ ∀ a : EndRay H.endpoint, ∀ r : ℝ,
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) :
+    ∃ d : ℝ, 0 < d ∧ ∀ a : Geometry.Neck.EndRay H.endpoint, ∀ r : ℝ,
       0 < r → r < min a.length d → ∀ i : ℕ,
       ∀ (length : ℕ → ℝ) (c : ℕ → Icc (0 : ℝ) 1 → W),
         (∀ n, 0 ≤ length n) → Tendsto length atTop (𝓝 r) →
@@ -36,7 +36,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_arm_subs
   refine ⟨d, hd, ?_⟩
   intro a r hr hrd i length c hlength hlengthT hmem hdist hbase hend
   let C (n : ℕ) (s : Icc (0 : ℝ) 1) : UniformSpace.Completion W := c n s
-  have hK := finiteHorn_isCompact_closure_subend g H i
+  have hK := Geometry.Neck.FiniteHorn.finiteHorn_isCompact_closure_subend g H i
   have hCK (n : ℕ) (s : Icc (0 : ℝ) 1) :
       C n s ∈ closure ((fun y : W => (y : UniformSpace.Completion W)) '' H.subend i) :=
     subset_closure ⟨c n s, hmem n s, rfl⟩

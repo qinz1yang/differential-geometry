@@ -40,8 +40,8 @@ private theorem collarEDist_comm (g : SmoothRiemannianMetric ThreeSpaceModel M) 
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem exists_uniform_collar_band_diameter_of_axis :
-    ∃ D : ℝ, 0 < D ∧ ∀ (C : CylinderReference) (h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder)
-      (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M) (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
+    ∃ D : ℝ, 0 < D ∧ ∀ (C : Geometry.Neck.CylinderReference) (h : ℝ → SmoothRiemannianMetric Geometry.Neck.CylinderModel Cylinder)
+      (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M) (F : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)
       (U : Set Cylinder) (times : Set ℝ) (order : ℕ) (eps V : ℝ),
       MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 → 0 ≤ eps → eps ≤ 1 →
       0 ∈ times → U ⊆ F.source → univ ×ˢ Icc (-10 : ℝ) 10 ⊆ U → 0 ≤ V →

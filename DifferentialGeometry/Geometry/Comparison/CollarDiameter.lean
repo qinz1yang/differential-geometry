@@ -24,18 +24,18 @@ theorem collarSectionDiameter_exists :
     ∃ D : ℝ, 0 < D ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (C : CylinderReference) (h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder)
-        (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M) (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
+        (C : Neck.CylinderReference) (h : ℝ → SmoothRiemannianMetric Neck.CylinderModel Cylinder)
+        (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M) (F : PartialDiffeomorph Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)
         (U : Set Cylinder) (times : Set ℝ) (order : ℕ) (eps z : ℝ),
         MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 → 0 ≤ eps →
         eps ≤ 1 → 0 ∈ times → U ⊆ F.source → (∀ y : Sphere 2, (y, z) ∈ U) →
           ∀ x y : Sphere 2,
           riemannianEDistOf (g 0) (F (x, z)) (F (y, z)) ≤ ENNReal.ofReal D := by
-  obtain ⟨B, hB, hpaths⟩ := exists_roundSphere_path_length_bound
+  obtain ⟨B, hB, hpaths⟩ := Metric.exists_roundSphere_path_length_bound
   refine ⟨2 * B, by positivity, ?_⟩
   intro M _ _ _ _ _ C h g F U times order eps z cmp hmetric heps heps1 hzero hsource hlevel x y
   obtain ⟨gamma, hstart, hend, hgamma, hlen⟩ := hpaths x y
-  have hcyl : ContMDiffOn 𝓘(ℝ, ℝ) CylinderModel 1 (fun s : ℝ => (gamma s, z)) (Set.Icc 0 1) :=
+  have hcyl : ContMDiffOn 𝓘(ℝ, ℝ) Neck.CylinderModel 1 (fun s : ℝ => (gamma s, z)) (Set.Icc 0 1) :=
     hgamma.prodMk contMDiffOn_const
   have hinside : ∀ s ∈ Set.Icc (0 : ℝ) 1, (gamma s, z) ∈ U := fun s _ => hlevel (gamma s)
   have hcomp : ContMDiffOn 𝓘(ℝ, ℝ) ThreeSpaceModel 1
@@ -64,9 +64,9 @@ theorem collarAxialBound_exists :
     ∃ V : ℝ, 0 < V ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (C : CylinderReference) (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M)
-        (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞) (U : Set Cylinder) (times : Set ℝ)
-        (order : ℕ) (eps : ℝ) (h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder),
+        (C : Neck.CylinderReference) (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M)
+        (F : PartialDiffeomorph Neck.CylinderModel ThreeSpaceModel Cylinder M ∞) (U : Set Cylinder) (times : Set ℝ)
+        (order : ℕ) (eps : ℝ) (h : ℝ → SmoothRiemannianMetric Neck.CylinderModel Cylinder),
         MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 → 0 ≤ eps →
         eps ≤ 1 → 0 ∈ times → U ⊆ F.source →
         Set.univ ×ˢ Set.Icc (-10 : ℝ) 10 ⊆ U →
@@ -74,7 +74,7 @@ theorem collarAxialBound_exists :
             riemannianEDistOf (g 0) (F (p, k)) (F (p, 0)) ≤ ENNReal.ofReal V := by
   refine ⟨Real.sqrt 2 * 10, by positivity, ?_⟩
   intro M _ _ _ _ _ C g F U times order eps h cmp hmetric heps heps1 hzero hsource hslab p k hk
-  refine (collar_axial_edist_le (M := M) C g F cmp hmetric heps hzero hsource hslab p
+  refine (Neck.collar_axial_edist_le (M := M) C g F cmp hmetric heps hzero hsource hslab p
     (Set.mem_Icc.mpr (abs_le.mp hk))).trans ?_
   refine ENNReal.ofReal_le_ofReal ?_
   calc Real.sqrt (1 + eps) * |k| ≤ Real.sqrt 2 * |k| :=

@@ -281,7 +281,7 @@ theorem FiniteHorn.finiteHorn_exists_inner_collar
   have hyi : y ∉ H.subend i := by
     rw [H.subend_eq i, mem_ofPred_eq, not_lt]
     exact (hi.trans_le (min_le_right _ _)).le
-  obtain ⟨delta, hdelta, hball⟩ := finiteHorn_ball_subset_subend g H i
+  obtain ⟨delta, hdelta, hball⟩ := FiniteHorn.finiteHorn_ball_subset_subend g H i
   let e : ℝ := min eta delta
   have he : 0 < e := lt_min heta hdelta
   obtain ⟨D, hD, hshortcuts⟩ := DifferentialGeometry.Geometry.Metric.Collar.exists_uniform_transverse_shortcuts (M := W)

@@ -139,7 +139,7 @@ theorem StrongNeck.exists_transport_of_local_comparisons
         DifferentiableWithinAt ℝ (fun a => cmp.jet b a z v) (Set.Icc (-1 : ℝ) 0) s)
     (hjet : ∀ b s, s ∈ Set.Icc (-1 : ℝ) 0 → UniqueDiffWithinAt ℝ (Set.Icc (-1 : ℝ) 0) s →
       ∀ y ∈ Set.univ ×ˢ Set.Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹,
-        ∀ v : Fin 2 → TangentSpace CylinderModel y,
+        ∀ v : Fin 2 → TangentSpace Geometry.Neck.CylinderModel y,
           DifferentiableWithinAt ℝ (fun a => nk.comparison.jet b a y v)
             (Set.Icc (-1 : ℝ) 0) s) :
     ∃ nk' : StrongNeck S (2 * alpha) x t,
@@ -191,7 +191,7 @@ theorem StrongNeck.exists_transport_of_local_comparisons
     rw [backgroundJetSmallness_eq]
     exact neckModelTolerance_le_smallness alpha
   have hC : ∀ b s, s ∈ Set.Icc (-1 : ℝ) 0 → UniqueDiffWithinAt ℝ (Set.Icc (-1 : ℝ) 0) s →
-      ∀ y ∈ (W : Set Cylinder), ∀ v : Fin 2 → TangentSpace CylinderModel y,
+      ∀ y ∈ (W : Set Cylinder), ∀ v : Fin 2 → TangentSpace Geometry.Neck.CylinderModel y,
         DifferentiableWithinAt ℝ (fun a => C.jet b a y v) (Set.Icc (-1 : ℝ) 0) s := by
     intro b s hs hu y hy v
     dsimp only [C, MetricComparisonOn.mono]
@@ -254,7 +254,7 @@ theorem SpatialNeck.exists_transport_of_local_comparisons
   have hWU : (W : Set Cylinder) ⊆ U := hWK.trans hKU
   have hK : IsCompact K := isCompact_univ.prod isCompact_Icc
   obtain ⟨chi, hchi, _hcompact, hone, hsupp, _hrange⟩ :=
-    DifferentialGeometry.Analysis.exists_mfd_bump (I := CylinderModel) hK U.isOpen hKU
+    DifferentialGeometry.Analysis.exists_mfd_bump (I := Geometry.Neck.CylinderModel) hK U.isOpen hKU
   have hchiW : EqOn chi (fun _ => 1) W := by
     intro y hy
     exact subset_of_mem_nhdsSet hone (hWK hy)

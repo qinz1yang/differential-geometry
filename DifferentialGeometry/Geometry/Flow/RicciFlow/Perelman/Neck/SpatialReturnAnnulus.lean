@@ -35,7 +35,7 @@ theorem exists_spatial_neck_return_annulus_tolerance :
           ∀ (v u : Sphere 2) (b : ℝ), f v < b → b ≤ 3 →
           nk.map (v, b) = nk'.map (u, a) →
           ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (h : Sphere 2 → ℝ)
-            (A : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
+            (A : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞),
             ContMDiff SphereModel 𝓘(ℝ) ∞ h ∧ (∀ q, f q < h q) ∧
             (∀ q, |h q - b| < 1 / 10) ∧ h v = b ∧
             (univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source) ∧

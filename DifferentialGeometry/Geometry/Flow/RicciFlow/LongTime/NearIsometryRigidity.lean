@@ -64,7 +64,7 @@ theorem near_isometry_rigidity :
           riemannianBallOf H.metric o (2 * R) ⊆ U → ContMDiffOn (𝓡 3) (𝓡 3) ∞ Ψ U →
           Set.InjOn Ψ U →
           (∀ j : ℕ, j ≤ m → ∀ p ∈ riemannianBallOf H.metric o (2 * R),
-            ckErr H H.metric 1 Ψ j p < δ) →
+            LongTime.metricPullbackError H H.metric 1 Ψ j p < δ) →
           (∀ p ∈ riemannianBallOf H.metric o R,
             riemannianEDistOf H.metric p (Ψ p) < ENNReal.ofReal θ) →
           (∀ p ∈ O, riemannianEDistOf H.metric p (Ψ p) < ENNReal.ofReal ρ) ∧
@@ -163,7 +163,7 @@ theorem exists_near_isometry_inverse :
         riemannianBallOf H.metric o (2 * R) ⊆ U → ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
         IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
         (∀ j : ℕ, j ≤ m → ∀ p ∈ riemannianBallOf H.metric o (2 * R),
-          ckErr H H'.metric 1 f j p < δ) →
+          LongTime.metricPullbackError H H'.metric 1 f j p < δ) →
         (∀ p ∈ riemannianBallOf H.metric o R,
           riemannianEDistOf H'.metric (e p) (f p) < ENNReal.ofReal θ) →
         (∀ p ∈ O, riemannianEDistOf H.metric p (e.symm (f p)) < ENNReal.ofReal ρ) ∧

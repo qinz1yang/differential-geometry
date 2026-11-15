@@ -30,7 +30,7 @@ private theorem central_sphere_edist_lt_of_round_edist_lt
       (nk.map (p, 0)) (nk.map (q, 0)) < ENNReal.ofReal (4 * r) := by
   obtain ⟨gamma, hstart, hend, hgamma, hlength⟩ :=
     exists_lt_of_edistOf_lt (roundMetric (E := ThreeSpace) (n := 2)) hpq
-  have hcyl : ContMDiffOn 𝓘(ℝ, ℝ) CylinderModel 1 (fun s => (gamma s, (0 : ℝ))) (Icc (0 : ℝ) 1) :=
+  have hcyl : ContMDiffOn 𝓘(ℝ, ℝ) Neck.CylinderModel 1 (fun s => (gamma s, (0 : ℝ))) (Icc (0 : ℝ) 1) :=
     hgamma.prodMk contMDiffOn_const
   have hinside : ∀ s ∈ Icc (0 : ℝ) 1,
       (gamma s, (0 : ℝ)) ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ := by

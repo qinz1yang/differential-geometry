@@ -78,7 +78,7 @@ theorem cover_event_of_lim {P : OrientedThreeStage.{u}} {g : P.Metric}
       (2 * (α i t)⁻¹) ⊆ sourceSlice (Ω i) t)
     (hck : ∀ i t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α i t)⁻¹⌉₊ →
       ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (α i t)⁻¹),
-        scaledPullbackMetricError (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t)
+        LongTime.metricPullbackError (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t)
     (hDone : ∀ w : ℝ, 0 < w → ∀ S : LatePointSequence F, IsWThickSequence S w →
       ¬ ∀ (i : Fin count) (R : ℝ), ∃ J : ℕ, ∀ j, J ≤ j → ∀ hj : start i ≤ (S.slices j).time,
         S.point j ∉ sliceCast (S.slices j) ''

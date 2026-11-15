@@ -38,7 +38,7 @@ theorem SpatialNeck.scalar_le_on_union_region
 
 theorem SpatialNeck.scalar_le_on_union_slab
     {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
-    (P : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞) {W V : Set M}
+    (P : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞) {W V : Set M}
     (hV : V = W ∪ P '' (univ ×ˢ Icc (0 : ℝ) 1)) (hp : p ∈ W)
     (hP : P '' (univ ×ˢ Icc (0 : ℝ) 1) ⊆ nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹))
     {B : ℝ} (hB : ∀ x ∈ W, metricScalarAt g x ≤ B) :

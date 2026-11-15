@@ -38,7 +38,7 @@ theorem exists_diagonal_basepoint_canonical_transport_with_compact_exterior
     (Phi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P rho)
     (Sm : SolutionOn (I := ThreeSpaceModel) (M := P.M) ancientTimeInterval) (hSm : IsSolutionOn Sm)
     [PreconnectedSpace P.M] (hcomplete : RiemannianMetricComplete (Sm.base.metric 0))
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ P.M)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, ThreeSpaceModel⟯ P.M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
       localPullMetric (Diffeomorph.pullbackMetricCross (Sm.base.metric t) d) cylinderDiagonalQuotientMap
         cylinderDiagonalQuotientMap_isLocalDiffeomorph =
@@ -149,7 +149,7 @@ theorem exists_diagonal_basepoint_canonical_transport_with_exterior_ball
     (Phi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P rho)
     (Sm : SolutionOn (I := ThreeSpaceModel) (M := P.M) ancientTimeInterval) (hSm : IsSolutionOn Sm)
     [PreconnectedSpace P.M] (hcomplete : RiemannianMetricComplete (Sm.base.metric 0))
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ P.M)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, ThreeSpaceModel⟯ P.M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
       localPullMetric (Diffeomorph.pullbackMetricCross (Sm.base.metric t) d) cylinderDiagonalQuotientMap
         cylinderDiagonalQuotientMap_isLocalDiffeomorph =
@@ -261,7 +261,7 @@ theorem exists_diagonal_basepoint_canonical_transport_with_projective_presentati
     (Phi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P rho)
     (Sm : SolutionOn (I := ThreeSpaceModel) (M := P.M) ancientTimeInterval) (hSm : IsSolutionOn Sm)
     [PreconnectedSpace P.M] (hcomplete : RiemannianMetricComplete (Sm.base.metric 0))
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ P.M)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, ThreeSpaceModel⟯ P.M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
       localPullMetric (Diffeomorph.pullbackMetricCross (Sm.base.metric t) d) cylinderDiagonalQuotientMap
         cylinderDiagonalQuotientMap_isLocalDiffeomorph =
@@ -342,7 +342,7 @@ theorem exists_diagonal_basepoint_canonical_transport_with_projective_presentati
       (Phi.partialDiffeomorph i).source := hUB.trans (interior_subset.trans hBi)
   have hL0 : 0 ≤ L := (abs_nonneg p.2).trans hpL.le
   have hL1 : 0 < L + 1 := add_pos_of_nonneg_of_pos hL0 zero_lt_one
-  obtain ⟨e, heSlab, pr, hpr, D, hD, heG⟩ := exists_projectivePresentation_of_diagonal_slab_and_exterior_ball
+  obtain ⟨e, heSlab, pr, hpr, D, hD, heG⟩ := Neck.exists_projectivePresentation_of_diagonal_slab_and_exterior_ball
     d (Phi.partialDiffeomorph i) hL1 hsource G hG hGo
   have htransport (z : Cylinder) :
       cap'.tubeMap z = Phi.map i (d (cylinderDiagonalQuotientMap (z.1, L + z.2))) := by

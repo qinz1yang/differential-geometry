@@ -83,7 +83,7 @@ theorem WindowedModelWitness.eventually_composed_minimizingArm_prefix_capture
     partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding
         riemannianClosedBallOf (L.S.base.metric 0) L.basepoint (4 * (A + 1)) ⊆ Psi.source ∧
         Psi L.basepoint = x (phi i) ∧
-        ∀ (a : MinimizingArm ((S (phi i)).base.metric (t (phi i))) (x (phi i)))
+        ∀ (a : Topology.ThreeManifold.MinimizingArm ((S (phi i)).base.metric (t (phi i))) (x (phi i)))
           (s : ℝ), s ∈ Icc 0 a.length →
           Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i))) * s ≤ A →
           ContinuousOn (fun v => Psi.symm (a.point v)) (Icc 0 s) ∧
@@ -155,7 +155,7 @@ theorem WindowedModelWitness.eventually_composed_minimizingArm_prefix_capture
     exact ⟨htarget, hinverse.symm ▸ hy, Psi.map_target' htarget, Psi.right_inv' htarget⟩
   have hcont :=
     Psi.symm.contMDiffOn_toFun.continuousOn.comp
-      ((DifferentialGeometry.Geometry.MinimizingArm.continuousOn_point a).mono (Icc_subset_Icc le_rfl hs.2))
+      ((Topology.ThreeManifold.MinimizingArm.continuousOn_point a).mono (Icc_subset_Icc le_rfl hs.2))
       (fun v hv => (hcaptured v hv).1)
   have hp : L.basepoint ∈ Psi.source := hsource (by
     change riemannianEDistOf (L.S.base.metric 0) L.basepoint L.basepoint ≤ _

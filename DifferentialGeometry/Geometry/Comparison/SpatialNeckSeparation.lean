@@ -44,7 +44,7 @@ private theorem exists_minimizingArm_of_isCompact_closedBall (g : SmoothRiemanni
     {x y : M} {ell r : ℝ} (hell : 0 < ell) (hy : ENNReal.ofReal ell ≤ riemannianEDistOf g x y)
     (hy' : riemannianEDistOf g x y < ENNReal.ofReal r)
     (hK : IsCompact (riemannianClosedBallOf g x r)) :
-    ∃ a : MinimizingArm g x, ell ≤ a.length ∧ a.point a.length = y ∧
+    ∃ a : Topology.ThreeManifold.MinimizingArm g x, ell ≤ a.length ∧ a.point a.length = y ∧
       riemannianEDistOf g x y = ENNReal.ofReal a.length ∧
       ∀ s ∈ Icc 0 a.length, riemannianEDistOf g x (a.point s) = ENNReal.ofReal s := by
   obtain ⟨γ, h0, h1, _, hmin⟩ :=
@@ -70,7 +70,7 @@ private theorem exists_minimizingArm_of_isCompact_closedBall (g : SmoothRiemanni
 
 omit [T2Space M] [SigmaCompactSpace M] in
 private theorem minimizingArm_edistOf_eq {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M}
-    (a : MinimizingArm g x) {y z : ℝ} (hy : y ∈ Icc (0 : ℝ) a.length)
+    (a : Topology.ThreeManifold.MinimizingArm g x) {y z : ℝ} (hy : y ∈ Icc (0 : ℝ) a.length)
     (hz : z ∈ Icc (0 : ℝ) a.length) :
     riemannianEDistOf g (a.point y) (a.point z) = ENNReal.ofReal |y - z| := by
   have hd : (riemannianEDistOf g (a.point y) (a.point z)).toReal = |y - z| :=
@@ -88,7 +88,7 @@ private theorem minimizingArm_edistOf_eq {g : SmoothRiemannianMetric ThreeSpaceM
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem minimizingArm_continuousOn_point {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M}
-    (a : MinimizingArm g x) : ContinuousOn a.point (Icc 0 a.length) := by
+    (a : Topology.ThreeManifold.MinimizingArm g x) : ContinuousOn a.point (Icc 0 a.length) := by
   let : RiemannianBundle (TangentSpace ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle ThreeSpace (TangentSpace ThreeSpaceModel : M → Type _) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
@@ -112,7 +112,7 @@ private theorem exists_arm_point_mem_side {g : SmoothRiemannianMetric ThreeSpace
     {y : M} (hyW : y ∈ W)
     (hy : ENNReal.ofReal (D / Real.sqrt (metricScalarAt g x)) ≤ riemannianEDistOf g x y)
     (hy' : riemannianEDistOf g x y < ENNReal.ofReal r) :
-    ∃ a : MinimizingArm g x, D / Real.sqrt (metricScalarAt g x) ≤ a.length ∧
+    ∃ a : Topology.ThreeManifold.MinimizingArm g x, D / Real.sqrt (metricScalarAt g x) ≤ a.length ∧
       a.point (D / Real.sqrt (metricScalarAt g x)) ∈ W ∧
       riemannianEDistOf g x (a.point (D / Real.sqrt (metricScalarAt g x))) =
         ENNReal.ofReal (D / Real.sqrt (metricScalarAt g x)) := by
@@ -159,7 +159,7 @@ theorem SpatialNeck.exists_minimizing_arms_of_locally_separating_central_sphere
     (hy' : riemannianEDistOf g x y < ENNReal.ofReal r)
     (hz : ENNReal.ofReal (D / Real.sqrt (metricScalarAt g x)) ≤ riemannianEDistOf g x z)
     (hz' : riemannianEDistOf g x z < ENNReal.ofReal r) :
-    ∃ (arms : Fin 2 → MinimizingArm g x) (ell : Fin 2 → ℝ),
+    ∃ (arms : Fin 2 → Topology.ThreeManifold.MinimizingArm g x) (ell : Fin 2 → ℝ),
       (∀ j, ell j ∈ Ioc 0 (arms j).length) ∧
       (∀ j, Real.sqrt (metricScalarAt g x) * ell j ∈ Icc D (2 * D)) ∧
       Real.pi / 2 ≤ comparisonAngle (ell 0) (ell 1)

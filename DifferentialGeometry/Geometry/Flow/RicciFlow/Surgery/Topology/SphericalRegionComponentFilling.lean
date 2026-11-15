@@ -190,7 +190,7 @@ theorem exists_smoothSphericalRegion_union_compact_exterior_component
   let _ : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
     (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
       (0 : ThreeSpace) (by norm_num : (0 : ℝ) ≤ 1))
-  let e : ι → PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder U ∞ := fun i =>
+  let e : ι → PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder U ∞ := fun i =>
     (((Diffeomorph.refl SphereModel (Sphere 2) ∞).prodCongr
       (DifferentialGeometry.Topology.translateDiffeomorph (level i))).toPartialDiffeomorph).trans
       (neck i).map
@@ -356,7 +356,7 @@ theorem exists_smoothSphericalRegion_of_spatial_neck_exterior_tolerance :
             c.toFun p = ((neck i.val).map (p.1, level i.val + σ * (p.2 : ℝ))).val ∧
             (c.toFun p ∈ S.region ↔ (p.2 : ℝ) ≤ 0) ∧
             (c.toFun p ∈ interior S.region ↔ (p.2 : ℝ) < 0) := by
-  obtain ⟨eta, heta, hbridge⟩ := exists_spatial_neck_compact_bridging_component_tolerance.{u, u}
+  obtain ⟨eta, heta, hbridge⟩ := Geometry.Neck.exists_spatial_neck_compact_bridging_component_tolerance.{u, u}
   refine ⟨eta, heta, ?_⟩
   intro eps heps P U _ g ι _ point neck level hlevel hdisjoint W hW hregular hfront
     A B hscalar hne hneck hsublevel

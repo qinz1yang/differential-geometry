@@ -954,7 +954,7 @@ theorem local_curvature_radius_gap_with_spatial_ceilings_of_canonical_depth_cros
                 ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
                 (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b)))))
     (hOpenF8J : canonicalDepthCrossingResidualWithSpatialCeilings F q records ε C1 C2 Ctime a₀ T₀ Qt Nf ζ Rn δ₀ m₀) :
-    localCurvatureRadiusGapWithWitnessCeiling F q (LongTime.p6FineEta ε) (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε))
+    ObservedHistory.localCurvatureRadiusGapWithSpatialCeilings F q (LongTime.p6FineEta ε) (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε))
       (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε))
       (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε)).toNNReal ε C1 C2 Ctime T₀ Qt := by
   obtain ⟨Phi, hPhi, hphi⟩ :=

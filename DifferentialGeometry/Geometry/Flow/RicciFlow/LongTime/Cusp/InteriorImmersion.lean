@@ -22,7 +22,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem smoothCutoff_eq_barrierProfile_cutoff (a r : ℝ) :
-    smoothCutoff a r = DifferentialGeometry.Geometry.Metric.BarrierProfile.cutoff a r :=
+    smoothCutoff a r = Metric.smoothCutoff a r :=
   rfl
 
 theorem canonicalPositiveDomainMetric_eq

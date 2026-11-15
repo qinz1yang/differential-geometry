@@ -31,7 +31,7 @@ theorem RealizedFiniteHorn.exists_original_source_local_ricci_flow_limit
           ∃ B : ℕ → ℝ, ∃ eta : ℝ, (∀ m, 0 ≤ B m) ∧ 0 < eta ∧
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
             ∀ H : RealizedFiniteHorn X.toFlowSequence,
-              ∀ ray : EndRay H.horn.endpoint, ∀ d : ℕ → ℝ, ∀ N : ℕ,
+              ∀ ray : Geometry.Neck.EndRay H.horn.endpoint, ∀ d : ℕ → ℝ, ∀ N : ℕ,
                 ∀ hQ : ∀ n, 1 ≤ metricScalarAt H.metric (ray.point (d (N + n))),
                   ∀ j : ℕ → ℕ, StrictMono j →
                     ∃ psi : ℕ → ℕ, StrictMono psi ∧ StrictMono (H.subseq ∘ j ∘ psi) ∧

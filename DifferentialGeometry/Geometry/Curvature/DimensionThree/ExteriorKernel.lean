@@ -42,7 +42,7 @@ private theorem pullback_musical_curvatureBivectorBasis
   rw [← Matrix.det_transpose]
   congr 1
   ext j k
-  change ⟪![b (bivectorIndex3 i).1, b (bivectorIndex3 i).2] j, b (v k)⟫ = _
+  change ⟪![b (Tensor.LinearAlgebra.bivectorIndex3 i).1, b (Tensor.LinearAlgebra.bivectorIndex3 i).2] j, b (v k)⟫ = _
   rw [hdual]
   fin_cases i <;> fin_cases j <;> exact b.inner_eq_ite _ _
 
@@ -100,11 +100,11 @@ theorem curvatureOperatorPairingAt_pullback_musical
     rw [curvatureBivectorBasis_apply, curvatureBivectorBasis_apply,
       exteriorPower.inner_traceNormalizedCurvatureEndomorphism_ιMulti]
     change 2 * (C : Tensor04At (I := I) (M := M) x)
-        (vec4 (ι (b (bivectorIndex3 i).1)) (ι (b (bivectorIndex3 i).2))
-          (ι (b (bivectorIndex3 j).2)) (ι (b (bivectorIndex3 j).1))) =
+        (vec4 (ι (b (Tensor.LinearAlgebra.bivectorIndex3 i).1)) (ι (b (Tensor.LinearAlgebra.bivectorIndex3 i).2))
+          (ι (b (Tensor.LinearAlgebra.bivectorIndex3 j).2)) (ι (b (Tensor.LinearAlgebra.bivectorIndex3 j).1))) =
       2 * (C : Tensor04At (I := I) (M := M) x)
-        (fun k => ι (![b (bivectorIndex3 i).1, b (bivectorIndex3 i).2,
-          b (bivectorIndex3 j).2, b (bivectorIndex3 j).1] k))
+        (fun k => ι (![b (Tensor.LinearAlgebra.bivectorIndex3 i).1, b (Tensor.LinearAlgebra.bivectorIndex3 i).2,
+          b (Tensor.LinearAlgebra.bivectorIndex3 j).2, b (Tensor.LinearAlgebra.bivectorIndex3 j).1] k))
     congr 2
     ext k
     fin_cases k <;> rfl

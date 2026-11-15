@@ -57,7 +57,7 @@ theorem exists_neckAlternatives_of_survivor_maps :
             ENNReal.ofReal (max (2 * |C1|) C2 / Real.sqrt (metricScalarAt (h s) z))) ∨
         ∀ y ∈ connectedComponent z,
           metricScalarAt (h s) y ≤ max (2 * |C1|) C2 * metricScalarAt (h s) z := by
-  obtain ⟨D, hD, hcore⟩ := exists_neckAlternatives_localPull_of_metric_lower.{u}
+  obtain ⟨D, hD, hcore⟩ := Geometry.Neck.exists_neckAlternatives_localPull_of_metric_lower.{u}
   refine ⟨D, hD, ?_⟩
   intro H t R θ t₀ qs qW L hR eps C1 C2 hqs hL W h a ha f hf hinj hp hwit s hs hst₀ hreg z
     hcpt hlower hz hsmall

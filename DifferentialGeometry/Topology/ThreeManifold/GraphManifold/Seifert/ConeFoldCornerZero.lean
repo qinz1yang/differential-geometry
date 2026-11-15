@@ -716,13 +716,14 @@ theorem det_fderiv_cornerZero_ne_zero (hθ : σ.θ₂ = 0) {a b : ℝ} (hab : a 
     have hF' : HasFDerivAt (σ.angleHole a b) (fderiv ℝ (σ.angleHole a b) z)
         (z + ((0 : ℝ) : ℂ) * z) := by simpa using hΘd.hasFDerivAt
     exact hF'.comp_hasDerivAt 0 hl
-  have hdet := det_fderiv_polar (c := 3 / 2) (S := coneProfile σ.constK) (ρ := cuspZeroHeight)
+  have hdet := Analysis.det_fderiv_polar (c := 3 / 2) (S := coneProfile σ.constK) (ρ := cuspZeroHeight)
     (Θ := σ.angleHole a b) (V := 4 * z ^ 2) (N := z) hS hρd hΘd hγ (horoCurve_zero z) hργ hDd
     hρN hΘN
   have hfun : (fun u => (3 / 2 : ℂ) + ((coneProfile σ.constK (cuspZeroHeight u) : ℝ) : ℂ) *
       exp ((σ.angleHole a b u : ℂ) * I)) = σ.cornerZero a b := rfl
   rw [hfun] at hdet
   intro h0
+  simp only [ContinuousLinearMap.det] at h0
   rw [h0, zero_mul] at hdet
   have hS0 := σ.holeModulus_pos z
   have hS' : 0 < 4 * σ.constK * cuspZeroHeight z / (cuspZeroHeight z ^ 2 + σ.constK) ^ 2 := by

@@ -58,7 +58,7 @@ theorem metricPullbackError_eq_metricDerivNorm (g : SmoothRiemannianMetric (𝓡
     metricPullbackError H g c f j x =
       metricDerivNorm j (pullbackRestrict H (scaleMetric c hc g) f U hF hinj)
         (H.metric.restrictOpen U) (H.metric.restrictOpen U) x := by
-  have e1 : metricPullbackError H g c f j x = ckErr H g c f j x := rfl
+  have e1 : metricPullbackError H g c f j x = LongTime.metricPullbackError H g c f j x := rfl
   rw [e1, ckErr_eq_scale H g c hc, ckErr_one_eq_raw]
   exact Geometry.Metric.Pullback.rawNorm_eq_metricDerivNorm (scaleMetric c hc g) H.metric f U hF hinj j x
 

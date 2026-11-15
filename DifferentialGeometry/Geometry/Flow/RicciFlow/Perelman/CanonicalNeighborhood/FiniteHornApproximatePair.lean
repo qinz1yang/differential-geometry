@@ -19,12 +19,12 @@ variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_approximate_pair_depth :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ outer : ℕ, ∃ (target middle : ℕ) (D : ℝ),
         0 < D ∧ closure (H.subend target) ⊆ H.subend middle ∧
         closure (H.subend middle) ⊆ H.subend outer ∧
         (∀ x : W, dist (x : UniformSpace.Completion W) H.endpoint < D → x ∈ H.subend target) ∧
-        ∀ (a : Fin 2 → EndRay H.endpoint) (r : Fin 2 → ℝ),
+        ∀ (a : Fin 2 → Geometry.Neck.EndRay H.endpoint) (r : Fin 2 → ℝ),
           (∀ k, 0 < r k) → (∀ k, r k < min (a k).length D) → ∀ eps : ℝ, 0 < eps →
           ∃ (p : W) (arm : Fin 2 → ℝ → W) (length : Fin 2 → ℝ),
             dist (p : UniformSpace.Completion W) H.endpoint < eps ∧ p ∈ H.subend target ∧
@@ -46,7 +46,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_approximate_
   intro g H hdepth outer
   obtain ⟨target, middle, htarget, hmiddle, harmpair⟩ := harmpairs g H hdepth outer
   obtain ⟨d, hd, hsub⟩ := Geometry.Neck.FiniteHorn.finiteHorn_two_arm_subsequence_eq_endRay g H
-  obtain ⟨delta, hdelta, hball⟩ := finiteHorn_ball_subset_subend g H target
+  obtain ⟨delta, hdelta, hball⟩ := Geometry.Neck.FiniteHorn.finiteHorn_ball_subset_subend g H target
   let D : ℝ := min d delta
   have hD : 0 < D := lt_min hd hdelta
   have hcapture (x : W) (hx : dist (x : UniformSpace.Completion W) H.endpoint < D) :
@@ -115,14 +115,14 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_approximate_
 
 omit [SigmaCompactSpace W] in
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_approximate_pair_of_endRay_dist_lt_sum
-    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
-    (hsave : ∀ a b : EndRay H.endpoint,
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+    (hsave : ∀ a b : Geometry.Neck.EndRay H.endpoint,
       dist (a.point a.length) (b.point b.length) < a.length + b.length) :
     ∀ outer : ℕ, ∃ (target middle : ℕ) (D : ℝ),
         0 < D ∧ closure (H.subend target) ⊆ H.subend middle ∧
         closure (H.subend middle) ⊆ H.subend outer ∧
         (∀ x : W, dist (x : UniformSpace.Completion W) H.endpoint < D → x ∈ H.subend target) ∧
-        ∀ (a : Fin 2 → EndRay H.endpoint) (r : Fin 2 → ℝ),
+        ∀ (a : Fin 2 → Geometry.Neck.EndRay H.endpoint) (r : Fin 2 → ℝ),
           (∀ k, 0 < r k) → (∀ k, r k < min (a k).length D) → ∀ eps : ℝ, 0 < eps →
           ∃ (p : W) (arm : Fin 2 → ℝ → W) (length : Fin 2 → ℝ),
             dist (p : UniformSpace.Completion W) H.endpoint < eps ∧ p ∈ H.subend target ∧
@@ -149,7 +149,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_approxim
   obtain ⟨target, middle, htarget, hmiddle, harmpair⟩ :=
     Geometry.Neck.FiniteHorn.finiteHorn_common_arms_of_endRay_dist_lt_sum g H hsave outer
   obtain ⟨d, hd, hsub⟩ := Geometry.Neck.FiniteHorn.finiteHorn_two_arm_subsequence_eq_endRay g H
-  obtain ⟨delta, hdelta, hball⟩ := finiteHorn_ball_subset_subend g H target
+  obtain ⟨delta, hdelta, hball⟩ := Geometry.Neck.FiniteHorn.finiteHorn_ball_subset_subend g H target
   let D : ℝ := min d delta
   have hD : 0 < D := lt_min hd hdelta
   have hcapture (x : W) (hx : dist (x : UniformSpace.Completion W) H.endpoint < D) :

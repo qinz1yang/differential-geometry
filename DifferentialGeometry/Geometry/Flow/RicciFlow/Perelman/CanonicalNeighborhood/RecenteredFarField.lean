@@ -327,7 +327,7 @@ theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
         Real.sqrt B * D + 1
     rw [DifferentialGeometry.RicciFlow.parabolicSolution_metric]
     simp only [DifferentialGeometry.RicciFlow.parabolicTime_zero]
-    rw [metricDistance_scaleMetric]
+    rw [Geometry.Neck.metricDistance_scaleMetric]
     nlinarith [Real.sqrt_nonneg B, hwy n]
   have hscal : C < (termFn n).S.scalar 0 (y n) := by
     change C < (DifferentialGeometry.RicciFlow.parabolicSolution ((X n).term (i n)).S

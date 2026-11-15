@@ -35,7 +35,7 @@ theorem deriv_hornHeightProfile (delta : ℝ) :
   rw [mul_one] at h
   exact h
 
-def conformalCylinderMetric (delta : ℝ) : SmoothRiemannianMetric CylinderModel Cylinder :=
+def conformalCylinderMetric (delta : ℝ) : SmoothRiemannianMetric Neck.CylinderModel Cylinder :=
   conformalMetricOfContDiff (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))
     (fun y : Cylinder => hornHeightProfile delta y.2)
     ((contDiff_hornHeightProfile delta).contMDiff.comp contMDiff_snd)

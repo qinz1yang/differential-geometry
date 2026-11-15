@@ -33,7 +33,7 @@ private theorem removedBand_disjoint_boundarySphere (b : T.Boundary) :
 
 theorem closedBand_subset_or_capCore_union_cylinder_cutting_side
     {K : Set M} (cap : CapCore K) (b : T.Boundary)
-    (R : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
+    (R : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)
     (hR : univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source)
     (hRzero : ∀ q : Sphere 2, R (q, 0) = T.boundarySphere b q)
     (hinter : R '' (univ ×ˢ Icc (0 : ℝ) 1) ∩
@@ -140,7 +140,7 @@ private theorem spatial_cap_or_whole_with_domain_of_not_spatial_neck
 theorem capCore_cutting_side_or_captured_band_or_whole_of_stopped_cylinder
     {J : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := M) J)
     {eps C1 C2 t : ℝ} (heps : eps ≤ 1 / 8646)
-    (b : T.Boundary) (R : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
+    (b : T.Boundary) (R : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)
     (hR : univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source)
     (hRzero : ∀ q : Sphere 2, R (q, 0) = T.boundarySphere b q)
     (hinter : R '' (univ ×ˢ Icc (0 : ℝ) 1) ∩
@@ -202,7 +202,7 @@ variable {M Q D N : Type*} [TopologicalSpace M] [TopologicalSpace Q]
 theorem cylinder_subset_image_compl_retainedCore
     (b : E.tubes.Boundary) (q₀ : Sphere 2)
     (hb : E.tubes.coreBoundarySphere b q₀ ∉ E.retainedCore)
-    (R : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
+    (R : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)
     (hR : univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source)
     (hRzero : ∀ q : Sphere 2, R (q, 0) = E.tubes.boundarySphere b q)
     (hinter : R '' (univ ×ˢ Icc (0 : ℝ) 1) ∩
@@ -327,7 +327,7 @@ theorem exists_late_capCore_cutting_side_or_whole_of_stopped_cylinder
       ∀ t ∈ Ioo d (H.time i.succ), ∀ eps C1 C2 : ℝ, eps ≤ 1 / 8646 →
         ∀ b : (H.event i).transition.trace.tubes.Boundary,
           ¬ (H.event i).RetainedBoundary b →
-          ∀ R : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder (H.stage i.castSucc).Carrier ∞,
+          ∀ R : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder (H.stage i.castSucc).Carrier ∞,
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source →
             (∀ q : Sphere 2, R (q, 0) = (H.event i).transition.trace.tubes.boundarySphere b q) →
             R '' (univ ×ˢ Icc (0 : ℝ) 1) ∩
@@ -486,7 +486,7 @@ theorem exists_late_capCore_cutting_side_or_whole_of_stopped_cylinder_of_cutting
       ∀ t ∈ Ioo d (H.time i.succ), ∀ eps C1 C2 : ℝ, eps ≤ 1 / 8646 → C2 ≤ C →
         ∀ b : (H.event i).transition.trace.tubes.Boundary,
           ¬ (H.event i).RetainedBoundary b →
-          ∀ R : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder (H.stage i.castSucc).Carrier ∞,
+          ∀ R : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder (H.stage i.castSucc).Carrier ∞,
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source →
             (∀ q : Sphere 2, R (q, 0) = (H.event i).transition.trace.tubes.boundarySphere b q) →
             R '' (univ ×ˢ Icc (0 : ℝ) 1) ∩
@@ -548,7 +548,7 @@ theorem exists_late_capCore_cutting_side_of_spatial_cap_of_cutting_scale
       ∀ t ∈ Ioo d (H.time i.succ), ∀ eps : ℝ, eps ≤ 1 / 8646 →
         ∀ b : (H.event i).transition.trace.tubes.Boundary,
           ¬ (H.event i).RetainedBoundary b →
-          ∀ R : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder (H.stage i.castSucc).Carrier ∞,
+          ∀ R : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder (H.stage i.castSucc).Carrier ∞,
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source →
             (∀ q : Sphere 2, R (q, 0) = (H.event i).transition.trace.tubes.boundarySphere b q) →
             R '' (univ ×ˢ Icc (0 : ℝ) 1) ∩
@@ -630,7 +630,7 @@ theorem exists_late_capCore_cutting_side_of_stopped_cylinder_of_cutting_scale
       ∀ t ∈ Ioo d (H.time i.succ), ∀ eps C1 C2 : ℝ, eps ≤ 1 / 8646 → C2 ≤ C →
         ∀ b : (H.event i).transition.trace.tubes.Boundary,
           ¬ (H.event i).RetainedBoundary b →
-          ∀ R : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder (H.stage i.castSucc).Carrier ∞,
+          ∀ R : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder (H.stage i.castSucc).Carrier ∞,
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source →
             (∀ q : Sphere 2, R (q, 0) = (H.event i).transition.trace.tubes.boundarySphere b q) →
             R '' (univ ×ˢ Icc (0 : ℝ) 1) ∩

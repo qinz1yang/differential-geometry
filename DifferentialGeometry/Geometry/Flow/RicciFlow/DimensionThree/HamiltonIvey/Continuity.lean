@@ -109,8 +109,8 @@ private theorem normSq0S_eq_four_mul_matrixNormSq_of_frame
     normSq0S (I := I) g x 4 (A : Tensor04At (I := I) (M := M) x) =
       4 * ‖matrixToEuclidean (fun i j : Fin 3 =>
         tensor04StandardAt (I := I) (M := M) (A : Tensor04At (I := I) (M := M) x)
-          (e (bivectorIndex3 i).1) (e (bivectorIndex3 i).2)
-          (e (bivectorIndex3 j).2) (e (bivectorIndex3 j).1))‖ ^ 2 := by
+          (e (Tensor.LinearAlgebra.bivectorIndex3 i).1) (e (Tensor.LinearAlgebra.bivectorIndex3 i).2)
+          (e (Tensor.LinearAlgebra.bivectorIndex3 j).2) (e (Tensor.LinearAlgebra.bivectorIndex3 j).1))‖ ^ 2 := by
   classical
   have hli : LinearIndependent ℝ e := by
     rw [Fintype.linearIndependent_iff]
@@ -145,8 +145,8 @@ private theorem normSq0S_eq_four_mul_matrixNormSq_of_frame
         (A : Tensor04At (I := I) (M := M) x) =
       fun i j : Fin 3 =>
       tensor04StandardAt (I := I) (M := M) (A : Tensor04At (I := I) (M := M) x)
-        (e (bivectorIndex3 i).1) (e (bivectorIndex3 i).2)
-        (e (bivectorIndex3 j).2) (e (bivectorIndex3 j).1) := by
+        (e (Tensor.LinearAlgebra.bivectorIndex3 i).1) (e (Tensor.LinearAlgebra.bivectorIndex3 i).2)
+        (e (Tensor.LinearAlgebra.bivectorIndex3 j).2) (e (Tensor.LinearAlgebra.bivectorIndex3 j).1) := by
     ext i j
     simp [hbasis_eq]
   rw [normSq0S]
@@ -154,20 +154,20 @@ private theorem normSq0S_eq_four_mul_matrixNormSq_of_frame
   rw [hmat]
   rw [show inner ℝ (matrixToEuclidean (fun i j : Fin 3 =>
         tensor04StandardAt (I := I) (M := M) (A : Tensor04At (I := I) (M := M) x)
-          (e (bivectorIndex3 i).1) (e (bivectorIndex3 i).2)
-          (e (bivectorIndex3 j).2) (e (bivectorIndex3 j).1)))
+          (e (Tensor.LinearAlgebra.bivectorIndex3 i).1) (e (Tensor.LinearAlgebra.bivectorIndex3 i).2)
+          (e (Tensor.LinearAlgebra.bivectorIndex3 j).2) (e (Tensor.LinearAlgebra.bivectorIndex3 j).1)))
       (matrixToEuclidean (fun i j : Fin 3 =>
         tensor04StandardAt (I := I) (M := M) (A : Tensor04At (I := I) (M := M) x)
-          (e (bivectorIndex3 i).1) (e (bivectorIndex3 i).2)
-          (e (bivectorIndex3 j).2) (e (bivectorIndex3 j).1))) =
+          (e (Tensor.LinearAlgebra.bivectorIndex3 i).1) (e (Tensor.LinearAlgebra.bivectorIndex3 i).2)
+          (e (Tensor.LinearAlgebra.bivectorIndex3 j).2) (e (Tensor.LinearAlgebra.bivectorIndex3 j).1))) =
       ‖matrixToEuclidean (fun i j : Fin 3 =>
         tensor04StandardAt (I := I) (M := M) (A : Tensor04At (I := I) (M := M) x)
-          (e (bivectorIndex3 i).1) (e (bivectorIndex3 i).2)
-          (e (bivectorIndex3 j).2) (e (bivectorIndex3 j).1))‖ ^ 2 by
+          (e (Tensor.LinearAlgebra.bivectorIndex3 i).1) (e (Tensor.LinearAlgebra.bivectorIndex3 i).2)
+          (e (Tensor.LinearAlgebra.bivectorIndex3 j).2) (e (Tensor.LinearAlgebra.bivectorIndex3 j).1))‖ ^ 2 by
     rw [norm_sq_eq_re_inner (𝕜 := ℝ) (matrixToEuclidean (fun i j : Fin 3 =>
         tensor04StandardAt (I := I) (M := M) (A : Tensor04At (I := I) (M := M) x)
-          (e (bivectorIndex3 i).1) (e (bivectorIndex3 i).2)
-          (e (bivectorIndex3 j).2) (e (bivectorIndex3 j).1)))]
+          (e (Tensor.LinearAlgebra.bivectorIndex3 i).1) (e (Tensor.LinearAlgebra.bivectorIndex3 i).2)
+          (e (Tensor.LinearAlgebra.bivectorIndex3 j).2) (e (Tensor.LinearAlgebra.bivectorIndex3 j).1)))]
     simp]
 
 omit [SigmaCompactSpace M] in
@@ -286,38 +286,38 @@ private lemma normSq0S_rm04_continuousOn_local
   have hentry : ∀ a b : Fin 3,
       ContinuousOn (fun q : ℝ × M =>
         tensor04StandardAt (I := I) (M := M) (S.base.rm04 q.1 q.2)
-          (e (bivectorIndex3 a).1 q) (e (bivectorIndex3 a).2 q)
-          (e (bivectorIndex3 b).2 q) (e (bivectorIndex3 b).1 q))
+          (e (Tensor.LinearAlgebra.bivectorIndex3 a).1 q) (e (Tensor.LinearAlgebra.bivectorIndex3 a).2 q)
+          (e (Tensor.LinearAlgebra.bivectorIndex3 b).2 q) (e (Tensor.LinearAlgebra.bivectorIndex3 b).1 q))
         (Set.Icc 0 T ×ˢ U) := by
     intro a b
-    exact hentry4 (bivectorIndex3 a).1 (bivectorIndex3 a).2 (bivectorIndex3 b).2 (bivectorIndex3
+    exact hentry4 (Tensor.LinearAlgebra.bivectorIndex3 a).1 (Tensor.LinearAlgebra.bivectorIndex3 a).2 (Tensor.LinearAlgebra.bivectorIndex3 b).2 (Tensor.LinearAlgebra.bivectorIndex3
       b).1
   have hmat : ContinuousOn (fun q : ℝ × M =>
       matrixToEuclidean (fun i j : Fin 3 =>
         tensor04StandardAt (I := I) (M := M) (S.base.rm04 q.1 q.2)
-          (e (bivectorIndex3 i).1 q) (e (bivectorIndex3 i).2 q)
-          (e (bivectorIndex3 j).2 q) (e (bivectorIndex3 j).1 q)))
+          (e (Tensor.LinearAlgebra.bivectorIndex3 i).1 q) (e (Tensor.LinearAlgebra.bivectorIndex3 i).2 q)
+          (e (Tensor.LinearAlgebra.bivectorIndex3 j).2 q) (e (Tensor.LinearAlgebra.bivectorIndex3 j).1 q)))
       (Set.Icc 0 T ×ˢ U) := by
     have hfun : ContinuousOn (fun q : ℝ × M =>
         fun ij : Fin 3 × Fin 3 =>
         tensor04StandardAt (I := I) (M := M) (S.base.rm04 q.1 q.2)
-          (e (bivectorIndex3 ij.1).1 q) (e (bivectorIndex3 ij.1).2 q)
-          (e (bivectorIndex3 ij.2).2 q) (e (bivectorIndex3 ij.2).1 q))
+          (e (Tensor.LinearAlgebra.bivectorIndex3 ij.1).1 q) (e (Tensor.LinearAlgebra.bivectorIndex3 ij.1).2 q)
+          (e (Tensor.LinearAlgebra.bivectorIndex3 ij.2).2 q) (e (Tensor.LinearAlgebra.bivectorIndex3 ij.2).1 q))
         (Set.Icc 0 T ×ˢ U) := by
       rw [continuousOn_iff_continuous_domRestrict]
       exact continuous_pi (by
         intro ij
         change Continuous ((Set.Icc 0 T ×ˢ U).domRestrict fun q : ℝ × M =>
           tensor04StandardAt (I := I) (M := M) (S.base.rm04 q.1 q.2)
-            (e (bivectorIndex3 ij.1).1 q) (e (bivectorIndex3 ij.1).2 q)
-            (e (bivectorIndex3 ij.2).2 q) (e (bivectorIndex3 ij.2).1 q))
+            (e (Tensor.LinearAlgebra.bivectorIndex3 ij.1).1 q) (e (Tensor.LinearAlgebra.bivectorIndex3 ij.1).2 q)
+            (e (Tensor.LinearAlgebra.bivectorIndex3 ij.2).2 q) (e (Tensor.LinearAlgebra.bivectorIndex3 ij.2).1 q))
         exact continuousOn_iff_continuous_domRestrict.mp (hentry ij.1 ij.2))
     exact (PiLp.continuous_toLp (p := 2) (β := fun _ : Fin 3 × Fin 3 => ℝ)).comp_continuousOn hfun
   have hnorm_cont : ContinuousOn (fun q : ℝ × M =>
       4 * ‖matrixToEuclidean (fun i j : Fin 3 =>
         tensor04StandardAt (I := I) (M := M) (S.base.rm04 q.1 q.2)
-          (e (bivectorIndex3 i).1 q) (e (bivectorIndex3 i).2 q)
-          (e (bivectorIndex3 j).2 q) (e (bivectorIndex3 j).1 q))‖ ^ 2)
+          (e (Tensor.LinearAlgebra.bivectorIndex3 i).1 q) (e (Tensor.LinearAlgebra.bivectorIndex3 i).2 q)
+          (e (Tensor.LinearAlgebra.bivectorIndex3 j).2 q) (e (Tensor.LinearAlgebra.bivectorIndex3 j).1 q))‖ ^ 2)
       (Set.Icc 0 T ×ˢ U) :=
     continuousOn_const.mul (hmat.norm.pow 2)
   refine hnorm_cont.congr ?_
@@ -481,8 +481,8 @@ private theorem intrinsicFiberInfDist_eq_two_mul_matrixInfDist
     intrinsicFiberInfDist hT S basisAt iota K q.1 q.2 =
       2 * Metric.infDist (matrixToEuclidean (fun i j : Fin 3 =>
           tensor04StandardAt (I := I) (M := M) (uhlenbeckPulledRm04At S basisAt iota q.1 q.2)
-            (basisAt q.2 (bivectorIndex3 i).1) (basisAt q.2 (bivectorIndex3 i).2)
-            (basisAt q.2 (bivectorIndex3 j).2) (basisAt q.2 (bivectorIndex3 j).1)))
+            (basisAt q.2 (Tensor.LinearAlgebra.bivectorIndex3 i).1) (basisAt q.2 (Tensor.LinearAlgebra.bivectorIndex3 i).2)
+            (basisAt q.2 (Tensor.LinearAlgebra.bivectorIndex3 j).2) (basisAt q.2 (Tensor.LinearAlgebra.bivectorIndex3 j).1)))
         (hamiltonIveyConvexMatrixRegionEuclidean K q.1) := by
   let : InnerProductSpace.Core ℝ (Tensor04At (I := I) (M := M) q.2) :=
     (tensor0SMetricData (I := I) (S.base.metric 0) q.2 4).toCore
@@ -498,8 +498,8 @@ private theorem intrinsicFiberInfDist_eq_two_mul_matrixInfDist
       (fiberHamiltonIveyRegion basisAt K q.1 q.2) =
     2 * Metric.infDist (matrixToEuclidean (fun i j : Fin 3 =>
         tensor04StandardAt (I := I) (M := M) (uhlenbeckPulledRm04At S basisAt iota q.1 q.2)
-          (basisAt q.2 (bivectorIndex3 i).1) (basisAt q.2 (bivectorIndex3 i).2)
-          (basisAt q.2 (bivectorIndex3 j).2) (basisAt q.2 (bivectorIndex3 j).1)))
+          (basisAt q.2 (Tensor.LinearAlgebra.bivectorIndex3 i).1) (basisAt q.2 (Tensor.LinearAlgebra.bivectorIndex3 i).2)
+          (basisAt q.2 (Tensor.LinearAlgebra.bivectorIndex3 j).2) (basisAt q.2 (Tensor.LinearAlgebra.bivectorIndex3 j).1)))
       (hamiltonIveyConvexMatrixRegionEuclidean K q.1)
   have hqτ : 0 ≤ q.1 := hq.1.1
   have hm : uhlenbeckPulledRm04At S basisAt iota q.1 q.2 ∈
@@ -539,10 +539,10 @@ private noncomputable def flowFrameOperatorMatrix
     (α : M) (q : ℝ × M) : Matrix (Fin 3) (Fin 3) ℝ :=
   fun i j =>
     tensor04StandardAt (I := I) (M := M) (S.base.rm04 q.1 q.2)
-      (intrinsicFlowFrame (I := I) (S.base.metric q.1) hdim α q (bivectorIndex3 i).1)
-      (intrinsicFlowFrame (I := I) (S.base.metric q.1) hdim α q (bivectorIndex3 i).2)
-      (intrinsicFlowFrame (I := I) (S.base.metric q.1) hdim α q (bivectorIndex3 j).2)
-      (intrinsicFlowFrame (I := I) (S.base.metric q.1) hdim α q (bivectorIndex3 j).1)
+      (intrinsicFlowFrame (I := I) (S.base.metric q.1) hdim α q (Tensor.LinearAlgebra.bivectorIndex3 i).1)
+      (intrinsicFlowFrame (I := I) (S.base.metric q.1) hdim α q (Tensor.LinearAlgebra.bivectorIndex3 i).2)
+      (intrinsicFlowFrame (I := I) (S.base.metric q.1) hdim α q (Tensor.LinearAlgebra.bivectorIndex3 j).2)
+      (intrinsicFlowFrame (I := I) (S.base.metric q.1) hdim α q (Tensor.LinearAlgebra.bivectorIndex3 j).1)
 
 omit [SigmaCompactSpace M] in
 private theorem intrinsicFiberInfDist_eq_two_mul_flowFrameMatrixInfDist
@@ -628,10 +628,10 @@ private theorem intrinsicFiberInfDist_eq_two_mul_flowFrameMatrixInfDist
     have hmatrix : (fun i j =>
         tensor04StandardAt (I := I) (M := M)
           (uhlenbeckPulledRm04At S basisAt iota q.1 q.2)
-          ((basisAt q.2) (bivectorIndex3 i).1)
-            ((basisAt q.2) (bivectorIndex3 i).2)
-            ((basisAt q.2) (bivectorIndex3 j).2)
-            ((basisAt q.2) (bivectorIndex3 j).1)) =
+          ((basisAt q.2) (Tensor.LinearAlgebra.bivectorIndex3 i).1)
+            ((basisAt q.2) (Tensor.LinearAlgebra.bivectorIndex3 i).2)
+            ((basisAt q.2) (Tensor.LinearAlgebra.bivectorIndex3 j).2)
+            ((basisAt q.2) (Tensor.LinearAlgebra.bivectorIndex3 j).1)) =
       tensor04CurvatureOperatorMatrixAt (I := I) (basisAt q.2)
         (uhlenbeckPulledRm04At S basisAt iota q.1 q.2) := by
       ext i j
@@ -768,14 +768,14 @@ private lemma flowFrameOperatorMatrix_continuousOn_local
   have hmat_local : ContinuousOn (fun q : ℝ × M =>
       matrixToEuclidean (fun i j : Fin 3 =>
         tensor04StandardAt (I := I) (M := M) (S.base.rm04 q.1 q.2)
-          (e (bivectorIndex3 i).1 q) (e (bivectorIndex3 i).2 q)
-          (e (bivectorIndex3 j).2 q) (e (bivectorIndex3 j).1 q)))
+          (e (Tensor.LinearAlgebra.bivectorIndex3 i).1 q) (e (Tensor.LinearAlgebra.bivectorIndex3 i).2 q)
+          (e (Tensor.LinearAlgebra.bivectorIndex3 j).2 q) (e (Tensor.LinearAlgebra.bivectorIndex3 j).1 q)))
       (Set.Icc 0 T ×ˢ U) := by
     have hfun : ContinuousOn (fun q : ℝ × M =>
         fun ij : Fin 3 × Fin 3 =>
         tensor04StandardAt (I := I) (M := M) (S.base.rm04 q.1 q.2)
-          (e (bivectorIndex3 ij.1).1 q) (e (bivectorIndex3 ij.1).2 q)
-          (e (bivectorIndex3 ij.2).2 q) (e (bivectorIndex3 ij.2).1 q))
+          (e (Tensor.LinearAlgebra.bivectorIndex3 ij.1).1 q) (e (Tensor.LinearAlgebra.bivectorIndex3 ij.1).2 q)
+          (e (Tensor.LinearAlgebra.bivectorIndex3 ij.2).2 q) (e (Tensor.LinearAlgebra.bivectorIndex3 ij.2).1 q))
         (Set.Icc 0 T ×ˢ U) := by
       rw [continuousOn_iff_continuous_domRestrict]
       let P := {q : ℝ × M // q ∈ Set.Icc 0 T ×ˢ U}
@@ -783,11 +783,11 @@ private lemma flowFrameOperatorMatrix_continuousOn_local
         intro ij
         change Continuous ((Set.Icc 0 T ×ˢ U).domRestrict fun q : ℝ × M =>
           tensor04StandardAt (I := I) (M := M) (S.base.rm04 q.1 q.2)
-            (e (bivectorIndex3 ij.1).1 q) (e (bivectorIndex3 ij.1).2 q)
-            (e (bivectorIndex3 ij.2).2 q) (e (bivectorIndex3 ij.2).1 q))
+            (e (Tensor.LinearAlgebra.bivectorIndex3 ij.1).1 q) (e (Tensor.LinearAlgebra.bivectorIndex3 ij.1).2 q)
+            (e (Tensor.LinearAlgebra.bivectorIndex3 ij.2).2 q) (e (Tensor.LinearAlgebra.bivectorIndex3 ij.2).1 q))
         exact continuousOn_iff_continuous_domRestrict.mp
-          (hentry4 (bivectorIndex3 ij.1).1 (bivectorIndex3 ij.1).2
-            (bivectorIndex3 ij.2).2 (bivectorIndex3 ij.2).1))
+          (hentry4 (Tensor.LinearAlgebra.bivectorIndex3 ij.1).1 (Tensor.LinearAlgebra.bivectorIndex3 ij.1).2
+            (Tensor.LinearAlgebra.bivectorIndex3 ij.2).2 (Tensor.LinearAlgebra.bivectorIndex3 ij.2).1))
     exact (PiLp.continuous_toLp (p := 2) (β := fun _ : Fin 3 × Fin 3 => ℝ)).comp_continuousOn hfun
   refine hmat_local.congr ?_
   intro q hq

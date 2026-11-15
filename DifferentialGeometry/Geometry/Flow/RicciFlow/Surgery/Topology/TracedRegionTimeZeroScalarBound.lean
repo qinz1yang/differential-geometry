@@ -42,17 +42,19 @@ theorem closedBall_one_subset_of_ball_eq {M : Type*} [TopologicalSpace M]
         (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by push_cast; linarith)
 
 open Perelman.CanonicalNeighborhood.FiniteHorn (neckModelTolerance
-  exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives) in
+) in
+open DifferentialGeometry.Geometry.Neck (exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives)
 def crossingNeckAccuracy : ℝ :=
   neckModelTolerance
-    (min ((exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives.{u}).choose /
+    (min ((Geometry.Neck.exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives.{u}).choose /
       2) (1 / 44))
 
 open Perelman.CanonicalNeighborhood.FiniteHorn (neckModelTolerance_pos
-  exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives) in
+) in
+open DifferentialGeometry.Geometry.Neck (exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives)
 theorem crossingNeckAccuracy_pos : 0 < crossingNeckAccuracy.{u} :=
   neckModelTolerance_pos (lt_min (half_pos
-    (exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives.{u}).choose_spec.1)
+    (Geometry.Neck.exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives.{u}).choose_spec.1)
     (by norm_num))
 
 section LimitPullback
@@ -100,10 +102,11 @@ namespace ObservedHistory
 
 open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialNeck SpatialCanonicalWitness
   neckModelTolerance neckModelTolerance_le
-  exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives
-  neck_alternatives_of_local_flow_limit_at_shifted_times
   monotone_and_cover_of_riemannianBallOf_eq
-  tendsto_metricDerivNormSupOn_localPull_shifted_to_zero_of_time_lipschitz)
+)
+open DifferentialGeometry.Geometry.Neck (exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives)
+open DifferentialGeometry.CheegerGromovCompactness (neck_alternatives_of_local_flow_limit_at_shifted_times)
+open DifferentialGeometry.CheegerGromovCompactness (tendsto_metricDerivNormSupOn_localPull_shifted_to_zero_of_time_lipschitz)
 
 attribute [local instance] CheegerGromovCompactness.PointedRiemannianManifold.topology
   CheegerGromovCompactness.PointedRiemannianManifold.charted
@@ -223,8 +226,8 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule
     rw [← Real.exp_nat_mul]
     norm_num
   obtain ⟨hη₀, hslice⟩ :=
-    (exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives.{u}).choose_spec
-  let η₀ := (exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives.{u}).choose
+    (Geometry.Neck.exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives.{u}).choose_spec
+  let η₀ := (Geometry.Neck.exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives.{u}).choose
   let alpha := min (η₀ / 2) (1 / 44)
   have halpha : 0 < alpha := lt_min (half_pos hη₀) (by norm_num)
   have h2α : 2 * alpha ≤ η₀ := by
@@ -241,10 +244,10 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule
     (neckModelTolerance_le alpha).trans_lt (by linarith only [halpha, hsmall2])
   have hεα : eps ≤ neckModelTolerance alpha := heps
   obtain ⟨C', hC'⟩ := hslice P.metric hcompl hcone h2α (by
-    refine neck_alternatives_of_local_flow_limit_at_shifted_times halpha hsmall2 hf F Cd hcan
+    refine CheegerGromovCompactness.neck_alternatives_of_local_flow_limit_at_shifted_times halpha hsmall2 hf F Cd hcan
       hPc hconn hV hVF hφF (G := fun _ => P.metric) hψ₁ (σ := fun _ => σ₀)
       (fun _ _ k _ K' hK' p η hη =>
-        (tendsto_metricDerivNormSupOn_localPull_shifted_to_zero_of_time_lipschitz hf F Cd hcan
+        (CheegerGromovCompactness.tendsto_metricDerivNormSupOn_localPull_shifted_to_zero_of_time_lipschitz hf F Cd hcan
           hPc hV hφF hψ₁ hconv0 hβτ hlip hσ₀ (fun m => (hσ₀E m).1) k K' hK' p hη).imp
           fun _ hj i hi => (hj i hi).imp fun _ hb =>
             ⟨⟨le_trans (neg_le_neg (le_trans (hβτle k) ((hτ1 k).trans (by

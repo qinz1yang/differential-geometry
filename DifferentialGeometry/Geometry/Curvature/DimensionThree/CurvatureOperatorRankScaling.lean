@@ -44,8 +44,8 @@ private theorem curvatureOperatorMatrixAt_scaleMetric
   simp only [curvatureOperatorMatrixAt, Module.Basis.isUnitSMul_apply,
     tensor04StandardAt]
   have hv := metricRm04At_scaleMetric_inv_sqrt_smul c hc g x
-    (vec4 (b (bivectorIndex3 i).1) (b (bivectorIndex3 i).2)
-      (b (bivectorIndex3 j).2) (b (bivectorIndex3 j).1))
+    (vec4 (b (Tensor.LinearAlgebra.bivectorIndex3 i).1) (b (Tensor.LinearAlgebra.bivectorIndex3 i).2)
+      (b (Tensor.LinearAlgebra.bivectorIndex3 j).2) (b (Tensor.LinearAlgebra.bivectorIndex3 j).1))
   convert hv using 1 <;> congr 1
   ext k
   fin_cases k <;> rfl

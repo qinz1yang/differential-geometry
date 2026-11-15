@@ -91,7 +91,7 @@ private theorem exists_spatial_neck_complement_retraction_tolerance :
             ∃ f : M → M, ContinuousOn f V ∧ f x = x ∧
               f '' V ⊆ V \ ⋃ i, (nk i).map '' (univ ×ˢ Ioo (a i - 1 / 100) (a i + 1 / 100)) ∧
               EqOn f id Kᶜ ∧ IsCompact K := by
-  obtain ⟨eta₀, heta₀, hcomponent⟩ := exists_spatial_neck_complement_half_collar_tolerance.{u, v}
+  obtain ⟨eta₀, heta₀, hcomponent⟩ := Geometry.Neck.exists_spatial_neck_complement_half_collar_tolerance.{u, v}
   obtain ⟨eta₁, heta₁, hseparate⟩ := exists_spatial_neck_disjoint_half_collars_tolerance.{u}
   obtain ⟨eta₂, heta₂, hcover⟩ := exists_spatial_neck_half_collar_cover_tolerance.{u, v}
   refine ⟨min eta₀ (min eta₁ eta₂), lt_min heta₀ (lt_min heta₁ heta₂), ?_⟩
@@ -276,7 +276,7 @@ theorem exists_finite_disjoint_spatial_neck_barriers_tolerance :
                 IsCompact (closure V) ∧
                 closure V ⊆ closure W ∪ ⋃ i ∈ t, (nk i).map '' (univ ×ˢ Icc (-4 : ℝ) 4) := by
   obtain ⟨eta₀, heta₀, hselect⟩ :=
-    exists_finite_disjoint_spatial_neck_spheres_tolerance_of_error.{u, v} (1 / 100) (by norm_num)
+    Geometry.Neck.exists_finite_disjoint_spatial_neck_spheres_tolerance_of_error.{u, v} (1 / 100) (by norm_num)
   obtain ⟨eta₁, heta₁, hretract⟩ := exists_spatial_neck_complement_retraction_tolerance.{u, v}
   refine ⟨min eta₀ eta₁, lt_min heta₀ heta₁, ?_⟩
   intro eps heps M _ _ _ _ g ι p nk a s ha A P hA hcompact

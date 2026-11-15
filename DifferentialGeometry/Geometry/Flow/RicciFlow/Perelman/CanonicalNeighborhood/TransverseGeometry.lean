@@ -23,7 +23,7 @@ structure TransversePath (p z : M) (sphere : Set M) where
   continuous : ContinuousOn curve (Set.Icc 0 1)
   start : curve 0 = p
   finish : curve 1 = z
-  collar : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞
+  collar : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞
   collar_domain : Set.univ ×ˢ Set.Icc (-1) 1 ⊆ collar.source
   central_eq : sphere = collar '' (Set.univ ×ˢ ({0} : Set ℝ))
   crossings : Finset ℝ

@@ -89,7 +89,7 @@ theorem SpatialNeck.exists_of_restrictOpen
     ext z
     change (z ∈ nk.map.source ∧ nk.map z ∈ (univ : Set U)) ↔ z ∈ nk.map.source
     simp only [mem_univ, and_true]
-  have hder (z : Cylinder) : mfderiv CylinderModel ThreeSpaceModel F z = mfderiv CylinderModel ThreeSpaceModel nk.map z :=
+  have hder (z : Cylinder) : mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel F z = mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map z :=
     mfderiv_subtypeVal_comp nk.map z
   have hscalar : metricScalarAt (g.restrictOpen U) p = metricScalarAt g (p : M) :=
     metricScalarAt_restrictOpen g U p

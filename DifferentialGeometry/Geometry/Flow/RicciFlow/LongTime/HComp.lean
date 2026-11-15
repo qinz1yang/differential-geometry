@@ -48,7 +48,7 @@ theorem hComp {P : OrientedThreeStage.{u}} {g : P.Metric}
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U ∧
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) ∧
           ∀ k : ℕ, k ≤ n' + 1 → ∀ p ∈ riemannianClosedBallOf H.metric H.basepoint ξ⁻¹,
-            ckErr H H'.metric 1 f k p < ξ / 3 := by
+            LongTime.metricPullbackError H H'.metric 1 f k p < ξ / 3 := by
   intro ξ n' hξ
   have hξi : 0 < ξ⁻¹ := inv_pos.mpr hξ
   have hR₁ : (0 : ℝ) < ξ⁻¹ + 1 := by linarith

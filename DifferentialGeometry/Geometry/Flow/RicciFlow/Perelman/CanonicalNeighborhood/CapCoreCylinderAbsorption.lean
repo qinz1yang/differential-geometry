@@ -81,7 +81,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 theorem CapCore.subset_or_nonempty_union_cylinder_of_frontier
     {K : Set M} (cap : CapCore K)
-    (A : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
+    (A : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)
     (hA : univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source)
     (hfront : frontier K = range (fun q : Sphere 2 => A (q,1))) :
     A '' (univ ×ˢ Icc (0 : ℝ) 1) ⊆ K ∨
@@ -161,7 +161,7 @@ theorem CapCore.subset_or_nonempty_union_cylinder_of_frontier
       (by simpa only [hT0] using hdis) with hsub | ⟨hinter,_,hunion,_⟩
   · exact Or.inl hsub
   · right
-    let D : Cylinder ≃ₘ⟮CylinderModel,CylinderModel⟯ Cylinder :=
+    let D : Cylinder ≃ₘ⟮Geometry.Neck.CylinderModel,Geometry.Neck.CylinderModel⟯ Cylinder :=
       Diffeomorph.fiberwiseAffine (fun _ => (1:ℝ)) (fun _ => (-1:ℝ))
         contMDiff_const contMDiff_const (fun _ => by norm_num)
     let B := D.toPartialDiffeomorph.trans A

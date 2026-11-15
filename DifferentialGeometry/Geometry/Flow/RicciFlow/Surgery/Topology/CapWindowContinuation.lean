@@ -64,8 +64,8 @@ theorem exists_scalar_derivative_bounds_of_scaled_localPull_witness :
               Real.sqrt ((Gk.flow.base.metric t).inner (Φ z) v v) := by
   obtain ⟨Bf, hBf, hmodel⟩ := exists_universal_normalized_ancient_curvature_bounds.{0}
   set K := Real.sqrt (Bf 2)
-  set B : ℝ := windowedShiConstant K 0 ^ 2 + windowedShiConstant K 1 ^ 2 +
-    windowedShiConstant K 2 ^ 2 with hBdef
+  set B : ℝ := Geometry.Neck.windowedShiConstant K 0 ^ 2 + Geometry.Neck.windowedShiConstant K 1 ^ 2 +
+    Geometry.Neck.windowedShiConstant K 2 ^ 2 with hBdef
   have hB : 0 ≤ B := by positivity
   set n : ℝ := (Module.finrank ℝ ThreeSpace : ℝ)
   refine ⟨(n ^ 6 * Real.sqrt B + 2 * n ^ 4 * B) / 1 ^ 2 +
@@ -95,9 +95,9 @@ theorem exists_scalar_derivative_bounds_of_scaled_localPull_witness :
     have h' : curvDerivNormSq j (Gk.flow.base.metric t) (Φ z) =
         q ^ (j + 2) * curvDerivNormSq j (S.base.metric T) z := by
       rw [h, ← mul_assoc, ← mul_pow, mul_inv_cancel₀ hq.ne', one_pow, one_mul]
-    have hKj : windowedShiConstant K j ^ 2 ≤ B := by
-      interval_cases j <;> simp only [hBdef] <;> nlinarith [sq_nonneg (windowedShiConstant K 0),
-        sq_nonneg (windowedShiConstant K 1), sq_nonneg (windowedShiConstant K 2)]
+    have hKj : Geometry.Neck.windowedShiConstant K j ^ 2 ≤ B := by
+      interval_cases j <;> simp only [hBdef] <;> nlinarith [sq_nonneg (Geometry.Neck.windowedShiConstant K 0),
+        sq_nonneg (Geometry.Neck.windowedShiConstant K 1), sq_nonneg (Geometry.Neck.windowedShiConstant K 2)]
     rw [h', hRq, mul_pow, mul_assoc, show j + 2 = 2 + j by ring]
     refine mul_le_mul_of_nonneg_left (hS'.trans ?_) (by positivity)
     exact mul_le_mul_of_nonneg_left hKj (by positivity)

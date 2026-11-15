@@ -20,13 +20,13 @@ variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W]
 
 theorem finite_horn_two_scale_lower_bound {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : FiniteHorn g) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
+    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Tendsto d atTop (nhds 0)) :
     ∃ c : ℝ, 0 < c ∧ ∀ᶠ i in atTop,
       c ≤ metricScalarAt g (ray.point (d i)) * d i ^ 2 := by
   obtain ⟨c, hc, hlower⟩ := H.curvature_distance_lower
-  obtain ⟨delta, hdelta, hball⟩ := finiteHorn_ball_subset_subend g H 0
+  obtain ⟨delta, hdelta, hball⟩ := Geometry.Neck.FiniteHorn.finiteHorn_ball_subset_subend g H 0
   refine ⟨c, hc, ?_⟩
   filter_upwards [(tendsto_order.1 hzero).2 delta hdelta] with i hi
   have hmem : ray.point (d i) ∈ H.subend 0 := by
@@ -36,7 +36,7 @@ theorem finite_horn_two_scale_lower_bound {g : SmoothRiemannianMetric ThreeSpace
   simpa only [ray.radial (d i) (hd i)] using hlower (ray.point (d i)) hmem
 
 theorem finite_horn_two_scale_comparison_of_upper_bound {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : FiniteHorn g) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
+    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Tendsto d atTop (nhds 0))
     (hupper : ∃ C : ℝ, 0 < C ∧ ∀ᶠ i in atTop,

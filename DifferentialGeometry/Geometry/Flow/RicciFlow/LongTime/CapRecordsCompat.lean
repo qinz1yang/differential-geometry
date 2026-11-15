@@ -26,7 +26,7 @@ def compatibleUpgradedCapRecords (Hp : DifferentialGeometry.RicciFlow.LongTime.A
     (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex),
     p.delta = Hp.parameters.delta → p.neckRadius = Hp.parameters.neckRadius →
     p.fixed = Hp.parameters.fixed → p.recenterConstant = Hp.parameters.recenterConstant →
-    linkedCanonicalWindow_O2 (R.static b) →
+    LongTime.linkedCanonicalWindow (R.static b) →
     ∃ (n : ℕ) (i : Fin (F.tower.history n).eventCount)
       (b' : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex),
       (F.tower.history n).time i.succ = (sliceHistory F s).time j.succ ∧
@@ -41,7 +41,7 @@ theorem capScale_facts (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSur
         (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex),
         p.delta = Hp.parameters.delta → p.neckRadius = Hp.parameters.neckRadius →
         p.fixed = Hp.parameters.fixed → p.recenterConstant = Hp.parameters.recenterConstant →
-        linkedCanonicalWindow_O2 (R.static b) → T ≤ s.time →
+        LongTime.linkedCanonicalWindow (R.static b) → T ≤ s.time →
         ∀ θ : ℝ, 0 < θ → θ * Ccmp ≤ 1 →
         s.time - (sliceHistory F s).time j.succ ≤ θ * ((R.static b).neck.scale)⁻¹ →
         (sliceHistory F s).time j.succ ≤ s.time →

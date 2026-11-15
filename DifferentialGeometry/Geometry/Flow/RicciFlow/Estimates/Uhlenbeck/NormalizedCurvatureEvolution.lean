@@ -40,11 +40,11 @@ theorem riemann_pullback_trace_normalized_components_hasDerivWithinAt_of_ricci_o
     (b : Module.Basis (Fin 3) ℝ (V x))
     (horth : ∀ i j, h (b i) (b j) = delta3 i j) (i j : Fin 3) :
     let m : Fin 4 → Fin 3 :=
-      ![(bivectorIndex3 i).1, (bivectorIndex3 i).2,
-        (bivectorIndex3 j).2, (bivectorIndex3 j).1]
+      ![(Tensor.LinearAlgebra.bivectorIndex3 i).1, (Tensor.LinearAlgebra.bivectorIndex3 i).2,
+        (Tensor.LinearAlgebra.bivectorIndex3 j).2, (Tensor.LinearAlgebra.bivectorIndex3 j).1]
     let A := fun p q => 2 * S.base.rm04 t x
-      (vec4 (ι t x (b (bivectorIndex3 p).1)) (ι t x (b (bivectorIndex3 p).2))
-        (ι t x (b (bivectorIndex3 q).2)) (ι t x (b (bivectorIndex3 q).1)))
+      (vec4 (ι t x (b (Tensor.LinearAlgebra.bivectorIndex3 p).1)) (ι t x (b (Tensor.LinearAlgebra.bivectorIndex3 p).2))
+        (ι t x (b (Tensor.LinearAlgebra.bivectorIndex3 q).2)) (ι t x (b (Tensor.LinearAlgebra.bivectorIndex3 q).1)))
     HasDerivWithinAt (fun s => 2 * S.base.rm04 s x (fun q => ι s x (b (m q))))
       (2 * (rawBundleConnLap (S.family.metric t)
           (CovariantDerivative.multilinear
@@ -78,8 +78,8 @@ theorem riemann_pullback_trace_normalized_components_hasDerivWithinAt_of_ricci_o
     intro i j
     simp [horth, delta3]
   let m : Fin 4 → Fin 3 :=
-    ![(bivectorIndex3 i).1, (bivectorIndex3 i).2,
-      (bivectorIndex3 j).2, (bivectorIndex3 j).1]
+    ![(Tensor.LinearAlgebra.bivectorIndex3 i).1, (Tensor.LinearAlgebra.bivectorIndex3 i).2,
+      (Tensor.LinearAlgebra.bivectorIndex3 j).2, (Tensor.LinearAlgebra.bivectorIndex3 j).1]
   have hd := (riemann_pullback_components_hasDerivWithinAt_laplacian_of_ricci_ode
     S hS t ι hι x hode h hmetric b delta3 hinv m).const_mul 2
   have hreaction := curvatureOperatorReaction3_apply_eq_negative_b_comp R hR i j

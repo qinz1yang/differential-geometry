@@ -29,7 +29,7 @@ theorem exists_good_point_buffered_bounds_for_normalized_sequences
           (i : ℕ) (t : ℝ), t ∈ Icc (-X.depth i) 0 → ∀ x : (X.term i).M,
           2 ≤ (X.term i).S.scalar t x →
           Nonempty (BufferedCanonical (X.term i).S alpha C H x t) ∧
-          ∀ a b : MinimizingArm ((X.term i).S.base.metric t) x, ∀ s v : ℝ,
+          ∀ a b : Topology.ThreeManifold.MinimizingArm ((X.term i).S.base.metric t) x, ∀ s v : ℝ,
             s ∈ Set.Ioc 0 a.length → v ∈ Set.Ioc 0 b.length →
             Real.sqrt ((X.term i).S.scalar t x) * s ∈ Set.Icc Lmin Lmax →
             Real.sqrt ((X.term i).S.scalar t x) * v ∈ Set.Icc Lmin Lmax →

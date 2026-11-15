@@ -42,7 +42,7 @@ theorem hbirth
         pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
         32 * (Dcap + 1) + 2 ≤ pp.modelRadius →
         pp.modelAccuracy ≤ εFr → 4 ≤ pp.modelOrder →
-        (∀ i hi b, linkedCanonicalWindow_O2 ((records i hi).static b)) →
+        (∀ i hi b, LongTime.linkedCanonicalWindow ((records i hi).static b)) →
       ∀ (j : Fin (sliceHistory F s).eventCount)
         (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ),
         ∀ y ∈ frontier (range ((sliceHistory F s).toHistory.event j).oldOutput),
@@ -68,7 +68,7 @@ theorem hbirth
         pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
         32 * (Dcap + 1) + 2 ≤ pp.modelRadius →
         pp.modelAccuracy ≤ εH → 4 ≤ pp.modelOrder →
-        (∀ i hi b, linkedCanonicalWindow_O2 ((records i hi).static b)) →
+        (∀ i hi b, LongTime.linkedCanonicalWindow ((records i hi).static b)) →
       ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ → ρ ≤ bH * Real.sqrt s.time →
         (∃ n, ∃ i : Fin (F.tower.history n).eventCount, ∃ h,
           (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time ∧
@@ -130,7 +130,7 @@ theorem hshift
         pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
         32 * (Dcap + 1) + 2 ≤ pp.modelRadius →
         pp.modelAccuracy ≤ εFr → 4 ≤ pp.modelOrder →
-        (∀ i hi b, linkedCanonicalWindow_O2 ((records i hi).static b)) →
+        (∀ i hi b, LongTime.linkedCanonicalWindow ((records i hi).static b)) →
       ∀ (j : Fin (sliceHistory F s).eventCount)
         (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ),
         ∀ y ∈ frontier (range ((sliceHistory F s).toHistory.event j).oldOutput),
@@ -156,7 +156,7 @@ theorem hshift
         pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
         32 * (Dcap + 1) + 2 ≤ pp.modelRadius →
         pp.modelAccuracy ≤ εH → 4 ≤ pp.modelOrder →
-        (∀ i hi b, linkedCanonicalWindow_O2 ((records i hi).static b)) →
+        (∀ i hi b, LongTime.linkedCanonicalWindow ((records i hi).static b)) →
       ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ → ρ ≤ bH * Real.sqrt s.time →
         (∃ n, ∃ i : Fin (F.tower.history n).eventCount, ∃ h,
           (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time ∧
@@ -218,7 +218,7 @@ theorem cap_scale_shift_forty_of_survival
         pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
         32 * (Dcap + 1) + 2 ≤ pp.modelRadius →
         pp.modelAccuracy ≤ εFr → 4 ≤ pp.modelOrder →
-        (∀ i hi b, linkedCanonicalWindow_O2 ((records i hi).static b)) →
+        (∀ i hi b, LongTime.linkedCanonicalWindow ((records i hi).static b)) →
       ∀ (j : Fin (sliceHistory F s).eventCount)
         (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ),
         ∀ y ∈ frontier (range ((sliceHistory F s).toHistory.event j).oldOutput),
@@ -244,7 +244,7 @@ theorem cap_scale_shift_forty_of_survival
         pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
         32 * (Dcap + 1) + 2 ≤ pp.modelRadius →
         pp.modelAccuracy ≤ εH → 4 ≤ pp.modelOrder →
-        (∀ i hi b, linkedCanonicalWindow_O2 ((records i hi).static b)) →
+        (∀ i hi b, LongTime.linkedCanonicalWindow ((records i hi).static b)) →
       ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ → ρ ≤ bH * Real.sqrt s.time →
         (∃ n, ∃ i : Fin (F.tower.history n).eventCount, ∃ h,
           (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time ∧
@@ -306,7 +306,7 @@ theorem hTSwired
         pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
         32 * (Dcap + 1) + 2 ≤ pp.modelRadius →
         pp.modelAccuracy ≤ εFr → 4 ≤ pp.modelOrder →
-        (∀ i hi b, linkedCanonicalWindow_O2 ((records i hi).static b)) →
+        (∀ i hi b, LongTime.linkedCanonicalWindow ((records i hi).static b)) →
       ∀ (j : Fin (sliceHistory F s).eventCount)
         (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ),
         ∀ y ∈ frontier (range ((sliceHistory F s).toHistory.event j).oldOutput),
@@ -326,7 +326,7 @@ theorem hTSwired
         pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
         32 * (Dcap + 1) + 2 ≤ pp.modelRadius →
         pp.modelAccuracy ≤ εT → 4 ≤ pp.modelOrder →
-        (∀ i hi b, linkedCanonicalWindow_O2 ((records i hi).static b)) →
+        (∀ i hi b, LongTime.linkedCanonicalWindow ((records i hi).static b)) →
       ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ → ρ ≤ bS * Real.sqrt s.time →
         (∃ n, ∃ i : Fin (F.tower.history n).eventCount, ∃ h,
           (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time ∧
@@ -378,7 +378,7 @@ theorem traced_region_of_trace_and_ball
         pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
         32 * (Dcap + 1) + 2 ≤ pp.modelRadius →
         pp.modelAccuracy ≤ εFr → 4 ≤ pp.modelOrder →
-        (∀ i hi b, linkedCanonicalWindow_O2 ((records i hi).static b)) →
+        (∀ i hi b, LongTime.linkedCanonicalWindow ((records i hi).static b)) →
       ∀ (j : Fin (sliceHistory F s).eventCount)
         (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ),
         ∀ y ∈ frontier (range ((sliceHistory F s).toHistory.event j).oldOutput),
@@ -395,7 +395,7 @@ theorem traced_region_of_trace_and_ball
         pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
         32 * (Dcap + 1) + 2 ≤ pp.modelRadius →
         pp.modelAccuracy ≤ εc → 4 ≤ pp.modelOrder →
-        (∀ i hi b, linkedCanonicalWindow_O2 ((records i hi).static b)) →
+        (∀ i hi b, LongTime.linkedCanonicalWindow ((records i hi).static b)) →
       ∀ (j : Fin (sliceHistory F s).eventCount)
         (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ)
         (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex) (z : Manifold.ThreeBall),
@@ -414,7 +414,7 @@ theorem traced_region_of_trace_and_ball
             pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
             32 * (Dcap + 1) + 2 ≤ pp.modelRadius →
             pp.modelAccuracy ≤ εF → 4 ≤ pp.modelOrder →
-            (∀ i hi b, linkedCanonicalWindow_O2 ((records i hi).static b)) →
+            (∀ i hi b, LongTime.linkedCanonicalWindow ((records i hi).static b)) →
           ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ → ρ ≤ bF * Real.sqrt s.time →
             (∃ n, ∃ i : Fin (F.tower.history n).eventCount, ∃ h,
               (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time ∧
@@ -471,7 +471,7 @@ theorem isTracedRegion_of_no_cap_window_at_high_scalar
         pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
         32 * (Dcap + 1) + 2 ≤ pp.modelRadius →
         pp.modelAccuracy ≤ εFr → 4 ≤ pp.modelOrder →
-        (∀ i hi b, linkedCanonicalWindow_O2 ((records i hi).static b)) →
+        (∀ i hi b, LongTime.linkedCanonicalWindow ((records i hi).static b)) →
       ∀ (j : Fin (sliceHistory F s).eventCount)
         (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ),
         ∀ y ∈ frontier (range ((sliceHistory F s).toHistory.event j).oldOutput),
@@ -488,7 +488,7 @@ theorem isTracedRegion_of_no_cap_window_at_high_scalar
         pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
         32 * (Dcap + 1) + 2 ≤ pp.modelRadius →
         pp.modelAccuracy ≤ εc → 4 ≤ pp.modelOrder →
-        (∀ i hi b, linkedCanonicalWindow_O2 ((records i hi).static b)) →
+        (∀ i hi b, LongTime.linkedCanonicalWindow ((records i hi).static b)) →
       ∀ (j : Fin (sliceHistory F s).eventCount)
         (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ)
         (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex) (z : Manifold.ThreeBall),
@@ -507,7 +507,7 @@ theorem isTracedRegion_of_no_cap_window_at_high_scalar
         pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
         32 * (Dcap + 1) + 2 ≤ pp.modelRadius →
         pp.modelAccuracy ≤ ε₀ → 4 ≤ pp.modelOrder →
-        (∀ i hi b, linkedCanonicalWindow_O2 ((records i hi).static b)) →
+        (∀ i hi b, LongTime.linkedCanonicalWindow ((records i hi).static b)) →
       ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ → ρ ≤ b * Real.sqrt s.time →
         (∃ n, ∃ i : Fin (F.tower.history n).eventCount, ∃ h,
           (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time ∧

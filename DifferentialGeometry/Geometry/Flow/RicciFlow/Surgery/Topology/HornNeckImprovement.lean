@@ -262,7 +262,7 @@ theorem exists_strongNeck_threshold_of_minimizing_arms
           (B : Perelman.FlowMetricBall G.flow τ),
           t - theta / G.flow.scalar t x ≤ τ → (τ : ℝ) ≤ t → B.radius ≤ rho →
             B.IsParabolicallyRmControlled → B.IsKappaNoncollapsed kappa) →
-        ∀ (arms : Fin 2 → MinimizingArm (G.flow.base.metric t) x) (ell : Fin 2 → ℝ),
+        ∀ (arms : Fin 2 → Topology.ThreeManifold.MinimizingArm (G.flow.base.metric t) x) (ell : Fin 2 → ℝ),
           (∀ j, ell j ∈ Ioc 0 (arms j).length) →
           (∀ j, Real.sqrt (G.flow.scalar t x) * ell j ∈ Icc D (2 * D)) →
           angle ≤ comparisonAngle (ell 0) (ell 1)
@@ -280,7 +280,7 @@ theorem exists_strongNeck_threshold_of_minimizing_arms
   choose Q th hQ hth hW using hthr
   by_contra hno
   have key : ∀ i : ℕ, ∃ (P : OrientedThreeStage.{u}) (a s : ℝ) (G : P.IncomingSlab a s)
-      (x : P.Carrier) (t : ℝ) (arms : Fin 2 → MinimizingArm (G.flow.base.metric t) x)
+      (x : P.Carrier) (t : ℝ) (arms : Fin 2 → Topology.ThreeManifold.MinimizingArm (G.flow.base.metric t) x)
       (ell : Fin 2 → ℝ),
       OrientedWitness G.flow P.orientation (eps i) (kappa / modelNoncollapseFactor) x t ∧
       (∀ j, ell j ∈ Ioc 0 (arms j).length) ∧

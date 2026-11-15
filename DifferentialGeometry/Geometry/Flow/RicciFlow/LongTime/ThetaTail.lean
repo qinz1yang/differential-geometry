@@ -67,7 +67,7 @@ def eightRadiusDriverResidualWithEventTimeNeckSeparation
 theorem theta_bound_of_cutoff_residual_estimate {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ}
     {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ} {Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ} {m₀ : ℝ≥0 → ℕ → ℕ} {a₀ : ℝ}
-    (h : driverCoreResidual F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀) :
+    (h : ObservedHistory.driverResidualFromSpatialWitnessCeiling F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀) :
     driverResidualWithEventTimeNeckSeparation F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ :=
   ⟨h.1, fun records hfine ha₀ hHI hδ => timeDerivativeDriverResidualEstimateWithEventTimeNeckSeparation_of_timeDerivativeDriverResidualEstimate (h.2 records hfine ha₀ hHI hδ)⟩
 

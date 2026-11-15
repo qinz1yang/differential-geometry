@@ -226,7 +226,7 @@ private theorem StrongNeck.comparison_jet_zero_contDiffOn
     (hslab : Icc (parabolicTime t (S.scalar t x) a) t ⊆ D.carrier)
     (hreg : Ioo (parabolicTime t (S.scalar t x) a) t ⊆ D.regular)
     (y : Cylinder) (hy : y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹)
-    (v : Fin 2 → TangentSpace CylinderModel y) :
+    (v : Fin 2 → TangentSpace Geometry.Neck.CylinderModel y) :
     ContDiffOn ℝ ∞ (fun s => nk.comparison.jet 0 s y v) (Icc c 0) := by
   let Q : ℝ := S.scalar t x
   have hQ : 0 < Q := nk.Q_pos
@@ -237,7 +237,7 @@ private theorem StrongNeck.comparison_jet_zero_contDiffOn
     dsimp only [parabolicTime]
     have hh := div_neg_of_neg_of_pos hc hQ
     linarith
-  let w : Fin 2 → TangentSpace ThreeSpaceModel (nk.map y) := fun j => mfderiv CylinderModel ThreeSpaceModel nk.map y (v j)
+  let w : Fin 2 → TangentSpace ThreeSpaceModel (nk.map y) := fun j => mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map y (v j)
   have hsource0 := (tensor0SEvalCLM (I := ThreeSpaceModel) (x := nk.map y) w).contDiff.comp_contDiffOn
     (metricTensor_contDiffOn_time S hS htac hct hslab hreg (nk.map y))
   have htime : ContDiff ℝ ∞ (parabolicTime t Q) :=
@@ -281,7 +281,7 @@ private theorem StrongNeck.comparison_jet_zero_contDiffWithinAt
     (hreg : ∀ s ∈ Ioo (-1 : ℝ) 0, parabolicTime t (S.scalar t x) s ∈ D.regular)
     {s : ℝ} (hs : s ∈ Ioc (-1 : ℝ) 0)
     (y : Cylinder) (hy : y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹)
-    (v : Fin 2 → TangentSpace CylinderModel y) :
+    (v : Fin 2 → TangentSpace Geometry.Neck.CylinderModel y) :
     ContDiffWithinAt ℝ ∞ (fun r => nk.comparison.jet 0 r y v) (Icc (-1 : ℝ) 0) s := by
   let Q : ℝ := S.scalar t x
   let c : ℝ := (-1 + s) / 2
@@ -322,7 +322,7 @@ theorem StrongNeck.comparison_jet_contDiffWithinAt
     (hreg : ∀ s ∈ Ioo (-1 : ℝ) 0, parabolicTime t (S.scalar t x) s ∈ D.regular)
     (q : ℕ) {s : ℝ} (hs : s ∈ Ioc (-1 : ℝ) 0)
     (y : Cylinder) (hy : y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹)
-    (v : Fin 2 → TangentSpace CylinderModel y) :
+    (v : Fin 2 → TangentSpace Geometry.Neck.CylinderModel y) :
     ContDiffWithinAt ℝ ∞ (fun r => nk.comparison.jet q r y v) (Icc (-1 : ℝ) 0) s := by
   have hset (r : ℝ) (hr : r ∈ Ioc (-1 : ℝ) 0) :
       Ioc (-1 : ℝ) 0 =ᶠ[𝓝 r] Icc (-1 : ℝ) 0 := by
@@ -347,7 +347,7 @@ theorem StrongNeck.hasDerivWithinAt_comparison_jet
     (hreg : ∀ s ∈ Ioo (-1 : ℝ) 0, parabolicTime t (S.scalar t x) s ∈ D.regular)
     (q : ℕ) {s : ℝ} (hs : s ∈ Ioc (-1 : ℝ) 0)
     (y : Cylinder) (hy : y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹)
-    (v : Fin 2 → TangentSpace CylinderModel y) :
+    (v : Fin 2 → TangentSpace Geometry.Neck.CylinderModel y) :
     HasDerivWithinAt (fun r => nk.comparison.jet q r y v)
       (nk.comparison.jet (q + 1) s y v) (Icc (-1 : ℝ) 0) s := by
   rw [nk.comparison.jet_succ q s ⟨hs.1.le, hs.2⟩ y hy v]
@@ -358,7 +358,7 @@ theorem StrongNeck.comparison_jet_contDiffOn_of_ancient
     {S : SolutionOn (I := ThreeSpaceModel) (M := M) ancientTimeInterval} (hS : IsSolutionOn S)
     {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S eps x t)
     (q : ℕ) (y : Cylinder) (hy : y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹)
-    (v : Fin 2 → TangentSpace CylinderModel y) :
+    (v : Fin 2 → TangentSpace Geometry.Neck.CylinderModel y) :
     ContDiffOn ℝ ∞ (fun s => nk.comparison.jet q s y v) (Icc (-1 : ℝ) 0) := by
   have ht : t ≤ 0 := nk.time_domain
     ⟨sub_le_self _ (inv_nonneg.mpr nk.Q_pos.le), le_rfl⟩
@@ -375,7 +375,7 @@ theorem StrongNeck.hasDerivWithinAt_comparison_jet_of_ancient
     {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S eps x t)
     (q : ℕ) {s : ℝ} (hs : s ∈ Icc (-1 : ℝ) 0)
     (y : Cylinder) (hy : y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹)
-    (v : Fin 2 → TangentSpace CylinderModel y) :
+    (v : Fin 2 → TangentSpace Geometry.Neck.CylinderModel y) :
     HasDerivWithinAt (fun r => nk.comparison.jet q r y v)
       (nk.comparison.jet (q + 1) s y v) (Icc (-1 : ℝ) 0) s := by
   rw [nk.comparison.jet_succ q s hs y hy v]

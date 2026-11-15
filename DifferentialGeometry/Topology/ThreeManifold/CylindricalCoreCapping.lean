@@ -138,7 +138,7 @@ private theorem capCore_cap_and_frontier (b : T.Boundary) :
       ((C.boundary_eq b _).trans (by simp))
 
 theorem isPoincareStandard_component_of_cylindrical_core_boundary_ranges
-    (x : T.core) (U : PartialDiffeomorph CylinderModel (𝓡 3) Cylinder M.Carrier ∞)
+    (x : T.core) (U : PartialDiffeomorph Geometry.Neck.CylinderModel (𝓡 3) Cylinder M.Carrier ∞)
     (hU : univ ×ˢ Icc (0 : ℝ) 1 ⊆ U.source)
     (hcore : U '' (univ ×ˢ Icc (0 : ℝ) 1) = Subtype.val '' connectedComponent x)
     (b₀ b₁ : T.Boundary)
@@ -224,7 +224,7 @@ theorem isPoincareStandard_component_of_cylindrical_core_boundary_ranges
   rw [himage, union_comm (range (C.cap b₀)), hcover, ClosedOrientedManifold.componentSet_mk]
 
 theorem isPoincareStandard_component_of_finite_cylindrical_core
-    (x : T.core) (P : ℕ → PartialDiffeomorph CylinderModel (𝓡 3) Cylinder M.Carrier ∞)
+    (x : T.core) (P : ℕ → PartialDiffeomorph Geometry.Neck.CylinderModel (𝓡 3) Cylinder M.Carrier ∞)
     (η : ℕ → Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (n : ℕ)
     (hsource : ∀ k ≤ n, univ ×ˢ Icc (0 : ℝ) 1 ⊆ (P k).source)
     (hseam : ∀ k < n, ∀ z : Sphere 2, P (k + 1) (z, 0) = P k (η k z, 1))

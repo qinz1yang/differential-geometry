@@ -28,7 +28,7 @@ theorem exists_surgery_with_decaying_accuracy_of_cutoffRecords {P : OrientedThre
     (Hs : ℕ → ObservedHistory.{u}) (ps : ℕ → CutoffParameters)
     (recs : ∀ m (i : Fin (Hs m).eventCount), GeometricCutoffRecord (Hs m) i (ps m))
     (r : ℕ → ℝ) (hr_pos : ∀ k, 0 < r k) (hr_succ : ∀ m, r (m + 1) ≤ r m)
-    (hhor : ∀ m, (Hs m).horizon = fullHorizon m)
+    (hhor : ∀ m, (Hs m).horizon = Surgery.preparedSpatialHorizon m)
     (hpref : ∀ m, (Hs m).IsPrefixOf (Hs (m + 1)))
     (hpres : ∀ m (i : Fin (Hs m).eventCount),
       HEq (recs (m + 1) (i.castLE (PDE.RicciFlow.Surgery.Topology.eventCount_le_of_isPrefixOf (hpref m)))).nominalRadius

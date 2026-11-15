@@ -25,7 +25,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted Poin
   PointedFlowData.t2 PointedFlowData.sigmaCompact
 private local instance sphereTwoC1 : IsManifold SphereModel 1 (Sphere 2) :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance cylinderC1 : IsManifold CylinderModel 1 Cylinder :=
+private local instance cylinderC1 : IsManifold Neck.CylinderModel 1 Cylinder :=
   IsManifold.of_le (n := ∞) (by decide)
 
 variable {P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval}
@@ -41,16 +41,16 @@ theorem ShrinkingCylinderCover.projection_eq_diagonal (C : ShrinkingCylinderCove
 theorem ShrinkingCylinderCover.projection_edist_le_of_scalar_at_base_one
     (C : ShrinkingCylinderCover P) (hbase : PointedFlowScalarAtBase P 1) (z w : Cylinder) :
     riemannianEDistOf (P.S.base.metric 0) (C.projection z) (C.projection w) ≤
-      riemannianEDistOf (cylinderReference.metric 0) z w := by
-  have hmetric : ∀ q : Cylinder, ∀ v : TangentSpace CylinderModel q,
+      riemannianEDistOf (Neck.cylinderReference.metric 0) z w := by
+  have hmetric : ∀ q : Cylinder, ∀ v : TangentSpace Neck.CylinderModel q,
       (P.S.base.metric 0).inner (C.projection q)
-        (mfderiv CylinderModel ThreeSpaceModel C.projection q v) (mfderiv CylinderModel ThreeSpaceModel C.projection q v) ≤
-      (1 : ℝ) * (cylinderReference.metric 0).inner q v v := by
+        (mfderiv Neck.CylinderModel ThreeSpaceModel C.projection q v) (mfderiv Neck.CylinderModel ThreeSpaceModel C.projection q v) ≤
+      (1 : ℝ) * (Neck.cylinderReference.metric 0).inner q v v := by
     rintro ⟨y, s⟩ ⟨v, a⟩
     have hh := C.projection_metric 0 le_rfl y s v v a a
     rw [C.extinctionTime_eq_one_of_scalar_at_base_one hbase] at hh
     rw [one_mul]
-    have hcanon : (cylinderReference.metric 0).inner (y, s) (v, a) (v, a) =
+    have hcanon : (Neck.cylinderReference.metric 0).inner (y, s) (v, a) (v, a) =
         2 * (roundMetric (E := ThreeSpace) (n := 2)).inner y v v + a * a := by
       change (cylinderMetric (scaleMetric (max (2 * (1 - 0)) 1) _
         (roundMetric (E := ThreeSpace) (n := 2)))).inner (y, s) (v, a) (v, a) = _
@@ -59,7 +59,7 @@ theorem ShrinkingCylinderCover.projection_edist_le_of_scalar_at_base_one
     rw [hcanon]
     simp only [sub_zero, mul_one] at hh
     with_unfolding_all exact hh.le
-  have hh := edistOf_le_of_quad_of_localDiffeomorph (cylinderReference.metric 0)
+  have hh := edistOf_le_of_quad_of_localDiffeomorph (Neck.cylinderReference.metric 0)
     (P.S.base.metric 0) C.projection C.projection_local zero_lt_one hmetric z w
   simpa only [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] using hh
 
@@ -69,17 +69,17 @@ theorem exists_diagonal_projection_distance_upper_constant :
       ∀ z w : Cylinder,
         (riemannianEDistOf (P.S.base.metric 0) (C.projection z) (C.projection w)).toReal ≤
           abs (|z.2| - |w.2|) + D := by
-  obtain ⟨D, hD, hbound⟩ := exists_cylinderReference_axial_distance_error
+  obtain ⟨D, hD, hbound⟩ := Neck.exists_cylinderReference_axial_distance_error
   refine ⟨D, hD, ?_⟩
   intro P C hdiag hbase z w
   have hup (a b : Cylinder) :
       (riemannianEDistOf (P.S.base.metric 0) (C.projection a) (C.projection b)).toReal ≤
         |a.2 - b.2| + D := by
-    have hfin : riemannianEDistOf (cylinderReference.metric 0) a b ≠ ⊤ :=
-      riemannianEDistOf_ne_top (cylinderReference.metric 0) a b
+    have hfin : riemannianEDistOf (Neck.cylinderReference.metric 0) a b ≠ ⊤ :=
+      riemannianEDistOf_ne_top (Neck.cylinderReference.metric 0) a b
     have hle := ENNReal.toReal_mono hfin
       (C.projection_edist_le_of_scalar_at_base_one hbase a b)
-    have herr := (abs_le.mp (hbound cylinderReference a b)).2
+    have herr := (abs_le.mp (hbound Neck.cylinderReference a b)).2
     linarith
   rcases le_total 0 z.2 with hz | hz <;> rcases le_total 0 w.2 with hw | hw
   · simpa only [abs_of_nonneg hz, abs_of_nonneg hw] using hup z w
@@ -108,14 +108,14 @@ theorem ShrinkingCylinderCover.abs_height_eq_of_projection_eq_diagonal
 private theorem shrinkingCylinderCover_localPullMetric_eq_of_scalar_at_base_one
     (C : ShrinkingCylinderCover P) (hbase : PointedFlowScalarAtBase P 1) :
     localPullMetric (P.S.base.metric 0) C.projection C.projection_local =
-      cylinderReference.metric 0 := by
+      Neck.cylinderReference.metric 0 := by
   apply SmoothRiemannianMetric.ext_inner
   rintro ⟨y, s⟩ ⟨v, a⟩ ⟨u, b⟩
   apply (localPullMetric_inner (P.S.base.metric 0) C.projection C.projection_local
     (y, s) (v, a) (u, b)).trans
   have hh := C.projection_metric 0 le_rfl y s v u a b
   rw [C.extinctionTime_eq_one_of_scalar_at_base_one hbase] at hh
-  have hcanon : (cylinderReference.metric 0).inner (y, s) (v, a) (u, b) =
+  have hcanon : (Neck.cylinderReference.metric 0).inner (y, s) (v, a) (u, b) =
       2 * (roundMetric (E := ThreeSpace) (n := 2)).inner y v u + a * b := by
     change (cylinderMetric (scaleMetric (max (2 * (1 - 0)) 1) _
       (roundMetric (E := ThreeSpace) (n := 2)))).inner (y, s) (v, a) (u, b) = _
@@ -133,7 +133,7 @@ theorem ShrinkingCylinderCover.abs_height_sub_le_projection_distance
   have hpull := shrinkingCylinderCover_localPullMetric_eq_of_scalar_at_base_one C hbase
   have hlower : ENNReal.ofReal (abs (|z.2| - |w.2|)) ≤
       riemannianEDistOf (P.S.base.metric 0) (C.projection z) (C.projection w) := by
-    apply le_edistOf_of_coveringMap_localPullMetric (cylinderReference.metric 0)
+    apply le_edistOf_of_coveringMap_localPullMetric (Neck.cylinderReference.metric 0)
       (P.S.base.metric 0) C.projection_local C.projection_covering hpull z (C.projection w)
     intro q hq
     have hheight : |q.2| = |w.2| := C.abs_height_eq_of_projection_eq_diagonal hdiag hq
@@ -141,10 +141,10 @@ theorem ShrinkingCylinderCover.abs_height_sub_le_projection_distance
       ENNReal.ofReal (abs (|z.2| - |w.2|)) =
           ENNReal.ofReal (abs (|z.2| - |q.2|)) := by rw [hheight]
       _ ≤ ENNReal.ofReal |z.2 - q.2| := ENNReal.ofReal_le_ofReal (abs_abs_sub_abs_le _ _)
-      _ ≤ riemannianEDistOf (cylinderReference.metric 0) z q :=
-        cylinderReference.height_edist_le z q
+      _ ≤ riemannianEDistOf (Neck.cylinderReference.metric 0) z q :=
+        Neck.cylinderReference.height_edist_le z q
   have hfin : riemannianEDistOf (P.S.base.metric 0) (C.projection z) (C.projection w) ≠ ⊤ :=
-    ne_top_of_le_ne_top (riemannianEDistOf_ne_top (cylinderReference.metric 0) z w)
+    ne_top_of_le_ne_top (riemannianEDistOf_ne_top (Neck.cylinderReference.metric 0) z w)
       (C.projection_edist_le_of_scalar_at_base_one hbase z w)
   have hh := ENNReal.toReal_mono hfin hlower
   simpa only [ENNReal.toReal_ofReal (abs_nonneg _)] using hh

@@ -32,7 +32,7 @@ theorem late_linked_witness (Hp : DifferentialGeometry.RicciFlow.LongTime.Analyt
       (b : (H.toHistory.event i).RetainedBoundaryIndex),
       p.delta = Hp.parameters.delta → p.recenterConstant = Hp.parameters.recenterConstant →
       p.fixed = Hp.parameters.fixed → ∀ hD : Dbig ≤ p.modelRadius,
-      linkedCanonicalWindow_O2 (R.static b) → T < H.time i.succ →
+      LongTime.linkedCanonicalWindow (R.static b) → T < H.time i.succ →
       ∃ (x₀ : (H.toHistory.event i).incoming.terminalRegularOpen) (δ' : ℝ)
         (d : normalizedDatum (H.toHistory.event i).terminal.metric x₀ δ' (m + 4))
         (w : DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness d

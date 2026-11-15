@@ -29,7 +29,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem exists_minimizingArm_of_complete
     (g : SmoothRiemannianMetric ThreeSpaceModel M) (hcomplete : RiemannianMetricComplete g)
     (x y : M) (hxy : x ≠ y) :
-    ∃ a : MinimizingArm g x, a.length = metricDistance g x y ∧ a.point a.length = y := by
+    ∃ a : Topology.ThreeManifold.MinimizingArm g x, a.length = metricDistance g x y ∧ a.point a.length = y := by
   let : IsManifold ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
   let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace ThreeSpaceModel M
   let : T3Space M := inferInstance

@@ -21,7 +21,7 @@ theorem SpatialNeck.exists_at_graph_band_point_of_tolerance
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
     (nk : SpatialNeck g eps p) (heps : eps ≤ 1 / 156000)
     (f : Sphere 2 → ℝ) (hfsmall : ∀ q, |f q| < 1 / 10)
-    (A : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
+    (A : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)
     (hformula : ∀ q t, A (q, t) = nk.map (q, f q + (3 - f q) * t))
     (q : Sphere 2) (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
     ∃ out : SpatialNeck g (13000 * eps) (A (q, t)),
@@ -42,7 +42,7 @@ theorem SpatialNeck.exists_at_central_band_point_of_tolerance
     [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
     (nk : SpatialNeck g eps p) (heps : eps ≤ 1 / 156000)
-    (A : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
+    (A : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)
     (hcentral : A '' (univ ×ˢ Icc (0 : ℝ) 1) ⊆
       nk.map '' (univ ×ˢ Icc (-4 : ℝ) 4))
     (q : Sphere 2) (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :

@@ -26,8 +26,8 @@ structure TruncatedNeck {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceM
   depth_pos : 0 < depth
   depth_le_one : depth ≤ 1
   Q_pos : 0 < S.scalar t x
-  cylinder : CylinderReference
-  map : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞
+  cylinder : Geometry.Neck.CylinderReference
+  map : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞
   center : Sphere 2
   center_eq : map (center, 0) = x
   domain : univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ ⊆ map.source
@@ -84,17 +84,17 @@ def TruncatedNeck.restrictOpen {U : TopologicalSpace.Opens M}
     rw [hitarget]
     exact hmap ⟨y, hy, rfl⟩
   have hdf (y : Cylinder) (hy : y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) :
-      mfderiv CylinderModel ThreeSpaceModel F y = mfderiv CylinderModel ThreeSpaceModel nk.map y := by
+      mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel F y = mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map y := by
     have hlocal : (fun z => (F z : M)) =ᶠ[𝓝 y] nk.map :=
       Filter.eventuallyEq_of_mem ((isOpen_univ.prod isOpen_Ioo).mem_nhds hy) hval
     have hFd := (F.contMDiffOn_toFun.contMDiffAt
       (F.open_source.mem_nhds (hdom hy))).mdifferentiableAt (by decide : (∞ : WithTop ℕ∞) ≠ 0)
     have hcomp := mfderiv_comp y (hasMFDerivAt_subtype_val (I := ThreeSpaceModel) U (F y)).mdifferentiableAt hFd
     rw [mfderiv_subtype_val] at hcomp
-    have heq : mfderiv CylinderModel ThreeSpaceModel (fun z => (F z : M)) y = mfderiv CylinderModel ThreeSpaceModel nk.map y :=
+    have heq : mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel (fun z => (F z : M)) y = mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map y :=
       hlocal.mfderiv_eq
     ext v
-    have hc : mfderiv CylinderModel ThreeSpaceModel (fun z => (F z : M)) y v = mfderiv CylinderModel ThreeSpaceModel F y v :=
+    have hc : mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel (fun z => (F z : M)) y v = mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel F y v :=
       DFunLike.congr_fun hcomp v
     exact hc.symm.trans (DFunLike.congr_fun heq v)
   have hR : S'.scalar t x = S.scalar t (x : M) := by
@@ -138,7 +138,7 @@ theorem StrongNeck.comparison_jet_differentiableWithinAt_of_lt_one {x : M}
     (hreg : Ioo (t - (S.scalar t x)⁻¹) t ⊆ D.regular)
     (q : ℕ) {s : ℝ} (hs : s ∈ Icc (-d) 0)
     (y : Cylinder) (hy : y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹)
-    (v : Fin 2 → TangentSpace CylinderModel y) :
+    (v : Fin 2 → TangentSpace Geometry.Neck.CylinderModel y) :
     DifferentiableWithinAt ℝ (fun r => nk.comparison.jet q r y v) (Icc (-1 : ℝ) 0) s := by
   let Q : ℝ := S.scalar t x
   have hQ : 0 < Q := nk.Q_pos
@@ -152,7 +152,7 @@ theorem StrongNeck.comparison_jet_differentiableWithinAt_of_lt_one {x : M}
     sub_lt_sub_left (mul_lt_of_lt_one_left hQi he1) t
   have hct : t - e * Q⁻¹ < t := sub_lt_self t (mul_pos he0 hQi)
   have hslab : Icc (t - Q⁻¹) t ⊆ D.carrier := nk.time_domain
-  let w : Fin 2 → TangentSpace ThreeSpaceModel (nk.map y) := fun j => mfderiv CylinderModel ThreeSpaceModel nk.map y (v j)
+  let w : Fin 2 → TangentSpace ThreeSpaceModel (nk.map y) := fun j => mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map y (v j)
   have hsource0 := (tensor0SEvalCLM (I := ThreeSpaceModel) (x := nk.map y) w).contDiff.comp_contDiffOn
     (metricTensor_contDiffOn_time S hS hac hct hslab hreg (nk.map y))
   have htime : ContDiff ℝ ∞ (parabolicTime t Q) :=
@@ -212,7 +212,7 @@ theorem StrongNeck.comparison_jet_differentiableWithinAt_of_lt_one {x : M}
 def TruncatedNeck.ofStrongNeck {x : M} (nk : StrongNeck S eps x t) (hd : 0 < depth)
     (hd1 : depth ≤ 1)
     (hdiff : ∀ b, ∀ s ∈ Icc (-depth) 0, ∀ y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹,
-      ∀ v : Fin 2 → TangentSpace CylinderModel y,
+      ∀ v : Fin 2 → TangentSpace Geometry.Neck.CylinderModel y,
         DifferentiableWithinAt ℝ (fun a => nk.comparison.jet b a y v) (Icc (-1 : ℝ) 0) s) :
     TruncatedNeck S eps depth x t where
   eps_pos := nk.eps_pos

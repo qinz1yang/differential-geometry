@@ -33,9 +33,9 @@ omit [SigmaCompactSpace M] in
 theorem LocalCap.outer_boundary_isSmoothEmbedding (cap : LocalCap S eps x t U) :
     Manifold.IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun z : Sphere 2 => cap.tubeMap (z, 1)) := by
   let f : Sphere 2 → Cylinder := fun z => (z, 1)
-  have hf : Manifold.IsSmoothEmbedding SphereModel CylinderModel ∞ f :=
+  have hf : Manifold.IsSmoothEmbedding SphereModel Geometry.Neck.CylinderModel ∞ f :=
     (Manifold.IsSmoothEmbedding.id : Manifold.IsSmoothEmbedding SphereModel SphereModel ∞ (Prod.fst ∘ f)).of_comp
-      (J := CylinderModel) (by simp) (contMDiff_id.prodMk contMDiff_const) contMDiff_fst
+      (J := Geometry.Neck.CylinderModel) (by simp) (contMDiff_id.prodMk contMDiff_const) contMDiff_fst
   have hsrc (z : Sphere 2) : f z ∈ cap.tubeMap.source :=
     cap.tube_domain ⟨mem_univ _, zero_le_one, le_rfl⟩
   have hcont : ContMDiff SphereModel ThreeSpaceModel ∞ (cap.tubeMap ∘ f) :=
@@ -48,7 +48,7 @@ theorem LocalCap.outer_boundary_isSmoothEmbedding (cap : LocalCap S eps x t U) :
     (hcont.continuous.isClosedEmbedding hinj).isEmbedding⟩
   intro z
   change Function.Injective (mfderiv SphereModel ThreeSpaceModel (cap.tubeMap ∘ f) z)
-  have hlocal := cap.tubeMap.isLocalDiffeomorphAt CylinderModel ThreeSpaceModel ∞ (hsrc z)
+  have hlocal := cap.tubeMap.isLocalDiffeomorphAt Geometry.Neck.CylinderModel ThreeSpaceModel ∞ (hsrc z)
   rw [mfderiv_comp z (hlocal.contMDiffAt.mdifferentiableAt (by simp))
     (hf.contMDiff.mdifferentiable (by simp) z)]
   exact (hlocal.mfderivToContinuousLinearEquiv (by simp)).injective.comp

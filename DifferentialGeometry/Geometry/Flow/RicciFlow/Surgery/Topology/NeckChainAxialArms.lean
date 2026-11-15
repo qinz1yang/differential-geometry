@@ -71,15 +71,15 @@ private theorem exists_slice_point_on_minimizer {g : SmoothRiemannianMetric Thre
       rintro _ ⟨s, hs, rfl⟩
       exact hno s hs
     have hpre : IsPreconnected (a.point '' Icc 0 a.length) :=
-      isPreconnected_Icc.image _ (DifferentialGeometry.Geometry.MinimizingArm.continuousOn_point a)
+      isPreconnected_Icc.image _ (Topology.ThreeManifold.MinimizingArm.continuousOn_point a)
     have h0 : p ∈ a.point '' Icc 0 a.length := ⟨0, ⟨le_rfl, a.length_pos.le⟩, a.start⟩
     have hL : y ∈ a.point '' Icc 0 a.length := ⟨a.length, ⟨a.length_pos.le, le_rfl⟩, hend⟩
     exact hsep (hpre.subset_connectedComponentIn h0 hsub hL)
   obtain ⟨s, hs, hsS⟩ := hmeet
   have h0 : (0 : ℝ) ∈ Icc 0 a.length := ⟨le_rfl, a.length_pos.le⟩
   have hL : a.length ∈ Icc 0 a.length := ⟨a.length_pos.le, le_rfl⟩
-  have e1 := DifferentialGeometry.Geometry.MinimizingArm.edistOf_eq a h0 hs
-  have e2 := DifferentialGeometry.Geometry.MinimizingArm.edistOf_eq a hs hL
+  have e1 := Topology.ThreeManifold.MinimizingArm.edistOf_eq a h0 hs
+  have e2 := Topology.ThreeManifold.MinimizingArm.edistOf_eq a hs hL
   rw [a.start] at e1
   rw [hend] at e2
   have d1 := a.minimizing 0 h0 s hs
@@ -228,7 +228,7 @@ theorem exists_minimizingArms_of_neckNecklace {g : SmoothRiemannianMetric ThreeS
         (connectedComponentIn ((nk k).map '' (univ ×ˢ ({0} : Set ℝ)))ᶜ (c i)))
     (hlow : D ≤ Real.sqrt (metricScalarAt g (c i₀)) * metricDistance g (c i₀) (c 0))
     (hhigh : D ≤ Real.sqrt (metricScalarAt g (c i₀)) * metricDistance g (c i₀) (c m)) :
-    ∃ (arms : Fin 2 → MinimizingArm g (c i₀)) (ell : Fin 2 → ℝ),
+    ∃ (arms : Fin 2 → Topology.ThreeManifold.MinimizingArm g (c i₀)) (ell : Fin 2 → ℝ),
       (∀ j, ell j ∈ Ioc 0 (arms j).length) ∧
       (∀ j, Real.sqrt (metricScalarAt g (c i₀)) * ell j ∈ Icc D (2 * D)) ∧
       Real.arccos (9 / 2 * (14 / (Real.sqrt (1 - eps) * L)) - 1) ≤
@@ -451,7 +451,7 @@ theorem exists_minimizingArms_of_strongNeckNecklace {J : RealTimeInterval}
       metricDistance (S.base.metric t) (c i₀) (c 0))
     (hhigh : D ≤ Real.sqrt (S.scalar t (c i₀)) *
       metricDistance (S.base.metric t) (c i₀) (c m)) :
-    ∃ (arms : Fin 2 → MinimizingArm (S.base.metric t) (c i₀)) (ell : Fin 2 → ℝ),
+    ∃ (arms : Fin 2 → Topology.ThreeManifold.MinimizingArm (S.base.metric t) (c i₀)) (ell : Fin 2 → ℝ),
       (∀ j, ell j ∈ Ioc 0 (arms j).length) ∧
       (∀ j, Real.sqrt (S.scalar t (c i₀)) * ell j ∈ Icc D (2 * D)) ∧
       Real.arccos (9 / 2 * (14 / (Real.sqrt (1 - eps) * L)) - 1) ≤

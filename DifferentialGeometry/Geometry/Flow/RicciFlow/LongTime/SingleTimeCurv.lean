@@ -69,7 +69,7 @@ theorem metric_abs_le_single (hs : 0 < s)
         (Geometry.Metric.Pullback.rawPullbackError (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s))
           Hm.metric φ p) := by
     rw [show metricPullbackError Hm (postMetric F.observation s) s⁻¹ φ 0 p =
-        ckErr Hm (postMetric F.observation s) s⁻¹ φ 0 p from rfl,
+        LongTime.metricPullbackError Hm (postMetric F.observation s) s⁻¹ φ 0 p from rfl,
       ckErr_eq_scale Hm (postMetric F.observation s) s⁻¹ (inv_pos.mpr hs) φ 0 p,
       ckErr_one_eq_raw Hm
         (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s)) φ 0 p]

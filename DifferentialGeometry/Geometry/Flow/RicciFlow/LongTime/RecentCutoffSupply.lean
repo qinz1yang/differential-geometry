@@ -22,14 +22,14 @@ theorem recentCutoffSupply_of_tailBound {P : OrientedThreeStage.{u}} {g : P.Metr
     (hband : ∀ (k : ℕ) (t : ℝ), activation k < t → t ≤ activation (k + 1) →
       q.neckRadius t = r (k + 1))
     (hrec : ∀ (k n : ℕ) (i : Fin (F.tower.history n).eventCount),
-      fullHorizon k < (F.tower.history n).time i.succ →
+      Surgery.preparedSpatialHorizon k < (F.tower.history n).time i.succ →
       ∀ h, (records n i).nominalRadius h ≤ (1 / ((k : ℝ) + 2)) * r (k + 1)) :
     RecentCutoffSupply records := by
   intro η hη
   refine ⟨activation (Nat.ceil η⁻¹ + 1), activation_pos _, ?_⟩
   intro t ht n i hi h
   obtain ⟨k, hNk, hleft, hright⟩ := exists_activation_band (Nat.ceil η⁻¹) t ht
-  have hafter : fullHorizon k < (F.tower.history n).time i.succ := by
+  have hafter : Surgery.preparedSpatialHorizon k < (F.tower.history n).time i.succ := by
     have hhalf : activation k / 2 < t / 2 := by linarith
     exact ((fullHorizon_lt_half_activation k).trans hhalf).trans_le hi.1
   calc (records n i).nominalRadius h ≤ (1 / ((k : ℝ) + 2)) * r (k + 1) := hrec k n i hafter h
@@ -43,7 +43,7 @@ theorem observationTail_of_fullTail {P : OrientedThreeStage.{u}} {g : P.Metric}
     (Hs : ℕ → ObservedHistory.{u}) {ps : ℕ → CutoffParameters}
     (recs : ∀ m (i : Fin (Hs m).eventCount), GeometricCutoffRecord (Hs m) i (ps m))
     (r : ℕ → ℝ) (hr_nonneg : ∀ m, 0 ≤ r m) (hr_anti : Antitone r)
-    (hhor : ∀ m, (Hs m).horizon = fullHorizon m)
+    (hhor : ∀ m, (Hs m).horizon = Surgery.preparedSpatialHorizon m)
     (hpref : ∀ m, (Hs m).IsPrefixOf (Hs (m + 1)))
     (hpres : ∀ m (i : Fin (Hs m).eventCount),
       HEq (recs (m + 1) (i.castLE (PDE.RicciFlow.Surgery.Topology.eventCount_le_of_isPrefixOf (hpref m)))).nominalRadius
@@ -56,7 +56,7 @@ theorem observationTail_of_fullTail {P : OrientedThreeStage.{u}} {g : P.Metric}
         ((F.tower.history n).toHistory.event i).SamePresentation ((Hs (n + 1)).event j) ∧
         HEq (records n i).nominalRadius (recs (n + 1) j).nominalRadius)
     (k n : ℕ) (i : Fin (F.tower.history n).eventCount)
-    (hafter : fullHorizon k < (F.tower.history n).time i.succ) :
+    (hafter : Surgery.preparedSpatialHorizon k < (F.tower.history n).time i.succ) :
     ∀ h, (records n i).nominalRadius h ≤ (1 / ((k : ℝ) + 2)) * r (k + 1) := by
   obtain ⟨j, R, hnom⟩ := hbridge n i
   have htime : (F.tower.history n).time i.succ = (Hs (n + 1)).time j.succ := R.eventTime_eq
@@ -102,7 +102,7 @@ theorem recentCutoffSupply_of_chain {P : OrientedThreeStage.{u}} {g : P.Metric}
     (Hs : ℕ → ObservedHistory.{u}) (ps : ℕ → CutoffParameters)
     (recs : ∀ m (i : Fin (Hs m).eventCount), GeometricCutoffRecord (Hs m) i (ps m))
     (r : ℕ → ℝ) (hr_pos : ∀ k, 0 < r k) (hr_succ : ∀ m, r (m + 1) ≤ r m)
-    (hhor : ∀ m, (Hs m).horizon = fullHorizon m)
+    (hhor : ∀ m, (Hs m).horizon = Surgery.preparedSpatialHorizon m)
     (hpref : ∀ m, (Hs m).IsPrefixOf (Hs (m + 1)))
     (hpres : ∀ m (i : Fin (Hs m).eventCount),
       HEq (recs (m + 1) (i.castLE (PDE.RicciFlow.Surgery.Topology.eventCount_le_of_isPrefixOf (hpref m)))).nominalRadius

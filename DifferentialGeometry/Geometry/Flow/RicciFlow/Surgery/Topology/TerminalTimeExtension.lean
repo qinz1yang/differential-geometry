@@ -407,7 +407,7 @@ theorem TerminalLimitMetric.hasDerivWithinAt_chartGram_timeJet
       (iteratedDerivWithin (m + 1)
         (fun u => chartGramOnE (I := ThreeModel) (L.extendedMetric u) p i j y) (Icc b s) t)
       (Icc b s) t :=
-  Perelman.CanonicalNeighborhood.FiniteHorn.hasDerivWithinAt_iteratedDerivWithin_time
+  Geometry.Neck.hasDerivWithinAt_iteratedDerivWithin_time
     (uniqueDiffOn_Icc hbs) (isOpen_extChartAt_target p)
     (L.chartGram_contDiffOn_closed hab hbs p i j) m ht hy
 

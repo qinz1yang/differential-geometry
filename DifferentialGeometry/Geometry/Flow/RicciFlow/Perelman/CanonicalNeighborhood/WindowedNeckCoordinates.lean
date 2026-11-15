@@ -44,11 +44,11 @@ theorem exists_frequently_original_arm_opposite_neck_coordinates
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
         Nonempty (MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
           (F.map i) K (Icc (-A) 0) order eta))
-    (arms : ∀ i, Fin 2 → MinimizingArm ((S (phi i)).base.metric (t (phi i))) (x (phi i)))
+    (arms : ∀ i, Fin 2 → Topology.ThreeManifold.MinimizingArm ((S (phi i)).base.metric (t (phi i))) (x (phi i)))
     (hlength : ∀ j, Tendsto (fun i => Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i))) *
       (arms i j).length) atTop atTop)
-    (e : Diffeomorph CylinderModel ThreeSpaceModel Cylinder L.M ∞) (p : Sphere 2) (hmark : e (p, 0) = L.basepoint)
-    (hmetric : Diffeomorph.pullbackMetricCross (L.S.base.metric 0) e = cylinderReferenceMetric 0)
+    (e : Diffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder L.M ∞) (p : Sphere 2) (hmark : e (p, 0) = L.basepoint)
+    (hmetric : Diffeomorph.pullbackMetricCross (L.S.base.metric 0) e = Geometry.Neck.cylinderReferenceMetric 0)
     (hnecks : ∀ beta : ℝ, 0 < beta → beta < 1 / 11 →
       ∃ nk : StrongNeck L.S beta L.basepoint 0, nk.map = e.toPartialDiffeomorph ∧ nk.center = p)
     (rays : Fin 2 × ℝ≥0 → L.M)

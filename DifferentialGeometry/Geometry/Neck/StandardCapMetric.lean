@@ -51,7 +51,7 @@ theorem metricField_pos (x : StandardCapMetric.E3) {v : StandardCapMetric.E3} (h
 
 theorem metricField_eq_roundNormalMetric
     (p : Metric.sphere (0 : StandardCapMetric.E4) 1) {x : StandardCapMetric.E3}
-    (hxr : ‖x‖ < roundNormalRadius p) (hxa : ‖x‖ ≤ transitionStart) (v w : StandardCapMetric.E3) :
+    (hxr : ‖x‖ < roundNormalRadius p) (hxa : ‖x‖ ≤ RicciFlow.Surgery.Topology.standardCapA0) (v w : StandardCapMetric.E3) :
     metricField x v w = (roundNormalMetric p).inner x v w := by
   by_cases hx : x = 0
   · subst x
@@ -67,9 +67,9 @@ theorem contDiff_metricField : ContDiff ℝ ∞ metricField := by
   let C : StandardCapMetric.E3 → StandardCapMetric.E3 →L[ℝ] StandardCapMetric.E3 →L[ℝ] ℝ := fun x => by exact (roundNormalMetric p).inner x
   have hC : ContDiff ℝ ∞ C := contDiff_metric_inner (roundNormalMetric p)
   have hmatch : radialBilinearField warpingFunction =ᶠ[𝓝[≠] (0 : StandardCapMetric.E3)] C := by
-    have hr : 0 < min (roundNormalRadius p) transitionStart :=
+    have hr : 0 < min (roundNormalRadius p) RicciFlow.Surgery.Topology.standardCapA0 :=
       lt_min (roundNormalRadius_pos p) transitionStart_pos
-    have hn : ∀ᶠ x : StandardCapMetric.E3 in 𝓝 0, ‖x‖ < min (roundNormalRadius p) transitionStart :=
+    have hn : ∀ᶠ x : StandardCapMetric.E3 in 𝓝 0, ‖x‖ < min (roundNormalRadius p) RicciFlow.Surgery.Topology.standardCapA0 :=
       continuous_norm.continuousAt.eventually_lt_const (by simpa using hr)
     filter_upwards [self_mem_nhdsWithin, hn.filter_mono nhdsWithin_le_nhds] with x hx hxr
     ext v w
@@ -101,7 +101,7 @@ theorem metric_inner_of_ne_zero {x : StandardCapMetric.E3} (hx : x ≠ 0) (v w :
   rw [metric_inner, metricField_of_ne_zero hx]
 
 theorem metric_inner_round (p : Metric.sphere (0 : StandardCapMetric.E4) 1) {x : StandardCapMetric.E3}
-    (hxr : ‖x‖ < roundNormalRadius p) (hxa : ‖x‖ ≤ transitionStart) (v w : StandardCapMetric.E3) :
+    (hxr : ‖x‖ < roundNormalRadius p) (hxa : ‖x‖ ≤ RicciFlow.Surgery.Topology.standardCapA0) (v w : StandardCapMetric.E3) :
     metric.inner x v w = (roundNormalMetric p).inner x v w := by
   rw [metric_inner]
   exact metricField_eq_roundNormalMetric p hxr hxa v w

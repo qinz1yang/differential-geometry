@@ -75,7 +75,7 @@ theorem lateCutFamily_hasEventualDerivativeBounds_of_supplies {P : OrientedThree
       4 ≤ pp.modelOrder →
       ∀ (i : Fin (sliceHistory F s).eventCount)
         (R : GeometricCutoffRecord (sliceHistory F s).toHistory i pp),
-        (∀ b, linkedCanonicalWindow_O2 (R.static b)) →
+        (∀ b, LongTime.linkedCanonicalWindow (R.static b)) →
         ∀ y ∈ frontier (range ((sliceHistory F s).toHistory.event i).oldOutput),
           ∃ (b : ((sliceHistory F s).toHistory.event i).RetainedBoundaryIndex)
             (c : neckRetainedCollar (R.static b).delta), c.1.2 ≤ 1 ∧
@@ -90,7 +90,7 @@ theorem lateCutFamily_hasEventualDerivativeBounds_of_supplies {P : OrientedThree
         pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
         32 * (Dcap + 1) + 2 ≤ pp.modelRadius →
         pp.modelAccuracy ≤ εc → 4 ≤ pp.modelOrder →
-        (∀ i hi b, linkedCanonicalWindow_O2 ((records i hi).static b)) →
+        (∀ i hi b, LongTime.linkedCanonicalWindow ((records i hi).static b)) →
       ∀ (j : Fin (sliceHistory F s).eventCount)
         (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ)
         (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex) (z : Manifold.ThreeBall),
@@ -109,7 +109,7 @@ theorem lateCutFamily_hasEventualDerivativeBounds_of_supplies {P : OrientedThree
         pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
         32 * (Dcap + 1) + 2 ≤ pp.modelRadius →
         pp.modelAccuracy ≤ εH → 4 ≤ pp.modelOrder →
-        (∀ i hi b, linkedCanonicalWindow_O2 ((records i hi).static b)) →
+        (∀ i hi b, LongTime.linkedCanonicalWindow ((records i hi).static b)) →
       ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ → ρ ≤ bH * Real.sqrt s.time →
         (∃ n, ∃ i : Fin (F.tower.history n).eventCount, ∃ h,
           (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time ∧

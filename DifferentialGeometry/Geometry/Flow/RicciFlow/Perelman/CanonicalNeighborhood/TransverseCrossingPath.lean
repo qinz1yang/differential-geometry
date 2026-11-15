@@ -39,7 +39,7 @@ theorem exists_spherePath (p q : Sphere 2) :
 
 theorem exists_transversePath_of_opposite_arms [T2Space M] {J : RealTimeInterval}
     {S : SolutionOn (I := ThreeSpaceModel) (M := M) J} {eps : ℝ} {x : M} {t : ℝ}
-    (neck : StrongNeck S eps x t) (a b : MinimizingArm (S.base.metric t) x) {s v : ℝ}
+    (neck : StrongNeck S eps x t) (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s v : ℝ}
     (hs : s ∈ Icc (0 : ℝ) a.length) (hv : v ∈ Icc (0 : ℝ) b.length)
     {p q : Sphere 2} {k l : ℝ}
     (ha : a.point s = neck.map (p, k)) (hb : b.point v = neck.map (q, l))
@@ -136,12 +136,12 @@ theorem exists_transversePath_of_opposite_arms [T2Space M] {J : RealTimeInterval
     ring
   have hcontA : ContinuousOn
       (fun τ : ℝ => a.point (a.length - 3 * τ * (a.length - s))) (Icc 0 (1 / 3)) := by
-    refine (DifferentialGeometry.Geometry.MinimizingArm.continuousOn_point a).comp (by fun_prop) ?_
+    refine (Topology.ThreeManifold.MinimizingArm.continuousOn_point a).comp (by fun_prop) ?_
     intro τ hτ
     exact ⟨le_trans hs.1 (hmapsA τ hτ).1, (hmapsA τ hτ).2⟩
   have hcontB : ContinuousOn
       (fun τ : ℝ => b.point (v + (3 * τ - 2) * (b.length - v))) (Icc (2 / 3) 1) := by
-    refine (DifferentialGeometry.Geometry.MinimizingArm.continuousOn_point b).comp (by fun_prop) ?_
+    refine (Topology.ThreeManifold.MinimizingArm.continuousOn_point b).comp (by fun_prop) ?_
     intro τ hτ
     exact ⟨le_trans hv.1 (hmapsB τ hτ).1, (hmapsB τ hτ).2⟩
   have hcontM : ContinuousOn

@@ -313,9 +313,9 @@ theorem SmoothWeaklyMonotoneCircleMap.isWeaklyMonotone
     (σ : SmoothWeaklyMonotoneCircleMap) : IsWeaklyMonotoneCircleMap σ.map :=
   ⟨σ.lift, σ.smooth_lift.continuous, σ.monotone_lift, σ.increment, σ.lift_eq⟩
 
-private theorem rectangle_uniqueMDiff : UniqueMDiffOn 𝓘(ℝ, ℂ) annulusRectangle := by
+private theorem rectangle_uniqueMDiff : UniqueMDiffOn 𝓘(ℝ, ℂ) Analysis.unitSquare := by
   have hprod := uniqueDiffOn_Icc_zero_one.prod uniqueDiffOn_Icc_zero_one
-  have hrect : UniqueDiffOn ℝ annulusRectangle :=
+  have hrect : UniqueDiffOn ℝ Analysis.unitSquare :=
     Complex.equivRealProdCLM.uniqueDiffOn_preimage_iff.mpr hprod
   exact fun z hz => (hrect z hz).uniqueMDiffWithinAt
 
@@ -476,8 +476,8 @@ theorem trace_interpolation_annulus (g : SmoothRiemannianMetric I Q)
           γ (((1 - (s : ℝ)) * σ.lift x + (s : ℝ) * x : ℝ) : Surgery.Topology.Circle)) ∧
       (∀ θ, A.map (⟨0, by simp⟩, θ) = γ (σ.map θ)) ∧
       (∀ θ, A.map (⟨1, by simp⟩, θ) = γ θ) ∧
-      (∀ z ∈ annulusRectangle,
-        parametricJacobian g (annulusExtension A.map) annulusRectangle z = 0) ∧
+      (∀ z ∈ Analysis.unitSquare,
+        parametricJacobian g (annulusExtension A.map) Analysis.unitSquare z = 0) ∧
       annulusArea g A.map = 0 := by
   obtain ⟨L, hL⟩ := interpolationCircle_lipschitz σ
   obtain ⟨K, hK⟩ := RegularLoop.isLipschitz g γ
@@ -517,23 +517,23 @@ theorem trace_interpolation_annulus (g : SmoothRiemannianMetric I Q)
       (σ.smooth_lift.comp Complex.imCLM.contDiff)).add
       (Complex.reCLM.contDiff.mul Complex.imCLM.contDiff)
   have hext : EqOn (annulusExtension A.map) (loopLift γ.toContinuousLoop ∘ phase)
-      annulusRectangle := by
+      Analysis.unitSquare := by
     intro z hz
     rw [annulusExtension_agrees _ hz]
     exact hformula ⟨z.re, hz.1⟩ z.im
-  have hjac (z : ℂ) (hz : z ∈ annulusRectangle) :
-      parametricJacobian g (annulusExtension A.map) annulusRectangle z = 0 := by
+  have hjac (z : ℂ) (hz : z ∈ Analysis.unitSquare) :
+      parametricJacobian g (annulusExtension A.map) Analysis.unitSquare z = 0 := by
     rw [parametricJacobian_congr_on g hext hz]
-    exact curve_phase_jacobian_zero g (loopLift γ.toContinuousLoop) phase annulusRectangle z
+    exact curve_phase_jacobian_zero g (loopLift γ.toContinuousLoop) phase Analysis.unitSquare z
       (hγ.mdifferentiable (by simp) (phase z))
       ((hphase.contMDiff.mdifferentiable (by simp) z).mdifferentiableWithinAt)
       (rectangle_uniqueMDiff z hz)
   refine ⟨A, hformula, hzero, hone, hjac, ?_⟩
-  have hrect : MeasurableSet annulusRectangle := by unfold annulusRectangle; measurability
-  change (∫ z in annulusRectangle,
-    parametricJacobian g (annulusExtension A.map) annulusRectangle z) = 0
+  have hrect : MeasurableSet Analysis.unitSquare := by unfold Analysis.unitSquare; measurability
+  change (∫ z in Analysis.unitSquare,
+    parametricJacobian g (annulusExtension A.map) Analysis.unitSquare z) = 0
   calc
-    _ = ∫ _z in annulusRectangle, (0 : ℝ) := setIntegral_congr_fun hrect hjac
+    _ = ∫ _z in Analysis.unitSquare, (0 : ℝ) := setIntegral_congr_fun hrect hjac
     _ = 0 := integral_zero _ _
 
 theorem zero_area_trace_annulus (g : SmoothRiemannianMetric I Q)

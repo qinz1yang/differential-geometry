@@ -26,7 +26,7 @@ theorem SpatialNeck.exists_outward_annulus_of_core_frontier_graph
     (f : Sphere 2 → ℝ) (hf : ContMDiff SphereModel 𝓘(ℝ) ∞ f)
     (hsmall : ∀ q, |f q| < 11 / 10)
     (hfront : frontier K = range (fun q : Sphere 2 => nk.map (q, f q))) :
-    ∃ (b : ℝ) (A : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
+    ∃ (b : ℝ) (A : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞),
       (b = -2 ∨ b = 2) ∧ univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source ∧
       (∀ z t, A (z, t) = nk.map (z, f z + (b - f z) * t)) ∧
       (∀ z, A (z, 0) = nk.map (z, f z)) ∧

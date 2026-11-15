@@ -20,9 +20,9 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
 
 theorem exists_uniform_ambient_collar_shortcut :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (C : CylinderReference) (h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder)
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (C : Neck.CylinderReference) (h : ℝ → SmoothRiemannianMetric Neck.CylinderModel Cylinder)
       (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M)
-      (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
+      (F : PartialDiffeomorph Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)
       (U : Set Cylinder) (times : Set ℝ) (order : ℕ) (eps : ℝ),
       MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 →
       0 ≤ eps → eps ≤ 1 / 2 → 0 ∈ times → U ⊆ F.source →
@@ -48,7 +48,7 @@ theorem exists_uniform_ambient_collar_shortcut :
     hshortcuts C h g F U times order eps 0 cmp hmetric heps (by linarith)
       hzero hsource hlevel p q
   refine ⟨shortcut, hx.trans hstart.symm, hy.trans hend.symm, hC, hS, ?_⟩
-  have hlower := DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.collar_length_lower_of_leaves C g F cmp hmetric hepsHalf hzero
+  have hlower := Neck.collar_length_lower_of_leaves C g F cmp hmetric hepsHalf hzero
     (by positivity : 0 < 4 * (D + 1)) hsource hslab p hgamma hstart hleave
   calc
     _ ≤ ENNReal.ofReal D + ENNReal.ofReal (1 / 2 : ℝ) := add_le_add hlength le_rfl
@@ -58,9 +58,9 @@ theorem exists_uniform_ambient_collar_shortcut :
     _ ≤ _ := hlower
 
 theorem exists_uniform_ambient_collar_trapping :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (C : CylinderReference) (h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder)
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (C : Neck.CylinderReference) (h : ℝ → SmoothRiemannianMetric Neck.CylinderModel Cylinder)
       (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M)
-      (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
+      (F : PartialDiffeomorph Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)
       (U : Set Cylinder) (times : Set ℝ) (order : ℕ) (eps : ℝ),
       MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 →
       0 ≤ eps → eps ≤ 1 / 2 → 0 ∈ times → U ⊆ F.source →

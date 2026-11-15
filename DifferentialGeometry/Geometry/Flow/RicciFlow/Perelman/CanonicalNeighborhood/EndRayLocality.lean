@@ -58,13 +58,13 @@ end EndRay
 variable [ChartedSpace RicciFlow.Surgery.Topology.ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
 
 theorem FiniteHorn.EndAngles.angle_eq_zero_iff_eventuallyEqual
-    {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : FiniteHorn g} (A : EndAngles H)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : FiniteHorn g} (A : FiniteHorn.EndAngles H)
     (a b : EndRay H.endpoint) : A.angle a b = 0 ↔ a.EventuallyEqual b :=
   Geometry.Comparison.EndAngles.angle_eq_zero_iff_eventuallyEqual a b (A.limit a b)
     (A.monotone a b)
 
 theorem FiniteHorn.EndAngles.classOf_eq_iff_eventuallyEqual
-    {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : FiniteHorn g} (A : EndAngles H)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : FiniteHorn g} (A : FiniteHorn.EndAngles H)
     (a b : EndRay H.endpoint) : A.classOf a = A.classOf b ↔ a.EventuallyEqual b := by
   let := A.metric
   rw [← dist_eq_zero, A.distance, A.angle_eq_zero_iff_eventuallyEqual]

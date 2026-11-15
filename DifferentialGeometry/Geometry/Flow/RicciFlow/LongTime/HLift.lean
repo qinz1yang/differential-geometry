@@ -25,7 +25,7 @@ theorem speed_comparison (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     (gN : SmoothRiemannianMetric (𝓡 3) N) (f : H.Carrier → N) (B : Opens H.Carrier)
     (hfB : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f B)
     (hinj : ∀ y ∈ B, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y))
-    (hck : ∀ p ∈ B, ckErr H gN 1 f 0 p < 1 / 8) :
+    (hck : ∀ p ∈ B, LongTime.metricPullbackError H gN 1 f 0 p < 1 / 8) :
     ∀ x ∈ B, ∀ v : TangentSpace (𝓡 3) x,
       gN.inner (f x) (mfderiv (𝓡 3) (𝓡 3) f x v) (mfderiv (𝓡 3) (𝓡 3) f x v) ≤
         2 * H.metric.inner x v v ∧

@@ -83,7 +83,7 @@ theorem WindowedModelWitness.tendsto_composed_inverse_arm_distance_sub
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
         Nonempty (MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
           (F.map i) K (Icc (-B) 0) order eta))
-    (a b : ∀ i, MinimizingArm ((S (phi i)).base.metric (t (phi i))) (x (phi i)))
+    (a b : ∀ i, Topology.ThreeManifold.MinimizingArm ((S (phi i)).base.metric (t (phi i))) (x (phi i)))
     (ha : Tendsto (fun i => Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i))) *
       (a i).length) atTop atTop)
     (hb : Tendsto (fun i => Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i))) *
@@ -195,7 +195,7 @@ theorem WindowedModelWitness.exists_composed_original_arm_rays
         Nonempty (MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
           (F.map i) K (Icc (-B) 0) order eta))
     (arms : ∀ i, Fin 2 →
-      MinimizingArm ((S (phi i)).base.metric (t (phi i))) (x (phi i)))
+      Topology.ThreeManifold.MinimizingArm ((S (phi i)).base.metric (t (phi i))) (x (phi i)))
     (hlength : ∀ j, Tendsto (fun i => Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i))) *
       (arms i j).length) atTop atTop)
     {theta : ℝ} (htheta : 0 < theta)
@@ -268,7 +268,7 @@ theorem WindowedModelWitness.exists_composed_original_arm_rays
     have hs : (s : ℝ) / Real.sqrt (Q i) ∈ Icc 0 (arms i j).length :=
       ⟨div_nonneg s.coe_nonneg (hq i).le, (div_le_iff₀ (hq i)).mpr (by simpa only [mul_comm] using hj)⟩
     change (riemannianEDistOf (rescaledMetric _ _ _ _ 0) _ _).toReal = _
-    rw [edistOf_rescaledMetric_zero, DifferentialGeometry.Geometry.MinimizingArm.edistOf_eq (arms i j) hr hs,
+    rw [edistOf_rescaledMetric_zero, Topology.ThreeManifold.MinimizingArm.edistOf_eq (arms i j) hr hs,
       ENNReal.toReal_mul, ENNReal.toReal_ofReal (hq i).le, ENNReal.toReal_ofReal (abs_nonneg _),
       ← sub_div, abs_div, abs_of_pos (hq i), mul_div_cancel₀ _ (hq i).ne']
   have hsub (j k : Fin 2) (r s : ℝ≥0) :

@@ -48,53 +48,53 @@ theorem finite_horn_construction_of_boundedAtDistanceShell {kappa sigma : ℝ} {
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
-def SubendRadialNesting (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
+def SubendRadialNesting (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
     (d : ℕ → ℝ) : Prop :=
   ∀ e : ℝ, 0 < e → e < 1 / 10 → ∀ᶠ i in Filter.atTop, ∃ j : ℕ,
     {x : W | dist (x : UniformSpace.Completion W) H.endpoint < (1 + e / 2) * d i} ⊆ H.subend j ∧
     H.subend j ⊆ {x : W | dist (x : UniformSpace.Completion W) H.endpoint < (1 + e) * d i}
 
-def HornRadialOuterPosition (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
-    (ray : EndRay H.endpoint) (d : ℕ → ℝ) : Prop :=
+def HornRadialOuterPosition (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+    (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ) : Prop :=
   ∀ e : ℝ, 0 < e → e < 1 / 10 → ∀ᶠ i in Filter.atTop,
     ∀ x : W, (1 + e) * d i < dist (x : UniformSpace.Completion W) H.endpoint →
       (1 / 2 : ℝ) < (neckTube g H ray d i).height x
 
 omit [SigmaCompactSpace W] in
-theorem subend_contains_ball {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g)
+theorem subend_contains_ball {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g)
     (d : ℕ → ℝ) (hzero : Filter.Tendsto d Filter.atTop (nhds 0)) (e : ℝ) :
     ∀ᶠ i in Filter.atTop, ∃ j : ℕ,
       {x : W | dist (x : UniformSpace.Completion W) H.endpoint < (1 - e) * d i} ⊆ H.subend j := by
-  obtain ⟨delta, hdelta, hball⟩ := finiteHorn_ball_subset_subend g H 0
+  obtain ⟨delta, hdelta, hball⟩ := Geometry.Neck.FiniteHorn.finiteHorn_ball_subset_subend g H 0
   have hlim : Filter.Tendsto (fun i => (1 - e) * d i) Filter.atTop (nhds 0) := by
     simpa using hzero.const_mul (1 - e)
   filter_upwards [hlim.eventually (eventually_lt_nhds hdelta)] with i hi
   exact ⟨0, fun x hx => hball x (lt_trans hx hi)⟩
 
 omit [SigmaCompactSpace W] in
-theorem subend_inside_ball {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g)
+theorem subend_inside_ball {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g)
     (d : ℕ → ℝ) {e : ℝ} (he : 0 < e) (i : ℕ) (hdi : 0 < d i) :
     ∃ j : ℕ, H.subend j ⊆
       {x : W | dist (x : UniformSpace.Completion W) H.endpoint < (1 + e) * d i} := by
-  obtain ⟨j, hj⟩ := finiteHorn_subend_radial_small g H
+  obtain ⟨j, hj⟩ := Geometry.Neck.FiniteHorn.finiteHorn_subend_radial_small g H
     (eta := (1 + e) * d i) (mul_pos (by linarith only [he]) hdi)
   exact ⟨j, fun x hx => hj x hx⟩
 
 omit [SigmaCompactSpace W] in
 theorem subendRadialNesting_of_neckEndScaleWindow {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : FiniteHorn g) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
+    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
     (hscale : NeckEndScaleWindow g H ray d) : SubendRadialNesting g H d :=
   hscale.2
 
 omit [SigmaCompactSpace W] in
 theorem subendRadialNesting_of_neckEndScale {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : FiniteHorn g) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
+    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
     (hscale : NeckEndScale g H ray d) : SubendRadialNesting g H d :=
   subendRadialNesting_of_neckEndScaleWindow H ray d
     (neckEndScaleWindow_of_neckEndScale g H ray d hscale)
 
 theorem hornRadialPosition_iff_hornRadialOuterPosition {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : FiniteHorn g) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
+    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
@@ -119,7 +119,7 @@ theorem hornRadialPosition_iff_hornRadialOuterPosition {g : SmoothRiemannianMetr
 
 omit [SigmaCompactSpace W] in
 theorem hornRadialOuterPosition_of_subendRadialNesting {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : FiniteHorn g) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
+    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
@@ -149,7 +149,7 @@ theorem hornRadialOuterPosition_of_subendRadialNesting {g : SmoothRiemannianMetr
     intro q
     have hdiam := endChart_section_diameter_le g H (ray.point (d i)) hgood (E.F (q, 0))
       (by
-        rw [← GlobalNeckTube.range_sectionMap E.cross.tube (1 / 2),
+        rw [← Geometry.Neck.GlobalNeckTube.range_sectionMap E.cross.tube (1 / 2),
           show (fun r : Sphere 2 => E.cross.tube.map (r, 1 / 2)) =
             (fun r : Sphere 2 => E.F (r, 0)) from funext E.cross.center_eq]
         exact ⟨q, rfl⟩)
@@ -175,12 +175,12 @@ theorem hornRadialOuterPosition_of_subendRadialNesting {g : SmoothRiemannianMetr
     intro hmem
     have h' : dist (x : UniformSpace.Completion W) H.endpoint < (1 + e) * d i := hsup1 hmem
     linarith
-  have houter := GlobalNeckCrossSection.outer_side_of_center_in_subend g H E.cross j1
+  have houter := Geometry.Neck.GlobalNeckCrossSection.outer_side_of_center_in_subend g H E.cross j1
     hcenter_sub1 x hout
   rwa [htube]
 
 theorem hornRadialPosition_of_subendRadialNesting {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : FiniteHorn g) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
+    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
@@ -190,28 +190,28 @@ theorem hornRadialPosition_of_subendRadialNesting {g : SmoothRiemannianMetric Th
     (hornRadialOuterPosition_of_subendRadialNesting H ray d hd hzero hlarge hnest)
 
 theorem finite_horn_barriers_of_subendRadialNesting {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : FiniteHorn g) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
+    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
       Filter.atTop Filter.atTop)
-    (hnest : SubendRadialNesting g H d) : Nonempty (HornBarriers H ray d) :=
+    (hnest : SubendRadialNesting g H d) : Nonempty (Geometry.Neck.FiniteHorn.HornBarriers H ray d) :=
   nonempty_hornBarriers_of_hornRadialPosition g H ray d hd hzero
     (hornRadialPosition_of_subendRadialNesting H ray d hd hzero hlarge hnest)
 
 theorem finite_horn_barriers_of_hornRadialOuterPosition {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : FiniteHorn g) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
+    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
       Filter.atTop Filter.atTop)
-    (hout : HornRadialOuterPosition g H ray d) : Nonempty (HornBarriers H ray d) :=
+    (hout : HornRadialOuterPosition g H ray d) : Nonempty (Geometry.Neck.FiniteHorn.HornBarriers H ray d) :=
   nonempty_hornBarriers_of_hornRadialPosition g H ray d hd hzero
     ((hornRadialPosition_iff_hornRadialOuterPosition H ray d hd hzero hlarge).mpr hout)
 
 omit [SigmaCompactSpace W] in
 theorem not_unrestricted_subend_radial_nesting {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : FiniteHorn g) (d : ℕ → ℝ) (hd : ∀ i, 0 < d i)
+    (H : Geometry.Neck.FiniteHorn g) (d : ℕ → ℝ) (hd : ∀ i, 0 < d i)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0)) :
     ¬ (∀ a b : ℝ, -1 < a → a < b → b < 1 / 10 → ∀ᶠ i in Filter.atTop, ∃ j : ℕ,
       {x : W | dist (x : UniformSpace.Completion W) H.endpoint < (1 - a) * d i} ⊆ H.subend j ∧

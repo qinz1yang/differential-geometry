@@ -31,7 +31,7 @@ theorem exists_cap_inner_boundary_to_cut_neck_level_annulus_and_capture_toleranc
           ∀ (nk : SpatialNeck (S.base.metric t) eps p) (u v : Sphere 2) (a : ℝ),
             |a| ≤ 1 → nk.map (u, a) = cap.tubeMap (v, 0) →
             ∃ (b : ℝ) (eta : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2)
-              (f : Sphere 2 → ℝ) (A : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
+              (f : Sphere 2 → ℝ) (A : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞),
               (b = -2 ∨ b = 2) ∧ ContMDiff SphereModel 𝓘(ℝ) ∞ f ∧
               (∀ z, |f z - a| < 1 / 10) ∧ f u = a ∧
               univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source ∧

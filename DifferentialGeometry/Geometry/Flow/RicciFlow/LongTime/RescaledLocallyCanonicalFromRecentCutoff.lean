@@ -370,7 +370,7 @@ theorem rescaled_locally_canonical_of_recent_cutoff {P : OrientedThreeStage.{u}}
               ((((Ho n).recordsKRescale (hc n) (recordsK n) i hi).static b).neck.scale)⁻¹))) ∧
           (∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T)) :
-    localCurvatureRadiusGapWithSpatialWitnessCeiling F q (LongTime.p6FineEta ε) (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
+    ObservedHistory.localCurvatureRadiusGapWithSpatialCeilings F q (LongTime.p6FineEta ε) (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
       (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
       (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε)).toNNReal ε C1 C2 Ctime T₀ Qt := by
   obtain ⟨Phi, hPhi, hphi⟩ :=

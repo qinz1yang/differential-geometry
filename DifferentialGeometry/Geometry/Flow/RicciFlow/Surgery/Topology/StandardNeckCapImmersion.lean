@@ -139,7 +139,7 @@ def capEmbedEquiv : CapE3 ≃ₗ[ℝ] (ℝ ∙ (capPole : CapE4))ᗮ :=
 def capEmbedCLE : CapE3 ≃L[ℝ] (ℝ ∙ (capPole : CapE4))ᗮ :=
   capEmbedEquiv.toContinuousLinearEquiv
 
-def capScaleFactor : ℝ := 2 * standardNeckCapAmbientRadius
+def capScaleFactor : ℝ := 2 * Topology.capRadius
 
 theorem capScaleFactor_ne_zero : capScaleFactor ≠ 0 :=
   mul_ne_zero two_ne_zero (ne_of_gt standardNeckCapRadius_pos)
@@ -172,9 +172,9 @@ private theorem capScaleFactor_sq : capScaleFactor ^ 2 = 20 / 3 := by
   norm_num
 
 private theorem capAmbientDen_pos (v : CapE3) :
-    0 < 1 + standardNeckCapAmbientRadius ^ 2 * ‖v‖ ^ 2 := by positivity
+    0 < 1 + Topology.capRadius ^ 2 * ‖v‖ ^ 2 := by positivity
 
-private theorem standardNeckCapAmbientRadius_nonneg : 0 ≤ standardNeckCapAmbientRadius :=
+private theorem standardNeckCapAmbientRadius_nonneg : 0 ≤ Topology.capRadius :=
   Real.sqrt_nonneg _
 
 private theorem capONB_eq_capBasis :
@@ -192,22 +192,22 @@ private theorem capStereographicSymm_apply (x : CapE3) :
   rw [capONB_eq_capBasis]
 
 private theorem standardNeckCapDenAmbient_eq_radius (v : CapE3) :
-    standardNeckCapDenAmbient v = 1 + standardNeckCapAmbientRadius ^ 2 * ‖v‖ ^ 2 := by
+    standardNeckCapDenAmbient v = 1 + Topology.capRadius ^ 2 * ‖v‖ ^ 2 := by
   rw [standardNeckCapDenAmbient, standardNeckCapWAmbient, norm_smul,
     Real.norm_of_nonneg standardNeckCapAmbientRadius_nonneg, mul_pow]
 
 private theorem standardNeckCapUAmbient_ofLp (v : CapE3) (j : Fin 3) :
     (standardNeckCapUAmbient v).ofLp j =
-      (2 * standardNeckCapAmbientRadius * v.ofLp j) /
-        (1 + standardNeckCapAmbientRadius ^ 2 * ‖v‖ ^ 2) := by
+      (2 * Topology.capRadius * v.ofLp j) /
+        (1 + Topology.capRadius ^ 2 * ‖v‖ ^ 2) := by
   rw [standardNeckCapUAmbient, standardNeckCapDenAmbient_eq_radius, standardNeckCapWAmbient,
     PiLp.smul_apply, PiLp.smul_apply]
   ring
 
 private theorem standardNeckCapCAmbient_eq_radius (v : CapE3) :
     standardNeckCapCAmbient v =
-      (1 - standardNeckCapAmbientRadius ^ 2 * ‖v‖ ^ 2) /
-        (1 + standardNeckCapAmbientRadius ^ 2 * ‖v‖ ^ 2) := by
+      (1 - Topology.capRadius ^ 2 * ‖v‖ ^ 2) /
+        (1 + Topology.capRadius ^ 2 * ‖v‖ ^ 2) := by
   rw [standardNeckCapCAmbient, standardNeckCapDenAmbient_eq_radius, standardNeckCapWAmbient,
     norm_smul, Real.norm_of_nonneg standardNeckCapAmbientRadius_nonneg, mul_pow]
 
@@ -339,9 +339,9 @@ private theorem stereographicSymm_capStereoEquivTrue_coe (v : CapE3) :
   · simp only [standardNeckCapPointAmbient, WithLp.ofLp_toLp, PiLp.add_apply, PiLp.smul_apply,
       capE4Embed_ofLp_castSucc, capPoleTrue_ofLp_castSucc, snocR_castSucc, ite_true, smul_zero]
     rw [standardNeckCapUAmbient_ofLp, standardNeckCapRadius_sq, capScaleFactor_sq,
-      show capScaleFactor = 2 * standardNeckCapAmbientRadius from rfl, add_zero]
+      show capScaleFactor = 2 * Topology.capRadius from rfl, add_zero]
     simp only [smul_eq_mul]
-    exact capStereographicCoord_algebra (2 * standardNeckCapAmbientRadius * v.ofLp j) ‖v‖
+    exact capStereographicCoord_algebra (2 * Topology.capRadius * v.ofLp j) ‖v‖
 
 private theorem stereographicSymm_capStereoEquiv_coe (v : CapE3) :
     ((stereographic' 3 capPole).symm (capStereoEquiv v) : CapE4) =
@@ -370,10 +370,10 @@ private theorem stereographicSymm_capStereoEquiv_coe (v : CapE3) :
         capE4Embed_ofLp_castSucc, capPole_ofLp_castSucc, snocR_castSucc, Bool.false_eq_true,
         ite_false, smul_zero]
       rw [standardNeckCapUAmbient_ofLp, standardNeckCapRadius_sq]
-      rw [show capScaleFactor = 2 * standardNeckCapAmbientRadius from rfl]
+      rw [show capScaleFactor = 2 * Topology.capRadius from rfl]
       rw [add_zero]
       simp only [smul_eq_mul]
-      exact capStereographicCoord_algebra (2 * standardNeckCapAmbientRadius * v.ofLp j) ‖v‖
+      exact capStereographicCoord_algebra (2 * Topology.capRadius * v.ofLp j) ‖v‖
   exact (capStereographicSymm_apply (capStereoEquiv v)).trans
     ((congrArg (fun w : CapE4 =>
       (‖w‖ ^ 2 + 4)⁻¹ • (4 : ℝ) • w +

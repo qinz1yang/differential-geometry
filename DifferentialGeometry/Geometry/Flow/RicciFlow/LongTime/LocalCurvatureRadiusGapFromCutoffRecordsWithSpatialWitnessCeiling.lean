@@ -359,7 +359,7 @@ theorem local_curvature_radius_gap_of_cutoff_records_with_spatial_witness_ceilin
               ((((Ho n).recordsKRescale (hc n) (recordsK n) i hi).static b).neck.scale)⁻¹))) ∧
           (∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T)) :
-    localCurvatureRadiusGapWithSpatialWitnessCeiling F q (LongTime.p6FineEta ε) (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
+    ObservedHistory.localCurvatureRadiusGapWithSpatialCeilings F q (LongTime.p6FineEta ε) (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
       (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
       (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε)).toNNReal ε C1 C2 Ctime T₀ Qt := by
   refine local_curvature_radius_gap_of_canonical_cutoff_records_with_spatial_witness_ceiling hanti hδq records hP5L hTD hCt0 ha₀ hHI hT₀

@@ -107,18 +107,18 @@ def capWindowJets (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryP
         |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤ Ctime * G.flow.scalar t x ^ 2) →
       ((Hp.records n i).static b).neck.scale *
           (s - (F.tower.history n).toHistory.time i.succ) ≤ η →
-      ∀ (z : standardCapWindow capWindowRadius_O2) (x : G.terminalRegularOpen)
+      ∀ (z : standardCapWindow LongTime.capWindowRadius) (x : G.terminalRegularOpen)
         (A : BackwardPointTrace (F.tower.history n).toHistory i.succ last hle x.val),
         (∀ z' : standardCapWindow Hp.parameters.modelRadius, z'.val = z.val →
           A.point i.succ le_rfl hle = ((Hp.records n i).static b).window z') →
-      ∃ Ξ : standardCapWindow capWindowRadius_O2 →
+      ∃ Ξ : standardCapWindow LongTime.capWindowRadius →
           (F.tower.history n).toHistory.backwardSurvivorIncomingDomain i.succ last hle G,
-        (∀ (y : standardCapWindow capWindowRadius_O2)
+        (∀ (y : standardCapWindow LongTime.capWindowRadius)
             (y' : standardCapWindow Hp.parameters.modelRadius), y'.val = y.val →
           (F.tower.history n).toHistory.backwardSurvivorMap i.succ last hle i.succ le_rfl hle
             (Ξ y).val = ((Hp.records n i).static b).window y') ∧
         (F.tower.history n).toHistory.backwardSurvivorIncomingMap i.succ last hle G (Ξ z) = x ∧
-        ∀ j ≤ N, ∀ y : standardCapWindow capWindowRadius_O2, ‖y.val‖ ≤ capCoreRadius →
+        ∀ j ≤ N, ∀ y : standardCapWindow LongTime.capWindowRadius, ‖y.val‖ ≤ capCoreRadius →
           curvDerivNormSq j L.metric
               ((F.tower.history n).toHistory.backwardSurvivorIncomingMap i.succ last hle G (Ξ y)) ≤
             ((Hp.records n i).static b).neck.scale ^ (j + 2) * B
@@ -131,9 +131,9 @@ theorem late_cap_window_jets (Hp : DifferentialGeometry.RicciFlow.LongTime.Analy
   have hte := DifferentialGeometry.RicciFlow.StandardCap.transitionEnd_pos
   obtain ⟨C₀, hC₀, -, B, hB, hker⟩ :=
     ObservedHistory.exists_uniform_prepared_incoming_cap_window_flow_with_uniform_curvature_derivative_bounds.{u, 0, 0, u}
-      N capWindowRadius_O2 capCoreRadius (1 / 1000) (by norm_num) (by norm_num)
+      N LongTime.capWindowRadius capCoreRadius (1 / 1000) (by norm_num) (by norm_num)
       (by unfold capCoreRadius; rw [show ((1 : ℝ) / 1000)⁻¹ = 1000 by norm_num]; linarith)
-      (by unfold capWindowRadius_O2 capCoreRadius; norm_num)
+      (by unfold LongTime.capWindowRadius capCoreRadius; norm_num)
   refine ⟨C₀, hC₀, B, hB, fun Ctime hP2 => ?_⟩
   obtain ⟨η, ε₀, δ₀, hη, hε₀, -, hδ₀, hjet⟩ := hker Ctime
   set mN : ℕ := max ⌈(1 / 1000 : ℝ)⁻¹⌉₊ N + 2 with hmN
@@ -144,12 +144,12 @@ theorem late_cap_window_jets (Hp : DifferentialGeometry.RicciFlow.LongTime.Analy
   set H := (F.tower.history n).toHistory with hH
   set S := (Hp.records n i).static b with hS
   obtain ⟨x₀, δ', d, w, -, hmetric, -⟩ := hT₁ n i b ((le_max_left _ _).trans_lt hT)
-  have hmargin : capWindowRadius_O2 + 1 ≤ Hp.parameters.modelRadius := hP3.2
+  have hmargin : LongTime.capWindowRadius + 1 ≤ Hp.parameters.modelRadius := hP3.2
   have hq : 0 < S.neck.scale := S.neck.scale_pos
-  have hsub : standardCapWindow capWindowRadius_O2 ≤ standardCapWindow Hp.parameters.modelRadius := by
+  have hsub : standardCapWindow LongTime.capWindowRadius ≤ standardCapWindow Hp.parameters.modelRadius := by
     intro y hy
     change ‖y‖ < Hp.parameters.modelRadius + 1
-    change ‖y‖ < capWindowRadius_O2 + 1 at hy
+    change ‖y‖ < LongTime.capWindowRadius + 1 at hy
     linarith only [hy, hmargin]
   have hrec : ∀ j : Fin H.eventCount, i.succ ≤ j.castSucc → j.succ ≤ last →
       ∀ b', (Hp.records n j).delta b' ≤ δ₀ := by

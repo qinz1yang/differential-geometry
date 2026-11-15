@@ -32,7 +32,7 @@ theorem exists_good_point_neck_arm_bounds
         TangentOrientationSection P.M → ∀ (eps : ℝ) (x : P.M) (t : ℝ),
           WindowedModelWitness eps kappa P.S x t → eps ≤ epsStar →
           Ioo (t - (eps * P.S.scalar t x)⁻¹) t ⊆ D.regular →
-          ∀ (a b : MinimizingArm (P.S.base.metric t) x) (s v : ℝ),
+          ∀ (a b : Topology.ThreeManifold.MinimizingArm (P.S.base.metric t) x) (s v : ℝ),
             s ∈ Ioc 0 a.length → v ∈ Ioc 0 b.length →
             Real.sqrt (P.S.scalar t x) * s ∈ Icc Lmin Lmax →
             Real.sqrt (P.S.scalar t x) * v ∈ Icc Lmin Lmax →
@@ -56,7 +56,7 @@ theorem exists_good_point_neck_arm_bounds
         TangentOrientationSection P.M → ∀ (eps : ℝ) (x : P.M) (t : ℝ),
           WindowedModelWitness eps kappa P.S x t → eps ≤ epsStar →
           Ioo (t - (eps * P.S.scalar t x)⁻¹) t ⊆ D.regular →
-          ∀ (a b : MinimizingArm (P.S.base.metric t) x) (s v : ℝ),
+          ∀ (a b : Topology.ThreeManifold.MinimizingArm (P.S.base.metric t) x) (s v : ℝ),
             s ∈ Ioc 0 a.length → v ∈ Ioc 0 b.length →
             Real.sqrt (P.S.scalar t x) * s ∈ Icc Lmin Lmax →
             Real.sqrt (P.S.scalar t x) * v ∈ Icc Lmin Lmax →
@@ -133,7 +133,7 @@ theorem good_point_neck_arm_bounds
         IsSolutionOn S → ∀ (o : TangentOrientationSection M) (x : M) (t : ℝ),
           Ioo (t - (epsStar * S.scalar t x)⁻¹) t ⊆ D.regular →
           OrientedWitness S o epsStar kappa x t →
-          ∀ (a b : MinimizingArm (S.base.metric t) x) (s v : ℝ),
+          ∀ (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) (s v : ℝ),
             s ∈ Ioc 0 a.length → v ∈ Ioc 0 b.length →
             Real.sqrt (S.scalar t x) * s ∈ Icc Lmin Lmax →
             Real.sqrt (S.scalar t x) * v ∈ Icc Lmin Lmax →

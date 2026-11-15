@@ -29,7 +29,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 theorem SpatialNeck.exists_neckBuffer_pullback_bound (nk : SpatialNeck g eps x)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹) :
-    ∃ (V : TopologicalSpace.Opens M) (Φ : neckBuffer δ ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ V),
+    ∃ (V : TopologicalSpace.Opens M) (Φ : neckBuffer δ ≃ₘ⟮Geometry.Neck.CylinderModel, ThreeSpaceModel⟯ V),
       (∀ z : neckBuffer δ, (Φ z : M) = nk.map z.val) ∧
       ∀ a ≤ ⌈eps⁻¹⌉₊, ∀ z : neckBuffer δ,
         metricDerivNorm a
@@ -46,18 +46,18 @@ theorem SpatialNeck.exists_neckBuffer_pullback_bound (nk : SpatialNeck g eps x)
     hdomain.trans nk.domain
   let V : TopologicalSpace.Opens M :=
     ⟨nk.map '' (neckBuffer δ : Set Cylinder), image_opens_isOpen nk.map hsource⟩
-  let Φ : neckBuffer δ ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ V := PartialDiffeomorph.toOpensDiffeo nk.map hsource
+  let Φ : neckBuffer δ ≃ₘ⟮Geometry.Neck.CylinderModel, ThreeSpaceModel⟯ V := PartialDiffeomorph.toOpensDiffeo nk.map hsource
   let G := DifferentialGeometry.scaleMetric (metricScalarAt g x) nk.Q_pos
     (Diffeomorph.pullbackMetricCross (g.restrictOpen V) Φ)
-  have hG (z : neckBuffer δ) (v w : TangentSpace CylinderModel z) :
+  have hG (z : neckBuffer δ) (v w : TangentSpace Geometry.Neck.CylinderModel z) :
       G.inner z v w = (DifferentialGeometry.scaleMetric (metricScalarAt g x) nk.Q_pos g).inner
-        (nk.map z.val) (mfderiv CylinderModel ThreeSpaceModel nk.map z.val v) (mfderiv CylinderModel ThreeSpaceModel nk.map z.val w) := by
+        (nk.map z.val) (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map z.val v) (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map z.val w) := by
     simp only [G, scaleMetric_inner,
       Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner]
     rw [show (Φ z : M) = nk.map z.val from rfl]
     change metricScalarAt g x * g.inner (nk.map z.val)
-      (mfderiv CylinderModel ThreeSpaceModel (PartialDiffeomorph.toOpensDiffeo nk.map hsource) z v)
-      (mfderiv CylinderModel ThreeSpaceModel (PartialDiffeomorph.toOpensDiffeo nk.map hsource) z w) = _
+      (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel (PartialDiffeomorph.toOpensDiffeo nk.map hsource) z v)
+      (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel (PartialDiffeomorph.toOpensDiffeo nk.map hsource) z w) = _
     rw [PartialDiffeomorph.mfderiv_toOpensDiffeo, PartialDiffeomorph.mfderiv_toOpensDiffeo]
   have href : nk.cylinder.metric 0 = roundCylinderMetric :=
     nk.cylinder.metric_zero_eq_roundCylinder.trans roundCylinderMetric_eq_geometry.symm

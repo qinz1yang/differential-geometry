@@ -29,9 +29,10 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (riemannian
 namespace ObservedHistory
 
 open Perelman.CanonicalNeighborhood.FiniteHorn (monotone_and_cover_of_riemannianBallOf_eq
-  curvatureOperator_nonnegative_of_local_pinching_limit_on_window
   parabolicallyKappaNoncollapsedBelowScale_of_local_flow_limit_on_openClosed
-  metricScalarAt_basepoint_eq_of_local_flow_limit_on_window)
+)
+open DifferentialGeometry.CheegerGromovCompactness (curvatureOperator_nonnegative_of_local_pinching_limit_on_window)
+open DifferentialGeometry.CheegerGromovCompactness (metricScalarAt_basepoint_eq_of_local_flow_limit_on_window)
 
 universe u
 

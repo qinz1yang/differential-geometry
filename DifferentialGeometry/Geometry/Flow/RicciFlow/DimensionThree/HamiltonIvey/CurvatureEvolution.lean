@@ -48,10 +48,10 @@ private lemma uhlenbeckCurvatureOperatorReaction_eq_reactionState
   funext ij
   let i : Fin 3 := ij.1
   let j : Fin 3 := ij.2
-  let a : Fin 3 := (bivectorIndex3 i).1
-  let b : Fin 3 := (bivectorIndex3 i).2
-  let c : Fin 3 := (bivectorIndex3 j).2
-  let d : Fin 3 := (bivectorIndex3 j).1
+  let a : Fin 3 := (Tensor.LinearAlgebra.bivectorIndex3 i).1
+  let b : Fin 3 := (Tensor.LinearAlgebra.bivectorIndex3 i).2
+  let c : Fin 3 := (Tensor.LinearAlgebra.bivectorIndex3 j).2
+  let d : Fin 3 := (Tensor.LinearAlgebra.bivectorIndex3 j).1
   have hB : ∀ p q r s : Fin 3,
       bTensorDown (fun a' b' c' d' => pulledRm t x a' b' c' d') p q r s = Bt R p q r s := by
     intro p q r s
@@ -70,12 +70,12 @@ private lemma uhlenbeckCurvatureOperatorReaction_eq_reactionState
   have hentry : -2 * Bsharp R a b c d =
       (hamiltonIveyMatrixReaction (curvatureOperatorMatrixOfRicci R)) i j := by
     have h := congrFun (congrFun hmain i) j
-    simpa [a, b, c, d, bivectorIndex3] using h
+    simpa [a, b, c, d, Tensor.LinearAlgebra.bivectorIndex3] using h
   have hA : euclideanToMatrix (uhlenbeckCurvatureOperatorMatrix pulledRm t x) =
       curvatureOperatorMatrixOfRicci R := by
     ext p q
     dsimp [euclideanToMatrix, uhlenbeckCurvatureOperatorMatrix, curvatureOperatorMatrixOfRicci]
-    rw [hrm (bivectorIndex3 p).1 (bivectorIndex3 p).2 (bivectorIndex3 q).2 (bivectorIndex3 q).1]
+    rw [hrm (Tensor.LinearAlgebra.bivectorIndex3 p).1 (Tensor.LinearAlgebra.bivectorIndex3 p).2 (Tensor.LinearAlgebra.bivectorIndex3 q).2 (Tensor.LinearAlgebra.bivectorIndex3 q).1]
   have hrhs : (hamiltonIveyMatrixReaction
       (euclideanToMatrix (uhlenbeckCurvatureOperatorMatrix pulledRm t x))) i j =
       (hamiltonIveyMatrixReaction (curvatureOperatorMatrixOfRicci R)) i j := by
@@ -107,10 +107,10 @@ lemma uhlenbeckReaction_eq_reactionState_at
     unfold uhlenbeckCurvatureOperatorReaction
     apply congrArg (WithLp.toLp 2)
     funext ij
-    let a : Fin 3 := (bivectorIndex3 ij.1).1
-    let b : Fin 3 := (bivectorIndex3 ij.1).2
-    let c : Fin 3 := (bivectorIndex3 ij.2).2
-    let d : Fin 3 := (bivectorIndex3 ij.2).1
+    let a : Fin 3 := (Tensor.LinearAlgebra.bivectorIndex3 ij.1).1
+    let b : Fin 3 := (Tensor.LinearAlgebra.bivectorIndex3 ij.1).2
+    let c : Fin 3 := (Tensor.LinearAlgebra.bivectorIndex3 ij.2).2
+    let d : Fin 3 := (Tensor.LinearAlgebra.bivectorIndex3 ij.2).1
     change -2 * (B t x a b c d - B t x a b d c + B t x a c b d - B t x a d b c) =
       -2 * (bTensorDown (fun a' b' c' d' => pulledRm t x a' b' c' d') a b c d -
             bTensorDown (fun a' b' c' d' => pulledRm t x a' b' c' d') a b d c +
@@ -126,8 +126,8 @@ theorem innerProductHeatReactionOn_of_uhlenbeckCurvatureOperator_quadratic
     (pulledRm roughLapD B : FourComp M (Fin 3))
     (hU : UhlenbeckCurvatureEvolutionInFrameOn (D := D) pulledRm roughLapD B)
     (hlap : ∀ t : Real, t ∈ D.carrier → ∀ x : M, ∀ ij : Fin 3 × Fin 3,
-      roughLapD t x (bivectorIndex3 ij.1).1 (bivectorIndex3 ij.1).2
-          (bivectorIndex3 ij.2).2 (bivectorIndex3 ij.2).1 =
+      roughLapD t x (Tensor.LinearAlgebra.bivectorIndex3 ij.1).1 (Tensor.LinearAlgebra.bivectorIndex3 ij.1).2
+          (Tensor.LinearAlgebra.bivectorIndex3 ij.2).2 (Tensor.LinearAlgebra.bivectorIndex3 ij.2).1 =
         laplacianAt (I := I) G t
           (fun y : M => uhlenbeckCurvatureOperatorMatrix pulledRm t y ij) x)
     (hjoint : ContinuousOn (fun q : Real × M => uhlenbeckCurvatureOperatorMatrix pulledRm q.1 q.2)

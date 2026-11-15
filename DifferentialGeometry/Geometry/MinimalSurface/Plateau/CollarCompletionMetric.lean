@@ -61,7 +61,7 @@ theorem exists_completion_metric [T3Space N] [SecondCountableTopology N]
   have hhib : -b < -b + ε := by linarith
   have hc₀ : -b - δ < -b := by linarith
   have hA : -b - (-b - δ) = δ := by ring
-  set δK : N → ℝ := K.indicator fun x => cutoff δ (ρ x - (-b - δ)) with hδK
+  set δK : N → ℝ := K.indicator fun x => Metric.smoothCutoff δ (ρ x - (-b - δ)) with hδK
   have hδKs : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δK := by
     have h := contMDiff_collarDefining X hXc hρ hdρ hβ0 hβ1 hβeq hKcl hahi hhib hKρ hfr hc₀
     rw [hA] at h
@@ -84,7 +84,7 @@ theorem exists_completion_metric [T3Space N] [SecondCountableTopology N]
   have hCH := canonicalPositiveDomainMetric_complete_homogeneous G hδKs Ko hU hclos hdim
   have hKoρ : ∀ x : Ko, ρ x < -b := fun x =>
     rho_lt_of_mem_interior X hXc hρ hdρ hβeq hahi.le hhib.le hKρ (by rw [← hKo]; exact x.2)
-  have hδKx : ∀ x : Ko, δK x = cutoff δ (ρ x - (-b - δ)) := fun x =>
+  have hδKx : ∀ x : Ko, δK x = Metric.smoothCutoff δ (ρ x - (-b - δ)) := fun x =>
     indicator_of_mem (interior_subset (by rw [← hKo]; exact x.2)) _
   let ρ' : Ko → ℝ := fun y => ρ y - (-b - δ)
   have hρ' : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ' :=

@@ -146,7 +146,7 @@ theorem deep_scaleMetric {T : Set M}
     ∀ y ∈ T, 10000 / Real.sqrt (metricScalarAt (DifferentialGeometry.scaleMetric c hc g) x) ≤
       metricDistance (DifferentialGeometry.scaleMetric c hc g) x y := by
   intro y hy
-  rw [metricScalarAt_scaleMetric, div_sqrt_inv_mul_eq hc, metricDistance_scaleMetric]
+  rw [metricScalarAt_scaleMetric, div_sqrt_inv_mul_eq hc, Geometry.Neck.metricDistance_scaleMetric]
   exact mul_le_mul_of_nonneg_left (deep y hy) (Real.sqrt_nonneg c)
 
 def SpatialCanonicalAlternative.scaleMetric :
@@ -522,7 +522,7 @@ omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
 
 omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [IsManifold ThreeSpaceModel ∞ N] [T2Space N]
   [SigmaCompactSpace N] in
-private theorem axial_fderiv_trans_eq (m₀ m₁ : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder N ∞)
+private theorem axial_fderiv_trans_eq (m₀ m₁ : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder N ∞)
     (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞) {z : Cylinder} (hz : z ∈ m₀.source)
     (hzs : m₀ z ∈ e.source) :
     fderiv ℝ (fun a : ℝ => ((m₁.trans e).symm ((m₀.trans e) (z.1, a))).2) z.2 1 =

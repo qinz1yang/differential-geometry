@@ -480,7 +480,7 @@ theorem exists_spatialNeck_window_edist_le :
       (nk : SpatialNeck g eps p), ∀ y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹,
         riemannianEDistOf g p (nk.map y) ≤
           ENNReal.ofReal ((D + 2 * eps⁻¹) / Real.sqrt (metricScalarAt g p)) := by
-  obtain ⟨D, hD, hsh⟩ := exists_transverse_shortcuts_uniform_in_manifold.{v}
+  obtain ⟨D, hD, hsh⟩ := Geometry.Metric.exists_transverse_shortcuts_uniform_in_manifold.{v}
   refine ⟨D, hD, ?_⟩
   intro M _ _ _ g eps p nk y hy
   obtain ⟨σ, z⟩ := y
@@ -503,7 +503,7 @@ theorem exists_spatialNeck_window_edist_le :
   have hzlt : |z| < eps⁻¹ := abs_lt.mpr ⟨hz.1, hz.2⟩
   have hslab : univ ×ˢ Icc (-|z|) |z| ⊆ U := fun w hw =>
     ⟨trivial, by linarith [hw.2.1], by linarith [hw.2.2]⟩
-  have h2 := collar_axial_edist_le nk.cylinder (fun _ => sg) nk.map nk.comparison rfl heps0.le
+  have h2 := Geometry.Neck.collar_axial_edist_le nk.cylinder (fun _ => sg) nk.map nk.comparison rfl heps0.le
     (mem_singleton 0) nk.domain hslab σ ⟨neg_abs_le z, le_abs_self z⟩
   have hzabs : |z| ≤ eps⁻¹ := hzlt.le
   have hsq : Real.sqrt (1 + eps) ≤ 2 := by
@@ -1109,7 +1109,7 @@ theorem exists_scalar_bound_of_ancient_pointed_flow_limit_of_approximants :
             Ctime * metricScalarAt (h k n s) z ^ 2) →
       ∃ C : ℝ, ∀ t ≤ 0, ∀ x : P.M, metricScalarAt (G t) x ≤ C := by
   obtain ⟨η₀, hη₀, hslice⟩ :=
-    exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives.{w}
+    Geometry.Neck.exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives.{w}
   set alpha := min (η₀ / 2) (1 / 44) with halpha_def
   have halpha : 0 < alpha := lt_min (by positivity) (by norm_num)
   have h2α : 2 * alpha ≤ η₀ := by

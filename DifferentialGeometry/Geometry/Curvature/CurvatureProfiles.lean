@@ -31,14 +31,14 @@ theorem tangentialSectionalValue_of_pos {r : ℝ} (hr : 0 < r) :
     tangentialSectionalValue r = (1 - deriv warpingFunction r ^ 2) / warpingFunction r ^ 2 := by
   simp only [tangentialSectionalValue, not_le_of_gt hr, ↓reduceIte]
 
-theorem radialSectionalValue_round {r : ℝ} (hr : r < transitionStart) :
+theorem radialSectionalValue_round {r : ℝ} (hr : r < RicciFlow.Surgery.Topology.standardCapA0) :
     radialSectionalValue r = 1 / 2 := by
   by_cases h0 : r ≤ 0
   · simp [radialSectionalValue, h0]
   · rw [radialSectionalValue_of_pos (lt_of_not_ge h0)]
     exact StandardCap.neg_deriv_deriv_warpingFunction_div_eq_half_of_lt_transitionStart (lt_of_not_ge h0) hr
 
-theorem tangentialSectionalValue_round {r : ℝ} (hr : r < transitionStart) :
+theorem tangentialSectionalValue_round {r : ℝ} (hr : r < RicciFlow.Surgery.Topology.standardCapA0) :
     tangentialSectionalValue r = 1 / 2 := by
   by_cases h0 : r ≤ 0
   · simp [tangentialSectionalValue, h0]
@@ -48,7 +48,7 @@ theorem tangentialSectionalValue_round {r : ℝ} (hr : r < transitionStart) :
 theorem contDiff_radialSectionalValue : ContDiff ℝ ∞ radialSectionalValue := by
   rw [contDiff_iff_contDiffAt]
   intro r
-  by_cases hr : r < transitionStart
+  by_cases hr : r < RicciFlow.Surgery.Topology.standardCapA0
   · apply (contDiffAt_const (c := (1 / 2 : ℝ))).congr_of_eventuallyEq
     filter_upwards [eventually_lt_nhds hr] with y hy
     exact radialSectionalValue_round hy
@@ -63,7 +63,7 @@ theorem contDiff_radialSectionalValue : ContDiff ℝ ∞ radialSectionalValue :=
 theorem contDiff_tangentialSectionalValue : ContDiff ℝ ∞ tangentialSectionalValue := by
   rw [contDiff_iff_contDiffAt]
   intro r
-  by_cases hr : r < transitionStart
+  by_cases hr : r < RicciFlow.Surgery.Topology.standardCapA0
   · apply (contDiffAt_const (c := (1 / 2 : ℝ))).congr_of_eventuallyEq
     filter_upwards [eventually_lt_nhds hr] with y hy
     exact tangentialSectionalValue_round hy

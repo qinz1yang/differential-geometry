@@ -20,10 +20,10 @@ universe u
 variable {W : Type u} [MetricSpace W]
 
 def endRayFamily (E : UniformSpace.Completion W) :
-    EndRay E → ℝ → UniformSpace.Completion W :=
+    Geometry.Neck.EndRay E → ℝ → UniformSpace.Completion W :=
   fun a s => (a.point s : UniformSpace.Completion W)
 
-def endRayLength (E : UniformSpace.Completion W) (d : ℝ) (a : EndRay E) : ℝ :=
+def endRayLength (E : UniformSpace.Completion W) (d : ℝ) (a : Geometry.Neck.EndRay E) : ℝ :=
   min a.length d
 
 theorem endRayFamily_isRadialFamily (E : UniformSpace.Completion W) (d : ℝ) :
@@ -33,52 +33,52 @@ theorem endRayFamily_isRadialFamily (E : UniformSpace.Completion W) (d : ℝ) :
     exact a.radial s ⟨hs.1, hs.2.trans (min_le_left _ _)⟩
 
 theorem radialComparisonAngle_endRay {E : UniformSpace.Completion W}
-    (a b : EndRay E) (s t : ℝ) :
-    radialComparisonAngle (endRayFamily E) a b s t = endComparisonAngle a b s t := by
-  simp only [radialComparisonAngle, endRayFamily, endComparisonAngle, comparisonAngle,
+    (a b : Geometry.Neck.EndRay E) (s t : ℝ) :
+    radialComparisonAngle (endRayFamily E) a b s t = Geometry.Neck.endComparisonAngle a b s t := by
+  simp only [radialComparisonAngle, endRayFamily, Geometry.Neck.endComparisonAngle, comparisonAngle,
     comparisonCosine, UniformSpace.Completion.dist_eq]
 
 theorem endComparisonAngle_eq_zero_of_dist_eq_abs {E : UniformSpace.Completion W}
-    (a b : EndRay E) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
-    (h : dist (a.point s) (b.point t) = |s - t|) : endComparisonAngle a b s t = 0 := by
+    (a b : Geometry.Neck.EndRay E) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
+    (h : dist (a.point s) (b.point t) = |s - t|) : Geometry.Neck.endComparisonAngle a b s t = 0 := by
   have hcos : (s ^ 2 + t ^ 2 - dist (a.point s) (b.point t) ^ 2) / (2 * s * t) = 1 := by
     rw [h, sq_abs]
     field_simp
     ring
-  simp only [endComparisonAngle, hcos, Real.arccos_one]
+  simp only [Geometry.Neck.endComparisonAngle, hcos, Real.arccos_one]
 
 theorem radialComparisonAngle_eq_zero_of_dist_eq_abs {E : UniformSpace.Completion W}
-    (a b : EndRay E) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
+    (a b : Geometry.Neck.EndRay E) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
     (h : dist (a.point s) (b.point t) = |s - t|) :
     radialComparisonAngle (endRayFamily E) a b s t = 0 := by
   rw [radialComparisonAngle_endRay]
   exact endComparisonAngle_eq_zero_of_dist_eq_abs a b hs ht h
 
-def endRayAngle (E : UniformSpace.Completion W) (d : ℝ) (a b : EndRay E) : ℝ :=
+def endRayAngle (E : UniformSpace.Completion W) (d : ℝ) (a b : Geometry.Neck.EndRay E) : ℝ :=
   limitingRadialAngle (endRayLength E d) (endRayFamily E) a b
 
 variable [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
 variable {g : SmoothRiemannianMetric ThreeSpaceModel W}
 
-theorem endRayAngle_mem_Icc (H : FiniteHorn g) {d : ℝ} (hd : 0 < d)
-    (a b : EndRay H.endpoint) : endRayAngle H.endpoint d a b ∈ Icc 0 Real.pi :=
+theorem endRayAngle_mem_Icc (H : Geometry.Neck.FiniteHorn g) {d : ℝ} (hd : 0 < d)
+    (a b : Geometry.Neck.EndRay H.endpoint) : endRayAngle H.endpoint d a b ∈ Icc 0 Real.pi :=
   limitingRadialAngle_mem_Icc (endRayFamily H.endpoint)
     (by simpa only [endRayLength] using lt_min a.length_pos hd)
     (by simpa only [endRayLength] using lt_min b.length_pos hd)
 
-theorem tendsto_endRayAngle (H : FiniteHorn g) {d : ℝ} (hd : 0 < d)
-    (hmono : ∀ a b : EndRay H.endpoint,
+theorem tendsto_endRayAngle (H : Geometry.Neck.FiniteHorn g) {d : ℝ} (hd : 0 < d)
+    (hmono : ∀ a b : Geometry.Neck.EndRay H.endpoint,
       CoordinatewiseNonincreasingOn (endRayLength H.endpoint d a) (endRayLength H.endpoint d b)
         (radialComparisonAngle (endRayFamily H.endpoint) a b))
-    (a b : EndRay H.endpoint) :
-    Tendsto (fun p : ℝ × ℝ => endComparisonAngle a b p.1 p.2)
+    (a b : Geometry.Neck.EndRay H.endpoint) :
+    Tendsto (fun p : ℝ × ℝ => Geometry.Neck.endComparisonAngle a b p.1 p.2)
       (𝓝[>] (0 : ℝ) ×ˢ 𝓝[>] (0 : ℝ)) (𝓝 (endRayAngle H.endpoint d a b)) := by
   have h := tendsto_limitingRadialAngle (endRayFamily H.endpoint)
     (by simpa only [endRayLength] using lt_min a.length_pos hd)
     (by simpa only [endRayLength] using lt_min b.length_pos hd) (hmono a b)
   simpa only [radialComparisonAngle_endRay, endRayAngle] using h
 
-theorem endRayAngle_self (H : FiniteHorn g) {d : ℝ} (hd : 0 < d) (a : EndRay H.endpoint) :
+theorem endRayAngle_self (H : Geometry.Neck.FiniteHorn g) {d : ℝ} (hd : 0 < d) (a : Geometry.Neck.EndRay H.endpoint) :
     endRayAngle H.endpoint d a a = 0 := by
   apply limitingRadialAngle_self (by simpa only [endRayLength] using lt_min a.length_pos hd)
   intro s hs t ht
@@ -86,15 +86,15 @@ theorem endRayAngle_self (H : FiniteHorn g) {d : ℝ} (hd : 0 < d) (a : EndRay H
   exact a.minimizing s ⟨hs.1, hs.2.trans (min_le_left _ _)⟩ t
     ⟨ht.1, ht.2.trans (min_le_left _ _)⟩
 
-theorem endRayAngle_comm (H : FiniteHorn g) (d : ℝ) (a b : EndRay H.endpoint) :
+theorem endRayAngle_comm (H : Geometry.Neck.FiniteHorn g) (d : ℝ) (a b : Geometry.Neck.EndRay H.endpoint) :
     endRayAngle H.endpoint d a b = endRayAngle H.endpoint d b a :=
   limitingRadialAngle_comm (endRayLength H.endpoint d) (endRayFamily H.endpoint) a b
 
-theorem endRayAngle_triangle (H : FiniteHorn g) {d : ℝ} (hd : 0 < d)
-    (hmono : ∀ a b : EndRay H.endpoint,
+theorem endRayAngle_triangle (H : Geometry.Neck.FiniteHorn g) {d : ℝ} (hd : 0 < d)
+    (hmono : ∀ a b : Geometry.Neck.EndRay H.endpoint,
       CoordinatewiseNonincreasingOn (endRayLength H.endpoint d a) (endRayLength H.endpoint d b)
         (radialComparisonAngle (endRayFamily H.endpoint) a b))
-    (a b c : EndRay H.endpoint) :
+    (a b c : Geometry.Neck.EndRay H.endpoint) :
     endRayAngle H.endpoint d a c ≤ endRayAngle H.endpoint d a b +
       endRayAngle H.endpoint d b c := by
   apply limitingRadialAngle_triangle_of_minimizing H.endpoint
@@ -105,17 +105,17 @@ theorem endRayAngle_triangle (H : FiniteHorn g) {d : ℝ} (hd : 0 < d)
   exact a.minimizing s ⟨hs.1, hs.2.trans (min_le_left _ _)⟩ t
     ⟨ht.1, ht.2.trans (min_le_left _ _)⟩
 
-theorem endRayAngle_limit (H : FiniteHorn g) {d : ℝ} (hd : 0 < d)
-    (hmono : ∀ a b : EndRay H.endpoint,
+theorem endRayAngle_limit (H : Geometry.Neck.FiniteHorn g) {d : ℝ} (hd : 0 < d)
+    (hmono : ∀ a b : Geometry.Neck.EndRay H.endpoint,
       CoordinatewiseNonincreasingOn (endRayLength H.endpoint d a) (endRayLength H.endpoint d b)
         (radialComparisonAngle (endRayFamily H.endpoint) a b))
-    (a b : EndRay H.endpoint) {eta : ℝ} (heta : 0 < eta) :
+    (a b : Geometry.Neck.EndRay H.endpoint) {eta : ℝ} (heta : 0 < eta) :
     ∃ d' : ℝ, 0 < d' ∧ d' ≤ min a.length b.length ∧
       ∀ s ∈ Ioc (0 : ℝ) d', ∀ t ∈ Ioc (0 : ℝ) d',
-        |endComparisonAngle a b s t - endRayAngle H.endpoint d a b| < eta := by
+        |Geometry.Neck.endComparisonAngle a b s t - endRayAngle H.endpoint d a b| < eta := by
   have h := tendsto_endRayAngle H hd hmono a b
   have hev : ∀ᶠ p : ℝ × ℝ in 𝓝[>] (0 : ℝ) ×ˢ 𝓝[>] (0 : ℝ),
-      |endComparisonAngle a b p.1 p.2 - endRayAngle H.endpoint d a b| < eta := by
+      |Geometry.Neck.endComparisonAngle a b p.1 p.2 - endRayAngle H.endpoint d a b| < eta := by
     refine (h.eventually (Metric.ball_mem_nhds (endRayAngle H.endpoint d a b) heta)).mono ?_
     intro y hy
     simpa only [Metric.mem_ball, Real.dist_eq, abs_sub_comm] using hy
@@ -129,14 +129,14 @@ theorem endRayAngle_limit (H : FiniteHorn g) {d : ℝ} (hd : 0 < d)
     exact hmain (hU' ⟨hs.1, hs.2.trans ((min_le_left _ _).trans (min_le_left _ _))⟩)
       (hV' ⟨ht.1, ht.2.trans ((min_le_left _ _).trans (min_le_right _ _))⟩)
 
-theorem endRayAngle_eq_zero_of_eventuallyEqual (H : FiniteHorn g) {d : ℝ} (hd : 0 < d)
-    (hmono : ∀ a b : EndRay H.endpoint,
+theorem endRayAngle_eq_zero_of_eventuallyEqual (H : Geometry.Neck.FiniteHorn g) {d : ℝ} (hd : 0 < d)
+    (hmono : ∀ a b : Geometry.Neck.EndRay H.endpoint,
       CoordinatewiseNonincreasingOn (endRayLength H.endpoint d a) (endRayLength H.endpoint d b)
         (radialComparisonAngle (endRayFamily H.endpoint) a b))
-    {a b : EndRay H.endpoint} (heq : a.EventuallyEqual b) :
+    {a b : Geometry.Neck.EndRay H.endpoint} (heq : a.EventuallyEqual b) :
     endRayAngle H.endpoint d a b = 0 := by
   have h := tendsto_endRayAngle H hd hmono a b
-  have hzero : (fun p : ℝ × ℝ => endComparisonAngle a b p.1 p.2) =ᶠ[
+  have hzero : (fun p : ℝ × ℝ => Geometry.Neck.endComparisonAngle a b p.1 p.2) =ᶠ[
       𝓝[>] (0 : ℝ) ×ˢ 𝓝[>] (0 : ℝ)] (fun _ => (0 : ℝ)) := by
     obtain ⟨e, he, hemin, hee⟩ := heq
     have hU : ∀ᶠ s : ℝ in 𝓝[>] (0 : ℝ), s ∈ Ioc (0 : ℝ) e := Ioc_mem_nhdsGT he
@@ -145,32 +145,32 @@ theorem endRayAngle_eq_zero_of_eventuallyEqual (H : FiniteHorn g) {d : ℝ} (hd 
     rw [hee p.1 ⟨hp.1.1, hp.1.2⟩,
       b.minimizing p.1 ⟨hp.1.1, (hp.1.2.trans hemin).trans (min_le_right _ _)⟩ p.2
         ⟨hp.2.1, (hp.2.2.trans hemin).trans (min_le_right _ _)⟩]
-  have h0 : Tendsto (fun p : ℝ × ℝ => endComparisonAngle a b p.1 p.2)
+  have h0 : Tendsto (fun p : ℝ × ℝ => Geometry.Neck.endComparisonAngle a b p.1 p.2)
       (𝓝[>] (0 : ℝ) ×ˢ 𝓝[>] (0 : ℝ)) (𝓝 0) :=
     Filter.Tendsto.congr' hzero.symm tendsto_const_nhds
   exact tendsto_nhds_unique h h0
 
-theorem finite_horn_end_angle_of_monotone (H : FiniteHorn g) (d : ℝ) (hd : 0 < d)
-    (hmono : ∀ a b : EndRay H.endpoint,
+theorem finite_horn_end_angle_of_monotone (H : Geometry.Neck.FiniteHorn g) (d : ℝ) (hd : 0 < d)
+    (hmono : ∀ a b : Geometry.Neck.EndRay H.endpoint,
       CoordinatewiseNonincreasingOn (endRayLength H.endpoint d a) (endRayLength H.endpoint d b)
         (radialComparisonAngle (endRayFamily H.endpoint) a b)) :
-    Nonempty (EndAngles H) := by
-  have hself : ∀ a : EndRay H.endpoint, endRayAngle H.endpoint d a a = 0 :=
+    Nonempty (Geometry.Neck.FiniteHorn.EndAngles H) := by
+  have hself : ∀ a : Geometry.Neck.EndRay H.endpoint, endRayAngle H.endpoint d a a = 0 :=
     endRayAngle_self H hd
-  have hsymm : ∀ a b : EndRay H.endpoint, endRayAngle H.endpoint d a b =
+  have hsymm : ∀ a b : Geometry.Neck.EndRay H.endpoint, endRayAngle H.endpoint d a b =
       endRayAngle H.endpoint d b a := endRayAngle_comm H d
-  have htri : ∀ a b c : EndRay H.endpoint, endRayAngle H.endpoint d a c ≤
+  have htri : ∀ a b c : Geometry.Neck.EndRay H.endpoint, endRayAngle H.endpoint d a c ≤
       endRayAngle H.endpoint d a b + endRayAngle H.endpoint d b c :=
     endRayAngle_triangle H hd hmono
-  let K : AngleKernel (EndRay H.endpoint) :=
+  let K : AngleKernel (Geometry.Neck.EndRay H.endpoint) :=
     { angle := endRayAngle H.endpoint d
       nonneg := fun a b => (endRayAngle_mem_Icc H hd a b).1
       self := hself
       symm := hsymm
       triangle := htri }
-  have hmonoField : ∀ a b : EndRay H.endpoint, ∃ d' : ℝ, 0 < d' ∧
+  have hmonoField : ∀ a b : Geometry.Neck.EndRay H.endpoint, ∃ d' : ℝ, 0 < d' ∧
       d' ≤ min a.length b.length ∧ ∀ s s' t t', 0 < s → s ≤ s' → s' ≤ d' →
-        0 < t → t ≤ t' → t' ≤ d' → endComparisonAngle a b s' t' ≤ endComparisonAngle a b s t := by
+        0 < t → t ≤ t' → t' ≤ d' → Geometry.Neck.endComparisonAngle a b s' t' ≤ Geometry.Neck.endComparisonAngle a b s t := by
     intro a b
     refine ⟨min (endRayLength H.endpoint d a) (endRayLength H.endpoint d b),
       lt_min (by simpa only [endRayLength] using lt_min a.length_pos hd)
@@ -189,11 +189,11 @@ theorem finite_horn_end_angle_of_monotone (H : FiniteHorn g) (d : ℝ) (hd : 0 <
     have h₁ := (hmono a b).1 hsI hs'I htI hss'
     have h₂ := (hmono a b).2 hs'I htI ht'I htt'
     simpa only [radialComparisonAngle_endRay] using h₂.trans h₁
-  have hevField : ∀ a b : EndRay H.endpoint, a.EventuallyEqual b →
+  have hevField : ∀ a b : Geometry.Neck.EndRay H.endpoint, a.EventuallyEqual b →
       K.classOf a = K.classOf b := by
     intro a b hab
     exact Quotient.sound (endRayAngle_eq_zero_of_eventuallyEqual H hd hmono hab)
-  let F : EndAngles H :=
+  let F : Geometry.Neck.FiniteHorn.EndAngles H :=
     { angle := K.angle
       range := fun a b => endRayAngle_mem_Icc H hd a b
       limit := fun a b eta heta => endRayAngle_limit H hd hmono a b heta

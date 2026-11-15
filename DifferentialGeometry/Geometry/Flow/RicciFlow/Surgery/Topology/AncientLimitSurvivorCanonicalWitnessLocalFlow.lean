@@ -23,7 +23,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.PartialDiffeomorph (image_riemannianBall_eq_of_isometric_on_compact_ball)
 open KappaSolutions
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (opensInclusion opensInclusion_symm_apply windowedModelWitnessOfLimitComparison mfderiv_restrict_open_apply scaleMetric_restrictOpen_eq)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (opensInclusion opensInclusion_symm_apply windowedModelWitnessOfLimitComparison mfderiv_restrict_open_apply)
+open DifferentialGeometry.Geometry.Neck (scaleMetric_restrictOpen_eq)
 
 universe u
 

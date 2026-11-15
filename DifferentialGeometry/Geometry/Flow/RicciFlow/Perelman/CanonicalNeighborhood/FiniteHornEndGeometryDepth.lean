@@ -18,29 +18,29 @@ universe u
 
 theorem exists_finiteHorn_end_geometry_depth :
     ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (W : Type u) [MetricSpace W] [ChartedSpace ThreeSpace W]
-      [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W], ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
+      [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W], ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
       H₀ ≤ H.collarDepth →
-      (∃ d : ℝ, 0 < d ∧ ∀ a b : EndRay H.endpoint,
+      (∃ d : ℝ, 0 < d ∧ ∀ a b : Geometry.Neck.EndRay H.endpoint,
         ∀ lo hi : Fin 2 → ℝ, (∀ k, 0 < lo k) →
         hi 0 ≤ a.length → hi 1 ≤ b.length → (∀ k, hi k ≤ d) →
-        Nonempty (RayApproximation H a b lo hi)) ∧
-      Nonempty (EndAngles H) ∧
-      ∀ angles : EndAngles H, ∃ d : ℝ, 0 < d ∧ ∀ a b : EndRay H.endpoint,
+        Nonempty (Geometry.Neck.FiniteHorn.RayApproximation H a b lo hi)) ∧
+      Nonempty (Geometry.Neck.FiniteHorn.EndAngles H) ∧
+      ∀ angles : Geometry.Neck.FiniteHorn.EndAngles H, ∃ d : ℝ, 0 < d ∧ ∀ a b : Geometry.Neck.EndRay H.endpoint,
         ∀ s t : ℝ, s ∈ Ioc 0 (min a.length d) → t ∈ Ioc 0 (min b.length d) →
-          endComparisonAngle a b s t ≤ angles.angle a b := by
+          Geometry.Neck.endComparisonAngle a b s t ≤ angles.angle a b := by
   obtain ⟨H₀, hH₀, hsave⟩ := DifferentialGeometry.Geometry.Comparison.exists_no_endpoint_shortcut_depth_uniform_in_manifold.{u}
   refine ⟨H₀, hH₀, ?_⟩
   intro W _ _ _ _ g H hdepth
   have hno := hsave W g H hdepth
   obtain ⟨d, hd, hm⟩ := finiteHorn_end_angle_monotone_of_endRay_dist_lt_sum g H hno
   refine ⟨?_, finite_horn_end_angle_of_monotone H d hd hm, ?_⟩
-  · obtain ⟨r, hr, happ⟩ := finiteHorn_ray_approximation_in_subend_of_endRay_dist_lt_sum g H hno 0
+  · obtain ⟨r, hr, happ⟩ := Geometry.Neck.FiniteHorn.finiteHorn_ray_approximation_in_subend_of_endRay_dist_lt_sum g H hno 0
     refine ⟨r, hr, ?_⟩
     intro a b lo hi hlo hia hib hir
     obtain ⟨A, _⟩ := happ a b lo hi hlo hia hib hir
     exact ⟨A⟩
   · intro angles
-    exact exists_d_endComparisonAngle_le_angle H hd hm angles
+    exact Geometry.Neck.FiniteHorn.exists_d_endComparisonAngle_le_angle H hd hm angles
 
 def hornEndGeometryDepth : ℝ :=
   Classical.choose exists_finiteHorn_end_geometry_depth.{u}
@@ -51,16 +51,16 @@ theorem hornEndGeometryDepth_pos : 0 < hornEndGeometryDepth.{u} :=
 theorem hornEndGeometryDepth_spec
     (W : Type u) [MetricSpace W] [ChartedSpace ThreeSpace W]
     [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
-    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
     (hdepth : hornEndGeometryDepth.{u} ≤ H.collarDepth) :
-    (∃ d : ℝ, 0 < d ∧ ∀ a b : EndRay H.endpoint,
+    (∃ d : ℝ, 0 < d ∧ ∀ a b : Geometry.Neck.EndRay H.endpoint,
       ∀ lo hi : Fin 2 → ℝ, (∀ k, 0 < lo k) →
       hi 0 ≤ a.length → hi 1 ≤ b.length → (∀ k, hi k ≤ d) →
-      Nonempty (RayApproximation H a b lo hi)) ∧
-    Nonempty (EndAngles H) ∧
-    ∀ angles : EndAngles H, ∃ d : ℝ, 0 < d ∧ ∀ a b : EndRay H.endpoint,
+      Nonempty (Geometry.Neck.FiniteHorn.RayApproximation H a b lo hi)) ∧
+    Nonempty (Geometry.Neck.FiniteHorn.EndAngles H) ∧
+    ∀ angles : Geometry.Neck.FiniteHorn.EndAngles H, ∃ d : ℝ, 0 < d ∧ ∀ a b : Geometry.Neck.EndRay H.endpoint,
       ∀ s t : ℝ, s ∈ Ioc 0 (min a.length d) → t ∈ Ioc 0 (min b.length d) →
-        endComparisonAngle a b s t ≤ angles.angle a b :=
+        Geometry.Neck.endComparisonAngle a b s t ≤ angles.angle a b :=
   (Classical.choose_spec exists_finiteHorn_end_geometry_depth.{u}).2 W g H hdepth
 
 noncomputable def hornDepthThreshold : ℝ := max hornEndGeometryDepth.{u} 1

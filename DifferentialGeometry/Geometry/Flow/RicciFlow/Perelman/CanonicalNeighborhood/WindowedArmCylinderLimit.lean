@@ -41,7 +41,7 @@ theorem exists_windowed_tolerances_for_original_arm_cylinder_limit :
           (W : ∀ i, WindowedModelWitness (eps i) kappa (S i) (x i) (t i)),
           (∀ i, eps i ≤ delta i) →
           (∀ i, Ioo (t i - (eps i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular) →
-          ∀ (arms : ∀ i, Fin 2 → MinimizingArm ((S i).base.metric (t i)) (x i))
+          ∀ (arms : ∀ i, Fin 2 → Topology.ThreeManifold.MinimizingArm ((S i).base.metric (t i)) (x i))
             (ell : ℕ → Fin 2 → ℝ),
             (∀ i j, ell i j ∈ Ioc 0 (arms i j).length) →
             (∀ (i : ℕ) j, Real.sqrt ((S i).scalar (t i) (x i)) * ell i j ∈
@@ -57,10 +57,10 @@ theorem exists_windowed_tolerances_for_original_arm_cylinder_limit :
                     ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
                       Nonempty (MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
                         (F.map i) K (Icc (-A) 0) order eta)) ∧
-                  ∃ (p : Sphere 2) (e : Diffeomorph CylinderModel ThreeSpaceModel Cylinder L.M ∞),
+                  ∃ (p : Sphere 2) (e : Diffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder L.M ∞),
                     e (p, 0) = L.basepoint ∧
                     (∀ s : ℝ, s ≤ 0 → Diffeomorph.pullbackMetricCross (L.S.base.metric s) e =
-                      cylinderReferenceMetric s) ∧
+                      Geometry.Neck.cylinderReferenceMetric s) ∧
                     (∀ beta : ℝ, 0 < beta → beta < 1 / 11 →
                       ∃ nk : StrongNeck L.S beta L.basepoint 0,
                         nk.map = e.toPartialDiffeomorph ∧ nk.center = p) ∧

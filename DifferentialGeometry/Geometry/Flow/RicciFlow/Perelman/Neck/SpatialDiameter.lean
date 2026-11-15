@@ -40,7 +40,7 @@ theorem exists_uniform_spatial_neck_core_diameter :
   have haxis (p : Sphere 2) (z : ℝ) (hz : z ∈ Icc (-10 : ℝ) 10) :
       riemannianEDistOf (scaleMetric (metricScalarAt g x) nk.Q_pos g)
         (nk.map (p, z)) (nk.map (p, 0)) ≤ ENNReal.ofReal (20 : ℝ) := by
-    have hax := collar_axial_edist_le nk.cylinder _ nk.map nk.comparison rfl
+    have hax := Geometry.Neck.collar_axial_edist_le nk.cylinder _ nk.map nk.comparison rfl
       nk.eps_pos.le (by simp) nk.domain hslab p hz
     have hsqrt : Real.sqrt (1 + eps) ≤ 2 := by
       apply (Real.sqrt_le_iff).2

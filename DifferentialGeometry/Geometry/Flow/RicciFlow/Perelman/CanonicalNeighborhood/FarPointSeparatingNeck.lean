@@ -47,7 +47,7 @@ theorem exists_far_point_separating_neck
                     metricDistance (B.solution.base.metric s) v w ≤
                       C0 / Real.sqrt (B.solution.scalar s y) := by
   obtain ⟨eta0, heta0, hseparate⟩ :=
-    exists_far_spatialNeck_unbounded_separated_component_of_nonnegative.{u}
+    Neck.exists_far_spatialNeck_unbounded_separated_component_of_nonnegative.{u}
   let alpha := min (eta0 / 4) (1 / 128)
   have ha : 0 < alpha := lt_min (by positivity) (by norm_num)
   have hsmall : alpha < 1 / 32 := (min_le_right _ _).trans_lt (by norm_num)

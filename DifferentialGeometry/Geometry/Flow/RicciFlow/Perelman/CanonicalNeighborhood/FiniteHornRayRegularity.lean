@@ -27,12 +27,12 @@ variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 theorem finiteHorn_endRay_smooth_geodesic
-    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) :
-    ∃ d : ℝ, 0 < d ∧ ∀ a : EndRay H.endpoint,
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) :
+    ∃ d : ℝ, 0 < d ∧ ∀ a : Geometry.Neck.EndRay H.endpoint,
       ContMDiffOn 𝓘(ℝ, ℝ) ThreeSpaceModel ∞ a.point (Ioo 0 (min a.length d)) ∧
       Geodesic.IsGeodesicOn g a.point (Ioo 0 (min a.length d)) := by
   have hmetric : ∀ x y : W, edist x y = riemannianEDistOf g x y := fun x y =>
-    (edist_dist x y).trans (edist_eq_ofReal_dist g H x y).symm
+    (edist_dist x y).trans (Geometry.Neck.FiniteHorn.edist_eq_ofReal_dist g H x y).symm
   refine ⟨1, zero_lt_one, ?_⟩
   intro a
   have hpoint (t : ℝ) (ht : t ∈ Ioo 0 (min a.length 1)) :

@@ -71,7 +71,7 @@ theorem inner_traceNormalizedCurvatureOperatorAt_eq_scalar_sub_two_ricci
     smul_apply, smul_eq_mul]
   simp_rw [ricci_eq_sum_rm g x B hB]
   simp only [Matrix.trace, Matrix.diag, traceNormalizedCurvatureOperatorMatrixAt_apply,
-    Fin.sum_univ_three, bivectorIndex3, Fin.isValue, Fin.reduceEq, ↓reduceIte]
+    Fin.sum_univ_three, Tensor.LinearAlgebra.bivectorIndex3, Fin.isValue, Fin.reduceEq, ↓reduceIte]
   have hEval (i j k l : Fin 3) : metricRm04StandardAt g x (B i) (B j) (B k) (B l) = R i j k l := rfl
   simp only [hEval, hzeroF, hzeroL]
   rw [hpair 1 0 0 1, hpair 2 0 0 2, hpair 2 1 1 2,

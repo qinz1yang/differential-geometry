@@ -19,11 +19,11 @@ variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_ray_approximation_in_subend_depth :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
-      H₀ ≤ H.collarDepth → ∀ outer : ℕ, ∃ d : ℝ, 0 < d ∧ ∀ a b : EndRay H.endpoint,
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
+      H₀ ≤ H.collarDepth → ∀ outer : ℕ, ∃ d : ℝ, 0 < d ∧ ∀ a b : Geometry.Neck.EndRay H.endpoint,
         ∀ lo hi : Fin 2 → ℝ, (∀ k, 0 < lo k) → (∀ k, lo k ≤ hi k) →
           hi 0 ≤ a.length → hi 1 ≤ b.length → (∀ k, hi k ≤ d) →
-          ∃ A : RayApproximation H a b lo hi, A.connectorIndex = outer := by
+          ∃ A : Geometry.Neck.FiniteHorn.RayApproximation H a b lo hi, A.connectorIndex = outer := by
   classical
   obtain ⟨H₀, hH₀, hpairs⟩ := Geometry.Neck.exists_finiteHorn_approximate_pair_depth (W := W)
   refine ⟨H₀, hH₀, ?_⟩
@@ -31,7 +31,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_ray_approxim
   obtain ⟨target, middle, D, hD, htarget, hmiddle, hcapture, hpair⟩ := hpairs g H hdepth outer
   refine ⟨D / 4, by positivity, ?_⟩
   intro a b lo hi hlo _hlohi hia hib hid
-  let ray : Fin 2 → EndRay H.endpoint := ![a, b]
+  let ray : Fin 2 → Geometry.Neck.EndRay H.endpoint := ![a, b]
   have hilength (k : Fin 2) : hi k ≤ (ray k).length := by
     fin_cases k
     · exact hia
@@ -78,7 +78,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_ray_approxim
       hepsT.add ((tendsto_const_nhds (x := R k)).sub (hrhoT k))
   have hparameterError (k : Fin 2) (n : ℕ) (s : ℝ) (hs : s ∈ Icc (lo k) (hi k)) :
       |parameter k n s - s| < error k n :=
-    (clamped_ray_parameter_error (hrho k n) (hrhoR k n).le
+    (Geometry.Neck.clamped_ray_parameter_error (hrho k n) (hrhoR k n).le
       ⟨((hlo k).trans_le hs.1).le, hs.2.trans (hiR k)⟩).trans_lt
         (by
           simpa only [error, add_comm] using
@@ -106,8 +106,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_ray_approxim
     parameter_mono := fun k n => by
       change MonotoneOn
         (fun s : ℝ => length n k * (min s (rho k n) / rho k n)) (Icc (lo k) (hi k))
-      exact (clamped_ray_parameter_monotone (hlength n k).le (hrho k n)).monotoneOn _
-    parameter_mem := fun k n s hs => clamped_ray_parameter_mem (hlength n k).le (hrho k n)
+      exact (Geometry.Neck.clamped_ray_parameter_monotone (hlength n k).le (hrho k n)).monotoneOn _
+    parameter_mem := fun k n s hs => Geometry.Neck.clamped_ray_parameter_mem (hlength n k).le (hrho k n)
       ((hlo k).trans_le hs.1).le
     connectors := fun n s hs t ht => by
       obtain ⟨c, hc0, hc1, hcSmooth, hcMem, hcDist⟩ := hconnect n s hs t ht
@@ -142,11 +142,11 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_ray_approxim
   }, rfl⟩
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_ray_approximation_depth :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
-      H₀ ≤ H.collarDepth → ∃ d : ℝ, 0 < d ∧ ∀ a b : EndRay H.endpoint,
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
+      H₀ ≤ H.collarDepth → ∃ d : ℝ, 0 < d ∧ ∀ a b : Geometry.Neck.EndRay H.endpoint,
         ∀ lo hi : Fin 2 → ℝ, (∀ k, 0 < lo k) → (∀ k, lo k ≤ hi k) →
           hi 0 ≤ a.length → hi 1 ≤ b.length → (∀ k, hi k ≤ d) →
-          Nonempty (RayApproximation H a b lo hi) := by
+          Nonempty (Geometry.Neck.FiniteHorn.RayApproximation H a b lo hi) := by
   obtain ⟨H₀, hH₀, happ⟩ := Geometry.Neck.exists_finiteHorn_ray_approximation_in_subend_depth (W := W)
   refine ⟨H₀, hH₀, ?_⟩
   intro g H hdepth
@@ -158,20 +158,20 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_ray_approxim
 
 omit [SigmaCompactSpace W] in
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_ray_approximation_in_subend_of_endRay_dist_lt_sum
-    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
-    (hsave : ∀ a b : EndRay H.endpoint,
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+    (hsave : ∀ a b : Geometry.Neck.EndRay H.endpoint,
       dist (a.point a.length) (b.point b.length) < a.length + b.length) :
-    ∀ outer : ℕ, ∃ d : ℝ, 0 < d ∧ ∀ a b : EndRay H.endpoint,
+    ∀ outer : ℕ, ∃ d : ℝ, 0 < d ∧ ∀ a b : Geometry.Neck.EndRay H.endpoint,
         ∀ lo hi : Fin 2 → ℝ, (∀ k, 0 < lo k) →
           hi 0 ≤ a.length → hi 1 ≤ b.length → (∀ k, hi k ≤ d) →
-          ∃ A : RayApproximation H a b lo hi, A.connectorIndex = outer := by
+          ∃ A : Geometry.Neck.FiniteHorn.RayApproximation H a b lo hi, A.connectorIndex = outer := by
   classical
   intro outer
   obtain ⟨target, middle, D, hD, htarget, hmiddle, hcapture, hpair⟩ :=
     Geometry.Neck.FiniteHorn.finiteHorn_approximate_pair_of_endRay_dist_lt_sum g H hsave outer
   refine ⟨D / 4, by positivity, ?_⟩
   intro a b lo hi hlo hia hib hid
-  let ray : Fin 2 → EndRay H.endpoint := ![a, b]
+  let ray : Fin 2 → Geometry.Neck.EndRay H.endpoint := ![a, b]
   have hilength (k : Fin 2) : hi k ≤ (ray k).length := by
     fin_cases k
     · exact hia
@@ -218,7 +218,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_ray_appr
       hepsT.add ((tendsto_const_nhds (x := R k)).sub (hrhoT k))
   have hparameterError (k : Fin 2) (n : ℕ) (s : ℝ) (hs : s ∈ Icc (lo k) (hi k)) :
       |parameter k n s - s| < error k n :=
-    (clamped_ray_parameter_error (hrho k n) (hrhoR k n).le
+    (Geometry.Neck.clamped_ray_parameter_error (hrho k n) (hrhoR k n).le
       ⟨((hlo k).trans_le hs.1).le, hs.2.trans (hiR k)⟩).trans_lt
         (by
           simpa only [error, add_comm] using
@@ -246,8 +246,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_ray_appr
     parameter_mono := fun k n => by
       change MonotoneOn
         (fun s : ℝ => length n k * (min s (rho k n) / rho k n)) (Icc (lo k) (hi k))
-      exact (clamped_ray_parameter_monotone (hlength n k).le (hrho k n)).monotoneOn _
-    parameter_mem := fun k n s hs => clamped_ray_parameter_mem (hlength n k).le (hrho k n)
+      exact (Geometry.Neck.clamped_ray_parameter_monotone (hlength n k).le (hrho k n)).monotoneOn _
+    parameter_mem := fun k n s hs => Geometry.Neck.clamped_ray_parameter_mem (hlength n k).le (hrho k n)
       ((hlo k).trans_le hs.1).le
     connectors := fun n s hs t ht => by
       obtain ⟨c, hc0, hc1, hcSmooth, hcMem, hcDist⟩ := hconnect n s hs t ht

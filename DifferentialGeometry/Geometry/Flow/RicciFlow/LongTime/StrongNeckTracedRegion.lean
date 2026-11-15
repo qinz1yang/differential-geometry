@@ -25,18 +25,18 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 private theorem cylinder_rmNormSq_le_one_CXSP {s : ℝ} (hs : s ≤ 0) (y : Cylinder) :
-    normSq0S (Perelman.CanonicalNeighborhood.FiniteHorn.cylinderReferenceMetric s) y 4
-      (metricRm04At (Perelman.CanonicalNeighborhood.FiniteHorn.cylinderReferenceMetric s) y) ≤ 1 := by
+    normSq0S (Geometry.Neck.cylinderReferenceMetric s) y 4
+      (metricRm04At (Geometry.Neck.cylinderReferenceMetric s) y) ≤ 1 := by
   have hmax : max (2 * (1 - s)) 1 = 2 * (1 - s) := max_eq_left (by linarith only [hs])
   have hp : 0 < 2 * (1 - s) := by linarith only [hs]
-  have hprod : Perelman.CanonicalNeighborhood.FiniteHorn.cylinderReferenceMetric s =
+  have hprod : Geometry.Neck.cylinderReferenceMetric s =
       (scaleMetric (max (2 * (1 - s)) 1)
         (lt_of_lt_of_le zero_lt_one (le_max_right _ _))
         (Geometry.roundMetric (E := ThreeSpace) (n := 2))).prod
           (euclideanMetric (E := ℝ)) := by
     apply SmoothRiemannianMetric.ext_inner
     intro z v w
-    rw [Perelman.CanonicalNeighborhood.FiniteHorn.cylinderReferenceMetric,
+    rw [Geometry.Neck.cylinderReferenceMetric,
       Geometry.Metric.cylinderMetric_inner,
       SmoothRiemannianMetric.prod_inner]
     congr 1
@@ -65,23 +65,23 @@ private theorem strongNeck_rmNormSq_map_le_CXSP
     ⟨univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, isOpen_univ.prod isOpen_Ioo⟩
   let V : TopologicalSpace.Opens M :=
     ⟨nk.map '' (O : Set Cylinder), image_opens_isOpen nk.map nk.domain⟩
-  let Phi : O ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ V := PartialDiffeomorph.toOpensDiffeo nk.map nk.domain
+  let Phi : O ≃ₘ⟮Geometry.Neck.CylinderModel, ThreeSpaceModel⟯ V := PartialDiffeomorph.toOpensDiffeo nk.map nk.domain
   let Q := S.scalar t x
   let G := scaleMetric Q nk.Q_pos
     (Diffeomorph.pullbackMetricCross ((S.base.metric (t + s / Q)).restrictOpen V) Phi)
   let z : O := ⟨y, hy⟩
   let _ : SigmaCompactSpace O := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen CylinderModel O.isOpen)
-  have hG (w : O) (v v' : TangentSpace CylinderModel w) :
+    (Geometry.isSigmaCompact_of_isOpen Geometry.Neck.CylinderModel O.isOpen)
+  have hG (w : O) (v v' : TangentSpace Geometry.Neck.CylinderModel w) :
       G.inner w v v' =
         (Perelman.CanonicalNeighborhood.rescaledMetric S t Q nk.Q_pos s).inner (nk.map w.val)
-        (mfderiv CylinderModel ThreeSpaceModel nk.map w.val v) (mfderiv CylinderModel ThreeSpaceModel nk.map w.val v') := by
+        (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map w.val v) (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map w.val v') := by
     simp only [G, Perelman.CanonicalNeighborhood.rescaledMetric,
       parabolicTime, scaleMetric_inner,
       Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner]
     change Q * (S.base.metric (t + s / Q)).inner (nk.map w.val)
-      (mfderiv CylinderModel ThreeSpaceModel (PartialDiffeomorph.toOpensDiffeo nk.map nk.domain) w v)
-      (mfderiv CylinderModel ThreeSpaceModel (PartialDiffeomorph.toOpensDiffeo nk.map nk.domain) w v') = _
+      (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel (PartialDiffeomorph.toOpensDiffeo nk.map nk.domain) w v)
+      (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel (PartialDiffeomorph.toOpensDiffeo nk.map nk.domain) w v') = _
     rw [PartialDiffeomorph.mfderiv_toOpensDiffeo,
       PartialDiffeomorph.mfderiv_toOpensDiffeo]
   have horder : 2 ≤ ⌈eps⁻¹⌉₊ := by
@@ -172,7 +172,7 @@ theorem native_strong_branch_traced
   let ns : SpatialNeck (g.restrictOpen U) eps ⟨y, hyU⟩ := htop ▸ nk.toSpatialNeck
   have hnsmap (z : Cylinder) : ns.ofRestrictOpen.map z = (nk.map z).val := by
     rw [SpatialNeck.ofRestrictOpen_map]
-    exact congrArg (fun m : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder U ∞ => (m z).val)
+    exact congrArg (fun m : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder U ∞ => (m z).val)
       (spatialNeck_metric_cast_map_CXSP htop nk.toSpatialNeck)
   have hinv : (1 : ℝ) < eps⁻¹ := by
     rw [lt_inv_comm₀ (by norm_num) nk.eps_pos]

@@ -31,8 +31,8 @@ def traceNormalizedCurvatureOperatorAt (g : SmoothRiemannianMetric I M)
 theorem traceNormalizedCurvatureOperatorMatrixAt_apply (g : SmoothRiemannianMetric I M)
     (x : M) (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) (i j : Fin 3) :
     traceNormalizedCurvatureOperatorMatrixAt g x B i j =
-      2 * metricRm04StandardAt g x (B (bivectorIndex3 i).1) (B (bivectorIndex3 i).2)
-        (B (bivectorIndex3 j).2) (B (bivectorIndex3 j).1) := rfl
+      2 * metricRm04StandardAt g x (B (Tensor.LinearAlgebra.bivectorIndex3 i).1) (B (Tensor.LinearAlgebra.bivectorIndex3 i).2)
+        (B (Tensor.LinearAlgebra.bivectorIndex3 j).2) (B (Tensor.LinearAlgebra.bivectorIndex3 j).1) := rfl
 
 theorem traceNormalizedCurvatureOperatorAt_apply (g : SmoothRiemannianMetric I M)
     (x : M) (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) (v : TraceNormalizedOperator.E3) :
@@ -55,8 +55,8 @@ theorem traceNormalizedCurvatureOperatorAt_inner_self (g : SmoothRiemannianMetri
     (x : M) (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) (v : TraceNormalizedOperator.E3) :
     ⟪traceNormalizedCurvatureOperatorAt g x B v, v⟫_ℝ =
       2 * ∑ i : Fin 3, ∑ j : Fin 3, v i * v j *
-        metricRm04StandardAt g x (B (bivectorIndex3 i).1) (B (bivectorIndex3 i).2)
-          (B (bivectorIndex3 j).2) (B (bivectorIndex3 j).1) := by
+        metricRm04StandardAt g x (B (Tensor.LinearAlgebra.bivectorIndex3 i).1) (B (Tensor.LinearAlgebra.bivectorIndex3 i).2)
+          (B (Tensor.LinearAlgebra.bivectorIndex3 j).2) (B (Tensor.LinearAlgebra.bivectorIndex3 j).1) := by
   rw [traceNormalizedCurvatureOperatorAt_apply, real_inner_smul_left]
   congr 1
   exact (curvatureOperatorMatrixAt_quad_eq_inner x B
@@ -183,7 +183,7 @@ theorem trace_traceNormalizedCurvatureOperatorMatrixAt
     tensor04StandardAt_pair_swap_of_mem_algebraicCurvatureTensorSubmodule A.2 (B j) (B i) (B i) (B j)
   rw [hs, Matrix.trace]
   simp only [Matrix.diag, traceNormalizedCurvatureOperatorMatrixAt_apply, Fin.sum_univ_three,
-    bivectorIndex3, Fin.isValue, ↓reduceIte, Fin.reduceEq]
+    Tensor.LinearAlgebra.bivectorIndex3, Fin.isValue, ↓reduceIte, Fin.reduceEq]
   rw [hdiag, hdiag, hdiag, hswap 0 1, hswap 0 2, hswap 1 2]
   ring
 

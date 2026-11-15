@@ -39,9 +39,9 @@ theorem hlift (H H' : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     (hφemb : IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U' => φ x))
     (hbase : f H.basepoint = φ H'.basepoint)
     (hck : ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R + 2),
-      ckErr H gN 1 f 0 p < 1 / 8)
+      LongTime.metricPullbackError H gN 1 f 0 p < 1 / 8)
     (hck' : ∀ q ∈ riemannianBallOf H'.metric H'.basepoint (8 * R + 8),
-      ckErr H' gN 1 φ 0 q < 1 / 8) :
+      LongTime.metricPullbackError H' gN 1 φ 0 q < 1 / 8) :
     ∀ p ∈ riemannianBallOf H.metric H.basepoint R,
       ∃ q ∈ riemannianBallOf H'.metric H'.basepoint (8 * R + 8), φ q = f p := by
   intro p hp

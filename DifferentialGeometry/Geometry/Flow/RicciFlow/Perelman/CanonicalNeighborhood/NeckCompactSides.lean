@@ -33,8 +33,8 @@ def StrongNeck.bicollar (nk : StrongNeck S eps x t) :
   fun z => nk.map (z.1, (z.2 : ℝ))
 
 theorem StrongNeck.bicollar_isSmoothEmbedding (nk : StrongNeck S eps x t) :
-    Manifold.IsSmoothEmbedding CylinderModel ThreeSpaceModel ∞ nk.bicollar := by
-  let inc : PartialDiffeomorph CylinderModel CylinderModel (SphereTwo × AxialInterval eps⁻¹) Cylinder ∞ :=
+    Manifold.IsSmoothEmbedding Geometry.Neck.CylinderModel ThreeSpaceModel ∞ nk.bicollar := by
+  let inc : PartialDiffeomorph Geometry.Neck.CylinderModel Geometry.Neck.CylinderModel (SphereTwo × AxialInterval eps⁻¹) Cylinder ∞ :=
     DifferentialGeometry.Topology.PartialDiffeomorph.prod
       (Diffeomorph.refl SphereModel SphereTwo ∞).toPartialDiffeomorph
       (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
@@ -43,7 +43,7 @@ theorem StrongNeck.bicollar_isSmoothEmbedding (nk : StrongNeck S eps x t) :
   have hsource (z : SphereTwo × AxialInterval eps⁻¹) :
       (z.1, (z.2 : ℝ)) ∈ nk.map.source :=
     nk.domain ⟨Set.mem_univ _, z.2.property⟩
-  have hlocal : IsLocalDiffeomorph CylinderModel ThreeSpaceModel ∞ nk.bicollar := by
+  have hlocal : IsLocalDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel ∞ nk.bicollar := by
     intro z
     refine ⟨inc.trans nk.map, ?_, ?_⟩
     · change (True ∧ True) ∧ (z.1, (z.2 : ℝ)) ∈ nk.map.source
@@ -97,9 +97,9 @@ def bicollarSides (nk : StrongNeck S eps x t)
 theorem axialReflection_bicollar (nk : StrongNeck S eps x t) :
     nk.axialReflection.bicollar = nk.bicollar ∘ reverseAxialSource eps⁻¹ := by
   funext p
-  change nk.map (cylinderAxialReflection (p.1, (p.2 : ℝ))) =
+  change nk.map (Geometry.Neck.cylinderAxialReflection (p.1, (p.2 : ℝ))) =
     nk.map (p.1, -(p.2 : ℝ))
-  rw [cylinderAxialReflection_apply]
+  rw [Geometry.Neck.cylinderAxialReflection_apply]
 
 theorem axialReflection_bicollar_zero_slice (nk : StrongNeck S eps x t) :
     sliceImage nk.axialReflection.bicollar (axialZero (inv_pos.mpr nk.eps_pos)) =
@@ -108,8 +108,8 @@ theorem axialReflection_bicollar_zero_slice (nk : StrongNeck S eps x t) :
       nk.axialReflection.bicollar (p, axialZero (inv_pos.mpr nk.eps_pos)) =
         nk.bicollar (p, axialZero (inv_pos.mpr nk.eps_pos)) := by
     intro p
-    change nk.map (cylinderAxialReflection (p, 0)) = nk.map (p, 0)
-    rw [cylinderAxialReflection_apply, neg_zero]
+    change nk.map (Geometry.Neck.cylinderAxialReflection (p, 0)) = nk.map (p, 0)
+    rw [Geometry.Neck.cylinderAxialReflection_apply, neg_zero]
   ext y
   constructor
   · rintro ⟨p, hp, rfl⟩

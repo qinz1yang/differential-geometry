@@ -20,12 +20,12 @@ variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W]
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_isCompact_subradial_closedBall (g : SmoothRiemannianMetric ThreeSpaceModel W)
-    (H : FiniteHorn g) :
+    (H : Geometry.Neck.FiniteHorn g) :
     ∃ d : ℝ, 0 < d ∧ ∀ x : W,
       dist (x : UniformSpace.Completion W) H.endpoint < d →
       ∀ R : ℝ, R < dist (x : UniformSpace.Completion W) H.endpoint →
         IsCompact (Metric.closedBall x R) := by
-  obtain ⟨delta, hdelta, htail⟩ := finiteHorn_ball_subset_subend g H 0
+  obtain ⟨delta, hdelta, htail⟩ := Geometry.Neck.FiniteHorn.finiteHorn_ball_subset_subend g H 0
   refine ⟨delta / 4, by positivity, ?_⟩
   intro x hx R hR
   have ha : 0 < dist (x : UniformSpace.Completion W) H.endpoint - R := sub_pos.mpr hR
@@ -48,7 +48,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_isCompac
 variable [SigmaCompactSpace W]
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_exists_subradial_minimizer (g : SmoothRiemannianMetric ThreeSpaceModel W)
-    (H : FiniteHorn g) :
+    (H : Geometry.Neck.FiniteHorn g) :
     ∃ d : ℝ, 0 < d ∧ ∀ x : W,
       dist (x : UniformSpace.Completion W) H.endpoint < d →
       ∀ y : W, dist x y < dist (x : UniformSpace.Completion W) H.endpoint →
@@ -70,7 +70,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_exists_s
   have hK := hcpt x hx R hR
   obtain ⟨gamma, hstart, hend, hsmooth, hmem, hlength, hsub, _, _⟩ :=
     Geometry.exists_smooth_geodesic_minimizer_of_isCompact_closedBall g
-      (fun x y => (edist_dist x y).trans (edist_eq_ofReal_dist g H x y).symm) hK hxyR
+      (fun x y => (edist_dist x y).trans (Geometry.Neck.FiniteHorn.edist_eq_ofReal_dist g H x y).symm) hK hxyR
   exact ⟨R, hxyR, hR, hK, gamma, hstart, hend, hsmooth, hmem, hlength, hsub⟩
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

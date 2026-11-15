@@ -263,7 +263,7 @@ theorem fineMarginGood_cap (Γ : ClosedBirthConstants) {C₁ C₂ : ℝ} (h1 : 1
   have h11 := chain11_margin.{u} Γ h1 h2 hC₁ hC₂
   have h9 := chain09_capPrecision Γ
   have h10' : max C₁ 9 + Real.sqrt C₂ ≤ fineFirstComparisonConstant.{u} Γ := h10.1
-  exact fineMarginGood_of_cap h9.1 h9.2 (le_trans (add_le_add (le_max_left C₁ 9) le_rfl) h10')
+  exact Geometry.Neck.fineMarginGood_of_cap h9.1 h9.2 (le_trans (add_le_add (le_max_left C₁ 9) le_rfl) h10')
     h10.2 h11.1 W hW hcap
 
 theorem hasMargins_cap (Γ : ClosedBirthConstants) {C₁ C₂ : ℝ} (h1 : 1 ≤ C₁) (h2 : 1 ≤ C₂)
@@ -289,7 +289,7 @@ theorem fineGood_cxcc (Γ : ClosedBirthConstants) {C₁ C₂ : ℝ} (h1 : 1 ≤ 
   have h10 := chain10_capAmplify.{u} Γ hC₁ hC₂
   have h11 := chain11_margin.{u} Γ h1 h2 hC₁ hC₂
   have h9 := chain09_capPrecision Γ
-  exact fineGood_implies_fineMarginGood h9.1 h9.2 h10.1 h10.2 h11.2 h11.1 hgood
+  exact Geometry.Neck.fineGood_implies_fineMarginGood h9.1 h9.2 h10.1 h10.2 h11.2 h11.1 hgood
 
 theorem fineGood_cxcc_fixed (Γ : ClosedBirthConstants)
     (hgood : ∃ W : SpatialCanonicalWitness g (p6FineEta Γ.epsilon)

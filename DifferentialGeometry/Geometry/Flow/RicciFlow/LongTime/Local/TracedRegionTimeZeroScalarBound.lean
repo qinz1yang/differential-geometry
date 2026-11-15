@@ -36,10 +36,11 @@ namespace ObservedHistory
 
 open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialNeck SpatialCanonicalWitness
   neckModelTolerance neckModelTolerance_le
-  exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives
-  neck_alternatives_of_local_flow_limit_at_shifted_times
   monotone_and_cover_of_riemannianBallOf_eq
-  tendsto_metricDerivNormSupOn_localPull_shifted_to_zero_of_time_lipschitz)
+)
+open DifferentialGeometry.Geometry.Neck (exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives)
+open DifferentialGeometry.CheegerGromovCompactness (neck_alternatives_of_local_flow_limit_at_shifted_times)
+open DifferentialGeometry.CheegerGromovCompactness (tendsto_metricDerivNormSupOn_localPull_shifted_to_zero_of_time_lipschitz)
 
 attribute [local instance] CheegerGromovCompactness.PointedRiemannianManifold.topology
   CheegerGromovCompactness.PointedRiemannianManifold.charted
@@ -184,10 +185,10 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_local
     rw [← Real.exp_nat_mul]
     norm_num
   obtain ⟨hη₀, hslice⟩ :=
-    (exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives.{u}).choose_spec
-  let η₀ := (exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives.{u}).choose
+    (Geometry.Neck.exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives.{u}).choose_spec
+  let η₀ := (Geometry.Neck.exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives.{u}).choose
   have hη₀def : η₀ =
-      (exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives.{u}).choose := rfl
+      (Geometry.Neck.exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives.{u}).choose := rfl
   let alpha := min (η₀ / 2) (1 / 44)
   have halpha_def : alpha = min (η₀ / 2) (1 / 44) := rfl
   have halpha : 0 < alpha := lt_min (by positivity) (by norm_num)
@@ -199,10 +200,10 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_local
     (neckModelTolerance_le alpha).trans_lt (by linarith only [hsmall2])
   have hεα : eps ≤ neckModelTolerance alpha := heps
   obtain ⟨C', hC'⟩ := hslice P.metric hcompl hcone h2α (by
-    refine neck_alternatives_of_local_flow_limit_at_shifted_times halpha hsmall2 hf F Cd hcan
+    refine CheegerGromovCompactness.neck_alternatives_of_local_flow_limit_at_shifted_times halpha hsmall2 hf F Cd hcan
       hPc hconn hV hVF hφF (G := fun _ => P.metric) hψ₁ (σ := fun _ => σ₀)
       (fun _ _ k _ K' hK' p η hη =>
-        (tendsto_metricDerivNormSupOn_localPull_shifted_to_zero_of_time_lipschitz hf F Cd hcan
+        (CheegerGromovCompactness.tendsto_metricDerivNormSupOn_localPull_shifted_to_zero_of_time_lipschitz hf F Cd hcan
           hPc hV hφF hψ₁ hconv0 hβτ hlip hσ₀ (fun m => (hσ₀E m).1) k K' hK' p hη).imp
           fun _ hj i hi => (hj i hi).imp fun _ hb =>
             ⟨⟨le_trans (neg_le_neg (le_trans (hβτle k) ((hτ1 k).trans (by

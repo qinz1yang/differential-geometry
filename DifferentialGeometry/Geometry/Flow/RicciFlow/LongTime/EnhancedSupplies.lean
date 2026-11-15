@@ -34,7 +34,7 @@ theorem canonicalWindowsSupply_of_linked {P : OrientedThreeStage.{u}} {g : P.Met
 theorem epsilonSmall_of_cone {ε : ℝ} (h : ConeEpsilonSupply ε) : ε < 1 / 100 :=
   lt_of_le_of_lt h profile_cone_tolerance_lt_one_hundredth
 
-theorem profile_cone_tolerance_eq_cone_accuracy : profileConeTolerance = coneAccuracy :=
+theorem profile_cone_tolerance_eq_cone_accuracy : Surgery.Topology.coneAccuracy = coneAccuracy :=
   rfl
 
 theorem coneEpsilonSupply_of_le_coneAccuracy {ε : ℝ} (h : ε ≤ coneAccuracy) :
@@ -139,7 +139,7 @@ theorem sampleEnhancedParameters_supplies :
       RadiusAntitoneSupply sampleEnhancedParameters.{u} ∧
       CollarWindowSupply.{u} sampleEnhancedParameters.{u} ∧
       ModelConstraintsSupply sampleEnhancedParameters.{u} εProf.{u} ∧
-      CanonicalConstantsSupply profileConeTolerance 1 1 ∧ ConeEpsilonSupply profileConeTolerance := by
+      CanonicalConstantsSupply Surgery.Topology.coneAccuracy 1 1 ∧ ConeEpsilonSupply Surgery.Topology.coneAccuracy := by
   have hT := DifferentialGeometry.RicciFlow.StandardCap.transitionEnd_pos
   refine ⟨sampleParameters_accuracyDecay, sampleParameters_radiusAntitone,
     ⟨(exists_collarLength.{u}).choose_spec.choose_spec.2, le_rfl⟩,

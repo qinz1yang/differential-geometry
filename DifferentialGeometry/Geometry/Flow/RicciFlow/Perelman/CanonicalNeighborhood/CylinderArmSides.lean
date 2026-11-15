@@ -27,9 +27,9 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 variable (P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
 
 theorem exists_strict_axial_endpoint_sides_of_cylinder_ray_cluster
-    (e : Diffeomorph CylinderModel ThreeSpaceModel Cylinder P.M ∞) (p : Sphere 2)
+    (e : Diffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder P.M ∞) (p : Sphere 2)
     (hmark : e (p, 0) = P.basepoint)
-    (hmetric : Diffeomorph.pullbackMetricCross (P.S.base.metric 0) e = cylinderReferenceMetric 0)
+    (hmetric : Diffeomorph.pullbackMetricCross (P.S.base.metric 0) e = Geometry.Neck.cylinderReferenceMetric 0)
     (rays : Fin 2 × ℝ≥0 → P.M)
     (hradial : ∀ j r, metricDistance (P.S.base.metric 0) P.basepoint (rays (j, r)) = r)
     (f : ℕ → Fin 2 × ℝ≥0 → P.M) (hcluster : MapClusterPt rays atTop f)
@@ -42,18 +42,18 @@ theorem exists_strict_axial_endpoint_sides_of_cylinder_ray_cluster
           H < (e.symm (f i (1, r))).2) ∨
         (∃ᶠ i in atTop, (e.symm (f i (1, r))).2 < -H ∧
           H < (e.symm (f i (0, r))).2)) := by
-  obtain ⟨D, hD, herror⟩ := exists_cylinderReference_axial_distance_error
+  obtain ⟨D, hD, herror⟩ := Geometry.Neck.exists_cylinderReference_axial_distance_error
   obtain ⟨R, hR, hsigns⟩ := exists_opposite_axial_coordinates_threshold hD.le htheta (H + 1)
   let r : ℝ≥0 := ⟨R, hR.le⟩
   have hbaseinv : e.symm P.basepoint = (p, (0 : ℝ)) := by
     rw [← hmark, e.symm_apply_apply]
   have hdist (z w : P.M) : metricDistance (P.S.base.metric 0) z w =
-      (riemannianEDistOf (cylinderReference.metric 0) (e.symm z) (e.symm w)).toReal := by
+      (riemannianEDistOf (Geometry.Neck.cylinderReference.metric 0) (e.symm z) (e.symm w)).toReal := by
     have hh := edistOf_pullbackMetricCross (P.S.base.metric 0) e (e.symm z) (e.symm w)
     rw [hmetric, e.apply_symm_apply, e.apply_symm_apply] at hh
     exact congrArg ENNReal.toReal hh.symm
   have hraderr (j : Fin 2) : |R - (|(e.symm (rays (j, r))).2|)| ≤ D := by
-    have hh := herror cylinderReference (e.symm P.basepoint) (e.symm (rays (j, r)))
+    have hh := herror Geometry.Neck.cylinderReference (e.symm P.basepoint) (e.symm (rays (j, r)))
     rw [← hdist, hradial j r, hbaseinv] at hh
     change abs (R - abs ((0 : ℝ) - (e.symm (rays (j, r))).2)) ≤ D at hh
     simpa only [zero_sub, abs_neg] using hh
@@ -61,7 +61,7 @@ theorem exists_strict_axial_endpoint_sides_of_cylinder_ray_cluster
       |metricDistance (P.S.base.metric 0) (rays (0, r)) (rays (1, r)) -
         (|(e.symm (rays (0, r))).2 - (e.symm (rays (1, r))).2|)| ≤ D := by
     rw [hdist]
-    exact herror cylinderReference _ _
+    exact herror Geometry.Neck.cylinderReference _ _
   have hs := hsigns R le_rfl R R _ _ _ ⟨le_rfl, by linarith⟩ ⟨le_rfl, by linarith⟩
     ENNReal.toReal_nonneg (hraderr 0) (hraderr 1) hpairerr (hangle r hR)
   have hopen (j : Fin 2) : Continuous (fun g : Fin 2 × ℝ≥0 → P.M =>
@@ -102,11 +102,11 @@ theorem exists_strict_original_inverse_arm_endpoint_sides
     (g : ∀ i, SmoothRiemannianMetric ThreeSpaceModel (M i)) (x : ∀ i, M i)
     (Psi : ∀ i, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P.M (M i) ∞)
     (Q : ℕ → ℝ) (hQ : ∀ i, 0 < Q i)
-    (arms : ∀ i, Fin 2 → MinimizingArm (g i) (x i))
+    (arms : ∀ i, Fin 2 → Topology.ThreeManifold.MinimizingArm (g i) (x i))
     (hlength : ∀ j, Tendsto (fun i => Real.sqrt (Q i) * (arms i j).length) atTop atTop)
-    (e : Diffeomorph CylinderModel ThreeSpaceModel Cylinder P.M ∞) (p : Sphere 2)
+    (e : Diffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder P.M ∞) (p : Sphere 2)
     (hmark : e (p, 0) = P.basepoint)
-    (hmetric : Diffeomorph.pullbackMetricCross (P.S.base.metric 0) e = cylinderReferenceMetric 0)
+    (hmetric : Diffeomorph.pullbackMetricCross (P.S.base.metric 0) e = Geometry.Neck.cylinderReferenceMetric 0)
     (rays : Fin 2 × ℝ≥0 → P.M)
     (hradial : ∀ j r, metricDistance (P.S.base.metric 0) P.basepoint (rays (j, r)) = r)
     (hcluster : MapClusterPt rays atTop

@@ -19,7 +19,7 @@ variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W]
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_exists_compact_near_minimizing_hull
-    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) (i : ℕ)
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) (i : ℕ)
     {A B : Set W} (hA : IsCompact A) (hB : IsCompact B)
     (hgap : ∀ x ∈ A, ∀ y ∈ B,
       dist x y < dist (x : UniformSpace.Completion W) H.endpoint +
@@ -36,7 +36,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_exists_c
 variable [SigmaCompactSpace W]
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_compact_connectors_depth :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ outer : ℕ, ∃ inner : ℕ,
         closure (H.subend inner) ⊆ H.subend outer ∧
         ∀ A B : Set W, IsCompact A → IsCompact B →
@@ -53,7 +53,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_compact_conn
   intro g H hdepth outer
   obtain ⟨j, hj, hconnect⟩ := hmin g H ((le_max_right _ _).trans hdepth) outer
   obtain ⟨d, hd, hrays⟩ := _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_exists_intrinsic_endRay_near_endpoint g H
-  obtain ⟨k, hk⟩ := finiteHorn_subend_radial_small g H hd
+  obtain ⟨k, hk⟩ := Geometry.Neck.FiniteHorn.finiteHorn_subend_radial_small g H hd
   have hmono : Antitone H.subend := antitone_nat_of_succ_le H.nested
   refine ⟨max j k, (closure_mono (hmono (le_max_left j k))).trans hj, ?_⟩
   intro A B hA hB hAin hBin

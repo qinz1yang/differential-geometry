@@ -74,7 +74,7 @@ theorem det_polar_bridge {c : ℝ} {v z : ℂ} {r₀ : ℝ} {Θ : ℂ → ℝ} {
       ContDiffAt ℝ ∞ (fun u => ‖u - v‖) z).differentiableAt (by simp)
   have hργ : ∀ᶠ t in 𝓝 (0 : ℝ), ‖circ v z t - v‖ = ‖z - v‖ :=
     Eventually.of_forall fun t => norm_circ_sub _ _ _
-  have key := det_fderiv_polar (c := (c : ℂ)) (S := fun d : ℝ => 3 / 2 + profileSlope * (d - r₀))
+  have key := Analysis.det_fderiv_polar (c := (c : ℂ)) (S := fun d : ℝ => 3 / 2 + profileSlope * (d - r₀))
     (ρ := fun u => ‖u - v‖) (Θ := Θ) (N := z - v) hSd hρ hΘ (hasDerivAt_circ v z)
     (circ_zero _ _) hργ hΘγ (hasDerivAt_norm_ray z v) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.hasDerivAt_comp_ray hΘ)
   rw [cross_mul_I] at key

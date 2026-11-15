@@ -225,7 +225,7 @@ theorem good_point_buffered_canonical_of_frontier {kappa alpha theta : ℝ}
           (o : TangentOrientationSection M) (x : M) (t : ℝ),
           OrientedWitness S o epsStar kappa x t →
           Nonempty (BufferedCanonical S alpha C H x t) ∧
-          ∀ a b : MinimizingArm (S.base.metric t) x, ∀ s v : ℝ,
+          ∀ a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x, ∀ s v : ℝ,
             s ∈ Set.Ioc 0 a.length → v ∈ Set.Ioc 0 b.length →
             Real.sqrt (S.scalar t x) * s ∈ Set.Icc Lmin Lmax →
             Real.sqrt (S.scalar t x) * v ∈ Set.Icc Lmin Lmax →

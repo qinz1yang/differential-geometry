@@ -72,8 +72,8 @@ noncomputable def traceNormalizedCurvatureOperatorMatrixAt
     traceNormalizedCurvatureOperatorMatrixAt (I := I) x basis A i j =
       2 * tensor04StandardAt (I := I) (M := M)
         (A : Tensor04At (I := I) (M := M) x)
-        (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-        (basis (bivectorIndex3 j).2) (basis (bivectorIndex3 j).1) := by
+        (basis (Tensor.LinearAlgebra.bivectorIndex3 i).1) (basis (Tensor.LinearAlgebra.bivectorIndex3 i).2)
+        (basis (Tensor.LinearAlgebra.bivectorIndex3 j).2) (basis (Tensor.LinearAlgebra.bivectorIndex3 j).1) := by
   rfl
 
 theorem traceNormalizedCurvatureOperatorMatrixAt_trace_eq_twice_sectionalSum
@@ -83,8 +83,8 @@ theorem traceNormalizedCurvatureOperatorMatrixAt_trace_eq_twice_sectionalSum
       2 * ∑ i : Fin 3,
         tensor04StandardAt (I := I) (M := M)
           (A : Tensor04At (I := I) (M := M) x)
-          (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-          (basis (bivectorIndex3 i).2) (basis (bivectorIndex3 i).1) := by
+          (basis (Tensor.LinearAlgebra.bivectorIndex3 i).1) (basis (Tensor.LinearAlgebra.bivectorIndex3 i).2)
+          (basis (Tensor.LinearAlgebra.bivectorIndex3 i).2) (basis (Tensor.LinearAlgebra.bivectorIndex3 i).1) := by
   rw [traceNormalizedCurvatureOperatorMatrixAt,
     traceNormalizedCurvatureOperatorMatrix3_trace,
     curvatureOperatorMatrixAt_trace_eq_sectionalSum]
@@ -161,7 +161,7 @@ theorem traceNormalizedMetricCurvatureOperatorMatrixAt_trace_eq_metricScalarAt
   conv_rhs => rw [Fin.sum_univ_three]
   rw [hTrace 0 0, hTrace 1 1, hTrace 2 2]
   simp only [metricAlgebraicCurvatureTensorAt_coe, tensor04StandardAt_apply,
-    Fin.sum_univ_three, delta3, bivectorIndex3, Fin.isValue, Fin.reduceEq,
+    Fin.sum_univ_three, delta3, Tensor.LinearAlgebra.bivectorIndex3, Fin.isValue, Fin.reduceEq,
     ↓reduceIte, one_mul, zero_mul]
   have hsymm := metricRm04At_mem_algebraicCurvatureTensorSubmodule
     (I := I) (M := M) g x
@@ -241,12 +241,12 @@ theorem curvatureOperatorReaction3_apply_eq_negative_b_comp
     (R : Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ)
     (hR : AlgebraicCurvatureSymmetries3 R) (i j : Fin 3) :
     curvatureOperatorReaction3
-        (fun p q => 2 * R (bivectorIndex3 p).1 (bivectorIndex3 p).2
-          (bivectorIndex3 q).2 (bivectorIndex3 q).1) i j =
-      let a := (bivectorIndex3 i).1
-      let b := (bivectorIndex3 i).2
-      let c := (bivectorIndex3 j).2
-      let d := (bivectorIndex3 j).1
+        (fun p q => 2 * R (Tensor.LinearAlgebra.bivectorIndex3 p).1 (Tensor.LinearAlgebra.bivectorIndex3 p).2
+          (Tensor.LinearAlgebra.bivectorIndex3 q).2 (Tensor.LinearAlgebra.bivectorIndex3 q).1) i j =
+      let a := (Tensor.LinearAlgebra.bivectorIndex3 i).1
+      let b := (Tensor.LinearAlgebra.bivectorIndex3 i).2
+      let c := (Tensor.LinearAlgebra.bivectorIndex3 j).2
+      let d := (Tensor.LinearAlgebra.bivectorIndex3 j).1
       4 * ((-bComp delta3 R a b c d) - (-bComp delta3 R a b d c) +
         (-bComp delta3 R a c b d) - (-bComp delta3 R a d b c)) := by
   let Ric := fun p q => -standardRicci3 R p q
@@ -267,10 +267,10 @@ theorem curvatureOperatorReaction3_apply_eq_negative_b_comp
       (curvatureOperatorMatrixOfRicci Ric)) i) j
   rw [← curvatureOperatorReactionMatrix_eq_hamiltonIveyMatrixReaction Ric hRic] at hnorm
   change curvatureOperatorReaction3
-      (fun p q => 2 * rm Ric (bivectorIndex3 p).1 (bivectorIndex3 p).2
-        (bivectorIndex3 q).2 (bivectorIndex3 q).1) i j =
-    2 * (-2 * Bsharp Ric (bivectorIndex3 i).1 (bivectorIndex3 i).2
-      (bivectorIndex3 j).2 (bivectorIndex3 j).1) at hnorm
+      (fun p q => 2 * rm Ric (Tensor.LinearAlgebra.bivectorIndex3 p).1 (Tensor.LinearAlgebra.bivectorIndex3 p).2
+        (Tensor.LinearAlgebra.bivectorIndex3 q).2 (Tensor.LinearAlgebra.bivectorIndex3 q).1) i j =
+    2 * (-2 * Bsharp Ric (Tensor.LinearAlgebra.bivectorIndex3 i).1 (Tensor.LinearAlgebra.bivectorIndex3 i).2
+      (Tensor.LinearAlgebra.bivectorIndex3 j).2 (Tensor.LinearAlgebra.bivectorIndex3 j).1) at hnorm
   rw [← hrep] at hnorm
   rw [hnorm]
   dsimp only

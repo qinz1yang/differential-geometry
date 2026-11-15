@@ -43,8 +43,8 @@ theorem SpatialNeck.exists_image_of_local_isometry
   have hscalar : metricScalarAt g p = metricScalarAt h (f p) :=
     (curvature_of_injective_local_isometry g h f hf hinj hmetric p).1
   have hQ : 0 < metricScalarAt h (f p) := hscalar ▸ nk.Q_pos
-  have hder (z : Cylinder) (hz : z ∈ nk.map.source) (v : TangentSpace CylinderModel z) :
-      mfderiv CylinderModel ThreeSpaceModel Φ z v = mfderiv ThreeSpaceModel ThreeSpaceModel f (nk.map z) (mfderiv CylinderModel ThreeSpaceModel nk.map z v) := by
+  have hder (z : Cylinder) (hz : z ∈ nk.map.source) (v : TangentSpace Geometry.Neck.CylinderModel z) :
+      mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel Φ z v = mfderiv ThreeSpaceModel ThreeSpaceModel f (nk.map z) (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map z v) := by
     have he : (Φ : Cylinder → N) = f ∘ nk.map := funext hΦ
     rw [he, mfderiv_comp z ((hf _).mdifferentiableAt (by simp))
       (nk.map.mdifferentiableAt (by simp) hz)]
@@ -60,11 +60,11 @@ theorem SpatialNeck.exists_image_of_local_isometry
         have hd0 := hder z (nk.domain hz) (v 0)
         have hd1 := hder z (nk.domain hz) (v 1)
         change metricScalarAt g p * g.inner (nk.map z)
-            (show ThreeSpace from mfderiv CylinderModel ThreeSpaceModel nk.map z (v 0))
-            (show ThreeSpace from mfderiv CylinderModel ThreeSpaceModel nk.map z (v 1)) =
+            (show ThreeSpace from mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map z (v 0))
+            (show ThreeSpace from mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map z (v 1)) =
           metricScalarAt h (f p) * h.inner (Φ z)
-            (show ThreeSpace from mfderiv CylinderModel ThreeSpaceModel Φ z (v 0))
-            (show ThreeSpace from mfderiv CylinderModel ThreeSpaceModel Φ z (v 1))
+            (show ThreeSpace from mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel Φ z (v 0))
+            (show ThreeSpace from mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel Φ z (v 1))
         rw [hd0, hd1, hmetric, hscalar, hΦ]
       jet := nk.comparison.jet
       jet_zero := nk.comparison.jet_zero

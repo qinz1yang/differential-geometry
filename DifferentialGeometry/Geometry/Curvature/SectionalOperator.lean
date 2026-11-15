@@ -16,9 +16,9 @@ abbrev SectionalOperator.E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem exists_pair_of_bivector_coordinates (c : Fin 3 → ℝ) :
     ∃ u v : Fin 3 → ℝ, ∀ i : Fin 3,
-      u (bivectorIndex3 i).1 * v (bivectorIndex3 i).2 -
-        u (bivectorIndex3 i).2 * v (bivectorIndex3 i).1 = c i := by
-  simpa [DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3, bivectorIndex3] using
+      u (Tensor.LinearAlgebra.bivectorIndex3 i).1 * v (Tensor.LinearAlgebra.bivectorIndex3 i).2 -
+        u (Tensor.LinearAlgebra.bivectorIndex3 i).2 * v (Tensor.LinearAlgebra.bivectorIndex3 i).1 = c i := by
+  simpa [DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3, Tensor.LinearAlgebra.bivectorIndex3] using
     DifferentialGeometry.Tensor.LinearAlgebra.exists_pair_eq_bivector_coordinates c
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -49,10 +49,10 @@ private theorem exists_pair_for_curvature_quadratic
   have hv : ∀ i, B.repr v i = b i := fun i => congrArg (fun f => f i) (B.equivFun.apply_symm_apply b)
   have hcoeff : ∀ i : Fin 3,
       (∑ k : Fin 1, (1 : ℝ) *
-        (B.repr ((fun _ : Fin 1 => u) k) (bivectorIndex3 i).1 *
-          B.repr ((fun _ : Fin 1 => v) k) (bivectorIndex3 i).2 -
-          B.repr ((fun _ : Fin 1 => u) k) (bivectorIndex3 i).2 *
-          B.repr ((fun _ : Fin 1 => v) k) (bivectorIndex3 i).1)) = c i := by
+        (B.repr ((fun _ : Fin 1 => u) k) (Tensor.LinearAlgebra.bivectorIndex3 i).1 *
+          B.repr ((fun _ : Fin 1 => v) k) (Tensor.LinearAlgebra.bivectorIndex3 i).2 -
+          B.repr ((fun _ : Fin 1 => u) k) (Tensor.LinearAlgebra.bivectorIndex3 i).2 *
+          B.repr ((fun _ : Fin 1 => v) k) (Tensor.LinearAlgebra.bivectorIndex3 i).1)) = c i := by
     intro i
     simpa only [Fin.sum_univ_one, one_mul, hu, hv] using hab i
   have hgram := algebraicCurvatureIdentityQuadraticEval_eq_bivectorNormSq g x
@@ -114,7 +114,7 @@ theorem traceNormalizedCurvatureOperatorAt_inner_self_nonneg_of_sectionalCurvatu
   convert hcoord using 1
   simp [R, Bortho, metricAlgebraicCurvatureTensorAt_coe, metricRm04StandardAt,
     tensor04StandardAt, vec4_eq_four, DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3,
-    bivectorIndex3]
+    Tensor.LinearAlgebra.bivectorIndex3]
   rfl
 
 omit [BoundarylessManifold I M] in

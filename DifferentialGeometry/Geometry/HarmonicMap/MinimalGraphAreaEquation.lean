@@ -319,13 +319,13 @@ private theorem chartGraphArea_coordinate_stress
     exact hcov
   constructor
   · simp only [ImmersedDiskDivergence.fluxOne, ImmersedDiskDivergence.fluxI,
-      ImmersedDiskDivergence.gramA, ImmersedDiskDivergence.gramB,
+      Geometry.diskMapConformalCoefficient, ImmersedDiskDivergence.gramB,
       ImmersedDiskDivergence.gramC, riemannianAreaDensity, tangentTwoJacobian,
       hmetric, hpartial, hpartial_mf, hsection]
     dsimp only [chartGraphAreaFlux, chartGraphAreaLagrangian, P, Z]
     congr 1 <;> ring
   · simp only [ImmersedDiskDivergence.immersedSectionDivergence,
-      ImmersedDiskDivergence.gramA, ImmersedDiskDivergence.gramB,
+      Geometry.diskMapConformalCoefficient, ImmersedDiskDivergence.gramB,
       ImmersedDiskDivergence.gramC, riemannianAreaDensity, tangentTwoJacobian,
       hmetric, hpartial, hpartial_mf, hcov]
     rfl

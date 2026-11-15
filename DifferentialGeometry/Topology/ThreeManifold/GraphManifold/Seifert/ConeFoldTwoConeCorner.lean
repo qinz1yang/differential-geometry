@@ -346,7 +346,7 @@ theorem det_fderiv_cornerConeC_ne_zero (hθ : 0 < σ.θ₂) {p : ℕ} (hp : 1 �
       rw [ofReal_zero, zero_mul, add_zero]
       exact hΘd.hasFDerivAt
     exact hF'.comp_hasDerivAt 0 hl
-  have hdet := det_fderiv_polar (c := -(3 / 2 : ℂ))
+  have hdet := Analysis.det_fderiv_polar (c := -(3 / 2 : ℂ))
     (S := coneRadial p a b σ.vertexOne.im σ.constK) (ρ := σ.etaOne)
     (Θ := σ.angleConeC p a b φa φb) hSd hρd hΘd hγ h0 hργ hDd hρN hΘN
   have hfun : (fun u => -(3 / 2 : ℂ) + ((coneRadial p a b σ.vertexOne.im σ.constK
@@ -354,6 +354,7 @@ theorem det_fderiv_cornerConeC_ne_zero (hθ : 0 < σ.θ₂) {p : ℕ} (hp : 1 �
       σ.cornerConeC p a b φa φb := rfl
   rw [hfun] at hdet
   intro h0'
+  simp only [ContinuousLinearMap.det] at h0'
   rw [h0', zero_mul] at hdet
   have hS0 : 0 < coneRadial p a b σ.vertexOne.im σ.constK (σ.etaOne z) := by
     have hτ0 := coneStep_nonneg a b (σ.etaOne z)

@@ -146,7 +146,7 @@ theorem lateCutFamily_hasEventualDerivativeBounds_of_traced_region_supplies {P :
       4 ≤ pp.modelOrder →
       ∀ (i : Fin (sliceHistory F s).eventCount)
         (R : GeometricCutoffRecord (sliceHistory F s).toHistory i pp),
-        (∀ b, linkedCanonicalWindow_O2 (R.static b)) →
+        (∀ b, LongTime.linkedCanonicalWindow (R.static b)) →
         ∀ y ∈ frontier (range ((sliceHistory F s).toHistory.event i).oldOutput),
           ∃ (b : ((sliceHistory F s).toHistory.event i).RetainedBoundaryIndex)
             (c : neckRetainedCollar (R.static b).delta), c.1.2 ≤ 1 ∧
@@ -161,7 +161,7 @@ theorem lateCutFamily_hasEventualDerivativeBounds_of_traced_region_supplies {P :
         pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
         32 * (Dcap + 1) + 2 ≤ pp.modelRadius →
         pp.modelAccuracy ≤ εc → 4 ≤ pp.modelOrder →
-        (∀ i hi b, linkedCanonicalWindow_O2 ((records i hi).static b)) →
+        (∀ i hi b, LongTime.linkedCanonicalWindow ((records i hi).static b)) →
       ∀ (j : Fin (sliceHistory F s).eventCount)
         (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ)
         (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex) (z : Manifold.ThreeBall),
@@ -180,7 +180,7 @@ theorem lateCutFamily_hasEventualDerivativeBounds_of_traced_region_supplies {P :
         pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
         32 * (Dcap + 1) + 2 ≤ pp.modelRadius →
         pp.modelAccuracy ≤ εH → 4 ≤ pp.modelOrder →
-        (∀ i hi b, linkedCanonicalWindow_O2 ((records i hi).static b)) →
+        (∀ i hi b, LongTime.linkedCanonicalWindow ((records i hi).static b)) →
       ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ → ρ ≤ bH * Real.sqrt s.time →
         (∃ n, ∃ i : Fin (F.tower.history n).eventCount, ∃ h,
           (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time ∧
@@ -230,7 +230,7 @@ theorem lateCutFamily_hasEventualDerivativeBounds_of_traced_region_supplies {P :
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
           (∀ k : ℕ, k ≤ n + 1 → ∀ p ∈ riemannianClosedBallOf H.metric o ξ⁻¹,
-            ckErr H H'.metric 1 f k p < ξ / 3) →
+            LongTime.metricPullbackError H H'.metric 1 f k p < ξ / 3) →
           ∃ e : H.Carrier ≃ H'.Carrier, ContMDiff (𝓡 3) (𝓡 3) ∞ e ∧
             ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm ∧
             (∀ p, localPullInner H'.metric e p = H.metric.inner p) ∧

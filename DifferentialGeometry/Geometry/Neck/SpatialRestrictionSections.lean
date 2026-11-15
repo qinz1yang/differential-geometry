@@ -18,7 +18,7 @@ theorem section_image_eq_restricted_neck_of_image_eq
     [T2Space M] (U : TopologicalSpace.Opens M)
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {p : M} {hp : p ∈ U} {eps beta q : ℝ}
     (nk : SpatialNeck g eps p) (parent : SpatialNeck (g.restrictOpen U) beta ⟨p, hp⟩)
-    (T : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder U ∞)
+    (T : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder U ∞)
     (hmap : ∀ z ∈ univ ×ˢ Ioo (-beta⁻¹) beta⁻¹, (parent.map z : M) = nk.map z)
     (himage : nk.map '' (univ ×ˢ ({0} : Set ℝ)) =
       (Subtype.val : U → M) '' (T '' (univ ×ˢ ({q} : Set ℝ)))) :

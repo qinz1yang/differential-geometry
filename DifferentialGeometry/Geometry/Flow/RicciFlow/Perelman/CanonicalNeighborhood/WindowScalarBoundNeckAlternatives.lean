@@ -47,7 +47,7 @@ theorem exists_scalar_bound_far_of_neck_alternatives :
           metricDistance g x y ≤ metricDistance P.metric x y + A) →
         ∀ y : P.M, Rf < metricDistance P.metric p y → metricScalarAt g y ≤ Cf := by
   obtain ⟨eta0, heta0, hsep⟩ :=
-    exists_far_spatialNeck_unbounded_separated_component_of_nonnegative.{u}
+    Geometry.Neck.exists_far_spatialNeck_unbounded_separated_component_of_nonnegative.{u}
   refine ⟨eta0, heta0, ?_⟩
   intro P _ _ hcomplete0 hcone0 κ K hκ hnc hK ε C q A heps hA p
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
@@ -185,7 +185,7 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_neck_alternatives :
           metricScalarAt (G τ) x ≤ C) →
       ∃ C : ℝ, ∀ τ ∈ Ioc (-Tstar) 0, ∀ x : P.M, metricScalarAt (G τ) x ≤ C := by
   obtain ⟨eps₀, heps₀, hslice⟩ :=
-    exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives.{u}
+    Geometry.Neck.exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives.{u}
   obtain ⟨εF, hεF, hfar⟩ := exists_scalar_bound_far_of_neck_alternatives.{u}
   refine ⟨min eps₀ εF, lt_min heps₀ hεF, ?_⟩
   intro P _ Tstar hT G hS hG0 hcomplete hcone hnc ε C q Ctime heps hW hderiv hRP

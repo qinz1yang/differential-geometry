@@ -90,7 +90,7 @@ theorem exists_uniform_scalar_bound_outside_terminal_ball (kappa : ℝ) :
                 metricDistance (B.solution.base.metric s) x y ≤ metricDistance L.space.metric x y + A) →
               ∀ y : L.space.M, R < metricDistance L.space.metric p y →
                 B.solution.scalar s y ≤ C := by
-  obtain ⟨eta0, heta0, hsep⟩ := exists_far_spatialNeck_unbounded_separated_component_of_nonnegative.{u}
+  obtain ⟨eta0, heta0, hsep⟩ := Geometry.Neck.exists_far_spatialNeck_unbounded_separated_component_of_nonnegative.{u}
   let alpha := min (eta0 / 4) (1 / 64)
   have halpha : 0 < alpha := lt_min (by positivity) (by norm_num)
   have hsmall : alpha < 1 / 32 := (min_le_right _ _).trans_lt (by norm_num)

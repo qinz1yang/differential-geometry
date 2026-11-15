@@ -30,7 +30,7 @@ theorem profile_boundary_singletons_and_finite_critical_set
     (hcontact : ∀ x : M, ρ x = 0 → ∀ v : TangentSpace 𝓘(ℝ, E) x,
       v ≠ 0 → 0 < hessFun g ρ x v v) :
     let U : Opens M := ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
-    let δ : M → ℝ := fun x => cutoff a (ρ x)
+    let δ : M → ℝ := fun x => Metric.smoothCutoff a (ρ x)
     let hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ :=
       (BarrierProfile.cutoff_smooth a).contMDiff.comp hρ
     let hU : ∀ x : M, x ∈ U ↔ 0 < δ x :=

@@ -64,7 +64,7 @@ theorem collar_mem_interior {p : Torus × ℝ} (h1 : -1 < p.2) (h2 : p.2 < 0) :
       (T.boundary.collar q).toOpenPartialHomeomorph.map_source hsrc
     exact Set.disjoint_left.mp (T.boundary.disjoint hjq) a1 (show T.boundary.torusMap j x ∈ (T.boundary.collar q).target by rw [hx]; exact a2)
 
-theorem bcFun_injOn : InjOn (bcFun T q) bcSource := by
+theorem bcFun_injOn : InjOn (bcFun T q) ThreeManifold.signedCollarSource := by
   have hinc := T.embedding.isEmbedding.injective
   have hcus := (T.cuspEmbedding q).isEmbedding.injective
   intro p hp p' hp' h
@@ -90,7 +90,7 @@ theorem bcFun_injOn : InjOn (bcFun T q) bcSource := by
     exact Prod.ext (Prod.mk.inj h3).1 h4
 
 def bicollar : OpenPartialHomeomorph (Torus × ℝ) H.Carrier :=
-  Manifold.ofInjOnTorusLine (bcFun T q) bcSource isOpen_bcSource
+  Manifold.ofInjOnTorusLine (bcFun T q) ThreeManifold.signedCollarSource isOpen_bcSource
     (continuousOn_bcFun T q) (bcFun_injOn T q)
 
 theorem bicollar_source : (bicollar T q).source = {p | -1 < p.2 ∧ p.2 < 1} := rfl

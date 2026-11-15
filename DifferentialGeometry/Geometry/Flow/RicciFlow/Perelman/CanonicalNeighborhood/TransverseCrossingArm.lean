@@ -21,7 +21,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 theorem exists_transversePath_of_neg_pos [T2Space M] {J : RealTimeInterval}
     {S : SolutionOn (I := ThreeSpaceModel) (M := M) J} {eps : ℝ} {x : M} {t : ℝ}
-    (neck : StrongNeck S eps x t) (a b : MinimizingArm (S.base.metric t) x) {s v : ℝ}
+    (neck : StrongNeck S eps x t) (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s v : ℝ}
     (hs : s ∈ Icc (0 : ℝ) a.length) (hv : v ∈ Icc (0 : ℝ) b.length)
     {p q : Sphere 2} {k l : ℝ}
     (ha : a.point s = neck.map (p, k)) (hb : b.point v = neck.map (q, l))
@@ -38,7 +38,7 @@ theorem exists_transversePath_of_neg_pos [T2Space M] {J : RealTimeInterval}
 
 theorem exists_transversePath_of_pos_neg [T2Space M] {J : RealTimeInterval}
     {S : SolutionOn (I := ThreeSpaceModel) (M := M) J} {eps : ℝ} {x : M} {t : ℝ}
-    (neck : StrongNeck S eps x t) (a b : MinimizingArm (S.base.metric t) x) {s v : ℝ}
+    (neck : StrongNeck S eps x t) (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s v : ℝ}
     (hs : s ∈ Icc (0 : ℝ) a.length) (hv : v ∈ Icc (0 : ℝ) b.length)
     {p q : Sphere 2} {k l : ℝ}
     (ha : a.point s = neck.map (p, k)) (hb : b.point v = neck.map (q, l))
@@ -56,7 +56,7 @@ theorem exists_transversePath_of_pos_neg [T2Space M] {J : RealTimeInterval}
 theorem exists_transversePath_of_far_arms [T2Space M] :
     ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (J : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) J)
       (eps : ℝ) (x : M) (t : ℝ) (neck : StrongNeck S eps x t)
-      (a b : MinimizingArm (S.base.metric t) x) (s v : ℝ),
+      (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) (s v : ℝ),
       s ∈ Icc (0 : ℝ) a.length → v ∈ Icc (0 : ℝ) b.length →
       ∀ (p q : Sphere 2) (k l : ℝ),
       a.point s = neck.map (p, k) → b.point v = neck.map (q, l) →
@@ -89,7 +89,7 @@ theorem twoArmNoReturnDepth_pos [T2Space M] : 0 < twoArmNoReturnDepth (M := M) :
 
 theorem twoArmNoReturnDepth_spec [T2Space M]
     {J : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) J} {eps : ℝ} {x : M} {t : ℝ}
-    (neck : StrongNeck S eps x t) (a b : MinimizingArm (S.base.metric t) x) {s v : ℝ}
+    (neck : StrongNeck S eps x t) (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s v : ℝ}
     (hs : s ∈ Icc (0 : ℝ) a.length) (hv : v ∈ Icc (0 : ℝ) b.length)
     {p q : Sphere 2} {k l : ℝ}
     (ha : a.point s = neck.map (p, k)) (hb : b.point v = neck.map (q, l))
@@ -105,7 +105,7 @@ theorem twoArmNoReturnDepth_spec [T2Space M]
 
 theorem exists_transversePath_of_neck_heights [T2Space M] {J : RealTimeInterval}
     {S : SolutionOn (I := ThreeSpaceModel) (M := M) J} {alpha : ℝ} {x : M} {t : ℝ}
-    (neck : StrongNeck S (2 * alpha) x t) (a b : MinimizingArm (S.base.metric t) x)
+    (neck : StrongNeck S (2 * alpha) x t) (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x)
     {s v : ℝ} (hs : s ∈ Set.Ioc 0 a.length) (hv : v ∈ Set.Ioc 0 b.length)
     {p q : Sphere 2} {k l : ℝ}
     (ha : a.point s = neck.map (p, k)) (hb : b.point v = neck.map (q, l))

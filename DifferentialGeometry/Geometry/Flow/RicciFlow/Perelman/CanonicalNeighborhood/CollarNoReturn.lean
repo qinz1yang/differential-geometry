@@ -28,23 +28,23 @@ theorem metricPathELength_add (g : SmoothRiemannianMetric ThreeSpaceModel M)
   let : RiemannianBundle (fun x : M => TangentSpace ThreeSpaceModel x) := ⟨g.toRiemannianMetric⟩
   exact Manifold.pathELength_add has hsb
 
-theorem collar_return_length_lower (C : CylinderReference)
-    (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M) (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
+theorem collar_return_length_lower (C : Geometry.Neck.CylinderReference)
+    (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M) (F : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)
     {U : Set Cylinder} {times : Set ℝ} {order : ℕ} {eps : ℝ}
-    {h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder}
+    {h : ℝ → SmoothRiemannianMetric Geometry.Neck.CylinderModel Cylinder}
     (cmp : MetricComparisonOn h g F U times order eps) (hmetric : h 0 = C.metric 0)
     (heps : 0 ≤ eps) (heps1 : eps ≤ 1) (hzero : 0 ∈ times)
     (hsource : U ⊆ F.source) {gamma : ℝ → Cylinder}
-    (hgamma : ContMDiffOn 𝓘(ℝ, ℝ) CylinderModel 1 gamma (Icc (0 : ℝ) 1))
+    (hgamma : ContMDiffOn 𝓘(ℝ, ℝ) Geometry.Neck.CylinderModel 1 gamma (Icc (0 : ℝ) 1))
     (hU : ∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ U)
     (hstart : (gamma 0).2 = 0) (hend : (gamma 1).2 = 0)
     {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) :
     ENNReal.ofReal (2 * Real.sqrt (1 - eps) * |(gamma s).2|) ≤
       metricPathELength (g 0) ((F : Cylinder → M) ∘ gamma) 0 1 := by
-  have hleft := collar_crossing_length_lower C g F cmp hmetric heps heps1 hzero hsource hs.1
+  have hleft := Geometry.Neck.collar_crossing_length_lower C g F cmp hmetric heps heps1 hzero hsource hs.1
     (hgamma.mono (Icc_subset_Icc le_rfl hs.2))
     (fun t ht => hU t ⟨ht.1, ht.2.trans hs.2⟩)
-  have hright := collar_crossing_length_lower C g F cmp hmetric heps heps1 hzero hsource hs.2
+  have hright := Geometry.Neck.collar_crossing_length_lower C g F cmp hmetric heps heps1 hzero hsource hs.2
     (hgamma.mono (Icc_subset_Icc hs.1 le_rfl))
     (fun t ht => hU t ⟨hs.1.trans ht.1, ht.2⟩)
   simp only [hstart, zero_sub, abs_neg] at hleft
@@ -60,14 +60,14 @@ theorem collar_return_length_lower (C : CylinderReference)
     _ = _ := metricPathELength_add (g 0) _ hs.1 hs.2
 
 theorem exists_fixed_collar_shortening_constants :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (C : CylinderReference) (h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder)
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (C : Geometry.Neck.CylinderReference) (h : ℝ → SmoothRiemannianMetric Geometry.Neck.CylinderModel Cylinder)
       (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M)
-      (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
+      (F : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)
       (U : Set Cylinder) (times : Set ℝ) (order : ℕ) (eps : ℝ),
       MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 →
       0 ≤ eps → eps ≤ 1 / 2 → 0 ∈ times → U ⊆ F.source →
       (∀ y : Sphere 2, (y, 0) ∈ U) → ∀ (gamma : ℝ → Cylinder),
-      ContMDiffOn 𝓘(ℝ, ℝ) CylinderModel 1 gamma (Icc (0 : ℝ) 1) →
+      ContMDiffOn 𝓘(ℝ, ℝ) Geometry.Neck.CylinderModel 1 gamma (Icc (0 : ℝ) 1) →
       (∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ U) →
       (gamma 0).2 = 0 → (gamma 1).2 = 0 →
       (∃ s ∈ Icc (0 : ℝ) 1, H₀ ≤ |(gamma s).2|) →

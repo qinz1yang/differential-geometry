@@ -80,7 +80,7 @@ theorem frontierCollarClause_of_fullSupply (Hp : AnalyticSurgeryProfile F δ) (h
       4 ≤ pp.modelOrder →
       ∀ (i : Fin (LongTime.sliceHistory F s).eventCount)
         (R : GeometricCutoffRecord (LongTime.sliceHistory F s).toHistory i pp),
-        (∀ b, LongTime.linkedCanonicalWindow_O2 (R.static b)) →
+        (∀ b, LongTime.linkedCanonicalWindow (R.static b)) →
         ∀ y ∈ frontier (range ((LongTime.sliceHistory F s).toHistory.event i).oldOutput),
           ∃ (b : ((LongTime.sliceHistory F s).toHistory.event i).RetainedBoundaryIndex)
             (c : neckRetainedCollar (R.static b).delta), c.1.2 ≤ 1 ∧
@@ -97,7 +97,7 @@ theorem capWindowClause_of_profile (Hp : AnalyticSurgeryProfile F δ) :
         pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
         32 * (Dcap + 1) + 2 ≤ pp.modelRadius →
         pp.modelAccuracy ≤ εc → 4 ≤ pp.modelOrder →
-        (∀ i hi b, LongTime.linkedCanonicalWindow_O2 ((records i hi).static b)) →
+        (∀ i hi b, LongTime.linkedCanonicalWindow ((records i hi).static b)) →
       ∀ (j : Fin (LongTime.sliceHistory F s).eventCount)
         (hj : T₀ - θ ≤ (LongTime.sliceHistory F s).time j.succ)
         (b : ((LongTime.sliceHistory F s).toHistory.event j).RetainedBoundaryIndex) (z : Manifold.ThreeBall),

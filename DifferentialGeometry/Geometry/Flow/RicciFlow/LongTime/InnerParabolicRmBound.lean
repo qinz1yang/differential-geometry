@@ -36,7 +36,7 @@ theorem rm_bound_on_inner_parabolic_ball_of_scalar (Hp : DifferentialGeometry.Ri
             pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
             32 * (Dcap + 1) + 2 ≤ pp.modelRadius →
             pp.modelAccuracy ≤ εF → 4 ≤ pp.modelOrder →
-            (∀ i hi b, linkedCanonicalWindow_O2 ((records i hi).static b)) →
+            (∀ i hi b, LongTime.linkedCanonicalWindow ((records i hi).static b)) →
           ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ → ρ ≤ bF * Real.sqrt s.time →
             (∃ n, ∃ i : Fin (F.tower.history n).eventCount, ∃ h,
               (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time ∧

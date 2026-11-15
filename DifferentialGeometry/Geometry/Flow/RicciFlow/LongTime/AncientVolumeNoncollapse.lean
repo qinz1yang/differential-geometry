@@ -128,7 +128,7 @@ theorem ballVolume_lower_all_times_of_ancient (hdim : 2 ≤ Module.finrank ℝ E
       DifferentialGeometry.Geometry.Riemannian.VolumeComparison.asymptoticVolumeRatio_basepoint_eq
         (G t) (hcomplete t ht) (hRicNonneg t ht) p x
   have hlow : v / DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume n ≤ DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (G 0) p :=
-    asymptoticVolumeRatio_lower_of_ball_volume_lower (G 0) p v hv
+    Geometry.Comparison.Volume.asymptoticVolumeRatio_lower_of_ball_volume_lower (G 0) p v hv
   have hchain : v / DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume n ≤ DifferentialGeometry.Geometry.Comparison.Volume.normalizedBallVolumeRatio (G t) x r :=
     hlow.trans (hcomp.trans (hbase.le.trans (DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio_le_ratio (G t) x hr)))
   exact le_ballVolume_of_div_le_ratio (G t) x hr hchain

@@ -21,20 +21,20 @@ variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W]
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.lipschitzOnWith_of_subinterval_lengths
-    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
     {gamma : ℝ → W} (hsmooth : ContMDiff 𝓘(ℝ, ℝ) ThreeSpaceModel ∞ gamma)
     {rho : ℝ} (hrho : 0 ≤ rho) {L : ℝ≥0} (hL : rho ≤ L)
     (hsub : ∀ a ∈ Icc (0 : ℝ) 1, ∀ b ∈ Icc (0 : ℝ) 1,
       metricPathELength g gamma a b = ENNReal.ofReal (b - a) * ENNReal.ofReal rho) :
     LipschitzOnWith L gamma (Icc (0 : ℝ) 1) := by
   exact Geometry.lipschitzOnWith_of_subinterval_lengths g
-    (fun x y => (edist_dist x y).trans (edist_eq_ofReal_dist g H x y).symm)
+    (fun x y => (edist_dist x y).trans (Geometry.Neck.FiniteHorn.edist_eq_ofReal_dist g H x y).symm)
     (hsmooth.of_le (by decide)).contMDiffOn hrho hL hsub
 
 variable [SigmaCompactSpace W]
 
 private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_exists_completion_segment
-    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) :
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) :
     ∃ d : ℝ, 0 < d ∧ ∀ x : W,
       dist (x : UniformSpace.Completion W) H.endpoint < d →
       ∃ f : Icc (0 : ℝ) 1 → UniformSpace.Completion W,
@@ -46,7 +46,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_
   let : IsManifold ThreeSpaceModel 1 W := IsManifold.of_le (n := (∞ : WithTop ℕ∞)) (by decide)
   let : T2Space (TangentBundle ThreeSpaceModel W) := inferInstance
   obtain ⟨d, hd, hmin⟩ := Geometry.Neck.FiniteHorn.finiteHorn_exists_subradial_minimizer g H
-  obtain ⟨delta, hdelta, htail⟩ := finiteHorn_ball_subset_subend g H 0
+  obtain ⟨delta, hdelta, htail⟩ := Geometry.Neck.FiniteHorn.finiteHorn_ball_subset_subend g H 0
   refine ⟨min d (delta / 4), lt_min hd (by positivity), ?_⟩
   intro x hx
   let r : ℝ := dist (x : UniformSpace.Completion W) H.endpoint
@@ -76,7 +76,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_
   let c (n : ℕ) (s : ℝ) : UniformSpace.Completion W := gamma n s
   let K : Set (UniformSpace.Completion W) :=
     closure ((fun y : W => (y : UniformSpace.Completion W)) '' H.subend 0)
-  have hK : IsCompact K := finiteHorn_isCompact_closure_subend g H 0
+  have hK : IsCompact K := Geometry.Neck.FiniteHorn.finiteHorn_isCompact_closure_subend g H 0
   have hc (n : ℕ) : ContinuousOn (c n) (Icc (0 : ℝ) 1) :=
     ((UniformSpace.Completion.continuous_coe W).comp (hgSmooth n).continuous).continuousOn
   have hcK (n : ℕ) (s : ℝ) (hs : s ∈ Icc (0 : ℝ) 1) : c n s ∈ K := by
@@ -111,13 +111,13 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_
 
 omit [SigmaCompactSpace W] in
 private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endRay_of_completion_segment
-    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) (x : W)
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) (x : W)
     (f : Icc (0 : ℝ) 1 → UniformSpace.Completion W)
     (hf0 : f ⟨0, by norm_num⟩ = x) (hf1 : f ⟨1, by norm_num⟩ = H.endpoint)
     (hfK : ∀ s, f s ∈ closure ((fun y : W => (y : UniformSpace.Completion W)) '' H.subend 0))
     (hfDist : ∀ s t, dist (f s) (f t) =
       dist (x : UniformSpace.Completion W) H.endpoint * dist s t) :
-    ∃ a : EndRay H.endpoint, a.point a.length = x := by
+    ∃ a : Geometry.Neck.EndRay H.endpoint, a.point a.length = x := by
   classical
   let r : ℝ := dist (x : UniformSpace.Completion W) H.endpoint
   have hr : 0 < r := dist_pos.mpr (H.endpoint_missing x)
@@ -147,7 +147,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endRay_of_c
     dsimp only [point]
     rw [dite_eq_left hs]
     exact Classical.choose_spec (hrealized s hs)
-  let a : EndRay H.endpoint := {
+  let a : Geometry.Neck.EndRay H.endpoint := {
     length := r
     length_pos := hr
     point := point
@@ -179,20 +179,20 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endRay_of_c
   exact (UniformSpace.Completion.coe_injective W) heq
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_exists_intrinsic_endRay_near_endpoint
-    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) :
+    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) :
     ∃ d : ℝ, 0 < d ∧ ∀ x : W,
       dist (x : UniformSpace.Completion W) H.endpoint < d →
-      ∃ a : EndRay H.endpoint, a.point a.length = x := by
+      ∃ a : Geometry.Neck.EndRay H.endpoint, a.point a.length = x := by
   obtain ⟨d, hd, hsegment⟩ := _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_exists_completion_segment g H
   refine ⟨d, hd, ?_⟩
   intro x hx
   obtain ⟨f, hf0, hf1, hfK, hfDist⟩ := hsegment x hx
   exact _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endRay_of_completion_segment g H x f hf0 hf1 hfK hfDist
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_intrinsic_rays (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) :
-    ∃ i, ∀ x ∈ H.subend i, ∃ a : EndRay H.endpoint, a.point a.length = x := by
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_intrinsic_rays (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) :
+    ∃ i, ∀ x ∈ H.subend i, ∃ a : Geometry.Neck.EndRay H.endpoint, a.point a.length = x := by
   obtain ⟨d, hd, hrays⟩ := _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_exists_intrinsic_endRay_near_endpoint g H
-  obtain ⟨i, hi⟩ := finiteHorn_subend_radial_small g H hd
+  obtain ⟨i, hi⟩ := Geometry.Neck.FiniteHorn.finiteHorn_subend_radial_small g H hd
   exact ⟨i, fun x hx => hrays x (hi x hx)⟩
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

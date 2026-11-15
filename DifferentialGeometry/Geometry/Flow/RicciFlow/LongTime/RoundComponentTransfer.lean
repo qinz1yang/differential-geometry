@@ -294,14 +294,14 @@ theorem exists_round_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤
   set r' := max ((1 + δ) * W.radius) (Real.sqrt Q')⁻¹ with hr'def
   have himg : (F : P → N) '' W.domain.carrier = connectedComponent (F x) := by
     rw [whole]
-    exact image_connectedComponent F hcK hsrc
+    exact Geometry.Neck.image_connectedComponent F hcK hsrc
   have hin : riemannianBallOf (I := ThreeSpaceModel) g' (F x) r' ⊆ (F : P → N) '' W.domain.carrier := by
     rw [himg]
     exact riemannianBallOf_subset_connectedComponent g' (F x) r'
   have hout : (F : P → N) '' W.domain.carrier ⊆ riemannianBallOf (I := ThreeSpaceModel) g' (F x) (2 * r') := by
     have hRb : 0 < 8 * W.radius := by positivity
     have hball : riemannianClosedBallOf (I := ThreeSpaceModel) g x (8 * W.radius) ⊆ connectedComponent x :=
-      riemannianClosedBallOf_subset_connectedComponent g x _
+      Geometry.Neck.riemannianClosedBallOf_subset_connectedComponent g x _
     have hcpt : IsCompact (riemannianClosedBallOf (I := ThreeSpaceModel) g x (8 * W.radius)) :=
       hcK.of_isClosed_subset (Geometry.Metric.isClosed_riemannianClosedBallOf g x _) hball
     have hsp : Real.sqrt (1 + δ) ≤ 1 + δ := by
@@ -343,7 +343,7 @@ theorem exists_round_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤
   have hsc : ∀ y ∈ (F : P → N) '' W.domain.carrier,
       C2'⁻¹ * Q' ≤ metricScalarAt g' y ∧ metricScalarAt g' y ≤ C2' * Q' := by
     rintro _ ⟨y, hy, rfl⟩
-    exact scalar_bounds_real hQ hC2 hC2' le_rfl (W.scalar_bounds y hy).1
+    exact Geometry.Neck.scalar_bounds_real hQ hC2 hC2' le_rfl (W.scalar_bounds y hy).1
       (W.scalar_bounds y hy).2 (hscal y (whole ▸ hy)) hQ'2 hQ'4
   have hrm : ∀ y ∈ (F : P → N) '' W.domain.carrier,
       Real.sqrt (normSq0S (I := ThreeSpaceModel) g' y 4 (metricRm04 g' y)) ≤ C2' * Q' := by
@@ -391,7 +391,7 @@ theorem exists_round_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤
       center_inside := hxint
       radius := r'
       radius_lower := le_max_right _ _
-      radius_upper := radius_upper_real hQ hQ' hQ'4 hδ0 hδ1 hC1 hC1' W.radius_upper
+      radius_upper := Geometry.Neck.radius_upper_real hQ hQ' hQ'4 hδ0 hδ1 hC1 hC1' W.radius_upper
       ball_inside := hin
       inside_ball := hout
       scalar_bounds := hsc

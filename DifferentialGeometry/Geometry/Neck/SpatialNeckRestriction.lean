@@ -43,17 +43,17 @@ def SpatialNeck.restrictOpen (nk : SpatialNeck g eps (x : M))
     rw [hitarget]
     exact hmap ⟨y, hy, rfl⟩
   have hdf (y : Cylinder) (hy : y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) :
-      mfderiv CylinderModel ThreeSpaceModel F y = mfderiv CylinderModel ThreeSpaceModel nk.map y := by
+      mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel F y = mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map y := by
     have hlocal : (fun z => (F z : M)) =ᶠ[𝓝 y] nk.map :=
       Filter.eventuallyEq_of_mem ((isOpen_univ.prod isOpen_Ioo).mem_nhds hy) hval
     have hFd := (F.contMDiffOn_toFun.contMDiffAt
       (F.open_source.mem_nhds (hdom hy))).mdifferentiableAt (by decide : (∞ : WithTop ℕ∞) ≠ 0)
     have hcomp := mfderiv_comp y (hasMFDerivAt_subtype_val (I := ThreeSpaceModel) U (F y)).mdifferentiableAt hFd
     rw [mfderiv_subtype_val] at hcomp
-    have heq : mfderiv CylinderModel ThreeSpaceModel (fun z => (F z : M)) y = mfderiv CylinderModel ThreeSpaceModel nk.map y :=
+    have heq : mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel (fun z => (F z : M)) y = mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map y :=
       hlocal.mfderiv_eq
     ext v
-    have hc : mfderiv CylinderModel ThreeSpaceModel (fun z => (F z : M)) y v = mfderiv CylinderModel ThreeSpaceModel F y v :=
+    have hc : mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel (fun z => (F z : M)) y v = mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel F y v :=
       DFunLike.congr_fun hcomp v
     exact hc.symm.trans (DFunLike.congr_fun heq v)
   have hR : metricScalarAt (g.restrictOpen U) x = metricScalarAt g (x : M) :=

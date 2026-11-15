@@ -22,7 +22,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem blockKappa_eq_ure : blockKappa = ureBlockKappa :=
+theorem blockKappa_eq_ure : LongTime.ureBlockKappa = ureBlockKappa :=
   rfl
 
 theorem kappa_noncollapsing_data_of_canonical_supplies (ε C1 C2 : ℝ) {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -39,7 +39,7 @@ theorem kappa_noncollapsing_data_of_canonical_supplies (ε C1 C2 : ℝ) {P : Ori
     (hP2 : TimeDerivativeSupply F q.neckRadius Ctime)
     (hW : WeightedMinBound F q.delta (diagonalAccuracy q.delta) q.neckRadius Cw)
     (hB : SeedRegularBlock F q.delta (diagonalAccuracy q.delta) q.neckRadius
-      (weightedMinLengthConst Cw) Db blockKappa)
+      (weightedMinLengthConst Cw) Db LongTime.ureBlockKappa)
     (hscale : KappaWindowScale P g q (diagonalAccuracy q.delta) q.neckRadius
       (weightedMinLevel Cw) (fun t => (q.neckRadius t ^ 2)⁻¹)
       (fun t => q.neckRadius (t / 2)) Ctime)
@@ -151,7 +151,7 @@ theorem kappa_noncollapsing_data_of_chain {pBase : CutoffParameters} {Γ : Close
       ∀ {Cw Db : ℝ → ℝ},
       WeightedMinBound F q.delta (diagonalAccuracy q.delta) q.neckRadius Cw →
       SeedRegularBlock F q.delta (diagonalAccuracy q.delta) q.neckRadius
-        (weightedMinLengthConst Cw) Db blockKappa →
+        (weightedMinLengthConst Cw) Db LongTime.ureBlockKappa →
       KappaWindowScale P g q (diagonalAccuracy q.delta) q.neckRadius
         (weightedMinLevel Cw) (fun t => (q.neckRadius t ^ 2)⁻¹)
         (fun t => q.neckRadius (t / 2)) Γ.Ctime →

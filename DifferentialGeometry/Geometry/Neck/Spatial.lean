@@ -28,8 +28,8 @@ structure SpatialNeck (g : SmoothRiemannianMetric ThreeSpaceModel M) (eps : ℝ)
   eps_pos : 0 < eps
   eps_small : eps < 1 / 11
   Q_pos : 0 < metricScalarAt g x
-  cylinder : CylinderReference
-  map : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞
+  cylinder : Geometry.Neck.CylinderReference
+  map : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞
   center : Sphere 2
   center_eq : map (center, 0) = x
   domain : Set.univ ×ˢ Set.Ioo (-eps⁻¹) eps⁻¹ ⊆ map.source

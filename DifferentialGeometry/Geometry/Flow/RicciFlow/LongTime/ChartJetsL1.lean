@@ -151,7 +151,7 @@ theorem chart_bounded_jets (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
     {W : Set H.Carrier} (hW : IsOpen W) {Kz : Set E3} (hKz : IsCompact Kz)
     (hKzW : Kz ⊆ (extChartAt (𝓡 3) c).target ∩ (extChartAt (𝓡 3) c).symm ⁻¹' W) (n : ℕ) :
     ∃ δ : ℝ, 0 < δ ∧ ∃ C : ℝ, ∀ Ψ : H.Carrier → H.Carrier, ContMDiffOn (𝓡 3) (𝓡 3) ∞ Ψ W →
-      (∀ j : ℕ, j ≤ n + 1 → ∀ p ∈ W, ckErr H H.metric 1 Ψ j p < δ) →
+      (∀ j : ℕ, j ≤ n + 1 → ∀ p ∈ W, LongTime.metricPullbackError H H.metric 1 Ψ j p < δ) →
       ∀ V : Set E3, IsOpen V → V ⊆ Kz →
       (∀ y ∈ V, Ψ ((extChartAt (𝓡 3) c).symm y) ∈ (extChartAt (𝓡 3) c).source ∧
         y + chartDisplacement (I := 𝓡 3) c Ψ y ∈ Kz) →
@@ -273,7 +273,7 @@ theorem chart_small_jets (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
     {r ε : ℝ} (hr : 0 < r) (hε : 0 < ε) :
     ∃ δ : ℝ, 0 < δ ∧ ∃ θ₀ : ℝ, 0 < θ₀ ∧ ∀ Ψ : H.Carrier → H.Carrier,
       ContMDiffOn (𝓡 3) (𝓡 3) ∞ Ψ W →
-      (∀ j : ℕ, j ≤ k + 1 → ∀ p ∈ W, ckErr H H.metric 1 Ψ j p < δ) →
+      (∀ j : ℕ, j ≤ k + 1 → ∀ p ∈ W, LongTime.metricPullbackError H H.metric 1 Ψ j p < δ) →
       ∀ V : Set E3, IsOpen V → V ⊆ Kz →
       (∀ y ∈ V, Ψ ((extChartAt (𝓡 3) c).symm y) ∈ (extChartAt (𝓡 3) c).source ∧
         y + chartDisplacement (I := 𝓡 3) c Ψ y ∈ Kz ∧

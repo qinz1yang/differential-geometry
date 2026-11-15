@@ -24,8 +24,8 @@ variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 omit [SigmaCompactSpace W] in
-theorem isCompact_range_hornBarrierSphere {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : FiniteHorn g}
-    {ray : EndRay H.endpoint} {d : ℕ → ℝ} (b : HornBarriers H ray d) (i : ℕ) :
+theorem isCompact_range_hornBarrierSphere {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : Geometry.Neck.FiniteHorn g}
+    {ray : Geometry.Neck.EndRay H.endpoint} {d : ℕ → ℝ} (b : Geometry.Neck.FiniteHorn.HornBarriers H ray d) (i : ℕ) :
     IsCompact (Set.range (b.sphere i)) := by
   have h : IsCompact (Set.image (b.sphere i) Set.univ) :=
     (Topology.IsEmbedding.isCompact_iff (b.embedding i)).mp isCompact_univ
@@ -33,8 +33,8 @@ theorem isCompact_range_hornBarrierSphere {g : SmoothRiemannianMetric ThreeSpace
 
 omit [SigmaCompactSpace W] in
 theorem isConnected_range_hornBarrierSphere {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    {H : FiniteHorn g} {ray : EndRay H.endpoint} {d : ℕ → ℝ}
-    (b : HornBarriers H ray d) (i : ℕ) : IsConnected (Set.range (b.sphere i)) := by
+    {H : Geometry.Neck.FiniteHorn g} {ray : Geometry.Neck.EndRay H.endpoint} {d : ℕ → ℝ}
+    (b : Geometry.Neck.FiniteHorn.HornBarriers H ray d) (i : ℕ) : IsConnected (Set.range (b.sphere i)) := by
   let : ConnectedSpace (Sphere 2) := Subtype.connectedSpace
     (isConnected_sphere (E := EuclideanSpace ℝ (Fin 3))
       (by rw [← Module.finrank_eq_rank]; norm_num) 0 zero_le_one)
@@ -65,17 +65,17 @@ theorem hornBarrier_div_sqrt_lt_scale_of_diverges {d s : ℕ → ℝ} (hd : ∀ 
     _ = delta * d i * Real.sqrt (s i) := by ring
 
 omit [SigmaCompactSpace W] in
-def endDistance (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) (x : W) : ℝ :=
+def endDistance (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) (x : W) : ℝ :=
   dist (x : UniformSpace.Completion W) H.endpoint
 
 omit [SigmaCompactSpace W] in
-def hornScaleAnnulus (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) (delta d : ℝ) :
+def hornScaleAnnulus (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) (delta d : ℝ) :
     Set W :=
   {x : W | (1 - delta) * d < endDistance g H x ∧ endDistance g H x < (1 + delta) * d}
 
 omit [SigmaCompactSpace W] in
 theorem eventually_range_hornBarrierSphere_subset_annulus {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    {H : FiniteHorn g} {ray : EndRay H.endpoint} {d : ℕ → ℝ} (b : HornBarriers H ray d)
+    {H : Geometry.Neck.FiniteHorn g} {ray : Geometry.Neck.EndRay H.endpoint} {d : ℕ → ℝ} (b : Geometry.Neck.FiniteHorn.HornBarriers H ray d)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
       Filter.atTop Filter.atTop)
@@ -111,7 +111,7 @@ theorem eventually_range_hornBarrierSphere_subset_annulus {g : SmoothRiemannianM
 
 omit [SigmaCompactSpace W] in
 theorem eventually_hornBarrierSphere_separates_paths {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    {H : FiniteHorn g} {ray : EndRay H.endpoint} {d : ℕ → ℝ} (b : HornBarriers H ray d)
+    {H : Geometry.Neck.FiniteHorn g} {ray : Geometry.Neck.EndRay H.endpoint} {d : ℕ → ℝ} (b : Geometry.Neck.FiniteHorn.HornBarriers H ray d)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     {delta : ℝ} (hdelta : 0 < delta) (hdelta10 : delta < 1 / 10) :
     ∀ᶠ i in Filter.atTop, ∀ c : C(Set.Icc (0 : ℝ) 1, W),
@@ -128,8 +128,8 @@ theorem eventually_hornBarrierSphere_separates_paths {g : SmoothRiemannianMetric
 
 omit [SigmaCompactSpace W] in
 theorem eventually_exists_compact_connected_hornBarrier_in_annulus
-    {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : FiniteHorn g} {ray : EndRay H.endpoint}
-    {d : ℕ → ℝ} (b : HornBarriers H ray d) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : Geometry.Neck.FiniteHorn g} {ray : Geometry.Neck.EndRay H.endpoint}
+    {d : ℕ → ℝ} (b : Geometry.Neck.FiniteHorn.HornBarriers H ray d) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
       Filter.atTop Filter.atTop)
     {delta : ℝ} (hdelta : 0 < delta) (hdelta10 : delta < 1 / 10) :

@@ -30,7 +30,7 @@ theorem hPRrev
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
           (∀ k : ℕ, k ≤ n + 1 → ∀ p ∈ riemannianClosedBallOf H.metric o ξ⁻¹,
-            ckErr H H'.metric 1 f k p < ξ / 3) →
+            LongTime.metricPullbackError H H'.metric 1 f k p < ξ / 3) →
           ∃ e : H.Carrier ≃ H'.Carrier, ContMDiff (𝓡 3) (𝓡 3) ∞ e ∧
             ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm ∧
             (∀ p, localPullInner H'.metric e p = H.metric.inner p) ∧
@@ -44,7 +44,7 @@ theorem hPRrev
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
           (∀ j : ℕ, j ≤ k → ∀ p ∈ riemannianBallOf H.metric H.basepoint R,
-            ckErr H H'.metric 1 f j p < ε) →
+            LongTime.metricPullbackError H H'.metric 1 f j p < ε) →
           ∃ e : H.Carrier ≃ H'.Carrier, ContMDiff (𝓡 3) (𝓡 3) ∞ e ∧
             ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm ∧
             ∀ p, localPullInner H'.metric e p = H.metric.inner p := by
@@ -86,7 +86,7 @@ theorem hPRrev
   obtain ⟨hmem, hsm', hck'⟩ := hS Hp H'.metric ⊤ U id f (fun x _ => by simp)
     (hp₀ball.trans hRU) contMDiffOn_id hidemb hf hemb hfp₀.symm
     (fun j _ p _ => by
-      rw [show ckErr H' H'.metric 1 id j p = 0 from
+      rw [show LongTime.metricPullbackError H' H'.metric 1 id j p = 0 from
         ckErr_eq_zero_of_eq_id H' id ⊤ (fun _ _ => rfl) j p (by simp)]
       exact hδ)
     (fun j hj p hp => (hck j hj p (hp₀ball hp)).trans_le (min_le_right _ _))

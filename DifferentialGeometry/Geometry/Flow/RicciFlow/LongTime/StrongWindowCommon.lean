@@ -209,7 +209,7 @@ def strongNeck_ofLocalPullback {D : RealTimeInterval} {S : SolutionOn (I := Thre
       rw [hres_rescaled_localPull_C12X s]
       rw [localPullMetric_inner]
       rw [he]
-    have hF : ∀ y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, MDifferentiableAt CylinderModel ThreeSpaceModel nk.map y := fun y hy =>
+    have hF : ∀ y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, MDifferentiableAt Geometry.Neck.CylinderModel ThreeSpaceModel nk.map y := fun y hy =>
       nk.map.mdifferentiableAt (by decide) (nk.domain hy)
     refine
       { eps_pos := nk.eps_pos

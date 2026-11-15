@@ -52,7 +52,7 @@ private theorem spatial_neck_transverse_edist_le
     riemannianEDistOf (scaleMetric (metricScalarAt g x) nk.Q_pos g)
       (nk.map (p, 0)) (nk.map (q, 0)) ≤ ENNReal.ofReal (6 * Real.sqrt (1 + eps)) := by
   obtain ⟨gamma, hstart, hend, hgamma, hlength⟩ := sphere_two_path_length_lt_four p q
-  have hcyl : ContMDiffOn 𝓘(ℝ, ℝ) CylinderModel 1 (fun s => (gamma s, (0 : ℝ))) (Icc (0 : ℝ) 1) :=
+  have hcyl : ContMDiffOn 𝓘(ℝ, ℝ) Neck.CylinderModel 1 (fun s => (gamma s, (0 : ℝ))) (Icc (0 : ℝ) 1) :=
     hgamma.prodMk contMDiffOn_const
   have hinside : ∀ s ∈ Icc (0 : ℝ) 1,
       (gamma s, (0 : ℝ)) ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ := by
@@ -90,7 +90,7 @@ theorem SpatialNeck.edist_same_fiber_le
     intro u hu
     exact ⟨mem_univ _, (lt_min ha.1 hb.1).trans_le hu.1,
       hu.2.trans_lt (max_lt ha.2 hb.2)⟩
-  have hscaled := collar_axial_segment_edist_le nk.cylinder _ nk.map nk.comparison rfl
+  have hscaled := Neck.collar_axial_segment_edist_le nk.cylinder _ nk.map nk.comparison rfl
     nk.eps_pos.le (by simp) nk.domain p hseg
   rw [edistOf_scale] at hscaled
   have hQ := Real.sqrt_pos.mpr nk.Q_pos
@@ -112,7 +112,7 @@ theorem SpatialNeck.image_slab_subset_closedBall
     exact ⟨hy.1, by constructor <;> linarith [hy.2.1, hy.2.2]⟩
   have hQ := Real.sqrt_pos.mpr nk.Q_pos
   rintro y ⟨⟨p, z⟩, hz, rfl⟩
-  have haxis := collar_axial_edist_le nk.cylinder _ nk.map nk.comparison rfl
+  have haxis := Neck.collar_axial_edist_le nk.cylinder _ nk.map nk.comparison rfl
     nk.eps_pos.le (by simp) nk.domain hslab p hz.2
   have htrans := spatial_neck_transverse_edist_le nk nk.center p
   let h := DifferentialGeometry.scaleMetric (metricScalarAt g x) nk.Q_pos g

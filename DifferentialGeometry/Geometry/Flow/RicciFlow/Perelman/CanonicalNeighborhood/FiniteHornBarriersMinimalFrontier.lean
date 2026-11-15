@@ -29,8 +29,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
-theorem not_endChartTipSideDiameterBound {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g)
-    (ray : EndRay H.endpoint) (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
+theorem not_endChartTipSideDiameterBound {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g)
+    (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
       Filter.atTop Filter.atTop) :
@@ -73,12 +73,12 @@ theorem not_endChartTipSideDiameterBound {g : SmoothRiemannianMetric ThreeSpaceM
 
 omit [SigmaCompactSpace W] in
 theorem finite_horn_barriers_of_neckEndScale {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : FiniteHorn g) (_endData : EndGeometry H) (ray : EndRay H.endpoint)
+    (H : Geometry.Neck.FiniteHorn g) (_endData : Geometry.Neck.FiniteHorn.EndGeometry H) (ray : Geometry.Neck.EndRay H.endpoint)
     (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
       Filter.atTop Filter.atTop)
-    (hscale : NeckEndScale g H ray d) : Nonempty (HornBarriers H ray d) :=
+    (hscale : NeckEndScale g H ray d) : Nonempty (Geometry.Neck.FiniteHorn.HornBarriers H ray d) :=
   nonempty_hornBarriers_of_neckEndScale g H ray d hd hzero hlarge hscale
 
 theorem boundedAtDistanceShell_of_terminalDerivativeBoundShell

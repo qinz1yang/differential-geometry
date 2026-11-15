@@ -68,7 +68,7 @@ theorem exists_unit_mvfderiv_gt_of_edge_test {Δ σ b : ℝ} (hΔ : 1 ≤ Δ) (h
   intro gR hnR htest x hx
   have hb0 : 0 < b := Fp.error_pos
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
-  obtain ⟨w, hw, hlt⟩ := exists_unit_lt_mvfderiv_of_rankOne gR hnR Fp htest (r := 100 * Δ) le_rfl
+  obtain ⟨w, hw, hlt⟩ := Geometry.exists_unit_lt_mvfderiv_of_rank_one gR hnR Fp htest (r := 100 * Δ) le_rfl
     (by linarith only [hΔ, hbΔ, hb1, hb0])
     (by linarith only [hΔ, hbΔ, hb1, hb0])
     (by linarith only [hΔ, hbΔ, hb1, hb0]) hx

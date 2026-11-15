@@ -28,7 +28,7 @@ theorem traceNormalizedCurvatureOperatorMatrixAt_posSemidef_of_mem_nonnegativeCo
   refine ⟨traceNormalizedCurvatureOperatorMatrixAt_isHermitian x basis A, ?_⟩
   intro c
   have h := mem_algebraicCurvatureOperatorNonnegativeCone.mp hA 3 c
-    (fun i => basis (bivectorIndex3 i).1) (fun i => basis (bivectorIndex3 i).2)
+    (fun i => basis (Tensor.LinearAlgebra.bivectorIndex3 i).1) (fun i => basis (Tensor.LinearAlgebra.bivectorIndex3 i).2)
   simpa only [dotProduct, Matrix.mulVec, traceNormalizedCurvatureOperatorMatrixAt_apply,
       Pi.star_apply, star_trivial, algebraicCurvatureOperatorQuadraticEval,
       Finset.mul_sum, Finset.sum_mul, mul_assoc, mul_left_comm, mul_comm] using

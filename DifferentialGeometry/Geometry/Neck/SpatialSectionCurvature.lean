@@ -31,26 +31,26 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 private theorem metricRm04_cylindricalChart_eq
     (nk : SpatialNeck g eps p) (x : nk.cylindricalChart.domain)
-    (u v w z : TangentSpace CylinderModel x) :
+    (u v w z : TangentSpace Geometry.Neck.CylinderModel x) :
     metricRm04StandardAt
         (Diffeomorph.pullbackMetricCross
           (scaleMetric nk.cylindricalChart.scale nk.cylindricalChart.scale_pos
             (g.restrictOpen nk.cylindricalChart.target)) nk.cylindricalChart.chart) x u v w z =
       metricScalarAt g p * metricRm04StandardAt g (nk.map x.val)
-        (mfderiv CylinderModel ThreeSpaceModel nk.map x.val u) (mfderiv CylinderModel ThreeSpaceModel nk.map x.val v)
-        (mfderiv CylinderModel ThreeSpaceModel nk.map x.val w) (mfderiv CylinderModel ThreeSpaceModel nk.map x.val z) := by
+        (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map x.val u) (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map x.val v)
+        (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map x.val w) (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map x.val z) := by
   let C := nk.cylindricalChart
   have h₁ := metricRm04Standard_pullbackCross
     (scaleMetric C.scale C.scale_pos (g.restrictOpen C.target)) C.chart x u v w z
   have h₂ := DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale C.scale C.scale_pos (g.restrictOpen C.target) (C.chart x)
-    (mfderiv CylinderModel ThreeSpaceModel C.chart x u) (mfderiv CylinderModel ThreeSpaceModel C.chart x v)
-    (mfderiv CylinderModel ThreeSpaceModel C.chart x w) (mfderiv CylinderModel ThreeSpaceModel C.chart x z)
+    (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel C.chart x u) (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel C.chart x v)
+    (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel C.chart x w) (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel C.chart x z)
   have h₃ := metricRm04StandardAt_restrictOpen g C.target (C.chart x)
-    (mfderiv CylinderModel ThreeSpaceModel C.chart x u) (mfderiv CylinderModel ThreeSpaceModel C.chart x v)
-    (mfderiv CylinderModel ThreeSpaceModel C.chart x w) (mfderiv CylinderModel ThreeSpaceModel C.chart x z)
+    (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel C.chart x u) (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel C.chart x v)
+    (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel C.chart x w) (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel C.chart x z)
   simp only [mfderiv_subtype_val_apply] at h₃
-  have hd (a : TangentSpace CylinderModel x) :
-      mfderiv CylinderModel ThreeSpaceModel C.chart x a = mfderiv CylinderModel ThreeSpaceModel nk.map x.val a :=
+  have hd (a : TangentSpace Geometry.Neck.CylinderModel x) :
+      mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel C.chart x a = mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map x.val a :=
     PartialDiffeomorph.mfderiv_toOpensDiffeo nk.map nk.domain x a
   have h := h₁.trans (h₂.trans (congrArg (C.scale * ·) h₃))
   rw [hd, hd, hd, hd] at h
@@ -60,15 +60,15 @@ private theorem metricRm04_map_horizontal_lower_bound
     (nk : SpatialNeck g eps p) (heps : eps ≤ 1 / 1000)
     (x : nk.cylindricalChart.domain) (u v : TangentSpace SphereModel x.val.1) :
     metricScalarAt g p / 16 *
-      (g.inner (nk.map x.val) (mfderiv CylinderModel ThreeSpaceModel nk.map x.val (u, 0))
-          (mfderiv CylinderModel ThreeSpaceModel nk.map x.val (u, 0)) *
-        g.inner (nk.map x.val) (mfderiv CylinderModel ThreeSpaceModel nk.map x.val (v, 0))
-          (mfderiv CylinderModel ThreeSpaceModel nk.map x.val (v, 0)) -
-        (g.inner (nk.map x.val) (mfderiv CylinderModel ThreeSpaceModel nk.map x.val (u, 0))
-          (mfderiv CylinderModel ThreeSpaceModel nk.map x.val (v, 0))) ^ 2) ≤
+      (g.inner (nk.map x.val) (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map x.val (u, 0))
+          (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map x.val (u, 0)) *
+        g.inner (nk.map x.val) (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map x.val (v, 0))
+          (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map x.val (v, 0)) -
+        (g.inner (nk.map x.val) (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map x.val (u, 0))
+          (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map x.val (v, 0))) ^ 2) ≤
       metricRm04StandardAt g (nk.map x.val)
-        (mfderiv CylinderModel ThreeSpaceModel nk.map x.val (u, 0)) (mfderiv CylinderModel ThreeSpaceModel nk.map x.val (v, 0))
-        (mfderiv CylinderModel ThreeSpaceModel nk.map x.val (v, 0)) (mfderiv CylinderModel ThreeSpaceModel nk.map x.val (u, 0)) := by
+        (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map x.val (u, 0)) (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map x.val (v, 0))
+        (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map x.val (v, 0)) (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map x.val (u, 0)) := by
   change EuclideanSpace ℝ (Fin 2) at u v
   let C := nk.cylindricalChart
   let G := Diffeomorph.pullbackMetricCross
@@ -79,19 +79,19 @@ private theorem metricRm04_map_horizontal_lower_bound
     nk.cylindricalChart_metricCloseOn x (Set.mem_univ x)
   have hbound := metricRm04_restricted_roundCylinder_horizontal_lower_bound_of_small_metric_derivatives
     C.domain G x heps hsmall u v
-  have hd (a : TangentSpace CylinderModel x) :
-      mfderiv CylinderModel ThreeSpaceModel C.chart x a = mfderiv CylinderModel ThreeSpaceModel nk.map x.val a :=
+  have hd (a : TangentSpace Geometry.Neck.CylinderModel x) :
+      mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel C.chart x a = mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map x.val a :=
     PartialDiffeomorph.mfderiv_toOpensDiffeo nk.map nk.domain x a
-  have hinner (a b : TangentSpace CylinderModel x) :
+  have hinner (a b : TangentSpace Geometry.Neck.CylinderModel x) :
       G.inner x a b = metricScalarAt g p * g.inner (nk.map x.val)
-        (mfderiv CylinderModel ThreeSpaceModel nk.map x.val a) (mfderiv CylinderModel ThreeSpaceModel nk.map x.val b) := by
+        (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map x.val a) (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map x.val b) := by
     rw [Diffeomorph.pullbackMetricCross_inner, scaleMetric_inner,
       SmoothRiemannianMetric.restrictOpen_inner, hd, hd]
     rfl
   have hRm : metricRm04StandardAt G x (u, 0) (v, 0) (v, 0) (u, 0) =
       metricScalarAt g p * metricRm04StandardAt g (nk.map x.val)
-        (mfderiv CylinderModel ThreeSpaceModel nk.map x.val (u, 0)) (mfderiv CylinderModel ThreeSpaceModel nk.map x.val (v, 0))
-        (mfderiv CylinderModel ThreeSpaceModel nk.map x.val (v, 0)) (mfderiv CylinderModel ThreeSpaceModel nk.map x.val (u, 0)) := by
+        (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map x.val (u, 0)) (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map x.val (v, 0))
+        (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map x.val (v, 0)) (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map x.val (u, 0)) := by
     exact metricRm04_cylindricalChart_eq nk x (u, 0) (v, 0) (v, 0) (u, 0)
   erw [hRm, hinner, hinner, hinner] at hbound
   apply (mul_le_mul_iff_right₀ nk.Q_pos).mp
@@ -116,9 +116,9 @@ theorem SpatialNeck.metricRm04_section_lower_bound
   have hsource : (q, s) ∈ nk.map.source := nk.domain ⟨Set.mem_univ q, hs⟩
   have hd (a : TangentSpace SphereModel q) :
       mfderiv SphereModel ThreeSpaceModel (fun z : Sphere 2 => nk.map (z, s)) q a =
-        mfderiv CylinderModel ThreeSpaceModel nk.map (q, s) (a, 0) := by
+        mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map (q, s) (a, 0) := by
     change EuclideanSpace ℝ (Fin 2) at a
-    have hinc : ContMDiff SphereModel CylinderModel ∞ (fun z : Sphere 2 => (z, s)) :=
+    have hinc : ContMDiff SphereModel Geometry.Neck.CylinderModel ∞ (fun z : Sphere 2 => (z, s)) :=
       contMDiff_id.prodMk contMDiff_const
     change mfderiv SphereModel ThreeSpaceModel (nk.map ∘ fun z : Sphere 2 => (z, s)) q a = _
     erw [mfderiv_comp_apply q (nk.map.mdifferentiableAt (by decide) hsource)

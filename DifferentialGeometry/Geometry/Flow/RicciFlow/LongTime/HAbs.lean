@@ -79,7 +79,7 @@ theorem shift_le_of_birth {q ρ r a C₀ : ℝ} (hρ : 0 < ρ) (hC₀ : 0 ≤ C�
 theorem rfcB_of_collar_dist {H : ObservedHistory.{u}} {pp : CutoffParameters}
     {i : Fin H.eventCount} (R : GeometricCutoffRecord H i pp)
     (b : (H.event i).RetainedBoundaryIndex) {Dc : ℝ}
-    (hlink : linkedCanonicalWindow_O2 (R.static b)) (hacc : pp.modelAccuracy ≤ 3 / 4)
+    (hlink : LongTime.linkedCanonicalWindow (R.static b)) (hacc : pp.modelAccuracy ≤ 3 / 4)
     (hDc : StandardCap.transitionEnd + 2 ≤ Dc)
     (hD : StandardCap.transitionEnd + 3 < pp.modelRadius)
     (hdist : ∀ c : neckRetainedCollar (R.static b).delta, c.1.2 ≤ 1 →

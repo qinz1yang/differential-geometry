@@ -65,7 +65,7 @@ theorem spatialNeck_ball_volume_lt {g : SmoothRiemannianMetric ThreeSpaceModel M
     (isOpen_univ.prod isOpen_Ioo) Subset.rfl nk.domain hK hKV
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3 := by simp
   rw [hdim] at hle
-  have hcyl : riemannianVolumeMeasure CylinderModel Cylinder (nk.cylinder.metric 0) K =
+  have hcyl : riemannianVolumeMeasure Geometry.Neck.CylinderModel Cylinder (nk.cylinder.metric 0) K =
       ENNReal.ofReal (8 * Real.pi) * ENNReal.ofReal (60 - (-60)) := by
     rw [Geometry.Neck.cylinder_metric_zero_eq_round nk.cylinder]
     exact Geometry.Measure.riemannianVolumeMeasure_roundCylinder_interval (-60) 60
