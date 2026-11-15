@@ -65,18 +65,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-private theorem mfderiv_restrict_open_apply {L M : Type u} [TopologicalSpace L]
-    [ChartedSpace ThreeSpace L] [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    (Φ : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel L M ∞)
-    (V : Opens L) (hV : (V : Set L) ⊆ Φ.source) (z : V) (v : TangentSpace ThreeSpaceModel z) :
-    mfderiv ThreeSpaceModel ThreeSpaceModel (fun y : V => Φ y) z v = mfderiv ThreeSpaceModel ThreeSpaceModel Φ z v := by
-  have hval : MDifferentiableAt ThreeSpaceModel ThreeSpaceModel (Subtype.val : V → L) z :=
-    (contMDiff_subtype_val (I := ThreeSpaceModel) (U := V) (n := ∞)).mdifferentiableAt (by decide)
-  have hmap := Φ.mdifferentiableAt (by decide) (hV z.property)
-  have hc := mfderiv_comp_apply z hmap hval v
-  simp only [mfderiv_subtype_val_apply] at hc
-  exact hc
-
 private theorem isLocalDiffeomorph_restrict_open {L M : Type u} [TopologicalSpace L]
     [ChartedSpace ThreeSpace L] [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     (Φ : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel L M ∞)
@@ -101,14 +89,6 @@ private theorem localPullMetric_restrictOpen_eq_of_val_comp {L M : Type u} [Topo
     rw [hfun, DifferentialGeometry.Topology.mfderiv_subtypeVal_comp W φ z]
     rfl
   rw [hd, hd, ← heq z]
-  rfl
-
-private theorem scaleMetric_restrictOpen_eq {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-    (g : SmoothRiemannianMetric ThreeSpaceModel M) (W : Opens M) {c : ℝ} (hc : 0 < c) :
-    scaleMetric c hc (g.restrictOpen W) = (scaleMetric c hc g).restrictOpen W := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro x v w
   rfl
 
 private theorem rescaledMetric_congr_scale {M : Type u} [TopologicalSpace M]
@@ -233,8 +213,10 @@ theorem exists_canonicalWitness_of_ancient_pointed_flow_limit
           (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph (m i)) (x : P.M) w) := by
     intro i s x v w
     change (localPullMetric _ (p i) (hp i)).inner x v w = _
-    rw [localPullMetric_inner, mfderiv_restrict_open_apply _ _ (hsrc i),
-      mfderiv_restrict_open_apply _ _ (hsrc i)]
+    rw [localPullMetric_inner,
+      show mfderiv ThreeSpaceModel ThreeSpaceModel (p i) x =
+          mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph (m i)) (x : P.M) from
+        DifferentialGeometry.mfderiv_restrict_open (F.partialDiffeomorph (m i)) (V k) x]
     rfl
   have hconvW : ∀ K : Set (V k), IsCompact K → ∀ r : ℕ, ∀ e : ℝ, 0 < e →
       ∃ N' : ℕ, ∀ i ≥ N', ∀ s ∈ Icc (-T) 0,
@@ -257,7 +239,9 @@ theorem exists_canonicalWitness_of_ancient_pointed_flow_limit
     have heqh := (hi₀ _ (hm i)).2.2.1 s hs2 hmem
     have heq : (Sw i).base.metric s =
         localPullMetric (h k (f (m i)) s) (φ k (m i) hk') (hφ k (m i) hk') := by
-      rw [heqh, scaleMetric_restrictOpen_eq]
+      rw [heqh, DifferentialGeometry.scaleMetric_restrictOpen
+        ((S (f (m i))).base.metric (t (f (m i)) + s / R (f (m i))))
+        (W k (f (m i))) (hR (f (m i)))]
       exact (localPullMetric_restrictOpen_eq_of_val_comp _ (V k) (W k (f (m i))) _ _ (p i)
         (hp i) (fun z => hφF k (m i) hk' z)).symm
     rw [heq]
@@ -469,7 +453,9 @@ private theorem scalar_derivative_bounds_of_local_canonicalWitness {M : Type u}
       h s = localPullMetric (scaleMetric R hR (S.base.metric (t + s / R))) Subtype.val
         (isLocalDiffeomorph_subtype_val W) := by
     intro s hs hmem
-    rw [hid s hs hmem, scaleMetric_restrictOpen_eq, localPullMetric_subtype_val]
+    rw [hid s hs hmem,
+      DifferentialGeometry.scaleMetric_restrictOpen (S.base.metric (t + s / R)) W hR,
+      localPullMetric_subtype_val]
   have hscal : ∀ s ∈ Icc (-L) 0, t + s / R ∈ D.carrier →
       Sh.scalar s x = R⁻¹ * S.scalar (t + s / R) y := by
     intro s hs hmem
@@ -691,8 +677,11 @@ theorem eventually_scalar_derivative_bounds_of_ancient_pointed_flow_limit
     have hfun : φ k (m i) (hNk i) = fun z : V k => E i z := funext fun z => (hEφ i z).symm
     change (localPullMetric (h k (f (m i)) s) (φ k (m i) (hNk i)) (hφ k (m i) (hNk i))).inner
       x v w = _
-    rw [localPullMetric_inner, hfun, mfderiv_restrict_open_apply _ _ (hsrcE i),
-      mfderiv_restrict_open_apply _ _ (hsrcE i)]
+    rw [localPullMetric_inner, hfun,
+      show mfderiv ThreeSpaceModel ThreeSpaceModel (fun z : V k => E i z) x =
+          mfderiv ThreeSpaceModel ThreeSpaceModel (E i) (x : P.M) from
+        DifferentialGeometry.mfderiv_restrict_open (E i) (V k) x]
+    rfl
   have hconvW : ∀ K : Set (V k), IsCompact K → ∀ r : ℕ, ∀ e : ℝ, 0 < e →
       ∃ N' : ℕ, ∀ i ≥ N', ∀ s ∈ Icc (-T) 0,
         metricDerivNormSupOn K r ((Sw i).base.metric s)
@@ -732,7 +721,8 @@ theorem eventually_scalar_derivative_bounds_of_ancient_pointed_flow_limit
     have hh0 : h k (f (m i)) 0 = (X.obj (f (m i))).metric.restrictOpen (W k (f (m i))) := by
       rw [hid' 0 h0mem ht0]
       simp only [zero_div, add_zero]
-      rw [hX, scaleMetric_restrictOpen_eq]
+      rw [hX, DifferentialGeometry.scaleMetric_restrictOpen
+        ((S (f (m i))).base.metric (t (f (m i)))) (W k (f (m i))) (hR (f (m i)))]
     have hQ1 : ({ base.metric := h k (f (m i)) } : SolutionOn (I := ThreeSpaceModel) (M := W k (f (m i)))
         (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 hL)).scalar 0 ⟨_, hyW i⟩ = 1 := by
       change metricScalarAt (h k (f (m i)) 0) ⟨_, hyW i⟩ = 1

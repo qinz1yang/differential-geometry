@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalCapCollar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckLocalTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessTransport
 
 @[expose] public section
 
@@ -18,7 +19,10 @@ open scoped ContDiff
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
+  [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
+  {D : RealTimeInterval}
   {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps C C1 C2 alpha t : ℝ} {x : M} {U : Set M}
 
 def OrderedNeckChain.toSpatial (c : OrderedNeckChain S eps t U) :
@@ -130,5 +134,43 @@ theorem CanonicalWitness.capTubeHasNeckChart_toSpatial {W : CanonicalWitness S e
   | round whole data =>
     rw [halt] at heq
     cases heq
+
+
+section SpatialRestriction
+
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.PartialDiffeomorph (image_riemannianBall_eq_of_isometric_on_compact_ball)
+
+omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
+theorem _root_.DifferentialGeometry.Geometry.Neck.domain_subset_of_ball_subset {h : SmoothRiemannianMetric ThreeSpaceModel N} {x : N}
+    (W : SpatialCanonicalWitness h eps C1 C2 x) {S : Set N} {R : ℝ} (hR : 2 * W.radius < R)
+    (hsrc : riemannianClosedBallOf h x R ⊆ S) : W.domain.carrier ⊆ S := by
+  have hr : 0 < W.radius :=
+    (inv_pos.mpr (Real.sqrt_pos.mpr W.Q_pos)).trans_le W.radius_lower
+  refine W.inside_ball.trans (fun y hy => hsrc ?_)
+  exact le_of_lt (lt_trans hy ((ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr hR))
+
+omit [SigmaCompactSpace M] in
+theorem _root_.DifferentialGeometry.Geometry.Neck.metricDistance_le_image {g : SmoothRiemannianMetric ThreeSpaceModel M}
+    {h : SmoothRiemannianMetric ThreeSpaceModel N} {x : N} (W : SpatialCanonicalWitness h eps C1 C2 x)
+    (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞)
+    (hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace ThreeSpaceModel z,
+      g.inner (e z) (mfderiv ThreeSpaceModel ThreeSpaceModel e z v) (mfderiv ThreeSpaceModel ThreeSpaceModel e z w) = h.inner z v w)
+    {R : ℝ} (hR : 2 * W.radius < R) (hcpt : IsCompact (riemannianClosedBallOf h x R))
+    (hsrc : riemannianClosedBallOf h x R ⊆ e.source) :
+    ∀ y ∈ W.domain.carrier, metricDistance h x y ≤ metricDistance g (e x) (e y) := by
+  have hr : 0 < W.radius :=
+    (inv_pos.mpr (Real.sqrt_pos.mpr W.Q_pos)).trans_le W.radius_lower
+  have hdom := domain_subset_of_ball_subset W hR hsrc
+  have hB2 := image_riemannianBall_eq_of_isometric_on_compact_ball h g e x
+    (by linarith : 0 < 2 * W.radius) hR hcpt hsrc (fun z hz v => hiso z (hsrc hz) v v)
+  intro y hy
+  apply metricDistance_le_of_isometryOn e hiso hcpt hsrc (hdom hy)
+  have hy2 : e y ∈ riemannianBallOf g (e x) (2 * W.radius) := by
+    rw [← hB2]
+    exact ⟨y, W.inside_ball hy, rfl⟩
+  exact lt_trans hy2 ((ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr hR)
+
+end SpatialRestriction
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

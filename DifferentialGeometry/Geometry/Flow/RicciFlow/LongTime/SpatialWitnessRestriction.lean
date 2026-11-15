@@ -107,36 +107,6 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.hasMargins_scaleMetric {g : Sm
       rw [hW] at heq
       cases heq
 
-omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.domain_subset_of_ball_subset {h : SmoothRiemannianMetric ThreeSpaceModel N} {x : N}
-    (W : SpatialCanonicalWitness h eps C1 C2 x) {S : Set N} {R : ℝ} (hR : 2 * W.radius < R)
-    (hsrc : riemannianClosedBallOf h x R ⊆ S) : W.domain.carrier ⊆ S := by
-  have hr : 0 < W.radius :=
-    (inv_pos.mpr (Real.sqrt_pos.mpr W.Q_pos)).trans_le W.radius_lower
-  refine W.inside_ball.trans (fun y hy => hsrc ?_)
-  exact le_of_lt (lt_trans hy ((ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr hR))
-
-omit [SigmaCompactSpace M] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.metricDistance_le_image {g : SmoothRiemannianMetric ThreeSpaceModel M}
-    {h : SmoothRiemannianMetric ThreeSpaceModel N} {x : N} (W : SpatialCanonicalWitness h eps C1 C2 x)
-    (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞)
-    (hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace ThreeSpaceModel z,
-      g.inner (e z) (mfderiv ThreeSpaceModel ThreeSpaceModel e z v) (mfderiv ThreeSpaceModel ThreeSpaceModel e z w) = h.inner z v w)
-    {R : ℝ} (hR : 2 * W.radius < R) (hcpt : IsCompact (riemannianClosedBallOf h x R))
-    (hsrc : riemannianClosedBallOf h x R ⊆ e.source) :
-    ∀ y ∈ W.domain.carrier, metricDistance h x y ≤ metricDistance g (e x) (e y) := by
-  have hr : 0 < W.radius :=
-    (inv_pos.mpr (Real.sqrt_pos.mpr W.Q_pos)).trans_le W.radius_lower
-  have hdom := domain_subset_of_ball_subset W hR hsrc
-  have hB2 := image_riemannianBall_eq_of_isometric_on_compact_ball h g e x
-    (by linarith : 0 < 2 * W.radius) hR hcpt hsrc (fun z hz v => hiso z (hsrc hz) v v)
-  intro y hy
-  apply metricDistance_le_of_isometryOn e hiso hcpt hsrc (hdom hy)
-  have hy2 : e y ∈ riemannianBallOf g (e x) (2 * W.radius) := by
-    rw [← hB2]
-    exact ⟨y, W.inside_ball hy, rfl⟩
-  exact lt_trans hy2 ((ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr hR)
-
 omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
 theorem _root_.DifferentialGeometry.Geometry.Neck.pushforward_shape {g : SmoothRiemannianMetric ThreeSpaceModel M}
     {h : SmoothRiemannianMetric ThreeSpaceModel N} {C : ℝ} {x : N} {V : Set N}
@@ -220,12 +190,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifo
 
 open scoped TopologicalSpace.Opens
 
-omit [SigmaCompactSpace M] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.scaleMetric_restrictOpen_eq (g : SmoothRiemannianMetric ThreeSpaceModel M) (W : Opens M) {c : ℝ}
-    (hc : 0 < c) :
-    scaleMetric c hc (g.restrictOpen W) = (scaleMetric c hc g).restrictOpen W :=
-  DifferentialGeometry.scaleMetric_restrictOpen g W hc
-
 theorem exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen_margins
     [CompactSpace M] (g : SmoothRiemannianMetric ThreeSpaceModel M) {R : ℝ} (hR : 0 < R) (U : Opens M)
     (x : U) (hQ : metricScalarAt g x.val = R) {L : ℝ} (hL : -L ≤ 0)
@@ -238,7 +202,7 @@ theorem exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen_margins
     ∃ W : SpatialCanonicalWitness g ε C C x.val, W.capTubeHasNeckChart ε ∧ W.HasMargins m := by
   set g' : SmoothRiemannianMetric ThreeSpaceModel M := scaleMetric R hR g with hg'
   have hpull : h 0 = localPullMetric g' Subtype.val (isLocalDiffeomorph_subtype_val U) := by
-    rw [hh0, scaleMetric_restrictOpen_eq, localPullMetric_subtype_val]
+    rw [hh0, DifferentialGeometry.scaleMetric_restrictOpen g U hR, localPullMetric_subtype_val]
   have hscal : metricScalarAt (h 0) x = 1 := by
     rw [hh0, Geometry.Curvature.metricScalarAt_scaleMetric, metricScalarAt_restrictOpen, hQ,
       inv_mul_cancel₀ hR.ne']

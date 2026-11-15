@@ -21,11 +21,10 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PartialDiffeomorph (image_riemannianBall_eq_of_isometric_on_compact_ball)
 open KappaSolutions
 open DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (opensInclusion opensInclusion_symm_apply windowedModelWitnessOfLimitComparison mfderiv_restrict_open_apply scaleMetric_restrictOpen_eq)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (opensInclusion opensInclusion_symm_apply windowedModelWitnessOfLimitComparison)
 
 universe u
 
@@ -42,15 +41,16 @@ private theorem localPullMetric_inner_of_eq_partialDiffeomorph
     [T2Space A] [TopologicalSpace B] [ChartedSpace ThreeSpace B] [IsManifold ThreeSpaceModel ∞ B]
     (U : Opens A) (g : SmoothRiemannianMetric ThreeSpaceModel B)
     (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel A B ∞) (φ : U → B)
-    (hφ : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ φ) (hsrc : (U : Set A) ⊆ e.source)
+    (hφ : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ φ) (_hsrc : (U : Set A) ⊆ e.source)
     (heq : ∀ x : U, e x = φ x) :
     ∀ (x : U) (v w : TangentSpace ThreeSpaceModel x),
       (localPullMetric g φ hφ).inner x v w =
         g.inner (e x) (mfderiv ThreeSpaceModel ThreeSpaceModel e (x : A) v) (mfderiv ThreeSpaceModel ThreeSpaceModel e (x : A) w) := by
   intro x v w
   have hfun : φ = fun z : U => e z := funext fun z => (heq z).symm
-  rw [localPullMetric_inner, hfun, mfderiv_restrict_open_apply _ _ hsrc,
-    mfderiv_restrict_open_apply _ _ hsrc]
+  rw [localPullMetric_inner, hfun]
+  simp only [DifferentialGeometry.mfderiv_restrict_open]
+  rfl
 
 theorem eventually_exists_canonicalWitness_survivor_of_ancient_pointed_flow_limit
     {ε : ℝ} (hε : 0 < ε) (hsmall : ε < 1 / 11) :
@@ -233,7 +233,8 @@ theorem eventually_exists_canonicalWitness_survivor_of_ancient_pointed_flow_limi
     have hh0 : h k (f (m i)) 0 = (X.obj (f (m i))).metric.restrictOpen (W k (f (m i))) := by
       rw [hid' 0 h0mem ht0]
       simp only [zero_div, add_zero]
-      rw [hX, scaleMetric_restrictOpen_eq]
+      rw [hX, DifferentialGeometry.scaleMetric_restrictOpen
+        ((S (f (m i))).base.metric (t (f (m i)))) (W k (f (m i))) (hR (f (m i)))]
     have hQ1 : metricScalarAt (h k (f (m i)) 0) ⟨_, hyW i⟩ = 1 := by
       rw [hh0, metricScalarAt_restrictOpen, hX, Geometry.Curvature.metricScalarAt_scaleMetric]
       change (R (f (m i)))⁻¹ *
@@ -325,38 +326,6 @@ private theorem exists_neck_of_alternative_pushforward_eq_neck
   | positive whole data sec => cases heq
   | round whole data => cases heq
 
-private theorem domain_subset_of_ball_subset {N : Type u} [TopologicalSpace N]
-    [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
-    {h : SmoothRiemannianMetric ThreeSpaceModel N} {eps C1 C2 : ℝ} {x : N}
-    (W : SpatialCanonicalWitness h eps C1 C2 x) {S : Set N} {R : ℝ} (hR : 2 * W.radius < R)
-    (hsrc : riemannianClosedBallOf h x R ⊆ S) : W.domain.carrier ⊆ S := by
-  have hr : 0 < W.radius :=
-    (inv_pos.mpr (Real.sqrt_pos.mpr W.Q_pos)).trans_le W.radius_lower
-  refine W.inside_ball.trans (fun y hy => hsrc ?_)
-  exact le_of_lt (lt_trans hy ((ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr hR))
-
-omit [SigmaCompactSpace M] in
-private theorem metricDistance_le_image {N : Type u} [TopologicalSpace N]
-    [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {h : SmoothRiemannianMetric ThreeSpaceModel N} {eps C1 C2 : ℝ} {x : N}
-    (W : SpatialCanonicalWitness h eps C1 C2 x) (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞)
-    (hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace ThreeSpaceModel z,
-      g.inner (e z) (mfderiv ThreeSpaceModel ThreeSpaceModel e z v) (mfderiv ThreeSpaceModel ThreeSpaceModel e z w) = h.inner z v w)
-    {R : ℝ} (hR : 2 * W.radius < R) (hcpt : IsCompact (riemannianClosedBallOf h x R))
-    (hsrc : riemannianClosedBallOf h x R ⊆ e.source) :
-    ∀ y ∈ W.domain.carrier, metricDistance h x y ≤ metricDistance g (e x) (e y) := by
-  have hr : 0 < W.radius :=
-    (inv_pos.mpr (Real.sqrt_pos.mpr W.Q_pos)).trans_le W.radius_lower
-  have hdom := domain_subset_of_ball_subset W hR hsrc
-  have hB2 := image_riemannianBall_eq_of_isometric_on_compact_ball h g e x
-    (by linarith : 0 < 2 * W.radius) hR hcpt hsrc (fun z hz v => hiso z (hsrc hz) v v)
-  intro y hy
-  apply metricDistance_le_of_isometryOn e hiso hcpt hsrc (hdom hy)
-  have hy2 : e y ∈ riemannianBallOf g (e x) (2 * W.radius) := by
-    rw [← hB2]
-    exact ⟨y, W.inside_ball hy, rfl⟩
-  exact lt_trans hy2 ((ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr hR)
-
 private theorem exists_neck_of_witness_pushforward_eq_neck
     {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
     [T2Space N] [SigmaCompactSpace N] {g : SmoothRiemannianMetric ThreeSpaceModel M}
@@ -420,7 +389,7 @@ theorem exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen [Compact
       ((∃ n, W.alternative = .neck n) → ∃ n, K.alternative = .neck n) := by
   set g' : SmoothRiemannianMetric ThreeSpaceModel M := scaleMetric R hR g with hg'
   have hpull : h 0 = localPullMetric g' Subtype.val (isLocalDiffeomorph_subtype_val U) := by
-    rw [hh0, scaleMetric_restrictOpen_eq, localPullMetric_subtype_val]
+    rw [hh0, DifferentialGeometry.scaleMetric_restrictOpen g U hR, localPullMetric_subtype_val]
   have hscal : metricScalarAt (h 0) x = 1 := by
     rw [hh0, Geometry.Curvature.metricScalarAt_scaleMetric, metricScalarAt_restrictOpen, hQ,
       inv_mul_cancel₀ hR.ne']
