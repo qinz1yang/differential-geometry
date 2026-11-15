@@ -81,12 +81,14 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
+open DifferentialGeometry.Geometry.Neck
+
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-private theorem cylinderReference_zero_eq_double (C : Geometry.Neck.CylinderReference) :
+private theorem _root_.DifferentialGeometry.Geometry.Neck.cylinderReference_zero_eq_double (C : Geometry.Neck.CylinderReference) :
     C.metric 0 = Geometry.Metric.Cylinder.doubleSphereCylinderMetric := by
   apply SmoothRiemannianMetric.ext_inner
   intro z v w
@@ -102,7 +104,7 @@ private theorem cylinderReference_zero_eq_double (C : Geometry.Neck.CylinderRefe
   rw [hr] at hD
   exact hD.symm
 
-private theorem metricDerivNorm_eq_tensor02_error
+private theorem _root_.DifferentialGeometry.Geometry.Neck.metricDerivNorm_eq_tensor02_error
     {N : Type*} [TopologicalSpace N] [ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) N]
     [IsManifold SpatialNeckCylinderModel ∞ N] [T2Space N]
     (g h : SmoothRiemannianMetric SpatialNeckCylinderModel N) (a : ℕ) (z : N) :
@@ -111,7 +113,7 @@ private theorem metricDerivNorm_eq_tensor02_error
   exact (tensor02CovDerivNormWith_metricTensorField_sub_eq_metricDerivNorm
     g h h a z).symm
 
-private theorem cylinderReference_axial_normalized_inner (C : Geometry.Neck.CylinderReference)
+private theorem _root_.DifferentialGeometry.Geometry.Neck.cylinderReference_axial_normalized_inner (C : Geometry.Neck.CylinderReference)
     (w : SpatialNeckCylinder) (v v' : TangentSpace SpatialNeckCylinderModel w) :
     unitCylinderMetric.inner w v v' = (1 / 2) * (C.metric 0).inner
       (Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity) w)
@@ -134,7 +136,7 @@ private theorem cylinderReference_axial_normalized_inner (C : Geometry.Neck.Cyli
     _ = _ := congrArg (fun q => (1 / 2 : ℝ) * q)
       (DifferentialGeometry.Diffeomorph.pullbackMetricCross_inner (C.metric 0) D w v v')
 
-private theorem spatialNeck_axial_embedding_deriv
+private theorem _root_.DifferentialGeometry.Geometry.Neck.spatialNeck_axial_embedding_deriv
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeSpaceModel ∞ M]
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {p : M} {eta eps : ℝ}
@@ -162,7 +164,7 @@ private theorem spatialNeck_axial_embedding_deriv
   rw [mfderiv_subtype_val_apply] at hh
   exact hh.trans (mfderiv_comp_apply w.val hnk hD v)
 
-private theorem spatialNeck_normalized_error
+private theorem _root_.DifferentialGeometry.Geometry.Neck.spatialNeck_normalized_error
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeSpaceModel ∞ M]
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {p : M} {eta eps : ℝ}
@@ -196,7 +198,7 @@ private theorem spatialNeck_normalized_error
       (cylinderReference_axial_normalized_inner nk.cylinder w.val (v 0) (v 1))
     _ = _ := by rw [hE]; ring
 
-private theorem spatialNeck_normalized_derivNorm
+private theorem _root_.DifferentialGeometry.Geometry.Neck.spatialNeck_normalized_derivNorm
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeSpaceModel ∞ M]
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {p : M} {eta eps : ℝ}
@@ -247,7 +249,7 @@ private theorem spatialNeck_normalized_derivNorm
         (Geometry.Metric.Convergence.tensor02CovDerivNormWith_pullbackTensor02FieldCross
           (nk.cylinder.metric 0) (nk.cylinder.metric 0) D (nk.comparison.jet 0 0) a z.val)
 
-theorem exists_spatialNeckWitness_of_spatialNeck {eps : ℝ} (heps : 0 < eps) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatialNeckWitness_of_spatialNeck {eps : ℝ} (heps : 0 < eps) :
     ∃ eta₀ : ℝ, 0 < eta₀ ∧
       ∀ (M : Type*) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
@@ -331,6 +333,8 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
+open DifferentialGeometry.Geometry.Neck
+
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -340,7 +344,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {g : SmoothRiemannianMetric ThreeSpaceModel M} {yStar : SpatialNeckSphere} {p : M} {eta eps : ℝ}
 
-private theorem spatialNeckWitness_partialDiffeomorph
+private theorem _root_.DifferentialGeometry.Geometry.Neck.spatialNeckWitness_partialDiffeomorph
     (W : SpatialNeckWitness g yStar p eta) :
     ∃ F : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞,
       F.source = spatialNeckBuffer eta ∧
@@ -371,7 +375,7 @@ private theorem spatialNeckWitness_partialDiffeomorph
       Geometry.Neck.CylinderModel U hUne z.property]
   exact hC z
 
-private theorem cylinderReference_zero_eq_inverse_axial :
+private theorem _root_.DifferentialGeometry.Geometry.Neck.cylinderReference_zero_eq_inverse_axial :
     Geometry.Neck.cylinderReferenceMetric 0 = scaleMetric 2 (by norm_num)
       (DifferentialGeometry.Diffeomorph.pullbackMetricCross unitCylinderMetric
         (Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity))) := by
@@ -385,7 +389,7 @@ private theorem cylinderReference_zero_eq_inverse_axial :
   have hD := DifferentialGeometry.Geometry.Metric.Cylinder.doubleSphereCylinderMetric_inner z.1 z.2 v.1 w.1 v.2 w.2
   exact hC.trans hD.symm
 
-private theorem spatialNeckWitness_embedding_deriv
+private theorem _root_.DifferentialGeometry.Geometry.Neck.spatialNeckWitness_embedding_deriv
     (W : SpatialNeckWitness g yStar p eta)
     (F : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)
     (hsource : F.source = spatialNeckBuffer eta)
@@ -403,7 +407,7 @@ private theorem spatialNeckWitness_embedding_deriv
   rw [hfun, mfderiv_subtype_val] at h
   exact DFunLike.congr_fun h v
 
-private theorem spatialNeckWitness_inverse_derivNorm
+private theorem _root_.DifferentialGeometry.Geometry.Neck.spatialNeckWitness_inverse_derivNorm
     (W : SpatialNeckWitness g yStar p eta)
     (Eext : Tensor0SField (I := Geometry.Neck.CylinderModel) (M := Cylinder) (n := ∞) 2)
     (hEext : ∀ x : spatialNeckBuffer eta, x.val ∈ univ ×ˢ Icc (-eta⁻¹) eta⁻¹ →
@@ -460,7 +464,7 @@ private theorem spatialNeckWitness_inverse_derivNorm
     _ = _ := by
       rw [tensor02CovDerivNormWith_metricTensorField_sub_eq_metricDerivNorm]
 
-private theorem spatialNeckWitness_inverse_tensor
+private theorem _root_.DifferentialGeometry.Geometry.Neck.spatialNeckWitness_inverse_tensor
     (W : SpatialNeckWitness g yStar p eta)
     (F : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)
     (hsource : F.source = spatialNeckBuffer eta)
@@ -521,7 +525,7 @@ private theorem spatialNeckWitness_inverse_tensor
   erw [hcomp (v 0), hcomp (v 1)]
   ring
 
-private theorem spatialNeckWitness_inverse_weight_le_one (a : ℕ) :
+private theorem _root_.DifferentialGeometry.Geometry.Neck.spatialNeckWitness_inverse_weight_le_one (a : ℕ) :
     Real.sqrt ((2 : ℝ)⁻¹ ^ (a + 2)) * 2 ≤ 1 := by
   have hpow : (2 : ℝ)⁻¹ ^ (a + 2) ≤ (2 : ℝ)⁻¹ ^ 2 :=
     pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega)
@@ -529,7 +533,7 @@ private theorem spatialNeckWitness_inverse_weight_le_one (a : ℕ) :
   nlinarith [Real.sq_sqrt (by positivity : 0 ≤ (2 : ℝ)⁻¹ ^ (a + 2)),
     Real.sqrt_nonneg ((2 : ℝ)⁻¹ ^ (a + 2))]
 
-private theorem spatialNeckWitness_zero_derivNorm
+private theorem _root_.DifferentialGeometry.Geometry.Neck.spatialNeckWitness_zero_derivNorm
     (h : SmoothRiemannianMetric Geometry.Neck.CylinderModel Cylinder) (a : ℕ) (z : Cylinder) :
     tensor02CovDerivNormWith a (0 : Tensor0SField (I := Geometry.Neck.CylinderModel) (M := Cylinder) (n := ∞) 2)
       h h z = 0 := by

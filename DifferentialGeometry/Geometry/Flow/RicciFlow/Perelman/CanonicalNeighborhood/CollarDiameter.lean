@@ -24,7 +24,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 omit [T2Space M] [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem collarEDist_triangle (g : SmoothRiemannianMetric ThreeSpaceModel M) (x y z : M) :
+private theorem _root_.DifferentialGeometry.Geometry.Neck.collarEDist_triangle (g : SmoothRiemannianMetric ThreeSpaceModel M) (x y z : M) :
     riemannianEDistOf (I := ThreeSpaceModel) g x z ≤
       riemannianEDistOf (I := ThreeSpaceModel) g x y + riemannianEDistOf (I := ThreeSpaceModel) g y z := by
   let : Bundle.RiemannianBundle (TangentSpace ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
@@ -33,13 +33,13 @@ private theorem collarEDist_triangle (g : SmoothRiemannianMetric ThreeSpaceModel
 omit [T2Space M] [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem collarEDist_comm (g : SmoothRiemannianMetric ThreeSpaceModel M) (x y : M) :
+private theorem _root_.DifferentialGeometry.Geometry.Neck.collarEDist_comm (g : SmoothRiemannianMetric ThreeSpaceModel M) (x y : M) :
     riemannianEDistOf (I := ThreeSpaceModel) g x y = riemannianEDistOf (I := ThreeSpaceModel) g y x := by
   let : Bundle.RiemannianBundle (TangentSpace ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
   exact Manifold.riemannianEDist_comm
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem exists_uniform_collar_band_diameter_of_axis :
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_uniform_collar_band_diameter_of_axis :
     ∃ D : ℝ, 0 < D ∧ ∀ (C : Geometry.Neck.CylinderReference) (h : ℝ → SmoothRiemannianMetric Geometry.Neck.CylinderModel Cylinder)
       (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M) (F : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)
       (U : Set Cylinder) (times : Set ℝ) (order : ℕ) (eps V : ℝ),
@@ -60,11 +60,11 @@ theorem exists_uniform_collar_band_diameter_of_axis :
   have hvV : riemannianEDistOf (I := ThreeSpaceModel) (g 0) (F vx) (F (vx.1, 0)) ≤ ENNReal.ofReal V :=
     haxis vx.1 vx.2 hvx.2
   have hwV : riemannianEDistOf (I := ThreeSpaceModel) (g 0) (F (wx.1, 0)) (F wx) ≤ ENNReal.ofReal V :=
-    (collarEDist_comm (g 0) (F (wx.1, 0)) (F wx)).trans_le (haxis wx.1 wx.2 hwx.2)
+    (_root_.DifferentialGeometry.Geometry.Neck.collarEDist_comm (g 0) (F (wx.1, 0)) (F wx)).trans_le (haxis wx.1 wx.2 hwx.2)
   have hsec := hsection C h g F U times order eps 0 cmp hmetric heps heps1 hzero hsource hlevel
     vx.1 wx.1
-  have htri := collarEDist_triangle (g 0) (F vx) (F (vx.1, 0)) (F wx)
-  have htri' := collarEDist_triangle (g 0) (F (vx.1, 0)) (F (wx.1, 0)) (F wx)
+  have htri := _root_.DifferentialGeometry.Geometry.Neck.collarEDist_triangle (g 0) (F vx) (F (vx.1, 0)) (F wx)
+  have htri' := _root_.DifferentialGeometry.Geometry.Neck.collarEDist_triangle (g 0) (F (vx.1, 0)) (F (wx.1, 0)) (F wx)
   have hstep : riemannianEDistOf (I := ThreeSpaceModel) (g 0) (F vx) (F (vx.1, 0)) +
       riemannianEDistOf (I := ThreeSpaceModel) (g 0) (F (vx.1, 0)) (F wx) ≤
       ENNReal.ofReal V + (ENNReal.ofReal D + ENNReal.ofReal V) :=

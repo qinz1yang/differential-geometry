@@ -17,11 +17,13 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
+open DifferentialGeometry.Geometry.Neck
+
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private theorem central_sphere_edist_lt_of_round_edist_lt
+private theorem _root_.DifferentialGeometry.Geometry.Neck.central_sphere_edist_lt_of_round_edist_lt
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M}
     (nk : SpatialNeck g eps x) {p q : Sphere 2} {r : ℝ}
@@ -66,7 +68,7 @@ private theorem central_sphere_edist_lt_of_round_edist_lt
       (ENNReal.mul_lt_mul_iff_right (by norm_num) ENNReal.ofReal_ne_top).mpr hlength
     _ = _ := (ENNReal.ofReal_mul (by norm_num)).symm
 
-private theorem exists_round_sphere_net {r : ℝ} (hr : 0 < r) :
+private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_round_sphere_net {r : ℝ} (hr : 0 < r) :
     ∃ A : Finset (Sphere 2), ∀ p : Sphere 2, ∃ q ∈ A,
       riemannianEDistOf (roundMetric (E := ThreeSpace) (n := 2)) p q < ENNReal.ofReal r := by
   let _ : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
@@ -93,7 +95,7 @@ private theorem exists_round_sphere_net {r : ℝ} (hr : 0 < r) :
   obtain ⟨hqA, hpq⟩ := mem_iUnion.mp hq
   exact ⟨q, hqA, hpq⟩
 
-theorem exists_uniform_central_sphere_cover {eta : ℝ} (heta : 0 < eta) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_uniform_central_sphere_cover {eta : ℝ} (heta : 0 < eta) :
     ∃ A : Finset (Sphere 2), ∀ {M : Type*} [TopologicalSpace M]
       [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
       {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M}
@@ -107,7 +109,7 @@ theorem exists_uniform_central_sphere_cover {eta : ℝ} (heta : 0 < eta) :
   simpa only [mul_div_cancel₀ _ (by norm_num : (4 : ℝ) ≠ 0)] using
     central_sphere_edist_lt_of_round_edist_lt nk hpq
 
-theorem exists_uniform_central_sphere_packing_bound {eta : ℝ} (heta : 0 < eta) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_uniform_central_sphere_packing_bound {eta : ℝ} (heta : 0 < eta) :
     ∃ N : ℕ, ∀ {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
       {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M}
       (nk : SpatialNeck g eps x),

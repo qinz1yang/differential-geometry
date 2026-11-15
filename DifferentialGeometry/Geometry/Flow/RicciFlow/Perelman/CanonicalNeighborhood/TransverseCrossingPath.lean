@@ -14,6 +14,8 @@ open scoped Topology Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
+open DifferentialGeometry.Geometry.Neck
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -21,7 +23,7 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M]
 
-theorem exists_spherePath (p q : Sphere 2) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spherePath (p q : Sphere 2) :
     ∃ γ : ℝ → Sphere 2, Continuous γ ∧ γ (1 / 3) = p ∧ γ (2 / 3) = q := by
   have hrank : 1 < Module.rank ℝ (EuclideanSpace ℝ (Fin (2 + 1))) := by
     rw [← Module.finrank_eq_rank, finrank_euclideanSpace_fin]

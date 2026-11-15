@@ -41,6 +41,8 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
+open DifferentialGeometry.Geometry.Neck
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -50,7 +52,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M]
   {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
 
-theorem parabolicTime_neckWindow_start (tau A s Q : ℝ)
+theorem _root_.DifferentialGeometry.Geometry.Neck.parabolicTime_neckWindow_start (tau A s Q : ℝ)
     (hA : 0 < A) (hQ : 0 < Q) :
     parabolicTime tau A (s - (A⁻¹ * Q)⁻¹) = parabolicTime tau A s - Q⁻¹ := by
   dsimp only [parabolicTime]

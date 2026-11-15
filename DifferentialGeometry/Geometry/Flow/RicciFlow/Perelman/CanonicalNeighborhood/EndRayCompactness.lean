@@ -14,7 +14,9 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-private theorem tendsto_atTop_of_one_le_mul_sub_sq {ell : ℝ} (hell : 0 < ell)
+open DifferentialGeometry.Geometry.Neck
+
+private theorem _root_.DifferentialGeometry.Geometry.Neck.tendsto_atTop_of_one_le_mul_sub_sq {ell : ℝ} (hell : 0 < ell)
     {f : ℝ → ℝ} (hf : ∀ s ∈ Ico 0 ell, 1 ≤ f s * (ell - s) ^ 2) :
     Tendsto f (𝓝[<] ell) atTop := by
   have hgap : Tendsto (fun s : ℝ => (ell - s) ^ 2) (𝓝[<] ell) (𝓝[>] 0) := by
@@ -34,7 +36,7 @@ private theorem tendsto_atTop_of_one_le_mul_sub_sq {ell : ℝ} (hell : 0 < ell)
 
 variable {W : Type*} [MetricSpace W]
 
-private theorem exists_endRay_of_convergent_curves {ell : ℝ} (hell : 0 < ell)
+private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_endRay_of_convergent_curves {ell : ℝ} (hell : 0 < ell)
     (beta : ℕ → ℝ → W)
     (hpoints : ∀ s ∈ Ico 0 ell, ∃ w : W, Tendsto (fun i => beta i s) atTop (𝓝 w))
     (hpair : ∀ s ∈ Ico 0 ell, ∀ t ∈ Ico 0 ell,
@@ -72,7 +74,7 @@ private theorem exists_endRay_of_convergent_curves {ell : ℝ} (hell : 0 < ell)
       hlower (ell - s) ⟨by linarith [hs.2], by linarith [hs.1]⟩
         (gamma (ell - s)) (hgamma (ell - s) ⟨by linarith [hs.2], by linarith [hs.1]⟩)
 
-private theorem exists_endRay_subseq_of_equicontinuous {ell : ℝ} (hell : 0 < ell)
+private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_endRay_subseq_of_equicontinuous {ell : ℝ} (hell : 0 < ell)
     (beta : ℕ → C(Ico 0 ell, W))
     (hequi : Equicontinuous (fun i => (beta i : Ico 0 ell → W)))
     (hcompact : ∀ s : Ico 0 ell, ∃ K : Set W, IsCompact K ∧ ∀ i, beta i s ∈ K)
@@ -109,7 +111,7 @@ private theorem exists_endRay_subseq_of_equicontinuous {ell : ℝ} (hell : 0 < e
     ⟨sub_pos.mpr s.property.2, sub_le_self _ s.property.1⟩
   simpa only [sub_sub_cancel, b, dite_eq_left s.property] using haconv (ell - (s : ℝ)) hs
 
-theorem exists_endRay_subseq_of_scalar_distance_lower_bound {ell : ℝ} (hell : 0 < ell)
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_endRay_subseq_of_scalar_distance_lower_bound {ell : ℝ} (hell : 0 < ell)
     (beta : ℕ → C(Ico 0 ell, W))
     (hequi : Equicontinuous (fun i => (beta i : Ico 0 ell → W)))
     (hcompact : ∀ s : Ico 0 ell, ∃ K : Set W, IsCompact K ∧ ∀ i, beta i s ∈ K)
@@ -136,7 +138,7 @@ theorem exists_endRay_subseq_of_scalar_distance_lower_bound {ell : ℝ} (hell : 
     (hphi.tendsto_atTop.eventually (hlower s))
 
 open scoped NNReal in
-theorem exists_endRay_subseq_of_eventually_lipschitzOnWith {ell : ℝ} (hell : 0 < ell)
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_endRay_subseq_of_eventually_lipschitzOnWith {ell : ℝ} (hell : 0 < ell)
     (beta : ℕ → ℝ → W)
     (hcompact : ∀ s ∈ Ico 0 ell, ∃ K : Set W, IsCompact K ∧
       ∀ᶠ i in atTop, beta i s ∈ K)

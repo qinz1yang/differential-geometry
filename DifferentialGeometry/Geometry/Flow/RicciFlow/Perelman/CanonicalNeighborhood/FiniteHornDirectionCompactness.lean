@@ -16,6 +16,9 @@ open scoped Topology Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Neck.FiniteHorn
+
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Toponogov
 
@@ -28,22 +31,22 @@ variable {g : SmoothRiemannianMetric ThreeSpaceModel W}
 
 attribute [local instance] Geometry.Neck.FiniteHorn.EndAngles.metric
 
-structure ScaleDirectionNet (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) : Prop where
+structure _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.ScaleDirectionNet (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) : Prop where
   net : ∀ eta > 0, ∃ A : Finset (Geometry.EndRay H.endpoint), ∃ d > 0, ∀ b : Geometry.EndRay H.endpoint,
     ∃ a ∈ A, ∀ s ∈ Ioc (0 : ℝ) (min d (min b.length a.length)),
       dist (a.point s) (b.point s) < eta * s
 
-structure ScaleSeparatedEndRays (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) : Prop where
+structure _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.ScaleSeparatedEndRays (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) : Prop where
   separated : ∃ a b : Geometry.EndRay H.endpoint, ∃ c > 0, ∃ d > 0,
     ∀ s ∈ Ioc (0 : ℝ) (min d (min a.length b.length)),
       c * s ≤ dist (a.point s) (b.point s)
 
-structure SeparatedEndRays (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+structure _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.SeparatedEndRays (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
     (angles : Geometry.Neck.FiniteHorn.EndAngles H) : Prop where
   separated : ∃ a b : Geometry.EndRay H.endpoint, ∃ beta > 0, ∃ d > 0,
     ∀ s ∈ Ioc (0 : ℝ) (min d (min a.length b.length)), beta ≤ Geometry.Neck.endComparisonAngle a b s s
 
-theorem comparisonAngle_self_le_of_dist_le {s gamma D : ℝ} (hs : 0 < s) (hgamma : 0 < gamma)
+theorem _root_.DifferentialGeometry.Geometry.Neck.comparisonAngle_self_le_of_dist_le {s gamma D : ℝ} (hs : 0 < s) (hgamma : 0 < gamma)
     (hgamma1 : gamma ≤ 1) (hD0 : 0 ≤ D) (hD : D ≤ gamma / Real.pi * s) :
     comparisonAngle s s D ≤ gamma := by
   have hpi : 0 < Real.pi := Real.pi_pos
@@ -72,7 +75,7 @@ theorem comparisonAngle_self_le_of_dist_le {s gamma D : ℝ} (hs : 0 < s) (hgamm
       nlinarith)
   linarith
 
-theorem quotient_totallyBounded_iff_finset_angle_net (H : Geometry.Neck.FiniteHorn g) (angles : Geometry.Neck.FiniteHorn.EndAngles H) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.quotient_totallyBounded_iff_finset_angle_net (H : Geometry.Neck.FiniteHorn g) (angles : Geometry.Neck.FiniteHorn.EndAngles H) :
     TotallyBounded (univ : Set angles.quotient) ↔
       ∀ ε > 0, ∃ A : Finset (Geometry.EndRay H.endpoint), ∀ b : Geometry.EndRay H.endpoint,
         ∃ a ∈ A, angles.angle a b < ε := by
@@ -103,7 +106,7 @@ theorem quotient_totallyBounded_iff_finset_angle_net (H : Geometry.Neck.FiniteHo
             rw [dist_comm, angles.distance a b]
         _ < ε := hab⟩
 
-theorem totallyBounded_quotient_of_scaleDirectionNet (H : Geometry.Neck.FiniteHorn g) (angles : Geometry.Neck.FiniteHorn.EndAngles H)
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.totallyBounded_quotient_of_scaleDirectionNet (H : Geometry.Neck.FiniteHorn g) (angles : Geometry.Neck.FiniteHorn.EndAngles H)
     (hnet : ScaleDirectionNet g H) :
     TotallyBounded (univ : Set angles.quotient) := by
   classical
@@ -136,7 +139,7 @@ theorem totallyBounded_quotient_of_scaleDirectionNet (H : Geometry.Neck.FiniteHo
     (add_le_add hetaeps hetaeps).trans_eq (by ring)
   exact ⟨a, haA, lt_of_lt_of_le hangle h2m⟩
 
-theorem separatedEndRays_of_scaleSeparated (H : Geometry.Neck.FiniteHorn g) (angles : Geometry.Neck.FiniteHorn.EndAngles H)
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.separatedEndRays_of_scaleSeparated (H : Geometry.Neck.FiniteHorn g) (angles : Geometry.Neck.FiniteHorn.EndAngles H)
     (h : ScaleSeparatedEndRays g H) : SeparatedEndRays g H angles := by
   obtain ⟨a, b, c, hc, d, hd, hsep⟩ := h.separated
   have hgamma : 0 < min c 2 := lt_min hc (by norm_num)
@@ -181,7 +184,7 @@ theorem separatedEndRays_of_scaleSeparated (H : Geometry.Neck.FiniteHorn g) (ang
     (Geometry.Comparison.Toponogov.comparisonAngle_mem_Icc s s (dist (a.point s) (b.point s))).1 hbetapi hlt
   linarith [hcos, hmono]
 
-theorem exists_pos_angle_of_separatedEndRays (H : Geometry.Neck.FiniteHorn g) (angles : Geometry.Neck.FiniteHorn.EndAngles H)
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.exists_pos_angle_of_separatedEndRays (H : Geometry.Neck.FiniteHorn g) (angles : Geometry.Neck.FiniteHorn.EndAngles H)
     (hsep : SeparatedEndRays g H angles) :
     ∃ a b : Geometry.EndRay H.endpoint, 0 < angles.angle a b := by
   obtain ⟨a, b, beta, hbeta, d, hd, hsep'⟩ := hsep.separated
@@ -198,7 +201,7 @@ theorem exists_pos_angle_of_separatedEndRays (H : Geometry.Neck.FiniteHorn g) (a
   have hdist := (abs_lt.mp (hd' (min d d' / 2) hmemd' (min d d' / 2) hmemd')).2
   exact ⟨a, b, by linarith⟩
 
-theorem separatedEndRays_of_exists_pos_angle (H : Geometry.Neck.FiniteHorn g) (angles : Geometry.Neck.FiniteHorn.EndAngles H)
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.separatedEndRays_of_exists_pos_angle (H : Geometry.Neck.FiniteHorn g) (angles : Geometry.Neck.FiniteHorn.EndAngles H)
     (h : ∃ a b : Geometry.EndRay H.endpoint, 0 < angles.angle a b) :
     SeparatedEndRays g H angles := by
   obtain ⟨a, b, hab⟩ := h
@@ -217,7 +220,7 @@ theorem separatedEndRays_of_exists_pos_angle (H : Geometry.Neck.FiniteHorn g) (a
   have hmono' := hmono s (min dm dl) s (min dm dl) hs.1 hsd hdle hs.1 hsd hdle
   exact hlow.le.trans hmono'
 
-theorem finite_horn_direction_compactness_of_inputs
+theorem _root_.DifferentialGeometry.Geometry.Neck.finite_horn_direction_compactness_of_inputs
     (hnet : ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
       H₀ ≤ H.collarDepth → ScaleDirectionNet g H)
     (hsep : ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
@@ -237,11 +240,11 @@ theorem finite_horn_direction_compactness_of_inputs
   exact ⟨htb, Metric.compactSpace_completion_of_totallyBounded htb,
     exists_pos_angle_of_separatedEndRays H angles hsep''⟩
 
-theorem separatedEndRays_iff_exists_pos_angle (H : Geometry.Neck.FiniteHorn g) (angles : Geometry.Neck.FiniteHorn.EndAngles H) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.separatedEndRays_iff_exists_pos_angle (H : Geometry.Neck.FiniteHorn g) (angles : Geometry.Neck.FiniteHorn.EndAngles H) :
     SeparatedEndRays g H angles ↔ ∃ a b : Geometry.EndRay H.endpoint, 0 < angles.angle a b :=
   ⟨exists_pos_angle_of_separatedEndRays H angles, separatedEndRays_of_exists_pos_angle H angles⟩
 
-theorem finite_horn_direction_compactness_of_geometric_inputs
+theorem _root_.DifferentialGeometry.Geometry.Neck.finite_horn_direction_compactness_of_geometric_inputs
     (hnet : ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
       H₀ ≤ H.collarDepth → ScaleDirectionNet g H)
     (hsep : ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),

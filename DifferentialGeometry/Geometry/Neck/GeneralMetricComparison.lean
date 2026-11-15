@@ -18,7 +18,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle
 
-noncomputable def toGeneralMetricComparison
+noncomputable def _root_.DifferentialGeometry.Geometry.Neck.toGeneralMetricComparison
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeSpaceModel ∞ M]
     {h : ℝ → SmoothRiemannianMetric Geometry.Neck.CylinderModel Cylinder}
@@ -34,7 +34,7 @@ noncomputable def toGeneralMetricComparison
   equivalence := C.equivalence
   close := C.close
 
-noncomputable def ofGeneralMetricComparison
+noncomputable def _root_.DifferentialGeometry.Geometry.Neck.ofGeneralMetricComparison
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeSpaceModel ∞ M]
     {h : ℝ → SmoothRiemannianMetric Geometry.Neck.CylinderModel Cylinder}

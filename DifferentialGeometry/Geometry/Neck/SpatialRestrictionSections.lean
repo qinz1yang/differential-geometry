@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 
 open Surgery.Topology
 
-theorem section_image_eq_restricted_neck_of_image_eq
+theorem _root_.DifferentialGeometry.Geometry.Neck.section_image_eq_restricted_neck_of_image_eq
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
     [T2Space M] (U : TopologicalSpace.Opens M)
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {p : M} {hp : p ∈ U} {eps beta q : ℝ}
@@ -49,7 +49,7 @@ theorem section_image_eq_restricted_neck_of_image_eq
     obtain ⟨x, hx, heq⟩ := hximage
     exact (Subtype.ext heq : x = parent.map z) ▸ hx
 
-theorem half_slab_subset_restricted_neck
+theorem _root_.DifferentialGeometry.Geometry.Neck.half_slab_subset_restricted_neck
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
     [T2Space M] (U : TopologicalSpace.Opens M)
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {p : M} {hp : p ∈ U} {eps beta : ℝ}

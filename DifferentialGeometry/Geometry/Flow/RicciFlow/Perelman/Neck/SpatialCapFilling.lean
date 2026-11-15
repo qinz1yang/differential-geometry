@@ -13,6 +13,8 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
+open DifferentialGeometry.Geometry.Neck
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -20,7 +22,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
 
 open scoped Classical in
-theorem exists_cap_filling_on_finite_spatial_neck_frontier_of_componentwise_avoidance
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_cap_filling_on_finite_spatial_neck_frontier_of_componentwise_avoidance
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ}
     {ι : Type*} (alive : Finset ι) (point : ι → M)
     (neck : ∀ i, SpatialNeck g eps (point i)) (level : ι → ℝ)
@@ -149,7 +151,7 @@ theorem exists_cap_filling_on_finite_spatial_neck_frontier_of_componentwise_avoi
       hW.symm.subset hK.isClosed hKconn hKfill hmeet hx
 
 omit [PreconnectedSpace M] in
-theorem exists_cap_union_on_finite_spatial_neck_frontier
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_cap_union_on_finite_spatial_neck_frontier
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ}
     {ι : Type*} (alive : Finset ι) (point : ι → M)
     (neck : ∀ i, SpatialNeck g eps (point i)) (level : ι → ℝ)
@@ -305,7 +307,7 @@ theorem exists_cap_union_on_finite_spatial_neck_frontier
       exact (hkeep (mem_range_self (neck i).center)).2 (haccum ht (mem_range_self _))
 
 omit [PreconnectedSpace M] in
-theorem exists_cap_filling_on_finite_spatial_neck_frontier_of_incident_component_avoidance
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_cap_filling_on_finite_spatial_neck_frontier_of_incident_component_avoidance
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ}
     {ι : Type*} (alive : Finset ι) (point : ι → M)
     (neck : ∀ i, SpatialNeck g eps (point i)) (level : ι → ℝ)

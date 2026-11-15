@@ -15,7 +15,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open Surgery.Topology
 
-theorem exists_global_product_chart_of_neck_slabs
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_global_product_chart_of_neck_slabs
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} (p : ℕ → M)
     (neck : ∀ n, SpatialNeck g eps (p n)) (D : ℕ → Set M)
@@ -60,7 +60,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open Surgery.Topology
 
-theorem global_product_chart_tendsto_endpoint
+theorem _root_.DifferentialGeometry.Geometry.Neck.global_product_chart_tendsto_endpoint
     {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M]
     (endpoint : UniformSpace.Completion M) (t : ℕ → ℝ) (D : ℕ → Set M)
     (P : ℕ → PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)

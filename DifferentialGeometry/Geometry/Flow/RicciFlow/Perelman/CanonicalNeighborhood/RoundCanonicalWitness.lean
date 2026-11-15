@@ -66,19 +66,21 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
+open DifferentialGeometry.Geometry.Neck
+
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open Bundle
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor0SBundle
 
-abbrev RoundSphereThree := Sphere 3
+abbrev _root_.DifferentialGeometry.Geometry.Neck.RoundSphereThree := Sphere 3
 
-def roundSphereThreeMetric : SmoothRiemannianMetric ThreeSpaceModel RoundSphereThree :=
+def _root_.DifferentialGeometry.Geometry.Neck.roundSphereThreeMetric : SmoothRiemannianMetric ThreeSpaceModel RoundSphereThree :=
   scaleMetric (I := ThreeSpaceModel) 6 (by norm_num)
     (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3))
 
-theorem roundSphereThree_constant_curvature :
+theorem _root_.DifferentialGeometry.Geometry.Neck.roundSphereThree_constant_curvature :
     ∀ z (v w : TangentSpace ThreeSpaceModel z),
       metricRm04At roundSphereThreeMetric z (fun i : Fin 4 => ![v, w, w, v] i) =
         (1 / 6 : ℝ) * (roundSphereThreeMetric.inner z v v *
@@ -96,7 +98,7 @@ theorem roundSphereThree_constant_curvature :
   simp only [scaleMetric_inner]
   ring
 
-theorem roundSphereThree_scalar_one (z : RoundSphereThree) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.roundSphereThree_scalar_one (z : RoundSphereThree) :
     metricScalarAt roundSphereThreeMetric z = 1 := by
   rw [metricScalarAt_of_constant_sectional roundSphereThreeMetric z (1 / 6)
     (fun u v => by
@@ -107,7 +109,7 @@ theorem roundSphereThree_scalar_one (z : RoundSphereThree) :
         roundSphereThree_constant_curvature z u v)]
   norm_num
 
-instance roundSphereThreeConnected : ConnectedSpace RoundSphereThree := by
+instance _root_.DifferentialGeometry.Geometry.Neck.roundSphereThreeConnected : ConnectedSpace RoundSphereThree := by
   refine isConnected_iff_connectedSpace.mp ?_
   refine isConnected_sphere (E := EuclideanSpace ℝ (Fin 4)) ?_ 0 (r := 1) (by norm_num)
   rw [← Module.finrank_eq_rank, finrank_euclideanSpace_fin]
@@ -115,7 +117,7 @@ instance roundSphereThreeConnected : ConnectedSpace RoundSphereThree := by
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_roundSphereThree_ball_eq_univ (x : RoundSphereThree) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_roundSphereThree_ball_eq_univ (x : RoundSphereThree) :
     ∃ R : ℝ, 0 < R ∧
       (Set.univ : Set RoundSphereThree) ⊆ riemannianBallOf roundSphereThreeMetric x R := by
   let : RiemannianBundle (fun y : RoundSphereThree => TangentSpace ThreeSpaceModel y) :=
@@ -161,7 +163,7 @@ theorem roundSphereThree_solution_scalar (D : RealTimeInterval) (t : ℝ)
   change metricScalarAt (I := ThreeSpaceModel) roundSphereThreeMetric x = 1
   exact roundSphereThree_scalar_one x
 
-def roundSphereThreeCompactDomain : CompactDomain RoundSphereThree where
+def _root_.DifferentialGeometry.Geometry.Neck.roundSphereThreeCompactDomain : CompactDomain RoundSphereThree where
   carrier := Set.univ
   compact := isCompact_univ
   connected := isConnected_univ
@@ -170,7 +172,7 @@ def roundSphereThreeCompactDomain : CompactDomain RoundSphereThree where
     intro x hx
     simp at hx
 
-theorem roundSphereThree_secLower_zero :
+theorem _root_.DifferentialGeometry.Geometry.Neck.roundSphereThree_secLower_zero :
     SecLower roundSphereThreeMetric 0 (Set.univ : Set RoundSphereThree) := by
   intro y hy v w
   rw [zero_mul]
@@ -182,7 +184,7 @@ theorem roundSphereThree_secLower_zero :
       rw [← hvec]
       exact roundSphereThree_constant_curvature y a b) v w
 
-theorem roundSphereThree_curvatureOperatorLowerBoundAt (y : RoundSphereThree) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.roundSphereThree_curvatureOperatorLowerBoundAt (y : RoundSphereThree) :
     curvatureOperatorLowerBoundAt (I := ThreeSpaceModel) roundSphereThreeMetric y
       (metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := RoundSphereThree)
         roundSphereThreeMetric y) 0 := by
@@ -190,7 +192,7 @@ theorem roundSphereThree_curvatureOperatorLowerBoundAt (y : RoundSphereThree) :
     roundSphereThreeMetric (by simp [ThreeSpace]) 0 Set.univ).mp
       roundSphereThree_secLower_zero y trivial
 
-private theorem one_le_sqrt_three : (1 : ℝ) ≤ Real.sqrt 3 := by
+private theorem _root_.DifferentialGeometry.Geometry.Neck.one_le_sqrt_three : (1 : ℝ) ≤ Real.sqrt 3 := by
   nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3), Real.sqrt_nonneg 3]
 
 theorem roundSphereThree_scalarDifferential_zero (x : RoundSphereThree)

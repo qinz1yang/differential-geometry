@@ -28,7 +28,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-theorem rmNormSq_restrictOpen (g : SmoothRiemannianMetric I M)
+theorem _root_.DifferentialGeometry.Geometry.Neck.rmNormSq_restrictOpen (g : SmoothRiemannianMetric I M)
     (U : TopologicalSpace.Opens M) [T2Space U] [IsManifold I 1 U] (y : U) :
     normSq0S (I := I) (M := U) (g.restrictOpen (I := I) U) y 4
         (metricRm04At (I := I) (M := U) (g.restrictOpen (I := I) U) y) =
@@ -47,7 +47,7 @@ theorem rmNormSq_restrictOpen (g : SmoothRiemannianMetric I M)
   rw [normSq0S_restrictOpen_apply (I := I) g U 4 y
     (metricRm04At (I := I) (M := U) (g.restrictOpen (I := I) U) y), hRm]
 
-theorem rmNormSq_scaleMetric (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric I M)
+theorem _root_.DifferentialGeometry.Geometry.Neck.rmNormSq_scaleMetric (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric I M)
     (x : M) :
     normSq0S (I := I) (scaleMetric (I := I) c hc g) x 4
         (metricRm04At (I := I) (scaleMetric (I := I) c hc g) x) =
@@ -71,7 +71,7 @@ theorem rmNormSq_scaleMetric (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric 
   exact hsquare
 end Restrict
 
-theorem rmNormSq_roundCylinder (y : NeckCylinder) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.rmNormSq_roundCylinder (y : NeckCylinder) :
     normSq0S roundCylinderMetric y 4 (metricRm04At roundCylinderMetric y) = 1 := by
   have hprod : (roundCylinderMetric : SmoothRiemannianMetric NeckCylinderModel NeckCylinder) =
       (scaleMetric 2 (by norm_num) (Geometry.roundMetric (E := ThreeSpace) (n := 2))).prod

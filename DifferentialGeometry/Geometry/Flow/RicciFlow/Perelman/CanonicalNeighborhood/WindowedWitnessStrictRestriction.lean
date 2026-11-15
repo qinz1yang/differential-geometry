@@ -15,6 +15,8 @@ open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
+open DifferentialGeometry.Geometry.Neck
+
 universe u
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
@@ -113,7 +115,7 @@ theorem orientedWitness_exists_strict_of_lt
 section RestrictOpen
 
 omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] in
-theorem trans_subtypeVal_symm_source {N : Type*} [TopologicalSpace N]
+theorem _root_.DifferentialGeometry.Geometry.Neck.trans_subtypeVal_symm_source {N : Type*} [TopologicalSpace N]
     [ChartedSpace ThreeSpace N] (U : TopologicalSpace.Opens M) (x : U)
     (Φ : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞) :
     (Φ.trans (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
@@ -123,7 +125,7 @@ theorem trans_subtypeVal_symm_source {N : Type*} [TopologicalSpace N]
   rw [U.openPartialHomeomorphSubtypeCoe_target]
 
 omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] in
-theorem trans_subtypeVal_symm_coe {N : Type*} [TopologicalSpace N]
+theorem _root_.DifferentialGeometry.Geometry.Neck.trans_subtypeVal_symm_coe {N : Type*} [TopologicalSpace N]
     [ChartedSpace ThreeSpace N] (U : TopologicalSpace.Opens M) (x : U)
     (Φ : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞) {y : N} (hy : Φ y ∈ (U : Set M)) :
     ((Φ.trans (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
@@ -134,7 +136,7 @@ theorem trans_subtypeVal_symm_coe {N : Type*} [TopologicalSpace N]
   rwa [U.openPartialHomeomorphSubtypeCoe_target]
 
 omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] in
-private theorem mfderiv_eq_of_coe_eqOn {N : Type*} [TopologicalSpace N]
+private theorem _root_.DifferentialGeometry.Geometry.Neck.mfderiv_eq_of_coe_eqOn {N : Type*} [TopologicalSpace N]
     [ChartedSpace ThreeSpace N] {U : TopologicalSpace.Opens M}
     (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N U ∞) (Φ : N → M)
     (hF : ∀ z ∈ F.source, (F z : M) = Φ z) {y : N} (hy : y ∈ F.source) :
@@ -145,7 +147,7 @@ private theorem mfderiv_eq_of_coe_eqOn {N : Type*} [TopologicalSpace N]
     hlocal.mfderiv_eq
 
 omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] in
-theorem trans_subtypeVal_symm_mfderiv {N : Type*} [TopologicalSpace N]
+theorem _root_.DifferentialGeometry.Geometry.Neck.trans_subtypeVal_symm_mfderiv {N : Type*} [TopologicalSpace N]
     [ChartedSpace ThreeSpace N] (U : TopologicalSpace.Opens M) (x : U)
     (Φ : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞) {y : N}
     (hy : y ∈ (Φ.trans (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
@@ -159,7 +161,7 @@ theorem trans_subtypeVal_symm_mfderiv {N : Type*} [TopologicalSpace N]
       ((trans_subtypeVal_symm_source U x Φ).le hz).2) hy
 
 omit [T2Space M] in
-private theorem trans_subtypeVal_symm_preservesTangentOrientationAt
+private theorem _root_.DifferentialGeometry.Geometry.Neck.trans_subtypeVal_symm_preservesTangentOrientationAt
     {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
     (U : TopologicalSpace.Opens M) (x : U) (Φ : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞)
     (o : TangentOrientationSection M) (oN : TangentOrientationSection N)

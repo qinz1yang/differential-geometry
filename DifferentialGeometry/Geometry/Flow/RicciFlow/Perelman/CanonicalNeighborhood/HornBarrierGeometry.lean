@@ -13,6 +13,9 @@ open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Neck.FiniteHorn
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -24,7 +27,7 @@ variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 omit [SigmaCompactSpace W] in
-theorem isCompact_range_hornBarrierSphere {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : Geometry.Neck.FiniteHorn g}
+theorem _root_.DifferentialGeometry.Geometry.Neck.isCompact_range_hornBarrierSphere {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : Geometry.Neck.FiniteHorn g}
     {ray : Geometry.EndRay H.endpoint} {d : ℕ → ℝ} (b : Geometry.Neck.FiniteHorn.HornBarriers H ray d) (i : ℕ) :
     IsCompact (Set.range (b.sphere i)) := by
   have h : IsCompact (Set.image (b.sphere i) Set.univ) :=
@@ -32,7 +35,7 @@ theorem isCompact_range_hornBarrierSphere {g : SmoothRiemannianMetric ThreeSpace
   rwa [Set.image_univ] at h
 
 omit [SigmaCompactSpace W] in
-theorem isConnected_range_hornBarrierSphere {g : SmoothRiemannianMetric ThreeSpaceModel W}
+theorem _root_.DifferentialGeometry.Geometry.Neck.isConnected_range_hornBarrierSphere {g : SmoothRiemannianMetric ThreeSpaceModel W}
     {H : Geometry.Neck.FiniteHorn g} {ray : Geometry.EndRay H.endpoint} {d : ℕ → ℝ}
     (b : Geometry.Neck.FiniteHorn.HornBarriers H ray d) (i : ℕ) : IsConnected (Set.range (b.sphere i)) := by
   let : ConnectedSpace (Sphere 2) := Subtype.connectedSpace
@@ -40,7 +43,7 @@ theorem isConnected_range_hornBarrierSphere {g : SmoothRiemannianMetric ThreeSpa
       (by rw [← Module.finrank_eq_rank]; norm_num) 0 zero_le_one)
   exact isConnected_range (b.embedding i).continuous
 
-theorem hornBarrier_div_sqrt_lt_scale_of_diverges {d s : ℕ → ℝ} (hd : ∀ i, 0 < d i)
+theorem _root_.DifferentialGeometry.Geometry.Neck.hornBarrier_div_sqrt_lt_scale_of_diverges {d s : ℕ → ℝ} (hd : ∀ i, 0 < d i)
     (hlarge : Filter.Tendsto (fun i => s i * d i ^ 2) Filter.atTop Filter.atTop)
     {L delta : ℝ} (hL : 0 < L) (hdelta : 0 < delta) :
     ∀ᶠ i in Filter.atTop, L / Real.sqrt (s i) < delta * d i := by
@@ -65,16 +68,16 @@ theorem hornBarrier_div_sqrt_lt_scale_of_diverges {d s : ℕ → ℝ} (hd : ∀ 
     _ = delta * d i * Real.sqrt (s i) := by ring
 
 omit [SigmaCompactSpace W] in
-def endDistance (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) (x : W) : ℝ :=
+def _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endDistance (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) (x : W) : ℝ :=
   dist (x : UniformSpace.Completion W) H.endpoint
 
 omit [SigmaCompactSpace W] in
-def hornScaleAnnulus (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) (delta d : ℝ) :
+def _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornScaleAnnulus (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) (delta d : ℝ) :
     Set W :=
   {x : W | (1 - delta) * d < endDistance g H x ∧ endDistance g H x < (1 + delta) * d}
 
 omit [SigmaCompactSpace W] in
-theorem eventually_range_hornBarrierSphere_subset_annulus {g : SmoothRiemannianMetric ThreeSpaceModel W}
+theorem _root_.DifferentialGeometry.Geometry.Neck.eventually_range_hornBarrierSphere_subset_annulus {g : SmoothRiemannianMetric ThreeSpaceModel W}
     {H : Geometry.Neck.FiniteHorn g} {ray : Geometry.EndRay H.endpoint} {d : ℕ → ℝ} (b : Geometry.Neck.FiniteHorn.HornBarriers H ray d)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
@@ -110,7 +113,7 @@ theorem eventually_range_hornBarrierSphere_subset_annulus {g : SmoothRiemannianM
     linarith
 
 omit [SigmaCompactSpace W] in
-theorem eventually_hornBarrierSphere_separates_paths {g : SmoothRiemannianMetric ThreeSpaceModel W}
+theorem _root_.DifferentialGeometry.Geometry.Neck.eventually_hornBarrierSphere_separates_paths {g : SmoothRiemannianMetric ThreeSpaceModel W}
     {H : Geometry.Neck.FiniteHorn g} {ray : Geometry.EndRay H.endpoint} {d : ℕ → ℝ} (b : Geometry.Neck.FiniteHorn.HornBarriers H ray d)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     {delta : ℝ} (hdelta : 0 < delta) (hdelta10 : delta < 1 / 10) :
@@ -127,7 +130,7 @@ theorem eventually_hornBarrierSphere_separates_paths {g : SmoothRiemannianMetric
     exact hc1
 
 omit [SigmaCompactSpace W] in
-theorem eventually_exists_compact_connected_hornBarrier_in_annulus
+theorem _root_.DifferentialGeometry.Geometry.Neck.eventually_exists_compact_connected_hornBarrier_in_annulus
     {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : Geometry.Neck.FiniteHorn g} {ray : Geometry.EndRay H.endpoint}
     {d : ℕ → ℝ} (b : Geometry.Neck.FiniteHorn.HornBarriers H ray d) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
@@ -147,7 +150,7 @@ theorem eventually_exists_compact_connected_hornBarrier_in_annulus
     isConnected_range_hornBarrierSphere b i,
     (isConnected_range_hornBarrierSphere b i).nonempty, hann, hsep⟩
 
-theorem exists_compact_connected_nonempty_sphere_three :
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_compact_connected_nonempty_sphere_three :
     ∃ K : Set (EuclideanSpace ℝ (Fin 3)), IsCompact K ∧ IsConnected K ∧ K.Nonempty := by
   have hconn : IsConnected (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
     isConnected_sphere (by rw [← Module.finrank_eq_rank]; norm_num) _ zero_le_one

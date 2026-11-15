@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 
 variable {W : Type*} [MetricSpace W]
 
-theorem exists_endRay_of_isometry_Ico {L : ℝ} (hL : 0 < L) {γ : ℝ → W}
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_endRay_of_isometry_Ico {L : ℝ} (hL : 0 < L) {γ : ℝ → W}
     (hγ : Isometry (fun s : Ico 0 L => γ s)) {f : W → ℝ} (hf : Continuous f)
     (hdiv : Tendsto (f ∘ γ) (𝓝[<] L) atTop) :
     ∃ (E : UniformSpace.Completion W) (a : Geometry.EndRay E),

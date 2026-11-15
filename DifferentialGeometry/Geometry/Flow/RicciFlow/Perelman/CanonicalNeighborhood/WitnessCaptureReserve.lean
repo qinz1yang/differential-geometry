@@ -13,10 +13,12 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
+open DifferentialGeometry.Geometry.Neck
+
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem modelRadius_sub_one_lt_captureRadius {eps : ℝ}
+theorem _root_.DifferentialGeometry.Geometry.Neck.modelRadius_sub_one_lt_captureRadius {eps : ℝ}
     (heps : 0 < eps) (heps1 : eps < 1) :
     modelRadius eps - 1 < modelRadius eps * Real.sqrt (1 - eps) := by
   have hs : 0 < Real.sqrt eps := Real.sqrt_pos.mpr heps

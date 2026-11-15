@@ -21,14 +21,14 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem metricPathELength_add (g : SmoothRiemannianMetric ThreeSpaceModel M)
+theorem _root_.DifferentialGeometry.Geometry.Neck.metricPathELength_add (g : SmoothRiemannianMetric ThreeSpaceModel M)
     (gamma : ℝ → M) {a s b : ℝ} (has : a ≤ s) (hsb : s ≤ b) :
     metricPathELength g gamma a s + metricPathELength g gamma s b =
       metricPathELength g gamma a b := by
   let : RiemannianBundle (fun x : M => TangentSpace ThreeSpaceModel x) := ⟨g.toRiemannianMetric⟩
   exact Manifold.pathELength_add has hsb
 
-theorem collar_return_length_lower (C : Geometry.Neck.CylinderReference)
+theorem _root_.DifferentialGeometry.Geometry.Neck.collar_return_length_lower (C : Geometry.Neck.CylinderReference)
     (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M) (F : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)
     {U : Set Cylinder} {times : Set ℝ} {order : ℕ} {eps : ℝ}
     {h : ℝ → SmoothRiemannianMetric Geometry.Neck.CylinderModel Cylinder}
@@ -57,9 +57,9 @@ theorem collar_return_length_lower (C : Geometry.Neck.CylinderReference)
       congr 1
       ring
     _ ≤ _ := add_le_add hleft hright
-    _ = _ := metricPathELength_add (g 0) _ hs.1 hs.2
+    _ = _ := DifferentialGeometry.Geometry.Neck.metricPathELength_add (g 0) _ hs.1 hs.2
 
-theorem exists_fixed_collar_shortening_constants :
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_fixed_collar_shortening_constants :
     ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (C : Geometry.Neck.CylinderReference) (h : ℝ → SmoothRiemannianMetric Geometry.Neck.CylinderModel Cylinder)
       (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M)
       (F : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)
@@ -100,6 +100,6 @@ theorem exists_fixed_collar_shortening_constants :
     _ < ENNReal.ofReal (D + 1) := (ENNReal.ofReal_lt_ofReal_iff (by linarith)).2 (by linarith)
     _ ≤ ENNReal.ofReal (2 * Real.sqrt (1 - eps) * |(gamma s).2|) :=
       ENNReal.ofReal_le_ofReal hcost
-    _ ≤ _ := collar_return_length_lower C g F cmp hmetric heps heps1 hzero hsource hgamma hU hstart hend hs
+    _ ≤ _ := DifferentialGeometry.Geometry.Neck.collar_return_length_lower C g F cmp hmetric heps heps1 hzero hsource hgamma hU hstart hend hs
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
