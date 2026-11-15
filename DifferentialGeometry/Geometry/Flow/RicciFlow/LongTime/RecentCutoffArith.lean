@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialChain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialRecentCutoff
 public import DifferentialGeometry.Analysis.Order.GeometricBands
 
 @[expose] public section
@@ -12,22 +13,6 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-
-def activation (n : ℕ) : ℝ := (5 / 6 : ℝ) * 3 ^ n
-
-theorem activation_pos (n : ℕ) : 0 < activation n :=
-  mul_pos (by norm_num) (pow_pos (by norm_num) n)
-
-theorem activation_succ (n : ℕ) :
-    activation (n + 1) = 3 * activation n := by
-  simp only [activation, pow_succ]
-  ring
-
-theorem activation_strictMono : StrictMono activation := by
-  apply strictMono_nat_of_lt_succ
-  intro n
-  rw [activation_succ]
-  linarith [activation_pos n]
 
 theorem nat_le_activation (n : ℕ) : (n : ℝ) ≤ activation n := by
   induction n with
