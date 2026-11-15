@@ -15,7 +15,7 @@ namespace Analysis
 namespace Sobolev
 namespace Chart
 
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -235,6 +235,45 @@ lemma iteratedFDeriv_bound_of_compactSupport
   refine ⟨max C 0, le_max_right _ _, ?_⟩
   intro y
   exact (hC y).trans (le_max_left _ _)
+
+omit [FiniteDimensional ℝ E] in
+private lemma iteratedFDeriv_bound_all_of_compactSupport
+    {ψ : EuclN → ℝ} (hψ_smooth : ContDiff ℝ ∞ ψ) (hψ_compact : HasCompactSupport ψ)
+    (k : ℕ) :
+    ∃ Mk : ℝ, 0 ≤ Mk ∧ ∀ j ≤ k, ∀ y : EuclN,
+      ‖iteratedFDeriv ℝ j ψ y‖ ≤ Mk := by
+  induction k with
+  | zero =>
+      obtain ⟨M0, hM0_nn, hM0⟩ :=
+        iteratedFDeriv_bound_of_compactSupport hψ_smooth hψ_compact 0
+      refine ⟨M0, hM0_nn, ?_⟩
+      intro j hj y
+      have hj0 : j = 0 := Nat.le_zero.mp hj
+      rw [hj0]
+      simpa only [norm_iteratedFDeriv_zero] using hM0 y
+  | succ k ih =>
+      obtain ⟨Mk, hMk_nn, hMk⟩ := ih
+      obtain ⟨Mk1, hMk1_nn, hMk1⟩ :=
+        iteratedFDeriv_bound_of_compactSupport hψ_smooth hψ_compact (k + 1)
+      refine ⟨max Mk Mk1, le_max_of_le_left hMk_nn, ?_⟩
+      intro j hj y
+      by_cases hjk : j ≤ k
+      · exact (hMk j hjk y).trans (le_max_left _ _)
+      · have hj_eq : j = k + 1 := by omega
+        rw [hj_eq]
+        exact (hMk1 y).trans (le_max_right _ _)
+
+lemma smoothExtension_iteratedFDeriv_bound
+    [CompactSpace M] [I.Boundaryless]
+    (α : M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
+    (hf_support : tsupport f ⊆ (chartAt H α).source) (k : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ j ≤ k, ∀ y : EuclN,
+      ‖iteratedFDeriv ℝ j (smoothExtension (I := I) (M := M) α f) y‖ ≤ C := by
+  have h_smooth : ContDiff ℝ ∞ (smoothExtension (I := I) (M := M) α f) :=
+    contDiff_smoothExtension (I := I) (M := M) α hf hf_support
+  have h_compact : HasCompactSupport (smoothExtension (I := I) (M := M) α f) :=
+    hasCompactSupport_smoothExtension (I := I) (M := M) α hf_support
+  exact iteratedFDeriv_bound_all_of_compactSupport h_smooth h_compact k
 
 lemma smoothExtension_first_order_bound
     [CompactSpace M] [I.Boundaryless]
