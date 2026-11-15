@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.FacePartitionSupport
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerZero
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerCusp
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerDiskPlane
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerIndependence
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CuspLocalModel
@@ -50,88 +51,6 @@ local notation "BI" => BoundaryIntTag (M := M) (Bscale := Bscale) (F := F)
 local notation "BA" => BoundaryAmbient BI (Fin P.cusp.count)
 
 namespace CornerCusp
-
-theorem remainder_inter_eq_corner_gen
-    (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
-    (hmap : Φ.stageMap = boundaryOriginalMap P M Bscale F)
-    (hcore : ∀ st, ⋃ m ∈ {m : MarkerIdx (M := M) (Bscale := Bscale) (F := F) |
-        markerStage (M := M) (Bscale := Bscale) (F := F) m = st},
-      markerCore7 M Bscale F m ⊆ Φ.stageCore st)
-    (h1 : scaleTag (M := M) (Bscale := Bscale) (F := F) ∉ Φ.stageTags 1)
-    (h2 : scaleTag (M := M) (Bscale := Bscale) (F := F) ∉ Φ.stageTags 2)
-    (htr : boundaryTransportBall M Bscale β Δ V b)
-    (hztm : boundaryTransportZeroBallMetrics M F)
-    {Bs : Bases C.toChain}
-    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) (Kc : CompactSlimChoice Bs)
-    {g : W.Carrier → ℝ} (hgs : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ g) {U : Set W.Carrier}
-    (hU : IsOpen U) (hUP : U ⊆ Bs.edgeParent) (hUS : Disjoint U Kc.piece)
-    (hUM : C.toChain.zeroDomainCuspCoreInteriorComplement ∩ U = {p | 0 ≤ g p} ∩ U)
-    (hcorner : ∀ p ∈ U, g p = 0 → p ∈ Bs.source 1 → p ∈ Kc.M₂ →
-      C.toChain.heightRatio p = 4 * Δ → Surjective fun v : TangentSpace W.model p =>
-        (mvfderiv W.model g p v, mvfderiv W.model C.toChain.heightRatio p v))
-    {p : W.Carrier} (hpX : p ∈ Bs.source 0) (hpU : p ∈ U) :
-    p ∈ Kc.remainder ↔ 0 ≤ g p ∧ 4 * Δ ≤ C.toChain.heightRatio p := by
-  have hTc : Continuous C.toChain.heightRatio := (C.heightRatio_contMDiff hmap hcore h1 h2 htr hztm).continuous
-  have hgc : Continuous g := hgs.continuous
-  have hM₂ : ∀ q ∈ U, q ∈ Kc.M₂ ↔ 0 ≤ g q := by
-    intro q hq
-    constructor
-    · intro hqM
-      exact (hUM.subset ⟨hqM.1, hq⟩).1
-    · intro h0
-      refine ⟨(hUM.symm.subset ⟨h0, hq⟩).1, fun hrel => ?_⟩
-      exact Set.disjoint_left.mp hUS hq (relInterior_subset_right _ _ hrel)
-  have hPe : ∀ q, q ∈ Kc.edgePiece → C.toChain.heightRatio q ≤ 4 * Δ := fun q hq => by
-    have hqX := hq.2
-    rw [Bs.parent.edgeParent_cut] at hqX
-    exact hqX.2
-  constructor
-  · intro hpR
-    refine ⟨(hM₂ p hpU).mp hpR.1, ?_⟩
-    by_contra hge
-    have hlt : C.toChain.heightRatio p < 4 * Δ := lt_of_not_ge hge
-    apply hpR.2
-    refine mem_relInterior_iff.mpr ⟨hpR.1, U ∩ {q | C.toChain.heightRatio q < 4 * Δ},
-      hU.inter (isOpen_lt hTc continuous_const), ⟨hpU, hlt⟩, fun q ⟨⟨hqU, hqT⟩, hqM⟩ => ⟨hqM, ?_⟩⟩
-    rw [Bs.parent.edgeParent_cut]
-    exact ⟨hUP hqU, show C.toChain.heightRatio q ≤ 4 * Δ from le_of_lt hqT⟩
-  · rintro ⟨h0, hle⟩
-    have hpM : p ∈ Kc.M₂ := (hM₂ p hpU).mpr h0
-    refine ⟨hpM, fun hrel => ?_⟩
-    obtain ⟨-, N, hN, hpN, hNsub⟩ := mem_relInterior_iff.mp hrel
-    have hTle : C.toChain.heightRatio p ≤ 4 * Δ := hPe p (hNsub ⟨hpN, hpM⟩)
-    have hTeq : C.toChain.heightRatio p = 4 * Δ := le_antisymm hTle hle
-    have hint : W.model.IsInteriorPoint p :=
-      (W.model.isInteriorPoint_iff_not_isBoundaryPoint p).mpr
-        (not_isBoundaryPoint_of_mem_source WF hpX)
-    rcases eq_or_lt_of_le h0 with hg0 | hgpos
-    · have hpX₂ : p ∈ Bs.source 1 := by
-        rw [Bs.parent.edgeParent_cut]
-        exact ⟨hUP hpU, hTle⟩
-      have hsurj := hcorner p hpU hg0.symm hpX₂ hpM hTeq
-      obtain ⟨q, ⟨hqN, hqU⟩, hgq, hTq⟩ := exists_escape_of_surjective hint
-        ((hgs p).mdifferentiableAt (by simp))
-        ((C.heightRatio_contMDiff hmap hcore h1 h2 htr hztm p).mdifferentiableAt (by simp)) hsurj
-        (Filter.inter_mem (hN.mem_nhds hpN) (hU.mem_nhds hpU))
-      have hqM : q ∈ Kc.M₂ := (hM₂ q hqU).mpr (by linarith)
-      have := hPe q (hNsub ⟨hqN, hqM⟩)
-      linarith
-    · have hmax : IsLocalMax C.toChain.heightRatio p := by
-        refine Filter.eventually_of_mem
-          ((hN.inter (hU.inter (isOpen_lt continuous_const hgc))).mem_nhds ⟨hpN, hpU, hgpos⟩)
-          fun q hq => ?_
-        have hqM : q ∈ Kc.M₂ := (hM₂ q hq.2.1).mpr (le_of_lt hq.2.2)
-        exact (hPe q (hNsub ⟨hq.1, hqM⟩)).trans_eq hTeq.symm
-      have hreg : mfderiv W.model 𝓘(ℝ, ℝ) C.toChain.heightRatio p ≠ 0 := by
-        intro h0'
-        apply BoundaryStageChainWithBounds.mvfderiv_heightRatio_ne_zero C (hUP hpU) hTeq
-        ext v
-        change mfderiv W.model 𝓘(ℝ, ℝ) C.toChain.heightRatio p v = 0
-        rw [h0']
-        rfl
-      exact not_isBoundaryPoint_of_mem_source WF hpX
-        (isBoundaryPoint_of_isLocalMax_of_mfderiv_ne_zero hmax hreg)
-
 
 theorem surjective_cuspFn_height_at_corner
     (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
@@ -342,7 +261,7 @@ theorem cuspCorner_localData
       hT
   have hdesc : ∀ q ∈ Bs.source 0, q ∈ U →
       (q ∈ Kc.remainder ↔ 0 ≤ g q ∧ 4 * Δ ≤ C.toChain.heightRatio q) :=
-    fun q hqX hqU => remainder_inter_eq_corner_gen C hmap hcore h1 h2 htr hztm WF Kc hgs hUo (fun x hx => hx.2)
+    fun q hqX hqU => remainder_inter_eq_corner_gen WF Kc hgs hUo (fun x hx => hx.2)
       (Set.disjoint_left.mpr fun x hx => hx.1.2) hUM hcorner hqX hqU
   let φ : CircleFaceLabel Kc → BoundaryAmbient BI (Fin P.cusp.count) → ℝ :=
     fun f => Sum.elim (fun _ x => cuspRatio (P := P) (M := M) (Bscale := Bscale) (F := F) i x) (fun _ x => 4 * Δ - circleHeight (P := P) (M := M) (Bscale := Bscale) (F := F) x) f
