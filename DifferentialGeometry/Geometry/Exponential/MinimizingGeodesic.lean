@@ -4,6 +4,7 @@ public import Mathlib.Topology.Order.Compact
 public import Mathlib.Geometry.Manifold.Riemannian.PathELength
 public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PathLength
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Continuity
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
 public import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 public import DifferentialGeometry.Geometry.Exponential.GaussLemma.RadialMinimizer
@@ -2125,6 +2126,75 @@ theorem minExp_of_ne_top
     refine ⟨r • u, ?_, ?_⟩
     · rw [hγ_def] at hγr_eq_q; exact hγr_eq_q
     · rw [sqrt_gInner_smul_self (I := I) g p hr_pos.le u, hu_unit, Real.sqrt_one, mul_one]
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+theorem exists_minimizing_geodesic_of_finite_distance
+    [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
+    [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (p q : M) (hfin : riemannianEDist I p q ≠ ⊤) :
+    ∃ (γ : ℝ → M) (c : ℝ), 0 ≤ c ∧ ContMDiff 𝓘(ℝ, ℝ) I ∞ γ ∧ γ 0 = p ∧ γ 1 = q ∧
+      (∀ t : ℝ, ‖mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)‖ₑ = ENNReal.ofReal c) ∧
+      (∀ l r : ℝ, l ≤ r → pathELength I γ l r = ENNReal.ofReal (c * (r - l))) ∧
+      (∀ l r : ℝ, 0 ≤ l → l ≤ r → r ≤ 1 →
+        riemannianEDist I (γ l) (γ r) = ENNReal.ofReal (c * (r - l))) := by
+  obtain ⟨v, hv_exp, hv_speed⟩ := minExp_of_ne_top (I := I) g hEnorm p q hfin
+  let γ : ℝ → M := intrinsicGeodesic (I := I) g hEnorm p v
+  let c : ℝ := Real.sqrt (g.inner p v v)
+  have hc : 0 ≤ c := Real.sqrt_nonneg _
+  have hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ := intrinsicGeodesic_contMDiff (I := I) g hEnorm p v
+  have hγ0 : γ 0 = p := intrinsicGeodesic_zero (I := I) g hEnorm p v
+  have hγ1 : γ 1 = q := hv_exp
+  have hspeed (t : ℝ) : ‖mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)‖ₑ = ENNReal.ofReal c := by
+    have hsq : g.inner (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))
+        (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)) = g.inner p v v :=
+      intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p v t
+    calc ‖mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)‖ₑ
+        = ENNReal.ofReal (Real.sqrt (g.inner (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))
+            (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)))) := hEnorm _ _
+      _ = ENNReal.ofReal (Real.sqrt (g.inner p v v)) := by rw [hsq]
+      _ = ENNReal.ofReal c := rfl
+  have hlen (l r : ℝ) (hlr : l ≤ r) :
+      pathELength I γ l r = ENNReal.ofReal (c * (r - l)) := by
+    rw [Manifold.pathELength_eq_lintegral_mfderiv_Icc]
+    have hcongr : ∫⁻ t in Set.Icc l r, ‖(mfderiv% γ t) 1‖ₑ =
+        ∫⁻ _ in Set.Icc l r, ENNReal.ofReal c := by
+      apply MeasureTheory.lintegral_congr
+      intro t
+      exact hspeed t
+    rw [hcongr, MeasureTheory.setLIntegral_const, Real.volume_Icc, ← ENNReal.ofReal_mul hc]
+  have hdist_le (l r : ℝ) (hlr : l ≤ r) :
+      riemannianEDist I (γ l) (γ r) ≤ ENNReal.ofReal (c * (r - l)) :=
+    intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm p v hlr
+  have hfinite (l r : ℝ) (hlr : l ≤ r) : riemannianEDist I (γ l) (γ r) ≠ ⊤ :=
+    ne_top_of_le_ne_top ENNReal.ofReal_ne_top (hdist_le l r hlr)
+  have hdist_le_real (l r : ℝ) (hlr : l ≤ r) :
+      (riemannianEDist I (γ l) (γ r)).toReal ≤ c * (r - l) := by
+    have h := ENNReal.toReal_mono ENNReal.ofReal_ne_top (hdist_le l r hlr)
+    simpa only [ENNReal.toReal_ofReal (mul_nonneg hc (sub_nonneg.mpr hlr))] using h
+  have htri (a b d : M) (hab : riemannianEDist I a b ≠ ⊤) (hbd : riemannianEDist I b d ≠ ⊤) :
+      (riemannianEDist I a d).toReal ≤
+        (riemannianEDist I a b).toReal + (riemannianEDist I b d).toReal := by
+    have h := ENNReal.toReal_mono (ENNReal.add_ne_top.mpr ⟨hab, hbd⟩)
+      (riemannianEDist_triangle (I := I) (x := a) (y := b) (z := d))
+    rw [ENNReal.toReal_add hab hbd] at h
+    exact h
+  have h01 : (riemannianEDist I (γ 0) (γ 1)).toReal = c := by
+    rw [hγ0, hγ1]
+    exact hv_speed.symm
+  refine ⟨γ, c, hc, hγ, hγ0, hγ1, hspeed, hlen, ?_⟩
+  intro l r hl hlr hr
+  apply (ENNReal.toReal_eq_toReal_iff' (hfinite l r hlr) ENNReal.ofReal_ne_top).mp
+  rw [ENNReal.toReal_ofReal (mul_nonneg hc (sub_nonneg.mpr hlr))]
+  refine le_antisymm (hdist_le_real l r hlr) ?_
+  have hA := htri (γ 0) (γ l) (γ r) (hfinite 0 l hl) (hfinite l r hlr)
+  have hB := htri (γ 0) (γ r) (γ 1) (hfinite 0 r (hl.trans hlr)) (hfinite r 1 hr)
+  rw [h01] at hB
+  have ha := hdist_le_real 0 l hl
+  have hb := hdist_le_real r 1 hr
+  nlinarith
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

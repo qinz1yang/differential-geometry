@@ -9,80 +9,10 @@ public import Mathlib.RingTheory.SimpleRing.Principal
 
 @[expose] public section
 
-
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Function
 open scoped Manifold ContDiff Topology
-
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
-
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.Exponential
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
-
-section Generic
-
-variable {E : Type*} [instE : NormedAddCommGroup E] [instER : NormedSpace ℝ E]
-  [instFD : FiniteDimensional ℝ E] [instDim : NeZero (Module.finrank ℝ E)]
-  {H : Type*} [instH : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  [instBoundary : I.Boundaryless] {M : Type*} [instM : TopologicalSpace M]
-  [instCM : ChartedSpace H M] [instMF : IsManifold I ∞ M]
-  [instSigma : SigmaCompactSpace M] [instT2 : T2Space M]
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
-
-variable [instR : RiemannianBundle (fun x : M => TangentSpace I x)]
-  [instEM : PseudoEMetricSpace M] [instRM : IsRiemannianManifold I M]
-  [instComplete : CompleteSpace M]
-  [instContinuous : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-  [instConn : ConnectedSpace M]
-
-theorem exists_flat_cover_metric {n : ℕ} (hn : Module.finrank ℝ E = n)
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0) :
-    ∃ p : EuclideanSpace ℝ (Fin n) → M,
-      IsLocalDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I ∞ p ∧ IsCoveringMap p ∧
-      Function.Surjective p ∧
-      ∀ (x v w : EuclideanSpace ℝ (Fin n)), g.inner (p x) (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I p x v)
-        (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I p x w) = inner ℝ v w := by
-  classical
-  obtain ⟨a⟩ := (inferInstance : Nonempty M)
-  let F : E → M := fun x => expMapIntrinsic g hEnorm a (show TangentSpace I a from x)
-  obtain ⟨hF, hmetricF, hcovF, hsurjF⟩ :=
-    flat_expMapIntrinsic_isLocalIsometry_isCoveringMap g hEnorm hR a
-  let o := ((stdOrthonormalBasis ℝ (TangentSpace I a)).reindex (finCongr hn)).repr
-  let e : E ≃L[ℝ] EuclideanSpace ℝ (Fin n) :=
-    (show (E ≃ₗ[ℝ] EuclideanSpace ℝ (Fin n)) → E ≃L[ℝ] EuclideanSpace ℝ (Fin n)
-      from LinearEquiv.toContinuousLinearEquiv) o.toLinearEquiv
-  let p : EuclideanSpace ℝ (Fin n) → M := F ∘ e.symm
-  have hl : IsLocalDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I ∞ p := by
-    intro x
-    exact (e.symm.toDiffeomorph.isLocalDiffeomorph x).comp I M (hF (e.symm x))
-  have hmetric : ∀ (x v w : EuclideanSpace ℝ (Fin n)), g.inner (p x)
-      (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I p x v)
-      (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I p x w) = inner ℝ v w := by
-    intro x v w
-    have hD (z : EuclideanSpace ℝ (Fin n)) :
-        mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I p x z =
-        mfderiv 𝓘(ℝ, E) I F (e.symm x) (e.symm z) := by
-      have hc := mfderiv_comp x ((hF.contMDiff (e.symm x)).mdifferentiableAt (by simp))
-        ((e.symm.toDiffeomorph.contMDiff x).mdifferentiableAt (by simp))
-      rw [e.symm.mfderiv_eq] at hc
-      exact congrArg (fun D => D z) hc
-    change g.inner (F (e.symm x)) (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I p x v)
-      (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I p x w) = inner ℝ v w
-    rw [hD v, hD w, hmetricF]
-    exact o.symm.inner_map_map v w
-  exact ⟨p, hl, hcovF.comp_homeomorph e.symm.toHomeomorph,
-    hsurjF.comp e.symm.surjective, hmetric⟩
-
-end Generic
-
-end DifferentialGeometry.Geometry.Riemannian.Exponential
 
 namespace DifferentialGeometry.Geometry.FlatSurface
 
