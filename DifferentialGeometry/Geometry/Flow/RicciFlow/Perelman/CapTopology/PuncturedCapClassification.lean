@@ -18,10 +18,10 @@ universe u
 
 variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
   (C : SphericalCapping M N T)
-  {Ω : Set M.Carrier} (cap : CapCore Ω) (outer : T.Boundary)
+  {Ω : Set M.Carrier} (cap : Geometry.Neck.CapCore Ω) (outer : T.Boundary)
   (hfront : frontier Ω = range (T.boundarySphere outer))
   (s : Finset T.Boundary)
-  (B : T.Boundary → PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M.Carrier ∞)
+  (B : T.Boundary → PartialDiffeomorph Manifold.ThreeSpaceModel Manifold.ThreeSpaceModel ThreeSpace M.Carrier ∞)
   (hB : ∀ b ∈ s, closedBall (0 : ThreeSpace) 1 ⊆ (B b).source)
   (hinside : ∀ b ∈ s, B b '' closedBall (0 : ThreeSpace) 1 ⊆ interior Ω)
   (hdis : (s : Set T.Boundary).Pairwise (fun b c =>
@@ -94,10 +94,10 @@ universe u
 variable {M Q : ClosedOrientedManifold.{u} 3} (E : SphericalCutCapTransition M Q)
 
 theorem isPoincareStandard_discardedComponent_of_finite_ball_complement
-    {Ω : Set M.Carrier} (cap : CapCore Ω) (outer : E.tubes.Boundary)
+    {Ω : Set M.Carrier} (cap : Geometry.Neck.CapCore Ω) (outer : E.tubes.Boundary)
     (hfront : frontier Ω = range (E.tubes.boundarySphere outer))
     (s : Finset E.tubes.Boundary)
-    (B : E.tubes.Boundary → PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M.Carrier ∞)
+    (B : E.tubes.Boundary → PartialDiffeomorph Manifold.ThreeSpaceModel Manifold.ThreeSpaceModel ThreeSpace M.Carrier ∞)
     (hB : ∀ b ∈ s, closedBall (0 : ThreeSpace) 1 ⊆ (B b).source)
     (hinside : ∀ b ∈ s, B b '' closedBall (0 : ThreeSpace) 1 ⊆ interior Ω)
     (hdis : (s : Set E.tubes.Boundary).Pairwise (fun b c =>

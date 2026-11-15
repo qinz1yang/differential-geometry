@@ -30,16 +30,16 @@ structure CheegerGromovLimit (X : FlowSequence.{u}) where
   space : Type u
   [metricSpace : MetricSpace space]
   [charted : ChartedSpace ThreeSpace space]
-  [smooth : IsManifold ThreeSpaceModel ∞ space]
+  [smooth : IsManifold Topology.Manifold.ThreeSpaceModel ∞ space]
   [sigmaCompact : SigmaCompactSpace space]
-  metric : SmoothRiemannianMetric ThreeSpaceModel space
+  metric : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel space
   subseq : ℕ → ℕ
   strictMono : StrictMono subseq
-  maps : ∀ i, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel space ((X.term (subseq i)).M) ∞
+  maps : ∀ i, PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel space ((X.term (subseq i)).M) ∞
   exhaustion : ExhaustsByOpen (fun i => (maps i).source)
   convergence : ∀ K : Set space, IsCompact K → ∀ m : ℕ, ∀ eta : ℝ, 0 < eta →
     ∀ᶠ i in Filter.atTop, K ⊆ (maps i).source ∧
-      Nonempty (MetricComparisonOn (fun _ => metric)
+      Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => metric)
         (fun _ => (X.term (subseq i)).S.base.metric 0) (maps i) K {0} m eta)
 
 attribute [local instance] CheegerGromovLimit.metricSpace CheegerGromovLimit.charted
@@ -50,8 +50,8 @@ structure HornOnLimit (X : FlowSequence.{u}) (L : CheegerGromovLimit X) where
   radii : ℕ → ℝ
   radii_mem : ∀ i, radii i ∈ Set.Ioc 0 horn.axial.length
   radii_zero : Filter.Tendsto radii Filter.atTop (nhds 0)
-  directionNet : ScaleDirectionNet L.metric horn
-  separatedRays : ScaleSeparatedEndRays L.metric horn
+  directionNet : FiniteHorn.ScaleDirectionNet L.metric horn
+  separatedRays : FiniteHorn.ScaleSeparatedEndRays L.metric horn
   coneRealization : ∀ (angles : FiniteHorn.EndAngles horn) (ray : Geometry.EndRay horn.endpoint) (d : ℕ → ℝ),
     (∀ i, d i ∈ Set.Ioc 0 ray.length) → Filter.Tendsto d Filter.atTop (nhds 0) →
     FiniteHorn.ConeDistanceRealization horn angles ray d
@@ -131,11 +131,11 @@ theorem nonempty_realizedFiniteHorn_iff_exists_cheegerGromovLimit_horn
 theorem exhaustsByOpen_diffeomorphFamily_sources {X : FlowSequence.{u}}
     {space : Type u} [MetricSpace space] [ChartedSpace ThreeSpace space]
     (subseq : ℕ → ℕ)
-    (phi : ∀ i, Diffeomorph ThreeSpaceModel ThreeSpaceModel space ((X.term (subseq i)).M) ∞) :
+    (phi : ∀ i, Diffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel space ((X.term (subseq i)).M) ∞) :
     ExhaustsByOpen (fun i => ((phi i).toPartialDiffeomorph :
-      PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel space ((X.term (subseq i)).M) ∞).source) := by
+      PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel space ((X.term (subseq i)).M) ∞).source) := by
   have hsrc : (fun i => ((phi i).toPartialDiffeomorph :
-      PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel space ((X.term (subseq i)).M) ∞).source) =
+      PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel space ((X.term (subseq i)).M) ∞).source) =
       fun _ : ℕ => (Set.univ : Set space) := by
     funext i
     simp [Diffeomorph.toPartialDiffeomorph]
@@ -144,14 +144,14 @@ theorem exhaustsByOpen_diffeomorphFamily_sources {X : FlowSequence.{u}}
 
 theorem nonempty_cheegerGromovLimit_of_diffeomorphFamily {X : FlowSequence.{u}}
     {space : Type u} [MetricSpace space] [ChartedSpace ThreeSpace space]
-    [IsManifold ThreeSpaceModel ∞ space] [SigmaCompactSpace space]
-    (metric : SmoothRiemannianMetric ThreeSpaceModel space) {subseq : ℕ → ℕ} (hmono : StrictMono subseq)
-    (phi : ∀ i, Diffeomorph ThreeSpaceModel ThreeSpaceModel space ((X.term (subseq i)).M) ∞)
+    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ space] [SigmaCompactSpace space]
+    (metric : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel space) {subseq : ℕ → ℕ} (hmono : StrictMono subseq)
+    (phi : ∀ i, Diffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel space ((X.term (subseq i)).M) ∞)
     (hconv : ∀ K : Set space, IsCompact K → ∀ m : ℕ, ∀ eta : ℝ, 0 < eta →
-      ∀ᶠ i in Filter.atTop, Nonempty (MetricComparisonOn (fun _ => metric)
+      ∀ᶠ i in Filter.atTop, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => metric)
         (fun _ => (X.term (subseq i)).S.base.metric 0)
         ((phi i).toPartialDiffeomorph :
-          PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel space ((X.term (subseq i)).M) ∞) K {0} m eta)) :
+          PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel space ((X.term (subseq i)).M) ∞) K {0} m eta)) :
     Nonempty (CheegerGromovLimit X) := by
   let L : CheegerGromovLimit X :=
     { space := space
@@ -187,9 +187,9 @@ theorem escapeFiniteHornRealization_iff_hornOnLimitRealization
         (hmain eps hp hle X hX)⟩
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.not_nonempty_finiteHorn_of_ricciTensor_eq_zero
-    {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
-    (g : SmoothRiemannianMetric ThreeSpaceModel W)
-    (hric : ∀ x (v w : TangentSpace ThreeSpaceModel x), ricciTensor g x v w = 0) :
+    {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
+    (hric : ∀ x (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x), ricciTensor g x v w = 0) :
     ¬ Nonempty (FiniteHorn g) := by
   rintro ⟨H⟩
   obtain ⟨i, hi⟩ := H.curvature_diverges 0
@@ -209,7 +209,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.not_nonempty_finiteHorn_euclid
 
 theorem not_nonempty_hornOnLimit_of_ricciTensor_eq_zero {X : FlowSequence.{u}}
     (L : CheegerGromovLimit X)
-    (hric : ∀ x (v w : TangentSpace ThreeSpaceModel x), ricciTensor L.metric x v w = 0) :
+    (hric : ∀ x (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x), ricciTensor L.metric x v w = 0) :
     ¬ Nonempty (HornOnLimit X L) := by
   rintro ⟨K⟩
   exact not_nonempty_finiteHorn_of_ricciTensor_eq_zero L.metric hric ⟨K.horn⟩
@@ -238,7 +238,7 @@ def cheegerGromovLimitEuclidean : CheegerGromovLimit euclideanFlowSequence where
   metric := euclideanMetric (E := ThreeSpace)
   subseq := id
   strictMono := strictMono_id
-  maps := fun _ => PartialDiffeomorph.refl (I := ThreeSpaceModel) ThreeSpace
+  maps := fun _ => PartialDiffeomorph.refl (I := Topology.Manifold.ThreeSpaceModel) ThreeSpace
   exhaustion := DifferentialGeometry.CheegerGromovCompactness.ExhaustsByOpen.univ ThreeSpace
   convergence := by
     intro K _hK m eta heta
@@ -246,9 +246,9 @@ def cheegerGromovLimitEuclidean : CheegerGromovLimit euclideanFlowSequence where
     refine ⟨Set.subset_univ K, ?_⟩
     simpa only [euclideanFlowSequence, SolutionOn.const_metric] using
       (⟨Geometry.Metric.Comparison.metricComparisonOnRefl (fun _ => euclideanMetric (E := ThreeSpace)) K {0} m heta⟩ :
-        Nonempty (MetricComparisonOn (fun _ => euclideanMetric (E := ThreeSpace))
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => euclideanMetric (E := ThreeSpace))
           (fun _ => euclideanMetric (E := ThreeSpace))
-          (PartialDiffeomorph.refl (I := ThreeSpaceModel) ThreeSpace) K {0} m eta))
+          (PartialDiffeomorph.refl (I := Topology.Manifold.ThreeSpaceModel) ThreeSpace) K {0} m eta))
 
 theorem nonempty_cheegerGromovLimit_euclideanFlowSequence :
     Nonempty (CheegerGromovLimit euclideanFlowSequence) :=

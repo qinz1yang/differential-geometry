@@ -25,28 +25,28 @@ theorem exists_windowed_neck_transfer_threshold {alpha : ℝ}
     (ha : 0 < alpha) (hsmall : alpha < 1 / 32) :
     ∃ delta₀ : ℝ, 0 < delta₀ ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D),
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
         IsSolutionOn S → ∀ (delta kappa : ℝ) (x : M) (t : ℝ)
         (W : WindowedModelWitness delta kappa S x t),
         delta ≤ delta₀ →
         (∀ s ∈ Ioo (-modelDepth delta) 0,
           parabolicTime t (S.scalar t x) s ∈ D.regular) →
-        ∀ nk : StrongNeck W.model.S (neckModelTolerance alpha) W.model.basepoint 0,
+        ∀ nk : StrongNeck W.model.S (Geometry.Neck.neckModelTolerance alpha) W.model.basepoint 0,
           ∃ nk' : StrongNeck S (2 * alpha) x t,
-            nk'.map = partialDiffeomorphTransMixed nk.map W.embedding := by
-  have hba : neckModelTolerance alpha < alpha :=
-    (neckModelTolerance_le_smallness alpha).trans_lt
-      (backgroundJetSmallness_ceil_lt_self _ ha hsmall)
-  obtain ⟨R, hRpos, hR⟩ := exists_uniform_neck_image_radius (neckModelTolerance_pos ha) hba
-  let delta₀ := min ((R + 1)⁻¹ ^ 2) (min (neckSourceTolerance alpha) (2 * alpha))
+            nk'.map = Geometry.Metric.partialDiffeomorphTransMixed nk.map W.embedding := by
+  have hba : Geometry.Neck.neckModelTolerance alpha < alpha :=
+    (Geometry.Neck.neckModelTolerance_le_smallness alpha).trans_lt
+      (Geometry.Neck.backgroundJetSmallness_ceil_lt_self _ ha hsmall)
+  obtain ⟨R, hRpos, hR⟩ := exists_uniform_neck_image_radius (Geometry.Neck.neckModelTolerance_pos ha) hba
+  let delta₀ := min ((R + 1)⁻¹ ^ 2) (min (Geometry.Neck.neckSourceTolerance alpha) (2 * alpha))
   have hRone : 0 < R + 1 := by linarith
   have hd0 : 0 < delta₀ := lt_min (sq_pos_of_pos (inv_pos.mpr hRone))
-    (lt_min (neckSourceTolerance_pos ha) (by linarith))
+    (lt_min (Geometry.Neck.neckSourceTolerance_pos ha) (by linarith))
   refine ⟨delta₀, hd0, ?_⟩
   intro M _ _ _ _ _ D S hS delta kappa x t W hd hreg nk
   have hdsq : delta ≤ (R + 1)⁻¹ ^ 2 := hd.trans (min_le_left _ _)
-  have hdtol : delta ≤ neckSourceTolerance alpha :=
+  have hdtol : delta ≤ Geometry.Neck.neckSourceTolerance alpha :=
     hd.trans ((min_le_right _ _).trans (min_le_left _ _))
   have hdalpha : delta ≤ 2 * alpha :=
     hd.trans ((min_le_right _ _).trans (min_le_right _ _))
@@ -67,7 +67,7 @@ theorem exists_windowed_neck_transfer_threshold {alpha : ℝ}
     simp only [rescaledMetric, scaleMetric_inner, hscalar, parabolicTime, div_one, zero_add,
       one_mul]
   have houter : ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹,
-      nk.map y ∈ riemannianClosedBallOf (I := ThreeSpaceModel) (W.model.S.base.metric 0)
+      nk.map y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.base.metric 0)
         W.model.basepoint (modelRadius delta) := by
     intro y hy
     have hh := hR W.model.M ancientTimeInterval W.model.S W.model.basepoint 0 nk y hy

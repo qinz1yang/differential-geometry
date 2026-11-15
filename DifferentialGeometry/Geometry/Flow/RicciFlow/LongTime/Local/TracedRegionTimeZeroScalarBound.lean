@@ -34,10 +34,11 @@ end LimitPullback
 
 namespace ObservedHistory
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialNeck SpatialCanonicalWitness
-  neckModelTolerance neckModelTolerance_le
-  monotone_and_cover_of_riemannianBallOf_eq
-)
+open DifferentialGeometry.Geometry.Neck (SpatialNeck)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Neck (neckModelTolerance)
+open DifferentialGeometry.Geometry.Neck (neckModelTolerance_le)
+open DifferentialGeometry.Geometry.Neck (monotone_and_cover_of_riemannianBallOf_eq)
 open DifferentialGeometry.Geometry.Neck (exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives)
 open DifferentialGeometry.CheegerGromovCompactness (neck_alternatives_of_local_flow_limit_at_shifted_times)
 open DifferentialGeometry.CheegerGromovCompactness (tendsto_metricDerivNormSupOn_localPull_shifted_to_zero_of_time_lipschitz)
@@ -99,7 +100,7 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_local
         ((H n).activeStage_mono hvt) x,
         qs n < metricScalarAt ((H n).stageMetric ((H n).activeStage v) v)
           (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) →
-        ∃ Wt : SpatialCanonicalWitness ((H n).stageMetric ((H n).activeStage v) v) eps C1 C2
+        ∃ Wt : Geometry.Neck.SpatialCanonicalWitness ((H n).stageMetric ((H n).activeStage v) v) eps C1 C2
             (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)),
           Wt.capTubeHasNeckChart eps) :
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∃ C₀ : ℝ, 1 ≤ C₀ ∧ ∀ A : ℝ, 0 < A → ∀ᶠ i in atTop,
@@ -112,7 +113,7 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_local
     exists_local_pointed_flow_limits_of_depth_schedule
       H t y R hR hRlim τ hτ htraced hr₀ hw hseed hκ ρnc hkappa hPhi hpinch
   let _ : ConnectedSpace P.M := hconn
-  obtain ⟨hVmono, hVcover⟩ := monotone_and_cover_of_riemannianBallOf_eq hconn hV
+  obtain ⟨hVmono, hVcover⟩ := Geometry.Neck.monotone_and_cover_of_riemannianBallOf_eq hconn hV
   have hβτ : ∀ k : ℕ, 0 < ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k := fun k =>
     mul_pos (by positivity) (hτ k)
   have hβτle : ∀ k : ℕ, ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k ≤ τ k := fun k => by
@@ -196,9 +197,9 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_local
     linarith only [min_le_left (η₀ / 2) (1 / 44 : ℝ)]
   have hsmall2 : 2 * alpha < 1 / 11 := by
     linarith only [min_le_right (η₀ / 2) (1 / 44 : ℝ)]
-  have hnmt : neckModelTolerance alpha < 1 / 11 :=
-    (neckModelTolerance_le alpha).trans_lt (by linarith only [hsmall2])
-  have hεα : eps ≤ neckModelTolerance alpha := heps
+  have hnmt : Geometry.Neck.neckModelTolerance alpha < 1 / 11 :=
+    (Geometry.Neck.neckModelTolerance_le alpha).trans_lt (by linarith only [hsmall2])
+  have hεα : eps ≤ Geometry.Neck.neckModelTolerance alpha := heps
   obtain ⟨C', hC'⟩ := hslice P.metric hcompl hcone h2α (by
     refine CheegerGromovCompactness.neck_alternatives_of_local_flow_limit_at_shifted_times halpha hsmall2 hf F Cd hcan
       hPc hconn hV hVF hφF (G := fun _ => P.metric) hψ₁ (σ := fun _ => σ₀)
@@ -247,7 +248,7 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_local
           qs m < metricScalarAt ((H m).stageMetric ((H m).activeStage v) v)
             (fs ⟨(H m).activeStage v, (H m).activeStage_mono hav,
               (H m).activeStage_mono hvt⟩ z') →
-          ∃ Wt : SpatialCanonicalWitness ((H m).stageMetric ((H m).activeStage v) v) eps C1 C2
+          ∃ Wt : Geometry.Neck.SpatialCanonicalWitness ((H m).stageMetric ((H m).activeStage v) v) eps C1 C2
               (fs ⟨(H m).activeStage v, (H m).activeStage_mono hav,
                 (H m).activeStage_mono hvt⟩ z'),
             Wt.capTubeHasNeckChart eps := by

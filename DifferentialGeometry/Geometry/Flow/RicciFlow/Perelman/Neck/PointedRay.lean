@@ -21,8 +21,8 @@ universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-variable {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel}
-  {L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel}
+variable {X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
+  {L : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
   {f : ℕ → ℕ} {F : PointedRiemannianConvergenceMaps X L f}
 
 theorem eventually_spatial_neck_on_limit_ray_of_source_necks
@@ -47,10 +47,10 @@ theorem eventually_spatial_neck_on_limit_ray_of_source_necks
     (hnecks : ∀ᶠ t : Ico 0 rho in comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho),
       ∀ᶠ n in atTop,
       2 < metricScalarAt (X.obj (f n)).metric (gamma n t) →
-      Nonempty (SpatialNeck (X.obj (f n)).metric
-        (min (neckModelTolerance (alpha / 26000)) ((alpha / 26000) / 64)) (gamma n t))) :
+      Nonempty (Geometry.Neck.SpatialNeck (X.obj (f n)).metric
+        (min (Geometry.Neck.neckModelTolerance (alpha / 26000)) ((alpha / 26000) / 64)) (gamma n t))) :
     ∀ᶠ t : Ico 0 rho in comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho),
-      Nonempty (SpatialNeck L.metric alpha (g t)) := by
+      Nonempty (Geometry.Neck.SpatialNeck L.metric alpha (g t)) := by
   filter_upwards [hscalar.eventually_gt_atTop 2, hnecks] with t ht hnecksAt
   have hwithin : ∀ᶠ n in atTop, (t : ℝ) < ell n := hell.eventually (Ioi_mem_nhds t.property.2)
   have hbase : ∀ᶠ n in atTop,
@@ -88,8 +88,8 @@ theorem eventually_spatial_neck_on_limit_ray_of_source_necks
     exact hb.trans (ENNReal.ofReal_le_ofReal (by dsimp only [r]; linarith [t.property.2]))
   have hscalarLimit := pointedScalar_tendsto_of_inverse_tendsto C hcanonical
     (fun n => gamma n t) hstay (hconv t)
-  have hsourceNecks : ∀ᶠ n in atTop, Nonempty (SpatialNeck (X.obj (f n)).metric
-      (min (neckModelTolerance (alpha / 26000)) ((alpha / 26000) / 64)) (gamma n t)) := by
+  have hsourceNecks : ∀ᶠ n in atTop, Nonempty (Geometry.Neck.SpatialNeck (X.obj (f n)).metric
+      (min (Geometry.Neck.neckModelTolerance (alpha / 26000)) ((alpha / 26000) / 64)) (gamma n t)) := by
     filter_upwards [hnecksAt, hscalarLimit.eventually (Ioi_mem_nhds ht)] with n hn hR
     exact hn hR
   have hdist : ∀ᶠ n in atTop,
@@ -99,7 +99,7 @@ theorem eventually_spatial_neck_on_limit_ray_of_source_necks
     rw [hmin n t ⟨t.property.1, hn.le⟩ (ell n)
       ⟨t.property.1.trans hn.le, le_rfl⟩,
       abs_of_nonpos (sub_nonpos.mpr hn.le), neg_sub]
-  exact DifferentialGeometry.Geometry.SpatialNeck.nonempty_of_pointed_limit_blowup C hcanonical
+  exact Geometry.Neck.SpatialNeck.nonempty_of_pointed_limit_blowup C hcanonical
     halpha halphaSmall (fun n => gamma n t) (fun n => gamma n (ell n)) (g t)
     t.property.1 t.property.2 hcompact ht (hconv t) hblow ell hell hdist hbase hsourceNecks
 

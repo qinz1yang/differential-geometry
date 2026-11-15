@@ -84,18 +84,18 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
+  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
-  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance _root_.DifferentialGeometry.Geometry.Metric.Comparison.dischargeMidC1 : IsManifold ThreeSpaceModel 1 P :=
+private local instance _root_.DifferentialGeometry.Geometry.Metric.Comparison.dischargeMidC1 : IsManifold Topology.Manifold.ThreeSpaceModel 1 P :=
   IsManifold.of_le (n := ∞) (by decide)
 
 omit [T2Space P] [SigmaCompactSpace P] in
 theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.jet_zero_eq_metric_difference {h : ℝ → SmoothRiemannianMetric J N}
-    {k : ℝ → SmoothRiemannianMetric ThreeSpaceModel P} {U : Set N} {times : Set ℝ} {order : ℕ} {alpha : ℝ}
-    (Phi : N ≃ₘ⟮J, ThreeSpaceModel⟯ P)
+    {k : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P} {U : Set N} {times : Set ℝ} {order : ℕ} {alpha : ℝ}
+    (Phi : N ≃ₘ⟮J, Topology.Manifold.ThreeSpaceModel⟯ P)
     (c₁ : MetricComparisonOn h k (Phi : N → P) U times order alpha) (s : ℝ) :
     ∀ x ∈ U,
       (metricTensorField (I := J)
@@ -106,17 +106,17 @@ theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.jet_zero_eq_metri
   have hpull := c₁.pullback_eq s x hx v
   have hjet := c₁.jet_zero s x v
   have hcross : (DifferentialGeometry.Diffeomorph.pullbackMetricCross (k s) Phi).inner x
-      (v 0) (v 1) = (k s).inner (Phi x) (mfderiv J ThreeSpaceModel Phi x (v 0)) (mfderiv J ThreeSpaceModel Phi x (v 1)) :=
+      (v 0) (v 1) = (k s).inner (Phi x) (mfderiv J Topology.Manifold.ThreeSpaceModel Phi x (v 0)) (mfderiv J Topology.Manifold.ThreeSpaceModel Phi x (v 1)) :=
     DifferentialGeometry.Diffeomorph.pullbackMetricCross_inner (k s) Phi x (v 0) (v 1)
   simp only [ContMDiffSection.coe_sub, Pi.sub_apply, Tensor0SBundle.Tensor0SSpace.sub_apply,
     Tensor0SBundle.metricTensorField_apply]
   rw [hjet, hpull, hcross]
 
 def _root_.DifferentialGeometry.Geometry.Metric.MetricTransportedErrorTower.ofPullbackCrossOfClose
-    {k : ℝ → SmoothRiemannianMetric ThreeSpaceModel P} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : P → M}
+    {k : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P} {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {F : P → M}
     {V : Set P} {times : Set ℝ} {order' : ℕ} {eps : ℝ}
     (c : MetricComparisonOn k g F V times order' eps)
-    (h : ℝ → SmoothRiemannianMetric J N) (Phi : N ≃ₘ⟮J, ThreeSpaceModel⟯ P) (G : N → P)
+    (h : ℝ → SmoothRiemannianMetric J N) (Phi : N ≃ₘ⟮J, Topology.Manifold.ThreeSpaceModel⟯ P) (G : N → P)
     (hG : ∀ y, G y = Phi y) {U : Set N} {order : ℕ} {alpha : ℝ}
     (c₁ : MetricComparisonOn h k G U times order alpha)
     (hU : IsOpen U) (hV : ∀ y ∈ U, Phi y ∈ V) (horder : order ≤ order') (heps : 0 ≤ eps)
@@ -124,7 +124,7 @@ def _root_.DifferentialGeometry.Geometry.Metric.MetricTransportedErrorTower.ofPu
     (hdiff : ∀ b s, s ∈ times → UniqueDiffWithinAt ℝ times s → ∀ y ∈ U,
       ∀ v : Fin 2 → TangentSpace J y,
         DifferentiableWithinAt ℝ
-          (fun a => c.jet b a (Phi y) (fun q => mfderiv J ThreeSpaceModel Phi y (v q))) times s) :
+          (fun a => c.jet b a (Phi y) (fun q => mfderiv J Topology.Manifold.ThreeSpaceModel Phi y (v q))) times s) :
     DifferentialGeometry.Geometry.Metric.MetricTransportedErrorTower c h G U times order
       (DifferentialGeometry.Geometry.Metric.backgroundJetConstant E' order * ((order : ℝ) + 1)) := by
   have hGf : G = (Phi : N → P) := funext hG
@@ -135,7 +135,7 @@ def _root_.DifferentialGeometry.Geometry.Metric.MetricTransportedErrorTower.ofPu
       succ_eq := by
         intro b s hs y hy v
         have hfun : (fun a => Geometry.Metric.Convergence.pullbackTensor02FieldCross Phi (c.jet b a) y v)
-            = fun a => c.jet b a (Phi y) (fun q => mfderiv J ThreeSpaceModel Phi y (v q)) := by
+            = fun a => c.jet b a (Phi y) (fun q => mfderiv J Topology.Manifold.ThreeSpaceModel Phi y (v q)) := by
           funext a
           exact Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply Phi (c.jet b a) y v
         rw [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply Phi (c.jet (b + 1) s) y v, hfun]
@@ -143,7 +143,7 @@ def _root_.DifferentialGeometry.Geometry.Metric.MetricTransportedErrorTower.ofPu
       differentiableWithinAt := by
         intro b s hs hu y hy v
         have hfun : (fun a => Geometry.Metric.Convergence.pullbackTensor02FieldCross Phi (c.jet b a) y v)
-            = fun a => c.jet b a (Phi y) (fun q => mfderiv J ThreeSpaceModel Phi y (v q)) := by
+            = fun a => c.jet b a (Phi y) (fun q => mfderiv J Topology.Manifold.ThreeSpaceModel Phi y (v q)) := by
           funext a
           exact Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply Phi (c.jet b a) y v
         rw [hfun]
@@ -160,7 +160,7 @@ def _root_.DifferentialGeometry.Geometry.Metric.MetricTransportedErrorTower.ofPu
           have hpull := c₁.pullback_eq s x hx (fun _ => v)
           have hcross :
               (DifferentialGeometry.Diffeomorph.pullbackMetricCross (k s) Phi).inner x v v
-                = (k s).inner (Phi x) (mfderiv J ThreeSpaceModel Phi x v) (mfderiv J ThreeSpaceModel Phi x v) :=
+                = (k s).inner (Phi x) (mfderiv J Topology.Manifold.ThreeSpaceModel Phi x v) (mfderiv J Topology.Manifold.ThreeSpaceModel Phi x v) :=
             DifferentialGeometry.Diffeomorph.pullbackMetricCross_inner (k s) Phi x v v
           have heq : c₁.pullback s x (fun _ => v)
               = (DifferentialGeometry.Diffeomorph.pullbackMetricCross (k s) Phi).inner x v v := by
@@ -221,20 +221,20 @@ end Discharge
 
 section NeckTransport
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
-  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
+  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
 
 def StrongNeck.transportOfComparisons {Dm : RealTimeInterval}
-    {Sm : SolutionOn (I := ThreeSpaceModel) (M := P) Dm} {p : P} {D : RealTimeInterval}
-    {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {x : M} {t : ℝ} {alpha eps : ℝ} {V : Set P}
+    {Sm : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P) Dm} {p : P} {D : RealTimeInterval}
+    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {x : M} {t : ℝ} {alpha eps : ℝ} {V : Set P}
     {order' : ℕ}
     (nk : StrongNeck Sm alpha p 0) (hQ : 0 < S.scalar t x)
-    (Fmap : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P M ∞)
+    (Fmap : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P M ∞)
     (cmp : MetricComparisonOn (rescaledMetric Sm 0 (Sm.scalar 0 p) nk.Q_pos)
       (rescaledMetric S t (S.scalar t x) hQ) Fmap V (Set.Icc (-1) 0) order' eps)
-    (Phi : Cylinder ≃ₘ⟮Geometry.Neck.CylinderModel, ThreeSpaceModel⟯ P) (hPhi : ∀ y, Phi y = nk.map y)
+    (Phi : Cylinder ≃ₘ⟮Geometry.Neck.CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ P) (hPhi : ∀ y, Phi y = nk.map y)
     (hsmall : 2 * alpha < 1 / 11) (heps : 0 ≤ eps)
     (halpha' : alpha ≤
       DifferentialGeometry.Geometry.Metric.backgroundJetSmallness (EuclideanSpace ℝ (Fin 2) × ℝ) ⌈(2 * alpha)⁻¹⌉₊)
@@ -249,7 +249,7 @@ def StrongNeck.transportOfComparisons {Dm : RealTimeInterval}
       ∀ y ∈ Set.univ ×ˢ Set.Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹,
         ∀ v : Fin 2 → TangentSpace Geometry.Neck.CylinderModel y,
           DifferentiableWithinAt ℝ
-            (fun a => cmp.jet b a (Phi y) (fun q => mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel Phi y (v q)))
+            (fun a => cmp.jet b a (Phi y) (fun q => mfderiv Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Phi y (v q)))
             (Set.Icc (-1 : ℝ) 0) s)
     (hjet : ∀ b s, s ∈ Set.Icc (-1 : ℝ) 0 → UniqueDiffWithinAt ℝ (Set.Icc (-1 : ℝ) 0) s →
       ∀ y ∈ Set.univ ×ˢ Set.Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹,
@@ -271,16 +271,16 @@ def StrongNeck.transportOfComparisons {Dm : RealTimeInterval}
   exact StrongNeck.transport nk hQ Fmap cmp
     (DifferentialGeometry.Geometry.Metric.MetricTransportedErrorTower.ofPullbackCrossOfClose cmp nk.cylinder.metric Phi
       (nk.map : Cylinder → P) (fun y => (hPhi y).symm)
-      (DifferentialGeometry.Geometry.Metric.MetricComparisonOn.mono nk.comparison hsub horder2 le_rfl) hUopen hV horder heps ha halpha' hdiff)
+      (MetricComparisonOn.mono nk.comparison hsub horder2 le_rfl) hUopen hV horder heps ha halpha' hdiff)
     hsmall hKeps hbase hcore hVsource htime hjet
 
-def _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.transportOfComparisons {gm : SmoothRiemannianMetric ThreeSpaceModel P} {p : P}
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M} {alpha eps : ℝ} {V : Set P} {order' : ℕ}
+def _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.transportOfComparisons {gm : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P} {p : P}
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {x : M} {alpha eps : ℝ} {V : Set P} {order' : ℕ}
     (nk : SpatialNeck gm alpha p) (hQ : 0 < metricScalarAt g x)
-    (Fmap : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P M ∞)
+    (Fmap : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P M ∞)
     (cmp : MetricComparisonOn (fun _ => DifferentialGeometry.scaleMetric (metricScalarAt gm p) nk.Q_pos gm)
       (fun _ => DifferentialGeometry.scaleMetric (metricScalarAt g x) hQ g) Fmap V {0} order' eps)
-    (Phi : Cylinder ≃ₘ⟮Geometry.Neck.CylinderModel, ThreeSpaceModel⟯ P) (hPhi : ∀ y, Phi y = nk.map y)
+    (Phi : Cylinder ≃ₘ⟮Geometry.Neck.CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ P) (hPhi : ∀ y, Phi y = nk.map y)
     (hsmall : 2 * alpha < 1 / 11) (heps : 0 ≤ eps)
     (halpha' : alpha ≤
       DifferentialGeometry.Geometry.Metric.backgroundJetSmallness (EuclideanSpace ℝ (Fin 2) × ℝ) ⌈(2 * alpha)⁻¹⌉₊)
@@ -305,7 +305,7 @@ def _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.transportOfComparisons
   exact SpatialNeck.transport nk hQ Fmap cmp
     (DifferentialGeometry.Geometry.Metric.MetricTransportedErrorTower.ofPullbackCrossOfClose cmp (fun _ => nk.cylinder.metric 0) Phi
       (nk.map : Cylinder → P) (fun y => (hPhi y).symm)
-      (DifferentialGeometry.Geometry.Metric.MetricComparisonOn.mono nk.comparison hsub horder2 le_rfl) hUopen hV horder heps ha halpha'
+      (MetricComparisonOn.mono nk.comparison hsub horder2 le_rfl) hUopen hV horder heps ha halpha'
       (fun _ _ _ _ _ _ _ => DifferentiableWithinAt.singleton))
     hsmall hKeps hbase hcore hVsource
 

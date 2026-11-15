@@ -156,7 +156,7 @@ open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
 theorem hgood_secondScale_Cg8_of_selection {Kh : ℕ → ObservedHistory.{u}}
     (q : ℕ → CutoffParameters)

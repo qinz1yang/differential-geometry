@@ -21,7 +21,7 @@ universe u
 def HasSpatialCanonicalTimeControl
     (H : ObservedHistory.{u}) (eps C1 C2 : ℝ) (Ctime : ℝ≥0)
     (v : Icc (0 : ℝ) H.horizon) (z : (H.stageAt v).Carrier) : Prop :=
-  (∃ W : SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) eps C1 C2 z,
+  (∃ W : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) eps C1 C2 z,
     W.capTubeHasNeckChart eps) ∧
   (H.time (H.activeStage v) < (v : ℝ) → (v : ℝ) < H.horizon →
     |derivWithin (fun t => metricScalarAt (H.stageMetric (H.activeStage v) t) z)
@@ -35,7 +35,7 @@ theorem exists_localized_canonical_time_control_point_selection
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hcanonical : ∀ (v : Icc (0 : ℝ) H.horizon) (z : (H.stageAt v).Carrier),
       (q.neckRadius v ^ 2)⁻¹ < metricScalarAt (H.stageMetric (H.activeStage v) v) z →
-      ∃ W : SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) eps C1 C2 z,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) eps C1 C2 z,
         W.capTubeHasNeckChart eps)
     (hderivative : ∀ (v : Icc (0 : ℝ) H.horizon) (z : (H.stageAt v).Carrier),
       H.time (H.activeStage v) < (v : ℝ) → (v : ℝ) < H.horizon →

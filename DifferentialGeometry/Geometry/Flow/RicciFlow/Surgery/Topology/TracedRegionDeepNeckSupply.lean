@@ -17,10 +17,13 @@ noncomputable section
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-  (SpatialCanonicalWitness SpatialCanonicalAlternative SpatialNeck neckModelTolerance
-    neckModelTolerance_pos neckModelTolerance_le_smallness backgroundJetSmallness_ceil_lt_self
-)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalAlternative)
+open DifferentialGeometry.Geometry.Neck (SpatialNeck)
+open DifferentialGeometry.Geometry.Neck (neckModelTolerance)
+open DifferentialGeometry.Geometry.Neck (neckModelTolerance_pos)
+open DifferentialGeometry.Geometry.Neck (neckModelTolerance_le_smallness)
+open DifferentialGeometry.Geometry.Neck (backgroundJetSmallness_ceil_lt_self)
 open DifferentialGeometry.CheegerGromovCompactness (exists_spatialNeck_of_pointed_spatialNecks_on_compact_ball)
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
@@ -55,7 +58,7 @@ theorem exists_tolerance_subseq_neckAlternative_of_isTracedRegion_uniform :
       (∀ n (v : Icc (0 : ℝ) (K n).horizon), (v : ℝ) ≤ t n →
         (K n).time ((K n).activeStage v) < v → ∀ p : ((K n).stageAt v).Carrier,
           qcan < metricScalarAt ((K n).stageMetric ((K n).activeStage v) v) p →
-          ∃ Wt : SpatialCanonicalWitness ((K n).stageMetric ((K n).activeStage v) v) ε C1 C2 p,
+          ∃ Wt : Geometry.Neck.SpatialCanonicalWitness ((K n).stageMetric ((K n).activeStage v) v) ε C1 C2 p,
             Wt.capTubeHasNeckChart ε) →
       (∀ n (v : Icc (0 : ℝ) (K n).horizon), (v : ℝ) < t n →
         (K n).time ((K n).activeStage v) < v → ∀ p : ((K n).stageAt v).Carrier,
@@ -67,9 +70,9 @@ theorem exists_tolerance_subseq_neckAlternative_of_isTracedRegion_uniform :
         ∀ x ∈ riemannianBallOf ((K n).stageMetric ((K n).activeStage (t n)) (t n)) (y n)
           (A / Real.sqrt (R n)),
         c * R n ≤ metricScalarAt ((K n).stageMetric ((K n).activeStage (t n)) (t n)) x →
-        ∀ W : SpatialCanonicalWitness ((K n).stageMetric ((K n).activeStage (t n)) (t n))
+        ∀ W : Geometry.Neck.SpatialCanonicalWitness ((K n).stageMetric ((K n).activeStage (t n)) (t n))
             ε C1 C2 x,
-          W.capTubeHasNeckChart ε → ∃ nk, W.alternative = SpatialCanonicalAlternative.neck nk) →
+          W.capTubeHasNeckChart ε → ∃ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk) →
       ∀ (S V W : ∀ n, Set ((K n).stageAt (t n)).Carrier), (∀ n, IsOpen (V n)) →
         (∀ n, IsOpen (W n)) → (∀ n, Disjoint (V n) (W n)) →
         (∀ n, ∀ z ∈ S n,
@@ -101,18 +104,18 @@ theorem exists_tolerance_subseq_neckAlternative_of_isTracedRegion_uniform :
               ((K (σ i)).activeStage (t (σ i))) ((K (σ i)).activeStage_mono hvt) x,
             c * R (σ i) ≤ metricScalarAt ((K (σ i)).stageMetric ((K (σ i)).activeStage v) v)
               (B.point ((K (σ i)).activeStage v) le_rfl ((K (σ i)).activeStage_mono hvt)) →
-            ∀ W : SpatialCanonicalWitness
+            ∀ W : Geometry.Neck.SpatialCanonicalWitness
                 ((K (σ i)).stageMetric ((K (σ i)).activeStage v) v) ε C1 C2
                 (B.point ((K (σ i)).activeStage v) le_rfl ((K (σ i)).activeStage_mono hvt)),
               W.capTubeHasNeckChart ε →
-                ∃ nk, W.alternative = SpatialCanonicalAlternative.neck nk := by
+                ∃ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk := by
   obtain ⟨D, hD, hlimneck⟩ := exists_spatialNeck_of_pointed_spatialNecks_on_compact_ball.{u}
     (alpha := 1 / 2000) (by norm_num) (by norm_num)
-  have hmt : 0 < neckModelTolerance (1 / 2000 : ℝ) := neckModelTolerance_pos (by norm_num)
-  have hmt11 : neckModelTolerance (1 / 2000 : ℝ) < 1 / 11 :=
-    ((neckModelTolerance_le_smallness (1 / 2000 : ℝ)).trans_lt
-      (backgroundJetSmallness_ceil_lt_self _ (by norm_num) (by norm_num))).trans (by norm_num)
-  refine ⟨min (1 / 1000) (neckModelTolerance (1 / 2000)), lt_min (by norm_num) hmt, ?_⟩
+  have hmt : 0 < Geometry.Neck.neckModelTolerance (1 / 2000 : ℝ) := Geometry.Neck.neckModelTolerance_pos (by norm_num)
+  have hmt11 : Geometry.Neck.neckModelTolerance (1 / 2000 : ℝ) < 1 / 11 :=
+    ((Geometry.Neck.neckModelTolerance_le_smallness (1 / 2000 : ℝ)).trans_lt
+      (Geometry.Neck.backgroundJetSmallness_ceil_lt_self _ (by norm_num) (by norm_num))).trans (by norm_num)
+  refine ⟨min (1 / 1000) (Geometry.Neck.neckModelTolerance (1 / 2000)), lt_min (by norm_num) hmt, ?_⟩
   intro κ ε C1 C2 Cq qcan Ctime phi hκ hε hεD hphi K t y R hR hscal hRlim htop hnc hpinch hqC
     hwit hderiv htopneck Sset Vset Wset hV hW hVW hS hpoints T hT hprem T' hT'0 hT'T A c hA hc
   obtain ⟨Kb, hKb, hpre⟩ := hprem
@@ -126,9 +129,9 @@ theorem exists_tolerance_subseq_neckAlternative_of_isTracedRegion_uniform :
   have hT0 : (0 : ℝ) ∈ Ioc (-T) 0 := ⟨neg_lt_zero.mpr hT, le_rfl⟩
   have hbaseP : metricScalarAt P.metric P.basepoint = 1 := hbase hscal
   have hcomplP : RiemannianMetricComplete P.metric := hG0 ▸ hcompl 0 hT0
-  have hnecks : ∀ᶠ n in atTop, Nonempty (SpatialNeck
+  have hnecks : ∀ᶠ n in atTop, Nonempty (Geometry.Neck.SpatialNeck
       (scaleMetric (R n) (hR n) ((K n).stageMetric ((K n).activeStage (t n)) (t n)))
-      (neckModelTolerance (1 / 2000)) (y n)) := by
+      (Geometry.Neck.neckModelTolerance (1 / 2000)) (y n)) := by
     filter_upwards [htopneck 1 (1 / 2) one_pos (by norm_num), hRlim.eventually_gt_atTop qcan]
       with n hn hqn
     obtain ⟨Wt, hWt⟩ := hwit n (t n) le_rfl (htop n) (y n) (by rw [hscal n]; exact hqn)
@@ -139,10 +142,10 @@ theorem exists_tolerance_subseq_neckAlternative_of_isTracedRegion_uniform :
       exact ENNReal.ofReal_pos.mpr (div_pos one_pos (Real.sqrt_pos.mpr (hR n)))
     obtain ⟨nk, -⟩ := hn (y n) hyball (by rw [hscal n]; linarith [hR n]) Wt hWt
     exact ⟨(nk.neck.scaleMetric (R n) (hR n)).mono (hεD.trans (min_le_right _ _)) hmt11⟩
-  have hnecksf : ∀ᶠ n in atTop, Nonempty (SpatialNeck
+  have hnecksf : ∀ᶠ n in atTop, Nonempty (Geometry.Neck.SpatialNeck
       (scaleMetric (R (f n)) (hR (f n))
         ((K (f n)).stageMetric ((K (f n)).activeStage (t (f n))) (t (f n))))
-      (neckModelTolerance (1 / 2000)) (F.partialDiffeomorph n P.basepoint)) := by
+      (Geometry.Neck.neckModelTolerance (1 / 2000)) (F.partialDiffeomorph n P.basepoint)) := by
     filter_upwards [hf.tendsto_atTop.eventually hnecks] with n hn
     rw [F.basepoint_map n]
     exact hn
@@ -213,7 +216,7 @@ theorem exists_tolerance_eventually_neckAlternative_of_isTracedRegion_uniform :
       (∀ n (v : Icc (0 : ℝ) (K n).horizon), (v : ℝ) ≤ t n →
         (K n).time ((K n).activeStage v) < v → ∀ p : ((K n).stageAt v).Carrier,
           qcan < metricScalarAt ((K n).stageMetric ((K n).activeStage v) v) p →
-          ∃ Wt : SpatialCanonicalWitness ((K n).stageMetric ((K n).activeStage v) v) ε C1 C2 p,
+          ∃ Wt : Geometry.Neck.SpatialCanonicalWitness ((K n).stageMetric ((K n).activeStage v) v) ε C1 C2 p,
             Wt.capTubeHasNeckChart ε) →
       (∀ n (v : Icc (0 : ℝ) (K n).horizon), (v : ℝ) < t n →
         (K n).time ((K n).activeStage v) < v → ∀ p : ((K n).stageAt v).Carrier,
@@ -225,9 +228,9 @@ theorem exists_tolerance_eventually_neckAlternative_of_isTracedRegion_uniform :
         ∀ x ∈ riemannianBallOf ((K n).stageMetric ((K n).activeStage (t n)) (t n)) (y n)
           (A / Real.sqrt (R n)),
         c * R n ≤ metricScalarAt ((K n).stageMetric ((K n).activeStage (t n)) (t n)) x →
-        ∀ W : SpatialCanonicalWitness ((K n).stageMetric ((K n).activeStage (t n)) (t n))
+        ∀ W : Geometry.Neck.SpatialCanonicalWitness ((K n).stageMetric ((K n).activeStage (t n)) (t n))
             ε C1 C2 x,
-          W.capTubeHasNeckChart ε → ∃ nk, W.alternative = SpatialCanonicalAlternative.neck nk) →
+          W.capTubeHasNeckChart ε → ∃ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk) →
       ∀ (S V W : ∀ n, Set ((K n).stageAt (t n)).Carrier), (∀ n, IsOpen (V n)) →
         (∀ n, IsOpen (W n)) → (∀ n, Disjoint (V n) (W n)) →
         (∀ n, ∀ z ∈ S n,
@@ -257,10 +260,10 @@ theorem exists_tolerance_eventually_neckAlternative_of_isTracedRegion_uniform :
               ((K n).activeStage_mono hvt) x,
             c * R n ≤ metricScalarAt ((K n).stageMetric ((K n).activeStage v) v)
               (B.point ((K n).activeStage v) le_rfl ((K n).activeStage_mono hvt)) →
-            ∀ W : SpatialCanonicalWitness ((K n).stageMetric ((K n).activeStage v) v) ε C1 C2
+            ∀ W : Geometry.Neck.SpatialCanonicalWitness ((K n).stageMetric ((K n).activeStage v) v) ε C1 C2
                 (B.point ((K n).activeStage v) le_rfl ((K n).activeStage_mono hvt)),
               W.capTubeHasNeckChart ε →
-                ∃ nk, W.alternative = SpatialCanonicalAlternative.neck nk := by
+                ∃ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk := by
   obtain ⟨etaD, hetaD, hsub⟩ :=
     exists_tolerance_subseq_neckAlternative_of_isTracedRegion_uniform.{u}
   refine ⟨etaD, hetaD, ?_⟩

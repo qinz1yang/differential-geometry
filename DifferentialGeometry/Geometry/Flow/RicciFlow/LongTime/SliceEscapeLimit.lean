@@ -36,7 +36,7 @@ theorem slice_b12_of_escape_limit {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.M
     (hqlim : Tendsto (fun i => (Hp.parameters.neckRadius (sl i).time ^ 2)⁻¹ / (sliceSlab Fs (sl i)).flow.scalar (sl i).time (x i).val) atTop (𝓝 0))
     {alpha : ℝ} (halpha : 0 < alpha) (halpha1 : alpha < 1 / 11)
     (heps : 13000 * (13000 * Hp.epsilon) ≤
-      min (neckModelTolerance (alpha / 26000)) ((alpha / 26000) / 64))
+      min (Geometry.Neck.neckModelTolerance (alpha / 26000)) ((alpha / 26000) / 64))
     {rho : ℝ} (hrho : 0 < rho) (f : ℕ → ℕ) (hf : StrictMono f)
     (r : ℕ → ℝ) (hr : ∀ n, 0 < r n) (hrlim : Tendsto r atTop (𝓝 rho))
     (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
@@ -85,7 +85,7 @@ theorem slice_b12_of_escape_limit {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.M
         (∀ t₁ ∈ Ico (0 : ℝ) rho, ∀ t₂ ∈ Ico (0 : ℝ) rho,
           riemannianEDistOf gL (γ t₁) (γ t₂) = ENNReal.ofReal |t₁ - t₂|) ∧
         Tendsto (fun t => metricScalarAt gL (γ t)) (𝓝[<] rho) atTop ∧
-        ∃ t₀ : ℝ, 0 ≤ t₀ ∧ t₀ < rho ∧ ∀ t ∈ Ico t₀ rho, Nonempty (SpatialNeck gL alpha (γ t)) := by
+        ∃ t₀ : ℝ, 0 ≤ t₀ ∧ t₀ < rho ∧ ∀ t ∈ Ico t₀ rho, Nonempty (Geometry.Neck.SpatialNeck gL alpha (γ t)) := by
   obtain ⟨phi, hadm, hphi⟩ := slice_pinching Hp
   exact b12_of_escape_limit
     (fun i => (sliceHistory Fs (sl i)).stage (Fin.last (sliceHistory Fs (sl i)).eventCount))

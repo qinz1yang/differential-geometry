@@ -18,7 +18,8 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness ThreeSpaceModel)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Topology.Manifold (ThreeSpaceModel)
 
 section Spread
 
@@ -27,21 +28,21 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 theorem scalar_spread_local {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold FiniteHorn.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-    (g : SmoothRiemannianMetric FiniteHorn.ThreeSpaceModel M) {ε C1 C2 N Mb ρ : ℝ} (hC2 : 1 ≤ C2) (hMb : 0 < Mb)
+    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) {ε C1 C2 N Mb ρ : ℝ} (hC2 : 1 ≤ C2) (hMb : 0 < Mb)
     (hNM : N ≤ Mb) (x : M) (hx : metricScalarAt g x ≤ Mb) (hρ : 0 < ρ)
     (hρM : ρ ^ 2 * (2 * C2 * Mb) ≤ 1)
     (hcn : ∀ y ∈ riemannianBallOf g x ρ, N < metricScalarAt g y →
       Nonempty (SpatialCanonicalWitness g ε C1 C2 y)) :
     ∀ y ∈ riemannianBallOf g x ρ, metricScalarAt g y < 2 * C2 * Mb := by
-  let : Bundle.RiemannianBundle (TangentSpace FiniteHorn.ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle ThreeSpace (TangentSpace FiniteHorn.ThreeSpaceModel : M → Type _) :=
+  let : Bundle.RiemannianBundle (TangentSpace Topology.Manifold.ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
+  let : IsContinuousRiemannianBundle ThreeSpace (TangentSpace Topology.Manifold.ThreeSpaceModel : M → Type _) :=
     ⟨⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩⟩
   have : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace ThreeSpace M
   have : WeaklyLocallyCompactSpace M := inferInstance
   have : R1Space M := inferInstance
   have : RegularSpace M := inferInstance
-  let : PseudoEMetricSpace M := .ofRiemannianMetric FiniteHorn.ThreeSpaceModel M
+  let : PseudoEMetricSpace M := .ofRiemannianMetric Topology.Manifold.ThreeSpaceModel M
   have hballEq : Metric.eball x (ENNReal.ofReal ρ) = riemannianBallOf g x ρ := by
     ext y
     simp only [Metric.mem_eball, riemannianBallOf, Set.mem_ofPred_eq, edist_comm]

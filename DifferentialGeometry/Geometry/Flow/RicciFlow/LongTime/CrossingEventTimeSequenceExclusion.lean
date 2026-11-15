@@ -32,7 +32,7 @@ variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {pp : CutoffParameters
 theorem left_localized_bad_at_of_stage_crossing (Rc : GeometricCutoffRecord H i pp)
     {ε C1 C2 C1f C2f m η₁ C1₁ C2₁ : ℝ} {kk : ℕ} {Ctime : ℝ≥0}
     (hcapW : ∀ (b : (H.event i).RetainedBoundaryIndex) (x : Topology.Manifold.ThreeBall),
-      ∃ W : SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2
         ((Rc.static b).inclusion ((Rc.static b).witness.cap x)), W.capTubeHasNeckChart ε)
     {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier}
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
@@ -58,13 +58,13 @@ theorem left_localized_bad_at_of_stage_crossing (Rc : GeometricCutoffRecord H i 
     (htransK : ∀ (p' : (H.stage i.castSucc).Carrier) (q : (H.stage i.succ).Carrier), HEq y q →
       (H.event i).RegularCrossing p' q →
       ∀ D : (H.event i).BufferedFootprintData p' q ε C1f C2f m kk,
-      (¬ ∃ W : SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2 q,
+      (¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2 q,
         W.capTubeHasNeckChart ε) →
-      ∃ᶠ n in atTop, ¬ ∃ W : SpatialCanonicalWitness
+      ∃ᶠ n in atTop, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness
         ((H.event i).incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p', W.capTubeHasNeckChart η₁)
     (hsel : ¬ H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime σ y) :
     LeftLocalizedBadAt (fun t : Icc (0 : ℝ) H.horizon => (t : ℝ))
-      (fun t z => ¬ ∃ W : SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) η₁ C1₁ C2₁
+      (fun t z => ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) η₁ C1₁ C2₁
         z, W.capTubeHasNeckChart η₁)
       (fun t z => metricScalarAt (H.stageMetric (H.activeStage t) t) z)
       (fun t z => if h : aSeed ≤ t ∧ t ≤ Tn then
@@ -87,7 +87,7 @@ theorem left_localized_bad_at_of_stage_crossing (Rc : GeometricCutoffRecord H i 
   rcases Rc.postCover q with ⟨b, x, hbx⟩ | ⟨p', hcross⟩
   · exact (Rc.false_of_stage_cap hcapW b x (hq.trans (heq_of_eq hbx)) hsel).elim
   obtain ⟨D⟩ := hfootK p' q hq hcross
-  have hnot : ¬ ∃ W : SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2 q,
+  have hnot : ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2 q,
       W.capTubeHasNeckChart ε := fun hW =>
     hsel ((ObservedHistory.hasSpatialCanonicalTimeControl_iff_of_boundary
       (Or.inl (H.boundary_of_stageTime i.succ))).mpr
@@ -140,7 +140,7 @@ theorem false_of_stage_time_bad_sequence {P : OrientedThreeStage.{u}} {g : P.Met
         Tendsto (fun k => c k * (Kh k).time (i k).succ) atTop atTop →
         ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp),
           ∀ (b : ((Kh k).event (i k)).RetainedBoundaryIndex) (x : Topology.Manifold.ThreeBall),
-            ∃ W : SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2
               ((Rc.static b).inclusion ((Rc.static b).witness.cap x)), W.capTubeHasNeckChart ε)
     (hcenE :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -268,9 +268,9 @@ theorem false_of_stage_time_bad_sequence {P : OrientedThreeStage.{u}} {g : P.Met
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ D : ((Kh k).event (i k)).BufferedFootprintData p' q ε C1f C2f m kk,
-          (¬ ∃ W : SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2 q,
+          (¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2 q,
             W.capTubeHasNeckChart ε) →
-          ∃ᶠ n in atTop, ¬ ∃ W : SpatialCanonicalWitness
+          ∃ᶠ n in atTop, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness
             (((Kh k).event (i k)).incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p',
             W.capTubeHasNeckChart η₁)
     (hrerunE8 :
@@ -362,7 +362,7 @@ theorem false_of_stage_time_bad_sequence {P : OrientedThreeStage.{u}} {g : P.Met
       _ = c k * (Kh k).time (i k).succ := congrArg (c k * ·) (hi k)
   have hloc : ∀ᶠ k in atTop, aSeed k < σ k → 0 < L k →
       LeftLocalizedBadAt (fun t : Icc (0 : ℝ) (Kh k).horizon => (t : ℝ))
-        (fun t z => ¬ ∃ W : SpatialCanonicalWitness ((Kh k).stageMetric ((Kh k).activeStage t) t)
+        (fun t z => ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness ((Kh k).stageMetric ((Kh k).activeStage t) t)
           η₁ C1₁ C2₁ z, W.capTubeHasNeckChart η₁)
         (fun t z => metricScalarAt ((Kh k).stageMetric ((Kh k).activeStage t) t) z)
         (fun t z => if h : aSeed k ≤ t ∧ t ≤ Tn k then
@@ -414,9 +414,9 @@ theorem htransE_of_htrans {P : OrientedThreeStage.{u}} {g : P.Metric}
       ∀ (i : Fin H.eventCount) (p' : (H.stage i.castSucc).Carrier)
         (q : (H.stage i.succ).Carrier), (H.event i).RegularCrossing p' q →
         ∀ D : (H.event i).BufferedFootprintData p' q ε C1f C2f m kk,
-        (¬ ∃ W : SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2 q,
+        (¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2 q,
           W.capTubeHasNeckChart ε) →
-        ∃ᶠ n in atTop, ¬ ∃ W : SpatialCanonicalWitness
+        ∃ᶠ n in atTop, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness
           ((H.event i).incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p', W.capTubeHasNeckChart η₁) :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
@@ -456,9 +456,9 @@ theorem htransE_of_htrans {P : OrientedThreeStage.{u}} {g : P.Metric}
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ D : ((Kh k).event (i k)).BufferedFootprintData p' q ε C1f C2f m kk,
-          (¬ ∃ W : SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2 q,
+          (¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2 q,
             W.capTubeHasNeckChart ε) →
-          ∃ᶠ n in atTop, ¬ ∃ W : SpatialCanonicalWitness
+          ∃ᶠ n in atTop, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness
             (((Kh k).event (i k)).incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p',
             W.capTubeHasNeckChart η₁ := by
   intro ind c hc _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ i _

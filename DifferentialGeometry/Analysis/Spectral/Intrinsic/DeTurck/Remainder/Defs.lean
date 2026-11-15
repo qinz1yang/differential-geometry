@@ -95,7 +95,7 @@ def smoothCcToTensorHs (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
 
 @[simp] theorem smoothCcToTensorHs_coeff (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
     (T : SmoothCcTensor g₀ 0 2)
-    (i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    (i : Parabolic.TensorSpectral.TensorEigenIdx
       (I := I) (M := M) g₀ 0 2) :
     (smoothCcToTensorHs (I := I) (M := M) g₀ σ T).coeff i =
       tensorL2Coeff (I := I) (M := M)
@@ -119,9 +119,9 @@ theorem norm_smoothCcToTensorHs_zero_le (g₀ : SmoothRiemannianMetric I M) (σ 
   exact hR
 
 theorem finiteEigenComboHs_eq (g₀ : SmoothRiemannianMetric I M)
-    (F : Finset (DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    (F : Finset (Parabolic.TensorSpectral.TensorEigenIdx
       (I := I) (M := M) g₀ 0 2))
-    (c : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    (c : Parabolic.TensorSpectral.TensorEigenIdx
       (I := I) (M := M) g₀ 0 2 → ℝ) (σ : ℝ) :
     finiteEigenComboHs (I := I) (M := M) g₀ F c σ =
       smoothCcToTensorHs (I := I) (M := M) g₀ σ

@@ -17,12 +17,12 @@ open scoped _root_.Manifold ContDiff _root_.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-  [T2Space (TangentBundle ThreeSpaceModel M)]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+  [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)]
 
 theorem exists_high_curvature_model_approximations
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (o : TangentOrientationSection M) :
     ∃ kappa : ℝ, 0 < kappa ∧ ∀ (x : ℕ → M) (t : ℕ → ℝ),
       (∀ i, t i ∈ Ico 0 T) →

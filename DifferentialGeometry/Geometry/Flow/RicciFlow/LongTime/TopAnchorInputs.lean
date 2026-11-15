@@ -23,7 +23,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
 def TopAnchorInputs (β : ℝ) (H : ℕ → RetainedCoreHistory.{u})
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon) (s : ℕ → ℝ)

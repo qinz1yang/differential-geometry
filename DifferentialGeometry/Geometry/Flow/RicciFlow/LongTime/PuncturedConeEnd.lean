@@ -23,8 +23,8 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem cone_end_of_ray_necks
-    {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-    (gL : SmoothRiemannianMetric ThreeSpaceModel M)
+    {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold Manifold.ThreeSpaceModel ∞ M]
+    (gL : SmoothRiemannianMetric Manifold.ThreeSpaceModel M)
     (hmetric : ∀ x y : M, edist x y = riemannianEDistOf gL x y)
     (hsec0 : ∀ x : M, SectionalBoundedBelowAt gL x 0)
     {ρ : ℝ} (hρ : 0 < ρ) (γ : ℝ → M)
@@ -32,7 +32,7 @@ theorem cone_end_of_ray_necks
       riemannianEDistOf gL (γ t₁) (γ t₂) = ENNReal.ofReal |t₁ - t₂|)
     (hblow : Tendsto (fun t => metricScalarAt gL (γ t)) (𝓝[<] ρ) atTop)
     {alpha : ℝ} (ha : 0 < alpha) (hsmall : alpha < 1 / 2000000)
-    {t₀ : ℝ} (ht₀ : t₀ < ρ) (hnecks : ∀ t ∈ Ico t₀ ρ, Nonempty (SpatialNeck gL alpha (γ t))) :
+    {t₀ : ℝ} (ht₀ : t₀ < ρ) (hnecks : ∀ t ∈ Ico t₀ ρ, Nonempty (Geometry.Neck.SpatialNeck gL alpha (γ t))) :
     ∃ g : C(Ico (0 : ℝ) ρ, M), (∀ t : Ico (0 : ℝ) ρ, g t = γ t) ∧
     ∃ q : UniformSpace.Completion M,
     Tendsto (fun t => (g t : UniformSpace.Completion M))
@@ -79,7 +79,7 @@ theorem cone_end_of_ray_necks
     rw [dist_edist, h, Subtype.dist_eq, Real.dist_eq, ENNReal.toReal_ofReal (abs_nonneg _)]
   let g : C(Ico (0 : ℝ) ρ, M) := ⟨fun t => γ t, hiso'.continuous⟩
   have hg : Isometry g := hiso'
-  have hsec : ∀ (x : M) (v w : TangentSpace ThreeSpaceModel x), 0 ≤ metricRm04StandardAt gL x v w w v := by
+  have hsec : ∀ (x : M) (v w : TangentSpace Manifold.ThreeSpaceModel x), 0 ≤ metricRm04StandardAt gL x v w w v := by
     intro x v w
     have h := hsec0 x v w
     simpa only [zero_mul] using h
@@ -98,7 +98,7 @@ theorem cone_end_of_ray_necks
   have huc : UniformContinuous (fun t : Ico (0 : ℝ) ρ => (g t : UniformSpace.Completion M)) :=
     (UniformSpace.Completion.uniformContinuous_coe M).comp hg.uniformContinuous
   obtain ⟨q, hq⟩ := CompleteSpace.complete (hLc.map huc)
-  have hnecks' : ∀ᶠ tau : Ico (0 : ℝ) ρ in L, Nonempty (SpatialNeck gL alpha (g tau)) := by
+  have hnecks' : ∀ᶠ tau : Ico (0 : ℝ) ρ in L, Nonempty (Geometry.Neck.SpatialNeck gL alpha (g tau)) := by
     filter_upwards [preimage_mem_comap (Ioi_mem_nhds ht₀)] with tau htau
     exact hnecks tau ⟨le_of_lt htau, tau.2.2⟩
   exact ⟨g, fun t => rfl, q, hq,

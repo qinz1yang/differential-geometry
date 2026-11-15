@@ -28,9 +28,9 @@ theorem strong_neck_of_strong_neck_on_window (Hp : DifferentialGeometry.RicciFlo
     (hStrong2 : ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier,
       ∀ hR : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x,
-      ∃ W : SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x,
         W.capTubeHasNeckChart Hp.epsilon ∧
-        ∀ nk, W.alternative = SpatialCanonicalAlternative.neck nk →
+        ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
           ∃ (U : TopologicalSpace.Opens s.stage.Carrier) (hxU : x ∈ U)
             (a : Icc (0 : ℝ) s.history.horizon)
             (E : RegularOpenBackwardTraceWithCrossings s.history (s.history.activeStage a) U)
@@ -52,9 +52,9 @@ theorem strong_neck_of_strong_neck_on_window (Hp : DifferentialGeometry.RicciFlo
     ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier,
       ∀ hR : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x,
-      ∃ W : SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x,
         W.capTubeHasNeckChart Hp.epsilon ∧
-        ∀ nk, W.alternative = SpatialCanonicalAlternative.neck nk →
+        ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
           ∃ (U : TopologicalSpace.Opens s.stage.Carrier) (hxU : x ∈ U)
             (S : SolutionOn (I := ThreeModel) (M := U)
               (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time

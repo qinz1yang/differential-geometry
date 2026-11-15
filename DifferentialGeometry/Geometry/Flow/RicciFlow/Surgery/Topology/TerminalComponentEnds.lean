@@ -21,9 +21,9 @@ theorem exists_smooth_saved_end_decomposition_on_noncompact_component :
       δ ≤ η → 26000 * δ ≤ ε → 0 ≤ A → 1 ≤ C →
       ∀ y : D.slab.terminalRegularOpen, metricScalarAt D.terminal.metric y ≤ A →
         ¬ IsCompact (connectedComponent y) →
-      let U := connectedComponentOpen (I := ThreeSpaceModel) y
+      let U := connectedComponentOpen (I := Topology.Manifold.ThreeSpaceModel) y
       let g := D.terminal.metric.restrictOpen U
-      ∀ (ι : Type v) [Finite ι] (point : ι → U) (neck : ∀ i, SpatialNeck g δ (point i))
+      ∀ (ι : Type v) [Finite ι] (point : ι → U) (neck : ∀ i, Geometry.Neck.SpatialNeck g δ (point i))
         (level : ι → ℝ) (W : Set U),
         IsCompact W → closure (interior W) = W →
         {x : U | metricScalarAt g x ≤ C * A} ⊆ interior W →
@@ -36,29 +36,29 @@ theorem exists_smooth_saved_end_decomposition_on_noncompact_component :
         frontier W = ⋃ i, range (fun z : Sphere 2 => (neck i).map (z, level i)) →
         (∀ V : Set U, W ⊆ V → ∀ x : U, x ∉ interior V →
           C * A < metricScalarAt g x ∧
-          ∀ (p : U) (nk : SpatialNeck g δ p) (z : Sphere 2) (level : ℝ),
+          ∀ (p : U) (nk : Geometry.Neck.SpatialNeck g δ p) (z : Sphere 2) (level : ℝ),
             |level| ≤ 4 → nk.map (z, level) = x →
-            Nonempty (SpatialNeck g δ x) ∨
-            ∃ K : CompactDomain U, Nonempty (CapCore K.carrier) ∧
+            Nonempty (Geometry.Neck.SpatialNeck g δ x) ∨
+            ∃ K : Geometry.Neck.CompactDomain U, Nonempty (Geometry.Neck.CapCore K.carrier) ∧
               nk.map '' (univ ×ˢ Icc (-4 : ℝ) 4) ⊆ interior K.carrier ∧
               (∀ w ∈ K.carrier, A < metricScalarAt g w ∧
                 metricScalarAt g x / C < metricScalarAt g w ∧
                 metricScalarAt g w < C * metricScalarAt g x)) →
-        ∃ (K : Set U) (m : ℕ) (origin : Fin m → ι) (Θ : Fin m → Cylinder → U)
+        ∃ (K : Set U) (m : ℕ) (origin : Fin m → ι) (Θ : Fin m → Geometry.Neck.Cylinder → U)
           (charts : ChartedSpace (EuclideanHalfSpace 3) K)
-          (collar : ∀ i, SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun z => Θ i (z, 0))),
+          (collar : ∀ i, SmoothTwoSidedCollar SphereModel Topology.Manifold.ThreeSpaceModel (fun z => Θ i (z, 0))),
           W ⊆ K ∧ IsCompact K ∧ IsConnected K ∧ closure (interior K) = K ∧ 0 < m ∧
           Function.Injective origin ∧ frontier K ⊆ frontier W ∧
           (∀ i z, Θ i (z, 0) = (neck (origin i)).map (z, level (origin i))) ∧
           {x : U | metricScalarAt g x ≤ A} ⊆ interior K ∧
           {x : U | metricScalarAt g x ≤ ((D.parameters.protectedRadius D.endTime)^2)⁻¹}
             ⊆ interior K ∧
-          (∀ i, ContMDiffOn Geometry.Neck.CylinderModel ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
+          (∀ i, ContMDiffOn Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
             InjOn (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
             IsProperMap (fun z : Sphere 2 × ℝ≥0 => Θ i (z.1, z.2.val)) ∧
-            (let V : TopologicalSpace.Opens Cylinder :=
+            (let V : TopologicalSpace.Opens Geometry.Neck.Cylinder :=
               ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-             IsSmoothEmbedding Geometry.Neck.CylinderModel ThreeSpaceModel ∞ (fun z : V => Θ i z)) ∧
+             IsSmoothEmbedding Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel ∞ (fun z : V => Θ i z)) ∧
             Θ i '' (univ ×ˢ Ici (0 : ℝ)) ∩ K = range (fun z => Θ i (z, 0)) ∧
             (∀ B : ℝ, ∃ T : ℝ≥0, ∀ (z : Sphere 2) (t : ℝ≥0),
               T ≤ t → B < metricScalarAt g (Θ i (z, t.val))) ∧
@@ -73,7 +73,7 @@ theorem exists_smooth_saved_end_decomposition_on_noncompact_component :
           K ∪ (⋃ i, Θ i '' (univ ×ˢ Ici (0 : ℝ))) = univ ∧
           (let _ := charts
            IsManifold (𝓡∂ 3) ∞ K ∧
-             IsSmoothEmbedding (𝓡∂ 3) ThreeSpaceModel ∞ (Subtype.val : K → U) ∧
+             IsSmoothEmbedding (𝓡∂ 3) Topology.Manifold.ThreeSpaceModel ∞ (Subtype.val : K → U) ∧
              (∀ x : K, (𝓡∂ 3).IsBoundaryPoint x ↔ x.val ∈ frontier K) ∧
              (∀ x : K, (𝓡∂ 3).IsInteriorPoint x ↔ x.val ∈ interior K) ∧
              Subtype.val '' ((𝓡∂ 3).boundary K) = frontier K ∧
@@ -90,7 +90,7 @@ theorem exists_smooth_saved_end_decomposition_on_noncompact_component :
   refine ⟨η, hη, ?_⟩
   intro D δ ε A C Λ hδη hδε hA hC y hy hnoncompact U g ι _ point neck level W
     hW hreg hlow hprotected hupper hlevel hpair hfront hexterior
-  let _ : ConnectedSpace U := connectedComponentOpen_connectedSpace (I := ThreeSpaceModel) y
+  let _ : ConnectedSpace U := connectedComponentOpen_connectedSpace (I := Topology.Manifold.ThreeSpaceModel) y
   let _ : NoncompactSpace U :=
     ⟨fun hcompact => hnoncompact (isCompact_iff_isCompact_univ.mpr hcompact)⟩
   have hclosed : IsClosed (U : Set D.slab.terminalRegularOpen) := isClosed_connectedComponent
@@ -108,10 +108,10 @@ theorem exists_smooth_saved_end_decomposition_on_noncompact_component :
     refine ⟨⟨y, mem_connectedComponent⟩, ?_⟩
     change metricScalarAt (D.terminal.metric.restrictOpen U) ⟨y, mem_connectedComponent⟩ ≤ A
     simpa only [DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_restrictOpen] using hy
-  have hmodels (p : U) (nk : SpatialNeck g δ p) (s : ℝ) (hs : |s| ≤ 4)
+  have hmodels (p : U) (nk : Geometry.Neck.SpatialNeck g δ p) (s : ℝ) (hs : |s| ≤ 4)
       (hout : nk.map (nk.center, s) ∉ interior W) :
-      Nonempty (SpatialNeck g δ (nk.map (nk.center, s))) ∨
-      ∃ V : CompactDomain U, Nonempty (CapCore V.carrier) ∧
+      Nonempty (Geometry.Neck.SpatialNeck g δ (nk.map (nk.center, s))) ∨
+      ∃ V : Geometry.Neck.CompactDomain U, Nonempty (Geometry.Neck.CapCore V.carrier) ∧
         range (fun z : Sphere 2 => nk.map (z, s)) ⊆ interior V.carrier ∧
         ∀ a ∈ V.carrier, A < metricScalarAt g a := by
     rcases (hexterior W subset_rfl _ hout).2 p nk nk.center s hs rfl with hn | hc

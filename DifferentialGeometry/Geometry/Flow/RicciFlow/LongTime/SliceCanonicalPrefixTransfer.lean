@@ -32,7 +32,7 @@ theorem canonical_prefix_core {F : DifferentialGeometry.RicciFlow.Surgery.RawSur
         metricScalarAt ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage
           (restrictTime (sliceTowerHistory s) (sliceTowerTime s) v))
           (restrictTime (sliceTowerHistory s) (sliceTowerTime s) v)) x →
-      Nonempty (SpatialCanonicalWitness ((sliceTowerHistory s).stageMetric
+      Nonempty (Geometry.Neck.SpatialCanonicalWitness ((sliceTowerHistory s).stageMetric
         ((sliceTowerHistory s).activeStage
           (restrictTime (sliceTowerHistory s) (sliceTowerTime s) v))
         (restrictTime (sliceTowerHistory s) (sliceTowerTime s) v))
@@ -46,7 +46,7 @@ theorem canonical_prefix_core {F : DifferentialGeometry.RicciFlow.Surgery.RawSur
     N.restrict_sliceMetric cut v
   exact stageMetric_transport hst hm
     (fun Q m => ∀ x : Q.Carrier, (Hp.parameters.neckRadius v ^ 2)⁻¹ < metricScalarAt m x →
-      Nonempty (SpatialCanonicalWitness m Hp.epsilon Hp.C1 Hp.C2 x))
+      Nonempty (Geometry.Neck.SpatialCanonicalWitness m Hp.epsilon Hp.C1 Hp.C2 x))
     (slice_canonical Hp s v)
 
 theorem canonical_prefix {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
@@ -56,7 +56,7 @@ theorem canonical_prefix {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery 
       (Hp.parameters.neckRadius v ^ 2)⁻¹ <
         metricScalarAt ((sliceTowerHistory s).stageMetric
           ((sliceTowerHistory s).activeStage v) v) x →
-      Nonempty (SpatialCanonicalWitness ((sliceTowerHistory s).stageMetric
+      Nonempty (Geometry.Neck.SpatialCanonicalWitness ((sliceTowerHistory s).stageMetric
         ((sliceTowerHistory s).activeStage v) v) Hp.epsilon Hp.C1 Hp.C2 x) := by
   obtain ⟨v1, h0, h1⟩ := v
   exact canonical_prefix_core Hp s ⟨v1, h0, hvs⟩

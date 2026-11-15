@@ -274,7 +274,7 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable_kappaC
           ((Hs n).activeStage_mono hvt) x,
           qs n < metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage v) v)
             (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) →
-          ∃ Wt : SpatialCanonicalWitness ((Hs n).stageMetric ((Hs n).activeStage v) v) ε C1s C2s
+          ∃ Wt : Geometry.Neck.SpatialCanonicalWitness ((Hs n).stageMetric ((Hs n).activeStage v) v) ε C1s C2s
               (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)),
             Wt.capTubeHasNeckChart ε)
     {Ctime : ℝ≥0} {Cq : ℝ} {qcan : ℕ → ℝ} (hqcan : ∀ n, qcan n ≤ Cq * R n)
@@ -353,7 +353,7 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable_kappaC
           (Filter.eventually_map.mpr hKev))) hPhi
       (fun D T hD hT => hσ.tendsto_atTop.eventually (hpinch D T hD hT))
   let _ : ConnectedSpace P.M := hconn
-  obtain ⟨hVmono, hVcover⟩ := monotone_and_cover_of_riemannianBallOf_eq hconn hV
+  obtain ⟨hVmono, hVcover⟩ := Geometry.Neck.monotone_and_cover_of_riemannianBallOf_eq hconn hV
   obtain ⟨Gl, hGlsol, hGlres⟩ :=
     exists_openClosed_solution_of_compatible_open_cover_of_depth_schedule hT V hVmono hVcover
       Gloc hGsol hGcompat
@@ -571,7 +571,7 @@ theorem exists_subseq_forall_depthExtendable_kappaC
           ((Hs n).activeStage_mono hvt) x,
           qs n < metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage v) v)
             (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) →
-          ∃ Wt : SpatialCanonicalWitness ((Hs n).stageMetric ((Hs n).activeStage v) v) ε C1s C2s
+          ∃ Wt : Geometry.Neck.SpatialCanonicalWitness ((Hs n).stageMetric ((Hs n).activeStage v) v) ε C1s C2s
               (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)),
             Wt.capTubeHasNeckChart ε)
     {Ctime : ℝ≥0} {Cq : ℝ} {qcan : ℕ → ℝ} (hqcan : ∀ n, qcan n ≤ Cq * R n)
@@ -656,7 +656,7 @@ theorem exists_subseq_forall_depthExtendable_kappaC
         ((Hs n).activeStage_mono hvt) x,
         qs n < metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage v) v)
           (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) →
-        ∃ Wt : SpatialCanonicalWitness ((Hs n).stageMetric ((Hs n).activeStage v) v) ε C1s C2s
+        ∃ Wt : Geometry.Neck.SpatialCanonicalWitness ((Hs n).stageMetric ((Hs n).activeStage v) v) ε C1s C2s
             (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)),
           Wt.capTubeHasNeckChart ε := fun k => by
     obtain ⟨K, hK, hev⟩ := htr2 k

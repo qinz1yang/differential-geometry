@@ -23,7 +23,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
 theorem eventually_map_shift {P : ℕ → Prop} (N : ℕ) {φ : ℕ → ℕ} (hφ : StrictMono φ) :
     (∀ᶠ n in map φ atTop, P n) ↔ ∀ᶠ k in map (fun m => φ (m + N) - N) atTop, P (k + N) := by

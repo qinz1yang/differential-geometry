@@ -34,7 +34,7 @@ theorem TerminalLimitMetric.exists_neck_chain_along_minimizer
     ∃ u v : ℝ, 0 < u ∧ u < v ∧ v < ell ∧
       metricScalarAt L.metric (gamma u) = A ∧ metricScalarAt L.metric (gamma v) = B ∧
       (∀ t ∈ Icc u v, A ≤ metricScalarAt L.metric (gamma t) ∧ metricScalarAt L.metric (gamma t) ≤ B) ∧
-      ∃ neck : ∀ x ∈ gamma '' Icc u v, SpatialNeck L.metric α x,
+      ∃ neck : ∀ x ∈ gamma '' Icc u v, Geometry.Neck.SpatialNeck L.metric α x,
       (∃ (rho : ℝ≥0) (_ : 0 < rho) (S : Set G.terminalRegularOpen)
           (hSC : S ⊆ gamma '' Icc u v),
         S.Finite ∧ gamma u ∈ S ∧ gamma v ∈ S ∧
@@ -61,7 +61,7 @@ theorem TerminalLimitMetric.exists_neck_chain_along_minimizer
   have hlast : B < metricScalarAt L.metric (gamma ell) := by nlinarith
   obtain ⟨u, v, hu, huv, hv, hRu, hRv, hband⟩ :=
     ContinuousOn.exists_interval_between_levels hell hscalarContinuous hzero hAB hlast
-  have hnecks : ∀ x ∈ gamma '' Icc u v, Nonempty (SpatialNeck L.metric α x) := by
+  have hnecks : ∀ x ∈ gamma '' Icc u v, Nonempty (Geometry.Neck.SpatialNeck L.metric α x) := by
     rintro x ⟨t, ht, rfl⟩
     have ht0 : 0 < t := hu.trans_le ht.1
     have htell : t < ell := ht.2.trans_lt hv
@@ -70,7 +70,7 @@ theorem TerminalLimitMetric.exists_neck_chain_along_minimizer
       (hcanonical t ⟨ht0, htell⟩) (hAq.trans_le (hband t ht).1)
       (hbase.trans_le (hband t ht).1)
       ((mul_le_mul_of_nonneg_left (hband t ht).2 (by linarith : 0 ≤ 2 * C2)).trans hend)
-  let neck : ∀ x ∈ gamma '' Icc u v, SpatialNeck L.metric α x :=
+  let neck : ∀ x ∈ gamma '' Icc u v, Geometry.Neck.SpatialNeck L.metric α x :=
     fun x hx => Classical.choice (hnecks x hx)
   have hpre : IsPreconnected (gamma '' Icc u v) := isPreconnected_Icc.image gamma
     (hcontinuous.mono (Icc_subset_Icc hu.le hv.le))
@@ -85,12 +85,12 @@ theorem TerminalLimitMetric.exists_neck_chain_along_minimizer
       subst x
       exact ⟨v, ⟨huv.le, le_rfl⟩, rfl⟩
   obtain ⟨rho, hrho, S, hSC, hendsS, hS, hsep, hcover, _⟩ :=
-    exists_finite_connected_spatial_neck_cover_containing L.metric hcompact hpre
+    Geometry.Neck.exists_finite_connected_spatial_neck_cover_containing L.metric hcompact hpre
       (Set.toFinite {gamma u, gamma v}) hends neck
   let left : gamma '' Icc u v := ⟨gamma u, u, ⟨le_rfl, huv.le⟩, rfl⟩
   let right : gamma '' Icc u v := ⟨gamma v, v, ⟨huv.le, le_rfl⟩, rfl⟩
   obtain ⟨n, hn, p, hp0, hpn, hinj, hmeet, hdisj⟩ :=
-    exists_long_spatial_neck_chain_of_scalar_ratio hpre neck hα left right N (by
+    Geometry.Neck.exists_long_spatial_neck_chain_of_scalar_ratio hpre neck hα left right N (by
       change (2 : ℝ) ^ N * metricScalarAt L.metric (gamma u) ≤ metricScalarAt L.metric (gamma v)
       rw [hRu, hRv]
       exact hratio)
@@ -121,7 +121,7 @@ theorem exists_eventually_neck_chains_along_scalar_escape
     ∃ u v : ℝ, 0 < u ∧ u < v ∧ v < (ell i) ∧
       metricScalarAt (L i).metric ((gamma i) u) = (A i) ∧ metricScalarAt (L i).metric ((gamma i) v) = (B i) ∧
       (∀ t ∈ Icc u v, (A i) ≤ metricScalarAt (L i).metric ((gamma i) t) ∧ metricScalarAt (L i).metric ((gamma i) t) ≤ (B i)) ∧
-      ∃ neck : ∀ x ∈ (gamma i) '' Icc u v, SpatialNeck (L i).metric α x,
+      ∃ neck : ∀ x ∈ (gamma i) '' Icc u v, Geometry.Neck.SpatialNeck (L i).metric α x,
       (∃ (rho : ℝ≥0) (_ : 0 < rho) (S : Set (G i).terminalRegularOpen)
           (hSC : S ⊆ (gamma i) '' Icc u v),
         S.Finite ∧ (gamma i) u ∈ S ∧ (gamma i) v ∈ S ∧

@@ -56,9 +56,9 @@ theorem hasEventualDerivativeBounds_of_canonical_neighborhoods_and_frontier_coll
     (hStrong : ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier,
       ∀ hR : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x,
-      ∃ W : SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x,
         W.capTubeHasNeckChart Hp.epsilon ∧
-        ∀ nk, W.alternative = SpatialCanonicalAlternative.neck nk →
+        ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
           ∃ (U : TopologicalSpace.Opens s.stage.Carrier) (hxU : x ∈ U)
             (S : SolutionOn (I := ThreeModel) (M := U)
               (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
@@ -69,7 +69,7 @@ theorem hasEventualDerivativeBounds_of_canonical_neighborhoods_and_frontier_coll
     (hprof : Hp.parameters.modelAccuracy ≤ (hscale_of_prof.{u}).choose ∧
       2 ≤ Hp.parameters.modelOrder ∧ StandardCap.transitionEnd + 1 ≤ Hp.parameters.modelRadius)
     (heps : 13000 * (13000 * Hp.epsilon) ≤
-      min (neckModelTolerance ((1 / 4000000 : ℝ) / 26000)) (((1 / 4000000 : ℝ) / 26000) / 64))
+      min (Geometry.Neck.neckModelTolerance ((1 / 4000000 : ℝ) / 26000)) (((1 / 4000000 : ℝ) / 26000) / 64))
     (hU : ∀ σ ℓ wst : ℝ, 0 < σ → σ ≤ 1 → 0 < ℓ → 0 < wst →
       ∃ B c C₀ b₀ T₀ : ℝ, 0 < B ∧ 0 < c ∧ c ≤ ℓ ∧ 1 ≤ C₀ ∧ 0 < b₀ ∧ 0 < T₀ ∧
       ∀ s : RegularSlice F.observation, let N := sliceTowerHistory s;

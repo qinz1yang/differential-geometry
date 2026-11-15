@@ -199,7 +199,7 @@ theorem scalar_escape_of_local_curvature_derivative_bound_with_model_bounds
     dsimp only [Qbase]
     nlinarith only [hmul]
   have hbase : ∀ᶠ i in atTop,
-      ∃ W : SpatialCanonicalWitness (metric i) ε C1 C2 (anchor i),
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness (metric i) ε C1 C2 (anchor i),
         W.capTubeHasNeckChart ε ∧ ∃ y ∈ connectedComponent (anchor i),
           C2 * metricScalarAt (metric i) y < metricScalarAt (metric i) (anchor i) := by
     filter_upwards [htlim.eventually_ge_atTop Tb] with i hi

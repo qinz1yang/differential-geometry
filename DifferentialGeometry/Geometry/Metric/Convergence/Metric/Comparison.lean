@@ -35,7 +35,6 @@ open _root_.Bundle Filter _root_.Manifold Set
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -44,33 +43,33 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N M : Type*}
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+  [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
 
 private local instance staticComparisonOne {P : Type*} [TopologicalSpace P]
     [ChartedSpace H P] [IsManifold I ∞ P] : IsManifold I 1 P :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem exists_metricComparisonOn_of_pullback_close
-    (h : SmoothRiemannianMetric I N) (g : SmoothRiemannianMetric ThreeSpaceModel M)
+    (h : SmoothRiemannianMetric I N) (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
     (F : N → M) (U : TopologicalSpace.Opens N)
     (G : SmoothRiemannianMetric I U)
     (hG : ∀ x : U, ∀ v w : TangentSpace I x,
-      G.inner x v w = g.inner (F x) (mfderiv I ThreeSpaceModel F (x : N) v)
-        (mfderiv I ThreeSpaceModel F (x : N) w))
+      G.inner x v w = g.inner (F x) (mfderiv I Topology.Manifold.ThreeSpaceModel F (x : N) v)
+        (mfderiv I Topology.Manifold.ThreeSpaceModel F (x : N) w))
     (K : Set N) (hK : IsCompact K) (hKU : K ⊆ U)
     (order : ℕ) {eps : ℝ} (heps : 0 ≤ eps)
     (hbound : ∀ x : U, (x : N) ∈ K → ∀ a : ℕ, a ≤ order →
       metricDerivNorm a G
         (h.restrictOpen U) (h.restrictOpen U) x ≤ eps)
     (times : Set ℝ) :
-    Nonempty (MetricComparisonOn (fun _ => h) (fun _ => g) F K times order eps) := by
+    Nonempty (Comparison.MetricComparisonOn (fun _ => h) (fun _ => g) F K times order eps) := by
   let H := h.restrictOpen U
   obtain ⟨chi, hchi, _hcompact, hone, hsupp, _hrange⟩ :=
     DifferentialGeometry.Analysis.exists_mfd_bump (I := I) hK U.isOpen hKU
   obtain ⟨P, hP, _hout⟩ := exists_tensor_bump_extension U 2 (metricTensorField G)
     chi hchi hsupp
   have hPvalue (x : N) (hx : x ∈ K) (v : Fin 2 → TangentSpace I x) :
-      P x v = g.inner (F x) (mfderiv I ThreeSpaceModel F x (v 0)) (mfderiv I ThreeSpaceModel F x (v 1)) := by
+      P x v = g.inner (F x) (mfderiv I Topology.Manifold.ThreeSpaceModel F x (v 0)) (mfderiv I Topology.Manifold.ThreeSpaceModel F x (v 1)) := by
     rw [hP x (hKU hx), show chi x = 1 from subset_of_mem_nhdsSet hone hx, one_mul]
     exact hG ⟨x, hKU hx⟩ (v 0) (v 1)
   have hclose (a : ℕ) (ha : a ≤ order) (x : N) (hx : x ∈ K) :

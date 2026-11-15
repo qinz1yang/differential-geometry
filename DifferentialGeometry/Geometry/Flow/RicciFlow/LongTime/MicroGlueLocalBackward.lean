@@ -167,7 +167,7 @@ theorem exists_local_backward_limit_of_local_volume_test
               ((H i).stage (Fin.last (H i).eventCount))).metric z b))
     {eps C1 C2 : ℝ}
     (hW : ∀ i y, q i < (A i).flow.scalar (time i) y →
-      ∃ W : SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     {f : ℕ → ℕ} (hf : StrictMono f) (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (F : PointedRiemannianConvergenceMaps
@@ -431,7 +431,7 @@ theorem terminal_slab_punctured_cone_end_exclusion_local
               ((H i).stage (Fin.last (H i).eventCount))).metric z b))
     {eps C1 C2 : ℝ}
     (hW : ∀ i y, q i < (A i).flow.scalar (time i) y →
-      ∃ W : SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     {f : ℕ → ℕ} (hf : StrictMono f) (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (F : PointedRiemannianConvergenceMaps

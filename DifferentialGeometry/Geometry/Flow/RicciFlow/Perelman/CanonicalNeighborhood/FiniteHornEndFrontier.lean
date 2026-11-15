@@ -23,21 +23,21 @@ attribute [local instance] CheegerGromovLimit.metricSpace CheegerGromovLimit.cha
   CheegerGromovLimit.smooth CheegerGromovLimit.sigmaCompact
 
 noncomputable def _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornScaleRadii {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-    [IsManifold ThreeSpaceModel ∞ W] {g : SmoothRiemannianMetric ThreeSpaceModel W}
+    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
     (H : FiniteHorn g) : ℕ → ℝ :=
   fun i => min (H.axial.length / 2) ((i : ℝ) + 1)⁻¹
 
 open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornScaleRadii_mem {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-    [IsManifold ThreeSpaceModel ∞ W] {g : SmoothRiemannianMetric ThreeSpaceModel W}
+    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
     (H : FiniteHorn g) (i : ℕ) : hornScaleRadii H i ∈ Set.Ioc 0 H.axial.length := by
   have hhalf : 0 < H.axial.length / 2 := half_pos H.axial.length_pos
   have hpos : 0 < ((i : ℝ) + 1)⁻¹ := inv_pos.mpr (by positivity)
   exact ⟨lt_min hhalf hpos, (min_le_left _ _).trans (by linarith [H.axial.length_pos])⟩
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornScaleRadii_tendsto_zero {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-    [IsManifold ThreeSpaceModel ∞ W] {g : SmoothRiemannianMetric ThreeSpaceModel W}
+    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
     (H : FiniteHorn g) : Filter.Tendsto (hornScaleRadii H) Filter.atTop (nhds 0) := by
   have hhalf : 0 ≤ H.axial.length / 2 := (half_pos H.axial.length_pos).le
   have hrec : Filter.Tendsto (fun i : ℕ => ((i : ℝ) + 1)⁻¹) Filter.atTop (nhds 0) := by
@@ -80,11 +80,11 @@ theorem finiteHorn_frontiers_of_hornOnLimit {X : FlowSequence.{u}} {L : CheegerG
 
 theorem nonempty_hornOnLimit_of_collarDepthFrontiers {X : FlowSequence.{u}}
     {L : CheegerGromovLimit X} {H₀ : ℝ}
-    (hnet : ∀ (g : SmoothRiemannianMetric ThreeSpaceModel L.space) (H : FiniteHorn g),
+    (hnet : ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ScaleDirectionNet g H)
-    (hsep : ∀ (g : SmoothRiemannianMetric ThreeSpaceModel L.space) (H : FiniteHorn g),
+    (hsep : ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ScaleSeparatedEndRays g H)
-    (hcone : ∀ (g : SmoothRiemannianMetric ThreeSpaceModel L.space) (H : FiniteHorn g),
+    (hcone : ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth →
       ∀ (angles : EndAngles H) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ),
         (∀ i, d i ∈ Set.Ioc 0 ray.length) → Filter.Tendsto d Filter.atTop (nhds 0) →
@@ -175,8 +175,8 @@ def _root_.DifferentialGeometry.Geometry.Neck.ScalarBoundedAbove {E : Type*} [No
   ∃ C : ℝ, ∀ x : M, metricScalarAt g x ≤ C
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.not_nonempty_finiteHorn_of_scalarBoundedAbove {W : Type u} [MetricSpace W]
-    [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
-    {g : SmoothRiemannianMetric ThreeSpaceModel W} (h : ScalarBoundedAbove g) :
+    [ChartedSpace ThreeSpace W] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (h : ScalarBoundedAbove g) :
     ¬ Nonempty (FiniteHorn g) := by
   rintro ⟨H⟩
   obtain ⟨C, hC⟩ := h
@@ -188,16 +188,16 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.not_nonempty_finiteHorn_of_sca
   linarith
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.scalarBoundedAbove_of_ricciTensor_eq_zero {W : Type u} [MetricSpace W]
-    [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
-    {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (hric : ∀ x (v w : TangentSpace ThreeSpaceModel x), ricciTensor g x v w = 0) :
+    [ChartedSpace ThreeSpace W] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
+    (hric : ∀ x (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x), ricciTensor g x v w = 0) :
     ScalarBoundedAbove g :=
   ⟨0, fun x => by
     rw [metricScalarAt_eq_zero_of_ricciTensor_eq_zero g x (hric x)]⟩
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.not_nonempty_finiteHorn_of_compactSpace {W : Type u} [MetricSpace W]
-    [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W] [CompactSpace W]
-    {g : SmoothRiemannianMetric ThreeSpaceModel W} : ¬ Nonempty (FiniteHorn g) := by
+    [ChartedSpace ThreeSpace W] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [CompactSpace W]
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} : ¬ Nonempty (FiniteHorn g) := by
   rintro ⟨H⟩
   obtain ⟨d, hd, -, htail⟩ := H.cofinal_axial 0
   have hne : (Set.univ : Set W).Nonempty := ⟨H.axial.point (d / 2), Set.mem_univ _⟩

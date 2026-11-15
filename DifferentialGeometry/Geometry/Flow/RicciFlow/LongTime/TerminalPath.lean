@@ -86,7 +86,7 @@ theorem incoming_path_estimate {P : OrientedThreeStage.{u}} {a b : ℝ}
       have hrm := hRm t ⟨ht.1, htb⟩ (γ z).val hball
       change Real.sqrt (normSq0S (S.base.metric t) (γ z) 4
         (metricRm04At (S.base.metric t) (γ z))) ≤ K
-      rw [heq, Perelman.CanonicalNeighborhood.FiniteHorn.rmNormSq_restrictOpen]
+      rw [heq, Geometry.Neck.rmNormSq_restrictOpen]
       exact hrm
     · subst t
       change Real.sqrt (normSq0S (S.base.metric b) (γ z) 4
@@ -105,6 +105,6 @@ theorem incoming_path_estimate {P : OrientedThreeStage.{u}} {a b : ℝ}
   have h := hcurv z hz
   change Real.sqrt (normSq0S (S.base.metric t) (γ z) 4
     (metricRm04At (S.base.metric t) (γ z))) ≤ K at h
-  rwa [heq, Perelman.CanonicalNeighborhood.FiniteHorn.rmNormSq_restrictOpen] at h
+  rwa [heq, Geometry.Neck.rmNormSq_restrictOpen] at h
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -22,7 +22,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 def _root_.DifferentialGeometry.Geometry.EndRay.EventuallyEqual
     {E : UniformSpace.Completion W} (a b : DifferentialGeometry.Geometry.EndRay E) : Prop :=
@@ -30,7 +30,7 @@ def _root_.DifferentialGeometry.Geometry.EndRay.EventuallyEqual
     ∀ s ∈ Set.Ioc 0 d, a.point s = b.point s
 
 structure GlobalNeckTube (W : Type u) [MetricSpace W] [ChartedSpace ThreeSpace W] where
-  map : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder W ∞
+  map : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder W ∞
   source_eq : map.source = Set.univ ×ˢ Set.Ioo (0 : ℝ) 1
   target_eq : map.target = Set.univ
 
@@ -38,7 +38,7 @@ namespace GlobalNeckTube
 
 def height (T : GlobalNeckTube W) (x : W) : ℝ := (T.map.symm x).2
 
-omit [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
+omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
 theorem continuous_height (T : GlobalNeckTube W) : Continuous T.height := by
   have h : Continuous (T.map.symm : W → Cylinder) := by
     rw [← continuousOn_univ]
@@ -46,7 +46,7 @@ theorem continuous_height (T : GlobalNeckTube W) : Continuous T.height := by
     simpa only [T.target_eq] using T.map.contMDiffOn_invFun.continuousOn
   exact continuous_snd.comp h
 
-omit [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
+omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
 theorem height_mem (T : GlobalNeckTube W) (x : W) : T.height x ∈ Set.Ioo (0 : ℝ) 1 := by
   have hx : x ∈ T.map.target := by rw [T.target_eq]; trivial
   have h := T.map.toPartialEquiv.map_target hx
@@ -56,7 +56,7 @@ theorem height_mem (T : GlobalNeckTube W) (x : W) : T.height x ∈ Set.Ioo (0 : 
 def sectionSet (T : GlobalNeckTube W) (q : ℝ) : Set W :=
   T.map '' (Set.univ ×ˢ ({q} : Set ℝ))
 
-omit [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
+omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
 theorem mem_sectionSet_iff (T : GlobalNeckTube W) {q : ℝ} (hq : q ∈ Set.Ioo (0 : ℝ) 1)
     (x : W) : x ∈ T.sectionSet q ↔ T.height x = q := by
   constructor
@@ -72,7 +72,7 @@ theorem mem_sectionSet_iff (T : GlobalNeckTube W) {q : ℝ} (hq : q ∈ Set.Ioo 
     refine ⟨T.map.symm x, ⟨Set.mem_univ _, hx⟩, ?_⟩
     exact T.map.right_inv' (by rw [T.target_eq]; trivial)
 
-omit [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
+omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
 theorem isCompact_slab (T : GlobalNeckTube W) {a b : ℝ} (ha : 0 < a) (hb : b < 1) :
     IsCompact (T.map '' (Set.univ ×ˢ Set.Icc a b)) := by
   apply ((isCompact_univ : IsCompact (Set.univ : Set (Sphere 2))).prod isCompact_Icc).image_of_continuousOn
@@ -81,7 +81,7 @@ theorem isCompact_slab (T : GlobalNeckTube W) {a b : ℝ} (ha : 0 < a) (hb : b <
   rw [T.source_eq]
   exact ⟨Set.mem_univ _, ha.trans_le hx.2.1, hx.2.2.trans_lt hb⟩
 
-omit [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
+omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
 theorem path_meets_section (T : GlobalNeckTube W) {q : ℝ}
     (hq : q ∈ Set.Ioo (0 : ℝ) 1) (c : ℝ → W)
     (hc : ContinuousOn c (Set.Icc (0 : ℝ) 1))
@@ -93,7 +93,7 @@ theorem path_meets_section (T : GlobalNeckTube W) {q : ℝ}
     ⟨hstart.le, hend.le⟩
   exact ⟨s, hs, (T.mem_sectionSet_iff hq (c s)).2 hsq⟩
 
-omit [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
+omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
 theorem range_sectionMap (T : GlobalNeckTube W) (q : ℝ) :
     Set.range (fun p : Sphere 2 => T.map (p, q)) = T.sectionSet q := by
   ext x
@@ -107,7 +107,7 @@ theorem range_sectionMap (T : GlobalNeckTube W) (q : ℝ) :
 end GlobalNeckTube
 
 structure GlobalNeckCrossSection
-    (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder W ∞) (subend : ℕ → Set W)
+    (F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder W ∞) (subend : ℕ → Set W)
     (axis : ℝ → W) (axisLength : ℝ) where
   tube : GlobalNeckTube W
   center_eq : ∀ p : Sphere 2, tube.map (p, 1 / 2) = F (p, 0)
@@ -116,9 +116,9 @@ structure GlobalNeckCrossSection
   crossing_mem : crossingParameter ∈ Set.Ioc 0 axisLength
   axis_crosses : ∃ p : Sphere 2, F (p, 0) = axis crossingParameter
 
-omit [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
+omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
 theorem GlobalNeckCrossSection.path_meets_center
-    {F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder W ∞} {subend : ℕ → Set W}
+    {F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder W ∞} {subend : ℕ → Set W}
     {axis : ℝ → W} {axisLength : ℝ}
     (G : GlobalNeckCrossSection F subend axis axisLength) (c : ℝ → W)
     (hc : ContinuousOn c (Set.Icc (0 : ℝ) 1))
@@ -131,8 +131,8 @@ theorem GlobalNeckCrossSection.path_meets_center
     ((congrArg G.tube.map hpair).trans heq)⟩
 
 structure FiniteHorn
-    (g : SmoothRiemannianMetric ThreeSpaceModel W) where
-  intrinsic : ∀ x y : W, dist x y = metricDistance g x y
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) where
+  intrinsic : ∀ x y : W, dist x y = Metric.metricDistance g x y
   endpoint : UniformSpace.Completion W
   endpoint_missing : ∀ x : W, (x : UniformSpace.Completion W) ≠ endpoint
   axial : EndRay endpoint
@@ -174,12 +174,12 @@ structure FiniteHorn
   collar_depth_pos : 0 < collarDepth
   cylindrical_tail : ∃ i,
     ∀ x ∈ subend i, ∃ (cyl : CylinderReference)
-      (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder W ∞) (p : Sphere 2),
+      (F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder W ∞) (p : Sphere 2),
       F (p, 0) = x ∧
       Nonempty (GlobalNeckCrossSection F subend axial.point axial.length) ∧
       Set.univ ×ˢ Set.Icc (-collarDepth) collarDepth ⊆ F.source ∧
       ∃ hQ : 0 < metricScalarAt g x,
-        Nonempty (MetricComparisonOn (fun _ => cyl.metric 0)
+        Nonempty (Metric.Comparison.MetricComparisonOn (fun _ => cyl.metric 0)
           (fun _ => scaleMetric (metricScalarAt g x) hQ g) F
           (Set.univ ×ˢ Set.Icc (-collarDepth) collarDepth)
           {0} (⌈neckPrecision⁻¹⌉₊) neckPrecision)

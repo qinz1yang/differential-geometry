@@ -46,7 +46,6 @@ end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -56,15 +55,15 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
 
 theorem scalar_le_four_mul_max_of_gradient_bound_at_time_of_max_pos
     {Cgrad : ℝ≥0} {qcan t r : ℝ} {x y : P.Carrier}
-    (hgrad : ∀ w, qcan < G.flow.scalar t w → ∀ v : TangentSpace ThreeSpaceModel w,
+    (hgrad : ∀ w, qcan < G.flow.scalar t w → ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel w,
       |scalarDifferential G.flow t w v| ≤
         Cgrad * G.flow.scalar t w * Real.sqrt (G.flow.scalar t w) *
           Real.sqrt ((G.flow.base.metric t).inner w v v))
     (hmax : 0 < max (G.flow.scalar t x) qcan)
     (hr : (Cgrad : ℝ) * r * Real.sqrt (max (G.flow.scalar t x) qcan) ≤ 1 / 4)
-    (hy : y ∈ riemannianClosedBallOf (I := ThreeSpaceModel) (G.flow.base.metric t) x r) :
+    (hy : y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (G.flow.base.metric t) x r) :
     G.flow.scalar t y ≤ 4 * max (G.flow.scalar t x) qcan := by
-  have : IsManifold ThreeSpaceModel 1 P.Carrier := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold Topology.Manifold.ThreeSpaceModel 1 P.Carrier := IsManifold.of_le (n := ∞) (by decide)
   exact scalar_le_four_mul_max_of_gradient_bound_of_max_pos G.flow hgrad hmax hr hy
 
 end OrientedThreeStage.IncomingSlab

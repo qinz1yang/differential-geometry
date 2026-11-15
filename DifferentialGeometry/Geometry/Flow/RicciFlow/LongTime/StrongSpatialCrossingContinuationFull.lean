@@ -82,8 +82,8 @@ theorem strongSpatialCrossingContinuationFull_holds (P₀ : OrientedThreeStage.{
         G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) < θ ∧
         ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t ((n : ℝ) + 1)
           (1 - 1 / ((n : ℝ) + 2))) ∧
-      ¬ ∃ W : SpatialCanonicalWitness (G.flow.base.metric t) ε C C y,
-        W.capTubeHasNeckChart ε ∧ ((∃ n, W.alternative = .neck n) →
+      ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric t) ε C C y,
+        W.capTubeHasNeckChart ε ∧ ((∃ n, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) →
           H.toHistory.HistoryStrongNeckFull (Fin.last H.eventCount) G ε y t) := by
     intro n
     have hsq : (0 : ℝ) < 1 / (2 * (((n : ℝ) + 1) * qcan n)) :=
@@ -106,8 +106,8 @@ theorem strongSpatialCrossingContinuationFull_holds (P₀ : OrientedThreeStage.{
           (H.toHistory.event j).incoming (H.prefixRecords j.castSucc records)
           (fun y t => (H.toHistory.event j).incoming.flow.scalar t y * (t - H.time j.castSucc) < θ ∧
             ¬ H.CapWindowPoint records j.castSucc y t ((n : ℝ) + 1) (1 - 1 / ((n : ℝ) + 2)) ∧
-            ∀ W : SpatialCanonicalWitness ((H.toHistory.event j).incoming.flow.base.metric t)
-              ε C C y, W.capTubeHasNeckChart ε → (∃ n, W.alternative = .neck n) ∧
+            ∀ W : Geometry.Neck.SpatialCanonicalWitness ((H.toHistory.event j).incoming.flow.base.metric t)
+              ε C C y, W.capTubeHasNeckChart ε → (∃ n, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) ∧
                 ¬ H.toHistory.HistoryStrongNeckFull j.castSucc
                   (H.toHistory.event j).incoming ε y t)
           (ζ := 1 / ((n : ℝ) + 1)) (ζ' := qcan n / 4) (ς := 1 / ((n : ℝ) + 2)) (by positivity)
@@ -145,8 +145,8 @@ theorem strongSpatialCrossingContinuationFull_holds (P₀ : OrientedThreeStage.{
           (fun y t => G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) < θ ∧
             ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t ((n : ℝ) + 1)
               (1 - 1 / ((n : ℝ) + 2)) ∧
-            ∀ W : SpatialCanonicalWitness (G.flow.base.metric t) ε C C y,
-              W.capTubeHasNeckChart ε → (∃ n, W.alternative = .neck n) ∧
+            ∀ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric t) ε C C y,
+              W.capTubeHasNeckChart ε → (∃ n, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) ∧
                 ¬ H.toHistory.HistoryStrongNeckFull (Fin.last H.eventCount) G ε y t)
           (ζ := 1 / ((n : ℝ) + 1)) (ζ' := qcan n / 4) (ς := 1 / ((n : ℝ) + 2)) (by positivity)
           (div_pos (hq0 n) (by norm_num)) (by positivity) hη₃ (hq0 n).le ht₀ hdb hdOn

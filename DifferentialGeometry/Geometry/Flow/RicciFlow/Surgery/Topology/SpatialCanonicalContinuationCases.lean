@@ -35,7 +35,7 @@ theorem exists_spatialCanonicalWitness_of_canonicalOn {ε C1 C2 C1s C2s qcan qs 
     (hcan : G.CanonicalOn ε C1 C2 qcan τmin t₀ η) {y : P.Carrier} {t : ℝ} (hat : a < t)
     (ht₀ : t₀ ≤ t) (htη : t < t₀ + η) (hts : t < s) (hR : qs < G.flow.scalar t y)
     (hold : τmin ≤ G.flow.scalar t y * (t - a)) :
-    ∃ W : SpatialCanonicalWitness (G.flow.base.metric t) ε C1s C2s y, W.capTubeHasNeckChart ε := by
+    ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric t) ε C1s C2s y, W.capTubeHasNeckChart ε := by
   obtain ⟨W, hW⟩ := hcan y t hat ht₀ htη hts (hq.trans_lt hR) hold
   exact ⟨W.toSpatial.enlargeConstants h1 h2,
     (W.capTubeHasNeckChart_toSpatial hW).enlarge_constants h1 h2⟩

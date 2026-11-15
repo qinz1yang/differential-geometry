@@ -41,7 +41,7 @@ private theorem ofReal_abs_snd_sub_le
     (standardEuclideanMetric ℝ) p q
   simpa only [riemannianEDistOf_standardEuclideanMetric, edist_dist, Real.dist_eq] using h
 
-private local instance : PreconnectedSpace Cylinder := by
+private local instance : PreconnectedSpace Neck.Cylinder := by
   change PreconnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ)
   infer_instance
 
@@ -100,7 +100,7 @@ private theorem cylinderReference_axial_edist_le_static (C : Neck.CylinderRefere
     simpa only [abs_of_nonneg (sub_nonneg.mpr hba)] using hforward b a hba
 
 private theorem exists_cylinderReference_axial_distance_error_static :
-    ∃ D : ℝ, 0 < D ∧ ∀ (C : Neck.CylinderReference) (x y : Cylinder),
+    ∃ D : ℝ, 0 < D ∧ ∀ (C : Neck.CylinderReference) (x y : Neck.Cylinder),
       |((riemannianEDistOf (C.metric 0) x y).toReal - |x.2 - y.2|)| ≤ D := by
   obtain ⟨B, hB, hpaths⟩ := exists_roundSphere_path_length_bound
   refine ⟨Real.sqrt 2 * B, mul_pos (Real.sqrt_pos.mpr (by norm_num)) hB, ?_⟩
@@ -234,13 +234,13 @@ open DifferentialGeometry.MetricGeometry
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
 
 private theorem diagonal_metric_edist_eq
-    (g : SmoothRiemannianMetric ThreeSpaceModel M)
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, ThreeSpaceModel⟯ M)
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ M)
     (hmetric : Diffeomorph.pullbackMetricCross g d = cylinderDiagonalQuotientMetric)
-    (p q : Cylinder) :
+    (p q : Neck.Cylinder) :
     riemannianEDistOf g (d (cylinderDiagonalQuotientMap p)) (d (cylinderDiagonalQuotientMap q)) =
       riemannianEDistOf cylinderDiagonalQuotientMetric
         (cylinderDiagonalQuotientMap p) (cylinderDiagonalQuotientMap q) := by
@@ -250,10 +250,10 @@ private theorem diagonal_metric_edist_eq
   exact h.symm
 
 private theorem diagonal_tube_distance_lower
-    (g : SmoothRiemannianMetric ThreeSpaceModel M)
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, ThreeSpaceModel⟯ M)
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ M)
     (hmetric : Diffeomorph.pullbackMetricCross g d = cylinderDiagonalQuotientMetric)
-    (p : Cylinder) {L R : ℝ} {y : M}
+    (p : Neck.Cylinder) {L R : ℝ} {y : M}
     (hy : y ∈ d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L R))) :
     L - |p.2| ≤ metricDistance g (d (cylinderDiagonalQuotientMap p)) y := by
   obtain ⟨q,⟨w,hw,rfl⟩,rfl⟩ := hy
@@ -264,10 +264,10 @@ private theorem diagonal_tube_distance_lower
   linarith [le_abs_self w.2, neg_le_abs (|p.2| - |w.2|)]
 
 private theorem diagonal_ball_subset_slab
-    (g : SmoothRiemannianMetric ThreeSpaceModel M)
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, ThreeSpaceModel⟯ M)
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ M)
     (hmetric : Diffeomorph.pullbackMetricCross g d = cylinderDiagonalQuotientMetric)
-    (p : Cylinder) {R r : ℝ} (hr : r ≤ R - |p.2|) :
+    (p : Neck.Cylinder) {R r : ℝ} (hr : r ≤ R - |p.2|) :
     riemannianBallOf g (d (cylinderDiagonalQuotientMap p)) r ⊆
       d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-R) R)) := by
   intro y hy
@@ -305,11 +305,11 @@ private theorem diagonal_slab_margin_arithmetic
 
 theorem exists_diagonal_quotient_ball_slab_sandwich
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-    (g : SmoothRiemannianMetric ThreeSpaceModel M)
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, ThreeSpaceModel⟯ M)
+    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ M)
     (hmetric : Diffeomorph.pullbackMetricCross g d = cylinderDiagonalQuotientMetric)
-    (p : Cylinder) (H : ℝ) :
+    (p : Neck.Cylinder) (H : ℝ) :
     ∃ L : ℝ, |p.2| < L ∧ max 10000 H < L - |p.2| ∧
       ∀ w : ℝ, 0 < w →
       ∃ R r : ℝ, R = L + w ∧ L < R ∧ 1 ≤ r ∧

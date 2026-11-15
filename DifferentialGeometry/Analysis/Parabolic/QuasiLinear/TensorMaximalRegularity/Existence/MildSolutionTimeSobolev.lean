@@ -36,21 +36,21 @@ theorem exists_tensor_mild_solution_of_l2_coeff_bound
     (Nsec : TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 1) →
       DifferentialGeometry.Integral.L2.SmoothCcTensor g_bg 0 2)
     (hN_coeff : ∀ (u : TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 1))
-        (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+        (i : TensorSpectral.TensorEigenIdx
           (I := I) (M := M) g_bg 0 2),
       (N_cont u).coeff i =
         tensorL2Coeff (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g_bg 0 2)
           (DifferentialGeometry.Integral.L2.SmoothCcTensor.toL2 (Nsec u)) i)
     (hNsec_lip : ∃ K : ℝ≥0, ∀ u u' : TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 1),
-      Summable (fun i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+      Summable (fun i : TensorSpectral.TensorEigenIdx
             (I := I) (M := M) g_bg 0 2 =>
           tensorSobolevWeight (I := I) (M := M) i (a : ℝ) *
             (tensorL2Coeff (I := I) (M := M)
                 (tensorResolventL2_isCompactOperator (I := I) (M := M) g_bg 0 2)
                 (DifferentialGeometry.Integral.L2.SmoothCcTensor.toL2 (Nsec u)
                   - DifferentialGeometry.Integral.L2.SmoothCcTensor.toL2 (Nsec u')) i) ^ 2)
-        ∧ (∑' i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+        ∧ (∑' i : TensorSpectral.TensorEigenIdx
               (I := I) (M := M) g_bg 0 2,
             tensorSobolevWeight (I := I) (M := M) i (a : ℝ) *
               (tensorL2Coeff (I := I) (M := M)

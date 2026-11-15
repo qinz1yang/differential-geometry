@@ -28,7 +28,7 @@ theorem exists_good_point_neck_arm_bounds
     (htheta : 0 < theta) :
     ∃ Lmin Lmax epsStar C : ℝ,
       0 < Lmin ∧ Lmin < Lmax ∧ 0 < epsStar ∧ epsStar < alpha ∧ 1 ≤ C ∧
-      ∀ (D : RealTimeInterval) (P : PointedFlowData.{u, 0, 0} ThreeSpaceModel D),
+      ∀ (D : RealTimeInterval) (P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D),
         TangentOrientationSection P.M → ∀ (eps : ℝ) (x : P.M) (t : ℝ),
           WindowedModelWitness eps kappa P.S x t → eps ≤ epsStar →
           Ioo (t - (eps * P.S.scalar t x)⁻¹) t ⊆ D.regular →
@@ -36,23 +36,23 @@ theorem exists_good_point_neck_arm_bounds
             s ∈ Ioc 0 a.length → v ∈ Ioc 0 b.length →
             Real.sqrt (P.S.scalar t x) * s ∈ Icc Lmin Lmax →
             Real.sqrt (P.S.scalar t x) * v ∈ Icc Lmin Lmax →
-            theta ≤ comparisonAngle s v (metricDistance (P.S.base.metric t) (a.point s) (b.point v)) →
+            theta ≤ comparisonAngle s v (Geometry.Metric.metricDistance (P.S.base.metric t) (a.point s) (b.point v)) →
             ∃ (neck : StrongNeck P.S (2 * alpha) x t)
-              (path : TransversePath (a.point a.length) (b.point b.length)
+              (path : Topology.ThreeManifold.TransversePath (a.point a.length) (b.point b.length)
                 (neck.map '' (univ ×ˢ ({0} : Set ℝ)))),
               (path.intersection = 1 ∨ path.intersection = -1) ∧
               (∀ w ∈ Icc s a.length, a.point w ∉ neck.map '' (univ ×ˢ ({0} : Set ℝ))) ∧
               (∀ w ∈ Icc v b.length, b.point w ∉ neck.map '' (univ ×ˢ ({0} : Set ℝ))) ∧
               ∀ y ∈ neck.map '' (univ ×ˢ Icc (-10 : ℝ) 10),
                 ∀ z ∈ neck.map '' (univ ×ˢ Icc (-10 : ℝ) 10),
-                  metricDistance (P.S.base.metric t) y z ≤ C / Real.sqrt (P.S.scalar t x) := by
+                  Geometry.Metric.metricDistance (P.S.base.metric t) y z ≤ C / Real.sqrt (P.S.scalar t x) := by
   classical
   obtain ⟨C, hC, hdiam⟩ := metricDistance_core_le_of_neckCoreDiameterBound neckCoreDiameterBound_holds.{u}
   let C' := max 1 C
   have hC' : 1 ≤ C' := le_max_left _ _
   suffices hresult : ∃ Lmin Lmax epsStar : ℝ,
       0 < Lmin ∧ Lmin < Lmax ∧ 0 < epsStar ∧ epsStar < alpha ∧
-      ∀ (D : RealTimeInterval) (P : PointedFlowData.{u, 0, 0} ThreeSpaceModel D),
+      ∀ (D : RealTimeInterval) (P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D),
         TangentOrientationSection P.M → ∀ (eps : ℝ) (x : P.M) (t : ℝ),
           WindowedModelWitness eps kappa P.S x t → eps ≤ epsStar →
           Ioo (t - (eps * P.S.scalar t x)⁻¹) t ⊆ D.regular →
@@ -60,9 +60,9 @@ theorem exists_good_point_neck_arm_bounds
             s ∈ Ioc 0 a.length → v ∈ Ioc 0 b.length →
             Real.sqrt (P.S.scalar t x) * s ∈ Icc Lmin Lmax →
             Real.sqrt (P.S.scalar t x) * v ∈ Icc Lmin Lmax →
-            theta ≤ comparisonAngle s v (metricDistance (P.S.base.metric t) (a.point s) (b.point v)) →
+            theta ≤ comparisonAngle s v (Geometry.Metric.metricDistance (P.S.base.metric t) (a.point s) (b.point v)) →
             ∃ (neck : StrongNeck P.S (2 * alpha) x t)
-              (path : TransversePath (a.point a.length) (b.point b.length)
+              (path : Topology.ThreeManifold.TransversePath (a.point a.length) (b.point b.length)
                 (neck.map '' (univ ×ˢ ({0} : Set ℝ)))),
               (path.intersection = 1 ∨ path.intersection = -1) ∧
               (∀ w ∈ Icc s a.length, a.point w ∉ neck.map '' (univ ×ˢ ({0} : Set ℝ))) ∧
@@ -128,8 +128,8 @@ theorem good_point_neck_arm_bounds
     ∃ Lmin Lmax epsStar C : ℝ,
       0 < Lmin ∧ Lmin < Lmax ∧ 0 < epsStar ∧ epsStar < alpha ∧ 1 ≤ C ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D),
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
         IsSolutionOn S → ∀ (o : TangentOrientationSection M) (x : M) (t : ℝ),
           Ioo (t - (epsStar * S.scalar t x)⁻¹) t ⊆ D.regular →
           OrientedWitness S o epsStar kappa x t →
@@ -137,21 +137,21 @@ theorem good_point_neck_arm_bounds
             s ∈ Ioc 0 a.length → v ∈ Ioc 0 b.length →
             Real.sqrt (S.scalar t x) * s ∈ Icc Lmin Lmax →
             Real.sqrt (S.scalar t x) * v ∈ Icc Lmin Lmax →
-            theta ≤ comparisonAngle s v (metricDistance (S.base.metric t) (a.point s) (b.point v)) →
+            theta ≤ comparisonAngle s v (Geometry.Metric.metricDistance (S.base.metric t) (a.point s) (b.point v)) →
             ∃ (neck : StrongNeck S (2 * alpha) x t)
-              (path : TransversePath (a.point a.length) (b.point b.length)
+              (path : Topology.ThreeManifold.TransversePath (a.point a.length) (b.point b.length)
                 (neck.map '' (univ ×ˢ ({0} : Set ℝ)))),
               (path.intersection = 1 ∨ path.intersection = -1) ∧
               (∀ w ∈ Icc s a.length, a.point w ∉ neck.map '' (univ ×ˢ ({0} : Set ℝ))) ∧
               (∀ w ∈ Icc v b.length, b.point w ∉ neck.map '' (univ ×ˢ ({0} : Set ℝ))) ∧
               ∀ y ∈ neck.map '' (univ ×ˢ Icc (-10 : ℝ) 10),
                 ∀ z ∈ neck.map '' (univ ×ˢ Icc (-10 : ℝ) 10),
-                  metricDistance (S.base.metric t) y z ≤ C / Real.sqrt (S.scalar t x) := by
+                  Geometry.Metric.metricDistance (S.base.metric t) y z ≤ C / Real.sqrt (S.scalar t x) := by
   obtain ⟨Lmin, Lmax, epsStar, C, hLmin, hLmax, heps, hepsAlpha, hC, hbody⟩ :=
     exists_good_point_neck_arm_bounds kappa halpha hsmall htheta
   refine ⟨Lmin, Lmax, epsStar, C, hLmin, hLmax, heps, hepsAlpha, hC, ?_⟩
   intro M _ _ _ _ _ D S hS o x t hreg hW
-  let P : PointedFlowData.{u, 0, 0} ThreeSpaceModel D := { M := M, basepoint := x, S := S, isSolution := hS }
+  let P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D := { M := M, basepoint := x, S := S, isSolution := hS }
   exact hbody D P o epsStar x t hW.choose le_rfl hreg
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

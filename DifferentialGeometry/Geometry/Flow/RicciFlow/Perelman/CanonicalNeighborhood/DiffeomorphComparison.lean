@@ -16,24 +16,24 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovC
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
 
 theorem eventually_metricComparisonOn_of_diffeomorph_tendsto
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D) (hS : IsSolutionOn S)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hcarrier : D.carrier = Icc a b) (hregular : Ioo a b ⊆ D.regular)
-    (Y : P → M ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ M)
-    (hY : ContMDiff (𝓘(ℝ, P).prod ThreeSpaceModel) ThreeSpaceModel ∞ (fun p : P × M => Y p.1 p.2))
-    {p₀ : P} (hY₀ : Y p₀ = _root_.Diffeomorph.refl ThreeSpaceModel M ∞)
+    (Y : P → M ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ M)
+    (hY : ContMDiff (𝓘(ℝ, P).prod Topology.Manifold.ThreeSpaceModel) Topology.Manifold.ThreeSpaceModel ∞ (fun p : P × M => Y p.1 p.2))
+    {p₀ : P} (hY₀ : Y p₀ = _root_.Diffeomorph.refl Topology.Manifold.ThreeSpaceModel M ∞)
     (τ : ℕ → P) (hτ : Tendsto τ atTop (𝓝 p₀))
     {J : Set ℝ} (hJ : UniqueDiffOn ℝ J) (hJsub : J ⊆ Icc c b)
     {K : Set M} (hK : IsCompact K) (order : ℕ) {epsilon : ℝ} (hepsilon : 0 < epsilon) :
-    ∀ᶠ n in atTop, Nonempty (MetricComparisonOn S.base.metric S.base.metric
+    ∀ᶠ n in atTop, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn S.base.metric S.base.metric
       (Y (τ n)) K J order epsilon) := by
   let U : TopologicalSpace.Opens M := ⊤
   let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel U.isOpen)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel U.isOpen)
   let T (n : ℕ) := solutionOnRestrictOpen (S.pullback (Y (τ n))) U
   have hT (n : ℕ) : IsSolutionOn (T n) :=
     isSolutionOn_restrictOpen _ (IsSolutionOn.pullback S hS (Y (τ n))) U

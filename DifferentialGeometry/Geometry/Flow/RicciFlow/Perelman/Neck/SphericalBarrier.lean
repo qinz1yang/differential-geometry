@@ -30,7 +30,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
   {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
 
-private theorem SpatialNeck.slice_isSmoothEmbedding (nk : SpatialNeck g eps p)
+private theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.slice_isSmoothEmbedding (nk : SpatialNeck g eps p)
     {t : ℝ} (ht : t ∈ Ioo (-eps⁻¹) eps⁻¹) :
     IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun y : Sphere 2 => nk.map (y,t)) := by
   have h := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.isSmoothEmbedding_slice
@@ -39,7 +39,7 @@ private theorem SpatialNeck.slice_isSmoothEmbedding (nk : SpatialNeck g eps p)
   exact (fun (_ : T2Space M) => h) inferInstance
 
 omit [T2Space M] in
-private theorem SpatialNeck.exists_slice_collar (nk : SpatialNeck g eps p)
+private theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_slice_collar (nk : SpatialNeck g eps p)
     {t : ℝ} (ht : t ∈ Ioo (-eps⁻¹) eps⁻¹) :
     ∃ c : SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun y : Sphere 2 => nk.map (y,t)),
       c.radius < 1 ∧ ∀ q : Sphere 2 × symmetricOpenInterval c.radius,
@@ -109,8 +109,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_short_spher
     ⟨neg_lt_neg h3,(by norm_num : (-3 : ℝ) < 3).trans h3⟩
   have hplus : (3 : ℝ) ∈ Ioo (-eps⁻¹) eps⁻¹ :=
     ⟨(neg_lt_neg h3).trans (by norm_num : (-3 : ℝ) < 3),h3⟩
-  obtain ⟨cm,hcm,hcmmap⟩ := (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.SpatialNeck.exists_slice_collar nk) hminus
-  obtain ⟨cp,hcp,hcpmap⟩ := (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.SpatialNeck.exists_slice_collar nk) hplus
+  obtain ⟨cm,hcm,hcmmap⟩ := (DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_slice_collar nk) hminus
+  obtain ⟨cp,hcp,hcpmap⟩ := (DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_slice_collar nk) hplus
   refine ⟨K,hK,?_,?_,?_,?_,?_,hband,?_,?_,cm.reverse,cp,hcm,hcp,?_,?_⟩
   · rw [hK]
     have hopen := (DifferentialGeometry.Geometry.Neck.SpatialNeck.isOpen_image_openSlab nk) hminus.1.le hplus.2.le
@@ -132,8 +132,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_short_spher
     norm_num at hh
   · intro t ht
     rcases ht with rfl | rfl
-    · exact (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.SpatialNeck.slice_isSmoothEmbedding nk) hminus
-    · exact (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.SpatialNeck.slice_isSmoothEmbedding nk) hplus
+    · exact (DifferentialGeometry.Geometry.Neck.SpatialNeck.slice_isSmoothEmbedding nk) hminus
+    · exact (DifferentialGeometry.Geometry.Neck.SpatialNeck.slice_isSmoothEmbedding nk) hplus
   · rw [hK]
     rintro y ⟨z,hz,rfl⟩
     exact hband z ⟨hz.1,by constructor <;> linarith only [hz.2.1,hz.2.2]⟩

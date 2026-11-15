@@ -104,8 +104,8 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 noncomputable def scalarMode
     (g : SmoothRiemannianMetric I M)
-    (c : TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ → ℝ)
-    (α : M) (i : TensorEigenIdx (I := I) (M := M) g 0 0) :
+    (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ → ℝ)
+    (α : M) (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0) :
     ℝ × EuclN → ℝ :=
   fun q => c i q.1 *
     tensorComponentEuclideanChart (I := I) (M := M) g 0 0
@@ -114,10 +114,10 @@ noncomputable def scalarMode
 
 noncomputable def scalarSpecSum
     (g : SmoothRiemannianMetric I M)
-    (c : TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ → ℝ) :
+    (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ → ℝ) :
     ℝ → M → ℝ :=
   fun t x =>
-    ∑' i : TensorEigenIdx (I := I) (M := M) g 0 0,
+    ∑' i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0,
       c i t * TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
         (eigenvectorSmooth (I := I) (M := M) g 0 0 i).toSection x
 
@@ -135,11 +135,11 @@ theorem scalarSpec_cc
     positivity
   let V : TensorHs (I := I) (M := M) g 0 0 σ :=
     ccTensorToHs (I := I) (M := M) g 0 σ S
-  let P : Finset (TensorEigenIdx (I := I) (M := M) g 0 0) →
+  let P : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0) →
       SmoothCcTensor g 0 0 := fun F =>
     ∑ i ∈ F, V.coeff i •
       eigenvectorSmooth (I := I) (M := M) g 0 0 i
-  have hP_hs (F : Finset (TensorEigenIdx (I := I) (M := M) g 0 0)) :
+  have hP_hs (F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0)) :
       ccTensorToHs (I := I) (M := M) g 0 σ (P F) =
         ∑ i ∈ F, V.coeff i •
           tensorHsBasisVec (I := I) (M := M)
@@ -148,10 +148,10 @@ theorem scalarSpec_cc
     simp only [P, map_sum, map_smul, ccToHsLin_apply,
       ccToHs_eigen (I := I) (M := M) g 0 hσ]
   have hP_tendsto : Tendsto
-      (fun F : Finset (TensorEigenIdx (I := I) (M := M) g 0 0) =>
+      (fun F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0) =>
         ccTensorToHs (I := I) (M := M) g 0 σ (P F))
       atTop (𝓝 V) := by
-    rw [show (fun F : Finset (TensorEigenIdx (I := I) (M := M) g 0 0) =>
+    rw [show (fun F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0) =>
         ccTensorToHs (I := I) (M := M) g 0 σ (P F)) =
       fun F => ∑ i ∈ F, V.coeff i •
         tensorHsBasisVec (I := I) (M := M)
@@ -162,21 +162,21 @@ theorem scalarSpec_cc
   funext x
   obtain ⟨C, hC, heval⟩ := scalar0_abs_le_hs (I := I) (M := M) g
   have hscalar_tendsto : Tendsto
-      (fun F : Finset (TensorEigenIdx (I := I) (M := M) g 0 0) =>
+      (fun F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0) =>
         TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) (P F).toSection x)
       atTop
       (𝓝 (TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) S.toSection x)) := by
     rw [tendsto_iff_dist_tendsto_zero]
     have hdiff : Tendsto
-        (fun F : Finset (TensorEigenIdx (I := I) (M := M) g 0 0) =>
+        (fun F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0) =>
           ccTensorToHs (I := I) (M := M) g 0 σ (P F) - V)
         atTop (𝓝 0) := by
       simpa only [sub_self] using hP_tendsto.sub
         (tendsto_const_nhds : Tendsto
-          (fun _ : Finset (TensorEigenIdx (I := I) (M := M) g 0 0) => V)
+          (fun _ : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0) => V)
           atTop (𝓝 V))
     have hupper : Tendsto
-        (fun F : Finset (TensorEigenIdx (I := I) (M := M) g 0 0) =>
+        (fun F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0) =>
           C * ‖ccTensorToHs (I := I) (M := M) g 0 σ (P F) - V‖)
         atTop (𝓝 0) := by
       simpa only [norm_zero, mul_zero] using tendsto_const_nhds.mul hdiff.norm
@@ -190,7 +190,7 @@ theorem scalarSpec_cc
       C * ‖ccToHsLin (I := I) (M := M) g 0 σ (P F - S)‖ at h
     rw [map_sub, ccToHsLin_apply, ccToHsLin_apply] at h
     simpa only [V] using h
-  have hP_scalar (F : Finset (TensorEigenIdx (I := I) (M := M) g 0 0)) :
+  have hP_scalar (F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0)) :
       TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) (P F).toSection x =
         ∑ i ∈ F, V.coeff i *
           TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
@@ -200,12 +200,12 @@ theorem scalarSpec_cc
     | @insert i F hi ih =>
         simp [P, hi, ih, smul_eq_mul]
   have hsum : HasSum
-      (fun i : TensorEigenIdx (I := I) (M := M) g 0 0 =>
+      (fun i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 =>
         V.coeff i * TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
           (eigenvectorSmooth (I := I) (M := M) g 0 0 i).toSection x)
       (TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) S.toSection x) := by
     change Tendsto
-      (fun F : Finset (TensorEigenIdx (I := I) (M := M) g 0 0) =>
+      (fun F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0) =>
         ∑ i ∈ F, V.coeff i *
           TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
             (eigenvectorSmooth (I := I) (M := M) g 0 0 i).toSection x)
@@ -218,8 +218,8 @@ theorem scalarSpec_cc
 omit [BoundarylessManifold I M] in
 lemma scalarMode_eq
     (g : SmoothRiemannianMetric I M)
-    (c : TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ → ℝ)
-    (α : M) (i : TensorEigenIdx (I := I) (M := M) g 0 0)
+    (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ → ℝ)
+    (α : M) (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0)
     {t : ℝ} {y : EuclN}
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     scalarMode (I := I) (M := M) g c α i (t, y) =
@@ -237,10 +237,10 @@ lemma scalarMode_eq
 omit [BoundarylessManifold I M] in
 lemma scalarSpec_chart
     (g : SmoothRiemannianMetric I M)
-    (c : TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ → ℝ)
+    (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ → ℝ)
     (α : M) {t : ℝ} {y : EuclN}
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    (∑' i : TensorEigenIdx (I := I) (M := M) g 0 0,
+    (∑' i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0,
         scalarMode (I := I) (M := M) g c α i (t, y)) =
       scalarSpecSum (I := I) (M := M) g c t
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) := by
@@ -252,8 +252,8 @@ lemma scalarSpec_chart
 omit [BoundarylessManifold I M] in
 lemma scalarMode_smooth
     (g : SmoothRiemannianMetric I M)
-    (c : TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ → ℝ)
-    (α : M) (i : TensorEigenIdx (I := I) (M := M) g 0 0)
+    (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ → ℝ)
+    (α : M) (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0)
     {U : Set ℝ} {N : WithTop ℕ∞}
     (hN : N ≤ (∞ : WithTop ℕ∞))
     (hc : ContDiffOn ℝ N (c i) U) :
@@ -282,16 +282,16 @@ theorem prodMode_majorant
     (g : SmoothRiemannianMetric I M)
     (htail : EigenvalueTailSummable (I := I) (M := M) g 0 0)
     {a b : ℝ} (hab : a < b) (n : ℕ)
-    (c : TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ → ℝ)
+    (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ → ℝ)
     {U : Set ℝ} (hU : IsOpen U) (hIccU : Set.Icc a b ⊆ U)
     (hc : ∀ i, ContDiffOn ℝ (n : ℕ) (c i) U)
     (hmass : ∀ j : ℕ, j ≤ n → ∀ m : ℕ,
-      ∃ Cm : TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ,
+      ∃ Cm : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ,
         Summable Cm ∧
         ∀ i t, t ∈ Set.Icc a b →
           tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
             (iteratedDeriv j (c i) t) ^ 2 ≤ Cm i)
-    (ψ : TensorEigenIdx (I := I) (M := M) g 0 0 → X → ℝ)
+    (ψ : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 → X → ℝ)
     {O B : Set X} (hO : IsOpen O)
     (hψ : ∀ i, ContDiffOn ℝ ∞ (ψ i) O)
     (hBuniq : UniqueDiffOn ℝ B) (hBO : B ⊆ O)
@@ -299,8 +299,8 @@ theorem prodMode_majorant
     (hsp : ∀ m : ℕ, m ≤ n →
       ∀ i y, y ∈ B →
         ‖iteratedFDerivWithin ℝ m (ψ i) O y‖ ≤
-          Csp * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ pSp) :
-    ∃ v : TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ,
+          Csp * (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ pSp) :
+    ∃ v : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ,
       Summable v ∧
       ∀ i q, q ∈ Set.Icc a b ×ˢ B →
         ‖iteratedFDerivWithin ℝ n
@@ -308,8 +308,8 @@ theorem prodMode_majorant
             (Set.Icc a b ×ˢ B) q‖ ≤ v i := by
   obtain ⟨v, hv, hv_bound⟩ :=
     DifferentialGeometry.Analysis.Calculus.exists_summable_iteratedFDerivWithin_mul
-      (ι := TensorEigenIdx (I := I) (M := M) g 0 0) (X := X)
-      (f := c) (ψ := ψ) (ρ := fun i => 1 + TensorEigenIdx.lambda (I := I) (M := M) i)
+      (ι := Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0) (X := X)
+      (f := c) (ψ := ψ) (ρ := fun i => 1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
       hab n hU hIccU hc
       (by
         intro j hj m
@@ -327,26 +327,26 @@ lemma scalar_jet_uniform
     (hKO : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
     ∃ (C : ℝ) (p : ℕ), 0 ≤ C ∧
       ∀ m : ℕ, m ≤ n →
-        ∀ (i : TensorEigenIdx (I := I) (M := M) g 0 0) y,
+        ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0) y,
           y ∈ K →
             ‖iteratedFDerivWithin ℝ m
                 (tensorComponentEuclideanChart (I := I) (M := M) g 0 0
                   (eigenvectorSmooth (I := I) (M := M) g 0 0 i)
                   α Fin.elim0 Fin.elim0)
                 (chartTargetEuclid (I := I) (M := M) α) y‖ ≤
-              C * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ p := by
+              C * (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ p := by
   classical
   set kE : ℕ := Module.finrank ℝ E + 2 * n + 1 with hkE_def
   have hper : ∀ m : ℕ, ∃ Cm : ℝ, m ≤ n →
       0 ≤ Cm ∧
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g 0 0) y,
+      ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0) y,
         y ∈ K →
           ‖iteratedFDerivWithin ℝ m
               (tensorComponentEuclideanChart (I := I) (M := M) g 0 0
                 (eigenvectorSmooth (I := I) (M := M) g 0 0 i)
                 α Fin.elim0 Fin.elim0)
               (chartTargetEuclid (I := I) (M := M) α) y‖ ≤
-            Cm * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * kE) := by
+            Cm * (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * kE) := by
     intro m
     by_cases hm : m ≤ n
     · have hsuper : 2 * kE > Module.finrank ℝ E + 2 * m := by
@@ -370,7 +370,7 @@ lemma scalar_jet_uniform
       (fun j hj => (hCmf j
         (Nat.lt_succ_iff.mp (Finset.mem_range.mp hj))).1)
       (Finset.mem_range.mpr (by omega))
-  have hbase_nn : 0 ≤ 1 + TensorEigenIdx.lambda (I := I) (M := M) i := by
+  have hbase_nn : 0 ≤ 1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i := by
     linarith [tensor_lambda_nonneg (I := I) (M := M) i]
   exact ((hCmf m hm).2 i y hy).trans
     (mul_le_mul_of_nonneg_right hCm_le (pow_nonneg hbase_nn _))
@@ -379,11 +379,11 @@ theorem scalarMode_majorant
     (g : SmoothRiemannianMetric I M)
     (htail : EigenvalueTailSummable (I := I) (M := M) g 0 0)
     {a b : ℝ} (hab : a < b) (n : ℕ)
-    (c : TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ → ℝ)
+    (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ → ℝ)
     {U : Set ℝ} (hU : IsOpen U) (hIccU : Set.Icc a b ⊆ U)
     (hc : ∀ i, ContDiffOn ℝ (n : ℕ) (c i) U)
     (hmass : ∀ j : ℕ, j ≤ n → ∀ m : ℕ,
-      ∃ Cm : TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ,
+      ∃ Cm : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ,
         Summable Cm ∧
         ∀ i t, t ∈ Set.Icc a b →
           tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
@@ -391,7 +391,7 @@ theorem scalarMode_majorant
     (α : M) {K : Set EuclN} (hK : IsCompact K)
     (hKuniq : UniqueDiffOn ℝ K)
     (hKO : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    ∃ v : TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ,
+    ∃ v : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ,
       Summable v ∧
       ∀ i q, q ∈ Set.Icc a b ×ˢ K →
         ‖iteratedFDerivWithin ℝ n
@@ -399,7 +399,7 @@ theorem scalarMode_majorant
             (Set.Icc a b ×ˢ K) q‖ ≤ v i := by
   obtain ⟨Csp, pSp, hCsp, hsp⟩ :=
     scalar_jet_uniform (I := I) (M := M) g α n hK hKO
-  let ψ : TensorEigenIdx (I := I) (M := M) g 0 0 → EuclN → ℝ :=
+  let ψ : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 → EuclN → ℝ :=
     fun i => tensorComponentEuclideanChart (I := I) (M := M) g 0 0
       (eigenvectorSmooth (I := I) (M := M) g 0 0 i)
       α Fin.elim0 Fin.elim0
@@ -425,11 +425,11 @@ theorem scalarTsum_chart
     (g : SmoothRiemannianMetric I M)
     (htail : EigenvalueTailSummable (I := I) (M := M) g 0 0)
     {a b : ℝ} (hab : a < b) (N : ℕ)
-    (c : TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ → ℝ)
+    (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ → ℝ)
     {U : Set ℝ} (hU : IsOpen U) (hIccU : Set.Icc a b ⊆ U)
     (hc : ∀ i, ContDiffOn ℝ (N : ℕ) (c i) U)
     (hmass : ∀ j : ℕ, j ≤ N → ∀ m : ℕ,
-      ∃ Cm : TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ,
+      ∃ Cm : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ,
         Summable Cm ∧
         ∀ i t, t ∈ Set.Icc a b →
           tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
@@ -440,14 +440,14 @@ theorem scalarTsum_chart
     (hKO : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
     ContDiffOn ℝ (N : ℕ)
       (fun q : ℝ × EuclN =>
-        ∑' i : TensorEigenIdx (I := I) (M := M) g 0 0,
+        ∑' i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0,
           scalarMode (I := I) (M := M) g c α i q)
       (Set.Icc a b ×ˢ K) := by
   classical
   set s : Set (ℝ × EuclN) := Set.Icc a b ×ˢ K with hs_def
   have hUD : UniqueDiffOn ℝ s := (uniqueDiffOn_Icc hab).prod hKuniq
   have hconv : Convex ℝ s := (convex_Icc a b).prod hKconv
-  have hmode : ∀ i : TensorEigenIdx (I := I) (M := M) g 0 0,
+  have hmode : ∀ i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0,
       ContDiffOn ℝ (N : ℕ)
         (scalarMode (I := I) (M := M) g c α i) s := by
     intro i
@@ -455,7 +455,7 @@ theorem scalarTsum_chart
       (by exact_mod_cast le_top) (hc i)).mono (fun q hq =>
         ⟨hIccU hq.1, hKO hq.2⟩)
   have hmajor : ∀ k : ℕ,
-      ∃ v : TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ,
+      ∃ v : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ,
         k ≤ N → Summable v ∧
           ∀ i q, q ∈ s →
             ‖iteratedFDerivWithin ℝ k
@@ -481,11 +481,11 @@ theorem scalarTsum_smooth
     (g : SmoothRiemannianMetric I M)
     (htail : EigenvalueTailSummable (I := I) (M := M) g 0 0)
     {a b : ℝ} (hab : a < b) (N : ℕ)
-    (c : TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ → ℝ)
+    (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ → ℝ)
     {U : Set ℝ} (hU : IsOpen U) (hIccU : Set.Icc a b ⊆ U)
     (hc : ∀ i, ContDiffOn ℝ (N : ℕ) (c i) U)
     (hmass : ∀ j : ℕ, j ≤ N → ∀ m : ℕ,
-      ∃ Cm : TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ,
+      ∃ Cm : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ,
         Summable Cm ∧
         ∀ i t, t ∈ Set.Icc a b →
           tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
@@ -493,7 +493,7 @@ theorem scalarTsum_smooth
     (α : M) :
     ContDiffOn ℝ (N : ℕ)
       (fun q : ℝ × EuclN =>
-        ∑' i : TensorEigenIdx (I := I) (M := M) g 0 0,
+        ∑' i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0,
           scalarMode (I := I) (M := M) g c α i q)
       (Set.Icc a b ×ˢ chartTargetEuclid (I := I) (M := M) α) := by
   let Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α
@@ -541,11 +541,11 @@ theorem scalarSpec_local
     (g : SmoothRiemannianMetric I M)
     (htail : EigenvalueTailSummable (I := I) (M := M) g 0 0)
     {a b : ℝ} (hab : a < b) (N : ℕ)
-    (c : TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ → ℝ)
+    (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ → ℝ)
     {U : Set ℝ} (hU : IsOpen U) (hIccU : Set.Icc a b ⊆ U)
     (hc : ∀ i, ContDiffOn ℝ (N : ℕ) (c i) U)
     (hmass : ∀ j : ℕ, j ≤ N → ∀ m : ℕ,
-      ∃ Cm : TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ,
+      ∃ Cm : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ,
         Summable Cm ∧
         ∀ i t, t ∈ Set.Icc a b →
           tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
@@ -555,7 +555,7 @@ theorem scalarSpec_local
       (fun q : ℝ × M => scalarSpecSum (I := I) (M := M) g c q.1 q.2)
       (Set.Icc a b ×ˢ (chartAt H α).source) := by
   set G : ℝ × EuclN → ℝ :=
-    fun q => ∑' i : TensorEigenIdx (I := I) (M := M) g 0 0,
+    fun q => ∑' i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0,
       scalarMode (I := I) (M := M) g c α i q with hG_def
   have hGEuclid : ContDiffOn ℝ (N : ℕ) G
       (Set.Icc a b ×ˢ chartTargetEuclid (I := I) (M := M) α) :=
@@ -602,11 +602,11 @@ theorem scalarSpec_d1
     (g : SmoothRiemannianMetric I M)
     (htail : EigenvalueTailSummable (I := I) (M := M) g 0 0)
     {a b : ℝ} (hab : a < b)
-    (c : TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ → ℝ)
+    (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ → ℝ)
     {U : Set ℝ} (hU : IsOpen U) (hIccU : Set.Icc a b ⊆ U)
     (hc : ∀ i, ContDiffOn ℝ (1 : ℕ) (c i) U)
     (hmass : ∀ j : ℕ, j ≤ 1 → ∀ m : ℕ,
-      ∃ Cm : TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ,
+      ∃ Cm : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ,
         Summable Cm ∧
         ∀ i t, t ∈ Set.Icc a b →
           tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
@@ -646,14 +646,14 @@ theorem scalarSpec_d1
       linarith)
   have hyK : y₀ ∈ K := by
     exact Metric.mem_closedBall_self (by positivity)
-  let dc : TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ → ℝ :=
+  let dc : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ → ℝ :=
     fun i s => deriv (c i) s
   have hdc : ∀ i, ContDiffOn ℝ (0 : ℕ) (dc i) U := by
     intro i
     simpa only [dc] using
       (hc i).deriv_of_isOpen hU (by norm_num)
   have hdmass : ∀ j : ℕ, j ≤ 0 → ∀ m : ℕ,
-      ∃ Cm : TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ,
+      ∃ Cm : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ,
         Summable Cm ∧
         ∀ i z, z ∈ Set.Icc a b →
           tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
@@ -750,11 +750,11 @@ theorem scalar_path_recon
     (g : SmoothRiemannianMetric I M)
     (htail : EigenvalueTailSummable (I := I) (M := M) g 0 0)
     {a b : ℝ} (hab : a < b) (N : ℕ)
-    (c : TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ → ℝ)
+    (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ → ℝ)
     {U : Set ℝ} (hU : IsOpen U) (hIccU : Set.Icc a b ⊆ U)
     (hc : ∀ i, ContDiffOn ℝ (N : ℕ) (c i) U)
     (hmass : ∀ j : ℕ, j ≤ N → ∀ m : ℕ,
-      ∃ Cm : TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ,
+      ∃ Cm : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ,
         Summable Cm ∧
         ∀ i t, t ∈ Set.Icc a b →
           tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *

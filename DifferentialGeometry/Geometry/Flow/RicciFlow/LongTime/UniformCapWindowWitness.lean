@@ -53,7 +53,7 @@ theorem capWindow_trace_spatialWitness_theta {ε : ℝ} (hε : 0 < ε) (hε' : �
       qcan ≤ Cbirth * ((records j hj).static b).neck.scale →
       1 ≤ a₀ * ((records j hj).static b).neck.scale →
     ∀ C1 C2 : ℝ, Cs ≤ C1 → Cs ≤ C2 →
-      ∃ W : SpatialCanonicalWitness (Gk.flow.base.metric t) ε C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness (Gk.flow.base.metric t) ε C1 C2 y,
         W.capTubeHasNeckChart ε := by
   have radiusBound (r a s B : ℝ) (hr : 0 ≤ r) (hs : (1 / 2 : ℝ) ≤ s)
       (hup : r * s ≤ a) (hB : B = 4 * a + 1) : 2 * r < B := by
@@ -138,8 +138,8 @@ theorem capWindow_trace_spatialWitness_theta {ε : ℝ} (hε : 0 < ε) (hε' : �
   clear hanchor A hage hbirth hbirth1 hbirth2 haq hcur hderiv hGk hcan hacc hrad hord
     hδb hdelta hHI hlow
   subst hyz
-  have hgradOut : ∀ w : TangentSpace ThreeSpaceModel ((fun v => (Ξ v).val.val) z),
-      |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (Gk.flow.base.metric t))
+  have hgradOut : ∀ w : TangentSpace Topology.Manifold.ThreeSpaceModel ((fun v => (Ξ v).val.val) z),
+      |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (Gk.flow.base.metric t))
           ((fun v => (Ξ v).val.val) z) w)| ≤
         C2 * metricScalarAt (Gk.flow.base.metric t) ((fun v => (Ξ v).val.val) z) *
           Real.sqrt (metricScalarAt (Gk.flow.base.metric t) ((fun v => (Ξ v).val.val) z)) *
@@ -150,7 +150,7 @@ theorem capWindow_trace_spatialWitness_theta {ε : ℝ} (hε : 0 < ε) (hε' : �
       (mul_le_mul_of_nonneg_right hCgC2 hR0) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _)
   have hgradS := abs_mfderiv_metricScalarAt_localPullMetric_scaleMetric_le
     (Gk.flow.base.metric t) (fun v => (Ξ v).val.val) hΦ hq z hgradOut
-  have key : ∃ W : SpatialCanonicalWitness (localPullMetric (scaleMetric q hq
+  have key : ∃ W : Geometry.Neck.SpatialCanonicalWitness (localPullMetric (scaleMetric q hq
       (Gk.flow.base.metric t)) (fun v => (Ξ v).val.val) hΦ) ε Cw C2 z,
       W.capTubeHasNeckChart ε ∧ 2 * W.radius < L := by
     rw [← hST] at hgradS ⊢
@@ -188,16 +188,16 @@ theorem capWindow_trace_spatialWitness_theta {ε : ℝ} (hε : 0 < ε) (hε' : �
   rw [← hscale]
   exact ⟨((W.pushforwardOfInjectiveULift hΦ hinj hWr hcpt).scaleMetric q⁻¹
       (inv_pos.mpr hq)).enlargeConstants hC1' le_rfl,
-    (SpatialCanonicalWitness.capTubeHasNeckChart.scaleMetric q⁻¹ (inv_pos.mpr hq)
+    (Geometry.Neck.SpatialCanonicalWitness.capTubeHasNeckChart.scaleMetric q⁻¹ (inv_pos.mpr hq)
       (hW.pushforwardOfInjectiveULift hΦ hinj hWr hcpt)).enlarge_constants hC1' le_rfl⟩
 
 theorem spatialWitness_stage_of_incoming (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) {m : Fin (K.eventCount + 1)} (hm : j.castSucc = m) (v : ℝ)
     (z : (K.stage m).Carrier) (zG : (K.stage j.castSucc).Carrier) (hz : HEq z zG)
     {ε C1 C2 : ℝ}
-    (h : ∃ W : SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.base.metric v)
+    (h : ∃ W : Geometry.Neck.SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.base.metric v)
       ε C1 C2 zG, W.capTubeHasNeckChart ε) :
-    ∃ W : SpatialCanonicalWitness (K.toHistory.stageMetric m v) ε C1 C2 z,
+    ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.toHistory.stageMetric m v) ε C1 C2 z,
       W.capTubeHasNeckChart ε := by
   subst hm
   obtain rfl := eq_of_heq hz
@@ -243,7 +243,7 @@ theorem hcww_of_uniformCapWindow {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) 
         A.point i.succ le_rfl hl = ((recordsK n i hi).static b).window x ∧
           ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
           t n - (K n).time i.succ ≤ θ₀ * (((recordsK n i hi).static b).neck.scale)⁻¹) →
-      ∃ W : SpatialCanonicalWitness ((K n).toHistory.stageMetric
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((K n).toHistory.stageMetric
         ((K n).toHistory.activeStage (σ n)) (σ n)) ε C1' C2' (y n), W.capTubeHasNeckChart ε := by
   obtain ⟨Cs, hCs, hall⟩ := capWindow_trace_spatialWitness_theta.{u} hε hε' θ₀ hθ₀ hθ₀1
   refine ⟨Cs, hCs, fun C => ?_⟩
@@ -266,7 +266,7 @@ theorem hcww_of_uniformCapWindow {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) 
     (j n).castSucc ((K n).time (j n).succ) ((K n).toHistory.event (j n)).incoming
     ((K n).event_initial (j n)) (hder n) (t n) (hjt n) (htj n) (hcur n) i hi hl (yG n) A b x hx
     hage hxn (hbirth n i hi b hl hage) (hbirthA n i hi b hl hage) C1' C2' hC1 hC2
-  have hW' : ∃ W : SpatialCanonicalWitness
+  have hW' : ∃ W : Geometry.Neck.SpatialCanonicalWitness
       (((K n).toHistory.event (j n)).incoming.flow.base.metric (σ n : ℝ)) ε C1' C2' (yG n),
       W.capTubeHasNeckChart ε := by
     rw [hσ n]

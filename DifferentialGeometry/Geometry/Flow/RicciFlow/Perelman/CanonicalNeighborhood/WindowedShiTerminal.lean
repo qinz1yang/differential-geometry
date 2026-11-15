@@ -29,8 +29,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
 
 def _root_.DifferentialGeometry.Geometry.Neck.windowedShiConstant (K : ℝ) (m : ℕ) : ℝ :=
   shiLocalUniformBound 3 m (sourceCurvatureBound 3 K) (Real.sqrt (sourceCurvatureBound 3 K)) *
@@ -251,8 +251,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
 
 omit [SigmaCompactSpace M] in
 theorem WindowedModelWitness.terminal_ball_isCompact_subset_inner_ball
@@ -290,7 +290,7 @@ theorem WindowedModelWitness.terminal_ball_isCompact_subset_inner_ball
     hball.of_isClosed_subset
       (isClosed_le (continuous_riemannianEDist (P.base.metric (-1)) x) continuous_const) hhalfsub
   have hlower : ∀ y ∈ riemannianClosedBallOf (P.base.metric (-1)) x (1 / 2),
-      ∀ v : TangentSpace ThreeSpaceModel y,
+      ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
         (P.base.metric (-1)).inner y v v ≤ L ^ 2 * (P.base.metric 0).inner y v v := by
     intro y hy v
     have hRm : ∀ r ∈ Icc (-1 : ℝ) 0,
@@ -340,8 +340,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
 
 theorem WindowedModelWitness.normalized_terminal_curvDerivNorm_bound_on_inner_ball
     (hS : IsSolutionOn S) {eps kappa K : ℝ} {x : M} {t : ℝ}
@@ -399,7 +399,7 @@ theorem WindowedModelWitness.normalized_terminal_scalar_gradient_bound_on_inner_
         W.model.rmNormSq s y ≤ K ^ 2)
     {y : M} (hy : y ∈ riemannianClosedBallOf
       (rescaledMetric S t (S.scalar t x) W.scalar_pos (-1)) x (1 / 2))
-    (v : TangentSpace ThreeSpaceModel y) :
+    (v : TangentSpace Topology.Manifold.ThreeSpaceModel y) :
     |(rescaledMetric S t (S.scalar t x) W.scalar_pos 0).inner y
       (gradientFun (rescaledMetric S t (S.scalar t x) W.scalar_pos 0)
         (metricScalarAt (rescaledMetric S t (S.scalar t x) W.scalar_pos 0)) y) v| ≤
@@ -443,8 +443,8 @@ theorem exists_windowedModelWitness_normalized_terminal_scalar_lower_bound
     (K : ℝ) (hK : 0 ≤ K) :
     ∃ rho : ℝ, 0 < rho ∧ rho ≤ 1 / (4 * Real.exp (9 * sourceCurvatureBound 3 K)) ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D},
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D},
         IsSolutionOn S → ∀ {eps kappa : ℝ} {x : M} {t : ℝ}
         (W : WindowedModelWitness eps kappa S x t), eps ≤ 1 / 4 →
         Ioo (t - (eps * S.scalar t x)⁻¹) t ⊆ D.regular →
@@ -472,8 +472,8 @@ theorem exists_windowedModelWitness_normalized_terminal_scalar_lower_bound
     simp only [parabolicSolution_scalar, parabolicTime_zero, inv_mul_cancel₀ W.scalar_pos.ne']
   have hcapture := (W.terminal_ball_isCompact_subset_inner_ball hS heps hK hregular hmodel).2
   have hbound : ∀ z, riemannianEDistOf g x z < ENNReal.ofReal rho0 →
-      ∀ v : TangentSpace ThreeSpaceModel z,
-        |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ) (metricScalarAt g) z v)| ≤ B * Real.sqrt (g.inner z v v) := by
+      ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel z,
+        |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ) (metricScalarAt g) z v)| ≤ B * Real.sqrt (g.inner z v v) := by
     intro z hz v
     have hzin : z ∈ riemannianClosedBallOf
         (rescaledMetric S t (S.scalar t x) W.scalar_pos (-1)) x (1 / 2) :=
@@ -481,7 +481,7 @@ theorem exists_windowedModelWitness_normalized_terminal_scalar_lower_bound
     have hgrad := W.normalized_terminal_scalar_gradient_bound_on_inner_ball
       hS heps hK hregular hmodel hzin v
     rw [inner_gradientFun] at hgrad
-    change |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ) (metricScalarAt g) z v)| ≤
+    change |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ) (metricScalarAt g) z v)| ≤
       (27 * windowedShiConstant K 1) * Real.sqrt (g.inner z v v) at hgrad
     exact hgrad.trans (mul_le_mul_of_nonneg_right (by dsimp only [B]; linarith)
       (Real.sqrt_nonneg _))

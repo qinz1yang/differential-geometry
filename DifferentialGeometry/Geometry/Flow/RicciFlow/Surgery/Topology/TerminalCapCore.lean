@@ -22,13 +22,13 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 theorem TerminalLimitMetric.eventually_spatial_neck_slab_subset_cap_core
     (L : G.TerminalLimitMetric) {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] s))
     {p x : G.terminalRegularOpen} {eps epsc : ℝ}
-    (nk : SpatialNeck L.metric eps p) (heps : eps ≤ 1 / 8646)
+    (nk : Geometry.Neck.SpatialNeck L.metric eps p) (heps : eps ≤ 1 / 8646)
     (q : Sphere 2) {level : ℝ} (hlevel : |level| ≤ 4) (hx : nk.map (q, level) = x)
     {U : ℕ → Set P.Carrier}
     (cap : ∀ n, LocalCap G.flow epsc x.val (τ n) (U n))
     (depth : ∀ n, ∀ y ∈ (cap n).tube,
       10000 / Real.sqrt (G.flow.scalar (τ n) x.val) ≤
-        metricDistance (G.flow.base.metric (τ n)) x.val y) :
+        Geometry.Metric.metricDistance (G.flow.base.metric (τ n)) x.val y) :
     ∀ᶠ n in atTop, Subtype.val '' (nk.map '' (univ ×ˢ Icc (-4 : ℝ) 4)) ⊆
       interior (cap n).core.carrier := by
   let Q := metricScalarAt L.metric p
@@ -81,7 +81,7 @@ theorem TerminalLimitMetric.eventually_spatial_neck_slab_subset_cap_core
   change G.flow.scalar (τ n) x.val < 4 * Q at hsn
   change 0 < G.flow.scalar (τ n) x.val at hRn
   let gt := (G.flow.base.metric (τ n)).restrictOpen G.terminalRegularOpen
-  have hupper : ∀ z ∈ K, ∀ v : TangentSpace ThreeSpaceModel z,
+  have hupper : ∀ z ∈ K, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel z,
       gt.inner z v v ≤ (2 : ℝ)^2 * L.metric.inner z v v := by
     intro z hz v
     have hb := (Geometry.Metric.inner_bounds_of_metricDerivNorm_le
@@ -116,7 +116,7 @@ theorem TerminalLimitMetric.eventually_spatial_neck_slab_subset_cap_core
       (by positivity : 0 < 30 / Real.sqrt Q) (by norm_num : (0 : ℝ) < 2)
       (by intro z hz; trivial) (by
         intro z hz v
-        change gt.inner z (mfderiv ThreeSpaceModel ThreeSpaceModel id z v) (mfderiv ThreeSpaceModel ThreeSpaceModel id z v) ≤ _
+        change gt.inner z (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel id z v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel id z v) ≤ _
         simpa only [mfderiv_id, ContinuousLinearMap.id_apply] using hupper z hz v) hdy
     apply (riemannianEDistOf_le_restrictOpen (G.flow.base.metric (τ n))
       G.terminalRegularOpen p y).trans
@@ -154,11 +154,11 @@ theorem TerminalLimitMetric.eventually_canonical_cap_core
     (cap : ∀ n, LocalCap G.flow epsCanonical x.val (τ n) (W n).domain.carrier)
     (depth : ∀ n, ∀ y ∈ (cap n).tube,
       10000 / Real.sqrt (G.flow.scalar (τ n) x.val) ≤
-        metricDistance (G.flow.base.metric (τ n)) x.val y)
+        Geometry.Metric.metricDistance (G.flow.base.metric (τ n)) x.val y)
     (hcap : ∀ n, (W n).alternative = CanonicalAlternative.cap (cap n) (depth n)) :
-    ∀ᶠ n in atTop, ∃ K : CompactDomain G.terminalRegularOpen,
+    ∀ᶠ n in atTop, ∃ K : Geometry.Neck.CompactDomain G.terminalRegularOpen,
       Subtype.val '' K.carrier = (cap n).core.carrier ∧
-      Nonempty (CapCore K.carrier) ∧ x ∈ interior K.carrier ∧
+      Nonempty (Geometry.Neck.CapCore K.carrier) ∧ x ∈ interior K.carrier ∧
       (∀ y ∈ K.carrier,
         3 * metricScalarAt L.metric x / (4 * C2) < metricScalarAt L.metric y ∧
         metricScalarAt L.metric y < 3 * C2 * metricScalarAt L.metric x / 2) := by
@@ -176,7 +176,7 @@ theorem TerminalLimitMetric.eventually_canonical_cap_core
   let K := (cap n).core.restrictOpen G.terminalRegularOpen hcore
   refine ⟨K, (cap n).core.image_restrictOpen_carrier _ _,
     (cap n).coreModel.nonempty_preimage_open _ hcore, ?_, ?_⟩
-  · rw [CompactDomain.interior_restrictOpen_carrier]
+  · rw [Geometry.Neck.CompactDomain.interior_restrictOpen_carrier]
     exact (cap n).center_inside
   · intro y hy
     exact hbn y (hcoreU hy)
@@ -194,13 +194,13 @@ private theorem spatial_neck_or_cap_core_of_canonical_sequence
       ∃ cap : ∀ n, LocalCap G.flow eps x.val (τ n) (W n).domain.carrier,
         ∃ depth : ∀ n, ∀ w ∈ (cap n).tube,
           10000 / Real.sqrt (G.flow.scalar (τ n) x.val) ≤
-            metricDistance (G.flow.base.metric (τ n)) x.val w,
+            Geometry.Metric.metricDistance (G.flow.base.metric (τ n)) x.val w,
           ∀ n, (W n).alternative = CanonicalAlternative.cap (cap n) (depth n))
-    {p : G.terminalRegularOpen} (nk : SpatialNeck L.metric δ p)
+    {p : G.terminalRegularOpen} (nk : Geometry.Neck.SpatialNeck L.metric δ p)
     (z : Sphere 2) {level : ℝ} (hlevel : |level| ≤ 4) (hxmap : nk.map (z, level) = x) :
-    Nonempty (SpatialNeck L.metric δ x) ∨
-      ∃ K : CompactDomain G.terminalRegularOpen,
-        Nonempty (CapCore K.carrier) ∧
+    Nonempty (Geometry.Neck.SpatialNeck L.metric δ x) ∨
+      ∃ K : Geometry.Neck.CompactDomain G.terminalRegularOpen,
+        Nonempty (Geometry.Neck.CapCore K.carrier) ∧
         nk.map '' (univ ×ˢ Icc (-4 : ℝ) 4) ⊆ interior K.carrier ∧
         (∀ w ∈ K.carrier,
           metricScalarAt L.metric x / (2 * C2) < metricScalarAt L.metric w ∧
@@ -243,11 +243,11 @@ theorem exists_uniform_spatial_neck_or_cap_core
       ∀ (L : G.TerminalLimitMetric) (p x y : G.terminalRegularOpen),
         q < metricScalarAt L.metric x → y.val ∈ connectedComponent x.val →
         C * metricScalarAt L.metric y < metricScalarAt L.metric x →
-        ∀ (nk : SpatialNeck L.metric δ p) (z : Sphere 2) (level : ℝ),
+        ∀ (nk : Geometry.Neck.SpatialNeck L.metric δ p) (z : Sphere 2) (level : ℝ),
           |level| ≤ 4 → nk.map (z, level) = x →
-          Nonempty (SpatialNeck L.metric δ x) ∨
-          ∃ K : CompactDomain G.terminalRegularOpen,
-            Nonempty (CapCore K.carrier) ∧
+          Nonempty (Geometry.Neck.SpatialNeck L.metric δ x) ∨
+          ∃ K : Geometry.Neck.CompactDomain G.terminalRegularOpen,
+            Nonempty (Geometry.Neck.CapCore K.carrier) ∧
             nk.map '' (univ ×ˢ Icc (-4 : ℝ) 4) ⊆ interior K.carrier ∧
             (∀ w ∈ K.carrier,
               metricScalarAt L.metric x / C < metricScalarAt L.metric w ∧
@@ -295,11 +295,11 @@ theorem TerminalLimitMetric.spatial_neck_or_cap_core_of_canonical_neighborhoods_
         W.capTubeHasNeckChart (δ / 4))
     (hqx : q < metricScalarAt L.metric x)
     (hnoncompact : ¬ IsCompact (connectedComponent x))
-    (nk : SpatialNeck L.metric δ p) (z : Sphere 2) (level : ℝ)
+    (nk : Geometry.Neck.SpatialNeck L.metric δ p) (z : Sphere 2) (level : ℝ)
     (hlevel : |level| ≤ 4) (hxmap : nk.map (z, level) = x) :
-    Nonempty (SpatialNeck L.metric δ x) ∨
-      ∃ K : CompactDomain G.terminalRegularOpen,
-        Nonempty (CapCore K.carrier) ∧
+    Nonempty (Geometry.Neck.SpatialNeck L.metric δ x) ∨
+      ∃ K : Geometry.Neck.CompactDomain G.terminalRegularOpen,
+        Nonempty (Geometry.Neck.CapCore K.carrier) ∧
         nk.map '' (univ ×ˢ Icc (-4 : ℝ) 4) ⊆ interior K.carrier ∧
         (∀ w ∈ K.carrier,
           metricScalarAt L.metric x / (2 * C2) < metricScalarAt L.metric w ∧
@@ -326,11 +326,11 @@ theorem exists_uniform_spatial_neck_or_cap_core_of_not_isCompact
       (G : P.IncomingSlab a s), ∃ q : ℝ, 0 < q ∧
       ∀ (L : G.TerminalLimitMetric) (p x : G.terminalRegularOpen),
         q < metricScalarAt L.metric x → ¬ IsCompact (connectedComponent x) →
-        ∀ (nk : SpatialNeck L.metric δ p) (z : Sphere 2) (level : ℝ),
+        ∀ (nk : Geometry.Neck.SpatialNeck L.metric δ p) (z : Sphere 2) (level : ℝ),
           |level| ≤ 4 → nk.map (z, level) = x →
-          Nonempty (SpatialNeck L.metric δ x) ∨
-          ∃ K : CompactDomain G.terminalRegularOpen,
-            Nonempty (CapCore K.carrier) ∧
+          Nonempty (Geometry.Neck.SpatialNeck L.metric δ x) ∨
+          ∃ K : Geometry.Neck.CompactDomain G.terminalRegularOpen,
+            Nonempty (Geometry.Neck.CapCore K.carrier) ∧
             nk.map '' (univ ×ˢ Icc (-4 : ℝ) 4) ⊆ interior K.carrier ∧
             (∀ w ∈ K.carrier,
               metricScalarAt L.metric x / C < metricScalarAt L.metric w ∧
@@ -354,16 +354,16 @@ theorem exists_uniform_spatial_neck_or_cap_core_on_component
     ∃ C : ℝ, 1 ≤ C ∧ ∀ (P : OrientedThreeStage.{u}) (a s : ℝ)
       (G : P.IncomingSlab a s), ∃ q : ℝ, 0 < q ∧
       ∀ (L : G.TerminalLimitMetric) (c : G.terminalRegularOpen),
-        let U := connectedComponentOpen (I := ThreeSpaceModel) c
+        let U := connectedComponentOpen (I := Topology.Manifold.ThreeSpaceModel) c
         ∀ (p x y : U),
           q < metricScalarAt (L.metric.restrictOpen U) x →
           C * metricScalarAt (L.metric.restrictOpen U) y <
             metricScalarAt (L.metric.restrictOpen U) x →
-          ∀ (nk : SpatialNeck (L.metric.restrictOpen U) δ p) (z : Sphere 2) (level : ℝ),
+          ∀ (nk : Geometry.Neck.SpatialNeck (L.metric.restrictOpen U) δ p) (z : Sphere 2) (level : ℝ),
             |level| ≤ 4 → nk.map (z, level) = x →
-            Nonempty (SpatialNeck (L.metric.restrictOpen U) δ x) ∨
-            ∃ K : CompactDomain U,
-              Nonempty (CapCore K.carrier) ∧
+            Nonempty (Geometry.Neck.SpatialNeck (L.metric.restrictOpen U) δ x) ∨
+            ∃ K : Geometry.Neck.CompactDomain U,
+              Nonempty (Geometry.Neck.CapCore K.carrier) ∧
               nk.map '' (univ ×ˢ Icc (-4 : ℝ) 4) ⊆ interior K.carrier ∧
               (∀ w ∈ K.carrier,
                 metricScalarAt (L.metric.restrictOpen U) x / C <
@@ -406,7 +406,7 @@ theorem exists_uniform_spatial_neck_or_cap_core_on_component
       exact K₀.connected.subset_connectedComponent hxK
     let K := K₀.restrictOpen U hKU
     refine Or.inr ⟨K, model.nonempty_preimage_open U hKU, ?_, ?_, hyK⟩
-    · rw [CompactDomain.interior_restrictOpen_carrier]
+    · rw [Geometry.Neck.CompactDomain.interior_restrictOpen_carrier]
       rintro w ⟨v, hv, rfl⟩
       exact hinside ⟨v, hv, hmap v⟩
     · intro w hw
@@ -417,14 +417,14 @@ theorem exists_uniform_spatial_neck_or_cap_core_on_noncompact_component
     ∃ C : ℝ, 1 ≤ C ∧ ∀ (P : OrientedThreeStage.{u}) (a s : ℝ)
       (G : P.IncomingSlab a s), ∃ q : ℝ, 0 < q ∧
       ∀ (L : G.TerminalLimitMetric) (c : G.terminalRegularOpen),
-        let U := connectedComponentOpen (I := ThreeSpaceModel) c
+        let U := connectedComponentOpen (I := Topology.Manifold.ThreeSpaceModel) c
         ¬ IsCompact (connectedComponent c) → ∀ (p x : U),
           q < metricScalarAt (L.metric.restrictOpen U) x →
-          ∀ (nk : SpatialNeck (L.metric.restrictOpen U) δ p) (z : Sphere 2) (level : ℝ),
+          ∀ (nk : Geometry.Neck.SpatialNeck (L.metric.restrictOpen U) δ p) (z : Sphere 2) (level : ℝ),
             |level| ≤ 4 → nk.map (z, level) = x →
-            Nonempty (SpatialNeck (L.metric.restrictOpen U) δ x) ∨
-            ∃ K : CompactDomain U,
-              Nonempty (CapCore K.carrier) ∧
+            Nonempty (Geometry.Neck.SpatialNeck (L.metric.restrictOpen U) δ x) ∨
+            ∃ K : Geometry.Neck.CompactDomain U,
+              Nonempty (Geometry.Neck.CapCore K.carrier) ∧
               nk.map '' (univ ×ˢ Icc (-4 : ℝ) 4) ⊆ interior K.carrier ∧
               (∀ w ∈ K.carrier,
                 metricScalarAt (L.metric.restrictOpen U) x / C <
@@ -463,7 +463,7 @@ theorem exists_uniform_spatial_neck_or_cap_core_on_noncompact_component
       exact K₀.connected.subset_connectedComponent hxK
     let K := K₀.restrictOpen U hKU
     refine Or.inr ⟨K, model.nonempty_preimage_open U hKU, ?_, ?_⟩
-    · rw [CompactDomain.interior_restrictOpen_carrier]
+    · rw [Geometry.Neck.CompactDomain.interior_restrictOpen_carrier]
       rintro w ⟨v, hv, rfl⟩
       exact hinside ⟨v, hv, hmap v⟩
     · intro w hw

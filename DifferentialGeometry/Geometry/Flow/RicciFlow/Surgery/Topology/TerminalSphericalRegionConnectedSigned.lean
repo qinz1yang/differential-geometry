@@ -24,7 +24,7 @@ theorem TerminalLimitMetric.exists_connected_spherical_region_with_signed_collar
         ∀ (A : ℝ) (y : G.terminalRegularOpen), 0 < A → q < 4 * C2 * A →
           metricScalarAt L.metric y ≤ A → ¬ IsCompact (connectedComponent y) →
           ∃ (ι : Type u) (v : ι → G.terminalRegularOpen)
-            (neck : ∀ i, SpatialNeck L.metric δ (v i)) (level : ι → ℝ)
+            (neck : ∀ i, Geometry.Neck.SpatialNeck L.metric δ (v i)) (level : ι → ℝ)
             (b : Finset ι) (C : Set G.terminalRegularOpen),
             b.Nonempty ∧ IsCompact C ∧ IsConnected C ∧ IsConnected (interior C) ∧
             closure (interior C) = C ∧
@@ -37,12 +37,12 @@ theorem TerminalLimitMetric.exists_connected_spherical_region_with_signed_collar
             (∃ charts : ChartedSpace (EuclideanHalfSpace 3) C,
               let _ := charts
               IsManifold (𝓡∂ 3) ∞ C ∧
-                IsSmoothEmbedding (𝓡∂ 3) ThreeSpaceModel ∞ (Subtype.val : C → G.terminalRegularOpen) ∧
+                IsSmoothEmbedding (𝓡∂ 3) Manifold.ThreeSpaceModel ∞ (Subtype.val : C → G.terminalRegularOpen) ∧
                 Subtype.val '' ((𝓡∂ 3).boundary C) = frontier C ∧
                 Subtype.val '' ((𝓡∂ 3).interior C) = interior C) ∧
             ∀ i ∈ b, |level i| ≤ 3 ∧
-              IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
-              (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Cylinder),
+              IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
+              (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Geometry.Neck.Cylinder),
                 2 * A < metricScalarAt L.metric ((neck i).map z) ∧
                   metricScalarAt L.metric ((neck i).map z) ≤ 8 * C2^2 * A) ∧
               (neck i).cylindricalChart.metricCloseOn L.metric δ
@@ -118,7 +118,7 @@ theorem TerminalLimitMetric.exists_connected_spherical_region_with_signed_collar
   have hatlasC : ∃ charts : ChartedSpace (EuclideanHalfSpace 3) C,
       let _ := charts
       IsManifold (𝓡∂ 3) ∞ C ∧
-        IsSmoothEmbedding (𝓡∂ 3) ThreeSpaceModel ∞ (Subtype.val : C → G.terminalRegularOpen) ∧
+        IsSmoothEmbedding (𝓡∂ 3) Manifold.ThreeSpaceModel ∞ (Subtype.val : C → G.terminalRegularOpen) ∧
         Subtype.val '' ((𝓡∂ 3).boundary C) = frontier C ∧
         Subtype.val '' ((𝓡∂ 3).interior C) = interior C := by
     have hlevel (i : {i // i ∈ b'}) : |level i.val| < δ⁻¹ := by

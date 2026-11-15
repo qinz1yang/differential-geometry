@@ -41,14 +41,14 @@ theorem closedBall_one_subset_of_ball_eq {M : Type*} [TopologicalSpace M]
     _ < ENNReal.ofReal ((k + 3 : ℕ) : ℝ) :=
         (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by push_cast; linarith)
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (neckModelTolerance) in
+open DifferentialGeometry.Geometry.Neck (neckModelTolerance) in
 open DifferentialGeometry.Geometry.Neck (exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives) in
 def crossingNeckAccuracy : ℝ :=
   neckModelTolerance
     (min ((Geometry.Neck.exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives.{u}).choose /
       2) (1 / 44))
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (neckModelTolerance_pos) in
+open DifferentialGeometry.Geometry.Neck (neckModelTolerance_pos) in
 open DifferentialGeometry.Geometry.Neck (exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives) in
 theorem crossingNeckAccuracy_pos : 0 < crossingNeckAccuracy.{u} :=
   neckModelTolerance_pos (lt_min (half_pos
@@ -98,10 +98,11 @@ end LimitPullback
 
 namespace ObservedHistory
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialNeck SpatialCanonicalWitness
-  neckModelTolerance neckModelTolerance_le
-  monotone_and_cover_of_riemannianBallOf_eq
-)
+open DifferentialGeometry.Geometry.Neck (SpatialNeck)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Neck (neckModelTolerance)
+open DifferentialGeometry.Geometry.Neck (neckModelTolerance_le)
+open DifferentialGeometry.Geometry.Neck (monotone_and_cover_of_riemannianBallOf_eq)
 open DifferentialGeometry.Geometry.Neck (exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives)
 open DifferentialGeometry.CheegerGromovCompactness (neck_alternatives_of_local_flow_limit_at_shifted_times)
 open DifferentialGeometry.CheegerGromovCompactness (tendsto_metricDerivNormSupOn_localPull_shifted_to_zero_of_time_lipschitz)
@@ -138,7 +139,7 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule
     (hwit : ∀ n (v : Icc (0 : ℝ) (H n).horizon), (v : ℝ) < t₀ n →
       (H n).time ((H n).activeStage v) < v → ∀ p : ((H n).stageAt v).Carrier,
         qs n < metricScalarAt ((H n).stageMetric ((H n).activeStage v) v) p →
-        ∃ Wt : SpatialCanonicalWitness ((H n).stageMetric ((H n).activeStage v) v) eps C1 C2 p,
+        ∃ Wt : Geometry.Neck.SpatialCanonicalWitness ((H n).stageMetric ((H n).activeStage v) v) eps C1 C2 p,
           Wt.capTubeHasNeckChart eps) :
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∃ C₀ : ℝ, 1 ≤ C₀ ∧ ∀ A : ℝ, 0 < A → ∀ᶠ i in atTop,
       ∀ x ∈ riemannianBallOf ((H (ψ i)).stageMetric ((H (ψ i)).activeStage (t (ψ i)))
@@ -155,7 +156,7 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule
     exists_local_pointed_flow_limits_with_time_lipschitz_survivor_maps_of_depth_schedule
       H t y R hR hRlim τ hτ htraced hκ hρ hsliver hnc hPhi hpinch
   let _ : ConnectedSpace P.M := hconn
-  obtain ⟨hVmono, hVcover⟩ := monotone_and_cover_of_riemannianBallOf_eq hconn hV
+  obtain ⟨hVmono, hVcover⟩ := Geometry.Neck.monotone_and_cover_of_riemannianBallOf_eq hconn hV
   have hβτ : ∀ k : ℕ, 0 < ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k := fun k =>
     mul_pos (by positivity) (hτ k)
   have hβτle : ∀ k : ℕ, ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k ≤ τ k := fun k => by
@@ -238,9 +239,9 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule
       2 * alpha ≤ 2 * (1 / 44 : ℝ) :=
         mul_le_mul_of_nonneg_left (min_le_right _ _) (by norm_num)
       _ < 1 / 11 := by norm_num
-  have hnmt : neckModelTolerance alpha < 1 / 11 :=
-    (neckModelTolerance_le alpha).trans_lt (by linarith only [halpha, hsmall2])
-  have hεα : eps ≤ neckModelTolerance alpha := heps
+  have hnmt : Geometry.Neck.neckModelTolerance alpha < 1 / 11 :=
+    (Geometry.Neck.neckModelTolerance_le alpha).trans_lt (by linarith only [halpha, hsmall2])
+  have hεα : eps ≤ Geometry.Neck.neckModelTolerance alpha := heps
   obtain ⟨C', hC'⟩ := hslice P.metric hcompl hcone h2α (by
     refine CheegerGromovCompactness.neck_alternatives_of_local_flow_limit_at_shifted_times halpha hsmall2 hf F Cd hcan
       hPc hconn hV hVF hφF (G := fun _ => P.metric) hψ₁ (σ := fun _ => σ₀)

@@ -68,7 +68,7 @@ theorem hmargin_history (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     (hD : StandardCap.transitionEnd + 10 < pp.modelRadius)
     (hcol : ∀ (b : (H.event i).RetainedBoundaryIndex) (x : standardCapWindow pp.modelRadius),
       ‖x.val‖ ≤ StandardCap.transitionEnd + 10 →
-      ∃ W : SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2 ((Rc.static b).window x),
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2 ((Rc.static b).window x),
         W.capTubeHasNeckChart ε)
     {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier}
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)

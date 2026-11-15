@@ -20,9 +20,9 @@ universe u
 theorem canonicalWitness_transport {S S' : OrientedThreeStage.{u}} (hS : S = S')
     {m : S.Metric} {m' : S'.Metric} (hm : HEq m m') {c ε C1 C2 : ℝ}
     (h : ∀ x : S.Carrier, c < metricScalarAt m x →
-      ∃ W : SpatialCanonicalWitness m ε C1 C2 x, W.capTubeHasNeckChart ε) :
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness m ε C1 C2 x, W.capTubeHasNeckChart ε) :
     ∀ x : S'.Carrier, c < metricScalarAt m' x →
-      ∃ W : SpatialCanonicalWitness m' ε C1 C2 x, W.capTubeHasNeckChart ε := by
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness m' ε C1 C2 x, W.capTubeHasNeckChart ε := by
   subst hS
   obtain rfl := eq_of_heq hm
   exact h

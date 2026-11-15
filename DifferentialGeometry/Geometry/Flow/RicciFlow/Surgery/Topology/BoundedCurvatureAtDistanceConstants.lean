@@ -22,11 +22,11 @@ universe u
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 def coneAccuracy : ℝ :=
-  min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) / (13000 * 13000)
+  min (Geometry.Neck.neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) / (13000 * 13000)
 
 theorem coneAccuracy_pos : 0 < coneAccuracy := by
-  have hmin : 0 < min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) :=
-    lt_min (neckModelTolerance_pos (by norm_num)) (by norm_num)
+  have hmin : 0 < min (Geometry.Neck.neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) :=
+    lt_min (Geometry.Neck.neckModelTolerance_pos (by norm_num)) (by norm_num)
   unfold coneAccuracy
   positivity
 
@@ -44,7 +44,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_slab_window_of_le
         1 ≤ q → Λ * q < S.flow.scalar t y →
         H.time (Fin.last H.eventCount) ≤ t - Λ / S.flow.scalar t y →
         (∀ x, q < S.flow.scalar t x →
-          ∃ W : SpatialCanonicalWitness (S.flow.base.metric t) ε C1 C2 x,
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.base.metric t) ε C1 C2 x,
             W.capTubeHasNeckChart ε) →
         H.EventSlabsDerivative Ctime q (Fin.last H.eventCount) →
         (S.restrictIncoming le_rfl S.lt le_rfl).DerivativeBoundBefore Ctime q t →
@@ -58,7 +58,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_slab_window_of_le
           S.flow.scalar t z ≤ Q * S.flow.scalar t y := by
   intro A hA
   have heps : 13000 * (13000 * ε) ≤
-      min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) := by
+      min (Geometry.Neck.neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) := by
     unfold coneAccuracy at hεle
     have h := (le_div_iff₀ (by norm_num : (0 : ℝ) < 13000 * 13000)).mp hεle
     linarith
@@ -160,7 +160,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_bounded_threshold
         0 < q → q ≤ Cq * S.flow.scalar t y → Λ ≤ S.flow.scalar t y →
         H.time (Fin.last H.eventCount) ≤ t - Λ / S.flow.scalar t y →
         (∀ x, q < S.flow.scalar t x →
-          ∃ W : SpatialCanonicalWitness (S.flow.base.metric t) ε C1 C2 x,
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.base.metric t) ε C1 C2 x,
             W.capTubeHasNeckChart ε) →
         H.EventSlabsDerivative Ctime q (Fin.last H.eventCount) →
         (S.restrictIncoming le_rfl S.lt le_rfl).DerivativeBoundBefore Ctime q t →
@@ -174,7 +174,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_bounded_threshold
           S.flow.scalar t z ≤ Q * S.flow.scalar t y := by
   intro A hA Cq
   have heps : 13000 * (13000 * ε) ≤
-      min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) := by
+      min (Geometry.Neck.neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) := by
     unfold coneAccuracy at hεle
     have h := (le_div_iff₀ (by norm_num : (0 : ℝ) < 13000 * 13000)).mp hεle
     linarith only [h]

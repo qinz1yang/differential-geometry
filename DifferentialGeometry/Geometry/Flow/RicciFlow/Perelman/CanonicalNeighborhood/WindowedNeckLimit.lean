@@ -27,40 +27,40 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace ThreeSpace (M i)]
-  [∀ i, IsManifold ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
+  [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
 theorem StrongNeck.eventually_transport_of_windowed_models
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := M i) (D i)}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
     (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
     (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
-    (L : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
+    (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
     [PreconnectedSpace L.M] (hcomplete : MetricComplete (L.atTime 0))
     {phi : ℕ → ℕ} (hphi : Tendsto phi atTop atTop)
     (F : PointedRiemannianConvergenceMaps ⟨fun i => (W i).model.atTime 0⟩
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
           (F.map i) K (Icc (-A) 0) order eta))
     {eps alpha : ℝ} {p : L.M} (nk : StrongNeck L.S eps p 0)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
-    (heps : eps < neckModelTolerance alpha) :
+    (heps : eps < Geometry.Neck.neckModelTolerance alpha) :
     ∀ᶠ i in atTop, ∃ nk' : StrongNeck (S (phi i)) (2 * alpha)
         ((W (phi i)).embedding (F.map i p)) (t (phi i)),
-      nk'.map = partialDiffeomorphTransMixed nk.map
-        (partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) := by
-  let Psi := fun i => partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding
+      nk'.map = Geometry.Metric.partialDiffeomorphTransMixed nk.map
+        (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) := by
+  let Psi := fun i => Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding
   let T := fun i => parabolicSolution (S (phi i)) (t (phi i))
     ((S (phi i)).scalar (t (phi i)) (x (phi i))) (W (phi i)).scalar_pos (W (phi i)).time_mem
   have hT (i : ℕ) : IsSolutionOn (T i) :=
     parabolicSolution_isSolutionOn (S (phi i)) (hS (phi i)) _ _ _ _
-  let B : Set Cylinder := univ ×ˢ Icc (-alpha⁻¹) alpha⁻¹
+  let B : Set Geometry.Neck.Cylinder := univ ×ˢ Icc (-alpha⁻¹) alpha⁻¹
   have hB : IsCompact B := isCompact_univ.prod isCompact_Icc
   have hrad : alpha⁻¹ < eps⁻¹ :=
-    inv_strictAnti₀ nk.eps_pos (heps.trans_le (neckModelTolerance_le alpha))
+    inv_strictAnti₀ nk.eps_pos (heps.trans_le (Geometry.Neck.neckModelTolerance_le alpha))
   have hBsource : B ⊆ nk.map.source := by
     intro y hy
     exact nk.domain ⟨hy.1, (neg_lt_neg hrad).trans_le hy.2.1, hy.2.2.trans_lt hrad⟩
@@ -73,14 +73,14 @@ theorem StrongNeck.eventually_transport_of_windowed_models
     exists_open_between_and_isCompact_closure hK isOpen_univ (subset_univ K)
   let U' : TopologicalSpace.Opens L.M := ⟨U, hUopen⟩
   let nk0 := nk.mono heps.le
-    ((neckModelTolerance_le alpha).trans_lt
+    ((Geometry.Neck.neckModelTolerance_le alpha).trans_lt
       ((lt_add_of_pos_left alpha ha).trans (by simpa only [two_mul] using hsmall)))
   have houter : ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, nk0.map y ∈ K := by
     intro y hy
     exact ⟨y, ⟨hy.1, hy.2.1.le, hy.2.2.le⟩, rfl⟩
   have hcomp (A : ℝ) (hA : 0 < A) (order : ℕ) (eta : ℝ) (heta : 0 < eta) :
       ∀ᶠ i in atTop, closure U ⊆ (Psi i).source ∧
-        Nonempty (MetricComparisonOn L.S.base.metric (T i).base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (T i).base.metric
           (Psi i) (closure U) (Icc (-A) 0) order eta) :=
     WindowedModelWitness.eventually_composed_comparison hS W hdelta
       (fun i s hs => ((W i).normalized_window (hreg i)).2 hs) L hcomplete hphi F hcmp
@@ -101,19 +101,19 @@ theorem StrongNeck.eventually_transport_of_windowed_models
     exact ⟨(Icc_subset_Icc (neg_le_neg hi) le_rfl).trans hcarrier,
       (Ioo_subset_Ioo (neg_le_neg hi) le_rfl).trans hregular⟩
   have hcompare : ∀ A : ℝ, 0 < A → ∀ order : ℕ, ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-      Nonempty (MetricComparisonOn L.S.base.metric (T i).base.metric
+      Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (T i).base.metric
         (Psi i) U' (Icc (-A) 0) order eta) := by
     intro A hA order eta heta
     refine (hcomp A hA order eta heta).mono fun i hi => ?_
     obtain ⟨C⟩ := hi.2
-    exact ⟨Geometry.Metric.MetricComparisonOn.mono C subset_closure le_rfl le_rfl⟩
+    exact ⟨Geometry.Metric.Comparison.MetricComparisonOn.mono C subset_closure le_rfl le_rfl⟩
   have hnecks := nk0.eventually_transport_of_comparisons L.isSolution ha hsmall U' hUcompact
     hK hKU houter T hT Psi hsource htimes hcompare
   refine hnecks.mono fun i hi => ?_
   obtain ⟨nk', hmap⟩ := hi
   have hh : ∃ out : StrongNeck (S (phi i)) (2 * alpha) (Psi i p)
       (parabolicTime (t (phi i)) ((S (phi i)).scalar (t (phi i)) (x (phi i))) 0),
-      out.map = partialDiffeomorphTransMixed nk.map (Psi i) := by
+      out.map = Geometry.Metric.partialDiffeomorphTransMixed nk.map (Psi i) := by
     refine ⟨nk'.ofParabolic (t (phi i)) ((S (phi i)).scalar (t (phi i)) (x (phi i)))
       (W (phi i)).scalar_pos (W (phi i)).time_mem 0, ?_⟩
     exact hmap
@@ -121,35 +121,35 @@ theorem StrongNeck.eventually_transport_of_windowed_models
   exact hh
 
 theorem LocalNeck.eventually_transport_of_windowed_models
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := M i) (D i)}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
     (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
     (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
-    (L : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
+    (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
     [PreconnectedSpace L.M] (hcomplete : MetricComplete (L.atTime 0))
     {phi : ℕ → ℕ} (hphi : Tendsto phi atTop atTop)
     (F : PointedRiemannianConvergenceMaps ⟨fun i => (W i).model.atTime 0⟩
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
           (F.map i) K (Icc (-A) 0) order eta))
     {eps alpha : ℝ} {p : L.M} {U : Set L.M} (nk : LocalNeck L.S eps p 0 U)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
-    (heps : eps < neckModelTolerance alpha) :
+    (heps : eps < Geometry.Neck.neckModelTolerance alpha) :
     ∀ᶠ i in atTop, ∃ nk' : LocalNeck (S (phi i)) (2 * alpha)
         ((W (phi i)).embedding (F.map i p)) (t (phi i))
-        ((partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) '' U),
-      nk'.strong.map = partialDiffeomorphTransMixed nk.strong.map
-        (partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) := by
+        ((Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) '' U),
+      nk'.strong.map = Geometry.Metric.partialDiffeomorphTransMixed nk.strong.map
+        (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) := by
   have hh := nk.strong.eventually_transport_of_windowed_models hS W hdelta hreg
     L hcomplete hphi F hcmp ha hsmall heps
   filter_upwards [hh] with i hi
   obtain ⟨nk', hmap⟩ := hi
-  let Psi : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel L.M (M (phi i)) ∞ :=
-    partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding
+  let Psi : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel L.M (M (phi i)) ∞ :=
+    Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding
   have hregion : nk'.region = Psi '' U := by
     change nk'.map '' (univ ×ˢ Icc (-10 : ℝ) 10) = Psi '' U
     calc
@@ -161,7 +161,7 @@ theorem LocalNeck.eventually_transport_of_windowed_models
       _ = Psi '' U := congrArg (fun V : Set L.M => Psi '' V) nk.region_eq.symm
   have hout : ∃ out : LocalNeck (S (phi i)) (2 * alpha)
       ((W (phi i)).embedding (F.map i p)) (t (phi i)) nk'.region,
-      out.strong.map = partialDiffeomorphTransMixed nk.strong.map Psi :=
+      out.strong.map = Geometry.Metric.partialDiffeomorphTransMixed nk.strong.map Psi :=
     ⟨nk'.toLocalNeck, hmap⟩
   rwa [hregion] at hout
 

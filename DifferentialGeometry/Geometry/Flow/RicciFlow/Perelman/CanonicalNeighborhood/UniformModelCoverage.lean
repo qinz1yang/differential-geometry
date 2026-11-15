@@ -23,8 +23,8 @@ private theorem high_curvature_model_threshold_of_connected
     (hsigma : 0 < sigma) (heta : 0 < eta) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ Q₀ : ℝ, 0 < Q₀ ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M],
-      ∀ (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D), IsSolutionOn S →
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M],
+      ∀ (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D), IsSolutionOn S →
         ∀ (o : TangentOrientationSection M) (a b : ℝ),
         Icc a b ⊆ D.carrier → Ioo a b ⊆ D.regular →
         PhiAlmostNonnegative S (Icc a b) Phi →
@@ -108,8 +108,8 @@ private theorem high_curvature_model_threshold_of_connected
 
 private theorem pinching_restrict_open
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
     {W : Set ℝ} {Phi : ℝ → ℝ} (hpin : PhiAlmostNonnegative S W Phi)
     (U : TopologicalSpace.Opens M) [SigmaCompactSpace U] :
     PhiAlmostNonnegative (solutionOnRestrictOpen S U) W Phi := by
@@ -128,8 +128,8 @@ theorem exists_uniform_high_curvature_model_threshold
     (hsigma : 0 < sigma) (heta : 0 < eta) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ Q₀ : ℝ, 0 < Q₀ ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M],
-      ∀ (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D), IsSolutionOn S →
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M],
+      ∀ (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D), IsSolutionOn S →
         ∀ (o : TangentOrientationSection M) (a b : ℝ),
         Icc a b ⊆ D.carrier → Ioo a b ⊆ D.regular →
         PhiAlmostNonnegative S (Icc a b) Phi →
@@ -140,10 +140,10 @@ theorem exists_uniform_high_curvature_model_threshold
     heps heps1 hkappa hsigma heta hPhi
   refine ⟨Q₀,hQ₀,?_⟩
   intro M _ _ _ _ _ D S hS o a b hcarrier hregular hpin hnc x t ht hhigh
-  let U := connectedComponentOpen (I := ThreeSpaceModel) x
-  let : CompactSpace U := connectedComponentOpen_compactSpace (I := ThreeSpaceModel) x
-  let : ConnectedSpace U := connectedComponentOpen_connectedSpace (I := ThreeSpaceModel) x
-  let y : U := connectedComponentPoint (I := ThreeSpaceModel) x
+  let U := connectedComponentOpen (I := Topology.Manifold.ThreeSpaceModel) x
+  let : CompactSpace U := connectedComponentOpen_compactSpace (I := Topology.Manifold.ThreeSpaceModel) x
+  let : ConnectedSpace U := connectedComponentOpen_connectedSpace (I := Topology.Manifold.ThreeSpaceModel) x
+  let y : U := connectedComponentPoint (I := Topology.Manifold.ThreeSpaceModel) x
   have hU : IsClosed (U : Set M) := isClosed_connectedComponent
   let L := solutionOnRestrictOpen S U
   have hL : IsSolutionOn L := isSolutionOn_restrictOpen S hS U
@@ -159,9 +159,9 @@ theorem exists_uniform_incoming_high_curvature_model_threshold
     (hsigma : 0 < sigma) (heta : 0 < eta) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ Q₀ : ℝ, 0 < Q₀ ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M],
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M],
       ∀ (a b : ℝ) (hab : a < b),
-        ∀ S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen a b hab),
+        ∀ S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen a b hab),
         IsSolutionOn S → ∀ o : TangentOrientationSection M,
         PhiAlmostNonnegative S (Ico a b) Phi →
         ParabolicallyKappaNoncollapsedBelowScale S (modelNoncollapseFactor * kappa) sigma →

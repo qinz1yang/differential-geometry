@@ -145,11 +145,11 @@ private theorem exists_spatialCanonicalWitness_of_extendAt (H : RetainedCoreHist
     (y : (H.stage (Fin.last H.eventCount)).Carrier)
     (ŷ : ((H.extendAt hend G hG hat hts).toHistory.stageAt
       (H.extendAtTime hend G hG hat hts)).Carrier) (hŷ : HEq ŷ y) {ε C1 C2 : ℝ}
-    (W : SpatialCanonicalWitness ((H.extendAt hend G hG hat hts).toHistory.stageMetric
+    (W : Geometry.Neck.SpatialCanonicalWitness ((H.extendAt hend G hG hat hts).toHistory.stageMetric
         ((H.extendAt hend G hG hat hts).toHistory.activeStage
           (H.extendAtTime hend G hG hat hts)) (H.extendAtTime hend G hG hat hts)) ε C1 C2 ŷ)
     (hW : W.capTubeHasNeckChart ε) :
-    ∃ W' : SpatialCanonicalWitness (G.flow.base.metric t) ε C1 C2 y,
+    ∃ W' : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric t) ε C1 C2 y,
       W'.capTubeHasNeckChart ε := by
   have hlast : (H.extendAt hend G hG hat hts).toHistory.activeStage
       (H.extendAtTime hend G hG hat hts) = Fin.last H.eventCount :=
@@ -163,7 +163,7 @@ private theorem exists_spatialCanonicalWitness_of_extendAt (H : RetainedCoreHist
   change ∀ ŷ : ((H.extendAt hend G hG hat hts).toHistory.stage
       ((H.extendAt hend G hG hat hts).toHistory.activeStage
         (H.extendAtTime hend G hG hat hts))).Carrier, HEq ŷ y →
-    ∀ W : SpatialCanonicalWitness ((H.extendAt hend G hG hat hts).toHistory.stageMetric
+    ∀ W : Geometry.Neck.SpatialCanonicalWitness ((H.extendAt hend G hG hat hts).toHistory.stageMetric
         ((H.extendAt hend G hG hat hts).toHistory.activeStage
           (H.extendAtTime hend G hG hat hts)) (H.extendAtTime hend G hG hat hts)) ε C1 C2 ŷ,
       W.capTubeHasNeckChart ε → _
@@ -239,7 +239,7 @@ theorem spatialCrossingContinuation_holds (P₀ : OrientedThreeStage.{u}) (g₀ 
         G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) < θ ∧
         ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t ((n : ℝ) + 1)
           (1 - 1 / ((n : ℝ) + 2))) ∧
-      ¬ ∃ W : SpatialCanonicalWitness (G.flow.base.metric t) ε C C y,
+      ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric t) ε C C y,
         W.capTubeHasNeckChart ε := by
     as_aux_lemma =>
       intro n
@@ -263,7 +263,7 @@ theorem spatialCrossingContinuation_holds (P₀ : OrientedThreeStage.{u}) (g₀ 
             (H.toHistory.event j).incoming (H.prefixRecords j.castSucc records)
             (fun y t => (H.toHistory.event j).incoming.flow.scalar t y * (t - H.time j.castSucc) < θ ∧
               ¬ H.CapWindowPoint records j.castSucc y t ((n : ℝ) + 1) (1 - 1 / ((n : ℝ) + 2)) ∧
-              ∀ W : SpatialCanonicalWitness ((H.toHistory.event j).incoming.flow.base.metric t)
+              ∀ W : Geometry.Neck.SpatialCanonicalWitness ((H.toHistory.event j).incoming.flow.base.metric t)
                 ε C C y, ¬ W.capTubeHasNeckChart ε)
             (ζ := 1 / ((n : ℝ) + 1)) (ζ' := qcan n / 4) (ς := 1 / ((n : ℝ) + 2)) (by positivity)
             (div_pos (hq0 n) (by norm_num)) (by positivity) hη₃ (hq0 n).le ht₀ hdb hdOn
@@ -298,7 +298,7 @@ theorem spatialCrossingContinuation_holds (P₀ : OrientedThreeStage.{u}) (g₀ 
             (fun y t => G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) < θ ∧
               ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t ((n : ℝ) + 1)
                 (1 - 1 / ((n : ℝ) + 2)) ∧
-              ∀ W : SpatialCanonicalWitness (G.flow.base.metric t) ε C C y,
+              ∀ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric t) ε C C y,
                 ¬ W.capTubeHasNeckChart ε)
             (ζ := 1 / ((n : ℝ) + 1)) (ζ' := qcan n / 4) (ς := 1 / ((n : ℝ) + 2)) (by positivity)
             (div_pos (hq0 n) (by norm_num)) (by positivity) hη₃ (hq0 n).le ht₀ hdb hdOn

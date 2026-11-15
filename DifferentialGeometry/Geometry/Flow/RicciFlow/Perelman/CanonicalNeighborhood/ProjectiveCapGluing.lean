@@ -46,21 +46,21 @@ variable {P M : Type*} [TopologicalSpace P] [ChartedSpace ThreeSpace P]
   [TopologicalSpace M] [ChartedSpace ThreeSpace M] [T2Space M]
 
 theorem exists_projectivePresentation_of_diagonal_slab_and_exterior_ball
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ P)
-    (Phi : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P M ∞) {L : ℝ} (hL : 0 < L)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ P)
+    (Phi : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P M ∞) {L : ℝ} (hL : 0 < L)
     (hsource : d '' (Geometry.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) ⊆ Phi.source)
-    (G : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞)
+    (G : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ThreeSpace M ∞)
     (hG : Metric.closedBall (0 : ThreeSpace) 1 ⊆ G.source)
     (hGo : G '' Metric.ball (0 : ThreeSpace) 1 =
       (Phi '' (d '' (Geometry.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L))))ᶜ)
 :
-    ∃ e : RealProjectiveThreeSpace ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ M,
+    ∃ e : RealProjectiveThreeSpace ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ M,
       (∀ z : Cylinder, z ∈ univ ×ˢ Icc (-L) L →
         e (Geometry.cylinderDiagonalQuotientDiffeomorph (Geometry.cylinderDiagonalQuotientMap z)).val =
           Phi (d (Geometry.cylinderDiagonalQuotientMap z))) ∧
       ∃ pr : ProjectivePresentation M,
         (∀ a : Sphere 3, pr.quotient a = e (realProjectiveSpaceQuotientMap a)) ∧
-        ∃ D : ThreeSpace ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ ThreeSpace,
+        ∃ D : ThreeSpace ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ ThreeSpace,
           D '' Metric.closedBall (0 : ThreeSpace) 1 = Metric.closedBall (0 : ThreeSpace) 1 ∧
           (∀ z ∈ Metric.closedBall (0 : ThreeSpace) 1,
             e (realProjectiveThreeAffineBall L hL.ne' z) = G (D z)) := by

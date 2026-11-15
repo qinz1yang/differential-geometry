@@ -199,7 +199,7 @@ theorem exists_spatialCanonicalWitness_extendAt_of_before (H : RetainedCoreHisto
       ((H.extendAt hend G hG hat hts).toHistory.activeStage v)).Carrier)
     (hq : q < metricScalarAt ((H.extendAt hend G hG hat hts).toHistory.stageMetric
       ((H.extendAt hend G hG hat hts).toHistory.activeStage v) v) p) :
-    ∃ W : SpatialCanonicalWitness ((H.extendAt hend G hG hat hts).toHistory.stageMetric
+    ∃ W : Geometry.Neck.SpatialCanonicalWitness ((H.extendAt hend G hG hat hts).toHistory.stageMetric
         ((H.extendAt hend G hG hat hts).toHistory.activeStage v) v) ε C1 C2 p,
       W.capTubeHasNeckChart ε := by
   have hmem := (H.extendAt hend G hG hat hts).toHistory.activeStage_mem v

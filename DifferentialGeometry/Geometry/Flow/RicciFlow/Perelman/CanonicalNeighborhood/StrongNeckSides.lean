@@ -27,16 +27,16 @@ open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions (SpatialNeckSphere S
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
   {eps eta t : ℝ} {v p : M}
-  {h : SmoothRiemannianMetric ThreeSpaceModel M} {yStar : SpatialNeckSphere}
+  {h : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {yStar : SpatialNeckSphere}
   {W : SpatialNeckWitness h yStar p eta}
 
 namespace StrongNeck
 
 theorem bicollar_zero_sides_eq_of_centralSphere_eq (nk : StrongNeck S eps v t)
-    (ψ : Diffeomorph ThreeSpaceModel ThreeSpaceModel M ThreeSpace ∞) (sides : SpatialNeckSideData W)
+    (ψ : Diffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel M ThreeSpace ∞) (sides : SpatialNeckSideData W)
     (hsphere : nk.map '' (univ ×ˢ ({0} : Set ℝ)) = W.centralSphere) :
     (nk.bicollarSides ψ (axialZero (inv_pos.mpr nk.eps_pos))).compactSide = sides.lower 0 ∧
       (nk.bicollarSides ψ (axialZero (inv_pos.mpr nk.eps_pos))).endSide = sides.upper 0 := by
@@ -88,17 +88,17 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_localCapOfCompactSide_outer_radius :
     ∃ eta C : ℝ, 0 < eta ∧ 0 < C ∧
-      ∀ (M : Type u) [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-        [CompleteSpace M] (J : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) J)
+      ∀ (M : Type u) [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+        [CompleteSpace M] (J : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) J)
         (eps time : ℝ) (v : M) (nk : StrongNeck S eps v time)
-        (psi : Diffeomorph ThreeSpaceModel ThreeSpaceModel M ThreeSpace ∞)
+        (psi : Diffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel M ThreeSpace ∞)
         (ho : IsAxiallyOriented nk.bicollar (nk.bicollarSides psi))
-        (core : CapCore (closure
+        (core : Geometry.Neck.CapCore (closure
           (nk.bicollarSides psi (axialZero (inv_pos.mpr nk.eps_pos))).compactSide))
         (p : M) (hp : p ∈ (nk.bicollarSides psi
           (axialZero (inv_pos.mpr nk.eps_pos))).compactSide),
         eps ≤ eta →
-        (∀ x y : M, dist x y = metricDistance (S.base.metric time) x y) →
+        (∀ x y : M, dist x y = Geometry.Metric.metricDistance (S.base.metric time) x y) →
         Geometry.HasNonnegativeSectionalCurvature (S.base.metric time) →
         ∀ c : ℝ≥0 → M, Isometry c → c 0 = p →
           IsCompact {x : M | busemann c x ≤ 0} ∧
@@ -106,7 +106,7 @@ theorem exists_localCapOfCompactSide_outer_radius :
           ∀ x ∈ cap.core.carrier ∪ cap.tube,
             dist p x ≤ dist p v + C / Real.sqrt (S.scalar time v) +
               Metric.diam {x : M | busemann c x ≤ 0} := by
-  obtain ⟨eta, heta, hconvert⟩ := exists_spatialNeckWitness_of_spatialNeck
+  obtain ⟨eta, heta, hconvert⟩ := Geometry.Neck.exists_spatialNeckWitness_of_spatialNeck
     spatialNeckControlEpsilon_pos
   obtain ⟨Cd, hCd, hdiam⟩ := metricDistance_core_le_of_neckCoreDiameterBound.{u}
     neckCoreDiameterBound_holds
@@ -118,15 +118,15 @@ theorem exists_localCapOfCompactSide_outer_radius :
   let _ : NoncompactSpace M := psi.symm.toHomeomorph.isClosedEmbedding.noncompactSpace
   let _ : LocallyPathConnectedSpace M := psi.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
   let g := S.base.metric time
-  let : RiemannianBundle (fun x : M => TangentSpace ThreeSpaceModel x) := ⟨g.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle ThreeSpace (fun x : M => TangentSpace ThreeSpaceModel x) :=
+  let : RiemannianBundle (fun x : M => TangentSpace Topology.Manifold.ThreeSpaceModel x) := ⟨g.toRiemannianMetric⟩
+  let : IsContinuousRiemannianBundle ThreeSpace (fun x : M => TangentSpace Topology.Manifold.ThreeSpaceModel x) :=
     ⟨⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩⟩
-  have hnorm : Geometry.Riemannian.IsMetricNorm (I := ThreeSpaceModel) g :=
+  have hnorm : Geometry.Riemannian.IsMetricNorm (I := Topology.Manifold.ThreeSpaceModel) g :=
     Geometry.Riemannian.isMetricNorm_of_riemannianBundle g
-  let : IsRiemannianManifold ThreeSpaceModel M := by
+  let : IsRiemannianManifold Topology.Manifold.ThreeSpaceModel M := by
     refine ⟨fun y z => ?_⟩
     rw [edist_dist, hintrinsic]
-    rw [metricDistance, riemannianEDistOf_eq_riemannianEDist g hnorm]
+    rw [Geometry.Metric.metricDistance, riemannianEDistOf_eq_riemannianEDist g hnorm]
     exact ENNReal.ofReal_toReal (Geometry.Riemannian.Exponential.riemannianEDist_ne_top y z)
   have hcomplete : RiemannianMetricComplete g :=
     Geometry.Topology.riemannianMetricComplete_of_isMetricNorm g hnorm
@@ -265,7 +265,7 @@ theorem exists_localCapOfCompactSide_outer_radius :
         (by change |(0 : ℝ)| ≤ 5 * Real.pi; rw [abs_zero]; positivity)
         (abs_le.mpr ⟨hz.1, hz.2.trans (by positivity)⟩)
       rw [W'.marked, riemannianEDistOf_eq_riemannianEDist g hnorm,
-        ← IsRiemannianManifold.out (I := ThreeSpaceModel)] at hedist
+        ← IsRiemannianManifold.out (I := Topology.Manifold.ThreeSpaceModel)] at hedist
       have hd : dist v (W'.embedding z) ≤ 11 * Real.pi * spatialNeckScale g v := by
         have hs := spatialNeckScale_pos g v nk.Q_pos
         exact (edist_le_ofReal (by positivity)).mp hedist.le

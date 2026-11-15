@@ -43,10 +43,10 @@ omit [BoundarylessManifold I M] in
 theorem rawTensorConnLap_spectralCoefficient
     (g_bg : SmoothRiemannianMetric I M)
     (Tsm : Integral.L2.SmoothCcTensor g_bg 0 2)
-    (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g_bg 0 2) :
+    (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g_bg 0 2) :
     tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g_bg)
         (Integral.L2.SmoothCcTensor.toL2 (rawTensorConnLapSmooth (I := I) g_bg 0 2 Tsm)) i =
-      (- Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda (I := I) (M := M) i) *
+      (- TensorEigenIdx.lambda (I := I) (M := M) i) *
         tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g_bg)
           (Integral.L2.SmoothCcTensor.toL2 Tsm) i := by
   exact rawLap_coeff (I := I) (M := M) g_bg 2

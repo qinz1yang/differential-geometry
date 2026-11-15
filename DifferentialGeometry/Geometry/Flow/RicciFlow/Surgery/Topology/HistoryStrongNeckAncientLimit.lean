@@ -16,8 +16,7 @@ noncomputable section
 open Set Filter TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-  (SpatialCanonicalWitness SpatialCanonicalAlternative)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness SpatialCanonicalAlternative)
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory

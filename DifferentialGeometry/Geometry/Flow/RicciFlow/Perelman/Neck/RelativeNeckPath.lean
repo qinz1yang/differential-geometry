@@ -20,13 +20,13 @@ namespace DifferentialGeometry.Geometry.Neck
 universe u v
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-  (g : SmoothRiemannianMetric ThreeSpaceModel M) {eps : ℝ}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+  (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) {eps : ℝ}
   {ι : Type v} [Finite ι] (point : ι → M) (savedNeck : ∀ i, SpatialNeck g eps (point i))
   (savedLevel : ι → ℝ) (W : Set M) (lower : Sphere 2 → M)
 
 private structure RelativeNeckPath where
-  map : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞
+  map : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞
   source : univ ×ˢ Icc (0 : ℝ) 1 ⊆ map.source
   lower_eq : ∀ q, map (q, 0) = lower q
   point : M
@@ -115,7 +115,7 @@ private theorem RelativeNeckPath.outward_graph
 private def RelativeNeckPath.returned
     (T : RelativeNeckPath g point savedNeck savedLevel W lower) : Prop :=
   ∃ (i : ι) (ρ : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2)
-    (R : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
+    (R : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞),
     univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source ∧
     (∀ q, R (q, 0) = lower q) ∧
     (∀ q, R (q, 1) = (savedNeck i).map (ρ q, savedLevel i)) ∧
@@ -324,8 +324,8 @@ omit [Finite ι] in
 theorem exists_spatial_neck_cylinder_stop_or_return_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-        (g : SmoothRiemannianMetric ThreeSpaceModel M)
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+        (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
         (ι : Type v) [Finite ι] (point : ι → M)
         (saved : ∀ i, SpatialNeck g eps (point i)) (level : ι → ℝ) (W : Set M),
         IsCompact (closure Wᶜ) →
@@ -334,7 +334,7 @@ theorem exists_spatial_neck_cylinder_stop_or_return_tolerance :
         Pairwise (fun i j => Disjoint
           (range (fun q : Sphere 2 => (saved i).map (q, level i)))
           (range (fun q : Sphere 2 => (saved j).map (q, level j)))) →
-        ∀ (A : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
+        ∀ (A : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞),
           univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source →
           (∀ i, Disjoint (range (fun q : Sphere 2 => A (q,0)))
             (range (fun q : Sphere 2 => (saved i).map (q,level i)))) →
@@ -348,7 +348,7 @@ theorem exists_spatial_neck_cylinder_stop_or_return_tolerance :
             frontier (W ∪ A '' (univ ×ˢ Icc (0 : ℝ) 1)) =
               range (fun q : Sphere 2 => nk.map (q,a)) ∪
                 ⋃ i, range (fun q : Sphere 2 => (saved i).map (q,level i)) →
-            (∃ (R : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞) (p' : M)
+            (∃ (R : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞) (p' : M)
               (nk' : SpatialNeck g eps p') (a' : ℝ) (κ' : Sphere 2 ≃ₘ⟮SphereModel,SphereModel⟯ Sphere 2),
               univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source ∧ |a'| ≤ 4 ∧
               (∀ q : Sphere 2, R (q,0) = A (q,0)) ∧
@@ -363,7 +363,7 @@ theorem exists_spatial_neck_cylinder_stop_or_return_tolerance :
                   ⋃ i, range (fun q : Sphere 2 => (saved i).map (q,level i)) ∧
               ¬ Nonempty (SpatialNeck g eps (nk'.map (nk'.center,a')))) ∨
             (∃ (i : ι) (ρ : Sphere 2 ≃ₘ⟮SphereModel,SphereModel⟯ Sphere 2)
-              (R : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
+              (R : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞),
               univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source ∧
               (∀ q : Sphere 2, R (q,0) = A (q,0)) ∧
               (∀ q : Sphere 2, R (q,1) = (saved i).map (ρ q,level i)) ∧

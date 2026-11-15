@@ -31,18 +31,18 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 theorem eventually_pointed_zero_order_comparison
-    {X : PointedFlowSeq.{u, 0, 0} (I := ThreeSpaceModel)}
-    {L : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) X.D} {phi : ℕ → ℕ}
-    (Phi : PointedCGHMaps (I := ThreeSpaceModel) X (L.atTime (I := ThreeSpaceModel) 0) phi)
-    {kappa : ℝ} (hsource : ∀ i, KLim (I := ThreeSpaceModel) kappa (X.term i))
-    (hlimit : KLim (I := ThreeSpaceModel) kappa L)
+    {X : PointedFlowSeq.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)}
+    {L : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) X.D} {phi : ℕ → ℕ}
+    (Phi : PointedCGHMaps (I := Topology.Manifold.ThreeSpaceModel) X (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0) phi)
+    {kappa : ℝ} (hsource : ∀ i, KLim (I := Topology.Manifold.ThreeSpaceModel) kappa (X.term i))
+    (hlimit : KLim (I := Topology.Manifold.ThreeSpaceModel) kappa L)
     {a b : ℝ} (hab : a ≤ b) (hb : b ≤ 0) (K : Set L.M) (hK : IsCompact K)
     (hconv : ∀ t ∈ Icc a 0,
-      ∃ C : MetricConvergenceData (I := ThreeSpaceModel) (Phi.atTime (L := L) t),
+      ∃ C : MetricConvergenceData (I := Topology.Manifold.ThreeSpaceModel) (Phi.atTime (L := L) t),
         ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData
-          (I := ThreeSpaceModel) (Phi.atTime (L := L) t) k)
+          (I := Topology.Manifold.ThreeSpaceModel) (Phi.atTime (L := L) t) k)
     (ε : ℝ) (hε : 0 < ε) :
-    ∀ᶠ i in atTop, Nonempty (MetricComparisonOn
+    ∀ᶠ i in atTop, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn
       (fun s => L.S.base.metric s) (fun s => (X.term (phi i)).S.base.metric s)
       (Phi.map i) K (Icc a b) 0 ε) := by
   classical
@@ -56,25 +56,25 @@ theorem eventually_pointed_zero_order_comparison
     (hab.trans hb) K hK hconv δ hδ, hG K hK] with i hi hGi
   obtain ⟨U, _hU, hKU, _hUsource, hpair⟩ := hGi
   have hquadratic (t : ℝ) (ht : t ∈ Icc a b) (x : L.M) (hx : x ∈ K)
-      (v : TangentSpace ThreeSpaceModel x) :
+      (v : TangentSpace Topology.Manifold.ThreeSpaceModel x) :
       |(G i t).inner x v v - (L.S.base.metric t).inner x v v| ≤
         δ * (L.S.base.metric t).inner x v v := by
     rw [hpair t x (hKU hx) v v]
     exact (hi.2 t ⟨ht.1, ht.2.trans hb⟩ x hx v).trans
       (mul_le_mul_of_nonneg_left (hlimit.metric_inner_le (ht.2.trans hb) le_rfl x v) hδ.le)
   have hzeroBound (t : ℝ) (ht : t ∈ Icc a b) (x : L.M) (hx : x ∈ K) :
-      tensor02CovDerivNormWith (I := ThreeSpaceModel) 0 (J i 0 t)
+      tensor02CovDerivNormWith (I := Topology.Manifold.ThreeSpaceModel) 0 (J i 0 t)
         (L.S.base.metric t) (L.S.base.metric t) x ≤ ε := by
     rw [hJzero i t]
     have h := DifferentialGeometry.Geometry.Metric.metric_error_norm_le_of_quadratic_control (G i t) (L.S.base.metric t) x
       hδ.le (hquadratic t ht x hx)
-    have hdim : Module.finrank ℝ (TangentSpace ThreeSpaceModel x) = 3 := by
+    have hdim : Module.finrank ℝ (TangentSpace Topology.Manifold.ThreeSpaceModel x) = 3 := by
       change Module.finrank ℝ ThreeSpace = 3
       simp [ThreeSpace]
     rw [hdim] at h
     norm_num only [Nat.cast_ofNat] at h
     exact h.trans hsmall
-  let jet : ℕ → ℝ → Tensor0SField (I := ThreeSpaceModel) (M := L.M) (n := ∞) 2 :=
+  let jet : ℕ → ℝ → Tensor0SField (I := Topology.Manifold.ThreeSpaceModel) (M := L.M) (n := ∞) 2 :=
     fun q t => if a = b ∧ q ≠ 0 then 0 else J i q t
   have hjzero (t : ℝ) : jet 0 t = J i 0 t := by simp only [jet, ne_eq, not_true_eq_false,
     and_false, ↓reduceIte]

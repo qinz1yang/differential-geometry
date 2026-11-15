@@ -31,8 +31,8 @@ variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
   (C : SphericalCapping M N T)
 
 theorem nonempty_capCore_image_coreInclusion
-    {K : Set M.Carrier} (cap : CapCore K) (hK : K ⊆ T.core) :
-    Nonempty (CapCore (C.coreInclusion '' (Subtype.val ⁻¹' K : Set T.core))) := by
+    {K : Set M.Carrier} (cap : Geometry.Neck.CapCore K) (hK : K ⊆ T.core) :
+    Nonempty (Geometry.Neck.CapCore (C.coreInclusion '' (Subtype.val ⁻¹' K : Set T.core))) := by
   obtain ⟨x,hx⟩ := cap.nonempty_carrier
   obtain ⟨F,hFs,_,hF,_⟩ := C.exists_core_neighborhood_partialDiffeomorph ⟨x,hK hx⟩
   have heq : F '' K = C.coreInclusion '' (Subtype.val ⁻¹' K : Set T.core) := by
@@ -46,7 +46,7 @@ theorem nonempty_capCore_image_coreInclusion
   exact cap.image_of_partialDiffeomorph F (hK.trans hFs)
 
 theorem isPoincareStandard_component_of_capCore_union_cap
-    {K : Set N.Carrier} (cap : CapCore K) (b : T.Boundary)
+    {K : Set N.Carrier} (cap : Geometry.Neck.CapCore K) (b : T.Boundary)
     (c : ConnectedComponents N.Carrier)
     (hcover : K ∪ range (C.cap b) = N.componentSet c) :
     isPoincareStandard (N.component c).Carrier := by
@@ -92,7 +92,7 @@ theorem isPoincareStandard_component_of_capCore_union_cap
   exact isPoincareStandard_of_positiveComponent W
 
 theorem isPoincareStandard_component_of_capCore_and_cap_cover
-    {K : Set M.Carrier} (cap : CapCore K) (hK : K ⊆ T.core)
+    {K : Set M.Carrier} (cap : Geometry.Neck.CapCore K) (hK : K ⊆ T.core)
     (b : T.Boundary) (c : ConnectedComponents N.Carrier)
     (hcover : (C.coreInclusion '' (Subtype.val ⁻¹' K : Set T.core)) ∪
       range (C.cap b) = N.componentSet c) :
@@ -126,7 +126,7 @@ theorem exists_cap_partialDiffeomorph (b : T.Boundary) :
           ((C.boundary_eq b _).trans (by simp))⟩
 
 theorem nonempty_capCore_union_caps_of_finite_ball_complement
-    {Ω : Set M.Carrier} (cap : CapCore Ω) (s : Finset T.Boundary)
+    {Ω : Set M.Carrier} (cap : Geometry.Neck.CapCore Ω) (s : Finset T.Boundary)
     (B : T.Boundary → PartialDiffeomorph (𝓡 3) (𝓡 3) ThreeSpace M.Carrier ∞)
     (hB : ∀ b ∈ s, closedBall (0 : ThreeSpace) 1 ⊆ (B b).source)
     (hinside : ∀ b ∈ s, B b '' closedBall (0 : ThreeSpace) 1 ⊆ interior Ω)
@@ -136,7 +136,7 @@ theorem nonempty_capCore_union_caps_of_finite_ball_complement
     (x : T.core)
     (hcomponent : Ω \ ⋃ b ∈ s, B b '' ball (0 : ThreeSpace) 1 =
       (Subtype.val : T.core → M.Carrier) '' connectedComponent x) :
-    Nonempty (CapCore (C.coreInclusion '' connectedComponent x ∪ ⋃ b ∈ s, range (C.cap b))) ∧
+    Nonempty (Geometry.Neck.CapCore (C.coreInclusion '' connectedComponent x ∪ ⋃ b ∈ s, range (C.cap b))) ∧
       ∃ J : PartialDiffeomorph (𝓡 3) (𝓡 3) M.Carrier N.Carrier ∞,
         Ω ⊆ J.source ∧
         J '' Ω = C.coreInclusion '' connectedComponent x ∪ ⋃ b ∈ s, range (C.cap b) ∧

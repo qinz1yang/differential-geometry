@@ -29,12 +29,12 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_sla
 universe u
 
 theorem canonicalWitness_toSpatial_ne_neck {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps C1 C2 : ℝ} {x : M} {t : ℝ}
+    [ChartedSpace ThreeSpace M] [IsManifold Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    {D : RealTimeInterval} {S : SolutionOn (I := Manifold.ThreeSpaceModel) (M := M) D} {eps C1 C2 : ℝ} {x : M} {t : ℝ}
     (K : CanonicalWitness S eps C1 C2 x t) (hK : ¬ ∃ data, K.alternative = .neck data) :
-    ∀ n, K.toSpatial.alternative ≠ .neck n := by
+    ∀ n, K.toSpatial.alternative ≠ Geometry.Neck.SpatialCanonicalAlternative.neck n := by
   intro n hn
-  change K.alternative.toSpatial = SpatialCanonicalAlternative.neck n at hn
+  change K.alternative.toSpatial = Geometry.Neck.SpatialCanonicalAlternative.neck n at hn
   cases halt : K.alternative with
   | neck data => exact hK ⟨data, halt⟩
   | cap data deep =>
@@ -280,7 +280,7 @@ theorem exists_birth {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
       (y := y) hyz (by rw [htT]; exact hkt.le) (by rw [htT]; exact hts)
       (by rw [htT]; exact hdepth)
     rwa [htT] at h
-  have hinner : ∀ (v : standardCapWindow D) (w : TangentSpace ThreeSpaceModel v),
+  have hinner : ∀ (v : standardCapWindow D) (w : TangentSpace Manifold.ThreeSpaceModel v),
       (1 / 2) * ((Q.val.metric T).restrictOpen (standardCapWindow D)).inner v w w ≤
         (S.base.metric T).inner v w w := fun v w =>
     (hlower Q (standardCapWindow D) (S.base.metric T) T hTΘ v
@@ -291,7 +291,7 @@ theorem exists_birth {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     rw [hzx]
     linarith only [hxD, hrD]
   obtain ⟨hcpt, -⟩ := hplace D L z hL0 hzr Q T hTΘ (S.base.metric T) hinner
-  have key : ∃ W : SpatialCanonicalWitness (localPullMetric (scaleMetric q hq
+  have key : ∃ W : Geometry.Neck.SpatialCanonicalWitness (localPullMetric (scaleMetric q hq
       (Gk.flow.base.metric t)) (fun w => (Ξ w).val.val) hΦ) ε C C z,
       W.capTubeHasNeckChart ε ∧ 2 * W.radius < L ∧
         ((∃ data, K.alternative = .neck data) ∨ IsPreconnected (frontier W.domain.carrier)) := by
@@ -320,18 +320,18 @@ theorem exists_birth {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     SmoothRiemannianMetric.ext_inner fun v w₁ w₂ => by
       simp only [scaleMetric_inner]
       field_simp [hq.ne']
-  have hWit : ∃ W' : SpatialCanonicalWitness (Gk.flow.base.metric t) ε C C (Ξ z).val.val,
+  have hWit : ∃ W' : Geometry.Neck.SpatialCanonicalWitness (Gk.flow.base.metric t) ε C C (Ξ z).val.val,
       W'.capTubeHasNeckChart ε ∧
-        ((∃ data, K.alternative = .neck data) ∨ ∀ n, W'.alternative ≠ .neck n) := by
+        ((∃ data, K.alternative = .neck data) ∨ ∀ n, W'.alternative ≠ Geometry.Neck.SpatialCanonicalAlternative.neck n) := by
     rw [← hscale]
     refine ⟨(W.pushforwardOfInjectiveULift hΦ hinj hWr hcpt).scaleMetric q⁻¹ (inv_pos.mpr hq),
-      SpatialCanonicalWitness.capTubeHasNeckChart.scaleMetric q⁻¹ (inv_pos.mpr hq)
+      Geometry.Neck.SpatialCanonicalWitness.capTubeHasNeckChart.scaleMetric q⁻¹ (inv_pos.mpr hq)
         (hW.pushforwardOfInjectiveULift hΦ hinj hWr hcpt), ?_⟩
     rcases hWalt with hn | hWf
     · exact Or.inl hn
     · refine Or.inr fun n => ?_
-      apply SpatialCanonicalWitness.alternative_ne_neck_of_isPreconnected_frontier
-      rw [SpatialCanonicalWitness.domain_scaleMetric]
+      apply Geometry.Neck.SpatialCanonicalWitness.alternative_ne_neck_of_isPreconnected_frontier
+      rw [Geometry.Neck.SpatialCanonicalWitness.domain_scaleMetric]
       exact W.isPreconnected_frontier_pushforwardOfInjectiveULift hΦ hinj hWr hcpt hWf
   obtain ⟨W', hW', hW'alt⟩ := hWit
   have hAt : H.StronglyCanonicalAtFull k Gk ε ε C C (Ξ z).val.val t := by

@@ -25,13 +25,13 @@ universe u
 
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 attribute [local instance] FiniteHorn.ambientMetric
 
 namespace FiniteHorn
 
-structure EndGeometry {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) where
+structure EndGeometry {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : FiniteHorn g) where
   unique_endpoint : (⋂ i, closure ((fun x : W => (x : UniformSpace.Completion W)) '' H.subend i)) =
     {H.endpoint}
   intrinsic_ambient : ∃ i, (∀ x ∈ H.subend i, ∀ y ∈ H.subend i,
@@ -44,7 +44,7 @@ structure EndGeometry {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Finite
     ∀ R : ℝ, 0 < R → ∀ᶠ i in Filter.atTop, ∀ z ∈ H.outerFrontier,
       R * dist (w i : UniformSpace.Completion W) H.endpoint < dist (H.inclusion (w i)) z
 
-structure RayApproximation {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g)
+structure RayApproximation {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : FiniteHorn g)
     (a b : EndRay H.endpoint) (lo hi : Fin 2 → ℝ) where
   targetIndex : ℕ
   armIndex : ℕ
@@ -57,7 +57,7 @@ structure RayApproximation {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : F
   arm : Fin 2 → ℕ → ℝ → W
   length : Fin 2 → ℕ → ℝ
   length_pos : ∀ k i, 0 < length k i
-  arm_smooth : ∀ k i, ContMDiffOn 𝓘(ℝ, ℝ) ThreeSpaceModel ∞ (arm k i) (Set.Icc 0 (length k i))
+  arm_smooth : ∀ k i, ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel ∞ (arm k i) (Set.Icc 0 (length k i))
   arm_mem : ∀ k i s, s ∈ Set.Icc 0 (length k i) → arm k i s ∈ H.subend armIndex
   parameter : Fin 2 → ℕ → ℝ → ℝ
   starts : ∀ k i, arm k i 0 = base i
@@ -68,7 +68,7 @@ structure RayApproximation {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : F
   connectors : ∀ i, ∀ s ∈ Set.Icc 0 (length 0 i), ∀ t ∈ Set.Icc 0 (length 1 i),
     ∃ c : ℝ → W, c 0 = arm 0 i s ∧
       c 1 = arm 1 i t ∧
-      ContMDiffOn 𝓘(ℝ, ℝ) ThreeSpaceModel ∞ c (Set.Icc (0 : ℝ) 1) ∧
+      ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel ∞ c (Set.Icc (0 : ℝ) 1) ∧
       (∀ u ∈ Set.Icc (0 : ℝ) 1, c u ∈ H.subend connectorIndex) ∧
       ∀ u ∈ Set.Icc (0 : ℝ) 1, ∀ v ∈ Set.Icc (0 : ℝ) 1,
         dist (c u) (c v) = |u - v| *
@@ -89,7 +89,7 @@ def endComparisonAngle {E : UniformSpace.Completion W} (a b : EndRay E) (s t : �
 
 namespace FiniteHorn
 
-structure EndAngles {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) where
+structure EndAngles {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : FiniteHorn g) where
   angle : EndRay H.endpoint → EndRay H.endpoint → ℝ
   range : ∀ a b, angle a b ∈ Set.Icc 0 Real.pi
   limit : ∀ a b, ∀ eta : ℝ, 0 < eta → ∃ d : ℝ, 0 < d ∧ d ≤ min a.length b.length ∧
@@ -109,7 +109,7 @@ structure EndAngles {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHo
 
 attribute [local instance] EndAngles.metric
 
-structure AnnularConvergence {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g)
+structure AnnularConvergence {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : FiniteHorn g)
     (angles : EndAngles H) (ray : EndRay H.endpoint) (d : ℕ → ℝ) where
   relation : ℝ → ℝ → ℕ → Set ((ℝ × UniformSpace.Completion angles.quotient) × W)
   error : ℝ → ℝ → ℕ → ℝ
@@ -132,11 +132,11 @@ structure AnnularConvergence {g : SmoothRiemannianMetric ThreeSpaceModel W} (H :
       (((1, (angles.classOf ray : UniformSpace.Completion angles.quotient)), ray.point (d i))) ∈
         relation a b i)
 
-structure HornBarriers {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g)
+structure HornBarriers {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : FiniteHorn g)
     (ray : EndRay H.endpoint) (d : ℕ → ℝ) where
   sphere : ℕ → Sphere 2 → W
   embedding : ∀ i, _root_.Topology.IsEmbedding (sphere i)
-  smooth : ∀ i, ContMDiff SphereModel ThreeSpaceModel ∞ (sphere i)
+  smooth : ∀ i, ContMDiff SphereModel Topology.Manifold.ThreeSpaceModel ∞ (sphere i)
   diameter_bound : ∃ L : ℝ, 0 < L ∧ ∀ᶠ i in Filter.atTop, ∀ x ∈ Set.range (sphere i),
     dist (ray.point (d i)) x ≤ L / Real.sqrt (metricScalarAt g (ray.point (d i)))
   radial_barrier : ∀ eta : ℝ, 0 < eta → eta < 1 / 10 → ∀ᶠ i in Filter.atTop,
@@ -145,7 +145,7 @@ structure HornBarriers {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Finit
       1 + eta < dist (c ⟨1, by simp⟩ : UniformSpace.Completion W) H.endpoint / d i →
       ∃ t, c t ∈ Set.range (sphere i)
 
-structure NeckSectionBarrier {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g)
+structure NeckSectionBarrier {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : FiniteHorn g)
     (ray : EndRay H.endpoint) (d : ℕ → ℝ) where
   tube : ℕ → GlobalNeckTube W
   section_diameter : ∃ L : ℝ, 0 < L ∧ ∀ᶠ i in Filter.atTop,

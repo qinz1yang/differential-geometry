@@ -25,8 +25,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
 
 omit [SigmaCompactSpace M] in
 theorem WindowedModelWitness.almost_isometric_inverse_segment_of_center_distance_le
@@ -72,23 +72,23 @@ theorem WindowedModelWitness.almost_isometric_inverse_segment_of_center_distance
     apply RiemannianMetricComplete.closedEBall_isCompact
     exact ⟨MetricComplete.complete (W.model.atTime 0) (W.model_ancient.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))⟩
   have hquad (y : W.model.M) (hy : y ∈ riemannianClosedBallOf g W.model.basepoint R)
-      (v : TangentSpace ThreeSpaceModel y) :
-      h.inner (W.embedding y) (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y v)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y v) ≤ L ^ 2 * g.inner y v v ∧
+      (v : TangentSpace Topology.Manifold.ThreeSpaceModel y) :
+      h.inner (W.embedding y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y v)
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y v) ≤ L ^ 2 * g.inner y v v ∧
       g.inner y v v ≤ L ^ 2 * h.inner (W.embedding y)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y v) (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y v) := by
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y v) := by
     have hyfull := riemannianClosedBallOf_mono g W.model.basepoint hradius hy
     have hc := W.comparison.equivalence 0
       (show (0 : ℝ) ∈ Icc (-modelDepth eps) 0 from
         ⟨neg_nonpos.mpr (inv_nonneg.mpr W.eps_pos.le), le_rfl⟩) y hyfull v
     rw [W.comparison.pullback_eq 0 y hyfull (fun _ => v)] at hc
     have ha := HasCurvDerivBound.inner_self_nonneg g y v
-    have hb := HasCurvDerivBound.inner_self_nonneg h (W.embedding y) (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y v)
+    have hb := HasCurvDerivBound.inner_self_nonneg h (W.embedding y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y v)
     constructor
     · exact hc.2.trans (mul_le_mul_of_nonneg_right
         ((add_le_add (le_refl (1 : ℝ)) heps_delta).trans hLsq) ha)
     · have hbound : g.inner y v v ≤ L * h.inner (W.embedding y)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y v) (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y v) := by
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y v) := by
         calc
           _ ≤ (L * (1 - eps)) * g.inner y v v := le_mul_of_one_le_left ha hfactor
           _ = L * ((1 - eps) * g.inner y v v) := mul_assoc _ _ _
@@ -132,10 +132,10 @@ theorem WindowedModelWitness.almost_isometric_inverse_segment_of_center_distance
     intro z w hz hw
     simpa only [L] using hcontrol.2 z hz w hw
   exact DifferentialGeometry.biLipschitzOn_of_quasiIsometry_geodesic
-    (riemannianEDistOf (I := ThreeSpaceModel) g)
-    (riemannianEDistOf (I := ThreeSpaceModel) h)
-    (fun z => riemannianEDistOf_self (I := ThreeSpaceModel) h z)
-    (fun x y z => riemannianEDistOf_triangle (I := ThreeSpaceModel) h x y z)
+    (riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) g)
+    (riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) h)
+    (fun z => riemannianEDistOf_self (I := Topology.Manifold.ThreeSpaceModel) h z)
+    (fun x y z => riemannianEDistOf_triangle (I := Topology.Manifold.ThreeSpaceModel) h x y z)
     W.embedding.symm hinvBase hA hB hdelta hdelta_one γ hcenterBase hsegment hcmp
 
 omit [SigmaCompactSpace M] in
@@ -175,8 +175,8 @@ theorem exists_windowed_strongNeck_near_minimizing_segment (kappa B : ℝ)
     {alpha : ℝ} (ha : 0 < alpha) (hsmall : alpha < 1 / 32) :
     ∃ A epsStar : ℝ, 0 < A ∧ 0 < epsStar ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D),
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
         IsSolutionOn S → ∀ (eps : ℝ) (x : M) (t : ℝ)
           (W : WindowedModelWitness eps kappa S x t),
           eps ≤ epsStar →
@@ -190,12 +190,12 @@ theorem exists_windowed_strongNeck_near_minimizing_segment (kappa B : ℝ)
               riemannianEDistOf (rescaledMetric S t (S.scalar t x) W.scalar_pos 0)
                 (γ s) (γ r) = ENNReal.ofReal |s - r|) →
             Nonempty (StrongNeck S (2 * alpha) x t) := by
-  have htol : neckModelTolerance alpha < 1 / 11 :=
-    (neckModelTolerance_le_smallness alpha).trans_lt
-      ((backgroundJetSmallness_ceil_lt_self _ ha hsmall).trans (by linarith))
+  have htol : Geometry.Neck.neckModelTolerance alpha < 1 / 11 :=
+    (Geometry.Neck.neckModelTolerance_le_smallness alpha).trans_lt
+      ((Geometry.Neck.backgroundJetSmallness_ceil_lt_self _ ha hsmall).trans (by linarith))
   obtain ⟨A, delta, hA, hdelta, hdelta_one, hneck⟩ :=
     KappaSolutions.exists_strongNeck_radius_near_almost_isometric_segment.{u}
-      kappa (2 * B) (mul_nonneg (by norm_num) hB) (neckModelTolerance_pos ha) htol
+      kappa (2 * B) (mul_nonneg (by norm_num) hB) (Geometry.Neck.neckModelTolerance_pos ha) htol
   obtain ⟨epsTransfer, hepsTransfer, htransfer⟩ := exists_windowed_neck_transfer_threshold.{u} ha hsmall
   let R := (1 + delta) * (3 * (A + B) + 2)
   have hR : 0 < R := mul_pos (by linarith) (by linarith)
@@ -227,8 +227,8 @@ theorem exists_windowed_strongNeck_of_minimizing_segment (kappa : ℝ)
     {alpha : ℝ} (ha : 0 < alpha) (hsmall : alpha < 1 / 32) :
     ∃ A epsStar : ℝ, 0 < A ∧ 0 < epsStar ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D),
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
         IsSolutionOn S → ∀ (eps : ℝ) (x : M) (t : ℝ)
           (W : WindowedModelWitness eps kappa S x t),
           eps ≤ epsStar →
@@ -253,8 +253,8 @@ theorem exists_windowed_strongNeck_near_long_minimizing_segment (kappa B : ℝ)
     {alpha : ℝ} (ha : 0 < alpha) (hsmall : alpha < 1 / 32) :
     ∃ A epsStar : ℝ, 0 < A ∧ 0 < epsStar ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D),
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
         IsSolutionOn S → ∀ (eps : ℝ) (x : M) (t : ℝ)
           (W : WindowedModelWitness eps kappa S x t),
           eps ≤ epsStar →
@@ -304,10 +304,10 @@ theorem exists_eventually_windowed_strongNeck_near_scalar_blowup_endpoint (kappa
     {alpha : ℝ} (ha : 0 < alpha) (hsmall : alpha < 1 / 32) :
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ (M : ℕ → Type u) [∀ i, TopologicalSpace (M i)]
-        [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold ThreeSpaceModel ∞ (M i)]
+        [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)]
         [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
         (D : ℕ → RealTimeInterval)
-        (S : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := M i) (D i)),
+        (S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)),
         (∀ i, IsSolutionOn (S i)) → ∀ (eps : ℝ), eps ≤ epsStar →
           ∀ (t : ℕ → ℝ) (γ : ∀ i, ℝ → M i) (ell : ℕ → ℝ) (rho : ℝ),
             0 < rho → Tendsto ell atTop (𝓝 rho) → ∀ R : Ico 0 rho → ℝ,

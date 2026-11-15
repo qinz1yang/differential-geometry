@@ -21,19 +21,19 @@ universe u
 theorem exists_spatial_neck_first_frontier_annulus_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-        (g : SmoothRiemannianMetric ThreeSpaceModel M) (p : M) (nk : SpatialNeck g eps p)
-        (ι : Type*) [Finite ι] (point : ι → M) (neck : ∀ i, SpatialNeck g eps (point i))
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+        (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (p : M) (nk : Geometry.Neck.SpatialNeck g eps p)
+        (ι : Type*) [Finite ι] (point : ι → M) (neck : ∀ i, Geometry.Neck.SpatialNeck g eps (point i))
         (level : ι → ℝ), (∀ i, |level i| ≤ 4) →
         Pairwise (fun i j => Disjoint (range (fun q => (neck i).map (q, level i)))
           (range (fun q => (neck j).map (q, level j)))) →
         ∀ f : Sphere 2 → ℝ, ContMDiff SphereModel 𝓘(ℝ) ∞ f → (∀ q, |f q| < 1 / 10) →
         (∀ i, Disjoint (range (fun q => nk.map (q, f q)))
           (range (fun q => (neck i).map (q, level i)))) →
-        (∃ i, (nk.map '' {z : Cylinder | f z.1 ≤ z.2 ∧ z.2 ≤ 3} ∩
+        (∃ i, (nk.map '' {z : Geometry.Neck.Cylinder | f z.1 ≤ z.2 ∧ z.2 ≤ 3} ∩
           range (fun q => (neck i).map (q, level i))).Nonempty) →
         ∃ i, ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (h : Sphere 2 → ℝ)
-          (A : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞),
+          (A : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M ∞),
           ContMDiff SphereModel 𝓘(ℝ) ∞ h ∧ (∀ q, f q < h q) ∧
           (∃ q, h q ≤ 3) ∧ (∀ q, h q < 31 / 10) ∧
           univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source ∧
@@ -50,7 +50,7 @@ theorem exists_spatial_neck_first_frontier_annulus_tolerance :
   intro eps heps M _ _ _ _ g p nk ι _ point neck level hlevel hdis f hf hfsmall havoid hmeet
   classical
   let S (i : ι) := range (fun q : Sphere 2 => (neck i).map (q, level i))
-  let B := nk.map '' {z : Cylinder | f z.1 ≤ z.2 ∧ z.2 ≤ 3}
+  let B := nk.map '' {z : Geometry.Neck.Cylinder | f z.1 ≤ z.2 ∧ z.2 ≤ 3}
   let s : Set ι := {i | (B ∩ S i).Nonempty}
   have hsmall (i : ι) (hi : i ∈ s) :
       ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (h : Sphere 2 → ℝ),
@@ -105,7 +105,7 @@ theorem exists_spatial_neck_first_frontier_annulus_tolerance :
   have hlen : (4 : ℝ) < eps⁻¹ :=
     (lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr (by linarith only [nk.eps_small])
   have hsource (i : ι) (hi : i ∈ s) :
-      {z : Cylinder | z.2 ∈ uIcc (f z.1) (hfun i z.1)} ⊆ nk.map.source := by
+      {z : Geometry.Neck.Cylinder | z.2 ∈ uIcc (f z.1) (hfun i z.1)} ⊆ nk.map.source := by
     intro z hz
     change z.2 ∈ uIcc (f z.1) (hfun i z.1) at hz
     rw [mem_uIcc] at hz
@@ -195,9 +195,9 @@ theorem exists_spatial_neck_first_frontier_annulus_tolerance :
 theorem exists_spatial_neck_return_deleting_frontier_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-        (g : SmoothRiemannianMetric ThreeSpaceModel M) (p : M) (nk : SpatialNeck g eps p)
-        (ι : Type*) [Finite ι] (point : ι → M) (neck : ∀ i, SpatialNeck g eps (point i))
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+        (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (p : M) (nk : Geometry.Neck.SpatialNeck g eps p)
+        (ι : Type*) [Finite ι] (point : ι → M) (neck : ∀ i, Geometry.Neck.SpatialNeck g eps (point i))
         (level : ι → ℝ), (∀ i, |level i| ≤ 4) →
         Pairwise (fun i j => Disjoint (range (fun q => (neck i).map (q, level i)))
           (range (fun q => (neck j).map (q, level j)))) →
@@ -209,10 +209,10 @@ theorem exists_spatial_neck_return_deleting_frontier_tolerance :
         frontier W = range (fun q => nk.map (q, f q)) ∪
           ⋃ i, range (fun q => (neck i).map (q, level i)) →
         (∃ δ > 0, ∀ t, 0 < t → t < δ → nk.map (nk.center, t) ∉ W) →
-        (∃ i, (nk.map '' {z : Cylinder | f z.1 ≤ z.2 ∧ z.2 ≤ 3} ∩
+        (∃ i, (nk.map '' {z : Geometry.Neck.Cylinder | f z.1 ≤ z.2 ∧ z.2 ≤ 3} ∩
           range (fun q => (neck i).map (q, level i))).Nonempty) →
         ∃ i, ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2)
-          (A : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞),
+          (A : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M ∞),
           univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source ∧
           (∀ q, A (q, 0) = nk.map (q, f q)) ∧
           (∀ q, A (q, 1) = (neck i).map (η q, level i)) ∧
@@ -281,7 +281,7 @@ theorem exists_spatial_neck_return_deleting_frontier_tolerance :
       · obtain ⟨j, hj⟩ := mem_iUnion.mp hu
         exact mem_iUnion.mpr ⟨j.val, hj⟩
   have hband : A '' (univ ×ˢ Icc (0 : ℝ) 1) =
-      nk.map '' {z : Cylinder | f z.1 ≤ z.2 ∧ z.2 ≤ h z.1} := by
+      nk.map '' {z : Geometry.Neck.Cylinder | f z.1 ≤ z.2 ∧ z.2 ≤ h z.1} := by
     ext x
     constructor
     · rintro ⟨⟨q, t⟩, ht, htx⟩
@@ -301,13 +301,13 @@ theorem exists_spatial_neck_return_deleting_frontier_tolerance :
         ring
       exact (congrArg nk.map (show (q, f q + (h q - f q) * r) = (q, t) from
         Prod.ext rfl he)).trans htx
-  have hsource : {z : Cylinder | f z.1 ≤ z.2 ∧ z.2 ≤ h z.1} ⊆ nk.map.source := by
+  have hsource : {z : Geometry.Neck.Cylinder | f z.1 ≤ z.2 ∧ z.2 ≤ h z.1} ⊆ nk.map.source := by
     intro z hz
     have hlen : (4 : ℝ) < eps⁻¹ :=
       (lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr (by linarith [nk.eps_small])
     exact nk.domain ⟨mem_univ _, by linarith [(abs_lt.mp (hfsmall z.1)).1, hz.1],
       by linarith [hupperbound z.1, hz.2]⟩
-  have houtband : (nk.map '' {z : Cylinder | f z.1 < z.2 ∧ z.2 < h z.1} \ W).Nonempty := by
+  have houtband : (nk.map '' {z : Geometry.Neck.Cylinder | f z.1 < z.2 ∧ z.2 < h z.1} \ W).Nonempty := by
     obtain ⟨δ, hδ, hout⟩ := hout
     have hhpos : 0 < h nk.center := hfzero ▸ hfh nk.center
     let t := min δ (h nk.center) / 2
@@ -318,7 +318,7 @@ theorem exists_spatial_neck_return_deleting_frontier_tolerance :
   have hinter := (DifferentialGeometry.Topology.graphBand_image_inter_closed_of_frontier_eq_union
     nk.map.toOpenPartialHomeomorph f h hf.continuous hh.continuous hfh hsource
     (hregular ▸ isClosed_closure) hfront' (hband ▸ hUavoid) houtband).2
-  change (nk.map '' {z : Cylinder | f z.1 ≤ z.2 ∧ z.2 ≤ h z.1}) ∩ W =
+  change (nk.map '' {z : Geometry.Neck.Cylinder | f z.1 ≤ z.2 ∧ z.2 ≤ h z.1}) ∩ W =
     range (fun q => nk.map (q, f q)) ∪ range (fun q => nk.map (q, h q)) at hinter
   rw [← hband] at hinter
   have hface (t : ℝ) : A '' (univ ×ˢ ({t} : Set ℝ)) = range (fun q => A (q, t)) := by
@@ -355,9 +355,9 @@ theorem exists_spatial_neck_finite_frontier_step_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric ThreeSpaceModel M) (p : M) (nk : SpatialNeck g eps p)
-          (ι : Type*) [Finite ι] (point : ι → M) (neck : ∀ i, SpatialNeck g eps (point i))
+          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (p : M) (nk : Geometry.Neck.SpatialNeck g eps p)
+          (ι : Type*) [Finite ι] (point : ι → M) (neck : ∀ i, Geometry.Neck.SpatialNeck g eps (point i))
           (level : ι → ℝ), (∀ i, |level i| ≤ 4) →
           Pairwise (fun i j => Disjoint (range (fun q => (neck i).map (q, level i)))
             (range (fun q => (neck j).map (q, level j)))) → ∀
@@ -369,7 +369,7 @@ theorem exists_spatial_neck_finite_frontier_step_tolerance :
           (∀ i, Disjoint (range (fun q => nk.map (q, f q)))
             (range (fun q => (neck i).map (q, level i)))) →
           (∃ δ : ℝ, 0 < δ ∧ ∀ t, 0 < t → t < δ → nk.map (nk.center, t) ∉ W) →
-          (∃ A : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞,
+          (∃ A : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M ∞,
             (univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source) ∧
             (∀ q t, A (q, t) = nk.map (q, f q + (3 - f q) * t)) ∧
             (∀ q, A (q, 0) = nk.map (q, f q)) ∧
@@ -383,7 +383,7 @@ theorem exists_spatial_neck_finite_frontier_step_tolerance :
             nk.map '' (univ ×ˢ Icc (1 : ℝ) 2) ⊆
               (A '' (univ ×ˢ Icc (0 : ℝ) 1)) \ W) ∨
           (∃ i, ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2)
-            (A : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞),
+            (A : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M ∞),
             (univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source) ∧
             (∀ q, A (q, 0) = nk.map (q, f q)) ∧
             (∀ q, A (q, 1) = (neck i).map (η q, level i)) ∧
@@ -402,7 +402,7 @@ theorem exists_spatial_neck_finite_frontier_step_tolerance :
     (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
       (0 : ThreeSpace) (by norm_num : (0 : ℝ) ≤ 1))
   let S : Set M := ⋃ i, range (fun q : Sphere 2 => (neck i).map (q, level i))
-  let B := nk.map '' {z : Cylinder | f z.1 ≤ z.2 ∧ z.2 ≤ 3}
+  let B := nk.map '' {z : Geometry.Neck.Cylinder | f z.1 ≤ z.2 ∧ z.2 ≤ 3}
   by_cases hmeet : (B ∩ S).Nonempty
   · right
     have hmeet' : ∃ i, (B ∩ range (fun q => (neck i).map (q, level i))).Nonempty := by
@@ -414,7 +414,7 @@ theorem exists_spatial_neck_finite_frontier_step_tolerance :
   · left
     have hlen : (3 : ℝ) < eps⁻¹ :=
       (lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr (by linarith [nk.eps_small])
-    have hsource : {z : Cylinder | z.2 ∈ uIcc (f z.1) 3} ⊆ nk.map.source := by
+    have hsource : {z : Geometry.Neck.Cylinder | z.2 ∈ uIcc (f z.1) 3} ⊆ nk.map.source := by
       intro z hz
       change z.2 ∈ uIcc (f z.1) 3 at hz
       rw [uIcc_of_le (by linarith [(abs_lt.mp (hfsmall z.1)).2])] at hz

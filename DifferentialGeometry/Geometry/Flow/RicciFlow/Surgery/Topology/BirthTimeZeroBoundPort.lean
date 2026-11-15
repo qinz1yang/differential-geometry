@@ -321,7 +321,7 @@ private theorem exists_spatialCanonicalWitness_before_birth
     (hvk : H.time (H.toHistory.activeStage v) < v)
     (z : (H.toHistory.stageAt v).Carrier)
     (hq : q < metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage v) v) z) :
-    ∃ W : Perelman.CanonicalNeighborhood.FiniteHorn.SpatialCanonicalWitness
+    ∃ W : Geometry.Neck.SpatialCanonicalWitness
         (H.toHistory.stageMetric (H.toHistory.activeStage v) v) ε C1 C2 z,
       W.capTubeHasNeckChart ε := by
   have hk : H.toHistory.activeStage v < H.toHistory.activeStage t :=

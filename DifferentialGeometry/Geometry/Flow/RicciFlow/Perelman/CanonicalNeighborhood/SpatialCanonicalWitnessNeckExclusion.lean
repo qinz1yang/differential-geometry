@@ -22,8 +22,8 @@ universe u
 
 theorem exists_tolerance_alternative_eq_neck_of_spatialNeck (C1 C2 : ℝ) :
     ∃ eta : ℝ, 0 < eta ∧
-    ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-      [T2Space M] [SigmaCompactSpace M] (g : SmoothRiemannianMetric ThreeSpaceModel M)
+    ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+      [T2Space M] [SigmaCompactSpace M] (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
       (epsc epsb eps : ℝ) (y : M) (W : SpatialCanonicalWitness g epsc C1 C2 y),
       W.capTubeHasNeckChart epsb → epsb ≤ 1 / 1000 → eps ≤ eta →
       Nonempty (SpatialNeck g eps y) →

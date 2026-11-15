@@ -16,9 +16,9 @@ open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.return_path_or_two_complement_components
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
     [T2Space M] [ConnectedSpace M]
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
     {t : ℝ} (ht : t ∈ Ioo (-1 : ℝ) 1) (q : Sphere 2) :
     let S := range (fun u : Sphere 2 => nk.map (u, t))
     let a := nk.map (q, (-1 + t) / 2)
@@ -63,8 +63,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.return_path_or_two
       hS.isOpen_compl.connectedComponentIn, hS.isOpen_compl.connectedComponentIn⟩
 
 private theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_loop_crossing_center_once_of_return_path
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
     (q : Sphere 2)
     (γ : Path (nk.map (q, (-1 : ℝ) / 2)) (nk.map (q, (1 : ℝ) / 2)))
     (hγ : ∀ s, γ s ∉ range (fun u : Sphere 2 => nk.map (u, 0))) :
@@ -115,9 +115,9 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_loo
     rfl
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.loop_crossing_center_once_or_two_complement_components
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
     [T2Space M] [ConnectedSpace M]
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
     (q : Sphere 2) :
     let S := range (fun u : Sphere 2 => nk.map (u, 0))
     let a := nk.map (q, (-1 : ℝ) / 2)

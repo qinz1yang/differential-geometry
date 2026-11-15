@@ -167,8 +167,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
 
 attribute [local instance] RoundComponent.topology RoundComponent.charted RoundComponent.smooth
   RoundComponent.t2 RoundComponent.compact RoundComponent.connected
@@ -176,9 +176,9 @@ attribute [local instance] RoundComponent.topology RoundComponent.charted RoundC
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem RoundComponent.map_isLocalDiffeomorph
     {eps : ℝ} {x : M} {t : ℝ} {U : Set M} (R : RoundComponent S eps x t U) :
-    IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ R.map := by
+    IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ R.map := by
   intro z
-  exact R.map.isLocalDiffeomorphAt ThreeSpaceModel ThreeSpaceModel ∞ (by rw [R.source_eq]; trivial)
+  exact R.map.isLocalDiffeomorphAt Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ (by rw [R.source_eq]; trivial)
 
 omit [T2Space M] [SigmaCompactSpace M] in
 private theorem RoundComponent.exists_of_metric_deriv_reserve
@@ -206,7 +206,7 @@ private theorem RoundComponent.exists_of_metric_deriv_reserve
     (scaleMetric (S.scalar u y) hq (S.base.metric u)) heps (by linarith)
     (R.map.contMDiffOn_toFun.mono (by rw [R.source_eq]))
     (by intro z _ v; rw [metricTensorField_apply, localPullMetric_inner]) hb
-  let cmp := MetricComparisonOn.ofMapMetricApproximation A ({0} : Set ℝ)
+  let cmp := Geometry.Metric.Comparison.MetricComparisonOn.ofMapMetricApproximation A ({0} : Set ℝ)
   let R' : RoundComponent S eps y u U := {
     Z := R.Z
     topology := R.topology
@@ -243,11 +243,11 @@ private theorem RoundComponent.bilinear_bounds_of_metric_deriv_reserve
     (hsmall : metricDerivNormSupOn univ n
       (localPullMetric (scaleMetric (S.scalar u y) hq (S.base.metric u)) R.map R.map_isLocalDiffeomorph)
       R.metric R.metric < eta) :
-    ∀ z (v : TangentSpace ThreeSpaceModel z),
+    ∀ z (v : TangentSpace Topology.Manifold.ThreeSpaceModel z),
       (1 - eta) * R.metric.inner z v v ≤ S.scalar u y * (S.base.metric u).inner (R.map z)
-        (mfderiv ThreeSpaceModel ThreeSpaceModel R.map z v) (mfderiv ThreeSpaceModel ThreeSpaceModel R.map z v) ∧
+        (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel R.map z v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel R.map z v) ∧
       S.scalar u y * (S.base.metric u).inner (R.map z)
-        (mfderiv ThreeSpaceModel ThreeSpaceModel R.map z v) (mfderiv ThreeSpaceModel ThreeSpaceModel R.map z v) ≤
+        (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel R.map z v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel R.map z v) ≤
           (1 + eta) * R.metric.inner z v v := by
   intro z v
   let g := localPullMetric (scaleMetric (S.scalar u y) hq (S.base.metric u))
@@ -291,8 +291,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
 
 attribute [local instance] RoundComponent.topology RoundComponent.charted RoundComponent.smooth
   RoundComponent.t2 RoundComponent.compact RoundComponent.connected
@@ -311,11 +311,11 @@ theorem RoundComponent.eventually_exists_of_strict_metric_deriv_bound
           metricDerivNormSupOn univ ⌈eps⁻¹⌉₊
             (localPullMetric (scaleMetric (S.scalar z.1 z.2) hq (S.base.metric z.1))
               R.map R.map_isLocalDiffeomorph) R.metric R.metric < eta ∧
-          (∀ p (v : TangentSpace ThreeSpaceModel p),
+          (∀ p (v : TangentSpace Topology.Manifold.ThreeSpaceModel p),
             (1 - eta) * R.metric.inner p v v ≤ S.scalar z.1 z.2 * (S.base.metric z.1).inner (R.map p)
-              (mfderiv ThreeSpaceModel ThreeSpaceModel R.map p v) (mfderiv ThreeSpaceModel ThreeSpaceModel R.map p v) ∧
+              (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel R.map p v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel R.map p v) ∧
             S.scalar z.1 z.2 * (S.base.metric z.1).inner (R.map p)
-              (mfderiv ThreeSpaceModel ThreeSpaceModel R.map p v) (mfderiv ThreeSpaceModel ThreeSpaceModel R.map p v) ≤
+              (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel R.map p v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel R.map p v) ≤
                 (1 + eta) * R.metric.inner p v v) ∧
           ∃ R' : RoundComponent S eps z.2 z.1 U,
             R'.Z = R.Z ∧ HEq R'.metric R.metric ∧ HEq R'.map R.map ∧
@@ -354,11 +354,11 @@ theorem RoundComponent.eventually_exists_of_lt_tolerance
           metricDerivNormSupOn univ ⌈eps⁻¹⌉₊
             (localPullMetric (scaleMetric (S.scalar z.1 z.2) hq (S.base.metric z.1))
               R.map R.map_isLocalDiffeomorph) R.metric R.metric < eta ∧
-          (∀ p (v : TangentSpace ThreeSpaceModel p),
+          (∀ p (v : TangentSpace Topology.Manifold.ThreeSpaceModel p),
             (1 - eta) * R.metric.inner p v v ≤ S.scalar z.1 z.2 * (S.base.metric z.1).inner (R.map p)
-              (mfderiv ThreeSpaceModel ThreeSpaceModel R.map p v) (mfderiv ThreeSpaceModel ThreeSpaceModel R.map p v) ∧
+              (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel R.map p v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel R.map p v) ∧
             S.scalar z.1 z.2 * (S.base.metric z.1).inner (R.map p)
-              (mfderiv ThreeSpaceModel ThreeSpaceModel R.map p v) (mfderiv ThreeSpaceModel ThreeSpaceModel R.map p v) ≤
+              (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel R.map p v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel R.map p v) ≤
                 (1 + eta) * R.metric.inner p v v) ∧
           ∃ R' : RoundComponent S eps z.2 z.1 U,
             R'.Z = R.Z ∧ HEq R'.metric R.metric ∧ HEq R'.map R.map ∧

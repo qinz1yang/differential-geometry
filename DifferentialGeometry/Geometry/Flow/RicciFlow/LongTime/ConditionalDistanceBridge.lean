@@ -24,7 +24,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
 theorem ObservedHistory.inFixedHamiltonIveyRegion_of_initial (H : ObservedHistory.{u}) {pF : CutoffParameters}
     (recordsF : ∀ i, GeometricCutoffRecord H i pF) {a₀ : ℝ} (ha₀ : 0 < a₀)

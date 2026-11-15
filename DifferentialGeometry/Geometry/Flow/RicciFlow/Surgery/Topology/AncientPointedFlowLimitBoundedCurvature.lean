@@ -115,8 +115,8 @@ universe u
 
 theorem exists_scalar_bound_of_ancient_curvatureOperator_nonnegative_of_slice_bounds
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {G : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
-    (hS : IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeSpaceModel) (M := M) ancientTimeInterval))
+    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
+    (hS : IsSolutionOn ({ base.metric := G } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) ancientTimeInterval))
     (hcomplete : ∀ t ≤ 0, RiemannianMetricComplete (G t))
     (hcone : ∀ t ≤ 0, ∀ x : M,
       metricAlgebraicCurvatureTensorAt (G t) x ∈ algebraicCurvatureOperatorNonnegativeCone)
@@ -127,7 +127,7 @@ theorem exists_scalar_bound_of_ancient_curvatureOperator_nonnegative_of_slice_bo
     ∃ C : ℝ, ∀ t ≤ 0, ∀ x : M, metricScalarAt (G t) x ≤ C := by
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  let S : SolutionOn (I := ThreeSpaceModel) (M := M) ancientTimeInterval := { base.metric := G }
+  let S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) ancientTimeInterval := { base.metric := G }
   have hdiff : ∀ t < 0, ∀ x : M,
       DifferentiableAt ℝ (fun v => metricScalarAt (G v) x) t := by
     intro t ht x
@@ -214,9 +214,9 @@ theorem exists_scalar_bound_of_ancient_curvatureOperator_nonnegative_of_slice_bo
 
 theorem exists_scalar_bound_of_ancient_curvatureOperator_nonnegative_of_spatialCanonicalWitness :
     ∃ eps₀ : ℝ, 0 < eps₀ ∧ ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
-      {G : ℝ → SmoothRiemannianMetric ThreeSpaceModel M},
-      IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeSpaceModel) (M := M) ancientTimeInterval) →
+      [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
+      {G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M},
+      IsSolutionOn ({ base.metric := G } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) ancientTimeInterval) →
       (∀ t ≤ 0, RiemannianMetricComplete (G t)) →
       (∀ t ≤ 0, ∀ x : M,
         metricAlgebraicCurvatureTensorAt (G t) x ∈ algebraicCurvatureOperatorNonnegativeCone) →
@@ -243,15 +243,15 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 theorem exists_scalar_bound_of_ancient_pointed_flow_limit :
-    ∃ eps₀ : ℝ, 0 < eps₀ ∧ ∀ {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel}
-      {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M}
-      {h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeSpaceModel (W k n)} {f : ℕ → ℕ}, StrictMono f →
+    ∃ eps₀ : ℝ, 0 < eps₀ ∧ ∀ {X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
+      {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M}
+      {h : ∀ k n, ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (W k n)} {f : ℕ → ℕ}, StrictMono f →
       MetricComplete P → ConnectedSpace P.M → ∀ {V : ℕ → Opens P.M},
       (∀ k, (V k : Set P.M) = riemannianBallOf P.metric P.basepoint (((k + 1 : ℕ) : ℝ) / 2)) →
       ∀ {N : ℕ → ℕ} {φ : ∀ k j, N k ≤ j → V k → W k (f j)}
-        {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ (φ k j hj)}
-        {G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.M}, G 0 = P.metric →
-      IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeSpaceModel) (M := P.M)
+        {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ (φ k j hj)}
+        {G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M}, G 0 = P.metric →
+      IsSolutionOn ({ base.metric := G } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)
         ancientTimeInterval) →
       ∀ {ψ : ℕ → ℕ}, StrictMono ψ →
       (∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →

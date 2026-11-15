@@ -17,15 +17,15 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
+variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
 
 theorem CanonicalAlternative.exists_transport_tolerance_of_metricComparisonOn
-    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := P) D} (hS : IsSolutionOn S)
+    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P) D} (hS : IsSolutionOn S)
     {alpha eps C a b t rho R margin : ℝ} {x : P} {W : Set P}
     (A : CanonicalAlternative S eps C x t W)
     (hshape : (∃ Ln, A = .neck Ln) ∨ ∃ Lc deep, A = .cap Lc deep)
-    (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11) (heps : eps ≤ neckModelTolerance alpha)
+    (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11) (heps : eps ≤ Geometry.Neck.neckModelTolerance alpha)
     (hQ : 0 < S.scalar t x) (hab : a < b) (hwindow : b ≤ t - 2 * (S.scalar t x)⁻¹)
     (hslab : Icc a t ⊆ D.carrier) (hreg : Ioo a t ⊆ D.regular)
     (V : TopologicalSpace.Opens P) (hVcompact : IsCompact (closure (V : Set P)))
@@ -36,21 +36,21 @@ theorem CanonicalAlternative.exists_transport_tolerance_of_metricComparisonOn
       (∀ i, b ≤ t - 2 * (S.scalar t (Lc.chain.centers i))⁻¹) ∧
       (∀ i, ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, (Lc.chain.necks i).map y ∈ K) ∧
       0 < margin ∧ 0 ≤ rho ∧ 3 * rho < R ∧
-      riemannianClosedBallOf (I := ThreeSpaceModel) (S.base.metric t) x R ⊆ K ∧
-      Lc.tube ⊆ riemannianClosedBallOf (I := ThreeSpaceModel) (S.base.metric t) x rho ∧
+      riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x R ⊆ K ∧
+      Lc.tube ⊆ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x rho ∧
       ∀ y ∈ Lc.tube,
-        10000 / Real.sqrt (S.scalar t x) + margin ≤ metricDistance (S.base.metric t) x y) :
+        10000 / Real.sqrt (S.scalar t x) + margin ≤ Geometry.Metric.metricDistance (S.base.metric t) x y) :
     ∃ delta : ℝ, 0 < delta ∧
       ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-        [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N],
-      ∀ {D' : RealTimeInterval} (S' : SolutionOn (I := ThreeSpaceModel) (M := N) D'), IsSolutionOn S' →
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N],
+      ∀ {D' : RealTimeInterval} (S' : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := N) D'), IsSolutionOn S' →
       Icc a t ⊆ D'.carrier → Ioo a t ⊆ D'.regular →
-      ∀ F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞, (V : Set P) ⊆ F.source →
-      MetricComparisonOn S.base.metric S'.base.metric F V (Icc b t) ⌈(2 * alpha)⁻¹⌉₊ delta →
+      ∀ F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P N ∞, (V : Set P) ⊆ F.source →
+      Geometry.Metric.Comparison.MetricComparisonOn S.base.metric S'.base.metric F V (Icc b t) ⌈(2 * alpha)⁻¹⌉₊ delta →
       Nonempty (CanonicalAlternative S' (2 * alpha) C (F x) t (F '' W)) := by
   rcases hshape with ⟨Ln, rfl⟩ | ⟨Lc, deep, rfl⟩
-  · have hmodel : neckModelTolerance alpha < 1 / 11 :=
-      (neckModelTolerance_le alpha).trans_lt (by linarith)
+  · have hmodel : Geometry.Neck.neckModelTolerance alpha < 1 / 11 :=
+      (Geometry.Neck.neckModelTolerance_le alpha).trans_lt (by linarith)
     let L₁ := Ln.monoEps heps hmodel
     obtain ⟨delta, hdelta, htr⟩ := L₁.exists_transport_tolerance_of_metricComparisonOn hS ha
       hsmall (hab.trans_le hwindow) hslab hreg V hVcompact hK hKV (hneck Ln rfl)
@@ -62,7 +62,7 @@ theorem CanonicalAlternative.exists_transport_tolerance_of_metricComparisonOn
     have hbt : b < t := hwindow.trans_lt hlt
     have hsub : Icc (t - 2 * (S.scalar t x)⁻¹) t ⊆ Icc b t := Icc_subset_Icc_left hwindow
     obtain ⟨L', _⟩ := htr N S' hS' hslab' hreg' F hF
-      (DifferentialGeometry.Geometry.Metric.MetricComparisonOn.restrictTimes Cmp hsub
+      (Geometry.Metric.Comparison.MetricComparisonOn.restrictTimes Cmp hsub
         (uniqueDiffOn_Icc hlt) fun q s hs y hy v =>
         (Cmp.jet_contDiffOn_of_solutions S hS S' hS' hab hab hbt hslab hreg hslab' hreg' q y
           hy v).differentiableOn (by simp) s (hsub hs))

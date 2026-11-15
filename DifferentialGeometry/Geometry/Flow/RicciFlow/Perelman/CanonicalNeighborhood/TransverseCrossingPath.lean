@@ -21,7 +21,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spherePath (p q : Sphere 2) :
     ∃ γ : ℝ → Sphere 2, Continuous γ ∧ γ (1 / 3) = p ∧ γ (2 / 3) = q := by
@@ -40,7 +40,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spherePath (p q : Spher
   exact ⟨fun τ => P.extend (3 * τ - 1), P.continuous_extend.comp (by fun_prop), hzero, hone⟩
 
 theorem exists_transversePath_of_opposite_arms [T2Space M] {J : RealTimeInterval}
-    {S : SolutionOn (I := ThreeSpaceModel) (M := M) J} {eps : ℝ} {x : M} {t : ℝ}
+    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) J} {eps : ℝ} {x : M} {t : ℝ}
     (neck : StrongNeck S eps x t) (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s v : ℝ}
     (hs : s ∈ Icc (0 : ℝ) a.length) (hv : v ∈ Icc (0 : ℝ) b.length)
     {p q : Sphere 2} {k l : ℝ}
@@ -48,7 +48,7 @@ theorem exists_transversePath_of_opposite_arms [T2Space M] {J : RealTimeInterval
     (hkl : k * l < 0) (hk : |k| < eps⁻¹) (hl : |l| < eps⁻¹)
     (hano : ∀ w ∈ Icc s a.length, a.point w ∉ neck.map '' (univ ×ˢ ({0} : Set ℝ)))
     (hbno : ∀ w ∈ Icc v b.length, b.point w ∉ neck.map '' (univ ×ˢ ({0} : Set ℝ))) :
-    ∃ path : TransversePath (a.point a.length) (b.point b.length)
+    ∃ path : Topology.ThreeManifold.TransversePath (a.point a.length) (b.point b.length)
         (neck.map '' (univ ×ˢ ({0} : Set ℝ))),
       (0 < l → path.intersection = 1) ∧ (l < 0 → path.intersection = -1) := by
   have hepspos : (0 : ℝ) < eps := neck.eps_pos
@@ -310,13 +310,13 @@ theorem exists_transversePath_of_opposite_arms [T2Space M] {J : RealTimeInterval
       have hcon' : 0 ≤ k := not_lt.mp hcon
       nlinarith only [hkl, mul_nonneg hcon' hlpos.le]
     have hpos : (0 : ℝ) < (l - k) * 3 := by linarith only [hkneg, hlpos]
-    simp only [TransversePath.intersection, Finset.sum_singleton, hderiv, ite_eq_left hpos]
+    simp only [Topology.ThreeManifold.TransversePath.intersection, Finset.sum_singleton, hderiv, ite_eq_left hpos]
   · intro hlneg
     have hkpos : (0 : ℝ) < k := by
       by_contra hcon
       have hcon' : k ≤ 0 := not_lt.mp hcon
       nlinarith only [hkl, mul_nonneg (neg_nonneg.mpr hcon') (neg_nonneg.mpr hlneg.le)]
     have hneg : ¬ (0 : ℝ) < (l - k) * 3 := not_lt.mpr (by linarith only [hkpos, hlneg])
-    simp only [TransversePath.intersection, Finset.sum_singleton, hderiv, ite_eq_right hneg]
+    simp only [Topology.ThreeManifold.TransversePath.intersection, Finset.sum_singleton, hderiv, ite_eq_right hneg]
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

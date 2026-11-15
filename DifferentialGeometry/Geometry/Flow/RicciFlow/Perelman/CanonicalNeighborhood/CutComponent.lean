@@ -16,9 +16,9 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
   {ι : Type*} {δ : ι → ℝ} (f : ∀ i, bufferedCylinder (δ i) → M)
   {eps C1 C2 t B : ℝ} {x : cutCore f}
 

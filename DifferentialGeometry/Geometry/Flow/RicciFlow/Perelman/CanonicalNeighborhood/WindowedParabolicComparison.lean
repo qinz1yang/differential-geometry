@@ -23,8 +23,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
 
 def WindowedModelWitness.parabolicComparison
     (hS : IsSolutionOn S) {delta kappa : ℝ} {x : M} {t : ℝ}
@@ -32,7 +32,7 @@ def WindowedModelWitness.parabolicComparison
     (hreg : ∀ s ∈ Ioo (-modelDepth delta) 0,
       parabolicTime t (S.scalar t x) s ∈ D.regular)
     (c : ℝ) (hc : delta < c) (p : ℕ) (hp : p ≤ modelOrder delta) :
-    MetricComparisonOn
+    Geometry.Metric.Comparison.MetricComparisonOn
       (rescaledMetric W.model.S 0 c (W.eps_pos.trans hc))
       (rescaledMetric S t (c * S.scalar t x) (mul_pos (W.eps_pos.trans hc) W.scalar_pos))
       W.embedding
@@ -63,7 +63,7 @@ def WindowedModelWitness.parabolicComparison
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
     simp only [rescaledMetric, scaleMetric_inner, ht, mul_assoc]
-  change MetricComparisonOn
+  change Geometry.Metric.Comparison.MetricComparisonOn
     (fun s => scaleMetric c hcpos (W.model.S.base.metric (parabolicTime 0 c s)))
     (rescaledMetric S t (c * S.scalar t x) (mul_pos hcpos W.scalar_pos))
     W.embedding
@@ -82,7 +82,7 @@ theorem WindowedModelWitness.exists_source_curvature_normalized_comparison
     (hsmall : 486 * C2 * (1 + 3 * C2) * delta ≤ 1)
     (p : ℕ) (hp : p ≤ modelOrder delta) {y : W.model.M} (hy : y ∈ K.domain.carrier) :
     ∃ hQ : 0 < S.scalar t (W.embedding y),
-      Nonempty (MetricComparisonOn
+      Nonempty (Geometry.Metric.Comparison.MetricComparisonOn
         (rescaledMetric W.model.S 0 (S.scalar t (W.embedding y) / S.scalar t x)
           (div_pos hQ W.scalar_pos))
         (rescaledMetric S t (S.scalar t (W.embedding y)) hQ)
@@ -116,7 +116,7 @@ theorem WindowedModelWitness.exists_source_curvature_normalized_comparison
     mul_le_mul_of_nonneg_right
       (pow_le_pow_left₀ (zero_le_one.trans (le_max_left _ _)) (max_le_max_left _ hsqrt) p)
       W.eps_pos.le
-  let C := Geometry.Metric.MetricComparisonOn.mono (W.parabolicComparison hS hreg c hdc p hp)
+  let C := Geometry.Metric.Comparison.MetricComparisonOn.mono (W.parabolicComparison hS hreg c hdc p hp)
     (subset_refl _) le_rfl hloss
   have hcQ : c * S.scalar t x = S.scalar t (W.embedding y) :=
     div_mul_cancel₀ _ W.scalar_pos.ne'
@@ -124,7 +124,7 @@ theorem WindowedModelWitness.exists_source_curvature_normalized_comparison
   have hg : rescaledMetric S t (c * S.scalar t x) (mul_pos hcpos W.scalar_pos) =
       rescaledMetric S t (S.scalar t (W.embedding y)) hQ := by
     congr 1
-  change Nonempty (MetricComparisonOn (rescaledMetric W.model.S 0 c hcpos)
+  change Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (rescaledMetric W.model.S 0 c hcpos)
     (rescaledMetric S t (S.scalar t (W.embedding y)) hQ) W.embedding
     (riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius delta))
     (Icc (-1 : ℝ) 0) p ((max 1 (Real.sqrt (2 * C2))) ^ p * delta))

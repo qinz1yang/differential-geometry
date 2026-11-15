@@ -58,7 +58,7 @@ theorem no_escape_of_cone_end (Hp : DifferentialGeometry.RicciFlow.LongTime.Anal
             metricScalarAt s.metric z ≤ Q * metricScalarAt s.metric y)
     (Ctime : ℝ≥0) (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime)
     (heps : 13000 * (13000 * Hp.epsilon) ≤
-      min (neckModelTolerance ((1 / 4000000 : ℝ) / 26000)) (((1 / 4000000 : ℝ) / 26000) / 64))
+      min (Geometry.Neck.neckModelTolerance ((1 / 4000000 : ℝ) / 26000)) (((1 / 4000000 : ℝ) / 26000) / 64))
     (hA1 : ∀ A : ℝ, 0 < A → ∀ (s : ℕ → RegularSlice F.observation)
       (y z : ∀ n, (s n).stage.Carrier) (ρ : ℝ),
       Tendsto (fun n => (s n).time) atTop atTop →

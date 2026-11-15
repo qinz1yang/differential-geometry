@@ -41,10 +41,10 @@ theorem galerkin_span
           (∀ s ∈ Set.Icc (0 : Real) h, (T : Real) - s ∈ D.regular) ∧
           ∀ u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0,
             ∃ V : Nat → Real →
-                TensorEigenIdx (I := I) (M := M)
+                Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
                   (S.family.metric (T : Real)) 0 0 → Real,
             ∃ phi : Nat → Nat,
-            ∃ ulim : Real → TensorEigenIdx (I := I) (M := M)
+            ∃ ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
                 (S.family.metric (T : Real)) 0 0 → Real,
               IsConjGalerkinSubseq (I := I) (M := M) S T h u0 V phi ulim := by
   classical
@@ -95,10 +95,10 @@ theorem gallim_span
         ∀ h : Real, ∀ hh : 0 < h, h ≤ ρ → a ≤ (T : Real) - h →
           ∀ u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0,
             ∃ V : Nat → Real →
-                TensorEigenIdx (I := I) (M := M)
+                Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
                   (S.family.metric (T : Real)) 0 0 → Real,
             ∃ phi : Nat → Nat,
-            ∃ ulim : Real → TensorEigenIdx (I := I) (M := M)
+            ∃ ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
                 (S.family.metric (T : Real)) 0 0 → Real,
               IsConjGalerkinSubseq (I := I) (M := M) S T h u0 V phi ulim ∧
               DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn

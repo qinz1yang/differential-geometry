@@ -279,7 +279,7 @@ theorem capWitness_at_retainedFirstCeiling (Γ : ClosedBirthConstants) :
       {fixed : StaticCapScaffold} {D ε₀ : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
       (S : E.PresentedStaticCap fixed D m ε₀ b), S.hasCanonicalWindow →
       ε₀ ≤ εcap → Rcap ≤ D → mcap ≤ m → ∀ x : Topology.Manifold.ThreeBall,
-      ∃ W : SpatialCanonicalWitness E.outputMetric Γ.epsilon
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness E.outputMetric Γ.epsilon
           (firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ) (secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ)
           (S.inclusion (S.witness.cap x)),
         W.capTubeHasNeckChart Γ.epsilon := by

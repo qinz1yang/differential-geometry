@@ -35,16 +35,16 @@ section Transfer
 
 variable {M N : Type u} [TopologicalSpace M] [TopologicalSpace N]
   [ChartedSpace ThreeSpace M] [ChartedSpace ThreeSpace N]
-  [IsManifold ThreeSpaceModel ∞ M] [IsManifold ThreeSpaceModel ∞ N] [T2Space M] [T2Space N] [SigmaCompactSpace N]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N] [T2Space M] [T2Space N] [SigmaCompactSpace N]
 
-private local instance _root_.DifferentialGeometry.Geometry.Neck.comparisonTransferSourceC1 : IsManifold ThreeSpaceModel 1 M :=
+private local instance _root_.DifferentialGeometry.Geometry.Neck.comparisonTransferSourceC1 : IsManifold Topology.Manifold.ThreeSpaceModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.rmNormSq_image_le_of_rmNormSq_le
-    (g₀ : SmoothRiemannianMetric ThreeSpaceModel N) (hcomplete : RiemannianMetricComplete g₀)
+    (g₀ : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N) (hcomplete : RiemannianMetricComplete g₀)
     (p : N) {R : ℝ} (hR : 0 < R)
-    {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
-    {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞} {times : Set ℝ} {order : ℕ} {eps K : ℝ}
+    {h : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N} {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
+    {F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞} {times : Set ℝ} {order : ℕ} {eps K : ℝ}
     (C : MetricComparisonOn h g F (riemannianClosedBallOf g₀ p R) times order eps)
     (heps : 0 ≤ eps) (heps10 : eps ≤ 1 / 10) (hepsK : 40 * eps ≤ K) (horder : 2 ≤ order)
     {s : ℝ} (hs : s ∈ times) {y : N} (hysrc : y ∈ F.source)
@@ -56,12 +56,12 @@ theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonO
   have hK : 0 ≤ K := by linarith
   let y' : sourceOpen F := ⟨y, hysrc⟩
   let : SigmaCompactSpace (sourceOpen F) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel (sourceOpen F).isOpen)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel (sourceOpen F).isOpen)
   have hmodelnorm : normSq0S (witnessModelMetric F h s) y' 4
       (metricRm04At (witnessModelMetric F h s) y') ≤ K ^ 2 := by
     rw [witnessModelMetric, rmNormSq_restrictOpen (h s) (sourceOpen F) y']
     exact hrm
-  have hKb : ∀ a b c : TangentSpace ThreeSpaceModel y',
+  have hKb : ∀ a b c : TangentSpace Topology.Manifold.ThreeSpaceModel y',
       (witnessModelMetric F h s).inner y'
         (riemannOp (cov := leviCivitaConnection (witnessModelMetric F h s)) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (witnessModelMetric F h s)) y' a b c)
         (riemannOp (cov := leviCivitaConnection (witnessModelMetric F h s)) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (witnessModelMetric F h s)) y' a b c) ≤
@@ -69,7 +69,7 @@ theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonO
           (witnessModelMetric F h s).inner y' b b * (witnessModelMetric F h s).inner y' c c :=
     fun a b c => riemannOp_normSq_le_of_rmNormSq_le (witnessModelMetric F h s) y' hmodelnorm a b c
   let Cop := witnessLambda eps ^ 2 * (witnessRiemannC eps + Real.sqrt (K ^ 2))
-  have hT2 : ∀ a b c : TangentSpace ThreeSpaceModel y',
+  have hT2 : ∀ a b c : TangentSpace Topology.Manifold.ThreeSpaceModel y',
       Real.sqrt ((witnessPullbackMetric F g s).inner y'
         (riemannOp (cov := leviCivitaConnection (witnessPullbackMetric F g s)) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (witnessPullbackMetric F g s)) y' a b c)
         (riemannOp (cov := leviCivitaConnection (witnessPullbackMetric F g s)) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (witnessPullbackMetric F g s)) y' a b c)) ≤
@@ -122,9 +122,9 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 theorem ConvergesOn.isKappaNoncollapsed_of_isParabolicallyRmControlled
-    {X : FlowSequence.{u}} {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {f : ℕ → ℕ}
+    {X : FlowSequence.{u}} {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {f : ℕ → ℕ}
     {F : PointedRiemannianConvergenceMaps (X.atTime 0) P f}
-    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := P.M) D}
+    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) D}
     (hconv : ConvergesOn F S) {time : D.FlowTime}
     (hcomplete : RiemannianMetricComplete (S.base.metric time))
     (B : FlowMetricBall S time) (hB : B.IsParabolicallyRmControlled) {kappa : ℝ}
@@ -223,9 +223,9 @@ theorem ConvergesOn.isKappaNoncollapsed_of_isParabolicallyRmControlled
     have h2 : (1 + eps) ^ 3 ≤ (11 / 10) ^ 3 :=
       pow_le_pow_left₀ (by linarith only [heps]) h1 3
     linarith only [h2]
-  have hBvol : B.volume = riemannianVolumeMeasure ThreeSpaceModel P.M (S.base.metric t)
+  have hBvol : B.volume = riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.M (S.base.metric t)
       (riemannianBallOf (S.base.metric t) p r) := rfl
-  have hBivol : Bi.volume = riemannianVolumeMeasure ThreeSpaceModel (X.term (f i)).M
+  have hBivol : Bi.volume = riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel (X.term (f i)).M
       ((X.term (f i)).S.base.metric t)
       (riemannianBallOf ((X.term (f i)).S.base.metric t) (G p) (r / 5)) := rfl
   have hchain : ENNReal.ofReal kappa * ENNReal.ofReal (r / 5) ^ 3 ≤
@@ -233,13 +233,13 @@ theorem ConvergesOn.isKappaNoncollapsed_of_isParabolicallyRmControlled
     rw [hBvol]
     calc ENNReal.ofReal kappa * ENNReal.ofReal (r / 5) ^ 3 ≤ Bi.volume := by
           simpa only [hdim] using hvol
-      _ ≤ riemannianVolumeMeasure ThreeSpaceModel (X.term (f i)).M ((X.term (f i)).S.base.metric t)
+      _ ≤ riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel (X.term (f i)).M ((X.term (f i)).S.base.metric t)
           ((G : P.M → (X.term (f i)).M) '' riemannianClosedBallOf (S.base.metric t) p (r / 4)) :=
           hBivol ▸ MeasureTheory.measure_mono hcap
       _ ≤ ENNReal.ofReal (Real.sqrt ((1 + eps) ^ Module.finrank ℝ ThreeSpace)) *
-          riemannianVolumeMeasure ThreeSpaceModel P.M (S.base.metric t)
+          riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.M (S.base.metric t)
             (riemannianClosedBallOf (S.base.metric t) p (r / 4)) := himg
-      _ ≤ ENNReal.ofReal 2 * riemannianVolumeMeasure ThreeSpaceModel P.M (S.base.metric t)
+      _ ≤ ENNReal.ofReal 2 * riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.M (S.base.metric t)
             (riemannianBallOf (S.base.metric t) p r) :=
           mul_le_mul' (ENNReal.ofReal_le_ofReal hsqrt) (MeasureTheory.measure_mono hKV)
   have heq : ENNReal.ofReal kappa * ENNReal.ofReal (r / 5) ^ 3 =
@@ -254,9 +254,9 @@ theorem ConvergesOn.isKappaNoncollapsed_of_isParabolicallyRmControlled
   exact (ENNReal.mul_le_mul_iff_right (by simp) ENNReal.ofReal_ne_top).mp hchain
 
 theorem ConvergesOn.parabolicallyKappaNoncollapsedBelowScale
-    {X : FlowSequence.{u}} {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {f : ℕ → ℕ}
+    {X : FlowSequence.{u}} {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {f : ℕ → ℕ}
     {F : PointedRiemannianConvergenceMaps (X.atTime 0) P f}
-    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := P.M) D}
+    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) D}
     (hconv : ConvergesOn F S)
     (hcomplete : ∀ t ∈ D.carrier, RiemannianMetricComplete (S.base.metric t))
     (hf : StrictMono f) {radii : ℕ → ℝ} (hradii : Tendsto radii atTop atTop) {kappa : ℝ}

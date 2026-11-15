@@ -50,7 +50,7 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_loca
       (∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
         (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)), x ∈ U) →
       (∀ x ∈ U, q < (K.toHistory.event j).incoming.flow.scalar v x →
-        ∃ W : SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.base.metric v)
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.base.metric v)
           ε C1 C2 x, W.capTubeHasNeckChart ε) →
       (∀ i : Fin (K.prefixAt j.castSucc).eventCount,
         ∀ (first : Fin ((K.prefixAt j.castSucc).eventCount + 1)) (hf : first ≤ i.castSucc),
@@ -176,7 +176,7 @@ theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_localG
         (∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
               (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
           Cg * Rn < (K.toHistory.event j).incoming.flow.scalar v x →
-          ∃ W : SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.base.metric v)
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.base.metric v)
             ε C1 C2 x, W.capTubeHasNeckChart ε) ∧
         (∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
               (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),

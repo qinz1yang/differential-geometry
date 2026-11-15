@@ -22,7 +22,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
 theorem event_eq_of_mem (H : ObservedHistory.{u}) {j j' : Fin H.eventCount} {s : ℝ}
     (h1 : H.time j.castSucc < s) (h2 : s < H.time j.succ)

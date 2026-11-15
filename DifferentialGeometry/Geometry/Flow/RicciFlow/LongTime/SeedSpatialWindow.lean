@@ -38,7 +38,7 @@ theorem seed_spatial_window_of_regular_supply
           (seedTrace.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))
           (A * r),
         Kwin * (r ^ 2)⁻¹ ≤ metricScalarAt (H.stageMetric (H.activeStage v) v) y →
-        ∃ W : SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) ε C1 C2 y,
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) ε C1 C2 y,
           W.capTubeHasNeckChart ε := by
   let A' : ℝ := 51200 * Real.exp 57 * A
   have hA' : A' = 51200 * Real.exp 57 * A := rfl

@@ -76,8 +76,8 @@ def TerminalRmBallBoundAtZero {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
 def TerminalHigherDerivativeBounds {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) : Prop :=
   ∀ rho : ℝ, 0 < rho → ∀ a : ℕ, 1 ≤ a → ∃ C : ℝ, ∀ i, ∀ y,
-    metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y ≤ rho →
-      curvDerivNorm (I := ThreeSpaceModel) a ((X.term i).S.base.metric 0) y ≤ C
+    Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y ≤ rho →
+      curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) a ((X.term i).S.base.metric 0) y ≤ C
 
 theorem terminalDerivativeBounds_iff_rmBallBoundAtZero_and_higherDerivativeBounds
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi) :
@@ -92,11 +92,11 @@ theorem terminalDerivativeBounds_iff_rmBallBoundAtZero_and_higherDerivativeBound
     · obtain ⟨C, hC, hb⟩ := h0 rho hrho
       refine ⟨Real.sqrt C, fun i y hy => ?_⟩
       have : PreconnectedSpace (X.term i).M := (X.connected i).toPreconnectedSpace
-      have hy' : riemannianEDistOf (I := ThreeSpaceModel) ((X.term i).S.base.metric 0)
+      have hy' : riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0)
           (X.term i).basepoint y ≤ ENNReal.ofReal rho :=
-        (ENNReal.le_ofReal_iff_toReal_le (riemannianEDistOf_ne_top (I := ThreeSpaceModel)
+        (ENNReal.le_ofReal_iff_toReal_le (riemannianEDistOf_ne_top (I := Topology.Manifold.ThreeSpaceModel)
           ((X.term i).S.base.metric 0) (X.term i).basepoint y) hrho.le).mpr
-          (by simpa only [metricDistance] using hy)
+          (by simpa only [Geometry.Metric.metricDistance] using hy)
       rw [curvDerivNorm]
       exact Real.sqrt_le_sqrt (hb i 0 ⟨le_rfl, le_rfl⟩ y hy')
     · exact hh rho hrho a (Nat.succ_le_of_lt ha)
@@ -118,7 +118,7 @@ abbrev TerminalRmBallBoundAtSameTimeShell.{v} (kappa sigma : ℝ) (Phi : ℝ →
 abbrev UniformRicciTensorBound.{v} (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
   ∃ K : ℝ, 0 ≤ K ∧ ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
     ∀ X : NormalizedSequence.{v} eps kappa sigma Phi, ∀ i : ℕ,
-      ∀ s ∈ Set.Icc (-(modelDepth eps)) 0, ∀ x : (X.term i).M, ∀ v : TangentSpace ThreeSpaceModel x,
+      ∀ s ∈ Set.Icc (-(modelDepth eps)) 0, ∀ x : (X.term i).M, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x,
         0 ≤ (X.term i).S.ricciAt s x (vec2 v v) ∧
           (X.term i).S.ricciAt s x (vec2 v v) ≤
             ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * K *
@@ -145,7 +145,7 @@ theorem terminalParabolicRmBallWindowShell_of_terminalRmBallBoundAtSameTimeShell
   refine ⟨min e₁ e₂, lt_min he₁ he₂, fun eps hp hle X rho hrho => ?_⟩
   have hwin := normalizedSequence_modelDepth_window X hp
   have hric' : ∀ i : ℕ, ∀ s ∈ Set.Icc (-(modelDepth eps)) 0, ∀ x : (X.term i).M,
-      ∀ v : TangentSpace ThreeSpaceModel x,
+      ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x,
         0 ≤ (X.term i).S.ricciAt s x (vec2 v v) ∧
           (X.term i).S.ricciAt s x (vec2 v v) ≤
             ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * K *

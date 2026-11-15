@@ -23,12 +23,12 @@ open KappaSolutions
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
 theorem exists_orderedNeckChain_diagonal_tube
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) ancientTimeInterval)
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, ThreeSpaceModel⟯ M)
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) ancientTimeInterval)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
       localPullMetric (Diffeomorph.pullbackMetricCross (S.base.metric t) d) cylinderDiagonalQuotientMap
         cylinderDiagonalQuotientMap_isLocalDiffeomorph =
@@ -37,7 +37,7 @@ theorem exists_orderedNeckChain_diagonal_tube
     (p : Sphere 2) (L R : ℝ) (hL : eps⁻¹ ≤ L) (hLR : L < R) (hwidth : R - L < eps⁻¹) :
     ∃ nk : StrongNeck S eps (d (cylinderDiagonalQuotientMap (p, L))) 0,
       nk.center = p ∧ nk.map.source = univ ×ˢ Ioi (-L) ∧
-      (∀ z : Cylinder, nk.map z = d (cylinderDiagonalQuotientMap (z.1, z.2 + L))) ∧
+      (∀ z : Neck.Cylinder, nk.map z = d (cylinderDiagonalQuotientMap (z.1, z.2 + L))) ∧
       ∃ chain : OrderedNeckChain S eps 0 (d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L R))),
         chain.count = 1 ∧ ∀ i, chain.centers i = d (cylinderDiagonalQuotientMap (p, L)) ∧
           (chain.necks i).map = nk.map ∧ chain.lo i = 0 ∧ chain.hi i = R - L := by

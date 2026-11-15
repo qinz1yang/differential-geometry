@@ -21,9 +21,9 @@ theorem exists_spatial_neck_return_annulus_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
-          (g : SmoothRiemannianMetric ThreeSpaceModel M) (p p' : M)
-          (nk : SpatialNeck g eps p) (nk' : SpatialNeck g eps p')
+          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
+          (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (p p' : M)
+          (nk : Geometry.Neck.SpatialNeck g eps p) (nk' : Geometry.Neck.SpatialNeck g eps p')
           (f : Sphere 2 → ℝ), ContMDiff SphereModel 𝓘(ℝ) ∞ f →
           (∀ q, |f q| < 1 / 10) → f nk.center = 0 →
           ∀ (W : Set M) (a : ℝ), |a| ≤ 4 → closure (interior W) = W →
@@ -35,7 +35,7 @@ theorem exists_spatial_neck_return_annulus_tolerance :
           ∀ (v u : Sphere 2) (b : ℝ), f v < b → b ≤ 3 →
           nk.map (v, b) = nk'.map (u, a) →
           ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (h : Sphere 2 → ℝ)
-            (A : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞),
+            (A : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M ∞),
             ContMDiff SphereModel 𝓘(ℝ) ∞ h ∧ (∀ q, f q < h q) ∧
             (∀ q, |h q - b| < 1 / 10) ∧ h v = b ∧
             (univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source) ∧
@@ -84,13 +84,13 @@ theorem exists_spatial_neck_return_annulus_tolerance :
   have hfmem (q : Sphere 2) : (q, f q) ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ :=
     ⟨mem_univ _, by constructor <;> linarith [(abs_lt.mp (hfsmall q)).1,
       (abs_lt.mp (hfsmall q)).2]⟩
-  have hsource : {z : Cylinder | f z.1 ≤ z.2 ∧ z.2 ≤ h z.1} ⊆ nk.map.source := by
+  have hsource : {z : Geometry.Neck.Cylinder | f z.1 ≤ z.2 ∧ z.2 ≤ h z.1} ⊆ nk.map.source := by
     intro z hz
     exact nk.domain ⟨mem_univ _, (hfmem z.1).2.1.trans_le hz.1,
       hz.2.trans_lt (hmem z.1).2.2⟩
   have hfront' : frontier W = range (fun q => nk.map (q, f q)) ∪
       range (fun q => nk.map (q, h q)) := by rw [hgraph_range]; exact hfront
-  have houtside : (nk.map '' {z : Cylinder | f z.1 < z.2 ∧ z.2 < h z.1} \ W).Nonempty := by
+  have houtside : (nk.map '' {z : Geometry.Neck.Cylinder | f z.1 < z.2 ∧ z.2 < h z.1} \ W).Nonempty := by
     obtain ⟨δ, hδ, houtside⟩ := hout
     have hhpos : 0 < h nk.center := hfzero ▸ horder nk.center
     let t := min δ (h nk.center) / 2

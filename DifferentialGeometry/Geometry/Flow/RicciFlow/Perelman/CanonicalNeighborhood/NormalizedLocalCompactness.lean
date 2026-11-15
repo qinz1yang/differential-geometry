@@ -28,12 +28,12 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem NormalizedSequence.eventually_hasInjRadiusAt_on_closed_ball_of_curvature_bound
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)
     {kappa' : ℝ} (hnc : X.TerminalSliceNoncollapsed kappa') {r R C : ℝ} (hr : 0 ≤ r) (hrR : r < R)
-    (hbound : ∀ᶠ i in atTop, ∀ y, metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y < R →
+    (hbound : ∀ᶠ i in atTop, ∀ y, Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y < R →
       curvDerivNorm 0 ((X.term i).S.base.metric 0) y ≤ C) :
     ∃ eta : ℝ, 0 < eta ∧ ∀ᶠ i in atTop, ∀ y : (X.term i).M,
       riemannianEDistOf ((X.term i).S.base.metric 0) (X.term i).basepoint y ≤ ENNReal.ofReal r →
         HasInjRadiusAt ((X.term i).atTime 0) y eta := by
-  obtain ⟨iota, hiota, hinj⟩ := Geometry.Riemannian.local_metric_injectivity (I := ThreeSpaceModel) hnc.1
+  obtain ⟨iota, hiota, hinj⟩ := Geometry.Riemannian.local_metric_injectivity (I := Topology.Manifold.ThreeSpaceModel) hnc.1
   let a : ℝ := min ((C ^ 2 + 1)⁻¹) (R - r)
   have ha : 0 < a := lt_min (by positivity) (sub_pos.mpr hrR)
   have haC : a ≤ (C ^ 2 + 1)⁻¹ := min_le_left _ _
@@ -60,7 +60,7 @@ theorem NormalizedSequence.eventually_hasInjRadiusAt_on_closed_ball_of_curvature
       a ^ 4 * Tensor0SBundle.normSq0S ((X.term i).S.base.metric 0) z 4
         (metricRm04At ((X.term i).S.base.metric 0) z) ≤ 1 := by
     intro z hz
-    have hz' : metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint z < R := by
+    have hz' : Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint z < R := by
       have hd : riemannianEDistOf ((X.term i).S.base.metric 0) (X.term i).basepoint z <
           ENNReal.ofReal R := by
         calc
@@ -84,7 +84,7 @@ theorem NormalizedSequence.eventually_hasInjRadiusAt_on_closed_ball_of_curvature
   let B : FlowMetricBall (X.term i).S ⟨0, hzero⟩ := ⟨y, a, ha⟩
   have hvol := (hi _ rfl B haone hcurv).2
   have hvol' : ENNReal.ofReal (kappa' * a ^ Module.finrank ℝ ThreeSpace) ≤
-      riemannianVolumeMeasure ThreeSpaceModel (X.term i).M ((X.term i).S.base.metric 0)
+      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel (X.term i).M ((X.term i).S.base.metric 0)
         (riemannianBallOf ((X.term i).S.base.metric 0) y a) := by
     rw [ENNReal.ofReal_mul hnc.1.le, ENNReal.ofReal_pow ha.le]
     exact hvol
@@ -102,7 +102,7 @@ theorem exists_terminal_bidirectional_pairwise_metric_approximation_within_radiu
               ∃ f : ℕ → ℕ, StrictMono f ∧
                 ∀ r : ℝ, 0 < r → r < rho → ∀ eta : ℝ, 0 < eta → eta < 1 → ∀ p : ℕ,
                   ∃ N : ℕ, ∀ k l : ℕ, N ≤ k → N ≤ l →
-                    ∃ Ψ : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel (X.term (f k)).M (X.term (f l)).M ∞,
+                    ∃ Ψ : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (X.term (f k)).M (X.term (f l)).M ∞,
                       Ψ (X.term (f k)).basepoint = (X.term (f l)).basepoint ∧
                       Nonempty (PartialDiffeomorphMetricApproximation
                         (riemannianClosedBallOf ((X.term (f k)).S.base.metric 0)
@@ -122,7 +122,7 @@ theorem exists_terminal_bidirectional_pairwise_metric_approximation_within_radiu
   obtain ⟨kappa', -, hncX⟩ := hnc Phi hPhi
   have hncX := hncX eps heps (hle'.trans (min_le_right _ _)) sigma X
   have hb : ∀ r : ℝ, 0 < r → r < rho → ∀ m : ℕ, ∃ C : ℝ, 0 ≤ C ∧
-      ∀ i y, metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y < r →
+      ∀ i y, Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y < r →
         curvDerivNorm m ((X.term i).S.base.metric 0) y ≤ C := by
     intro r hr hrho m
     obtain ⟨A, hA⟩ := hinner r hr hrho
@@ -157,7 +157,7 @@ theorem exists_terminal_pairwise_metric_approximation_within_radius
               ∃ f : ℕ → ℕ, StrictMono f ∧
                 ∀ r : ℝ, 0 < r → r < rho → ∀ eta : ℝ, 0 < eta → eta < 1 → ∀ p : ℕ,
                   ∃ N : ℕ, ∀ k l : ℕ, N ≤ k → N ≤ l →
-                    ∃ Ψ : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel (X.term (f k)).M (X.term (f l)).M ∞,
+                    ∃ Ψ : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (X.term (f k)).M (X.term (f l)).M ∞,
                       Ψ (X.term (f k)).basepoint = (X.term (f l)).basepoint ∧
                       Nonempty (PartialDiffeomorphMetricApproximation
                         (riemannianClosedBallOf ((X.term (f k)).S.base.metric 0)
@@ -186,7 +186,7 @@ theorem exists_terminal_pairwise_metric_approximation_of_not_boundedAtDistance
               ∃ F : FiniteControlledRadius (X.reindex f hf),
                 ∀ r : ℝ, 0 < r → r < F.radius → ∀ eta : ℝ, 0 < eta → eta < 1 → ∀ p : ℕ,
                   ∃ N : ℕ, ∀ k l : ℕ, N ≤ k → N ≤ l →
-                    ∃ Ψ : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel (X.term (f k)).M (X.term (f l)).M ∞,
+                    ∃ Ψ : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (X.term (f k)).M (X.term (f l)).M ∞,
                       Ψ (X.term (f k)).basepoint = (X.term (f l)).basepoint ∧
                       Nonempty (PartialDiffeomorphMetricApproximation
                         (riemannianClosedBallOf ((X.term (f k)).S.base.metric 0)
@@ -205,7 +205,7 @@ theorem exists_terminal_pairwise_metric_approximation_of_not_boundedAtDistance
     change Real.sqrt (Tensor0SBundle.normSq0S ((X.term i).S.base.metric 0) y 4
       (metricRm04 ((X.term i).S.base.metric 0) y)) ≤ C at hj
     rw [metricRm04_apply] at hj
-    exact (le_abs_self _).trans ((scalar_abs_le_rm (I := ThreeSpaceModel)
+    exact (le_abs_self _).trans ((scalar_abs_le_rm (I := Topology.Manifold.ThreeSpaceModel)
       ((X.term i).S.base.metric 0) y).trans
         (mul_le_mul_of_nonneg_left hj (by positivity)))
   obtain ⟨f, hf, ⟨F⟩⟩ := exists_reindex_nonempty_finiteControlledRadius_of_subsequenceCurvatureEscape
@@ -233,26 +233,26 @@ theorem exists_terminal_pointed_convergence_of_not_boundedAtDistance
             ¬ BoundedAtDistance X → ∃ f : ℕ → ℕ, ∃ hf : StrictMono f,
               ∃ F : FiniteControlledRadius (X.reindex f hf), ∃ r : ℕ → ℝ,
                 (∀ k, 0 < r k ∧ r k < F.radius) ∧ Tendsto r atTop (nhds F.radius) ∧
-                ∃ L : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel),
+                ∃ L : PointedRiemannianManifold.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel),
                 ∃ maps : PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) L f,
                   ∃ C : PointedRiemannianConverges (X.toFlowSequence.atTime 0) L f maps,
                   (∀ k, C.metrics.domain k = CanonicalMetricCompactness.canonicalSourceData maps k) ∧
                   (∀ k, maps.target k = riemannianBallOf ((X.term (f k)).S.base.metric 0)
                     (X.term (f k)).basepoint (r k)) ∧
                   (∀ eta : ℝ, 0 < eta → ∃ N : ℕ, ∀ k : ℕ, N ≤ k →
-                    ∀ x ∈ maps.source k, ∀ v : TangentSpace ThreeSpaceModel x,
+                    ∀ x ∈ maps.source k, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x,
                       (1 - eta) * L.metric.inner x v v ≤
                         ((X.term (f k)).S.base.metric 0).inner (maps.partialDiffeomorph k x)
-                          (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph k) x v)
-                          (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph k) x v) ∧
+                          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph k) x v)
+                          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph k) x v) ∧
                       ((X.term (f k)).S.base.metric 0).inner (maps.partialDiffeomorph k x)
-                          (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph k) x v)
-                          (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph k) x v) ≤
+                          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph k) x v)
+                          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph k) x v) ≤
                         (1 + eta) * L.metric.inner x v v) ∧
                   (∀ R : ℝ, 0 ≤ R → R < F.radius →
                     IsCompact (riemannianClosedBallOf L.metric L.basepoint R)) ∧
                   metricScalarAt L.metric L.basepoint = 1 ∧
-                  ∀ (x : L.M) (v w : TangentSpace ThreeSpaceModel x),
+                  ∀ (x : L.M) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
                     0 ≤ metricRm04StandardAt L.metric x v w w v := by
   obtain ⟨epsStar, hepsStar, hpairs⟩ :=
     exists_terminal_pairwise_metric_approximation_of_not_boundedAtDistance hkappa
@@ -269,7 +269,7 @@ theorem exists_terminal_pointed_convergence_of_not_boundedAtDistance
   let P : ∀ k, ProperMetricOn (Y.obj k) := fun k =>
     properMetricOn (Y.obj k) (hcomplete.complete k) (X.connected (f k))
   obtain ⟨g, hg, r, hr, hrT, L, maps, C, hcanonical, htargets, hmetrics⟩ :=
-    exists_pointed_convergence_within_radius (I := ThreeSpaceModel) P F.radius_pos (by
+    exists_pointed_convergence_within_radius (I := Topology.Manifold.ThreeSpaceModel) P F.radius_pos (by
       intro r hr hrrho eta heta heta1 p
       obtain ⟨N, hN⟩ := hp r hr hrrho eta heta heta1 p
       refine ⟨N, fun k l hk hl => ?_⟩

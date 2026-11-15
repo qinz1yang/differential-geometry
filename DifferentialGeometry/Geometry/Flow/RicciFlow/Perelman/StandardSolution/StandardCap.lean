@@ -25,24 +25,24 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 theorem exists_cap_canonical_witness_of_curvature_and_radial_bounds
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) (B K G Λ D : ℝ) (hΛ : 1 ≤ Λ)
     (hD : 0 < D) :
-    ∃ C1 C2 : ℝ, 1 ≤ C2 ∧ ∀ g : SmoothRiemannianMetric ThreeSpaceModel ThreeSpace,
+    ∃ C1 C2 : ℝ, 1 ≤ C2 ∧ ∀ g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel ThreeSpace,
       (∀ y, 1 ≤ metricScalarAt g y ∧ metricScalarAt g y ≤ B) →
       (∀ y, Real.sqrt (normSq0S g y 4 (metricRm04 g y)) ≤ K) →
-      (∀ y (v : TangentSpace ThreeSpaceModel y),
-        |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g) y v)| ≤
+      (∀ y (v : TangentSpace Topology.Manifold.ThreeSpaceModel y),
+        |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g) y v)| ≤
           G * Real.sqrt (g.inner y v v)) →
       (∀ y v : ThreeSpace, Neck.StandardCap.metric.inner y v v ≤ Λ * g.inner y v v) →
       (∀ y v : ThreeSpace, g.inner y v v ≤ Λ * Neck.StandardCap.metric.inner y v v) →
       (∀ y : ThreeSpace, D ≤ ‖y‖ → ∀ v : ThreeSpace,
         ⟪y, v⟫_ℝ ^ 2 * (1 - 1 / 100) ≤ ‖y‖ ^ 2 * g.inner y v v) →
       (∀ y : ThreeSpace, D ≤ ‖y‖ → g.inner y y y ≤ (1 + 1 / 100) * ‖y‖ ^ 2) →
-      (∀ y : ThreeSpace, D ≤ ‖y‖ → ∃ c : ℝ, 0 < c ∧ c ≤ 1 ∧ ∃ nk : SpatialNeck g eps y,
+      (∀ y : ThreeSpace, D ≤ ‖y‖ → ∃ c : ℝ, 0 < c ∧ c ≤ 1 ∧ ∃ nk : Neck.SpatialNeck g eps y,
         ∀ z : neckBuffer eps,
           nk.map z.val = (‖y‖ + c * z.val.2) • Neck.StandardCap.pointedInitialRotation y z.val.1) →
       ∀ x : ThreeSpace, ‖x‖ ≤ D →
-        ∃ W : SpatialCanonicalWitness g eps C1 C2 x,
+        ∃ W : Neck.SpatialCanonicalWitness g eps C1 C2 x,
           W.capTubeHasNeckChart eps ∧ W.HasMargins (1 / 20) ∧
-            ∃ c d, W.alternative = .cap c d := by
+            ∃ c d, W.alternative = Neck.SpatialCanonicalAlternative.cap c d := by
   obtain ⟨κ, hκ, hvol⟩ := Neck.exists_pos_le_spatialNeck_unit_slab_volume.{0}
   set V := κ * (2 * (K + B + 1))⁻¹ ^ 3 with hVdef
   set D₁ := D + 1 + Λ with hD₁
@@ -126,7 +126,7 @@ theorem exists_cap_canonical_witness_of_curvature_and_radial_bounds
   have hclosedTube : IsClosed T := by
     rw [hTdef, himg hIcc]
     exact isClosed_Icc.preimage ((continuous_norm.sub continuous_const).div_const c)
-  let chain : SpatialOrderedNeckChain g eps T :=
+  let chain : Neck.SpatialOrderedNeckChain g eps T :=
     { count := 1
       count_pos := one_pos
       centers := fun _ => p
@@ -143,7 +143,7 @@ theorem exists_cap_canonical_witness_of_curvature_and_radial_bounds
         omega }
   have hxr : ‖x‖ < r := by
     linarith only [hx, hrdef, hT, hi, hSD, hD₁pos, hD]
-  let cap : SpatialLocalCap g eps x K1.carrier :=
+  let cap : Neck.SpatialLocalCap g eps x K1.carrier :=
     { core := K0
       core_inside := by
         rw [hK0, hK1, interior_closedBall _ hrc0]
@@ -181,7 +181,7 @@ theorem exists_cap_canonical_witness_of_curvature_and_radial_bounds
       inner_boundary := hsph0.trans hfront0.symm
       outer_boundary := hsph1.trans hfront1.symm
       boundary_eq := by
-        rw [frontier_image_univ_prod_Icc zero_le_one nk.map hdomain hclosedTube, hfront0,
+        rw [Neck.frontier_image_univ_prod_Icc zero_le_one nk.map hdomain hclosedTube, hfront0,
           hfront1, ← hsph0, ← hsph1, ← image_union, ← prod_union]
         rfl
       boundaries_disjoint := by
@@ -214,7 +214,7 @@ theorem exists_cap_canonical_witness_of_curvature_and_radial_bounds
       (show (11200 : ℝ) ≤ r + c - D₁ by linarith only [hrD₁, hc]) (by norm_num)
       (by linarith only [hα9])
     linarith only [h, hρdef]
-  have hdepth' : ∀ y ∈ cap.tube, (10000 + 1 / 20) / Real.sqrt Q ≤ metricDistance g x y := by
+  have hdepth' : ∀ y ∈ cap.tube, (10000 + 1 / 20) / Real.sqrt Q ≤ Metric.metricDistance g x y := by
     intro y hy
     have hy' := (hTmem y).mp hy
     have h1 := (hL y).2
@@ -224,7 +224,7 @@ theorem exists_cap_canonical_witness_of_curvature_and_radial_bounds
       (show (11200 : ℝ) ≤ ‖y‖ - D₁ by linarith only [hrD₁, hy'.1]) (by norm_num)
       (by linarith only [hα9])
     linarith only [h1, h3, h4]
-  have hdepth : ∀ y ∈ cap.tube, 10000 / Real.sqrt Q ≤ metricDistance g x y := fun y hy =>
+  have hdepth : ∀ y ∈ cap.tube, 10000 / Real.sqrt Q ≤ Metric.metricDistance g x y := fun y hy =>
     (div_le_div_of_nonneg_right (by norm_num) hroot.le).trans (hdepth' y hy)
   have hxin : x ∈ interior K1.carrier := by
     rw [hK1, interior_closedBall _ hrc0, mem_ball_zero_iff]
@@ -271,7 +271,7 @@ theorem exists_cap_canonical_witness_of_curvature_and_radial_bounds
     linarith only [hy.2]
   have hvolume := (hvol nk hB1 (hR p).2 (hRm p)).trans (MeasureTheory.measure_mono hslab)
   have hQinv : (Real.sqrt Q)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hroot1
-  let W : SpatialCanonicalWitness g eps ((r + 1) * Real.sqrt B) C x :=
+  let W : Neck.SpatialCanonicalWitness g eps ((r + 1) * Real.sqrt B) C x :=
     { Q_pos := hQ
       eps_pos := heps
       eps_lt_one := hsmall.trans (by norm_num)
@@ -299,7 +299,7 @@ theorem exists_cap_canonical_witness_of_curvature_and_radial_bounds
           exact (hR x).2.trans hCB
         exact ⟨hQC.trans (hR y).1, ((hR y).2.trans hCB).trans (le_mul_of_one_le_right hCp.le hQ1)⟩
       rm_bound := fun y _ => ((hRm y).trans hCK).trans (le_mul_of_one_le_right hCp.le hQ1)
-      alternative := SpatialCanonicalAlternative.cap cap hdepth
+      alternative := Neck.SpatialCanonicalAlternative.cap cap hdepth
       volume := by
         intro _
         refine le_trans (ENNReal.ofReal_le_ofReal ?_) hvolume
@@ -318,14 +318,14 @@ theorem exists_cap_canonical_witness_of_curvature_and_radial_bounds
         simpa only [mul_assoc] using h }
   refine ⟨W, ?_, ⟨Or.inr ⟨cap, hdepth, rfl⟩, ?_, hball', hout', ?_⟩, cap, hdepth, rfl⟩
   · intro cap2 depth2 heq
-    change SpatialCanonicalAlternative.cap cap hdepth = _ at heq
+    change Neck.SpatialCanonicalAlternative.cap cap hdepth = _ at heq
     cases heq
     exact ⟨_, nk, fun _ => rfl⟩
   · change (1 + 1 / 20) / Real.sqrt Q ≤ 20 / 21 * ρ
     have h : (1 + 1 / 20) / Real.sqrt Q ≤ 1 + 1 / 20 := div_le_self (by norm_num) hroot1
     linarith only [h, hρ]
   · intro c' d' heq
-    change SpatialCanonicalAlternative.cap cap hdepth = _ at heq
+    change Neck.SpatialCanonicalAlternative.cap cap hdepth = _ at heq
     cases heq
     exact hdepth'
 

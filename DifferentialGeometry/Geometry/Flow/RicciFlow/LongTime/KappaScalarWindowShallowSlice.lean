@@ -20,7 +20,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
 theorem ObservedHistory.slice_scalar_bound_lateHamiltonIvey_core_short
     {θ₀ : ℝ} (hK : KappaScalarWindow.{u} θ₀)

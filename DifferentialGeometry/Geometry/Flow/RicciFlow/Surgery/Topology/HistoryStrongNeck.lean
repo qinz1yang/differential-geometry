@@ -80,8 +80,8 @@ variable (H : RetainedCoreHistory.{u})
 def StronglyCanonicalAt (k : Fin (H.eventCount + 1)) {s : ℝ}
     (G : (H.stage k).IncomingSlab (H.time k) s) (ε ε₁ C1 C2 : ℝ) (y : (H.stage k).Carrier)
     (t : ℝ) : Prop :=
-  ∃ W : SpatialCanonicalWitness (G.flow.base.metric t) ε C1 C2 y, W.capTubeHasNeckChart ε ∧
-    ((∃ n, W.alternative = .neck n) → H.toHistory.HistoryStrongNeck k G ε₁ y t)
+  ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric t) ε C1 C2 y, W.capTubeHasNeckChart ε ∧
+    ((∃ n, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) → H.toHistory.HistoryStrongNeck k G ε₁ y t)
 
 def StronglyCanonicalBefore (k : Fin (H.eventCount + 1)) {s : ℝ}
     (G : (H.stage k).IncomingSlab (H.time k) s) (ε ε₁ C1 C2 qcan t₀ : ℝ) : Prop :=
@@ -133,7 +133,7 @@ theorem stronglyCanonicalWhere_of_canonicalBefore (k : Fin (H.eventCount + 1)) {
   intro y t ht hR hτ
   obtain ⟨W, hW⟩ := hG y t ht hR hτ
   refine ⟨W.toSpatial, W.capTubeHasNeckChart_toSpatial hW, fun ⟨n, hn⟩ => ?_⟩
-  change W.alternative.toSpatial = SpatialCanonicalAlternative.neck n at hn
+  change W.alternative.toSpatial = Geometry.Neck.SpatialCanonicalAlternative.neck n at hn
   cases halt : W.alternative with
   | neck data =>
     exact H.toHistory.historyStrongNeck_of_strongNeck k G (data.strong.mono hε hε₁)
@@ -155,7 +155,7 @@ theorem StronglyCanonicalWhere.mono_constants {S : (H.stage k).Carrier → ℝ �
   obtain ⟨W, hW, hn⟩ := h y t ht hR hS
   refine ⟨W.enlargeConstants hC1 hC2, hW.enlarge_constants hC1 hC2, fun ⟨n, hn'⟩ => hn ?_⟩
   change W.alternative.monoConstant (zero_lt_one.trans_le W.one_le_comparison_constant) hC2
-    W.Q_pos.le = SpatialCanonicalAlternative.neck n at hn'
+    W.Q_pos.le = Geometry.Neck.SpatialCanonicalAlternative.neck n at hn'
   cases halt : W.alternative with
   | neck data => exact ⟨data, rfl⟩
   | cap data deep =>

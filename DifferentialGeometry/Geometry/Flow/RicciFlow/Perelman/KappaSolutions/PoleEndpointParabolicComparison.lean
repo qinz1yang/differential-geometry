@@ -30,7 +30,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 theorem poleEndpointRescaledFlowSeq_parabolicRescale_metric
-    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
+    (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
     (b : ℝ) (hbmem : b ∈ ancientTimeInterval.carrier)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
     (hsigma : ∀ i, 0 < tau i + b) (i : ℕ) (s : ℝ) :
@@ -51,20 +51,20 @@ theorem poleEndpointRescaledFlowSeq_parabolicRescale_metric
   field_simp [(htau i).ne', (hsigma i).ne']
 
 theorem _root_.DifferentialGeometry.CheegerGromovCompactness.HalfLineMetricConvergenceData.eventually_backwardSlice_parabolic_comparison
-    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
+    (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
     (b : ℝ) (hbmem : b ∈ ancientTimeInterval.carrier)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (hescape : Tendsto tau atTop atTop)
     (q : ℕ → F.M) (hsigma : ∀ i, 0 < tau i + b)
-    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {phi : ℕ → ℕ}
+    {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {phi : ℕ → ℕ}
     (hphi : StrictMono phi)
     (Phi : PointedCGHMaps
       (poleEndpointRescaledFlowSeq F rfl rfl b hbmem tau q hsigma) P phi)
-    {R : SmoothRiemannianMetric ThreeSpaceModel P.M} {bf : BumpFamily Phi}
+    {R : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M} {bf : BumpFamily Phi}
     {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
     (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
     (T : ℝ) (hT : 0 < T) (K : Set P.M) (hK : IsCompact K)
     (order : ℕ) (eps : ℝ) (heps : 0 < eps) :
-    ∀ᶠ i in atTop, Nonempty (MetricComparisonOn
+    ∀ᶠ i in atTop, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn
       co.gInf
       (fun s => scaleMetric (tau (phi (co.φ i)))⁻¹ (inv_pos.mpr (htau (phi (co.φ i))))
         (F.S.base.metric (-tau (phi (co.φ i)) + tau (phi (co.φ i)) * s)))
@@ -95,23 +95,23 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.HalfLineMetricConve
   exact ⟨C⟩
 
 theorem _root_.DifferentialGeometry.CheegerGromovCompactness.HalfLineMetricConvergenceData.eventually_backwardScaledMetric_comparison
-    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
+    (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
     (b : ℝ) (hbmem : b ∈ ancientTimeInterval.carrier)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (hescape : Tendsto tau atTop atTop)
     (q : ℕ → F.M) (hsigma : ∀ i, 0 < tau i + b)
-    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {phi : ℕ → ℕ}
+    {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {phi : ℕ → ℕ}
     (hphi : StrictMono phi)
     (Phi : PointedCGHMaps
       (poleEndpointRescaledFlowSeq F rfl rfl b hbmem tau q hsigma) P phi)
-    {R : SmoothRiemannianMetric ThreeSpaceModel P.M} {bf : BumpFamily Phi}
+    {R : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M} {bf : BumpFamily Phi}
     {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
     (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
     (K : Set P.M) (hK : IsCompact K) (order : ℕ) (eps : ℝ) (heps : 0 < eps) :
-    ∀ᶠ i in atTop, Nonempty (MetricComparisonOn (fun theta => co.gInf (1 - theta))
+    ∀ᶠ i in atTop, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun theta => co.gInf (1 - theta))
       (backwardScaledMetric F.S (tau (phi (co.φ i))) (htau (phi (co.φ i))))
       (Phi.map (co.φ i)) K (Icc (1 : ℝ) 3) order eps) := by
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  let L : SolutionOn (I := ThreeSpaceModel) (M := P.M) ancientTimeInterval := { base := { metric := co.gInf } }
+  let L : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) ancientTimeInterval := { base := { metric := co.gInf } }
   have hL : IsSolutionOn L := co.isSolutionOn Phi rfl Subset.rfl
   filter_upwards [co.eventually_backwardSlice_parabolic_comparison F b hbmem tau htau hescape
     q hsigma hphi Phi 2 (by norm_num) K hK order eps heps] with i hi
@@ -130,10 +130,10 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.HalfLineMetricConve
   have hmap : MapsTo (fun s : ℝ => 1 - s) (Icc (1 : ℝ) 3) (Icc (-2 : ℝ) 0) := by
     intro s hs
     constructor <;> linarith [hs.1, hs.2]
-  let C0 : MetricComparisonOn L.base.metric S.base.metric (Phi.map (co.φ i)) K
+  let C0 : Geometry.Metric.Comparison.MetricComparisonOn L.base.metric S.base.metric (Phi.map (co.φ i)) K
       (Icc (-2 : ℝ) 0) order eps := by rw [hsource]; exact C
   have hdiff : ∀ n s, s ∈ Icc (1 : ℝ) 3 → ∀ y ∈ K,
-      ∀ w : Fin 2 → TangentSpace ThreeSpaceModel y,
+      ∀ w : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel y,
         DifferentiableWithinAt ℝ (fun r => C0.jet n r y w) (Icc (-2 : ℝ) 0) (1 - s) := by
     intro n s hs y hy w
     exact (metricComparison_hasDerivWithinAt S hS L hL rfl rfl C0 (by norm_num)
@@ -145,7 +145,7 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.HalfLineMetricConve
     dsimp only [backwardScaledMetric]
     congr 2
     ring
-  change MetricComparisonOn (fun s => co.gInf (1 - s))
+  change Geometry.Metric.Comparison.MetricComparisonOn (fun s => co.gInf (1 - s))
     (fun s => S.base.metric (1 - s)) (Phi.map (co.φ i)) K (Icc (1 : ℝ) 3) order eps at C'
   rw [hsource, heq] at C'
   exact ⟨C'⟩

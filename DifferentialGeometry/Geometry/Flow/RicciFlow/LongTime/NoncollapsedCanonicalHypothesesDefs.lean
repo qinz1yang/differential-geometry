@@ -37,7 +37,7 @@ structure CanonicalCurvatureHypotheses (H : ℕ → ObservedHistory.{u}) where
   C2_ge_one : 1 ≤ C2
   canonical : ∀ (n : ℕ) (t : Icc (0 : ℝ) (H n).horizon) (x : ((H n).stageAt t).Carrier),
     (params.neckRadius t ^ 2)⁻¹ < metricScalarAt ((H n).stageMetric ((H n).activeStage t) t) x →
-    ∃ W : SpatialCanonicalWitness ((H n).stageMetric ((H n).activeStage t) t) epsilon C1 C2 x,
+    ∃ W : Geometry.Neck.SpatialCanonicalWitness ((H n).stageMetric ((H n).activeStage t) t) epsilon C1 C2 x,
       W.capTubeHasNeckChart epsilon
   Ctime : ℝ≥0
   time_derivative_event : ∀ n (j : Fin (H n).eventCount) (y : ((H n).stage j.castSucc).Carrier)

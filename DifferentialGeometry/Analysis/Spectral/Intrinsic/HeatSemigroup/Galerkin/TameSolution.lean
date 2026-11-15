@@ -46,7 +46,7 @@ abbrev galerkinLowView (g₀ : SmoothRiemannianMetric I M) (a : ℕ) :
 open scoped Classical in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem galerkinEmbedCombo (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
     (w : EuclideanSpace ℝ {i // i ∈ S}) :
     galerkinCoordEmbed (I := I) (M := M) g₀ a S w =
       finiteEigenComboHs (I := I) (M := M) g₀ S
@@ -60,8 +60,8 @@ theorem galerkinEmbedCombo (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem galerkinViewComboC (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
-    (c : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) :
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
+    (c : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) :
     galerkinLowView (I := I) (M := M) g₀ a
         (finiteEigenComboHs (I := I) (M := M) g₀ S c ((a : ℝ) + 2)) =
       finiteEigenComboHs (I := I) (M := M) g₀ S c ((a : ℝ) + 1) := by
@@ -73,7 +73,7 @@ theorem galerkinViewComboC (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
 open scoped Classical in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem galerkinViewCombo (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
     (w : EuclideanSpace ℝ {i // i ∈ S}) :
     galerkinLowView (I := I) (M := M) g₀ a
         (galerkinCoordEmbed (I := I) (M := M) g₀ a S w) =
@@ -85,15 +85,15 @@ theorem galerkinViewCombo (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
 open scoped Classical in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem galerkinCoordNormLe (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
     (w : EuclideanSpace ℝ {i // i ∈ S}) :
     ‖w‖ ≤ ‖galerkinLowView (I := I) (M := M) g₀ a
       (galerkinCoordEmbed (I := I) (M := M) g₀ a S w)‖ := by
   classical
-  set c : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ :=
+  set c : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ :=
     fun i => if h : i ∈ S then w ⟨i, h⟩ else 0 with hc
-  let wLow : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ :=
-    fun i => (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ ((a : ℝ) + 1)
+  let wLow : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ :=
+    fun i => (1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ ((a : ℝ) + 1)
   have hwLow : ∀ i, 1 ≤ wLow i := fun i =>
     Real.one_le_rpow (one_le_one_add_lambda (I := I) (M := M) i) (by positivity)
   have hmain := (finiteEigenCombo_norm_le_sqrt_mul_norm wLow wLow hwLow S
@@ -108,38 +108,38 @@ theorem galerkinCoordNormLe (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     rw [EuclideanSpace.norm_eq, Real.sq_sqrt (by positivity)]
     rw [← Finset.sum_coe_sort S (fun i => (c i) ^ 2)]
     refine Finset.sum_congr rfl (fun j _ => ?_)
-    have hj : (j : TensorEigenIdx (I := I) (M := M) g₀ 0 2) ∈ S := j.2
+    have hj : (j : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) ∈ S := j.2
     simp only [hc, dite_eq_left hj, Subtype.coe_eta, Real.norm_eq_abs, sq_abs]
   rw [← hwsq, ← hsq, Real.sqrt_sq (norm_nonneg _), Real.sqrt_sq (norm_nonneg _)] at hmain
   exact hmain
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem galerkinTopNormLe (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2)) {κ : ℝ}
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) {κ : ℝ}
     (hκ0 : 0 ≤ κ)
-    (hκ : ∀ i ∈ S, 1 + TensorEigenIdx.lambda (I := I) (M := M) i ≤ κ)
-    (c : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) :
+    (hκ : ∀ i ∈ S, 1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i ≤ κ)
+    (c : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) :
     ‖finiteEigenComboHs (I := I) (M := M) g₀ S c ((a : ℝ) + 2)‖ ≤
       Real.sqrt κ *
         ‖finiteEigenComboHs (I := I) (M := M) g₀ S c ((a : ℝ) + 1)‖ := by
-  let wLow : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ :=
-    fun i => (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ ((a : ℝ) + 1)
-  let wTop : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ :=
-    fun i => (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ ((a : ℝ) + 2)
+  let wLow : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ :=
+    fun i => (1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ ((a : ℝ) + 1)
+  let wTop : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ :=
+    fun i => (1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ ((a : ℝ) + 2)
   have hwLow : ∀ i, 1 ≤ wLow i := fun i =>
     Real.one_le_rpow (one_le_one_add_lambda (I := I) (M := M) i) (by positivity)
   have htop : ∀ i ∈ S, wTop i ≤ κ * wLow i := by
     intro i hi
-    have hbase : (0 : ℝ) < 1 + TensorEigenIdx.lambda (I := I) (M := M) i :=
+    have hbase : (0 : ℝ) < 1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i :=
       lt_of_lt_of_le one_pos (one_le_one_add_lambda (I := I) (M := M) i)
-    have hsplit : wTop i = (1 + TensorEigenIdx.lambda (I := I) (M := M) i) * wLow i := by
-      change (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ ((a : ℝ) + 2) =
-        (1 + TensorEigenIdx.lambda (I := I) (M := M) i) *
-          (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ ((a : ℝ) + 1)
+    have hsplit : wTop i = (1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * wLow i := by
+      change (1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ ((a : ℝ) + 2) =
+        (1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) *
+          (1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ ((a : ℝ) + 1)
       rw [show (a : ℝ) + 2 = ((a : ℝ) + 1) + 1 by ring,
         Real.rpow_add_one (ne_of_gt hbase)]
       ring
-    calc wTop i = (1 + TensorEigenIdx.lambda (I := I) (M := M) i) * wLow i := hsplit
+    calc wTop i = (1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * wLow i := hsplit
       _ ≤ κ * wLow i := mul_le_mul_of_nonneg_right (hκ i hi)
           (Real.rpow_nonneg hbase.le _)
   have hmain := (finiteEigenCombo_norm_le_sqrt_mul_norm wLow wTop hwLow S hκ0 htop c).1
@@ -147,18 +147,18 @@ theorem galerkinTopNormLe (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     ((a : ℝ) + 2)
   have hlowSq := finiteEigenCombo_spectral_normSq (I := I) (M := M) g₀ S c
     ((a : ℝ) + 1)
-  change Real.sqrt (∑ i ∈ S, (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^
+  change Real.sqrt (∑ i ∈ S, (1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^
       ((a : ℝ) + 2) * (c i) ^ 2) ≤ Real.sqrt κ *
-        Real.sqrt (∑ i ∈ S, (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^
+        Real.sqrt (∑ i ∈ S, (1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^
           ((a : ℝ) + 1) * (c i) ^ 2) at hmain
   rw [← htopSq, ← hlowSq] at hmain
   simpa only [Real.sqrt_sq (norm_nonneg _)] using hmain
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem galerkinEmbTopLe (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2)) {κ : ℝ}
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) {κ : ℝ}
     (hκ0 : 0 ≤ κ)
-    (hκ : ∀ i ∈ S, 1 + TensorEigenIdx.lambda (I := I) (M := M) i ≤ κ)
+    (hκ : ∀ i ∈ S, 1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i ≤ κ)
     (w : EuclideanSpace ℝ {i // i ∈ S}) :
     ‖galerkinCoordEmbed (I := I) (M := M) g₀ a S w‖ ≤
       Real.sqrt κ * ‖galerkinLowView (I := I) (M := M) g₀ a
@@ -169,14 +169,14 @@ theorem galerkinEmbTopLe (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
   exact galerkinTopNormLe (I := I) (M := M) g₀ a S hκ0 hκ _
 
 def galerkinTameRetr (g₀ : SmoothRiemannianMetric I M) (a : ℕ) (R : ℝ)
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
     (w : EuclideanSpace ℝ {i // i ∈ S}) : EuclideanSpace ℝ {i // i ∈ S} :=
   (min 1 (R / ‖galerkinLowView (I := I) (M := M) g₀ a
     (galerkinCoordEmbed (I := I) (M := M) g₀ a S w)‖)) • w
 
 def galerkinTameStateC (g₀ : SmoothRiemannianMetric I M) (a : ℕ) (R : ℝ)
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
-    (c : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) :
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
+    (c : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) :
     TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) :=
   (min 1 (R / ‖galerkinLowView (I := I) (M := M) g₀ a
       (finiteEigenComboHs (I := I) (M := M) g₀ S c ((a : ℝ) + 2))‖)) •
@@ -185,7 +185,7 @@ def galerkinTameStateC (g₀ : SmoothRiemannianMetric I M) (a : ℕ) (R : ℝ)
 open scoped Classical in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem galerkinTameState_eq (g₀ : SmoothRiemannianMetric I M) (a : ℕ) (R : ℝ)
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
     (w : EuclideanSpace ℝ {i // i ∈ S}) :
     galerkinCoordEmbed (I := I) (M := M) g₀ a S
         (galerkinTameRetr (I := I) (M := M) g₀ a R S w) =
@@ -197,14 +197,14 @@ theorem galerkinTameState_eq (g₀ : SmoothRiemannianMetric I M) (a : ℕ) (R : 
 open scoped Classical in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem galerkinTameStateC_emb (g₀ : SmoothRiemannianMetric I M) (a : ℕ) (R : ℝ)
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
-    (c : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) :
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
+    (c : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) :
     galerkinCoordEmbed (I := I) (M := M) g₀ a S
         (galerkinTameRetr (I := I) (M := M) g₀ a R S
           ((EuclideanSpace.equiv {i // i ∈ S} ℝ).symm (fun j => c j.1))) =
       galerkinTameStateC (I := I) (M := M) g₀ a R S c := by
   classical
-  have key : ∀ c' : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ,
+  have key : ∀ c' : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ,
       (∀ i ∈ S, c' i = c i) →
       galerkinTameStateC (I := I) (M := M) g₀ a R S c' =
         galerkinTameStateC (I := I) (M := M) g₀ a R S c := by
@@ -223,7 +223,7 @@ theorem galerkinTameStateC_emb (g₀ : SmoothRiemannianMetric I M) (a : ℕ) (R 
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem galerkinTameRetr_view (g₀ : SmoothRiemannianMetric I M) (a : ℕ) (R : ℝ)
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
     (w : EuclideanSpace ℝ {i // i ∈ S}) :
     galerkinLowView (I := I) (M := M) g₀ a
         (galerkinCoordEmbed (I := I) (M := M) g₀ a S
@@ -234,7 +234,7 @@ theorem galerkinTameRetr_view (g₀ : SmoothRiemannianMetric I M) (a : ℕ) (R :
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem galerkinTameRetr_mem (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : ℝ}
-    (hR : 0 ≤ R) (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
+    (hR : 0 ≤ R) (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
     (w : EuclideanSpace ℝ {i // i ∈ S}) :
     galerkinCoordEmbed (I := I) (M := M) g₀ a S
         (galerkinTameRetr (I := I) (M := M) g₀ a R S w) ∈
@@ -247,8 +247,8 @@ theorem galerkinTameRetr_mem (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : 
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem galerkinTameStateC_mem (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : ℝ}
-    (hR : 0 ≤ R) (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
-    (c : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) :
+    (hR : 0 ≤ R) (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
+    (c : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) :
     galerkinTameStateC (I := I) (M := M) g₀ a R S c ∈
       lowerState (I := I) (M := M) g₀ a R := by
   change ‖galerkinLowView (I := I) (M := M) g₀ a
@@ -259,7 +259,7 @@ theorem galerkinTameStateC_mem (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R 
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem galerkinTameRetr_eq (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : ℝ}
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
     {w : EuclideanSpace ℝ {i // i ∈ S}}
     (hw : ‖galerkinLowView (I := I) (M := M) g₀ a
       (galerkinCoordEmbed (I := I) (M := M) g₀ a S w)‖ ≤ R) :
@@ -277,9 +277,9 @@ theorem galerkinTameRetr_eq (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : �
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem galerkinTameRetr_top (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : ℝ}
-    (hR : 0 ≤ R) (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
+    (hR : 0 ≤ R) (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
     {κ : ℝ} (hκ0 : 0 ≤ κ)
-    (hκ : ∀ i ∈ S, 1 + TensorEigenIdx.lambda (I := I) (M := M) i ≤ κ)
+    (hκ : ∀ i ∈ S, 1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i ≤ κ)
     (w : EuclideanSpace ℝ {i // i ∈ S}) :
     ‖galerkinCoordEmbed (I := I) (M := M) g₀ a S
         (galerkinTameRetr (I := I) (M := M) g₀ a R S w)‖ ≤ Real.sqrt κ * R := by
@@ -290,9 +290,9 @@ theorem galerkinTameRetr_top (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : 
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem galerkinTameState_lip (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : ℝ}
-    (hR : 0 ≤ R) (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
+    (hR : 0 ≤ R) (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
     {κ : ℝ} (hκ0 : 0 ≤ κ)
-    (hκ : ∀ i ∈ S, 1 + TensorEigenIdx.lambda (I := I) (M := M) i ≤ κ)
+    (hκ : ∀ i ∈ S, 1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i ≤ κ)
     (w w' : EuclideanSpace ℝ {i // i ∈ S}) :
     ‖galerkinCoordEmbed (I := I) (M := M) g₀ a S
           (galerkinTameRetr (I := I) (M := M) g₀ a R S w) -
@@ -333,7 +333,7 @@ theorem galerkinTameState_lip (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R :
 def galerkinTameField (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : ℝ} (hR : 0 ≤ R)
     (Nfun : lowerState (I := I) (M := M) g₀ a R →
       TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ))
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
     EuclideanSpace ℝ {i // i ∈ S} → EuclideanSpace ℝ {i // i ∈ S} :=
   fun w => galerkinCoordDiag (I := I) (M := M) g₀ S w +
     galerkinCoordRestrict (I := I) (M := M) g₀ a S
@@ -346,10 +346,10 @@ omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
     {R : ℝ} (hR : 0 ≤ R)
     (Nfun : lowerState (I := I) (M := M) g₀ a R →
       TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ))
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
     (w : EuclideanSpace ℝ {i // i ∈ S}) (j : {i // i ∈ S}) :
     (galerkinTameField (I := I) (M := M) g₀ a hR Nfun S w) j =
-      -(TensorEigenIdx.lambda (I := I) (M := M) j.1) * w j +
+      -(TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) j.1) * w j +
         (Nfun ⟨galerkinCoordEmbed (I := I) (M := M) g₀ a S
             (galerkinTameRetr (I := I) (M := M) g₀ a R S w),
           galerkinTameRetr_mem (I := I) (M := M) g₀ a hR S w⟩).coeff j.1 := by
@@ -365,9 +365,9 @@ def galerkinTameBall (g₀ : SmoothRiemannianMetric I M) (a : ℕ) (R κ : ℝ) 
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem galerkinTameRetr_ball (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : ℝ}
-    (hR : 0 ≤ R) (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
+    (hR : 0 ≤ R) (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
     {κ : ℝ} (hκ0 : 0 ≤ κ)
-    (hκ : ∀ i ∈ S, 1 + TensorEigenIdx.lambda (I := I) (M := M) i ≤ κ)
+    (hκ : ∀ i ∈ S, 1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i ≤ κ)
     (w : EuclideanSpace ℝ {i // i ∈ S}) :
     (⟨galerkinCoordEmbed (I := I) (M := M) g₀ a S
         (galerkinTameRetr (I := I) (M := M) g₀ a R S w),
@@ -385,9 +385,9 @@ private theorem galerkinTameNonlinearity_lipschitzWith (g₀ : SmoothRiemannianM
     {R : ℝ} (hR : 0 ≤ R)
     (Nfun : lowerState (I := I) (M := M) g₀ a R →
       TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ))
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
     {κ : ℝ} (hκ0 : 0 ≤ κ)
-    (hκ : ∀ i ∈ S, 1 + TensorEigenIdx.lambda (I := I) (M := M) i ≤ κ)
+    (hκ : ∀ i ∈ S, 1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i ≤ κ)
     {K : ℝ≥0}
     (hK : LipschitzOnWith K Nfun (galerkinTameBall (I := I) (M := M) g₀ a R κ)) :
     LipschitzWith (K * Real.toNNReal (Real.sqrt κ *
@@ -420,9 +420,9 @@ theorem galerkinTameField_lip (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R :
     (hR : 0 ≤ R)
     (Nfun : lowerState (I := I) (M := M) g₀ a R →
       TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ))
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
     {κ : ℝ} (hκ0 : 0 ≤ κ)
-    (hκ : ∀ i ∈ S, 1 + TensorEigenIdx.lambda (I := I) (M := M) i ≤ κ)
+    (hκ : ∀ i ∈ S, 1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i ≤ κ)
     {K : ℝ≥0}
     (hK : LipschitzOnWith K Nfun (galerkinTameBall (I := I) (M := M) g₀ a R κ)) :
     ∃ K' : ℝ≥0,
@@ -447,9 +447,9 @@ theorem galerkinTameField_aff (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R :
     (hR : 0 ≤ R)
     (Nfun : lowerState (I := I) (M := M) g₀ a R →
       TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ))
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
     {κ : ℝ} (hκ0 : 0 ≤ κ)
-    (hκ : ∀ i ∈ S, 1 + TensorEigenIdx.lambda (I := I) (M := M) i ≤ κ)
+    (hκ : ∀ i ∈ S, 1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i ≤ κ)
     {K : ℝ≥0}
     (hK : LipschitzOnWith K Nfun (galerkinTameBall (I := I) (M := M) g₀ a R κ)) :
     ∃ (Cst : ℝ) (K' : ℝ≥0), 0 ≤ Cst ∧
@@ -480,9 +480,9 @@ open scoped Classical in
 def galerkinTameForce (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : ℝ} (hR : 0 ≤ R)
     (Nfun : lowerState (I := I) (M := M) g₀ a R →
       TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ))
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
-    (c : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ)
-    (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2) : ℝ :=
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
+    (c : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ)
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) : ℝ :=
   if i ∈ S then
     (Nfun ⟨galerkinTameStateC (I := I) (M := M) g₀ a R S c,
       galerkinTameStateC_mem (I := I) (M := M) g₀ a hR S c⟩).coeff i
@@ -490,8 +490,8 @@ def galerkinTameForce (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : ℝ} (h
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem galerkinTameStateC_eq (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : ℝ}
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
-    {c : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ}
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
+    {c : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ}
     (hc : ‖galerkinLowView (I := I) (M := M) g₀ a
       (finiteEigenComboHs (I := I) (M := M) g₀ S c ((a : ℝ) + 2))‖ ≤ R) :
     galerkinTameStateC (I := I) (M := M) g₀ a R S c =
@@ -518,11 +518,11 @@ theorem galerkinTameForce_eq (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : 
     (hR : 0 ≤ R)
     (Nfun : lowerState (I := I) (M := M) g₀ a R →
       TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ))
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
-    {c : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ}
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
+    {c : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ}
     (hc : ‖galerkinLowView (I := I) (M := M) g₀ a
       (finiteEigenComboHs (I := I) (M := M) g₀ S c ((a : ℝ) + 2))‖ ≤ R)
-    (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
     galerkinTameForce (I := I) (M := M) g₀ a hR Nfun S c i =
       if i ∈ S then
         (Nfun ⟨finiteEigenComboHs (I := I) (M := M) g₀ S c ((a : ℝ) + 2), hc⟩).coeff i
@@ -541,9 +541,9 @@ omit [NeZero (Module.finrank ℝ E)] in
     {R : ℝ} (hR : 0 ≤ R)
     (Nfun : lowerState (I := I) (M := M) g₀ a R →
       TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ))
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
-    (c : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ)
-    (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
+    (c : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ)
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
     galerkinTameForce (I := I) (M := M) g₀ a hR Nfun S c i =
       if i ∈ S then
         (Nfun ⟨galerkinTameStateC (I := I) (M := M) g₀ a R S c,
@@ -556,14 +556,14 @@ theorem galerkinTameForce_contOn (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {
     (hR : 0 ≤ R)
     (Nfun : lowerState (I := I) (M := M) g₀ a R →
       TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ))
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2)) {κ : ℝ}
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) {κ : ℝ}
     (hκ0 : 0 ≤ κ)
-    (hκ : ∀ i ∈ S, 1 + TensorEigenIdx.lambda (I := I) (M := M) i ≤ κ)
+    (hκ : ∀ i ∈ S, 1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i ≤ κ)
     {K : ℝ≥0}
     (hK : LipschitzOnWith K Nfun (galerkinTameBall (I := I) (M := M) g₀ a R κ))
-    {T : ℝ} (c : ℝ → TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ)
+    {T : ℝ} (c : ℝ → TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ)
     (hc : ∀ i ∈ S, ContinuousOn (fun t => c t i) (Set.Icc (0 : ℝ) T))
-    (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
     ContinuousOn (fun t => galerkinTameForce (I := I) (M := M) g₀ a hR Nfun S (c t) i)
       (Set.Icc (0 : ℝ) T) := by
   classical
@@ -584,7 +584,7 @@ theorem galerkinTameForce_contOn (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {
           (⟨i, hi⟩ : {i // i ∈ S})) (Set.Icc (0 : ℝ) T) :=
       (hproj.comp hK'.continuous).comp_continuousOn hwcont
     have hlin : ContinuousOn
-        (fun t => TensorEigenIdx.lambda (I := I) (M := M) i * c t i)
+        (fun t => TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i * c t i)
         (Set.Icc (0 : ℝ) T) := continuousOn_const.mul (hc i hi)
     refine (hfield.add hlin).congr (fun t _ => ?_)
     simp only [Pi.add_apply]
@@ -600,7 +600,7 @@ theorem galerkinTameForce_contOn (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {
     have hval : (galerkinTameField (I := I) (M := M) g₀ a hR Nfun S
           ((EuclideanSpace.equiv {i // i ∈ S} ℝ).symm (fun j => c t j.1)))
           (⟨i, hi⟩ : {i // i ∈ S}) =
-        -(TensorEigenIdx.lambda (I := I) (M := M) i) * c t i +
+        -(TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * c t i +
           (Nfun ⟨galerkinTameStateC (I := I) (M := M) g₀ a R S (c t),
             galerkinTameStateC_mem (I := I) (M := M) g₀ a hR S (c t)⟩).coeff i := by
       rw [galerkinTameField_apply, hsub]
@@ -629,15 +629,15 @@ theorem galerkinTameSolutionOne (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R
             ‖galerkinLowView (I := I) (M := M) g₀ a
               ((u : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) -
                 (v : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)))‖)
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2)) {κ : ℝ}
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) {κ : ℝ}
     (hκ0 : 0 ≤ κ)
-    (hκ : ∀ i ∈ S, 1 + TensorEigenIdx.lambda (I := I) (M := M) i ≤ κ)
+    (hκ : ∀ i ∈ S, 1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i ≤ κ)
     {T : ℝ} (hT : 0 < T) :
-    ∃ V : ℝ → TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ,
+    ∃ V : ℝ → TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ,
       (∀ i ∈ S, ContinuousOn (fun t => V t i) (Set.Icc (0 : ℝ) T)) ∧
       (∀ t ∈ Set.Ico (0 : ℝ) T, ∀ i ∈ S,
         HasDerivWithinAt (fun r => V r i)
-          (-(TensorEigenIdx.lambda (I := I) (M := M) i) * V t i +
+          (-(TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * V t i +
             galerkinTameForce (I := I) (M := M) g₀ a hR Nfun S (V t) i)
           (Set.Ici t) t) ∧
       (∀ i, V 0 i = 0) ∧
@@ -702,7 +702,7 @@ theorem galerkinTameSolutionOne (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R
       galerkinTameState_eq (I := I) (M := M) g₀ a R S (γ t)
     have hRHS : (EuclideanSpace.proj (𝕜 := ℝ) ⟨i, hi⟩)
         (field (γ t)) =
-        -(TensorEigenIdx.lambda (I := I) (M := M) i) * (γ t) ⟨i, hi⟩ +
+        -(TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * (γ t) ⟨i, hi⟩ +
           galerkinTameForce (I := I) (M := M) g₀ a hR Nfun S
             (fun i => if h : i ∈ S then (γ t) ⟨i, h⟩ else 0) i := by
       rw [EuclideanSpace.coe_proj]
@@ -737,27 +737,27 @@ theorem galerkinTamePerMode (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : �
     (hR : 0 ≤ R)
     (Nfun : lowerState (I := I) (M := M) g₀ a R →
       TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ))
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2)) {κ : ℝ}
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) {κ : ℝ}
     (hκ0 : 0 ≤ κ)
-    (hκ : ∀ i ∈ S, 1 + TensorEigenIdx.lambda (I := I) (M := M) i ≤ κ)
+    (hκ : ∀ i ∈ S, 1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i ≤ κ)
     {K : ℝ≥0}
     (hK : LipschitzOnWith K Nfun (galerkinTameBall (I := I) (M := M) g₀ a R κ))
-    {T : ℝ} (hT : 0 < T) (c : ℝ → TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ)
+    {T : ℝ} (hT : 0 < T) (c : ℝ → TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ)
     (hcont : ∀ i ∈ S, ContinuousOn (fun t => c t i) (Set.Icc (0 : ℝ) T))
     (hderiv : ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ i ∈ S,
       HasDerivWithinAt (fun r => c r i)
-        (-(TensorEigenIdx.lambda (I := I) (M := M) i) * c t i +
+        (-(TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * c t i +
           galerkinTameForce (I := I) (M := M) g₀ a hR Nfun S (c t) i)
         (Set.Ici t) t)
     (hzero : ∀ i ∈ S, c 0 i = 0)
-    (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2) (hi : i ∈ S)
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) (hi : i ∈ S)
     {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) :
     c t i =
-      perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+      perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
         (Set.IccExtend hT.le (fun p : ↑(Set.Icc (0 : ℝ) T) =>
           galerkinTameForce (I := I) (M := M) g₀ a hR Nfun S (c p.1) i)) t := by
   classical
-  set lam := TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
+  set lam := TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
   set fForce : ℝ → ℝ :=
     Set.IccExtend hT.le (fun p : ↑(Set.Icc (0 : ℝ) T) =>
       galerkinTameForce (I := I) (M := M) g₀ a hR Nfun S (c p.1) i) with hfForce_def

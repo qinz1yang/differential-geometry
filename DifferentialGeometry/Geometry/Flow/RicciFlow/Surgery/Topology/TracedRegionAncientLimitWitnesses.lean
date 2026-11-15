@@ -80,9 +80,9 @@ def SpatialCanonicalWitness.localPullOfInjective {g : SmoothRiemannianMetric Thr
     {w : N} (W : SpatialCanonicalWitness g eps C1 C2 (f w)) {R : ℝ} (hR : 2 * W.radius < R)
     (hcpt : IsCompact (riemannianClosedBallOf g (f w) R))
     (hsrc : riemannianClosedBallOf g (f w) R ⊆ range f)
-    (hneck : ∀ n, W.alternative = .neck n →
+    (hneck : ∀ n, W.alternative = SpatialCanonicalAlternative.neck n →
       ∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, n.neck.map z ∈ range f)
-    (hcap : ∀ c d, W.alternative = .cap c d →
+    (hcap : ∀ c d, W.alternative = SpatialCanonicalAlternative.cap c d →
       ∀ i, ∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, (c.chain.necks i).map z ∈ range f) :
     SpatialCanonicalWitness (localPullMetric g f hf) eps C1 C2 w :=
   let e := Classical.choose (exists_isometric_inverse_of_injective g hf hinj w)
@@ -97,11 +97,11 @@ theorem SpatialCanonicalWitness.capTubeHasNeckChart.localPullOfInjective
     {w : N} {W : SpatialCanonicalWitness g eps C1 C2 (f w)} (hW : W.capTubeHasNeckChart alpha)
     {R : ℝ} (hR : 2 * W.radius < R) (hcpt : IsCompact (riemannianClosedBallOf g (f w) R))
     (hsrc : riemannianClosedBallOf g (f w) R ⊆ range f)
-    (hneck : ∀ n, W.alternative = .neck n →
+    (hneck : ∀ n, W.alternative = SpatialCanonicalAlternative.neck n →
       ∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, n.neck.map z ∈ range f)
-    (hcap : ∀ c d, W.alternative = .cap c d →
+    (hcap : ∀ c d, W.alternative = SpatialCanonicalAlternative.cap c d →
       ∀ i, ∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, (c.chain.necks i).map z ∈ range f)
-    (hchart : ∀ c d, W.alternative = .cap c d → ∀ (v : M) (nk : SpatialNeck g alpha v),
+    (hchart : ∀ c d, W.alternative = SpatialCanonicalAlternative.cap c d → ∀ (v : M) (nk : SpatialNeck g alpha v),
       (∀ z, c.tubeMap z = nk.map z) →
         ∀ z ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, nk.map z ∈ range f) :
     (Geometry.Neck.SpatialCanonicalWitness.localPullOfInjective hf hinj W hR hcpt hsrc hneck hcap).capTubeHasNeckChart alpha := by
@@ -118,11 +118,11 @@ theorem exists_spatialCanonicalWitness_scaleMetric_localPullMetric
     {w : N} (W : SpatialCanonicalWitness g eps C1 C2 (f w)) (hW : W.capTubeHasNeckChart alpha)
     {R : ℝ} (hR : 2 * W.radius < R) (hcpt : IsCompact (riemannianClosedBallOf g (f w) R))
     (hsrc : riemannianClosedBallOf g (f w) R ⊆ range f)
-    (hneck : ∀ n, W.alternative = .neck n →
+    (hneck : ∀ n, W.alternative = SpatialCanonicalAlternative.neck n →
       ∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, n.neck.map z ∈ range f)
-    (hcap : ∀ c d, W.alternative = .cap c d →
+    (hcap : ∀ c d, W.alternative = SpatialCanonicalAlternative.cap c d →
       ∀ i, ∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, (c.chain.necks i).map z ∈ range f)
-    (hchart : ∀ c d, W.alternative = .cap c d → ∀ (v : M) (nk : SpatialNeck g alpha v),
+    (hchart : ∀ c d, W.alternative = SpatialCanonicalAlternative.cap c d → ∀ (v : M) (nk : SpatialNeck g alpha v),
       (∀ z, c.tubeMap z = nk.map z) →
         ∀ z ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, nk.map z ∈ range f) :
     ∃ W' : SpatialCanonicalWitness (scaleMetric c hc (localPullMetric g f hf)) eps C1 C2 w,

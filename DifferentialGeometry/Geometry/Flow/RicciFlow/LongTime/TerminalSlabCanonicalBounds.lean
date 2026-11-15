@@ -196,7 +196,7 @@ theorem ObservedHistory.hW_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
       ∀ x ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (yG n)
           (Rad / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
       Cg * R n < (G n).flow.scalar (t n) x →
-        ∃ W : SpatialCanonicalWitness ((G n).flow.base.metric (t n)) eps C1' C2' x,
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness ((G n).flow.base.metric (t n)) eps C1' C2' x,
           W.capTubeHasNeckChart eps := by
   intro Rad
   filter_upwards [hL.eventually_ge_atTop (max Rad 1)] with n hLn

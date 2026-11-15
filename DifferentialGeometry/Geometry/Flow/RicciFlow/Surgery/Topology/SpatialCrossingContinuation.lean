@@ -57,7 +57,7 @@ def SpatialCrossingContinuation (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Met
             qs < (H.toHistory.event j).incoming.flow.scalar t y →
             (H.toHistory.event j).incoming.flow.scalar t y * (t - H.time j.castSucc) < θ →
             ¬ H.CapWindowPoint records j.castSucc y t Dcap θcap →
-            ∃ W : SpatialCanonicalWitness
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness
                 ((H.toHistory.event j).incoming.flow.base.metric t) ε Cx Cx y,
               W.capTubeHasNeckChart ε) ∧
       ∀ (s : ℝ)
@@ -82,7 +82,7 @@ def SpatialCrossingContinuation (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Met
             qs < G.flow.scalar t y →
             G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) < θ →
             ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t Dcap θcap →
-            ∃ W : SpatialCanonicalWitness (G.flow.base.metric t) ε Cx Cx y,
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric t) ε Cx Cx y,
               W.capTubeHasNeckChart ε
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

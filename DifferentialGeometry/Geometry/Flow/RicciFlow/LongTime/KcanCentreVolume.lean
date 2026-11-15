@@ -24,7 +24,7 @@ universe u
 
 theorem centre_volume_of_witness (ε C1 C2 : ℝ) (hC2 : 0 < C2) :
     ∃ κ : ℝ, 0 < κ ∧ ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {x : P.Carrier}
-      (W : SpatialCanonicalWitness g ε C1 C2 x), W.capTubeHasNeckChart ε →
+      (W : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 x), W.capTubeHasNeckChart ε →
       W.alternative.requiresVolume →
       ∀ b : ℝ, 0 < b → b ≤ (Real.sqrt C2)⁻¹ →
         ENNReal.ofReal (κ * b ^ 3) ≤

@@ -62,7 +62,7 @@ theorem RetainedCoreHistory.last_slab_scalar_buffer_of_spatialCanonicalWitness_o
     {eps C1 C2 : ℝ} (hC2 : 1 ≤ C2)
     (U : ∀ m, Set ((H m).stage (Fin.last (H m).eventCount)).Carrier)
     (hW : ∀ m, ∀ z ∈ U m, q m < (A m).flow.scalar (time m) z →
-      ∃ W : SpatialCanonicalWitness ((A m).flow.base.metric (time m)) eps C1 C2 z,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A m).flow.base.metric (time m)) eps C1 C2 z,
         W.capTubeHasNeckChart eps)
     (hqy : ∀ᶠ m in atTop, q m < (A m).flow.scalar (time m) (y m).val)
     (hyU : ∀ᶠ m in atTop, (y m).val ∈ U m)
@@ -194,7 +194,7 @@ theorem RetainedCoreHistory.exists_local_backward_limit_at_last_slab_end_of_trac
               (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm) y b))
     {eps C1 C2 : ℝ}
     (hW : ∀ i, ∀ y ∈ U i, q i < (A i).flow.scalar (time i) y →
-      ∃ W : SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     {f : ℕ → ℕ} (hf : StrictMono f) (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (F : PointedRiemannianConvergenceMaps
@@ -418,7 +418,7 @@ theorem RetainedCoreHistory.exists_local_backward_limit_at_last_slab_end_of_even
               (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm) y b))
     {eps C1 C2 : ℝ}
     (hW : ∀ i, ∀ y ∈ U i, q i < (A i).flow.scalar (time i) y →
-      ∃ W : SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     {f : ℕ → ℕ} (hf : StrictMono f) (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (F : PointedRiemannianConvergenceMaps
@@ -546,7 +546,7 @@ theorem RetainedCoreHistory.last_slab_punctured_cone_end_exclusion_of_trace_chai
               (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm) y b))
     {eps C1 C2 : ℝ}
     (hW : ∀ i, ∀ y ∈ U i, q i < (A i).flow.scalar (time i) y →
-      ∃ W : SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     {f : ℕ → ℕ} (hf : StrictMono f) (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (F : PointedRiemannianConvergenceMaps
@@ -861,7 +861,7 @@ theorem RetainedCoreHistory.last_slab_punctured_cone_end_exclusion_of_trace_chai
               (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm) y b))
     {eps C1 C2 : ℝ}
     (hW : ∀ i, ∀ y ∈ U i, q i < (A i).flow.scalar (time i) y →
-      ∃ W : SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     {f : ℕ → ℕ} (hf : StrictMono f) (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (F : PointedRiemannianConvergenceMaps

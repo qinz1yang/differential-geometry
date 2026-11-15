@@ -58,7 +58,7 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_on_re
       (x i) Rad, y.val ∈ U i)
     {eps C1 C2 : ℝ}
     (hW : ∀ i, ∀ y ∈ U i, q i < (A i).flow.scalar (time i) y →
-      ∃ W : SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     {Kc lam θ : ℝ} (hlam : 0 ≤ lam) (hθ : 0 < θ) {Ctime : ℝ≥0} {Phi : ℝ → ℝ}
     (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) (D : ℕ → ℝ) (hD : Tendsto D atTop atTop)

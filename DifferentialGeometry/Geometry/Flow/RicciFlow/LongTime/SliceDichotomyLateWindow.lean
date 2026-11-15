@@ -22,7 +22,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
 theorem RetainedCoreHistory.stageMetric_last_restrict (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon) (v : ℝ) :

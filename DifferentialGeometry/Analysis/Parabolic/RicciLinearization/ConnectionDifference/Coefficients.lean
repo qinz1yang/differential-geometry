@@ -1455,7 +1455,7 @@ private lemma velocityFibre_toModel_eval (g₀ : SmoothRiemannianMetric I M)
       δ')
     (s : ℝ) (x : M) (m : Fin 4 → TangentSpace I x) :
     unitModel (I := I) (M := M) g₀ 4
-        (velocitySecondCovGradCc (I := I) g₀ T T' hδ hδ' s) x m =
+        (TensorSpectral.secondCovGradVelocity (I := I) g₀ T T' hδ hδ' s) x m =
       Tensor0SBundle.Tensor0SSpace.toModel
         (Tensor0SNabla.tensor0SCovariantDerivative I M 3
           (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))
@@ -1475,7 +1475,7 @@ private lemma velocityFibre_toModel_eval (g₀ : SmoothRiemannianMetric I M)
         (unitZeroSec (I := I) (M := M) z)) =
       symmVelocityDiffCovGradRealizedSec (I := I) (M := M) g₀ T T' hδ hδ' s from rfl] at h
   rw [show unitModel (I := I) (M := M) g₀ 4
-      (velocitySecondCovGradCc (I := I) g₀ T T' hδ hδ' s) x m =
+      (TensorSpectral.secondCovGradVelocity (I := I) g₀ T T' hδ hδ' s) x m =
       Tensor0SBundle.Tensor0SSpace.toModel
         ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
             Tensor0SBundle.Tensor0SSpace 4 I x from
@@ -2080,7 +2080,7 @@ private theorem lichnerowicz_velocitySecondCovGrad_eq_covariantJet_symm
     unitModel (I := I) (M := M) g₀ 2
         (operatorFieldApply (I := I) (M := M) g₀ 4 2
           (linearizedRicciSecondOrderFieldLichnerowicz (I := I) g₀ T T' hδ hδ' s)
-          (velocitySecondCovGradCc (I := I) g₀ T T' hδ hδ' s)) x v =
+          (TensorSpectral.secondCovGradVelocity (I := I) g₀ T T' hδ hδ' s)) x v =
       unitModel (I := I) (M := M) g₀ 2
           (operatorFieldApply (I := I) (M := M) g₀ 2 2
             (linearizedRicciConnectionDifferenceOrder0Coeff (I := I) g₀ T T' hδ hδ' s)
@@ -2098,7 +2098,7 @@ private theorem lichnerowicz_velocitySecondCovGrad_eq_covariantJet_symm
   classical
   have hVelocity : (show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
         Tensor0SBundle.Tensor0SSpace 4 I x from
-      (velocitySecondCovGradCc (I := I) g₀ T T' hδ hδ' s).toSection x)
+      (TensorSpectral.secondCovGradVelocity (I := I) g₀ T T' hδ hδ' s).toSection x)
       (unitTensor (I := I) (M := M) x) =
       (show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
           Tensor0SBundle.Tensor0SSpace 4 I x from
@@ -2145,14 +2145,14 @@ private theorem lichnerowicz_velocitySecondCovGrad_eq_covariantJet_symm
   rw [show unitModel (I := I) (M := M) g₀ 2
       (operatorFieldApply (I := I) (M := M) g₀ 4 2
         (linearizedRicciSecondOrderFieldLichnerowicz (I := I) g₀ T T' hδ hδ' s)
-        (velocitySecondCovGradCc (I := I) g₀ T T' hδ hδ' s)) x v =
+        (TensorSpectral.secondCovGradVelocity (I := I) g₀ T T' hδ hδ' s)) x v =
       Tensor0SBundle.Tensor0SSpace.toModel
         ((show Tensor0SBundle.Tensor0SSpace 4 I x →L[ℝ]
             Tensor0SBundle.Tensor0SSpace 2 I x from
           (linearizedRicciSecondOrderFieldLichnerowicz (I := I) g₀ T T' hδ hδ' s).toSection x)
           ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
               Tensor0SBundle.Tensor0SSpace 4 I x from
-            (velocitySecondCovGradCc (I := I) g₀ T T' hδ hδ' s).toSection x)
+            (TensorSpectral.secondCovGradVelocity (I := I) g₀ T T' hδ hδ' s).toSection x)
             (unitTensor (I := I) (M := M) x))) v from rfl]
   with_unfolding_all
     rw [hVelocity, map_add, map_add, Tensor0SBundle.Tensor0SSpace.toModel_add,
@@ -2309,7 +2309,7 @@ theorem linearizedRicciAt_eq_covariantJet_connectionDifferenceCoeff (g₀ : Smoo
     unitModel (I := I) (M := M) g₀ 2
       (operatorFieldApply (I := I) (M := M) g₀ 4 2
         (linearizedRicciSecondOrderFieldLichnerowicz (I := I) g₀ T T' hδ hδ' s)
-        (velocitySecondCovGradCc (I := I) g₀ T T' hδ hδ' s)) x vE at hlin
+        (TensorSpectral.secondCovGradVelocity (I := I) g₀ T T' hδ hδ' s)) x vE at hlin
   rw [hlin]
   exact lichnerowicz_velocitySecondCovGrad_eq_covariantJet_symm (I := I) (M := M) g₀ T T'
     hδ_lt hδ hδ'_lt hδ' hs x vE

@@ -57,7 +57,7 @@ theorem htransE_of_smallDelta {P : OrientedThreeStage.{u}} {g : P.Metric}
     {C1f C2f m η₁ C1₁ C2₁ : ℝ} {kk : ℕ}
     {eps : ℝ} (hSD : SmallDeltaLateRecords F eps) (heps : eps < 1 / 11)
     (hδ : eps * (10 * C1₁ * Real.sqrt C2₁) ≤ 1) (hε : 0 < ε) (hη₁ : 0 < η₁)
-    (hη : 13000 * η₁ ≤ neckModelTolerance (ε / 2))
+    (hη : 13000 * η₁ ≤ Geometry.Neck.neckModelTolerance (ε / 2))
     (hsmall : η₁ ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊) (hC1₁ : 1 ≤ C1₁) (hC2₁ : 1 ≤ C2₁)
     (hC1f : max C1₁ 9 + Real.sqrt C2₁ ≤ C1f) (hC2f : 1200 * C2₁ ≤ C2f) (hm : m ≤ 1 / 20)
     (hm' : m ≤ 1 / (10 * C1₁ * Real.sqrt C2₁)) (h1 : 2 * C1f ≤ C1) (h2 : 1000 * C2f ≤ C2) :
@@ -99,9 +99,9 @@ theorem htransE_of_smallDelta {P : OrientedThreeStage.{u}} {g : P.Metric}
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ D : ((Kh k).event (i k)).BufferedFootprintData p' q ε C1f C2f m kk,
-          (¬ ∃ W : SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2 q,
+          (¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2 q,
             W.capTubeHasNeckChart ε) →
-          ∃ᶠ n in atTop, ¬ ∃ W : SpatialCanonicalWitness
+          ∃ᶠ n in atTop, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness
             (((Kh k).event (i k)).incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p',
             W.capTubeHasNeckChart η₁ := by
   intro ind c hc Kh Tn _ hTc aSeed _ hclock h1' _ _ σ _ _ _ has _ _ _ _ _ _ _ _ _ _ _ i hi
@@ -132,7 +132,7 @@ theorem hbd_stage_late_smallDelta {P : OrientedThreeStage.{u}} {g : P.Metric}
         Tendsto (fun k => c k * (Kh k).time (i k).succ) atTop atTop →
         ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp),
           ∀ (b : ((Kh k).event (i k)).RetainedBoundaryIndex) (x : Topology.Manifold.ThreeBall),
-            ∃ W : SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2
               ((Rc.static b).inclusion ((Rc.static b).witness.cap x)), W.capTubeHasNeckChart ε)
     (hcenE :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -223,7 +223,7 @@ theorem hbd_stage_late_smallDelta {P : OrientedThreeStage.{u}} {g : P.Metric}
           Nonempty (((Kh k).event (i k)).BufferedFootprintData p' q ε C1f C2f m kk))
     {eps : ℝ} (hSD : SmallDeltaLateRecords F eps) (heps : eps < 1 / 11)
     (hδ : eps * (10 * C1₁ * Real.sqrt C2₁) ≤ 1) (hε : 0 < ε) (hη₁ : 0 < η₁)
-    (hη : 13000 * η₁ ≤ neckModelTolerance (ε / 2))
+    (hη : 13000 * η₁ ≤ Geometry.Neck.neckModelTolerance (ε / 2))
     (hsmall : η₁ ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊) (hC1₁ : 1 ≤ C1₁) (hC2₁ : 1 ≤ C2₁)
     (hC1f : max C1₁ 9 + Real.sqrt C2₁ ≤ C1f) (hC2f : 1200 * C2₁ ≤ C2f) (hm : m ≤ 1 / 20)
     (hm' : m ≤ 1 / (10 * C1₁ * Real.sqrt C2₁)) (h1 : 2 * C1f ≤ C1) (h2 : 1000 * C2f ≤ C2)

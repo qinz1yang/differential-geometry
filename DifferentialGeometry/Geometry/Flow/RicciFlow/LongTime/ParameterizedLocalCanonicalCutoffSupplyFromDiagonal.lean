@@ -22,7 +22,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
 theorem exists_lateThr_free_diag_dlt {H : ℕ → RetainedCoreHistory.{u}} {q : CutoffParameters}
     (S Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ) (hS1 : ∀ n, 1 ≤ S n) (hζ : ∀ n, 0 < ζ n)

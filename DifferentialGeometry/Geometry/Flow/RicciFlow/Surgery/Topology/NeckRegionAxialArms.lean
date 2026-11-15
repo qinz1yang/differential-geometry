@@ -334,7 +334,7 @@ theorem exists_strongNeck_threshold_of_spatialNeck
           (B : Perelman.FlowMetricBall G.flow τ),
           t - theta / G.flow.scalar t x ≤ τ → (τ : ℝ) ≤ t → B.radius ≤ rho →
             B.IsParabolicallyRmControlled → B.IsKappaNoncollapsed kappa) →
-        SpatialNeck (G.flow.base.metric t) eps x →
+        Geometry.Neck.SpatialNeck (G.flow.base.metric t) eps x →
         Nonempty (StrongNeck G.flow delta x t) := by
   obtain ⟨D, Q₀, theta, hD, hQ₀, htheta, hthr⟩ :=
     exists_strongNeck_threshold_of_minimizing_arms.{u} hdelta hdelta1 Real.pi_div_two_pos

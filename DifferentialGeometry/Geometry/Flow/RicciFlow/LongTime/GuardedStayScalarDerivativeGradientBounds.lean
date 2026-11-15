@@ -367,7 +367,7 @@ theorem hgradLStar_of_hgood_stayStar {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hctl := hgood k vv hav hvs hσL zz hd h4R'
   have key : ∀ (m : Fin ((Kh k).eventCount + 1)) (hm : (Kh k).activeStage vv = m)
       (x' : ((Kh k).stage m).Carrier), HEq zz x' →
-      ∃ W : SpatialCanonicalWitness ((Kh k).stageMetric m v') ε C1 C2 x',
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((Kh k).stageMetric m v') ε C1 C2 x',
         W.capTubeHasNeckChart ε := by
     intro m hm x' hx'
     subst hm

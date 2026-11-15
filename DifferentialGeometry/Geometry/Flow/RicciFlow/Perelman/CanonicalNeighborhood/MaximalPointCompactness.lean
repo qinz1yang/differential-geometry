@@ -34,11 +34,11 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M]
 
 theorem highCurvatureFlowSequence_isAncientKappaSolution_of_convergesOn
     {T theta kappa : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
@@ -47,12 +47,12 @@ theorem highCurvatureFlowSequence_isAncientKappaSolution_of_convergesOn
     (htheta : 0 < theta) (htlower : ∀ᶠ i in atTop, theta ≤ t i)
     (hscalar : Tendsto (fun i => S.scalar (t i) (x i)) atTop atTop)
     (hkappa : 0 < kappa) (hbelow : SpatiallyKappaNoncollapsedBelowScale S kappa 1)
-    (P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel)
+    (P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel)
     (hconnected : ConnectedSpace P.M) (hcomplete : MetricComplete P)
     (f : ℕ → ℕ) (hf : StrictMono f)
     (F : PointedRiemannianConvergenceMaps
       ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).atTime 0) P f)
-    (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.M) (hzero : g 0 = P.metric)
+    (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M) (hzero : g 0 = P.metric)
     (hbase : metricScalarAt P.metric P.basepoint = 1)
     (hflow : IsSolutionOn (flowOn ancientTimeInterval g))
     (hconv : ConvergesOn F (flowOn ancientTimeInterval g)) :
@@ -64,11 +64,11 @@ theorem highCurvatureFlowSequence_isAncientKappaSolution_of_convergesOn
   let SL := flowOn ancientTimeInterval g
   obtain ⟨Phi, hPhi, hpinching⟩ :=
     exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
-      (I := ThreeSpaceModel) hT S hS (by simp [ThreeSpace])
+      (I := Topology.Manifold.ThreeSpaceModel) hT S hS (by simp [ThreeSpace])
   have hpin : ∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier
       (DifferentialGeometry.Analysis.rescalePinchingFunction (S.scalar (t i) (x i)) Phi) := by
     intro i s hs y
-    exact phiAlmostNonnegative_paraSolution (I := ThreeSpaceModel) S (hpos i) (htmem i)
+    exact phiAlmostNonnegative_paraSolution (I := Topology.Manifold.ThreeSpaceModel) S (hpos i) (htmem i)
       hpinching s (highCurvatureInterval_carrier_subset hT S x t htpos hpos htmem i hs) y
   have hbound : ∀ᶠ i in atTop, ∀ s ∈ (X.interval i).carrier,
       ∀ y : (X.term i).M, (X.term i).S.scalar s y ≤ 1 := by
@@ -182,17 +182,17 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-  [T2Space (TangentBundle ThreeSpaceModel M)]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+  [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)]
 
 theorem maximal_point_slab_compactness_at_past_maximum
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (o : TangentOrientationSection M) :
     MaximalPointSlabCompactnessAtPastMaximum hT S hS o := by
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   obtain ⟨kappa, hkappa, hbelow⟩ :=
-    spatial_no_local_collapsing (I := ThreeSpaceModel) hT S hS hdim (rho := 1) one_pos
+    spatial_no_local_collapsing (I := Topology.Manifold.ThreeSpaceModel) hT S hS hdim (rho := 1) one_pos
   refine ⟨kappa, hkappa, ?_⟩
   intro theta htheta x t htpos htmem hpos htlower hscalar hmax
   let X := highCurvatureFlowSequence hT S hS x t htmem htpos hpos

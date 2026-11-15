@@ -19,8 +19,8 @@ open DifferentialGeometry.Geometry.Curvature Surgery.Topology
 open DifferentialGeometry.Geometry.Metric
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-  {g : SmoothRiemannianMetric ThreeSpaceModel M} {p : M} {eps alpha a : ℝ}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {p : M} {eps alpha a : ℝ}
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_at_coordinate_of_tolerance
     (nk : SpatialNeck g eps p) (hsmall : alpha < 1 / 11)
@@ -103,6 +103,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

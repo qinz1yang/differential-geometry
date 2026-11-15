@@ -74,11 +74,11 @@ theorem TerminalLimitMetric.exists_cap_midpoint_region_of_normalizedNeck
     {δ : ℝ} {k : ℕ} (N : NormalizedNeck L.metric δ k)
     (hδ : δ < 1 / 102) (hk : 2 ≤ k)
     (hmap : ∀ z : neckBuffer δ, (N.chart z).val = cap.tubeMap z.val) :
-    ∃ (K : CompactDomain G.terminalRegularOpen) (e : Sphere 2 → G.terminalRegularOpen),
+    ∃ (K : Geometry.Neck.CompactDomain G.terminalRegularOpen) (e : Sphere 2 → G.terminalRegularOpen),
       Subtype.val '' K.carrier = cap.core.carrier ∪
         cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) (1 / 2)) ∧
       x ∈ interior K.carrier ∧ K.carrier ⊆ Subtype.val ⁻¹' U ∧
-      frontier K.carrier = range e ∧ IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ e ∧
+      frontier K.carrier = range e ∧ IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ e ∧
       (∀ q, (e q).val = cap.tubeMap (q, 1 / 2)) ∧
       (∀ q (hq : (q, (1 / 2 : ℝ)) ∈ neckBuffer δ), e q = N.chart ⟨(q, 1 / 2), hq⟩) ∧
       (∀ z : neckBuffer δ, z.val.2 ∈ Icc (-101 : ℝ) 101 →
@@ -86,7 +86,7 @@ theorem TerminalLimitMetric.exists_cap_midpoint_region_of_normalizedNeck
       N.cylindricalChart.metricCloseOn L.metric δ
         {z : N.cylindricalChart.domain | z.val.2 ∈ Icc (-101 : ℝ) 101} ∧
       (∀ q z, z ∈ Icc (-101 : ℝ) 101 → (q, z) ∈ N.cylindricalChart.domain) ∧
-      ∃ c : SmoothTwoSidedCollar SphereModel ThreeSpaceModel e,
+      ∃ c : SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel e,
         c.radius < 1 / 4 ∧
         ∀ q : Sphere 2 × symmetricOpenInterval c.radius,
           (∃ hz : (q.1, 1 / 2 + (q.2 : ℝ)) ∈ neckBuffer δ,
@@ -125,13 +125,13 @@ theorem TerminalLimitMetric.exists_cap_midpoint_region_of_normalizedNeck
   obtain ⟨c, hc, _, hcoord⟩ := exists_smoothTwoSidedCollar_of_product_chart_graph
     N.cylindricalChart.domain N.cylindricalChart.target N.cylindricalChart.chart
     (fun _ => (1 / 2 : ℝ)) contMDiff_const hgraph (by norm_num : (0 : ℝ) < 1 / 4)
-  let c' : SmoothTwoSidedCollar SphereModel ThreeSpaceModel e := c
+  let c' : SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel e := c
   have hcoord' (q : Sphere 2 × symmetricOpenInterval c'.radius) :
       ∃ hz : (q.1, 1 / 2 + (q.2 : ℝ)) ∈ neckBuffer δ,
         c'.toFun q = N.chart ⟨(q.1, 1 / 2 + (q.2 : ℝ)), hz⟩ := by
     obtain ⟨hz, heq⟩ := hcoord q
     exact ⟨hz, heq.trans (N.cylindricalChart_chart_apply _)⟩
-  have hEsmooth : IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ e := by
+  have hEsmooth : IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ e := by
     let f : Sphere 2 → neckBuffer δ := fun q => ⟨(q, 1 / 2), hmid q⟩
     have hf : IsSmoothEmbedding SphereModel NeckCylinderModel ∞ f := by
       have hfcont : ContMDiff SphereModel NeckCylinderModel ∞ f :=
@@ -188,10 +188,10 @@ theorem TerminalLimitMetric.eventually_cap_midpoint_region
     (hW : ∀ n, (W n).capTubeHasNeckChart eps)
     (cap : ∀ n, LocalCap G.flow epsCanonical x.val (τ n) (W n).domain.carrier)
     (depth : ∀ n, ∀ y ∈ (cap n).tube,
-      10000 / Real.sqrt (G.flow.scalar (τ n) x.val) ≤ metricDistance (G.flow.base.metric (τ n)) x.val y)
+      10000 / Real.sqrt (G.flow.scalar (τ n) x.val) ≤ Geometry.Metric.metricDistance (G.flow.base.metric (τ n)) x.val y)
     (hcap : ∀ n, (W n).alternative = CanonicalAlternative.cap (cap n) (depth n)) :
     ∀ᶠ n in Filter.atTop, ∃ (N : NormalizedNeck L.metric δ k)
-      (K : CompactDomain G.terminalRegularOpen) (e : Sphere 2 → G.terminalRegularOpen),
+      (K : Geometry.Neck.CompactDomain G.terminalRegularOpen) (e : Sphere 2 → G.terminalRegularOpen),
       Subtype.val '' K.carrier = (cap n).core.carrier ∪
         (cap n).tubeMap '' (univ ×ˢ Icc (0 : ℝ) (1 / 2)) ∧
       x ∈ interior K.carrier ∧ K.carrier ⊆ Subtype.val ⁻¹' (W n).domain.carrier ∧
@@ -200,7 +200,7 @@ theorem TerminalLimitMetric.eventually_cap_midpoint_region
       (∀ z : neckBuffer δ, z.val.2 ∈ Icc (-101 : ℝ) 101 →
         metricScalarAt L.metric x / (2 * C2) < metricScalarAt L.metric (N.chart z) ∧
           metricScalarAt L.metric (N.chart z) < 2 * C2 * metricScalarAt L.metric x) ∧
-      frontier K.carrier = range e ∧ IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ e ∧
+      frontier K.carrier = range e ∧ IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ e ∧
       (∀ q, (e q).val = (cap n).tubeMap (q, 1 / 2)) ∧
       (∀ q (hq : (q, (1 / 2 : ℝ)) ∈ neckBuffer δ), e q = N.chart ⟨(q, 1 / 2), hq⟩) ∧
       (∀ z : neckBuffer δ, z.val.2 ∈ Icc (-101 : ℝ) 101 →
@@ -208,7 +208,7 @@ theorem TerminalLimitMetric.eventually_cap_midpoint_region
       N.cylindricalChart.metricCloseOn L.metric δ
         {z : N.cylindricalChart.domain | z.val.2 ∈ Icc (-101 : ℝ) 101} ∧
       (∀ q z, z ∈ Icc (-101 : ℝ) 101 → (q, z) ∈ N.cylindricalChart.domain) ∧
-      ∃ c : SmoothTwoSidedCollar SphereModel ThreeSpaceModel e,
+      ∃ c : SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel e,
         c.radius < 1 / 4 ∧
         ∀ q : Sphere 2 × symmetricOpenInterval c.radius,
           (∃ hz : (q.1, 1 / 2 + (q.2 : ℝ)) ∈ neckBuffer δ,

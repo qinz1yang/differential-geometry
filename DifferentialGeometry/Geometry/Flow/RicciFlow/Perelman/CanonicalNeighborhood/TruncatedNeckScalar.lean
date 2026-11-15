@@ -65,9 +65,9 @@ theorem _root_.DifferentialGeometry.Geometry.Curvature.sqrt_inner_ricciSharp_cyl
     _ ≤ (1 / 2) * Real.sqrt (g.inner y v v) :=
       mul_le_mul hcoef hn (Real.sqrt_nonneg _) (by norm_num)
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
   [T2Space M] {D : RealTimeInterval}
-  {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps depth t : ℝ} {x : M}
+  {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps depth t : ℝ} {x : M}
 
 theorem TruncatedNeck.abs_scalar_center_sub_le (nk : TruncatedNeck S eps depth x t) {r : ℝ}
     (hr : r ∈ Icc (-depth) 0) :
@@ -81,13 +81,13 @@ theorem TruncatedNeck.abs_scalar_center_sub_le (nk : TruncatedNeck S eps depth x
   let _ : SigmaCompactSpace O := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen CylinderModel O.isOpen)
   let f : O → M := fun z => nk.map z.val
-  have hf : IsLocalDiffeomorph CylinderModel ThreeSpaceModel ∞ f := by
+  have hf : IsLocalDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel ∞ f := by
     intro z
-    exact (DifferentialGeometry.isLocalDiffeomorph_subtype_val O z).comp ThreeSpaceModel M
-      (nk.map.isLocalDiffeomorphAt CylinderModel ThreeSpaceModel ∞ (nk.domain z.property))
+    exact (DifferentialGeometry.isLocalDiffeomorph_subtype_val O z).comp Topology.Manifold.ThreeSpaceModel M
+      (nk.map.isLocalDiffeomorphAt CylinderModel Topology.Manifold.ThreeSpaceModel ∞ (nk.domain z.property))
   have hfd (z : O) (v : TangentSpace CylinderModel z) :
-      mfderiv CylinderModel ThreeSpaceModel f z v = mfderiv CylinderModel ThreeSpaceModel nk.map z.val v := by
-    change mfderiv CylinderModel ThreeSpaceModel (nk.map ∘ (Subtype.val : O → Cylinder)) z v = _
+      mfderiv CylinderModel Topology.Manifold.ThreeSpaceModel f z v = mfderiv CylinderModel Topology.Manifold.ThreeSpaceModel nk.map z.val v := by
+    change mfderiv CylinderModel Topology.Manifold.ThreeSpaceModel (nk.map ∘ (Subtype.val : O → Cylinder)) z v = _
     have hd := (nk.map.contMDiffOn_toFun.contMDiffAt
       (nk.map.open_source.mem_nhds (nk.domain z.property))).mdifferentiableAt
         (by decide : (∞ : WithTop ℕ∞) ≠ 0)
@@ -98,7 +98,7 @@ theorem TruncatedNeck.abs_scalar_center_sub_le (nk : TruncatedNeck S eps depth x
     localPullMetric (rescaledMetric S t Q hQ r) f hf
   have hG (z : O) (v w : TangentSpace CylinderModel z) :
       G.inner z v w = (rescaledMetric S t Q hQ r).inner (nk.map z.val)
-        (mfderiv CylinderModel ThreeSpaceModel nk.map z.val v) (mfderiv CylinderModel ThreeSpaceModel nk.map z.val w) := by
+        (mfderiv CylinderModel Topology.Manifold.ThreeSpaceModel nk.map z.val v) (mfderiv CylinderModel Topology.Manifold.ThreeSpaceModel nk.map z.val w) := by
     change (localPullMetric (rescaledMetric S t Q hQ r) f hf).inner z v w = _
     rw [localPullMetric_inner, hfd, hfd]
   let gRef : SmoothRiemannianMetric CylinderModel O := (nk.cylinder.metric r).restrictOpen O

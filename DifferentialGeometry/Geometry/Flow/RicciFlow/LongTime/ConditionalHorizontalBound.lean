@@ -51,7 +51,7 @@ theorem hbd_hor_jointPrefix_cond {P : OrientedThreeStage.{u}} {g : P.Metric}
         ¬ H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime σ y →
         ∀ L : ℝ, 0 < L →
         LeftLocalizedBadAt (fun t : Icc (0 : ℝ) H.horizon => (t : ℝ))
-          (fun t z => ¬ ∃ W : SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t)
+          (fun t z => ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t)
             η₁ C1₁ C2₁ z, W.capTubeHasNeckChart η₁)
           (fun t z => metricScalarAt (H.stageMetric (H.activeStage t) t) z)
           (fun t z => if h : aSeed ≤ t ∧ t ≤ Tn then

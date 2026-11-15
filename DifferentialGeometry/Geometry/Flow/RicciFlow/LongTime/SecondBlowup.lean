@@ -61,7 +61,7 @@ theorem secondBlowup_flow_of_traced
       (Real.sqrt (R n))⁻¹ (θ / R n) (K0 * R n))
     (hage : Tendsto (fun n => (t n : ℝ) * R n) atTop atTop)
     (hcan : ∀ᶠ n in atTop,
-      ∃ Wc : SpatialCanonicalWitness ((F.tower.history (idx n)).toHistory.stageMetric
+      ∃ Wc : Geometry.Neck.SpatialCanonicalWitness ((F.tower.history (idx n)).toHistory.stageMetric
           ((F.tower.history (idx n)).toHistory.activeStage (t n)) (t n)) ε C1 C2 (y n),
         Wc.capTubeHasNeckChart ε ∧ ∃ z ∈ connectedComponent (y n),
           C2 * metricScalarAt ((F.tower.history (idx n)).toHistory.stageMetric

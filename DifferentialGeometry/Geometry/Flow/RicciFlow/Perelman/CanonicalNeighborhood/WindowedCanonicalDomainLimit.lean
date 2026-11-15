@@ -26,23 +26,23 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace ThreeSpace (M i)]
-  [∀ i, IsManifold ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
+  [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
 theorem CanonicalWitness.eventually_image_ball_sandwich_of_windowed_models
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := M i) (D i)}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
     (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
     (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
-    (L : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
+    (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
     [PreconnectedSpace L.M] (hcomplete : MetricComplete (L.atTime 0))
     {phi : ℕ → ℕ} (hphi : Tendsto phi atTop atTop)
     (F : PointedRiemannianConvergenceMaps ⟨fun i => (W i).model.atTime 0⟩
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
           (F.map i) K (Icc (-A) 0) order eta))
     {eps C1 C2 : ℝ} (K : CanonicalWitness L.S eps C1 C2 L.basepoint 0)
     (hscalar : L.S.scalar 0 L.basepoint = 1) :
@@ -50,9 +50,9 @@ theorem CanonicalWitness.eventually_image_ball_sandwich_of_windowed_models
       (Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i))))⁻¹ ≤ r ∧
       r ≤ max C1 2 / Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i))) ∧
       riemannianBallOf ((S (phi i)).base.metric (t (phi i))) (x (phi i)) r ⊆
-        (partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) ''
+        (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) ''
           K.domain.carrier ∧
-      (partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) ''
+      (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) ''
           K.domain.carrier ⊆
         riemannianBallOf ((S (phi i)).base.metric (t (phi i))) (x (phi i)) (2 * r) := by
   obtain ⟨a, b, margin, ha, haC, hm, hreserve, hinner, houter⟩ :=
@@ -81,10 +81,10 @@ theorem CanonicalWitness.eventually_image_ball_sandwich_of_windowed_models
     nlinarith only [heta, heta8, hetam, hm, mul_lt_mul_of_pos_right ha hminus]
   have hnumC : a * (1 - eta) ≤ max C1 2 :=
     (mul_le_of_le_one_right ha0.le (by linarith only [heta])).trans haC.le
-  let Psi := fun i => partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding
+  let Psi := fun i => Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding
   let g := fun i => rescaledMetric (S (phi i)) (t (phi i))
     ((S (phi i)).scalar (t (phi i)) (x (phi i))) (W (phi i)).scalar_pos
-  let _ : IsManifold ThreeSpaceModel 1 L.M := IsManifold.of_le (n := ∞) (by decide)
+  let _ : IsManifold Topology.Manifold.ThreeSpaceModel 1 L.M := IsManifold.of_le (n := ∞) (by decide)
   have hc : RiemannianMetricComplete (L.S.base.metric 0) :=
     ⟨MetricComplete.complete (L.atTime 0) hcomplete⟩
   have hcompare := WindowedModelWitness.eventually_composed_comparison hS W hdelta

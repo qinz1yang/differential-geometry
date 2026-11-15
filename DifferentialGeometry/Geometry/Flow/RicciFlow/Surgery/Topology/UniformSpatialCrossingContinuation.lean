@@ -60,7 +60,7 @@ theorem exists_uniform_spatialCrossingContinuation :
             qs < (H.toHistory.event j).incoming.flow.scalar t y →
             (H.toHistory.event j).incoming.flow.scalar t y * (t - H.time j.castSucc) < θ →
             ¬ H.CapWindowPoint records j.castSucc y t Dcap θcap →
-            ∃ W : SpatialCanonicalWitness
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness
                 ((H.toHistory.event j).incoming.flow.base.metric t) ε Cx Cx y,
               W.capTubeHasNeckChart ε) ∧
       ∀ (s : ℝ)
@@ -85,7 +85,7 @@ theorem exists_uniform_spatialCrossingContinuation :
             qs < G.flow.scalar t y →
             G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) < θ →
             ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t Dcap θcap →
-            ∃ W : SpatialCanonicalWitness (G.flow.base.metric t) ε Cx Cx y,
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric t) ε Cx Cx y,
               W.capTubeHasNeckChart ε
  := by
   obtain ⟨epsW, hepsW, hX5⟩ :=
@@ -147,7 +147,7 @@ theorem exists_uniform_spatialCrossingContinuation :
         G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) < θ ∧
         ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t ((n : ℝ) + 1)
           (1 - 1 / ((n : ℝ) + 2))) ∧
-      ¬ ∃ W : SpatialCanonicalWitness (G.flow.base.metric t) ε C C y,
+      ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric t) ε C C y,
         W.capTubeHasNeckChart ε := by
     intro n
     have hsq : (0 : ℝ) < 1 / (2 * (((n : ℝ) + 1) * qcan n)) :=
@@ -170,7 +170,7 @@ theorem exists_uniform_spatialCrossingContinuation :
           (H.toHistory.event j).incoming (H.prefixRecords j.castSucc records)
           (fun y t => (H.toHistory.event j).incoming.flow.scalar t y * (t - H.time j.castSucc) < θ ∧
             ¬ H.CapWindowPoint records j.castSucc y t ((n : ℝ) + 1) (1 - 1 / ((n : ℝ) + 2)) ∧
-            ∀ W : SpatialCanonicalWitness ((H.toHistory.event j).incoming.flow.base.metric t)
+            ∀ W : Geometry.Neck.SpatialCanonicalWitness ((H.toHistory.event j).incoming.flow.base.metric t)
               ε C C y, ¬ W.capTubeHasNeckChart ε)
           (ζ := 1 / ((n : ℝ) + 1)) (ζ' := qcan n / 4) (ς := 1 / ((n : ℝ) + 2)) (by positivity)
           (div_pos (hq0 n) (by norm_num)) (by positivity) hη₃ (hq0 n).le ht₀ hdb hdOn
@@ -205,7 +205,7 @@ theorem exists_uniform_spatialCrossingContinuation :
           (fun y t => G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) < θ ∧
             ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t ((n : ℝ) + 1)
               (1 - 1 / ((n : ℝ) + 2)) ∧
-            ∀ W : SpatialCanonicalWitness (G.flow.base.metric t) ε C C y,
+            ∀ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric t) ε C C y,
               ¬ W.capTubeHasNeckChart ε)
           (ζ := 1 / ((n : ℝ) + 1)) (ζ' := qcan n / 4) (ς := 1 / ((n : ℝ) + 2)) (by positivity)
           (div_pos (hq0 n) (by norm_num)) (by positivity) hη₃ (hq0 n).le ht₀ hdb hdOn

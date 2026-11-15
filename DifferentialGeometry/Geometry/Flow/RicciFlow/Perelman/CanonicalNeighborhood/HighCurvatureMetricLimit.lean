@@ -29,12 +29,12 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-  [T2Space (TangentBundle ThreeSpaceModel M)]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+  [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)]
 
 private theorem exists_highCurvatureFlowSequence_metric_compact_limit
     {T theta : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
@@ -75,7 +75,7 @@ private theorem exists_highCurvatureFlowSequence_metric_compact_limit
 
 theorem exists_highCurvatureFlowSequence_noncollapsed_metric_limit
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) :
     ∃ kappa : ℝ, 0 < kappa ∧ ∀ theta : ℝ, 0 < theta →
       ∀ (x : ℕ → M) (t : ℕ → ℝ)
@@ -94,14 +94,14 @@ theorem exists_highCurvatureFlowSequence_noncollapsed_metric_limit
           (∀ n, closure (P.maps.source n) ⊆ P.maps.source (n + 1)) ∧
           metricScalarAt P.limit.metric P.limit.basepoint = 1 ∧
           (∀ y : P.limit.M, metricScalarAt P.limit.metric y ∈ Icc (0 : ℝ) 1) ∧
-          (∀ (y : P.limit.M) (v w : TangentSpace ThreeSpaceModel y),
+          (∀ (y : P.limit.M) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel y),
             0 ≤ metricRm04StandardAt P.limit.metric y v w w v) ∧
           MetricNoncollapsed P.limit kappa univ := by
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  have : IsManifold ThreeSpaceModel 1 M :=
-    IsManifold.of_le (I := ThreeSpaceModel) (M := M) (n := ∞) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
+  have : IsManifold Topology.Manifold.ThreeSpaceModel 1 M :=
+    IsManifold.of_le (I := Topology.Manifold.ThreeSpaceModel) (M := M) (n := ∞) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   obtain ⟨kappa, hkappa, hbelow⟩ :=
-    spatial_no_local_collapsing (I := ThreeSpaceModel) hT S hS hdim (rho := 1) one_pos
+    spatial_no_local_collapsing (I := Topology.Manifold.ThreeSpaceModel) hT S hS hdim (rho := 1) one_pos
   obtain ⟨Phi, hPhi, hpinching⟩ :=
     exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen hT S hS hdim
   refine ⟨kappa, hkappa, ?_⟩
@@ -111,8 +111,8 @@ theorem exists_highCurvatureFlowSequence_noncollapsed_metric_limit
       hT S hS x t htmem htpos hpos hmax htheta htlower hscalar
   let X := highCurvatureFlowSequence hT S hS x t htmem htpos hpos
   have : FiniteDimensional ℝ ThreeSpace := inferInstance
-  have : IsManifold ThreeSpaceModel 1 P.limit.M :=
-    IsManifold.of_le (I := ThreeSpaceModel) (M := P.limit.M) (n := ∞) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
+  have : IsManifold Topology.Manifold.ThreeSpaceModel 1 P.limit.M :=
+    IsManifold.of_le (I := Topology.Manifold.ThreeSpaceModel) (M := P.limit.M) (n := ∞) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   have hconv : ∀ K : Set P.limit.M, IsCompact K → metricSourceConvergesOn
       P.maps (CanonicalMetricCompactness.canonicalSourceData P.maps) K 2 := by
     intro K hK
@@ -130,7 +130,7 @@ theorem exists_highCurvatureFlowSequence_noncollapsed_metric_limit
       highCurvatureFlowSequence_scalar_le_one_of_pastMaximum
         hT S hS x t htmem htpos hpos hmax i 0
         ⟨neg_nonpos.mpr (mul_pos (htpos i) (hpos i)).le, le_rfl⟩
-  have hsec : ∀ (y : P.limit.M) (v w : TangentSpace ThreeSpaceModel y),
+  have hsec : ∀ (y : P.limit.M) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel y),
       0 ≤ metricRm04StandardAt P.limit.metric y v w w v := by
     apply sectional_nonnegative_of_pointed_admissible_pinching
       P.convergence.metrics hcanonical hPhi (fun i => S.scalar (t i) (x i)) hpos

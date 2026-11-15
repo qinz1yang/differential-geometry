@@ -25,15 +25,15 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
-  {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
+  {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
   {eps C1 C2 alpha : ℝ} {x : M} {t : ℝ}
 
 def CanonicalWitness.capTubeHasNeckChart
     (K : CanonicalWitness S eps C1 C2 x t) (alpha : ℝ) : Prop :=
   ∀ (cap : LocalCap S eps x t K.domain.carrier)
     (depth : ∀ y ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t x) ≤ metricDistance (S.base.metric t) x y),
+      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x y),
     K.alternative = CanonicalAlternative.cap cap depth →
       ∃ (v : M) (nk : StrongNeck S alpha v t), ∀ z, cap.tubeMap z = nk.map z
 

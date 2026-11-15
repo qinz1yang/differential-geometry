@@ -26,9 +26,9 @@ theorem exists_seed_volume_base
       metricScalarAt (H.stageMetric (H.activeStage t) t) x)
     (hcan : ∀ y ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
       Kb * (r ^ 2)⁻¹ ≤ metricScalarAt (H.stageMetric (H.activeStage t) t) y →
-      ∃ W : SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ε C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ε C1 C2 y,
         W.capTubeHasNeckChart ε) :
-    ∃ W : SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ε C1 C2 x,
+    ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ε C1 C2 x,
       W.capTubeHasNeckChart ε ∧ p ∈ connectedComponent x ∧
         C2 * metricScalarAt (H.stageMetric (H.activeStage t) t) p <
           metricScalarAt (H.stageMetric (H.activeStage t) t) x := by

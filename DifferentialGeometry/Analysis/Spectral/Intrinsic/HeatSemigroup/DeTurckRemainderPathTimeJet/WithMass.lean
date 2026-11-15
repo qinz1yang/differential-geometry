@@ -37,9 +37,9 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private theorem exists_smoothCcTensor_of_allOrder_spectralMass
     (g₀ : SmoothRiemannianMetric I M)
-    (d : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ)
+    (d : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ)
     (hmass : ∀ σ : ℝ, 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, tensorSobolevWeight (I := I) (M := M) i σ * (d i) ^ 2 ≤ B i) :
     ∃ S : SmoothCcTensor g₀ 0 2, ∀ i,
       tensorL2Coeff (I := I) (M := M)
@@ -57,7 +57,7 @@ private theorem exists_smoothCcTensor_of_allOrder_spectralMass
     rw [hu_def, tensorHsToL2_tensorL2Coeff]
     simp only [hv0_def, tensorHs_of_spectralMass_majorant_coeff]
   have hsum_u : ∀ σ : ℝ, 0 ≤ σ →
-      Summable (fun i : TensorEigenIdx (I := I) (M := M) g₀ 0 2 =>
+      Summable (fun i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 =>
         tensorSobolevWeight (I := I) (M := M) i σ *
           (tensorL2Coeff (I := I) (M := M) hc u i) ^ 2) := by
     intro σ hσ
@@ -81,19 +81,19 @@ private theorem deTurckRemainder_pathCoeff_timeContDiff
     (F : ℝ → SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : ∀ t : ℝ, metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ (F t)) δ)
-    (φ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
+    (φ : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
     (hφ_smooth : ∀ i, ContDiff ℝ ∞ (φ i))
     (hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+      ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (F t)) i = φ i t)
     (hmodemass : ∀ (j : ℕ) (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv j (φ i) t) ^ 2 ≤ B i) :
-    ∀ i : TensorEigenIdx (I := I) (M := M) g₀ 0 2,
+    ∀ i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2,
       ContDiffOn ℝ ∞ (fun t => tensorL2Coeff (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
         (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
@@ -203,15 +203,15 @@ private theorem reconChartRepr_jointContMDiffOn
     (F : ℝ → SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : ∀ t : ℝ, metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ (F t)) δ)
-    (φ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
+    (φ : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
     (hφ_smooth : ∀ i, ContDiff ℝ ∞ (φ i))
     (hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+      ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (F t)) i = φ i t)
     (hmodemass : ∀ (j : ℕ) (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv j (φ i) t) ^ 2 ≤ B i)
@@ -368,15 +368,15 @@ private theorem reconSec_jointContMDiffOn
     (F : ℝ → SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : ∀ t : ℝ, metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ (F t)) δ)
-    (φ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
+    (φ : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
     (hφ_smooth : ∀ i, ContDiff ℝ ∞ (φ i))
     (hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+      ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (F t)) i = φ i t)
     (hmodemass : ∀ (j : ℕ) (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv j (φ i) t) ^ 2 ≤ B i) :
@@ -961,7 +961,7 @@ private theorem smoothCcTensor_timeJet_jointSmooth_section
         DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) 0 2 α
           (fun z : M => (Rec p.2).toSection z) p.1)
       ((chartAt H α).source ×ˢ Set.Icc (0 : ℝ) T))
-    (hInner : ∀ i : TensorEigenIdx (I := I) (M := M) g₀ 0 2,
+    (hInner : ∀ i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2,
       ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
       (fun p : M × ℝ =>
         DifferentialGeometry.TensorMetric.tensorInnerPointwise (I := I) (M := M) g₀ 0 2 p.1
@@ -970,7 +970,7 @@ private theorem smoothCcTensor_timeJet_jointSmooth_section
       ((Set.univ : Set M) ×ˢ Set.Icc (0 : ℝ) T))
     (j : ℕ) :
     ∃ Rjt : ℝ → SmoothCcTensor g₀ 0 2,
-      (∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2), ∀ t ∈ Set.Icc (0 : ℝ) T,
+      (∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2), ∀ t ∈ Set.Icc (0 : ℝ) T,
           iteratedDerivWithin j (fun s => tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
@@ -1220,21 +1220,21 @@ private theorem deTurckRHSReconSection_timeJet_jointSmooth_section
     (F : ℝ → SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : ∀ t : ℝ, metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ (F t)) δ)
-    (φ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
+    (φ : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
     (hφ_smooth : ∀ i, ContDiff ℝ ∞ (φ i))
     (hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+      ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (F t)) i = φ i t)
     (hmodemass : ∀ (j : ℕ) (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv j (φ i) t) ^ 2 ≤ B i)
     (j : ℕ) :
     ∃ Rjt : ℝ → SmoothCcTensor g₀ 0 2,
-      (∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2), ∀ t ∈ Set.Icc (0 : ℝ) T,
+      (∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2), ∀ t ∈ Set.Icc (0 : ℝ) T,
           iteratedDerivWithin j (fun s => tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
@@ -1260,15 +1260,15 @@ private theorem deTurckRHSReconCoeff_pathCoeff_timeJet_evenMass_uniformConst
     (F : ℝ → SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : ∀ t : ℝ, metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ (F t)) δ)
-    (φ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
+    (φ : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
     (hφ_smooth : ∀ i, ContDiff ℝ ∞ (φ i))
     (hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+      ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (F t)) i = φ i t)
     (hmodemass : ∀ (j : ℕ) (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv j (φ i) t) ^ 2 ≤ B i) :
@@ -1311,7 +1311,7 @@ private theorem deTurckRHSReconCoeff_pathCoeff_timeJet_evenMass_uniformConst
   have hle_tsum : (tensorL2Coeff (I := I) (M := M) hc
         (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
           (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 k (Rjt t))) i) ^ 2 ≤
-      ∑' i' : TensorEigenIdx (I := I) (M := M) g₀ 0 2,
+      ∑' i' : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2,
         (tensorL2Coeff (I := I) (M := M) hc
           (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
             (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 k (Rjt t))) i') ^ 2 :=
@@ -1327,20 +1327,20 @@ private theorem deTurckRHSReconCoeff_pathCoeff_timeJet_allOrderMass
     (F : ℝ → SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : ∀ t : ℝ, metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ (F t)) δ)
-    (φ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
+    (φ : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
     (hφ_smooth : ∀ i, ContDiff ℝ ∞ (φ i))
     (hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+      ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (F t)) i = φ i t)
     (hmodemass : ∀ (j : ℕ) (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv j (φ i) t) ^ 2 ≤ B i) :
     ∀ (j : ℕ) (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDerivWithin j (fun s => tensorL2Coeff (I := I) (M := M)
@@ -1349,7 +1349,7 @@ private theorem deTurckRHSReconCoeff_pathCoeff_timeJet_allOrderMass
                   (deTurckRHSReconSection (I := I) g₀ g_bg (F s) hδ_lt (hδ s))) i)
                 (Set.Icc (0 : ℝ) T) t) ^ 2 ≤ B i := by
   classical
-  set jet : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ :=
+  set jet : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ :=
     fun i s => tensorL2Coeff (I := I) (M := M)
       (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
       (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
@@ -1402,20 +1402,20 @@ private theorem deTurckRemainder_pathCoeff_timeJet_allOrderMass
     (F : ℝ → SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : ∀ t : ℝ, metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ (F t)) δ)
-    (φ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
+    (φ : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
     (hφ_smooth : ∀ i, ContDiff ℝ ∞ (φ i))
     (hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+      ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (F t)) i = φ i t)
     (hmodemass : ∀ (j : ℕ) (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv j (φ i) t) ^ 2 ≤ B i) :
     ∀ (j : ℕ) (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDerivWithin j (fun s => tensorL2Coeff (I := I) (M := M)
@@ -1425,15 +1425,15 @@ private theorem deTurckRemainder_pathCoeff_timeJet_allOrderMass
                 (Set.Icc (0 : ℝ) T) t) ^ 2 ≤ B i := by
   classical
   set hc := tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2 with hhc
-  set reconRaw : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ :=
+  set reconRaw : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ :=
     fun i s => tensorL2Coeff (I := I) (M := M) hc
       (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
         (deTurckRHSReconSection (I := I) g₀ g_bg (F s) hδ_lt (hδ s))) i with hreconRaw_def
-  set rawRaw : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ :=
+  set rawRaw : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ :=
     fun i s => tensorL2Coeff (I := I) (M := M) hc
       (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
         (rawTensorConnLapSmooth (I := I) g₀ 0 2 (F s))) i with hrawRaw_def
-  set cpath : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ :=
+  set cpath : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ :=
     fun i s => tensorL2Coeff (I := I) (M := M) hc
       (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
         (deTurckSmoothRemainder (I := I) g₀ g_bg (F s) hδ_lt (hδ s))) i with hcpath_def
@@ -1564,26 +1564,26 @@ theorem deTurckRemainder_path_coeff_timeJet_withMass
     (F : ℝ → SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : ∀ t : ℝ, metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ (F t)) δ)
-    (φ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
+    (φ : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
     (hφ_smooth : ∀ i, ContDiff ℝ ∞ (φ i))
     (hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+      ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (F t)) i = φ i t)
     (hmodemass : ∀ (j : ℕ) (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv j (φ i) t) ^ 2 ≤ B i) :
     ∃ Rjet : ℕ → ℝ → SmoothCcTensor g₀ 0 2,
-      (∀ i : TensorEigenIdx (I := I) (M := M) g₀ 0 2,
+      (∀ i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2,
           ContDiffOn ℝ ∞ (fun t => tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
               (deTurckSmoothRemainder (I := I) g₀ g_bg (F t) hδ_lt (hδ t))) i)
             (Set.Icc (0 : ℝ) T)) ∧
-        (∀ (j : ℕ) (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+        (∀ (j : ℕ) (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
           ∀ t ∈ Set.Icc (0 : ℝ) T,
             iteratedDerivWithin j (fun s => tensorL2Coeff (I := I) (M := M)
               (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
@@ -1594,7 +1594,7 @@ theorem deTurckRemainder_path_coeff_timeJet_withMass
                 (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
                 (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (Rjet j t)) i) ∧
         (∀ (j : ℕ) (σ : ℝ), 0 ≤ σ →
-          ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+          ∃ B : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
             ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
               tensorSobolevWeight (I := I) (M := M) i σ *
                   (tensorL2Coeff (I := I) (M := M)
@@ -1602,7 +1602,7 @@ theorem deTurckRemainder_path_coeff_timeJet_withMass
                     (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (Rjet j t)) i) ^ 2 ≤ B i) := by
   classical
   set hc := tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2 with hhc
-  set cpath : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ :=
+  set cpath : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ :=
     fun i t => tensorL2Coeff (I := I) (M := M) hc
       (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
         (deTurckSmoothRemainder (I := I) g₀ g_bg (F t) hδ_lt (hδ t))) i with hcpath_def
@@ -1610,7 +1610,7 @@ theorem deTurckRemainder_path_coeff_timeJet_withMass
     deTurckRemainder_pathCoeff_timeContDiff (I := I) (M := M)
       g₀ g_bg hT F hδ_lt hδ φ hφ_smooth hcoeff hmodemass
   have hmass : ∀ (j : ℕ) (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDerivWithin j (cpath i) (Set.Icc (0 : ℝ) T) t) ^ 2 ≤ B i :=

@@ -17,10 +17,10 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.edist_lower_of_scalar_gt
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {z x : M}
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {z x : M}
     (N : SpatialNeck g eps z)
     (hscalar : (1 + 4323 * eps) * metricScalarAt g z < metricScalarAt g x) :
     ENNReal.ofReal (Real.sqrt (1-eps) / Real.sqrt (metricScalarAt g z)) ≤
@@ -40,7 +40,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.edist_lower_of_sca
   exact (not_lt_of_ge (N.scalar_bounds_on_image_window hwindow).2) hscalar
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.edist_lower_of_scalar_gt_on_neck_centers
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps B : ℝ}
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps B : ℝ}
     (Z : Set M) (hneck : ∀ z ∈ Z, Nonempty (SpatialNeck g eps z))
     (hscalar : ∀ z ∈ Z, metricScalarAt g z ≤ B)
     (x : M) (hx : (1 + 4323 * eps) * B < metricScalarAt g x) :
@@ -57,8 +57,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.edist_lower_of_scalar_gt_on_ne
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.eventually_scaled_ball_disjoint_neck_centers
     {A : ℕ → Type*} [∀ n, TopologicalSpace (A n)] [∀ n, ChartedSpace ThreeSpace (A n)]
-    [∀ n, IsManifold ThreeSpaceModel ∞ (A n)] [∀ n, T2Space (A n)]
-    (g : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (A n)) (x : ∀ n, A n)
+    [∀ n, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (A n)] [∀ n, T2Space (A n)]
+    (g : ∀ n, SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (A n)) (x : ∀ n, A n)
     (Z : ∀ n, Set (A n)) {eps B : ℝ} (heps : eps < 1) (hB : 0 < B)
     (hneck : ∀ n z, z ∈ Z n → Nonempty (SpatialNeck (g n) eps z))
     (hscalar : ∀ n z, z ∈ Z n → metricScalarAt (g n) z ≤ B)
@@ -91,8 +91,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.eventually_scaled_ball_disjoin
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.eventually_scaled_ball_disjoint_spatial_neck_sphere
     {A : ℕ → Type*} [∀ n, TopologicalSpace (A n)] [∀ n, ChartedSpace ThreeSpace (A n)]
-    [∀ n, IsManifold ThreeSpaceModel ∞ (A n)] [∀ n, T2Space (A n)]
-    (g : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (A n)) (p x : ∀ n, A n)
+    [∀ n, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (A n)] [∀ n, T2Space (A n)]
+    (g : ∀ n, SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (A n)) (p x : ∀ n, A n)
     {eps B : ℝ} (heps : eps ≤ 1 / 156000) (hB : 0 < B)
     (neck : ∀ n, SpatialNeck (g n) eps (p n))
     (level : ℕ → ℝ) (hlevel : ∀ n, |level n| ≤ 4)
@@ -123,8 +123,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.eventually_scaled_ball_disjoin
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.eventually_scaled_closedBall_subset_of_frontier_necks
     {A : ℕ → Type*} [∀ n, TopologicalSpace (A n)] [∀ n, ChartedSpace ThreeSpace (A n)]
-    [∀ n, IsManifold ThreeSpaceModel ∞ (A n)] [∀ n, T2Space (A n)]
-    (g : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (A n)) (x : ∀ n, A n)
+    [∀ n, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (A n)] [∀ n, T2Space (A n)]
+    (g : ∀ n, SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (A n)) (x : ∀ n, A n)
     (U : ∀ n, Set (A n)) (hx : ∀ n, x n ∈ interior (U n))
     {eps B : ℝ} (heps : eps < 1) (hB : 0 < B)
     (hneck : ∀ n z, z ∈ frontier (U n) → Nonempty (SpatialNeck (g n) eps z))
@@ -150,8 +150,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.eventually_scaled_closedBall_s
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.eventually_scaled_closedBall_subset_of_spatial_neck_frontier
     {A : ℕ → Type*} [∀ n, TopologicalSpace (A n)] [∀ n, ChartedSpace ThreeSpace (A n)]
-    [∀ n, IsManifold ThreeSpaceModel ∞ (A n)] [∀ n, T2Space (A n)]
-    (g : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (A n)) (p x : ∀ n, A n)
+    [∀ n, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (A n)] [∀ n, T2Space (A n)]
+    (g : ∀ n, SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (A n)) (p x : ∀ n, A n)
     {eps B : ℝ} (heps : eps ≤ 1 / 156000) (hB : 0 < B)
     (neck : ∀ n, SpatialNeck (g n) eps (p n))
     (level : ℕ → ℝ) (hlevel : ∀ n, |level n| ≤ 4)

@@ -76,7 +76,7 @@ theorem IsSolutionOn.eventually_secLower_on_compact
 
 omit [IsManifold ThreeModel ∞ M] [T2Space M] in
 private theorem isCompact_of_positiveComponent
-    {U : Set M} (data : PositiveComponent U) : IsCompact U := by
+    {U : Set M} (data : Geometry.Neck.PositiveComponent U) : IsCompact U := by
   cases data with
   | sphere F hsource htarget =>
     have heq : F '' (univ : Set (Sphere 3)) = U := by
@@ -123,7 +123,7 @@ theorem eventually_secLower_on_compact_connectedComponent
 
 theorem eventually_secLower_on_positiveComponent
     (hS : IsSolutionOn S) {t : ℝ} (ht : t ∈ D.regular) (x : M)
-    {U : Set M} (hU : U = connectedComponent x) (data : PositiveComponent U)
+    {U : Set M} (hU : U = connectedComponent x) (data : Geometry.Neck.PositiveComponent U)
     {C c : ℝ} (hC : 0 < C) (hQ : 0 < S.scalar t x)
     (hc : C⁻¹ * S.scalar t x < c) (hsec : SecLower (S.base.metric t) c U) :
     ∃ d : ℝ, 0 < d ∧ C⁻¹ * S.scalar t x < d ∧ d < c ∧
@@ -244,7 +244,7 @@ theorem eventually_compact_connectedComponent_reserves
 
 theorem eventually_positiveComponent_reserves
     (hS : IsSolutionOn S) {t : ℝ} (ht : t ∈ D.regular) (x : M)
-    {U : Set M} (hU : U = connectedComponent x) (data : PositiveComponent U)
+    {U : Set M} (hU : U = connectedComponent x) (data : Geometry.Neck.PositiveComponent U)
     {C1 C2 c r rout : ℝ} (hQ : 0 < S.scalar t x)
     (hc : C2⁻¹ * S.scalar t x < c) (hsec : SecLower (S.base.metric t) c U)
     (hr : 1 < Real.sqrt (S.scalar t x) * r) (hrC : Real.sqrt (S.scalar t x) * r < C1)
@@ -292,7 +292,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 theorem isOpen_setOf_positiveComponent_with_reserves
     (hS : IsSolutionOn S) (C1 C2 : ℝ) :
     IsOpen {p : ℝ × M | p.1 ∈ D.regular ∧
-      ∃ U : Set M, Nonempty (PositiveComponent U) ∧ U = connectedComponent p.2 ∧
+      ∃ U : Set M, Nonempty (Geometry.Neck.PositiveComponent U) ∧ U = connectedComponent p.2 ∧
         0 < S.scalar p.1 p.2 ∧ ∃ c r rout : ℝ,
           C2⁻¹ * S.scalar p.1 p.2 < c ∧ SecLower (S.base.metric p.1) c U ∧
           1 < Real.sqrt (S.scalar p.1 p.2) * r ∧ Real.sqrt (S.scalar p.1 p.2) * r < C1 ∧

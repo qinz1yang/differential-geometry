@@ -31,12 +31,12 @@ theorem OrientedWitness.ofComponentTimeShift
   have hsrc : y ∈ W.embedding.source := by
     rwa [W.ofComponentTimeShift_source] at hy
   obtain ⟨hf, hpres⟩ := hO y hsrc
-  have hder : mfderiv ThreeSpaceModel ThreeSpaceModel W.ofComponentTimeShift.embedding y =
-      mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y := by
+  have hder : mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.ofComponentTimeShift.embedding y =
+      mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y := by
     have hfun : (W.ofComponentTimeShift.embedding : W.model.M → P.Carrier) =
         fun z => (W.embedding z).val := funext (W.ofComponentTimeShift_embedding_apply)
     rw [hfun]
-    exact DifferentialGeometry.mfderiv_subtypeVal_comp (I := ThreeSpaceModel) (J := ThreeSpaceModel)
+    exact DifferentialGeometry.mfderiv_subtypeVal_comp (I := Topology.Manifold.ThreeSpaceModel) (J := Topology.Manifold.ThreeSpaceModel)
       (U := P.componentOpen c) W.embedding y
   refine ⟨hder.symm ▸ hf, ?_⟩
   unfold PreservesTangentOrientationAt at hpres ⊢

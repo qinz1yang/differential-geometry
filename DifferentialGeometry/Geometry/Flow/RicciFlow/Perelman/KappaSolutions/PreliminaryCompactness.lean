@@ -26,21 +26,21 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 theorem exists_preliminary_klim_compactness
-    (X : PointedFlowSeq.{u, 0, 0} (I := ThreeSpaceModel))
+    (X : PointedFlowSeq.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel))
     (hD : X.D = ancientTimeInterval) {κ : ℝ}
-    (hsource : ∀ i, KLim (I := ThreeSpaceModel) κ (X.term i))
-    (hbase : ∀ i, PointedFlowScalarAtBase (I := ThreeSpaceModel) (X.term i) 1) :
-    ∃ (L : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) X.D) (phi : ℕ → ℕ),
+    (hsource : ∀ i, KLim (I := Topology.Manifold.ThreeSpaceModel) κ (X.term i))
+    (hbase : ∀ i, PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) (X.term i) 1) :
+    ∃ (L : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) X.D) (phi : ℕ → ℕ),
       StrictMono phi ∧
-      ∃ Phi : PointedCGHMaps (I := ThreeSpaceModel) X (L.atTime (I := ThreeSpaceModel) 0) phi,
-        KLim (I := ThreeSpaceModel) κ L ∧ PointedFlowScalarAtBase (I := ThreeSpaceModel) L 1 ∧
+      ∃ Phi : PointedCGHMaps (I := Topology.Manifold.ThreeSpaceModel) X (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0) phi,
+        KLim (I := Topology.Manifold.ThreeSpaceModel) κ L ∧ PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) L 1 ∧
         (∀ t : ℝ, t ≤ 0 →
-          ∃ C : MetricConvergenceData (I := ThreeSpaceModel) (Phi.atTime (L := L) t),
+          ∃ C : MetricConvergenceData (I := Topology.Manifold.ThreeSpaceModel) (Phi.atTime (L := L) t),
             ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData
-              (I := ThreeSpaceModel) (Phi.atTime (L := L) t) k) ∧
+              (I := Topology.Manifold.ThreeSpaceModel) (Phi.atTime (L := L) t) k) ∧
         ∀ a b : ℝ, a ≤ b → b ≤ 0 → ∀ K : Set L.M, IsCompact K →
           ∀ order : ℕ, ∀ ε : ℝ, 0 < ε → ∀ᶠ i in atTop,
-            Nonempty (MetricComparisonOn
+            Nonempty (Geometry.Metric.Comparison.MetricComparisonOn
               (fun t => L.S.base.metric t) (fun t => (X.term (phi i)).S.base.metric t)
               (Phi.map i) K (Icc a b) order ε) := by
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]

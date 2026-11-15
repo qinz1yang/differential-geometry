@@ -23,10 +23,10 @@ namespace DifferentialGeometry.Geometry.Comparison
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold ThreeSpaceModel ∞ W]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
 theorem exists_no_endpoint_shortcut_depth_uniform_in_manifold :
     ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (W : Type u) [MetricSpace W] [ChartedSpace ThreeSpace W]
-      [IsManifold ThreeSpaceModel ∞ W], ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Neck.FiniteHorn g),
+      [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W], ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Neck.FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ a b : Geometry.EndRay H.endpoint,
         dist (a.point a.length) (b.point b.length) < a.length + b.length := by
   obtain ⟨D, hD, hshortcuts⟩ := Metric.exists_transverse_shortcuts_uniform_in_manifold.{u}
@@ -38,7 +38,7 @@ theorem exists_no_endpoint_shortcut_depth_uniform_in_manifold :
   obtain ⟨s, hs, q, hq⟩ := G.endRay_meets_center g H a haout
   obtain ⟨t, ht, r, hr⟩ := G.endRay_meets_center g H b hbout
   have hlevel : ∀ z : Sphere 2, (z, (0 : ℝ)) ∈
-      (univ ×ˢ Icc (-H.collarDepth) H.collarDepth : Set Cylinder) := by
+      (univ ×ˢ Icc (-H.collarDepth) H.collarDepth : Set Neck.Cylinder) := by
     intro z
     exact ⟨mem_univ _, by constructor <;> linarith [H.collar_depth_pos]⟩
   obtain ⟨gamma, hstart, hend, hsmooth, _hmem, hlength⟩ :=
@@ -78,7 +78,7 @@ theorem exists_no_endpoint_shortcut_depth_uniform_in_manifold :
   linarith
 
 theorem exists_no_endpoint_shortcut_depth :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Neck.FiniteHorn g),
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Neck.FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ a b : Geometry.EndRay H.endpoint,
         dist (a.point a.length) (b.point b.length) < a.length + b.length := by
   obtain ⟨H₀, hH₀, hsave⟩ := exists_no_endpoint_shortcut_depth_uniform_in_manifold

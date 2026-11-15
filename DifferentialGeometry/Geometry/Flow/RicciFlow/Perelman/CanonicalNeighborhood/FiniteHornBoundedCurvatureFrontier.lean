@@ -27,7 +27,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 theorem subsequenceCurvatureEscape_of_not_boundedAtDistance_of_modelScale
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} Topology.Manifold.ThreeSpaceModel kappa) :
     ∃ epsStar r : ℝ, 0 < epsStar ∧ 0 < r ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -100,10 +100,10 @@ theorem FiniteControlledRadius.eventually_escape_window
     {X : NormalizedSequence.{u} eps kappa sigma Phi}
     (h : FiniteControlledRadius X) {eta C : ℝ} (heta : 0 < eta) :
     ∀ᶠ i in Filter.atTop,
-      |metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint (h.points i) - h.radius| < eta ∧
+      |Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint (h.points i) - h.radius| < eta ∧
         C < (X.term i).S.scalar 0 (h.points i) := by
   have hdist : ∀ᶠ i in Filter.atTop,
-      |metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint (h.points i) - h.radius| < eta := by
+      |Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint (h.points i) - h.radius| < eta := by
     simpa only [Real.dist_eq] using (Metric.tendsto_nhds.mp h.distance_limit) eta heta
   have hcurv : ∀ᶠ i in Filter.atTop,
       C < (X.term i).S.scalar 0 (h.points i) :=
@@ -115,7 +115,7 @@ theorem FiniteControlledRadius.exists_source_index_after
     {X : NormalizedSequence.{u} eps kappa sigma Phi}
     (h : FiniteControlledRadius X) {eta C : ℝ} (heta : 0 < eta) :
     ∃ N : ℕ, ∀ i : ℕ, N ≤ i →
-      |metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint (h.points i) - h.radius| < eta ∧
+      |Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint (h.points i) - h.radius| < eta ∧
         C < (X.term i).S.scalar 0 (h.points i) := by
   exact Filter.eventually_atTop.mp (h.eventually_escape_window heta)
 
@@ -124,13 +124,13 @@ theorem FiniteControlledRadius.exists_strictMono_source_escape
     {X : NormalizedSequence.{u} eps kappa sigma Phi}
     (h : FiniteControlledRadius X) :
     ∃ I : ℕ → ℕ, StrictMono I ∧ ∀ k : ℕ,
-      |metricDistance ((X.term (I k)).S.base.metric 0) (X.term (I k)).basepoint (h.points (I k)) - h.radius| <
+      |Geometry.Metric.metricDistance ((X.term (I k)).S.base.metric 0) (X.term (I k)).basepoint (h.points (I k)) - h.radius| <
           1 / ((k : ℝ) + 1) ∧
         (k : ℝ) < (X.term (I k)).S.scalar 0 (h.points (I k)) := by
   let N : ℕ → ℕ := fun k => Classical.choose
     (h.exists_source_index_after (eta := 1 / ((k : ℝ) + 1)) (C := (k : ℝ)) (by positivity))
   have hN : ∀ k i, N k ≤ i →
-      |metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint (h.points i) - h.radius| <
+      |Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint (h.points i) - h.radius| <
           1 / ((k : ℝ) + 1) ∧
         (k : ℝ) < (X.term i).S.scalar 0 (h.points i) := by
     intro k i hi

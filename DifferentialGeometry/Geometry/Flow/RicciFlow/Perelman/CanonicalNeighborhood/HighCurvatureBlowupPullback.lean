@@ -31,30 +31,30 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 private local instance _root_.DifferentialGeometry.Geometry.Neck.manifoldTwoOfInfty {X : Type*} [TopologicalSpace X]
-    [ChartedSpace ThreeSpace X] [IsManifold ThreeSpaceModel ∞ X] : IsManifold ThreeSpaceModel 2 X :=
+    [ChartedSpace ThreeSpace X] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ X] : IsManifold Topology.Manifold.ThreeSpaceModel 2 X :=
   IsManifold.of_le (n := ∞) (by decide)
 
 private local instance _root_.DifferentialGeometry.Geometry.Neck.manifoldThreeOfInfty {X : Type*} [TopologicalSpace X]
-    [ChartedSpace ThreeSpace X] [IsManifold ThreeSpaceModel ∞ X] : IsManifold ThreeSpaceModel 3 X :=
+    [ChartedSpace ThreeSpace X] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ X] : IsManifold Topology.Manifold.ThreeSpaceModel 3 X :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem ancientModelClassificationDichotomy_of_reducedVolumeBound
-    (h : AncientKappaReducedVolumeBound.{u, 0, 0} (I := ThreeSpaceModel)) :
+    (h : AncientKappaReducedVolumeBound.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)) :
     AncientModelClassificationDichotomy.{u} := by
   intro kappa _ P hP
-  exact ancientKappaUniversalKappaGap_of_reducedVolumeBound (I := ThreeSpaceModel)
+  exact ancientKappaUniversalKappaGap_of_reducedVolumeBound (I := Topology.Manifold.ThreeSpaceModel)
     Topology.Manifold.finrank_threeSpace_eq_three h kappa P hP
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 theorem kappaUniformCanonicalClassification_of_reducedVolumeBound_modelBranches
-    (hred : AncientKappaReducedVolumeBound.{u, 0, 0} (I := ThreeSpaceModel))
+    (hred : AncientKappaReducedVolumeBound.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel))
     (hbranches : ModelCanonicalWitnessBranches.{u})
     (htransfer : ∀ (eps C1 C2 kappa : ℝ)
       (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-      (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D),
+      [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+      (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
       IsSolutionOn S → ∀ (x : M) (t : ℝ),
       Set.Ioo (t - ((1 / 2) * S.scalar t x)⁻¹) t ⊆ D.regular →
       ∀ (W : WindowedModelWitness (1 / 2) kappa S x t),
@@ -65,12 +65,12 @@ theorem kappaUniformCanonicalClassification_of_reducedVolumeBound_modelBranches
     (ancientModelClassificationDichotomy_of_reducedVolumeBound hred) hbranches htransfer
 
 theorem buffered_canonical_pullback_of_reducedVolumeBound_modelBranches
-    (hred : AncientKappaReducedVolumeBound.{u, 0, 0} (I := ThreeSpaceModel))
+    (hred : AncientKappaReducedVolumeBound.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel))
     (hbranches : ModelCanonicalWitnessBranches.{u})
     (htransfer : ∀ (eps C1 C2 kappa : ℝ)
       (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-      (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D),
+      [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+      (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
       IsSolutionOn S → ∀ (x : M) (t : ℝ),
       Set.Ioo (t - ((1 / 2) * S.scalar t x)⁻¹) t ⊆ D.regular →
       ∀ (W : WindowedModelWitness (1 / 2) kappa S x t),
@@ -80,8 +80,8 @@ theorem buffered_canonical_pullback_of_reducedVolumeBound_modelBranches
       ∃ C1 C2 : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧ ∀ kappa : ℝ, 0 < kappa →
         ∃ delta : ℝ, 0 < delta ∧ delta < 1 ∧
           ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-            [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-            (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D),
+            [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+            (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
             IsSolutionOn S → ∀ (o : TangentOrientationSection M) (x : M) (t : ℝ),
             Set.Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
             OrientedWitness S o delta kappa x t → Nonempty (CanonicalWitness S eps C1 C2 x t) :=
@@ -91,7 +91,7 @@ theorem buffered_canonical_pullback_of_reducedVolumeBound_modelBranches
 
 theorem arbitrary_high_curvature_blowup_of_maximalPointSlabCompactnessWithoutBaseNormalization
     [CompactSpace M] {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (o : TangentOrientationSection M)
     (h : MaximalPointSlabCompactnessWithoutBaseNormalization.{u} hT S hS o) :
     ∃ kappa : ℝ, 0 < kappa ∧ ∀ (x : ℕ → M) (t : ℕ → ℝ),

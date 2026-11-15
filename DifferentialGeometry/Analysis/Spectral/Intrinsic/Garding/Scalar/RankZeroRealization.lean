@@ -84,7 +84,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 @[simp] theorem scalarScaleLap_coeff
     (g : SmoothRiemannianMetric I M)
     (v : TensorHs (I := I) (M := M) g 0 0 2)
-    (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    (i : Parabolic.TensorSpectral.TensorEigenIdx
       (I := I) (M := M) g 0 0) :
     (scalarScaleLap (I := I) (M := M) g v).coeff i =
       -TensorEigenIdx.lambda (I := I) (M := M) i * v.coeff i := by

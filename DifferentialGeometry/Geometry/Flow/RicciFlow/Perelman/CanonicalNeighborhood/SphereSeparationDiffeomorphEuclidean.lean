@@ -33,9 +33,9 @@ theorem nonempty_sphereSides_range_coe_sphere :
     (Diffeomorph.refl (𝓘(ℝ, ThreeSpace)) ThreeSpace ∞)).toSphereSides⟩
 
 theorem sphere_separation_of_diffeomorph_euclidean
-    (P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel)
-    (ψ : Diffeomorph ThreeSpaceModel ThreeSpaceModel P.M ThreeSpace ∞)
-    (f : Sphere 2 → P.M) (he : Manifold.IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ f) :
+    (P : PointedRiemannianManifold.{u, 0, 0} Manifold.ThreeSpaceModel)
+    (ψ : Diffeomorph Manifold.ThreeSpaceModel Manifold.ThreeSpaceModel P.M ThreeSpace ∞)
+    (f : Sphere 2 → P.M) (he : Manifold.IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ f) :
     ¬ IsPreconnected (Set.range f)ᶜ ∧
       ∀ p z : P.M, p ∉ Set.range f → z ∉ Set.range f →
         ∀ c : TransversePath p z (Set.range f),

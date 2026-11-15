@@ -84,8 +84,8 @@ theorem fineEta_mem (Γ : ClosedBirthConstants) :
     (p6FineEta_le Γ.epsilon).trans_lt (by linarith [(epsilon_mem Γ).2])⟩
 
 theorem thirteenK_mul_fineEta_le (ε : ℝ) :
-    13000 * p6FineEta ε ≤ neckModelTolerance (ε / 2) := by
-  have h : p6FineEta ε ≤ neckModelTolerance (ε / 2) / 13000 :=
+    13000 * p6FineEta ε ≤ Geometry.Neck.neckModelTolerance (ε / 2) := by
+  have h : p6FineEta ε ≤ Geometry.Neck.neckModelTolerance (ε / 2) / 13000 :=
     (min_le_right _ _).trans (min_le_left _ _)
   linarith
 
@@ -94,7 +94,7 @@ theorem smallEta_le_backgroundJetSmallness (ε : ℝ) :
   (min_le_right _ _).trans (min_le_right _ _)
 
 theorem fineEta_lt_neckTol {ε : ℝ} (hε : 0 < ε) :
-    p6FineEta ε < neckModelTolerance (ε / 2) := by
+    p6FineEta ε < Geometry.Neck.neckModelTolerance (ε / 2) := by
   have h1 := thirteenK_mul_fineEta_le ε
   have h2 := p6FineEta_pos hε
   linarith

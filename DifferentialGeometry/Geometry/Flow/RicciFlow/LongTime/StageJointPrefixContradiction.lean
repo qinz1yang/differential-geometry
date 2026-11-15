@@ -36,7 +36,7 @@ theorem hbd_stage_jointPrefix_gate {P : OrientedThreeStage.{u}} {g : P.Metric}
         Tendsto (fun k => c k * (Kh k).time (i k).succ) atTop atTop →
         ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp),
           ∀ (b : ((Kh k).event (i k)).RetainedBoundaryIndex) (x : Topology.Manifold.ThreeBall),
-            ∃ W : SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2
               ((Rc.static b).inclusion ((Rc.static b).witness.cap x)), W.capTubeHasNeckChart ε)
     (hcenE :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -178,9 +178,9 @@ theorem hbd_stage_jointPrefix_gate {P : OrientedThreeStage.{u}} {g : P.Metric}
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ D : ((Kh k).event (i k)).BufferedFootprintData p' q ε C1f C2f m kk,
-          (¬ ∃ W : SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2 q,
+          (¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2 q,
             W.capTubeHasNeckChart ε) →
-          ∃ᶠ n in atTop, ¬ ∃ W : SpatialCanonicalWitness
+          ∃ᶠ n in atTop, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness
             (((Kh k).event (i k)).incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p',
             W.capTubeHasNeckChart η₁)
     (hrerunE8' :

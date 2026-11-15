@@ -15,8 +15,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 theorem tendsto_spatial_neck_midpoint_cocompact_of_avoids_earlier_band
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-    [T2Space M] (g : SmoothRiemannianMetric ThreeSpaceModel M) {eps : ℝ}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    [T2Space M] (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) {eps : ℝ}
     (heps : eps ≤ 1 / 156000) (p : ℕ → M) (neck : ∀ n, SpatialNeck g eps (p n))
     (havoid : ∀ i j : ℕ, i < j →
       (neck j).map ((neck j).center, 3 / 2) ∉

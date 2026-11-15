@@ -23,19 +23,19 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   [CompactSpace M] [ConnectedSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
   {x : M} {t : ℝ}
 
 theorem exists_positive_canonicalWitness_of_compact
     (ht : t ∈ D.carrier) (hpositive : ∀ y : M, 0 < S.scalar t y)
-    (data : PositiveComponent (univ : Set M)) {sec : ℝ} (hsec : 0 < sec)
+    (data : Geometry.Neck.PositiveComponent (univ : Set M)) {sec : ℝ} (hsec : 0 < sec)
     (hsectional : SecLower (S.base.metric t) sec univ) :
     ∃ A C : ℝ, 1 ≤ A ∧ 1 ≤ C ∧ ∀ eps : ℝ, 0 < eps → eps < 1 →
       ∃ K : CanonicalWitness S eps A C x t, K.domain.carrier = univ ∧
         ∃ whole positive lower, K.alternative = CanonicalAlternative.positive whole positive lower := by
-  let _ : IsManifold ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
+  let _ : IsManifold Topology.Manifold.ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   have hcont : Continuous (S.scalar t) := (metricScalar_smooth (S.base.metric t)).continuous
   obtain ⟨ymin, _hymin, hmin⟩ := isCompact_univ.exists_isMinOn (univ_nonempty : (univ : Set M).Nonempty) hcont.continuousOn
@@ -54,21 +54,21 @@ theorem exists_positive_canonicalWitness_of_compact
   let Bcurv := curvature zmax
   let G := (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (nablaKRm04NormSqIntrinsic S 1 t x)
   let T := |derivWithin (fun s => S.scalar s x) (Iic t) t|
-  let mu := riemannianVolumeMeasure ThreeSpaceModel M (S.base.metric t)
+  let mu := riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.base.metric t)
   let _ : IsLocallyFiniteMeasure mu := riemannianVolumeMeasure_isLocallyFiniteMeasure (S.base.metric t)
   let _ : mu.IsOpenPosMeasure := riemannianVolumeMeasure_isOpenPosMeasure (S.base.metric t)
   have hvol : 0 < mu univ := isOpen_univ.measure_pos mu univ_nonempty
   have hvfin : mu univ ≠ ⊤ := isCompact_univ.measure_lt_top.ne
   let V := (mu univ).toReal
   have hV : 0 < V := ENNReal.toReal_pos hvol.ne' hvfin
-  have hdist : Continuous (fun y => metricDistance (S.base.metric t) x y) := by
+  have hdist : Continuous (fun y => Geometry.Metric.metricDistance (S.base.metric t) x y) := by
     apply continuous_iff_continuousAt.mpr
     intro y
     exact (ENNReal.continuousAt_toReal (riemannianEDistOf_ne_top (S.base.metric t) x y)).comp
       (continuous_riemannianEDist (S.base.metric t) x).continuousAt
   obtain ⟨yfar, _hyfar, hfar⟩ := isCompact_univ.exists_isMaxOn
     (univ_nonempty : (univ : Set M).Nonempty) hdist.continuousOn
-  let r := max (Real.sqrt Q)⁻¹ (metricDistance (S.base.metric t) x yfar + 1)
+  let r := max (Real.sqrt Q)⁻¹ (Geometry.Metric.metricDistance (S.base.metric t) x yfar + 1)
   have hr : (Real.sqrt Q)⁻¹ ≤ r := le_max_left _ _
   have hrpos : 0 < r := (inv_pos.mpr hroot).trans_le hr
   have hAr : 1 ≤ r * Real.sqrt Q := by
@@ -76,10 +76,10 @@ theorem exists_positive_canonicalWitness_of_compact
     simpa only [inv_mul_cancel₀ hroot.ne'] using hh
   have houter : (univ : Set M) ⊆ riemannianBallOf (S.base.metric t) x (2 * r) := by
     intro y _
-    have hy : metricDistance (S.base.metric t) x y < 2 * r := by
-      have hh : metricDistance (S.base.metric t) x y ≤ metricDistance (S.base.metric t) x yfar := hfar (mem_univ y)
-      have hh' := le_max_right (Real.sqrt Q)⁻¹ (metricDistance (S.base.metric t) x yfar + 1)
-      change metricDistance (S.base.metric t) x yfar + 1 ≤ r at hh'
+    have hy : Geometry.Metric.metricDistance (S.base.metric t) x y < 2 * r := by
+      have hh : Geometry.Metric.metricDistance (S.base.metric t) x y ≤ Geometry.Metric.metricDistance (S.base.metric t) x yfar := hfar (mem_univ y)
+      have hh' := le_max_right (Real.sqrt Q)⁻¹ (Geometry.Metric.metricDistance (S.base.metric t) x yfar + 1)
+      change Geometry.Metric.metricDistance (S.base.metric t) x yfar + 1 ≤ r at hh'
       linarith
     change riemannianEDistOf (S.base.metric t) x y < ENNReal.ofReal (2 * r)
     rw [← ENNReal.ofReal_toReal (riemannianEDistOf_ne_top (S.base.metric t) x y)]
@@ -100,7 +100,7 @@ theorem exists_positive_canonicalWitness_of_compact
   have hCsec' : C⁻¹ * Q ≤ sec := by
     rw [← div_eq_inv_mul, div_le_iff₀ hCp]
     simpa only [mul_comm] using (div_le_iff₀ hsec).mp hCsec.le
-  let domain : CompactDomain M := {
+  let domain : Geometry.Neck.CompactDomain M := {
     carrier := univ
     compact := isCompact_univ
     connected := isConnected_univ
@@ -140,7 +140,7 @@ theorem exists_positive_canonicalWitness_of_compact
 
 theorem exists_bufferedCanonical_of_compact_positive
     (ht : t ∈ D.carrier) (hpositive : ∀ y : M, 0 < S.scalar t y)
-    (data : PositiveComponent (univ : Set M)) {sec : ℝ} (hsec : 0 < sec)
+    (data : Geometry.Neck.PositiveComponent (univ : Set M)) {sec : ℝ} (hsec : 0 < sec)
     (hsectional : SecLower (S.base.metric t) sec univ) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ alpha : ℝ, 0 < alpha → ∀ H : ℝ,
       Nonempty (BufferedCanonical S alpha C H x t) := by

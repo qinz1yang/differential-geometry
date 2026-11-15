@@ -39,8 +39,8 @@ theorem windowedGoodPointConstant_pos (K : ℝ) : 0 < windowedGoodPointConstant 
   linarith
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
 
 theorem WindowedModelWitness.scalar_gradient_bound
     (hS : IsSolutionOn S) {eps kappa K : ℝ} {x : M} {t : ℝ}
@@ -48,7 +48,7 @@ theorem WindowedModelWitness.scalar_gradient_bound
     (hregular : Ioo (t - (eps * S.scalar t x)⁻¹) t ⊆ D.regular)
     (hmodel : ∀ s ∈ Icc (-(4 : ℝ)) 0, ∀ y ∈
       riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint 2,
-        W.model.rmNormSq s y ≤ K ^ 2) (v : TangentSpace ThreeSpaceModel x) :
+        W.model.rmNormSq s y ≤ K ^ 2) (v : TangentSpace Topology.Manifold.ThreeSpaceModel x) :
     |scalarDifferential S t x v| ≤
       2 * windowedGoodPointConstant K * S.scalar t x * Real.sqrt (S.scalar t x) *
         Real.sqrt ((S.base.metric t).inner x v v) := by
@@ -103,25 +103,25 @@ theorem WindowedModelWitness.normalized_interior_scalar_derivative_bound
   have hd := (scalar_curvature_evolution P hP ⟨r, hreg⟩ x).hasDerivAt
     ((parabolicInterval D t (S.scalar t x) W.time_mem).regular_mem_nhds hreg)
   have h2 := W.normalized_interior_curvature_derivative_bound hS heps4 hK hregular hmodel 2 hr
-  have h0 := Analysis.le_sq_of_sqrt_le (normSq0S_nonneg (I := ThreeSpaceModel) _ _ _ _)
+  have h0 := Analysis.le_sq_of_sqrt_le (normSq0S_nonneg (I := Topology.Manifold.ThreeSpaceModel) _ _ _ _)
     (W.normalized_interior_curvature_derivative_bound hS heps4 hK hregular hmodel 0 hr)
   have hlap := abs_laplacian_scalar_le_second_curvature P r x
-  have hric := ricciSq_le_rm04 (I := ThreeSpaceModel) (P.base.metric r) (P.base.metric r) x
-  have hric0 := normSq0S_nonneg (I := ThreeSpaceModel) (P.family.metric r) x 2 (P.ricci r x)
+  have hric := ricciSq_le_rm04 (I := Topology.Manifold.ThreeSpaceModel) (P.base.metric r) (P.base.metric r) x
+  have hric0 := normSq0S_nonneg (I := Topology.Manifold.ThreeSpaceModel) (P.family.metric r) x 2 (P.ricci r x)
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   rw [hdim] at hlap hric
-  have hlap' : |laplacianAt (I := ThreeSpaceModel) (flowG P) r (P.scalar r) x| ≤
+  have hlap' : |laplacianAt (I := Topology.Manifold.ThreeSpaceModel) (flowG P) r (P.scalar r) x| ≤
       3 ^ 6 * |Geometry.Neck.windowedShiConstant K 2| :=
     hlap.trans (mul_le_mul_of_nonneg_left (h2.trans (le_abs_self _)) (by norm_num))
-  have hric' : normSq0S (I := ThreeSpaceModel) (P.family.metric r) x 2 (P.ricci r x) ≤
+  have hric' : normSq0S (I := Topology.Manifold.ThreeSpaceModel) (P.family.metric r) x 2 (P.ricci r x) ≤
       3 ^ 4 * Geometry.Neck.windowedShiConstant K 0 ^ 2 :=
     hric.trans (mul_le_mul_of_nonneg_left h0 (by norm_num))
   have hc := le_max_right (9 * |Geometry.Neck.windowedShiConstant K 1|)
     (3 ^ 6 * |Geometry.Neck.windowedShiConstant K 2| + 2 * 3 ^ 4 * Geometry.Neck.windowedShiConstant K 0 ^ 2)
   rw [hd.deriv]
   calc
-    _ ≤ |laplacianAt (I := ThreeSpaceModel) (flowG P) r (P.scalar r) x| +
-        |2 * normSq0S (I := ThreeSpaceModel) (P.family.metric r) x 2 (P.ricci r x)| := abs_add_le _ _
+    _ ≤ |laplacianAt (I := Topology.Manifold.ThreeSpaceModel) (flowG P) r (P.scalar r) x| +
+        |2 * normSq0S (I := Topology.Manifold.ThreeSpaceModel) (P.family.metric r) x 2 (P.ricci r x)| := abs_add_le _ _
     _ ≤ 3 ^ 6 * |Geometry.Neck.windowedShiConstant K 2| + 2 * 3 ^ 4 * Geometry.Neck.windowedShiConstant K 0 ^ 2 := by
       rw [abs_of_nonneg (mul_nonneg (by norm_num) hric0)]
       linarith
@@ -178,15 +178,15 @@ theorem WindowedModelWitness.scalar_left_derivative_bound
   simpa only [mul_comm] using hh
 
 theorem good_point_derivatives_of_modelCurvatureBound
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} Topology.Manifold.ThreeSpaceModel kappa) :
     ∃ epsStar C : ℝ, 0 < epsStar ∧ 0 < C ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D),
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
         IsSolutionOn S → interior D.carrier ⊆ D.regular →
           ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
             ∀ x t, Nonempty (WindowedModelWitness eps kappa S x t) →
-              (∀ v : TangentSpace ThreeSpaceModel x, |scalarDifferential S t x v| ≤
+              (∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x, |scalarDifferential S t x v| ≤
                 2 * C * S.scalar t x * Real.sqrt (S.scalar t x) *
                   Real.sqrt ((S.base.metric t).inner x v v)) ∧
               |derivWithin (fun s => S.scalar s x) (Iic t) t| ≤ C * S.scalar t x ^ 2 := by
@@ -208,15 +208,15 @@ theorem good_point_derivatives_of_modelCurvatureBound
     W.scalar_left_derivative_bound hS heps hK hwindow hmodel'⟩
 
 theorem good_point_derivatives_closed_interval
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} Topology.Manifold.ThreeSpaceModel kappa) :
     ∃ epsStar C : ℝ, 0 < epsStar ∧ 0 < C ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
         (a b : ℝ) (hab : a ≤ b)
-        (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closed a b hab)),
+        (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closed a b hab)),
         IsSolutionOn S → ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
           ∀ x t, Nonempty (WindowedModelWitness eps kappa S x t) →
-            (∀ v : TangentSpace ThreeSpaceModel x, |scalarDifferential S t x v| ≤
+            (∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x, |scalarDifferential S t x v| ≤
               2 * C * S.scalar t x * Real.sqrt (S.scalar t x) *
                 Real.sqrt ((S.base.metric t).inner x v v)) ∧
             |derivWithin (fun s => S.scalar s x) (Iic t) t| ≤ C * S.scalar t x ^ 2 := by
@@ -229,12 +229,12 @@ theorem good_point_derivatives_closed_interval
 theorem exists_windowedModelWitness_scalar_derivative_bounds :
     ∃ C : ℝ, 0 < C ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D},
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D},
         IsSolutionOn S → ∀ {eps kappa : ℝ} {x : M} {t : ℝ},
         WindowedModelWitness eps kappa S x t → eps ≤ 1 / 4 →
         Ioo (t - (eps * S.scalar t x)⁻¹) t ⊆ D.regular →
-          (∀ v : TangentSpace ThreeSpaceModel x, |scalarDifferential S t x v| ≤
+          (∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x, |scalarDifferential S t x v| ≤
             2 * C * S.scalar t x * Real.sqrt (S.scalar t x) *
               Real.sqrt ((S.base.metric t).inner x v v)) ∧
           |derivWithin (fun s => S.scalar s x) (Iic t) t| ≤ C * S.scalar t x ^ 2 := by
@@ -255,12 +255,12 @@ theorem exists_windowedModelWitness_scalar_derivative_bounds :
 theorem canonical_neighborhood_good_point_derivatives {kappa : ℝ} :
     ∃ epsStar C : ℝ, 0 < epsStar ∧ 0 < C ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
         (a b : ℝ) (hab : a ≤ b)
-        (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closed a b hab)),
+        (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closed a b hab)),
         IsSolutionOn S → ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
           ∀ x t, Nonempty (WindowedModelWitness eps kappa S x t) →
-            (∀ v : TangentSpace ThreeSpaceModel x, |scalarDifferential S t x v| ≤
+            (∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x, |scalarDifferential S t x v| ≤
               2 * C * S.scalar t x * Real.sqrt (S.scalar t x) *
                 Real.sqrt ((S.base.metric t).inner x v v)) ∧
             |derivWithin (fun s => S.scalar s x) (Iic t) t| ≤ C * S.scalar t x ^ 2 := by

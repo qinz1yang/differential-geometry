@@ -33,7 +33,7 @@ theorem largerBallCanonicalLate_of_scalarLarge {P : OrientedThreeStage.{u}}
           ∀ y ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
             K₁ * (r ^ 2)⁻¹ ≤ metricScalarAt (H.stageMetric (H.activeStage t) t) y →
             metricScalarAt (H.stageMetric (H.activeStage t) t) y ≤ (ρ t ^ 2)⁻¹ →
-            ∃ W : SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ε C1 C2 y,
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ε C1 C2 y,
               W.capTubeHasNeckChart ε) →
         LargerBallCanonicalLateAt F ε C1 C2 A) := by
   obtain ⟨rbar, K, hrbar, hK, hbody⟩ := hS8

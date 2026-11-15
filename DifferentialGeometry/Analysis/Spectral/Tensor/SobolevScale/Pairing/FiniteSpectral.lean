@@ -92,13 +92,13 @@ omit [BoundarylessManifold I M] in
 theorem cc_iter_coeff
     (g : SmoothRiemannianMetric I M) (s n : ℕ)
     (U : SmoothCcTensor g 0 s)
-    (i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    (i : Parabolic.TensorSpectral.TensorEigenIdx
       (I := I) (M := M) g 0 s) :
     tensorL2Coeff (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s)
         (SmoothCcTensor.toL2
           (oneMinusConnLapSmoothIter (I := I) g 0 s n U)) i =
-      (1 + DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
+      (1 + TensorEigenIdx.lambda
           (I := I) (M := M) i) ^ n *
         tensorL2Coeff (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s)
@@ -135,7 +135,7 @@ omit [BoundarylessManifold I M] in
 theorem cc_pair_tsum
     (g : SmoothRiemannianMetric I M) (s n : ℕ)
     (U A : SmoothCcTensor g 0 s) :
-    ∑' i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    ∑' i : Parabolic.TensorSpectral.TensorEigenIdx
         (I := I) (M := M) g 0 s,
         tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
           (tensorL2Coeff (I := I) (M := M)
@@ -153,7 +153,7 @@ theorem cc_pair_tsum
   rw [cc_iter_coeff (I := I) (M := M) g s n U i]
   have hweight :
       tensorSobolevWeight (I := I) (M := M) i (n : ℝ) =
-        (1 + DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
+        (1 + TensorEigenIdx.lambda
           (I := I) (M := M) i) ^ n := by
     unfold tensorSobolevWeight
     rw [Real.rpow_natCast]
@@ -164,7 +164,7 @@ omit [BoundarylessManifold I M] in
 theorem cc_pair_tsum_split
     (g : SmoothRiemannianMetric I M) (s a b : ℕ)
     (U A : SmoothCcTensor g 0 s) :
-    ∑' i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    ∑' i : Parabolic.TensorSpectral.TensorEigenIdx
         (I := I) (M := M) g 0 s,
         tensorSobolevWeight (I := I) (M := M) i (((a + b : ℕ) : ℝ)) *
           (tensorL2Coeff (I := I) (M := M)
@@ -185,7 +185,7 @@ theorem cc_pair_tsum_split
     cc_iter_coeff (I := I) (M := M) g s a A i]
   have hweight :
       tensorSobolevWeight (I := I) (M := M) i (((a + b : ℕ) : ℝ)) =
-        (1 + DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
+        (1 + TensorEigenIdx.lambda
           (I := I) (M := M) i) ^ (a + b) := by
     unfold tensorSobolevWeight
     rw [Real.rpow_natCast]
@@ -196,9 +196,9 @@ omit [BoundarylessManifold I M] in
 theorem finite_pair_split
     (g : SmoothRiemannianMetric I M)
     (F : Finset
-      (DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+      (Parabolic.TensorSpectral.TensorEigenIdx
         (I := I) (M := M) g 0 2))
-    (c : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    (c : Parabolic.TensorSpectral.TensorEigenIdx
       (I := I) (M := M) g 0 2 → ℝ)
     (A : SmoothCcTensor g 0 2) (a b : ℕ) :
     ∑ i ∈ F, tensorSobolevWeight (I := I) (M := M) i (((a + b : ℕ) : ℝ)) *
@@ -211,7 +211,7 @@ theorem finite_pair_split
         (oneMinusConnLapSmoothIter (I := I) g 0 2 a A).toFun := by
   classical
   have hcoeff
-      (i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+      (i : Parabolic.TensorSpectral.TensorEigenIdx
         (I := I) (M := M) g 0 2) :
       tensorL2Coeff (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2)
@@ -351,9 +351,9 @@ private theorem connIter_ccTensor02Symm
 theorem finite_symm_scale
     (g : SmoothRiemannianMetric I M)
     (F : Finset
-      (DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+      (Parabolic.TensorSpectral.TensorEigenIdx
         (I := I) (M := M) g 0 2))
-    (c : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    (c : Parabolic.TensorSpectral.TensorEigenIdx
       (I := I) (M := M) g 0 2 → ℝ)
     (A : SmoothCcTensor g 0 2) (a b : ℕ) (theta : ℝ)
     (hA : ccTensor02Symm (I := I) (M := M) g A = A) :
@@ -400,7 +400,7 @@ theorem finite_repr_norm
   let U : SmoothCcTensor g 0 s :=
     tensorHsSmoothRepr (I := I) (M := M) T hT
   have hrepr
-      (i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+      (i : Parabolic.TensorSpectral.TensorEigenIdx
         (I := I) (M := M) g 0 s) :
       (ccTensorToHs (I := I) (M := M) g s (m : ℝ) U).coeff i =
         T.coeff i := by
@@ -446,7 +446,7 @@ theorem finite_cc_pair
   classical
   let hc := tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s
   have hrepr
-      (i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+      (i : Parabolic.TensorSpectral.TensorEigenIdx
         (I := I) (M := M) g 0 s) :
       tensorL2Coeff (I := I) (M := M) hc
           (SmoothCcTensor.toL2

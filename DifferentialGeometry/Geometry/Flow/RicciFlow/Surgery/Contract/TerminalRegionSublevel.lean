@@ -24,7 +24,7 @@ theorem exists_smoothSphericalRegion_covering_scalar_sublevel_with_spatial_necks
         ∃ B : ℝ, A < B ∧ ∃ (S : SmoothSphericalRegion D.stage)
           (F : TerminalNeckFrontier D S ε)
           (v : S.Boundary → D.slab.terminalRegularOpen)
-          (neck : ∀ b, SpatialNeck D.terminal.metric δ (v b)),
+          (neck : ∀ b, Geometry.Neck.SpatialNeck D.terminal.metric δ (v b)),
           (∀ b, F.chart b = (neck b).cylindricalChart ∧ |F.level b| ≤ 3) ∧
           S.region ⊆ Subtype.val '' connectedComponent y ∧
           (∀ x : D.slab.terminalRegularOpen, x ∈ connectedComponent y →
@@ -71,7 +71,7 @@ theorem exists_smoothSphericalRegion_covering_scalar_sublevel_with_spatial_necks
     exact le_mul_of_one_le_left hA'pos.le (by linarith only [hC2sq])
   classical
   let v' : S.Boundary → D.slab.terminalRegularOpen := fun j => v (label.symm j).val
-  let neck' : ∀ j, SpatialNeck D.terminal.metric δ (v' j) :=
+  let neck' : ∀ j, Geometry.Neck.SpatialNeck D.terminal.metric δ (v' j) :=
     fun j => neck (label.symm j).val
   let level' : S.Boundary → ℝ := fun j => level (label.symm j).val
   have hlevel' (j : S.Boundary) : |level' j| ≤ 3 :=

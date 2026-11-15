@@ -51,7 +51,7 @@ private local instance tensorRSModelSMul_local (r s : ℕ) :
 private theorem spectralPairing_tsum_eq_oneMinusConnLapIter_l2Inner
     (g₀ : SmoothRiemannianMetric I M) (n : ℕ)
     (u₀ : SmoothCcTensor g₀ 0 2) (A : SmoothCcTensor g₀ 0 2) :
-    ∑' i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    ∑' i : Parabolic.TensorSpectral.TensorEigenIdx
         (I := I) (M := M) g₀ 0 2,
         tensorSobolevWeight (I := I) (M := M) i ((n : ℕ) : ℝ) *
           ((smoothCcToTensorHs (I := I) (M := M) g₀ ((n : ℕ) : ℝ) u₀).coeff i *
@@ -2979,7 +2979,7 @@ theorem deTurckPrincipalCometricTerm_spectralPairing_tsum_le
       ∀ {δ : ℝ}, δ < 1 → 0 ≤ δ → metricCauchySchwarzBound (I := I) g₀ h δ →
       ∃ Clower : ℝ, 0 ≤ Clower ∧
         ∀ (u₀ : SmoothCcTensor g₀ 0 2),
-          2 * ∑' i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+          2 * ∑' i : Parabolic.TensorSpectral.TensorEigenIdx
               (I := I) (M := M) g₀ 0 2,
               tensorSobolevWeight (I := I) (M := M) i ((n : ℕ) : ℝ) *
                 ((smoothCcToTensorHs (I := I) (M := M) g₀ ((n : ℕ) : ℝ) u₀).coeff i *
@@ -3033,7 +3033,7 @@ theorem two_mul_inner_smoothCcToTensorHs_deTurckPrincipalCometricTerm_le
       (inner ℝ (smoothCcToTensorHs (I := I) (M := M) g₀ ((n : ℕ) : ℝ) u₀)
           (smoothCcToTensorHs (I := I) (M := M) g₀ ((n : ℕ) : ℝ)
             (deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀)) : ℝ) =
-        ∑' i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+        ∑' i : Parabolic.TensorSpectral.TensorEigenIdx
             (I := I) (M := M) g₀ 0 2,
             tensorSobolevWeight (I := I) (M := M) i ((n : ℕ) : ℝ) *
               ((smoothCcToTensorHs (I := I) (M := M) g₀ ((n : ℕ) : ℝ) u₀).coeff i *

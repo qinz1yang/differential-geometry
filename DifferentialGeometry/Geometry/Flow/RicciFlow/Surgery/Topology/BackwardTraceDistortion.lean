@@ -145,7 +145,7 @@ private theorem backwardSurvivorInitialMetric_inner_le_exp
           hav (hav ▸ hfi) (hav ▸ hcl) hfi hcl
         rw [hslabs i hfi hil r hri, backwardSurvivorSlabMetric,
           normSq0S_metricRm04At_localPullMetric, (K.event i).terminal.extendedMetric_before hrlt,
-          Perelman.CanonicalNeighborhood.FiniteHorn.rmNormSq_restrictOpen,
+          Geometry.Neck.rmNormSq_restrictOpen,
           ← K.stageMetric_castSucc_apply]
         exact heq.symm.le.trans hb
     have hcomp := (metric_inner_exp_bounds_of_curvature_bound
@@ -654,7 +654,7 @@ theorem exists_parabolicallyRmControlledBall_or_capWindowPoint {p : CutoffParame
     (hslabs : H.EventSlabsDerivative Ctime qcan (H.toHistory.activeStage t))
     (hcurrent : (H.toHistory.event i).incoming.DerivativeBoundBefore Ctime qcan t)
     (hgrad : ∀ w, qcan < (H.toHistory.event i).incoming.flow.scalar t w →
-      ∀ v : TangentSpace ThreeSpaceModel w,
+      ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel w,
         |Perelman.CanonicalNeighborhood.scalarDifferential (H.toHistory.event i).incoming.flow
           t w v| ≤
           Cgrad * (H.toHistory.event i).incoming.flow.scalar t w *

@@ -62,8 +62,8 @@ theorem not_subsingleton_fundamentalGroup_of_not_subsingleton_deckGroup
 theorem exists_diffeomorph_sphereThree_of_subsingleton_deckGroup
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     (D : RoundSphereQuotient (EuclideanSpace ℝ (Fin 4)) 3) [Subsingleton D.Γ]
-    (e : Diffeomorph (𝓡 3) ThreeSpaceModel D.Q M ∞) :
-    Nonempty (Diffeomorph (𝓡 3) ThreeSpaceModel (Sphere 3) M ∞) :=
+    (e : Diffeomorph (𝓡 3) Manifold.ThreeSpaceModel D.Q M ∞) :
+    Nonempty (Diffeomorph (𝓡 3) Manifold.ThreeSpaceModel (Sphere 3) M ∞) :=
   ⟨(RoundSphereQuotient.sphereDiffeomorphOfSubsingletonDeckGroup D).trans e⟩
 
 theorem subsingleton_fundamentalGroup_sphereThree (x₀ : Sphere 3) :

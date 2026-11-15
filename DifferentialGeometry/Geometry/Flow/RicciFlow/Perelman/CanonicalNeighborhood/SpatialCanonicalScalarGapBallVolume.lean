@@ -19,7 +19,7 @@ universe u
 
 private theorem requiresVolume_of_scalar_gap_CXSP {P : OrientedThreeStage.{u}}
     {g : P.Metric} {ε C1 C2 : ℝ} {x p : P.Carrier}
-    (W : SpatialCanonicalWitness g ε C1 C2 x) (hp : p ∈ connectedComponent x)
+    (W : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 x) (hp : p ∈ connectedComponent x)
     (hgap : C2 * metricScalarAt g p < metricScalarAt g x) :
     W.alternative.requiresVolume := by
   have hC2 : 0 < C2 := zero_lt_one.trans_le W.one_le_comparison_constant
@@ -37,7 +37,7 @@ private theorem requiresVolume_of_scalar_gap_CXSP {P : OrientedThreeStage.{u}}
 
 theorem exists_ball_volume_of_spatialCanonicalWitness_of_scalar_gap (ε C1 C2 : ℝ) :
     ∃ κ : ℝ, 0 < κ ∧ ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {x : P.Carrier}
-      (W : SpatialCanonicalWitness g ε C1 C2 x), W.capTubeHasNeckChart ε →
+      (W : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 x), W.capTubeHasNeckChart ε →
       ∀ p ∈ connectedComponent x, C2 * metricScalarAt g p < metricScalarAt g x →
       ∀ r : ℝ, 0 < r → r ^ 4 * normSq0S g x 4 (metricRm04At g x) ≤ 1 →
       ENNReal.ofReal (κ * r ^ 3) ≤

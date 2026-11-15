@@ -18,7 +18,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 private theorem frontier_image_univ_prod_Icc
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     {a b : ℝ} (hab : a ≤ b)
-    (Φ : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
+    (Φ : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞)
     (hsub : Set.univ ×ˢ Set.Icc a b ⊆ Φ.source)
     (hci : IsClosed (Φ '' (Set.univ ×ˢ Set.Icc a b))) :
     frontier (Φ '' (Set.univ ×ˢ Set.Icc a b)) = Φ '' (Set.univ ×ˢ ({a, b} : Set ℝ)) := by
@@ -49,7 +49,7 @@ private theorem frontier_image_univ_prod_Icc
 
 theorem exists_compactDomain_of_cylinder_slab
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [T2Space M]
-    (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞) {a b : ℝ} (hab : a < b)
+    (F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞) {a b : ℝ} (hab : a < b)
     (hsrc : univ ×ˢ Icc a b ⊆ F.source) :
     ∃ K : CompactDomain M, K.carrier = F '' (univ ×ˢ Icc a b) := by
   let U : Set Cylinder := univ ×ˢ Ioo a b
@@ -95,13 +95,13 @@ theorem exists_compactDomain_of_cylinder_slab
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-  {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {x : M}
 
 namespace SpatialNeck
 
 theorem exists_compactDomain_eq_image_slab
-    (nk : DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.SpatialNeck g eps x) :
+    (nk : Neck.SpatialNeck g eps x) :
     ∃ K : CompactDomain M, K.carrier = nk.map '' (univ ×ˢ Icc (-10 : ℝ) 10) ∧
       x ∈ interior K.carrier ∧
       frontier K.carrier = nk.map '' (univ ×ˢ ({-10, 10} : Set ℝ)) := by

@@ -27,7 +27,7 @@ theorem slice_canonical {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P
     (v : Icc (0 : ℝ) s.history.horizon) :
     ∀ x, (Hp.parameters.neckRadius v ^ 2)⁻¹ <
         metricScalarAt (s.history.stageMetric (s.history.activeStage v) v) x →
-      Nonempty (SpatialCanonicalWitness (s.history.stageMetric (s.history.activeStage v) v)
+      Nonempty (Geometry.Neck.SpatialCanonicalWitness (s.history.stageMetric (s.history.activeStage v) v)
         Hp.epsilon Hp.C1 Hp.C2 x) := by
   have hv0 : (0 : ℝ) ≤ v := v.2.1
   have hvs : (v : ℝ) ≤ s.time := v.2.2
@@ -52,7 +52,7 @@ theorem slice_canonical {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P
     exact hmet
   exact stageMetric_transport hst' hm'
     (fun Q m => ∀ x : Q.Carrier, (Hp.parameters.neckRadius v ^ 2)⁻¹ < metricScalarAt m x →
-      Nonempty (SpatialCanonicalWitness m Hp.epsilon Hp.C1 Hp.C2 x))
+      Nonempty (Geometry.Neck.SpatialCanonicalWitness m Hp.epsilon Hp.C1 Hp.C2 x))
     (fun x hx => by
       obtain ⟨W, -⟩ := Hp.canonical v hv0 x hx
       exact ⟨W⟩)

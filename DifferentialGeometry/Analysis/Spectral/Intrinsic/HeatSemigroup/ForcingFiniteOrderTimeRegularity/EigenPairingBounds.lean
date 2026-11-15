@@ -293,7 +293,7 @@ private lemma tensorInnerPointwise_abs_le_half_selfInner_add
 set_option backward.isDefEq.respectTransparency false in
 private lemma eigenvectorSmooth_selfInner_integral_eq_one
     (g₀ : SmoothRiemannianMetric I M)
-    (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
     (∫ x, DifferentialGeometry.TensorMetric.tensorInnerPointwise (I := I) (M := M) g₀ 0 2 x
         ((Analysis.Parabolic.TensorSpectral.eigenvectorSmooth
           (I := I) (M := M) g₀ 0 2 i).toFun x)
@@ -588,7 +588,7 @@ theorem smoothCcTensorPath_eigenPairing_timeJet_uniform_bound
       (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
         (E := fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z) p.1 ((Sfam p.2).toSection p.1))
       ((Set.univ : Set M) ×ˢ Set.Icc (0 : ℝ) T)) :
-    ∃ C : ℝ, ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2), ∀ t ∈ Set.Icc (0 : ℝ) T,
+    ∃ C : ℝ, ∀ (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2), ∀ t ∈ Set.Icc (0 : ℝ) T,
       |iteratedDerivWithin j
           (fun s => tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)

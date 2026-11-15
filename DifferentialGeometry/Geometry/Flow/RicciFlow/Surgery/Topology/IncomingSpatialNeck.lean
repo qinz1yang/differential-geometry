@@ -161,13 +161,13 @@ theorem IncomingBackwardNeck.eventually_exists_spatialNeck
     (B : IncomingBackwardNeck H i N r) (hscale : N.scale = (r ^ 2)⁻¹)
     {eps : ℝ} (heps : δ ≤ eps) (hsmall : eps < 1 / 11) (hk : ⌈eps⁻¹⌉₊ ≤ k) :
     ∀ᶠ t in 𝓝[<] H.time i.succ,
-      ∃ nk : SpatialNeck ((H.event i).incoming.flow.base.metric t) eps N.center.val,
+      ∃ nk : Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.base.metric t) eps N.center.val,
         nk.center = N.sphereMark ∧
         ∀ z : neckBuffer δ, nk.map z.val = (N.chart z).val := by
   filter_upwards [B.eventually_exists_normalizedNeck hscale] with t ht
   obtain ⟨A, hcenter, hmark, hchart⟩ := ht
   obtain ⟨nk, hnmark, hnchart⟩ := A.exists_spatialNeck heps hsmall hk
-  have hout : ∃ nk : SpatialNeck ((H.event i).incoming.flow.base.metric t) eps A.center,
+  have hout : ∃ nk : Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.base.metric t) eps A.center,
       nk.center = N.sphereMark ∧
       ∀ z : neckBuffer δ, nk.map z.val = (N.chart z).val :=
     ⟨nk, hnmark.trans hmark, fun z => (hnchart z).trans (hchart z)⟩
@@ -180,7 +180,7 @@ theorem GeometricCutoffRecord.eventually_exists_spatialNeck
     (heps : ∀ j, R.delta j ≤ eps) :
     ∀ᶠ t in 𝓝[<] H.time i.succ,
       ∀ j : (H.event i).transition.trace.tubes.Index,
-        ∃ nk : SpatialNeck ((H.event i).incoming.flow.base.metric t) eps (R.neck j).center.val,
+        ∃ nk : Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.base.metric t) eps (R.neck j).center.val,
           nk.center = (R.neck j).sphereMark ∧
           ∀ q : TubeDomain, nk.map (q.1, q.2.val) =
             (H.event i).transition.trace.tubes.tube j q := by
@@ -207,7 +207,7 @@ theorem GeometricCutoffRecord.exists_late_spatialNecks
     (heps : ∀ j, R.delta j ≤ eps) :
     ∃ d ∈ Ico (H.time i.castSucc) (H.time i.succ), ∀ t ∈ Ioo d (H.time i.succ),
       ∀ j : (H.event i).transition.trace.tubes.Index,
-        ∃ nk : SpatialNeck ((H.event i).incoming.flow.base.metric t) eps (R.neck j).center.val,
+        ∃ nk : Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.base.metric t) eps (R.neck j).center.val,
           nk.center = (R.neck j).sphereMark ∧
           ∀ q : TubeDomain, nk.map (q.1, q.2.val) =
             (H.event i).transition.trace.tubes.tube j q := by

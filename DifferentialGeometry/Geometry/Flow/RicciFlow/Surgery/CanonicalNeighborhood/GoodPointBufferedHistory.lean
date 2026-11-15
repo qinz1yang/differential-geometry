@@ -33,9 +33,9 @@ theorem exists_good_point_buffered_bounds_for_incoming_slabs
             Real.sqrt (G.flow.scalar t x) * s ∈ Set.Icc Lmin Lmax →
             Real.sqrt (G.flow.scalar t x) * v ∈ Set.Icc Lmin Lmax →
             theta ≤ Real.arccos ((s ^ 2 + v ^ 2 -
-              metricDistance (G.flow.base.metric t) (a.point s) (b.point v) ^ 2) / (2 * s * v)) →
+              Geometry.Metric.metricDistance (G.flow.base.metric t) (a.point s) (b.point v) ^ 2) / (2 * s * v)) →
             ∃ (neck : StrongNeck G.flow (2 * alpha) x t)
-              (path : TransversePath (a.point a.length) (b.point b.length)
+              (path : Topology.ThreeManifold.TransversePath (a.point a.length) (b.point b.length)
                 (neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)))),
               (path.intersection = 1 ∨ path.intersection = -1) ∧
               (∀ w ∈ Set.Icc s a.length,
@@ -44,7 +44,7 @@ theorem exists_good_point_buffered_bounds_for_incoming_slabs
                 b.point w ∉ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ))) ∧
               (∀ y ∈ neck.map '' (Set.univ ×ˢ Set.Icc (-10) 10),
                 ∀ z ∈ neck.map '' (Set.univ ×ˢ Set.Icc (-10) 10),
-                  metricDistance (G.flow.base.metric t) y z ≤ C / Real.sqrt (G.flow.scalar t x)) := by
+                  Geometry.Metric.metricDistance (G.flow.base.metric t) y z ≤ C / Real.sqrt (G.flow.scalar t x)) := by
   obtain ⟨Lmin, Lmax, hLmin, hLmax, hmain⟩ :=
     good_point_buffered_canonical ha haSmall htheta
   refine ⟨Lmin, Lmax, hLmin, hLmax, ?_⟩

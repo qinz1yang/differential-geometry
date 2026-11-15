@@ -20,8 +20,8 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
-variable {X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel}
-  {P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel} {f : ℕ → ℕ}
+variable {X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
+  {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {f : ℕ → ℕ}
   {F : PointedRiemannianConvergenceMaps X P f}
 
 theorem eventually_exists_minimizingArms_comparisonAngle_lt
@@ -32,19 +32,19 @@ theorem eventually_exists_minimizingArms_comparisonAngle_lt
     (hsource : ∀ᶠ i in atTop, MetricComplete (X.obj (f i)))
     (hconnected : ∀ i, ConnectedSpace (X.obj (f i)).M)
     (y p z : P.M) {r θ : ℝ} (hr : 0 < r)
-    (hrp : r < DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.metricDistance P.metric y p) (hrz : r < DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.metricDistance P.metric y z)
-    (hθ : θ < comparisonAngle (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.metricDistance P.metric y p)
-      (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.metricDistance P.metric y z) (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.metricDistance P.metric p z)) :
+    (hrp : r < Metric.metricDistance P.metric y p) (hrz : r < Metric.metricDistance P.metric y z)
+    (hθ : θ < comparisonAngle (Metric.metricDistance P.metric y p)
+      (Metric.metricDistance P.metric y z) (Metric.metricDistance P.metric p z)) :
     ∀ᶠ i in atTop, ∃ a b : Topology.ThreeManifold.MinimizingArm (X.obj (f i)).metric (F.map i y),
-      a.length = DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.metricDistance (X.obj (f i)).metric (F.map i y) (F.map i p) ∧
-      b.length = DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.metricDistance (X.obj (f i)).metric (F.map i y) (F.map i z) ∧
+      a.length = Metric.metricDistance (X.obj (f i)).metric (F.map i y) (F.map i p) ∧
+      b.length = Metric.metricDistance (X.obj (f i)).metric (F.map i y) (F.map i z) ∧
       a.point a.length = F.map i p ∧ b.point b.length = F.map i z ∧
       r < a.length ∧ r < b.length ∧
-      θ < comparisonAngle r r (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.metricDistance (X.obj (f i)).metric (a.point r) (b.point r)) := by
+      θ < comparisonAngle r r (Metric.metricDistance (X.obj (f i)).metric (a.point r) (b.point r)) := by
   classical
   let E := fun i => ∃ a b : Topology.ThreeManifold.MinimizingArm (X.obj (f i)).metric (F.map i y),
-      a.length = DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.metricDistance (X.obj (f i)).metric (F.map i y) (F.map i p) ∧
-      b.length = DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.metricDistance (X.obj (f i)).metric (F.map i y) (F.map i z) ∧
+      a.length = Metric.metricDistance (X.obj (f i)).metric (F.map i y) (F.map i p) ∧
+      b.length = Metric.metricDistance (X.obj (f i)).metric (F.map i y) (F.map i z) ∧
       a.point a.length = F.map i p ∧ b.point b.length = F.map i z ∧
       r < a.length ∧ r < b.length
   have hE : ∀ᶠ i in atTop, E i := by
@@ -57,15 +57,15 @@ theorem eventually_exists_minimizingArms_comparisonAngle_lt
       ⟨MetricComplete.complete (X.obj (f i)) hi⟩
     have hyp : F.map i y ≠ F.map i p := by
       intro heq
-      have hh : DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.metricDistance (X.obj (f i)).metric (F.map i y) (F.map i p) = 0 := by
-        simp only [heq, DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.metricDistance, riemannianEDistOf_self, ENNReal.toReal_zero]
-      change r < DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.metricDistance (X.obj (f i)).metric (F.map i y) (F.map i p) at hip
+      have hh : Metric.metricDistance (X.obj (f i)).metric (F.map i y) (F.map i p) = 0 := by
+        simp only [heq, Metric.metricDistance, riemannianEDistOf_self, ENNReal.toReal_zero]
+      change r < Metric.metricDistance (X.obj (f i)).metric (F.map i y) (F.map i p) at hip
       linarith
     have hyz : F.map i y ≠ F.map i z := by
       intro heq
-      have hh : DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.metricDistance (X.obj (f i)).metric (F.map i y) (F.map i z) = 0 := by
-        simp only [heq, DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.metricDistance, riemannianEDistOf_self, ENNReal.toReal_zero]
-      change r < DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.metricDistance (X.obj (f i)).metric (F.map i y) (F.map i z) at hiz
+      have hh : Metric.metricDistance (X.obj (f i)).metric (F.map i y) (F.map i z) = 0 := by
+        simp only [heq, Metric.metricDistance, riemannianEDistOf_self, ENNReal.toReal_zero]
+      change r < Metric.metricDistance (X.obj (f i)).metric (F.map i y) (F.map i z) at hiz
       linarith
     obtain ⟨a, ha, hae⟩ := DifferentialGeometry.Geometry.Riemannian.Geodesic.exists_minimizingArm_of_complete (X.obj (f i)).metric hcomplete'
       (F.map i y) (F.map i p) hyp
@@ -77,8 +77,8 @@ theorem eventually_exists_minimizingArms_comparisonAngle_lt
     else F.map i y
   have hu : ∀ᶠ i in atTop,
       riemannianEDistOf (X.obj (f i)).metric (F.map i y) (u i) = ENNReal.ofReal r ∧
-      DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.metricDistance (X.obj (f i)).metric (u i) (F.map i p) =
-        DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.metricDistance (X.obj (f i)).metric (F.map i y) (F.map i p) - r := by
+      Metric.metricDistance (X.obj (f i)).metric (u i) (F.map i p) =
+        Metric.metricDistance (X.obj (f i)).metric (F.map i y) (F.map i p) - r := by
     filter_upwards [hE] with i hi
     let a := Classical.choose hi
     have hs := Classical.choose_spec (Classical.choose_spec hi)
@@ -92,8 +92,8 @@ theorem eventually_exists_minimizingArms_comparisonAngle_lt
       exact hh.trans (by ring)
   have hv : ∀ᶠ i in atTop,
       riemannianEDistOf (X.obj (f i)).metric (F.map i y) (v i) = ENNReal.ofReal r ∧
-      DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.metricDistance (X.obj (f i)).metric (v i) (F.map i z) =
-        DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.metricDistance (X.obj (f i)).metric (F.map i y) (F.map i z) - r := by
+      Metric.metricDistance (X.obj (f i)).metric (v i) (F.map i z) =
+        Metric.metricDistance (X.obj (f i)).metric (F.map i y) (F.map i z) - r := by
     filter_upwards [hE] with i hi
     let b := Classical.choose (Classical.choose_spec hi)
     have hs := Classical.choose_spec (Classical.choose_spec hi)

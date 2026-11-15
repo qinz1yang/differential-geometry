@@ -552,11 +552,11 @@ theorem one_le_of_anchoredScalarBound {kappa : ℝ}
 
 theorem
     kLimLocalCurvatureBound_threeSpace_of_normalizedSeedVolumeBound_and_threeCollapseRadius
-    (hseed : KLimNormalizedSeedVolumeBound.{u, 0, 0} (I := ThreeSpaceModel) universalKappaConstant)
-    (hcollapse : KLimThreeCollapseRadius.{u, 0, 0} (I := ThreeSpaceModel) universalKappaConstant) :
-    KLimLocalCurvatureBound.{u, 0, 0} (I := ThreeSpaceModel) universalKappaConstant :=
+    (hseed : KLimNormalizedSeedVolumeBound.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) universalKappaConstant)
+    (hcollapse : KLimThreeCollapseRadius.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) universalKappaConstant) :
+    KLimLocalCurvatureBound.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) universalKappaConstant :=
   kLimLocalCurvatureBound_of_normalizedSeedVolumeBound_and_threeCollapseRadius
-    (I := ThreeSpaceModel) Topology.Manifold.finrank_threeSpace_eq_three hseed hcollapse
+    (I := Topology.Manifold.ThreeSpaceModel) Topology.Manifold.finrank_threeSpace_eq_three hseed hcollapse
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 

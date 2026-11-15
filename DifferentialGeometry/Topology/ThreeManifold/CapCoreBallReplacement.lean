@@ -81,7 +81,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -90,9 +89,9 @@ variable {Z M : Type u} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z] [T3Spac
 
 theorem CapCore.nonempty_ball_replacement
     {Ω : Set Z} (cap : CapCore Ω)
-    (b : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace Z ∞)
-    (P : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Z M ∞)
-    (G : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞)
+    (b : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ThreeSpace Z ∞)
+    (P : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Z M ∞)
+    (G : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ThreeSpace M ∞)
     (hb : closedBall (0 : ThreeSpace) 1 ⊆ b.source)
     (hG : closedBall (0 : ThreeSpace) 1 ⊆ G.source)
     (hbΩ : b '' closedBall (0 : ThreeSpace) 1 ⊆ interior Ω)
@@ -102,8 +101,8 @@ theorem CapCore.nonempty_ball_replacement
       G '' sphere (0 : ThreeSpace) 1) :
     Nonempty (CapCore (P '' (Ω \ b '' Metric.ball (0 : ThreeSpace) 1) ∪
       G '' closedBall (0 : ThreeSpace) 1)) ∧
-      ∃ (J : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Z M ∞)
-        (D : Diffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace ThreeSpace ∞),
+      ∃ (J : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Z M ∞)
+        (D : Diffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ThreeSpace ThreeSpace ∞),
         Ω ⊆ J.source ∧
         J '' Ω = P '' (Ω \ b '' Metric.ball (0 : ThreeSpace) 1) ∪ G '' closedBall (0 : ThreeSpace) 1 ∧
         D '' closedBall (0 : ThreeSpace) 1 = closedBall (0 : ThreeSpace) 1 ∧
@@ -127,7 +126,6 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 variable {Z M : Type u} {ι : Type*}
@@ -136,8 +134,8 @@ variable {Z M : Type u} {ι : Type*}
 
 theorem CapCore.nonempty_finite_ball_replacement
     {Ω : Set Z} (cap : CapCore Ω) (s : Finset ι)
-    (b : ι → PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace Z ∞)
-    (G : ι → PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞)
+    (b : ι → PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ThreeSpace Z ∞)
+    (G : ι → PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ThreeSpace M ∞)
     (hb : ∀ i ∈ s, closedBall (0 : ThreeSpace) 1 ⊆ (b i).source)
     (hG : ∀ i ∈ s, closedBall (0 : ThreeSpace) 1 ⊆ (G i).source)
     (hbΩ : ∀ i ∈ s, b i '' closedBall (0 : ThreeSpace) 1 ⊆ interior Ω)
@@ -145,7 +143,7 @@ theorem CapCore.nonempty_finite_ball_replacement
       (b i '' closedBall (0 : ThreeSpace) 1) (b j '' closedBall (0 : ThreeSpace) 1)))
     (hdisG : (s : Set ι).Pairwise (fun i j => Disjoint
       (G i '' closedBall (0 : ThreeSpace) 1) (G j '' closedBall (0 : ThreeSpace) 1)))
-    (P : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Z M ∞)
+    (P : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Z M ∞)
     (hP : Ω \ ⋃ i ∈ s, b i '' Metric.ball (0 : ThreeSpace) 1 ⊆ P.source)
     (hboundary : ∀ i ∈ s,
       P '' (b i '' sphere (0 : ThreeSpace) 1) = G i '' sphere (0 : ThreeSpace) 1)
@@ -153,7 +151,7 @@ theorem CapCore.nonempty_finite_ball_replacement
       G i '' closedBall (0 : ThreeSpace) 1 ⊆ G i '' sphere (0 : ThreeSpace) 1) :
     Nonempty (CapCore (P '' (Ω \ ⋃ i ∈ s, b i '' Metric.ball (0 : ThreeSpace) 1) ∪
       ⋃ i ∈ s, G i '' closedBall (0 : ThreeSpace) 1)) ∧
-      ∃ J : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Z M ∞,
+      ∃ J : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Z M ∞,
         Ω ⊆ J.source ∧
         J '' Ω = P '' (Ω \ ⋃ i ∈ s, b i '' Metric.ball (0 : ThreeSpace) 1) ∪
           ⋃ i ∈ s, G i '' closedBall (0 : ThreeSpace) 1 ∧

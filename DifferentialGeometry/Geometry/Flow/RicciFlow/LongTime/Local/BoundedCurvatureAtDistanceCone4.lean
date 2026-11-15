@@ -94,7 +94,7 @@ theorem RetainedCoreHistory.last_slab_scalar_buffer_of_spatialCanonicalWitness
     {eps C1 C2 : ℝ} (hC2 : 1 ≤ C2)
     (U : ∀ m, Set ((H m).stage (Fin.last (H m).eventCount)).Carrier)
     (hW : ∀ m, ∀ z ∈ U m, q m < (A m).flow.scalar (time m) z →
-      ∃ W : SpatialCanonicalWitness ((A m).flow.base.metric (time m)) eps C1 C2 z,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A m).flow.base.metric (time m)) eps C1 C2 z,
         W.capTubeHasNeckChart eps)
     (hqy : ∀ᶠ m in atTop, q m < (A m).flow.scalar (time m) (y m).val)
     (hyU : ∀ᶠ m in atTop, (y m).val ∈ U m)

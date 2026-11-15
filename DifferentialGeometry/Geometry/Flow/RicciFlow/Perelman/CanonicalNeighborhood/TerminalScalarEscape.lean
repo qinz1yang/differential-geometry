@@ -30,7 +30,7 @@ abbrev TerminalScalarBoundedAbove {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
 abbrev BoundedDistanceToBasepoint {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) : Prop :=
   ∃ R : ℝ, ∀ i : ℕ, ∀ x : (X.term i).M,
-    metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint x ≤ R
+    Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint x ≤ R
 
 abbrev TerminalScalarEscape {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) : Prop :=
@@ -40,7 +40,7 @@ abbrev TerminalScalarEscape {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
 abbrev ExhaustedWithinRadius {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (r : ℝ) : Prop :=
   ∃ R : ℝ, R < r ∧ ∀ i : ℕ, ∀ x : (X.term i).M,
-    metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint x ≤ R
+    Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint x ≤ R
 
 abbrev NoTerminalScalarEscapeShell.{v} (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
   ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →

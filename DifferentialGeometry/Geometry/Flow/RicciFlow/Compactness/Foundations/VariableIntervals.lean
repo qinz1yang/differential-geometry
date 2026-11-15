@@ -21,9 +21,9 @@ universe u
 
 structure FlowSequence where
   interval : ℕ → RealTimeInterval
-  term : ∀ i, PointedFlowData.{u, 0, 0} ThreeSpaceModel (interval i)
+  term : ∀ i, PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel (interval i)
 
-def FlowSequence.atTime (X : FlowSequence.{u}) (t : ℝ) : PointedRiemannianSeq ThreeSpaceModel :=
+def FlowSequence.atTime (X : FlowSequence.{u}) (t : ℝ) : PointedRiemannianSeq Topology.Manifold.ThreeSpaceModel :=
   ⟨fun i => (X.term i).atTime t⟩
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

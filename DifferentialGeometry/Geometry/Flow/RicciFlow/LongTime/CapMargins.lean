@@ -252,7 +252,7 @@ theorem SpatialNeck.extension_bounds {eta C2 : ℝ} {U U' : Set M} {v : M}
 
 theorem exists_hasMargins_of_cap {η η' C1 C2 m : ℝ} (hη : 13000 * η ≤ η')
     (hη' : η' < 1 / 11) (W : SpatialCanonicalWitness g η C1 C2 x)
-    (hW : W.capTubeHasNeckChart η) (hcap : ∃ c d, W.alternative = .cap c d)
+    (hW : W.capTubeHasNeckChart η) (hcap : ∃ c d, W.alternative = SpatialCanonicalAlternative.cap c d)
     (hm : m ≤ 1 / (10 * C1 * Real.sqrt C2)) :
     ∃ W' : SpatialCanonicalWitness g η' (C1 + Real.sqrt C2) (1200 * C2) x,
       W'.capTubeHasNeckChart η' ∧ W'.HasMargins m ∧ W.domain.carrier ⊆ W'.domain.carrier := by
@@ -409,10 +409,10 @@ theorem exists_hasMargins_of_cap {η η' C1 C2 m : ℝ} (hη : 13000 * η ≤ η
       inside_ball := finside
       scalar_bounds := hsc
       rm_bound := hrm
-      alternative := .cap L' hdeep'
+      alternative := SpatialCanonicalAlternative.cap L' hdeep'
       volume := fun _ => fvol
       gradient := fgrad }
-  have halt : W'.alternative = .cap L' hdeep' := rfl
+  have halt : W'.alternative = SpatialCanonicalAlternative.cap L' hdeep' := rfl
   have hM0 : W'.HasMargins m0 := by
     refine ⟨Or.inr ⟨L', hdeep', halt⟩, ?_, ?_, ?_, ?_⟩
     · change (1 + m0) / Real.sqrt (metricScalarAt g x) ≤ R

@@ -24,8 +24,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
   {o : TangentOrientationSection M} {kappa : ℝ} {x : ℕ → M} {t : ℕ → ℝ}
 
 omit [SigmaCompactSpace M] in
@@ -33,16 +33,16 @@ theorem BlowupLimit.eventually_deep_image
     (L : BlowupLimit S o kappa x t)
     {K : Set L.model.M} (hK : IsCompact K) {H : ℝ}
     (hdeep : ∀ y ∈ K,
-      2 * H ≤ metricDistance (L.model.S.base.metric 0) L.model.basepoint y) :
+      2 * H ≤ Geometry.Metric.metricDistance (L.model.S.base.metric 0) L.model.basepoint y) :
     ∀ᶠ i in atTop, ∀ y ∈ (L.map i) '' K,
       H / Real.sqrt (S.scalar (t (L.subseq i)) (x (L.subseq i))) ≤
-        metricDistance (S.base.metric (t (L.subseq i))) (x (L.subseq i)) y := by
+        Geometry.Metric.metricDistance (S.base.metric (t (L.subseq i))) (x (L.subseq i)) y := by
   let g := L.model.S.base.metric 0
   let p := L.model.basepoint
   let _ : ConnectedSpace L.model.M := L.ancient.connected
   have hfinite (y : L.model.M) : riemannianEDistOf g p y ≠ ⊤ :=
     riemannianEDistOf_ne_top g p y
-  have hcont : Continuous (fun y : L.model.M => metricDistance g p y) := by
+  have hcont : Continuous (fun y : L.model.M => Geometry.Metric.metricDistance g p y) := by
     apply continuous_iff_continuousAt.mpr
     intro y
     exact (ENNReal.continuousAt_toReal (hfinite y)).comp
@@ -52,8 +52,8 @@ theorem BlowupLimit.eventually_deep_image
   have hrho : 0 < rho := by dsimp [rho]; linarith only [le_max_right B 0]
   have hKrho : K ⊆ riemannianClosedBallOf g p rho := by
     intro y hy
-    have hyB : metricDistance g p y ≤ B := hB ⟨y, hy, rfl⟩
-    have hyrho : metricDistance g p y ≤ rho := by
+    have hyB : Geometry.Metric.metricDistance g p y ≤ B := hB ⟨y, hy, rfl⟩
+    have hyrho : Geometry.Metric.metricDistance g p y ≤ rho := by
       dsimp [rho]
       linarith only [hyB, le_max_left B 0]
     change riemannianEDistOf g p y ≤ ENNReal.ofReal rho
@@ -87,10 +87,10 @@ theorem BlowupLimit.eventually_deep_image
   obtain ⟨_, hsource, ⟨cmp⟩⟩ := hi
   let gi := rescaledMetric S (t (L.subseq i))
     (S.scalar (t (L.subseq i)) (x (L.subseq i))) (L.scale_pos i) 0
-  have hequiv : ∀ y ∈ riemannianClosedBallOf g p R, ∀ v : TangentSpace ThreeSpaceModel y,
+  have hequiv : ∀ y ∈ riemannianClosedBallOf g p R, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
       (1 - (1 / 4 : ℝ)) * g.inner y v v ≤
-        gi.inner (L.map i y) (mfderiv ThreeSpaceModel ThreeSpaceModel (L.map i) y v) (mfderiv ThreeSpaceModel ThreeSpaceModel (L.map i) y v) ∧
-      gi.inner (L.map i y) (mfderiv ThreeSpaceModel ThreeSpaceModel (L.map i) y v) (mfderiv ThreeSpaceModel ThreeSpaceModel (L.map i) y v) ≤
+        gi.inner (L.map i y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.map i) y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.map i) y v) ∧
+      gi.inner (L.map i y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.map i) y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.map i) y v) ≤
         (1 + (1 / 4 : ℝ)) * g.inner y v v := by
     intro y hy v
     have hh := cmp.equivalence 0 (by norm_num) y hy v
@@ -100,13 +100,13 @@ theorem BlowupLimit.eventually_deep_image
   obtain ⟨z, hz, rfl⟩ := hy
   have hd := (Geometry.Metric.Comparison.crossModel_metricDistance_transfer g gi (L.map i) p hR
     (by norm_num) (by norm_num) hrho.le hc hsource hequiv hroom p hp z (hKrho hz)).1
-  have hdpos : 0 ≤ metricDistance g p z := ENNReal.toReal_nonneg
-  have htwo : 2 * H ≤ metricDistance g p z := hdeep z hz
-  have hnormalized : H ≤ metricDistance gi (L.map i p) (L.map i z) := by
+  have hdpos : 0 ≤ Geometry.Metric.metricDistance g p z := ENNReal.toReal_nonneg
+  have htwo : 2 * H ≤ Geometry.Metric.metricDistance g p z := hdeep z hz
+  have hnormalized : H ≤ Geometry.Metric.metricDistance gi (L.map i p) (L.map i z) := by
     nlinarith only [hd, hdpos, htwo, hsqrt]
-  have hscale : metricDistance gi (L.map i p) (L.map i z) =
+  have hscale : Geometry.Metric.metricDistance gi (L.map i p) (L.map i z) =
       Real.sqrt (S.scalar (t (L.subseq i)) (x (L.subseq i))) *
-        metricDistance (S.base.metric (t (L.subseq i))) (x (L.subseq i)) (L.map i z) := by
+        Geometry.Metric.metricDistance (S.base.metric (t (L.subseq i))) (x (L.subseq i)) (L.map i z) := by
     dsimp [gi]
     simp only [rescaledMetric, parabolicTime_zero, Geometry.Neck.metricDistance_scaleMetric, p, L.base_eq]
   rw [hscale] at hnormalized
@@ -119,7 +119,7 @@ theorem BlowupLimit.eventually_canonicalAlternative_cap
     {eps C : ℝ} {U : Set L.model.M}
     (cap : LocalCap L.model.S eps L.model.basepoint 0 U)
     (hdeep : ∀ y ∈ cap.tube,
-      20000 ≤ metricDistance (L.model.S.base.metric 0) L.model.basepoint y) :
+      20000 ≤ Geometry.Metric.metricDistance (L.model.S.base.metric 0) L.model.basepoint y) :
     ∀ᶠ i in atTop,
       OrderedNeckChain S eps (t (L.subseq i)) ((L.map i) '' cap.tube) →
         Nonempty (CanonicalAlternative S eps C (x (L.subseq i)) (t (L.subseq i))

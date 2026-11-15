@@ -27,7 +27,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem exists_spatial_necks_on_limit_segment_of_windowed_models (kappa : ℝ)
     {alpha : ℝ} (halpha : 0 < alpha) (halphaSmall : alpha < 1 / 11) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ X : FlowSequence.{u},
-      ∀ (f : ℕ → ℕ) (L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel)
+      ∀ (f : ℕ → ℕ) (L : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel)
         (F : PointedRiemannianConvergenceMaps (X.atTime 0) L f)
         (C : MetricConvergenceData F),
       (∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData F n) →
@@ -53,11 +53,11 @@ theorem exists_spatial_necks_on_limit_segment_of_windowed_models (kappa : ℝ)
               (X.interval (f n)).regular) ∧
           Nonempty (TangentOrientationSection W.model.M)) →
       ∀ᶠ t : Ico 0 rho in comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho),
-        Nonempty (SpatialNeck L.metric alpha (g t)) := by
-  let beta := min (neckModelTolerance (alpha / 26000)) ((alpha / 26000) / 64)
-  have hbeta : 0 < beta := lt_min (neckModelTolerance_pos (by positivity)) (by positivity)
+        Nonempty (Geometry.Neck.SpatialNeck L.metric alpha (g t)) := by
+  let beta := min (Geometry.Neck.neckModelTolerance (alpha / 26000)) ((alpha / 26000) / 64)
+  have hbeta : 0 < beta := lt_min (Geometry.Neck.neckModelTolerance_pos (by positivity)) (by positivity)
   have hbetaSmall : beta / 2 < 1 / 32 := by
-    have h := min_le_right (neckModelTolerance (alpha / 26000)) ((alpha / 26000) / 64)
+    have h := min_le_right (Geometry.Neck.neckModelTolerance (alpha / 26000)) ((alpha / 26000) / 64)
     dsimp only [beta]
     linarith only [h, halphaSmall]
   obtain ⟨epsStar, hepsStar, hsource⟩ :=
@@ -125,16 +125,16 @@ theorem exists_spatial_necks_on_limit_segment_of_windowed_models (kappa : ℝ)
     (fun t => metricScalarAt L.metric (g t)) hmin hsourceScalar hscalar hblow hgood'
   have hspatial : ∀ᶠ t : Ico 0 rho in comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho),
       ∀ᶠ n in atTop, 2 < metricScalarAt ((X.atTime 0).obj (f n)).metric (gamma n t) →
-        Nonempty (SpatialNeck ((X.atTime 0).obj (f n)).metric beta (gamma n t)) := by
+        Nonempty (Geometry.Neck.SpatialNeck ((X.atTime 0).obj (f n)).metric beta (gamma n t)) := by
     refine hneck.mono ?_
     intro t ht
     refine ht.mono ?_
     intro n hn _
     obtain ⟨nk⟩ := hn
     have nk' := nk.toSpatialNeck
-    change Nonempty (SpatialNeck ((X.term (f n)).S.base.metric 0) beta (gamma n t))
+    change Nonempty (Geometry.Neck.SpatialNeck ((X.term (f n)).S.base.metric 0) beta (gamma n t))
     simpa only [mul_div_cancel₀ beta (two_ne_zero : (2 : ℝ) ≠ 0)] using
-      (show Nonempty (SpatialNeck ((X.term (f n)).S.base.metric 0)
+      (show Nonempty (Geometry.Neck.SpatialNeck ((X.term (f n)).S.base.metric 0)
         (2 * (beta / 2)) (gamma n t)) from ⟨nk'⟩)
   exact eventually_spatial_neck_on_limit_ray_of_source_necks C hcanonical halpha halphaSmall
     ell hell hcompact gamma hstart hmin g hconv hblow hscalar hspatial

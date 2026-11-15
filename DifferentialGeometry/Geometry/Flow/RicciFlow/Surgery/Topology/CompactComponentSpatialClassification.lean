@@ -253,17 +253,17 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 universe u
 
 theorem admitsConstantPositiveSectionalCurvature_of_spatialRoundComponent
-    (M : ConnectedClosedOrientedManifold.{u} 3) {g : SmoothRiemannianMetric ThreeSpaceModel M.Carrier}
-    {eps : ℝ} {x : M.Carrier} (R : SpatialRoundComponent g eps x univ) :
-    admitsConstantPositiveSectionalCurvature (I := ThreeSpaceModel) (M := M.Carrier) := by
+    (M : ConnectedClosedOrientedManifold.{u} 3) {g : SmoothRiemannianMetric Manifold.ThreeSpaceModel M.Carrier}
+    {eps : ℝ} {x : M.Carrier} (R : Neck.SpatialRoundComponent g eps x univ) :
+    admitsConstantPositiveSectionalCurvature (I := Manifold.ThreeSpaceModel) (M := M.Carrier) := by
   let _ : TopologicalSpace R.Z := R.topology
   let _ : ChartedSpace ThreeSpace R.Z := R.charted
-  let _ : IsManifold ThreeSpaceModel ∞ R.Z := R.smooth
+  let _ : IsManifold Manifold.ThreeSpaceModel ∞ R.Z := R.smooth
   let _ : T2Space R.Z := R.t2
   let _ : CompactSpace R.Z := R.compact
   let _ : ConnectedSpace R.Z := R.connected
   have hZ : constantPositiveSectionalCurvatureMetric R.metric := by
-    apply (constantPositiveSectionalCurvatureMetric_iff (I := ThreeSpaceModel) R.metric).2
+    apply (constantPositiveSectionalCurvatureMetric_iff (I := Manifold.ThreeSpaceModel) R.metric).2
     refine ⟨1 / 6, by norm_num, fun z v w hLI => ?_⟩
     have hvec : (fun i : Fin 4 => ![v, w, w, v] i) = vec4 v w w v := by
       funext i
@@ -273,7 +273,7 @@ theorem admitsConstantPositiveSectionalCurvature_of_spatialRoundComponent
     have hden : 0 < R.metric.inner z v v * R.metric.inner z w w - (R.metric.inner z v w) ^ 2 := by
       simpa only [Riemannian.sectionalCurvatureDenominator_def]
         using Riemannian.sectionalCurvatureDenominator_pos_of_linearIndependent
-          (I := ThreeSpaceModel) (M := R.Z) R.metric z v w hLI
+          (I := Manifold.ThreeSpaceModel) (M := R.Z) R.metric z v w hLI
     field_simp [ne_of_gt hden]
   exact ⟨Diffeomorph.pullbackMetric R.metric
       (diffeomorphOfPartialDiffeomorphUniv R.map R.source_eq R.target_eq).symm,
@@ -282,9 +282,9 @@ theorem admitsConstantPositiveSectionalCurvature_of_spatialRoundComponent
 
 theorem exists_compact_component_spatial_poincareStandard_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
-      ∀ (M : ClosedOrientedManifold.{u} 3) (g : SmoothRiemannianMetric ThreeSpaceModel M.Carrier)
+      ∀ (M : ClosedOrientedManifold.{u} 3) (g : SmoothRiemannianMetric Manifold.ThreeSpaceModel M.Carrier)
         (c : ConnectedComponents M.Carrier) (C1 C2 : ℝ)
-        (W : ∀ x : (M.component c).Carrier, SpatialCanonicalWitness g eps C1 C2 x.val),
+        (W : ∀ x : (M.component c).Carrier, Neck.SpatialCanonicalWitness g eps C1 C2 x.val),
         (∀ x, (W x).capTubeHasNeckChart eps) →
           isPoincareStandard (M.component c).Carrier := by
   obtain ⟨eta, heta, hclass⟩ := exists_compact_spatial_poincareStandard_tolerance.{u}

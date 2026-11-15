@@ -21,7 +21,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [T2Space M
 
 theorem CapCore.exists_cap_core_side_of_sphere_embedding
     {U : Set M} (cap : CapCore U)
-    (e : Sphere 2 → M) (he : IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ e)
+    (e : Sphere 2 → M) (he : IsSmoothEmbedding SphereModel Topology.Manifold.ThreeSpaceModel ∞ e)
     (hinside : range e ⊆ interior U) :
     ∃ K : Set M, Nonempty (CapCore K) ∧ IsCompact K ∧ closure (interior K) = K ∧
       frontier K = range e ∧ K ⊆ interior U := by
@@ -45,7 +45,7 @@ theorem CapCore.exists_cap_core_side_of_sphere_embedding
     · rw [← B.image_frontier_of_isCompact (isCompact_closedBall _ _) hB,
         frontier_closedBall _ one_ne_zero, hBs]
   | projective Z pr C hC F hF hcore =>
-    have hp : IsLocalDiffeomorph (𝓡 3) ThreeSpaceModel ∞ pr.quotient :=
+    have hp : IsLocalDiffeomorph (𝓡 3) Topology.Manifold.ThreeSpaceModel ∞ pr.quotient :=
       DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv
         pr.quotient pr.smooth (fun x => (pr.local_diffeo x).injective) rfl
     have hC1 : closedBall (0 : ThreeSpace) 1 ⊆ C.source :=

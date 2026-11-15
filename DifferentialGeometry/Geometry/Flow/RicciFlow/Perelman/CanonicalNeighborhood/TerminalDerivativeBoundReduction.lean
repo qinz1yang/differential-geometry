@@ -115,10 +115,10 @@ theorem uniformRmNormSqBound_of_uniformScalarBound_and_ricciNonnegative
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)
     {C : ℝ} (hscal : ∀ i : ℕ, PointedFlowScalarBounded (X.term i) C)
     (hric : ∀ i : ℕ, ∀ t ∈ (X.interval i).carrier, ∀ x : (X.term i).M,
-      ∀ v : TangentSpace ThreeSpaceModel x, 0 ≤ (X.term i).S.ricciAt t x (vec2 v v)) :
+      ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x, 0 ≤ (X.term i).S.ricciAt t x (vec2 v v)) :
     UniformRmNormSqBound X :=
   uniformRmNormSqBound_of_uniformScalarBound X (by norm_num : (0 : ℝ) ≤ 100) hscal fun i =>
-    pointedFlowRmNormLeScalar_hundred_of_ricciNonnegative (I := ThreeSpaceModel) (by simp [ThreeSpace])
+    pointedFlowRmNormLeScalar_hundred_of_ricciNonnegative (I := Topology.Manifold.ThreeSpaceModel) (by simp [ThreeSpace])
       (X.term i) (hric i) fun t ht x => (hscal i t ht x).1
 
 theorem uniformRicciTensorBound_of_uniformScalarUpperBound_and_ricciNonnegative
@@ -130,7 +130,7 @@ theorem uniformRicciTensorBound_of_uniformScalarUpperBound_and_ricciNonnegative
     (hric : ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ i : ℕ,
         ∀ s ∈ Set.Icc (-(modelDepth eps)) 0, ∀ x : (X.term i).M,
-          ∀ v : TangentSpace ThreeSpaceModel x, 0 ≤ (X.term i).S.ricciAt s x (vec2 v v)) :
+          ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x, 0 ≤ (X.term i).S.ricciAt s x (vec2 v v)) :
     UniformRicciTensorBound.{u} kappa sigma Phi := by
   refine ⟨C / 2, by linarith, epsStar, hepsStar, ?_⟩
   intro eps heps hle X i s hs x v
@@ -138,11 +138,11 @@ theorem uniformRicciTensorBound_of_uniformScalarUpperBound_and_ricciNonnegative
     by_cases hv0 : v = 0
     · simp [hv0]
     · exact (((X.term i).S.base.metric s).pos x v hv0).le
-  have hscal' : metricScalarAt (I := ThreeSpaceModel) ((X.term i).S.base.metric s) x ≤ C :=
+  have hscal' : metricScalarAt (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric s) x ≤ C :=
     hscal eps heps hle X i s hs x
-  have hric' : 0 ≤ metricRicciAt (I := ThreeSpaceModel) ((X.term i).S.base.metric s) x (vec2 v v) :=
+  have hric' : 0 ≤ metricRicciAt (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric s) x (vec2 v v) :=
     hric eps heps hle X i s hs x v
-  have hup := metricRicciAt_le_scalar_mul_inner_of_ricci_nonnegative (I := ThreeSpaceModel)
+  have hup := metricRicciAt_le_scalar_mul_inner_of_ricci_nonnegative (I := Topology.Manifold.ThreeSpaceModel)
     ((X.term i).S.base.metric s) x (by simp [ThreeSpace])
     (fun w => hric eps heps hle X i s hs x w) v
   have hdim : ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * (C / 2) = C := by
@@ -150,11 +150,11 @@ theorem uniformRicciTensorBound_of_uniformScalarUpperBound_and_ricciNonnegative
     rw [h3]
     ring
   refine ⟨hric', ?_⟩
-  have hchain : metricRicciAt (I := ThreeSpaceModel) ((X.term i).S.base.metric s) x (vec2 v v)
+  have hchain : metricRicciAt (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric s) x (vec2 v v)
       ≤ ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * (C / 2) *
           ((X.term i).S.base.metric s).inner x v v := by
-    calc metricRicciAt (I := ThreeSpaceModel) ((X.term i).S.base.metric s) x (vec2 v v)
-        ≤ metricScalarAt (I := ThreeSpaceModel) ((X.term i).S.base.metric s) x *
+    calc metricRicciAt (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric s) x (vec2 v v)
+        ≤ metricScalarAt (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric s) x *
             ((X.term i).S.base.metric s).inner x v v := hup
       _ ≤ C * ((X.term i).S.base.metric s).inner x v v :=
           mul_le_mul_of_nonneg_right hscal' hv
@@ -171,7 +171,7 @@ theorem terminalDerivativeBoundShell_of_uniformScalarBounded_and_ricciNonnegativ
     (hric : ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ i : ℕ,
         ∀ t ∈ (X.interval i).carrier, ∀ x : (X.term i).M,
-          ∀ v : TangentSpace ThreeSpaceModel x, 0 ≤ (X.term i).S.ricciAt t x (vec2 v v)) :
+          ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x, 0 ≤ (X.term i).S.ricciAt t x (vec2 v v)) :
     TerminalDerivativeBoundShell.{u} kappa sigma Phi :=
   terminalDerivativeBoundShell_of_uniformRmNormSqBoundShell_and_uniformRicciTensorBound
     ⟨epsStar, hepsStar, fun eps hp hle X =>
@@ -191,7 +191,7 @@ abbrev UniformScalarBoundAndRicciNonnegativeShell.{v} (kappa sigma : ℝ) (Phi :
     (∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{v} eps kappa sigma Phi, ∀ i : ℕ,
         ∀ t ∈ (X.interval i).carrier, ∀ x : (X.term i).M,
-          ∀ v : TangentSpace ThreeSpaceModel x, 0 ≤ (X.term i).S.ricciAt t x (vec2 v v))
+          ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x, 0 ≤ (X.term i).S.ricciAt t x (vec2 v v))
 
 theorem terminalDerivativeBoundShell_of_uniformScalarBoundAndRicciNonnegativeShell
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
@@ -209,12 +209,12 @@ theorem uniformScalarBoundAndRicciNonnegativeShell_of_curvatureOperatorNonnegati
     (hcone : ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ i : ℕ,
         ∀ t ∈ (X.interval i).carrier, ∀ x : (X.term i).M,
-          metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := (X.term i).M)
+          metricAlgebraicCurvatureTensorAt (I := Topology.Manifold.ThreeSpaceModel) (M := (X.term i).M)
             ((X.term i).S.base.metric t) x ∈
-              algebraicCurvatureOperatorNonnegativeCone (I := ThreeSpaceModel) (M := (X.term i).M)) :
+              algebraicCurvatureOperatorNonnegativeCone (I := Topology.Manifold.ThreeSpaceModel) (M := (X.term i).M)) :
     UniformScalarBoundAndRicciNonnegativeShell.{u} kappa sigma Phi :=
   ⟨epsStar, hepsStar, C, hC, hscal, fun eps hp hle X i t ht x v =>
-    metricRicciAt_nonnegative_of_curvatureOperator_nonnegative (I := ThreeSpaceModel)
+    metricRicciAt_nonnegative_of_curvatureOperator_nonnegative (I := Topology.Manifold.ThreeSpaceModel)
       ((X.term i).S.base.metric t) x (hcone eps hp hle X i t ht x) v⟩
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

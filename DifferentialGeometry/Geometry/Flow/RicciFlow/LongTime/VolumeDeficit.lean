@@ -20,10 +20,10 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps C1 C2 : ℝ} {q : M}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps C1 C2 : ℝ} {q : M}
 
-theorem canonical_neck_radius_le_of_mem_domain (W : SpatialCanonicalWitness g eps C1 C2 q)
+theorem canonical_neck_radius_le_of_mem_domain (W : Geometry.Neck.SpatialCanonicalWitness g eps C1 C2 q)
     {z : M} (hz : z ∈ W.domain.carrier) (hRz : 0 < metricScalarAt g z) :
     30 / Real.sqrt (metricScalarAt g z) ≤
       30 * max C2 1 / Real.sqrt (metricScalarAt g q) := by
@@ -47,13 +47,13 @@ theorem canonical_neck_radius_le_of_mem_domain (W : SpatialCanonicalWitness g ep
   apply (div_le_div_iff₀ (Real.sqrt_pos.mpr hRz) (Real.sqrt_pos.mpr W.Q_pos)).mpr
   nlinarith
 
-theorem exists_spatialNeck_of_cap_alternative (W : SpatialCanonicalWitness g eps C1 C2 q)
+theorem exists_spatialNeck_of_cap_alternative (W : Geometry.Neck.SpatialCanonicalWitness g eps C1 C2 q)
     (hchart : W.capTubeHasNeckChart eps)
-    (cap : SpatialLocalCap g eps q W.domain.carrier)
+    (cap : Geometry.Neck.SpatialLocalCap g eps q W.domain.carrier)
     (depth : ∀ y ∈ cap.tube,
-      10000 / Real.sqrt (metricScalarAt g q) ≤ metricDistance g q y)
-    (halt : W.alternative = SpatialCanonicalAlternative.cap cap depth) :
-    ∃ z : M, Nonempty (SpatialNeck g eps z) ∧
+      10000 / Real.sqrt (metricScalarAt g q) ≤ Geometry.Metric.metricDistance g q y)
+    (halt : W.alternative = Geometry.Neck.SpatialCanonicalAlternative.cap cap depth) :
+    ∃ z : M, Nonempty (Geometry.Neck.SpatialNeck g eps z) ∧
       riemannianEDistOf g q z + ENNReal.ofReal (30 / Real.sqrt (metricScalarAt g z)) ≤
         ENNReal.ofReal ((2 * max C1 1 + 30 * max C2 1) /
           Real.sqrt (metricScalarAt g q)) := by
@@ -88,7 +88,7 @@ theorem exists_spatialNeck_of_cap_alternative (W : SpatialCanonicalWitness g eps
     _ ≤ _ := ENNReal.ofReal_le_ofReal htotal
 
 theorem exists_ball_volume_deficit_of_riemannianEDist
-    (W : SpatialCanonicalWitness g eps C1 C2 q)
+    (W : Geometry.Neck.SpatialCanonicalWitness g eps C1 C2 q)
     (heps : eps ≤ 1 / 100) (hchart : W.capTubeHasNeckChart eps)
     (hneg : ∃ y ∈ connectedComponent q, ¬ SectionalBoundedBelowAt g y 0) :
     ∃ z : M, ∃ b : ℝ, 0 < b ∧
@@ -117,11 +117,11 @@ theorem exists_ball_volume_deficit_of_riemannianEDist
     exact (false_of_spatialCanonicalWitness_and_spatialRoundComponent W heps hneg whole data).elim
 
 theorem exists_ball_volume_deficit_of_metricDistance
-    (W : SpatialCanonicalWitness g eps C1 C2 q)
+    (W : Geometry.Neck.SpatialCanonicalWitness g eps C1 C2 q)
     (heps : eps ≤ 1 / 100) (hchart : W.capTubeHasNeckChart eps)
     (hneg : ∃ y ∈ connectedComponent q, ¬ SectionalBoundedBelowAt g y 0) :
     ∃ z : M, ∃ b : ℝ, 0 < b ∧
-      metricDistance g q z + b ≤
+      Geometry.Metric.metricDistance g q z + b ≤
         (2 * max C1 1 + 30 * max C2 1) / Real.sqrt (metricScalarAt g q) ∧
       ballVolume g z b ≤ ENNReal.ofReal ((1 / 2 : ℝ) * euclideanThreeUnitBallVolume * b ^ 3) := by
   obtain ⟨z, b, hb, hd, hv⟩ := exists_ball_volume_deficit_of_riemannianEDist W heps hchart hneg
@@ -138,9 +138,9 @@ theorem exists_ball_volume_deficit_of_metricDistance
 theorem exists_ball_volume_deficit (eps C1 C2 : ℝ) (heps : eps ≤ 1 / 100) :
     ∃ A_can η_can : ℝ, 0 < A_can ∧ 0 < η_can ∧ η_can < 1 ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {g : SmoothRiemannianMetric ThreeSpaceModel M} {q : M}
-        (W : SpatialCanonicalWitness g eps C1 C2 q),
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {q : M}
+        (W : Geometry.Neck.SpatialCanonicalWitness g eps C1 C2 q),
         W.capTubeHasNeckChart eps →
         (∃ y ∈ connectedComponent q, ¬ SectionalBoundedBelowAt g y 0) →
         ∃ z : M, ∃ b : ℝ, 0 < b ∧

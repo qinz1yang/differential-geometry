@@ -33,35 +33,35 @@ attribute [local instance] terminalTrichotomyInhabited
   terminalTrichotomySemilocallySimplyConnected
 
 theorem exists_fixed_kappa_compactness_of_rankOne
-    (X : PointedFlowSeq.{u, 0, 0} (I := ThreeSpaceModel))
+    (X : PointedFlowSeq.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel))
     (hD : X.D = ancientTimeInterval) {κ : ℝ}
-    (hsource : ∀ i, KLim (I := ThreeSpaceModel) κ (X.term i))
-    (hbase : ∀ i, PointedFlowScalarAtBase (I := ThreeSpaceModel) (X.term i) 1) :
-    ∃ (L : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) X.D) (phi : ℕ → ℕ),
+    (hsource : ∀ i, KLim (I := Topology.Manifold.ThreeSpaceModel) κ (X.term i))
+    (hbase : ∀ i, PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) (X.term i) 1) :
+    ∃ (L : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) X.D) (phi : ℕ → ℕ),
       StrictMono phi ∧
-      ∃ Phi : PointedCGHMaps (I := ThreeSpaceModel) X (L.atTime (I := ThreeSpaceModel) 0) phi,
-        KLim (I := ThreeSpaceModel) κ L ∧ PointedFlowScalarAtBase (I := ThreeSpaceModel) L 1 ∧
+      ∃ Phi : PointedCGHMaps (I := Topology.Manifold.ThreeSpaceModel) X (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0) phi,
+        KLim (I := Topology.Manifold.ThreeSpaceModel) κ L ∧ PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) L 1 ∧
         (∀ t : ℝ, t ≤ 0 →
-          ∃ C : MetricConvergenceData (I := ThreeSpaceModel) (Phi.atTime (L := L) t),
+          ∃ C : MetricConvergenceData (I := Topology.Manifold.ThreeSpaceModel) (Phi.atTime (L := L) t),
             ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData
-              (I := ThreeSpaceModel) (Phi.atTime (L := L) t) k) ∧
+              (I := Topology.Manifold.ThreeSpaceModel) (Phi.atTime (L := L) t) k) ∧
         (∀ a b : ℝ, a ≤ b → b ≤ 0 → ∀ K : Set L.M, IsCompact K →
           ∀ order : ℕ, ∀ ε : ℝ, 0 < ε → ∀ᶠ i in atTop,
-            Nonempty (MetricComparisonOn
+            Nonempty (Geometry.Metric.Comparison.MetricComparisonOn
               (fun t => L.S.base.metric t) (fun t => (X.term (phi i)).S.base.metric t)
               (Phi.map i) K (Icc a b) order ε)) ∧
-        ((∀ _P : TerminalSurfaceProduct (I := ThreeSpaceModel) (L.S.base.metric 0),
+        ((∀ _P : TerminalSurfaceProduct (I := Topology.Manifold.ThreeSpaceModel) (L.S.base.metric 0),
             BddAbove (Set.range (L.S.scalar 0))) →
-          IsAncientKappaSolution (I := ThreeSpaceModel) κ L) := by
+          IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) κ L) := by
   obtain ⟨L, phi, hphi, Phi, hL, hbaseL, hcanonical, hmixed⟩ :=
     exists_preliminary_klim_compactness X hD hsource hbase
   refine ⟨L, phi, hphi, Phi, hL, hbaseL, hcanonical, hmixed, fun hrankOne => ?_⟩
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   exact hL.isAncientKappaSolution_of_rankOne L hdim hrankOne
 
-theorem klim_pointedLimit_noncompact {X : PointedFlowSeq.{u, 0, 0} (I := ThreeSpaceModel)}
-    {L : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) X.D} {phi : ℕ → ℕ}
-    (Phi : PointedCGHMaps (I := ThreeSpaceModel) X (L.atTime (I := ThreeSpaceModel) 0) phi)
+theorem klim_pointedLimit_noncompact {X : PointedFlowSeq.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)}
+    {L : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) X.D} {phi : ℕ → ℕ}
+    (Phi : PointedCGHMaps (I := Topology.Manifold.ThreeSpaceModel) X (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0) phi)
     (hconnected : ∀ i : ℕ, ConnectedSpace (X.term i).M)
     (hnoncompact : ∀ i : ℕ, NoncompactSpace (X.term i).M) :
     NoncompactSpace L.M :=

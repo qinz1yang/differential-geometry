@@ -23,16 +23,16 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 private theorem hornCurvatureOperatorLowerBoundAt_mono {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-    (g : SmoothRiemannianMetric ThreeSpaceModel M) (x : M)
-    (A : algebraicCurvatureTensorSubmodule (I := ThreeSpaceModel) (M := M) x) {K K' : ℝ}
-    (h : curvatureOperatorLowerBoundAt (I := ThreeSpaceModel) g x A K) (hK : K ≤ K') :
-    curvatureOperatorLowerBoundAt (I := ThreeSpaceModel) g x A K' := by
+    [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (x : M)
+    (A : algebraicCurvatureTensorSubmodule (I := Topology.Manifold.ThreeSpaceModel) (M := M) x) {K K' : ℝ}
+    (h : curvatureOperatorLowerBoundAt (I := Topology.Manifold.ThreeSpaceModel) g x A K) (hK : K ≤ K') :
+    curvatureOperatorLowerBoundAt (I := Topology.Manifold.ThreeSpaceModel) g x A K' := by
   intro n c v w
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := ThreeSpaceModel) g x hdim
+  obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := Topology.Manifold.ThreeSpaceModel) g x hdim
   have h1 := h n c v w
-  have h2 := DimensionThree.algebraicCurvatureIdentityQuadraticEval_nonneg (I := ThreeSpaceModel) g x c v w
+  have h2 := DimensionThree.algebraicCurvatureIdentityQuadraticEval_nonneg (I := Topology.Manifold.ThreeSpaceModel) g x c v w
     basis horth
   have h3 := mul_le_mul_of_nonneg_right hK h2
   linarith
@@ -209,7 +209,7 @@ theorem exists_uniform_orientedWitness_of_parabolically_noncollapsed
       ∀ v ∈ Icc a' b', ∀ y, Perelman.FlowMetricBall.rmNormSq S3 v y ≤ K := by
     intro a' b' _ hsub
     obtain ⟨K, _, hK⟩ := exists_curvature_bound_on_carrier_interval_of_isSolutionOn
-      (I := ThreeSpaceModel) (M := U) S3 hS3 hsub
+      (I := Topology.Manifold.ThreeSpaceModel) (M := U) S3 hS3 hsub
     refine ⟨K, fun v hv y => ?_⟩
     have h := hK v hv y
     simpa only [Perelman.FlowMetricBall.rmNormSq, SolutionFamily.rm04, metricRm04_apply,
@@ -217,7 +217,7 @@ theorem exists_uniform_orientedWitness_of_parabolically_noncollapsed
   have hhyp : ClosedModelHypotheses S3 kappa' 1
       (DifferentialGeometry.Analysis.rescalePinchingFunction (rho ^ 2)⁻¹ Phi) :=
     { isSolution := hS3
-      complete := fun v _ => RiemannianMetricComplete.of_compact (I := ThreeSpaceModel) (M := U)
+      complete := fun v _ => RiemannianMetricComplete.of_compact (I := Topology.Manifold.ThreeSpaceModel) (M := U)
         (S3.base.metric v)
       curvature := hcurv
       pinching := hpin3
@@ -266,7 +266,7 @@ theorem exists_strongNeck_threshold_of_minimizing_arms
           (∀ j, ell j ∈ Ioc 0 (arms j).length) →
           (∀ j, Real.sqrt (G.flow.scalar t x) * ell j ∈ Icc D (2 * D)) →
           angle ≤ comparisonAngle (ell 0) (ell 1)
-            (metricDistance (G.flow.base.metric t) ((arms 0).point (ell 0))
+            (Geometry.Metric.metricDistance (G.flow.base.metric t) ((arms 0).point (ell 0))
               ((arms 1).point (ell 1))) →
           Nonempty (StrongNeck G.flow delta x t) := by
   classical
@@ -286,7 +286,7 @@ theorem exists_strongNeck_threshold_of_minimizing_arms
       (∀ j, ell j ∈ Ioc 0 (arms j).length) ∧
       (∀ j, Real.sqrt (G.flow.scalar t x) * ell j ∈ Icc ((i : ℝ) + 1) (2 * ((i : ℝ) + 1))) ∧
       angle ≤ comparisonAngle (ell 0) (ell 1)
-        (metricDistance (G.flow.base.metric t) ((arms 0).point (ell 0))
+        (Geometry.Metric.metricDistance (G.flow.base.metric t) ((arms 0).point (ell 0))
           ((arms 1).point (ell 1))) ∧
       IsEmpty (StrongNeck G.flow delta x t) := by
     intro i
@@ -311,11 +311,11 @@ theorem exists_strongNeck_threshold_of_minimizing_arms
       arms ell hell hlen angle hangle (Eventually.of_forall hang)
   have hepsZero : Tendsto eps atTop (𝓝 0) :=
     squeeze_zero (fun i => (heps i).le) (fun i => min_le_left _ _) hdzero
-  have htol : 0 < neckModelTolerance (delta / 2) := neckModelTolerance_pos (half_pos hdelta)
-  let beta := min (neckModelTolerance (delta / 2) / 2) (1 / 22)
+  have htol : 0 < Geometry.Neck.neckModelTolerance (delta / 2) := Geometry.Neck.neckModelTolerance_pos (half_pos hdelta)
+  let beta := min (Geometry.Neck.neckModelTolerance (delta / 2) / 2) (1 / 22)
   have hbeta : 0 < beta := lt_min (half_pos htol) (by norm_num)
   have hbeta1 : beta < 1 / 11 := (min_le_right _ _).trans_lt (by norm_num)
-  have hbetaTol : beta < neckModelTolerance (delta / 2) :=
+  have hbetaTol : beta < Geometry.Neck.neckModelTolerance (delta / 2) :=
     (min_le_left _ _).trans_lt (half_lt_self htol)
   obtain ⟨nk, _⟩ := hnecks beta hbeta hbeta1
   let _ : ConnectedSpace L.M := hL.connected

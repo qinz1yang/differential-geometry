@@ -19,9 +19,9 @@ open DifferentialGeometry.Topology.SphereSeparation (SphereSides TwoSidedSeparat
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M]
+  [IsManifold Manifold.ThreeSpaceModel ∞ M]
 
-omit [IsManifold ThreeSpaceModel ∞ M] in
+omit [IsManifold Manifold.ThreeSpaceModel ∞ M] in
 theorem not_isPreconnected_compl_and_not_mem_connectedComponentIn_of_twoSidedSeparation
     {sphere : Set M} (d : TwoSidedSeparation sphere) :
     ¬ IsPreconnected sphereᶜ ∧
@@ -31,7 +31,7 @@ theorem not_isPreconnected_compl_and_not_mem_connectedComponentIn_of_twoSidedSep
   ⟨d.not_isPreconnected_compl, fun _ _ c hint =>
     c.not_mem_connectedComponentIn_of_intersection d hint⟩
 
-omit [IsManifold ThreeSpaceModel ∞ M] in
+omit [IsManifold Manifold.ThreeSpaceModel ∞ M] in
 theorem not_isPreconnected_compl_and_not_mem_connectedComponentIn_of_sphereSides
     {sphere : Set M} (d : SphereSides sphere) :
     ¬ IsPreconnected sphereᶜ ∧
@@ -46,9 +46,9 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-omit [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] in
+omit [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Manifold.ThreeSpaceModel ∞ M] in
 theorem open_nonnegative_sphere_separation
-    (P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel)
+    (P : PointedRiemannianManifold.{u, 0, 0} Manifold.ThreeSpaceModel)
     (f : Sphere 2 → P.M) (d : TwoSidedSeparation (Set.range f)) :
     ¬ IsPreconnected (Set.range f)ᶜ ∧
       ∀ p z : P.M, p ∉ Set.range f → z ∉ Set.range f →

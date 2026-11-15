@@ -23,24 +23,24 @@ open DifferentialGeometry.Geometry.Neck
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem _root_.DifferentialGeometry.Geometry.Neck.neck_outer_edist_comm (g : SmoothRiemannianMetric ThreeSpaceModel M) (x y : M) :
+private theorem _root_.DifferentialGeometry.Geometry.Neck.neck_outer_edist_comm (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (x y : M) :
     riemannianEDistOf g x y = riemannianEDistOf g y x := by
-  let : Bundle.RiemannianBundle (TangentSpace ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
-  exact Manifold.riemannianEDist_comm (I := ThreeSpaceModel) (x := x) (y := y)
+  let : Bundle.RiemannianBundle (TangentSpace Topology.Manifold.ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
+  exact Manifold.riemannianEDist_comm (I := Topology.Manifold.ThreeSpaceModel) (x := x) (y := y)
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem _root_.DifferentialGeometry.Geometry.Neck.neck_outer_edist_triangle (g : SmoothRiemannianMetric ThreeSpaceModel M) (x y z : M) :
+private theorem _root_.DifferentialGeometry.Geometry.Neck.neck_outer_edist_triangle (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (x y z : M) :
     riemannianEDistOf g x z ≤ riemannianEDistOf g x y + riemannianEDistOf g y z := by
-  let : Bundle.RiemannianBundle (TangentSpace ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
-  exact Manifold.riemannianEDist_triangle (I := ThreeSpaceModel) (x := x) (y := y) (z := z)
+  let : Bundle.RiemannianBundle (TangentSpace Topology.Manifold.ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
+  exact Manifold.riemannianEDist_triangle (I := Topology.Manifold.ThreeSpaceModel) (x := x) (y := y) (z := z)
 
 private theorem neck_outer_transverse_edist_le {D : RealTimeInterval}
-    {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps : ℝ} {x : M} {t : ℝ}
+    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps : ℝ} {x : M} {t : ℝ}
     (nk : StrongNeck S eps x t) (p q : Sphere 2) :
     riemannianEDistOf (rescaledMetric S t (S.scalar t x) nk.Q_pos 0)
       (nk.map (p, 0)) (nk.map (q, 0)) ≤ ENNReal.ofReal (6 * Real.sqrt (1 + eps)) := by
@@ -51,7 +51,7 @@ private theorem neck_outer_transverse_edist_le {D : RealTimeInterval}
       (gamma s, (0 : ℝ)) ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ := by
     intro s _
     exact ⟨mem_univ _, neg_lt_zero.mpr (inv_pos.mpr nk.eps_pos), inv_pos.mpr nk.eps_pos⟩
-  have hcomp : ContMDiffOn 𝓘(ℝ, ℝ) ThreeSpaceModel 1
+  have hcomp : ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel 1
       ((nk.map : Cylinder → M) ∘ (fun s => (gamma s, (0 : ℝ)))) (Icc (0 : ℝ) 1) :=
     (nk.map.contMDiffOn_toFun.of_le (by simp)).comp hcyl (fun s hs => nk.domain (hinside s hs))
   have hdist := edistOf_le_metricPathELength
@@ -74,7 +74,7 @@ private theorem neck_outer_transverse_edist_le {D : RealTimeInterval}
     rw [← ENNReal.ofReal_mul (Real.sqrt_nonneg _), mul_comm])))
 
 theorem StrongNeck.region_subset_ball {D : RealTimeInterval}
-    {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps : ℝ} {x : M} {t : ℝ}
+    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps : ℝ} {x : M} {t : ℝ}
     (nk : StrongNeck S eps x t) :
     nk.region ⊆ riemannianBallOf (S.base.metric t) x (17 / Real.sqrt (S.scalar t x)) := by
   have hslab : (univ : Set (Sphere 2)) ×ˢ Icc (-10 : ℝ) 10 ⊆ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ := by
@@ -113,7 +113,7 @@ theorem StrongNeck.region_subset_ball {D : RealTimeInterval}
   rw [← heq]
   simpa only [g, rescaledMetric, parabolicTime_zero, riemannianBallOf, mem_ofPred_eq] using hfinal
 
-variable [T2Space M] {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+variable [T2Space M] {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
 
 theorem StrongNeck.ball_subset_region {eps : ℝ} {x : M} {t : ℝ}
     (nk : StrongNeck S eps x t) :

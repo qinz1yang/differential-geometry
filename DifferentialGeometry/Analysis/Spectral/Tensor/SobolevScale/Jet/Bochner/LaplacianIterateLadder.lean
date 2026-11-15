@@ -57,7 +57,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 lemma tensorSobolevWeight_eq_one_add_lambda_pow (g₀ : SmoothRiemannianMetric I M)
-    (i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    (i : Parabolic.TensorSpectral.TensorEigenIdx
       (I := I) (M := M) g₀ 0 2) (n : ℕ) :
     tensorSobolevWeight (I := I) (M := M) i ((n : ℕ) : ℝ) =
       (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ n := by
@@ -159,7 +159,7 @@ private lemma norm_sq_ccTensorToHs_one_eq_toL2_add_covGrad
       ‖SmoothCcTensor.toL2 w‖ ^ 2 +
         ‖SmoothCcTensor.toL2 (covGrad (I := I) (M := M) g₀ 0 2 w)‖ ^ 2 := by
   classical
-  have hterm : ∀ i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+  have hterm : ∀ i : Parabolic.TensorSpectral.TensorEigenIdx
       (I := I) (M := M) g₀ 0 2,
       tensorSobolevWeight (I := I) (M := M) i 1 *
           ((ccTensorToHs (I := I) (M := M) g₀ 2 1 w).coeff i) ^ 2 =

@@ -54,10 +54,10 @@ theorem ancientKappa_scalar_bounded_of_universal_mixed_jet_bound {C0 C1 C2 : ℝ
     (h00 : UniversalMixedJetBound.{u} 0 0 C0)
     (h10 : UniversalMixedJetBound.{u} 1 0 C1)
     (h20 : UniversalMixedJetBound.{u} 2 0 C2) :
-    ∃ eta : ℝ, 0 < eta ∧ ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel)
+    ∃ eta : ℝ, 0 < eta ∧ ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)
         ancientTimeInterval),
-      IsAncientKappaSolution (I := ThreeSpaceModel) kappa F →
-        (∀ y : F.M, F.S.scalar 0 y ≤ 1) → PointedFlowScalarBounded (I := ThreeSpaceModel) F 1 := by
+      IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa F →
+        (∀ y : F.M, F.S.scalar 0 y ≤ 1) → PointedFlowScalarBounded (I := Topology.Manifold.ThreeSpaceModel) F 1 := by
   obtain ⟨eta, heta1, hb⟩ := exists_universal_scalarDifferentialBounds.{u} h00 h10 h20
   refine ⟨eta, lt_of_lt_of_le zero_lt_one heta1, ?_⟩
   intro kappa F' hanc hzero

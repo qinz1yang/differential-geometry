@@ -103,9 +103,9 @@ private theorem mode_summable_two
     (g : SmoothRiemannianMetric I M) (s j : ℕ)
     (S : SmoothCcTensor g 0 s) (hj : j = 0 ∨ j = 2) :
     Summable (fun m :
-        DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+        Parabolic.TensorSpectral.TensorEigenIdx
           (I := I) (M := M) g 0 s =>
-      (DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
+      (TensorEigenIdx.lambda
         (I := I) (M := M) m) ^ j *
         (tensorL2Coeff (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s)
@@ -114,13 +114,13 @@ private theorem mode_summable_two
   refine Summable.of_nonneg_of_le ?_ ?_ hfull
   · intro m
     have hL : 0 ≤
-        DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
+        TensorEigenIdx.lambda
           (I := I) (M := M) m :=
       tensor_lambda_nonneg (I := I) (M := M) m
     positivity
   · intro m
     let L : ℝ :=
-      DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
+      TensorEigenIdx.lambda
         (I := I) (M := M) m
     let c : ℝ := tensorL2Coeff (I := I) (M := M)
       (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s)
@@ -151,9 +151,9 @@ theorem hs_two_le_jet
   let Sall : ℝ := ∑ j ∈ Finset.range 3,
     ‖iteratedCovGrad (I := I) g 0 s j S‖
   let term : ℕ →
-      DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+      Parabolic.TensorSpectral.TensorEigenIdx
         (I := I) (M := M) g 0 s → ℝ := fun j m =>
-    (DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
+    (TensorEigenIdx.lambda
       (I := I) (M := M) m) ^ j *
       (tensorL2Coeff (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s)
@@ -207,7 +207,7 @@ theorem hs_two_le_jet
         2 * (1 + d ^ 2) * Sall ^ 2 := by
     rw [ccToHs_norm_sq]
     calc
-      ∑' m : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+      ∑' m : Parabolic.TensorSpectral.TensorEigenIdx
           (I := I) (M := M) g 0 s,
           tensorSobolevWeight (I := I) (M := M) m (2 : ℝ) *
             (tensorL2Coeff (I := I) (M := M)
@@ -217,7 +217,7 @@ theorem hs_two_le_jet
         refine Summable.tsum_le_tsum (fun m => ?_)
           (ccTensorToHs (I := I) (M := M) g s (2 : ℝ) S).weighted_summable hrhs
         let L : ℝ :=
-          DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
+          TensorEigenIdx.lambda
             (I := I) (M := M) m
         let c : ℝ := tensorL2Coeff (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s)

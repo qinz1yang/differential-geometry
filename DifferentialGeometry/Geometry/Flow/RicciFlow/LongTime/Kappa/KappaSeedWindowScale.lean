@@ -42,7 +42,7 @@ theorem badPoint_scalar_le_native (H : ObservedHistory.{u}) (q : CutoffParameter
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hcanonical : ∀ (v : Icc (0 : ℝ) H.horizon) (z : (H.stageAt v).Carrier),
       (q.neckRadius v ^ 2)⁻¹ < metricScalarAt (H.stageMetric (H.activeStage v) v) z →
-      ∃ W : Perelman.CanonicalNeighborhood.FiniteHorn.SpatialCanonicalWitness
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness
         (H.stageMetric (H.activeStage v) v) eps C1 C2 z, W.capTubeHasNeckChart eps)
     (hderivative : ∀ (v : Icc (0 : ℝ) H.horizon) (z : (H.stageAt v).Carrier),
       H.time (H.activeStage v) < (v : ℝ) → (v : ℝ) < H.horizon →

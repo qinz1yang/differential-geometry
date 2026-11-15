@@ -27,7 +27,7 @@ def CanonicalBoundsOn (ε C1 C2 qcan τmin : ℝ) (Ctime Cgrad : ℝ≥0) (t₀ 
     (τmin ≤ G.flow.scalar t y * (t - a) →
       ∃ W : CanonicalWitness G.flow ε C1 C2 y t, W.capTubeHasNeckChart ε) ∧
     |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ Ctime * G.flow.scalar t y ^ 2 ∧
-    ∀ v : TangentSpace ThreeSpaceModel y, |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t y v| ≤
+    ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y, |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t y v| ≤
       Cgrad * G.flow.scalar t y * Real.sqrt (G.flow.scalar t y) *
         Real.sqrt ((G.flow.base.metric t).inner y v v)
 
@@ -45,7 +45,7 @@ theorem canonicalBoundsOn_of_cover {ε C1 C2 qcan τmin : ℝ} {Ctime Cgrad : �
       (τmin ≤ G.flow.scalar t y * (t - a) →
         ∃ W : CanonicalWitness G.flow ε C1 C2 y t, W.capTubeHasNeckChart ε) ∧
       |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ Ctime * G.flow.scalar t y ^ 2 ∧
-      ∀ v : TangentSpace ThreeSpaceModel y,
+      ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
         |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t y v| ≤
           Cgrad * G.flow.scalar t y * Real.sqrt (G.flow.scalar t y) *
             Real.sqrt ((G.flow.base.metric t).inner y v v) := by

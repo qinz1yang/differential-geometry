@@ -17,10 +17,10 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u v
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold ThreeSpaceModel ∞ W]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
 
 theorem metricScalarAt_tendsto_atTop_of_tendsto_endpoint
-    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g)
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : FiniteHorn g)
     {α : Type v} {l : Filter α} {w : α → W}
     (hw : Filter.Tendsto (fun i => (w i : UniformSpace.Completion W)) l (nhds H.endpoint)) :
     Filter.Tendsto (fun i => metricScalarAt g (w i)) l Filter.atTop := by
@@ -32,7 +32,7 @@ theorem metricScalarAt_tendsto_atTop_of_tendsto_endpoint
   exact (hj _ (hball _ hi)).le
 
 theorem _root_.DifferentialGeometry.Geometry.EndRay.metricScalarAt_tendsto_atTop
-    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) (a : EndRay H.endpoint)
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : FiniteHorn g) (a : EndRay H.endpoint)
     {α : Type v} {l : Filter α} {d : α → ℝ}
     (hd : ∀ᶠ i in l, d i ∈ Set.Ioc 0 a.length)
     (hzero : Filter.Tendsto d l (nhds 0)) :
@@ -47,7 +47,7 @@ theorem _root_.DifferentialGeometry.Geometry.EndRay.metricScalarAt_tendsto_atTop
 attribute [local instance] FiniteHorn.ambientMetric
 
 theorem not_continuousAt_ambient_scalar_extension
-    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g)
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : FiniteHorn g)
     (f : H.ambient → ℝ) (j : ℕ)
     (hscalar : ∀ w ∈ H.subend j, f (H.inclusion w) = metricScalarAt g w) :
     ¬ ContinuousAt f H.ambientEnd := by
@@ -116,14 +116,14 @@ theorem RealizedFiniteHorn.scalar_tendsto {X : FlowSequence.{u}}
   obtain ⟨K, hK, hxK⟩ := exists_compact_mem_nhds x
   obtain ⟨U, hUK, hUopen, hxU⟩ := mem_nhds_iff.1 hxK
   let V : TopologicalSpace.Opens H.space := ⟨U, hUopen⟩
-  apply tendsto_metricScalarAt_of_comparisons (fun _ => H.metric)
+  apply Geometry.Metric.Comparison.tendsto_metricScalarAt_of_comparisons (fun _ => H.metric)
     (fun i _ => (X.term (H.subseq i)).S.base.metric 0) H.maps V
     (s := 0) (times := {0}) (by simp) (order := 2) le_rfl hxU
   · filter_upwards [H.convergence K hK 2 1 one_pos] with i hi
     exact hUK.trans hi.1
   · intro δ hδ
     filter_upwards [H.convergence K hK 2 δ hδ] with i hi
-    exact hi.2.map fun C => Geometry.Metric.MetricComparisonOn.mono C hUK le_rfl le_rfl
+    exact hi.2.map fun C => Geometry.Metric.Comparison.MetricComparisonOn.mono C hUK le_rfl le_rfl
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 

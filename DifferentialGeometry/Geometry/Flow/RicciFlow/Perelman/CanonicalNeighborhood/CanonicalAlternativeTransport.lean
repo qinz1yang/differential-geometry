@@ -80,45 +80,45 @@ theorem homeomorph_image_connectedComponent {P : Type*} [TopologicalSpace P]
 theorem diffeomorph_image_connectedComponent {P : Type*} [TopologicalSpace P]
     [ChartedSpace ThreeSpace P]
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    (e : P ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ M) (p : P) :
+    (e : P ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ M) (p : P) :
     e '' connectedComponent p = connectedComponent (e p) :=
   homeomorph_image_connectedComponent (Diffeomorph.toHomeomorph e) p
 
 theorem capCore_transport_of_partialDiffeomorph {P : Type u} {M : Type u}
     [TopologicalSpace P] [ChartedSpace ThreeSpace P]
     [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    {X : Set P} (c : CapCore (M := P) X) (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P M ∞)
-    (he : X ⊆ e.source) : Nonempty (CapCore (M := M) (e '' X)) := by
+    {X : Set P} (c : Geometry.Neck.CapCore (M := P) X) (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P M ∞)
+    (he : X ⊆ e.source) : Nonempty (Geometry.Neck.CapCore (M := M) (e '' X)) := by
   cases c with
   | ball F h hx =>
     rw [← hx]
-    exact ⟨CapCore.ball (PartialDiffeomorph.trans F e)
+    exact ⟨Geometry.Neck.CapCore.ball (PartialDiffeomorph.trans F e)
       (fun y hy => ⟨h hy, he (hx ▸ ⟨y, hy, rfl⟩)⟩)
       (by rw [partialDiffeomorph_image_trans])⟩
   | projective Z pr ball hb F hc hx =>
     rw [← hx]
-    exact ⟨CapCore.projective Z pr ball hb (PartialDiffeomorph.trans F e)
+    exact ⟨Geometry.Neck.CapCore.projective Z pr ball hb (PartialDiffeomorph.trans F e)
       (fun y hy => ⟨hc hy, he (hx ▸ ⟨y, hy, rfl⟩)⟩)
       (by rw [partialDiffeomorph_image_trans])⟩
 
 theorem nonempty_capCore_transport_of_image {M : Type}
     [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞)
+    (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ThreeSpace M ∞)
     (he : Metric.closedBall (0 : ThreeSpace) 1 ⊆ e.source) :
-    Nonempty (CapCore (M := M) (e '' Metric.closedBall (0 : ThreeSpace) 1)) := by
-  obtain ⟨c⟩ := capCore_closedBall_self
+    Nonempty (Geometry.Neck.CapCore (M := M) (e '' Metric.closedBall (0 : ThreeSpace) 1)) := by
+  obtain ⟨c⟩ := Geometry.Neck.capCore_closedBall_self
   exact capCore_transport_of_partialDiffeomorph c e he
 
 theorem positiveComponent_transport_of_partialDiffeomorph {P : Type u} {M : Type u}
     [TopologicalSpace P] [ChartedSpace ThreeSpace P]
     [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    {U : Set P} (c : PositiveComponent (M := P) U)
-    (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P M ∞) (he : U ⊆ e.source) :
-    Nonempty (PositiveComponent (M := M) (e '' U)) := by
+    {U : Set P} (c : Geometry.Neck.PositiveComponent (M := P) U)
+    (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P M ∞) (he : U ⊆ e.source) :
+    Nonempty (Geometry.Neck.PositiveComponent (M := M) (e '' U)) := by
   cases c with
   | sphere F hsrc htgt =>
     rw [← htgt]
-    refine ⟨PositiveComponent.sphere (PartialDiffeomorph.trans F e) ?_ ?_⟩
+    refine ⟨Geometry.Neck.PositiveComponent.sphere (PartialDiffeomorph.trans F e) ?_ ?_⟩
     · rw [partialDiffeomorph_trans_source, hsrc, univ_inter]
       exact Set.eq_univ_of_forall fun z =>
         he (htgt ▸ PartialEquiv.map_source F.toPartialEquiv (hsrc.symm ▸ Set.mem_univ z))
@@ -126,7 +126,7 @@ theorem positiveComponent_transport_of_partialDiffeomorph {P : Type u} {M : Type
       exact congrArg (fun s => ↑e.toPartialEquiv '' s) (Set.inter_eq_self_of_subset_right he)
   | projective Z pr F hsrc htgt =>
     rw [← htgt]
-    refine ⟨PositiveComponent.projective Z pr (PartialDiffeomorph.trans F e) ?_ ?_⟩
+    refine ⟨Geometry.Neck.PositiveComponent.projective Z pr (PartialDiffeomorph.trans F e) ?_ ?_⟩
     · rw [partialDiffeomorph_trans_source, hsrc, univ_inter]
       exact Set.eq_univ_of_forall fun z =>
         he (htgt ▸ PartialEquiv.map_source F.toPartialEquiv (hsrc.symm ▸ Set.mem_univ z))
@@ -135,17 +135,17 @@ theorem positiveComponent_transport_of_partialDiffeomorph {P : Type u} {M : Type
 
 theorem nonempty_positiveComponent_transport_sphereThree {M : Type}
     [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel (Sphere 3) M ∞) (hsrc : e.source = Set.univ) :
-    Nonempty (PositiveComponent (M := M) (e '' Set.univ)) := by
-  obtain ⟨c⟩ := nonempty_positiveComponent_sphereThree
+    (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Sphere 3) M ∞) (hsrc : e.source = Set.univ) :
+    Nonempty (Geometry.Neck.PositiveComponent (M := M) (e '' Set.univ)) := by
+  obtain ⟨c⟩ := Geometry.Neck.nonempty_positiveComponent_sphereThree
   exact positiveComponent_transport_of_partialDiffeomorph c e (by rw [hsrc])
 
 theorem canonicalAlternative_transport_positive {P : Type u} [TopologicalSpace P]
     [ChartedSpace ThreeSpace P]
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
     {x : M} {t : ℝ} {eps C : ℝ} {U : Set P}
-    (data : PositiveComponent (M := P) U) (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P M ∞)
+    (data : Geometry.Neck.PositiveComponent (M := P) U) (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P M ∞)
     (he : U ⊆ e.source) (hwhole : e '' U = connectedComponent x)
     (hsec : SecLower (S.base.metric t) (C⁻¹ * S.scalar t x) (e '' U)) :
     Nonempty (CanonicalAlternative S eps C x t (connectedComponent x)) := by
@@ -153,16 +153,16 @@ theorem canonicalAlternative_transport_positive {P : Type u} [TopologicalSpace P
   exact ⟨hwhole ▸ CanonicalAlternative.positive hwhole d hsec⟩
 
 theorem roundComponent_transport_of_comparison {P : Type u} [TopologicalSpace P]
-    [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P] [T2Space P] [SigmaCompactSpace P]
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-    {Dm : RealTimeInterval} {Sm : SolutionOn (I := ThreeSpaceModel) (M := P) Dm}
-    {p : P} {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+    [ChartedSpace ThreeSpace P] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P] [T2Space P] [SigmaCompactSpace P]
+    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    {Dm : RealTimeInterval} {Sm : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P) Dm}
+    {p : P} {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
     {x : M} {t : ℝ} {epsR : ℝ} {U V : Set P} {order' : ℕ} {eps : ℝ}
     (R : RoundComponent Sm epsR p 0 U) (hQ : 0 < S.scalar t x)
-    (Fmap : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P M ∞)
-    (cmp : MetricComparisonOn
-      (fun _ => scaleMetric (I := ThreeSpaceModel) (Sm.scalar 0 p) R.Q_pos (Sm.base.metric 0))
-      (fun _ => scaleMetric (I := ThreeSpaceModel) (S.scalar t x) hQ (S.base.metric t))
+    (Fmap : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P M ∞)
+    (cmp : Geometry.Metric.Comparison.MetricComparisonOn
+      (fun _ => scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (Sm.scalar 0 p) R.Q_pos (Sm.base.metric 0))
+      (fun _ => scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (S.scalar t x) hQ (S.base.metric t))
       (Fmap : P → M) V {0} order' eps)
     (order : ℕ) (eps' : ℝ) (horderR : order ≤ ⌈epsR⁻¹⌉₊)
     (hepsR : 0 < epsR) (hepsR_small : epsR ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace order)
@@ -172,40 +172,40 @@ theorem roundComponent_transport_of_comparison {P : Type u} [TopologicalSpace P]
     (hbase : Fmap p = x) (hU_source : R.map.target ⊆ Fmap.source) (hUV : R.map.target ⊆ V) :
     letI : TopologicalSpace R.Z := R.topology
     letI : ChartedSpace ThreeSpace R.Z := R.charted
-    letI : IsManifold ThreeSpaceModel ∞ R.Z := R.smooth
+    letI : IsManifold Topology.Manifold.ThreeSpaceModel ∞ R.Z := R.smooth
     letI : T2Space R.Z := R.t2
     letI : CompactSpace R.Z := R.compact
     letI : ConnectedSpace R.Z := R.connected
-    (Phi : R.Z ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ P) → (∀ y, Phi y = R.map y) →
+    (Phi : R.Z ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ P) → (∀ y, Phi y = R.map y) →
       Nonempty (RoundComponent S eps' x t (Fmap '' U)) := by
   intro Phi hPhi
   refine ⟨?_⟩
   letI : TopologicalSpace R.Z := R.topology
   letI : ChartedSpace ThreeSpace R.Z := R.charted
-  letI : IsManifold ThreeSpaceModel ∞ R.Z := R.smooth
+  letI : IsManifold Topology.Manifold.ThreeSpaceModel ∞ R.Z := R.smooth
   letI : T2Space R.Z := R.t2
   letI : CompactSpace R.Z := R.compact
   letI : ConnectedSpace R.Z := R.connected
   have hmap_mem (y : R.Z) : R.map y ∈ R.map.target :=
     PartialEquiv.map_source R.map.toPartialEquiv (by rw [R.source_eq]; trivial)
-  have hc₁ : MetricComparisonOn (fun _ => R.metric)
-      (fun _ => scaleMetric (I := ThreeSpaceModel) (Sm.scalar 0 p) R.Q_pos (Sm.base.metric 0))
+  have hc₁ : Geometry.Metric.Comparison.MetricComparisonOn (fun _ => R.metric)
+      (fun _ => scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (Sm.scalar 0 p) R.Q_pos (Sm.base.metric 0))
       (R.map : R.Z → P) Set.univ {0} order epsR :=
-    Geometry.Metric.MetricComparisonOn.mono R.comparison (subset_refl _) horderR le_rfl
+    Geometry.Metric.Comparison.MetricComparisonOn.mono R.comparison (subset_refl _) horderR le_rfl
   have hV' : ∀ y ∈ (Set.univ : Set R.Z), Phi y ∈ V := fun y _ => hPhi y ▸ hUV (hmap_mem y)
   have hT := Geometry.Metric.MetricTransportedErrorTower.ofPullbackCrossOfClose cmp (fun _ => R.metric) Phi
     (R.map : R.Z → P) (fun y => (hPhi y).symm) hc₁ isOpen_univ hV' horder heps
     hepsR hepsR_small
     (fun _ _ _ _ _ _ _ => DifferentiableWithinAt.singleton)
   have hGV : ∀ y ∈ (Set.univ : Set R.Z), R.map y ∈ V := fun y _ => hUV (hmap_mem y)
-  have hG : ∀ y ∈ (Set.univ : Set R.Z), MDifferentiableAt ThreeSpaceModel ThreeSpaceModel (R.map : R.Z → P) y :=
+  have hG : ∀ y ∈ (Set.univ : Set R.Z), MDifferentiableAt Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (R.map : R.Z → P) y :=
     fun y _ => R.map.mdifferentiableAt (by decide) (by rw [R.source_eq]; trivial)
   have hF : ∀ y ∈ (Set.univ : Set R.Z),
-      MDifferentiableAt ThreeSpaceModel ThreeSpaceModel (Fmap : P → M) (R.map y) :=
+      MDifferentiableAt Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Fmap : P → M) (R.map y) :=
     fun y _ => Fmap.mdifferentiableAt (by decide) (hU_source (hmap_mem y))
-  have hcc := Geometry.Metric.MetricComparisonOn.trans hc₁ cmp hT hGV hG hF
+  have hcc := Geometry.Metric.Comparison.MetricComparisonOn.trans hc₁ cmp hT hGV hG hF
     (fun _ _ _ _ _ _ _ => DifferentiableWithinAt.singleton)
-  have hcc' := Geometry.Metric.MetricComparisonOn.mono hcc (subset_refl _) horder' (by linarith)
+  have hcc' := Geometry.Metric.Comparison.MetricComparisonOn.mono hcc (subset_refl _) horder' (by linarith)
   refine
     { Z := R.Z
       topology := R.topology
@@ -247,17 +247,17 @@ theorem roundComponent_transport_of_comparison {P : Type u} [TopologicalSpace P]
         _ ≤ 2 * R.metric.inner z v v := mul_le_mul_of_nonneg_right h2 hnn
 
 theorem canonicalAlternative_transport_round {P : Type u} [TopologicalSpace P]
-    [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P] [T2Space P] [SigmaCompactSpace P]
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-    {Dm : RealTimeInterval} {Sm : SolutionOn (I := ThreeSpaceModel) (M := P) Dm}
-    {p : P} {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+    [ChartedSpace ThreeSpace P] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P] [T2Space P] [SigmaCompactSpace P]
+    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    {Dm : RealTimeInterval} {Sm : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P) Dm}
+    {p : P} {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
     {x : M} {t : ℝ} {epsR : ℝ} {U V : Set P} {order' : ℕ} {eps C : ℝ}
     (R : RoundComponent Sm epsR p 0 U)
-    (hQ : 0 < S.scalar t x) (Fmap : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P M ∞)
+    (hQ : 0 < S.scalar t x) (Fmap : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P M ∞)
     (hconn : Fmap '' U = connectedComponent x)
-    (cmp : MetricComparisonOn
-      (fun _ => scaleMetric (I := ThreeSpaceModel) (Sm.scalar 0 p) R.Q_pos (Sm.base.metric 0))
-      (fun _ => scaleMetric (I := ThreeSpaceModel) (S.scalar t x) hQ (S.base.metric t))
+    (cmp : Geometry.Metric.Comparison.MetricComparisonOn
+      (fun _ => scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (Sm.scalar 0 p) R.Q_pos (Sm.base.metric 0))
+      (fun _ => scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (S.scalar t x) hQ (S.base.metric t))
       (Fmap : P → M) V {0} order' eps)
     (order : ℕ) (eps' : ℝ) (horderR : order ≤ ⌈epsR⁻¹⌉₊)
     (hepsR : 0 < epsR) (hepsR_small : epsR ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace order)
@@ -267,17 +267,17 @@ theorem canonicalAlternative_transport_round {P : Type u} [TopologicalSpace P]
     (hbase : Fmap p = x) (hU_source : R.map.target ⊆ Fmap.source) (hUV : R.map.target ⊆ V) :
     letI : TopologicalSpace R.Z := R.topology
     letI : ChartedSpace ThreeSpace R.Z := R.charted
-    letI : IsManifold ThreeSpaceModel ∞ R.Z := R.smooth
+    letI : IsManifold Topology.Manifold.ThreeSpaceModel ∞ R.Z := R.smooth
     letI : T2Space R.Z := R.t2
     letI : CompactSpace R.Z := R.compact
     letI : ConnectedSpace R.Z := R.connected
-    (Phi : R.Z ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ P) → (∀ y, Phi y = R.map y) →
+    (Phi : R.Z ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ P) → (∀ y, Phi y = R.map y) →
       Nonempty (CanonicalAlternative S eps' C x t (connectedComponent x)) := by
   intro Phi hPhi
   refine ⟨?_⟩
   letI : TopologicalSpace R.Z := R.topology
   letI : ChartedSpace ThreeSpace R.Z := R.charted
-  letI : IsManifold ThreeSpaceModel ∞ R.Z := R.smooth
+  letI : IsManifold Topology.Manifold.ThreeSpaceModel ∞ R.Z := R.smooth
   letI : T2Space R.Z := R.t2
   letI : CompactSpace R.Z := R.compact
   letI : ConnectedSpace R.Z := R.connected

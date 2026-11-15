@@ -31,8 +31,8 @@ theorem exists_noncompact_backwardExtension_of_not_boundedAtDistance
             (∀ i, 0 < r i) ∧
             Tendsto (fun i => (X.term (f i)).S.scalar 0 (x i)) atTop atTop ∧
             Tendsto (fun i => (X.term (f i)).S.scalar 0 (x i) * r i ^ 2) atTop atTop ∧
-            (∀ i y, metricDistance ((X.term (f i)).S.base.metric 0) (x i) y ≤ r i →
-              metricDistance ((X.term (f i)).S.base.metric 0) (X.term (f i)).basepoint y < D ∧
+            (∀ i y, Geometry.Metric.metricDistance ((X.term (f i)).S.base.metric 0) (x i) y ≤ r i →
+              Geometry.Metric.metricDistance ((X.term (f i)).S.base.metric 0) (X.term (f i)).basepoint y < D ∧
               (X.term (f i)).S.scalar 0 y ≤ 2 * (X.term (f i)).S.scalar 0 (x i)) ∧
             ∃ L : TerminalLimit ((X.reindex f hf).terminalCurvatureRescale x hQ),
               NoncompactSpace L.space.M ∧
@@ -43,7 +43,7 @@ theorem exists_noncompact_backwardExtension_of_not_boundedAtDistance
   obtain ⟨e₀, he₀, hterminal⟩ := exists_noncompact_terminalLimit_of_not_boundedAtDistance.{u} hkappa
   obtain ⟨e₁, he₁, hbackward⟩ := exists_backward_extension_of_model_curvature_bound
     (KappaSolutions.ancientKappa_modelCurvatureBoundNearBase
-      (I := ThreeSpaceModel) (by simp [ThreeSpace]) hkappa) hsigma hPhi
+      (I := Topology.Manifold.ThreeSpaceModel) (by simp [ThreeSpace]) hkappa) hsigma hPhi
   refine ⟨min e₀ e₁, lt_min he₀ he₁, fun eps heps hle X hfail => ?_⟩
   obtain ⟨D, hD, f, hf, x, r, hQ, hr, hlarge, hQr, hcontrol, L, hnoncompact, hupper⟩ :=
     hterminal eps heps (hle.trans (min_le_left _ _)) sigma hsigma Phi hPhi X hfail

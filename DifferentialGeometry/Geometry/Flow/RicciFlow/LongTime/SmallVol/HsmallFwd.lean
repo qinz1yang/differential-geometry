@@ -55,7 +55,7 @@ theorem hsmallFwd_of_wide_window_late (D : ℝ)
           0 < s → s < nr v / 50 → (v : ℝ) - s ^ 2 ≤ v' →
           s ^ 4 * normSq0S (H.stageMetric (H.activeStage v') v') w 4
             (metricRm04At (H.stageMetric (H.activeStage v') v') w) = 1 →
-          ∃ V : SpatialCanonicalWitness (H.stageMetric (H.activeStage v') v') ε C1 C2 w,
+          ∃ V : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage v') v') ε C1 C2 w,
             V.capTubeHasNeckChart ε) →
       (∀ n j, DifferentialGeometry.RicciFlow.Surgery.StageFiniteDegreeBound ((F.tower.history n).toHistory.stage j) N) →
       ∃ κ' : ℝ, 0 < κ' ∧ ∃ T : ℝ, 0 < T ∧

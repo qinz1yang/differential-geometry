@@ -55,15 +55,15 @@ theorem exists_neckRadius_finite_spherical_barrier_cover
             z ∈ connectedComponent y ∧ metricScalarAt D'.terminal.metric z = 4 * C2 * A})
           (K : {z : D'.slab.terminalRegularOpen //
             z ∈ connectedComponent y ∧ metricScalarAt D'.terminal.metric z = 4 * C2 * A} →
-              CompactDomain D'.slab.terminalRegularOpen),
+              Geometry.Neck.CompactDomain D'.slab.terminalRegularOpen),
           s.Nonempty ∧
           {z : D'.slab.terminalRegularOpen | z ∈ connectedComponent y ∧ metricScalarAt D'.terminal.metric z = 4 * C2 * A} ⊆
             ⋃ p ∈ s, interior (K p).carrier ∧
           (∀ p ∈ s, p.val ∈ interior (K p).carrier ∧ (K p).carrier ⊆ connectedComponent y ∧
             (∀ z ∈ (K p).carrier, 2 * A < metricScalarAt D'.terminal.metric z ∧
               metricScalarAt D'.terminal.metric z ≤ 8 * C2 ^ 2 * A) ∧
-            ∃ (v : D'.slab.terminalRegularOpen) (nk : SpatialNeck D'.terminal.metric η v),
-          (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Cylinder),
+            ∃ (v : D'.slab.terminalRegularOpen) (nk : Geometry.Neck.SpatialNeck D'.terminal.metric η v),
+          (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Geometry.Neck.Cylinder),
             2 * A < metricScalarAt D'.terminal.metric (nk.map z) ∧ metricScalarAt D'.terminal.metric (nk.map z) ≤ 8 * C2 ^ 2 * A) ∧
           nk.cylindricalChart.metricCloseOn D'.terminal.metric η
             {z : nk.cylindricalChart.domain | z.val.2 ∈ Icc (-101 : ℝ) 101} ∧
@@ -73,17 +73,17 @@ theorem exists_neckRadius_finite_spherical_barrier_cover
               range (fun q : Sphere 2 => nk.map (q, 3)) ∧
             Disjoint (range (fun q : Sphere 2 => nk.map (q, -3)))
               (range (fun q : Sphere 2 => nk.map (q, 3))) ∧
-            (∀ b ∈ ({-3, 3} : Set ℝ), IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q, b))) ∧
-            ∃ (cneg : SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, -3)))
-              (cpos : SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, 3))),
+            (∀ b ∈ ({-3, 3} : Set ℝ), IsSmoothEmbedding SphereModel Topology.Manifold.ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q, b))) ∧
+            ∃ (cneg : SmoothTwoSidedCollar SphereModel Topology.Manifold.ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, -3)))
+              (cpos : SmoothTwoSidedCollar SphereModel Topology.Manifold.ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, 3))),
               cneg.radius < 1 ∧ cpos.radius < 1 ∧
               (∀ q, cneg.toFun q = nk.map (q.1, -3 - (q.2 : ℝ)) ∧
                 (cneg.toFun q ∈ (K p).carrier ↔ (q.2 : ℝ) ≤ 0)) ∧
               (∀ q, cpos.toFun q = nk.map (q.1, 3 + (q.2 : ℝ)) ∧
                 (cpos.toFun q ∈ (K p).carrier ↔ (q.2 : ℝ) ≤ 0))) ∨
           (frontier (K p).carrier = range (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
-            IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
-            ∃ c : SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, 1 / 2)),
+            IsSmoothEmbedding SphereModel Topology.Manifold.ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
+            ∃ c : SmoothTwoSidedCollar SphereModel Topology.Manifold.ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, 1 / 2)),
               c.radius < 1 / 4 ∧ ∀ q,
                 c.toFun q = nk.map (q.1, 1 / 2 + (q.2 : ℝ)) ∧
                   (c.toFun q ∈ (K p).carrier ↔ (q.2 : ℝ) ≤ 0)))) ∧
@@ -132,9 +132,9 @@ theorem exists_neckRadius_spherical_region_with_exterior_alternatives_of_canonic
           let A := ((D'.parameters.delta D'.endTime * D'.parameters.neckRadius D'.endTime) ^ 2)⁻¹
           ∀ y : D'.slab.terminalRegularOpen, metricScalarAt D'.terminal.metric y ≤ A →
             ¬ IsCompact (connectedComponent y) →
-            let U := connectedComponentOpen (I := ThreeSpaceModel) y
+            let U := connectedComponentOpen (I := Topology.Manifold.ThreeSpaceModel) y
             ∃ (ι : Type u) (_ : Finite ι) (_ : Nonempty ι)
-              (v : ι → U) (neck : ∀ i, SpatialNeck (D'.terminal.metric.restrictOpen U) δ (v i))
+              (v : ι → U) (neck : ∀ i, Geometry.Neck.SpatialNeck (D'.terminal.metric.restrictOpen U) δ (v i))
               (level : ι → ℝ) (W : Set U),
               IsCompact W ∧ closure (interior W) = W ∧
               {x : U | metricScalarAt (D'.terminal.metric.restrictOpen U) x ≤ (2 * C2) * A} ⊆ interior W ∧
@@ -155,11 +155,11 @@ theorem exists_neckRadius_spherical_region_with_exterior_alternatives_of_canonic
               (∀ x ∈ frontier W, 2 * ((2 * C2) * A) < metricScalarAt (D'.terminal.metric.restrictOpen U) x) ∧
               ∀ V : Set U, W ⊆ V → ∀ x : U, x ∉ interior V →
                 (2 * C2) * A < metricScalarAt (D'.terminal.metric.restrictOpen U) x ∧
-                ∀ (p : U) (nk : SpatialNeck (D'.terminal.metric.restrictOpen U) δ p)
+                ∀ (p : U) (nk : Geometry.Neck.SpatialNeck (D'.terminal.metric.restrictOpen U) δ p)
                   (z : Sphere 2) (level : ℝ), |level| ≤ 4 → nk.map (z, level) = x →
-                  Nonempty (SpatialNeck (D'.terminal.metric.restrictOpen U) δ x) ∨
-                  ∃ K : CompactDomain U,
-                    Nonempty (CapCore K.carrier) ∧
+                  Nonempty (Geometry.Neck.SpatialNeck (D'.terminal.metric.restrictOpen U) δ x) ∨
+                  ∃ K : Geometry.Neck.CompactDomain U,
+                    Nonempty (Geometry.Neck.CapCore K.carrier) ∧
                     nk.map '' (univ ×ˢ Icc (-4 : ℝ) 4) ⊆ interior K.carrier ∧
                     (∀ w ∈ K.carrier, A < metricScalarAt (D'.terminal.metric.restrictOpen U) w ∧
                       metricScalarAt (D'.terminal.metric.restrictOpen U) x / (2 * C2) <
@@ -218,9 +218,9 @@ theorem exists_neckRadius_disjoint_spherical_region_with_exterior_alternatives_a
           let A := ((D'.parameters.delta D'.endTime * D'.parameters.neckRadius D'.endTime) ^ 2)⁻¹
           ∀ y : D'.slab.terminalRegularOpen, metricScalarAt D'.terminal.metric y ≤ A →
             ¬ IsCompact (connectedComponent y) →
-            let U := connectedComponentOpen (I := ThreeSpaceModel) y
+            let U := connectedComponentOpen (I := Topology.Manifold.ThreeSpaceModel) y
             ∃ (ι : Type u) (_ : Finite ι) (_ : Nonempty ι)
-              (v : ι → U) (neck : ∀ i, SpatialNeck (D'.terminal.metric.restrictOpen U) δ (v i))
+              (v : ι → U) (neck : ∀ i, Geometry.Neck.SpatialNeck (D'.terminal.metric.restrictOpen U) δ (v i))
               (level : ι → ℝ) (W : Set U),
               IsCompact W ∧ closure (interior W) = W ∧
               {x : U | metricScalarAt (D'.terminal.metric.restrictOpen U) x ≤ C * A} ⊆ interior W ∧
@@ -241,11 +241,11 @@ theorem exists_neckRadius_disjoint_spherical_region_with_exterior_alternatives_a
               (∀ x ∈ frontier W, 2 * (C * A) < metricScalarAt (D'.terminal.metric.restrictOpen U) x) ∧
               ∀ V : Set U, W ⊆ V → ∀ x : U, x ∉ interior V →
                 C * A < metricScalarAt (D'.terminal.metric.restrictOpen U) x ∧
-                ∀ (p : U) (nk : SpatialNeck (D'.terminal.metric.restrictOpen U) δ p)
+                ∀ (p : U) (nk : Geometry.Neck.SpatialNeck (D'.terminal.metric.restrictOpen U) δ p)
                   (z : Sphere 2) (level : ℝ), |level| ≤ 4 → nk.map (z, level) = x →
-                  Nonempty (SpatialNeck (D'.terminal.metric.restrictOpen U) δ x) ∨
-                  ∃ K : CompactDomain U,
-                    Nonempty (CapCore K.carrier) ∧
+                  Nonempty (Geometry.Neck.SpatialNeck (D'.terminal.metric.restrictOpen U) δ x) ∨
+                  ∃ K : Geometry.Neck.CompactDomain U,
+                    Nonempty (Geometry.Neck.CapCore K.carrier) ∧
                     nk.map '' (univ ×ˢ Icc (-4 : ℝ) 4) ⊆ interior K.carrier ∧
                     (∀ w ∈ K.carrier, A < metricScalarAt (D'.terminal.metric.restrictOpen U) w ∧
                       metricScalarAt (D'.terminal.metric.restrictOpen U) x / C <
@@ -284,9 +284,9 @@ theorem exists_neckRadius_disjoint_spherical_region_with_exterior_alternatives :
           let A := ((D'.parameters.delta D'.endTime * D'.parameters.neckRadius D'.endTime) ^ 2)⁻¹
           ∀ y : D'.slab.terminalRegularOpen, metricScalarAt D'.terminal.metric y ≤ A →
             ¬ IsCompact (connectedComponent y) →
-            let U := connectedComponentOpen (I := ThreeSpaceModel) y
+            let U := connectedComponentOpen (I := Topology.Manifold.ThreeSpaceModel) y
             ∃ (ι : Type u) (_ : Finite ι) (_ : Nonempty ι)
-              (v : ι → U) (neck : ∀ i, SpatialNeck (D'.terminal.metric.restrictOpen U) δ (v i))
+              (v : ι → U) (neck : ∀ i, Geometry.Neck.SpatialNeck (D'.terminal.metric.restrictOpen U) δ (v i))
               (level : ι → ℝ) (W : Set U),
               IsCompact W ∧ closure (interior W) = W ∧
               {x : U | metricScalarAt (D'.terminal.metric.restrictOpen U) x ≤ C * A} ⊆ interior W ∧
@@ -307,11 +307,11 @@ theorem exists_neckRadius_disjoint_spherical_region_with_exterior_alternatives :
               (∀ x ∈ frontier W, 2 * (C * A) < metricScalarAt (D'.terminal.metric.restrictOpen U) x) ∧
               ∀ V : Set U, W ⊆ V → ∀ x : U, x ∉ interior V →
                 C * A < metricScalarAt (D'.terminal.metric.restrictOpen U) x ∧
-                ∀ (p : U) (nk : SpatialNeck (D'.terminal.metric.restrictOpen U) δ p)
+                ∀ (p : U) (nk : Geometry.Neck.SpatialNeck (D'.terminal.metric.restrictOpen U) δ p)
                   (z : Sphere 2) (level : ℝ), |level| ≤ 4 → nk.map (z, level) = x →
-                  Nonempty (SpatialNeck (D'.terminal.metric.restrictOpen U) δ x) ∨
-                  ∃ K : CompactDomain U,
-                    Nonempty (CapCore K.carrier) ∧
+                  Nonempty (Geometry.Neck.SpatialNeck (D'.terminal.metric.restrictOpen U) δ x) ∨
+                  ∃ K : Geometry.Neck.CompactDomain U,
+                    Nonempty (Geometry.Neck.CapCore K.carrier) ∧
                     nk.map '' (univ ×ˢ Icc (-4 : ℝ) 4) ⊆ interior K.carrier ∧
                     (∀ w ∈ K.carrier, A < metricScalarAt (D'.terminal.metric.restrictOpen U) w ∧
                       metricScalarAt (D'.terminal.metric.restrictOpen U) x / C <

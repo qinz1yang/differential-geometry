@@ -102,7 +102,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
 
 theorem WindowedModelWitness.exists_toRestrictOpen_orientation
     {U : TopologicalSpace.Opens M} [SigmaCompactSpace U] [PreconnectedSpace U]
@@ -110,12 +110,12 @@ theorem WindowedModelWitness.exists_toRestrictOpen_orientation
     (hU : W.embedding '' riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
       (modelRadius eps + 1) ⊆ (U : Set M))
     (o : TangentOrientationSection M) (oN : TangentOrientationSection W.model.M)
-    (hO : ∀ y ∈ W.embedding.source, ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y),
+    (hO : ∀ y ∈ W.embedding.source, ∃ hf : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y),
       PreservesTangentOrientationAt oN o W.embedding y hf)
     (oU : TangentOrientationSection U) :
     ∃ oN' : TangentOrientationSection W.model.M,
       ∀ y ∈ (W.toRestrictOpen hU).embedding.source,
-        ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel (W.toRestrictOpen hU).embedding y),
+        ∃ hf : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (W.toRestrictOpen hU).embedding y),
           PreservesTangentOrientationAt oN' oU (W.toRestrictOpen hU).embedding y hf :=
   exists_preserves_of_preconnected (o.restrictOpen U) oU oN _ _
     (W.toRestrictOpen_preservesTangentOrientationAt hU o oN hO)

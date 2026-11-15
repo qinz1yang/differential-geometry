@@ -153,7 +153,7 @@ theorem tensorL2Inner_zero_zero_eq_integral_scalar0_mul
   exact tensorInnerPointwise_smooth_zero_zero (I := I) (M := M) g S T x
 
 abbrev TensorEigenIdx00 (g : SmoothRiemannianMetric I M) :=
-  Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 0
+  Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0
 
 theorem eigenvectorSmooth00_eq_basis
     (g : SmoothRiemannianMetric I M) (j : TensorEigenIdx00 g) :

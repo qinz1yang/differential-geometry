@@ -100,23 +100,23 @@ theorem RealizedFiniteHorn.exists_marked_original_source_local_distance_cone
       let scaled := scaleMetric (metricScalarAt H.metric (ray.point (d (N + n)))) (hQ n) H.metric
       let ball := riemannianClosedBallOf scaled (ray.point (d (N + n))) R
       ball ⊆ (H.maps (j i)).source ∧
-      Nonempty (MetricComparisonOn (fun _ => scaled)
+      Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => scaled)
         (fun _ => scaleMetric (metricScalarAt H.metric (ray.point (d (N + n)))) (hQ n)
           ((X.term (H.subseq (j i))).S.base.metric 0)) (H.maps (j i)) ball {0} i
             (1 / ((i : ℝ) + 2))))
-    {Q : Type v} [TopologicalSpace Q] [ChartedSpace ThreeSpace Q] [IsManifold ThreeSpaceModel ∞ Q]
+    {Q : Type v} [TopologicalSpace Q] [ChartedSpace ThreeSpace Q] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ Q]
     [T2Space Q] [SigmaCompactSpace Q]
-    (g : SmoothRiemannianMetric ThreeSpaceModel Q) (V U : TopologicalSpace.Opens Q)
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel Q) (V U : TopologicalSpace.Opens Q)
     (hVU : V ≤ U) (q : Q) (hq : q ∈ V)
-    (f : ∀ k, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Q (X.term (H.subseq (j (psi (nseq k))))).M ∞)
-    (G : ℕ → SmoothRiemannianMetric ThreeSpaceModel U)
+    (f : ∀ k, PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Q (X.term (H.subseq (j (psi (nseq k))))).M ∞)
+    (G : ℕ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel U)
     (hG : MetricCInfConvergenceOnCompacts G (g.restrictOpen U) (g.restrictOpen U))
     (hsource : ∀ᶠ k in atTop, (U : Set Q) ⊆ (f k).source)
-    (hmetric : ∀ᶠ k in atTop, ∀ (x : U) (v w : TangentSpace ThreeSpaceModel x),
+    (hmetric : ∀ᶠ k in atTop, ∀ (x : U) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
       (G k).inner x v w =
         (scaleMetric (metricScalarAt H.metric (ray.point (d (N + nseq k)))) (hQ (nseq k))
           ((X.term (H.subseq (j (psi (nseq k))))).S.base.metric 0)).inner (f k x)
-            (mfderiv ThreeSpaceModel ThreeSpaceModel (f k) x v) (mfderiv ThreeSpaceModel ThreeSpaceModel (f k) x w))
+            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (f k) x v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (f k) x w))
     (hbase : ∀ k, f k q = H.maps (j (psi (nseq k))) (ray.point (d (N + nseq k))))
  :
     ∃ e : OpenPartialHomeomorph V (ℝ × UniformSpace.Completion angles.quotient),

@@ -22,23 +22,23 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 theorem LocalCap.exists_windowed_transport_tolerance
-    {P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval}
+    {P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval}
     [PreconnectedSpace P.M] {alpha : ℝ} {U : Set P.M}
-    (L : LocalCap P.S (neckModelTolerance alpha) P.basepoint 0 U)
+    (L : LocalCap P.S (Geometry.Neck.neckModelTolerance alpha) P.basepoint 0 U)
     (ha : 0 < alpha) (hsmall : alpha < 1 / 32)
     (hfar : ∀ y ∈ L.tube,
-      20000 ≤ metricDistance (P.S.base.metric 0) P.basepoint y) :
+      20000 ≤ Geometry.Metric.metricDistance (P.S.base.metric 0) P.basepoint y) :
     ∃ delta₀ : ℝ, 0 < delta₀ ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
         (delta kappa C : ℝ) (x : M) (t : ℝ)
         (W : WindowedModelWitness delta kappa S x t), delta ≤ delta₀ →
         IsSolutionOn S → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
         ∀ hmodel : W.model = P,
           Nonempty (CanonicalAlternative S (2 * alpha) C x t
             (W.embedding '' (hmodel.symm ▸ U))) := by
-  let _ : LocallyCompactSpace P.M := Manifold.locallyCompact_of_finiteDimensional ThreeSpaceModel
+  let _ : LocallyCompactSpace P.M := Manifold.locallyCompact_of_finiteDimensional Topology.Manifold.ThreeSpaceModel
   let _ : RegularSpace P.M := inferInstance
   let _ : PseudoMetricSpace P.M := (P.S.base.metric 0).toPseudoMetricSpace
   have htube : IsCompact L.tube := by
@@ -73,6 +73,6 @@ theorem LocalCap.exists_windowed_transport_tolerance
     linarith
   obtain ⟨necks, hmap⟩ := hd M D S delta kappa x t W hdd hS hreg rfl
   exact W.canonicalAlternative_cap_of_transported_necks L hd4 hrho.le hbuffer houter
-    ((neckModelTolerance_le alpha).trans (by linarith)) (by linarith) necks hmap hfar
+    ((Geometry.Neck.neckModelTolerance_le alpha).trans (by linarith)) (by linarith) necks hmap hfar
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

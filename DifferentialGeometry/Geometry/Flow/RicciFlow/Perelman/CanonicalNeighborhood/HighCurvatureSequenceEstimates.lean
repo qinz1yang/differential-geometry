@@ -24,11 +24,11 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
 
 theorem high_curvature_interval_eventually_contains_closed_window
     {T theta : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (x : ℕ → M) (t : ℕ → ℝ) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
     (htheta : 0 < theta) (htlower : ∀ᶠ i in atTop, theta ≤ t i)
@@ -69,11 +69,11 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M]
 
 theorem highCurvatureFlowSequence_curvDerivNorm_eventually_le_on_closed_window
     {T theta : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
@@ -83,7 +83,7 @@ theorem highCurvatureFlowSequence_curvDerivNorm_eventually_le_on_closed_window
     (hscalar : Tendsto (fun i => S.scalar (t i) (x i)) atTop atTop) (A : ℝ) :
     ∀ᶠ i in atTop, ∀ m : ℕ, ∀ s ∈ Icc (-A) 0,
       ∀ y : ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term i).M,
-        curvDerivNorm (I := ThreeSpaceModel) m
+        curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m
           (((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term i).S.base.metric s) y ≤
           shiLocalUniformBound 3 m 16 4 * 16 := by
   have hbound := highCurvatureFlowSequence_rmNormSq_eventually_le_of_past_scalar_maximum
@@ -101,18 +101,18 @@ theorem highCurvatureFlowSequence_curvDerivNorm_eventually_le_on_closed_window
     intro r hr
     exact hwi.2 ⟨by linarith [hs.1, hr.1], hr.2.trans_le hs.2⟩
   have hball : IsCompact {z : F.M |
-      riemannianEDistOf (I := ThreeSpaceModel) (F.S.base.metric (s - 1)) y z ≤
+      riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) (F.S.base.metric (s - 1)) y z ≤
         ENNReal.ofReal (4 / Real.sqrt 16)} := by
     exact RiemannianMetricComplete.closedEBall_isCompact
       (RiemannianMetricComplete.of_compact (F.S.base.metric (s - 1))) y _
   have hcurv : ∀ r ∈ Icc (s - 1) s, ∀ z : F.M,
-      riemannianEDistOf (I := ThreeSpaceModel) (F.S.base.metric (s - 1)) y z ≤
+      riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) (F.S.base.metric (s - 1)) y z ≤
         ENNReal.ofReal (4 / Real.sqrt 16) →
-      curvDerivNormSq (I := ThreeSpaceModel) 0 (F.S.base.metric r) z ≤ (16 : ℝ) ^ 2 := by
+      curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 (F.S.base.metric r) z ≤ (16 : ℝ) ^ 2 := by
     intro r hr z _
     change F.rmNormSq r z ≤ (16 : ℝ) ^ 2
     exact (hi r (hcarrier hr) z).trans (by norm_num)
-  have hcenter : riemannianEDistOf (I := ThreeSpaceModel) (F.S.base.metric (s - 1)) y y ≤
+  have hcenter : riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) (F.S.base.metric (s - 1)) y y ≤
       ENNReal.ofReal (4 / (2 * Real.sqrt 16)) := by
     rw [riemannianEDistOf_self]
     exact zero_le
@@ -145,9 +145,9 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem exists_highCurvatureFlowSequence_mixedCurvatureNorm_bound_on_closed_window (p q : ℕ) :
     ∃ C : ℝ, 0 < C ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M]
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M]
         {T theta : ℝ} (hT : 0 < T)
-        (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+        (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
         (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
         (htmem : ∀ i, t i ∈ Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
         (hpos : ∀ i, 0 < S.scalar (t i) (x i)),
@@ -173,19 +173,19 @@ theorem exists_highCurvatureFlowSequence_mixedCurvatureNorm_bound_on_closed_wind
     hT S x t htpos hpos htheta htlower hscalar (A + 2)
   filter_upwards [hspatial, hwindow] with i hi hwi s hs y
   let F := (highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term i
-  let : IsManifold ThreeSpaceModel 1 F.M := IsManifold.of_le (n := ∞) (by decide)
-  let : IsManifold ThreeSpaceModel 2 F.M := IsManifold.of_le (n := ∞) (by decide)
+  let : IsManifold Topology.Manifold.ThreeSpaceModel 1 F.M := IsManifold.of_le (n := ∞) (by decide)
+  let : IsManifold Topology.Manifold.ThreeSpaceModel 2 F.M := IsManifold.of_le (n := ∞) (by decide)
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  have hdim : Module.finrank ℝ (TangentSpace ThreeSpaceModel y) = 3 := by
+  have hdim : Module.finrank ℝ (TangentSpace Topology.Manifold.ThreeSpaceModel y) = 3 := by
     change Module.finrank ℝ ThreeSpace = 3
     simp [ThreeSpace]
-  obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := ThreeSpaceModel) (F.S.base.metric s) y hdim
+  obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := Topology.Manifold.ThreeSpaceModel) (F.S.base.metric s) y hdim
   have hON : ∀ j k, (F.S.base.metric s).inner y (basis j) (basis k) =
       if j = k then 1 else 0 := horth
   have hactual : DifferentiableWithinAt ℝ
       (fun r => mixedCurvatureTensor F.S p q r y)
         (highCurvatureInterval hT S x t htpos hpos i).carrier s ∧
-      ∀ slots, component0S (I := ThreeSpaceModel) basis (mixedCurvatureTensor F.S p q s y) slots =
+      ∀ slots, component0S (I := Topology.Manifold.ThreeSpaceModel) basis (mixedCurvatureTensor F.S p q s y) slots =
         MvPolynomial.eval (curvatureJetPolynomialValues F.S (p + 2 * q) s basis) (P q slots) := by
     rcases lt_or_eq_of_le hs.2 with hsneg | rfl
     · have hsr : s ∈ (highCurvatureInterval hT S x t htpos hpos i).regular :=
@@ -228,9 +228,9 @@ theorem exists_highCurvatureFlowSequence_mixedCurvatureNorm_bound_through_order_
     (N : ℕ) :
     ∃ C : ℝ, 0 < C ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M]
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M]
         {T theta : ℝ} (hT : 0 < T)
-        (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+        (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
         (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
         (htmem : ∀ i, t i ∈ Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
         (hpos : ∀ i, 0 < S.scalar (t i) (x i)),
@@ -295,9 +295,9 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 theorem highCurvatureFlowSequence_metricNoncollapsed
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
     {T kappa radius : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))

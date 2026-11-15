@@ -120,7 +120,7 @@ theorem localized_left_bad_sequence {T : ℕ → Type u} {X : ∀ n, T n → Typ
 
 namespace ObservedHistory
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
 theorem scaled_left_bad_of_stage_class {Kh : ℕ → ObservedHistory.{u}}
     {eps C1 C2 : ℝ} {Ctime : ℝ≥0} {i : ∀ n, Fin (Kh n).eventCount} {pp : ℕ → CutoffParameters}

@@ -21,7 +21,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
 theorem RetainedCoreHistory.hbound (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {q : ℝ}
     (hfin : K.time (Fin.last K.eventCount) < K.horizon)

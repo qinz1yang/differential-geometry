@@ -94,7 +94,7 @@ omit [BoundarylessManifold I M] in
 theorem tensorL2Inner_eq_tsum_l2Coeff_cross
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (A B : SmoothCcTensor g₀ 0 s) :
     tensorL2Inner (I := I) (M := M) g₀ 0 s A.toFun B.toFun =
-      ∑' i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+      ∑' i : Parabolic.TensorSpectral.TensorEigenIdx
           (I := I) (M := M) g₀ 0 s,
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 s)
@@ -123,7 +123,7 @@ theorem tensorL2Inner_eq_tsum_l2Coeff_cross
 private theorem rawConnLapIter_l2NormSq_eq_tsum
     (g₀ : SmoothRiemannianMetric I M) (s t : ℕ) (S : SmoothCcTensor g₀ 0 s) :
     ‖SmoothCcTensor.toL2 (rawTensorConnLapIter (I := I) g₀ 0 s t S)‖ ^ 2 =
-      ∑' m : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+      ∑' m : Parabolic.TensorSpectral.TensorEigenIdx
           (I := I) (M := M) g₀ 0 s,
         (TensorEigenIdx.lambda (I := I) (M := M) m) ^ (2 * t) *
           (tensorL2Coeff (I := I) (M := M)
@@ -144,7 +144,7 @@ private theorem covGrad_rawConnLapIter_l2NormSq_eq_tsum
     (g₀ : SmoothRiemannianMetric I M) (s i : ℕ) (S : SmoothCcTensor g₀ 0 s) :
     ‖covGrad (I := I) (M := M) g₀ 0 s
         (rawTensorConnLapIter (I := I) g₀ 0 s i S)‖ ^ 2 =
-      ∑' m : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+      ∑' m : Parabolic.TensorSpectral.TensorEigenIdx
           (I := I) (M := M) g₀ 0 s,
         (TensorEigenIdx.lambda (I := I) (M := M) m) ^ (2 * i + 1) *
           (tensorL2Coeff (I := I) (M := M)
@@ -182,7 +182,7 @@ private theorem covGrad_rawConnLapIter_l2NormSq_eq_tsum
 
 private theorem spectralModeMass_succ_le_smoothCcToTensorHs_succ_normSq
     (g₀ : SmoothRiemannianMetric I M) (n : ℕ) (u : SmoothCcTensor g₀ 0 2) :
-    ∑' m : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    ∑' m : Parabolic.TensorSpectral.TensorEigenIdx
         (I := I) (M := M) g₀ 0 2,
         (TensorEigenIdx.lambda (I := I) (M := M) m) ^ (n + 1) *
           (tensorL2Coeff (I := I) (M := M)
@@ -196,7 +196,7 @@ private theorem spectralModeMass_succ_le_smoothCcToTensorHs_succ_normSq
       ccSpectralEmbed (I := I) (M := M) g₀ (((n : ℕ) : ℝ) + 1) u :=
     TensorHs.ext (funext (fun i => rfl))
   rw [hembed_eq, ccSpectralEmbed_norm_sq_eq_tsum]
-  have hweight_eq : ∀ m : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+  have hweight_eq : ∀ m : Parabolic.TensorSpectral.TensorEigenIdx
         (I := I) (M := M) g₀ 0 2,
       tensorSobolevWeight (I := I) (M := M) m (((n : ℕ) : ℝ) + 1) =
         (1 + TensorEigenIdx.lambda (I := I) (M := M) m) ^ (n + 1) := by
@@ -204,13 +204,13 @@ private theorem spectralModeMass_succ_le_smoothCcToTensorHs_succ_normSq
     unfold tensorSobolevWeight
     rw [show ((n : ℕ) : ℝ) + 1 = ((n + 1 : ℕ) : ℝ) by push_cast; ring, Real.rpow_natCast]
   have hRHS_summable : Summable
-      (fun m : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+      (fun m : Parabolic.TensorSpectral.TensorEigenIdx
           (I := I) (M := M) g₀ 0 2 =>
         tensorSobolevWeight (I := I) (M := M) m (((n : ℕ) : ℝ) + 1) *
           (tensorL2Coeff (I := I) (M := M) h_compact (SmoothCcTensor.toL2 u) m) ^ 2) :=
     (ccSpectralEmbed (I := I) (M := M) g₀ (((n : ℕ) : ℝ) + 1) u).weighted_summable
   have hLHS_summable : Summable
-      (fun m : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+      (fun m : Parabolic.TensorSpectral.TensorEigenIdx
           (I := I) (M := M) g₀ 0 2 =>
         (TensorEigenIdx.lambda (I := I) (M := M) m) ^ (n + 1) *
           (tensorL2Coeff (I := I) (M := M) h_compact (SmoothCcTensor.toL2 u) m) ^ 2) := by
@@ -302,7 +302,7 @@ private theorem cc_raw_hs_le
 private theorem cc_mass_le
     (g₀ : SmoothRiemannianMetric I M) (s n : ℕ)
     (u : SmoothCcTensor g₀ 0 s) :
-    (∑' m : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    (∑' m : Parabolic.TensorSpectral.TensorEigenIdx
         (I := I) (M := M) g₀ 0 s,
       TensorEigenIdx.lambda (I := I) (M := M) m ^ (n + 1) *
         tensorL2Coeff (I := I) (M := M)
@@ -1238,7 +1238,7 @@ private theorem iteratedCovGrad_l2NormSq_succ_le_rawConnLap_base_add_lower
 private theorem spectralModeMass_base0
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (u : SmoothCcTensor g₀ 0 s) :
     ‖SmoothCcTensor.toL2 (iteratedCovGrad (I := I) g₀ 0 s (0 + 1) u)‖ ^ 2 =
-      ∑' m : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+      ∑' m : Parabolic.TensorSpectral.TensorEigenIdx
           (I := I) (M := M) g₀ 0 s,
         (TensorEigenIdx.lambda (I := I) (M := M) m) ^ (0 + 1) *
           (tensorL2Coeff (I := I) (M := M)
@@ -1256,7 +1256,7 @@ private theorem spectralModeMass_base0
 private theorem spectralModeMass_base1
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (u : SmoothCcTensor g₀ 0 s),
       ‖SmoothCcTensor.toL2 (iteratedCovGrad (I := I) g₀ 0 s (1 + 1) u)‖ ^ 2 ≤
-        (∑' m : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+        (∑' m : Parabolic.TensorSpectral.TensorEigenIdx
             (I := I) (M := M) g₀ 0 s,
           (TensorEigenIdx.lambda (I := I) (M := M) m) ^ (1 + 1) *
             (tensorL2Coeff (I := I) (M := M)
@@ -1273,7 +1273,7 @@ private theorem spectralModeMass_base1
   have hbase0 :
       ‖SmoothCcTensor.toL2 (iteratedCovGrad (I := I) g₀ 0 s 0
           (rawTensorConnLapSmooth (I := I) g₀ 0 s u))‖ ^ 2 =
-        ∑' m : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+        ∑' m : Parabolic.TensorSpectral.TensorEigenIdx
             (I := I) (M := M) g₀ 0 s,
           (TensorEigenIdx.lambda (I := I) (M := M) m) ^ (1 + 1) *
             (tensorL2Coeff (I := I) (M := M)
@@ -1302,13 +1302,13 @@ private theorem spectralModeMass_base1
   calc ‖SmoothCcTensor.toL2 (iteratedCovGrad (I := I) g₀ 0 s (1 + 1) u)‖ ^ 2
       ≤ ‖SmoothCcTensor.toL2 (iteratedCovGrad (I := I) g₀ 0 s 0
           (rawTensorConnLapSmooth (I := I) g₀ 0 s u))‖ ^ 2 + Cstep * SUM ^ 2 := hS
-    _ = (∑' m : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    _ = (∑' m : Parabolic.TensorSpectral.TensorEigenIdx
             (I := I) (M := M) g₀ 0 s,
           (TensorEigenIdx.lambda (I := I) (M := M) m) ^ (1 + 1) *
             (tensorL2Coeff (I := I) (M := M)
                 (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 s)
                 (SmoothCcTensor.toL2 u) m) ^ 2) + Cstep * SUM ^ 2 := by rw [hbase0]
-    _ ≤ (∑' m : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    _ ≤ (∑' m : Parabolic.TensorSpectral.TensorEigenIdx
             (I := I) (M := M) g₀ 0 s,
           (TensorEigenIdx.lambda (I := I) (M := M) m) ^ (1 + 1) *
             (tensorL2Coeff (I := I) (M := M)
@@ -1321,7 +1321,7 @@ private theorem exists_iteratedCovGrad_l2NormSq_le_spectralModeMass_succ_add_low
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (u : SmoothCcTensor g₀ 0 s),
         ‖SmoothCcTensor.toL2 (iteratedCovGrad (I := I) g₀ 0 s (n + 1) u)‖ ^ 2 ≤
-          (∑' m : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+          (∑' m : Parabolic.TensorSpectral.TensorEigenIdx
               (I := I) (M := M) g₀ 0 s,
             (TensorEigenIdx.lambda (I := I) (M := M) m) ^ (n + 1) *
               (tensorL2Coeff (I := I) (M := M)
@@ -1352,13 +1352,13 @@ private theorem exists_iteratedCovGrad_l2NormSq_le_spectralModeMass_succ_add_low
       have hLHSidx : (N + 1 + 2) = (N + 2 + 1) := by ring
       rw [hLHSidx] at hS
       have hTopShift :
-          (∑' m : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+          (∑' m : Parabolic.TensorSpectral.TensorEigenIdx
               (I := I) (M := M) g₀ 0 s,
             (TensorEigenIdx.lambda (I := I) (M := M) m) ^ (N + 1) *
               (tensorL2Coeff (I := I) (M := M)
                   (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 s)
                   (SmoothCcTensor.toL2 (rawTensorConnLapSmooth (I := I) g₀ 0 s u)) m) ^ 2) =
-            ∑' m : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+            ∑' m : Parabolic.TensorSpectral.TensorEigenIdx
                 (I := I) (M := M) g₀ 0 s,
               (TensorEigenIdx.lambda (I := I) (M := M) m) ^ (N + 2 + 1) *
                 (tensorL2Coeff (I := I) (M := M)
@@ -1379,7 +1379,7 @@ private theorem exists_iteratedCovGrad_l2NormSq_le_spectralModeMass_succ_add_low
       rw [hHidx] at hHsh
       set A := ‖SmoothCcTensor.toL2 (iteratedCovGrad (I := I) g₀ 0 s (N + 1)
           (rawTensorConnLapSmooth (I := I) g₀ 0 s u))‖ ^ 2 with hA
-      set TOPg := ∑' m : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+      set TOPg := ∑' m : Parabolic.TensorSpectral.TensorEigenIdx
             (I := I) (M := M) g₀ 0 s,
           (TensorEigenIdx.lambda (I := I) (M := M) m) ^ (N + 2 + 1) *
             (tensorL2Coeff (I := I) (M := M)
@@ -1430,7 +1430,7 @@ theorem cc_dirichlet_gap
     (I := I) (M := M) g₀ s n u
   have hbound := hC u
   calc ‖SmoothCcTensor.toL2 (iteratedCovGrad (I := I) g₀ 0 s (n + 1) u)‖ ^ 2
-      ≤ (∑' m : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+      ≤ (∑' m : Parabolic.TensorSpectral.TensorEigenIdx
             (I := I) (M := M) g₀ 0 s,
           (TensorEigenIdx.lambda (I := I) (M := M) m) ^ (n + 1) *
             (tensorL2Coeff (I := I) (M := M)

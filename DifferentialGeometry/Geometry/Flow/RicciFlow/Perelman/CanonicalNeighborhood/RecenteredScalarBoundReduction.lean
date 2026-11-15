@@ -73,7 +73,7 @@ def RecenteredSourceBound (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in Filter.atTop,
         ∀ s ∈ Set.Icc (-(X.depth i / 2)) 0, ∀ z y : (X.term i).M,
           (X.term i).S.scalar s z ≤ A →
-          metricDistance ((X.term i).S.base.metric s) z y ≤ D →
+          Geometry.Metric.metricDistance ((X.term i).S.base.metric s) z y ≤ D →
             (X.term i).S.scalar s y ≤ C
 
 theorem recentered_source_bound_of_canonical_beyondRadius {kappa sigma c : ℝ} {Phi : ℝ → ℝ}
@@ -119,37 +119,37 @@ theorem metricDistance_slice_transfer {eps kappa sigma : ℝ} {Phi : ℝ → ℝ
     {J : RealTimeInterval} (B : BackwardExtension L J) {s : ℝ} (hs : s ∈ J.carrier)
     {eps₀ rho : ℝ} (he₀ : 0 < eps₀) (he₁ : eps₀ ≤ 1 / 2) (hrho : 0 ≤ rho)
     {z y : L.space.M}
-    (hd : metricDistance (B.solution.base.metric s) z y ≤ rho) :
+    (hd : Geometry.Metric.metricDistance (B.solution.base.metric s) z y ≤ rho) :
     ∀ᶠ i in Filter.atTop,
-      metricDistance ((X.term (L.subseq (B.subseq i))).S.base.metric s)
+      Geometry.Metric.metricDistance ((X.term (L.subseq (B.subseq i))).S.base.metric s)
           (L.maps.partialDiffeomorph (B.subseq i) z)
           (L.maps.partialDiffeomorph (B.subseq i) y) ≤
         Real.sqrt (1 + eps₀) * rho := by
   have hR : 0 < 12 * (rho + 1) := by linarith only [hrho]
-  have hrs : RiemannianMetricComplete (I := ThreeSpaceModel) (B.solution.base.metric s) :=
+  have hrs : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (B.solution.base.metric s) :=
     ⟨MetricComplete.complete { L.space with metric := B.solution.base.metric s }
       (B.complete s hs)⟩
   have hK : IsCompact
-      (riemannianClosedBallOf (I := ThreeSpaceModel) (B.solution.base.metric s) z (12 * (rho + 1))) :=
+      (riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (B.solution.base.metric s) z (12 * (rho + 1))) :=
     RiemannianMetricComplete.closedEBall_isCompact hrs z (12 * (rho + 1))
   obtain ⟨N, hN⟩ := Filter.eventually_atTop.mp
-    (B.convergence (riemannianClosedBallOf (I := ThreeSpaceModel) (B.solution.base.metric s) z
+    (B.convergence (riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (B.solution.base.metric s) z
         (12 * (rho + 1))) hK s s le_rfl
       (by simpa only [Set.Icc_self, Set.singleton_subset_iff] using hs) 4 eps₀ he₀)
   filter_upwards [Filter.eventually_ge_atTop N] with i hi
   obtain ⟨-, hsrc, hne⟩ := hN i hi
   obtain ⟨C⟩ := hne
-  have hequiv : ∀ y' ∈ riemannianClosedBallOf (I := ThreeSpaceModel) (B.solution.base.metric s) z
-      (12 * (rho + 1)), ∀ v : TangentSpace ThreeSpaceModel y',
+  have hequiv : ∀ y' ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (B.solution.base.metric s) z
+      (12 * (rho + 1)), ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y',
       (1 - eps₀) * (B.solution.base.metric s).inner y' v v ≤
           ((X.term (L.subseq (B.subseq i))).S.base.metric s).inner
             (L.maps.partialDiffeomorph (B.subseq i) y')
-            (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq i)) y' v)
-            (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq i)) y' v) ∧
+            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq i)) y' v)
+            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq i)) y' v) ∧
         ((X.term (L.subseq (B.subseq i))).S.base.metric s).inner
             (L.maps.partialDiffeomorph (B.subseq i) y')
-            (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq i)) y' v)
-            (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq i)) y' v) ≤
+            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq i)) y' v)
+            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq i)) y' v) ≤
           (1 + eps₀) * (B.solution.base.metric s).inner y' v v := by
     intro y' hy' v
     have heq := C.pullback_eq s y' hy' (fun _ => v)
@@ -174,12 +174,12 @@ theorem metricDistance_slice_transfer {eps kappa sigma : ℝ} {Phi : ℝ → ℝ
       mul_le_mul_of_nonneg_right h2 hR.le
     linarith only [hL, hRu, hrho]
   have : PreconnectedSpace L.space.M := L.connected.toPreconnectedSpace
-  have hfin : riemannianEDistOf (I := ThreeSpaceModel) (B.solution.base.metric s) z y ≠ ⊤ :=
-    riemannianEDistOf_ne_top (I := ThreeSpaceModel) (B.solution.base.metric s) z y
-  have hymem : y ∈ riemannianClosedBallOf (I := ThreeSpaceModel) (B.solution.base.metric s) z rho :=
+  have hfin : riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) (B.solution.base.metric s) z y ≠ ⊤ :=
+    riemannianEDistOf_ne_top (I := Topology.Manifold.ThreeSpaceModel) (B.solution.base.metric s) z y
+  have hymem : y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (B.solution.base.metric s) z rho :=
     (ENNReal.le_ofReal_iff_toReal_le hfin hrho).mpr hd
-  have hzmem : z ∈ riemannianClosedBallOf (I := ThreeSpaceModel) (B.solution.base.metric s) z rho :=
-    (ENNReal.le_ofReal_iff_toReal_le (riemannianEDistOf_ne_top (I := ThreeSpaceModel)
+  have hzmem : z ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (B.solution.base.metric s) z rho :=
+    (ENNReal.le_ofReal_iff_toReal_le (riemannianEDistOf_ne_top (I := Topology.Manifold.ThreeSpaceModel)
       (B.solution.base.metric s) z z) hrho).mpr (by rw [riemannianEDistOf_self]; simpa using hrho)
   have hmain := (Geometry.Comparison.crossModel_toReal_transfer (h := B.solution.base.metric s)
     (g := (X.term (L.subseq (B.subseq i))).S.base.metric s)
@@ -197,7 +197,7 @@ theorem uniform_moving_slice_propagation_of_recenteredSourceBound_and_scalarTran
           (J : RealTimeInterval) (B : BackwardExtension L J),
           ∀ s ∈ J.carrier, ∀ z y : L.space.M,
             B.solution.scalar s z ≤ A →
-            metricDistance (B.solution.base.metric s) z y ≤ D →
+            Geometry.Metric.metricDistance (B.solution.base.metric s) z y ≤ D →
               B.solution.scalar s y ≤ C := by
   obtain ⟨e₁, he₁, hsrc⟩ := hsrc
   obtain ⟨e₂, he₂, htr⟩ := htr
@@ -246,7 +246,7 @@ theorem uniform_moving_slice_propagation_of_recenteredSourceBound_and_scalarTran
         (L.maps.partialDiffeomorph (B.subseq N) z) ≤ B.solution.scalar s z + eta := by
       linarith [(abs_le.mp hzabs).1]
     linarith
-  have hsrcd : metricDistance ((X.term (L.subseq (B.subseq N))).S.base.metric s)
+  have hsrcd : Geometry.Metric.metricDistance ((X.term (L.subseq (B.subseq N))).S.base.metric s)
       (L.maps.partialDiffeomorph (B.subseq N) z)
       (L.maps.partialDiffeomorph (B.subseq N) y) ≤ D + 1 :=
     le_trans hdist hsq
@@ -270,7 +270,7 @@ theorem uniform_moving_slice_propagation_of_canonical_beyondRadius_and_scalarTra
           (J : RealTimeInterval) (B : BackwardExtension L J),
           ∀ s ∈ J.carrier, ∀ z y : L.space.M,
             B.solution.scalar s z ≤ A →
-            metricDistance (B.solution.base.metric s) z y ≤ D →
+            Geometry.Metric.metricDistance (B.solution.base.metric s) z y ≤ D →
               B.solution.scalar s y ≤ C :=
   uniform_moving_slice_propagation_of_recenteredSourceBound_and_scalarTransfer
     (recentered_source_bound_of_canonical_beyondRadius hsigma hPhi hc hlocal hfar) htr

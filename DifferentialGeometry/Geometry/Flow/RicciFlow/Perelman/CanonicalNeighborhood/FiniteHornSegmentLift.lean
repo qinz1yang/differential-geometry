@@ -16,10 +16,10 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold ThreeSpaceModel ∞ W]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_lift_completion_segment
-    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) (i : ℕ)
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) (i : ℕ)
     {r : ℝ} (hr : 0 < r) (x : W)
     (f : Icc (0 : ℝ) 1 → UniformSpace.Completion W)
     (hf0 : f ⟨0, by norm_num⟩ = H.endpoint) (hf1 : f ⟨1, by norm_num⟩ = x)
@@ -43,7 +43,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_lift_com
 variable [SigmaCompactSpace W]
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_completion_segment_eq_endRay
-    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) :
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) :
     ∃ d : ℝ, 0 < d ∧ ∀ a : DifferentialGeometry.Geometry.EndRay H.endpoint, ∀ r : ℝ,
       0 < r → r < min a.length d → ∀ i : ℕ,
       ∀ f : Icc (0 : ℝ) 1 → UniformSpace.Completion W,

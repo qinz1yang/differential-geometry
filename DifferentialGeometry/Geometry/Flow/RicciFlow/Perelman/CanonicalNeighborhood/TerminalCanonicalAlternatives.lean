@@ -89,7 +89,7 @@ theorem NormalizedSequence.eventually_orientedWitness_mono_of_terminal_scalar_gt
 theorem NormalizedSequence.eventually_canonicalWitness_alternative_eq_neck_or_cap
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi)
-    (P : MetricCompactLimit.{u, 0, 0} (I := ThreeSpaceModel) (X.toFlowSequence.atTime 0))
+    (P : MetricCompactLimit.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) (X.toFlowSequence.atTime 0))
     (hcanonical : ∀ i, P.convergence.metrics.domain i =
       CanonicalMetricCompactness.canonicalSourceData P.maps i)
     {C2 : ℝ} (K : Set P.limit.M) (hK : IsCompact K)
@@ -102,11 +102,11 @@ theorem NormalizedSequence.eventually_canonicalWitness_alternative_eq_neck_or_ca
           W.domain.carrier,
           ∃ hdepth : ∀ z ∈ cap.tube,
             10000 / Real.sqrt ((X.term (P.subseq i)).S.scalar 0 (P.maps.map i q)) ≤
-              metricDistance ((X.term (P.subseq i)).S.base.metric 0) (P.maps.map i q) z,
+              Geometry.Metric.metricDistance ((X.term (P.subseq i)).S.base.metric 0) (P.maps.map i q) z,
             W.alternative = CanonicalAlternative.cap cap hdepth := by
   by_cases hne : K.Nonempty
   · obtain ⟨q0, hq0, hmin⟩ := hK.exists_isMinOn hne
-      (metricScalar_smooth (I := ThreeSpaceModel) P.limit.metric).continuous.continuousOn
+      (metricScalar_smooth (I := Topology.Manifold.ThreeSpaceModel) P.limit.metric).continuous.continuousOn
     let eta : ℝ := (metricScalarAt P.limit.metric q0 - C2) / 2
     have heta : 0 < eta := by dsimp only [eta]; linarith [hscalar q0 hq0]
     obtain ⟨i0, hi0⟩ := DifferentialGeometry.CheegerGromovCompactness.pointedScalar_uniform_on_compact_of_canonical_domains

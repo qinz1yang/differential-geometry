@@ -46,20 +46,20 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 theorem pointedCylinderFlowLimit_eventually_neckWitnesses
-    {X : PointedFlowSeq.{u, 0, 0} (I := ThreeSpaceModel)}
-    {L : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) X.D} {phi : ℕ → ℕ}
-    (Phi : PointedCGHMaps (I := ThreeSpaceModel) X (L.atTime (I := ThreeSpaceModel) 0) phi)
+    {X : PointedFlowSeq.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)}
+    {L : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) X.D} {phi : ℕ → ℕ}
+    (Phi : PointedCGHMaps (I := Topology.Manifold.ThreeSpaceModel) X (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0) phi)
     (hD : X.D = ancientTimeInterval)
     (hscalar : ∀ i, (X.term i).S.scalar 0 (X.term i).basepoint = 1)
     (hconvergence : ∀ K : Set L.M, IsCompact K → ∀ order : ℕ, ∀ delta : ℝ, 0 < delta →
-      ∀ᶠ i in atTop, Nonempty (MetricComparisonOn L.S.base.metric
+      ∀ᶠ i in atTop, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric
         (X.term (phi i)).S.base.metric (Phi.map i) K (Icc (-1 : ℝ) 0) order delta))
-    (C0 : MetricConvergenceData (I := ThreeSpaceModel) (Phi.atTime (L := L) 0))
+    (C0 : MetricConvergenceData (I := Topology.Manifold.ThreeSpaceModel) (Phi.atTime (L := L) 0))
     (hC0 : ∀ k, C0.domain k = CanonicalMetricCompactness.canonicalSourceData
-      (I := ThreeSpaceModel) (Phi.atTime (L := L) 0) k)
-    (hcomplete : ∀ i, MetricComplete ((X.atZero (I := ThreeSpaceModel)).obj i))
+      (I := Topology.Manifold.ThreeSpaceModel) (Phi.atTime (L := L) 0) k)
+    (hcomplete : ∀ i, MetricComplete ((X.atZero (I := Topology.Manifold.ThreeSpaceModel)).obj i))
     (yStar : SpatialNeckSphere)
-    (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, ThreeSpaceModel⟯ L.M)
+    (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, Topology.Manifold.ThreeSpaceModel⟯ L.M)
     (hmarked : e (yStar, 0) = L.basepoint)
     (hmetric : ∀ s : ℝ, ∀ hs : s ≤ 0,
       DifferentialGeometry.Diffeomorph.pullbackMetricCross (L.S.base.metric s) e =

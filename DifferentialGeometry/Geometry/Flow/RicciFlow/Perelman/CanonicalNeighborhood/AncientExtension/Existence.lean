@@ -31,7 +31,7 @@ theorem ancient_extension {kappa sigma : ℝ} {Phi : ℝ → ℝ}
         (B : BackwardExtension L (RealTimeInterval.closed (-delta) 0 (by linarith))),
           Nonempty (AncientExtension B) := by
   have hmod := KappaSolutions.ancientKappa_modelCurvatureBoundNearBase
-    (I := ThreeSpaceModel) (by simp [ThreeSpace]) hkappa
+    (I := Topology.Manifold.ThreeSpaceModel) (by simp [ThreeSpace]) hkappa
   obtain ⟨epsC, hepsC, hchain⟩ := exists_cofinal_backwardExtensions_of_scalar_bounds hmod hsigma hPhi
   obtain ⟨epsS, hepsS, hscalar⟩ :=
     exists_uniform_backward_scalar_bound_on_finite_horizon hkappa hsigma hPhi

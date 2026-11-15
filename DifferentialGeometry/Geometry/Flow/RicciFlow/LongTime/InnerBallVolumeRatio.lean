@@ -61,7 +61,7 @@ theorem exists_inner_ball_volume_ratio {S δ q : ℝ}
 theorem exists_inner_ball_volume_of_canonical_base (ε C1 C2 : ℝ) {S δ q : ℝ}
     (hS : 0 ≤ S) (hδ : 0 < δ) (hq : 0 ≤ q) :
     ∃ κ : ℝ, 0 < κ ∧ ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {p : P.Carrier}
-      (W : SpatialCanonicalWitness g ε C1 C2 p), W.capTubeHasNeckChart ε →
+      (W : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 p), W.capTubeHasNeckChart ε →
       ∀ y ∈ connectedComponent p, C2 * metricScalarAt g y < metricScalarAt g p →
       δ ^ 4 * normSq0S g p 4 (metricRm04At g p) ≤ 1 →
       (∀ z ∈ riemannianBallOf g p (S + 2 * δ), ∀ w : TangentSpace ThreeModel z,
@@ -86,7 +86,7 @@ theorem exists_inner_ball_volume_of_canonical_curvature (ε C1 C2 : ℝ)
     {S R J C : ℝ} (hS : 0 ≤ S) (hSR : S < R) (hJ : 0 ≤ J) (hC : 0 ≤ C) :
     ∃ a κ : ℝ, 0 < a ∧ 0 < κ ∧ S + a ≤ R ∧ a ^ 4 * C ^ 2 ≤ 1 ∧
       ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {p : P.Carrier}
-        (W : SpatialCanonicalWitness g ε C1 C2 p), W.capTubeHasNeckChart ε →
+        (W : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 p), W.capTubeHasNeckChart ε →
         ∀ y ∈ connectedComponent p, C2 * metricScalarAt g y < metricScalarAt g p →
         (∀ z ∈ riemannianClosedBallOf g p R,
           Real.sqrt (normSq0S g z 4 (metricRm04At g z)) ≤ J) →

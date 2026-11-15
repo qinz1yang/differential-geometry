@@ -54,11 +54,11 @@ private theorem nonempty_antipodal_projectivePlane_diffeomorph :
   exact ⟨e⟩
 
 theorem nonempty_positiveComponent_of_compact_nonround_ancientKappa
-    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
+    (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) [CompactSpace F.M]
     (hnotround : ¬ IsShrinkingSphericalSpaceFormFlow F)
     (orient : TangentOrientationSection F.M) :
-    Nonempty (PositiveComponent (univ : Set F.M)) := by
+    Nonempty (Neck.PositiveComponent (univ : Set F.M)) := by
   let tau : ℕ → ℝ := fun i => (i : ℝ) + 1
   have htau (i : ℕ) : 0 < tau i := by dsimp only [tau]; positivity
   have hescape : Tendsto tau atTop atTop := tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop
@@ -71,7 +71,7 @@ theorem nonempty_positiveComponent_of_compact_nonround_ancientKappa
   rcases hcases with ⟨d, hd, hpotential, -⟩ | ⟨d, -, -⟩ | ⟨_d, -, -, -, hcaps⟩
   · obtain ⟨e⟩ := nonempty_diffeomorph_sphere_of_compact_ordinary_cylinder F hF b hb F.basepoint P
       (co.gInf 0) f d (hd 0 le_rfl) hpotential hmass
-    exact ⟨positiveComponentOfDiffeomorphSphereThree e⟩
+    exact ⟨Neck.positiveComponentOfDiffeomorphSphereThree e⟩
   · obtain ⟨e⟩ := nonempty_antipodal_projectivePlane_diffeomorph
     exact (pointedLimit_not_antipodalProduct_diffeomorph Psi (fun _ => orient)
       ⟨(e.prodCongr (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞)).trans d⟩).elim
@@ -82,7 +82,7 @@ theorem nonempty_positiveComponent_of_compact_nonround_ancientKappa
     obtain ⟨-, _cap', -, -, -, -, -, -,
       _Ks, -, -, -, -, -, -, -, -,
       _G, -, -, -, -, e, -, -, pr, -, _D, -, -⟩ := hi
-    exact ⟨positiveComponentOfDiffeomorphProjective F.M pr (Diffeomorph.refl ThreeSpaceModel F.M ∞)⟩
+    exact ⟨Neck.positiveComponentOfDiffeomorphProjective F.M pr (Diffeomorph.refl Topology.Manifold.ThreeSpaceModel F.M ∞)⟩
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 

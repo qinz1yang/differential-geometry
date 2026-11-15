@@ -21,7 +21,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
 theorem scalar_bound_on_ball_of_top_slice_estimates {β : ℝ} (hβ : 0 < β)
     {s t : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}

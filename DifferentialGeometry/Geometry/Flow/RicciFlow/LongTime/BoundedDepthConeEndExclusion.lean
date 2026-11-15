@@ -86,7 +86,7 @@ theorem RetainedCoreHistory.exists_backward_limit_of_fixed_depth_chains
               (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm) y b))
     {eps C1 C2 : ℝ}
     (hW : ∀ i, ∀ y ∈ U i, q i < (A i).flow.scalar (time i) y →
-      ∃ W : SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     {f : ℕ → ℕ} (hf : StrictMono f) (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (F : PointedRiemannianConvergenceMaps
@@ -322,7 +322,7 @@ theorem RetainedCoreHistory.exists_backward_limit_of_fixed_depth_traces
               (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm) y b))
     {eps C1 C2 : ℝ}
     (hW : ∀ i, ∀ y ∈ U i, q i < (A i).flow.scalar (time i) y →
-      ∃ W : SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     {f : ℕ → ℕ} (hf : StrictMono f) (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (F : PointedRiemannianConvergenceMaps
@@ -454,7 +454,7 @@ theorem RetainedCoreHistory.cone_end_exclusion_of_fixed_depth_chains
               (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm) y b))
     {eps C1 C2 : ℝ}
     (hW : ∀ i, ∀ y ∈ U i, q i < (A i).flow.scalar (time i) y →
-      ∃ W : SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     {f : ℕ → ℕ} (hf : StrictMono f) (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (F : PointedRiemannianConvergenceMaps
@@ -729,7 +729,7 @@ theorem cone_end_exclusion_of_fixed_depth_radius
               (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm) y b))
     {eps C1 C2 : ℝ}
     (hW : ∀ i, ∀ y ∈ U i, q i < (A i).flow.scalar (time i) y →
-      ∃ W : SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     {f : ℕ → ℕ} (hf : StrictMono f) (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (F : PointedRiemannianConvergenceMaps

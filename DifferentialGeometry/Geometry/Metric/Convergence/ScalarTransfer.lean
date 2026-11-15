@@ -28,8 +28,8 @@ namespace DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-  (MetricComparisonOn ThreeSpaceModel)
+open DifferentialGeometry.Geometry.Metric.Comparison (MetricComparisonOn)
+open DifferentialGeometry.Topology.Manifold (ThreeSpaceModel)
 
 private local instance scalarTransferC1 {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeSpaceModel ∞ M] : IsManifold ThreeSpaceModel 1 M :=

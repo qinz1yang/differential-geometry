@@ -84,7 +84,7 @@ theorem exists_eventually_canonicalWitness_and_scalarDerivativeBound :
           ((Kh n).activeStage_mono hvt) x,
           4 * R n < metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
             (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) →
-          ∃ Wt : SpatialCanonicalWitness ((Kh n).stageMetric ((Kh n).activeStage v) v) eps C1' C2'
+          ∃ Wt : Geometry.Neck.SpatialCanonicalWitness ((Kh n).stageMetric ((Kh n).activeStage v) v) eps C1' C2'
               (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)),
             Wt.capTubeHasNeckChart eps) ∧
       (∀ φ : ℕ → ℕ, StrictMono φ → ∀ D T K : ℝ, 0 < D → 0 < T → 0 ≤ K →
@@ -178,7 +178,7 @@ theorem canonicalWitness_and_derivative_bound_of_tracedRegion_finalSlab :
           ((Kh n).activeStage_mono hvt) x,
           4 * R n < metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
             (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) →
-          ∃ Wt : SpatialCanonicalWitness ((Kh n).stageMetric ((Kh n).activeStage v) v) eps C1' C2'
+          ∃ Wt : Geometry.Neck.SpatialCanonicalWitness ((Kh n).stageMetric ((Kh n).activeStage v) v) eps C1' C2'
               (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)),
             Wt.capTubeHasNeckChart eps) ∧
       (∀ φ : ℕ → ℕ, StrictMono φ → ∀ D T K : ℝ, 0 < D → 0 < T → 0 ≤ K →

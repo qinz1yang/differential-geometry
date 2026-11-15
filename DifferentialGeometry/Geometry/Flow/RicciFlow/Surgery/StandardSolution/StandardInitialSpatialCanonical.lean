@@ -22,8 +22,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-  {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {x : M}
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
@@ -38,13 +38,13 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 theorem nonempty_spatialNeck_of_metric_close_of_far
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11)
-    (g : SmoothRiemannianMetric ThreeSpaceModel ThreeSpace) {η : ℝ}
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel ThreeSpace) {η : ℝ}
     (hη : 0 < η) (hηsmall : η ≤ 1 / 40000) (hηeps : 20000 * η ≤ eps)
     (hclose : ∀ j ≤ ⌈eps⁻¹⌉₊, ∀ y, metricDerivNorm j g StandardCap.metric StandardCap.metric y ≤ η / 2)
     {x : ThreeSpace} (hx : transitionEnd + eps⁻¹ + 1 < ‖x‖) :
     Nonempty (SpatialNeck g eps x) := by
   let e := StandardCap.pointedInitialRotation x
-  have he : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ (e : ThreeSpace → ThreeSpace) :=
+  have he : IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ (e : ThreeSpace → ThreeSpace) :=
     e.toContinuousLinearEquiv.toDiffeomorph.isLocalDiffeomorph
   let g' := pullbackMetricOfInjectiveLocalDiffeomorph g e he e.injective
   have hmet := metric_pullback_linearIsometryEquiv_eq e he
@@ -71,11 +71,11 @@ theorem nonempty_spatialNeck_of_metric_close_of_far
 theorem exists_uniform_spatialCanonicalWitness_of_metric_close
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) (B K G : ℝ) :
     ∃ η C : ℝ, 0 < η ∧ 1 ≤ C ∧
-      ∀ g : SmoothRiemannianMetric ThreeSpaceModel ThreeSpace,
+      ∀ g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel ThreeSpace,
         (∀ y, 1 ≤ metricScalarAt g y ∧ metricScalarAt g y ≤ B) →
         (∀ y, Real.sqrt (normSq0S g y 4 (metricRm04 g y)) ≤ K) →
-        (∀ y (v : TangentSpace ThreeSpaceModel y),
-          |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g) y v)| ≤
+        (∀ y (v : TangentSpace Topology.Manifold.ThreeSpaceModel y),
+          |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g) y v)| ≤
             G * Real.sqrt (g.inner y v v)) →
         (∀ j ≤ ⌈eps⁻¹⌉₊, ∀ y, metricDerivNorm j g StandardCap.metric StandardCap.metric y ≤ η) →
         ∀ x, ∃ W : SpatialCanonicalWitness g eps C C x, W.capTubeHasNeckChart eps := by
@@ -117,7 +117,7 @@ theorem StandardSolution.exists_initial_spatialCanonicalWitness_with_cap_neck_ch
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) :
     ∃ τ C : ℝ, 0 < τ ∧ 1 ≤ C ∧ ∀ (S : StandardSolution) (x : EuclideanSpace ℝ (Fin 3)) (t : ℝ),
       t ∈ Icc 0 τ →
-        ∃ W : SpatialCanonicalWitness (S.val.metric t) eps C C x, W.capTubeHasNeckChart eps := by
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.val.metric t) eps C C x, W.capTubeHasNeckChart eps := by
   obtain ⟨α, hα, K, hK, hcurv⟩ := standard_uniform_initial_curvature_control
   have hhalf : ENNReal.ofReal (1 / 2) < uniformStandardLifetime := by
     rw [uniformStandardLifetime_eq_one, ← _root_.ENNReal.ofReal_one]
@@ -163,8 +163,8 @@ theorem StandardSolution.exists_initial_spatialCanonicalWitness_with_cap_neck_ch
         Real.sqrt (normSq0S (S.val.metric t) y 4 (metricRm04At (S.val.metric t) y)) ≤ 9 * K := by
       nlinarith
     exact (le_abs_self _).trans (habs.trans hle)
-  have hG : ∀ y (v : TangentSpace ThreeSpaceModel y),
-      |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (S.val.metric t)) y v)| ≤
+  have hG : ∀ y (v : TangentSpace Topology.Manifold.ThreeSpaceModel y),
+      |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (S.val.metric t)) y v)| ≤
         9 * Cd * Real.sqrt ((S.val.metric t).inner y v v) := by
     intro y v
     have h := Perelman.CanonicalNeighborhood.abs_scalarDifferential_le S.val.toSolutionOn t y v

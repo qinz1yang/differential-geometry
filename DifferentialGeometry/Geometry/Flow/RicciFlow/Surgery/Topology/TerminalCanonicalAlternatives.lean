@@ -76,7 +76,7 @@ theorem exists_canonical_neck_or_cap_sequence_of_eventually
          ∃ cap : ∀ n, LocalCap G.flow eps x (τ n) (W n).domain.carrier,
            ∃ depth : ∀ n, ∀ z ∈ (cap n).tube,
              10000 / Real.sqrt (G.flow.scalar (τ n) x) ≤
-               metricDistance (G.flow.base.metric (τ n)) x z,
+               Geometry.Metric.metricDistance (G.flow.base.metric (τ n)) x z,
              ∀ n, (W n).alternative = CanonicalAlternative.cap (cap n) (depth n)) := by
   classical
   obtain ⟨d, hd, hlate⟩ := (mem_nhdsLT_iff_exists_mem_Ico_Ioo_subset G.lt).mp
@@ -109,7 +109,7 @@ theorem exists_canonical_neck_or_cap_sequence_of_eventually
       (hφcap n).choose
     let depth (n : ℕ) : ∀ z ∈ (cap n).tube,
         10000 / Real.sqrt (G.flow.scalar (τ (φ n)) x) ≤
-          metricDistance (G.flow.base.metric (τ (φ n))) x z :=
+          Geometry.Metric.metricDistance (G.flow.base.metric (τ (φ n))) x z :=
       (hφcap n).choose_spec.choose
     have hcap (n : ℕ) :
         (W (φ n)).alternative = CanonicalAlternative.cap (cap n) (depth n) :=
@@ -132,7 +132,7 @@ theorem exists_uniform_canonical_neck_or_cap_sequence
                ∃ cap : ∀ n, LocalCap G.flow eps x.val (τ n) (W n).domain.carrier,
                  ∃ depth : ∀ n, ∀ z ∈ (cap n).tube,
                    10000 / Real.sqrt (G.flow.scalar (τ n) x.val) ≤
-                     metricDistance (G.flow.base.metric (τ n)) x.val z,
+                     Geometry.Metric.metricDistance (G.flow.base.metric (τ n)) x.val z,
                    ∀ n, (W n).alternative = CanonicalAlternative.cap (cap n) (depth n)) := by
   obtain ⟨C, hC, hmain⟩ :=
     exists_uniform_canonical_constants_with_cap_neck_charts.{u} heps hsmall
@@ -161,7 +161,7 @@ theorem exists_uniform_canonical_neck_or_cap_sequence_of_not_isCompact
                ∃ cap : ∀ n, LocalCap G.flow eps x.val (τ n) (W n).domain.carrier,
                  ∃ depth : ∀ n, ∀ z ∈ (cap n).tube,
                    10000 / Real.sqrt (G.flow.scalar (τ n) x.val) ≤
-                     metricDistance (G.flow.base.metric (τ n)) x.val z,
+                     Geometry.Metric.metricDistance (G.flow.base.metric (τ n)) x.val z,
                    ∀ n, (W n).alternative = CanonicalAlternative.cap (cap n) (depth n)) := by
   obtain ⟨C, hC, hmain⟩ :=
     exists_uniform_canonical_constants_with_cap_neck_charts.{u} heps hsmall
@@ -191,7 +191,7 @@ theorem TerminalLimitMetric.exists_canonical_neck_or_cap_sequence
                ∃ cap : ∀ n, LocalCap G.flow eps x.val (τ n) (W n).domain.carrier,
                  ∃ depth : ∀ n, ∀ z ∈ (cap n).tube,
                    10000 / Real.sqrt (G.flow.scalar (τ n) x.val) ≤
-                     metricDistance (G.flow.base.metric (τ n)) x.val z,
+                     Geometry.Metric.metricDistance (G.flow.base.metric (τ n)) x.val z,
                    ∀ n, (W n).alternative = CanonicalAlternative.cap (cap n) (depth n)) := by
   refine ⟨1 / 44, by norm_num, ?_⟩
   intro eps heps hsmall

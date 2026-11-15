@@ -55,8 +55,8 @@ theorem exists_eventually_separated_sides_of_frontier_scalar_lt :
                     ENNReal.ofReal (3 * A / Real.sqrt (D.slab.flow.scalar τ N.center.val)) := by
   obtain ⟨eta, heta, hsep⟩ := exists_horn_neck_end_separation_tolerance.{u}
   have hα : (0 : ℝ) < 1 / 504 := by norm_num
-  have hm := neckModelTolerance_pos hα
-  refine ⟨min (min eta (1 / 8646)) (neckModelTolerance (1 / 504) / 2),
+  have hm := Geometry.Neck.neckModelTolerance_pos hα
+  refine ⟨min (min eta (1 / 8646)) (Geometry.Neck.neckModelTolerance (1 / 504) / 2),
     lt_min (lt_min heta (by norm_num)) (by positivity), ?_⟩
   intro D ε Λ P hε c hc e δ k N hδ hk hcenter hfs
   have hε1 : ε ≤ min eta (1 / 8646) := hε.trans (min_le_left _ _)
@@ -100,8 +100,8 @@ theorem exists_eventually_separated_sides_of_frontier_scalar_lt :
         exact (hmap _).symm
     · exact Or.inl hcl
   have hΩ := D.slab.terminalRegularOpen.isOpen
-  have hεm : ε ≤ neckModelTolerance (1 / 504) / 2 := hε.trans (min_le_right _ _)
-  have hkm : ⌈(neckModelTolerance (1 / 504) / 2)⁻¹⌉₊ ≤ k :=
+  have hεm : ε ≤ Geometry.Neck.neckModelTolerance (1 / 504) / 2 := hε.trans (min_le_right _ _)
+  have hkm : ⌈(Geometry.Neck.neckModelTolerance (1 / 504) / 2)⁻¹⌉₊ ≤ k :=
     (Nat.ceil_mono (inv_anti₀ hεpos hεm)).trans ((Nat.ceil_le_floor_add_one _).trans hk)
   have hneck := D.terminal.eventually_exists_spatialNeck_of_normalizedNeck N hα (by norm_num)
     (hδ.trans hεm) hkm

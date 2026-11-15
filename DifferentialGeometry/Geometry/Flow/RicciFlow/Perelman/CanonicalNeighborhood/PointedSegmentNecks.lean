@@ -30,8 +30,8 @@ theorem exists_eventually_strongNeck_at_pointed_images_of_minimizing_segment_lim
           (ell : ℕ → ℝ) (rho tau : ℝ),
           Tendsto ell atTop (𝓝 rho) → 0 < tau → tau < rho →
           (∀ n, ∀ s ∈ Icc 0 (ell n), ∀ r ∈ Icc 0 (ell n),
-            metricDistance ((X.term (f n)).S.base.metric 0) (γ n s) (γ n r) = |s - r|) →
-          ∀ (L : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel))
+            Geometry.Metric.metricDistance ((X.term (f n)).S.base.metric 0) (γ n s) (γ n r) = |s - r|) →
+          ∀ (L : PointedRiemannianManifold.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel))
             (maps : PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) L f)
             (C : MetricConvergenceData maps),
             (∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData maps n) →
@@ -59,8 +59,8 @@ theorem exists_eventually_strongNeck_at_pointed_images_of_minimizing_segment_lim
     intro y hy v
     have hh := (abs_le.mp ((hN n hn).2 y hy v)).2
     change (((X.atTime 0).obj (f n)).metric.inner (maps.partialDiffeomorph n y))
-      (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph n) y v)
-      (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph n) y v) - L.metric.inner y v v ≤
+      (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph n) y v)
+      (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph n) y v) - L.metric.inner y v v ≤
         (D ^ 2 - 1) * L.metric.inner y v v at hh
     linarith only [hh]
   have hsource : Tendsto (fun n => riemannianEDistOf ((X.term (f n)).S.base.metric 0)
@@ -73,9 +73,9 @@ theorem exists_eventually_strongNeck_at_pointed_images_of_minimizing_segment_lim
       ((maps.partialDiffeomorph n).symm (γ n tau))) = _
     rw [hinv]
     rfl
-  have hnear : Tendsto (fun n => metricDistance ((X.term (f n)).S.base.metric 0)
+  have hnear : Tendsto (fun n => Geometry.Metric.metricDistance ((X.term (f n)).S.base.metric 0)
       (maps.partialDiffeomorph n x) (γ n tau)) atTop (𝓝 0) := by
-    simpa only [metricDistance, Function.comp_def, ENNReal.toReal_zero] using
+    simpa only [Geometry.Metric.metricDistance, Function.comp_def, ENNReal.toReal_zero] using
       (ENNReal.tendsto_toReal (by simp : (0 : ℝ≥0∞) ≠ ⊤)).comp hsource
   have hscalar := DifferentialGeometry.CheegerGromovCompactness.pointedScalar_tendsto_of_metricCG_canonical_domains C hcanonical x
   exact hneck eps sigma Phi X heps f γ (fun n => maps.partialDiffeomorph n x)
@@ -88,8 +88,8 @@ theorem exists_eventually_strongNeck_at_pointed_images_near_scalar_blowup_endpoi
         eps ≤ epsStar → ∀ (f : ℕ → ℕ) (γ : ∀ n, ℝ → (X.term (f n)).M)
           (ell : ℕ → ℝ) (rho : ℝ), 0 < rho → Tendsto ell atTop (𝓝 rho) →
           (∀ n, ∀ s ∈ Icc 0 (ell n), ∀ r ∈ Icc 0 (ell n),
-            metricDistance ((X.term (f n)).S.base.metric 0) (γ n s) (γ n r) = |s - r|) →
-          ∀ (L : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel))
+            Geometry.Metric.metricDistance ((X.term (f n)).S.base.metric 0) (γ n s) (γ n r) = |s - r|) →
+          ∀ (L : PointedRiemannianManifold.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel))
             (maps : PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) L f)
             (C : MetricConvergenceData maps),
             (∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData maps n) →

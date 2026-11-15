@@ -22,7 +22,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [T2Space M
 
 theorem CapCore.exists_compact_side_of_sphere_embedding
     {U : Set M} (cap : CapCore U)
-    (e : Sphere 2 → M) (he : IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ e)
+    (e : Sphere 2 → M) (he : IsSmoothEmbedding SphereModel Topology.Manifold.ThreeSpaceModel ∞ e)
     (hinside : range e ⊆ interior U) :
     ∃ K : Set M, IsCompact K ∧ closure (interior K) = K ∧
       frontier K = range e ∧ K ⊆ interior U := by

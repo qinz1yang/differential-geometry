@@ -27,7 +27,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 theorem RealizedFiniteHorn.exists_original_source_curvature_derivative_bounds_and_injectivity
-    {kappa : ℝ} (hkappa : 0 < kappa) (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
+    {kappa : ℝ} (hkappa : 0 < kappa) (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} Topology.Manifold.ThreeSpaceModel kappa) :
     ∃ epsStar c C : ℝ, ∃ hc : 0 < c, 0 < epsStar ∧ 0 < C ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -36,7 +36,7 @@ theorem RealizedFiniteHorn.exists_original_source_curvature_derivative_bounds_an
             ∀ H : RealizedFiniteHorn X.toFlowSequence, ∀ x : ℕ → H.space,
               ∀ hQ : ∀ n, 1 ≤ metricScalarAt H.metric (x n),
                 ∃ threshold : ℕ → ℕ, ∀ n j, threshold n ≤ j →
-                  ∃ S : SolutionOn (I := ThreeSpaceModel) (M := (X.term (H.subseq j)).M)
+                  ∃ S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := (X.term (H.subseq j)).M)
                     (RealTimeInterval.closed (-(c / 6)) 0 (by linarith)),
                     IsSolutionOn S ∧
                     (∀ t, S.base.metric t =
@@ -54,8 +54,8 @@ theorem RealizedFiniteHorn.exists_original_source_curvature_derivative_bounds_an
                     (∀ m : ℕ, ∀ t ∈ Icc (-(c / 24)) 0,
                       ∀ y ∈ riemannianClosedBallOf (S.base.metric 0) (H.maps j (x n))
                         (c / (2 * Real.sqrt 3)),
-                      curvDerivNorm (I := ThreeSpaceModel) m (S.base.metric t) y ≤ B m) ∧
-                    let P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel :=
+                      curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m (S.base.metric t) y ≤ B m) ∧
+                    let P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel :=
                       { (X.term (H.subseq j)).atTime 0 with
                         basepoint := H.maps j (x n)
                         metric := S.base.metric 0 }
@@ -70,7 +70,7 @@ theorem RealizedFiniteHorn.exists_original_source_curvature_derivative_bounds_an
   obtain ⟨B, hB, hsolutions'⟩ := hsolutions eps heps (hepsStar'.trans (min_le_left _ _)) sigma
     hsigma Phi hPhi
   obtain ⟨kappa', hkappa', hncX⟩ := hncAll Phi hPhi
-  obtain ⟨iota, hiota, hinj⟩ := Geometry.Riemannian.local_metric_injectivity (I := ThreeSpaceModel) hkappa'
+  obtain ⟨iota, hiota, hinj⟩ := Geometry.Riemannian.local_metric_injectivity (I := Topology.Manifold.ThreeSpaceModel) hkappa'
   let K : ℝ := C * (3 + 13 * Phi 1)
   have hK : 0 < K := mul_pos hC (by linarith [hPhi.pos 1])
   let r : ℝ := c / Real.sqrt 3
@@ -103,7 +103,7 @@ theorem RealizedFiniteHorn.exists_original_source_curvature_derivative_bounds_an
     hthreshold n j ((le_max_left _ _).trans hj)
   refine ⟨S, hS, hmetric, hcomplete, hcenter, hcurv, hderiv, ?_⟩
   dsimp only
-  let P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel :=
+  let P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel :=
     { (X.term (H.subseq j)).atTime 0 with
       basepoint := H.maps j (x n)
       metric := S.base.metric 0 }
@@ -147,7 +147,7 @@ theorem RealizedFiniteHorn.exists_original_source_curvature_derivative_bounds_an
     exact hrhoone.trans hsqrt
   have hvol := hnc y rho ⟨hrho, hscalej⟩ hrho hcontrol
   have hvol' : ENNReal.ofReal (kappa' * rho ^ Module.finrank ℝ ThreeSpace) ≤
-      DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure ThreeSpaceModel P.M P.metric
+      DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.M P.metric
         (riemannianBallOf P.metric y rho) := by
     simpa only [show Module.finrank ℝ ThreeSpace = 3 by simp [ThreeSpace]] using hvol
   have hcomplete0 : RiemannianMetricComplete P.metric :=

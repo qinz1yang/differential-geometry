@@ -22,14 +22,14 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 theorem OrderedNeckChain.exists_windowed_transport_tolerance
-    {P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval}
+    {P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval}
     [PreconnectedSpace P.M] {alpha : ℝ} {V : Set P.M}
-    (chain : OrderedNeckChain P.S (neckModelTolerance alpha) 0 V)
+    (chain : OrderedNeckChain P.S (Geometry.Neck.neckModelTolerance alpha) 0 V)
     (ha : 0 < alpha) (hsmall : alpha < 1 / 32) :
     ∃ delta₀ : ℝ, 0 < delta₀ ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
         (delta kappa : ℝ) (x : M) (t : ℝ)
         (W : WindowedModelWitness delta kappa S x t), delta ≤ delta₀ →
         IsSolutionOn S → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →

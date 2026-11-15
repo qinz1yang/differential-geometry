@@ -67,29 +67,29 @@ open TopologicalSpace (Opens)
 
 universe u
 
-variable {M Y : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+variable {M Y : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M] [TopologicalSpace Y] [ChartedSpace ThreeSpace Y]
-  [IsManifold ThreeSpaceModel ∞ Y] [T2Space Y]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ Y] [T2Space Y]
   {F H : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [TopologicalSpace H] {J : ModelWithCorners ℝ F H} [J.Boundaryless]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold J ∞ N] [T2Space N]
   [ConnectedSpace N] [SigmaCompactSpace N]
 
-omit [IsManifold ThreeSpaceModel ∞ Y] [T2Space Y] in
-private def _root_.DifferentialGeometry.Geometry.Neck.diffeomorphOfOpensEq {U₁ U₂ : Opens Y} (h : U₁ = U₂) : U₁ ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ U₂ :=
-  h ▸ Diffeomorph.refl ThreeSpaceModel U₁ ∞
+omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ Y] [T2Space Y] in
+private def _root_.DifferentialGeometry.Geometry.Neck.diffeomorphOfOpensEq {U₁ U₂ : Opens Y} (h : U₁ = U₂) : U₁ ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ U₂ :=
+  h ▸ Diffeomorph.refl Topology.Manifold.ThreeSpaceModel U₁ ∞
 
-omit [IsManifold ThreeSpaceModel ∞ Y] [T2Space Y] in
+omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ Y] [T2Space Y] in
 private theorem _root_.DifferentialGeometry.Geometry.Neck.diffeomorphOfOpensEq_val {U₁ U₂ : Opens Y} (h : U₁ = U₂) (x : U₁) :
     ((diffeomorphOfOpensEq h x : U₂) : Y) = x := by
   subst h
   rfl
 
-omit [IsManifold ThreeSpaceModel ∞ Y] [T2Space Y] in
+omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ Y] [T2Space Y] in
 private theorem _root_.DifferentialGeometry.Geometry.Neck.mfderiv_diffeomorphOfOpensEq {U₁ U₂ : Opens Y} (h : U₁ = U₂) (x : U₁)
-    (v : TangentSpace ThreeSpaceModel x) : mfderiv ThreeSpaceModel ThreeSpaceModel (diffeomorphOfOpensEq h) x v = v := by
+    (v : TangentSpace Topology.Manifold.ThreeSpaceModel x) : mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (diffeomorphOfOpensEq h) x v = v := by
   subst h
-  change mfderiv ThreeSpaceModel ThreeSpaceModel (Diffeomorph.refl ThreeSpaceModel U₁ ∞) x v = v
+  change mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Diffeomorph.refl Topology.Manifold.ThreeSpaceModel U₁ ∞) x v = v
   rw [Diffeomorph.coe_refl, mfderiv_id]
   rfl
 
@@ -101,10 +101,10 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.localPullProduct_inner
   linarith only [hhalfBound]
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.exists_localNeck_of_localPull_product_close
-    (g : SmoothRiemannianMetric ThreeSpaceModel M) (gY : SmoothRiemannianMetric ThreeSpaceModel Y)
-    {V : Opens Y} {Fm : V → M} (hFm : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ Fm) (hinj : Injective Fm)
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (gY : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel Y)
+    {V : Opens Y} {Fm : V → M} (hFm : IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ Fm) (hinj : Injective Fm)
     (h : SmoothRiemannianMetric J N) (hdim : Module.finrank ℝ F = 2)
-    (e : (N × ℝ) ≃ₘ⟮J.prod 𝓘(ℝ), ThreeSpaceModel⟯ Y)
+    (e : (N × ℝ) ≃ₘ⟮J.prod 𝓘(ℝ), Topology.Manifold.ThreeSpaceModel⟯ Y)
     (hemetric : Diffeomorph.pullbackMetricCross gY e = h.prod (euclideanMetric (E := ℝ)))
     (z : V) {r η : ℝ} (hr : 0 < r) (hη : η ≤ 1 / 8)
     (hcpt : IsCompact (riemannianClosedBallOf gY z.val r))
@@ -119,9 +119,9 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.exists
       W.alternative = SpatialCanonicalAlternative.neck neck := by
   let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
   have hsq2 : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr two_pos
-  have hlower : ∀ w : V, w.val ∈ riemannianClosedBallOf gY z.val r → ∀ u : TangentSpace ThreeSpaceModel w,
+  have hlower : ∀ w : V, w.val ∈ riemannianClosedBallOf gY z.val r → ∀ u : TangentSpace Topology.Manifold.ThreeSpaceModel w,
       gY.inner w.val u u ≤ Real.sqrt 2 ^ 2 *
-        g.inner (Fm w) (mfderiv ThreeSpaceModel ThreeSpaceModel Fm w u) (mfderiv ThreeSpaceModel ThreeSpaceModel Fm w u) := by
+        g.inner (Fm w) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Fm w u) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Fm w u) := by
     intro w hw u
     have hb := Geometry.Metric.inner_bounds_of_metricDerivNorm_le (gY.restrictOpen V)
       (localPullMetric g Fm hFm) w (hclose w hw 0 (Nat.zero_le _)) u
@@ -145,17 +145,17 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.exists
     apply Opens.ext
     change (e : N × ℝ → Y) '' (e ⁻¹' (V : Set Y)) = V
     exact Set.image_preimage_eq _ e.surjective
-  let ι : O ≃ₘ⟮J.prod 𝓘(ℝ), ThreeSpaceModel⟯ V := d₁.trans (diffeomorphOfOpensEq himgO)
+  let ι : O ≃ₘ⟮J.prod 𝓘(ℝ), Topology.Manifold.ThreeSpaceModel⟯ V := d₁.trans (diffeomorphOfOpensEq himgO)
   have hιval : ∀ o : O, ((ι o : V) : Y) = e o.val := by
     intro o
     change ((diffeomorphOfOpensEq himgO (d₁ o) : V) : Y) = e o.val
     rw [diffeomorphOfOpensEq_val]
     rfl
   have hιmfd : ∀ (o : O) (v : TangentSpace (J.prod 𝓘(ℝ)) o),
-      mfderiv (J.prod 𝓘(ℝ)) ThreeSpaceModel ι o v = mfderiv (J.prod 𝓘(ℝ)) ThreeSpaceModel e o.val v := by
+      mfderiv (J.prod 𝓘(ℝ)) Topology.Manifold.ThreeSpaceModel ι o v = mfderiv (J.prod 𝓘(ℝ)) Topology.Manifold.ThreeSpaceModel e o.val v := by
     intro o v
-    have hcomp : mfderiv (J.prod 𝓘(ℝ)) ThreeSpaceModel ι o v =
-        mfderiv ThreeSpaceModel ThreeSpaceModel (diffeomorphOfOpensEq himgO) (d₁ o) (mfderiv (J.prod 𝓘(ℝ)) ThreeSpaceModel d₁ o v) := by
+    have hcomp : mfderiv (J.prod 𝓘(ℝ)) Topology.Manifold.ThreeSpaceModel ι o v =
+        mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (diffeomorphOfOpensEq himgO) (d₁ o) (mfderiv (J.prod 𝓘(ℝ)) Topology.Manifold.ThreeSpaceModel d₁ o v) := by
       have h1 := mfderiv_comp o ((diffeomorphOfOpensEq himgO).mdifferentiable (by decide) (d₁ o))
         (d₁.mdifferentiable (by decide) o)
       rw [show ((diffeomorphOfOpensEq himgO) ∘ d₁ : O → V) = ι from
@@ -164,7 +164,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.exists
     rw [hcomp, mfderiv_diffeomorphOfOpensEq, PartialDiffeomorph.mfderiv_toOpensDiffeo]
     rfl
   let q : O → M := fun o => Fm (ι o)
-  have hq : IsLocalDiffeomorph (J.prod 𝓘(ℝ)) ThreeSpaceModel ∞ q :=
+  have hq : IsLocalDiffeomorph (J.prod 𝓘(ℝ)) Topology.Manifold.ThreeSpaceModel ∞ q :=
     isLocalDiffeomorph_comp hFm ι.isLocalDiffeomorph
   have hqinj : Injective q := hinj.comp ι.injective
   have hfdim : Module.finrank ℝ (F × ℝ) = Module.finrank ℝ ThreeSpace := by
@@ -191,8 +191,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.exists
     apply SmoothRiemannianMetric.ext_inner
     intro o v w
     rw [Diffeomorph.pullbackMetricCross_inner, localPullMetric_inner]
-    have hd : ∀ u : TangentSpace (J.prod 𝓘(ℝ)) o, mfderiv (J.prod 𝓘(ℝ)) ThreeSpaceModel q o u =
-        mfderiv ThreeSpaceModel ThreeSpaceModel Fm (ι o) (mfderiv (J.prod 𝓘(ℝ)) ThreeSpaceModel ι o u) := by
+    have hd : ∀ u : TangentSpace (J.prod 𝓘(ℝ)) o, mfderiv (J.prod 𝓘(ℝ)) Topology.Manifold.ThreeSpaceModel q o u =
+        mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Fm (ι o) (mfderiv (J.prod 𝓘(ℝ)) Topology.Manifold.ThreeSpaceModel ι o u) := by
       intro u
       have h1 := mfderiv_comp o (hFm.contMDiff.mdifferentiableAt (by decide) (x := ι o))
         (ι.mdifferentiable (by decide) o)
@@ -212,10 +212,10 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.exists
   let _ : IsManifold (J.prod 𝓘(ℝ)) 2 O := IsManifold.of_le (n := ∞) (by decide)
   let _ : IsManifold (J.prod 𝓘(ℝ)) ((∞ : WithTop ℕ∞) + 1) O := by
     simpa using (inferInstance : IsManifold (J.prod 𝓘(ℝ)) ∞ O)
-  let _ : IsManifold ThreeSpaceModel 1 V := IsManifold.of_le (n := ∞) (by decide)
-  let _ : IsManifold ThreeSpaceModel 2 V := IsManifold.of_le (n := ∞) (by decide)
-  let _ : IsManifold ThreeSpaceModel ((∞ : WithTop ℕ∞) + 1) V := by
-    simpa using (inferInstance : IsManifold ThreeSpaceModel ∞ V)
+  let _ : IsManifold Topology.Manifold.ThreeSpaceModel 1 V := IsManifold.of_le (n := ∞) (by decide)
+  let _ : IsManifold Topology.Manifold.ThreeSpaceModel 2 V := IsManifold.of_le (n := ∞) (by decide)
+  let _ : IsManifold Topology.Manifold.ThreeSpaceModel ((∞ : WithTop ℕ∞) + 1) V := by
+    simpa using (inferInstance : IsManifold Topology.Manifold.ThreeSpaceModel ∞ V)
   refine DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.exists_localNeck_of_product_chart W hW heps h hdim O V' Φ hcapV
     (by linarith only [hη]) hsmall ?_
   intro w hw m hm

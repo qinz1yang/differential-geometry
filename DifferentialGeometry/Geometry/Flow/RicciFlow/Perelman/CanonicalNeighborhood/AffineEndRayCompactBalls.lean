@@ -27,7 +27,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem NormalizedSequence.basepoint_distance_and_compact_ball_on_affine_endRay
     {eps kappa sigma : ℝ} {pinching : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma pinching)
-    (Q : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel) (hconnected : ConnectedSpace Q.M)
+    (Q : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel) (hconnected : ConnectedSpace Q.M)
     (chi : ℕ → ℕ) (F : PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) Q chi)
     (C : MetricConvergenceData F)
     (href : ∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric)
@@ -38,30 +38,30 @@ theorem NormalizedSequence.basepoint_distance_and_compact_ball_on_affine_endRay
     (hstart : ∀ i, start i ∈ Icc 0 (length i))
     (hzero : ∀ i, gamma i 0 = (X.term (chi i)).basepoint)
     (hsegment : ∀ i, ∀ s ∈ Icc 0 (length i), ∀ t ∈ Icc 0 (length i),
-      metricDistance ((X.term (chi i)).S.base.metric 0) (gamma i s) (gamma i t) = |s - t|)
+      Geometry.Metric.metricDistance ((X.term (chi i)).S.base.metric 0) (gamma i s) (gamma i t) = |s - t|)
     (hlen : Tendsto length atTop (𝓝 L))
     (htail : Tendsto (fun i => length i - start i) atTop (𝓝 ell)) :
     letI := hconnected
-    letI : RiemannianBundle (fun x : Q.M => TangentSpace ThreeSpaceModel x) := Q.riemBundle
-    letI : IsContinuousRiemannianBundle ThreeSpace (fun x : Q.M => TangentSpace ThreeSpaceModel x) := Q.riemBundle_cont
-    letI : TopologicalSpace.MetrizableSpace Q.M := Manifold.metrizableSpace ThreeSpaceModel Q.M
+    letI : RiemannianBundle (fun x : Q.M => TangentSpace Topology.Manifold.ThreeSpaceModel x) := Q.riemBundle
+    letI : IsContinuousRiemannianBundle ThreeSpace (fun x : Q.M => TangentSpace Topology.Manifold.ThreeSpaceModel x) := Q.riemBundle_cont
+    letI : TopologicalSpace.MetrizableSpace Q.M := Manifold.metrizableSpace Topology.Manifold.ThreeSpaceModel Q.M
     letI : T3Space Q.M := inferInstance
-    letI : MetricSpace Q.M := Geometry.Riemannian.HopfRinow.riemMetricSpace (I := ThreeSpaceModel)
+    letI : MetricSpace Q.M := Geometry.Riemannian.HopfRinow.riemMetricSpace (I := Topology.Manifold.ThreeSpaceModel)
     ∀ (E : UniformSpace.Completion Q.M) (ray : Geometry.EndRay E), ray.length = ell →
       (∀ r : ℝ, r < ell → TendstoUniformlyOn
         (fun i (s : Ico 0 ell) => (F.partialDiffeomorph i).symm
           (gamma i (start i + (length i - start i) * s / ell)))
         (fun s : Ico 0 ell => ray.point (ell - s)) atTop {s | (s : ℝ) ≤ r}) →
       ∀ s ∈ Ioo 0 ell,
-        metricDistance Q.metric Q.basepoint (ray.point s) = L - s ∧
+        Geometry.Metric.metricDistance Q.metric Q.basepoint (ray.point s) = L - s ∧
         ∀ r : ℝ, r < s → IsCompact (riemannianClosedBallOf Q.metric (ray.point s) r) := by
   intro E ray hray huniform s hs
   let : ConnectedSpace Q.M := hconnected
-  let : RiemannianBundle (fun x : Q.M => TangentSpace ThreeSpaceModel x) := Q.riemBundle
-  let : IsContinuousRiemannianBundle ThreeSpace (fun x : Q.M => TangentSpace ThreeSpaceModel x) := Q.riemBundle_cont
-  let : TopologicalSpace.MetrizableSpace Q.M := Manifold.metrizableSpace ThreeSpaceModel Q.M
+  let : RiemannianBundle (fun x : Q.M => TangentSpace Topology.Manifold.ThreeSpaceModel x) := Q.riemBundle
+  let : IsContinuousRiemannianBundle ThreeSpace (fun x : Q.M => TangentSpace Topology.Manifold.ThreeSpaceModel x) := Q.riemBundle_cont
+  let : TopologicalSpace.MetrizableSpace Q.M := Manifold.metrizableSpace Topology.Manifold.ThreeSpaceModel Q.M
   let : T3Space Q.M := inferInstance
-  let : MetricSpace Q.M := Geometry.Riemannian.HopfRinow.riemMetricSpace (I := ThreeSpaceModel)
+  let : MetricSpace Q.M := Geometry.Riemannian.HopfRinow.riemMetricSpace (I := Topology.Manifold.ThreeSpaceModel)
   let ray' : DifferentialGeometry.Geometry.Metric.RiemannianLimit.LimitRay Q :=
     { length := ell, length_pos := by rw [← hray]; exact ray.length_pos, point := ray.point }
   have hray' : DifferentialGeometry.Geometry.Metric.RiemannianLimit.IsLimitRay
@@ -77,7 +77,7 @@ theorem NormalizedSequence.basepoint_distance_and_compact_ball_on_affine_endRay
     (fun i s hs t ht => hsegment i s hs t ht)
     hlen htail hray' (fun A hA => hcapture A hA) hs
   refine ⟨?_, ?_⟩
-  · simpa only [metricDistance, ray'] using h.1
+  · simpa only [Geometry.Metric.metricDistance, ray'] using h.1
   · simpa only [ray'] using h.2
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

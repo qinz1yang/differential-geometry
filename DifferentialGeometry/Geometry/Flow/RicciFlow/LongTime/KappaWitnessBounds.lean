@@ -21,8 +21,10 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness
-  SpatialCanonicalAlternative exists_ball_volume_of_spatialCanonicalWitness)
+open Perelman.CanonicalNeighborhood.FiniteHorn (
+   exists_ball_volume_of_spatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalAlternative)
 
 theorem rm_le_of_controlledBall (H : ObservedHistory.{u}) {τ : Icc (0 : ℝ) H.horizon}
     {p : (H.stageAt τ).Carrier} {b : ℝ} (h : H.isParabolicallyRmControlledBall τ p b) :
@@ -41,7 +43,7 @@ theorem rm_le_of_controlledBall (H : ObservedHistory.{u}) {τ : Icc (0 : ℝ) H.
   exact h1
 
 theorem requiresVolume_of_low_point {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {ε C1 C2 : ℝ} {x : P.Carrier} (W : SpatialCanonicalWitness g ε C1 C2 x) (p : P.Carrier)
+    {ε C1 C2 : ℝ} {x : P.Carrier} (W : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 x) (p : P.Carrier)
     (hp : p ∈ connectedComponent x)
     (hlow : metricScalarAt g p < C2⁻¹ * metricScalarAt g x) :
     W.alternative.requiresVolume := by
@@ -57,7 +59,7 @@ theorem requiresVolume_of_low_point {P : OrientedThreeStage.{u}} {g : P.Metric}
 theorem exists_kappa_hi (ε C1 C2 : ℝ) :
     ∃ κ : ℝ, 0 < κ ∧ ∀ (H : ObservedHistory.{u}) (τ : Icc (0 : ℝ) H.horizon)
       (zz : (H.stageAt τ).Carrier) (b : ℝ)
-      (W : SpatialCanonicalWitness (H.stageMetric (H.activeStage τ) τ) ε C1 C2 zz),
+      (W : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage τ) τ) ε C1 C2 zz),
       W.capTubeHasNeckChart ε → W.alternative.requiresVolume →
       H.isParabolicallyRmControlledBall τ zz b →
       ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
@@ -74,7 +76,7 @@ theorem exists_kappa_hi (ε C1 C2 : ℝ) :
 
 theorem gradient_of_witness {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) {ε C1 C2 : ℝ} {Cgrad : ℝ≥0} (hC2 : C2 ≤ (Cgrad : ℝ)) {v : ℝ}
-    {x : P.Carrier} (W : SpatialCanonicalWitness (G.flow.base.metric v) ε C1 C2 x)
+    {x : P.Carrier} (W : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric v) ε C1 C2 x)
     (ξ : TangentSpace ThreeModel x) :
     |scalarDifferential G.flow v x ξ| ≤
       Cgrad * G.flow.scalar v x * Real.sqrt (G.flow.scalar v x) *

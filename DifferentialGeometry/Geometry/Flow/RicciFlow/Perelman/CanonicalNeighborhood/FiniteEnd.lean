@@ -36,8 +36,8 @@ universe u
 private theorem exists_homeomorph_annular_end
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [T2Space M]
-    (ann : ℕ → PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)
-    (eta : ℕ → Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (F : ℕ → Cylinder → M)
+    (ann : ℕ → PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M ∞)
+    (eta : ℕ → Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (F : ℕ → Geometry.Neck.Cylinder → M)
     (hsource : ∀ n, univ ×ˢ Icc (0 : ℝ) 1 ⊆ (ann n).source)
     (hleft : ∀ n p, ann n (p, 0) = F n (p, 0))
     (hright : ∀ n p, ann n (p, 1) = F (n + 1) (eta n p, 0))
@@ -58,14 +58,14 @@ private theorem exists_homeomorph_annular_end
           (E (p, ⟨n + (s : ℝ), add_nonneg (Nat.cast_nonneg n) s.property.1⟩) : M) =
             ann (n + 1) (theta n p, s)) ∧
         (∀ s : Ici (0 : ℝ), Nonempty (DifferentialGeometry.Topology.SmoothTwoSidedCollar
-          SphereModel ThreeSpaceModel (fun p : Sphere 2 => (E (p, s) : M)))) ∧
+          SphereModel Topology.Manifold.ThreeSpaceModel (fun p : Sphere 2 => (E (p, s) : M)))) ∧
         ∃ D : Sphere 2 × Ioi (0 : ℝ) ≃ₜ
             interior (⋃ n, ann (n + 1) '' (univ ×ˢ Icc (0 : ℝ) 1)),
           ∀ (p : Sphere 2) (s : Ioi (0 : ℝ)), (D (p, s) : M) =
             (E (p, ⟨s, (show 0 ≤ (s : ℝ) from s.property.le)⟩) : M) := by
   have hlocalShift (k : ℕ) := hlocalAnn.comp_injective
     (g := fun n : ℕ => n + k) (fun _ _ hij => Nat.add_right_cancel hij)
-  let unit : Sphere 2 × Icc (0 : ℝ) 1 ≃ₜ (univ ×ˢ Icc (0 : ℝ) 1 : Set Cylinder) :=
+  let unit : Sphere 2 × Icc (0 : ℝ) 1 ≃ₜ (univ ×ˢ Icc (0 : ℝ) 1 : Set Geometry.Neck.Cylinder) :=
     (((Homeomorph.Set.univ (Sphere 2)).symm).prodCongr (Homeomorph.refl _)).trans
       (Homeomorph.Set.prod univ (Icc (0 : ℝ) 1)).symm
   let e (n : ℕ) : Sphere 2 × Icc (0 : ℝ) 1 ≃ₜ
@@ -135,7 +135,7 @@ private theorem exists_homeomorph_annular_end
       contMDiff_invFun := hthetaInverse n }
   have hsections (s : Ici (0 : ℝ)) :
       Nonempty (DifferentialGeometry.Topology.SmoothTwoSidedCollar
-        SphereModel ThreeSpaceModel (fun p : Sphere 2 => (E (p, s) : M))) := by
+        SphereModel Topology.Manifold.ThreeSpaceModel (fun p : Sphere 2 => (E (p, s) : M))) := by
     let n := Nat.floor (s : ℝ)
     let t : Icc (0 : ℝ) 1 := ⟨(s : ℝ) - n,
       sub_nonneg.mpr (Nat.floor_le s.property),
@@ -150,7 +150,7 @@ private theorem exists_homeomorph_annular_end
       funext p
       rw [← hst]
       exact (hE n p t).trans (he n (theta n p) t)
-    let O : TopologicalSpace.Opens Cylinder := ⟨(ann (n + 1)).source, (ann (n + 1)).open_source⟩
+    let O : TopologicalSpace.Opens Geometry.Neck.Cylinder := ⟨(ann (n + 1)).source, (ann (n + 1)).open_source⟩
     let Φ := DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo
       (ann (n + 1)) (U := O) (subset_refl _)
     obtain ⟨c, _, _, _⟩ :=
@@ -176,32 +176,32 @@ private theorem pathConnectedSpace_of_cylinder_homeomorph
 
 private theorem exists_restricted_neck
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-    (g : SmoothRiemannianMetric ThreeSpaceModel M) (W : TopologicalSpace.Opens M)
-    {eps : ℝ} (x : W) (nk : SpatialNeck g eps (x : M))
+    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (W : TopologicalSpace.Opens M)
+    {eps : ℝ} (x : W) (nk : Geometry.Neck.SpatialNeck g eps (x : M))
     (hmap : nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ⊆ (W : Set M)) :
-    ∃ nkW : SpatialNeck (g.restrictOpen W) eps x,
+    ∃ nkW : Geometry.Neck.SpatialNeck (g.restrictOpen W) eps x,
       nkW.map.source = nk.map.source ∩ nk.map ⁻¹' (W : Set M) ∧
       (∀ y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, (nkW.map y : M) = nk.map y) ∧
       ∀ y : W, nkW.map.symm y = nk.map.symm (y : M) := by
   refine ⟨nk.restrictOpen (U := W) (x := x) hmap,
-    SpatialNeck.restrictOpen_map_source (U := W) (x := x) nk hmap, ?_,
-    SpatialNeck.restrictOpen_map_symm (U := W) (x := x) nk hmap⟩
-  exact fun y hy => SpatialNeck.restrictOpen_map_coe (U := W) (x := x) nk hmap
+    Geometry.Neck.SpatialNeck.restrictOpen_map_source (U := W) (x := x) nk hmap, ?_,
+    Geometry.Neck.SpatialNeck.restrictOpen_map_symm (U := W) (x := x) nk hmap⟩
+  exact fun y hy => Geometry.Neck.SpatialNeck.restrictOpen_map_coe (U := W) (x := x) nk hmap
     (hmap ⟨y, hy, rfl⟩)
 
 private theorem scalar_distance_lower_bound_of_mem_neck_ball
-    {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-    (g : SmoothRiemannianMetric ThreeSpaceModel M)
+    {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
     (hM : ∀ x y : M, edist x y = riemannianEDistOf g x y)
-    {eps : ℝ} {x : M} (nk : SpatialNeck g eps x) (hsmall : eps ≤ 1 / 8646)
+    {eps : ℝ} {x : M} (nk : Geometry.Neck.SpatialNeck g eps x) (hsmall : eps ≤ 1 / 8646)
     (q : UniformSpace.Completion M)
     (hcenter : eps⁻¹ ^ 2 ≤ metricScalarAt g x * dist q (x : UniformSpace.Completion M) ^ 2)
     {y : M} (hy : y ∈ nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹))
     (hball : y ∈ riemannianClosedBallOf g x
       ((3 * eps⁻¹ / 100) / Real.sqrt (metricScalarAt g x))) :
     eps⁻¹ ^ 2 / 8 ≤ metricScalarAt g y * dist q (y : UniformSpace.Completion M) ^ 2 := by
-  have : IsManifold ThreeSpaceModel 1 M := inferInstance
+  have : IsManifold Topology.Manifold.ThreeSpaceModel 1 M := inferInstance
   have hip : 0 ≤ eps⁻¹ := (inv_pos.mpr nk.eps_pos).le
   change riemannianEDistOf g x y ≤ ENNReal.ofReal
     ((3 * eps⁻¹ / 100) / Real.sqrt (metricScalarAt g x)) at hball
@@ -220,13 +220,13 @@ private theorem scalar_distance_lower_bound_of_mem_neck_ball
   nlinarith only [mul_le_mul_of_nonneg_right hfactor (sq_nonneg eps⁻¹)]
 
 private theorem axis_mem_interior_of_frontier_eq_central_sphere
-    {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-    (metric : SmoothRiemannianMetric ThreeSpaceModel M)
+    {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    (metric : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
     (hmetric : ∀ x y : M, edist x y = riemannianEDistOf metric x y)
     {r eps : ℝ} (hsmall : eps < 1 / 1000000)
     (gamma : C(Ico 0 r, M)) (hgamma : Isometry gamma)
     (a b : Ico (0 : ℝ) r) (hab : (a : ℝ) < b)
-    (nk : SpatialNeck metric eps (gamma a))
+    (nk : Geometry.Neck.SpatialNeck metric eps (gamma a))
     (hstep : (b : ℝ) - a = (eps⁻¹ / 40) / Real.sqrt (metricScalarAt metric (gamma a)))
     {U : Set M} (hfront : frontier U = nk.map '' (univ ×ˢ {(0 : ℝ)}))
     (hstart : gamma b ∈ interior U) :
@@ -286,10 +286,10 @@ private theorem inv_sq_div_eight_gt_of_small {alpha : ℝ}
 
 private theorem exists_restricted_completion_endpoint
     {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeSpaceModel ∞ M]
-    (g : SmoothRiemannianMetric ThreeSpaceModel M)
+    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
     (hM : ∀ x y : M, edist x y = riemannianEDistOf g x y)
-    (hsec : ∀ (x : M) (v w : TangentSpace ThreeSpaceModel x), 0 ≤ metricRm04StandardAt g x v w w v)
+    (hsec : ∀ (x : M) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x), 0 ≤ metricRm04StandardAt g x v w w v)
     (W : TopologicalSpace.Opens M) (D : Sphere 2 × Ioi (0 : ℝ) ≃ₜ W)
     [ConnectedSpace (Sphere 2)]
     {a b : ℝ} (hab : a < b) (γ : C(Ico a b, W))
@@ -302,7 +302,7 @@ private theorem exists_restricted_completion_endpoint
     (hscalarAmbient : Tendsto (fun n => metricScalarAt g (γ (t n) : M)) atTop atTop)
     (regions : ℕ → Set M) (hregions : ∀ n, IsCompact (regions n))
     (hregionsW : ∀ n, regions n ⊆ (W : Set M))
-    (nk : ∀ n, SpatialNeck g eps (γ (t n) : M))
+    (nk : ∀ n, Geometry.Neck.SpatialNeck g eps (γ (t n) : M))
     (hregionsNeck : ∀ n, regions n ⊆ (nk n).map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹))
     (hwindow : ∀ᶠ n in atTop, (nk n).map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ⊆ (W : Set M))
     (B : Set M) (hB : IsCompact B)
@@ -359,8 +359,8 @@ private theorem exists_restricted_completion_endpoint
             let _ := K.metricSpace
             TotallyBounded (univ : Set (Quotient K.setoid)) ∧
               CompactSpace (UniformSpace.Completion (Quotient K.setoid)) := by
-  have : IsManifold ThreeSpaceModel 1 M := inferInstance
-  have : IsManifold ThreeSpaceModel 1 W := inferInstance
+  have : IsManifold Topology.Manifold.ThreeSpaceModel 1 M := inferInstance
+  have : IsManifold Topology.Manifold.ThreeSpaceModel 1 W := inferInstance
   let hW := pathConnectedSpace_of_cylinder_homeomorph W D
   let _ : PathConnectedSpace W := hW
   refine ⟨hW, ?_⟩
@@ -376,7 +376,7 @@ private theorem exists_restricted_completion_endpoint
         exact ⟨⟨x, hregionsW n hx⟩, hx, rfl⟩
     rw [heq]
     exact hregions n
-  have hnecks : ∀ᶠ n in atTop, ∃ neck : SpatialNeck (g.restrictOpen W) eps (γ (t n)),
+  have hnecks : ∀ᶠ n in atTop, ∃ neck : Geometry.Neck.SpatialNeck (g.restrictOpen W) eps (γ (t n)),
       A n ⊆ neck.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) := by
     filter_upwards [hwindow] with n hn
     let neck := (nk n).restrictOpen (U := W) (x := γ (t n)) hn
@@ -384,7 +384,7 @@ private theorem exists_restricted_completion_endpoint
     intro y hy
     obtain ⟨z, hz, hzy⟩ := hregionsNeck n hy
     refine ⟨z, hz, Subtype.ext ?_⟩
-    exact (SpatialNeck.restrictOpen_map_coe (U := W) (x := γ (t n)) (nk n) hn
+    exact (Geometry.Neck.SpatialNeck.restrictOpen_map_coe (U := W) (x := γ (t n)) (nk n) hn
       (hn ⟨z, hz, rfl⟩)).trans hzy
   have hBcover (x : W) (hx : x ∉ ⋃ n, A n) : (x : M) ∈ B := by
     apply hBcover x
@@ -495,7 +495,7 @@ private theorem exists_restricted_completion_endpoint
   have hcoeOpen : Topology.IsOpenEmbedding (fun x : W => (x : UniformSpace.Completion W)) := by
     let _ : LocallyCompactSpace W := ChartedSpace.locallyCompactSpace ThreeSpace W
     exact (UniformSpace.Completion.isDenseEmbedding_coe).isOpenEmbedding
-  have hfrontNecks : ∀ᶠ N in atTop, ∃ neck : SpatialNeck (g.restrictOpen W) eps (γ (t N)),
+  have hfrontNecks : ∀ᶠ N in atTop, ∃ neck : Geometry.Neck.SpatialNeck (g.restrictOpen W) eps (γ (t N)),
       frontier (⋃ n, A (n + N)) ⊆ neck.map '' (univ ×ˢ {(0 : ℝ)}) := by
     filter_upwards [hwindow] with N hN
     let neck := (nk N).restrictOpen (U := W) (x := γ (t N)) hN
@@ -508,7 +508,7 @@ private theorem exists_restricted_completion_endpoint
         exact hx
       obtain ⟨z, hz, hzx⟩ := hfrontRegions N hxM
       refine ⟨z, hz, Subtype.ext ?_⟩
-      exact (SpatialNeck.restrictOpen_map_coe (U := W) (x := γ (t N)) (nk N) hN
+      exact (Geometry.Neck.SpatialNeck.restrictOpen_map_coe (U := W) (x := γ (t N)) (nk N) hN
         (hzx.symm ▸ x.property)).trans hzx
     exact ⟨neck, hfrontW⟩
   have hshort : ∀ᶠ N in atTop, ∀ x ∈ frontier (⋃ n, A (n + N)),
@@ -627,11 +627,11 @@ private theorem exists_restricted_completion_endpoint
     exact ⟨K, hK, htb⟩
 
 theorem exists_spatialNeck_sequence_with_punctured_completion
-    {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-    (metric : SmoothRiemannianMetric ThreeSpaceModel M)
+    {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    (metric : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
     (hmetric : ∀ x y : M, edist x y = riemannianEDistOf metric x y)
     {b alpha : ℝ} (hb : 0 < b) (ha : 0 < alpha) (hsmall : alpha < 1 / 2000000)
-    (hsec : ∀ (x : M) (v w : TangentSpace ThreeSpaceModel x),
+    (hsec : ∀ (x : M) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
       0 ≤ metricRm04StandardAt metric x v w w v)
     (g : C(Ico 0 b, M)) (hg : Isometry g)
     (hblow : Tendsto (fun t => metricScalarAt metric (g t))
@@ -640,9 +640,9 @@ theorem exists_spatialNeck_sequence_with_punctured_completion
     (hq : Tendsto (fun t => (g t : UniformSpace.Completion M))
       (comap (Subtype.val : Ico 0 b → ℝ) (𝓝 b)) (𝓝 q))
     (hnecks : ∀ᶠ tau : Ico 0 b in comap (Subtype.val : Ico 0 b → ℝ) (𝓝 b),
-      Nonempty (SpatialNeck metric alpha (g tau))) :
+      Nonempty (Geometry.Neck.SpatialNeck metric alpha (g tau))) :
         ∃ t : ℕ → Ico 0 b,
-          ∃ nk : ∀ n, SpatialNeck metric (2 * alpha) (g (t n)),
+          ∃ nk : ∀ n, Geometry.Neck.SpatialNeck metric (2 * alpha) (g (t n)),
             StrictMono (fun n => (t n : ℝ)) ∧
             Tendsto (fun n => (t n : ℝ)) atTop (𝓝 b) ∧
             (∀ n, (t (n + 1) : ℝ) - t n =
@@ -658,7 +658,7 @@ theorem exists_spatialNeck_sequence_with_punctured_completion
             LocallyFinite (fun n =>
               (nk n).map '' (univ ×ˢ Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹)) ∧
             ∃ eta : ℕ → Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
-              ∃ Ψ : ℕ → PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞,
+              ∃ Ψ : ℕ → PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M ∞,
                 (∀ n, (univ ×ˢ Icc (0 : ℝ) 1 ⊆ (Ψ n).source) ∧
                   (∀ p, Ψ n (p, 0) = (nk n).map (p, 0)) ∧
                   (∀ p, Ψ n (p, 1) = (nk (n + 1)).map (eta n p, 0)) ∧
@@ -720,7 +720,7 @@ theorem exists_spatialNeck_sequence_with_punctured_completion
                         add_nonneg (Nat.cast_nonneg n) s.property.1⟩) : M) =
                           Ψ (n + 1) (theta n p, s)) ∧
                     (∀ s : Ici (0 : ℝ), Nonempty
-                      (DifferentialGeometry.Topology.SmoothTwoSidedCollar SphereModel ThreeSpaceModel
+                      (DifferentialGeometry.Topology.SmoothTwoSidedCollar SphereModel Topology.Manifold.ThreeSpaceModel
                         (fun p : Sphere 2 => (E (p, s) : M)))) ∧
                     ∃ D : Sphere 2 × Ioi (0 : ℝ) ≃ₜ
                       interior (⋃ n, Ψ (n + 1) '' (univ ×ˢ Icc (0 : ℝ) 1)),
@@ -737,7 +737,7 @@ theorem exists_spatialNeck_sequence_with_punctured_completion
                           riemannianEDistOf (metric.restrictOpen W) (gW v) (gW w) =
                             edist v w) ∧
                         (∀ᶠ n in atTop, ∃ hn : (t 2 : ℝ) ≤ t n,
-                          ∃ nkW : SpatialNeck (metric.restrictOpen W) (2 * alpha)
+                          ∃ nkW : Geometry.Neck.SpatialNeck (metric.restrictOpen W) (2 * alpha)
                             (gW ⟨t n, hn, (t n).property.2⟩),
                             nkW.map.source = (nk n).map.source ∩
                               (nk n).map ⁻¹' (W : Set M) ∧
@@ -813,7 +813,7 @@ theorem exists_spatialNeck_sequence_with_punctured_completion
                                     let _ := K.metricSpace
                                     TotallyBounded (univ : Set (Quotient K.setoid)) ∧
                                       CompactSpace (UniformSpace.Completion (Quotient K.setoid)) := by
-  have : IsManifold ThreeSpaceModel 1 M := inferInstance
+  have : IsManifold Topology.Manifold.ThreeSpaceModel 1 M := inferInstance
   have hmap : NeBot (map (Subtype.val : Ico 0 b → ℝ)
       (comap (Subtype.val : Ico 0 b → ℝ) (𝓝 b))) := by
     rw [map_comap_setCoe_val]
@@ -834,7 +834,7 @@ theorem exists_spatialNeck_sequence_with_punctured_completion
   have ha0 : 0 ≤ a := le_max_left _ _
   have har : a < b := max_lt hb (by linarith only [hdelta])
   have hgood (tau : Ico 0 b) (htau : a ≤ (tau : ℝ)) :
-      Nonempty (SpatialNeck metric alpha (g tau)) := by
+      Nonempty (Geometry.Neck.SpatialNeck metric alpha (g tau)) := by
     have hd : dist (tau : ℝ) b < delta := by
       rw [Real.dist_eq, abs_of_neg (sub_neg.mpr tau.property.2), neg_sub]
       have hh : b - delta / 2 ≤ (tau : ℝ) := (le_max_right _ _).trans htau
@@ -874,7 +874,7 @@ theorem exists_spatialNeck_sequence_with_punctured_completion
   have hscalar : Tendsto (fun n => metricScalarAt metric (g (incl (t n)))) cofinite atTop := by
     rw [Nat.cofinite_eq_atTop]
     exact hblow.comp htend
-  have hlocal := SpatialNeck.locallyFinite_of_scalar_tendsto_atTop nk
+  have hlocal := Geometry.Neck.SpatialNeck.locallyFinite_of_scalar_tendsto_atTop nk
     (eta := 2 * alpha) (by linarith only [hsmall] : 2 * alpha < 1 / 4323) (fun _ => le_rfl) hscalar
   have hsource := fun n => (hannuli n).1
   have hleft := fun n => (hannuli n).2.1
@@ -1021,7 +1021,7 @@ theorem exists_spatialNeck_sequence_with_punctured_completion
       rw [hg.edist_eq] at h
       exact h
   have hnkW : ∀ᶠ n in atTop, ∃ hn : (t 2 : ℝ) ≤ t n,
-      ∃ nkW : SpatialNeck (metric.restrictOpen W) (2 * alpha)
+      ∃ nkW : Geometry.Neck.SpatialNeck (metric.restrictOpen W) (2 * alpha)
         (gW ⟨t n, hn, (t n).property.2⟩),
         nkW.map.source = (nk n).map.source ∩ (nk n).map ⁻¹' (W : Set M) ∧
         (∀ y ∈ univ ×ˢ Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹,
@@ -1086,11 +1086,11 @@ theorem exists_spatialNeck_sequence_with_punctured_completion
   exact hcompletion
 
 theorem exists_punctured_cone_end_of_spatial_necks
-    {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-    (metric : SmoothRiemannianMetric ThreeSpaceModel M)
+    {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    (metric : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
     (hmetric : ∀ x y : M, edist x y = riemannianEDistOf metric x y)
     {b alpha : ℝ} (hb : 0 < b) (ha : 0 < alpha) (hsmall : alpha < 1 / 2000000)
-    (hsec : ∀ (x : M) (v w : TangentSpace ThreeSpaceModel x),
+    (hsec : ∀ (x : M) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
       0 ≤ metricRm04StandardAt metric x v w w v)
     (g : C(Ico 0 b, M)) (hg : Isometry g)
     (hblow : Tendsto (fun t => metricScalarAt metric (g t))
@@ -1099,7 +1099,7 @@ theorem exists_punctured_cone_end_of_spatial_necks
     (hq : Tendsto (fun t => (g t : UniformSpace.Completion M))
       (comap (Subtype.val : Ico 0 b → ℝ) (𝓝 b)) (𝓝 q))
     (hnecks : ∀ᶠ tau : Ico 0 b in comap (Subtype.val : Ico 0 b → ℝ) (𝓝 b),
-      Nonempty (SpatialNeck metric alpha (g tau))) :
+      Nonempty (Geometry.Neck.SpatialNeck metric alpha (g tau))) :
     ∃ W : TopologicalSpace.Opens M, ∃ hW : PathConnectedSpace W,
       let _ : PathConnectedSpace W := hW
       let mW : MetricSpace W :=
@@ -1131,7 +1131,7 @@ theorem exists_punctured_cone_end_of_spatial_necks
             metricScalarAt (metric.restrictOpen W) (x n) *
               dist (x n : UniformSpace.Completion W) qW ^ 2 ≤ B) ∧
           Nonempty (DifferentialGeometry.Toponogov.PuncturedConeApproximation qW delta) := by
-  have : IsManifold ThreeSpaceModel 1 M := inferInstance
+  have : IsManifold Topology.Manifold.ThreeSpaceModel 1 M := inferInstance
   obtain ⟨t, nk, hsequence⟩ :=
     exists_spatialNeck_sequence_with_punctured_completion metric hmetric hb ha hsmall
       hsec g hg hblow q hq hnecks

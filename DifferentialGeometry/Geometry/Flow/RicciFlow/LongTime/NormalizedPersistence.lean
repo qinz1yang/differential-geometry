@@ -23,7 +23,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
 theorem fixedHamiltonIveyBarrier_zero_le {R ν : ℝ} (key : -3 / (-ν)⁻¹ ≤ R) :
     fixedHamiltonIveyBarrier 0 (-ν) ≤ R := by

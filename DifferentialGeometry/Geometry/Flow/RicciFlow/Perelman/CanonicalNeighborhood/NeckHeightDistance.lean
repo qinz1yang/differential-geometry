@@ -20,13 +20,13 @@ open DifferentialGeometry.Geometry.Neck
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.collar_ball_subset_image_of_eps_lt_one (C : CylinderReference)
-    (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M) (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
+    (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞)
     {U : Set Cylinder} {times : Set ℝ} {order : ℕ} {eps R : ℝ}
     {h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder}
-    (cmp : MetricComparisonOn h g F U times order eps) (hmetric : h 0 = C.metric 0)
+    (cmp : Geometry.Metric.Comparison.MetricComparisonOn h g F U times order eps) (hmetric : h 0 = C.metric 0)
     (heps : eps < 1) (hzero : 0 ∈ times) (hR : 0 < R)
     (hsource : U ⊆ F.source) (hslab : univ ×ˢ Icc (-R) R ⊆ U)
     (p : Sphere 2) :
@@ -51,7 +51,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.collar_ball_subset_image_of_ep
   exact hcapture.trans (image_mono hball)
 
 theorem StrongNeck.sqrt_one_sub_mul_le_edistOf_of_height
-    {J : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) J}
+    {J : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) J}
     {eps : ℝ} {x : M} {t : ℝ} (neck : StrongNeck S eps x t)
     {R : ℝ} (hR : 0 < R) {q : Sphere 2} {l : ℝ}
     (hRl : R < |l|) (hl : |l| < eps⁻¹) :

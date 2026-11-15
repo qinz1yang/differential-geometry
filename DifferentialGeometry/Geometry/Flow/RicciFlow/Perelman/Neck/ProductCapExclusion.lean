@@ -18,8 +18,8 @@ open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-  {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {p : M}
   {F H : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [TopologicalSpace H] {J : ModelWithCorners ℝ F H} [J.Boundaryless]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold J ∞ N]
@@ -36,20 +36,20 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace ThreeSpace (M i)]
-  [∀ i, IsManifold ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)]
+  [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)]
   {F H : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [TopologicalSpace H] {J : ModelWithCorners ℝ F H} [J.Boundaryless]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold J ∞ N]
   [T2Space N] [ConnectedSpace N] [SigmaCompactSpace N]
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.eventually_interior_eq_empty_of_frontier_necks_of_product_convergence
-    (g : ∀ i, SmoothRiemannianMetric ThreeSpaceModel (M i)) (eps : ℕ → ℝ) (p : ∀ i, M i)
+    (g : ∀ i, SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (M i)) (eps : ℕ → ℝ) (p : ∀ i, M i)
     (nk : ∀ i, SpatialNeck (g i) (eps i) (p i))
     (heps : ∀ᶠ i in atTop, eps i ≤ 1 / 1000)
     (s : ℕ → ℝ) (hs : ∀ i, s i ∈ Ioo (-(eps i)⁻¹) (eps i)⁻¹)
     (h : SmoothRiemannianMetric J N) (hdim : Module.finrank ℝ F = 2)
     (O : TopologicalSpace.Opens (N × ℝ)) (V : ∀ i, TopologicalSpace.Opens (M i))
-    (Φ : ∀ i, O ≃ₘ⟮J.prod 𝓘(ℝ), ThreeSpaceModel⟯ V i)
+    (Φ : ∀ i, O ≃ₘ⟮J.prod 𝓘(ℝ), Topology.Manifold.ThreeSpaceModel⟯ V i)
     (K : ∀ i, Set (M i)) (hK : ∀ i, IsCompact (K i)) (hKV : ∀ i, K i ⊆ V i)
     (hfront : ∀ i, frontier (K i) = range (fun q : Sphere 2 => (nk i).map (q, s i)))
     (A : Set O) (hA : IsCompact A)
@@ -85,10 +85,10 @@ open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
 
 omit [T2Space M] in
-private theorem _root_.DifferentialGeometry.Geometry.Neck.scale_metric_ratio (g : SmoothRiemannianMetric ThreeSpaceModel M)
+private theorem _root_.DifferentialGeometry.Geometry.Neck.scale_metric_ratio (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
     {q Q : ℝ} (hq : 0 < q) (hQ : 0 < Q) :
     scaleMetric (Q / q) (div_pos hQ hq) (DifferentialGeometry.scaleMetric q hq g) = scaleMetric Q hQ g := by
   apply SmoothRiemannianMetric.ext_inner
@@ -98,7 +98,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.scale_metric_ratio (g 
 
 omit [T2Space M] in
 private theorem _root_.DifferentialGeometry.Geometry.Neck.cap_subset_ball_at_mem_of_scale_ratio
-    (g : SmoothRiemannianMetric ThreeSpaceModel M) {q Q A R : ℝ}
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) {q Q A R : ℝ}
     (hq : 0 < q) (hQ : 0 < Q) (hA : 0 < A) (hR : 0 < R)
     (hratio : Q / q ≤ A) {K : Set M} {x z : M} (hx : x ∈ K)
     (hball : K ⊆ riemannianBallOf (DifferentialGeometry.scaleMetric q hq g) z R) :
@@ -125,7 +125,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.cap_subset_ball_at_mem
   convert hb using 1; congr 1; ring
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.not_mem_interior_of_frontier_in_scaled_product_chart
-    (g : SmoothRiemannianMetric ThreeSpaceModel M) {q Q A b R eps : ℝ}
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) {q Q A b R eps : ℝ}
     (hq : 0 < q) (hQ : 0 < Q) (hb : 0 ≤ b)
     (hratio : Q / q ≤ A) {p x z : M}
     (nk : SpatialNeck (DifferentialGeometry.scaleMetric q hq g) eps p) (heps : eps ≤ 1 / 1000)
@@ -140,7 +140,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.not_mem_interior_o
     [T2Space N] [ConnectedSpace N] [SigmaCompactSpace N]
     (hprod : SmoothRiemannianMetric J N) (hdim : Module.finrank ℝ F = 2)
     (O : TopologicalSpace.Opens (N × ℝ)) (V : TopologicalSpace.Opens M)
-    (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), ThreeSpaceModel⟯ V)
+    (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), Topology.Manifold.ThreeSpaceModel⟯ V)
     (hcapture : riemannianBallOf (DifferentialGeometry.scaleMetric Q hQ g) x (2 * Real.sqrt A * R) ⊆ V)
     {δ : ℝ} (hδ : δ ≤ 1/4) (hδsmall : 720*δ < (b/A)/16)
     (hproduct : ∀ y : V, y.val ∈ frontier K → ∀ m : ℕ, m ≤ 2 →

@@ -29,7 +29,7 @@ theorem exists_ball_volume_lower_of_whole_canonical_component_and_seed
       metricScalarAt g p ≤ 3 / r ^ 2 →
       ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
         riemannianVolumeMeasure ThreeModel P.Carrier g (riemannianBallOf g p r) →
-      ∀ W : SpatialCanonicalWitness g ε C1 C2 x,
+      ∀ W : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 x,
         W.alternative.isWholeComponent →
         ENNReal.ofReal (κ * ρ ^ 3) ≤
           riemannianVolumeMeasure ThreeModel P.Carrier g (riemannianBallOf g x ρ) := by

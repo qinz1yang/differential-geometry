@@ -34,8 +34,8 @@ universe u
 private theorem exists_spatial_neck_curvature_constants_CXSP :
     ∃ B0 B2 : ℝ, 0 < B0 ∧ 0 < B2 ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-        (g : SmoothRiemannianMetric ThreeSpaceModel M) (eps : ℝ) (x : M),
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+        (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (eps : ℝ) (x : M),
         SpatialNeck g eps x →
         curvDerivNorm 0 g x ≤ B0 * metricScalarAt g x ∧
         curvDerivNorm 2 g x ≤ B2 * metricScalarAt g x ^ 2 := by
@@ -156,16 +156,16 @@ universe u
 theorem exists_spatial_neck_scalar_time_constant :
     ∃ Cneck : ℝ, 0 < Cneck ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := M) D),
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        {D : RealTimeInterval} (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
         IsSolutionOn S → ∀ t : ℝ, t ∈ D.regular → ∀ (x : M) (eps : ℝ),
         SpatialNeck (S.base.metric t) eps x →
           |derivWithin (fun r => S.scalar r x) (Iic t) t| ≤ Cneck * S.scalar t x ^ 2 := by
   obtain ⟨B0, B2, hB0, hB2, hbound⟩ := exists_spatial_neck_curvature_constants_CXSP.{u}
   refine ⟨3 ^ 6 * B2 + 2 * 3 ^ 4 * B0 ^ 2, by positivity, ?_⟩
   intro M _ _ _ _ _ D S hS t ht x eps nk
-  let _ : IsManifold ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
-  let _ : IsManifold ThreeSpaceModel 2 M := IsManifold.of_le (n := ∞) (by decide)
+  let _ : IsManifold Topology.Manifold.ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
+  let _ : IsManifold Topology.Manifold.ThreeSpaceModel 2 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   let Q := S.scalar t x
   have hQ : 0 < Q := nk.Q_pos
@@ -177,8 +177,8 @@ theorem exists_spatial_neck_scalar_time_constant :
       simpa only [curvDerivNorm] using hR0
     have hnn : 0 ≤ curvDerivNormSq 0 (S.base.metric t) x := by
       simpa [curvDerivNormSq] using
-        normSq0S_nonneg (I := ThreeSpaceModel) (M := M) (S.base.metric t) x (0 + 4)
-          (curvCovDeriv (I := ThreeSpaceModel) (M := M) (S.base.metric t) 0 x)
+        normSq0S_nonneg (I := Topology.Manifold.ThreeSpaceModel) (M := M) (S.base.metric t) x (0 + 4)
+          (curvCovDeriv (I := Topology.Manifold.ThreeSpaceModel) (M := M) (S.base.metric t) 0 x)
     have hsq := (sq_le_sq₀ (Real.sqrt_nonneg _) (mul_nonneg hB0.le hQ.le)).mpr hR0'
     rwa [Real.sq_sqrt hnn] at hsq
   have hsecond : curvDerivNormSq 2 (S.base.metric t) x ≤ (B2 * Q ^ 2) ^ 2 := by
@@ -186,8 +186,8 @@ theorem exists_spatial_neck_scalar_time_constant :
       simpa only [curvDerivNorm] using hR2
     have hnn : 0 ≤ curvDerivNormSq 2 (S.base.metric t) x := by
       simpa [curvDerivNormSq] using
-        normSq0S_nonneg (I := ThreeSpaceModel) (M := M) (S.base.metric t) x (2 + 4)
-          (curvCovDeriv (I := ThreeSpaceModel) (M := M) (S.base.metric t) 2 x)
+        normSq0S_nonneg (I := Topology.Manifold.ThreeSpaceModel) (M := M) (S.base.metric t) x (2 + 4)
+          (curvCovDeriv (I := Topology.Manifold.ThreeSpaceModel) (M := M) (S.base.metric t) 2 x)
     have hsq := (sq_le_sq₀ (Real.sqrt_nonneg _)
       (mul_nonneg hB2.le (sq_nonneg Q))).mpr hR2'
     rwa [Real.sq_sqrt hnn] at hsq

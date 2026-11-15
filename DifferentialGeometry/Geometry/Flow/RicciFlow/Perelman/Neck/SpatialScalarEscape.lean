@@ -14,8 +14,8 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-  [T2Space M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+  [T2Space M] {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ}
 
 theorem tendsto_spatial_neck_center_scalar_atTop_of_midpoint_cocompact
     (p : ℕ → M) (neck : ∀ n, SpatialNeck g eps (p n))

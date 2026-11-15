@@ -29,13 +29,13 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 def WindowedTerminalComparison {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
     {J : RealTimeInterval} (B : BackwardExtension L J)
-    (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M) : Prop :=
+    (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M) : Prop :=
   g 0 = L.space.metric ∧
     ∃ diagonal : ℕ → ℕ, StrictMono diagonal ∧
       ∀ K : Set L.space.M, IsCompact K → ∀ a b : ℝ, a ≤ b →
         Set.Icc a b ⊆ D.carrier → ∀ order : ℕ, ∀ eps : ℝ, 0 < eps →
           ∀ᶠ i in Filter.atTop,
-            Nonempty (MetricComparisonOn (fun s => g s)
+            Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun s => g s)
               (fun s => (X.term (L.subseq (B.subseq (diagonal i)))).S.base.metric s)
               (L.maps.partialDiffeomorph (B.subseq (diagonal i)))
               K (Set.Icc a b) order eps)
@@ -43,7 +43,7 @@ def WindowedTerminalComparison {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
 theorem windowedTerminalComparison_comp {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
     {J : RealTimeInterval} {B : BackwardExtension L J}
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M}
+    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M}
     (h : WindowedTerminalComparison B D g) {e : ℕ → ℕ} (he : StrictMono e) :
     WindowedTerminalComparison B D g := by
   obtain ⟨hg0, diagonal, hdiag, hcomp⟩ := h
@@ -94,7 +94,7 @@ theorem halfLineExtensionExists_uniform_of_windowedTerminalComparison {kappa sig
 theorem slabLimitExists_of_windowedTerminalComparison {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {Y : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit Y}
     {J : RealTimeInterval} {B : BackwardExtension L J}
-    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M}
+    {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M}
     (h : WindowedTerminalComparison B ancientTimeInterval g)
     {depthBound : ℝ} (hdepth : depthBound ≤ 2 * modelDepth eps)
     (hb : TerminalSlabBounds L depthBound) {delta : ℝ} :

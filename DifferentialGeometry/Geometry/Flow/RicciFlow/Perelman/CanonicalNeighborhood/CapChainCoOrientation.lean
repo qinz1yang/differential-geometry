@@ -54,7 +54,7 @@ def _root_.DifferentialGeometry.Geometry.Neck.cylinderIdentity : PartialDiffeomo
 
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.cylinderIdentity_trans (Φ : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder N ∞) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.cylinderIdentity_trans (Φ : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder N ∞) :
     cylinderIdentity.trans Φ = Φ := by
   apply PartialDiffeomorph.eq_of_toPartialEquiv_eq
   rw [PartialDiffeomorph.trans_toPartialEquiv, OpenPartialHomeomorph.trans_toPartialEquiv]
@@ -110,15 +110,15 @@ end CylinderCoOrientationModels
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps t : ℝ} {x : M}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps t : ℝ} {x : M}
 
 section TransitionReduction
 
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.PartialDiffeomorph.mem_target_of_mem_trans_target
-    (Φ : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder N ∞) (ψ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞)
+    (Φ : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder N ∞) (ψ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞)
     {z : Cylinder} (hz : z ∈ Φ.source)
     (hzt : Φ z ∈ (ψ.trans Φ).target) : z ∈ ψ.target := by
   rw [PartialDiffeomorph.trans_target] at hzt
@@ -126,7 +126,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.PartialDiffeomorph.mem_target_
   have h3 : Φ.symm (Φ z) = z := PartialEquiv.left_inv' _ hz
   rwa [h3] at h2
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.PartialDiffeomorph.trans_symm_axial_fderiv {Φ Ψ : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder N ∞}
+theorem _root_.DifferentialGeometry.Geometry.Neck.PartialDiffeomorph.trans_symm_axial_fderiv {Φ Ψ : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder N ∞}
     {ψ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞} (h : Ψ = ψ.trans Φ) {z : Cylinder}
     (hz : z ∈ Φ.source) :
     fderiv ℝ (fun a : ℝ => (Ψ.symm (Φ (z.1, a))).2) z.2 1 =
@@ -144,7 +144,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.PartialDiffeomorph.trans_symm_
 
 end TransitionReduction
 
-structure CoOrientedNeckChain (S : SolutionOn (I := ThreeSpaceModel) (M := M) D) (eps t : ℝ) (V : Set M) where
+structure CoOrientedNeckChain (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D) (eps t : ℝ) (V : Set M) where
   count : ℕ
   count_pos : 0 < count
   centers : Fin count → M

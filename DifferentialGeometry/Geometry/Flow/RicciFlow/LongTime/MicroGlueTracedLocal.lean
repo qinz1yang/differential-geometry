@@ -313,7 +313,7 @@ theorem exists_local_backward_limit_at_terminal_slab_end_of_trace_chains_local
               ((H i).stage (Fin.last (H i).eventCount))).metric z b))
     {eps C1 C2 : ℝ}
     (hW : ∀ i y, q i < (A i).flow.scalar (time i) y →
-      ∃ W : SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     {f : ℕ → ℕ} (hf : StrictMono f) (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (F : PointedRiemannianConvergenceMaps
@@ -545,7 +545,7 @@ theorem exists_local_backward_limit_at_terminal_slab_end_of_eventual_traces_loca
               ((H i).stage (Fin.last (H i).eventCount))).metric z b))
     {eps C1 C2 : ℝ}
     (hW : ∀ i y, q i < (A i).flow.scalar (time i) y →
-      ∃ W : SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     {f : ℕ → ℕ} (hf : StrictMono f) (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (F : PointedRiemannianConvergenceMaps
@@ -665,7 +665,7 @@ theorem terminal_slab_punctured_cone_end_exclusion_of_trace_chains_local
               ((H i).stage (Fin.last (H i).eventCount))).metric z b))
     {eps C1 C2 : ℝ}
     (hW : ∀ i y, q i < (A i).flow.scalar (time i) y →
-      ∃ W : SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     {f : ℕ → ℕ} (hf : StrictMono f) (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (F : PointedRiemannianConvergenceMaps
@@ -936,9 +936,9 @@ theorem exists_normalized_scalar_bound_of_chain_traces_local
               ((H i).stage (Fin.last (H i).eventCount))).metric z b))
     {eps C1 C2 : ℝ}
     (heps : 13000 * (13000 * eps) ≤
-      min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64))
+      min (Geometry.Neck.neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64))
     (hW : ∀ i y, q i < (A i).flow.scalar (time i) y →
-      ∃ W : SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     (htime : Tendsto (fun i => (A i).flow.scalar (time i) (x i).val * time i) atTop atTop)
     {Kc lam θ : ℝ} (hlam : 0 ≤ lam) (hθ : 0 < θ) (D : ℕ → ℝ) (hD : Tendsto D atTop atTop)

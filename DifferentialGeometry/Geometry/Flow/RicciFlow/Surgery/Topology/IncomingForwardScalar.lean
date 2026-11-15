@@ -350,7 +350,7 @@ theorem TerminalLimitMetric.riemannNorm_extendedMetric_le_of_scalar_bound_at_tim
     exact hr
   intro t ht
   rcases lt_or_eq_of_le ht.2 with hts | rfl
-  · rw [L.extendedMetric_before hts, FiniteHorn.rmNormSq_restrictOpen]
+  · rw [L.extendedMetric_before hts, Geometry.Neck.rmNormSq_restrictOpen]
     exact hpast t ⟨ht.1, hts⟩
   · rw [L.extendedMetric_terminal]
     apply le_of_tendsto (L.tendsto_riemannNorm x)

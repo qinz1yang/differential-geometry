@@ -16,16 +16,16 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
 
 private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_connected_cap_filling_on_finite_spatial_neck_frontier_of_not_subset
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {ι : Type*}
-    (alive : Finset ι) (point : ι → M) (neck : ∀ i, SpatialNeck g eps (point i))
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {ι : Type*}
+    (alive : Finset ι) (point : ι → M) (neck : ∀ i, Geometry.Neck.SpatialNeck g eps (point i))
     (level : ι → ℝ) (hlevel : ∀ i ∈ alive, |level i| ≤ 4)
     (hdisjoint : (alive : Set ι).Pairwise (fun i j =>
       Disjoint (range (fun q : Sphere 2 => (neck i).map (q, level i)))
         (range (fun q : Sphere 2 => (neck j).map (q, level j)))))
-    (i : ι) (hi : i ∈ alive) {U : Set M} (cap : CapCore U)
+    (i : ι) (hi : i ∈ alive) {U : Set M} (cap : Geometry.Neck.CapCore U)
     (hinside : range (fun z : Sphere 2 => (neck i).map (z, level i)) ⊆ interior U)
     {W : Set M} (hcompact : IsCompact W) (hW : closure (interior W) = W)
     (hconn : IsPreconnected (interior W))
@@ -58,12 +58,12 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_connected_cap_f
         ⟨hj, hji⟩)
       exact ⟨j, hj', hx⟩
 
-variable [SigmaCompactSpace M] {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+variable [SigmaCompactSpace M] {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
   {eps epsc C1 C2 t : ℝ} {y : M}
 
 theorem exists_connected_cap_filling_on_finite_spatial_neck_frontier_of_mul_scalar_lt
     {ι : Type*} (alive : Finset ι) (point : ι → M)
-    (neck : ∀ i, SpatialNeck (S.base.metric t) eps (point i)) (level : ι → ℝ)
+    (neck : ∀ i, Geometry.Neck.SpatialNeck (S.base.metric t) eps (point i)) (level : ι → ℝ)
     (hlevel : ∀ i ∈ alive, |level i| ≤ 4)
     (hdisjoint : (alive : Set ι).Pairwise (fun i j =>
       Disjoint (range (fun q : Sphere 2 => (neck i).map (q, level i)))
@@ -73,7 +73,7 @@ theorem exists_connected_cap_filling_on_finite_spatial_neck_frontier_of_mul_scal
     (witness : CanonicalWitness S epsc C1 C2 y t)
     (cap : LocalCap S epsc y t witness.domain.carrier)
     (hdepth : ∀ z ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t y) ≤ metricDistance (S.base.metric t) y z)
+      10000 / Real.sqrt (S.scalar t y) ≤ Geometry.Metric.metricDistance (S.base.metric t) y z)
     {W : Set M} (hcompact : IsCompact W) (hW : closure (interior W) = W)
     (hconn : IsPreconnected (interior W))
     (hfront : frontier W = ⋃ j ∈ alive, range (fun z : Sphere 2 => (neck j).map (z, level j)))
@@ -104,7 +104,7 @@ theorem exists_connected_cap_filling_on_finite_spatial_neck_frontier_of_mul_scal
 open scoped Classical in
 theorem CanonicalWitness.exists_neck_or_cap_filling_on_finite_spatial_neck_frontier
     {ι : Type*} (alive : Finset ι) (point : ι → M)
-    (neck : ∀ i, SpatialNeck (S.base.metric t) eps (point i)) (level : ι → ℝ)
+    (neck : ∀ i, Geometry.Neck.SpatialNeck (S.base.metric t) eps (point i)) (level : ι → ℝ)
     (hlevel : ∀ i ∈ alive, |level i| ≤ 4)
     (hdisjoint : (alive : Set ι).Pairwise (fun i j =>
       Disjoint (range (fun q : Sphere 2 => (neck i).map (q, level i)))
@@ -120,7 +120,7 @@ theorem CanonicalWitness.exists_neck_or_cap_filling_on_finite_spatial_neck_front
       witness.alternative = CanonicalAlternative.neck localNeck) ∨
     ∃ (cap : LocalCap S epsc y t witness.domain.carrier)
       (depth : ∀ z ∈ cap.tube,
-        10000 / Real.sqrt (S.scalar t y) ≤ metricDistance (S.base.metric t) y z),
+        10000 / Real.sqrt (S.scalar t y) ≤ Geometry.Metric.metricDistance (S.base.metric t) y z),
       witness.alternative = CanonicalAlternative.cap cap depth ∧
       ∃ K : Set M, IsCompact K ∧ closure (interior K) = K ∧ K ⊆ interior cap.core.carrier ∧
         frontier K = range (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
@@ -180,7 +180,7 @@ theorem CanonicalWitness.exists_neck_or_cap_filling_on_finite_spatial_neck_front
 
 theorem exists_connected_region_with_neck_alternatives_on_finite_spatial_neck_frontier
     {ι : Type*} (alive : Finset ι) (point : ι → M)
-    (neck : ∀ i, SpatialNeck (S.base.metric t) eps (point i)) (level : ι → ℝ)
+    (neck : ∀ i, Geometry.Neck.SpatialNeck (S.base.metric t) eps (point i)) (level : ι → ℝ)
     (hlevel : ∀ i ∈ alive, |level i| ≤ 4)
     (hdisjoint : (alive : Set ι).Pairwise (fun i j =>
       Disjoint (range (fun q : Sphere 2 => (neck i).map (q, level i)))
@@ -204,7 +204,7 @@ theorem exists_connected_region_with_neck_alternatives_on_finite_spatial_neck_fr
             (witness j hj).domain.carrier)
           (depth : ∀ z ∈ cap.tube, 10000 / Real.sqrt
             (S.scalar t ((neck j).map ((neck j).center, level j))) ≤
-              metricDistance (S.base.metric t) ((neck j).map ((neck j).center, level j)) z),
+              Geometry.Metric.metricDistance (S.base.metric t) ((neck j).map ((neck j).center, level j)) z),
           (witness j hj).alternative = CanonicalAlternative.cap cap depth) ∧
       ∀ j (hj : j ∈ remaining), ∃ localNeck : LocalNeck S epsc
           ((neck j).map ((neck j).center, level j)) t (witness j (hremaining hj)).domain.carrier,

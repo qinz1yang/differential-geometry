@@ -28,9 +28,9 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-variable {X : PointedFlowSeq.{u, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel}
+variable {X : PointedFlowSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
   {phi : ℕ → ℕ} (Phi : PointedCGHMaps X P phi)
-  {R : SmoothRiemannianMetric ThreeSpaceModel P.M} {bf : BumpFamily Phi}
+  {R : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M} {bf : BumpFamily Phi}
   {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
 
 theorem HalfLineMetricConvergenceData.pointedFlow_isAncientKappaSolution
@@ -39,7 +39,7 @@ theorem HalfLineMetricConvergenceData.pointedFlow_isAncientKappaSolution
     (hsource : ∀ i, IsAncientKappaSolution kappa (X.term i))
     (hconnected : ConnectedSpace P.M)
     (hcomplete : ∀ s ≤ (0 : ℝ), MetricComplete
-      ({ P with metric := co.gInf s } : PointedRiemannianManifold ThreeSpaceModel))
+      ({ P with metric := co.gInf s } : PointedRiemannianManifold Topology.Manifold.ThreeSpaceModel))
     {B : ℝ} (hbound : ∀ x : P.M, metricScalarAt (co.gInf 0) x ≤ B)
     (hnonflat : ∃ x : P.M, metricScalarAt (co.gInf 0) x ≠ 0) :
     IsAncientKappaSolution kappa

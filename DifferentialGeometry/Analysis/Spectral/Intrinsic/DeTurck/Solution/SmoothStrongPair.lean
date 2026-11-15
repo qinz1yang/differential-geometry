@@ -129,11 +129,11 @@ theorem smoothPath_strong
     let L : TensorHs (I := I) (M := M) g 0 2 (a + 2) →L[ℝ]
         TensorHs (I := I) (M := M) g 0 2 a :=
       tensorScaleLaplacian (I := I) (M := M) (r := 0) (s := 2) a
-    let J : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    let J : Parabolic.TensorSpectral.TensorEigenIdx
         (I := I) (M := M) g 0 2 →
         TensorHs (I := I) (M := M) g 0 2 a →L[ℝ] ℝ :=
       fun i =>
-        (lp.evalCLM ℝ (fun _ : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+        (lp.evalCLM ℝ (fun _ : Parabolic.TensorSpectral.TensorEigenIdx
           (I := I) (M := M) g 0 2 => ℝ) 2 i).comp
           (TensorHs.rescaleEquivL2 (I := I) (M := M) (g := g) (r := 0) (s := 2)
             (σ := a)).toContinuousLinearEquiv.toContinuousLinearMap
@@ -267,11 +267,11 @@ theorem rhsBase_eq_lap_rem (g₀ g_bg : SmoothRiemannianMetric I M)
 
 theorem smoothLap_coeff (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
     (T : SmoothCcTensor g₀ 0 2)
-    (i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    (i : Parabolic.TensorSpectral.TensorEigenIdx
       (I := I) (M := M) g₀ 0 2) :
     (smoothCcToTensorHs (I := I) (M := M) g₀ σ
         (rawTensorConnLapSmooth (I := I) g₀ 0 2 T)).coeff i =
-      -(DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
+      -(TensorEigenIdx.lambda
         (I := I) (M := M) i) *
         (smoothCcToTensorHs (I := I) (M := M) g₀ σ T).coeff i := by
   classical

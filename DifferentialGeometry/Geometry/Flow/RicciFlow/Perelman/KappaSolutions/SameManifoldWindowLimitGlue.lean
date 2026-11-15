@@ -259,8 +259,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Filter
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeModel ThreeSpace)
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-  (MetricComparisonOn)
+open DifferentialGeometry.Geometry.Metric.Comparison (MetricComparisonOn)
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted

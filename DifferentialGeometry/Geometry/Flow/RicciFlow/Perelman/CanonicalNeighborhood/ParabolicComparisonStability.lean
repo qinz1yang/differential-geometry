@@ -22,10 +22,10 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P]
-  [IsManifold ThreeSpaceModel ∞ P] [T2Space P] [SigmaCompactSpace P]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P] [T2Space P] [SigmaCompactSpace P]
 
 theorem exists_rescaledMetric_comparison_tolerance_on_compact
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := P) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P) D) (hS : IsSolutionOn S)
     {a t depth Q : ℝ} (hdepth : 0 < depth) (hQ : 0 < Q)
     (hbuffer : a < t - depth / Q)
     (hslab : Icc a t ⊆ D.carrier) (hreg : Ioo a t ⊆ D.regular)
@@ -35,13 +35,13 @@ theorem exists_rescaledMetric_comparison_tolerance_on_compact
     ∃ eta beta : ℝ, 0 < eta ∧ 0 < beta ∧
       ∀ c : ℝ, ∀ hc : 0 < c, |c - Q| < eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M],
-      ∀ {D' : RealTimeInterval} (T : SolutionOn (I := ThreeSpaceModel) (M := M) D'), IsSolutionOn T →
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M],
+      ∀ {D' : RealTimeInterval} (T : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D'), IsSolutionOn T →
       ∀ {b : ℝ}, b < -depth → Icc b 0 ⊆ D'.carrier → Ioo b 0 ⊆ D'.regular →
-      ∀ F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P M ∞, (U : Set P) ⊆ F.source →
-      MetricComparisonOn (rescaledMetric S t c hc) T.base.metric F U
+      ∀ F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P M ∞, (U : Set P) ⊆ F.source →
+      Geometry.Metric.Comparison.MetricComparisonOn (rescaledMetric S t c hc) T.base.metric F U
         (Icc (-depth) 0) order beta →
-      Nonempty (MetricComparisonOn (rescaledMetric S t Q hQ) T.base.metric F K
+      Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (rescaledMetric S t Q hQ) T.base.metric F K
         (Icc (-depth) 0) order eps) := by
   let alpha := min (eps / 2) (Geometry.Metric.backgroundJetSmallness ThreeSpace order)
   have halpha : 0 < alpha := lt_min (by positivity) (Geometry.Metric.backgroundJetSmallness_pos _ _)
@@ -81,10 +81,10 @@ theorem exists_rescaledMetric_comparison_tolerance_on_compact
   intro c hc hclose M _ _ _ _ _ D' T hT b hb hTdomain hTregular F hF C'
   obtain ⟨⟨_hc, ⟨C₀⟩⟩, _hc', hstartc⟩ := hball (by
     simpa only [Metric.mem_ball, Real.dist_eq] using hclose)
-  let Phi := PartialDiffeomorph.refl (I := ThreeSpaceModel) P
-  let C : MetricComparisonOn (rescaledMetric S t Q hQ) (rescaledMetric S t c hc)
+  let Phi := PartialDiffeomorph.refl (I := Topology.Manifold.ThreeSpaceModel) P
+  let C : Geometry.Metric.Comparison.MetricComparisonOn (rescaledMetric S t Q hQ) (rescaledMetric S t c hc)
       Phi U (Icc (-depth) 0) order alpha :=
-    Geometry.Metric.MetricComparisonOn.mono C₀ subset_closure le_rfl le_rfl
+    Geometry.Metric.Comparison.MetricComparisonOn.mono C₀ subset_closure le_rfl le_rfl
   have hscaledDomain (R : ℝ) (hR : 0 < R) (hstartR : a < parabolicTime t R start) :
       Icc start 0 ⊆ (parabolicInterval D t R ht).carrier := by
     intro s hs
@@ -111,7 +111,7 @@ theorem exists_rescaledMetric_comparison_tolerance_on_compact
   have hcDomain := hscaledDomain c hc hstartc
   have hqRegular := hscaledRegular Q hQ hstartQ
   have hcRegular := hscaledRegular c hc hstartc
-  obtain ⟨Cfinal⟩ := MetricComparisonOn.exists_trans_on_compact Phi F U
+  obtain ⟨Cfinal⟩ := Geometry.Metric.Comparison.MetricComparisonOn.exists_trans_on_compact Phi F U
     (subset_univ _) hF (fun _ hy => hy) C C' le_rfl hbeta.le halpha halphasmall (by
       intro q s hs _hu y hy v
       exact (C.jet_contDiffOn_of_solutions Sq hSq Sc hSc hstart hstart
@@ -120,7 +120,7 @@ theorem exists_rescaledMetric_comparison_tolerance_on_compact
       obtain ⟨y, hy, rfl⟩ := hz
       exact (C'.jet_contDiffOn_of_solutions Sc hSc T hT hstart hb
         (neg_lt_zero.mpr hdepth) hcDomain hcRegular hTdomain hTregular q y hy v s hs).differentiableWithinAt (by simp)) hK hKU
-  exact ⟨Geometry.Metric.MetricComparisonOn.mono Cfinal subset_rfl le_rfl herror⟩
+  exact ⟨Geometry.Metric.Comparison.MetricComparisonOn.mono Cfinal subset_rfl le_rfl herror⟩
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 

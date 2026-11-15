@@ -142,7 +142,7 @@ theorem RetainedCoreHistory.isParabolicallyRmControlledBall_extendHorizon_of_inc
       rw [ObservedHistory.rmNormSq_incomingFootprint_last H.toHistory first (Fin.last H.eventCount)
           (Fin.le_last first) G L K,
         L.extendedMetric_before hvs,
-        Perelman.CanonicalNeighborhood.FiniteHorn.rmNormSq_restrictOpen] at hb
+        Geometry.Neck.rmNormSq_restrictOpen] at hb
       refine (congrArg (fun q : ℝ => r ^ 4 * q)
         (stage_norm_transport B he hfv hvl (Fin.le_last first) le_rfl
           (fun j => A.toHistory.stageMetric j v))).le.trans ?_

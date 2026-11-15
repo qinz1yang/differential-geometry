@@ -277,11 +277,11 @@ theorem exists_pointed_compact_rmNorm_lt
     (derivNorm_le_sup hcompact ha hU gU gU (x := xu) hx).trans hsup.le
   have hlim : normSq0S gU xu 4 (metricRm04At gU xu) =
       normSq0S L.metric x 4 (metricRm04At L.metric x) :=
-    rmNormSq_restrictOpen L.metric (metricSourceOpenSubset Φ k) xu
+    Neck.rmNormSq_restrictOpen L.metric (metricSourceOpenSubset Φ k) xu
   have hpull : normSq0S hU xu 4 (metricRm04At hU xu) =
       normSq0S (X.obj (subseq k)).metric (Φ.map k x) 4
         (metricRm04At (X.obj (subseq k)).metric (Φ.map k x)) := by
-    rw [pointedNC_rmNormSq_pullback, rmNormSq_restrictOpen]
+    rw [pointedNC_rmNormSq_pullback, Neck.rmNormSq_restrictOpen]
     rfl
   have hnorm := metricRmNorm_le_of_relative_two_jets gU hU xu hd0.le hd1 hjsmall.le
     (hlim.trans_le (hK x hx)) hjet

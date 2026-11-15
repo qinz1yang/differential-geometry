@@ -27,20 +27,20 @@ theorem exists_windowed_scalar_comparison_or_spatial_neck
     (kappa : ℝ) {alpha : ℝ} (ha : 0 < alpha) (hsmall : alpha < 1 / 32) :
     ∃ delta0 r C : ℝ, 0 < delta0 ∧ 0 < r ∧ 0 < C ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [PreconnectedSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [PreconnectedSpace M]
+        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
         (delta : ℝ) (x : M) (t : ℝ) (W : WindowedModelWitness delta kappa S x t),
         delta ≤ delta0 → TangentOrientationSection W.model.M →
         (∀ z : M, S.scalar t x ≤ C * S.scalar t z) ∨
-        ∃ y : W.model.M, Nonempty (SpatialNeck (S.base.metric t) (2 * alpha) (W.embedding y)) ∧
+        ∃ y : W.model.M, Nonempty (Neck.SpatialNeck (S.base.metric t) (2 * alpha) (W.embedding y)) ∧
           C⁻¹ * S.scalar t x ≤ S.scalar t (W.embedding y) ∧
           S.scalar t (W.embedding y) ≤ C * S.scalar t x ∧
-          Real.sqrt (S.scalar t x) * metricDistance (S.base.metric t) x (W.embedding y) ≤ r := by
-  let beta := neckModelTolerance alpha / 2
-  have htol : neckModelTolerance alpha < alpha :=
-    (neckModelTolerance_le_smallness alpha).trans_lt
-      (backgroundJetSmallness_ceil_lt_self _ ha hsmall)
-  have hb : 0 < beta := half_pos (neckModelTolerance_pos ha)
+          Real.sqrt (S.scalar t x) * Metric.metricDistance (S.base.metric t) x (W.embedding y) ≤ r := by
+  let beta := Neck.neckModelTolerance alpha / 2
+  have htol : Neck.neckModelTolerance alpha < alpha :=
+    (Neck.neckModelTolerance_le_smallness alpha).trans_lt
+      (Neck.backgroundJetSmallness_ceil_lt_self _ ha hsmall)
+  have hb : 0 < beta := half_pos (Neck.neckModelTolerance_pos ha)
   have hbsmall : beta < 1 / 32 := by dsimp only [beta]; linarith only [htol, hsmall]
   obtain ⟨rho, C0, hrho, hC0, hmodel⟩ :=
     exists_uniform_compact_or_spatial_neck_of_oriented_ancient_kappa.{u} kappa hb hbsmall
@@ -93,7 +93,7 @@ theorem exists_windowed_scalar_comparison_or_spatial_neck
       ⟨(hcompact.2 y).1, hqlo y (hcompact.2 y).2.1,
         (hcompact.2 y).2.2.trans hC0K, hrm y (hcompact.2 y).2.2⟩)
   · obtain ⟨y, hy, hlo, hhi, ⟨neck⟩⟩ := hneck
-    have hnktol : 2 * beta = neckModelTolerance alpha := by dsimp only [beta]; ring
+    have hnktol : 2 * beta = Neck.neckModelTolerance alpha := by dsimp only [beta]; ring
     rw [hnktol] at neck
     obtain ⟨nk, hmap, hlow, hhigh, hdist⟩ :=
       htransfer M D S delta kappa x t W hdd y hy (hqlo y hlo) (hhi.trans hC0K) (hrm y hhi) neck

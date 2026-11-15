@@ -106,11 +106,11 @@ theorem pointedFlowRmNormSqBounded_of_scalarUpperBounded_and_pinching
   have hub : (X.term i).S.scalar t y ≤ 4 * (max C 1 / 4) := by
     rw [hquarter]
     exact le_trans (hscal t ht y) (le_max_left C 1)
-  have hbridge : RmNormBoundOn (I := ThreeSpaceModel) (X.term i).S (2 * Real.sqrt 3) :=
+  have hbridge : RmNormBoundOn (I := Topology.Manifold.ThreeSpaceModel) (X.term i).S (2 * Real.sqrt 3) :=
     fun t' w' basis horth _ ha =>
-      sqrt_rmNormSq_le_of_abs_orderedSectionalCurvaturesAt_le (I := ThreeSpaceModel) (X.term i).S t' w'
+      sqrt_rmNormSq_le_of_abs_orderedSectionalCurvaturesAt_le (I := Topology.Manifold.ThreeSpaceModel) (X.term i).S t' w'
         basis horth ha
-  have hrm := sqrt_rmNormSq_le_of_scalar_le (I := ThreeSpaceModel) (by positivity) hbridge
+  have hrm := sqrt_rmNormSq_le_of_scalar_le (I := Topology.Manifold.ThreeSpaceModel) (by positivity) hbridge
     (hPhi.rescale (X.scale_pos i)) (X.pinching i) hdim ht y hP hub
   have hfour := DifferentialGeometry.Analysis.rescalePinchingFunction_le_phi_one_mul_max hPhi hQ (C := C)
     (u := 4 * (max C 1 / 4)) (by rw [hquarter])
@@ -124,20 +124,20 @@ theorem pointedFlowRmNormSqBounded_of_scalarUpperBounded_and_pinching
     have hK : (0 : ℝ) ≤ Phi 1 * max C 1 :=
       le_of_lt (mul_pos (hPhi.pos 1) (lt_of_lt_of_le zero_lt_one (le_max_right C 1)))
     nlinarith [hfour, hzero, hsqrt3, hK]
-  have hsqrt : Real.sqrt (FlowMetricBall.rmNormSq (I := ThreeSpaceModel) (X.term i).S t y) ≤
+  have hsqrt : Real.sqrt (FlowMetricBall.rmNormSq (I := Topology.Manifold.ThreeSpaceModel) (X.term i).S t y) ≤
       2 * (2 * Real.sqrt 3) * (max C 1 / 4 + 2 * (Phi 1 * max C 1)) :=
     le_trans hrm hle
-  have hnonneg : 0 ≤ FlowMetricBall.rmNormSq (I := ThreeSpaceModel) (X.term i).S t y :=
-    Tensor0SBundle.normSq0S_nonneg (I := ThreeSpaceModel) ((X.term i).S.base.metric t) y 4
-      (metricRm04At (I := ThreeSpaceModel) ((X.term i).S.base.metric t) y)
-  have hsq : FlowMetricBall.rmNormSq (I := ThreeSpaceModel) (X.term i).S t y ≤
+  have hnonneg : 0 ≤ FlowMetricBall.rmNormSq (I := Topology.Manifold.ThreeSpaceModel) (X.term i).S t y :=
+    Tensor0SBundle.normSq0S_nonneg (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric t) y 4
+      (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric t) y)
+  have hsq : FlowMetricBall.rmNormSq (I := Topology.Manifold.ThreeSpaceModel) (X.term i).S t y ≤
       (2 * (2 * Real.sqrt 3) * (max C 1 / 4 + 2 * (Phi 1 * max C 1))) ^ 2 := by
     rw [← Real.sq_sqrt hnonneg]
     exact pow_le_pow_left₀ (Real.sqrt_nonneg _) hsqrt 2
   calc (X.term i).rmNormSq t y
-      = curvDerivNormSq (I := ThreeSpaceModel) 0 ((X.term i).S.base.metric t) y :=
+      = curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.base.metric t) y :=
         rmNormSq_eq_curvDerivNormSq X i t y
-    _ = FlowMetricBall.rmNormSq (I := ThreeSpaceModel) (X.term i).S t y := rfl
+    _ = FlowMetricBall.rmNormSq (I := Topology.Manifold.ThreeSpaceModel) (X.term i).S t y := rfl
     _ ≤ (2 * (2 * Real.sqrt 3) * (max C 1 / 4 + 2 * (Phi 1 * max C 1))) ^ 2 := hsq
 
 theorem uniformRmNormSqBound_of_uniformScalarUpperBound_and_pinching
@@ -169,12 +169,12 @@ theorem uniformScalarUpperBoundShell_of_uniformRmNormSqBoundShell
   refine ⟨(Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (max K 0) + 1,
     by positivity, ?_⟩
   intro i t ht x
-  have hrm : normSq0S (I := ThreeSpaceModel) ((X.term i).S.base.metric t) x 4
-      (metricRm04At (I := ThreeSpaceModel) ((X.term i).S.base.metric t) x) ≤ max K 0 :=
+  have hrm : normSq0S (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric t) x 4
+      (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric t) x) ≤ max K 0 :=
     le_trans (hK i t ht x) (le_max_left K 0)
-  have hscal := DifferentialGeometry.Geometry.Curvature.scalar_abs_le_rm (I := ThreeSpaceModel)
+  have hscal := DifferentialGeometry.Geometry.Curvature.scalar_abs_le_rm (I := Topology.Manifold.ThreeSpaceModel)
     ((X.term i).S.base.metric t) x
-  have hdimT : Module.finrank ℝ (TangentSpace ThreeSpaceModel x) = Module.finrank ℝ ThreeSpace := rfl
+  have hdimT : Module.finrank ℝ (TangentSpace Topology.Manifold.ThreeSpaceModel x) = Module.finrank ℝ ThreeSpace := rfl
   rw [hdimT] at hscal
   have hkey : (X.term i).S.scalar t x ≤
       (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (max K 0) :=
@@ -198,12 +198,12 @@ theorem exists_scalarUpperBound_of_source_bound
   refine ⟨(Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (max C' 0) + 1,
     by positivity, ?_⟩
   intro t ht x
-  have hrm : normSq0S (I := ThreeSpaceModel) ((X.term i).S.base.metric t) x 4
-      (metricRm04At (I := ThreeSpaceModel) ((X.term i).S.base.metric t) x) ≤ max C' 0 :=
+  have hrm : normSq0S (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric t) x 4
+      (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric t) x) ≤ max C' 0 :=
     le_trans (hC' t ht x) (le_max_left C' 0)
-  have hscal := DifferentialGeometry.Geometry.Curvature.scalar_abs_le_rm (I := ThreeSpaceModel)
+  have hscal := DifferentialGeometry.Geometry.Curvature.scalar_abs_le_rm (I := Topology.Manifold.ThreeSpaceModel)
     ((X.term i).S.base.metric t) x
-  have hdimT : Module.finrank ℝ (TangentSpace ThreeSpaceModel x) = Module.finrank ℝ ThreeSpace := rfl
+  have hdimT : Module.finrank ℝ (TangentSpace Topology.Manifold.ThreeSpaceModel x) = Module.finrank ℝ ThreeSpace := rfl
   rw [hdimT] at hscal
   have hkey : (X.term i).S.scalar t x ≤
       (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (max C' 0) :=
@@ -214,19 +214,19 @@ theorem exists_scalarUpperBound_of_source_bound
 theorem exists_curvatureBoundedWithin_of_harnackCollapseBound
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
-    (h : KappaSolutions.KLimHarnackCollapseBound.{u, 0, 0} (I := ThreeSpaceModel) kappa) :
+    (h : KappaSolutions.KLimHarnackCollapseBound.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) kappa) :
     ∃ epsStar r : ℝ, 0 < epsStar ∧ 0 < r ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, CurvatureBoundedWithin X r := by
   obtain ⟨epsStar, r, hepsStar, hr, hbound⟩ :=
     exists_pos_curvatureBoundedWithin_of_modelScale (kappa := kappa)
-      (modelCurvatureBoundNearBase_of_harnackCollapseBound (I := ThreeSpaceModel) (by simp [ThreeSpace]) h)
+      (modelCurvatureBoundNearBase_of_harnackCollapseBound (I := Topology.Manifold.ThreeSpaceModel) (by simp [ThreeSpace]) h)
   exact ⟨epsStar, r, hepsStar, hr, fun eps heps hle X =>
     hbound eps heps hle sigma hsigma Phi hPhi X⟩
 
 theorem boundedAtDistanceShell_of_harnackCollapseBound_and_noSubsequenceCurvatureEscapeShell
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
-    (h : KappaSolutions.KLimHarnackCollapseBound.{u, 0, 0} (I := ThreeSpaceModel) kappa)
+    (h : KappaSolutions.KLimHarnackCollapseBound.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) kappa)
     (hesc : NoSubsequenceCurvatureEscapeShell.{u} kappa sigma Phi) :
     BoundedAtDistanceShell.{u} kappa sigma Phi :=
   boundedAtDistanceShell_of_noSubsequenceCurvatureEscapeShell
@@ -235,7 +235,7 @@ theorem boundedAtDistanceShell_of_harnackCollapseBound_and_noSubsequenceCurvatur
 theorem noSubsequenceCurvatureEscapeShell_iff_boundedAtDistanceShell_of_harnackCollapseBound
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
-    (h : KappaSolutions.KLimHarnackCollapseBound.{u, 0, 0} (I := ThreeSpaceModel) kappa) :
+    (h : KappaSolutions.KLimHarnackCollapseBound.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) kappa) :
     NoSubsequenceCurvatureEscapeShell.{u} kappa sigma Phi ↔
       BoundedAtDistanceShell.{u} kappa sigma Phi :=
   noSubsequenceCurvatureEscapeShell_iff_boundedAtDistanceShell_of_smallScale

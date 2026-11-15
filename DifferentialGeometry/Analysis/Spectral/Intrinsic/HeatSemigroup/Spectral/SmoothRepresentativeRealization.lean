@@ -86,9 +86,9 @@ variable (g : SmoothRiemannianMetric I M)
 
 theorem eigenSpan_pouHs_le_spectral (k : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (F : Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+      ∀ (F : Finset (TensorSpectral.TensorEigenIdx
               (I := I) (M := M) g 0 2))
-        (c : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+        (c : TensorSpectral.TensorEigenIdx
               (I := I) (M := M) g 0 2 → ℝ),
         (tensorPouSobolevHsNorm (I := I) (M := M) g k
             (finiteEigenCombo (I := I) (M := M) g F c)).toReal ≤
@@ -103,8 +103,8 @@ theorem eigenSpan_pouHs_le_spectral (k : ℕ) :
 
 omit [BoundarylessManifold I M] in
 theorem finiteEigenComboHs_tensorHsToL2_eq
-    (F : Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2))
-    (c : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
+    (F : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
     {σ : ℝ} (hσ : 0 ≤ σ) :
     tensorHsToL2 (I := I) (M := M) (g := g) (r := 0) (s := 2)
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2) hσ
@@ -133,12 +133,12 @@ theorem finiteEigenComboHs_tensorHsToL2_eq
   exact finiteEigenComboHs_coeff_eq (I := I) (M := M) g F c σ i
 
 def eigenIdxFinset (n : ℕ) :
-    Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2) :=
+    Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :=
   (tensorEigenIdx_one_add_lambda_lt_finite (I := I) (M := M) g 0 2 ((n : ℝ) + 1)).toFinset
 
 omit [BoundarylessManifold I M] in
 lemma mem_eigenIdxFinset (n : ℕ)
-    (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
     i ∈ eigenIdxFinset (I := I) (M := M) g n ↔
       1 + TensorEigenIdx.lambda (I := I) (M := M) i < (n : ℝ) + 1 := by
   unfold eigenIdxFinset
@@ -156,7 +156,7 @@ lemma eigenIdxFinset_mono : Monotone (eigenIdxFinset (I := I) (M := M) g) := by
 
 omit [BoundarylessManifold I M] in
 lemma exists_mem_eigenIdxFinset
-    (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
     ∃ n : ℕ, i ∈ eigenIdxFinset (I := I) (M := M) g n := by
   obtain ⟨n, hn⟩ := exists_nat_gt (1 + TensorEigenIdx.lambda (I := I) (M := M) i)
   refine ⟨n, ?_⟩
@@ -183,7 +183,7 @@ theorem spectralPartialSum_toL2_tendsto (u : TensorL2 0 2 g) :
     (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2) with hb_def
   have hsum : HasSum (fun i => b.repr u i • b i) u := b.hasSum_repr u
   have hpartial : Tendsto
-      (fun s : Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0
+      (fun s : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0
         2) =>
         ∑ i ∈ s, b.repr u i • b i) atTop (𝓝 u) := hsum
   have hcomp := hpartial.comp (tendsto_eigenIdxFinset_atTop (I := I) (M := M) g)
@@ -203,7 +203,7 @@ private def weightedPartial (u : TensorL2 0 2 g) (k n : ℕ) : ℝ :=
 
 omit [BoundarylessManifold I M] in
 private lemma weightedPartial_term_nonneg (u : TensorL2 0 2 g) (k : ℕ)
-    (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
     0 ≤ (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ ((2 * k : ℕ) : ℝ) *
       (tensorL2Coeff (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2) u i) ^ 2 := by
@@ -228,7 +228,7 @@ private lemma toHs_spectralPartialSum_sub (u : TensorL2 0 2 g) (k : ℕ) {m n : 
           (fun i => tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2) u i)) := by
   classical
-  set c : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
+  set c : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
     fun i => tensorL2Coeff (I := I) (M := M)
       (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2) u i with hc
   have hsub : finiteEigenCombo (I := I) (M := M) g (eigenIdxFinset (I := I) (M := M) g m) c -
@@ -318,8 +318,8 @@ open scoped Classical in
 omit [BoundarylessManifold I M] in
 private lemma dist_toHs_spectralPartialSum_le (u : TensorL2 0 2 g) (k : ℕ)
     {C : ℝ} (hC :
-      ∀ (F : Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2))
-        (c : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ),
+      ∀ (F : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
+        (c : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ),
         (tensorPouSobolevHsNorm (I := I) (M := M) g k
             (finiteEigenCombo (I := I) (M := M) g F c)).toReal ≤
           (C * (k + 1)) *
@@ -335,9 +335,9 @@ private lemma dist_toHs_spectralPartialSum_le (u : TensorL2 0 2 g) (k : ℕ)
   classical
   rw [dist_eq_norm, toHs_spectralPartialSum_sub (I := I) (M := M) g u k hmn,
     tensorPouSobolevHilbert_norm_eq (I := I) (M := M) g k]
-  set F : Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2) :=
+  set F : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :=
     eigenIdxFinset (I := I) (M := M) g m \ eigenIdxFinset (I := I) (M := M) g n with hF
-  set c : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
+  set c : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
     fun i => tensorL2Coeff (I := I) (M := M)
       (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2) u i with hc
   refine le_trans (hC F c) ?_
@@ -429,17 +429,17 @@ theorem spectralSmoothRealizesAsSmooth_holds :
 
 theorem exists_smooth_covariant_two_tensor_representative_of_duhamel_smoothing
     {t : ℝ} (ht : 0 ≤ t)
-    (φ : TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ)
+    (φ : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ)
     (hφ : ∀ i, Continuous (φ i))
     (hsmooth : ∀ c : ℝ, 0 ≤ c →
-      Summable (fun i : TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 =>
+      Summable (fun i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 =>
         tensorSobolevWeight (I := I) (M := M) i c *
           ∫ q in (0 : ℝ)..t, (φ i q) ^ 2)) :
     ∃ T : SmoothCcTensor g 0 2,
       ∀ i, tensorL2Coeff (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2)
           (T : TensorL2 0 2 g) i =
-        perModeConvolution (TensorHeatEquation.TensorEigenIdx.lambda (I := I) (M := M) i)
+        perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
           (φ i) t :=
   exists_smooth_tensor_representative_of_duhamel_smoothing
     (I := I) (M := M) ht

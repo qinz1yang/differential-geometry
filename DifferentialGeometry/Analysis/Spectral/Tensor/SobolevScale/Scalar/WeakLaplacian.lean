@@ -39,9 +39,9 @@ theorem tensorHs_coeff_eq_of_weak_laplacian
           (DifferentialGeometry.Analysis.Elliptic.rawTensorConnLapSmooth g 0 0 T),
         (DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.tensorHsToL2 (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0) hσ u)⟫_ℝ)
-    (i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx g 0 0) :
+    (i : Parabolic.TensorSpectral.TensorEigenIdx g 0 0) :
     f.coeff i =
-      -DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda i * u.coeff i := by
+      -Parabolic.TensorSpectral.TensorEigenIdx.lambda i * u.coeff i := by
   have h := hweak
     (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.eigenvectorSmooth g 0 0 i)
   rw [DifferentialGeometry.Analysis.HeatEquation.tensorEigen00_rawLap_eq,

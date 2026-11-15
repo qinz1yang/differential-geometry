@@ -14,7 +14,6 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0S
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped _root_.Manifold ContDiff
 
 universe u

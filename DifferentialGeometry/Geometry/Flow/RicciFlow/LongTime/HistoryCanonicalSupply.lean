@@ -54,7 +54,7 @@ theorem historyCanonicalSupply_of_diagonal {P : OrientedThreeStage.{u}} {g : P.M
       ((p n).neckRadius t ^ 2)⁻¹ < metricScalarAt
         ((F.tower.history n).toHistory.stageMetric
           ((F.tower.history n).toHistory.activeStage t) t) x →
-      ∃ W : SpatialCanonicalWitness
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness
         ((F.tower.history n).toHistory.stageMetric
           ((F.tower.history n).toHistory.activeStage t) t) ε C1 C2 x,
         W.capTubeHasNeckChart ε) :
@@ -77,7 +77,7 @@ theorem historyCanonicalSupply_of_states {P : OrientedThreeStage.{u}} {g : P.Met
       ∀ x : ((Hs n).toHistory.stageAt t).Carrier,
         ((p n).neckRadius t ^ 2)⁻¹ < metricScalarAt
           ((Hs n).toHistory.stageMetric ((Hs n).toHistory.activeStage t) t) x →
-        ∃ W : SpatialCanonicalWitness
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness
           ((Hs n).toHistory.stageMetric ((Hs n).toHistory.activeStage t) t) ε C1 C2 x,
           W.capTubeHasNeckChart ε) :
     HistoryCanonicalSupply F (CutoffParameters.diagonal p).neckRadius ε C1 C2 := by
@@ -87,7 +87,7 @@ theorem historyCanonicalSupply_of_states {P : OrientedThreeStage.{u}} {g : P.Met
       ∀ (t : Icc (0 : ℝ) J.toHistory.horizon) (x : (J.toHistory.stageAt t).Carrier),
         ((p n).neckRadius t ^ 2)⁻¹ < metricScalarAt
           (J.toHistory.stageMetric (J.toHistory.activeStage t) t) x →
-        ∃ W : SpatialCanonicalWitness
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness
           (J.toHistory.stageMetric (J.toHistory.activeStage t) t) ε C1 C2 x,
           W.capTubeHasNeckChart ε := by
     rintro J rfl
@@ -111,7 +111,7 @@ theorem historyCanonicalSupply_of_chain {P : OrientedThreeStage.{u}} {g : P.Metr
           Q n < metricScalarAt
             (((H (n + 1)).restrict T).toHistory.stageMetric
               (((H (n + 1)).restrict T).toHistory.activeStage t) t) x →
-          ∃ W : SpatialCanonicalWitness
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness
             (((H (n + 1)).restrict T).toHistory.stageMetric
               (((H (n + 1)).restrict T).toHistory.activeStage t) t) ε C1 C2 x,
             W.capTubeHasNeckChart ε)
@@ -146,7 +146,7 @@ theorem canonicalSupply_of_chain {P : OrientedThreeStage.{u}} {g : P.Metric}
           Q n < metricScalarAt
             (((H (n + 1)).restrict T).toHistory.stageMetric
               (((H (n + 1)).restrict T).toHistory.activeStage t) t) x →
-          ∃ W : SpatialCanonicalWitness
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness
             (((H (n + 1)).restrict T).toHistory.stageMetric
               (((H (n + 1)).restrict T).toHistory.activeStage t) t) ε C1 C2 x,
             W.capTubeHasNeckChart ε)

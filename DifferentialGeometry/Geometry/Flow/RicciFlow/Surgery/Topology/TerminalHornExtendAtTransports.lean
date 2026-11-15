@@ -11,8 +11,7 @@ noncomputable section
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-  (SpatialCanonicalWitness SpatialCanonicalAlternative SpatialNeck SpatialLocalNeck)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness SpatialCanonicalAlternative SpatialNeck SpatialLocalNeck)
 open scoped NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory

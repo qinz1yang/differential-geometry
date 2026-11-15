@@ -31,7 +31,7 @@ theorem historyStrongNeck_of_product_chart (k : Fin (H.eventCount + 1)) {s : ℝ
     (hcan : H.StronglyCanonicalAt k G ε ε₁ C1 C2 y t)
     (h : SmoothRiemannianMetric J N) (hdim : Module.finrank ℝ F = 2)
     (O : TopologicalSpace.Opens (N × ℝ)) (V : TopologicalSpace.Opens (H.stage k).Carrier)
-    (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), ThreeSpaceModel⟯ V)
+    (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), Topology.Manifold.ThreeSpaceModel⟯ V)
     (hcapture : riemannianBallOf (G.flow.base.metric t) y
       (2 * (C1 / Real.sqrt (metricScalarAt (G.flow.base.metric t) y))) ⊆ V)
     {eta : ℝ} (heta : eta ≤ 1 / 4)
@@ -62,7 +62,7 @@ theorem hasStrongNeckAt_of_product_chart {ε ε₁ C1 C2 qcan : ℝ} (hε : ε �
     (h : SmoothRiemannianMetric J N) (hdim : Module.finrank ℝ F = 2)
     (O : TopologicalSpace.Opens (N × ℝ))
     (V : TopologicalSpace.Opens (H.toHistory.stageAt v).Carrier)
-    (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), ThreeSpaceModel⟯ V)
+    (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), Topology.Manifold.ThreeSpaceModel⟯ V)
     (hcapture : riemannianBallOf (H.toHistory.stageMetric (H.toHistory.activeStage v) v) p
       (2 * (C1 / Real.sqrt
         (metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage v) v) p))) ⊆ V)

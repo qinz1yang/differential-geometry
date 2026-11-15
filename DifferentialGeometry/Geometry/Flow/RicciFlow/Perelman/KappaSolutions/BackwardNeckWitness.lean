@@ -10,7 +10,6 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open CanonicalNeighborhood.FiniteHorn
 open _root_.Bundle _root_.Manifold Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle CanonicalNeighborhood
@@ -23,10 +22,10 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 private theorem backwardNeck_normalizedMetric_inner
-    (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval)
+    (F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval)
     (tau : ℝ) (htau : 0 < tau) (q : F.M) (hQ : 0 < F.S.scalar (-tau) q)
     {epsilon : ℝ} {f : C(spatialNeckBuffer epsilon, F.M)}
-    (hf : IsSmoothEmbedding SpatialNeckCylinderModel ThreeSpaceModel ∞ f)
+    (hf : IsSmoothEmbedding SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel ∞ f)
     (s : ℝ) (x : spatialNeckBuffer epsilon)
     (v w : TangentSpace SpatialNeckCylinderModel x) :
     (strongNeckNormalizedMetric F.S q (-tau) hQ hf s).inner x v w =
@@ -34,26 +33,26 @@ private theorem backwardNeck_normalizedMetric_inner
         (Geometry.Metric.immersionInducedMetric (backwardScaledMetric F.S tau htau
           (1 - s / (tau * F.S.scalar (-tau) q))) hf.isImmersion)).inner x v w := by
   rw [strongNeckNormalizedMetric_inner, scaleMetric_inner, Geometry.Metric.immersionInducedMetric_inner]
-  have hmetric := congrArg (fun g : SmoothRiemannianMetric ThreeSpaceModel F.M =>
-      g.inner (f x) (mfderiv SpatialNeckCylinderModel ThreeSpaceModel f x v)
-        (mfderiv SpatialNeckCylinderModel ThreeSpaceModel f x w))
+  have hmetric := congrArg (fun g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel F.M =>
+      g.inner (f x) (mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel f x v)
+        (mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel f x w))
     (backwardForwardNeck_metric_eq F.S tau (F.S.scalar (-tau) q) htau hQ s)
   simpa only [rescaledMetric, scaleMetric_inner, parabolicTime, div_eq_mul_inv] using hmetric
 
 theorem backwardComparison_strongNeckWitness
-    (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval)
+    (F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval)
     (epsilon : ℝ) (hepsilon : 0 < epsilon) (hepsilon_one : epsilon < 1)
     (tau : ℝ) (htau : 0 < tau) (q : F.M) (yStar : SpatialNeckSphere)
     (f : C(spatialNeckBuffer epsilon, F.M))
-    (hf : IsSmoothEmbedding SpatialNeckCylinderModel ThreeSpaceModel ∞ f)
+    (hf : IsSmoothEmbedding SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel ∞ f)
     (hmarked : f (spatialNeckCentralPoint epsilon hepsilon yStar) = q)
     (hfactor : (1 : ℝ) / 2 ≤ tau * F.S.scalar (-tau) q)
     (J : ℕ → ℝ → Tensor0SField (I := SpatialNeckCylinderModel)
       (M := spatialNeckBuffer epsilon) (n := ∞) 2)
     (hzero : ∀ theta ∈ Icc (1 : ℝ) 3, ∀ x v,
       J 0 theta x v = (backwardScaledMetric F.S tau htau theta).inner (f x)
-        (mfderiv SpatialNeckCylinderModel ThreeSpaceModel f x (v 0))
-        (mfderiv SpatialNeckCylinderModel ThreeSpaceModel f x (v 1)) -
+        (mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel f x (v 0))
+        (mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel f x (v 1)) -
           (strongNeckBackgroundMetric epsilon (1 - theta)).inner x (v 0) (v 1))
     (hderiv : ∀ b theta, theta ∈ Icc (1 : ℝ) 3 → ∀ (x : spatialNeckBuffer epsilon)
       (v : Fin 2 → TangentSpace SpatialNeckCylinderModel x),
@@ -98,7 +97,7 @@ theorem backwardComparison_strongNeckWitness
   exact ⟨W, rfl⟩
 
 theorem backwardComparison_eventually_strongNeckWitness
-    (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval)
+    (F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval)
     (epsilon : ℝ) (hepsilon : 0 < epsilon) (hepsilon_one : epsilon < 1)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M) (yStar : SpatialNeckSphere)
     (f : ℕ → C(spatialNeckBuffer epsilon, F.M))
@@ -106,12 +105,12 @@ theorem backwardComparison_eventually_strongNeckWitness
       (M := spatialNeckBuffer epsilon) (n := ∞) 2)
     (hfactor : Tendsto (fun i => tau i * F.S.scalar (-tau i) (q i)) atTop (𝓝 (1 : ℝ)))
     (hdata : ∀ᶠ i in atTop,
-      IsSmoothEmbedding SpatialNeckCylinderModel ThreeSpaceModel ∞ (f i) ∧
+      IsSmoothEmbedding SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel ∞ (f i) ∧
       f i (spatialNeckCentralPoint epsilon hepsilon yStar) = q i ∧
       (∀ theta ∈ Icc (1 : ℝ) 3, ∀ x v,
         J i 0 theta x v = (backwardScaledMetric F.S (tau i) (htau i) theta).inner (f i x)
-          (mfderiv SpatialNeckCylinderModel ThreeSpaceModel (f i) x (v 0))
-          (mfderiv SpatialNeckCylinderModel ThreeSpaceModel (f i) x (v 1)) -
+          (mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel (f i) x (v 0))
+          (mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel (f i) x (v 1)) -
             (strongNeckBackgroundMetric epsilon (1 - theta)).inner x (v 0) (v 1)) ∧
       (∀ b theta, theta ∈ Icc (1 : ℝ) 3 → ∀ (x : spatialNeckBuffer epsilon)
         (v : Fin 2 → TangentSpace SpatialNeckCylinderModel x),

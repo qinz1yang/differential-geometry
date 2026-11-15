@@ -150,54 +150,54 @@ open DifferentialGeometry.Geometry.Metric (riemannianBallOf_subset_interior_riem
 
 section Comparison
 
-variable {P : Type*} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
+variable {P : Type*} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
-  {L : Type*} [TopologicalSpace L] [ChartedSpace ThreeSpace L] [IsManifold ThreeSpaceModel ∞ L]
+  {L : Type*} [TopologicalSpace L] [ChartedSpace ThreeSpace L] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ L]
   [T2Space L] [SigmaCompactSpace L]
-  {Q : Type*} [TopologicalSpace Q] [ChartedSpace ThreeSpace Q] [IsManifold ThreeSpaceModel ∞ Q]
-  {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+  {Q : Type*} [TopologicalSpace Q] [ChartedSpace ThreeSpace Q] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ Q]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
 
 omit [SigmaCompactSpace L] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.WindowedModelLocalPull.exists_tensor0SField_eq_partialPullback (G : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel L M ∞)
+theorem _root_.DifferentialGeometry.Geometry.Neck.WindowedModelLocalPull.exists_tensor0SField_eq_partialPullback (G : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel L M ∞)
     {K : Set L} (hK : IsCompact K) (hKG : K ⊆ G.source)
-    (A : Tensor0SField (I := ThreeSpaceModel) (M := M) (n := ∞) 2) :
-    ∃ B : Tensor0SField (I := ThreeSpaceModel) (M := L) (n := ∞) 2, ∀ y ∈ K,
-      ∀ v : Fin 2 → TangentSpace ThreeSpaceModel y,
-        B y v = A (G y) (fun j => mfderiv ThreeSpaceModel ThreeSpaceModel G y (v j)) := by
+    (A : Tensor0SField (I := Topology.Manifold.ThreeSpaceModel) (M := M) (n := ∞) 2) :
+    ∃ B : Tensor0SField (I := Topology.Manifold.ThreeSpaceModel) (M := L) (n := ∞) 2, ∀ y ∈ K,
+      ∀ v : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel y,
+        B y v = A (G y) (fun j => mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel G y (v j)) := by
   let U : TopologicalSpace.Opens L := ⟨G.source, G.open_source⟩
   let V : TopologicalSpace.Opens M :=
     ⟨G '' (U : Set L), DifferentialGeometry.image_opens_isOpen G (U := U) subset_rfl⟩
   let psi := DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo G (U := U) subset_rfl
-  let C := Geometry.Metric.Convergence.pullbackTensor02FieldCross psi (restrictOpen0S (I := ThreeSpaceModel) 2 (V := V) A)
+  let C := Geometry.Metric.Convergence.pullbackTensor02FieldCross psi (restrictOpen0S (I := Topology.Manifold.ThreeSpaceModel) 2 (V := V) A)
   obtain ⟨B, hB⟩ := DifferentialGeometry.exists_tensor0SField_eqOn_openSubtype 2 U hK hKG C
   refine ⟨B, fun y hy v => ?_⟩
   refine (hB ⟨y, hKG hy⟩ hy v).trans ?_
   refine (Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply psi _ ⟨y, hKG hy⟩ v).trans ?_
-  change A (G y) (fun j => mfderiv ThreeSpaceModel ThreeSpaceModel psi ⟨y, hKG hy⟩ (v j)) = _
+  change A (G y) (fun j => mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel psi ⟨y, hKG hy⟩ (v j)) = _
   congr 1
   funext j
   exact DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo G subset_rfl _ (v j)
 
-def _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.transportLocalIsometry {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel P}
-    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel Q} {F : P → Q} {U : Set P} {times : Set ℝ} {order : ℕ}
-    {eps : ℝ} (C : MetricComparisonOn h g F U times order eps) (Ψ : L ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ P)
-    (g' : ℝ → SmoothRiemannianMetric ThreeSpaceModel M) (G : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel L M ∞)
+def _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.transportLocalIsometry {h : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P}
+    {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel Q} {F : P → Q} {U : Set P} {times : Set ℝ} {order : ℕ}
+    {eps : ℝ} (C : MetricComparisonOn h g F U times order eps) (Ψ : L ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ P)
+    (g' : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (G : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel L M ∞)
     (hK : IsCompact (Ψ ⁻¹' U)) (hKG : Ψ ⁻¹' U ⊆ G.source)
-    (hG : ∀ s ∈ times, ∀ y ∈ Ψ ⁻¹' U, ∀ v w : TangentSpace ThreeSpaceModel y,
-      (g s).inner (F (Ψ y)) (mfderiv ThreeSpaceModel ThreeSpaceModel F (Ψ y) (mfderiv ThreeSpaceModel ThreeSpaceModel Ψ y v))
-          (mfderiv ThreeSpaceModel ThreeSpaceModel F (Ψ y) (mfderiv ThreeSpaceModel ThreeSpaceModel Ψ y w)) =
-        (g' s).inner (G y) (mfderiv ThreeSpaceModel ThreeSpaceModel G y v) (mfderiv ThreeSpaceModel ThreeSpaceModel G y w)) :
+    (hG : ∀ s ∈ times, ∀ y ∈ Ψ ⁻¹' U, ∀ v w : TangentSpace Topology.Manifold.ThreeSpaceModel y,
+      (g s).inner (F (Ψ y)) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F (Ψ y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Ψ y v))
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F (Ψ y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Ψ y w)) =
+        (g' s).inner (G y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel G y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel G y w)) :
     MetricComparisonOn (fun s => DifferentialGeometry.Diffeomorph.pullbackMetricCross (h s) Ψ)
       g' G (Ψ ⁻¹' U) times order eps := by
   classical
   have hB := fun s => DifferentialGeometry.Geometry.Neck.WindowedModelLocalPull.exists_tensor0SField_eq_partialPullback G hK hKG
-    (metricTensorField (I := ThreeSpaceModel) (g' s))
+    (metricTensorField (I := Topology.Manifold.ThreeSpaceModel) (g' s))
   choose B hB using hB
   refine
     { pullback := fun s => if s ∈ times then Geometry.Metric.Convergence.pullbackTensor02FieldCross Ψ (C.pullback s) else B s
       pullback_eq := ?_
       jet := fun b s => if b = 0 ∧ s ∉ times then
-          B s - metricTensorField (I := ThreeSpaceModel)
+          B s - metricTensorField (I := Topology.Manifold.ThreeSpaceModel)
             (DifferentialGeometry.Diffeomorph.pullbackMetricCross (h s) Ψ)
         else Geometry.Metric.Convergence.pullbackTensor02FieldCross Ψ (C.jet b s)
       jet_zero := ?_
@@ -230,7 +230,7 @@ def _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.tr
     simp only [ite_eq_left hs]
     rw [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply,
       DifferentialGeometry.Diffeomorph.pullbackMetricCross_inner]
-    exact C.equivalence s hs (Ψ y) hy (mfderiv ThreeSpaceModel ThreeSpaceModel Ψ y v)
+    exact C.equivalence s hs (Ψ y) hy (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Ψ y v)
   · intro a b hab s hs y hy
     simp only [hs, not_true_eq_false, and_false, ite_false]
     rw [Geometry.Metric.Convergence.tensor02CovDerivNormWith_pullbackTensor02FieldCross]
@@ -238,7 +238,7 @@ def _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.tr
 
 omit [SigmaCompactSpace L] [T2Space P] [SigmaCompactSpace P] in
 theorem _root_.DifferentialGeometry.Geometry.Neck.riemannianClosedBallOf_pullbackMetricCross_symm
-    (g : SmoothRiemannianMetric ThreeSpaceModel P) (Ψ : L ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ P) (p : P) (r : ℝ) :
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P) (Ψ : L ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ P) (p : P) (r : ℝ) :
     riemannianClosedBallOf (DifferentialGeometry.Diffeomorph.pullbackMetricCross g Ψ)
         (Ψ.symm p) r = Ψ ⁻¹' riemannianClosedBallOf g p r := by
   ext y
@@ -247,38 +247,38 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.riemannianClosedBallOf_pullbac
   rw [DifferentialGeometry.riemannianEDistOf_pullbackMetricCross, Diffeomorph.apply_symm_apply]
 
 private theorem _root_.DifferentialGeometry.Geometry.Neck.preservesTangentOrientationAt_comp {A B C : Type*} [TopologicalSpace A]
-    [ChartedSpace ThreeSpace A] [IsManifold ThreeSpaceModel ∞ A] [TopologicalSpace B] [ChartedSpace ThreeSpace B]
-    [IsManifold ThreeSpaceModel ∞ B] [TopologicalSpace C] [ChartedSpace ThreeSpace C] [IsManifold ThreeSpaceModel ∞ C]
+    [ChartedSpace ThreeSpace A] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ A] [TopologicalSpace B] [ChartedSpace ThreeSpace B]
+    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ B] [TopologicalSpace C] [ChartedSpace ThreeSpace C] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ C]
     {oA : TangentOrientationSection A} {oB : TangentOrientationSection B}
     {oC : TangentOrientationSection C} {f : A → B} {g : B → C} {y : A}
-    (hf : MDifferentiableAt ThreeSpaceModel ThreeSpaceModel f y) (hg : MDifferentiableAt ThreeSpaceModel ThreeSpaceModel g (f y))
-    (hbf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel f y))
-    (hbg : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel g (f y)))
+    (hf : MDifferentiableAt Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel f y) (hg : MDifferentiableAt Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel g (f y))
+    (hbf : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel f y))
+    (hbg : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel g (f y)))
     (hpf : PreservesTangentOrientationAt oA oB f y hbf)
     (hpg : PreservesTangentOrientationAt oB oC g (f y) hbg) :
-    ∃ hb : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel (g ∘ f) y),
+    ∃ hb : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (g ∘ f) y),
       PreservesTangentOrientationAt oA oC (g ∘ f) y hb := by
-  let df : TangentSpace ThreeSpaceModel y →L[ℝ] TangentSpace ThreeSpaceModel (f y) := mfderiv ThreeSpaceModel ThreeSpaceModel f y
-  let dg : TangentSpace ThreeSpaceModel (f y) →L[ℝ] TangentSpace ThreeSpaceModel (g (f y)) := mfderiv ThreeSpaceModel ThreeSpaceModel g (f y)
-  let ef : TangentSpace ThreeSpaceModel y ≃ₗ[ℝ] TangentSpace ThreeSpaceModel (f y) :=
+  let df : TangentSpace Topology.Manifold.ThreeSpaceModel y →L[ℝ] TangentSpace Topology.Manifold.ThreeSpaceModel (f y) := mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel f y
+  let dg : TangentSpace Topology.Manifold.ThreeSpaceModel (f y) →L[ℝ] TangentSpace Topology.Manifold.ThreeSpaceModel (g (f y)) := mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel g (f y)
+  let ef : TangentSpace Topology.Manifold.ThreeSpaceModel y ≃ₗ[ℝ] TangentSpace Topology.Manifold.ThreeSpaceModel (f y) :=
     LinearEquiv.ofBijective df.toLinearMap hbf
-  let eg : TangentSpace ThreeSpaceModel (f y) ≃ₗ[ℝ] TangentSpace ThreeSpaceModel (g (f y)) :=
+  let eg : TangentSpace Topology.Manifold.ThreeSpaceModel (f y) ≃ₗ[ℝ] TangentSpace Topology.Manifold.ThreeSpaceModel (g (f y)) :=
     LinearEquiv.ofBijective dg.toLinearMap hbg
-  have hcomp : mfderiv ThreeSpaceModel ThreeSpaceModel (g ∘ f) y = dg.comp df := mfderiv_comp y hg hf
-  have hb : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel (g ∘ f) y) := hcomp.symm ▸ hbg.comp hbf
+  have hcomp : mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (g ∘ f) y = dg.comp df := mfderiv_comp y hg hf
+  have hb : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (g ∘ f) y) := hcomp.symm ▸ hbg.comp hbf
   change Orientation.map (Fin 3) ef (oA.orientation y) = oB.orientation (f y) at hpf
   change Orientation.map (Fin 3) eg (oB.orientation (f y)) = oC.orientation (g (f y)) at hpg
   have hp : Orientation.map (Fin 3) (ef.trans eg) (oA.orientation y) =
       oC.orientation (g (f y)) := by
     rw [← DifferentialGeometry.VectorBundle.map_orientation_trans_between]
     exact (congrArg (Orientation.map (Fin 3) eg) hpf).trans hpg
-  have he : LinearEquiv.ofBijective (mfderiv ThreeSpaceModel ThreeSpaceModel (g ∘ f) y).toLinearMap hb =
+  have he : LinearEquiv.ofBijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (g ∘ f) y).toLinearMap hb =
       ef.trans eg := LinearEquiv.ext fun v => DFunLike.congr_fun hcomp v
   refine ⟨hb, ?_⟩
   change Orientation.map (Fin 3)
-    (LinearEquiv.ofBijective (mfderiv ThreeSpaceModel ThreeSpaceModel (g ∘ f) y).toLinearMap hb)
+    (LinearEquiv.ofBijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (g ∘ f) y).toLinearMap hb)
     (oA.orientation y) = oC.orientation (g (f y))
-  exact (congrArg (fun e : TangentSpace ThreeSpaceModel y ≃ₗ[ℝ] TangentSpace ThreeSpaceModel (g (f y)) =>
+  exact (congrArg (fun e : TangentSpace Topology.Manifold.ThreeSpaceModel y ≃ₗ[ℝ] TangentSpace Topology.Manifold.ThreeSpaceModel (g (f y)) =>
     Orientation.map (Fin 3) e (oA.orientation y)) he).trans hp
 
 end Comparison
@@ -289,29 +289,29 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   DifferentialGeometry.Topology.uliftChartedSpace DifferentialGeometry.Topology.isManifold_ulift
 
-variable {N : Type v} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
+variable {N : Type v} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N]
   [T2Space N] {M : Type (max u v)} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-  {DN DM : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := N) DN}
-  {S' : SolutionOn (I := ThreeSpaceModel) (M := M) DM} {eps kappa : ℝ} {x : N} {t : ℝ}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+  {DN DM : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := N) DN}
+  {S' : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) DM} {eps kappa : ℝ} {x : N} {t : ℝ}
 
 def WindowedModelWitness.ofLocalPull (W : WindowedModelWitness eps kappa S x t)
-    (Φ : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞) (hΦ : Φ.source = univ) (ht : t ∈ DM.carrier)
+    (Φ : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞) (hΦ : Φ.source = univ) (ht : t ∈ DM.carrier)
     (hwin : Icc (t - (eps * S.scalar t x)⁻¹) t ⊆ DM.carrier)
-    (hmetric : ∀ τ ∈ Icc (t - (eps * S.scalar t x)⁻¹) t, ∀ y (v w : TangentSpace ThreeSpaceModel y),
+    (hmetric : ∀ τ ∈ Icc (t - (eps * S.scalar t x)⁻¹) t, ∀ y (v w : TangentSpace Topology.Manifold.ThreeSpaceModel y),
       (S.base.metric τ).inner y v w =
-        (S'.base.metric τ).inner (Φ y) (mfderiv ThreeSpaceModel ThreeSpaceModel Φ y v) (mfderiv ThreeSpaceModel ThreeSpaceModel Φ y w)) :
+        (S'.base.metric τ).inner (Φ y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y w)) :
     WindowedModelWitness eps kappa S' (Φ x) t := by
-  let _ : IsManifold ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
+  let _ : IsManifold Topology.Manifold.ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   let P := W.model
-  let Ψ : ULift.{u} P.M ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ P.M :=
-    (DifferentialGeometry.Topology.uliftDiffeomorph ThreeSpaceModel P.M).symm
+  let Ψ : ULift.{u} P.M ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ P.M :=
+    (DifferentialGeometry.Topology.uliftDiffeomorph Topology.Manifold.ThreeSpaceModel P.M).symm
   let P' := P.pullback Ψ
-  let G : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel (ULift.{u} P.M) M ∞ :=
+  let G : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (ULift.{u} P.M) M ∞ :=
     Ψ.toPartialDiffeomorph.trans (W.embedding.trans Φ)
-  have hΦl : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ Φ := fun y =>
-    Φ.isLocalDiffeomorphAt ThreeSpaceModel ThreeSpaceModel ∞ (by rw [hΦ]; exact mem_univ y)
+  have hΦl : IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ Φ := fun y =>
+    Φ.isLocalDiffeomorphAt Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ (by rw [hΦ]; exact mem_univ y)
   have hR : 0 ≤ (eps * S.scalar t x)⁻¹ := inv_nonneg.mpr (mul_pos W.eps_pos W.scalar_pos).le
   have htwin : t ∈ Icc (t - (eps * S.scalar t x)⁻¹) t := ⟨by linarith, le_rfl⟩
   have hsc : S'.scalar t (Φ x) = S.scalar t x := by
@@ -363,14 +363,14 @@ def WindowedModelWitness.ofLocalPull (W : WindowedModelWitness eps kappa S x t)
     rw [hballs] at hK hKG ⊢
     refine DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.transportLocalIsometry W.comparison Ψ g' G hK hKG ?_
     intro s hs y hy v w
-    have hFd : MDifferentiableAt ThreeSpaceModel ThreeSpaceModel W.embedding (Ψ y) :=
+    have hFd : MDifferentiableAt Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding (Ψ y) :=
       W.embedding.mdifferentiableAt (by decide) (hsmall hy)
-    have hΨd : MDifferentiableAt ThreeSpaceModel ThreeSpaceModel Ψ y := (Ψ.contMDiff y).mdifferentiableAt (by decide)
-    have hΦd : MDifferentiableAt ThreeSpaceModel ThreeSpaceModel Φ (W.embedding (Ψ y)) :=
+    have hΨd : MDifferentiableAt Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Ψ y := (Ψ.contMDiff y).mdifferentiableAt (by decide)
+    have hΦd : MDifferentiableAt Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ (W.embedding (Ψ y)) :=
       Φ.mdifferentiableAt (by decide) (by rw [hΦ]; exact mem_univ _)
-    have hGd : mfderiv ThreeSpaceModel ThreeSpaceModel G y =
-        (mfderiv ThreeSpaceModel ThreeSpaceModel Φ (W.embedding (Ψ y))).comp
-          ((mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding (Ψ y)).comp (mfderiv ThreeSpaceModel ThreeSpaceModel Ψ y)) := by
+    have hGd : mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel G y =
+        (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ (W.embedding (Ψ y))).comp
+          ((mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding (Ψ y)).comp (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Ψ y)) := by
       rw [show (G : ULift.{u} P.M → M) = Φ ∘ (W.embedding ∘ Ψ) from by rfl,
         mfderiv_comp y hΦd (hFd.comp y hΨd), mfderiv_comp y hFd hΨd]
       rfl
@@ -417,43 +417,43 @@ def WindowedModelWitness.ofLocalPull (W : WindowedModelWitness eps kappa S x t)
         exact ⟨w, hGsub hw, rfl⟩ }
 
 theorem WindowedModelWitness.ofLocalPull_model (W : WindowedModelWitness eps kappa S x t)
-    (Φ : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞) (hΦ : Φ.source = univ) (ht : t ∈ DM.carrier)
+    (Φ : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞) (hΦ : Φ.source = univ) (ht : t ∈ DM.carrier)
     (hwin : Icc (t - (eps * S.scalar t x)⁻¹) t ⊆ DM.carrier)
-    (hmetric : ∀ τ ∈ Icc (t - (eps * S.scalar t x)⁻¹) t, ∀ y (v w : TangentSpace ThreeSpaceModel y),
+    (hmetric : ∀ τ ∈ Icc (t - (eps * S.scalar t x)⁻¹) t, ∀ y (v w : TangentSpace Topology.Manifold.ThreeSpaceModel y),
       (S.base.metric τ).inner y v w =
-        (S'.base.metric τ).inner (Φ y) (mfderiv ThreeSpaceModel ThreeSpaceModel Φ y v) (mfderiv ThreeSpaceModel ThreeSpaceModel Φ y w)) :
+        (S'.base.metric τ).inner (Φ y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y w)) :
     (W.ofLocalPull Φ hΦ ht hwin hmetric).model =
-      W.model.pullback (DifferentialGeometry.Topology.uliftDiffeomorph.{v, u} ThreeSpaceModel W.model.M).symm :=
+      W.model.pullback (DifferentialGeometry.Topology.uliftDiffeomorph.{v, u} Topology.Manifold.ThreeSpaceModel W.model.M).symm :=
   rfl
 
 theorem WindowedModelWitness.ofLocalPull_embedding (W : WindowedModelWitness eps kappa S x t)
-    (Φ : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞) (hΦ : Φ.source = univ) (ht : t ∈ DM.carrier)
+    (Φ : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞) (hΦ : Φ.source = univ) (ht : t ∈ DM.carrier)
     (hwin : Icc (t - (eps * S.scalar t x)⁻¹) t ⊆ DM.carrier)
-    (hmetric : ∀ τ ∈ Icc (t - (eps * S.scalar t x)⁻¹) t, ∀ y (v w : TangentSpace ThreeSpaceModel y),
+    (hmetric : ∀ τ ∈ Icc (t - (eps * S.scalar t x)⁻¹) t, ∀ y (v w : TangentSpace Topology.Manifold.ThreeSpaceModel y),
       (S.base.metric τ).inner y v w =
-        (S'.base.metric τ).inner (Φ y) (mfderiv ThreeSpaceModel ThreeSpaceModel Φ y v) (mfderiv ThreeSpaceModel ThreeSpaceModel Φ y w)) :
+        (S'.base.metric τ).inner (Φ y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y w)) :
     (W.ofLocalPull Φ hΦ ht hwin hmetric).embedding =
-      ((DifferentialGeometry.Topology.uliftDiffeomorph.{v, u} ThreeSpaceModel
+      ((DifferentialGeometry.Topology.uliftDiffeomorph.{v, u} Topology.Manifold.ThreeSpaceModel
         W.model.M).symm.toPartialDiffeomorph).trans (W.embedding.trans Φ) :=
   rfl
 
 theorem OrientedWitness.ofLocalPull {oN : TangentOrientationSection N}
     {o : TangentOrientationSection M} (h : OrientedWitness S oN eps kappa x t)
-    (Φ : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞) (hΦ : Φ.source = univ)
-    (hor : ∀ y, ∃ hb : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel Φ y),
+    (Φ : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞) (hΦ : Φ.source = univ)
+    (hor : ∀ y, ∃ hb : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y),
       PreservesTangentOrientationAt oN o Φ y hb)
     (ht : t ∈ DM.carrier) (hwin : Icc (t - (eps * S.scalar t x)⁻¹) t ⊆ DM.carrier)
-    (hmetric : ∀ τ ∈ Icc (t - (eps * S.scalar t x)⁻¹) t, ∀ y (v w : TangentSpace ThreeSpaceModel y),
+    (hmetric : ∀ τ ∈ Icc (t - (eps * S.scalar t x)⁻¹) t, ∀ y (v w : TangentSpace Topology.Manifold.ThreeSpaceModel y),
       (S.base.metric τ).inner y v w =
-        (S'.base.metric τ).inner (Φ y) (mfderiv ThreeSpaceModel ThreeSpaceModel Φ y v) (mfderiv ThreeSpaceModel ThreeSpaceModel Φ y w)) :
+        (S'.base.metric τ).inner (Φ y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y w)) :
     OrientedWitness S' o eps kappa (Φ x) t := by
   obtain ⟨W, oP, hoP⟩ := h
-  let Ψ : ULift.{u} W.model.M ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ W.model.M :=
-    (DifferentialGeometry.Topology.uliftDiffeomorph ThreeSpaceModel W.model.M).symm
-  let G : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel (ULift.{u} W.model.M) M ∞ :=
+  let Ψ : ULift.{u} W.model.M ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ W.model.M :=
+    (DifferentialGeometry.Topology.uliftDiffeomorph Topology.Manifold.ThreeSpaceModel W.model.M).symm
+  let G : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (ULift.{u} W.model.M) M ∞ :=
     Ψ.toPartialDiffeomorph.trans (W.embedding.trans Φ)
   have hpres : ∀ y ∈ G.source,
-      ∃ hb : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel G y),
+      ∃ hb : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel G y),
         PreservesTangentOrientationAt (oP.pullback Ψ.isLocalDiffeomorph) o G y hb := by
     intro y hy
     have hy' : Ψ y ∈ W.embedding.source := by
@@ -462,22 +462,22 @@ theorem OrientedWitness.ofLocalPull {oN : TangentOrientationSection N}
     obtain ⟨hb₁, hp₁⟩ := oP.preservesTangentOrientationAt_pullback Ψ.isLocalDiffeomorph y
     obtain ⟨hb₂, hp₂⟩ := hoP (Ψ y) hy'
     obtain ⟨hb₃, hp₃⟩ := hor (W.embedding (Ψ y))
-    have hΨd : MDifferentiableAt ThreeSpaceModel ThreeSpaceModel Ψ y := (Ψ.contMDiff y).mdifferentiableAt (by decide)
-    have hFd : MDifferentiableAt ThreeSpaceModel ThreeSpaceModel W.embedding (Ψ y) :=
+    have hΨd : MDifferentiableAt Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Ψ y := (Ψ.contMDiff y).mdifferentiableAt (by decide)
+    have hFd : MDifferentiableAt Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding (Ψ y) :=
       W.embedding.mdifferentiableAt (by decide) hy'
-    have hΦd : MDifferentiableAt ThreeSpaceModel ThreeSpaceModel Φ (W.embedding (Ψ y)) :=
+    have hΦd : MDifferentiableAt Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ (W.embedding (Ψ y)) :=
       Φ.mdifferentiableAt (by decide) (by rw [hΦ]; exact mem_univ _)
     obtain ⟨hb₄, hp₄⟩ := preservesTangentOrientationAt_comp (A := ULift.{u} W.model.M) hΨd hFd
       hb₁ hb₂ hp₁ hp₂
-    have hFΨd : MDifferentiableAt ThreeSpaceModel ThreeSpaceModel (W.embedding ∘ Ψ) y := hFd.comp y hΨd
+    have hFΨd : MDifferentiableAt Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (W.embedding ∘ Ψ) y := hFd.comp y hΨd
     obtain ⟨hb₅, hp₅⟩ := preservesTangentOrientationAt_comp (A := ULift.{u} W.model.M)
       hFΨd hΦd hb₄ hb₃ hp₄ hp₃
     exact ⟨hb₅, hp₅⟩
   exact ⟨W.ofLocalPull Φ hΦ ht hwin hmetric, oP.pullback Ψ.isLocalDiffeomorph, hpres⟩
 
 theorem OrientedWitness.ofLocalPull_of_pullback {o : TangentOrientationSection M}
-    (Φ : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞) (hΦ : Φ.source = univ)
-    (hΦl : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ Φ) (h : OrientedWitness S (o.pullback hΦl) eps kappa x t)
+    (Φ : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞) (hΦ : Φ.source = univ)
+    (hΦl : IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ Φ) (h : OrientedWitness S (o.pullback hΦl) eps kappa x t)
     (ht : t ∈ DM.carrier) (hwin : Icc (t - (eps * S.scalar t x)⁻¹) t ⊆ DM.carrier)
     (hmetric : ∀ τ ∈ Icc (t - (eps * S.scalar t x)⁻¹) t,
       S.base.metric τ = localPullMetric (S'.base.metric τ) Φ hΦl) :

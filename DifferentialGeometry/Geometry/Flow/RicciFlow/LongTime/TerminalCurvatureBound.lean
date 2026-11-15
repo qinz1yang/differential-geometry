@@ -67,7 +67,7 @@ theorem terminal_rmNormSq_le {P : OrientedThreeStage.{u}} {a s : ℝ}
     exact (hτb k j hj).le
   refine hconv.normSq_metricRm04At_le hK (Set.mem_singleton x) ?_
   filter_upwards with k
-  rw [Perelman.CanonicalNeighborhood.FiniteHorn.rmNormSq_restrictOpen]
+  rw [Geometry.Neck.rmNormSq_restrictOpen]
   exact hb _ (hτ k)
 
 theorem isRmBoundedBy_of_stage (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon}

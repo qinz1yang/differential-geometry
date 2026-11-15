@@ -77,7 +77,7 @@ def ccSpectralEmbed (g : SmoothRiemannianMetric I M) (σ : ℝ)
 
 @[simp] theorem ccSpectralEmbed_coeff (g : SmoothRiemannianMetric I M) (σ : ℝ)
     (T : SmoothCcTensor g 0 2)
-    (i : TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
     (ccSpectralEmbed (I := I) (M := M) g σ T).coeff i =
       tensorL2Coeff (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2)
@@ -87,7 +87,7 @@ def ccSpectralEmbed (g : SmoothRiemannianMetric I M) (σ : ℝ)
 theorem ccSpectralEmbed_norm_sq_eq_tsum (g : SmoothRiemannianMetric I M) (σ : ℝ)
     (T : SmoothCcTensor g 0 2) :
     ‖ccSpectralEmbed (I := I) (M := M) g σ T‖ ^ 2 =
-      ∑' i : TensorEigenIdx (I := I) (M := M) g 0 2,
+      ∑' i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2,
         tensorSobolevWeight (I := I) (M := M) i σ *
           (tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2)
@@ -106,7 +106,7 @@ theorem ccSpectralEmbed_norm_mono (g : SmoothRiemannianMetric I M)
     rw [ccSpectralEmbed_norm_sq_eq_tsum, ccSpectralEmbed_norm_sq_eq_tsum]
     refine Summable.tsum_le_tsum ?_ ?_ ?_
     · intro i
-      have hbase : (1 : ℝ) ≤ 1 + TensorEigenIdx.lambda (I := I) (M := M) i :=
+      have hbase : (1 : ℝ) ≤ 1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i :=
         one_le_one_add_lambda (I := I) (M := M) i
       have hw : tensorSobolevWeight (I := I) (M := M) i σ ≤
           tensorSobolevWeight (I := I) (M := M) i τ := by
@@ -126,7 +126,7 @@ theorem ccSpectralEmbed_even_norm_sq_eq_oneMinusConnLap_l2
     with hcompact_def
   rw [ccSpectralEmbed_norm_sq_eq_tsum]
   have h_term :
-      (fun i : TensorEigenIdx (I := I) (M := M) g 0 2 =>
+      (fun i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 =>
         tensorSobolevWeight (I := I) (M := M) i ((2 * k : ℕ) : ℝ) *
           (tensorL2Coeff (I := I) (M := M) h_compact
             (SmoothCcTensor.toL2 T) i) ^ 2) =
@@ -149,10 +149,10 @@ theorem tensorL2Coeff_ofCompact_rawTensorConnLapSmooth
     (h_compact : IsCompactOperator
       (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorResolventL2 (I := I) (M := M) g
       0 2))
-    (T : SmoothCcTensor g 0 2) (i : TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (T : SmoothCcTensor g 0 2) (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
     tensorL2Coeff (I := I) (M := M) h_compact
         (SmoothCcTensor.toL2 (rawTensorConnLapSmooth (I := I) g 0 2 T)) i =
-      (- TensorEigenIdx.lambda (I := I) (M := M) i) *
+      (- Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) *
         tensorL2Coeff (I := I) (M := M) h_compact (SmoothCcTensor.toL2 T) i := by
   have hraw_eq : rawTensorConnLapSmooth (I := I) g 0 2 T =
       T - oneMinusConnLapSmooth (I := I) g 0 2 T := by
@@ -172,10 +172,10 @@ theorem tensorL2Coeff_ofCompact_rawTensorConnLapIter
     (h_compact : IsCompactOperator
       (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorResolventL2 (I := I) (M := M) g
       0 2))
-    (T : SmoothCcTensor g 0 2) (i : TensorEigenIdx (I := I) (M := M) g 0 2) (j : ℕ) :
+    (T : SmoothCcTensor g 0 2) (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) (j : ℕ) :
     tensorL2Coeff (I := I) (M := M) h_compact
         (SmoothCcTensor.toL2 (rawTensorConnLapIter (I := I) g 0 2 j T)) i =
-      (- TensorEigenIdx.lambda (I := I) (M := M) i) ^ j *
+      (- Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ j *
         tensorL2Coeff (I := I) (M := M) h_compact (SmoothCcTensor.toL2 T) i := by
   induction j with
   | zero => simp
@@ -205,22 +205,22 @@ theorem rawConnLapIter_l2_le_ccSpectralEmbed_even
     · intro i
       rw [tensorL2Coeff_ofCompact_rawTensorConnLapIter (I := I) (M := M) g h_compact T i j]
       set c := tensorL2Coeff (I := I) (M := M) h_compact (SmoothCcTensor.toL2 T) i with hc_def
-      have hbase_nn : (0 : ℝ) ≤ TensorEigenIdx.lambda (I := I) (M := M) i :=
+      have hbase_nn : (0 : ℝ) ≤ Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i :=
         tensor_lambda_nonneg (I := I) (M := M) i
-      have hbase_le : TensorEigenIdx.lambda (I := I) (M := M) i ≤
-          1 + TensorEigenIdx.lambda (I := I) (M := M) i := by linarith
-      have hlhs_eq : ((- TensorEigenIdx.lambda (I := I) (M := M) i) ^ j * c) ^ 2 =
-          (TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * j) * c ^ 2 := by
+      have hbase_le : Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i ≤
+          1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i := by linarith
+      have hlhs_eq : ((- Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ j * c) ^ 2 =
+          (Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * j) * c ^ 2 := by
         rw [mul_pow, ← pow_mul, mul_comm j 2,
-          (even_two_mul j).neg_pow (TensorEigenIdx.lambda (I := I) (M := M) i)]
+          (even_two_mul j).neg_pow (Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)]
       rw [hlhs_eq]
       have hweight_eq : tensorSobolevWeight (I := I) (M := M) i ((2 * j : ℕ) : ℝ) =
-          (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * j) := by
+          (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * j) := by
         unfold tensorSobolevWeight
         rw [Real.rpow_natCast]
       rw [hweight_eq]
-      have hpow_le : (TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * j) ≤
-          (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * j) :=
+      have hpow_le : (Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * j) ≤
+          (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * j) :=
         pow_le_pow_left₀ hbase_nn hbase_le (2 * j)
       exact mul_le_mul_of_nonneg_right hpow_le (sq_nonneg c)
     · exact tensorL2Coeff_summable_sq (I := I) (M := M) h_compact

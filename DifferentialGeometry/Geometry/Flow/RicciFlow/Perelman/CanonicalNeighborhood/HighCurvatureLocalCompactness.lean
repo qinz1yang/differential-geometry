@@ -21,12 +21,12 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-  [T2Space (TangentBundle ThreeSpaceModel M)]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+  [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)]
 
 theorem highCurvatureFlowSequence_hasInjRadiusAt_eventually_on_closed_ball
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (o : TangentOrientationSection M) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
@@ -41,8 +41,8 @@ theorem highCurvatureFlowSequence_hasInjRadiusAt_eventually_on_closed_ball
           y rho := by
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   obtain ⟨kappa, hkappa, hbelow⟩ :=
-    spatial_no_local_collapsing (I := ThreeSpaceModel) hT S hS hdim (rho := 1) one_pos
-  obtain ⟨iota, hiota, hinj⟩ := Geometry.Riemannian.local_metric_injectivity (I := ThreeSpaceModel) hkappa
+    spatial_no_local_collapsing (I := Topology.Manifold.ThreeSpaceModel) hT S hS hdim (rho := 1) one_pos
+  obtain ⟨iota, hiota, hinj⟩ := Geometry.Riemannian.local_metric_injectivity (I := Topology.Manifold.ThreeSpaceModel) hkappa
   obtain ⟨C, hC, hbounds⟩ := exists_high_curvature_rescaled_curvature_bounds.{u}
   obtain ⟨Q0, hQ0, hbound⟩ := hbounds M T hT S hS o (R + 1) 0 (by linarith) le_rfl
   let r : ℝ := (C (R + 1) + 1)⁻¹
@@ -91,7 +91,7 @@ theorem highCurvatureFlowSequence_hasInjRadiusAt_eventually_on_closed_ball
     exact hr1.trans (by simpa only [mul_one] using hsqrt)
   have hvol := (hnoncollapse.2 ⟨0, hzero⟩ B hscale hcontrol).2
   have hvol' : ENNReal.ofReal (kappa * r ^ Module.finrank ℝ ThreeSpace) ≤
-      riemannianVolumeMeasure ThreeSpaceModel F.M (F.S.base.metric 0)
+      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel F.M (F.S.base.metric 0)
         (riemannianBallOf (F.S.base.metric 0) y r) := by
     rw [ENNReal.ofReal_mul hkappa.le, ENNReal.ofReal_pow hr.le]
     exact hvol
@@ -101,7 +101,7 @@ theorem highCurvatureFlowSequence_hasInjRadiusAt_eventually_on_closed_ball
 
 theorem exists_highCurvatureFlowSequence_metric_limit
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (o : TangentOrientationSection M) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))

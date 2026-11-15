@@ -28,12 +28,12 @@ open Surgery.Topology
 open KappaSolutions
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
 
 omit [T2Space M] in
 theorem pullbackMetric_diagonal_at_zero
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) ancientTimeInterval)
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, ThreeSpaceModel⟯ M)
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) ancientTimeInterval)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
       localPullMetric (Diffeomorph.pullbackMetricCross (S.base.metric t) d) cylinderDiagonalQuotientMap
         cylinderDiagonalQuotientMap_isLocalDiffeomorph =
@@ -45,8 +45,8 @@ theorem pullbackMetric_diagonal_at_zero
     localPullMetric_cylinderDiagonalQuotientMetric]
 
 theorem scalar_eq_one_of_diagonal_shrinking_model
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) ancientTimeInterval)
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, ThreeSpaceModel⟯ M)
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) ancientTimeInterval)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
       localPullMetric (Diffeomorph.pullbackMetricCross (S.base.metric t) d) cylinderDiagonalQuotientMap
         cylinderDiagonalQuotientMap_isLocalDiffeomorph =
@@ -54,12 +54,12 @@ theorem scalar_eq_one_of_diagonal_shrinking_model
     S.scalar 0 x = 1 := by
   obtain ⟨z, rfl⟩ := d.surjective x
   obtain ⟨p, rfl⟩ := cylinderDiagonalQuotientMap_surjective z
-  let j : Cylinder → M := (d ∘ cylinderDiagonalQuotientMap) ∘ cylinderLineTranslation 0
+  let j : Neck.Cylinder → M := (d ∘ cylinderDiagonalQuotientMap) ∘ cylinderLineTranslation 0
   let hj := isLocalDiffeomorph_comp
     (isLocalDiffeomorph_comp d.isLocalDiffeomorph cylinderDiagonalQuotientMap_isLocalDiffeomorph)
     (cylinderLineTranslation 0).isLocalDiffeomorph
   have hlocal : localPullMetric (S.base.metric 0) j hj = Metric.Cylinder.scalarOneShrinkingCylinderMetric 0 (by norm_num) :=
-    localPullMetric_diagonal_projection_translate (S.base.metric 0) d 0 0 _ (hmetric 0 le_rfl)
+    Neck.localPullMetric_diagonal_projection_translate (S.base.metric 0) d 0 0 _ (hmetric 0 le_rfl)
   have hh := metricScalarAt_localPull (S.base.metric 0) j hj p
   rw [hlocal, Metric.Cylinder.scalarOneShrinkingCylinderMetric_zero, doubleSphereCylinderMetric_scalar_native] at hh
   change metricScalarAt (S.base.metric 0) (d (cylinderDiagonalQuotientMap p)) = 1

@@ -27,7 +27,7 @@ structure CylinderReference where
   inner_eq : ∀ s ≤ 0, ∀ y : Cylinder, ∀ v w : TangentSpace CylinderModel y,
     (metric s).inner y v w =
       2 * (1 - s) * inner ℝ
-        (show ThreeSpace from mfderiv SphereModel ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) y.1 v.1)
-        (show ThreeSpace from mfderiv SphereModel ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) y.1 w.1) + v.2 * w.2
+        (show ThreeSpace from mfderiv SphereModel Topology.Manifold.ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) y.1 v.1)
+        (show ThreeSpace from mfderiv SphereModel Topology.Manifold.ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) y.1 w.1) + v.2 * w.2
 
 end DifferentialGeometry.Geometry.Neck

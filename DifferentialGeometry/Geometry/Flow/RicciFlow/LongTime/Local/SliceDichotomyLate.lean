@@ -20,7 +20,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
 theorem RetainedCoreHistory.capWindow_branch_late (C : ℝ≥0) :
     ∃ Cbirth : ℝ, 0 < Cbirth ∧

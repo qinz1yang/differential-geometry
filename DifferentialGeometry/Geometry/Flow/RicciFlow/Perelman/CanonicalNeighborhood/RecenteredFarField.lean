@@ -73,23 +73,23 @@ section Crossing
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_scalar_eq_of_metricDistance_le {M : Type u}
-    [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
     [T2Space M] [PreconnectedSpace M]
     {D : RealTimeInterval}
-    {S : DifferentialGeometry.RicciFlow.SolutionOn (I := ThreeSpaceModel) (M := M) D}
+    {S : DifferentialGeometry.RicciFlow.SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
     {s : ℝ} {z y : M} {A B D₀ : ℝ}
     (hA : S.scalar s z ≤ A) (hAB : A < B) (hBy : B ≤ S.scalar s y)
-    (hD₀ : 0 ≤ D₀) (hd : metricDistance (S.base.metric s) z y ≤ D₀) :
+    (hD₀ : 0 ≤ D₀) (hd : Geometry.Metric.metricDistance (S.base.metric s) z y ≤ D₀) :
     ∃ w : M, S.scalar s w = B ∧
-      metricDistance (S.base.metric s) z w ≤ D₀ + 1 ∧
-      metricDistance (S.base.metric s) w y ≤ D₀ + 1 := by
+      Geometry.Metric.metricDistance (S.base.metric s) z w ≤ D₀ + 1 ∧
+      Geometry.Metric.metricDistance (S.base.metric s) w y ≤ D₀ + 1 := by
   obtain ⟨w, hw, hzw, hwy⟩ :=
     DifferentialGeometry.Geometry.Metric.exists_eq_of_le_of_le_of_metricDistance_le
       (S.base.metric s)
-      (DifferentialGeometry.RicciFlow.scalarSmoothOfSolution (I := ThreeSpaceModel) S s).continuous
-      hA hAB hBy hD₀ (by simpa only [metricDistance] using hd)
-  exact ⟨w, hw, by simpa only [metricDistance] using hzw,
-    by simpa only [metricDistance] using hwy⟩
+      (DifferentialGeometry.RicciFlow.scalarSmoothOfSolution (I := Topology.Manifold.ThreeSpaceModel) S s).continuous
+      hA hAB hBy hD₀ (by simpa only [Geometry.Metric.metricDistance] using hd)
+  exact ⟨w, hw, by simpa only [Geometry.Metric.metricDistance] using hzw,
+    by simpa only [Geometry.Metric.metricDistance] using hwy⟩
 
 end Crossing
 
@@ -103,8 +103,8 @@ def RecenteredAnchorEscapeData (eps kappa sigma : ℝ) (Phi : ℝ → ℝ) (A D 
         ((X n).term i).S.scalar s z ≤ A ∧
         ((X n).term i).S.scalar s w = max (A + 1) 3 ∧
         (n : ℝ) + 1 ≤ ((X n).term i).S.scalar s y ∧
-        metricDistance (((X n).term i).S.base.metric s) z w ≤ D ∧
-        metricDistance (((X n).term i).S.base.metric s) w y ≤ D
+        Geometry.Metric.metricDistance (((X n).term i).S.base.metric s) z w ≤ D ∧
+        Geometry.Metric.metricDistance (((X n).term i).S.base.metric s) w y ≤ D
 
 def RecenteredAnchorEscape (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
   ∀ eps A D : ℝ, 0 < eps → 0 < A → 0 ≤ D →
@@ -129,7 +129,7 @@ theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
     have h1 : A + 1 ≤ B := le_max_left _ _
     linarith
   choose i hi hdep hsca s hs z w y hz hw hy hzw hwy using hX
-  have smoothOne : ∀ n : ℕ, IsManifold ThreeSpaceModel 1 ((X n).term (i n)).M := fun n =>
+  have smoothOne : ∀ n : ℕ, IsManifold Topology.Manifold.ThreeSpaceModel 1 ((X n).term (i n)).M := fun n =>
     inferInstance
   have hdepth_pos : ∀ n, 0 < (X n).depth (i n) := fun n => (X n).depth_pos (i n)
   have hdepth_buf : ∀ n, eps⁻¹ ≤ (X n).depth (i n) := fun n => (X n).depth_buffer (i n)
@@ -188,7 +188,7 @@ theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
       Filter.atTop Filter.atTop := by
     refine Filter.tendsto_atTop_mono (fun n => ?_) tendsto_natCast_atTop_atTop
     nlinarith [hsca n, hB3]
-  let termFn : ∀ n, PointedFlowData.{u, 0, 0} ThreeSpaceModel (Dfun n) := fun n => {
+  let termFn : ∀ n, PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel (Dfun n) := fun n => {
     M := ((X n).term (i n)).M
     topology := ((X n).term (i n)).topology
     charted := ((X n).term (i n)).charted
@@ -322,9 +322,9 @@ theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
   obtain ⟨C, hC⟩ := hbd (Real.sqrt B * D + 1) (by positivity)
   obtain ⟨n, hn⟩ := exists_nat_gt (B * (C + 1) + 1)
   let := smoothOne n
-  have hdist : metricDistance ((termFn n).S.base.metric 0) (termFn n).basepoint (y n) ≤
+  have hdist : Geometry.Metric.metricDistance ((termFn n).S.base.metric 0) (termFn n).basepoint (y n) ≤
       Real.sqrt B * D + 1 := by
-    change metricDistance ((DifferentialGeometry.RicciFlow.parabolicSolution
+    change Geometry.Metric.metricDistance ((DifferentialGeometry.RicciFlow.parabolicSolution
       ((X n).term (i n)).S (s n) B hBpos (hmem n)).base.metric 0) (w n) (y n) ≤
         Real.sqrt B * D + 1
     rw [DifferentialGeometry.RicciFlow.parabolicSolution_metric]
@@ -365,7 +365,7 @@ theorem recenteredScalarBoundBeyondRadius_of_boundedAtDistanceShell
       n ≤ i ∧ n ≤ X.depth i ∧ n ≤ X.scale i ∧
       s ∈ Set.Icc (-(X.depth i / 2)) 0 ∧
       (X.term i).S.scalar s z ≤ A ∧
-      metricDistance ((X.term i).S.base.metric s) z y ≤ D ∧
+      Geometry.Metric.metricDistance ((X.term i).S.base.metric s) z y ≤ D ∧
       max ((n : ℝ) + 1) (max (A + 1) 3) < (X.term i).S.scalar s y := by
     intro n
     obtain ⟨X, hX⟩ := hno (max ((n : ℝ) + 1) (max (A + 1) 3))

@@ -56,7 +56,7 @@ theorem StandardSolution.exists_spatialCanonicalWitness_with_cap_neck_charts_of_
       ∃ C : ℝ, 1 ≤ C ∧ StandardSolution.BoundedCurvatureSpatiallyCanonical Θ eps τ₀ Λ C) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ (S : StandardSolution) (x : EuclideanSpace ℝ (Fin 3)) (t : ℝ),
       t ∈ Icc 0 Θ →
-        ∃ W : SpatialCanonicalWitness (S.val.metric t) eps C C x, W.capTubeHasNeckChart eps :=
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.val.metric t) eps C C x, W.capTubeHasNeckChart eps :=
   StandardSolution.exists_spatialCanonicalWitness_with_cap_neck_charts_of_young heps hsmall hΘ
     (StandardSolution.youngSpatiallyCanonical_of_bounded_curvature heps hsmall hΘ hband)
 

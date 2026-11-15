@@ -21,7 +21,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
 theorem RetainedCoreHistory.capWindowPoint_or_scalar_bound_of_pickedBall_fixed
     {θ β : ℝ} (hθ : 0 < θ) (hθβ : θ ≤ β)

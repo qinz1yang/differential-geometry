@@ -73,7 +73,7 @@ theorem cc_finite_diss
   let A : SmoothCcTensor q 0 0 := scalarLapDiffCc (I := I) q h U
   let hc := tensorResolventL2_isCompactOperator (I := I) (M := M) q 0 0
   have hrepr
-      (i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+      (i : Parabolic.TensorSpectral.TensorEigenIdx
         (I := I) (M := M) q 0 0) :
       tensorL2Coeff (I := I) (M := M) hc (SmoothCcTensor.toL2 U) i =
         T.coeff i := by
@@ -128,7 +128,7 @@ theorem cc_a2_closure
         (I := I) q k ((1 : ℝ) / 4)) (n : ℕ) :
     ∃ Cmid : ℝ, 0 ≤ Cmid ∧
       ∀ (S : Finset
-          (DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+          (Parabolic.TensorSpectral.TensorEigenIdx
             (I := I) (M := M) q 0 0))
         (T : TensorHs (I := I) (M := M) q 0 0 0)
         (hT : (Function.support T.coeff).Finite),

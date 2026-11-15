@@ -34,11 +34,11 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 open scoped TopologicalSpace.Opens
 
 theorem isKappaNoncollapsed_of_local_flow_limit_of_time_lt
-    {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel}
+    {X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
     {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M}
-    {h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeSpaceModel (W k n)}
+    {h : ∀ k n, ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (W k n)}
     (hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ base.metric := h k n } :
-      SolutionOn (I := ThreeSpaceModel) (M := W k n)
+      SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := W k n)
         (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _)))))
     {κ : ℝ} (hκ : 0 < κ) {radii : ℕ → ℝ} (hradii : Tendsto radii atTop atTop)
     (hnc : ∀ k : ℕ, ∀ σ ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0, σ < 0 → ∀ᶠ n in atTop, ∀ z : W k n,
@@ -47,17 +47,17 @@ theorem isKappaNoncollapsed_of_local_flow_limit_of_time_lt
       (∀ s ∈ Icc (σ - r ^ 2) σ, ∀ w ∈ riemannianBallOf (h k n σ) z r,
         r ^ 4 * curvDerivNormSq 0 (h k n s) w ≤ 1) →
       ENNReal.ofReal (κ * r ^ 3) ≤
-        riemannianVolumeMeasure ThreeSpaceModel (W k n) (h k n σ) (riemannianBallOf (h k n σ) z r))
+        riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel (W k n) (h k n σ) (riemannianBallOf (h k n σ) z r))
     {f : ℕ → ℕ} (hf : StrictMono f) (F : PointedRiemannianConvergenceMaps X P f)
     {V : ℕ → Opens P.M} (hVmono : Monotone V) (hVcover : ∀ x : P.M, ∃ k, x ∈ V k)
     {N : ℕ → ℕ} (hVF : ∀ k j, N k ≤ j → (V k : Set P.M) ⊆ F.source j)
     (φ : ∀ k j, N k ≤ j → V k → W k (f j))
-    (hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ (φ k j hj))
+    (hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ (φ k j hj))
     (hφF : ∀ k j (hj : N k ≤ j) (z : V k),
       ((φ k j hj z : W k (f j)) : (X.obj (f j)).M) = F.map j z)
-    {G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.M}
+    {G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M}
     (hG : IsSolutionOn ({ base.metric := G } :
-      SolutionOn (I := ThreeSpaceModel) (M := P.M) ancientTimeInterval))
+      SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) ancientTimeInterval))
     (hcomplete : ∀ t ≤ 0, RiemannianMetricComplete (G t))
     {ψ : ℕ → ℕ} (hψ : StrictMono ψ)
     (hconv : ∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
@@ -67,7 +67,7 @@ theorem isKappaNoncollapsed_of_local_flow_limit_of_time_lt
           ((G s).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η)
     {time : ancientTimeInterval.FlowTime}
     (B : FlowMetricBall ({ base.metric := G } :
-      SolutionOn (I := ThreeSpaceModel) (M := P.M) ancientTimeInterval) time)
+      SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) ancientTimeInterval) time)
     (hB : B.IsParabolicallyRmControlled) (htime : (time : ℝ) < 0) :
     B.IsKappaNoncollapsed (κ / 250) := by
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
@@ -106,7 +106,7 @@ theorem isKappaNoncollapsed_of_local_flow_limit_of_time_lt
   have hfψ : Tendsto (fun i => f (ψ i)) atTop atTop := (hf.comp hψ).tendsto_atTop
   have hev : ∀ᶠ i in atTop, N k ≤ ψ i ∧
       IsSolutionOn ({ base.metric := h k (f (ψ i)) } :
-        SolutionOn (I := ThreeSpaceModel) (M := W k (f (ψ i)))
+        SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := W k (f (ψ i)))
           (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
             (neg_nonpos.mpr (Nat.cast_nonneg _)))) ∧
       r / 5 ≤ radii (f (ψ i)) ∧
@@ -117,7 +117,7 @@ theorem isKappaNoncollapsed_of_local_flow_limit_of_time_lt
         (∀ s ∈ Icc (t - r' ^ 2) t, ∀ w ∈ riemannianBallOf (h k (f (ψ i)) t) z r',
           r' ^ 4 * curvDerivNormSq 0 (h k (f (ψ i)) s) w ≤ 1) →
         ENNReal.ofReal (κ * r' ^ 3) ≤
-          riemannianVolumeMeasure ThreeSpaceModel (W k (f (ψ i))) (h k (f (ψ i)) t)
+          riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel (W k (f (ψ i))) (h k (f (ψ i)) t)
             (riemannianBallOf (h k (f (ψ i)) t) z r') :=
     (hψ.tendsto_atTop.eventually (eventually_ge_atTop (N k))).and
       ((hfψ.eventually (hsol k)).and (((hradii.comp hfψ).eventually_ge_atTop (r / 5)).and
@@ -126,7 +126,7 @@ theorem isKappaNoncollapsed_of_local_flow_limit_of_time_lt
   set m : ℕ → ℕ := fun i => ψ (i + i₀)
   have hm : ∀ i, i₀ ≤ i + i₀ := fun i => Nat.le_add_left _ _
   have hNk : ∀ i, N k ≤ m i := fun i => (hi₀ _ (hm i)).1
-  let E : ∀ i, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P.M (W k (f (m i))) ∞ := fun i =>
+  let E : ∀ i, PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P.M (W k (f (m i))) ∞ := fun i =>
     (F.partialDiffeomorph (m i)).trans
       (opensInclusion (W k (f (m i))) (φ k (m i) (hNk i) ⟨p, hpV⟩)).symm
   have hsrcE : ∀ i, (V k : Set P.M) ⊆ (E i).source := by
@@ -144,24 +144,24 @@ theorem isKappaNoncollapsed_of_local_flow_limit_of_time_lt
     change (opensInclusion (W k (f (m i))) _).symm ((F.partialDiffeomorph (m i)) z) = _
     rw [opensInclusion_symm_apply _ _ hmem]
     exact Subtype.ext (hφF k (m i) (hNk i) z).symm
-  let Sw : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := V k)
+  let Sw : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := V k)
       (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _))) :=
-    fun i => ({ base.metric := h k (f (m i)) } : SolutionOn (I := ThreeSpaceModel) (M := W k (f (m i)))
+    fun i => ({ base.metric := h k (f (m i)) } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := W k (f (m i)))
       (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
         (neg_nonpos.mpr (Nat.cast_nonneg _)))).localPullback
       (φ k (m i) (hNk i)) (hφ k (m i) (hNk i))
   have hSw : ∀ i, IsSolutionOn (Sw i) := fun i =>
     (hi₀ _ (hm i)).2.1.localPullback _ _
-  let Glim : SolutionOn (I := ThreeSpaceModel) (M := P.M)
+  let Glim : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)
       (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _))) :=
-    ({ base.metric := G } : SolutionOn (I := ThreeSpaceModel) (M := P.M) ancientTimeInterval).timeRestrict _
+    ({ base.metric := G } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) ancientTimeInterval).timeRestrict _
   have hGlim : IsSolutionOn Glim :=
     isSolutionOn_timeRestrict hG (fun s hs => (show s ≤ 0 from hs.2))
       (fun s hs => (show s < 0 from hs.2))
-  have hpair : ∀ i s, ∀ x : V k, ∀ v w : TangentSpace ThreeSpaceModel x,
+  have hpair : ∀ i s, ∀ x : V k, ∀ v w : TangentSpace Topology.Manifold.ThreeSpaceModel x,
       ((Sw i).base.metric s).inner x v w =
-        (h k (f (m i)) s).inner (E i x) (mfderiv ThreeSpaceModel ThreeSpaceModel (E i) (x : P.M) v)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (E i) (x : P.M) w) := by
+        (h k (f (m i)) s).inner (E i x) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (E i) (x : P.M) v)
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (E i) (x : P.M) w) := by
     intro i s x v w
     have hfun : φ k (m i) (hNk i) = fun z : V k => E i z := funext fun z => (hEφ i z).symm
     change (localPullMetric (h k (f (m i)) s) (φ k (m i) (hNk i)) (hφ k (m i) (hNk i))).inner
@@ -209,11 +209,11 @@ theorem isKappaNoncollapsed_of_local_flow_limit_of_time_lt
     (hti.2.2.2 (E i p) (r / 5) (div_pos hr (by norm_num)) hti.2.2.1 hwin5)
 
 theorem parabolicallyKappaNoncollapsedBelowScale_of_local_pinching_flow_limit_of_time_lt
-    {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel}
+    {X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
     {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M}
-    {h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeSpaceModel (W k n)}
+    {h : ∀ k n, ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (W k n)}
     (hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ base.metric := h k n } :
-      SolutionOn (I := ThreeSpaceModel) (M := W k n)
+      SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := W k n)
         (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _)))))
     {κ : ℝ} (hκ : 0 < κ) {R : ℕ → ℝ} (hRlim : Tendsto R atTop atTop) {ρ₀ : ℝ} (hρ₀ : 0 < ρ₀)
     (hnc : ∀ k : ℕ, ∀ σ ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0, σ < 0 → ∀ᶠ n in atTop, ∀ z : W k n,
@@ -223,18 +223,18 @@ theorem parabolicallyKappaNoncollapsedBelowScale_of_local_pinching_flow_limit_of
       (∀ s ∈ Icc (σ - r ^ 2) σ, ∀ w ∈ riemannianBallOf (h k n σ) z r,
         r ^ 4 * curvDerivNormSq 0 (h k n s) w ≤ 1) →
       ENNReal.ofReal (κ * r ^ 3) ≤
-        riemannianVolumeMeasure ThreeSpaceModel (W k n) (h k n σ) (riemannianBallOf (h k n σ) z r))
+        riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel (W k n) (h k n σ) (riemannianBallOf (h k n σ) z r))
     {f : ℕ → ℕ} (hf : StrictMono f) (F : PointedRiemannianConvergenceMaps X P f)
     (hPc : MetricComplete P) (hconn : ConnectedSpace P.M) {V : ℕ → Opens P.M}
     (hV : ∀ k, (V k : Set P.M) = riemannianBallOf P.metric P.basepoint (((k + 1 : ℕ) : ℝ) / 2))
     {N : ℕ → ℕ} (hVF : ∀ k j, N k ≤ j → (V k : Set P.M) ⊆ F.source j)
     (φ : ∀ k j, N k ≤ j → V k → W k (f j))
-    (hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ (φ k j hj))
+    (hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ (φ k j hj))
     (hφF : ∀ k j (hj : N k ≤ j) (z : V k),
       ((φ k j hj z : W k (f j)) : (X.obj (f j)).M) = F.map j z)
-    {G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.M} (hG0 : G 0 = P.metric)
+    {G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M} (hG0 : G 0 = P.metric)
     (hG : IsSolutionOn ({ base.metric := G } :
-      SolutionOn (I := ThreeSpaceModel) (M := P.M) ancientTimeInterval))
+      SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) ancientTimeInterval))
     {ψ : ℕ → ℕ} (hψ : StrictMono ψ)
     (hconv : ∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
       ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i, ∀ s ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
@@ -248,7 +248,7 @@ theorem parabolicallyKappaNoncollapsedBelowScale_of_local_pinching_flow_limit_of
         (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi (metricScalarAt (h k n t) x)))
     (ρ : ℝ) (hρ : 0 < ρ) :
     ParabolicallyKappaNoncollapsedBelowScale ({ base.metric := G } :
-      SolutionOn (I := ThreeSpaceModel) (M := P.M) ancientTimeInterval) (κ / 250) ρ := by
+      SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) ancientTimeInterval) (κ / 250) ρ := by
   have hmono : Monotone V := by
     intro k l hkl z hz
     change z ∈ (V l : Set P.M)

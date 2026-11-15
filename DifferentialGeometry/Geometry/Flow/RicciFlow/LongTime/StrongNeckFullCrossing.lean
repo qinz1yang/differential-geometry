@@ -24,7 +24,9 @@ open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness CanonicalWitness ThreeSpaceModel eventually_exists_canonicalWitness_survivor_of_ancient_pointed_flow_limit exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen isAncientKappaSolution_flowOfMetric_of_curvatureOperator_nonnegative)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (CanonicalWitness eventually_exists_canonicalWitness_survivor_of_ancient_pointed_flow_limit exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen isAncientKappaSolution_flowOfMetric_of_curvatureOperator_nonnegative)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Topology.Manifold (ThreeSpaceModel)
 
 
 
@@ -98,7 +100,7 @@ theorem exists_eventually_strong_spatialCanonicalWitnessFull_of_isTracedRegion :
         ∃ Wt : SpatialCanonicalWitness
             ((H (ψ i)).stageMetric ((H (ψ i)).activeStage (t (ψ i))) (t (ψ i))) ε C C (y (ψ i)),
           Wt.capTubeHasNeckChart ε ∧
-          ((∃ n, Wt.alternative = .neck n) →
+          ((∃ n, Wt.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) →
             (H (ψ i)).HistoryStrongNeckFull ((H (ψ i)).activeStage (t (ψ i))) (Gs (ψ i)) ε
               (y (ψ i)) (t (ψ i))) := by
   intro ε hε hsmall hεW

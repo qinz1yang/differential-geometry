@@ -83,9 +83,9 @@ theorem escape_ray_necks
     (hqlim : Tendsto (fun i => q i / (A i).flow.scalar (s i) (x i).val) atTop (𝓝 0))
     {eps C1 C2 alpha : ℝ} (halpha : 0 < alpha) (halpha1 : alpha < 1 / 11)
     (heps : 13000 * (13000 * eps) ≤
-      min (neckModelTolerance (alpha / 26000)) ((alpha / 26000) / 64))
+      min (Geometry.Neck.neckModelTolerance (alpha / 26000)) ((alpha / 26000) / 64))
     (hW : ∀ i y, q i < (A i).flow.scalar (s i) y →
-      ∃ W : SpatialCanonicalWitness ((A i).flow.base.metric (s i)) eps C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.base.metric (s i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     {rho : ℝ} (hrho : 0 < rho) (f : ℕ → ℕ) (hf : StrictMono f)
     (r : ℕ → ℝ) (hr : ∀ n, 0 < r n) (hrlim : Tendsto r atTop (𝓝 rho))
@@ -131,7 +131,7 @@ theorem escape_ray_necks
       (∀ t₁ ∈ Ico (0 : ℝ) rho, ∀ t₂ ∈ Ico (0 : ℝ) rho,
         riemannianEDistOf Pl.metric (γ t₁) (γ t₂) = ENNReal.ofReal |t₁ - t₂|) ∧
       Tendsto (fun t => metricScalarAt Pl.metric (γ t)) (𝓝[<] rho) atTop ∧
-      ∃ t₀ : ℝ, 0 ≤ t₀ ∧ t₀ < rho ∧ ∀ t ∈ Ico t₀ rho, Nonempty (SpatialNeck Pl.metric alpha (γ t)) := by
+      ∃ t₀ : ℝ, 0 ≤ t₀ ∧ t₀ < rho ∧ ∀ t ∈ Ico t₀ rho, Nonempty (Geometry.Neck.SpatialNeck Pl.metric alpha (γ t)) := by
   intro _
   have hfin : ∀ a b : Pl.M, edist a b ≠ ⊤ := by
     intro a b
@@ -142,7 +142,7 @@ theorem escape_ray_necks
     hrlim Pl F M hcanonical hradial hcompact hcapture hlower z hfinite hdist hhigh
   obtain ⟨γ, -, hγ0, hiso, hγblow, t₀, ht₀, ht₀ρ, hγnk⟩ :=
     ray_of_isometry (riemannianEDistOf Pl.metric) (fun _ _ => rfl) hrho g hg
-      (metricScalarAt Pl.metric) hblow (fun y => Nonempty (SpatialNeck Pl.metric alpha y)) hnecks
+      (metricScalarAt Pl.metric) hblow (fun y => Nonempty (Geometry.Neck.SpatialNeck Pl.metric alpha y)) hnecks
   exact ⟨hfin, γ, hγ0.trans hg0, hiso, hγblow, t₀, ht₀, ht₀ρ, hγnk⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

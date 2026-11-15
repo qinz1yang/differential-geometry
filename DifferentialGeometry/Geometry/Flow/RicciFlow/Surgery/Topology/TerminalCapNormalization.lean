@@ -64,7 +64,7 @@ theorem TerminalLimitMetric.eventually_cap_neck_compact_capture
     (hW : ∀ n, (W n).capTubeHasNeckChart eps)
     (cap : ∀ n, LocalCap G.flow epsCanonical x.val (τ n) (W n).domain.carrier)
     (depth : ∀ n, ∀ y ∈ (cap n).tube,
-      10000 / Real.sqrt (G.flow.scalar (τ n) x.val) ≤ metricDistance (G.flow.base.metric (τ n)) x.val y)
+      10000 / Real.sqrt (G.flow.scalar (τ n) x.val) ≤ Geometry.Metric.metricDistance (G.flow.base.metric (τ n)) x.val y)
     (hcap : ∀ n, (W n).alternative = CanonicalAlternative.cap (cap n) (depth n)) :
     ∃ K : Set G.terminalRegularOpen, IsCompact K ∧
       ∃ (v : ℕ → P.Carrier) (neck : ∀ n, StrongNeck G.flow eps (v n) (τ n)),
@@ -109,7 +109,7 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_canonical_caps
     (hW : ∀ n, (W n).capTubeHasNeckChart eps)
     (cap : ∀ n, LocalCap G.flow epsCanonical x.val (τ n) (W n).domain.carrier)
     (depth : ∀ n, ∀ y ∈ (cap n).tube,
-      10000 / Real.sqrt (G.flow.scalar (τ n) x.val) ≤ metricDistance (G.flow.base.metric (τ n)) x.val y)
+      10000 / Real.sqrt (G.flow.scalar (τ n) x.val) ≤ Geometry.Metric.metricDistance (G.flow.base.metric (τ n)) x.val y)
     (hcap : ∀ n, (W n).alternative = CanonicalAlternative.cap (cap n) (depth n)) :
     ∀ᶠ n in atTop, ∃ (v : G.terminalRegularOpen)
       (nk : StrongNeck G.flow eps v.val (τ n)),
@@ -197,7 +197,7 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_moving_spatialNecks_of_
         G.flow.scalar (τ n) y ≤ Cscalar * G.flow.scalar (τ n) x.val)
     {eps δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) (hepsδ : eps < δ)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹) (k : ℕ) (hk : k ≤ ⌈eps⁻¹⌉₊)
-    (neck : ∀ n, SpatialNeck (G.flow.base.metric (τ n)) eps (v n)) :
+    (neck : ∀ n, Geometry.Neck.SpatialNeck (G.flow.base.metric (τ n)) eps (v n)) :
     ∀ᶠ n in atTop, ∃ N : NormalizedNeck L.metric δ k,
       N.center.val = v n ∧ N.sphereMark = (neck n).center ∧
         ∀ z, (N.chart z).val = (neck n).map z.val := by

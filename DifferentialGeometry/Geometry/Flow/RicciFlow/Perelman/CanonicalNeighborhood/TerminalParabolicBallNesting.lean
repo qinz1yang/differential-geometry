@@ -30,7 +30,7 @@ theorem terminalParabolicBallNesting_of_ricciTensorBound
     (hstart : start ≤ 0) (hK : 0 ≤ K)
     (hcarrier : ∀ i : ℕ, Set.Icc start 0 ⊆ (X.interval i).carrier)
     (hregular : ∀ i : ℕ, Set.Ioo start 0 ⊆ (X.interval i).regular)
-    (hric : ∀ i : ℕ, ∀ s ∈ Set.Icc start 0, ∀ x : (X.term i).M, ∀ v : TangentSpace ThreeSpaceModel x,
+    (hric : ∀ i : ℕ, ∀ s ∈ Set.Icc start 0, ∀ x : (X.term i).M, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x,
       0 ≤ (X.term i).S.ricciAt s x (vec2 v v) ∧
         (X.term i).S.ricciAt s x (vec2 v v) ≤
           ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * K *
@@ -52,28 +52,28 @@ theorem terminalParabolicBallNesting_of_ricciTensorBound
       Real.sqrt K * (0 - start), by linarith [hrho, hcoef], fun i y hy => ?_⟩
   have : PreconnectedSpace (X.term i).M := (X.connected i).toPreconnectedSpace
   have hcomp : ∀ s ∈ Set.Icc start 0,
-      RiemannianMetricComplete (I := ThreeSpaceModel) ((X.term i).S.base.metric s) :=
+      RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric s) :=
     fun s hs => ⟨X.complete i s (hcarrier i hs)⟩
-  have hadd := KappaSolutions.ricciFlow_additive_distance_bound_of_ricci_upper (I := ThreeSpaceModel)
+  have hadd := KappaSolutions.ricciFlow_additive_distance_bound_of_ricci_upper (I := Topology.Manifold.ThreeSpaceModel)
     (S := (X.term i).S) (X.term i).isSolution hdim (X.connected i) hstart hK
     (hcarrier i) (hregular i) hcomp (hric i) (X.term i).basepoint y
-  have hd0 : (riemannianEDistOf (I := ThreeSpaceModel) ((X.term i).S.base.metric 0)
+  have hd0 : (riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0)
       (X.term i).basepoint y).toReal ≤ rho := by
-    simpa only [metricDistance] using hy
-  have hle : (riemannianEDistOf (I := ThreeSpaceModel) ((X.term i).S.base.metric start)
+    simpa only [Geometry.Metric.metricDistance] using hy
+  have hle : (riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric start)
       (X.term i).basepoint y).toReal ≤
       rho + (10 / 3 : ℝ) * ((Module.finrank ℝ ThreeSpace : ℝ) - 1) *
         Real.sqrt K * (0 - start) := by
     linarith [hadd.2, hd0]
   exact (ENNReal.le_ofReal_iff_toReal_le
-    (riemannianEDistOf_ne_top (I := ThreeSpaceModel) ((X.term i).S.base.metric start)
+    (riemannianEDistOf_ne_top (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric start)
       (X.term i).basepoint y) (by linarith)).mpr hle
 
 theorem terminalParabolicBallNesting_modelDepth_of_ricciTensorBound
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (heps : 0 < eps) {K : ℝ} (hK : 0 ≤ K)
     (hric : ∀ i : ℕ, ∀ s ∈ Set.Icc (-(modelDepth eps)) 0, ∀ x : (X.term i).M,
-      ∀ v : TangentSpace ThreeSpaceModel x,
+      ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x,
         0 ≤ (X.term i).S.ricciAt s x (vec2 v v) ∧
           (X.term i).S.ricciAt s x (vec2 v v) ≤
             ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * K *
@@ -89,7 +89,7 @@ theorem terminalParabolicBallNesting_modelDepth_of_ricciTensorBound
 
 noncomputable def terminalNestingBall {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (i : ℕ) (r : ℝ) (hr : 0 < r) :
-    FlowMetricBall (I := ThreeSpaceModel) (X.term i).S
+    FlowMetricBall (I := Topology.Manifold.ThreeSpaceModel) (X.term i).S
       ⟨0, by rw [X.carrier_eq i]; exact ⟨by linarith [X.depth_pos i], le_rfl⟩⟩ :=
   { center := (X.term i).basepoint, radius := r, radius_pos := hr }
 
@@ -108,16 +108,16 @@ theorem terminalParabolicBallNesting_of_rmControlledBall
     Real.exp_pos _
   intro i y hy
   have : PreconnectedSpace (X.term i).M := (X.connected i).toPreconnectedSpace
-  have hsel : RiemannianMetricComplete (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) :=
+  have hsel : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0) :=
     ⟨X.complete i 0 (by rw [X.carrier_eq i]; exact ⟨by linarith [X.depth_pos i], le_rfl⟩)⟩
-  have hd0 : riemannianEDistOf (I := ThreeSpaceModel) ((X.term i).S.base.metric 0)
+  have hd0 : riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0)
       (X.term i).basepoint y ≤ ENNReal.ofReal rho :=
     (ENNReal.le_ofReal_iff_toReal_le
-      (riemannianEDistOf_ne_top (I := ThreeSpaceModel) ((X.term i).S.base.metric 0)
-        (X.term i).basepoint y) hrho.le).mpr (by simpa only [metricDistance] using hy)
+      (riemannianEDistOf_ne_top (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0)
+        (X.term i).basepoint y) hrho.le).mpr (by simpa only [Geometry.Metric.metricDistance] using hy)
   have hx : ENNReal.ofReal
         (Real.exp (((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 / r ^ 2) * (0 - start))) *
-      riemannianEDistOf (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) (X.term i).basepoint y <
+      riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0) (X.term i).basepoint y <
       ENNReal.ofReal r := by
     refine (mul_le_mul' le_rfl hd0).trans_lt ?_
     rw [← ENNReal.ofReal_mul hexp.le]
@@ -125,7 +125,7 @@ theorem terminalParabolicBallNesting_of_rmControlledBall
   have hstB : Set.Icc start 0 ⊆ Set.Icc ((0 : ℝ) - r ^ 2) 0 :=
     fun s hs => ⟨by linarith [hs.1], hs.2⟩
   have hrad : (terminalNestingBall X i r hr).radius = r := rfl
-  have hcomp := FlowMetricBall.riemannianEDistOf_le_exp_mul (I := ThreeSpaceModel)
+  have hcomp := FlowMetricBall.riemannianEDistOf_le_exp_mul (I := Topology.Manifold.ThreeSpaceModel)
     (S := (X.term i).S) (X.term i).isSolution (B := terminalNestingBall X i r hr) (hB i)
     hstart0 (hregular i) hstB hsel (x := y) hx
   rw [hrad] at hcomp
@@ -137,7 +137,7 @@ theorem terminalParabolicCurvatureBound_of_rmBallBound_and_ricciTensorBound
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (heps : 0 < eps) {K : ℝ} (hK : 0 ≤ K)
     (hrm : ∀ ρ : ℝ, 0 < ρ → TerminalParabolicRmBallBound X (-(modelDepth eps)) ρ)
     (hric : ∀ i : ℕ, ∀ s ∈ Set.Icc (-(modelDepth eps)) 0, ∀ x : (X.term i).M,
-      ∀ v : TangentSpace ThreeSpaceModel x,
+      ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x,
         0 ≤ (X.term i).S.ricciAt s x (vec2 v v) ∧
           (X.term i).S.ricciAt s x (vec2 v v) ≤
             ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * K *
@@ -153,7 +153,7 @@ theorem bounded_curvature_at_distance_of_rmBallBound_and_ricciTensorBound
         ∀ ρ : ℝ, 0 < ρ → TerminalParabolicRmBallBound X (-(modelDepth eps)) ρ)
     (hric : ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ i : ℕ,
-        ∀ s ∈ Set.Icc (-(modelDepth eps)) 0, ∀ x : (X.term i).M, ∀ v : TangentSpace ThreeSpaceModel x,
+        ∀ s ∈ Set.Icc (-(modelDepth eps)) 0, ∀ x : (X.term i).M, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x,
           0 ≤ (X.term i).S.ricciAt s x (vec2 v v) ∧
             (X.term i).S.ricciAt s x (vec2 v v) ≤
               ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * K *

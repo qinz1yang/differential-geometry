@@ -159,7 +159,7 @@ def _root_.DifferentialGeometry.Geometry.Neck.SpatialCanonicalAlternative.scaleM
       SpatialCanonicalAlternative (DifferentialGeometry.scaleMetric c hc g) eps C x U
   | .neck data => .neck (DifferentialGeometry.Geometry.Neck.SpatialLocalNeck.scaleMetric c hc data)
   | .cap data deep => .cap (DifferentialGeometry.Geometry.Neck.SpatialLocalCap.scaleMetric c hc data) (deep_scaleMetric c hc deep)
-  | .positive whole data sec => .positive whole data (by
+  | SpatialCanonicalAlternative.positive whole data sec => SpatialCanonicalAlternative.positive whole data (by
       have : IsManifold ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
       refine (secLower_scaleMetric g c _ hc U).mpr ?_
       rw [metricScalarAt_scaleMetric]
@@ -782,8 +782,8 @@ def _root_.DifferentialGeometry.Geometry.Neck.SpatialCanonicalAlternative.pushfo
       g.inner (e z) (mfderiv ThreeSpaceModel ThreeSpaceModel e z v) (mfderiv ThreeSpaceModel ThreeSpaceModel e z w) = h.inner z v w)
     (hV : V ⊆ e.source) (hVc : IsCompact V)
     (hdist : ∀ y ∈ V, metricDistance h x y ≤ metricDistance g (e x) (e y))
-    (hneck : ∀ n, A = .neck n → ∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, n.neck.map z ∈ e.source)
-    (hcap : ∀ c d, A = .cap c d →
+    (hneck : ∀ n, A = SpatialCanonicalAlternative.neck n → ∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, n.neck.map z ∈ e.source)
+    (hcap : ∀ c d, A = SpatialCanonicalAlternative.cap c d →
       ∀ i, ∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, (c.chain.necks i).map z ∈ e.source) :
     SpatialCanonicalAlternative g eps C (e x) (e '' V) := by
   have hx : x ∈ e.source := by
@@ -819,7 +819,7 @@ def _root_.DifferentialGeometry.Geometry.Neck.SpatialCanonicalAlternative.pushfo
         exact subset_antisymm (hconn.subset_connectedComponent ⟨x, mem_connectedComponent, rfl⟩)
           ((IsClopen.connectedComponent_subset ⟨hclosed, hopen⟩ ⟨x, mem_connectedComponent, rfl⟩))
       exact hcomp
-    refine .positive hwhole
+    refine SpatialCanonicalAlternative.positive hwhole
       (Classical.choice (positiveComponent_transport_of_partialDiffeomorph data e hV)) ?_
     rw [hR]
     exact secLower_image_of_isometryOn e hiso hV sec
@@ -915,8 +915,8 @@ omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
       g.inner (e z) (mfderiv ThreeSpaceModel ThreeSpaceModel e z v) (mfderiv ThreeSpaceModel ThreeSpaceModel e z w) = h.inner z v w)
     (hV : V ⊆ e.source) (hVc : IsCompact V)
     (hdist : ∀ y ∈ V, metricDistance h x y ≤ metricDistance g (e x) (e y))
-    (hneck : ∀ n, A = .neck n → ∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, n.neck.map z ∈ e.source)
-    (hcap : ∀ c d, A = .cap c d →
+    (hneck : ∀ n, A = SpatialCanonicalAlternative.neck n → ∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, n.neck.map z ∈ e.source)
+    (hcap : ∀ c d, A = SpatialCanonicalAlternative.cap c d →
       ∀ i, ∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, (c.chain.necks i).map z ∈ e.source) :
     ((DifferentialGeometry.Geometry.Neck.SpatialCanonicalAlternative.pushforward A) e hiso hV hVc hdist hneck hcap).requiresVolume = A.requiresVolume := by
   cases A <;> rfl
@@ -928,14 +928,14 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialCanonicalAlternative.pu
       g.inner (e z) (mfderiv ThreeSpaceModel ThreeSpaceModel e z v) (mfderiv ThreeSpaceModel ThreeSpaceModel e z w) = h.inner z v w}
     {hV : V ⊆ e.source} {hVc : IsCompact V}
     {hdist : ∀ y ∈ V, metricDistance h x y ≤ metricDistance g (e x) (e y)}
-    {hneck : ∀ n, A = .neck n → ∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, n.neck.map z ∈ e.source}
-    {hcap : ∀ c d, A = .cap c d →
+    {hneck : ∀ n, A = SpatialCanonicalAlternative.neck n → ∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, n.neck.map z ∈ e.source}
+    {hcap : ∀ c d, A = SpatialCanonicalAlternative.cap c d →
       ∀ i, ∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, (c.chain.necks i).map z ∈ e.source}
     {cap : SpatialLocalCap g eps (e x) (e '' V)}
     {depth : ∀ y ∈ cap.tube, 10000 / Real.sqrt (metricScalarAt g (e x)) ≤
       metricDistance g (e x) y}
     (heq : (DifferentialGeometry.Geometry.Neck.SpatialCanonicalAlternative.pushforward A) e hiso hV hVc hdist hneck hcap = .cap cap depth) :
-    ∃ data deep, A = .cap data deep ∧ ∀ z, cap.tubeMap z = e (data.tubeMap z) := by
+    ∃ data deep, A = SpatialCanonicalAlternative.cap data deep ∧ ∀ z, cap.tubeMap z = e (data.tubeMap z) := by
   cases A with
   | neck data => cases heq
   | cap data deep =>
@@ -978,9 +978,9 @@ def _root_.DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.pushforwar
       g.inner (e z) (mfderiv ThreeSpaceModel ThreeSpaceModel e z v) (mfderiv ThreeSpaceModel ThreeSpaceModel e z w) = h.inner z v w)
     {R : ℝ} (hR : 2 * W.radius < R) (hcpt : IsCompact (riemannianClosedBallOf h x R))
     (hsrc : riemannianClosedBallOf h x R ⊆ e.source)
-    (hneck : ∀ n, W.alternative = .neck n →
+    (hneck : ∀ n, W.alternative = SpatialCanonicalAlternative.neck n →
       ∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, n.neck.map z ∈ e.source)
-    (hcap : ∀ c d, W.alternative = .cap c d →
+    (hcap : ∀ c d, W.alternative = SpatialCanonicalAlternative.cap c d →
       ∀ i, ∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, (c.chain.necks i).map z ∈ e.source) :
     SpatialCanonicalWitness g eps C1 C2 (e x) := by
   have hr : 0 < W.radius :=
@@ -1058,11 +1058,11 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.capTub
       g.inner (e z) (mfderiv ThreeSpaceModel ThreeSpaceModel e z v) (mfderiv ThreeSpaceModel ThreeSpaceModel e z w) = h.inner z v w)
     {R : ℝ} (hR : 2 * W.radius < R) (hcpt : IsCompact (riemannianClosedBallOf h x R))
     (hsrc : riemannianClosedBallOf h x R ⊆ e.source)
-    (hneck : ∀ n, W.alternative = .neck n →
+    (hneck : ∀ n, W.alternative = SpatialCanonicalAlternative.neck n →
       ∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, n.neck.map z ∈ e.source)
-    (hcap : ∀ c d, W.alternative = .cap c d →
+    (hcap : ∀ c d, W.alternative = SpatialCanonicalAlternative.cap c d →
       ∀ i, ∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, (c.chain.necks i).map z ∈ e.source)
-    (hchart : ∀ c d, W.alternative = .cap c d → ∀ (v : N) (nk : SpatialNeck h alpha v),
+    (hchart : ∀ c d, W.alternative = SpatialCanonicalAlternative.cap c d → ∀ (v : N) (nk : SpatialNeck h alpha v),
       (∀ z, c.tubeMap z = nk.map z) →
         ∀ z ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, nk.map z ∈ e.source) :
     ((DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.pushforward W) e hiso hR hcpt hsrc hneck hcap).capTubeHasNeckChart alpha := by
@@ -1164,9 +1164,9 @@ def _root_.DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.restrictOp
     (O : TopologicalSpace.Opens M) [SigmaCompactSpace O] (hx : x ∈ O) {R : ℝ}
     (hR : 2 * W.radius < R) (hcpt : IsCompact (riemannianClosedBallOf g x R))
     (hsrc : riemannianClosedBallOf g x R ⊆ O)
-    (hneck : ∀ n, W.alternative = .neck n →
+    (hneck : ∀ n, W.alternative = SpatialCanonicalAlternative.neck n →
       n.neck.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ⊆ O)
-    (hcap : ∀ c d, W.alternative = .cap c d →
+    (hcap : ∀ c d, W.alternative = SpatialCanonicalAlternative.cap c d →
       ∀ i, (c.chain.necks i).map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ⊆ O) :
     SpatialCanonicalWitness (g.restrictOpen O) eps C1 C2 ⟨x, hx⟩ :=
   let i := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeSpaceModel) O ⟨⟨x, hx⟩⟩
@@ -1186,11 +1186,11 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.capTub
     (O : TopologicalSpace.Opens M) [SigmaCompactSpace O] (hx : x ∈ O) {R : ℝ}
     (hR : 2 * W.radius < R) (hcpt : IsCompact (riemannianClosedBallOf g x R))
     (hsrc : riemannianClosedBallOf g x R ⊆ O)
-    (hneck : ∀ n, W.alternative = .neck n →
+    (hneck : ∀ n, W.alternative = SpatialCanonicalAlternative.neck n →
       n.neck.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ⊆ O)
-    (hcap : ∀ c d, W.alternative = .cap c d →
+    (hcap : ∀ c d, W.alternative = SpatialCanonicalAlternative.cap c d →
       ∀ i, (c.chain.necks i).map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ⊆ O)
-    (hchart : ∀ c d, W.alternative = .cap c d → ∀ (v : M) (nk : SpatialNeck g alpha v),
+    (hchart : ∀ c d, W.alternative = SpatialCanonicalAlternative.cap c d → ∀ (v : M) (nk : SpatialNeck g alpha v),
       (∀ z, c.tubeMap z = nk.map z) → nk.map '' (univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹) ⊆ O) :
     ((DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.restrictOpen W) O hx hR hcpt hsrc hneck hcap).capTubeHasNeckChart alpha := by
   let i := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeSpaceModel) O ⟨⟨x, hx⟩⟩

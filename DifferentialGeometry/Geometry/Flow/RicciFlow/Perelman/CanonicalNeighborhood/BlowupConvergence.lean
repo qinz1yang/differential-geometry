@@ -67,17 +67,17 @@ structure NormalizedSequence (eps kappa sigma : ℝ) (Phi : ℝ → ℝ)
 def BoundedAtDistance {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) : Prop :=
   ∀ rho : ℝ, 0 < rho → ∃ C : ℝ, ∀ i, ∀ y,
-    metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y ≤ rho →
+    Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y ≤ rho →
       (X.term i).S.scalar 0 y ≤ C
 
 def TerminalDerivativeBounds {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) : Prop :=
   ∀ rho : ℝ, 0 < rho → ∀ a : ℕ, ∃ C : ℝ, ∀ i, ∀ y,
-    metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y ≤ rho →
-      curvDerivNorm (I := ThreeSpaceModel) a ((X.term i).S.base.metric 0) y ≤ C
+    Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y ≤ rho →
+      curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) a ((X.term i).S.base.metric 0) y ≤ C
 
-def _root_.DifferentialGeometry.CheegerGromovCompactness.subsequenceMaps {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel}
-    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {f : ℕ → ℕ}
+def _root_.DifferentialGeometry.CheegerGromovCompactness.subsequenceMaps {X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
+    {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {f : ℕ → ℕ}
     (F : PointedRiemannianConvergenceMaps X P f) (k : ℕ → ℕ) (hk : StrictMono k) :
     PointedRiemannianConvergenceMaps X P (f ∘ k) where
   partialDiffeomorph i := F.partialDiffeomorph (k i)
@@ -87,13 +87,13 @@ def _root_.DifferentialGeometry.CheegerGromovCompactness.subsequenceMaps {X : Po
 
 theorem blowup_limit_nonnegative {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
-    (P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel) (f : ℕ → ℕ) (hf : StrictMono f)
+    (P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel) (f : ℕ → ℕ) (hf : StrictMono f)
     (F : PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) P f)
     (conv : MetricConvergenceData F)
     (canonical_domains : ∀ k,
       conv.domain k = CanonicalMetricCompactness.canonicalSourceData F k) :
     SecLower P.metric 0 Set.univ := by
-  let Y : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel := X.toFlowSequence.atTime 0
+  let Y : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel := X.toFlowSequence.atTime 0
   have hQ : Filter.Tendsto (fun k => X.scale (f k)) Filter.atTop Filter.atTop :=
     X.scale_tendsto.comp hf.tendsto_atTop
   have hpin : ∀ i (y : (Y.obj i).M),
@@ -122,14 +122,14 @@ theorem blowup_limit_nonnegative {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X := Y) (L := P) (F := F)
     conv canonical_domains hPhi X.scale (fun i => X.scale_pos i) hQ hpin
   intro x _ v w
-  have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := ThreeSpaceModel) v w w v := by
+  have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := Topology.Manifold.ThreeSpaceModel) v w w v := by
     funext i
     fin_cases i <;> simp [vec4]
   simpa only [SecLower, zero_mul, metricRm04StandardAt_apply, hvec] using hmain x v w
 
 structure TerminalLimit {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) where
-  space : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel
+  space : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel
   subseq : ℕ → ℕ
   strictMono : StrictMono subseq
   maps : PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) space subseq
@@ -144,7 +144,7 @@ structure TerminalLimit {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
   connected : ConnectedSpace space.M
   orientation : TangentOrientationSection space.M
   orientation_preserved : ∀ i y, y ∈ (maps.partialDiffeomorph i).source →
-    ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph i) y),
+    ∃ hf : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph i) y),
       PreservesTangentOrientationAt orientation (X.orientation (subseq i))
         (maps.partialDiffeomorph i) y hf
   complete : MetricComplete space
@@ -156,7 +156,7 @@ structure TerminalLimit {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
 structure BackwardExtension {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} (L : TerminalLimit X)
     (D : RealTimeInterval) where
-  solution : SolutionOn (I := ThreeSpaceModel) (M := L.space.M) D
+  solution : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M) D
   isSolution : IsSolutionOn solution
   terminal : solution.base.metric 0 = L.space.metric
   subseq : ℕ → ℕ
@@ -193,7 +193,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 theorem metricNoncollapsed_atTime_of_spatiallyKappaNoncollapsedBelowScale
-    {D : RealTimeInterval} (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel D)
+    {D : RealTimeInterval} (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D)
     {kappa radius : ℝ}
     (h : SpatiallyKappaNoncollapsedBelowScale F.S kappa radius)
     {s : ℝ} (hs : s ∈ D.carrier) :

@@ -163,7 +163,7 @@ private theorem tensorHsInclusion_parameterDerivativeReconstruction
   change tensorSobolevWeight i _ *
     ((tensorHsInclusion _ u).coeff i - (parameterDerivativeLaplacianLift g n v).coeff i) = _
   rw [tensorHsInclusion_coeff_apply, hLi]
-  have hbase : 1 + TensorEigenIdx.lambda i ≠ 0 :=
+  have hbase : 1 + Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda i ≠ 0 :=
     ne_of_gt (lt_of_lt_of_le zero_lt_one (one_le_one_add_lambda i))
   rw [show ((((n + 1 : ℕ) : ℝ) - (((n + 1 : ℕ) : ℝ) + 2)) / 2) = -1 by ring,
     tensorSobolevWeight, Real.rpow_neg (by linarith [one_le_one_add_lambda i]), Real.rpow_one]

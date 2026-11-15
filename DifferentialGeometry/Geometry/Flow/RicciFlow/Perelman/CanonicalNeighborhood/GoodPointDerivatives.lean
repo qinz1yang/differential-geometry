@@ -283,7 +283,7 @@ theorem rmNormSq_openPullbackMetric
       (g.restrictOpen (I := I) W') Phi y 4 basis hON
       (metricRm04At (I := I) (M := U) (openPullbackMetric (I := I) F U hU g) y)
       (metricRm04At (I := I) (M := W') (g.restrictOpen (I := I) W') (Phi y)) hT
-  rw [h1, FiniteHorn.rmNormSq_restrictOpen (I := I) g W' (Phi y), hval]
+  rw [h1, Geometry.Neck.rmNormSq_restrictOpen (I := I) g W' (Phi y), hval]
 
 end Naturality
 
@@ -475,7 +475,7 @@ theorem witnessSourceCurvature {kappa K : ℝ} (hK0 : 0 ≤ K)
   have hmodelnorm : normSq0S (I := I) (witnessModelMetric (I := I) F h s) y' 4
       (metricRm04At (I := I) (witnessModelMetric (I := I) F h s) y') ≤ K ^ 2 := by
     rw [witnessModelMetric,
-      FiniteHorn.rmNormSq_restrictOpen (I := I) (h s) (sourceOpen (I := I) F) y']
+      Geometry.Neck.rmNormSq_restrictOpen (I := I) (h s) (sourceOpen (I := I) F) y']
     exact hmodel s hs y hyball
   have hEqWin := modelComparison_metricUniformEquivalentOn (I := I)
     (by norm_num : (0 : ℝ) ≤ 1 / 4) (by norm_num : (1 / 4 : ℝ) < 1) hC hs'

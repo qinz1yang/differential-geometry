@@ -21,7 +21,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
 theorem time_succ_le_of_castSucc_lt (H : RetainedCoreHistory.{u}) {i j : Fin H.eventCount}
     (h : i.castSucc < j.castSucc) : H.time i.succ ≤ H.time j.castSucc := by

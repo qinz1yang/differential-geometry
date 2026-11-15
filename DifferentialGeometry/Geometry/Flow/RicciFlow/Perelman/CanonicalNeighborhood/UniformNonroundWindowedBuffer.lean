@@ -31,7 +31,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem exists_universal_nonround_windowed_buffer_constant_with_cap_neck_charts
     {alpha : ℝ} (ha : 0 < alpha) (hasmall : alpha < 1 / 11) (H : ℝ) :
     ∃ C delta0 : ℝ, 1 ≤ C ∧ 0 < delta0 ∧ delta0 < 1 ∧
-      ∀ (kappa : ℝ) (D : RealTimeInterval) (P : PointedFlowData.{u, 0, 0} ThreeSpaceModel D)
+      ∀ (kappa : ℝ) (D : RealTimeInterval) (P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D)
         (delta t : ℝ) (W : WindowedModelWitness delta kappa P.S P.basepoint t),
         delta ≤ delta0 → Ioo (t - (delta * P.S.scalar t P.basepoint)⁻¹) t ⊆ D.regular →
         (¬ IsShrinkingSphericalSpaceFormFlow W.model) → TangentOrientationSection W.model.M →
@@ -39,7 +39,7 @@ theorem exists_universal_nonround_windowed_buffer_constant_with_cap_neck_charts
           B.witness.capTubeHasNeckChart alpha := by
   classical
   by_contra hnone
-  have hbad (n : ℕ) : ∃ (kappa : ℝ) (D : RealTimeInterval) (P : PointedFlowData.{u, 0, 0} ThreeSpaceModel D)
+  have hbad (n : ℕ) : ∃ (kappa : ℝ) (D : RealTimeInterval) (P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D)
       (delta t : ℝ) (W : WindowedModelWitness delta kappa P.S P.basepoint t),
       delta ≤ 1 / ((n : ℝ) + 2) ∧ Ioo (t - (delta * P.S.scalar t P.basepoint)⁻¹) t ⊆ D.regular ∧
       (¬ IsShrinkingSphericalSpaceFormFlow W.model) ∧ Nonempty (TangentOrientationSection W.model.M) ∧
@@ -70,7 +70,7 @@ theorem exists_universal_nonround_windowed_buffer_constant_with_cap_neck_charts
     Phi.atTime (X := ancientPointedFlowSeq models) (L := L) 0
   have hcmp' : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (MetricComparisonOn L.S.base.metric (W0 (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W0 (phi i)).model.S.base.metric
           (F.map i) K (Icc (-A) 0) order eta) :=
     fun K hK A hA order eta heta => hcmp (-A) 0 (by linarith) le_rfl K hK order eta heta
   obtain ⟨C, _hC, hbuffer⟩ := exists_eventually_buffered_with_cap_neck_charts_of_nonround_oriented_windowed_models
@@ -88,7 +88,7 @@ theorem exists_universal_nonround_windowed_buffer_constant_with_cap_neck_charts
 theorem exists_universal_nonround_windowed_buffer_constant
     {alpha : ℝ} (ha : 0 < alpha) (hasmall : alpha < 1 / 11) (H : ℝ) :
     ∃ C delta0 : ℝ, 1 ≤ C ∧ 0 < delta0 ∧ delta0 < 1 ∧
-      ∀ (kappa : ℝ) (D : RealTimeInterval) (P : PointedFlowData.{u, 0, 0} ThreeSpaceModel D)
+      ∀ (kappa : ℝ) (D : RealTimeInterval) (P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D)
         (delta t : ℝ) (W : WindowedModelWitness delta kappa P.S P.basepoint t),
         delta ≤ delta0 → Ioo (t - (delta * P.S.scalar t P.basepoint)⁻¹) t ⊆ D.regular →
         (¬ IsShrinkingSphericalSpaceFormFlow W.model) → TangentOrientationSection W.model.M →
@@ -104,8 +104,8 @@ theorem exists_universal_nonround_windowed_bufferedCanonical_with_cap_neck_chart
     {alpha : ℝ} (ha : 0 < alpha) (hasmall : alpha < 1 / 11) (H : ℝ) :
     ∃ C delta0 : ℝ, 1 ≤ C ∧ 0 < delta0 ∧ delta0 < 1 ∧
       ∀ (kappa : ℝ) (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D),
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
         IsSolutionOn S → ∀ (delta : ℝ) (x : M) (t : ℝ)
           (W : WindowedModelWitness delta kappa S x t),
           delta ≤ delta0 → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
@@ -114,15 +114,15 @@ theorem exists_universal_nonround_windowed_bufferedCanonical_with_cap_neck_chart
   obtain ⟨C, delta0, hC, hd, hd1, hmain⟩ := exists_universal_nonround_windowed_buffer_constant_with_cap_neck_charts.{u} ha hasmall H
   refine ⟨C, delta0, hC, hd, hd1, ?_⟩
   intro kappa M _ _ _ _ _ D S hS delta x t W hdelta hreg hnc orient
-  let P : PointedFlowData.{u, 0, 0} ThreeSpaceModel D := { M := M, basepoint := x, S := S, isSolution := hS }
+  let P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D := { M := M, basepoint := x, S := S, isSolution := hS }
   exact hmain kappa D P delta t W hdelta hreg hnc orient
 
 theorem exists_universal_nonround_windowed_bufferedCanonical
     {alpha : ℝ} (ha : 0 < alpha) (hasmall : alpha < 1 / 11) (H : ℝ) :
     ∃ C delta0 : ℝ, 1 ≤ C ∧ 0 < delta0 ∧ delta0 < 1 ∧
       ∀ (kappa : ℝ) (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D),
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
         IsSolutionOn S → ∀ (delta : ℝ) (x : M) (t : ℝ)
           (W : WindowedModelWitness delta kappa S x t),
           delta ≤ delta0 → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
@@ -140,8 +140,8 @@ theorem exists_universal_nonround_windowed_canonicalWitness
     ∃ C1 C2 : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧ ∀ kappa : ℝ,
       ∃ delta : ℝ, 0 < delta ∧ delta < 1 ∧
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-          (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D),
+          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+          (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
           IsSolutionOn S → ∀ (x : M) (t : ℝ) (W : WindowedModelWitness delta kappa S x t),
           Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
           (¬ IsShrinkingSphericalSpaceFormFlow W.model) → TangentOrientationSection W.model.M →

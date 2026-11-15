@@ -515,7 +515,7 @@ theorem cc_a2_span
           ∀ n : ℕ, ∃ Cmid : ℝ, 0 ≤ Cmid ∧
             ∀ s ∈ Set.Icc (0 : ℝ) h,
               ∀ (F : Finset
-                  (DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+                  (Parabolic.TensorSpectral.TensorEigenIdx
                     (I := I) (M := M) (g_fam (T : ℝ)) 0 0))
                 (v : TensorHs (I := I) (M := M) (g_fam (T : ℝ)) 0 0 0)
                 (hv : (Function.support v.coeff).Finite),

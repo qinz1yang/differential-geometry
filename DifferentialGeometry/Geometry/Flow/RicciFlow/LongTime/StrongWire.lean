@@ -29,11 +29,11 @@ theorem hstrong_of_stateStrong {pBase : CutoffParameters} {C : ClosedBirthConsta
         ((S.state n).parameters.neckRadius t ^ 2)⁻¹ < metricScalarAt
           ((S.state n).history.toHistory.stageMetric
             ((S.state n).history.toHistory.activeStage t) t) x →
-        ∃ W : SpatialCanonicalWitness ((S.state n).history.toHistory.stageMetric
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness ((S.state n).history.toHistory.stageMetric
             ((S.state n).history.toHistory.activeStage t) t) C.epsilon (surgeryFirstCeiling.{u} C)
             (surgerySecondCeiling.{u} C) x,
           W.capTubeHasNeckChart C.epsilon ∧
-          ∀ nk, W.alternative = SpatialCanonicalAlternative.neck nk →
+          ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
             ∃ (s' : ℝ) (G : ((S.state n).history.stage
                 ((S.state n).history.toHistory.activeStage t)).IncomingSlab
                 ((S.state n).history.time ((S.state n).history.toHistory.activeStage t)) s'),

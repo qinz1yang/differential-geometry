@@ -46,7 +46,7 @@ theorem exists_late_spatiallyCanonical_on_discarded_core
         ∀ z : (H.event i).transition.trace.tubes.core,
           z ∉ (H.event i).transition.trace.retainedCore →
             Q < (H.event i).incoming.flow.scalar t z.val ∧
-              ∃ W : SpatialCanonicalWitness ((H.event i).incoming.flow.base.metric t)
+              ∃ W : Geometry.Neck.SpatialCanonicalWitness ((H.event i).incoming.flow.base.metric t)
                 eps C1 C2 z.val, W.capTubeHasNeckChart eps := by
   let _ := (H.event i).transition.core_compact
   let F := Subtype.val '' (H.event i).transition.trace.retainedCoreᶜ
@@ -76,7 +76,7 @@ theorem exists_late_not_closedBand_subset_spatialWitness_domain_of_cutting_scale
     ∃ d ∈ Ico (H.time i.castSucc) (H.time i.succ),
       ∀ t ∈ Ioo d (H.time i.succ), ∀ (eps C1 C2 : ℝ), C2 ≤ C →
         ∀ (x : (H.stage i.castSucc).Carrier)
-          (W : SpatialCanonicalWitness ((H.event i).incoming.flow.base.metric t) eps C1 C2 x),
+          (W : Geometry.Neck.SpatialCanonicalWitness ((H.event i).incoming.flow.base.metric t) eps C1 C2 x),
           ∀ K ⊆ W.domain.carrier,
             frontier K ⊆ Subtype.val '' (H.event i).transition.trace.retainedCoreᶜ →
             ∀ j : (H.event i).transition.trace.tubes.Index,
@@ -152,7 +152,7 @@ theorem exists_late_capCore_cutting_side_of_stopped_cylinder_of_spatialWitness
       ∀ t ∈ Ioo d (H.time i.succ), ∀ eps C1 C2 : ℝ, eps ≤ 1 / 8646 → C2 ≤ C →
         ∀ b : (H.event i).transition.trace.tubes.Boundary,
           ¬ (H.event i).RetainedBoundary b →
-          ∀ R : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder (H.stage i.castSucc).Carrier ∞,
+          ∀ R : PartialDiffeomorph Geometry.Neck.CylinderModel Manifold.ThreeSpaceModel Geometry.Neck.Cylinder (H.stage i.castSucc).Carrier ∞,
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source →
             (∀ q : Sphere 2, R (q, 0) = (H.event i).transition.trace.tubes.boundarySphere b q) →
             R '' (univ ×ˢ Icc (0 : ℝ) 1) ∩
@@ -160,16 +160,16 @@ theorem exists_late_capCore_cutting_side_of_stopped_cylinder_of_spatialWitness
                 {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}) =
               range ((H.event i).transition.trace.tubes.boundarySphere b) →
             ∀ (p : (H.stage i.castSucc).Carrier)
-              (nk : SpatialNeck ((H.event i).incoming.flow.base.metric t) eps p)
+              (nk : Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.base.metric t) eps p)
               (a : ℝ), |a| ≤ 4 →
               ∀ κ : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
                 (∀ q : Sphere 2, R (q, 1) = nk.map (κ q, a)) →
-                ∀ W : SpatialCanonicalWitness ((H.event i).incoming.flow.base.metric t)
+                ∀ W : Geometry.Neck.SpatialCanonicalWitness ((H.event i).incoming.flow.base.metric t)
                     eps C1 C2 (nk.map (nk.center, a)),
                   W.capTubeHasNeckChart eps →
-                  ¬ Nonempty (SpatialNeck ((H.event i).incoming.flow.base.metric t) eps
+                  ¬ Nonempty (Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.base.metric t) eps
                     (nk.map (nk.center, a))) →
-                  ∃ K : Set (H.stage i.castSucc).Carrier, Nonempty (CapCore K) ∧
+                  ∃ K : Set (H.stage i.castSucc).Carrier, Nonempty (Geometry.Neck.CapCore K) ∧
                       frontier K = range ((H.event i).transition.trace.tubes.boundarySphere b) ∧
                       Disjoint K ((H.event i).transition.trace.tubes.removedBand b.1) := by
   obtain ⟨d, hd, hexclude⟩ :=
@@ -192,7 +192,7 @@ theorem exists_late_capCore_cutting_side_of_stopped_cylinder_of_spatialWitness
         b R (R.contMDiffOn_toFun.continuousOn.mono hR) hRzero (κ.symm nk.center)
     · rw [heq, isClopen_connectedComponent.frontier_eq]
       exact empty_subset _
-  have hcapdata : ∃ (U : Set (H.stage i.castSucc).Carrier), Nonempty (CapCore U) ∧
+  have hcapdata : ∃ (U : Set (H.stage i.castSucc).Carrier), Nonempty (Geometry.Neck.CapCore U) ∧
       U ⊆ W.domain.carrier ∧
       riemannianBallOf ((H.event i).incoming.flow.base.metric t) (nk.map (nk.center, a))
         (1000 / Real.sqrt (metricScalarAt ((H.event i).incoming.flow.base.metric t)
@@ -210,7 +210,7 @@ theorem exists_late_capCore_cutting_side_of_stopped_cylinder_of_spatialWitness
   have hlevel : |a| < eps⁻¹ := ha.trans_lt
     ((lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr (by linarith [nk.eps_small]))
   obtain ⟨K, hK, _, _, hKfront, hKU⟩ :=
-    DifferentialGeometry.Topology.ThreeManifold.CapCore.exists_cap_core_side_of_sphere_embedding hU.some (fun q : Sphere 2 => nk.map (q, a))
+    Geometry.Neck.CapCore.exists_cap_core_side_of_sphere_embedding hU.some (fun q : Sphere 2 => nk.map (q, a))
       (nk.isSmoothEmbedding_level hlevel)
       (by
         rintro z ⟨q, rfl⟩
@@ -309,7 +309,7 @@ private theorem exists_isPoincareStandard_discarded_boundary_tolerance_of_spatia
       rw [hRone, κ.apply_symm_apply]
     obtain ⟨z, hz, hzp⟩ := hpdiscard
     obtain ⟨_, W, hW⟩ := hcan t ht₁ z hz
-    have hwitness : ∃ W : SpatialCanonicalWitness ((H.event i).incoming.flow.base.metric t)
+    have hwitness : ∃ W : Geometry.Neck.SpatialCanonicalWitness ((H.event i).incoming.flow.base.metric t)
         eps C1 C (nk.map (nk.center, a)), W.capTubeHasNeckChart eps := hzp ▸ ⟨W, hW⟩
     obtain ⟨W', hW'⟩ := hwitness
     obtain ⟨K, hK, hfront, hdis⟩ := hcap t ht₂ eps C1 C hepscap le_rfl b hb R hR

@@ -68,11 +68,11 @@ private theorem buffered_radius_add_le_O31 (ρ : ℝ) {b : ℝ} (hb : b ≤ 1 / 
 theorem exists_buffered_rcw (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (NK : ∀ (s : RegularSlice F.observation) (x : s.stage.Carrier),
       (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x →
-      SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x → Prop)
+      Geometry.Neck.SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x → Prop)
     (hStrong : ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier,
       ∀ hR : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x,
-      ∃ W : SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x,
         W.capTubeHasNeckChart Hp.epsilon ∧ NK s x hR W) :
     ∃ κ : ℝ, 0 < κ ∧ ∀ (s : ℕ → RegularSlice F.observation) (y z : ∀ n, (s n).stage.Carrier)
       (ρ : ℝ),
@@ -94,7 +94,7 @@ theorem exists_buffered_rcw (Hp : DifferentialGeometry.RicciFlow.LongTime.Analyt
             ((ρ - (Real.sqrt 2)⁻¹ / 4) / Real.sqrt (metricScalarAt (s n).metric (y n)))) ∧
         metricScalarAt (s n).metric w = 2 * metricScalarAt (s n).metric (y n) ∧
         ∃ hR : (Hp.parameters.neckRadius (s n).time ^ 2)⁻¹ < metricScalarAt (s n).metric w,
-        ∃ W : SpatialCanonicalWitness (s n).metric Hp.epsilon Hp.C1 Hp.C2 w,
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness (s n).metric Hp.epsilon Hp.C1 Hp.C2 w,
           W.capTubeHasNeckChart Hp.epsilon ∧ ¬ W.alternative.isWholeComponent ∧
           (∀ b : ℝ, 0 < b → b ≤ (Real.sqrt Hp.C2)⁻¹ →
             ENNReal.ofReal (κ * b ^ 3) ≤

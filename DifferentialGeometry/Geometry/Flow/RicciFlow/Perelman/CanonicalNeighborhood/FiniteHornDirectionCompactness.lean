@@ -25,23 +25,23 @@ open DifferentialGeometry.Toponogov
 universe u
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold ThreeSpaceModel ∞ W]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
 
-variable {g : SmoothRiemannianMetric ThreeSpaceModel W}
+variable {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
 
 attribute [local instance] Geometry.Neck.FiniteHorn.EndAngles.metric
 
-structure _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.ScaleDirectionNet (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) : Prop where
+structure _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.ScaleDirectionNet (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) : Prop where
   net : ∀ eta > 0, ∃ A : Finset (Geometry.EndRay H.endpoint), ∃ d > 0, ∀ b : Geometry.EndRay H.endpoint,
     ∃ a ∈ A, ∀ s ∈ Ioc (0 : ℝ) (min d (min b.length a.length)),
       dist (a.point s) (b.point s) < eta * s
 
-structure _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.ScaleSeparatedEndRays (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) : Prop where
+structure _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.ScaleSeparatedEndRays (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) : Prop where
   separated : ∃ a b : Geometry.EndRay H.endpoint, ∃ c > 0, ∃ d > 0,
     ∀ s ∈ Ioc (0 : ℝ) (min d (min a.length b.length)),
       c * s ≤ dist (a.point s) (b.point s)
 
-structure _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.SeparatedEndRays (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+structure _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.SeparatedEndRays (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
     (angles : Geometry.Neck.FiniteHorn.EndAngles H) : Prop where
   separated : ∃ a b : Geometry.EndRay H.endpoint, ∃ beta > 0, ∃ d > 0,
     ∀ s ∈ Ioc (0 : ℝ) (min d (min a.length b.length)), beta ≤ Geometry.Neck.endComparisonAngle a b s s
@@ -221,11 +221,11 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.separatedEndRays_of
   exact hlow.le.trans hmono'
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.finite_horn_direction_compactness_of_inputs
-    (hnet : ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
+    (hnet : ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
       H₀ ≤ H.collarDepth → ScaleDirectionNet g H)
-    (hsep : ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
+    (hsep : ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ angles : Geometry.Neck.FiniteHorn.EndAngles H, SeparatedEndRays g H angles) :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ angles : Geometry.Neck.FiniteHorn.EndAngles H, letI := angles.metric;
         TotallyBounded (Set.univ : Set angles.quotient) ∧
           CompactSpace (UniformSpace.Completion angles.quotient) ∧
@@ -245,11 +245,11 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.separatedEndRays_if
   ⟨exists_pos_angle_of_separatedEndRays H angles, separatedEndRays_of_exists_pos_angle H angles⟩
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.finite_horn_direction_compactness_of_geometric_inputs
-    (hnet : ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
+    (hnet : ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
       H₀ ≤ H.collarDepth → ScaleDirectionNet g H)
-    (hsep : ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
+    (hsep : ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
       H₀ ≤ H.collarDepth → ScaleSeparatedEndRays g H) :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ angles : Geometry.Neck.FiniteHorn.EndAngles H, letI := angles.metric;
         TotallyBounded (Set.univ : Set angles.quotient) ∧
           CompactSpace (UniformSpace.Completion angles.quotient) ∧

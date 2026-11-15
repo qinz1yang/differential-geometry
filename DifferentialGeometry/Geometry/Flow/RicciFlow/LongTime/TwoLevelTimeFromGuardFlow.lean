@@ -73,7 +73,7 @@ theorem twoLevelSpineTime_of_guardFlow_and_regularNeckExclusion (P : OrientedThr
              (comap (Subtype.val : Ico (0 : ℝ) rho → ℝ) (𝓝 rho)) atTop ∧
            ∀ᶠ v : Ico (0 : ℝ) rho in
                comap (Subtype.val : Ico (0 : ℝ) rho → ℝ) (𝓝 rho),
-             Nonempty (SpatialNeck Pl.metric (1 / 4000000) (ray v))) ∧
+             Nonempty (Geometry.Neck.SpatialNeck Pl.metric (1 / 4000000) (ray v))) ∧
           ∀ W : TopologicalSpace.Opens Pl.M,
           ∀ (xW : ℕ → W) (R₀ : ℝ), 0 < R₀ →
             (∀ n, 2 ≤ metricScalarAt Pl.metric (xW n : Pl.M)) →
@@ -187,7 +187,7 @@ theorem enhancedAdmissibilityFull_of_guardFlow_and_regularNeckExclusion (P : Ori
              (comap (Subtype.val : Ico (0 : ℝ) rho → ℝ) (𝓝 rho)) atTop ∧
            ∀ᶠ v : Ico (0 : ℝ) rho in
                comap (Subtype.val : Ico (0 : ℝ) rho → ℝ) (𝓝 rho),
-             Nonempty (SpatialNeck Pl.metric (1 / 4000000) (ray v))) ∧
+             Nonempty (Geometry.Neck.SpatialNeck Pl.metric (1 / 4000000) (ray v))) ∧
           ∀ W : TopologicalSpace.Opens Pl.M,
           ∀ (xW : ℕ → W) (R₀ : ℝ), 0 < R₀ →
             (∀ n, 2 ≤ metricScalarAt Pl.metric (xW n : Pl.M)) →

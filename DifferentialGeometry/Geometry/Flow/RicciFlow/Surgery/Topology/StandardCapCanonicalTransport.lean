@@ -19,8 +19,8 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow.Surg
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
-  {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps C1 C2 : ℝ} {x : M} {t : ℝ}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
+  {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps C1 C2 : ℝ} {x : M} {t : ℝ}
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem StrongNeck.sub_inv_scalar_mem_carrier (nk : StrongNeck S eps x t) :

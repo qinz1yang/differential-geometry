@@ -73,7 +73,7 @@ theorem SpatialNeck.exists_transport_tolerance_of_metricComparisonOn {alpha : �
     have h0 := hout (nk.center, 0) ⟨trivial, neg_neg_of_pos (inv_pos.mpr ha), inv_pos.mpr ha⟩
     rwa [nk.center_eq] at h0
   have hclose := hscalar N
-    (Geometry.Metric.MetricComparisonOn.mono C (subset_refl _) le_rfl (min_le_left _ _)) U hUF
+    (MetricComparisonOn.mono C (subset_refl _) le_rfl (min_le_left _ _)) U hUF
     (subset_refl _) rfl (two_le_ceil_inv_two_mul ha hsmall) hp
   set c := metricScalarAt g' (F p)
   change |c - q| < eta at hclose
@@ -141,7 +141,7 @@ theorem SpatialLocalCap.exists_deep_transport_tolerance_of_metricComparisonOn
   intro N _ _ _ _ _ g' F hUF C
   have hneck : ∀ i, ∃ nk' : SpatialNeck g' (2 * alpha) (F (L.chain.centers i)),
       nk'.map = (L.chain.necks i).map.trans F := fun i =>
-    htr i N g' F hUF (Geometry.Metric.MetricComparisonOn.mono C (subset_refl _) le_rfl
+    htr i N g' F hUF (MetricComparisonOn.mono C (subset_refl _) le_rfl
       ((min_le_left _ _).trans (Finset.inf'_le _ (Finset.mem_univ i))))
   choose necks hmap using hneck
   have htubeF : L.tube ⊆ F.source :=
@@ -152,7 +152,7 @@ theorem SpatialLocalCap.exists_deep_transport_tolerance_of_metricComparisonOn
     L.pushforward_tube F (hWU.trans hUF) hWc chain, ?_⟩
   have hd := hdepth N (g := fun _ => g') (F := F) (U := U) (times := {0})
     (order := ⌈(2 * alpha)⁻¹⌉₊)
-    (Geometry.Metric.MetricComparisonOn.mono C (subset_refl _) le_rfl (min_le_right _ _)) hball hUF
+    (MetricComparisonOn.mono C (subset_refl _) le_rfl (min_le_right _ _)) hball hUF
     (mem_singleton 0) (two_le_ceil_inv_two_mul ha hsmall)
   rw [L.pushforward_tube F (hWU.trans hUF) hWc chain]
   exact hd
@@ -160,12 +160,12 @@ theorem SpatialLocalCap.exists_deep_transport_tolerance_of_metricComparisonOn
 theorem SpatialCanonicalAlternative.exists_transport_tolerance_of_metricComparisonOn
     {alpha eps C rho R margin : ℝ} {x : P} {W : Set P}
     (A : SpatialCanonicalAlternative g eps C x W)
-    (hshape : (∃ n, A = .neck n) ∨ ∃ c d, A = .cap c d)
+    (hshape : (∃ n, A = SpatialCanonicalAlternative.neck n) ∨ ∃ c d, A = SpatialCanonicalAlternative.cap c d)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11) (heps : eps ≤ neckModelTolerance alpha)
     (U : TopologicalSpace.Opens P) (hWU : W ⊆ U) (hWc : IsCompact W)
     (hQ : 0 < metricScalarAt g x)
-    (hneck : ∀ n, A = .neck n → ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, n.neck.map y ∈ U)
-    (hcap : ∀ c d, A = .cap c d →
+    (hneck : ∀ n, A = SpatialCanonicalAlternative.neck n → ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, n.neck.map y ∈ U)
+    (hcap : ∀ c d, A = SpatialCanonicalAlternative.cap c d →
       (∀ i, ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, (c.chain.necks i).map y ∈ U) ∧
       0 < margin ∧ 0 ≤ rho ∧ 3 * rho < R ∧ IsCompact (riemannianClosedBallOf g x R) ∧
       riemannianClosedBallOf g x R ⊆ U ∧ c.tube ⊆ riemannianClosedBallOf g x rho ∧
@@ -188,7 +188,7 @@ theorem SpatialCanonicalAlternative.exists_transport_tolerance_of_metricComparis
     have hWF : W ⊆ F.source := hWU.trans hUF
     have hc : IsCompact (F '' W) :=
       hWc.image_of_continuousOn (F.contMDiffOn_toFun.continuousOn.mono hWF)
-    refine ⟨.neck { neck := nk', region_eq := ?_, boundary_eq := ?_ }⟩
+    refine ⟨SpatialCanonicalAlternative.neck { neck := nk', region_eq := ?_, boundary_eq := ?_ }⟩
     · rw [hmap, partialDiffeomorph_image_trans]
       exact congrArg (fun s => F '' s) n.region_eq
     · rw [← Geometry.Neck.partialDiffeomorph_image_frontier_of_subset_source F hWF hWc.isClosed hc.isClosed,
@@ -201,6 +201,6 @@ theorem SpatialCanonicalAlternative.exists_transport_tolerance_of_metricComparis
     refine ⟨delta, hdelta, ?_⟩
     intro N _ _ _ _ _ g' F hUF Cmp
     obtain ⟨L', -, -, hdeep'⟩ := htr N g' F hUF Cmp
-    exact ⟨.cap L' hdeep'⟩
+    exact ⟨SpatialCanonicalAlternative.cap L' hdeep'⟩
 
 end DifferentialGeometry.Geometry.Neck

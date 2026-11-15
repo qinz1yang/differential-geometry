@@ -46,7 +46,7 @@ private theorem rebase_lam_bound_C11KS2 {A K Q R r₀ L : ℝ} (hA : 0 < A) (hK 
 
 private theorem false_of_terminal_counterexamples_age_C11KS2 {ε : ℝ}
     (heps : 13000 * (13000 * ε) ≤
-      min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64))
+      min (Geometry.Neck.neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64))
     {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) {A Cq θ : ℝ} (hA : 0 < A) (hθ : 0 < θ)
     {K : ℝ} (hK : K = max Cq 1) (Dn : ℕ → ℝ) (hDn : Tendsto Dn atTop atTop)
@@ -77,7 +77,7 @@ private theorem false_of_terminal_counterexamples_age_C11KS2 {ε : ℝ}
     (hUy : ∀ n, ∀ w ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
       (Rad / Real.sqrt ((G n).flow.scalar (t n) (y n))), w ∈ U n)
     (hW : ∀ n, ∀ x ∈ U n, q n < (G n).flow.scalar (t n) x →
-      ∃ W : SpatialCanonicalWitness ((G n).flow.base.metric (t n)) ε C1 C2 x,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((G n).flow.base.metric (t n)) ε C1 C2 x,
         W.capTubeHasNeckChart ε)
     (hslabs : ∀ n, ∀ j : Fin (H n).eventCount,
       ∀ (first : Fin ((H n).eventCount + 1)) (hf : first ≤ j.castSucc),
@@ -357,7 +357,7 @@ private theorem false_of_terminal_counterexamples_age_C11KS2 {ε : ℝ}
 theorem short_time_scalar_bound {θ : ℝ} (hθ : 0 < θ) : ShortTimeScalarBound.{u} θ := by
   intro ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi A hA Cq
   have heps : 13000 * (13000 * ε) ≤
-      min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) := by
+      min (Geometry.Neck.neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) := by
     unfold coneAccuracy at hεle
     have h := (le_div_iff₀ (by norm_num : (0 : ℝ) < 13000 * 13000)).mp hεle
     linarith

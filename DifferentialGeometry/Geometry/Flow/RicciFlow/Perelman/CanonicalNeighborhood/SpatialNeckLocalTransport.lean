@@ -29,14 +29,14 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
+variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
-  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
 omit [T2Space M] [SigmaCompactSpace M] in
 def StrongNeck.toSpatialNeck
-    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
     {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S eps x t) :
     SpatialNeck (S.base.metric t) eps x := by
   let C := nk.comparison.singleton (show (0 : ℝ) ∈ Set.Icc (-1) 0 by norm_num)
@@ -77,7 +77,7 @@ def StrongNeck.toSpatialNeck
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem StrongNeck.toSpatialNeck_map
-    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
     {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S eps x t) :
     nk.toSpatialNeck.map = nk.map := rfl
 
@@ -100,8 +100,8 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-variable {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel}
-  {L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {subseq : ℕ → ℕ}
+variable {X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
+  {L : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {subseq : ℕ → ℕ}
   {Phi : PointedRiemannianConvergenceMaps X L subseq}
 
 private theorem _root_.DifferentialGeometry.CheegerGromovCompactness.eventually_scalar_normalized_forward_comparison
@@ -111,7 +111,7 @@ private theorem _root_.DifferentialGeometry.CheegerGromovCompactness.eventually_
     (p : L.M) (hq : 0 < metricScalarAt L.metric p) :
     ∀ᶠ k in atTop, K ⊆ Phi.source k ∧
       ∃ hc : 0 < metricScalarAt (X.obj (subseq k)).metric (Phi.map k p),
-        ∀ A : Set L.M, A ⊆ interior K → Nonempty (MetricComparisonOn
+        ∀ A : Set L.M, A ⊆ interior K → Nonempty (Geometry.Metric.Comparison.MetricComparisonOn
           (fun _ => scaleMetric (metricScalarAt L.metric p) hq L.metric)
           (fun _ => scaleMetric (metricScalarAt (X.obj (subseq k)).metric (Phi.map k p))
             hc (X.obj (subseq k)).metric)
@@ -162,7 +162,7 @@ private theorem _root_.DifferentialGeometry.CheegerGromovCompactness.eventually_
   refine ⟨hk.1, hc, ?_⟩
   intro A hA
   obtain ⟨D⟩ := hk.2 A hA
-  refine ⟨(MetricComparisonOn.ofMapMetricApproximation D ({0} : Set ℝ)).staticRescale
+  refine ⟨(Geometry.Metric.Comparison.MetricComparisonOn.ofMapMetricApproximation D ({0} : Set ℝ)).staticRescale
     (t := 0) (by simp) q (c k) hq hc heps.le ?_⟩
   intro a ha
   have hprod : Real.sqrt (q⁻¹ ^ (a + 2)) * c k * delta ≤ eps / 4 := by
@@ -182,7 +182,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.eventually_transpo
     {p : L.M} (nk : SpatialNeck L.metric (neckModelTolerance alpha) p) :
     ∀ᶠ k in atTop,
       ∃ nk' : SpatialNeck (X.obj (subseq k)).metric (2 * alpha) (Phi.map k p),
-        nk'.map = partialDiffeomorphTransMixed nk.map (Phi.partialDiffeomorph k) := by
+        nk'.map = Geometry.Metric.partialDiffeomorphTransMixed nk.map (Phi.partialDiffeomorph k) := by
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   have htol : neckModelTolerance alpha < alpha :=
     (neckModelTolerance_le_smallness alpha).trans_lt

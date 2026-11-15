@@ -45,13 +45,13 @@ theorem isHalfLineExtension_of_eventually_metricComparisonOn
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
     {J : RealTimeInterval} (B : BackwardExtension L J)
-    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M} {diagonal : ℕ → ℕ}
+    {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M} {diagonal : ℕ → ℕ}
     (hdiag : StrictMono diagonal)
     (hg0 : g 0 = L.space.metric)
     (hagree : ∀ s ∈ J.carrier, g s = B.solution.base.metric s)
     (hcomparison : ∀ K : Set L.space.M, IsCompact K → ∀ a b : ℝ, a ≤ b → b ≤ 0 →
       ∀ order : ℕ, ∀ eps : ℝ, 0 < eps → ∀ᶠ i in Filter.atTop,
-        Nonempty (MetricComparisonOn (fun s => g s)
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun s => g s)
           (fun s => (X.term (L.subseq (B.subseq (diagonal i)))).S.base.metric s)
           (L.maps.partialDiffeomorph (B.subseq (diagonal i)))
           K (Set.Icc a b) order eps)) :
@@ -64,7 +64,7 @@ theorem isHalfLineExtension_of_eventually_metricComparisonOn
   refine convergesOn_of_eventually_metricComparisonOn (X := X.toFlowSequence) (P := L.space)
     (F := subsequenceMaps L.maps (B.subseq ∘ diagonal) (B.strictMono.comp hdiag))
     (S := ({ base := { metric := g } } :
-      SolutionOn (I := ThreeSpaceModel) (M := L.space.M) ancientTimeInterval))
+      SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M) ancientTimeInterval))
     (eventually_window_of_depth_tendsto hσ) ?_
   intro K hK a b hab hsub order eps heps
   filter_upwards [hcomparison K hK a b hab (by

@@ -75,10 +75,10 @@ theorem exists_enhancedSurgeryProfileFull_of_prepared_chain (P : OrientedThreeSt
       2 ≤ pB.modelOrder →
       ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
         ∀ x : s.stage.Carrier, (q.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x →
-        ∃ W : SpatialCanonicalWitness s.metric Γ.epsilon (max Γ.C1s Γ.Cbirth)
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness s.metric Γ.epsilon (max Γ.C1s Γ.Cbirth)
             (max Γ.C2s (max Γ.Cbirth (Γ.Cgrad : ℝ))) x,
           W.capTubeHasNeckChart Γ.epsilon ∧
-          ∀ nk, W.alternative = SpatialCanonicalAlternative.neck nk →
+          ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
             ∃ (s' : ℝ)
               (G : s.stage.IncomingSlab (s.history.time (Fin.last s.history.eventCount)) s'),
               (∀ τ ∈ Icc (s.history.time (Fin.last s.history.eventCount)) s.time,

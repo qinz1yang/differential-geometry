@@ -15,10 +15,10 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_two_arm_subsequence_eq_endRay
-    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) :
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) :
     ∃ d : ℝ, 0 < d ∧ ∀ (a : Fin 2 → Geometry.EndRay H.endpoint) (r : Fin 2 → ℝ),
       (∀ k, 0 < r k) → (∀ k, r k < min (a k).length d) → ∀ i : ℕ,
       ∀ (length : Fin 2 → ℕ → ℝ) (c : Fin 2 → ℕ → Icc (0 : ℝ) 1 → W),

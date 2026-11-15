@@ -21,7 +21,7 @@ open DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M]
+  [IsManifold Manifold.ThreeSpaceModel ∞ M]
 
 def TransversePath.negativeBand {p z : M} {sphere : Set M}
     (c : TransversePath p z sphere) : Set M :=
@@ -31,13 +31,13 @@ def TransversePath.positiveBand {p z : M} {sphere : Set M}
     (c : TransversePath p z sphere) : Set M :=
   c.collar '' (univ ×ˢ Ioo (0 : ℝ) 1)
 
-omit [IsManifold ThreeSpaceModel ∞ M] in
+omit [IsManifold Manifold.ThreeSpaceModel ∞ M] in
 theorem TransversePath.strip_subset_source {p z : M} {sphere : Set M}
     (c : TransversePath p z sphere) :
     univ ×ˢ Ioo (-1 : ℝ) 1 ⊆ c.collar.source :=
   (Set.prod_mono (subset_refl _) Ioo_subset_Icc_self).trans c.collar_domain
 
-omit [IsManifold ThreeSpaceModel ∞ M] in
+omit [IsManifold Manifold.ThreeSpaceModel ∞ M] in
 theorem TransversePath.bands_opposite_sides {p z : M} {sphere : Set M}
     (c : TransversePath p z sphere) (d : TwoSidedSeparation sphere) :
     (DifferentialGeometry.Topology.ThreeManifold.TransversePath.negativeBand c ⊆ d.positiveSide ∧
@@ -48,7 +48,7 @@ theorem TransversePath.bands_opposite_sides {p z : M} {sphere : Set M}
     (by norm_num) (by norm_num)
     (DifferentialGeometry.Topology.ThreeManifold.TransversePath.strip_subset_source c) c.central_eq d
 
-omit [IsManifold ThreeSpaceModel ∞ M] in
+omit [IsManifold Manifold.ThreeSpaceModel ∞ M] in
 private theorem TransversePath.odd_card_crossings_of_intersection {p z : M} {sphere : Set M}
     (c : TransversePath p z sphere) (hint : c.intersection = 1 ∨ c.intersection = -1) :
     Odd c.crossings.card := by
@@ -64,7 +64,7 @@ private theorem TransversePath.odd_card_crossings_of_intersection {p z : M} {sph
   · rw [h, Int.cast_one]
   · rw [h, hneg]
 
-omit [IsManifold ThreeSpaceModel ∞ M] in
+omit [IsManifold Manifold.ThreeSpaceModel ∞ M] in
 theorem TransversePath.not_mem_connectedComponentIn_of_intersection
     {p z : M} {sphere : Set M} (c : TransversePath p z sphere)
     (d : TwoSidedSeparation sphere) (hint : c.intersection = 1 ∨ c.intersection = -1) :

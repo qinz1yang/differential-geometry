@@ -99,7 +99,7 @@ theorem exists_survivor_footprint_flow_curvature_bound
     have hb : Real.sqrt (normSq0S (gflow t) z 4 (metricRm04At (gflow t) z)) ≤
         4 * Real.sqrt 3 * (Q + Phi (4 * Q) + Phi 0) := by
       by_cases hlastt : H.time last ≤ t
-      · rw [hlast t ⟨hlastt, ht.2⟩, Perelman.CanonicalNeighborhood.FiniteHorn.rmNormSq_restrictOpen]
+      · rw [hlast t ⟨hlastt, ht.2⟩, Geometry.Neck.rmNormSq_restrictOpen]
         change Real.sqrt (normSq0S (localPullMetric _ _ _) _ 4
           (metricRm04At (localPullMetric _ _ _) _)) ≤ _
         rw [normSq0S_metricRm04At_localPullMetric]
@@ -107,8 +107,8 @@ theorem exists_survivor_footprint_flow_curvature_bound
           (hfinal x hx) (hscalar x hx) hPhi hpinchFinal ⟨hlastt, ht.2⟩ htime4
       · obtain ⟨j, hf, hl, htj⟩ :=
           H.exists_old_stage_at_time_P6L first last (hc.trans ht.1) (lt_of_not_ge hlastt)
-        rw [hslabs j hf hl t htj, Perelman.CanonicalNeighborhood.FiniteHorn.rmNormSq_restrictOpen,
-          Perelman.CanonicalNeighborhood.FiniteHorn.rmNormSq_restrictOpen]
+        rw [hslabs j hf hl t htj, Geometry.Neck.rmNormSq_restrictOpen,
+          Geometry.Neck.rmNormSq_restrictOpen]
         change Real.sqrt (normSq0S (localPullMetric _ _ _) _ 4
           (metricRm04At (localPullMetric _ _ _) _)) ≤ _
         rw [normSq0S_metricRm04At_localPullMetric]
@@ -120,7 +120,7 @@ theorem exists_survivor_footprint_flow_curvature_bound
         have hA := fun j hf hl => hbound j hf hl x.val (hKU x hx) A
         rcases lt_or_eq_of_le htj.2 with htjs | heq
         · rw [(H.event j).terminal.extendedMetric_before htjs,
-            Perelman.CanonicalNeighborhood.FiniteHorn.rmNormSq_restrictOpen]
+            Geometry.Neck.rmNormSq_restrictOpen]
           rw [hy]
           exact A.riemannNorm_le_of_incoming_terminal_scalar_le G L hinit x hq hqQ hA
             (hfinal x hx) (hscalar x hx) hPhi hpinch j hf hl ⟨htj.1, htjs⟩ htime4

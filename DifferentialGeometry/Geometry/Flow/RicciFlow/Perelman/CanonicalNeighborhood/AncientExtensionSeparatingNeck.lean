@@ -22,9 +22,9 @@ open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
 
-omit [IsManifold ThreeSpaceModel ∞ M] in
+omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] in
 theorem _root_.DifferentialGeometry.Topology.ThreeManifold.TransversePath.start_not_mem {p z : M} {sphere : Set M}
     (c : TransversePath p z sphere) : p ∉ sphere := by
   intro hp
@@ -32,7 +32,7 @@ theorem _root_.DifferentialGeometry.Topology.ThreeManifold.TransversePath.start_
     (c.crossings_eq 0 ⟨le_rfl, zero_le_one⟩).mp (by rw [c.start]; exact hp)
   exact absurd (c.crossings_interior 0 h0).1 (lt_irrefl 0)
 
-omit [IsManifold ThreeSpaceModel ∞ M] in
+omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] in
 theorem _root_.DifferentialGeometry.Topology.ThreeManifold.TransversePath.finish_not_mem {p z : M} {sphere : Set M}
     (c : TransversePath p z sphere) : z ∉ sphere := by
   intro hz
@@ -40,7 +40,7 @@ theorem _root_.DifferentialGeometry.Topology.ThreeManifold.TransversePath.finish
     (c.crossings_eq 1 ⟨zero_le_one, le_rfl⟩).mp (by rw [c.finish]; exact hz)
   exact absurd (c.crossings_interior 1 h1).2 (lt_irrefl 1)
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.strip_subset_source {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M}
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.strip_subset_source {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {x : M}
     (neck : SpatialNeck g eps x) :
     Set.univ ×ˢ Set.Icc (-1 : ℝ) 1 ⊆ neck.map.source := by
   refine (Set.prod_mono (subset_refl _) ?_).trans neck.domain
@@ -49,7 +49,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.strip_subset_sourc
     (one_lt_inv₀ neck.eps_pos).mpr (lt_trans neck.eps_small (by norm_num))
   exact ⟨lt_of_lt_of_le (neg_lt_neg hone) ht.1, lt_of_le_of_lt ht.2 hone⟩
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.centralSlice_eq_range {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M}
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.centralSlice_eq_range {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {x : M}
     (neck : SpatialNeck g eps x) :
     neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)) =
       Set.range (fun c : Sphere 2 => neck.map (c, (0 : ℝ))) := by
@@ -63,7 +63,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.centralSlice_eq_ra
     exact ⟨(c, 0), ⟨trivial, rfl⟩, rfl⟩
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.not_isPreconnected_compl_of_not_mem_connectedComponentIn
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x p z : M} (neck : SpatialNeck g eps x)
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {x p z : M} (neck : SpatialNeck g eps x)
     (hp : p ∈ (neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)))ᶜ)
     (hz : z ∈ (neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)))ᶜ)
     (hzp : z ∉ connectedComponentIn (neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)))ᶜ p) :

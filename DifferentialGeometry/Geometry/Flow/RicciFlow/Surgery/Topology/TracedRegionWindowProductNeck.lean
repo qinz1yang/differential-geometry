@@ -25,8 +25,9 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (m
 
 namespace ObservedHistory
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness SpatialCanonicalAlternative
-  eventually_metricDerivNorm_swap_le)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalAlternative)
+open DifferentialGeometry.Geometry.Neck (eventually_metricDerivNorm_swap_le)
 
 universe u
 
@@ -113,7 +114,7 @@ private theorem tendsto_localPull_shifted_of_subseq
     exact hb t ht
   have hconv0 := hconvAt h0k
   rw [hG0] at hconv0
-  have hswap := eventually_metricDerivNorm_swap_le hconv0 hcl p
+  have hswap := Geometry.Neck.eventually_metricDerivNorm_swap_le hconv0 hcl p
     (show (0 : ℝ) < 1 / 2 by norm_num)
   obtain ⟨j₁, hj₁⟩ := hconvAt hsk K hK p (η / 2) (by positivity)
   have href : ∀ i, (Cd.domain i).referenceMetric = (Cd.domain i).limitMetric := by
@@ -323,12 +324,12 @@ theorem eventually_forall_neckAlternative_of_window_product_structure
           metricScalarAt ((H (f (ψ i))).stageMetric ((H (f (ψ i))).activeStage v) v)
             (B.point ((H (f (ψ i))).activeStage v) le_rfl
               ((H (f (ψ i))).activeStage_mono hvt)) →
-        ∀ W : SpatialCanonicalWitness
+        ∀ W : Geometry.Neck.SpatialCanonicalWitness
             ((H (f (ψ i))).stageMetric ((H (f (ψ i))).activeStage v) v) ε C1 C2
             (B.point ((H (f (ψ i))).activeStage v) le_rfl
               ((H (f (ψ i))).activeStage_mono hvt)),
           W.capTubeHasNeckChart ε →
-            ∃ nk, W.alternative = SpatialCanonicalAlternative.neck nk := by
+            ∃ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk := by
   intro X W h hsurv f hf P F Cd hcan hPc V hV N hVF φ hφ hφF G hG0 hcomplete ψ hψ hconv hLip T'
     hT'0 hT' Nf _ _ _ _ _ _ hN Phi hprod ε C1 C2 hε A c hA hc
   obtain ⟨hcmono, hcex⟩ := depth_schedule_exists_gt hT
@@ -348,12 +349,12 @@ theorem eventually_forall_neckAlternative_of_window_product_structure
           ((H (f (ψ (σ m)))).stageMetric ((H (f (ψ (σ m)))).activeStage v) v)
           (B.point ((H (f (ψ (σ m)))).activeStage v) le_rfl
             ((H (f (ψ (σ m)))).activeStage_mono hvt)) ∧
-        ∃ W : SpatialCanonicalWitness
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness
             ((H (f (ψ (σ m)))).stageMetric ((H (f (ψ (σ m)))).activeStage v) v) ε C1 C2
             (B.point ((H (f (ψ (σ m)))).activeStage v) le_rfl
               ((H (f (ψ (σ m)))).activeStage_mono hvt)),
           W.capTubeHasNeckChart ε ∧
-          ∀ nk, W.alternative ≠ SpatialCanonicalAlternative.neck nk := by
+          ∀ nk, W.alternative ≠ Geometry.Neck.SpatialCanonicalAlternative.neck nk := by
     intro m
     have hm := hbad m
     push Not at hm
@@ -534,9 +535,9 @@ theorem eventually_forall_neckAlternative_of_window_product_structure
   set gv := (H (f (ψ (σ (ρ m))))).stageMetric ((H (f (ψ (σ (ρ m))))).activeStage (v (ρ m)))
     (v (ρ m)) with hgv
   set gs := scaleMetric (R (f (ψ (σ (ρ m))))) hRn gv with hgs
-  have hkey : ∀ W₀ : SpatialCanonicalWitness gv ε C1 C2 (fs j xW),
+  have hkey : ∀ W₀ : Geometry.Neck.SpatialCanonicalWitness gv ε C1 C2 (fs j xW),
       W₀.capTubeHasNeckChart ε →
-      (∀ nk, W₀.alternative ≠ SpatialCanonicalAlternative.neck nk) → False := by
+      (∀ nk, W₀.alternative ≠ Geometry.Neck.SpatialCanonicalAlternative.neck nk) → False := by
     intro W₀ hW₀ hWnot₀
     let Fm : V k → ((H (f (ψ (σ (ρ m))))).stage j.val).Carrier := fs j ∘ φ k (ψ (σ (ρ m))) hmN'
     have hFm : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Fm :=

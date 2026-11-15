@@ -27,11 +27,11 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 theorem highCurvatureFlowSequence_noncollapsed_of_pointed_convergence
     {T theta kappa : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
@@ -39,7 +39,7 @@ theorem highCurvatureFlowSequence_noncollapsed_of_pointed_convergence
     (hscalar : Tendsto (fun i => S.scalar (t i) (x i)) atTop atTop)
     (hkappa : 0 < kappa) (hbelow : SpatiallyKappaNoncollapsedBelowScale S kappa 1)
     (s : ℝ) (hs : s ≤ 0) (f : ℕ → ℕ) (hf : Tendsto f atTop atTop)
-    (P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel)
+    (P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel)
     (Psi : PointedRiemannianConvergenceMaps
       ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).atTime s) P f)
     (C : MetricConvergenceData Psi)

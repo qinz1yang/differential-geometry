@@ -19,10 +19,10 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Metric (cylinderAxialDiffeomorph)
 
 private theorem translated_spatial_neck_map
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {p q : M} {eps alpha a : ℝ}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {p q : M} {eps alpha a : ℝ}
     (nk : SpatialNeck g eps p) (out : SpatialNeck g alpha q)
-    (hmap : out.map = partialDiffeomorphTransMixed
+    (hmap : out.map = Metric.partialDiffeomorphTransMixed
       (cylinderAxialDiffeomorph (I := SphereModel) (M := Sphere 2) a 1 (by norm_num)).toPartialDiffeomorph
       nk.map) (z : Cylinder) : out.map z = nk.map (z.1, a + z.2) := by
   rw [hmap]
@@ -30,8 +30,8 @@ private theorem translated_spatial_neck_map
   rw [one_mul]
 
 private theorem spatial_neck_map_cast
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {p q : M} {eps : ℝ}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {p q : M} {eps : ℝ}
     (h : p = q) (nk : SpatialNeck g eps p) : (h ▸ nk).map = nk.map := by
   cases h
   rfl
@@ -42,8 +42,8 @@ theorem exists_spatial_neck_level_graph_tolerance_of_error (d : ℝ) (hd : 0 < d
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric ThreeSpaceModel M) (p₀ p₁ : M)
+          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁)
           (u₀ u₁ : Sphere 2) (a b : ℝ), |a| ≤ 4 → |b| ≤ 4 →
           nk₀.map (u₀, a) = nk₁.map (u₁, b) →
@@ -78,7 +78,7 @@ theorem exists_spatial_neck_level_graph_tolerance_of_error (d : ℝ) (hd : 0 < d
   obtain ⟨out₁, hc₁, hm₁⟩ := nk₁.exists_at_coordinate
     hasmall (show 13000 * eps ≤ alpha from le_rfl) u₁ hb
   let out₀' : SpatialNeck g alpha (nk₁.map (u₁, b)) := hmeet ▸ out₀
-  have hm₀' : out₀'.map = partialDiffeomorphTransMixed
+  have hm₀' : out₀'.map = Metric.partialDiffeomorphTransMixed
       (cylinderAxialDiffeomorph (I := SphereModel) (M := Sphere 2) a 1 (by norm_num)).toPartialDiffeomorph
       nk₀.map := by
     exact (spatial_neck_map_cast hmeet out₀).trans hm₀
@@ -112,8 +112,8 @@ theorem exists_spatial_neck_level_graph_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric ThreeSpaceModel M) (p₀ p₁ : M)
+          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁)
           (u₀ u₁ : Sphere 2) (a b : ℝ), |a| ≤ 4 → |b| ≤ 4 →
           nk₀.map (u₀, a) = nk₁.map (u₁, b) →

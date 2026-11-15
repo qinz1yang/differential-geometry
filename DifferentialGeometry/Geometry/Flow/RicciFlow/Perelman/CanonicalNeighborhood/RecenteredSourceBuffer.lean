@@ -31,7 +31,7 @@ theorem exists_uniform_recentered_backward_curvature_bound
               ∀ s ∈ Icc (-(X.depth i / 2)) 0, ∀ z : (X.term i).M,
                 (X.term i).S.scalar s z ≤ A →
                 Icc (s - δ) s ⊆ (X.interval i).carrier ∧
-                ∀ y v, metricDistance ((X.term i).S.base.metric s) z y ≤ r →
+                ∀ y v, Geometry.Metric.metricDistance ((X.term i).S.base.metric s) z y ≤ r →
                   v ∈ Icc (s - δ) s →
                   (X.term i).S.scalar v y ≤ C ∧
                     Real.sqrt (FlowMetricBall.rmNormSq (X.term i).S v y) ≤ C := by
@@ -79,12 +79,12 @@ theorem exists_uniform_recentered_backward_curvature_bound
   refine ⟨hsubset.trans hcarrier, ?_⟩
   intro y v hd hv
   let : PreconnectedSpace (X.term i).M := (X.connected i).toPreconnectedSpace
-  have hfin := DifferentialGeometry.riemannianEDistOf_ne_top (I := ThreeSpaceModel)
+  have hfin := DifferentialGeometry.riemannianEDistOf_ne_top (I := Topology.Manifold.ThreeSpaceModel)
     ((X.term i).S.base.metric s) z y
-  have hball : y ∈ riemannianClosedBallOf (I := ThreeSpaceModel)
+  have hball : y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel)
       ((X.term i).S.base.metric s) z (c / Real.sqrt L) :=
     (ENNReal.le_ofReal_iff_toReal_le hfin (div_pos hc (Real.sqrt_pos.mpr hL)).le).mpr
-      (by simpa only [metricDistance] using hd.trans hrle)
+      (by simpa only [Geometry.Metric.metricDistance] using hd.trans hrle)
   have hb := hbound y v ⟨hball, hsubset hv⟩
   have herr : (Phi (4 * X.scale i * L) + Phi 0) / X.scale i < 1 :=
     herror L ⟨by dsimp [L]; linarith [abs_nonneg ((X.term i).S.scalar s z)], hLle⟩

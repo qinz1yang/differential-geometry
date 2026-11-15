@@ -99,8 +99,8 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.cylinderReference_zero
   have hr : (DifferentialGeometry.Geometry.roundMetric
       (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner z.1 v.1 w.1 =
       inner ℝ
-        (show ThreeSpace from mfderiv SphereModel ThreeSpaceModel (fun y : Sphere 2 => (y : ThreeSpace)) z.1 v.1)
-        (show ThreeSpace from mfderiv SphereModel ThreeSpaceModel (fun y : Sphere 2 => (y : ThreeSpace)) z.1 w.1) := rfl
+        (show ThreeSpace from mfderiv SphereModel Topology.Manifold.ThreeSpaceModel (fun y : Sphere 2 => (y : ThreeSpace)) z.1 v.1)
+        (show ThreeSpace from mfderiv SphereModel Topology.Manifold.ThreeSpaceModel (fun y : Sphere 2 => (y : ThreeSpace)) z.1 w.1) := rfl
   rw [hr] at hD
   exact hD.symm
 
@@ -138,8 +138,8 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.cylinderReference_axia
 
 private theorem _root_.DifferentialGeometry.Geometry.Neck.spatialNeck_axial_embedding_deriv
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeSpaceModel ∞ M]
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {p : M} {eta eps : ℝ}
+    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {p : M} {eta eps : ℝ}
     (nk : SpatialNeck g eta p)
     (Phi : C(spatialNeckBuffer eps, M))
     (hPhi : ∀ z : spatialNeckBuffer eps,
@@ -148,8 +148,8 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.spatialNeck_axial_embe
       Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity) z.val ∈
         univ ×ˢ Ioo (-eta⁻¹) eta⁻¹)
     (w : spatialNeckBuffer eps) (v : TangentSpace SpatialNeckCylinderModel w) :
-    mfderiv SpatialNeckCylinderModel ThreeSpaceModel Phi w v =
-      mfderiv SpatialNeckCylinderModel ThreeSpaceModel nk.map
+    mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel Phi w v =
+      mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel nk.map
         (Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity) w.val)
         (mfderiv SpatialNeckCylinderModel SpatialNeckCylinderModel
           (Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity)) w.val v) := by
@@ -166,11 +166,11 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.spatialNeck_axial_embe
 
 private theorem _root_.DifferentialGeometry.Geometry.Neck.spatialNeck_normalized_error
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeSpaceModel ∞ M]
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {p : M} {eta eps : ℝ}
+    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {p : M} {eta eps : ℝ}
     (nk : SpatialNeck g eta p)
     (Phi : C(spatialNeckBuffer eps, M))
-    (hemb : Manifold.IsSmoothEmbedding SpatialNeckCylinderModel ThreeSpaceModel ∞ Phi)
+    (hemb : Manifold.IsSmoothEmbedding SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel ∞ Phi)
     (hPhi : ∀ z : spatialNeckBuffer eps,
       Phi z = nk.map (Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity) z.val))
     (hdomain : ∀ z : spatialNeckBuffer eps,
@@ -200,11 +200,11 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.spatialNeck_normalized
 
 private theorem _root_.DifferentialGeometry.Geometry.Neck.spatialNeck_normalized_derivNorm
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeSpaceModel ∞ M]
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {p : M} {eta eps : ℝ}
+    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {p : M} {eta eps : ℝ}
     (nk : SpatialNeck g eta p)
     (Phi : C(spatialNeckBuffer eps, M))
-    (hemb : Manifold.IsSmoothEmbedding SpatialNeckCylinderModel ThreeSpaceModel ∞ Phi)
+    (hemb : Manifold.IsSmoothEmbedding SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel ∞ Phi)
     (hPhi : ∀ z : spatialNeckBuffer eps,
       Phi z = nk.map (Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity) z.val))
     (hdomain : ∀ z : spatialNeckBuffer eps,
@@ -252,8 +252,8 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.spatialNeck_normalized
 theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatialNeckWitness_of_spatialNeck {eps : ℝ} (heps : 0 < eps) :
     ∃ eta₀ : ℝ, 0 < eta₀ ∧
       ∀ (M : Type*) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (g : SmoothRiemannianMetric ThreeSpaceModel M), RiemannianMetricComplete g →
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M), RiemannianMetricComplete g →
         ∀ (p : M) (eta : ℝ), eta ≤ eta₀ →
         ∀ nk : SpatialNeck g eta p,
         ∃ W : SpatialNeckWitness g nk.center p eps,
@@ -288,7 +288,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatialNeckWitness_of_s
       dsimp only [D, Geometry.Metric.Cylinder.cylinderAxialScale_apply] <;> nlinarith
   let P := D.toPartialDiffeomorph.trans nk.map
   have hUsource (z : U) : z.val ∈ P.source := ⟨mem_univ _, nk.domain (hdomain z)⟩
-  have hlocal : IsLocalDiffeomorph SpatialNeckCylinderModel ThreeSpaceModel ∞ (fun z : U => nk.map (D z.val)) :=
+  have hlocal : IsLocalDiffeomorph SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel ∞ (fun z : U => nk.map (D z.val)) :=
     isLocalDiffeomorph_restrict_open U (fun z => ⟨P, hUsource z, fun _ _ => rfl⟩)
   have hinj : Function.Injective (fun z : U => nk.map (D z.val)) := by
     intro z w hzw
@@ -296,7 +296,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatialNeckWitness_of_s
       (nk.domain (hdomain z)) (nk.domain (hdomain w)) hzw))
   have hemb := Topology.Manifold.localDiffeomorph_isSmoothEmbedding_of_injective hlocal hinj
   let Phi : C(U, M) := ⟨fun z => nk.map (D z.val), hemb.contMDiff.continuous⟩
-  have hemb' : Manifold.IsSmoothEmbedding SpatialNeckCylinderModel ThreeSpaceModel ∞ Phi := hemb
+  have hemb' : Manifold.IsSmoothEmbedding SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel ∞ Phi := hemb
   let G := spatialNeckNormalizedMetric g p nk.Q_pos (Phi := Phi) hemb'
   have hnorm (a : ℕ) (z : U) :=
     spatialNeck_normalized_derivNorm nk Phi hemb' (fun _ => rfl) hdomain a z
@@ -341,12 +341,12 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {g : SmoothRiemannianMetric ThreeSpaceModel M} {yStar : SpatialNeckSphere} {p : M} {eta eps : ℝ}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {yStar : SpatialNeckSphere} {p : M} {eta eps : ℝ}
 
 private theorem _root_.DifferentialGeometry.Geometry.Neck.spatialNeckWitness_partialDiffeomorph
     (W : SpatialNeckWitness g yStar p eta) :
-    ∃ F : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞,
+    ∃ F : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞,
       F.source = spatialNeckBuffer eta ∧
       ∀ z : spatialNeckBuffer eta, F z.val = W.embedding z := by
   let U := spatialNeckBuffer eta
@@ -358,7 +358,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.spatialNeckWitness_par
       (by simp [Module.finrank_prod, ThreeSpace])
   have hVne : Nonempty V := ⟨C (spatialNeckCentralPoint eta W.epsilon_pos yStar)⟩
   let iU := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph Geometry.Neck.CylinderModel U hUne
-  let iV := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph ThreeSpaceModel V hVne
+  let iV := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph Topology.Manifold.ThreeSpaceModel V hVne
   let F := (iU.symm.trans C.toPartialDiffeomorph).trans iV
   have hsource : F.source = U := by
     ext x
@@ -391,12 +391,12 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.cylinderReference_zero
 
 private theorem _root_.DifferentialGeometry.Geometry.Neck.spatialNeckWitness_embedding_deriv
     (W : SpatialNeckWitness g yStar p eta)
-    (F : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)
+    (F : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞)
     (hsource : F.source = spatialNeckBuffer eta)
     (hmap : ∀ z : spatialNeckBuffer eta, F z.val = W.embedding z)
     (x : spatialNeckBuffer eta) (v : TangentSpace SpatialNeckCylinderModel x) :
-    mfderiv SpatialNeckCylinderModel ThreeSpaceModel W.embedding x v =
-      mfderiv SpatialNeckCylinderModel ThreeSpaceModel F x.val v := by
+    mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel W.embedding x v =
+      mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel F x.val v := by
   have hfun : (F ∘ (Subtype.val : spatialNeckBuffer eta → Cylinder)) = W.embedding := funext hmap
   have hF := F.mdifferentiableAt (by simp) (by rw [hsource]; exact x.property)
   have hval : MDifferentiableAt SpatialNeckCylinderModel SpatialNeckCylinderModel
@@ -466,7 +466,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.spatialNeckWitness_inv
 
 private theorem _root_.DifferentialGeometry.Geometry.Neck.spatialNeckWitness_inverse_tensor
     (W : SpatialNeckWitness g yStar p eta)
-    (F : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)
+    (F : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞)
     (hsource : F.source = spatialNeckBuffer eta)
     (hmap : ∀ z : spatialNeckBuffer eta, F z.val = W.embedding z)
     (Eext : Tensor0SField (I := Geometry.Neck.CylinderModel) (M := Cylinder) (n := ∞) 2)
@@ -484,9 +484,9 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.spatialNeckWitness_inv
       metricTensorField (Geometry.Neck.cylinderReferenceMetric 0)) z v =
       (scaleMetric (metricScalarAt g p) W.scalar_pos g).inner
         (((Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity)).toPartialDiffeomorph.trans F) z)
-        (mfderiv SpatialNeckCylinderModel ThreeSpaceModel
+        (mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel
           ((Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity)).toPartialDiffeomorph.trans F) z (v 0))
-        (mfderiv SpatialNeckCylinderModel ThreeSpaceModel
+        (mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel
           ((Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity)).toPartialDiffeomorph.trans F) z (v 1)) := by
   let D := Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity)
   let Phi := D.toPartialDiffeomorph.trans F
@@ -494,8 +494,8 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.spatialNeckWitness_inv
   have hF := F.mdifferentiableAt (by simp) (by rw [hsource]; exact x.property)
   have hD := D.mdifferentiable (by simp) z
   have hcomp (w : TangentSpace SpatialNeckCylinderModel z) :
-      mfderiv SpatialNeckCylinderModel ThreeSpaceModel Phi z w =
-        mfderiv SpatialNeckCylinderModel ThreeSpaceModel F (D z)
+      mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel Phi z w =
+        mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel F (D z)
           (mfderiv SpatialNeckCylinderModel SpatialNeckCylinderModel D z w) :=
     mfderiv_comp_apply z hF hD w
   have hnormalized := W.normalized_inner x
@@ -512,8 +512,8 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.spatialNeckWitness_inv
   change 2 * Geometry.Metric.Convergence.pullbackTensor02FieldCross D Eext z v +
     (Geometry.Neck.cylinderReferenceMetric 0).inner z (v 0) (v 1) =
     (scaleMetric (metricScalarAt g p) W.scalar_pos g).inner (Phi z)
-      (mfderiv SpatialNeckCylinderModel ThreeSpaceModel Phi z (v 0))
-      (mfderiv SpatialNeckCylinderModel ThreeSpaceModel Phi z (v 1))
+      (mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel Phi z (v 0))
+      (mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel Phi z (v 1))
   rw [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply]
   erw [hEext x hz (fun j => mfderiv SpatialNeckCylinderModel SpatialNeckCylinderModel D z (v j))]
   change 2 * (W.normalizedMetric.inner x
@@ -621,7 +621,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SpatialNec
         mul_le_mul_of_nonneg_left hmetric.le (by positivity)
       _ ≤ eta := (mul_le_mul_of_nonneg_right hsqrt W.epsilon_pos.le).trans_eq (one_mul eta)
       _ ≤ eps := heta
-  let cmp : MetricComparisonOn (fun _ => Geometry.Neck.cylinderReferenceMetric 0)
+  let cmp : Geometry.Metric.Comparison.MetricComparisonOn (fun _ => Geometry.Neck.cylinderReferenceMetric 0)
       (fun _ => scaleMetric (metricScalarAt g p) W.scalar_pos g) Phi A {0}
       (Nat.ceil eps⁻¹) eps :=
     { pullback := fun _ => P

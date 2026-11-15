@@ -32,7 +32,7 @@ private theorem PreparedSpatialStepRetention.exists_spatialWitness_at_own_thresh
     (y : (W.oldNative.toHistory.stageAt t).Carrier)
     (hR : L.prepared.Qall < metricScalarAt
       (W.oldNative.toHistory.stageMetric (W.oldNative.toHistory.activeStage t) t) y) :
-    ∃ V : SpatialCanonicalWitness
+    ∃ V : Geometry.Neck.SpatialCanonicalWitness
       (W.oldNative.toHistory.stageMetric (W.oldNative.toHistory.activeStage t) t)
       C.epsilon (max C.C1s C.Cbirth) (max C.C2s (max C.Cbirth (C.Cgrad : ℝ))) y,
       V.capTubeHasNeckChart C.epsilon := by
@@ -80,7 +80,7 @@ private theorem PreparedSpatialStepRetention.exists_spatialWitness_at_own_thresh
       change L.prepared.qs < metricScalarAt (G.flow.base.metric t) y
       rw [hmetric t]
       exact hqsBirth.trans_lt (hBirthAll.trans_lt hR)
-    have hsource : ∃ V : SpatialCanonicalWitness
+    have hsource : ∃ V : Geometry.Neck.SpatialCanonicalWitness
         (K.toHistory.stageMetric (K.toHistory.activeStage t) t) C.epsilon C.C1s C.C2s y,
         V.capTubeHasNeckChart C.epsilon := by
       rw [← hmetric t]

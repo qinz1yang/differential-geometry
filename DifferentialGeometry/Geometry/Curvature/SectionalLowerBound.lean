@@ -12,7 +12,7 @@ open scoped Topology Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (ThreeSpaceModel)
+open DifferentialGeometry.Topology.Manifold (ThreeSpaceModel)
 open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
 
 universe u

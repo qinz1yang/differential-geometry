@@ -117,7 +117,7 @@ theorem observation_canonical (n : ℕ)
     (hx : ((S.observation n).parameters.neckRadius t ^ 2)⁻¹ < metricScalarAt
       ((S.observation n).history.toHistory.stageMetric
         ((S.observation n).history.toHistory.activeStage t) t) x) :
-    ∃ W : SpatialCanonicalWitness
+    ∃ W : Geometry.Neck.SpatialCanonicalWitness
       ((S.observation n).history.toHistory.stageMetric
         ((S.observation n).history.toHistory.activeStage t) t)
       C.epsilon (max C.C1s C.Cbirth) (max C.C2s (max C.Cbirth (C.Cgrad : ℝ))) x,

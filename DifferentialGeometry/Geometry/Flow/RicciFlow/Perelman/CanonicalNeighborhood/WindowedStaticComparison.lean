@@ -24,8 +24,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
 
 private theorem static_rescaling_weight_bound {K q c delta : ℝ} (hK : 1 ≤ K)
     (hq : K⁻¹ ≤ q) (hc0 : 0 ≤ c) (hc : c ≤ 2 * K) (hdelta : 0 ≤ delta)
@@ -71,7 +71,7 @@ theorem WindowedModelWitness.exists_source_scalar_normalized_spatial_comparison_
           243 * K * (1 + 3 * K) * delta ∧
       (2 * K)⁻¹ * S.scalar t x ≤ S.scalar t (W.embedding y) ∧
       S.scalar t (W.embedding y) ≤ (2 * K) * S.scalar t x ∧
-      Nonempty (MetricComparisonOn
+      Nonempty (Geometry.Metric.Comparison.MetricComparisonOn
         (fun _ => scaleMetric (W.model.S.scalar 0 y) hq0 (W.model.S.base.metric 0))
         (fun _ => scaleMetric (S.scalar t (W.embedding y)) hR (S.base.metric t)) W.embedding
         (riemannianClosedBallOf (W.model.S.base.metric 0)
@@ -140,7 +140,7 @@ theorem WindowedModelWitness.exists_source_scalar_normalized_spatial_comparison_
     (mul_pos (inv_pos.mpr (mul_pos (by norm_num) hK0)) W.scalar_pos).trans_le hsource.1
   have hc : 0 < c := div_pos hR W.scalar_pos
   have hcupper : c ≤ 2 * K := (div_le_iff₀ W.scalar_pos).mpr hsource.2
-  let C := Geometry.Metric.MetricComparisonOn.mono W.comparison (subset_refl _) hn le_rfl
+  let C := Geometry.Metric.Comparison.MetricComparisonOn.mono W.comparison (subset_refl _) hn le_rfl
   let C' := C.staticRescale
     (delta := (2 * K * K ^ (n + 2) + 243 * (1 + 3 * K) * K * Real.sqrt 3) * delta)
     ht0 (W.model.S.scalar 0 y) c hq0 hc
@@ -169,7 +169,7 @@ theorem WindowedModelWitness.exists_source_scalar_normalized_spatial_comparison
     {y : W.model.M} (hy : y ∈ K.domain.carrier)
     (n : ℕ) (hn : n ≤ modelOrder delta) :
     ∃ hq : 0 < W.model.S.scalar 0 y, ∃ hR : 0 < S.scalar t (W.embedding y),
-      Nonempty (MetricComparisonOn
+      Nonempty (Geometry.Metric.Comparison.MetricComparisonOn
         (fun _ => scaleMetric (W.model.S.scalar 0 y) hq (W.model.S.base.metric 0))
         (fun _ => scaleMetric (S.scalar t (W.embedding y)) hR (S.base.metric t)) W.embedding
         (riemannianClosedBallOf (W.model.S.base.metric 0)
@@ -213,8 +213,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [PreconnectedSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [PreconnectedSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
 
 theorem WindowedModelWitness.scalar_le_of_bounded_model
     {delta kappa K rho : ℝ} {x z : M} {t : ℝ}

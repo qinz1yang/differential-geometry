@@ -23,14 +23,14 @@ universe u
 theorem exists_common_buffer_constant_of_cap_collar
     (A C : ℝ) (hC : 1 ≤ C) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-      (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
+      [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+      (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
       (eps alpha H : ℝ) (p v : M) (t : ℝ) (K : CanonicalWitness S eps A C p t),
       eps < alpha → ∀ cap : LocalCap S eps p t K.domain.carrier,
       (∃ depth, K.alternative = CanonicalAlternative.cap cap depth) →
       ∀ neck : StrongNeck S alpha v t, v ∈ cap.tube →
       (∀ y ∈ neck.map '' (univ ×ˢ ({0} : Set ℝ)),
-        H / Real.sqrt (S.scalar t p) ≤ metricDistance (S.base.metric t) p y) →
+        H / Real.sqrt (S.scalar t p) ≤ Geometry.Metric.metricDistance (S.base.metric t) p y) →
       ∃ out : BufferedCanonical S alpha B H p t,
         out.tolerance = eps ∧ out.witness.domain.carrier = K.domain.carrier ∧ out.witness.radius = K.radius ∧
         ∃ cap' depth, out.witness.alternative = CanonicalAlternative.cap cap' depth ∧ HEq cap' cap := by
@@ -66,7 +66,7 @@ theorem exists_common_buffer_constant_of_cap_collar
     exact ⟨hz.1, by rw [hz0]; norm_num⟩
   have hdiam' (y : M) (hy : y ∈ neck.map '' (univ ×ˢ ({0} : Set ℝ)))
       (z : M) (hz : z ∈ neck.map '' (univ ×ˢ ({0} : Set ℝ))) :
-      metricDistance (S.base.metric t) y z ≤ (max A C0 + 1) / Real.sqrt (S.scalar t p) := by
+      Geometry.Metric.metricDistance (S.base.metric t) y z ≤ (max A C0 + 1) / Real.sqrt (S.scalar t p) := by
     have hh := hdiam M D S alpha v t neck y (hcentral hy) z (hcentral hz)
     have hratio : Cd / Real.sqrt (S.scalar t v) ≤ (Cd * Real.sqrt C) / Real.sqrt (S.scalar t p) := by
       apply (div_le_div_iff₀ (Real.sqrt_pos.mpr neck.Q_pos) (Real.sqrt_pos.mpr K.Q_pos)).mpr
@@ -130,8 +130,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
   {eps A C alpha H : ℝ} {p v : M} {t : ℝ}
 
 theorem CanonicalWitness.exists_bufferedCanonical_of_cap_collar
@@ -140,7 +140,7 @@ theorem CanonicalWitness.exists_bufferedCanonical_of_cap_collar
     (hcap : ∃ depth, K.alternative = CanonicalAlternative.cap cap depth)
     (neck : StrongNeck S alpha v t) (hv : v ∈ cap.tube)
     (hfar : ∀ y ∈ neck.map '' (univ ×ˢ ({0} : Set ℝ)),
-      H / Real.sqrt (S.scalar t p) ≤ metricDistance (S.base.metric t) p y) :
+      H / Real.sqrt (S.scalar t p) ≤ Geometry.Metric.metricDistance (S.base.metric t) p y) :
     ∃ C' : ℝ, 1 ≤ C' ∧ ∃ B : BufferedCanonical S alpha C' H p t,
       B.tolerance = eps ∧ B.witness.domain.carrier = K.domain.carrier ∧ B.witness.radius = K.radius ∧
       ∃ cap' depth, B.witness.alternative = CanonicalAlternative.cap cap' depth ∧ HEq cap' cap := by

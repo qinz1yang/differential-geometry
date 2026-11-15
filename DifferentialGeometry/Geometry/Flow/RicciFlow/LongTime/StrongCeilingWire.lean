@@ -42,10 +42,10 @@ theorem hfull_of_chain {pBase : CutoffParameters} {C : ClosedBirthConstants}
     (hdiag : ∀ t : ℝ, 0 ≤ t → q.neckRadius t = (chainDiagonal S).neckRadius t) :
     ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier, (q.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x →
-      ∃ W : SpatialCanonicalWitness s.metric C.epsilon (surgeryFirstCeiling.{u} C)
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness s.metric C.epsilon (surgeryFirstCeiling.{u} C)
           (surgerySecondCeiling.{u} C) x,
         W.capTubeHasNeckChart C.epsilon ∧
-        ∀ nk, W.alternative = SpatialCanonicalAlternative.neck nk →
+        ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
           ∃ (s' : ℝ)
             (G : s.stage.IncomingSlab (s.history.time (Fin.last s.history.eventCount)) s'),
             (∀ τ ∈ Icc (s.history.time (Fin.last s.history.eventCount)) s.time,

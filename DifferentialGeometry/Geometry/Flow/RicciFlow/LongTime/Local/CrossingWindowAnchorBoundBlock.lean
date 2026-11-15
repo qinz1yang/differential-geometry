@@ -72,7 +72,7 @@ theorem exists_eventually_neckAlternatives_or_isCompact_of_survivor_blocks_of_de
           ((Hs n).activeStage_mono hvt) x,
           qs n < metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage v) v)
             (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) →
-          ∃ Wt : SpatialCanonicalWitness ((Hs n).stageMetric ((Hs n).activeStage v) v) eps C1 C2
+          ∃ Wt : Geometry.Neck.SpatialCanonicalWitness ((Hs n).stageMetric ((Hs n).activeStage v) v) eps C1 C2
               (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)),
             Wt.capTubeHasNeckChart eps) →
       (∀ n s, s ≤ 0 → s ∉ E n → (ts n : ℝ) + s / R n < ts n ∧
@@ -81,8 +81,8 @@ theorem exists_eventually_neckAlternatives_or_isCompact_of_survivor_blocks_of_de
         (z : ((Hs n).stageAt (ts n)).Carrier) ∈ riemannianClosedBallOf (scaleMetric (R n) (hR n)
           ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n))) (ys n) ((k + 1 : ℕ) : ℝ) →
         qW < metricScalarAt (h k n s) z →
-        Nonempty (SpatialNeck (h k n s) eps z) ∨
-          (∃ w : W k n, Nonempty (SpatialNeck (h k n s) eps w) ∧
+        Nonempty (Geometry.Neck.SpatialNeck (h k n s) eps z) ∨
+          (∃ w : W k n, Nonempty (Geometry.Neck.SpatialNeck (h k n s) eps w) ∧
             metricScalarAt (h k n s) z ≤ C * metricScalarAt (h k n s) w ∧
             metricScalarAt (h k n s) w ≤ C * metricScalarAt (h k n s) z ∧
             riemannianEDistOf (h k n s) z w <
@@ -124,7 +124,7 @@ theorem exists_eventually_neckAlternatives_or_isCompact_of_survivor_blocks_of_de
         qs n < metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage v) v)
           (fs ⟨(Hs n).activeStage v, (Hs n).activeStage_mono hav,
             (Hs n).activeStage_mono hvt⟩ z') →
-        ∃ Wt : SpatialCanonicalWitness ((Hs n).stageMetric ((Hs n).activeStage v) v) eps C1 C2
+        ∃ Wt : Geometry.Neck.SpatialCanonicalWitness ((Hs n).stageMetric ((Hs n).activeStage v) v) eps C1 C2
             (fs ⟨(Hs n).activeStage v, (Hs n).activeStage_mono hav,
               (Hs n).activeStage_mono hvt⟩ z'),
           Wt.capTubeHasNeckChart eps := by

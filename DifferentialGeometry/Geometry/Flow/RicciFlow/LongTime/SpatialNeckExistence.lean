@@ -32,9 +32,9 @@ theorem exists_spatialNeck_on_high_segment
     (hleft : metricScalarAt g (γ a) = Q)
     (hright : 2 * C2 ^ 2 * Q < metricScalarAt g (γ b))
     (hW : ∀ v ∈ Icc a b, Q ≤ metricScalarAt g (γ v) →
-      ∃ W : SpatialCanonicalWitness g ε C1 C2 (γ v), W.capTubeHasNeckChart ε) :
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 (γ v), W.capTubeHasNeckChart ε) :
     ∃ m ∈ Ioo a b, metricScalarAt g (γ m) = 2 * C2 * Q ∧
-      Nonempty (SpatialNeck g α (γ m)) ∧
+      Nonempty (Geometry.Neck.SpatialNeck g α (γ m)) ∧
       ∀ v ∈ Ioc m b, 2 * C2 * Q < metricScalarAt g (γ v) := by
   have hCQ : 0 < C2 * Q := mul_pos (zero_lt_one.trans_le hC2) hQ
   have hQQ : Q ≤ C2 * Q := by nlinarith [mul_le_mul_of_nonneg_right hC2 hQ.le]
@@ -47,7 +47,7 @@ theorem exists_spatialNeck_on_high_segment
   obtain ⟨m, hm, hRm, _, _, htail⟩ :=
     Analysis.Order.exists_last_threshold hf hab (by simpa only [hleft] using hmid) htop
   obtain ⟨W, hchart⟩ := hW m ⟨hm.1.le, hm.2.le⟩ (by rw [hRm]; exact hmid.le)
-  have hneck : Nonempty (SpatialNeck g α (γ m)) :=
+  have hneck : Nonempty (Geometry.Neck.SpatialNeck g α (γ m)) :=
     W.nonempty_spatialNeck_of_minimizing_segment hchart hα hε hm.1 hm.2 hmin rfl
       (by rw [hleft, hRm]; linarith)
       (by rw [hRm]; nlinarith)
@@ -65,9 +65,9 @@ theorem exists_spatialNeck_in_seed_ball
     (hseed : metricScalarAt g (γ 0) < Q)
     (hhigh : 2 * C2 ^ 2 * Q < metricScalarAt g (γ L))
     (hW : ∀ x ∈ riemannianBallOf g (γ 0) ρ, Q ≤ metricScalarAt g x →
-      ∃ W : SpatialCanonicalWitness g ε C1 C2 x, W.capTubeHasNeckChart ε) :
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 x, W.capTubeHasNeckChart ε) :
     ∃ m ∈ Ioo (0 : ℝ) L, γ m ∈ riemannianBallOf g (γ 0) ρ ∧
-      metricScalarAt g (γ m) = 2 * C2 * Q ∧ Nonempty (SpatialNeck g α (γ m)) ∧
+      metricScalarAt g (γ m) = 2 * C2 * Q ∧ Nonempty (Geometry.Neck.SpatialNeck g α (γ m)) ∧
       ∀ v ∈ Ioc m L, 2 * C2 * Q < metricScalarAt g (γ v) := by
   have hC2sq : 1 ≤ C2 ^ 2 := one_le_pow₀ hC2
   have hhighQ : Q < metricScalarAt g (γ L) := by

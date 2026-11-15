@@ -216,7 +216,7 @@ theorem kLim_iff_kLimExceptFlatness_and_notFlat {D : RealTimeInterval}
 
 theorem euclideanFlatFlow_kLimExceptFlatness {kappa : ℝ} (hkappa : 0 < kappa)
     (hvolume : ENNReal.ofReal kappa ≤ DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3) :
-    KLimExceptFlatness.{0, 0, 0} (I := ThreeSpaceModel) kappa euclideanFlatFlow := by
+    KLimExceptFlatness.{0, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) kappa euclideanFlatFlow := by
   refine ⟨?_, hkappa, rfl, rfl, inferInstance, ?_, ?_, ?_, ?_⟩
   · norm_num [finrank_euclideanSpace, Fintype.card_fin]
   · exact fun _t _ht => (euclideanMetric_complete (E := ThreeSpace)).complete
@@ -225,7 +225,7 @@ theorem euclideanFlatFlow_kLimExceptFlatness {kappa : ℝ} (hkappa : 0 < kappa)
   · exact fun t ht x V => euclideanFlatFlow_traceHarnack t ht x V
 
 theorem euclideanFlatFlow_seedTerminalUnitVolume :
-    seedTerminalUnitVolume (I := ThreeSpaceModel) euclideanFlatFlow = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 := by
+    seedTerminalUnitVolume (I := Topology.Manifold.ThreeSpaceModel) euclideanFlatFlow = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 := by
   rw [seedTerminalUnitVolume, euclideanFlatFlow_metric]
   rw [euclideanMetric_ball_volume (0 : ThreeSpace) (r := 1) one_pos]
   simp
@@ -264,14 +264,14 @@ theorem kLimTerminalDerivativeBound_of_seedAncientLimit_and_almostAncientCollaps
 
 theorem boundedAtDistanceShell_of_seedAncientLimit_and_almostAncientCollapse_and_blowupBridge
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hseed : KLimSeedAncientLimit.{u, 0, 0} (I := ThreeSpaceModel) kappa)
-    (hcollapse : KLimAlmostAncientCollapse.{u, 0, 0} (I := ThreeSpaceModel) kappa)
+    (hseed : KLimSeedAncientLimit.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) kappa)
+    (hcollapse : KLimAlmostAncientCollapse.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) kappa)
     (hbridge : KLimBlowupLimitBridge.{u} kappa sigma Phi) :
     BoundedAtDistanceShell.{u} kappa sigma Phi :=
   boundedAtDistanceShell_of_terminalDerivativeBoundShell
     (exists_terminalDerivativeBounds_of_kLimTerminalDerivativeBound_and_blowupBridge
       (kLimTerminalDerivativeBound_of_seedAncientLimit_and_almostAncientCollapse
-        (I := ThreeSpaceModel) (by simp [ThreeSpace]) hseed hcollapse) hbridge)
+        (I := Topology.Manifold.ThreeSpaceModel) (by simp [ThreeSpace]) hseed hcollapse) hbridge)
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
@@ -281,7 +281,7 @@ universe u
 
 theorem boundedAtDistanceShell_of_modelCurvatureBoundNearBase_and_noSubsequenceCurvatureEscape
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa)
+    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} Topology.Manifold.ThreeSpaceModel kappa)
     (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hescape : NoSubsequenceCurvatureEscapeShell.{u} kappa sigma Phi) :
     BoundedAtDistanceShell.{u} kappa sigma Phi := by

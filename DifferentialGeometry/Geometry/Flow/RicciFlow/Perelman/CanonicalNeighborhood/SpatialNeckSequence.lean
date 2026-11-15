@@ -21,7 +21,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
 
 private theorem sqrt_le_two_mul_sqrt_of_le_four_mul {x y : ℝ}
     (hx : 0 ≤ x) (hy : 0 ≤ y) (hxy : x ≤ 4 * y) :
@@ -132,7 +132,7 @@ private theorem six_fifths_mul_step_sum (e x y : ℝ) :
   ring
 
 theorem exists_spatialNeck_sequence_along_isometric_curve
-    (g : SmoothRiemannianMetric ThreeSpaceModel M) {a b eps : ℝ} (hab : a < b)
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) {a b eps : ℝ} (hab : a < b)
     (hsmall : eps < 1 / 1000000)
     (gamma : C(Ico a b, M))
     (hgamma : ∀ s t, riemannianEDistOf g (gamma s) (gamma t) = edist s t)
@@ -153,7 +153,7 @@ theorem exists_spatialNeck_sequence_along_isometric_curve
       Pairwise (fun i j => Disjoint ((nk i).map '' (univ ×ˢ ({0} : Set ℝ)))
         ((nk j).map '' (univ ×ˢ ({0} : Set ℝ)))) ∧
       ∃ eta : ℕ → Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
-        ∃ Ψ : ℕ → PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞,
+        ∃ Ψ : ℕ → PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞,
           (∀ n, (univ ×ˢ Icc (0 : ℝ) 1 ⊆ (Ψ n).source) ∧
             (∀ p, Ψ n (p, 0) = (nk n).map (p, 0)) ∧
             (∀ p, Ψ n (p, 1) = (nk (n + 1)).map (eta n p, 0)) ∧
@@ -246,7 +246,7 @@ theorem exists_spatialNeck_sequence_along_isometric_curve
       (eps⁻¹ / 40) / Real.sqrt (metricScalarAt g (gamma (s n))) at hh
     linarith only [hh]
   · intro n
-    exact DifferentialGeometry.Geometry.SpatialNeck.exists_graph_in_nearby_neck
+    exact SpatialNeck.exists_graph_in_nearby_neck
       (nk n) (nk (n + 1)) hsmall
       (hcover n (s (n + 1)) (hmono.monotone (Nat.le_succ n)) le_rfl)
       (by have hi := inv_pos.mpr heps; constructor <;> linarith only [hi])
@@ -255,7 +255,7 @@ theorem exists_spatialNeck_sequence_along_isometric_curve
     · exact hdisjoint i j hlt
     · exact (hdisjoint j i hgt).symm
   · have hannuli : ∀ n, ∃ eta : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
-        ∃ Ψ : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞,
+        ∃ Ψ : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞,
           (univ ×ˢ Icc (0 : ℝ) 1 ⊆ Ψ.source) ∧
           (∀ p, Ψ (p, 0) = (nk n).map (p, 0)) ∧
           (∀ p, Ψ (p, 1) = (nk (n + 1)).map (eta p, 0)) ∧

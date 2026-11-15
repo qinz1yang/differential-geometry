@@ -32,7 +32,7 @@ private theorem TerminalLimitMetric.exists_compact_containing_spatial_neck_windo
         ∀ U : Set P.Carrier,
           (∀ y ∈ U, G.flow.scalar t y ≤ C2 * G.flow.scalar t x.val) →
           U ⊆ Subtype.val '' K ∧
-          ∀ v ∈ U, ∀ nk : SpatialNeck (G.flow.base.metric t) eps v,
+          ∀ v ∈ U, ∀ nk : Geometry.Neck.SpatialNeck (G.flow.base.metric t) eps v,
             nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ⊆ Subtype.val '' K := by
   let B := (1 + 4323 * eps) * (C2 * (|metricScalarAt L.metric x| + 1))
   obtain ⟨K₀, hK₀, hKreg, d, hd, hcapture⟩ :=
@@ -85,7 +85,7 @@ theorem TerminalLimitMetric.exists_compact_containing_spatial_neck_windows
         ∀ U : Set P.Carrier,
           (∀ y ∈ U, G.flow.scalar t y ≤ C2 * G.flow.scalar t x.val) →
           U ⊆ Subtype.val '' K ∧
-          ∀ v ∈ U, ∀ nk : SpatialNeck (G.flow.base.metric t) eps v,
+          ∀ v ∈ U, ∀ nk : Geometry.Neck.SpatialNeck (G.flow.base.metric t) eps v,
             nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ⊆ Subtype.val '' K := by
   obtain ⟨Phi, hPhi, hpinch⟩ :=
     exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
@@ -264,7 +264,7 @@ theorem TerminalLimitMetric.eventually_ball_subset_cap_core_of_compact_capture
     (cap : ∀ n, LocalCap G.flow eps x.val (τ n) (U n))
     (depth : ∀ n, ∀ y ∈ (cap n).tube,
       10000 / Real.sqrt (G.flow.scalar (τ n) x.val) ≤
-        metricDistance (G.flow.base.metric (τ n)) x.val y)
+        Geometry.Metric.metricDistance (G.flow.base.metric (τ n)) x.val y)
     {K : Set G.terminalRegularOpen} (hK : IsCompact K)
     (hcapture : ∀ᶠ n in atTop, (cap n).core.carrier ⊆ Subtype.val '' K) :
     ∀ᶠ n in atTop,
@@ -336,7 +336,7 @@ theorem TerminalLimitMetric.eventually_ball_subset_canonical_cap_core
     (cap : ∀ n, LocalCap G.flow eps x.val (τ n) (W n).domain.carrier)
     (depth : ∀ n, ∀ y ∈ (cap n).tube,
       10000 / Real.sqrt (G.flow.scalar (τ n) x.val) ≤
-        metricDistance (G.flow.base.metric (τ n)) x.val y) :
+        Geometry.Metric.metricDistance (G.flow.base.metric (τ n)) x.val y) :
     ∀ᶠ n in atTop,
       riemannianBallOf L.metric x (1000 / Real.sqrt (metricScalarAt L.metric x)) ⊆
         Subtype.val ⁻¹' interior (cap n).core.carrier := by

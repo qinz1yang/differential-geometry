@@ -48,7 +48,7 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_of_not_capWindow
       ∀ w ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
         (Rad / Real.sqrt ((G n).flow.scalar (t n) (y n))), w ∈ U n)
     (hW : ∀ᶠ n in atTop, ∀ x ∈ U n, q n < (G n).flow.scalar (t n) x →
-      ∃ W : SpatialCanonicalWitness ((G n).flow.base.metric (t n)) ε C1 C2 x,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((G n).flow.base.metric (t n)) ε C1 C2 x,
         W.capTubeHasNeckChart ε)
     (hslabs : ∀ᶠ n in atTop, ∀ j : Fin (H n).eventCount,
       ∀ (first : Fin ((H n).eventCount + 1)) (hf : first ≤ j.castSucc),
@@ -142,7 +142,7 @@ theorem RetainedCoreHistory.exists_uniform_scalar_bound_at_distance_of_terminal_
       ∀ w ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
         (Rad / Real.sqrt ((G n).flow.scalar (t n) (y n))), w ∈ U n)
     (hW : ∀ᶠ n in atTop, ∀ x ∈ U n, 2 * qcan n < (G n).flow.scalar (t n) x →
-      ∃ W : SpatialCanonicalWitness ((G n).flow.base.metric (t n)) ε C1 C2 x,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((G n).flow.base.metric (t n)) ε C1 C2 x,
         W.capTubeHasNeckChart ε)
     (hgrad : ∀ᶠ n in atTop, ∀ x ∈ U n,
       ∀ v ∈ Ioo ((H n).time (Fin.last (H n).eventCount)) (t n),

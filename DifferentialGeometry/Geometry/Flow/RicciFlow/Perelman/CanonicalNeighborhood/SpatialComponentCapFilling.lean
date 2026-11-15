@@ -16,16 +16,16 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
 
 variable [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
   {eps epsc C1 C2 t : ℝ} {y : M}
 
 open scoped Classical in
 theorem exists_cap_filling_on_finite_spatial_neck_frontier_of_componentwise_mul_scalar_lt
     {ι : Type*} (alive : Finset ι) (point : ι → M)
-    (neck : ∀ i, SpatialNeck (S.base.metric t) eps (point i)) (level : ι → ℝ)
+    (neck : ∀ i, Geometry.Neck.SpatialNeck (S.base.metric t) eps (point i)) (level : ι → ℝ)
     (hlevel : ∀ i ∈ alive, |level i| ≤ 4)
     (hpair : (alive : Set ι).Pairwise (fun i j =>
       Disjoint (range (fun q : Sphere 2 => (neck i).map (q, level i)))
@@ -35,7 +35,7 @@ theorem exists_cap_filling_on_finite_spatial_neck_frontier_of_componentwise_mul_
     (witness : CanonicalWitness S epsc C1 C2 y t)
     (cap : LocalCap S epsc y t witness.domain.carrier)
     (hdepth : ∀ z ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t y) ≤ metricDistance (S.base.metric t) y z)
+      10000 / Real.sqrt (S.scalar t y) ≤ Geometry.Metric.metricDistance (S.base.metric t) y z)
     {W : Set M} (hWcompact : IsCompact W) (hW : closure (interior W) = W)
     (hfront : frontier W = ⋃ j ∈ alive, range (fun z : Sphere 2 => (neck j).map (z, level j)))
     (hanchor : ∀ x ∈ interior W, ∃ a ∈ connectedComponentIn (interior W) x,
@@ -50,7 +50,7 @@ theorem exists_cap_filling_on_finite_spatial_neck_frontier_of_componentwise_mul_
       (∀ z ∈ K, C2⁻¹ * S.scalar t y ≤ S.scalar t z ∧ S.scalar t z ≤ C2 * S.scalar t y) ∧
       ∀ z ∈ K, connectedComponentIn (interior W)ᶜ z = K := by
   obtain ⟨K, hK, hKr, hKin, hKf, hinter, hWK, hregular, hnewfront, hfill, hcomponent, _, _⟩ :=
-    exists_cap_filling_on_finite_spatial_neck_frontier_of_componentwise_avoidance
+    Geometry.Neck.exists_cap_filling_on_finite_spatial_neck_frontier_of_componentwise_avoidance
       alive point neck level hlevel hpair i hi cap.coreModel
       (by
         rintro z ⟨v, rfl⟩

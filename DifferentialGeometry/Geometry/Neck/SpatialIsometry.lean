@@ -19,22 +19,22 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 variable {M N : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N] [T2Space N]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N] [T2Space N]
 
 theorem SpatialNeck.exists_image_of_local_isometry
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {h : SmoothRiemannianMetric ThreeSpaceModel N}
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {h : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N}
     {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
-    (f : M → N) (hf : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ f) (hinj : Injective f)
-    (hmetric : ∀ (x : M) (v w : TangentSpace ThreeSpaceModel x),
-      g.inner x v w = h.inner (f x) (mfderiv ThreeSpaceModel ThreeSpaceModel f x v) (mfderiv ThreeSpaceModel ThreeSpaceModel f x w)) :
+    (f : M → N) (hf : IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ f) (hinj : Injective f)
+    (hmetric : ∀ (x : M) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
+      g.inner x v w = h.inner (f x) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel f x v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel f x w)) :
     ∃ out : SpatialNeck h eps (f p), out.center = nk.center ∧
       (∀ z, out.map z = f (nk.map z)) ∧ out.map.source = nk.map.source := by
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   have hne : (univ : Set M).Nonempty := ⟨p, mem_univ _⟩
   obtain ⟨F, hsource, _, hmap⟩ := IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
     (fun x : (univ : Set M) => hf x.val) isOpen_univ hne hinj.injOn
-  let Φ := partialDiffeomorphTransMixed nk.map F
+  let Φ := Metric.partialDiffeomorphTransMixed nk.map F
   have hΦ (z : Cylinder) : Φ z = f (nk.map z) := by
     change F (nk.map z) = _
     exact congrFun hmap _
@@ -47,12 +47,12 @@ theorem SpatialNeck.exists_image_of_local_isometry
     (curvature_of_injective_local_isometry g h f hf hinj hmetric p).1
   have hQ : 0 < metricScalarAt h (f p) := hscalar ▸ nk.Q_pos
   have hder (z : Cylinder) (hz : z ∈ nk.map.source) (v : TangentSpace Geometry.Neck.CylinderModel z) :
-      mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel Φ z v = mfderiv ThreeSpaceModel ThreeSpaceModel f (nk.map z) (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map z v) := by
+      mfderiv Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Φ z v = mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel f (nk.map z) (mfderiv Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel nk.map z v) := by
     have he : (Φ : Cylinder → N) = f ∘ nk.map := funext hΦ
     rw [he, mfderiv_comp z ((hf _).mdifferentiableAt (by simp))
       (nk.map.mdifferentiableAt (by simp) hz)]
     rfl
-  let cmp : MetricComparisonOn (fun _ => nk.cylinder.metric 0)
+  let cmp : Metric.Comparison.MetricComparisonOn (fun _ => nk.cylinder.metric 0)
       (fun _ => DifferentialGeometry.scaleMetric (metricScalarAt h (f p)) hQ h) Φ
       (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) {0} ⌈eps⁻¹⌉₊ eps :=
     { pullback := nk.comparison.pullback
@@ -63,11 +63,11 @@ theorem SpatialNeck.exists_image_of_local_isometry
         have hd0 := hder z (nk.domain hz) (v 0)
         have hd1 := hder z (nk.domain hz) (v 1)
         change metricScalarAt g p * g.inner (nk.map z)
-            (show ThreeSpace from mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map z (v 0))
-            (show ThreeSpace from mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map z (v 1)) =
+            (show ThreeSpace from mfderiv Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel nk.map z (v 0))
+            (show ThreeSpace from mfderiv Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel nk.map z (v 1)) =
           metricScalarAt h (f p) * h.inner (Φ z)
-            (show ThreeSpace from mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel Φ z (v 0))
-            (show ThreeSpace from mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel Φ z (v 1))
+            (show ThreeSpace from mfderiv Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Φ z (v 0))
+            (show ThreeSpace from mfderiv Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Φ z (v 1))
         rw [hd0, hd1, hmetric, hscalar, hΦ]
       jet := nk.comparison.jet
       jet_zero := nk.comparison.jet_zero

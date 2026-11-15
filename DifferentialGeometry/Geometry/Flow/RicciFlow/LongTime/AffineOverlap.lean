@@ -221,7 +221,7 @@ theorem closed_of_affine_slabs {L Kplus J : RetainedCoreHistory.{u}} {a b : ℝ}
       Kplus.toHistory.activeStage tK ≠ 0 →
       ∀ y : (Kplus.toHistory.stageAt tK).Carrier,
         Qbirth < metricScalarAt (Kplus.initialMetric (Kplus.toHistory.activeStage tK)) y →
-        ∃ W : SpatialCanonicalWitness (Kplus.initialMetric (Kplus.toHistory.activeStage tK))
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness (Kplus.initialMetric (Kplus.toHistory.activeStage tK))
           ε Cbirth (max Cbirth Cgrad) y, W.capTubeHasNeckChart ε)
     (hev : ∀ j : Fin Kplus.eventCount,
       (Kplus.toHistory.event j).incoming.SpatiallyCanonicalBefore ε C1s C2s qs
@@ -234,7 +234,7 @@ theorem closed_of_affine_slabs {L Kplus J : RetainedCoreHistory.{u}} {a b : ℝ}
         ∀ x : ((J.restrict T).toHistory.stageAt t).Carrier,
           Qall < metricScalarAt
             ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t) t) x →
-          ∃ W : SpatialCanonicalWitness
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness
             ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t) t)
             ε (max C1s Cbirth) (max C2s (max Cbirth Cgrad)) x,
             W.capTubeHasNeckChart ε :=

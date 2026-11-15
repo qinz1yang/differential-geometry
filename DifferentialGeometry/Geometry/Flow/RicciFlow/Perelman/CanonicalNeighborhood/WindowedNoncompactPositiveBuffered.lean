@@ -27,16 +27,16 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace ThreeSpace (M i)]
-  [∀ i, IsManifold ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
+  [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
 theorem exists_buffered_image_with_cap_neck_charts_of_windowed_models_of_noncompact_positive_limit
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := M i) (D i)}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
     (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
     (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
-    (L : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
+    (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
     {kappaL : ℝ} (hL : IsAncientKappaSolution kappaL L)
     (hnoncompact : NoncompactSpace L.M)
     (hsec : DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (L.S.base.metric 0))
@@ -45,11 +45,11 @@ theorem exists_buffered_image_with_cap_neck_charts_of_windowed_models_of_noncomp
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
           (F.map i) K (Icc (-A) 0) order eta))
     (hscalar : L.S.scalar 0 L.basepoint = 1) {alpha : ℝ}
     (ha : 0 < alpha) (hasmall : alpha < 1 / 11) (H : ℝ) :
-    ∃ (eps A C0 C : ℝ), 0 < eps ∧ eps < neckModelTolerance (alpha / 4) ∧ 1 ≤ C ∧
+    ∃ (eps A C0 C : ℝ), 0 < eps ∧ eps < Geometry.Neck.neckModelTolerance (alpha / 4) ∧ 1 ≤ C ∧
       ∃ K : CanonicalWitness L.S eps A C0 L.basepoint 0,
         ∃ (cap : LocalCap L.S eps L.basepoint 0 K.domain.carrier) (v : L.M)
           (neck : StrongNeck L.S eps v 0),
@@ -63,25 +63,25 @@ theorem exists_buffered_image_with_cap_neck_charts_of_windowed_models_of_noncomp
                   (max (4 * C0) (2 * windowedGoodPointConstant (18 * sourceCurvatureBound 3 C0))))
                 (x (phi i)) (t (phi i)),
               Ki.domain.carrier =
-                (partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) '' K.domain.carrier ∧
+                (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) '' K.domain.carrier ∧
               ∃ capi depthi, Ki.alternative = CanonicalAlternative.cap capi depthi ∧
-                capi.tube = (partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) '' cap.tube ∧
-                capi.core.carrier = (partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) '' cap.core.carrier ∧
+                capi.tube = (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) '' cap.tube ∧
+                capi.core.carrier = (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) '' cap.core.carrier ∧
                 capi.tubeMap = cap.tubeMap.trans
-                  (partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) ∧
+                  (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) ∧
                 ∃ ni : StrongNeck (S (phi i)) alpha ((W (phi i)).embedding (F.map i v)) (t (phi i)),
                   ni.map = neck.map.trans
-                    (partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) ∧
+                    (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) ∧
                   ∃ B : BufferedCanonical (S (phi i)) alpha C H (x (phi i)) (t (phi i)),
                     B.tolerance = 2 * (alpha / 4) ∧ B.witness.domain.carrier = Ki.domain.carrier ∧
                     B.witness.radius = Ki.radius ∧
                     (∃ capB depthB, B.witness.alternative = CanonicalAlternative.cap capB depthB ∧ HEq capB capi) ∧
                     B.witness.capTubeHasNeckChart alpha := by
   let _ : ConnectedSpace L.M := hL.connected
-  let alpha0 := neckModelTolerance (alpha / 4)
-  have halpha0 : 0 < alpha0 := neckModelTolerance_pos (div_pos ha (by norm_num))
+  let alpha0 := Geometry.Neck.neckModelTolerance (alpha / 4)
+  have halpha0 : 0 < alpha0 := Geometry.Neck.neckModelTolerance_pos (div_pos ha (by norm_num))
   have halpha0small : alpha0 < 1 / 11 :=
-    (neckModelTolerance_le (alpha / 4)).trans_lt ((div_lt_self ha (by norm_num)).trans hasmall)
+    (Geometry.Neck.neckModelTolerance_le (alpha / 4)).trans_lt ((div_lt_self ha (by norm_num)).trans hasmall)
   let Hmodel := max 40000 (2 * max H 0)
   obtain ⟨eps, heps, hepstol, _mark, v, _strong, _nk, _hsrc, _htgt, _hcenter, _hmap,
       neck, U, cap, r, _hneck, _hr, _hinner, _houter, hdepth, hcapmap, _hcount, _hchain, hv,
@@ -104,7 +104,7 @@ theorem exists_buffered_image_with_cap_neck_charts_of_windowed_models_of_noncomp
     rw [eq_of_heq hcapK]
     exact ⟨_hcount, _hchain⟩
   have hdepthK : ∀ y ∈ capK.tube,
-      max 40000 (2 * max H 0) ≤ metricDistance (L.S.base.metric 0) L.basepoint y := by
+      max 40000 (2 * max H 0) ≤ Geometry.Metric.metricDistance (L.S.base.metric 0) L.basepoint y := by
     cases hKU
     rw [eq_of_heq hcapK]
     intro y hy
@@ -118,13 +118,13 @@ theorem exists_buffered_image_with_cap_neck_charts_of_windowed_models_of_noncomp
     hcapKmap, hvK, hmodelchain.1, hmodelchain.2, hsource⟩
 
 theorem exists_buffered_image_of_windowed_models_of_noncompact_positive_limit
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := M i) (D i)}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
     (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
     (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
-    (L : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
+    (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
     {kappaL : ℝ} (hL : IsAncientKappaSolution kappaL L)
     (hnoncompact : NoncompactSpace L.M)
     (hsec : DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (L.S.base.metric 0))
@@ -133,11 +133,11 @@ theorem exists_buffered_image_of_windowed_models_of_noncompact_positive_limit
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
           (F.map i) K (Icc (-A) 0) order eta))
     (hscalar : L.S.scalar 0 L.basepoint = 1) {alpha : ℝ}
     (ha : 0 < alpha) (hasmall : alpha < 1 / 11) (H : ℝ) :
-    ∃ (eps A C0 C : ℝ), 0 < eps ∧ eps < neckModelTolerance (alpha / 4) ∧ 1 ≤ C ∧
+    ∃ (eps A C0 C : ℝ), 0 < eps ∧ eps < Geometry.Neck.neckModelTolerance (alpha / 4) ∧ 1 ≤ C ∧
       ∃ K : CanonicalWitness L.S eps A C0 L.basepoint 0,
         ∃ (cap : LocalCap L.S eps L.basepoint 0 K.domain.carrier) (v : L.M)
           (neck : StrongNeck L.S eps v 0),
@@ -151,15 +151,15 @@ theorem exists_buffered_image_of_windowed_models_of_noncompact_positive_limit
                   (max (4 * C0) (2 * windowedGoodPointConstant (18 * sourceCurvatureBound 3 C0))))
                 (x (phi i)) (t (phi i)),
               Ki.domain.carrier =
-                (partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) '' K.domain.carrier ∧
+                (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) '' K.domain.carrier ∧
               ∃ capi depthi, Ki.alternative = CanonicalAlternative.cap capi depthi ∧
-                capi.tube = (partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) '' cap.tube ∧
-                capi.core.carrier = (partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) '' cap.core.carrier ∧
+                capi.tube = (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) '' cap.tube ∧
+                capi.core.carrier = (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) '' cap.core.carrier ∧
                 capi.tubeMap = cap.tubeMap.trans
-                  (partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) ∧
+                  (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) ∧
                 ∃ ni : StrongNeck (S (phi i)) alpha ((W (phi i)).embedding (F.map i v)) (t (phi i)),
                   ni.map = neck.map.trans
-                    (partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) ∧
+                    (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) ∧
                   ∃ B : BufferedCanonical (S (phi i)) alpha C H (x (phi i)) (t (phi i)),
                     B.tolerance = 2 * (alpha / 4) ∧ B.witness.domain.carrier = Ki.domain.carrier ∧
                     B.witness.radius = Ki.radius ∧

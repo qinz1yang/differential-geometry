@@ -21,8 +21,8 @@ theorem good_point_buffered_canonical {kappa alpha theta : ℝ}
     ∃ Lmin Lmax : ℝ, 0 < Lmin ∧ Lmin < Lmax ∧ ∀ H : ℝ, 0 < H →
       ∃ epsStar C : ℝ, 0 < epsStar ∧ epsStar < alpha ∧ 1 ≤ C ∧
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-          (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
+          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+          (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
           (o : TangentOrientationSection M) (x : M) (t : ℝ),
           IsSolutionOn S →
           Set.Ioo (t - (epsStar * S.scalar t x)⁻¹) t ⊆ D.regular →
@@ -33,9 +33,9 @@ theorem good_point_buffered_canonical {kappa alpha theta : ℝ}
             Real.sqrt (S.scalar t x) * s ∈ Set.Icc Lmin Lmax →
             Real.sqrt (S.scalar t x) * v ∈ Set.Icc Lmin Lmax →
             theta ≤ Real.arccos ((s ^ 2 + v ^ 2 -
-              metricDistance (S.base.metric t) (a.point s) (b.point v) ^ 2) / (2 * s * v)) →
+              Geometry.Metric.metricDistance (S.base.metric t) (a.point s) (b.point v) ^ 2) / (2 * s * v)) →
             ∃ (neck : StrongNeck S (2 * alpha) x t)
-              (path : TransversePath (a.point a.length) (b.point b.length)
+              (path : Topology.ThreeManifold.TransversePath (a.point a.length) (b.point b.length)
                 (neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)))),
               (path.intersection = 1 ∨ path.intersection = -1) ∧
               (∀ w ∈ Set.Icc s a.length,
@@ -44,7 +44,7 @@ theorem good_point_buffered_canonical {kappa alpha theta : ℝ}
                 b.point w ∉ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ))) ∧
               (∀ y ∈ neck.map '' (Set.univ ×ˢ Set.Icc (-10) 10),
                 ∀ z ∈ neck.map '' (Set.univ ×ˢ Set.Icc (-10) 10),
-                  metricDistance (S.base.metric t) y z ≤ C / Real.sqrt (S.scalar t x)) := by
+                  Geometry.Metric.metricDistance (S.base.metric t) y z ≤ C / Real.sqrt (S.scalar t x)) := by
   obtain ⟨Lmin, Lmax, epsArm, CArm, hLmin, hLmax, hepsArm, hepsAlpha, hCArm, harm⟩ :=
     exists_good_point_neck_arm_bounds kappa ha haSmall htheta
   refine ⟨Lmin, Lmax, hLmin, hLmax, ?_⟩
@@ -58,7 +58,7 @@ theorem good_point_buffered_canonical {kappa alpha theta : ℝ}
     (min_le_left _ _).trans_lt hepsAlpha, hC, ?_⟩
   intro M _ _ _ _ _ D S o x t hS hreg hw
   obtain ⟨B⟩ := hbuffer kappa M D S hS epsStar o x t (min_le_right _ _) hreg hw
-  let P : PointedFlowData.{u, 0, 0} ThreeSpaceModel D := { M := M, basepoint := x, S := S, isSolution := hS }
+  let P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D := { M := M, basepoint := x, S := S, isSolution := hS }
   have harm' := harm D P o epsStar x t hw.choose (min_le_left _ _) hreg
   refine ⟨⟨B.enlargeConstants (by dsimp only [C]; linarith [le_max_right CArm CBuffer])⟩, ?_⟩
   intro a b s v hs hv hsa hvb hang

@@ -47,26 +47,26 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 section
 
-variable [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+variable [IsManifold Manifold.ThreeSpaceModel ∞ M] [T2Space M]
 
 private theorem isLocalDiffeomorph_quotient_of_projectivePresentation
     {Z : Type*} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
-    [IsManifold ThreeSpaceModel ∞ Z] (pr : ProjectivePresentation Z) :
-    IsLocalDiffeomorph (𝓡 3) ThreeSpaceModel ∞ pr.quotient := by
+    [IsManifold Manifold.ThreeSpaceModel ∞ Z] (pr : Geometry.Neck.ProjectivePresentation Z) :
+    IsLocalDiffeomorph (𝓡 3) Manifold.ThreeSpaceModel ∞ pr.quotient := by
   intro x
   apply DifferentialGeometry.Topology.isLocalDiffeomorphAt_of_contMDiffOn_of_isInvertible_mfderiv
     isOpen_univ (mem_univ x) pr.smooth.contMDiffOn
-  exact ⟨(LinearEquiv.ofBijective (mfderiv (𝓡 3) ThreeSpaceModel pr.quotient x).toLinearMap
+  exact ⟨(LinearEquiv.ofBijective (mfderiv (𝓡 3) Manifold.ThreeSpaceModel pr.quotient x).toLinearMap
     (pr.local_diffeo x)).toContinuousLinearEquiv, rfl⟩
 
 theorem nonempty_positiveComponent_of_ball_cap_cover
-    {K : Set M} (B : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞)
+    {K : Set M} (B : PartialDiffeomorph Manifold.ThreeSpaceModel Manifold.ThreeSpaceModel ThreeSpace M ∞)
     (hB : Metric.closedBall (0 : ThreeSpace) 1 ⊆ B.source)
-    (cap : CapCore K)
+    (cap : Geometry.Neck.CapCore K)
     (hcover : B '' Metric.closedBall (0 : ThreeSpace) 1 ∪ K = univ) :
-    Nonempty (PositiveComponent (univ : Set M)) := by
+    Nonempty (Geometry.Neck.PositiveComponent (univ : Set M)) := by
   have hBK : IsConnected (B '' Metric.closedBall (0 : ThreeSpace) 1) :=
-    capCore_isConnected_image_closedBall B hB
+    Geometry.Neck.capCore_isConnected_image_closedBall B hB
   have hK := cap.isConnected_carrier
   have hclosedK : IsClosed K := cap.isCompact_carrier.isClosed
   have hmeet : (B '' Metric.closedBall (0 : ThreeSpace) 1 ∩ K).Nonempty := by
@@ -101,20 +101,20 @@ theorem nonempty_positiveComponent_of_ball_cap_cover
     obtain ⟨e, _⟩ :=
       DifferentialGeometry.Topology.Manifold.exists_sphere_diffeomorph_of_ball_chart_cover
         A B hA hB (hK.symm ▸ hcover)
-    exact ⟨positiveComponentOfDiffeomorphSphereThree e.symm⟩
+    exact ⟨Geometry.Neck.positiveComponentOfDiffeomorphSphereThree e.symm⟩
   | projective Z pr b hb F hF hK =>
     have hb1 : Metric.closedBall (0 : ThreeSpace) 1 ⊆ b.source :=
       (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2)).trans hb
     rcases DifferentialGeometry.Topology.ThreeManifold.exists_sphere_or_projective_diffeomorph_of_cap_cover
       pr.quotient (isLocalDiffeomorph_quotient_of_projectivePresentation pr) pr.onto pr.fibers b F B hb1 hF hB
       (hK.symm ▸ hcover) with ⟨e, _⟩ | ⟨e, _⟩
-    · exact ⟨positiveComponentOfDiffeomorphSphereThree e.symm⟩
-    · exact ⟨positiveComponentOfDiffeomorphProjective Z pr e.symm⟩
+    · exact ⟨Geometry.Neck.positiveComponentOfDiffeomorphSphereThree e.symm⟩
+    · exact ⟨Geometry.Neck.positiveComponentOfDiffeomorphProjective Z pr e.symm⟩
 
 end
 
 theorem isPoincareStandard_of_positiveComponent
-    (W : PositiveComponent (univ : Set M)) : isPoincareStandard M := by
+    (W : Geometry.Neck.PositiveComponent (univ : Set M)) : isPoincareStandard M := by
   cases W with
   | sphere F hs ht =>
     let e := Manifold.globalDiffeomorphOfUniv F hs ht
@@ -126,7 +126,7 @@ theorem isPoincareStandard_of_positiveComponent
       (isPoincareStandard_of_antipodal_presentation
         pr.quotient (isLocalDiffeomorph_quotient_of_projectivePresentation pr) pr.onto pr.fibers)
 
-variable [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+variable [IsManifold Manifold.ThreeSpaceModel ∞ M] [T2Space M]
 
 end DifferentialGeometry.Topology.SphericalCapping
 
@@ -140,19 +140,19 @@ open DifferentialGeometry.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  [IsManifold Manifold.ThreeSpaceModel ∞ M] [T2Space M]
 
 private theorem isPoincareStandard_of_ball_cap_cover_generic
-    {K : Set M} (B : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞)
+    {K : Set M} (B : PartialDiffeomorph Manifold.ThreeSpaceModel Manifold.ThreeSpaceModel ThreeSpace M ∞)
     (hB : Metric.closedBall (0 : ThreeSpace) 1 ⊆ B.source)
-    (cap : CapCore K)
+    (cap : Geometry.Neck.CapCore K)
     (hcover : B '' Metric.closedBall (0 : ThreeSpace) 1 ∪ K = univ) :
     isPoincareStandard M := by
   obtain ⟨W⟩ := nonempty_positiveComponent_of_ball_cap_cover B hB cap hcover
   exact isPoincareStandard_of_positiveComponent W
 
 theorem isPoincareStandard_of_capCore_cover
-    {K L : Set M} (capK : CapCore K) (capL : CapCore L)
+    {K L : Set M} (capK : Geometry.Neck.CapCore K) (capL : Geometry.Neck.CapCore L)
     (hinter : L ∩ K = frontier K)
     (hcover : K ∪ L = univ) : isPoincareStandard M := by
   have hfrontier : frontier L = frontier K := by
@@ -176,7 +176,7 @@ theorem isPoincareStandard_of_capCore_cover
   | projective Z₀ pr₀ b₀ hb₀ F₀ hF₀ hK =>
     cases capL with
     | ball B hB hL =>
-      have cap : CapCore K := CapCore.projective Z₀ pr₀ b₀ hb₀ F₀ hF₀ hK
+      have cap : Geometry.Neck.CapCore K := Geometry.Neck.CapCore.projective Z₀ pr₀ b₀ hb₀ F₀ hF₀ hK
       apply isPoincareStandard_of_ball_cap_cover_generic B hB cap
       rw [hL, union_comm]
       exact hcover

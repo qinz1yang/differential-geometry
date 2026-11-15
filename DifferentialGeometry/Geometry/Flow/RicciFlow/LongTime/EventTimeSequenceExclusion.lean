@@ -35,12 +35,12 @@ theorem not_good_of_not_fineMargin {H : ObservedHistory.{u}}
     (hη₁ : η₁ ≤ ηfine) (hηf : ηfine < 1 / 11) (hC1₁ : max C1₁ 9 ≤ C1f) (hC2₁ : C2₁ ≤ C2f)
     (hm : m ≤ 1 / 20)
     (hcw : ∀ (Pst : OrientedThreeStage.{u}) (gg : Pst.Metric) (x : Pst.Carrier)
-      (W : SpatialCanonicalWitness gg η₁ C1₁ C2₁ x), W.capTubeHasNeckChart η₁ →
-      ((∃ c d, W.alternative = .cap c d) ∨ W.domain.carrier = connectedComponent x) →
-      ∃ W' : SpatialCanonicalWitness gg ηfine C1f C2f x,
+      (W : Geometry.Neck.SpatialCanonicalWitness gg η₁ C1₁ C2₁ x), W.capTubeHasNeckChart η₁ →
+      ((∃ c d, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.cap c d) ∨ W.domain.carrier = connectedComponent x) →
+      ∃ W' : Geometry.Neck.SpatialCanonicalWitness gg ηfine C1f C2f x,
         W'.capTubeHasNeckChart ηfine ∧ W'.HasMargins m)
     {t : Icc (0 : ℝ) H.horizon} {z : (H.stageAt t).Carrier}
-    (hbad : ¬ ∃ W : SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ηfine C1f C2f z,
+    (hbad : ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ηfine C1f C2f z,
       W.capTubeHasNeckChart ηfine ∧ W.HasMargins m) :
     ¬ H.HasSpatialCanonicalTimeControl η₁ C1₁ C2₁ Ctime₁ t z := by
   intro hg
@@ -51,14 +51,14 @@ theorem not_good_of_not_fineMargin {H : ObservedHistory.{u}}
 theorem hbd_stage_of_leftShift {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {ηfine C1f C2f m η₁ C1₁ C2₁ : ℝ} {kk : ℕ} {Ctime₁ : ℝ≥0}
-    (hC1f : 2 * C1f ≤ C1) (hC2f : 1000 * C2f ≤ C2) (hle : ηfine ≤ neckModelTolerance (ε / 2))
+    (hC1f : 2 * C1f ≤ C1) (hC2f : 1000 * C2f ≤ C2) (hle : ηfine ≤ Geometry.Neck.neckModelTolerance (ε / 2))
     (hη₁ : η₁ ≤ ηfine) (hηf : ηfine < 1 / 11) (hC1₁ : max C1₁ 9 ≤ C1f) (hC2₁ : C2₁ ≤ C2f)
     (hm : m ≤ 1 / 20)
     (hcapW : ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
       let H : ObservedHistory.{u} := ((F.tower.history nn).rescale cc hcc).toHistory
       ∀ i : Fin H.eventCount, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord H i pp),
         ∀ (b : (H.event i).RetainedBoundaryIndex) (x : Topology.Manifold.ThreeBall),
-          ∃ W : SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2
             ((Rc.static b).inclusion ((Rc.static b).witness.cap x)), W.capTubeHasNeckChart ε)
     (hfoot : ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
       let H : ObservedHistory.{u} := ((F.tower.history nn).rescale cc hcc).toHistory
@@ -87,9 +87,9 @@ theorem hbd_stage_of_leftShift {P : OrientedThreeStage.{u}} {g : P.Metric}
                   (H.activeStage_mono hsT)) y +
               ENNReal.ofReal η)
     (hcw : ∀ (Pst : OrientedThreeStage.{u}) (gg : Pst.Metric) (x : Pst.Carrier)
-      (W : SpatialCanonicalWitness gg η₁ C1₁ C2₁ x), W.capTubeHasNeckChart η₁ →
-      ((∃ c d, W.alternative = .cap c d) ∨ W.domain.carrier = connectedComponent x) →
-      ∃ W' : SpatialCanonicalWitness gg ηfine C1f C2f x,
+      (W : Geometry.Neck.SpatialCanonicalWitness gg η₁ C1₁ C2₁ x), W.capTubeHasNeckChart η₁ →
+      ((∃ c d, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.cap c d) ∨ W.domain.carrier = connectedComponent x) →
+      ∃ W' : Geometry.Neck.SpatialCanonicalWitness gg ηfine C1f C2f x,
         W'.capTubeHasNeckChart ηfine ∧ W'.HasMargins m)
     (hrerunE8 :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -166,7 +166,7 @@ theorem hbd_stage_of_leftShift {P : OrientedThreeStage.{u}} {g : P.Metric}
   choose i hi using hS
   have hloc : ∀ k, aSeed k < σ k → 0 < L k →
       LeftLocalizedBadAt (fun t : Icc (0 : ℝ) (Kh k).horizon => (t : ℝ))
-        (fun t z => ¬ ∃ W : SpatialCanonicalWitness ((Kh k).stageMetric ((Kh k).activeStage t) t)
+        (fun t z => ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness ((Kh k).stageMetric ((Kh k).activeStage t) t)
           ηfine C1f C2f z, W.capTubeHasNeckChart ηfine ∧ W.HasMargins m)
         (fun t z => metricScalarAt ((Kh k).stageMetric ((Kh k).activeStage t) t) z)
         (fun t z => if h : aSeed k ≤ t ∧ t ≤ Tn k then

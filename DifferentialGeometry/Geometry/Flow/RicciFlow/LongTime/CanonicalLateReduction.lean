@@ -31,7 +31,7 @@ theorem hband_of_canonicalLateCore {P : OrientedThreeStage.{u}} {g : P.Metric}
           ∀ y ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
             K₁ * (r ^ 2)⁻¹ ≤ metricScalarAt (H.stageMetric (H.activeStage t) t) y →
             metricScalarAt (H.stageMetric (H.activeStage t) t) y ≤ (ρ t ^ 2)⁻¹ →
-            ∃ W : SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ε C1 C2 y,
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ε C1 C2 y,
               W.capTubeHasNeckChart ε := by
   intro A hA rbar _
   obtain ⟨K₁, T, hK₁, hT, hB⟩ := h A (zero_lt_one.trans hA)
@@ -84,7 +84,7 @@ theorem selected_of_pureClass {P : OrientedThreeStage.{u}} {g : P.Metric}
           (σ k : ℝ) < (Kh k).time j.succ) ∧
           ∀ k : ℕ, (k : ℝ) + 1 < R k) ∨
         (∀ k, (Kh k).time (Fin.last (Kh k).eventCount) < (σ k : ℝ) ∧ (σ k : ℝ) < (Kh k).horizon) ∨
-        (∀ k, ¬ ∃ W : SpatialCanonicalWitness ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
+        (∀ k, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
           ε C1 C2 (y k), W.capTubeHasNeckChart ε) ∨
         (∃ M : ℝ, ∀ᶠ k in atTop, R k ≤ M)) →
       False) :
@@ -131,7 +131,7 @@ theorem selected_of_pureClass {P : OrientedThreeStage.{u}} {g : P.Metric}
           (σ (φ k) : ℝ) < (Kh (φ k)).time j.succ) ∧ ∀ k : ℕ, (k : ℝ) + 1 < R (φ k)) ∨
         (∀ k, (Kh (φ k)).time (Fin.last (Kh (φ k)).eventCount) < (σ (φ k) : ℝ) ∧
           (σ (φ k) : ℝ) < (Kh (φ k)).horizon) ∨
-        (∀ k, ¬ ∃ W : SpatialCanonicalWitness ((Kh (φ k)).stageMetric
+        (∀ k, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness ((Kh (φ k)).stageMetric
             ((Kh (φ k)).activeStage (σ (φ k))) (σ (φ k))) ε C1 C2 (y (φ k)),
           W.capTubeHasNeckChart ε) ∨
         (∃ M : ℝ, ∀ᶠ k in atTop, R (φ k) ≤ M) → False := by
@@ -203,7 +203,7 @@ theorem canonicalLateCore_of_pureClass {P : OrientedThreeStage.{u}} {g : P.Metri
           (σ k : ℝ) < (Kh k).time j.succ) ∧
           ∀ k : ℕ, (k : ℝ) + 1 < R k) ∨
         (∀ k, (Kh k).time (Fin.last (Kh k).eventCount) < (σ k : ℝ) ∧ (σ k : ℝ) < (Kh k).horizon) ∨
-        (∀ k, ¬ ∃ W : SpatialCanonicalWitness ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
+        (∀ k, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
           ε C1 C2 (y k), W.capTubeHasNeckChart ε) ∨
         (∃ M : ℝ, ∀ᶠ k in atTop, R k ≤ M)) →
       False) :

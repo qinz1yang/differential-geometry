@@ -17,8 +17,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps t : ℝ} {x : M}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps t : ℝ} {x : M}
 
 section MapDistinctness
 
@@ -68,13 +68,13 @@ section ReflectionObstruction
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem not_cylinderCoOriented_of_map_eq_axialReflection (nk : StrongNeck S eps x t)
-    {Ψ : PartialDiffeomorph Geometry.Neck.CylinderModel Geometry.Neck.CylinderModel Cylinder Cylinder ∞}
+    {Ψ : PartialDiffeomorph Geometry.Neck.CylinderModel Geometry.Neck.CylinderModel Geometry.Neck.Cylinder Geometry.Neck.Cylinder ∞}
     (h : nk.axialReflection.map = Ψ.trans nk.map) : ¬ Geometry.Neck.CylinderCoOriented Ψ := by
   have hsource : (nk.axialReflection.map).source = (Ψ.trans nk.map).source :=
-    congrArg (fun Φ : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞ => Φ.source) h
+    congrArg (fun Φ : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M ∞ => Φ.source) h
   have hmap : Ψ.trans nk.map = Geometry.Neck.cylinderAxialReflection.trans nk.map := by
     rw [← h, StrongNeck.axialReflection_map]
-  have hfun : ∀ z : Cylinder, nk.map (Ψ z) = nk.map (Geometry.Neck.cylinderAxialReflection z) := by
+  have hfun : ∀ z : Geometry.Neck.Cylinder, nk.map (Ψ z) = nk.map (Geometry.Neck.cylinderAxialReflection z) := by
     intro z
     have hpt : (Ψ.trans nk.map) z = (Geometry.Neck.cylinderAxialReflection.trans nk.map) z := by rw [hmap]
     rwa [PartialDiffeomorph.trans_apply, PartialDiffeomorph.trans_apply] at hpt
@@ -123,13 +123,13 @@ theorem StrongNeck.axialReflection_map_symm_apply (nk : StrongNeck S eps x t) {w
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem StrongNeck.axialReflection_transition_axial_fderiv_flip {nk₀ nk₁ : StrongNeck S eps x t}
-    {z : Cylinder} (hz : z ∈ nk₀.map.source) (hzt : nk₀.map z ∈ nk₁.map.target) :
+    {z : Geometry.Neck.Cylinder} (hz : z ∈ nk₀.map.source) (hzt : nk₀.map z ∈ nk₁.map.target) :
     fderiv ℝ (fun a : ℝ => (nk₁.axialReflection.map.symm (nk₀.map (z.1, a))).2) z.2 1 =
       -fderiv ℝ (fun a : ℝ => (nk₁.map.symm (nk₀.map (z.1, a))).2) z.2 1 := by
   have hpre : {a : ℝ | nk₀.map (z.1, a) ∈ nk₁.map.target} ∈ 𝓝 z.2 := by
     have hcurve : ContinuousAt (fun a : ℝ => (z.1, a)) z.2 :=
       (Continuous.prodMk_right z.1).continuousAt
-    have hmap : ContinuousAt (nk₀.map : Cylinder → M) (z.1, z.2) :=
+    have hmap : ContinuousAt (nk₀.map : Geometry.Neck.Cylinder → M) (z.1, z.2) :=
       nk₀.map.contMDiffOn_toFun.continuousOn.continuousAt
         (nk₀.map.open_source.mem_nhds hz)
     exact (hmap.comp hcurve).preimage_mem_nhds (nk₁.map.open_target.mem_nhds hzt)
@@ -148,7 +148,7 @@ theorem StrongNeck.axialReflection_transition_axial_fderiv_flip {nk₀ nk₁ : S
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem StrongNeck.transition_axial_fderiv_eq_one_of_map_eq {nk₀ nk₁ : StrongNeck S eps x t}
-    (h : nk₁.map = nk₀.map) {z : Cylinder} (hz : z ∈ nk₀.map.source) :
+    (h : nk₁.map = nk₀.map) {z : Geometry.Neck.Cylinder} (hz : z ∈ nk₀.map.source) :
     fderiv ℝ (fun a : ℝ => (nk₁.map.symm (nk₀.map (z.1, a))).2) z.2 1 = 1 := by
   have h' : nk₁.map = Geometry.Neck.cylinderIdentity.trans nk₀.map := by
     rw [Geometry.Neck.cylinderIdentity_trans]

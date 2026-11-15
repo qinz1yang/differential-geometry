@@ -26,8 +26,8 @@ theorem exists_uniform_windowed_source_curvature_bounds :
     ∃ C : ℝ → ℝ, (∀ r, 0 < C r) ∧ ∀ r : ℝ, 0 ≤ r →
       ∃ epsStar : ℝ, 0 < epsStar ∧
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold ThreeSpaceModel ∞ M] [T2Space M] (D : RealTimeInterval)
-          (S : SolutionOn (I := ThreeSpaceModel) (M := M) D) (eps kappa : ℝ) (x : M) (t : ℝ)
+          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] (D : RealTimeInterval)
+          (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D) (eps kappa : ℝ) (x : M) (t : ℝ)
           (W : WindowedModelWitness eps kappa S x t), eps ≤ epsStar →
           ∀ a ∈ Icc (-modelDepth eps) 0,
             IsCompact (riemannianClosedBallOf
@@ -66,8 +66,8 @@ theorem exists_uniform_windowed_source_scalar_bounds :
     ∃ C : ℝ → ℝ, (∀ r, 0 < C r) ∧ ∀ r : ℝ, 0 ≤ r →
       ∃ epsStar : ℝ, 0 < epsStar ∧
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold ThreeSpaceModel ∞ M] [T2Space M] (D : RealTimeInterval)
-          (S : SolutionOn (I := ThreeSpaceModel) (M := M) D) (eps kappa : ℝ) (x : M) (t : ℝ),
+          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] (D : RealTimeInterval)
+          (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D) (eps kappa : ℝ) (x : M) (t : ℝ),
           WindowedModelWitness eps kappa S x t → eps ≤ epsStar →
           ∀ y : M, riemannianEDistOf (S.base.metric t) x y ≤
             ENNReal.ofReal (r / Real.sqrt (S.scalar t x)) →
@@ -79,7 +79,7 @@ theorem exists_uniform_windowed_source_scalar_bounds :
   obtain ⟨epsStar, hepsStar, hbound⟩ := hbounds r hr
   refine ⟨epsStar, hepsStar, ?_⟩
   intro M _ _ _ _ D S eps kappa x t W heps y hy
-  let : IsManifold ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
+  let : IsManifold Topology.Manifold.ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
   have hzero : (0 : ℝ) ∈ Icc (-modelDepth eps) 0 :=
     ⟨neg_nonpos.mpr (inv_nonneg.mpr W.eps_pos.le), le_rfl⟩
   have hres : rescaledMetric S t (S.scalar t x) W.scalar_pos 0 =
@@ -93,7 +93,7 @@ theorem exists_uniform_windowed_source_scalar_bounds :
     exact hy
   have hb := (hbound M D S eps kappa x t W heps 0 hzero).2 0 hzero y hy'
   have hs := scalar_abs_le_rm (rescaledMetric S t (S.scalar t x) W.scalar_pos 0) y
-  have hdim : Module.finrank ℝ (TangentSpace ThreeSpaceModel y) = 3 := by
+  have hdim : Module.finrank ℝ (TangentSpace Topology.Manifold.ThreeSpaceModel y) = 3 := by
     change Module.finrank ℝ ThreeSpace = 3
     simp [ThreeSpace]
   rw [hdim] at hs
@@ -114,9 +114,9 @@ theorem exists_windowed_curvature_radius_lower_bound_of_scalar_tendsto_atTop
     {r : ℝ} (hr : 0 ≤ r) :
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ (M : ℕ → Type u) [∀ i, TopologicalSpace (M i)]
-        [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold ThreeSpaceModel ∞ (M i)]
+        [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)]
         [∀ i, T2Space (M i)] (D : ℕ → RealTimeInterval)
-        (S : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := M i) (D i))
+        (S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i))
         (eps kappa t : ℕ → ℝ) (x y : ∀ i, M i) (Q d : ℝ) (ell : ℕ → ℝ),
         (∀ᶠ i in atTop, Nonempty (WindowedModelWitness (eps i) (kappa i) (S i) (x i) (t i))) →
         (∀ᶠ i in atTop, eps i ≤ epsStar) → 0 < Q →
@@ -154,9 +154,9 @@ theorem exists_windowed_curvature_radius_lower_bound_of_scalar_tendsto_atTop
 theorem exists_windowed_scalar_mul_sq_distance_limit_lower_bound {r : ℝ} (hr : 0 ≤ r) :
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ (M : ℕ → Type u) [∀ i, TopologicalSpace (M i)]
-        [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold ThreeSpaceModel ∞ (M i)]
+        [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)]
         [∀ i, T2Space (M i)] (D : ℕ → RealTimeInterval)
-        (S : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := M i) (D i))
+        (S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i))
         (eps kappa t : ℕ → ℝ) (x y : ∀ i, M i) (Q d : ℝ) (ell : ℕ → ℝ),
         (∀ᶠ i in atTop, Nonempty (WindowedModelWitness (eps i) (kappa i) (S i) (x i) (t i))) →
         (∀ᶠ i in atTop, eps i ≤ epsStar) → 0 < Q →

@@ -21,7 +21,9 @@ open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness CanonicalWitness ThreeSpaceModel exists_canonicalWitness_of_ancient_pointed_flow_limit eventually_scalar_derivative_bounds_of_ancient_pointed_flow_limit isAncientKappaSolution_flowOfMetric_of_curvatureOperator_nonnegative)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (CanonicalWitness exists_canonicalWitness_of_ancient_pointed_flow_limit eventually_scalar_derivative_bounds_of_ancient_pointed_flow_limit isAncientKappaSolution_flowOfMetric_of_curvatureOperator_nonnegative)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Topology.Manifold (ThreeSpaceModel)
 
 
 
@@ -86,7 +88,7 @@ theorem exists_eventually_canonical_clauses_of_isTracedRegion :
             (Iic (t (ψ i) : ℝ)) (t (ψ i))| ≤
           C * ((H (ψ i)).closedPrefixAt (t (ψ i)) (hlt (ψ i))).flow.scalar (t (ψ i))
             (y (ψ i)) ^ 2 ∧
-        ∀ v : TangentSpace Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel (y (ψ i)),
+        ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel (y (ψ i)),
           |Perelman.CanonicalNeighborhood.scalarDifferential
               ((H (ψ i)).closedPrefixAt (t (ψ i)) (hlt (ψ i))).flow (t (ψ i)) (y (ψ i)) v| ≤
             C * ((H (ψ i)).closedPrefixAt (t (ψ i)) (hlt (ψ i))).flow.scalar (t (ψ i)) (y (ψ i)) *
@@ -201,7 +203,7 @@ theorem exists_eventually_canonical_clauses_of_isTracedRegion :
             (y (f (ψ i)))) (Iic (t (f (ψ i)) : ℝ)) (t (f (ψ i)))| ≤
         max Cw Cd * ((H (f (ψ i))).closedPrefixAt (t (f (ψ i))) (hlt (f (ψ i)))).flow.scalar
           (t (f (ψ i))) (y (f (ψ i))) ^ 2 ∧
-      ∀ v : TangentSpace Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel (y (f (ψ i))),
+      ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel (y (f (ψ i))),
         |Perelman.CanonicalNeighborhood.scalarDifferential
             ((H (f (ψ i))).closedPrefixAt (t (f (ψ i))) (hlt (f (ψ i)))).flow (t (f (ψ i)))
             (y (f (ψ i))) v| ≤

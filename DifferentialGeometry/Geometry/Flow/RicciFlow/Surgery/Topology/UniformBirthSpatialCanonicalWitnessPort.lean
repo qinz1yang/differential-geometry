@@ -61,7 +61,7 @@ theorem exists_uniform_spatialCanonicalWitness_at_nonzero_birth :
       G.DerivativeBoundBefore Ctime Q s → G.GradientBoundBefore Cgrad Q s →
     ∀ y : (H.toHistory.stageAt t).Carrier,
       Qbirth < metricScalarAt (H.initialMetric (H.toHistory.activeStage t)) y →
-      ∃ W : SpatialCanonicalWitness (H.initialMetric (H.toHistory.activeStage t))
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.initialMetric (H.toHistory.activeStage t))
         ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε := by
   obtain ⟨epsW, hepsW, hclosed⟩ :=
     ObservedHistory.exists_eventually_spatialCanonicalWitness_of_isTracedRegion_at_closed_time.{u}
@@ -113,7 +113,7 @@ theorem exists_uniform_spatialCanonicalWitness_at_nonzero_birth :
         H.EventSlabsGradient Cgrad (q n) (H.toHistory.activeStage t)) ∧
       H.NoncollapsedBefore κ ρ (t : ℝ) ∧
       ¬ H.CapWindowPoint records (H.toHistory.activeStage t) y t (D n) (θcap n) ∧
-      ¬ ∃ W : SpatialCanonicalWitness (H.initialMetric (H.toHistory.activeStage t))
+      ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.initialMetric (H.toHistory.activeStage t))
           ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε := by
     intro n
     have hD : 0 < D n := by dsimp [D]; positivity
@@ -153,7 +153,7 @@ theorem exists_uniform_spatialCanonicalWitness_at_nonzero_birth :
     have hGi : G.flow.base.metric (H.time (H.toHistory.activeStage t)) =
         H.initialMetric (H.toHistory.activeStage t) :=
       (hG _).trans (H.toHistory.stageMetric_initial _)
-    have hbad : ¬ ∃ W : SpatialCanonicalWitness (H.initialMetric (H.toHistory.activeStage t))
+    have hbad : ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.initialMetric (H.toHistory.activeStage t))
         ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε := by
       simpa only [not_exists] using hfail
     have hnot : ¬ H.CapWindowPoint records (H.toHistory.activeStage t) y t (D n) (θcap n) := by
@@ -225,7 +225,7 @@ theorem exists_uniform_spatialCanonicalWitness_at_nonzero_birth :
         v hv hvk z hz)
   obtain ⟨i, W, hW⟩ := hev.exists
   have h2 : Cclosed ≤ max Cbirth (Cgrad : ℝ) := hCclosedB.trans (le_max_left _ _)
-  have hout : ∃ Wt : SpatialCanonicalWitness
+  have hout : ∃ Wt : Geometry.Neck.SpatialCanonicalWitness
       ((H (σ (ψ i))).toHistory.stageMetric
         ((H (σ (ψ i))).toHistory.activeStage (t (σ (ψ i)))) (t (σ (ψ i))))
       ε Cbirth (max Cbirth (Cgrad : ℝ)) (y (σ (ψ i))), Wt.capTubeHasNeckChart ε :=

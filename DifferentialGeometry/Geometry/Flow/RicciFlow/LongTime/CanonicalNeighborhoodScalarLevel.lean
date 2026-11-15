@@ -60,7 +60,7 @@ theorem exists_metricScalarAt_eq_of_mem_ball_of_lt_of_le {M : Type*} [Topologica
 
 theorem seed_of_witness {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} (s : RegularSlice F.observation)
-    (z : s.stage.Carrier) (W : SpatialCanonicalWitness s.metric ε C1 C2 z) {κ b : ℝ}
+    (z : s.stage.Carrier) (W : Geometry.Neck.SpatialCanonicalWitness s.metric ε C1 C2 z) {κ b : ℝ}
     (hκ : ∀ r : ℝ, 0 < r → r ^ 4 * normSq0S s.metric z 4 (metricRm04At s.metric z) ≤ 1 →
       ENNReal.ofReal (κ * r ^ 3) ≤ ballVolume s.metric z r)
     (hb : 0 < b) (hbQ : b ^ 2 * C2 * (s.time * metricScalarAt s.metric z) ≤ 1) :

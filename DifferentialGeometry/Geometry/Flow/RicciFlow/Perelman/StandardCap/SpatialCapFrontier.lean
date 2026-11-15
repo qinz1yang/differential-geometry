@@ -34,8 +34,8 @@ private theorem exists_compactDomain_closedBall {r : ℝ} (hr : 0 < r) :
       Nonempty (CapCore K.carrier) := by
   let F := (LinearEquiv.smulOfNeZero ℝ ThreeSpace r hr.ne').toContinuousLinearEquiv.toDiffeomorph
   let e : Sphere 2 → ThreeSpace := F ∘ Subtype.val
-  have he : IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ e :=
-    DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_diffeomorph_comp SphereModel ThreeSpaceModel
+  have he : IsSmoothEmbedding SphereModel Topology.Manifold.ThreeSpaceModel ∞ e :=
+    DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_diffeomorph_comp SphereModel Topology.Manifold.ThreeSpaceModel
       Subtype.val (isSmoothEmbedding_coe_sphere (E := ThreeSpace) (n := 2)) F
   have hfront : range e = F '' Metric.sphere (0 : ThreeSpace) 1 := by
     ext x
@@ -68,7 +68,7 @@ theorem exists_spatial_neck_closed_ball_frontier
         K.carrier = Metric.closedBall (0 : ThreeSpace) (r+s) ∧ Nonempty (CapCore K.carrier) ∧
         (0 : ThreeSpace) ∈ interior K.carrier ∧
         frontier K.carrier = range (fun q : Sphere 2 => nk.map (q,s)) ∧
-        IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q,s)) ∧
+        IsSmoothEmbedding SphereModel Topology.Manifold.ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q,s)) ∧
         (∀ z ∈ frontier K.carrier, metricScalarAt StandardCap.metric z = 1) ∧
         (∀ q : Sphere 2, ∀ t : ℝ, s+t ∈ Ioo (-eps⁻¹) eps⁻¹ →
           (nk.map (q,s+t) ∈ K.carrier ↔ t ≤ 0)) ∧

@@ -30,7 +30,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 def NormalizedSequence.terminalCurvatureRescaledSequence
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)
     (f : ℕ → ℕ) (x : ∀ i, (X.term (f i)).M)
-    (hQ : ∀ i, 0 < (X.term (f i)).S.scalar 0 (x i)) : PointedRiemannianSeq ThreeSpaceModel where
+    (hQ : ∀ i, 0 < (X.term (f i)).S.scalar 0 (x i)) : PointedRiemannianSeq Topology.Manifold.ThreeSpaceModel where
   obj i := { (X.term (f i)).atTime 0 with
     basepoint := x i
     metric := scaleMetric ((X.term (f i)).S.scalar 0 (x i)) (hQ i)
@@ -63,10 +63,10 @@ private theorem rescaled_sequence_ball_subset
     ∀ᶠ i in atTop, ∀ y : (X.term (f i)).M,
       riemannianEDistOf ((X.terminalCurvatureRescaledSequence f x hQ).obj i).metric
         (x i) y ≤ ENNReal.ofReal R →
-      metricDistance ((X.term (f i)).S.base.metric 0) (x i) y ≤ r i := by
+      Geometry.Metric.metricDistance ((X.term (f i)).S.base.metric 0) (x i) y ≤ r i := by
   filter_upwards [hQr.eventually_ge_atTop (R ^ 2)] with i hi y hy
   have hd : Real.sqrt ((X.term (f i)).S.scalar 0 (x i)) *
-      metricDistance ((X.term (f i)).S.base.metric 0) (x i) y ≤ R := by
+      Geometry.Metric.metricDistance ((X.term (f i)).S.base.metric 0) (x i) y ≤ R := by
     have h := ENNReal.toReal_le_of_le_ofReal hR hy
     change (riemannianEDistOf (scaleMetric ((X.term (f i)).S.scalar 0 (x i)) (hQ i)
       ((X.term (f i)).S.base.metric 0)) (x i) y).toReal ≤ R at h
@@ -87,7 +87,7 @@ private theorem rescaled_sequence_local_jets
     (hr : ∀ i, 0 < r i)
     (hlarge : Tendsto (fun i => (X.term (f i)).S.scalar 0 (x i)) atTop atTop)
     (hQr : Tendsto (fun i => (X.term (f i)).S.scalar 0 (x i) * r i ^ 2) atTop atTop)
-    (hbound : ∀ i y, metricDistance ((X.term (f i)).S.base.metric 0) (x i) y ≤ r i →
+    (hbound : ∀ i y, Geometry.Metric.metricDistance ((X.term (f i)).S.base.metric 0) (x i) y ≤ r i →
       (X.term (f i)).S.scalar 0 y ≤ 2 * (X.term (f i)).S.scalar 0 (x i))
     (B : ℕ → ℝ) (hB : ∀ m, 0 ≤ B m)
     (hjets : ∀ᶠ i in atTop, ∀ Q : ℝ, 1 ≤ Q → ∀ p : (X.term i).M,
@@ -138,7 +138,7 @@ private theorem rescaled_sequence_local_injectivity
       ∀ y ∈ riemannianClosedBallOf ((X.terminalCurvatureRescaledSequence f x hQ).obj i).metric
         (x i) R, HasInjRadiusAt ((X.terminalCurvatureRescaledSequence f x hQ).obj i) y rho := by
   intro R hR
-  obtain ⟨iota, hiota, hinj⟩ := Geometry.Riemannian.local_metric_injectivity (I := ThreeSpaceModel) hnc.1
+  obtain ⟨iota, hiota, hinj⟩ := Geometry.Riemannian.local_metric_injectivity (I := Topology.Manifold.ThreeSpaceModel) hnc.1
   obtain ⟨C, hC, hbound⟩ := hjets (R + 1) (by linarith)
   let r : ℝ := (C ^ 2 + 1)⁻¹
   have hr : 0 < r := by dsimp only [r]; positivity
@@ -180,7 +180,7 @@ private theorem rescaled_sequence_local_injectivity
     exact hr1.trans hq
   have hvol := hsi y r ⟨hr, hrscale⟩ hr hcurv
   have hvol' : ENNReal.ofReal (kappa' * r ^ Module.finrank ℝ ThreeSpace) ≤
-      riemannianVolumeMeasure ThreeSpaceModel Y.M Y.metric (riemannianBallOf Y.metric y r) := by
+      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel Y.M Y.metric (riemannianBallOf Y.metric y r) := by
     simpa only [show Module.finrank ℝ ThreeSpace = 3 by simp [ThreeSpace]] using hvol
   have hcomplete : RiemannianMetricComplete Y.metric :=
     ⟨(rescaled_sequence_complete X f x hQ).complete i⟩
@@ -234,8 +234,8 @@ theorem exists_terminalCurvatureRescaledSequence_metric_limit_of_not_boundedAtDi
               (∀ i, 0 < r i) ∧
               Tendsto (fun i => (X.term (f i)).S.scalar 0 (x i)) atTop atTop ∧
               Tendsto (fun i => (X.term (f i)).S.scalar 0 (x i) * r i ^ 2) atTop atTop ∧
-              (∀ i y, metricDistance ((X.term (f i)).S.base.metric 0) (x i) y ≤ r i →
-                metricDistance ((X.term (f i)).S.base.metric 0) (X.term (f i)).basepoint y < D ∧
+              (∀ i y, Geometry.Metric.metricDistance ((X.term (f i)).S.base.metric 0) (x i) y ≤ r i →
+                Geometry.Metric.metricDistance ((X.term (f i)).S.base.metric 0) (X.term (f i)).basepoint y < D ∧
                 (X.term (f i)).S.scalar 0 y ≤ 2 * (X.term (f i)).S.scalar 0 (x i)) ∧
               ∃ P : MetricCompactLimit (X.terminalCurvatureRescaledSequence f x hQ),
                 (∀ k, P.convergence.metrics.domain k =
@@ -246,7 +246,7 @@ theorem exists_terminalCurvatureRescaledSequence_metric_limit_of_not_boundedAtDi
                 (∀ n, closure (P.maps.source n) ⊆ P.maps.source (n + 1)) ∧
                 metricScalarAt P.limit.metric P.limit.basepoint = 1 ∧
                 (∀ y : P.limit.M, metricScalarAt P.limit.metric y ≤ 2) ∧
-                (∀ (y : P.limit.M) (v w : TangentSpace ThreeSpaceModel y),
+                (∀ (y : P.limit.M) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel y),
                   0 ≤ metricRm04StandardAt P.limit.metric y v w w v) ∧
                 ∃ kappa' : ℝ, 0 < kappa' ∧ MetricNoncollapsed P.limit kappa' univ := by
   obtain ⟨epsJet, hepsJet, B, hB, hjet⟩ :=
@@ -376,8 +376,8 @@ theorem exists_terminalCurvatureRescaledSequence_noncompact_metric_limit_of_not_
               (∀ i, 0 < r i) ∧
               Tendsto (fun i => (X.term (f i)).S.scalar 0 (x i)) atTop atTop ∧
               Tendsto (fun i => (X.term (f i)).S.scalar 0 (x i) * r i ^ 2) atTop atTop ∧
-              (∀ i y, metricDistance ((X.term (f i)).S.base.metric 0) (x i) y ≤ r i →
-                metricDistance ((X.term (f i)).S.base.metric 0) (X.term (f i)).basepoint y < D ∧
+              (∀ i y, Geometry.Metric.metricDistance ((X.term (f i)).S.base.metric 0) (x i) y ≤ r i →
+                Geometry.Metric.metricDistance ((X.term (f i)).S.base.metric 0) (X.term (f i)).basepoint y < D ∧
                 (X.term (f i)).S.scalar 0 y ≤ 2 * (X.term (f i)).S.scalar 0 (x i)) ∧
               ∃ P : MetricCompactLimit (X.terminalCurvatureRescaledSequence f x hQ),
                 (∀ k, P.convergence.metrics.domain k =
@@ -388,7 +388,7 @@ theorem exists_terminalCurvatureRescaledSequence_noncompact_metric_limit_of_not_
                 (∀ n, closure (P.maps.source n) ⊆ P.maps.source (n + 1)) ∧
                 metricScalarAt P.limit.metric P.limit.basepoint = 1 ∧
                 (∀ y : P.limit.M, metricScalarAt P.limit.metric y ≤ 2) ∧
-                (∀ (y : P.limit.M) (v w : TangentSpace ThreeSpaceModel y),
+                (∀ (y : P.limit.M) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel y),
                   0 ≤ metricRm04StandardAt P.limit.metric y v w w v) ∧
                 ∃ kappa' : ℝ, 0 < kappa' ∧ MetricNoncollapsed P.limit kappa' univ := by
   obtain ⟨e₀, he₀, hlimit⟩ :=
@@ -407,8 +407,8 @@ theorem exists_terminalCurvatureRescaledSequence_noncompact_metric_limit_of_not_
     have hb := (hi 1 le_rfl (X.term i).basepoint (X.base_one i).le).2
       0 ⟨by linarith, le_rfl⟩ y (by simpa only [Real.sqrt_one, div_one] using hy)
     rw [mul_one] at hb
-    have hs := scalar_abs_le_rm (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) y
-    have hdim : Module.finrank ℝ (TangentSpace ThreeSpaceModel y) = 3 := by
+    have hs := scalar_abs_le_rm (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0) y
+    have hdim : Module.finrank ℝ (TangentSpace Topology.Manifold.ThreeSpaceModel y) = 3 := by
       change Module.finrank ℝ ThreeSpace = 3
       simp [ThreeSpace]
     rw [hdim] at hs

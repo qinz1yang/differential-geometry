@@ -17,16 +17,16 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
   {U : TopologicalSpace.Opens M} {D : RealTimeInterval}
-  {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {S' : SolutionOn (I := ThreeSpaceModel) (M := U) D}
+  {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {S' : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := U) D}
   {eps t : ℝ} {x : U}
 
 def StrongNeck.restrictOpen (nk : StrongNeck S eps (x : M) t)
     (hS : ∀ τ, S'.base.metric τ = (S.base.metric τ).restrictOpen U)
     (hmap : nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ⊆ U) :
     StrongNeck S' eps x t := by
-  let i := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeSpaceModel) U ⟨x⟩
+  let i := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := Topology.Manifold.ThreeSpaceModel) U ⟨x⟩
   have hitarget : i.target = (U : Set M) := U.openPartialHomeomorphSubtypeCoe_target ⟨x⟩
   let F := nk.map.trans i.symm
   have hdom : univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ ⊆ F.source := by
@@ -37,25 +37,25 @@ def StrongNeck.restrictOpen (nk : StrongNeck S eps (x : M) t)
     change nk.map y ∈ i.target
     rw [hitarget]
     exact hmap ⟨y, hy, rfl⟩
-  have hval (y : Cylinder) (hy : y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) :
+  have hval (y : Geometry.Neck.Cylinder) (hy : y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) :
       (F y : M) = nk.map y := by
     change (((nk.map.trans i.symm) y) : M) = nk.map y
     rw [PartialDiffeomorph.trans_apply]
     apply i.right_inv'
     rw [hitarget]
     exact hmap ⟨y, hy, rfl⟩
-  have hdf (y : Cylinder) (hy : y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) :
-      mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel F y = mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map y := by
+  have hdf (y : Geometry.Neck.Cylinder) (hy : y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) :
+      mfderiv Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel F y = mfderiv Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel nk.map y := by
     have hlocal : (fun z => (F z : M)) =ᶠ[𝓝 y] nk.map :=
       Filter.eventuallyEq_of_mem ((isOpen_univ.prod isOpen_Ioo).mem_nhds hy) hval
     have hFd := (F.contMDiffOn_toFun.contMDiffAt
       (F.open_source.mem_nhds (hdom hy))).mdifferentiableAt (by decide : (∞ : WithTop ℕ∞) ≠ 0)
-    have hcomp := mfderiv_comp y (hasMFDerivAt_subtype_val (I := ThreeSpaceModel) U (F y)).mdifferentiableAt hFd
+    have hcomp := mfderiv_comp y (hasMFDerivAt_subtype_val (I := Topology.Manifold.ThreeSpaceModel) U (F y)).mdifferentiableAt hFd
     rw [mfderiv_subtype_val] at hcomp
-    have heq : mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel (fun z => (F z : M)) y = mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map y :=
+    have heq : mfderiv Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel (fun z => (F z : M)) y = mfderiv Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel nk.map y :=
       hlocal.mfderiv_eq
     ext v
-    have hc : mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel (fun z => (F z : M)) y v = mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel F y v :=
+    have hc : mfderiv Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel (fun z => (F z : M)) y v = mfderiv Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel F y v :=
       DFunLike.congr_fun hcomp v
     exact hc.symm.trans (DFunLike.congr_fun heq v)
   have hR : S'.scalar t x = S.scalar t (x : M) := by

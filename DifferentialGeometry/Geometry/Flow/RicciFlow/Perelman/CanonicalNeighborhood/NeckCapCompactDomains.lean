@@ -17,12 +17,12 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
   {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-  {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps : ℝ} {x : M} {t : ℝ}
+  {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps : ℝ} {x : M} {t : ℝ}
 
 theorem StrongNeck.exists_compactDomain_region (nk : StrongNeck S eps x t) :
-    ∃ K : CompactDomain M, K.carrier = nk.region ∧ x ∈ interior K.carrier := by
+    ∃ K : Geometry.Neck.CompactDomain M, K.carrier = nk.region ∧ x ∈ interior K.carrier := by
   have hsmall : (10 : ℝ) < eps⁻¹ := (lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr
     (by linarith [nk.eps_small])
   have hsrc : univ ×ˢ Icc (-10 : ℝ) 10 ⊆ nk.map.source := by
@@ -53,13 +53,13 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-  {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps : ℝ} {x : M} {t : ℝ} {U : Set M}
+  {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps : ℝ} {x : M} {t : ℝ} {U : Set M}
 
 omit [SigmaCompactSpace M] in
 theorem LocalCap.exists_compactDomain (cap : LocalCap S eps x t U) :
-    ∃ K : CompactDomain M, K.carrier = U ∧ x ∈ interior K.carrier := by
+    ∃ K : Geometry.Neck.CompactDomain M, K.carrier = U ∧ x ∈ interior K.carrier := by
   obtain ⟨T, hT⟩ := DifferentialGeometry.Geometry.Neck.exists_compactDomain_of_cylinder_slab cap.tubeMap
     (by norm_num : (0 : ℝ) < 1) cap.tube_domain
   have hTtube : T.carrier = cap.tube := hT.trans cap.tube_eq

@@ -29,12 +29,12 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-  [T2Space (TangentBundle ThreeSpaceModel M)]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+  [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)]
 
 theorem highCurvatureFlowSequence_hasInjRadiusAt_eventually_on_carrier
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
@@ -49,14 +49,14 @@ theorem highCurvatureFlowSequence_hasInjRadiusAt_eventually_on_carrier
           y rho := by
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   obtain ⟨kappa, hkappa, hbelow⟩ :=
-    spatial_no_local_collapsing (I := ThreeSpaceModel) hT S hS hdim (rho := 1) one_pos
-  obtain ⟨iota, hiota, hinj⟩ := Geometry.Riemannian.local_metric_injectivity (I := ThreeSpaceModel) hkappa
+    spatial_no_local_collapsing (I := Topology.Manifold.ThreeSpaceModel) hT S hS hdim (rho := 1) one_pos
+  obtain ⟨iota, hiota, hinj⟩ := Geometry.Riemannian.local_metric_injectivity (I := Topology.Manifold.ThreeSpaceModel) hkappa
   refine ⟨iota * (1 / 4), mul_pos hiota (by norm_num), ?_⟩
   have hrm := highCurvatureFlowSequence_rmNormSq_eventually_le_of_past_scalar_maximum
     hT S hS x t htmem htpos hpos hmax hscalar
   filter_upwards [hrm, hscalar.eventually_ge_atTop 1] with i hi hQi s hs y
   let F := (highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term i
-  let P := parabolicSolution (I := ThreeSpaceModel) S (t i) (S.scalar (t i) (x i)) (hpos i) (htmem i)
+  let P := parabolicSolution (I := Topology.Manifold.ThreeSpaceModel) S (t i) (S.scalar (t i) (x i)) (hpos i) (htmem i)
   have hsP : s ∈ (parabolicInterval (RealTimeInterval.closedOpen 0 T hT)
       (t i) (S.scalar (t i) (x i)) (htmem i)).carrier :=
     highCurvatureInterval_carrier_subset hT S x t htpos hpos htmem i hs
@@ -67,7 +67,7 @@ theorem highCurvatureFlowSequence_hasInjRadiusAt_eventually_on_carrier
     change (1 / 4 : ℝ) ^ 4 * F.rmNormSq s z ≤ 1
     norm_num
     linarith
-  have hnoncollapse := parabolic_spatial_noncollapse (I := ThreeSpaceModel) S (t i)
+  have hnoncollapse := parabolic_spatial_noncollapse (I := Topology.Manifold.ThreeSpaceModel) S (t i)
     (S.scalar (t i) (x i)) (hpos i) (htmem i) kappa 1 hbelow
   have hscale : B.radius ≤ Real.sqrt (S.scalar (t i) (x i)) * 1 := by
     have hsqrt : 1 ≤ Real.sqrt (S.scalar (t i) (x i)) := by
@@ -75,14 +75,14 @@ theorem highCurvatureFlowSequence_hasInjRadiusAt_eventually_on_carrier
     change (1 / 4 : ℝ) ≤ _
     linarith
   have hvol := (hnoncollapse.2 ⟨s, hsP⟩ B hscale hcontrol).2
-  have hcurv : ∀ z ∈ riemannianBallOf (I := ThreeSpaceModel) (F.S.base.metric s) y (1 / 4),
-      (1 / 4 : ℝ) ^ 4 * Tensor0SBundle.normSq0S (I := ThreeSpaceModel) (F.S.base.metric s) z 4
+  have hcurv : ∀ z ∈ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (F.S.base.metric s) y (1 / 4),
+      (1 / 4 : ℝ) ^ 4 * Tensor0SBundle.normSq0S (I := Topology.Manifold.ThreeSpaceModel) (F.S.base.metric s) z 4
         (metricRm04At (F.S.base.metric s) z) ≤ 1 := by
     intro z hz
     exact hcontrol z hz
   have hvol' : ENNReal.ofReal (kappa * (1 / 4 : ℝ) ^ Module.finrank ℝ ThreeSpace) ≤
-      riemannianVolumeMeasure ThreeSpaceModel F.M (F.S.base.metric s)
-        (riemannianBallOf (I := ThreeSpaceModel) (F.S.base.metric s) y (1 / 4)) := by
+      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel F.M (F.S.base.metric s)
+        (riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (F.S.base.metric s) y (1 / 4)) := by
     rw [ENNReal.ofReal_mul hkappa.le,
       ENNReal.ofReal_pow (by norm_num : (0 : ℝ) ≤ 1 / 4)]
     convert hvol using 1
@@ -95,7 +95,7 @@ theorem highCurvatureFlowSequence_hasInjRadiusAt_eventually_on_carrier
 
 theorem highCurvatureFlowSequence_hasInjRadiusAt_eventually
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))

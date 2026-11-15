@@ -21,7 +21,7 @@ variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
   (C : SphericalCapping M N T)
 
 theorem isPoincareStandard_component_of_cylindrical_core
-    (x : T.core) (U : PartialDiffeomorph Geometry.Neck.CylinderModel (𝓡 3) Cylinder M.Carrier ∞)
+    (x : T.core) (U : PartialDiffeomorph Geometry.Neck.CylinderModel (𝓡 3) Geometry.Neck.Cylinder M.Carrier ∞)
     (hU : univ ×ˢ Icc (0 : ℝ) 1 ⊆ U.source)
     (hcore : U '' (univ ×ˢ Icc (0 : ℝ) 1) = Subtype.val '' connectedComponent x)
     (b₀ b₁ : T.Boundary)
@@ -36,7 +36,7 @@ theorem isPoincareStandard_component_of_cylindrical_core
 
 
 theorem isPoincareStandard_component_of_returned_cylinder
-    (R : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M.Carrier ∞)
+    (R : PartialDiffeomorph Geometry.Neck.CylinderModel Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M.Carrier ∞)
     (hR : univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source)
     (b₀ b₁ : T.Boundary)
     (hzero : range (fun z : Sphere 2 => R (z, 0)) = range (T.boundarySphere b₀))

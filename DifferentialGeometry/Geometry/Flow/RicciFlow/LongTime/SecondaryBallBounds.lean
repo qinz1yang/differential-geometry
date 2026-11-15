@@ -20,7 +20,7 @@ universe u
 
 theorem secondary_unit_ball_scalar
     {P : OrientedThreeStage.{u}} {g : P.Metric} {y : P.Carrier} {eps C1 C2 C L Q : ℝ}
-    (W : SpatialCanonicalWitness g eps C1 C2 y)
+    (W : Geometry.Neck.SpatialCanonicalWitness g eps C1 C2 y)
     (hC : 1 ≤ C) (hC2 : 2 * C2 ≤ C) (hL : 3 ≤ L) (hQ : 0 < Q)
     (hupper : metricScalarAt g y < Q * (L + 1)) :
     1 / 2 ≤ C * L ∧

@@ -49,7 +49,7 @@ theorem exists_prepared_spatial_initial_state_with_distance_scalars_with_reserve
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               C.epsilon C.Cbirth (max C.Cbirth (C.Cgrad : ℝ)) y, W.capTubeHasNeckChart C.epsilon) ∧
       ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
       ∃ (pBase : CutoffParameters)
@@ -198,7 +198,7 @@ theorem exists_prepared_spatial_initial_state_with_distance_scalars :
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               C.epsilon C.Cbirth (max C.Cbirth (C.Cgrad : ℝ)) y, W.capTubeHasNeckChart C.epsilon) ∧
       ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
       ∃ (pBase : CutoffParameters)
@@ -262,7 +262,7 @@ theorem exists_prepared_spatial_initial_state :
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               C.epsilon C.Cbirth (max C.Cbirth (C.Cgrad : ℝ)) y, W.capTubeHasNeckChart C.epsilon) ∧
       ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
       ∃ (pBase : CutoffParameters)

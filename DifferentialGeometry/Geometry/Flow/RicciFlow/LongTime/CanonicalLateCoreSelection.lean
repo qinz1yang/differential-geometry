@@ -138,7 +138,7 @@ theorem lateCoreAt_of_selected_retained {P : OrientedThreeStage.{u}} {g : P.Metr
         ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
         ∀ y ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
           K₁ * (r ^ 2)⁻¹ ≤ metricScalarAt (H.stageMetric (H.activeStage t) t) y →
-          ∃ W : SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ε C1 C2 y,
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ε C1 C2 y,
             W.capTubeHasNeckChart ε := by
   by_contra hcon
   have hk : ∀ k : ℕ, ∃ (n : ℕ) (t : Icc (0 : ℝ) (F.tower.history n).toHistory.horizon)
@@ -152,7 +152,7 @@ theorem lateCoreAt_of_selected_retained {P : OrientedThreeStage.{u}} {g : P.Metr
         ((F.tower.history n).toHistory.activeStage t) t) p (A * r) ∧
       ((k : ℝ) + 1) * (r ^ 2)⁻¹ ≤ metricScalarAt ((F.tower.history n).toHistory.stageMetric
         ((F.tower.history n).toHistory.activeStage t) t) x ∧
-      ¬ ∃ W : SpatialCanonicalWitness ((F.tower.history n).toHistory.stageMetric
+      ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness ((F.tower.history n).toHistory.stageMetric
           ((F.tower.history n).toHistory.activeStage t) t) ε C1 C2 x,
         W.capTubeHasNeckChart ε := by
     intro k

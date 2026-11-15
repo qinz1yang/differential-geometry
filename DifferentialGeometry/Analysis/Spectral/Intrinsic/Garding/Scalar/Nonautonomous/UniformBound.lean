@@ -710,7 +710,7 @@ theorem finite_lap_uniform
     tensorHsSmoothRepr (I := I) (M := M) v hv
   let L : SmoothCcTensor q 0 0 := scalarLapDiffCc (I := I) q (h t) U
   let hc := tensorResolventL2_isCompactOperator (I := I) (M := M) q 0 0
-  have hrepr (i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+  have hrepr (i : Parabolic.TensorSpectral.TensorEigenIdx
       (I := I) (M := M) q 0 0) :
       tensorL2Coeff (I := I) (M := M) hc (SmoothCcTensor.toL2 U) i = v.coeff i := by
     dsimp only [U]
@@ -764,7 +764,7 @@ theorem cc_a2_uniform
       ∀ n : ℕ, ∃ Cmid : ℝ, 0 ≤ Cmid ∧
         ∀ s ∈ Set.Icc (0 : ℝ) tau,
           ∀ (F : Finset
-              (DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+              (Parabolic.TensorSpectral.TensorEigenIdx
                 (I := I) (M := M) (g_fam (T : ℝ)) 0 0))
             (v : TensorHs (I := I) (M := M) (g_fam (T : ℝ)) 0 0 0)
             (hv : (Function.support v.coeff).Finite),

@@ -90,14 +90,14 @@ private theorem band_subset_cap_of_center_mem
     cases side <;> norm_num [I, boundaryLevel]
 
 theorem exists_capCore_cutting_side_of_boundary_spheres_subset
-    (a : T.Index) {U : Set M} (cap : CapCore U)
-    (hsmooth : ∀ side : Bool, IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (T.boundarySphere (a, side)))
+    (a : T.Index) {U : Set M} (cap : Geometry.Neck.CapCore U)
+    (hsmooth : ∀ side : Bool, IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ (T.boundarySphere (a, side)))
     (hinside : ∀ side : Bool, range (T.boundarySphere (a, side)) ⊆ interior U) :
-    ∃ (side : Bool) (K : Set M), Nonempty (CapCore K) ∧ K ⊆ interior U ∧
+    ∃ (side : Bool) (K : Set M), Nonempty (Geometry.Neck.CapCore K) ∧ K ⊆ interior U ∧
       frontier K = range (T.boundarySphere (a, side)) ∧ Disjoint K (T.removedBand a) := by
   classical
   choose K hK hcompact hreg hfront hKU using fun side =>
-    DifferentialGeometry.Topology.ThreeManifold.CapCore.exists_cap_core_side_of_sphere_embedding cap (T.boundarySphere (a, side)) (hsmooth side) (hinside side)
+    Geometry.Neck.CapCore.exists_cap_core_side_of_sphere_embedding cap (T.boundarySphere (a, side)) (hsmooth side) (hinside side)
   let q : Sphere 2 := ⟨EuclideanSpace.single 0 1, by simp⟩
   have hex : ∃ side : Bool, T.tube a (q, ⟨0, by norm_num⟩) ∉ K side := by
     by_contra h
@@ -138,20 +138,20 @@ theorem exists_capCore_cutting_side_of_boundary_spheres_subset
   exact disjoint_right.mpr fun x hxband hxK => interior_subset (hout hxband) hxK
 
 theorem exists_capCore_cutting_side_of_closedBand_subset
-    (a : T.Index) {U : Set M} (cap : CapCore U)
-    (hsmooth : ∀ side : Bool, IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (T.boundarySphere (a, side)))
+    (a : T.Index) {U : Set M} (cap : Geometry.Neck.CapCore U)
+    (hsmooth : ∀ side : Bool, IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ (T.boundarySphere (a, side)))
     (hinside : T.tube a '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1} ⊆ interior U) :
-    ∃ (side : Bool) (K : Set M), Nonempty (CapCore K) ∧ K ⊆ interior U ∧
+    ∃ (side : Bool) (K : Set M), Nonempty (Geometry.Neck.CapCore K) ∧ K ⊆ interior U ∧
       frontier K = range (T.boundarySphere (a, side)) ∧ Disjoint K (T.removedBand a) :=
   T.exists_capCore_cutting_side_of_boundary_spheres_subset a cap hsmooth
     (T.central_and_boundary_spheres_subset_of_closedBand_subset a hinside).2
 
 theorem exists_capCore_in_cutCore_of_boundary_spheres_subset
-    (a : T.Index) {U : Set M} (cap : CapCore U)
-    (hsmooth : ∀ side : Bool, IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (T.boundarySphere (a, side)))
+    (a : T.Index) {U : Set M} (cap : Geometry.Neck.CapCore U)
+    (hsmooth : ∀ side : Bool, IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ (T.boundarySphere (a, side)))
     (hinside : ∀ side : Bool, range (T.boundarySphere (a, side)) ⊆ interior U)
     (hanchor : ∀ j : T.Index, j ≠ a → ∃ z ∈ T.removedBand j, z ∉ interior U) :
-    ∃ (side : Bool) (K : Set M), Nonempty (CapCore K) ∧ K ⊆ interior U ∧
+    ∃ (side : Bool) (K : Set M), Nonempty (Geometry.Neck.CapCore K) ∧ K ⊆ interior U ∧
       frontier K = range (T.boundarySphere (a, side)) ∧ K ⊆ T.core := by
   obtain ⟨side, K, hK, hKU, hfront, havoid⟩ :=
     T.exists_capCore_cutting_side_of_boundary_spheres_subset a cap hsmooth hinside
@@ -174,34 +174,34 @@ theorem exists_capCore_in_cutCore_of_boundary_spheres_subset
   exact interior_subset (hout hxj) hx
 
 theorem exists_capCore_in_cutCore_of_single_cut_boundary_spheres_subset
-    [Subsingleton T.Index] (a : T.Index) {U : Set M} (cap : CapCore U)
-    (hsmooth : ∀ side : Bool, IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (T.boundarySphere (a, side)))
+    [Subsingleton T.Index] (a : T.Index) {U : Set M} (cap : Geometry.Neck.CapCore U)
+    (hsmooth : ∀ side : Bool, IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ (T.boundarySphere (a, side)))
     (hinside : ∀ side : Bool, range (T.boundarySphere (a, side)) ⊆ interior U) :
-    ∃ (side : Bool) (K : Set M), Nonempty (CapCore K) ∧ K ⊆ interior U ∧
+    ∃ (side : Bool) (K : Set M), Nonempty (Geometry.Neck.CapCore K) ∧ K ⊆ interior U ∧
       frontier K = range (T.boundarySphere (a, side)) ∧ K ⊆ T.core :=
   T.exists_capCore_in_cutCore_of_boundary_spheres_subset a cap hsmooth hinside
     (fun j hja => (hja (Subsingleton.elim j a)).elim)
 
 theorem exists_capCore_in_cutCore_of_spatialNeck_center_close
-    [IsManifold ThreeSpaceModel ∞ M]
-    {J : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) J}
+    [IsManifold Manifold.ThreeSpaceModel ∞ M]
+    {J : RealTimeInterval} {S : SolutionOn (I := Manifold.ThreeSpaceModel) (M := M) J}
     {eps epsc t : ℝ} {x p : M} {U : Set M} (cap : LocalCap S epsc x t U)
     (hdepth : ∀ y ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t x) ≤ metricDistance (S.base.metric t) x y)
-    (nk : SpatialNeck (S.base.metric t) eps p) (a : T.Index)
+      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x y)
+    (nk : Geometry.Neck.SpatialNeck (S.base.metric t) eps p) (a : T.Index)
     (hmap : ∀ q : TubeDomain, q.2.val ∈ Icc (-1 : ℝ) 1 →
       T.tube a q = nk.map (q.1, q.2.val))
     (hclose : riemannianEDistOf (S.base.metric t) x p +
       ENNReal.ofReal (7 * Real.sqrt (1 + eps) / Real.sqrt (metricScalarAt (S.base.metric t) p)) <
         ENNReal.ofReal (10000 / Real.sqrt (S.scalar t x)))
     (hanchor : ∀ j : T.Index, j ≠ a → ∃ z ∈ T.removedBand j, z ∉ interior cap.core.carrier) :
-    ∃ (side : Bool) (K : Set M), Nonempty (CapCore K) ∧ K ⊆ interior cap.core.carrier ∧
+    ∃ (side : Bool) (K : Set M), Nonempty (Geometry.Neck.CapCore K) ∧ K ⊆ interior cap.core.carrier ∧
       frontier K = range (T.boundarySphere (a, side)) ∧ K ⊆ T.core := by
   have hinside := T.closedBand_subset_cap_core_interior_of_spatialNeck_center_close
     cap hdepth nk a hmap hclose
   have hsmall : (1 : ℝ) < eps⁻¹ :=
     (one_lt_inv₀ nk.eps_pos).mpr (nk.eps_small.trans (by norm_num))
-  have hsmooth : ∀ side : Bool, IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (T.boundarySphere (a, side)) := by
+  have hsmooth : ∀ side : Bool, IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ (T.boundarySphere (a, side)) := by
     intro side
     have heq : (T.boundarySphere (a, side) : Sphere 2 → M) =
         fun z => nk.map (z, (boundaryLevel side).val) := by
@@ -232,16 +232,16 @@ private theorem closedBand_subset_interior_of_meets_of_frontier_eq_boundarySpher
   exact ⟨x, ⟨q, ⟨hq.1.le, hq.2.le⟩, hqx⟩, hxK⟩
 
 theorem exists_capCore_in_cutCore_of_captured_boundary_spheres
-    (a : T.Index) {U : Set M} (cap : CapCore U)
-    (hsmooth : ∀ b : T.Boundary, IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (T.boundarySphere b))
+    (a : T.Index) {U : Set M} (cap : Geometry.Neck.CapCore U)
+    (hsmooth : ∀ b : T.Boundary, IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ (T.boundarySphere b))
     (hinside : ∀ side : Bool, range (T.boundarySphere (a, side)) ⊆ interior U) :
-    ∃ (b : T.Boundary) (K : Set M), Nonempty (CapCore K) ∧ K ⊆ interior U ∧
+    ∃ (b : T.Boundary) (K : Set M), Nonempty (Geometry.Neck.CapCore K) ∧ K ⊆ interior U ∧
       frontier K = range (T.boundarySphere b) ∧ K ⊆ T.core := by
   classical
   let occupied (K : Set M) : Finset T.Index :=
     Finset.univ.filter (fun j => (K ∩ T.removedBand j).Nonempty)
   let candidate (n : ℕ) : Prop := ∃ (b : T.Boundary) (K : Set M),
-    Nonempty (CapCore K) ∧ K ⊆ interior U ∧ frontier K = range (T.boundarySphere b) ∧
+    Nonempty (Geometry.Neck.CapCore K) ∧ K ⊆ interior U ∧ frontier K = range (T.boundarySphere b) ∧
       Disjoint K (T.removedBand b.1) ∧ (occupied K).card = n
   have hex : ∃ n, candidate n := by
     obtain ⟨side, K, hK, hKU, hfront, havoid⟩ :=
@@ -275,21 +275,21 @@ theorem exists_capCore_in_cutCore_of_captured_boundary_spheres
 
 section
 
-variable [IsManifold ThreeSpaceModel ∞ M]
+variable [IsManifold Manifold.ThreeSpaceModel ∞ M]
 
 theorem exists_capCore_component_of_spatialNeck_center_close
-    {J : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) J}
+    {J : RealTimeInterval} {S : SolutionOn (I := Manifold.ThreeSpaceModel) (M := M) J}
     {eps epsc t : ℝ} {x p : M} {U : Set M} (cap : LocalCap S epsc x t U)
     (hdepth : ∀ y ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t x) ≤ metricDistance (S.base.metric t) x y)
-    (nk : SpatialNeck (S.base.metric t) eps p) (a : T.Index)
+      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x y)
+    (nk : Geometry.Neck.SpatialNeck (S.base.metric t) eps p) (a : T.Index)
     (hmap : ∀ q : TubeDomain, q.2.val ∈ Icc (-1 : ℝ) 1 →
       T.tube a q = nk.map (q.1, q.2.val))
     (hclose : riemannianEDistOf (S.base.metric t) x p +
       ENNReal.ofReal (7 * Real.sqrt (1 + eps) / Real.sqrt (metricScalarAt (S.base.metric t) p)) <
         ENNReal.ofReal (10000 / Real.sqrt (S.scalar t x)))
     (hanchor : ∀ j : T.Index, j ≠ a → ∃ z ∈ T.removedBand j, z ∉ interior cap.core.carrier) :
-    ∃ (side : Bool) (K : Set M), Nonempty (CapCore K) ∧ K ⊆ interior cap.core.carrier ∧
+    ∃ (side : Bool) (K : Set M), Nonempty (Geometry.Neck.CapCore K) ∧ K ⊆ interior cap.core.carrier ∧
       frontier K = range (T.boundarySphere (a, side)) ∧ K ⊆ T.core ∧
       ∀ z : T.core, z.val ∈ K → connectedComponent z = (Subtype.val : T.core → M) ⁻¹' K := by
   obtain ⟨side, K, hK, hKU, hfront, hcore⟩ :=
@@ -301,13 +301,13 @@ theorem exists_capCore_component_of_spatialNeck_center_close
 variable [SigmaCompactSpace M]
 
 theorem exists_capCore_discarded_component_of_spatialNeck_center_close
-    {J : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) J}
+    {J : RealTimeInterval} {S : SolutionOn (I := Manifold.ThreeSpaceModel) (M := M) J}
     {eps epsc C1 C2 t : ℝ} {x p : M}
     (W : CanonicalWitness S epsc C1 C2 x t)
     (cap : LocalCap S epsc x t W.domain.carrier)
     (hdepth : ∀ y ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t x) ≤ metricDistance (S.base.metric t) x y)
-    (nk : SpatialNeck (S.base.metric t) eps p) (a : T.Index)
+      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x y)
+    (nk : Geometry.Neck.SpatialNeck (S.base.metric t) eps p) (a : T.Index)
     (hmap : ∀ q : TubeDomain, q.2.val ∈ Icc (-1 : ℝ) 1 →
       T.tube a q = nk.map (q.1, q.2.val))
     (hclose : riemannianEDistOf (S.base.metric t) x p +
@@ -317,7 +317,7 @@ theorem exists_capCore_discarded_component_of_spatialNeck_center_close
     (R : Set (ConnectedComponents T.core))
     (hlow : ∀ c ∈ R, ∃ z : T.core, ConnectedComponents.mk z = c ∧
       C2 * S.scalar t z.val < S.scalar t x) :
-    ∃ (side : Bool) (K : Set M), Nonempty (CapCore K) ∧ K ⊆ interior cap.core.carrier ∧
+    ∃ (side : Bool) (K : Set M), Nonempty (Geometry.Neck.CapCore K) ∧ K ⊆ interior cap.core.carrier ∧
       frontier K = range (T.boundarySphere (a, side)) ∧ K ⊆ T.core ∧
       (∀ z : T.core, z.val ∈ K →
         connectedComponent z = (Subtype.val : T.core → M) ⁻¹' K) ∧

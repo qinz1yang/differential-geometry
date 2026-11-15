@@ -65,24 +65,24 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
 private theorem tensorSobolevWeight_three_le_weighted_average_two_four
     (g : SmoothRiemannianMetric I M) {s : ℕ}
-    (i : TensorEigenIdx (I := I) (M := M) g 0 s) {t : ℝ} (ht : 0 < t) :
+    (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 s) {t : ℝ} (ht : 0 < t) :
     tensorSobolevWeight (I := I) (M := M) i ((3 : ℕ) : ℝ) ≤
       (t * tensorSobolevWeight (I := I) (M := M) i ((2 : ℕ) : ℝ) +
         tensorSobolevWeight (I := I) (M := M) i ((4 : ℕ) : ℝ) / t) / 2 := by
   have e2 : tensorSobolevWeight (I := I) (M := M) i ((2 : ℕ) : ℝ) =
-      (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ 2 := by
+      (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ 2 := by
     simp only [tensorSobolevWeight]
     exact Real.rpow_natCast _ 2
   have e3 : tensorSobolevWeight (I := I) (M := M) i ((3 : ℕ) : ℝ) =
-      (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ 3 := by
+      (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ 3 := by
     simp only [tensorSobolevWeight]
     exact Real.rpow_natCast _ 3
   have e4 : tensorSobolevWeight (I := I) (M := M) i ((4 : ℕ) : ℝ) =
-      (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ 4 := by
+      (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ 4 := by
     simp only [tensorSobolevWeight]
     exact Real.rpow_natCast _ 4
   rw [e2, e3, e4]
-  set w : ℝ := 1 + TensorEigenIdx.lambda (I := I) (M := M) i
+  set w : ℝ := 1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i
   rw [le_div_iff₀ (by norm_num : (0 : ℝ) < 2)]
   have hcancel : t * (w ^ 4 / t) = w ^ 4 := by
     field_simp
@@ -101,7 +101,7 @@ private theorem ccTensorToHs_norm_three_sq_le_weighted_average_two_four
       (t * ‖ccTensorToHs (I := I) (M := M) g s ((2 : ℕ) : ℝ) S‖ ^ 2 +
         ‖ccTensorToHs (I := I) (M := M) g s ((4 : ℕ) : ℝ) S‖ ^ 2 / t) / 2 := by
   classical
-  let c : TensorEigenIdx (I := I) (M := M) g 0 s → ℝ := fun i =>
+  let c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 s → ℝ := fun i =>
     tensorL2Coeff (I := I) (M := M)
       (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s)
       (SmoothCcTensor.toL2 S) i
@@ -114,7 +114,7 @@ private theorem ccTensorToHs_norm_three_sq_le_weighted_average_two_four
       tensorSobolevWeight (I := I) (M := M) i σ * (c i) ^ 2) := by
     intro σ
     exact (ccTensorToHs (I := I) (M := M) g s σ S).weighted_summable
-  have hkey : ∀ i : TensorEigenIdx (I := I) (M := M) g 0 s,
+  have hkey : ∀ i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 s,
       tensorSobolevWeight (I := I) (M := M) i ((3 : ℕ) : ℝ) * (c i) ^ 2 ≤
         (t * (tensorSobolevWeight (I := I) (M := M) i ((2 : ℕ) : ℝ) *
             (c i) ^ 2) +
@@ -126,14 +126,14 @@ private theorem ccTensorToHs_norm_three_sq_le_weighted_average_two_four
     have hstep := mul_le_mul_of_nonneg_right hweight (sq_nonneg (c i))
     refine hstep.trans (le_of_eq ?_)
     field_simp
-  have hsumR : Summable (fun i : TensorEigenIdx (I := I) (M := M) g 0 s =>
+  have hsumR : Summable (fun i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 s =>
       (t * (tensorSobolevWeight (I := I) (M := M) i ((2 : ℕ) : ℝ) *
           (c i) ^ 2) +
         tensorSobolevWeight (I := I) (M := M) i ((4 : ℕ) : ℝ) *
           (c i) ^ 2 / t) / 2) :=
     (((hsm _).mul_left t).add ((hsm _).div_const t)).div_const 2
   have hle := Summable.tsum_le_tsum hkey (hsm _) hsumR
-  have htsum : (∑' i : TensorEigenIdx (I := I) (M := M) g 0 s,
+  have htsum : (∑' i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 s,
       (t * (tensorSobolevWeight (I := I) (M := M) i ((2 : ℕ) : ℝ) *
           (c i) ^ 2) +
         tensorSobolevWeight (I := I) (M := M) i ((4 : ℕ) : ℝ) *

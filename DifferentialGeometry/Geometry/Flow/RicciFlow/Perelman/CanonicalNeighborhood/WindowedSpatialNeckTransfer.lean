@@ -26,19 +26,19 @@ theorem exists_windowed_spatial_neck_transfer_threshold {alpha C1 C2 : ℝ}
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11) (hC1 : 0 ≤ C1) (hC2 : 1 ≤ C2) :
     ∃ delta₀ : ℝ, 0 < delta₀ ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
         (delta kappa eps : ℝ) (x : M) (t : ℝ)
         (W : WindowedModelWitness delta kappa S x t),
         delta ≤ delta₀ →
         ∀ K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0,
         ∀ y ∈ K.domain.carrier,
-        ∀ nk : SpatialNeck (W.model.S.base.metric 0) (neckModelTolerance alpha) y,
+        ∀ nk : Geometry.Neck.SpatialNeck (W.model.S.base.metric 0) (Geometry.Neck.neckModelTolerance alpha) y,
           (∀ z ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹,
             nk.map z ∈ riemannianClosedBallOf (W.model.S.base.metric 0)
               W.model.basepoint (modelRadius delta)) →
-          ∃ nk' : SpatialNeck (S.base.metric t) (2 * alpha) (W.embedding y),
-            nk'.map = partialDiffeomorphTransMixed nk.map W.embedding := by
+          ∃ nk' : Geometry.Neck.SpatialNeck (S.base.metric t) (2 * alpha) (W.embedding y),
+            nk'.map = Geometry.Metric.partialDiffeomorphTransMixed nk.map W.embedding := by
   let n := ⌈(2 * alpha)⁻¹⌉₊
   let B := 2 * C2 * C2 ^ (n + 2) + 243 * (1 + 3 * C2) * C2 * Real.sqrt 3
   let F := 486 * C2 * (1 + 3 * C2)
@@ -47,10 +47,10 @@ theorem exists_windowed_spatial_neck_transfer_threshold {alpha C1 C2 : ℝ}
   have hF : 0 < F := by dsimp only [F]; positivity
   have hR : 0 < 2 * C1 + 1 := by positivity
   let delta₀ := min ((2 * C1 + 1)⁻¹ ^ 2)
-    (min (2 * alpha) (min (1 / 4) (min F⁻¹ (neckSourceTolerance alpha / B))))
+    (min (2 * alpha) (min (1 / 4) (min F⁻¹ (Geometry.Neck.neckSourceTolerance alpha / B))))
   have hd0 : 0 < delta₀ := lt_min (sq_pos_of_pos (inv_pos.mpr hR))
     (lt_min (by positivity) (lt_min (by norm_num)
-      (lt_min (inv_pos.mpr hF) (div_pos (neckSourceTolerance_pos ha) hB))))
+      (lt_min (inv_pos.mpr hF) (div_pos (Geometry.Neck.neckSourceTolerance_pos ha) hB))))
   refine ⟨delta₀, hd0, ?_⟩
   intro M _ _ _ _ _ D S delta kappa eps x t W hd K y hy nk houter
   have hdR : delta ≤ (2 * C1 + 1)⁻¹ ^ 2 := hd.trans (min_le_left _ _)
@@ -60,7 +60,7 @@ theorem exists_windowed_spatial_neck_transfer_threshold {alpha C1 C2 : ℝ}
   have hdquarter : delta ≤ 1 / 4 := hdrest'.trans (min_le_left _ _)
   have hdrest'' := hdrest'.trans (min_le_right _ _)
   have hdF : delta ≤ F⁻¹ := hdrest''.trans (min_le_left _ _)
-  have hdB : delta ≤ neckSourceTolerance alpha / B := hdrest''.trans (min_le_right _ _)
+  have hdB : delta ≤ Geometry.Neck.neckSourceTolerance alpha / B := hdrest''.trans (min_le_right _ _)
   have hbuffer : 2 * C1 ≤ modelRadius delta := by
     have hh := modelRadius_anti W.eps_pos hdR
     have heq : modelRadius ((2 * C1 + 1)⁻¹ ^ 2) = 2 * C1 + 1 := by
@@ -74,7 +74,7 @@ theorem exists_windowed_spatial_neck_transfer_threshold {alpha C1 C2 : ℝ}
     have hh := mul_le_mul_of_nonneg_left hdF hF.le
     rw [mul_inv_cancel₀ hF.ne'] at hh
     exact hh
-  have hbudget : B * delta ≤ neckSourceTolerance alpha := by
+  have hbudget : B * delta ≤ Geometry.Neck.neckSourceTolerance alpha := by
     have hh := (le_div_iff₀ hB).mp hdB
     simpa only [mul_comm] using hh
   obtain ⟨hq, hQ, ⟨C⟩⟩ := W.exists_source_scalar_normalized_spatial_comparison
@@ -107,26 +107,26 @@ theorem exists_windowed_spatial_neck_center_transfer_threshold
     (hrho : 0 ≤ rho) (hK : 1 ≤ K) :
     ∃ delta0 : ℝ, 0 < delta0 ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
         (delta kappa : ℝ) (x : M) (t : ℝ)
         (W : WindowedModelWitness delta kappa S x t),
         delta ≤ delta0 → ∀ y : W.model.M,
         y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint rho →
         K⁻¹ ≤ W.model.S.scalar 0 y → W.model.S.scalar 0 y ≤ K →
         W.model.rmNormSq 0 y ≤ K ^ 2 →
-        ∀ nk : SpatialNeck (W.model.S.base.metric 0) (neckModelTolerance alpha) y,
-          ∃ nk' : SpatialNeck (S.base.metric t) (2 * alpha) (W.embedding y),
-            nk'.map = partialDiffeomorphTransMixed nk.map W.embedding ∧
+        ∀ nk : Geometry.Neck.SpatialNeck (W.model.S.base.metric 0) (Geometry.Neck.neckModelTolerance alpha) y,
+          ∃ nk' : Geometry.Neck.SpatialNeck (S.base.metric t) (2 * alpha) (W.embedding y),
+            nk'.map = Geometry.Metric.partialDiffeomorphTransMixed nk.map W.embedding ∧
             (2 * K)⁻¹ * S.scalar t x ≤ S.scalar t (W.embedding y) ∧
             S.scalar t (W.embedding y) ≤ (2 * K) * S.scalar t x ∧
-            Real.sqrt (S.scalar t x) * metricDistance (S.base.metric t) x (W.embedding y) ≤
+            Real.sqrt (S.scalar t x) * Geometry.Metric.metricDistance (S.base.metric t) x (W.embedding y) ≤
               2 * rho := by
-  have hba : neckModelTolerance alpha < alpha :=
-    (neckModelTolerance_le_smallness alpha).trans_lt
-      (backgroundJetSmallness_ceil_lt_self _ ha hsmall)
+  have hba : Geometry.Neck.neckModelTolerance alpha < alpha :=
+    (Geometry.Neck.neckModelTolerance_le_smallness alpha).trans_lt
+      (Geometry.Neck.backgroundJetSmallness_ceil_lt_self _ ha hsmall)
   obtain ⟨R, hR, hneck⟩ := Geometry.Neck.exists_uniform_spatial_neck_image_radius
-    (neckModelTolerance_pos ha) hba
+    (Geometry.Neck.neckModelTolerance_pos ha) hba
   let n := ⌈(2 * alpha)⁻¹⌉₊
   let B := 2 * K * K ^ (n + 2) + 243 * (1 + 3 * K) * K * Real.sqrt 3
   let A := 486 * K * (1 + 3 * K)
@@ -136,10 +136,10 @@ theorem exists_windowed_spatial_neck_center_transfer_threshold
   have hA : 0 < A := by dsimp only [A]; positivity
   have hL : 0 < L := by dsimp only [L]; positivity
   let delta0 := min (L⁻¹ ^ 2)
-    (min (2 * alpha) (min (1 / 4) (min A⁻¹ (neckSourceTolerance alpha / B))))
+    (min (2 * alpha) (min (1 / 4) (min A⁻¹ (Geometry.Neck.neckSourceTolerance alpha / B))))
   refine ⟨delta0, lt_min (sq_pos_of_pos (inv_pos.mpr hL))
     (lt_min (by positivity) (lt_min (by norm_num)
-      (lt_min (inv_pos.mpr hA) (div_pos (neckSourceTolerance_pos ha) hB)))), ?_⟩
+      (lt_min (inv_pos.mpr hA) (div_pos (Geometry.Neck.neckSourceTolerance_pos ha) hB)))), ?_⟩
   intro M _ _ _ _ _ D S delta kappa x t W hd y hy hqlo hqhi hrm nk
   have hdL : delta ≤ L⁻¹ ^ 2 := hd.trans (min_le_left _ _)
   have hrest := hd.trans (min_le_right _ _)
@@ -148,7 +148,7 @@ theorem exists_windowed_spatial_neck_center_transfer_threshold
   have hdquarter : delta ≤ 1 / 4 := hrest'.trans (min_le_left _ _)
   have hrest'' := hrest'.trans (min_le_right _ _)
   have hdA : delta ≤ A⁻¹ := hrest''.trans (min_le_left _ _)
-  have hdB : delta ≤ neckSourceTolerance alpha / B := hrest''.trans (min_le_right _ _)
+  have hdB : delta ≤ Geometry.Neck.neckSourceTolerance alpha / B := hrest''.trans (min_le_right _ _)
   have hLbuffer : L ≤ modelRadius delta := by
     have hh := modelRadius_anti W.eps_pos hdL
     have heq : modelRadius (L⁻¹ ^ 2) = L := by
@@ -166,7 +166,7 @@ theorem exists_windowed_spatial_neck_center_transfer_threshold
   have hscalar : 486 * K * (1 + 3 * K) * delta ≤ 1 := by
     have hh := mul_le_mul_of_nonneg_left hdA hA.le
     rwa [mul_inv_cancel₀ hA.ne'] at hh
-  have hbudget : B * delta ≤ neckSourceTolerance alpha := by
+  have hbudget : B * delta ≤ Geometry.Neck.neckSourceTolerance alpha := by
     have hh := (le_div_iff₀ hB).mp hdB
     simpa only [mul_comm] using hh
   obtain ⟨hq, hQ, hratio, hlo, hhi, ⟨cmp⟩⟩ :=
@@ -208,7 +208,7 @@ theorem exists_windowed_spatial_neck_center_transfer_threshold
   have hdistance := (W.metricDistance_bounds_on_model_ball hdquarter hrho hdistbuffer
     W.model.basepoint hp y hy).2
   rw [W.base_map] at hdistance
-  have hyreal : metricDistance (W.model.S.base.metric 0) W.model.basepoint y ≤ rho :=
+  have hyreal : Geometry.Metric.metricDistance (W.model.S.base.metric 0) W.model.basepoint y ≤ rho :=
     ENNReal.toReal_le_of_le_ofReal hrho hy
   have hsqrt : Real.sqrt (1 + delta) ≤ 2 := by
     apply (Real.sqrt_le_iff).mpr

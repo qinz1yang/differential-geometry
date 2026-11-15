@@ -33,7 +33,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 theorem poleEndpointRescaledFlowSeq_isAncientKappaSolution
-    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
+    (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) (b : ℝ) (hbmem : b ∈ ancientTimeInterval.carrier)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
     (hsigma : ∀ i, 0 < tau i + b) (i : ℕ) :
@@ -53,22 +53,22 @@ theorem poleEndpointRescaledFlowSeq_isAncientKappaSolution
     (-tau i) (tau i + b)⁻¹ (inv_pos.mpr (hsigma i)) htime (q i) le_rfl (q i) hcurv
 
 theorem _root_.DifferentialGeometry.CheegerGromovCompactness.HalfLineMetricConvergenceData.poleEndpoint_isAncientKappaSolution
-    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
+    (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) (b : ℝ) (hbmem : b ∈ ancientTimeInterval.carrier)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
     (hsigma : ∀ i, 0 < tau i + b)
-    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {phi : ℕ → ℕ}
+    {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {phi : ℕ → ℕ}
     (Phi : PointedCGHMaps
       (poleEndpointRescaledFlowSeq F rfl rfl b hbmem tau q hsigma) P phi)
-    {R : SmoothRiemannianMetric ThreeSpaceModel P.M} {bf : BumpFamily Phi}
+    {R : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M} {bf : BumpFamily Phi}
     {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
     (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
     (hconnected : ConnectedSpace P.M)
     (hcomplete : ∀ s ≤ (0 : ℝ), MetricComplete
-      ({ P with metric := co.gInf s } : PointedRiemannianManifold ThreeSpaceModel))
-    {f : C^∞⟮ThreeSpaceModel, P.M; ℝ⟯}
+      ({ P with metric := co.gInf s } : PointedRiemannianManifold Topology.Manifold.ThreeSpaceModel))
+    {f : C^∞⟮Topology.Manifold.ThreeSpaceModel, P.M; ℝ⟯}
     (hmodels : NoncompactShrinkerIsometryModels
-      ({ P with metric := co.gInf 0 } : PointedRiemannianManifold ThreeSpaceModel) (co.gInf 0) f) :
+      ({ P with metric := co.gInf 0 } : PointedRiemannianManifold Topology.Manifold.ThreeSpaceModel) (co.gInf 0) f) :
     IsAncientKappaSolution kappa (co.pointedFlow Phi rfl Subset.rfl) := by
   apply co.pointedFlow_isAncientKappaSolution Phi rfl
     (poleEndpointRescaledFlowSeq_isAncientKappaSolution F hF b hbmem tau htau q hsigma)
@@ -107,30 +107,30 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 theorem _root_.DifferentialGeometry.CheegerGromovCompactness.HalfLineMetricConvergenceData.poleEndpoint_metric_inner_eq_sub_two_mul_ricci
-    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
+    (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) (b : ℝ) (hbmem : b ∈ ancientTimeInterval.carrier)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
     (hsigma : ∀ i, 0 < tau i + b)
-    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {phi : ℕ → ℕ}
+    {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {phi : ℕ → ℕ}
     (Phi : PointedCGHMaps
       (poleEndpointRescaledFlowSeq F rfl rfl b hbmem tau q hsigma) P phi)
-    {R : SmoothRiemannianMetric ThreeSpaceModel P.M} {bf : BumpFamily Phi}
+    {R : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M} {bf : BumpFamily Phi}
     {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
     (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
     (hconnected : ConnectedSpace P.M) (hnoncompact : NoncompactSpace P.M)
     (hcomplete : ∀ s ≤ (0 : ℝ), MetricComplete
-      ({ P with metric := co.gInf s } : PointedRiemannianManifold ThreeSpaceModel))
-    {f : C^∞⟮ThreeSpaceModel, P.M; ℝ⟯} (hsol : gradientRicciSoliton (co.gInf 0) f 1)
+      ({ P with metric := co.gInf s } : PointedRiemannianManifold Topology.Manifold.ThreeSpaceModel))
+    {f : C^∞⟮Topology.Manifold.ThreeSpaceModel, P.M; ℝ⟯} (hsol : gradientRicciSoliton (co.gInf 0) f 1)
     (hmodels : NoncompactShrinkerIsometryModels
-      ({ P with metric := co.gInf 0 } : PointedRiemannianManifold ThreeSpaceModel) (co.gInf 0) f) :
-    ∀ t : ℝ, t ≤ 0 → ∀ x : P.M, ∀ v w : TangentSpace ThreeSpaceModel x,
+      ({ P with metric := co.gInf 0 } : PointedRiemannianManifold Topology.Manifold.ThreeSpaceModel) (co.gInf 0) f) :
+    ∀ t : ℝ, t ≤ 0 → ∀ x : P.M, ∀ v w : TangentSpace Topology.Manifold.ThreeSpaceModel x,
       (co.gInf t).inner x v w = (co.gInf 0).inner x v w -
         2 * t * ricciTensor (co.gInf 0) x v w := by
   let _ : ConnectedSpace P.M := hconnected
   let _ : NoncompactSpace P.M := hnoncompact
   let _ : Inhabited P.M := ⟨P.basepoint⟩
   let _ : LocallyPathConnectedSpace P.M := ChartedSpace.locallyPathConnectedSpace ThreeSpace P.M
-  let _ : SemilocallySimplyConnectedSpace P.M := manifold_semilocallySimplyConnectedSpace (I := ThreeSpaceModel)
+  let _ : SemilocallySimplyConnectedSpace P.M := manifold_semilocallySimplyConnectedSpace (I := Topology.Manifold.ThreeSpaceModel)
   let G := co.pointedFlow Phi rfl Subset.rfl
   have hG := co.poleEndpoint_isAncientKappaSolution F hF b hbmem tau htau q hsigma Phi
     hconnected hcomplete hmodels

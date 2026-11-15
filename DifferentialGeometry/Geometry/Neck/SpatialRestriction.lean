@@ -22,8 +22,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem SpatialNeck.exists_restrict_target
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-    [T2Space M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {p : M} {eps : ℝ}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    [T2Space M] {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {p : M} {eps : ℝ}
     (nk : SpatialNeck g eps p) (U : TopologicalSpace.Opens M)
     (hcapture : nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ⊆ U) :
     ∃ (hp : p ∈ U) (out : SpatialNeck (g.restrictOpen U) eps ⟨p, hp⟩),
@@ -37,7 +37,7 @@ theorem SpatialNeck.exists_restrict_target
   have hp : p ∈ U := by
     have hm := hcapture (mem_image_of_mem nk.map hcenter)
     rwa [nk.center_eq] at hm
-  let i := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeSpaceModel) U ⟨p, hp⟩
+  let i := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := Topology.Manifold.ThreeSpaceModel) U ⟨p, hp⟩
   let out := nk.restrictOpen (x := ⟨p, hp⟩) hcapture
   have hitarget : i.target = (U : Set M) := U.openPartialHomeomorphSubtypeCoe_target ⟨p, hp⟩
   refine ⟨hp, out, rfl, ?_, ?_, ?_, ?_⟩
@@ -64,8 +64,8 @@ theorem SpatialNeck.exists_restrict_target
     exact metricScalarAt_restrictOpen g U x
 
 theorem SpatialNeck.controlled_range_subset_connectedComponent
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {p : M} {eps : ℝ} (nk : SpatialNeck g eps p) :
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {p : M} {eps : ℝ} (nk : SpatialNeck g eps p) :
     nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ⊆ connectedComponent p := by
   let : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
     (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
@@ -78,8 +78,8 @@ theorem SpatialNeck.controlled_range_subset_connectedComponent
     inv_pos.mpr nk.eps_pos⟩, nk.center_eq⟩
 
 theorem SpatialNeck.exists_of_restrictOpen
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-    [T2Space M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {U : TopologicalSpace.Opens M}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    [T2Space M] {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {U : TopologicalSpace.Opens M}
     {p : U} {eps : ℝ} (nk : SpatialNeck (g.restrictOpen U) eps p) :
     ∃ out : SpatialNeck g eps (p : M),
       out.center = nk.center ∧
@@ -87,19 +87,19 @@ theorem SpatialNeck.exists_of_restrictOpen
       (∀ x : U, out.map.symm (x : M) = nk.map.symm x) ∧
       out.map.source = nk.map.source ∧
       out.map.target = Subtype.val '' nk.map.target := by
-  let iU := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph ThreeSpaceModel U ⟨p⟩
-  let F := partialDiffeomorphTransMixed nk.map iU
+  let iU := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph Topology.Manifold.ThreeSpaceModel U ⟨p⟩
+  let F := Metric.partialDiffeomorphTransMixed nk.map iU
   have hmap (z : Cylinder) : F z = (nk.map z : M) := rfl
   have hsource : F.source = nk.map.source := by
     ext z
     change (z ∈ nk.map.source ∧ nk.map z ∈ (univ : Set U)) ↔ z ∈ nk.map.source
     simp only [mem_univ, and_true]
-  have hder (z : Cylinder) : mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel F z = mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map z :=
+  have hder (z : Cylinder) : mfderiv Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel F z = mfderiv Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel nk.map z :=
     mfderiv_subtypeVal_comp nk.map z
   have hscalar : metricScalarAt (g.restrictOpen U) p = metricScalarAt g (p : M) :=
     metricScalarAt_restrictOpen g U p
   have hQ : 0 < metricScalarAt g (p : M) := hscalar ▸ nk.Q_pos
-  let cmp : MetricComparisonOn (fun _ => nk.cylinder.metric 0)
+  let cmp : Metric.Comparison.MetricComparisonOn (fun _ => nk.cylinder.metric 0)
       (fun _ => DifferentialGeometry.scaleMetric (metricScalarAt g (p : M)) hQ g)
       F (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) {0} ⌈eps⁻¹⌉₊ eps := {
     pullback := nk.comparison.pullback
@@ -126,7 +126,7 @@ theorem SpatialNeck.exists_of_restrictOpen
     comparison := cmp }, rfl, hmap, ?_, hsource, ?_⟩
   · intro x
     change nk.map.symm (iU.symm (x : M)) = nk.map.symm x
-    rw [DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_symm_apply ThreeSpaceModel U ⟨p⟩ x.property]
+    rw [DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_symm_apply Topology.Manifold.ThreeSpaceModel U ⟨p⟩ x.property]
   · ext x
     change (x ∈ iU.target ∧ iU.symm x ∈ nk.map.target) ↔
       x ∈ Subtype.val '' nk.map.target
@@ -136,12 +136,12 @@ theorem SpatialNeck.exists_of_restrictOpen
     · rintro ⟨y, hy, rfl⟩
       refine ⟨?_, ?_⟩
       · exact iU.map_source (mem_univ y)
-      rw [DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_symm_apply ThreeSpaceModel U ⟨p⟩ y.property]
+      rw [DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_symm_apply Topology.Manifold.ThreeSpaceModel U ⟨p⟩ y.property]
       exact hy
 
 theorem exists_spatial_neck_frontier_on_connectedComponent
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-    [T2Space M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    [T2Space M] {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ}
     {ι : Type*} (b : Finset ι) (point : ι → M)
     (neck : ∀ i, SpatialNeck g eps (point i)) (level : ι → ℝ)
     (hlevel : ∀ i ∈ b, |level i| < eps⁻¹)
@@ -151,7 +151,7 @@ theorem exists_spatial_neck_frontier_on_connectedComponent
     (hdisjoint : (b : Set ι).Pairwise (fun i j =>
       Disjoint (range (fun q => (neck i).map (q, level i)))
         (range (fun q => (neck j).map (q, level j))))) :
-    let U := connectedComponentOpen (I := ThreeSpaceModel) c
+    let U := connectedComponentOpen (I := Topology.Manifold.ThreeSpaceModel) c
     let W' := (Subtype.val : U → M) ⁻¹' W
     ∃ (point' : {i // i ∈ b} → U)
       (neck' : ∀ i, SpatialNeck (g.restrictOpen U) eps (point' i)),

@@ -26,27 +26,27 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-def ConvergesOn {X : FlowSequence.{u}} {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel}
+def ConvergesOn {X : FlowSequence.{u}} {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
     {f : ℕ → ℕ} (F : PointedRiemannianConvergenceMaps (X.atTime 0) P f)
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := P.M) D) : Prop :=
+    {D : RealTimeInterval} (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) D) : Prop :=
   ∀ K : Set P.M, IsCompact K → ∀ a b : ℝ, a ≤ b → Set.Icc a b ⊆ D.carrier →
     ∀ order : ℕ, ∀ eps : ℝ, 0 < eps → ∀ᶠ i in Filter.atTop,
       Set.Icc a b ⊆ (X.interval (f i)).carrier ∧
       K ⊆ (F.partialDiffeomorph i).source ∧
-      Nonempty (MetricComparisonOn (fun s => S.base.metric s)
+      Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun s => S.base.metric s)
         (fun s => (X.term (f i)).S.base.metric s) (F.partialDiffeomorph i)
         K (Set.Icc a b) order eps)
 
 theorem convergesOn_of_eventually_metricComparisonOn {X : FlowSequence.{u}}
-    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {f : ℕ → ℕ}
-    (F : PointedRiemannianConvergenceMaps (I := ThreeSpaceModel) (X.atTime 0) P f)
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := P.M) D)
+    {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {f : ℕ → ℕ}
+    (F : PointedRiemannianConvergenceMaps (I := Topology.Manifold.ThreeSpaceModel) (X.atTime 0) P f)
+    {D : RealTimeInterval} (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) D)
     (hwindow : ∀ a b : ℝ, a ≤ b → Set.Icc a b ⊆ D.carrier →
       ∀ᶠ i in Filter.atTop, Set.Icc a b ⊆ (X.interval (f i)).carrier)
     (hcomparison : ∀ K : Set P.M, IsCompact K → ∀ a b : ℝ, a ≤ b →
       Set.Icc a b ⊆ D.carrier → ∀ order : ℕ, ∀ eps : ℝ, 0 < eps →
         ∀ᶠ i in Filter.atTop,
-          Nonempty (MetricComparisonOn (fun s => S.base.metric s)
+          Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun s => S.base.metric s)
             (fun s => (X.term (f i)).S.base.metric s) (F.partialDiffeomorph i)
             K (Set.Icc a b) order eps)) :
     ConvergesOn F S := by

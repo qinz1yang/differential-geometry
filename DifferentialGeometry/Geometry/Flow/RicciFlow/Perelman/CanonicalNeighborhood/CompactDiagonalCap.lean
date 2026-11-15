@@ -31,14 +31,14 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 theorem exists_diagonal_basepoint_canonical_transport_with_compact_exterior
-    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
+    (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) [CompactSpace F.M]
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
-    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {rho : ℕ → ℕ}
+    {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {rho : ℕ → ℕ}
     (Phi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P rho)
-    (Sm : SolutionOn (I := ThreeSpaceModel) (M := P.M) ancientTimeInterval) (hSm : IsSolutionOn Sm)
+    (Sm : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) ancientTimeInterval) (hSm : IsSolutionOn Sm)
     [PreconnectedSpace P.M] (hcomplete : RiemannianMetricComplete (Sm.base.metric 0))
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, ThreeSpaceModel⟯ P.M)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ P.M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
       localPullMetric (Diffeomorph.pullbackMetricCross (Sm.base.metric t) d) cylinderDiagonalQuotientMap
         cylinderDiagonalQuotientMap_isLocalDiffeomorph =
@@ -46,24 +46,24 @@ theorem exists_diagonal_basepoint_canonical_transport_with_compact_exterior
     (b : ℝ) (hsigma : ∀ i, 0 < tau (rho i) + b)
     (hcompare : ∀ K : Set P.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ delta : ℝ, 0 < delta → ∀ᶠ i in atTop,
-        Nonempty (MetricComparisonOn Sm.base.metric
+        Nonempty (Metric.Comparison.MetricComparisonOn Sm.base.metric
           (fun s => scaleMetric (tau (rho i) + b)⁻¹ (inv_pos.mpr (hsigma i))
             (F.S.base.metric (-tau (rho i) + (tau (rho i) + b) * s)))
           (Phi.map i) K (Icc (-A) 0) order delta))
     {alpha : ℝ} (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11) :
-    ∃ p : Cylinder, d (cylinderDiagonalQuotientMap p) = P.basepoint ∧
-      ∃ L r C rsource Csource : ℝ, (neckModelTolerance alpha)⁻¹ < L ∧ |p.2| < L ∧ 1 ≤ r ∧ 1 ≤ C ∧ 1 < rsource ∧ rsource ≤ max r 2 ∧ 1 ≤ Csource ∧
+    ∃ p : Neck.Cylinder, d (cylinderDiagonalQuotientMap p) = P.basepoint ∧
+      ∃ L r C rsource Csource : ℝ, (Neck.neckModelTolerance alpha)⁻¹ < L ∧ |p.2| < L ∧ 1 ≤ r ∧ 1 ≤ C ∧ 1 < rsource ∧ rsource ≤ max r 2 ∧ 1 ≤ Csource ∧
         let U := d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-(L + 1)) (L + 1)))
-        ∃ cap : LocalCap Sm (neckModelTolerance alpha) (d (cylinderDiagonalQuotientMap p)) 0 U,
+        ∃ cap : LocalCap Sm (Neck.neckModelTolerance alpha) (d (cylinderDiagonalQuotientMap p)) 0 U,
           cap.core.carrier = d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) ∧
           cap.tube = d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L (L + 1))) ∧
-          (∀ z : Cylinder, cap.tubeMap z = d (cylinderDiagonalQuotientMap (z.1, L + z.2))) ∧
+          (∀ z : Neck.Cylinder, cap.tubeMap z = d (cylinderDiagonalQuotientMap (z.1, L + z.2))) ∧
           cap.chain.count = 1 ∧
           (∀ j, cap.chain.centers j = d (cylinderDiagonalQuotientMap (p.1, L)) ∧
-            (∀ z : Cylinder, (cap.chain.necks j).map z = d (cylinderDiagonalQuotientMap (z.1, z.2 + L))) ∧
+            (∀ z : Neck.Cylinder, (cap.chain.necks j).map z = d (cylinderDiagonalQuotientMap (z.1, z.2 + L))) ∧
             cap.chain.lo j = 0 ∧ cap.chain.hi j = 1) ∧
-          (∀ y ∈ cap.tube, 40000 < metricDistance (Sm.base.metric 0) P.basepoint y) ∧
-          (∃ K : CanonicalWitness Sm (neckModelTolerance alpha) r C (d (cylinderDiagonalQuotientMap p)) 0,
+          (∀ y ∈ cap.tube, 40000 < Metric.metricDistance (Sm.base.metric 0) P.basepoint y) ∧
+          (∃ K : CanonicalWitness Sm (Neck.neckModelTolerance alpha) r C (d (cylinderDiagonalQuotientMap p)) 0,
             K.domain.carrier = U ∧ K.radius = r ∧
             ∃ cap' depth, K.alternative = CanonicalAlternative.cap cap' depth ∧ HEq cap' cap) ∧
           Tendsto (fun i => (tau (rho i) + b) * F.S.scalar (-tau (rho i)) (q (rho i))) atTop (𝓝 1) ∧
@@ -75,10 +75,10 @@ theorem exists_diagonal_basepoint_canonical_transport_with_compact_exterior
                 cap'.tubeMap = cap.tubeMap.trans (Phi.partialDiffeomorph i) ∧
                 cap'.chain.count = 1 ∧
                 (∀ j, cap'.chain.centers j = Phi.map i (d (cylinderDiagonalQuotientMap (p.1, L))) ∧
-                  (∀ z : Cylinder, (cap'.chain.necks j).map z = Phi.map i (d (cylinderDiagonalQuotientMap (z.1, z.2 + L)))) ∧
+                  (∀ z : Neck.Cylinder, (cap'.chain.necks j).map z = Phi.map i (d (cylinderDiagonalQuotientMap (z.1, z.2 + L)))) ∧
                   cap'.chain.lo j = 0 ∧ cap'.chain.hi j = 1) ∧
                 (∀ y ∈ cap'.tube, 10000 / Real.sqrt (F.S.scalar (-tau (rho i)) (q (rho i))) ≤
-                  metricDistance (F.S.base.metric (-tau (rho i))) (q (rho i)) y) ∧
+                  Metric.metricDistance (F.S.base.metric (-tau (rho i))) (q (rho i)) y) ∧
                 ∃ Ks : CanonicalWitness F.S (2 * alpha) (2 * max r 2) Csource (q (rho i)) (-tau (rho i)),
                   Ks.domain.carrier = Phi.map i '' U ∧ Ks.radius = Real.sqrt (tau (rho i) + b) * rsource ∧
                   (∃ cap'' depth, Ks.alternative = CanonicalAlternative.cap cap'' depth ∧ HEq cap'' cap') ∧
@@ -86,7 +86,7 @@ theorem exists_diagonal_basepoint_canonical_transport_with_compact_exterior
                   Nonempty (SmoothSideClosure (Phi.map i '' U)ᶜ (frontier (Phi.map i '' U))) ∧
                   range (fun z : Sphere 2 => Phi.map i (d (cylinderDiagonalQuotientMap (z, L + 1)))) =
                     frontier (Phi.map i '' U) ∧
-                  Manifold.IsSmoothEmbedding SphereModel ThreeSpaceModel ∞
+                  Manifold.IsSmoothEmbedding SphereModel Topology.Manifold.ThreeSpaceModel ∞
                     (fun z : Sphere 2 => Phi.map i (d (cylinderDiagonalQuotientMap (z, L + 1)))) := by
   let _ : ConnectedSpace F.M := hF.connected
   obtain ⟨p, hpbase, L, r, C, rsource, Csource, hL, hpL, hr, hC, hrs, hrsC, hCs,
@@ -105,7 +105,7 @@ theorem exists_diagonal_basepoint_canonical_transport_with_compact_exterior
   have hrange : range (fun z : Sphere 2 => Phi.map i (d (cylinderDiagonalQuotientMap (z, L + 1)))) =
       frontier (Phi.map i '' (d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-(L + 1)) (L + 1))))) := by
     simpa only [hboundary] using cap'.range_outer_boundary_eq
-  have hemb : Manifold.IsSmoothEmbedding SphereModel ThreeSpaceModel ∞
+  have hemb : Manifold.IsSmoothEmbedding SphereModel Topology.Manifold.ThreeSpaceModel ∞
       (fun z : Sphere 2 => Phi.map i (d (cylinderDiagonalQuotientMap (z, L + 1)))) := by
     simpa only [hboundary] using cap'.outer_boundary_isSmoothEmbedding
   have hexterior := cap'.complementary_region
@@ -142,14 +142,14 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 theorem exists_diagonal_basepoint_canonical_transport_with_exterior_ball
-    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
+    (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) [CompactSpace F.M]
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
-    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {rho : ℕ → ℕ}
+    {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {rho : ℕ → ℕ}
     (Phi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P rho)
-    (Sm : SolutionOn (I := ThreeSpaceModel) (M := P.M) ancientTimeInterval) (hSm : IsSolutionOn Sm)
+    (Sm : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) ancientTimeInterval) (hSm : IsSolutionOn Sm)
     [PreconnectedSpace P.M] (hcomplete : RiemannianMetricComplete (Sm.base.metric 0))
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, ThreeSpaceModel⟯ P.M)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ P.M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
       localPullMetric (Diffeomorph.pullbackMetricCross (Sm.base.metric t) d) cylinderDiagonalQuotientMap
         cylinderDiagonalQuotientMap_isLocalDiffeomorph =
@@ -157,24 +157,24 @@ theorem exists_diagonal_basepoint_canonical_transport_with_exterior_ball
     (b : ℝ) (hsigma : ∀ i, 0 < tau (rho i) + b)
     (hcompare : ∀ K : Set P.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ delta : ℝ, 0 < delta → ∀ᶠ i in atTop,
-        Nonempty (MetricComparisonOn Sm.base.metric
+        Nonempty (Metric.Comparison.MetricComparisonOn Sm.base.metric
           (fun s => scaleMetric (tau (rho i) + b)⁻¹ (inv_pos.mpr (hsigma i))
             (F.S.base.metric (-tau (rho i) + (tau (rho i) + b) * s)))
           (Phi.map i) K (Icc (-A) 0) order delta))
     {alpha : ℝ} (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11) :
-    ∃ p : Cylinder, d (cylinderDiagonalQuotientMap p) = P.basepoint ∧
-      ∃ L r C rsource Csource : ℝ, (neckModelTolerance alpha)⁻¹ < L ∧ |p.2| < L ∧ 1 ≤ r ∧ 1 ≤ C ∧ 1 < rsource ∧ rsource ≤ max r 2 ∧ 1 ≤ Csource ∧
+    ∃ p : Neck.Cylinder, d (cylinderDiagonalQuotientMap p) = P.basepoint ∧
+      ∃ L r C rsource Csource : ℝ, (Neck.neckModelTolerance alpha)⁻¹ < L ∧ |p.2| < L ∧ 1 ≤ r ∧ 1 ≤ C ∧ 1 < rsource ∧ rsource ≤ max r 2 ∧ 1 ≤ Csource ∧
         let U := d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-(L + 1)) (L + 1)))
-        ∃ cap : LocalCap Sm (neckModelTolerance alpha) (d (cylinderDiagonalQuotientMap p)) 0 U,
+        ∃ cap : LocalCap Sm (Neck.neckModelTolerance alpha) (d (cylinderDiagonalQuotientMap p)) 0 U,
           cap.core.carrier = d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) ∧
           cap.tube = d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L (L + 1))) ∧
-          (∀ z : Cylinder, cap.tubeMap z = d (cylinderDiagonalQuotientMap (z.1, L + z.2))) ∧
+          (∀ z : Neck.Cylinder, cap.tubeMap z = d (cylinderDiagonalQuotientMap (z.1, L + z.2))) ∧
           cap.chain.count = 1 ∧
           (∀ j, cap.chain.centers j = d (cylinderDiagonalQuotientMap (p.1, L)) ∧
-            (∀ z : Cylinder, (cap.chain.necks j).map z = d (cylinderDiagonalQuotientMap (z.1, z.2 + L))) ∧
+            (∀ z : Neck.Cylinder, (cap.chain.necks j).map z = d (cylinderDiagonalQuotientMap (z.1, z.2 + L))) ∧
             cap.chain.lo j = 0 ∧ cap.chain.hi j = 1) ∧
-          (∀ y ∈ cap.tube, 40000 < metricDistance (Sm.base.metric 0) P.basepoint y) ∧
-          (∃ K : CanonicalWitness Sm (neckModelTolerance alpha) r C (d (cylinderDiagonalQuotientMap p)) 0,
+          (∀ y ∈ cap.tube, 40000 < Metric.metricDistance (Sm.base.metric 0) P.basepoint y) ∧
+          (∃ K : CanonicalWitness Sm (Neck.neckModelTolerance alpha) r C (d (cylinderDiagonalQuotientMap p)) 0,
             K.domain.carrier = U ∧ K.radius = r ∧
             ∃ cap' depth, K.alternative = CanonicalAlternative.cap cap' depth ∧ HEq cap' cap) ∧
           Tendsto (fun i => (tau (rho i) + b) * F.S.scalar (-tau (rho i)) (q (rho i))) atTop (𝓝 1) ∧
@@ -186,10 +186,10 @@ theorem exists_diagonal_basepoint_canonical_transport_with_exterior_ball
                 cap'.tubeMap = cap.tubeMap.trans (Phi.partialDiffeomorph i) ∧
                 cap'.chain.count = 1 ∧
                 (∀ j, cap'.chain.centers j = Phi.map i (d (cylinderDiagonalQuotientMap (p.1, L))) ∧
-                  (∀ z : Cylinder, (cap'.chain.necks j).map z = Phi.map i (d (cylinderDiagonalQuotientMap (z.1, z.2 + L)))) ∧
+                  (∀ z : Neck.Cylinder, (cap'.chain.necks j).map z = Phi.map i (d (cylinderDiagonalQuotientMap (z.1, z.2 + L)))) ∧
                   cap'.chain.lo j = 0 ∧ cap'.chain.hi j = 1) ∧
                 (∀ y ∈ cap'.tube, 10000 / Real.sqrt (F.S.scalar (-tau (rho i)) (q (rho i))) ≤
-                  metricDistance (F.S.base.metric (-tau (rho i))) (q (rho i)) y) ∧
+                  Metric.metricDistance (F.S.base.metric (-tau (rho i))) (q (rho i)) y) ∧
                 ∃ Ks : CanonicalWitness F.S (2 * alpha) (2 * max r 2) Csource (q (rho i)) (-tau (rho i)),
                   Ks.domain.carrier = Phi.map i '' U ∧ Ks.radius = Real.sqrt (tau (rho i) + b) * rsource ∧
                   (∃ cap'' depth, Ks.alternative = CanonicalAlternative.cap cap'' depth ∧ HEq cap'' cap') ∧
@@ -197,9 +197,9 @@ theorem exists_diagonal_basepoint_canonical_transport_with_exterior_ball
                   Nonempty (SmoothSideClosure (Phi.map i '' U)ᶜ (frontier (Phi.map i '' U))) ∧
                   range (fun z : Sphere 2 => Phi.map i (d (cylinderDiagonalQuotientMap (z, L + 1)))) =
                     frontier (Phi.map i '' U) ∧
-                  Manifold.IsSmoothEmbedding SphereModel ThreeSpaceModel ∞
+                  Manifold.IsSmoothEmbedding SphereModel Topology.Manifold.ThreeSpaceModel ∞
                     (fun z : Sphere 2 => Phi.map i (d (cylinderDiagonalQuotientMap (z, L + 1)))) ∧
-                  ∃ G : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace F.M ∞,
+                  ∃ G : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ThreeSpace F.M ∞,
                     Metric.closedBall (0 : ThreeSpace) 1 ⊆ G.source ∧
                     G '' Metric.ball (0 : ThreeSpace) 1 = (Phi.map i '' U)ᶜ ∧
                     G '' Metric.closedBall (0 : ThreeSpace) 1 = closure (Phi.map i '' U)ᶜ ∧
@@ -216,7 +216,7 @@ theorem exists_diagonal_basepoint_canonical_transport_with_exterior_ball
   have hsource : d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-(L + 1)) (L + 1))) ⊆
       (Phi.partialDiffeomorph i).source := hUB.trans (interior_subset.trans hBi)
   have hL1 : 0 ≤ L + 1 := by
-    have hpos := (inv_pos.mpr (neckModelTolerance_pos ha)).trans hL
+    have hpos := (inv_pos.mpr (Neck.neckModelTolerance_pos ha)).trans hL
     linarith
   obtain ⟨rp, hrp, _hrpmap, _hrange, hrpU⟩ := Metric.Cylinder.exists_projective_slice_diagonal_image
     d (Phi.partialDiffeomorph i) hL1 hsource
@@ -254,14 +254,14 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 theorem exists_diagonal_basepoint_canonical_transport_with_projective_presentation
-    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
+    (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) [CompactSpace F.M]
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
-    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {rho : ℕ → ℕ}
+    {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {rho : ℕ → ℕ}
     (Phi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P rho)
-    (Sm : SolutionOn (I := ThreeSpaceModel) (M := P.M) ancientTimeInterval) (hSm : IsSolutionOn Sm)
+    (Sm : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) ancientTimeInterval) (hSm : IsSolutionOn Sm)
     [PreconnectedSpace P.M] (hcomplete : RiemannianMetricComplete (Sm.base.metric 0))
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, ThreeSpaceModel⟯ P.M)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ P.M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
       localPullMetric (Diffeomorph.pullbackMetricCross (Sm.base.metric t) d) cylinderDiagonalQuotientMap
         cylinderDiagonalQuotientMap_isLocalDiffeomorph =
@@ -269,24 +269,24 @@ theorem exists_diagonal_basepoint_canonical_transport_with_projective_presentati
     (b : ℝ) (hsigma : ∀ i, 0 < tau (rho i) + b)
     (hcompare : ∀ K : Set P.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ delta : ℝ, 0 < delta → ∀ᶠ i in atTop,
-        Nonempty (MetricComparisonOn Sm.base.metric
+        Nonempty (Metric.Comparison.MetricComparisonOn Sm.base.metric
           (fun s => scaleMetric (tau (rho i) + b)⁻¹ (inv_pos.mpr (hsigma i))
             (F.S.base.metric (-tau (rho i) + (tau (rho i) + b) * s)))
           (Phi.map i) K (Icc (-A) 0) order delta))
     {alpha : ℝ} (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11) :
-    ∃ p : Cylinder, d (cylinderDiagonalQuotientMap p) = P.basepoint ∧
-      ∃ L r C rsource Csource : ℝ, (neckModelTolerance alpha)⁻¹ < L ∧ |p.2| < L ∧ 1 ≤ r ∧ 1 ≤ C ∧ 1 < rsource ∧ rsource ≤ max r 2 ∧ 1 ≤ Csource ∧
+    ∃ p : Neck.Cylinder, d (cylinderDiagonalQuotientMap p) = P.basepoint ∧
+      ∃ L r C rsource Csource : ℝ, (Neck.neckModelTolerance alpha)⁻¹ < L ∧ |p.2| < L ∧ 1 ≤ r ∧ 1 ≤ C ∧ 1 < rsource ∧ rsource ≤ max r 2 ∧ 1 ≤ Csource ∧
         let U := d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-(L + 1)) (L + 1)))
-        ∃ cap : LocalCap Sm (neckModelTolerance alpha) (d (cylinderDiagonalQuotientMap p)) 0 U,
+        ∃ cap : LocalCap Sm (Neck.neckModelTolerance alpha) (d (cylinderDiagonalQuotientMap p)) 0 U,
           cap.core.carrier = d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) ∧
           cap.tube = d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L (L + 1))) ∧
-          (∀ z : Cylinder, cap.tubeMap z = d (cylinderDiagonalQuotientMap (z.1, L + z.2))) ∧
+          (∀ z : Neck.Cylinder, cap.tubeMap z = d (cylinderDiagonalQuotientMap (z.1, L + z.2))) ∧
           cap.chain.count = 1 ∧
           (∀ j, cap.chain.centers j = d (cylinderDiagonalQuotientMap (p.1, L)) ∧
-            (∀ z : Cylinder, (cap.chain.necks j).map z = d (cylinderDiagonalQuotientMap (z.1, z.2 + L))) ∧
+            (∀ z : Neck.Cylinder, (cap.chain.necks j).map z = d (cylinderDiagonalQuotientMap (z.1, z.2 + L))) ∧
             cap.chain.lo j = 0 ∧ cap.chain.hi j = 1) ∧
-          (∀ y ∈ cap.tube, 40000 < metricDistance (Sm.base.metric 0) P.basepoint y) ∧
-          (∃ K : CanonicalWitness Sm (neckModelTolerance alpha) r C (d (cylinderDiagonalQuotientMap p)) 0,
+          (∀ y ∈ cap.tube, 40000 < Metric.metricDistance (Sm.base.metric 0) P.basepoint y) ∧
+          (∃ K : CanonicalWitness Sm (Neck.neckModelTolerance alpha) r C (d (cylinderDiagonalQuotientMap p)) 0,
             K.domain.carrier = U ∧ K.radius = r ∧
             ∃ cap' depth, K.alternative = CanonicalAlternative.cap cap' depth ∧ HEq cap' cap) ∧
           Tendsto (fun i => (tau (rho i) + b) * F.S.scalar (-tau (rho i)) (q (rho i))) atTop (𝓝 1) ∧
@@ -298,10 +298,10 @@ theorem exists_diagonal_basepoint_canonical_transport_with_projective_presentati
                 cap'.tubeMap = cap.tubeMap.trans (Phi.partialDiffeomorph i) ∧
                 cap'.chain.count = 1 ∧
                 (∀ j, cap'.chain.centers j = Phi.map i (d (cylinderDiagonalQuotientMap (p.1, L))) ∧
-                  (∀ z : Cylinder, (cap'.chain.necks j).map z = Phi.map i (d (cylinderDiagonalQuotientMap (z.1, z.2 + L)))) ∧
+                  (∀ z : Neck.Cylinder, (cap'.chain.necks j).map z = Phi.map i (d (cylinderDiagonalQuotientMap (z.1, z.2 + L)))) ∧
                   cap'.chain.lo j = 0 ∧ cap'.chain.hi j = 1) ∧
                 (∀ y ∈ cap'.tube, 10000 / Real.sqrt (F.S.scalar (-tau (rho i)) (q (rho i))) ≤
-                  metricDistance (F.S.base.metric (-tau (rho i))) (q (rho i)) y) ∧
+                  Metric.metricDistance (F.S.base.metric (-tau (rho i))) (q (rho i)) y) ∧
                 ∃ Ks : CanonicalWitness F.S (2 * alpha) (2 * max r 2) Csource (q (rho i)) (-tau (rho i)),
                   Ks.domain.carrier = Phi.map i '' U ∧ Ks.radius = Real.sqrt (tau (rho i) + b) * rsource ∧
                   (∃ cap'' depth, Ks.alternative = CanonicalAlternative.cap cap'' depth ∧ HEq cap'' cap') ∧
@@ -309,23 +309,23 @@ theorem exists_diagonal_basepoint_canonical_transport_with_projective_presentati
                   Nonempty (SmoothSideClosure (Phi.map i '' U)ᶜ (frontier (Phi.map i '' U))) ∧
                   range (fun z : Sphere 2 => Phi.map i (d (cylinderDiagonalQuotientMap (z, L + 1)))) =
                     frontier (Phi.map i '' U) ∧
-                  Manifold.IsSmoothEmbedding SphereModel ThreeSpaceModel ∞
+                  Manifold.IsSmoothEmbedding SphereModel Topology.Manifold.ThreeSpaceModel ∞
                     (fun z : Sphere 2 => Phi.map i (d (cylinderDiagonalQuotientMap (z, L + 1)))) ∧
-                  ∃ G : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace F.M ∞,
+                  ∃ G : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ThreeSpace F.M ∞,
                     Metric.closedBall (0 : ThreeSpace) 1 ⊆ G.source ∧
                     G '' Metric.ball (0 : ThreeSpace) 1 = (Phi.map i '' U)ᶜ ∧
                     G '' Metric.closedBall (0 : ThreeSpace) 1 = closure (Phi.map i '' U)ᶜ ∧
                     G '' Metric.sphere (0 : ThreeSpace) 1 = frontier (Phi.map i '' U) ∧
-                    ∃ e : RealProjectiveThreeSpace ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ F.M,
-                      (∀ z : Cylinder, z ∈ univ ×ˢ Icc (-(L + 1)) (L + 1) →
+                    ∃ e : RealProjectiveThreeSpace ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ F.M,
+                      (∀ z : Neck.Cylinder, z ∈ univ ×ˢ Icc (-(L + 1)) (L + 1) →
                         e (Geometry.cylinderDiagonalQuotientDiffeomorph (cylinderDiagonalQuotientMap z)).val =
                           Phi.map i (d (cylinderDiagonalQuotientMap z))) ∧
-                      (∀ z : Cylinder, z.2 ∈ Icc (0 : ℝ) 1 →
+                      (∀ z : Neck.Cylinder, z.2 ∈ Icc (0 : ℝ) 1 →
                         e (Geometry.cylinderDiagonalQuotientDiffeomorph
                           (cylinderDiagonalQuotientMap (z.1, L + z.2))).val = cap'.tubeMap z) ∧
-                      ∃ pr : ProjectivePresentation F.M,
+                      ∃ pr : Neck.ProjectivePresentation F.M,
                         (∀ a : Sphere 3, pr.quotient a = e (realProjectiveSpaceQuotientMap a)) ∧
-                        ∃ D : ThreeSpace ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ ThreeSpace,
+                        ∃ D : ThreeSpace ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ ThreeSpace,
                           D '' Metric.closedBall (0 : ThreeSpace) 1 = Metric.closedBall (0 : ThreeSpace) 1 ∧
                           (∀ z ∈ Metric.closedBall (0 : ThreeSpace) 1,
                             e (realProjectiveThreeAffineBallMap (L + 1) z) = G (D z)) := by
@@ -344,12 +344,12 @@ theorem exists_diagonal_basepoint_canonical_transport_with_projective_presentati
   have hL1 : 0 < L + 1 := add_pos_of_nonneg_of_pos hL0 zero_lt_one
   obtain ⟨e, heSlab, pr, hpr, D, hD, heG⟩ := Neck.exists_projectivePresentation_of_diagonal_slab_and_exterior_ball
     d (Phi.partialDiffeomorph i) hL1 hsource G hG hGo
-  have htransport (z : Cylinder) :
+  have htransport (z : Neck.Cylinder) :
       cap'.tubeMap z = Phi.map i (d (cylinderDiagonalQuotientMap (z.1, L + z.2))) := by
     rw [hmap']
     change Phi.map i (cap.tubeMap z) = _
     exact congrArg (Phi.map i) (hmap z)
-  have heTube (z : Cylinder) (hz : z.2 ∈ Icc (0 : ℝ) 1) :
+  have heTube (z : Neck.Cylinder) (hz : z.2 ∈ Icc (0 : ℝ) 1) :
       e (Geometry.cylinderDiagonalQuotientDiffeomorph
         (cylinderDiagonalQuotientMap (z.1, L + z.2))).val = cap'.tubeMap z := by
     have hzSlab : (z.1, L + z.2) ∈ univ ×ˢ Icc (-(L + 1)) (L + 1) :=

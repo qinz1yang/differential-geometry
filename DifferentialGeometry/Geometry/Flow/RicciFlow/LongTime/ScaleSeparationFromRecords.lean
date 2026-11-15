@@ -96,7 +96,7 @@ theorem ceiling_of_not_good (H : ObservedHistory.{u}) {nr : ℝ → ℝ} {ε C1 
     {Ctime : ℝ≥0}
     (hcan : ∀ (v : Icc (0 : ℝ) H.horizon) (z : (H.stageAt v).Carrier),
       (nr v ^ 2)⁻¹ < metricScalarAt (H.stageMetric (H.activeStage v) v) z →
-      ∃ W : SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) ε C1 C2 z,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) ε C1 C2 z,
         W.capTubeHasNeckChart ε)
     (hder : ∀ (v : Icc (0 : ℝ) H.horizon) (z : (H.stageAt v).Carrier),
       H.time (H.activeStage v) < (v : ℝ) → (v : ℝ) < H.horizon →

@@ -116,7 +116,7 @@ theorem ClosedSlab.nonempty_scaled_spatialNeck_of_minimizing_segment (A : P.Clos
     {eps C1 C2 alpha q Q : ℝ} (hQ : 0 < Q) (halpha : alpha < 1 / 11)
     (heps : 13000 * (13000 * eps) ≤ alpha)
     (hW : ∀ y, q < A.flow.scalar b y →
-      ∃ W : SpatialCanonicalWitness (A.flow.base.metric b) eps C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness (A.flow.base.metric b) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     {γ : ℝ → (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen} {l t r : ℝ}
     (hlt : l < t) (htr : t < r)
@@ -126,7 +126,7 @@ theorem ClosedSlab.nonempty_scaled_spatialNeck_of_minimizing_segment (A : P.Clos
     (hq : q < A.flow.scalar b (γ t).val)
     (hleft : C2 * A.flow.scalar b (γ l).val < A.flow.scalar b (γ t).val)
     (hright : C2 * A.flow.scalar b (γ t).val < A.flow.scalar b (γ r).val) :
-    Nonempty (SpatialNeck (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric)
+    Nonempty (Geometry.Neck.SpatialNeck (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric)
       alpha (γ t)) := by
   have hs : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
   let γc : ℝ → P.Carrier := fun v => (γ (Real.sqrt Q * v)).val
@@ -204,7 +204,7 @@ private theorem scalar_comparisons_of_normalized_escape_bounds
 
 private theorem endpoint_neck_tolerance_lt_one_div_eleven
     {alpha : ℝ} (halpha : alpha < 1 / 11) :
-    min (neckModelTolerance (alpha / 26000)) ((alpha / 26000) / 64) < 1 / 11 :=
+    min (Geometry.Neck.neckModelTolerance (alpha / 26000)) ((alpha / 26000) / 64) < 1 / 11 :=
   lt_of_le_of_lt (min_le_right _ _) (by linarith only [halpha])
 
 theorem exists_isometric_ray_with_spatialNecks_of_scalar_escape
@@ -225,9 +225,9 @@ theorem exists_isometric_ray_with_spatialNecks_of_scalar_escape
     (hqlim : Tendsto (fun i => q i / (A i).flow.scalar (s i) (x i).val) atTop (𝓝 0))
     {eps C1 C2 alpha : ℝ} (halpha : 0 < alpha) (halpha1 : alpha < 1 / 11)
     (heps : 13000 * (13000 * eps) ≤
-      min (neckModelTolerance (alpha / 26000)) ((alpha / 26000) / 64))
+      min (Geometry.Neck.neckModelTolerance (alpha / 26000)) ((alpha / 26000) / 64))
     (hW : ∀ i y, q i < (A i).flow.scalar (s i) y →
-      ∃ W : SpatialCanonicalWitness ((A i).flow.base.metric (s i)) eps C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.base.metric (s i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     {rho : ℝ} (hrho : 0 < rho) (f : ℕ → ℕ) (hf : StrictMono f)
     (r : ℕ → ℝ) (hr : ∀ n, 0 < r n) (hrlim : Tendsto r atTop (𝓝 rho))
@@ -272,7 +272,7 @@ theorem exists_isometric_ray_with_spatialNecks_of_scalar_escape
       Tendsto (fun t => metricScalarAt Pl.metric (g t))
         (comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho)) atTop ∧
       ∀ᶠ t : Ico 0 rho in comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho),
-        Nonempty (SpatialNeck Pl.metric alpha (g t)) := by
+        Nonempty (Geometry.Neck.SpatialNeck Pl.metric alpha (g t)) := by
   intro _
   let G := fun i => (A i).restrictIncoming le_rfl (A i).lt le_rfl
   let L := fun i => (A i).endpointTerminalLimitMetric (P i)
@@ -328,7 +328,7 @@ theorem exists_isometric_ray_with_spatialNecks_of_scalar_escape
   have hAbig := (hAlim.comp hφ.tendsto_atTop).eventually_gt_atTop
     (C2 * (metricScalarAt Pl.metric (g τ) + 1))
   have hRτup := hRτ.eventually (eventually_lt_nhds (lt_add_one (metricScalarAt Pl.metric (g τ))))
-  apply Geometry.SpatialNeck.nonempty_of_pointed_limit_blowup M2 hcanonical2 halpha halpha1
+  apply Geometry.Neck.SpatialNeck.nonempty_of_pointed_limit_blowup M2 hcanonical2 halpha halpha1
     (fun n => γ (φ n) τ) (fun n => γ (φ n) (ell (φ n))) (g τ) τ.property.1 τ.property.2
     hcompact ((le_max_left _ _).trans_lt hτ)
     ((hconv {τ} isCompact_singleton).tendsto_at (mem_singleton τ)) ?_ (fun n => ell (φ n))

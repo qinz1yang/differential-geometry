@@ -28,9 +28,10 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (riemannian
 
 namespace ObservedHistory
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (monotone_and_cover_of_riemannianBallOf_eq
+open Perelman.CanonicalNeighborhood.FiniteHorn (
   parabolicallyKappaNoncollapsedBelowScale_of_local_flow_limit_on_openClosed
 )
+open DifferentialGeometry.Geometry.Neck (monotone_and_cover_of_riemannianBallOf_eq)
 open DifferentialGeometry.CheegerGromovCompactness (curvatureOperator_nonnegative_of_local_pinching_limit_on_window)
 open DifferentialGeometry.CheegerGromovCompactness (metricScalarAt_basepoint_eq_of_local_flow_limit_on_window)
 
@@ -313,7 +314,7 @@ theorem exists_window_pointed_flow_limit_of_isTracedRegion
     exists_local_pointed_flow_limits_with_time_lipschitz_survivor_maps_of_depth_schedule H t y R
       hR hRlim (fun _ => T) (fun _ => hT)
       (fun k => ⟨K, hK, htraced ((k + 3 : ℕ) : ℝ) (by positivity)⟩) hκ hρ hsliver hnc hPhi hpinch
-  obtain ⟨hVmono, hVcover⟩ := monotone_and_cover_of_riemannianBallOf_eq hconn hV
+  obtain ⟨hVmono, hVcover⟩ := Geometry.Neck.monotone_and_cover_of_riemannianBallOf_eq hconn hV
   obtain ⟨G, hGsol, hGres⟩ := exists_openClosed_solution_of_compatible_open_cover hT V hVmono
     hVcover (fun k => ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * T) (fun k => (hc k).le) hcmono
     hcex Gloc hG hGcompat

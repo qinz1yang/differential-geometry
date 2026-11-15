@@ -29,13 +29,13 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 theorem nonempty_positiveComponent_of_compact_nonround_pointed_limit
-    (X : ℕ → PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
+    (X : ℕ → PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
     {kappa : ℕ → ℝ} (hX : ∀ i, IsAncientKappaSolution (kappa i) (X i))
     (hnotround : ∀ i, ¬ IsShrinkingSphericalSpaceFormFlow (X i))
     (orient : ∀ i, TangentOrientationSection (X i).M)
-    (L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel) [CompactSpace L.M]
+    (L : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel) [CompactSpace L.M]
     {phi : ℕ → ℕ} (Phi : PointedRiemannianConvergenceMaps ⟨fun i => (X i).atTime 0⟩ L phi) :
-    Nonempty (PositiveComponent (univ : Set L.M)) := by
+    Nonempty (Geometry.Neck.PositiveComponent (univ : Set L.M)) := by
   obtain ⟨N, hN⟩ := compactLimit_eventually_globalizes Phi (inferInstance : CompactSpace L.M)
     (fun i => (hX (phi i)).connected)
   obtain ⟨_hsrc, _htgt, e, _he, _hei, _hbase, hcompact⟩ := hN N le_rfl

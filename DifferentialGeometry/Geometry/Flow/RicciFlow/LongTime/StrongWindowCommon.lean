@@ -140,27 +140,27 @@ theorem SurvivorNeckPackage.scalar_eq (P : H.SurvivorNeckPackage k G first hle) 
 
 end ObservedHistory
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
-  {N : Type v} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
+  {N : Type v} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
 def mapIsometryLift {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [FiniteDimensional ℝ E'] [CompleteSpace E'] {H' : Type*} [TopologicalSpace H']
     {J : ModelWithCorners ℝ E' H'} {Z : Type*} [TopologicalSpace Z] [ChartedSpace H' Z]
     [IsManifold J ∞ Z] [T2Space Z] [SigmaCompactSpace Z]
-    {k : ℝ → SmoothRiemannianMetric J Z} {g₁ : ℝ → SmoothRiemannianMetric ThreeSpaceModel N}
-    {g₂ : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : Z → N} {V : Set Z} {times : Set ℝ}
-    {order : ℕ} {eps : ℝ} (C : MetricComparisonOn k g₁ F V times order eps)
-    (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞)
-    (hiso : ∀ s, ∀ z ∈ e.source, ∀ v w : TangentSpace ThreeSpaceModel z,
-      (g₂ s).inner (e z) (mfderiv ThreeSpaceModel ThreeSpaceModel e z v) (mfderiv ThreeSpaceModel ThreeSpaceModel e z w) = (g₁ s).inner z v w)
-    (hF : ∀ y ∈ V, MDifferentiableAt J ThreeSpaceModel F y) (hV : ∀ y ∈ V, F y ∈ e.source) :
-    MetricComparisonOn k g₂ (fun y => e (F y)) V times order eps where
+    {k : ℝ → SmoothRiemannianMetric J Z} {g₁ : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N}
+    {g₂ : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {F : Z → N} {V : Set Z} {times : Set ℝ}
+    {order : ℕ} {eps : ℝ} (C : Geometry.Metric.Comparison.MetricComparisonOn k g₁ F V times order eps)
+    (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞)
+    (hiso : ∀ s, ∀ z ∈ e.source, ∀ v w : TangentSpace Topology.Manifold.ThreeSpaceModel z,
+      (g₂ s).inner (e z) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel e z v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel e z w) = (g₁ s).inner z v w)
+    (hF : ∀ y ∈ V, MDifferentiableAt J Topology.Manifold.ThreeSpaceModel F y) (hV : ∀ y ∈ V, F y ∈ e.source) :
+    Geometry.Metric.Comparison.MetricComparisonOn k g₂ (fun y => e (F y)) V times order eps where
   pullback := C.pullback
   pullback_eq s y hy v := by
-    have hc : mfderiv J ThreeSpaceModel (fun y => e (F y)) y =
-        (mfderiv ThreeSpaceModel ThreeSpaceModel e (F y)).comp (mfderiv J ThreeSpaceModel F y) :=
+    have hc : mfderiv J Topology.Manifold.ThreeSpaceModel (fun y => e (F y)) y =
+        (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel e (F y)).comp (mfderiv J Topology.Manifold.ThreeSpaceModel F y) :=
       mfderiv_comp y (e.mdifferentiableAt (by decide) (hV y hy)) (hF y hy)
     rw [C.pullback_eq s y hy v, hc, ContinuousLinearMap.comp_apply,
       ContinuousLinearMap.comp_apply, hiso s (F y) (hV y hy)]
@@ -170,16 +170,16 @@ def mapIsometryLift {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   equivalence := C.equivalence
   close := C.close
 
-def strongNeck_ofLocalPullback {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
-    {ι : N → M} (hι : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ ι) (hinj : Function.Injective ι)
+def strongNeck_ofLocalPullback {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+    {ι : N → M} (hι : IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ ι) (hinj : Function.Injective ι)
     {eps t : ℝ} {x : N} (nk : StrongNeck (S.localPullback ι hι) eps x t) :
     StrongNeck S eps (ι x) t := by
-  have hex : ∃ e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞, e.source = univ ∧ (e : N → M) = ι := by
+  have hex : ∃ e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞, e.source = univ ∧ (e : N → M) = ι := by
     obtain ⟨e, hs, -, hf'⟩ := IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
       (hι.isLocalDiffeomorphOn univ) isOpen_univ ⟨x, trivial⟩ hinj.injOn
     exact ⟨e, hs, hf'⟩
   have hspec := Classical.choose_spec hex
-  let buildStrongNeck_C12X : ∀ (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞),
+  let buildStrongNeck_C12X : ∀ (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞),
       (∀ y : N, y ∈ e.source) →
       ((e : N → M) = ι) →
       StrongNeck S eps (ι x) t := by
@@ -187,9 +187,9 @@ def strongNeck_ofLocalPullback {D : RealTimeInterval} {S : SolutionOn (I := Thre
     have hQ : S.scalar t (ι x) = (S.localPullback ι hι).scalar t x :=
       (SolutionOn.localPullback_scalar S ι hι t x).symm
     have hQpos : 0 < S.scalar t (ι x) := hQ ▸ nk.Q_pos
-    let g₁ : ℝ → SmoothRiemannianMetric ThreeSpaceModel N :=
+    let g₁ : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N :=
       rescaledMetric (S.localPullback ι hι) t ((S.localPullback ι hι).scalar t x) nk.Q_pos
-    let g₂ : ℝ → SmoothRiemannianMetric ThreeSpaceModel M :=
+    let g₂ : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M :=
       rescaledMetric S t (S.scalar t (ι x)) hQpos
     have hres_rescaled_localPull_C12X : ∀ s, g₁ s = localPullMetric (g₂ s) ι hι := by
       intro s
@@ -202,14 +202,14 @@ def strongNeck_ofLocalPullback {D : RealTimeInterval} {S : SolutionOn (I := Thre
       exact (DifferentialGeometry.localPullMetric_scaleMetric
         (S.base.metric (parabolicTime t ((S.localPullback ι hι).scalar t x) s)) ι hι
         ((S.localPullback ι hι).scalar t x) nk.Q_pos).symm
-    have hiso : ∀ s, ∀ z ∈ e.source, ∀ v w : TangentSpace ThreeSpaceModel z,
-        (g₂ s).inner (e z) (mfderiv ThreeSpaceModel ThreeSpaceModel e z v) (mfderiv ThreeSpaceModel ThreeSpaceModel e z w) =
+    have hiso : ∀ s, ∀ z ∈ e.source, ∀ v w : TangentSpace Topology.Manifold.ThreeSpaceModel z,
+        (g₂ s).inner (e z) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel e z v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel e z w) =
           (g₁ s).inner z v w := by
       intro s z _ v w
       rw [hres_rescaled_localPull_C12X s]
       rw [localPullMetric_inner]
       rw [he]
-    have hF : ∀ y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, MDifferentiableAt Geometry.Neck.CylinderModel ThreeSpaceModel nk.map y := fun y hy =>
+    have hF : ∀ y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, MDifferentiableAt Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel nk.map y := fun y hy =>
       nk.map.mdifferentiableAt (by decide) (nk.domain hy)
     refine
       { eps_pos := nk.eps_pos
@@ -240,10 +240,10 @@ variable {H : ObservedHistory.{u}} {k : Fin (H.eventCount + 1)} {s : ℝ}
   {G : (H.stage k).IncomingSlab (H.time k) s} {first : Fin (H.eventCount + 1)} {hle : first ≤ k}
 
 theorem SurvivorNeckPackage.full_of_model (P : H.SurvivorNeckPackage k G first hle)
-    {N : Type v} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
-    [T2Space N] (Ξ : N → H.backwardSurvivorDomain first k hle) (hΞ : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ Ξ)
+    {N : Type v} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N]
+    [T2Space N] (Ξ : N → H.backwardSurvivorDomain first k hle) (hΞ : IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ Ξ)
     (hinj : Function.Injective Ξ) {q t₀ : ℝ} (hq : 0 < q) (ht₀ : t₀ ∈ Ico (H.time first) s)
-    {DS : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := N) DS)
+    {DS : RealTimeInterval} (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := N) DS)
     (hS : ∀ τ, S.base.metric τ = localPullMetric (scaleMetric q hq (P.gflow (t₀ + τ / q))) Ξ hΞ)
     {eps T : ℝ} {z : N} (nk : StrongNeck S eps z T) {y : (H.stage k).Carrier}
     (hyz : (Ξ z).val = y) (htk : H.time k ≤ t₀ + T / q) (hts : t₀ + T / q < s)

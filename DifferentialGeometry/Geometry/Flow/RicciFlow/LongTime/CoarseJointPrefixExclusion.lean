@@ -25,7 +25,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
 open DifferentialGeometry.RicciFlow.LongTime (epsW epsW_pos p6CoarseC p6CoarseC_eq)
 

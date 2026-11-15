@@ -888,7 +888,7 @@ theorem exists_prepared_two_overlap_extension
               ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage tObs)
                 tObs) x →
             (IJ.restrict T).IsPrefixOf IJ ∧
-            ∃ W : SpatialCanonicalWitness
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness
               ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage tObs)
                 tObs) ε C1s C2s x, W.capTubeHasNeckChart ε := by
   classical

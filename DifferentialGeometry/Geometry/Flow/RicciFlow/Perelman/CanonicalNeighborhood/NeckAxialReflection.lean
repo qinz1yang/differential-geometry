@@ -23,8 +23,8 @@ section NeckReflection
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps t : ℝ} {x : M}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps t : ℝ} {x : M}
 
 noncomputable def StrongNeck.axialReflection (nk : StrongNeck S eps x t) :
     StrongNeck S eps x t := by
@@ -36,12 +36,12 @@ noncomputable def StrongNeck.axialReflection (nk : StrongNeck S eps x t) :
     simp only [Geometry.Neck.cylinderAxialReflection_apply, Set.mem_Ioo] at *
     exact ⟨by linarith [h2.2], by linarith [h2.1]⟩
   have hF : ∀ y ∈ Set.univ ×ˢ Set.Ioo (-eps⁻¹) eps⁻¹,
-      MDifferentiableAt Geometry.Neck.CylinderModel ThreeSpaceModel (nk.map : Cylinder → M) (Geometry.Neck.cylinderAxialReflection y) :=
+      MDifferentiableAt Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel (nk.map : Geometry.Neck.Cylinder → M) (Geometry.Neck.cylinderAxialReflection y) :=
     fun y hy => nk.map.mdifferentiableAt (by decide) (nk.domain (hU y hy))
-  have hiso : ∀ s ∈ Set.Icc (-1 : ℝ) 0, ∀ y : Cylinder, ∀ v w : TangentSpace Geometry.Neck.CylinderModel y,
+  have hiso : ∀ s ∈ Set.Icc (-1 : ℝ) 0, ∀ y : Geometry.Neck.Cylinder, ∀ v w : TangentSpace Geometry.Neck.CylinderModel y,
       (nk.cylinder.metric s).inner (Geometry.Neck.cylinderAxialReflection y)
-          (mfderiv Geometry.Neck.CylinderModel Geometry.Neck.CylinderModel (Geometry.Neck.cylinderAxialReflection : Cylinder → Cylinder) y v)
-          (mfderiv Geometry.Neck.CylinderModel Geometry.Neck.CylinderModel (Geometry.Neck.cylinderAxialReflection : Cylinder → Cylinder) y w) =
+          (mfderiv Geometry.Neck.CylinderModel Geometry.Neck.CylinderModel (Geometry.Neck.cylinderAxialReflection : Geometry.Neck.Cylinder → Geometry.Neck.Cylinder) y v)
+          (mfderiv Geometry.Neck.CylinderModel Geometry.Neck.CylinderModel (Geometry.Neck.cylinderAxialReflection : Geometry.Neck.Cylinder → Geometry.Neck.Cylinder) y w) =
         (nk.cylinder.metric s).inner y v w := fun s hs y v w => by
     rw [Geometry.Neck.cylinderAxialReflection_mfderiv, Geometry.Neck.cylinderAxialReflection_mfderiv]
     exact Geometry.Neck.CylinderReference.inner_axialReflection nk.cylinder hs.2 y v w

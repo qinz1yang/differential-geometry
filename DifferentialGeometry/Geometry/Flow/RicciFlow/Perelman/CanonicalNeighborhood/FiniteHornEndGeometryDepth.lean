@@ -20,7 +20,7 @@ universe u
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_end_geometry_depth :
     ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (W : Type u) [MetricSpace W] [ChartedSpace ThreeSpace W]
-      [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W], ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
+      [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W], ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
       H₀ ≤ H.collarDepth →
       (∃ d : ℝ, 0 < d ∧ ∀ a b : Geometry.EndRay H.endpoint,
         ∀ lo hi : Fin 2 → ℝ, (∀ k, 0 < lo k) →
@@ -52,8 +52,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.hornEndGeometryDepth_pos : 0 <
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornEndGeometryDepth_spec
     (W : Type u) [MetricSpace W] [ChartedSpace ThreeSpace W]
-    [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
-    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
     (hdepth : hornEndGeometryDepth.{u} ≤ H.collarDepth) :
     (∃ d : ℝ, 0 < d ∧ ∀ a b : Geometry.EndRay H.endpoint,
       ∀ lo hi : Fin 2 → ℝ, (∀ k, 0 < lo k) →

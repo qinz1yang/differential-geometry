@@ -20,11 +20,11 @@ open DifferentialGeometry.Tensor0SBundle
 
 noncomputable def _root_.DifferentialGeometry.Geometry.Neck.toGeneralMetricComparison
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeSpaceModel ∞ M]
-    {h : ℝ → SmoothRiemannianMetric Geometry.Neck.CylinderModel Cylinder}
-    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : Cylinder → M}
-    {U : Set Cylinder} {times : Set ℝ} {order : ℕ} {eps : ℝ}
-    (C : MetricComparisonOn h g F U times order eps) :
+    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    {h : ℝ → SmoothRiemannianMetric Geometry.Neck.CylinderModel Geometry.Neck.Cylinder}
+    {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {F : Geometry.Neck.Cylinder → M}
+    {U : Set Geometry.Neck.Cylinder} {times : Set ℝ} {order : ℕ} {eps : ℝ}
+    (C : Geometry.Metric.Comparison.MetricComparisonOn h g F U times order eps) :
     DifferentialGeometry.MetricComparison h g F U times order eps where
   pullback := C.pullback
   pullback_eq := C.pullback_eq
@@ -36,12 +36,12 @@ noncomputable def _root_.DifferentialGeometry.Geometry.Neck.toGeneralMetricCompa
 
 noncomputable def _root_.DifferentialGeometry.Geometry.Neck.ofGeneralMetricComparison
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeSpaceModel ∞ M]
-    {h : ℝ → SmoothRiemannianMetric Geometry.Neck.CylinderModel Cylinder}
-    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : Cylinder → M}
-    {U : Set Cylinder} {times : Set ℝ} {order : ℕ} {eps : ℝ}
+    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    {h : ℝ → SmoothRiemannianMetric Geometry.Neck.CylinderModel Geometry.Neck.Cylinder}
+    {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {F : Geometry.Neck.Cylinder → M}
+    {U : Set Geometry.Neck.Cylinder} {times : Set ℝ} {order : ℕ} {eps : ℝ}
     (C : DifferentialGeometry.MetricComparison h g F U times order eps) :
-    MetricComparisonOn h g F U times order eps where
+    Geometry.Metric.Comparison.MetricComparisonOn h g F U times order eps where
   pullback := C.pullback
   pullback_eq := C.pullback_eq
   jet := C.jet

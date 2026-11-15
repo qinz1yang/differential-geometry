@@ -35,7 +35,7 @@ theorem coneEnd_of_operatorNonneg_neckedRay
       (comap (Subtype.val : Ico (0 : ℝ) b → ℝ) (𝓝 b)) atTop)
     (hnecks : ∀ᶠ v : Ico (0 : ℝ) b in
         comap (Subtype.val : Ico (0 : ℝ) b → ℝ) (𝓝 b),
-      Nonempty (SpatialNeck metric (1 / 4000000) (ray v))) :
+      Nonempty (Geometry.Neck.SpatialNeck metric (1 / 4000000) (ray v))) :
     ∃ qc : UniformSpace.Completion M,
       Tendsto (fun v => (ray v : UniformSpace.Completion M))
         (comap (Subtype.val : Ico (0 : ℝ) b → ℝ) (𝓝 b)) (𝓝 qc) ∧
@@ -101,7 +101,7 @@ theorem guard_puncturedConeEnd :
           (comap (Subtype.val : Ico (0 : ℝ) rho → ℝ) (𝓝 rho)) atTop ∧
         ∀ᶠ v : Ico (0 : ℝ) rho in
             comap (Subtype.val : Ico (0 : ℝ) rho → ℝ) (𝓝 rho),
-          Nonempty (SpatialNeck Pl.metric (1 / 4000000) (ray v))) →
+          Nonempty (Geometry.Neck.SpatialNeck Pl.metric (1 / 4000000) (ray v))) →
     ∃ W : TopologicalSpace.Opens Pl.M, ∃ hWc : PathConnectedSpace W,
       let _ : PathConnectedSpace W := hWc
       let _ : PseudoMetricSpace W := (Pl.metric.restrictOpen W).toPseudoMetricSpace
@@ -175,7 +175,7 @@ theorem exists_puncturedConeApproximation_of_neckedRay :
           (comap (Subtype.val : Ico (0 : ℝ) rho → ℝ) (𝓝 rho)) atTop ∧
         ∀ᶠ v : Ico (0 : ℝ) rho in
             comap (Subtype.val : Ico (0 : ℝ) rho → ℝ) (𝓝 rho),
-          Nonempty (SpatialNeck Pl.metric (1 / 4000000) (ray v))) →
+          Nonempty (Geometry.Neck.SpatialNeck Pl.metric (1 / 4000000) (ray v))) →
       ∃ W : TopologicalSpace.Opens Pl.M, ∃ hWc : PathConnectedSpace W,
         let _ : PathConnectedSpace W := hWc
         let _ : PseudoMetricSpace W := (Pl.metric.restrictOpen W).toPseudoMetricSpace
@@ -243,7 +243,7 @@ theorem guard_neckedRay_coneEnd
             (comap (Subtype.val : Ico (0 : ℝ) rho → ℝ) (𝓝 rho)) atTop ∧
           ∀ᶠ v : Ico (0 : ℝ) rho in
               comap (Subtype.val : Ico (0 : ℝ) rho → ℝ) (𝓝 rho),
-            Nonempty (SpatialNeck Pl.metric (1 / 4000000) (ray v))) ∧
+            Nonempty (Geometry.Neck.SpatialNeck Pl.metric (1 / 4000000) (ray v))) ∧
           ∃ W : TopologicalSpace.Opens Pl.M, ∃ hWc : PathConnectedSpace W,
             let _ : PathConnectedSpace W := hWc
             let _ : PseudoMetricSpace W := (Pl.metric.restrictOpen W).toPseudoMetricSpace

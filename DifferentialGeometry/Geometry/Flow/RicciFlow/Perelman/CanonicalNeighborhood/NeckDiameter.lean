@@ -19,23 +19,23 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [T2Space M] [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem _root_.DifferentialGeometry.Geometry.Neck.collar_edist_comm (g : SmoothRiemannianMetric ThreeSpaceModel M) (x y : M) :
-    riemannianEDistOf (I := ThreeSpaceModel) g x y = riemannianEDistOf (I := ThreeSpaceModel) g y x := by
-  let : Bundle.RiemannianBundle (TangentSpace ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
+private theorem _root_.DifferentialGeometry.Geometry.Neck.collar_edist_comm (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (x y : M) :
+    riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) g x y = riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) g y x := by
+  let : Bundle.RiemannianBundle (TangentSpace Topology.Manifold.ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
   exact Manifold.riemannianEDist_comm
 
 omit [T2Space M] [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem _root_.DifferentialGeometry.Geometry.Neck.collar_edist_triangle (g : SmoothRiemannianMetric ThreeSpaceModel M) (x y z : M) :
-    riemannianEDistOf (I := ThreeSpaceModel) g x z ≤
-      riemannianEDistOf (I := ThreeSpaceModel) g x y + riemannianEDistOf (I := ThreeSpaceModel) g y z := by
-  let : Bundle.RiemannianBundle (TangentSpace ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
+private theorem _root_.DifferentialGeometry.Geometry.Neck.collar_edist_triangle (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (x y z : M) :
+    riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) g x z ≤
+      riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) g x y + riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) g y z := by
+  let : Bundle.RiemannianBundle (TangentSpace Topology.Manifold.ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
   exact Manifold.riemannianEDist_triangle
 
 theorem neckAxialBound_holds : NeckAxialBound.{u} := by
@@ -47,7 +47,7 @@ theorem neckAxialBound_holds : NeckAxialBound.{u} := by
     rw [inv_eq_one_div, lt_div_iff₀ neck.eps_pos]
     linarith [neck.eps_small]
   have hslab : Set.univ ×ˢ Set.Icc (-10 : ℝ) 10 ⊆
-      (Set.univ ×ˢ Set.Ioo (-eps⁻¹) eps⁻¹ : Set Cylinder) := by
+      (Set.univ ×ˢ Set.Ioo (-eps⁻¹) eps⁻¹ : Set Geometry.Neck.Cylinder) := by
     rintro ⟨u, v⟩ ⟨-, hv⟩
     obtain ⟨h1, h2⟩ := Set.mem_Icc.mp hv
     exact ⟨mem_univ _, by constructor <;> linarith⟩
@@ -68,13 +68,13 @@ theorem neckCoreDiameterBound_holds : NeckCoreDiameterBound.{u} := by
     rw [inv_eq_one_div, lt_div_iff₀ neck.eps_pos]
     linarith [neck.eps_small]
   have hU : Set.univ ×ˢ Set.Icc (-10 : ℝ) 10 ⊆
-      (Set.univ ×ˢ Set.Ioo (-eps⁻¹) eps⁻¹ : Set Cylinder) := by
+      (Set.univ ×ˢ Set.Ioo (-eps⁻¹) eps⁻¹ : Set Geometry.Neck.Cylinder) := by
     rintro ⟨u, v⟩ ⟨-, hv⟩
     obtain ⟨h1, h2⟩ := Set.mem_Icc.mp hv
     exact ⟨mem_univ _, by constructor <;> linarith⟩
   have hzero : (0 : ℝ) ∈ Set.Ioo (-eps⁻¹) eps⁻¹ := by constructor <;> linarith
   have hlevel : ∀ w : Sphere 2,
-      (w, (0 : ℝ)) ∈ (Set.univ ×ˢ Set.Ioo (-eps⁻¹) eps⁻¹ : Set Cylinder) :=
+      (w, (0 : ℝ)) ∈ (Set.univ ×ˢ Set.Ioo (-eps⁻¹) eps⁻¹ : Set Geometry.Neck.Cylinder) :=
     fun w => ⟨mem_univ _, hzero⟩
   have hvV := hax M neck.cylinder (rescaledMetric S t (S.scalar t x) neck.Q_pos) neck.map
     (Set.univ ×ˢ Set.Ioo (-eps⁻¹) eps⁻¹) (Set.Icc (-1) 0) ⌈eps⁻¹⌉₊ eps

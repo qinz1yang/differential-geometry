@@ -201,10 +201,10 @@ universe u
 theorem exists_strongNeck_of_uniform_close {ε μ : ℝ} (hε : 0 < ε) (hε11 : ε < 1 / 11)
     (hμ : 0 < μ) :
     ∃ δ : ℝ, 0 < δ ∧ ∃ p : ℕ, ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
-      (S : SolutionOn (I := ThreeSpaceModel) (M := M) D), IsSolutionOn S →
+      [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
+      (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D), IsSolutionOn S →
       ∀ (t : ℝ) (yStar : SpatialNeckSphere) (f : C(spatialNeckBuffer ε, M))
-        (hf : _root_.Manifold.IsSmoothEmbedding SpatialNeckCylinderModel ThreeSpaceModel ∞ f) (x₀ : M),
+        (hf : _root_.Manifold.IsSmoothEmbedding SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel ∞ f) (x₀ : M),
         f (spatialNeckCentralPoint ε hε yStar) = x₀ → ∀ hQ : 0 < S.scalar t x₀,
       Icc (t - (1 + μ) * (S.scalar t x₀)⁻¹) t ⊆ D.carrier →
       Ioo (t - (1 + μ) * (S.scalar t x₀)⁻¹) t ⊆ D.regular →
@@ -215,7 +215,7 @@ theorem exists_strongNeck_of_uniform_close {ε μ : ℝ} (hε : 0 < ε) (hε11 :
   obtain ⟨δ, hδ, p, hcore⟩ := exists_strongNeckJets_of_uniform_close hε (by linarith) hμ
   refine ⟨δ, hδ, p, ?_⟩
   intro M _ _ _ _ _ D S hS t yStar f hf x₀ hx₀ hQ hwin hreg hclose
-  have : IsManifold ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold Topology.Manifold.ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
   have hle : -(1 + μ) ≤ (0 : ℝ) := by linarith
   have hRinv : 0 < (S.scalar t x₀)⁻¹ := inv_pos.mpr hQ
   have hpt (s : ℝ) :
@@ -233,7 +233,7 @@ theorem exists_strongNeck_of_uniform_close {ε μ : ℝ} (hε : 0 < ε) (hε11 :
       change parabolicTime t (S.scalar t x₀) s ∈ D.regular
       rw [hpt]
       exact hreg ⟨by nlinarith [hs.1], by nlinarith [hs.2]⟩)
-  have hloc : IsLocalDiffeomorph SpatialNeckCylinderModel ThreeSpaceModel ∞ f :=
+  have hloc : IsLocalDiffeomorph SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel ∞ f :=
     DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv f
       hf.contMDiff (fun x => Geometry.Metric.immersionAt_mfderiv_injective (hf.isImmersion.isImmersionAt x))
       (by simp [Module.finrank_prod])

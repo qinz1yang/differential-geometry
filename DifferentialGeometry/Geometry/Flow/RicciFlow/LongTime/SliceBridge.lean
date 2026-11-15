@@ -30,8 +30,8 @@ theorem metricScalarAt_heq {P Q : OrientedThreeStage.{u}} {g : P.Metric} {h : Q.
 
 theorem canonicalWitness_heq {P Q : OrientedThreeStage.{u}} {g : P.Metric} {h : Q.Metric}
     (hPQ : P = Q) (hgh : HEq g h) {x : P.Carrier} {y : Q.Carrier} (hxy : HEq x y)
-    {ε C1 C2 : ℝ} (hW : ∃ W : SpatialCanonicalWitness h ε C1 C2 y, W.capTubeHasNeckChart ε) :
-    ∃ W : SpatialCanonicalWitness g ε C1 C2 x, W.capTubeHasNeckChart ε := by
+    {ε C1 C2 : ℝ} (hW : ∃ W : Geometry.Neck.SpatialCanonicalWitness h ε C1 C2 y, W.capTubeHasNeckChart ε) :
+    ∃ W : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 x, W.capTubeHasNeckChart ε := by
   subst hPQ
   cases hgh
   cases hxy

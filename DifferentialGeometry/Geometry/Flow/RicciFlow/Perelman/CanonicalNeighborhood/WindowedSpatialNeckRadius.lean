@@ -25,20 +25,20 @@ theorem exists_windowed_spatial_neck_transfer_threshold_of_strongNeck
     (hC1 : 0 ≤ C1) (hC2 : 1 ≤ C2) :
     ∃ delta₀ : ℝ, 0 < delta₀ ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
         (delta kappa eps : ℝ) (x : M) (t : ℝ)
         (W : WindowedModelWitness delta kappa S x t),
         delta ≤ delta₀ →
         ∀ K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0,
         ∀ y ∈ K.domain.carrier,
-        ∀ nk : StrongNeck W.model.S (neckModelTolerance alpha) y 0,
-          ∃ nk' : SpatialNeck (S.base.metric t) (2 * alpha) (W.embedding y),
-            nk'.map = partialDiffeomorphTransMixed nk.map W.embedding := by
-  have hba : neckModelTolerance alpha < alpha :=
-    (neckModelTolerance_le_smallness alpha).trans_lt
-      (backgroundJetSmallness_ceil_lt_self _ ha hsmall)
-  obtain ⟨R, hRpos, hR⟩ := exists_uniform_neck_image_radius (neckModelTolerance_pos ha) hba
+        ∀ nk : StrongNeck W.model.S (Geometry.Neck.neckModelTolerance alpha) y 0,
+          ∃ nk' : Geometry.Neck.SpatialNeck (S.base.metric t) (2 * alpha) (W.embedding y),
+            nk'.map = Geometry.Metric.partialDiffeomorphTransMixed nk.map W.embedding := by
+  have hba : Geometry.Neck.neckModelTolerance alpha < alpha :=
+    (Geometry.Neck.neckModelTolerance_le_smallness alpha).trans_lt
+      (Geometry.Neck.backgroundJetSmallness_ceil_lt_self _ ha hsmall)
+  obtain ⟨R, hRpos, hR⟩ := exists_uniform_neck_image_radius (Geometry.Neck.neckModelTolerance_pos ha) hba
   obtain ⟨d, hdpos, hd⟩ := exists_windowed_spatial_neck_transfer_threshold
     ha (by linarith) hC1 hC2
   let B := 2 * C1 + R * Real.sqrt C2

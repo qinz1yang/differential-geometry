@@ -20,24 +20,24 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold ThreeSpaceModel ∞ W]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
 
 variable [SigmaCompactSpace W]
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_deep_minimizer_depth :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ i : ℕ, ∃ j : ℕ, closure (H.subend j) ⊆ H.subend i ∧
         ∀ x ∈ H.subend j, ∀ y ∈ H.subend j,
         ∃ gamma : ℝ → W, gamma 0 = x ∧ gamma 1 = y ∧
-          ContMDiff 𝓘(ℝ, ℝ) ThreeSpaceModel ∞ gamma ∧
+          ContMDiff 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel ∞ gamma ∧
           (∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ H.subend i) ∧
           ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1,
             dist (gamma s) (gamma t) = |s - t| * dist x y := by
   obtain ⟨H₀, hH₀, hsave⟩ := DifferentialGeometry.Geometry.Comparison.exists_no_endpoint_shortcut_depth (W := W)
   refine ⟨H₀, hH₀, ?_⟩
   intro g H hdepth i
-  let : IsManifold ThreeSpaceModel 1 W := IsManifold.of_le (n := (∞ : WithTop ℕ∞)) (by decide)
-  let : T2Space (TangentBundle ThreeSpaceModel W) := inferInstance
+  let : IsManifold Topology.Manifold.ThreeSpaceModel 1 W := IsManifold.of_le (n := (∞ : WithTop ℕ∞)) (by decide)
+  let : T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel W) := inferInstance
   obtain ⟨d, hd, hrays⟩ := _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_exists_intrinsic_endRay_near_endpoint g H
   obtain ⟨delta, hdelta, hball⟩ := Geometry.Neck.FiniteHorn.finiteHorn_ball_subset_subend g H i
   obtain ⟨j, hj⟩ := Geometry.Neck.FiniteHorn.finiteHorn_subend_radial_small g H (lt_min hd (by positivity : 0 < delta / 8))
@@ -87,7 +87,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_deep_minimiz
     rw [H.edist_eq_ofReal_dist]
     exact ENNReal.ofReal_ne_top
   have htrap : ∀ gamma : ℝ → W,
-      ContMDiffOn 𝓘(ℝ, ℝ) ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) → gamma 0 = x → gamma 1 = y →
+      ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) → gamma 0 = x → gamma 1 = y →
       metricPathELength g gamma 0 1 ≤ riemannianEDistOf g x y + ENNReal.ofReal eta →
       ∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ K := by
     intro gamma hsmooth hstart hend hnear s hs
@@ -98,7 +98,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_deep_minimiz
     rw [hstart, H.edist_eq_ofReal_dist] at hleft
     rw [hend, H.edist_eq_ofReal_dist] at hright
     have hsum := ((add_le_add hleft hright).trans_eq
-      (metricPathELength_add g gamma hs.1 hs.2)).trans hnear
+      (Geometry.Neck.metricPathELength_add g gamma hs.1 hs.2)).trans hnear
     rw [← ENNReal.ofReal_add dist_nonneg dist_nonneg, H.edist_eq_ofReal_dist,
       ← ENNReal.ofReal_add dist_nonneg heta.le] at hsum
     have hlength : dist x (gamma s) + dist (gamma s) y ≤ dist x y + eta :=
@@ -163,13 +163,13 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_deep_minimiz
 
 omit [SigmaCompactSpace W] in
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_deep_minimizers_of_endRay_dist_lt_sum
-    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
     (hsave : ∀ a b : Geometry.EndRay H.endpoint,
       dist (a.point a.length) (b.point b.length) < a.length + b.length) :
     ∀ i : ℕ, ∃ j : ℕ, closure (H.subend j) ⊆ H.subend i ∧
         ∀ x ∈ H.subend j, ∀ y ∈ H.subend j,
         ∃ gamma : ℝ → W, gamma 0 = x ∧ gamma 1 = y ∧
-          ContMDiff 𝓘(ℝ, ℝ) ThreeSpaceModel ∞ gamma ∧
+          ContMDiff 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel ∞ gamma ∧
           (∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ H.subend i) ∧
           ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1,
             dist (gamma s) (gamma t) = |s - t| * dist x y := by
@@ -180,8 +180,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_deep_min
   rw [H.tube.map.toPartialEquiv.image_source_eq_target, H.tube.target_eq] at himage
   let : SigmaCompactSpace W := isSigmaCompact_univ_iff.mp himage
   intro i
-  let : IsManifold ThreeSpaceModel 1 W := IsManifold.of_le (n := (∞ : WithTop ℕ∞)) (by decide)
-  let : T2Space (TangentBundle ThreeSpaceModel W) := inferInstance
+  let : IsManifold Topology.Manifold.ThreeSpaceModel 1 W := IsManifold.of_le (n := (∞ : WithTop ℕ∞)) (by decide)
+  let : T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel W) := inferInstance
   obtain ⟨d, hd, hrays⟩ := _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_exists_intrinsic_endRay_near_endpoint g H
   obtain ⟨delta, hdelta, hball⟩ := Geometry.Neck.FiniteHorn.finiteHorn_ball_subset_subend g H i
   obtain ⟨j, hj⟩ := Geometry.Neck.FiniteHorn.finiteHorn_subend_radial_small g H (lt_min hd (by positivity : 0 < delta / 8))
@@ -231,7 +231,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_deep_min
     rw [H.edist_eq_ofReal_dist]
     exact ENNReal.ofReal_ne_top
   have htrap : ∀ gamma : ℝ → W,
-      ContMDiffOn 𝓘(ℝ, ℝ) ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) → gamma 0 = x → gamma 1 = y →
+      ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) → gamma 0 = x → gamma 1 = y →
       metricPathELength g gamma 0 1 ≤ riemannianEDistOf g x y + ENNReal.ofReal eta →
       ∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ K := by
     intro gamma hsmooth hstart hend hnear s hs
@@ -242,7 +242,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_deep_min
     rw [hstart, H.edist_eq_ofReal_dist] at hleft
     rw [hend, H.edist_eq_ofReal_dist] at hright
     have hsum := ((add_le_add hleft hright).trans_eq
-      (metricPathELength_add g gamma hs.1 hs.2)).trans hnear
+      (Geometry.Neck.metricPathELength_add g gamma hs.1 hs.2)).trans hnear
     rw [← ENNReal.ofReal_add dist_nonneg dist_nonneg, H.edist_eq_ofReal_dist,
       ← ENNReal.ofReal_add dist_nonneg heta.le] at hsum
     have hlength : dist x (gamma s) + dist (gamma s) y ≤ dist x y + eta :=

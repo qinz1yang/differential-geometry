@@ -66,9 +66,9 @@ theorem exists_isometric_ray_with_spatialNecks_of_bounded_threshold
     (hqQ : ∀ i, q i ≤ (A i).flow.scalar (s i) (x i).val)
     {eps C1 C2 alpha : ℝ} (halpha : 0 < alpha) (halpha1 : alpha < 1 / 11)
     (heps : 13000 * (13000 * eps) ≤
-      min (neckModelTolerance (alpha / 26000)) ((alpha / 26000) / 64))
+      min (Geometry.Neck.neckModelTolerance (alpha / 26000)) ((alpha / 26000) / 64))
     (hW : ∀ i y, q i < (A i).flow.scalar (s i) y →
-      ∃ W : SpatialCanonicalWitness ((A i).flow.base.metric (s i)) eps C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.base.metric (s i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     {rho : ℝ} (hrho : 0 < rho) (f : ℕ → ℕ) (hf : StrictMono f)
     (r : ℕ → ℝ) (hr : ∀ n, 0 < r n) (hrlim : Tendsto r atTop (𝓝 rho))
@@ -113,7 +113,7 @@ theorem exists_isometric_ray_with_spatialNecks_of_bounded_threshold
       Tendsto (fun t => metricScalarAt Pl.metric (g t))
         (comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho)) atTop ∧
       ∀ᶠ t : Ico 0 rho in comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho),
-        Nonempty (SpatialNeck Pl.metric alpha (g t)) := by
+        Nonempty (Geometry.Neck.SpatialNeck Pl.metric alpha (g t)) := by
   intro _
   let G := fun i => (A i).restrictIncoming le_rfl (A i).lt le_rfl
   let L := fun i => (A i).endpointTerminalLimitMetric (P i)
@@ -167,7 +167,7 @@ theorem exists_isometric_ray_with_spatialNecks_of_bounded_threshold
   have hAbig := (hAlim.comp hφ.tendsto_atTop).eventually_gt_atTop
     (C2 * (metricScalarAt Pl.metric (g τ) + 1))
   have hRτup := hRτ.eventually (eventually_lt_nhds (lt_add_one (metricScalarAt Pl.metric (g τ))))
-  apply Geometry.SpatialNeck.nonempty_of_pointed_limit_blowup M2 hcanonical2 halpha halpha1
+  apply Geometry.Neck.SpatialNeck.nonempty_of_pointed_limit_blowup M2 hcanonical2 halpha halpha1
     (fun n => γ (φ n) τ) (fun n => γ (φ n) (ell (φ n))) (g τ) τ.property.1 τ.property.2
     hcompact ((le_max_left _ _).trans_lt hτ)
     ((hconv {τ} isCompact_singleton).tendsto_at (mem_singleton τ)) ?_ (fun n => ell (φ n))
@@ -279,7 +279,7 @@ theorem RetainedCoreHistory.exists_local_backward_limit_at_slab_end_of_bounded_t
               (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm) y b))
     {eps C1 C2 : ℝ}
     (hW : ∀ i y, q i < (A i).flow.scalar (time i) y →
-      ∃ W : SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     {f : ℕ → ℕ} (hf : StrictMono f) (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (F : PointedRiemannianConvergenceMaps
@@ -524,7 +524,7 @@ theorem RetainedCoreHistory.slab_punctured_cone_end_exclusion_of_bounded_thresho
               (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm) y b))
     {eps C1 C2 : ℝ}
     (hW : ∀ i y, q i < (A i).flow.scalar (time i) y →
-      ∃ W : SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     {f : ℕ → ℕ} (hf : StrictMono f) (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (F : PointedRiemannianConvergenceMaps
@@ -738,9 +738,9 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_bounded_threshold
               (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm) y b))
     {eps C1 C2 : ℝ}
     (heps : 13000 * (13000 * eps) ≤
-      min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64))
+      min (Geometry.Neck.neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64))
     (hW : ∀ i y, q i < (A i).flow.scalar (time i) y →
-      ∃ W : SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps) :
     ∀ R : ℝ, 0 < R → ∃ B : ℝ, ∀ᶠ i in atTop,
       ∀ y : ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen,
@@ -842,7 +842,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_bounded_threshold
         0 < q → q ≤ Cq * S.flow.scalar t y → Λ ≤ S.flow.scalar t y →
         H.time (Fin.last H.eventCount) ≤ t - Λ / S.flow.scalar t y →
         (∀ x, q < S.flow.scalar t x →
-          ∃ W : SpatialCanonicalWitness (S.flow.base.metric t) ε C1 C2 x,
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.base.metric t) ε C1 C2 x,
             W.capTubeHasNeckChart ε) →
         H.EventSlabsDerivative Ctime q (Fin.last H.eventCount) →
         (S.restrictIncoming le_rfl S.lt le_rfl).DerivativeBoundBefore Ctime q t →
@@ -854,13 +854,13 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_bounded_threshold
         Λ ≤ ρ * Real.sqrt (S.flow.scalar t y) →
         ∀ z ∈ riemannianBallOf (S.flow.base.metric t) y (A / Real.sqrt (S.flow.scalar t y)),
           S.flow.scalar t z ≤ Q * S.flow.scalar t y := by
-  have hmin : 0 < min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) :=
-    lt_min (neckModelTolerance_pos (by norm_num)) (by norm_num)
-  refine ⟨min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) /
+  have hmin : 0 < min (Geometry.Neck.neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) :=
+    lt_min (Geometry.Neck.neckModelTolerance_pos (by norm_num)) (by norm_num)
+  refine ⟨min (Geometry.Neck.neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) /
     (13000 * 13000), by positivity, ?_⟩
   intro ε hεle A hA Cq
   have heps : 13000 * (13000 * ε) ≤
-      min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) := by
+      min (Geometry.Neck.neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) := by
     have h := (le_div_iff₀ (by norm_num : (0 : ℝ) < 13000 * 13000)).mp hεle
     linarith only [h]
   let K := max Cq 1

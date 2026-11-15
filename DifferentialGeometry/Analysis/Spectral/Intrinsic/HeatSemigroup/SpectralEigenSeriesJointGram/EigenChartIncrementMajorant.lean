@@ -85,9 +85,9 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 def eigenChartIncrementMode
     (g : SmoothRiemannianMetric I M)
-    (φ : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ)
+    (φ : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ)
     (α : M) (i' j' : Fin (Module.finrank ℝ E))
-    (i : TensorEigenIdx (I := I) (M := M) g 0 2) : ℝ × E → ℝ :=
+    (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) : ℝ × E → ℝ :=
   fun q : ℝ × E =>
     φ i q.1 *
       ccTensorBilinSymm (I := I) g
@@ -100,10 +100,10 @@ def eigenChartIncrementMode
 omit [BoundarylessManifold I M] in
 theorem eigenChartIncrementMode_contDiffOn
     (g : SmoothRiemannianMetric I M) {T : ℝ}
-    (φ : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ)
+    (φ : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ)
     (hφ_smooth : ∀ i, ContDiff ℝ ∞ (φ i))
     (α : M) (i' j' : Fin (Module.finrank ℝ E))
-    (i : TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
     ContDiffOn ℝ ∞ (eigenChartIncrementMode (I := I) (M := M) g φ α i' j' i)
       (Set.Icc (0 : ℝ) T ×ˢ interior (extChartAt I α).target) := by
   set S := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.eigenvectorSmooth
@@ -173,7 +173,7 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
   (eigenvectorSmooth tensorChartComponentRaw) in
 private def eigenSpatialFactor
     (g : SmoothRiemannianMetric I M) (α : M) (i' j' : Fin (Module.finrank ℝ E))
-    (i : TensorEigenIdx (I := I) (M := M) g 0 2) : E → ℝ :=
+    (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) : E → ℝ :=
   fun y : E =>
     ccTensorBilinSymm (I := I) g
       (eigenvectorSmooth (I := I) (M := M) g 0 2 i)
@@ -186,7 +186,7 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 omit [BoundarylessManifold I M] in
 private lemma eigenSpatialFactor_eqOn
     (g : SmoothRiemannianMetric I M) (α : M) (i' j' : Fin (Module.finrank ℝ E))
-    (i : TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
     Set.EqOn (eigenSpatialFactor (I := I) (M := M) g α i' j' i)
       (fun y : E => (1 / 2 : ℝ) *
         (tensorChartComponentOnModel (I := I) (M := M) g
@@ -209,7 +209,7 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 omit [BoundarylessManifold I M] in
 private lemma eigenSpatialFactor_contDiffOn
     (g : SmoothRiemannianMetric I M) (α : M) (i' j' : Fin (Module.finrank ℝ E))
-    (i : TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
     ContDiffOn ℝ ∞ (eigenSpatialFactor (I := I) (M := M) g α i' j' i)
       (interior (extChartAt I α).target) := by
   refine ContDiffOn.congr ?_ (eigenSpatialFactor_eqOn (I := I) (M := M) g α i' j' i)
@@ -231,18 +231,18 @@ private lemma exists_eigenSpatialFactor_jet_le_lambda_pow
     (g : SmoothRiemannianMetric I M) (α : M) (i' j' : Fin (Module.finrank ℝ E)) (m : ℕ)
     {B : Set E} (hB_compact : IsCompact B) (hB : B ⊆ interior (extChartAt I α).target) :
     ∃ (C : ℝ) (p : ℕ), 0 ≤ C ∧
-      ∀ (m' : ℕ), m' ≤ m → ∀ (i : TensorEigenIdx (I := I) (M := M) g 0 2), ∀ y ∈ B,
+      ∀ (m' : ℕ), m' ≤ m → ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2), ∀ y ∈ B,
         ‖iteratedFDerivWithin ℝ m' (eigenSpatialFactor (I := I) (M := M) g α i' j' i)
             (interior (extChartAt I α).target) y‖ ≤
-          C * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ p := by
+          C * (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ p := by
   classical
   set O : Set E := interior (extChartAt I α).target with hO_def
   have hUDO : UniqueDiffOn ℝ O := isOpen_interior.uniqueDiffOn
   set kE : ℕ := Module.finrank ℝ E + 2 * m + 1 with hkE_def
   have hper : ∀ m' : ℕ, m' ≤ m → ∃ Cm' : ℝ, 0 ≤ Cm' ∧
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g 0 2), ∀ y ∈ B,
+      ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2), ∀ y ∈ B,
         ‖iteratedFDerivWithin ℝ m' (eigenSpatialFactor (I := I) (M := M) g α i' j' i) O y‖ ≤
-          Cm' * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * kE) := by
+          Cm' * (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * kE) := by
    intro m' hm'
    have h_super : 2 * kE > Module.finrank ℝ E + 2 * m' := by rw [hkE_def]; omega
    obtain ⟨Cab, hCab_nn, hCab⟩ :=
@@ -291,8 +291,8 @@ private lemma exists_eigenSpatialFactor_jet_le_lambda_pow
      le_trans (norm_add_le _ _) (add_le_add (hCab S y hy) (hCba S y hy))
    set N : ℝ := ‖SmoothCcTensor.toHs (g := g) (r := 0) (s := 2) (2 * kE) S‖ with hN_def
    have hN_nn : 0 ≤ N := norm_nonneg _
-   have hdec : N ≤ Cdec * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * kE) := hCdec i
-   have hbase_nn : (0 : ℝ) ≤ (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * kE) :=
+   have hdec : N ≤ Cdec * (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * kE) := hCdec i
+   have hbase_nn : (0 : ℝ) ≤ (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * kE) :=
      pow_nonneg (by have := tensor_lambda_nonneg (I := I) (M := M) i; linarith) _
    calc ‖(1 / 2 : ℝ)‖ * ‖iteratedFDerivWithin ℝ m'
           (tensorChartComponentOnModel (I := I) (M := M) g S α ![i', j']) O y +
@@ -307,10 +307,10 @@ private lemma exists_eigenSpatialFactor_jet_le_lambda_pow
              ≤ Cab * N + Cba * N := htri
            _ = (Cab + Cba) * N := by ring
      _ ≤ ‖(1 / 2 : ℝ)‖ * ((Cab + Cba) *
-       (Cdec * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * kE))) := by
+       (Cdec * (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * kE))) := by
          refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
          exact mul_le_mul_of_nonneg_left hdec (by positivity)
-     _ = (1 / 2 : ℝ) * (Cab + Cba) * Cdec * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^
+     _ = (1 / 2 : ℝ) * (Cab + Cba) * Cdec * (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^
        (2 * kE) := by
          rw [Real.norm_eq_abs, abs_of_nonneg (by norm_num : (0:ℝ) ≤ 1/2)]; ring
   choose Cf hCf_nn hCf using hper
@@ -348,25 +348,25 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
   (eigenvectorSmooth tensorChartComponentRaw) in
 theorem eigenChartIncrementMode_iteratedFDerivWithin_summable_majorant
     (g : SmoothRiemannianMetric I M) {T : ℝ} (hT : 0 < T)
-    (φ : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ)
+    (φ : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ)
     (hφ_smooth : ∀ i, ContDiff ℝ ∞ (φ i))
     (hmodemass : ∀ (k : ℕ) (σ : ℝ), 0 ≤ σ →
-      ∃ Cmaj : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ, Summable Cmaj ∧
+      ∃ Cmaj : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ, Summable Cmaj ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv k (φ i) t) ^ 2 ≤ Cmaj i)
     (α : M) (i' j' : Fin (Module.finrank ℝ E))
     {B : Set E} (hB_compact : IsCompact B) (hB_uniq : UniqueDiffOn ℝ B)
     (hB : B ⊆ interior (extChartAt I α).target) :
-    ∀ k : ℕ, ∃ v : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ, Summable v ∧
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g 0 2) (q : ℝ × E),
+    ∀ k : ℕ, ∃ v : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ, Summable v ∧
+      ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) (q : ℝ × E),
         q ∈ Set.Icc (0 : ℝ) T ×ˢ B →
         ‖iteratedFDerivWithin ℝ k (eigenChartIncrementMode (I := I) (M := M) g φ α i' j' i)
             (Set.Icc (0 : ℝ) T ×ˢ B) q‖ ≤ v i := by
   classical
   intro k
-  let w : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
-    fun i => 1 + TensorEigenIdx.lambda (I := I) (M := M) i
+  let w : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
+    fun i => 1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i
   have hw : ∀ i, 1 ≤ w i := by
     intro i
     dsimp [w]

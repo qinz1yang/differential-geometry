@@ -32,12 +32,12 @@ theorem strongPair_toFun_eq_heatSemigroup_sub
   have hzT : z ∈ Icc (0 : ℝ) T := ⟨hz.1, hz.2.trans ht⟩
   have htT' : t ∈ Icc (0 : ℝ) T := ⟨hz.1.trans hz.2, ht⟩
   let b := tensorHsHilbertBasis (g := g) (r := r) (s := s) a
-  let hb : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
-      0 ≤ TensorEigenIdx.lambda (I := I) (M := M) i :=
+  let hb : ∀ i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s,
+      0 ≤ TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i :=
     fun i => tensor_lambda_nonneg (I := I) (M := M) i
   have hspec : ∀ᵐ q ∂timeMeasure T, ∀ i,
       b.repr (u.deriv q) i =
-        -TensorEigenIdx.lambda (I := I) (M := M) i * b.repr (u.toFun q) i :=
+        -TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i * b.repr (u.toFun q) i :=
     strongPair_deriv_coeff_eq_neg_lambda_mul u U hU heq
   rw [strongSolution_eq_abstractSpectralSemigroup b hb u hspec htT',
     strongSolution_eq_abstractSpectralSemigroup b hb u hspec hzT,
@@ -86,7 +86,7 @@ theorem strongPair_norm_toFun_sq_le_timeL2
     exact TimeSobolev.coeFn_ofContinuousOn u.continuousOn_toFun
   have hspec : ∀ᵐ q ∂timeMeasure T, ∀ i,
       (tensorHsHilbertBasis (g := g) (r := r) (s := s) a).repr (u.deriv q) i =
-        -TensorEigenIdx.lambda i *
+        -TensorSpectral.TensorEigenIdx.lambda i *
           (tensorHsHilbertBasis (g := g) (r := r) (s := s) a).repr (U' q) i := by
     filter_upwards [strongPair_deriv_coeff_eq_neg_lambda_mul u U hU heq, hrep]
       with q hq hUq

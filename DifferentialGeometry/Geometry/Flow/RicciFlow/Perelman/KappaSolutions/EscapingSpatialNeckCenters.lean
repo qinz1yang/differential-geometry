@@ -25,9 +25,9 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 theorem ancient_kappa_three_exists_escaping_spatial_neck_centers_of_diffeomorph_euclidean
-    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
+    (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F)
-    (he : Nonempty (F.M ≃ₘ⟮ThreeSpaceModel, 𝓡 3⟯ ThreeSpace)) (p : F.M)
+    (he : Nonempty (F.M ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, 𝓡 3⟯ ThreeSpace)) (p : F.M)
     {epsilon : ℝ} (hepsilon : 0 < epsilon) :
     ∃ (mark : SpatialNeckSphere) (centers : ℕ → F.M),
       (∀ i, Nonempty (SpatialNeckWitness (F.S.base.metric 0) mark (centers i) epsilon)) ∧
@@ -85,7 +85,7 @@ open scoped _root_.Bundle
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
 theorem ancient_kappa_three_exists_escaping_spatial_neck_centers_of_positive_sectional
-    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
+    (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) (hnoncompact : NoncompactSpace F.M)
     (hsec : DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (F.S.base.metric 0))
     (p : F.M) {epsilon : ℝ} (hepsilon : 0 < epsilon) :
@@ -99,26 +99,26 @@ theorem ancient_kappa_three_exists_escaping_spatial_neck_centers_of_positive_sec
   let _ : ConnectedSpace F.M := hF.connected
   let _ : NoncompactSpace F.M := hnoncompact
   let g := F.S.base.metric 0
-  have hcomplete : RiemannianMetricComplete (I := ThreeSpaceModel) g := ⟨hF.complete 0 (by simp)⟩
-  let _ : TopologicalSpace.MetrizableSpace F.M := Manifold.metrizableSpace ThreeSpaceModel F.M
+  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) g := ⟨hF.complete 0 (by simp)⟩
+  let _ : TopologicalSpace.MetrizableSpace F.M := Manifold.metrizableSpace Topology.Manifold.ThreeSpaceModel F.M
   let _ : T3Space F.M := inferInstance
-  let _ : Bundle.RiemannianBundle (fun z : F.M => TangentSpace ThreeSpaceModel z) :=
+  let _ : Bundle.RiemannianBundle (fun z : F.M => TangentSpace Topology.Manifold.ThreeSpaceModel z) :=
     ⟨g.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle ThreeSpace (fun z : F.M => TangentSpace ThreeSpaceModel z) :=
+  let _ : IsContinuousRiemannianBundle ThreeSpace (fun z : F.M => TangentSpace Topology.Manifold.ThreeSpaceModel z) :=
     ⟨⟨g.inner, g.contMDiff.continuous, by intro z v w; rfl⟩⟩
-  let _ : EMetricSpace F.M := EMetricSpace.ofRiemannianMetric ThreeSpaceModel F.M
+  let _ : EMetricSpace F.M := EMetricSpace.ofRiemannianMetric Topology.Manifold.ThreeSpaceModel F.M
   let _ : CompleteSpace F.M := hcomplete.complete
-  have hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := ThreeSpaceModel) g :=
+  have hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := Topology.Manifold.ThreeSpaceModel) g :=
     fun z v => DifferentialGeometry.Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
-      (I := ThreeSpaceModel) g z v
+      (I := Topology.Manifold.ThreeSpaceModel) g z v
   let _ : MetricSpace F.M := DifferentialGeometry.Geometry.Riemannian.HopfRinow.riemMetricSpace
-    (I := ThreeSpaceModel) (M := F.M)
-  let _ : IsRiemannianManifold ThreeSpaceModel F.M := ⟨fun z w => by
+    (I := Topology.Manifold.ThreeSpaceModel) (M := F.M)
+  let _ : IsRiemannianManifold Topology.Manifold.ThreeSpaceModel F.M := ⟨fun z w => by
     rw [edist_dist, DifferentialGeometry.Geometry.Riemannian.HopfRinow.riemMetric_dist_eq
-      (I := ThreeSpaceModel)]
+      (I := Topology.Manifold.ThreeSpaceModel)]
     exact ENNReal.ofReal_toReal
       (DifferentialGeometry.Geometry.Riemannian.Exponential.riemannianEDist_ne_top
-        (I := ThreeSpaceModel) z w)⟩
+        (I := Topology.Manifold.ThreeSpaceModel) z w)⟩
   obtain ⟨soul, e, hsoul⟩ :=
     DifferentialGeometry.Geometry.Topology.exists_diffeomorph_euclidean_three_of_positiveSectionalCurvature
       g hEnorm hsec (by simp [ThreeSpace])

@@ -23,7 +23,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 private theorem _root_.DifferentialGeometry.CheegerGromovCompactness.intrinsic_end_cone_solution_exclusion
-    (L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel)
+    (L : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel)
     (W : TopologicalSpace.Opens L.M) (hW : PathConnectedSpace W) :
     let _ : PathConnectedSpace W := hW
     let _ : PseudoMetricSpace W := (L.metric.restrictOpen W).toPseudoMetricSpace
@@ -35,10 +35,10 @@ private theorem _root_.DifferentialGeometry.CheegerGromovCompactness.intrinsic_e
     (hratio : Tendsto (fun n => A n / metricScalarAt L.metric (x (j n) : L.M)) atTop (𝓝 1))
     (hlower : ∀ᶠ n in atTop, 196 < metricScalarAt L.metric (x n : L.M) * dist (x n : UniformSpace.Completion W) q0 ^ 2)
     (hupper : ∃ B : ℝ, ∀ᶠ n in atTop, metricScalarAt L.metric (x n : L.M) * dist (x n : UniformSpace.Completion W) q0 ^ 2 ≤ B)
-    (P : PointedRiemannianManifold.{0, 0, 0} ThreeSpaceModel) (hpath : PathConnectedSpace P.M)
+    (P : PointedRiemannianManifold.{0, 0, 0} Topology.Manifold.ThreeSpaceModel) (hpath : PathConnectedSpace P.M)
     (tau : ℝ) (htau : 0 < tau)
-    (S : SolutionOn (I := ThreeSpaceModel) (M := P.M) (RealTimeInterval.closed (-tau) 0 (by linarith)))
-    (C : ℕ → PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P.M W ∞) (hS : IsSolutionOn S) (hterminal : S.base.metric 0 = P.metric)
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) (RealTimeInterval.closed (-tau) 0 (by linarith)))
+    (C : ℕ → PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P.M W ∞) (hS : IsSolutionOn S) (hterminal : S.base.metric 0 = P.metric)
     (hsec : ∀ t ∈ Icc (-tau) 0, SecLower (S.base.metric t) 0 univ)
     (hscalar : metricScalarAt P.metric P.basepoint = 1)
     (hbase : ∀ n, C n P.basepoint = x (j n))
@@ -49,8 +49,8 @@ private theorem _root_.DifferentialGeometry.CheegerGromovCompactness.intrinsic_e
     (∀ eta : ℝ, 0 < eta → ∀ᶠ n in atTop,
       ∀ a ∈ riemannianClosedBallOf P.metric P.basepoint r,
       ∀ b ∈ riemannianClosedBallOf P.metric P.basepoint r,
-        |metricDistance (scaleMetric (A n) (hA n) (L.metric.restrictOpen W)) (C n a) (C n b) -
-          metricDistance P.metric a b| < eta) → False := by
+        |Geometry.Metric.metricDistance (scaleMetric (A n) (hA n) (L.metric.restrictOpen W)) (C n a) (C n b) -
+          Geometry.Metric.metricDistance P.metric a b| < eta) → False := by
   intro instPath instPseudo instMetric
   let _ : PathConnectedSpace W := instPath
   let _ : PseudoMetricSpace W := instPseudo
@@ -68,19 +68,19 @@ theorem normalized_end_cone_exclusion {kappa : ℝ} (hkappa : 0 < kappa) :
       ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
       ∀ f : ℕ → ℕ, StrictMono f →
-      ∀ L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel,
+      ∀ L : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel,
       ∀ maps : PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) L f,
       ∀ conv : MetricConvergenceData maps,
       (∀ i, conv.domain i = CanonicalMetricCompactness.canonicalSourceData maps i) →
       (∀ eta : ℝ, 0 < eta → ∃ N : ℕ, ∀ i : ℕ, N ≤ i →
-        ∀ y ∈ maps.source i, ∀ v : TangentSpace ThreeSpaceModel y,
+        ∀ y ∈ maps.source i, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
           (1 - eta) * L.metric.inner y v v ≤
             ((X.term (f i)).S.base.metric 0).inner (maps.partialDiffeomorph i y)
-              (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph i) y v)
-              (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph i) y v) ∧
+              (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph i) y v)
+              (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph i) y v) ∧
           ((X.term (f i)).S.base.metric 0).inner (maps.partialDiffeomorph i y)
-              (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph i) y v)
-              (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph i) y v) ≤
+              (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph i) y v)
+              (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph i) y v) ≤
             (1 + eta) * L.metric.inner y v v) →
       ∀ W : TopologicalSpace.Opens L.M, ∀ hW : PathConnectedSpace W,
       let _ : PathConnectedSpace W := hW

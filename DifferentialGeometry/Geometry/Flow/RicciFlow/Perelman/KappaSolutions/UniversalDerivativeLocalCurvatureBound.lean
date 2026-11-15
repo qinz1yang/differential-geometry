@@ -174,8 +174,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 theorem ancientKappa_mixedCurvatureTensor_differentiableWithinAt_of_rmNormSqBounded
-    {kappa : ℝ} (P : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval)
-    (hP : IsAncientKappaSolution (I := ThreeSpaceModel) kappa P) (p q : ℕ) {t : ℝ} (ht : t ≤ 0) :
+    {kappa : ℝ} (P : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval)
+    (hP : IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa P) (p q : ℕ) {t : ℝ} (ht : t ≤ 0) :
     DifferentiableWithinAt ℝ
       (fun s : ℝ => mixedCurvatureTensor P.S p q s P.basepoint) (Set.Iic 0) t := by
   obtain ⟨C, hC, hrm⟩ := ancientKappa_rmNormSqBounded P Topology.Manifold.finrank_threeSpace_eq_three hP
@@ -185,31 +185,31 @@ theorem ancientKappa_mixedCurvatureTensor_differentiableWithinAt_of_rmNormSqBoun
   have hroot : 0 ≤ Real.sqrt 3 * C := mul_nonneg hsqrt3.le hCnn
   have hKpos : 0 < max (Real.sqrt 3 * C) 1 := lt_of_lt_of_le zero_lt_one (le_max_right _ _)
   have hcurv : ∀ s : ℝ, s ≤ 0 → ∀ z : P.M,
-      P.rmNormSq (I := ThreeSpaceModel) s z ≤ (max (Real.sqrt 3 * C) 1) ^ 2 := by
+      P.rmNormSq (I := Topology.Manifold.ThreeSpaceModel) s z ≤ (max (Real.sqrt 3 * C) 1) ^ 2 := by
     intro s hs z
     refine (hrm s (by simpa only [hP.carrier_eq, Set.mem_Iic] using hs) z).trans ?_
     exact pow_le_pow_left₀ hroot (le_max_left _ _) 2
   have hG : KLim kappa P := ancientKappaThree_toKLim P hP Topology.Manifold.finrank_threeSpace_eq_three
-  obtain ⟨C', _, hbound⟩ := exists_mixed_jet_bound_of_rmNormSq_bound (I := ThreeSpaceModel)
+  obtain ⟨C', _, hbound⟩ := exists_mixed_jet_bound_of_rmNormSq_bound (I := Topology.Manifold.ThreeSpaceModel)
     Topology.Manifold.finrank_threeSpace_eq_three (K := max (Real.sqrt 3 * C) 1) hKpos p q
   exact (hbound kappa ancientTimeInterval P hG hcurv t ht P.basepoint).1
 
 theorem exists_universal_mixed_jet_bound_of_not_round_of_localCurvatureBound (a b : ℕ)
-    (h : KLimLocalCurvatureBound.{u, 0, 0} (I := ThreeSpaceModel)
+    (h : KLimLocalCurvatureBound.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)
       universalKappaConstant)
-    (hgap : AncientKappaUniversalKappaGap.{u, 0, 0} (I := ThreeSpaceModel)) :
+    (hgap : AncientKappaUniversalKappaGap.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)) :
     ∃ C : ℝ, 0 < C ∧
-      ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval),
-        IsAncientKappaSolution (I := ThreeSpaceModel) kappa F →
-        ¬ IsShrinkingSphericalSpaceFormFlow (I := ThreeSpaceModel) F → ∀ t ≤ 0, ∀ x : F.M,
+      ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval),
+        IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa F →
+        ¬ IsShrinkingSphericalSpaceFormFlow (I := Topology.Manifold.ThreeSpaceModel) F → ∀ t ≤ 0, ∀ x : F.M,
           mixedCurvatureNorm F.S a b t x ≤ C * F.S.scalar t x ^ mixedCurvatureWeight a b := by
   obtain ⟨C, hC, hbound⟩ := exists_normalized_klim_mixed_jet_bound_of_localCurvatureBound
-    (I := ThreeSpaceModel) Topology.Manifold.finrank_threeSpace_eq_three universalKappaConstant 0 le_rfl a b h
+    (I := Topology.Manifold.ThreeSpaceModel) Topology.Manifold.finrank_threeSpace_eq_three universalKappaConstant 0 le_rfl a b h
   refine ⟨C, hC, ?_⟩
   intro kappa F hF hnotround t ht x
   set Q : ℝ := F.S.scalar t x with hQdef
   have hQ : 0 < Q := ancientKappa_scalar_pos F hF ht x
-  have hnormalized : IsAncientKappaSolution (I := ThreeSpaceModel) universalKappaConstant
+  have hnormalized : IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) universalKappaConstant
       (universalNormalizedFlow F hF ht x) :=
     (hgap kappa (universalNormalizedFlow F hF ht x)
       (universalNormalizedFlow_isAncientKappaSolution F hF ht x)).resolve_left
@@ -225,7 +225,7 @@ theorem exists_universal_mixed_jet_bound_of_not_round_of_localCurvatureBound (a 
     (by simp [riemannianEDistOf_self])).2
   have hnorm' : mixedCurvatureNorm (curvatureNormalizedSolution F.S t Q hQ ht) a b 0 x ≤ C :=
     hnorm
-  have hscale := mixedCurvatureNorm_curvatureNormalizedSolution (I := ThreeSpaceModel) F.S F.isSolution
+  have hscale := mixedCurvatureNorm_curvatureNormalizedSolution (I := Topology.Manifold.ThreeSpaceModel) F.S F.isSolution
     hF.carrier_eq hF.regular_eq t Q hQ ht a b (le_refl (0 : ℝ)) x
   have hpt : parabolicTime t Q 0 = t := by simp [parabolicTime]
   rw [hpt] at hscale
@@ -239,9 +239,9 @@ theorem exists_universal_mixed_jet_bound_of_not_round_of_localCurvatureBound (a 
 
 theorem exists_universal_mixed_jet_bound_of_localCurvatureBound (a b : ℕ) {C₁ : ℝ}
     (hround : RoundMixedJetBound.{u} a b C₁)
-    (h : KLimLocalCurvatureBound.{u, 0, 0} (I := ThreeSpaceModel)
+    (h : KLimLocalCurvatureBound.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)
       universalKappaConstant)
-    (hgap : AncientKappaUniversalKappaGap.{u, 0, 0} (I := ThreeSpaceModel)) :
+    (hgap : AncientKappaUniversalKappaGap.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)) :
     ∃ C : ℝ, 0 < C ∧ UniversalMixedJetBound.{u} a b C := by
   obtain ⟨C₀, hC₀, hmain⟩ :=
     exists_universal_mixed_jet_bound_of_not_round_of_localCurvatureBound.{u} a b h hgap
@@ -249,19 +249,19 @@ theorem exists_universal_mixed_jet_bound_of_localCurvatureBound (a b : ℕ) {C�
   intro kappa F hF t ht x
   have hR : 0 ≤ F.S.scalar t x ^ mixedCurvatureWeight a b :=
     Real.rpow_nonneg (ancientKappa_scalar_pos F hF ht x).le _
-  by_cases hsph : IsShrinkingSphericalSpaceFormFlow (I := ThreeSpaceModel) F
+  by_cases hsph : IsShrinkingSphericalSpaceFormFlow (I := Topology.Manifold.ThreeSpaceModel) F
   · exact (hround kappa F hF hsph t ht x).trans
       (mul_le_mul_of_nonneg_right (le_max_right _ _) hR)
   · exact (hmain kappa F hF hsph t ht x).trans
       (mul_le_mul_of_nonneg_right (le_max_left _ _) hR)
 
 theorem exists_kappa_universal_derivatives_of_localCurvatureBound (a b : ℕ)
-    (h : KLimLocalCurvatureBound.{u, 0, 0} (I := ThreeSpaceModel)
+    (h : KLimLocalCurvatureBound.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)
       universalKappaConstant)
-    (hgap : AncientKappaUniversalKappaGap.{u, 0, 0} (I := ThreeSpaceModel)) :
+    (hgap : AncientKappaUniversalKappaGap.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)) :
     ∃ C : ℝ, 0 < C ∧ ∀ kappa : ℝ, 0 < kappa →
-      ∀ P : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval,
-        IsAncientKappaSolution (I := ThreeSpaceModel) kappa P → PointedFlowScalarAtBase (I := ThreeSpaceModel) P 1 →
+      ∀ P : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval,
+        IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa P → PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) P 1 →
         ∀ J : MixedCurvatureJet P.S, J.norm a b 0 P.basepoint ≤ C := by
   obtain ⟨C₁, _, hround⟩ := exists_round_mixed_jet_bound.{u} a b
   obtain ⟨C, hC, hU⟩ :=
@@ -284,10 +284,10 @@ theorem exists_kappa_universal_derivatives_of_localCurvatureBound (a b : ℕ)
 theorem exists_kappa_universal_derivatives_of_roundMixedJetBound (a b : ℕ) {C₁ : ℝ}
     (hround : RoundMixedJetBound.{u} a b C₁) :
     ∃ C : ℝ, 0 < C ∧ ∀ kappa : ℝ, 0 < kappa →
-      ∀ P : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval,
-        IsAncientKappaSolution (I := ThreeSpaceModel) kappa P →
-        IsShrinkingSphericalSpaceFormFlow (I := ThreeSpaceModel) P →
-        PointedFlowScalarAtBase (I := ThreeSpaceModel) P 1 →
+      ∀ P : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval,
+        IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa P →
+        IsShrinkingSphericalSpaceFormFlow (I := Topology.Manifold.ThreeSpaceModel) P →
+        PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) P 1 →
         ∀ J : MixedCurvatureJet P.S, J.norm a b 0 P.basepoint ≤ C := by
   refine ⟨max C₁ 1, lt_of_lt_of_le zero_lt_one (le_max_right _ _), ?_⟩
   intro kappa _ P hP hroundP hbase J
@@ -305,13 +305,13 @@ theorem exists_kappa_universal_derivatives_of_roundMixedJetBound (a b : ℕ) {C�
   exact hjet.trans (le_max_left _ _)
 
 theorem roundShrinker_localCurvatureBound {kappa : ℝ}
-    (P : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval)
-    (hP : IsAncientKappaSolution (I := ThreeSpaceModel) kappa P)
-    (hround : IsShrinkingSphericalSpaceFormFlow (I := ThreeSpaceModel) P)
-    (hbase : PointedFlowScalarAtBase (I := ThreeSpaceModel) P 1) :
+    (P : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval)
+    (hP : IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa P)
+    (hround : IsShrinkingSphericalSpaceFormFlow (I := Topology.Manifold.ThreeSpaceModel) P)
+    (hbase : PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) P 1) :
     ∀ t : ℝ, t ≤ 0 → ∀ y : P.M,
       (0 ≤ P.S.scalar t y ∧ P.S.scalar t y ≤ 2) ∧
-        P.rmNormSq (I := ThreeSpaceModel) t y ≤ 3 * (2 : ℝ) ^ 2 := by
+        P.rmNormSq (I := Topology.Manifold.ThreeSpaceModel) t y ≤ 3 * (2 : ℝ) ^ 2 := by
   intro t ht y
   have hK : KLim kappa P := ancientKappaThree_toKLim P hP Topology.Manifold.finrank_threeSpace_eq_three
   have hbase0 : P.S.scalar 0 P.basepoint = 1 := hbase

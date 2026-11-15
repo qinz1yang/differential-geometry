@@ -29,24 +29,24 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 theorem exists_terminalNormalized_neckWitnesses_limit_of_diffeomorph_euclidean
-    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
+    (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F)
-    (hEuclidean : Nonempty (F.M ≃ₘ⟮ThreeSpaceModel, 𝓡 3⟯ ThreeSpace))
+    (hEuclidean : Nonempty (F.M ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, 𝓡 3⟯ ThreeSpace))
     (p : F.M) (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i))
     (hescape : Tendsto (fun i => (riemannianEDistOf (F.S.base.metric 0) p (x i)).toReal) atTop atTop)
     (hscaled : Tendsto (fun i => Real.sqrt (F.S.scalar 0 (x i)) *
       (riemannianEDistOf (F.S.base.metric 0) p (x i)).toReal) atTop atTop) :
     let hK := ancientKappaThree_toKLim F hF (by simp [ThreeSpace])
     let Y := terminalCurvatureNormalizedFlowSeq F hK x hQ
-    ∃ (L : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) (phi : ℕ → ℕ), StrictMono phi ∧
+    ∃ (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) (phi : ℕ → ℕ), StrictMono phi ∧
       ∃ Phi : PointedCGHMaps Y (L.atTime 0) phi,
         IsAncientKappaSolution kappa L ∧ PointedFlowScalarAtBase L 1 ∧
         (∀ a b : ℝ, a ≤ b → b ≤ 0 → ∀ K : Set L.M, IsCompact K → ∀ order : ℕ,
           ∀ delta : ℝ, 0 < delta → ∀ᶠ i in atTop,
-            Nonempty (MetricComparisonOn L.S.base.metric (Y.term (phi i)).S.base.metric
+            Nonempty (Metric.Comparison.MetricComparisonOn L.S.base.metric (Y.term (phi i)).S.base.metric
               (Phi.map i) K (Icc a b) order delta)) ∧
         ∃ (mark : SpatialNeckSphere)
-          (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, ThreeSpaceModel⟯ L.M),
+          (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, Topology.Manifold.ThreeSpaceModel⟯ L.M),
           e (mark, 0) = L.basepoint ∧
           (∀ s : ℝ, ∀ hs : s ≤ 0, Diffeomorph.pullbackMetricCross (L.S.base.metric s) e =
             Metric.Cylinder.scalarOneShrinkingCylinderMetric s (hs.trans_lt (by norm_num))) ∧
@@ -90,7 +90,7 @@ theorem exists_terminalNormalized_neckWitnesses_limit_of_diffeomorph_euclidean
   obtain ⟨W, V, hW, hV, hcentral⟩ := hi
   let W' : StrongNeckWitness F.S mark (x (phi i)) 0 epsilon :=
     W.ofCurvatureNormalization F.S F.isSolution rfl mark (x (phi i)) 0 (by simp) (hQ (phi i))
-  let property (g : SmoothRiemannianMetric ThreeSpaceModel F.M) : Prop :=
+  let property (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel F.M) : Prop :=
     ∃ Vs : SpatialNeckWitness g mark (x (phi i)) eta,
       (∀ z : spatialNeckBuffer eta, Vs.embedding z = hPhi.map i
         (e (Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity) (z : SpatialNeckCylinder)))) ∧
@@ -131,9 +131,9 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 theorem ancientKappaThree_exists_ascr_strongNeck_limit_of_diffeomorph_euclidean
-    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
+    (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F)
-    (hEuclidean : Nonempty (F.M ≃ₘ⟮ThreeSpaceModel, 𝓡 3⟯ ThreeSpace)) (p : F.M) :
+    (hEuclidean : Nonempty (F.M ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, 𝓡 3⟯ ThreeSpace)) (p : F.M) :
     let hK := ancientKappaThree_toKLim F hF (by simp [ThreeSpace])
     let d := fun y z : F.M =>
       (riemannianEDistOf (F.S.base.metric 0) y z).toReal
@@ -157,15 +157,15 @@ theorem ancientKappaThree_exists_ascr_strongNeck_limit_of_diffeomorph_euclidean
       let Y := terminalCurvatureNormalizedFlowSeq F hK x hQ
       (∀ i, IsAncientKappaSolution kappa (Y.term i)) ∧
       (∀ i, PointedFlowScalarAtBase (Y.term i) 1) ∧
-    ∃ (L : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) (phi : ℕ → ℕ), StrictMono phi ∧
+    ∃ (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) (phi : ℕ → ℕ), StrictMono phi ∧
       ∃ Phi : PointedCGHMaps Y (L.atTime 0) phi,
         IsAncientKappaSolution kappa L ∧ PointedFlowScalarAtBase L 1 ∧
         (∀ a b : ℝ, a ≤ b → b ≤ 0 → ∀ K : Set L.M, IsCompact K → ∀ order : ℕ,
           ∀ delta : ℝ, 0 < delta → ∀ᶠ i in atTop,
-            Nonempty (MetricComparisonOn L.S.base.metric (Y.term (phi i)).S.base.metric
+            Nonempty (Metric.Comparison.MetricComparisonOn L.S.base.metric (Y.term (phi i)).S.base.metric
               (Phi.map i) K (Icc a b) order delta)) ∧
         ∃ (mark : SpatialNeckSphere)
-          (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, ThreeSpaceModel⟯ L.M),
+          (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, Topology.Manifold.ThreeSpaceModel⟯ L.M),
           e (mark, 0) = L.basepoint ∧
           (∀ s : ℝ, ∀ hs : s ≤ 0, Diffeomorph.pullbackMetricCross (L.S.base.metric s) e =
             Metric.Cylinder.scalarOneShrinkingCylinderMetric s (hs.trans_lt (by norm_num))) ∧

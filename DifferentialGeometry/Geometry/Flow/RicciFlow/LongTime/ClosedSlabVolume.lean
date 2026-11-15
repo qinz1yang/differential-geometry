@@ -63,7 +63,7 @@ theorem exists_closed_slab_inner_volume (ε C1 C2 : ℝ) {S R J C : ℝ}
       ∀ {P : OrientedThreeStage.{u}} {b s : ℝ} (A : P.ClosedSlab b s)
         (Q : ℝ) (hQ : 0 < Q)
         (p : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen)
-        (W : SpatialCanonicalWitness (A.flow.base.metric s) ε C1 C2 p.val),
+        (W : Geometry.Neck.SpatialCanonicalWitness (A.flow.base.metric s) ε C1 C2 p.val),
         W.capTubeHasNeckChart ε →
         ∀ y ∈ connectedComponent p.val,
           C2 * metricScalarAt (A.flow.base.metric s) y <
@@ -104,7 +104,7 @@ theorem exists_closed_slab_inner_volume (ε C1 C2 : ℝ) {S R J C : ℝ}
       exact hz
     have h := hRm ⟨z, hzU⟩ hzR
     rw [scaled_endpoint_restrict_CXSP,
-      Perelman.CanonicalNeighborhood.FiniteHorn.rmNormSq_restrictOpen]
+      Geometry.Neck.rmNormSq_restrictOpen]
       at h
     exact h
   · change riemannianEDistOf _ p x ≤ ENNReal.ofReal S at hx

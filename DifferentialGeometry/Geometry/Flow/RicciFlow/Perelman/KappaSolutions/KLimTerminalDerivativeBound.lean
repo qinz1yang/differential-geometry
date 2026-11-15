@@ -94,12 +94,12 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 def KLimBlowupLimitBridge (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
   ∀ K : ℝ → ℝ, (∀ A, 0 < K A) →
-    (∀ (D : RealTimeInterval) (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) D),
-        KLim (I := ThreeSpaceModel) kappa F → F.S.scalar 0 F.basepoint = 1 →
+    (∀ (D : RealTimeInterval) (F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) D),
+        KLim (I := Topology.Manifold.ThreeSpaceModel) kappa F → F.S.scalar 0 F.basepoint = 1 →
           ∀ A : ℝ, 0 ≤ A → ∀ m : ℕ, ∀ y : F.M,
-            riemannianEDistOf (I := ThreeSpaceModel) (F.S.base.metric 0) F.basepoint y ≤
+            riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) (F.S.base.metric 0) F.basepoint y ≤
               ENNReal.ofReal A →
-            curvDerivNorm (I := ThreeSpaceModel) m (F.S.base.metric 0) y ≤
+            curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m (F.S.base.metric 0) y ≤
               shiLocalUniformBound (Module.finrank ℝ ThreeSpace) m (K A)
                 (Real.sqrt (K A)) * K A) →
       ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
@@ -107,7 +107,7 @@ def KLimBlowupLimitBridge (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
 
 theorem exists_terminalDerivativeBounds_of_kLimTerminalDerivativeBound_and_blowupBridge
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hK : KLimTerminalDerivativeBound.{u, 0, 0} (I := ThreeSpaceModel) kappa)
+    (hK : KLimTerminalDerivativeBound.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) kappa)
     (hb : KLimBlowupLimitBridge.{u} kappa sigma Phi) :
     TerminalDerivativeBoundShell.{u} kappa sigma Phi := by
   obtain ⟨K, hKpos, hKbound⟩ := hK
@@ -116,11 +116,11 @@ theorem exists_terminalDerivativeBounds_of_kLimTerminalDerivativeBound_and_blowu
 
 theorem exists_terminalDerivativeBounds_of_harnackCollapseBound_and_blowupBridge
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (h : KLimHarnackCollapseBound.{u, 0, 0} (I := ThreeSpaceModel) kappa)
+    (h : KLimHarnackCollapseBound.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) kappa)
     (hb : KLimBlowupLimitBridge.{u} kappa sigma Phi) :
     TerminalDerivativeBoundShell.{u} kappa sigma Phi :=
   exists_terminalDerivativeBounds_of_kLimTerminalDerivativeBound_and_blowupBridge
-    (kLimTerminalDerivativeBound_of_harnackCollapseBound (I := ThreeSpaceModel)
+    (kLimTerminalDerivativeBound_of_harnackCollapseBound (I := Topology.Manifold.ThreeSpaceModel)
       (by simp [ThreeSpace]) h) hb
 
 end ThreeSpace

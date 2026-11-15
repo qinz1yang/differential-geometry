@@ -82,7 +82,7 @@ theorem canonicalLateCore_of_regimes {P : OrientedThreeStage.{u}} {g : P.Metric}
       (x : ((F.tower.history n).toHistory.stageAt t).Carrier),
       (nr t ^ 2)⁻¹ < metricScalarAt ((F.tower.history n).toHistory.stageMetric
         ((F.tower.history n).toHistory.activeStage t) t) x →
-      ∃ W : Perelman.CanonicalNeighborhood.FiniteHorn.SpatialCanonicalWitness
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness
         ((F.tower.history n).toHistory.stageMetric
           ((F.tower.history n).toHistory.activeStage t) t) ε C1 C2 x,
         W.capTubeHasNeckChart ε)
@@ -94,7 +94,7 @@ theorem canonicalLateCore_of_regimes {P : OrientedThreeStage.{u}} {g : P.Metric}
         ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
         ∀ y ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
           K1 * (r ^ 2)⁻¹ ≤ metricScalarAt (H.stageMetric (H.activeStage t) t) y →
-          ∃ W : Perelman.CanonicalNeighborhood.FiniteHorn.SpatialCanonicalWitness
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness
             (H.stageMetric (H.activeStage t) t) ε C1 C2 y, W.capTubeHasNeckChart ε)
     (hR3 : ∀ A : ℝ, 0 < A → ∃ K1 T : ℝ, 0 < K1 ∧ 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory
@@ -106,7 +106,7 @@ theorem canonicalLateCore_of_regimes {P : OrientedThreeStage.{u}} {g : P.Metric}
         ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
         ∀ y ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
           K1 * (r ^ 2)⁻¹ ≤ metricScalarAt (H.stageMetric (H.activeStage t) t) y →
-          ∃ W : Perelman.CanonicalNeighborhood.FiniteHorn.SpatialCanonicalWitness
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness
             (H.stageMetric (H.activeStage t) t) ε C1 C2 y, W.capTubeHasNeckChart ε) :
     CanonicalLateCore F ε C1 C2 := by
   intro A hA

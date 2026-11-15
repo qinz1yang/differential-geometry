@@ -91,7 +91,7 @@ theorem sliceBound_kcan (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSu
             metricScalarAt s.metric z ≤ Q * metricScalarAt s.metric y)
     (Ctime : ℝ≥0) (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime) (hP5 : hasEventuallyLinkedCanonicalWindows Hp)
     (heps : 13000 * (13000 * Hp.epsilon) ≤
-      min (neckModelTolerance ((1 / 4000000 : ℝ) / 26000)) (((1 / 4000000 : ℝ) / 26000) / 64))
+      min (Geometry.Neck.neckModelTolerance ((1 / 4000000 : ℝ) / 26000)) (((1 / 4000000 : ℝ) / 26000) / 64))
     (A : ℝ) (hA : 0 < A) (s : ℕ → RegularSlice F.observation) (y : ∀ n, (s n).stage.Carrier)
     (h1 : Tendsto (fun n => (s n).time) atTop atTop)
     (h2 : ∀ n, (Hp.parameters.neckRadius (s n).time ^ 2)⁻¹ ≤ metricScalarAt (s n).metric (y n))
@@ -285,7 +285,7 @@ theorem no_normalized_scalar_blowup_of_not_cap_point (Hp : DifferentialGeometry.
             metricScalarAt s.metric z ≤ Q * metricScalarAt s.metric y)
     (Ctime : ℝ≥0) (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime) (hP5 : hasEventuallyLinkedCanonicalWindows Hp)
     (heps : 13000 * (13000 * Hp.epsilon) ≤
-      min (neckModelTolerance ((1 / 4000000 : ℝ) / 26000)) (((1 / 4000000 : ℝ) / 26000) / 64)) :
+      min (Geometry.Neck.neckModelTolerance ((1 / 4000000 : ℝ) / 26000)) (((1 / 4000000 : ℝ) / 26000) / 64)) :
       ∀ A : ℝ, 0 < A → ∀ (s : ℕ → RegularSlice F.observation)
       (y z : ∀ n, (s n).stage.Carrier) (ρ : ℝ),
       Tendsto (fun n => (s n).time) atTop atTop →
@@ -311,7 +311,7 @@ theorem no_normalized_scalar_blowup_of_not_cap_point (Hp : DifferentialGeometry.
               (r / Real.sqrt (metricScalarAt (s n).metric (y n))) ∧
             metricScalarAt (s n).metric w = lam * metricScalarAt (s n).metric (y n) ∧
             ∃ hR : (Hp.parameters.neckRadius (s n).time ^ 2)⁻¹ < metricScalarAt (s n).metric w,
-            ∃ W : SpatialCanonicalWitness (s n).metric Hp.epsilon Hp.C1 Hp.C2 w,
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (s n).metric Hp.epsilon Hp.C1 Hp.C2 w,
               W.capTubeHasNeckChart Hp.epsilon ∧
               (W.alternative.requiresVolume → ∀ b : ℝ, 0 < b → b ≤ (Real.sqrt Hp.C2)⁻¹ →
                 ENNReal.ofReal (κ * b ^ 3) ≤
@@ -319,7 +319,7 @@ theorem no_normalized_scalar_blowup_of_not_cap_point (Hp : DifferentialGeometry.
                     (scaleMetric (metricScalarAt (s n).metric w) W.Q_pos (s n).metric)
                     (riemannianBallOf
                       (scaleMetric (metricScalarAt (s n).metric w) W.Q_pos (s n).metric) w b)) ∧
-              ∀ nk, W.alternative = SpatialCanonicalAlternative.neck nk →
+              ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
                 ∃ (U : TopologicalSpace.Opens (s n).stage.Carrier) (hxU : w ∈ U)
                   (S : SolutionOn (I := ThreeModel) (M := U)
                     (RealTimeInterval.closed

@@ -79,7 +79,7 @@ theorem hflowNRay_of_PlData
                (comap (Subtype.val : Ico (0 : ℝ) rho → ℝ) (𝓝 rho)) atTop ∧
              ∀ᶠ v : Ico (0 : ℝ) rho in
                  comap (Subtype.val : Ico (0 : ℝ) rho → ℝ) (𝓝 rho),
-               Nonempty (SpatialNeck Pl.metric (1 / 4000000) (ray v))) ∧
+               Nonempty (Geometry.Neck.SpatialNeck Pl.metric (1 / 4000000) (ray v))) ∧
             ∃ (A' : ℝ) (_ : 0 < A') (Hbase : ℝ) (_ : 4 ≤ Hbase)
               (_ : rho + 2 ≤ A' * Real.sqrt Hbase + 3) (idx' : ℕ → ℕ)
               (t' : ∀ i, Icc (0 : ℝ) (F.tower.history (idx' i)).toHistory.horizon)
@@ -168,7 +168,7 @@ theorem hflowNRay_of_PlData
              (comap (Subtype.val : Ico (0 : ℝ) rho → ℝ) (𝓝 rho)) atTop ∧
            ∀ᶠ v : Ico (0 : ℝ) rho in
                comap (Subtype.val : Ico (0 : ℝ) rho → ℝ) (𝓝 rho),
-             Nonempty (SpatialNeck Pl.metric (1 / 4000000) (ray v))) ∧
+             Nonempty (Geometry.Neck.SpatialNeck Pl.metric (1 / 4000000) (ray v))) ∧
           ∀ W : TopologicalSpace.Opens Pl.M,
           ∀ (xW : ℕ → W),
             (∃ times : ℕ → Ico (0 : ℝ) rho, (∀ n, (xW n : Pl.M) = ray (times n)) ∧
@@ -274,7 +274,7 @@ theorem native_hnzero_of_PlData
                (comap (Subtype.val : Ico (0 : ℝ) rho → ℝ) (𝓝 rho)) atTop ∧
              ∀ᶠ v : Ico (0 : ℝ) rho in
                  comap (Subtype.val : Ico (0 : ℝ) rho → ℝ) (𝓝 rho),
-               Nonempty (SpatialNeck Pl.metric (1 / 4000000) (ray v))) ∧
+               Nonempty (Geometry.Neck.SpatialNeck Pl.metric (1 / 4000000) (ray v))) ∧
             ∃ (A' : ℝ) (_ : 0 < A') (Hbase : ℝ) (_ : 4 ≤ Hbase)
               (_ : rho + 2 ≤ A' * Real.sqrt Hbase + 3) (idx' : ℕ → ℕ)
               (t' : ∀ i, Icc (0 : ℝ) (F.tower.history (idx' i)).toHistory.horizon)
@@ -398,7 +398,7 @@ theorem hspineTwoLevelTime_of_PlData
                (comap (Subtype.val : Ico (0 : ℝ) rho → ℝ) (𝓝 rho)) atTop ∧
              ∀ᶠ v : Ico (0 : ℝ) rho in
                  comap (Subtype.val : Ico (0 : ℝ) rho → ℝ) (𝓝 rho),
-               Nonempty (SpatialNeck Pl.metric (1 / 4000000) (ray v))) ∧
+               Nonempty (Geometry.Neck.SpatialNeck Pl.metric (1 / 4000000) (ray v))) ∧
             ∃ (A' : ℝ) (_ : 0 < A') (Hbase : ℝ) (_ : 4 ≤ Hbase)
               (_ : rho + 2 ≤ A' * Real.sqrt Hbase + 3) (idx' : ℕ → ℕ)
               (t' : ∀ i, Icc (0 : ℝ) (F.tower.history (idx' i)).toHistory.horizon)

@@ -35,12 +35,12 @@ theorem deriv_hornHeightProfile (delta : ℝ) :
   rw [mul_one] at h
   exact h
 
-def conformalCylinderMetric (delta : ℝ) : SmoothRiemannianMetric Neck.CylinderModel Cylinder :=
+def conformalCylinderMetric (delta : ℝ) : SmoothRiemannianMetric Neck.CylinderModel Neck.Cylinder :=
   conformalMetricOfContDiff (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))
-    (fun y : Cylinder => hornHeightProfile delta y.2)
+    (fun y : Neck.Cylinder => hornHeightProfile delta y.2)
     ((contDiff_hornHeightProfile delta).contMDiff.comp contMDiff_snd)
 
-theorem metricScalarAt_conformalCylinderMetric (delta : ℝ) (x : Cylinder) :
+theorem metricScalarAt_conformalCylinderMetric (delta : ℝ) (x : Neck.Cylinder) :
     metricScalarAt (conformalCylinderMetric delta) x =
       Real.exp (2 * delta * x.2) * (1 - 2 * delta ^ 2) := by
   have hcyl : roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2) =
@@ -48,7 +48,7 @@ theorem metricScalarAt_conformalCylinderMetric (delta : ℝ) (x : Cylinder) :
         (DifferentialGeometry.Geometry.roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))) :=
     rfl
   have hlap : ΔG (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))
-      ⟨fun y : Cylinder => hornHeightProfile delta y.2,
+      ⟨fun y : Neck.Cylinder => hornHeightProfile delta y.2,
         (contDiff_hornHeightProfile delta).contMDiff.comp contMDiff_snd⟩ x = 0 := by
     rw [hcyl]
     rw [laplaceBeltrami_comp_height_cylinderMetric (g := scaleMetric 2 (by norm_num)
@@ -57,9 +57,9 @@ theorem metricScalarAt_conformalCylinderMetric (delta : ℝ) (x : Cylinder) :
     simp
   have hgrad : (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner x
       (gradFun (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))
-        (fun y : Cylinder => hornHeightProfile delta y.2) x)
+        (fun y : Neck.Cylinder => hornHeightProfile delta y.2) x)
       (gradFun (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))
-        (fun y : Cylinder => hornHeightProfile delta y.2) x) = delta ^ 2 := by
+        (fun y : Neck.Cylinder => hornHeightProfile delta y.2) x) = delta ^ 2 := by
     rw [hcyl]
     rw [inner_gradFun_comp_height_cylinderMetric (g := scaleMetric 2 (by norm_num)
       (DifferentialGeometry.Geometry.roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)))

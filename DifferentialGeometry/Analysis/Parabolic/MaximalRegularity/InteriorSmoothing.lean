@@ -78,11 +78,11 @@ omit [NeZero (Module.finrank ℝ E)] in
 private theorem hom_integral_eq
     {g : SmoothRiemannianMetric I M} {a : ℝ} {T : ℝ}
     (u₀ : TensorHs (I := I) (M := M) g 0 2 (a + 2))
-    (i : TensorEigenIdx (I := I) (M := M) g 0 2)
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2)
     {s : ℝ} (hs : s ∈ Set.Icc (0 : ℝ) T) :
     (∫ τ in (0:ℝ)..s, (homDerivModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i) τ)
-      = (Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * s) - 1) * u₀.coeff i := by
-  set lam := TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
+      = (Real.exp (-(TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * s) - 1) * u₀.coeff i := by
+  set lam := TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
   set c := u₀.coeff i with hc_def
   have hderiv : ⇑(homDerivModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i) =ᵐ[timeMeasure T]
       fun t => -lam * (Real.exp (-lam * t) * c) :=
@@ -120,10 +120,10 @@ private theorem coeffFun_u_eq
     (u₀ : TensorHs (I := I) (M := M) g_bg 0 2 (a + 2))
     (gforce : timeL2 (TensorHs (I := I) (M := M) g_bg 0 2 a) T)
     (hT : 0 < T)
-    (i : TensorEigenIdx (I := I) (M := M) g_bg 0 2)
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g_bg 0 2)
     {s : ℝ} (hs : s ∈ Set.Icc (0 : ℝ) T) :
     (timeH1.toFun (maximalRegularityDuhamelMap (I := I) (M := M) a hT u₀ gforce) s).coeff i
-      = Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * s) * u₀.coeff i
+      = Real.exp (-(TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * s) * u₀.coeff i
         + ∫ τ in (0:ℝ)..s, (derivModeCoeff (I := I) (M := M) (a := a) hT.le gforce i) τ := by
   have h0 : (0 : ℝ) ∈ Set.Icc (0 : ℝ) T := ⟨le_rfl, hs.1.trans hs.2⟩
   set u := maximalRegularityDuhamelMap (I := I) (M := M) a hT u₀ gforce with hu_def
@@ -175,7 +175,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 private theorem duhamel_integral_abs_le
     {g : SmoothRiemannianMetric I M} {a : ℝ} {T : ℝ} (hT : 0 ≤ T)
     (gforce : timeL2 (TensorHs (I := I) (M := M) g 0 2 a) T)
-    (i : TensorEigenIdx (I := I) (M := M) g 0 2)
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2)
     {s : ℝ} (hs : s ∈ Set.Icc (0 : ℝ) T) :
     |∫ τ in (0:ℝ)..s, (derivModeCoeff (I := I) (M := M) (a := a) hT gforce i) τ|
       ≤ Real.sqrt T * ‖derivModeCoeff (I := I) (M := M) (a := a) hT gforce i‖ := by
@@ -195,7 +195,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 private theorem u0_coeff_sq_summable
     {g : SmoothRiemannianMetric I M} {a : ℝ} (ha2 : 0 ≤ a + 2)
     (u₀ : TensorHs (I := I) (M := M) g 0 2 (a + 2)) :
-    Summable (fun i : TensorEigenIdx (I := I) (M := M) g 0 2 => (u₀.coeff i) ^ 2) := by
+    Summable (fun i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 => (u₀.coeff i) ^ 2) := by
   refine Summable.of_nonneg_of_le (fun i => sq_nonneg _) (fun i => ?_) u₀.weighted_summable
   have hw : (1:ℝ) ≤ tensorSobolevWeight (I := I) (M := M) i (a + 2) := by
     rw [tensorSobolevWeight]
@@ -211,18 +211,18 @@ private theorem hom_majorant_summable
     (u₀ : TensorHs (I := I) (M := M) g 0 2 (a + 2))
     (htail : EigenvalueTailSummable (I := I) (M := M) g 0 2)
     {σ : ℝ} (hσ : 0 ≤ σ) {ε : ℝ} (hε : 0 < ε) :
-    Summable (fun i : TensorEigenIdx (I := I) (M := M) g 0 2 =>
+    Summable (fun i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 =>
       Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ)
-        * Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * ε) * |u₀.coeff i|) := by
+        * Real.exp (-(TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * ε) * |u₀.coeff i|) := by
   have hheat := summable_weighted_heat_trace (I := I) (M := M) htail σ hσ hε
   have hu0 := u0_coeff_sq_summable (I := I) (M := M) ha2 u₀
-  have hmaj : Summable (fun i : TensorEigenIdx (I := I) (M := M) g 0 2 =>
+  have hmaj : Summable (fun i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 =>
       (1/2 : ℝ) * (tensorSobolevWeight (I := I) (M := M) i σ
-          * Real.exp (-(2 * (TensorEigenIdx.lambda (I := I) (M := M) i) * ε)) + (u₀.coeff i)^2)) :=
+          * Real.exp (-(2 * (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * ε)) + (u₀.coeff i)^2)) :=
     ((hheat.add hu0).mul_left (1/2))
   refine Summable.of_nonneg_of_le (fun i => ?_) (fun i => ?_) hmaj
   · positivity
-  · set lam := TensorEigenIdx.lambda (I := I) (M := M) i with hlam
+  · set lam := TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i with hlam
     set wσ := tensorSobolevWeight (I := I) (M := M) i σ with hwσ
     have hwσ_nn : 0 ≤ wσ := tensorSobolevWeight_nonneg (I := I) (M := M) i σ
     set A : ℝ := Real.sqrt (wσ * Real.exp (-(2 * lam * ε))) with hA
@@ -247,7 +247,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 private theorem derivModeCoeff_norm_le_two
     {g : SmoothRiemannianMetric I M} {a : ℝ} {T : ℝ} (hT : 0 ≤ T)
     (gforce : timeL2 (TensorHs (I := I) (M := M) g 0 2 a) T)
-    (i : TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
     ‖derivModeCoeff (I := I) (M := M) (a := a) hT gforce i‖
       ≤ 2 * ‖timeModeCoeff (I := I) (M := M) gforce i‖ := by
   rw [derivModeCoeff]
@@ -261,18 +261,18 @@ private theorem duhamel_majorant_summable
     (htail : EigenvalueTailSummable (I := I) (M := M) g 0 2)
     (hforce : ∀ d : ℝ, Summable (forcingMass (I := I) (M := M) gforce d))
     {σ : ℝ} :
-    Summable (fun i : TensorEigenIdx (I := I) (M := M) g 0 2 =>
+    Summable (fun i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 =>
       Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ)
         * (Real.sqrt T * (2 * ‖timeModeCoeff (I := I) (M := M) gforce i‖))) := by
   obtain ⟨p, hp_pos, htp⟩ := htail
   have hfm := hforce (σ + p)
-  have hmaj : Summable (fun i : TensorEigenIdx (I := I) (M := M) g 0 2 =>
+  have hmaj : Summable (fun i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 =>
       Real.sqrt T * (forcingMass (I := I) (M := M) gforce (σ + p) i
-        + (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-p))) :=
+        + (1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-p))) :=
     (hfm.add htp).mul_left (Real.sqrt T)
   refine Summable.of_nonneg_of_le (fun i => ?_) (fun i => ?_) hmaj
   · positivity
-  · set lam := TensorEigenIdx.lambda (I := I) (M := M) i with hlam
+  · set lam := TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i with hlam
     set wσ := tensorSobolevWeight (I := I) (M := M) i σ with hwσ
     set nm := ‖timeModeCoeff (I := I) (M := M) gforce i‖ with hnm
     have hbase_pos : (0:ℝ) < 1 + lam := by
@@ -313,10 +313,10 @@ omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem tsum_singleModeCLM_coeff
     {g : SmoothRiemannianMetric I M} {σ : ℝ}
-    (c : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
+    (c : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
     (hsum : Summable (fun j => singleModeCLM (I := I) (M := M) (g := g) (r := 0) (s := 2) (σ := σ) j
       (c j)))
-    (i : TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
     (∑' j, singleModeCLM (I := I) (M := M) (g := g) (r := 0) (s := 2) (σ := σ) j (c j)).coeff i = c
       i := by
   classical
@@ -342,7 +342,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 private theorem continuousOn_coeffFun_u
     {g_bg : SmoothRiemannianMetric I M} {a : ℝ} {T : ℝ}
     (u : MaximalRegularitySolutionSpace (I := I) (M := M) a T)
-    (i : TensorEigenIdx (I := I) (M := M) g_bg 0 2) :
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g_bg 0 2) :
     ContinuousOn (fun s => (timeH1.toFun u s).coeff i) (Set.Icc (0:ℝ) T) := by
   have hcomp : ContinuousOn
       (fun s => coeffCLM (I := I) (M := M) (g := g_bg) (r := 0) (s := 2) (σ := a) i
@@ -357,7 +357,7 @@ omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem norm_singleModeCLM_eq
     {g : SmoothRiemannianMetric I M} {σ : ℝ}
-    (i : TensorEigenIdx (I := I) (M := M) g 0 2) (c : ℝ) :
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) (c : ℝ) :
     ‖singleModeCLM (I := I) (M := M) (g := g) (r := 0) (s := 2) (σ := σ) i c‖
       = Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) * |c| := by
   rw [singleModeCLM_apply, norm_smul, norm_tensorHsBasisVec (I := I) (M := M) i,
@@ -393,26 +393,26 @@ theorem exists_continuousOn_tensorHs_of_maximalRegularitySolution
   have hforce : ∀ d : ℝ, Summable (forcingMass (I := I) (M := M) gforce d) := by
     intro d
     exact hcouple d (solutionFieldMass_summable_all (I := I) (M := M) hT.le gforce hcouple hbase (d + 1))
-  set cfun : TensorEigenIdx (I := I) (M := M) g_bg 0 2 → ℝ → ℝ :=
+  set cfun : TensorSpectral.TensorEigenIdx (I := I) (M := M) g_bg 0 2 → ℝ → ℝ :=
     fun i s => (timeH1.toFun u s).coeff i with hcfun_def
-  set Mhom : TensorEigenIdx (I := I) (M := M) g_bg 0 2 → ℝ :=
+  set Mhom : TensorSpectral.TensorEigenIdx (I := I) (M := M) g_bg 0 2 → ℝ :=
     fun i => Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ)
-      * Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * ε) * |u₀.coeff i| with hMhom_def
-  set Mduh : TensorEigenIdx (I := I) (M := M) g_bg 0 2 → ℝ :=
+      * Real.exp (-(TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * ε) * |u₀.coeff i| with hMhom_def
+  set Mduh : TensorSpectral.TensorEigenIdx (I := I) (M := M) g_bg 0 2 → ℝ :=
     fun i => Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ)
       * (Real.sqrt T * (2 * ‖timeModeCoeff (I := I) (M := M) gforce i‖)) with hMduh_def
   have hMhom_sum : Summable Mhom :=
     hom_majorant_summable (I := I) (M := M) ha2 u₀ htail hσ0 hε
   have hMduh_sum : Summable Mduh :=
     duhamel_majorant_summable (I := I) (M := M) gforce htail hforce
-  set Maj : TensorEigenIdx (I := I) (M := M) g_bg 0 2 → ℝ := fun i => Mhom i + Mduh i with hMaj_def
+  set Maj : TensorSpectral.TensorEigenIdx (I := I) (M := M) g_bg 0 2 → ℝ := fun i => Mhom i + Mduh i with hMaj_def
   have hMaj_sum : Summable Maj := hMhom_sum.add hMduh_sum
   have hbound : ∀ i, ∀ s ∈ Set.Icc ε T,
       ‖singleModeCLM (I := I) (M := M) (g := g_bg) (r := 0) (s := 2) (σ := σ) i (cfun i s)‖ ≤ Maj
         i := by
     intro i s hsεT
     have hsT : s ∈ Set.Icc (0:ℝ) T := ⟨le_trans hε.le hsεT.1, hsεT.2⟩
-    set lam := TensorEigenIdx.lambda (I := I) (M := M) i with hlam
+    set lam := TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i with hlam
     have hlam_nn : 0 ≤ lam := tensor_lambda_nonneg (I := I) (M := M) i
     have hval : cfun i s
         = Real.exp (-lam * s) * u₀.coeff i

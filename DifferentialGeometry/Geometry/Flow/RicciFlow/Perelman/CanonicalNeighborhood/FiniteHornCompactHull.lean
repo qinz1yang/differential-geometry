@@ -16,10 +16,10 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold ThreeSpaceModel ∞ W]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_exists_compact_near_minimizing_hull
-    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) (i : ℕ)
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) (i : ℕ)
     {A B : Set W} (hA : IsCompact A) (hB : IsCompact B)
     (hgap : ∀ x ∈ A, ∀ y ∈ B,
       dist x y < dist (x : UniformSpace.Completion W) H.endpoint +
@@ -36,14 +36,14 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_exists_c
 variable [SigmaCompactSpace W]
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_compact_connectors_depth :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ outer : ℕ, ∃ inner : ℕ,
         closure (H.subend inner) ⊆ H.subend outer ∧
         ∀ A B : Set W, IsCompact A → IsCompact B →
           A ⊆ H.subend inner → B ⊆ H.subend inner →
           ∃ K : Set W, IsCompact K ∧ ∀ x ∈ A, ∀ y ∈ B,
             ∃ gamma : ℝ → W, gamma 0 = x ∧ gamma 1 = y ∧
-              ContMDiff 𝓘(ℝ, ℝ) ThreeSpaceModel ∞ gamma ∧
+              ContMDiff 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel ∞ gamma ∧
               (∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ H.subend outer ∩ K) ∧
               ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1,
                 dist (gamma s) (gamma t) = |s - t| * dist x y := by

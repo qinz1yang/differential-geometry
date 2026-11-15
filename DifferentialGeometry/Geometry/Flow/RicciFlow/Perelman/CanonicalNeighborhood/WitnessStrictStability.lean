@@ -27,8 +27,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
 
 theorem WindowedModelWitness.eventually_strict_of_regular_window
     (hS : IsSolutionOn S) {eps kappa : ℝ} {x : M} {t : ℝ}
@@ -46,7 +46,7 @@ theorem WindowedModelWitness.eventually_strict_of_regular_window
             tensor02CovDerivNormWith a (W'.comparison.jet b s)
               (W'.model.S.base.metric s) (W'.model.S.base.metric s) y < eps := by
   classical
-  let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace ThreeSpaceModel M
+  let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace Topology.Manifold.ThreeSpaceModel M
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   let Good (q : M × ℝ) : Prop :=
     Icc (q.2 - (eps * S.scalar q.2 q.1)⁻¹) q.2 ⊆ D.regular ∧
@@ -66,7 +66,7 @@ theorem WindowedModelWitness.eventually_strict_of_regular_window
   obtain ⟨U, A, B, hKU, hU, hA₀, hB₀, hA, hB⟩ :=
     W.exists_common_raw_time_towers hS hac hcb hslab hreg
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel U.isOpen)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel U.isOpen)
   have hvalid := W.eventually_admissible_recentering hS hac hclo htb hslab hreg
   obtain ⟨hx, hc₀, _hQ₀, _hbuff₀, _hcmp₀, _ht₀, _hwin₀, hSource₀, hModel₀⟩ := hvalid.self_of_nhds
   have hp : W.model.basepoint ∈ W.embedding.source := by
@@ -84,7 +84,7 @@ theorem WindowedModelWitness.eventually_strict_of_regular_window
     (riemannianClosedBallOf_mono _ _ (le_add_of_nonneg_right zero_le_one)).trans hKU
   have hOld := W.strict_original_error_of_time_towers A B U hsmallU hA₀ hB₀ J L
     hA hB hSource₀ hmodelSub hstrict
-  have hcomplete : RiemannianMetricComplete (I := ThreeSpaceModel) (W.model.S.base.metric 0) := by
+  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.base.metric 0) := by
     refine ⟨?_⟩
     exact MetricComplete.complete (W.model.atTime 0)
       (W.model_ancient.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))
@@ -92,13 +92,13 @@ theorem WindowedModelWitness.eventually_strict_of_regular_window
   have hdepth : 0 < modelDepth eps := inv_pos.mpr W.eps_pos
   have hmodelSlab : Icc (-2 * modelDepth eps - 2) 0 ⊆ ancientTimeInterval.carrier := fun _ hr => hr.2
   have hmodelReg : Ioo (-2 * modelDepth eps - 2) 0 ⊆ ancientTimeInterval.regular := fun _ hr => hr.2
-  let F := PartialDiffeomorph.refl (I := ThreeSpaceModel) W.model.M
-  have hBzero (s : ℝ) (y : W.model.M) (_hy : y ∈ U) (v : Fin 2 → TangentSpace ThreeSpaceModel y) :
+  let F := PartialDiffeomorph.refl (I := Topology.Manifold.ThreeSpaceModel) W.model.M
+  have hBzero (s : ℝ) (y : W.model.M) (_hy : y ∈ U) (v : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel y) :
       B 0 s y v = (W.model.S.base.metric s).inner (F y)
-        (mfderiv ThreeSpaceModel ThreeSpaceModel F y (v 0)) (mfderiv ThreeSpaceModel ThreeSpaceModel F y (v 1)) := by
+        (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F y (v 0)) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F y (v 1)) := by
     change B 0 s y v = (W.model.S.base.metric s).inner y
-      (mfderiv ThreeSpaceModel ThreeSpaceModel (id : W.model.M → W.model.M) y (v 0))
-      (mfderiv ThreeSpaceModel ThreeSpaceModel (id : W.model.M → W.model.M) y (v 1))
+      (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (id : W.model.M → W.model.M) y (v 0))
+      (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (id : W.model.M → W.model.M) y (v 1))
     simp only [hB₀, metricTensorField_apply, mfderiv_id, ContinuousLinearMap.id_apply]
   have hAreg := partial_pullback_time_tower_contDiffOn_closed S hS hac hcb hslab hreg
     W.embedding U hU A hA₀ (fun q s hs y _hy => hA q s hs y)
@@ -106,7 +106,7 @@ theorem WindowedModelWitness.eventually_strict_of_regular_window
     (a := -2 * modelDepth eps - 2) (c := -2 * modelDepth eps - 1) (b := 0)
     (by linarith) (by linarith) hmodelSlab hmodelReg F U (Set.subset_univ _) B hBzero
     (fun q s hs y _hy => hB q s hs y)
-  have hscaleOne (g : SmoothRiemannianMetric ThreeSpaceModel W.model.M) : scaleMetric 1 zero_lt_one g = g :=
+  have hscaleOne (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W.model.M) : scaleMetric 1 zero_lt_one g = g :=
     SmoothRiemannianMetric.ext_inner (fun y v w => by simp only [scaleMetric_inner, one_mul])
   by_contra hnot
   have hfreq : ∃ᶠ q in 𝓝 (x, t), ¬ Good q := by
@@ -143,7 +143,7 @@ theorem WindowedModelWitness.eventually_strict_of_regular_window
       ∀ᶠ n in atTop, ∀ s ∈ Icc (-modelDepth eps) 0,
         ∀ y ∈ riemannianClosedBallOf (scaleMetric (C n) (hc n) (W.model.S.base.metric 0)) (center n) (modelRadius eps),
           tensor02CovDerivNormWith i
-            (rescaledTensorTimeTower A (time n) (Q n) j s - rescaledTensorTimeTower B 0 (C n) j s)
+            (Geometry.Neck.rescaledTensorTimeTower A (time n) (Q n) j s - Geometry.Neck.rescaledTensorTimeTower B 0 (C n) j s)
             (rescaledMetric W.model.S 0 (C n) (hc n) s)
             (rescaledMetric W.model.S 0 (C n) (hc n) s) y < eps := by
     have hAlpha : Tendsto (fun n => Q n * (Q n)⁻¹ ^ j) atTop
@@ -176,7 +176,7 @@ theorem WindowedModelWitness.eventually_strict_of_regular_window
         have hy' : y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps) := by
           simpa only [hscaleOne] using hy
         simpa only [div_one, one_smul, hscaleOne] using hOld i j hij s hs y hy')
-    simpa only [rescaledTensorTimeTower, rescaledMetric, parabolicTime, zero_add] using hh
+    simpa only [Geometry.Neck.rescaledTensorTimeTower, rescaledMetric, parabolicTime, zero_add] using hh
   have hfinite : {ij : ℕ × ℕ | ij.1 + 2 * ij.2 ≤ modelOrder eps}.Finite := by
     apply ((Finset.range (modelOrder eps + 1)).product (Finset.range (modelOrder eps + 1))).finite_toSet.subset
     intro ij hij

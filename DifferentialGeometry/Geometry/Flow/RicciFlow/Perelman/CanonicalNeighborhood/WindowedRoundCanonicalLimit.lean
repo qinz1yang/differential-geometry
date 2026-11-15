@@ -26,23 +26,23 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace ThreeSpace (M i)]
-  [∀ i, IsManifold ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
+  [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
 theorem CanonicalWitness.eventually_image_of_windowed_models_of_round_component
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := M i) (D i)}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
     (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
     (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
-    (L : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
+    (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
     [PreconnectedSpace L.M] (hcomplete : MetricComplete (L.atTime 0))
     {phi : ℕ → ℕ} (hphi : Tendsto phi atTop atTop)
     (F : PointedRiemannianConvergenceMaps ⟨fun i => (W i).model.atTime 0⟩
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
           (F.map i) K (Icc (-A) 0) order eta))
     {eps alpha C1 C2 : ℝ} (K : CanonicalWitness L.S eps C1 C2 L.basepoint 0)
     (hscalar : L.S.scalar 0 L.basepoint = 1)
@@ -55,12 +55,12 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_round_component
           (max (4 * C2) (2 * windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2))))
         (x (phi i)) (t (phi i)),
       K'.domain.carrier =
-        (partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) ''
+        (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) ''
           K.domain.carrier ∧
       ∃ whole R, K'.alternative = CanonicalAlternative.round whole R := by
   let _ : TopologicalSpace L.M := L.topology
   let _ : ChartedSpace ThreeSpace L.M := L.charted
-  let _ : IsManifold ThreeSpaceModel ∞ L.M := L.smooth
+  let _ : IsManifold Topology.Manifold.ThreeSpaceModel ∞ L.M := L.smooth
   let _ : T2Space L.M := L.t2
   let _ : SigmaCompactSpace L.M := L.sigmaCompact
   let C := max (sourceCurvatureBound 3 C2)
@@ -80,21 +80,21 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_round_component
     rw [whole, PreconnectedSpace.connectedComponent_eq_univ]
   let _ : TopologicalSpace R.Z := R.topology
   let _ : ChartedSpace ThreeSpace R.Z := R.charted
-  let _ : IsManifold ThreeSpaceModel ∞ R.Z := R.smooth
+  let _ : IsManifold Topology.Manifold.ThreeSpaceModel ∞ R.Z := R.smooth
   let _ : T2Space R.Z := R.t2
   let _ : CompactSpace R.Z := R.compact
   let _ : ConnectedSpace R.Z := R.connected
   have htarget : R.map.target = univ := R.target_eq.trans hKuniv
-  let Phi : R.Z ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ L.M := {
+  let Phi : R.Z ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ L.M := {
     toFun := R.map
     invFun := R.map.symm
     left_inv := fun z => R.map.left_inv' (by rw [R.source_eq]; trivial)
     right_inv := fun y => R.map.right_inv' (by rw [htarget]; trivial)
     contMDiff_toFun := by
-      change ContMDiff ThreeSpaceModel ThreeSpaceModel ∞ (R.map : R.Z → L.M)
+      change ContMDiff Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ (R.map : R.Z → L.M)
       exact contMDiffOn_univ.mp (R.source_eq ▸ R.map.contMDiffOn_toFun)
     contMDiff_invFun := by
-      change ContMDiff ThreeSpaceModel ThreeSpaceModel ∞ (R.map.symm : L.M → R.Z)
+      change ContMDiff Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ (R.map.symm : L.M → R.Z)
       apply contMDiffOn_univ.mp
       have hh := R.map.contMDiffOn_invFun
       rw [htarget] at hh
@@ -109,8 +109,8 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_round_component
     dsimp only [eta]
     rw [mul_div_cancel₀ _ hB.ne']
   have horder : order ≤ ⌈eps⁻¹⌉₊ := Nat.ceil_mono (inv_anti₀ K.eps_pos heps.le)
-  let Psi (i : ℕ) : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel L.M (M (phi i)) ∞ :=
-    partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding
+  let Psi (i : ℕ) : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel L.M (M (phi i)) ∞ :=
+    Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding
   have hcomparisons := WindowedModelWitness.eventually_composed_comparison hS W hdelta
     (fun i s hs => ((W i).normalized_window (hreg i)).2 hs) L hcomplete hphi F hcmp
     K.domain.compact zero_lt_one order heta
@@ -126,7 +126,7 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_round_component
     with i hcomparison hball hscal hrm hderiv
   obtain ⟨hsrc, ⟨cmp⟩⟩ := hcomparison
   have hsrc' : K.domain.carrier ⊆ (Psi i).source := hsrc
-  have cmp₀ : MetricComparisonOn L.S.base.metric
+  have cmp₀ : Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric
       (rescaledMetric (S (phi i)) (t (phi i)) ((S (phi i)).scalar (t (phi i)) (x (phi i)))
         (W (phi i)).scalar_pos) (Psi i) K.domain.carrier (Icc (-1) 0) order eta := cmp
   obtain ⟨r, hrlo, hrhi, hrin, hrout⟩ := hball
@@ -146,7 +146,7 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_round_component
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
     simp only [scaleMetric_inner, hscalar, one_mul]
-  have cmp' : MetricComparisonOn
+  have cmp' : Geometry.Metric.Comparison.MetricComparisonOn
       (fun _ => scaleMetric (L.S.scalar 0 L.basepoint) R.Q_pos (L.S.base.metric 0))
       (fun _ => scaleMetric ((S (phi i)).scalar (t (phi i)) (x (phi i)))
         (W (phi i)).scalar_pos ((S (phi i)).base.metric (t (phi i))))

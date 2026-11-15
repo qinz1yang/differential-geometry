@@ -18,15 +18,15 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_at_graph_band_point_of_tolerance
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
+    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {p : M}
     (nk : SpatialNeck g eps p) (heps : eps ≤ 1 / 156000)
     (f : Sphere 2 → ℝ) (hfsmall : ∀ q, |f q| < 1 / 10)
-    (A : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)
+    (A : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞)
     (hformula : ∀ q t, A (q, t) = nk.map (q, f q + (3 - f q) * t))
     (q : Sphere 2) (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
     ∃ out : SpatialNeck g (13000 * eps) (A (q, t)),
-      out.center = q ∧ out.map = partialDiffeomorphTransMixed
+      out.center = q ∧ out.map = Geometry.Metric.partialDiffeomorphTransMixed
         (DifferentialGeometry.Geometry.Metric.cylinderAxialDiffeomorph (I := SphereModel) (M := Sphere 2)
           (f q + (3 - f q) * t) 1 (by norm_num)).toPartialDiffeomorph nk.map := by
   have ha : |f q + (3 - f q) * t| ≤ 4 := by
@@ -40,10 +40,10 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_at_graph_ba
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_at_central_band_point_of_tolerance
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
+    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {p : M}
     (nk : SpatialNeck g eps p) (heps : eps ≤ 1 / 156000)
-    (A : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)
+    (A : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞)
     (hcentral : A '' (univ ×ˢ Icc (0 : ℝ) 1) ⊆
       nk.map '' (univ ×ˢ Icc (-4 : ℝ) 4))
     (q : Sphere 2) (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :

@@ -28,77 +28,77 @@ universe u
 section OpenComparison
 
 variable {N M : Type u}
-  [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
+  [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+  [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace N] in
 private theorem _root_.DifferentialGeometry.Geometry.Curvature.slabOpenPullback_ricci
-    (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞)
+    (F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞)
     (U : TopologicalSpace.Opens N) (hU : (U : Set N) ⊆ F.source)
-    (g : SmoothRiemannianMetric ThreeSpaceModel M) (y : U) (v w : TangentSpace ThreeSpaceModel y) :
-    ricciTensor (I := ThreeSpaceModel) (openPullbackMetric F U hU g) y v w =
-      ricciTensor (I := ThreeSpaceModel) g (F (y : N))
-        (mfderiv ThreeSpaceModel ThreeSpaceModel F (y : N) v) (mfderiv ThreeSpaceModel ThreeSpaceModel F (y : N) w) := by
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (y : U) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel y) :
+    ricciTensor (I := Topology.Manifold.ThreeSpaceModel) (openPullbackMetric F U hU g) y v w =
+      ricciTensor (I := Topology.Manifold.ThreeSpaceModel) g (F (y : N))
+        (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F (y : N) v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F (y : N) w) := by
   let V : TopologicalSpace.Opens M := ⟨F '' (U : Set N), image_opens_isOpen F hU⟩
   let : SigmaCompactSpace V :=
-    isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel V.isOpen)
+    isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel V.isOpen)
   let Φ := PartialDiffeomorph.toOpensDiffeo F hU
   have slabOpenPullback_ricci_pullback :=
-    CheegerGromovCompactness.ricciTensor_pullback (I := ThreeSpaceModel) (g.restrictOpen V) Φ y v w
+    CheegerGromovCompactness.ricciTensor_pullback (I := Topology.Manifold.ThreeSpaceModel) (g.restrictOpen V) Φ y v w
   have slabOpenPullback_ricci_restrict :=
-    CheegerGromovCompactness.ricciTensor_restrictOpen (I := ThreeSpaceModel) g V (Φ y)
-      (mfderiv ThreeSpaceModel ThreeSpaceModel Φ y v) (mfderiv ThreeSpaceModel ThreeSpaceModel Φ y w)
+    CheegerGromovCompactness.ricciTensor_restrictOpen (I := Topology.Manifold.ThreeSpaceModel) g V (Φ y)
+      (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y w)
   have slabOpenPullback_ricci_subtype_v :=
-    mfderiv_subtype_val_apply V (Φ y) (mfderiv ThreeSpaceModel ThreeSpaceModel Φ y v)
+    mfderiv_subtype_val_apply V (Φ y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y v)
   have slabOpenPullback_ricci_subtype_w :=
-    mfderiv_subtype_val_apply V (Φ y) (mfderiv ThreeSpaceModel ThreeSpaceModel Φ y w)
+    mfderiv_subtype_val_apply V (Φ y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y w)
   have slabOpenPullback_ricci_mfderiv_v :=
     PartialDiffeomorph.mfderiv_toOpensDiffeo F hU y v
   have slabOpenPullback_ricci_mfderiv_w :=
     PartialDiffeomorph.mfderiv_toOpensDiffeo F hU y w
   rw [openPullbackMetric]
   calc
-    ricciTensor (I := ThreeSpaceModel) (Diffeomorph.pullbackMetric (I := ThreeSpaceModel)
+    ricciTensor (I := Topology.Manifold.ThreeSpaceModel) (Diffeomorph.pullbackMetric (I := Topology.Manifold.ThreeSpaceModel)
         (g.restrictOpen V) Φ) y v w
-        = ricciTensor (I := ThreeSpaceModel) (g.restrictOpen V) (Φ y)
-            (mfderiv ThreeSpaceModel ThreeSpaceModel Φ y v) (mfderiv ThreeSpaceModel ThreeSpaceModel Φ y w) :=
+        = ricciTensor (I := Topology.Manifold.ThreeSpaceModel) (g.restrictOpen V) (Φ y)
+            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y w) :=
           slabOpenPullback_ricci_pullback
-    _ = ricciTensor (I := ThreeSpaceModel) g ((Φ y : V) : M)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (Subtype.val : V → M) (Φ y : V)
-            (mfderiv ThreeSpaceModel ThreeSpaceModel Φ y v))
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (Subtype.val : V → M) (Φ y : V)
-            (mfderiv ThreeSpaceModel ThreeSpaceModel Φ y w)) :=
+    _ = ricciTensor (I := Topology.Manifold.ThreeSpaceModel) g ((Φ y : V) : M)
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Subtype.val : V → M) (Φ y : V)
+            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y v))
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Subtype.val : V → M) (Φ y : V)
+            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y w)) :=
           slabOpenPullback_ricci_restrict
-    _ = ricciTensor (I := ThreeSpaceModel) g ((Φ y : V) : M)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel Φ y v) (mfderiv ThreeSpaceModel ThreeSpaceModel Φ y w) := by
+    _ = ricciTensor (I := Topology.Manifold.ThreeSpaceModel) g ((Φ y : V) : M)
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y w) := by
           rw [slabOpenPullback_ricci_subtype_v,
             slabOpenPullback_ricci_subtype_w]
-    _ = ricciTensor (I := ThreeSpaceModel) g ((Φ y : V) : M)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel F (y : N) v) (mfderiv ThreeSpaceModel ThreeSpaceModel F (y : N) w) := by
+    _ = ricciTensor (I := Topology.Manifold.ThreeSpaceModel) g ((Φ y : V) : M)
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F (y : N) v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F (y : N) w) := by
           rw [slabOpenPullback_ricci_mfderiv_v,
             slabOpenPullback_ricci_mfderiv_w]
-    _ = ricciTensor (I := ThreeSpaceModel) g (F (y : N))
-          (mfderiv ThreeSpaceModel ThreeSpaceModel F (y : N) v) (mfderiv ThreeSpaceModel ThreeSpaceModel F (y : N) w) := rfl
+    _ = ricciTensor (I := Topology.Manifold.ThreeSpaceModel) g (F (y : N))
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F (y : N) v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F (y : N) w) := rfl
 
 theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.ricciQuadratic_sub_le
-    {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
-    {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞} {K : Set N} {times : Set ℝ}
+    {h : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N} {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
+    {F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞} {K : Set N} {times : Set ℝ}
     {order : ℕ} {eps : ℝ} (P : MetricComparisonOn h g F K times order eps)
     (U : TopologicalSpace.Opens N) (hU : (U : Set N) ⊆ F.source)
     (hUK : (U : Set N) ⊆ K) (horder : 2 ≤ order)
     (heps : 0 ≤ eps) (heps1 : eps ≤ 1)
     (hsmall : (Module.finrank ℝ ThreeSpace : ℝ) * eps ≤ 1 / 2)
-    {s : ℝ} (hs : s ∈ times) (y : U) (v : TangentSpace ThreeSpaceModel y) :
-    |ricciTensor (I := ThreeSpaceModel) (g s) (F (y : N))
-        (mfderiv ThreeSpaceModel ThreeSpaceModel F (y : N) v) (mfderiv ThreeSpaceModel ThreeSpaceModel F (y : N) v) -
-      ricciTensor (I := ThreeSpaceModel) (h s) (y : N) v v| ≤
+    {s : ℝ} (hs : s ∈ times) (y : U) (v : TangentSpace Topology.Manifold.ThreeSpaceModel y) :
+    |ricciTensor (I := Topology.Manifold.ThreeSpaceModel) (g s) (F (y : N))
+        (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F (y : N) v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F (y : N) v) -
+      ricciTensor (I := Topology.Manifold.ThreeSpaceModel) (h s) (y : N) v v| ≤
       (Module.finrank ℝ ThreeSpace : ℝ) * (432 * eps) * (h s).inner (y : N) v v := by
   let : SigmaCompactSpace U :=
-    isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel U.isOpen)
+    isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel U.isOpen)
   have hjet (a : ℕ) (ha : a ≤ 2) :
-      metricDerivNorm (I := ThreeSpaceModel) a (openPullbackMetric F U hU (g s))
+      metricDerivNorm (I := Topology.Manifold.ThreeSpaceModel) a (openPullbackMetric F U hU (g s))
         ((h s).restrictOpen U) ((h s).restrictOpen U) y ≤ eps := by
     rw [P.openPullback_metricDerivNorm U hU hUK]
     exact P.close a 0 (by omega) s hs (y : N) (hUK y.2)
@@ -122,21 +122,21 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 variable {X : FlowSequence.{u}} {depthBound : ℝ}
 
 def mappedRicciCoefficient (L : StaticTerminalLimit X depthBound) (k : ℕ → ℕ)
-    (x : L.space.M) (v w : TangentSpace ThreeSpaceModel x) (i : ℕ) (t : ℝ) : ℝ :=
-  ricciTensor (I := ThreeSpaceModel) ((X.term (L.subseq (k i))).S.base.metric t)
+    (x : L.space.M) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x) (i : ℕ) (t : ℝ) : ℝ :=
+  ricciTensor (I := Topology.Manifold.ThreeSpaceModel) ((X.term (L.subseq (k i))).S.base.metric t)
     (L.maps.partialDiffeomorph (k i) x)
-    (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) x v)
-    (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) x w)
+    (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) x v)
+    (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) x w)
 
 theorem slabComparison_ricciQuadratic_tendstoUniformlyOn
     (L : StaticTerminalLimit X depthBound) {delta a b : ℝ}
     (hle : delta ≤ depthBound) {k : ℕ → ℕ} (hk : StrictMono k)
-    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M}
+    {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M}
     (hcomp : SlabComparison L delta k g) (hab : a ≤ b)
     (hsub : Set.Icc a b ⊆ Set.Icc (-delta) 0)
-    (x : L.space.M) (v : TangentSpace ThreeSpaceModel x) :
+    (x : L.space.M) (v : TangentSpace Topology.Manifold.ThreeSpaceModel x) :
     TendstoUniformlyOn (mappedRicciCoefficient L k x v v)
-      (fun t => ricciTensor (I := ThreeSpaceModel) (g t) x v v) atTop (Set.Icc a b) := by
+      (fun t => ricciTensor (I := Topology.Manifold.ThreeSpaceModel) (g t) x v v) atTop (Set.Icc a b) := by
   obtain ⟨C0, hC0⟩ := isCompact_Icc.exists_bound_of_continuousOn
     (slabComparison_metricCoeff_continuousOn L hle hcomp hab hsub x v v)
   let C : ℝ := |C0| + 1
@@ -178,7 +178,7 @@ theorem slabComparison_ricciQuadratic_tendstoUniformlyOn
     hUK.trans (hm (k i) (hmi.trans (StrictMono.le_apply hk)))
   intro t ht
   have hb := DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.ricciQuadratic_sub_le P U hU hUK le_rfl heps.le heps1 hsmall ht ⟨x, hx⟩ v
-  change |mappedRicciCoefficient L k x v v i t - ricciTensor (I := ThreeSpaceModel) (g t) x v v| ≤
+  change |mappedRicciCoefficient L k x v v i t - ricciTensor (I := Topology.Manifold.ThreeSpaceModel) (g t) x v v| ≤
     d * (432 * eps) * (g t).inner x v v at hb
   have hscale : d * (432 * eps) * (g t).inner x v v ≤ A * eps := by
     calc
@@ -190,12 +190,12 @@ theorem slabComparison_ricciQuadratic_tendstoUniformlyOn
 
 private theorem mappedRicciCoefficient_polarization
     (L : StaticTerminalLimit X depthBound) (k : ℕ → ℕ)
-    (x : L.space.M) (v w : TangentSpace ThreeSpaceModel x) (i : ℕ) (t : ℝ) :
+    (x : L.space.M) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x) (i : ℕ) (t : ℝ) :
     mappedRicciCoefficient L k x v w i t =
       (mappedRicciCoefficient L k x (v + w) (v + w) i t -
         mappedRicciCoefficient L k x v v i t - mappedRicciCoefficient L k x w w i t) / 2 := by
-  let F := mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) x
-  let B := ricciTensor (I := ThreeSpaceModel) ((X.term (L.subseq (k i))).S.base.metric t)
+  let F := mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) x
+  let B := ricciTensor (I := Topology.Manifold.ThreeSpaceModel) ((X.term (L.subseq (k i))).S.base.metric t)
     (L.maps.partialDiffeomorph (k i) x)
   change B (F v) (F w) = (B (F (v + w)) (F (v + w)) - B (F v) (F v) -
     B (F w) (F w)) / 2
@@ -205,13 +205,13 @@ private theorem mappedRicciCoefficient_polarization
 theorem slabComparison_ricciCoeff_tendstoUniformlyOn
     (L : StaticTerminalLimit X depthBound) {delta a b : ℝ}
     (hle : delta ≤ depthBound) {k : ℕ → ℕ} (hk : StrictMono k)
-    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M}
+    {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M}
     (hcomp : SlabComparison L delta k g) (hab : a ≤ b)
     (hsub : Set.Icc a b ⊆ Set.Icc (-delta) 0)
-    (x : L.space.M) (v w : TangentSpace ThreeSpaceModel x) :
+    (x : L.space.M) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x) :
     TendstoUniformlyOn (mappedRicciCoefficient L k x v w)
-      (fun t => ricciTensor (I := ThreeSpaceModel) (g t) x v w) atTop (Set.Icc a b) := by
-  have hquad (u : TangentSpace ThreeSpaceModel x) := Metric.tendstoUniformlyOn_iff.mp
+      (fun t => ricciTensor (I := Topology.Manifold.ThreeSpaceModel) (g t) x v w) atTop (Set.Icc a b) := by
+  have hquad (u : TangentSpace Topology.Manifold.ThreeSpaceModel x) := Metric.tendstoUniformlyOn_iff.mp
     (slabComparison_ricciQuadratic_tendstoUniformlyOn L hle hk hcomp hab hsub x u)
   rw [Metric.tendstoUniformlyOn_iff]
   intro eta heta
@@ -224,7 +224,7 @@ theorem slabComparison_ricciCoeff_tendstoUniformlyOn
   have hw' := hw t ht
   rw [Real.dist_eq] at hsum' hv' hw' ⊢
   rw [mappedRicciCoefficient_polarization,
-    Geometry.Neck.symmetric_bilinear_polarization (ricciTensor (I := ThreeSpaceModel) (g t) x) (ricciTensor_symm _ _) v w]
+    Geometry.Neck.symmetric_bilinear_polarization (ricciTensor (I := Topology.Manifold.ThreeSpaceModel) (g t) x) (ricciTensor_symm _ _) v w]
   obtain ⟨hsl, hsu⟩ := abs_lt.mp hsum'
   obtain ⟨hvl, hvu⟩ := abs_lt.mp hv'
   obtain ⟨hwl, hwu⟩ := abs_lt.mp hw'
@@ -245,34 +245,34 @@ universe u
 section Pullback
 
 variable {N M : Type u}
-  [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
+  [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+  [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
   [T2Space M]
 
 private theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.metricDerivNorm_eq_jet_of_pullback_inner
-    {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
-    {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞} {K : Set N} {times : Set ℝ}
+    {h : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N} {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
+    {F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞} {K : Set N} {times : Set ℝ}
     {order : ℕ} {eps : ℝ} (P : MetricComparisonOn h g F K times order eps)
     (W : TopologicalSpace.Opens N) (hW : (W : Set N) ⊆ F.source)
-    (s : ℝ) (A : SmoothRiemannianMetric ThreeSpaceModel W)
-    (hA : ∀ (z : W) (v w : TangentSpace ThreeSpaceModel z),
+    (s : ℝ) (A : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
+    (hA : ∀ (z : W) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel z),
       A.inner z v w = (g s).inner (F (z : N))
-        (mfderiv ThreeSpaceModel ThreeSpaceModel F (z : N) v) (mfderiv ThreeSpaceModel ThreeSpaceModel F (z : N) w))
+        (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F (z : N) v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F (z : N) w))
     (U : TopologicalSpace.Opens N) (hUW : U ≤ W) (hUK : (U : Set N) ⊆ K)
     (a : ℕ) (y : U) :
-    metricDerivNorm (I := ThreeSpaceModel) a A ((h s).restrictOpen W) ((h s).restrictOpen W)
+    metricDerivNorm (I := Topology.Manifold.ThreeSpaceModel) a A ((h s).restrictOpen W) ((h s).restrictOpen W)
         (TopologicalSpace.Opens.inclusion hUW y) =
-      tensor02CovDerivNormWith (I := ThreeSpaceModel) a (P.jet 0 s) (h s) (h s) (y : N) := by
+      tensor02CovDerivNormWith (I := Topology.Manifold.ThreeSpaceModel) a (P.jet 0 s) (h s) (h s) (y : N) := by
   let _ : SigmaCompactSpace W :=
-    isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel W.isOpen)
+    isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel W.isOpen)
   have hU : (U : Set N) ⊆ F.source := fun _ hx => hW (hUW hx)
   have hrestrict : A.restrictOpenOfSubset hUW = openPullbackMetric F U hU (g s) := by
     apply SmoothRiemannianMetric.ext_inner
     intro z v w
     rw [SmoothRiemannianMetric.restrictSubset_inner, openPullbackMetric_inner]
     exact hA (TopologicalSpace.Opens.inclusion hUW z) v w
-  have hnorm := metricDerivNorm_flat (I := ThreeSpaceModel) hUW A
+  have hnorm := metricDerivNorm_flat (I := Topology.Manifold.ThreeSpaceModel) hUW A
     ((h s).restrictOpen W) ((h s).restrictOpen W) a y
   simp only [hrestrict, SmoothRiemannianMetric.restrictOpen_flat] at hnorm
   exact hnorm.symm.trans (P.openPullback_metricDerivNorm U hU hUK s a y)
@@ -289,9 +289,9 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 variable {X : FlowSequence.{u}}
 
 def FlowSequence.sliceMaps (X : FlowSequence.{u})
-    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {f : ℕ → ℕ}
+    {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {f : ℕ → ℕ}
     (F : PointedRiemannianConvergenceMaps (X.atTime 0) P f)
-    (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.M) (t : ℝ) :
+    (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M) (t : ℝ) :
     PointedRiemannianConvergenceMaps (X.atTime t) { P with metric := g t } f where
   partialDiffeomorph := F.partialDiffeomorph
   source_exhausts := F.source_exhausts
@@ -299,9 +299,9 @@ def FlowSequence.sliceMaps (X : FlowSequence.{u})
   basepoint_map := F.basepoint_map
 
 private theorem exists_slice_convergence_of_comparison
-    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {f : ℕ → ℕ}
+    {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {f : ℕ → ℕ}
     (F : PointedRiemannianConvergenceMaps (X.atTime 0) P f)
-    (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.M) (t : ℝ)
+    (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M) (t : ℝ)
     (hcomp : ∀ K : Set P.M, IsCompact K → ∀ p : ℕ, ∀ eps : ℝ, 0 < eps →
       ∀ᶠ i in atTop, Nonempty (MetricComparisonOn g
         (fun s => (X.term (f i)).S.base.metric s) (F.partialDiffeomorph i)
@@ -310,7 +310,7 @@ private theorem exists_slice_convergence_of_comparison
       ∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData (X.sliceMaps F g t) i := by
   let Ft : PointedRiemannianConvergenceMaps (X.atTime t) { P with metric := g t } f :=
     X.sliceMaps F g t
-  let : LocallyCompactSpace P.M := Manifold.locallyCompact_of_finiteDimensional ThreeSpaceModel
+  let : LocallyCompactSpace P.M := Manifold.locallyCompact_of_finiteDimensional Topology.Manifold.ThreeSpaceModel
   refine ⟨{ domain := CanonicalMetricCompactness.canonicalSourceData Ft
             converges := ?_ }, fun _ => rfl⟩
   intro K hK p eps heps
@@ -332,7 +332,7 @@ private theorem exists_slice_convergence_of_comparison
   let : TopologicalSpace (MetricSourceDomain Ft i) := D.topology
   let : ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace
       (MetricSourceDomain Ft i) := D.charted
-  let : IsManifold ThreeSpaceModel ∞ (MetricSourceDomain Ft i) := D.smooth
+  let : IsManifold Topology.Manifold.ThreeSpaceModel ∞ (MetricSourceDomain Ft i) := D.smooth
   let : T2Space (MetricSourceDomain Ft i) := D.t2
   let : SigmaCompactSpace (MetricSourceDomain Ft i) := D.sigmaCompact
   change metricDerivNormSupOn (metricSourceCompactSet Ft i K) p
@@ -343,24 +343,24 @@ private theorem exists_slice_convergence_of_comparison
     (half_lt_self heps)
   intro a ha y hy
   let yu : U := ⟨(y : P.M), hKU hy⟩
-  have hA : ∀ (z : W) (v w : TangentSpace ThreeSpaceModel z),
+  have hA : ∀ (z : W) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel z),
       D.pullbackMetric.inner z v w =
         ((X.term (f i)).S.base.metric t).inner
           (F.partialDiffeomorph i (z : P.M))
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph i) (z : P.M) v)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph i) (z : P.M) w) := by
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph i) (z : P.M) v)
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph i) (z : P.M) w) := by
     intro z v w
-    have hd : mfderiv ThreeSpaceModel ThreeSpaceModel
+    have hd : mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel
         (fun y : W => F.partialDiffeomorph i (y : P.M)) z =
-        mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph i) (z : P.M) :=
-      DifferentialGeometry.mfderiv_restrict_open (I := ThreeSpaceModel) (J := ThreeSpaceModel)
+        mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph i) (z : P.M) :=
+      DifferentialGeometry.mfderiv_restrict_open (I := Topology.Manifold.ThreeSpaceModel) (J := Topology.Manifold.ThreeSpaceModel)
         (F.partialDiffeomorph i) W z
     have hp := D.pullback_inner z v w
     change D.pullbackMetric.inner z v w =
       ((X.term (f i)).S.base.metric t).inner (F.partialDiffeomorph i (z : P.M))
-        (mfderiv ThreeSpaceModel ThreeSpaceModel
+        (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel
           (fun y : W => F.partialDiffeomorph i (y : P.M)) z v)
-        (mfderiv ThreeSpaceModel ThreeSpaceModel
+        (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel
           (fun y : W => F.partialDiffeomorph i (y : P.M)) z w) at hp
     rw [hd] at hp
     exact hp
@@ -378,9 +378,9 @@ private theorem exists_slice_convergence_of_comparison
       ⟨le_rfl, le_rfl⟩ (y : P.M) (hUK (hKU hy)))
 
 theorem ConvergesOn.exists_canonical_metric_convergence
-    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {f : ℕ → ℕ}
+    {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {f : ℕ → ℕ}
     {F : PointedRiemannianConvergenceMaps (X.atTime 0) P f}
-    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := P.M) D}
+    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) D}
     (hconv : ConvergesOn F S) {t : ℝ} (ht : t ∈ D.carrier) :
     ∃ C : MetricConvergenceData (X.sliceMaps F S.base.metric t),
       ∀ i, C.domain i =
@@ -397,14 +397,14 @@ variable {depthBound : ℝ}
 
 def StaticTerminalLimit.sliceMaps (L : StaticTerminalLimit X depthBound)
     (k : ℕ → ℕ) (hk : StrictMono k)
-    (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M) (t : ℝ) :
+    (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M) (t : ℝ) :
     PointedRiemannianConvergenceMaps (X.atTime t)
       { L.space with metric := g t } (L.subseq ∘ k) :=
   X.sliceMaps (subsequenceMaps L.maps k hk) g t
 
 theorem slabComparison_exists_canonical_metric_convergence
     (L : StaticTerminalLimit X depthBound) {delta : ℝ} {k : ℕ → ℕ}
-    (hk : StrictMono k) {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M}
+    (hk : StrictMono k) {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M}
     (hcomp : SlabComparison L delta k g) {t : ℝ} (ht : t ∈ Set.Icc (-delta) 0) :
     ∃ C : MetricConvergenceData (L.sliceMaps k hk g t),
       ∀ i, C.domain i =

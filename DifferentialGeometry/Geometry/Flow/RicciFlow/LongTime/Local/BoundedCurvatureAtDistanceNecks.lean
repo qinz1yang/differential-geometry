@@ -29,11 +29,11 @@ theorem ClosedSlab.nonempty_scaled_spatialNeck_of_minimizing_segment_with_pointw
     (hmin : ∀ s ∈ Icc l r, ∀ v ∈ Icc l r, riemannianEDistOf
       (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) (γ s) (γ v) =
         ENNReal.ofReal |s - v|)
-    (hWt : ∃ W : SpatialCanonicalWitness (A.flow.base.metric b) eps C1 C2 (γ t).val,
+    (hWt : ∃ W : Geometry.Neck.SpatialCanonicalWitness (A.flow.base.metric b) eps C1 C2 (γ t).val,
       W.capTubeHasNeckChart eps)
     (hleft : C2 * A.flow.scalar b (γ l).val < A.flow.scalar b (γ t).val)
     (hright : C2 * A.flow.scalar b (γ t).val < A.flow.scalar b (γ r).val) :
-    Nonempty (SpatialNeck (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric)
+    Nonempty (Geometry.Neck.SpatialNeck (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric)
       alpha (γ t)) := by
   have hs : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
   let γc : ℝ → P.Carrier := fun v => (γ (Real.sqrt Q * v)).val

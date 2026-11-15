@@ -28,11 +28,11 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M]
 
 theorem highCurvatureFlowSequence_ancient_kappa_limit_of_scalar_bounded
     {T kappa B : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
@@ -44,20 +44,20 @@ theorem highCurvatureFlowSequence_ancient_kappa_limit_of_scalar_bounded
     (hconnected : ConnectedSpace P.limit.M)
     (hkappa : 0 < kappa) (hbelow : SpatiallyKappaNoncollapsedBelowScale S kappa 1)
     (N : ℕ → ℕ)
-    (F : ∀ n, ℕ → ℝ → SmoothRiemannianMetric ThreeSpaceModel (metricSourceOpenSubset P.maps n))
+    (F : ∀ n, ℕ → ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (metricSourceOpenSubset P.maps n))
     (hsource : ∀ n i, (metricSourceOpenSubset P.maps n : Set P.limit.M) ⊆
       (P.maps.partialDiffeomorph (i + N n)).source)
-    (hmetric : ∀ n i s (y : metricSourceOpenSubset P.maps n) (v w : TangentSpace ThreeSpaceModel y),
+    (hmetric : ∀ n i s (y : metricSourceOpenSubset P.maps n) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel y),
       (F n i s).inner y v w =
         (((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term
           (P.subseq (i + N n))).S.base.metric s).inner
           (P.maps.partialDiffeomorph (i + N n) y)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (i + N n)) y v)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (i + N n)) y w))
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (i + N n)) y v)
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (i + N n)) y w))
     (rho : ℕ → ℕ) (hrho : StrictMono rho)
-    (G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.limit.M)
+    (G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.limit.M)
     (hG0 : G 0 = P.limit.metric)
-    (hGsol : IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeSpaceModel) (M := P.limit.M)
+    (hGsol : IsSolutionOn ({ base.metric := G } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.limit.M)
       (RealTimeInterval.infiniteClosed 0 0 le_rfl)))
     (hconv : ∀ n, ∀ K : Set (metricSourceOpenSubset P.maps n), IsCompact K →
       ∀ p : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ j : ℕ, ∀ i ≥ j,
@@ -66,13 +66,13 @@ theorem highCurvatureFlowSequence_ancient_kappa_limit_of_scalar_bounded
             ((G s).restrictOpen (metricSourceOpenSubset P.maps n))
             (P.limit.metric.restrictOpen (metricSourceOpenSubset P.maps n)) < epsilon)
     (hbound : ∀ s ≤ 0, ∀ y : P.limit.M, metricScalarAt (G s) y ≤ B) :
-    let L : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval := {
+    let L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval := {
       M := P.limit.M
       basepoint := P.limit.basepoint
       S := { base.metric := G }
       isSolution := hGsol }
     IsAncientKappaSolution kappa L ∧ PointedFlowScalarAtBase L 1 := by
-  let L : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval := {
+  let L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval := {
     M := P.limit.M
     basepoint := P.limit.basepoint
     S := { base.metric := G }
@@ -129,7 +129,7 @@ theorem highCurvatureFlowSequence_ancient_kappa_limit_of_scalar_bounded
 
 theorem highCurvatureFlowSequence_ancient_kappa_limit
     {T theta kappa : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
@@ -144,20 +144,20 @@ theorem highCurvatureFlowSequence_ancient_kappa_limit
     (hconnected : ConnectedSpace P.limit.M)
     (hkappa : 0 < kappa) (hbelow : SpatiallyKappaNoncollapsedBelowScale S kappa 1)
     (N : ℕ → ℕ)
-    (F : ∀ n, ℕ → ℝ → SmoothRiemannianMetric ThreeSpaceModel (metricSourceOpenSubset P.maps n))
+    (F : ∀ n, ℕ → ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (metricSourceOpenSubset P.maps n))
     (hsource : ∀ n i, (metricSourceOpenSubset P.maps n : Set P.limit.M) ⊆
       (P.maps.partialDiffeomorph (i + N n)).source)
-    (hmetric : ∀ n i s (y : metricSourceOpenSubset P.maps n) (v w : TangentSpace ThreeSpaceModel y),
+    (hmetric : ∀ n i s (y : metricSourceOpenSubset P.maps n) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel y),
       (F n i s).inner y v w =
         (((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term
           (P.subseq (i + N n))).S.base.metric s).inner
           (P.maps.partialDiffeomorph (i + N n) y)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (i + N n)) y v)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (i + N n)) y w))
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (i + N n)) y v)
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (i + N n)) y w))
     (rho : ℕ → ℕ) (hrho : StrictMono rho)
-    (G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.limit.M)
+    (G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.limit.M)
     (hG0 : G 0 = P.limit.metric)
-    (hGsol : IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeSpaceModel) (M := P.limit.M)
+    (hGsol : IsSolutionOn ({ base.metric := G } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.limit.M)
       (RealTimeInterval.infiniteClosed 0 0 le_rfl)))
     (hconv : ∀ n, ∀ K : Set (metricSourceOpenSubset P.maps n), IsCompact K →
       ∀ p : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ j : ℕ, ∀ i ≥ j,
@@ -165,14 +165,14 @@ theorem highCurvatureFlowSequence_ancient_kappa_limit
           metricDerivNormSupOn K p (F n (rho i - N n) s)
             ((G s).restrictOpen (metricSourceOpenSubset P.maps n))
             (P.limit.metric.restrictOpen (metricSourceOpenSubset P.maps n)) < epsilon) :
-    let L : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval := {
+    let L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval := {
       M := P.limit.M
       basepoint := P.limit.basepoint
       S := { base.metric := G }
       isSolution := hGsol }
     IsAncientKappaSolution kappa L ∧ PointedFlowScalarAtBase L 1 ∧
       PointedFlowScalarBounded L 1 := by
-  let L : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval := {
+  let L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval := {
     M := P.limit.M
     basepoint := P.limit.basepoint
     S := { base.metric := G }

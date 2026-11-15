@@ -29,7 +29,7 @@ theorem exists_stage_pointed_convergence_of_jets
     (Q : ℕ → ℝ) (hQ : ∀ n, 0 < Q n) (x : ∀ n, (P n).Carrier)
     (ε C1 C2 : ℝ) {rho : ℝ} (hrho : 0 < rho)
     (hcan : ∀ᶠ n in atTop,
-      ∃ W : SpatialCanonicalWitness (g n) ε C1 C2 (x n),
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness (g n) ε C1 C2 (x n),
         W.capTubeHasNeckChart ε ∧ ∃ y ∈ connectedComponent (x n),
           C2 * metricScalarAt (g n) y < metricScalarAt (g n) (x n)) :
     let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=

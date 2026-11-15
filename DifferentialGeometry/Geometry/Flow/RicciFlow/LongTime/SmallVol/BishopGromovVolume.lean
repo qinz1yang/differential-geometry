@@ -26,7 +26,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem vol_ball_ge_of_nonround_witness_wide {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {x : P.Carrier} {eps C1 C2 K : ℝ} (W : SpatialCanonicalWitness g eps C1 C2 x)
+    {x : P.Carrier} {eps C1 C2 K : ℝ} (W : Geometry.Neck.SpatialCanonicalWitness g eps C1 C2 x)
     (hnr : W.alternative.requiresVolume) (hK : 0 ≤ K)
     (hRic : ∀ y ∈ riemannianBallOf g x (2 * C1 / Real.sqrt (metricScalarAt g x)),
       ∀ v : TangentSpace ThreeModel y,
@@ -99,7 +99,7 @@ theorem vol_ball_ge_of_nonround_witness_wide {P : OrientedThreeStage.{u}} {g : P
     _ ≤ riemannianVolumeMeasure ThreeModel P.Carrier g (riemannianBallOf g x ρ) := hmain
 
 theorem vol_ball_ge_of_nonround_witness {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {x : P.Carrier} {eps C1 C2 K : ℝ} (W : SpatialCanonicalWitness g eps C1 C2 x)
+    {x : P.Carrier} {eps C1 C2 K : ℝ} (W : Geometry.Neck.SpatialCanonicalWitness g eps C1 C2 x)
     (hnr : W.alternative.requiresVolume) (hK : 0 ≤ K)
     (hRic : ∀ y ∈ riemannianBallOf g x (2 * C1 / Real.sqrt (metricScalarAt g x)),
       ∀ v : TangentSpace ThreeModel y,
@@ -119,12 +119,12 @@ theorem vol_ball_ge_of_nonround_witness {P : OrientedThreeStage.{u}} {g : P.Metr
 theorem not_requiresVolume_of_round {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     {g : SmoothRiemannianMetric ThreeModel M} {eps C : ℝ} {x : M} {U : Set M}
-    (whole : U = connectedComponent x) (data : SpatialRoundComponent g eps x U) :
-    ¬ (SpatialCanonicalAlternative.round (C := C) whole data).requiresVolume :=
+    (whole : U = connectedComponent x) (data : Geometry.Neck.SpatialRoundComponent g eps x U) :
+    ¬ (Geometry.Neck.SpatialCanonicalAlternative.round (C := C) whole data).requiresVolume :=
   id
 
 theorem exists_kappa_ballVolume_of_nonround_witness {P : OrientedThreeStage.{u}}
-    {g : P.Metric} {x : P.Carrier} {eps C1 C2 K : ℝ} (W : SpatialCanonicalWitness g eps C1 C2 x)
+    {g : P.Metric} {x : P.Carrier} {eps C1 C2 K : ℝ} (W : Geometry.Neck.SpatialCanonicalWitness g eps C1 C2 x)
     (hnr : W.alternative.requiresVolume) (hK : 0 ≤ K)
     (hRic : ∀ y ∈ riemannianBallOf g x (2 * C1 / Real.sqrt (metricScalarAt g x)),
       ∀ v : TangentSpace ThreeModel y,

@@ -25,11 +25,11 @@ open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal
 
 universe u
 
-variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
+variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
   [SigmaCompactSpace W]
 
 omit [SigmaCompactSpace W] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.not_completeSpace_of_nonempty_finiteHorn {g : SmoothRiemannianMetric ThreeSpaceModel W}
+theorem _root_.DifferentialGeometry.Geometry.Neck.not_completeSpace_of_nonempty_finiteHorn {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
     (h : Nonempty (FiniteHorn g)) : ¬ CompleteSpace W := by
   rintro hcomplete
   obtain ⟨H⟩ := h
@@ -46,18 +46,18 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.not_completeSpace_of_nonempty_
 
 omit [SigmaCompactSpace W] in
 theorem _root_.DifferentialGeometry.Geometry.Neck.not_nonempty_finiteHorn_of_completeSpace [CompleteSpace W]
-    {g : SmoothRiemannianMetric ThreeSpaceModel W} : ¬ Nonempty (FiniteHorn g) :=
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} : ¬ Nonempty (FiniteHorn g) :=
   fun h => not_completeSpace_of_nonempty_finiteHorn h inferInstance
 
 omit [SigmaCompactSpace W] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.exists_axial_metricScalarAt_gt {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g)
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.exists_axial_metricScalarAt_gt {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : FiniteHorn g)
     (C : ℝ) : ∃ s ∈ Set.Ioc 0 H.axial.length, C < metricScalarAt g (H.axial.point s) := by
   obtain ⟨i, hi⟩ := H.curvature_diverges C
   obtain ⟨d, hd, hdle, htail⟩ := H.cofinal_axial i
   exact ⟨d / 2, ⟨by linarith, by linarith⟩, hi _ (htail _ ⟨by linarith, by linarith⟩)⟩
 
 omit [SigmaCompactSpace W] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.exists_metricScalarAt_gt_of_nonempty_finiteHorn {g : SmoothRiemannianMetric ThreeSpaceModel W}
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_metricScalarAt_gt_of_nonempty_finiteHorn {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
     (h : Nonempty (FiniteHorn g)) (C : ℝ) : ∃ x : W, C < metricScalarAt g x := by
   obtain ⟨H⟩ := h
   obtain ⟨s, _hs, hsc⟩ := exists_axial_metricScalarAt_gt H C

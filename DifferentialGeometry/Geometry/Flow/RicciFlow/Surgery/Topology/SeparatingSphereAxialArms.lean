@@ -258,10 +258,10 @@ theorem exists_strongNeck_threshold_of_separating_centralSphere
           (B : Perelman.FlowMetricBall G.flow τ),
           t - theta / G.flow.scalar t x ≤ τ → (τ : ℝ) ≤ t → B.radius ≤ rho →
             B.IsParabolicallyRmControlled → B.IsKappaNoncollapsed kappa) →
-        ∀ {eps : ℝ} (nk : SpatialNeck (G.flow.base.metric t) eps x), eps ≤ 1 / 252 →
+        ∀ {eps : ℝ} (nk : Geometry.Neck.SpatialNeck (G.flow.base.metric t) eps x), eps ≤ 1 / 252 →
         ∀ y z : P.Carrier,
-          D ≤ Real.sqrt (G.flow.scalar t x) * metricDistance (G.flow.base.metric t) x y →
-          D ≤ Real.sqrt (G.flow.scalar t x) * metricDistance (G.flow.base.metric t) x z →
+          D ≤ Real.sqrt (G.flow.scalar t x) * Geometry.Metric.metricDistance (G.flow.base.metric t) x y →
+          D ≤ Real.sqrt (G.flow.scalar t x) * Geometry.Metric.metricDistance (G.flow.base.metric t) x z →
           z ∉ connectedComponentIn (nk.map '' (univ ×ˢ ({0} : Set ℝ)))ᶜ y →
           Nonempty (StrongNeck G.flow delta x t) := by
   obtain ⟨D, Q₀, theta, hD, hQ₀, htheta, hthr⟩ :=

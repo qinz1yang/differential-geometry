@@ -27,7 +27,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private theorem tensorL2_ext_of_tensorL2Coeff
     (g : SmoothRiemannianMetric I M) {r s : ℕ} {S T : TensorL2 r s g}
-    (h : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
+    (h : ∀ i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s,
       tensorL2Coeff (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) S i =
         tensorL2Coeff (I := I) (M := M)
@@ -47,7 +47,7 @@ private theorem tensorL2_ext_of_tensorL2Coeff
 theorem tensorL2_exists_tensorHs_of_weighted_summable
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (u : TensorL2 r s g)
     (h : ∀ sigma : ℝ, 0 ≤ sigma →
-      Summable (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
+      Summable (fun i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s =>
         tensorSobolevWeight (I := I) (M := M) i sigma *
           (tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) u i) ^ 2)) :

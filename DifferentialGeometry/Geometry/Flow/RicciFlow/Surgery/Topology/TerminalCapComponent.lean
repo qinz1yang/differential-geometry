@@ -51,15 +51,15 @@ universe u
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
 
 theorem exists_capCore_in_cutCore_of_terminal_cap_boundary_capture
-    {U : Set E.incoming.terminalRegularOpen} (cap : CapCore U)
+    {U : Set E.incoming.terminalRegularOpen} (cap : Geometry.Neck.CapCore U)
     (j : E.transition.trace.tubes.Index)
     (hinside : ∀ side : Bool, range (E.transition.trace.tubes.boundarySphere (j, side)) ⊆
       (Subtype.val : E.incoming.terminalRegularOpen → P.Carrier) '' interior U) :
-    ∃ (b : E.transition.trace.tubes.Boundary) (K : Set P.Carrier), Nonempty (CapCore K) ∧
+    ∃ (b : E.transition.trace.tubes.Boundary) (K : Set P.Carrier), Nonempty (Geometry.Neck.CapCore K) ∧
       K ⊆ (Subtype.val : E.incoming.terminalRegularOpen → P.Carrier) '' interior U ∧
       frontier K = range (E.transition.trace.tubes.boundarySphere b) ∧
       K ⊆ E.transition.trace.tubes.core := by
-  have hsmooth : ∀ b : E.transition.trace.tubes.Boundary, IsSmoothEmbedding SphereModel ThreeSpaceModel ∞
+  have hsmooth : ∀ b : E.transition.trace.tubes.Boundary, IsSmoothEmbedding SphereModel Topology.Manifold.ThreeSpaceModel ∞
       (E.transition.trace.tubes.boundarySphere b) :=
     fun b => E.transition.trace.tubes.isSmoothEmbedding_boundarySphere
       b (E.transition.tube_smooth b.1)
@@ -90,7 +90,7 @@ variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffPa
 
 include G in
 theorem exists_discarded_capCore_component_of_terminal_cap_boundary_capture
-    {U : Set (H.event i).incoming.terminalRegularOpen} (cap : CapCore U)
+    {U : Set (H.event i).incoming.terminalRegularOpen} (cap : Geometry.Neck.CapCore U)
     (hscalar : ∀ y ∈ interior U,
       ((parameters.protectedRadius (H.time i.succ)) ^ 2)⁻¹ <
         metricScalarAt (H.event i).terminal.metric y)
@@ -98,7 +98,7 @@ theorem exists_discarded_capCore_component_of_terminal_cap_boundary_capture
     (hinside : ∀ side : Bool, range ((H.event i).transition.trace.tubes.boundarySphere (j, side)) ⊆
       (Subtype.val : (H.event i).incoming.terminalRegularOpen → (H.stage i.castSucc).Carrier) ''
         interior U) :
-    ∃ (b : (H.event i).transition.trace.tubes.Boundary) (K : Set (H.stage i.castSucc).Carrier), Nonempty (CapCore K) ∧
+    ∃ (b : (H.event i).transition.trace.tubes.Boundary) (K : Set (H.stage i.castSucc).Carrier), Nonempty (Geometry.Neck.CapCore K) ∧
       K ⊆ (Subtype.val : (H.event i).incoming.terminalRegularOpen → (H.stage i.castSucc).Carrier) ''
         interior U ∧
       frontier K = range ((H.event i).transition.trace.tubes.boundarySphere b) ∧

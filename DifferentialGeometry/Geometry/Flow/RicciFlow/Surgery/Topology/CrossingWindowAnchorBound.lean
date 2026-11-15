@@ -167,7 +167,7 @@ theorem exists_eventually_neckAlternatives_or_isCompact_of_survivor_blocks :
         (Hs n).time ((Hs n).activeStage v) < v →
         ∀ p : ((Hs n).stageAt v).Carrier,
           qs n < metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage v) v) p →
-          ∃ Wt : SpatialCanonicalWitness ((Hs n).stageMetric ((Hs n).activeStage v) v) eps C1 C2 p,
+          ∃ Wt : Geometry.Neck.SpatialCanonicalWitness ((Hs n).stageMetric ((Hs n).activeStage v) v) eps C1 C2 p,
             Wt.capTubeHasNeckChart eps) →
       (∀ n s, s ≤ 0 → s ∉ E n → (ts n : ℝ) + s / R n < t₀ n ∧
         ∀ i, (ts n : ℝ) + s / R n ≠ (Hs n).time i) →
@@ -175,8 +175,8 @@ theorem exists_eventually_neckAlternatives_or_isCompact_of_survivor_blocks :
         (z : ((Hs n).stageAt (ts n)).Carrier) ∈ riemannianClosedBallOf (scaleMetric (R n) (hR n)
           ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n))) (ys n) ((k + 1 : ℕ) : ℝ) →
         qW < metricScalarAt (h k n s) z →
-        Nonempty (SpatialNeck (h k n s) eps z) ∨
-          (∃ w : W k n, Nonempty (SpatialNeck (h k n s) eps w) ∧
+        Nonempty (Geometry.Neck.SpatialNeck (h k n s) eps z) ∨
+          (∃ w : W k n, Nonempty (Geometry.Neck.SpatialNeck (h k n s) eps w) ∧
             metricScalarAt (h k n s) z ≤ C * metricScalarAt (h k n s) w ∧
             metricScalarAt (h k n s) w ≤ C * metricScalarAt (h k n s) z ∧
             riemannianEDistOf (h k n s) z w <
@@ -624,7 +624,7 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable
         (hH (σ m)).2.1 (G (σ m)) (hG (σ m)).2 (hbad (σ m)).1 (hts (σ m)) (hpinch (σ m)).1
         (hpinch (σ m)).2 v x)
   let _ : ConnectedSpace P.M := hconn
-  obtain ⟨hVmono, hVcover⟩ := monotone_and_cover_of_riemannianBallOf_eq hconn hV
+  obtain ⟨hVmono, hVcover⟩ := Geometry.Neck.monotone_and_cover_of_riemannianBallOf_eq hconn hV
   obtain ⟨Gl, hGlsol, hGlres⟩ :=
     exists_openClosed_solution_of_compatible_open_cover_of_depth_schedule hT V hVmono hVcover
       Gloc hGsol hGcompat

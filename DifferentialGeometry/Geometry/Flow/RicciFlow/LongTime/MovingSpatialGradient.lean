@@ -24,7 +24,7 @@ theorem pair_ball_gradient_of_spatial
     {ε C1 C2 q B ℓ ρ : ℝ} (hℓ : 0 < ℓ)
     (hd : riemannianEDistOf g p x < ENNReal.ofReal B) (hregion : B + 2 * ℓ ≤ ρ)
     (hspatial : ∀ z ∈ riemannianBallOf g p ρ, q ≤ metricScalarAt g z →
-      Nonempty (SpatialCanonicalWitness g ε C1 C2 z))
+      Nonempty (Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 z))
     (z : P.Carrier)
     (hz : z ∈ riemannianBallOf g p (2 * ℓ) ∨ z ∈ riemannianBallOf g x (2 * ℓ))
     (hR : q < metricScalarAt g z) (ξ : TangentSpace ThreeModel z) :

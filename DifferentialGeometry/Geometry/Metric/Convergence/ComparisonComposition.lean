@@ -15,7 +15,6 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -38,7 +37,7 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
 end Restriction
@@ -50,9 +49,9 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
+  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
-  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
 end Composition
@@ -105,9 +104,9 @@ end PartialTrans
 
 section NeckTransport
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
-  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
+  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
 
 end NeckTransport
@@ -124,7 +123,6 @@ open Set
 open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -134,12 +132,12 @@ theorem MetricComparisonOn.exists_trans_on_open
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
     [T2Space N] [SigmaCompactSpace N]
-    {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
+    {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P]
     [T2Space P] [SigmaCompactSpace P]
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-    {h : ℝ → SmoothRiemannianMetric I N} {k : ℝ → SmoothRiemannianMetric ThreeSpaceModel P}
-    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
-    (Phi : PartialDiffeomorph I ThreeSpaceModel N P ∞) (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P M ∞)
+    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    {h : ℝ → SmoothRiemannianMetric I N} {k : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P}
+    {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
+    (Phi : PartialDiffeomorph I Topology.Manifold.ThreeSpaceModel N P ∞) (F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P M ∞)
     (U W : TopologicalSpace.Opens N) {V : Set P} {times : Set ℝ}
     (hU : (U : Set N) ⊆ Phi.source) (hWU : (W : Set N) ⊆ U)
     (hUV : MapsTo Phi U V) (hV : V ⊆ F.source)
@@ -152,7 +150,7 @@ theorem MetricComparisonOn.exists_trans_on_open
       ∀ v : Fin 2 → TangentSpace I y,
         DifferentiableWithinAt ℝ (fun a => C.jet b a y v) times s)
     (hC' : ∀ b s, s ∈ times → ∀ z ∈ Phi '' (U : Set N),
-      ∀ v : Fin 2 → TangentSpace ThreeSpaceModel z,
+      ∀ v : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel z,
         DifferentiableWithinAt ℝ (fun a => C'.jet b a z v) times s)
     (hWK : IsCompact (closure (W : Set N))) (hWKU : closure (W : Set N) ⊆ U) :
     Nonempty (MetricComparisonOn h g (fun y => F (Phi y)) W times order
@@ -163,7 +161,7 @@ theorem MetricComparisonOn.exists_trans_on_open
   have honeW : EqOn chi (fun _ => 1) W := fun y hy => hW0one (hKW0 (subset_closure hy))
   obtain ⟨T⟩ := MetricTransportedErrorTower.nonempty_of_partial_pullback C' h Phi U W
     hU hWU hUV chi hchi hsupp honeW C horder heps halpha hsmall hC'
-  exact ⟨DifferentialGeometry.Geometry.Metric.MetricComparisonOn.trans C C' T
+  exact ⟨MetricComparisonOn.trans C C' T
     (fun _ hy => hUV (hWU hy))
     (fun _ hy => Phi.mdifferentiableAt (by simp) (hU (hWU hy)))
     (fun _ hy => F.mdifferentiableAt (by simp) (hV (hUV (hWU hy))))
@@ -175,12 +173,12 @@ theorem MetricComparisonOn.exists_trans_on_compact
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
     [T2Space N] [SigmaCompactSpace N]
-    {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
+    {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P]
     [T2Space P] [SigmaCompactSpace P]
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-    {h : ℝ → SmoothRiemannianMetric I N} {k : ℝ → SmoothRiemannianMetric ThreeSpaceModel P}
-    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
-    (Phi : PartialDiffeomorph I ThreeSpaceModel N P ∞) (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P M ∞)
+    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    {h : ℝ → SmoothRiemannianMetric I N} {k : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P}
+    {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
+    (Phi : PartialDiffeomorph I Topology.Manifold.ThreeSpaceModel N P ∞) (F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P M ∞)
     (U : TopologicalSpace.Opens N) {V : Set P} {times : Set ℝ}
     (hU : (U : Set N) ⊆ Phi.source) (hV : V ⊆ F.source) (hUV : MapsTo Phi U V)
     {order order' : ℕ} {alpha eps : ℝ}
@@ -192,7 +190,7 @@ theorem MetricComparisonOn.exists_trans_on_compact
       ∀ v : Fin 2 → TangentSpace I y,
         DifferentiableWithinAt ℝ (fun a => C.jet b a y v) times s)
     (hC' : ∀ b s, s ∈ times → ∀ z ∈ Phi '' (U : Set N),
-      ∀ v : Fin 2 → TangentSpace ThreeSpaceModel z,
+      ∀ v : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel z,
         DifferentiableWithinAt ℝ (fun a => C'.jet b a z v) times s)
     {K : Set N} (hK : IsCompact K) (hKU : K ⊆ U) :
     Nonempty (MetricComparisonOn h g (fun y => F (Phi y)) K times order
@@ -204,10 +202,10 @@ theorem MetricComparisonOn.exists_trans_on_compact
   have hSU : S ⊆ U := subset_closure.trans hclosureSU
   obtain ⟨T⟩ := MetricComparisonOn.exists_trans_on_open Phi F U ⟨S, hSopen⟩
     hU hSU hUV hV
-    (DifferentialGeometry.Geometry.Metric.MetricComparisonOn.mono C hSU le_rfl le_rfl)
+    (MetricComparisonOn.mono C hSU le_rfl le_rfl)
     C' horder heps halpha hsmall
     (fun b s hs hu y hy v => hC b s hs hu y (hSU hy) v) hC'
     hScompact hclosureSU
-  exact ⟨DifferentialGeometry.Geometry.Metric.MetricComparisonOn.mono T hKS le_rfl le_rfl⟩
+  exact ⟨MetricComparisonOn.mono T hKS le_rfl le_rfl⟩
 
 end DifferentialGeometry.Geometry.Metric.Comparison

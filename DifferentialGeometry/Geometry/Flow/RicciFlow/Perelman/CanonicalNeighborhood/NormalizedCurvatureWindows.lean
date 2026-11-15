@@ -110,7 +110,7 @@ theorem exists_curvDerivNorm_bound_at_terminal_scalar_scale {kappa : ℝ}
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in atTop,
             ∀ Q : ℝ, 1 ≤ Q → ∀ p : (X.term i).M, (X.term i).S.scalar 0 p ≤ Q →
-              ∀ m : ℕ, curvDerivNorm (I := ThreeSpaceModel) m ((X.term i).S.base.metric 0) p ≤
+              ∀ m : ℕ, curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m ((X.term i).S.base.metric 0) p ≤
                 B m * Q * Real.sqrt Q ^ m := by
   obtain ⟨epsStar, c, C, hepsStar, hc, hC, hprop⟩ :=
     exists_parabolic_curvature_bound_at_terminal_scalar_scale.{u} hkappa

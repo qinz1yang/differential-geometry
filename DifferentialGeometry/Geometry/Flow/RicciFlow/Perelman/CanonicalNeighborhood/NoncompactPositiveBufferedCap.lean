@@ -30,7 +30,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 theorem exists_bufferedCanonical_of_noncompact_ancient_positive
-    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
+    (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) (hnoncompact : NoncompactSpace F.M)
     (hsec : HasPositiveSectionalCurvature (F.S.base.metric 0)) (p : F.M)
     {alpha : ℝ} (ha : 0 < alpha) (hasmall : alpha < 1 / 11) (H : ℝ) :
@@ -44,7 +44,7 @@ theorem exists_bufferedCanonical_of_noncompact_ancient_positive
           (Real.sqrt (F.S.scalar 0 p))⁻¹ ≤ r ∧
           riemannianBallOf (F.S.base.metric 0) p r ⊆ U ∧
           U ⊆ riemannianBallOf (F.S.base.metric 0) p (2 * r) ∧
-          (∀ y ∈ cap.tube, max 10000 H / Real.sqrt (F.S.scalar 0 p) ≤ metricDistance (F.S.base.metric 0) p y) ∧
+          (∀ y ∈ cap.tube, max 10000 H / Real.sqrt (F.S.scalar 0 p) ≤ Metric.metricDistance (F.S.base.metric 0) p y) ∧
           cap.tubeMap = neck.map ∧ cap.chain.count = 1 ∧
           (∀ j : Fin cap.chain.count, cap.chain.centers j = v ∧ HEq (cap.chain.necks j) neck ∧
             cap.chain.lo j = 0 ∧ cap.chain.hi j = 1) ∧ v ∈ cap.tube ∧
@@ -60,7 +60,7 @@ theorem exists_bufferedCanonical_of_noncompact_ancient_positive
   have hpositive (y : F.M) (_hy : y ∈ U) : 0 < F.S.scalar 0 y :=
     ancientKappa_scalar_pos F hF le_rfl y
   have h10000 (y : F.M) (hy : y ∈ cap.tube) :
-      10000 / Real.sqrt (F.S.scalar 0 p) ≤ metricDistance (F.S.base.metric 0) p y :=
+      10000 / Real.sqrt (F.S.scalar 0 p) ≤ Metric.metricDistance (F.S.base.metric 0) p y :=
     (div_le_div_of_nonneg_right (le_max_left _ _) (Real.sqrt_nonneg _)).trans (hdepth y hy)
   obtain ⟨hA, C, hC, K, hKU, hKr, capK, depthK, hKalt, hcapK⟩ :=
     cap.exists_canonicalWitness_of_scalar_pos_of_ball_sandwich hpositive hr hinner houter h10000
@@ -72,7 +72,7 @@ theorem exists_bufferedCanonical_of_noncompact_ancient_positive
     have hz0 : z.2 = 0 := hz.2
     exact ⟨hz.1, by rw [hz0]; norm_num⟩
   have hfar (y : F.M) (hy : y ∈ neckAlpha.map '' (univ ×ˢ ({0} : Set ℝ))) :
-      H / Real.sqrt (F.S.scalar 0 p) ≤ metricDistance (F.S.base.metric 0) p y :=
+      H / Real.sqrt (F.S.scalar 0 p) ≤ Metric.metricDistance (F.S.base.metric 0) p y :=
     (div_le_div_of_nonneg_right (le_max_right _ _) (Real.sqrt_nonneg _)).trans (hdepth y (hcentralTube hy))
   have hvK : v ∈ capK.tube := by
     cases hKU

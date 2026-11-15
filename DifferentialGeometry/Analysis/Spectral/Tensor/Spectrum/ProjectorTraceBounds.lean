@@ -101,22 +101,22 @@ lemma two_mul_mercerHalfOrder_gt_finrank :
   unfold mercerHalfOrder; omega
 
 def eigenSubLevel (g : SmoothRiemannianMetric I M) (Λ : ℝ) :
-    Finset (TensorEigenIdx (I := I) (M := M) g 0 2) :=
+    Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :=
   (tensorEigenIdx_one_add_lambda_lt_finite (I := I) (M := M) g 0 2 Λ).toFinset
 
 omit [BoundarylessManifold I M] in
 lemma mem_eigenSubLevel (g : SmoothRiemannianMetric I M) (Λ : ℝ)
-    (i : TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
     i ∈ eigenSubLevel (I := I) (M := M) g Λ ↔
-      1 + TensorEigenIdx.lambda (I := I) (M := M) i < Λ := by
+      1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i < Λ := by
   unfold eigenSubLevel
   rw [Set.Finite.mem_toFinset]
   rfl
 
 omit [BoundarylessManifold I M] in
 private lemma finiteEigenCombo_toSection_apply (g : SmoothRiemannianMetric I M)
-    (F : Finset (TensorEigenIdx (I := I) (M := M) g 0 2))
-    (c : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (x : M) :
+    (F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (x : M) :
     (DifferentialGeometry.Analysis.Spectral.finiteEigenCombo
         (I := I) (M := M) g F c).toSection x =
       ∑ i ∈ F, c i • (eigenSmooth (I := I) (M := M) g i).toSection x := by
@@ -130,7 +130,7 @@ attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
 private lemma eigenProjector_frame_component_sq_le (g : SmoothRiemannianMetric I M)
     {C : ℝ} (hC_nn : 0 ≤ C) (Λ : ℝ) (hΛ : 0 ≤ Λ)
     (hC : ∀ (x : M)
-        (c : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ),
+        (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ),
         letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 2 I b) :=
           Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g 0 2
         ‖(DifferentialGeometry.Analysis.Spectral.finiteEigenCombo
@@ -150,7 +150,7 @@ private lemma eigenProjector_frame_component_sq_le (g : SmoothRiemannianMetric I
     Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g 0 2
   classical
   set S := eigenSubLevel (I := I) (M := M) g Λ with hS
-  set c : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
+  set c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
     fun i => inner ℝ ((eigenSmooth (I := I) (M := M) g i).toSection x) v with hc
   set K := DifferentialGeometry.Analysis.Spectral.finiteEigenCombo
     (I := I) (M := M) g S c with hK
@@ -213,7 +213,7 @@ theorem eigenProjector_diagonal_le (g : SmoothRiemannianMetric I M) :
     have : (0 : ℝ) ≤ C₁ * (↑(2 * k₂) + 1) := by positivity
     exact mul_nonneg (le_of_lt hC₂_pos) this
   have hCpt : ∀ (Λ : ℝ) (_hΛ : 0 ≤ Λ) (x : M)
-      (c : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ),
+      (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ),
       ‖(DifferentialGeometry.Analysis.Spectral.finiteEigenCombo
           (I := I) (M := M) g (eigenSubLevel (I := I) (M := M) g Λ) c).toSection x‖ ≤
         Cgard * (1 + Λ) ^ (2 * k₂) *
@@ -248,30 +248,30 @@ theorem eigenProjector_diagonal_le (g : SmoothRiemannianMetric I M) :
         DifferentialGeometry.Analysis.Spectral.finiteEigenCombo_l2NormSq
           (I := I) (M := M) g S c
       have hsum_le : ∑ i ∈ S,
-          (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ ((2 * (2 * k₂) : ℕ) : ℝ) *
+          (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ ((2 * (2 * k₂) : ℕ) : ℝ) *
             (c i) ^ 2 ≤
           (1 + Λ) ^ (2 * (2 * k₂)) * ∑ i ∈ S, (c i) ^ 2 := by
         rw [Finset.mul_sum]
         refine Finset.sum_le_sum (fun i hi => ?_)
-        have hlt : 1 + TensorEigenIdx.lambda (I := I) (M := M) i < Λ := by
+        have hlt : 1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i < Λ := by
           rw [hS, mem_eigenSubLevel (I := I) (M := M) g Λ i] at hi
           exact hi
-        have hlam_nn : 0 ≤ TensorEigenIdx.lambda (I := I) (M := M) i :=
+        have hlam_nn : 0 ≤ Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i :=
           DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.tensor_lambda_nonneg
             (I := I) (M := M) i
-        have hbase_nn : 0 ≤ 1 + TensorEigenIdx.lambda (I := I) (M := M) i := by linarith
-        have hbase_le : 1 + TensorEigenIdx.lambda (I := I) (M := M) i ≤ 1 + Λ := by linarith
-        have hrpow_eq : (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^
+        have hbase_nn : 0 ≤ 1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i := by linarith
+        have hbase_le : 1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i ≤ 1 + Λ := by linarith
+        have hrpow_eq : (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^
               ((2 * (2 * k₂) : ℕ) : ℝ) =
-            (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * (2 * k₂)) := by
+            (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * (2 * k₂)) := by
           rw [Real.rpow_natCast]
         rw [hrpow_eq]
-        have hpow_le : (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * (2 * k₂)) ≤
+        have hpow_le : (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * (2 * k₂)) ≤
             (1 + Λ) ^ (2 * (2 * k₂)) :=
           pow_le_pow_left₀ hbase_nn hbase_le (2 * (2 * k₂))
         exact mul_le_mul_of_nonneg_right hpow_le (sq_nonneg (c i))
       calc Real.sqrt
-            (∑ i ∈ S, (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^
+            (∑ i ∈ S, (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^
                 ((2 * (2 * k₂) : ℕ) : ℝ) * (c i) ^ 2)
           ≤ Real.sqrt ((1 + Λ) ^ (2 * (2 * k₂)) * ∑ i ∈ S, (c i) ^ 2) :=
             Real.sqrt_le_sqrt hsum_le
@@ -302,7 +302,7 @@ theorem eigenProjector_diagonal_le (g : SmoothRiemannianMetric I M) :
       rw [Finset.eq_empty_iff_forall_notMem]
       intro i hi
       rw [mem_eigenSubLevel (I := I) (M := M) g Λ i] at hi
-      have hlam_nn : 0 ≤ TensorEigenIdx.lambda (I := I) (M := M) i :=
+      have hlam_nn : 0 ≤ Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i :=
         DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.tensor_lambda_nonneg
           (I := I) (M := M) i
       linarith
@@ -352,7 +352,7 @@ theorem eigenProjector_diagonal_le (g : SmoothRiemannianMetric I M) :
 
 omit [BoundarylessManifold I M] in
 private theorem eigenSmooth_toL2_norm_eq_one (g : SmoothRiemannianMetric I M)
-    (i : TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
     ‖(eigenSmooth (I := I) (M := M) g i : TensorL2 0 2 g)‖ = 1 := by
   have : CompleteSpace E := FiniteDimensional.complete ℝ E
   set b :=
@@ -370,7 +370,7 @@ private theorem eigenSmooth_toL2_norm_eq_one (g : SmoothRiemannianMetric I M)
 omit [BoundarylessManifold I M] in
 private theorem integral_riemannianFiberNormSq_eigenSmooth_eq_one
     (g : SmoothRiemannianMetric I M)
-    (i : TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
     ∫ x, riemannianFiberNormSq (I := I) (M := M) g 0 2 x
         ((eigenSmooth (I := I) (M := M) g i).toSection x)
       ∂riemannianVolumeMeasure I M g = 1 := by
@@ -390,8 +390,8 @@ private theorem integral_riemannianFiberNormSq_eigenSmooth_eq_one
 
 theorem eigenProjector_card_le_mercer (g : SmoothRiemannianMetric I M) :
     ∃ K : ℝ, 0 < K ∧ ∀ Λ : ℝ,
-      (Nat.card {i : TensorEigenIdx (I := I) (M := M) g 0 2 |
-        1 + TensorEigenIdx.lambda (I := I) (M := M) i < Λ} : ℝ) ≤
+      (Nat.card {i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 |
+        1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i < Λ} : ℝ) ≤
         K * (1 + Λ) ^ ((mercerSobolevExp (E := E) : ℕ) : ℝ) := by
   have : CompleteSpace E := FiniteDimensional.complete ℝ E
   have : IsFiniteMeasure (riemannianVolumeMeasure I M g) :=
@@ -401,10 +401,10 @@ theorem eigenProjector_card_le_mercer (g : SmoothRiemannianMetric I M) :
   have hvol_nonneg : 0 ≤ vol := ENNReal.toReal_nonneg
   refine ⟨C * vol + 1, by positivity, fun Λ => ?_⟩
   set F := eigenSubLevel (I := I) (M := M) g Λ with hF_def
-  have hcard : (Nat.card {i : TensorEigenIdx (I := I) (M := M) g 0 2 |
-        1 + TensorEigenIdx.lambda (I := I) (M := M) i < Λ} : ℝ) = (F.card : ℝ) := by
-    have hset : {i : TensorEigenIdx (I := I) (M := M) g 0 2 |
-        1 + TensorEigenIdx.lambda (I := I) (M := M) i < Λ} = (F : Set _) := by
+  have hcard : (Nat.card {i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 |
+        1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i < Λ} : ℝ) = (F.card : ℝ) := by
+    have hset : {i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 |
+        1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i < Λ} = (F : Set _) := by
       ext i
       rw [Set.mem_ofPred_eq, Finset.mem_coe,
         mem_eigenSubLevel (I := I) (M := M) g Λ i]

@@ -20,13 +20,13 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-  [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+  [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {x : M}
 
 theorem fineMarginGood_of_cap {η η' C1 C2 C1' C2' m : ℝ} (hη : 13000 * η ≤ η')
     (hη' : η' < 1 / 11) (hC1 : C1 + Real.sqrt C2 ≤ C1') (hC2 : 1200 * C2 ≤ C2')
     (hm : m ≤ 1 / (10 * C1 * Real.sqrt C2)) (W : SpatialCanonicalWitness g η C1 C2 x)
-    (hW : W.capTubeHasNeckChart η) (hcap : ∃ c d, W.alternative = .cap c d) :
+    (hW : W.capTubeHasNeckChart η) (hcap : ∃ c d, W.alternative = SpatialCanonicalAlternative.cap c d) :
     ∃ W' : SpatialCanonicalWitness g η' C1' C2' x, W'.capTubeHasNeckChart η' ∧ W'.HasMargins m := by
   obtain ⟨W₁, hW₁, hM₁, -⟩ := exists_hasMargins_of_cap hη hη' W hW hcap hm
   exact ⟨W₁.enlargeConstants hC1 hC2, hW₁.enlarge_constants hC1 hC2, hM₁.enlarge_constants hC1 hC2⟩

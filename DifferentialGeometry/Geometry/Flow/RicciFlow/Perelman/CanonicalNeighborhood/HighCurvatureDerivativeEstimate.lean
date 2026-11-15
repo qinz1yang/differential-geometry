@@ -29,17 +29,17 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 def HighCurvatureDerivativePullbackCore (a b : ℕ) (eta : ℝ) : Prop :=
   ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-    [T2Space (TangentBundle ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+    [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (_ : IsSolutionOn S) (_ : TangentOrientationSection M),
     ∃ Q0 : ℝ, 0 < Q0 ∧ ∀ x t, t ∈ Set.Ioo 0 T → Q0 ≤ S.scalar t x →
-      ∀ y ∈ riemannianBallOf (I := ThreeSpaceModel) (S.base.metric t) x
+      ∀ y ∈ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x
           (eta / Real.sqrt (S.scalar t x)),
         0 < S.scalar t y ∧
-          ∃ (kappa : ℝ) (P : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval),
-            IsAncientKappaSolution (I := ThreeSpaceModel) kappa P ∧
-              PointedFlowScalarAtBase (I := ThreeSpaceModel) P 1 ∧
+          ∃ (kappa : ℝ) (P : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval),
+            IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa P ∧
+              PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) P 1 ∧
               mixedCurvatureNorm S a b t y ≤
                 Real.rpow (S.scalar t y) (1 + (a : ℝ) / 2 + b) *
                   mixedCurvatureNorm P.S a b 0 P.basepoint
@@ -72,13 +72,13 @@ theorem high_curvature_derivatives_of_derivativePullback_modelBound (a b : ℕ) 
     (hpb : HighCurvatureDerivativePullback.{u} a b eta) :
     ∃ C eta : ℝ, 0 < C ∧ 0 < eta ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-        [T2Space (TangentBundle ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
-        (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+        [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
+        (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
         (_hS : IsSolutionOn S) (_o : TangentOrientationSection M),
         ∃ Q0 : ℝ, 0 < Q0 ∧ ∀ J : MixedCurvatureJet S, ∀ x t,
           t ∈ Set.Ioo 0 T → Q0 ≤ S.scalar t x →
-          ∀ y ∈ riemannianBallOf (I := ThreeSpaceModel) (S.base.metric t) x
+          ∀ y ∈ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x
               (eta / Real.sqrt (S.scalar t x)),
             0 < S.scalar t y ∧ J.norm a b t y ≤
               C * Real.rpow (S.scalar t y) (1 + (a : ℝ) / 2 + b) := by
@@ -100,20 +100,20 @@ theorem highCurvatureModelReduction_of_derivativePullback (a b : ℕ) {C eta : �
 section Vacuity
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
   {D : RealTimeInterval}
 
 theorem derivativePullback_inner_of_nonpositive_scalar {a b : ℕ} {eta : ℝ}
     (_heta : 0 < eta)
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
     (hneg : ∀ t ∈ D.regular, ∀ x : M, S.scalar t x ≤ 0) :
     ∃ Q0 : ℝ, 0 < Q0 ∧ ∀ x t, t ∈ D.regular → Q0 ≤ S.scalar t x →
-      ∀ y ∈ riemannianBallOf (I := ThreeSpaceModel) (S.base.metric t) x
+      ∀ y ∈ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x
           (eta / Real.sqrt (S.scalar t x)),
         0 < S.scalar t y ∧
-          ∃ (kappa : ℝ) (P : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval),
-            IsAncientKappaSolution (I := ThreeSpaceModel) kappa P ∧
-              PointedFlowScalarAtBase (I := ThreeSpaceModel) P 1 ∧
+          ∃ (kappa : ℝ) (P : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval),
+            IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa P ∧
+              PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) P 1 ∧
               mixedCurvatureNorm S a b t y ≤
                 Real.rpow (S.scalar t y) (1 + (a : ℝ) / 2 + b) *
                   mixedCurvatureNorm P.S a b 0 P.basepoint := by

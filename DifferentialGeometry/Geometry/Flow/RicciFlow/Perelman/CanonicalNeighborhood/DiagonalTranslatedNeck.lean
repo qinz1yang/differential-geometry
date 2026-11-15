@@ -27,18 +27,18 @@ open KappaSolutions
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
+omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
 theorem _root_.DifferentialGeometry.Geometry.Neck.exists_partialDiffeomorph_diagonal_projection_translate
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, ThreeSpaceModel⟯ M) (a : ℝ) :
-    ∃ e : PartialDiffeomorph Neck.CylinderModel ThreeSpaceModel Cylinder M ∞,
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ M) (a : ℝ) :
+    ∃ e : PartialDiffeomorph Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Neck.Cylinder M ∞,
       e.source = univ ×ˢ Ioi (-a) ∧
-      e.target = (fun z : Cylinder => d (cylinderDiagonalQuotientMap (z.1, z.2 + a))) ''
+      e.target = (fun z : Neck.Cylinder => d (cylinderDiagonalQuotientMap (z.1, z.2 + a))) ''
         (univ ×ˢ Ioi (-a)) ∧
-      ∀ z : Cylinder, e z = d (cylinderDiagonalQuotientMap (z.1, z.2 + a)) := by
-  let j : Cylinder → M := (d ∘ cylinderDiagonalQuotientMap) ∘ cylinderLineTranslation a
-  have hj : IsLocalDiffeomorph Neck.CylinderModel ThreeSpaceModel ∞ j :=
+      ∀ z : Neck.Cylinder, e z = d (cylinderDiagonalQuotientMap (z.1, z.2 + a)) := by
+  let j : Neck.Cylinder → M := (d ∘ cylinderDiagonalQuotientMap) ∘ cylinderLineTranslation a
+  have hj : IsLocalDiffeomorph Neck.CylinderModel Topology.Manifold.ThreeSpaceModel ∞ j :=
     isLocalDiffeomorph_comp
       (isLocalDiffeomorph_comp d.isLocalDiffeomorph cylinderDiagonalQuotientMap_isLocalDiffeomorph)
       (cylinderLineTranslation a).isLocalDiffeomorph
@@ -60,12 +60,12 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_partialDiffeomorph_diag
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem _root_.DifferentialGeometry.Geometry.Neck.localPullMetric_diagonal_projection_translate
-    (g : SmoothRiemannianMetric ThreeSpaceModel M)
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, ThreeSpaceModel⟯ M)
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ M)
     (a t : ℝ) (ht : t < 1)
     (hmetric : localPullMetric (Diffeomorph.pullbackMetricCross g d) cylinderDiagonalQuotientMap
       cylinderDiagonalQuotientMap_isLocalDiffeomorph = Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht) :
-    let j : Cylinder → M := (d ∘ cylinderDiagonalQuotientMap) ∘ cylinderLineTranslation a
+    let j : Neck.Cylinder → M := (d ∘ cylinderDiagonalQuotientMap) ∘ cylinderLineTranslation a
     let hj := isLocalDiffeomorph_comp
       (isLocalDiffeomorph_comp d.isLocalDiffeomorph cylinderDiagonalQuotientMap_isLocalDiffeomorph)
       (cylinderLineTranslation a).isLocalDiffeomorph
@@ -88,8 +88,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.localPullMetric_diagonal_proje
 
 omit [SigmaCompactSpace M] in
 theorem exists_strongNeck_diagonal_projection_translate
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) ancientTimeInterval)
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, ThreeSpaceModel⟯ M)
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) ancientTimeInterval)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
       localPullMetric (Diffeomorph.pullbackMetricCross (S.base.metric t) d) cylinderDiagonalQuotientMap
         cylinderDiagonalQuotientMap_isLocalDiffeomorph =
@@ -98,8 +98,8 @@ theorem exists_strongNeck_diagonal_projection_translate
     (p : Sphere 2) (a : ℝ) (ha : eps⁻¹ ≤ a) :
     ∃ nk : StrongNeck S eps (d (cylinderDiagonalQuotientMap (p, a))) 0,
       nk.center = p ∧ nk.map.source = univ ×ˢ Ioi (-a) ∧
-      ∀ z : Cylinder, nk.map z = d (cylinderDiagonalQuotientMap (z.1, z.2 + a)) := by
-  let j : Cylinder → M := (d ∘ cylinderDiagonalQuotientMap) ∘ cylinderLineTranslation a
+      ∀ z : Neck.Cylinder, nk.map z = d (cylinderDiagonalQuotientMap (z.1, z.2 + a)) := by
+  let j : Neck.Cylinder → M := (d ∘ cylinderDiagonalQuotientMap) ∘ cylinderLineTranslation a
   let hj := isLocalDiffeomorph_comp
     (isLocalDiffeomorph_comp d.isLocalDiffeomorph cylinderDiagonalQuotientMap_isLocalDiffeomorph)
     (cylinderLineTranslation a).isLocalDiffeomorph
@@ -114,7 +114,7 @@ theorem exists_strongNeck_diagonal_projection_translate
     simpa only [j, Function.comp_apply, cylinderLineTranslation_apply, zero_add] using hh.symm
   have hQ : 0 < S.scalar 0 (d (cylinderDiagonalQuotientMap (p, a))) := by rw [hscalar]; norm_num
   obtain ⟨e, he_source, _he_target, he⟩ := DifferentialGeometry.Geometry.Neck.exists_partialDiffeomorph_diagonal_projection_translate d a
-  have hmap : (e : Cylinder → M) = j := funext he
+  have hmap : (e : Neck.Cylinder → M) = j := funext he
   let C : Neck.CylinderReference := {
     metric := fun t => localPullMetric (S.base.metric t) j hj
     inner_eq := fun t ht y v w => by

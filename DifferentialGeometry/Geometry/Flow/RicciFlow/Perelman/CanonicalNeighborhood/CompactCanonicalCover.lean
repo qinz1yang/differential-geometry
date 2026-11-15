@@ -20,8 +20,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
   {eps C1 C2 t : ℝ}
 
 variable {epsc : ℝ} {x : M}
@@ -31,10 +31,10 @@ private theorem CanonicalWitness.exists_cap_core_with_spatial_neck_frontier
     (hchart : witness.capTubeHasNeckChart eps)
     (cap : LocalCap S epsc x t witness.domain.carrier)
     (hdepth : ∀ z ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t x) ≤ metricDistance (S.base.metric t) x z)
+      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x z)
     (htag : witness.alternative = CanonicalAlternative.cap cap hdepth) :
-    ∃ (V : CompactDomain M) (v : M) (neck : SpatialNeck (S.base.metric t) eps v),
-      Nonempty (CapCore V.carrier) ∧
+    ∃ (V : Geometry.Neck.CompactDomain M) (v : M) (neck : Geometry.Neck.SpatialNeck (S.base.metric t) eps v),
+      Nonempty (Geometry.Neck.CapCore V.carrier) ∧
       V.carrier = cap.core.carrier ∪ cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) (1 / 2)) ∧
       x ∈ interior V.carrier ∧ V.carrier ⊆ witness.domain.carrier ∧
       frontier V.carrier = range (fun q : Sphere 2 => neck.map (q, 1 / 2)) ∧
@@ -43,7 +43,7 @@ private theorem CanonicalWitness.exists_cap_core_with_spatial_neck_frontier
   obtain ⟨v, nk, hmap⟩ := hchart cap hdepth htag
   obtain ⟨V, hV, hxV, hVU, hVfront⟩ :=
     cap.exists_truncated_compactDomain (by norm_num : (1 / 2 : ℝ) ∈ Ioo 0 1)
-  have hmodel : Nonempty (CapCore V.carrier) := by
+  have hmodel : Nonempty (Geometry.Neck.CapCore V.carrier) := by
     rw [hV]
     exact cap.nonempty_capCore_truncated_core (by norm_num : (1 / 2 : ℝ) ∈ Icc 0 1)
   refine ⟨V, v, nk.toSpatialNeck, hmodel, hV, hxV, hVU, ?_, ?_, ?_⟩
@@ -65,11 +65,11 @@ theorem CanonicalWitness.spatial_cap_or_whole_of_not_spatial_neck
     [PreconnectedSpace M] {x : M}
     (W : CanonicalWitness S eps C1 C2 x t)
     (hchart : W.capTubeHasNeckChart eps)
-    (hx : ¬ Nonempty (SpatialNeck (S.base.metric t) eps x)) :
-    Nonempty (PositiveComponent (M := M) univ) ∨
+    (hx : ¬ Nonempty (Geometry.Neck.SpatialNeck (S.base.metric t) eps x)) :
+    Nonempty (Geometry.Neck.PositiveComponent (M := M) univ) ∨
       (∃ z : M, Nonempty (RoundComponent S eps z t univ)) ∨
-      ∃ (K : CompactDomain M) (v : M) (nk : SpatialNeck (S.base.metric t) eps v) (a : ℝ),
-        0 < metricScalarAt (S.base.metric t) x ∧ Nonempty (CapCore K.carrier) ∧ |a| ≤ 4 ∧
+      ∃ (K : Geometry.Neck.CompactDomain M) (v : M) (nk : Geometry.Neck.SpatialNeck (S.base.metric t) eps v) (a : ℝ),
+        0 < metricScalarAt (S.base.metric t) x ∧ Nonempty (Geometry.Neck.CapCore K.carrier) ∧ |a| ≤ 4 ∧
         frontier K.carrier = range (fun q : Sphere 2 => nk.map (q, a)) ∧
         riemannianBallOf (S.base.metric t) x
           (1000 / Real.sqrt (metricScalarAt (S.base.metric t) x)) ⊆ interior K.carrier := by
@@ -102,22 +102,22 @@ theorem CanonicalWitness.spatial_cap_or_whole_of_not_spatial_neck
 theorem exists_compact_canonical_neck_cap_cover_alternatives_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [PreconnectedSpace M]
-        {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := M) D) (C1 C2 t : ℝ)
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [PreconnectedSpace M]
+        {D : RealTimeInterval} (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D) (C1 C2 t : ℝ)
         (W : ∀ x : M, CanonicalWitness S eps C1 C2 x t),
         (∀ x, (W x).capTubeHasNeckChart eps) →
-        (∀ x : M, Nonempty (SpatialNeck (S.base.metric t) eps x)) ∨
-          Nonempty (PositiveComponent (M := M) univ) ∨
+        (∀ x : M, Nonempty (Geometry.Neck.SpatialNeck (S.base.metric t) eps x)) ∨
+          Nonempty (Geometry.Neck.PositiveComponent (M := M) univ) ∨
           (∃ x : M, Nonempty (RoundComponent S eps x t univ)) ∨
-          ∃ (K L : Set M) (p : M) (neck : SpatialNeck (S.base.metric t) eps p) (level : ℝ),
-            Nonempty (CapCore K) ∧ Nonempty (CapCore L) ∧ |level| ≤ 4 ∧
+          ∃ (K L : Set M) (p : M) (neck : Geometry.Neck.SpatialNeck (S.base.metric t) eps p) (level : ℝ),
+            Nonempty (Geometry.Neck.CapCore K) ∧ Nonempty (Geometry.Neck.CapCore L) ∧ |level| ≤ 4 ∧
             frontier K = range (fun q : Sphere 2 => neck.map (q, level)) ∧
             L ∩ K = frontier K ∧ frontier L = frontier K ∧ K ∪ L = univ := by
   obtain ⟨eta, heta, hcover⟩ := _root_.DifferentialGeometry.Geometry.Neck.exists_compact_spatial_neck_cap_cover_alternatives_tolerance.{u}
   refine ⟨eta, heta, ?_⟩
   intro eps heps M _ _ _ _ _ _ D S C1 C2 t W hchart
   classical
-  by_cases hpositive : Nonempty (PositiveComponent (M := M) univ)
+  by_cases hpositive : Nonempty (Geometry.Neck.PositiveComponent (M := M) univ)
   · exact Or.inr (Or.inl hpositive)
   by_cases hround : ∃ x : M, Nonempty (RoundComponent S eps x t univ)
   · exact Or.inr (Or.inr (Or.inl hround))
@@ -127,10 +127,10 @@ theorem exists_compact_canonical_neck_cap_cover_alternatives_tolerance :
   · exact Or.inl hn
   · exact Or.inr (Or.inr (Or.inr hc))
 
-omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
+omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
 private theorem positive_component_restrictOpen
-    {U : TopologicalSpace.Opens M} (c : PositiveComponent (M := M) (U : Set M)) :
-    Nonempty (PositiveComponent (M := U) Set.univ) := by
+    {U : TopologicalSpace.Opens M} (c : Geometry.Neck.PositiveComponent (M := M) (U : Set M)) :
+    Nonempty (Geometry.Neck.PositiveComponent (M := U) Set.univ) := by
   have hU : Nonempty U := by
     cases c with
     | sphere F hsrc htgt =>
@@ -149,7 +149,7 @@ private theorem positive_component_restrictOpen
       change F (pr.quotient z) ∈ (U : Set M)
       rw [← htgt]
       exact F.map_source (hsrc.symm ▸ mem_univ _)
-  let e := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeSpaceModel) U hU
+  let e := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := Topology.Manifold.ThreeSpaceModel) U hU
   have hetarget : e.target = (U : Set M) := U.openPartialHomeomorphSubtypeCoe_target hU
   have hesource : e.source = Set.univ := rfl
   have himage : e.symm '' (U : Set M) = (Set.univ : Set U) := by
@@ -163,7 +163,7 @@ private theorem positive_component_restrictOpen
       exact e.symm_apply_apply (hesource.symm ▸ mem_univ y)
   cases c with
   | sphere F hsrc htgt =>
-    refine ⟨PositiveComponent.sphere (F.trans e.symm) ?_ ?_⟩
+    refine ⟨Geometry.Neck.PositiveComponent.sphere (F.trans e.symm) ?_ ?_⟩
     · rw [PartialDiffeomorph.trans_source, hsrc, univ_inter]
       apply Set.eq_univ_of_forall
       intro z
@@ -175,7 +175,7 @@ private theorem positive_component_restrictOpen
       change e.symm '' (e.target ∩ F.target) = _
       rw [hetarget, htgt, inter_self, himage]
   | projective Z pr F hsrc htgt =>
-    refine ⟨PositiveComponent.projective Z pr (F.trans e.symm) ?_ ?_⟩
+    refine ⟨Geometry.Neck.PositiveComponent.projective Z pr (F.trans e.symm) ?_ ?_⟩
     · rw [PartialDiffeomorph.trans_source, hsrc, univ_inter]
       apply Set.eq_univ_of_forall
       intro z
@@ -197,7 +197,7 @@ private def roundComponentRestrictOpen
   letI := R.t2
   letI := R.compact
   letI := R.connected
-  let i := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeSpaceModel) U ⟨x⟩
+  let i := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := Topology.Manifold.ThreeSpaceModel) U ⟨x⟩
   have hitarget : i.target = (U : Set M) := U.openPartialHomeomorphSubtypeCoe_target ⟨x⟩
   have hmap (z : R.Z) : R.map z ∈ U := by
     change (R.map z : M) ∈ (U : Set M)
@@ -220,13 +220,13 @@ private def roundComponentRestrictOpen
     apply i.right_inv'
     rw [hitarget]
     exact hmap z
-  have hdf (z : R.Z) : mfderiv ThreeSpaceModel ThreeSpaceModel F z = mfderiv ThreeSpaceModel ThreeSpaceModel R.map z := by
+  have hdf (z : R.Z) : mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F z = mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel R.map z := by
     have heq : (fun y => (F y : M)) = (R.map : R.Z → M) := funext hval
     rw [← DifferentialGeometry.mfderiv_subtypeVal_comp, heq]
   have hscalar : (solutionOnRestrictOpen S U).scalar t x = S.scalar t (x : M) :=
     scalar_restrictOpen S U t x
   have hQ : 0 < (solutionOnRestrictOpen S U).scalar t x := hscalar.symm ▸ R.Q_pos
-  have hinner (z : R.Z) (v w : TangentSpace ThreeSpaceModel (F z)) :
+  have hinner (z : R.Z) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel (F z)) :
       ((solutionOnRestrictOpen S U).base.metric t).inner (F z) v w =
         (S.base.metric t).inner (R.map z) v w := by
     change ((S.base.metric t).restrictOpen U).inner (F z) v w = _
@@ -275,10 +275,10 @@ private theorem CanonicalWitness.exists_cap_core_on_connectedComponent
     (hchart : W.capTubeHasNeckChart eps)
     (cap : LocalCap S eps (xU : M) t W.domain.carrier)
     (hdepth : ∀ z ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t (xU : M)) ≤ metricDistance (S.base.metric t) (xU : M) z)
+      10000 / Real.sqrt (S.scalar t (xU : M)) ≤ Geometry.Metric.metricDistance (S.base.metric t) (xU : M) z)
     (htag : W.alternative = CanonicalAlternative.cap cap hdepth) :
-    ∃ (K : CompactDomain U) (v : U) (nk : SpatialNeck ((S.base.metric t).restrictOpen U) eps v),
-      Nonempty (CapCore K.carrier) ∧
+    ∃ (K : Geometry.Neck.CompactDomain U) (v : U) (nk : Geometry.Neck.SpatialNeck ((S.base.metric t).restrictOpen U) eps v),
+      Nonempty (Geometry.Neck.CapCore K.carrier) ∧
       Subtype.val '' K.carrier = cap.core.carrier ∪ cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) (1 / 2)) ∧
       frontier K.carrier = range (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
       (∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, (nk.map z : M) = cap.tubeMap z) ∧
@@ -342,11 +342,11 @@ theorem CanonicalWitness.spatial_cap_or_whole_on_connectedComponent_of_not_spati
     (hU : (U : Set M) = connectedComponent (xU : M))
     (W : CanonicalWitness S eps C1 C2 (xU : M) t)
     (hchart : W.capTubeHasNeckChart eps)
-    (hx : ¬ Nonempty (SpatialNeck ((S.base.metric t).restrictOpen U) eps xU)) :
-    Nonempty (PositiveComponent (M := U) univ) ∨
+    (hx : ¬ Nonempty (Geometry.Neck.SpatialNeck ((S.base.metric t).restrictOpen U) eps xU)) :
+    Nonempty (Geometry.Neck.PositiveComponent (M := U) univ) ∨
       (∃ z : U, Nonempty (RoundComponent (solutionOnRestrictOpen S U) eps z t univ)) ∨
-      ∃ (K : CompactDomain U) (v : U) (nk : SpatialNeck ((S.base.metric t).restrictOpen U) eps v) (a : ℝ),
-        0 < metricScalarAt ((S.base.metric t).restrictOpen U) xU ∧ Nonempty (CapCore K.carrier) ∧
+      ∃ (K : Geometry.Neck.CompactDomain U) (v : U) (nk : Geometry.Neck.SpatialNeck ((S.base.metric t).restrictOpen U) eps v) (a : ℝ),
+        0 < metricScalarAt ((S.base.metric t).restrictOpen U) xU ∧ Nonempty (Geometry.Neck.CapCore K.carrier) ∧
         |a| ≤ 4 ∧ frontier K.carrier = range (fun q : Sphere 2 => nk.map (q, a)) ∧
         riemannianBallOf ((S.base.metric t).restrictOpen U) xU
           (1000 / Real.sqrt (metricScalarAt ((S.base.metric t).restrictOpen U) xU)) ⊆

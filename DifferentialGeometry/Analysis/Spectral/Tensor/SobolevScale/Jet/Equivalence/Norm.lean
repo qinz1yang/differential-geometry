@@ -167,7 +167,7 @@ private theorem tensorL2Inner_eq_tsum_tensorL2Coeff_cross
     (g₀ : SmoothRiemannianMetric I M)
     (A B : SmoothCcTensor g₀ 0 2) :
     tensorL2Inner (I := I) (M := M) g₀ 0 2 A.toFun B.toFun =
-      ∑' i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+      ∑' i : Parabolic.TensorSpectral.TensorEigenIdx
           (I := I) (M := M) g₀ 0 2,
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
@@ -195,7 +195,7 @@ private theorem covGrad_rawConnLapIter_l2NormSq_eq_tsum
     (g₀ : SmoothRiemannianMetric I M) (i : ℕ) (S : SmoothCcTensor g₀ 0 2) :
     ‖covGrad (I := I) (M := M) g₀ 0 2
         (rawTensorConnLapIter (I := I) g₀ 0 2 i S)‖ ^ 2 =
-      ∑' m : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+      ∑' m : Parabolic.TensorSpectral.TensorEigenIdx
           (I := I) (M := M) g₀ 0 2,
         (TensorEigenIdx.lambda (I := I) (M := M) m) ^ (2 * i + 1) *
           (tensorL2Coeff (I := I) (M := M)
@@ -235,7 +235,7 @@ private theorem covGrad_rawConnLapIter_l2NormSq_eq_tsum
 private theorem rawConnLapIter_l2NormSq_eq_tsum
     (g₀ : SmoothRiemannianMetric I M) (t : ℕ) (S : SmoothCcTensor g₀ 0 2) :
     ‖SmoothCcTensor.toL2 (rawTensorConnLapIter (I := I) g₀ 0 2 t S)‖ ^ 2 =
-      ∑' m : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+      ∑' m : Parabolic.TensorSpectral.TensorEigenIdx
           (I := I) (M := M) g₀ 0 2,
         (TensorEigenIdx.lambda (I := I) (M := M) m) ^ (2 * t) *
           (tensorL2Coeff (I := I) (M := M)
@@ -255,7 +255,7 @@ private theorem exists_spectralModeTsum_le_iteratedCovGrad_sum_sq
     (g₀ : SmoothRiemannianMetric I M) (j : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ S : SmoothCcTensor g₀ 0 2,
-        ∑' m : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+        ∑' m : Parabolic.TensorSpectral.TensorEigenIdx
             (I := I) (M := M) g₀ 0 2,
           (TensorEigenIdx.lambda (I := I) (M := M) m) ^ j *
             (tensorL2Coeff (I := I) (M := M)

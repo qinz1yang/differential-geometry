@@ -33,7 +33,7 @@ variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 theorem exists_discardedCap_model_collar_of_projective_cap_cover
     {Z : Type*} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
     [IsManifold ThreeModel ∞ Z] [T2Space Z] [CompactSpace Z]
-    (pr : Perelman.CanonicalNeighborhood.FiniteHorn.ProjectivePresentation Z)
+    (pr : Geometry.Neck.ProjectivePresentation Z)
     (component : ConnectedComponents D.Carrier)
     (b : PartialDiffeomorph ThreeModel ThreeModel ThreeSpace Z ∞)
     (F : PartialDiffeomorph ThreeModel ThreeModel Z

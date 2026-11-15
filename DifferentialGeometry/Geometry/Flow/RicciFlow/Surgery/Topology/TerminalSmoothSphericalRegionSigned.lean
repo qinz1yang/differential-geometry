@@ -31,7 +31,7 @@ theorem TerminalLimitMetric.exists_smoothSphericalRegion_terminal_component_with
         ∀ (A : ℝ) (y : G.terminalRegularOpen), 0 < A → q < 4 * C2 * A →
           metricScalarAt L.metric y ≤ A → ¬ IsCompact (connectedComponent y) →
           ∃ (ι : Type u) (v : ι → G.terminalRegularOpen)
-            (neck : ∀ i, SpatialNeck L.metric δ (v i)) (level : ι → ℝ)
+            (neck : ∀ i, Geometry.Neck.SpatialNeck L.metric δ (v i)) (level : ι → ℝ)
             (b : Finset ι) (C : Set G.terminalRegularOpen)
             (S : SmoothSphericalRegion P) (label : {i // i ∈ b} ≃ S.Boundary),
             b.Nonempty ∧ IsConnected (interior C) ∧
@@ -42,8 +42,8 @@ theorem TerminalLimitMetric.exists_smoothSphericalRegion_terminal_component_with
             (∀ x ∈ frontier C, 2 * A < metricScalarAt L.metric x) ∧
             (∀ i z, (S.sphere (label i) z).val = ((neck i.val).map (z, level i.val)).val) ∧
             ∀ i ∈ b, |level i| ≤ 3 ∧
-              IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
-              (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Cylinder),
+              IsSmoothEmbedding SphereModel Topology.Manifold.ThreeSpaceModel ∞ (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
+              (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Geometry.Neck.Cylinder),
                 2 * A < metricScalarAt L.metric ((neck i).map z) ∧
                   metricScalarAt L.metric ((neck i).map z) ≤ 8 * C2^2 * A) ∧
               (neck i).cylindricalChart.metricCloseOn L.metric δ

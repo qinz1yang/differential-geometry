@@ -42,7 +42,7 @@ theorem TerminalLimit.exists_uniform_pathConnected_ball_complement
       apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
         L.space.metric x (by simp [ThreeSpace])).mpr
       intro v w
-      have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := ThreeSpaceModel) v w w v := by
+      have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := Topology.Manifold.ThreeSpaceModel) v w w v := by
         funext i
         fin_cases i <;> simp [vec4]
       simpa only [zero_mul, metricRm04StandardAt_apply, hvec] using
@@ -86,9 +86,9 @@ theorem exists_uniform_scalar_bound_outside_terminal_ball (kappa : ℝ) :
           ∃ R C : ℝ, 0 < R ∧ 0 < C ∧
             ∀ (J : RealTimeInterval) (B : BackwardExtension L J) s, s ∈ J.carrier →
               (∀ x y : L.space.M,
-                metricDistance L.space.metric x y ≤ metricDistance (B.solution.base.metric s) x y ∧
-                metricDistance (B.solution.base.metric s) x y ≤ metricDistance L.space.metric x y + A) →
-              ∀ y : L.space.M, R < metricDistance L.space.metric p y →
+                Geometry.Metric.metricDistance L.space.metric x y ≤ Geometry.Metric.metricDistance (B.solution.base.metric s) x y ∧
+                Geometry.Metric.metricDistance (B.solution.base.metric s) x y ≤ Geometry.Metric.metricDistance L.space.metric x y + A) →
+              ∀ y : L.space.M, R < Geometry.Metric.metricDistance L.space.metric p y →
                 B.solution.scalar s y ≤ C := by
   obtain ⟨eta0, heta0, hsep⟩ := Geometry.Neck.exists_far_spatialNeck_unbounded_separated_component_of_nonnegative.{u}
   let alpha := min (eta0 / 4) (1 / 64)
@@ -107,7 +107,7 @@ theorem exists_uniform_scalar_bound_outside_terminal_ball (kappa : ℝ) :
   let _ : EMetricSpace L.space.M := L.space.emetricSpace
   have hfinite (x y : L.space.M) : edist x y ≠ ⊤ := riemannianEDistOf_ne_top L.space.metric x y
   let _ : MetricSpace L.space.M := EMetricSpace.toMetricSpace hfinite
-  have hdist (x y : L.space.M) : dist x y = metricDistance L.space.metric x y := rfl
+  have hdist (x y : L.space.M) : dist x y = Geometry.Metric.metricDistance L.space.metric x y := rfl
   obtain ⟨r, hr, hball⟩ := L.exists_uniform_pathConnected_ball_complement
   have hcomplete0 : RiemannianMetricComplete L.space.metric := ⟨L.complete.complete⟩
   have hsec0 := sectional_nonnegative_of_secLower_zero L.space.metric L.nonnegative
@@ -131,17 +131,17 @@ theorem exists_uniform_scalar_bound_outside_terminal_ball (kappa : ℝ) :
     ((le_max_left _ _).trans (le_max_right _ _)).trans_lt hqbig
   have hqscale : (Cd / r) ^ 2 < B.solution.scalar s y :=
     ((le_max_right _ _).trans (le_max_right _ _)).trans_lt hqbig
-  have hyrn : Rn < metricDistance L.space.metric p y := by
+  have hyrn : Rn < Geometry.Metric.metricDistance L.space.metric p y := by
     dsimp [R] at hy
     linarith only [hy, le_max_left Rn (max Rs r)]
-  have hyrs : Rs < metricDistance L.space.metric p y := by
+  have hyrs : Rs < Geometry.Metric.metricDistance L.space.metric p y := by
     dsimp [R] at hy
     linarith only [hy, (le_max_left Rs r).trans (le_max_right Rn (max Rs r))]
-  have hyr : r < metricDistance L.space.metric p y := by
+  have hyr : r < Geometry.Metric.metricDistance L.space.metric p y := by
     dsimp [R] at hy
     linarith only [hy, (le_max_right Rs r).trans (le_max_right Rn (max Rs r))]
   have habs : ∀ x z : L.space.M,
-      |metricDistance (B.solution.base.metric s) x z - metricDistance L.space.metric x z| ≤ A := by
+      |Geometry.Metric.metricDistance (B.solution.base.metric s) x z - Geometry.Metric.metricDistance L.space.metric x z| ≤ A := by
     intro x z
     rw [abs_of_nonneg (sub_nonneg.mpr (herror x z).1)]
     linarith only [(herror x z).2]
@@ -171,18 +171,18 @@ theorem exists_uniform_scalar_bound_outside_terminal_ball (kappa : ℝ) :
   have hp : p ∈ (riemannianBallOf L.space.metric y r)ᶜ := by
     intro hmem
     have hsmall := ENNReal.toReal_lt_of_lt_ofReal hmem
-    change metricDistance L.space.metric y p < r at hsmall
-    rw [show metricDistance L.space.metric y p = metricDistance L.space.metric p y from
-      by simp only [metricDistance, riemannianEDistOf_comm]] at hsmall
+    change Geometry.Metric.metricDistance L.space.metric y p < r at hsmall
+    rw [show Geometry.Metric.metricDistance L.space.metric y p = Geometry.Metric.metricDistance L.space.metric p y from
+      by simp only [Geometry.Metric.metricDistance, riemannianEDistOf_comm]] at hsmall
     exact lt_asymm hyr hsmall
   have hcomplete : RiemannianMetricComplete (B.solution.base.metric s) := ⟨(B.complete s hs).complete⟩
   have hsec := sectional_nonnegative_of_secLower_zero (B.solution.base.metric s) (B.nonnegative s hs)
   obtain ⟨z, hzfar, hzcomp⟩ := hseparate (B.solution.base.metric s) hcomplete hsec
-    (2 * alpha) y nk htol habs hyrs hqCs (metricDistance L.space.metric p y + r)
+    (2 * alpha) y nk htol habs hyrs hqCs (Geometry.Metric.metricDistance L.space.metric p y + r)
   have hz : z ∈ (riemannianBallOf L.space.metric y r)ᶜ := by
     intro hmem
     have hsmall := ENNReal.toReal_lt_of_lt_ofReal hmem
-    change metricDistance L.space.metric y z < r at hsmall
+    change Geometry.Metric.metricDistance L.space.metric y z < r at hsmall
     have htri := dist_triangle p y z
     rw [hdist, hdist, hdist] at htri
     linarith only [hsmall, htri, hzfar]

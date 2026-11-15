@@ -87,11 +87,11 @@ theorem cylinder_metric_zero_eq_round (C : CylinderReference) :
 theorem exists_pos_le_spatialNeck_normalized_ball_volume {ρ : ℝ} (hρ : 0 < ρ) :
     ∃ v : ℝ, 0 < v ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M],
-        ∀ {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M],
+        ∀ {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {p : M}
           (nk : SpatialNeck g eps p) (z : Cylinder),
           |z.2| + ρ < eps⁻¹ →
-          ENNReal.ofReal v ≤ riemannianVolumeMeasure ThreeSpaceModel M
+          ENNReal.ofReal v ≤ riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M
             (scaleMetric (metricScalarAt g p) nk.Q_pos g)
             (riemannianBallOf (scaleMetric (metricScalarAt g p) nk.Q_pos g) (nk.map z) ρ) := by
   obtain ⟨v, hv, hvol⟩ := Geometry.Measure.exists_pos_le_riemannianVolumeMeasure_roundCylinder_ball
@@ -110,7 +110,7 @@ theorem exists_pos_le_spatialNeck_normalized_ball_volume {ρ : ℝ} (hρ : 0 < �
     intro y hy
     exact hsub (hy.trans (ENNReal.ofReal_le_ofReal (by linarith)))
   have hK : IsCompact K := nk.cylinder.isCompact_closedBall z (by positivity)
-  have hge := MetricComparisonOn.volume_image_ge nk.map nk.comparison
+  have hge := Metric.Comparison.MetricComparisonOn.volume_image_ge nk.map nk.comparison
     (by simp : (0 : ℝ) ∈ ({0} : Set ℝ)) nk.eps_pos.le (by linarith [nk.eps_small])
     (isOpen_univ.prod isOpen_Ioo) Subset.rfl nk.domain hK hKsub
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3 := by simp
@@ -132,7 +132,7 @@ theorem exists_pos_le_spatialNeck_normalized_ball_volume {ρ : ℝ} (hρ : 0 < �
   have himage : nk.map '' K ⊆ riemannianBallOf gn (nk.map z) ρ := by
     rintro _ ⟨y, hy, rfl⟩
     have hupper : ∀ q ∈ riemannianClosedBallOf h z ρ, ∀ v : TangentSpace CylinderModel q,
-        gn.inner (nk.map q) (mfderiv CylinderModel ThreeSpaceModel nk.map q v) (mfderiv CylinderModel ThreeSpaceModel nk.map q v) ≤
+        gn.inner (nk.map q) (mfderiv CylinderModel Topology.Manifold.ThreeSpaceModel nk.map q v) (mfderiv CylinderModel Topology.Manifold.ThreeSpaceModel nk.map q v) ≤
           (2 : ℝ)^2 * h.inner q v v := by
       intro q hq v
       have hh := (nk.comparison.equivalence 0 (by simp) q (hsub hq) v).2
@@ -160,18 +160,18 @@ theorem exists_pos_le_spatialNeck_normalized_ball_volume {ρ : ℝ} (hρ : 0 < �
         ring
     _ ≤ ENNReal.ofReal (Real.sqrt ((1-eps)^3)) * riemannianVolumeMeasure CylinderModel Cylinder h K :=
       mul_le_mul' (ENNReal.ofReal_le_ofReal hfactor) hreference
-    _ ≤ riemannianVolumeMeasure ThreeSpaceModel M gn (nk.map '' K) := hge
-    _ ≤ riemannianVolumeMeasure ThreeSpaceModel M gn (riemannianBallOf gn (nk.map z) ρ) :=
+    _ ≤ riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M gn (nk.map '' K) := hge
+    _ ≤ riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M gn (riemannianBallOf gn (nk.map z) ρ) :=
       measure_mono himage
 
 theorem exists_pos_mul_cube_le_spatialNeck_normalized_ball_volume :
     ∃ v : ℝ, 0 < v ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M],
-        ∀ {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M],
+        ∀ {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {p : M}
           (nk : SpatialNeck g eps p) (z : Cylinder) (r : ℝ),
           0 < r → r ≤ 1 → |z.2| + r < eps⁻¹ →
-          ENNReal.ofReal (v * r ^ 3) ≤ riemannianVolumeMeasure ThreeSpaceModel M
+          ENNReal.ofReal (v * r ^ 3) ≤ riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M
             (scaleMetric (metricScalarAt g p) nk.Q_pos g)
             (riemannianBallOf (scaleMetric (metricScalarAt g p) nk.Q_pos g) (nk.map z) r) := by
   obtain ⟨ν, hν, hvol⟩ :=
@@ -191,7 +191,7 @@ theorem exists_pos_mul_cube_le_spatialNeck_normalized_ball_volume :
     intro y hy
     exact hsub (hy.trans (ENNReal.ofReal_le_ofReal (by linarith only [hr])))
   have hK : IsCompact K := nk.cylinder.isCompact_closedBall z (by positivity)
-  have hge := MetricComparisonOn.volume_image_ge nk.map nk.comparison
+  have hge := Metric.Comparison.MetricComparisonOn.volume_image_ge nk.map nk.comparison
     (by simp : (0 : ℝ) ∈ ({0} : Set ℝ)) nk.eps_pos.le (by linarith only [nk.eps_small])
     (isOpen_univ.prod isOpen_Ioo) Subset.rfl nk.domain hK hKsub
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3 := by simp
@@ -213,7 +213,7 @@ theorem exists_pos_mul_cube_le_spatialNeck_normalized_ball_volume :
   have himage : nk.map '' K ⊆ riemannianBallOf gn (nk.map z) r := by
     rintro _ ⟨y, hy, rfl⟩
     have hupper : ∀ q ∈ riemannianClosedBallOf h z r, ∀ v : TangentSpace CylinderModel q,
-        gn.inner (nk.map q) (mfderiv CylinderModel ThreeSpaceModel nk.map q v) (mfderiv CylinderModel ThreeSpaceModel nk.map q v) ≤
+        gn.inner (nk.map q) (mfderiv CylinderModel Topology.Manifold.ThreeSpaceModel nk.map q v) (mfderiv CylinderModel Topology.Manifold.ThreeSpaceModel nk.map q v) ≤
           (2 : ℝ)^2 * h.inner q v v := by
       intro q hq v
       have hh := (nk.comparison.equivalence 0 (by simp) q (hsub hq) v).2
@@ -241,8 +241,8 @@ theorem exists_pos_mul_cube_le_spatialNeck_normalized_ball_volume :
         ring
     _ ≤ ENNReal.ofReal (Real.sqrt ((1-eps)^3)) * riemannianVolumeMeasure CylinderModel Cylinder h K :=
       mul_le_mul' (ENNReal.ofReal_le_ofReal hfactor) hreference
-    _ ≤ riemannianVolumeMeasure ThreeSpaceModel M gn (nk.map '' K) := hge
-    _ ≤ riemannianVolumeMeasure ThreeSpaceModel M gn (riemannianBallOf gn (nk.map z) r) :=
+    _ ≤ riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M gn (nk.map '' K) := hge
+    _ ≤ riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M gn (riemannianBallOf gn (nk.map z) r) :=
       measure_mono himage
 
 open DifferentialGeometry.Tensor0SBundle

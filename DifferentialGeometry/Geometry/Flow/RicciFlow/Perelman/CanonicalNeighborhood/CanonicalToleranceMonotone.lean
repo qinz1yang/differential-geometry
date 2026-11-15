@@ -43,8 +43,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
 
 def LocalNeck.monoEps {eps eps' : ℝ} {x : M} {t : ℝ} {U : Set M}
     (L : LocalNeck S eps x t U) (heps : eps ≤ eps') (hsmall : eps' < 1 / 11) :
@@ -93,7 +93,7 @@ def RoundComponent.monoEps {eps eps' : ℝ} {x : M} {t : ℝ} {U : Set M}
     RoundComponent S eps' x t U := by
   letI : TopologicalSpace R.Z := R.topology
   letI : ChartedSpace ThreeSpace R.Z := R.charted
-  letI : IsManifold ThreeSpaceModel ∞ R.Z := R.smooth
+  letI : IsManifold Topology.Manifold.ThreeSpaceModel ∞ R.Z := R.smooth
   letI : T2Space R.Z := R.t2
   letI : CompactSpace R.Z := R.compact
   letI : ConnectedSpace R.Z := R.connected
@@ -114,7 +114,7 @@ def RoundComponent.monoEps {eps eps' : ℝ} {x : M} {t : ℝ} {U : Set M}
       target_eq := R.target_eq
       center_eq := R.center_eq
       Q_pos := R.Q_pos
-      comparison := Geometry.Metric.MetricComparisonOn.mono R.comparison (subset_refl _)
+      comparison := Geometry.Metric.Comparison.MetricComparisonOn.mono R.comparison (subset_refl _)
         (Nat.ceil_mono (inv_anti₀ hpos heps)) heps
       metric_bounds := R.metric_bounds }
 
@@ -170,8 +170,8 @@ def kappaUniformCanonicalClassification : Prop :=
     ∃ C1 C2 : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧ ∀ kappa : ℝ, 0 < kappa →
       ∃ delta : ℝ, 0 < delta ∧ delta < 1 ∧
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-          (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D),
+          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+          (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
           IsSolutionOn S → ∀ (o : TangentOrientationSection M) (x : M) (t : ℝ),
           Set.Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
           OrientedWitness S o delta kappa x t →
@@ -183,8 +183,8 @@ theorem buffered_canonical_pullback_of_classification
       ∃ C1 C2 : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧ ∀ kappa : ℝ, 0 < kappa →
         ∃ delta : ℝ, 0 < delta ∧ delta < 1 ∧
           ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-            [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-            (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D),
+            [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+            (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
             IsSolutionOn S → ∀ (o : TangentOrientationSection M) (x : M) (t : ℝ),
             Set.Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
             OrientedWitness S o delta kappa x t →

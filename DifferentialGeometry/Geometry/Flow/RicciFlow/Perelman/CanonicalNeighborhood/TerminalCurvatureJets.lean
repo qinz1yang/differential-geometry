@@ -33,17 +33,17 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 theorem terminalJetContinuous_of_ancientFlow
-    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) :
-    TerminalJetContinuous (I := ThreeSpaceModel) F 0 := by
+    (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) :
+    TerminalJetContinuous (I := Topology.Manifold.ThreeSpaceModel) F 0 := by
   intro k x v
   exact solution_nablaKRm04_eval_continuousWithinAt_terminal F.S F.isSolution
     (a := (-1 : ℝ)) (b := 0) (by norm_num) (fun _ ht => ht.2)
     (fun _ ht => ht.2) k x v
 
 theorem isAncientKappaSolutionTerminal_of_ancient {kappa : ℝ} {D : RealTimeInterval}
-    {F : PointedFlowData.{u, 0, 0} ThreeSpaceModel D}
-    (hF : IsAncientKappaSolution (I := ThreeSpaceModel) kappa F) :
-    IsAncientKappaSolutionTerminal (I := ThreeSpaceModel) kappa F := by
+    {F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D}
+    (hF : IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa F) :
+    IsAncientKappaSolutionTerminal (I := Topology.Manifold.ThreeSpaceModel) kappa F := by
   refine ⟨hF, ?_⟩
   intro k x v
   apply solution_nablaKRm04_eval_continuousWithinAt_terminal F.S F.isSolution

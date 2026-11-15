@@ -23,7 +23,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
 theorem pa_q_ge {Cg Rn X : ℝ} (hCg : 0 < Cg) (_hRn : 0 < Rn) :
     Rn ≤ max (Cg * Rn) X / Cg := by

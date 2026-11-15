@@ -34,8 +34,8 @@ theorem StaticTerminalLimit.source_curvature_jets_uniform_on_closed_window
     {radius : ℝ} (hradius : 0 ≤ radius) :
     ∃ C : ℕ → ℝ, (∀ m, 0 ≤ C m) ∧ ∀ᶠ i in atTop,
       ∀ m : ℕ, ∀ t ∈ Set.Icc (-width) 0,
-      ∀ x ∈ riemannianClosedBallOf (I := ThreeSpaceModel) L.space.metric p radius,
-        Real.sqrt (nablaKRm04NormSqIntrinsic (I := ThreeSpaceModel) (X.term (L.subseq i)).S
+      ∀ x ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) L.space.metric p radius,
+        Real.sqrt (nablaKRm04NormSqIntrinsic (I := Topology.Manifold.ThreeSpaceModel) (X.term (L.subseq i)).S
           m t (L.maps.map i x)) ≤ C m := by
   let width' := (width + depthBound) / 2
   have hww' : width < width' := by dsimp only [width']; linarith
@@ -43,9 +43,9 @@ theorem StaticTerminalLimit.source_curvature_jets_uniform_on_closed_window
   have hw' : 0 < width' := hw.trans hww'
   let tau := (width' - width) / 2
   have htau : 0 < tau := by dsimp only [tau]; linarith
-  have hcomplete : RiemannianMetricComplete (I := ThreeSpaceModel) L.space.metric :=
-    ⟨MetricComplete.complete (I := ThreeSpaceModel) L.space L.complete⟩
-  let K := riemannianClosedBallOf (I := ThreeSpaceModel) L.space.metric p (radius + 1)
+  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) L.space.metric :=
+    ⟨MetricComplete.complete (I := Topology.Manifold.ThreeSpaceModel) L.space L.complete⟩
+  let K := riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) L.space.metric p (radius + 1)
   have hK : IsCompact K := hcomplete.closedEBall_isCompact p (radius + 1)
   obtain ⟨B, hB, heq⟩ := L.eventually_metric_uniformly_equivalent_on_compact hK hw' hw'd
   obtain ⟨C₀, hC₀⟩ := L.slab_bounds K hK width' hw' hw'd
@@ -74,26 +74,26 @@ theorem StaticTerminalLimit.source_curvature_jets_uniform_on_closed_window
   filter_upwards [heq, hC₀] with i hi hcurv
   have hsource : K ⊆ (L.maps.partialDiffeomorph i).source := hi.1
   have hsub (x : L.space.M)
-      (hx : x ∈ riemannianClosedBallOf (I := ThreeSpaceModel) L.space.metric p radius) :
-      riemannianClosedBallOf (I := ThreeSpaceModel) L.space.metric x 1 ⊆ K := by
+      (hx : x ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) L.space.metric p radius) :
+      riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) L.space.metric x 1 ⊆ K := by
     intro y hy
     calc
-      riemannianEDistOf (I := ThreeSpaceModel) L.space.metric p y ≤
-          riemannianEDistOf (I := ThreeSpaceModel) L.space.metric p x +
-            riemannianEDistOf (I := ThreeSpaceModel) L.space.metric x y :=
+      riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) L.space.metric p y ≤
+          riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) L.space.metric p x +
+            riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) L.space.metric x y :=
         riemannianEDistOf_triangle L.space.metric p x y
       _ ≤ ENNReal.ofReal radius + ENNReal.ofReal 1 := add_le_add hx hy
       _ = ENNReal.ofReal (radius + 1) := (ENNReal.ofReal_add hradius zero_le_one).symm
   have hcpt (s : ℝ) (hs : s ∈ Set.Icc (-width') 0)
-      (x : L.space.M) (hx : x ∈ riemannianClosedBallOf (I := ThreeSpaceModel) L.space.metric p radius) :
-      IsCompact (riemannianClosedBallOf (I := ThreeSpaceModel)
+      (x : L.space.M) (hx : x ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) L.space.metric p radius) :
+      IsCompact (riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel)
         ((X.term (L.subseq i)).S.base.metric s) (L.maps.map i x) r) ∧
-      riemannianClosedBallOf (I := ThreeSpaceModel) ((X.term (L.subseq i)).S.base.metric s)
+      riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term (L.subseq i)).S.base.metric s)
         (L.maps.map i x) r ⊆ (L.maps.partialDiffeomorph i) '' K := by
     have hball := hcomplete.closedEBall_isCompact x 1
     have hsmall := hsub x hx
     have himage : IsCompact ((L.maps.partialDiffeomorph i) ''
-        riemannianClosedBallOf (I := ThreeSpaceModel) L.space.metric x 1) :=
+        riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) L.space.metric x 1) :=
       hball.image_of_continuousOn
         ((L.maps.partialDiffeomorph i).contMDiffOn_toFun.continuousOn.mono (hsmall.trans hsource))
     have hcap := Geometry.Metric.Comparison.closedBall_subset_image_of_metric_lower L.space.metric
@@ -103,11 +103,11 @@ theorem StaticTerminalLimit.source_curvature_jets_uniform_on_closed_window
         have hmul := mul_le_mul_of_nonneg_left hh hBp.le
         rw [← mul_assoc, mul_inv_cancel₀ hBp.ne', one_mul] at hmul
         have hnn : 0 ≤ ((X.term (L.subseq i)).S.base.metric s).inner
-            (L.maps.map i y) (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.map i) y v)
-            (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.map i) y v) := by
+            (L.maps.map i y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.map i) y v)
+            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.map i) y v) := by
           let g := (X.term (L.subseq i)).S.base.metric s
           let z : (X.term (L.subseq i)).M := L.maps.map i y
-          let w : TangentSpace ThreeSpaceModel z := mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.map i) y v
+          let w : TangentSpace Topology.Manifold.ThreeSpaceModel z := mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.map i) y v
           change 0 ≤ g.inner z w w
           by_cases hw : w = 0
           · rw [hw]
@@ -119,8 +119,8 @@ theorem StaticTerminalLimit.source_curvature_jets_uniform_on_closed_window
       (continuous_riemannianEDist ((X.term (L.subseq i)).S.base.metric s) (L.maps.map i x))
       continuous_const
   have hbound (m : ℕ) (t : ℝ) (ht : t ∈ Set.Ico (-width) 0)
-      (x : L.space.M) (hx : x ∈ riemannianClosedBallOf (I := ThreeSpaceModel) L.space.metric p radius) :
-      Real.sqrt (nablaKRm04NormSqIntrinsic (I := ThreeSpaceModel) (X.term (L.subseq i)).S
+      (x : L.space.M) (hx : x ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) L.space.metric p radius) :
+      Real.sqrt (nablaKRm04NormSqIntrinsic (I := Topology.Manifold.ThreeSpaceModel) (X.term (L.subseq i)).S
         m t (L.maps.map i x)) ≤ C m := by
     have hstart : t - tau ∈ Set.Icc (-width') 0 := by
       dsimp only [tau]
@@ -135,7 +135,7 @@ theorem StaticTerminalLimit.source_curvature_jets_uniform_on_closed_window
       (by simpa only [hrad, riemannianClosedBallOf] using (hcpt _ hstart x hx).1)
       (by
         intro s hs y hy
-        have hy' : y ∈ riemannianClosedBallOf (I := ThreeSpaceModel)
+        have hy' : y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel)
             ((X.term (L.subseq i)).S.base.metric (t - tau)) (L.maps.map i x) r := by
           simpa only [hrad, riemannianClosedBallOf, Set.mem_ofPred_eq] using hy
         obtain ⟨y, hyK, rfl⟩ := (hcpt _ hstart x hx).2 hy'
@@ -162,16 +162,16 @@ theorem StaticTerminalLimit.source_curvature_jets_uniform_on_compact
     {K : Set L.space.M} (hK : IsCompact K) :
     ∃ C : ℕ → ℝ, (∀ m, 0 ≤ C m) ∧ ∀ᶠ i in atTop,
       ∀ m : ℕ, ∀ t ∈ Set.Icc (-width) 0, ∀ x ∈ K,
-        Real.sqrt (nablaKRm04NormSqIntrinsic (I := ThreeSpaceModel) (X.term (L.subseq i)).S
+        Real.sqrt (nablaKRm04NormSqIntrinsic (I := Topology.Manifold.ThreeSpaceModel) (X.term (L.subseq i)).S
           m t (L.maps.map i x)) ≤ C m := by
   let : ConnectedSpace L.space.M := L.connected
   let p := L.space.basepoint
-  let d : L.space.M → ℝ := fun x => (riemannianEDistOf (I := ThreeSpaceModel) L.space.metric p x).toReal
+  let d : L.space.M → ℝ := fun x => (riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) L.space.metric p x).toReal
   have hd : Continuous d := continuous_iff_continuousAt.mpr fun x =>
     (ENNReal.continuousAt_toReal (riemannianEDistOf_ne_top L.space.metric p x)).comp
       (continuous_riemannianEDist L.space.metric p).continuousAt
   obtain ⟨R, hR⟩ := hK.bddAbove_image hd.continuousOn
-  have hsub : K ⊆ riemannianClosedBallOf (I := ThreeSpaceModel) L.space.metric p (max R 0) := by
+  have hsub : K ⊆ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) L.space.metric p (max R 0) := by
     intro x hx
     exact (ENNReal.le_ofReal_iff_toReal_le (riemannianEDistOf_ne_top L.space.metric p x)
       (le_max_right R 0)).mpr ((hR (Set.mem_image_of_mem d hx)).trans (le_max_left R 0))

@@ -31,26 +31,26 @@ variable {g : SmoothRiemannianMetric I M} {r s₀ : ℕ}
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma lambda_mul_tensorSobolevWeight
-    (i : TensorEigenIdx (I := I) (M := M) g r s₀) (σ : ℝ) :
-    TensorEigenIdx.lambda (I := I) (M := M) i *
+    (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀) (σ : ℝ) :
+    Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i *
         tensorSobolevWeight (I := I) (M := M) i σ =
       tensorSobolevWeight (I := I) (M := M) i (σ + 1) -
         tensorSobolevWeight (I := I) (M := M) i σ := by
-  have hpos : (0 : ℝ) < 1 + TensorEigenIdx.lambda (I := I) (M := M) i :=
+  have hpos : (0 : ℝ) < 1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i :=
     lt_of_lt_of_le one_pos (one_le_one_add_lambda (I := I) (M := M) i)
   unfold tensorSobolevWeight
   rw [Real.rpow_add_one hpos.ne' σ]
   ring
 
 noncomputable def galerkinEnergy
-    (s : Finset (TensorEigenIdx (I := I) (M := M) g r s₀))
-    (u : ℝ → TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ) (σ : ℝ) (t : ℝ) : ℝ :=
+    (s : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀))
+    (u : ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ) (σ : ℝ) (t : ℝ) : ℝ :=
   ∑ i ∈ s, tensorSobolevWeight (I := I) (M := M) i σ * (u t i) ^ 2
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma galerkinEnergy_nonneg
-    (s : Finset (TensorEigenIdx (I := I) (M := M) g r s₀))
-    (u : ℝ → TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ) (σ : ℝ) (t : ℝ) :
+    (s : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀))
+    (u : ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ) (σ : ℝ) (t : ℝ) :
     0 ≤ galerkinEnergy (I := I) (M := M) s u σ t := by
   unfold galerkinEnergy
   refine Finset.sum_nonneg (fun i _ => ?_)
@@ -60,8 +60,8 @@ lemma galerkinEnergy_nonneg
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma galerkinEnergy_continuousOn
-    (s : Finset (TensorEigenIdx (I := I) (M := M) g r s₀))
-    (u : ℝ → TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ) (σ : ℝ) {J : Set ℝ}
+    (s : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀))
+    (u : ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ) (σ : ℝ) {J : Set ℝ}
     (hu : ∀ i ∈ s, ContinuousOn (fun t => u t i) J) :
     ContinuousOn (galerkinEnergy (I := I) (M := M) s u σ) J := by
   unfold galerkinEnergy
@@ -70,9 +70,9 @@ lemma galerkinEnergy_continuousOn
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma galerkinEnergy_hasDerivWithinAt
-    (s : Finset (TensorEigenIdx (I := I) (M := M) g r s₀))
-    (u : ℝ → TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ)
-    (du : ℝ → TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ) (σ : ℝ) {t : ℝ}
+    (s : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀))
+    (u : ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ)
+    (du : ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ) (σ : ℝ) {t : ℝ}
     (hu : ∀ i ∈ s,
       HasDerivWithinAt (fun s => u s i) (du t i) (Set.Ici t) t) :
     HasDerivWithinAt (galerkinEnergy (I := I) (M := M) s u σ)
@@ -89,18 +89,18 @@ lemma galerkinEnergy_hasDerivWithinAt
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem galerkinEnergy_deriv_identity
-    (s : Finset (TensorEigenIdx (I := I) (M := M) g r s₀))
-    (u : ℝ → TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ)
-    (F : ℝ → TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ) (σ : ℝ) (t : ℝ) :
+    (s : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀))
+    (u : ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ)
+    (F : ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ) (σ : ℝ) (t : ℝ) :
     (∑ i ∈ s, tensorSobolevWeight (I := I) (M := M) i σ *
         (2 * u t i *
-          (-(TensorEigenIdx.lambda (I := I) (M := M) i) * u t i + F t i))) =
+          (-(Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * u t i + F t i))) =
       -2 * galerkinEnergy (I := I) (M := M) s u (σ + 1) t +
         2 * galerkinEnergy (I := I) (M := M) s u σ t +
         2 * ∑ i ∈ s, tensorSobolevWeight (I := I) (M := M) i σ * (u t i * F t i) := by
   change (∑ i ∈ s, tensorSobolevWeight (I := I) (M := M) i σ *
       (2 * u t i *
-        (-(TensorEigenIdx.lambda (I := I) (M := M) i) * u t i + F t i))) =
+        (-(Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * u t i + F t i))) =
     -2 * (∑ i ∈ s, tensorSobolevWeight (I := I) (M := M) i (σ + 1) * (u t i) ^ 2) +
       2 * (∑ i ∈ s, tensorSobolevWeight (I := I) (M := M) i σ * (u t i) ^ 2) +
       2 * ∑ i ∈ s, tensorSobolevWeight (I := I) (M := M) i σ * (u t i * F t i)
@@ -108,19 +108,19 @@ theorem galerkinEnergy_deriv_identity
     (w := fun i => tensorSobolevWeight (I := I) (M := M) i σ)
     (w' := fun i => tensorSobolevWeight (I := I) (M := M) i (σ + 1))
     (u := u t) (F := F t)
-    (lambda := fun i => TensorEigenIdx.lambda (I := I) (M := M) i)
+    (lambda := fun i => Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
     (fun i _ => by
       have h := lambda_mul_tensorSobolevWeight (I := I) (M := M) i σ
       linarith)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem galerkinEnergy_hasDerivWithinAt_ode
-    (s : Finset (TensorEigenIdx (I := I) (M := M) g r s₀))
-    (u : ℝ → TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ)
-    (F : ℝ → TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ) (σ : ℝ) {t : ℝ}
+    (s : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀))
+    (u : ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ)
+    (F : ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ) (σ : ℝ) {t : ℝ}
     (hu : ∀ i ∈ s,
       HasDerivWithinAt (fun s => u s i)
-        (-(TensorEigenIdx.lambda (I := I) (M := M) i) * u t i + F t i)
+        (-(Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * u t i + F t i)
         (Set.Ici t) t) :
     HasDerivWithinAt (galerkinEnergy (I := I) (M := M) s u σ)
       (-2 * galerkinEnergy (I := I) (M := M) s u (σ + 1) t +
@@ -136,7 +136,7 @@ theorem galerkinEnergy_hasDerivWithinAt_ode
   exact DifferentialGeometry.Analysis.Parabolic.weightedEnergy_hasDerivWithinAt (s := s)
     (w := fun i => tensorSobolevWeight (I := I) (M := M) i σ)
     (w' := fun i => tensorSobolevWeight (I := I) (M := M) i (σ + 1))
-    (u := u) (F := F) (lambda := fun i => TensorEigenIdx.lambda (I := I) (M := M) i)
+    (u := u) (F := F) (lambda := fun i => Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
     (fun i hi => hu i hi)
     (fun i _ => by
       have h := lambda_mul_tensorSobolevWeight (I := I) (M := M) i σ
@@ -333,16 +333,16 @@ theorem energy_hier_l1_bound
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem galerkin_energy_uniform_bound_perScale
-    {U : ℕ → ℝ → TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
-    {Fseq : ℕ → ℝ → TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
-    {sseq : ℕ → Finset (TensorEigenIdx (I := I) (M := M) g r s₀)}
+    {U : ℕ → ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
+    {Fseq : ℕ → ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
+    {sseq : ℕ → Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀)}
     {T σ₀ Cδ : ℝ} {Cmid seed B0 : ℕ → ℝ}
     (hCδ : Cδ < 2) (hCmid : ∀ k, 0 ≤ Cmid k)
     (hcont : ∀ N, ∀ i ∈ sseq N,
       ContinuousOn (fun t => U N t i) (Set.Icc (0 : ℝ) T))
     (hderiv : ∀ N, ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ i ∈ sseq N,
       HasDerivWithinAt (fun r => U N r i)
-        (-(TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i + Fseq N t i)
+        (-(Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i + Fseq N t i)
         (Set.Ici t) t)
     (hclosure : ∀ (N : ℕ) (k : ℕ), ∀ t ∈ Set.Ico (0 : ℝ) T,
       2 * ∑ i ∈ sseq N, tensorSobolevWeight (I := I) (M := M) i (σ₀ + (k : ℝ)) *
@@ -356,7 +356,7 @@ theorem galerkin_energy_uniform_bound_perScale
     ∀ k : ℕ, ∃ Bound : ℝ, ∀ N, ∀ t ∈ Set.Icc (0 : ℝ) T,
       galerkinEnergy (I := I) (M := M) (sseq N) (U N) (σ₀ + (k : ℝ)) t ≤ Bound := by
   refine DifferentialGeometry.Analysis.Parabolic.galerkinEnergy_uniform_bound
-    (sseq := sseq) (lambda := fun i => TensorEigenIdx.lambda (I := I) (M := M) i)
+    (sseq := sseq) (lambda := fun i => Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
     (w := fun i σ => tensorSobolevWeight (I := I) (M := M) i σ)
     (tensor_lambda_nonneg (I := I) (M := M))
     (fun i σ => tensorSobolevWeight_nonneg (I := I) (M := M) i σ) ?_ hCδ hCmid hcont hderiv hclosure hinit
@@ -366,16 +366,16 @@ theorem galerkin_energy_uniform_bound_perScale
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem galerkin_energy_uniform_bound
-    {U : ℕ → ℝ → TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
-    {Fseq : ℕ → ℝ → TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
-    {sseq : ℕ → Finset (TensorEigenIdx (I := I) (M := M) g r s₀)}
+    {U : ℕ → ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
+    {Fseq : ℕ → ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
+    {sseq : ℕ → Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀)}
     {T σ₀ Cδ Cmid : ℝ} {seed B0 : ℕ → ℝ}
     (hCδ : Cδ < 2) (hCmid : 0 ≤ Cmid)
     (hcont : ∀ N, ∀ i ∈ sseq N,
       ContinuousOn (fun t => U N t i) (Set.Icc (0 : ℝ) T))
     (hderiv : ∀ N, ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ i ∈ sseq N,
       HasDerivWithinAt (fun r => U N r i)
-        (-(TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i + Fseq N t i)
+        (-(Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i + Fseq N t i)
         (Set.Ici t) t)
     (hclosure : ∀ (N : ℕ) (k : ℕ), ∀ t ∈ Set.Ico (0 : ℝ) T,
       2 * ∑ i ∈ sseq N, tensorSobolevWeight (I := I) (M := M) i (σ₀ + (k : ℝ)) *
@@ -389,7 +389,7 @@ theorem galerkin_energy_uniform_bound
     ∀ k : ℕ, ∃ Bound : ℝ, ∀ N, ∀ t ∈ Set.Icc (0 : ℝ) T,
       galerkinEnergy (I := I) (M := M) (sseq N) (U N) (σ₀ + (k : ℝ)) t ≤ Bound := by
   refine DifferentialGeometry.Analysis.Parabolic.galerkinEnergy_uniform_bound
-    (sseq := sseq) (lambda := fun i => TensorEigenIdx.lambda (I := I) (M := M) i)
+    (sseq := sseq) (lambda := fun i => Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
     (w := fun i σ => tensorSobolevWeight (I := I) (M := M) i σ)
     (tensor_lambda_nonneg (I := I) (M := M))
     (fun i σ => tensorSobolevWeight_nonneg (I := I) (M := M) i σ) ?_ hCδ
@@ -421,9 +421,9 @@ variable {g : SmoothRiemannianMetric I M} {r s₀ : ℕ}
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem galerkin_energy_l1_bound
-    {U : ℕ → ℝ → TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
-    {Fseq : ℕ → ℝ → TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
-    {sseq : ℕ → Finset (TensorEigenIdx (I := I) (M := M) g r s₀)}
+    {U : ℕ → ℝ → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
+    {Fseq : ℕ → ℝ → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
+    {sseq : ℕ → Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀)}
     {T σ₀ Cδ Sbd : ℝ} {Cmid seed B0 : ℕ → ℝ} {A S : ℕ → ℝ → ℝ}
     (hCδ : Cδ < 2) (hCmid : ∀ k, 0 ≤ Cmid k) (hseed : ∀ k, 0 ≤ seed k)
     (hS0 : ∀ N, S N 0 = 0)
@@ -436,7 +436,7 @@ theorem galerkin_energy_l1_bound
       ContinuousOn (fun t => U N t i) (Set.Icc (0 : ℝ) T))
     (hderiv : ∀ N, ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ i ∈ sseq N,
       HasDerivWithinAt (fun r => U N r i)
-        (-(TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i + Fseq N t i)
+        (-(Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i + Fseq N t i)
         (Set.Ici t) t)
     (hclosure : ∀ (N : ℕ) (k : ℕ), ∀ t ∈ Set.Ico (0 : ℝ) T,
       2 * ∑ i ∈ sseq N, tensorSobolevWeight (I := I) (M := M) i (σ₀ + (k : ℝ)) *
@@ -608,9 +608,9 @@ theorem energy_l1_single
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem galerkin_l1_single
-    {U : ℕ → ℝ → TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
-    {Fseq : ℕ → ℝ → TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
-    {sseq : ℕ → Finset (TensorEigenIdx (I := I) (M := M) g r s₀)}
+    {U : ℕ → ℝ → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
+    {Fseq : ℕ → ℝ → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
+    {sseq : ℕ → Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀)}
     {T σ Cδ Cmid seed B0 c₀ Sbd : ℝ} {A S : ℕ → ℝ → ℝ}
     (hCδ : Cδ < 2) (hCmid : 0 ≤ Cmid) (hseed : 0 ≤ seed) (hc₀ : 0 ≤ c₀)
     (hS0 : ∀ N, S N 0 = 0)
@@ -623,7 +623,7 @@ theorem galerkin_l1_single
       ContinuousOn (fun t => U N t i) (Set.Icc (0 : ℝ) T))
     (hderiv : ∀ N, ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ i ∈ sseq N,
       HasDerivWithinAt (fun u => U N u i)
-        (-(TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i + Fseq N t i)
+        (-(Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i + Fseq N t i)
         (Set.Ici t) t)
     (hclosure : ∀ N : ℕ, ∀ t ∈ Set.Ico (0 : ℝ) T,
       2 * ∑ i ∈ sseq N, tensorSobolevWeight (I := I) (M := M) i σ *
@@ -658,9 +658,9 @@ theorem galerkin_l1_single
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem galerkin_rider_bound_at
-    {U : ℕ → ℝ → TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
-    {Fseq : ℕ → ℝ → TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
-    {sseq : ℕ → Finset (TensorEigenIdx (I := I) (M := M) g r s₀)}
+    {U : ℕ → ℝ → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
+    {Fseq : ℕ → ℝ → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
+    {sseq : ℕ → Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀)}
     {T σ ρ Cδ Cmid seed B0 c₀ Crid B : ℝ} {P : ℕ → ℝ → ℝ}
     (hCδ : Cδ < 2) (hCmid : 0 ≤ Cmid) (hseed : 0 ≤ seed)
     (hc₀ : 0 ≤ c₀) (hCrid : 0 ≤ Crid)
@@ -675,7 +675,7 @@ theorem galerkin_rider_bound_at
       ContinuousOn (fun t => U N t i) (Set.Icc (0 : ℝ) T))
     (hderiv : ∀ N, ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ i ∈ sseq N,
       HasDerivWithinAt (fun u => U N u i)
-        (-(TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i + Fseq N t i)
+        (-(Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i + Fseq N t i)
         (Set.Ici t) t)
     (hclosure : ∀ N : ℕ, ∀ t ∈ Set.Ico (0 : ℝ) T,
       2 * ∑ i ∈ sseq N, tensorSobolevWeight (I := I) (M := M) i σ *
@@ -710,9 +710,9 @@ theorem galerkin_rider_bound_at
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem galerkinRiderBound
-    {U : ℕ → ℝ → TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
-    {Fseq : ℕ → ℝ → TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
-    {sseq : ℕ → Finset (TensorEigenIdx (I := I) (M := M) g r s₀)}
+    {U : ℕ → ℝ → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
+    {Fseq : ℕ → ℝ → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
+    {sseq : ℕ → Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀)}
     {T σ Cδ Cmid seed B0 c₀ Crid B : ℝ} {P : ℕ → ℝ → ℝ}
     (hCδ : Cδ < 2) (hCmid : 0 ≤ Cmid) (hseed : 0 ≤ seed)
     (hc₀ : 0 ≤ c₀) (hCrid : 0 ≤ Crid)
@@ -727,7 +727,7 @@ theorem galerkinRiderBound
       ContinuousOn (fun t => U N t i) (Set.Icc (0 : ℝ) T))
     (hderiv : ∀ N, ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ i ∈ sseq N,
       HasDerivWithinAt (fun u => U N u i)
-        (-(TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i + Fseq N t i)
+        (-(Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i + Fseq N t i)
         (Set.Ici t) t)
     (hclosure : ∀ N : ℕ, ∀ t ∈ Set.Ico (0 : ℝ) T,
       2 * ∑ i ∈ sseq N, tensorSobolevWeight (I := I) (M := M) i σ *
@@ -822,9 +822,9 @@ theorem energy_l1_diss
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem galerkinRiderDiss
-    {U : ℕ → ℝ → TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
-    {Fseq : ℕ → ℝ → TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
-    {sseq : ℕ → Finset (TensorEigenIdx (I := I) (M := M) g r s₀)}
+    {U : ℕ → ℝ → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
+    {Fseq : ℕ → ℝ → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀ → ℝ}
+    {sseq : ℕ → Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s₀)}
     {T σ Cδ Cmid seed B0 c₀ Crid B : ℝ} {P D : ℕ → ℝ → ℝ}
     (hCδ : Cδ < 2) (hCmid : 0 ≤ Cmid) (hseed : 0 ≤ seed)
     (hc₀ : 0 ≤ c₀) (hCrid : 0 ≤ Crid)
@@ -846,7 +846,7 @@ theorem galerkinRiderDiss
       ContinuousOn (fun t => U N t i) (Set.Icc (0 : ℝ) T))
     (hderiv : ∀ N, ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ i ∈ sseq N,
       HasDerivWithinAt (fun u => U N u i)
-        (-(TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i + Fseq N t i)
+        (-(Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i + Fseq N t i)
         (Set.Ici t) t)
     (hclosure : ∀ N : ℕ, ∀ t ∈ Set.Ico (0 : ℝ) T,
       2 * ∑ i ∈ sseq N, tensorSobolevWeight (I := I) (M := M) i σ *

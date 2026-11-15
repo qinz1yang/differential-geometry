@@ -31,10 +31,10 @@ theorem eventually_forall_neck_alternative_of_subset_hornHalfRange :
     ∀ {epsCan eps C1 C2 : ℝ}, 0 < eps → eps ≤ eta →
       (∀ x ∈ B, 4 * C2 * (Λ * (P.coreRadius ^ 2)⁻¹) < metricScalarAt D.terminal.metric x) →
       ∀ᶠ t in 𝓝[<] D.endTime, ∀ x ∈ B,
-        ∀ W : SpatialCanonicalWitness (D.slab.flow.base.metric t) epsCan C1 C2 x.val,
+        ∀ W : Geometry.Neck.SpatialCanonicalWitness (D.slab.flow.base.metric t) epsCan C1 C2 x.val,
           W.capTubeHasNeckChart eps →
-            ∃ neck : SpatialLocalNeck (D.slab.flow.base.metric t) epsCan x.val W.domain.carrier,
-              W.alternative = SpatialCanonicalAlternative.neck neck := by
+            ∃ neck : Geometry.Neck.SpatialLocalNeck (D.slab.flow.base.metric t) epsCan x.val W.domain.carrier,
+              W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck neck := by
   obtain ⟨eta₁, heta₁, hT1⟩ := false_of_terminal_capSide.{u}
   set α : ℝ := min (eta₁ / 2) (1 / 20) with hαdef
   have hα : 0 < α := lt_min (by linarith) (by norm_num)
@@ -84,10 +84,10 @@ theorem eventually_forall_neck_alternative_of_subset_hornHalfRange :
   rw [Filter.not_eventually] at hnot
   obtain ⟨τ, hτ, hfreq⟩ := Filter.frequently_iff_seq_frequently.mp hnot
   obtain ⟨φ, hφ, hφP⟩ := extraction_of_frequently_atTop hfreq
-  have hbad : ∀ n, ∃ x ∈ B, ∃ W : SpatialCanonicalWitness (D.slab.flow.base.metric (τ (φ n)))
+  have hbad : ∀ n, ∃ x ∈ B, ∃ W : Geometry.Neck.SpatialCanonicalWitness (D.slab.flow.base.metric (τ (φ n)))
       epsCan C1 C2 x.val, W.capTubeHasNeckChart eps ∧
-        ∀ neck : SpatialLocalNeck (D.slab.flow.base.metric (τ (φ n))) epsCan x.val
-          W.domain.carrier, W.alternative ≠ SpatialCanonicalAlternative.neck neck := by
+        ∀ neck : Geometry.Neck.SpatialLocalNeck (D.slab.flow.base.metric (τ (φ n))) epsCan x.val
+          W.domain.carrier, W.alternative ≠ Geometry.Neck.SpatialCanonicalAlternative.neck neck := by
     intro n
     have h := hφP n
     push Not at h
@@ -102,9 +102,9 @@ theorem eventually_forall_neck_alternative_of_subset_hornHalfRange :
   have hτφ : Tendsto (fun n => τ (φ n)) atTop (𝓝[<] D.endTime) := hτ.comp hφ.tendsto_atTop
   have hcl := hτφ.eventually (D.terminal.eventually_scalar_close_on_compact
     (hB.union (isCompact_singleton (x := b))) (half_pos hℓ))
-  have hcapev : ∀ᶠ n in atTop, ∃ cap : SpatialLocalCap (D.slab.flow.base.metric (τ (φ n)))
+  have hcapev : ∀ᶠ n in atTop, ∃ cap : Geometry.Neck.SpatialLocalCap (D.slab.flow.base.metric (τ (φ n)))
       epsCan (x n).val (W n).domain.carrier,
-        ∃ depth, (W n).alternative = SpatialCanonicalAlternative.cap cap depth := by
+        ∃ depth, (W n).alternative = Geometry.Neck.SpatialCanonicalAlternative.cap cap depth := by
     filter_upwards [hcl] with n hn
     have hbcomp : b.val ∈ connectedComponent (x n).val :=
       continuous_subtype_val.mapsTo_connectedComponent (x n)

@@ -85,7 +85,7 @@ theorem StronglyCanonicalAtFull.mono_constants {C1' C2' : ℝ}
   obtain ⟨W, hW, hn⟩ := h
   refine ⟨W.enlargeConstants hC1 hC2, hW.enlarge_constants hC1 hC2, fun ⟨n, hn'⟩ => hn ?_⟩
   change W.alternative.monoConstant (zero_lt_one.trans_le W.one_le_comparison_constant) hC2
-    W.Q_pos.le = Perelman.CanonicalNeighborhood.FiniteHorn.SpatialCanonicalAlternative.neck n
+    W.Q_pos.le = Geometry.Neck.SpatialCanonicalAlternative.neck n
     at hn'
   cases halt : W.alternative with
   | neck data => exact ⟨data, rfl⟩

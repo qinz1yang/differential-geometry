@@ -73,7 +73,7 @@ theorem exists_guard_necked_missing_ray
             (comap (Subtype.val : Ico (0 : ℝ) rho → ℝ) (𝓝 rho)) atTop ∧
           ∀ᶠ v : Ico (0 : ℝ) rho in
               comap (Subtype.val : Ico (0 : ℝ) rho → ℝ) (𝓝 rho),
-            Nonempty (SpatialNeck Pl.metric (1 / 4000000) (ray v)) := by
+            Nonempty (Geometry.Neck.SpatialNeck Pl.metric (1 / 4000000) (ray v)) := by
   obtain ⟨ε₀, hε₀, hguardEscape⟩ := exists_guard_scalar_escape P g
   refine ⟨ε₀, hε₀, ?_⟩
   intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hacc hrad hord hb hε A hA

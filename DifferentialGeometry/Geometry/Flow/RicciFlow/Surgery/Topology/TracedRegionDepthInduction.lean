@@ -87,7 +87,7 @@ theorem exists_scalar_le_along_backward_traces_of_slab_window
         1 ≤ q → Λ * q < S.flow.scalar t y →
         H.time (Fin.last H.eventCount) ≤ t - Λ / S.flow.scalar t y →
         (∀ x, q < S.flow.scalar t x →
-          ∃ W : Perelman.CanonicalNeighborhood.FiniteHorn.SpatialCanonicalWitness
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness
               (S.flow.base.metric t) ε C1 C2 x,
             W.capTubeHasNeckChart ε) →
         H.EventSlabsDerivative Ctime q (Fin.last H.eventCount) →

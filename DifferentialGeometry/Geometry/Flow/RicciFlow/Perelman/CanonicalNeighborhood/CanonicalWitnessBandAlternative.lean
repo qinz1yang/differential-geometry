@@ -16,8 +16,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
   {eps C1 C2 A : ℝ} {x y : M} {t : ℝ}
 
 theorem CanonicalWitness.scalar_band_at_four_mul_level
@@ -43,7 +43,7 @@ theorem CanonicalWitness.neck_or_cap_at_four_mul_level
       W.alternative = CanonicalAlternative.neck nk) ∨
     ∃ cap : LocalCap S eps x t W.domain.carrier,
       ∃ hdepth : ∀ z ∈ cap.tube,
-        10000 / Real.sqrt (S.scalar t x) ≤ metricDistance (S.base.metric t) x z,
+        10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x z,
         W.alternative = CanonicalAlternative.cap cap hdepth := by
   have hC2 : 0 < C2 := zero_lt_one.trans_le W.one_le_comparison_constant
   apply W.alternative_eq_neck_or_cap_of_mul_scalar_lt hy

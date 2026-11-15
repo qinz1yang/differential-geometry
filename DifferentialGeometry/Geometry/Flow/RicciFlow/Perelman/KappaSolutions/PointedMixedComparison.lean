@@ -29,27 +29,27 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 private theorem tensor02_covariant_norm_zero
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-    (g : SmoothRiemannianMetric ThreeSpaceModel M) (a : ℕ) (x : M) :
-    tensor02CovDerivNormWith (I := ThreeSpaceModel) a 0 g g x = 0 := by
+    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (a : ℕ) (x : M) :
+    tensor02CovDerivNormWith (I := Topology.Manifold.ThreeSpaceModel) a 0 g g x = 0 := by
   rw [tensor02CovDerivNormWith, tensor02_cov_deriv_eq_cov_deriv_of_field, covDerivOfField_zero_tensor]
   simp only [ContMDiffSection.coe_zero, Pi.zero_apply, normSq0S, inner0S,
     MetricFiberData.inner, map_zero, Real.sqrt_zero]
 
 theorem eventually_pointed_mixed_comparison
-    {X : PointedFlowSeq.{u, 0, 0} (I := ThreeSpaceModel)}
-    {L : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) X.D} {phi : ℕ → ℕ}
-    (Phi : PointedCGHMaps (I := ThreeSpaceModel) X (L.atTime (I := ThreeSpaceModel) 0) phi)
-    {κ : ℝ} (hsource : ∀ i, KLim (I := ThreeSpaceModel) κ (X.term i))
+    {X : PointedFlowSeq.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)}
+    {L : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) X.D} {phi : ℕ → ℕ}
+    (Phi : PointedCGHMaps (I := Topology.Manifold.ThreeSpaceModel) X (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0) phi)
+    {κ : ℝ} (hsource : ∀ i, KLim (I := Topology.Manifold.ThreeSpaceModel) κ (X.term i))
     (hnormalized : ∀ i, (X.term i).S.scalar 0 (X.term i).basepoint = 1)
-    (hlimit : KLim (I := ThreeSpaceModel) κ L)
+    (hlimit : KLim (I := Topology.Manifold.ThreeSpaceModel) κ L)
     (hconv : ∀ t : ℝ, t ≤ 0 →
-      ∃ C : MetricConvergenceData (I := ThreeSpaceModel) (Phi.atTime (L := L) t),
+      ∃ C : MetricConvergenceData (I := Topology.Manifold.ThreeSpaceModel) (Phi.atTime (L := L) t),
         ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData
-          (I := ThreeSpaceModel) (Phi.atTime (L := L) t) k)
+          (I := Topology.Manifold.ThreeSpaceModel) (Phi.atTime (L := L) t) k)
     {a b : ℝ} (hab : a ≤ b) (hb : b ≤ 0) (K : Set L.M) (hK : IsCompact K)
     (order : ℕ) (ε : ℝ) (hε : 0 < ε) :
-    ∀ᶠ i in atTop, Nonempty (MetricComparisonOn
+    ∀ᶠ i in atTop, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn
       (fun s => L.S.base.metric s) (fun s => (X.term (phi i)).S.base.metric s)
       (Phi.map i) K (Icc a b) order ε) := by
   classical
@@ -61,7 +61,7 @@ theorem eventually_pointed_mixed_comparison
   have htimes : Icc a b ⊆ Icc c 0 := fun _ ht =>
     ⟨(min_le_left _ _).trans ht.1, ht.2.trans hb⟩
   have hclose : ∀ᶠ i in atTop, ∀ p q : Fin (order + 1), ∀ t ∈ Icc c 0, ∀ x ∈ K,
-      tensor02CovDerivNormWith (I := ThreeSpaceModel) (p : ℕ) (J i (q : ℕ) t)
+      tensor02CovDerivNormWith (I := Topology.Manifold.ThreeSpaceModel) (p : ℕ) (J i (q : ℕ) t)
         (L.S.base.metric t) (L.S.base.metric t) x ≤ ε := by
     rw [Filter.eventually_all]
     intro p
@@ -72,13 +72,13 @@ theorem eventually_pointed_mixed_comparison
     (hab.trans hb) K hK (fun t ht => hconv t ht.2) ε hε, hG K hK] with i hi hmetric hGi
   obtain ⟨U, _hU, hKU, _hUsource, hpair⟩ := hGi
   have hquadratic (t : ℝ) (ht : t ∈ Icc a b) (x : L.M) (hx : x ∈ K)
-      (v : TangentSpace ThreeSpaceModel x) :
+      (v : TangentSpace Topology.Manifold.ThreeSpaceModel x) :
       |(G i t).inner x v v - (L.S.base.metric t).inner x v v| ≤
         ε * (L.S.base.metric t).inner x v v := by
     rw [hpair t x (hKU hx) v v]
     exact (hmetric.2 t ⟨ht.1, ht.2.trans hb⟩ x hx v).trans
       (mul_le_mul_of_nonneg_left (hlimit.metric_inner_le (ht.2.trans hb) le_rfl x v) hε.le)
-  let jet : ℕ → ℝ → Tensor0SField (I := ThreeSpaceModel) (M := L.M) (n := ∞) 2 :=
+  let jet : ℕ → ℝ → Tensor0SField (I := Topology.Manifold.ThreeSpaceModel) (M := L.M) (n := ∞) 2 :=
     fun q t => if a = b ∧ q ≠ 0 then 0 else J i q t
   have hjzero (t : ℝ) : jet 0 t = J i 0 t := by
     simp only [jet, ne_eq, not_true_eq_false, and_false, ↓reduceIte]

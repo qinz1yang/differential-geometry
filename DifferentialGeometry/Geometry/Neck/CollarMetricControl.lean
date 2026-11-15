@@ -28,10 +28,10 @@ theorem CylinderReference.height_edist_le (C : CylinderReference) (x y : Cylinde
     (show ℝ from mfderiv CylinderModel 𝓘(ℝ, ℝ) Prod.snd z v) ≤ _
   rw [mfderiv_snd, C.inner_eq 0 le_rfl]
   change v.2 * v.2 ≤ 2 * (1 - 0) * inner ℝ
-    (show ThreeSpace from mfderiv SphereModel ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) z.1 v.1)
-    (show ThreeSpace from mfderiv SphereModel ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) z.1 v.1) + v.2 * v.2
+    (show ThreeSpace from mfderiv SphereModel Topology.Manifold.ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) z.1 v.1)
+    (show ThreeSpace from mfderiv SphereModel Topology.Manifold.ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) z.1 v.1) + v.2 * v.2
   nlinarith [real_inner_self_nonneg (x :=
-    (show ThreeSpace from mfderiv SphereModel ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) z.1 v.1))]
+    (show ThreeSpace from mfderiv SphereModel Topology.Manifold.ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) z.1 v.1))]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -55,9 +55,9 @@ theorem CylinderReference.axial_metricPathELength_le (C : CylinderReference) (p 
     rw [hderiv u]
     rw [h]
     change 2 * (1 - 0) * inner ℝ
-        ((mfderiv SphereModel ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) p)
+        ((mfderiv SphereModel Topology.Manifold.ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) p)
           (0 : TangentSpace SphereModel p))
-        ((mfderiv SphereModel ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) p)
+        ((mfderiv SphereModel Topology.Manifold.ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) p)
           (0 : TangentSpace SphereModel p)) + (1 : ℝ) * 1 = 1
     rw [map_zero]
     simp
@@ -76,13 +76,13 @@ theorem CylinderReference.axial_metricPathELength_le (C : CylinderReference) (p 
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
 
 theorem collar_axial_segment_edist_le (C : CylinderReference)
-    (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M) (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
+    (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞)
     {U : Set Cylinder} {times : Set ℝ}
     {order : ℕ} {eps : ℝ} {h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder}
-    (cmp : MetricComparisonOn h g F U times order eps) (hmetric : h 0 = C.metric 0)
+    (cmp : Metric.Comparison.MetricComparisonOn h g F U times order eps) (hmetric : h 0 = C.metric 0)
     (heps : 0 ≤ eps) (hzero : 0 ∈ times) (hsource : U ⊆ F.source)
     (p : Sphere 2) {a b : ℝ} (hsegment : ∀ u ∈ uIcc a b, (p, u) ∈ U) :
     riemannianEDistOf (g 0) (F (p, a)) (F (p, b)) ≤
@@ -98,7 +98,7 @@ theorem collar_axial_segment_edist_le (C : CylinderReference)
     have hgamma : ContMDiffOn 𝓘(ℝ, ℝ) CylinderModel 1 (fun u : ℝ => ((p, u) : Cylinder))
         (Set.Icc a b) :=
       hconst.prodMk hid
-    have hFgamma : ContMDiffOn 𝓘(ℝ, ℝ) ThreeSpaceModel 1
+    have hFgamma : ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel 1
         ((F : Cylinder → M) ∘ (fun u : ℝ => ((p, u) : Cylinder))) (Set.Icc a b) :=
       (F.contMDiffOn_toFun.of_le (by simp)).comp hgamma fun u hu => hsource (hU u hu)
     have hedge := edistOf_le_metricPathELength (g 0) hab hFgamma
@@ -122,10 +122,10 @@ theorem collar_axial_segment_edist_le (C : CylinderReference)
     simpa only [abs_of_nonneg (sub_nonneg.mpr hba)] using hh
 
 theorem collar_axial_edist_le (C : CylinderReference)
-    (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M) (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
+    (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞)
     {U : Set Cylinder} {times : Set ℝ}
     {order : ℕ} {eps R : ℝ} {h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder}
-    (cmp : MetricComparisonOn h g F U times order eps) (hmetric : h 0 = C.metric 0)
+    (cmp : Metric.Comparison.MetricComparisonOn h g F U times order eps) (hmetric : h 0 = C.metric 0)
     (heps : 0 ≤ eps) (hzero : 0 ∈ times) (hsource : U ⊆ F.source)
     (hslab : Set.univ ×ˢ Set.Icc (-R) R ⊆ U) (p : Sphere 2) {k : ℝ}
     (hk : k ∈ Set.Icc (-R) R) :
@@ -141,10 +141,10 @@ theorem collar_axial_edist_le (C : CylinderReference)
     (collar_axial_segment_edist_le C g F cmp hmetric heps hzero hsource p hsegment)
 
 theorem collar_crossing_length_lower (C : CylinderReference)
-    (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M) (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
+    (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞)
     {U : Set Cylinder} {times : Set ℝ} {order : ℕ} {eps : ℝ}
     {h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder}
-    (cmp : MetricComparisonOn h g F U times order eps) (hmetric : h 0 = C.metric 0)
+    (cmp : Metric.Comparison.MetricComparisonOn h g F U times order eps) (hmetric : h 0 = C.metric 0)
     (heps : 0 ≤ eps) (heps1 : eps ≤ 1) (hzero : 0 ∈ times)
     (hsource : U ⊆ F.source) {gamma : ℝ → Cylinder} {a b : ℝ} (hab : a ≤ b)
     (hgamma : ContMDiffOn 𝓘(ℝ, ℝ) CylinderModel 1 gamma (Icc a b))

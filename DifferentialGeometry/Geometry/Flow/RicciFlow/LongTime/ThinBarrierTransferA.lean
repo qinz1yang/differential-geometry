@@ -301,7 +301,7 @@ theorem bufferedMap_image_volume_le (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t)
     (Hm).complete.closedEBall_isCompact y R
   have hpos : 0 < 1 - acc t := by linarith only [hδ]
   have hs :=
-    DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.riemannianVolumeMeasure_image_sandwich
+    Geometry.Neck.riemannianVolumeMeasure_image_sandwich
       (k := (Hm).metric)
       (g := scaleMetric t⁻¹ (inv_pos.mpr (hst.trans_le ht)) (postMetric F.observation t))
       Φ hU (by rw [hΦsrc]) hK hsub

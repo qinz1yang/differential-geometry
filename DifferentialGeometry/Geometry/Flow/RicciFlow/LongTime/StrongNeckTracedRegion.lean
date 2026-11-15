@@ -53,8 +53,8 @@ private theorem cylinder_rmNormSq_le_one_CXSP {s : ℝ} (hs : s ≤ 0) (y : Cyli
 
 private theorem strongNeck_rmNormSq_map_le_CXSP
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+    [IsManifold Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+    {D : RealTimeInterval} {S : SolutionOn (I := Manifold.ThreeSpaceModel) (M := M) D}
     {eps t : ℝ} {x : M} (nk : StrongNeck S eps x t)
     {s : ℝ} (hs : s ∈ Icc (-1 : ℝ) 0) {y : Cylinder}
     (hy : y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) :
@@ -65,7 +65,7 @@ private theorem strongNeck_rmNormSq_map_le_CXSP
     ⟨univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, isOpen_univ.prod isOpen_Ioo⟩
   let V : TopologicalSpace.Opens M :=
     ⟨nk.map '' (O : Set Cylinder), image_opens_isOpen nk.map nk.domain⟩
-  let Phi : O ≃ₘ⟮Geometry.Neck.CylinderModel, ThreeSpaceModel⟯ V := PartialDiffeomorph.toOpensDiffeo nk.map nk.domain
+  let Phi : O ≃ₘ⟮Geometry.Neck.CylinderModel, Manifold.ThreeSpaceModel⟯ V := PartialDiffeomorph.toOpensDiffeo nk.map nk.domain
   let Q := S.scalar t x
   let G := scaleMetric Q nk.Q_pos
     (Diffeomorph.pullbackMetricCross ((S.base.metric (t + s / Q)).restrictOpen V) Phi)
@@ -75,13 +75,13 @@ private theorem strongNeck_rmNormSq_map_le_CXSP
   have hG (w : O) (v v' : TangentSpace Geometry.Neck.CylinderModel w) :
       G.inner w v v' =
         (Perelman.CanonicalNeighborhood.rescaledMetric S t Q nk.Q_pos s).inner (nk.map w.val)
-        (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map w.val v) (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map w.val v') := by
+        (mfderiv Geometry.Neck.CylinderModel Manifold.ThreeSpaceModel nk.map w.val v) (mfderiv Geometry.Neck.CylinderModel Manifold.ThreeSpaceModel nk.map w.val v') := by
     simp only [G, Perelman.CanonicalNeighborhood.rescaledMetric,
       parabolicTime, scaleMetric_inner,
       Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner]
     change Q * (S.base.metric (t + s / Q)).inner (nk.map w.val)
-      (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel (PartialDiffeomorph.toOpensDiffeo nk.map nk.domain) w v)
-      (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel (PartialDiffeomorph.toOpensDiffeo nk.map nk.domain) w v') = _
+      (mfderiv Geometry.Neck.CylinderModel Manifold.ThreeSpaceModel (PartialDiffeomorph.toOpensDiffeo nk.map nk.domain) w v)
+      (mfderiv Geometry.Neck.CylinderModel Manifold.ThreeSpaceModel (PartialDiffeomorph.toOpensDiffeo nk.map nk.domain) w v') = _
     rw [PartialDiffeomorph.mfderiv_toOpensDiffeo,
       PartialDiffeomorph.mfderiv_toOpensDiffeo]
   have horder : 2 ≤ ⌈eps⁻¹⌉₊ := by
@@ -99,7 +99,7 @@ private theorem strongNeck_rmNormSq_map_le_CXSP
       (by linarith only [nk.eps_small]) hjet
   have href : Real.sqrt (normSq0S ((nk.cylinder.metric s).restrictOpen O) z 4
       (metricRm04At ((nk.cylinder.metric s).restrictOpen O) z)) ≤ 1 := by
-    simp only [rmNormSq_restrictOpen,
+    simp only [Geometry.Neck.rmNormSq_restrictOpen,
       nk.cylinder.metric_eq_cylinderReferenceMetric hs.2]
     exact (Real.sqrt_le_sqrt (cylinder_rmNormSq_le_one_CXSP hs.2 y)).trans_eq
       Real.sqrt_one
@@ -114,8 +114,8 @@ private theorem strongNeck_rmNormSq_map_le_CXSP
         (metricRm04At ((nk.cylinder.metric s).restrictOpen O) z))
     nlinarith only [hpert, href, heps, hsmall, hprod, hn]
   dsimp only [G] at hbound
-  simp only [rmNormSq_scaleMetric, riemannNormSq_cross,
-    rmNormSq_restrictOpen] at hbound
+  simp only [Geometry.Neck.rmNormSq_scaleMetric, riemannNormSq_cross,
+    Geometry.Neck.rmNormSq_restrictOpen] at hbound
   change Real.sqrt (Q⁻¹ ^ 2 * normSq0S (S.base.metric (t + s / Q)) (nk.map y) 4
     (metricRm04At (S.base.metric (t + s / Q)) (nk.map y))) ≤ 1200 at hbound
   rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (inv_nonneg.mpr nk.Q_pos.le),
@@ -132,9 +132,9 @@ private theorem strongNeck_rmNormSq_map_le_CXSP
     _ ≤ _ := by simpa only [pow_two, mul_comm] using mul_self_le_mul_self hnonneg hbound
 
 private theorem spatialNeck_metric_cast_map_CXSP
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-    {g g' : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M} (h : g = g')
-    (nk : SpatialNeck g eps x) : (h ▸ nk : SpatialNeck g' eps x).map = nk.map := by
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Manifold.ThreeSpaceModel ∞ M]
+    {g g' : SmoothRiemannianMetric Manifold.ThreeSpaceModel M} {eps : ℝ} {x : M} (h : g = g')
+    (nk : Geometry.Neck.SpatialNeck g eps x) : (h ▸ nk : Geometry.Neck.SpatialNeck g' eps x).map = nk.map := by
   cases h
   rfl
 
@@ -169,10 +169,10 @@ theorem native_strong_branch_traced
   have hscalar : S.scalar H.horizon ⟨y, hyU⟩ = Q := by
     change metricScalarAt (S.base.metric H.horizon) ⟨y, hyU⟩ = Q
     rw [htop, metricScalarAt_restrictOpen]
-  let ns : SpatialNeck (g.restrictOpen U) eps ⟨y, hyU⟩ := htop ▸ nk.toSpatialNeck
+  let ns : Geometry.Neck.SpatialNeck (g.restrictOpen U) eps ⟨y, hyU⟩ := htop ▸ nk.toSpatialNeck
   have hnsmap (z : Cylinder) : ns.ofRestrictOpen.map z = (nk.map z).val := by
-    rw [SpatialNeck.ofRestrictOpen_map]
-    exact congrArg (fun m : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder U ∞ => (m z).val)
+    rw [Geometry.Neck.SpatialNeck.ofRestrictOpen_map]
+    exact congrArg (fun m : PartialDiffeomorph Geometry.Neck.CylinderModel Manifold.ThreeSpaceModel Cylinder U ∞ => (m z).val)
       (spatialNeck_metric_cast_map_CXSP htop nk.toSpatialNeck)
   have hinv : (1 : ℝ) < eps⁻¹ := by
     rw [lt_inv_comm₀ (by norm_num) nk.eps_pos]
@@ -281,9 +281,9 @@ theorem native_chosen_neck_traced_of_chain
     {C1 C2 : ℝ} (hC1 : surgeryFirstCeiling.{u} C ≤ C1) (hC2 : surgerySecondCeiling.{u} C ≤ C2) :
     ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier, (q.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x →
-      ∃ W : SpatialCanonicalWitness s.metric C.epsilon C1 C2 x,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness s.metric C.epsilon C1 C2 x,
         W.capTubeHasNeckChart C.epsilon ∧
-        ∀ nk, W.alternative = SpatialCanonicalAlternative.neck nk →
+        ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
           ∀ xt : (s.history.stageAt
             ⟨s.time, s.positive.le, le_rfl⟩).Carrier, HEq xt x →
             s.history.isTracedRegion ⟨s.time, s.positive.le, le_rfl⟩ xt

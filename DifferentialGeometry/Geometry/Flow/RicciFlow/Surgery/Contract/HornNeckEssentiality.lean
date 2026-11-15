@@ -67,7 +67,7 @@ theorem exists_horn_normalized_neck_compact_side_exclusion_tolerance :
   have hf : _root_.Topology.IsOpenEmbedding (P.positiveHornMap c e) :=
     .of_continuous_injective_isOpenMap (P.horn_interior_embedding c e).contMDiff.continuous
       (P.horn_interior_embedding c e).isEmbedding.injective (P.positiveHornMap_local c e).isOpenMap
-  have hall : ∀ x ∈ range (P.positiveHornMap c e), Nonempty (SpatialNeck D.terminal.metric ε x) := by
+  have hall : ∀ x ∈ range (P.positiveHornMap c e), Nonempty (Geometry.Neck.SpatialNeck D.terminal.metric ε x) := by
     intro x hx
     have hxpos : x ∈ P.horn c e '' (univ ×ˢ Ioi (0:ℝ)) := positiveHornMap_range P c e ▸ hx
     have hin : x ∈ interior (range (fun q : HalfNeckCylinder => P.horn c e q.val)) := by

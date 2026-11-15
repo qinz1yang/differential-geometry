@@ -42,22 +42,22 @@ private local instance : BorelSpace M := ⟨rfl⟩
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem perModeConvolution_finiteOrder_timeDeriv_spectralMass_le
     (g : SmoothRiemannianMetric I M) {r s : ℕ} {T : ℝ} (hT : 0 ≤ T) (k : ℕ)
-    (f : TensorEigenIdx (I := I) (M := M) g r s → ℝ → ℝ)
+    (f : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ → ℝ)
     (hf_smooth : ∀ i, ContDiff ℝ (k : ℕ) (f i))
     (hf_mass : ∀ (j : ℕ), j ≤ k → ∀ (τ : ℝ), 0 ≤ τ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g r s → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i τ *
               (iteratedDeriv j (f i) t) ^ 2 ≤ B i) :
     ∀ (m : ℕ), m ≤ k + 1 → ∀ (σ : ℝ), 0 ≤ σ →
-      ∃ Cmaj : TensorEigenIdx (I := I) (M := M) g r s → ℝ, Summable Cmaj ∧
+      ∃ Cmaj : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ, Summable Cmaj ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv m
-                (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) (f i)) t) ^ 2
+                (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) (f i)) t) ^ 2
             ≤ Cmaj i := by
   exact (DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.perModeConvolution_iteratedDeriv_weightedMass
-    (lam := fun i => TensorEigenIdx.lambda (I := I) (M := M) i)
+    (lam := fun i => TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
     (hlam := fun i => tensor_lambda_nonneg (I := I) (M := M) i)
     (w := fun i σ => tensorSobolevWeight (I := I) (M := M) i σ)
     (hw := fun i σ => tensorSobolevWeight_add_two (I := I) (M := M) i σ)
@@ -67,23 +67,23 @@ private theorem perModeConvolution_finiteOrder_timeDeriv_spectralMass_le
 omit [NeZero (Module.finrank ℝ E)] in
 theorem perModeConvolution_finiteOrder_timeJet_spectralMass_gain
     (g : SmoothRiemannianMetric I M) {r s : ℕ} {T : ℝ} (hT : 0 ≤ T) (k : ℕ)
-    (f : TensorEigenIdx (I := I) (M := M) g r s → ℝ → ℝ)
+    (f : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ → ℝ)
     (hf_smooth : ∀ i, ContDiff ℝ (k : ℕ) (f i))
     (hf_mass : ∀ (j : ℕ), j ≤ k → ∀ (τ : ℝ), 0 ≤ τ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g r s → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i τ *
               (iteratedDeriv j (f i) t) ^ 2 ≤ B i) :
     (∀ i, ContDiff ℝ ((k + 1 : ℕ))
-        (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) (f i))) ∧
+        (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) (f i))) ∧
     (∀ (j : ℕ), j ≤ k + 1 → ∀ (τ : ℝ), 0 ≤ τ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g r s → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i τ *
               (iteratedDeriv j
-                (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) (f i)) t) ^ 2 ≤ B i) := by
+                (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) (f i)) t) ^ 2 ≤ B i) := by
   exact DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.perModeConvolution_iteratedDeriv_weightedMass
-    (lam := fun i => TensorEigenIdx.lambda (I := I) (M := M) i)
+    (lam := fun i => TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
     (hlam := fun i => tensor_lambda_nonneg (I := I) (M := M) i)
     (w := fun i σ => tensorSobolevWeight (I := I) (M := M) i σ)
     (hw := fun i σ => tensorSobolevWeight_add_two (I := I) (M := M) i σ)

@@ -43,8 +43,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
 
 theorem WindowedModelWitness.minimizingArm_lift_on_prefix
     {delta kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S x t)
@@ -55,10 +55,10 @@ theorem WindowedModelWitness.minimizingArm_lift_on_prefix
       (∀ v ∈ Icc 0 s, a.point v ∈ W.embedding.target ∧
         W.embedding.symm (a.point v) ∈ W.embedding.source ∧
         W.embedding (W.embedding.symm (a.point v)) = a.point v) := by
-  let : IsManifold ThreeSpaceModel ∞ (W.model).M := W.model.smooth
-  let : IsManifold ThreeSpaceModel 1 M :=
+  let : IsManifold Topology.Manifold.ThreeSpaceModel ∞ (W.model).M := W.model.smooth
+  let : IsManifold Topology.Manifold.ThreeSpaceModel 1 M :=
     IsManifold.of_le (n := ∞) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
-  let : IsManifold ThreeSpaceModel 1 (W.model).M :=
+  let : IsManifold Topology.Manifold.ThreeSpaceModel 1 (W.model).M :=
     IsManifold.of_le (n := ∞) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   have htarget : ∀ v ∈ Icc 0 s, a.point v ∈ W.embedding.target := by
     intro v hv
@@ -98,10 +98,10 @@ theorem WindowedModelWitness.exists_arm_crossing_of_separated_model_endpoints
     ∃ s' ∈ Ioo 0 s,
       W.embedding.symm (a.point s') ∈ T ∧
       W.embedding (W.embedding.symm (a.point s')) = a.point s' := by
-  let : IsManifold ThreeSpaceModel ∞ (W.model).M := W.model.smooth
-  let : IsManifold ThreeSpaceModel 1 M :=
+  let : IsManifold Topology.Manifold.ThreeSpaceModel ∞ (W.model).M := W.model.smooth
+  let : IsManifold Topology.Manifold.ThreeSpaceModel 1 M :=
     IsManifold.of_le (n := ∞) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
-  let : IsManifold ThreeSpaceModel 1 (W.model).M :=
+  let : IsManifold Topology.Manifold.ThreeSpaceModel 1 (W.model).M :=
     IsManifold.of_le (n := ∞) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   obtain ⟨hcont, hzero, hround⟩ := W.minimizingArm_lift_on_prefix a ⟨hs.1.le, hs.2⟩ hbuffer
   let gamma : ℝ → W.model.M := fun v => W.embedding.symm (a.point v)
@@ -114,7 +114,7 @@ theorem WindowedModelWitness.exists_arm_crossing_of_separated_model_endpoints
 
 theorem WindowedModelWitness.exists_arm_slice_crossing_of_model_separation
     {delta kappa eps : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S x t)
-    (F : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder W.model.M ∞)
+    (F : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder W.model.M ∞)
     (neck : StrongNeck S eps x t) (hmap : neck.map = F.trans W.embedding)
     (a : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s h : ℝ} (hs : s ∈ Ioc 0 a.length)
     (hbuffer : Real.sqrt (S.scalar t x) * s < modelRadius delta - 1)
@@ -122,10 +122,10 @@ theorem WindowedModelWitness.exists_arm_slice_crossing_of_model_separation
     (hbase : W.model.basepoint ∈ d.negativeSide)
     (hend : W.embedding.symm (a.point s) ∈ d.positiveSide) :
     ∃ s' ∈ Ioo 0 s, ∃ p : Sphere 2, a.point s' = neck.map (p, h) := by
-  let : IsManifold ThreeSpaceModel ∞ (W.model).M := W.model.smooth
-  let : IsManifold ThreeSpaceModel 1 M :=
+  let : IsManifold Topology.Manifold.ThreeSpaceModel ∞ (W.model).M := W.model.smooth
+  let : IsManifold Topology.Manifold.ThreeSpaceModel 1 M :=
     IsManifold.of_le (n := ∞) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
-  let : IsManifold ThreeSpaceModel 1 (W.model).M :=
+  let : IsManifold Topology.Manifold.ThreeSpaceModel 1 (W.model).M :=
     IsManifold.of_le (n := ∞) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   obtain ⟨s', hs', hmem, hround⟩ :=
     W.exists_arm_crossing_of_separated_model_endpoints a hs hbuffer d hbase hend
@@ -140,7 +140,7 @@ theorem WindowedModelWitness.exists_arm_slice_crossing_of_model_separation
 
 theorem WindowedModelWitness.exists_armNeckHeights_of_model_slice_separations
     {delta kappa alpha : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S x t)
-    (F : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder W.model.M ∞)
+    (F : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder W.model.M ∞)
     (neck : StrongNeck S (2 * alpha) x t) (hmap : neck.map = F.trans W.embedding)
     (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s v H : ℝ}
     (hs : s ∈ Ioc 0 a.length) (hv : v ∈ Ioc 0 b.length)
@@ -155,10 +155,10 @@ theorem WindowedModelWitness.exists_armNeckHeights_of_model_slice_separations
     (hendPos : W.embedding.symm (b.point v) ∈ dpos.positiveSide) :
     ∃ s' ∈ Ioo 0 s, ∃ v' ∈ Ioo 0 v,
       ArmNeckHeights neck a b s' v' := by
-  let : IsManifold ThreeSpaceModel ∞ (W.model).M := W.model.smooth
-  let : IsManifold ThreeSpaceModel 1 M :=
+  let : IsManifold Topology.Manifold.ThreeSpaceModel ∞ (W.model).M := W.model.smooth
+  let : IsManifold Topology.Manifold.ThreeSpaceModel 1 M :=
     IsManifold.of_le (n := ∞) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
-  let : IsManifold ThreeSpaceModel 1 (W.model).M :=
+  let : IsManifold Topology.Manifold.ThreeSpaceModel 1 (W.model).M :=
     IsManifold.of_le (n := ∞) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   have hHpos : 0 < H := (twoArmNoReturnDepth_pos (M := M)).trans_le hdepth
   obtain ⟨s', hs', p, hp⟩ := W.exists_arm_slice_crossing_of_model_separation F neck hmap
@@ -174,7 +174,7 @@ theorem WindowedModelWitness.exists_armNeckHeights_of_model_slice_separations
 
 theorem WindowedModelWitness.exists_transversePath_of_model_slice_separations
     {delta kappa alpha : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S x t)
-    (F : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder W.model.M ∞)
+    (F : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder W.model.M ∞)
     (neck : StrongNeck S (2 * alpha) x t) (hmap : neck.map = F.trans W.embedding)
     (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s v H : ℝ}
     (hs : s ∈ Ioc 0 a.length) (hv : v ∈ Ioc 0 b.length)
@@ -187,15 +187,15 @@ theorem WindowedModelWitness.exists_transversePath_of_model_slice_separations
     (hbasePos : W.model.basepoint ∈ dpos.negativeSide)
     (hendNeg : W.embedding.symm (a.point s) ∈ dneg.positiveSide)
     (hendPos : W.embedding.symm (b.point v) ∈ dpos.positiveSide) :
-    ∃ path : TransversePath (a.point a.length) (b.point b.length)
+    ∃ path : Topology.ThreeManifold.TransversePath (a.point a.length) (b.point b.length)
         (neck.map '' (univ ×ˢ ({0} : Set ℝ))),
       (path.intersection = 1 ∨ path.intersection = -1) ∧
       (∀ w ∈ Icc s a.length, a.point w ∉ neck.map '' (univ ×ˢ ({0} : Set ℝ))) ∧
       (∀ w ∈ Icc v b.length, b.point w ∉ neck.map '' (univ ×ˢ ({0} : Set ℝ))) := by
-  let : IsManifold ThreeSpaceModel ∞ (W.model).M := W.model.smooth
-  let : IsManifold ThreeSpaceModel 1 M :=
+  let : IsManifold Topology.Manifold.ThreeSpaceModel ∞ (W.model).M := W.model.smooth
+  let : IsManifold Topology.Manifold.ThreeSpaceModel 1 M :=
     IsManifold.of_le (n := ∞) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
-  let : IsManifold ThreeSpaceModel 1 (W.model).M :=
+  let : IsManifold Topology.Manifold.ThreeSpaceModel 1 (W.model).M :=
     IsManifold.of_le (n := ∞) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   obtain ⟨s', hs', v', hv', hheight⟩ :=
     W.exists_armNeckHeights_of_model_slice_separations F neck hmap a b hs hv hsa hvb
@@ -207,7 +207,7 @@ theorem WindowedModelWitness.exists_transversePath_of_model_slice_separations
 
 theorem WindowedModelWitness.exists_transversePath_of_opposite_model_slice_sides
     {delta kappa alpha : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S x t)
-    (F : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder W.model.M ∞)
+    (F : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder W.model.M ∞)
     (neck : StrongNeck S (2 * alpha) x t) (hmap : neck.map = F.trans W.embedding)
     (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s v H : ℝ}
     (hs : s ∈ Ioc 0 a.length) (hv : v ∈ Ioc 0 b.length)
@@ -222,15 +222,15 @@ theorem WindowedModelWitness.exists_transversePath_of_opposite_model_slice_sides
         W.embedding.symm (b.point v) ∈ dpos.positiveSide) ∨
       (W.embedding.symm (a.point s) ∈ dpos.positiveSide ∧
         W.embedding.symm (b.point v) ∈ dneg.positiveSide)) :
-    ∃ path : TransversePath (a.point a.length) (b.point b.length)
+    ∃ path : Topology.ThreeManifold.TransversePath (a.point a.length) (b.point b.length)
         (neck.map '' (univ ×ˢ ({0} : Set ℝ))),
       (path.intersection = 1 ∨ path.intersection = -1) ∧
       (∀ w ∈ Icc s a.length, a.point w ∉ neck.map '' (univ ×ˢ ({0} : Set ℝ))) ∧
       (∀ w ∈ Icc v b.length, b.point w ∉ neck.map '' (univ ×ˢ ({0} : Set ℝ))) := by
-  let : IsManifold ThreeSpaceModel ∞ (W.model).M := W.model.smooth
-  let : IsManifold ThreeSpaceModel 1 M :=
+  let : IsManifold Topology.Manifold.ThreeSpaceModel ∞ (W.model).M := W.model.smooth
+  let : IsManifold Topology.Manifold.ThreeSpaceModel 1 M :=
     IsManifold.of_le (n := ∞) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
-  let : IsManifold ThreeSpaceModel 1 (W.model).M :=
+  let : IsManifold Topology.Manifold.ThreeSpaceModel 1 (W.model).M :=
     IsManifold.of_le (n := ∞) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   rcases hends with hends | hends
   · exact W.exists_transversePath_of_model_slice_separations F neck hmap a b hs hv hsa hvb
@@ -248,7 +248,7 @@ theorem WindowedModelWitness.exists_transversePath_of_opposite_model_slice_sides
 
 theorem WindowedModelWitness.exists_transversePath_of_global_cylinder_axial_bounds
     {delta kappa alpha : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S x t)
-    (e : Diffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder W.model.M ∞) (p : Sphere 2)
+    (e : Diffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder W.model.M ∞) (p : Sphere 2)
     (hmark : e (p, 0) = W.model.basepoint)
     (neck : StrongNeck S (2 * alpha) x t)
     (hmap : neck.map = e.toPartialDiffeomorph.trans W.embedding)
@@ -259,15 +259,15 @@ theorem WindowedModelWitness.exists_transversePath_of_global_cylinder_axial_boun
     (hdepth : twoArmNoReturnDepth (M := M) ≤ H) (hH : H < (2 * alpha)⁻¹)
     (hneg : (e.symm (W.embedding.symm (a.point s))).2 < -H)
     (hpos : H < (e.symm (W.embedding.symm (b.point v))).2) :
-    ∃ path : TransversePath (a.point a.length) (b.point b.length)
+    ∃ path : Topology.ThreeManifold.TransversePath (a.point a.length) (b.point b.length)
         (neck.map '' (univ ×ˢ ({0} : Set ℝ))),
       (path.intersection = 1 ∨ path.intersection = -1) ∧
       (∀ w ∈ Icc s a.length, a.point w ∉ neck.map '' (univ ×ˢ ({0} : Set ℝ))) ∧
       (∀ w ∈ Icc v b.length, b.point w ∉ neck.map '' (univ ×ˢ ({0} : Set ℝ))) := by
-  let : IsManifold ThreeSpaceModel ∞ (W.model).M := W.model.smooth
-  let : IsManifold ThreeSpaceModel 1 M :=
+  let : IsManifold Topology.Manifold.ThreeSpaceModel ∞ (W.model).M := W.model.smooth
+  let : IsManifold Topology.Manifold.ThreeSpaceModel 1 M :=
     IsManifold.of_le (n := ∞) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
-  let : IsManifold ThreeSpaceModel 1 (W.model).M :=
+  let : IsManifold Topology.Manifold.ThreeSpaceModel 1 (W.model).M :=
     IsManifold.of_le (n := ∞) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   let _ : Nonempty (Sphere 2) := ⟨p⟩
   let dneg := (TwoSidedSeparation.prodLevel e.toHomeomorph (-H)).symm

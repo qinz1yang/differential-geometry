@@ -52,15 +52,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N M : Type*}
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+  [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
 
 def _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.rescaleStatic
-    {h : SmoothRiemannianMetric I N} {g : SmoothRiemannianMetric ThreeSpaceModel M}
+    {h : SmoothRiemannianMetric I N} {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
     {F : N → M} {K : Set N} {times : Set ℝ} {order : ℕ} {eps : ℝ}
-    (C : MetricComparisonOn (fun _ => h) (fun _ => g) F K times order eps)
+    (C : Geometry.Metric.Comparison.MetricComparisonOn (fun _ => h) (fun _ => g) F K times order eps)
     {t : ℝ} (ht : t ∈ times) (heps : 0 ≤ eps)
     (c d : ℝ) (hc : 0 < c) (hd : 0 < d) (T : Set ℝ) :
-    MetricComparisonOn (fun _ => scaleMetric c hc h) (fun _ => scaleMetric d hd g)
+    Geometry.Metric.Comparison.MetricComparisonOn (fun _ => scaleMetric c hc h) (fun _ => scaleMetric d hd g)
       F K T order
       ((max 1 (Real.sqrt c)⁻¹) ^ (order + 2) *
         (d * eps + |d - c| * Real.sqrt (Module.finrank ℝ E))) := by

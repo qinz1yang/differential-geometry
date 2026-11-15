@@ -39,15 +39,15 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-variable {X : PointedFlowSeq.{u, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel}
+variable {X : PointedFlowSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
   {phi : ℕ → ℕ} (Phi : PointedCGHMaps X P phi)
-  {R : SmoothRiemannianMetric ThreeSpaceModel P.M} {bf : BumpFamily Phi}
+  {R : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M} {bf : BumpFamily Phi}
   {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
 
 def HalfLineMetricConvergenceData.pointedFlow
     (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
     (hcarrier : X.D.carrier = Iic 0) (hregular : Iio 0 ⊆ X.D.regular) :
-    PointedFlowData.{u, 0, 0} ThreeSpaceModel X.D := by
+    PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel X.D := by
   let _ : NeZero (Module.finrank ℝ Surgery.Topology.ThreeSpace) :=
     ⟨by simp [Surgery.Topology.ThreeSpace]⟩
   exact { M := P.M

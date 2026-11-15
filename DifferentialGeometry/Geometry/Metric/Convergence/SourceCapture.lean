@@ -26,7 +26,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology BigOperators
 
@@ -156,8 +155,8 @@ end Convergence
 
 
 theorem metricSourceCapture_of_metricConvergenceData
-    {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel}
-    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {f : ℕ → ℕ}
+    {X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
+    {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {f : ℕ → ℕ}
     {F : PointedRiemannianConvergenceMaps X P f}
     (C : MetricConvergenceData F)
     (hreference : ∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric)

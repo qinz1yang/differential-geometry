@@ -53,7 +53,7 @@ structure ClosedBirthPreparedClass (pBase : CutoffParameters) (C : ClosedBirthCo
       V.toHistory.activeStage t ≠ 0 →
       ∀ y : (V.toHistory.stageAt t).Carrier,
         Qbirth < metricScalarAt (V.initialMetric (V.toHistory.activeStage t)) y →
-        ∃ W : SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
           C.epsilon C.Cbirth (max C.Cbirth (C.Cgrad : ℝ)) y,
           W.capTubeHasNeckChart C.epsilon
   epsilon_strong : C.epsilon ≤ εStrong.{u}
@@ -124,7 +124,7 @@ structure PreparedSpatialState (pBase : CutoffParameters) (C : ClosedBirthConsta
     ∀ x : (history.toHistory.stageAt t).Carrier,
       (parameters.neckRadius t ^ 2)⁻¹ < metricScalarAt
         (history.toHistory.stageMetric (history.toHistory.activeStage t) t) x →
-      ∃ W : SpatialCanonicalWitness
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness
         (history.toHistory.stageMetric (history.toHistory.activeStage t) t)
         C.epsilon (max C.C1s C.Cbirth) (max C.C2s (max C.Cbirth (C.Cgrad : ℝ))) x,
         W.capTubeHasNeckChart C.epsilon
@@ -139,11 +139,11 @@ structure PreparedSpatialState (pBase : CutoffParameters) (C : ClosedBirthConsta
     ∀ x : (history.toHistory.stageAt t).Carrier,
       (parameters.neckRadius t ^ 2)⁻¹ < metricScalarAt
         (history.toHistory.stageMetric (history.toHistory.activeStage t) t) x →
-      ∃ W : SpatialCanonicalWitness
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness
           (history.toHistory.stageMetric (history.toHistory.activeStage t) t)
           C.epsilon spatialRadiusCoefficient spatialScalarComparison x,
         W.capTubeHasNeckChart C.epsilon ∧
-        ∀ nk, W.alternative = SpatialCanonicalAlternative.neck nk →
+        ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
           ∃ (s' : ℝ) (G : (history.stage (history.toHistory.activeStage t)).IncomingSlab
               (history.time (history.toHistory.activeStage t)) s'),
             (∀ τ ∈ Icc (history.time (history.toHistory.activeStage t)) (t : ℝ),

@@ -21,8 +21,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
   {delta kappa eps C1 C2 : ℝ} {x : M} {t : ℝ}
 
 omit [T2Space M] [SigmaCompactSpace M] in
@@ -30,7 +30,7 @@ theorem WindowedModelWitness.canonical_domain_subset_comparison_ball
     (W : WindowedModelWitness delta kappa S x t)
     (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
     (hbuffer : 2 * C1 ≤ modelRadius delta) :
-    K.domain.carrier ⊆ riemannianClosedBallOf (I := ThreeSpaceModel)
+    K.domain.carrier ⊆ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel)
       (W.model.S.base.metric 0) W.model.basepoint (modelRadius delta) := by
   have hscalar : W.model.S.scalar 0 W.model.basepoint = 1 := W.model_scalar_base
   have hr : K.radius ≤ C1 := by
@@ -46,7 +46,7 @@ theorem WindowedModelWitness.canonical_domain_subset_source
     (hbuffer : 2 * C1 ≤ modelRadius delta) :
     K.domain.carrier ⊆ W.embedding.source := by
   exact (W.canonical_domain_subset_comparison_ball K hbuffer).trans
-    ((riemannianClosedBallOf_mono (I := ThreeSpaceModel) (W.model.S.base.metric 0)
+    ((riemannianClosedBallOf_mono (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.base.metric 0)
       W.model.basepoint (by linarith : modelRadius delta ≤ modelRadius delta + 1)).trans
       W.buffered_ball)
 
@@ -63,7 +63,7 @@ omit [SigmaCompactSpace M] in
 def WindowedModelWitness.canonicalDomainImage
     (W : WindowedModelWitness delta kappa S x t)
     (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
-    (hbuffer : 2 * C1 ≤ modelRadius delta) : CompactDomain M :=
+    (hbuffer : 2 * C1 ≤ modelRadius delta) : Geometry.Neck.CompactDomain M :=
   K.domain.map W.embedding (W.canonical_domain_subset_source K hbuffer)
 
 omit [SigmaCompactSpace M] in

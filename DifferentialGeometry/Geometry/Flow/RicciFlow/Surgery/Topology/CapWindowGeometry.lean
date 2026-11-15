@@ -194,7 +194,7 @@ theorem exists_uniform_incoming_cap_product_exclusion
         [T2Space N] [ConnectedSpace N] [SigmaCompactSpace N]
         (hprod : SmoothRiemannianMetric Jp N), Module.finrank ℝ F = 2 →
       ∀ (O : TopologicalSpace.Opens (N × ℝ)) (V : TopologicalSpace.Opens G.terminalRegularOpen)
-        (Φ : O ≃ₘ⟮Jp.prod 𝓘(ℝ), ThreeSpaceModel⟯ V),
+        (Φ : O ≃ₘ⟮Jp.prod 𝓘(ℝ), Topology.Manifold.ThreeSpaceModel⟯ V),
       riemannianBallOf (scaleMetric Q hQ L.metric) x (4 * Real.sqrt A * r) ⊆ V →
       ∀ δprod : ℝ, δprod ≤ 1/4 → 720 * δprod < ((7/8 : ℝ) / A) / 16 →
       (∀ y : V, ∀ n : ℕ, n ≤ 2 →

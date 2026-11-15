@@ -56,7 +56,7 @@ theorem local_scalar_comparison_of_short_time_lower_bound :
         (∀ w ∈ riemannianBallOf (G.flow.base.metric t) y (Rad / Real.sqrt (G.flow.scalar t y)),
           w ∈ U) →
         (∀ x ∈ U, q < G.flow.scalar t x →
-          ∃ W : SpatialCanonicalWitness (G.flow.base.metric t) ε C1 C2 x,
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric t) ε C1 C2 x,
             W.capTubeHasNeckChart ε) →
         (∀ j : Fin H.eventCount,
           ∀ (first : Fin (H.eventCount + 1)) (hf : first ≤ j.castSucc),

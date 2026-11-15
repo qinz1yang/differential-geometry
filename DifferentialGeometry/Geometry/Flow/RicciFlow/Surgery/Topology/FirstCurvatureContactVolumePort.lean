@@ -145,7 +145,7 @@ theorem exists_ball_volume_lower_of_seed_and_canonical_first_contacts
         r ^ 4 * normSq0S g y 4 (metricRm04At g y) ≤ (1 : ℝ) / 4) →
       (∀ w : P.Carrier,
         r ^ 4 * normSq0S g w 4 (metricRm04At g w) = 1 →
-        ∃ V : SpatialCanonicalWitness g ε C1 C2 w, V.capTubeHasNeckChart ε) →
+        ∃ V : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 w, V.capTubeHasNeckChart ε) →
       ENNReal.ofReal (κ * ρ ^ 3) ≤
         riemannianVolumeMeasure ThreeModel P.Carrier g (riemannianBallOf g x ρ) := by
   classical

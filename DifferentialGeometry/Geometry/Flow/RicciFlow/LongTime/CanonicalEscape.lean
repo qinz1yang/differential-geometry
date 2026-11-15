@@ -120,7 +120,7 @@ theorem RetainedCoreHistory.exists_pointed_scalar_escape_of_canonical_base
       (Ico ((H i).time (Fin.last (H i).eventCount)) (time i) ∩ Ici (a i)) Phi) →
     ∀ ε C1 C2 : ℝ,
     (∀ᶠ i in atTop,
-      ∃ W : Perelman.CanonicalNeighborhood.FiniteHorn.SpatialCanonicalWitness
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness
           ((A i).flow.base.metric (time i)) ε C1 C2 (x i).val,
         W.capTubeHasNeckChart ε ∧ ∃ y ∈ connectedComponent (x i).val,
           C2 * metricScalarAt ((A i).flow.base.metric (time i)) y <

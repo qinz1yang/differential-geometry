@@ -29,9 +29,9 @@ theorem cutTubeDisjoint_of_wholeComponent (Rc : GeometricCutoffRecord H i pp)
     (hsmall : eps * (10 * C1w * Real.sqrt C2w) ≤ 1)
     {p' : (H.stage i.castSucc).Carrier} {v : ℕ → ℝ}
     (hvt : Tendsto v atTop (𝓝[<] H.time i.succ))
-    (hW : ∃ᶠ n in atTop, ∃ W : SpatialCanonicalWitness
+    (hW : ∃ᶠ n in atTop, ∃ W : Geometry.Neck.SpatialCanonicalWitness
       ((H.event i).incoming.flow.base.metric (v n)) η C1w C2w p',
-      (∃ wh d sc, W.alternative = .positive wh d sc) ∨ ∃ wh R, W.alternative = .round wh R) :
+      (∃ wh d sc, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.positive wh d sc) ∨ ∃ wh R, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.round wh R) :
     ∀ j, Disjoint (connectedComponent p')
       (Set.range ((H.event i).transition.trace.tubes.tube j)) := by
   intro j
@@ -58,27 +58,27 @@ theorem htrans_event_record (Rc : GeometricCutoffRecord H i pp) {eps : ℝ}
     (hcross : (H.event i).RegularCrossing p q)
     {ε C1f C2f m : ℝ} {kk : ℕ} (D : (H.event i).BufferedFootprintData p q ε C1f C2f m kk)
     {η₁ C1₁ C2₁ C1 C2 : ℝ} (hε : 0 < ε) (hη₁ : 0 < η₁)
-    (hη : 13000 * η₁ ≤ neckModelTolerance (ε / 2))
+    (hη : 13000 * η₁ ≤ Geometry.Neck.neckModelTolerance (ε / 2))
     (hsmall : η₁ ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊) (hC1₁ : 1 ≤ C1₁) (hC2₁ : 1 ≤ C2₁)
     (hC1f : max C1₁ 9 + Real.sqrt C2₁ ≤ C1f) (hC2f : 1200 * C2₁ ≤ C2f) (hm : m ≤ 1 / 20)
     (hm' : m ≤ 1 / (10 * C1₁ * Real.sqrt C2₁)) (h1 : 2 * C1f ≤ C1) (h2 : 1000 * C2f ≤ C2)
     (hδ : eps * (10 * C1₁ * Real.sqrt C2₁) ≤ 1)
-    (hnot : ¬ ∃ W : SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2 q,
+    (hnot : ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2 q,
       W.capTubeHasNeckChart ε) :
-    ∃ᶠ n in atTop, ¬ ∃ W : SpatialCanonicalWitness
+    ∃ᶠ n in atTop, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness
       ((H.event i).incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p, W.capTubeHasNeckChart η₁ := by
-  have hlt : neckModelTolerance (ε / 2) < 1 / 11 := by
-    have := neckModelTolerance_le (ε / 2)
+  have hlt : Geometry.Neck.neckModelTolerance (ε / 2) < 1 / 11 := by
+    have := Geometry.Neck.neckModelTolerance_le (ε / 2)
     linarith [D.ηout_lt]
   have hA := MetricCutCapEvent.frequently_not_fineMargin D
-    (le_refl (neckModelTolerance (ε / 2))) h1 h2 hnot
+    (le_refl (Geometry.Neck.neckModelTolerance (ε / 2))) h1 h2 hnot
   intro hev
-  have hev' : ∀ᶠ n in atTop, ∃ W : SpatialCanonicalWitness
+  have hev' : ∀ᶠ n in atTop, ∃ W : Geometry.Neck.SpatialCanonicalWitness
       ((H.event i).incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p, W.capTubeHasNeckChart η₁ :=
     hev.mono fun n hn => not_not.mp hn
-  have hposround : ∃ᶠ n in atTop, ∃ W : SpatialCanonicalWitness
+  have hposround : ∃ᶠ n in atTop, ∃ W : Geometry.Neck.SpatialCanonicalWitness
       ((H.event i).incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p,
-      (∃ wh d sc, W.alternative = .positive wh d sc) ∨ ∃ wh R, W.alternative = .round wh R := by
+      (∃ wh d sc, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.positive wh d sc) ∨ ∃ wh R, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.round wh R := by
     refine (hA.and_eventually hev').mono fun n ⟨hbad, W, hW⟩ => ⟨W, ?_⟩
     exact Geometry.Neck.alt_posOrRound_of_not_fineMarginGood
       (g := (H.event i).incoming.flow.base.metric (D.v n)) hη (by linarith) hC1f hC2f hm hm'

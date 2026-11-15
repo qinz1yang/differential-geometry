@@ -9,7 +9,9 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (ThreeSpaceModel MetricComparisonOn MetricComparisonOn.ofMapMetricApproximation)
+open DifferentialGeometry.Geometry.Metric.Comparison (MetricComparisonOn)
+open DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn (ofMapMetricApproximation)
+open DifferentialGeometry.Topology.Manifold (ThreeSpaceModel)
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (standardCapWindow)
 open scoped Manifold ContDiff BigOperators Topology
@@ -17,11 +19,11 @@ namespace DifferentialGeometry.RicciFlow
 
 private theorem mfderiv_subtypeVal_symm_apply {D : ℝ} (hne : Nonempty (standardCapWindow D))
     {z : EuclideanSpace ℝ (Fin 3)} (hz : z ∈ (standardCapWindow D : Set (EuclideanSpace ℝ (Fin 3))))
-    (u : TangentSpace Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel z) :
-    mfderiv Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel
-      (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel)
+    (u : TangentSpace Topology.Manifold.ThreeSpaceModel z) :
+    mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel
+      (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := Topology.Manifold.ThreeSpaceModel)
         (standardCapWindow D) hne).symm z u = u := by
-  let i := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel)
+  let i := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := Topology.Manifold.ThreeSpaceModel)
     (standardCapWindow D) hne
   have hsrc : i.symm.source = (standardCapWindow D : Set (EuclideanSpace ℝ (Fin 3))) :=
     (standardCapWindow D).openPartialHomeomorphSubtypeCoe_target hne
@@ -30,11 +32,11 @@ private theorem mfderiv_subtypeVal_symm_apply {D : ℝ} (hne : Nonempty (standar
       id :=
     Filter.eventuallyEq_of_mem (i.open_target.mem_nhds hz') fun q hq => i.right_inv' hq
   have hcomp := mfderiv_comp z
-    (hasMFDerivAt_subtype_val (I := Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel) (standardCapWindow D) (i.symm z)).mdifferentiableAt
+    (hasMFDerivAt_subtype_val (I := Topology.Manifold.ThreeSpaceModel) (standardCapWindow D) (i.symm z)).mdifferentiableAt
     (i.symm.mdifferentiableAt (by decide) hz')
   rw [mfderiv_subtype_val] at hcomp
-  have h1 : mfderiv Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel (fun q => ((i.symm q : standardCapWindow D) :
-      EuclideanSpace ℝ (Fin 3))) z u = mfderiv Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel i.symm z u :=
+  have h1 : mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (fun q => ((i.symm q : standardCapWindow D) :
+      EuclideanSpace ℝ (Fin 3))) z u = mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel i.symm z u :=
     DFunLike.congr_fun hcomp u
   rw [hloc.mfderiv_eq, mfderiv_id] at h1
   exact h1.symm
@@ -67,14 +69,14 @@ theorem StandardSolution.exists_window_metricComparisonOn {Θ : ℝ} (hΘ0 : 0 �
     (order : ℕ) {η : ℝ} (hη : 0 < η) (hη1 : η < 1) :
     ∃ e : ℝ, 0 < e ∧ ∀ (D : ℝ) (hne : Nonempty (standardCapWindow D)) (Q : StandardSolution)
       (T : ℝ), T ∈ Icc 0 Θ →
-      ∀ g : SmoothRiemannianMetric Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel (standardCapWindow D),
+      ∀ g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (standardCapWindow D),
         (∀ i ≤ order, ∀ v : standardCapWindow D,
           metricDerivNorm i g ((Q.val.metric T).restrictOpen (standardCapWindow D))
             (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) v < e) →
       ∀ U : Set (EuclideanSpace ℝ (Fin 3)),
         closure U ⊆ (standardCapWindow D : Set (EuclideanSpace ℝ (Fin 3))) →
         Nonempty (MetricComparisonOn (fun _ => Q.val.metric T) (fun _ => g)
-          ((DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel)
+          ((DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := Topology.Manifold.ThreeSpaceModel)
             (standardCapWindow D) hne).symm : EuclideanSpace ℝ (Fin 3) → standardCapWindow D)
           U {0} order η) := by
   obtain ⟨Dr, hDr, href⟩ := exists_uniform_standard_metric_deriv_norm_reference_bound Θ hΘ0 hΘ order
@@ -82,7 +84,7 @@ theorem StandardSolution.exists_window_metricComparisonOn {Θ : ℝ} (hΘ0 : 0 �
   refine ⟨η / ((Dr + 1) * ((order : ℝ) + 1)), div_pos hη hpos, ?_⟩
   intro D hne Q T hT g hclose U hU
   let W := standardCapWindow D
-  let i := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel) W hne
+  let i := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := Topology.Manifold.ThreeSpaceModel) W hne
   have hsrc : i.symm.source = (W : Set (EuclideanSpace ℝ (Fin 3))) :=
     W.openPartialHomeomorphSubtypeCoe_target hne
   have hUW : U ⊆ (W : Set (EuclideanSpace ℝ (Fin 3))) := subset_closure.trans hU
@@ -102,7 +104,7 @@ theorem StandardSolution.exists_window_metricComparisonOn {Θ : ℝ} (hΘ0 : 0 �
   · intro a ha x hx
     have hxV : x ∈ (V : Set (EuclideanSpace ℝ (Fin 3))) := hKV (subset_closure hx)
     let xw : W := ⟨x, hUW hx⟩
-    have hGe : ∀ᶠ y in 𝓝 xw, ∀ v w : TangentSpace Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel y,
+    have hGe : ∀ᶠ y in 𝓝 xw, ∀ v w : TangentSpace Topology.Manifold.ThreeSpaceModel y,
         (G.restrictOpen W).inner y v w = g.inner y v w := by
       filter_upwards [continuous_subtype_val.continuousAt.preimage_mem_nhds
         (V.isOpen.mem_nhds hxV)] with y hy v w
@@ -136,13 +138,13 @@ theorem StandardSolution.exists_window_metricComparisonOn_of_lt {Θ : ℝ} (hΘ0
     (hΘ : Θ < 1) (order : ℕ) {η : ℝ} (hη : 0 < η) (hη1 : η < 1) :
     ∃ e : ℝ, 0 < e ∧ ∀ (D : ℝ) (hne : Nonempty (standardCapWindow D)) (Q : StandardSolution)
       (T : ℝ), T ∈ Icc 0 Θ →
-      ∀ g : SmoothRiemannianMetric Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel (standardCapWindow D),
+      ∀ g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (standardCapWindow D),
         (∀ i ≤ order, ∀ v : standardCapWindow D,
           metricDerivNorm i g ((Q.val.metric T).restrictOpen (standardCapWindow D))
             (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) v < e) →
       ∀ D' : ℝ, D' < D →
         Nonempty (MetricComparisonOn (fun _ => Q.val.metric T) (fun _ => g)
-          ((DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel)
+          ((DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := Topology.Manifold.ThreeSpaceModel)
             (standardCapWindow D) hne).symm : EuclideanSpace ℝ (Fin 3) → standardCapWindow D)
           (standardCapWindow D') {0} order η) := by
   obtain ⟨e, he, h⟩ := StandardSolution.exists_window_metricComparisonOn hΘ0 hΘ order hη hη1

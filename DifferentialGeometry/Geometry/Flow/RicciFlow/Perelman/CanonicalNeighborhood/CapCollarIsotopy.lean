@@ -18,15 +18,15 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] {D : RealTimeInterval}
-  {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps t : ℝ} {x : M} {U : Set M}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] {D : RealTimeInterval}
+  {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps t : ℝ} {x : M} {U : Set M}
 
 theorem LocalCap.exists_isotopy_image_tube_strip
     (cap : LocalCap S eps x t U) :
-    ∃ d : ℝ, 0 < d ∧ d < 1 ∧ ∃ F : ℝ → M ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ M,
-      ContMDiff (𝓘(ℝ).prod ThreeSpaceModel) ThreeSpaceModel ∞ (fun q : ℝ × M => F q.1 q.2) ∧
-      ContMDiff (𝓘(ℝ).prod ThreeSpaceModel) ThreeSpaceModel ∞ (fun q : ℝ × M => (F q.1).symm q.2) ∧
-      F 0 = Diffeomorph.refl ThreeSpaceModel M ∞ ∧
+    ∃ d : ℝ, 0 < d ∧ d < 1 ∧ ∃ F : ℝ → M ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ M,
+      ContMDiff (𝓘(ℝ).prod Topology.Manifold.ThreeSpaceModel) Topology.Manifold.ThreeSpaceModel ∞ (fun q : ℝ × M => F q.1 q.2) ∧
+      ContMDiff (𝓘(ℝ).prod Topology.Manifold.ThreeSpaceModel) Topology.Manifold.ThreeSpaceModel ∞ (fun q : ℝ × M => (F q.1).symm q.2) ∧
+      F 0 = Diffeomorph.refl Topology.Manifold.ThreeSpaceModel M ∞ ∧
       (∀ s, F s x = x ∧ (F s).symm x = x) ∧
       (∀ s, F s '' U = U ∧ (F s).symm '' U = U) ∧
       (∀ s ∈ Icc (0 : ℝ) 1,
@@ -94,16 +94,16 @@ theorem LocalCap.exists_isotopy_image_tube_strip
         rw [prodMap_image_prod, image_id, hinterval]
 
 theorem LocalCap.exists_isotopy_with_strict_tube_depth [PreconnectedSpace M]
-    (cap : LocalCap S eps x t U) (g : SmoothRiemannianMetric ThreeSpaceModel M) {r : ℝ}
-    (hdepth : ∀ y ∈ frontier cap.core.carrier, r ≤ metricDistance g x y) :
-    ∃ F : ℝ → M ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ M,
-      ContMDiff (𝓘(ℝ).prod ThreeSpaceModel) ThreeSpaceModel ∞ (fun q : ℝ × M => F q.1 q.2) ∧
-      ContMDiff (𝓘(ℝ).prod ThreeSpaceModel) ThreeSpaceModel ∞ (fun q : ℝ × M => (F q.1).symm q.2) ∧
-      F 0 = Diffeomorph.refl ThreeSpaceModel M ∞ ∧
+    (cap : LocalCap S eps x t U) (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) {r : ℝ}
+    (hdepth : ∀ y ∈ frontier cap.core.carrier, r ≤ Geometry.Metric.metricDistance g x y) :
+    ∃ F : ℝ → M ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ M,
+      ContMDiff (𝓘(ℝ).prod Topology.Manifold.ThreeSpaceModel) Topology.Manifold.ThreeSpaceModel ∞ (fun q : ℝ × M => F q.1 q.2) ∧
+      ContMDiff (𝓘(ℝ).prod Topology.Manifold.ThreeSpaceModel) Topology.Manifold.ThreeSpaceModel ∞ (fun q : ℝ × M => (F q.1).symm q.2) ∧
+      F 0 = Diffeomorph.refl Topology.Manifold.ThreeSpaceModel M ∞ ∧
       (∀ s, F s x = x ∧ (F s).symm x = x) ∧
       (∀ s, F s '' U = U ∧ (F s).symm '' U = U) ∧
       (∀ s ∈ Ioc (0 : ℝ) 1, ∃ r' : ℝ, r < r' ∧
-        ∀ y ∈ F s '' cap.tube, r' ≤ metricDistance g x y) ∧
+        ∀ y ∈ F s '' cap.tube, r' ≤ Geometry.Metric.metricDistance g x y) ∧
       ∃ K : Set M, IsCompact K ∧ K ⊆ interior U \ {x} ∧
         ∀ s, EqOn (F s) id Kᶜ ∧ EqOn (F s).symm id Kᶜ := by
   obtain ⟨d, hd, hd1, F, hF, hFi, hF0, hFx, hFU, htube, hsupport⟩ :=

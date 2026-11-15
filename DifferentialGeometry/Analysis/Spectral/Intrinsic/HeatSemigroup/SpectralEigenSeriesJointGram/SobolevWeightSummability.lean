@@ -65,10 +65,10 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma weight_two_rpow_eq_sq (g : SmoothRiemannianMetric I M)
-    (i : TensorEigenIdx (I := I) (M := M) g 0 2) (pp : ℝ) :
+    (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) (pp : ℝ) :
     tensorSobolevWeight (I := I) (M := M) i (2 * pp)
-      = ((1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ pp) ^ 2 := by
-  have hbase_pos : (0 : ℝ) < 1 + TensorEigenIdx.lambda (I := I) (M := M) i := by
+      = ((1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ pp) ^ 2 := by
+  have hbase_pos : (0 : ℝ) < 1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i := by
     have := tensor_lambda_nonneg (I := I) (M := M) i; linarith
   unfold tensorSobolevWeight
   rw [show (2 : ℝ) * pp = pp * 2 by ring, Real.rpow_mul hbase_pos.le, Real.rpow_two]
@@ -76,14 +76,14 @@ private lemma weight_two_rpow_eq_sq (g : SmoothRiemannianMetric I M)
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 lemma abs_le_sqrt_of_weight_sq_le (g : SmoothRiemannianMetric I M)
-    (i : TensorEigenIdx (I := I) (M := M) g 0 2) (pp : ℝ) {v C : ℝ}
+    (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) (pp : ℝ) {v C : ℝ}
     (h : tensorSobolevWeight (I := I) (M := M) i (2 * pp) * v ^ 2 ≤ C) :
-    |v| ≤ Real.sqrt C * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-pp) := by
-  have hbase_pos : (0 : ℝ) < 1 + TensorEigenIdx.lambda (I := I) (M := M) i := by
+    |v| ≤ Real.sqrt C * (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-pp) := by
+  have hbase_pos : (0 : ℝ) < 1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i := by
     have := tensor_lambda_nonneg (I := I) (M := M) i; linarith
   have hw := weight_two_rpow_eq_sq (I := I) (M := M) g i pp
   rw [hw] at h
-  set W : ℝ := (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ pp with hW_def
+  set W : ℝ := (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ pp with hW_def
   have hW_pos : 0 < W := Real.rpow_pos_of_pos hbase_pos _
   have hC_nn : 0 ≤ C := le_trans (by positivity) h
   have habs : |v| ≤ Real.sqrt C / W := by
@@ -100,24 +100,24 @@ lemma abs_le_sqrt_of_weight_sq_le (g : SmoothRiemannianMetric I M)
 
 omit [BoundarylessManifold I M] in
 lemma summable_sqrt_mul_weight_neg (g : SmoothRiemannianMetric I M)
-    (Cm : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (hCm : Summable Cm)
+    (Cm : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (hCm : Summable Cm)
     (hCm_nn : ∀ i, 0 ≤ Cm i) {sW : ℝ} (hsW : ((weylSobolevExp (E := E) : ℕ) : ℝ) < sW) :
-    Summable (fun i : TensorEigenIdx (I := I) (M := M) g 0 2 =>
+    Summable (fun i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 =>
       Real.sqrt (Cm i) * tensorSobolevWeight (I := I) (M := M) i (-sW)) := by
-  have hbase_pos : ∀ i : TensorEigenIdx (I := I) (M := M) g 0 2,
-      (0 : ℝ) < 1 + TensorEigenIdx.lambda (I := I) (M := M) i := fun i => by
+  have hbase_pos : ∀ i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2,
+      (0 : ℝ) < 1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i := fun i => by
     have := tensor_lambda_nonneg (I := I) (M := M) i; linarith
-  have hweyl : Summable (fun i : TensorEigenIdx (I := I) (M := M) g 0 2 =>
+  have hweyl : Summable (fun i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 =>
       tensorSobolevWeight (I := I) (M := M) i (-(2 * sW))) := by
     refine tensorEigen_summable_negpow (I := I) (M := M) g (2 * sW) ?_
     have h0 : (0 : ℝ) ≤ ((weylSobolevExp (E := E) : ℕ) : ℝ) := by positivity
     nlinarith [h0]
-  have hw_sq : ∀ i : TensorEigenIdx (I := I) (M := M) g 0 2,
+  have hw_sq : ∀ i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2,
       tensorSobolevWeight (I := I) (M := M) i (-sW) ^ 2
         = tensorSobolevWeight (I := I) (M := M) i (-(2 * sW)) := by
     intro i
     unfold tensorSobolevWeight
-    rw [← Real.rpow_natCast ((1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-sW)) 2,
+    rw [← Real.rpow_natCast ((1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-sW)) 2,
       ← Real.rpow_mul (hbase_pos i).le]
     congr 1; push_cast; ring
   have hbound : ∀ i, Real.sqrt (Cm i) * tensorSobolevWeight (I := I) (M := M) i (-sW)

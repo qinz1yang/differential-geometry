@@ -55,27 +55,27 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
   {eps t : ℝ} {x : M} {U : Set M}
 
 theorem LocalCap.exists_ball_complement_chart_of_core_ball_complement_chart
     (cap : LocalCap S eps x t U)
     {Z : Type*} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z] [T2Space Z] [CompactSpace Z]
-    (b : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace Z ∞)
-    (P : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Z M ∞)
+    (b : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ThreeSpace Z ∞)
+    (P : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Z M ∞)
     (hb : closedBall (0 : ThreeSpace) 1 ⊆ b.source)
     (hP : (b '' ball (0 : ThreeSpace) 1)ᶜ ⊆ P.source)
     (hcore : P '' (b '' ball (0 : ThreeSpace) 1)ᶜ = cap.core.carrier) :
-    ∃ (B : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Z M ∞)
-      (F : ThreeSpace ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ ThreeSpace),
+    ∃ (B : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Z M ∞)
+      (F : ThreeSpace ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ ThreeSpace),
       F '' closedBall (0 : ThreeSpace) 1 = closedBall (0 : ThreeSpace) 1 ∧
       ((b ∘ F) '' ball (0 : ThreeSpace) (1 / 2))ᶜ ⊆ B.source ∧
       B '' ((b ∘ F) '' ball (0 : ThreeSpace) (1 / 2))ᶜ = U ∧
       EqOn B P (b '' ball (0 : ThreeSpace) 1)ᶜ ∧
       (∀ q : Sphere 2, ∀ a ∈ Icc (0 : ℝ) 1,
         B (b (F ((1 - a / 2) • (q : ThreeSpace)))) = cap.tubeMap (q, a)) ∧
-      ∃ V : Set Cylinder, IsOpen V ∧ univ ×ˢ Icc (0 : ℝ) 1 ⊆ V ∧
+      ∃ V : Set Geometry.Neck.Cylinder, IsOpen V ∧ univ ×ˢ Icc (0 : ℝ) 1 ⊆ V ∧
         EqOn (fun q => B (b (F ((1 - q.2 / 2) • (q.1 : ThreeSpace))))) cap.tubeMap V := by
   have hK : IsCompact (b '' ball (0 : ThreeSpace) 1)ᶜ :=
     (b.toOpenPartialHomeomorph.isOpen_image_of_subset_source isOpen_ball
@@ -101,18 +101,18 @@ theorem LocalCap.exists_ball_complement_chart_of_core_ball_complement_chart
 theorem LocalCap.exists_projective_model_of_core_projective_chart
     (cap : LocalCap S eps x t U)
     {Z : Type u} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
-    [IsManifold ThreeSpaceModel ∞ Z] [T2Space Z] [CompactSpace Z]
-    (pr : ProjectivePresentation Z)
-    (b : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace Z ∞)
-    (P : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Z M ∞)
+    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ Z] [T2Space Z] [CompactSpace Z]
+    (pr : Geometry.Neck.ProjectivePresentation Z)
+    (b : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ThreeSpace Z ∞)
+    (P : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Z M ∞)
     (hb : closedBall (0 : ThreeSpace) 1 ⊆ b.source)
     (hP : (b '' ball (0 : ThreeSpace) 1)ᶜ ⊆ P.source)
     (hcore : P '' (b '' ball (0 : ThreeSpace) 1)ᶜ = cap.core.carrier) :
-    ∃ (e : RealProjectiveThreeSpace ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ Z),
+    ∃ (e : RealProjectiveThreeSpace ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ Z),
       (∀ a : Sphere 3, e (realProjectiveSpaceQuotientMap a) = pr.quotient a) ∧
-      ∃ (b' : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace Z ∞)
-      (B : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Z M ∞)
-      (F : ThreeSpace ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ ThreeSpace),
+      ∃ (b' : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ThreeSpace Z ∞)
+      (B : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Z M ∞)
+      (F : ThreeSpace ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ ThreeSpace),
       (∀ z, b' z = b (F ((1 / 2 : ℝ) • z))) ∧
       F '' closedBall (0 : ThreeSpace) 1 = closedBall (0 : ThreeSpace) 1 ∧
       closedBall (0 : ThreeSpace) 2 ⊆ b'.source ∧
@@ -121,8 +121,8 @@ theorem LocalCap.exists_projective_model_of_core_projective_chart
       EqOn B P (b '' ball (0 : ThreeSpace) 1)ᶜ ∧
       (∀ q : Sphere 2, ∀ a ∈ Icc (0 : ℝ) 1,
         B (b' ((2 - a) • (q : ThreeSpace))) = cap.tubeMap (q, a)) ∧
-      Nonempty (CapCore U) ∧
-      ∃ V : Set Cylinder, IsOpen V ∧ univ ×ˢ Icc (0 : ℝ) 1 ⊆ V ∧
+      Nonempty (Geometry.Neck.CapCore U) ∧
+      ∃ V : Set Geometry.Neck.Cylinder, IsOpen V ∧ univ ×ˢ Icc (0 : ℝ) 1 ⊆ V ∧
         EqOn (fun q => B (b' ((2 - q.2) • (q.1 : ThreeSpace)))) cap.tubeMap V := by
   obtain ⟨e, he⟩ := pr.exists_realProjectiveThree_diffeomorph
   refine ⟨e, he, ?_⟩
@@ -162,7 +162,7 @@ theorem LocalCap.exists_projective_model_of_core_projective_chart
   have hb's : (b' '' ball (0 : ThreeSpace) 1)ᶜ ⊆ B.source := hball.symm ▸ hBs
   have hbi : B '' (b' '' ball (0 : ThreeSpace) 1)ᶜ = U := hball.symm ▸ hBi
   refine ⟨b', B, F, fun _ => rfl, hF, hb', hb's, hbi, hBP, ?_,
-    ⟨CapCore.projective Z pr b' hb' B hb's hbi⟩, V, hVo, hVs, ?_⟩
+    ⟨Geometry.Neck.CapCore.projective Z pr b' hb' B hb's hbi⟩, V, hVo, hVs, ?_⟩
   · intro q a ha
     change B (b (F ((1 / 2 : ℝ) • ((2 - a) • (q : ThreeSpace))))) = _
     have heq : (1 / 2 : ℝ) • ((2 - a) • (q : ThreeSpace)) =

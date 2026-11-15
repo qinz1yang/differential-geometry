@@ -30,7 +30,7 @@ structure ConeBlowupLimit {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) where
   delta : ℝ
   delta_pos : 0 < delta
-  flow : PointedFlowData.{u, 0, 0} ThreeSpaceModel (RealTimeInterval.closed (-delta) 0 (by linarith))
+  flow : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel (RealTimeInterval.closed (-delta) 0 (by linarith))
   limit_complete : MetricComplete (flow.atTime 0)
   patch : Set flow.M
   open_patch : IsOpen patch
@@ -46,7 +46,7 @@ structure ConeBlowupLimit {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
   scale : ℕ → ℝ
   scale_pos : ∀ i, 0 < scale i
   scale_tendsto : Filter.Tendsto scale Filter.atTop Filter.atTop
-  map : ∀ i, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel flow.M (X.term (subseq i)).M ∞
+  map : ∀ i, PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel flow.M (X.term (subseq i)).M ∞
   contains_patch : ∀ i, patch ⊆ (map i).source
   window : ∀ᶠ i in Filter.atTop,
     Set.Icc (-delta / scale i) 0 ⊆ (X.interval (subseq i)).carrier
@@ -54,7 +54,7 @@ structure ConeBlowupLimit {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
   rate_pos : ∀ i, 0 < rate i
   rate_tendsto : Filter.Tendsto rate Filter.atTop (nhds 0)
   annular_convergence : ∀ K : Set flow.M, IsCompact K → K ⊆ patch → ∀ m : ℕ,
-    ∀ᶠ i in Filter.atTop, Nonempty (MetricComparisonOn (fun s => flow.S.base.metric s)
+    ∀ᶠ i in Filter.atTop, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun s => flow.S.base.metric s)
       (rescaledMetric (X.term (subseq i)).S 0 (scale i) (scale_pos i))
       (map i) K (Set.Icc (-delta) 0) m (rate i))
 
@@ -87,7 +87,7 @@ def toConeFlowLimit (L : ConeBlowupLimit X) : ConeFlowLimit X.toFlowSequence whe
     intro K hK hKU m eps heps
     filter_upwards [L.annular_convergence K hK hKU m,
       L.rate_tendsto.eventually (eventually_lt_nhds heps)] with i hi hri
-    exact ⟨Geometry.Metric.MetricComparisonOn.mono hi.some (subset_refl K) le_rfl hri.le⟩
+    exact ⟨Geometry.Metric.Comparison.MetricComparisonOn.mono hi.some (subset_refl K) le_rfl hri.le⟩
 
 theorem false (L : ConeBlowupLimit X) : False :=
   solution_cone_terminal_exclusion L.flow.S L.flow.isSolution (by linarith [L.delta_pos])
@@ -160,7 +160,7 @@ theorem curvatureEscapeRealization_of_smallScale_of_coneBlowupLimitRealization
 
 theorem boundedAtDistanceShell_of_modelCurvatureBound_of_coneBlowupLimitRealization
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) (hsigma : 0 < sigma)
+    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} Topology.Manifold.ThreeSpaceModel kappa) (hsigma : 0 < sigma)
     (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (h : ConeBlowupLimitRealization.{u} kappa sigma Phi) :
     BoundedAtDistanceShell.{u} kappa sigma Phi := by
@@ -193,20 +193,20 @@ private def _root_.DifferentialGeometry.Geometry.Riemannian.emptyConeChart :
   radial_metric := fun z hz => absurd hz (by simp)
 
 theorem _root_.DifferentialGeometry.Geometry.Riemannian.exists_coneChart_not_exists_metricScalarAt_ne_zero :
-    ∃ (g : SmoothRiemannianMetric ThreeSpaceModel ThreeSpace) (U : Set ThreeSpace),
+    ∃ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel ThreeSpace) (U : Set ThreeSpace),
       Nonempty (ConeChart g U) ∧ ¬ ∃ x ∈ U, metricScalarAt g x ≠ 0 :=
   ⟨euclideanMetric (E := ThreeSpace), ∅, ⟨⟨emptyConeChart⟩, by simp⟩⟩
 
 theorem _root_.DifferentialGeometry.Geometry.Riemannian.exists_metricScalarAt_ne_zero :
-    ∃ g : SmoothRiemannianMetric ThreeSpaceModel ThreeSpace, ∃ x : ThreeSpace, metricScalarAt g x ≠ 0 :=
+    ∃ g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel ThreeSpace, ∃ x : ThreeSpace, metricScalarAt g x ≠ 0 :=
   ⟨Geometry.Neck.StandardCap.metric, 0, by
     rw [Geometry.Neck.StandardCap.metricScalarAt_zero]
     norm_num⟩
 
 theorem _root_.DifferentialGeometry.Geometry.Riemannian.exists_curvatureOperatorNonnegative_and_metricScalarAt_ne_zero :
-    ∃ g : SmoothRiemannianMetric ThreeSpaceModel ThreeSpace,
-      (∀ x : ThreeSpace, metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := ThreeSpace) g x ∈
-        algebraicCurvatureOperatorNonnegativeCone (I := ThreeSpaceModel) (M := ThreeSpace)) ∧
+    ∃ g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel ThreeSpace,
+      (∀ x : ThreeSpace, metricAlgebraicCurvatureTensorAt (I := Topology.Manifold.ThreeSpaceModel) (M := ThreeSpace) g x ∈
+        algebraicCurvatureOperatorNonnegativeCone (I := Topology.Manifold.ThreeSpaceModel) (M := ThreeSpace)) ∧
       ∃ x : ThreeSpace, metricScalarAt g x ≠ 0 :=
   ⟨Geometry.Neck.StandardCap.metric,
     fun x => DifferentialGeometry.Geometry.Neck.metric_curvatureOperator_nonnegative x,
@@ -215,8 +215,8 @@ theorem _root_.DifferentialGeometry.Geometry.Riemannian.exists_curvatureOperator
       norm_num⟩
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.exists_metricScalarAt_ne_zero_of_finiteHorn {W : Type u} [MetricSpace W]
-    [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
-    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g) :
+    [ChartedSpace ThreeSpace W] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g) :
     ∃ x : W, metricScalarAt g x ≠ 0 := by
   obtain ⟨i, hi⟩ := H.curvature_diverges 0
   obtain ⟨d, hd, _hdle, hmem⟩ := H.cofinal_axial i

@@ -219,7 +219,7 @@ theorem exists_cutoff_cap_separation_tolerance_of_subset
       (parameters : CutoffParameters) (R : GeometricCutoffRecord H i parameters),
       (∀ j, R.delta j ≤ eta) →
       ∀ (epsb : ℝ) (pb : (H.event i).incoming.terminalRegularOpen)
-        (boundary : SpatialNeck (H.event i).terminal.metric epsb pb),
+        (boundary : Geometry.Neck.SpatialNeck (H.event i).terminal.metric epsb pb),
         epsb ≤ 1 / 1000 → ∀ s ∈ Ioo (-epsb⁻¹) epsb⁻¹,
         ∀ (L K : Set (H.event i).incoming.terminalRegularOpen), L ⊆ K → IsCompact L →
           (interior L).Nonempty →
@@ -232,7 +232,7 @@ theorem exists_cutoff_cap_separation_tolerance_of_subset
             ∀ j, Disjoint (Subtype.val '' K)
               ((H.event i).transition.trace.tubes.tube j ''
                 {z : TubeDomain | z.2.val ∈ Icc (-1 : ℝ) 1}) := by
-  obtain ⟨eta, heta, hsep⟩ := exists_neck_cap_separation_tolerance_of_subset hC hD hc
+  obtain ⟨eta, heta, hsep⟩ := Geometry.Neck.exists_neck_cap_separation_tolerance_of_subset hC hD hc
   refine ⟨min eta (1 / 12), lt_min heta (by norm_num), ?_⟩
   intro H i parameters R hδ epsb pb boundary hb s hs L K hLK hL hLi hfront q hq hscalar hboundary hdiam j
   have hsmall : R.delta j < 1 / 11 :=
@@ -260,7 +260,7 @@ theorem exists_cutoff_cap_separation_tolerance
       (parameters : CutoffParameters) (R : GeometricCutoffRecord H i parameters),
       (∀ j, R.delta j ≤ eta) →
       ∀ (epsb : ℝ) (pb : (H.event i).incoming.terminalRegularOpen)
-        (boundary : SpatialNeck (H.event i).terminal.metric epsb pb),
+        (boundary : Geometry.Neck.SpatialNeck (H.event i).terminal.metric epsb pb),
         epsb ≤ 1 / 1000 → ∀ s ∈ Ioo (-epsb⁻¹) epsb⁻¹,
         ∀ (K : Set (H.event i).incoming.terminalRegularOpen), IsCompact K →
           (interior K).Nonempty →
@@ -286,7 +286,7 @@ theorem exists_cutoff_cap_protection_tolerance_of_subset
       (H.event i).old = (H.event i).transition.trace.retainedCore →
       (∀ j, R.delta j ≤ eta) →
       ∀ (epsb : ℝ) (pb : (H.event i).incoming.terminalRegularOpen)
-        (boundary : SpatialNeck (H.event i).terminal.metric epsb pb),
+        (boundary : Geometry.Neck.SpatialNeck (H.event i).terminal.metric epsb pb),
         epsb ≤ 1 / 1000 → ∀ s ∈ Ioo (-epsb⁻¹) epsb⁻¹,
         ∀ (L K : Set (H.event i).incoming.terminalRegularOpen), L ⊆ K → IsCompact L → IsPreconnected K →
           (interior L).Nonempty →
@@ -328,7 +328,7 @@ theorem exists_cutoff_cap_protection_tolerance
       (H.event i).old = (H.event i).transition.trace.retainedCore →
       (∀ j, R.delta j ≤ eta) →
       ∀ (epsb : ℝ) (pb : (H.event i).incoming.terminalRegularOpen)
-        (boundary : SpatialNeck (H.event i).terminal.metric epsb pb),
+        (boundary : Geometry.Neck.SpatialNeck (H.event i).terminal.metric epsb pb),
         epsb ≤ 1 / 1000 → ∀ s ∈ Ioo (-epsb⁻¹) epsb⁻¹,
         ∀ (K : Set (H.event i).incoming.terminalRegularOpen), IsCompact K → IsPreconnected K →
           (interior K).Nonempty →
@@ -370,7 +370,7 @@ theorem exists_cutoff_cap_survivor_chart_tolerance_of_subset
       (H.event i).old = (H.event i).transition.trace.retainedCore →
       (∀ j, R.delta j ≤ eta) →
       ∀ (epsb : ℝ) (pb : (H.event i).incoming.terminalRegularOpen)
-        (boundary : SpatialNeck (H.event i).terminal.metric epsb pb),
+        (boundary : Geometry.Neck.SpatialNeck (H.event i).terminal.metric epsb pb),
         epsb ≤ 1 / 1000 → ∀ s ∈ Ioo (-epsb⁻¹) epsb⁻¹,
         ∀ (L K : Set (H.event i).incoming.terminalRegularOpen), L ⊆ K → IsCompact L → IsPreconnected K →
           (interior L).Nonempty →
@@ -434,7 +434,7 @@ theorem exists_cutoff_cap_survivor_chart_tolerance
       (H.event i).old = (H.event i).transition.trace.retainedCore →
       (∀ j, R.delta j ≤ eta) →
       ∀ (epsb : ℝ) (pb : (H.event i).incoming.terminalRegularOpen)
-        (boundary : SpatialNeck (H.event i).terminal.metric epsb pb),
+        (boundary : Geometry.Neck.SpatialNeck (H.event i).terminal.metric epsb pb),
         epsb ≤ 1 / 1000 → ∀ s ∈ Ioo (-epsb⁻¹) epsb⁻¹,
         ∀ (K : Set (H.event i).incoming.terminalRegularOpen), IsCompact K → IsPreconnected K →
           (interior K).Nonempty →
@@ -495,7 +495,7 @@ theorem exists_cutoff_cap_protection_tolerance_of_scaled_subset
       (H.event i).old = (H.event i).transition.trace.retainedCore →
       (∀ j, R.delta j ≤ eta) →
       ∀ (q : ℝ) (hq : 0 < q) (epsb : ℝ) (pb : (H.event i).incoming.terminalRegularOpen)
-        (boundary : SpatialNeck (scaleMetric q hq (H.event i).terminal.metric) epsb pb),
+        (boundary : Geometry.Neck.SpatialNeck (scaleMetric q hq (H.event i).terminal.metric) epsb pb),
         epsb ≤ 1 / 1000 → ∀ s ∈ Ioo (-epsb⁻¹) epsb⁻¹,
         ∀ (L K : Set (H.event i).incoming.terminalRegularOpen), L ⊆ K → IsCompact L → IsPreconnected K →
           (interior L).Nonempty →
@@ -517,12 +517,12 @@ theorem exists_cutoff_cap_protection_tolerance_of_scaled_subset
     intro z v w
     simp only [scaleMetric_inner]
     field_simp
-  let nk : SpatialNeck (H.event i).terminal.metric epsb pb :=
+  let nk : Geometry.Neck.SpatialNeck (H.event i).terminal.metric epsb pb :=
     heq ▸ boundary.scaleMetric q⁻¹ (inv_pos.mpr hq)
   have hmap : nk.map = boundary.map := by
     have hcast {g h : SmoothRiemannianMetric ThreeModel (H.event i).incoming.terminalRegularOpen}
-        (e : g = h) (n : SpatialNeck g epsb pb) :
-        (e ▸ n : SpatialNeck h epsb pb).map = n.map := by
+        (e : g = h) (n : Geometry.Neck.SpatialNeck g epsb pb) :
+        (e ▸ n : Geometry.Neck.SpatialNeck h epsb pb).map = n.map := by
       cases e
       rfl
     exact (hcast heq (boundary.scaleMetric q⁻¹ (inv_pos.mpr hq))).trans rfl
@@ -551,7 +551,7 @@ theorem exists_cutoff_separation_tolerance_of_ricci_lower_bound
         ∀ j, Disjoint (Subtype.val '' K)
           ((H.event i).transition.trace.tubes.tube j ''
             {w : TubeDomain | w.2.val ∈ Icc (-1 : ℝ) 1}) := by
-  obtain ⟨eta, heta, hsep⟩ := exists_neck_separation_tolerance_of_ricci_lower_bound hC hD hκ
+  obtain ⟨eta, heta, hsep⟩ := Geometry.Neck.exists_neck_separation_tolerance_of_ricci_lower_bound hC hD hκ
   refine ⟨min eta (1 / 12), lt_min heta (by norm_num), ?_⟩
   intro H i parameters R hδ K q hq hscalar hdiam z hz hRic j
   have hsmall : R.delta j < 1 / 11 :=
@@ -673,7 +673,7 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_tolerance
       (H.event i).old = (H.event i).transition.trace.retainedCore →
       (∀ j, R.delta j ≤ eta) →
       ∀ (epsb : ℝ) (pb : (H.event i).incoming.terminalRegularOpen)
-        (boundary : SpatialNeck (H.event i).terminal.metric epsb pb),
+        (boundary : Geometry.Neck.SpatialNeck (H.event i).terminal.metric epsb pb),
         epsb ≤ 1 / 1000 → ∀ s ∈ Ioo (-epsb⁻¹) epsb⁻¹,
         ∀ (L K : Set (H.event i).incoming.terminalRegularOpen), L ⊆ K → IsCompact L →
           IsPreconnected K → (interior L).Nonempty →
@@ -788,7 +788,7 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_tolerance_of_
               ∃ d : (H.event i).discarded.Carrier,
                 (H.event i).transition.trace.presentation
                   ((H.event i).transition.trace.capping.coreInclusion z) = Sum.inr d := by
-  obtain ⟨eta, heta, hsep⟩ := exists_neck_cap_separation_tolerance_of_frontier_sectional_lower_bound hC hD hc
+  obtain ⟨eta, heta, hsep⟩ := Geometry.Neck.exists_neck_cap_separation_tolerance_of_frontier_sectional_lower_bound hC hD hc
   refine ⟨min eta (1 / 12), lt_min heta (by norm_num), ?_⟩
   intro H i parameters R hOld hδ f hf L K hLK hL hK hLi hfront q hq hscalar hdiam hsec
   let E := H.event i

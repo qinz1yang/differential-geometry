@@ -47,12 +47,12 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.image_translate_interv
         rw [sub_add_cancel]⟩
 
 theorem exists_diagonal_tube_chain_of_backward_comparisons
-    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
+    (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
-    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {rho : ℕ → ℕ}
+    {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {rho : ℕ → ℕ}
     (Phi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P rho)
-    (Sm : SolutionOn (I := ThreeSpaceModel) (M := P.M) ancientTimeInterval) (hSm : IsSolutionOn Sm)
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ P.M)
+    (Sm : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) ancientTimeInterval) (hSm : IsSolutionOn Sm)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ P.M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
       localPullMetric (Diffeomorph.pullbackMetricCross (Sm.base.metric t) d) cylinderDiagonalQuotientMap
         cylinderDiagonalQuotientMap_isLocalDiffeomorph =
@@ -60,7 +60,7 @@ theorem exists_diagonal_tube_chain_of_backward_comparisons
     (b : ℝ) (hsigma : ∀ i, 0 < tau (rho i) + b)
     (hcompare : ∀ K : Set P.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ delta : ℝ, 0 < delta → ∀ᶠ i in atTop,
-        Nonempty (MetricComparisonOn Sm.base.metric
+        Nonempty (Metric.Comparison.MetricComparisonOn Sm.base.metric
           (fun s => scaleMetric (tau (rho i) + b)⁻¹ (inv_pos.mpr (hsigma i))
             (F.S.base.metric (-tau (rho i) + (tau (rho i) + b) * s)))
           (Phi.map i) K (Icc (-A) 0) order delta))
@@ -119,7 +119,7 @@ theorem exists_diagonal_tube_chain_of_backward_comparisons
     · intro s hs
       exact parabolicTime_neg (neg_nonpos.mpr (htau (rho i)).le) (inv_pos.mpr (hsigma i)) hs.2
   have hcmp : ∀ A : ℝ, 0 < A → ∀ order : ℕ, ∀ delta : ℝ, 0 < delta → ∀ᶠ i in atTop,
-      Nonempty (MetricComparisonOn Sm.base.metric (S i).base.metric
+      Nonempty (Metric.Comparison.MetricComparisonOn Sm.base.metric (S i).base.metric
         (Phi.partialDiffeomorph i) O (Icc (-A) 0) order delta) := by
     intro A hA order delta hdelta
     filter_upwards [hcompare (closure U) hUc A hA order delta hdelta] with i hi
@@ -131,7 +131,7 @@ theorem exists_diagonal_tube_chain_of_backward_comparisons
         (F.S.base.metric (parabolicTime (-tau (rho i)) (tau (rho i) + b)⁻¹ s)) = _
       rw [parabolicTime, div_inv_eq_mul, mul_comm s]
     rw [heq]
-    exact ⟨Geometry.Metric.MetricComparisonOn.mono C subset_closure le_rfl le_rfl⟩
+    exact ⟨Metric.Comparison.MetricComparisonOn.mono C subset_closure le_rfl le_rfl⟩
   have houter : ∀ z ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, nk.map z ∈ K :=
     fun z hz => ⟨z, ⟨hz.1, hz.2.1.le, hz.2.2.le⟩, rfl⟩
   refine ⟨nk, hsource, hmap, ?_⟩
@@ -150,7 +150,7 @@ theorem exists_diagonal_tube_chain_of_backward_comparisons
     exact Eq.mp (congrArg (fun t : ℝ => ∃ nt : StrongNeck F.S (2 * alpha)
       (Phi.map i (d (cylinderDiagonalQuotientMap (p, L)))) t, nt.map = ns.map) ht0) hh
   obtain ⟨ns', hmapNative⟩ := hex
-  have htrans : partialDiffeomorphTransMixed nk.map (Phi.partialDiffeomorph i) =
+  have htrans : Metric.partialDiffeomorphTransMixed nk.map (Phi.partialDiffeomorph i) =
       nk.map.trans (Phi.partialDiffeomorph i) := rfl
   have hmap' : ns'.map = nk.map.trans (Phi.partialDiffeomorph i) :=
     hmapNative.trans (hns.trans htrans)

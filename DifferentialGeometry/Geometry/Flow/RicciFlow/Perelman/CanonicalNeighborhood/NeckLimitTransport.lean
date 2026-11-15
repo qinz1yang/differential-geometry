@@ -21,27 +21,27 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P]
-  [IsManifold ThreeSpaceModel ∞ P] [T2Space P] [SigmaCompactSpace P]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P] [T2Space P] [SigmaCompactSpace P]
 
 theorem StrongNeck.eventually_transport_of_comparisons
-    {Sm : SolutionOn (I := ThreeSpaceModel) (M := P) ancientTimeInterval} (hSm : IsSolutionOn Sm)
-    {alpha : ℝ} {p : P} (nk : StrongNeck Sm (neckModelTolerance alpha) p 0)
+    {Sm : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P) ancientTimeInterval} (hSm : IsSolutionOn Sm)
+    {alpha : ℝ} {p : P} (nk : StrongNeck Sm (Geometry.Neck.neckModelTolerance alpha) p 0)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (U : TopologicalSpace.Opens P) (hUcompact : IsCompact (closure (U : Set P)))
     {K : Set P} (hK : IsCompact K) (hKU : K ⊆ U)
     (houter : ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, nk.map y ∈ K)
     {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace ThreeSpace (M i)]
-    [∀ i, IsManifold ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
-    {D : ℕ → RealTimeInterval} (S : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := M i) (D i))
-    (hS : ∀ i, IsSolutionOn (S i)) (F : ∀ i, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P (M i) ∞)
+    [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
+    {D : ℕ → RealTimeInterval} (S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i))
+    (hS : ∀ i, IsSolutionOn (S i)) (F : ∀ i, PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P (M i) ∞)
     (hsource : ∀ᶠ i in atTop, (U : Set P) ⊆ (F i).source)
     (htimes : ∀ A : ℝ, 0 < A → ∀ᶠ i in atTop,
       Icc (-A) 0 ⊆ (D i).carrier ∧ Ioo (-A) 0 ⊆ (D i).regular)
     (hcompare : ∀ A : ℝ, 0 < A → ∀ order : ℕ, ∀ delta : ℝ, 0 < delta → ∀ᶠ i in atTop,
-      Nonempty (MetricComparisonOn Sm.base.metric (S i).base.metric
+      Nonempty (Geometry.Metric.Comparison.MetricComparisonOn Sm.base.metric (S i).base.metric
         (F i) U (Icc (-A) 0) order delta)) :
     ∀ᶠ i in atTop, ∃ nk' : StrongNeck (S i) (2 * alpha) (F i p) 0,
-      nk'.map = partialDiffeomorphTransMixed nk.map (F i) := by
+      nk'.map = Geometry.Metric.partialDiffeomorphTransMixed nk.map (F i) := by
   have hp : p ∈ U := by
     rw [← nk.center_eq]
     apply hKU
@@ -50,7 +50,7 @@ theorem StrongNeck.eventually_transport_of_comparisons
   have hr : 0 < r := nk.Q_pos
   let q (i : ℕ) := (S i).scalar 0 (F i p)
   have hqlim : Tendsto q atTop (𝓝 r) := by
-    have hh := tendsto_metricScalarAt_of_comparisons Sm.base.metric
+    have hh := Geometry.Metric.Comparison.tendsto_metricScalarAt_of_comparisons Sm.base.metric
       (fun i => (S i).base.metric) F U
       (show (0 : ℝ) ∈ Icc (-1 : ℝ) 0 by norm_num) (by norm_num : 2 ≤ 2) hp hsource
       (hcompare 1 zero_lt_one 2)
@@ -105,9 +105,9 @@ theorem StrongNeck.eventually_transport_of_comparisons
     calc
       _ ≤ L * delta := mul_le_mul_of_nonneg_right hweight hd.le
       _ = beta := by dsimp only [delta]; field_simp
-  have Cnorm : MetricComparisonOn (rescaledMetric Sm 0 (q i) hq)
+  have Cnorm : Geometry.Metric.Comparison.MetricComparisonOn (rescaledMetric Sm 0 (q i) hq)
       (rescaledMetric (S i) 0 (q i) hq) (F i) U (Icc (-1 : ℝ) 0) order beta :=
-    Geometry.Metric.MetricComparisonOn.mono C' (subset_refl _) le_rfl hloss
+    Geometry.Metric.Comparison.MetricComparisonOn.mono C' (subset_refl _) le_rfl hloss
   apply htransfer (q i) hq hnear (M i) (S i) (hS i)
     hq (b := -2) (by norm_num) ?_ ?_ (F i) hi rfl Cnorm
   · intro s hs

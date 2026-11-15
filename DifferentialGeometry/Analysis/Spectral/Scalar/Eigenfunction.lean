@@ -51,15 +51,15 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
 noncomputable def scalarEigenFunction (g : SmoothRiemannianMetric I M)
-    (i : TensorEigenIdx (I := I) (M := M) g 0 0) : SmoothScalar g :=
+    (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0) : SmoothScalar g :=
   ⟨TensorRSField.scalar0 (eigenvectorSmooth g 0 0 i).toSection,
     TensorRSField.scalar0_smooth (eigenvectorSmooth g 0 0 i).toSection⟩
 
 theorem scalarEigenFunction_abs_le
     (g : SmoothRiemannianMetric I M) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (i : TensorEigenIdx (I := I) (M := M) g 0 0) (x : M),
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0) (x : M),
       |(scalarEigenFunction g i).toFun x| ≤
-        C * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^
+        C * (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^
           (((Module.finrank ℝ E / 2 + 1 : ℕ) : ℝ) / 2) := by
   classical
   set σ : ℝ := ((Module.finrank ℝ E / 2 + 1 : ℕ) : ℝ)
@@ -76,9 +76,9 @@ theorem scalarEigenFunction_abs_le
       Parabolic.MaximalRegularity.norm_tensorHsBasisVec]
   rw [hnorm] at h1
   have hsqrt : Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) =
-      (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2) := by
+      (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2) := by
     unfold tensorSobolevWeight
-    have hnonneg : 0 ≤ 1 + TensorEigenIdx.lambda (I := I) (M := M) i := by
+    have hnonneg : 0 ≤ 1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i := by
       linarith [tensor_lambda_nonneg (I := I) (M := M) i]
     rw [Real.sqrt_eq_rpow]
     rw [← Real.rpow_mul hnonneg]

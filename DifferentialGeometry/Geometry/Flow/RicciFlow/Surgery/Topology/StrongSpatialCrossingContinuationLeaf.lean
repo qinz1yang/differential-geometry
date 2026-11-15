@@ -192,16 +192,16 @@ private theorem strong_clause_of_extendAt (H : RetainedCoreHistory.{u})
         ((H.extendAt hend G hG hat hts).toHistory.activeStage
           (H.extendAtTime hend G hG hat hts))) s)
     (hGs : HEq Gs G)
-    (W : SpatialCanonicalWitness ((H.extendAt hend G hG hat hts).toHistory.stageMetric
+    (W : Geometry.Neck.SpatialCanonicalWitness ((H.extendAt hend G hG hat hts).toHistory.stageMetric
         ((H.extendAt hend G hG hat hts).toHistory.activeStage
           (H.extendAtTime hend G hG hat hts)) (H.extendAtTime hend G hG hat hts)) ε C C ŷ)
     (hW : W.capTubeHasNeckChart ε)
-    (hneck : (∃ n, W.alternative = .neck n) →
+    (hneck : (∃ n, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) →
       (H.extendAt hend G hG hat hts).toHistory.HistoryStrongNeck
         ((H.extendAt hend G hG hat hts).toHistory.activeStage (H.extendAtTime hend G hG hat hts))
         Gs ε₁ ŷ (H.extendAtTime hend G hG hat hts)) :
-    ∃ W' : SpatialCanonicalWitness (G.flow.base.metric t) ε C C y,
-      W'.capTubeHasNeckChart ε ∧ ((∃ n, W'.alternative = .neck n) →
+    ∃ W' : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric t) ε C C y,
+      W'.capTubeHasNeckChart ε ∧ ((∃ n, W'.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) →
         H.toHistory.HistoryStrongNeck (Fin.last H.eventCount) G ε₁ y t) := by
   have hlast : (H.extendAt hend G hG hat hts).toHistory.activeStage
       (H.extendAtTime hend G hG hat hts) = Fin.last H.eventCount :=
@@ -299,8 +299,8 @@ theorem strongSpatialCrossingContinuation_holds (P₀ : OrientedThreeStage.{u})
         G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) < θ ∧
         ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t ((n : ℝ) + 1)
           (1 - 1 / ((n : ℝ) + 2))) ∧
-      ¬ ∃ W : SpatialCanonicalWitness (G.flow.base.metric t) ε C C y,
-        W.capTubeHasNeckChart ε ∧ ((∃ n, W.alternative = .neck n) →
+      ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric t) ε C C y,
+        W.capTubeHasNeckChart ε ∧ ((∃ n, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) →
           H.toHistory.HistoryStrongNeck (Fin.last H.eventCount) G ε₁ y t) := by
     intro n
     have hsq : (0 : ℝ) < 1 / (2 * (((n : ℝ) + 1) * qcan n)) :=
@@ -323,8 +323,8 @@ theorem strongSpatialCrossingContinuation_holds (P₀ : OrientedThreeStage.{u})
           (H.toHistory.event j).incoming (H.prefixRecords j.castSucc records)
           (fun y t => (H.toHistory.event j).incoming.flow.scalar t y * (t - H.time j.castSucc) < θ ∧
             ¬ H.CapWindowPoint records j.castSucc y t ((n : ℝ) + 1) (1 - 1 / ((n : ℝ) + 2)) ∧
-            ∀ W : SpatialCanonicalWitness ((H.toHistory.event j).incoming.flow.base.metric t)
-              ε C C y, W.capTubeHasNeckChart ε → (∃ n, W.alternative = .neck n) ∧
+            ∀ W : Geometry.Neck.SpatialCanonicalWitness ((H.toHistory.event j).incoming.flow.base.metric t)
+              ε C C y, W.capTubeHasNeckChart ε → (∃ n, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) ∧
                 ¬ H.toHistory.HistoryStrongNeck j.castSucc (H.toHistory.event j).incoming ε₁ y t)
           (ζ := 1 / ((n : ℝ) + 1)) (ζ' := qcan n / 4) (ς := 1 / ((n : ℝ) + 2)) (by positivity)
           (div_pos (hq0 n) (by norm_num)) (by positivity) hη₃ (hq0 n).le ht₀ hdb hdOn
@@ -361,8 +361,8 @@ theorem strongSpatialCrossingContinuation_holds (P₀ : OrientedThreeStage.{u})
           (fun y t => G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) < θ ∧
             ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t ((n : ℝ) + 1)
               (1 - 1 / ((n : ℝ) + 2)) ∧
-            ∀ W : SpatialCanonicalWitness (G.flow.base.metric t) ε C C y,
-              W.capTubeHasNeckChart ε → (∃ n, W.alternative = .neck n) ∧
+            ∀ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric t) ε C C y,
+              W.capTubeHasNeckChart ε → (∃ n, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) ∧
                 ¬ H.toHistory.HistoryStrongNeck (Fin.last H.eventCount) G ε₁ y t)
           (ζ := 1 / ((n : ℝ) + 1)) (ζ' := qcan n / 4) (ς := 1 / ((n : ℝ) + 2)) (by positivity)
           (div_pos (hq0 n) (by norm_num)) (by positivity) hη₃ (hq0 n).le ht₀ hdb hdOn

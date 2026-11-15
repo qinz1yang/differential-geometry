@@ -48,7 +48,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-variable {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+variable {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
   [SigmaCompactSpace M] {W : Type*} [MetricSpace W]
 
 private theorem _root_.DifferentialGeometry.Geometry.Neck.actual_curvature_scale_bounds
@@ -93,8 +93,8 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.actual_curvature_scale
   exact ⟨(Real.sqrt_le_iff).mpr ⟨hz, hlo⟩, by linarith only [hroot]⟩
 
 theorem rescaled_end_cone_exclusion
-    [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
-    (gW : SmoothRiemannianMetric ThreeSpaceModel W)
+    [ChartedSpace ThreeSpace W] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
+    (gW : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
     (hWmetric : ∀ a b : W, edist a b = riemannianEDistOf gW a b)
     {q0 : UniformSpace.Completion W} {d : ℝ}
     (cone : DifferentialGeometry.Toponogov.PuncturedConeApproximation q0 d)
@@ -104,9 +104,9 @@ theorem rescaled_end_cone_exclusion
     {c : ℝ} (hc : 0 < c)
     (hlower : ∀ᶠ n in atTop, c ≤ Q n * dist (x n : UniformSpace.Completion W) q0 ^ 2)
     (hupper : ∃ B : ℝ, ∀ᶠ n in atTop, Q n * dist (x n : UniformSpace.Completion W) q0 ^ 2 ≤ B)
-    (P : PointedRiemannianManifold.{0, 0, 0} ThreeSpaceModel) (hpath : PathConnectedSpace P.M)
+    (P : PointedRiemannianManifold.{0, 0, 0} Topology.Manifold.ThreeSpaceModel) (hpath : PathConnectedSpace P.M)
     (tau : ℝ) (htau : 0 < tau)
-    (S : SolutionOn (I := ThreeSpaceModel) (M := P.M) (RealTimeInterval.closed (-tau) 0 (by linarith)))
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) (RealTimeInterval.closed (-tau) 0 (by linarith)))
     (C : ℕ → P.M → W) (hS : IsSolutionOn S) (hterminal : S.base.metric 0 = P.metric)
     (hsec : ∀ t ∈ Icc (-tau) 0, SecLower (S.base.metric t) 0 univ)
     (hscalar : metricScalarAt P.metric P.basepoint ≠ 0)
@@ -118,8 +118,8 @@ theorem rescaled_end_cone_exclusion
     (hdist : ∀ eta : ℝ, 0 < eta → ∀ᶠ n in atTop,
       ∀ a ∈ riemannianClosedBallOf P.metric P.basepoint r,
       ∀ b ∈ riemannianClosedBallOf P.metric P.basepoint r,
-        |metricDistance (scaleMetric (A n) (hA n) gW) (C n a) (C n b) -
-          metricDistance P.metric a b| < eta) : False := by
+        |Geometry.Metric.metricDistance (scaleMetric (A n) (hA n) gW) (C n a) (C n b) -
+          Geometry.Metric.metricDistance P.metric a b| < eta) : False := by
   have hupper' : ∃ B : ℝ, ∀ᶠ n in atTop,
       Q (j n) * dist (x (j n) : UniformSpace.Completion W) q0 ^ 2 ≤ B := by
     obtain ⟨B, hB⟩ := hupper

@@ -55,16 +55,16 @@ theorem TerminalLimitMetric.eventually_riemannianBallOf_subset_image_closedBall
 theorem TerminalLimitMetric.eventually_exists_spatialNeck_of_normalizedNeck
     (L : G.TerminalLimitMetric) {δ : ℝ} {k : ℕ} (N : NormalizedNeck L.metric δ k)
     {alpha : ℝ} (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
-    (hδ : δ ≤ neckModelTolerance alpha / 2)
-    (hk : ⌈(neckModelTolerance alpha / 2)⁻¹⌉₊ ≤ k) :
-    ∀ᶠ t in 𝓝[<] s, ∃ nk : SpatialNeck (G.flow.base.metric t) (2 * alpha) (N.center : P.Carrier),
+    (hδ : δ ≤ Geometry.Neck.neckModelTolerance alpha / 2)
+    (hk : ⌈(Geometry.Neck.neckModelTolerance alpha / 2)⁻¹⌉₊ ≤ k) :
+    ∀ᶠ t in 𝓝[<] s, ∃ nk : Geometry.Neck.SpatialNeck (G.flow.base.metric t) (2 * alpha) (N.center : P.Carrier),
       ∀ z : neckBuffer δ, nk.map z.val = (N.chart z : P.Carrier) := by
-  have hm0 : 0 < neckModelTolerance alpha := neckModelTolerance_pos ha
-  have hma : neckModelTolerance alpha ≤ alpha := neckModelTolerance_le alpha
+  have hm0 : 0 < Geometry.Neck.neckModelTolerance alpha := Geometry.Neck.neckModelTolerance_pos ha
+  have hma : Geometry.Neck.neckModelTolerance alpha ≤ alpha := Geometry.Neck.neckModelTolerance_le alpha
   obtain ⟨nk0, -, hnk0⟩ := N.exists_spatialNeck hδ (by linarith) hk
-  let nk : SpatialNeck L.metric (neckModelTolerance alpha) N.center :=
+  let nk : Geometry.Neck.SpatialNeck L.metric (Geometry.Neck.neckModelTolerance alpha) N.center :=
     nk0.mono (by linarith) (by linarith)
-  have hinv : alpha⁻¹ < (neckModelTolerance alpha / 2)⁻¹ :=
+  have hinv : alpha⁻¹ < (Geometry.Neck.neckModelTolerance alpha / 2)⁻¹ :=
     (inv_lt_inv₀ ha (by positivity)).mpr (by linarith)
   have hsrc : univ ×ˢ Icc (-alpha⁻¹) alpha⁻¹ ⊆ nk.map.source := fun y hy =>
     nk0.domain ⟨hy.1, by linarith [hy.2.1], by linarith [hy.2.2]⟩
@@ -73,8 +73,8 @@ theorem TerminalLimitMetric.eventually_exists_spatialNeck_of_normalizedNeck
     (nk.map.contMDiffOn_toFun.continuousOn.mono hsrc)
   have hq : 0 < metricScalarAt L.metric N.center := N.scale_scalar ▸ N.scale_pos
   set q := metricScalarAt L.metric N.center with hqdef
-  have hσ : 0 < neckSourceTolerance alpha := neckSourceTolerance_pos ha
-  set σ := neckSourceTolerance alpha with hσdef
+  have hσ : 0 < Geometry.Neck.neckSourceTolerance alpha := Geometry.Neck.neckSourceTolerance_pos ha
+  set σ := Geometry.Neck.neckSourceTolerance alpha with hσdef
   set order := ⌈(2 * alpha)⁻¹⌉₊ with horder
   set n := Real.sqrt (Module.finrank ℝ ThreeSpace : ℝ) with hn
   have hn0 : 0 ≤ n := Real.sqrt_nonneg _
@@ -146,7 +146,7 @@ theorem TerminalLimitMetric.eventually_exists_spatialNeck_of_normalizedNeck
     have h4 : |c / q - 1| * n ≤ σ / 2 :=
       (mul_le_mul_of_nonneg_right hratio hn0).trans hetan
     linarith
-  have Cm := (MetricComparisonOn.ofMapMetricApproximation Dm ({0} : Set ℝ)).staticRescale
+  have Cm := (Geometry.Metric.Comparison.MetricComparisonOn.ofMapMetricApproximation Dm ({0} : Set ℝ)).staticRescale
     (t := 0) rfl q c hq hc hσ.le hweight
   let Fm := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph ThreeModel
     G.terminalRegularOpen ⟨N.center⟩
@@ -256,8 +256,8 @@ theorem exists_strongNeck_threshold_of_horn_point_at_slice
       hdelta hdelta1 hkappa hrho hPhi
   obtain ⟨eta1, heta1, hsides⟩ := exists_deep_horn_centralSphere_side_points.{u}
   have hα : (0 : ℝ) < 1 / 504 := by norm_num
-  have hm := neckModelTolerance_pos hα
-  refine ⟨A, Q₀, theta, min eta1 (neckModelTolerance (1 / 504) / 2), hA, hQ₀, htheta,
+  have hm := Geometry.Neck.neckModelTolerance_pos hα
+  refine ⟨A, Q₀, theta, min eta1 (Geometry.Neck.neckModelTolerance (1 / 504) / 2), hA, hQ₀, htheta,
     lt_min heta1 (by positivity), ?_⟩
   intro D ε Λ P hε c hc e
   obtain ⟨Q, hQ, hQside⟩ := hsides P (hε.trans (min_le_left _ _)) c hc e
@@ -281,8 +281,8 @@ theorem exists_strongNeck_threshold_of_horn_point_at_slice
     hQside N hδ hk hcenter hscale (r := 2 * A / sq) (by positivity)
       (hcpt 2 (by norm_num) (by norm_num)) hbase
   have hεpos : 0 < ε := P.epsilon_pos
-  have hεm : ε ≤ neckModelTolerance (1 / 504) / 2 := hε.trans (min_le_right _ _)
-  have hkm : ⌈(neckModelTolerance (1 / 504) / 2)⁻¹⌉₊ ≤ k :=
+  have hεm : ε ≤ Geometry.Neck.neckModelTolerance (1 / 504) / 2 := hε.trans (min_le_right _ _)
+  have hkm : ⌈(Geometry.Neck.neckModelTolerance (1 / 504) / 2)⁻¹⌉₊ ≤ k :=
     (Nat.ceil_mono (inv_anti₀ hεpos hεm)).trans ((Nat.ceil_le_floor_add_one _).trans hk)
   have hneck := D.terminal.eventually_exists_spatialNeck_of_normalizedNeck N hα (by norm_num)
     (hδ.trans hεm) hkm

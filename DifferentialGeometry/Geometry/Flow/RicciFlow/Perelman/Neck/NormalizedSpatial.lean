@@ -62,7 +62,7 @@ theorem NormalizedNeck.exists_spatialNeck
     {g : SmoothRiemannianMetric ThreeModel M} {δ eps : ℝ} {k : ℕ}
     (N : NormalizedNeck g δ k) (heps : δ ≤ eps) (hsmall : eps < 1 / 11)
     (hk : ⌈eps⁻¹⌉₊ ≤ k) :
-    ∃ nk : SpatialNeck g eps N.center, nk.center = N.sphereMark ∧
+    ∃ nk : Geometry.Neck.SpatialNeck g eps N.center, nk.center = N.sphereMark ∧
       ∀ z : neckBuffer δ, nk.map z.val = N.chart z := by
   obtain ⟨F,hsource,htarget,hF⟩ := N.exists_partialDiffeomorph
   have hepspos : 0 < eps := N.delta_pos.trans_le heps
@@ -135,7 +135,7 @@ theorem NormalizedNeck.exists_spatialNeck
             center := N.sphereMark
             center_eq := ?_
             domain := fun z hz => hsource.symm ▸ hKU (hUK hz)
-            comparison := Geometry.Metric.MetricComparisonOn.mono cmp hUK le_rfl le_rfl },rfl,hF⟩
+            comparison := Geometry.Metric.Comparison.MetricComparisonOn.mono cmp hUK le_rfl le_rfl },rfl,hF⟩
   have hm : (N.sphereMark,(0:ℝ)) ∈ neckBuffer δ := by
     have hp := inv_pos.mpr N.delta_pos
     exact ⟨(sub_lt_self _ zero_lt_one).trans (neg_lt_zero.mpr hp), hp.trans (lt_add_one _)⟩
@@ -155,7 +155,7 @@ theorem exists_normalized_neck_compact_side_exclusion_tolerance :
             ¬ ∀ x ∈ d.compactSide,
               ∃ (δ' : ℝ) (k' : ℕ) (N' : NormalizedNeck g δ' k'),
                 N'.center = x ∧ δ' ≤ eps ∧ ⌈eps⁻¹⌉₊ ≤ k' := by
-  obtain ⟨eta, heta, hexclude⟩ := exists_spatial_neck_compact_side_exclusion_tolerance
+  obtain ⟨eta, heta, hexclude⟩ := Geometry.Neck.exists_spatial_neck_compact_side_exclusion_tolerance
   refine ⟨min eta (1 / 12), lt_min heta (by norm_num), ?_⟩
   intro eps heps M _ _ _ _ g δ k N hδ hk d hall
   have hsmall : eps < 1 / 11 := lt_of_le_of_lt (heps.trans (min_le_right _ _)) (by norm_num)

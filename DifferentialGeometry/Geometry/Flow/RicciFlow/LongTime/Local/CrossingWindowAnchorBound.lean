@@ -66,7 +66,7 @@ theorem exists_neckAlternatives_or_isCompact_of_survivor_maps_on_ball :
         ∀ (hav : a ≤ v) (hvt : v ≤ t) (z : W),
           qs < metricScalarAt (H.stageMetric (H.activeStage v) v)
             (f ⟨H.activeStage v, H.activeStage_mono hav, H.activeStage_mono hvt⟩ z) →
-          ∃ Wt : SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) eps C1 C2
+          ∃ Wt : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) eps C1 C2
               (f ⟨H.activeStage v, H.activeStage_mono hav, H.activeStage_mono hvt⟩ z),
             Wt.capTubeHasNeckChart eps) →
       ∀ {s : ℝ}, s ∈ Icc (-θ) 0 → (t : ℝ) + s / R < t₀ →
@@ -78,8 +78,8 @@ theorem exists_neckAlternatives_or_isCompact_of_survivor_maps_on_ball :
       qW < metricScalarAt (h s) z →
       L * (max (2 * |C1|) C2 + (D + 2 * eps⁻¹) * Real.sqrt (max (2 * |C1|) C2)) <
         Real.sqrt (metricScalarAt (h s) z) →
-      Nonempty (SpatialNeck (h s) eps z) ∨
-        (∃ w : W, Nonempty (SpatialNeck (h s) eps w) ∧
+      Nonempty (Geometry.Neck.SpatialNeck (h s) eps z) ∨
+        (∃ w : W, Nonempty (Geometry.Neck.SpatialNeck (h s) eps w) ∧
           metricScalarAt (h s) z ≤ max (2 * |C1|) C2 * metricScalarAt (h s) w ∧
           metricScalarAt (h s) w ≤ max (2 * |C1|) C2 * metricScalarAt (h s) z ∧
           riemannianEDistOf (h s) z w <
@@ -166,7 +166,7 @@ theorem exists_eventually_neckAlternatives_or_isCompact_of_survivor_map_blocks :
           ((Hs n).activeStage_mono hvt) x,
           qs n < metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage v) v)
             (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) →
-          ∃ Wt : SpatialCanonicalWitness ((Hs n).stageMetric ((Hs n).activeStage v) v) eps C1 C2
+          ∃ Wt : Geometry.Neck.SpatialCanonicalWitness ((Hs n).stageMetric ((Hs n).activeStage v) v) eps C1 C2
               (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)),
             Wt.capTubeHasNeckChart eps) →
       (∀ n s, s ≤ 0 → s ∉ E n → (ts n : ℝ) + s / R n < ts n ∧
@@ -175,8 +175,8 @@ theorem exists_eventually_neckAlternatives_or_isCompact_of_survivor_map_blocks :
         (z : ((Hs n).stageAt (ts n)).Carrier) ∈ riemannianClosedBallOf (scaleMetric (R n) (hR n)
           ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n))) (ys n) ((k + 1 : ℕ) : ℝ) →
         qW < metricScalarAt (h k n s) z →
-        Nonempty (SpatialNeck (h k n s) eps z) ∨
-          (∃ w : W k n, Nonempty (SpatialNeck (h k n s) eps w) ∧
+        Nonempty (Geometry.Neck.SpatialNeck (h k n s) eps z) ∨
+          (∃ w : W k n, Nonempty (Geometry.Neck.SpatialNeck (h k n s) eps w) ∧
             metricScalarAt (h k n s) z ≤ C * metricScalarAt (h k n s) w ∧
             metricScalarAt (h k n s) w ≤ C * metricScalarAt (h k n s) z ∧
             riemannianEDistOf (h k n s) z w <
@@ -219,7 +219,7 @@ theorem exists_eventually_neckAlternatives_or_isCompact_of_survivor_map_blocks :
         qs n < metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage v) v)
           (fs ⟨(Hs n).activeStage v, (Hs n).activeStage_mono hav,
             (Hs n).activeStage_mono hvt⟩ z') →
-        ∃ Wt : SpatialCanonicalWitness ((Hs n).stageMetric ((Hs n).activeStage v) v) eps C1 C2
+        ∃ Wt : Geometry.Neck.SpatialCanonicalWitness ((Hs n).stageMetric ((Hs n).activeStage v) v) eps C1 C2
             (fs ⟨(Hs n).activeStage v, (Hs n).activeStage_mono hav,
               (Hs n).activeStage_mono hvt⟩ z'),
           Wt.capTubeHasNeckChart eps := by

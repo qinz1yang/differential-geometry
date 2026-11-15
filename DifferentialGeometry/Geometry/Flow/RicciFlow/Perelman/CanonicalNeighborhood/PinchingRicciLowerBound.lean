@@ -33,16 +33,15 @@ end DifferentialGeometry.RicciFlow.Perelman
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff
 
 theorem neg_two_mul_inner_le_metricRicciAt_of_curvatureOperatorLowerBoundAt {M : Type*}
-    [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-    (g : SmoothRiemannianMetric ThreeSpaceModel M) (x : M) {δ : ℝ}
+    [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (x : M) {δ : ℝ}
     (h : curvatureOperatorLowerBoundAt g x (metricAlgebraicCurvatureTensorAt g x) δ)
-    (u : TangentSpace ThreeSpaceModel x) :
+    (u : TangentSpace Topology.Manifold.ThreeSpaceModel x) :
     -(2 * δ) * g.inner x u u ≤ metricRicciAt g x (vec2 u u) := by
   have hric := neg_mul_inner_le_metricRicciAt_of_curvatureOperatorLowerBoundAt g x h u
   have hdim : Module.finrank ℝ ThreeSpace = 3 := finrank_euclideanSpace_fin

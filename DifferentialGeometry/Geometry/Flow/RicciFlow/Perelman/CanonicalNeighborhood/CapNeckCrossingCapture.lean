@@ -20,18 +20,18 @@ universe u
 theorem exists_cap_inner_boundary_to_cut_neck_level_annulus_and_capture_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
         (epsc C1 C2 t : ℝ) (x p : M)
         (witness : CanonicalWitness S epsc C1 C2 x t), witness.capTubeHasNeckChart eps →
         ∀ (cap : LocalCap S epsc x t witness.domain.carrier)
           (depth : ∀ z ∈ cap.tube,
-            10000 / Real.sqrt (S.scalar t x) ≤ metricDistance (S.base.metric t) x z),
+            10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x z),
           witness.alternative = CanonicalAlternative.cap cap depth →
-          ∀ (nk : SpatialNeck (S.base.metric t) eps p) (u v : Sphere 2) (a : ℝ),
+          ∀ (nk : Geometry.Neck.SpatialNeck (S.base.metric t) eps p) (u v : Sphere 2) (a : ℝ),
             |a| ≤ 1 → nk.map (u, a) = cap.tubeMap (v, 0) →
             ∃ (b : ℝ) (eta : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2)
-              (f : Sphere 2 → ℝ) (A : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞),
+              (f : Sphere 2 → ℝ) (A : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M ∞),
               (b = -2 ∨ b = 2) ∧ ContMDiff SphereModel 𝓘(ℝ) ∞ f ∧
               (∀ z, |f z - a| < 1 / 10) ∧ f u = a ∧
               univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source ∧
@@ -42,7 +42,7 @@ theorem exists_cap_inner_boundary_to_cut_neck_level_annulus_and_capture_toleranc
               A '' (univ ×ˢ Icc (0 : ℝ) 1) ∩ cap.core.carrier = frontier cap.core.carrier ∧
               nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1) ⊆
                 interior (cap.core.carrier ∪ A '' (univ ×ˢ Icc (0 : ℝ) 1)) ∧
-              Nonempty (CapCore (cap.core.carrier ∪ A '' (univ ×ˢ Icc (0 : ℝ) 1))) ∧
+              Nonempty (Geometry.Neck.CapCore (cap.core.carrier ∪ A '' (univ ×ˢ Icc (0 : ℝ) 1))) ∧
               IsCompact (cap.core.carrier ∪ A '' (univ ×ˢ Icc (0 : ℝ) 1)) ∧
               closure (interior (cap.core.carrier ∪ A '' (univ ×ˢ Icc (0 : ℝ) 1))) =
                 cap.core.carrier ∪ A '' (univ ×ˢ Icc (0 : ℝ) 1) ∧

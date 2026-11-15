@@ -27,11 +27,11 @@ universe u
 
 theorem scalar_le_of_almost_euclidean (C1 C2 : ℝ) :
     ∃ A : ℝ, 1 ≤ A ∧
-      ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-        [T2Space M] [SigmaCompactSpace M] (g : SmoothRiemannianMetric ThreeSpaceModel M),
-        RiemannianMetricComplete (I := ThreeSpaceModel) g → ∀ {eps : ℝ}, eps < 1 / 100 → ∀ Λ : ℝ,
+      ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+        [T2Space M] [SigmaCompactSpace M] (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M),
+        RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) g → ∀ {eps : ℝ}, eps < 1 / 100 → ∀ Λ : ℝ,
         (∀ y : M, Λ < metricScalarAt g y →
-          ∃ W : SpatialCanonicalWitness g eps C1 C2 y, W.capTubeHasNeckChart eps) →
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness g eps C1 C2 y, W.capTubeHasNeckChart eps) →
         ∀ {ε : ℝ}, ε ≤ 3 / 4 → ∀ (x0 : M) {r0 : ℝ}, 0 < r0 →
         (∀ z ∈ riemannianBallOf g x0 r0, ∀ b : ℝ, 0 < b → b ≤ r0 →
           ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * b ^ 3) ≤ ballVolume g z b) →
@@ -40,7 +40,7 @@ theorem scalar_le_of_almost_euclidean (C1 C2 : ℝ) :
   refine ⟨256 * L ^ 2 + 1, by nlinarith, ?_⟩
   intro M _ _ _ _ _ g hg eps heps Λ hcan ε hε x0 r0 hr0 hEuc y hy
   exact DifferentialGeometry.Geometry.metricScalarAt_le_of_almost_euclidean_balls
-    (I := ThreeSpaceModel) (M := M) (by simp [ThreeSpace]) L hL g hg Λ
+    (I := Topology.Manifold.ThreeSpaceModel) (M := M) (by simp [ThreeSpace]) L hL g hg Λ
     (fun x hx => by
       obtain ⟨W, hW⟩ := hcan x hx
       exact hdef g hg heps W hW)
@@ -60,10 +60,10 @@ theorem slice_scalar_le_of_almost_euclidean {P : OrientedThreeStage.{u}} {g : P.
   obtain ⟨L, hL, hdef⟩ := canonical_volume_deficit.{u} Hp.C1 Hp.C2
   refine ⟨256 * L ^ 2 + 1, by nlinarith, ?_⟩
   intro t ht x0 r0 hr0 hrad ε hε hEuc y hy
-  have hg : RiemannianMetricComplete (I := ThreeSpaceModel) (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation t) :=
+  have hg : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation t) :=
     RiemannianMetricComplete.of_compact _
   have h := DifferentialGeometry.Geometry.metricScalarAt_le_of_almost_euclidean_balls
-    (I := ThreeSpaceModel) (M := (DifferentialGeometry.RicciFlow.LongTime.postStage F.observation t).Carrier)
+    (I := Topology.Manifold.ThreeSpaceModel) (M := (DifferentialGeometry.RicciFlow.LongTime.postStage F.observation t).Carrier)
     (by simp [ThreeSpace]) L hL
     (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation t) hg
     ((Hp.parameters.neckRadius t ^ 2)⁻¹)

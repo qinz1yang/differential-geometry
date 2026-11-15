@@ -21,8 +21,8 @@ theorem exists_spatial_neck_common_center_graph_tolerance :
     ∃ eta C : ℝ, 0 < eta ∧ 0 < C ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric ThreeSpaceModel M) (p : M)
+          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (p : M)
           (nk₀ nk₁ : SpatialNeck g eps p),
           ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (h : Sphere 2 → ℝ),
             ContMDiff SphereModel 𝓘(ℝ) ∞ h ∧

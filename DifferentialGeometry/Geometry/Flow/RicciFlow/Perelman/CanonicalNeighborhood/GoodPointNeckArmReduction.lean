@@ -18,16 +18,16 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem windowedModelWitness_of_orientedWitness {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] {D : RealTimeInterval}
-    {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {o : TangentOrientationSection M} {eps kappa : ℝ}
+    [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] {D : RealTimeInterval}
+    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {o : TangentOrientationSection M} {eps kappa : ℝ}
     {x : M} {t : ℝ} (h : OrientedWitness S o eps kappa x t) :
     Nonempty (WindowedModelWitness eps kappa S x t) :=
   ⟨h.choose⟩
 
 def GoodPointNeckArmStructure (kappa alpha theta epsStar Lmin Lmax : ℝ) : Prop :=
   ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-    (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
+    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
     (o : TangentOrientationSection M) (x : M) (t : ℝ),
     OrientedWitness S o epsStar kappa x t →
     ∀ a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x, ∀ s v : ℝ,
@@ -35,7 +35,7 @@ def GoodPointNeckArmStructure (kappa alpha theta epsStar Lmin Lmax : ℝ) : Prop
       Real.sqrt (S.scalar t x) * s ∈ Set.Icc Lmin Lmax →
       Real.sqrt (S.scalar t x) * v ∈ Set.Icc Lmin Lmax →
       theta ≤ Real.arccos ((s ^ 2 + v ^ 2 -
-        metricDistance (S.base.metric t) (a.point s) (b.point v) ^ 2) / (2 * s * v)) →
+        Geometry.Metric.metricDistance (S.base.metric t) (a.point s) (b.point v) ^ 2) / (2 * s * v)) →
       ∃ neck : StrongNeck S (2 * alpha) x t, ArmNeckHeights neck a b s v
 
 theorem goodPointNeckArmStructure_of_frontier {kappa alpha theta C epsStar Lmin Lmax : ℝ}
@@ -84,16 +84,16 @@ theorem goodPointNeckArmStructure_of_epsStar_nonpos {kappa alpha theta epsStar L
   exact absurd W.eps_pos (not_lt.mpr h)
 
 theorem twoArmNoReturnDepth_lt_inv_of_armNeckHeights {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] {D : RealTimeInterval}
-    {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {alpha : ℝ} {x : M} {t : ℝ}
+    [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] {D : RealTimeInterval}
+    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {alpha : ℝ} {x : M} {t : ℝ}
     (neck : StrongNeck S (2 * alpha) x t) (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s v : ℝ}
     (h : ArmNeckHeights neck a b s v) : twoArmNoReturnDepth (M := M) < (2 * alpha)⁻¹ := by
   obtain ⟨p, q, k, l, _hpt, _hqt, _hkl, hk, hk', _hl, _hl'⟩ := h
   exact lt_of_le_of_lt hk hk'
 
 theorem twoArmNoReturnDepth_le_four_mul_of_armNeckHeights {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] {D : RealTimeInterval}
-    {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {alpha : ℝ} {x : M} {t : ℝ}
+    [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] {D : RealTimeInterval}
+    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {alpha : ℝ} {x : M} {t : ℝ}
     (neck : StrongNeck S (2 * alpha) x t) (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s v : ℝ}
     (hs : s ∈ Set.Icc 0 a.length) (h : ArmNeckHeights neck a b s v) :
     twoArmNoReturnDepth (M := M) ≤ 4 * (Real.sqrt (S.scalar t x) * s) := by
@@ -112,8 +112,8 @@ theorem twoArmNoReturnDepth_le_four_mul_of_armNeckHeights {M : Type u} [Topologi
   linarith
 
 theorem twoArmNoReturnDepth_le_four_mul_of_armNeckHeights_le {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] {D : RealTimeInterval}
-    {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {alpha : ℝ} {x : M} {t Lmax : ℝ}
+    [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] {D : RealTimeInterval}
+    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {alpha : ℝ} {x : M} {t Lmax : ℝ}
     (neck : StrongNeck S (2 * alpha) x t) (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s v : ℝ}
     (hs : s ∈ Set.Icc 0 a.length) (h : ArmNeckHeights neck a b s v)
     (hsL : Real.sqrt (S.scalar t x) * s ≤ Lmax) :
@@ -122,8 +122,8 @@ theorem twoArmNoReturnDepth_le_four_mul_of_armNeckHeights_le {M : Type u} [Topol
   linarith
 
 def BufferedCanonical.enlargeConstants {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {alpha C H : ℝ} {x : M}
+    [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {alpha C H : ℝ} {x : M}
     {t : ℝ} (B : BufferedCanonical S alpha C H x t) {C' : ℝ} (hC' : C < C') :
     BufferedCanonical S alpha C' H x t := by
   have hC : 0 < C := zero_lt_one.trans_le B.witness.one_le_comparison_constant

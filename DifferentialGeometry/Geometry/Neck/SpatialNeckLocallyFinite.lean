@@ -20,7 +20,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] {g : SmoothRiemannianMetric ThreeSpaceModel M}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
 
 theorem SpatialNeck.locallyFinite_of_scalar_tendsto_atTop
     {ι : Type*} {eps : ι → ℝ} {x : ι → M}

@@ -88,11 +88,11 @@ theorem ccTensorBilinSymm_toSection_congr
 
 def eigenBilinScalar (g : SmoothRiemannianMetric I M)
     (x : M) (v w : TangentSpace I x)
-    (i : TensorEigenIdx (I := I) (M := M) g 0 2) : ℝ :=
+    (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) : ℝ :=
   ccTensorBilinSymm (I := I) g (eigenSmooth (I := I) (M := M) g i) x v w
 
 theorem norm_smoothCcToTensorHs_eigenSmooth (g : SmoothRiemannianMetric I M) (σ : ℝ)
-    (i : TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
     ‖smoothCcToTensorHs (I := I) (M := M) g σ (eigenSmooth (I := I) (M := M) g i)‖ =
       Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) := by
   classical
@@ -109,7 +109,7 @@ theorem norm_smoothCcToTensorHs_eigenSmooth (g : SmoothRiemannianMetric I M) (σ
 theorem abs_eigenBilinScalar_le (g : SmoothRiemannianMetric I M) (m : ℕ)
     (h_lossy : 2 * Module.finrank ℝ E + 4 ≤ m)
     (x : M) (v w : TangentSpace I x) :
-    ∃ C : ℝ, 0 < C ∧ ∀ i : TensorEigenIdx (I := I) (M := M) g 0 2,
+    ∃ C : ℝ, 0 < C ∧ ∀ i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2,
       |eigenBilinScalar (I := I) g x v w i| ≤
         C * Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (m : ℝ)) *
           (Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w)) := by
@@ -129,8 +129,8 @@ theorem abs_eigenBilinScalar_le (g : SmoothRiemannianMetric I M) (m : ℕ)
 omit [BoundarylessManifold I M] in
 theorem ccTensorBilinSymm_finiteEigenCombo_eq_sum_eigenBilinScalar
     (g : SmoothRiemannianMetric I M)
-    (F : Finset (TensorEigenIdx (I := I) (M := M) g 0 2))
-    (c : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
+    (F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
     (x : M) (v w : TangentSpace I x) :
     ccTensorBilinSymm (I := I) g (finiteEigenCombo (I := I) (M := M) g F c) x v w =
       ∑ i ∈ F, c i * eigenBilinScalar (I := I) g x v w i := by
@@ -155,7 +155,7 @@ theorem ccTensorBilinSymm_eigenSeries_eq
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2) hσ vH = u)
     (Trep : SmoothCcTensor g 0 2) (hTrep : (Trep : TensorL2 0 2 g) = u)
     (x : M) (v w : TangentSpace I x)
-    (hsummable : Summable (fun i : TensorEigenIdx (I := I) (M := M) g 0 2 =>
+    (hsummable : Summable (fun i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 =>
       tensorL2Coeff (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2) u i *
         eigenBilinScalar (I := I) g x v w i)) :

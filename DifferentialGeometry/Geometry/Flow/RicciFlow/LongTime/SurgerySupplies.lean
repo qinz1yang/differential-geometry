@@ -54,7 +54,7 @@ def CanonicalSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (ρ : ℝ → ℝ) (ε C1 C2 : ℝ) : Prop :=
   ∀ t, 0 ≤ t → ∀ x : (postStage F.observation t).Carrier,
     (ρ t ^ 2)⁻¹ < metricScalarAt (postMetric F.observation t) x →
-    ∃ W : SpatialCanonicalWitness (postMetric F.observation t) ε C1 C2 x,
+    ∃ W : Geometry.Neck.SpatialCanonicalWitness (postMetric F.observation t) ε C1 C2 x,
       W.capTubeHasNeckChart ε
 
 def HistoryCanonicalSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -64,7 +64,7 @@ def HistoryCanonicalSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
     (ρ t ^ 2)⁻¹ < metricScalarAt
       ((F.tower.history n).toHistory.stageMetric
         ((F.tower.history n).toHistory.activeStage t) t) x →
-    ∃ W : SpatialCanonicalWitness
+    ∃ W : Geometry.Neck.SpatialCanonicalWitness
       ((F.tower.history n).toHistory.stageMetric
         ((F.tower.history n).toHistory.activeStage t) t) ε C1 C2 x,
       W.capTubeHasNeckChart ε

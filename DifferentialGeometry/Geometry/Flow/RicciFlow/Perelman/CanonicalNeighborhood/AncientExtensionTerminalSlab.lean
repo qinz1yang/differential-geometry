@@ -55,7 +55,7 @@ theorem
     {kappa sigma : ℝ} {Phi : ℝ → ℝ} (hsigma : 0 < sigma)
     (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hdiam : BoundedDistanceToBasepointShell.{u} kappa sigma Phi)
-    (h : KappaSolutions.KLimHarnackCollapseBound.{u, 0, 0} (I := ThreeSpaceModel) kappa)
+    (h : KappaSolutions.KLimHarnackCollapseBound.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) kappa)
     (hescape : NoSubsequenceCurvatureEscapeShell.{u} kappa sigma Phi) :
     UniformTerminalScalarUpperBoundShell.{u} kappa sigma Phi :=
   uniform_terminal_scalar_bound_of_bounded_distance_and_no_curvature_escape

@@ -16,9 +16,9 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold ThreeSpaceModel ∞ W]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
 
-theorem finiteHorn_exists_sphere_point_near_endpoint (g : SmoothRiemannianMetric ThreeSpaceModel W)
+theorem finiteHorn_exists_sphere_point_near_endpoint (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
     (H : Geometry.Neck.FiniteHorn g) (x : W) {rho : ℝ} (hrho : 0 ≤ rho)
     (hr : rho < dist (x : UniformSpace.Completion W) H.endpoint) :
     ∃ y : W, dist x y = rho ∧

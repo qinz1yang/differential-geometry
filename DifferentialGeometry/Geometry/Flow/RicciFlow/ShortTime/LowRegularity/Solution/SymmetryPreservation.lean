@@ -56,7 +56,7 @@ private lemma l2_ext_coeff {U V : TensorL2 0 2 g}
 
 omit [BoundarylessManifold I M] in
 private lemma eigenbasis_toL2
-    (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    (i : TensorSpectral.TensorEigenIdx
       (I := I) (M := M) g 0 2) :
     tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
         (hCompact (I := I) (M := M) g) i =
@@ -87,7 +87,7 @@ private lemma inner_toL2_swap (A B : SmoothCcTensor g 0 2) :
   exact inner_domDomCongrSection_swap (I := I) (M := M) g A B
 
 private lemma coeff_toL2_swap (X : SmoothCcTensor g 0 2)
-    (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
     tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g)
         (SmoothCcTensor.toL2
           (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) X)) i =
@@ -98,14 +98,14 @@ private lemma coeff_toL2_swap (X : SmoothCcTensor g 0 2)
   exact (inner_toL2_swap (I := I) (M := M) g
     (eigenSmooth (I := I) (M := M) g i) X).symm
 
-def eigenBlock (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2) :
-    Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2) :=
+def eigenBlock (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
+    Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :=
   Finset.map ⟨Sigma.mk i.1, sigma_mk_injective⟩ Finset.univ
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] theorem mem_eigenBlock
-    {i j : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2} :
+    {i j : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2} :
     j ∈ eigenBlock (I := I) (M := M) g i ↔ j.1 = i.1 := by
   classical
   simp only [eigenBlock, Finset.mem_map, Finset.mem_univ, true_and,
@@ -122,21 +122,21 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lambda_of_mem_eigenBlock
-    {i j : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2}
+    {i j : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2}
     (hj : j ∈ eigenBlock (I := I) (M := M) g i) :
-    Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda (I := I) (M := M) j =
-      Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda (I := I) (M := M) i :=
+    TensorEigenIdx.lambda (I := I) (M := M) j =
+      TensorEigenIdx.lambda (I := I) (M := M) i :=
   congrArg (fun μ : TensorNonzeroResolventEigenvalue (I := I) (M := M) g 0 2 =>
     Analysis.Laplacian.laplacianEigenvalueOf μ.val) ((mem_eigenBlock (I := I) (M := M) g).mp hj)
 
-def symmMat (i j : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+def symmMat (i j : TensorSpectral.TensorEigenIdx
     (I := I) (M := M) g 0 2) : ℝ :=
   tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g)
     (SmoothCcTensor.toL2 (ccTensor02Symm (I := I) (M := M) g
       (eigenSmooth (I := I) (M := M) g i))) j
 
 theorem symmMat_eq_zero
-    {i j : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    {i j : TensorSpectral.TensorEigenIdx
       (I := I) (M := M) g 0 2}
     (hij : j.1 ≠ i.1) : symmMat (I := I) (M := M) g i j = 0 := by
   have hne : j ≠ i := fun h => hij (by rw [h])
@@ -153,9 +153,9 @@ theorem symmMat_eq_zero
 omit [BoundarylessManifold I M] in
 open scoped Classical in
 private lemma coeff_block_sum
-    (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2)
-    (c : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
-    (k : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2)
+    (c : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
+    (k : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
     tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g)
         (∑ j ∈ eigenBlock (I := I) (M := M) g i, c j •
           tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
@@ -189,7 +189,7 @@ private lemma coeff_block_sum
     rw [ite_eq_right (fun h => hkS (by rw [h]; exact hj))]
 
 theorem toL2_ccTensor02Symm_eigen_eq_sum
-    (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    (i : TensorSpectral.TensorEigenIdx
       (I := I) (M := M) g 0 2) :
     SmoothCcTensor.toL2 (ccTensor02Symm (I := I) (M := M) g
         (eigenSmooth (I := I) (M := M) g i)) =
@@ -209,7 +209,7 @@ theorem toL2_ccTensor02Symm_eigen_eq_sum
       (fun h => hk ((mem_eigenBlock (I := I) (M := M) g).mpr h))
 
 theorem ccTensor02Symm_toL2_coeff (X : SmoothCcTensor g 0 2)
-    (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
     tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g)
         (SmoothCcTensor.toL2 (ccTensor02Symm (I := I) (M := M) g X)) i =
       ∑ j ∈ eigenBlock (I := I) (M := M) g i,
@@ -245,7 +245,7 @@ theorem ccTensor02Symm_toL2_coeff (X : SmoothCcTensor g 0 2)
 
 theorem symmHs_coeff {σ : ℝ} (hσ : 0 ≤ σ)
     (u : TensorHs (I := I) (M := M) g 0 2 σ)
-    (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    (i : TensorSpectral.TensorEigenIdx
       (I := I) (M := M) g 0 2) :
     (symmHs (I := I) (M := M) g hσ u).coeff i =
       ∑ j ∈ eigenBlock (I := I) (M := M) g i,
@@ -306,7 +306,7 @@ theorem symmTimeL2_eq_self_iff {σ T : ℝ} (hσ : 0 ≤ σ)
 
 theorem timeModeCoeff_symmTimeL2 {σ T : ℝ} (hσ : 0 ≤ σ)
     (F : timeL2 (TensorHs (I := I) (M := M) g 0 2 σ) T)
-    (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    (i : TensorSpectral.TensorEigenIdx
       (I := I) (M := M) g 0 2) :
     timeModeCoeff (I := I) (M := M)
         (symmTimeL2 (I := I) (M := M) g hσ T F) i =
@@ -316,18 +316,18 @@ theorem timeModeCoeff_symmTimeL2 {σ T : ℝ} (hσ : 0 ≤ σ)
   let S : ∀ σ : ℝ, 0 ≤ σ → TensorHs (I := I) (M := M) g 0 2 σ →L[ℝ]
       TensorHs (I := I) (M := M) g 0 2 σ := fun σ hσ =>
     symmHs (I := I) (M := M) g (σ := σ) hσ
-  let block : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 →
-      Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2) :=
+  let block : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 →
+      Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :=
     eigenBlock (I := I) (M := M) g
-  let A : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 →
-      Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
+  let A : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 →
+      TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
     symmMat (I := I) (M := M) g
-  have hblock : ∀ i j : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2,
-      j ∈ block i → Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda (I := I) (M := M) j =
-        Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda (I := I) (M := M) i :=
+  have hblock : ∀ i j : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2,
+      j ∈ block i → TensorEigenIdx.lambda (I := I) (M := M) j =
+        TensorEigenIdx.lambda (I := I) (M := M) i :=
     fun i j hj => lambda_of_mem_eigenBlock (I := I) (M := M) g hj
   have hS : ∀ (σ : ℝ) (hσ : 0 ≤ σ) (u : TensorHs (I := I) (M := M) g 0 2 σ)
-      (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2),
+      (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2),
       (S σ hσ u).coeff i = ∑ j ∈ block i, A i j * u.coeff j :=
     fun σ hσ u i => symmHs_coeff (I := I) (M := M) g hσ u i
   simpa only [symmTimeL2, timeL2Map] using
@@ -335,7 +335,7 @@ theorem timeModeCoeff_symmTimeL2 {σ T : ℝ} (hσ : 0 ≤ σ)
 
 theorem symmHs_homModeCoeff {a T : ℝ} (h2 : (0 : ℝ) ≤ a + 2)
     (u₀ : TensorHs (I := I) (M := M) g 0 2 (a + 2))
-    (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    (i : TensorSpectral.TensorEigenIdx
       (I := I) (M := M) g 0 2) :
     homModeCoeff (I := I) (M := M) (a := a) (T := T)
         (symmHs (I := I) (M := M) g h2 u₀) i =
@@ -345,25 +345,25 @@ theorem symmHs_homModeCoeff {a T : ℝ} (h2 : (0 : ℝ) ≤ a + 2)
   let S : ∀ σ : ℝ, 0 ≤ σ → TensorHs (I := I) (M := M) g 0 2 σ →L[ℝ]
       TensorHs (I := I) (M := M) g 0 2 σ := fun σ hσ =>
     symmHs (I := I) (M := M) g (σ := σ) hσ
-  let block : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 →
-      Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2) :=
+  let block : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 →
+      Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :=
     eigenBlock (I := I) (M := M) g
-  let A : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 →
-      Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
+  let A : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 →
+      TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
     symmMat (I := I) (M := M) g
-  have hblock : ∀ i j : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2,
-      j ∈ block i → Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda (I := I) (M := M) j =
-        Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda (I := I) (M := M) i :=
+  have hblock : ∀ i j : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2,
+      j ∈ block i → TensorEigenIdx.lambda (I := I) (M := M) j =
+        TensorEigenIdx.lambda (I := I) (M := M) i :=
     fun i j hj => lambda_of_mem_eigenBlock (I := I) (M := M) g hj
   have hS : ∀ (σ : ℝ) (hσ : 0 ≤ σ) (u : TensorHs (I := I) (M := M) g 0 2 σ)
-      (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2),
+      (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2),
       (S σ hσ u).coeff i = ∑ j ∈ block i, A i j * u.coeff j :=
     fun σ hσ u i => symmHs_coeff (I := I) (M := M) g hσ u i
   simpa only using
     homModeCoeff_timeL2Map (I := I) (M := M) (g := g) S block A hblock hS h2 u₀ i
 theorem symmHs_solutionModeCoeff {a T : ℝ} (ha : (0 : ℝ) ≤ a) (hT : 0 ≤ T)
     (f : timeL2 (TensorHs (I := I) (M := M) g 0 2 a) T)
-    (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    (i : TensorSpectral.TensorEigenIdx
       (I := I) (M := M) g 0 2) :
     solutionModeCoeff (I := I) (M := M) (a := a) hT
         (symmTimeL2 (I := I) (M := M) g ha T f) i =
@@ -373,18 +373,18 @@ theorem symmHs_solutionModeCoeff {a T : ℝ} (ha : (0 : ℝ) ≤ a) (hT : 0 ≤ 
   let S : ∀ σ : ℝ, 0 ≤ σ → TensorHs (I := I) (M := M) g 0 2 σ →L[ℝ]
       TensorHs (I := I) (M := M) g 0 2 σ := fun σ hσ =>
     symmHs (I := I) (M := M) g (σ := σ) hσ
-  let block : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 →
-      Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2) :=
+  let block : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 →
+      Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :=
     eigenBlock (I := I) (M := M) g
-  let A : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 →
-      Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
+  let A : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 →
+      TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
     symmMat (I := I) (M := M) g
-  have hblock : ∀ i j : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2,
-      j ∈ block i → Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda (I := I) (M := M) j =
-        Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda (I := I) (M := M) i :=
+  have hblock : ∀ i j : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2,
+      j ∈ block i → TensorEigenIdx.lambda (I := I) (M := M) j =
+        TensorEigenIdx.lambda (I := I) (M := M) i :=
     fun i j hj => lambda_of_mem_eigenBlock (I := I) (M := M) g hj
   have hS : ∀ (σ : ℝ) (hσ : 0 ≤ σ) (u : TensorHs (I := I) (M := M) g 0 2 σ)
-      (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2),
+      (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2),
       (S σ hσ u).coeff i = ∑ j ∈ block i, A i j * u.coeff j :=
     fun σ hσ u i => symmHs_coeff (I := I) (M := M) g hσ u i
   simpa only [symmTimeL2, timeL2Map] using
@@ -398,18 +398,18 @@ theorem symmHs_homField_comm {a T : ℝ} (h2 : (0 : ℝ) ≤ a + 2) (hT : 0 ≤ 
   let S : ∀ σ : ℝ, 0 ≤ σ → TensorHs (I := I) (M := M) g 0 2 σ →L[ℝ]
       TensorHs (I := I) (M := M) g 0 2 σ := fun σ hσ =>
     symmHs (I := I) (M := M) g (σ := σ) hσ
-  let block : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 →
-      Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2) :=
+  let block : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 →
+      Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :=
     eigenBlock (I := I) (M := M) g
-  let A : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 →
-      Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
+  let A : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 →
+      TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
     symmMat (I := I) (M := M) g
-  have hblock : ∀ i j : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2,
-      j ∈ block i → Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda (I := I) (M := M) j =
-        Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda (I := I) (M := M) i :=
+  have hblock : ∀ i j : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2,
+      j ∈ block i → TensorEigenIdx.lambda (I := I) (M := M) j =
+        TensorEigenIdx.lambda (I := I) (M := M) i :=
     fun i j hj => lambda_of_mem_eigenBlock (I := I) (M := M) g hj
   have hS : ∀ (σ : ℝ) (hσ : 0 ≤ σ) (u : TensorHs (I := I) (M := M) g 0 2 σ)
-      (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2),
+      (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2),
       (S σ hσ u).coeff i = ∑ j ∈ block i, A i j * u.coeff j :=
     fun σ hσ u i => symmHs_coeff (I := I) (M := M) g hσ u i
   simpa only [symmTimeL2, timeL2Map] using
@@ -425,18 +425,18 @@ theorem symmHs_solutionField_comm {a T : ℝ} (ha : (0 : ℝ) ≤ a)
   let S : ∀ σ : ℝ, 0 ≤ σ → TensorHs (I := I) (M := M) g 0 2 σ →L[ℝ]
       TensorHs (I := I) (M := M) g 0 2 σ := fun σ hσ =>
     symmHs (I := I) (M := M) g (σ := σ) hσ
-  let block : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 →
-      Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2) :=
+  let block : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 →
+      Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :=
     eigenBlock (I := I) (M := M) g
-  let A : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 →
-      Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
+  let A : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 →
+      TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
     symmMat (I := I) (M := M) g
-  have hblock : ∀ i j : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2,
-      j ∈ block i → Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda (I := I) (M := M) j =
-        Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda (I := I) (M := M) i :=
+  have hblock : ∀ i j : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2,
+      j ∈ block i → TensorEigenIdx.lambda (I := I) (M := M) j =
+        TensorEigenIdx.lambda (I := I) (M := M) i :=
     fun i j hj => lambda_of_mem_eigenBlock (I := I) (M := M) g hj
   have hS : ∀ (σ : ℝ) (hσ : 0 ≤ σ) (u : TensorHs (I := I) (M := M) g 0 2 σ)
-      (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2),
+      (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2),
       (S σ hσ u).coeff i = ∑ j ∈ block i, A i j * u.coeff j :=
     fun σ hσ u i => symmHs_coeff (I := I) (M := M) g hσ u i
   simpa only [symmTimeL2, timeL2Map] using
@@ -454,18 +454,18 @@ theorem symmHs_duhamel_comm {a T : ℝ} (ha : (0 : ℝ) ≤ a)
   let S : ∀ σ : ℝ, 0 ≤ σ → TensorHs (I := I) (M := M) g 0 2 σ →L[ℝ]
       TensorHs (I := I) (M := M) g 0 2 σ := fun σ hσ =>
     symmHs (I := I) (M := M) g (σ := σ) hσ
-  let block : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 →
-      Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2) :=
+  let block : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 →
+      Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :=
     eigenBlock (I := I) (M := M) g
-  let A : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 →
-      Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
+  let A : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 →
+      TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
     symmMat (I := I) (M := M) g
-  have hblock : ∀ i j : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2,
-      j ∈ block i → Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda (I := I) (M := M) j =
-        Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda (I := I) (M := M) i :=
+  have hblock : ∀ i j : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2,
+      j ∈ block i → TensorEigenIdx.lambda (I := I) (M := M) j =
+        TensorEigenIdx.lambda (I := I) (M := M) i :=
     fun i j hj => lambda_of_mem_eigenBlock (I := I) (M := M) g hj
   have hS : ∀ (σ : ℝ) (hσ : 0 ≤ σ) (u : TensorHs (I := I) (M := M) g 0 2 σ)
-      (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2),
+      (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2),
       (S σ hσ u).coeff i = ∑ j ∈ block i, A i j * u.coeff j :=
     fun σ hσ u i => symmHs_coeff (I := I) (M := M) g hσ u i
   simpa only [symmTimeL2, timeL2Map] using

@@ -23,11 +23,11 @@ universe u
 theorem collarSectionDiameter_exists :
     ∃ D : ℝ, 0 < D ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (C : Neck.CylinderReference) (h : ℝ → SmoothRiemannianMetric Neck.CylinderModel Cylinder)
-        (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M) (F : PartialDiffeomorph Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)
-        (U : Set Cylinder) (times : Set ℝ) (order : ℕ) (eps z : ℝ),
-        MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 → 0 ≤ eps →
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (C : Neck.CylinderReference) (h : ℝ → SmoothRiemannianMetric Neck.CylinderModel Neck.Cylinder)
+        (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (F : PartialDiffeomorph Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Neck.Cylinder M ∞)
+        (U : Set Neck.Cylinder) (times : Set ℝ) (order : ℕ) (eps z : ℝ),
+        Metric.Comparison.MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 → 0 ≤ eps →
         eps ≤ 1 → 0 ∈ times → U ⊆ F.source → (∀ y : Sphere 2, (y, z) ∈ U) →
           ∀ x y : Sphere 2,
           riemannianEDistOf (g 0) (F (x, z)) (F (y, z)) ≤ ENNReal.ofReal D := by
@@ -38,8 +38,8 @@ theorem collarSectionDiameter_exists :
   have hcyl : ContMDiffOn 𝓘(ℝ, ℝ) Neck.CylinderModel 1 (fun s : ℝ => (gamma s, z)) (Set.Icc 0 1) :=
     hgamma.prodMk contMDiffOn_const
   have hinside : ∀ s ∈ Set.Icc (0 : ℝ) 1, (gamma s, z) ∈ U := fun s _ => hlevel (gamma s)
-  have hcomp : ContMDiffOn 𝓘(ℝ, ℝ) ThreeSpaceModel 1
-      ((F : Cylinder → M) ∘ (fun s : ℝ => (gamma s, z))) (Set.Icc 0 1) :=
+  have hcomp : ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel 1
+      ((F : Neck.Cylinder → M) ∘ (fun s : ℝ => (gamma s, z))) (Set.Icc 0 1) :=
     (F.contMDiffOn_toFun.of_le (by simp)).comp hcyl fun s hs => hsource (hinside s hs)
   have hdist := edistOf_le_metricPathELength (g 0) (by norm_num : (0 : ℝ) ≤ 1) hcomp
   simp only [Function.comp_apply, hstart, hend] at hdist
@@ -49,7 +49,7 @@ theorem collarSectionDiameter_exists :
   have hsqrt : ENNReal.ofReal (Real.sqrt (1 + eps)) ≤ ENNReal.ofReal (Real.sqrt 2) :=
     ENNReal.ofReal_le_ofReal (Real.sqrt_le_sqrt (by linarith))
   calc riemannianEDistOf (g 0) (F (x, z)) (F (y, z))
-      ≤ metricPathELength (g 0) ((F : Cylinder → M) ∘
+      ≤ metricPathELength (g 0) ((F : Neck.Cylinder → M) ∘
           (fun s : ℝ => (gamma s, z))) 0 1 := hdist
     _ ≤ ENNReal.ofReal (Real.sqrt (1 + eps)) *
           metricPathELength (C.metric 0) (fun s : ℝ => (gamma s, z)) 0 1 := hlen'
@@ -63,11 +63,11 @@ theorem collarSectionDiameter_exists :
 theorem collarAxialBound_exists :
     ∃ V : ℝ, 0 < V ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (C : Neck.CylinderReference) (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M)
-        (F : PartialDiffeomorph Neck.CylinderModel ThreeSpaceModel Cylinder M ∞) (U : Set Cylinder) (times : Set ℝ)
-        (order : ℕ) (eps : ℝ) (h : ℝ → SmoothRiemannianMetric Neck.CylinderModel Cylinder),
-        MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 → 0 ≤ eps →
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (C : Neck.CylinderReference) (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
+        (F : PartialDiffeomorph Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Neck.Cylinder M ∞) (U : Set Neck.Cylinder) (times : Set ℝ)
+        (order : ℕ) (eps : ℝ) (h : ℝ → SmoothRiemannianMetric Neck.CylinderModel Neck.Cylinder),
+        Metric.Comparison.MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 → 0 ≤ eps →
         eps ≤ 1 → 0 ∈ times → U ⊆ F.source →
         Set.univ ×ˢ Set.Icc (-10 : ℝ) 10 ⊆ U →
           ∀ (p : Sphere 2) (k : ℝ), |k| ≤ 10 →

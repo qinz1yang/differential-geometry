@@ -49,7 +49,7 @@ variable {T : ℝ}
 omit [BoundarylessManifold I M] in
 theorem galerkinForcing_eq_galerkinCoordEmbed
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
-    (U : ℕ → ℝ → TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) (N : ℕ) (t : ℝ) :
+    (U : ℕ → ℝ → TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) (N : ℕ) (t : ℝ) :
     finiteEigenComboHs (I := I) (M := M) g₀ (eigenIdxFinset (I := I) (M := M) g₀ N)
         (U N t) ((a : ℝ) + 2) =
       galerkinCoordEmbed (I := I) (M := M) g₀ a (eigenIdxFinset (I := I) (M := M) g₀ N)
@@ -66,7 +66,7 @@ theorem galerkinForcing_eq_galerkinCoordEmbed
 omit [BoundarylessManifold I M] in
 theorem continuousOn_galerkinForcing_field
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {T : ℝ}
-    (U : ℕ → ℝ → TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) (N : ℕ)
+    (U : ℕ → ℝ → TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) (N : ℕ)
     (hUcont : ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
       ContinuousOn (fun t => U N t i) (Set.Icc (0 : ℝ) T)) :
     ContinuousOn (fun t => finiteEigenComboHs (I := I) (M := M) g₀
@@ -93,10 +93,10 @@ theorem continuousOn_galerkinForcing_field
 theorem continuousOn_galerkinForcing
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {T : ℝ}
-    (U : ℕ → ℝ → TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) (N : ℕ)
+    (U : ℕ → ℝ → TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) (N : ℕ)
     (hUcont : ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
       ContinuousOn (fun t => U N t i) (Set.Icc (0 : ℝ) T))
-    (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
     ContinuousOn (fun t => deTurckGalerkinForcing (I := I) (M := M) g₀ g_bg a U N t i)
       (Set.Icc (0 : ℝ) T) := by
   classical
@@ -130,25 +130,25 @@ theorem continuousOn_galerkinForcing
 theorem galerkinPerMode_eq_perModeConvolution
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {T : ℝ} (hT : 0 < T)
-    (U : ℕ → ℝ → TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) (N : ℕ)
+    (U : ℕ → ℝ → TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) (N : ℕ)
     (hUinit : ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N, U N 0 i = 0)
     (hUcont : ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
       ContinuousOn (fun t => U N t i) (Set.Icc (0 : ℝ) T))
     (hUderiv : ∀ t ∈ Set.Ico (0 : ℝ) T,
       ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
         HasDerivWithinAt (fun r => U N r i)
-          (-(TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i +
+          (-(TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i +
             deTurckGalerkinForcing (I := I) (M := M) g₀ g_bg a U N t i)
           (Set.Ici t) t)
-    (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2)
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2)
     (hi : i ∈ eigenIdxFinset (I := I) (M := M) g₀ N)
     {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) :
     U N t i =
-      perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+      perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
         (Set.IccExtend hT.le (fun p : ↑(Set.Icc (0 : ℝ) T) =>
           deTurckGalerkinForcing (I := I) (M := M) g₀ g_bg a U N p.1 i)) t := by
   classical
-  set lam := TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
+  set lam := TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
   set fForce : ℝ → ℝ :=
     Set.IccExtend hT.le (fun p : ↑(Set.Icc (0 : ℝ) T) =>
       deTurckGalerkinForcing (I := I) (M := M) g₀ g_bg a U N p.1 i) with hfForce_def
@@ -271,8 +271,8 @@ theorem unifIntegrable_of_uniform_norm_bound {α β : Type*} {m : MeasurableSpac
 omit [BoundarylessManifold I M] in
 theorem tendsto_finiteEigenComboHs_of_coeff_tendsto_of_succWeighted_bound
     (g : SmoothRiemannianMetric I M) (σ : ℝ)
-    (S : ℕ → Finset (TensorEigenIdx (I := I) (M := M) g 0 2))
-    (c : ℕ → TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
+    (S : ℕ → Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : ℕ → TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
     (W : TensorHs (I := I) (M := M) g 0 2 σ) (B : ℝ)
     (hbound : ∀ N, ∑ i ∈ S N,
         tensorSobolevWeight (I := I) (M := M) i (σ + 1) * (c N i) ^ 2 ≤ B)
@@ -300,7 +300,7 @@ theorem tendsto_finiteEigenComboHs_of_coeff_tendsto_of_succWeighted_bound
       refine Finset.sum_congr rfl (fun i _ => ?_)
       rfl
     rw [heq]; exact hbound N
-  have hbd_finset : ∀ t : Finset (TensorEigenIdx (I := I) (M := M) g 0 2),
+  have hbd_finset : ∀ t : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2),
       ∑ i ∈ t, tensorSobolevWeight (I := I) (M := M) i (σ + 1) * (W.coeff i) ^ 2 ≤ B := by
     intro t
     have hlim : Tendsto
@@ -331,7 +331,7 @@ theorem tendsto_finiteEigenComboHs_of_coeff_tendsto_of_succWeighted_bound
                 (tensorSobolevWeight_nonneg (I := I) (M := M) i (σ + 1)) (sq_nonneg _))
         _ ≤ B := hbound N
     exact le_of_tendsto' hlim hle
-  have hnn : (0 : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) ≤
+  have hnn : (0 : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) ≤
       fun i => tensorSobolevWeight (I := I) (M := M) i (σ + 1) * (W.coeff i) ^ 2 :=
     fun i => mul_nonneg
       (tensorSobolevWeight_nonneg (I := I) (M := M) i (σ + 1)) (sq_nonneg _)
@@ -402,14 +402,14 @@ theorem galerkinForcing_field_eq_maximalRegularityDuhamel_projTruncation
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a)
     {T : ℝ} (hT : 0 < T)
-    (U : ℕ → ℝ → TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ)
+    (U : ℕ → ℝ → TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ)
     (hUinit : ∀ N, ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N, U N 0 i = 0)
     (hUcont : ∀ N, ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
       ContinuousOn (fun t => U N t i) (Set.Icc (0 : ℝ) T))
     (hUderiv : ∀ N, ∀ t ∈ Set.Ico (0 : ℝ) T,
       ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
         HasDerivWithinAt (fun r => U N r i)
-          (-(TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i +
+          (-(TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i +
             deTurckGalerkinForcing (I := I) (M := M) g₀ g_bg a U N t i)
           (Set.Ici t) t)
     (N : ℕ) :
@@ -431,7 +431,7 @@ theorem galerkinForcing_field_eq_maximalRegularityDuhamel_projTruncation
     (continuousOn_galerkinForcing_field (I := I) (M := M) g₀ a U N (hUcont N)) with hVN_def
   set gforceN := nemytskii (I := I) (M := M) hLipC VN with hgforceN_def
   refine timeModeCoeff_injective (I := I) (M := M) h_compact (fun i => ?_)
-  set lam := TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
+  set lam := TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
   refine Lp.ext ?_
   have hLco := timeModeCoeff_coeFn (I := I) (M := M) VN i
   have hVco : ⇑VN =ᵐ[timeMeasure T]
@@ -504,37 +504,37 @@ theorem galerkinForcing_field_eq_maximalRegularityDuhamel_projTruncation
 theorem galerkinODE_solution_unique
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {T : ℝ}
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
-    (V V' : ℝ → TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ)
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
+    (V V' : ℝ → TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ)
     (hVcont : ∀ i ∈ S, ContinuousOn (fun t => V t i) (Set.Icc (0 : ℝ) T))
     (hVderiv : ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ i ∈ S,
       HasDerivWithinAt (fun r => V r i)
-        (-(TensorEigenIdx.lambda (I := I) (M := M) i) * V t i +
+        (-(TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * V t i +
           (deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
             (finiteEigenComboHs (I := I) (M := M) g₀ S (V t) ((a : ℝ) + 2))).coeff i)
         (Set.Ici t) t)
     (hV'cont : ∀ i ∈ S, ContinuousOn (fun t => V' t i) (Set.Icc (0 : ℝ) T))
     (hV'deriv : ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ i ∈ S,
       HasDerivWithinAt (fun r => V' r i)
-        (-(TensorEigenIdx.lambda (I := I) (M := M) i) * V' t i +
+        (-(TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * V' t i +
           (deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
             (finiteEigenComboHs (I := I) (M := M) g₀ S (V' t) ((a : ℝ) + 2))).coeff i)
         (Set.Ici t) t)
     (hinit : ∀ i ∈ S, V 0 i = V' 0 i)
-    (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2) (hi : i ∈ S)
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) (hi : i ∈ S)
     {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) :
     V t i = V' t i := by
   classical
   obtain ⟨Klip, hKlip⟩ :=
     galerkinCoordField_lipschitzWith (I := I) (M := M) g₀ g_bg a ha_super S
   set e := EuclideanSpace.equiv {i // i ∈ S} ℝ with he_def
-  set γ : (ℝ → TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) →
+  set γ : (ℝ → TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) →
       ℝ → EuclideanSpace ℝ {i // i ∈ S} :=
     fun W t => e.symm (fun j => W t j.1) with hγ_def
-  have hcomp_j : ∀ (W : ℝ → TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) (t : ℝ)
+  have hcomp_j : ∀ (W : ℝ → TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) (t : ℝ)
       (j : {i // i ∈ S}), (γ W t) j = W t j.1 := by
     intro W t j; rfl
-  have hembed : ∀ (W : ℝ → TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) (t : ℝ),
+  have hembed : ∀ (W : ℝ → TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) (t : ℝ),
       galerkinCoordEmbed (I := I) (M := M) g₀ a S (γ W t) =
         finiteEigenComboHs (I := I) (M := M) g₀ S (W t) ((a : ℝ) + 2) := by
     intro W t
@@ -544,15 +544,15 @@ theorem galerkinODE_solution_unique
     by_cases hi' : i' ∈ S
     · rw [dite_eq_left hi', ite_eq_left hi']; rfl
     · rw [dite_eq_right hi', ite_eq_right hi']
-  have hγcont : ∀ (W : ℝ → TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ),
+  have hγcont : ∀ (W : ℝ → TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ),
       (∀ i ∈ S, ContinuousOn (fun t => W t i) (Set.Icc (0 : ℝ) T)) →
       ContinuousOn (γ W) (Set.Icc (0 : ℝ) T) := by
     intro W hWcont
     exact e.symm.continuous.comp_continuousOn (continuousOn_pi.2 (fun j => hWcont j.1 j.2))
-  have hγderiv : ∀ (W : ℝ → TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ),
+  have hγderiv : ∀ (W : ℝ → TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ),
       (∀ t ∈ Set.Ico (0 : ℝ) T, ∀ i ∈ S,
         HasDerivWithinAt (fun r => W r i)
-          (-(TensorEigenIdx.lambda (I := I) (M := M) i) * W t i +
+          (-(TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * W t i +
             (deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
               (finiteEigenComboHs (I := I) (M := M) g₀ S (W t) ((a : ℝ) + 2))).coeff i)
           (Set.Ici t) t) →
@@ -562,7 +562,7 @@ theorem galerkinODE_solution_unique
     intro W hWderiv t ht
     have hpi : HasDerivWithinAt (fun s => (fun j : {i // i ∈ S} => W s j.1))
         (fun j : {i // i ∈ S} =>
-          -(TensorEigenIdx.lambda (I := I) (M := M) j.1) * W t j.1 +
+          -(TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) j.1) * W t j.1 +
             (deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
               (finiteEigenComboHs (I := I) (M := M) g₀ S (W t) ((a : ℝ) + 2))).coeff j.1)
         (Set.Ici t) t :=
@@ -573,7 +573,7 @@ theorem galerkinODE_solution_unique
     rw [ContinuousLinearEquiv.coe_coe] at hcomp
     have hval : e.symm
         (fun j : {i // i ∈ S} =>
-          -(TensorEigenIdx.lambda (I := I) (M := M) j.1) * W t j.1 +
+          -(TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) j.1) * W t j.1 +
             (deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
               (finiteEigenComboHs (I := I) (M := M) g₀ S (W t) ((a : ℝ) + 2))).coeff j.1) =
         galerkinCoordField (I := I) (M := M) g₀ g_bg a S (γ W t) := by
@@ -642,10 +642,10 @@ variable {T : ℝ}
 private theorem continuousOn_galerkinForcingSymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {T : ℝ}
-    (U : ℕ → ℝ → TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) (N : ℕ)
+    (U : ℕ → ℝ → TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) (N : ℕ)
     (hUcont : ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
       ContinuousOn (fun t => U N t i) (Set.Icc (0 : ℝ) T))
-    (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
     ContinuousOn (fun t => deTurckGalerkinForcingSymm (I := I) (M := M) g₀ g_bg a U N t i)
       (Set.Icc (0 : ℝ) T) := by
   classical
@@ -679,25 +679,25 @@ private theorem continuousOn_galerkinForcingSymm
 private theorem galerkinPerMode_eq_perModeConvolutionSymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {T : ℝ} (hT : 0 < T)
-    (U : ℕ → ℝ → TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) (N : ℕ)
+    (U : ℕ → ℝ → TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) (N : ℕ)
     (hUinit : ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N, U N 0 i = 0)
     (hUcont : ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
       ContinuousOn (fun t => U N t i) (Set.Icc (0 : ℝ) T))
     (hUderiv : ∀ t ∈ Set.Ico (0 : ℝ) T,
       ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
         HasDerivWithinAt (fun r => U N r i)
-          (-(TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i +
+          (-(TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i +
             deTurckGalerkinForcingSymm (I := I) (M := M) g₀ g_bg a U N t i)
           (Set.Ici t) t)
-    (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2)
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2)
     (hi : i ∈ eigenIdxFinset (I := I) (M := M) g₀ N)
     {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) :
     U N t i =
-      perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+      perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
         (Set.IccExtend hT.le (fun p : ↑(Set.Icc (0 : ℝ) T) =>
           deTurckGalerkinForcingSymm (I := I) (M := M) g₀ g_bg a U N p.1 i)) t := by
   classical
-  set lam := TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
+  set lam := TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
   have hlam_nonneg : 0 ≤ lam := tensor_lambda_nonneg (I := I) (M := M) i
   set fForce : ℝ → ℝ :=
     Set.IccExtend hT.le (fun p : ↑(Set.Icc (0 : ℝ) T) =>
@@ -755,7 +755,7 @@ private theorem galerkinPerMode_eq_perModeConvolutionSymm
 
 noncomputable def galerkinCoordFieldSymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
     EuclideanSpace ℝ {i // i ∈ S} → EuclideanSpace ℝ {i // i ∈ S} :=
   fun w => galerkinCoordDiag (I := I) (M := M) g₀ S w +
     galerkinCoordRestrict (I := I) (M := M) g₀ a S
@@ -764,10 +764,10 @@ noncomputable def galerkinCoordFieldSymm
 
 private lemma galerkinCoordFieldSymm_apply
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
     (w : EuclideanSpace ℝ {i // i ∈ S}) (j : {i // i ∈ S}) :
     (galerkinCoordFieldSymm (I := I) (M := M) g₀ g_bg a S w) j =
-      -(TensorEigenIdx.lambda (I := I) (M := M) j.1) * w j +
+      -(TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) j.1) * w j +
         (deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
           (galerkinCoordEmbed (I := I) (M := M) g₀ a S w)).coeff j.1 := by
   change (galerkinCoordDiag (I := I) (M := M) g₀ S w) j +
@@ -777,7 +777,7 @@ private lemma galerkinCoordFieldSymm_apply
 private theorem galerkinCoordFieldSymm_lipschitzWith
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a)
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
     ∃ K : ℝ≥0, LipschitzWith K (galerkinCoordFieldSymm (I := I) (M := M) g₀ g_bg a S) := by
   obtain ⟨K₀, hK₀⟩ := deTurckSobolevNHa2Symm_lipschitzWith (I := I) (M := M) g₀ g_bg a ha_super
   refine ⟨‖galerkinCoordDiag (I := I) (M := M) g₀ S‖₊ +
@@ -799,37 +799,37 @@ private theorem galerkinCoordFieldSymm_lipschitzWith
 private theorem galerkinODE_solution_uniqueSymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {T : ℝ} (_hT : 0 < T)
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
-    (V V' : ℝ → TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ)
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
+    (V V' : ℝ → TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ)
     (hVcont : ∀ i ∈ S, ContinuousOn (fun t => V t i) (Set.Icc (0 : ℝ) T))
     (hVderiv : ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ i ∈ S,
       HasDerivWithinAt (fun r => V r i)
-        (-(TensorEigenIdx.lambda (I := I) (M := M) i) * V t i +
+        (-(TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * V t i +
           (deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
             (finiteEigenComboHs (I := I) (M := M) g₀ S (V t) ((a : ℝ) + 2))).coeff i)
         (Set.Ici t) t)
     (hV'cont : ∀ i ∈ S, ContinuousOn (fun t => V' t i) (Set.Icc (0 : ℝ) T))
     (hV'deriv : ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ i ∈ S,
       HasDerivWithinAt (fun r => V' r i)
-        (-(TensorEigenIdx.lambda (I := I) (M := M) i) * V' t i +
+        (-(TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * V' t i +
           (deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
             (finiteEigenComboHs (I := I) (M := M) g₀ S (V' t) ((a : ℝ) + 2))).coeff i)
         (Set.Ici t) t)
     (hinit : ∀ i ∈ S, V 0 i = V' 0 i)
-    (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2) (hi : i ∈ S)
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) (hi : i ∈ S)
     {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) :
     V t i = V' t i := by
   classical
   obtain ⟨Klip, hKlip⟩ :=
     galerkinCoordFieldSymm_lipschitzWith (I := I) (M := M) g₀ g_bg a ha_super S
   set e := EuclideanSpace.equiv {i // i ∈ S} ℝ with he_def
-  set γ : (ℝ → TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) →
+  set γ : (ℝ → TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) →
       ℝ → EuclideanSpace ℝ {i // i ∈ S} :=
     fun W t => e.symm (fun j => W t j.1) with hγ_def
-  have hcomp_j : ∀ (W : ℝ → TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) (t : ℝ)
+  have hcomp_j : ∀ (W : ℝ → TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) (t : ℝ)
       (j : {i // i ∈ S}), (γ W t) j = W t j.1 := by
     intro W t j; rfl
-  have hembed : ∀ (W : ℝ → TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) (t : ℝ),
+  have hembed : ∀ (W : ℝ → TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) (t : ℝ),
       galerkinCoordEmbed (I := I) (M := M) g₀ a S (γ W t) =
         finiteEigenComboHs (I := I) (M := M) g₀ S (W t) ((a : ℝ) + 2) := by
     intro W t
@@ -839,15 +839,15 @@ private theorem galerkinODE_solution_uniqueSymm
     by_cases hi' : i' ∈ S
     · rw [dite_eq_left hi', ite_eq_left hi']; rfl
     · rw [dite_eq_right hi', ite_eq_right hi']
-  have hγcont : ∀ (W : ℝ → TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ),
+  have hγcont : ∀ (W : ℝ → TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ),
       (∀ i ∈ S, ContinuousOn (fun t => W t i) (Set.Icc (0 : ℝ) T)) →
       ContinuousOn (γ W) (Set.Icc (0 : ℝ) T) := by
     intro W hWcont
     exact e.symm.continuous.comp_continuousOn (continuousOn_pi.2 (fun j => hWcont j.1 j.2))
-  have hγderiv : ∀ (W : ℝ → TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ),
+  have hγderiv : ∀ (W : ℝ → TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ),
       (∀ t ∈ Set.Ico (0 : ℝ) T, ∀ i ∈ S,
         HasDerivWithinAt (fun r => W r i)
-          (-(TensorEigenIdx.lambda (I := I) (M := M) i) * W t i +
+          (-(TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * W t i +
             (deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
               (finiteEigenComboHs (I := I) (M := M) g₀ S (W t) ((a : ℝ) + 2))).coeff i)
           (Set.Ici t) t) →
@@ -857,7 +857,7 @@ private theorem galerkinODE_solution_uniqueSymm
     intro W hWderiv t ht
     have hpi : HasDerivWithinAt (fun s => (fun j : {i // i ∈ S} => W s j.1))
         (fun j : {i // i ∈ S} =>
-          -(TensorEigenIdx.lambda (I := I) (M := M) j.1) * W t j.1 +
+          -(TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) j.1) * W t j.1 +
             (deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
               (finiteEigenComboHs (I := I) (M := M) g₀ S (W t) ((a : ℝ) + 2))).coeff j.1)
         (Set.Ici t) t :=
@@ -868,7 +868,7 @@ private theorem galerkinODE_solution_uniqueSymm
     rw [ContinuousLinearEquiv.coe_coe] at hcomp
     have hval : e.symm
         (fun j : {i // i ∈ S} =>
-          -(TensorEigenIdx.lambda (I := I) (M := M) j.1) * W t j.1 +
+          -(TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) j.1) * W t j.1 +
             (deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
               (finiteEigenComboHs (I := I) (M := M) g₀ S (W t) ((a : ℝ) + 2))).coeff j.1) =
         galerkinCoordFieldSymm (I := I) (M := M) g₀ g_bg a S (γ W t) := by
@@ -903,14 +903,14 @@ private theorem galerkinForcing_field_eq_maximalRegularityDuhamel_projTruncation
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a)
     {T : ℝ} (hT : 0 < T)
-    (U : ℕ → ℝ → TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ)
+    (U : ℕ → ℝ → TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ)
     (hUinit : ∀ N, ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N, U N 0 i = 0)
     (hUcont : ∀ N, ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
       ContinuousOn (fun t => U N t i) (Set.Icc (0 : ℝ) T))
     (hUderiv : ∀ N, ∀ t ∈ Set.Ico (0 : ℝ) T,
       ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
         HasDerivWithinAt (fun r => U N r i)
-          (-(TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i +
+          (-(TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i +
             deTurckGalerkinForcingSymm (I := I) (M := M) g₀ g_bg a U N t i)
           (Set.Ici t) t)
     (N : ℕ) :
@@ -933,7 +933,7 @@ private theorem galerkinForcing_field_eq_maximalRegularityDuhamel_projTruncation
     (continuousOn_galerkinForcing_field (I := I) (M := M) g₀ a U N (hUcont N)) with hVN_def
   set gforceN := nemytskii (I := I) (M := M) hLipC VN with hgforceN_def
   refine timeModeCoeff_injective (I := I) (M := M) h_compact (fun i => ?_)
-  set lam := TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
+  set lam := TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
   refine Lp.ext ?_
   have hLco := timeModeCoeff_coeFn (I := I) (M := M) VN i
   have hVco : ⇑VN =ᵐ[timeMeasure T]
@@ -1292,14 +1292,14 @@ private theorem galerkinForcing_norm_le_ballRadiusSymm
     (hTT₀ : T ≤ (nemytskiiExistenceTime C₁ C₂
       ‖deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
         (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖))
-    (U : ℕ → ℝ → TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ)
+    (U : ℕ → ℝ → TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ)
     (hUinit : ∀ N, ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N, U N 0 i = 0)
     (hUcont : ∀ N, ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
       ContinuousOn (fun t => U N t i) (Set.Icc (0 : ℝ) T))
     (hUderiv : ∀ N, ∀ t ∈ Set.Ico (0 : ℝ) T,
       ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
         HasDerivWithinAt (fun r => U N r i)
-          (-(TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i +
+          (-(TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i +
             deTurckGalerkinForcingSymm (I := I) (M := M) g₀ g_bg a U N t i)
           (Set.Ici t) t)
     (N : ℕ) :
@@ -1311,7 +1311,7 @@ private theorem galerkinForcing_norm_le_ballRadiusSymm
       (nemytskiiForcingRadius C₁) := by
   classical
   have h_compact := tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2
-  have hcount : Countable (TensorEigenIdx (I := I) (M := M) g₀ 0 2) :=
+  have hcount : Countable (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) :=
     countable_tensorEigenIdx (I := I) (M := M) h_compact
   set hLipC := deTurckSobolevNHa2Symm_lipschitzWith_lipConst (I := I) (M := M)
     (g₀ := g₀) (g_bg := g_bg) a ha_super with hLipC_def
@@ -1373,8 +1373,8 @@ private theorem galerkinForcing_norm_le_ballRadiusSymm
     have h1 := hyN_fix
     rw [Function.comp_apply, hΨ'yN, nemytskiiMixedForcingMap_apply] at h1
     exact h1.symm
-  set W : ℝ → TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ :=
-    fun t i => perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+  set W : ℝ → TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ :=
+    fun t i => perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
       (fun s => (timeModeCoeff (I := I) (M := M) yN i) s) t with hW_def
   have hvN_coeff : ∀ i, (fun t => (vN t).coeff i) =ᵐ[timeMeasure T] (fun t => W t i) := by
     intro i
@@ -1412,11 +1412,11 @@ private theorem galerkinForcing_norm_le_ballRadiusSymm
           with s hs hmode humem
         have humem' : s ∈ Set.Icc (0 : ℝ) T := humem
         rw [hs, finiteEigenComboHs_coeff, ite_eq_right hj]
-        change perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) j)
+        change perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) j)
           (fun u => (timeModeCoeff (I := I) (M := M) yN j) u) s = 0
-        have hcongr : perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) j)
+        have hcongr : perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) j)
               (fun u => (timeModeCoeff (I := I) (M := M) yN j) u) s =
-            perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) j) (fun _ => (0 : ℝ)) s := by
+            perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) j) (fun _ => (0 : ℝ)) s := by
           refine perModeConvolution_timeL2_congr _ ?_ humem'
           filter_upwards [hyN_mode j] with u hu
           rw [hu, ite_eq_right hj]
@@ -1428,11 +1428,11 @@ private theorem galerkinForcing_norm_le_ballRadiusSymm
   have hWcont : ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
       ContinuousOn (fun t => W t i) (Set.Icc (0 : ℝ) T) := by
     intro i _
-    exact continuousOn_perModeConvolution_timeL2 (TensorEigenIdx.lambda (I := I) (M := M) i)
+    exact continuousOn_perModeConvolution_timeL2 (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
       (timeModeCoeff (I := I) (M := M) yN i) hT.le
   have hWderiv : ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
       HasDerivWithinAt (fun r => W r i)
-        (-(TensorEigenIdx.lambda (I := I) (M := M) i) * W t i +
+        (-(TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * W t i +
           (deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
             (finiteEigenComboHs (I := I) (M := M) g₀
               (eigenIdxFinset (I := I) (M := M) g₀ N) (W t) ((a : ℝ) + 2))).coeff i)
@@ -1459,12 +1459,12 @@ private theorem galerkinForcing_norm_le_ballRadiusSymm
       intro x hx
       rw [hfForce_def, Set.IccExtend_of_mem hT.le _ hx]
     have hWrep : ∀ s ∈ Set.Icc (0 : ℝ) T,
-        W s i = perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) fForce s := by
+        W s i = perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) fForce s := by
       intro s hs
-      change perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+      change perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
         (fun u => (timeModeCoeff (I := I) (M := M) yN i) u) s =
-          perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) fForce s
-      refine perModeConvolution_timeL2_congr (TensorEigenIdx.lambda (I := I) (M := M) i) ?_ hs
+          perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) fForce s
+      refine perModeConvolution_timeL2_congr (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ?_ hs
       filter_upwards [hyN_mode i, hvN_eq_combo, ae_restrict_mem (μ := volume) measurableSet_Icc]
         with u hu1 hu2 humem'
       have humem : u ∈ Set.Icc (0 : ℝ) T := humem'
@@ -1476,18 +1476,18 @@ private theorem galerkinForcing_norm_le_ballRadiusSymm
       exact Filter.mem_of_superset h1 (Set.Icc_subset_Icc_left ht.1)
     have htIcc : t ∈ Set.Icc (0 : ℝ) T := ⟨ht.1, ht.2.le⟩
     have hWi_eqEv : (fun r => W r i) =ᶠ[𝓝[Set.Ici t] t]
-        (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) fForce) :=
+        (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) fForce) :=
       Filter.eventuallyEq_of_mem hIcc_mem (fun r hr => hWrep r hr)
     have hderiv_pmc : HasDerivWithinAt
-      (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) fForce)
-        (fForce t - TensorEigenIdx.lambda (I := I) (M := M) i *
-          perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) fForce t) (Set.Ici t) t :=
-      (perModeConvolution_hasDerivAt (TensorEigenIdx.lambda (I := I) (M := M) i) hfForce_cont
+      (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) fForce)
+        (fForce t - TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i *
+          perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) fForce t) (Set.Ici t) t :=
+      (perModeConvolution_hasDerivAt (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) hfForce_cont
         t).hasDerivWithinAt
     have hderiv_W := hderiv_pmc.congr_of_eventuallyEq hWi_eqEv (hWrep t htIcc)
-    have hval_eq : fForce t - TensorEigenIdx.lambda (I := I) (M := M) i *
-          perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) fForce t =
-        -(TensorEigenIdx.lambda (I := I) (M := M) i) * W t i +
+    have hval_eq : fForce t - TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i *
+          perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) fForce t =
+        -(TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * W t i +
           (deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
             (finiteEigenComboHs (I := I) (M := M) g₀
               (eigenIdxFinset (I := I) (M := M) g₀ N) (W t) ((a : ℝ) + 2))).coeff i := by
@@ -1496,7 +1496,7 @@ private theorem galerkinForcing_norm_le_ballRadiusSymm
     exact hderiv_W
   have hUderivN : ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
       HasDerivWithinAt (fun r => U N r i)
-        (-(TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i +
+        (-(TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i +
           (deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
             (finiteEigenComboHs (I := I) (M := M) g₀
               (eigenIdxFinset (I := I) (M := M) g₀ N) (U N t) ((a : ℝ) + 2))).coeff i)
@@ -1507,7 +1507,7 @@ private theorem galerkinForcing_norm_le_ballRadiusSymm
   have hinit : ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N, U N 0 i = W 0 i := by
     intro i hi
     rw [hUinit N i hi]
-    change (0 : ℝ) = perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+    change (0 : ℝ) = perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
       (fun s => (timeModeCoeff (I := I) (M := M) yN i) s) 0
     rw [perModeConvolution_zero_left]
   have hVN_eq_vN : VN = vN := by
@@ -1531,11 +1531,11 @@ private theorem galerkinForcing_norm_le_ballRadiusSymm
         with t htV hmode htmem
       have htmem' : t ∈ Set.Icc (0 : ℝ) T := htmem
       rw [htV, finiteEigenComboHs_coeff, ite_eq_right hi]
-      change (0 : ℝ) = perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+      change (0 : ℝ) = perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
         (fun s => (timeModeCoeff (I := I) (M := M) yN i) s) t
-      have hcongr : perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+      have hcongr : perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
             (fun s => (timeModeCoeff (I := I) (M := M) yN i) s) t =
-          perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) (fun _ => (0 : ℝ)) t := by
+          perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) (fun _ => (0 : ℝ)) t := by
         refine perModeConvolution_timeL2_congr _ ?_ htmem'
         filter_upwards [hyN_mode i] with s hs
         rw [hs, ite_eq_right hi]
@@ -1569,17 +1569,17 @@ private theorem galerkinForcing_tendsto_force_timeL2_ofProjFixedPointSymm
         (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
           (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t)))
     (hgforce : ‖gforce‖ ≤ (nemytskiiForcingRadius C₁))
-    (U : ℕ → ℝ → TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ)
+    (U : ℕ → ℝ → TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ)
     (hUinit : ∀ N, ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N, U N 0 i = 0)
     (hUcont : ∀ N, ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
       ContinuousOn (fun t => U N t i) (Set.Icc (0 : ℝ) T))
     (hUderiv : ∀ N, ∀ t ∈ Set.Ico (0 : ℝ) T,
       ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
         HasDerivWithinAt (fun r => U N r i)
-          (-(TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i +
+          (-(TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i +
             deTurckGalerkinForcingSymm (I := I) (M := M) g₀ g_bg a U N t i)
           (Set.Ici t) t)
-    (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
     Tendsto (fun N => TimeSobolev.ofContinuousOn
         (continuousOn_galerkinForcingSymm (I := I) (M := M) g₀ g_bg a ha_super U N (hUcont N) i))
       atTop (𝓝 (timeModeCoeff (I := I) (M := M) gforce i)) := by
@@ -1738,23 +1738,23 @@ theorem galerkinSolution_tendsto_solutionField_perModeConvolutionSymm
         (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
           (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t)))
     (hgforce : ‖gforce‖ ≤ (nemytskiiForcingRadius C₁))
-    (U : ℕ → ℝ → TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ)
+    (U : ℕ → ℝ → TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ)
     (hUinit : ∀ N, ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N, U N 0 i = 0)
     (hUcont : ∀ N, ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
       ContinuousOn (fun t => U N t i) (Set.Icc (0 : ℝ) T))
     (hUderiv : ∀ N, ∀ t ∈ Set.Ico (0 : ℝ) T,
       ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
         HasDerivWithinAt (fun r => U N r i)
-          (-(TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i +
+          (-(TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i +
             deTurckGalerkinForcingSymm (I := I) (M := M) g₀ g_bg a U N t i)
           (Set.Ici t) t)
-    (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2) (t : ℝ)
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) (t : ℝ)
     (ht : t ∈ Set.Icc (0 : ℝ) T) :
     Tendsto (fun N => U N t i) atTop
-      (𝓝 (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+      (𝓝 (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
         (fun s => (timeModeCoeff (I := I) (M := M) gforce i) s) t)) := by
   classical
-  set lam := TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
+  set lam := TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
   have hlam_nn : 0 ≤ lam := tensor_lambda_nonneg (I := I) (M := M) i
   have hcontF : ∀ N, ContinuousOn
       (fun s => deTurckGalerkinForcingSymm (I := I) (M := M) g₀ g_bg a U N s i)
@@ -1822,10 +1822,10 @@ theorem deTurckGalerkin_solutionField_uniformSpatialMass_allOrderSymm
     (hgforce : ‖gforce‖ ≤ (nemytskiiForcingRadius C₁)) :
     ∀ σ : ℝ, ∃ Cσ : ℝ, ∀ t ∈ Set.Icc (0 : ℝ) T,
       Summable (fun i => tensorSobolevWeight (I := I) (M := M) i σ *
-          (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+          (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
             (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u) t) ^ 2) ∧
         ∑' i, tensorSobolevWeight (I := I) (M := M) i σ *
-            (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+            (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
               (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u) t) ^ 2 ≤ Cσ := by
   classical
   obtain ⟨U, hUcont, hUderiv, hUinit_coeff⟩ :=
@@ -1851,10 +1851,10 @@ theorem deTurckGalerkin_solutionField_uniformSpatialMass_allOrderSymm
   have hσk : σ ≤ (a : ℝ) + (k : ℝ) := by linarith
   obtain ⟨Bound, hBound⟩ := hUmass k
   refine ⟨Bound, fun t ht => ?_⟩
-  set wσ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ :=
+  set wσ : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ :=
     fun i => tensorSobolevWeight (I := I) (M := M) i σ with hwσ
   have hwσ_nn : ∀ i, 0 ≤ wσ i := fun i => tensorSobolevWeight_nonneg (I := I) (M := M) i σ
-  have hweight_dom : ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+  have hweight_dom : ∀ (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
       tensorSobolevWeight (I := I) (M := M) i σ ≤
         tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ)) := by
     intro i
@@ -1879,14 +1879,14 @@ theorem deTurckGalerkin_solutionField_uniformSpatialMass_allOrderSymm
     exact le_trans hle hgal
   have hconv : ∀ i,
       Tendsto (fun N => U N t i) atTop
-        (𝓝 (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+        (𝓝 (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
           (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u) t)) :=
     fun i => galerkinSolution_tendsto_solutionField_perModeConvolutionSymm (C₁ := C₁) (C₂ := C₂) (hMix := hMix) (I := I) (M := M)
       g₀ g_bg a ha_super hT hT1 hTT₀ gforce hforce hgforce U hUinit hUcont hUderiv i t ht
   have hfatou := DifferentialGeometry.Analysis.Spectral.fatou_sq_mass
     (eigenIdxFinset (I := I) (M := M) g₀) (tendsto_eigenIdxFinset_atTop (I := I) (M := M) g₀)
     wσ hwσ_nn (fun N i => U N t i)
-    (fun i => perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+    (fun i => perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
       (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u) t)
     (fun i => hconv i) Bound hpartialbound
   exact hfatou
@@ -1945,16 +1945,16 @@ theorem maximalRegularityForcing_smoothTimeJetDriver_of_galerkinSpatialMass
           (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t)))
     (hspatial : ∀ σ : ℝ, ∃ Cσ : ℝ, ∀ t ∈ Set.Icc (0 : ℝ) T,
       Summable (fun i => tensorSobolevWeight (I := I) (M := M) i σ *
-          (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+          (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
             (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u) t) ^ 2) ∧
         ∑' i, tensorSobolevWeight (I := I) (M := M) i σ *
-            (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+            (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
               (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u) t) ^ 2 ≤ Cσ) :
     ∃ d₀ : ℝ, 0 < d₀ ∧ d₀ ≤ T ∧
-      ∃ f : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ,
+      ∃ f : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ,
       (∀ i, ContDiff ℝ ∞ (f i)) ∧
       (∀ (j : ℕ) (τ : ℝ), 0 ≤ τ →
-        ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+        ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
           ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) d₀,
             tensorSobolevWeight (I := I) (M := M) i τ *
                 (iteratedDeriv j (f i) t) ^ 2 ≤ B i) ∧
@@ -1965,7 +1965,7 @@ theorem maximalRegularityForcing_smoothTimeJetDriver_of_galerkinSpatialMass
     deTurckForcing_finiteOrderSmoothDriver (I := I) (M := M)
       g₀ g_bg a ha_super hT gforce hforce hspatial
   choose F hF_smooth hF_mass hF_ae using hk
-  set f0 : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ := F 0 with hf0_def
+  set f0 : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ := F 0 with hf0_def
   have hsub_clo : Set.Icc (0 : ℝ) d ⊆ closure (interior (Set.Icc (0 : ℝ) d)) := by
     rw [interior_Icc, closure_Ioo (ne_of_lt hd_pos)]
   have hEqOn : ∀ (k : ℕ) (i), Set.EqOn (F k i) (f0 i) (Set.Icc (0 : ℝ) d) := by
@@ -2013,13 +2013,13 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
     tensorResolventHilbertEigenbasisSigma_apply eigenvectorSmooth_toL2)
 
 noncomputable def eigenBlockFinset (g₀ : SmoothRiemannianMetric I M)
-    (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
-    Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2) :=
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
+    Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) :=
   Finset.univ.map ⟨Sigma.mk i.1, sigma_mk_injective⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma mem_eigenBlockFinset (g₀ : SmoothRiemannianMetric I M)
-    {i j : TensorEigenIdx (I := I) (M := M) g₀ 0 2} :
+    {i j : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2} :
     j ∈ eigenBlockFinset (I := I) (M := M) g₀ i ↔ j.1 = i.1 := by
   constructor
   · intro hj
@@ -2032,14 +2032,14 @@ private lemma mem_eigenBlockFinset (g₀ : SmoothRiemannianMetric I M)
     exact Finset.mem_map.mpr ⟨kk, Finset.mem_univ kk, rfl⟩
 
 noncomputable def swapEigenCoeff (g₀ : SmoothRiemannianMetric I M)
-    (i j : TensorEigenIdx (I := I) (M := M) g₀ 0 2) : ℝ :=
+    (i j : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) : ℝ :=
   tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g₀)
     (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
       (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1)
         (eigenSmooth (I := I) (M := M) g₀ i))) j
 
 private lemma eigenbasis_eq_toL2_eigenSmooth_local (g₀ : SmoothRiemannianMetric I M)
-    (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
     tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
         (hCompact (I := I) (M := M) g₀) i =
       SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (eigenSmooth (I := I) (M := M) g₀ i) := by
@@ -2048,7 +2048,7 @@ private lemma eigenbasis_eq_toL2_eigenSmooth_local (g₀ : SmoothRiemannianMetri
   exact (eigenvectorSmooth_toL2 (I := I) (M := M) g₀ 0 2 i).symm
 
 private lemma toL2_swap_eigenSmooth_eq_blockSum (g₀ : SmoothRiemannianMetric I M)
-    (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
     SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
         (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1)
           (eigenSmooth (I := I) (M := M) g₀ i)) =
@@ -2067,7 +2067,7 @@ private lemma toL2_swap_eigenSmooth_eq_blockSum (g₀ : SmoothRiemannianMetric I
     exact fun h => hk ((mem_eigenBlockFinset (I := I) (M := M) g₀).mpr h.symm)
 
 private lemma sum_sq_swapEigenCoeff_le_one (g₀ : SmoothRiemannianMetric I M)
-    (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
     ∑ j ∈ eigenBlockFinset (I := I) (M := M) g₀ i,
       (swapEigenCoeff (I := I) (M := M) g₀ i j) ^ 2 ≤ 1 := by
   classical
@@ -2095,7 +2095,7 @@ private lemma sum_sq_swapEigenCoeff_le_one (g₀ : SmoothRiemannianMetric I M)
 
 private lemma tensorL2Coeff_toL2_swap_eq_blockSum (g₀ : SmoothRiemannianMetric I M)
     (X : SmoothCcTensor g₀ 0 2)
-    (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
     tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g₀)
         (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
           (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1) X)) i =
@@ -2115,7 +2115,7 @@ private lemma tensorL2Coeff_toL2_swap_eq_blockSum (g₀ : SmoothRiemannianMetric
 
 private lemma tensorL2Coeff_toL2_ccTensor02Symm_eq_blockSum (g₀ : SmoothRiemannianMetric I M)
     (X : SmoothCcTensor g₀ 0 2)
-    (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
     tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g₀)
         (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (ccTensor02Symm (I := I) (M := M) g₀ X)) i
           =
@@ -2137,35 +2137,35 @@ private lemma tensorL2Coeff_toL2_ccTensor02Symm_eq_blockSum (g₀ : SmoothRieman
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma tensorSobolevWeight_eq_of_block (g₀ : SmoothRiemannianMetric I M)
-    {i j : TensorEigenIdx (I := I) (M := M) g₀ 0 2} (h : j.1 = i.1) (σ : ℝ) :
+    {i j : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2} (h : j.1 = i.1) (σ : ℝ) :
     tensorSobolevWeight (I := I) (M := M) j σ = tensorSobolevWeight (I := I) (M := M) i σ := by
   unfold tensorSobolevWeight
-  have hlam : TensorEigenIdx.lambda (I := I) (M := M) j =
-      TensorEigenIdx.lambda (I := I) (M := M) i := by
-    unfold TensorEigenIdx.lambda
+  have hlam : TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) j =
+      TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i := by
+    unfold TensorSpectral.TensorEigenIdx.lambda
     rw [h]
   rw [hlam]
 
 noncomputable def symmCoeffPath (g₀ : SmoothRiemannianMetric I M)
-    (φ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
-    (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2) (t : ℝ) : ℝ :=
+    (φ : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) (t : ℝ) : ℝ :=
   (1 / 2 : ℝ) * (φ i t + ∑ j ∈ eigenBlockFinset (I := I) (M := M) g₀ i,
     swapEigenCoeff (I := I) (M := M) g₀ i j * φ j t)
 
 lemma symmCoeffPath_contDiff (g₀ : SmoothRiemannianMetric I M)
-    {φ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ} {n : WithTop ℕ∞}
-    (hφ : ∀ i, ContDiff ℝ n (φ i)) (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
+    {φ : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ} {n : WithTop ℕ∞}
+    (hφ : ∀ i, ContDiff ℝ n (φ i)) (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
     ContDiff ℝ n (symmCoeffPath (I := I) (M := M) g₀ φ i) := by
   unfold symmCoeffPath
   exact contDiff_const.mul ((hφ i).add
     (ContDiff.sum fun j _ => contDiff_const.mul (hφ j)))
 
 lemma symmCoeffPath_realizes (g₀ : SmoothRiemannianMetric I M)
-    (φ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
+    (φ : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
     (X : SmoothCcTensor g₀ 0 2) {t : ℝ}
     (hX : ∀ j, tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g₀)
       (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) X) j = φ j t)
-    (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
     tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g₀)
         (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (ccTensor02Symm (I := I) (M := M) g₀ X)) i
           =
@@ -2195,9 +2195,9 @@ private lemma iteratedDeriv_finsetSum_const_mul {ι' : Type*} (s : Finset ι')
     exact iteratedDeriv_const_mul_field (c b) (f b)
 
 lemma iteratedDeriv_symmCoeffPath (g₀ : SmoothRiemannianMetric I M)
-    {φ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ} (k : ℕ)
+    {φ : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ} (k : ℕ)
     (hφ : ∀ j, ContDiff ℝ (k : ℕ) (φ j))
-    (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2) (t : ℝ) :
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) (t : ℝ) :
     iteratedDeriv k (symmCoeffPath (I := I) (M := M) g₀ φ i) t =
       (1 / 2 : ℝ) * (iteratedDeriv k (φ i) t +
         ∑ j ∈ eigenBlockFinset (I := I) (M := M) g₀ i,
@@ -2209,17 +2209,17 @@ lemma iteratedDeriv_symmCoeffPath (g₀ : SmoothRiemannianMetric I M)
 
 lemma symmCoeffPath_spectralMass (g₀ : SmoothRiemannianMetric I M)
     {d : ℝ} (hd_pos : 0 < d)
-    {φ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ} (k : ℕ)
+    {φ : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ} (k : ℕ)
     (hφ : ∀ j, ContDiff ℝ (k : ℕ) (φ j)) (τ : ℝ)
-    (hmτ : ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+    (hmτ : ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
       ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) d,
         tensorSobolevWeight (I := I) (M := M) i τ * (iteratedDeriv k (φ i) t) ^ 2 ≤ B i)
-    (hmτρ : ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+    (hmτρ : ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
       ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) d,
         tensorSobolevWeight (I := I) (M := M) i
             (τ + (((weylSobolevExp (E := E) : ℕ) : ℝ) + 1)) *
           (iteratedDeriv k (φ i) t) ^ 2 ≤ B i) :
-    ∃ B' : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B' ∧
+    ∃ B' : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B' ∧
       ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) d,
         tensorSobolevWeight (I := I) (M := M) i τ *
           (iteratedDeriv k (symmCoeffPath (I := I) (M := M) g₀ φ i) t) ^ 2 ≤ B' i := by
@@ -2306,9 +2306,9 @@ lemma symmCoeffPath_spectralMass (g₀ : SmoothRiemannianMetric I M)
 
 theorem exists_smoothCcPath_realizing_coeff (g₀ : SmoothRiemannianMetric I M)
     {d₂ : ℝ}
-    (φ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
+    (φ : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
     (hmass0 : ∀ σ : ℝ, 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) d₂,
           tensorSobolevWeight (I := I) (M := M) i σ * (φ i t) ^ 2 ≤ B i) :
     ∃ F : ℝ → SmoothCcTensor g₀ 0 2, ∀ t ∈ Set.Icc (0 : ℝ) d₂, ∀ i,
@@ -2324,7 +2324,7 @@ theorem exists_smoothCcPath_realizing_coeff (g₀ : SmoothRiemannianMetric I M)
     obtain ⟨B, hBs, hBle⟩ := hmass0 σ hσ
     refine Summable.of_nonneg_of_le (fun i => ?_) (fun i => hBle i t ht) hBs
     exact mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i σ) (sq_nonneg _)
-  set ct : ℝ → TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ :=
+  set ct : ℝ → TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ :=
     fun t i => φ i t with hct_def
   have hreconstruct : ∀ t ∈ Set.Icc (0 : ℝ) d₂,
       ∃ S : SmoothCcTensor g₀ 0 2, ∀ i,
@@ -2395,21 +2395,21 @@ private theorem deTurckForcing_jetSpectralMass_preservingSymm
     (w : ℝ → TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))
     (hw_ball : ∀ᵐ t ∂(MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d₂)),
       ‖w t‖ ≤ deTurckRealizabilityRadius (I := I) (M := M) g₀ a ha_super)
-    (φ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
+    (φ : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
     (hφ : JetSpectralMassControl (I := I) (M := M) g₀ φ d₂)
     (hw : ∀ i, (fun t => (w t).coeff i)
         =ᵐ[MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d₂)] φ i) :
-    ∃ ψ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ,
+    ∃ ψ : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ,
       JetSpectralMassControl (I := I) (M := M) g₀ ψ d₂ ∧
         ∀ i, (fun t => (deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a (w t)).coeff i)
             =ᵐ[MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d₂)] ψ i := by
   classical
-  have : Countable (TensorEigenIdx (I := I) (M := M) g₀ 0 2) :=
+  have : Countable (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) :=
     countable_tensorEigenIdx (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
       (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
   obtain ⟨hφ_smooth, hφ_mass⟩ := hφ
   have hmass0 : ∀ σ : ℝ, 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) d₂,
           tensorSobolevWeight (I := I) (M := M) i σ * (φ i t) ^ 2 ≤ B i := by
     intro σ hσ
@@ -2422,7 +2422,7 @@ private theorem deTurckForcing_jetSpectralMass_preservingSymm
   have hφ'_smooth : ∀ i, ContDiff ℝ ∞ (symmCoeffPath (I := I) (M := M) g₀ φ i) :=
     symmCoeffPath_contDiff (I := I) (M := M) g₀ hφ_smooth
   have hφ'_mass : ∀ (j : ℕ) (τ : ℝ), 0 ≤ τ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) d₂,
           tensorSobolevWeight (I := I) (M := M) i τ *
               (iteratedDeriv j (symmCoeffPath (I := I) (M := M) g₀ φ i) t) ^ 2 ≤ B i := by
@@ -2483,30 +2483,30 @@ private theorem deTurckSobolevNHa2Symm_finiteOrder_jetSpectralMass_preserving
     (hw_ball : ∀ᵐ t ∂(MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d₂)),
       ‖w t‖ ≤ deTurckRealizabilityRadius (I := I) (M := M) g₀ a ha_super)
     (k : ℕ)
-    (φ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
+    (φ : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
     (hφ_smooth : ∀ i, ContDiff ℝ (k : ℕ) (φ i))
     (hφ_mass : ∀ (j : ℕ), j ≤ k → ∀ (τ : ℝ), 0 ≤ τ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) d₂,
           tensorSobolevWeight (I := I) (M := M) i τ *
               (iteratedDeriv j (φ i) t) ^ 2 ≤ B i)
     (hw : ∀ i, (fun t => (w t).coeff i)
         =ᵐ[MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d₂)] φ i) :
-    ∃ ψ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ,
+    ∃ ψ : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ,
       (∀ i, ContDiff ℝ (k : ℕ) (ψ i)) ∧
       (∀ (j : ℕ), j ≤ k → ∀ (τ : ℝ), 0 ≤ τ →
-        ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+        ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
           ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) d₂,
             tensorSobolevWeight (I := I) (M := M) i τ *
                 (iteratedDeriv j (ψ i) t) ^ 2 ≤ B i) ∧
       (∀ i, (fun t => (deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a (w t)).coeff i)
           =ᵐ[MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d₂)] ψ i) := by
   classical
-  have : Countable (TensorEigenIdx (I := I) (M := M) g₀ 0 2) :=
+  have : Countable (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) :=
     countable_tensorEigenIdx (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
       (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
   have hmass0 : ∀ σ : ℝ, 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) d₂,
           tensorSobolevWeight (I := I) (M := M) i σ * (φ i t) ^ 2 ≤ B i := by
     intro σ hσ
@@ -2519,7 +2519,7 @@ private theorem deTurckSobolevNHa2Symm_finiteOrder_jetSpectralMass_preserving
   have hφ'_smooth : ∀ i, ContDiff ℝ (k : ℕ) (symmCoeffPath (I := I) (M := M) g₀ φ i) :=
     symmCoeffPath_contDiff (I := I) (M := M) g₀ hφ_smooth
   have hφ'_mass : ∀ (j : ℕ), j ≤ k → ∀ (τ : ℝ), 0 ≤ τ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) d₂,
           tensorSobolevWeight (I := I) (M := M) i τ *
               (iteratedDeriv j (symmCoeffPath (I := I) (M := M) g₀ φ i) t) ^ 2 ≤ B i := by
@@ -2583,16 +2583,16 @@ private theorem deTurckForcing_finiteOrderSmoothDriverSymm
           (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t)))
     (hspatial : ∀ σ : ℝ, ∃ Cσ : ℝ, ∀ t ∈ Set.Icc (0 : ℝ) T,
       Summable (fun i => tensorSobolevWeight (I := I) (M := M) i σ *
-          (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+          (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
             (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u) t) ^ 2) ∧
         ∑' i, tensorSobolevWeight (I := I) (M := M) i σ *
-            (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+            (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
               (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u) t) ^ 2 ≤ Cσ) :
     ∃ d : ℝ, 0 < d ∧ d ≤ T ∧
-      ∀ k : ℕ, ∃ f : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ,
+      ∀ k : ℕ, ∃ f : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ,
         (∀ i, ContDiff ℝ (k : ℕ) (f i)) ∧
         (∀ (j : ℕ), j ≤ k → ∀ (τ : ℝ), 0 ≤ τ →
-          ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+          ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
             ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) d,
               tensorSobolevWeight (I := I) (M := M) i τ *
                   (iteratedDeriv j (f i) t) ^ 2 ≤ B i) ∧
@@ -2604,17 +2604,17 @@ private theorem deTurckForcing_finiteOrderSmoothDriverSymm
       g₀ a ha_super hT gforce hspatial
   choose c hc_cont hc_ae using hs_cont
   have hae_d : ∀ i, c i =ᵐ[MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d)]
-      (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+      (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
         (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u)) := fun i =>
     MeasureTheory.ae_restrict_of_ae_restrict_of_subset (μ := MeasureTheory.volume)
       (Set.Icc_subset_Icc le_rfl hd_le) (hc_ae i)
   have hcont_pmc : ∀ i, ContinuousOn
-      (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+      (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
         (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u)) (Set.Icc (0 : ℝ) d) := fun i =>
-    (continuousOn_perModeConvolution_timeL2 (TensorEigenIdx.lambda (I := I) (M := M) i)
+    (continuousOn_perModeConvolution_timeL2 (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
       (timeModeCoeff (I := I) (M := M) gforce i) hT.le).mono (Set.Icc_subset_Icc le_rfl hd_le)
   have heqOn_d : ∀ i, Set.EqOn (c i)
-      (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+      (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
         (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u)) (Set.Icc (0 : ℝ) d) := fun i =>
     MeasureTheory.Measure.eqOn_Icc_of_ae_eq (MeasureTheory.volume : MeasureTheory.Measure ℝ)
       (ne_of_lt hd_pos) (hae_d i) (hc_cont i).continuousOn (hcont_pmc i)
@@ -2661,18 +2661,18 @@ private theorem deTurckForcing_finiteOrderSmoothDriverSymm
     have hw_coeff : ∀ i, (fun t => (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
           (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t).coeff i)
         =ᵐ[MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d)]
-          (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) (fk i)) := by
+          (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) (fk i)) := by
       intro i
       have hfk_tmc : (fun s => (timeModeCoeff (I := I) (M := M) gforce i) s)
           =ᵐ[MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d)] (fk i) :=
         (hgforce_tmc i).symm.trans (hfk_ae i)
-      have hbridge : (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+      have hbridge : (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
             (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u))
           =ᵐ[MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d)]
-            (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) (fk i)) := by
+            (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) (fk i)) := by
         filter_upwards [MeasureTheory.ae_restrict_mem
           (measurableSet_Icc (a := (0 : ℝ)) (b := d))] with t ht
-        exact perModeConvolution_timeL2_congr (T := d) (TensorEigenIdx.lambda (I := I) (M := M) i)
+        exact perModeConvolution_timeL2_congr (T := d) (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
           hfk_tmc ht
       exact (hcoeff_id i).trans hbridge
     obtain ⟨ψ, hψ_smooth, hψ_mass, hψ_ae⟩ :=
@@ -2681,7 +2681,7 @@ private theorem deTurckForcing_finiteOrderSmoothDriverSymm
         (fun t => maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
           (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t)
         hball (k + 1)
-        (fun i => perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) (fk i))
+        (fun i => perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) (fk i))
         hφ_cont hφ_mass hw_coeff
     exact ⟨ψ, hψ_smooth, hψ_mass, fun i => (hforce_coeff i).trans (hψ_ae i)⟩
 
@@ -2696,16 +2696,16 @@ theorem maximalRegularityForcing_smoothTimeJetDriver_of_galerkinSpatialMassSymm
           (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t)))
     (hspatial : ∀ σ : ℝ, ∃ Cσ : ℝ, ∀ t ∈ Set.Icc (0 : ℝ) T,
       Summable (fun i => tensorSobolevWeight (I := I) (M := M) i σ *
-          (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+          (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
             (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u) t) ^ 2) ∧
         ∑' i, tensorSobolevWeight (I := I) (M := M) i σ *
-            (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+            (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
               (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u) t) ^ 2 ≤ Cσ) :
     ∃ d₀ : ℝ, 0 < d₀ ∧ d₀ ≤ T ∧
-      ∃ f : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ,
+      ∃ f : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ,
       (∀ i, ContDiff ℝ ∞ (f i)) ∧
       (∀ (j : ℕ) (τ : ℝ), 0 ≤ τ →
-        ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+        ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
           ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) d₀,
             tensorSobolevWeight (I := I) (M := M) i τ *
                 (iteratedDeriv j (f i) t) ^ 2 ≤ B i) ∧
@@ -2716,7 +2716,7 @@ theorem maximalRegularityForcing_smoothTimeJetDriver_of_galerkinSpatialMassSymm
     deTurckForcing_finiteOrderSmoothDriverSymm (I := I) (M := M)
       g₀ g_bg a ha_super hT gforce hforce hspatial
   choose F hF_smooth hF_mass hF_ae using hk
-  set f0 : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ := F 0 with hf0_def
+  set f0 : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ := F 0 with hf0_def
   have hsub_clo : Set.Icc (0 : ℝ) d ⊆ closure (interior (Set.Icc (0 : ℝ) d)) := by
     rw [interior_Icc, closure_Ioo (ne_of_lt hd_pos)]
   have hEqOn : ∀ (k : ℕ) (i), Set.EqOn (F k i) (f0 i) (Set.Icc (0 : ℝ) d) := by
@@ -2784,7 +2784,7 @@ theorem maximalRegularitySolutionField_parabolicInterior_jetSpectralMassSymm
           (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t)))
     (hgforce : ‖gforce‖ ≤ (nemytskiiForcingRadius C₁)) :
     ∃ d₂ : ℝ, 0 < d₂ ∧ d₂ ≤ T ∧
-      ∃ φ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ,
+      ∃ φ : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ,
       JetSpectralMassControl (I := I) (M := M) g₀ φ d₂ ∧
         (∀ᵐ t ∂(MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d₂)),
           ‖maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
@@ -2800,12 +2800,12 @@ theorem maximalRegularitySolutionField_parabolicInterior_jetSpectralMassSymm
       (deTurckGalerkin_solutionField_uniformSpatialMass_allOrderSymm (C₁ := C₁) (C₂ := C₂) (hMix := hMix) (I := I) (M := M)
         g₀ g_bg a ha_super hT hT1 hTT₀ gforce hforce hgforce)
   set hc := tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2 with hhc_def
-  have : Countable (TensorEigenIdx (I := I) (M := M) g₀ 0 2) :=
+  have : Countable (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) :=
     countable_tensorEigenIdx (I := I) (M := M) (g := g₀) (r := 0) (s := 2) hc
-  set φ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ :=
-    fun i => perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) (f i) with hφ_def
+  set φ : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ :=
+    fun i => perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) (f i) with hφ_def
   have hφ_smooth : ∀ i, ContDiff ℝ ∞ (φ i) := fun i =>
-    perModeConvolution_contDiff_top (TensorEigenIdx.lambda (I := I) (M := M) i) (f i) (hf_smooth i)
+    perModeConvolution_contDiff_top (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) (f i) (hf_smooth i)
   obtain ⟨B0, hB0_sum, hB0_le⟩ := hf_mass 0 ((a : ℝ) + 2) (by positivity)
   obtain ⟨d₂, hd₂_pos, hd₂_le_d₀, hball_W⟩ :=
     tensorHs_smallTime_norm_le_of_perModeConvolution (I := I) (M := M)
@@ -2829,14 +2829,14 @@ theorem maximalRegularitySolutionField_parabolicInterior_jetSpectralMassSymm
         (fun t => (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
               (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t).coeff i)
           =ᵐ[MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d₂)]
-            (fun t => perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) (f i) t) := by
+            (fun t => perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) (f i) t) := by
       intro i
       have hsub : Set.Icc (0 : ℝ) d₂ ⊆ Set.Icc (0 : ℝ) T :=
         Set.Icc_subset_Icc le_rfl hd₂_le
       have hstep1 : (fun t => (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
               (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t).coeff i)
           =ᵐ[MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d₂)]
-            (fun t => perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+            (fun t => perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
               (fun s => (timeModeCoeff (I := I) (M := M) gforce i) s) t) :=
         MeasureTheory.ae_restrict_of_ae_restrict_of_subset (μ := MeasureTheory.volume) hsub
           (timeModeCoeff_eq_perModeConvolution_forcing (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
@@ -2851,19 +2851,19 @@ theorem maximalRegularitySolutionField_parabolicInterior_jetSpectralMassSymm
         exact htmc.trans
           (MeasureTheory.ae_restrict_of_ae_restrict_of_subset (μ := MeasureTheory.volume)
             hd₂_le_d₀' (hf_ae i))
-      have hstep2 : (fun t => perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+      have hstep2 : (fun t => perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
               (fun s => (timeModeCoeff (I := I) (M := M) gforce i) s) t)
           =ᵐ[MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d₂)]
-            (fun t => perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) (f i) t) := by
+            (fun t => perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) (f i) t) := by
         filter_upwards [MeasureTheory.ae_restrict_mem (μ := MeasureTheory.volume)
           (measurableSet_Icc (a := (0 : ℝ)) (b := d₂))] with t ht
-        exact perModeConvolution_timeL2_congr (T := d₂) (TensorEigenIdx.lambda (I := I) (M := M) i)
+        exact perModeConvolution_timeL2_congr (T := d₂) (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
           hforce_ae ht
       exact hstep1.trans hstep2
     have hcoeff_eq : ∀ᵐ t ∂(MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d₂)),
         ∀ i, (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
               (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t).coeff i =
-            perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) (f i) t :=
+            perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) (f i) t :=
       (MeasureTheory.ae_all_iff).2 hsolcoeff_ae
     filter_upwards [hcoeff_eq, MeasureTheory.ae_restrict_mem (μ := MeasureTheory.volume)
       (measurableSet_Icc (a := (0 : ℝ)) (b := d₂))] with t ht_coeff ht_mem
@@ -2878,7 +2878,7 @@ theorem maximalRegularitySolutionField_parabolicInterior_jetSpectralMassSymm
     have hstep1 : (fun t => (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
             (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t).coeff i)
         =ᵐ[MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d₂)]
-          (fun t => perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+          (fun t => perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
             (fun s => (timeModeCoeff (I := I) (M := M) gforce i) s) t) :=
       MeasureTheory.ae_restrict_of_ae_restrict_of_subset (μ := MeasureTheory.volume) hsub
         (timeModeCoeff_eq_perModeConvolution_forcing (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
@@ -2893,13 +2893,13 @@ theorem maximalRegularitySolutionField_parabolicInterior_jetSpectralMassSymm
       exact htmc.trans
         (MeasureTheory.ae_restrict_of_ae_restrict_of_subset (μ := MeasureTheory.volume)
           hd₂_le_d₀' (hf_ae i))
-    have hstep2 : (fun t => perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+    have hstep2 : (fun t => perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
             (fun s => (timeModeCoeff (I := I) (M := M) gforce i) s) t)
         =ᵐ[MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d₂)] φ i := by
       filter_upwards [MeasureTheory.ae_restrict_mem (μ := MeasureTheory.volume)
         (measurableSet_Icc (a := (0 : ℝ)) (b := d₂))] with t ht
       rw [hφ_def]
-      exact perModeConvolution_timeL2_congr (T := d₂) (TensorEigenIdx.lambda (I := I) (M := M) i)
+      exact perModeConvolution_timeL2_congr (T := d₂) (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
         hforce_ae ht
     exact hstep1.trans hstep2
 
@@ -2928,10 +2928,10 @@ theorem exists_contDiff_forcingCoeff_eq
           (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t)))
     (hgforce : ‖gforce‖ ≤ (nemytskiiForcingRadius C₁)) :
     ∃ d₀ : ℝ, 0 < d₀ ∧ d₀ ≤ T ∧
-      ∃ f : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ,
+      ∃ f : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ,
       (∀ i, ContDiff ℝ ∞ (f i)) ∧
       (∀ (j : ℕ) (τ : ℝ), 0 ≤ τ →
-        ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+        ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
           ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) d₀,
             tensorSobolevWeight (I := I) (M := M) i τ *
                 (iteratedDeriv j (f i) t) ^ 2 ≤ B i) ∧
@@ -2984,10 +2984,10 @@ theorem exists_contDiff_timeModeCoeff_eq
           (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t)))
     (hgforce : ‖gforce‖ ≤ (nemytskiiForcingRadius C₁)) :
     ∃ d₂ : ℝ, 0 < d₂ ∧ d₂ ≤ T ∧
-      ∃ c : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ,
+      ∃ c : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ,
       (∀ i, ContDiff ℝ ∞ (c i)) ∧
       (∀ (j : ℕ) (τ : ℝ), 0 ≤ τ →
-        ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+        ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
           ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) d₂,
             tensorSobolevWeight (I := I) (M := M) i τ *
                 (iteratedDeriv j (c i) t) ^ 2 ≤ B i) ∧
@@ -3071,11 +3071,11 @@ theorem deTurckForcing_smoothTimeCoordinateFieldSymm
           (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t)))
     (hgforce : ‖gforce‖ ≤ (nemytskiiForcingRadius C₁)) :
     ∃ d₂ : ℝ, 0 < d₂ ∧ d₂ ≤ T ∧
-      ∃ (f : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
+      ∃ (f : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
       (F : ℝ → TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)),
       (∀ i, ContDiff ℝ ∞ (f i)) ∧
       (∀ (j : ℕ) (τ : ℝ), 0 ≤ τ →
-        ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+        ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
           ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) d₂,
             tensorSobolevWeight (I := I) (M := M) i τ *
                 (iteratedDeriv j (f i) t) ^ 2 ≤ B i) ∧
@@ -3085,7 +3085,7 @@ theorem deTurckForcing_smoothTimeCoordinateFieldSymm
   obtain ⟨d₂, hd₂_pos, hd₂_le, f, hf_smooth, hf_mass, hf_ae⟩ :=
     exists_contDiff_forcingCoeff_eq (C₁ := C₁) (C₂ := C₂) (hMix := hMix) (I := I) (M := M) g₀ g_bg a ha_super hT hT1
       hTT₀ gforce hforce hgforce
-  have : Countable (TensorEigenIdx (I := I) (M := M) g₀ 0 2) :=
+  have : Countable (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) :=
     countable_tensorEigenIdx (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
   obtain ⟨B, hB_sum, hB_le⟩ := hf_mass 0 (a : ℝ) (Nat.cast_nonneg a)
   have hslab_sum : ∀ t ∈ Set.Icc (0 : ℝ) d₂,
@@ -3138,11 +3138,11 @@ theorem deTurckForcing_smoothTimeCoordinateFamilySymm
           (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t)))
     (hgforce : ‖gforce‖ ≤ (nemytskiiForcingRadius C₁)) :
     ∃ d₂ : ℝ, 0 < d₂ ∧ d₂ ≤ T ∧
-      ∃ (f : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
+      ∃ (f : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
       (F : ℝ → TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)),
       (∀ i, ContDiff ℝ ∞ (f i)) ∧
       (∀ (j : ℕ) (τ : ℝ), 0 ≤ τ →
-        ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+        ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
           ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) d₂,
             tensorSobolevWeight (I := I) (M := M) i τ *
                 (iteratedDeriv j (f i) t) ^ 2 ≤ B i) ∧
@@ -3152,7 +3152,7 @@ theorem deTurckForcing_smoothTimeCoordinateFamilySymm
   obtain ⟨d₂, hd₂_pos, hd₂_le, f, F, hf_smooth, hf_mass, hF_rep, hF_coeff⟩ :=
     deTurckForcing_smoothTimeCoordinateFieldSymm (C₁ := C₁) (C₂ := C₂) (hMix := hMix) (I := I) (M := M) g₀ g_bg a ha_super hT hT1
       hTT₀ gforce hforce hgforce
-  have hF_coord_cont : ∀ i : TensorEigenIdx (I := I) (M := M) g₀ 0 2,
+  have hF_coord_cont : ∀ i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2,
       ContinuousOn (fun t => (F t).coeff i) (Set.Icc (0 : ℝ) d₂) := by
     intro i
     refine ContinuousOn.congr (f := fun t => f i t) ?_ ?_
@@ -3217,15 +3217,15 @@ private theorem tensorL2_ext_of_tensorL2Coeff_jsmooth
 private theorem realizedSolutionField_continuousOn_smoothCcToTensorHs
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {T₁ : ℝ} (_hT₁_pos : 0 < T₁)
     (F : ℝ → SmoothCcTensor g₀ 0 2)
-    (φ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
+    (φ : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
     (hφ_smooth : ∀ i, ContDiff ℝ ∞ (φ i))
     (hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T₁,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+      ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (F t)) i = φ i t)
     (hmodemass : ∀ (k : ℕ) (σ : ℝ), 0 ≤ σ →
-      ∃ Cmaj : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable Cmaj ∧
+      ∃ Cmaj : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable Cmaj ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T₁,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv k (φ i) t) ^ 2 ≤ Cmaj i) :
@@ -3298,10 +3298,10 @@ private theorem metricPerturbationPathily_flowDeriv_of_repr
         tensorHsToL2 (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
           (Nat.cast_nonneg a) (timeH1.toFun u t))
-    (f : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
+    (f : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
     (hf_smooth : ∀ i, ContDiff ℝ ∞ (f i))
     (hf_mass : ∀ (j : ℕ) (τ : ℝ), 0 ≤ τ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) d₂F,
           tensorSobolevWeight (I := I) (M := M) i τ *
               (iteratedDeriv j (f i) t) ^ 2 ≤ B i)
@@ -3311,7 +3311,7 @@ private theorem metricPerturbationPathily_flowDeriv_of_repr
           (tensorHsToL2 (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (Nat.cast_nonneg a) (timeH1.toFun u t)) i =
-        perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) (f i) t)
+        perModeConvolution (Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) (f i) t)
     (hForceRepr : ∀ t ∈ Set.Ico (0 : ℝ) T₁, ∀ i,
       f i t = tensorL2Coeff (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
@@ -3325,18 +3325,18 @@ private theorem metricPerturbationPathily_flowDeriv_of_repr
         (Set.Ici 0) t := by
   classical
   set hc := tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2 with hhc
-  set φ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ :=
-    fun i => perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) (f i) with hφ_def
+  set φ : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ :=
+    fun i => perModeConvolution (Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) (f i) with hφ_def
   have hφ_smooth : ∀ i, ContDiff ℝ ∞ (φ i) := fun i =>
     perModeConvolution_contDiff_of_contDiff ⊤ _ (f i) (hf_smooth i)
-  set φ' : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ :=
-    fun i s => f i s - TensorEigenIdx.lambda (I := I) (M := M) i * φ i s with hφ'_def
+  set φ' : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ :=
+    fun i s => f i s - Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i * φ i s with hφ'_def
   have hφ_deriv : ∀ i (s : ℝ), HasDerivAt (φ i) (φ' i s) s := by
     intro i s
-    exact perModeConvolution_hasDerivAt (TensorEigenIdx.lambda (I := I) (M := M) i)
+    exact perModeConvolution_hasDerivAt (Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
       (hf_smooth i).continuous s
   have hφ_mass : ∀ (k : ℕ) (σ : ℝ), 0 ≤ σ →
-      ∃ Cmaj : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable Cmaj ∧
+      ∃ Cmaj : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable Cmaj ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) d₂F,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv k (φ i) t) ^ 2 ≤ Cmaj i := by
@@ -3373,7 +3373,7 @@ private theorem metricPerturbationPathily_flowDeriv_of_repr
   set sW : ℕ := weylSobolevExp (E := E) + 1 with hsW_def
   have hsW_gt : ((weylSobolevExp (E := E) : ℕ) : ℝ) < (sW : ℝ) := by
     rw [hsW_def]; push_cast; linarith
-  have hweyl : Summable (fun i : TensorEigenIdx (I := I) (M := M) g₀ 0 2 =>
+  have hweyl : Summable (fun i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 =>
       tensorSobolevWeight (I := I) (M := M) i (-(sW : ℝ))) :=
     tensorEigen_summable_negpow (I := I) (M := M) g₀ (sW : ℝ) hsW_gt
   intro t ht x v w
@@ -3392,7 +3392,7 @@ private theorem metricPerturbationPathily_flowDeriv_of_repr
       _ = C * (Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w)) *
             Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (m : ℝ)) := mul_right_comm _ _ _
   have hCK_nn : 0 ≤ C * K := mul_nonneg hC_pos.le hK_nn
-  have hsqrt_split : ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+  have hsqrt_split : ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
       Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (m : ℝ)) =
         Real.sqrt (tensorSobolevWeight (I := I) (M := M) i ((m : ℝ) + (sW : ℝ))) *
           Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (-(sW : ℝ))) := by
@@ -3414,7 +3414,7 @@ private theorem metricPerturbationPathily_flowDeriv_of_repr
       (tensorSobolevWeight_nonneg (I := I) (M := M) i _) ?_
     rw [← hsqrt_split i]
     exact hψ_bd i
-  have hprod_summable : ∀ (c : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ),
+  have hprod_summable : ∀ (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ),
       Summable (fun i => tensorSobolevWeight (I := I) (M := M) i ((m : ℝ) + (sW : ℝ)) *
           (c i) ^ 2) →
       Summable (fun i => c i * eigenBilinScalar (I := I) g₀ x v w i) := by
@@ -3437,7 +3437,7 @@ private theorem metricPerturbationPathily_flowDeriv_of_repr
       have h := hB_le i s hs_icc
       rwa [iteratedDeriv_zero] at h
   obtain ⟨Bφ', hBφ'_sum, hBφ'_le⟩ := hφ_mass 1 ((m : ℝ) + (sW : ℝ)) (by positivity)
-  set u_bd : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ :=
+  set u_bd : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ :=
     fun i => (1 / 2 : ℝ) * ((C * K) * Bφ' i) +
       (1 / 2 : ℝ) * ((C * K) * tensorSobolevWeight (I := I) (M := M) i (-(sW : ℝ)))
     with hu_bd_def
@@ -3515,7 +3515,7 @@ private theorem metricPerturbationPathily_flowDeriv_of_repr
       have hraw : tensorL2Coeff (I := I) (M := M) hc
           (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
             (rawTensorConnLapSmooth (I := I) g₀ 0 2 (F t))) i =
-          -(TensorEigenIdx.lambda (I := I) (M := M) i) *
+          -(Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) *
             tensorL2Coeff (I := I) (M := M) hc
               (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (F t)) i :=
         tensorL2Coeff_ofCompact_rawTensorConnLapSmooth (I := I) (M := M) g₀ hc (F t) i
@@ -3555,15 +3555,15 @@ private theorem metricPerturbationPathily_jointChartGramSmooth
     (T_rep : ℝ → SmoothCcTensor g 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : ∀ t : ℝ, metricCauchySchwarzBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g (T_rep t)) δ)
-    (φ : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ)
+    (φ : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ)
     (hφ_smooth : ∀ i, ContDiff ℝ ∞ (φ i))
     (hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g 0 2),
+      ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2),
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2)
             (SmoothCcTensor.toL2 (g := g) (r := 0) (s := 2) (T_rep t)) i = φ i t)
     (hmodemass : ∀ (k : ℕ) (σ : ℝ), 0 ≤ σ →
-      ∃ Cmaj : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ, Summable Cmaj ∧
+      ∃ Cmaj : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ, Summable Cmaj ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv k (φ i) t) ^ 2 ≤ Cmaj i) :
@@ -3597,11 +3597,11 @@ private theorem forcingSmoothTimeCoordsSymm
           (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t)))
     (hgforce : ‖gforce‖ ≤ (nemytskiiForcingRadius C₁)) :
     ∃ d₂ : ℝ, 0 < d₂ ∧ d₂ ≤ T ∧
-      ∃ (f : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
+      ∃ (f : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
       (F : ℝ → TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)),
       (∀ i, ContDiff ℝ ∞ (f i)) ∧
       (∀ (j : ℕ) (τ : ℝ), 0 ≤ τ →
-        ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+        ∃ B : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
           ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) d₂,
             tensorSobolevWeight (I := I) (M := M) i τ *
                 (iteratedDeriv j (f i) t) ^ 2 ≤ B i) ∧
@@ -3640,10 +3640,10 @@ private theorem forcingSmoothCoordsRealizeSymm
     (hgforce : ‖gforce‖ ≤ (nemytskiiForcingRadius C₁))
     (_htrace : timeH1.trace0 _ T u = 0) :
     ∃ d₂ : ℝ, 0 < d₂ ∧ d₂ ≤ T ∧
-      ∃ f : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ,
+      ∃ f : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ,
       (∀ i, ContDiff ℝ ∞ (f i)) ∧
       (∀ (j : ℕ) (τ : ℝ), 0 ≤ τ →
-        ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+        ∃ B : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
           ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) d₂,
             tensorSobolevWeight (I := I) (M := M) i τ *
                 (iteratedDeriv j (f i) t) ^ 2 ≤ B i) ∧
@@ -3653,7 +3653,7 @@ private theorem forcingSmoothCoordsRealizeSymm
             (tensorHsToL2 (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
               (Nat.cast_nonneg a) (timeH1.toFun u t)) i =
-          perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) (f i) t) ∧
+          perModeConvolution (Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) (f i) t) ∧
       (∀ i, (fun t => (gforce t).coeff i)
           =ᵐ[MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d₂)] f i) := by
   classical
@@ -3678,7 +3678,7 @@ private theorem forcingSmoothCoordsRealizeSymm
     (g := g₀) (r := 0) (s := 2) (a := (a : ℝ)) hT hd₂_pos hd₂_le h_compact gforce
     (F := F) hF_coord_cont hF_rep i ht
   rw [hid]
-  refine perModeConvolution_timeL2_congr (T := d₂) (TensorEigenIdx.lambda (I := I) (M := M) i)
+  refine perModeConvolution_timeL2_congr (T := d₂) (Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
     (f₁ := Set.IccExtend hd₂_pos.le (fun p : ↑(Set.Icc (0 : ℝ) d₂) => (F (p : ℝ)).coeff i))
     (f₂ := f i) ?_ ht
   filter_upwards [MeasureTheory.ae_restrict_mem (μ := MeasureTheory.volume)
@@ -3741,7 +3741,7 @@ private theorem realizedSolution_solutionField_smallnessHorizon_Ha2Symm
   set W : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) :=
     smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) S with hW_def
   have hWcoeff : ∀ i, W.coeff i =
-      perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) (f i) t := by
+      perModeConvolution (Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) (f i) t := by
     intro i
     rw [hW_def, smoothCcToTensorHs_coeff, hS, ← hf_id t ht_d2F i]
   have := hbound t ht W hWcoeff
@@ -3769,17 +3769,17 @@ private theorem realizedForcingCoord_eq_smoothNSymm
     (F : ℝ → SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : ∀ t : ℝ, metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ (F t)) δ)
-    (f : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
+    (f : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
     (hf_id : ∀ t ∈ Set.Icc (0 : ℝ) d₂F, ∀ i,
       tensorL2Coeff (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
           (tensorHsToL2 (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (Nat.cast_nonneg a) (timeH1.toFun u t)) i =
-        perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) (f i) t)
+        perModeConvolution (Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) (f i) t)
     (hf_smooth : ∀ i, ContDiff ℝ ∞ (f i))
     (hf_mass : ∀ (j : ℕ) (τ : ℝ), 0 ≤ τ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) d₂F,
           tensorSobolevWeight (I := I) (M := M) i τ *
               (iteratedDeriv j (f i) t) ^ 2 ≤ B i)
@@ -3804,11 +3804,11 @@ private theorem realizedForcingCoord_eq_smoothNSymm
                 (hδ t)))) i := by
   classical
   set hc := tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2 with hhc
-  have : Countable (TensorEigenIdx (I := I) (M := M) g₀ 0 2) :=
+  have : Countable (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) :=
     countable_tensorEigenIdx (I := I) (M := M)
       (g := g₀) (r := 0) (s := 2) hc
-  set φ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ :=
-    fun i => perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) (f i) with hφ_def
+  set φ : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ :=
+    fun i => perModeConvolution (Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) (f i) with hφ_def
   have hφ_smooth : ∀ i, ContDiff ℝ ∞ (φ i) := fun i =>
     perModeConvolution_contDiff_of_contDiff ⊤ _ (f i) (hf_smooth i)
   have hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T₁,
@@ -3821,7 +3821,7 @@ private theorem realizedForcingCoord_eq_smoothNSymm
     rw [tensorHsToL2_tensorL2Coeff] at hid
     rw [hid]
   have hmodemass : ∀ (k : ℕ) (σ : ℝ), 0 ≤ σ →
-      ∃ Cmaj : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable Cmaj ∧
+      ∃ Cmaj : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable Cmaj ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T₁,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv k (φ i) t) ^ 2 ≤ Cmaj i := by
@@ -4002,10 +4002,10 @@ theorem deTurckRicci_forcingBootstrap_symm
         (hgforce : ‖gforce‖ ≤ (nemytskiiForcingRadius C₁))
         (htrace : timeH1.trace0 _ T u = 0),
       ∃ (d₂F : ℝ), 0 < d₂F ∧ d₂F ≤ T ∧
-        ∃ (f : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ),
+        ∃ (f : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ),
           (∀ i, ContDiff ℝ ∞ (f i)) ∧
           (∀ (j : ℕ) (τ : ℝ), 0 ≤ τ →
-            ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+            ∃ B : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
               ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) d₂F,
                 tensorSobolevWeight (I := I) (M := M) i τ *
                     (iteratedDeriv j (f i) t) ^ 2 ≤ B i) ∧
@@ -4015,7 +4015,7 @@ theorem deTurckRicci_forcingBootstrap_symm
                 (tensorHsToL2 (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                   (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
                   (Nat.cast_nonneg a) (timeH1.toFun u t)) i =
-              perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) (f i) t) ∧
+              perModeConvolution (Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) (f i) t) ∧
           ∃ (R₀ : ℝ), 0 < R₀ ∧
             (∃ d₂ : ℝ, 0 < d₂ ∧ d₂ ≤ T ∧
               ∀ t ∈ Set.Icc (0 : ℝ) d₂, ∀ S : SmoothCcTensor g₀ 0 2,
@@ -4083,10 +4083,10 @@ theorem maxreg_solution_jointly_smooth_representative_of_nemytskii
     (u : MaximalRegularitySolutionSpace (I := I) (M := M) (a : ℝ) T)
     (htrace : timeH1.trace0 _ T u = 0)
     {d₂F : ℝ} (hd₂F_pos : 0 < d₂F) (hd₂F_le : d₂F ≤ T)
-    (f : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
+    (f : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
     (hf_smooth : ∀ i, ContDiff ℝ ∞ (f i))
     (hf_mass : ∀ (j : ℕ) (τ : ℝ), 0 ≤ τ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) d₂F,
           tensorSobolevWeight (I := I) (M := M) i τ *
               (iteratedDeriv j (f i) t) ^ 2 ≤ B i)
@@ -4096,7 +4096,7 @@ theorem maxreg_solution_jointly_smooth_representative_of_nemytskii
           (tensorHsToL2 (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (Nat.cast_nonneg a) (timeH1.toFun u t)) i =
-        perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) (f i) t)
+        perModeConvolution (Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) (f i) t)
     {R₀ : ℝ}
     (hHorizon : ∃ d₂ : ℝ, 0 < d₂ ∧ d₂ ≤ T ∧
       ∀ t ∈ Set.Icc (0 : ℝ) d₂, ∀ S : SmoothCcTensor g₀ 0 2,
@@ -4144,8 +4144,8 @@ theorem maxreg_solution_jointly_smooth_representative_of_nemytskii
   set h_compact := tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2 with hhc
   have hinit : u.initial = 0 := by have := htrace; rwa [timeH1.trace0_apply] at this
   have hu0 : timeH1.toFun u 0 = 0 := by rw [timeH1.toFun_zero, hinit]
-  set φ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ :=
-    fun i => perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) (f i) with hφ_def
+  set φ : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ :=
+    fun i => perModeConvolution (Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) (f i) with hφ_def
   have hφ_smooth : ∀ i, ContDiff ℝ ∞ (φ i) := fun i =>
     perModeConvolution_contDiff_of_contDiff ⊤ _ (f i) (hf_smooth i)
   have hφ_cont : ∀ i, Continuous (φ i) := fun i => (hφ_smooth i).continuous
@@ -4342,7 +4342,7 @@ theorem maxreg_solution_jointly_smooth_representative_of_nemytskii
     F_RHS Nsec hRepr hT hT1 hT₁_pos hT₁_le hd₂F_pos hd₂F_le hT₁_le_d2F u F hδ_lt hF_small
     hF_pin f hf_smooth hf_mass hf_id hForceRepr
   have hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T₁,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+      ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
         tensorL2Coeff (I := I) (M := M) h_compact
             (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (F t)) i = φ i t := by
     intro t ht i
@@ -4352,7 +4352,7 @@ theorem maxreg_solution_jointly_smooth_representative_of_nemytskii
     rw [tensorHsToL2_tensorL2Coeff] at hid
     rw [hid]
   have hmodemass : ∀ (k : ℕ) (σ : ℝ), 0 ≤ σ →
-      ∃ Cmaj : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable Cmaj ∧
+      ∃ Cmaj : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable Cmaj ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T₁,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv k (φ i) t) ^ 2 ≤ Cmaj i := by
@@ -4388,10 +4388,10 @@ theorem maxreg_solution_jointly_smooth_representative_of_tame_nemytskii
     {T : ℝ} (hT : 0 < T) (hT1 : T ≤ 1)
     (u : MaximalRegularitySolutionSpace (I := I) (M := M) (a : ℝ) T)
     (htrace : timeH1.trace0 _ T u = 0)
-    (f : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
+    (f : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
     (hf_smooth : ∀ i, ContDiff ℝ ∞ (f i))
     (hf_mass : ∀ (j : ℕ) (τ : ℝ), 0 ≤ τ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i τ *
               (iteratedDeriv j (f i) t) ^ 2 ≤ B i)
@@ -4401,7 +4401,7 @@ theorem maxreg_solution_jointly_smooth_representative_of_tame_nemytskii
           (tensorHsToL2 (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (Nat.cast_nonneg a) (timeH1.toFun u t)) i =
-        perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) (f i) t)
+        perModeConvolution (Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) (f i) t)
     (C : ℝ) (hC_pos : 0 < C)
     (hC : ∀ (S : SmoothCcTensor g₀ 0 2),
       metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ S)
@@ -4450,8 +4450,8 @@ theorem maxreg_solution_jointly_smooth_representative_of_tame_nemytskii
   set h_compact := tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2 with hhc
   have hinit : u.initial = 0 := by have := htrace; rwa [timeH1.trace0_apply] at this
   have hu0 : timeH1.toFun u 0 = 0 := by rw [timeH1.toFun_zero, hinit]
-  set φ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ :=
-    fun i => perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) (f i) with hφ_def
+  set φ : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ :=
+    fun i => perModeConvolution (Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) (f i) with hφ_def
   have hφ_smooth : ∀ i, ContDiff ℝ ∞ (φ i) := fun i =>
     perModeConvolution_contDiff_of_contDiff ⊤ _ (f i) (hf_smooth i)
   have hf_endpoint_sum : ∀ c : ℝ, 0 ≤ c → ∀ t ∈ Set.Icc (0 : ℝ) T,
@@ -4604,7 +4604,7 @@ theorem maxreg_solution_jointly_smooth_representative_of_tame_nemytskii
     F_RHS Nsec hRepr hT hT1 hT (le_refl T) hT (le_refl T) (le_refl T) u F hδ_lt hF_small
     hF_pin f hf_smooth hf_mass hf_id hForceRepr
   have hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+      ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
         tensorL2Coeff (I := I) (M := M) h_compact
             (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (F t)) i = φ i t := by
     intro t ht i
@@ -4613,7 +4613,7 @@ theorem maxreg_solution_jointly_smooth_representative_of_tame_nemytskii
     rw [tensorHsToL2_tensorL2Coeff] at hid
     rw [hid]
   have hmodemass : ∀ (k : ℕ) (σ : ℝ), 0 ≤ σ →
-      ∃ Cmaj : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable Cmaj ∧
+      ∃ Cmaj : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable Cmaj ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv k (φ i) t) ^ 2 ≤ Cmaj i := by

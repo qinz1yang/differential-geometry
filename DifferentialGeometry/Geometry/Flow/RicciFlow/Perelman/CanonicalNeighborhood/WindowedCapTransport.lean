@@ -24,8 +24,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
 
 omit [SigmaCompactSpace M] in
 theorem WindowedModelWitness.canonicalAlternative_cap_of_transported_necks
@@ -38,14 +38,14 @@ theorem WindowedModelWitness.canonicalAlternative_cap_of_transported_necks
     (necks : ∀ i, StrongNeck S eps (W.embedding (L.chain.centers i)) t)
     (hmap : ∀ i, (necks i).map = (L.chain.necks i).map.trans W.embedding)
     (hfar : ∀ y ∈ L.tube,
-      20000 ≤ metricDistance (W.model.S.base.metric 0) W.model.basepoint y) :
+      20000 ≤ Geometry.Metric.metricDistance (W.model.S.base.metric 0) W.model.basepoint y) :
     Nonempty (CanonicalAlternative S eps C x t (W.embedding '' U)) := by
   have hsource : U ⊆ W.embedding.source :=
     houter.trans ((riemannianClosedBallOf_mono _ _
       (by linarith : rho ≤ modelRadius delta + 1)).trans W.buffered_ball)
   have htube : L.tube ⊆ U := subset_union_right.trans L.union_eq.ge
   have hdeep : ∀ y ∈ W.embedding '' L.tube,
-      10000 / Real.sqrt (S.scalar t x) ≤ metricDistance (S.base.metric t) x y :=
+      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x y :=
     W.metricDistance_ge_on_image hdelta hrho hbuffer (htube.trans houter) (by
       intro y hy
       norm_num

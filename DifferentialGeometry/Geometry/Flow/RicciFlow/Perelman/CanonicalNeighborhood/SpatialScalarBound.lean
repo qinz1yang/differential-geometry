@@ -23,8 +23,8 @@ universe u v
 
 theorem exists_scalar_bound_of_curvatureOperator_nonnegative_of_spatialCanonicalWitness :
     ∃ eps₀ : ℝ, 0 < eps₀ ∧ ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
-      (g : SmoothRiemannianMetric ThreeSpaceModel M), RiemannianMetricComplete g →
+      [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
+      (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M), RiemannianMetricComplete g →
       (∀ x : M, metricAlgebraicCurvatureTensorAt g x ∈ algebraicCurvatureOperatorNonnegativeCone) →
       ∀ {eps C1 C2 q : ℝ}, eps ≤ eps₀ →
       (∀ x : M, q < metricScalarAt g x →
@@ -78,8 +78,8 @@ theorem exists_scalar_bound_of_curvatureOperator_nonnegative_of_spatialCanonical
 
 theorem exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives :
     ∃ eta₀ : ℝ, 0 < eta₀ ∧ ∀ {M : Type v} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
-      (g : SmoothRiemannianMetric ThreeSpaceModel M), RiemannianMetricComplete g →
+      [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
+      (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M), RiemannianMetricComplete g →
       (∀ x : M, metricAlgebraicCurvatureTensorAt g x ∈ algebraicCurvatureOperatorNonnegativeCone) →
       ∀ {eta C q : ℝ}, eta ≤ eta₀ →
       (∀ x : M, q < metricScalarAt g x →

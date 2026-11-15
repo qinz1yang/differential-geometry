@@ -61,7 +61,7 @@ theorem TerminalLimitMetric.exists_spatial_neck_near_high_point_of_canonical_nei
     (hx : q < metricScalarAt L.metric x)
     (hy : y.val ∈ connectedComponent x.val)
     (hscalar : C2 * metricScalarAt L.metric y < metricScalarAt L.metric x) :
-    ∃ (v : G.terminalRegularOpen) (_ : SpatialNeck L.metric δ v),
+    ∃ (v : G.terminalRegularOpen) (_ : Geometry.Neck.SpatialNeck L.metric δ v),
       metricScalarAt L.metric x / (2 * C2) < metricScalarAt L.metric v ∧
       metricScalarAt L.metric v < 2 * C2 * metricScalarAt L.metric x ∧
       riemannianEDistOf L.metric x v <
@@ -135,7 +135,7 @@ theorem exists_spatial_neck_centers_of_terminal_scalar_divergence
     (hgap : ∀ n, C2 * metricScalarAt (L n).metric (y n) < metricScalarAt (L n).metric (x n))
     (hlarge : Tendsto (fun n => metricScalarAt (L n).metric (x n) / Q n) atTop atTop) :
     ∃ (v : ∀ n, (G n).terminalRegularOpen)
-      (_ : ∀ n, SpatialNeck (L n).metric δ (v n)),
+      (_ : ∀ n, Geometry.Neck.SpatialNeck (L n).metric δ (v n)),
       (∀ n, metricScalarAt (L n).metric (x n) / (2 * C2) < metricScalarAt (L n).metric (v n) ∧
         metricScalarAt (L n).metric (v n) < 2 * C2 * metricScalarAt (L n).metric (x n)) ∧
       Tendsto (fun n => metricScalarAt (L n).metric (v n) / Q n) atTop atTop ∧
@@ -220,7 +220,7 @@ theorem exists_spatial_neck_centers_at_escape_radius
     {R : ℝ} (hdistance : Tendsto (fun n => (riemannianEDistOf
       (scaleMetric (Q n) (hQ n) (L n).metric) (p n) (x n)).toReal) atTop (𝓝 R)) :
     ∃ (v : ∀ n, (G n).terminalRegularOpen)
-      (_ : ∀ n, SpatialNeck (L n).metric δ (v n)),
+      (_ : ∀ n, Geometry.Neck.SpatialNeck (L n).metric δ (v n)),
       (∀ n, metricScalarAt (L n).metric (x n) / (2 * C2) < metricScalarAt (L n).metric (v n) ∧
         metricScalarAt (L n).metric (v n) < 2 * C2 * metricScalarAt (L n).metric (x n)) ∧
       Tendsto (fun n => metricScalarAt (L n).metric (v n) / Q n) atTop atTop ∧

@@ -20,8 +20,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
   {x : M} {t : ℝ} {U : Set M}
 
 theorem StrongNeck.exists_canonicalWitness_of_scalar_pos
@@ -35,7 +35,7 @@ theorem StrongNeck.exists_canonicalWitness_of_scalar_pos
   have hxU : x ∈ interior nk.region := hdomain ▸ hxDomain
   have hcompact : IsCompact nk.region := hdomain ▸ domain.compact
   let U := nk.region
-  let : IsManifold ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
+  let : IsManifold Topology.Manifold.ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   have hx : x ∈ U := interior_subset hxU
   have hUne : U.Nonempty := ⟨x, hx⟩
@@ -56,9 +56,9 @@ theorem StrongNeck.exists_canonicalWitness_of_scalar_pos
   obtain ⟨zmax, _, hcurv⟩ := hcompact.exists_isMaxOn hUne hcurvature.continuousOn
   let Bcurv := curvature zmax
   let G := (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 *
-    Real.sqrt (nablaKRm04NormSqIntrinsic (I := ThreeSpaceModel) S 1 t x)
+    Real.sqrt (nablaKRm04NormSqIntrinsic (I := Topology.Manifold.ThreeSpaceModel) S 1 t x)
   let T := |derivWithin (fun s => S.scalar s x) (Iic t) t|
-  let mu := riemannianVolumeMeasure ThreeSpaceModel M (S.base.metric t)
+  let mu := riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.base.metric t)
   let : IsLocallyFiniteMeasure mu :=
     riemannianVolumeMeasure_isLocallyFiniteMeasure (S.base.metric t)
   let : mu.IsOpenPosMeasure := riemannianVolumeMeasure_isOpenPosMeasure (S.base.metric t)
@@ -122,7 +122,7 @@ theorem StrongNeck.exists_canonicalWitness_of_scalar_pos
       exact (ENNReal.ofReal_le_ofReal hCvol).trans (by rw [ENNReal.ofReal_toReal hvfin])
     gradient := by
       intro v
-      have h := abs_scalarDifferential_le (I := ThreeSpaceModel) S t x v
+      have h := abs_scalarDifferential_le (I := Topology.Manifold.ThreeSpaceModel) S t x v
       have hGQ : G ≤ C * Q * Real.sqrt Q := by
         simpa only [mul_assoc] using (div_le_iff₀ (mul_pos hQ hroot)).mp hCG.le
       exact h.trans (mul_le_mul_of_nonneg_right hGQ (Real.sqrt_nonneg _))

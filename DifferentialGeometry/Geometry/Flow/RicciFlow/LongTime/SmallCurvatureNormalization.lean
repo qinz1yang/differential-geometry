@@ -207,7 +207,7 @@ theorem lateCoreAt_of_normalizedS {P : OrientedThreeStage.{u}} {g : P.Metric}
         ((F.tower.history n).toHistory.activeStage t) t) p (A * r) ∧
       ((k : ℝ) + 1) * (r ^ 2)⁻¹ ≤ metricScalarAt ((F.tower.history n).toHistory.stageMetric
         ((F.tower.history n).toHistory.activeStage t) t) x ∧
-      ¬ ∃ W : SpatialCanonicalWitness ((F.tower.history n).toHistory.stageMetric
+      ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness ((F.tower.history n).toHistory.stageMetric
           ((F.tower.history n).toHistory.activeStage t) t) ε C1 C2 x,
         W.capTubeHasNeckChart ε := by
     intro k

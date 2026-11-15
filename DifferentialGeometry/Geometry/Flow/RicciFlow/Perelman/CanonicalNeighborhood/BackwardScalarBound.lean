@@ -51,7 +51,7 @@ theorem exists_uniform_backward_scalar_bound_on_finite_horizon
     let _ : EMetricSpace L.space.M := L.space.emetricSpace
     have hfinite (x y : L.space.M) : edist x y ≠ ⊤ := riemannianEDistOf_ne_top L.space.metric x y
     let _ : MetricSpace L.space.M := EMetricSpace.toMetricSpace hfinite
-    have hdist (x y : L.space.M) : dist x y = metricDistance L.space.metric x y := rfl
+    have hdist (x y : L.space.M) : dist x y = Geometry.Metric.metricDistance L.space.metric x y := rfl
     obtain ⟨Q₀, hQ₀⟩ := L.scalar_bound
     let Q := max Q₀ 0
     have hQ : 0 ≤ Q := le_max_right _ _
@@ -62,7 +62,7 @@ theorem exists_uniform_backward_scalar_bound_on_finite_horizon
     let p := L.space.basepoint
     obtain ⟨R, Cfar, hR, _hCfar, hCfar⟩ :=
       hfar (hle.trans (min_le_left _ _)) X L hcompact A hA p
-    have hescape : ∃ z : L.space.M, R < metricDistance L.space.metric p z := by
+    have hescape : ∃ z : L.space.M, R < Geometry.Metric.metricDistance L.space.metric p z := by
       by_contra! hbound
       have hball : (univ : Set L.space.M) ⊆ riemannianClosedBallOf L.space.metric p R := by
         intro z _
@@ -71,22 +71,22 @@ theorem exists_uniform_backward_scalar_bound_on_finite_horizon
       have hcomp := (RiemannianMetricComplete.closedEBall_isCompact hcomplete p R).of_isClosed_subset isClosed_univ hball
       exact hcompact (isCompact_univ_iff.mp hcomp)
     obtain ⟨z, hz⟩ := hescape
-    let D := metricDistance L.space.metric z p + R + A
-    have hD : 0 ≤ D := by dsimp [D, metricDistance]; positivity
+    let D := Geometry.Metric.metricDistance L.space.metric z p + R + A
+    have hD : 0 ≤ D := by dsimp [D, Geometry.Metric.metricDistance]; positivity
     obtain ⟨Ccore, hCcore⟩ := hprop eps heps (hle.trans (min_le_right _ _)) Cfar D hD
     refine ⟨max Cfar Ccore, ?_⟩
     intro a ha hTa B t ht x
     have herror : ∀ y w : L.space.M,
-        metricDistance L.space.metric y w ≤ metricDistance (B.solution.base.metric t) y w ∧
-        metricDistance (B.solution.base.metric t) y w ≤ metricDistance L.space.metric y w + A := by
+        Geometry.Metric.metricDistance L.space.metric y w ≤ Geometry.Metric.metricDistance (B.solution.base.metric t) y w ∧
+        Geometry.Metric.metricDistance (B.solution.base.metric t) y w ≤ Geometry.Metric.metricDistance L.space.metric y w + A := by
       intro y w
       have h := B.metricDistance_sub_terminal_le_of_left_endpoint_ge ha hTa hQ hterminal ht y w
       dsimp [A]
       constructor <;> linarith
-    by_cases hx : R < metricDistance L.space.metric p x
+    by_cases hx : R < Geometry.Metric.metricDistance L.space.metric p x
     · exact (hCfar _ B t ht herror x hx).trans (le_max_left _ _)
-    · have hRx : metricDistance L.space.metric p x ≤ R := le_of_not_gt hx
-      have hzx : metricDistance (B.solution.base.metric t) z x ≤ D := by
+    · have hRx : Geometry.Metric.metricDistance L.space.metric p x ≤ R := le_of_not_gt hx
+      have hzx : Geometry.Metric.metricDistance (B.solution.base.metric t) z x ≤ D := by
         have htri := dist_triangle z p x
         rw [hdist, hdist, hdist] at htri
         have hd := (herror z x).2

@@ -33,10 +33,10 @@ theorem hfull_of_stateStrong {pBase : CutoffParameters} {C : ClosedBirthConstant
         ((S.state n).parameters.neckRadius t ^ 2)⁻¹ < metricScalarAt
           ((S.state n).history.toHistory.stageMetric
             ((S.state n).history.toHistory.activeStage t) t) x →
-        ∃ W : SpatialCanonicalWitness ((S.state n).history.toHistory.stageMetric
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness ((S.state n).history.toHistory.stageMetric
             ((S.state n).history.toHistory.activeStage t) t) C.epsilon C1 C2 x,
           W.capTubeHasNeckChart C.epsilon ∧
-          ∀ nk, W.alternative = SpatialCanonicalAlternative.neck nk →
+          ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
             ∃ (s' : ℝ) (G : ((S.state n).history.stage
                 ((S.state n).history.toHistory.activeStage t)).IncomingSlab
                 ((S.state n).history.time ((S.state n).history.toHistory.activeStage t)) s'),
@@ -48,9 +48,9 @@ theorem hfull_of_stateStrong {pBase : CutoffParameters} {C : ClosedBirthConstant
                 ((S.state n).history.toHistory.activeStage t) G C.epsilon x t) :
     ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier, (q.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x →
-      ∃ W : SpatialCanonicalWitness s.metric C.epsilon C1 C2 x,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness s.metric C.epsilon C1 C2 x,
         W.capTubeHasNeckChart C.epsilon ∧
-        ∀ nk, W.alternative = SpatialCanonicalAlternative.neck nk →
+        ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
           ∃ (s' : ℝ)
             (G : s.stage.IncomingSlab (s.history.time (Fin.last s.history.eventCount)) s'),
             (∀ τ ∈ Icc (s.history.time (Fin.last s.history.eventCount)) s.time,
@@ -131,10 +131,10 @@ theorem strongCanonicalSupply_of_stateStrong {pBase : CutoffParameters}
         ((S.state n).parameters.neckRadius t ^ 2)⁻¹ < metricScalarAt
           ((S.state n).history.toHistory.stageMetric
             ((S.state n).history.toHistory.activeStage t) t) x →
-        ∃ W : SpatialCanonicalWitness ((S.state n).history.toHistory.stageMetric
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness ((S.state n).history.toHistory.stageMetric
             ((S.state n).history.toHistory.activeStage t) t) C.epsilon C1 C2 x,
           W.capTubeHasNeckChart C.epsilon ∧
-          ∀ nk, W.alternative = SpatialCanonicalAlternative.neck nk →
+          ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
             ∃ (s' : ℝ) (G : ((S.state n).history.stage
                 ((S.state n).history.toHistory.activeStage t)).IncomingSlab
                 ((S.state n).history.time ((S.state n).history.toHistory.activeStage t)) s'),
@@ -159,11 +159,11 @@ theorem exists_w1_params_strong {pBase : CutoffParameters} {C : ClosedBirthConst
         ((S.state n).parameters.neckRadius t ^ 2)⁻¹ < metricScalarAt
           ((S.state n).history.toHistory.stageMetric
             ((S.state n).history.toHistory.activeStage t) t) x →
-        ∃ W : SpatialCanonicalWitness ((S.state n).history.toHistory.stageMetric
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness ((S.state n).history.toHistory.stageMetric
             ((S.state n).history.toHistory.activeStage t) t) C.epsilon (max C.C1s C.Cbirth)
             (max C.C2s (max C.Cbirth (C.Cgrad : ℝ))) x,
           W.capTubeHasNeckChart C.epsilon ∧
-          ∀ nk, W.alternative = SpatialCanonicalAlternative.neck nk →
+          ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
             ∃ (s' : ℝ) (G : ((S.state n).history.stage
                 ((S.state n).history.toHistory.activeStage t)).IncomingSlab
                 ((S.state n).history.time ((S.state n).history.toHistory.activeStage t)) s'),

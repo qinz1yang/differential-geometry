@@ -34,7 +34,7 @@ theorem RealizedFiniteHorn.exists_original_source_rescaled_ball_capture
         let K := riemannianClosedBallOf g (ray.point (d i)) R
         IsCompact K ∧ ∀ order : ℕ, ∀ eps : ℝ, 0 < eps → eps ≤ 1 / 2 →
           ∀ᶠ j in atTop, K ⊆ (H.maps j).source ∧
-            Nonempty (MetricComparisonOn (fun _ => g)
+            Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => g)
               (fun _ => scaleMetric (metricScalarAt H.metric (ray.point (d i))) hQ
                 ((X.term (H.subseq j)).S.base.metric 0)) (H.maps j) K {0} order eps) ∧
             riemannianClosedBallOf
@@ -72,10 +72,10 @@ theorem RealizedFiniteHorn.exists_original_source_rescaled_ball_capture
     · rw [hKmetric]
       exact Metric.isClosed_closedBall
     · intro w hw
-      have hdist : metricDistance g (ray.point (d i)) w ≤ R := by
+      have hdist : Geometry.Metric.metricDistance g (ray.point (d i)) w ≤ R := by
         exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top hw).trans_eq
           (ENNReal.toReal_ofReal hR.le)
-      have hhalf : metricDistance g (ray.point (d i)) w < (1 / 2) * Real.sqrt c := by
+      have hhalf : Geometry.Metric.metricDistance g (ray.point (d i)) w < (1 / 2) * Real.sqrt c := by
         have hs : 0 < Real.sqrt c := Real.sqrt_pos.mpr hc
         dsimp only [R] at hdist
         linarith only [hdist, hs]
@@ -105,10 +105,10 @@ theorem RealizedFiniteHorn.exists_original_source_rescaled_ball_capture
     norm_num at hbound ⊢
     linarith only [hbound]
   · intro w hw
-    have hup : ∀ y ∈ K, ∀ v : TangentSpace ThreeSpaceModel y,
+    have hup : ∀ y ∈ K, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
         (scaleMetric (metricScalarAt H.metric (ray.point (d i))) hQ
           ((X.term (H.subseq j)).S.base.metric 0)).inner (H.maps j y)
-            (mfderiv ThreeSpaceModel ThreeSpaceModel (H.maps j) y v) (mfderiv ThreeSpaceModel ThreeSpaceModel (H.maps j) y v) ≤
+            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (H.maps j) y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (H.maps j) y v) ≤
           (2 : ℝ) ^ 2 * g.inner y v v := by
       intro y hy v
       have h := (scaled.equivalence 0 (by simp) y hy v).2
@@ -167,7 +167,7 @@ theorem RealizedFiniteHorn.exists_original_source_rescaled_diagonal
         let K := fun n => riemannianClosedBallOf (g n) (ray.point (d (N + n))) R
         (∀ n, IsCompact (K n)) ∧ ∀ i n : ℕ, n ≤ i →
           K n ⊆ (H.maps (j i)).source ∧
-          Nonempty (MetricComparisonOn (fun _ => g n)
+          Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => g n)
             (fun _ => scaleMetric (metricScalarAt H.metric (ray.point (d (N + n)))) (hQ n)
               ((X.term (H.subseq (j i))).S.base.metric 0)) (H.maps (j i)) (K n) {0} i
                 (1 / ((i : ℝ) + 2))) ∧
@@ -192,7 +192,7 @@ theorem RealizedFiniteHorn.exists_original_source_rescaled_diagonal
   let K := fun n => riemannianClosedBallOf (g n) (ray.point (d (N + n))) R
   let P (i j : ℕ) : Prop := lowerIndex i ≤ j ∧ ∀ n ≤ i,
     K n ⊆ (H.maps j).source ∧
-    Nonempty (MetricComparisonOn (fun _ => g n)
+    Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => g n)
       (fun _ => scaleMetric (metricScalarAt H.metric (ray.point (d (N + n)))) (hQ n)
         ((X.term (H.subseq j)).S.base.metric 0)) (H.maps j) (K n) {0} i
           (1 / ((i : ℝ) + 2))) ∧
@@ -214,7 +214,7 @@ theorem RealizedFiniteHorn.exists_original_source_rescaled_diagonal
       linarith [Nat.cast_nonneg (α := ℝ) i]
     have hfinite : ∀ᶠ j in atTop, ∀ n ∈ Finset.range (i + 1),
         K n ⊆ (H.maps j).source ∧
-        Nonempty (MetricComparisonOn (fun _ => g n)
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => g n)
           (fun _ => scaleMetric (metricScalarAt H.metric (ray.point (d (N + n)))) (hQ n)
             ((X.term (H.subseq j)).S.base.metric 0)) (H.maps j) (K n) {0} i
               (1 / ((i : ℝ) + 2))) ∧
@@ -263,7 +263,7 @@ variable {X : FlowSequence.{u}} (H : RealizedFiniteHorn X)
   (ray : Geometry.EndRay H.horn.endpoint) (d : ℕ → ℝ) (N : ℕ) (j : ℕ → ℕ)
   (hQ : ∀ i, 0 < metricScalarAt H.metric (ray.point (d (N + i))))
 
-def RealizedFiniteHorn.rescaledSourceSeq : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel where
+def RealizedFiniteHorn.rescaledSourceSeq : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel where
   obj i := { (X.term (H.subseq (j i))).atTime 0 with
     basepoint := H.maps (j i) (ray.point (d (N + i)))
     metric := scaleMetric (metricScalarAt H.metric (ray.point (d (N + i)))) (hQ i)
@@ -274,10 +274,10 @@ theorem RealizedFiniteHorn.exists_compact_rescaled_inverse_image
     (hcompare : ∀ i,
       let g := scaleMetric (metricScalarAt H.metric (ray.point (d (N + i)))) (hQ i) H.metric
       let K := riemannianClosedBallOf g (ray.point (d (N + i))) R
-      K ⊆ (H.maps (j i)).source ∧ Nonempty (MetricComparisonOn (fun _ => g)
+      K ⊆ (H.maps (j i)).source ∧ Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => g)
         (fun _ => (H.rescaledSourceSeq ray d N j hQ).obj i |>.metric)
         (H.maps (j i)) K {0} 0 (1 / ((i : ℝ) + 2))))
-    {Q : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {rho : ℕ → ℕ}
+    {Q : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {rho : ℕ → ℕ}
     (G : PointedRiemannianConvergenceMaps (H.rescaledSourceSeq ray d N j hQ) Q rho)
     (D : MetricConvergenceData G)
     (hD : ∀ i, D.domain i = CanonicalMetricCompactness.canonicalSourceData G i) :
@@ -312,15 +312,15 @@ theorem RealizedFiniteHorn.exists_compact_rescaled_inverse_image
     apply one_div_le_one_div_of_le (by norm_num : (0 : ℝ) < 2)
     linarith [Nat.cast_nonneg (α := ℝ) i]
   have hup : ∀ y ∈ riemannianClosedBallOf g (ray.point (d (N + i))) R,
-      ∀ v : TangentSpace ThreeSpaceModel y, target.inner (H.maps (j i) y)
-        (mfderiv ThreeSpaceModel ThreeSpaceModel (H.maps (j i)) y v) (mfderiv ThreeSpaceModel ThreeSpaceModel (H.maps (j i)) y v) ≤
+      ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y, target.inner (H.maps (j i) y)
+        (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (H.maps (j i)) y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (H.maps (j i)) y v) ≤
           (2 : ℝ) ^ 2 * g.inner y v v := by
     intro y hy v
     have h := (cmp.equivalence 0 (by simp) y hy v).2
     rw [cmp.pullback_eq 0 y hy (fun _ => v)] at h
     have hpos := metric_inner_self_nonneg g y v
     change target.inner (H.maps (j i) y)
-      (mfderiv ThreeSpaceModel ThreeSpaceModel (H.maps (j i)) y v) (mfderiv ThreeSpaceModel ThreeSpaceModel (H.maps (j i)) y v) ≤
+      (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (H.maps (j i)) y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (H.maps (j i)) y v) ≤
         (1 + 1 / ((i : ℝ) + 2)) * g.inner y v v at h
     nlinarith
   have hp : ray.point (d (N + i)) ∈ riemannianClosedBallOf g

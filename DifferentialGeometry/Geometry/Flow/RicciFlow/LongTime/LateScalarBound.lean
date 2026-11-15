@@ -87,7 +87,7 @@ theorem RetainedCoreHistory.terminal_scalar_bound_local_late {ε : ℝ}
         riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric t) x.1 x' <
             ENNReal.ofReal (2 * Rad / Real.sqrt Rk) →
         q < (K.toHistory.event j).incoming.flow.scalar t x' →
-        ∃ W : SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.base.metric t)
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.base.metric t)
           ε C1 C2 x', W.capTubeHasNeckChart ε) →
       (∀ᶠ t in 𝓝[<] K.time j.succ, ¬ ∃ (i : Fin K.eventCount) (hT : T₀ ≤ K.time i.succ)
         (hl : i.succ ≤ j.castSucc) (B : BackwardPointTrace K.toHistory i.succ j.castSucc hl x.1)

@@ -35,8 +35,8 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_round_component
     ∃ C : ℝ, 1 ≤ C ∧ ∀ eps : ℝ, 0 < eps → eps ≤ 1 / 2 →
       ∃ eta : ℝ, 0 < eta ∧ eta < 1 ∧ ∃ delta0 : ℝ, 0 < delta0 ∧
         ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-          {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+          {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
           {delta kappa : ℝ} {x : M} {t : ℝ}
           (W : WindowedModelWitness delta kappa S x t), delta ≤ delta0 →
           IsSolutionOn S → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
@@ -62,7 +62,7 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_round_component
   refine ⟨eta, heta, heta1, delta0, lt_min hd (lt_min (by norm_num)
     (lt_min (inv_pos.mpr hE) (sq_pos_of_pos (inv_pos.mpr (by positivity))))), ?_⟩
   intro M _ _ _ _ _ D S delta kappa x t W hdelta hS hregular K0 hround
-  let _ : IsManifold ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
+  let _ : IsManifold Topology.Manifold.ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : ConnectedSpace W.model.M := W.model_ancient.connected
   obtain ⟨whole, R, _⟩ := hround
   have hbase : W.model.S.scalar 0 W.model.basepoint = 1 := W.model_scalar_base
@@ -150,12 +150,12 @@ theorem exists_windowedModelWitness_canonicalWitness_of_round_model :
       ∀ eps : ℝ, 0 < eps → eps ≤ 1 / 2 →
         ∃ delta0 : ℝ, 0 < delta0 ∧
           ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-            [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-            {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+            [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+            {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
             {delta kappa : ℝ} {x : M} {t : ℝ}
             (W : WindowedModelWitness delta kappa S x t), delta ≤ delta0 →
             IsSolutionOn S → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
-            IsShrinkingSphericalSpaceFormFlow (I := ThreeSpaceModel) W.model →
+            IsShrinkingSphericalSpaceFormFlow (I := Topology.Manifold.ThreeSpaceModel) W.model →
             Nonempty (CanonicalWitness S eps C1 C2 x t) := by
   let A := 2 * (Real.pi / Real.sqrt (1 / 6)) + 1
   have hA : 1 ≤ A := by
@@ -202,8 +202,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 private theorem capTubeHasNeckChart_of_heq
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
     {eps eps' C1 C2 alpha : ℝ} {x : M} {t : ℝ}
     {K : CanonicalWitness S eps C1 C2 x t} {K' : CanonicalWitness S eps' C1 C2 x t}
     (heps : eps = eps') (hK : HEq K K') (h : K'.capTubeHasNeckChart alpha) :
@@ -216,8 +216,8 @@ theorem exists_windowed_bufferedCanonical_with_cap_neck_charts_of_round_model
     {alpha : ℝ} (ha : 0 < alpha) (hsmall : alpha < 1 / 11) (H : ℝ) :
     ∃ C delta0 : ℝ, 1 ≤ C ∧ 0 < delta0 ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
         {delta kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S x t),
         delta ≤ delta0 → IsSolutionOn S →
         Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
@@ -247,7 +247,7 @@ theorem exists_windowed_bufferedCanonical_with_cap_neck_charts_of_round_model
   obtain ⟨K'⟩ := hdelta W hd hS hregular K ⟨hwhole, hK0univ.symm ▸ R, rfl⟩
   have hfalse (cap : LocalCap S (alpha / 2) x t K'.domain.carrier)
       (hdepth : ∀ y ∈ cap.tube,
-        10000 / Real.sqrt (S.scalar t x) ≤ metricDistance (S.base.metric t) x y) : False := by
+        10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x y) : False := by
     let j : Fin cap.chain.count := ⟨0, cap.chain.count_pos⟩
     let p := (cap.chain.necks j).center
     have hv : cap.tubeMap (p, 0) ∈ cap.tube := by
@@ -276,8 +276,8 @@ theorem exists_windowed_bufferedCanonical_of_round_model
     {alpha : ℝ} (ha : 0 < alpha) (hsmall : alpha < 1 / 11) (H : ℝ) :
     ∃ C delta0 : ℝ, 1 ≤ C ∧ 0 < delta0 ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
         {delta kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S x t),
         delta ≤ delta0 → IsSolutionOn S →
         Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →

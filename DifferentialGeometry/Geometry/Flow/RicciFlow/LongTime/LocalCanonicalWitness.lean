@@ -28,10 +28,10 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-  [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+  [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {x : M}
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.one_le_radiusConstant {eps C1 C2 : ℝ} (W : SpatialCanonicalWitness g eps C1 C2 x) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.one_le_radiusConstant {eps C1 C2 : ℝ} (W : Geometry.Neck.SpatialCanonicalWitness g eps C1 C2 x) :
     1 ≤ C1 := by
   have hsq : 0 < Real.sqrt (metricScalarAt g x) := Real.sqrt_pos.mpr W.Q_pos
   have h := W.radius_lower.trans W.radius_upper
@@ -61,7 +61,7 @@ theorem witness_of_frequently_positive (S : P.ClosedSlab a σ) {y : P.Carrier}
           Real.sqrt (metricScalarAt (S.flow.base.metric σ) y) *
           Real.sqrt ((S.flow.base.metric σ).inner y w w))
     (hpos : ∃ᶠ t in 𝓝[<] σ, ∃ W : SpatialCanonicalWitness (S.flow.base.metric t) η₁ C1₁ C2₁ y,
-      ∃ wh d sc, W.alternative = .positive wh d sc) :
+      ∃ wh d sc, W.alternative = SpatialCanonicalAlternative.positive wh d sc) :
     ∃ W : SpatialCanonicalWitness (S.flow.base.metric σ) ε C1 C2 y,
       W.capTubeHasNeckChart ε := by
   obtain ⟨δ, hδ, hδ1, hδθ, hδK, hδsec⟩ := exists_positiveDelta hC2₁ (half_pos hQ)
@@ -75,7 +75,7 @@ theorem witness_of_frequently_positive (S : P.ClosedSlab a σ) {y : P.Carrier}
     (S.flow.base.metric σ)
     (DifferentialGeometry.PartialDiffeomorph.refl (I := ThreeModel) P.Carrier)
     le_rfl (fun _ _ => mem_univ _)
-    (Geometry.Metric.MetricComparisonOn.mono C (subset_univ _) le_rfl le_rfl) hε0 hε1 h1 h2 hgrad
+    (Geometry.Metric.Comparison.MetricComparisonOn.mono C (subset_univ _) le_rfl le_rfl) hε0 hε1 h1 h2 hgrad
   exact ⟨W', hW'⟩
 
 theorem witness_of_frequently_round (S : P.ClosedSlab a σ) {y : P.Carrier}
@@ -89,7 +89,7 @@ theorem witness_of_frequently_round (S : P.ClosedSlab a σ) {y : P.Carrier}
           Real.sqrt (metricScalarAt (S.flow.base.metric σ) y) *
           Real.sqrt ((S.flow.base.metric σ).inner y w w))
     (hround : ∃ᶠ t in 𝓝[<] σ, ∃ W : SpatialCanonicalWitness (S.flow.base.metric t) η₁ C1₁ C2₁ y,
-      ∃ wh R, W.alternative = .round wh R) :
+      ∃ wh R, W.alternative = SpatialCanonicalAlternative.round wh R) :
     ∃ W : SpatialCanonicalWitness (S.flow.base.metric σ) ε C1 C2 y,
       W.capTubeHasNeckChart ε := by
   set order := ⌈ε⁻¹⌉₊ with horderdef
@@ -107,11 +107,11 @@ theorem witness_of_frequently_round (S : P.ClosedSlab a σ) {y : P.Carrier}
   obtain ⟨t, ⟨W, hW⟩, ⟨C⟩, hlo⟩ := (hround.and_eventually
     ((S.closedSlab_eventually_comparison (max 2 order) hδ).and hlow)).exists
   have horderR : order ≤ ⌈η₁⁻¹⌉₊ := Nat.ceil_mono (inv_anti₀ hη0 hηlt.le)
-  obtain ⟨W', hW', -, -⟩ := exists_round_wholeComponent_transport hC1₁ hC2₁ (half_pos hQ)
+  obtain ⟨W', hW', -, -⟩ := Geometry.Metric.Comparison.exists_round_wholeComponent_transport hC1₁ hC2₁ (half_pos hQ)
     hδ.le hδ1 hδθ hδK hδc (S.flow.base.metric t) y W hW hlo (S.flow.base.metric σ)
     (DifferentialGeometry.PartialDiffeomorph.refl (I := ThreeModel) P.Carrier) (le_max_left _ _)
     (fun _ _ => mem_univ _)
-    (Geometry.Metric.MetricComparisonOn.mono C (subset_univ _) le_rfl le_rfl) order horderR
+    (Geometry.Metric.Comparison.MetricComparisonOn.mono C (subset_univ _) le_rfl le_rfl) order horderR
     hη0 hsmall (le_max_right _ _) hge le_rfl hεhalf h1 h2 hgrad
   exact ⟨W', hW'⟩
 
@@ -154,9 +154,9 @@ theorem closedSlab_frequently_bad (S : P.ClosedSlab a σ) {y : P.Carrier}
   · rw [not_eventually] at hMG
     have hwhole : ∃ᶠ t in 𝓝[<] σ,
         (∃ W : SpatialCanonicalWitness (S.flow.base.metric t) η₁ C1₁ C2₁ y,
-          ∃ wh d sc, W.alternative = .positive wh d sc) ∨
+          ∃ wh d sc, W.alternative = SpatialCanonicalAlternative.positive wh d sc) ∨
         ∃ W : SpatialCanonicalWitness (S.flow.base.metric t) η₁ C1₁ C2₁ y,
-          ∃ wh R, W.alternative = .round wh R := by
+          ∃ wh R, W.alternative = SpatialCanonicalAlternative.round wh R := by
       have hN : neckModelTolerance (ε / 2) < 1 / 11 := hNle.trans_lt (by linarith)
       refine (hMG.and_eventually hgood).mono fun t ht => ?_
       obtain ⟨hbad, W, hW⟩ := ht

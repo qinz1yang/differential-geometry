@@ -42,14 +42,14 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.radialNesting_of_radialLevelCa
   exact ⟨j, fun x hx => hinner j x (lt_of_lt_of_le hx hlo),
     fun x hx => lt_of_le_of_lt (houter j x hx) hhi⟩
 
-variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
+variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
 
-def _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.SubendRadialLevelCalibration (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+def _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.SubendRadialLevelCalibration (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
     (rho : ℕ → ℝ) : Prop :=
   RadialLevelCalibration (fun i => (fun x : W => (x : UniformSpace.Completion W)) '' H.subend i)
     H.endpoint rho
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.subendRadialNesting_of_subendRadialLevelCalibration {g : SmoothRiemannianMetric ThreeSpaceModel W}
+theorem _root_.DifferentialGeometry.Geometry.Neck.subendRadialNesting_of_subendRadialLevelCalibration {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
     {H : Geometry.Neck.FiniteHorn g} {rho : ℕ → ℝ} (h : SubendRadialLevelCalibration g H rho) :
     SubendRadialNesting g H rho := by
   intro e he he10
@@ -61,7 +61,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.subendRadialNesting_of_subendR
       exact hy,
     fun x hx => hsup ⟨x, hx, rfl⟩⟩
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.tendsto_zero_of_subendRadialLevelCalibration {g : SmoothRiemannianMetric ThreeSpaceModel W}
+theorem _root_.DifferentialGeometry.Geometry.Neck.tendsto_zero_of_subendRadialLevelCalibration {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
     {H : Geometry.Neck.FiniteHorn g} {rho : ℕ → ℝ} (h : SubendRadialLevelCalibration g H rho) :
     Filter.Tendsto rho Filter.atTop (nhds 0) := by
   rw [Metric.tendsto_atTop]
@@ -98,18 +98,18 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.tendsto_zero_of_subendRadialLe
     linarith
   linarith
 
-def _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.raySubendScale (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+def _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.raySubendScale (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
     (ray : Geometry.EndRay H.endpoint) (i : ℕ) : ℝ :=
   sSup {R : ℝ | R ≤ ray.length ∧
     ∀ x : W, dist (x : UniformSpace.Completion W) H.endpoint < R → x ∈ H.subend i}
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.raySubendScale_set_bddAbove (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.raySubendScale_set_bddAbove (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
     (ray : Geometry.EndRay H.endpoint) (i : ℕ) :
     BddAbove {R : ℝ | R ≤ ray.length ∧
       ∀ x : W, dist (x : UniformSpace.Completion W) H.endpoint < R → x ∈ H.subend i} :=
   ⟨ray.length, fun _ hR => hR.1⟩
 
-private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.exists_pos_mem_raySubendScale (g : SmoothRiemannianMetric ThreeSpaceModel W)
+private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.exists_pos_mem_raySubendScale (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
     (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (i : ℕ) :
     ∃ R ∈ {R : ℝ | R ≤ ray.length ∧
       ∀ x : W, dist (x : UniformSpace.Completion W) H.endpoint < R →
@@ -123,14 +123,14 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.exists_pos_
       have := min_le_left delta ray.length
       linarith))
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.raySubendScale_set_nonempty (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.raySubendScale_set_nonempty (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
     (ray : Geometry.EndRay H.endpoint) (i : ℕ) :
     {R : ℝ | R ≤ ray.length ∧
       ∀ x : W, dist (x : UniformSpace.Completion W) H.endpoint < R →
         x ∈ H.subend i}.Nonempty :=
   (exists_pos_mem_raySubendScale g H ray i).imp (fun _ hR => hR.1)
 
-private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.subend_nonempty (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.subend_nonempty (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
     (ray : Geometry.EndRay H.endpoint) (i : ℕ) : (H.subend i).Nonempty := by
   obtain ⟨delta, hdelta, hball⟩ := Geometry.Neck.FiniteHorn.finiteHorn_ball_subset_subend g H i
   have hmem : min delta ray.length / 2 ∈ Set.Ioc (0 : ℝ) ray.length := by
@@ -142,16 +142,16 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.subend_none
   have := min_le_left delta ray.length
   linarith
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.raySubendScale_pos (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.raySubendScale_pos (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
     (ray : Geometry.EndRay H.endpoint) (i : ℕ) : 0 < raySubendScale g H ray i := by
   obtain ⟨R, hR, hRpos⟩ := exists_pos_mem_raySubendScale g H ray i
   exact lt_of_lt_of_le hRpos (le_csSup (raySubendScale_set_bddAbove g H ray i) hR)
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.raySubendScale_le_length (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.raySubendScale_le_length (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
     (ray : Geometry.EndRay H.endpoint) (i : ℕ) : raySubendScale g H ray i ≤ ray.length :=
   csSup_le (raySubendScale_set_nonempty g H ray i) (fun _ hR => hR.1)
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.mem_subend_of_lt_raySubendScale (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.mem_subend_of_lt_raySubendScale (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
     (ray : Geometry.EndRay H.endpoint) (i : ℕ) {x : W}
     (hx : dist (x : UniformSpace.Completion W) H.endpoint < raySubendScale g H ray i) :
     x ∈ H.subend i := by
@@ -159,7 +159,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.mem_subend_of_lt_ra
     (raySubendScale_set_nonempty g H ray i)).mp hx
   exact hR.2 x hxR
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.raySubendScale_le_of_subend_subset_ball (g : SmoothRiemannianMetric ThreeSpaceModel W)
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.raySubendScale_le_of_subend_subset_ball (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
     (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (i : ℕ) {R : ℝ}
     (hsub : H.subend i ⊆ {x : W | dist (x : UniformSpace.Completion W) H.endpoint < R}) :
     raySubendScale g H ray i ≤ R := by
@@ -184,7 +184,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.raySubendScale_le_o
     linarith
   · linarith [hR'.1, not_lt.mp hcase]
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.tendsto_raySubendScale_zero (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.tendsto_raySubendScale_zero (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
     (ray : Geometry.EndRay H.endpoint) :
     Filter.Tendsto (fun i => raySubendScale g H ray i) Filter.atTop (nhds 0) := by
   rw [Metric.tendsto_atTop]
@@ -198,7 +198,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.tendsto_raySubendSc
   rw [Real.dist_eq, sub_zero, abs_of_pos hpos]
   linarith
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.exists_raySubendScale_of_subendRadialNesting {g : SmoothRiemannianMetric ThreeSpaceModel W}
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_raySubendScale_of_subendRadialNesting {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
     {H : Geometry.Neck.FiniteHorn g} {ray : Geometry.EndRay H.endpoint} {d : ℕ → ℝ}
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length) (hnest : SubendRadialNesting g H d) :
     ∀ e : ℝ, 0 < e → e < 1 / 10 → ∀ᶠ i in Filter.atTop, ∃ j : ℕ,
@@ -219,7 +219,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_raySubendScale_of_suben
   linarith
 
 variable [SigmaCompactSpace W] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finite_horn_barriers_of_subendRadialLevelCalibration {g : SmoothRiemannianMetric ThreeSpaceModel W}
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finite_horn_barriers_of_subendRadialLevelCalibration {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
     (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (rho : ℕ → ℝ)
     (hd : ∀ i, rho i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto rho Filter.atTop (nhds 0))

@@ -55,7 +55,7 @@ theorem exists_terminal_scalar_escape_spatial_necks
               (scaleMetric (Q n) (hQ n) (L n).metric) (x n) r →
               metricScalarAt (L n).metric y / Q n ≤ A) ∧
       ∃ v : ∀ n, (G (ind n)).terminalRegularOpen,
-        (∀ n, Nonempty (SpatialNeck (L (ind n)).metric δ (v n))) ∧
+        (∀ n, Nonempty (Geometry.Neck.SpatialNeck (L (ind n)).metric δ (v n))) ∧
         (∀ n, riemannianEDistOf
           (scaleMetric (Q (ind n)) (hQ (ind n)) (L (ind n)).metric) (x (ind n)) (v n) ≠ ⊤) ∧
         Tendsto (fun n => (riemannianEDistOf

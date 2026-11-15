@@ -26,20 +26,20 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps C1 C2 : ℝ} {x : M} {U : Set M}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps C1 C2 : ℝ} {x : M} {U : Set M}
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem sectionalBoundedBelowAt_of_secLower {c : ℝ} (h : SecLower g c U)
     {y : M} (hy : y ∈ U) : SectionalBoundedBelowAt g y c := by
   intro v w
-  have hv : vec4 (I := ThreeSpaceModel) v w w v = (fun i : Fin 4 => ![v, w, w, v] i) := by
+  have hv : vec4 (I := Topology.Manifold.ThreeSpaceModel) v w w v = (fun i : Fin 4 => ![v, w, w, v] i) := by
     funext i
     fin_cases i <;> rfl
   simpa only [metricRm04StandardAt_apply, hv] using h y hy v w
 
 omit [SigmaCompactSpace M] in
-theorem spatialRound_secLower (D : SpatialRoundComponent g eps x U)
+theorem spatialRound_secLower (D : Geometry.Neck.SpatialRoundComponent g eps x U)
     (heps : 0 < eps) (hsmall : eps ≤ 1 / 100) :
     SecLower g ((1 / 12 : ℝ) * metricScalarAt g x) U := by
   let _ := D.topology
@@ -54,11 +54,11 @@ theorem spatialRound_secLower (D : SpatialRoundComponent g eps x U)
   have hrm : ∀ y ∈ (V : Set D.Z),
       normSq0S D.metric y 4 (metricRm04At D.metric y) ≤ (1 : ℝ) ^ 2 := by
     intro y _
-    have hcc : ∀ v w : TangentSpace ThreeSpaceModel y,
+    have hcc : ∀ v w : TangentSpace Topology.Manifold.ThreeSpaceModel y,
         metricRm04StandardAt D.metric y v w w v = (1 / 6 : ℝ) *
           (D.metric.inner y v v * D.metric.inner y w w - D.metric.inner y v w ^ 2) := by
       intro v w
-      have hv : vec4 (I := ThreeSpaceModel) v w w v = (fun i : Fin 4 => ![v, w, w, v] i) := by
+      have hv : vec4 (I := Topology.Manifold.ThreeSpaceModel) v w w v = (fun i : Fin 4 => ![v, w, w, v] i) := by
         funext i
         fin_cases i <;> rfl
       simpa only [metricRm04StandardAt_apply, hv] using D.constant_curvature y v w
@@ -80,7 +80,7 @@ theorem spatialRound_secLower (D : SpatialRoundComponent g eps x U)
       intro a ha
       rw [D.comparison.openPullback_metricDerivNorm O (sourceOpen_subset D.map) (subset_univ _)]
       exact D.comparison.close a 0 (by omega) 0 (by simp) y (mem_univ _)
-    have hsec' : ∀ a b : TangentSpace ThreeSpaceModel y,
+    have hsec' : ∀ a b : TangentSpace Topology.Manifold.ThreeSpaceModel y,
         (1 / 6 : ℝ) * (G.inner y a a * G.inner y b b - G.inner y a b ^ 2) ≤
           metricRm04StandardAt G y a b b a := by
       intro a b
@@ -89,9 +89,9 @@ theorem spatialRound_secLower (D : SpatialRoundComponent g eps x U)
       simp only [mfderiv_subtype_val_apply]
       exact sectionalBoundedBelowAt_of_secLower hsec (mem_univ _) a b
     have hrm' : normSq0S G y 4 (metricRm04At G y) ≤ 1 := by
-      simpa only [G, FiniteHorn.rmNormSq_restrictOpen, one_pow] using hrm y (mem_univ _)
+      simpa only [G, Geometry.Neck.rmNormSq_restrictOpen, one_pow] using hrm y (mem_univ _)
     have h := metricRm04_lower_bound gp G y hsmall hsmall' hsec' hrm' v w
-    have hv : vec4 (I := ThreeSpaceModel) v w w v = (fun i : Fin 4 => ![v, w, w, v] i) := by
+    have hv : vec4 (I := Topology.Manifold.ThreeSpaceModel) v w w v = (fun i : Fin 4 => ![v, w, w, v] i) := by
       funext i
       fin_cases i <;> rfl
     simpa only [metricRm04StandardAt_apply, hv] using h
@@ -103,7 +103,7 @@ theorem spatialRound_secLower (D : SpatialRoundComponent g eps x U)
   rw [himage] at h
   exact (secLower_scaleMetric_iff D.Q_pos g U).mp h
 
-theorem false_of_spatialCanonicalWitness_and_secLower (W : SpatialCanonicalWitness g eps C1 C2 x)
+theorem false_of_spatialCanonicalWitness_and_secLower (W : Geometry.Neck.SpatialCanonicalWitness g eps C1 C2 x)
     (hneg : ∃ y ∈ connectedComponent x, ¬ SectionalBoundedBelowAt g y 0)
     (whole : W.domain.carrier = connectedComponent x)
     (hsec : SecLower g (C2⁻¹ * metricScalarAt g x) W.domain.carrier) : False := by
@@ -113,11 +113,11 @@ theorem false_of_spatialCanonicalWitness_and_secLower (W : SpatialCanonicalWitne
   exact sectionalBoundedBelowAt_of_secLower
     (hsec.mono (mul_nonneg (inv_nonneg.mpr hC2.le) W.Q_pos.le)) (whole.symm ▸ hy)
 
-theorem false_of_spatialCanonicalWitness_and_spatialRoundComponent (W : SpatialCanonicalWitness g eps C1 C2 x)
+theorem false_of_spatialCanonicalWitness_and_spatialRoundComponent (W : Geometry.Neck.SpatialCanonicalWitness g eps C1 C2 x)
     (hsmall : eps ≤ 1 / 100)
     (hneg : ∃ y ∈ connectedComponent x, ¬ SectionalBoundedBelowAt g y 0)
     (whole : W.domain.carrier = connectedComponent x)
-    (D : SpatialRoundComponent g eps x W.domain.carrier) : False := by
+    (D : Geometry.Neck.SpatialRoundComponent g eps x W.domain.carrier) : False := by
   obtain ⟨y, hy, hbad⟩ := hneg
   apply hbad
   exact sectionalBoundedBelowAt_of_secLower

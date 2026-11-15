@@ -21,8 +21,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-  [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+  [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {x : M}
 
 theorem alt_posOrRound_of_not_fineMarginGood {η₁ η' C1₁ C2₁ C1' C2' m : ℝ}
     (hη : 13000 * η₁ ≤ η') (hη' : η' < 1 / 11) (hC1 : max C1₁ 9 + Real.sqrt C2₁ ≤ C1')
@@ -30,7 +30,7 @@ theorem alt_posOrRound_of_not_fineMarginGood {η₁ η' C1₁ C2₁ C1' C2' m : 
     (hbad : ¬ ∃ W' : SpatialCanonicalWitness g η' C1' C2' x,
       W'.capTubeHasNeckChart η' ∧ W'.HasMargins m)
     (W : SpatialCanonicalWitness g η₁ C1₁ C2₁ x) (hW : W.capTubeHasNeckChart η₁) :
-    (∃ wh d sc, W.alternative = .positive wh d sc) ∨ ∃ wh R, W.alternative = .round wh R := by
+    (∃ wh d sc, W.alternative = SpatialCanonicalAlternative.positive wh d sc) ∨ ∃ wh R, W.alternative = SpatialCanonicalAlternative.round wh R := by
   cases hA : W.alternative with
   | neck data =>
     exact absurd (fineMarginGood_of_neck (by linarith [W.eps_pos]) hη'
@@ -85,19 +85,19 @@ theorem htrans_event (hcross : E.RegularCrossing p q)
   have hC2out : 1000 * C2₁ ≤ C2 := by linarith
   have hposround : ∃ᶠ n in atTop, ∃ W : SpatialCanonicalWitness
       (E.incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p,
-      (∃ wh d sc, W.alternative = .positive wh d sc) ∨ ∃ wh R, W.alternative = .round wh R := by
+      (∃ wh d sc, W.alternative = SpatialCanonicalAlternative.positive wh d sc) ∨ ∃ wh R, W.alternative = SpatialCanonicalAlternative.round wh R := by
     refine (hA.and_eventually hev').mono fun n ⟨hbad, W, hW⟩ => ⟨W, ?_⟩
     exact alt_posOrRound_of_not_fineMarginGood (g := E.incoming.flow.base.metric (D.v n))
       hη (by linarith) hC1f hC2f hm hm' hbad W hW
   by_cases hR : ∃ᶠ n in atTop, ∃ W : SpatialCanonicalWitness
-      (E.incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p, ∃ wh R, W.alternative = .round wh R
+      (E.incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p, ∃ wh R, W.alternative = SpatialCanonicalAlternative.round wh R
   · obtain ⟨W, hW, -⟩ := E.wholeComponent_round_transfer hcross htube D.v_mem D.v_tendsto
       D.Q_pos hC1₁ hC2₁ hR hη₁ hη₁ε (by linarith [D.ηout_lt]) hsmall hC1out hC2out
     exact hnot ⟨W, hW⟩
   · rw [not_frequently] at hR
     have hP : ∃ᶠ n in atTop, ∃ W : SpatialCanonicalWitness
         (E.incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p,
-        ∃ wh d sc, W.alternative = .positive wh d sc := by
+        ∃ wh d sc, W.alternative = SpatialCanonicalAlternative.positive wh d sc := by
       refine (hposround.and_eventually hR).mono fun n ⟨⟨W, hW⟩, hnR⟩ => ⟨W, ?_⟩
       rcases hW with hpos | hrd
       · exact hpos

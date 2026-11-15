@@ -18,10 +18,10 @@ universe u
 
 theorem exists_spatial_neck_slab_return_of_compact_exterior
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-    (g : SmoothRiemannianMetric ThreeSpaceModel M) {eps : ℝ} (heps : eps ≤ 1 / 156000)
+    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) {eps : ℝ} (heps : eps ≤ 1 / 156000)
     (point : ℕ → M) (neck : ∀ n, SpatialNeck g eps (point n))
-    (A : ℕ → PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
+    (A : ℕ → PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞)
     (hsource : ∀ n, univ ×ˢ Icc (0 : ℝ) 1 ⊆ (A n).source)
     (f : ℕ → Sphere 2 → ℝ) (hf : ∀ n q, |f n q| < 1 / 10)
     (κ μ : ℕ → Sphere 2 → Sphere 2)

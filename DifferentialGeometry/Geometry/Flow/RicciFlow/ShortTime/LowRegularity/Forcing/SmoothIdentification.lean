@@ -110,7 +110,7 @@ theorem exists_zero_state_deTurck_remainder_spectral_bound
     (hcore : Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ g_bg hδ hreal)) :
     ∃ Cseed : ℕ → ℝ, (∀ n, 0 ≤ Cseed n) ∧
       ∀ (n : ℕ) (F : Finset
-          (DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+          (TensorSpectral.TensorEigenIdx
             (I := I) (M := M) g₀ 0 2)),
         ∑ i ∈ F, tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
             ((deTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg hR hδ hreal

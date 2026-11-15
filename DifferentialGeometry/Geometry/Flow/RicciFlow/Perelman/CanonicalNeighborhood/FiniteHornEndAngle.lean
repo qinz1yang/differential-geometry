@@ -60,8 +60,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.radialComparisonAngle_eq_zero_
 def _root_.DifferentialGeometry.Geometry.Neck.endRayAngle (E : UniformSpace.Completion W) (d : ℝ) (a b : Geometry.EndRay E) : ℝ :=
   limitingRadialAngle (endRayLength E d) (endRayFamily E) a b
 
-variable [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
-variable {g : SmoothRiemannianMetric ThreeSpaceModel W}
+variable [ChartedSpace ThreeSpace W] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
+variable {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endRayAngle_mem_Icc (H : Geometry.Neck.FiniteHorn g) {d : ℝ} (hd : 0 < d)
     (a b : Geometry.EndRay H.endpoint) : endRayAngle H.endpoint d a b ∈ Icc 0 Real.pi :=

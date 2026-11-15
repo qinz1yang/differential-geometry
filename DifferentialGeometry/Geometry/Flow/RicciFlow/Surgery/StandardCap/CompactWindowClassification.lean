@@ -28,22 +28,22 @@ theorem exists_eventually_poincareStandard_of_canonical_and_cap_windows_toleranc
       ∀ (J : Type v) [Finite J]
         (M : ℕ → ConnectedClosedOrientedManifold.{u} 3)
         (T : ℕ → RealTimeInterval)
-        (S : ∀ n, SolutionOn (I := ThreeSpaceModel) (M := (M n).Carrier) (T n))
+        (S : ∀ n, SolutionOn (I := Manifold.ThreeSpaceModel) (M := (M n).Carrier) (T n))
         (time : ℕ → ℝ) (C1 C2 : ℝ)
-        (g : ℕ → J → SmoothRiemannianMetric ThreeSpaceModel (standardCapWindow D))
+        (g : ℕ → J → SmoothRiemannianMetric Manifold.ThreeSpaceModel (standardCapWindow D))
         (q : ℕ → J → ℝ) (hq : ∀ n j, 0 < q n j)
         (Phi : ∀ n, J → standardCapWindow D → (M n).Carrier),
       (∀ j, MetricCPConvergenceOn {y : standardCapWindow D | ‖y.val‖ ≤ r+eps⁻¹} N
         (fun n => g n j) (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
         (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))) →
-      (∀ n j, IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ (Phi n j)) →
+      (∀ n j, IsLocalDiffeomorph Manifold.ThreeSpaceModel Manifold.ThreeSpaceModel ∞ (Phi n j)) →
       (∀ n j, Injective (Phi n j)) →
-      (∀ n j (y : standardCapWindow D) (v w : TangentSpace ThreeSpaceModel y),
+      (∀ n j (y : standardCapWindow D) (v w : TangentSpace Manifold.ThreeSpaceModel y),
         (g n j).inner y v w =
           (scaleMetric (q n j) (hq n j) ((S n).base.metric (time n))).inner (Phi n j y)
-            (mfderiv ThreeSpaceModel ThreeSpaceModel (Phi n j) y v) (mfderiv ThreeSpaceModel ThreeSpaceModel (Phi n j) y w)) →
+            (mfderiv Manifold.ThreeSpaceModel Manifold.ThreeSpaceModel (Phi n j) y v) (mfderiv Manifold.ThreeSpaceModel Manifold.ThreeSpaceModel (Phi n j) y w)) →
       (∀ᶠ n in atTop, ∀ x : (M n).Carrier,
-        ¬ Nonempty (SpatialNeck ((S n).base.metric (time n)) eps x) →
+        ¬ Nonempty (Geometry.Neck.SpatialNeck ((S n).base.metric (time n)) eps x) →
         (∃ W : CanonicalWitness (S n) eps C1 C2 x (time n), W.capTubeHasNeckChart eps) ∨
           ∃ (j : J) (y : standardCapWindow D), ‖y.val‖ ≤ StandardCap.transitionEnd ∧
             Phi n j y = x) →

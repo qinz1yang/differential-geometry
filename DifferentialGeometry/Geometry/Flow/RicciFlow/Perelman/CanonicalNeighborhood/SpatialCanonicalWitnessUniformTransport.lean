@@ -93,7 +93,7 @@ theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonO
     change riemannianEDistOf g₀ y y ≤ ENNReal.ofReal R
     rw [riemannianEDistOf_self]
     exact zero_le
-  have C' := Geometry.Metric.MetricComparisonOn.mono C hball le_rfl le_rfl
+  have C' := MetricComparisonOn.mono C hball le_rfl le_rfl
   exact C'.rmNormSq_image_le_of_rmNormSq_le g₀ hcomplete y hR
     hdelta0 hdelta hK horder (mem_singleton 0) (hU hy) hyball hrm
 
@@ -586,7 +586,7 @@ private theorem exists_spatialCanonicalWitness_of_bounds {g' : SmoothRiemannianM
     (A : SpatialCanonicalAlternative g' eps C2 x K.carrier)
     (hA : ∀ (cap : SpatialLocalCap g' eps x K.carrier)
       (depth : ∀ y ∈ cap.tube, 10000 / Real.sqrt (metricScalarAt g' x) ≤ metricDistance g' x y),
-      A = .cap cap depth → ∃ (v : N) (nk : SpatialNeck g' eps v), ∀ z, cap.tubeMap z = nk.map z) :
+      A = SpatialCanonicalAlternative.cap cap depth → ∃ (v : N) (nk : SpatialNeck g' eps v), ∀ z, cap.tubeMap z = nk.map z) :
     ∃ W : SpatialCanonicalWitness g' eps C1 C2 x, W.capTubeHasNeckChart eps ∧ W.domain = K :=
   ⟨{ Q_pos := hQ
      eps_pos := heps
@@ -658,7 +658,7 @@ private theorem exists_transported_witness_of_alternative
     (hA' : ∀ (cap : SpatialLocalCap g' (2 * alpha) (F x) (F '' W.domain.carrier))
       (depth : ∀ y ∈ cap.tube,
         10000 / Real.sqrt (metricScalarAt g' (F x)) ≤ metricDistance g' (F x) y),
-      A' = .cap cap depth →
+      A' = SpatialCanonicalAlternative.cap cap depth →
         ∃ (v : N) (nk : SpatialNeck g' (2 * alpha) v), ∀ z, cap.tubeMap z = nk.map z) :
     ∃ W' : SpatialCanonicalWitness g' (2 * alpha) (2 * C1) C2' (F x),
       W'.capTubeHasNeckChart (2 * alpha) ∧ W'.domain.carrier = F '' W.domain.carrier := by
@@ -725,10 +725,10 @@ private theorem transport_neck_alternative {g : SmoothRiemannianMetric ThreeSpac
       ∀ (cap : SpatialLocalCap g' (2 * alpha) (F x) (F '' D))
         (depth : ∀ y ∈ cap.tube,
           10000 / Real.sqrt (metricScalarAt g' (F x)) ≤ metricDistance g' (F x) y),
-        A' ≠ .cap cap depth := by
+        A' ≠ SpatialCanonicalAlternative.cap cap depth := by
   have hc : IsCompact (F '' D) :=
     hD.image_of_continuousOn (F.contMDiffOn_toFun.continuousOn.mono hDF)
-  refine ⟨.neck { neck := nk', region_eq := ?_, boundary_eq := ?_ }, fun _ _ h => by cases h⟩
+  refine ⟨SpatialCanonicalAlternative.neck { neck := nk', region_eq := ?_, boundary_eq := ?_ }, fun _ _ h => by cases h⟩
   · rw [hmap, partialDiffeomorph_image_trans]
     exact congrArg (fun s => F '' s) n.region_eq
   · rw [← Geometry.Neck.partialDiffeomorph_image_frontier_of_subset_source F hDF hD.isClosed hc.isClosed, hmap,
@@ -749,7 +749,7 @@ private theorem transport_cap_alternative {g : SmoothRiemannianMetric ThreeSpace
       ∀ (cap : SpatialLocalCap g' (2 * alpha) (F x) (F '' D))
         (depth : ∀ y ∈ cap.tube,
           10000 / Real.sqrt (metricScalarAt g' (F x)) ≤ metricDistance g' (F x) y),
-        A' = .cap cap depth →
+        A' = SpatialCanonicalAlternative.cap cap depth →
           ∃ (v : N) (nk : SpatialNeck g' (2 * alpha) v), ∀ z, cap.tubeMap z = nk.map z := by
   obtain ⟨v, nk, hz⟩ := hnk
   have hvtube : v ∈ c.tube := by
@@ -761,7 +761,7 @@ private theorem transport_cap_alternative {g : SmoothRiemannianMetric ThreeSpace
   obtain ⟨nk', hmap⟩ := hnecktr v hvD nk
   let chain := Geometry.Neck.SpatialLocalCap.singleNeckChain c F nk hz nk' hmap
   let L' := c.pushforward F hDF hD chain
-  refine ⟨.cap L' hdepth, ?_⟩
+  refine ⟨SpatialCanonicalAlternative.cap L' hdepth, ?_⟩
   intro cap depth h
   cases h
   refine ⟨F v, nk', fun z => ?_⟩

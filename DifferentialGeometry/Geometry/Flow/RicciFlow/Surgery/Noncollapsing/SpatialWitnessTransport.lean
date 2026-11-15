@@ -35,9 +35,9 @@ theorem metricScalarAt_eq_of_heq {P Q : OrientedThreeStage.{u}}
 private theorem overlap_spatialWitness_transport {P Q : OrientedThreeStage.{u}}
     (h : P = Q) {g : P.Metric} {g' : Q.Metric} (hg : HEq g g')
     {x : P.Carrier} {y : Q.Carrier} (hx : HEq x y)
-    {ε C1 C2 : ℝ} (W : SpatialCanonicalWitness g ε C1 C2 x)
+    {ε C1 C2 : ℝ} (W : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 x)
     (hW : W.capTubeHasNeckChart ε) :
-    ∃ W' : SpatialCanonicalWitness g' ε C1 C2 y,
+    ∃ W' : Geometry.Neck.SpatialCanonicalWitness g' ε C1 C2 y,
       W'.capTubeHasNeckChart ε ∧ HEq W' W := by
   cases h
   cases eq_of_heq hg

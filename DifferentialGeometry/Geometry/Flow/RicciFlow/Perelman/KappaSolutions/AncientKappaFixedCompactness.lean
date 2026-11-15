@@ -27,41 +27,41 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 def ancientPointedFlowSeq
-    (X : ℕ → PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval) :
-    PointedFlowSeq.{u, 0, 0} (I := ThreeSpaceModel) where
+    (X : ℕ → PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval) :
+    PointedFlowSeq.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) where
   D := ancientTimeInterval
   term := X
 
 def ancientFlowSequence
-    (X : ℕ → PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval) :
+    (X : ℕ → PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval) :
     FlowSequence.{u} where
   interval := fun _ => ancientTimeInterval
   term := X
 
 @[simp] theorem ancientFlowSequence_atTime_zero
-    (X : ℕ → PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval) :
-    (ancientFlowSequence X).atTime 0 = (ancientPointedFlowSeq X).atTime (I := ThreeSpaceModel) 0 :=
+    (X : ℕ → PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval) :
+    (ancientFlowSequence X).atTime 0 = (ancientPointedFlowSeq X).atTime (I := Topology.Manifold.ThreeSpaceModel) 0 :=
   rfl
 
 theorem exists_ancientKappa_fixed_kappa_compactness {kappa : ℝ}
-    (X : ℕ → PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval)
-    (hX : ∀ i, IsAncientKappaSolution (I := ThreeSpaceModel) kappa (X i))
-    (hbase : ∀ i, PointedFlowScalarAtBase (I := ThreeSpaceModel) (X i) 1) :
-    ∃ (L : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval) (phi : ℕ → ℕ),
+    (X : ℕ → PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval)
+    (hX : ∀ i, IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa (X i))
+    (hbase : ∀ i, PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) (X i) 1) :
+    ∃ (L : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval) (phi : ℕ → ℕ),
       StrictMono phi ∧
-      ∃ Phi : PointedCGHMaps (I := ThreeSpaceModel) (ancientPointedFlowSeq X)
-        (L.atTime (I := ThreeSpaceModel) 0) phi,
-        IsAncientKappaSolution (I := ThreeSpaceModel) kappa L ∧
-        PointedFlowScalarAtBase (I := ThreeSpaceModel) L 1 ∧
-        KLim (I := ThreeSpaceModel) kappa L ∧
+      ∃ Phi : PointedCGHMaps (I := Topology.Manifold.ThreeSpaceModel) (ancientPointedFlowSeq X)
+        (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0) phi,
+        IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa L ∧
+        PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) L 1 ∧
+        KLim (I := Topology.Manifold.ThreeSpaceModel) kappa L ∧
         (∀ t : ℝ, t ≤ 0 →
-          ∃ C : MetricConvergenceData (I := ThreeSpaceModel)
+          ∃ C : MetricConvergenceData (I := Topology.Manifold.ThreeSpaceModel)
             (Phi.atTime (X := ancientPointedFlowSeq X) (L := L) t),
             ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData
-              (I := ThreeSpaceModel) (Phi.atTime (X := ancientPointedFlowSeq X) (L := L) t) k) ∧
+              (I := Topology.Manifold.ThreeSpaceModel) (Phi.atTime (X := ancientPointedFlowSeq X) (L := L) t) k) ∧
         (∀ a b : ℝ, a ≤ b → b ≤ 0 → ∀ K : Set L.M, IsCompact K →
           ∀ order : ℕ, ∀ ε : ℝ, 0 < ε → ∀ᶠ i in atTop,
-            Nonempty (MetricComparisonOn
+            Nonempty (Geometry.Metric.Comparison.MetricComparisonOn
               (fun t => L.S.base.metric t) (fun t => (X (phi i)).S.base.metric t)
               (Phi.map i) K (Icc a b) order ε)) := by
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
@@ -71,14 +71,14 @@ theorem exists_ancientKappa_fixed_kappa_compactness {kappa : ℝ}
   exact ⟨L, phi, hphi, Phi, hanc, hbaseL, hKL, hconv, hcmp⟩
 
 theorem exists_ancientKappa_fixed_kappa_convergesOn {kappa : ℝ}
-    (X : ℕ → PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval)
-    (hX : ∀ i, IsAncientKappaSolution (I := ThreeSpaceModel) kappa (X i))
-    (hbase : ∀ i, PointedFlowScalarAtBase (I := ThreeSpaceModel) (X i) 1) :
-    ∃ (L : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval) (f : ℕ → ℕ),
-      StrictMono f ∧ IsAncientKappaSolution (I := ThreeSpaceModel) kappa L ∧
-        PointedFlowScalarAtBase (I := ThreeSpaceModel) L 1 ∧
-        ∃ F : PointedRiemannianConvergenceMaps (I := ThreeSpaceModel) ((ancientFlowSequence X).atTime 0)
-          (L.atTime (I := ThreeSpaceModel) 0) f, ConvergesOn F L.S := by
+    (X : ℕ → PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval)
+    (hX : ∀ i, IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa (X i))
+    (hbase : ∀ i, PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) (X i) 1) :
+    ∃ (L : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval) (f : ℕ → ℕ),
+      StrictMono f ∧ IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa L ∧
+        PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) L 1 ∧
+        ∃ F : PointedRiemannianConvergenceMaps (I := Topology.Manifold.ThreeSpaceModel) ((ancientFlowSequence X).atTime 0)
+          (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0) f, ConvergesOn F L.S := by
   obtain ⟨L, phi, hphi, Phi, hanc, hbaseL, _, _, hcmp⟩ :=
     exists_ancientKappa_fixed_kappa_compactness X hX hbase
   refine ⟨L, phi, hphi, hanc, hbaseL,
@@ -94,33 +94,33 @@ theorem exists_ancientKappa_fixed_kappa_convergesOn {kappa : ℝ}
 
 theorem ancientKappa_fixed_kappa_compactness_of_capture {kappa : ℝ}
     (_hkappa : 0 < kappa)
-    (X : ℕ → PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval)
-    (hX : ∀ i, IsAncientKappaSolution (I := ThreeSpaceModel) kappa (X i))
-    (hbase : ∀ i, PointedFlowScalarAtBase (I := ThreeSpaceModel) (X i) 1)
-    (hcapture : ∀ (L : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval)
-      (f : ℕ → ℕ) (F : PointedRiemannianConvergenceMaps (I := ThreeSpaceModel)
-        ((ancientFlowSequence X).atTime 0) (L.atTime (I := ThreeSpaceModel) 0) f),
-      IsAncientKappaSolution (I := ThreeSpaceModel) kappa L → ConvergesOn F L.S →
+    (X : ℕ → PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval)
+    (hX : ∀ i, IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa (X i))
+    (hbase : ∀ i, PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) (X i) 1)
+    (hcapture : ∀ (L : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval)
+      (f : ℕ → ℕ) (F : PointedRiemannianConvergenceMaps (I := Topology.Manifold.ThreeSpaceModel)
+        ((ancientFlowSequence X).atTime 0) (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0) f),
+      IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa L → ConvergesOn F L.S →
         MetricSourceCapture F) :
-    ∃ (L : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval) (f : ℕ → ℕ),
-      StrictMono f ∧ IsAncientKappaSolution (I := ThreeSpaceModel) kappa L ∧
-        PointedFlowScalarAtBase (I := ThreeSpaceModel) L 1 ∧
-        ∃ F : PointedRiemannianConvergenceMaps (I := ThreeSpaceModel) ((ancientFlowSequence X).atTime 0)
-          (L.atTime (I := ThreeSpaceModel) 0) f, MetricSourceCapture F ∧ ConvergesOn F L.S := by
+    ∃ (L : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval) (f : ℕ → ℕ),
+      StrictMono f ∧ IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa L ∧
+        PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) L 1 ∧
+        ∃ F : PointedRiemannianConvergenceMaps (I := Topology.Manifold.ThreeSpaceModel) ((ancientFlowSequence X).atTime 0)
+          (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0) f, MetricSourceCapture F ∧ ConvergesOn F L.S := by
   obtain ⟨L, f, hf, hanc, hbaseL, F, hconv⟩ :=
     exists_ancientKappa_fixed_kappa_convergesOn X hX hbase
   exact ⟨L, f, hf, hanc, hbaseL, F, hcapture L f F hanc hconv, hconv⟩
 
 private theorem chapter25_fixed_kappa_compactness_slot {kappa : ℝ} (hkappa : 0 < kappa)
-    (X : ℕ → PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
+    (X : ℕ → PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
     (hX : ∀ i, IsAncientKappaSolution kappa (X i))
     (hbase : ∀ i, PointedFlowScalarAtBase (X i) 1)
-    (hcapture : ∀ (L : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval)
-      (f : ℕ → ℕ) (F : PointedRiemannianConvergenceMaps (I := ThreeSpaceModel)
-        ((ancientFlowSequence X).atTime 0) (L.atTime (I := ThreeSpaceModel) 0) f),
-      IsAncientKappaSolution (I := ThreeSpaceModel) kappa L → ConvergesOn F L.S →
+    (hcapture : ∀ (L : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval)
+      (f : ℕ → ℕ) (F : PointedRiemannianConvergenceMaps (I := Topology.Manifold.ThreeSpaceModel)
+        ((ancientFlowSequence X).atTime 0) (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0) f),
+      IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa L → ConvergesOn F L.S →
         MetricSourceCapture F) :
-    ∃ (L : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
+    ∃ (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
       (f : ℕ → ℕ), StrictMono f ∧ IsAncientKappaSolution kappa L ∧
         PointedFlowScalarAtBase L 1 ∧
         ∃ F : PointedRiemannianConvergenceMaps

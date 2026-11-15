@@ -106,7 +106,7 @@ open Filter
 open scoped NNReal _root_.Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
 variable {K K' : ObservedHistory.{u}} {a : Icc (0 : ℝ) K'.horizon}
 

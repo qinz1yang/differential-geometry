@@ -20,15 +20,15 @@ universe u
 theorem exists_cap_filling_at_crossed_cut_neck_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
         (epsc C1 C2 t : ℝ) (x p : M)
         (witness : CanonicalWitness S epsc C1 C2 x t), witness.capTubeHasNeckChart eps →
         ∀ (cap : LocalCap S epsc x t witness.domain.carrier)
           (depth : ∀ z ∈ cap.tube,
-            10000 / Real.sqrt (S.scalar t x) ≤ metricDistance (S.base.metric t) x z),
+            10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x z),
           witness.alternative = CanonicalAlternative.cap cap depth →
-          ∀ (nk : SpatialNeck (S.base.metric t) eps p) (u v : Sphere 2) (a level : ℝ),
+          ∀ (nk : Geometry.Neck.SpatialNeck (S.base.metric t) eps p) (u v : Sphere 2) (a level : ℝ),
             |a| ≤ 1 → nk.map (u, a) = cap.tubeMap (v, 0) → |level| ≤ 1 →
             ∀ W R : Set M, closure (interior W) = W → IsPreconnected (interior W) → IsClosed R →
               frontier W = range (fun z : Sphere 2 => nk.map (z, level)) ∪ R →

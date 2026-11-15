@@ -83,16 +83,16 @@ theorem exists_component_poincareStandard_tolerance_of_spatial_neighborhoods :
       ∀ c : ConnectedComponents P.Carrier,
       (∀ (t : ℝ), t ∈ Ioo a s →
         ∀ x : (P.toClosedOrientedManifold.component c).Carrier, q < G.flow.scalar t x.val →
-        ¬ Nonempty (SpatialNeck ((G.flow.base.metric t).restrictOpen (P.componentOpen c)) eps x) →
-        Nonempty (PositiveComponent (M := (P.toClosedOrientedManifold.component c).Carrier) univ) ∨
+        ¬ Nonempty (Geometry.Neck.SpatialNeck ((G.flow.base.metric t).restrictOpen (P.componentOpen c)) eps x) →
+        Nonempty (Geometry.Neck.PositiveComponent (M := (P.toClosedOrientedManifold.component c).Carrier) univ) ∨
         admitsConstantPositiveSectionalCurvature (I := ThreeModel)
           (M := (P.toClosedOrientedManifold.component c).Carrier) ∨
-        ∃ (K : CompactDomain (P.toClosedOrientedManifold.component c).Carrier)
+        ∃ (K : Geometry.Neck.CompactDomain (P.toClosedOrientedManifold.component c).Carrier)
           (v : (P.toClosedOrientedManifold.component c).Carrier)
-          (nk : SpatialNeck ((G.flow.base.metric t).restrictOpen (P.componentOpen c)) eps v)
+          (nk : Geometry.Neck.SpatialNeck ((G.flow.base.metric t).restrictOpen (P.componentOpen c)) eps v)
           (level : ℝ),
           0 < metricScalarAt ((G.flow.base.metric t).restrictOpen (P.componentOpen c)) x ∧
-          Nonempty (CapCore K.carrier) ∧ |level| ≤ 4 ∧
+          Nonempty (Geometry.Neck.CapCore K.carrier) ∧ |level| ≤ 4 ∧
           frontier K.carrier = range (fun z : Sphere 2 => nk.map (z, level)) ∧
           riemannianBallOf ((G.flow.base.metric t).restrictOpen (P.componentOpen c)) x
             (1000 / Real.sqrt (metricScalarAt ((G.flow.base.metric t).restrictOpen

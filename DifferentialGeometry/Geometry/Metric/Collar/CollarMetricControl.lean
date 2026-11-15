@@ -20,30 +20,30 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem collar_pathELength_bounds (C : Neck.CylinderReference)
-    (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M) (F : PartialDiffeomorph Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)
-    {U : Set Cylinder} {times : Set ℝ} {order : ℕ} {eps : ℝ}
-    {h : ℝ → SmoothRiemannianMetric Neck.CylinderModel Cylinder}
-    (cmp : MetricComparisonOn h g F U times order eps) (hmetric : h 0 = C.metric 0)
+    (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (F : PartialDiffeomorph Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Neck.Cylinder M ∞)
+    {U : Set Neck.Cylinder} {times : Set ℝ} {order : ℕ} {eps : ℝ}
+    {h : ℝ → SmoothRiemannianMetric Neck.CylinderModel Neck.Cylinder}
+    (cmp : Comparison.MetricComparisonOn h g F U times order eps) (hmetric : h 0 = C.metric 0)
     (heps : 0 ≤ eps) (hzero : 0 ∈ times)
-    (hsource : U ⊆ F.source) {gamma : ℝ → Cylinder} {a b : ℝ}
+    (hsource : U ⊆ F.source) {gamma : ℝ → Neck.Cylinder} {a b : ℝ}
     (hgamma : ContMDiffOn 𝓘(ℝ, ℝ) Neck.CylinderModel 1 gamma (Icc a b))
     (hU : ∀ s ∈ Icc a b, gamma s ∈ U) :
     ENNReal.ofReal (Real.sqrt (1 - eps)) * metricPathELength (C.metric 0) gamma a b ≤
-        metricPathELength (g 0) ((F : Cylinder → M) ∘ gamma) a b ∧
-      metricPathELength (g 0) ((F : Cylinder → M) ∘ gamma) a b ≤
+        metricPathELength (g 0) ((F : Neck.Cylinder → M) ∘ gamma) a b ∧
+      metricPathELength (g 0) ((F : Neck.Cylinder → M) ∘ gamma) a b ≤
         ENNReal.ofReal (Real.sqrt (1 + eps)) * metricPathELength (C.metric 0) gamma a b := by
-  have hFd : ∀ s ∈ Ioo a b, MDifferentiableAt Neck.CylinderModel ThreeSpaceModel F (gamma s) := by
+  have hFd : ∀ s ∈ Ioo a b, MDifferentiableAt Neck.CylinderModel Topology.Manifold.ThreeSpaceModel F (gamma s) := by
     intro s hs
     exact (F.contMDiffOn_toFun.contMDiffAt
       (F.open_source.mem_nhds (hsource (hU s ⟨hs.1.le, hs.2.le⟩)))).mdifferentiableAt
         (by simp : (∞ : WithTop ℕ∞) ≠ 0)
   constructor
-  · apply Comparison.metricPathELength_map_ge (C.metric 0) (g 0) (F : Cylinder → M)
+  · apply Comparison.metricPathELength_map_ge (C.metric 0) (g 0) (F : Neck.Cylinder → M)
       (Real.sqrt_nonneg _) hgamma hFd
     intro s hs v
     by_cases hle : eps ≤ 1
@@ -54,8 +54,8 @@ theorem collar_pathELength_bounds (C : Neck.CylinderReference)
       rw [Real.sqrt_eq_zero_of_nonpos hnonpos]
       simpa only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, zero_mul] using
         DifferentialGeometry.metric_inner_self_nonneg (g 0) (F (gamma s))
-          (mfderiv Neck.CylinderModel ThreeSpaceModel F (gamma s) v)
-  · apply Comparison.metricPathELength_map_le (C.metric 0) (g 0) (F : Cylinder → M)
+          (mfderiv Neck.CylinderModel Topology.Manifold.ThreeSpaceModel F (gamma s) v)
+  · apply Comparison.metricPathELength_map_le (C.metric 0) (g 0) (F : Neck.Cylinder → M)
       (Real.sqrt_nonneg _) hgamma hFd
     intro s hs v
     rw [Real.sq_sqrt (by linarith : 0 ≤ 1 + eps)]

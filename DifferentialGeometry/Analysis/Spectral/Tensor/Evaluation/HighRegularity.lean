@@ -28,7 +28,7 @@ theorem summable_eigenBilinScalar_sq_mul_tensorSobolevWeight_inv
     (g : SmoothRiemannianMetric I M) (a : ℕ)
     (ha : 2 * Module.finrank ℝ E + 4 + (weylSobolevExp (E := E) + 1) ≤ a)
     (x : M) (v w : TangentSpace I x) :
-    Summable (fun i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0
+    Summable (fun i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0
       2 =>
       tensorSobolevWeight (I := I) (M := M) i (a : ℝ) *
         (eigenBilinScalar (I := I) g x v w i *
@@ -42,7 +42,7 @@ theorem summable_eigenBilinScalar_sq_mul_tensorSobolevWeight_inv
     rw [hsW_def]
     push_cast
     linarith
-  have hweyl : Summable (fun i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I)
+  have hweyl : Summable (fun i : Parabolic.TensorSpectral.TensorEigenIdx (I := I)
     (M := M) g 0 2 =>
       tensorSobolevWeight (I := I) (M := M) i (-(sW : ℝ))) :=
     tensorEigen_summable_negpow (I := I) (M := M) g (sW : ℝ) hsW_gt
@@ -123,7 +123,7 @@ theorem hasSum_tensorL2Coeff_mul_eigenBilinScalar_of_sobolev
     (ha : 2 * Module.finrank ℝ E + 4 + (weylSobolevExp (E := E) + 1) ≤ a)
     (T : SmoothCcTensor g 0 2) (x : M) (v w : TangentSpace I x) :
     HasSum
-      (fun i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 =>
+      (fun i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 =>
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2)
             (SmoothCcTensor.toL2 T) i *
@@ -131,9 +131,9 @@ theorem hasSum_tensorL2Coeff_mul_eigenBilinScalar_of_sobolev
       (ccTensorBilinSymm (I := I) g T x v w) := by
   classical
   let hc := tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2
-  let c : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
+  let c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
     fun i => tensorL2Coeff (I := I) (M := M) hc (SmoothCcTensor.toL2 T) i
-  let e : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
+  let e : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
     fun i => eigenBilinScalar (I := I) g x v w i
   let wrep : TensorHs (I := I) (M := M) g 0 2 (a : ℝ) :=
     { coeff := fun i => e i *

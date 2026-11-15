@@ -167,12 +167,12 @@ private theorem own_threshold_gradient_of_same_metric
     {P Q : OrientedThreeStage.{u}} (hP : P = Q)
     {g : P.Metric} {g' : Q.Metric} (hg : HEq g g')
     {x : P.Carrier} {y : Q.Carrier} (hx : HEq x y) {Cgrad : ℝ≥0}
-    (hgrad : ∀ v : TangentSpace ThreeSpaceModel y,
-      |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g') y v)| ≤
+    (hgrad : ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
+      |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g') y v)| ≤
         Cgrad * metricScalarAt g' y * Real.sqrt (metricScalarAt g' y) *
           Real.sqrt (g'.inner y v v)) :
-    ∀ v : TangentSpace ThreeSpaceModel x,
-      |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g) x v)| ≤
+    ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x,
+      |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g) x v)| ≤
         Cgrad * metricScalarAt g x * Real.sqrt (metricScalarAt g x) *
           Real.sqrt (g.inner x v v) := by
   cases hP
@@ -203,8 +203,8 @@ theorem PreparedSpatialStepRetention.own_threshold_native_certificates
         |derivWithin (fun v => metricScalarAt
           (K.toHistory.stageMetric (K.toHistory.activeStage t) v) y) (Iic (t : ℝ)) t| ≤
           C.Ctime * metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage t) t) y ^ 2) ∧
-      ∀ v : TangentSpace ThreeSpaceModel y,
-        |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ)
+      ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
+        |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ)
           (metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage t) t)) y v)| ≤
         C.Cgrad * metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage t) t) y *
           Real.sqrt (metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage t) t) y) *
@@ -262,8 +262,8 @@ theorem PreparedSpatialStepRetention.time_derivative_gradient_on_old_native_tail
     (R.history.time j < s →
       |derivWithin (fun v => metricScalarAt (R.history.toHistory.stageMetric j v) y)
         (Iic s) s| ≤ C.Ctime * metricScalarAt (R.history.toHistory.stageMetric j s) y ^ 2) ∧
-    ∀ v : TangentSpace ThreeSpaceModel y,
-      |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ)
+    ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
+      |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ)
         (metricScalarAt (R.history.toHistory.stageMetric j s)) y v)| ≤
       C.Cgrad * metricScalarAt (R.history.toHistory.stageMetric j s) y *
         Real.sqrt (metricScalarAt (R.history.toHistory.stageMetric j s) y) *

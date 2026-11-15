@@ -23,7 +23,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -99,18 +99,18 @@ theorem exists_roundSphere_path_length_bound :
       rw [two_mul, ENNReal.ofReal_add (le_max_right _ _) (le_max_right _ _)]
     _ < _ := (ENNReal.ofReal_lt_ofReal_iff (by positivity)).2 (by linarith)
 
-omit [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] in
+omit [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] in
 theorem exists_transverse_shortcuts_uniform_in_manifold :
     ∃ D : ℝ, 0 < D ∧ ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold ThreeSpaceModel ∞ M], ∀ (C : CylinderReference) (h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder)
-      (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M)
-      (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
+      [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M], ∀ (C : CylinderReference) (h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder)
+      (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
+      (F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞)
       (U : Set Cylinder) (times : Set ℝ) (order : ℕ) (eps z : ℝ),
-      MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 →
+      Comparison.MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 →
       0 ≤ eps → eps ≤ 1 → 0 ∈ times → U ⊆ F.source →
       (∀ y : Sphere 2, (y, z) ∈ U) → ∀ x y : Sphere 2,
       ∃ gamma : ℝ → M, gamma 0 = F (x, z) ∧ gamma 1 = F (y, z) ∧
-        ContMDiffOn 𝓘(ℝ, ℝ) ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) ∧
+        ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) ∧
         (∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ F '' (univ ×ˢ ({z} : Set ℝ))) ∧
         metricPathELength (g 0) gamma 0 1 ≤ ENNReal.ofReal D := by
   obtain ⟨B, hB, hpaths⟩ := exists_roundSphere_path_length_bound
@@ -148,18 +148,18 @@ open DifferentialGeometry.Geometry.Neck
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
 
 theorem exists_uniform_transverse_shortcuts :
     ∃ D : ℝ, 0 < D ∧ ∀ (C : CylinderReference) (h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder)
-      (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M)
-      (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
+      (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
+      (F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞)
       (U : Set Cylinder) (times : Set ℝ) (order : ℕ) (eps z : ℝ),
-      MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 →
+      Comparison.MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 →
       0 ≤ eps → eps ≤ 1 → 0 ∈ times → U ⊆ F.source →
       (∀ y : Sphere 2, (y, z) ∈ U) → ∀ x y : Sphere 2,
       ∃ gamma : ℝ → M, gamma 0 = F (x, z) ∧ gamma 1 = F (y, z) ∧
-        ContMDiffOn 𝓘(ℝ, ℝ) ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) ∧
+        ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) ∧
         (∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ F '' (univ ×ˢ ({z} : Set ℝ))) ∧
         metricPathELength (g 0) gamma 0 1 ≤ ENNReal.ofReal D := by
   obtain ⟨D, hD, hshortcuts⟩ :=

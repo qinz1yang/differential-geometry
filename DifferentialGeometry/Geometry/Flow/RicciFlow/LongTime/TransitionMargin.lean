@@ -46,10 +46,10 @@ theorem htrans (Γ : ClosedBirthConstants) {P : OrientedThreeStage.{u}} {g : P.M
         ∀ D : (H.event i).BufferedFootprintData p' q Γ.epsilon
           (max (p6FineC.{u} Γ.epsilon) 9 + Real.sqrt (p6FineC.{u} Γ.epsilon))
           (1200 * p6FineC.{u} Γ.epsilon) (htransM.{u} Γ.epsilon) kk,
-        (¬ ∃ W : SpatialCanonicalWitness (H.event i).outputMetric Γ.epsilon
+        (¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.event i).outputMetric Γ.epsilon
             (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ) (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) q,
           W.capTubeHasNeckChart Γ.epsilon) →
-        ∃ᶠ n in atTop, ¬ ∃ W : SpatialCanonicalWitness
+        ∃ᶠ n in atTop, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness
           ((H.event i).incoming.flow.base.metric (D.v n)) (p6FineEta Γ.epsilon)
           (p6FineC.{u} Γ.epsilon) (p6FineC.{u} Γ.epsilon) p',
           W.capTubeHasNeckChart (p6FineEta Γ.epsilon) :=

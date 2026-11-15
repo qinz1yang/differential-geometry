@@ -32,7 +32,7 @@ theorem canonical_strict_of_slabs {K : RetainedCoreHistory.{u}} {ε C1s C2s qs :
     (hbirth : K.time (K.toHistory.activeStage t) < (t : ℝ)) :
     ∀ x : (K.toHistory.stageAt t).Carrier,
       qs < metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage t) t) x →
-      ∃ W : SpatialCanonicalWitness
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness
         (K.toHistory.stageMetric (K.toHistory.activeStage t) t) ε C1s C2s x,
         W.capTubeHasNeckChart ε := by
   have hdom := K.toHistory.activeStage_mem t
@@ -61,17 +61,17 @@ theorem canonical_native_overlap {A : ObservedHistory.{u}} {K : RetainedCoreHist
     (hBirth : K.time (K.toHistory.activeStage tK) = (tK : ℝ) → K.toHistory.activeStage tK ≠ 0 →
       ∀ y : (K.toHistory.stageAt tK).Carrier,
       Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage tK)) y →
-      ∃ W : SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage tK))
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage tK))
         ε Cbirth (max Cbirth Cgrad) y, W.capTubeHasNeckChart ε)
     (hStrict : K.time (K.toHistory.activeStage tK) < (tK : ℝ) →
       ∀ y : (K.toHistory.stageAt tK).Carrier,
       qs < metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage tK) tK) y →
-      ∃ W : SpatialCanonicalWitness
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness
         (K.toHistory.stageMetric (K.toHistory.activeStage tK) tK) ε C1s C2s y,
         W.capTubeHasNeckChart ε) :
     ∀ x : (A.stageAt tA).Carrier,
       Qall < metricScalarAt (A.stageMetric (A.activeStage tA) tA) x →
-      ∃ W : SpatialCanonicalWitness (A.stageMetric (A.activeStage tA) tA)
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness (A.stageMetric (A.activeStage tA) tA)
         ε (max C1s Cbirth) (max C2s (max Cbirth Cgrad)) x, W.capTubeHasNeckChart ε := by
   have hBirthAll : Qbirth ≤ Qall := by
     rw [hQall]
@@ -117,13 +117,13 @@ theorem closed_of_native_overlap (J K : RetainedCoreHistory.{u}) (b : ℝ)
       K.time (K.toHistory.activeStage tK) = (tK : ℝ) → K.toHistory.activeStage tK ≠ 0 →
       ∀ y : (K.toHistory.stageAt tK).Carrier,
         Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage tK)) y →
-        ∃ W : SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage tK))
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage tK))
           ε Cbirth (max Cbirth Cgrad) y, W.capTubeHasNeckChart ε)
     (hStrict : ∀ tK : Icc (0 : ℝ) K.horizon, (tK : ℝ) < K.horizon →
       K.time (K.toHistory.activeStage tK) < (tK : ℝ) →
       ∀ y : (K.toHistory.stageAt tK).Carrier,
         qs < metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage tK) tK) y →
-        ∃ W : SpatialCanonicalWitness
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness
           (K.toHistory.stageMetric (K.toHistory.activeStage tK) tK) ε C1s C2s y,
           W.capTubeHasNeckChart ε)
     (hshift : ∀ T : Icc (0 : ℝ) J.horizon, (T : ℝ) < J.horizon →
@@ -137,7 +137,7 @@ theorem closed_of_native_overlap (J K : RetainedCoreHistory.{u}) (b : ℝ)
         ∀ x : ((J.restrict T).toHistory.stageAt t).Carrier,
           Qall < metricScalarAt
             ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t) t) x →
-          ∃ W : SpatialCanonicalWitness
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness
             ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t) t)
             ε (max C1s Cbirth) (max C2s (max Cbirth Cgrad)) x,
             W.capTubeHasNeckChart ε := by
@@ -154,7 +154,7 @@ theorem closed_of_native_slabs (J K : RetainedCoreHistory.{u}) (b : ℝ)
       K.time (K.toHistory.activeStage tK) = (tK : ℝ) → K.toHistory.activeStage tK ≠ 0 →
       ∀ y : (K.toHistory.stageAt tK).Carrier,
         Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage tK)) y →
-        ∃ W : SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage tK))
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage tK))
           ε Cbirth (max Cbirth Cgrad) y, W.capTubeHasNeckChart ε)
     (hev : ∀ j : Fin K.eventCount,
       (K.toHistory.event j).incoming.SpatiallyCanonicalBefore ε C1s C2s qs (K.time j.succ))
@@ -172,7 +172,7 @@ theorem closed_of_native_slabs (J K : RetainedCoreHistory.{u}) (b : ℝ)
         ∀ x : ((J.restrict T).toHistory.stageAt t).Carrier,
           Qall < metricScalarAt
             ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t) t) x →
-          ∃ W : SpatialCanonicalWitness
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness
             ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t) t)
             ε (max C1s Cbirth) (max C2s (max Cbirth Cgrad)) x,
             W.capTubeHasNeckChart ε :=

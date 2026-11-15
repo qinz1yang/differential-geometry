@@ -28,8 +28,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
 
 theorem WindowedModelWitness.source_closedBall_compact_secLower
     {eps kappa R r K : ℝ} {x : M} {t : ℝ}
@@ -83,8 +83,8 @@ theorem exists_source_closedBall_compact_secLower_tolerance
     {r eta K : ℝ} (hr : 0 ≤ r) (heta : 0 < eta) (hK : 0 ≤ K) :
     ∃ delta : ℝ, 0 < delta ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-        (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
         (eps kappa : ℝ) (x : M) (t : ℝ) (W : WindowedModelWitness eps kappa S x t),
         eps ≤ delta →
         (∀ y ∈ riemannianClosedBallOf (W.model.S.base.metric 0)
@@ -145,8 +145,8 @@ theorem exists_uniform_source_closedBall_compact_secLower_tolerance
     {r eta : ℝ} (hr : 0 ≤ r) (heta : 0 < eta) :
     ∃ delta : ℝ, 0 < delta ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-        (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
         (eps kappa : ℝ) (x : M) (t : ℝ) (W : WindowedModelWitness eps kappa S x t),
         eps ≤ delta →
         IsCompact (riemannianClosedBallOf
@@ -188,9 +188,9 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem exists_uniform_windowed_tolerances_for_growing_source_balls :
     ∃ delta : ℕ → ℝ, (∀ i, 0 < delta i) ∧ Tendsto delta atTop (𝓝 0) ∧
       ∀ (M : ℕ → Type u) [∀ i, TopologicalSpace (M i)]
-        [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold ThreeSpaceModel ∞ (M i)]
+        [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)]
         [∀ i, T2Space (M i)] (D : ℕ → RealTimeInterval)
-        (S : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := M i) (D i)) (kappa : ℝ)
+        (S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)) (kappa : ℝ)
         (x : ∀ i, M i) (t eps : ℕ → ℝ)
         (W : ∀ i, WindowedModelWitness (eps i) kappa (S i) (x i) (t i)),
         (∀ i, eps i ≤ delta i) → Tendsto eps atTop (𝓝 0) ∧

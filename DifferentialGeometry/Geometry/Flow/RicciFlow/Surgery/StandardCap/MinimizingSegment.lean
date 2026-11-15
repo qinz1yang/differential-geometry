@@ -21,8 +21,8 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 universe u
 
 private theorem not_mem_interior_of_minimizing_far_of_subset_ball
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-    (h : SmoothRiemannianMetric ThreeSpaceModel M) {r : ℝ} (hr : 0 < r)
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    (h : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) {r : ℝ} (hr : 0 < r)
     {K : Set M} {z x : M} (hball : K ⊆ riemannianBallOf h z (2 * r)) (hx : x ∈ K)
     {γ : ℝ → M} {a t b s : ℝ} (ht : t ∈ Icc a b) (hs : s ∈ Icc a b)
     (hmin : ∀ u ∈ Icc a b, ∀ v ∈ Icc a b,
@@ -46,9 +46,9 @@ private theorem not_mem_interior_of_minimizing_far_of_subset_ball
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem minimizing_endpoint_mem_of_spatial_cap
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-    [T2Space M] (h : SmoothRiemannianMetric ThreeSpaceModel M) {r eps : ℝ} (hr : 0 < r)
-    {p z x : M} (nk : SpatialNeck h eps p)
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    [T2Space M] (h : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) {r eps : ℝ} (hr : 0 < r)
+    {p z x : M} (nk : Geometry.Neck.SpatialNeck h eps p)
     (hscalar : |metricScalarAt h p - 1| ≤ eps)
     {K : Set M} (hfront : frontier K = range (fun q : Sphere 2 => nk.map (q,0)))
     (hball : K ⊆ riemannianBallOf h z (2 * r)) (hx : x ∈ interior K)
@@ -63,12 +63,12 @@ private theorem minimizing_endpoint_mem_of_spatial_cap
       ht ⟨le_rfl, ht.1.trans ht.2⟩ hmin hpoint (by
         rw [abs_of_nonneg (sub_nonneg.mpr ht.1)]
         exact hleft)
-  let _ : LocallyCompactSpace M := Manifold.locallyCompact_of_finiteDimensional (M := M) ThreeSpaceModel
+  let _ : LocallyCompactSpace M := Manifold.locallyCompact_of_finiteDimensional (M := M) Topology.Manifold.ThreeSpaceModel
   let _ : RegularSpace M := inferInstance
-  let _ : Bundle.RiemannianBundle (TangentSpace ThreeSpaceModel : M → Type _) := ⟨h.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle ThreeSpace (TangentSpace ThreeSpaceModel : M → Type _) :=
+  let _ : Bundle.RiemannianBundle (TangentSpace Topology.Manifold.ThreeSpaceModel : M → Type _) := ⟨h.toRiemannianMetric⟩
+  let _ : IsContinuousRiemannianBundle ThreeSpace (TangentSpace Topology.Manifold.ThreeSpaceModel : M → Type _) :=
     ⟨h.inner, h.contMDiff.continuous, fun _ _ _ => rfl⟩
-  let _ : EMetricSpace M := EMetricSpace.ofRiemannianMetric ThreeSpaceModel M
+  let _ : EMetricSpace M := EMetricSpace.ofRiemannianMetric Topology.Manifold.ThreeSpaceModel M
   have hroot : 9 / 10 < Real.sqrt (metricScalarAt h p) := by
     apply (Real.lt_sqrt (by norm_num : (0 : ℝ) ≤ 9 / 10)).mpr
     have hh := (abs_le.mp hscalar).1
@@ -104,18 +104,18 @@ theorem eventually_minimizing_segment_arm_lt_of_metric_cp_convergence
     (hr : transitionEnd + eps⁻¹ + 1 < r) (hfit : r + eps⁻¹ + 1 ≤ D)
     (hdepth : 2 * transitionEnd + 2000 < r / 2)
     (N : ℕ) (hN : ⌈eps⁻¹⌉₊ ≤ N)
-    (g : ℕ → SmoothRiemannianMetric ThreeSpaceModel (standardCapWindow D))
+    (g : ℕ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (standardCapWindow D))
     (hconv : MetricCPConvergenceOn {x : standardCapWindow D | ‖x.val‖ ≤ r + eps⁻¹} N g
       (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
       (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)))
     (P : ℕ → Type u) [∀ n, TopologicalSpace (P n)] [∀ n, ChartedSpace ThreeSpace (P n)]
-    [∀ n, IsManifold ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
-    (h : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (P n))
+    [∀ n, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
+    (h : ∀ n, SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (P n))
     (Φ : ∀ n, standardCapWindow D → P n)
-    (hΦ : ∀ n, IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ (Φ n)) (hinj : ∀ n, Function.Injective (Φ n))
-    (hmetric : ∀ n (x : standardCapWindow D) (v w : TangentSpace ThreeSpaceModel x),
+    (hΦ : ∀ n, IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ (Φ n)) (hinj : ∀ n, Function.Injective (Φ n))
+    (hmetric : ∀ n (x : standardCapWindow D) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
       (g n).inner x v w = (h n).inner (Φ n x)
-        (mfderiv ThreeSpaceModel ThreeSpaceModel (Φ n) x v) (mfderiv ThreeSpaceModel ThreeSpaceModel (Φ n) x w)) :
+        (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Φ n) x v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Φ n) x w)) :
     ∀ᶠ n in Filter.atTop, ∀ x : standardCapWindow D, ‖x.val‖ ≤ transitionEnd →
       ∀ (γ : ℝ → P n) (a t b : ℝ), t ∈ Icc a b →
         (∀ s ∈ Icc a b, ∀ v ∈ Icc a b,
@@ -142,19 +142,19 @@ theorem exists_minimizing_segment_left_arm_bound_of_endpoint_scalar_gt
         transitionEnd + eps⁻¹ + 1 < r → r + eps⁻¹ + 1 ≤ D →
         2 * transitionEnd + 2000 < r / 2 →
         ∀ N : ℕ, ⌈eps⁻¹⌉₊ ≤ N →
-        ∀ g : ℕ → SmoothRiemannianMetric ThreeSpaceModel (standardCapWindow D),
+        ∀ g : ℕ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (standardCapWindow D),
         MetricCPConvergenceOn {x : standardCapWindow D | ‖x.val‖ ≤ r + eps⁻¹} N g
           (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
           (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) →
         ∀ (P : ℕ → Type u) [∀ n, TopologicalSpace (P n)] [∀ n, ChartedSpace ThreeSpace (P n)]
-          [∀ n, IsManifold ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
-          (h : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (P n))
+          [∀ n, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
+          (h : ∀ n, SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (P n))
           (Φ : ∀ n, standardCapWindow D → P n),
-          (∀ n, IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ (Φ n)) →
+          (∀ n, IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ (Φ n)) →
           (∀ n, Function.Injective (Φ n)) →
-          (∀ n (x : standardCapWindow D) (v w : TangentSpace ThreeSpaceModel x),
+          (∀ n (x : standardCapWindow D) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
             (g n).inner x v w = (h n).inner (Φ n x)
-              (mfderiv ThreeSpaceModel ThreeSpaceModel (Φ n) x v) (mfderiv ThreeSpaceModel ThreeSpaceModel (Φ n) x w)) →
+              (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Φ n) x v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Φ n) x w)) →
           ∀ᶠ n in Filter.atTop, ∀ x : standardCapWindow D, ‖x.val‖ ≤ transitionEnd →
             ∀ (γ : ℝ → P n) (a t b : ℝ), t ∈ Icc a b →
               (∀ s ∈ Icc a b, ∀ v ∈ Icc a b,
@@ -162,7 +162,7 @@ theorem exists_minimizing_segment_left_arm_bound_of_endpoint_scalar_gt
               γ t = Φ n x → C < metricScalarAt (h n) (γ b) → t - a < 4 * r := by
   let _ : SigmaCompactSpace (standardCapWindow D) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel (standardCapWindow D).isOpen)
+      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel (standardCapWindow D).isOpen)
   obtain ⟨η, C, hη, hC, hscalar⟩ := exists_uniform_window_scalar_bounds_of_metric_close D r hRD
   refine ⟨C, hC, ?_⟩
   intro eps heps hsmall hr hfit hdepth N hN g hconv P _ _ _ _ h Φ hΦ hinj hmetric
@@ -218,18 +218,18 @@ theorem exists_uniform_scalar_normalized_minimizing_segment_arm_bound :
       transitionEnd + eps⁻¹ + 1 < r → r + eps⁻¹ + 1 ≤ D →
       2 * transitionEnd + 2000 < r / 2 →
       ∀ N : ℕ, ⌈eps⁻¹⌉₊ ≤ N →
-      ∀ g : ℕ → SmoothRiemannianMetric ThreeSpaceModel (standardCapWindow D),
+      ∀ g : ℕ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (standardCapWindow D),
       MetricCPConvergenceOn {x : standardCapWindow D | ‖x.val‖ ≤ r + eps⁻¹} N g
         (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
         (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) →
       ∀ (P : ℕ → Type u) [∀ n, TopologicalSpace (P n)] [∀ n, ChartedSpace ThreeSpace (P n)]
-        [∀ n, IsManifold ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
-        (h : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (P n)) (q : ℕ → ℝ),
+        [∀ n, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
+        (h : ∀ n, SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (P n)) (q : ℕ → ℝ),
       (∀ n, 0 < q n) → ∀ Φ : ∀ n, standardCapWindow D → P n,
-      (∀ n, IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ (Φ n)) → (∀ n, Function.Injective (Φ n)) →
-      (∀ n (x : standardCapWindow D) (v w : TangentSpace ThreeSpaceModel x),
+      (∀ n, IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ (Φ n)) → (∀ n, Function.Injective (Φ n)) →
+      (∀ n (x : standardCapWindow D) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
         (g n).inner x v w = q n * (h n).inner (Φ n x)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (Φ n) x v) (mfderiv ThreeSpaceModel ThreeSpaceModel (Φ n) x w)) →
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Φ n) x v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Φ n) x w)) →
       ∀ᶠ n in Filter.atTop, ∀ x : standardCapWindow D, ‖x.val‖ ≤ transitionEnd →
         ∀ (γ : ℝ → P n) (a t b : ℝ), t ∈ Icc a b →
           (∀ s ∈ Icc a b, ∀ v ∈ Icc a b,
@@ -331,18 +331,18 @@ theorem exists_uniform_scalar_normalized_left_arm_bound_of_endpoint_scalar_gt :
       transitionEnd + eps⁻¹ + 1 < r → r + eps⁻¹ + 1 ≤ D →
       2 * transitionEnd + 2000 < r / 2 →
       ∀ N : ℕ, ⌈eps⁻¹⌉₊ ≤ N →
-      ∀ g : ℕ → SmoothRiemannianMetric ThreeSpaceModel (standardCapWindow D),
+      ∀ g : ℕ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (standardCapWindow D),
       MetricCPConvergenceOn {x : standardCapWindow D | ‖x.val‖ ≤ r + eps⁻¹} N g
         (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
         (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) →
       ∀ (P : ℕ → Type u) [∀ n, TopologicalSpace (P n)] [∀ n, ChartedSpace ThreeSpace (P n)]
-        [∀ n, IsManifold ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
-        (h : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (P n)) (q : ℕ → ℝ),
+        [∀ n, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
+        (h : ∀ n, SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (P n)) (q : ℕ → ℝ),
       (∀ n, 0 < q n) → ∀ Φ : ∀ n, standardCapWindow D → P n,
-      (∀ n, IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ (Φ n)) → (∀ n, Function.Injective (Φ n)) →
-      (∀ n (x : standardCapWindow D) (v w : TangentSpace ThreeSpaceModel x),
+      (∀ n, IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ (Φ n)) → (∀ n, Function.Injective (Φ n)) →
+      (∀ n (x : standardCapWindow D) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
         (g n).inner x v w = q n * (h n).inner (Φ n x)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (Φ n) x v) (mfderiv ThreeSpaceModel ThreeSpaceModel (Φ n) x w)) →
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Φ n) x v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Φ n) x w)) →
       ∀ᶠ n in Filter.atTop, ∀ x : standardCapWindow D, ‖x.val‖ ≤ transitionEnd →
         ∀ (γ : ℝ → P n) (a t b : ℝ), t ∈ Icc a b →
           (∀ s ∈ Icc a b, ∀ v ∈ Icc a b,
@@ -449,18 +449,18 @@ theorem exists_uniform_scalar_normalized_left_arm_bound_of_endpoint_scalar_tends
       transitionEnd + eps⁻¹ + 1 < r → r + eps⁻¹ + 1 ≤ D →
       2 * transitionEnd + 2000 < r / 2 →
       ∀ N : ℕ, ⌈eps⁻¹⌉₊ ≤ N →
-      ∀ g : ℕ → SmoothRiemannianMetric ThreeSpaceModel (standardCapWindow D),
+      ∀ g : ℕ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (standardCapWindow D),
       MetricCPConvergenceOn {x : standardCapWindow D | ‖x.val‖ ≤ r + eps⁻¹} N g
         (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
         (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) →
       ∀ (P : ℕ → Type u) [∀ n, TopologicalSpace (P n)] [∀ n, ChartedSpace ThreeSpace (P n)]
-        [∀ n, IsManifold ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
-        (h : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (P n)) (q : ℕ → ℝ),
+        [∀ n, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
+        (h : ∀ n, SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (P n)) (q : ℕ → ℝ),
       (∀ n, 0 < q n) → ∀ Φ : ∀ n, standardCapWindow D → P n,
-      (∀ n, IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ (Φ n)) → (∀ n, Function.Injective (Φ n)) →
-      (∀ n (x : standardCapWindow D) (v w : TangentSpace ThreeSpaceModel x),
+      (∀ n, IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ (Φ n)) → (∀ n, Function.Injective (Φ n)) →
+      (∀ n (x : standardCapWindow D) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
         (g n).inner x v w = q n * (h n).inner (Φ n x)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (Φ n) x v) (mfderiv ThreeSpaceModel ThreeSpaceModel (Φ n) x w)) →
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Φ n) x v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Φ n) x w)) →
       ∀ u : ℕ → standardCapWindow D, (∀ᶠ n in atTop, ‖(u n).val‖ ≤ transitionEnd) →
       ∀ (γ : ∀ n, ℝ → P n) (ell : ℕ → ℝ) (rho t R : ℝ),
       Tendsto ell atTop (𝓝 rho) → t ∈ Ico 0 rho →
@@ -524,18 +524,18 @@ theorem eventually_minimizing_segment_cap_window_exclusion_of_scalar_blowup
     (hR : Tendsto R (comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho)) atTop) :
     ∀ᶠ t : Ico 0 rho in comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho),
       ∀ N : ℕ, ⌈eps⁻¹⌉₊ ≤ N →
-      ∀ g : ℕ → SmoothRiemannianMetric ThreeSpaceModel (standardCapWindow D),
+      ∀ g : ℕ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (standardCapWindow D),
       MetricCPConvergenceOn {x : standardCapWindow D | ‖x.val‖ ≤ r + eps⁻¹} N g
         (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
         (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) →
       ∀ (P : ℕ → Type u) [∀ n, TopologicalSpace (P n)] [∀ n, ChartedSpace ThreeSpace (P n)]
-        [∀ n, IsManifold ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
-        (h : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (P n)) (q : ℕ → ℝ),
+        [∀ n, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
+        (h : ∀ n, SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (P n)) (q : ℕ → ℝ),
       (∀ n, 0 < q n) → ∀ Φ : ∀ n, standardCapWindow D → P n,
-      (∀ n, IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ (Φ n)) → (∀ n, Function.Injective (Φ n)) →
-      (∀ n (x : standardCapWindow D) (v w : TangentSpace ThreeSpaceModel x),
+      (∀ n, IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ (Φ n)) → (∀ n, Function.Injective (Φ n)) →
+      (∀ n (x : standardCapWindow D) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
         (g n).inner x v w = q n * (h n).inner (Φ n x)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (Φ n) x v) (mfderiv ThreeSpaceModel ThreeSpaceModel (Φ n) x w)) →
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Φ n) x v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Φ n) x w)) →
       ∀ u : ℕ → standardCapWindow D, (∀ᶠ n in atTop, ‖(u n).val‖ ≤ transitionEnd) →
       ∀ (γ : ∀ n, ℝ → P n) (ell : ℕ → ℝ),
       Tendsto ell atTop (𝓝 rho) →
@@ -561,19 +561,19 @@ theorem exists_minimizing_segment_left_arm_bound_near_core_of_endpoint_scalar_gt
         transitionEnd + eps⁻¹ + 1 < r → r + eps⁻¹ + 1 ≤ D →
         2 * transitionEnd + 4000 < r / 2 →
         ∀ N : ℕ, ⌈eps⁻¹⌉₊ ≤ N →
-        ∀ g : ℕ → SmoothRiemannianMetric ThreeSpaceModel (standardCapWindow D),
+        ∀ g : ℕ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (standardCapWindow D),
         MetricCPConvergenceOn {x : standardCapWindow D | ‖x.val‖ ≤ r + eps⁻¹} N g
           (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
           (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) →
         ∀ (P : ℕ → Type u) [∀ n, TopologicalSpace (P n)] [∀ n, ChartedSpace ThreeSpace (P n)]
-          [∀ n, IsManifold ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
-          (h : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (P n))
+          [∀ n, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
+          (h : ∀ n, SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (P n))
           (Φ : ∀ n, standardCapWindow D → P n),
-          (∀ n, IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ (Φ n)) →
+          (∀ n, IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ (Φ n)) →
           (∀ n, Function.Injective (Φ n)) →
-          (∀ n (x : standardCapWindow D) (v w : TangentSpace ThreeSpaceModel x),
+          (∀ n (x : standardCapWindow D) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
             (g n).inner x v w = (h n).inner (Φ n x)
-              (mfderiv ThreeSpaceModel ThreeSpaceModel (Φ n) x v) (mfderiv ThreeSpaceModel ThreeSpaceModel (Φ n) x w)) →
+              (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Φ n) x v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Φ n) x w)) →
           ∀ᶠ n in Filter.atTop, ∀ u : standardCapWindow D, ‖u.val‖ ≤ transitionEnd →
             ∀ x : P n, riemannianEDistOf (h n) x (Φ n u) ≤ ENNReal.ofReal (4 : ℝ) →
             (1 / 2 < metricScalarAt (h n) x ∧ metricScalarAt (h n) x < C) ∧
@@ -583,7 +583,7 @@ theorem exists_minimizing_segment_left_arm_bound_near_core_of_endpoint_scalar_gt
               γ t = x → C < metricScalarAt (h n) (γ b) → t - a < 4 * r := by
   let _ : SigmaCompactSpace (standardCapWindow D) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel (standardCapWindow D).isOpen)
+      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel (standardCapWindow D).isOpen)
   obtain ⟨η, C, hη, hC, hscalar⟩ := exists_uniform_window_scalar_bounds_of_metric_close D r hRD
   refine ⟨C, hC, ?_⟩
   intro eps heps hsmall hr hfit hdepth N hN g hconv P _ _ _ _ h Φ hΦ hinj hmetric
@@ -656,18 +656,18 @@ theorem exists_scalar_normalized_left_arm_bound_near_core_of_endpoint_scalar_gt
       transitionEnd + eps⁻¹ + 1 < r → r + eps⁻¹ + 1 ≤ D →
       2 * transitionEnd + 4000 < r / 2 →
       ∀ N : ℕ, ⌈eps⁻¹⌉₊ ≤ N →
-      ∀ g : ℕ → SmoothRiemannianMetric ThreeSpaceModel (standardCapWindow D),
+      ∀ g : ℕ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (standardCapWindow D),
       MetricCPConvergenceOn {x : standardCapWindow D | ‖x.val‖ ≤ r + eps⁻¹} N g
         (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
         (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) →
       ∀ (P : ℕ → Type u) [∀ n, TopologicalSpace (P n)] [∀ n, ChartedSpace ThreeSpace (P n)]
-        [∀ n, IsManifold ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
-        (h : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (P n)) (q : ℕ → ℝ),
+        [∀ n, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
+        (h : ∀ n, SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (P n)) (q : ℕ → ℝ),
       ∀ hq : (∀ n, 0 < q n), ∀ Φ : ∀ n, standardCapWindow D → P n,
-      (∀ n, IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ (Φ n)) → (∀ n, Function.Injective (Φ n)) →
-      (∀ n (x : standardCapWindow D) (v w : TangentSpace ThreeSpaceModel x),
+      (∀ n, IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ (Φ n)) → (∀ n, Function.Injective (Φ n)) →
+      (∀ n (x : standardCapWindow D) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
         (g n).inner x v w = q n * (h n).inner (Φ n x)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (Φ n) x v) (mfderiv ThreeSpaceModel ThreeSpaceModel (Φ n) x w)) →
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Φ n) x v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Φ n) x w)) →
       ∀ᶠ n in Filter.atTop, ∀ u : standardCapWindow D, ‖u.val‖ ≤ transitionEnd →
         ∀ x : P n, riemannianEDistOf (scaleMetric (q n) (hq n) (h n)) x (Φ n u) ≤ ENNReal.ofReal (4 : ℝ) →
         ((1 / 2 : ℝ) * q n < metricScalarAt (h n) x ∧ metricScalarAt (h n) x < C * q n) ∧
@@ -735,8 +735,8 @@ theorem exists_scalar_normalized_left_arm_bound_near_core_of_endpoint_scalar_gt
     _ = 4 * r * Real.sqrt C := mul_comm _ _
 
 private theorem scaled_edist_lt_four_of_mem_half_ball
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-    (h : SmoothRiemannianMetric ThreeSpaceModel M) {r q : ℝ} (hr : 0 < r) (hq : 0 < q)
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    (h : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) {r q : ℝ} (hr : 0 < r) (hq : 0 < q)
     (hscale : q < 4 * (16 / r ^ 2)) {x y : M}
     (hy : y ∈ riemannianClosedBallOf h x (r / 2)) :
     riemannianEDistOf (scaleMetric q hq h) x y < ENNReal.ofReal 4 := by
@@ -769,18 +769,18 @@ theorem exists_scalar_normalized_left_arm_bound_of_cap_scale_radius_bound
       transitionEnd + eps⁻¹ + 1 < r → r + eps⁻¹ + 1 ≤ D →
       2 * transitionEnd + 4000 < r / 2 →
       ∀ N : ℕ, ⌈eps⁻¹⌉₊ ≤ N →
-      ∀ g : ℕ → SmoothRiemannianMetric ThreeSpaceModel (standardCapWindow D),
+      ∀ g : ℕ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (standardCapWindow D),
       MetricCPConvergenceOn {x : standardCapWindow D | ‖x.val‖ ≤ r + eps⁻¹} N g
         (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
         (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) →
       ∀ (P : ℕ → Type u) [∀ n, TopologicalSpace (P n)] [∀ n, ChartedSpace ThreeSpace (P n)]
-        [∀ n, IsManifold ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
-        (h : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (P n)) (q : ℕ → ℝ),
+        [∀ n, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
+        (h : ∀ n, SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (P n)) (q : ℕ → ℝ),
       (∀ n, 0 < q n) → ∀ Φ : ∀ n, standardCapWindow D → P n,
-      (∀ n, IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ (Φ n)) → (∀ n, Function.Injective (Φ n)) →
-      (∀ n (x : standardCapWindow D) (v w : TangentSpace ThreeSpaceModel x),
+      (∀ n, IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ (Φ n)) → (∀ n, Function.Injective (Φ n)) →
+      (∀ n (x : standardCapWindow D) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
         (g n).inner x v w = q n * (h n).inner (Φ n x)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (Φ n) x v) (mfderiv ThreeSpaceModel ThreeSpaceModel (Φ n) x w)) →
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Φ n) x v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Φ n) x w)) →
       ∀ᶠ n in Filter.atTop, ∀ u : standardCapWindow D, ‖u.val‖ ≤ transitionEnd →
         ∀ (x : P n) (radius : ℝ), 0 < radius → q n < 4 * (16 / radius ^ 2) →
         Φ n u ∈ riemannianClosedBallOf (h n) x (radius / 2) →
@@ -807,18 +807,18 @@ theorem exists_scalar_normalized_left_arm_bound_near_core_of_endpoint_scalar_ten
       transitionEnd + eps⁻¹ + 1 < r → r + eps⁻¹ + 1 ≤ D →
       2 * transitionEnd + 4000 < r / 2 →
       ∀ N : ℕ, ⌈eps⁻¹⌉₊ ≤ N →
-      ∀ g : ℕ → SmoothRiemannianMetric ThreeSpaceModel (standardCapWindow D),
+      ∀ g : ℕ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (standardCapWindow D),
       MetricCPConvergenceOn {x : standardCapWindow D | ‖x.val‖ ≤ r + eps⁻¹} N g
         (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
         (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) →
       ∀ (P : ℕ → Type u) [∀ n, TopologicalSpace (P n)] [∀ n, ChartedSpace ThreeSpace (P n)]
-        [∀ n, IsManifold ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
-        (h : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (P n)) (q : ℕ → ℝ)
+        [∀ n, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
+        (h : ∀ n, SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (P n)) (q : ℕ → ℝ)
         (hq : ∀ n, 0 < q n) (Φ : ∀ n, standardCapWindow D → P n),
-      (∀ n, IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ (Φ n)) → (∀ n, Function.Injective (Φ n)) →
-      (∀ n (z : standardCapWindow D) (v w : TangentSpace ThreeSpaceModel z),
+      (∀ n, IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ (Φ n)) → (∀ n, Function.Injective (Φ n)) →
+      (∀ n (z : standardCapWindow D) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel z),
         (g n).inner z v w = q n * (h n).inner (Φ n z)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (Φ n) z v) (mfderiv ThreeSpaceModel ThreeSpaceModel (Φ n) z w)) →
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Φ n) z v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Φ n) z w)) →
       ∀ u : ℕ → standardCapWindow D, (∀ᶠ n in atTop, ‖(u n).val‖ ≤ transitionEnd) →
       ∀ x : ∀ n, P n,
       (∀ᶠ n in atTop, riemannianEDistOf (scaleMetric (q n) (hq n) (h n))
@@ -870,18 +870,18 @@ theorem eventually_minimizing_segment_near_cap_core_exclusion_of_scalar_blowup
     (hR : Tendsto R (comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho)) atTop) :
     ∀ᶠ t : Ico 0 rho in comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho),
       ∀ N : ℕ, ⌈eps⁻¹⌉₊ ≤ N →
-      ∀ g : ℕ → SmoothRiemannianMetric ThreeSpaceModel (standardCapWindow D),
+      ∀ g : ℕ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (standardCapWindow D),
       MetricCPConvergenceOn {x : standardCapWindow D | ‖x.val‖ ≤ r + eps⁻¹} N g
         (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
         (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) →
       ∀ (P : ℕ → Type u) [∀ n, TopologicalSpace (P n)] [∀ n, ChartedSpace ThreeSpace (P n)]
-        [∀ n, IsManifold ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
-        (h : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (P n)) (q : ℕ → ℝ)
+        [∀ n, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
+        (h : ∀ n, SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (P n)) (q : ℕ → ℝ)
         (hq : ∀ n, 0 < q n) (Φ : ∀ n, standardCapWindow D → P n),
-      (∀ n, IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ (Φ n)) → (∀ n, Function.Injective (Φ n)) →
-      (∀ n (z : standardCapWindow D) (v w : TangentSpace ThreeSpaceModel z),
+      (∀ n, IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ (Φ n)) → (∀ n, Function.Injective (Φ n)) →
+      (∀ n (z : standardCapWindow D) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel z),
         (g n).inner z v w = q n * (h n).inner (Φ n z)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (Φ n) z v) (mfderiv ThreeSpaceModel ThreeSpaceModel (Φ n) z w)) →
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Φ n) z v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Φ n) z w)) →
       ∀ u : ℕ → standardCapWindow D, (∀ᶠ n in atTop, ‖(u n).val‖ ≤ transitionEnd) →
       ∀ x : ∀ n, P n,
       (∀ᶠ n in atTop, riemannianEDistOf (scaleMetric (q n) (hq n) (h n))

@@ -18,7 +18,6 @@ namespace DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -28,32 +27,32 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {J : ModelWithCorners ℝ E H}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
+  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
-  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
 private local instance partialErrorSourceC1 : IsManifold J 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance partialErrorTargetC1 : IsManifold ThreeSpaceModel 1 P :=
+private local instance partialErrorTargetC1 : IsManifold Topology.Manifold.ThreeSpaceModel 1 P :=
   IsManifold.of_le (n := ∞) (by decide)
 
 omit [T2Space M] [SigmaCompactSpace M] in
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem MetricTransportedErrorTower.nonempty_of_partial_pullback
-    {k : ℝ → SmoothRiemannianMetric ThreeSpaceModel P} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
+    {k : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P} {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
     {F : P → M} {V : Set P} {times : Set ℝ} {order' : ℕ} {eps : ℝ}
-    (c : MetricComparisonOn k g F V times order' eps)
-    (h : ℝ → SmoothRiemannianMetric J N) (Phi : PartialDiffeomorph J ThreeSpaceModel N P ∞)
+    (c : Comparison.MetricComparisonOn k g F V times order' eps)
+    (h : ℝ → SmoothRiemannianMetric J N) (Phi : PartialDiffeomorph J Topology.Manifold.ThreeSpaceModel N P ∞)
     (U W : TopologicalSpace.Opens N) (hU : (U : Set N) ⊆ Phi.source)
     (hWU : (W : Set N) ⊆ U) (hUV : MapsTo Phi U V)
     (chi : N → ℝ) (hchi : ContMDiff J 𝓘(ℝ) ∞ chi)
     (hsupp : tsupport chi ⊆ (U : Set N)) (hone : EqOn chi (fun _ => 1) W)
-    {order : ℕ} {alpha : ℝ} (c₁ : MetricComparisonOn h k Phi W times order alpha)
+    {order : ℕ} {alpha : ℝ} (c₁ : Comparison.MetricComparisonOn h k Phi W times order alpha)
     (horder : order ≤ order') (heps : 0 ≤ eps)
     (halpha : 0 < alpha) (hsmall : alpha ≤ backgroundJetSmallness E order)
     (hdiff : ∀ b s, s ∈ times → ∀ z ∈ Phi '' (U : Set N),
-      ∀ v : Fin 2 → TangentSpace ThreeSpaceModel z,
+      ∀ v : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel z,
         DifferentiableWithinAt ℝ (fun a => c.jet b a z v) times s) :
     Nonempty (MetricTransportedErrorTower c h Phi W times order
       (backgroundJetConstant E order * ((order : ℝ) + 1))) := by
@@ -63,13 +62,13 @@ theorem MetricTransportedErrorTower.nonempty_of_partial_pullback
   have hjet : ∀ b s, s ∈ times → ∀ z ∈ Phi '' (U : Set N),
       HasDerivWithinAt (fun a => c.jet b a z) (c.jet (b + 1) s z) times s := by
     intro b s hs z hz
-    exact DifferentialGeometry.Geometry.Metric.MetricComparisonOn.hasDerivWithinAt_jet c hs (himage hz) (hdiff b s hs z hz)
+    exact Comparison.MetricComparisonOn.hasDerivWithinAt_jet c hs (himage hz) (hdiff b s hs z hz)
   obtain ⟨B, hvalue, _hout, hderiv⟩ :=
     DifferentialGeometry.exists_partial_pullback_tensor_time_tower Phi U hU c.jet
       chi hchi hsupp times hjet
   have hvalueCore (b : ℕ) (s : ℝ) (y : N) (hy : y ∈ W)
       (v : Fin 2 → TangentSpace J y) :
-      B b s y v = c.jet b s (Phi y) (fun q => mfderiv J ThreeSpaceModel Phi y (v q)) := by
+      B b s y v = c.jet b s (Phi y) (fun q => mfderiv J Topology.Manifold.ThreeSpaceModel Phi y (v q)) := by
     rw [hvalue b s y (hWU hy) v, hone hy, one_mul]
   refine ⟨{
     tower := B

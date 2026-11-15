@@ -32,19 +32,19 @@ theorem exists_far_point_separating_neck
           (J : RealTimeInterval) (B : BackwardExtension L J),
           ¬ CompactSpace L.space.M → ∀ D : ℝ, 0 ≤ D →
           (∀ s ∈ J.carrier, ∀ y z : L.space.M,
-            |metricDistance (B.solution.base.metric s) y z -
-              metricDistance L.space.metric y z| ≤ D) →
+            |Metric.metricDistance (B.solution.base.metric s) y z -
+              Metric.metricDistance L.space.metric y z| ≤ D) →
           ∀ p : L.space.M, ∃ alpha D0 C0 : ℝ, 0 < alpha ∧ alpha < 1 / 11 ∧
             0 < D0 ∧ 0 < C0 ∧ ∀ s ∈ J.carrier, ∀ y : L.space.M,
-              D0 < metricDistance L.space.metric p y →
+              D0 < Metric.metricDistance L.space.metric p y →
               C0 < B.solution.scalar s y →
-              ∃ (neck : SpatialNeck (B.solution.base.metric s) alpha y) (z : L.space.M),
-                metricDistance L.space.metric p y < metricDistance L.space.metric p z ∧
+              ∃ (neck : Neck.SpatialNeck (B.solution.base.metric s) alpha y) (z : L.space.M),
+                Metric.metricDistance L.space.metric p y < Metric.metricDistance L.space.metric p z ∧
                 p ∉ neck.map '' (univ ×ˢ ({0} : Set ℝ)) ∧
                 z ∉ connectedComponentIn (neck.map '' (univ ×ˢ ({0} : Set ℝ)))ᶜ p ∧
                 ∀ v ∈ neck.map '' (univ ×ˢ Icc (-10 : ℝ) 10),
                   ∀ w ∈ neck.map '' (univ ×ˢ Icc (-10 : ℝ) 10),
-                    metricDistance (B.solution.base.metric s) v w ≤
+                    Metric.metricDistance (B.solution.base.metric s) v w ≤
                       C0 / Real.sqrt (B.solution.scalar s y) := by
   obtain ⟨eta0, heta0, hseparate⟩ :=
     Neck.exists_far_spatialNeck_unbounded_separated_component_of_nonnegative.{u}
@@ -74,15 +74,15 @@ theorem exists_far_point_separating_neck
   have hC0 : 0 < C0 := by dsimp [C0]; positivity
   refine ⟨2 * alpha, D0, C0, by positivity, by linarith, hD0, hC0, ?_⟩
   intro s hs y hy hq
-  have hyn : Rn < metricDistance L.space.metric p y := by
+  have hyn : Rn < Metric.metricDistance L.space.metric p y := by
     have hh := le_max_left Rn (max Rs (Cd + D))
     dsimp only [D0] at hy
     linarith
-  have hys : Rs < metricDistance L.space.metric p y := by
+  have hys : Rs < Metric.metricDistance L.space.metric p y := by
     have hh := (le_max_left Rs (Cd + D)).trans (le_max_right Rn (max Rs (Cd + D)))
     dsimp only [D0] at hy
     linarith
-  have hyd : Cd + D < metricDistance L.space.metric p y := by
+  have hyd : Cd + D < Metric.metricDistance L.space.metric p y := by
     have hh := (le_max_right Rs (Cd + D)).trans (le_max_right Rn (max Rs (Cd + D)))
     dsimp only [D0] at hy
     linarith
@@ -101,7 +101,7 @@ theorem exists_far_point_separating_neck
   have hsec := sectional_nonnegative_of_secLower_zero
     (B.solution.base.metric s) (B.nonnegative s hs)
   obtain ⟨z, hzfar, hzcomp⟩ := hsep (B.solution.base.metric s) hcomplete hsec
-    (2 * alpha) y neck hatol (hdist s hs) hys hqs (metricDistance L.space.metric p y)
+    (2 * alpha) y neck hatol (hdist s hs) hys hqs (Metric.metricDistance L.space.metric p y)
   have hycore : y ∈ neck.map '' (univ ×ˢ Icc (-10 : ℝ) 10) :=
     ⟨(neck.center, 0), ⟨mem_univ _, by norm_num⟩, neck.center_eq⟩
   have hp : p ∉ neck.map '' (univ ×ˢ ({0} : Set ℝ)) := by

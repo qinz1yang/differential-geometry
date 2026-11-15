@@ -41,7 +41,7 @@ theorem recoveryFootprint_of_footprintData
     (D : E.BufferedFootprintData p q ηout C1 C2 m k) {C : ℝ}
     (hC : 2 * C + 1 ≤ 8 * C1 + 3 * ((ηout / 2)⁻¹ + 7) * Real.sqrt C2) :
     ∀ᶠ n in atTop, ∃ hQn : 0 < metricScalarAt (E.incoming.flow.base.metric (D.v n)) p,
-      riemannianClosedBallOf (I := ThreeSpaceModel)
+      riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel)
         (DifferentialGeometry.scaleMetric (metricScalarAt (E.incoming.flow.base.metric (D.v n)) p)
           hQn (E.incoming.flow.base.metric (D.v n))) p (2 * C + 1) ⊆ (D.U : Set P.Carrier) := by
   have hpos : ∀ᶠ n in atTop, 0 < metricScalarAt (E.incoming.flow.base.metric (D.v n)) p :=
@@ -50,7 +50,7 @@ theorem recoveryFootprint_of_footprintData
   refine ⟨hn, ?_⟩
   have hs : 0 < Real.sqrt (metricScalarAt (E.incoming.flow.base.metric (D.v n)) p) :=
     Real.sqrt_pos.mpr hn
-  have h := riemannianClosedBallOf_scaleMetric (I := ThreeSpaceModel) _ hn
+  have h := riemannianClosedBallOf_scaleMetric (I := Topology.Manifold.ThreeSpaceModel) _ hn
     (E.incoming.flow.base.metric (D.v n)) p
     ((2 * C + 1) / Real.sqrt (metricScalarAt (E.incoming.flow.base.metric (D.v n)) p))
   have hmul : Real.sqrt (metricScalarAt (E.incoming.flow.base.metric (D.v n)) p) *
@@ -65,7 +65,7 @@ theorem recoveryFootprint_of_footprintData_le
     (D : E.BufferedFootprintData p q ηout C1 C2 m k) {C : ℝ} (hη0 : 0 < ηout)
     (hC : C ≤ C1) :
     ∀ᶠ n in atTop, ∃ hQn : 0 < metricScalarAt (E.incoming.flow.base.metric (D.v n)) p,
-      riemannianClosedBallOf (I := ThreeSpaceModel)
+      riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel)
         (DifferentialGeometry.scaleMetric (metricScalarAt (E.incoming.flow.base.metric (D.v n)) p)
           hQn (E.incoming.flow.base.metric (D.v n))) p (2 * C + 1) ⊆ (D.U : Set P.Carrier) := by
   have h1 : 0 < (ηout / 2)⁻¹ := inv_pos.mpr (by linarith)

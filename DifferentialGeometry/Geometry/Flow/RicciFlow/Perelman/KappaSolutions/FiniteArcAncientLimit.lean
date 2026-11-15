@@ -254,11 +254,11 @@ open scoped _root_.Manifold ContDiff
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem highCurvatureInterval_window_carrier_subset_iff {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (x : ℕ → M) (t : ℕ → ℝ) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i)) (n i : ℕ) :
     (windowInterval n).carrier ⊆ (highCurvatureInterval hT S x t htpos hpos i).carrier ↔
@@ -271,7 +271,7 @@ theorem highCurvatureInterval_window_carrier_subset_iff {T : ℝ} (hT : 0 < T)
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem eventually_windowInterval_carrier_subset_highCurvatureInterval {T theta : ℝ}
     (hT : 0 < T) (htheta : 0 < theta)
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (x : ℕ → M) (t : ℕ → ℝ) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i)) (htle : ∀ i, theta ≤ t i)
     (hscalar : Filter.Tendsto (fun i => S.scalar (t i) (x i)) Filter.atTop Filter.atTop)

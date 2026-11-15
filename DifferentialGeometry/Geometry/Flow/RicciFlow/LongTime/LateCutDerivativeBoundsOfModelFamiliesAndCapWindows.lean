@@ -103,9 +103,9 @@ theorem hasEventualDerivativeBounds_of_model_families_and_cap_windows {P : Orien
     (hStrong : ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier,
       ∀ hR : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x,
-      ∃ W : SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x,
         W.capTubeHasNeckChart Hp.epsilon ∧
-        ∀ nk, W.alternative = SpatialCanonicalAlternative.neck nk →
+        ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
           ∃ (U : TopologicalSpace.Opens s.stage.Carrier) (hxU : x ∈ U)
             (S : SolutionOn (I := ThreeModel) (M := U)
               (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
@@ -139,7 +139,7 @@ theorem hasEventualDerivativeBounds_of_model_families_and_cap_windows {P : Orien
               (r / Real.sqrt (metricScalarAt (s n).metric (y n))) ∧
             metricScalarAt (s n).metric w = lam * metricScalarAt (s n).metric (y n) ∧
             ∃ hR : (Hp.parameters.neckRadius (s n).time ^ 2)⁻¹ < metricScalarAt (s n).metric w,
-            ∃ W : SpatialCanonicalWitness (s n).metric Hp.epsilon Hp.C1 Hp.C2 w,
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (s n).metric Hp.epsilon Hp.C1 Hp.C2 w,
               W.capTubeHasNeckChart Hp.epsilon ∧
               (W.alternative.requiresVolume → ∀ b : ℝ, 0 < b → b ≤ (Real.sqrt Hp.C2)⁻¹ →
                 ENNReal.ofReal (κ * b ^ 3) ≤
@@ -147,7 +147,7 @@ theorem hasEventualDerivativeBounds_of_model_families_and_cap_windows {P : Orien
                     (scaleMetric (metricScalarAt (s n).metric w) W.Q_pos (s n).metric)
                     (riemannianBallOf
                       (scaleMetric (metricScalarAt (s n).metric w) W.Q_pos (s n).metric) w b)) ∧
-              ∀ nk, W.alternative = SpatialCanonicalAlternative.neck nk →
+              ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
                 ∃ (U : TopologicalSpace.Opens (s n).stage.Carrier) (hxU : w ∈ U)
                   (S : SolutionOn (I := ThreeModel) (M := U)
                     (RealTimeInterval.closed

@@ -25,7 +25,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 private abbrev TensorEigenIdx0 (g : SmoothRiemannianMetric I M) (s : ℕ) : Type _ :=
-  TensorEigenIdx (I := I) (M := M) g 0 s
+  Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 s
 
 omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 private lemma oneMinusConnLap_iterate_eq
@@ -41,19 +41,19 @@ private lemma oneMinusConnLap_iterate_eq
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private lemma tensorSobolevWeight_sqrt_mul
     (g : SmoothRiemannianMetric I M) (s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g 0 s) {m : ℕ} (hm : 1 ≤ m) :
+    (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 s) {m : ℕ} (hm : 1 ≤ m) :
     tensorSobolevWeight (I := I) (M := M) i (m : ℝ) =
       Real.sqrt (tensorSobolevWeight (I := I) (M := M) i
           (((2 * m - 1 : ℕ) : ℝ)) *
         tensorSobolevWeight (I := I) (M := M) i 1) := by
-  have hbase : 0 ≤ 1 + TensorEigenIdx.lambda (I := I) (M := M) i := by
+  have hbase : 0 ≤ 1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i := by
     linarith [one_le_one_add_lambda (I := I) (M := M) (g := g) i]
   unfold tensorSobolevWeight
   rw [Real.rpow_natCast, Real.rpow_natCast, Real.rpow_one]
   have hexp : 2 * m - 1 + 1 = 2 * m := by omega
-  have hpow : (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * m - 1) *
-      (1 + TensorEigenIdx.lambda (I := I) (M := M) i) =
-      ((1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ m) ^ 2 := by
+  have hpow : (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * m - 1) *
+      (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) =
+      ((1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ m) ^ 2 := by
     rw [← pow_succ, hexp, pow_two, ← pow_add]
     congr 1
     omega

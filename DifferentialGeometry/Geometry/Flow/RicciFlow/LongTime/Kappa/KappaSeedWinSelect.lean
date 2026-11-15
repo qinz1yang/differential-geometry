@@ -111,7 +111,7 @@ theorem seedWin_of_badSeed {Kh : ℕ → ObservedHistory.{u}} (q : CutoffParamet
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hcanonical : ∀ n (v : Icc (0 : ℝ) (Kh n).horizon) (z : ((Kh n).stageAt v).Carrier),
       (q.neckRadius v ^ 2)⁻¹ < metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v) z →
-      ∃ W : Perelman.CanonicalNeighborhood.FiniteHorn.SpatialCanonicalWitness
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness
         ((Kh n).stageMetric ((Kh n).activeStage v) v) eps C1 C2 z, W.capTubeHasNeckChart eps)
     (hderivative : ∀ n (v : Icc (0 : ℝ) (Kh n).horizon) (z : ((Kh n).stageAt v).Carrier),
       (Kh n).time ((Kh n).activeStage v) < (v : ℝ) → (v : ℝ) < (Kh n).horizon →
@@ -182,7 +182,7 @@ theorem leftShift_selection_data {Kh : ℕ → ObservedHistory.{u}} (q : CutoffP
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hcanonical : ∀ n (v : Icc (0 : ℝ) (Kh n).horizon) (z : ((Kh n).stageAt v).Carrier),
       (q.neckRadius v ^ 2)⁻¹ < metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v) z →
-      ∃ W : Perelman.CanonicalNeighborhood.FiniteHorn.SpatialCanonicalWitness
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness
         ((Kh n).stageMetric ((Kh n).activeStage v) v) eps C1 C2 z, W.capTubeHasNeckChart eps)
     (hderivative : ∀ n (v : Icc (0 : ℝ) (Kh n).horizon) (z : ((Kh n).stageAt v).Carrier),
       (Kh n).time ((Kh n).activeStage v) < (v : ℝ) → (v : ℝ) < (Kh n).horizon →

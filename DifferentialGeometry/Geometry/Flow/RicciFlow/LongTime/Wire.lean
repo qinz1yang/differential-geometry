@@ -33,7 +33,7 @@ theorem s15_of_s8 {P : OrientedThreeStage.{u}} {g : P.Metric}
           ∀ y ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
             K₁ * (r ^ 2)⁻¹ ≤ metricScalarAt (H.stageMetric (H.activeStage t) t) y →
             metricScalarAt (H.stageMetric (H.activeStage t) t) y ≤ (ρ t ^ 2)⁻¹ →
-            ∃ W : SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ε C1 C2 y,
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ε C1 C2 y,
               W.capTubeHasNeckChart ε) :
     LargerBallCanonicalLateSupply F ε C1 C2 := by
   refine largerBallCanonicalLateSupply_of_history (largerBallCanonicalLate_of_large ?_)

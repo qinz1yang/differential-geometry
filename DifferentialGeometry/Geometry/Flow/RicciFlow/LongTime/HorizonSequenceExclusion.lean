@@ -44,7 +44,7 @@ theorem hbd_hor_of_leftShift {P : OrientedThreeStage.{u}} {g : P.Metric}
         ¬ H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime σ y →
         ∀ L : ℝ, 0 < L →
         LeftLocalizedBadAt (fun t : Icc (0 : ℝ) H.horizon => (t : ℝ))
-          (fun t z => ¬ ∃ W : SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t)
+          (fun t z => ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t)
             ηfine C1f C2f z, W.capTubeHasNeckChart ηfine ∧ W.HasMargins m)
           (fun t z => metricScalarAt (H.stageMetric (H.activeStage t) t) z)
           (fun t z => if h : aSeed ≤ t ∧ t ≤ Tn then
@@ -57,9 +57,9 @@ theorem hbd_hor_of_leftShift {P : OrientedThreeStage.{u}} {g : P.Metric}
             (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
               (H.activeStage_mono hsT)) y))
     (hcw : ∀ (Pst : OrientedThreeStage.{u}) (gg : Pst.Metric) (x : Pst.Carrier)
-      (W : SpatialCanonicalWitness gg η₁ C1₁ C2₁ x), W.capTubeHasNeckChart η₁ →
-      ((∃ c d, W.alternative = .cap c d) ∨ W.domain.carrier = connectedComponent x) →
-      ∃ W' : SpatialCanonicalWitness gg ηfine C1f C2f x,
+      (W : Geometry.Neck.SpatialCanonicalWitness gg η₁ C1₁ C2₁ x), W.capTubeHasNeckChart η₁ →
+      ((∃ c d, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.cap c d) ∨ W.domain.carrier = connectedComponent x) →
+      ∃ W' : Geometry.Neck.SpatialCanonicalWitness gg ηfine C1f C2f x,
         W'.capTubeHasNeckChart ηfine ∧ W'.HasMargins m)
     (hrerunF8 :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -136,7 +136,7 @@ theorem hbd_hor_of_leftShift {P : OrientedThreeStage.{u}} {g : P.Metric}
     hsel hgood hwin hwin' hroom hradii hH
   have hloc : ∀ k, aSeed k < σ k → 0 < L k →
       LeftLocalizedBadAt (fun t : Icc (0 : ℝ) (Kh k).horizon => (t : ℝ))
-        (fun t z => ¬ ∃ W : SpatialCanonicalWitness ((Kh k).stageMetric ((Kh k).activeStage t) t)
+        (fun t z => ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness ((Kh k).stageMetric ((Kh k).activeStage t) t)
           ηfine C1f C2f z, W.capTubeHasNeckChart ηfine ∧ W.HasMargins m)
         (fun t z => metricScalarAt ((Kh k).stageMetric ((Kh k).activeStage t) t) z)
         (fun t z => if h : aSeed k ≤ t ∧ t ≤ Tn k then

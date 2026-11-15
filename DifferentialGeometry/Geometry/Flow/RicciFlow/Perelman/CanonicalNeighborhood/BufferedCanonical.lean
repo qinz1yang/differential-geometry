@@ -25,10 +25,10 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval}
 
-structure BufferedCanonical (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
+structure BufferedCanonical (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
     (alpha C H : ℝ) (x : M) (t : ℝ) where
   tolerance : ℝ
   tolerance_pos : 0 < tolerance
@@ -40,44 +40,44 @@ structure BufferedCanonical (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
   a_pos : 0 < a
   margin_pos : 0 < margin
   radial_margin : b ≤ (2 - margin) * a
-  inner_ball : riemannianBallOf (I := ThreeSpaceModel) (S.base.metric t) x a ⊆ witness.domain.carrier
-  outer_ball : witness.domain.carrier ⊆ riemannianBallOf (I := ThreeSpaceModel) (S.base.metric t) x b
+  inner_ball : riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x a ⊆ witness.domain.carrier
+  outer_ball : witness.domain.carrier ⊆ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x b
   scalar_reserve : ∀ y ∈ witness.domain.carrier,
     C⁻¹ * S.scalar t x < S.scalar t y ∧ S.scalar t y < C * S.scalar t x
   rm_reserve : ∀ y ∈ witness.domain.carrier,
     Real.sqrt (FlowMetricBall.rmNormSq S t y) < C * S.scalar t x
   volume_reserve : witness.alternative.requiresVolume →
     ENNReal.ofReal (C⁻¹ / (S.scalar t x * Real.sqrt (S.scalar t x))) <
-      riemannianVolumeMeasure ThreeSpaceModel M (S.base.metric t) witness.domain.carrier
+      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.base.metric t) witness.domain.carrier
   cap_collar : ∀ cap : LocalCap S tolerance x t witness.domain.carrier,
     (∃ hdepth : ∀ y ∈ cap.tube,
-        10000 / Real.sqrt (S.scalar t x) ≤ metricDistance (S.base.metric t) x y,
+        10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x y,
       witness.alternative = CanonicalAlternative.cap cap hdepth) →
     ∃ (v : M) (neck : StrongNeck S alpha v t),
       v ∈ cap.tube ∧ C⁻¹ * S.scalar t x ≤ S.scalar t v ∧ S.scalar t v ≤ C * S.scalar t x ∧
       (∀ z ∈ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)),
-        H / Real.sqrt (S.scalar t x) ≤ metricDistance (S.base.metric t) x z) ∧
+        H / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x z) ∧
       (∀ y ∈ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)),
         ∀ z ∈ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)),
-          metricDistance (S.base.metric t) y z ≤ C / Real.sqrt (S.scalar t x))
+          Geometry.Metric.metricDistance (S.base.metric t) y z ≤ C / Real.sqrt (S.scalar t x))
 
 theorem CanonicalWitness.exists_bufferedCanonical_with_witness
-    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
     {x : M} {t : ℝ} {tolerance C1 C2 alpha H : ℝ}
     (W : CanonicalWitness S tolerance C1 C2 x t) (htol : tolerance < alpha)
     (hcap : ∀ cap : LocalCap S tolerance x t W.domain.carrier,
       (∃ hdepth : ∀ y ∈ cap.tube,
-          10000 / Real.sqrt (S.scalar t x) ≤ metricDistance (S.base.metric t) x y,
+          10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x y,
         W.alternative = CanonicalAlternative.cap cap hdepth) →
       ∃ (v : M) (neck : StrongNeck S alpha v t),
         v ∈ cap.tube ∧
         (max C1 C2 + 1)⁻¹ * S.scalar t x ≤ S.scalar t v ∧
         S.scalar t v ≤ (max C1 C2 + 1) * S.scalar t x ∧
         (∀ z ∈ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)),
-          H / Real.sqrt (S.scalar t x) ≤ metricDistance (S.base.metric t) x z) ∧
+          H / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x z) ∧
         (∀ y ∈ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)),
           ∀ z ∈ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)),
-            metricDistance (S.base.metric t) y z ≤
+            Geometry.Metric.metricDistance (S.base.metric t) y z ≤
               (max C1 C2 + 1) / Real.sqrt (S.scalar t x))) :
     ∃ B : BufferedCanonical S alpha (max C1 C2 + 1) H x t,
       B.tolerance = tolerance ∧ HEq B.witness
@@ -129,22 +129,22 @@ theorem CanonicalWitness.exists_bufferedCanonical_with_witness
   exact hcap cap ⟨hdepth, halteq'⟩
 
 theorem CanonicalWitness.exists_bufferedCanonical
-    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
     {x : M} {t : ℝ} {tolerance C1 C2 alpha H : ℝ}
     (W : CanonicalWitness S tolerance C1 C2 x t) (htol : tolerance < alpha)
     (hcap : ∀ cap : LocalCap S tolerance x t W.domain.carrier,
       (∃ hdepth : ∀ y ∈ cap.tube,
-          10000 / Real.sqrt (S.scalar t x) ≤ metricDistance (S.base.metric t) x y,
+          10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x y,
         W.alternative = CanonicalAlternative.cap cap hdepth) →
       ∃ (v : M) (neck : StrongNeck S alpha v t),
         v ∈ cap.tube ∧
         (max C1 C2 + 1)⁻¹ * S.scalar t x ≤ S.scalar t v ∧
         S.scalar t v ≤ (max C1 C2 + 1) * S.scalar t x ∧
         (∀ z ∈ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)),
-          H / Real.sqrt (S.scalar t x) ≤ metricDistance (S.base.metric t) x z) ∧
+          H / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x z) ∧
         (∀ y ∈ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)),
           ∀ z ∈ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)),
-            metricDistance (S.base.metric t) y z ≤
+            Geometry.Metric.metricDistance (S.base.metric t) y z ≤
               (max C1 C2 + 1) / Real.sqrt (S.scalar t x))) :
     Nonempty (BufferedCanonical S alpha (max C1 C2 + 1) H x t) := by
   obtain ⟨B, _, _⟩ := W.exists_bufferedCanonical_with_witness htol hcap
@@ -163,8 +163,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
   {eps A C alpha H : ℝ} {p : M} {t : ℝ}
 
 theorem CanonicalWitness.exists_bufferedCanonical_of_neck

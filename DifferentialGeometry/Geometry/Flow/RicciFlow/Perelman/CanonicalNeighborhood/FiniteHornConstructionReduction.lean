@@ -52,11 +52,11 @@ open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal
 
 universe u
 
-variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
+variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
   [SigmaCompactSpace W]
 
 omit [SigmaCompactSpace W] in
-theorem FiniteHorn.exists_finiteHorn_neck_precision_eq_of_le {g : SmoothRiemannianMetric ThreeSpaceModel W}
+theorem FiniteHorn.exists_finiteHorn_neck_precision_eq_of_le {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
     (H : FiniteHorn g) {alpha : ℝ} (halpha : 0 < alpha) (hsmall : alpha < 1 / 11)
     (hle : H.neckPrecision ≤ alpha) :
     ∃ H' : FiniteHorn g, H'.neckPrecision = alpha ∧ H'.collarDepth = H.collarDepth := by
@@ -72,10 +72,10 @@ theorem FiniteHorn.exists_finiteHorn_neck_precision_eq_of_le {g : SmoothRiemanni
   obtain ⟨cyl, F, p, hcenter, hcross, hsource, hQ, hcmp⟩ := hi x hx
   obtain ⟨cmp⟩ := hcmp
   exact ⟨cyl, F, p, hcenter, hcross, hsource, hQ,
-    ⟨Geometry.Metric.MetricComparisonOn.mono cmp (subset_refl _) horder hle⟩⟩
+    ⟨Metric.Comparison.MetricComparisonOn.mono cmp (subset_refl _) horder hle⟩⟩
 
 omit [SigmaCompactSpace W] in
-theorem exists_finiteHorn_neck_precision_eq_iff_le {g : SmoothRiemannianMetric ThreeSpaceModel W} {alpha : ℝ}
+theorem exists_finiteHorn_neck_precision_eq_iff_le {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} {alpha : ℝ}
     (halpha : 0 < alpha) (hsmall : alpha < 1 / 11) :
     (∃ H : FiniteHorn g, H.neckPrecision = alpha) ↔
       ∃ H : FiniteHorn g, H.neckPrecision ≤ alpha :=
@@ -84,7 +84,7 @@ theorem exists_finiteHorn_neck_precision_eq_iff_le {g : SmoothRiemannianMetric T
       fun _ h => h.1⟩
 
 omit [SigmaCompactSpace W] in
-theorem FiniteHorn.exists_finiteHorn_collar_depth_eq_of_le {g : SmoothRiemannianMetric ThreeSpaceModel W}
+theorem FiniteHorn.exists_finiteHorn_collar_depth_eq_of_le {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
     (H : FiniteHorn g) {collar : ℝ} (hcollar : 0 < collar) (hle : collar ≤ H.collarDepth) :
     ∃ H' : FiniteHorn g, H'.collarDepth = collar ∧ H'.neckPrecision = H.neckPrecision := by
   have hsource : (Set.univ : Set (Sphere 2)) ×ˢ Set.Icc (-collar) collar ⊆
@@ -100,10 +100,10 @@ theorem FiniteHorn.exists_finiteHorn_collar_depth_eq_of_le {g : SmoothRiemannian
   obtain ⟨cyl, F, p, hcenter, hcross, hsource', hQ, hcmp⟩ := hi x hx
   obtain ⟨cmp⟩ := hcmp
   exact ⟨cyl, F, p, hcenter, hcross, Set.Subset.trans hsource hsource', hQ,
-    ⟨Geometry.Metric.MetricComparisonOn.mono cmp hsource le_rfl le_rfl⟩⟩
+    ⟨Metric.Comparison.MetricComparisonOn.mono cmp hsource le_rfl le_rfl⟩⟩
 
 omit [SigmaCompactSpace W] in
-theorem exists_finiteHorn_collar_depth_eq_iff_le {g : SmoothRiemannianMetric ThreeSpaceModel W} {collar : ℝ}
+theorem exists_finiteHorn_collar_depth_eq_iff_le {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} {collar : ℝ}
     (hcollar : 0 < collar) :
     (∃ H : FiniteHorn g, H.collarDepth = collar) ↔
       ∃ H : FiniteHorn g, collar ≤ H.collarDepth :=

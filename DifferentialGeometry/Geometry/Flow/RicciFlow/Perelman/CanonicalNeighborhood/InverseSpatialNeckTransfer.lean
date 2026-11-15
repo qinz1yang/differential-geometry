@@ -25,8 +25,8 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-variable {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel}
-  {L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {subseq : ℕ → ℕ}
+variable {X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
+  {L : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {subseq : ℕ → ℕ}
   {Phi : PointedRiemannianConvergenceMaps X L subseq}
 
 theorem eventually_spatialNeck_inverse_transport_on_compact
@@ -37,13 +37,13 @@ theorem eventually_spatialNeck_inverse_transport_on_compact
     ∀ᶠ k in atTop, K ⊆ Phi.source k ∧ ∀ x ∈ K,
       2 ≤ metricScalarAt L.metric x →
       ∀ A : Set L.M, A ⊆ interior K →
-      ∀ nk : SpatialNeck (X.obj (subseq k)).metric
-        (neckModelTolerance alpha) (Phi.map k x),
+      ∀ nk : Geometry.Neck.SpatialNeck (X.obj (subseq k)).metric
+        (Geometry.Neck.neckModelTolerance alpha) (Phi.map k x),
       (∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, nk.map y ∈ Phi.map k '' A) →
-      ∃ nk' : SpatialNeck L.metric (2 * alpha) x,
-        nk'.map = partialDiffeomorphTransMixed nk.map (Phi.partialDiffeomorph k).symm := by
+      ∃ nk' : Geometry.Neck.SpatialNeck L.metric (2 * alpha) x,
+        nk'.map = Geometry.Metric.partialDiffeomorphTransMixed nk.map (Phi.partialDiffeomorph k).symm := by
   filter_upwards [eventually_scalar_normalized_inverse_comparison C hcanonical K hK
-    (⌈(2 * alpha)⁻¹⌉₊) (neckSourceTolerance_pos ha)] with k hk
+    (⌈(2 * alpha)⁻¹⌉₊) (Geometry.Neck.neckSourceTolerance_pos ha)] with k hk
   refine ⟨hk.1, ?_⟩
   intro x hx hscalar A hA nk houter
   obtain ⟨hq, hcmp⟩ := hk.2 x hx hscalar
@@ -56,12 +56,12 @@ theorem eventually_spatialNeck_inverse_transport_on_compact
   exact nk.exists_transport_of_local_comparisons
     (lt_of_lt_of_le (by norm_num : (0 : ℝ) < 2) hscalar)
     (Phi.partialDiffeomorph k).symm cmp ha hsmall
-    (neckSourceTolerance_pos ha).le le_rfl le_rfl hbase houter htarget
+    (Geometry.Neck.neckSourceTolerance_pos ha).le le_rfl le_rfl hbase houter htarget
 
 private theorem spatialNeck_cast_map
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x y : M} (h : x = y)
-    (nk : SpatialNeck g eps x) : (h ▸ nk : SpatialNeck g eps y).map = nk.map := by
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {x y : M} (h : x = y)
+    (nk : Geometry.Neck.SpatialNeck g eps x) : (h ▸ nk : Geometry.Neck.SpatialNeck g eps y).map = nk.map := by
   cases h
   rfl
 
@@ -73,12 +73,12 @@ theorem eventually_spatialNeck_inverse_transport_of_window_subset_ball
     (hcompact : IsCompact (riemannianClosedBallOf L.metric L.basepoint R)) :
     ∀ᶠ n in atTop, ∀ x : (X.obj (subseq n)).M,
       2 ≤ metricScalarAt L.metric ((Phi.partialDiffeomorph n).symm x) →
-      ∀ nk : SpatialNeck (X.obj (subseq n)).metric (neckModelTolerance alpha) x,
+      ∀ nk : Geometry.Neck.SpatialNeck (X.obj (subseq n)).metric (Geometry.Neck.neckModelTolerance alpha) x,
         (∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹,
           nk.map y ∈ riemannianClosedBallOf (X.obj (subseq n)).metric (X.obj (subseq n)).basepoint r) →
         x ∈ Phi.target n ∧
-        ∃ out : SpatialNeck L.metric (2 * alpha) ((Phi.partialDiffeomorph n).symm x),
-          out.map = partialDiffeomorphTransMixed nk.map (Phi.partialDiffeomorph n).symm := by
+        ∃ out : Geometry.Neck.SpatialNeck L.metric (2 * alpha) ((Phi.partialDiffeomorph n).symm x),
+          out.map = Geometry.Metric.partialDiffeomorphTransMixed nk.map (Phi.partialDiffeomorph n).symm := by
   let A := riemannianClosedBallOf L.metric L.basepoint (factor * r)
   let K := riemannianClosedBallOf L.metric L.basepoint R
   have hopen : IsOpen (riemannianBallOf L.metric L.basepoint R) :=
@@ -116,7 +116,7 @@ theorem eventually_spatialNeck_inverse_transport_of_window_subset_ball
   have hxcap := capture x hx
   have hright : Phi.map n ((Phi.partialDiffeomorph n).symm x) = x :=
     (Phi.partialDiffeomorph n).right_inv hxcap.1
-  let nk' : SpatialNeck (X.obj (subseq n)).metric (neckModelTolerance alpha)
+  let nk' : Geometry.Neck.SpatialNeck (X.obj (subseq n)).metric (Geometry.Neck.neckModelTolerance alpha)
       (Phi.map n ((Phi.partialDiffeomorph n).symm x)) := hright.symm ▸ nk
   have houter : ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, nk'.map y ∈ Phi.map n '' A := by
     intro y hy
@@ -151,8 +151,8 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-variable {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel}
-  {L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {subseq : ℕ → ℕ}
+variable {X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
+  {L : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {subseq : ℕ → ℕ}
   {Phi : PointedRiemannianConvergenceMaps X L subseq}
 
 theorem eventually_spatialNeck_inverse_transport_of_mem_closedBall
@@ -165,17 +165,17 @@ theorem eventually_spatialNeck_inverse_transport_of_mem_closedBall
       Phi.map k x ∈ riemannianClosedBallOf (X.obj (subseq k)).metric
         (X.obj (subseq k)).basepoint rho →
       2 ≤ metricScalarAt L.metric x →
-      ∀ nk : SpatialNeck (X.obj (subseq k)).metric
-        (neckModelTolerance alpha) (Phi.map k x),
-      ∃ nk' : SpatialNeck L.metric (2 * alpha) x,
-        nk'.map = partialDiffeomorphTransMixed nk.map (Phi.partialDiffeomorph k).symm := by
+      ∀ nk : Geometry.Neck.SpatialNeck (X.obj (subseq k)).metric
+        (Geometry.Neck.neckModelTolerance alpha) (Phi.map k x),
+      ∃ nk' : Geometry.Neck.SpatialNeck L.metric (2 * alpha) x,
+        nk'.map = Geometry.Metric.partialDiffeomorphTransMixed nk.map (Phi.partialDiffeomorph k).symm := by
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
-  have hba : neckModelTolerance alpha < alpha :=
-    (neckModelTolerance_le_smallness alpha).trans_lt
-      (backgroundJetSmallness_ceil_lt_self _ ha hsmall)
+  have hba : Geometry.Neck.neckModelTolerance alpha < alpha :=
+    (Geometry.Neck.neckModelTolerance_le_smallness alpha).trans_lt
+      (Geometry.Neck.backgroundJetSmallness_ceil_lt_self _ ha hsmall)
   obtain ⟨R, hR, hneck⟩ := Geometry.Neck.exists_uniform_spatial_neck_image_radius
-    (neckModelTolerance_pos ha) hba
+    (Geometry.Neck.neckModelTolerance_pos ha) hba
   have hreference : ∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric := by
     intro k
     rw [hcanonical k]

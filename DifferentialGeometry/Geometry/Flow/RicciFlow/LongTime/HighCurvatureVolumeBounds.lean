@@ -37,7 +37,7 @@ theorem hStrongTrue (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurger
     ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier,
       ∀ _hR : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x,
-      ∃ W : SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x,
         W.capTubeHasNeckChart Hp.epsilon ∧ True := by
   refine ⟨0, fun s _ x hR => ?_⟩
   obtain ⟨W, hW⟩ := slice_canonical_above_neck Hp s x hR

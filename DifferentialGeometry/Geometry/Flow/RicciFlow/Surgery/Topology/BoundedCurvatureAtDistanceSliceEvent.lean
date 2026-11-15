@@ -38,7 +38,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
       Λ ≤ (H.toHistory.event j).incoming.flow.scalar t y →
       Λ ≤ (H.toHistory.event j).incoming.flow.scalar t y * t →
       (∀ x, q < (H.toHistory.event j).incoming.flow.scalar t x →
-        ∃ W : SpatialCanonicalWitness ((H.toHistory.event j).incoming.flow.base.metric t)
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness ((H.toHistory.event j).incoming.flow.base.metric t)
           ε C1 C2 x, W.capTubeHasNeckChart ε) →
       H.EventSlabsDerivative Ctime q j.castSucc →
       (H.toHistory.event j).incoming.DerivativeBoundBefore Ctime q t →
@@ -82,7 +82,7 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_of_not_capWindow
     (hRt : Tendsto (fun n => ((H n).toHistory.event (j n)).incoming.flow.scalar (t n) (y n) *
       t n) atTop atTop)
     (hW : ∀ n x, q n < ((H n).toHistory.event (j n)).incoming.flow.scalar (t n) x →
-      ∃ W : SpatialCanonicalWitness
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness
         (((H n).toHistory.event (j n)).incoming.flow.base.metric (t n)) ε C1 C2 x,
         W.capTubeHasNeckChart ε)
     (hslabs : ∀ n, (H n).EventSlabsDerivative Ctime (q n) (j n).castSucc)

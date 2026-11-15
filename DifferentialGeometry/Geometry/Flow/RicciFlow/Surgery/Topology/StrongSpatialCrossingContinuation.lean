@@ -58,10 +58,10 @@ def StrongSpatialCrossingContinuation (P₀ : OrientedThreeStage.{u}) (g₀ : P�
             qs < (H.toHistory.event j).incoming.flow.scalar t y →
             (H.toHistory.event j).incoming.flow.scalar t y * (t - H.time j.castSucc) < θ →
             ¬ H.CapWindowPoint records j.castSucc y t Dcap θcap →
-            ∃ W : SpatialCanonicalWitness
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness
                 ((H.toHistory.event j).incoming.flow.base.metric t) ε Cx Cx y,
               W.capTubeHasNeckChart ε ∧
-                ((∃ n, W.alternative = .neck n) →
+                ((∃ n, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) →
                   H.toHistory.HistoryStrongNeck j.castSucc (H.toHistory.event j).incoming ε₁
                     y t)) ∧
       ∀ (s : ℝ)
@@ -86,9 +86,9 @@ def StrongSpatialCrossingContinuation (P₀ : OrientedThreeStage.{u}) (g₀ : P�
             qs < G.flow.scalar t y →
             G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) < θ →
             ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t Dcap θcap →
-            ∃ W : SpatialCanonicalWitness (G.flow.base.metric t) ε Cx Cx y,
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric t) ε Cx Cx y,
               W.capTubeHasNeckChart ε ∧
-                ((∃ n, W.alternative = .neck n) →
+                ((∃ n, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) →
                   H.toHistory.HistoryStrongNeck (Fin.last H.eventCount) G ε₁ y t)
 
 theorem spatialCrossingContinuation_of_strongSpatialCrossingContinuation

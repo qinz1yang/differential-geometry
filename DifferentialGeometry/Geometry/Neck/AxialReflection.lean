@@ -156,11 +156,11 @@ section Reflection
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 noncomputable def axialReflectionMetricComparison
     {h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder}
-    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : Cylinder → M} {U : Set Cylinder}
+    {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {F : Cylinder → M} {U : Set Cylinder}
     {times : Set ℝ} {order : ℕ} {eps : ℝ}
     (hiso : ∀ s ∈ times, ∀ y : Cylinder, ∀ v w : TangentSpace CylinderModel y,
       (h s).inner (cylinderAxialReflection y)
@@ -168,9 +168,9 @@ noncomputable def axialReflectionMetricComparison
           (mfderiv CylinderModel CylinderModel (cylinderAxialReflection : Cylinder → Cylinder) y w) =
         (h s).inner y v w)
     (hU : ∀ y ∈ U, cylinderAxialReflection y ∈ U)
-    (hF : ∀ y ∈ U, MDifferentiableAt CylinderModel ThreeSpaceModel F (cylinderAxialReflection y))
-    (C : MetricComparisonOn h g F U times order eps) :
-    MetricComparisonOn h g (fun y => F (cylinderAxialReflection y)) U times order eps := by
+    (hF : ∀ y ∈ U, MDifferentiableAt CylinderModel Topology.Manifold.ThreeSpaceModel F (cylinderAxialReflection y))
+    (C : Metric.Comparison.MetricComparisonOn h g F U times order eps) :
+    Metric.Comparison.MetricComparisonOn h g (fun y => F (cylinderAxialReflection y)) U times order eps := by
   have hT : ∀ s ∈ times, ∀ y : Cylinder, ∀ v w : TangentSpace CylinderModel y,
       (h s).inner (cylinderAxialReflectionIsometry y)
           (mfderiv CylinderModel CylinderModel (cylinderAxialReflectionIsometry : Cylinder → Cylinder) y v)
@@ -183,19 +183,19 @@ noncomputable def axialReflectionMetricComparison
       (h s).inner y v w
     exact hiso s hs y v w
   have hF' : ∀ y ∈ cylinderAxialReflectionIsometry ⁻¹' U,
-      MDifferentiableAt CylinderModel ThreeSpaceModel F (cylinderAxialReflectionIsometry y) := by
+      MDifferentiableAt CylinderModel Topology.Manifold.ThreeSpaceModel F (cylinderAxialReflectionIsometry y) := by
     intro y hy
     have hyU : y ∈ U := by
       have h := hU (cylinderAxialReflection y) hy
       simpa only [cylinderAxialReflection_apply, neg_neg] using h
-    change MDifferentiableAt CylinderModel ThreeSpaceModel F (cylinderAxialReflection y)
+    change MDifferentiableAt CylinderModel Topology.Manifold.ThreeSpaceModel F (cylinderAxialReflection y)
     exact hF y hyU
   let CG := toGeneralMetricComparison C
   let CG' : DifferentialGeometry.MetricComparison h g
       (fun y => F (cylinderAxialReflectionIsometry y))
       (cylinderAxialReflectionIsometry ⁻¹' U) times order eps :=
     CG.comp_model_isometry cylinderAxialReflectionIsometry hT hF'
-  exact Geometry.Metric.MetricComparisonOn.mono (ofGeneralMetricComparison CG')
+  exact Metric.Comparison.MetricComparisonOn.mono (ofGeneralMetricComparison CG')
     (fun y hy => hU y hy) le_rfl le_rfl
 
 end Reflection

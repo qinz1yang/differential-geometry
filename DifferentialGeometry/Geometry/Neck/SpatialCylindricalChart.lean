@@ -62,11 +62,11 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M]
-  {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+  {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {p : M}
 
 def SpatialNeck.cylindricalChart (nk : SpatialNeck g eps p) :
-    Geometry.Neck.cylindricalChart ThreeSpaceModel (M := M) :=
+    Geometry.Neck.cylindricalChart Topology.Manifold.ThreeSpaceModel (M := M) :=
   let U : TopologicalSpace.Opens Cylinder :=
     ⟨univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, isOpen_univ.prod isOpen_Ioo⟩
   { domain := U
@@ -160,8 +160,8 @@ namespace DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow.Surgery.Topology
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-  {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {p : M}
 
 theorem SpatialNeck.exists_sign_axial_gradient_bound_on_preconnected
     {eps₀ eps₁ : ℝ} {p₀ p₁ : M}
@@ -210,7 +210,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovC
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {x : M}
 
 theorem SpatialNeck.cylindricalChart_region (nk : SpatialNeck g eps x)
     (A : Set (SpatialNeck.cylindricalChart nk).domain) :
@@ -248,7 +248,7 @@ variable {p : M}
 
 theorem SpatialNeck.not_mem_image_window_of_ricci_lower_bound
     (nk : SpatialNeck g eps p) {x : M} {κ : ℝ}
-    (hRic : ∀ v : TangentSpace ThreeSpaceModel x, κ * g.inner x v v ≤ ricciTensor g x v v)
+    (hRic : ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x, κ * g.inner x v v ≤ ricciTensor g x v v)
     (hκ : 5772 * metricScalarAt g p * eps < κ) :
     x ∉ nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) := by
   rw [← SpatialNeck.cylindricalChart_region_univ nk]

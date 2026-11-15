@@ -18,8 +18,8 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem SpatialNeck.exists_outward_graph_orientation
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
     (f : Sphere 2 → ℝ) (hf : ContMDiff SphereModel 𝓘(ℝ) ∞ f)
     (hsmall : ∀ q, |f q| < 1 / 10) (hzero : f nk.center = 0)
     {W S : Set M} (hregular : closure (interior W) = W) (hS : IsClosed S)

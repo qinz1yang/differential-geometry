@@ -31,12 +31,12 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.windowedArm_partialDif
     [TopologicalSpace A] [ChartedSpace ThreeSpace A]
     [TopologicalSpace B] [ChartedSpace ThreeSpace B]
     [TopologicalSpace C] [ChartedSpace ThreeSpace C]
-    (f : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder A ∞)
-    (g : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel A B ∞)
-    (h : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel B C ∞) :
-    partialDiffeomorphTransMixed f (partialDiffeomorphTransMixed g h) =
-      partialDiffeomorphTransMixed (partialDiffeomorphTransMixed f g) h := by
-  apply (show Function.Injective (fun k : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder C ∞ =>
+    (f : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder A ∞)
+    (g : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel A B ∞)
+    (h : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel B C ∞) :
+    Geometry.Metric.partialDiffeomorphTransMixed f (Geometry.Metric.partialDiffeomorphTransMixed g h) =
+      Geometry.Metric.partialDiffeomorphTransMixed (Geometry.Metric.partialDiffeomorphTransMixed f g) h := by
+  apply (show Function.Injective (fun k : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder C ∞ =>
       k.toPartialEquiv) from by
     intro k l hkl
     cases k
@@ -48,9 +48,9 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.windowedArm_partialDif
 theorem exists_windowed_tolerances_for_original_arm_neck_positions :
     ∃ delta : ℕ → ℝ, (∀ i, 0 < delta i) ∧ Tendsto delta atTop (𝓝 0) ∧
       ∀ (M : ℕ → Type u) [∀ i, TopologicalSpace (M i)]
-        [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold ThreeSpaceModel ∞ (M i)]
+        [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)]
         [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
-        (D : ℕ → RealTimeInterval) (S : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := M i) (D i)),
+        (D : ℕ → RealTimeInterval) (S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)),
         (∀ i, IsSolutionOn (S i)) →
         (∀ i, TangentOrientationSection (M i)) → ∀ (kappa : ℝ)
           (x : ∀ i, M i) (t eps : ℕ → ℝ)
@@ -64,13 +64,13 @@ theorem exists_windowed_tolerances_for_original_arm_neck_positions :
               Icc ((i : ℝ) + 1) (2 * ((i : ℝ) + 1))) →
             ∀ theta : ℝ, 0 < theta →
               (∀ᶠ i in atTop, theta ≤ comparisonAngle (ell i 0) (ell i 1)
-                (metricDistance ((S i).base.metric (t i))
+                (Geometry.Metric.metricDistance ((S i).base.metric (t i))
                   ((arms i 0).point (ell i 0)) ((arms i 1).point (ell i 1)))) →
               ∀ alpha : ℝ, 0 < alpha → 2 * alpha < 1 / 11 → ∀ H : ℝ,
                 ∃ phi : ℕ → ℕ, StrictMono phi ∧ ∃ r : ℝ≥0, 0 < r ∧ ∃ᶠ i in atTop,
-                  ∃ (modelMap : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder (W (phi i)).model.M ∞)
+                  ∃ (modelMap : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder (W (phi i)).model.M ∞)
                     (nk : StrongNeck (S (phi i)) (2 * alpha) (x (phi i)) (t (phi i))),
-                    nk.map = partialDiffeomorphTransMixed modelMap (W (phi i)).embedding ∧
+                    nk.map = Geometry.Metric.partialDiffeomorphTransMixed modelMap (W (phi i)).embedding ∧
                     (∀ j : Fin 2, (r : ℝ) / Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i))) ∈
                       Ioo 0 (arms (phi i) j).length) ∧
                     (∀ j : Fin 2, ∀ s ∈ Icc 0 ((r : ℝ) / Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i)))),
@@ -101,7 +101,7 @@ theorem exists_windowed_tolerances_for_original_arm_neck_positions :
       fun i => (hlength i j).1.trans (mul_le_mul_of_nonneg_left (hell i j).2 (Real.sqrt_nonneg _))
     exact (tendsto_atTop_mono hl hnat).comp hphi.tendsto_atTop
   have hradial (j : Fin 2) (r : ℝ≥0) :
-      metricDistance (L.S.base.metric 0) L.basepoint (rays (j, r)) = r := by
+      Geometry.Metric.metricDistance (L.S.base.metric 0) L.basepoint (rays (j, r)) = r := by
     rw [← hraybase j]
     simpa only [NNReal.coe_zero, zero_sub, abs_neg, abs_of_nonneg r.coe_nonneg] using hraymetric j 0 r
   obtain ⟨r, hr, hpositions⟩ := exists_frequently_original_arm_opposite_neck_coordinates
@@ -111,7 +111,7 @@ theorem exists_windowed_tolerances_for_original_arm_neck_positions :
   refine ⟨phi, hphi, r, hr, hpositions.mono ?_⟩
   intro i hi
   obtain ⟨nk, hmap, hmem, htarget, hsides⟩ := hi
-  refine ⟨partialDiffeomorphTransMixed e.toPartialDiffeomorph (F.partialDiffeomorph i),
+  refine ⟨Geometry.Metric.partialDiffeomorphTransMixed e.toPartialDiffeomorph (F.partialDiffeomorph i),
     nk, ?_, hmem, htarget, hsides⟩
   exact hmap.trans (_root_.DifferentialGeometry.Geometry.Neck.windowedArm_partialDiffeomorph_trans_assoc e.toPartialDiffeomorph
     (F.partialDiffeomorph i) (W (phi i)).embedding)
@@ -143,9 +143,9 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem exists_windowed_tolerances_for_original_arm_opposite_slices :
     ∃ delta : ℕ → ℝ, (∀ i, 0 < delta i) ∧ Tendsto delta atTop (𝓝 0) ∧
       ∀ (M : ℕ → Type u) [∀ i, TopologicalSpace (M i)]
-        [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold ThreeSpaceModel ∞ (M i)]
+        [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)]
         [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
-        (D : ℕ → RealTimeInterval) (S : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := M i) (D i)),
+        (D : ℕ → RealTimeInterval) (S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)),
         (∀ i, IsSolutionOn (S i)) →
         (∀ i, TangentOrientationSection (M i)) → ∀ (kappa : ℝ)
           (x : ∀ i, M i) (t eps : ℕ → ℝ)
@@ -159,13 +159,13 @@ theorem exists_windowed_tolerances_for_original_arm_opposite_slices :
               Icc ((i : ℝ) + 1) (2 * ((i : ℝ) + 1))) →
             ∀ theta : ℝ, 0 < theta →
               (∀ᶠ i in atTop, theta ≤ comparisonAngle (ell i 0) (ell i 1)
-                (metricDistance ((S i).base.metric (t i))
+                (Geometry.Metric.metricDistance ((S i).base.metric (t i))
                   ((arms i 0).point (ell i 0)) ((arms i 1).point (ell i 1)))) →
               ∀ alpha : ℝ, 0 < alpha → 2 * alpha < 1 / 11 → ∀ H : ℝ, 0 < H →
                 ∃ phi : ℕ → ℕ, StrictMono phi ∧ ∃ r : ℝ≥0, 0 < r ∧ ∃ᶠ i in atTop,
-                  ∃ (modelMap : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder (W (phi i)).model.M ∞)
+                  ∃ (modelMap : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder (W (phi i)).model.M ∞)
                     (nk : StrongNeck (S (phi i)) (2 * alpha) (x (phi i)) (t (phi i))),
-                    nk.map = partialDiffeomorphTransMixed modelMap (W (phi i)).embedding ∧
+                    nk.map = Geometry.Metric.partialDiffeomorphTransMixed modelMap (W (phi i)).embedding ∧
                     (∀ j : Fin 2, (r : ℝ) / Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i))) ∈
                       Ioo 0 (arms (phi i) j).length) ∧
                     (∀ j : Fin 2, ∀ s ∈ Icc 0 ((r : ℝ) / Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i)))),

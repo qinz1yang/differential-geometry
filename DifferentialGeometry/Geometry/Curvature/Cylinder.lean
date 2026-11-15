@@ -28,7 +28,7 @@ theorem ricciTensor_cylinderMetric
   exact (congrArg (fun a : ℝ ↦ ricciTensor g x.1 v.1 w.1 + a)
     (ricciTensor_line_eq_zero _ x.2 v.2 w.2)).trans (add_zero _)
 
-theorem ricciSharp_cylinderReferenceMetric {s : ℝ} (hs : s ≤ 0) (y : Cylinder)
+theorem ricciSharp_cylinderReferenceMetric {s : ℝ} (hs : s ≤ 0) (y : Neck.Cylinder)
     (v : TangentSpace Neck.CylinderModel y) :
     ricciSharp (Neck.cylinderReferenceMetric s) y v = ((2 * (1 - s))⁻¹ • v.1, (0 : ℝ)) := by
   have hmax : max (2 * (1 - s)) 1 = 2 * (1 - s) := max_eq_left (by linarith)

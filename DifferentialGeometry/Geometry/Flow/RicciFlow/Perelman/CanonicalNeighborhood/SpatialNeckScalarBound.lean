@@ -28,8 +28,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatialNeck_scalar_upper_bound :
     ∃ eta₀ : ℝ, 0 < eta₀ ∧
       ∀ (M : Type*) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
-        (g : SmoothRiemannianMetric ThreeSpaceModel M), RiemannianMetricComplete g →
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
+        (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M), RiemannianMetricComplete g →
         DifferentialGeometry.Geometry.HasNonnegativeSectionalCurvature g →
         ∃ C : ℝ, ∀ (p : M) (eta : ℝ), eta ≤ eta₀ →
           SpatialNeck g eta p → metricScalarAt g p ≤ C := by
@@ -38,15 +38,15 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatialNeck_scalar_uppe
   refine ⟨eta₀, heta₀, ?_⟩
   intro M _ _ _ _ _ _ g hg hsec
   classical
-  let _ : IsManifold ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
-  let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace ThreeSpaceModel M
+  let _ : IsManifold Topology.Manifold.ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
+  let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace Topology.Manifold.ThreeSpaceModel M
   let _ : T3Space M := inferInstance
-  let _ : RiemannianBundle (fun x : M => TangentSpace ThreeSpaceModel x) := ⟨g.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle ThreeSpace (fun x : M => TangentSpace ThreeSpaceModel x) :=
+  let _ : RiemannianBundle (fun x : M => TangentSpace Topology.Manifold.ThreeSpaceModel x) := ⟨g.toRiemannianMetric⟩
+  let _ : IsContinuousRiemannianBundle ThreeSpace (fun x : M => TangentSpace Topology.Manifold.ThreeSpaceModel x) :=
     ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  let _ : MetricSpace M := riemMetricSpace (I := ThreeSpaceModel) (M := M)
-  have hEnorm : IsMetricNorm (I := ThreeSpaceModel) g := fun x v =>
-    tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := ThreeSpaceModel) g x v
+  let _ : MetricSpace M := riemMetricSpace (I := Topology.Manifold.ThreeSpaceModel) (M := M)
+  have hEnorm : IsMetricNorm (I := Topology.Manifold.ThreeSpaceModel) g := fun x v =>
+    tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := Topology.Manifold.ThreeSpaceModel) g x v
   by_contra hbound
   have hlarge (n : ℕ) : ∃ (p : M) (eta : ℝ) (heta : eta ≤ eta₀)
       (nk : SpatialNeck g eta p), (n : ℝ) < metricScalarAt g p := by

@@ -31,7 +31,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 structure StaticTerminalLimit (X : FlowSequence.{u}) (depthBound : ℝ) where
   carrier_window : ∀ i, Set.Icc (-depthBound) 0 ⊆ (X.interval i).carrier
   regular_window : ∀ i, Set.Ioo (-depthBound) 0 ⊆ (X.interval i).regular
-  space : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel
+  space : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel
   subseq : ℕ → ℕ
   strictMono : StrictMono subseq
   maps : PointedRiemannianConvergenceMaps (X.atTime 0) space subseq

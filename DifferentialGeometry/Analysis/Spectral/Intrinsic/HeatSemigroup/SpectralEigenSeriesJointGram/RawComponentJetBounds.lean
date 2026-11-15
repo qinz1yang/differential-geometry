@@ -160,21 +160,21 @@ lemma exists_rawCompOnE_eigen_jet_le_lambda_pow
     (Jdx : Fin 2 → Fin (Module.finrank ℝ E)) (m : ℕ)
     {B : Set E} (hB_compact : IsCompact B) (hB : B ⊆ interior (extChartAt I α).target) :
     ∃ (C : ℝ) (p : ℕ), 0 ≤ C ∧
-      ∀ (m' : ℕ), m' ≤ m → ∀ (i : TensorEigenIdx (I := I) (M := M) g 0 2), ∀ y ∈ B,
+      ∀ (m' : ℕ), m' ≤ m → ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2), ∀ y ∈ B,
         ‖iteratedFDerivWithin ℝ m' (tensorChartComponentOnModel (I := I) (M := M) g
             (eigenvectorSmooth (I := I) (M := M) g 0 2 i) α Jdx)
             (interior (extChartAt I α).target) y‖ ≤
-          C * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ p := by
+          C * (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ p := by
   classical
   set kE : ℕ := Module.finrank ℝ E + 2 * m + 1 with hkE_def
   obtain ⟨Cdec, hCdec_nn, hCdec⟩ :=
     eigenvectorSmooth_toHs_norm_le_lambda_pow (I := I) (M := M) g kE
   have hper : ∀ m' : ℕ, m' ≤ m → ∃ Cm' : ℝ, 0 ≤ Cm' ∧
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g 0 2), ∀ y ∈ B,
+      ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2), ∀ y ∈ B,
         ‖iteratedFDerivWithin ℝ m' (tensorChartComponentOnModel (I := I) (M := M) g
             (eigenvectorSmooth (I := I) (M := M) g 0 2 i) α Jdx)
             (interior (extChartAt I α).target) y‖ ≤
-          Cm' * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * kE) := by
+          Cm' * (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * kE) := by
     intro m' hm'
     have h_super : 2 * kE > Module.finrank ℝ E + 2 * m' := by rw [hkE_def]; omega
     obtain ⟨Cj, hCj_nn, hCj⟩ :=
@@ -183,16 +183,16 @@ lemma exists_rawCompOnE_eigen_jet_le_lambda_pow
     refine ⟨Cj * Cdec, by positivity, fun i y hy => ?_⟩
     have h1 := hCj (eigenvectorSmooth (I := I) (M := M) g 0 2 i) y hy
     have h2 := hCdec i
-    have hbase_nn : (0 : ℝ) ≤ (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * kE) := by
+    have hbase_nn : (0 : ℝ) ≤ (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * kE) := by
       have := tensor_lambda_nonneg (I := I) (M := M) i; positivity
     calc ‖iteratedFDerivWithin ℝ m' (tensorChartComponentOnModel (I := I) (M := M) g
             (eigenvectorSmooth (I := I) (M := M) g 0 2 i) α Jdx)
             (interior (extChartAt I α).target) y‖
         ≤ Cj * ‖SmoothCcTensor.toHs (g := g) (r := 0) (s := 2) (2 * kE)
             (eigenvectorSmooth (I := I) (M := M) g 0 2 i)‖ := h1
-      _ ≤ Cj * (Cdec * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * kE)) :=
+      _ ≤ Cj * (Cdec * (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * kE)) :=
           mul_le_mul_of_nonneg_left h2 hCj_nn
-      _ = Cj * Cdec * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * kE) := by ring
+      _ = Cj * Cdec * (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * kE) := by ring
   choose Cf hCf_nn hCf using hper
   set Cmax : ℝ := (Finset.range (m + 1)).sup'
     (Finset.nonempty_range_iff.mpr (Nat.succ_ne_zero m))

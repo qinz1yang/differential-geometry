@@ -69,7 +69,7 @@ theorem terminal_compactnessInput_of_terminalLimit_exists {kappa sigma : ℝ} {P
   obtain ⟨epsStar, hpos, hmain⟩ := h
   refine ⟨epsStar, hpos, fun eps heps hle X hb hd => ?_⟩
   obtain ⟨L⟩ := hmain eps heps hle X hb hd
-  let P : MetricCompactLimit.{u, 0, 0} (I := ThreeSpaceModel) (X.toFlowSequence.atTime 0) :=
+  let P : MetricCompactLimit.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) (X.toFlowSequence.atTime 0) :=
     { subseq := L.subseq
       strictMono := L.strictMono
       limit := L.space
@@ -92,7 +92,7 @@ def TerminalLimitMetricCompactnessInput (kappa sigma : ℝ) (Phi : ℝ → ℝ) 
   ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
     ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
       BoundedAtDistance X → TerminalDerivativeBounds X →
-      ∃ P : MetricCompactLimit.{u, 0, 0} (I := ThreeSpaceModel) (X.toFlowSequence.atTime 0),
+      ∃ P : MetricCompactLimit.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) (X.toFlowSequence.atTime 0),
         (∀ k, P.convergence.metrics.domain k =
           CanonicalMetricCompactness.canonicalSourceData P.maps k) ∧
         MetricSourceCapture P.maps ∧
@@ -102,7 +102,7 @@ def TerminalLimitMetricCompactnessInput (kappa sigma : ℝ) (Phi : ℝ → ℝ) 
           (P.maps.partialDiffeomorph (i + 1)).source) ∧
         (∃ o : TangentOrientationSection P.limit.M,
           ∀ i y, y ∈ (P.maps.partialDiffeomorph i).source →
-            ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph i) y),
+            ∃ hf : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph i) y),
               PreservesTangentOrientationAt o (X.orientation (P.subseq i))
                 (P.maps.partialDiffeomorph i) y hf) ∧
         (∃ C : ℝ, ∀ x, metricScalarAt P.limit.metric x ≤ C) ∧

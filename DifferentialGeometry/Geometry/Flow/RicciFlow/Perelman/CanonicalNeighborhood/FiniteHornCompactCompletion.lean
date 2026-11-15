@@ -17,25 +17,25 @@ open DifferentialGeometry.Tensor0SBundle
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_compact_complete_metric_depth :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ outer : ℕ, ∃ inner : ℕ,
         closure (H.subend inner) ⊆ H.subend outer ∧
         ∀ A B : Set W, IsCompact A → IsCompact B →
           A ⊆ H.subend inner → B ⊆ H.subend inner →
-          ∃ (g' : SmoothRiemannianMetric ThreeSpaceModel W) (U K : Set W) (eta : ℝ),
+          ∃ (g' : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (U K : Set W) (eta : ℝ),
             RiemannianMetricComplete g' ∧ IsOpen U ∧ IsCompact K ∧ 0 < eta ∧
             K ⊆ U ∧ A ∪ B ⊆ U ∧
             (∀ z ∈ U, g'.inner z = g.inner z) ∧
-            (∀ z (v : TangentSpace ThreeSpaceModel z), g.inner z v v ≤ g'.inner z v v) ∧
+            (∀ z (v : TangentSpace Topology.Manifold.ThreeSpaceModel z), g.inner z v v ≤ g'.inner z v v) ∧
             ∀ x ∈ A, ∀ y ∈ B,
               riemannianEDistOf g' x y = ENNReal.ofReal (dist x y) ∧
               (∀ z : W, dist x z + dist z y ≤ dist x y + eta →
                 z ∈ H.subend outer ∩ K) ∧
               ∀ gamma : ℝ → W,
-                ContMDiffOn 𝓘(ℝ, ℝ) ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) →
+                ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) →
                 gamma 0 = x → gamma 1 = y →
                 metricPathELength g gamma 0 1 ≤
                   ENNReal.ofReal (dist x y) + ENNReal.ofReal eta →
@@ -92,7 +92,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_compact_comp
       gcongr
       exact min_le_left _ _)
   have htrap : ∀ x ∈ A, ∀ y ∈ B, ∀ gamma : ℝ → W,
-      ContMDiffOn 𝓘(ℝ, ℝ) ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) → gamma 0 = x → gamma 1 = y →
+      ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) → gamma 0 = x → gamma 1 = y →
       metricPathELength g gamma 0 1 ≤ riemannianEDistOf g x y + ENNReal.ofReal eta →
       ∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ H.subend outer ∩ K := by
     intro x hx y hy gamma hsmooth hstart hend hnear s hs
@@ -103,7 +103,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_compact_comp
     rw [hstart, H.edist_eq_ofReal_dist] at hleft
     rw [hend, H.edist_eq_ofReal_dist] at hright
     have hsum := ((add_le_add hleft hright).trans_eq
-      (metricPathELength_add g gamma hs.1 hs.2)).trans hnear
+      (Geometry.Neck.metricPathELength_add g gamma hs.1 hs.2)).trans hnear
     rw [← ENNReal.ofReal_add dist_nonneg dist_nonneg, H.edist_eq_ofReal_dist,
       ← ENNReal.ofReal_add dist_nonneg heta.le] at hsum
     have hlength : dist x (gamma s) + dist (gamma s) y ≤ dist x y + eta :=
@@ -126,16 +126,16 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_compact_comp
 
 omit [SigmaCompactSpace W] in
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.auxiliary_sectional_nonnegative_of_distance_add
-    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
-    (g' : SmoothRiemannianMetric ThreeSpaceModel W) {U : Set W}
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+    (g' : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) {U : Set W}
     (hU : IsOpen U) (heq : ∀ z ∈ U, g'.inner z = g.inner z)
-    (hle : ∀ z (v : TangentSpace ThreeSpaceModel z), g.inner z v v ≤ g'.inner z v v)
+    (hle : ∀ z (v : TangentSpace Topology.Manifold.ThreeSpaceModel z), g.inner z v v ≤ g'.inner z v v)
     {x y : W} (hdist : riemannianEDistOf g' x y = ENNReal.ofReal (dist x y))
     {eta : ℝ} (heta : 0 ≤ eta)
     (hcapture : ∀ z : W, dist x z + dist z y ≤ dist x y + eta → z ∈ U)
     {z : W} (hz : riemannianEDistOf g' x z + riemannianEDistOf g' z y =
       riemannianEDistOf g' x y) :
-    metricRm04At (I := ThreeSpaceModel) g' z ∈ tensor04SectionalNonnegativeCone (I := ThreeSpaceModel) (M := W) := by
+    metricRm04At (I := Topology.Manifold.ThreeSpaceModel) g' z ∈ tensor04SectionalNonnegativeCone (I := Topology.Manifold.ThreeSpaceModel) (M := W) := by
   have hsum := (add_le_add (edistOf_mono g g' hle x z)
     (edistOf_mono g g' hle z y)).trans_eq (hz.trans hdist)
   rw [H.edist_eq_ofReal_dist, H.edist_eq_ofReal_dist,
@@ -152,24 +152,24 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.auxiliary_sectional
   simpa only [zero_mul, metricRm04StandardAt_apply, hslots] using H.nonnegative z (mem_univ z) v w
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_compact_complete_metric_of_endRay_dist_lt_sum
-    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
     (hsave : ∀ a b : Geometry.EndRay H.endpoint,
       dist (a.point a.length) (b.point b.length) < a.length + b.length) :
     ∀ outer : ℕ, ∃ inner : ℕ,
         closure (H.subend inner) ⊆ H.subend outer ∧
         ∀ A B : Set W, IsCompact A → IsCompact B →
           A ⊆ H.subend inner → B ⊆ H.subend inner →
-          ∃ (g' : SmoothRiemannianMetric ThreeSpaceModel W) (U K : Set W) (eta : ℝ),
+          ∃ (g' : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (U K : Set W) (eta : ℝ),
             RiemannianMetricComplete g' ∧ IsOpen U ∧ IsCompact K ∧ 0 < eta ∧
             K ⊆ U ∧ A ∪ B ⊆ U ∧
             (∀ z ∈ U, g'.inner z = g.inner z) ∧
-            (∀ z (v : TangentSpace ThreeSpaceModel z), g.inner z v v ≤ g'.inner z v v) ∧
+            (∀ z (v : TangentSpace Topology.Manifold.ThreeSpaceModel z), g.inner z v v ≤ g'.inner z v v) ∧
             ∀ x ∈ A, ∀ y ∈ B,
               riemannianEDistOf g' x y = ENNReal.ofReal (dist x y) ∧
               (∀ z : W, dist x z + dist z y ≤ dist x y + eta →
                 z ∈ H.subend outer ∩ K) ∧
               ∀ gamma : ℝ → W,
-                ContMDiffOn 𝓘(ℝ, ℝ) ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) →
+                ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) →
                 gamma 0 = x → gamma 1 = y →
                 metricPathELength g gamma 0 1 ≤
                   ENNReal.ofReal (dist x y) + ENNReal.ofReal eta →
@@ -235,7 +235,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_compact_
       gcongr
       exact min_le_left _ _)
   have htrap : ∀ x ∈ A, ∀ y ∈ B, ∀ gamma : ℝ → W,
-      ContMDiffOn 𝓘(ℝ, ℝ) ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) → gamma 0 = x → gamma 1 = y →
+      ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) → gamma 0 = x → gamma 1 = y →
       metricPathELength g gamma 0 1 ≤ riemannianEDistOf g x y + ENNReal.ofReal eta →
       ∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ H.subend outer ∩ K := by
     intro x hx y hy gamma hsmooth hstart hend hnear s hs
@@ -246,7 +246,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_compact_
     rw [hstart, H.edist_eq_ofReal_dist] at hleft
     rw [hend, H.edist_eq_ofReal_dist] at hright
     have hsum := ((add_le_add hleft hright).trans_eq
-      (metricPathELength_add g gamma hs.1 hs.2)).trans hnear
+      (Geometry.Neck.metricPathELength_add g gamma hs.1 hs.2)).trans hnear
     rw [← ENNReal.ofReal_add dist_nonneg dist_nonneg, H.edist_eq_ofReal_dist,
       ← ENNReal.ofReal_add dist_nonneg heta.le] at hsum
     have hlength : dist x (gamma s) + dist (gamma s) y ≤ dist x y + eta :=

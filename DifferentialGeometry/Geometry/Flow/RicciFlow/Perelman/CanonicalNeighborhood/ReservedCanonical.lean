@@ -15,20 +15,20 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-structure ReservedCanonicalWitness (g : SmoothRiemannianMetric ThreeSpaceModel M)
+structure ReservedCanonicalWitness (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
     (ε C1 C2 ν : ℝ) (x : M) where
-  witness : SpatialCanonicalWitness g ε C1 C2 x
+  witness : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 x
   cap_neck : witness.capTubeHasNeckChart ε
   reserve : ¬ witness.alternative.requiresVolume →
     ENNReal.ofReal (ν / (metricScalarAt g x * Real.sqrt (metricScalarAt g x))) ≤
-      riemannianVolumeMeasure ThreeSpaceModel M g (connectedComponent x)
+      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M g (connectedComponent x)
 
 namespace ReservedCanonicalWitness
-variable {g : SmoothRiemannianMetric ThreeSpaceModel M} {ε C1 C2 ν : ℝ} {x : M}
+variable {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {ε C1 C2 ν : ℝ} {x : M}
 
-def ofVolumeRequired (W : SpatialCanonicalWitness g ε C1 C2 x)
+def ofVolumeRequired (W : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 x)
     (hc : W.capTubeHasNeckChart ε) (hv : W.alternative.requiresVolume) :
     ReservedCanonicalWitness g ε C1 C2 ν x :=
   ⟨W,hc,fun h => (h hv).elim⟩
@@ -45,7 +45,7 @@ def enlarge (W : ReservedCanonicalWitness g ε C1 C2 ν x)
     apply hn
     change (W.witness.alternative.monoConstant
       (zero_lt_one.trans_le W.witness.one_le_comparison_constant) h2 W.witness.Q_pos.le).requiresVolume
-    simpa only [SpatialCanonicalAlternative.monoConstant_requiresVolume] using hv
+    simpa only [Geometry.Neck.SpatialCanonicalAlternative.monoConstant_requiresVolume] using hv
 
 def weakenReserve (W : ReservedCanonicalWitness g ε C1 C2 ν x)
     {ν' : ℝ} (h : ν' ≤ ν) : ReservedCanonicalWitness g ε C1 C2 ν' x where
@@ -60,7 +60,7 @@ theorem exists_ball_volume_of_reservedCanonicalWitness (ε C1 C2 ν : ℝ) (hν 
     ∃ k : ℝ, 0 < k ∧ ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {x : P.Carrier}
       (_V : ReservedCanonicalWitness g ε C1 C2 ν x) (r : ℝ), 0 < r →
       r^4 * normSq0S g x 4 (metricRm04At g x) ≤ 1 →
-      ENNReal.ofReal (k*r^3) ≤ riemannianVolumeMeasure ThreeSpaceModel P.Carrier g
+      ENNReal.ofReal (k*r^3) ≤ riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.Carrier g
         (riemannianBallOf g x r) := by
   obtain ⟨k₀,hk₀,h₀⟩ := exists_ball_volume_of_spatialCanonicalWitness.{u} ε C1 C2
   obtain ⟨kr,hkr,hrnd⟩ := exists_ball_volume_of_normalizedComponentVolume.{u} C1 C2 ν hν

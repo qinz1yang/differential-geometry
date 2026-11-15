@@ -19,6 +19,6 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 def StandardSolution.BoundedCurvatureSpatiallyCanonical (Θ eps τ₀ Λ C : ℝ) : Prop :=
   ∀ (S : StandardSolution) (x : EuclideanSpace ℝ (Fin 3)) (t : ℝ), t ∈ Icc τ₀ Θ →
     metricScalarAt (S.val.metric t) x ≤ Λ →
-      ∃ W : SpatialCanonicalWitness (S.val.metric t) eps C C x, W.capTubeHasNeckChart eps
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.val.metric t) eps C C x, W.capTubeHasNeckChart eps
 
 end DifferentialGeometry.RicciFlow

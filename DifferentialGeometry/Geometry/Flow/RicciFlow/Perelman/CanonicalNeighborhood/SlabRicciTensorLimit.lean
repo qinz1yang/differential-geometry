@@ -31,14 +31,14 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 variable {X : FlowSequence.{u}} {depthBound : ℝ}
 
 private def mappedRicciQuadraticField (L : StaticTerminalLimit X depthBound) (k : ℕ → ℕ)
-    (V : ∀ x : L.space.M, TangentSpace ThreeSpaceModel x) (i : ℕ) (p : ℝ × L.space.M) : ℝ :=
+    (V : ∀ x : L.space.M, TangentSpace Topology.Manifold.ThreeSpaceModel x) (i : ℕ) (p : ℝ × L.space.M) : ℝ :=
   mappedRicciCoefficient L k p.2 (V p.2) (V p.2) i p.1
 
 private theorem _root_.DifferentialGeometry.Geometry.Curvature.slabRicciTensor_eval_slots
-    {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
-    [T2Space N] (g : SmoothRiemannianMetric ThreeSpaceModel N) (x : N)
-    (slots : Fin 2 → TangentSpace ThreeSpaceModel x) :
-    metricRicciAt (I := ThreeSpaceModel) g x slots = ricciTensor (I := ThreeSpaceModel) g x (slots 0) (slots 1) := by
+    {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N]
+    [T2Space N] (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N) (x : N)
+    (slots : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel x) :
+    metricRicciAt (I := Topology.Manifold.ThreeSpaceModel) g x slots = ricciTensor (I := Topology.Manifold.ThreeSpaceModel) g x (slots 0) (slots 1) := by
   have hv : slots = vec2 (slots 0) (slots 1) := by funext i; fin_cases i <;> rfl
   rw [hv, metricRicciAt_apply_eq_ricciTensor]
   rfl
@@ -48,8 +48,8 @@ private theorem mappedRicciQuadraticField_continuousOn
     (hle : delta ≤ depthBound) (hsub : Set.Icc a b ⊆ Set.Icc (-delta) 0)
     (k : ℕ → ℕ) (i : ℕ) {K : Set L.space.M}
     (hsource : K ⊆ (L.maps.partialDiffeomorph (k i)).source)
-    (V : ∀ x : L.space.M, TangentSpace ThreeSpaceModel x)
-    (hV : ContinuousOn (fun x => (TotalSpace.mk' ThreeSpace x (V x) : TangentBundle ThreeSpaceModel L.space.M)) K) :
+    (V : ∀ x : L.space.M, TangentSpace Topology.Manifold.ThreeSpaceModel x)
+    (hV : ContinuousOn (fun x => (TotalSpace.mk' ThreeSpace x (V x) : TangentBundle Topology.Manifold.ThreeSpaceModel L.space.M)) K) :
     ContinuousOn (mappedRicciQuadraticField L k V i) (Set.Icc a b ×ˢ K) := by
   rw [continuousOn_iff_continuous_domRestrict]
   let P := ↥(Set.Icc a b ×ˢ K)
@@ -62,13 +62,13 @@ private theorem mappedRicciQuadraticField_continuousOn
     F.contMDiffOn_toFun.continuousOn.comp_continuous hx (fun q => hsource q.2.2)
   have hv := DifferentialGeometry.PartialDiffeomorph.continuous_mfderiv_apply F (by simp)
     (fun q : P => (TotalSpace.mk' ThreeSpace (q : ℝ × L.space.M).2
-      (V (q : ℝ × L.space.M).2) : TangentBundle ThreeSpaceModel L.space.M))
+      (V (q : ℝ × L.space.M).2) : TangentBundle Topology.Manifold.ThreeSpaceModel L.space.M))
     (hV.comp_continuous hx (fun q => q.2.2)) (fun q => hsource q.2.2)
   have hev := (X.term (L.subseq (k i))).isSolution.ricciCont.eval_continuous
     (P := P) (τ := fun q => (q : ℝ × L.space.M).1)
     (b := fun q => F (q : ℝ × L.space.M).2) ht
     (fun q => L.window_subset_carrier hle _ (hsub q.2.1)) hb
-    (v := fun _ q => mfderiv ThreeSpaceModel ThreeSpaceModel F (q : ℝ × L.space.M).2 (V (q : ℝ × L.space.M).2))
+    (v := fun _ q => mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F (q : ℝ × L.space.M).2 (V (q : ℝ × L.space.M).2))
     (fun _ => hv)
   refine hev.congr (fun q => ?_)
   simp only [SolutionOn.ricci]
@@ -77,15 +77,15 @@ private theorem mappedRicciQuadraticField_continuousOn
 private theorem slabComparison_ricciQuadraticField_uniform
     (L : StaticTerminalLimit X depthBound) {delta a b : ℝ}
     (hle : delta ≤ depthBound) {k : ℕ → ℕ} (hk : StrictMono k)
-    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M}
+    {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M}
     (hcomp : SlabComparison L delta k g) (hab : a ≤ b)
     (hsub : Set.Icc a b ⊆ Set.Icc (-delta) 0)
     {K : Set L.space.M} (hK : IsCompact K)
-    (V : ∀ x : L.space.M, TangentSpace ThreeSpaceModel x)
-    (hV : ContMDiffOn ThreeSpaceModel (ThreeSpaceModel.prod 𝓘(ℝ, ThreeSpace)) ∞
-      (fun x => (TotalSpace.mk' ThreeSpace x (V x) : TangentBundle ThreeSpaceModel L.space.M)) K) :
+    (V : ∀ x : L.space.M, TangentSpace Topology.Manifold.ThreeSpaceModel x)
+    (hV : ContMDiffOn Topology.Manifold.ThreeSpaceModel (Topology.Manifold.ThreeSpaceModel.prod 𝓘(ℝ, ThreeSpace)) ∞
+      (fun x => (TotalSpace.mk' ThreeSpace x (V x) : TangentBundle Topology.Manifold.ThreeSpaceModel L.space.M)) K) :
     TendstoUniformlyOn (mappedRicciQuadraticField L k V)
-      (fun p => ricciTensor (I := ThreeSpaceModel) (g p.1) p.2 (V p.2) (V p.2))
+      (fun p => ricciTensor (I := Topology.Manifold.ThreeSpaceModel) (g p.1) p.2 (V p.2) (V p.2))
       atTop (Set.Icc a b ×ˢ K) := by
   obtain ⟨C0, hC0⟩ := (isCompact_Icc.prod hK).exists_bound_of_continuousOn
     (slabComparison_metricPair_continuousOn L hle hk hcomp hab hsub hK V V hV hV)
@@ -131,7 +131,7 @@ private theorem slabComparison_ricciQuadraticField_uniform
   have hb := P.ricciQuadratic_sub_le U hU hUK0 le_rfl heps.le heps1 hsmall hp.1
     ⟨p.2, hKU hp.2⟩ (V p.2)
   change |mappedRicciQuadraticField L k V i p -
-      ricciTensor (I := ThreeSpaceModel) (g p.1) p.2 (V p.2) (V p.2)| ≤
+      ricciTensor (I := Topology.Manifold.ThreeSpaceModel) (g p.1) p.2 (V p.2) (V p.2)| ≤
     d * (432 * eps) * (g p.1).inner p.2 (V p.2) (V p.2) at hb
   have hscale : d * (432 * eps) * (g p.1).inner p.2 (V p.2) (V p.2) ≤ A * eps := by
     calc
@@ -143,22 +143,22 @@ private theorem slabComparison_ricciQuadraticField_uniform
 theorem slabComparison_ricciPair_continuousOn
     (L : StaticTerminalLimit X depthBound) {delta a b : ℝ}
     (hle : delta ≤ depthBound) {k : ℕ → ℕ} (hk : StrictMono k)
-    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M}
+    {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M}
     (hcomp : SlabComparison L delta k g) (hab : a ≤ b)
     (hsub : Set.Icc a b ⊆ Set.Icc (-delta) 0)
     {K : Set L.space.M} (hK : IsCompact K)
-    (V W : ∀ x : L.space.M, TangentSpace ThreeSpaceModel x)
-    (hV : ContMDiffOn ThreeSpaceModel (ThreeSpaceModel.prod 𝓘(ℝ, ThreeSpace)) ∞
-      (fun x => (TotalSpace.mk' ThreeSpace x (V x) : TangentBundle ThreeSpaceModel L.space.M)) K)
-    (hW : ContMDiffOn ThreeSpaceModel (ThreeSpaceModel.prod 𝓘(ℝ, ThreeSpace)) ∞
-      (fun x => (TotalSpace.mk' ThreeSpace x (W x) : TangentBundle ThreeSpaceModel L.space.M)) K) :
-    ContinuousOn (fun p : ℝ × L.space.M => ricciTensor (I := ThreeSpaceModel) (g p.1) p.2 (V p.2) (W p.2))
+    (V W : ∀ x : L.space.M, TangentSpace Topology.Manifold.ThreeSpaceModel x)
+    (hV : ContMDiffOn Topology.Manifold.ThreeSpaceModel (Topology.Manifold.ThreeSpaceModel.prod 𝓘(ℝ, ThreeSpace)) ∞
+      (fun x => (TotalSpace.mk' ThreeSpace x (V x) : TangentBundle Topology.Manifold.ThreeSpaceModel L.space.M)) K)
+    (hW : ContMDiffOn Topology.Manifold.ThreeSpaceModel (Topology.Manifold.ThreeSpaceModel.prod 𝓘(ℝ, ThreeSpace)) ∞
+      (fun x => (TotalSpace.mk' ThreeSpace x (W x) : TangentBundle Topology.Manifold.ThreeSpaceModel L.space.M)) K) :
+    ContinuousOn (fun p : ℝ × L.space.M => ricciTensor (I := Topology.Manifold.ThreeSpaceModel) (g p.1) p.2 (V p.2) (W p.2))
       (Set.Icc a b ×ˢ K) := by
   obtain ⟨m, hm⟩ := L.maps.source_subset hK
-  have hquad (Y : ∀ x : L.space.M, TangentSpace ThreeSpaceModel x)
-      (hY : ContMDiffOn ThreeSpaceModel (ThreeSpaceModel.prod 𝓘(ℝ, ThreeSpace)) ∞
-        (fun x => (TotalSpace.mk' ThreeSpace x (Y x) : TangentBundle ThreeSpaceModel L.space.M)) K) :
-      ContinuousOn (fun p : ℝ × L.space.M => ricciTensor (I := ThreeSpaceModel) (g p.1) p.2 (Y p.2) (Y p.2))
+  have hquad (Y : ∀ x : L.space.M, TangentSpace Topology.Manifold.ThreeSpaceModel x)
+      (hY : ContMDiffOn Topology.Manifold.ThreeSpaceModel (Topology.Manifold.ThreeSpaceModel.prod 𝓘(ℝ, ThreeSpace)) ∞
+        (fun x => (TotalSpace.mk' ThreeSpace x (Y x) : TangentBundle Topology.Manifold.ThreeSpaceModel L.space.M)) K) :
+      ContinuousOn (fun p : ℝ × L.space.M => ricciTensor (I := Topology.Manifold.ThreeSpaceModel) (g p.1) p.2 (Y p.2) (Y p.2))
         (Set.Icc a b ×ˢ K) := by
     have hcont : ∀ᶠ i in atTop,
         ContinuousOn (mappedRicciQuadraticField L k Y i) (Set.Icc a b ×ˢ K) := by
@@ -168,39 +168,39 @@ theorem slabComparison_ricciPair_continuousOn
     exact (slabComparison_ricciQuadraticField_uniform L hle hk hcomp hab hsub hK Y hY).continuousOn
       hcont.frequently
   exact DifferentialGeometry.Analysis.continuousOn_bilinear_apply_of_symm
-    (B := fun p : ℝ × L.space.M => ricciTensor (I := ThreeSpaceModel) (g p.1) p.2)
+    (B := fun p : ℝ × L.space.M => ricciTensor (I := Topology.Manifold.ThreeSpaceModel) (g p.1) p.2)
     (v := fun p : ℝ × L.space.M => V p.2)
     (w := fun p : ℝ × L.space.M => W p.2)
     (S := Set.Icc a b ×ˢ K)
-    (fun p v w => ricciTensor_symm (I := ThreeSpaceModel) (g p.1) p.2 v w)
+    (fun p v w => ricciTensor_symm (I := Topology.Manifold.ThreeSpaceModel) (g p.1) p.2 v w)
     (hquad V hV) (hquad W hW)
     (hquad (fun x => V x + W x) (hV.add_section hW))
 
 theorem slabComparison_ricciTensor_cont
     (L : StaticTerminalLimit X depthBound) {delta a b : ℝ}
     (hle : delta ≤ depthBound) {k : ℕ → ℕ} (hk : StrictMono k)
-    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M}
+    {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M}
     (hcomp : SlabComparison L delta k g) (hab : a ≤ b)
     (hsub : Set.Icc a b ⊆ Set.Icc (-delta) 0) :
-    tensor0SFamilyContinuousOnSet (I := ThreeSpaceModel) 2 (Set.Icc a b)
-      (fun t x => metricRicciAt (I := ThreeSpaceModel) (g t) x) := by
-  let : LocallyCompactSpace L.space.M := Manifold.locallyCompact_of_finiteDimensional ThreeSpaceModel
+    tensor0SFamilyContinuousOnSet (I := Topology.Manifold.ThreeSpaceModel) 2 (Set.Icc a b)
+      (fun t x => metricRicciAt (I := Topology.Manifold.ThreeSpaceModel) (g t) x) := by
+  let : LocallyCompactSpace L.space.M := Manifold.locallyCompact_of_finiteDimensional Topology.Manifold.ThreeSpaceModel
   apply tensor0SFamilyContinuousOnSet_of_chartBasisComp
-    (N := fun x0 => (trivializationAt ThreeSpace (TangentSpace ThreeSpaceModel) x0).baseSet)
+    (N := fun x0 => (trivializationAt ThreeSpace (TangentSpace Topology.Manifold.ThreeSpaceModel) x0).baseSet)
     (hN := fun x0 => (Trivialization.open_baseSet _).mem_nhds
-      (FiberBundle.mem_baseSet_trivializationAt ThreeSpace (TangentSpace ThreeSpaceModel) x0))
+      (FiberBundle.mem_baseSet_trivializationAt ThreeSpace (TangentSpace Topology.Manifold.ThreeSpaceModel) x0))
   intro x0 idx
-  let B := (trivializationAt ThreeSpace (TangentSpace ThreeSpaceModel) x0).baseSet
-  have hB : IsOpen B := (trivializationAt ThreeSpace (TangentSpace ThreeSpaceModel) x0).open_baseSet
-  let f : ℝ × L.space.M → ℝ := fun p => metricRicciAt (I := ThreeSpaceModel) (g p.1) p.2
-    (fun q => chartBasisVecFiber (I := ThreeSpaceModel) x0 (idx q) p.2)
+  let B := (trivializationAt ThreeSpace (TangentSpace Topology.Manifold.ThreeSpaceModel) x0).baseSet
+  have hB : IsOpen B := (trivializationAt ThreeSpace (TangentSpace Topology.Manifold.ThreeSpaceModel) x0).open_baseSet
+  let f : ℝ × L.space.M → ℝ := fun p => metricRicciAt (I := Topology.Manifold.ThreeSpaceModel) (g p.1) p.2
+    (fun q => chartBasisVecFiber (I := Topology.Manifold.ThreeSpaceModel) x0 (idx q) p.2)
   have hcompOn : ContinuousOn f (Set.Icc a b ×ˢ B) := by
     intro p hp
     obtain ⟨K, hK, hpK, hKB⟩ := exists_compact_subset hB hp.2
-    have hi := (chartBasisVec_contMDiffOn (I := ThreeSpaceModel) x0 (idx 0)).mono hKB
-    have hj := (chartBasisVec_contMDiffOn (I := ThreeSpaceModel) x0 (idx 1)).mono hKB
+    have hi := (chartBasisVec_contMDiffOn (I := Topology.Manifold.ThreeSpaceModel) x0 (idx 0)).mono hKB
+    have hj := (chartBasisVec_contMDiffOn (I := Topology.Manifold.ThreeSpaceModel) x0 (idx 1)).mono hKB
     have hc := slabComparison_ricciPair_continuousOn L hle hk hcomp hab hsub hK
-      (chartBasisVecFiber (I := ThreeSpaceModel) x0 (idx 0)) (chartBasisVecFiber (I := ThreeSpaceModel) x0 (idx 1)) hi hj
+      (chartBasisVecFiber (I := Topology.Manifold.ThreeSpaceModel) x0 (idx 0)) (chartBasisVecFiber (I := Topology.Manifold.ThreeSpaceModel) x0 (idx 1)) hi hj
     have hcRic : ContinuousOn f (Set.Icc a b ×ˢ K) := by
       refine hc.congr (fun q _ => ?_)
       exact slabRicciTensor_eval_slots _ _ _
@@ -224,10 +224,10 @@ theorem slabComparison_ricciTensor_cont
 
 theorem IsSlabLimit.ricciTensor_cont
     (L : StaticTerminalLimit X depthBound) {delta : ℝ} {hd : 0 < delta}
-    (hle : delta ≤ depthBound) {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M}
+    (hle : delta ≤ depthBound) {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M}
     (hlim : IsSlabLimit L delta hd g) :
-    tensor0SFamilyContinuousOnSet (I := ThreeSpaceModel) 2 (Set.Icc (-delta) 0)
-      (fun t x => metricRicciAt (I := ThreeSpaceModel) (g t) x) := by
+    tensor0SFamilyContinuousOnSet (I := Topology.Manifold.ThreeSpaceModel) 2 (Set.Icc (-delta) 0)
+      (fun t x => metricRicciAt (I := Topology.Manifold.ThreeSpaceModel) (g t) x) := by
   obtain ⟨_, k, hk, hconv⟩ := hlim
   have hcomp : SlabComparison L delta k g := by
     intro K hK a b hab hsub order eps heps

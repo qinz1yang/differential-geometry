@@ -36,12 +36,12 @@ theorem curvatureBoundedWithin_of_terminalParabolicScalarBallBoundAtSameTime
   refine hb i 0 ⟨hstart, le_rfl⟩ y ?_
   have : PreconnectedSpace (X.term i).M := (X.connected i).toPreconnectedSpace
   refine (ENNReal.le_ofReal_iff_toReal_le
-    (riemannianEDistOf_ne_top (I := ThreeSpaceModel) ((X.term i).S.base.metric 0)
+    (riemannianEDistOf_ne_top (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0)
       (X.term i).basepoint y) hρ).mpr ?_
-  simpa only [metricDistance] using hy.le
+  simpa only [Geometry.Metric.metricDistance] using hy.le
 
 theorem exists_pos_curvatureBoundedWithin_of_modelScale {kappa : ℝ}
-    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
+    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} Topology.Manifold.ThreeSpaceModel kappa) :
     ∃ epsStar r : ℝ, 0 < epsStar ∧ 0 < r ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -53,7 +53,7 @@ theorem exists_pos_curvatureBoundedWithin_of_modelScale {kappa : ℝ}
       (hprop eps heps hle sigma hsigma Phi hPhi X r hr le_rfl)⟩
 
 theorem positiveDistanceCurvatureEscape_of_not_boundedAtDistance_of_modelScale
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} Topology.Manifold.ThreeSpaceModel kappa) :
     ∃ epsStar r : ℝ, 0 < epsStar ∧ 0 < r ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -92,7 +92,7 @@ theorem distanceCurvatureEscape_of_finiteControlledRadius {eps kappa sigma : ℝ
   refine ⟨h.radius, h.radius_pos.le, fun r hr hlt => h.inner_bound r hr hlt, ?_⟩
   intro r hr C
   have hclose : ∀ᶠ i in Filter.atTop,
-      metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint (h.points i) < r :=
+      Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint (h.points i) < r :=
     h.distance_limit.eventually (eventually_lt_nhds hr)
   have hlarge : ∀ᶠ i in Filter.atTop, C < (X.term i).S.scalar 0 (h.points i) :=
     h.curvature_limit.eventually_gt_atTop C

@@ -16,10 +16,10 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-  [T2Space M] (g : SmoothRiemannianMetric ThreeSpaceModel M) {eps : ℝ} {K : Set M}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+  [T2Space M] (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) {eps : ℝ} {K : Set M}
   (hK : IsCompact K) (heps : eps ≤ 1 / 156000) (p : ℕ → M)
-  (neck : ∀ n, SpatialNeck g eps (p n))
+  (neck : ∀ n, Geometry.Neck.SpatialNeck g eps (p n))
 
 include hK heps
 
@@ -31,16 +31,16 @@ theorem exists_spatial_neck_band_return_in_compact
         (neck i).map '' (univ ×ˢ Icc (a - r) (a + r)) := by
   classical
   let q : ℕ → M := fun n => (neck n).map ((neck n).center, a)
-  have hchoose (n : ℕ) : ∃ out : SpatialNeck g (13000 * eps) (q n),
+  have hchoose (n : ℕ) : ∃ out : Geometry.Neck.SpatialNeck g (13000 * eps) (q n),
       out.center = (neck n).center ∧
-      out.map = partialDiffeomorphTransMixed
+      out.map = Geometry.Metric.partialDiffeomorphTransMixed
         (DifferentialGeometry.Geometry.Metric.cylinderAxialDiffeomorph
           (I := SphereModel) (M := Sphere 2) a 1 (by norm_num)).toPartialDiffeomorph
         (neck n).map :=
     ((neck n).exists_at_coordinate_mul heps (neck n).center ha).2
   choose out hcenter hmap using hchoose
   obtain ⟨i, j, hij, hj⟩ :=
-    exists_spatial_neck_slab_return_in_compact g hK q out hp r hr hreps
+    Geometry.Neck.exists_spatial_neck_slab_return_in_compact g hK q out hp r hr hreps
   obtain ⟨⟨v, t⟩, ht, heq⟩ := hj
   refine ⟨i, j, hij, (v, a + t), ?_, ?_⟩
   · exact ⟨mem_univ _, by constructor <;> linarith [ht.2.1, ht.2.2]⟩

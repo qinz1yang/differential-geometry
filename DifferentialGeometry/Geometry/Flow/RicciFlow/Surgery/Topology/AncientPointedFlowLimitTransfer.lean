@@ -459,7 +459,7 @@ theorem exists_uniform_neck_transfer_tolerance {alpha r₀ r₁ : ℝ} (ha : 0 <
     hscal _ (hKin_big hpKin)
   obtain ⟨nk2⟩ := htr (P := V) (g := gh) nkV (by rw [hscalar_p]; exact hp0)
     (by rw [hscalar_p]; exact hp1) U hout (g.restrictOpen V)
-    (PartialDiffeomorph.refl (I := ThreeSpaceModel) V) (fun _ _ => trivial) (DifferentialGeometry.Geometry.Metric.MetricComparisonOn.mono C hUK le_rfl le_rfl) hclose
+    (PartialDiffeomorph.refl (I := ThreeSpaceModel) V) (fun _ _ => trivial) (MetricComparisonOn.mono C hUK le_rfl le_rfl) hclose
   have hisoV : ∀ z ∈ (Manifold.openSubtypePartialDiffeomorph ThreeSpaceModel V ⟨x⟩).source,
       ∀ v w : TangentSpace ThreeSpaceModel z,
         g.inner (Manifold.openSubtypePartialDiffeomorph ThreeSpaceModel V ⟨x⟩ z)

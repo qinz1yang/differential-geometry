@@ -28,14 +28,14 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 theorem exists_scalar_le_mul_scalar_of_modelCurvatureBound {kappa : ℝ}
-    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
+    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} Topology.Manifold.ThreeSpaceModel kappa) :
     ∃ epsStar D : ℝ, 0 < epsStar ∧ 0 < D ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
             ∀ i : ℕ, ∀ t ∈ Set.Icc (-(X.depth i)) 0, ∀ x : (X.term i).M,
               2 ≤ (X.term i).S.scalar t x → ∀ y : (X.term i).M,
-                riemannianEDistOf (I := ThreeSpaceModel) ((X.term i).S.base.metric t) x y ≤
+                riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric t) x y ≤
                   ENNReal.ofReal (1 / Real.sqrt ((X.term i).S.scalar t x)) →
                 (X.term i).S.scalar t y ≤ D * (X.term i).S.scalar t x := by
   obtain ⟨K, hK, hmodel⟩ := hmod
@@ -47,9 +47,9 @@ theorem exists_scalar_le_mul_scalar_of_modelCurvatureBound {kappa : ℝ}
   intro eps heps heps4 sigma hsigma Phi hPhi X i t ht x hx y hy
   obtain ⟨W, -⟩ := X.higher_good i t ht x hx
   have hQ : 0 < (X.term i).S.scalar t x := lt_of_lt_of_le (by norm_num) hx
-  have hmodel' : ∀ s ∈ Set.Icc (-(4 : ℝ)) 0, ∀ z ∈ riemannianClosedBallOf (I := ThreeSpaceModel)
+  have hmodel' : ∀ s ∈ Set.Icc (-(4 : ℝ)) 0, ∀ z ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel)
       (W.model.S.base.metric 0) W.model.basepoint 2,
-      W.model.rmNormSq (I := ThreeSpaceModel) s z ≤ K ^ 2 := by
+      W.model.rmNormSq (I := Topology.Manifold.ThreeSpaceModel) s z ≤ K ^ 2 := by
     intro s hs z hz
     exact hmodel W.model W.model_ancient W.model_scalar_base s hs z
       (riemannianClosedBallOf_mono (W.model.S.base.metric 0) W.model.basepoint
@@ -58,7 +58,7 @@ theorem exists_scalar_le_mul_scalar_of_modelCurvatureBound {kappa : ℝ}
   have hres : rescaledMetric (X.term i).S t ((X.term i).S.scalar t x) W.scalar_pos 0 =
       scaleMetric ((X.term i).S.scalar t x) W.scalar_pos ((X.term i).S.base.metric t) := by
     simp only [rescaledMetric, parabolicTime, zero_div, add_zero]
-  have hy' : y ∈ riemannianClosedBallOf (I := ThreeSpaceModel)
+  have hy' : y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel)
       (rescaledMetric (X.term i).S t ((X.term i).S.scalar t x) W.scalar_pos 0) x 1 := by
     have hone : (1 : ℝ) = Real.sqrt ((X.term i).S.scalar t x) *
         (1 / Real.sqrt ((X.term i).S.scalar t x)) := by
@@ -66,18 +66,18 @@ theorem exists_scalar_le_mul_scalar_of_modelCurvatureBound {kappa : ℝ}
     rw [hres, hone, riemannianClosedBallOf_scaleMetric]
     exact hy
   have hbound' := hbound 0 (by norm_num) y hy'
-  have hsq : Real.sqrt (normSq0S (I := ThreeSpaceModel)
+  have hsq : Real.sqrt (normSq0S (I := Topology.Manifold.ThreeSpaceModel)
       (rescaledMetric (X.term i).S t ((X.term i).S.scalar t x) W.scalar_pos 0) y 4
-      (metricRm04At (I := ThreeSpaceModel)
+      (metricRm04At (I := Topology.Manifold.ThreeSpaceModel)
         (rescaledMetric (X.term i).S t ((X.term i).S.scalar t x) W.scalar_pos 0) y)) ≤
       sourceCurvatureBound 3 K := by
     refine (Real.sqrt_le_sqrt hbound').trans_eq ?_
     exact Real.sqrt_sq (sourceCurvatureBound_pos 3 hK).le
-  have hscal := DifferentialGeometry.Geometry.Curvature.scalar_abs_le_rm (I := ThreeSpaceModel)
+  have hscal := DifferentialGeometry.Geometry.Curvature.scalar_abs_le_rm (I := Topology.Manifold.ThreeSpaceModel)
     (rescaledMetric (X.term i).S t ((X.term i).S.scalar t x) W.scalar_pos 0) y
-  have hdim : Module.finrank ℝ (TangentSpace ThreeSpaceModel y) = Module.finrank ℝ ThreeSpace := rfl
+  have hdim : Module.finrank ℝ (TangentSpace Topology.Manifold.ThreeSpaceModel y) = Module.finrank ℝ ThreeSpace := rfl
   rw [hdim] at hscal
-  have hscalarAt : metricScalarAt (I := ThreeSpaceModel)
+  have hscalarAt : metricScalarAt (I := Topology.Manifold.ThreeSpaceModel)
       (rescaledMetric (X.term i).S t ((X.term i).S.scalar t x) W.scalar_pos 0) y =
       ((X.term i).S.scalar t x)⁻¹ * (X.term i).S.scalar t y := by
     rw [hres, metricScalarAt_scaleMetric]
@@ -96,16 +96,16 @@ theorem exists_scalar_le_mul_scalar_of_modelCurvatureBound {kappa : ℝ}
           (X.term i).S.scalar t x := by ring
 
 theorem exists_curvDerivNormSq_le_of_modelCurvatureBound {kappa : ℝ}
-    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
+    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} Topology.Manifold.ThreeSpaceModel kappa) :
     ∃ epsStar D : ℝ, 0 < epsStar ∧ 0 < D ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
             ∀ i : ℕ, ∀ t ∈ Set.Icc (-(X.depth i)) 0, ∀ x : (X.term i).M,
               2 ≤ (X.term i).S.scalar t x → ∀ y : (X.term i).M,
-                riemannianEDistOf (I := ThreeSpaceModel) ((X.term i).S.base.metric t) x y ≤
+                riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric t) x y ≤
                   ENNReal.ofReal (1 / Real.sqrt ((X.term i).S.scalar t x)) →
-                curvDerivNormSq (I := ThreeSpaceModel) 0 ((X.term i).S.base.metric t) y ≤
+                curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.base.metric t) y ≤
                   (2 * (2 * Real.sqrt 3) *
                     (D * (X.term i).S.scalar t x / 4 +
                       DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale i) Phi
@@ -128,11 +128,11 @@ theorem exists_curvDerivNormSq_le_of_modelCurvatureBound {kappa : ℝ}
   have hmem : t ∈ (X.interval i).carrier := by
     rw [X.carrier_eq i]
     exact ⟨by linarith [ht.1, X.depth_pos i], ht.2⟩
-  have hrm := sqrt_rmNormSq_le_of_scalar_le (I := ThreeSpaceModel) (by positivity) hbridge
+  have hrm := sqrt_rmNormSq_le_of_scalar_le (I := Topology.Manifold.ThreeSpaceModel) (by positivity) hbridge
     (hPhi.rescale (X.scale_pos i)) (X.pinching i) hdim hmem y hP hub
   rw [hquarter] at hrm
   have hcurv : FlowMetricBall.rmNormSq (X.term i).S t y =
-      curvDerivNormSq (I := ThreeSpaceModel) 0 ((X.term i).S.base.metric t) y := rfl
+      curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.base.metric t) y := rfl
   rw [hcurv] at hrm
   exact (Real.sqrt_le_iff.mp hrm).2
 

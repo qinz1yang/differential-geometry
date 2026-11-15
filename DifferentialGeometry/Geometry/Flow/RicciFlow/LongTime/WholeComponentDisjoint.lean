@@ -20,8 +20,8 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-  {g : SmoothRiemannianMetric ThreeSpaceModel M}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+  {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
 
 theorem slab_subset_component {eps : ℝ} {x : M} (nk : SpatialNeck g eps x) {p w : M}
     (hw : w ∈ nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹)) (hwp : w ∈ connectedComponent p) :
@@ -60,7 +60,7 @@ variable [SigmaCompactSpace M]
 
 theorem domain_eq_component_of_posOrRound {η C1 C2 : ℝ} {p : M}
     (W : SpatialCanonicalWitness g η C1 C2 p)
-    (h : (∃ wh d sc, W.alternative = .positive wh d sc) ∨ ∃ wh R, W.alternative = .round wh R) :
+    (h : (∃ wh d sc, W.alternative = SpatialCanonicalAlternative.positive wh d sc) ∨ ∃ wh R, W.alternative = SpatialCanonicalAlternative.round wh R) :
     W.domain.carrier = connectedComponent p := by
   rcases h with ⟨wh, -, -, -⟩ | ⟨wh, -, -⟩ <;> exact wh
 

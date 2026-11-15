@@ -23,11 +23,11 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
 
-def TruncatedNeck.toSpatialNeck {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+def TruncatedNeck.toSpatialNeck {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
     {eps depth : ℝ} {x : M} {t : ℝ} (nk : TruncatedNeck S eps depth x t) :
-    SpatialNeck (S.base.metric t) eps x := by
+    Geometry.Neck.SpatialNeck (S.base.metric t) eps x := by
   let C := nk.comparison.singleton
     (show (0 : ℝ) ∈ Set.Icc (-depth) 0 from ⟨by linarith [nk.depth_pos], le_rfl⟩)
   refine {
@@ -66,7 +66,7 @@ def TruncatedNeck.toSpatialNeck {D : RealTimeInterval} {S : SolutionOn (I := Thr
     exact C.close a b hab 0 (by simp) y hy
 
 theorem TruncatedNeck.toSpatialNeck_map {D : RealTimeInterval}
-    {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps depth : ℝ} {x : M} {t : ℝ}
+    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps depth : ℝ} {x : M} {t : ℝ}
     (nk : TruncatedNeck S eps depth x t) : nk.toSpatialNeck.map = nk.map :=
   rfl
 
@@ -84,14 +84,14 @@ namespace ObservedHistory
 theorem nonempty_spatialNeck_of_historyStrongNeck (H : ObservedHistory.{u})
     (k : Fin (H.eventCount + 1)) {s : ℝ} (G : (H.stage k).IncomingSlab (H.time k) s) {eps : ℝ}
     {y : (H.stage k).Carrier} {t : ℝ} (h : H.HistoryStrongNeck k G eps y t)
-    (ht : H.time k ≤ t) : Nonempty (SpatialNeck (G.flow.base.metric t) eps y) := by
+    (ht : H.time k ≤ t) : Nonempty (Geometry.Neck.SpatialNeck (G.flow.base.metric t) eps y) := by
   obtain ⟨first, hle, hts, gflow, -, -, hG, -, z, hz, ⟨nk⟩⟩ := h
   have hts' : t < s := (nk.time_domain
     ⟨sub_le_self _ (mul_nonneg nk.depth_pos.le (inv_nonneg.mpr nk.Q_pos.le)), le_rfl⟩).2
   have hmetric : gflow t =
       (G.flow.base.metric t).restrictOpen (H.backwardSurvivorDomain first k hle) :=
     hG t ⟨ht, hts'⟩
-  let sn : SpatialNeck (gflow t) eps z := nk.toSpatialNeck
+  let sn : Geometry.Neck.SpatialNeck (gflow t) eps z := nk.toSpatialNeck
   subst hz
   exact ⟨(hmetric ▸ sn).ofRestrictOpen⟩
 

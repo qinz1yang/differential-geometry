@@ -25,33 +25,33 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 theorem highCurvatureFlowSequence_ancient_limit_mixed_convergence
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
     (P : MetricCompactLimit
       ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).atTime 0))
     (N : ℕ → ℕ)
-    (F : ∀ n, ℕ → SolutionOn (I := ThreeSpaceModel) (M := metricSourceOpenSubset P.maps n)
+    (F : ∀ n, ℕ → SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := metricSourceOpenSubset P.maps n)
       (RealTimeInterval.closed (-(((n + 1 : ℕ) : ℝ) + 1)) 0 (by
         have := Nat.cast_nonneg (α := ℝ) (n + 1); linarith)))
     (hF : ∀ n i, IsSolutionOn (F n i))
     (hsource : ∀ n i, (metricSourceOpenSubset P.maps n : Set P.limit.M) ⊆
       (P.maps.partialDiffeomorph (i + N n)).source)
-    (hmetric : ∀ n i s (y : metricSourceOpenSubset P.maps n) (v w : TangentSpace ThreeSpaceModel y),
+    (hmetric : ∀ n i s (y : metricSourceOpenSubset P.maps n) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel y),
       ((F n i).base.metric s).inner y v w =
         (((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term
           (P.subseq (i + N n))).S.base.metric s).inner
           (P.maps.partialDiffeomorph (i + N n) y)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (i + N n)) y v)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (i + N n)) y w))
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (i + N n)) y v)
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (i + N n)) y w))
     (rho : ℕ → ℕ) (hrho : StrictMono rho)
-    (G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.limit.M)
-    (hG : IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeSpaceModel) (M := P.limit.M)
+    (G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.limit.M)
+    (hG : IsSolutionOn ({ base.metric := G } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.limit.M)
       (RealTimeInterval.infiniteClosed 0 0 le_rfl)))
     (hconv : ∀ n, ∀ K : Set (metricSourceOpenSubset P.maps n), IsCompact K →
       ∀ p : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ j : ℕ, ∀ i ≥ j,
@@ -62,7 +62,7 @@ theorem highCurvatureFlowSequence_ancient_limit_mixed_convergence
     ∀ K : Set P.limit.M, IsCompact K → ∀ A : ℝ, 0 < A →
       ∀ order : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∀ᶠ i in atTop,
         K ⊆ (P.maps.partialDiffeomorph (rho i)).source ∧
-        Nonempty (MetricComparisonOn G
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn G
           (((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term
             (P.subseq (rho i))).S.base.metric)
           (P.maps.partialDiffeomorph (rho i)) K (Icc (-A) 0) order epsilon) := by
@@ -81,7 +81,7 @@ theorem highCurvatureFlowSequence_ancient_limit_mixed_convergence
     exact ⟨(neg_le_neg hAn).trans hs.1, hs.2⟩
   let D := RealTimeInterval.closed (-(((n + 1 : ℕ) : ℝ) + 1)) 0
     (neg_nonpos.mpr (add_nonneg (Nat.cast_nonneg (α := ℝ) (n + 1)) zero_le_one))
-  let L : SolutionOn (I := ThreeSpaceModel) (M := P.limit.M)
+  let L : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.limit.M)
       (RealTimeInterval.infiniteClosed 0 0 le_rfl) := { base.metric := G }
   let L' := L.timeRestrict D
   have hL' : IsSolutionOn L' := isSolutionOn_timeRestrict hG

@@ -30,13 +30,13 @@ theorem scalar_le_on_backward_cylinder_of_canonicalWitness
     (hcan : ∀ (y : P.Carrier) (t : ℝ), a < t → t ≤ t' → 2 * Q ≤ G.flow.scalar t y →
       Nonempty (CanonicalWitness G.flow eps C1 C2 y t))
     {y : P.Carrier} {t : ℝ}
-    (hy : y ∈ riemannianClosedBallOf (I := ThreeSpaceModel) (G.flow.base.metric t') x'
+    (hy : y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (G.flow.base.metric t') x'
       (localPropagationRadius C2 / Real.sqrt (2 * Q)))
     (ht : t ∈ Icc (t' - localPropagationRadius C2 / (2 * Q)) t') :
     G.flow.scalar t y ≤ 8 * Q := by
-  have : IsManifold ThreeSpaceModel 1 P.Carrier := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold Topology.Manifold.ThreeSpaceModel 1 P.Carrier := IsManifold.of_le (n := ∞) (by decide)
   have hc : 0 < localPropagationRadius C2 := localPropagationRadius_pos hC2
-  have hh := scalar_le_of_left_derivative_bounds (I := ThreeSpaceModel) G.equation
+  have hh := scalar_le_of_left_derivative_bounds (I := Topology.Manifold.ThreeSpaceModel) G.equation
     (CStar := C2) (Q := Q) (Hd := 2 * localPropagationRadius C2) (L := 2) (t0 := t')
     (s := t') (v := t) (z := x') (y := y) hC2 hQ one_le_two le_rfl
     (fun r hr => show r ∈ Ico a s from ⟨ha.le.trans hr.1, hr.2.trans_lt ht'⟩)
@@ -70,12 +70,12 @@ theorem sqrt_rmNormSq_le_on_backward_cylinder_of_canonicalWitness
     (hcan : ∀ (y : P.Carrier) (t : ℝ), a < t → t ≤ t' → 2 * Q ≤ G.flow.scalar t y →
       Nonempty (CanonicalWitness G.flow eps C1 C2 y t))
     {y : P.Carrier} {t : ℝ}
-    (hy : y ∈ riemannianClosedBallOf (I := ThreeSpaceModel) (G.flow.base.metric t') x'
+    (hy : y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (G.flow.base.metric t') x'
       (localPropagationRadius C2 / Real.sqrt (2 * Q)))
     (ht : t ∈ Icc (t' - localPropagationRadius C2 / (2 * Q)) t') :
     Real.sqrt (Perelman.FlowMetricBall.rmNormSq G.flow t y) ≤
       4 * Real.sqrt 3 * (2 * Q + Phi (8 * Q) + Phi 0) := by
-  have : IsManifold ThreeSpaceModel 1 P.Carrier := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold Topology.Manifold.ThreeSpaceModel 1 P.Carrier := IsManifold.of_le (n := ∞) (by decide)
   have hscalar := G.scalar_le_on_backward_cylinder_of_canonicalWitness hC2 hQ hx' ht' ha
     hcan hy ht
   have hc : 0 < localPropagationRadius C2 := localPropagationRadius_pos hC2
@@ -88,8 +88,8 @@ theorem sqrt_rmNormSq_le_on_backward_cylinder_of_canonicalWitness
   have hdim : Module.finrank ℝ ThreeSpace = 3 := finrank_euclideanSpace_fin
   have hbridge : RmNormBoundOn G.flow (2 * Real.sqrt 3) :=
     fun r w basis horth c hc' =>
-      sqrt_rmNormSq_le_of_abs_orderedSectionalCurvaturesAt_le (I := ThreeSpaceModel) G.flow r w basis horth hc'
-  have hrm := sqrt_rmNormSq_le_of_scalar_le (I := ThreeSpaceModel)
+      sqrt_rmNormSq_le_of_abs_orderedSectionalCurvaturesAt_le (I := Topology.Manifold.ThreeSpaceModel) G.flow r w basis horth hc'
+  have hrm := sqrt_rmNormSq_le_of_scalar_le (I := Topology.Manifold.ThreeSpaceModel)
     (mul_nonneg zero_le_two (Real.sqrt_nonneg 3)) hbridge hPhi hpinch hdim htmem y
     (mul_pos zero_lt_two hQ)
     (by linarith only [hscalar])

@@ -28,10 +28,10 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 theorem exists_spherical_cover_of_compact_ancientKappa
-    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
+    (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) [CompactSpace F.M] :
     (∃ p : DifferentialGeometry.Topology.SphereThree → F.M,
-      IsCoveringMap p ∧ Function.Surjective p ∧ IsLocalDiffeomorph (𝓡 3) ThreeSpaceModel ∞ p) ∧
+      IsCoveringMap p ∧ Function.Surjective p ∧ IsLocalDiffeomorph (𝓡 3) Topology.Manifold.ThreeSpaceModel ∞ p) ∧
       ∀ x : F.M, Finite (FundamentalGroup F.M x) := by
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   have hpos := ancientKappa_curvatureOperatorPositive_of_compact F hF hdim

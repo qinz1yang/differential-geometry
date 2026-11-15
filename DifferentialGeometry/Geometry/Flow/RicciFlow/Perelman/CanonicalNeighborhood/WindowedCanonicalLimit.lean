@@ -27,44 +27,44 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace ThreeSpace (M i)]
-  [∀ i, IsManifold ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
+  [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
 theorem CanonicalWitness.eventually_image_of_windowed_models
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := M i) (D i)}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
     (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
     (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
-    (L : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
+    (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
     [PreconnectedSpace L.M] (hcomplete : MetricComplete (L.atTime 0))
     {phi : ℕ → ℕ} (hphi : Tendsto phi atTop atTop)
     (F : PointedRiemannianConvergenceMaps ⟨fun i => (W i).model.atTime 0⟩
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
           (F.map i) K (Icc (-A) 0) order eta))
     {eps alpha C1 C2 : ℝ} (K : CanonicalWitness L.S eps C1 C2 L.basepoint 0)
     (hscalar : L.S.scalar 0 L.basepoint = 1)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
-    (heps : eps < min (neckModelTolerance (neckModelTolerance alpha / 4))
+    (heps : eps < min (Geometry.Neck.neckModelTolerance (Geometry.Neck.neckModelTolerance alpha / 4))
       (Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈(2 * alpha)⁻¹⌉₊)) :
     ∀ᶠ i in atTop, ∃ K' : CanonicalWitness (S (phi i)) (2 * alpha) (max C1 2)
         (max (sourceCurvatureBound 3 C2)
           (max (4 * C2) (2 * windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2))))
         (x (phi i)) (t (phi i)),
       K'.domain.carrier =
-        (partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) ''
+        (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) ''
           K.domain.carrier := by
-  have hcap : eps < neckModelTolerance (neckModelTolerance alpha / 4) :=
+  have hcap : eps < Geometry.Neck.neckModelTolerance (Geometry.Neck.neckModelTolerance alpha / 4) :=
     heps.trans_le (min_le_left _ _)
-  have hneck : eps < neckModelTolerance alpha := by
-    have hb := neckModelTolerance_le (neckModelTolerance alpha / 4)
-    have hp := neckModelTolerance_pos ha
+  have hneck : eps < Geometry.Neck.neckModelTolerance alpha := by
+    have hb := Geometry.Neck.neckModelTolerance_le (Geometry.Neck.neckModelTolerance alpha / 4)
+    have hp := Geometry.Neck.neckModelTolerance_pos ha
     linarith
   have hea : eps < 2 * alpha := by
-    have hb := neckModelTolerance_le alpha
+    have hb := Geometry.Neck.neckModelTolerance_le alpha
     linarith
   have hround : eps ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈(2 * alpha)⁻¹⌉₊ :=
     heps.le.trans (min_le_right _ _)

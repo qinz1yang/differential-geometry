@@ -45,17 +45,17 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
 
 theorem WindowedModelWitness.strict_original_error_of_time_towers
     {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S x t)
-    (A B : ℕ → ℝ → Tensor0SField (I := ThreeSpaceModel) (M := W.model.M) (n := ∞) 2)
+    (A B : ℕ → ℝ → Tensor0SField (I := Topology.Manifold.ThreeSpaceModel) (M := W.model.M) (n := ∞) 2)
     (U : Set W.model.M)
     (hball : riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps) ⊆ U)
-    (hA₀ : ∀ s, ∀ y ∈ U, ∀ v : Fin 2 → TangentSpace ThreeSpaceModel y,
+    (hA₀ : ∀ s, ∀ y ∈ U, ∀ v : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel y,
       A 0 s y v = (S.base.metric s).inner (W.embedding y)
-        (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y (v 0)) (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y (v 1)))
+        (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y (v 0)) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y (v 1)))
     (hB₀ : ∀ s, B 0 s = metricTensorField (W.model.S.base.metric s))
     (J L : Set ℝ)
     (hA : ∀ q s, s ∈ J → ∀ y,
@@ -74,29 +74,29 @@ theorem WindowedModelWitness.strict_original_error_of_time_towers
           ((S.scalar t x * (S.scalar t x)⁻¹ ^ b) • A b (t + s / S.scalar t x) - B b s)
           (W.model.S.base.metric s) (W.model.S.base.metric s) y < eps := by
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  let A' := rescaledTensorTimeTower A t (S.scalar t x)
+  let A' := Geometry.Neck.rescaledTensorTimeTower A t (S.scalar t x)
   have hJ : UniqueDiffOn ℝ (Icc (-modelDepth eps) 0) :=
     uniqueDiffOn_Icc (neg_lt_zero.mpr (inv_pos.mpr W.eps_pos))
   have hA' (q : ℕ) (s : ℝ) (hs : s ∈ Icc (-modelDepth eps) 0) (y : W.model.M) :
       HasDerivWithinAt (fun r => A' q r y) (A' (q + 1) s y) (Icc (-modelDepth eps) 0) s :=
-    hasDerivWithinAt_rescaledTensorTimeTower A t _ hsourceMap hA q s hs y
+    Geometry.Neck.hasDerivWithinAt_rescaledTensorTimeTower A t _ hsourceMap hA q s hs y
   have hB' (q : ℕ) (s : ℝ) (hs : s ∈ Icc (-modelDepth eps) 0) (y : W.model.M) :
       HasDerivWithinAt (fun r => B q r y) (B (q + 1) s y) (Icc (-modelDepth eps) 0) s :=
     (hB q s (hmodelSub hs) y).mono hmodelSub
   have hzero (s : ℝ) (_hs : s ∈ Icc (-modelDepth eps) 0) (y : W.model.M)
       (hy : y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps))
-      (v : Fin 2 → TangentSpace ThreeSpaceModel y) :
+      (v : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel y) :
       W.comparison.pullback s y v - (W.model.S.base.metric s).inner y (v 0) (v 1) =
         A' 0 s y v - B 0 s y v := by
     refine congrArg₂ (fun p q : ℝ => p - q) ?_ ?_
     · rw [W.comparison.pullback_eq s y hy v]
-      simp only [A', rescaledTensorTimeTower, pow_zero, mul_one, ContMDiffSection.coe_smul,
+      simp only [A', Geometry.Neck.rescaledTensorTimeTower, pow_zero, mul_one, ContMDiffSection.coe_smul,
         Pi.smul_apply, Tensor0SSpace.smul_apply, smul_eq_mul, hA₀ _ y (hball hy) v,
         rescaledMetric, scaleMetric_inner]
     · rw [hB₀, metricTensorField_apply]
   have hjet := W.comparison.jet_eq_of_genuine_towers hJ A' B
     (fun q s hs y _hy => hA' q s hs y) (fun q s hs y _hy => hB' q s hs y) hzero
-  have hcomplete : RiemannianMetricComplete (I := ThreeSpaceModel) (W.model.S.base.metric 0) := by
+  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.base.metric 0) := by
     refine ⟨?_⟩
     exact MetricComplete.complete (W.model.atTime 0)
       (W.model_ancient.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))

@@ -53,12 +53,12 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.hasDerivAt_of_uniforml
 theorem slabComparison_metric_hasDerivAt
     (L : StaticTerminalLimit X depthBound) {delta : ℝ}
     (hle : delta ≤ depthBound) {k : ℕ → ℕ} (hk : StrictMono k)
-    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M}
+    {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M}
     (hcomp : SlabComparison L delta k g)
     {t : ℝ} (ht : t ∈ Set.Ioo (-delta) 0)
-    (x : L.space.M) (v w : TangentSpace ThreeSpaceModel x) :
+    (x : L.space.M) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x) :
     HasDerivAt (fun s => (g s).inner x v w)
-      (-2 * ricciTensor (I := ThreeSpaceModel) (g t) x v w) t := by
+      (-2 * ricciTensor (I := Topology.Manifold.ThreeSpaceModel) (g t) x v w) t := by
   let a : ℝ := (-delta + t) / 2
   let b : ℝ := t / 2
   have hat : a < t := by dsimp only [a]; linarith [ht.1]
@@ -76,23 +76,23 @@ theorem slabComparison_metric_hasDerivAt
   let f : ℕ → ℝ → ℝ := fun i s =>
     ((X.term (L.subseq (k i))).S.base.metric s).inner
       (L.maps.partialDiffeomorph (k i) x)
-      (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) x v)
-      (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) x w)
+      (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) x v)
+      (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) x w)
   have hderiv : ∃ i0 : ℕ, ∀ i : ℕ, i0 ≤ i → ∀ s ∈ Set.Icc a b,
       HasDerivWithinAt (f i) (-2 * mappedRicciCoefficient L k x v w i s)
         (Set.Icc a b) s := by
     refine ⟨0, fun i _ s hs => ?_⟩
-    have hd := metricDerivAt (I := ThreeSpaceModel)
+    have hd := metricDerivAt (I := Topology.Manifold.ThreeSpaceModel)
       (X.term (L.subseq (k i))).S (X.term (L.subseq (k i))).isSolution
       ⟨s, hregular (L.subseq (k i)) hs⟩
       (L.maps.partialDiffeomorph (k i) x)
-      (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) x v)
-      (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) x w)
-    have hr := metricRicciAt_apply_eq_ricciTensor (I := ThreeSpaceModel)
+      (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) x v)
+      (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) x w)
+    have hr := metricRicciAt_apply_eq_ricciTensor (I := Topology.Manifold.ThreeSpaceModel)
       ((X.term (L.subseq (k i))).S.base.metric s)
       (L.maps.partialDiffeomorph (k i) x)
-      (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) x v)
-      (mfderiv ThreeSpaceModel ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) x w)
+      (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) x v)
+      (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) x w)
     dsimp only [SolutionOn.ricciAt, SolutionFamily.ricciAt] at hd
     erw [hr] at hd
     exact hd.hasDerivWithinAt
@@ -102,17 +102,17 @@ theorem slabComparison_metric_hasDerivAt
     exact slabComparison_metricCoeff_tendsto L hle hcomp hab hsub x v w hs
   exact _root_.DifferentialGeometry.Geometry.Neck.hasDerivAt_of_uniformly_converging_ricciCoefficients hat htb f
     (mappedRicciCoefficient L k x v w) (fun s => (g s).inner x v w)
-    (fun s => ricciTensor (I := ThreeSpaceModel) (g s) x v w) hderiv hvalue
+    (fun s => ricciTensor (I := Topology.Manifold.ThreeSpaceModel) (g s) x v w) hderiv hvalue
     (slabComparison_ricciCoeff_tendstoUniformlyOn L hle hk hcomp hab hsub x v w)
 
 theorem IsSlabLimit.metric_hasDerivAt
     (L : StaticTerminalLimit X depthBound) {delta : ℝ} {hd : 0 < delta}
-    (hle : delta ≤ depthBound) {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel L.space.M}
+    (hle : delta ≤ depthBound) {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M}
     (hlim : IsSlabLimit L delta hd g)
     {t : ℝ} (ht : t ∈ Set.Ioo (-delta) 0)
-    (x : L.space.M) (v w : TangentSpace ThreeSpaceModel x) :
+    (x : L.space.M) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x) :
     HasDerivAt (fun s => (g s).inner x v w)
-      (-2 * ricciTensor (I := ThreeSpaceModel) (g t) x v w) t := by
+      (-2 * ricciTensor (I := Topology.Manifold.ThreeSpaceModel) (g t) x v w) t := by
   obtain ⟨_, k, hk, hconv⟩ := hlim
   have hcomp : SlabComparison L delta k g := by
     intro K hK a b hab hsub order eps heps

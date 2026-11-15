@@ -27,10 +27,10 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 theorem highCurvatureFlowSequence_scalar_le_one_of_pastMaximum {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Set.Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
@@ -54,11 +54,11 @@ theorem highCurvatureFlowSequence_scalar_le_one_of_pastMaximum {T : ℝ} (hT : 0
           div_nonpos_of_nonpos_of_nonneg h1 hQ.le
       simp only [parabolicTime]
       linarith
-  change metricScalarAt (I := ThreeSpaceModel)
-    (scaleMetric (I := ThreeSpaceModel) (S.scalar (t k) (x k)) (hpos k)
+  change metricScalarAt (I := Topology.Manifold.ThreeSpaceModel)
+    (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (S.scalar (t k) (x k)) (hpos k)
       (S.base.metric (parabolicTime (t k) (S.scalar (t k) (x k)) s))) y ≤ 1
   have hscale := DifferentialGeometry.Geometry.Curvature.metricScalarAt_scaleMetric
-    (I := ThreeSpaceModel) (M := M) (S.scalar (t k) (x k)) (hpos k)
+    (I := Topology.Manifold.ThreeSpaceModel) (M := M) (S.scalar (t k) (x k)) (hpos k)
     (S.base.metric (parabolicTime (t k) (S.scalar (t k) (x k)) s)) y
   rw [hscale]
   refine (mul_le_mul_of_nonneg_left ?_ (inv_nonneg.mpr hQ.le)).trans_eq (inv_mul_cancel₀ hQ.ne')
@@ -66,10 +66,10 @@ theorem highCurvatureFlowSequence_scalar_le_one_of_pastMaximum {T : ℝ} (hT : 0
     hmax k (parabolicTime (t k) (S.scalar (t k) (x k)) s) htime y
 
 theorem highCurvatureFlowSequence_rmNormSq_eventually_le_of_past_scalar_maximum
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
     [T2Space M] [CompactSpace M]
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Set.Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
@@ -81,7 +81,7 @@ theorem highCurvatureFlowSequence_rmNormSq_eventually_le_of_past_scalar_maximum
         ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term i).rmNormSq s y ≤ 243 := by
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   obtain ⟨Phi, hPhi, hanc⟩ :=
-    exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen (I := ThreeSpaceModel) hT S hS hdim
+    exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen (I := Topology.Manifold.ThreeSpaceModel) hT S hS hdim
   obtain ⟨Q₀, _, hQ⟩ :=
     DifferentialGeometry.Analysis.exists_forall_rescalePinchingFunction_le hPhi (eps := 1) (B := 1) one_pos
   have hQev : ∀ᶠ i in Filter.atTop, Q₀ ≤ S.scalar (t i) (x i) :=
@@ -91,36 +91,36 @@ theorem highCurvatureFlowSequence_rmNormSq_eventually_le_of_past_scalar_maximum
   have hscal :
       ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term i).S.scalar s y ≤ 1 :=
     highCurvatureFlowSequence_scalar_le_one_of_pastMaximum hT S hS x t htmem htpos hpos hmax i s hs y
-  have hbridge : RmNormBoundOn (I := ThreeSpaceModel)
+  have hbridge : RmNormBoundOn (I := Topology.Manifold.ThreeSpaceModel)
       ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term i).S (2 * Real.sqrt 3) :=
     fun t' w' basis horth _ ha =>
-      sqrt_rmNormSq_le_of_abs_orderedSectionalCurvaturesAt_le (I := ThreeSpaceModel)
+      sqrt_rmNormSq_le_of_abs_orderedSectionalCurvaturesAt_le (I := Topology.Manifold.ThreeSpaceModel)
         ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term i).S
         t' w' basis horth ha
-  have hanc' := phiAlmostNonnegative_paraSolution (I := ThreeSpaceModel) S hQpos (htmem i) hanc
-  have hanc'' : PhiAlmostNonnegative (I := ThreeSpaceModel)
+  have hanc' := phiAlmostNonnegative_paraSolution (I := Topology.Manifold.ThreeSpaceModel) S hQpos (htmem i) hanc
+  have hanc'' : PhiAlmostNonnegative (I := Topology.Manifold.ThreeSpaceModel)
       ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term i).S
       (highCurvatureInterval hT S x t htpos hpos i).carrier
       (DifferentialGeometry.Analysis.rescalePinchingFunction (S.scalar (t i) (x i)) Phi) := by
     intro s' hs' y'
     exact hanc' s' (highCurvatureInterval_carrier_subset hT S x t htpos hpos htmem i hs') y'
-  have hrm := sqrt_rmNormSq_le_of_scalar_le (I := ThreeSpaceModel) (by positivity) hbridge
+  have hrm := sqrt_rmNormSq_le_of_scalar_le (I := Topology.Manifold.ThreeSpaceModel) (by positivity) hbridge
     (hPhi.rescale hQpos) hanc'' hdim hs y (by norm_num : (0 : ℝ) < 1 / 4) (by linarith)
   have hphi1 := hQ (S.scalar (t i) (x i)) hi 1 (by norm_num : (1 : ℝ) ∈ Set.Icc 0 1)
   have hphi0 := hQ (S.scalar (t i) (x i)) hi 0 (by norm_num : (0 : ℝ) ∈ Set.Icc 0 1)
-  have hsqrt : Real.sqrt (FlowMetricBall.rmNormSq (I := ThreeSpaceModel)
+  have hsqrt : Real.sqrt (FlowMetricBall.rmNormSq (I := Topology.Manifold.ThreeSpaceModel)
       ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term i).S s y) ≤
       9 * Real.sqrt 3 := by
     have hnonneg : 0 ≤ 2 * Real.sqrt 3 := by positivity
     norm_num only [show (4 : ℝ) * (1 / 4) = 1 by norm_num] at hrm
     nlinarith [hrm, hphi1, hphi0]
-  have hnn : 0 ≤ FlowMetricBall.rmNormSq (I := ThreeSpaceModel)
+  have hnn : 0 ≤ FlowMetricBall.rmNormSq (I := Topology.Manifold.ThreeSpaceModel)
       ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term i).S s y :=
-    normSq0S_nonneg (I := ThreeSpaceModel)
+    normSq0S_nonneg (I := Topology.Manifold.ThreeSpaceModel)
       (((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term i).S.base.metric s) y 4
-      (metricRm04At (I := ThreeSpaceModel)
+      (metricRm04At (I := Topology.Manifold.ThreeSpaceModel)
         (((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term i).S.base.metric s) y)
-  have hsq : FlowMetricBall.rmNormSq (I := ThreeSpaceModel)
+  have hsq : FlowMetricBall.rmNormSq (I := Topology.Manifold.ThreeSpaceModel)
       ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term i).S s y ≤ 243 := by
     have hsq' := pow_le_pow_left₀ (Real.sqrt_nonneg _) hsqrt 2
     rw [Real.sq_sqrt hnn, mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)] at hsq'
@@ -130,7 +130,7 @@ theorem highCurvatureFlowSequence_rmNormSq_eventually_le_of_past_scalar_maximum
     metricRm04_apply, FlowMetricBall.rmNormSq] using hsq
 
 def MaximalPointSlabCompactnessAtPastMaximum {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (o : TangentOrientationSection M) : Prop :=
   ∃ kappa : ℝ, 0 < kappa ∧ ∀ theta : ℝ, 0 < theta →
     ∀ (x : ℕ → M) (t : ℕ → ℝ) (htpos : ∀ i, 0 < t i)
@@ -140,39 +140,39 @@ def MaximalPointSlabCompactnessAtPastMaximum {T : ℝ} (hT : 0 < T)
       Filter.Tendsto (fun i => S.scalar (t i) (x i)) Filter.atTop Filter.atTop →
       (∀ i s, s ∈ Set.Icc 0 (t i) → ∀ y : M,
         S.scalar s y ≤ S.scalar (t i) (x i)) →
-      ∃ (L : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval) (phi : ℕ → ℕ)
-        (F : PointedRiemannianConvergenceMaps (I := ThreeSpaceModel)
+      ∃ (L : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval) (phi : ℕ → ℕ)
+        (F : PointedRiemannianConvergenceMaps (I := Topology.Manifold.ThreeSpaceModel)
           ((highCurvatureFlowSequence hT S hS x t htmem0 htpos hpos).atTime 0)
-          (L.atTime (I := ThreeSpaceModel) 0) phi),
-        StrictMono phi ∧ IsAncientKappaSolution (I := ThreeSpaceModel) kappa L ∧
-        PointedFlowScalarAtBase (I := ThreeSpaceModel) L 1 ∧
+          (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0) phi),
+        StrictMono phi ∧ IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa L ∧
+        PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) L 1 ∧
         (∀ t' : ℝ, t' ≤ 0 →
-          ∃ Ft : PointedRiemannianConvergenceMaps (I := ThreeSpaceModel)
+          ∃ Ft : PointedRiemannianConvergenceMaps (I := Topology.Manifold.ThreeSpaceModel)
             ((highCurvatureFlowSequence hT S hS x t htmem0 htpos hpos).atTime t')
-            (L.atTime (I := ThreeSpaceModel) t') phi,
-            ∀ K : Set L.M, IsCompact K → metricSourceConvergesOn (I := ThreeSpaceModel) Ft
-              (CanonicalMetricCompactness.canonicalSourceData (I := ThreeSpaceModel) Ft) K 2) ∧
+            (L.atTime (I := Topology.Manifold.ThreeSpaceModel) t') phi,
+            ∀ K : Set L.M, IsCompact K → metricSourceConvergesOn (I := Topology.Manifold.ThreeSpaceModel) Ft
+              (CanonicalMetricCompactness.canonicalSourceData (I := Topology.Manifold.ThreeSpaceModel) Ft) K 2) ∧
         (∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A →
           ∀ order : ℕ, ∀ eta : ℝ, 0 < eta → ∀ᶠ i in Filter.atTop,
             K ⊆ (F.partialDiffeomorph i).source ∧
-            Nonempty (MetricComparisonOn (fun s => L.S.base.metric s)
+            Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun s => L.S.base.metric s)
               (fun s =>
                 ((highCurvatureFlowSequence hT S hS x t htmem0 htpos hpos).term
                   (phi i)).S.base.metric s)
               (F.partialDiffeomorph i) K (Set.Icc (-A) 0) order eta)) ∧
         (∀ r : ℝ, 0 < r → ∀ᶠ i in Filter.atTop,
-          riemannianBallOf (I := ThreeSpaceModel)
+          riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel)
               (rescaledMetric S (t (phi i)) (S.scalar (t (phi i)) (x (phi i)))
                 (hpos (phi i)) 0) (x (phi i)) r ⊆
             (fun a => F.partialDiffeomorph i a) '' (F.partialDiffeomorph i).source) ∧
         (∃ ori : TangentOrientationSection L.M, ∀ i y,
           y ∈ (F.partialDiffeomorph i).source →
-          ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph i) y),
+          ∃ hf : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph i) y),
             PreservesTangentOrientationAt ori o (F.partialDiffeomorph i) y hf)
 
 theorem maximalPointSlabCompactnessAtPastMaximum_of_maximalPointSlabCompactness {T : ℝ}
     (hT : 0 < T)
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (o : TangentOrientationSection M)
     (h : MaximalPointSlabCompactness.{u} hT S hS o) :
     MaximalPointSlabCompactnessAtPastMaximum.{u} hT S hS o := by
@@ -182,7 +182,7 @@ theorem maximalPointSlabCompactnessAtPastMaximum_of_maximalPointSlabCompactness 
 
 theorem maximal_point_singularity_model_of_atPastMaximum
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (o : TangentOrientationSection M)
     (h : MaximalPointSlabCompactnessAtPastMaximum.{u} hT S hS o) :
     ∃ kappa : ℝ, 0 < kappa ∧ ∀ theta : ℝ, 0 < theta →
@@ -209,18 +209,18 @@ theorem maximal_point_singularity_model_of_atPastMaximum
       (fun i => (htmem (i + N)).1) hscalarN hmaxN
   have hsource := highCurvatureFlowSequence_scalar_le_one_of_pastMaximum hT S hS
     (fun i => x (i + N)) (fun i => t (i + N)) htmem0N htposN hposN hmaxN
-  have hlim : PointedFlowScalarBounded (I := ThreeSpaceModel) L 1 := by
+  have hlim : PointedFlowScalarBounded (I := Topology.Manifold.ThreeSpaceModel) L 1 := by
     intro t' ht' y
     refine ⟨?_, ?_⟩
     · have ht0 : t' ≤ 0 := by simpa only [hanc.carrier_eq, Set.mem_Iic] using ht'
       exact DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.ancientKappa_scalar_nonneg
-        (I := ThreeSpaceModel) L hanc ht0 y
+        (I := Topology.Manifold.ThreeSpaceModel) L hanc ht0 y
     · have ht0 : t' ≤ 0 := by simpa only [hanc.carrier_eq, Set.mem_Iic] using ht'
       obtain ⟨Ft, hFt⟩ := hconvT t' ht0
       refine metricScalar_le_one_of_canonical_metric_convergence
         ((highCurvatureFlowSequence hT S hS (fun i => x (i + N)) (fun i => t (i + N))
           htmem0N htposN hposN).atTime t')
-        (L.atTime (I := ThreeSpaceModel) t') Ft hphi hFt ?_ y
+        (L.atTime (I := Topology.Manifold.ThreeSpaceModel) t') Ft hphi hFt ?_ y
       have hdeep' : ∀ᶠ k in Filter.atTop,
           -(t (k + N) * S.scalar (t (k + N)) (x (k + N))) ≤ t' := by
         have htend : Filter.Tendsto (fun k => S.scalar (t (k + N)) (x (k + N)))
@@ -260,7 +260,7 @@ theorem maximal_point_singularity_model_of_atPastMaximum
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem exists_pastMaximumSequence {T : ℝ} (hT : 0 < T) {theta t0 : ℝ}
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (htheta : 0 < theta) (htheta0 : theta ≤ t0) (ht0T : t0 < T) (x0 : M)
     (hpos0 : 0 < S.scalar t0 x0)
     (hmax0 : ∀ s, s ∈ Set.Icc 0 t0 → ∀ y : M, S.scalar s y ≤ S.scalar t0 x0) :

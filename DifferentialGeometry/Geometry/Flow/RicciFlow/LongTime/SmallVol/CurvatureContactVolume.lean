@@ -26,7 +26,7 @@ universe u
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (volume_lower_bound_of_smaller_controlled_radii)
 
 theorem witness_ball_control_near_contact {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {w y : P.Carrier} {ε C1 C2 σ : ℝ} (V : SpatialCanonicalWitness g ε C1 C2 w) (hσ : 0 < σ)
+    {w y : P.Carrier} {ε C1 C2 σ : ℝ} (V : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 w) (hσ : 0 < σ)
     (hcurv : σ ^ 4 * normSq0S g w 4 (metricRm04At g w) ≤ 1)
     (hyw : riemannianEDistOf g y w ≤ ENNReal.ofReal (σ / 100)) :
     riemannianBallOf g w (σ / 100) ⊆ riemannianBallOf g y (σ / 50) ∧
@@ -87,7 +87,7 @@ theorem witness_ball_control_near_contact {P : OrientedThreeStage.{u}} {g : P.Me
       _ = 9 * max C2 1 / σ ^ 2 := by ring
 
 theorem volume_near_contact_of_witness_seed {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {w y : P.Carrier} {ε C1 C2 σ κw ρ : ℝ} (V : SpatialCanonicalWitness g ε C1 C2 w)
+    {w y : P.Carrier} {ε C1 C2 σ κw ρ : ℝ} (V : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 w)
     (hσ : 0 < σ) (hcurv : σ ^ 4 * normSq0S g w 4 (metricRm04At g w) ≤ 1)
     (hyw : riemannianEDistOf g y w ≤ ENNReal.ofReal (σ / 100))
     (hseed : ENNReal.ofReal (κw * (σ / 100) ^ 3) ≤
@@ -122,7 +122,7 @@ theorem terminal_volume_of_curvature_contact_seed (C2 κw : ℝ) (hκw : 0 < κw
           (A.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) 4
           (metricRm04At (H.stageMetric (H.activeStage v) v)
             (A.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))) ≤ 1 →
-      ∀ {ε C1 : ℝ}, SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) ε C1 C2
+      ∀ {ε C1 : ℝ}, Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) ε C1 C2
           (A.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) →
       ENNReal.ofReal (κw * (σ / 100) ^ 3) ≤
         riemannianVolumeMeasure ThreeModel (H.stageAt v).Carrier
@@ -223,7 +223,7 @@ theorem terminal_volume_of_curvature_contact_of_degree (ε C1 C2 : ℝ) (N : ℕ
           (A.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) 4
           (metricRm04At (H.stageMetric (H.activeStage v) v)
             (A.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))) ≤ 1 →
-      (∃ V : SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) ε C1 C2
+      (∃ V : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) ε C1 C2
           (A.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)),
         V.capTubeHasNeckChart ε) →
       DifferentialGeometry.RicciFlow.Surgery.StageFiniteDegreeBound (H.stage (H.activeStage v)) N →
@@ -259,7 +259,7 @@ theorem terminal_volume_of_curvature_contact_of_nonround (ε C1 C2 : ℝ) :
           (A.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) 4
           (metricRm04At (H.stageMetric (H.activeStage v) v)
             (A.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))) ≤ 1 →
-      (∃ V : SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) ε C1 C2
+      (∃ V : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) ε C1 C2
           (A.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)),
         V.capTubeHasNeckChart ε ∧ V.alternative.requiresVolume) →
       ∀ r : ℝ, 0 < r → r ≤ σ →
@@ -294,7 +294,7 @@ theorem terminal_volume_of_curvature_contact_of_ricci_lower_bound (ε C1 C2 K : 
           (A.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) 4
           (metricRm04At (H.stageMetric (H.activeStage v) v)
             (A.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))) ≤ 1 →
-      ∀ V : SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) ε C1 C2
+      ∀ V : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) ε C1 C2
           (A.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)),
       V.alternative.requiresVolume →
       (∀ y ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
@@ -350,7 +350,7 @@ theorem contact_volume_of_top (D : ℝ) (hD : 4 * StandardCap.transitionEnd + 6 
         0 < s → s < R → (t : ℝ) - s ^ 2 ≤ v →
         s ^ 4 * normSq0S (H.stageMetric (H.activeStage v) v) w 4
           (metricRm04At (H.stageMetric (H.activeStage v) v) w) = 1 →
-        ∃ V : SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) ε C1 C2 w,
+        ∃ V : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) ε C1 C2 w,
           V.capTubeHasNeckChart ε) →
       (∀ j, DifferentialGeometry.RicciFlow.Surgery.StageFiniteDegreeBound (H.stage j) N) →
       ∀ {κT : ℝ},
@@ -444,7 +444,7 @@ theorem contact_volume_trichotomy (D : ℝ) (hD : 4 * StandardCap.transitionEnd 
         0 < s → s < R → (t : ℝ) - s ^ 2 ≤ v →
         s ^ 4 * normSq0S (H.stageMetric (H.activeStage v) v) w 4
           (metricRm04At (H.stageMetric (H.activeStage v) v) w) = 1 →
-        ∃ V : SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) ε C1 C2 w,
+        ∃ V : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) ε C1 C2 w,
           V.capTubeHasNeckChart ε) →
       (∀ j, DifferentialGeometry.RicciFlow.Surgery.StageFiniteDegreeBound (H.stage j) N) →
       ∀ {θ κR : ℝ}, θ < 1 → 0 ≤ κR →
@@ -480,7 +480,7 @@ theorem contact_volume_of_initial_or_trichotomy (P : OrientedThreeStage.{u}) (g 
         0 < s → s < R → (t : ℝ) - s ^ 2 ≤ v →
         s ^ 4 * normSq0S (H.stageMetric (H.activeStage v) v) w 4
           (metricRm04At (H.stageMetric (H.activeStage v) v) w) = 1 →
-        ∃ V : SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) ε C1 C2 w,
+        ∃ V : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) ε C1 C2 w,
           V.capTubeHasNeckChart ε) →
       (∀ j, DifferentialGeometry.RicciFlow.Surgery.StageFiniteDegreeBound (H.stage j) N) →
       ∀ {θ κR : ℝ}, θ < 1 → 0 ≤ κR →

@@ -40,20 +40,19 @@ open scoped Topology Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M]
+  [IsManifold Manifold.ThreeSpaceModel ∞ M]
 
-structure MinimizingArm (g : SmoothRiemannianMetric ThreeSpaceModel M) (x : M) where
+structure MinimizingArm (g : SmoothRiemannianMetric Manifold.ThreeSpaceModel M) (x : M) where
   length : ℝ
   length_pos : 0 < length
   point : ℝ → M
   start : point 0 = x
   minimizing : ∀ s ∈ Set.Icc 0 length, ∀ t ∈ Set.Icc 0 length,
-    metricDistance g (point s) (point t) = |s - t|
+    Geometry.Metric.metricDistance g (point s) (point t) = |s - t|
 
 end DifferentialGeometry.Topology.ThreeManifold

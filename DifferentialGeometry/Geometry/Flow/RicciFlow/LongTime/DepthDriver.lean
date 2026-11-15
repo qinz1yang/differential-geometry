@@ -75,7 +75,7 @@ theorem hwitC_hderivC_of_hdistC_Cg {Cg eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
         ((Kh n).activeStage_mono hvt) x,
         Cg * R n < metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
           (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) →
-        ∃ Wt : SpatialCanonicalWitness ((Kh n).stageMetric ((Kh n).activeStage v) v) eps C1' C2'
+        ∃ Wt : Geometry.Neck.SpatialCanonicalWitness ((Kh n).stageMetric ((Kh n).activeStage v) v) eps C1' C2'
             (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)),
           Wt.capTubeHasNeckChart eps) ∧
     (∀ φ : ℕ → ℕ, StrictMono φ → ∀ D T K : ℝ, 0 < D → 0 < T → 0 ≤ K →
@@ -185,7 +185,7 @@ theorem exists_spatialCanonicalWitness_with_capTubeNeckChart_and_abs_deriv_le_of
           ((Kh n).activeStage_mono hvt) x,
           Cg * R n < metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
             (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) →
-          ∃ Wt : SpatialCanonicalWitness ((Kh n).stageMetric ((Kh n).activeStage v) v) eps C1' C2'
+          ∃ Wt : Geometry.Neck.SpatialCanonicalWitness ((Kh n).stageMetric ((Kh n).activeStage v) v) eps C1' C2'
               (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)),
             Wt.capTubeHasNeckChart eps) ∧
       (∀ φ : ℕ → ℕ, StrictMono φ → ∀ D T K : ℝ, 0 < D → 0 < T → 0 ≤ K →

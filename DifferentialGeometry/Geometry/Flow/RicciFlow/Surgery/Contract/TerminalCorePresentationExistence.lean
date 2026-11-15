@@ -40,7 +40,7 @@ private structure ComponentEndPresentation
   Index : Type u
   finite : Finite Index
   horn : Index → NeckCylinder → M
-  base_neck : ∀ i, ∃ (p : M) (N : SpatialNeck g (1 / 156000) p) (level : ℝ),
+  base_neck : ∀ i, ∃ (p : M) (N : Geometry.Neck.SpatialNeck g (1 / 156000) p) (level : ℝ),
     |level| ≤ 3 ∧ ∀ y, horn i (y, 0) = N.map (y, level)
   horn_smooth : ∀ i, ContMDiffOn NeckCylinderModel ThreeModel ∞ (horn i) (univ ×ˢ Ici (0 : ℝ))
   horn_embedding : ∀ i,
@@ -265,7 +265,7 @@ private def componentPresentationOfHalfCylinders
       ∀ x, x ∈ Θ i '' (univ ×ˢ Ici (0 : ℝ)) →
         ∃ (δ : ℝ) (k : ℕ) (N : NormalizedNeck g δ k),
           N.center = x ∧ δ ≤ ε ∧ ⌊ε⁻¹⌋₊ + 1 ≤ k)
-    (hbase : ∀ i, ∃ (p : M) (N : SpatialNeck g (1 / 156000) p) (level : ℝ),
+    (hbase : ∀ i, ∃ (p : M) (N : Geometry.Neck.SpatialNeck g (1 / 156000) p) (level : ℝ),
       |level| ≤ 3 ∧ ∀ y, Θ i (y, 0) = N.map (y, level))
     (hdisjoint : Pairwise fun i j => Disjoint (Θ i '' (univ ×ˢ Ici (0 : ℝ)))
       (Θ j '' (univ ×ˢ Ici (0 : ℝ))))
@@ -349,7 +349,7 @@ private def assembleTerminalCorePresentation
         {x | ConnectedComponents.mk x = c} (r ^ 2)⁻¹ (Λ * (r ^ 2)⁻¹) ε)) :
     {P : TerminalCorePresentation D ε Λ //
       ∀ c e, ∃ (p : D.slab.terminalRegularOpen)
-        (N : SpatialNeck D.terminal.metric (1 / 156000) p) (level : ℝ),
+        (N : Geometry.Neck.SpatialNeck D.terminal.metric (1 / 156000) p) (level : ℝ),
         |level| ≤ 3 ∧ ∀ y, P.horn c e (y, 0) = N.map (y, level)} := by
   classical
   let component : Set (ConnectedComponents D.slab.terminalRegularOpen) :=
@@ -455,7 +455,7 @@ theorem exists_neckRadius_terminalCorePresentation_with_base_necks_of_canonical_
             metricScalarAt D.terminal.metric x ≤ ((D.parameters.protectedRadius D.endTime)^2)⁻¹ →
               ∃ c ∈ P.component, x ∈ interior (P.core c)) ∧
           ∀ c e, ∃ (p : D.slab.terminalRegularOpen)
-            (N : SpatialNeck D.terminal.metric (1 / 156000) p) (level : ℝ),
+            (N : Geometry.Neck.SpatialNeck D.terminal.metric (1 / 156000) p) (level : ℝ),
             |level| ≤ 3 ∧ metricScalarAt D.terminal.metric p ≤ 2 * Λ * (P.coreRadius ^ 2)⁻¹ ∧
             ∀ y, P.horn c e (y, 0) = N.map (y, level) := by
   classical
@@ -521,7 +521,7 @@ theorem exists_neckRadius_terminalCorePresentation_with_base_necks_of_canonical_
         hlowK, _, hendsK, hdisjoint, hfrontK, hcover, hcharts, hcollar⟩ :=
         hends D' δ ε A C Λ hδ₂ hδε hA.le hC y hyA hcompact ι v neck level W hW hreg
           hlow hprotected hupper (fun i => (hlevel i).trans (by norm_num)) hpair hfront hexterior
-      have hbase : ∀ i, ∃ (p : U) (N : SpatialNeck (D'.terminal.metric.restrictOpen U)
+      have hbase : ∀ i, ∃ (p : U) (N : Geometry.Neck.SpatialNeck (D'.terminal.metric.restrictOpen U)
           (1 / 156000) p) (level : ℝ), |level| ≤ 3 ∧ ∀ z, Θ i (z, 0) = N.map (z, level) := by
         intro i
         exact ⟨v (origin i), (neck (origin i)).mono hδsmall (by norm_num),
@@ -532,7 +532,7 @@ theorem exists_neckRadius_terminalCorePresentation_with_base_necks_of_canonical_
   let assembled := assembleTerminalCorePresentation D' hε hΛ hr rfl hproducer
   let P := assembled.val
   have hbase : ∀ c e, ∃ (p : D.slab.terminalRegularOpen)
-      (N : SpatialNeck D.terminal.metric (1 / 156000) p) (level : ℝ),
+      (N : Geometry.Neck.SpatialNeck D.terminal.metric (1 / 156000) p) (level : ℝ),
       |level| ≤ 3 ∧ metricScalarAt D.terminal.metric p ≤ 2 * Λ * (P.coreRadius ^ 2)⁻¹ ∧
       ∀ y, P.horn c e (y, 0) = N.map (y, level) := by
     intro c e
@@ -586,7 +586,7 @@ theorem exists_neckRadius_terminalCorePresentation_with_scale_bound_and_base_nec
             metricScalarAt D.terminal.metric x ≤ ((D.parameters.protectedRadius D.endTime)^2)⁻¹ →
               ∃ c ∈ P.component, x ∈ interior (P.core c)) ∧
           ∀ c e, ∃ (p : D.slab.terminalRegularOpen)
-            (N : SpatialNeck D.terminal.metric (1 / 156000) p) (level : ℝ),
+            (N : Geometry.Neck.SpatialNeck D.terminal.metric (1 / 156000) p) (level : ℝ),
             |level| ≤ 3 ∧ metricScalarAt D.terminal.metric p ≤ 2 * Λ * (P.coreRadius ^ 2)⁻¹ ∧
             ∀ y, P.horn c e (y, 0) = N.map (y, level) := by
   obtain ⟨εcan, hεcan, hsmall, hproduce⟩ :=
@@ -684,7 +684,7 @@ theorem exists_neckRadius_terminalCorePresentation_with_radius_lower_bound_of_ca
             metricScalarAt D.terminal.metric x ≤ ((D.parameters.protectedRadius D.endTime)^2)⁻¹ →
               ∃ c ∈ P.component, x ∈ interior (P.core c)) ∧
           ∀ c e, ∃ (p : D.slab.terminalRegularOpen)
-            (N : SpatialNeck D.terminal.metric (1 / 156000) p) (level : ℝ),
+            (N : Geometry.Neck.SpatialNeck D.terminal.metric (1 / 156000) p) (level : ℝ),
             |level| ≤ 3 ∧ metricScalarAt D.terminal.metric p ≤ 2 * Λ * (P.coreRadius ^ 2)⁻¹ ∧
             ∀ y, P.horn c e (y, 0) = N.map (y, level) := by
   obtain ⟨εcan, hεcan, hεsmall, hproduce⟩ :=

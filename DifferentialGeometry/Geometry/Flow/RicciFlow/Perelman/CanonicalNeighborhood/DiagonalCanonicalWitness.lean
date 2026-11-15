@@ -23,28 +23,28 @@ open KappaSolutions
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 theorem exists_canonicalWitness_diagonal_shrinking_model
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) ancientTimeInterval)
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, ThreeSpaceModel⟯ M)
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) ancientTimeInterval)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
       localPullMetric (Diffeomorph.pullbackMetricCross (S.base.metric t) d) cylinderDiagonalQuotientMap
         cylinderDiagonalQuotientMap_isLocalDiffeomorph =
           Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)))
-    {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) (p : Cylinder) (H : ℝ) :
+    {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) (p : Neck.Cylinder) (H : ℝ) :
     ∃ L r C : ℝ, eps⁻¹ < L ∧ |p.2| < L ∧ 1 ≤ r ∧ 1 ≤ C ∧
       let U := d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-(L + 1)) (L + 1)))
       ∃ cap : LocalCap S eps (d (cylinderDiagonalQuotientMap p)) 0 U,
         cap.core.carrier = d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) ∧
         cap.tube = d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L (L + 1))) ∧
-        (∀ z : Cylinder, cap.tubeMap z = d (cylinderDiagonalQuotientMap (z.1, L + z.2))) ∧
+        (∀ z : Neck.Cylinder, cap.tubeMap z = d (cylinderDiagonalQuotientMap (z.1, L + z.2))) ∧
         cap.chain.count = 1 ∧
         (∀ i, cap.chain.centers i = d (cylinderDiagonalQuotientMap (p.1, L)) ∧
-          (∀ z : Cylinder, (cap.chain.necks i).map z =
+          (∀ z : Neck.Cylinder, (cap.chain.necks i).map z =
             d (cylinderDiagonalQuotientMap (z.1, z.2 + L))) ∧
           cap.chain.lo i = 0 ∧ cap.chain.hi i = 1) ∧
-        (∀ y ∈ cap.tube, max 10000 H < metricDistance (S.base.metric 0)
+        (∀ y ∈ cap.tube, max 10000 H < Metric.metricDistance (S.base.metric 0)
           (d (cylinderDiagonalQuotientMap p)) y) ∧
         ∃ K : CanonicalWitness S eps r C (d (cylinderDiagonalQuotientMap p)) 0,
           K.domain.carrier = U ∧ K.radius = r ∧

@@ -182,7 +182,7 @@ noncomputable def positiveComponentOfRoundSphereQuotient
     (D : RoundSphereQuotient (EuclideanSpace ℝ (Fin 4)) 3) [Subsingleton D.Γ]
     (e : Diffeomorph (𝓡 3) ThreeSpaceModel D.Q M ∞) :
     PositiveComponent (M := M) Set.univ :=
-  PositiveComponent.sphere
+  Geometry.Neck.PositiveComponent.sphere
     ((D.sphereDiffeomorphOfSubsingletonDeckGroup).trans e).toPartialDiffeomorph
       (by simp [Diffeomorph.toPartialDiffeomorph]) (by simp [Diffeomorph.toPartialDiffeomorph])
 

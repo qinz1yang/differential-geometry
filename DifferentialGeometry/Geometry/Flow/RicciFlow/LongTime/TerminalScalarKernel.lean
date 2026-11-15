@@ -26,8 +26,8 @@ open Perelman.CanonicalNeighborhood.FiniteHorn
 theorem witness_heq {A B : OrientedThreeStage.{u}} (hAB : A = B) {gA : A.Metric}
     {gB : B.Metric} (hg : HEq gA gB) {a : A.Carrier} {b : B.Carrier} (hab : HEq a b)
     {ε C1 C2 : ℝ}
-    (h : ∃ W : SpatialCanonicalWitness gA ε C1 C2 a, W.capTubeHasNeckChart ε) :
-    ∃ W : SpatialCanonicalWitness gB ε C1 C2 b, W.capTubeHasNeckChart ε := by
+    (h : ∃ W : Geometry.Neck.SpatialCanonicalWitness gA ε C1 C2 a, W.capTubeHasNeckChart ε) :
+    ∃ W : Geometry.Neck.SpatialCanonicalWitness gB ε C1 C2 b, W.capTubeHasNeckChart ε := by
   subst hAB
   cases eq_of_heq hg
   cases eq_of_heq hab
@@ -88,7 +88,7 @@ theorem eventually_witness_of_hwin (K : RetainedCoreHistory.{u}) (j : Fin K.even
       riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric t) p' x' <
           ENNReal.ofReal r →
       q < (K.toHistory.event j).incoming.flow.scalar t x' →
-      ∃ W : SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.base.metric t)
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.base.metric t)
         ε C1 C2 x', W.capTubeHasNeckChart ε := by
   have hs : K.time j.castSucc < K.time j.succ := K.time_strictMono Fin.castSucc_lt_succ
   have hLR : 0 < L ^ (2 : ℕ) / R := by positivity
@@ -190,7 +190,7 @@ theorem terminal_scalar_bound {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2
         riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric t) x.1 x' <
             ENNReal.ofReal (2 * Rad / Real.sqrt Rk) →
         q < (K.toHistory.event j).incoming.flow.scalar t x' →
-        ∃ W : SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.base.metric t)
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.base.metric t)
           ε C1 C2 x', W.capTubeHasNeckChart ε) →
       (∀ᶠ t in 𝓝[<] K.time j.succ, ¬ ∃ (i : Fin K.eventCount) (hT : T₀ ≤ K.time i.succ)
         (hl : i.succ ≤ j.castSucc) (B : BackwardPointTrace K.toHistory i.succ j.castSucc hl x.1)

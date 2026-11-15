@@ -29,12 +29,12 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 theorem LocalCap.exists_exterior_ball_of_compact_ancientKappa_of_projective_slice
-    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
+    (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) [CompactSpace F.M]
     {eps t : ℝ} {x : F.M} {U : Set F.M} (cap : LocalCap F.S eps x t U)
     (rp : SphereAntipodalQuotient → F.M)
-    (hrp : Manifold.IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ rp) (hrpU : range rp ⊆ U) :
-    ∃ G : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace F.M ∞,
+    (hrp : Manifold.IsSmoothEmbedding SphereModel Topology.Manifold.ThreeSpaceModel ∞ rp) (hrpU : range rp ⊆ U) :
+    ∃ G : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ThreeSpace F.M ∞,
       Metric.closedBall (0 : ThreeSpace) 1 ⊆ G.source ∧
       G '' Metric.ball (0 : ThreeSpace) 1 = Uᶜ ∧
       G '' Metric.closedBall (0 : ThreeSpace) 1 = closure Uᶜ ∧

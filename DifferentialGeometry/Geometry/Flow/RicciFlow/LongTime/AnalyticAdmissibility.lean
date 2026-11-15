@@ -55,7 +55,7 @@ structure AnalyticSurgeryProfile {P : OrientedThreeStage.{u}} {g : P.Metric}
   C2_ge_one : 1 ≤ C2
   canonical : ∀ t, 0 ≤ t → ∀ x : (postStage F.observation t).Carrier,
     (parameters.neckRadius t ^ 2)⁻¹ < metricScalarAt (postMetric F.observation t) x →
-    ∃ W : SpatialCanonicalWitness (postMetric F.observation t) epsilon C1 C2 x,
+    ∃ W : Geometry.Neck.SpatialCanonicalWitness (postMetric F.observation t) epsilon C1 C2 x,
       W.capTubeHasNeckChart epsilon
   kappa : ℝ → ℝ
   kappa_pos : ∀ t, 0 ≤ t → 0 < kappa t

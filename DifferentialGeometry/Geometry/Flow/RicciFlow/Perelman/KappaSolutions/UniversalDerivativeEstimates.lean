@@ -27,23 +27,23 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 def mixedCurvatureWeight (a b : ℕ) : ℝ := 1 + (a : ℝ) / 2 + b
 
 def UniversalMixedJetBound (a b : ℕ) (C : ℝ) : Prop :=
-  ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval),
-    IsAncientKappaSolution (I := ThreeSpaceModel) kappa F → ∀ t ≤ 0, ∀ x : F.M,
+  ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval),
+    IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa F → ∀ t ≤ 0, ∀ x : F.M,
       mixedCurvatureNorm F.S a b t x ≤ C * F.S.scalar t x ^ mixedCurvatureWeight a b
 
 def RoundMixedJetBound (a b : ℕ) (C : ℝ) : Prop :=
-  ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval),
-    IsAncientKappaSolution (I := ThreeSpaceModel) kappa F →
-    IsShrinkingSphericalSpaceFormFlow (I := ThreeSpaceModel) F → ∀ t ≤ 0, ∀ x : F.M,
+  ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval),
+    IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa F →
+    IsShrinkingSphericalSpaceFormFlow (I := Topology.Manifold.ThreeSpaceModel) F → ∀ t ≤ 0, ∀ x : F.M,
       mixedCurvatureNorm F.S a b t x ≤ C * F.S.scalar t x ^ mixedCurvatureWeight a b
 
 theorem exists_universal_mixed_jet_bound_of_not_round (a b : ℕ) :
     ∃ C : ℝ, 0 < C ∧
-      ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval),
-        IsAncientKappaSolution (I := ThreeSpaceModel) kappa F →
-        ¬ IsShrinkingSphericalSpaceFormFlow (I := ThreeSpaceModel) F → ∀ t ≤ 0, ∀ x : F.M,
+      ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval),
+        IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa F →
+        ¬ IsShrinkingSphericalSpaceFormFlow (I := Topology.Manifold.ThreeSpaceModel) F → ∀ t ≤ 0, ∀ x : F.M,
           mixedCurvatureNorm F.S a b t x ≤ C * F.S.scalar t x ^ mixedCurvatureWeight a b := by
-  obtain ⟨C, hC, hbound⟩ := exists_normalized_klim_mixed_jet_bound (I := ThreeSpaceModel)
+  obtain ⟨C, hC, hbound⟩ := exists_normalized_klim_mixed_jet_bound (I := Topology.Manifold.ThreeSpaceModel)
     Topology.Manifold.finrank_threeSpace_eq_three universalKappaConstant 0 le_rfl a b
   refine ⟨C, hC, ?_⟩
   intro kappa F hF hnotround t ht x
@@ -56,7 +56,7 @@ theorem exists_universal_mixed_jet_bound_of_not_round (a b : ℕ) :
   have hbase : (universalNormalizedFlow F hF ht x).S.scalar 0
       (universalNormalizedFlow F hF ht x).basepoint = 1 :=
     universalNormalizedFlow_scalarAtBase F hF ht x
-  have hdist : riemannianEDistOf (I := ThreeSpaceModel)
+  have hdist : riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel)
       ((universalNormalizedFlow F hF ht x).S.base.metric 0)
       (universalNormalizedFlow F hF ht x).basepoint
       (universalNormalizedFlow F hF ht x).basepoint ≤ ENNReal.ofReal 0 := by
@@ -66,7 +66,7 @@ theorem exists_universal_mixed_jet_bound_of_not_round (a b : ℕ) :
     0 le_rfl (universalNormalizedFlow F hF ht x).basepoint hdist).2
   have hnorm' : mixedCurvatureNorm (curvatureNormalizedSolution F.S t Q hQ ht) a b 0 x ≤ C :=
     hnorm
-  have hscale := mixedCurvatureNorm_curvatureNormalizedSolution (I := ThreeSpaceModel) F.S F.isSolution
+  have hscale := mixedCurvatureNorm_curvatureNormalizedSolution (I := Topology.Manifold.ThreeSpaceModel) F.S F.isSolution
     hF.carrier_eq hF.regular_eq t Q hQ ht a b (le_refl (0 : ℝ)) x
   have hpt : parabolicTime t Q 0 = t := by simp [parabolicTime]
   rw [hpt] at hscale
@@ -86,7 +86,7 @@ theorem exists_universal_mixed_jet_bound (a b : ℕ) {C₁ : ℝ}
   intro kappa F hF t ht x
   have hR : 0 ≤ F.S.scalar t x ^ mixedCurvatureWeight a b :=
     Real.rpow_nonneg (ancientKappa_scalar_pos F hF ht x).le _
-  by_cases hsph : IsShrinkingSphericalSpaceFormFlow (I := ThreeSpaceModel) F
+  by_cases hsph : IsShrinkingSphericalSpaceFormFlow (I := Topology.Manifold.ThreeSpaceModel) F
   · exact (hround kappa F hF hsph t ht x).trans
       (mul_le_mul_of_nonneg_right (le_max_right _ _) hR)
   · exact (hmain kappa F hF hsph t ht x).trans

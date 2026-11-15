@@ -61,7 +61,7 @@ theorem micro_low_scalar_point (Hp : DifferentialGeometry.RicciFlow.LongTime.Ana
   refine ⟨y, hsub hyy, ?_⟩
   have hcan : ∀ x : s.stage.Carrier, (Hp.parameters.neckRadius s.time ^ 2)⁻¹ <
       metricScalarAt s.metric x →
-      ∃ W : SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x,
         W.capTubeHasNeckChart Hp.epsilon :=
     fun x hx => slice_canonical_above_neck Hp s x hx
   have hcomplete : RiemannianMetricComplete (I := ThreeModel) s.metric :=

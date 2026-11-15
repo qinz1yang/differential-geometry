@@ -72,10 +72,10 @@ def StrongSpatialCrossingContinuationFull (P₀ : OrientedThreeStage.{u}) (g₀ 
             qs < (H.toHistory.event j).incoming.flow.scalar t y →
             (H.toHistory.event j).incoming.flow.scalar t y * (t - H.time j.castSucc) < θ →
             ¬ H.CapWindowPoint records j.castSucc y t Dcap θcap →
-            ∃ W : SpatialCanonicalWitness
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness
                 ((H.toHistory.event j).incoming.flow.base.metric t) ε Cx Cx y,
               W.capTubeHasNeckChart ε ∧
-                ((∃ n, W.alternative = .neck n) →
+                ((∃ n, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) →
                   H.toHistory.HistoryStrongNeckFull j.castSucc
                     (H.toHistory.event j).incoming ε y t)) ∧
       ∀ (s : ℝ)
@@ -100,9 +100,9 @@ def StrongSpatialCrossingContinuationFull (P₀ : OrientedThreeStage.{u}) (g₀ 
             qs < G.flow.scalar t y →
             G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) < θ →
             ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t Dcap θcap →
-            ∃ W : SpatialCanonicalWitness (G.flow.base.metric t) ε Cx Cx y,
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric t) ε Cx Cx y,
               W.capTubeHasNeckChart ε ∧
-                ((∃ n, W.alternative = .neck n) →
+                ((∃ n, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) →
                   H.toHistory.HistoryStrongNeckFull (Fin.last H.eventCount) G ε y t)
 
 namespace RetainedCoreHistory
@@ -123,16 +123,16 @@ theorem strong_clause_full_of_extendAt (H : RetainedCoreHistory.{u})
         ((H.extendAt hend G hG hat hts).toHistory.activeStage
           (H.extendAtTime hend G hG hat hts))) s)
     (hGs : HEq Gs G)
-    (W : SpatialCanonicalWitness ((H.extendAt hend G hG hat hts).toHistory.stageMetric
+    (W : Geometry.Neck.SpatialCanonicalWitness ((H.extendAt hend G hG hat hts).toHistory.stageMetric
         ((H.extendAt hend G hG hat hts).toHistory.activeStage
           (H.extendAtTime hend G hG hat hts)) (H.extendAtTime hend G hG hat hts)) ε C C ŷ)
     (hW : W.capTubeHasNeckChart ε)
-    (hneck : (∃ n, W.alternative = .neck n) →
+    (hneck : (∃ n, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) →
       (H.extendAt hend G hG hat hts).toHistory.HistoryStrongNeckFull
         ((H.extendAt hend G hG hat hts).toHistory.activeStage (H.extendAtTime hend G hG hat hts))
         Gs ε ŷ (H.extendAtTime hend G hG hat hts)) :
-    ∃ W' : SpatialCanonicalWitness (G.flow.base.metric t) ε C C y,
-      W'.capTubeHasNeckChart ε ∧ ((∃ n, W'.alternative = .neck n) →
+    ∃ W' : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric t) ε C C y,
+      W'.capTubeHasNeckChart ε ∧ ((∃ n, W'.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) →
         H.toHistory.HistoryStrongNeckFull (Fin.last H.eventCount) G ε y t) := by
   have hlast : (H.extendAt hend G hG hat hts).toHistory.activeStage
       (H.extendAtTime hend G hG hat hts) = Fin.last H.eventCount :=

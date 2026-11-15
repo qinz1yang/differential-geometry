@@ -20,18 +20,18 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {g : SmoothRiemannianMetric ThreeSpaceModel M} {epsc eps C1 C2 : ℝ} {y : M}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {epsc eps C1 C2 : ℝ} {y : M}
   {F H : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [TopologicalSpace H] {J : ModelWithCorners ℝ F H} [J.Boundaryless]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold J ∞ N]
   [T2Space N] [ConnectedSpace N] [SigmaCompactSpace N]
 
-omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [FiniteDimensional ℝ F]
+omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [FiniteDimensional ℝ F]
   [J.Boundaryless] [T2Space N] [ConnectedSpace N] [IsManifold J ∞ N] [SigmaCompactSpace N] in
 private theorem _root_.DifferentialGeometry.Geometry.Neck.false_of_isOpen_isCompact_subset_product_chart
     (O : TopologicalSpace.Opens (N × ℝ)) (V : TopologicalSpace.Opens M)
-    (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), ThreeSpaceModel⟯ V) {C : Set M} (hCo : IsOpen C) (hCc : IsCompact C)
+    (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), Topology.Manifold.ThreeSpaceModel⟯ V) {C : Set M} (hCo : IsOpen C) (hCc : IsCompact C)
     (hCV : C ⊆ V) (hne : C.Nonempty) : False := by
   let ψ : O → M := fun o => (Φ o).val
   have hψ : Continuous ψ := continuous_subtype_val.comp Φ.continuous
@@ -68,7 +68,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.exists
     (W : SpatialCanonicalWitness g epsc C1 C2 y) (hchart : W.capTubeHasNeckChart eps)
     (heps : eps ≤ 1 / 1000) (h : SmoothRiemannianMetric J N) (hdim : Module.finrank ℝ F = 2)
     (O : TopologicalSpace.Opens (N × ℝ)) (V : TopologicalSpace.Opens M)
-    (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), ThreeSpaceModel⟯ V) (hcapture : W.domain.carrier ⊆ V)
+    (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), Topology.Manifold.ThreeSpaceModel⟯ V) (hcapture : W.domain.carrier ⊆ V)
     {eta : ℝ} (heta : eta ≤ 1 / 4) (hsmall : 720 * eta < C2⁻¹ * metricScalarAt g y / 16)
     (hclose : ∀ z : V, z.val ∈ W.domain.carrier → ∀ m : ℕ, m ≤ 2 →
       metricDerivNorm m (Diffeomorph.pullbackMetricCross (g.restrictOpen V) Φ)
@@ -123,7 +123,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.exists
     (W : SpatialCanonicalWitness g epsc C1 C2 y) (hchart : W.capTubeHasNeckChart eps)
     (heps : eps ≤ 1 / 1000) (h : SmoothRiemannianMetric J N) (hdim : Module.finrank ℝ F = 2)
     (O : TopologicalSpace.Opens (N × ℝ)) (V : TopologicalSpace.Opens M)
-    (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), ThreeSpaceModel⟯ V)
+    (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), Topology.Manifold.ThreeSpaceModel⟯ V)
     (hcapture : riemannianBallOf g y (2 * (C1 / Real.sqrt (metricScalarAt g y))) ⊆ V)
     {eta : ℝ} (heta : eta ≤ 1 / 4) (hsmall : 720 * eta < C2⁻¹ * metricScalarAt g y / 16)
     (hclose : ∀ z : V, z.val ∈ riemannianBallOf g y (2 * (C1 / Real.sqrt (metricScalarAt g y))) →

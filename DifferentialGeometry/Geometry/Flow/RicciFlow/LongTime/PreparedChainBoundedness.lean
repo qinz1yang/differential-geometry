@@ -366,7 +366,7 @@ theorem exists_prepared_time_scalar_escape_bdd
     rw [hanchorR i]
     simpa only [Qbase, mul_assoc] using hmul
   have hbase : ∀ᶠ i in atTop,
-      ∃ W : SpatialCanonicalWitness (metric i) ε C1 C2 (anchor i),
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness (metric i) ε C1 C2 (anchor i),
         W.capTubeHasNeckChart ε ∧ ∃ y ∈ connectedComponent (anchor i),
           C2 * scalarAt i y < scalarAt i (anchor i) := by
     filter_upwards [htlim.eventually_ge_atTop Tb] with i hi
@@ -768,7 +768,7 @@ theorem exists_guard_necked_missing_ray_bdd
             (comap (Subtype.val : Ico (0 : ℝ) rho → ℝ) (𝓝 rho)) atTop ∧
           ∀ᶠ v : Ico (0 : ℝ) rho in
               comap (Subtype.val : Ico (0 : ℝ) rho → ℝ) (𝓝 rho),
-            Nonempty (SpatialNeck Pl.metric (1 / 4000000) (ray v)) := by
+            Nonempty (Geometry.Neck.SpatialNeck Pl.metric (1 / 4000000) (ray v)) := by
   rcases exists_guard_scalar_escape_bdd P g with ⟨ε₀, hε₀, hguardEscape⟩
   refine ⟨ε₀, hε₀, ?_⟩
   intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hacc hrad hord hb hε A hA Λ hΛ

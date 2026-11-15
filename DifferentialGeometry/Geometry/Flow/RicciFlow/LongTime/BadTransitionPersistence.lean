@@ -54,10 +54,10 @@ theorem htrans_bad (Γ : ClosedBirthConstants) {P : OrientedThreeStage.{u}} {g :
         ∀ D : (H.event i).BufferedFootprintData p' q Γ.epsilon
           (max (p6BadC.{u} Γ) 9 + Real.sqrt (p6BadC.{u} Γ))
           (1200 * p6BadC.{u} Γ) (htransMBad.{u} Γ) kk,
-        (¬ ∃ W : SpatialCanonicalWitness (H.event i).outputMetric Γ.epsilon
+        (¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.event i).outputMetric Γ.epsilon
             (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ) (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) q,
           W.capTubeHasNeckChart Γ.epsilon) →
-        ∃ᶠ n in atTop, ¬ ∃ W : SpatialCanonicalWitness
+        ∃ᶠ n in atTop, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness
           ((H.event i).incoming.flow.base.metric (D.v n)) (p6FineEta Γ.epsilon)
           (p6BadC.{u} Γ) (p6BadC.{u} Γ) p',
           W.capTubeHasNeckChart (p6FineEta Γ.epsilon) :=
@@ -73,7 +73,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta)
 
 theorem hlocH_bad {P : OrientedThreeStage.{u}} {g : P.Metric}

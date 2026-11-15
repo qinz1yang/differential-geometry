@@ -19,14 +19,14 @@ open scoped ContDiff
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-  [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
   {D : RealTimeInterval}
-  {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps C C1 C2 alpha t : ℝ} {x : M} {U : Set M}
+  {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps C C1 C2 alpha t : ℝ} {x : M} {U : Set M}
 
 def OrderedNeckChain.toSpatial (c : OrderedNeckChain S eps t U) :
-    SpatialOrderedNeckChain (S.base.metric t) eps U where
+    Geometry.Neck.SpatialOrderedNeckChain (S.base.metric t) eps U where
   count := c.count
   count_pos := c.count_pos
   centers := c.centers
@@ -39,12 +39,12 @@ def OrderedNeckChain.toSpatial (c : OrderedNeckChain S eps t U) :
   transition_increasing := c.transition_increasing
 
 def LocalNeck.toSpatial (n : LocalNeck S eps x t U) :
-    SpatialLocalNeck (S.base.metric t) eps x U where
+    Geometry.Neck.SpatialLocalNeck (S.base.metric t) eps x U where
   neck := n.strong.toSpatialNeck
   region_eq := n.region_eq
   boundary_eq := n.boundary_eq
 
-def LocalCap.toSpatial (c : LocalCap S eps x t U) : SpatialLocalCap (S.base.metric t) eps x U where
+def LocalCap.toSpatial (c : LocalCap S eps x t U) : Geometry.Neck.SpatialLocalCap (S.base.metric t) eps x U where
   core := c.core
   core_inside := c.core_inside
   center_inside := c.center_inside
@@ -64,7 +64,7 @@ def LocalCap.toSpatial (c : LocalCap S eps x t U) : SpatialLocalCap (S.base.metr
   core_boundary_eq := c.core_boundary_eq
 
 def RoundComponent.toSpatial (R : RoundComponent S eps x t U) :
-    SpatialRoundComponent (S.base.metric t) eps x U where
+    Geometry.Neck.SpatialRoundComponent (S.base.metric t) eps x U where
   Z := R.Z
   topology := R.topology
   charted := R.charted
@@ -85,11 +85,11 @@ def RoundComponent.toSpatial (R : RoundComponent S eps x t U) :
   metric_bounds := R.metric_bounds
 
 def CanonicalAlternative.toSpatial :
-    CanonicalAlternative S eps C x t U → SpatialCanonicalAlternative (S.base.metric t) eps C x U
-  | .neck data => .neck data.toSpatial
-  | .cap data deep => .cap data.toSpatial deep
-  | .positive whole data sec => .positive whole data sec
-  | .round whole data => .round whole data.toSpatial
+    CanonicalAlternative S eps C x t U → Geometry.Neck.SpatialCanonicalAlternative (S.base.metric t) eps C x U
+  | .neck data => Geometry.Neck.SpatialCanonicalAlternative.neck data.toSpatial
+  | .cap data deep => Geometry.Neck.SpatialCanonicalAlternative.cap data.toSpatial deep
+  | .positive whole data sec => Geometry.Neck.SpatialCanonicalAlternative.positive whole data sec
+  | .round whole data => Geometry.Neck.SpatialCanonicalAlternative.round whole data.toSpatial
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem CanonicalAlternative.requiresVolume_toSpatial (A : CanonicalAlternative S eps C x t U) :
@@ -97,7 +97,7 @@ theorem CanonicalAlternative.requiresVolume_toSpatial (A : CanonicalAlternative 
   cases A <;> rfl
 
 def CanonicalWitness.toSpatial (W : CanonicalWitness S eps C1 C2 x t) :
-    SpatialCanonicalWitness (S.base.metric t) eps C1 C2 x where
+    Geometry.Neck.SpatialCanonicalWitness (S.base.metric t) eps C1 C2 x where
   Q_pos := W.Q_pos
   eps_pos := W.eps_pos
   eps_lt_one := W.eps_lt_one
@@ -117,14 +117,14 @@ def CanonicalWitness.toSpatial (W : CanonicalWitness S eps C1 C2 x t) :
 theorem CanonicalWitness.capTubeHasNeckChart_toSpatial {W : CanonicalWitness S eps C1 C2 x t}
     (h : W.capTubeHasNeckChart alpha) : W.toSpatial.capTubeHasNeckChart alpha := by
   intro cap depth heq
-  change W.alternative.toSpatial = SpatialCanonicalAlternative.cap cap depth at heq
+  change W.alternative.toSpatial = Geometry.Neck.SpatialCanonicalAlternative.cap cap depth at heq
   cases halt : W.alternative with
   | neck data =>
     rw [halt] at heq
     cases heq
   | cap data deep =>
     rw [halt] at heq
-    change SpatialCanonicalAlternative.cap data.toSpatial deep = _ at heq
+    change Geometry.Neck.SpatialCanonicalAlternative.cap data.toSpatial deep = _ at heq
     cases heq
     obtain ⟨v, nk, hnk⟩ := h data deep halt
     exact ⟨v, nk.toSpatialNeck, hnk⟩
@@ -141,8 +141,8 @@ section SpatialRestriction
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.PartialDiffeomorph (image_riemannianBall_eq_of_isometric_on_compact_ball)
 
-omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.domain_subset_of_ball_subset {h : SmoothRiemannianMetric ThreeSpaceModel N} {x : N}
+omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
+theorem _root_.DifferentialGeometry.Geometry.Neck.domain_subset_of_ball_subset {h : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N} {x : N}
     (W : SpatialCanonicalWitness h eps C1 C2 x) {S : Set N} {R : ℝ} (hR : 2 * W.radius < R)
     (hsrc : riemannianClosedBallOf h x R ⊆ S) : W.domain.carrier ⊆ S := by
   have hr : 0 < W.radius :=
@@ -151,14 +151,14 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.domain_subset_of_ball_subset {
   exact le_of_lt (lt_trans hy ((ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr hR))
 
 omit [SigmaCompactSpace M] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.metricDistance_le_image {g : SmoothRiemannianMetric ThreeSpaceModel M}
-    {h : SmoothRiemannianMetric ThreeSpaceModel N} {x : N} (W : SpatialCanonicalWitness h eps C1 C2 x)
-    (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞)
-    (hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace ThreeSpaceModel z,
-      g.inner (e z) (mfderiv ThreeSpaceModel ThreeSpaceModel e z v) (mfderiv ThreeSpaceModel ThreeSpaceModel e z w) = h.inner z v w)
+theorem _root_.DifferentialGeometry.Geometry.Neck.metricDistance_le_image {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
+    {h : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N} {x : N} (W : SpatialCanonicalWitness h eps C1 C2 x)
+    (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞)
+    (hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace Topology.Manifold.ThreeSpaceModel z,
+      g.inner (e z) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel e z v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel e z w) = h.inner z v w)
     {R : ℝ} (hR : 2 * W.radius < R) (hcpt : IsCompact (riemannianClosedBallOf h x R))
     (hsrc : riemannianClosedBallOf h x R ⊆ e.source) :
-    ∀ y ∈ W.domain.carrier, metricDistance h x y ≤ metricDistance g (e x) (e y) := by
+    ∀ y ∈ W.domain.carrier, Geometry.Metric.metricDistance h x y ≤ Geometry.Metric.metricDistance g (e x) (e y) := by
   have hr : 0 < W.radius :=
     (inv_pos.mpr (Real.sqrt_pos.mpr W.Q_pos)).trans_le W.radius_lower
   have hdom := domain_subset_of_ball_subset W hR hsrc

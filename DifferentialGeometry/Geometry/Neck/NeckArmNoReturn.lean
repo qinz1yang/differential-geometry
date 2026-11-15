@@ -42,15 +42,14 @@ open scoped Topology Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M]
+  [IsManifold Manifold.ThreeSpaceModel ∞ M]
 
-theorem MinimizingArm.edistOf_start {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M}
+theorem MinimizingArm.edistOf_start {g : SmoothRiemannianMetric Manifold.ThreeSpaceModel M} {x : M}
     (a : MinimizingArm g x) {s : ℝ} (hs : s ∈ Icc (0 : ℝ) a.length) :
     riemannianEDistOf g x (a.point s) = ENNReal.ofReal s := by
   have hd : (riemannianEDistOf g x (a.point s)).toReal = s := by

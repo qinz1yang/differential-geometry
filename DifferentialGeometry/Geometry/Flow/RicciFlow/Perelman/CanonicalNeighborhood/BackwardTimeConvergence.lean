@@ -59,14 +59,14 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 theorem ConvergesOn.tendsto_metric_inner
-    {X : FlowSequence.{u}} {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {f : ℕ → ℕ}
+    {X : FlowSequence.{u}} {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {f : ℕ → ℕ}
     {F : PointedRiemannianConvergenceMaps (X.atTime 0) P f}
-    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := P.M) D}
+    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) D}
     (hconv : ConvergesOn F S) {t : ℝ} (ht : t ∈ D.carrier)
-    (x : P.M) (v w : TangentSpace ThreeSpaceModel x) :
+    (x : P.M) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x) :
     Tendsto (fun i => ((X.term (f i)).S.base.metric t).inner
-      (F.partialDiffeomorph i x) (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph i) x v)
-      (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph i) x w))
+      (F.partialDiffeomorph i x) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph i) x v)
+      (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph i) x w))
       atTop (𝓝 ((S.base.metric t).inner x v w)) := by
   obtain ⟨C, hcanonical⟩ := hconv.exists_canonical_metric_convergence ht
   exact pointed_metric_inner_tendsto (Phi := X.sliceMaps F S.base.metric t)
@@ -75,10 +75,10 @@ theorem ConvergesOn.tendsto_metric_inner
       rwa [show C.domain = _ from funext hcanonical] at h) x v w
 
 theorem ConvergesOn.metric_eq_on_overlap
-    {X : FlowSequence.{u}} {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {f : ℕ → ℕ}
+    {X : FlowSequence.{u}} {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {f : ℕ → ℕ}
     {F : PointedRiemannianConvergenceMaps (X.atTime 0) P f}
-    {D₁ D₂ : RealTimeInterval} {S₁ : SolutionOn (I := ThreeSpaceModel) (M := P.M) D₁}
-    {S₂ : SolutionOn (I := ThreeSpaceModel) (M := P.M) D₂}
+    {D₁ D₂ : RealTimeInterval} {S₁ : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) D₁}
+    {S₂ : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) D₂}
     (h₁ : ConvergesOn F S₁) (h₂ : ConvergesOn F S₂)
     {t : ℝ} (ht₁ : t ∈ D₁.carrier) (ht₂ : t ∈ D₂.carrier) :
     S₁.base.metric t = S₂.base.metric t := by

@@ -34,17 +34,17 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
 
 omit [T2Space M] in
 theorem WindowedModelWitness.exists_extra_spatial_buffer
     {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S x t) :
     ∃ delta : ℝ, 0 < delta ∧
-      riemannianClosedBallOf (I := ThreeSpaceModel) (W.model.S.base.metric 0)
+      riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.base.metric 0)
         W.model.basepoint (modelRadius eps + 1 + delta) ⊆ W.embedding.source := by
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  have hcomplete : RiemannianMetricComplete (I := ThreeSpaceModel) (W.model.S.base.metric 0) := by
+  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.base.metric 0) := by
     refine ⟨?_⟩
     exact MetricComplete.complete (W.model.atTime 0)
       (W.model_ancient.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))
@@ -55,12 +55,12 @@ omit [T2Space M] in
 theorem WindowedModelWitness.exists_moving_spatial_buffer
     {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S x t) :
     ∃ eta : ℝ, 0 < eta ∧
-      ∀ z ∈ riemannianBallOf (I := ThreeSpaceModel) (W.model.S.base.metric 0) W.model.basepoint eta,
+      ∀ z ∈ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.base.metric 0) W.model.basepoint eta,
         ∀ r : ℝ, r ≤ modelRadius eps + 1 + eta →
-          riemannianClosedBallOf (I := ThreeSpaceModel) (W.model.S.base.metric 0) z r ⊆
+          riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.base.metric 0) z r ⊆
             W.embedding.source := by
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  have hcomplete : RiemannianMetricComplete (I := ThreeSpaceModel) (W.model.S.base.metric 0) := by
+  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.base.metric 0) := by
     refine ⟨?_⟩
     exact MetricComplete.complete (W.model.atTime 0)
       (W.model_ancient.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))

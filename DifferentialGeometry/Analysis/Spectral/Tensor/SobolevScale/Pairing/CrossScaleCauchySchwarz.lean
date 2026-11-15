@@ -28,16 +28,16 @@ variable {g : SmoothRiemannianMetric I M} {r s : ℕ}
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem abs_sum_sameScale_le
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g r s)) (σ : ℝ)
-    (f h : TensorEigenIdx (I := I) (M := M) g r s → ℝ) :
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s)) (σ : ℝ)
+    (f h : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ) :
     |∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (f i * h i)| ≤
       Real.sqrt (∑ i ∈ S,
         tensorSobolevWeight (I := I) (M := M) i σ * (f i) ^ 2) *
       Real.sqrt (∑ i ∈ S,
         tensorSobolevWeight (I := I) (M := M) i σ * (h i) ^ 2) := by
-  let p : TensorEigenIdx (I := I) (M := M) g r s → ℝ :=
+  let p : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ :=
     fun i => Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) * f i
-  let q : TensorEigenIdx (I := I) (M := M) g r s → ℝ :=
+  let q : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ :=
     fun i => Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) * h i
   have hp : ∀ i, p i ^ 2 =
       tensorSobolevWeight (I := I) (M := M) i σ * (f i) ^ 2 := by
@@ -95,13 +95,13 @@ theorem abs_sum_sameScale_le
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma tensorSobolevWeight_eq_sqrt_succ_mul_sqrt_pred
-    (i : TensorEigenIdx (I := I) (M := M) g r s) (σ : ℝ) :
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s) (σ : ℝ) :
     tensorSobolevWeight (I := I) (M := M) i σ =
       Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (σ + 1)) *
         Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (σ - 1)) := by
-  have hbase : (0 : ℝ) < 1 + TensorEigenIdx.lambda (I := I) (M := M) i :=
+  have hbase : (0 : ℝ) < 1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i :=
     lt_of_lt_of_le one_pos (one_le_one_add_lambda (I := I) (M := M) i)
-  set x := 1 + TensorEigenIdx.lambda (I := I) (M := M) i with hx
+  set x := 1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i with hx
   unfold tensorSobolevWeight
   rw [← hx]
   have hsqrt_u : Real.sqrt (x ^ (σ + 1)) = x ^ ((σ + 1) / 2) := by
@@ -115,14 +115,14 @@ lemma tensorSobolevWeight_eq_sqrt_succ_mul_sqrt_pred
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma sq_sum_crossScale_le
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g r s)) (σ : ℝ)
-    (f h : TensorEigenIdx (I := I) (M := M) g r s → ℝ) :
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s)) (σ : ℝ)
+    (f h : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ) :
     (∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (f i * h i)) ^ 2 ≤
       (∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (σ + 1) * (f i) ^ 2) *
         ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (σ - 1) * (h i) ^ 2 := by
-  set p : TensorEigenIdx (I := I) (M := M) g r s → ℝ :=
+  set p : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ :=
     fun i => Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (σ + 1)) * f i with hp_def
-  set q : TensorEigenIdx (I := I) (M := M) g r s → ℝ :=
+  set q : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ :=
     fun i => Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (σ - 1)) * h i with hq_def
   have hsummand : ∀ i,
       tensorSobolevWeight (I := I) (M := M) i σ * (f i * h i) = p i * q i := by
@@ -150,8 +150,8 @@ lemma sq_sum_crossScale_le
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem abs_sum_crossScale_le
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g r s)) (σ : ℝ)
-    (f h : TensorEigenIdx (I := I) (M := M) g r s → ℝ) :
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s)) (σ : ℝ)
+    (f h : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ) :
     |∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (f i * h i)| ≤
       Real.sqrt (∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (σ + 1) * (f i) ^ 2) *
         Real.sqrt (∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (σ - 1) * (h i) ^ 2) := by
@@ -174,8 +174,8 @@ theorem abs_sum_crossScale_le
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem two_mul_sum_crossScale_le_eps
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g r s)) (σ : ℝ)
-    (f h : TensorEigenIdx (I := I) (M := M) g r s → ℝ) {ε : ℝ} (hε : 0 < ε) :
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s)) (σ : ℝ)
+    (f h : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ) {ε : ℝ} (hε : 0 < ε) :
     2 * ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (f i * h i) ≤
       ε * (∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (σ + 1) * (f i) ^ 2) +
         ε⁻¹ * ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (σ - 1) * (h i) ^ 2 := by
@@ -213,8 +213,8 @@ theorem two_mul_sum_crossScale_le_eps
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem two_abs_cross_le_eps
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g r s)) (sigma : ℝ)
-    (f h : TensorEigenIdx (I := I) (M := M) g r s → ℝ) {epsilon : ℝ}
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s)) (sigma : ℝ)
+    (f h : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ) {epsilon : ℝ}
     (hepsilon : 0 < epsilon) :
     2 * |∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i sigma * (f i * h i)| ≤
       epsilon * (∑ i ∈ S,
@@ -251,14 +251,14 @@ theorem two_abs_cross_le_eps
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma sq_sum_sameScale_le
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g r s)) (σ : ℝ)
-    (f h : TensorEigenIdx (I := I) (M := M) g r s → ℝ) :
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s)) (σ : ℝ)
+    (f h : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ) :
     (∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (f i * h i)) ^ 2 ≤
       (∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (f i) ^ 2) *
         ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (h i) ^ 2 := by
-  set p : TensorEigenIdx (I := I) (M := M) g r s → ℝ :=
+  set p : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ :=
     fun i => Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) * f i with hp_def
-  set q : TensorEigenIdx (I := I) (M := M) g r s → ℝ :=
+  set q : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ :=
     fun i => Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) * h i with hq_def
   have hsummand : ∀ i,
       tensorSobolevWeight (I := I) (M := M) i σ * (f i * h i) = p i * q i := by
@@ -293,8 +293,8 @@ lemma sq_sum_sameScale_le
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem two_mul_sum_sameScale_le_sqrt
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g r s)) (σ : ℝ)
-    (f h : TensorEigenIdx (I := I) (M := M) g r s → ℝ) {c : ℝ} (hc : 0 ≤ c)
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s)) (σ : ℝ)
+    (f h : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ) {c : ℝ} (hc : 0 ≤ c)
     (hh : ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (h i) ^ 2 ≤ c ^ 2) :
     2 * ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (f i * h i) ≤
       2 * c * Real.sqrt (∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (f i) ^ 2) := by
@@ -329,12 +329,12 @@ theorem two_mul_sum_sameScale_le_sqrt
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma tensorSobolevWeight_sq_eq_mul {g : SmoothRiemannianMetric I M} {r s : ℕ}
-    (i : TensorEigenIdx (I := I) (M := M) g r s) (σ : ℝ) :
+    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s) (σ : ℝ) :
     tensorSobolevWeight (I := I) (M := M) i σ ^ 2 =
       tensorSobolevWeight (I := I) (M := M) i (σ - 1) *
         tensorSobolevWeight (I := I) (M := M) i (σ + 1) := by
   unfold tensorSobolevWeight
-  set b := 1 + TensorEigenIdx.lambda (I := I) (M := M) i with hbdef
+  set b := 1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i with hbdef
   have hb : 0 < b := by
     rw [hbdef]
     linarith [one_le_one_add_lambda (I := I) (M := M) i]
@@ -347,8 +347,8 @@ private lemma tensorSobolevWeight_sq_eq_mul {g : SmoothRiemannianMetric I M} {r 
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem two_mul_sum_ladder_le
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g r s)) (σ : ℝ)
-    (u fd fs f : TensorEigenIdx (I := I) (M := M) g r s → ℝ)
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s)) (σ : ℝ)
+    (u fd fs f : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ)
     {α β D ε : ℝ} (hD : 0 ≤ D) (hε : 0 < ε)
     (hsplit : ∀ i ∈ S, f i = fd i + fs i)
     (hladder :
@@ -376,8 +376,8 @@ theorem two_mul_sum_ladder_le
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem two_sum_ladder_add_le
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g r s)) (σ : ℝ)
-    (u fd fs f : TensorEigenIdx (I := I) (M := M) g r s → ℝ)
+    (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s)) (σ : ℝ)
+    (u fd fs f : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ)
     {α β γ D ε : ℝ} (hD : 0 ≤ D) (hε : 0 < ε)
     (hsplit : ∀ i ∈ S, f i = fd i + fs i)
     (hladder :

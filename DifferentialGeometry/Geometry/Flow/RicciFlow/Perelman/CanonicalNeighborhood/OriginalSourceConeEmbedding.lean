@@ -37,23 +37,23 @@ theorem RealizedFiniteHorn.exists_original_source_forward_inverse_capture
       let scaled := scaleMetric (metricScalarAt H.metric (ray.point (d (N + n)))) (hQ n) H.metric
       let ball := riemannianClosedBallOf scaled (ray.point (d (N + n))) R
       ball ⊆ (H.maps (j i)).source ∧
-      Nonempty (MetricComparisonOn (fun _ => scaled)
+      Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => scaled)
         (fun _ => scaleMetric (metricScalarAt H.metric (ray.point (d (N + n)))) (hQ n)
           ((X.term (H.subseq (j i))).S.base.metric 0)) (H.maps (j i)) ball {0} i
             (1 / ((i : ℝ) + 2))))
-    {Q : Type v} [TopologicalSpace Q] [ChartedSpace ThreeSpace Q] [IsManifold ThreeSpaceModel ∞ Q]
+    {Q : Type v} [TopologicalSpace Q] [ChartedSpace ThreeSpace Q] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ Q]
     [T2Space Q] [SigmaCompactSpace Q]
-    (g : SmoothRiemannianMetric ThreeSpaceModel Q) (V U : TopologicalSpace.Opens Q)
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel Q) (V U : TopologicalSpace.Opens Q)
     (hVU : V ≤ U) (q : Q) (hq : q ∈ V)
-    (f : ∀ k, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Q (X.term (H.subseq (j (psi (nseq k))))).M ∞)
-    (G : ℕ → SmoothRiemannianMetric ThreeSpaceModel U)
+    (f : ∀ k, PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Q (X.term (H.subseq (j (psi (nseq k))))).M ∞)
+    (G : ℕ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel U)
     (hG : MetricCInfConvergenceOnCompacts G (g.restrictOpen U) (g.restrictOpen U))
     (hsource : ∀ᶠ k in atTop, (U : Set Q) ⊆ (f k).source)
-    (hmetric : ∀ᶠ k in atTop, ∀ (x : U) (v w : TangentSpace ThreeSpaceModel x),
+    (hmetric : ∀ᶠ k in atTop, ∀ (x : U) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
       (G k).inner x v w =
         (scaleMetric (metricScalarAt H.metric (ray.point (d (N + nseq k)))) (hQ (nseq k))
           ((X.term (H.subseq (j (psi (nseq k))))).S.base.metric 0)).inner (f k x)
-            (mfderiv ThreeSpaceModel ThreeSpaceModel (f k) x v) (mfderiv ThreeSpaceModel ThreeSpaceModel (f k) x w))
+            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (f k) x v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (f k) x w))
     (hbase : ∀ k, f k q = H.maps (j (psi (nseq k))) (ray.point (d (N + nseq k)))) :
     ∃ r : ℝ, 0 < r ∧ IsCompact (riemannianClosedBallOf g q r) ∧
       riemannianClosedBallOf g q r ⊆ V ∧
@@ -118,17 +118,17 @@ theorem RealizedFiniteHorn.exists_original_source_forward_inverse_capture
     apply one_div_le_one_div_of_le (by norm_num : (0 : ℝ) < 2)
     linarith [Nat.cast_nonneg (α := ℝ) (psi (nseq k))]
   have hlower : ∀ z ∈ riemannianClosedBallOf hornMetric center (R / 32),
-      ∀ v : TangentSpace ThreeSpaceModel z, hornMetric.inner z v v ≤
+      ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel z, hornMetric.inner z v v ≤
         (2 : ℝ) ^ 2 * (target k).inner (Hmap z)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel Hmap z v) (mfderiv ThreeSpaceModel ThreeSpaceModel Hmap z v) := by
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Hmap z v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Hmap z v) := by
     intro z hz v
     have hzbig := hsmallsub hz
     have hcmp := (cmp.equivalence 0 (by simp) z hzbig v).1
     rw [cmp.pullback_eq 0 z hzbig (fun _ => v)] at hcmp
     have hv := HasCurvDerivBound.inner_self_nonneg hornMetric z v
-    have htarget := HasCurvDerivBound.inner_self_nonneg (target k) (Hmap z) (mfderiv ThreeSpaceModel ThreeSpaceModel Hmap z v)
+    have htarget := HasCurvDerivBound.inner_self_nonneg (target k) (Hmap z) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Hmap z v)
     change (1 - 1 / ((psi (nseq k) : ℝ) + 2)) * hornMetric.inner z v v ≤
-      (target k).inner (Hmap z) (mfderiv ThreeSpaceModel ThreeSpaceModel Hmap z v) (mfderiv ThreeSpaceModel ThreeSpaceModel Hmap z v) at hcmp
+      (target k).inner (Hmap z) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Hmap z v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Hmap z v) at hcmp
     nlinarith
   have hcapture := PartialDiffeomorph.closedBall_subset_image_closedBall_of_metric_lower hornMetric (target k)
     Hmap center (R := R / 32) (L := 2) (r := R / 128) (by positivity) (by norm_num)
@@ -191,23 +191,23 @@ theorem RealizedFiniteHorn.range_mem_nhds_of_marked_original_source_inverse_fami
       let scaled := scaleMetric (metricScalarAt H.metric (ray.point (d (N + n)))) (hQ n) H.metric
       let ball := riemannianClosedBallOf scaled (ray.point (d (N + n))) R
       ball ⊆ (H.maps (j i)).source ∧
-      Nonempty (MetricComparisonOn (fun _ => scaled)
+      Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => scaled)
         (fun _ => scaleMetric (metricScalarAt H.metric (ray.point (d (N + n)))) (hQ n)
           ((X.term (H.subseq (j i))).S.base.metric 0)) (H.maps (j i)) ball {0} i
             (1 / ((i : ℝ) + 2))))
-    {Q : Type v} [TopologicalSpace Q] [ChartedSpace ThreeSpace Q] [IsManifold ThreeSpaceModel ∞ Q]
+    {Q : Type v} [TopologicalSpace Q] [ChartedSpace ThreeSpace Q] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ Q]
     [T2Space Q] [SigmaCompactSpace Q]
-    (g : SmoothRiemannianMetric ThreeSpaceModel Q) (V U : TopologicalSpace.Opens Q)
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel Q) (V U : TopologicalSpace.Opens Q)
     (hVU : V ≤ U) (q : Q) (hq : q ∈ V)
-    (f : ∀ k, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Q (X.term (H.subseq (j (psi (nseq k))))).M ∞)
-    (G : ℕ → SmoothRiemannianMetric ThreeSpaceModel U)
+    (f : ∀ k, PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Q (X.term (H.subseq (j (psi (nseq k))))).M ∞)
+    (G : ℕ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel U)
     (hG : MetricCInfConvergenceOnCompacts G (g.restrictOpen U) (g.restrictOpen U))
     (hsource : ∀ᶠ k in atTop, (U : Set Q) ⊆ (f k).source)
-    (hmetric : ∀ᶠ k in atTop, ∀ (x : U) (v w : TangentSpace ThreeSpaceModel x),
+    (hmetric : ∀ᶠ k in atTop, ∀ (x : U) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
       (G k).inner x v w =
         (scaleMetric (metricScalarAt H.metric (ray.point (d (N + nseq k)))) (hQ (nseq k))
           ((X.term (H.subseq (j (psi (nseq k))))).S.base.metric 0)).inner (f k x)
-            (mfderiv ThreeSpaceModel ThreeSpaceModel (f k) x v) (mfderiv ThreeSpaceModel ThreeSpaceModel (f k) x w))
+            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (f k) x v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (f k) x w))
     (hbase : ∀ k, f k q = H.maps (j (psi (nseq k))) (ray.point (d (N + nseq k))))
     (rK : ℝ) (hrK : 0 < rK) (hKV : riemannianClosedBallOf g q rK ⊆ V)
     (herror : ∀ epsilon : ℝ, 0 < epsilon → ∀ᶠ k in atTop,
@@ -224,7 +224,7 @@ theorem RealizedFiniteHorn.range_mem_nhds_of_marked_original_source_inverse_fami
     (hy : ∀ x : D, Tendsto (y x) atTop (𝓝 (x : ℝ × UniformSpace.Completion angles.quotient)))
     (hw : ∀ x : D, ∀ᶠ k in atTop,
       (y x k, w x k) ∈ C.relation a b (N + nseq k) ∧
-      metricDistance (scaleMetric (metricScalarAt H.metric (ray.point (d (N + nseq k))))
+      Geometry.Metric.metricDistance (scaleMetric (metricScalarAt H.metric (ray.point (d (N + nseq k))))
         (hQ (nseq k)) H.metric) (ray.point (d (N + nseq k))) (w x k) ≤ R / 16 ∧
       f k (u k x) = H.maps (j (psi (nseq k))) (w x k)) :
     range (fun x => (Psi x : Q)) ∈ 𝓝 q := by
@@ -234,14 +234,14 @@ theorem RealizedFiniteHorn.range_mem_nhds_of_marked_original_source_inverse_fami
   let target := fun k => scaleMetric
     (metricScalarAt H.metric (ray.point (d (N + nseq k)))) (hQ (nseq k))
       ((X.term (H.subseq (j (psi (nseq k))))).S.base.metric 0)
-  let scaledHorn : ℕ → SmoothRiemannianMetric ThreeSpaceModel H.space := fun n =>
+  let scaledHorn : ℕ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel H.space := fun n =>
     scaleMetric (metricScalarAt H.metric (ray.point (d (N + n)))) (hQ n) H.metric
   let center : ℕ → H.space := fun n => ray.point (d (N + n))
   have hcompare : ∀ᶠ k in atTop,
       let scaled := scaledHorn (nseq k)
       let ball := riemannianClosedBallOf scaled (center (nseq k)) R
       ball ⊆ (H.maps (j (psi (nseq k)))).source ∧
-      Nonempty (MetricComparisonOn (fun _ => scaled) (fun _ => target k)
+      Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => scaled) (fun _ => target k)
         (H.maps (j (psi (nseq k)))) ball {0} 0 (1 / ((k : ℝ) + 2))) := by
     apply Eventually.of_forall
     intro k
@@ -253,7 +253,7 @@ theorem RealizedFiniteHorn.range_mem_nhds_of_marked_original_source_inverse_fami
       exact add_le_add (show (k : ℝ) ≤ (psi (nseq k) : ℝ) from Nat.cast_le.mpr hik)
         (le_rfl : (2 : ℝ) ≤ 2)
     exact ⟨pair.1, pair.2.map (fun cmp =>
-      Geometry.Metric.MetricComparisonOn.mono cmp (subset_refl _) (Nat.zero_le _) heps)⟩
+      Geometry.Metric.Comparison.MetricComparisonOn.mono cmp (subset_refl _) (Nat.zero_le _) heps)⟩
   obtain ⟨delta, hdelta, _, honto⟩ := Cs.exists_capture_radius_subset_range ha hlambda ha1 h1b hR
     (fun k => hd (N + nseq k)) (fun k => hQ (nseq k)) hscale target
     (fun k => H.maps (j (psi (nseq k)))) hcompare g V q rK f herror D hD hoD
@@ -269,7 +269,7 @@ theorem RealizedFiniteHorn.range_mem_nhds_of_marked_original_source_inverse_fami
   have hdiagonal' (i n : ℕ) (hni : n ≤ i) :=
     let pair := hdiagonal i n hni
     And.intro ((hsub n).trans pair.1)
-      (pair.2.map (fun cmp => Geometry.Metric.MetricComparisonOn.mono cmp (hsub n) le_rfl le_rfl))
+      (pair.2.map (fun cmp => Geometry.Metric.Comparison.MetricComparisonOn.mono cmp (hsub n) le_rfl le_rfl))
   obtain ⟨r0, hr0, _, _, hforward⟩ := H.exists_original_source_forward_inverse_capture X ray d N
     j psi nseq hpsi hQ hR' hcompact' hdiagonal' g V U hVU q hq f G hG hsource hmetric hbase
   let r := min r0 rK
@@ -292,11 +292,11 @@ theorem RealizedFiniteHorn.range_mem_nhds_of_marked_original_source_inverse_fami
   let pV : V := ⟨p, hKV hpK⟩
   let v : ℕ → H.space := fun k => (H.maps (j (psi (nseq k)))).symm (f k p)
   have hv : ∀ᶠ k in atTop,
-      metricDistance (scaledHorn (nseq k)) (center (nseq k)) (v k) ≤ delta ∧
+      Geometry.Metric.metricDistance (scaledHorn (nseq k)) (center (nseq k)) (v k) ≤ delta ∧
         H.maps (j (psi (nseq k))) (v k) = f k pV := by
     filter_upwards [hforward] with k hk
     have hkp := hk p hp0
-    have hb : metricDistance (scaledHorn (nseq k)) (center (nseq k)) (v k) ≤ R' / 32 :=
+    have hb : Geometry.Metric.metricDistance (scaledHorn (nseq k)) (center (nseq k)) (v k) ≤ R' / 32 :=
       ENNReal.toReal_le_of_le_ofReal (div_nonneg hR'.le (by norm_num)) hkp.2.1
     refine ⟨hb.trans ?_, hkp.2.2.2⟩
     have hh : R' ≤ 16 * delta := min_le_right _ _
@@ -350,23 +350,23 @@ theorem RealizedFiniteHorn.exists_marked_original_source_local_cone_embedding
       let scaled := scaleMetric (metricScalarAt H.metric (ray.point (d (N + n)))) (hQ n) H.metric
       let ball := riemannianClosedBallOf scaled (ray.point (d (N + n))) R
       ball ⊆ (H.maps (j i)).source ∧
-      Nonempty (MetricComparisonOn (fun _ => scaled)
+      Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => scaled)
         (fun _ => scaleMetric (metricScalarAt H.metric (ray.point (d (N + n)))) (hQ n)
           ((X.term (H.subseq (j i))).S.base.metric 0)) (H.maps (j i)) ball {0} i
             (1 / ((i : ℝ) + 2))))
-    {Q : Type v} [TopologicalSpace Q] [ChartedSpace ThreeSpace Q] [IsManifold ThreeSpaceModel ∞ Q]
+    {Q : Type v} [TopologicalSpace Q] [ChartedSpace ThreeSpace Q] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ Q]
     [T2Space Q] [SigmaCompactSpace Q]
-    (g : SmoothRiemannianMetric ThreeSpaceModel Q) (V U : TopologicalSpace.Opens Q)
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel Q) (V U : TopologicalSpace.Opens Q)
     (hVU : V ≤ U) (q : Q) (hq : q ∈ V)
-    (f : ∀ k, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Q (X.term (H.subseq (j (psi (nseq k))))).M ∞)
-    (G : ℕ → SmoothRiemannianMetric ThreeSpaceModel U)
+    (f : ∀ k, PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Q (X.term (H.subseq (j (psi (nseq k))))).M ∞)
+    (G : ℕ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel U)
     (hG : MetricCInfConvergenceOnCompacts G (g.restrictOpen U) (g.restrictOpen U))
     (hsource : ∀ᶠ k in atTop, (U : Set Q) ⊆ (f k).source)
-    (hmetric : ∀ᶠ k in atTop, ∀ (x : U) (v w : TangentSpace ThreeSpaceModel x),
+    (hmetric : ∀ᶠ k in atTop, ∀ (x : U) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
       (G k).inner x v w =
         (scaleMetric (metricScalarAt H.metric (ray.point (d (N + nseq k)))) (hQ (nseq k))
           ((X.term (H.subseq (j (psi (nseq k))))).S.base.metric 0)).inner (f k x)
-            (mfderiv ThreeSpaceModel ThreeSpaceModel (f k) x v) (mfderiv ThreeSpaceModel ThreeSpaceModel (f k) x w))
+            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (f k) x v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (f k) x w))
     (hbase : ∀ k, f k q = H.maps (j (psi (nseq k))) (ray.point (d (N + nseq k))))
  :
     ∃ D : Set (ℝ × UniformSpace.Completion angles.quotient), IsOpen D ∧
@@ -398,13 +398,13 @@ theorem RealizedFiniteHorn.exists_marked_original_source_local_cone_embedding
         (hQ (nseq k)) H.metric
       let ball := riemannianClosedBallOf scaled (ray.point (d (N + nseq k))) R
       IsCompact ball ∧ ball ⊆ (H.maps (j (psi (nseq k)))).source ∧
-      Nonempty (MetricComparisonOn (fun _ => scaled) (fun _ => target k)
+      Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => scaled) (fun _ => target k)
         (H.maps (j (psi (nseq k)))) ball {0} 0 (1 / ((k : ℝ) + 2))) := by
     apply Eventually.of_forall
     intro k
     obtain ⟨hsrc, ⟨cmp⟩⟩ := hdiagonal (psi (nseq k)) (nseq k) (hpsi.id_le _)
     refine ⟨hcompact (nseq k), hsrc,
-      ⟨Geometry.Metric.MetricComparisonOn.mono cmp (subset_refl _) (Nat.zero_le _) ?_⟩⟩
+      ⟨Geometry.Metric.Comparison.MetricComparisonOn.mono cmp (subset_refl _) (Nat.zero_le _) ?_⟩⟩
     apply one_div_le_one_div_of_le (by positivity)
     have hik : k ≤ psi (nseq k) := (hnseq.id_le k).trans (hpsi.id_le _)
     exact_mod_cast Nat.add_le_add_right hik 2

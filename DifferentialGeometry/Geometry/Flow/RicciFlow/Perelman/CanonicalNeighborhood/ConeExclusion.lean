@@ -57,12 +57,12 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-variable {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+variable {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
   [SigmaCompactSpace M] {W : Type*} [MetricSpace W]
 
 theorem solution_not_rescaled_cone_limit
     {tau : ℝ} (htau : 0 < tau)
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closed (-tau) 0 (by linarith)))
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closed (-tau) 0 (by linarith)))
     (hS : IsSolutionOn S)
     (hmetric : ∀ a b : M, edist a b = riemannianEDistOf (S.base.metric 0) a b)
     (hsec : ∀ t ∈ Icc (-tau) 0, SecLower (S.base.metric t) 0 univ)
@@ -90,8 +90,8 @@ theorem solution_not_rescaled_cone_limit
     ⟨p, hpU, hscalar⟩
 
 theorem riemannian_rescaled_cone_solution_exclusion
-    [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
-    (gW : SmoothRiemannianMetric ThreeSpaceModel W)
+    [ChartedSpace ThreeSpace W] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
+    (gW : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
     (hWmetric : ∀ a b : W, edist a b = riemannianEDistOf gW a b)
     {q0 : UniformSpace.Completion W} {d : ℝ}
     (cone : DifferentialGeometry.Toponogov.PuncturedConeApproximation q0 d)
@@ -99,9 +99,9 @@ theorem riemannian_rescaled_cone_solution_exclusion
     (hAtop : Tendsto A atTop atTop) (lower B : ℝ) (hlower : 0 < lower)
     (hcenter : ∀ᶠ n in atTop, dist (x n : UniformSpace.Completion W) q0 /
       (1 / Real.sqrt (A n)) ∈ Icc lower B)
-    (P : PointedRiemannianManifold.{0, 0, 0} ThreeSpaceModel) (hpath : PathConnectedSpace P.M)
+    (P : PointedRiemannianManifold.{0, 0, 0} Topology.Manifold.ThreeSpaceModel) (hpath : PathConnectedSpace P.M)
     (tau : ℝ) (htau : 0 < tau)
-    (S : SolutionOn (I := ThreeSpaceModel) (M := P.M) (RealTimeInterval.closed (-tau) 0 (by linarith)))
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) (RealTimeInterval.closed (-tau) 0 (by linarith)))
     (C : ℕ → P.M → W) (hS : IsSolutionOn S) (hterminal : S.base.metric 0 = P.metric)
     (hsec : ∀ t ∈ Icc (-tau) 0, SecLower (S.base.metric t) 0 univ)
     (hscalar : metricScalarAt P.metric P.basepoint ≠ 0)
@@ -113,8 +113,8 @@ theorem riemannian_rescaled_cone_solution_exclusion
     (hdist : ∀ eta : ℝ, 0 < eta → ∀ᶠ n in atTop,
       ∀ a ∈ riemannianClosedBallOf P.metric P.basepoint r,
       ∀ b ∈ riemannianClosedBallOf P.metric P.basepoint r,
-        |metricDistance (scaleMetric (A n) (hA n) gW) (C n a) (C n b) -
-          metricDistance P.metric a b| < eta) : False := by
+        |Geometry.Metric.metricDistance (scaleMetric (A n) (hA n) gW) (C n a) (C n b) -
+          Geometry.Metric.metricDistance P.metric a b| < eta) : False := by
   let H := fun n => scaleMetric (A n) (hA n) gW
   let _ : PathConnectedSpace P.M := hpath
   let _ : PseudoMetricSpace P.M := P.metric.toPseudoMetricSpace
@@ -140,10 +140,10 @@ theorem riemannian_rescaled_cone_solution_exclusion
     change riemannianEDistOf gW (x n) y ≤ ENNReal.ofReal (r / 4 * rho n) ↔
       dist y (x n) ≤ r / 4 * rho n
     rw [← hWmetric, edist_dist, ENNReal.ofReal_le_ofReal_iff (by positivity), dist_comm]
-  have hdistP (a b : P.M) : metricDistance P.metric a b = dist a b := by
-    rw [metricDistance, ← hPmetric, edist_dist, ENNReal.toReal_ofReal dist_nonneg]
-  have hdistH (n : ℕ) (a b : W) : metricDistance (H n) a b = dist a b / rho n := by
-    rw [metricDistance, edistOf_scale, ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.sqrt_nonneg _),
+  have hdistP (a b : P.M) : Geometry.Metric.metricDistance P.metric a b = dist a b := by
+    rw [Geometry.Metric.metricDistance, ← hPmetric, edist_dist, ENNReal.toReal_ofReal dist_nonneg]
+  have hdistH (n : ℕ) (a b : W) : Geometry.Metric.metricDistance (H n) a b = dist a b / rho n := by
+    rw [Geometry.Metric.metricDistance, edistOf_scale, ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.sqrt_nonneg _),
       ← hWmetric, edist_dist, ENNReal.toReal_ofReal dist_nonneg]
     dsimp [rho]
     rw [one_div, div_inv_eq_mul, mul_comm]
@@ -161,7 +161,7 @@ theorem riemannian_rescaled_cone_solution_exclusion
     filter_upwards [hdist eta heta] with n hn
     intro a ha b hb
     have hh := hn a (hballP.symm ▸ ha) b (hballP.symm ▸ hb)
-    change |metricDistance (H n) (C n a) (C n b) - metricDistance P.metric a b| < eta at hh
+    change |Geometry.Metric.metricDistance (H n) (C n a) (C n b) - Geometry.Metric.metricDistance P.metric a b| < eta at hh
     rwa [hdistH, hdistP] at hh
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

@@ -22,17 +22,17 @@ theorem exists_spatial_neck_open_image_side_exclusion_tolerance :
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (X M : Type*) [TopologicalSpace X] [ConnectedSpace X]
           [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric ThreeSpaceModel M) (p : M) (nk : SpatialNeck g eps p)
+          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (p : M) (nk : Geometry.Neck.SpatialNeck g eps p)
           (f : X → M), _root_.Topology.IsOpenEmbedding f →
-          (∀ x ∈ range f, Nonempty (SpatialNeck g eps x)) →
+          (∀ x ∈ range f, Nonempty (Geometry.Neck.SpatialNeck g eps x)) →
           ¬ IsCompact (connectedComponent p) →
           ∀ S : Set X, f '' S = range (fun q : Sphere 2 => nk.map (q, 0)) →
             ¬ Nonempty (SphereSides S) := by
-  obtain ⟨eta,heta,hexclude⟩ := exists_spatial_neck_compact_side_exclusion_tolerance
+  obtain ⟨eta,heta,hexclude⟩ := Geometry.Neck.exists_spatial_neck_compact_side_exclusion_tolerance
   refine ⟨eta,heta,?_⟩
   intro eps heps X M _ _ _ _ _ _ g p nk f hf hall hnoncompact S hS ⟨d⟩
-  let U := DifferentialGeometry.connectedComponentOpen (I := ThreeSpaceModel) p
+  let U := DifferentialGeometry.connectedComponentOpen (I := Topology.Manifold.ThreeSpaceModel) p
   let : LocallyConnectedSpace U := ChartedSpace.locallyConnectedSpace ThreeSpace U
   let : ConnectedSpace U := DifferentialGeometry.connectedComponentOpen_connectedSpace p
   let : NoncompactSpace U := ⟨by

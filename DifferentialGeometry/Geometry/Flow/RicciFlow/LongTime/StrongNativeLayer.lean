@@ -32,7 +32,7 @@ theorem stronglyCanonicalBeforeFull_mono {ε ε₁ C1 C2 C1' C2' q q' t₀ : ℝ
   obtain ⟨W, hW, hn⟩ := h y t ht (hq.trans_lt hR)
   refine ⟨W.enlargeConstants hC1 hC2, hW.enlarge_constants hC1 hC2, fun ⟨n, hn'⟩ => hn ?_⟩
   change W.alternative.monoConstant (zero_lt_one.trans_le W.one_le_comparison_constant) hC2
-    W.Q_pos.le = SpatialCanonicalAlternative.neck n at hn'
+    W.Q_pos.le = Geometry.Neck.SpatialCanonicalAlternative.neck n at hn'
   cases halt : W.alternative with
   | neck data => exact ⟨data, rfl⟩
   | cap data deep =>

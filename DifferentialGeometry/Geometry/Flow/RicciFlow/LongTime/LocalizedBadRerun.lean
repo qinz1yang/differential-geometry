@@ -27,9 +27,9 @@ variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {pp : CutoffParameters
 
 theorem stage_localizedBad (Rc : GeometricCutoffRecord H i pp)
     {ε C1 C2 ηfine C1f C2f m : ℝ} {kk : ℕ} {Ctime : ℝ≥0}
-    (h1 : 2 * C1f ≤ C1) (h2 : 1000 * C2f ≤ C2) (hle : ηfine ≤ neckModelTolerance (ε / 2))
+    (h1 : 2 * C1f ≤ C1) (h2 : 1000 * C2f ≤ C2) (hle : ηfine ≤ Geometry.Neck.neckModelTolerance (ε / 2))
     (hcapW : ∀ (b : (H.event i).RetainedBoundaryIndex) (x : Topology.Manifold.ThreeBall),
-      ∃ W : SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2
         ((Rc.static b).inclusion ((Rc.static b).witness.cap x)), W.capTubeHasNeckChart ε)
     {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier}
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
@@ -53,7 +53,7 @@ theorem stage_localizedBad (Rc : GeometricCutoffRecord H i pp)
             ENNReal.ofReal η)
     (hsel : ¬ H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime σ y) :
     LeftLocalizedBadAt (fun t : Icc (0 : ℝ) H.horizon => (t : ℝ))
-      (fun t z => ¬ ∃ W : SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ηfine C1f C2f
+      (fun t z => ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ηfine C1f C2f
         z, W.capTubeHasNeckChart ηfine ∧ W.HasMargins m)
       (fun t z => metricScalarAt (H.stageMetric (H.activeStage t) t) z)
       (fun t z => if h : aSeed ≤ t ∧ t ≤ Tn then
@@ -76,7 +76,7 @@ theorem stage_localizedBad (Rc : GeometricCutoffRecord H i pp)
   rcases Rc.postCover q with ⟨b, x, hbx⟩ | ⟨p', hcross⟩
   · exact (Rc.false_of_stage_cap hcapW b x (hq.trans (heq_of_eq hbx)) hsel).elim
   obtain ⟨D⟩ := hfoot p' q hq hcross
-  have hnot : ¬ ∃ W : SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2 q,
+  have hnot : ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2 q,
       W.capTubeHasNeckChart ε := fun hW =>
     hsel ((ObservedHistory.hasSpatialCanonicalTimeControl_iff_of_boundary
       (Or.inl (H.boundary_of_stageTime i.succ))).mpr

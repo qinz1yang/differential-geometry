@@ -27,8 +27,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] {D : RealTimeInterval}
-  {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps t : ℝ} {x : M} {U : Set M}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] {D : RealTimeInterval}
+  {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps t : ℝ} {x : M} {U : Set M}
 
 omit [T2Space M] in
 theorem LocalCap.mem_truncated_core_on_tube
@@ -49,7 +49,7 @@ theorem LocalCap.mem_truncated_core_on_tube
 
 theorem LocalCap.nonempty_capCore_truncated_core
     (cap : LocalCap S eps x t U) {c : ℝ} (hc : c ∈ Icc (0 : ℝ) 1) :
-    Nonempty (CapCore
+    Nonempty (Geometry.Neck.CapCore
       (cap.core.carrier ∪ cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) c))) := by
   by_cases hc0 : c = 0
   · have hsub : cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) c) ⊆ cap.core.carrier := by
@@ -94,7 +94,7 @@ theorem LocalCap.nonempty_capCore_truncated_core
       refine ⟨(q, a / c), ⟨mem_univ _, div_nonneg ha.1 hc.1,
         (div_le_one hcpos).mpr ha.2⟩, ?_⟩
       rw [hT, mul_div_cancel₀ _ hc0]
-  simpa only [himage] using DifferentialGeometry.Topology.ThreeManifold.CapCore.nonempty_union_cylinder cap.coreModel T hsource hfront hside
+  simpa only [himage] using Geometry.Neck.CapCore.nonempty_union_cylinder cap.coreModel T hsource hfront hside
 
 private theorem localCap_truncated_core_subset_interior
     (cap : LocalCap S eps x t U) {c : ℝ} (hc : c ∈ Ioo (0 : ℝ) 1) :
@@ -135,7 +135,7 @@ private theorem localCap_truncated_core_frontier
     frontier (cap.core.carrier ∪ cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) c)) =
       range (fun q : Sphere 2 => cap.tubeMap (q,c)) := by
   let V := cap.core.carrier ∪ cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) c)
-  have hsrc : (univ ×ˢ Icc (0 : ℝ) c : Set Cylinder) ⊆ cap.tubeMap.source :=
+  have hsrc : (univ ×ˢ Icc (0 : ℝ) c : Set Geometry.Neck.Cylinder) ⊆ cap.tubeMap.source :=
     fun z hz => cap.tube_domain ⟨hz.1,hz.2.1,hz.2.2.trans hc.2.le⟩
   apply Subset.antisymm
   · intro y hy
@@ -173,14 +173,14 @@ private theorem localCap_truncated_core_frontier
 
 theorem LocalCap.exists_truncated_compactDomain
     (cap : LocalCap S eps x t U) {c : ℝ} (hc : c ∈ Ioo (0 : ℝ) 1) :
-    ∃ K : CompactDomain M,
+    ∃ K : Geometry.Neck.CompactDomain M,
       K.carrier = cap.core.carrier ∪ cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) c) ∧
       x ∈ interior K.carrier ∧ K.carrier ⊆ U ∧
       frontier K.carrier = range (fun q : Sphere 2 => cap.tubeMap (q,c)) := by
   have hcpos : 0 < c := hc.1
   have hc1 : c < 1 := hc.2
   let V := cap.core.carrier ∪ cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) c)
-  have hsrc : (univ ×ˢ Icc (0 : ℝ) c : Set Cylinder) ⊆ cap.tubeMap.source :=
+  have hsrc : (univ ×ˢ Icc (0 : ℝ) c : Set Geometry.Neck.Cylinder) ⊆ cap.tubeMap.source :=
     fun z hz => cap.tube_domain ⟨hz.1,hz.2.1,hz.2.2.trans hc.2.le⟩
   obtain ⟨T,hT⟩ := exists_compactDomain_of_cylinder_slab cap.tubeMap hc.1 hsrc
   have hVc : IsCompact V := cap.core.compact.union (hT ▸ T.compact)
@@ -228,7 +228,7 @@ end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialNeck.slice_isSmoothEmbedding SpatialNeck.exists_slice_collar)
+open DifferentialGeometry.Geometry.Neck (SpatialNeck.slice_isSmoothEmbedding SpatialNeck.exists_slice_collar)
 
 set_option autoImplicit false
 noncomputable section
@@ -243,33 +243,33 @@ open DifferentialGeometry.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] {D : RealTimeInterval}
-  {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {epsc t : ℝ} {x : M} {U : Set M}
+  [IsManifold Manifold.ThreeSpaceModel ∞ M] [T2Space M] {D : RealTimeInterval}
+  {S : SolutionOn (I := Manifold.ThreeSpaceModel) (M := M) D} {epsc t : ℝ} {x : M} {U : Set M}
 
 set_option backward.isDefEq.respectTransparency false in
 theorem LocalCap.exists_midpoint_spherical_barrier
     (cap : LocalCap S epsc x t U)
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
-    (nk : SpatialNeck g eps p) (heps : eps < 1 / 8646)
-    (hmap : ∀ z : Cylinder, cap.tubeMap z = nk.map z)
+    {g : SmoothRiemannianMetric Manifold.ThreeSpaceModel M} {eps : ℝ} {p : M}
+    (nk : Geometry.Neck.SpatialNeck g eps p) (heps : eps < 1 / 8646)
+    (hmap : ∀ z : Geometry.Neck.Cylinder, cap.tubeMap z = nk.map z)
     (A C2 : ℝ) (hA : 0 < A)
     (hscalar : ∀ y ∈ U, 4*A ≤ metricScalarAt g y ∧ metricScalarAt g y ≤ 4*C2^2*A) :
-    ∃ K : CompactDomain M,
+    ∃ K : Geometry.Neck.CompactDomain M,
       K.carrier = cap.core.carrier ∪ nk.map '' (univ ×ˢ Icc (0 : ℝ) (1/2)) ∧
       x ∈ interior K.carrier ∧ K.carrier ⊆ U ∧
       frontier K.carrier = range (fun y : Sphere 2 => nk.map (y,1/2)) ∧
-      IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun y : Sphere 2 => nk.map (y,1/2)) ∧
+      IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ (fun y : Sphere 2 => nk.map (y,1/2)) ∧
       (∀ y ∈ K.carrier, 2*A < metricScalarAt g y ∧ metricScalarAt g y ≤ 8*C2^2*A) ∧
-      (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Cylinder),
+      (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Geometry.Neck.Cylinder),
         2*A < metricScalarAt g (nk.map z) ∧ metricScalarAt g (nk.map z) ≤ 8*C2^2*A) ∧
       nk.cylindricalChart.metricCloseOn g eps
         {z : nk.cylindricalChart.domain | z.val.2 ∈ Icc (-101 : ℝ) 101} ∧
       (∀ y z, z ∈ Icc (-101 : ℝ) 101 → (y,z) ∈ nk.cylindricalChart.domain) ∧
-      ∃ c : SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun y : Sphere 2 => nk.map (y,1/2)),
+      ∃ c : SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel (fun y : Sphere 2 => nk.map (y,1/2)),
         c.radius < 1/4 ∧ ∀ q : Sphere 2 × symmetricOpenInterval c.radius,
           c.toFun q = nk.map (q.1,1/2+(q.2 : ℝ)) ∧
             (c.toFun q ∈ K.carrier ↔ (q.2 : ℝ) ≤ 0) := by
-  have hfun : (cap.tubeMap : Cylinder → M) = nk.map := funext hmap
+  have hfun : (cap.tubeMap : Geometry.Neck.Cylinder → M) = nk.map := funext hmap
   have hlen : (101 : ℝ) < eps⁻¹ := (lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr (by linarith)
   obtain ⟨K,hK,hx,hKU,hfront⟩ := cap.exists_truncated_compactDomain (by norm_num : (1/2 : ℝ) ∈ Ioo 0 1)
   have hpU : p ∈ U := by
@@ -278,7 +278,7 @@ theorem LocalCap.exists_midpoint_spherical_barrier
     rw [hmap,nk.center_eq] at htube
     exact cap.union_eq.ge (Or.inr htube)
   have hQ := hscalar p hpU
-  have hwide : ∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Cylinder),
+  have hwide : ∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Geometry.Neck.Cylinder),
       2*A < metricScalarAt g (nk.map z) ∧ metricScalarAt g (nk.map z) ≤ 8*C2^2*A := by
     intro z hz
     have hs := nk.scalar_bounds_on_image_window ⟨z,⟨hz.1,by linarith [hz.2.1],by linarith [hz.2.2]⟩,rfl⟩

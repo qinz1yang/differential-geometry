@@ -21,7 +21,7 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
 theorem TerminalLimitMetric.isCompact_closure_connectedComponentIn_of_finite_barrier_cover
     (L : G.TerminalLimitMetric) {ι : Type v} (s : Finset ι)
-    (K : ι → CompactDomain G.terminalRegularOpen) {A T : ℝ} (hAT : A ≤ T)
+    (K : ι → Geometry.Neck.CompactDomain G.terminalRegularOpen) {A T : ℝ} (hAT : A ≤ T)
     (y : G.terminalRegularOpen)
     (hhigh : ∀ i ∈ s, ∀ z ∈ (K i).carrier, A < metricScalarAt L.metric z)
     (hcover : {z : G.terminalRegularOpen | z ∈ connectedComponent y ∧ metricScalarAt L.metric z = T} ⊆
@@ -77,7 +77,7 @@ theorem TerminalLimitMetric.exists_finite_recorded_spherical_barriers_with_compa
         z ∈ connectedComponent y ∧ metricScalarAt L.metric z = 4 * C2 * A})
       (K : {z : G.terminalRegularOpen //
         z ∈ connectedComponent y ∧ metricScalarAt L.metric z = 4 * C2 * A} →
-          CompactDomain G.terminalRegularOpen),
+          Geometry.Neck.CompactDomain G.terminalRegularOpen),
       s.Nonempty ∧
       {z : G.terminalRegularOpen | z ∈ connectedComponent y ∧ metricScalarAt L.metric z = 4 * C2 * A} ⊆
         ⋃ p ∈ s, interior (K p).carrier ∧
@@ -85,23 +85,23 @@ theorem TerminalLimitMetric.exists_finite_recorded_spherical_barriers_with_compa
         ∀ z ∈ (K p).carrier, 2 * A < metricScalarAt L.metric z ∧
           metricScalarAt L.metric z ≤ 8 * C2 ^ 2 * A) ∧
       ∃ (v : {p // p ∈ s} → G.terminalRegularOpen)
-        (neck : ∀ p, SpatialNeck L.metric δ (v p))
+        (neck : ∀ p, Geometry.Neck.SpatialNeck L.metric δ (v p))
         (level sign : {p // p ∈ s} × Fin 2 → ℝ)
-        (collar : ∀ i, SmoothTwoSidedCollar SphereModel ThreeSpaceModel
+        (collar : ∀ i, SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel
           (fun z : Sphere 2 => (neck i.1).map (z, level i))),
         (∀ p, frontier (K p.val).carrier =
           ⋃ j : Fin 2, range (fun z : Sphere 2 => (neck p).map (z, level (p, j)))) ∧
         (⋃ p ∈ s, frontier (K p).carrier) =
           ⋃ i : {p // p ∈ s} × Fin 2, range (fun z : Sphere 2 => (neck i.1).map (z, level i)) ∧
         (∀ p, A < (1 - 4323 * δ) * metricScalarAt L.metric (v p) ∧
-          (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Cylinder),
+          (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Geometry.Neck.Cylinder),
             2 * A < metricScalarAt L.metric ((neck p).map z) ∧
               metricScalarAt L.metric ((neck p).map z) ≤ 8 * C2 ^ 2 * A) ∧
           (neck p).cylindricalChart.metricCloseOn L.metric δ
             {z : (neck p).cylindricalChart.domain | z.val.2 ∈ Icc (-101 : ℝ) 101} ∧
           ∀ z t, t ∈ Icc (-101 : ℝ) 101 → (z, t) ∈ (neck p).cylindricalChart.domain) ∧
         (∀ i, |level i| ≤ 3 ∧ (sign i = 1 ∨ sign i = -1) ∧
-          IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun z : Sphere 2 => (neck i.1).map (z, level i)) ∧
+          IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ (fun z : Sphere 2 => (neck i.1).map (z, level i)) ∧
           (collar i).radius < 1 ∧ ∀ z,
             (collar i).toFun z = (neck i.1).map (z.1, level i + sign i * (z.2 : ℝ)) ∧
               ((collar i).toFun z ∈ (K i.1.val).carrier ↔ (z.2 : ℝ) ≤ 0)) ∧
@@ -149,7 +149,7 @@ theorem exists_uniform_finite_recorded_spherical_barriers_with_compact_component
             z ∈ connectedComponent y ∧ metricScalarAt L.metric z = 4 * C2 * A})
           (K : {z : G.terminalRegularOpen //
             z ∈ connectedComponent y ∧ metricScalarAt L.metric z = 4 * C2 * A} →
-              CompactDomain G.terminalRegularOpen),
+              Geometry.Neck.CompactDomain G.terminalRegularOpen),
           s.Nonempty ∧
           {z : G.terminalRegularOpen | z ∈ connectedComponent y ∧ metricScalarAt L.metric z = 4 * C2 * A} ⊆
             ⋃ p ∈ s, interior (K p).carrier ∧
@@ -157,23 +157,23 @@ theorem exists_uniform_finite_recorded_spherical_barriers_with_compact_component
             ∀ z ∈ (K p).carrier, 2 * A < metricScalarAt L.metric z ∧
               metricScalarAt L.metric z ≤ 8 * C2 ^ 2 * A) ∧
           ∃ (v : {p // p ∈ s} → G.terminalRegularOpen)
-            (neck : ∀ p, SpatialNeck L.metric δ (v p))
+            (neck : ∀ p, Geometry.Neck.SpatialNeck L.metric δ (v p))
             (level sign : {p // p ∈ s} × Fin 2 → ℝ)
-            (collar : ∀ i, SmoothTwoSidedCollar SphereModel ThreeSpaceModel
+            (collar : ∀ i, SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel
               (fun z : Sphere 2 => (neck i.1).map (z, level i))),
             (∀ p, frontier (K p.val).carrier =
               ⋃ j : Fin 2, range (fun z : Sphere 2 => (neck p).map (z, level (p, j)))) ∧
             (⋃ p ∈ s, frontier (K p).carrier) =
               ⋃ i : {p // p ∈ s} × Fin 2, range (fun z : Sphere 2 => (neck i.1).map (z, level i)) ∧
             (∀ p, A < (1 - 4323 * δ) * metricScalarAt L.metric (v p) ∧
-              (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Cylinder),
+              (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Geometry.Neck.Cylinder),
                 2 * A < metricScalarAt L.metric ((neck p).map z) ∧
                   metricScalarAt L.metric ((neck p).map z) ≤ 8 * C2 ^ 2 * A) ∧
               (neck p).cylindricalChart.metricCloseOn L.metric δ
                 {z : (neck p).cylindricalChart.domain | z.val.2 ∈ Icc (-101 : ℝ) 101} ∧
               ∀ z t, t ∈ Icc (-101 : ℝ) 101 → (z, t) ∈ (neck p).cylindricalChart.domain) ∧
             (∀ i, |level i| ≤ 3 ∧ (sign i = 1 ∨ sign i = -1) ∧
-              IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun z : Sphere 2 => (neck i.1).map (z, level i)) ∧
+              IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ (fun z : Sphere 2 => (neck i.1).map (z, level i)) ∧
               (collar i).radius < 1 ∧ ∀ z,
                 (collar i).toFun z = (neck i.1).map (z.1, level i + sign i * (z.2 : ℝ)) ∧
                   ((collar i).toFun z ∈ (K i.1.val).carrier ↔ (z.2 : ℝ) ≤ 0)) ∧
@@ -210,7 +210,7 @@ theorem TerminalLimitMetric.exists_finite_recorded_spherical_barriers_with_compa
             z ∈ connectedComponent y ∧ metricScalarAt L.metric z = 4 * C2 * A})
           (K : {z : G.terminalRegularOpen //
             z ∈ connectedComponent y ∧ metricScalarAt L.metric z = 4 * C2 * A} →
-              CompactDomain G.terminalRegularOpen),
+              Geometry.Neck.CompactDomain G.terminalRegularOpen),
           s.Nonempty ∧
           {z : G.terminalRegularOpen | z ∈ connectedComponent y ∧ metricScalarAt L.metric z = 4 * C2 * A} ⊆
             ⋃ p ∈ s, interior (K p).carrier ∧
@@ -218,23 +218,23 @@ theorem TerminalLimitMetric.exists_finite_recorded_spherical_barriers_with_compa
             ∀ z ∈ (K p).carrier, 2 * A < metricScalarAt L.metric z ∧
               metricScalarAt L.metric z ≤ 8 * C2 ^ 2 * A) ∧
           ∃ (v : {p // p ∈ s} → G.terminalRegularOpen)
-            (neck : ∀ p, SpatialNeck L.metric δ (v p))
+            (neck : ∀ p, Geometry.Neck.SpatialNeck L.metric δ (v p))
             (level sign : {p // p ∈ s} × Fin 2 → ℝ)
-            (collar : ∀ i, SmoothTwoSidedCollar SphereModel ThreeSpaceModel
+            (collar : ∀ i, SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel
               (fun z : Sphere 2 => (neck i.1).map (z, level i))),
             (∀ p, frontier (K p.val).carrier =
               ⋃ j : Fin 2, range (fun z : Sphere 2 => (neck p).map (z, level (p, j)))) ∧
             (⋃ p ∈ s, frontier (K p).carrier) =
               ⋃ i : {p // p ∈ s} × Fin 2, range (fun z : Sphere 2 => (neck i.1).map (z, level i)) ∧
             (∀ p, A < (1 - 4323 * δ) * metricScalarAt L.metric (v p) ∧
-              (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Cylinder),
+              (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Geometry.Neck.Cylinder),
                 2 * A < metricScalarAt L.metric ((neck p).map z) ∧
                   metricScalarAt L.metric ((neck p).map z) ≤ 8 * C2 ^ 2 * A) ∧
               (neck p).cylindricalChart.metricCloseOn L.metric δ
                 {z : (neck p).cylindricalChart.domain | z.val.2 ∈ Icc (-101 : ℝ) 101} ∧
               ∀ z t, t ∈ Icc (-101 : ℝ) 101 → (z, t) ∈ (neck p).cylindricalChart.domain) ∧
             (∀ i, |level i| ≤ 3 ∧ (sign i = 1 ∨ sign i = -1) ∧
-              IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun z : Sphere 2 => (neck i.1).map (z, level i)) ∧
+              IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ (fun z : Sphere 2 => (neck i.1).map (z, level i)) ∧
               (collar i).radius < 1 ∧ ∀ z,
                 (collar i).toFun z = (neck i.1).map (z.1, level i + sign i * (z.2 : ℝ)) ∧
                   ((collar i).toFun z ∈ (K i.1.val).carrier ↔ (z.2 : ℝ) ≤ 0)) ∧

@@ -29,7 +29,7 @@ theorem exists_terminal_rescaled_source_comparison
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi)
     (f : ℕ → ℕ) (hf : StrictMono f)
-    (L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel)
+    (L : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel)
     (maps : PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) L f)
     (conv : MetricConvergenceData maps)
     (hcanonical : ∀ i, conv.domain i = CanonicalMetricCompactness.canonicalSourceData maps i)
@@ -48,31 +48,31 @@ theorem exists_terminal_rescaled_source_comparison
       let Y := (X.reindex (f ∘ k) (hf.comp hk)).terminalCurvatureRescale
         (fun n => maps.partialDiffeomorph (k n) (x n : L.M)) hq
       let H := fun n => (Y.term n).S.base.metric 0
-      let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeSpaceModel) W ⟨x 0⟩
+      let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := Topology.Manifold.ThreeSpaceModel) W ⟨x 0⟩
       let F := fun n => inc.trans (maps.partialDiffeomorph (k n))
       Tendsto (fun n => q n / metricScalarAt L.metric (x n : L.M)) atTop (𝓝 1) ∧
       ∀ n, IsCompact (riemannianClosedBallOf (G n) (x n) R) ∧
         riemannianClosedBallOf (G n) (x n) R ⊆ (F n).source ∧
-        (∀ y ∈ riemannianClosedBallOf (G n) (x n) R, ∀ v : TangentSpace ThreeSpaceModel y,
+        (∀ y ∈ riemannianClosedBallOf (G n) (x n) R, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
           (1 - 1 / ((n : ℝ) + 2)) * (G n).inner y v v ≤
-            (H n).inner (F n y) (mfderiv ThreeSpaceModel ThreeSpaceModel (F n) y v) (mfderiv ThreeSpaceModel ThreeSpaceModel (F n) y v) ∧
-          (H n).inner (F n y) (mfderiv ThreeSpaceModel ThreeSpaceModel (F n) y v) (mfderiv ThreeSpaceModel ThreeSpaceModel (F n) y v) ≤
+            (H n).inner (F n y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F n) y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F n) y v) ∧
+          (H n).inner (F n y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F n) y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F n) y v) ≤
             (1 + 1 / ((n : ℝ) + 2)) * (G n).inner y v v) ∧
         riemannianClosedBallOf (H n) (F n (x n)) (R / 4) ⊆
           (F n) '' riemannianClosedBallOf (G n) (x n) R ∧
         (∀ y ∈ riemannianClosedBallOf (G n) (x n) (R / 8),
           ∀ z ∈ riemannianClosedBallOf (G n) (x n) (R / 8),
-            Real.sqrt (1 - 1 / ((n : ℝ) + 2)) * metricDistance (G n) y z ≤
-              metricDistance (H n) (F n y) (F n z) ∧
-            metricDistance (H n) (F n y) (F n z) ≤
-              Real.sqrt (1 + 1 / ((n : ℝ) + 2)) * metricDistance (G n) y z) := by
+            Real.sqrt (1 - 1 / ((n : ℝ) + 2)) * Geometry.Metric.metricDistance (G n) y z ≤
+              Geometry.Metric.metricDistance (H n) (F n y) (F n z) ∧
+            Geometry.Metric.metricDistance (H n) (F n y) (F n z) ≤
+              Real.sqrt (1 + 1 / ((n : ℝ) + 2)) * Geometry.Metric.metricDistance (G n) y z) := by
   obtain ⟨k, hk, hq, hcomp⟩ := exists_scalar_rescaled_source_comparison
     (X.toFlowSequence.atTime 0) f L maps conv hcanonical W x hR hQ hcompact
   refine ⟨k, hk, hq, ?_⟩
   dsimp only
   simpa only [NormalizedSequence.terminalCurvatureRescale, FlowSequence.terminalCurvatureRescale,
     NormalizedSequence.reindex, parabolicSolution_metric, parabolicTime_zero, Function.comp_apply,
-    metricDistance, FlowSequence.atTime, PointedFlowData.atTime, SolutionOn.scalar,
+    Geometry.Metric.metricDistance, FlowSequence.atTime, PointedFlowData.atTime, SolutionOn.scalar,
     SolutionFamily.scalar, metricScalarAt, parabolicSolution, parabolicFamily, parabolicTime,
     zero_add, zero_div, SolutionOn.family_metric] using! hcomp
 

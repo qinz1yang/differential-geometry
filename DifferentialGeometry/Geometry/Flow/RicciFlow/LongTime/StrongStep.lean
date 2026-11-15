@@ -20,9 +20,9 @@ universe u
 
 def StrongAtIdx (X : ObservedHistory.{u}) (ε C1 C2 : ℝ) (k : Fin (X.eventCount + 1))
     (τ : ℝ) (x : (X.stage k).Carrier) : Prop :=
-  ∃ W : SpatialCanonicalWitness (X.stageMetric k τ) ε C1 C2 x,
+  ∃ W : Geometry.Neck.SpatialCanonicalWitness (X.stageMetric k τ) ε C1 C2 x,
     W.capTubeHasNeckChart ε ∧
-    ∀ nk, W.alternative = SpatialCanonicalAlternative.neck nk →
+    ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
       ∃ (s' : ℝ) (G : (X.stage k).IncomingSlab (X.time k) s'),
         (∀ τ' ∈ Icc (X.time k) τ, G.flow.base.metric τ' = X.stageMetric k τ') ∧
         X.HistoryStrongNeckFull k G ε x τ
@@ -54,9 +54,9 @@ theorem strongAtIdx_transport {X Y : ObservedHistory.{u}} {kX : Fin (X.eventCoun
   obtain ⟨W, hW, himp⟩ := h
   obtain ⟨W', hW', hrefl⟩ := s16d_witness_transport hstage hmet hxy W hW
   refine ⟨W'.enlargeConstants hC1 hC2, hW'.enlarge_constants hC1 hC2, fun nk hnk => ?_⟩
-  have hneckW : ∃ nk', W'.alternative = SpatialCanonicalAlternative.neck nk' := by
+  have hneckW : ∃ nk', W'.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk' := by
     change W'.alternative.monoConstant (zero_lt_one.trans_le W'.one_le_comparison_constant) hC2
-      W'.Q_pos.le = SpatialCanonicalAlternative.neck nk at hnk
+      W'.Q_pos.le = Geometry.Neck.SpatialCanonicalAlternative.neck nk at hnk
     cases halt : W'.alternative with
     | neck data => exact ⟨data, rfl⟩
     | cap data deep =>

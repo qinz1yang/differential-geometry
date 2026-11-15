@@ -53,7 +53,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u v
 
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-  [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N] [PreconnectedSpace N]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N] [PreconnectedSpace N]
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
@@ -63,25 +63,25 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)]
-  [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold ThreeSpaceModel ∞ (M i)]
+  [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)]
   [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
 theorem WindowedModelWitness.tendsto_composed_inverse_arm_distance_sub
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := M i) (D i)}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
     (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
     (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i s, s ∈ Ioo (-modelDepth (delta i)) 0 →
       parabolicTime (t i) ((S i).scalar (t i) (x i)) s ∈ (D i).regular)
-    (L : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
+    (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
     [PreconnectedSpace L.M] (hcomplete : MetricComplete (L.atTime 0))
     {phi : ℕ → ℕ} (hphi : Tendsto phi atTop atTop)
     (F : PointedRiemannianConvergenceMaps ⟨fun i => (W i).model.atTime 0⟩
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ B : ℝ, 0 < B → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
           (F.map i) K (Icc (-B) 0) order eta))
     (a b : ∀ i, Topology.ThreeManifold.MinimizingArm ((S (phi i)).base.metric (t (phi i))) (x (phi i)))
     (ha : Tendsto (fun i => Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i))) *
@@ -89,19 +89,19 @@ theorem WindowedModelWitness.tendsto_composed_inverse_arm_distance_sub
     (hb : Tendsto (fun i => Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i))) *
       (b i).length) atTop atTop)
     {r s : ℝ} (hr : 0 ≤ r) (hs : 0 ≤ s) :
-    let Psi := fun i => partialDiffeomorphTransMixed
+    let Psi := fun i => Geometry.Metric.partialDiffeomorphTransMixed
       (F.partialDiffeomorph i) (W (phi i)).embedding
     let Q := fun i => (S (phi i)).scalar (t (phi i)) (x (phi i))
     Tendsto (fun i =>
-      metricDistance (L.S.base.metric 0)
+      Geometry.Metric.metricDistance (L.S.base.metric 0)
         ((Psi i).symm ((a i).point (r / Real.sqrt (Q i))))
         ((Psi i).symm ((b i).point (s / Real.sqrt (Q i)))) -
-      metricDistance (rescaledMetric (S (phi i)) (t (phi i)) (Q i)
+      Geometry.Metric.metricDistance (rescaledMetric (S (phi i)) (t (phi i)) (Q i)
         (W (phi i)).scalar_pos 0)
         ((a i).point (r / Real.sqrt (Q i))) ((b i).point (s / Real.sqrt (Q i))))
       atTop (𝓝 0) := by
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  let Psi := fun i => partialDiffeomorphTransMixed
+  let Psi := fun i => Geometry.Metric.partialDiffeomorphTransMixed
     (F.partialDiffeomorph i) (W (phi i)).embedding
   let Q := fun i => (S (phi i)).scalar (t (phi i)) (x (phi i))
   let A := max r s
@@ -143,8 +143,8 @@ theorem WindowedModelWitness.tendsto_composed_inverse_arm_distance_sub
   simp only [neg_zero] at he'
   apply he'.congr'
   filter_upwards [hcaptured] with i hi
-  change -(metricDistance (g i 0) (Psi i (y i)) (Psi i (z i)) -
-    metricDistance (L.S.base.metric 0) (y i) (z i)) = _
+  change -(Geometry.Metric.metricDistance (g i 0) (Psi i (y i)) (Psi i (z i)) -
+    Geometry.Metric.metricDistance (L.S.base.metric 0) (y i) (z i)) = _
   rw [hi.2.2.1, hi.2.2.2, neg_sub]
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
@@ -174,25 +174,25 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)]
-  [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold ThreeSpaceModel ∞ (M i)]
+  [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)]
   [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
 theorem WindowedModelWitness.exists_composed_original_arm_rays
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := M i) (D i)}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
     (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
     (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i s, s ∈ Ioo (-modelDepth (delta i)) 0 →
       parabolicTime (t i) ((S i).scalar (t i) (x i)) s ∈ (D i).regular)
-    (L : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
+    (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
     [PreconnectedSpace L.M] (hcomplete : MetricComplete (L.atTime 0))
     {phi : ℕ → ℕ} (hphi : Tendsto phi atTop atTop)
     (F : PointedRiemannianConvergenceMaps ⟨fun i => (W i).model.atTime 0⟩
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ B : ℝ, 0 < B → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
           (F.map i) K (Icc (-B) 0) order eta))
     (arms : ∀ i, Fin 2 →
       Topology.ThreeManifold.MinimizingArm ((S (phi i)).base.metric (t (phi i))) (x (phi i)))
@@ -201,21 +201,21 @@ theorem WindowedModelWitness.exists_composed_original_arm_rays
     {theta : ℝ} (htheta : 0 < theta)
     (hangle : ∀ r : ℝ, 0 < r → ∀ᶠ i in atTop,
       theta ≤ comparisonAngle r r
-        (metricDistance (rescaledMetric (S (phi i)) (t (phi i))
+        (Geometry.Metric.metricDistance (rescaledMetric (S (phi i)) (t (phi i))
           ((S (phi i)).scalar (t (phi i)) (x (phi i))) (W (phi i)).scalar_pos 0)
           ((arms i 0).point (r / Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i)))))
           ((arms i 1).point (r / Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i))))))) :
-    let Psi : ∀ i, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel L.M (M (phi i)) ∞ := fun i => partialDiffeomorphTransMixed
+    let Psi : ∀ i, PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel L.M (M (phi i)) ∞ := fun i => Geometry.Metric.partialDiffeomorphTransMixed
       (F.partialDiffeomorph i) (W (phi i)).embedding
     let Q := fun i => (S (phi i)).scalar (t (phi i)) (x (phi i))
     ∃ rays : Fin 2 × ℝ≥0 → L.M,
       MapClusterPt rays atTop
         (fun i z => (Psi i).symm ((arms i z.1).point ((z.2 : ℝ) / Real.sqrt (Q i)))) ∧
       (∀ j, rays (j, 0) = L.basepoint) ∧
-      (∀ j s t, metricDistance (L.S.base.metric 0) (rays (j, s)) (rays (j, t)) =
+      (∀ j s t, Geometry.Metric.metricDistance (L.S.base.metric 0) (rays (j, s)) (rays (j, t)) =
         |(s : ℝ) - t|) ∧
       ∀ r : ℝ≥0, 0 < r → theta / 2 ≤ comparisonAngle r r
-        (metricDistance (L.S.base.metric 0) (rays (0, r)) (rays (1, r))) := by
+        (Geometry.Metric.metricDistance (L.S.base.metric 0) (rays (0, r)) (rays (1, r))) := by
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   let _ : Nonempty L.M := ⟨L.basepoint⟩
   let _ : ConnectedSpace L.M := ⟨inferInstance⟩
@@ -230,10 +230,10 @@ theorem WindowedModelWitness.exists_composed_original_arm_rays
     exact P.proper
   have hrealizes (y z : L.M) :
       riemannianEDistOf (L.S.base.metric 0) y z = ENNReal.ofReal (dist y z) := P.realizes y z
-  have hdist (y z : L.M) : metricDistance (L.S.base.metric 0) y z = dist y z := by
+  have hdist (y z : L.M) : Geometry.Metric.metricDistance (L.S.base.metric 0) y z = dist y z := by
     exact (congrArg ENNReal.toReal (hrealizes y z)).trans
       (ENNReal.toReal_ofReal dist_nonneg)
-  let Psi : ∀ i, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel L.M (M (phi i)) ∞ := fun i => partialDiffeomorphTransMixed
+  let Psi : ∀ i, PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel L.M (M (phi i)) ∞ := fun i => Geometry.Metric.partialDiffeomorphTransMixed
     (F.partialDiffeomorph i) (W (phi i)).embedding
   let Q := fun i => (S (phi i)).scalar (t (phi i)) (x (phi i))
   let g := fun i => rescaledMetric (S (phi i)) (t (phi i)) (Q i) (W (phi i)).scalar_pos 0
@@ -258,7 +258,7 @@ theorem WindowedModelWitness.exists_composed_original_arm_rays
     rw [zero_div, (arms i j).start, ← hbase]
     exact (Psi i).left_inv' hp
   have hpair (j : Fin 2) (r s : ℝ≥0) : ∀ᶠ i in atTop,
-      metricDistance (g i)
+      Geometry.Metric.metricDistance (g i)
         ((arms i j).point ((r : ℝ) / Real.sqrt (Q i)))
         ((arms i j).point ((s : ℝ) / Real.sqrt (Q i))) = |(r : ℝ) - s| := by
     filter_upwards [(hlength j).eventually_ge_atTop (r : ℝ),
@@ -272,8 +272,8 @@ theorem WindowedModelWitness.exists_composed_original_arm_rays
       ENNReal.toReal_mul, ENNReal.toReal_ofReal (hq i).le, ENNReal.toReal_ofReal (abs_nonneg _),
       ← sub_div, abs_div, abs_of_pos (hq i), mul_div_cancel₀ _ (hq i).ne']
   have hsub (j k : Fin 2) (r s : ℝ≥0) :
-      Tendsto (fun i => metricDistance (L.S.base.metric 0) (f i (j, r)) (f i (k, s)) -
-        metricDistance (g i) ((arms i j).point ((r : ℝ) / Real.sqrt (Q i)))
+      Tendsto (fun i => Geometry.Metric.metricDistance (L.S.base.metric 0) (f i (j, r)) (f i (k, s)) -
+        Geometry.Metric.metricDistance (g i) ((arms i j).point ((r : ℝ) / Real.sqrt (Q i)))
           ((arms i k).point ((s : ℝ) / Real.sqrt (Q i)))) atTop (𝓝 0) :=
     WindowedModelWitness.tendsto_composed_inverse_arm_distance_sub
       hS W hdelta hreg L hcomplete hphi F hcmp (fun i => arms i j) (fun i => arms i k)
@@ -282,7 +282,7 @@ theorem WindowedModelWitness.exists_composed_original_arm_rays
       Tendsto (fun i => dist (f i (j, r)) (f i (j, s))) atTop (𝓝 (dist r s)) := by
     intro j r s
     have he := hsub j j r s
-    have hs : Tendsto (fun i => metricDistance (g i)
+    have hs : Tendsto (fun i => Geometry.Metric.metricDistance (g i)
         ((arms i j).point ((r : ℝ) / Real.sqrt (Q i)))
         ((arms i j).point ((s : ℝ) / Real.sqrt (Q i)))) atTop (𝓝 (dist r s)) := by
       apply tendsto_const_nhds.congr'
@@ -295,9 +295,9 @@ theorem WindowedModelWitness.exists_composed_original_arm_rays
       theta / 2 ≤ comparisonAngle r r (dist (f i (0, r)) (f i (1, r))) := by
     intro r hr
     have hb : ∀ᶠ i in atTop,
-        0 ≤ metricDistance (g i) ((arms i 0).point ((r : ℝ) / Real.sqrt (Q i)))
+        0 ≤ Geometry.Metric.metricDistance (g i) ((arms i 0).point ((r : ℝ) / Real.sqrt (Q i)))
           ((arms i 1).point ((r : ℝ) / Real.sqrt (Q i))) ∧
-        metricDistance (g i) ((arms i 0).point ((r : ℝ) / Real.sqrt (Q i)))
+        Geometry.Metric.metricDistance (g i) ((arms i 0).point ((r : ℝ) / Real.sqrt (Q i)))
           ((arms i 1).point ((r : ℝ) / Real.sqrt (Q i))) ≤ 2 * r := by
       filter_upwards [hpair 0 0 r, hpair 1 0 r] with i h0 h1
       simp only [NNReal.coe_zero, zero_div, (arms i 0).start, (arms i 1).start,
@@ -316,15 +316,15 @@ theorem WindowedModelWitness.exists_composed_original_arm_rays
       have hfin1 := hfinite h1
       have ht := ENNReal.toReal_mono (ENNReal.add_ne_top.mpr ⟨hfin0, hfin1⟩) htri
       rw [ENNReal.toReal_add hfin0 hfin1] at ht
-      change _ ≤ metricDistance (g i) _ _ + metricDistance (g i) _ _ at ht
+      change _ ≤ Geometry.Metric.metricDistance (g i) _ _ + Geometry.Metric.metricDistance (g i) _ _ at ht
       rw [h0, h1] at ht
-      simpa only [two_mul, metricDistance] using ht
+      simpa only [two_mul, Geometry.Metric.metricDistance] using ht
     have he := hsub 0 1 r r
     have ht := eventually_comparisonAngle_half_lt_of_sub_tendsto_zero hr htheta hb
       (Eventually.of_forall fun _ => ENNReal.toReal_nonneg) he (hangle r hr)
     filter_upwards [ht] with i hi
     have hi' : theta / 2 ≤ comparisonAngle r r
-        (metricDistance (L.S.base.metric 0) (f i (0, r)) (f i (1, r))) := hi.le
+        (Geometry.Metric.metricDistance (L.S.base.metric 0) (f i (0, r)) (f i (1, r))) := hi.le
     simpa only [hdist] using hi'
   obtain ⟨rays, hcluster, hiso, hbase, hang⟩ :=
     exists_isometric_rays_of_approximate_rays_comparisonAngle_lower f L.basepoint (theta / 2)

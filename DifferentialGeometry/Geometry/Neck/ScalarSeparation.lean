@@ -18,7 +18,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x y : M}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {x y : M}
 
 theorem SpatialNeck.edist_lower_bound_of_scalar_gt
     (nk : SpatialNeck g eps x)
@@ -57,8 +57,8 @@ universe u
 
 theorem endpoint_distance_lower_bound_of_spatial_necks_of_scalar_tendsto_atTop
     (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)] [∀ n, ChartedSpace ThreeSpace (M n)]
-    [∀ n, IsManifold ThreeSpaceModel ∞ (M n)] [∀ n, T2Space (M n)]
-    (g : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (M n)) (x y : ∀ n, M n)
+    [∀ n, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M n)] [∀ n, T2Space (M n)]
+    (g : ∀ n, SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (M n)) (x y : ∀ n, M n)
     {eps R d : ℝ} (hR : 0 < R)
     (hnecks : ∀ᶠ n in atTop, Nonempty (SpatialNeck (g n) eps (x n)))
     (hx : Tendsto (fun n => metricScalarAt (g n) (x n)) atTop (𝓝 R))
@@ -139,8 +139,8 @@ universe u
 
 theorem eventually_spatial_neck_window_subset_inner_ball_of_endpoint_blowup
     (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)] [∀ n, ChartedSpace ThreeSpace (M n)]
-    [∀ n, IsManifold ThreeSpaceModel ∞ (M n)] [∀ n, T2Space (M n)]
-    (g : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (M n)) (base x y : ∀ n, M n)
+    [∀ n, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M n)] [∀ n, T2Space (M n)]
+    (g : ∀ n, SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (M n)) (base x y : ∀ n, M n)
     {eps alpha R rho t : ℝ} (halpha1 : alpha ≤ 1)
     (hsmall : 64 * eps ≤ alpha) (hR : 0 < R) (ht : 0 ≤ t) (htrho : t < rho)
     (hnecks : ∀ᶠ n in atTop, Nonempty (SpatialNeck (g n) eps (x n)))
@@ -207,7 +207,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 section
 
 variable {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {x : M}
   {ι : Type*} {l : Filter ι} [l.NeBot] {y : ι → M} {q : UniformSpace.Completion M}
 
 theorem SpatialNeck.completion_dist_lower_bound_of_scalar_tendsto_atTop

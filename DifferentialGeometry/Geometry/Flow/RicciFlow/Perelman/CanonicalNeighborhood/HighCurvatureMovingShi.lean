@@ -27,11 +27,11 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
 
 theorem exists_highCurvatureArcSeq_window_movingShi_bounds [CompactSpace M] [ConnectedSpace M]
-    [T2Space (TangentBundle ThreeSpaceModel M)] {T theta A : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] {T theta A : ℝ} (hT : 0 < T)
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
@@ -46,7 +46,7 @@ theorem exists_highCurvatureArcSeq_window_movingShi_bounds [CompactSpace M] [Con
       (∀ k m : ℕ, ∀ s ∈ Icc (-A) 0,
         ∀ y : ((((highCurvatureArcSeq hT S hS x t htmem htpos hpos).tail N).window
             A hA hcov).term k).M,
-          curvDerivNorm (I := ThreeSpaceModel) m
+          curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m
             (((((highCurvatureArcSeq hT S hS x t htmem htpos hpos).tail N).window
               A hA hcov).term k).S.base.metric s) y ≤
             shiLocalUniformBound 3 m 16 4 * 16) ∧

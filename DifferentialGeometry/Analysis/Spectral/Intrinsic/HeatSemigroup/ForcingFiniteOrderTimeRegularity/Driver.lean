@@ -57,21 +57,21 @@ theorem deTurckForcing_solutionCoeff_continuous_smallTimeBase
     (gforce : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T)
     (hspatial : ∀ σ : ℝ, ∃ Cσ : ℝ, ∀ t ∈ Set.Icc (0 : ℝ) T,
       Summable (fun i => tensorSobolevWeight (I := I) (M := M) i σ *
-          (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+          (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
             (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u) t) ^ 2) ∧
         ∑' i, tensorSobolevWeight (I := I) (M := M) i σ *
-            (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+            (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
               (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u) t) ^ 2 ≤ Cσ) :
     ∃ d : ℝ, 0 < d ∧ d ≤ T ∧
       (∀ i, ∃ c : ℝ → ℝ, Continuous c ∧
           c =ᵐ[timeMeasure T]
-            (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+            (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
               (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u))) ∧
       (∀ τ : ℝ, 0 ≤ τ →
-        ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+        ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
           ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) d,
             tensorSobolevWeight (I := I) (M := M) i τ *
-                (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+                (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
                   (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u) t) ^ 2 ≤ B i) ∧
       (∀ᵐ t ∂(MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d)),
         ‖maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
@@ -80,11 +80,11 @@ theorem deTurckForcing_solutionCoeff_continuous_smallTimeBase
       (∀ i, (fun t => (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
             (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t).coeff i)
           =ᵐ[MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d)]
-            (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+            (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
               (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u))) := by
   classical
   set hc := tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2 with hhc_def
-  have : Countable (TensorEigenIdx (I := I) (M := M) g₀ 0 2) :=
+  have : Countable (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) :=
     countable_tensorEigenIdx (I := I) (M := M) (g := g₀) (r := 0) (s := 2) hc
   set R₀ : ℝ := deTurckRealizabilityRadius (I := I) (M := M) g₀ a ha_super with hR₀_def
   have hR₀_pos : 0 < R₀ := deTurckRealizabilityRadius_pos (I := I) (M := M) g₀ a ha_super
@@ -93,11 +93,11 @@ theorem deTurckForcing_solutionCoeff_continuous_smallTimeBase
   have hρ_gt : ((weylSobolevExp (E := E) : ℕ) : ℝ) < ρ := by rw [hρ_def]; linarith
   set σ' : ℝ := ((a : ℝ) + 2) + ρ with hσ'_def
   obtain ⟨Cσ', hCσ'⟩ := hspatial σ'
-  set B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ :=
+  set B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ :=
     fun i => Cσ' * tensorSobolevWeight (I := I) (M := M) i (-ρ) with hB_def
   have hB_sum : Summable B :=
     (tensorEigen_summable_negpow (I := I) (M := M) g₀ ρ hρ_gt).mul_left Cσ'
-  have hweight_split : ∀ i : TensorEigenIdx (I := I) (M := M) g₀ 0 2,
+  have hweight_split : ∀ i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2,
       tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + 2)
         = tensorSobolevWeight (I := I) (M := M) i (-ρ)
           * tensorSobolevWeight (I := I) (M := M) i σ' := by
@@ -107,54 +107,54 @@ theorem deTurckForcing_solutionCoeff_continuous_smallTimeBase
     rw [hσ'_def]; ring
   have hB_le : ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
       tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + 2)
-          * (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+          * (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
               (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u) t) ^ 2 ≤ B i := by
     intro i t htT
     obtain ⟨hsum_t, hbd_t⟩ := hCσ' t htT
     have hterm : tensorSobolevWeight (I := I) (M := M) i σ'
-        * (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+        * (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
             (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u) t) ^ 2 ≤ Cσ' :=
       le_trans (hsum_t.le_tsum i (fun j _ => mul_nonneg
         (tensorSobolevWeight_nonneg (I := I) (M := M) j σ') (sq_nonneg _))) hbd_t
     calc tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + 2)
-            * (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+            * (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
                 (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u) t) ^ 2
         = tensorSobolevWeight (I := I) (M := M) i (-ρ)
             * (tensorSobolevWeight (I := I) (M := M) i σ'
-              * (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+              * (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
                   (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u) t) ^ 2) := by
           rw [hweight_split i]; ring
       _ ≤ tensorSobolevWeight (I := I) (M := M) i (-ρ) * Cσ' :=
           mul_le_mul_of_nonneg_left hterm
             (tensorSobolevWeight_nonneg (I := I) (M := M) i (-ρ))
       _ = B i := by rw [hB_def]; ring
-  have hpmc_contOn : ∀ i : TensorEigenIdx (I := I) (M := M) g₀ 0 2,
-      ContinuousOn (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+  have hpmc_contOn : ∀ i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2,
+      ContinuousOn (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
         (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u)) (Set.Icc (0 : ℝ) T) := fun i =>
-    continuousOn_perModeConvolution_timeL2 (TensorEigenIdx.lambda (I := I) (M := M) i)
+    continuousOn_perModeConvolution_timeL2 (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
       (timeModeCoeff (I := I) (M := M) gforce i) hT.le
   have htend : Filter.Tendsto
-      (fun s : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2) => ∑ i ∈ s, B i)
+      (fun s : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) => ∑ i ∈ s, B i)
       Filter.atTop (nhds (∑' i, B i)) := hB_sum.hasSum
   obtain ⟨s₀, hs₀⟩ :=
     ((tendsto_order.1 htend).1 _ (by linarith [hhalf_pos] :
       (∑' i, B i) - R₀ ^ 2 / 2 < ∑' i, B i)).exists
   have htail_B_small :
-      (∑' x : ↑((↑s₀ : Set (TensorEigenIdx (I := I) (M := M) g₀ 0 2))ᶜ), B ↑x)
+      (∑' x : ↑((↑s₀ : Set (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))ᶜ), B ↑x)
         ≤ R₀ ^ 2 / 2 := by
     have hcompl : (∑ i ∈ s₀, B i)
-        + (∑' x : ↑((↑s₀ : Set (TensorEigenIdx (I := I) (M := M) g₀ 0 2))ᶜ), B ↑x)
+        + (∑' x : ↑((↑s₀ : Set (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))ᶜ), B ↑x)
         = ∑' i, B i := hB_sum.sum_add_tsum_compl (s := s₀)
     linarith [hcompl, hs₀]
   have hg_contOn : ContinuousOn
       (fun t => ∑ i ∈ s₀, tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + 2)
-        * (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+        * (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
             (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u) t) ^ 2)
       (Set.Icc (0 : ℝ) T) :=
     continuousOn_finsetSum s₀ (fun i _ =>
       ContinuousOn.mul continuousOn_const ((hpmc_contOn i).pow 2))
   have hg0 : (∑ i ∈ s₀, tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + 2)
-        * (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+        * (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
             (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u) 0) ^ 2) = 0 :=
     Finset.sum_eq_zero (fun i _ => by rw [perModeConvolution_zero_left]; ring)
   have hcwa := hg_contOn 0 ⟨le_rfl, hT.le⟩
@@ -166,7 +166,7 @@ theorem deTurckForcing_solutionCoeff_continuous_smallTimeBase
   have hd_le2 : d ≤ δ / 2 := min_le_right _ _
   have hcont_head : ∀ t ∈ Set.Icc (0 : ℝ) d,
       (∑ i ∈ s₀, tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + 2)
-        * (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+        * (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
             (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u) t) ^ 2) ≤ R₀ ^ 2 / 2 := by
     intro t ht
     have htT : t ∈ Set.Icc (0 : ℝ) T := ⟨ht.1, le_trans ht.2 hd_le⟩
@@ -179,13 +179,13 @@ theorem deTurckForcing_solutionCoeff_continuous_smallTimeBase
     exact le_of_lt (lt_of_le_of_lt (le_abs_self _) hh)
   have hball_d : ∀ t ∈ Set.Icc (0 : ℝ) d,
       (∑' i, tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + 2)
-          * (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+          * (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
               (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u) t) ^ 2) ≤ R₀ ^ 2 := by
     intro t ht
     have htT : t ∈ Set.Icc (0 : ℝ) T := ⟨ht.1, le_trans ht.2 hd_le⟩
-    set f : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ :=
+    set f : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ :=
       fun i => tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + 2)
-        * (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+        * (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
             (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u) t) ^ 2 with hf_def
     have hf_le_B : ∀ i, f i ≤ B i := fun i => hB_le i t htT
     have hf_nonneg : ∀ i, 0 ≤ f i := fun i =>
@@ -193,16 +193,16 @@ theorem deTurckForcing_solutionCoeff_continuous_smallTimeBase
     have hf_sum : Summable f := Summable.of_nonneg_of_le hf_nonneg hf_le_B hB_sum
     have hhead_le : (∑ i ∈ s₀, f i) ≤ R₀ ^ 2 / 2 := hcont_head t ht
     have htail_le :
-        (∑' x : ↑((↑s₀ : Set (TensorEigenIdx (I := I) (M := M) g₀ 0 2))ᶜ), f ↑x)
-          ≤ (∑' x : ↑((↑s₀ : Set (TensorEigenIdx (I := I) (M := M) g₀ 0 2))ᶜ), B ↑x) :=
+        (∑' x : ↑((↑s₀ : Set (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))ᶜ), f ↑x)
+          ≤ (∑' x : ↑((↑s₀ : Set (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))ᶜ), B ↑x) :=
       Summable.tsum_le_tsum (fun x => hf_le_B ↑x) (hf_sum.subtype _) (hB_sum.subtype _)
     have hsplit_f : (∑' i, f i)
         = (∑ i ∈ s₀, f i)
-          + (∑' x : ↑((↑s₀ : Set (TensorEigenIdx (I := I) (M := M) g₀ 0 2))ᶜ), f ↑x) :=
+          + (∑' x : ↑((↑s₀ : Set (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))ᶜ), f ↑x) :=
       (hf_sum.sum_add_tsum_compl (s := s₀)).symm
     calc (∑' i, f i)
         = (∑ i ∈ s₀, f i)
-            + (∑' x : ↑((↑s₀ : Set (TensorEigenIdx (I := I) (M := M) g₀ 0 2))ᶜ), f ↑x) :=
+            + (∑' x : ↑((↑s₀ : Set (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))ᶜ), f ↑x) :=
           hsplit_f
       _ ≤ R₀ ^ 2 / 2 + R₀ ^ 2 / 2 :=
           add_le_add hhead_le (le_trans htail_le htail_B_small)
@@ -210,7 +210,7 @@ theorem deTurckForcing_solutionCoeff_continuous_smallTimeBase
   refine ⟨d, hd_pos, hd_le, ?_, ?_, ?_, ?_⟩
   · intro i
     refine ⟨Set.IccExtend hT.le (fun p : ↑(Set.Icc (0 : ℝ) T) =>
-        perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+        perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
           (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u) p.1), ?_, ?_⟩
     · exact Continuous.Icc_extend' ((hpmc_contOn i).domRestrict)
     · filter_upwards [MeasureTheory.ae_restrict_mem (μ := MeasureTheory.volume)
@@ -224,7 +224,7 @@ theorem deTurckForcing_solutionCoeff_continuous_smallTimeBase
     have htT : t ∈ Set.Icc (0 : ℝ) T := ⟨ht.1, le_trans ht.2 hd_le⟩
     obtain ⟨hsum_t, hbd_t⟩ := hCτ t htT
     have hterm : tensorSobolevWeight (I := I) (M := M) i (τ + ρ)
-        * (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+        * (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
             (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u) t) ^ 2 ≤ Cτ :=
       le_trans (hsum_t.le_tsum i (fun j _ => mul_nonneg
         (tensorSobolevWeight_nonneg (I := I) (M := M) j (τ + ρ)) (sq_nonneg _))) hbd_t
@@ -234,11 +234,11 @@ theorem deTurckForcing_solutionCoeff_continuous_smallTimeBase
       rw [← TensorHs.tensorSobolevWeight_add (I := I) (M := M) i (-ρ) (τ + ρ)]
       congr 1; ring
     calc tensorSobolevWeight (I := I) (M := M) i τ
-          * (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+          * (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
               (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u) t) ^ 2
         = tensorSobolevWeight (I := I) (M := M) i (-ρ)
             * (tensorSobolevWeight (I := I) (M := M) i (τ + ρ)
-              * (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+              * (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
                   (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u) t) ^ 2) := by
           rw [hsplit_τ]; ring
       _ ≤ tensorSobolevWeight (I := I) (M := M) i (-ρ) * Cτ :=
@@ -248,7 +248,7 @@ theorem deTurckForcing_solutionCoeff_continuous_smallTimeBase
   · have hae_coeff : ∀ i, (fun t => (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
           (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t).coeff i)
         =ᵐ[MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d)]
-          (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+          (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
             (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u)) := fun i =>
       MeasureTheory.ae_restrict_of_ae_restrict_of_subset (μ := MeasureTheory.volume)
         (Set.Icc_subset_Icc le_rfl hd_le)
@@ -256,7 +256,7 @@ theorem deTurckForcing_solutionCoeff_continuous_smallTimeBase
     have hae_all : ∀ᵐ t ∂(MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d)),
         ∀ i, (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
             (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t).coeff i
-          = perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+          = perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
               (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u) t :=
       (MeasureTheory.ae_all_iff).2 hae_coeff
     filter_upwards [hae_all, MeasureTheory.ae_restrict_mem (μ := MeasureTheory.volume)
@@ -264,7 +264,7 @@ theorem deTurckForcing_solutionCoeff_continuous_smallTimeBase
     have hnorm_sq : ‖maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
           (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t‖ ^ 2
         = ∑' i, tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + 2)
-            * (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+            * (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
                 (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u) t) ^ 2 := by
       rw [TensorHs.norm_sq_eq_tsum (I := I) (M := M)]
       exact tsum_congr (fun i => by rw [ht_coeff i])
@@ -280,9 +280,9 @@ theorem deTurckForcing_solutionCoeff_continuous_smallTimeBase
 
 private theorem exists_smoothCcTensor_of_allOrder_spectralMass_local
     (g₀ : SmoothRiemannianMetric I M)
-    (d : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ)
+    (d : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ)
     (hmass : ∀ σ : ℝ, 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, tensorSobolevWeight (I := I) (M := M) i σ * (d i) ^ 2 ≤ B i) :
     ∃ S : SmoothCcTensor g₀ 0 2, ∀ i,
       tensorL2Coeff (I := I) (M := M)
@@ -300,7 +300,7 @@ private theorem exists_smoothCcTensor_of_allOrder_spectralMass_local
     rw [hu_def, tensorHsToL2_tensorL2Coeff]
     simp only [hv0_def, tensorHs_of_spectralMass_majorant_coeff]
   have hsum_u : ∀ σ : ℝ, 0 ≤ σ →
-      Summable (fun i : TensorEigenIdx (I := I) (M := M) g₀ 0 2 =>
+      Summable (fun i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 =>
         tensorSobolevWeight (I := I) (M := M) i σ *
           (tensorL2Coeff (I := I) (M := M) hc u i) ^ 2) := by
     intro σ hσ
@@ -362,12 +362,12 @@ private lemma iteratedFDerivWithin_isOpen_eq_of_isOpen
 
 private theorem pdIter_rawCompOnE_eigenSeries_tsum_eq_local
     (g : SmoothRiemannianMetric I M) (S : SmoothCcTensor g 0 2)
-    (d : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
+    (d : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
     (hd : ∀ i, tensorL2Coeff (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2)
         (SmoothCcTensor.toL2 (g := g) (r := 0) (s := 2) S) i = d i)
     (hmass : ∀ σ : ℝ, 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ, Summable B ∧
         ∀ i, tensorSobolevWeight (I := I) (M := M) i σ * (d i) ^ 2 ≤ B i)
     (α : M) (Jdx : Fin 2 → Fin (Module.finrank ℝ E)) (L : List E) {y : E}
     (hy : y ∈ interior (extChartAt I α).target) :
@@ -400,7 +400,7 @@ private theorem pdIter_rawCompOnE_eigenSeries_tsum_eq_local
     exact hball (by rw [Metric.mem_ball]; linarith)
   have hBo_sub : Bo ⊆ Ω := hBoBc.trans hBc_sub
   have hyBo : y ∈ Bo := Metric.mem_ball_self (by positivity)
-  set ψ : TensorEigenIdx (I := I) (M := M) g 0 2 → E → ℝ :=
+  set ψ : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → E → ℝ :=
     fun i => tensorChartComponentOnModel (I := I) (M := M) g
       (eigenvectorSmooth (I := I) (M := M) g 0 2 i) α Jdx with hψ_def
   have hψ_smooth : ∀ i, ContDiffOn ℝ ∞ (ψ i) Ω := fun i =>
@@ -409,8 +409,8 @@ private theorem pdIter_rawCompOnE_eigenSeries_tsum_eq_local
   obtain ⟨C, p, hC_nn, hC⟩ := exists_pdIter_rawCompOnE_eigen_jet_le_lambda_pow
     (I := I) (M := M) g α Jdx L.length ([] : List E)
     (isCompact_closedBall y (r / 2)) hBc_sub
-  have hbase_pos : ∀ i : TensorEigenIdx (I := I) (M := M) g 0 2,
-      (0 : ℝ) < 1 + TensorEigenIdx.lambda (I := I) (M := M) i := fun i => by
+  have hbase_pos : ∀ i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2,
+      (0 : ℝ) < 1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i := fun i => by
     have := tensor_lambda_nonneg (I := I) (M := M) i; linarith
   set sW : ℕ := weylSobolevExp (E := E) + 1 with hsW_def
   have hsW_gt : ((weylSobolevExp (E := E) : ℕ) : ℝ) < (sW : ℝ) := by
@@ -422,44 +422,44 @@ private theorem pdIter_rawCompOnE_eigenSeries_tsum_eq_local
     have hw := tensorSobolevWeight_pos (I := I) (M := M) i (2 * ((p : ℝ) + (sW : ℝ)))
     nlinarith [sq_nonneg (d i), hw.le]
   have hd_abs : ∀ i, |d i| ≤ Real.sqrt (Bd i) *
-      (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-((p : ℝ) + (sW : ℝ))) :=
+      (1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-((p : ℝ) + (sW : ℝ))) :=
     fun i => abs_le_sqrt_of_weight_sq_le (I := I) (M := M) g i ((p : ℝ) + (sW : ℝ))
       (hBd_le i)
-  set vmode : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
+  set vmode : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
     fun i => C * (Real.sqrt (Bd i) * tensorSobolevWeight (I := I) (M := M) i (-(sW : ℝ)))
     with hvmode_def
   have hvmode_sum : Summable vmode :=
     (summable_sqrt_mul_weight_neg (I := I) (M := M) g Bd hBd_sum hBd_nn hsW_gt).mul_left C
-  have hcollapse : ∀ i : TensorEigenIdx (I := I) (M := M) g 0 2,
-      (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-((p : ℝ) + (sW : ℝ))) *
-        (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ p =
+  have hcollapse : ∀ i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2,
+      (1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-((p : ℝ) + (sW : ℝ))) *
+        (1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ p =
       tensorSobolevWeight (I := I) (M := M) i (-(sW : ℝ)) := by
     intro i
     unfold tensorSobolevWeight
-    rw [← Real.rpow_natCast (1 + TensorEigenIdx.lambda (I := I) (M := M) i) p,
+    rw [← Real.rpow_natCast (1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) p,
       ← Real.rpow_add (hbase_pos i)]
     congr 1; ring
   have hmode_le : ∀ i, |d i| * (C *
-      (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ p) ≤ vmode i := by
+      (1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ p) ≤ vmode i := by
     intro i
-    have hpow_nn : (0 : ℝ) ≤ (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ p :=
+    have hpow_nn : (0 : ℝ) ≤ (1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ p :=
       pow_nonneg (hbase_pos i).le p
-    calc |d i| * (C * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ p)
+    calc |d i| * (C * (1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ p)
         ≤ (Real.sqrt (Bd i) *
-            (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-((p : ℝ) + (sW : ℝ)))) *
-          (C * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ p) := by
+            (1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-((p : ℝ) + (sW : ℝ)))) *
+          (C * (1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ p) := by
           refine mul_le_mul_of_nonneg_right (hd_abs i) (by positivity)
       _ = C * (Real.sqrt (Bd i) *
-            ((1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-((p : ℝ) + (sW : ℝ))) *
-              (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ p)) := by ring
+            ((1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-((p : ℝ) + (sW : ℝ))) *
+              (1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ p)) := by ring
       _ = vmode i := by rw [hcollapse i, hvmode_def]
-  set fm : TensorEigenIdx (I := I) (M := M) g 0 2 → E → ℝ :=
+  set fm : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → E → ℝ :=
     fun i z => d i * ψ i z with hfm_def
   have hfm_cd : ∀ i, ContDiffOn ℝ ((L.length : ℕ∞) : ℕ∞) (fm i) Bo := by
     intro i
     exact contDiffOn_const.mul (((hψ_smooth i).mono hBo_sub).of_le
       (by exact_mod_cast le_top))
-  have hfm_bound : ∀ (n : ℕ) (i : TensorEigenIdx (I := I) (M := M) g 0 2) (z : E),
+  have hfm_bound : ∀ (n : ℕ) (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) (z : E),
       z ∈ Bo → (n : ℕ∞) ≤ (L.length : ℕ∞) →
       ‖iteratedFDerivWithin ℝ n (fm i) Bo z‖ ≤ vmode i := by
     intro n i z hz hn
@@ -490,7 +490,7 @@ private theorem pdIter_rawCompOnE_eigenSeries_tsum_eq_local
     refine le_trans h1 ?_
     rw [h2]
     calc ‖Ad‖ * ‖iteratedFDerivWithin ℝ n (ψ i) Ω z‖
-        ≤ |d i| * (C * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ p) :=
+        ≤ |d i| * (C * (1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ p) :=
           mul_le_mul hAd_norm h3 (norm_nonneg _) (abs_nonneg (d i))
       _ ≤ vmode i := hmode_le i
   have htsum_deriv := DifferentialGeometry.Analysis.iteratedFDerivWithin_tsum
@@ -559,15 +559,15 @@ private theorem pdIter_rawCompOnE_eigenSeries_tsum_eq_local
 private theorem spectralPathFiniteOrder_rawCompOnE_pdIter_euclidean_contDiffOn_local
     (g : SmoothRiemannianMetric I M) {T : ℝ} (hT : 0 < T) (kk : ℕ)
     (T_rep : ℝ → SmoothCcTensor g 0 2)
-    (φ : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ)
+    (φ : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ)
     (hφ_smooth : ∀ i, ContDiff ℝ (kk : ℕ) (φ i))
     (hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g 0 2),
+      ∀ (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2),
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2)
             (SmoothCcTensor.toL2 (g := g) (r := 0) (s := 2) (T_rep t)) i = φ i t)
     (hmodemass : ∀ (j : ℕ), j ≤ kk → ∀ (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv j (φ i) t) ^ 2 ≤ B i)
@@ -579,7 +579,7 @@ private theorem spectralPathFiniteOrder_rawCompOnE_pdIter_euclidean_contDiffOn_l
   classical
   set Ω : Set E := interior (extChartAt I α).target with hΩ_def
   have hΩ_open : IsOpen Ω := isOpen_interior
-  set ψ : TensorEigenIdx (I := I) (M := M) g 0 2 → E → ℝ :=
+  set ψ : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → E → ℝ :=
     fun i => DifferentialGeometry.Analysis.iteratedDirDeriv L
       (tensorChartComponentOnModel (I := I) (M := M) g
         (eigenvectorSmooth (I := I) (M := M) g 0 2 i) α Jdx) with hψ_def
@@ -620,10 +620,10 @@ private theorem spectralPathFiniteOrder_rawCompOnE_pdIter_euclidean_contDiffOn_l
     (I := I) (M := M) g hT kk φ hφ_smooth hmodemass ψ hΩ_open hψ_smooth
     huniqBc hBc_sub Csp pSp hCsp_nn
     (fun n hn i y hy => hCsp n hn i y hy)
-  set v : ℕ → TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
+  set v : ℕ → TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
     fun n => if hn : n ≤ kk then Classical.choose (hmajorant n hn) else 0 with hv_def
   have hv_spec : ∀ (n : ℕ) (hn : n ≤ kk), Summable (v n) ∧
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g 0 2) (q : ℝ × E),
+      ∀ (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) (q : ℝ × E),
         q ∈ Set.Icc (0 : ℝ) T ×ˢ Bc →
         ‖iteratedFDerivWithin ℝ n (fun p : ℝ × E => φ i p.1 * ψ i p.2)
             (Set.Icc (0 : ℝ) T ×ˢ Bc) q‖ ≤ v n i := by
@@ -677,15 +677,15 @@ private theorem spectralPathFiniteOrder_rawCompOnE_pdIter_euclidean_contDiffOn_l
 private theorem anisoOn_rawCompOnE_spectralPath
     (g : SmoothRiemannianMetric I M) {T : ℝ} (hT : 0 < T) (kk : ℕ)
     (T_rep : ℝ → SmoothCcTensor g 0 2)
-    (φ : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ)
+    (φ : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ)
     (hφ_smooth : ∀ i, ContDiff ℝ (kk : ℕ) (φ i))
     (hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g 0 2),
+      ∀ (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2),
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2)
             (SmoothCcTensor.toL2 (g := g) (r := 0) (s := 2) (T_rep t)) i = φ i t)
     (hmodemass : ∀ (j : ℕ), j ≤ kk → ∀ (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv j (φ i) t) ^ 2 ≤ B i)
@@ -700,7 +700,7 @@ section RealizedChartAtoms
 
 variable {g₀ g_bg : SmoothRiemannianMetric I M} {T : ℝ} {k : ℕ}
   {F : ℝ → SmoothCcTensor g₀ 0 2} {δ : ℝ}
-  {φ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ}
+  {φ : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ}
 
 private theorem anisoOn_chartGramOnE_realizePath
     (hT : 0 < T) (hδ_lt : δ < 1)
@@ -708,12 +708,12 @@ private theorem anisoOn_chartGramOnE_realizePath
       (ccTensorBilinSymm (I := I) g₀ (F t)) δ)
     (hφ_smooth : ∀ i, ContDiff ℝ (k : ℕ) (φ i))
     (hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+      ∀ (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (F t)) i = φ i t)
     (hmodemass : ∀ (j : ℕ), j ≤ k → ∀ (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv j (φ i) t) ^ 2 ≤ B i)
@@ -739,12 +739,12 @@ private theorem anisoOn_realizeGram_det
       (ccTensorBilinSymm (I := I) g₀ (F t)) δ)
     (hφ_smooth : ∀ i, ContDiff ℝ (k : ℕ) (φ i))
     (hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+      ∀ (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (F t)) i = φ i t)
     (hmodemass : ∀ (j : ℕ), j ≤ k → ∀ (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv j (φ i) t) ^ 2 ≤ B i)
@@ -764,12 +764,12 @@ private theorem anisoOn_realizeGram_adjugate
       (ccTensorBilinSymm (I := I) g₀ (F t)) δ)
     (hφ_smooth : ∀ i, ContDiff ℝ (k : ℕ) (φ i))
     (hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+      ∀ (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (F t)) i = φ i t)
     (hmodemass : ∀ (j : ℕ), j ≤ k → ∀ (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv j (φ i) t) ^ 2 ≤ B i)
@@ -789,12 +789,12 @@ private theorem anisoOn_realizeGram_inv
       (ccTensorBilinSymm (I := I) g₀ (F t)) δ)
     (hφ_smooth : ∀ i, ContDiff ℝ (k : ℕ) (φ i))
     (hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+      ∀ (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (F t)) i = φ i t)
     (hmodemass : ∀ (j : ℕ), j ≤ k → ∀ (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv j (φ i) t) ^ 2 ≤ B i)
@@ -814,12 +814,12 @@ private theorem anisoOn_realize_chartChristoffel
       (ccTensorBilinSymm (I := I) g₀ (F t)) δ)
     (hφ_smooth : ∀ i, ContDiff ℝ (k : ℕ) (φ i))
     (hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+      ∀ (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (F t)) i = φ i t)
     (hmodemass : ∀ (j : ℕ), j ≤ k → ∀ (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv j (φ i) t) ^ 2 ≤ B i)
@@ -838,12 +838,12 @@ private theorem anisoOn_realize_chartDeTurckVFComp
       (ccTensorBilinSymm (I := I) g₀ (F t)) δ)
     (hφ_smooth : ∀ i, ContDiff ℝ (k : ℕ) (φ i))
     (hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+      ∀ (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (F t)) i = φ i t)
     (hmodemass : ∀ (j : ℕ), j ≤ k → ∀ (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv j (φ i) t) ^ 2 ≤ B i)
@@ -862,12 +862,12 @@ private theorem anisoOn_realize_chartRicci
       (ccTensorBilinSymm (I := I) g₀ (F t)) δ)
     (hφ_smooth : ∀ i, ContDiff ℝ (k : ℕ) (φ i))
     (hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+      ∀ (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (F t)) i = φ i t)
     (hmodemass : ∀ (j : ℕ), j ≤ k → ∀ (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv j (φ i) t) ^ 2 ≤ B i)
@@ -886,12 +886,12 @@ private theorem anisoOn_realize_chartLieDeTurckComp
       (ccTensorBilinSymm (I := I) g₀ (F t)) δ)
     (hφ_smooth : ∀ i, ContDiff ℝ (k : ℕ) (φ i))
     (hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+      ∀ (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (F t)) i = φ i t)
     (hmodemass : ∀ (j : ℕ), j ≤ k → ∀ (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv j (φ i) t) ^ 2 ≤ B i)
@@ -910,12 +910,12 @@ private theorem anisoOn_realize_chartDeTurckRicciRHS
       (ccTensorBilinSymm (I := I) g₀ (F t)) δ)
     (hφ_smooth : ∀ i, ContDiff ℝ (k : ℕ) (φ i))
     (hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+      ∀ (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (F t)) i = φ i t)
     (hmodemass : ∀ (j : ℕ), j ≤ k → ∀ (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv j (φ i) t) ^ 2 ≤ B i)
@@ -1080,15 +1080,15 @@ private theorem anisoOn_pushed_oneMinusConnLapIter_reconstructedFiniteOrderPath
     (F : ℝ → SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : ∀ t : ℝ, metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ (F t)) δ)
-    (φ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
+    (φ : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
     (hφ_smooth : ∀ i, ContDiff ℝ (k : ℕ) (φ i))
     (hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+      ∀ (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (F t)) i = φ i t)
     (hmodemass : ∀ (j : ℕ), j ≤ k → ∀ (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv j (φ i) t) ^ 2 ≤ B i)
@@ -1287,15 +1287,15 @@ private theorem reconstructedFiniteOrderIter_rawChartComponent_jointContMDiffOn_
     (F : ℝ → SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : ∀ t : ℝ, metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ (F t)) δ)
-    (φ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
+    (φ : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
     (hφ_smooth : ∀ i, ContDiff ℝ (k : ℕ) (φ i))
     (hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+      ∀ (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (F t)) i = φ i t)
     (hmodemass : ∀ (j : ℕ), j ≤ k → ∀ (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv j (φ i) t) ^ 2 ≤ B i)
@@ -1521,15 +1521,15 @@ private theorem deTurckRHSReconstructedFiniteOrderSection_oneMinusConnLapIter_pa
     (F : ℝ → SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : ∀ t : ℝ, metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ (F t)) δ)
-    (φ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
+    (φ : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
     (hφ_smooth : ∀ i, ContDiff ℝ (k : ℕ) (φ i))
     (hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+      ∀ (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (F t)) i = φ i t)
     (hmodemass : ∀ (j : ℕ), j ≤ k → ∀ (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv j (φ i) t) ^ 2 ≤ B i)
@@ -1556,15 +1556,15 @@ theorem contDiffOn_tensorL2Coeff_deTurckRHSReconSectionFiniteOrder
     (F : ℝ → SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : ∀ t : ℝ, metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ (F t)) δ)
-    (φ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
+    (φ : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
     (hφ_smooth : ∀ i, ContDiff ℝ (k : ℕ) (φ i))
     (hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+      ∀ (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (F t)) i = φ i t)
     (hmodemass : ∀ (j : ℕ), j ≤ k → ∀ (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv j (φ i) t) ^ 2 ≤ B i) :
@@ -1575,7 +1575,7 @@ theorem contDiffOn_tensorL2Coeff_deTurckRHSReconSectionFiniteOrder
             (deTurckRHSReconSectionFiniteOrder (I := I) g₀ g_bg (F t) hδ_lt (hδ t))) i)
         (Set.Icc (0 : ℝ) T)) ∧
     (∀ (j : ℕ), j ≤ k → ∀ (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDerivWithin j
@@ -1611,7 +1611,7 @@ theorem contDiffOn_tensorL2Coeff_deTurckRHSReconSectionFiniteOrder
     have h0 := hchild 0
     simpa only [oneMinusConnLapSmoothIter_zero] using h0
   have hkinf : ((k : ℕ) : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞) := by exact_mod_cast le_top
-  have hconj1 : ∀ i : TensorEigenIdx (I := I) (M := M) g₀ 0 2,
+  have hconj1 : ∀ i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2,
       ContDiffOn ℝ (k : ℕ)
         (fun t => tensorL2Coeff (I := I) (M := M) hc
           (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (Rec t)) i)
@@ -1674,7 +1674,7 @@ theorem contDiffOn_tensorL2Coeff_deTurckRHSReconSectionFiniteOrder
       tensorL2Coeff (I := I) (M := M) hc
           (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
             (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 m (Rec s))) i
-        = (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ m *
+        = (1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ m *
             tensorL2Coeff (I := I) (M := M) hc
               (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (Rec s)) i := fun s =>
     tensorL2Coeff_ofCompact_oneMinusConnLapSmoothIter (I := I) (M := M) g₀ hc (Rec s) i m
@@ -1683,18 +1683,18 @@ theorem contDiffOn_tensorL2Coeff_deTurckRHSReconSectionFiniteOrder
         (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
           (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 m (Rec s))) i)
       (Set.Icc (0 : ℝ) T) t
-      = (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ m *
+      = (1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ m *
         iteratedDerivWithin j
           (fun s => tensorL2Coeff (I := I) (M := M) hc
             (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (Rec s)) i)
           (Set.Icc (0 : ℝ) T) t := by
     rw [iteratedDerivWithin_congr (fun s _ => hQcoeff s) ht]
     exact iteratedDerivWithin_const_mul ht hUD
-      ((1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ m)
+      ((1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ m)
       (((hconj1 i) t ht).of_le hjW)
   have hCbound := hC i t ht
   have habs := abs_le.mp hCbound
-  have hsq : ((1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ m *
+  have hsq : ((1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ m *
       iteratedDerivWithin j
         (fun s => tensorL2Coeff (I := I) (M := M) hc
           (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (Rec s)) i)
@@ -1702,7 +1702,7 @@ theorem contDiffOn_tensorL2Coeff_deTurckRHSReconSectionFiniteOrder
     rw [← hjet_scaled]
     exact sq_le_sq' habs.1 habs.2
   have hw2m : tensorSobolevWeight (I := I) (M := M) i ((2 * m : ℕ) : ℝ)
-      = ((1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ m) ^ 2 := by
+      = ((1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ m) ^ 2 := by
     unfold tensorSobolevWeight
     rw [Real.rpow_natCast, mul_comm 2 m, pow_mul]
   have hsplit : tensorSobolevWeight (I := I) (M := M) i σ =
@@ -1736,7 +1736,7 @@ theorem contDiffOn_tensorL2Coeff_deTurckRHSReconSectionFiniteOrder
         mul_le_mul_of_nonneg_left
           (mul_le_mul_of_nonneg_right hmono (sq_nonneg _)) hwneg_nn
     _ = tensorSobolevWeight (I := I) (M := M) i (-sW) *
-          (((1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ m *
+          (((1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ m *
             iteratedDerivWithin j
               (fun s => tensorL2Coeff (I := I) (M := M) hc
                 (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (Rec s)) i)
@@ -1751,15 +1751,15 @@ private theorem deTurckRHSReconstructedFiniteOrderSection_path_timeJet_mixed_reg
     (F : ℝ → SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : ∀ t : ℝ, metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ (F t)) δ)
-    (φ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
+    (φ : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
     (hφ_smooth : ∀ i, ContDiff ℝ (k : ℕ) (φ i))
     (hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+      ∀ (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (F t)) i = φ i t)
     (hmodemass : ∀ (j : ℕ), j ≤ k → ∀ (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv j (φ i) t) ^ 2 ≤ B i) :
@@ -1807,14 +1807,14 @@ private theorem deTurckRHSReconstructedFiniteOrderSection_path_timeJet_mixed_reg
       ((hchat_smooth i).contDiffAt.of_le (by exact_mod_cast hj)) ht]
     exact iteratedDerivWithin_congr (hchat_eq i) ht
   have hRcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+      ∀ (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
         tensorL2Coeff (I := I) (M := M) hc
             (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
               (deTurckRHSReconSectionFiniteOrder (I := I) g₀ g_bg (F t) hδ_lt (hδ t))) i =
           chat i t :=
     fun t ht i => (hchat_eq i ht).symm
   have hRmass : ∀ (j : ℕ), j ≤ k → ∀ (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv j (chat i) t) ^ 2 ≤ B i := by
@@ -1835,7 +1835,7 @@ private theorem deTurckRHSReconstructedFiniteOrderSection_path_timeJet_mixed_reg
     by_cases h : j ≤ k ∧ t ∈ Set.Icc (0 : ℝ) T
     · obtain ⟨hj, ht⟩ := h
       have hm : ∀ σ : ℝ, 0 ≤ σ →
-          ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+          ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
             ∀ i, tensorSobolevWeight (I := I) (M := M) i σ *
                 (iteratedDeriv j (chat i) t) ^ 2 ≤ B i := by
         intro σ hσ
@@ -1852,30 +1852,30 @@ private theorem deTurckRHSReconstructedFiniteOrderSection_path_timeJet_mixed_reg
       (fun s => deTurckRHSReconSectionFiniteOrder (I := I) g₀ g_bg (F s) hδ_lt (hδ s))
       chat hchat_smooth hRcoeff hRmass j hj ht (Rjet j t) (hRjet j t hj ht) x
   · intro j hj κ
-    have hφκ_smooth : ∀ i : TensorEigenIdx (I := I) (M := M) g₀ 0 2,
+    have hφκ_smooth : ∀ i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2,
         ContDiff ℝ ((0 : ℕ) : ℕ)
-          (fun t => (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ κ *
+          (fun t => (1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ κ *
             iteratedDeriv j (chat i) t) := by
       intro i
       rw [show (((0 : ℕ) : ℕ) : WithTop ℕ∞) = (0 : WithTop ℕ∞) from rfl, contDiff_zero]
       exact continuous_const.mul
         (ContDiff.continuous_iteratedDeriv j (hchat_smooth i) (by exact_mod_cast hj))
     have hκcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-        ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+        ∀ (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
           tensorL2Coeff (I := I) (M := M) hc
               (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
                 (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 κ (Rjet j t))) i =
-            (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ κ *
+            (1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ κ *
               iteratedDeriv j (chat i) t := by
       intro t ht i
       rw [tensorL2Coeff_ofCompact_oneMinusConnLapSmoothIter (I := I) (M := M) g₀ hc
         (Rjet j t) i κ, hRjet j t hj ht i]
     have hκmass : ∀ (j' : ℕ), j' ≤ 0 → ∀ (σ : ℝ), 0 ≤ σ →
-        ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+        ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
           ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
             tensorSobolevWeight (I := I) (M := M) i σ *
                 (iteratedDeriv j'
-                  (fun u => (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ κ *
+                  (fun u => (1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ κ *
                     iteratedDeriv j (chat i) u) t) ^ 2 ≤ B i := by
       intro j' hj' σ hσ
       have hj'0 : j' = 0 := Nat.le_zero.mp hj'
@@ -1884,13 +1884,13 @@ private theorem deTurckRHSReconstructedFiniteOrderSection_path_timeJet_mixed_reg
       refine ⟨B, hB1, fun i t ht => ?_⟩
       rw [iteratedDeriv_zero]
       have hwsplit : tensorSobolevWeight (I := I) (M := M) i σ *
-          ((1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ κ *
+          ((1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ κ *
             iteratedDeriv j (chat i) t) ^ 2
           = tensorSobolevWeight (I := I) (M := M) i (σ + ((2 * κ : ℕ) : ℝ)) *
             (iteratedDeriv j (chat i) t) ^ 2 := by
         rw [TensorHs.tensorSobolevWeight_add (I := I) (M := M) i σ ((2 * κ : ℕ) : ℝ)]
         have hw2κ : tensorSobolevWeight (I := I) (M := M) i ((2 * κ : ℕ) : ℝ)
-            = ((1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ κ) ^ 2 := by
+            = ((1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ κ) ^ 2 := by
           unfold tensorSobolevWeight
           rw [Real.rpow_natCast, mul_comm 2 κ, pow_mul]
         rw [hw2κ, mul_pow]
@@ -1899,7 +1899,7 @@ private theorem deTurckRHSReconstructedFiniteOrderSection_path_timeJet_mixed_reg
       exact hB2 i t ht
     exact spectralPathFiniteOrder_section_jointContMDiffOn_local (I := I) (M := M) g₀ hT 0
       (fun t => oneMinusConnLapSmoothIter (I := I) g₀ 0 2 κ (Rjet j t))
-      (fun i t => (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ κ *
+      (fun i t => (1 + TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ κ *
         iteratedDeriv j (chat i) t)
       hφκ_smooth hκcoeff hκmass
 
@@ -1908,19 +1908,19 @@ private theorem deTurckRHSReconstructedFiniteOrderSection_eigenPairing_jointCk_t
     (F : ℝ → SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : ∀ t : ℝ, metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ (F t)) δ)
-    (φ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
+    (φ : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
     (hφ_smooth : ∀ i, ContDiff ℝ (k : ℕ) (φ i))
     (hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+      ∀ (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (F t)) i = φ i t)
     (hmodemass : ∀ (j : ℕ), j ≤ k → ∀ (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv j (φ i) t) ^ 2 ≤ B i) :
-    (∀ i : TensorEigenIdx (I := I) (M := M) g₀ 0 2,
+    (∀ i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2,
       ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ((k : ℕ) : WithTop ℕ∞)
         (fun p : M × ℝ =>
           DifferentialGeometry.TensorMetric.tensorInnerPointwise (I := I) (M := M) g₀ 0 2 p.1
@@ -1948,7 +1948,7 @@ private theorem deTurckRHSReconstructedFiniteOrderSection_eigenPairing_jointCk_t
     deTurckRHSReconstructedFiniteOrderSection_path_timeJet_mixed_regularity (I := I) (M := M)
       g₀ g_bg hT k F hδ_lt hδ φ hφ_smooth hcoeff hmodemass
   have hkinf : ((k : ℕ) : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞) := by exact_mod_cast le_top
-  have hpairing : ∀ i : TensorEigenIdx (I := I) (M := M) g₀ 0 2,
+  have hpairing : ∀ i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2,
       ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ((k : ℕ) : WithTop ℕ∞)
         (fun p : M × ℝ =>
           DifferentialGeometry.TensorMetric.tensorInnerPointwise (I := I) (M := M) g₀ 0 2 p.1
@@ -2063,15 +2063,15 @@ private theorem deTurckRemainder_pathCoeff_finiteOrder_timeContDiff_withinMass
     (F : ℝ → SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : ∀ t : ℝ, metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ (F t)) δ)
-    (φ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
+    (φ : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
     (hφ_smooth : ∀ i, ContDiff ℝ (k : ℕ) (φ i))
     (hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+      ∀ (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (F t)) i = φ i t)
     (hmodemass : ∀ (j : ℕ), j ≤ k → ∀ (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv j (φ i) t) ^ 2 ≤ B i) :
@@ -2082,7 +2082,7 @@ private theorem deTurckRemainder_pathCoeff_finiteOrder_timeContDiff_withinMass
             (deTurckSmoothRemainder (I := I) g₀ g_bg (F t) hδ_lt (hδ t))) i)
         (Set.Icc (0 : ℝ) T)) ∧
     (∀ (j : ℕ), j ≤ k → ∀ (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDerivWithin j
@@ -2096,17 +2096,17 @@ private theorem deTurckRemainder_pathCoeff_finiteOrder_timeContDiff_withinMass
   obtain ⟨hrecon_smooth, hrecon_mass⟩ :=
     contDiffOn_tensorL2Coeff_deTurckRHSReconSectionFiniteOrder (I := I) (M := M)
       g₀ g_bg hT k F hδ_lt hδ φ hφ_smooth hcoeff hmodemass
-  set reconRaw : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ :=
+  set reconRaw : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ :=
     fun i s => tensorL2Coeff (I := I) (M := M) hc
       (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
         (deTurckRHSReconSectionFiniteOrder (I := I) g₀ g_bg (F s) hδ_lt (hδ s))) i with
           hreconRaw_def
-  set rawRaw : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ :=
+  set rawRaw : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ :=
     fun i s => tensorL2Coeff (I := I) (M := M) hc
       (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
         (DifferentialGeometry.Analysis.Elliptic.rawTensorConnLapSmooth
           (I := I) g₀ 0 2 (F s))) i with hrawRaw_def
-  set cpath : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ :=
+  set cpath : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ :=
     fun i s => tensorL2Coeff (I := I) (M := M) hc
       (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
         (deTurckSmoothRemainder (I := I) g₀ g_bg (F s) hδ_lt (hδ s))) i with hcpath_def
@@ -2224,19 +2224,19 @@ private theorem deTurckRemainder_path_coeff_finiteOrder_timeJet_globalSection
     (F : ℝ → SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : ∀ t : ℝ, metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ (F t)) δ)
-    (φ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
+    (φ : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
     (hφ_smooth : ∀ i, ContDiff ℝ (k : ℕ) (φ i))
     (hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+      ∀ (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (F t)) i = φ i t)
     (hmodemass : ∀ (j : ℕ), j ≤ k → ∀ (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv j (φ i) t) ^ 2 ≤ B i) :
-    ∃ (ψ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
+    ∃ (ψ : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
       (Rjet : ℕ → ℝ → SmoothCcTensor g₀ 0 2),
       (∀ i, ContDiff ℝ (k : ℕ) (ψ i)) ∧
       (∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
@@ -2255,7 +2255,7 @@ private theorem deTurckRemainder_path_coeff_finiteOrder_timeJet_globalSection
   obtain ⟨hcpath_smooth, hcpath_mass⟩ :=
     deTurckRemainder_pathCoeff_finiteOrder_timeContDiff_withinMass (I := I) (M := M)
       g₀ g_bg hT k F hδ_lt hδ φ hφ_smooth hcoeff hmodemass
-  have hext : ∀ i : TensorEigenIdx (I := I) (M := M) g₀ 0 2,
+  have hext : ∀ i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2,
       ∃ G : ℝ → ℝ, ContDiff ℝ (k : ℕ) G ∧
         Set.EqOn G
           (fun t => tensorL2Coeff (I := I) (M := M)
@@ -2358,22 +2358,22 @@ theorem deTurckSmoothN_path_coeff_finiteOrder_jetSpectralMass
     (F : ℝ → SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : ∀ t : ℝ, metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ (F t)) δ)
-    (φ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
+    (φ : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
     (hφ_smooth : ∀ i, ContDiff ℝ (k : ℕ) (φ i))
     (hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+      ∀ (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (F t)) i = φ i t)
     (hmodemass : ∀ (j : ℕ), j ≤ k → ∀ (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv j (φ i) t) ^ 2 ≤ B i) :
-    ∃ ψ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ,
+    ∃ ψ : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ,
       (∀ i, ContDiff ℝ (k : ℕ) (ψ i)) ∧
       (∀ (j : ℕ), j ≤ k → ∀ (σ : ℝ), 0 ≤ σ →
-        ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+        ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
           ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
             tensorSobolevWeight (I := I) (M := M) i σ *
                 (iteratedDeriv j (ψ i) t) ^ 2 ≤ B i) ∧
@@ -2455,26 +2455,26 @@ theorem deTurckSobolevNHa2_finiteOrder_jetSpectralMass_preserving
     (hw_ball : ∀ᵐ t ∂(MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d₂)),
       ‖w t‖ ≤ deTurckRealizabilityRadius (I := I) (M := M) g₀ a ha_super)
     (k : ℕ)
-    (φ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
+    (φ : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
     (hφ_smooth : ∀ i, ContDiff ℝ (k : ℕ) (φ i))
     (hφ_mass : ∀ (j : ℕ), j ≤ k → ∀ (τ : ℝ), 0 ≤ τ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) d₂,
           tensorSobolevWeight (I := I) (M := M) i τ *
               (iteratedDeriv j (φ i) t) ^ 2 ≤ B i)
     (hw : ∀ i, (fun t => (w t).coeff i)
         =ᵐ[MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d₂)] φ i) :
-    ∃ ψ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ,
+    ∃ ψ : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ,
       (∀ i, ContDiff ℝ (k : ℕ) (ψ i)) ∧
       (∀ (j : ℕ), j ≤ k → ∀ (τ : ℝ), 0 ≤ τ →
-        ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+        ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
           ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) d₂,
             tensorSobolevWeight (I := I) (M := M) i τ *
                 (iteratedDeriv j (ψ i) t) ^ 2 ≤ B i) ∧
       (∀ i, (fun t => (deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a (w t)).coeff i)
           =ᵐ[MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d₂)] ψ i) := by
   classical
-  have : Countable (TensorEigenIdx (I := I) (M := M) g₀ 0 2) :=
+  have : Countable (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) :=
     countable_tensorEigenIdx (I := I) (M := M)
       (g := g₀) (r := 0) (s := 2)
       (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
@@ -2482,7 +2482,7 @@ theorem deTurckSobolevNHa2_finiteOrder_jetSpectralMass_preserving
   set R₀ : ℝ := deTurckRealizabilityRadius (I := I) (M := M) g₀ a ha_super with hR₀_def
   have hR₀_pos : 0 < R₀ := deTurckRealizabilityRadius_pos (I := I) (M := M) g₀ a ha_super
   have hmass0 : ∀ (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+      ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) d₂,
           tensorSobolevWeight (I := I) (M := M) i σ * (φ i t) ^ 2 ≤ B i := by
     intro σ hσ
@@ -2621,16 +2621,16 @@ theorem deTurckForcing_finiteOrderSmoothDriver
           (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t)))
     (hspatial : ∀ σ : ℝ, ∃ Cσ : ℝ, ∀ t ∈ Set.Icc (0 : ℝ) T,
       Summable (fun i => tensorSobolevWeight (I := I) (M := M) i σ *
-          (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+          (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
             (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u) t) ^ 2) ∧
         ∑' i, tensorSobolevWeight (I := I) (M := M) i σ *
-            (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+            (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
               (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u) t) ^ 2 ≤ Cσ) :
     ∃ d : ℝ, 0 < d ∧ d ≤ T ∧
-      ∀ k : ℕ, ∃ f : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ,
+      ∀ k : ℕ, ∃ f : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ,
         (∀ i, ContDiff ℝ (k : ℕ) (f i)) ∧
         (∀ (j : ℕ), j ≤ k → ∀ (τ : ℝ), 0 ≤ τ →
-          ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+          ∃ B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
             ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) d,
               tensorSobolevWeight (I := I) (M := M) i τ *
                   (iteratedDeriv j (f i) t) ^ 2 ≤ B i) ∧
@@ -2642,17 +2642,17 @@ theorem deTurckForcing_finiteOrderSmoothDriver
       g₀ a ha_super hT gforce hspatial
   choose c hc_cont hc_ae using hs_cont
   have hae_d : ∀ i, c i =ᵐ[MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d)]
-      (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+      (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
         (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u)) := fun i =>
     MeasureTheory.ae_restrict_of_ae_restrict_of_subset (μ := MeasureTheory.volume)
       (Set.Icc_subset_Icc le_rfl hd_le) (hc_ae i)
   have hcont_pmc : ∀ i, ContinuousOn
-      (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+      (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
         (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u)) (Set.Icc (0 : ℝ) d) := fun i =>
-    (continuousOn_perModeConvolution_timeL2 (TensorEigenIdx.lambda (I := I) (M := M) i)
+    (continuousOn_perModeConvolution_timeL2 (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
       (timeModeCoeff (I := I) (M := M) gforce i) hT.le).mono (Set.Icc_subset_Icc le_rfl hd_le)
   have heqOn_d : ∀ i, Set.EqOn (c i)
-      (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+      (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
         (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u)) (Set.Icc (0 : ℝ) d) := fun i =>
     MeasureTheory.Measure.eqOn_Icc_of_ae_eq (MeasureTheory.volume : MeasureTheory.Measure ℝ)
       (ne_of_lt hd_pos) (hae_d i) (hc_cont i).continuousOn (hcont_pmc i)
@@ -2699,18 +2699,18 @@ theorem deTurckForcing_finiteOrderSmoothDriver
     have hw_coeff : ∀ i, (fun t => (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
           (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t).coeff i)
         =ᵐ[MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d)]
-          (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) (fk i)) := by
+          (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) (fk i)) := by
       intro i
       have hfk_tmc : (fun s => (timeModeCoeff (I := I) (M := M) gforce i) s)
           =ᵐ[MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d)] (fk i) :=
         (hgforce_tmc i).symm.trans (hfk_ae i)
-      have hbridge : (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+      have hbridge : (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
             (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u))
           =ᵐ[MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d)]
-            (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) (fk i)) := by
+            (perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) (fk i)) := by
         filter_upwards [MeasureTheory.ae_restrict_mem (μ := MeasureTheory.volume)
           (measurableSet_Icc (a := (0 : ℝ)) (b := d))] with t ht
-        exact perModeConvolution_timeL2_congr (T := d) (TensorEigenIdx.lambda (I := I) (M := M) i)
+        exact perModeConvolution_timeL2_congr (T := d) (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
           hfk_tmc ht
       exact (hcoeff_id i).trans hbridge
     obtain ⟨ψ, hψ_smooth, hψ_mass, hψ_ae⟩ :=
@@ -2719,7 +2719,7 @@ theorem deTurckForcing_finiteOrderSmoothDriver
         (fun t => maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
           (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t)
         hball (k + 1)
-        (fun i => perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) (fk i))
+        (fun i => perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) (fk i))
         hφ_cont hφ_mass hw_coeff
     exact ⟨ψ, hψ_smooth, hψ_mass, fun i => (hforce_coeff i).trans (hψ_ae i)⟩
 

@@ -207,7 +207,7 @@ theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain_wind
             Real.sqrt ((A.flow.base.metric t).inner y v v))
     {eps C1 C2 : ℝ}
     (hW : ∀ y ∈ U, q < A.flow.scalar T y →
-      ∃ W : SpatialCanonicalWitness (A.flow.base.metric T) eps C1 C2 y, W.capTubeHasNeckChart eps)
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness (A.flow.base.metric T) eps C1 C2 y, W.capTubeHasNeckChart eps)
     {K L : ℝ} (hK : 1 ≤ K) (hL : 3 ≤ L) {N : ℕ}
     (p : ℕ → (H.stage (Fin.last H.eventCount)).Carrier) (hp0 : p 0 = x.val)
     (hpR : ∀ k < N, A.flow.scalar T (p k) ≤ (K + 1) * L * A.flow.scalar T x.val)

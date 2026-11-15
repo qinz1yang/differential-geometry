@@ -21,7 +21,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [T2Space M] (T : TubeSystem M)
 
 theorem isClopen_preimage_of_capCore_outward_collar
-    {K : Set M} (cap : CapCore K)
+    {K : Set M} (cap : Geometry.Neck.CapCore K)
     (b : T.Boundary) (hdisj : Disjoint K (T.removedBand b.1))
     (e : OpenPartialHomeomorph (Sphere 2 × ℝ) M)
     {r : ℝ} (hr : 0 < r) (hsource : univ ×ˢ Ioo (-r) r ⊆ e.source)
@@ -42,7 +42,7 @@ theorem isClopen_preimage_of_capCore_outward_collar
   · exact hycore (mem_iUnion.mpr ⟨b.1,hpos z t ht⟩)
 
 theorem connectedComponent_eq_preimage_of_capCore_outward_collar
-    {K : Set M} (cap : CapCore K) (hcore : K ⊆ T.core)
+    {K : Set M} (cap : Geometry.Neck.CapCore K) (hcore : K ⊆ T.core)
     (b : T.Boundary) (e : OpenPartialHomeomorph (Sphere 2 × ℝ) M)
     {r : ℝ} (hr : 0 < r) (hsource : univ ×ˢ Ioo (-r) r ⊆ e.source)
     (hfront : frontier K = range (T.boundarySphere b))
@@ -76,10 +76,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] (T : TubeSystem M)
 
 theorem connectedComponent_eq_preimage_of_capCore_of_spatialNeck
-    {K : Set M} (cap : CapCore K) (hcore : K ⊆ T.core)
+    {K : Set M} (cap : Geometry.Neck.CapCore K) (hcore : K ⊆ T.core)
     (b : T.Boundary) (hfront : frontier K = range (T.boundarySphere b))
     {g : SmoothRiemannianMetric ThreeModel M} {eps : ℝ} {p : M}
-    (nk : SpatialNeck g eps p)
+    (nk : Geometry.Neck.SpatialNeck g eps p)
     (hmap : ∀ q : TubeDomain, q.2.val ∈ Icc (-1 : ℝ) 1 →
       T.tube b.1 q = nk.map (q.1, q.2.val))
     (x : T.core) (hx : x.val ∈ K) :
@@ -207,7 +207,7 @@ private theorem exists_openPartialHomeomorph_tube_interior (a : T.Index)
 
 omit [IsManifold ThreeModel ∞ M] in
 theorem isClopen_preimage_of_capCore_of_boundarySphere
-    [T2Space M] {K : Set M} (cap : CapCore K)
+    [T2Space M] {K : Set M} (cap : Geometry.Neck.CapCore K)
     (b : T.Boundary) (hdisj : Disjoint K (T.removedBand b.1)) (hfront : frontier K = range (T.boundarySphere b))
     (hs : IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube b.1))
     : IsClopen ((Subtype.val : T.core → M) ⁻¹' K) := by
@@ -253,7 +253,7 @@ theorem isClopen_preimage_of_capCore_of_boundarySphere
 
 omit [IsManifold ThreeModel ∞ M] in
 theorem connectedComponent_eq_preimage_of_capCore_of_boundarySphere
-    [T2Space M] {K : Set M} (cap : CapCore K) (hcore : K ⊆ T.core)
+    [T2Space M] {K : Set M} (cap : Geometry.Neck.CapCore K) (hcore : K ⊆ T.core)
     (b : T.Boundary) (hfront : frontier K = range (T.boundarySphere b))
     (hs : IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube b.1))
     (x : T.core) (hx : x.val ∈ K) :
@@ -269,7 +269,7 @@ theorem connectedComponent_eq_preimage_of_capCore_of_boundarySphere
 
 omit [IsManifold ThreeModel ∞ M] in
 theorem connectedComponent_subset_preimage_of_capCore_of_boundarySphere
-    [T2Space M] {K : Set M} (cap : CapCore K)
+    [T2Space M] {K : Set M} (cap : Geometry.Neck.CapCore K)
     (b : T.Boundary) (hdisj : Disjoint K (T.removedBand b.1))
     (hfront : frontier K = range (T.boundarySphere b))
     (hs : IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube b.1))

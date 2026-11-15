@@ -18,25 +18,25 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem isEmpty_strongNeck_of_inv_eleven_le {D : RealTimeInterval}
-    {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps : ℝ} {x : M} {t : ℝ}
+    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps : ℝ} {x : M} {t : ℝ}
     (h : 1 / 11 ≤ eps) : IsEmpty (StrongNeck S eps x t) :=
   ⟨fun neck => absurd neck.eps_small (not_lt.mpr h)⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem isEmpty_strongNeck_two_mul_of_inv_twentytwo_le {D : RealTimeInterval}
-    {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {alpha : ℝ} {x : M} {t : ℝ}
+    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {alpha : ℝ} {x : M} {t : ℝ}
     (h : 1 / 22 ≤ alpha) : IsEmpty (StrongNeck S (2 * alpha) x t) :=
   isEmpty_strongNeck_of_inv_eleven_le (by linarith)
 
 theorem localCap_tube_metricDistance_lt_two_mul_radiusUpper {D : RealTimeInterval}
-    {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps C1 C2 : ℝ} {x : M} {t : ℝ}
+    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps C1 C2 : ℝ} {x : M} {t : ℝ}
     (W : CanonicalWitness S eps C1 C2 x t) (cap : LocalCap S eps x t W.domain.carrier)
     {v : M} (hv : v ∈ cap.tube) :
-    metricDistance (S.base.metric t) x v < 2 * (C1 / Real.sqrt (S.scalar t x)) := by
+    Geometry.Metric.metricDistance (S.base.metric t) x v < 2 * (C1 / Real.sqrt (S.scalar t x)) := by
   have hQ : 0 < S.scalar t x := W.Q_pos
   have hrpos : 0 < W.radius :=
     lt_of_lt_of_le (inv_pos.mpr (Real.sqrt_pos.mpr hQ)) W.radius_lower
@@ -54,10 +54,10 @@ theorem localCap_tube_metricDistance_lt_two_mul_radiusUpper {D : RealTimeInterva
   exact hreal.trans_le hupper
 
 theorem localCap_tube_depth_lt_two_mul_comparisonConstant {D : RealTimeInterval}
-    {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps C1 C2 : ℝ} {x : M} {t : ℝ}
+    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps C1 C2 : ℝ} {x : M} {t : ℝ}
     (W : CanonicalWitness S eps C1 C2 x t) (cap : LocalCap S eps x t W.domain.carrier)
     {H : ℝ} (hdepth : ∀ y ∈ cap.tube,
-      H / Real.sqrt (S.scalar t x) ≤ metricDistance (S.base.metric t) x y)
+      H / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x y)
     {v : M} (hv : v ∈ cap.tube) : H < 2 * C1 := by
   have hsqrt : 0 < Real.sqrt (S.scalar t x) := Real.sqrt_pos.mpr W.Q_pos
   have h1 : H / Real.sqrt (S.scalar t x) < 2 * (C1 / Real.sqrt (S.scalar t x)) :=

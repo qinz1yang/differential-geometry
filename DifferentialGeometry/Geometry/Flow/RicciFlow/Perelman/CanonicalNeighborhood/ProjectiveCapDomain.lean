@@ -26,7 +26,7 @@ universe u
 
 theorem exists_compact_domain_diagonal_slab_with_cap_core
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ M)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ M)
     {L : ℝ} (hL : 0 < L) :
     ∃ K : CompactDomain M,
       K.carrier = d '' (Geometry.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) ∧
@@ -69,7 +69,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 theorem exists_compact_domain_diagonal_slab_with_cap_core_around_point
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ M)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ M)
     {L : ℝ} (hL : 0 < L) (p : Cylinder) (hp : |p.2| < L) :
     ∃ K : CompactDomain M,
       K.carrier = d '' (Geometry.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) ∧
@@ -103,10 +103,10 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 theorem exists_compact_domain_diagonal_slab_with_cap_core_and_collar
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ M)
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ M)
     (p : Cylinder) {L R : ℝ} (hp : |p.2| < L) (hLR : L < R) :
     let U := d '' (Geometry.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-R) R))
-    ∃ (K : CompactDomain M) (tube : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
+    ∃ (K : CompactDomain M) (tube : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞),
       K.carrier = d '' (Geometry.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) ∧
       Nonempty (CapCore K.carrier) ∧
       d (Geometry.cylinderDiagonalQuotientMap p) ∈ interior K.carrier ∧

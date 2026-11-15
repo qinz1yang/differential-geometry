@@ -18,8 +18,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
   {eps epsc C1 C2 t : ℝ} {x y : M}
   {F H : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [TopologicalSpace H] {J : ModelWithCorners ℝ F H} [J.Boundaryless]
@@ -32,7 +32,7 @@ theorem CanonicalWitness.exists_localNeck_of_product_chart
     (hy : y ∈ connectedComponent x) (hscalar : C2 * S.scalar t y < S.scalar t x)
     (hprod : SmoothRiemannianMetric J N) (hdim : Module.finrank ℝ F = 2)
     (O : TopologicalSpace.Opens (N × ℝ)) (V : TopologicalSpace.Opens M)
-    (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), ThreeSpaceModel⟯ V)
+    (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), Topology.Manifold.ThreeSpaceModel⟯ V)
     (hcapture : W.domain.carrier ⊆ V)
     {eta : ℝ} (heta : eta ≤ 1 / 4) (hsmall : 720 * eta < (C2⁻¹ * S.scalar t x) / 16)
     (hclose : ∀ z : V, ∀ a : ℕ, a ≤ 2 →
@@ -77,7 +77,7 @@ theorem CanonicalWitness.scalar_derivWithin_pos_of_product_chart
     (hy : y ∈ connectedComponent x) (hscalar : C2 * S.scalar t y < S.scalar t x)
     (hprod : SmoothRiemannianMetric J N) (hdim : Module.finrank ℝ F = 2)
     (O : TopologicalSpace.Opens (N × ℝ)) (V : TopologicalSpace.Opens M)
-    (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), ThreeSpaceModel⟯ V)
+    (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), Topology.Manifold.ThreeSpaceModel⟯ V)
     (hcapture : W.domain.carrier ⊆ V)
     {eta : ℝ} (heta : eta ≤ 1 / 4) (hsmall : 720 * eta < (C2⁻¹ * S.scalar t x) / 16)
     (hclose : ∀ z : V, ∀ a : ℕ, a ≤ 2 →

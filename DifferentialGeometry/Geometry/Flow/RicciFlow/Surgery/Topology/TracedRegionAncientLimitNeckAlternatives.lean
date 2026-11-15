@@ -38,7 +38,7 @@ theorem exists_neckAlternatives_of_survivor_maps :
             (localPullMetric (H.stageMetric j.val ((t : ℝ) + s / R)) (f j) (hf j))) →
       (∀ v : Icc (0 : ℝ) H.horizon, (v : ℝ) < t₀ → H.time (H.activeStage v) < v →
         ∀ p : (H.stageAt v).Carrier, qs < metricScalarAt (H.stageMetric (H.activeStage v) v) p →
-          ∃ Wt : SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) eps C1 C2 p,
+          ∃ Wt : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) eps C1 C2 p,
             Wt.capTubeHasNeckChart eps) →
       ∀ {s : ℝ}, s ∈ Icc (-θ) 0 → (t : ℝ) + s / R < t₀ →
       (∀ hv : (t : ℝ) + s / R ∈ Icc (0 : ℝ) H.horizon,
@@ -49,8 +49,8 @@ theorem exists_neckAlternatives_of_survivor_maps :
       qW < metricScalarAt (h s) z →
       L * (max (2 * |C1|) C2 + (D + 2 * eps⁻¹) * Real.sqrt (max (2 * |C1|) C2)) <
         Real.sqrt (metricScalarAt (h s) z) →
-      Nonempty (SpatialNeck (h s) eps z) ∨
-        (∃ w : W, Nonempty (SpatialNeck (h s) eps w) ∧
+      Nonempty (Geometry.Neck.SpatialNeck (h s) eps z) ∨
+        (∃ w : W, Nonempty (Geometry.Neck.SpatialNeck (h s) eps w) ∧
           metricScalarAt (h s) z ≤ max (2 * |C1|) C2 * metricScalarAt (h s) w ∧
           metricScalarAt (h s) w ≤ max (2 * |C1|) C2 * metricScalarAt (h s) z ∧
           riemannianEDistOf (h s) z w <
@@ -83,7 +83,7 @@ theorem exists_neckAlternatives_of_survivor_maps :
     rw [hsc, metricScalarAt_scaleMetric, ← mul_assoc, mul_inv_cancel₀ hR.ne', one_mul] at h1
     exact hqs.trans_lt h1
   obtain ⟨Wt, hWt⟩ := hwit v hst₀ hreg' (f j z) hqz
-  have halt := neckAlternatives_of_spatialCanonicalWitness (Wt.scaleMetric R hR)
+  have halt := Geometry.Neck.neckAlternatives_of_spatialCanonicalWitness (Wt.scaleMetric R hR)
     (hWt.scaleMetric (c := R) (hc := hR))
   have hC : 1 ≤ max (2 * |C1|) C2 := Wt.one_le_comparison_constant.trans (le_max_right _ _)
   have hQ : 0 < metricScalarAt (scaleMetric R hR (H.stageMetric j.val v)) (f j z) :=

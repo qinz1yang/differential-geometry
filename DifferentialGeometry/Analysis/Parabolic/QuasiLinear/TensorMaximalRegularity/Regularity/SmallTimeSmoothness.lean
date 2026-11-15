@@ -31,9 +31,9 @@ variable {g : SmoothRiemannianMetric I M} {r s : ℕ}
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorHs_smallTime_norm_le_of_perModeConvolution
     (a : ℝ) {T : ℝ} (hT : 0 < T)
-    (c : TensorEigenIdx (I := I) (M := M) g r s → ℝ → ℝ)
+    (c : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ → ℝ)
     (hc_cont : ∀ i, Continuous (c i))
-    {B : TensorEigenIdx (I := I) (M := M) g r s → ℝ} (hB_sum : Summable B)
+    {B : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ} (hB_sum : Summable B)
     (hB_le : ∀ i, ∀ s ∈ Set.Icc (0 : ℝ) T,
       tensorSobolevWeight (I := I) (M := M) i (a + 2) * (c i s) ^ 2 ≤ B i)
     {R₀ : ℝ} (hR₀ : 0 < R₀) :
@@ -41,7 +41,7 @@ theorem tensorHs_smallTime_norm_le_of_perModeConvolution
       ∀ t ∈ Set.Icc (0 : ℝ) d₂,
         ∀ W : TensorHs (I := I) (M := M) g r s (a + 2),
           (∀ i, W.coeff i =
-            perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) (c i) t) →
+            perModeConvolution (TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) (c i) t) →
           ‖W‖ ≤ R₀ := by
   classical
   have hB_nonneg : ∀ i, 0 ≤ B i := by
@@ -65,7 +65,7 @@ theorem tensorHs_smallTime_norm_le_of_perModeConvolution
       tensorSobolevWeight (I := I) (M := M) i (a + 2) * (W.coeff i) ^ 2 ≤ t * (T * B i) := by
     intro i
     rw [hWcoeff i]
-    set lam := TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
+    set lam := TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
     have hlam_nonneg : 0 ≤ lam := tensor_lambda_nonneg (I := I) (M := M) i
     have hwt_nonneg : 0 ≤ tensorSobolevWeight (I := I) (M := M) i (a + 2) :=
       tensorSobolevWeight_nonneg (I := I) (M := M) i (a + 2)

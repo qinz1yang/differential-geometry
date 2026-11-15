@@ -49,7 +49,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -59,7 +58,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
 
 omit [SigmaCompactSpace N] in
 theorem tensor_metric_cov_norm_le (g : SmoothRiemannianMetric I N) (a : ℕ) (y : N) :
@@ -71,14 +70,14 @@ theorem tensor_metric_cov_norm_le (g : SmoothRiemannianMetric I N) (a : ℕ) (y 
   | succ a => rw [covNorm_self_succ]; exact Real.sqrt_nonneg _
 
 def _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.staticRescale
-    {h : ℝ → SmoothRiemannianMetric I N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
+    {h : ℝ → SmoothRiemannianMetric I N} {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
     {F : N → M} {U : Set N} {J : Set ℝ} {order : ℕ} {eps delta : ℝ}
-    (C : MetricComparisonOn h g F U J order eps) {t : ℝ} (ht : t ∈ J)
+    (C : Comparison.MetricComparisonOn h g F U J order eps) {t : ℝ} (ht : t ∈ J)
     (q c : ℝ) (hq : 0 < q) (hc : 0 < c) (hdelta : 0 ≤ delta)
     (hweight : ∀ a ≤ order,
       Real.sqrt (q⁻¹ ^ (a + 2)) * c * eps +
         |c / q - 1| * Real.sqrt (Module.finrank ℝ E : ℝ) ≤ delta) :
-    MetricComparisonOn (fun _ => scaleMetric q hq (h t))
+    Comparison.MetricComparisonOn (fun _ => scaleMetric q hq (h t))
       (fun _ => scaleMetric c hc (g t)) F U {0} order delta := by
   let A := c • C.jet 0 t + (c / q - 1) • metricTensorField (scaleMetric q hq (h t))
   have hA (y : N) (v : Fin 2 → TangentSpace I y) :
@@ -146,7 +145,6 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Metric.Comparison
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.CheegerGromovCompactness
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -156,10 +154,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space N] [SigmaCompactSpace N]
   {M : Type*} [TopologicalSpace M]
   [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
 
 def MetricComparisonOn.staticRescaleOfOneLe
-    {h : ℝ → SmoothRiemannianMetric I N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
+    {h : ℝ → SmoothRiemannianMetric I N} {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
     {F : N → M} {U : Set N} {J : Set ℝ} {order : ℕ} {eps eta delta : ℝ}
     (C : MetricComparisonOn h g F U J order eps) {t : ℝ} (ht : t ∈ J)
     (q c : ℝ) (hq : 1 ≤ q) (hc : 0 < c) (heps : 0 ≤ eps)

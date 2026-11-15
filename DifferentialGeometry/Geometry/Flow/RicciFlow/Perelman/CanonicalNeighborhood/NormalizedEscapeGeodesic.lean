@@ -26,15 +26,15 @@ theorem exists_high_curvature_geodesic_tail {kappa : ℝ} (hkappa : 0 < kappa) :
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in atTop,
             ∀ y : (X.term i).M, 12 < (X.term i).S.scalar 0 y →
-              let L := metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y
+              let L := Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y
               ∃ (γ : ℝ → (X.term i).M) (s : ℝ), s ∈ Ico 0 L ∧
                 γ 0 = (X.term i).basepoint ∧ γ L = y ∧
-                ContMDiff 𝓘(ℝ, ℝ) ThreeSpaceModel ∞ γ ∧
+                ContMDiff 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel ∞ γ ∧
                 (∀ t, IsGeodesicAt ((X.term i).S.base.metric 0) γ t) ∧
                 (∀ t, ((X.term i).S.base.metric 0).inner (γ t)
-                  (mfderiv 𝓘(ℝ, ℝ) ThreeSpaceModel γ t 1) (mfderiv 𝓘(ℝ, ℝ) ThreeSpaceModel γ t 1) = 1) ∧
+                  (mfderiv 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel γ t 1) (mfderiv 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel γ t 1) = 1) ∧
                 (∀ t ∈ Icc 0 L, ∀ v ∈ Icc 0 L,
-                  metricDistance ((X.term i).S.base.metric 0) (γ t) (γ v) = |t - v|) ∧
+                  Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (γ t) (γ v) = |t - v|) ∧
                 (X.term i).S.scalar 0 (γ s) = 2 ∧
                 (∀ t ∈ Ioc s L, 2 < (X.term i).S.scalar 0 (γ t)) ∧ c < L - s := by
   obtain ⟨epsStar, c, C, hepsStar, hc, _, hprop⟩ := canonical_neighborhood_local_propagation hkappa
@@ -43,7 +43,7 @@ theorem exists_high_curvature_geodesic_tail {kappa : ℝ} (hkappa : 0 < kappa) :
   filter_upwards [hprop eps heps hle sigma hsigma Phi hPhi X] with i hi
   intro y hy
   let _ : ConnectedSpace (X.term i).M := X.connected i
-  let L := metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y
+  let L := Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y
   have hzero : (0 : ℝ) ∈ (X.interval i).carrier := by
     rw [X.carrier_eq i]
     exact ⟨by linarith [X.depth_pos i], le_rfl⟩
@@ -57,17 +57,17 @@ theorem exists_high_curvature_geodesic_tail {kappa : ℝ} (hkappa : 0 < kappa) :
       ((X.term i).S.base.metric 0) ⟨X.complete i 0 hzero⟩ (X.term i).basepoint y hpq
   change γ L = y at hend
   change ∀ t ∈ Icc 0 L, ∀ v ∈ Icc 0 L,
-    metricDistance ((X.term i).S.base.metric 0) (γ t) (γ v) = |t - v| at hdist
+    Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (γ t) (γ v) = |t - v| at hdist
   have hL : 0 ≤ L := ENNReal.toReal_nonneg
   have hcont : Continuous (fun t => (X.term i).S.scalar 0 (γ t)) :=
-    (metricScalar_smooth (I := ThreeSpaceModel) ((X.term i).S.base.metric 0)).continuous.comp hsmooth.continuous
+    (metricScalar_smooth (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0)).continuous.comp hsmooth.continuous
   obtain ⟨s, hs, hscalar, htail⟩ := hcont.continuousOn.exists_eq_and_forall_gt hL
     (show (X.term i).S.scalar 0 (γ 0) ≤ 2 by rw [hstart, X.base_one]; norm_num)
     (show 2 < (X.term i).S.scalar 0 (γ L) by rw [hend]; linarith)
   refine ⟨γ, s, hs, hstart, hend, hsmooth, hgeo, hunit, hdist, hscalar, htail, ?_⟩
   by_contra h
   change ¬ c / Real.sqrt 3 < L - s at h
-  have hnear : metricDistance ((X.term i).S.base.metric 0) (γ s) y ≤ c / Real.sqrt 3 := by
+  have hnear : Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (γ s) y ≤ c / Real.sqrt 3 := by
     rw [← hend, hdist s ⟨hs.1, hs.2.le⟩ L ⟨hL, le_rfl⟩,
       abs_of_nonpos (sub_nonpos.mpr hs.2.le)]
     linarith [le_of_not_gt h]

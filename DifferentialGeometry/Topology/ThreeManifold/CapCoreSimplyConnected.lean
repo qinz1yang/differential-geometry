@@ -26,7 +26,7 @@ open DifferentialGeometry.Topology
 
 variable {Z : Type*} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z] [IsManifold ThreeSpaceModel ∞ Z]
 
-private theorem ProjectivePresentation.nonempty_realProjectiveThree_homeomorph
+private theorem _root_.DifferentialGeometry.Geometry.Neck.ProjectivePresentation.nonempty_realProjectiveThree_homeomorph
     (pr : ProjectivePresentation Z) : Nonempty (RealProjectiveThreeSpace ≃ₜ Z) := by
   have hloc : IsLocalDiffeomorph (𝓡 3) ThreeSpaceModel ∞ pr.quotient := by
     intro x

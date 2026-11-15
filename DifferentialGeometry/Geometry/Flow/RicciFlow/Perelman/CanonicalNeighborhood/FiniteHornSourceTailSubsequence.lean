@@ -28,7 +28,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_positive_tail_length_subsequence
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} Topology.Manifold.ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -36,7 +36,7 @@ theorem exists_positive_tail_length_subsequence
           ∃ (phi : ℕ → ℕ) (ell : ℝ)
             (gamma : ∀ i, ℝ → (X.term (phi i)).M) (a : ℕ → ℝ),
             StrictMono phi ∧ 1 / Real.sqrt 2 ≤ ell ∧ ell ≤ hX.radius ∧ 0 < ell ∧
-            let L := fun i => metricDistance ((X.term (phi i)).S.base.metric 0)
+            let L := fun i => Geometry.Metric.metricDistance ((X.term (phi i)).S.base.metric 0)
               (X.term (phi i)).basepoint (hX.points (phi i))
             Tendsto L atTop (𝓝 hX.radius) ∧
             Tendsto (fun i => L i - a i) atTop (𝓝 ell) ∧
@@ -45,7 +45,7 @@ theorem exists_positive_tail_length_subsequence
               gamma i 0 = (X.term (phi i)).basepoint ∧ gamma i (L i) = hX.points (phi i) ∧
               ContinuousOn (gamma i) (Icc 0 (L i)) ∧
               (∀ s ∈ Icc 0 (L i), ∀ t ∈ Icc 0 (L i),
-                metricDistance ((X.term (phi i)).S.base.metric 0) (gamma i s) (gamma i t) =
+                Geometry.Metric.metricDistance ((X.term (phi i)).S.base.metric 0) (gamma i s) (gamma i t) =
                   |s - t|) ∧
               (X.term (phi i)).S.scalar 0 (gamma i (a i)) = 2 ∧
               (∀ s ∈ Icc (a i) (L i), 2 ≤ (X.term (phi i)).S.scalar 0 (gamma i s)) ∧
@@ -54,7 +54,7 @@ theorem exists_positive_tail_length_subsequence
     exists_source_tail_endpoint_distance_lower hmod
   refine ⟨epsStar, hepsStar, ?_⟩
   intro eps heps hsmall sigma hsigma Phi hPhi X hX
-  let L : ℕ → ℝ := fun i => metricDistance ((X.term i).S.base.metric 0)
+  let L : ℕ → ℝ := fun i => Geometry.Metric.metricDistance ((X.term i).S.base.metric 0)
     (X.term i).basepoint (hX.points i)
   have hcurv := hX.curvature_limit.eventually_gt_atTop (max 2 (2 * D))
   have hupper : ∀ᶠ i in atTop, L i < hX.radius + 1 :=
@@ -65,7 +65,7 @@ theorem exists_positive_tail_length_subsequence
       gamma 0 = (X.term (i + N)).basepoint ∧ gamma (L (i + N)) = hX.points (i + N) ∧
       ContinuousOn gamma (Icc 0 (L (i + N))) ∧
       (∀ s ∈ Icc 0 (L (i + N)), ∀ t ∈ Icc 0 (L (i + N)),
-        metricDistance ((X.term (i + N)).S.base.metric 0) (gamma s) (gamma t) = |s - t|) ∧
+        Geometry.Metric.metricDistance ((X.term (i + N)).S.base.metric 0) (gamma s) (gamma t) = |s - t|) ∧
       (X.term (i + N)).S.scalar 0 (gamma a) = 2 ∧
       (∀ s ∈ Icc a (L (i + N)), 2 ≤ (X.term (i + N)).S.scalar 0 (gamma s)) ∧
       1 / Real.sqrt 2 < L (i + N) - a := by

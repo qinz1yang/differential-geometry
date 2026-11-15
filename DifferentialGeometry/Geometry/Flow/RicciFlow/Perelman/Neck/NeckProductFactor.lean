@@ -41,7 +41,7 @@ private theorem nonempty_diffeomorph_sphere_of_pointed_product_limit_of_scalar_l
     (hemetric : Diffeomorph.pullbackMetricCross L.metric e = h.prod (euclideanMetric (E := ℝ)))
     (z : L.M) {q : ℝ} (hq : 0 < q)
     (hneck : ∀ᶠ k in atTop, ∃ eps : ℝ, eps ≤ 1 / 1000 ∧
-      Nonempty (SpatialNeck (X.obj (subseq k)).metric eps (Phi.map k z)))
+      Nonempty (Geometry.Neck.SpatialNeck (X.obj (subseq k)).metric eps (Phi.map k z)))
     (hscalar : ∀ᶠ k in atTop, q ≤ metricScalarAt (X.obj (subseq k)).metric (Phi.map k z)) :
     Nonempty (N ≃ₘ⟮J, (𝓡 2)⟯ Sphere 2) := by
   let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
@@ -147,7 +147,7 @@ theorem nonempty_diffeomorph_sphere_of_pointed_product_limit_of_spatialNecks
     (hemetric : Diffeomorph.pullbackMetricCross L.metric e = h.prod (euclideanMetric (E := ℝ)))
     (z : L.M) (hz : 0 < metricScalarAt L.metric z)
     (hneck : ∀ᶠ k in atTop, ∃ eps : ℝ, eps ≤ 1 / 1000 ∧
-      Nonempty (SpatialNeck (X.obj (subseq k)).metric eps (Phi.map k z))) :
+      Nonempty (Geometry.Neck.SpatialNeck (X.obj (subseq k)).metric eps (Phi.map k z))) :
     Nonempty (N ≃ₘ⟮J, (𝓡 2)⟯ Sphere 2) := by
   have hscalar : ∀ᶠ k in atTop,
       metricScalarAt L.metric z / 2 ≤ metricScalarAt (X.obj (subseq k)).metric (Phi.map k z) :=

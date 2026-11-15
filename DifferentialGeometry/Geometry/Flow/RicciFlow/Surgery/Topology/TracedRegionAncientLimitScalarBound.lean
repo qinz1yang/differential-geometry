@@ -25,8 +25,10 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology (ObservedHistory.scaleMetri
 
 namespace ObservedHistory
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness SpatialNeck
+open Perelman.CanonicalNeighborhood.FiniteHorn (
   exists_scalar_bound_of_ancient_pointed_flow_limit_of_approximants_of_time_lipschitz)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Neck (SpatialNeck)
 
 universe u
 
@@ -106,7 +108,7 @@ theorem exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before 
     (∀ n (v : Icc (0 : ℝ) (H n).horizon), (v : ℝ) < t₀ n →
       (H n).time ((H n).activeStage v) < v → ∀ p : ((H n).stageAt v).Carrier,
         qs n < metricScalarAt ((H n).stageMetric ((H n).activeStage v) v) p →
-        ∃ Wt : SpatialCanonicalWitness ((H n).stageMetric ((H n).activeStage v) v) eps C1 C2 p,
+        ∃ Wt : Geometry.Neck.SpatialCanonicalWitness ((H n).stageMetric ((H n).activeStage v) v) eps C1 C2 p,
           Wt.capTubeHasNeckChart eps) →
     (∀ n (v : Icc (0 : ℝ) (H n).horizon), (v : ℝ) < t₀ n →
       (H n).time ((H n).activeStage v) < v → ∀ p : ((H n).stageAt v).Carrier,
@@ -273,8 +275,8 @@ theorem exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before 
       ∀ z : W k n, (z : (X.obj n).M) ∈
         riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint ((k + 1 : ℕ) : ℝ) →
       qW < metricScalarAt (h k n s) z →
-      Nonempty (SpatialNeck (h k n s) eps z) ∨
-        (∃ w : W k n, Nonempty (SpatialNeck (h k n s) eps w) ∧
+      Nonempty (Geometry.Neck.SpatialNeck (h k n s) eps z) ∨
+        (∃ w : W k n, Nonempty (Geometry.Neck.SpatialNeck (h k n s) eps w) ∧
           metricScalarAt (h k n s) z ≤ C * metricScalarAt (h k n s) w ∧
           metricScalarAt (h k n s) w ≤ C * metricScalarAt (h k n s) z ∧
           riemannianEDistOf (h k n s) z w <

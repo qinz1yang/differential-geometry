@@ -31,10 +31,10 @@ theorem eventually_neck_alternative_of_mem_hornHalfRange :
     ∀ {epsCan eps C1 C2 : ℝ}, 0 < eps → eps ≤ eta →
       4 * C2 * (Λ * (P.coreRadius ^ 2)⁻¹) < metricScalarAt D.terminal.metric x →
       ∀ᶠ t in 𝓝[<] D.endTime,
-        ∀ W : SpatialCanonicalWitness (D.slab.flow.base.metric t) epsCan C1 C2 x.val,
+        ∀ W : Geometry.Neck.SpatialCanonicalWitness (D.slab.flow.base.metric t) epsCan C1 C2 x.val,
           W.capTubeHasNeckChart eps →
-            ∃ neck : SpatialLocalNeck (D.slab.flow.base.metric t) epsCan x.val W.domain.carrier,
-              W.alternative = SpatialCanonicalAlternative.neck neck := by
+            ∃ neck : Geometry.Neck.SpatialLocalNeck (D.slab.flow.base.metric t) epsCan x.val W.domain.carrier,
+              W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck neck := by
   obtain ⟨eta₁, heta₁, hT1⟩ := false_of_terminal_capSide.{u}
   set α : ℝ := min (eta₁ / 2) (1 / 20) with hαdef
   have hα : 0 < α := lt_min (by linarith) (by norm_num)
@@ -93,10 +93,10 @@ theorem eventually_neck_alternative_of_mem_hornHalfRange :
   rw [Filter.not_eventually] at hnot
   obtain ⟨τ, hτ, hfreq⟩ := Filter.frequently_iff_seq_frequently.mp hnot
   obtain ⟨φ, hφ, hφP⟩ := extraction_of_frequently_atTop hfreq
-  have hbad : ∀ n, ∃ W : SpatialCanonicalWitness (D.slab.flow.base.metric (τ (φ n))) epsCan C1 C2
+  have hbad : ∀ n, ∃ W : Geometry.Neck.SpatialCanonicalWitness (D.slab.flow.base.metric (τ (φ n))) epsCan C1 C2
       x.val, W.capTubeHasNeckChart eps ∧
-        ∀ neck : SpatialLocalNeck (D.slab.flow.base.metric (τ (φ n))) epsCan x.val
-          W.domain.carrier, W.alternative ≠ SpatialCanonicalAlternative.neck neck := by
+        ∀ neck : Geometry.Neck.SpatialLocalNeck (D.slab.flow.base.metric (τ (φ n))) epsCan x.val
+          W.domain.carrier, W.alternative ≠ Geometry.Neck.SpatialCanonicalAlternative.neck neck := by
     intro n
     have h := hφP n
     push Not at h
@@ -111,10 +111,10 @@ theorem eventually_neck_alternative_of_mem_hornHalfRange :
   have hτφ : Tendsto (fun n => τ (φ n)) atTop (𝓝[<] D.endTime) := hτ.comp hφ.tendsto_atTop
   have hnc := hτφ.eventually
     (D.terminal.eventually_spatial_neck_or_cap (eps := epsCan) (C1 := C1) x b hbcomp hbR)
-  have hcapev : ∀ᶠ n in atTop, ∃ W : SpatialCanonicalWitness (D.slab.flow.base.metric (τ (φ n)))
+  have hcapev : ∀ᶠ n in atTop, ∃ W : Geometry.Neck.SpatialCanonicalWitness (D.slab.flow.base.metric (τ (φ n)))
       epsCan C1 C2 x.val, W.capTubeHasNeckChart eps ∧
-        ∃ cap : SpatialLocalCap (D.slab.flow.base.metric (τ (φ n))) epsCan x.val W.domain.carrier,
-          ∃ depth, W.alternative = SpatialCanonicalAlternative.cap cap depth := by
+        ∃ cap : Geometry.Neck.SpatialLocalCap (D.slab.flow.base.metric (τ (φ n))) epsCan x.val W.domain.carrier,
+          ∃ depth, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.cap cap depth := by
     filter_upwards [hnc] with n hn
     obtain ⟨W, hW, hne⟩ := hbad n
     refine ⟨W, hW, (hn W).resolve_left ?_⟩

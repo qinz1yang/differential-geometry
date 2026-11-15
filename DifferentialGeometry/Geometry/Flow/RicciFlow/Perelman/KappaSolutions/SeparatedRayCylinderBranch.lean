@@ -30,45 +30,45 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_trivial_shrinkingCylinderCover_of_rays_comparisonAngle_lower
-    (P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
+    (P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hP : IsAncientKappaSolution kappa P) (hbase : PointedFlowScalarAtBase P 1)
     (o : TangentOrientationSection P.M) (a b : ℝ≥0 → P.M)
-    (ha : ∀ s t, metricDistance (P.S.base.metric 0) (a s) (a t) = dist s t)
-    (hb : ∀ s t, metricDistance (P.S.base.metric 0) (b s) (b t) = dist s t)
+    (ha : ∀ s t, Metric.metricDistance (P.S.base.metric 0) (a s) (a t) = dist s t)
+    (hb : ∀ s t, Metric.metricDistance (P.S.base.metric 0) (b s) (b t) = dist s t)
     (ha0 : a 0 = P.basepoint) (hb0 : b 0 = P.basepoint)
     {theta : ℝ} (htheta : 0 < theta)
     (hangle : ∀ᶠ r : ℝ≥0 in atTop, theta ≤ comparisonAngle r r
-      (metricDistance (P.S.base.metric 0) (a r) (b r))) :
+      (Metric.metricDistance (P.S.base.metric 0) (a r) (b r))) :
     ∃ C : ShrinkingCylinderCover P, C.TrivialModel := by
   classical
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   let _ : ConnectedSpace P.M := hP.connected
   let g := P.S.base.metric 0
-  let _ : TopologicalSpace.MetrizableSpace P.M := Manifold.metrizableSpace ThreeSpaceModel P.M
+  let _ : TopologicalSpace.MetrizableSpace P.M := Manifold.metrizableSpace Topology.Manifold.ThreeSpaceModel P.M
   let _ : T3Space P.M := inferInstance
-  let _ : RiemannianBundle (fun z : P.M => TangentSpace ThreeSpaceModel z) := ⟨g.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle ThreeSpace (fun z : P.M => TangentSpace ThreeSpaceModel z) :=
+  let _ : RiemannianBundle (fun z : P.M => TangentSpace Topology.Manifold.ThreeSpaceModel z) := ⟨g.toRiemannianMetric⟩
+  let _ : IsContinuousRiemannianBundle ThreeSpace (fun z : P.M => TangentSpace Topology.Manifold.ThreeSpaceModel z) :=
     ⟨⟨g.inner, g.contMDiff.continuous, by intro z v w; rfl⟩⟩
-  let _ : EMetricSpace P.M := EMetricSpace.ofRiemannianMetric ThreeSpaceModel P.M
+  let _ : EMetricSpace P.M := EMetricSpace.ofRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M
   let _ : CompleteSpace P.M := hP.complete 0 (by simp)
-  have hEnorm : IsMetricNorm (I := ThreeSpaceModel) g := fun z v =>
-    tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := ThreeSpaceModel) g z v
-  let _ : MetricSpace P.M := riemMetricSpace (I := ThreeSpaceModel) (M := P.M)
-  let _ : IsRiemannianManifold ThreeSpaceModel P.M := ⟨fun z w => by
-    rw [edist_dist, riemMetric_dist_eq (I := ThreeSpaceModel)]
+  have hEnorm : IsMetricNorm (I := Topology.Manifold.ThreeSpaceModel) g := fun z v =>
+    tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := Topology.Manifold.ThreeSpaceModel) g z v
+  let _ : MetricSpace P.M := riemMetricSpace (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)
+  let _ : IsRiemannianManifold Topology.Manifold.ThreeSpaceModel P.M := ⟨fun z w => by
+    rw [edist_dist, riemMetric_dist_eq (I := Topology.Manifold.ThreeSpaceModel)]
     exact ENNReal.ofReal_toReal
       (DifferentialGeometry.Geometry.Riemannian.Exponential.riemannianEDist_ne_top
-        (I := ThreeSpaceModel) z w)⟩
-  have hdist (z w : P.M) : dist z w = metricDistance g z w := by
-    rw [riemMetric_dist_eq (I := ThreeSpaceModel), metricDistance,
+        (I := Topology.Manifold.ThreeSpaceModel) z w)⟩
+  have hdist (z w : P.M) : dist z w = Metric.metricDistance g z w := by
+    rw [riemMetric_dist_eq (I := Topology.Manifold.ThreeSpaceModel), Metric.metricDistance,
       riemannianEDistOf_eq_riemannianEDist g hEnorm]
   have ha' : Isometry a := Isometry.of_dist_eq fun s t => (hdist _ _).trans (ha s t)
   have hb' : Isometry b := Isometry.of_dist_eq fun s t => (hdist _ _).trans (hb s t)
-  have harad (r : ℝ≥0) : metricDistance g P.basepoint (a r) = r := by
+  have harad (r : ℝ≥0) : Metric.metricDistance g P.basepoint (a r) = r := by
     rw [← ha0, ha]
     change |(0 : ℝ) - r| = r
     simp
-  have hbrad (r : ℝ≥0) : metricDistance g P.basepoint (b r) = r := by
+  have hbrad (r : ℝ≥0) : Metric.metricDistance g P.basepoint (b r) = r := by
     rw [← hb0, hb]
     change |(0 : ℝ) - r| = r
     simp
@@ -91,10 +91,10 @@ theorem exists_trivial_shrinkingCylinderCover_of_rays_comparisonAngle_lower
         P hP hnoncompact hsec P.basepoint spatialNeckControlEpsilon_pos
     let W (i : ℕ) := Classical.choice (hnecks i)
     have hescape' : Tendsto (fun i => dist P.basepoint (centers i)) atTop atTop := by
-      simpa only [hdist, metricDistance, g] using hescape
+      simpa only [hdist, Metric.metricDistance, g] using hescape
     have hscaled' : Tendsto (fun i => Real.sqrt (metricScalarAt g (centers i)) *
         dist P.basepoint (centers i)) atTop atTop := by
-      simpa only [hdist, metricDistance, g, SolutionOn.scalar, SolutionFamily.scalar] using hscaled
+      simpa only [hdist, Metric.metricDistance, g, SolutionOn.scalar, SolutionFamily.scalar] using hscaled
     have hzero := tendsto_rays_comparisonAngle_zero_of_spatialNecks W hEnorm le_rfl hsec
       P.basepoint hescape' hscaled' ha' hb' ha0 hb0
     have hradii : Tendsto (fun i => nndist P.basepoint (centers i)) atTop atTop :=

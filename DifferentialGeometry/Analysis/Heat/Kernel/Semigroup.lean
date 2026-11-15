@@ -98,10 +98,10 @@ theorem integral_heatKernel_mul_eq_scalarHeatFlow (g : SmoothRiemannianMetric I 
   intro i
   dsimp only
   rw [hcoeff]
-  change Real.exp (-TensorEigenIdx.lambda i * t) * (scalarEigenFunction g i).toFun x *
+  change Real.exp (-Parabolic.TensorSpectral.TensorEigenIdx.lambda i * t) * (scalarEigenFunction g i).toFun x *
       (∫ y, (scalarEigenFunction g i).toFun y * u₀ y
         ∂riemannianVolumeMeasure (I := I) (M := M) g) =
-    Real.exp (-TensorEigenIdx.lambda i * t) *
+    Real.exp (-Parabolic.TensorSpectral.TensorEigenIdx.lambda i * t) *
       (∫ y, (scalarEigenFunction g i).toFun y * u₀ y
         ∂riemannianVolumeMeasure (I := I) (M := M) g) * (scalarEigenFunction g i).toFun x
   ring
@@ -133,7 +133,7 @@ theorem integral_heatKernel_mul_scalarEigenFunction (g : SmoothRiemannianMetric 
     {t : Real} (ht : 0 < t) (x : M) (i : TensorEigenIdx00 g) :
     (∫ y, heatKernel g t x y * (scalarEigenFunction g i).toFun y
       ∂riemannianVolumeMeasure (I := I) (M := M) g) =
-      Real.exp (-TensorEigenIdx.lambda i * t) * (scalarEigenFunction g i).toFun x := by
+      Real.exp (-Parabolic.TensorSpectral.TensorEigenIdx.lambda i * t) * (scalarEigenFunction g i).toFun x := by
   classical
   have hi := DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g
     (scalarEigenFunction g i).smooth.continuous
@@ -163,14 +163,14 @@ theorem heatKernel_convolution (g : SmoothRiemannianMetric I M)
     hcont (HasCompactSupport.of_compactSpace _)
   rw [integral_heatKernel_mul g ht hi x]
   change _ = ∑' i : TensorEigenIdx00 g,
-    Real.exp (-TensorEigenIdx.lambda i * (t + s)) * (scalarEigenFunction g i).toFun x *
+    Real.exp (-Parabolic.TensorSpectral.TensorEigenIdx.lambda i * (t + s)) * (scalarEigenFunction g i).toFun x *
       (scalarEigenFunction g i).toFun y
   apply tsum_congr
   intro i
   have h := integral_heatKernel_mul_scalarEigenFunction g hs y i
   have heq : (∫ z, (scalarEigenFunction g i).toFun z * heatKernel g s z y
       ∂riemannianVolumeMeasure (I := I) (M := M) g) =
-      Real.exp (-TensorEigenIdx.lambda i * s) * (scalarEigenFunction g i).toFun y := by
+      Real.exp (-Parabolic.TensorSpectral.TensorEigenIdx.lambda i * s) * (scalarEigenFunction g i).toFun y := by
     convert h using 1
     apply integral_congr_ae
     filter_upwards with z

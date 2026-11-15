@@ -17,8 +17,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
   {eps C1 C2 : ℝ} {x : M} {t : ℝ}
 
 theorem CanonicalWitness.one_le_comparison_constant
@@ -33,7 +33,7 @@ theorem CanonicalWitness.alternative_eq_neck_or_cap_of_mul_scalar_lt {y : M}
       W.alternative = CanonicalAlternative.neck neck) ∨
     ∃ cap : LocalCap S eps x t W.domain.carrier,
       ∃ hdepth : ∀ z ∈ cap.tube,
-        10000 / Real.sqrt (S.scalar t x) ≤ metricDistance (S.base.metric t) x z,
+        10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x z,
         W.alternative = CanonicalAlternative.cap cap hdepth := by
   have hC2 : 0 < C2 := zero_lt_one.trans_le W.one_le_comparison_constant
   have hproper : W.domain.carrier ≠ connectedComponent x := by
@@ -60,7 +60,7 @@ theorem CanonicalWitness.strict_curvature_volume_reserves
         Real.sqrt (FlowMetricBall.rmNormSq S t y) < C * S.scalar t x) ∧
       (W.alternative.requiresVolume →
         ENNReal.ofReal (C⁻¹ / (S.scalar t x * Real.sqrt (S.scalar t x))) <
-          riemannianVolumeMeasure ThreeSpaceModel M (S.base.metric t) W.domain.carrier) := by
+          riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.base.metric t) W.domain.carrier) := by
   let C := max C1 C2 + 1
   have hc1 : C1 < C := by dsimp only [C]; linarith [le_max_left C1 C2]
   have hc2 : C2 < C := by dsimp only [C]; linarith [le_max_right C1 C2]
@@ -158,19 +158,19 @@ theorem CanonicalWitness.exists_strict_reserve_witness
     1 ≤ C ∧ ∃ W' : CanonicalWitness S eps C C x t,
       W'.domain = W.domain ∧ ∃ a b margin : ℝ,
         0 < a ∧ 0 < margin ∧ b < (2 - margin) * a ∧
-        riemannianClosedBallOf (I := ThreeSpaceModel) (S.base.metric t) x a ⊆ W'.domain.carrier ∧
-        W'.domain.carrier ⊆ riemannianBallOf (I := ThreeSpaceModel) (S.base.metric t) x b ∧
+        riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x a ⊆ W'.domain.carrier ∧
+        W'.domain.carrier ⊆ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x b ∧
         (∀ y ∈ W'.domain.carrier,
           C⁻¹ * S.scalar t x < S.scalar t y ∧ S.scalar t y < C * S.scalar t x) ∧
         (∀ y ∈ W'.domain.carrier,
           Real.sqrt (FlowMetricBall.rmNormSq S t y) < C * S.scalar t x) ∧
         (W'.alternative.requiresVolume →
           ENNReal.ofReal (C⁻¹ / (S.scalar t x * Real.sqrt (S.scalar t x))) <
-            riemannianVolumeMeasure ThreeSpaceModel M (S.base.metric t) W'.domain.carrier) := by
+            riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.base.metric t) W'.domain.carrier) := by
   obtain ⟨hC, h1, h2, hscalar, hrm, hvolume⟩ := W.strict_curvature_volume_reserves
   let W' := W.enlargeConstants h1.le h2.le
   obtain ⟨a, b, margin, ha, har, hm, hab, _, houter⟩ := W'.exists_radial_reserve
-  have hinner : riemannianClosedBallOf (I := ThreeSpaceModel) (S.base.metric t) x a ⊆ W'.domain.carrier := by
+  have hinner : riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x a ⊆ W'.domain.carrier := by
     intro y hy
     apply W'.ball_inside
     exact hy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (ha.trans har)).mpr har)

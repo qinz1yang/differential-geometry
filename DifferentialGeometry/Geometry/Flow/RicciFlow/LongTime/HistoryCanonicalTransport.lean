@@ -31,8 +31,8 @@ private theorem overlapPoint_heq_C11RD {P Q : OrientedThreeStage.{u}} (h : P = Q
 private theorem overlap_witness_C11RD {P Q : OrientedThreeStage.{u}} (h : P = Q)
     {g : P.Metric} {g' : Q.Metric} (hg : HEq g g') {x : P.Carrier} {y : Q.Carrier}
     (hx : HEq x y) {ε C1 C2 : ℝ}
-    (hW : ∃ W : SpatialCanonicalWitness g ε C1 C2 x, W.capTubeHasNeckChart ε) :
-    ∃ W : SpatialCanonicalWitness g' ε C1 C2 y, W.capTubeHasNeckChart ε := by
+    (hW : ∃ W : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 x, W.capTubeHasNeckChart ε) :
+    ∃ W : Geometry.Neck.SpatialCanonicalWitness g' ε C1 C2 y, W.capTubeHasNeckChart ε := by
   cases h
   cases eq_of_heq hg
   cases eq_of_heq hx
@@ -45,11 +45,11 @@ theorem canonical_of_overlap {A B : ObservedHistory.{u}}
     {Q ε C1 C2 : ℝ}
     (hB : ∀ y : (B.stageAt tB).Carrier,
       Q < metricScalarAt (B.stageMetric (B.activeStage tB) tB) y →
-      ∃ W : SpatialCanonicalWitness (B.stageMetric (B.activeStage tB) tB) ε C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness (B.stageMetric (B.activeStage tB) tB) ε C1 C2 y,
         W.capTubeHasNeckChart ε) :
     ∀ x : (A.stageAt tA).Carrier,
       Q < metricScalarAt (A.stageMetric (A.activeStage tA) tA) x →
-      ∃ W : SpatialCanonicalWitness (A.stageMetric (A.activeStage tA) tA) ε C1 C2 x,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness (A.stageMetric (A.activeStage tA) tA) ε C1 C2 x,
         W.capTubeHasNeckChart ε := by
   intro x hx
   have hxy : HEq x (overlapPoint_C11RD hstage x) := (overlapPoint_heq_C11RD hstage x).symm
@@ -61,14 +61,14 @@ theorem canonical_restrict (H : RetainedCoreHistory.{u}) (a : Icc (0 : ℝ) H.ho
     (hH : ∀ t : Icc (0 : ℝ) H.toHistory.horizon, (t : ℝ) < E →
       ∀ x : (H.toHistory.stageAt t).Carrier,
         (ρ t ^ 2)⁻¹ < metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage t) t) x →
-        ∃ W : SpatialCanonicalWitness
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness
           (H.toHistory.stageMetric (H.toHistory.activeStage t) t) ε C1 C2 x,
           W.capTubeHasNeckChart ε) :
     ∀ t : Icc (0 : ℝ) (H.restrict a).toHistory.horizon,
       ∀ x : ((H.restrict a).toHistory.stageAt t).Carrier,
         (ρ t ^ 2)⁻¹ < metricScalarAt
           ((H.restrict a).toHistory.stageMetric ((H.restrict a).toHistory.activeStage t) t) x →
-        ∃ W : SpatialCanonicalWitness
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness
           ((H.restrict a).toHistory.stageMetric ((H.restrict a).toHistory.activeStage t) t)
           ε C1 C2 x, W.capTubeHasNeckChart ε := by
   intro t
@@ -83,13 +83,13 @@ theorem canonical_old_of_prefix {H J : RetainedCoreHistory.{u}}
     (hH : ∀ t : Icc (0 : ℝ) H.toHistory.horizon, (t : ℝ) < E →
       ∀ x : (H.toHistory.stageAt t).Carrier,
         (ρH t ^ 2)⁻¹ < metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage t) t) x →
-        ∃ W : SpatialCanonicalWitness
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness
           (H.toHistory.stageMetric (H.toHistory.activeStage t) t) ε C1 C2 x,
           W.capTubeHasNeckChart ε) :
     ∀ t : Icc (0 : ℝ) J.toHistory.horizon, (t : ℝ) < E →
       ∀ x : (J.toHistory.stageAt t).Carrier,
         (ρJ t ^ 2)⁻¹ < metricScalarAt (J.toHistory.stageMetric (J.toHistory.activeStage t) t) x →
-        ∃ W : SpatialCanonicalWitness
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness
           (J.toHistory.stageMetric (J.toHistory.activeStage t) t) ε C1 C2 x,
           W.capTubeHasNeckChart ε := by
   intro t htE x hx
@@ -106,13 +106,13 @@ theorem canonical_tail_of_closed (J : RetainedCoreHistory.{u}) (ρ : ℝ → ℝ
         ∀ x : ((J.restrict T).toHistory.stageAt t).Carrier,
           Q < metricScalarAt
             ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t) t) x →
-          ∃ W : SpatialCanonicalWitness
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness
             ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t) t)
             ε C1 C2 x, W.capTubeHasNeckChart ε) :
     ∀ t : Icc (0 : ℝ) J.toHistory.horizon, E ≤ (t : ℝ) → (t : ℝ) < B →
       ∀ x : (J.toHistory.stageAt t).Carrier,
         (ρ t ^ 2)⁻¹ < metricScalarAt (J.toHistory.stageMetric (J.toHistory.activeStage t) t) x →
-        ∃ W : SpatialCanonicalWitness
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness
           (J.toHistory.stageMetric (J.toHistory.activeStage t) t) ε C1 C2 x,
           W.capTubeHasNeckChart ε := by
   intro t hEt htB x hx
@@ -140,7 +140,7 @@ theorem canonical_step {H J : RetainedCoreHistory.{u}}
     (hH : ∀ t : Icc (0 : ℝ) H.toHistory.horizon, (t : ℝ) < E →
       ∀ x : (H.toHistory.stageAt t).Carrier,
         (ρH t ^ 2)⁻¹ < metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage t) t) x →
-        ∃ W : SpatialCanonicalWitness
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness
           (H.toHistory.stageMetric (H.toHistory.activeStage t) t) ε C1 C2 x,
           W.capTubeHasNeckChart ε)
     (closed : ∀ T : Icc (0 : ℝ) J.horizon, (T : ℝ) < J.horizon →
@@ -148,13 +148,13 @@ theorem canonical_step {H J : RetainedCoreHistory.{u}}
         ∀ x : ((J.restrict T).toHistory.stageAt t).Carrier,
           Q < metricScalarAt
             ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t) t) x →
-          ∃ W : SpatialCanonicalWitness
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness
             ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t) t)
             ε C1 C2 x, W.capTubeHasNeckChart ε) :
     ∀ t : Icc (0 : ℝ) J.toHistory.horizon, (t : ℝ) < B →
       ∀ x : (J.toHistory.stageAt t).Carrier,
         (ρJ t ^ 2)⁻¹ < metricScalarAt (J.toHistory.stageMetric (J.toHistory.activeStage t) t) x →
-        ∃ W : SpatialCanonicalWitness
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness
           (J.toHistory.stageMetric (J.toHistory.activeStage t) t) ε C1 C2 x,
           W.capTubeHasNeckChart ε := by
   intro t htB x hx
@@ -167,7 +167,7 @@ theorem canonical_vacuous (H : RetainedCoreHistory.{u}) (ρ : ℝ → ℝ) (ε C
     ∀ t : Icc (0 : ℝ) H.toHistory.horizon, (t : ℝ) < 0 →
       ∀ x : (H.toHistory.stageAt t).Carrier,
         (ρ t ^ 2)⁻¹ < metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage t) t) x →
-        ∃ W : SpatialCanonicalWitness
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness
           (H.toHistory.stageMetric (H.toHistory.activeStage t) t) ε C1 C2 x,
           W.capTubeHasNeckChart ε :=
   fun t ht => absurd t.2.1 (not_le.2 ht)
@@ -184,7 +184,7 @@ theorem canonical_chain (H : ℕ → RetainedCoreHistory.{u}) (ρ : ℕ → ℝ 
           Q n < metricScalarAt
             (((H (n + 1)).restrict T).toHistory.stageMetric
               (((H (n + 1)).restrict T).toHistory.activeStage t) t) x →
-          ∃ W : SpatialCanonicalWitness
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness
             (((H (n + 1)).restrict T).toHistory.stageMetric
               (((H (n + 1)).restrict T).toHistory.activeStage t) t) ε C1 C2 x,
             W.capTubeHasNeckChart ε) :
@@ -192,7 +192,7 @@ theorem canonical_chain (H : ℕ → RetainedCoreHistory.{u}) (ρ : ℕ → ℝ 
       ∀ x : ((H n).toHistory.stageAt t).Carrier,
         (ρ n t ^ 2)⁻¹ < metricScalarAt
           ((H n).toHistory.stageMetric ((H n).toHistory.activeStage t) t) x →
-        ∃ W : SpatialCanonicalWitness
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness
           ((H n).toHistory.stageMetric ((H n).toHistory.activeStage t) t) ε C1 C2 x,
           W.capTubeHasNeckChart ε := by
   intro n

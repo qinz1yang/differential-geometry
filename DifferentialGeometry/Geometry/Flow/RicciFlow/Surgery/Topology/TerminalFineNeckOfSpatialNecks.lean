@@ -22,11 +22,11 @@ theorem TerminalLimitMetric.exists_normalizedNeck_of_frequently_spatialNeck
     (L : G.TerminalLimitMetric) (x : G.terminalRegularOpen)
     (hx : 0 < metricScalarAt L.metric x) {εc eps : ℝ} (hεc : 0 < εc) (hεc1 : εc < 1)
     (hfit : εc⁻¹ + 1 ≤ eps⁻¹)
-    (h : ∃ᶠ t in 𝓝[<] s, Nonempty (SpatialNeck (G.flow.base.metric t) eps x.val)) :
+    (h : ∃ᶠ t in 𝓝[<] s, Nonempty (Geometry.Neck.SpatialNeck (G.flow.base.metric t) eps x.val)) :
     ∃ N : NormalizedNeck L.metric εc (⌊εc⁻¹⌋₊ + 1), N.center = x := by
   obtain ⟨τ, hτ, hfreq⟩ := Filter.frequently_iff_seq_frequently.mp h
   obtain ⟨φ, hφ, hφP⟩ := extraction_of_frequently_atTop hfreq
-  let neck : ∀ n, SpatialNeck (G.flow.base.metric (τ (φ n))) eps x.val := fun n => (hφP n).some
+  let neck : ∀ n, Geometry.Neck.SpatialNeck (G.flow.base.metric (τ (φ n))) eps x.val := fun n => (hφP n).some
   have heps : 0 < eps := (neck 0).eps_pos
   have hinv : εc⁻¹ < eps⁻¹ := by linarith
   have hepsδ : eps < εc := (inv_lt_inv₀ hεc heps).mp hinv
@@ -58,7 +58,7 @@ theorem fineCutNecks_of_frequently_spatialNeck {εc eps Qc : ℝ} (hεc : 0 < ε
       x ∈ interior (range fun p : HalfNeckCylinder => P.horn c e p.1) →
       Qc ≤ metricScalarAt D.terminal.metric x →
       ∃ᶠ t in 𝓝[<] D.endTime,
-        Nonempty (SpatialNeck (D.slab.flow.base.metric t) eps x.val)) :
+        Nonempty (Geometry.Neck.SpatialNeck (D.slab.flow.base.metric t) eps x.val)) :
     P.FineCutNecks εc Qc := by
   intro c e x hx hQ
   obtain ⟨⟨⟨y, u⟩, hu⟩, hpx⟩ := interior_subset hx

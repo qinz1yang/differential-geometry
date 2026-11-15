@@ -188,9 +188,9 @@ private theorem hsOne_sq (g₀ : SmoothRiemannianMetric I M)
   classical
   have hsum0 :
       Summable (fun m :
-          DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+          TensorSpectral.TensorEigenIdx
             (I := I) (M := M) g₀ 0 2 =>
-        (DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
+        (TensorEigenIdx.lambda
             (I := I) (M := M) m) ^ 0 *
           (tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
@@ -199,9 +199,9 @@ private theorem hsOne_sq (g₀ : SmoothRiemannianMetric I M)
       (ccTensorToHs (I := I) (M := M) g₀ 2 (0 : ℝ) S).weighted_summable
   have hsum1 :
       Summable (fun m :
-          DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+          TensorSpectral.TensorEigenIdx
             (I := I) (M := M) g₀ 0 2 =>
-        (DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
+        (TensorEigenIdx.lambda
             (I := I) (M := M) m) ^ 1 *
           (tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
@@ -211,26 +211,26 @@ private theorem hsOne_sq (g₀ : SmoothRiemannianMetric I M)
     refine Summable.of_nonneg_of_le ?_ ?_ hfull
     · intro m
       have hlam : (0 : ℝ) ≤
-          DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
+          TensorEigenIdx.lambda
             (I := I) (M := M) m :=
         tensor_lambda_nonneg (I := I) (M := M) m
       positivity
     · intro m
       have hlam : (0 : ℝ) ≤
-          DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
+          TensorEigenIdx.lambda
             (I := I) (M := M) m :=
         tensor_lambda_nonneg (I := I) (M := M) m
       have hle :
-          DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
+          TensorEigenIdx.lambda
               (I := I) (M := M) m ≤
             1 +
-              DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
+              TensorEigenIdx.lambda
                 (I := I) (M := M) m := by
         linarith
       have hweight :
           tensorSobolevWeight (I := I) (M := M) m (1 : ℝ) =
             1 +
-              DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
+              TensorEigenIdx.lambda
                 (I := I) (M := M) m := by
         unfold tensorSobolevWeight
         rw [Real.rpow_one]
@@ -241,19 +241,19 @@ private theorem hsOne_sq (g₀ : SmoothRiemannianMetric I M)
     ccToHs_norm_sq]
   calc
     ∑' m :
-        DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+        TensorSpectral.TensorEigenIdx
           (I := I) (M := M) g₀ 0 2,
       tensorSobolevWeight (I := I) (M := M) m (1 : ℝ) *
         (tensorL2Coeff (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
           (SmoothCcTensor.toL2 S) m) ^ 2 =
         ∑' m, (
-          (DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
+          (TensorEigenIdx.lambda
               (I := I) (M := M) m) ^ 0 *
               (tensorL2Coeff (I := I) (M := M)
                 (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
                 (SmoothCcTensor.toL2 S) m) ^ 2 +
-            (DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
+            (TensorEigenIdx.lambda
               (I := I) (M := M) m) ^ 1 *
               (tensorL2Coeff (I := I) (M := M)
                 (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
@@ -264,13 +264,13 @@ private theorem hsOne_sq (g₀ : SmoothRiemannianMetric I M)
           ring
     _ =
         (∑' m,
-          (DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
+          (TensorEigenIdx.lambda
               (I := I) (M := M) m) ^ 0 *
             (tensorL2Coeff (I := I) (M := M)
               (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
               (SmoothCcTensor.toL2 S) m) ^ 2) +
         ∑' m,
-          (DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
+          (TensorEigenIdx.lambda
               (I := I) (M := M) m) ^ 1 *
             (tensorL2Coeff (I := I) (M := M)
               (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)

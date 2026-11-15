@@ -20,10 +20,10 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold ThreeSpaceModel ∞ W]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
 
 theorem finiteHorn_scalar_radius_lower_bound
-    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) :
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : FiniteHorn g) :
     ∃ i, ∀ x ∈ H.subend i,
       H.collarDepth ^ 2 / 16 ≤
         metricScalarAt g x * dist (x : UniformSpace.Completion W) H.endpoint ^ 2 := by

@@ -21,23 +21,23 @@ universe u v
 
 variable {M : Type u} {N : Type v} [TopologicalSpace M] [TopologicalSpace N]
   [ChartedSpace ThreeSpace M] [ChartedSpace ThreeSpace N]
-  [IsManifold ThreeSpaceModel ∞ M] [IsManifold ThreeSpaceModel ∞ N] [T2Space M] [T2Space N]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N] [T2Space M] [T2Space N]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem _root_.DifferentialGeometry.Geometry.Neck.CompactDomain.map_strict_ball_sandwich
-    (U : CompactDomain N) (h : SmoothRiemannianMetric ThreeSpaceModel N)
-    (g : SmoothRiemannianMetric ThreeSpaceModel M) (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞)
+    (U : Geometry.Neck.CompactDomain N) (h : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N)
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞)
     (p : N) (hU : U.carrier ⊆ F.source) {a b A L : ℝ}
     (ha : 0 < a) (hA : 0 < A) (hL : 0 < L)
     (hinner : riemannianClosedBallOf h p a ⊆ U.carrier)
     (houter : U.carrier ⊆ riemannianBallOf h p b)
     (hsource : riemannianBallOf h p b ⊆ F.source)
-    (hlower : ∀ y ∈ riemannianClosedBallOf h p a, ∀ v : TangentSpace ThreeSpaceModel y,
+    (hlower : ∀ y ∈ riemannianClosedBallOf h p a, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
       h.inner y v v ≤ A ^ 2 *
-        g.inner (F y) (mfderiv ThreeSpaceModel ThreeSpaceModel F y v) (mfderiv ThreeSpaceModel ThreeSpaceModel F y v))
-    (hupper : ∀ y ∈ riemannianBallOf h p b, ∀ v : TangentSpace ThreeSpaceModel y,
-      g.inner (F y) (mfderiv ThreeSpaceModel ThreeSpaceModel F y v) (mfderiv ThreeSpaceModel ThreeSpaceModel F y v) ≤
+        g.inner (F y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F y v))
+    (hupper : ∀ y ∈ riemannianBallOf h p b, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
+      g.inner (F y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F y v) ≤
         L ^ 2 * h.inner y v v)
     (hreserve : L * b < 2 * (a / A)) :
     ∃ margin : ℝ, 0 < margin ∧ L * b < (2 - margin) * (a / A) ∧
@@ -61,10 +61,10 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.CompactDomain.map_strict_ball_
 
 theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.map_strict_ball_sandwich
     [SigmaCompactSpace N]
-    {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
-    {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞} {V : Set N} {times : Set ℝ}
-    {order : ℕ} {eps s : ℝ} (cmp : MetricComparisonOn h g F V times order eps)
-    (hs : s ∈ times) (U : CompactDomain N) (p : N) {a b A L : ℝ}
+    {h : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N} {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
+    {F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞} {V : Set N} {times : Set ℝ}
+    {order : ℕ} {eps s : ℝ} (cmp : Geometry.Metric.Comparison.MetricComparisonOn h g F V times order eps)
+    (hs : s ∈ times) (U : Geometry.Neck.CompactDomain N) (p : N) {a b A L : ℝ}
     (ha : 0 < a) (hA : 0 < A) (hL : 0 < L)
     (hinner : riemannianClosedBallOf (h s) p a ⊆ U.carrier)
     (houter : U.carrier ⊆ riemannianBallOf (h s) p b)
@@ -75,9 +75,9 @@ theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonO
     ∃ margin : ℝ, 0 < margin ∧ L * b < (2 - margin) * (a / A) ∧
       riemannianBallOf (g s) (F p) (a / A) ⊆ F '' U.carrier ∧
       F '' U.carrier ⊆ riemannianBallOf (g s) (F p) (L * b) := by
-  have hlow : ∀ y ∈ riemannianClosedBallOf (h s) p a, ∀ v : TangentSpace ThreeSpaceModel y,
+  have hlow : ∀ y ∈ riemannianClosedBallOf (h s) p a, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
       (h s).inner y v v ≤ A ^ 2 *
-        (g s).inner (F y) (mfderiv ThreeSpaceModel ThreeSpaceModel F y v) (mfderiv ThreeSpaceModel ThreeSpaceModel F y v) := by
+        (g s).inner (F y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F y v) := by
     intro y hy v
     have hmem := hcompare (houter (hinner hy))
     have he := (cmp.equivalence s hs y hmem v).1
@@ -88,8 +88,8 @@ theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonO
         mul_le_mul_of_nonneg_right hAcomp (CheegerGromovCompactness.HasCurvDerivBound.inner_self_nonneg (h s) y v)
       _ = A ^ 2 * ((1 - eps) * (h s).inner y v v) := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_left he (sq_nonneg A)
-  have hupp : ∀ y ∈ riemannianBallOf (h s) p b, ∀ v : TangentSpace ThreeSpaceModel y,
-      (g s).inner (F y) (mfderiv ThreeSpaceModel ThreeSpaceModel F y v) (mfderiv ThreeSpaceModel ThreeSpaceModel F y v) ≤
+  have hupp : ∀ y ∈ riemannianBallOf (h s) p b, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
+      (g s).inner (F y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F y v) ≤
         L ^ 2 * (h s).inner y v v := by
     intro y hy v
     have he := (cmp.equivalence s hs y (hcompare hy) v).2

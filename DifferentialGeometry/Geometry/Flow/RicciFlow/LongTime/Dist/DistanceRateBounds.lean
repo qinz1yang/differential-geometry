@@ -450,7 +450,7 @@ theorem eventually_exists_spatialCanonicalWitness_of_high_scalar {P : OrientedTh
         ((Hs n).activeStage_mono hvt) x,
         4 * R n < metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage v) v)
           (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) →
-        ∃ Wt : SpatialCanonicalWitness ((Hs n).stageMetric ((Hs n).activeStage v) v) eps C1' C2'
+        ∃ Wt : Geometry.Neck.SpatialCanonicalWitness ((Hs n).stageMetric ((Hs n).activeStage v) v) eps C1' C2'
             (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)),
           Wt.capTubeHasNeckChart eps := by
   have hR : ∀ᶠ n in atTop, 0 < R n := hR1.mono fun n h => by linarith

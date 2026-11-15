@@ -22,7 +22,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
 theorem hpin_of_initial_fixed {K : ℕ → RetainedCoreHistory.{u}} {pFK : ℕ → CutoffParameters}
     (recordsFK : ∀ n i, GeometricCutoffRecord (K n).toHistory i (pFK n)) {a₀ : ℝ} (ha₀ : 0 < a₀)

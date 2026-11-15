@@ -26,7 +26,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval}
 
 theorem recentered_source_bound {kappa sigma : ℝ} {Phi : ℝ → ℝ}
@@ -36,7 +36,7 @@ theorem recentered_source_bound {kappa sigma : ℝ} {Phi : ℝ → ℝ}
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in Filter.atTop,
           ∀ s ∈ Set.Icc (-(X.depth i / 2)) 0, ∀ z y : (X.term i).M,
             (X.term i).S.scalar s z ≤ A →
-            metricDistance ((X.term i).S.base.metric s) z y ≤ D →
+            Geometry.Metric.metricDistance ((X.term i).S.base.metric s) z y ≤ D →
               (X.term i).S.scalar s y ≤ C := by
   obtain ⟨epsBound, hBound, hbounded⟩ := exists_boundedAtDistance.{u} hkappa
   have hshell : BoundedAtDistanceShell.{u} kappa sigma Phi :=

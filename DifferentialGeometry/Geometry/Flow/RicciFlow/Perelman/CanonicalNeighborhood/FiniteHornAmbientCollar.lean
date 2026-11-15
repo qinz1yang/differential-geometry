@@ -21,11 +21,11 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold ThreeSpaceModel ∞ W]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
 
-theorem FiniteHorn.finiteHorn_tail_ball_capture (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) :
+theorem FiniteHorn.finiteHorn_tail_ball_capture (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : FiniteHorn g) :
     ∃ i, ∀ x ∈ H.subend i,
-      ∃ (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder W ∞) (p : Sphere 2),
+      ∃ (F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder W ∞) (p : Sphere 2),
         F (p, 0) = x ∧ univ ×ˢ Icc (-H.collarDepth) H.collarDepth ⊆ F.source ∧
         ∃ hQ : 0 < metricScalarAt g x,
           riemannianBallOf (scaleMetric (metricScalarAt g x) hQ g) x (H.collarDepth / 2) ⊆
@@ -48,13 +48,13 @@ theorem FiniteHorn.finiteHorn_tail_ball_capture (g : SmoothRiemannianMetric Thre
     simpa only [hcenter] using hc
 
 theorem exists_finiteHorn_ambient_collar_trapping_depth :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ∃ i, ∀ x ∈ H.subend i,
-      ∃ (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder W ∞) (p : Sphere 2),
+      ∃ (F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder W ∞) (p : Sphere 2),
         F (p, 0) = x ∧ univ ×ˢ Icc (-H₀) H₀ ⊆ F.source ∧
         IsCompact (F '' (univ ×ˢ Icc (-H₀) H₀)) ∧
         ∃ hQ : 0 < metricScalarAt g x, ∀ (q r : Sphere 2) (gamma : ℝ → W),
-          ContMDiffOn 𝓘(ℝ, ℝ) ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) →
+          ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) →
           gamma 0 = F (q, 0) → gamma 1 = F (r, 0) →
           metricPathELength (scaleMetric (metricScalarAt g x) hQ g) gamma 0 1 ≤
             riemannianEDistOf (scaleMetric (metricScalarAt g x) hQ g) (gamma 0) (gamma 1) +

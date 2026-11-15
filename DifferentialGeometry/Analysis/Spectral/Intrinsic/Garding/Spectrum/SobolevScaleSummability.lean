@@ -166,7 +166,7 @@ theorem tensorParseval_l2Coeff_ofCompact_sq
     (h_compact : IsCompactOperator (tensorResolventL2
       (I := I) (M := M) g r s))
     (u : TensorL2 r s g) :
-    ∑' i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g r s,
+    ∑' i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s,
         (tensorL2Coeff (I := I) (M := M) h_compact u i) ^ 2 =
       ‖u‖ ^ 2 := by
   simpa only [tensorL2Coeff_eq_inner] using
@@ -177,12 +177,12 @@ omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem summable_tensorSobolevWeight_of_even
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
-    (c : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g r s → ℝ)
+    (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ)
     {a : ℝ} {k : ℕ} (hak : a ≤ (2 * k : ℕ))
-    (h2k : Summable (fun i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M)
+    (h2k : Summable (fun i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
       g r s =>
       tensorSobolevWeight (I := I) (M := M) i (2 * k : ℕ) * (c i) ^ 2)) :
-    Summable (fun i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g r
+    Summable (fun i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r
       s =>
       tensorSobolevWeight (I := I) (M := M) i a * (c i) ^ 2) := by
   refine Summable.of_nonneg_of_le (fun i => ?_) (fun i => ?_) h2k

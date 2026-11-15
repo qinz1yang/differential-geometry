@@ -69,7 +69,7 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               C.epsilon C.Cbirth (max C.Cbirth (C.Cgrad : ℝ)) y, W.capTubeHasNeckChart C.epsilon)
     {P : OrientedThreeStage.{u}} {g : P.Metric} {E B Bnext activation eta : ℝ}
     (L : PreparedSpatialState pBase C P g E B)
@@ -378,7 +378,7 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
           ∀ x : (J.toHistory.stageAt t).Carrier,
             (pFinal.neckRadius t ^ 2)⁻¹ < metricScalarAt
               (J.toHistory.stageMetric (J.toHistory.activeStage t) t) x →
-            ∃ W : SpatialCanonicalWitness
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness
               (J.toHistory.stageMetric (J.toHistory.activeStage t) t)
               C.epsilon (max C.C1s C.Cbirth) (max C.C2s (max C.Cbirth (C.Cgrad : ℝ))) x,
               W.capTubeHasNeckChart C.epsilon := by
@@ -662,7 +662,7 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               C.epsilon C.Cbirth (max C.Cbirth (C.Cgrad : ℝ)) y, W.capTubeHasNeckChart C.epsilon)
     {P : OrientedThreeStage.{u}} {g : P.Metric} {E B Bnext activation eta : ℝ}
     (L : PreparedSpatialState pBase C P g E B)
@@ -740,7 +740,7 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               C.epsilon C.Cbirth (max C.Cbirth (C.Cgrad : ℝ)) y, W.capTubeHasNeckChart C.epsilon)
     {P : OrientedThreeStage.{u}} {g : P.Metric} {E B Bnext activation eta : ℝ}
     (L : PreparedSpatialState pBase C P g E B)
@@ -817,7 +817,7 @@ private theorem exists_prepared_spatial_step_with_native_certificate
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               C.epsilon C.Cbirth (max C.Cbirth (C.Cgrad : ℝ)) y, W.capTubeHasNeckChart C.epsilon)
     {P : OrientedThreeStage.{u}} {g : P.Metric} {E B Bnext activation eta : ℝ}
     (L : PreparedSpatialState pBase C P g E B)
@@ -914,7 +914,7 @@ theorem exists_prepared_spatial_step
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               C.epsilon C.Cbirth (max C.Cbirth (C.Cgrad : ℝ)) y, W.capTubeHasNeckChart C.epsilon)
     {P : OrientedThreeStage.{u}} {g : P.Metric} {E B Bnext activation eta : ℝ}
     (L : PreparedSpatialState pBase C P g E B)
@@ -997,7 +997,7 @@ theorem exists_prepared_spatial_step_with_distance_scalars
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               C.epsilon C.Cbirth (max C.Cbirth (C.Cgrad : ℝ)) y, W.capTubeHasNeckChart C.epsilon)
     {P : OrientedThreeStage.{u}} {g : P.Metric} {E B Bnext activation eta : ℝ}
     (L : PreparedSpatialState pBase C P g E B)
@@ -1093,7 +1093,7 @@ theorem exists_prepared_spatial_step_with_quality_and_distance_scalars
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               C.epsilon C.Cbirth (max C.Cbirth (C.Cgrad : ℝ)) y, W.capTubeHasNeckChart C.epsilon)
     {P : OrientedThreeStage.{u}} {g : P.Metric} {E B Bnext activation eta : ℝ}
     (L : PreparedSpatialState pBase C P g E B)
@@ -1172,7 +1172,7 @@ theorem exists_prepared_spatial_step_with_quality_and_distance_scalars_and_small
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               C.epsilon C.Cbirth (max C.Cbirth (C.Cgrad : ℝ)) y, W.capTubeHasNeckChart C.epsilon)
     {P : OrientedThreeStage.{u}} {g : P.Metric} {E B Bnext activation eta : ℝ}
     (L : PreparedSpatialState pBase C P g E B)
@@ -1253,7 +1253,7 @@ theorem exists_prepared_spatial_step_with_quality_and_distance_scalars_and_small
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               C.epsilon C.Cbirth (max C.Cbirth (C.Cgrad : ℝ)) y, W.capTubeHasNeckChart C.epsilon)
     {P : OrientedThreeStage.{u}} {g : P.Metric} {E B Bnext activation eta : ℝ}
     (L : PreparedSpatialState pBase C P g E B)

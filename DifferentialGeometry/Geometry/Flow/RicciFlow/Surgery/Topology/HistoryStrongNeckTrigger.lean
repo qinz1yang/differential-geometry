@@ -26,7 +26,7 @@ theorem exists_tolerance_historyStrongNeck_of_spatialNeck (C1 C2 : ℝ) :
       {s : ℝ} (G : (H.stage k).IncomingSlab (H.time k) s) {ε ε₁ eps : ℝ}
       {y : (H.stage k).Carrier} {t : ℝ},
       ε ≤ 1 / 1000 → H.StronglyCanonicalAt k G ε ε₁ C1 C2 y t → eps ≤ eta →
-      Nonempty (SpatialNeck (G.flow.base.metric t) eps y) →
+      Nonempty (Geometry.Neck.SpatialNeck (G.flow.base.metric t) eps y) →
       H.toHistory.HistoryStrongNeck k G ε₁ y t := by
   obtain ⟨eta, heta, hneck⟩ := Geometry.Neck.exists_tolerance_alternative_eq_neck_of_spatialNeck.{u} C1 C2
   refine ⟨eta, heta, ?_⟩

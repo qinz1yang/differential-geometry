@@ -20,7 +20,7 @@ universe u
 
 theorem image_connectedComponent_of_subset_source {M N : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [CompactSpace M] [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-    [T2Space N] (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M N ∞) {x : M}
+    [T2Space N] (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel M N ∞) {x : M}
     (h : connectedComponent x ⊆ e.source) :
     (e : M → N) '' connectedComponent x = connectedComponent (e x) := by
   have : LocallyConnectedSpace M := ChartedSpace.locallyConnectedSpace ThreeSpace M
@@ -42,7 +42,7 @@ theorem wholeComponent_survivor (E : MetricCutCapEvent P Q a s) {p : P.Carrier}
           E.outputMetric.inner (J x) (mfderiv ThreeModel ThreeModel J x v)
             (mfderiv ThreeModel ThreeModel J x w) = E.terminal.metric.inner ⟨x, hx⟩ v w) ∧
       ∀ (k : ℕ) (δ : ℝ), 0 < δ → ∀ᶠ t in 𝓝[<] s,
-        Nonempty (MetricComparisonOn (fun _ => E.incoming.flow.base.metric t)
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => E.incoming.flow.base.metric t)
           (fun _ => E.outputMetric) J (connectedComponent p) {0} k δ) := by
   have : LocallyConnectedSpace P.Carrier := ChartedSpace.locallyConnectedSpace ThreeSpace P.Carrier
   obtain ⟨J, hJsrc, hJ, -, hiso⟩ := E.exists_survivorJ hcross
@@ -59,8 +59,8 @@ theorem wholeComponent_survivor (E : MetricCutCapEvent P Q a s) {p : P.Carrier}
 theorem positiveComponent_of_survivor (E : MetricCutCapEvent P Q a s) {p : P.Carrier}
     {q : Q.Carrier} (hcross : E.RegularCrossing p q)
     (hcomp : connectedComponent p ⊆ interior (Subtype.val '' E.old))
-    (data : PositiveComponent (M := P.Carrier) (connectedComponent p)) :
-    Nonempty (PositiveComponent (M := Q.Carrier) (connectedComponent q)) := by
+    (data : Geometry.Neck.PositiveComponent (M := P.Carrier) (connectedComponent p)) :
+    Nonempty (Geometry.Neck.PositiveComponent (M := Q.Carrier) (connectedComponent q)) := by
   obtain ⟨J, -, hsub, himage, -, -⟩ := E.wholeComponent_survivor hcross hcomp
   rw [← himage]
   exact positiveComponent_transport_of_partialDiffeomorph data J hsub

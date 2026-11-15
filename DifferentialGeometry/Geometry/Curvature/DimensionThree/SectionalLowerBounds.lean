@@ -19,52 +19,51 @@ namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature.DimensionThree (three_bivector_quadratic_realized)
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
 theorem secLower_iff_le_leastCurvatureOperatorEigenvalueAt
-    (g : SmoothRiemannianMetric ThreeSpaceModel M)
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
     (hdim : Module.finrank ℝ ThreeSpace = 3) (c : ℝ) (U : Set M) :
     SecLower g c U ↔ ∀ x ∈ U, c ≤
-      leastCurvatureOperatorEigenvalueAt (I := ThreeSpaceModel) g x
-        (metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := M) g x) := by
+      leastCurvatureOperatorEigenvalueAt (I := Topology.Manifold.ThreeSpaceModel) g x
+        (metricAlgebraicCurvatureTensorAt (I := Topology.Manifold.ThreeSpaceModel) (M := M) g x) := by
   constructor
   · intro h x hx
-    obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := ThreeSpaceModel) g x hdim
+    obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := Topology.Manifold.ThreeSpaceModel) g x hdim
     obtain ⟨cvec, hid, hop⟩ :=
       exists_leastCurvatureOperatorEigenvalueAt_rayleigh_minimizer
-        (I := ThreeSpaceModel) g x basis horth
-        (metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := M) g x)
+        (I := Topology.Manifold.ThreeSpaceModel) g x basis horth
+        (metricAlgebraicCurvatureTensorAt (I := Topology.Manifold.ThreeSpaceModel) (M := M) g x)
     obtain ⟨a, b, hgram, hval⟩ :=
-      three_bivector_quadratic_realized (I := ThreeSpaceModel) g x hdim
-        (metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := M) g x) cvec
+      three_bivector_quadratic_realized (I := Topology.Manifold.ThreeSpaceModel) g x hdim
+        (metricAlgebraicCurvatureTensorAt (I := Topology.Manifold.ThreeSpaceModel) (M := M) g x) cvec
         (fun i => basis (Tensor.LinearAlgebra.bivectorIndex3 i).1) (fun i => basis (Tensor.LinearAlgebra.bivectorIndex3 i).2)
     rw [hid] at hgram
     have hsec : c * (g.inner x a a * g.inner x b b - (g.inner x a b) ^ 2) ≤
-        metricRm04StandardAt (I := ThreeSpaceModel) (M := M) g x a b b a := h x hx a b
-    have hval' : metricRm04StandardAt (I := ThreeSpaceModel) (M := M) g x a b b a =
-        algebraicCurvatureOperatorQuadraticEval (I := ThreeSpaceModel) (M := M)
-          (metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := M) g x) cvec
+        metricRm04StandardAt (I := Topology.Manifold.ThreeSpaceModel) (M := M) g x a b b a := h x hx a b
+    have hval' : metricRm04StandardAt (I := Topology.Manifold.ThreeSpaceModel) (M := M) g x a b b a =
+        algebraicCurvatureOperatorQuadraticEval (I := Topology.Manifold.ThreeSpaceModel) (M := M)
+          (metricAlgebraicCurvatureTensorAt (I := Topology.Manifold.ThreeSpaceModel) (M := M) g x) cvec
           (fun i => basis (Tensor.LinearAlgebra.bivectorIndex3 i).1) (fun i => basis (Tensor.LinearAlgebra.bivectorIndex3 i).2) := by
       simpa only [metricRm04StandardAt, metricAlgebraicCurvatureTensorAt_coe] using hval
     rw [hval', hop, hgram, mul_one] at hsec
     exact hsec
   · intro h x hx v w
-    obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := ThreeSpaceModel) g x hdim
-    have hray := leastCurvatureOperatorEigenvalueAt_mul_identity_le (I := ThreeSpaceModel) g x basis
-      horth (metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := M) g x)
+    obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := Topology.Manifold.ThreeSpaceModel) g x hdim
+    have hray := leastCurvatureOperatorEigenvalueAt_mul_identity_le (I := Topology.Manifold.ThreeSpaceModel) g x basis
+      horth (metricAlgebraicCurvatureTensorAt (I := Topology.Manifold.ThreeSpaceModel) (M := M) g x)
       (fun _ : Fin 1 => (1 : ℝ)) (fun _ => v) (fun _ => w)
-    have hnn := algebraicCurvatureIdentityQuadraticEval_nonneg (I := ThreeSpaceModel) g x
+    have hnn := algebraicCurvatureIdentityQuadraticEval_nonneg (I := Topology.Manifold.ThreeSpaceModel) g x
       (fun _ : Fin 1 => (1 : ℝ)) (fun _ => v) (fun _ => w) basis horth
     have hle := (mul_le_mul_of_nonneg_right (h x hx) hnn).trans hray
     have hmain : c * (g.inner x v v * g.inner x w w - (g.inner x v w) ^ 2) ≤
-        metricRm04StandardAt (I := ThreeSpaceModel) (M := M) g x v w w v := by
+        metricRm04StandardAt (I := Topology.Manifold.ThreeSpaceModel) (M := M) g x v w w v := by
       simpa only [algebraicCurvatureIdentityQuadraticEval,
       algebraicCurvatureOperatorQuadraticEval, Fin.sum_univ_one, one_mul,
       metricAlgebraicCurvatureTensorAt_coe, metricRm04StandardAt, metricRm04StandardAt_apply,
@@ -73,97 +72,97 @@ theorem secLower_iff_le_leastCurvatureOperatorEigenvalueAt
 
 omit [SigmaCompactSpace M] in
 theorem secLower_iff_curvatureOperatorLowerBoundAt
-    (g : SmoothRiemannianMetric ThreeSpaceModel M)
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
     (hdim : Module.finrank ℝ ThreeSpace = 3) (c : ℝ) (U : Set M) :
-    SecLower g c U ↔ ∀ x ∈ U, curvatureOperatorLowerBoundAt (I := ThreeSpaceModel) g x
-      (metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := M) g x) (-c) := by
+    SecLower g c U ↔ ∀ x ∈ U, curvatureOperatorLowerBoundAt (I := Topology.Manifold.ThreeSpaceModel) g x
+      (metricAlgebraicCurvatureTensorAt (I := Topology.Manifold.ThreeSpaceModel) (M := M) g x) (-c) := by
   rw [secLower_iff_le_leastCurvatureOperatorEigenvalueAt g hdim c U]
   constructor
   · intro h x hx
-    obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := ThreeSpaceModel) g x hdim
+    obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := Topology.Manifold.ThreeSpaceModel) g x hdim
     refine (curvatureOperatorLowerBoundAt_iff_le_leastCurvatureOperatorEigenvalueAt
-      (I := ThreeSpaceModel) g x basis horth
-      (metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := M) g x) (-c)).mpr ?_
+      (I := Topology.Manifold.ThreeSpaceModel) g x basis horth
+      (metricAlgebraicCurvatureTensorAt (I := Topology.Manifold.ThreeSpaceModel) (M := M) g x) (-c)).mpr ?_
     linarith [h x hx]
   · intro h x hx
-    obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := ThreeSpaceModel) g x hdim
+    obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := Topology.Manifold.ThreeSpaceModel) g x hdim
     have hle := (curvatureOperatorLowerBoundAt_iff_le_leastCurvatureOperatorEigenvalueAt
-      (I := ThreeSpaceModel) g x basis horth
-      (metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := M) g x) (-c)).mp
+      (I := Topology.Manifold.ThreeSpaceModel) g x basis horth
+      (metricAlgebraicCurvatureTensorAt (I := Topology.Manifold.ThreeSpaceModel) (M := M) g x) (-c)).mp
       (h x hx)
     linarith [hle]
 
 omit [SigmaCompactSpace M] in
 theorem secLower_scaleMetric_iff {a c : ℝ} (ha : 0 < a)
-    (g : SmoothRiemannianMetric ThreeSpaceModel M) (U : Set M) :
-    SecLower (scaleMetric (I := ThreeSpaceModel) a ha g) c U ↔ SecLower g (c * a) U := by
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (U : Set M) :
+    SecLower (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) a ha g) c U ↔ SecLower g (c * a) U := by
   constructor
   · intro h x hx v w
     have hh : c * (a * g.inner x v v * (a * g.inner x w w) - (a * g.inner x v w) ^ 2) ≤
-        metricRm04StandardAt (I := ThreeSpaceModel) (M := M) (scaleMetric (I := ThreeSpaceModel) a ha g)
+        metricRm04StandardAt (I := Topology.Manifold.ThreeSpaceModel) (M := M) (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) a ha g)
           x v w w v := h x hx v w
-    rw [DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale (I := ThreeSpaceModel) a ha g x v w w v] at hh
+    rw [DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale (I := Topology.Manifold.ThreeSpaceModel) a ha g x v w w v] at hh
     have hmul : a * (c * a * (g.inner x v v * g.inner x w w - (g.inner x v w) ^ 2)) ≤
-        a * metricRm04StandardAt (I := ThreeSpaceModel) (M := M) g x v w w v := by
+        a * metricRm04StandardAt (I := Topology.Manifold.ThreeSpaceModel) (M := M) g x v w w v := by
       nlinarith [hh]
     have hgoal : c * a * (g.inner x v v * g.inner x w w - (g.inner x v w) ^ 2) ≤
-        metricRm04StandardAt (I := ThreeSpaceModel) (M := M) g x v w w v :=
+        metricRm04StandardAt (I := Topology.Manifold.ThreeSpaceModel) (M := M) g x v w w v :=
       le_of_mul_le_mul_left hmul ha
     exact hgoal
   · intro h x hx v w
     have hh : c * a * (g.inner x v v * g.inner x w w - (g.inner x v w) ^ 2) ≤
-        metricRm04StandardAt (I := ThreeSpaceModel) (M := M) g x v w w v := h x hx v w
+        metricRm04StandardAt (I := Topology.Manifold.ThreeSpaceModel) (M := M) g x v w w v := h x hx v w
     have hmul := mul_le_mul_of_nonneg_right hh ha.le
     have hgoal : c * (a * g.inner x v v * (a * g.inner x w w) - (a * g.inner x v w) ^ 2) ≤
-        metricRm04StandardAt (I := ThreeSpaceModel) (M := M) (scaleMetric (I := ThreeSpaceModel) a ha g)
+        metricRm04StandardAt (I := Topology.Manifold.ThreeSpaceModel) (M := M) (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) a ha g)
           x v w w v := by
-      rw [DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale (I := ThreeSpaceModel) a ha g x v w w v]
+      rw [DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale (I := Topology.Manifold.ThreeSpaceModel) a ha g x v w w v]
       nlinarith [hmul]
     exact hgoal
 
 omit [SigmaCompactSpace M] in
 theorem secLower_of_ricci_lower_bound_of_scalar_upper
-    (g : SmoothRiemannianMetric ThreeSpaceModel M) (hdim : Module.finrank ℝ ThreeSpace = 3)
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (hdim : Module.finrank ℝ ThreeSpace = 3)
     {rho S₀ : ℝ} {U : Set M}
-    (hric : ∀ y ∈ U, ∀ v : TangentSpace ThreeSpaceModel y,
-      rho * g.inner y v v ≤ ricciTensor (I := ThreeSpaceModel) g y v v)
-    (hscal : ∀ y ∈ U, metricScalarAt (I := ThreeSpaceModel) (M := M) g y ≤ S₀) :
+    (hric : ∀ y ∈ U, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
+      rho * g.inner y v v ≤ ricciTensor (I := Topology.Manifold.ThreeSpaceModel) g y v v)
+    (hscal : ∀ y ∈ U, metricScalarAt (I := Topology.Manifold.ThreeSpaceModel) (M := M) g y ≤ S₀) :
     SecLower g (2 * rho - S₀ / 2) U := by
   intro y hy v w
-  have hR : metricScalarAt (I := ThreeSpaceModel) (M := M) g y ≤ S₀ := hscal y hy
-  have hA : 0 ≤ g.inner y v v := CheegerGromovCompactness.HasCurvDerivBound.inner_self_nonneg (I := ThreeSpaceModel) g y v
-  have hB : 0 ≤ g.inner y w w := CheegerGromovCompactness.HasCurvDerivBound.inner_self_nonneg (I := ThreeSpaceModel) g y w
+  have hR : metricScalarAt (I := Topology.Manifold.ThreeSpaceModel) (M := M) g y ≤ S₀ := hscal y hy
+  have hA : 0 ≤ g.inner y v v := CheegerGromovCompactness.HasCurvDerivBound.inner_self_nonneg (I := Topology.Manifold.ThreeSpaceModel) g y v
+  have hB : 0 ≤ g.inner y w w := CheegerGromovCompactness.HasCurvDerivBound.inner_self_nonneg (I := Topology.Manifold.ThreeSpaceModel) g y w
   have hgram : 0 ≤ g.inner y v v * g.inner y w w - g.inner y v w ^ 2 :=
     sub_nonneg.mpr
       (DifferentialGeometry.SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq
-        (I := ThreeSpaceModel) g y v w)
-  have hb : 0 ≤ ricciTensor (I := ThreeSpaceModel) g y w w - rho * g.inner y w w :=
+        (I := Topology.Manifold.ThreeSpaceModel) g y v w)
+  have hb : 0 ≤ ricciTensor (I := Topology.Manifold.ThreeSpaceModel) g y w w - rho * g.inner y w w :=
     sub_nonneg.mpr (hric y hy w)
-  have hquad : ∀ t : ℝ, 0 ≤ (ricciTensor (I := ThreeSpaceModel) g y v v - rho * g.inner y v v)
-      + 2 * t * (ricciTensor (I := ThreeSpaceModel) g y v w - rho * g.inner y v w)
-      + t ^ 2 * (ricciTensor (I := ThreeSpaceModel) g y w w - rho * g.inner y w w) := by
+  have hquad : ∀ t : ℝ, 0 ≤ (ricciTensor (I := Topology.Manifold.ThreeSpaceModel) g y v v - rho * g.inner y v v)
+      + 2 * t * (ricciTensor (I := Topology.Manifold.ThreeSpaceModel) g y v w - rho * g.inner y v w)
+      + t ^ 2 * (ricciTensor (I := Topology.Manifold.ThreeSpaceModel) g y w w - rho * g.inner y w w) := by
     intro t
-    have hexp : ricciTensor (I := ThreeSpaceModel) g y (v + t • w) (v + t • w)
+    have hexp : ricciTensor (I := Topology.Manifold.ThreeSpaceModel) g y (v + t • w) (v + t • w)
         - rho * g.inner y (v + t • w) (v + t • w)
-        = (ricciTensor (I := ThreeSpaceModel) g y v v - rho * g.inner y v v)
-          + 2 * t * (ricciTensor (I := ThreeSpaceModel) g y v w - rho * g.inner y v w)
-          + t ^ 2 * (ricciTensor (I := ThreeSpaceModel) g y w w - rho * g.inner y w w) := by
+        = (ricciTensor (I := Topology.Manifold.ThreeSpaceModel) g y v v - rho * g.inner y v v)
+          + 2 * t * (ricciTensor (I := Topology.Manifold.ThreeSpaceModel) g y v w - rho * g.inner y v w)
+          + t ^ 2 * (ricciTensor (I := Topology.Manifold.ThreeSpaceModel) g y w w - rho * g.inner y w w) := by
       simp only [map_add, map_smul, add_apply, smul_apply, smul_eq_mul, g.symm y w v,
-        ricciTensor_symm (I := ThreeSpaceModel) g y w v]
+        ricciTensor_symm (I := Topology.Manifold.ThreeSpaceModel) g y w v]
       ring
     rw [← hexp]
     exact sub_nonneg.mpr (hric y hy (v + t • w))
-  have hspart : 0 ≤ (ricciTensor (I := ThreeSpaceModel) g y v v - rho * g.inner y v v) * g.inner y w w
-      + (ricciTensor (I := ThreeSpaceModel) g y w w - rho * g.inner y w w) * g.inner y v v
-      - 2 * (ricciTensor (I := ThreeSpaceModel) g y v w - rho * g.inner y v w) * g.inner y v w :=
+  have hspart : 0 ≤ (ricciTensor (I := Topology.Manifold.ThreeSpaceModel) g y v v - rho * g.inner y v v) * g.inner y w w
+      + (ricciTensor (I := Topology.Manifold.ThreeSpaceModel) g y w w - rho * g.inner y w w) * g.inner y v v
+      - 2 * (ricciTensor (I := Topology.Manifold.ThreeSpaceModel) g y v w - rho * g.inner y v w) * g.inner y v w :=
     DifferentialGeometry.Analysis.Matrix.trace_mul_nonneg_of_posSemidef hb hA hB hgram hquad
-  have hRm := metricRm04StdAt_eq_ricci3 (I := ThreeSpaceModel) (M := M) g y hdim v w w v
-  have hRic (a b : TangentSpace ThreeSpaceModel y) : metricRicciAt (I := ThreeSpaceModel) (M := M) g y (vec2 a b)
-      = ricciTensor (I := ThreeSpaceModel) g y a b := metricRicciAt_apply_eq_ricciTensor (I := ThreeSpaceModel) g y a b
+  have hRm := metricRm04StdAt_eq_ricci3 (I := Topology.Manifold.ThreeSpaceModel) (M := M) g y hdim v w w v
+  have hRic (a b : TangentSpace Topology.Manifold.ThreeSpaceModel y) : metricRicciAt (I := Topology.Manifold.ThreeSpaceModel) (M := M) g y (vec2 a b)
+      = ricciTensor (I := Topology.Manifold.ThreeSpaceModel) g y a b := metricRicciAt_apply_eq_ricciTensor (I := Topology.Manifold.ThreeSpaceModel) g y a b
   simp only [hRic] at hRm
-  rw [g.symm y w v, ricciTensor_symm (I := ThreeSpaceModel) g y w v] at hRm
+  rw [g.symm y w v, ricciTensor_symm (I := Topology.Manifold.ThreeSpaceModel) g y w v] at hRm
   change (2 * rho - S₀ / 2) * (g.inner y v v * g.inner y w w - g.inner y v w ^ 2) ≤
-    metricRm04StandardAt (I := ThreeSpaceModel) (M := M) g y v w w v
+    metricRm04StandardAt (I := Topology.Manifold.ThreeSpaceModel) (M := M) g y v w w v
   rw [hRm]
   nlinarith only [hspart, mul_nonneg (sub_nonneg.mpr hR) hgram]
 
@@ -182,13 +181,12 @@ namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M]
 
 theorem exists_pos_secLower_of_compact_positive_sectional
-    (g : SmoothRiemannianMetric ThreeSpaceModel M) (hsec : HasPositiveSectionalCurvature g) :
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (hsec : HasPositiveSectionalCurvature g) :
     ∃ c : ℝ, 0 < c ∧ SecLower g c univ := by
   obtain ⟨c, hc, hbound⟩ := hsec.exists_uniform_sectional_quotient_bound
   refine ⟨c, hc, ?_⟩

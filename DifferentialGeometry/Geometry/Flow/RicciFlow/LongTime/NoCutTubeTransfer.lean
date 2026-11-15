@@ -48,7 +48,7 @@ theorem not_forall_connectedComponent_disjoint_tube_of_cutTube {P : OrientedThre
 
 theorem eventually_no_capTubeNeckChart_of_noCutTube {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 C1f C2f m η₁ C1₁ C2₁ : ℝ} {kk : ℕ}
-    (hε : 0 < ε) (hη₁ : 0 < η₁) (hη : 13000 * η₁ ≤ neckModelTolerance (ε / 2))
+    (hε : 0 < ε) (hη₁ : 0 < η₁) (hη : 13000 * η₁ ≤ Geometry.Neck.neckModelTolerance (ε / 2))
     (hsmall : η₁ ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊) (hC1₁ : 1 ≤ C1₁) (hC2₁ : 1 ≤ C2₁)
     (hC1f : max C1₁ 9 + Real.sqrt C2₁ ≤ C1f) (hC2f : 1200 * C2₁ ≤ C2f) (hm : m ≤ 1 / 20)
     (hm' : m ≤ 1 / (10 * C1₁ * Real.sqrt C2₁)) (h1 : 2 * C1f ≤ C1) (h2 : 1000 * C2f ≤ C2)
@@ -60,9 +60,9 @@ theorem eventually_no_capTubeNeckChart_of_noCutTube {P : OrientedThreeStage.{u}}
       ∀ (i : Fin H.eventCount) (p' : (H.stage i.castSucc).Carrier)
         (q : (H.stage i.succ).Carrier), (H.event i).RegularCrossing p' q →
         ∀ D : (H.event i).BufferedFootprintData p' q ε C1f C2f m kk,
-        (¬ ∃ W : SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2 q,
+        (¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2 q,
           W.capTubeHasNeckChart ε) →
-        ∃ᶠ n in atTop, ¬ ∃ W : SpatialCanonicalWitness
+        ∃ᶠ n in atTop, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness
           ((H.event i).incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p', W.capTubeHasNeckChart η₁ :=
   htrans_of_transfers (F := F) hε hη₁ hη hsmall hC1₁ hC2₁ hC1f hC2f hm hm' h1 h2
     (fun nn cc hcc i _ _ _ j => ((hnoCut nn cc hcc i).false j).elim)

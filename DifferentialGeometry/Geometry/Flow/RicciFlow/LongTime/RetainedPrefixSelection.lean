@@ -110,7 +110,7 @@ private theorem lateCoreAt_of_normalized_prefix_P6X3_badSequence
       max ((k : ℝ) + 1) (Qt k + 1) * (r ^ 2)⁻¹ ≤ metricScalarAt
         ((F.tower.history n).toHistory.stageMetric
           ((F.tower.history n).toHistory.activeStage t) t) x ∧
-      ¬ ∃ W : SpatialCanonicalWitness ((F.tower.history n).toHistory.stageMetric
+      ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness ((F.tower.history n).toHistory.stageMetric
           ((F.tower.history n).toHistory.activeStage t) t) ε C1 C2 x,
         W.capTubeHasNeckChart ε := by
     intro k
@@ -197,7 +197,7 @@ private theorem lateCoreAt_of_normalized_prefix_P6X3_selection
       max ((k : ℝ) + 1) (Qt k + 1) * (r ^ 2)⁻¹ ≤ metricScalarAt
         ((F.tower.history n).toHistory.stageMetric
           ((F.tower.history n).toHistory.activeStage t) t) x ∧
-      ¬ ∃ W : SpatialCanonicalWitness ((F.tower.history n).toHistory.stageMetric
+      ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness ((F.tower.history n).toHistory.stageMetric
           ((F.tower.history n).toHistory.activeStage t) t) ε C1 C2 x,
         W.capTubeHasNeckChart ε) : False := by
   choose ind Tn pT r x hlate hlateT₀ htime hsmall hvol hx hK hW using hk
@@ -373,7 +373,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 

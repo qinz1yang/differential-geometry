@@ -28,18 +28,18 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)]
-  [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold ThreeSpaceModel ∞ (M i)]
+  [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)]
   [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
 theorem WindowedModelWitness.orientable_limit_of_orientable_sources
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := M i) (D i)}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
     (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
     (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i s, s ∈ Ioo (-modelDepth (delta i)) 0 →
       parabolicTime (t i) ((S i).scalar (t i) (x i)) s ∈ (D i).regular)
-    (L : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
+    (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
     (hL : IsAncientKappaSolution kappa L)
     (o : ∀ i, TangentOrientationSection (M i))
     {phi : ℕ → ℕ} (hphi : Tendsto phi atTop atTop)
@@ -47,16 +47,16 @@ theorem WindowedModelWitness.orientable_limit_of_orientable_sources
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ B : ℝ, 0 < B → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
           (F.map i) K (Icc (-B) 0) order eta)) :
     Nonempty (TangentOrientationSection L.M) := by
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   let _ : ConnectedSpace L.M := hL.connected
   have hcomplete : MetricComplete (L.atTime 0) :=
     hL.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl)
-  let Psi : ∀ i, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel L.M (M (phi i)) ∞ := fun i =>
-    partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding
-  let X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel := ⟨fun i => {
+  let Psi : ∀ i, PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel L.M (M (phi i)) ∞ := fun i =>
+    Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding
+  let X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel := ⟨fun i => {
     M := M i
     basepoint := x i
     metric := rescaledMetric (S i) (t i) ((S i).scalar (t i) (x i)) (W i).scalar_pos 0 }⟩

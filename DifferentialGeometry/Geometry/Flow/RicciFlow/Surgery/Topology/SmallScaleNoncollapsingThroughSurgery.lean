@@ -137,7 +137,7 @@ theorem isParabolicallyRmControlledBall_of_scalar_le_on_eventSlab
     (hslabs : H.EventSlabsDerivative Ctime qcan (H.toHistory.activeStage t))
     (hcurrent : (H.toHistory.event i).incoming.DerivativeBoundBefore Ctime qcan t)
     (hgrad : ∀ w, qcan < (H.toHistory.event i).incoming.flow.scalar t w →
-      ∀ v : TangentSpace ThreeSpaceModel w,
+      ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel w,
         |Perelman.CanonicalNeighborhood.scalarDifferential (H.toHistory.event i).incoming.flow
           t w v| ≤
           Cgrad * (H.toHistory.event i).incoming.flow.scalar t w *
@@ -188,7 +188,7 @@ theorem isParabolicallyRmControlledBall_of_scalar_le_on_terminalSlab
     (hfinal : ((H.finalSlab h).restrictIncoming le_rfl h le_rfl).DerivativeBoundBefore Ctime
       qcan t)
     (hgrad : ∀ w, qcan < (H.finalSlab h).flow.scalar t w →
-      ∀ v : TangentSpace ThreeSpaceModel w,
+      ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel w,
         |Perelman.CanonicalNeighborhood.scalarDifferential (H.finalSlab h).flow t w v| ≤
           Cgrad * (H.finalSlab h).flow.scalar t w *
             Real.sqrt ((H.finalSlab h).flow.scalar t w) *
@@ -209,14 +209,14 @@ theorem isParabolicallyRmControlledBall_of_scalar_le_on_terminalSlab
 
 private theorem ball_volume_of_spatialCanonicalWitness {κW ε C1 C2 : ℝ} (hκW : 0 ≤ κW)
     (hW : ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {x : P.Carrier}
-      (W : SpatialCanonicalWitness g ε C1 C2 x), W.capTubeHasNeckChart ε →
+      (W : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 x), W.capTubeHasNeckChart ε →
       SimplyConnectedSpace (connectedComponent x) → ∀ r : ℝ, 0 < r →
       r ^ 4 * normSq0S g x 4 (metricRm04At g x) ≤ 1 →
       ENNReal.ofReal (κW * r ^ 3) ≤
-        riemannianVolumeMeasure ThreeSpaceModel P.Carrier g (riemannianBallOf g x r))
+        riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.Carrier g (riemannianBallOf g x r))
     (t : Icc (0 : ℝ) H.toHistory.horizon) (p : (H.toHistory.stageAt t).Carrier) (r : ℝ)
     (hsc : SimplyConnectedSpace (connectedComponent p))
-    (hwit : ∃ W : SpatialCanonicalWitness (H.toHistory.stageMetric (H.toHistory.activeStage t) t)
+    (hwit : ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.toHistory.stageMetric (H.toHistory.activeStage t) t)
       ε C1 C2 p, W.capTubeHasNeckChart ε)
     (hball : H.toHistory.isParabolicallyRmControlledBall t p r) :
     ENNReal.ofReal κW * ENNReal.ofReal r ^ 3 ≤
@@ -240,7 +240,7 @@ theorem exists_spatialCanonicalWitness_of_spatiallyCanonicalBefore_on_eventSlab 
     (ht : (t : ℝ) ∈ Ioo (H.time i.castSucc) t₁) :
     ∀ p : (H.toHistory.stageAt t).Carrier,
       qs < metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage t) t) p →
-      ∃ W : SpatialCanonicalWitness (H.toHistory.stageMetric (H.toHistory.activeStage t) t)
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.toHistory.stageMetric (H.toHistory.activeStage t) t)
         ε C1 C2 p, W.capTubeHasNeckChart ε := by
   change ∀ p : (H.toHistory.stage (H.toHistory.activeStage t)).Carrier, _
   rw [hi]
@@ -256,7 +256,7 @@ theorem exists_spatialCanonicalWitness_of_spatiallyCanonicalBefore_on_terminalSl
     (ht : (t : ℝ) ∈ Ioo (H.time (Fin.last H.eventCount)) t₁) :
     ∀ p : (H.toHistory.stageAt t).Carrier,
       qs < metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage t) t) p →
-      ∃ W : SpatialCanonicalWitness (H.toHistory.stageMetric (H.toHistory.activeStage t) t)
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.toHistory.stageMetric (H.toHistory.activeStage t) t)
         ε C1 C2 p, W.capTubeHasNeckChart ε := by
   change ∀ p : (H.toHistory.stage (H.toHistory.activeStage t)).Carrier, _
   rw [hlastA]
@@ -312,11 +312,11 @@ private theorem noncollapsedAtRegularTimesBefore_of_slab_supply
         riemannianVolumeMeasure ThreeModel P.Carrier g (riemannianBallOf g p r))
     (hκW : 0 ≤ κW)
     (hW : ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {x : P.Carrier}
-      (W : SpatialCanonicalWitness g ε C1 C2 x), W.capTubeHasNeckChart ε →
+      (W : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 x), W.capTubeHasNeckChart ε →
       SimplyConnectedSpace (connectedComponent x) → ∀ r : ℝ, 0 < r →
       r ^ 4 * normSq0S g x 4 (metricRm04At g x) ≤ 1 →
       ENNReal.ofReal (κW * r ^ 3) ≤
-        riemannianVolumeMeasure ThreeSpaceModel P.Carrier g (riemannianBallOf g x r))
+        riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.Carrier g (riemannianBallOf g x r))
     (hsimply : ∀ (t : Icc (0 : ℝ) H.toHistory.horizon) (x : (H.toHistory.stageAt t).Carrier),
       SimplyConnectedSpace (connectedComponent x))
     (habove : H.NoncollapsedAboveBefore κ₁ r₀ ε t₀)

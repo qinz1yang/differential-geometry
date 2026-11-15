@@ -31,14 +31,14 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 theorem exists_spatial_neck_of_noncompact_ancient_oriented_pointed_limit
-    {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel}
-    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
+    {X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
+    (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) (hbase : PointedFlowScalarAtBase F 1)
     (hnoncompact : NoncompactSpace F.M) {subseq : ℕ → ℕ}
     (Phi : PointedRiemannianConvergenceMaps X (F.atTime 0) subseq)
     (orient : ∀ i, TangentOrientationSection (X.obj i).M)
     {epsilon : ℝ} (hepsilon : 0 < epsilon) (hsmall : epsilon < 1 / 11) :
-    ∃ p : F.M, Nonempty (SpatialNeck (F.S.base.metric 0) epsilon p) := by
+    ∃ p : F.M, Nonempty (Neck.SpatialNeck (F.S.base.metric 0) epsilon p) := by
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   rcases (xor_iff_or_and_not_and _ _).mp
       (ancientKappa_three_dimensional_split_branch F hF hdim) with ⟨hbranch, _⟩
@@ -85,8 +85,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 theorem exists_comparable_spatial_neck_centers_of_noncompact_ancient_oriented_pointed_limit
-    {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel}
-    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
+    {X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
+    (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) (hbase : PointedFlowScalarAtBase F 1)
     (hnoncompact : NoncompactSpace F.M)
     {subseq : ℕ → ℕ}
@@ -101,11 +101,11 @@ theorem exists_comparable_spatial_neck_centers_of_noncompact_ancient_oriented_po
           (X.obj (subseq i)).basepoint r ∧
         c ≤ metricScalarAt (X.obj (subseq i)).metric (Phi.map i p) ∧
         metricScalarAt (X.obj (subseq i)).metric (Phi.map i p) ≤ B ∧
-        Nonempty (SpatialNeck (X.obj (subseq i)).metric (2 * alpha) (Phi.map i p)) := by
-  have htol : neckModelTolerance alpha < 1 / 11 :=
-    (neckModelTolerance_le alpha).trans_lt (by linarith)
+        Nonempty (Neck.SpatialNeck (X.obj (subseq i)).metric (2 * alpha) (Phi.map i p)) := by
+  have htol : Neck.neckModelTolerance alpha < 1 / 11 :=
+    (Neck.neckModelTolerance_le alpha).trans_lt (by linarith)
   obtain ⟨p, ⟨nk⟩⟩ := exists_spatial_neck_of_noncompact_ancient_oriented_pointed_limit
-    F hF hbase hnoncompact Phi orient (neckModelTolerance_pos ha) htol
+    F hF hbase hnoncompact Phi orient (Neck.neckModelTolerance_pos ha) htol
   let _ : PreconnectedSpace (F.atTime 0).M := hF.connected.toPreconnectedSpace
   have hcomplete : MetricComplete (F.atTime 0) := hF.complete 0 (by simp)
   have href : ∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric := by
@@ -152,7 +152,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem exists_uniform_compact_or_spatial_neck_of_oriented_ancient_kappa
     (kappa : ℝ) {alpha : ℝ} (ha : 0 < alpha) (hsmall : alpha < 1 / 32) :
     ∃ r C : ℝ, 0 < r ∧ 0 < C ∧
-      ∀ F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval,
+      ∀ F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval,
         IsAncientKappaSolution kappa F → PointedFlowScalarAtBase F 1 →
         TangentOrientationSection F.M →
         (CompactSpace F.M ∧ ∀ p : F.M,
@@ -161,22 +161,22 @@ theorem exists_uniform_compact_or_spatial_neck_of_oriented_ancient_kappa
         ∃ p : F.M,
           p ∈ riemannianClosedBallOf (F.S.base.metric 0) F.basepoint r ∧
           C⁻¹ ≤ F.S.scalar 0 p ∧ F.S.scalar 0 p ≤ C ∧
-          Nonempty (SpatialNeck (F.S.base.metric 0) (2 * alpha) p) := by
-  let Good (r C : ℝ) (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) : Prop :=
+          Nonempty (Neck.SpatialNeck (F.S.base.metric 0) (2 * alpha) p) := by
+  let Good (r C : ℝ) (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) : Prop :=
     (CompactSpace F.M ∧ ∀ p : F.M,
       p ∈ riemannianClosedBallOf (F.S.base.metric 0) F.basepoint r ∧
       C⁻¹ ≤ F.S.scalar 0 p ∧ F.S.scalar 0 p ≤ C) ∨
     ∃ p : F.M,
       p ∈ riemannianClosedBallOf (F.S.base.metric 0) F.basepoint r ∧
       C⁻¹ ≤ F.S.scalar 0 p ∧ F.S.scalar 0 p ≤ C ∧
-      Nonempty (SpatialNeck (F.S.base.metric 0) (2 * alpha) p)
+      Nonempty (Neck.SpatialNeck (F.S.base.metric 0) (2 * alpha) p)
   change ∃ r C : ℝ, 0 < r ∧ 0 < C ∧
-    ∀ F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval,
+    ∀ F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval,
       IsAncientKappaSolution kappa F → PointedFlowScalarAtBase F 1 →
       TangentOrientationSection F.M → Good r C F
   classical
   by_contra hnone
-  have hbad (n : ℕ) : ∃ F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval,
+  have hbad (n : ℕ) : ∃ F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval,
       ∃ o : TangentOrientationSection F.M,
       IsAncientKappaSolution kappa F ∧ PointedFlowScalarAtBase F 1 ∧
       ¬ Good ((n : ℝ) + 1) ((n : ℝ) + 1) F := by
@@ -194,12 +194,12 @@ theorem exists_uniform_compact_or_spatial_neck_of_oriented_ancient_kappa
   have hthreshold : Tendsto (fun i => (phi i : ℝ) + 1) atTop atTop :=
     (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop).comp hphi.tendsto_atTop
   by_cases hcompact : CompactSpace L.M
-  · let _ : PreconnectedSpace (L.atTime (I := ThreeSpaceModel) 0).M := hL.connected.toPreconnectedSpace
-    have hcompact0 : CompactSpace (L.atTime (I := ThreeSpaceModel) 0).M := hcompact
-    let _ : CompactSpace (L.atTime (I := ThreeSpaceModel) 0).M := hcompact0
+  · let _ : PreconnectedSpace (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0).M := hL.connected.toPreconnectedSpace
+    have hcompact0 : CompactSpace (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0).M := hcompact
+    let _ : CompactSpace (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0).M := hcompact0
     obtain ⟨r, c, B, hr, hc, hB, hmodels⟩ :=
       exists_eventually_scalar_bounds_and_bounded_radius_of_compact_positive_limit
-        (L := L.atTime (I := ThreeSpaceModel) 0) F C0 hC0
+        (L := L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0) F C0 hC0
         (fun i => (hX (phi i)).connected.toPreconnectedSpace)
         (fun p => ancientKappa_scalar_pos L hL le_rfl p)
     have hlarge : ∀ᶠ i in atTop, max r (max B c⁻¹) ≤ (phi i : ℝ) + 1 :=

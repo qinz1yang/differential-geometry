@@ -29,7 +29,7 @@ variable {P : OrientedThreeStage.{u}} {u σ : ℝ}
 
 theorem closedSlab_eventually_comparison (S : P.ClosedSlab u σ) (k : ℕ) {δ : ℝ}
     (hδ : 0 < δ) :
-    ∀ᶠ t in 𝓝[<] σ, Nonempty (MetricComparisonOn (fun _ => S.flow.base.metric t)
+    ∀ᶠ t in 𝓝[<] σ, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => S.flow.base.metric t)
       (fun _ => S.flow.base.metric σ) (DifferentialGeometry.PartialDiffeomorph.refl
         (I := ThreeModel) P.Carrier) univ {0} k δ) := by
   classical
@@ -53,7 +53,7 @@ theorem closedSlab_eventually_comparison (S : P.ClosedSlab u σ) (k : ℕ) {δ :
           hb t ht x (mem_univ x))
   filter_upwards [hmain] with t ht
   obtain ⟨D⟩ := ht
-  exact ⟨Geometry.Metric.MetricComparisonOn.mono (MetricComparisonOn.ofMapMetricApproximation D {0})
+  exact ⟨Geometry.Metric.Comparison.MetricComparisonOn.mono (Geometry.Metric.Comparison.MetricComparisonOn.ofMapMetricApproximation D {0})
     subset_rfl le_rfl (min_le_left _ _)⟩
 
 theorem mem_terminalRegularOpen (S : P.ClosedSlab u σ) (y : P.Carrier) :
@@ -110,21 +110,21 @@ theorem gradient_bound_of_eventually (S : P.ClosedSlab u σ) (y : P.Carrier) {C2
     (mul_le_mul_of_nonneg_right hC hQ) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
 
 theorem spatialWitness_of_closedSlab (S : P.ClosedSlab u σ) {y : P.Carrier}
-    {ηfine ηout C1 C2 m : ℝ} (hle : ηfine ≤ neckModelTolerance (ηout / 2))
+    {ηfine ηout C1 C2 m : ℝ} (hle : ηfine ≤ Geometry.Neck.neckModelTolerance (ηout / 2))
     (hηout : ηout < 1 / 11) (hC1 : 1 ≤ C1) (hC2 : 1 ≤ C2) (hm0 : 0 < m) (hm1 : m ≤ 1 / 2)
     (hQ : 0 < metricScalarAt (S.flow.base.metric σ) y)
-    (hfine : ∀ᶠ t in 𝓝[<] σ, ∃ W : SpatialCanonicalWitness (S.flow.base.metric t) ηfine C1 C2 y,
+    (hfine : ∀ᶠ t in 𝓝[<] σ, ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.base.metric t) ηfine C1 C2 y,
       W.capTubeHasNeckChart ηfine ∧ W.HasMargins m)
     {C1out C2out : ℝ} (h1 : 2 * C1 ≤ C1out) (h2 : 1000 * C2 ≤ C2out) :
-    ∃ W : SpatialCanonicalWitness (S.flow.base.metric σ) ηout C1out C2out y,
+    ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.base.metric σ) ηout C1out C2out y,
       W.capTubeHasNeckChart ηout := by
   obtain ⟨t₀, W₀, -, -⟩ := hfine.exists
   have hf0 : 0 < ηfine := W₀.eps_pos
-  have hfo : ηfine ≤ ηout / 2 := hle.trans (neckModelTolerance_le _)
+  have hfo : ηfine ≤ ηout / 2 := hle.trans (Geometry.Neck.neckModelTolerance_le _)
   have hα : 0 < ηout / 2 := by linarith
   have hsmall : 2 * (ηout / 2) < 1 / 11 := by linarith
   obtain ⟨δ, hδ, hT⟩ :=
-    SpatialCanonicalWitness.exists_uniform_comparison_transport_tolerance (P := P.Carrier) hα
+    Geometry.Neck.SpatialCanonicalWitness.exists_uniform_comparison_transport_tolerance (P := P.Carrier) hα
       hsmall hm0 hm1 hC1 hC2 (half_pos hQ)
   have hlow : ∀ᶠ t in 𝓝[<] σ, metricScalarAt (S.flow.base.metric σ) y / 2 ≤
       metricScalarAt (S.flow.base.metric t) y :=
@@ -137,8 +137,8 @@ theorem spatialWitness_of_closedSlab (S : P.ClosedSlab u σ) {y : P.Carrier}
   obtain ⟨t, ⟨W, hWc, hWm⟩, ⟨Cmp⟩, hQt⟩ :=
     (hfine.and ((S.closedSlab_eventually_comparison
       (max 2 ⌈(2 * (ηout / 2))⁻¹⌉₊) hδ).and hlow)).exists
-  have hnt : neckModelTolerance (ηout / 2) < 1 / 11 :=
-    (neckModelTolerance_le _).trans_lt (by linarith)
+  have hnt : Geometry.Neck.neckModelTolerance (ηout / 2) < 1 / 11 :=
+    (Geometry.Neck.neckModelTolerance_le _).trans_lt (by linarith)
   have hW'c := hWc.mono_eps hle hnt hle hnt
   have hW'm := hasMargins_monoEps hWm hle hnt
   have hcpt := (Geometry.Metric.isClosed_riemannianClosedBallOf
@@ -206,21 +206,21 @@ theorem closedSlab_eventually_edist_le (S : P.ClosedSlab u σ) (o y : P.Carrier)
   rw [hd, ENNReal.ofReal_add hd0 hη.le]
 
 theorem closedSlab_localizedBad (S : P.ClosedSlab u σ) {y o : P.Carrier}
-    {ηfine ηout C1 C2 m : ℝ} (hle : ηfine ≤ neckModelTolerance (ηout / 2))
+    {ηfine ηout C1 C2 m : ℝ} (hle : ηfine ≤ Geometry.Neck.neckModelTolerance (ηout / 2))
     (hηout : ηout < 1 / 11) (hC1 : 1 ≤ C1) (hC2 : 1 ≤ C2) (hm0 : 0 < m) (hm1 : m ≤ 1 / 2)
     (hQ : 0 < metricScalarAt (S.flow.base.metric σ) y) {C1out C2out : ℝ}
     (h1 : 2 * C1 ≤ C1out) (h2 : 1000 * C2 ≤ C2out)
-    (hnot : ¬ ∃ W : SpatialCanonicalWitness (S.flow.base.metric σ) ηout C1out C2out y,
+    (hnot : ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.base.metric σ) ηout C1out C2out y,
       W.capTubeHasNeckChart ηout) (L : ℝ) (hL : 0 < L) :
     LeftLocalizedBadAt (X := fun _ : ℝ => P.Carrier) (fun t : ℝ => t)
-      (fun t z => ¬ ∃ W : SpatialCanonicalWitness (S.flow.base.metric t) ηfine C1 C2 z,
+      (fun t z => ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.base.metric t) ηfine C1 C2 z,
         W.capTubeHasNeckChart ηfine ∧ W.HasMargins m)
       (fun t z => metricScalarAt (S.flow.base.metric t) z)
       (fun t z => riemannianEDistOf (I := ThreeModel) (S.flow.base.metric t) o z)
       σ (metricScalarAt (S.flow.base.metric σ) y) L
       (riemannianEDistOf (I := ThreeModel) (S.flow.base.metric σ) o y) := by
   intro δ hδ ε hε
-  have hbad : ∃ᶠ t in 𝓝[<] σ, ¬ ∃ W : SpatialCanonicalWitness (S.flow.base.metric t) ηfine C1 C2 y,
+  have hbad : ∃ᶠ t in 𝓝[<] σ, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.base.metric t) ηfine C1 C2 y,
       W.capTubeHasNeckChart ηfine ∧ W.HasMargins m := by
     intro h
     exact hnot (S.spatialWitness_of_closedSlab hle hηout hC1 hC2 hm0 hm1 hQ

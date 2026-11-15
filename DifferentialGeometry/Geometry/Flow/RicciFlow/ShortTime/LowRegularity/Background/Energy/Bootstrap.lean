@@ -51,12 +51,12 @@ structure BackgroundSmoothRicciDeTurckSolution (g g_bg : SmoothRiemannianMetric 
     (K : LowRegularityBoundParameters) (T : ℝ) where
   carrier : MaximalRegularitySolutionSpace (I := I) (M := M)
     (g := g) (r := 0) (s := 2) (2 : ℝ) T
-  modePath : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ
+  modePath : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ
   radius : ℝ
   trace_zero : timeH1.trace0 _ T carrier = 0
   mode_smooth : ∀ i, ContDiff ℝ ∞ (modePath i)
   mode_mass : ∀ (j : ℕ) (τ : ℝ), 0 ≤ τ →
-    ∃ B : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ, Summable B ∧
+    ∃ B : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ, Summable B ∧
       ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
         tensorSobolevWeight (I := I) (M := M) i τ *
             (iteratedDeriv j (modePath i) t) ^ 2 ≤ B i
@@ -66,7 +66,7 @@ structure BackgroundSmoothRicciDeTurckSolution (g g_bg : SmoothRiemannianMetric 
         (tensorHsToL2 (I := I) (M := M) (g := g) (r := 0) (s := 2)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2)
           (show (0 : ℝ) ≤ (2 : ℝ) by norm_num) (timeH1.toFun carrier t)) i =
-      perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) (modePath i) t
+      perModeConvolution (Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) (modePath i) t
   state_bound : ∀ t ∈ Set.Icc (0 : ℝ) T, ‖timeH1.toFun carrier t‖ ≤
     lowRegularityStateRadius K.top K.slope K.outer K.realize
   radius_pos : 0 < radius
@@ -106,10 +106,10 @@ theorem exists_background_smooth_ricciDeTurck_solution_of_all_order_mode_bounds
       g g_bg K hK hT hT1 uLo gforce)
     (hmass : ∀ σ : ℝ, ∃ Cσ : ℝ, ∀ t ∈ Set.Icc (0 : ℝ) T,
       Summable (fun i => tensorSobolevWeight (I := I) (M := M) i σ *
-          (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+          (perModeConvolution (Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
             (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u) t) ^ 2) ∧
         ∑' i, tensorSobolevWeight (I := I) (M := M) i σ *
-            (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
+            (perModeConvolution (Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
               (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u) t) ^ 2 ≤ Cσ) :
     Nonempty (BackgroundSmoothRicciDeTurckSolution (I := I) (M := M) g g_bg K T) := by
   let R := lowRegularityStateRadius K.top K.slope K.outer K.realize

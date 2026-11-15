@@ -75,12 +75,12 @@ theorem exists_history_seed_neck
       metricScalarAt (H.stageMetric (H.activeStage t) t) x)
     (hW : ∀ y ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
       Kb * (r ^ 2)⁻¹ ≤ metricScalarAt (H.stageMetric (H.activeStage t) t) y →
-        ∃ W : SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ε C1 C2 y,
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ε C1 C2 y,
           W.capTubeHasNeckChart ε) :
     ∃ y ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
       metricScalarAt (H.stageMetric (H.activeStage t) t) y =
         2 * C2 * (max 4 (2 * Kb) * (r ^ 2)⁻¹) ∧
-      Nonempty (SpatialNeck (H.stageMetric (H.activeStage t) t) α y) := by
+      Nonempty (Geometry.Neck.SpatialNeck (H.stageMetric (H.activeStage t) t) α y) := by
   obtain ⟨hQ, h3, hKb, hhalf⟩ := seed_threshold_bounds Kb hsmall.1
   have hp : p ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p r := by
     change riemannianEDistOf _ p p < ENNReal.ofReal r

@@ -110,11 +110,11 @@ theorem
     by_cases hv0 : v = 0
     · simp [hv0]
     · exact (((X.term i).S.base.metric s).pos x v hv0).le
-  have hricNonneg : ∀ w : TangentSpace ThreeSpaceModel x,
+  have hricNonneg : ∀ w : TangentSpace Topology.Manifold.ThreeSpaceModel x,
       0 ≤ (X.term i).S.ricciAt s x (vec2 w w) := fun w =>
     ricciAt_nonnegative_of_pointedFlowNonnegativeCurvatureOperator (X.term i) s
       (hcone' eps heps (hle.trans (min_le_right epsStar epsStar')) X i s hwin) x w
-  have hup := metricRicciAt_le_scalar_mul_inner_of_ricci_nonnegative (I := ThreeSpaceModel)
+  have hup := metricRicciAt_le_scalar_mul_inner_of_ricci_nonnegative (I := Topology.Manifold.ThreeSpaceModel)
     ((X.term i).S.base.metric s) x (by simp [ThreeSpace]) hricNonneg v
   have hdim : ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * (C / 2) = C := by
     have h3 : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]

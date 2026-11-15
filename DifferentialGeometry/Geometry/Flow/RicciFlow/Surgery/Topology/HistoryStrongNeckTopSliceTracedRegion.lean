@@ -55,9 +55,9 @@ theorem exists_eventually_isTracedRegion_of_forall_neckAlternative_at_top
           (A / Real.sqrt (R n)),
         c * R n ≤ metricScalarAt
             ((H n).toHistory.stageMetric ((H n).toHistory.activeStage (t n)) (t n)) x →
-        ∀ W : SpatialCanonicalWitness
+        ∀ W : Geometry.Neck.SpatialCanonicalWitness
             ((H n).toHistory.stageMetric ((H n).toHistory.activeStage (t n)) (t n)) ε C1 C2 x,
-          W.capTubeHasNeckChart ε → ∃ nk, W.alternative = SpatialCanonicalAlternative.neck nk) :
+          W.capTubeHasNeckChart ε → ∃ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk) :
     ∀ A : ℝ, 0 < A → ∃ θ K : ℝ, 0 < θ ∧ 0 ≤ K ∧ ∀ᶠ n in atTop,
       (H n).toHistory.isTracedRegion (t n) (y n) (A / Real.sqrt (R n)) (θ / R n) (K * R n) := by
   intro A hA

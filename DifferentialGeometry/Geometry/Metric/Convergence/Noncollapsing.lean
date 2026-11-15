@@ -211,18 +211,18 @@ theorem exists_pointed_buffered_ball_volume_le_at
   rw [himage] at hv
   exact hv.trans (mul_le_mul_right (measure_mono hAr) _)
 
-def MetricNoncollapsed (P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel)
+def MetricNoncollapsed (P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel)
     (kappa : ℝ) (scales : Set ℝ) : Prop :=
   ∀ x : P.M, ∀ r ∈ scales, 0 < r →
-    (∀ y ∈ riemannianBallOf (I := ThreeSpaceModel) P.metric x r,
-      r ^ 4 * Tensor0SBundle.normSq0S (I := ThreeSpaceModel) P.metric y 4 (metricRm04At P.metric y) ≤ 1) →
+    (∀ y ∈ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) P.metric x r,
+      r ^ 4 * Tensor0SBundle.normSq0S (I := Topology.Manifold.ThreeSpaceModel) P.metric y 4 (metricRm04At P.metric y) ≤ 1) →
     ENNReal.ofReal (kappa * r ^ 3) ≤
-      riemannianVolumeMeasure ThreeSpaceModel P.M P.metric (riemannianBallOf (I := ThreeSpaceModel) P.metric x r)
+      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.M P.metric (riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) P.metric x r)
 
 end Pointed
 
-theorem noncollapse_passes_to_limit (X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel)
-    (P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel) (f : ℕ → ℕ) (hf : StrictMono f)
+theorem noncollapse_passes_to_limit (X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel)
+    (P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel) (f : ℕ → ℕ) (hf : StrictMono f)
     (F : PointedRiemannianConvergenceMaps X P f) (conv : MetricConvergenceData F)
     (canonical_domains : ∀ k,
       conv.domain k = CanonicalMetricCompactness.canonicalSourceData F k)
@@ -272,9 +272,9 @@ theorem noncollapse_passes_to_limit (X : PointedRiemannianSeq.{u, 0, 0} ThreeSpa
       ENNReal.continuous_ofReal.continuousAt.tendsto.comp hsqrt
   have hright : Filter.Tendsto (fun j =>
       ENNReal.ofReal (Real.sqrt ((1 + epsilon j) ^ Module.finrank ℝ ThreeSpace)) *
-        riemannianVolumeMeasure ThreeSpaceModel P.M P.metric (riemannianBallOf P.metric z r))
+        riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.M P.metric (riemannianBallOf P.metric z r))
       Filter.atTop
-      (𝓝 (riemannianVolumeMeasure ThreeSpaceModel P.M P.metric (riemannianBallOf P.metric z r))) := by
+      (𝓝 (riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.M P.metric (riemannianBallOf P.metric z r))) := by
     simpa only [one_mul] using ENNReal.Tendsto.mul_const hcoef (Or.inl one_ne_zero)
   rw [← hconv]
   refine le_of_tendsto_of_tendsto' hleft hright fun j => ?_
@@ -289,11 +289,11 @@ theorem noncollapse_passes_to_limit (X : PointedRiemannianSeq.{u, 0, 0} ThreeSpa
       _ < r := (div_lt_self hr (by linarith))
   obtain ⟨kv, hkv⟩ :=
     exists_pointed_buffered_ball_volume_le_at
-      (I := ThreeSpaceModel) (X := X) (L := P) (subseq := f) (Φ := F) conv hreference complete z
+      (I := Topology.Manifold.ThreeSpaceModel) (X := X) (L := P) (subseq := f) (Φ := F) conv hreference complete z
       hsj he hbuffer he
   obtain ⟨kc, hkc⟩ :=
     DifferentialGeometry.Geometry.Metric.Convergence.exists_pointed_ball_curvature_control
-      (I := ThreeSpaceModel) (X := X) (L := P) (subseq := f) (Φ := F) conv canonical_domains complete z
+      (I := Topology.Manifold.ThreeSpaceModel) (X := X) (L := P) (subseq := f) (Φ := F) conv canonical_domains complete z
       hsj he hbuffer hcurvature
   obtain ⟨krad, hkrad⟩ := Filter.eventually_atTop.mp
     ((hradii.comp hf.tendsto_atTop).eventually (Filter.eventually_ge_atTop (s j)))
@@ -304,7 +304,7 @@ theorem noncollapse_passes_to_limit (X : PointedRiemannianSeq.{u, 0, 0} ThreeSpa
     (hkc (max kv (max kc krad))
       (le_trans (le_max_left _ _) (le_max_right _ _)))
   have hnc' : ENNReal.ofReal kappa * ENNReal.ofReal (s j) ^ Module.finrank ℝ ThreeSpace ≤
-      riemannianVolumeMeasure ThreeSpaceModel (X.obj (f (max kv (max kc krad)))).M
+      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel (X.obj (f (max kv (max kc krad)))).M
         (X.obj (f (max kv (max kc krad)))).metric
         (riemannianBallOf (X.obj (f (max kv (max kc krad)))).metric
           (F.map (max kv (max kc krad)) z) (s j)) := by

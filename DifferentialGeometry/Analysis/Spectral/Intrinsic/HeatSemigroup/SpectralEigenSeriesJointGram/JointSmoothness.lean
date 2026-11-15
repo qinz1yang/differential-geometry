@@ -111,7 +111,7 @@ omit [BoundarylessManifold I M] in
 theorem allHs_of_weighted_summable
     (g : SmoothRiemannianMetric I M) (u : TensorL2 0 2 g)
     (hsum : ∀ σ : ℝ, 0 ≤ σ →
-      Summable (fun i : TensorEigenIdx (I := I) (M := M) g 0 2 =>
+      Summable (fun i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 =>
         tensorSobolevWeight (I := I) (M := M) i σ *
           (tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2) u i) ^ 2)) :
@@ -123,8 +123,8 @@ theorem allHs_of_weighted_summable
 omit [BoundarylessManifold I M] in
 private theorem ccTensorBilinSymm_finiteEigenCombo
     (g : SmoothRiemannianMetric I M)
-    (F : Finset (TensorEigenIdx (I := I) (M := M) g 0 2))
-    (c : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
+    (F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
     (x : M) (v w : TangentSpace I x) :
     ccTensorBilinSymm (I := I) g (finiteEigenCombo (I := I) (M := M) g F c) x v w =
       ∑ i ∈ F, c i *
@@ -397,15 +397,15 @@ theorem tendsto_ccTensorBilinSymm_spectralPartialSum
 private theorem realizedChartGramIncrement_eigenSeries_eq
     (g : SmoothRiemannianMetric I M) {T : ℝ} (hT : 0 < T)
     (T_rep : ℝ → SmoothCcTensor g 0 2)
-    (φ : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ)
+    (φ : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ)
     (hφ_smooth : ∀ i, ContDiff ℝ ∞ (φ i))
     (hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g 0 2),
+      ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2),
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2)
             (SmoothCcTensor.toL2 (g := g) (r := 0) (s := 2) (T_rep t)) i = φ i t)
     (hmodemass : ∀ (k : ℕ) (σ : ℝ), 0 ≤ σ →
-      ∃ Cmaj : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ, Summable Cmaj ∧
+      ∃ Cmaj : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ, Summable Cmaj ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv k (φ i) t) ^ 2 ≤ Cmaj i)
@@ -502,15 +502,15 @@ private theorem realizedChartGramIncrement_eigenSeries_eq
 theorem realizedChartGramIncrement_euclidean_contDiffOn
     (g : SmoothRiemannianMetric I M) {T : ℝ} (hT : 0 < T)
     (T_rep : ℝ → SmoothCcTensor g 0 2)
-    (φ : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ)
+    (φ : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ)
     (hφ_smooth : ∀ i, ContDiff ℝ ∞ (φ i))
     (hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g 0 2),
+      ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2),
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2)
             (SmoothCcTensor.toL2 (g := g) (r := 0) (s := 2) (T_rep t)) i = φ i t)
     (hmodemass : ∀ (k : ℕ) (σ : ℝ), 0 ≤ σ →
-      ∃ Cmaj : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ, Summable Cmaj ∧
+      ∃ Cmaj : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ, Summable Cmaj ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv k (φ i) t) ^ 2 ≤ Cmaj i)
@@ -558,11 +558,11 @@ theorem realizedChartGramIncrement_euclidean_contDiffOn
     eigenChartIncrementMode_iteratedFDerivWithin_summable_majorant
       (I := I) (M := M) (T := T) g hT φ hφ_smooth hmodemass α i' j' hBc_compact huniqBc hBc_sub
   classical
-  let v : ℕ → TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
+  let v : ℕ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
     fun k => Classical.choose (hmajorant k)
   have hv_def : v = (fun k => Classical.choose (hmajorant k)) := rfl
   have hv_spec : ∀ k, Summable (v k) ∧
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g 0 2) (q : ℝ × E),
+      ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) (q : ℝ × E),
         q ∈ Set.Icc (0 : ℝ) T ×ˢ Bc →
         ‖iteratedFDerivWithin ℝ k (eigenChartIncrementMode (I := I) (M := M) g φ α i' j' i)
             (Set.Icc (0 : ℝ) T ×ˢ Bc) q‖ ≤ v k i :=
@@ -590,15 +590,15 @@ theorem realizedChartGramIncrement_euclidean_contDiffOn
 private theorem realizedChartGramIncrement_alongChart_contMDiffOn
     (g : SmoothRiemannianMetric I M) {T : ℝ} (hT : 0 < T)
     (T_rep : ℝ → SmoothCcTensor g 0 2)
-    (φ : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ)
+    (φ : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ)
     (hφ_smooth : ∀ i, ContDiff ℝ ∞ (φ i))
     (hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g 0 2),
+      ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2),
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2)
             (SmoothCcTensor.toL2 (g := g) (r := 0) (s := 2) (T_rep t)) i = φ i t)
     (hmodemass : ∀ (k : ℕ) (σ : ℝ), 0 ≤ σ →
-      ∃ Cmaj : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ, Summable Cmaj ∧
+      ∃ Cmaj : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ, Summable Cmaj ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv k (φ i) t) ^ 2 ≤ Cmaj i)
@@ -660,15 +660,15 @@ theorem jointChartGramSmooth_of_spectralSmooth_timeSmooth
     (T_rep : ℝ → SmoothCcTensor g 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : ∀ t : ℝ, metricCauchySchwarzBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g (T_rep t)) δ)
-    (φ : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ)
+    (φ : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ)
     (hφ_smooth : ∀ i, ContDiff ℝ ∞ (φ i))
     (hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g 0 2),
+      ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2),
         tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2)
             (SmoothCcTensor.toL2 (g := g) (r := 0) (s := 2) (T_rep t)) i = φ i t)
     (hmodemass : ∀ (k : ℕ) (σ : ℝ), 0 ≤ σ →
-      ∃ Cmaj : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ, Summable Cmaj ∧
+      ∃ Cmaj : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ, Summable Cmaj ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv k (φ i) t) ^ 2 ≤ Cmaj i) :
@@ -718,9 +718,9 @@ private local instance tensorRSModel02NormedSpace_local :
 
 def eigenRawIncrementMode
     (g : SmoothRiemannianMetric I M)
-    (φ : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ)
+    (φ : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ)
     (α : M) (Jdx : Fin 2 → Fin (Module.finrank ℝ E))
-    (i : TensorEigenIdx (I := I) (M := M) g 0 2) : ℝ × E → ℝ :=
+    (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) : ℝ × E → ℝ :=
   fun q : ℝ × E =>
     φ i q.1 * tensorChartComponentOnModel (I := I) (M := M) g
       (eigenvectorSmooth (I := I) (M := M) g 0 2 i) α Jdx q.2
@@ -728,10 +728,10 @@ def eigenRawIncrementMode
 omit [BoundarylessManifold I M] in
 lemma eigenRawIncrementMode_contDiffOn_ofOrder
     (g : SmoothRiemannianMetric I M) {T : ℝ} (kk : ℕ)
-    (φ : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ)
+    (φ : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ)
     (hφ_smooth : ∀ i, ContDiff ℝ (kk : ℕ) (φ i))
     (α : M) (Jdx : Fin 2 → Fin (Module.finrank ℝ E))
-    (i : TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
     ContDiffOn ℝ (kk : ℕ) (eigenRawIncrementMode (I := I) (M := M) g φ α Jdx i)
       (Set.Icc (0 : ℝ) T ×ˢ interior (extChartAt I α).target) := by
   have htime : ContDiffOn ℝ (kk : ℕ) (fun q : ℝ × E => φ i q.1)
@@ -748,10 +748,10 @@ lemma eigenRawIncrementMode_contDiffOn_ofOrder
 
 theorem eigenRawIncrementMode_iteratedFDerivWithin_summable_majorant_ofOrder
     (g : SmoothRiemannianMetric I M) {T : ℝ} (hT : 0 < T) (kk : ℕ)
-    (φ : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ)
+    (φ : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ)
     (hφ_smooth : ∀ i, ContDiff ℝ (kk : ℕ) (φ i))
     (hmodemass : ∀ (j : ℕ), j ≤ kk → ∀ (σ : ℝ), 0 ≤ σ →
-      ∃ Cmaj : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ, Summable Cmaj ∧
+      ∃ Cmaj : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ, Summable Cmaj ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv j (φ i) t) ^ 2 ≤ Cmaj i)
@@ -759,15 +759,15 @@ theorem eigenRawIncrementMode_iteratedFDerivWithin_summable_majorant_ofOrder
     {B : Set E} (hB_compact : IsCompact B) (hB_uniq : UniqueDiffOn ℝ B)
     (hB : B ⊆ interior (extChartAt I α).target) :
     ∀ n : ℕ, n ≤ kk →
-      ∃ v : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ, Summable v ∧
-        ∀ (i : TensorEigenIdx (I := I) (M := M) g 0 2) (q : ℝ × E),
+      ∃ v : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ, Summable v ∧
+        ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) (q : ℝ × E),
           q ∈ Set.Icc (0 : ℝ) T ×ˢ B →
           ‖iteratedFDerivWithin ℝ n (eigenRawIncrementMode (I := I) (M := M) g φ α Jdx i)
               (Set.Icc (0 : ℝ) T ×ˢ B) q‖ ≤ v i := by
   classical
   intro n hn
-  let w : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
-    fun i => 1 + TensorEigenIdx.lambda (I := I) (M := M) i
+  let w : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
+    fun i => 1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i
   have hw : ∀ i, 1 ≤ w i := by
     intro i
     dsimp [w]
@@ -805,10 +805,10 @@ lemma exists_rawComponentRaw_eigen_pointwise_le_lambda_pow
     (Jdx : Fin 2 → Fin (Module.finrank ℝ E)) {x : M}
     (hx : x ∈ (chartAt H α).source) :
     ∃ (C : ℝ) (p : ℕ), 0 ≤ C ∧
-      ∀ i : TensorEigenIdx (I := I) (M := M) g 0 2,
+      ∀ i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2,
         |tensorChartComponentRaw (I := I) (M := M) g 0 2
             (eigenvectorSmooth (I := I) (M := M) g 0 2 i) α ![] Jdx x| ≤
-          C * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ p := by
+          C * (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ p := by
   have hx' : x ∈ (extChartAt I α).source := by
     rw [extChartAt_source (I := I)]; exact hx
   set y : E := extChartAt I α x with hy_def
@@ -833,8 +833,8 @@ lemma exists_rawComponentRaw_eigen_pointwise_le_lambda_pow
 omit [BoundarylessManifold I M] in
 lemma tensorChartComponentRaw_finiteEigenCombo
     (g : SmoothRiemannianMetric I M)
-    (F : Finset (TensorEigenIdx (I := I) (M := M) g 0 2))
-    (c : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (α : M)
+    (F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (α : M)
     (Idx : Fin 0 → Fin (Module.finrank ℝ E))
     (Jdx : Fin 2 → Fin (Module.finrank ℝ E)) (x : M) :
     tensorChartComponentRaw (I := I) (M := M) g 0 2
@@ -875,13 +875,13 @@ lemma exists_pdIter_rawCompOnE_eigen_jet_le_lambda_pow
     {B : Set E} (hB_compact : IsCompact B)
     (hB : B ⊆ interior (extChartAt I α).target) :
     ∃ (C : ℝ) (p : ℕ), 0 ≤ C ∧
-      ∀ (m' : ℕ), m' ≤ m → ∀ (i : TensorEigenIdx (I := I) (M := M) g 0 2), ∀ y ∈ B,
+      ∀ (m' : ℕ), m' ≤ m → ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2), ∀ y ∈ B,
         ‖iteratedFDerivWithin ℝ m'
             (DifferentialGeometry.Analysis.iteratedDirDeriv L
               (tensorChartComponentOnModel (I := I) (M := M) g
               (eigenvectorSmooth (I := I) (M := M) g 0 2 i) α Jdx))
             (interior (extChartAt I α).target) y‖ ≤
-          C * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ p := by
+          C * (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ p := by
   classical
   obtain ⟨C, p, hC_nn, hC⟩ := exists_rawCompOnE_eigen_jet_le_lambda_pow (I := I) (M := M)
     g α Jdx (m + L.length) hB_compact hB
@@ -905,38 +905,38 @@ lemma exists_pdIter_rawCompOnE_eigen_jet_le_lambda_pow
           (tensorChartComponentOnModel (I := I) (M := M) g
             (eigenvectorSmooth (I := I) (M := M) g 0 2 i) α Jdx)
           (interior (extChartAt I α).target) y‖ := h1
-    _ ≤ Cnorm * (C * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ p) :=
+    _ ≤ Cnorm * (C * (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ p) :=
         mul_le_mul_of_nonneg_left h2 hCnorm_nn
-    _ = Cnorm * C * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ p := by ring
+    _ = Cnorm * C * (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ p := by ring
 
 omit [BoundarylessManifold I M] in
 theorem eigenTimeSpatialProductMode_iteratedFDerivWithin_summable_majorant_ofOrder
     (g : SmoothRiemannianMetric I M) {T : ℝ} (hT : 0 < T) (kk : ℕ)
-    (φ : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ)
+    (φ : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ)
     (hφ_smooth : ∀ i, ContDiff ℝ (kk : ℕ) (φ i))
     (hmodemass : ∀ (j : ℕ), j ≤ kk → ∀ (σ : ℝ), 0 ≤ σ →
-      ∃ Cmaj : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ, Summable Cmaj ∧
+      ∃ Cmaj : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ, Summable Cmaj ∧
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv j (φ i) t) ^ 2 ≤ Cmaj i)
-    (ψ : TensorEigenIdx (I := I) (M := M) g 0 2 → E → ℝ)
+    (ψ : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → E → ℝ)
     {O : Set E} (hO_open : IsOpen O)
     (hψ_smooth : ∀ i, ContDiffOn ℝ ∞ (ψ i) O)
     {B : Set E} (hB_uniq : UniqueDiffOn ℝ B) (hBO : B ⊆ O)
     (Csp : ℝ) (pSp : ℕ) (hCsp_nn : 0 ≤ Csp)
-    (hCsp : ∀ (n : ℕ), n ≤ kk → ∀ (i : TensorEigenIdx (I := I) (M := M) g 0 2),
+    (hCsp : ∀ (n : ℕ), n ≤ kk → ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2),
       ∀ y ∈ B, ‖iteratedFDerivWithin ℝ n (ψ i) O y‖ ≤
-        Csp * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ pSp) :
+        Csp * (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ pSp) :
     ∀ n : ℕ, n ≤ kk →
-      ∃ v : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ, Summable v ∧
-        ∀ (i : TensorEigenIdx (I := I) (M := M) g 0 2) (q : ℝ × E),
+      ∃ v : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ, Summable v ∧
+        ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) (q : ℝ × E),
           q ∈ Set.Icc (0 : ℝ) T ×ˢ B →
           ‖iteratedFDerivWithin ℝ n (fun p : ℝ × E => φ i p.1 * ψ i p.2)
               (Set.Icc (0 : ℝ) T ×ˢ B) q‖ ≤ v i := by
   classical
   intro n hn
-  let w : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
-    fun i => 1 + TensorEigenIdx.lambda (I := I) (M := M) i
+  let w : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
+    fun i => 1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i
   have hw : ∀ i, 1 ≤ w i := by
     intro i
     dsimp [w]

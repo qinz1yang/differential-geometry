@@ -145,10 +145,10 @@ universe u
 theorem exists_strongNeck_of_cyl2_close {ε μ : ℝ} (hε : 0 < ε) (hε11 : ε < 1 / 11)
     (hμ : 0 < μ) :
     ∃ δ : ℝ, 0 < δ ∧ ∃ p : ℕ, ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
-      (S : SolutionOn (I := ThreeSpaceModel) (M := M) D), IsSolutionOn S →
+      [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
+      (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D), IsSolutionOn S →
       ∀ (t : ℝ) (yStar : SpatialNeckSphere) (f : C(spatialNeckBuffer ε, M))
-        (hf : _root_.Manifold.IsSmoothEmbedding SpatialNeckCylinderModel ThreeSpaceModel ∞ f) (x₀ : M),
+        (hf : _root_.Manifold.IsSmoothEmbedding SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel ∞ f) (x₀ : M),
         f (spatialNeckCentralPoint ε hε yStar) = x₀ → ∀ hQ : 0 < S.scalar t x₀,
       Icc (t - (1 + μ) * (S.scalar t x₀)⁻¹) t ⊆ D.carrier →
       Ioo (t - (1 + μ) * (S.scalar t x₀)⁻¹) t ⊆ D.regular →

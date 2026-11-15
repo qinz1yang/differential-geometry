@@ -25,12 +25,12 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-  [T2Space (TangentBundle ThreeSpaceModel M)]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+  [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)]
 
 theorem exists_highCurvatureFlowSequence_local_pullback_solutions
     {T A : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (o : TangentOrientationSection M) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
@@ -42,17 +42,17 @@ theorem exists_highCurvatureFlowSequence_local_pullback_solutions
     (hconn : ConnectedSpace P.limit.M)
     (U : TopologicalSpace.Opens P.limit.M) (hU : IsCompact (closure (U : Set P.limit.M)))
     (hA : 0 < A) :
-    ∃ N : ℕ, ∃ F : ℕ → SolutionOn (I := ThreeSpaceModel) (M := U)
+    ∃ N : ℕ, ∃ F : ℕ → SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := U)
         (RealTimeInterval.closed (-A) 0 (by linarith)),
       (∀ i, IsSolutionOn (F i)) ∧
       (∀ i, (U : Set P.limit.M) ⊆ (P.maps.partialDiffeomorph (i + N)).source) ∧
-      (∀ i s (y : U) (v w : TangentSpace ThreeSpaceModel y),
+      (∀ i s (y : U) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel y),
         ((F i).base.metric s).inner y v w =
           (((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term
             (P.subseq (i + N))).S.base.metric s).inner
             (P.maps.partialDiffeomorph (i + N) y)
-            (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (i + N)) y v)
-            (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (i + N)) y w)) ∧
+            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (i + N)) y v)
+            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (i + N)) y w)) ∧
       MetricCInfConvergenceOnCompacts (fun i => (F i).base.metric 0)
         (P.limit.metric.restrictOpen U) (P.limit.metric.restrictOpen U) ∧
       ∃ C : ℕ → ℝ, (∀ m, 0 ≤ C m) ∧ ∀ i m s, s ∈ Icc (-A) 0 → ∀ y : U,
@@ -60,7 +60,7 @@ theorem exists_highCurvatureFlowSequence_local_pullback_solutions
   let X := highCurvatureFlowSequence hT S hS x t htmem htpos hpos
   let _ : ConnectedSpace P.limit.M := hconn
   let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel U.isOpen)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel U.isOpen)
   have href : ∀ i, (P.convergence.metrics.domain i).referenceMetric =
       (P.convergence.metrics.domain i).limitMetric := by
     intro i
@@ -86,13 +86,13 @@ theorem exists_highCurvatureFlowSequence_local_pullback_solutions
       linarith
     simpa only [neg_mul] using (le_div_iff₀ (hpos _)).mp hlo
   let D := RealTimeInterval.closed (-A) 0 (by linarith : -A ≤ 0)
-  have hpull (i : ℕ) : ∃ F : SolutionOn (I := ThreeSpaceModel) (M := U) D,
-      IsSolutionOn F ∧ ∀ s (y : U) (v w : TangentSpace ThreeSpaceModel y),
+  have hpull (i : ℕ) : ∃ F : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := U) D,
+      IsSolutionOn F ∧ ∀ s (y : U) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel y),
         (F.base.metric s).inner y v w =
           ((X.term (P.subseq (i + N))).S.base.metric s).inner
             (P.maps.partialDiffeomorph (i + N) y)
-            (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (i + N)) y v)
-            (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (i + N)) y w) := by
+            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (i + N)) y v)
+            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (i + N)) y w) := by
     obtain ⟨S', hS', hmetric⟩ := KappaSolutions.exists_local_solution_of_partialDiffeomorph
       (X.term (P.subseq (i + N))).S (X.term (P.subseq (i + N))).isSolution
       (P.maps.partialDiffeomorph (i + N)) U (hsource i)
@@ -105,7 +105,7 @@ theorem exists_highCurvatureFlowSequence_local_pullback_solutions
       (fun i => (F i).base.metric 0) (fun i => hmetric i 0)
   · intro i m s hsi y
     have he := @curvDerivNorm_eq_of_partialDiffeomorph_restriction ThreeSpace ThreeSpace
-      P.limit.M (X.term (P.subseq (i + N))).M _ _ _ _ ThreeSpaceModel
+      P.limit.M (X.term (P.subseq (i + N))).M _ _ _ _ Topology.Manifold.ThreeSpaceModel
       P.limit.topology P.limit.charted P.limit.smooth P.limit.t2
       (X.term (P.subseq (i + N))).topology (X.term (P.subseq (i + N))).charted
       (X.term (P.subseq (i + N))).smooth (X.term (P.subseq (i + N))).t2
@@ -118,7 +118,7 @@ theorem exists_highCurvatureFlowSequence_local_pullback_solutions
 
 theorem exists_highCurvatureFlowSequence_compatible_local_backward_flows_of_closed_oriented
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (o : TangentOrientationSection M) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
@@ -133,20 +133,20 @@ theorem exists_highCurvatureFlowSequence_compatible_local_backward_flows_of_clos
     (hU : ∀ n, IsCompact (closure (U n : Set P.limit.M)))
     (A : ℕ → ℝ) (hA : ∀ n, 0 < A n) :
     ∃ N : ℕ → ℕ,
-      ∃ F : ∀ n, ℕ → SolutionOn (I := ThreeSpaceModel) (M := U n)
+      ∃ F : ∀ n, ℕ → SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := U n)
           (RealTimeInterval.closed (-(A n + 1)) 0 (by have := hA n; linarith)),
         (∀ n i, IsSolutionOn (F n i)) ∧
         (∀ n i, (U n : Set P.limit.M) ⊆ (P.maps.partialDiffeomorph (i + N n)).source) ∧
-        (∀ n i s (y : U n) (v w : TangentSpace ThreeSpaceModel y),
+        (∀ n i s (y : U n) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel y),
           ((F n i).base.metric s).inner y v w =
             (((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term
               (P.subseq (i + N n))).S.base.metric s).inner
               (P.maps.partialDiffeomorph (i + N n) y)
-              (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (i + N n)) y v)
-              (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (i + N n)) y w)) ∧
-        ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ g : ∀ n, ℝ → SmoothRiemannianMetric ThreeSpaceModel (U n),
+              (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (i + N n)) y v)
+              (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (i + N n)) y w)) ∧
+        ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ g : ∀ n, ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (U n),
           (∀ n, g n 0 = P.limit.metric.restrictOpen (U n)) ∧
-          (∀ n, IsSolutionOn ({ base.metric := g n } : SolutionOn (I := ThreeSpaceModel) (M := U n)
+          (∀ n, IsSolutionOn ({ base.metric := g n } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := U n)
             (RealTimeInterval.closed (-A n) 0 (by have := hA n; linarith)))) ∧
           (∀ n, ∀ K : Set (U n), IsCompact K → ∀ p : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
             ∃ j : ℕ, ∀ i ≥ j, ∀ s ∈ Icc (-A n) 0,
@@ -158,7 +158,7 @@ theorem exists_highCurvatureFlowSequence_compatible_local_backward_flows_of_clos
               (g n s).restrictOpenOfSubset hWn = (g m s).restrictOpenOfSubset hWm := by
   let X := highCurvatureFlowSequence hT S hS x t htmem htpos hpos
   let _ (n : ℕ) : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel (U n).isOpen)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel (U n).isOpen)
   have hlocal (n : ℕ) := exists_highCurvatureFlowSequence_local_pullback_solutions
     hT S hS o x t htmem htpos hpos hscalar P hcanonical hconn (U n) (hU n)
       (by have := hA n; linarith : 0 < A n + 1)
@@ -186,7 +186,7 @@ theorem exists_highCurvatureFlowSequence_compatible_local_backward_flows_of_clos
 
 theorem exists_highCurvatureFlowSequence_ancient_metric_limit_of_closed_oriented
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (o : TangentOrientationSection M) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
@@ -199,21 +199,21 @@ theorem exists_highCurvatureFlowSequence_ancient_metric_limit_of_closed_oriented
     (hcompact : ∀ n, IsCompact (closure (P.maps.source n))) :
     let U := metricSourceOpenSubset P.maps
     ∃ N : ℕ → ℕ,
-      ∃ F : ∀ n, ℕ → SolutionOn (I := ThreeSpaceModel) (M := U n)
+      ∃ F : ∀ n, ℕ → SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := U n)
           (RealTimeInterval.closed (-(((n + 1 : ℕ) : ℝ) + 1)) 0 (by
             have := Nat.cast_nonneg (α := ℝ) (n + 1); linarith)),
         (∀ n i, IsSolutionOn (F n i)) ∧
         (∀ n i, (U n : Set P.limit.M) ⊆ (P.maps.partialDiffeomorph (i + N n)).source) ∧
-        (∀ n i s (y : U n) (v w : TangentSpace ThreeSpaceModel y),
+        (∀ n i s (y : U n) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel y),
           ((F n i).base.metric s).inner y v w =
             (((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term
               (P.subseq (i + N n))).S.base.metric s).inner
               (P.maps.partialDiffeomorph (i + N n) y)
-              (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (i + N n)) y v)
-              (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (i + N n)) y w)) ∧
-        ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.limit.M,
+              (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (i + N n)) y v)
+              (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (i + N n)) y w)) ∧
+        ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.limit.M,
           G 0 = P.limit.metric ∧
-          IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeSpaceModel) (M := P.limit.M)
+          IsSolutionOn ({ base.metric := G } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.limit.M)
             (RealTimeInterval.infiniteClosed 0 0 le_rfl)) ∧
           ∀ n, ∀ K : Set (U n), IsCompact K → ∀ p : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
             ∃ j : ℕ, ∀ i ≥ j, ∀ s ∈ Icc (-((n + 1 : ℕ) : ℝ)) 0,
@@ -238,7 +238,7 @@ theorem exists_highCurvatureFlowSequence_ancient_metric_limit_of_closed_oriented
     intro y v w
     obtain ⟨n, hyn⟩ := hcover y
     have heq := (hG n 0 ⟨neg_nonpos.mpr (Nat.cast_nonneg _), le_rfl⟩).trans (hg0 n)
-    exact congrArg (fun k : SmoothRiemannianMetric ThreeSpaceModel (U n) => k.inner ⟨y, hyn⟩ v w) heq
+    exact congrArg (fun k : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (U n) => k.inner ⟨y, hyn⟩ v w) heq
   · intro n K hK p epsilon hepsilon
     obtain ⟨j, hj⟩ := hconv n K hK p epsilon hepsilon
     refine ⟨j, fun i hi s hs => ?_⟩

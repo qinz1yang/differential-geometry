@@ -21,8 +21,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem exists_spatialNeck_at_coordinate_of_tolerance
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {p : M} {eps alpha a : ℝ}
+    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {p : M} {eps alpha a : ℝ}
     (nk : SpatialNeck g eps p) (hsmall : alpha < 1 / 11)
     (hreserve : 13000 * eps ≤ alpha) (u : Sphere 2)
     (hshift : |a| * eps ≤ 1 / 2) :
@@ -56,8 +56,8 @@ private theorem exists_spatialNeck_at_coordinate_of_tolerance
 
 theorem exists_neck_of_tendsto_centers
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-    (g : SmoothRiemannianMetric ThreeSpaceModel M) {ι : Type*} {l : Filter ι} [l.NeBot]
+    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) {ι : Type*} {l : Filter ι} [l.NeBot]
     {x : ι → M} {p : M} (hx : Tendsto x l (𝓝 p))
     {eps alpha : ℝ} (hsmall : alpha < 1 / 11) (hreserve : 13000 * eps ≤ alpha)
     (hnecks : ∀ᶠ n in l, Nonempty (SpatialNeck g eps (x n))) :

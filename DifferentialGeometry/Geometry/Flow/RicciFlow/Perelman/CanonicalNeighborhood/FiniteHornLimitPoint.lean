@@ -19,9 +19,9 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold ThreeSpaceModel ∞ W]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
 
-theorem finiteHorn_endpoint_mem_closure_subend (g : SmoothRiemannianMetric ThreeSpaceModel W)
+theorem finiteHorn_endpoint_mem_closure_subend (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
     (H : FiniteHorn g) (i : ℕ) :
     H.endpoint ∈ closure ((fun x : W => (x : UniformSpace.Completion W)) '' H.subend i) := by
   obtain ⟨d, hd, hdL, htail⟩ := H.cofinal_axial i
@@ -42,7 +42,7 @@ theorem finiteHorn_endpoint_mem_closure_subend (g : SmoothRiemannianMetric Three
   rw [dist_comm, H.axial.radial s ⟨hs, hsd.trans hdL⟩]
   exact hseta
 
-theorem finiteHorn_unique_endpoint (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) :
+theorem finiteHorn_unique_endpoint (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : FiniteHorn g) :
     (⋂ i, closure ((fun x : W => (x : UniformSpace.Completion W)) '' H.subend i)) =
       {H.endpoint} := by
   ext z
@@ -64,7 +64,7 @@ theorem finiteHorn_unique_endpoint (g : SmoothRiemannianMetric ThreeSpaceModel W
     rcases mem_singleton_iff.mp hz with rfl
     exact mem_iInter.mpr (finiteHorn_endpoint_mem_closure_subend g H)
 
-theorem finiteHorn_isCompact_closure_subend (g : SmoothRiemannianMetric ThreeSpaceModel W)
+theorem finiteHorn_isCompact_closure_subend (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
     (H : FiniteHorn g) (i : ℕ) :
     IsCompact (closure ((fun x : W => (x : UniformSpace.Completion W)) '' H.subend i)) := by
   have htb : TotallyBounded ((fun x : W => (x : UniformSpace.Completion W)) '' H.subend i) := by

@@ -28,8 +28,8 @@ attribute [local instance] PointedRiemannianManifold.topology
 
 theorem exists_eventually_spatialNeck_scalar_upper_bound :
     ∃ alpha : ℝ, 0 < alpha ∧ alpha < 1 / 32 ∧
-      ∀ (X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel)
-        (L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel) (subseq : ℕ → ℕ)
+      ∀ (X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel)
+        (L : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel) (subseq : ℕ → ℕ)
         (Phi : PointedRiemannianConvergenceMaps X L subseq)
         (C : MetricConvergenceData Phi),
         (∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k) →
@@ -38,9 +38,9 @@ theorem exists_eventually_spatialNeck_scalar_upper_bound :
         ∃ B : ℝ, 0 < B ∧ ∀ rho : ℝ, 0 ≤ rho →
           ∀ᶠ k in atTop, ∀ v ∈ riemannianClosedBallOf (X.obj (subseq k)).metric
             (X.obj (subseq k)).basepoint rho,
-            SpatialNeck (X.obj (subseq k)).metric (neckModelTolerance alpha) v →
+            Geometry.Neck.SpatialNeck (X.obj (subseq k)).metric (Geometry.Neck.neckModelTolerance alpha) v →
               metricScalarAt (X.obj (subseq k)).metric v ≤ B := by
-  obtain ⟨eta₀, heta₀, hbound⟩ := exists_spatialNeck_scalar_upper_bound
+  obtain ⟨eta₀, heta₀, hbound⟩ := Geometry.Neck.exists_spatialNeck_scalar_upper_bound
   let alpha : ℝ := min (eta₀ / 4) (1 / 64)
   have ha : 0 < alpha := lt_min (by positivity) (by norm_num)
   have hsmall : alpha < 1 / 32 := (min_le_right _ _).trans_lt (by norm_num)
@@ -83,7 +83,7 @@ theorem exists_eventually_spatialNeck_scalar_upper_bound :
       metricScalarAt L.metric x + 1 := by
     simpa only [add_comm] using (sub_lt_iff_lt_add.mp (abs_lt.mp herr).2).le
   by_cases hscalar : 2 ≤ metricScalarAt L.metric x
-  · have nkx : SpatialNeck (X.obj (subseq k)).metric (neckModelTolerance alpha)
+  · have nkx : Geometry.Neck.SpatialNeck (X.obj (subseq k)).metric (Geometry.Neck.neckModelTolerance alpha)
         (Phi.map k x) := hmap.symm ▸ nk
     obtain ⟨nk', _hmap'⟩ := htransfer x hx (by simpa only [hmap] using hv) hscalar nkx
     have hlimit := hB₀ x (2 * alpha) htol nk'
@@ -119,12 +119,12 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
 
 theorem _root_.DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_le_of_eventually_comparable_spatialNeck
-    {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel}
-    {L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {subseq : ℕ → ℕ}
+    {X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
+    {L : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {subseq : ℕ → ℕ}
     (F : PointedRiemannianConvergenceMaps X L subseq)
     (conv : MetricConvergenceData F)
     (hcanonical : ∀ i, conv.domain i =
@@ -134,12 +134,12 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_le_o
     (hbound : ∀ rho : ℝ, 0 ≤ rho → ∀ᶠ i in atTop,
       ∀ v ∈ riemannianClosedBallOf (X.obj (subseq i)).metric
         (X.obj (subseq i)).basepoint rho,
-        SpatialNeck (X.obj (subseq i)).metric eps v →
+        Geometry.Neck.SpatialNeck (X.obj (subseq i)).metric eps v →
           metricScalarAt (X.obj (subseq i)).metric v ≤ B)
     (hcenters : ∀ x : L.M, A < metricScalarAt L.metric x → ∀ᶠ i in atTop,
       ∃ v : (X.obj (subseq i)).M,
         v ∈ riemannianClosedBallOf (X.obj (subseq i)).metric (F.map i x) r ∧
-        Nonempty (SpatialNeck (X.obj (subseq i)).metric eps v) ∧
+        Nonempty (Geometry.Neck.SpatialNeck (X.obj (subseq i)).metric eps v) ∧
         metricScalarAt (X.obj (subseq i)).metric (F.map i x) ≤
           C * metricScalarAt (X.obj (subseq i)).metric v) :
     ∀ x : L.M, metricScalarAt L.metric x ≤ max A (C * B) := by
@@ -183,7 +183,7 @@ theorem NormalizedSequence.metricScalarAt_le_of_eventually_canonicalWitness_neck
     (hbound : ∀ rho : ℝ, 0 ≤ rho → ∀ᶠ i in atTop,
       ∀ v ∈ riemannianClosedBallOf ((X.term (P.subseq i)).S.base.metric 0)
         (X.term (P.subseq i)).basepoint rho,
-        SpatialNeck ((X.term (P.subseq i)).S.base.metric 0) eta v →
+        Geometry.Neck.SpatialNeck ((X.term (P.subseq i)).S.base.metric 0) eta v →
           (X.term (P.subseq i)).S.scalar 0 v ≤ B)
     (hcenters : ∀ x : P.limit.M, A < metricScalarAt P.limit.metric x → ∀ᶠ i in atTop,
       ∃ beta : ℝ, ∃ W : CanonicalWitness (X.term (P.subseq i)).S beta C1 C2

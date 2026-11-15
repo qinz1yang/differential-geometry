@@ -30,10 +30,10 @@ theorem exists_spatialCanonicalWitness_finalSlab_of_stage (K : RetainedCoreHisto
     (hK : K.time (Fin.last K.eventCount) < K.horizon) {m : Fin (K.eventCount + 1)}
     (hm : Fin.last K.eventCount = m) (v : ℝ) (z : (K.stage m).Carrier)
     (zG : (K.stage (Fin.last K.eventCount)).Carrier) (hz : HEq z zG) {ε C1 C2 : ℝ}
-    (h : ∃ W : SpatialCanonicalWitness
+    (h : ∃ W : Geometry.Neck.SpatialCanonicalWitness
       (((K.finalSlab hK).restrictIncoming le_rfl hK le_rfl).flow.base.metric v) ε C1 C2 zG,
       W.capTubeHasNeckChart ε) :
-    ∃ W : SpatialCanonicalWitness (K.toHistory.stageMetric m v) ε C1 C2 z,
+    ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.toHistory.stageMetric m v) ε C1 C2 z,
       W.capTubeHasNeckChart ε := by
   subst hm
   obtain rfl := eq_of_heq hz

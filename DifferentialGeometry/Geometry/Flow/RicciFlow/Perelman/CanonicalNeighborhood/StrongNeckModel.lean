@@ -35,27 +35,27 @@ private theorem strongNeckBackgroundMetric_eq_reference (epsilon s : ℝ) (hs : 
       (Geometry.Neck.cylinderReferenceMetric_inner s hs x.val v w).symm
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
   {yStar : SpatialNeckSphere} {p : M} {t epsilon : ℝ}
 
 private theorem strongNeckTensorNorm_bound
     (W : StrongNeckWitness S yStar p t epsilon)
-    (hKU : (univ ×ˢ Icc (-epsilon⁻¹) epsilon⁻¹ : Set Cylinder) ⊆
+    (hKU : (univ ×ˢ Icc (-epsilon⁻¹) epsilon⁻¹ : Set Geometry.Neck.Cylinder) ⊆
       spatialNeckBuffer epsilon)
-    (jet : ℕ → ℝ → Tensor0SField (I := Geometry.Neck.CylinderModel) (M := Cylinder) (n := ∞) 2)
+    (jet : ℕ → ℝ → Tensor0SField (I := Geometry.Neck.CylinderModel) (M := Geometry.Neck.Cylinder) (n := ∞) 2)
     (hjet : ∀ (b : ℕ) (s : ℝ), s ∈ Icc (-1 : ℝ) 0 →
       ∀ (x : spatialNeckBuffer epsilon),
-        x.val ∈ (univ ×ˢ Icc (-epsilon⁻¹) epsilon⁻¹ : Set Cylinder) →
+        x.val ∈ (univ ×ˢ Icc (-epsilon⁻¹) epsilon⁻¹ : Set Geometry.Neck.Cylinder) →
         ∀ (v : Fin 2 → TangentSpace Geometry.Neck.CylinderModel x), jet b s x.val v = W.jet b s x v)
     (a b : ℕ) (hab : a + 2 * b ≤ Nat.ceil epsilon⁻¹)
-    (s : ℝ) (hs : s ∈ Icc (-1 : ℝ) 0) (y : Cylinder)
-    (hy : y ∈ (univ ×ˢ Ioo (-epsilon⁻¹) epsilon⁻¹ : Set Cylinder)) :
+    (s : ℝ) (hs : s ∈ Icc (-1 : ℝ) 0) (y : Geometry.Neck.Cylinder)
+    (hy : y ∈ (univ ×ˢ Ioo (-epsilon⁻¹) epsilon⁻¹ : Set Geometry.Neck.Cylinder)) :
     tensor02CovDerivNormWith a (jet b s)
       (Geometry.Neck.cylinderReferenceMetric s) (Geometry.Neck.cylinderReferenceMetric s) y ≤ epsilon := by
   classical
-  let K : Set Cylinder := univ ×ˢ Icc (-epsilon⁻¹) epsilon⁻¹
-  let U : Set Cylinder := univ ×ˢ Ioo (-epsilon⁻¹) epsilon⁻¹
+  let K : Set Geometry.Neck.Cylinder := univ ×ˢ Icc (-epsilon⁻¹) epsilon⁻¹
+  let U : Set Geometry.Neck.Cylinder := univ ×ˢ Ioo (-epsilon⁻¹) epsilon⁻¹
   have hUK : U ⊆ K := fun _ hx => ⟨hx.1, hx.2.1.le, hx.2.2.le⟩
   let x : spatialNeckBuffer epsilon := ⟨y, hKU (hUK hy)⟩
   have hnear : {z : spatialNeckBuffer epsilon | z.val ∈ U} ∈ 𝓝 x :=
@@ -91,8 +91,8 @@ theorem KappaSolutions.StrongNeckWitness.exists_strongNeck
       N.map '' (univ ×ˢ ({0} : Set ℝ)) = W.embedding '' spatialNeckCentralDomain epsilon := by
   classical
   obtain ⟨F, hsource, htarget, hmap, hcentral⟩ := W.exists_partialDiffeomorph
-  let K : Set Cylinder := univ ×ˢ Icc (-epsilon⁻¹) epsilon⁻¹
-  let U : Set Cylinder := univ ×ˢ Ioo (-epsilon⁻¹) epsilon⁻¹
+  let K : Set Geometry.Neck.Cylinder := univ ×ˢ Icc (-epsilon⁻¹) epsilon⁻¹
+  let U : Set Geometry.Neck.Cylinder := univ ×ˢ Ioo (-epsilon⁻¹) epsilon⁻¹
   have hK : IsCompact K := isCompact_univ.prod isCompact_Icc
   have hKU : K ⊆ spatialNeckBuffer epsilon := by
     intro x hx
@@ -100,7 +100,7 @@ theorem KappaSolutions.StrongNeckWitness.exists_strongNeck
     exact ⟨(sub_lt_self (-epsilon⁻¹) zero_lt_one).trans_le hx.2.1,
       hx.2.2.trans_lt (lt_add_one epsilon⁻¹)⟩
   have hUK : U ⊆ K := fun _ hx => ⟨hx.1, hx.2.1.le, hx.2.2.le⟩
-  let P : ℝ → Tensor0SField (I := Geometry.Neck.CylinderModel) (M := Cylinder) (n := ∞) 2 := fun s =>
+  let P : ℝ → Tensor0SField (I := Geometry.Neck.CylinderModel) (M := Geometry.Neck.Cylinder) (n := ∞) 2 := fun s =>
     (exists_tensor0SField_eqOn_openSubtype 2 (spatialNeckBuffer epsilon) hK hKU
       (metricTensorField (strongNeckNormalizedMetric S p t W.scalar_pos W.smooth_embedding s))).choose
   have hP (s : ℝ) (x : spatialNeckBuffer epsilon) (hx : x.val ∈ K)
@@ -110,13 +110,13 @@ theorem KappaSolutions.StrongNeckWitness.exists_strongNeck
     (exists_tensor0SField_eqOn_openSubtype 2 (spatialNeckBuffer epsilon) hK hKU
       (metricTensorField (strongNeckNormalizedMetric S p t W.scalar_pos W.smooth_embedding s))).choose_spec
         x hx v
-  let J : ℕ → ℝ → Tensor0SField (I := Geometry.Neck.CylinderModel) (M := Cylinder) (n := ∞) 2 := fun b s =>
+  let J : ℕ → ℝ → Tensor0SField (I := Geometry.Neck.CylinderModel) (M := Geometry.Neck.Cylinder) (n := ∞) 2 := fun b s =>
     (exists_tensor0SField_eqOn_openSubtype 2 (spatialNeckBuffer epsilon) hK hKU (W.jet b s)).choose
   have hJ (b : ℕ) (s : ℝ) (x : spatialNeckBuffer epsilon) (hx : x.val ∈ K)
       (v : Fin 2 → TangentSpace Geometry.Neck.CylinderModel x) : J b s x.val v = W.jet b s x v :=
     (exists_tensor0SField_eqOn_openSubtype 2 (spatialNeckBuffer epsilon) hK hKU
       (W.jet b s)).choose_spec x hx v
-  let jet : ℕ → ℝ → Tensor0SField (I := Geometry.Neck.CylinderModel) (M := Cylinder) (n := ∞) 2
+  let jet : ℕ → ℝ → Tensor0SField (I := Geometry.Neck.CylinderModel) (M := Geometry.Neck.Cylinder) (n := ∞) 2
     | 0, s => P s - metricTensorField (Geometry.Neck.cylinderReferenceMetric s)
     | b + 1, s => J (b + 1) s
   have hjet (b : ℕ) (s : ℝ) (hs : s ∈ Icc (-1 : ℝ) 0)
@@ -132,24 +132,24 @@ theorem KappaSolutions.StrongNeckWitness.exists_strongNeck
         SmoothRiemannianMetric.restrictOpen_inner]
     | succ b => exact hJ (b + 1) s x hx v
   have hderiv (x : spatialNeckBuffer epsilon) (v : TangentSpace Geometry.Neck.CylinderModel x) :
-      mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel W.embedding x v = mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel F x.val v := by
-    have hfun : (F ∘ (Subtype.val : spatialNeckBuffer epsilon → Cylinder)) =
+      mfderiv Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel W.embedding x v = mfderiv Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel F x.val v := by
+    have hfun : (F ∘ (Subtype.val : spatialNeckBuffer epsilon → Geometry.Neck.Cylinder)) =
         W.embedding := funext hmap
     have hF := F.mdifferentiableAt (by decide)
       (by rw [hsource]; exact x.property)
     have hval : MDifferentiableAt Geometry.Neck.CylinderModel Geometry.Neck.CylinderModel
-        (Subtype.val : spatialNeckBuffer epsilon → Cylinder) x :=
+        (Subtype.val : spatialNeckBuffer epsilon → Geometry.Neck.Cylinder) x :=
       (contMDiff_subtype_val (I := Geometry.Neck.CylinderModel) (U := spatialNeckBuffer epsilon)
         (n := ∞)).mdifferentiableAt (by decide)
     have h := mfderiv_comp x hF hval
     rw [hfun, mfderiv_subtype_val] at h
     exact DFunLike.congr_fun h v
   have hclose (a b : ℕ) (hab : a + 2 * b ≤ Nat.ceil epsilon⁻¹)
-      (s : ℝ) (hs : s ∈ Icc (-1 : ℝ) 0) (y : Cylinder) (hy : y ∈ U) :
+      (s : ℝ) (hs : s ∈ Icc (-1 : ℝ) 0) (y : Geometry.Neck.Cylinder) (hy : y ∈ U) :
       tensor02CovDerivNormWith a (jet b s)
         (Geometry.Neck.cylinderReferenceMetric s) (Geometry.Neck.cylinderReferenceMetric s) y ≤ epsilon := by
     exact strongNeckTensorNorm_bound W hKU jet hjet a b hab s hs y hy
-  let cmp : MetricComparisonOn Geometry.Neck.cylinderReference.metric
+  let cmp : Geometry.Metric.Comparison.MetricComparisonOn Geometry.Neck.cylinderReference.metric
       (rescaledMetric S t (S.scalar t p) W.scalar_pos) F U (Icc (-1 : ℝ) 0)
       (Nat.ceil epsilon⁻¹) epsilon :=
     { pullback := P

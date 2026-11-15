@@ -26,7 +26,7 @@ open scoped EuclideanSpace
 
 theorem admitsConstantPositiveSectionalCurvature_of_positiveComponent
     (M : ConnectedClosedOrientedManifold.{u} 3)
-    (R : PositiveComponent (M := M.Carrier) Set.univ) :
+    (R : Neck.PositiveComponent (M := M.Carrier) Set.univ) :
     admitsConstantPositiveSectionalCurvature (I := ThreeModel) (M := M.Carrier) := by
   cases R with
   | sphere F hs ht =>
@@ -41,7 +41,7 @@ theorem admitsConstantPositiveSectionalCurvature_of_positiveComponent
 theorem MetricCutCapEvent.poincareStandardDiscarded_of_componentwisePositiveOrRoundComponent
     {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
     (h : ∀ C : ConnectedComponents E.discarded.Carrier,
-      Nonempty (PositiveComponent
+      Nonempty (Neck.PositiveComponent
         (M := (E.discarded.toClosedOrientedManifold.component C).Carrier) Set.univ) ∨
       ∃ (D' : RealTimeInterval)
         (S : SolutionOn (I := ThreeModel)
@@ -66,9 +66,9 @@ theorem MetricCutCapEvent.poincareStandardDiscarded_of_componentwisePositiveOrRo
 open Set in
 theorem isPoincareStandard_of_ball_cap_cover
     (M : ConnectedClosedOrientedManifold.{u} 3)
-    {K : Set M.Carrier} (B : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M.Carrier ∞)
+    {K : Set M.Carrier} (B : PartialDiffeomorph Manifold.ThreeSpaceModel Manifold.ThreeSpaceModel ThreeSpace M.Carrier ∞)
     (hB : Metric.closedBall (0 : ThreeSpace) 1 ⊆ B.source)
-    (cap : CapCore K)
+    (cap : Neck.CapCore K)
     (hcover : B '' Metric.closedBall (0 : ThreeSpace) 1 ∪ K = univ) :
     isPoincareStandard M.Carrier := by
   obtain ⟨W⟩ := SphericalCapping.nonempty_positiveComponent_of_ball_cap_cover B hB cap hcover

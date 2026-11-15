@@ -70,7 +70,7 @@ theorem exists_prepared_spatial_firstExit (P : OrientedThreeStage.{u}) (g : P.Me
             (A.point (H.activeStage w) (H.activeStage_mono haw)
               (H.activeStage_mono hwt)) ρ,
           qcan ≤ metricScalarAt (H.stageMetric (H.activeStage w) w) z →
-          Nonempty (SpatialCanonicalWitness (H.stageMetric (H.activeStage w) w)
+          Nonempty (Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage w) w)
             Γ.epsilon C1 C2 z)),
         ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
           A.pairEDist (hat := hat) B v hav hvt < (ENNReal.ofReal D) ∧

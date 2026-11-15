@@ -34,7 +34,7 @@ theorem MetricCutCapEvent.exists_poincare_controlled_extinction_of_isEmpty_index
     (E : MetricCutCapEvent P Q 0 s) [PreconnectedSpace P.Carrier]
     [hIndex : IsEmpty E.transition.trace.tubes.Index]
     (hmodels : ∀ C : ConnectedComponents E.discarded.Carrier,
-      Nonempty (PositiveComponent
+      Nonempty (Geometry.Neck.PositiveComponent
         (M := (E.discarded.toClosedOrientedManifold.component C).Carrier) Set.univ) ∨
       ∃ (D' : RealTimeInterval)
         (S : SolutionOn (I := ThreeModel)

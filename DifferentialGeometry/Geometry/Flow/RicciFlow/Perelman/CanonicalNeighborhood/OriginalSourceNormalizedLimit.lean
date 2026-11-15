@@ -29,14 +29,14 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 section
 
 private theorem _root_.DifferentialGeometry.CheegerGromovCompactness.exists_canonical_metric_convergence_refl
-    (P : PointedRiemannianManifold ThreeSpaceModel) (G : ℕ → SmoothRiemannianMetric ThreeSpaceModel P.M)
+    (P : PointedRiemannianManifold Topology.Manifold.ThreeSpaceModel) (G : ℕ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M)
     (hconv : MetricCInfConvergenceOnCompacts G P.metric P.metric) :
-    let X : PointedRiemannianSeq ThreeSpaceModel := ⟨fun i => { P with metric := G i }⟩
+    let X : PointedRiemannianSeq Topology.Manifold.ThreeSpaceModel := ⟨fun i => { P with metric := G i }⟩
     ∃ F : PointedRiemannianConvergenceMaps X P id,
       (∀ i x, F.map i x = x) ∧ ∃ C : MetricConvergenceData F,
         ∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData F i := by
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  let X : PointedRiemannianSeq ThreeSpaceModel := ⟨fun i => { P with metric := G i }⟩
+  let X : PointedRiemannianSeq Topology.Manifold.ThreeSpaceModel := ⟨fun i => { P with metric := G i }⟩
   let F : PointedRiemannianConvergenceMaps X P id := {
     partialDiffeomorph := fun _ => PartialDiffeomorph.refl P.M
     source_exhausts := ⟨fun _ => isOpen_univ, fun _ => subset_univ _,
@@ -47,19 +47,19 @@ private theorem _root_.DifferentialGeometry.CheegerGromovCompactness.exists_cano
     intro K _
     refine Eventually.of_forall fun i => ⟨univ, isOpen_univ, subset_univ _, subset_univ _, ?_⟩
     intro x _ v w
-    change (G i).inner x v w = (G i).inner x (mfderiv ThreeSpaceModel ThreeSpaceModel id x v) (mfderiv ThreeSpaceModel ThreeSpaceModel id x w)
+    change (G i).inner x v w = (G i).inner x (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel id x v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel id x w)
     rw [mfderiv_id]
     rfl)
   exact ⟨F, fun _ _ => rfl, C, hC⟩
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle ThreeSpaceModel M)]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)]
 
 private theorem _root_.DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_tendsto_of_metricCInfConvergenceOnCompacts
-    (G : ℕ → SmoothRiemannianMetric ThreeSpaceModel M) (g r : SmoothRiemannianMetric ThreeSpaceModel M)
+    (G : ℕ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (g r : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
     (hconv : MetricCInfConvergenceOnCompacts G g r) (x : M) :
     Tendsto (fun i => metricScalarAt (G i) x) atTop (𝓝 (metricScalarAt g x)) := by
-  let P : PointedRiemannianManifold ThreeSpaceModel := {
+  let P : PointedRiemannianManifold Topology.Manifold.ThreeSpaceModel := {
     M := M, topology := inferInstance, charted := inferInstance, smooth := inferInstance,
     t2 := inferInstance, sigmaCompact := inferInstance, t2TangentBundle := inferInstance,
     basepoint := x, metric := g }
@@ -68,7 +68,7 @@ private theorem _root_.DifferentialGeometry.CheegerGromovCompactness.metricScala
   simpa only [hF, id_eq, P] using h
 
 private theorem _root_.DifferentialGeometry.CheegerGromovCompactness.secLower_zero_of_metricCInf_admissible_pinching
-    (G : ℕ → SmoothRiemannianMetric ThreeSpaceModel M) (g r : SmoothRiemannianMetric ThreeSpaceModel M)
+    (G : ℕ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (g r : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
     (hconv : MetricCInfConvergenceOnCompacts G g r)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (A : ℕ → ℝ) (hA : ∀ i, 0 < A i) (hescape : Tendsto A atTop atTop)
@@ -78,14 +78,14 @@ private theorem _root_.DifferentialGeometry.CheegerGromovCompactness.secLower_ze
     SecLower g 0 univ := by
   intro x _ v w
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  let P : PointedRiemannianManifold ThreeSpaceModel := {
+  let P : PointedRiemannianManifold Topology.Manifold.ThreeSpaceModel := {
     M := M, topology := inferInstance, charted := inferInstance, smooth := inferInstance,
     t2 := inferInstance, sigmaCompact := inferInstance, t2TangentBundle := inferInstance,
     basepoint := x, metric := g }
   obtain ⟨F, hF, C, hC⟩ := exists_canonical_metric_convergence_refl P G (hconv.change_reference g)
   have h := sectional_nonnegative_of_pointed_admissible_pinching_eventually C hC
     hPhi A hA hescape hpin x v w
-  have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := ThreeSpaceModel) v w w v := by
+  have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := Topology.Manifold.ThreeSpaceModel) v w w v := by
     funext i
     fin_cases i <;> simp [vec4]
   simpa only [P, zero_mul, metricRm04StandardAt_apply, hvec] using h
@@ -93,7 +93,7 @@ private theorem _root_.DifferentialGeometry.CheegerGromovCompactness.secLower_ze
 end
 
 theorem RealizedFiniteHorn.exists_original_source_normalized_nonnegative_local_ricci_flow_limit
-    {kappa : ℝ} (hkappa : 0 < kappa) (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
+    {kappa : ℝ} (hkappa : 0 < kappa) (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} Topology.Manifold.ThreeSpaceModel kappa) :
     ∃ epsStar c C : ℝ, ∃ hc : 0 < c, 0 < epsStar ∧ 0 < C ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -106,7 +106,7 @@ theorem RealizedFiniteHorn.exists_original_source_normalized_nonnegative_local_r
                     ∃ psi : ℕ → ℕ, StrictMono psi ∧ StrictMono (H.subseq ∘ j ∘ psi) ∧
                     let hq := fun n => zero_lt_one.trans_le (hQ n)
                     let Y := H.rescaledSourceSeq ray d N (j ∘ psi) hq
-                    ∃ S : ∀ n, SolutionOn (I := ThreeSpaceModel) (M := (Y.obj n).M)
+                    ∃ S : ∀ n, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := (Y.obj n).M)
                       (RealTimeInterval.closed (-(c / 6)) 0 (by linarith)),
                     (∀ n, IsSolutionOn (S n)) ∧
                     (∀ n t, (S n).base.metric t =
@@ -125,28 +125,28 @@ theorem RealizedFiniteHorn.exists_original_source_normalized_nonnegative_local_r
                     (∀ n m, ∀ t ∈ Icc (-(c / 24)) 0,
                       ∀ y ∈ riemannianClosedBallOf (Y.obj n).metric (Y.obj n).basepoint
                         (c / (2 * Real.sqrt 3)),
-                      curvDerivNorm (I := ThreeSpaceModel) m ((S n).base.metric t) y ≤ B m) ∧
+                      curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m ((S n).base.metric t) y ≤ B m) ∧
                     (∀ n, ∀ y ∈ riemannianClosedBallOf (Y.obj n).metric (Y.obj n).basepoint
                       (c / (2 * Real.sqrt 3)), HasInjRadiusAt (Y.obj n) y eta) ∧
                     ∃ phi : ℕ → ℕ, StrictMono phi ∧
                       StrictMono (H.subseq ∘ j ∘ psi ∘ phi) ∧
                       ∃ Q : Type, ∃ top : TopologicalSpace Q, letI := top
                       ∃ charts : ChartedSpace ThreeSpace Q, letI := charts
-                      ∃ hman : IsManifold ThreeSpaceModel ∞ Q, letI := hman
+                      ∃ hman : IsManifold Topology.Manifold.ThreeSpaceModel ∞ Q, letI := hman
                       ∃ hT2 : T2Space Q, letI := hT2
                       ∃ hsecond : SecondCountableTopology Q, letI := hsecond
-                      ∃ (gQ : SmoothRiemannianMetric ThreeSpaceModel Q)
+                      ∃ (gQ : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel Q)
                         (V U : TopologicalSpace.Opens Q) (q : Q)
                         (F : ∀ k, Q → (Y.obj (phi k)).M)
-                        (G : ℕ → SmoothRiemannianMetric ThreeSpaceModel U),
+                        (G : ℕ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel U),
                         IsCompact (closure (V : Set Q)) ∧ closure (V : Set Q) ⊆ U ∧ q ∈ V ∧
-                        (∀ᶠ k in atTop, ∀ (z : U) (v w : TangentSpace ThreeSpaceModel z),
+                        (∀ᶠ k in atTop, ∀ (z : U) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel z),
                           (G k).inner z v w = (Y.obj (phi k)).metric.inner (F k z)
-                            (mfderiv ThreeSpaceModel ThreeSpaceModel (F k) (z : Q) v)
-                            (mfderiv ThreeSpaceModel ThreeSpaceModel (F k) (z : Q) w)) ∧
+                            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F k) (z : Q) v)
+                            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F k) (z : Q) w)) ∧
                         MetricCInfConvergenceOnCompacts G (gQ.restrictOpen U) (gQ.restrictOpen U) ∧
                         ∃ offset : ℕ,
-                          ∃ f : ∀ k, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Q (Y.obj (phi (k + offset))).M ∞,
+                          ∃ f : ∀ k, PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Q (Y.obj (phi (k + offset))).M ∞,
                             (∀ k, closure (U : Set Q) ⊆ (f k).source ∧
                               EqOn (f k) (F (k + offset)) (f k).source ∧
                               f k q = (Y.obj (phi (k + offset))).basepoint ∧
@@ -160,21 +160,21 @@ theorem RealizedFiniteHorn.exists_original_source_normalized_nonnegative_local_r
                                   (Y.obj (phi (k + offset))).basepoint y <
                                     ENNReal.ofReal (c / (2 * Real.sqrt 3))}) ∧
                             ∃ hVU : V ≤ U,
-                              ∃ T : ℕ → SolutionOn (I := ThreeSpaceModel) (M := V)
+                              ∃ T : ℕ → SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := V)
                                 (RealTimeInterval.closed (-(c / 6)) 0 (by linarith)),
                               (∀ k, IsSolutionOn (T k)) ∧
-                              (∀ k t (z : V) (v w : TangentSpace ThreeSpaceModel z),
+                              (∀ k t (z : V) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel z),
                                 ((T k).base.metric t).inner z v w =
                                   ((S (phi (k + offset))).base.metric t).inner (f k z)
-                                    (mfderiv ThreeSpaceModel ThreeSpaceModel (f k) z v) (mfderiv ThreeSpaceModel ThreeSpaceModel (f k) z w)) ∧
+                                    (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (f k) z v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (f k) z w)) ∧
                               (∀ k, (T k).base.metric 0 =
                                 (G (k + offset)).restrictOpenOfSubset hVU) ∧
                               ∃ rho : ℕ → ℕ, StrictMono rho ∧
                                 StrictMono (fun k => H.subseq (j (psi (phi (rho k + offset))))) ∧
-                                ∃ g : ℝ → SmoothRiemannianMetric ThreeSpaceModel V,
+                                ∃ g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel V,
                                   g 0 = gQ.restrictOpen V ∧
                                   IsSolutionOn ({ base.metric := g } : SolutionOn
-                                    (I := ThreeSpaceModel) (M := V)
+                                    (I := Topology.Manifold.ThreeSpaceModel) (M := V)
                                     (RealTimeInterval.closed (-(c / 24)) 0 (by linarith))) ∧
                                   (∀ hqV : q ∈ V, metricScalarAt (g 0) ⟨q, hqV⟩ = 1) ∧
                                   (∀ t ∈ Icc (-(c / 24)) 0, SecLower (g t) 0 univ) ∧
@@ -208,7 +208,7 @@ theorem RealizedFiniteHorn.exists_original_source_normalized_nonnegative_local_r
   let _ : LocallyCompactSpace Q := ChartedSpace.locallyCompactSpace ThreeSpace Q
   let _ : SigmaCompactSpace Q := sigmaCompactSpace_of_locallyCompact_secondCountable
   let _ : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel V.isOpen)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel V.isOpen)
   let nseq : ℕ → ℕ := fun k => phi (rho k + offset)
   let J : ℕ → ℕ := fun k => H.subseq (j (psi (nseq k)))
   let A : ℕ → ℝ := fun k =>

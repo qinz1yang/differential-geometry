@@ -87,8 +87,8 @@ private local instance : BorelSpace M := ⟨rfl⟩
 open Classical in
 def scalarGalerkinVec
     (q : SmoothRiemannianMetric I M)
-    (F : Finset (TensorEigenIdx (I := I) (M := M) q 0 0))
-    (c : TensorEigenIdx (I := I) (M := M) q 0 0 → Real) (σ : Real) :
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0))
+    (c : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0 → Real) (σ : Real) :
     TensorHs (I := I) (M := M) q 0 0 σ where
   coeff i := if i ∈ F then c i else 0
   weighted_summable := by
@@ -102,9 +102,9 @@ omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] theorem scalarGalerkinVec_coeff
     (q : SmoothRiemannianMetric I M)
-    (F : Finset (TensorEigenIdx (I := I) (M := M) q 0 0))
-    (c : TensorEigenIdx (I := I) (M := M) q 0 0 → Real) (σ : Real)
-    (i : TensorEigenIdx (I := I) (M := M) q 0 0) :
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0))
+    (c : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0 → Real) (σ : Real)
+    (i : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0) :
     (scalarGalerkinVec (I := I) (M := M) q F c σ).coeff i =
       (if i ∈ F then c i else 0) :=
   rfl
@@ -114,11 +114,11 @@ omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem scalarGalerkinVec_support
     (q : SmoothRiemannianMetric I M)
-    (F : Finset (TensorEigenIdx (I := I) (M := M) q 0 0))
-    (c : TensorEigenIdx (I := I) (M := M) q 0 0 → Real) (σ : Real) :
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0))
+    (c : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0 → Real) (σ : Real) :
     Function.support
         (scalarGalerkinVec (I := I) (M := M) q F c σ).coeff ⊆
-      (F : Set (TensorEigenIdx (I := I) (M := M) q 0 0)) := by
+      (F : Set (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0)) := by
   intro i hi
   by_contra hiF
   have hiF' : i ∉ F := by
@@ -132,8 +132,8 @@ omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem scalarGalerkinVec_finite
     (q : SmoothRiemannianMetric I M)
-    (F : Finset (TensorEigenIdx (I := I) (M := M) q 0 0))
-    (c : TensorEigenIdx (I := I) (M := M) q 0 0 → Real) (σ : Real) :
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0))
+    (c : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0 → Real) (σ : Real) :
     (Function.support
       (scalarGalerkinVec (I := I) (M := M) q F c σ).coeff).Finite :=
   F.finite_toSet.subset (scalarGalerkinVec_support (I := I) (M := M) q F c σ)
@@ -143,8 +143,8 @@ omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem scalarGalerkinVec_inc
     (q : SmoothRiemannianMetric I M)
-    (F : Finset (TensorEigenIdx (I := I) (M := M) q 0 0))
-    (c : TensorEigenIdx (I := I) (M := M) q 0 0 → Real)
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0))
+    (c : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0 → Real)
     {τ σ : Real} (hτσ : τ ≤ σ) :
     tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0) hτσ
         (scalarGalerkinVec (I := I) (M := M) q F c σ) =
@@ -156,8 +156,8 @@ theorem scalarGalerkinVec_inc
 omit [BoundarylessManifold I M] in
 theorem scalarGalerkinRepr_eq
     (q : SmoothRiemannianMetric I M)
-    (F : Finset (TensorEigenIdx (I := I) (M := M) q 0 0))
-    (c : TensorEigenIdx (I := I) (M := M) q 0 0 → Real)
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0))
+    (c : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0 → Real)
     (σ τ : Real) :
     DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorHsSmoothRepr
       (I := I) (M := M)
@@ -172,7 +172,7 @@ theorem scalarGalerkinRepr_eq
 open Classical in
 noncomputable def scalarGalerkinEmbedLM
     (q : SmoothRiemannianMetric I M)
-    (F : Finset (TensorEigenIdx (I := I) (M := M) q 0 0)) :
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0)) :
     EuclideanSpace Real {i // i ∈ F} →ₗ[Real]
       TensorHs (I := I) (M := M) q 0 0 2 where
   toFun w := scalarGalerkinVec (I := I) (M := M) q F
@@ -195,7 +195,7 @@ noncomputable def scalarGalerkinEmbedLM
 
 noncomputable def scalarGalerkinEmbed
     (q : SmoothRiemannianMetric I M)
-    (F : Finset (TensorEigenIdx (I := I) (M := M) q 0 0)) :
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0)) :
     EuclideanSpace Real {i // i ∈ F} →L[Real]
       TensorHs (I := I) (M := M) q 0 0 2 :=
   (scalarGalerkinEmbedLM (I := I) (M := M) q F).toContinuousLinearMap
@@ -205,7 +205,7 @@ omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] theorem scalarGalerkinEmbed_apply
     (q : SmoothRiemannianMetric I M)
-    (F : Finset (TensorEigenIdx (I := I) (M := M) q 0 0))
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0))
     (w : EuclideanSpace Real {i // i ∈ F}) :
     scalarGalerkinEmbed (I := I) (M := M) q F w =
       scalarGalerkinVec (I := I) (M := M) q F
@@ -217,8 +217,8 @@ omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem scalarGalerkinVec_cont
     (q : SmoothRiemannianMetric I M)
-    (F : Finset (TensorEigenIdx (I := I) (M := M) q 0 0))
-    (c : Real → TensorEigenIdx (I := I) (M := M) q 0 0 → Real)
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0))
+    (c : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0 → Real)
     {A : Set Real}
     (hc : ∀ i ∈ F, ContinuousOn (fun t => c t i) A) :
     ContinuousOn
@@ -249,7 +249,7 @@ theorem scalarGalerkinVec_cont
 
 noncomputable def scalarGalerkinRestrict
     (q : SmoothRiemannianMetric I M)
-    (F : Finset (TensorEigenIdx (I := I) (M := M) q 0 0)) :
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0)) :
     TensorHs (I := I) (M := M) q 0 0 0 →L[Real]
       EuclideanSpace Real {i // i ∈ F} :=
   (EuclideanSpace.equiv {i // i ∈ F} Real).symm.toContinuousLinearMap.comp
@@ -261,18 +261,18 @@ omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] theorem scalarGalerkinRest_apply
     (q : SmoothRiemannianMetric I M)
-    (F : Finset (TensorEigenIdx (I := I) (M := M) q 0 0))
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0))
     (v : TensorHs (I := I) (M := M) q 0 0 0) (j : {i // i ∈ F}) :
     scalarGalerkinRestrict (I := I) (M := M) q F v j = v.coeff j.1 :=
   rfl
 
 noncomputable def scalarGalerkinDiagLM
     (q : SmoothRiemannianMetric I M)
-    (F : Finset (TensorEigenIdx (I := I) (M := M) q 0 0)) :
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0)) :
     EuclideanSpace Real {i // i ∈ F} →ₗ[Real]
       EuclideanSpace Real {i // i ∈ F} where
   toFun w := WithLp.toLp 2
-    (fun j => -(TensorEigenIdx.lambda (I := I) (M := M) j.1) * w.ofLp j)
+    (fun j => -(Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) j.1) * w.ofLp j)
   map_add' w w' := by
     apply WithLp.ofLp_injective 2
     funext j
@@ -286,7 +286,7 @@ noncomputable def scalarGalerkinDiagLM
 
 noncomputable def scalarGalerkinDiag
     (q : SmoothRiemannianMetric I M)
-    (F : Finset (TensorEigenIdx (I := I) (M := M) q 0 0)) :
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0)) :
     EuclideanSpace Real {i // i ∈ F} →L[Real]
       EuclideanSpace Real {i // i ∈ F} :=
   (scalarGalerkinDiagLM (I := I) (M := M) q F).toContinuousLinearMap
@@ -295,10 +295,10 @@ omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] theorem scalarGalerkinDiag_apply
     (q : SmoothRiemannianMetric I M)
-    (F : Finset (TensorEigenIdx (I := I) (M := M) q 0 0))
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0))
     (w : EuclideanSpace Real {i // i ∈ F}) (j : {i // i ∈ F}) :
     scalarGalerkinDiag (I := I) (M := M) q F w j =
-      -(TensorEigenIdx.lambda (I := I) (M := M) j.1) * w j :=
+      -(Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) j.1) * w j :=
   rfl
 
 noncomputable def scalarGalerkinPert
@@ -324,9 +324,9 @@ theorem galerkinPert_fin_of
         lapDiffCore (I := I) (M := M) (S.family.metric (T : Real))
           (S.family.metric ((T : Real) - s)) v) :
     let q := S.family.metric (T : Real)
-    ∀ (F : Finset (TensorEigenIdx (I := I) (M := M) q 0 0))
-      (c : TensorEigenIdx (I := I) (M := M) q 0 0 → Real)
-      (i : TensorEigenIdx (I := I) (M := M) q 0 0),
+    ∀ (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0))
+      (c : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0 → Real)
+      (i : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0),
       let v := scalarGalerkinVec (I := I) (M := M) q F c 0
       let hv := scalarGalerkinVec_finite (I := I) (M := M) q F c 0
       let U :=
@@ -402,9 +402,9 @@ theorem scalarGalerkinPert_fin
     (hS : IsSolutionOn (I := I) S) (T : D.RegularTime) :
     let q := S.family.metric (T : Real)
     ∀ᶠ s in 𝓝 (0 : Real),
-      ∀ (F : Finset (TensorEigenIdx (I := I) (M := M) q 0 0))
-        (c : TensorEigenIdx (I := I) (M := M) q 0 0 → Real)
-        (i : TensorEigenIdx (I := I) (M := M) q 0 0),
+      ∀ (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0))
+        (c : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0 → Real)
+        (i : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0),
         let v := scalarGalerkinVec (I := I) (M := M) q F c 0
         let hv := scalarGalerkinVec_finite (I := I) (M := M) q F c 0
         let U :=
@@ -429,7 +429,7 @@ theorem scalarGalerkinPert_fin
 noncomputable def scalarGalerkinField
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (T : D.RegularTime)
-    (F : Finset (TensorEigenIdx (I := I) (M := M)
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
       (S.family.metric (T : Real)) 0 0)) (t : Real) :
     EuclideanSpace Real {i // i ∈ F} →L[Real]
       EuclideanSpace Real {i // i ∈ F} :=
@@ -444,12 +444,12 @@ omit [BoundarylessManifold I M] in
 @[simp] theorem scalarGalerkinField_app
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (T : D.RegularTime)
-    (F : Finset (TensorEigenIdx (I := I) (M := M)
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
       (S.family.metric (T : Real)) 0 0))
     (t : Real) (w : EuclideanSpace Real {i // i ∈ F})
     (j : {i // i ∈ F}) :
     scalarGalerkinField (I := I) (M := M) S T F t w j =
-      -(TensorEigenIdx.lambda (I := I) (M := M) j.1) * w j +
+      -(Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) j.1) * w j +
         (scalarGalerkinPert (I := I) (M := M) S T t
           (scalarGalerkinEmbed (I := I) (M := M)
             (S.family.metric (T : Real)) F w)).coeff j.1 := by
@@ -466,26 +466,26 @@ noncomputable def scalarGalerkinRhs
     (q : SmoothRiemannianMetric I M)
     (A : Real → TensorHs (I := I) (M := M) q 0 0 2 →L[Real]
       TensorHs (I := I) (M := M) q 0 0 0)
-    (F : Finset (TensorEigenIdx (I := I) (M := M) q 0 0))
-    (V : Real → TensorEigenIdx (I := I) (M := M) q 0 0 → Real)
-    (t : Real) (i : TensorEigenIdx (I := I) (M := M) q 0 0) : Real :=
-  -(TensorEigenIdx.lambda (I := I) (M := M) i) * V t i +
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0))
+    (V : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0 → Real)
+    (t : Real) (i : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0) : Real :=
+  -(Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * V t i +
     (A t (scalarGalerkinVec (I := I) (M := M) q F (V t) 2)).coeff i
 
 open Classical in
 noncomputable def scalarGalerkinCoefficients
     (q : SmoothRiemannianMetric I M)
-    (F : Finset (TensorEigenIdx (I := I) (M := M) q 0 0))
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0))
     (γ : Real → EuclideanSpace Real {i // i ∈ F}) :
-    Real → TensorEigenIdx (I := I) (M := M) q 0 0 → Real :=
+    Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0 → Real :=
   fun t i => if h : i ∈ F then (γ t).ofLp ⟨i, h⟩ else 0
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem scalarGalerkinCoefficients_of_mem
     (q : SmoothRiemannianMetric I M)
-    (F : Finset (TensorEigenIdx (I := I) (M := M) q 0 0))
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0))
     (γ : Real → EuclideanSpace Real {i // i ∈ F})
-    (t : Real) (i : TensorEigenIdx (I := I) (M := M) q 0 0) (hi : i ∈ F) :
+    (t : Real) (i : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0) (hi : i ∈ F) :
     scalarGalerkinCoefficients (I := I) (M := M) q F γ t i = (γ t).ofLp ⟨i, hi⟩ := by
   classical
   simp only [scalarGalerkinCoefficients, dite_eq_left hi]
@@ -493,9 +493,9 @@ theorem scalarGalerkinCoefficients_of_mem
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem scalarGalerkinCoefficients_of_not_mem
     (q : SmoothRiemannianMetric I M)
-    (F : Finset (TensorEigenIdx (I := I) (M := M) q 0 0))
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0))
     (γ : Real → EuclideanSpace Real {i // i ∈ F})
-    (t : Real) (i : TensorEigenIdx (I := I) (M := M) q 0 0) (hi : i ∉ F) :
+    (t : Real) (i : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0) (hi : i ∉ F) :
     scalarGalerkinCoefficients (I := I) (M := M) q F γ t i = 0 := by
   classical
   simp only [scalarGalerkinCoefficients, dite_eq_right hi]
@@ -506,9 +506,9 @@ structure IsConjGalerkinSolution
     (T : D.RegularTime) (tau : Real)
     (u0 : TensorHs (I := I) (M := M)
       (S.family.metric (T : Real)) 0 0 0)
-    (F : Finset (TensorEigenIdx (I := I) (M := M)
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
       (S.family.metric (T : Real)) 0 0))
-    (V : Real → TensorEigenIdx (I := I) (M := M)
+    (V : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
       (S.family.metric (T : Real)) 0 0 → Real) : Prop where
   cont : ∀ i ∈ F, ContinuousOn (fun t => V t i) (Set.Icc (0 : Real) tau)
   deriv : ∀ t ∈ Set.Ico (0 : Real) tau, ∀ i ∈ F,
@@ -529,16 +529,16 @@ structure IsConjGalerkinTime
   exists_solution :
     ∀ (u0 : TensorHs (I := I) (M := M)
         (S.family.metric (T : Real)) 0 0 0)
-      (F : Finset (TensorEigenIdx (I := I) (M := M)
+      (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
         (S.family.metric (T : Real)) 0 0)),
-      ∃ V : Real → TensorEigenIdx (I := I) (M := M)
+      ∃ V : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
           (S.family.metric (T : Real)) 0 0 → Real,
         IsConjGalerkinSolution (I := I) (M := M) S T G.tau u0 F V
 
 noncomputable def scalarGalerkinFieldBound
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (T : D.RegularTime)
-    (F : Finset (TensorEigenIdx (I := I) (M := M)
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
       (S.family.metric (T : Real)) 0 0)) (C : Real) : Real :=
   let q := S.family.metric (T : Real)
   let Inc := tensorHsInclusion (I := I) (M := M)
@@ -552,7 +552,7 @@ omit [BoundarylessManifold I M] in
 theorem scalarGalerkinField_norm_le
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (T : D.RegularTime)
-    (F : Finset (TensorEigenIdx (I := I) (M := M)
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
       (S.family.metric (T : Real)) 0 0)) (t : Real) (C : NNReal)
     (hLap : ‖lapDiff (I := I) (M := M) S.family.metric T t‖ ≤ 1)
     (hPot : ‖conjugateHeatPotentialOperator (I := I) (M := M) S T t‖ ≤ (C : Real))
@@ -639,7 +639,7 @@ theorem scalarGalerkinCoefficients_isConjGalerkinSolution
     (T : D.RegularTime) (tau : Real)
     (u0 : TensorHs (I := I) (M := M)
       (S.family.metric (T : Real)) 0 0 0)
-    (F : Finset (TensorEigenIdx (I := I) (M := M)
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
       (S.family.metric (T : Real)) 0 0))
     (γ : Real → EuclideanSpace Real {i // i ∈ F})
     (hγ0 : γ 0 = WithLp.toLp 2
@@ -653,7 +653,7 @@ theorem scalarGalerkinCoefficients_isConjGalerkinSolution
       (scalarGalerkinCoefficients (I := I) (M := M)
         (S.family.metric (T : Real)) F γ) := by
   let q : SmoothRiemannianMetric I M := S.family.metric (T : Real)
-  let V : Real → TensorEigenIdx (I := I) (M := M) q 0 0 → Real :=
+  let V : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0 → Real :=
     scalarGalerkinCoefficients (I := I) (M := M) q F γ
   have hV_mem : ∀ t i (hi : i ∈ F), V t i = (γ t).ofLp ⟨i, hi⟩ :=
     fun t i hi => scalarGalerkinCoefficients_of_mem (I := I) (M := M) q F γ t i hi
@@ -697,7 +697,7 @@ theorem scalarGalerkinCoefficients_isConjGalerkinSolution
             (scalarGalerkinPert (I := I) (M := M) S T) F V t i := by
       change scalarGalerkinField (I := I) (M := M) S T F t (γ t) ⟨i, hi⟩ = _
       change scalarGalerkinField (I := I) (M := M) S T F t (γ t) ⟨i, hi⟩ =
-        -(TensorEigenIdx.lambda (I := I) (M := M) i) * V t i +
+        -(Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * V t i +
           (scalarGalerkinPert (I := I) (M := M) S T t
             (scalarGalerkinVec (I := I) (M := M) q F (V t) 2)).coeff i
       rw [scalarGalerkinField_app, hembed]

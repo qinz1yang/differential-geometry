@@ -22,7 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N] [BoundarylessManifold I N]
   {M : ℕ → Type*} [∀ n, TopologicalSpace (M n)] [∀ n, ChartedSpace ThreeSpace (M n)]
-  [∀ n, IsManifold ThreeSpaceModel ∞ (M n)]
+  [∀ n, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M n)]
 
 theorem eventually_metricComparisonOn_of_local_flow_convergence
     (U : TopologicalSpace.Opens N) {D : RealTimeInterval}
@@ -35,14 +35,14 @@ theorem eventually_metricComparisonOn_of_local_flow_convergence
       ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc c b,
         metricDerivNormSupOn K r ((S n).base.metric t)
           ((G.base.metric t).restrictOpen U) R < epsilon)
-    (g : ∀ n, ℝ → SmoothRiemannianMetric ThreeSpaceModel (M n)) (F : ∀ n, N → M n)
+    (g : ∀ n, ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (M n)) (F : ∀ n, N → M n)
     (hpair : ∀ n t, ∀ x : U, ∀ v w : TangentSpace I x,
       ((S n).base.metric t).inner x v w =
-        (g n t).inner (F n x) (mfderiv I ThreeSpaceModel (F n) (x : N) v) (mfderiv I ThreeSpaceModel (F n) (x : N) w))
+        (g n t).inner (F n x) (mfderiv I Topology.Manifold.ThreeSpaceModel (F n) (x : N) v) (mfderiv I Topology.Manifold.ThreeSpaceModel (F n) (x : N) w))
     {J : Set ℝ} (hJ : UniqueDiffOn ℝ J) (hJsub : J ⊆ Icc c b)
     {K : Set N} (hK : IsCompact K) (hKU : K ⊆ U)
     (order : ℕ) {epsilon : ℝ} (hepsilon : 0 < epsilon) :
-    ∀ᶠ n in atTop, Nonempty (MetricComparisonOn G.base.metric (g n) (F n)
+    ∀ᶠ n in atTop, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn G.base.metric (g n) (F n)
       K J order epsilon) := by
   obtain ⟨B, C, hBzero, hCzero, hB, hC, hbound⟩ :=
     exists_metric_time_jets_extension_on_compact U S hS G hG hac hcb hcarrier hregular
@@ -56,7 +56,7 @@ theorem eventually_metricComparisonOn_of_local_flow_convergence
     intro q
     exact eventually_atTop.mpr (hbound p q epsilon hepsilon)
   filter_upwards [hclose] with n hn
-  refine ⟨metricComparisonOnOfGenuineTimeTowers G.base.metric (g n) (F n) K J
+  refine ⟨Geometry.Metric.Comparison.metricComparisonOnOfGenuineTimeTowers G.base.metric (g n) (F n) K J
     hJ order epsilon (B n) C ?_ ?_ ?_ ?_ ?_⟩
   · intro t x hx v
     exact (hBzero n t x hx v).trans (hpair n t ⟨x, hKU hx⟩ (v 0) (v 1))

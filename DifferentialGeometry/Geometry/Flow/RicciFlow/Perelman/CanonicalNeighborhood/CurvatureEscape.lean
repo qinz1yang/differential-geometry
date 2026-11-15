@@ -30,10 +30,10 @@ structure FiniteControlledRadius {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
   radius : ℝ
   radius_pos : 0 < radius
   inner_bound : ∀ r : ℝ, 0 < r → r < radius → ∃ C : ℝ, ∀ i y,
-    metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y < r →
+    Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y < r →
       (X.term i).S.scalar 0 y ≤ C
   points : ∀ i, (X.term i).M
-  distance_limit : Filter.Tendsto (fun i => metricDistance
+  distance_limit : Filter.Tendsto (fun i => Geometry.Metric.metricDistance
     ((X.term i).S.base.metric 0) (X.term i).basepoint (points i)) Filter.atTop (nhds radius)
   curvature_limit : Filter.Tendsto (fun i => (X.term i).S.scalar 0 (points i))
     Filter.atTop Filter.atTop
@@ -41,7 +41,7 @@ structure FiniteControlledRadius {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
 def CurvatureBoundedWithin {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (r : ℝ) : Prop :=
   ∃ C : ℝ, ∀ i : ℕ, ∀ y : (X.term i).M,
-    metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y < r →
+    Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y < r →
       (X.term i).S.scalar 0 y ≤ C
 
 def DistanceCurvatureEscape {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
@@ -49,7 +49,7 @@ def DistanceCurvatureEscape {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
   ∃ radius : ℝ, 0 ≤ radius ∧
     (∀ r : ℝ, 0 < r → r < radius → CurvatureBoundedWithin X r) ∧
     (∀ r : ℝ, radius < r → ∀ C : ℝ, ∃ i : ℕ, ∃ y : (X.term i).M,
-      metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y < r ∧
+      Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y < r ∧
         C < (X.term i).S.scalar 0 y)
 
 def PositiveDistanceCurvatureEscape {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
@@ -57,7 +57,7 @@ def PositiveDistanceCurvatureEscape {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
   ∃ radius : ℝ, 0 < radius ∧
     (∀ r : ℝ, 0 < r → r < radius → CurvatureBoundedWithin X r) ∧
     (∀ r : ℝ, radius < r → ∀ C : ℝ, ∃ i : ℕ, ∃ y : (X.term i).M,
-      metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y < r ∧
+      Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y < r ∧
         C < (X.term i).S.scalar 0 y)
 
 def RealizedDistanceCurvatureEscape {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
@@ -65,7 +65,7 @@ def RealizedDistanceCurvatureEscape {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
   ∃ radius : ℝ, 0 < radius ∧
     (∀ r : ℝ, 0 < r → r < radius → CurvatureBoundedWithin X r) ∧
     ∃ points : ∀ i : ℕ, (X.term i).M,
-      Filter.Tendsto (fun i : ℕ => metricDistance ((X.term i).S.base.metric 0)
+      Filter.Tendsto (fun i : ℕ => Geometry.Metric.metricDistance ((X.term i).S.base.metric 0)
           (X.term i).basepoint (points i)) Filter.atTop (nhds radius) ∧
       Filter.Tendsto (fun i : ℕ => (X.term i).S.scalar 0 (points i))
         Filter.atTop Filter.atTop
@@ -97,7 +97,7 @@ theorem distanceCurvatureEscape_of_not_boundedAtDistance {eps kappa sigma : ℝ}
   obtain ⟨radius, hnonneg, hinner, houter⟩ :=
     DifferentialGeometry.Analysis.exists_escapeRadius_of_unbounded_at_distance
       (fun i (y : (X.term i).M) =>
-        metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y)
+        Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y)
       (fun i (y : (X.term i).M) => (X.term i).S.scalar 0 y)
       (fun i y => ENNReal.toReal_nonneg) hfail
   exact ⟨radius, hnonneg, hinner, houter⟩
@@ -113,7 +113,7 @@ theorem positiveDistanceCurvatureEscape_of_curvatureBoundedWithin {eps kappa sig
   obtain ⟨radius, _hnonneg, hinner, houter⟩ :=
     DifferentialGeometry.Analysis.exists_escapeRadius_of_unbounded_at_distance
       (fun i (y : (X.term i).M) =>
-        metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y)
+        Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y)
       (fun i (y : (X.term i).M) => (X.term i).S.scalar 0 y)
       (fun i y => ENNReal.toReal_nonneg) hfail
   have hle : r ≤ radius := by
@@ -131,7 +131,7 @@ def SubsequenceCurvatureEscape {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (∀ r : ℝ, 0 < r → r < radius → CurvatureBoundedWithin X r) ∧
     ∃ points : ∀ k : ℕ, (X.term (subseq k)).M,
       Filter.Tendsto (fun k : ℕ =>
-          metricDistance ((X.term (subseq k)).S.base.metric 0)
+          Geometry.Metric.metricDistance ((X.term (subseq k)).S.base.metric 0)
             (X.term (subseq k)).basepoint (points k)) Filter.atTop (nhds radius) ∧
       Filter.Tendsto (fun k : ℕ => (X.term (subseq k)).S.scalar 0 (points k))
         Filter.atTop Filter.atTop
@@ -143,12 +143,12 @@ theorem scalar_le_of_rmNormSqBounded {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
   have h0 : (0 : ℝ) ∈ (X.interval i).carrier := by
     rw [X.carrier_eq i]
     exact ⟨by linarith [X.depth_pos i], le_rfl⟩
-  have hrm : Tensor0SBundle.normSq0S (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) y 4
-      (metricRm04At (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) y) ≤ max C 0 :=
+  have hrm : Tensor0SBundle.normSq0S (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0) y 4
+      (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0) y) ≤ max C 0 :=
     le_trans (hC 0 h0 y) (le_max_left _ _)
   have hscal := DifferentialGeometry.Geometry.Curvature.scalar_abs_le_rm
-    (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) y
-  have hdim : Module.finrank ℝ (TangentSpace ThreeSpaceModel y) = Module.finrank ℝ ThreeSpace := rfl
+    (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0) y
+  have hdim : Module.finrank ℝ (TangentSpace Topology.Manifold.ThreeSpaceModel y) = Module.finrank ℝ ThreeSpace := rfl
   rw [hdim] at hscal
   exact le_trans (le_abs_self _) (le_trans hscal
     (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hrm) (by positivity)))
@@ -176,7 +176,7 @@ theorem subsequenceCurvatureEscape_of_positiveDistanceCurvatureEscape
   obtain ⟨I, hI, pts, hdist, hcurv⟩ :=
     DifferentialGeometry.Analysis.exists_subsequence_tendsto_distance_curvature_atTop
       (fun i (y : (X.term i).M) =>
-        metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y)
+        Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y)
       (fun i (y : (X.term i).M) => (X.term i).S.scalar 0 y)
       hR hinner houter (exists_scalar_le_on_finite_prefix X)
   exact ⟨R, I, hR, hI, hinner, pts, hdist, hcurv⟩
@@ -188,7 +188,7 @@ theorem not_boundedAtDistance_of_subsequenceCurvatureEscape
   intro hb
   obtain ⟨C, hC⟩ := hb (R + 1) (by linarith)
   have hd : ∀ᶠ k in Filter.atTop,
-      metricDistance ((X.term (sub k)).S.base.metric 0) (X.term (sub k)).basepoint (pts k) <
+      Geometry.Metric.metricDistance ((X.term (sub k)).S.base.metric 0) (X.term (sub k)).basepoint (pts k) <
         R + 1 :=
     hdist.eventually (eventually_lt_nhds (by linarith))
   have hs : ∀ᶠ k in Filter.atTop, C < (X.term (sub k)).S.scalar 0 (pts k) :=
@@ -218,7 +218,7 @@ theorem exists_reindex_not_boundedAtDistance_of_subsequenceCurvatureEscape
   refine ⟨I, hI, fun hbdd => ?_⟩
   obtain ⟨C, hC⟩ := hbdd (radius + 1) (by linarith)
   have hd : ∀ᶠ i in Filter.atTop,
-      metricDistance ((X.term (I i)).S.base.metric 0) (X.term (I i)).basepoint (pts i) <
+      Geometry.Metric.metricDistance ((X.term (I i)).S.base.metric 0) (X.term (I i)).basepoint (pts i) <
         radius + 1 :=
     hdist.eventually (eventually_lt_nhds (by linarith))
   have hs : ∀ᶠ i in Filter.atTop, C < (X.term (I i)).S.scalar 0 (pts i) :=

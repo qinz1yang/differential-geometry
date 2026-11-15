@@ -22,12 +22,12 @@ universe v
 
 theorem exists_neckAlternatives_localPull_of_metric_lower :
     ∃ D : ℝ, 0 < D ∧ ∀ {M N : Type v} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [TopologicalSpace N]
-      [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N] [T2Space N]
-      (g : SmoothRiemannianMetric ThreeSpaceModel M) (h0 : SmoothRiemannianMetric ThreeSpaceModel N) {f : N → M}
-      (hf : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ f), Injective f → ∀ (z : N) {r L eps C : ℝ},
+      [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [TopologicalSpace N]
+      [ChartedSpace ThreeSpace N] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N] [T2Space N]
+      (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (h0 : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N) {f : N → M}
+      (hf : IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ f), Injective f → ∀ (z : N) {r L eps C : ℝ},
       0 < r → 0 < L → 1 ≤ C → IsCompact (riemannianClosedBallOf h0 z r) →
-      (∀ y ∈ riemannianClosedBallOf h0 z r, ∀ u : TangentSpace ThreeSpaceModel y,
+      (∀ y ∈ riemannianClosedBallOf h0 z r, ∀ u : TangentSpace Topology.Manifold.ThreeSpaceModel y,
         h0.inner y u u ≤ L ^ 2 * (localPullMetric g f hf).inner y u u) →
       0 < metricScalarAt g (f z) →
       L * (C + (D + 2 * eps⁻¹) * Real.sqrt C) < r * Real.sqrt (metricScalarAt g (f z)) →
@@ -57,8 +57,8 @@ theorem exists_neckAlternatives_localPull_of_metric_lower :
   have hΦf : (Φ : N → M) = f := hΦ
   have hsrc : Φ.source = univ := hs
   have htgt : Φ.target = range f := by rw [← image_univ]; exact ht
-  have hiso : ∀ y ∈ Φ.source, ∀ v w : TangentSpace ThreeSpaceModel y,
-      g.inner (Φ y) (mfderiv ThreeSpaceModel ThreeSpaceModel Φ y v) (mfderiv ThreeSpaceModel ThreeSpaceModel Φ y w) = gp.inner y v w := by
+  have hiso : ∀ y ∈ Φ.source, ∀ v w : TangentSpace Topology.Manifold.ThreeSpaceModel y,
+      g.inner (Φ y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y w) = gp.inner y v w := by
     intro y _ v w
     rw [hgp, localPullMetric_inner, hΦf]
   have hisoS := Metric.isometryOn_symm_of_isometryOn Φ hiso

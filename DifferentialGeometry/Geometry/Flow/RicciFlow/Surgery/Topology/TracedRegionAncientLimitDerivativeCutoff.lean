@@ -79,7 +79,7 @@ theorem abs_derivWithin_scalar_le_of_survivor_maps_of_lt (H : ObservedHistory.{u
     have h1 : R * qD < R * metricScalarAt (h s) z := mul_lt_mul_of_pos_left hz hR
     rw [hRz, ← mul_assoc, mul_inv_cancel₀ hR.ne', one_mul] at h1
     exact hqD.trans_lt h1
-  exact abs_derivWithin_scalar_le_of_scaleMetric_localPullMetric (hf j) hR hC hev hs0 z
+  exact Geometry.Neck.abs_derivWithin_scalar_le_of_scaleMetric_localPullMetric (hf j) hR hC hev hs0 z
     (hstage v hst₀ hreg' (f j z) hqz)
 
 end ObservedHistory

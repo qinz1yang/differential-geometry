@@ -19,11 +19,11 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_tip_cap_spatialCanonicalWitness_with_margins
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) (B K G Λ D : ℝ) (hΛ : 1 ≤ Λ)
     (hD : 0 < D) :
-    ∃ C1 C2 : ℝ, 1 ≤ C2 ∧ ∀ g : SmoothRiemannianMetric ThreeSpaceModel ThreeSpace,
+    ∃ C1 C2 : ℝ, 1 ≤ C2 ∧ ∀ g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel ThreeSpace,
       (∀ y, 1 ≤ metricScalarAt g y ∧ metricScalarAt g y ≤ B) →
       (∀ y, Real.sqrt (normSq0S g y 4 (metricRm04 g y)) ≤ K) →
-      (∀ y (v : TangentSpace ThreeSpaceModel y),
-        |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g) y v)| ≤
+      (∀ y (v : TangentSpace Topology.Manifold.ThreeSpaceModel y),
+        |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g) y v)| ≤
           G * Real.sqrt (g.inner y v v)) →
       (∀ y v : ThreeSpace, Geometry.Neck.StandardCap.metric.inner y v v ≤ Λ * g.inner y v v) →
       (∀ y v : ThreeSpace, g.inner y v v ≤ Λ * Geometry.Neck.StandardCap.metric.inner y v v) →
@@ -36,7 +36,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_tip_cap_spatial
       ∀ x : ThreeSpace, ‖x‖ ≤ D →
         ∃ W : SpatialCanonicalWitness g eps C1 C2 x,
           W.capTubeHasNeckChart eps ∧ W.HasMargins (1 / 20) ∧
-            ∃ c d, W.alternative = .cap c d := by
+            ∃ c d, W.alternative = SpatialCanonicalAlternative.cap c d := by
   exact DifferentialGeometry.Geometry.Comparison.exists_cap_canonical_witness_of_curvature_and_radial_bounds
     heps hsmall B K G Λ D hΛ hD
 
@@ -56,7 +56,7 @@ theorem StandardSolution.exists_cap_spatialCanonicalWitness_with_margins
       t ∈ Icc 0 Θ → ‖x‖ ≤ Dcore →
         ∃ W : SpatialCanonicalWitness (S.val.metric t) eps C C x,
           W.capTubeHasNeckChart eps ∧ W.HasMargins (1 / 20) ∧
-            ∃ c d, W.alternative = .cap c d := by
+            ∃ c d, W.alternative = SpatialCanonicalAlternative.cap c d := by
   set Θp := max Θ 0 with hΘp
   have hΘp0 : 0 ≤ Θp := le_max_right _ _
   have hΘp1 : Θp < 1 := max_lt hΘ zero_lt_one
@@ -95,8 +95,8 @@ theorem StandardSolution.exists_cap_spatialCanonicalWitness_with_margins
       norm_num only [show (3 : ℝ) ^ 2 = 9 by norm_num]
       exact mul_le_mul_of_nonneg_left hrm (by norm_num)
     exact (le_abs_self _).trans (habs.trans hle)
-  have hG : ∀ y (v : TangentSpace ThreeSpaceModel y),
-      |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (S.val.metric t)) y v)| ≤
+  have hG : ∀ y (v : TangentSpace Topology.Manifold.ThreeSpaceModel y),
+      |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (S.val.metric t)) y v)| ≤
         9 * Cd * Real.sqrt ((S.val.metric t).inner y v v) := by
     intro y v
     have h := Perelman.CanonicalNeighborhood.abs_scalarDifferential_le S.val.toSolutionOn t y v

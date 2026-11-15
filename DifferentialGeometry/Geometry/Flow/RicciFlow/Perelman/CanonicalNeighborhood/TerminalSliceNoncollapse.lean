@@ -40,7 +40,7 @@ theorem exists_terminalSliceNoncollapsed {kappa : ℝ} (hkappa : 0 < kappa) :
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, X.TerminalSliceNoncollapsed kappa' := by
   obtain ⟨epsStar, hepsStar, hcyl⟩ :=
     exists_isParabolicallyRmControlled_of_isSpatiallyRmControlled_at_base
-      (KappaSolutions.ancientKappa_modelCurvatureBoundNearBase.{u, 0, 0} (I := ThreeSpaceModel)
+      (KappaSolutions.ancientKappa_modelCurvatureBoundNearBase.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)
         (by simp [ThreeSpace]) hkappa)
   refine ⟨epsStar, hepsStar, fun Phi hPhi => ?_⟩
   obtain ⟨lam, hlam, hlam1, hshrink⟩ := hcyl Phi hPhi

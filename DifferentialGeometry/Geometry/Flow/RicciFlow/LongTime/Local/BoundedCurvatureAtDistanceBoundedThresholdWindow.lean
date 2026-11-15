@@ -44,9 +44,9 @@ theorem exists_isometric_ray_with_spatialNecks_of_bounded_threshold_window
     (hqQ : ∀ i, q i ≤ (A i).flow.scalar (s i) (x i).val)
     {eps C1 C2 alpha : ℝ} (halpha : 0 < alpha) (halpha1 : alpha < 1 / 11)
     (heps : 13000 * (13000 * eps) ≤
-      min (neckModelTolerance (alpha / 26000)) ((alpha / 26000) / 64))
+      min (Geometry.Neck.neckModelTolerance (alpha / 26000)) ((alpha / 26000) / 64))
     (hW : ∀ i, ∀ y ∈ U i, q i < (A i).flow.scalar (s i) y →
-      ∃ W : SpatialCanonicalWitness ((A i).flow.base.metric (s i)) eps C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.base.metric (s i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     {rho : ℝ} (hrho : 0 < rho) (f : ℕ → ℕ) (hf : StrictMono f)
     (r : ℕ → ℝ) (hr : ∀ n, 0 < r n) (hrlim : Tendsto r atTop (𝓝 rho))
@@ -99,7 +99,7 @@ theorem exists_isometric_ray_with_spatialNecks_of_bounded_threshold_window
       Tendsto (fun t => metricScalarAt Pl.metric (g t))
         (comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho)) atTop ∧
       ∀ᶠ t : Ico 0 rho in comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho),
-        Nonempty (SpatialNeck Pl.metric alpha (g t)) := by
+        Nonempty (Geometry.Neck.SpatialNeck Pl.metric alpha (g t)) := by
   intro _
   let G := fun i => (A i).restrictIncoming le_rfl (A i).lt le_rfl
   let L := fun i => (A i).endpointTerminalLimitMetric (P i)
@@ -154,7 +154,7 @@ theorem exists_isometric_ray_with_spatialNecks_of_bounded_threshold_window
   have hAbig := (hAlim.comp hφ.tendsto_atTop).eventually_gt_atTop
     (C2 * (metricScalarAt Pl.metric (g τ) + 1))
   have hRτup := hRτ.eventually (eventually_lt_nhds (lt_add_one (metricScalarAt Pl.metric (g τ))))
-  apply Geometry.SpatialNeck.nonempty_of_pointed_limit_blowup M2 hcanonical2 halpha halpha1
+  apply Geometry.Neck.SpatialNeck.nonempty_of_pointed_limit_blowup M2 hcanonical2 halpha halpha1
     (fun n => γ (φ n) τ) (fun n => γ (φ n) (ell (φ n))) (g τ) τ.property.1 τ.property.2
     hcompact ((le_max_left _ _).trans_lt hτ)
     ((hconv {τ} isCompact_singleton).tendsto_at (mem_singleton τ)) ?_ (fun n => ell (φ n))

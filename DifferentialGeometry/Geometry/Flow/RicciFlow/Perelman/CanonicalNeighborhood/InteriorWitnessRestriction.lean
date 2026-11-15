@@ -21,8 +21,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
 
 def WindowedModelWitness.monoOfInteriorRegular
     (hS : IsSolutionOn S) (hregular : interior D.carrier ⊆ D.regular)
@@ -50,15 +50,15 @@ theorem WindowedModelWitness.mono_strict_of_interior_regular
     (hde : delta ≤ eps) (he : eps < 1)
     (hstrict : ∀ a b : ℕ, a + 2 * b ≤ modelOrder delta →
       ∀ s ∈ Set.Icc (-modelDepth delta) 0,
-        ∀ y ∈ riemannianClosedBallOf (I := ThreeSpaceModel) (W.model.S.base.metric 0)
+        ∀ y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.base.metric 0)
           W.model.basepoint (modelRadius delta),
-          tensor02CovDerivNormWith (I := ThreeSpaceModel) a (W.comparison.jet b s)
+          tensor02CovDerivNormWith (I := Topology.Manifold.ThreeSpaceModel) a (W.comparison.jet b s)
             (W.model.S.base.metric s) (W.model.S.base.metric s) y < delta) :
     ∀ a b : ℕ, a + 2 * b ≤ modelOrder eps →
       ∀ s ∈ Set.Icc (-modelDepth eps) 0,
-        ∀ y ∈ riemannianClosedBallOf (I := ThreeSpaceModel) (W.model.S.base.metric 0)
+        ∀ y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.base.metric 0)
           W.model.basepoint (modelRadius eps),
-          tensor02CovDerivNormWith (I := ThreeSpaceModel) a
+          tensor02CovDerivNormWith (I := Topology.Manifold.ThreeSpaceModel) a
             ((W.monoOfInteriorRegular hS hregular hde he).comparison.jet b s)
             (W.model.S.base.metric s) (W.model.S.base.metric s) y < eps := by
   intro a b hab s hs y hy
@@ -78,7 +78,7 @@ theorem orientedWitness_mono_of_interior_regular
   exact ⟨W.monoOfInteriorRegular hS hregular hde he, oN, hO⟩
 
 theorem orientedWitness_mono_closedOpen {a b : ℝ} {hab : a < b}
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen a b hab))
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen a b hab))
     (hS : IsSolutionOn S) (o : TangentOrientationSection M)
     {delta eps kappa : ℝ} (hde : delta ≤ eps) (he : eps < 1)
     {x : M} {t : ℝ} (hw : OrientedWitness S o delta kappa x t) :

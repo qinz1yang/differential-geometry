@@ -32,7 +32,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_localCap_at_base_of_noncompact_ancient_positive
-    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
+    (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) (hnoncompact : NoncompactSpace F.M)
     (hsec : HasPositiveSectionalCurvature (F.S.base.metric 0)) (p : F.M)
     {epsilon : ℝ} (hepsilon : 0 < epsilon) (hepsilonSmall : epsilon < 1 / 11)
@@ -51,18 +51,18 @@ theorem exists_localCap_at_base_of_noncompact_ancient_positive
   let _ : ConnectedSpace F.M := hF.connected
   let _ : NoncompactSpace F.M := hnoncompact
   let g := F.S.base.metric 0
-  have hcomplete : RiemannianMetricComplete (I := ThreeSpaceModel) g := ⟨hF.complete 0 (by simp)⟩
-  let _ : TopologicalSpace.MetrizableSpace F.M := Manifold.metrizableSpace ThreeSpaceModel F.M
+  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) g := ⟨hF.complete 0 (by simp)⟩
+  let _ : TopologicalSpace.MetrizableSpace F.M := Manifold.metrizableSpace Topology.Manifold.ThreeSpaceModel F.M
   let _ : T3Space F.M := inferInstance
-  let _ : RiemannianBundle (fun z : F.M => TangentSpace ThreeSpaceModel z) := ⟨g.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle ThreeSpace (fun z : F.M => TangentSpace ThreeSpaceModel z) :=
+  let _ : RiemannianBundle (fun z : F.M => TangentSpace Topology.Manifold.ThreeSpaceModel z) := ⟨g.toRiemannianMetric⟩
+  let _ : IsContinuousRiemannianBundle ThreeSpace (fun z : F.M => TangentSpace Topology.Manifold.ThreeSpaceModel z) :=
     ⟨⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩⟩
-  let _ : EMetricSpace F.M := EMetricSpace.ofRiemannianMetric ThreeSpaceModel F.M
+  let _ : EMetricSpace F.M := EMetricSpace.ofRiemannianMetric Topology.Manifold.ThreeSpaceModel F.M
   let _ : CompleteSpace F.M := hcomplete.complete
   have hEnorm : IsMetricNorm g := fun z v => tensor0SBundle_enorm_eq_riemannianBundle_enorm g z v
-  let _ : MetricSpace F.M := HopfRinow.riemMetricSpace (I := ThreeSpaceModel) (M := F.M)
-  let _ : IsRiemannianManifold ThreeSpaceModel F.M := ⟨fun z w => by
-    rw [edist_dist, HopfRinow.riemMetric_dist_eq (I := ThreeSpaceModel)]
+  let _ : MetricSpace F.M := HopfRinow.riemMetricSpace (I := Topology.Manifold.ThreeSpaceModel) (M := F.M)
+  let _ : IsRiemannianManifold Topology.Manifold.ThreeSpaceModel F.M := ⟨fun z w => by
+    rw [edist_dist, HopfRinow.riemMetric_dist_eq (I := Topology.Manifold.ThreeSpaceModel)]
     exact ENNReal.ofReal_toReal (Exponential.riemannianEDist_ne_top z w)⟩
   obtain ⟨_soul, psi, _hsoul⟩ := Geometry.Topology.exists_diffeomorph_euclidean_three_of_positiveSectionalCurvature
     g hEnorm hsec (by simp [ThreeSpace])
@@ -71,7 +71,7 @@ theorem exists_localCap_at_base_of_noncompact_ancient_positive
       hepsilon (hepsilonSmall.trans (by norm_num)) spatialNeckControlEpsilon_pos le_rfl
   have hescapeDist : Tendsto (fun i => dist (centers i) p) atTop atTop := by
     have heq (i : ℕ) : dist (centers i) p = (riemannianEDistOf g p (centers i)).toReal := by
-      rw [dist_comm, HopfRinow.riemMetric_dist_eq (I := ThreeSpaceModel), riemannianEDistOf_eq_riemannianEDist g hEnorm]
+      rw [dist_comm, HopfRinow.riemMetric_dist_eq (I := Topology.Manifold.ThreeSpaceModel), riemannianEDistOf_eq_riemannianEDist g hEnorm]
     simpa only [heq] using hescape
   have hescape' : Tendsto centers atTop (cocompact F.M) :=
     tendsto_cocompact_of_tendsto_dist_comp_atTop p hescapeDist
@@ -83,7 +83,7 @@ theorem exists_localCap_at_base_of_noncompact_ancient_positive
     hneck, hinside, hU, htube, hcapmap, hchain⟩
 
 theorem exists_deep_localCap_at_base_of_noncompact_ancient_positive
-    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
+    (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) (hnoncompact : NoncompactSpace F.M)
     (hsec : HasPositiveSectionalCurvature (F.S.base.metric 0)) (p : F.M)
     {epsilon : ℝ} (hepsilon : 0 < epsilon) (hepsilonSmall : epsilon < 1 / 11)
@@ -93,7 +93,7 @@ theorem exists_deep_localCap_at_base_of_noncompact_ancient_positive
       nk.map.source = spatialNeckBuffer epsilon ∧ nk.map.target = range strong.embedding ∧
       nk.center = mark ∧ (∀ z : spatialNeckBuffer epsilon, nk.map z.val = strong.embedding z) ∧
       ∃ (neck : StrongNeck F.S epsilon v 0) (U : Set F.M) (cap : LocalCap F.S epsilon p 0 U),
-        (neck = nk ∨ neck = nk.axialReflection) ∧ (∀ y ∈ cap.tube, H / Real.sqrt (F.S.scalar 0 p) ≤ metricDistance (F.S.base.metric 0) p y) ∧
+        (neck = nk ∨ neck = nk.axialReflection) ∧ (∀ y ∈ cap.tube, H / Real.sqrt (F.S.scalar 0 p) ≤ Metric.metricDistance (F.S.base.metric 0) p y) ∧
         U = cap.core.carrier ∪ neck.map '' (univ ×ˢ Icc (0 : ℝ) 1) ∧
         cap.tube = neck.map '' (univ ×ˢ Icc (0 : ℝ) 1) ∧ cap.tubeMap = neck.map ∧
         ∃ j : Fin cap.chain.count, cap.chain.centers j = v ∧ HEq (cap.chain.necks j) neck ∧
@@ -139,7 +139,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_localCap_ball_sandwich_of_noncompact_ancient_positive
-    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
+    (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) (hnoncompact : NoncompactSpace F.M)
     (hsec : HasPositiveSectionalCurvature (F.S.base.metric 0)) (p : F.M)
     {alpha : ℝ} (ha : 0 < alpha) (H : ℝ) :
@@ -153,7 +153,7 @@ theorem exists_localCap_ball_sandwich_of_noncompact_ancient_positive
           (Real.sqrt (F.S.scalar 0 p))⁻¹ ≤ r ∧
           riemannianBallOf (F.S.base.metric 0) p r ⊆ U ∧
           U ⊆ riemannianBallOf (F.S.base.metric 0) p (2 * r) ∧
-          (∀ y ∈ cap.tube, max 10000 H / Real.sqrt (F.S.scalar 0 p) ≤ metricDistance (F.S.base.metric 0) p y) ∧
+          (∀ y ∈ cap.tube, max 10000 H / Real.sqrt (F.S.scalar 0 p) ≤ Metric.metricDistance (F.S.base.metric 0) p y) ∧
           cap.tubeMap = neck.map ∧ cap.chain.count = 1 ∧
           (∀ j : Fin cap.chain.count, cap.chain.centers j = v ∧ HEq (cap.chain.necks j) neck ∧
             cap.chain.lo j = 0 ∧ cap.chain.hi j = 1) ∧ v ∈ cap.tube := by
@@ -161,23 +161,23 @@ theorem exists_localCap_ball_sandwich_of_noncompact_ancient_positive
   let _ : ConnectedSpace F.M := hF.connected
   let _ : NoncompactSpace F.M := hnoncompact
   let g := F.S.base.metric 0
-  have hcomplete : RiemannianMetricComplete (I := ThreeSpaceModel) g := ⟨hF.complete 0 (by simp)⟩
-  let _ : TopologicalSpace.MetrizableSpace F.M := Manifold.metrizableSpace ThreeSpaceModel F.M
+  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) g := ⟨hF.complete 0 (by simp)⟩
+  let _ : TopologicalSpace.MetrizableSpace F.M := Manifold.metrizableSpace Topology.Manifold.ThreeSpaceModel F.M
   let _ : T3Space F.M := inferInstance
-  let _ : RiemannianBundle (fun z : F.M => TangentSpace ThreeSpaceModel z) := ⟨g.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle ThreeSpace (fun z : F.M => TangentSpace ThreeSpaceModel z) :=
+  let _ : RiemannianBundle (fun z : F.M => TangentSpace Topology.Manifold.ThreeSpaceModel z) := ⟨g.toRiemannianMetric⟩
+  let _ : IsContinuousRiemannianBundle ThreeSpace (fun z : F.M => TangentSpace Topology.Manifold.ThreeSpaceModel z) :=
     ⟨⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩⟩
-  let _ : EMetricSpace F.M := EMetricSpace.ofRiemannianMetric ThreeSpaceModel F.M
+  let _ : EMetricSpace F.M := EMetricSpace.ofRiemannianMetric Topology.Manifold.ThreeSpaceModel F.M
   let _ : CompleteSpace F.M := hcomplete.complete
   have hEnorm : IsMetricNorm g := fun z v => tensor0SBundle_enorm_eq_riemannianBundle_enorm g z v
-  let _ : MetricSpace F.M := HopfRinow.riemMetricSpace (I := ThreeSpaceModel) (M := F.M)
-  let _ : IsRiemannianManifold ThreeSpaceModel F.M := ⟨fun z w => by
-    rw [edist_dist, HopfRinow.riemMetric_dist_eq (I := ThreeSpaceModel)]
+  let _ : MetricSpace F.M := HopfRinow.riemMetricSpace (I := Topology.Manifold.ThreeSpaceModel) (M := F.M)
+  let _ : IsRiemannianManifold Topology.Manifold.ThreeSpaceModel F.M := ⟨fun z w => by
+    rw [edist_dist, HopfRinow.riemMetric_dist_eq (I := Topology.Manifold.ThreeSpaceModel)]
     exact ENNReal.ofReal_toReal (Exponential.riemannianEDist_ne_top z w)⟩
   obtain ⟨_soul, psi, _hsoul⟩ := Geometry.Topology.exists_diffeomorph_euclidean_three_of_positiveSectionalCurvature
     g hEnorm hsec (by simp [ThreeSpace])
-  have hintrinsic (x y : F.M) : dist x y = metricDistance (F.S.base.metric 0) x y := by
-    rw [HopfRinow.riemMetric_dist_eq (I := ThreeSpaceModel), metricDistance, riemannianEDistOf_eq_riemannianEDist g hEnorm]
+  have hintrinsic (x y : F.M) : dist x y = Metric.metricDistance (F.S.base.metric 0) x y := by
+    rw [HopfRinow.riemMetric_dist_eq (I := Topology.Manifold.ThreeSpaceModel), Metric.metricDistance, riemannianEDistOf_eq_riemannianEDist g hEnorm]
   obtain ⟨eta0, Cout, heta0, hCout, houter⟩ := exists_localCapOfCompactSide_outer_radius.{u}
   obtain ⟨Cd, hCd, hdiam⟩ := metricDistance_core_le_of_neckCoreDiameterBound.{u} neckCoreDiameterBound_holds
   let eps := min (alpha / 2) (min eta0 (1 / 44 : ℝ))
@@ -189,9 +189,9 @@ theorem exists_localCap_ball_sandwich_of_noncompact_ancient_positive
     ancient_kappa_three_exists_disjoint_escaping_neckWitnesses_of_diffeomorph_euclidean F hF ⟨psi⟩ p
       heps (hepsSmall.trans (by norm_num)) spatialNeckControlEpsilon_pos le_rfl
   have hescapeDist : Tendsto (fun i => dist p (centers i)) atTop atTop := by
-    simpa only [hintrinsic, metricDistance] using hescape
+    simpa only [hintrinsic, Metric.metricDistance] using hescape
   have hscaledDist : Tendsto (fun i => Real.sqrt (F.S.scalar 0 (centers i)) * dist p (centers i)) atTop atTop := by
-    simpa only [hintrinsic, metricDistance] using hscaled
+    simpa only [hintrinsic, Metric.metricDistance] using hscaled
   have hescape' : Tendsto centers atTop (cocompact F.M) :=
     tendsto_cocompact_of_tendsto_dist_comp_atTop p (by simpa only [dist_comm] using hescapeDist)
   obtain ⟨c, hc, hc0⟩ := exists_isometric_ray g hEnorm p
@@ -230,7 +230,7 @@ theorem exists_localCap_ball_sandwich_of_noncompact_ancient_positive
   let r := (3 / 4 : ℝ) * l
   have hrpos : 0 < r := by dsimp only [r]; positivity
   have hrR : R ≤ r := by dsimp only [r]; linarith only [hl, hdiamB, hl0]
-  have hfront (y : F.M) (hy : y ∈ frontier cap.core.carrier) : r ≤ metricDistance (F.S.base.metric 0) p y := by
+  have hfront (y : F.M) (hy : y ∈ frontier cap.core.carrier) : r ≤ Metric.metricDistance (F.S.base.metric 0) p y := by
     have hy0 : y ∈ neck.map '' (univ ×ˢ ({0} : Set ℝ)) := cap.inner_boundary.symm ▸ hy
     have hycore : y ∈ neck.map '' (univ ×ˢ Icc (-10 : ℝ) 10) := by
       obtain ⟨z, hz, rfl⟩ := hy0
@@ -258,7 +258,7 @@ theorem exists_localCap_ball_sandwich_of_noncompact_ancient_positive
     intro y hy
     have hh := hout y hy
     change dist p y ≤ l + Cout / qroot + diamB at hh
-    have hlt : metricDistance (F.S.base.metric 0) p y < 2 * r := by
+    have hlt : Metric.metricDistance (F.S.base.metric 0) p y < 2 * r := by
       rw [← hintrinsic]
       dsimp only [r]
       linarith only [hh, hCsmall, hBsmall, hl0]

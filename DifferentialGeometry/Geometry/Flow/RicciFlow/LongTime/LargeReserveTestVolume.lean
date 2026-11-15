@@ -218,7 +218,7 @@ theorem exists_test_volume_in_same_observation_of_large_reserve
     obtain ⟨_, _, _, _, hpointGrad⟩ := W.own_threshold_native_certificates τ htop
     obtain ⟨s, G, _, _, _, hG, _, _, _, _⟩ :=
       W.oldNative_estimates.exists_outgoingSlab_of_lt_horizon τ htop
-    have hgradNow : ∀ z, M < G.flow.scalar τ z → ∀ v : TangentSpace ThreeSpaceModel z,
+    have hgradNow : ∀ z, M < G.flow.scalar τ z → ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel z,
         |Perelman.CanonicalNeighborhood.scalarDifferential G.flow τ z v| ≤
           C.Cgrad * G.flow.scalar τ z * Real.sqrt (G.flow.scalar τ z) *
             Real.sqrt ((G.flow.base.metric τ).inner z v v) := by
@@ -226,8 +226,8 @@ theorem exists_test_volume_in_same_observation_of_large_reserve
       have hz' : M < metricScalarAt gN z := by
         change M < metricScalarAt (G.flow.base.metric τ) z at hz
         rwa [hG τ] at hz
-      change ∀ v : TangentSpace ThreeSpaceModel z,
-        |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (G.flow.base.metric τ)) z v)| ≤
+      change ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel z,
+        |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (G.flow.base.metric τ)) z v)| ≤
           C.Cgrad * metricScalarAt (G.flow.base.metric τ) z *
             Real.sqrt (metricScalarAt (G.flow.base.metric τ) z) *
             Real.sqrt ((G.flow.base.metric τ).inner z v v)
@@ -269,7 +269,7 @@ theorem exists_test_volume_in_same_observation_of_large_reserve
         (normSq0S_nonneg _ _ _ _) hsqrt
     have hcontactN (z : (N.toHistory.stageAt τ).Carrier)
         (hz : r ^ 4 * normSq0S gN z 4 (metricRm04At gN z) = 1) :
-        ∃ V : SpatialCanonicalWitness gN C.epsilon C1bar C2bar z,
+        ∃ V : Geometry.Neck.SpatialCanonicalWitness gN C.epsilon C1bar C2bar z,
           V.capTubeHasNeckChart C.epsilon := by
       have hhigh : M < metricScalarAt gN z := by
         by_contra hnot
@@ -291,7 +291,7 @@ theorem exists_test_volume_in_same_observation_of_large_reserve
         (hnearN zN hmem)
     have hcontact (z : (H.stageAt T).Carrier)
         (hz : r ^ 4 * normSq0S gT z 4 (metricRm04At gT z) = 1) :
-        ∃ V : SpatialCanonicalWitness gT C.epsilon C1bar C2bar z,
+        ∃ V : Geometry.Neck.SpatialCanonicalWitness gT C.epsilon C1bar C2bar z,
           V.capTubeHasNeckChart C.epsilon := by
       let zN := overlapCastPoint hstage z
       have hzN : HEq z zN := (overlapCastPoint_heq hstage z).symm

@@ -22,7 +22,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
 private theorem slice_core_map_fifth_conj {P₁ P₂ P₃ P₄ P₅ P₆ : Prop}
     (h : P₁ ∧ P₂ ∧ P₃ ∧ P₄ ∧ P₅) (f : P₅ → P₆) : P₁ ∧ P₂ ∧ P₃ ∧ P₄ ∧ P₆ :=

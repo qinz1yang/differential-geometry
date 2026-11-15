@@ -89,19 +89,19 @@ theorem SpatialLocalCap.isPreconnected_frontier (c : SpatialLocalCap g eps x U) 
 
 theorem SpatialCanonicalWitness.alternative_ne_neck_of_isPreconnected_frontier
     (W : SpatialCanonicalWitness g eps C1 C2 x) (h : IsPreconnected (frontier W.domain.carrier))
-    (n : SpatialLocalNeck g eps x W.domain.carrier) : W.alternative ≠ .neck n :=
+    (n : SpatialLocalNeck g eps x W.domain.carrier) : W.alternative ≠ SpatialCanonicalAlternative.neck n :=
   fun _ => Geometry.Neck.SpatialLocalNeck.not_isPreconnected_frontier n h
 
 theorem SpatialCanonicalWitness.isPreconnected_frontier_of_alternative_eq_cap
     (W : SpatialCanonicalWitness g eps C1 C2 x) {c : SpatialLocalCap g eps x W.domain.carrier}
     {d : ∀ y ∈ c.tube, 10000 / Real.sqrt (metricScalarAt g x) ≤ metricDistance g x y}
-    (_h : W.alternative = .cap c d) : IsPreconnected (frontier W.domain.carrier) :=
+    (_h : W.alternative = SpatialCanonicalAlternative.cap c d) : IsPreconnected (frontier W.domain.carrier) :=
   Geometry.Neck.SpatialLocalCap.isPreconnected_frontier c
 
 theorem SpatialCanonicalWitness.isPreconnected_frontier_of_not_neck {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps C1 C2 : ℝ} {x : M}
-    (W : SpatialCanonicalWitness g eps C1 C2 x) (h : ∀ n, W.alternative ≠ .neck n) :
+    (W : SpatialCanonicalWitness g eps C1 C2 x) (h : ∀ n, W.alternative ≠ SpatialCanonicalAlternative.neck n) :
     IsPreconnected (frontier W.domain.carrier) := by
   have : LocallyConnectedSpace M := ChartedSpace.locallyConnectedSpace ThreeSpace M
   cases hW : W.alternative with

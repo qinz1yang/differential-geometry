@@ -20,23 +20,23 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 section Local
 variable {W : Type u} [TopologicalSpace W] [T2Space W] [ChartedSpace ThreeSpace W]
-  [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 end Local
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 theorem finiteHorn_endRay_smooth_geodesic
-    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) :
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) :
     ∃ d : ℝ, 0 < d ∧ ∀ a : Geometry.EndRay H.endpoint,
-      ContMDiffOn 𝓘(ℝ, ℝ) ThreeSpaceModel ∞ a.point (Ioo 0 (min a.length d)) ∧
+      ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel ∞ a.point (Ioo 0 (min a.length d)) ∧
       Geodesic.IsGeodesicOn g a.point (Ioo 0 (min a.length d)) := by
   have hmetric : ∀ x y : W, edist x y = riemannianEDistOf g x y := fun x y =>
     (edist_dist x y).trans (Geometry.Neck.FiniteHorn.edist_eq_ofReal_dist g H x y).symm
   refine ⟨1, zero_lt_one, ?_⟩
   intro a
   have hpoint (t : ℝ) (ht : t ∈ Ioo 0 (min a.length 1)) :
-      ContMDiffAt 𝓘(ℝ, ℝ) ThreeSpaceModel ∞ a.point t ∧
+      ContMDiffAt 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel ∞ a.point t ∧
       Geodesic.HasGeodesicEquationAt g a.point t := by
     have htlength : t < a.length := ht.2.trans_le (min_le_left _ _)
     let R : ℝ := min t (min (a.length - t) 1) / 2

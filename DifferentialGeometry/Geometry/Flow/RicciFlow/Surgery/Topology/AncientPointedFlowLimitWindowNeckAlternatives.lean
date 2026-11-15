@@ -31,15 +31,15 @@ universe v
 private theorem exists_neck_alternatives_transfer_constants_near {alpha : ℝ} (halpha : 0 < alpha)
     (hsmall : 2 * alpha < 1 / 11) {C : ℝ} (hC : 1 ≤ C) {a : ℝ} (ha : 0 < a) :
     ∃ R delta ε : ℝ, 0 < R ∧ 0 < delta ∧ 0 < ε ∧ ε ≤ a / 8 ∧
-      ∀ {M : Type v} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-        [T2Space M] [SigmaCompactSpace M] (g : SmoothRiemannianMetric ThreeSpaceModel M),
+      ∀ {M : Type v} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+        [T2Space M] [SigmaCompactSpace M] (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M),
         RiemannianMetricComplete g → ∀ (V : TopologicalSpace.Opens M) [SigmaCompactSpace V]
-        {Wm : Type v} [TopologicalSpace Wm] [ChartedSpace ThreeSpace Wm] [IsManifold ThreeSpaceModel ∞ Wm]
-        [T2Space Wm] [SigmaCompactSpace Wm] (hm : SmoothRiemannianMetric ThreeSpaceModel Wm) (φ : V → Wm)
-        (hφ : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ φ), Function.Injective φ → ∀ x : V,
+        {Wm : Type v} [TopologicalSpace Wm] [ChartedSpace ThreeSpace Wm] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ Wm]
+        [T2Space Wm] [SigmaCompactSpace Wm] (hm : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel Wm) (φ : V → Wm)
+        (hφ : IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ φ), Function.Injective φ → ∀ x : V,
         metricScalarAt g (x : M) = a →
         riemannianClosedBallOf g (x : M) (2 * R) ⊆ V →
-        (∀ y : V, (y : M) ∈ riemannianClosedBallOf g (x : M) (2 * R) → ∀ v : TangentSpace ThreeSpaceModel y,
+        (∀ y : V, (y : M) ∈ riemannianClosedBallOf g (x : M) (2 * R) → ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
           (g.restrictOpen V).inner y v v ≤ 2 * (localPullMetric hm φ hφ).inner y v v) →
         (∀ y : V, (y : M) ∈ riemannianClosedBallOf g (x : M) (2 * R) → ∀ r : ℕ,
           r ≤ ⌈(2 * alpha)⁻¹⌉₊ → CheegerGromovCompactness.metricDerivNorm r
@@ -47,14 +47,14 @@ private theorem exists_neck_alternatives_transfer_constants_near {alpha : ℝ} (
         (∀ y : V, (y : M) ∈ riemannianClosedBallOf g (x : M) (2 * R) →
           |metricScalarAt (g.restrictOpen V) y - metricScalarAt (localPullMetric hm φ hφ) y| <
             ε) →
-        (Nonempty (SpatialNeck hm (neckModelTolerance alpha) (φ x)) ∨
-          (∃ w : Wm, Nonempty (SpatialNeck hm (neckModelTolerance alpha) w) ∧
+        (Nonempty (Geometry.Neck.SpatialNeck hm (Geometry.Neck.neckModelTolerance alpha) (φ x)) ∨
+          (∃ w : Wm, Nonempty (Geometry.Neck.SpatialNeck hm (Geometry.Neck.neckModelTolerance alpha) w) ∧
             metricScalarAt hm (φ x) ≤ C * metricScalarAt hm w ∧
             metricScalarAt hm w ≤ C * metricScalarAt hm (φ x) ∧
             riemannianEDistOf hm (φ x) w <
               ENNReal.ofReal (C / Real.sqrt (metricScalarAt hm (φ x))))) →
-        Nonempty (SpatialNeck g (2 * alpha) (x : M)) ∨
-          (∃ w : M, Nonempty (SpatialNeck g (2 * alpha) w) ∧
+        Nonempty (Geometry.Neck.SpatialNeck g (2 * alpha) (x : M)) ∨
+          (∃ w : M, Nonempty (Geometry.Neck.SpatialNeck g (2 * alpha) w) ∧
             metricScalarAt g (x : M) ≤ 4 * max C 1 * metricScalarAt g w ∧
             riemannianEDistOf g (x : M) w < ENNReal.ofReal (4 * max C 1 / Real.sqrt a)) := by
   set C' := max C 1 with hC'_def
@@ -65,15 +65,15 @@ private theorem exists_neck_alternatives_transfer_constants_near {alpha : ℝ} (
   set r₁ := 2 * C' * a with hr₁_def
   have hr₀ : 0 < r₀ := by positivity
   obtain ⟨D, δ, η, hD, hδ, hη, hNT⟩ :=
-    exists_neck_transfer_of_edist_lt (r₀ := r₀) (r₁ := r₁) halpha hsmall hr₀
+    Geometry.Neck.exists_neck_transfer_of_edist_lt (r₀ := r₀) (r₁ := r₁) halpha hsmall hr₀
   set ε := min η (a / (8 * C')) with hε_def
   have hε : 0 < ε := lt_min hη (by positivity)
   have hεη : ε ≤ η := min_le_left _ _
   have hεa : ε ≤ a / (8 * C') := min_le_right _ _
   have hεa' : ε ≤ a / 8 := hεa.trans (div_le_div_of_nonneg_left ha.le (by norm_num)
     (by linarith only [hC']))
-  set eps := neckModelTolerance alpha with heps_def
-  have heps0 : 0 < eps := neckModelTolerance_pos halpha
+  set eps := Geometry.Neck.neckModelTolerance alpha with heps_def
+  have heps0 : 0 < eps := Geometry.Neck.neckModelTolerance_pos halpha
   set Dn := (D + 2 * eps⁻¹) / Real.sqrt r₀ with hDn_def
   have hDn : 0 ≤ Dn := by positivity
   set d := |C| / Real.sqrt (a / 2) with hd_def
@@ -149,7 +149,7 @@ private theorem exists_neck_alternatives_transfer_constants_near {alpha : ℝ} (
       rw [CheegerGromovCompactness.metricScalarAt_restrictOpen, metricScalarAt_localPull,
         hwv] at hw_sc
       rw [hxa]
-      exact le_four_mul_of_near_neck_scalars ha hC' hax hzC hw_sc hvr0 hεa
+      exact Geometry.Neck.le_four_mul_of_near_neck_scalars ha hC' hax hzC hw_sc hvr0 hεa
     · obtain ⟨z, hzdef⟩ : ∃ z, z = metricScalarAt hm (φ x) := ⟨_, rfl⟩
       rw [← hzdef] at hdist hsa hz_lo
       have hz0 : 0 < z := by linarith only [ha, hz_lo]
@@ -214,25 +214,25 @@ private theorem exists_neck_alternatives_transfer_constants_near {alpha : ℝ} (
 
 private local instance opensSigmaCompactWindow {Y : Type*} [TopologicalSpace Y]
     [ChartedSpace ThreeSpace Y] [SigmaCompactSpace Y] (U : Opens Y) : SigmaCompactSpace U :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel U.isOpen)
+  isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel U.isOpen)
 
 theorem neck_alternatives_of_local_flow_limit_on_window {alpha : ℝ} (halpha : 0 < alpha)
     (hsmall : 2 * alpha < 1 / 11)
-    {X : PointedRiemannianSeq.{w, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{w, 0, 0} ThreeSpaceModel}
+    {X : PointedRiemannianSeq.{w, 0, 0} Topology.Manifold.ThreeSpaceModel} {P : PointedRiemannianManifold.{w, 0, 0} Topology.Manifold.ThreeSpaceModel}
     {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M}
-    {h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeSpaceModel (W k n)} {f : ℕ → ℕ} (hf : StrictMono f)
+    {h : ∀ k n, ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (W k n)} {f : ℕ → ℕ} (hf : StrictMono f)
     (F : PointedRiemannianConvergenceMaps X P f) (Cd : MetricConvergenceData F)
     (hcan : ∀ n, Cd.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
     (hPc : MetricComplete P) (hconn : ConnectedSpace P.M) {V : ℕ → Opens P.M}
     (hV : ∀ k, (V k : Set P.M) = riemannianBallOf P.metric P.basepoint (((k + 1 : ℕ) : ℝ) / 2))
     {N : ℕ → ℕ} (hVF : ∀ k j, N k ≤ j → (V k : Set P.M) ⊆ F.source j)
     {φ : ∀ k j, N k ≤ j → V k → W k (f j)}
-    {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ (φ k j hj)}
+    {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ (φ k j hj)}
     (hφF : ∀ k j (hj : N k ≤ j) (z : V k),
       ((φ k j hj z : W k (f j)) : (X.obj (f j)).M) = F.map j z)
     (hWF : ∀ k, ∀ᶠ j in atTop, ((W k (f j) : Set (X.obj (f j)).M)) ⊆ F.target j)
     {T : ℝ} {c : ℕ → ℝ} (hcmono : Monotone c) (hcT : ∀ s ∈ Ioc (-T) 0, ∃ k, -c k < s)
-    {G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.M} {ψ : ℕ → ℕ} (hψ : StrictMono ψ)
+    {G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M} {ψ : ℕ → ℕ} (hψ : StrictMono ψ)
     {σ : ℝ → ℕ → ℝ}
     (hconvσ : ∀ s ∈ Ioc (-T) 0, ∀ k : ℕ, -c k < s → ∀ (K : Set (V k)), IsCompact K →
       ∀ p : ℕ, ∀ η : ℝ, 0 < η → ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i,
@@ -246,16 +246,16 @@ theorem neck_alternatives_of_local_flow_limit_on_window {alpha : ℝ} (halpha : 
       (z : (X.obj n).M) ∈
         riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint ((k + 1 : ℕ) : ℝ) →
       q < metricScalarAt (h k n s) z →
-      Nonempty (SpatialNeck (h k n s) (neckModelTolerance alpha) z) ∨
-        (∃ w : W k n, Nonempty (SpatialNeck (h k n s) (neckModelTolerance alpha) w) ∧
+      Nonempty (Geometry.Neck.SpatialNeck (h k n s) (Geometry.Neck.neckModelTolerance alpha) z) ∨
+        (∃ w : W k n, Nonempty (Geometry.Neck.SpatialNeck (h k n s) (Geometry.Neck.neckModelTolerance alpha) w) ∧
           metricScalarAt (h k n s) z ≤ C2 * metricScalarAt (h k n s) w ∧
           metricScalarAt (h k n s) w ≤ C2 * metricScalarAt (h k n s) z ∧
           riemannianEDistOf (h k n s) z w <
             ENNReal.ofReal (C2 / Real.sqrt (metricScalarAt (h k n s) z))) ∨
         IsCompact (connectedComponent z)) :
     ∀ s ∈ Ioc (-T) 0, ∀ x : P.M, 4 * max q 1 < metricScalarAt (G s) x →
-      Nonempty (SpatialNeck (G s) (2 * alpha) x) ∨
-      (∃ w : P.M, Nonempty (SpatialNeck (G s) (2 * alpha) w) ∧
+      Nonempty (Geometry.Neck.SpatialNeck (G s) (2 * alpha) x) ∨
+      (∃ w : P.M, Nonempty (Geometry.Neck.SpatialNeck (G s) (2 * alpha) w) ∧
         metricScalarAt (G s) x ≤ 4 * max C2 1 * metricScalarAt (G s) w ∧
         riemannianEDistOf (G s) x w <
           ENNReal.ofReal (4 * max C2 1 / Real.sqrt (metricScalarAt (G s) x))) ∨
@@ -267,7 +267,7 @@ theorem neck_alternatives_of_local_flow_limit_on_window {alpha : ℝ} (halpha : 
   have hqa : q < a / 4 := by linarith [le_max_left q 1]
   by_cases hcptP : CompactSpace P.M
   · exact Or.inr (Or.inr hcptP)
-  obtain ⟨hVmono, hVcover⟩ := monotone_and_cover_of_riemannianBallOf_eq hconn hV
+  obtain ⟨hVmono, hVcover⟩ := Geometry.Neck.monotone_and_cover_of_riemannianBallOf_eq hconn hV
   have hgs := hcomplete s hs
   obtain ⟨R, δ, ε, hR, hδ, hε, hεa, hcore⟩ :=
     exists_neck_alternatives_transfer_constants_near.{w} halpha hsmall hC2 ha
@@ -285,7 +285,7 @@ theorem neck_alternatives_of_local_flow_limit_on_window {alpha : ℝ} (halpha : 
     exact zero_le
   have hs_k : -c k < s := lt_of_le_of_lt (neg_le_neg (hcmono (le_max_right _ _))) hk₂
   have hfψ : Tendsto (fun i => f (ψ i)) atTop atTop := (hf.comp hψ).tendsto_atTop
-  let seq : ℕ → SmoothRiemannianMetric ThreeSpaceModel (V k) := fun i =>
+  let seq : ℕ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (V k) := fun i =>
     if hi : N k ≤ ψ i then
       localPullMetric (h k (f (ψ i)) (σ s (f (ψ i)))) (φ k (ψ i) hi) (hφ k (ψ i) hi)
     else (G s).restrictOpen (V k)
@@ -328,7 +328,7 @@ theorem neck_alternatives_of_local_flow_limit_on_window {alpha : ℝ} (halpha : 
   have hunif := (hconvk Kbig hKbig 2).tendstoUniformlyOn_metricScalarAt hKbig
   have hquad := (hconvk Kbig hKbig 0).eventually_quadratic_bounds hKbig
     (show (0 : ℝ) < 1 / 2 by norm_num)
-  have hjet := eventually_metricDerivNorm_swap_le hconvk hKbig
+  have hjet := Geometry.Neck.eventually_metricDerivNorm_swap_le hconvk hKbig
     ⌈(2 * alpha)⁻¹⌉₊ hδ
   have hkr : (0 : ℝ) ≤ ((k + 1 : ℕ) : ℝ) / 2 := by positivity
   have himage := F.eventually_image_closed_ball_subset Cd href hPc P.basepoint hkr

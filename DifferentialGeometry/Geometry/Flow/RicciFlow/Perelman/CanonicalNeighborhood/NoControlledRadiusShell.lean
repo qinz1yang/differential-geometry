@@ -44,7 +44,7 @@ theorem positiveDistanceCurvatureEscape_of_subsequenceCurvatureEscape
     PositiveDistanceCurvatureEscape X := by
   obtain ⟨radius, subseq, hradius, _hmono, hinner, points, hdist, hscal⟩ := h
   refine ⟨radius, hradius, hinner, fun r hr C => ?_⟩
-  have hclose : ∀ᶠ k : ℕ in Filter.atTop, metricDistance
+  have hclose : ∀ᶠ k : ℕ in Filter.atTop, Geometry.Metric.metricDistance
       ((X.term (subseq k)).S.base.metric 0) (X.term (subseq k)).basepoint (points k) < r :=
     hdist.eventually (eventually_lt_nhds hr)
   have hlarge : ∀ᶠ k : ℕ in Filter.atTop,

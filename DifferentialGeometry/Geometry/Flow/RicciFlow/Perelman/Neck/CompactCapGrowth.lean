@@ -97,7 +97,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.CapCore.exists_extensi
         (hA ⟨mem_univ _, by norm_num⟩) he)
     let V := W ∪ A '' (univ ×ˢ Icc (0 : ℝ) 1)
     refine ⟨V, p, nk, A,
-      DifferentialGeometry.Topology.ThreeManifold.CapCore.nonempty_union_cylinder cap A hA hfrontA hside,
+      CapCore.nonempty_union_cylinder cap A hA hfrontA hside,
       subset_union_left, hregular, ?_, ?_, hA, rfl, hfrontA, hone,
       hinter.trans hactive, ?_, ?_⟩
     · simpa only [iUnion_of_empty, empty_union] using hfrontV

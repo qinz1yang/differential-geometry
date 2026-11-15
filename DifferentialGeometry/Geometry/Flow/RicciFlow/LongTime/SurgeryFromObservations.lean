@@ -73,7 +73,7 @@ theorem hflow_of_obs {P : OrientedThreeStage.{u}} {g : P.Metric}
       ((p n).neckRadius t ^ 2)⁻¹ < metricScalarAt
         ((F.tower.history n).toHistory.stageMetric
           ((F.tower.history n).toHistory.activeStage t) t) x →
-      ∃ W : SpatialCanonicalWitness
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness
         ((F.tower.history n).toHistory.stageMetric
           ((F.tower.history n).toHistory.activeStage t) t) ε C1 C2 x,
         W.capTubeHasNeckChart ε)
@@ -137,7 +137,7 @@ theorem exists_surgery_with_decaying_accuracy_of_observations
       ((p n).neckRadius t ^ 2)⁻¹ < metricScalarAt
         ((F.tower.history n).toHistory.stageMetric
           ((F.tower.history n).toHistory.activeStage t) t) x →
-      ∃ W : SpatialCanonicalWitness
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness
         ((F.tower.history n).toHistory.stageMetric
           ((F.tower.history n).toHistory.activeStage t) t) ε C1 C2 x,
         W.capTubeHasNeckChart ε)

@@ -42,7 +42,7 @@ theorem exists_spatialCanonicalWitness_of_normalizedSeed_and_scalarLowerBound {P
         HasNormalizedSeed s p a v →
         ∀ y ∈ riemannianBallOf s.metric p (L * Real.sqrt s.time),
           C / s.time ≤ metricScalarAt s.metric y →
-          ∃ W : SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 y,
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 y,
             W.capTubeHasNeckChart Hp.epsilon := by
   intro a v L ha hv hL
   obtain ⟨csd, hcsd, hsd⟩ := seed_scale_down.{u}
@@ -110,7 +110,7 @@ theorem exists_spatialCanonicalWitness_of_normalizedSeed_and_scalarLowerBound {P
       ENNReal.ofReal (v * ρ ^ 3) ≤ Geometry.Collapse.ballVolume (s.history.stageMetric j s.time) p ρ →
       ∀ y ∈ riemannianBallOf (s.history.stageMetric j s.time) p (L * Real.sqrt s.time),
         max 1 (K1 / (q * b1 ^ 2)) / s.time ≤ metricScalarAt (s.history.stageMetric j s.time) y →
-        ∃ W : SpatialCanonicalWitness (s.history.stageMetric j s.time) Hp.epsilon Hp.C1 Hp.C2 y,
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness (s.history.stageMetric j s.time) Hp.epsilon Hp.C1 Hp.C2 y,
           W.capTubeHasNeckChart Hp.epsilon := by
     intro j hj p hsec hvol y hy hRy
     obtain ⟨hs1, hv1⟩ := hsd _ (s.history.stageMetric j s.time) p v ρ r hv hrpos hrρ hsec hvol

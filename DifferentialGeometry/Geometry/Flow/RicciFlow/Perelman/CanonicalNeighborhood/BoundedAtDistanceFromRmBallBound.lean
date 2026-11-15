@@ -27,27 +27,27 @@ theorem boundedAtDistance_of_terminalRmBallBound {eps kappa sigma : ℝ} {Phi : 
   obtain ⟨C, hCpos, hC⟩ := h rho hrho
   refine ⟨(Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt C, fun i y hy => ?_⟩
   have : PreconnectedSpace (X.term i).M := (X.connected i).toPreconnectedSpace
-  have hed : riemannianEDistOf (I := ThreeSpaceModel) ((X.term i).S.base.metric 0)
+  have hed : riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0)
       (X.term i).basepoint y ≤ ENNReal.ofReal rho :=
     (ENNReal.le_ofReal_iff_toReal_le
-      (riemannianEDistOf_ne_top (I := ThreeSpaceModel) ((X.term i).S.base.metric 0)
-        (X.term i).basepoint y) hrho.le).mpr (by simpa only [metricDistance] using hy)
-  have hrm : Tensor0SBundle.normSq0S (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) y 4
-      (metricRm04At (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) y) ≤ C := by
-    have hzero : curvCovDeriv (I := ThreeSpaceModel) (M := (X.term i).M)
-        ((X.term i).S.base.metric 0) 0 = metricRm04 (I := ThreeSpaceModel) (M := (X.term i).M)
+      (riemannianEDistOf_ne_top (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0)
+        (X.term i).basepoint y) hrho.le).mpr (by simpa only [Geometry.Metric.metricDistance] using hy)
+  have hrm : Tensor0SBundle.normSq0S (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0) y 4
+      (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0) y) ≤ C := by
+    have hzero : curvCovDeriv (I := Topology.Manifold.ThreeSpaceModel) (M := (X.term i).M)
+        ((X.term i).S.base.metric 0) 0 = metricRm04 (I := Topology.Manifold.ThreeSpaceModel) (M := (X.term i).M)
           ((X.term i).S.base.metric 0) := rfl
     have hz := hC i 0 ⟨le_rfl, le_rfl⟩ y hed
     rwa [curvDerivNormSq, hzero, metricRm04_apply] at hz
-  have hdim : Module.finrank ℝ (TangentSpace ThreeSpaceModel y) = Module.finrank ℝ ThreeSpace := rfl
+  have hdim : Module.finrank ℝ (TangentSpace Topology.Manifold.ThreeSpaceModel y) = Module.finrank ℝ ThreeSpace := rfl
   have hscalar := DifferentialGeometry.Geometry.Curvature.scalar_abs_le_rm
-    (I := ThreeSpaceModel) (M := (X.term i).M) ((X.term i).S.base.metric 0) y
+    (I := Topology.Manifold.ThreeSpaceModel) (M := (X.term i).M) ((X.term i).S.base.metric 0) y
   rw [hdim] at hscalar
   calc (X.term i).S.scalar 0 y
-      ≤ |metricScalarAt (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) y| := le_abs_self _
+      ≤ |metricScalarAt (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0) y| := le_abs_self _
     _ ≤ (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 *
-          Real.sqrt (Tensor0SBundle.normSq0S (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) y 4
-            (metricRm04At (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) y)) := hscalar
+          Real.sqrt (Tensor0SBundle.normSq0S (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0) y 4
+            (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0) y)) := hscalar
     _ ≤ (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt C :=
         mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hrm) (by positivity)
 
@@ -60,16 +60,16 @@ theorem terminalRmBallBound_at_zero_of_terminalDerivativeBounds
   refine ⟨max (max C 0 ^ 2) 1, lt_max_of_lt_right one_pos, fun i t ht y hy => ?_⟩
   have ht0 : t = 0 := le_antisymm ht.2 ht.1
   subst ht0
-  have hsq : curvDerivNormSq (I := ThreeSpaceModel) 0 ((X.term i).S.base.metric 0) y =
-      curvDerivNorm (I := ThreeSpaceModel) 0 ((X.term i).S.base.metric 0) y ^ 2 := by
+  have hsq : curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.base.metric 0) y =
+      curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.base.metric 0) y ^ 2 := by
     rw [curvDerivNorm, Real.sq_sqrt]
     rw [curvDerivNormSq]
-    exact Tensor0SBundle.normSq0S_nonneg (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) y 4 _
-  have hdist : metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y ≤ ρ := by
+    exact Tensor0SBundle.normSq0S_nonneg (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0) y 4 _
+  have hdist : Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y ≤ ρ := by
     have hmono := ENNReal.toReal_mono ENNReal.ofReal_ne_top hy
-    simpa only [metricDistance, ENNReal.toReal_ofReal hρ.le] using hmono
+    simpa only [Geometry.Metric.metricDistance, ENNReal.toReal_ofReal hρ.le] using hmono
   rw [hsq]
-  calc curvDerivNorm (I := ThreeSpaceModel) 0 ((X.term i).S.base.metric 0) y ^ 2
+  calc curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.base.metric 0) y ^ 2
       ≤ max C 0 ^ 2 := by
         exact pow_le_pow_left₀ (Real.sqrt_nonneg _) (le_trans (hC i y hdist) (le_max_left _ _)) 2
     _ ≤ max (max C 0 ^ 2) 1 := le_max_left _ _

@@ -28,8 +28,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u v
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-  (g : SmoothRiemannianMetric ThreeSpaceModel M) (eps : ℝ)
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+  (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (eps : ℝ)
 
 structure RecordedNeckSphere where
   point : M
@@ -163,9 +163,9 @@ theorem NeckFrontierState.exists_outward_graph_of_neck
   rw [(S.sphere i).range_map]
   exact mem_range_self _
 
-omit [IsManifold ThreeSpaceModel ∞ M] in
+omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] in
 private theorem filled_lower_face_of_cylinder_attachment
-    (A : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
+    (A : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞)
     (hA : univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source) {W R : Set M}
     (hW : closure (interior W) = W) (hR : IsClosed R)
     (hfront : _root_.frontier W = A '' (univ ×ˢ ({0} : Set ℝ)) ∪ R)
@@ -201,17 +201,17 @@ private theorem filled_lower_face_of_cylinder_attachment
   change A '' (univ ×ˢ ({0} : Set ℝ)) ⊆ interior (A '' (univ ×ˢ Icc (0 : ℝ) 1) ∪ W) at hh
   simpa only [union_comm] using hh
 
-private def slabReparametrize (A : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
-    (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞ :=
+private def slabReparametrize (A : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞)
+    (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞ :=
   (η.prodCongr (Diffeomorph.refl 𝓘(ℝ) ℝ ∞)).toPartialDiffeomorph.trans A
 
-omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] in
-private theorem slabReparametrize_apply (A : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
+omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] in
+private theorem slabReparametrize_apply (A : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞)
     (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (q : Sphere 2) (t : ℝ) :
     slabReparametrize A η (q, t) = A (η q, t) := rfl
 
-omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] in
-private theorem slabReparametrize_image (A : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
+omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] in
+private theorem slabReparametrize_image (A : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞)
     (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (L : Set ℝ) :
     slabReparametrize A η '' (univ ×ˢ L) = A '' (univ ×ˢ L) := by
   ext y
@@ -223,8 +223,8 @@ private theorem slabReparametrize_image (A : PartialDiffeomorph CylinderModel Th
     exact (congrArg (fun z => A (z, t))
       (show η (η.symm q) = q from η.apply_symm_apply q)).trans hq
 
-omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] in
-private theorem slabReparametrize_source (A : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
+omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] in
+private theorem slabReparametrize_source (A : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞)
     (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2)
     (hA : univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source) :
     univ ×ˢ Icc (0 : ℝ) 1 ⊆ (slabReparametrize A η).source :=
@@ -232,7 +232,7 @@ private theorem slabReparametrize_source (A : PartialDiffeomorph CylinderModel T
 
 def OrdinaryNeckMoveAt (S T : NeckFrontierState g eps ι) (i : ι) : Prop :=
   T.alive = S.alive ∧ i ∈ S.alive ∧ ∃ (p : M) (nk : SpatialNeck g eps p)
-    (P : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
+    (P : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞),
     univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source ∧
     T.region = S.region ∪ P '' (univ ×ˢ Icc (0 : ℝ) 1) ∧
     (∀ q, P (q, 0) = RecordedNeckSphere.map g eps (S.sphere i) q) ∧
@@ -250,7 +250,7 @@ abbrev OrdinaryNeckMoveAtCentral (S T : NeckFrontierState g eps ι) (i : ι) : P
 
 def OrdinaryNeckMove (S T : NeckFrontierState g eps ι) : Prop :=
   T.alive = S.alive ∧ ∃ i ∈ S.alive, ∃ (p : M) (nk : SpatialNeck g eps p)
-    (P : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
+    (P : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞),
     univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source ∧
     T.region = S.region ∪ P '' (univ ×ˢ Icc (0 : ℝ) 1) ∧
     (∀ q, P (q, 0) = RecordedNeckSphere.map g eps (S.sphere i) q) ∧
@@ -1146,18 +1146,18 @@ private theorem NeckFrontierState.exists_original_end_family_of_fair_process
     (hfair : ∀ i ∈ (process N).alive, {n | selected n = i}.Infinite) :
     ∃ S : NeckFrontierState g eps ι, S₀.region ⊆ S.region ∧ S.alive ⊆ S₀.alive ∧
       ∃ Θ : {i // i ∈ S.alive} → Cylinder → M,
-        (∀ i, ContMDiffOn CylinderModel ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
+        (∀ i, ContMDiffOn CylinderModel Topology.Manifold.ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
           InjOn (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
           IsProperMap (fun z : Sphere 2 × ℝ≥0 => Θ i (z.1, z.2.val)) ∧
           (let U : TopologicalSpace.Opens Cylinder :=
             ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-           IsSmoothEmbedding CylinderModel ThreeSpaceModel ∞ (fun z : U => Θ i z)) ∧
+           IsSmoothEmbedding CylinderModel Topology.Manifold.ThreeSpaceModel ∞ (fun z : U => Θ i z)) ∧
           Θ i '' (univ ×ˢ Ici (0 : ℝ)) ∩ S₀.region = range (S₀.sphere i.val).map ∧
           (∀ z, Θ i (z, 0) = RecordedNeckSphere.map g eps (S₀.sphere i.val) z) ∧
           (∀ B : ℝ, ∃ T : ℝ≥0, ∀ (z : Sphere 2) (t : ℝ≥0),
             T ≤ t → B < Geometry.Curvature.metricScalarAt g (Θ i (z, t.val))) ∧
           ∃ (p : M) (nk : SpatialNeck g eps p)
-            (P : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
+            (P : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞),
             p ∈ range (S₀.sphere i.val).map ∧
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source ∧
             (∀ z t, t ∈ Icc (0 : ℝ) 1 → Θ i (z, t) = P (z, t)) ∧
@@ -1354,18 +1354,18 @@ private theorem NeckFrontierState.exists_original_end_family
     (allNeck : ∀ x : M, x ∉ interior S₀.region → Nonempty (SpatialNeck g eps x)) :
     ∃ S : NeckFrontierState g eps ι, S₀.region ⊆ S.region ∧ S.alive ⊆ S₀.alive ∧
       ∃ Θ : {i // i ∈ S.alive} → Cylinder → M,
-        (∀ i, ContMDiffOn CylinderModel ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
+        (∀ i, ContMDiffOn CylinderModel Topology.Manifold.ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
           InjOn (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
           IsProperMap (fun z : Sphere 2 × ℝ≥0 => Θ i (z.1, z.2.val)) ∧
           (let U : TopologicalSpace.Opens Cylinder :=
             ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-           IsSmoothEmbedding CylinderModel ThreeSpaceModel ∞ (fun z : U => Θ i z)) ∧
+           IsSmoothEmbedding CylinderModel Topology.Manifold.ThreeSpaceModel ∞ (fun z : U => Θ i z)) ∧
           Θ i '' (univ ×ˢ Ici (0 : ℝ)) ∩ S₀.region = range (S₀.sphere i.val).map ∧
           (∀ z, Θ i (z, 0) = RecordedNeckSphere.map g eps (S₀.sphere i.val) z) ∧
           (∀ B : ℝ, ∃ T : ℝ≥0, ∀ (z : Sphere 2) (t : ℝ≥0),
             T ≤ t → B < Geometry.Curvature.metricScalarAt g (Θ i (z, t.val))) ∧
           ∃ (p : M) (nk : SpatialNeck g eps p)
-            (P : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
+            (P : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞),
             p ∈ range (S₀.sphere i.val).map ∧
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source ∧
             (∀ z t, t ∈ Icc (0 : ℝ) 1 → Θ i (z, t) = P (z, t)) ∧
@@ -1402,18 +1402,18 @@ theorem NeckFrontierState.exists_saved_end_family_of_fair_process
       S.sphere = S₀.sphere ∧
       IsConnected S.region ∧
       ∃ Θ : {i // i ∈ S.alive} → Cylinder → M,
-        (∀ i, ContMDiffOn CylinderModel ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
+        (∀ i, ContMDiffOn CylinderModel Topology.Manifold.ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
           InjOn (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
           IsProperMap (fun z : Sphere 2 × ℝ≥0 => Θ i (z.1, z.2.val)) ∧
           (let U : TopologicalSpace.Opens Cylinder :=
             ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-           IsSmoothEmbedding CylinderModel ThreeSpaceModel ∞ (fun z : U => Θ i z)) ∧
+           IsSmoothEmbedding CylinderModel Topology.Manifold.ThreeSpaceModel ∞ (fun z : U => Θ i z)) ∧
           Θ i '' (univ ×ˢ Ici (0 : ℝ)) ∩ S.region = range (S₀.sphere i.val).map ∧
           (∀ z, Θ i (z, 0) = RecordedNeckSphere.map g eps (S₀.sphere i.val) z) ∧
           (∀ B : ℝ, ∃ T : ℝ≥0, ∀ (z : Sphere 2) (t : ℝ≥0),
             T ≤ t → B < Geometry.Curvature.metricScalarAt g (Θ i (z, t.val))) ∧
           ∃ (p : M) (nk : SpatialNeck g eps p)
-            (P : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
+            (P : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞),
             p ∈ range (S₀.sphere i.val).map ∧
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source ∧
             (∀ z t, t ∈ Icc (0 : ℝ) 1 → Θ i (z, t) = P (z, t)) ∧
@@ -1470,7 +1470,7 @@ theorem NeckFrontierState.exists_saved_end_family_of_fair_process
   have hopen (i) : IsOpen (U i) := by
     let V : TopologicalSpace.Opens Cylinder :=
       ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-    have hembed : IsSmoothEmbedding CylinderModel ThreeSpaceModel ∞ (fun z : V => Θ i z) := (hends i).2.2.2.1
+    have hembed : IsSmoothEmbedding CylinderModel Topology.Manifold.ThreeSpaceModel ∞ (fun z : V => Θ i z) := (hends i).2.2.2.1
     have hh := _root_.Manifold.isOpen_range_of_isSmoothEmbedding (by
       simp [ThreeSpace]) hembed
     convert hh using 1
@@ -1564,18 +1564,18 @@ private theorem NeckFrontierState.exists_saved_end_family
       S.sphere = S₀.sphere ∧
       IsConnected S.region ∧
       ∃ Θ : {i // i ∈ S.alive} → Cylinder → M,
-        (∀ i, ContMDiffOn CylinderModel ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
+        (∀ i, ContMDiffOn CylinderModel Topology.Manifold.ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
           InjOn (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
           IsProperMap (fun z : Sphere 2 × ℝ≥0 => Θ i (z.1, z.2.val)) ∧
           (let U : TopologicalSpace.Opens Cylinder :=
             ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-           IsSmoothEmbedding CylinderModel ThreeSpaceModel ∞ (fun z : U => Θ i z)) ∧
+           IsSmoothEmbedding CylinderModel Topology.Manifold.ThreeSpaceModel ∞ (fun z : U => Θ i z)) ∧
           Θ i '' (univ ×ˢ Ici (0 : ℝ)) ∩ S.region = range (S₀.sphere i.val).map ∧
           (∀ z, Θ i (z, 0) = RecordedNeckSphere.map g eps (S₀.sphere i.val) z) ∧
           (∀ B : ℝ, ∃ T : ℝ≥0, ∀ (z : Sphere 2) (t : ℝ≥0),
             T ≤ t → B < Geometry.Curvature.metricScalarAt g (Θ i (z, t.val))) ∧
           ∃ (p : M) (nk : SpatialNeck g eps p)
-            (P : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
+            (P : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞),
             p ∈ range (S₀.sphere i.val).map ∧
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source ∧
             (∀ z t, t ∈ Icc (0 : ℝ) 1 → Θ i (z, t) = P (z, t)) ∧
@@ -1601,18 +1601,18 @@ private theorem NeckFrontierState.exists_end_family
     (allNeck : ∀ x : M, x ∉ interior S₀.region → Nonempty (SpatialNeck g eps x)) :
     ∃ S : NeckFrontierState g eps ι, S₀.region ⊆ S.region ∧ IsConnected S.region ∧
       ∃ Θ : {i // i ∈ S.alive} → Cylinder → M,
-        (∀ i, ContMDiffOn CylinderModel ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
+        (∀ i, ContMDiffOn CylinderModel Topology.Manifold.ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
           InjOn (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
           IsProperMap (fun z : Sphere 2 × ℝ≥0 => Θ i (z.1, z.2.val)) ∧
           (let U : TopologicalSpace.Opens Cylinder :=
             ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-           IsSmoothEmbedding CylinderModel ThreeSpaceModel ∞ (fun z : U => Θ i z)) ∧
+           IsSmoothEmbedding CylinderModel Topology.Manifold.ThreeSpaceModel ∞ (fun z : U => Θ i z)) ∧
           Θ i '' (univ ×ˢ Ici (0 : ℝ)) ∩ S.region = range (S.sphere i.val).map ∧
           (∀ z, Θ i (z, 0) = RecordedNeckSphere.map g eps (S.sphere i.val) z) ∧
           (∀ B : ℝ, ∃ T : ℝ≥0, ∀ (z : Sphere 2) (t : ℝ≥0),
             T ≤ t → B < Geometry.Curvature.metricScalarAt g (Θ i (z, t.val))) ∧
           ∃ (p : M) (nk : SpatialNeck g eps p)
-            (P : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
+            (P : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞),
             p ∈ range (S.sphere i.val).map ∧
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source ∧
             (∀ z t, t ∈ Icc (0 : ℝ) 1 → Θ i (z, t) = P (z, t)) ∧
@@ -1637,17 +1637,17 @@ theorem NeckFrontierState.exists_proper_end_of_process
       ((seq (n + 1)).alive ⊂ (seq n).alive ∧ (seq (n + 1)).sphere = (seq n).sphere))
     (N : ℕ) (hN : ∀ n, N ≤ n → OrdinaryNeckMove g eps ι (seq n) (seq (n + 1))) :
     ∃ i ∈ S₀.alive, ∃ Θ : Cylinder → M,
-      ContMDiffOn CylinderModel ThreeSpaceModel ∞ Θ (univ ×ˢ Ici (0 : ℝ)) ∧
+      ContMDiffOn CylinderModel Topology.Manifold.ThreeSpaceModel ∞ Θ (univ ×ˢ Ici (0 : ℝ)) ∧
       InjOn Θ (univ ×ˢ Ici (0 : ℝ)) ∧
       IsProperMap (fun z : Sphere 2 × ℝ≥0 => Θ (z.1, z.2.val)) ∧
       (let U : TopologicalSpace.Opens Cylinder :=
         ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-       IsSmoothEmbedding CylinderModel ThreeSpaceModel ∞ (fun z : U => Θ z)) ∧
+       IsSmoothEmbedding CylinderModel Topology.Manifold.ThreeSpaceModel ∞ (fun z : U => Θ z)) ∧
       Θ '' (univ ×ˢ Ici (0 : ℝ)) ∩ S₀.region = range (S₀.sphere i).map ∧
       (∀ z, Θ (z, 0) = RecordedNeckSphere.map g eps (S₀.sphere i) z) ∧
       (∀ B : ℝ, ∃ T : ℝ≥0, ∀ (z : Sphere 2) (t : ℝ≥0),
         T ≤ t → B < Geometry.Curvature.metricScalarAt g (Θ (z, t.val))) ∧
-      ∃ (p : M) (nk : SpatialNeck g eps p) (P : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
+      ∃ (p : M) (nk : SpatialNeck g eps p) (P : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞),
         p ∈ range (S₀.sphere i).map ∧
         univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source ∧
         (∀ z t, t ∈ Icc (0 : ℝ) 1 → Θ (z, t) = P (z, t)) ∧
@@ -1744,17 +1744,17 @@ private theorem NeckFrontierState.exists_proper_end
     (hcompact : ∀ B : ℝ, IsCompact {x : M | Geometry.Curvature.metricScalarAt g x ≤ B})
     (allNeck : ∀ x : M, x ∉ interior S₀.region → Nonempty (SpatialNeck g eps x)) :
     ∃ i ∈ S₀.alive, ∃ Θ : Cylinder → M,
-      ContMDiffOn CylinderModel ThreeSpaceModel ∞ Θ (univ ×ˢ Ici (0 : ℝ)) ∧
+      ContMDiffOn CylinderModel Topology.Manifold.ThreeSpaceModel ∞ Θ (univ ×ˢ Ici (0 : ℝ)) ∧
       InjOn Θ (univ ×ˢ Ici (0 : ℝ)) ∧
       IsProperMap (fun z : Sphere 2 × ℝ≥0 => Θ (z.1, z.2.val)) ∧
       (let U : TopologicalSpace.Opens Cylinder :=
         ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-       IsSmoothEmbedding CylinderModel ThreeSpaceModel ∞ (fun z : U => Θ z)) ∧
+       IsSmoothEmbedding CylinderModel Topology.Manifold.ThreeSpaceModel ∞ (fun z : U => Θ z)) ∧
       Θ '' (univ ×ˢ Ici (0 : ℝ)) ∩ S₀.region = range (S₀.sphere i).map ∧
       (∀ z, Θ (z, 0) = RecordedNeckSphere.map g eps (S₀.sphere i) z) ∧
       (∀ B : ℝ, ∃ T : ℝ≥0, ∀ (z : Sphere 2) (t : ℝ≥0),
         T ≤ t → B < Geometry.Curvature.metricScalarAt g (Θ (z, t.val))) ∧
-      ∃ (p : M) (nk : SpatialNeck g eps p) (P : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
+      ∃ (p : M) (nk : SpatialNeck g eps p) (P : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞),
         p ∈ range (S₀.sphere i).map ∧
         univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source ∧
         (∀ z t, t ∈ Icc (0 : ℝ) 1 → Θ (z, t) = P (z, t)) ∧
@@ -1768,8 +1768,8 @@ theorem exists_spatial_neck_proper_end_with_first_slab_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M] [NoncompactSpace M]
-          (g : SmoothRiemannianMetric ThreeSpaceModel M) (W : Set M),
+          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M] [NoncompactSpace M]
+          (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (W : Set M),
           IsCompact W → W.Nonempty → closure (interior W) = W →
           ∀ (ι : Type v) [Finite ι] (point : ι → M) (neck : ∀ i, SpatialNeck g eps (point i))
           (level : ι → ℝ), (∀ i, |level i| ≤ 4) →
@@ -1779,18 +1779,18 @@ theorem exists_spatial_neck_proper_end_with_first_slab_tolerance :
           (∀ x : M, x ∉ interior W → Nonempty (SpatialNeck g eps x)) →
           (∀ B : ℝ, IsCompact {x : M | Geometry.Curvature.metricScalarAt g x ≤ B}) →
           ∃ (i : ι) (Θ : Cylinder → M),
-            ContMDiffOn CylinderModel ThreeSpaceModel ∞ Θ (univ ×ˢ Ici (0 : ℝ)) ∧
+            ContMDiffOn CylinderModel Topology.Manifold.ThreeSpaceModel ∞ Θ (univ ×ˢ Ici (0 : ℝ)) ∧
             InjOn Θ (univ ×ˢ Ici (0 : ℝ)) ∧
             IsProperMap (fun z : Sphere 2 × ℝ≥0 => Θ (z.1, z.2.val)) ∧
             (let U : TopologicalSpace.Opens Cylinder :=
               ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-             IsSmoothEmbedding CylinderModel ThreeSpaceModel ∞ (fun z : U => Θ z)) ∧
+             IsSmoothEmbedding CylinderModel Topology.Manifold.ThreeSpaceModel ∞ (fun z : U => Θ z)) ∧
             Θ '' (univ ×ˢ Ici (0 : ℝ)) ∩ W = range (fun z => (neck i).map (z, level i)) ∧
             (∀ z, Θ (z, 0) = (neck i).map (z, level i)) ∧
             (∀ B : ℝ, ∃ T : ℝ≥0, ∀ (z : Sphere 2) (t : ℝ≥0),
               T ≤ t → B < Geometry.Curvature.metricScalarAt g (Θ (z, t.val))) ∧
             ∃ (p : M) (nk : SpatialNeck g eps p)
-              (P : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
+              (P : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞),
               p ∈ range (fun z => (neck i).map (z, level i)) ∧
               univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source ∧
               (∀ z t, t ∈ Icc (0 : ℝ) 1 → Θ (z, t) = P (z, t)) ∧
@@ -1831,8 +1831,8 @@ theorem exists_spatial_neck_proper_end_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M] [NoncompactSpace M]
-          (g : SmoothRiemannianMetric ThreeSpaceModel M) (W : Set M),
+          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M] [NoncompactSpace M]
+          (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (W : Set M),
           IsCompact W → W.Nonempty → closure (interior W) = W →
           ∀ (ι : Type v) [Finite ι] (point : ι → M) (neck : ∀ i, SpatialNeck g eps (point i))
           (level : ι → ℝ), (∀ i, |level i| ≤ 4) →
@@ -1842,12 +1842,12 @@ theorem exists_spatial_neck_proper_end_tolerance :
           (∀ x : M, x ∉ interior W → Nonempty (SpatialNeck g eps x)) →
           (∀ B : ℝ, IsCompact {x : M | Geometry.Curvature.metricScalarAt g x ≤ B}) →
           ∃ (i : ι) (Θ : Cylinder → M),
-            ContMDiffOn CylinderModel ThreeSpaceModel ∞ Θ (univ ×ˢ Ici (0 : ℝ)) ∧
+            ContMDiffOn CylinderModel Topology.Manifold.ThreeSpaceModel ∞ Θ (univ ×ˢ Ici (0 : ℝ)) ∧
             InjOn Θ (univ ×ˢ Ici (0 : ℝ)) ∧
             IsProperMap (fun z : Sphere 2 × ℝ≥0 => Θ (z.1, z.2.val)) ∧
             (let U : TopologicalSpace.Opens Cylinder :=
               ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-             IsSmoothEmbedding CylinderModel ThreeSpaceModel ∞ (fun z : U => Θ z)) ∧
+             IsSmoothEmbedding CylinderModel Topology.Manifold.ThreeSpaceModel ∞ (fun z : U => Θ z)) ∧
             Θ '' (univ ×ˢ Ici (0 : ℝ)) ∩ W = range (fun z => (neck i).map (z, level i)) ∧
             (∀ z, Θ (z, 0) = (neck i).map (z, level i)) ∧
             ∀ B : ℝ, ∃ T : ℝ≥0, ∀ (z : Sphere 2) (t : ℝ≥0),
@@ -1864,8 +1864,8 @@ theorem exists_spatial_neck_finite_end_decomposition_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M] [NoncompactSpace M]
-          (g : SmoothRiemannianMetric ThreeSpaceModel M) (W : Set M),
+          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M] [NoncompactSpace M]
+          (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (W : Set M),
           IsCompact W → W.Nonempty → closure (interior W) = W →
           ∀ (ι : Type v) [Finite ι] (point : ι → M) (neck : ∀ i, SpatialNeck g eps (point i))
           (level : ι → ℝ), (∀ i, |level i| ≤ 4) →
@@ -1876,17 +1876,17 @@ theorem exists_spatial_neck_finite_end_decomposition_tolerance :
           (∀ B : ℝ, IsCompact {x : M | Geometry.Curvature.metricScalarAt g x ≤ B}) →
           ∃ (K : Set M) (m : ℕ) (Θ : Fin m → Cylinder → M),
             W ⊆ K ∧ IsCompact K ∧ IsConnected K ∧ closure (interior K) = K ∧ 0 < m ∧
-            (∀ i, ContMDiffOn CylinderModel ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
+            (∀ i, ContMDiffOn CylinderModel Topology.Manifold.ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
               InjOn (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
               IsProperMap (fun z : Sphere 2 × ℝ≥0 => Θ i (z.1, z.2.val)) ∧
               (let U : TopologicalSpace.Opens Cylinder :=
                 ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-               IsSmoothEmbedding CylinderModel ThreeSpaceModel ∞ (fun z : U => Θ i z)) ∧
+               IsSmoothEmbedding CylinderModel Topology.Manifold.ThreeSpaceModel ∞ (fun z : U => Θ i z)) ∧
               Θ i '' (univ ×ˢ Ici (0 : ℝ)) ∩ K = range (fun z => Θ i (z, 0)) ∧
               (∀ B : ℝ, ∃ T : ℝ≥0, ∀ (z : Sphere 2) (t : ℝ≥0),
                 T ≤ t → B < Geometry.Curvature.metricScalarAt g (Θ i (z, t.val))) ∧
               ∃ (p : M) (nk : SpatialNeck g eps p)
-                (P : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
+                (P : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞),
                 p ∈ range (fun z => Θ i (z, 0)) ∧
                 univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source ∧
                 (∀ z t, t ∈ Icc (0 : ℝ) 1 → Θ i (z, t) = P (z, t)) ∧
@@ -1975,8 +1975,8 @@ theorem exists_spatial_neck_saved_end_decomposition_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M] [NoncompactSpace M]
-          (g : SmoothRiemannianMetric ThreeSpaceModel M) (W : Set M),
+          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M] [NoncompactSpace M]
+          (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (W : Set M),
           IsCompact W → W.Nonempty → closure (interior W) = W →
           ∀ (ι : Type v) [Finite ι] (point : ι → M) (neck : ∀ i, SpatialNeck g eps (point i))
           (level : ι → ℝ), (∀ i, |level i| ≤ 4) →
@@ -1989,17 +1989,17 @@ theorem exists_spatial_neck_saved_end_decomposition_tolerance :
             W ⊆ K ∧ IsCompact K ∧ IsConnected K ∧ closure (interior K) = K ∧ 0 < m ∧
             Function.Injective origin ∧ frontier K ⊆ frontier W ∧
             (∀ i z, Θ i (z, 0) = (neck (origin i)).map (z, level (origin i))) ∧
-            (∀ i, ContMDiffOn CylinderModel ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
+            (∀ i, ContMDiffOn CylinderModel Topology.Manifold.ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
               InjOn (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
               IsProperMap (fun z : Sphere 2 × ℝ≥0 => Θ i (z.1, z.2.val)) ∧
               (let U : TopologicalSpace.Opens Cylinder :=
                 ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-               IsSmoothEmbedding CylinderModel ThreeSpaceModel ∞ (fun z : U => Θ i z)) ∧
+               IsSmoothEmbedding CylinderModel Topology.Manifold.ThreeSpaceModel ∞ (fun z : U => Θ i z)) ∧
               Θ i '' (univ ×ˢ Ici (0 : ℝ)) ∩ K = range (fun z => Θ i (z, 0)) ∧
               (∀ B : ℝ, ∃ T : ℝ≥0, ∀ (z : Sphere 2) (t : ℝ≥0),
                 T ≤ t → B < Geometry.Curvature.metricScalarAt g (Θ i (z, t.val))) ∧
               ∃ (p : M) (nk : SpatialNeck g eps p)
-                (P : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
+                (P : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞),
                 p ∈ range (fun z => Θ i (z, 0)) ∧
                 univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source ∧
                 (∀ z t, t ∈ Icc (0 : ℝ) 1 → Θ i (z, t) = P (z, t)) ∧

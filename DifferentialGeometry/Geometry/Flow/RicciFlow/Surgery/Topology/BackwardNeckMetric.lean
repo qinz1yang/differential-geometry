@@ -180,7 +180,7 @@ theorem TerminalLimitMetric.neckMetric_timeJets
     let w : Fin 2 → TangentSpace NeckCylinderModel z := fun j => basis (slots j)
     let pushed : Fin 2 → TangentSpace ThreeModel (N.chart z) :=
       fun j => mfderiv NeckCylinderModel ThreeModel N.chart z (w j)
-    have hA := Perelman.CanonicalNeighborhood.FiniteHorn.hasDerivWithinAt_rescaled_time_tower_parabolicTime
+    have hA := Geometry.Neck.hasDerivWithinAt_rescaled_time_tower_parabolicTime
       (fun b t => B b t (N.chart z) pushed) s N.scale htime
       (fun b t ht => (tensor0SEvalCLM (I := ThreeModel) pushed).hasFDerivAt.comp_hasDerivWithinAt
         t (hderiv b t ht (N.chart z))) b u hu

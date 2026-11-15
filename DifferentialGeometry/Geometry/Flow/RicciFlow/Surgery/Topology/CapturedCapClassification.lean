@@ -26,7 +26,7 @@ variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
   (C : SphericalCapping M N T)
 
 theorem image_capCore_union_cap_eq_componentSet
-    {K : Set M.Carrier} (cap : CapCore K) (hK : K ⊆ T.core)
+    {K : Set M.Carrier} (cap : Geometry.Neck.CapCore K) (hK : K ⊆ T.core)
     (b : T.Boundary) (hfront : frontier K = range (T.boundarySphere b))
     (x : T.core) (hx : x.val ∈ K) :
     C.coreInclusion '' (Subtype.val ⁻¹' K : Set T.core) ∪ range (C.cap b) =
@@ -66,7 +66,7 @@ variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
   (C : SphericalCapping M N T)
 
 theorem isPoincareStandard_component_of_capCore_frontier
-    {K : Set M.Carrier} (cap : CapCore K) (hK : K ⊆ T.core)
+    {K : Set M.Carrier} (cap : Geometry.Neck.CapCore K) (hK : K ⊆ T.core)
     (b : T.Boundary) (hfront : frontier K = range (T.boundarySphere b))
     (x : T.core) (hx : x.val ∈ K) :
     isPoincareStandard (N.component (ConnectedComponents.mk (C.coreInclusion x))).Carrier :=
@@ -74,18 +74,18 @@ theorem isPoincareStandard_component_of_capCore_frontier
     (C.image_capCore_union_cap_eq_componentSet cap hK b hfront x hx)
 
 theorem exists_isPoincareStandard_component_of_spatialNeck_center_close
-    {J : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M.Carrier) J}
+    {J : RealTimeInterval} {S : SolutionOn (I := Manifold.ThreeSpaceModel) (M := M.Carrier) J}
     {eps epsc t : ℝ} {x p : M.Carrier} {U : Set M.Carrier} (cap : LocalCap S epsc x t U)
     (hdepth : ∀ y ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t x) ≤ metricDistance (S.base.metric t) x y)
-    (nk : SpatialNeck (S.base.metric t) eps p) (a : T.Index)
+      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x y)
+    (nk : Geometry.Neck.SpatialNeck (S.base.metric t) eps p) (a : T.Index)
     (hmap : ∀ q : TubeDomain, q.2.val ∈ Icc (-1 : ℝ) 1 →
       T.tube a q = nk.map (q.1, q.2.val))
     (hclose : riemannianEDistOf (S.base.metric t) x p +
       ENNReal.ofReal (7 * Real.sqrt (1 + eps) / Real.sqrt (metricScalarAt (S.base.metric t) p)) <
         ENNReal.ofReal (10000 / Real.sqrt (S.scalar t x)))
     (hanchor : ∀ j : T.Index, j ≠ a → ∃ z ∈ T.removedBand j, z ∉ interior cap.core.carrier) :
-    ∃ (side : Bool) (K : Set M.Carrier), Nonempty (CapCore K) ∧
+    ∃ (side : Bool) (K : Set M.Carrier), Nonempty (Geometry.Neck.CapCore K) ∧
       K ⊆ interior cap.core.carrier ∧ frontier K = range (T.boundarySphere (a, side)) ∧
       K ⊆ T.core ∧ ∀ z : T.core, z.val ∈ K →
         isPoincareStandard (N.component (ConnectedComponents.mk (C.coreInclusion z))).Carrier := by
@@ -105,7 +105,7 @@ universe u
 variable {M Q : ClosedOrientedManifold.{u} 3} (E : SphericalCutCapTransition M Q)
 
 theorem isPoincareStandard_discardedComponent_of_capCore_frontier
-    {K : Set M.Carrier} (cap : CapCore K) (hK : K ⊆ E.tubes.core)
+    {K : Set M.Carrier} (cap : Geometry.Neck.CapCore K) (hK : K ⊆ E.tubes.core)
     (b : E.tubes.Boundary) (hfront : frontier K = range (E.tubes.boundarySphere b))
     (x : E.tubes.core) (hx : x.val ∈ K) (d : E.discarded.Carrier)
     (hd : E.presentation (E.capping.coreInclusion x) = Sum.inr d) :
@@ -135,7 +135,7 @@ variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
 theorem exists_isPoincareStandard_discardedComponent_of_capCore_frontier
     (hc : SmoothCutCapCompletion E)
-    {K : Set P.Carrier} (cap : CapCore K) (hcore : K ⊆ E.trace.tubes.core)
+    {K : Set P.Carrier} (cap : Geometry.Neck.CapCore K) (hcore : K ⊆ E.trace.tubes.core)
     (b : E.trace.tubes.Boundary) (hfront : frontier K = range (E.trace.tubes.boundarySphere b))
     (z : E.trace.tubes.core) (hz : z.val ∈ K) (hn : z ∉ E.trace.retainedCore) :
     ∃ d : D.Carrier, E.trace.presentation (E.trace.capping.coreInclusion z) = Sum.inr d ∧
@@ -157,10 +157,10 @@ theorem exists_isPoincareStandard_discardedComponent_of_capCore_frontier
 
 theorem exists_isPoincareStandard_discardedComponent_of_capCore_frontier_of_scalar_gap
     (hc : SmoothCutCapCompletion E)
-    {J : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := P.Carrier) J}
+    {J : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.Carrier) J}
     {eps C1 C2 t : ℝ} {x : P.Carrier}
     (W : CanonicalWitness S eps C1 C2 x t)
-    {K : Set P.Carrier} (cap : CapCore K) (hKU : K ⊆ W.domain.carrier)
+    {K : Set P.Carrier} (cap : Geometry.Neck.CapCore K) (hKU : K ⊆ W.domain.carrier)
     (hcore : K ⊆ E.trace.tubes.core) (b : E.trace.tubes.Boundary)
     (hfront : frontier K = range (E.trace.tubes.boundarySphere b))
     (z : E.trace.tubes.core) (hz : z.val ∈ K)
@@ -189,13 +189,13 @@ theorem exists_isPoincareStandard_discardedComponent_of_capCore_frontier_of_scal
 
 theorem exists_isPoincareStandard_discardedComponent_of_spatialNeck_center_close
     (hc : SmoothCutCapCompletion E)
-    {J : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := P.Carrier) J}
+    {J : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.Carrier) J}
     {eps epsc C1 C2 t : ℝ} {x p : P.Carrier}
     (W : CanonicalWitness S epsc C1 C2 x t)
     (cap : LocalCap S epsc x t W.domain.carrier)
     (hdepth : ∀ y ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t x) ≤ metricDistance (S.base.metric t) x y)
-    (nk : SpatialNeck (S.base.metric t) eps p) (a : E.trace.tubes.Index)
+      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x y)
+    (nk : Geometry.Neck.SpatialNeck (S.base.metric t) eps p) (a : E.trace.tubes.Index)
     (hmap : ∀ q : TubeDomain, q.2.val ∈ Icc (-1 : ℝ) 1 →
       E.trace.tubes.tube a q = nk.map (q.1, q.2.val))
     (hclose : riemannianEDistOf (S.base.metric t) x p +
@@ -206,7 +206,7 @@ theorem exists_isPoincareStandard_discardedComponent_of_spatialNeck_center_close
     (hlow : ∀ z : E.trace.tubes.core, z ∈ E.trace.retainedCore →
       ∃ y : E.trace.tubes.core, ConnectedComponents.mk y = ConnectedComponents.mk z ∧
         C2 * S.scalar t y.val < S.scalar t x) :
-    ∃ (side : Bool) (K : Set P.Carrier), Nonempty (CapCore K) ∧
+    ∃ (side : Bool) (K : Set P.Carrier), Nonempty (Geometry.Neck.CapCore K) ∧
       K ⊆ interior cap.core.carrier ∧ frontier K = range (E.trace.tubes.boundarySphere (a, side)) ∧
       K ⊆ E.trace.tubes.core ∧ ∀ z : E.trace.tubes.core, z.val ∈ K →
         ∃ d : D.Carrier, E.trace.presentation (E.trace.capping.coreInclusion z) = Sum.inr d ∧
@@ -242,7 +242,7 @@ variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffPa
 include G in
 theorem exists_isPoincareStandard_discardedComponent_of_terminal_cap_boundary_capture
     (hc : SmoothCutCapCompletion (H.event i).transition)
-    {U : Set (H.event i).incoming.terminalRegularOpen} (cap : CapCore U)
+    {U : Set (H.event i).incoming.terminalRegularOpen} (cap : Geometry.Neck.CapCore U)
     (hscalar : ∀ y ∈ interior U,
       ((parameters.protectedRadius (H.time i.succ)) ^ 2)⁻¹ <
         metricScalarAt (H.event i).terminal.metric y)
@@ -250,7 +250,7 @@ theorem exists_isPoincareStandard_discardedComponent_of_terminal_cap_boundary_ca
     (hinside : ∀ side : Bool, range ((H.event i).transition.trace.tubes.boundarySphere (j, side)) ⊆
       (Subtype.val : (H.event i).incoming.terminalRegularOpen → (H.stage i.castSucc).Carrier) ''
         interior U) :
-    ∃ (b : (H.event i).transition.trace.tubes.Boundary) (K : Set (H.stage i.castSucc).Carrier), Nonempty (CapCore K) ∧
+    ∃ (b : (H.event i).transition.trace.tubes.Boundary) (K : Set (H.stage i.castSucc).Carrier), Nonempty (Geometry.Neck.CapCore K) ∧
       K ⊆ (Subtype.val : (H.event i).incoming.terminalRegularOpen → (H.stage i.castSucc).Carrier) ''
         interior U ∧
       frontier K = range ((H.event i).transition.trace.tubes.boundarySphere b) ∧
@@ -295,7 +295,7 @@ theorem exists_late_isPoincareStandard_discardedComponent_of_cap
         ∀ (W : CanonicalWitness (H.event i).incoming.flow epsc C1 C2 x t)
           (cap : LocalCap (H.event i).incoming.flow epsc x t W.domain.carrier),
           (∀ y ∈ cap.tube, 10000 / Real.sqrt ((H.event i).incoming.flow.scalar t x) ≤
-            metricDistance ((H.event i).incoming.flow.base.metric t) x y) →
+            Geometry.Metric.metricDistance ((H.event i).incoming.flow.base.metric t) x y) →
           ∀ j : (H.event i).transition.trace.tubes.Index,
             riemannianEDistOf ((H.event i).incoming.flow.base.metric t) x (R.neck j).center.val +
               ENNReal.ofReal (7 * Real.sqrt (1 + eps) /
@@ -304,7 +304,7 @@ theorem exists_late_isPoincareStandard_discardedComponent_of_cap
             C2 * (((parameters.protectedRadius (H.time i.succ)) ^ 2)⁻¹ + η) <
               (H.event i).incoming.flow.scalar t x →
             ∃ (b : (H.event i).transition.trace.tubes.Boundary)
-              (K : Set (H.stage i.castSucc).Carrier), Nonempty (CapCore K) ∧
+              (K : Set (H.stage i.castSucc).Carrier), Nonempty (Geometry.Neck.CapCore K) ∧
               K ⊆ interior cap.core.carrier ∧
               frontier K = range ((H.event i).transition.trace.tubes.boundarySphere b) ∧
               K ⊆ (H.event i).transition.trace.tubes.core ∧
@@ -325,7 +325,7 @@ theorem exists_late_isPoincareStandard_discardedComponent_of_cap
   have hinside := (H.event i).transition.trace.tubes.closedBand_subset_cap_core_interior_of_spatialNeck_center_close
     cap hdepth nk j (fun q _ => (hmap q).symm) hclose
   have hsmooth : ∀ b : (H.event i).transition.trace.tubes.Boundary,
-      IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ ((H.event i).transition.trace.tubes.boundarySphere b) :=
+      IsSmoothEmbedding SphereModel Topology.Manifold.ThreeSpaceModel ∞ ((H.event i).transition.trace.tubes.boundarySphere b) :=
     fun b => (H.event i).transition.trace.tubes.isSmoothEmbedding_boundarySphere b
       ((H.event i).transition.tube_smooth b.1)
   obtain ⟨b, K, hK, hKU, hfront, hcore⟩ :=

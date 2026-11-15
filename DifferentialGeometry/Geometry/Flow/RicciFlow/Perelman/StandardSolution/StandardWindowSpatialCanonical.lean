@@ -63,11 +63,11 @@ theorem exists_window_spatialCanonicalWitness_of_standard_close {ε : ℝ} (hε 
         (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) v < e) →
     ∀ z : standardCapWindow D, ‖z.val‖ < r →
     ∀ C2 : ℝ, Cw ≤ C2 →
-      (∀ v : TangentSpace ThreeSpaceModel z,
-        |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (S.base.metric T)) z v)| ≤
+      (∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel z,
+        |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (S.base.metric T)) z v)| ≤
           C2 * S.scalar T z * Real.sqrt (S.scalar T z) *
             Real.sqrt ((S.base.metric T).inner z v v)) →
-      ∃ W : SpatialCanonicalWitness (S.base.metric T) ε Cw C2 z, W.capTubeHasNeckChart ε := by
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.base.metric T) ε Cw C2 z, W.capTubeHasNeckChart ε := by
   obtain ⟨Cold, δ₀, hCold, hδ₀, hδ₀1, hpipe⟩ :=
     exists_uniform_windowed_bufferedCanonical_with_cap_neck_charts.{0} hε hε' 1
   obtain ⟨τQ, hτQ, hL6⟩ := exists_uniform_orientedWitness_of_standard_close_endpoint hδ₀ hδ₀1
@@ -81,13 +81,13 @@ theorem exists_window_spatialCanonicalWitness_of_standard_close {ε : ℝ} (hε 
     linarith only [hc₀]
   have ha : 0 < ε / 2 := by positivity
   have hsmall : 2 * (ε / 2) < 1 / 11 := by linarith only [hε']
-  have heps₀ : 0 < neckModelTolerance (ε / 2) := neckModelTolerance_pos ha
-  have heps₀s : neckModelTolerance (ε / 2) < 1 / 11 :=
-    (neckModelTolerance_le _).trans_lt (by linarith only [hε'])
+  have heps₀ : 0 < Geometry.Neck.neckModelTolerance (ε / 2) := Geometry.Neck.neckModelTolerance_pos ha
+  have heps₀s : Geometry.Neck.neckModelTolerance (ε / 2) < 1 / 11 :=
+    (Geometry.Neck.neckModelTolerance_le _).trans_lt (by linarith only [hε'])
   obtain ⟨Cs, hCs, hstd⟩ :=
     StandardSolution.exists_spatialCanonicalWitness_with_margins heps₀ heps₀s hΘ₃1
   obtain ⟨δ₄, hδ₄, htr⟩ :=
-    SpatialCanonicalWitness.exists_uniform_comparison_transport_tolerance
+    Geometry.Neck.SpatialCanonicalWitness.exists_uniform_comparison_transport_tolerance
       (P := EuclideanSpace ℝ (Fin 3)) ha hsmall (m := 1 / 20) (by norm_num) (by norm_num) hCs hCs
       one_pos
   obtain ⟨Λ, hΛ, hplace⟩ := StandardSolution.exists_ball_placement hΘ₃1
@@ -151,7 +151,7 @@ theorem exists_window_spatialCanonicalWitness_of_standard_close {ε : ℝ} (hε 
       Q.val.one_le_scalar T (Q.mem_domain_of_mem_Icc hΘ₃1 hTy) z.val
     have hsR : 1 ≤ Real.sqrt (metricScalarAt (Q.val.metric T) z.val) := Real.one_le_sqrt.mpr hR1
     have hne : Nonempty (standardCapWindow D) := ⟨z⟩
-    set F := (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeSpaceModel)
+    set F := (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := Topology.Manifold.ThreeSpaceModel)
       (standardCapWindow D) hne).symm with hFdef
     have hFsrc : F.source = (standardCapWindow D : Set (EuclideanSpace ℝ (Fin 3))) :=
       (standardCapWindow D).openPartialHomeomorphSubtypeCoe_target hne
@@ -163,7 +163,7 @@ theorem exists_window_spatialCanonicalWitness_of_standard_close {ε : ℝ} (hε 
       have : ‖y‖ < D - 1 + 1 := hy
       linarith only [this]
     have hFz : F z.val = z := Subtype.ext ((DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
-      (I := ThreeSpaceModel) (standardCapWindow D) hne).right_inv' (by
+      (I := Topology.Manifold.ThreeSpaceModel) (standardCapWindow D) hne).right_inv' (by
         change z.val ∈ F.source
         rw [hFsrc]
         exact z.2))
@@ -175,7 +175,7 @@ theorem exists_window_spatialCanonicalWitness_of_standard_close {ε : ℝ} (hε 
     obtain ⟨hcptL, hplL⟩ := hplace Q T hTy L z.val hL0
     have hcpt := hcptL.of_isClosed_subset
       (Geometry.Metric.isClosed_riemannianClosedBallOf _ _ _) hsubL
-    have hsub : riemannianClosedBallOf (I := ThreeSpaceModel) (Q.val.metric T) z.val
+    have hsub : riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (Q.val.metric T) z.val
         ((8 * Cs + 3 * ((ε / 2)⁻¹ + 7) * Real.sqrt Cs) /
           Real.sqrt (metricScalarAt (Q.val.metric T) z.val)) ⊆
         (standardCapWindow (D - 1) : Set (EuclideanSpace ℝ (Fin 3))) := by
@@ -187,8 +187,8 @@ theorem exists_window_spatialCanonicalWitness_of_standard_close {ε : ℝ} (hε 
       (hclose T hTT i (hi.trans (le_max_right _ _)) v).trans_le
         ((min_le_right _ _).trans (min_le_right _ _))) (D - 1) (by linarith only)
     have hC2' : 1000 * Cs ≤ C2 := (le_max_right _ _).trans hC2
-    have hgrad' : ∀ v : TangentSpace ThreeSpaceModel (F z.val),
-        |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (S.base.metric T)) (F z.val) v)| ≤
+    have hgrad' : ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel (F z.val),
+        |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (S.base.metric T)) (F z.val) v)| ≤
           C2 * metricScalarAt (S.base.metric T) (F z.val) *
             Real.sqrt (metricScalarAt (S.base.metric T) (F z.val)) *
             Real.sqrt ((S.base.metric T).inner (F z.val) v v) := by
@@ -196,7 +196,7 @@ theorem exists_window_spatialCanonicalWitness_of_standard_close {ε : ℝ} (hε 
       exact hgrad
     obtain ⟨W', hW', -⟩ := htr (Q.val.metric T) z.val W0 hW0 hM0 hR1 (standardCapWindow (D - 1))
       hcpt hsub (standardCapWindow D) (S.base.metric T) F hUF
-      (Geometry.Metric.MetricComparisonOn.mono Cmp subset_rfl le_rfl (min_le_left _ _)) C2 hC2'
+      (Geometry.Metric.Comparison.MetricComparisonOn.mono Cmp subset_rfl le_rfl (min_le_left _ _)) C2 hC2'
       hgrad'
     have hCw : 2 * Cs ≤ max Cold (1000 * Cs) :=
       (by linarith only [hCs] : 2 * Cs ≤ 1000 * Cs).trans

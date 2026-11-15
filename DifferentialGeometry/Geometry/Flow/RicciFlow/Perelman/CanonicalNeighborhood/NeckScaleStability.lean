@@ -21,11 +21,11 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P]
-  [IsManifold ThreeSpaceModel ∞ P] [T2Space P] [SigmaCompactSpace P]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P] [T2Space P] [SigmaCompactSpace P]
 
 theorem StrongNeck.exists_rescaled_transport_tolerances_of_ancient
-    {Sm : SolutionOn (I := ThreeSpaceModel) (M := P) ancientTimeInterval} (hSm : IsSolutionOn Sm)
-    {alpha : ℝ} {p : P} (nk : StrongNeck Sm (neckModelTolerance alpha) p 0)
+    {Sm : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P) ancientTimeInterval} (hSm : IsSolutionOn Sm)
+    {alpha : ℝ} {p : P} (nk : StrongNeck Sm (Geometry.Neck.neckModelTolerance alpha) p 0)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (U : TopologicalSpace.Opens P) (hUcompact : IsCompact (closure (U : Set P)))
     {K : Set P} (hK : IsCompact K) (hKU : K ⊆ U)
@@ -33,17 +33,17 @@ theorem StrongNeck.exists_rescaled_transport_tolerances_of_ancient
     ∃ eta beta : ℝ, 0 < eta ∧ 0 < beta ∧
       ∀ c : ℝ, ∀ hc : 0 < c, |c - Sm.scalar 0 p| < eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M],
-      ∀ {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := M) D), IsSolutionOn S →
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M],
+      ∀ {D : RealTimeInterval} (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D), IsSolutionOn S →
       ∀ {x : M} {t : ℝ} (hQ : 0 < S.scalar t x) {b : ℝ}, b < -1 →
       MapsTo (parabolicTime t (S.scalar t x)) (Icc b 0) D.carrier →
       MapsTo (parabolicTime t (S.scalar t x)) (Ioo b 0) D.regular →
-      ∀ F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P M ∞, (U : Set P) ⊆ F.source → F p = x →
-      MetricComparisonOn (rescaledMetric Sm 0 c hc) (rescaledMetric S t (S.scalar t x) hQ)
+      ∀ F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P M ∞, (U : Set P) ⊆ F.source → F p = x →
+      Geometry.Metric.Comparison.MetricComparisonOn (rescaledMetric Sm 0 c hc) (rescaledMetric S t (S.scalar t x) hQ)
         F U (Icc (-1 : ℝ) 0) ⌈(2 * alpha)⁻¹⌉₊ beta →
       ∃ nk' : StrongNeck S (2 * alpha) x t,
-        nk'.map = partialDiffeomorphTransMixed nk.map F := by
-  have htarget : 0 < neckSourceTolerance alpha := neckSourceTolerance_pos ha
+        nk'.map = Geometry.Metric.partialDiffeomorphTransMixed nk.map F := by
+  have htarget : 0 < Geometry.Neck.neckSourceTolerance alpha := Geometry.Neck.neckSourceTolerance_pos ha
   obtain ⟨eta, beta, heta, hbeta, htransfer⟩ :=
     exists_rescaledMetric_comparison_tolerance_on_compact Sm hSm
       (a := -(Sm.scalar 0 p)⁻¹ - 1) (t := 0) (depth := 1) (Q := Sm.scalar 0 p)
@@ -98,7 +98,7 @@ theorem StrongNeck.exists_rescaled_transport_tolerances_of_ancient
       (by norm_num : (-1 : ℝ) < 0) hRdomain hRregular hdomain hregular
       q (nk.map y) (houter y hy) v s hs).differentiableWithinAt (by simp)
   · intro q s hs _hu y hy v
-    have hsub := neck_window_subset_of_le (neckModelTolerance_pos ha) (neckModelTolerance_le alpha)
+    have hsub := Geometry.Neck.neck_window_subset_of_le (Geometry.Neck.neckModelTolerance_pos ha) (Geometry.Neck.neckModelTolerance_le alpha)
     exact (nk.hasDerivWithinAt_comparison_jet_of_ancient hSm q hs y
       (hsub hy) v).differentiableWithinAt
 

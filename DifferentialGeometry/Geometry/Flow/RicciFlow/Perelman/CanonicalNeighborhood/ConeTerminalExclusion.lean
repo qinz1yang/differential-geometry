@@ -43,12 +43,12 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u v
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
-private theorem _root_.DifferentialGeometry.Geometry.Curvature.ricci_nonnegative_of_secLower {g : SmoothRiemannianMetric ThreeSpaceModel M}
+private theorem _root_.DifferentialGeometry.Geometry.Curvature.ricci_nonnegative_of_secLower {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
     {U : Set M} (hsec : SecLower g 0 U) {x : M} (hx : x ∈ U)
-    (v : TangentSpace ThreeSpaceModel x) : 0 ≤ metricRicciAt g x (vec2 v v) := by
+    (v : TangentSpace Topology.Manifold.ThreeSpaceModel x) : 0 ≤ metricRicciAt g x (vec2 v v) := by
   rw [metricRicciAt_apply_eq_ricciTensor]
   apply DifferentialGeometry.Geometry.Riemannian.BonnetMyers.ricci_nonneg_of_sec g x
   apply (metricRm04At_mem_tensor04SectionalNonnegativeCone_iff g x).mpr
@@ -59,7 +59,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Curvature.ricci_nonnegative
   simpa only [zero_mul, metricRm04StandardAt_apply, hslots] using hsec x hx u w
 
 omit [SigmaCompactSpace M] in
-private theorem _root_.DifferentialGeometry.Geometry.Curvature.scalar_nonnegative_of_secLower {g : SmoothRiemannianMetric ThreeSpaceModel M}
+private theorem _root_.DifferentialGeometry.Geometry.Curvature.scalar_nonnegative_of_secLower {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
     {U : Set M} (hsec : SecLower g 0 U) {x : M} (hx : x ∈ U) :
     0 ≤ metricScalarAt g x := by
   classical
@@ -80,7 +80,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Curvature.scalar_nonnegativ
   exact Finset.sum_nonneg fun i _ => ricci_nonnegative_of_secLower hsec hx (β i)
 
 theorem solution_cone_terminal_exclusion
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D) (hS : IsSolutionOn S)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ioo a b ⊆ D.regular)
     (U : Set M) (cone : DifferentialGeometry.Geometry.Riemannian.ConeChart.{u, 0, 0, v} 2
@@ -95,12 +95,12 @@ theorem solution_cone_terminal_exclusion
   obtain ⟨W, hxW, _hWU, Z, hZ⟩ :=
     DifferentialGeometry.Geometry.Riemannian.ConeChart.exists_concurrent_field cone hxU
   let : SigmaCompactSpace W := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel W.isOpen)
-  let : IsManifold ThreeSpaceModel 1 W := IsManifold.of_le (I := ThreeSpaceModel) (M := W) (n := ∞) (by decide)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel W.isOpen)
+  let : IsManifold Topology.Manifold.ThreeSpaceModel 1 W := IsManifold.of_le (I := Topology.Manifold.ThreeSpaceModel) (M := W) (n := ∞) (by decide)
   let SW := solutionOnRestrictOpen S W
   have hSW : IsSolutionOn SW := isSolutionOn_restrictOpen S hS W
   let y : W := ⟨x, hxW⟩
-  have hconcurrent : ∀ᶠ z in 𝓝 y, ∀ v : TangentSpace ThreeSpaceModel z,
+  have hconcurrent : ∀ᶠ z in 𝓝 y, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel z,
       metricCov (SW.base.metric b) Z z v = v := Filter.Eventually.of_forall hZ
   have hzero : SW.ricci b y (vec2 (Z y) (Z y)) = 0 :=
     metricRicci_concurrent_eq_zero (SW.base.metric b) Z hconcurrent (Z y)
@@ -108,9 +108,9 @@ theorem solution_cone_terminal_exclusion
       0 ≤ SW.ricci t y (vec2 (Z y) (Z y)) := by
     change 0 ≤ metricRicciAt ((S.base.metric t).restrictOpen W) y (vec2 (Z y) (Z y))
     rw [← metricRicci_apply, metricRicci_restrictOpen_eval, metricRicci_apply]
-    have hslots : (fun q => mfderiv ThreeSpaceModel ThreeSpaceModel (Subtype.val : W → M) y (vec2 (Z y) (Z y) q)) =
-        vec2 (mfderiv ThreeSpaceModel ThreeSpaceModel (Subtype.val : W → M) y (Z y))
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (Subtype.val : W → M) y (Z y)) := by
+    have hslots : (fun q => mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Subtype.val : W → M) y (vec2 (Z y) (Z y) q)) =
+        vec2 (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Subtype.val : W → M) y (Z y))
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Subtype.val : W → M) y (Z y)) := by
       funext q
       fin_cases q <;> rfl
     rw [hslots]

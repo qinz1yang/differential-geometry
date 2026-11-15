@@ -33,7 +33,7 @@ theorem exists_ancient_solution_subsequence_on_terminal_maps_of_scalar_deriv_non
     (hcover : ∀ x : P.limit.M, ∃ n, x ∈ U n)
     (hpU : ∀ n, P.limit.basepoint ∈ U n)
     (D : ℕ → RealTimeInterval)
-    (S : ∀ n : ℕ, ℕ → SolutionOn (I := ThreeSpaceModel) (M := U n) (D n))
+    (S : ∀ n : ℕ, ℕ → SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := U n) (D n))
     (hS : ∀ n i, IsSolutionOn (S n i))
     (hslab : ∀ n, Icc (-(2 * ((n + 1 : ℕ) : ℝ))) 0 ⊆ (D n).carrier)
     (hreg : ∀ n, Ioo (-(2 * ((n + 1 : ℕ) : ℝ))) 0 ⊆ (D n).regular)
@@ -53,24 +53,24 @@ theorem exists_ancient_solution_subsequence_on_terminal_maps_of_scalar_deriv_non
           0 ≤ derivWithin (fun r => (S n j).scalar r x) (Iic t) t)
     (hsource : ∀ n i, (U n : Set P.limit.M) ⊆
       (P.maps.partialDiffeomorph (i + N n)).source)
-    (hmetric : ∀ n j t (x : U n) (v w : TangentSpace ThreeSpaceModel x),
+    (hmetric : ∀ n j t (x : U n) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
       t ∈ Icc (-(2 * ((n + 1 : ℕ) : ℝ))) 0 →
       (x : P.limit.M) ∈ (P.maps.partialDiffeomorph (j + N n)).source →
       ((S n j).base.metric t).inner x v w =
         ((X.term (P.subseq (j + N n))).S.base.metric t).inner
           (P.maps.partialDiffeomorph (j + N n) x)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (j + N n)) x v)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (j + N n)) x w)) :
-    ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.limit.M,
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (j + N n)) x v)
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (j + N n)) x w)) :
+    ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.limit.M,
       G 0 = P.limit.metric ∧
-      IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeSpaceModel) (M := P.limit.M)
+      IsSolutionOn ({ base.metric := G } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.limit.M)
         (RealTimeInterval.infiniteClosed 0 0 le_rfl)) ∧
       ∀ n, ∀ K : Set (U n), IsCompact K → ∀ p : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
         ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (-((n + 1 : ℕ) : ℝ)) 0,
           metricDerivNormSupOn K p ((S n (rho i - N n)).base.metric t)
             ((G t).restrictOpen (U n)) (P.limit.metric.restrictOpen (U n)) < epsilon := by
   let _ (n : ℕ) : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel (U n).isOpen)
+    (Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel (U n).isOpen)
   have hshort (n : ℕ) : Icc (-((n + 1 : ℕ) : ℝ)) 0 ⊆
       Icc (-(2 * ((n + 1 : ℕ) : ℝ))) 0 := by
     intro t ht
@@ -106,7 +106,7 @@ theorem exists_ancient_solution_subsequence_on_terminal_maps_of_strongNeck_above
     (hcover : ∀ x : P.limit.M, ∃ n, x ∈ U n)
     (hpU : ∀ n, P.limit.basepoint ∈ U n)
     (D : ℕ → RealTimeInterval)
-    (S : ∀ n : ℕ, ℕ → SolutionOn (I := ThreeSpaceModel) (M := U n) (D n))
+    (S : ∀ n : ℕ, ℕ → SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := U n) (D n))
     (hS : ∀ n i, IsSolutionOn (S n i))
     (hslab : ∀ n, Icc (-(2 * ((n + 1 : ℕ) : ℝ))) 0 ⊆ (D n).carrier)
     (hreg : ∀ n, Ioo (-(2 * ((n + 1 : ℕ) : ℝ))) 0 ⊆ (D n).regular)
@@ -130,24 +130,24 @@ theorem exists_ancient_solution_subsequence_on_terminal_maps_of_strongNeck_above
           parabolicTime t ((S n j).scalar t x) s ∈ (D n).regular)
     (hsource : ∀ n i, (U n : Set P.limit.M) ⊆
       (P.maps.partialDiffeomorph (i + N n)).source)
-    (hmetric : ∀ n j t (x : U n) (v w : TangentSpace ThreeSpaceModel x),
+    (hmetric : ∀ n j t (x : U n) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
       t ∈ Icc (-(2 * ((n + 1 : ℕ) : ℝ))) 0 →
       (x : P.limit.M) ∈ (P.maps.partialDiffeomorph (j + N n)).source →
       ((S n j).base.metric t).inner x v w =
         ((X.term (P.subseq (j + N n))).S.base.metric t).inner
           (P.maps.partialDiffeomorph (j + N n) x)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (j + N n)) x v)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (j + N n)) x w)) :
-    ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.limit.M,
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (j + N n)) x v)
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (j + N n)) x w)) :
+    ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.limit.M,
       G 0 = P.limit.metric ∧
-      IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeSpaceModel) (M := P.limit.M)
+      IsSolutionOn ({ base.metric := G } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.limit.M)
         (RealTimeInterval.infiniteClosed 0 0 le_rfl)) ∧
       ∀ n, ∀ K : Set (U n), IsCompact K → ∀ p : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
         ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (-((n + 1 : ℕ) : ℝ)) 0,
           metricDerivNormSupOn K p ((S n (rho i - N n)).base.metric t)
             ((G t).restrictOpen (U n)) (P.limit.metric.restrictOpen (U n)) < epsilon := by
   let _ (n : ℕ) : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel (U n).isOpen)
+    (Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel (U n).isOpen)
   apply exists_ancient_solution_subsequence_on_terminal_maps_of_scalar_deriv_nonneg_above
     X P U hU hcover hpU D S hS hslab hreg hterminal N hq hscale hPhi hpinch ?_ hsource hmetric
   intro n K hK
@@ -161,11 +161,11 @@ private theorem metricScalarAt_le_max_terminal_of_supplied_ancient_limits
     (U : ℕ → TopologicalSpace.Opens P.limit.M) (hU : Monotone U)
     (hcover : ∀ x : P.limit.M, ∃ n, x ∈ U n)
     (D : ℕ → RealTimeInterval)
-    (S : ∀ n : ℕ, ℕ → SolutionOn (I := ThreeSpaceModel) (M := U n) (D n))
+    (S : ∀ n : ℕ, ℕ → SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := U n) (D n))
     (hS : ∀ n i, IsSolutionOn (S n i))
     (hslab : ∀ n, Icc (-(2 * ((n + 1 : ℕ) : ℝ))) 0 ⊆ (D n).carrier)
     (N rho : ℕ → ℕ) (hrho : StrictMono rho)
-    (G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.limit.M) (hG0 : G 0 = P.limit.metric)
+    (G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.limit.M) (hG0 : G 0 = P.limit.metric)
     (hconv : ∀ n, ∀ K : Set (U n), IsCompact K → ∀ p : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
       ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (-((n + 1 : ℕ) : ℝ)) 0,
         metricDerivNormSupOn K p ((S n (rho i - N n)).base.metric t)
@@ -188,7 +188,7 @@ private theorem metricScalarAt_le_max_terminal_of_supplied_ancient_limits
     rw [Nat.cast_add,Nat.cast_one]
     linarith only [hl, hh]
   let _ : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel (U n).isOpen)
+    (Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel (U n).isOpen)
   let y : U n := ⟨x,hxn⟩
   let j : ℕ → ℕ := fun i => rho i - N n
   have hj : Tendsto j atTop atTop := (tendsto_sub_atTop_nat (N n)).comp hrho.tendsto_atTop
@@ -227,9 +227,9 @@ private theorem curvatureOperator_nonnegative_of_supplied_ancient_limits
     (U : ℕ → TopologicalSpace.Opens P.limit.M) (hU : Monotone U)
     (hcover : ∀ x : P.limit.M, ∃ n, x ∈ U n)
     (D : ℕ → RealTimeInterval)
-    (S : ∀ n : ℕ, ℕ → SolutionOn (I := ThreeSpaceModel) (M := U n) (D n))
+    (S : ∀ n : ℕ, ℕ → SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := U n) (D n))
     (N rho : ℕ → ℕ) (hrho : StrictMono rho)
-    (G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.limit.M)
+    (G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.limit.M)
     (hconv : ∀ n, ∀ K : Set (U n), IsCompact K → ∀ p : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
       ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (-((n + 1 : ℕ) : ℝ)) 0,
         metricDerivNormSupOn K p ((S n (rho i - N n)).base.metric t)
@@ -240,7 +240,7 @@ private theorem curvatureOperator_nonnegative_of_supplied_ancient_limits
       (Icc (-(2 * ((n + 1 : ℕ) : ℝ))) 0)
       (DifferentialGeometry.Analysis.rescalePinchingFunction (scale (j + N n)) Phi)) :
     ∀ t ≤ 0, ∀ x : P.limit.M, metricAlgebraicCurvatureTensorAt (G t) x ∈
-      algebraicCurvatureOperatorNonnegativeCone (I := ThreeSpaceModel) := by
+      algebraicCurvatureOperatorNonnegativeCone (I := Topology.Manifold.ThreeSpaceModel) := by
   intro t ht x
   obtain ⟨k, hxk⟩ := hcover x
   obtain ⟨l, hl⟩ := exists_nat_ge (-t)
@@ -254,7 +254,7 @@ private theorem curvatureOperator_nonnegative_of_supplied_ancient_limits
   have htlong : t ∈ Icc (-(2 * ((n + 1 : ℕ) : ℝ))) 0 :=
     ⟨by linarith only [htn.1, Nat.cast_nonneg (α := ℝ) (n + 1)], ht⟩
   let _ : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel (U n).isOpen)
+    (Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel (U n).isOpen)
   let j : ℕ → ℕ := fun i => rho i - N n
   have hj : Tendsto j atTop atTop := (tendsto_sub_atTop_nat (N n)).comp hrho.tendsto_atTop
   let Q : ℕ → ℝ := fun i => scale (j i + N n)
@@ -289,7 +289,7 @@ theorem exists_complete_nonnegative_ancient_limit_of_scalar_deriv_nonneg_above
     (hcover : ∀ x : P.limit.M, ∃ n, x ∈ U n)
     (hpU : ∀ n, P.limit.basepoint ∈ U n)
     (D : ℕ → RealTimeInterval)
-    (S : ∀ n : ℕ, ℕ → SolutionOn (I := ThreeSpaceModel) (M := U n) (D n))
+    (S : ∀ n : ℕ, ℕ → SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := U n) (D n))
     (hS : ∀ n i, IsSolutionOn (S n i))
     (hslab : ∀ n, Icc (-(2 * ((n + 1 : ℕ) : ℝ))) 0 ⊆ (D n).carrier)
     (hreg : ∀ n, Ioo (-(2 * ((n + 1 : ℕ) : ℝ))) 0 ⊆ (D n).regular)
@@ -309,20 +309,20 @@ theorem exists_complete_nonnegative_ancient_limit_of_scalar_deriv_nonneg_above
           0 ≤ derivWithin (fun r => (S n j).scalar r x) (Iic t) t)
     (hsource : ∀ n i, (U n : Set P.limit.M) ⊆
       (P.maps.partialDiffeomorph (i + N n)).source)
-    (hmetric : ∀ n j t (x : U n) (v w : TangentSpace ThreeSpaceModel x),
+    (hmetric : ∀ n j t (x : U n) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
       t ∈ Icc (-(2 * ((n + 1 : ℕ) : ℝ))) 0 →
       (x : P.limit.M) ∈ (P.maps.partialDiffeomorph (j + N n)).source →
       ((S n j).base.metric t).inner x v w =
         ((X.term (P.subseq (j + N n))).S.base.metric t).inner
           (P.maps.partialDiffeomorph (j + N n) x)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (j + N n)) x v)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (j + N n)) x w)) :
-    ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.limit.M,
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (j + N n)) x v)
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (j + N n)) x w)) :
+    ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.limit.M,
       G 0 = P.limit.metric ∧
-      IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeSpaceModel) (M := P.limit.M)
+      IsSolutionOn ({ base.metric := G } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.limit.M)
         (RealTimeInterval.infiniteClosed 0 0 le_rfl)) ∧
       (∀ t ≤ 0, ∀ x : P.limit.M, metricAlgebraicCurvatureTensorAt (G t) x ∈
-        algebraicCurvatureOperatorNonnegativeCone (I := ThreeSpaceModel)) ∧
+        algebraicCurvatureOperatorNonnegativeCone (I := Topology.Manifold.ThreeSpaceModel)) ∧
       (∀ t ≤ 0, RiemannianMetricComplete (G t)) ∧
       ∀ n, ∀ K : Set (U n), IsCompact K → ∀ p : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
         ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (-((n + 1 : ℕ) : ℝ)) 0,
@@ -337,7 +337,7 @@ theorem exists_complete_nonnegative_ancient_limit_of_scalar_deriv_nonneg_above
   refine ⟨rho,hrho,G,hG0,hGsol,hcone,?_,hconv⟩
   intro t ht
   apply complete_at_earlier_time_of_ricci_nonnegative
-    ({ base.metric := G } : SolutionOn (I := ThreeSpaceModel) (M := P.limit.M)
+    ({ base.metric := G } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.limit.M)
       (RealTimeInterval.infiniteClosed 0 0 le_rfl)) hGsol
     (a := t) (b := 0) (fun _ hs => hs.2) (fun _ hs => hs.2)
   · intro r hr x v
@@ -355,7 +355,7 @@ theorem
     (hcover : ∀ x : P.limit.M, ∃ n, x ∈ U n)
     (hpU : ∀ n, P.limit.basepoint ∈ U n)
     (D : ℕ → RealTimeInterval)
-    (S : ∀ n : ℕ, ℕ → SolutionOn (I := ThreeSpaceModel) (M := U n) (D n))
+    (S : ∀ n : ℕ, ℕ → SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := U n) (D n))
     (hS : ∀ n i, IsSolutionOn (S n i))
     (hslab : ∀ n, Icc (-(2 * ((n + 1 : ℕ) : ℝ))) 0 ⊆ (D n).carrier)
     (hreg : ∀ n, Ioo (-(2 * ((n + 1 : ℕ) : ℝ))) 0 ⊆ (D n).regular)
@@ -379,27 +379,27 @@ theorem
           parabolicTime t ((S n j).scalar t x) s ∈ (D n).regular)
     (hsource : ∀ n i, (U n : Set P.limit.M) ⊆
       (P.maps.partialDiffeomorph (i + N n)).source)
-    (hmetric : ∀ n j t (x : U n) (v w : TangentSpace ThreeSpaceModel x),
+    (hmetric : ∀ n j t (x : U n) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
       t ∈ Icc (-(2 * ((n + 1 : ℕ) : ℝ))) 0 →
       (x : P.limit.M) ∈ (P.maps.partialDiffeomorph (j + N n)).source →
       ((S n j).base.metric t).inner x v w =
         ((X.term (P.subseq (j + N n))).S.base.metric t).inner
           (P.maps.partialDiffeomorph (j + N n) x)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (j + N n)) x v)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (j + N n)) x w)) :
-    ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.limit.M,
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (j + N n)) x v)
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (j + N n)) x w)) :
+    ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.limit.M,
       G 0 = P.limit.metric ∧
-      IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeSpaceModel) (M := P.limit.M)
+      IsSolutionOn ({ base.metric := G } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.limit.M)
         (RealTimeInterval.infiniteClosed 0 0 le_rfl)) ∧
       (∀ t ≤ 0, ∀ x : P.limit.M, metricAlgebraicCurvatureTensorAt (G t) x ∈
-        algebraicCurvatureOperatorNonnegativeCone (I := ThreeSpaceModel)) ∧
+        algebraicCurvatureOperatorNonnegativeCone (I := Topology.Manifold.ThreeSpaceModel)) ∧
       (∀ t ≤ 0, RiemannianMetricComplete (G t)) ∧
       ∀ n, ∀ K : Set (U n), IsCompact K → ∀ p : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
         ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (-((n + 1 : ℕ) : ℝ)) 0,
           metricDerivNormSupOn K p ((S n (rho i - N n)).base.metric t)
             ((G t).restrictOpen (U n)) (P.limit.metric.restrictOpen (U n)) < epsilon := by
   let _ (n : ℕ) : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel (U n).isOpen)
+    (Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel (U n).isOpen)
   apply exists_complete_nonnegative_ancient_limit_of_scalar_deriv_nonneg_above
     X P U hU hcover hpU D S hS hslab hreg hterminal N hq hscale hPhi hpinch ?_ hsource hmetric
   intro n K hK
@@ -409,14 +409,14 @@ theorem
   exact (nk.scalar_derivWithin_pos (hS n j) (hjreg x hx t ht hhigh)).le
 
 private theorem _root_.DifferentialGeometry.Geometry.Curvature.sqrt_rmNormSq_le_of_curvatureOperator_nonnegative_of_scalar_le
-    (P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel)
-    (G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.M) (t : ℝ) (x : P.M) (C : ℝ)
+    (P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel)
+    (G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M) (t : ℝ) (x : P.M) (C : ℝ)
     (hcone : metricAlgebraicCurvatureTensorAt (G t) x ∈
-      algebraicCurvatureOperatorNonnegativeCone (I := ThreeSpaceModel))
+      algebraicCurvatureOperatorNonnegativeCone (I := Topology.Manifold.ThreeSpaceModel))
     (hscalar : metricScalarAt (G t) x ≤ C) :
     Real.sqrt (Tensor0SBundle.normSq0S (G t) x 4 (metricRm04At (G t) x)) ≤
       Real.sqrt 3 * C := by
-  let L : SolutionOn (I := ThreeSpaceModel) (M := P.M)
+  let L : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)
       (RealTimeInterval.infiniteClosed 0 0 le_rfl) := {base.metric := G}
   have hn : curvatureOperatorLowerBoundAt (G t) x (metricAlgebraicCurvatureTensorAt (G t) x) 0 := by
     simpa only [curvatureOperatorLowerBoundAt, zero_mul, add_zero] using
@@ -434,7 +434,7 @@ theorem exists_complete_nonnegative_bounded_ancient_limit_of_scalar_deriv_nonneg
     (hcover : ∀ x : P.limit.M, ∃ n, x ∈ U n)
     (hpU : ∀ n, P.limit.basepoint ∈ U n)
     (D : ℕ → RealTimeInterval)
-    (S : ∀ n : ℕ, ℕ → SolutionOn (I := ThreeSpaceModel) (M := U n) (D n))
+    (S : ∀ n : ℕ, ℕ → SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := U n) (D n))
     (hS : ∀ n i, IsSolutionOn (S n i))
     (hslab : ∀ n, Icc (-(2 * ((n + 1 : ℕ) : ℝ))) 0 ⊆ (D n).carrier)
     (hreg : ∀ n, Ioo (-(2 * ((n + 1 : ℕ) : ℝ))) 0 ⊆ (D n).regular)
@@ -455,20 +455,20 @@ theorem exists_complete_nonnegative_bounded_ancient_limit_of_scalar_deriv_nonneg
           0 ≤ derivWithin (fun r => (S n j).scalar r x) (Iic t) t)
     (hsource : ∀ n i, (U n : Set P.limit.M) ⊆
       (P.maps.partialDiffeomorph (i + N n)).source)
-    (hmetric : ∀ n j t (x : U n) (v w : TangentSpace ThreeSpaceModel x),
+    (hmetric : ∀ n j t (x : U n) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
       t ∈ Icc (-(2 * ((n + 1 : ℕ) : ℝ))) 0 →
       (x : P.limit.M) ∈ (P.maps.partialDiffeomorph (j + N n)).source →
       ((S n j).base.metric t).inner x v w =
         ((X.term (P.subseq (j + N n))).S.base.metric t).inner
           (P.maps.partialDiffeomorph (j + N n) x)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (j + N n)) x v)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (j + N n)) x w)) :
-    ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.limit.M,
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (j + N n)) x v)
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (j + N n)) x w)) :
+    ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.limit.M,
       G 0 = P.limit.metric ∧
-      IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeSpaceModel) (M := P.limit.M)
+      IsSolutionOn ({ base.metric := G } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.limit.M)
         (RealTimeInterval.infiniteClosed 0 0 le_rfl)) ∧
       (∀ t ≤ 0, ∀ x : P.limit.M, metricAlgebraicCurvatureTensorAt (G t) x ∈
-        algebraicCurvatureOperatorNonnegativeCone (I := ThreeSpaceModel)) ∧
+        algebraicCurvatureOperatorNonnegativeCone (I := Topology.Manifold.ThreeSpaceModel)) ∧
       (∀ t ≤ 0, RiemannianMetricComplete (G t)) ∧
       (∀ t ≤ 0, ∀ x : P.limit.M,
         Real.sqrt (Tensor0SBundle.normSq0S (G t) x 4 (metricRm04At (G t) x)) ≤
@@ -478,7 +478,7 @@ theorem exists_complete_nonnegative_bounded_ancient_limit_of_scalar_deriv_nonneg
           metricDerivNormSupOn K p ((S n (rho i - N n)).base.metric t)
             ((G t).restrictOpen (U n)) (P.limit.metric.restrictOpen (U n)) < epsilon := by
   let _ (n : ℕ) : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel (U n).isOpen)
+    (Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel (U n).isOpen)
   obtain ⟨rho,hrho,G,hG0,hGsol,hcone,hcomplete,hconv⟩ :=
     exists_complete_nonnegative_ancient_limit_of_scalar_deriv_nonneg_above
       X P U hU hcover hpU D S hS hslab hreg hterminal N (q0 := fun _ => q0)
@@ -497,7 +497,7 @@ theorem exists_complete_nonnegative_bounded_ancient_limit_of_strongNeck_above
     (hcover : ∀ x : P.limit.M, ∃ n, x ∈ U n)
     (hpU : ∀ n, P.limit.basepoint ∈ U n)
     (D : ℕ → RealTimeInterval)
-    (S : ∀ n : ℕ, ℕ → SolutionOn (I := ThreeSpaceModel) (M := U n) (D n))
+    (S : ∀ n : ℕ, ℕ → SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := U n) (D n))
     (hS : ∀ n i, IsSolutionOn (S n i))
     (hslab : ∀ n, Icc (-(2 * ((n + 1 : ℕ) : ℝ))) 0 ⊆ (D n).carrier)
     (hreg : ∀ n, Ioo (-(2 * ((n + 1 : ℕ) : ℝ))) 0 ⊆ (D n).regular)
@@ -522,20 +522,20 @@ theorem exists_complete_nonnegative_bounded_ancient_limit_of_strongNeck_above
           parabolicTime t ((S n j).scalar t x) s ∈ (D n).regular)
     (hsource : ∀ n i, (U n : Set P.limit.M) ⊆
       (P.maps.partialDiffeomorph (i + N n)).source)
-    (hmetric : ∀ n j t (x : U n) (v w : TangentSpace ThreeSpaceModel x),
+    (hmetric : ∀ n j t (x : U n) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
       t ∈ Icc (-(2 * ((n + 1 : ℕ) : ℝ))) 0 →
       (x : P.limit.M) ∈ (P.maps.partialDiffeomorph (j + N n)).source →
       ((S n j).base.metric t).inner x v w =
         ((X.term (P.subseq (j + N n))).S.base.metric t).inner
           (P.maps.partialDiffeomorph (j + N n) x)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (j + N n)) x v)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph (j + N n)) x w)) :
-    ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.limit.M,
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (j + N n)) x v)
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (j + N n)) x w)) :
+    ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.limit.M,
       G 0 = P.limit.metric ∧
-      IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeSpaceModel) (M := P.limit.M)
+      IsSolutionOn ({ base.metric := G } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.limit.M)
         (RealTimeInterval.infiniteClosed 0 0 le_rfl)) ∧
       (∀ t ≤ 0, ∀ x : P.limit.M, metricAlgebraicCurvatureTensorAt (G t) x ∈
-        algebraicCurvatureOperatorNonnegativeCone (I := ThreeSpaceModel)) ∧
+        algebraicCurvatureOperatorNonnegativeCone (I := Topology.Manifold.ThreeSpaceModel)) ∧
       (∀ t ≤ 0, RiemannianMetricComplete (G t)) ∧
       (∀ t ≤ 0, ∀ x : P.limit.M,
         Real.sqrt (Tensor0SBundle.normSq0S (G t) x 4 (metricRm04At (G t) x)) ≤
@@ -545,7 +545,7 @@ theorem exists_complete_nonnegative_bounded_ancient_limit_of_strongNeck_above
           metricDerivNormSupOn K p ((S n (rho i - N n)).base.metric t)
             ((G t).restrictOpen (U n)) (P.limit.metric.restrictOpen (U n)) < epsilon := by
   let _ (n : ℕ) : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel (U n).isOpen)
+    (Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel (U n).isOpen)
   apply exists_complete_nonnegative_bounded_ancient_limit_of_scalar_deriv_nonneg_above
     X P U hU hcover hpU D S hS hslab hreg hterminal N hq hterminalBound hscale hPhi hpinch
     ?_ hsource hmetric

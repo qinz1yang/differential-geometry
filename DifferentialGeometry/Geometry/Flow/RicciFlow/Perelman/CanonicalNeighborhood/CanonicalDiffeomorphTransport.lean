@@ -19,24 +19,24 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
 
 theorem StrongNeck.eventually_transport_of_diffeomorph_tendsto
-    {S : SolutionOn (I := ThreeSpaceModel) (M := M) ancientTimeInterval} (hS : IsSolutionOn S)
+    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) ancientTimeInterval} (hS : IsSolutionOn S)
     {eps alpha : ℝ} {x : M} (nk : StrongNeck S eps x 0)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
-    (heps : eps < neckModelTolerance alpha)
-    (Y : P → M ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ M)
-    (hY : ContMDiff (𝓘(ℝ, P).prod ThreeSpaceModel) ThreeSpaceModel ∞ (fun p : P × M => Y p.1 p.2))
-    {p₀ : P} (hY₀ : Y p₀ = _root_.Diffeomorph.refl ThreeSpaceModel M ∞)
+    (heps : eps < Geometry.Neck.neckModelTolerance alpha)
+    (Y : P → M ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ M)
+    (hY : ContMDiff (𝓘(ℝ, P).prod Topology.Manifold.ThreeSpaceModel) Topology.Manifold.ThreeSpaceModel ∞ (fun p : P × M => Y p.1 p.2))
+    {p₀ : P} (hY₀ : Y p₀ = _root_.Diffeomorph.refl Topology.Manifold.ThreeSpaceModel M ∞)
     (τ : ℕ → P) (hτ : Tendsto τ atTop (𝓝 p₀)) :
     ∀ᶠ n in atTop, ∃ nk' : StrongNeck S (2 * alpha) (Y (τ n) x) 0,
-      nk'.map = partialDiffeomorphTransMixed nk.map (Y (τ n)).toPartialDiffeomorph := by
-  let B : Set Cylinder := univ ×ˢ Icc (-alpha⁻¹) alpha⁻¹
+      nk'.map = Geometry.Metric.partialDiffeomorphTransMixed nk.map (Y (τ n)).toPartialDiffeomorph := by
+  let B : Set Geometry.Neck.Cylinder := univ ×ˢ Icc (-alpha⁻¹) alpha⁻¹
   have hB : IsCompact B := isCompact_univ.prod isCompact_Icc
   have hrad : alpha⁻¹ < eps⁻¹ :=
-    inv_strictAnti₀ nk.eps_pos (heps.trans_le (neckModelTolerance_le alpha))
+    inv_strictAnti₀ nk.eps_pos (heps.trans_le (Geometry.Neck.neckModelTolerance_le alpha))
   have hBsource : B ⊆ nk.map.source := by
     intro y hy
     exact nk.domain ⟨hy.1, (neg_lt_neg hrad).trans_le hy.2.1,
@@ -50,7 +50,7 @@ theorem StrongNeck.eventually_transport_of_diffeomorph_tendsto
     exists_open_between_and_isCompact_closure hK isOpen_univ (subset_univ K)
   let U' : TopologicalSpace.Opens M := ⟨U, hUopen⟩
   let nk0 := nk.mono heps.le
-    ((neckModelTolerance_le alpha).trans_lt
+    ((Geometry.Neck.neckModelTolerance_le alpha).trans_lt
       (by linarith only [ha, hsmall] : alpha < 1 / 11))
   have houter : ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, nk0.map y ∈ K := by
     intro y hy
@@ -70,16 +70,16 @@ theorem StrongNeck.eventually_transport_of_diffeomorph_tendsto
       (uniqueDiffOn_Icc (neg_neg_of_pos hA)) (Subset.rfl) hUcompact order hdelta
     filter_upwards [hc] with n hn
     obtain ⟨C⟩ := hn
-    exact ⟨Geometry.Metric.MetricComparisonOn.mono C subset_closure le_rfl le_rfl⟩
+    exact ⟨Geometry.Metric.Comparison.MetricComparisonOn.mono C subset_closure le_rfl le_rfl⟩
 
 theorem LocalCap.eventually_transport_of_diffeomorph_tendsto
-    {S : SolutionOn (I := ThreeSpaceModel) (M := M) ancientTimeInterval} (hS : IsSolutionOn S)
+    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) ancientTimeInterval} (hS : IsSolutionOn S)
     {eps alpha : ℝ} {x : M} {U : Set M} (cap : LocalCap S eps x 0 U)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
-    (heps : eps < neckModelTolerance alpha)
-    (Y : P → M ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ M)
-    (hY : ContMDiff (𝓘(ℝ, P).prod ThreeSpaceModel) ThreeSpaceModel ∞ (fun p : P × M => Y p.1 p.2))
-    {p₀ : P} (hY₀ : Y p₀ = _root_.Diffeomorph.refl ThreeSpaceModel M ∞)
+    (heps : eps < Geometry.Neck.neckModelTolerance alpha)
+    (Y : P → M ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ M)
+    (hY : ContMDiff (𝓘(ℝ, P).prod Topology.Manifold.ThreeSpaceModel) Topology.Manifold.ThreeSpaceModel ∞ (fun p : P × M => Y p.1 p.2))
+    {p₀ : P} (hY₀ : Y p₀ = _root_.Diffeomorph.refl Topology.Manifold.ThreeSpaceModel M ∞)
     (τ : ℕ → P) (hτ : Tendsto τ atTop (𝓝 p₀)) :
     ∀ᶠ n in atTop, ∃ cap' : LocalCap S (2 * alpha) (Y (τ n) x) 0 (Y (τ n) '' U),
       cap'.tube = Y (τ n) '' cap.tube ∧
@@ -88,13 +88,13 @@ theorem LocalCap.eventually_transport_of_diffeomorph_tendsto
   classical
   have hnecks : ∀ j : Fin cap.chain.count, ∀ᶠ n in atTop,
       ∃ nk : StrongNeck S (2 * alpha) (Y (τ n) (cap.chain.centers j)) 0,
-        nk.map = partialDiffeomorphTransMixed (cap.chain.necks j).map
+        nk.map = Geometry.Metric.partialDiffeomorphTransMixed (cap.chain.necks j).map
           (Y (τ n)).toPartialDiffeomorph := by
     intro j
     exact StrongNeck.eventually_transport_of_diffeomorph_tendsto hS
       (cap.chain.necks j) ha hsmall heps Y hY hY₀ τ hτ
   have htol : eps ≤ 2 * alpha :=
-    heps.le.trans ((neckModelTolerance_le alpha).trans (by linarith))
+    heps.le.trans ((Geometry.Neck.neckModelTolerance_le alpha).trans (by linarith))
   filter_upwards [eventually_all.mpr hnecks] with n hn
   choose necks hmap using hn
   exact ⟨LocalCap.mapOfNeckFamily (cap.monoEps htol hsmall)

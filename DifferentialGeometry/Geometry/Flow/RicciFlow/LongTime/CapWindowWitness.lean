@@ -29,12 +29,12 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 theorem abs_mfderiv_metricScalarAt_le_of_scaled_jet {Q : OrientedThreeStage.{u}}
     (g : Q.Metric) {q B c : ℝ} (hq : 0 < q) (hc : 0 < c) (x : Q.Carrier)
     (hfirst : curvDerivNormSq 1 g x ≤ q ^ 3 * B) (hR : c * q ≤ metricScalarAt g x)
-    (v : TangentSpace ThreeSpaceModel x) :
-    |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g) x v)| ≤
+    (v : TangentSpace Topology.Manifold.ThreeSpaceModel x) :
+    |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g) x v)| ≤
       (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt B / (c * Real.sqrt c) *
         metricScalarAt g x * Real.sqrt (metricScalarAt g x) * Real.sqrt (g.inner x v v) :=
   abs_scalarDifferential_le_of_scaled_curvature_jet
-    (⟨⟨fun _ => g⟩⟩ : SolutionOn (I := ThreeSpaceModel) (M := Q.Carrier) (RealTimeInterval.univ 0))
+    (⟨⟨fun _ => g⟩⟩ : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := Q.Carrier) (RealTimeInterval.univ 0))
     (t := 0) hq hc x hfirst hR v
 
 namespace MetricCutCapEvent.PresentedStaticCap
@@ -46,7 +46,7 @@ theorem exists_capWitness_of_standardClose {ε : ℝ} (hε : 0 < ε) (hε' : ε 
       (S : E.PresentedStaticCap fixed D m ε₀ b), S.hasCanonicalWindow →
       ε₀ ≤ εcap → Rcap ≤ D → mcap ≤ m →
       ∀ C1 C2 : ℝ, Cs ≤ C1 → Cs ≤ C2 → ∀ x : Topology.Manifold.ThreeBall,
-      ∃ W : SpatialCanonicalWitness E.outputMetric ε C1 C2 (S.inclusion (S.witness.cap x)),
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness E.outputMetric ε C1 C2 (S.inclusion (S.witness.cap x)),
         W.capTubeHasNeckChart ε := by
   obtain ⟨ε₀', c₀, B, hε₀', hc₀, hB, hjet⟩ :=
     exists_presentedStaticCap_window_curvature_bounds.{u}
@@ -120,8 +120,8 @@ theorem exists_capWitness_of_standardClose {ε : ℝ} (hε : 0 < ε) (hε' : ε 
     rw [localPullMetric_inner, scaleMetric_inner]
     exact S'.window_inner y v w
   obtain ⟨hRout, hjout⟩ := hjet S' hεjet h4m z (show ‖z.val‖ < Dw by linarith)
-  have hgradOut : ∀ w : TangentSpace ThreeSpaceModel (S'.window z),
-      |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt E.outputMetric) (S'.window z) w)| ≤
+  have hgradOut : ∀ w : TangentSpace Topology.Manifold.ThreeSpaceModel (S'.window z),
+      |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt E.outputMetric) (S'.window z) w)| ≤
         C2 * metricScalarAt E.outputMetric (S'.window z) *
           Real.sqrt (metricScalarAt E.outputMetric (S'.window z)) *
           Real.sqrt (E.outputMetric.inner (S'.window z) w w) := by
@@ -137,12 +137,12 @@ theorem exists_capWitness_of_standardClose {ε : ℝ} (hε : 0 < ε) (hε' : ε 
       (mul_le_mul_of_nonneg_right hCgC2 hR0) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _)
   have hgradG := abs_mfderiv_metricScalarAt_localPullMetric_scaleMetric_le E.outputMetric
     S'.window S'.window_isLocalDiffeomorph hq z hgradOut
-  have key : ∃ W : SpatialCanonicalWitness (localPullMetric (scaleMetric S'.neck.scale hq
+  have key : ∃ W : Geometry.Neck.SpatialCanonicalWitness (localPullMetric (scaleMetric S'.neck.scale hq
       E.outputMetric) S'.window S'.window_isLocalDiffeomorph) ε Cw C2 z,
       W.capTubeHasNeckChart ε ∧ 2 * W.radius < L := by
     rw [← hg]
-    have hgradG' : ∀ v : TangentSpace ThreeSpaceModel z,
-        |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt S'.witness.windowMetric) z v)| ≤
+    have hgradG' : ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel z,
+        |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt S'.witness.windowMetric) z v)| ≤
           C2 * metricScalarAt S'.witness.windowMetric z *
             Real.sqrt (metricScalarAt S'.witness.windowMetric z) *
             Real.sqrt (S'.witness.windowMetric.inner z v v) := by
@@ -179,7 +179,7 @@ theorem exists_capWitness_of_standardClose {ε : ℝ} (hε : 0 < ε) (hε' : ε 
   rw [← hzS, ← hscale]
   exact ⟨((W.pushforwardOfInjectiveULift S'.window_isLocalDiffeomorph hinj hWr hcpt).scaleMetric
       S'.neck.scale⁻¹ (inv_pos.mpr hq)).enlargeConstants hC1' le_rfl,
-    (SpatialCanonicalWitness.capTubeHasNeckChart.scaleMetric S'.neck.scale⁻¹ (inv_pos.mpr hq)
+    (Geometry.Neck.SpatialCanonicalWitness.capTubeHasNeckChart.scaleMetric S'.neck.scale⁻¹ (inv_pos.mpr hq)
       (hW.pushforwardOfInjectiveULift S'.window_isLocalDiffeomorph hinj hWr hcpt)).enlarge_constants
       hC1' le_rfl⟩
 
@@ -194,7 +194,7 @@ theorem hcapW_of_standardClose {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
       p.modelAccuracy ≤ εcap → Rcap ≤ p.modelRadius → mcap ≤ p.modelOrder →
       ∀ C1out C2out : ℝ, Cs ≤ C1out → Cs ≤ C2out →
       ∀ (b : (H.event i).RetainedBoundaryIndex) (x : Topology.Manifold.ThreeBall),
-        ∃ W : SpatialCanonicalWitness (H.event i).outputMetric ε C1out C2out
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.event i).outputMetric ε C1out C2out
           ((R.static b).inclusion ((R.static b).witness.cap x)), W.capTubeHasNeckChart ε := by
   obtain ⟨Cs, Rcap, mcap, εcap, hCs, hεcap, hev⟩ :=
     MetricCutCapEvent.PresentedStaticCap.exists_capWitness_of_standardClose.{u} hε hε'
@@ -209,14 +209,14 @@ theorem stage_class_left_bad_canonical {ηout : ℝ} (hη : 0 < ηout) (hη' : �
       p.modelAccuracy ≤ εcap → Rcap ≤ p.modelRadius → mcap ≤ p.modelOrder →
       ∀ {ηfine C1 C2 m C1out C2out : ℝ} {k : ℕ} {Ctime : ℝ≥0},
       Cs ≤ C1out → Cs ≤ C2out → 2 * C1 ≤ C1out → 1000 * C2 ≤ C2out →
-      ηfine ≤ neckModelTolerance (ηout / 2) →
+      ηfine ≤ Geometry.Neck.neckModelTolerance (ηout / 2) →
       ∀ {y : (H.stageAt (H.stageTime i.succ)).Carrier},
       (∀ (p' : (H.stage i.castSucc).Carrier) (q : (H.stage i.succ).Carrier), HEq y q →
         (H.event i).RegularCrossing p' q →
         Nonempty ((H.event i).BufferedFootprintData p' q ηout C1 C2 m k)) →
       ¬ H.HasSpatialCanonicalTimeControl ηout C1out C2out Ctime (H.stageTime i.succ) y →
       LeftBadAt (fun v : Icc (0 : ℝ) H.horizon => (v : ℝ))
-        (fun v z => ¬ ∃ W : SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v)
+        (fun v z => ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v)
           ηfine C1 C2 z, W.capTubeHasNeckChart ηfine ∧ W.HasMargins m) (H.time i.succ) := by
   obtain ⟨Cs, Rcap, mcap, εcap, hCs, hεcap, hcapW⟩ := hcapW_of_standardClose.{u} hη hη'
   exact ⟨Cs, Rcap, mcap, εcap, hCs, hεcap,
@@ -252,7 +252,7 @@ theorem eventually_hcapW_of_lateWire {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 
       (∀ n : ℕ, n + 2 ≤ (p n).modelOrder) →
       ∀ C1out C2out : ℝ, Cs ≤ C1out → Cs ≤ C2out →
       ∀ᶠ n in atTop, ∀ i hi (b : ((Kh n).event i).RetainedBoundaryIndex) (x : Topology.Manifold.ThreeBall),
-        ∃ W : SpatialCanonicalWitness ((Kh n).event i).outputMetric ε C1out C2out
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness ((Kh n).event i).outputMetric ε C1out C2out
           (((recordsK n i hi).static b).inclusion (((recordsK n i hi).static b).witness.cap x)),
           W.capTubeHasNeckChart ε := by
   obtain ⟨Cs, Rcap, mcap, εcap, hCs, hεcap, hcapW⟩ :=
@@ -275,7 +275,7 @@ theorem stage_class_left_bad_eventually_lateWire {ηout : ℝ} (hη : 0 < ηout)
       ∀ {i : ∀ n, Fin (Kh n).eventCount}, (∀ n, T₀ n ≤ (Kh n).time (i n).succ) →
       ∀ {ηfine C1 C2 m C1out C2out : ℝ} {k : ℕ} {Ctime : ℝ≥0},
       Cs ≤ C1out → Cs ≤ C2out → 2 * C1 ≤ C1out → 1000 * C2 ≤ C2out →
-      ηfine ≤ neckModelTolerance (ηout / 2) →
+      ηfine ≤ Geometry.Neck.neckModelTolerance (ηout / 2) →
       ∀ (y : ∀ n, ((Kh n).stageAt ((Kh n).stageTime (i n).succ)).Carrier),
       (∀ᶠ n in atTop, ∀ (p' : ((Kh n).stage (i n).castSucc).Carrier)
         (q : ((Kh n).stage (i n).succ).Carrier), HEq (y n) q →
@@ -284,7 +284,7 @@ theorem stage_class_left_bad_eventually_lateWire {ηout : ℝ} (hη : 0 < ηout)
       (∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ηout C1out C2out Ctime
         ((Kh n).stageTime (i n).succ) (y n)) →
       ∀ᶠ n in atTop, LeftBadAt (fun v : Icc (0 : ℝ) (Kh n).horizon => (v : ℝ))
-        (fun v z => ¬ ∃ W : SpatialCanonicalWitness ((Kh n).stageMetric ((Kh n).activeStage v) v)
+        (fun v z => ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness ((Kh n).stageMetric ((Kh n).activeStage v) v)
           ηfine C1 C2 z, W.capTubeHasNeckChart ηfine ∧ W.HasMargins m)
         ((Kh n).time (i n).succ) := by
   obtain ⟨Cs, hCs, hev⟩ := eventually_hcapW_of_lateWire.{u} hη hη'

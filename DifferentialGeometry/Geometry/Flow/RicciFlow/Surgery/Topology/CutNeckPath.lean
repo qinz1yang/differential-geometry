@@ -17,9 +17,9 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] (T : TubeSystem M)
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] (T : TubeSystem M)
 
-omit [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] in
+omit [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] in
 private theorem boundarySphere_subset_closedBands
     (b : T.Boundary) : range (T.boundarySphere b) ⊆
       ⋃ i, T.tube i '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1} := by
@@ -31,14 +31,14 @@ omit [CompactSpace M] in
 theorem exists_cut_neck_cylinder_stop_or_return_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M]
-        (T : TubeSystem M) (g : SmoothRiemannianMetric ThreeSpaceModel M) (point : T.Index → M)
-        (neck : ∀ i, SpatialNeck g eps (point i)),
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M]
+        (T : TubeSystem M) (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (point : T.Index → M)
+        (neck : ∀ i, Geometry.Neck.SpatialNeck g eps (point i)),
         (∀ i (q : TubeDomain), T.tube i q = (neck i).map (q.1,q.2.val)) →
         ∀ b : T.Boundary,
           let W := ⋃ i, T.tube i '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}
-          (∃ (R : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞) (p : M)
-            (nk : SpatialNeck g eps p) (a : ℝ) (κ : Sphere 2 ≃ₘ⟮SphereModel,SphereModel⟯ Sphere 2),
+          (∃ (R : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞) (p : M)
+            (nk : Geometry.Neck.SpatialNeck g eps p) (a : ℝ) (κ : Sphere 2 ≃ₘ⟮SphereModel,SphereModel⟯ Sphere 2),
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source ∧ |a| ≤ 4 ∧
             (∀ q : Sphere 2, R (q,0) = T.boundarySphere b q) ∧
             (∀ q : Sphere 2, R (q,1) = nk.map (κ q,a)) ∧
@@ -49,9 +49,9 @@ theorem exists_cut_neck_cylinder_stop_or_return_tolerance :
             frontier (W ∪ R '' (univ ×ˢ Icc (0 : ℝ) 1)) =
               range (fun q : Sphere 2 => nk.map (q,a)) ∪
                 ⋃ c : {c : T.Boundary // c ≠ b}, range (T.boundarySphere c.val) ∧
-            ¬ Nonempty (SpatialNeck g eps (nk.map (nk.center,a)))) ∨
+            ¬ Nonempty (Geometry.Neck.SpatialNeck g eps (nk.map (nk.center,a)))) ∨
           (∃ (c : T.Boundary), c ≠ b ∧ ∃ (ρ : Sphere 2 ≃ₘ⟮SphereModel,SphereModel⟯ Sphere 2)
-            (R : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞),
+            (R : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞),
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source ∧
             (∀ q : Sphere 2, R (q,0) = T.boundarySphere b q) ∧
             (∀ q : Sphere 2, R (q,1) = T.boundarySphere c (ρ q)) ∧
@@ -73,7 +73,7 @@ theorem exists_cut_neck_cylinder_stop_or_return_tolerance :
     T.exists_outward_cut_cylinder_of_partialDiffeomorph (fun i => (neck i).map) hsrc hmap b
   let I := {c : T.Boundary // c ≠ b}
   let savedPoint : I → M := fun c => point c.val.1
-  let savedNeck : ∀ c : I, SpatialNeck g eps (savedPoint c) := fun c => neck c.val.1
+  let savedNeck : ∀ c : I, Geometry.Neck.SpatialNeck g eps (savedPoint c) := fun c => neck c.val.1
   let savedLevel : I → ℝ := fun c => (boundaryLevel c.val.2).val
   have hs (c : I) (q : Sphere 2) :
       (savedNeck c).map (q,savedLevel c) = T.boundarySphere c.val q :=
@@ -137,15 +137,15 @@ universe u
 theorem exists_cut_neck_standard_or_stopped_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M N : ClosedOrientedManifold.{u} 3) (T : SphericalTubeSystem M)
-        (C : SphericalCapping M N T) (g : SmoothRiemannianMetric ThreeSpaceModel M.Carrier)
-        (point : T.Index → M.Carrier) (neck : ∀ i, SpatialNeck g eps (point i)),
+        (C : SphericalCapping M N T) (g : SmoothRiemannianMetric Manifold.ThreeSpaceModel M.Carrier)
+        (point : T.Index → M.Carrier) (neck : ∀ i, Geometry.Neck.SpatialNeck g eps (point i)),
         (∀ i (q : TubeDomain), T.tube i q = (neck i).map (q.1,q.2.val)) →
         ∀ b : T.Boundary,
           let W := ⋃ i, T.tube i '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}
           (∀ q : Sphere 2, isPoincareStandard
             (N.component (ConnectedComponents.mk (C.coreInclusion (T.coreBoundarySphere b q)))).Carrier) ∨
-          (∃ (R : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M.Carrier ∞) (p : M.Carrier)
-            (nk : SpatialNeck g eps p) (a : ℝ) (κ : Sphere 2 ≃ₘ⟮SphereModel,SphereModel⟯ Sphere 2),
+          (∃ (R : PartialDiffeomorph Geometry.Neck.CylinderModel Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M.Carrier ∞) (p : M.Carrier)
+            (nk : Geometry.Neck.SpatialNeck g eps p) (a : ℝ) (κ : Sphere 2 ≃ₘ⟮SphereModel,SphereModel⟯ Sphere 2),
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source ∧ |a| ≤ 4 ∧
             (∀ q : Sphere 2, R (q,0) = T.boundarySphere b q) ∧
             (∀ q : Sphere 2, R (q,1) = nk.map (κ q,a)) ∧
@@ -156,7 +156,7 @@ theorem exists_cut_neck_standard_or_stopped_tolerance :
             frontier (W ∪ R '' (univ ×ˢ Icc (0 : ℝ) 1)) =
               range (fun q : Sphere 2 => nk.map (q,a)) ∪
                 ⋃ c : {c : T.Boundary // c ≠ b}, range (T.boundarySphere c.val) ∧
-            ¬ Nonempty (SpatialNeck g eps (nk.map (nk.center,a)))) := by
+            ¬ Nonempty (Geometry.Neck.SpatialNeck g eps (nk.map (nk.center,a)))) := by
   obtain ⟨eta,heta,hpath⟩ := TubeSystem.exists_cut_neck_cylinder_stop_or_return_tolerance.{u}
   refine ⟨eta,heta,?_⟩
   intro eps heps M N T C g point neck hmap b W

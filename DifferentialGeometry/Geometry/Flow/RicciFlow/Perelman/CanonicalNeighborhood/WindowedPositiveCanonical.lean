@@ -32,8 +32,8 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_positive_component
     ∃ C : ℝ, 1 ≤ C ∧ ∃ delta0 : ℝ, 0 < delta0 ∧
       ∀ eps : ℝ, 0 < eps → eps < 1 →
         ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-          {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+          {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
           {delta kappa eta : ℝ} {x : M} {t : ℝ}
           (W : WindowedModelWitness delta kappa S x t), delta ≤ delta0 →
           IsSolutionOn S → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
@@ -63,7 +63,7 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_positive_component
     (lt_min (inv_pos.mpr hE) (lt_min (sq_pos_of_pos (inv_pos.mpr (by positivity)))
       (div_pos hc (by positivity)))), ?_⟩
   intro eps heps heps1 M _ _ _ _ _ D S delta kappa eta x t W hdelta hS hregular K0 hpositive
-  let _ : IsManifold ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
+  let _ : IsManifold Topology.Manifold.ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : ConnectedSpace W.model.M := W.model_ancient.connected
   obtain ⟨whole, data, sec, hpos⟩ := hpositive
   have hbase : W.model.S.scalar 0 W.model.basepoint = 1 := W.model_scalar_base

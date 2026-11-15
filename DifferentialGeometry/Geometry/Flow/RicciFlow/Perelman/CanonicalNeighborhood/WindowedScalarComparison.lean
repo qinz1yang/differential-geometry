@@ -29,17 +29,17 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
 
 private theorem _root_.DifferentialGeometry.Geometry.Curvature.abs_ricciTensor_le_of_rmNormSq_le
     {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-    [IsManifold ThreeSpaceModel ∞ N] [T2Space N]
-    (g : SmoothRiemannianMetric ThreeSpaceModel N) (z : N) {K : ℝ} (hK : 0 ≤ K)
+    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N] [T2Space N]
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N) (z : N) {K : ℝ} (hK : 0 ≤ K)
     (hrm : normSq0S g z 4 (metricRm04At g z) ≤ K ^ 2)
-    (v w : TangentSpace ThreeSpaceModel z) :
+    (v w : TangentSpace Topology.Manifold.ThreeSpaceModel z) :
     |ricciTensor g z v w| ≤ (3 * K) * Real.sqrt (g.inner z v v) * Real.sqrt (g.inner z w w) := by
-  have hKr (a b c : TangentSpace ThreeSpaceModel z) :
+  have hKr (a b c : TangentSpace Topology.Manifold.ThreeSpaceModel z) :
       Real.sqrt (g.inner z (riemannOp (cov := leviCivitaConnection g) (hcov := leviCivitaConnection_contMDiffCovariantDerivative g) z a b c)
         (riemannOp (cov := leviCivitaConnection g) (hcov := leviCivitaConnection_contMDiffCovariantDerivative g) z a b c)) ≤
         K * Real.sqrt (g.inner z a a) * Real.sqrt (g.inner z b b) * Real.sqrt (g.inner z c c) := by
@@ -69,7 +69,7 @@ theorem WindowedModelWitness.scalar_sub_le_of_model_curvature_bound
     (riemannianClosedBallOf_mono (h 0) W.model.basepoint (by linarith) hy)
   let y' : sourceOpen F := ⟨y, hysrc⟩
   let : SigmaCompactSpace (sourceOpen F) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel (sourceOpen F).isOpen)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel (sourceOpen F).isOpen)
   have hcomplete : RiemannianMetricComplete (h 0) := by
     refine ⟨?_⟩
     exact MetricComplete.complete (W.model.atTime 0)
@@ -86,10 +86,10 @@ theorem WindowedModelWitness.scalar_sub_le_of_model_curvature_bound
     hs (a := 2) (by omega) horder
   have hmodelnorm : normSq0S (witnessModelMetric F h s) y' 4
       (metricRm04At (witnessModelMetric F h s) y') ≤ K ^ 2 := by
-    rw [witnessModelMetric, rmNormSq_restrictOpen (h s) (sourceOpen F) y']
+    rw [witnessModelMetric, Geometry.Neck.rmNormSq_restrictOpen (h s) (sourceOpen F) y']
     exact hrm
   have hric := abs_ricciTensor_le_of_rmNormSq_le (witnessModelMetric F h s) y' hK hmodelnorm
-  have hmain := abs_metricScalarAt_sub_le_of_jetBounds (I := ThreeSpaceModel)
+  have hmain := abs_metricScalarAt_sub_le_of_jetBounds (I := Topology.Manifold.ThreeSpaceModel)
     (witnessModelMetric F h s) (witnessPullbackMetric F ghat s) hEq hJet1 hJet2
     (show y' ∈ Subtype.val ⁻¹' riemannianClosedBallOf (h 0) W.model.basepoint (modelRadius delta)
       from hy) hric

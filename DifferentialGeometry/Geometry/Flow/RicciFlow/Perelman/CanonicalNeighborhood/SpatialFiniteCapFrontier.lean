@@ -17,12 +17,12 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Neck
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
   {eps epsc t : ℝ} {y : M} {U : Set M}
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.exists_cap_move_on_finite_spatial_neck_frontier_of_sphere_subset
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {ι : Type*} (alive : Finset ι) (point : ι → M)
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {ι : Type*} (alive : Finset ι) (point : ι → M)
     (neck : ∀ i, SpatialNeck g eps (point i)) (level : ι → ℝ)
     (hlevel : ∀ i ∈ alive, |level i| ≤ 4)
     (hdisjoint : (alive : Set ι).Pairwise (fun i j =>
@@ -76,7 +76,7 @@ theorem exists_cap_move_on_finite_spatial_neck_frontier
     (hy : (neck i).map (q, level i) = y)
     (cap : LocalCap S epsc y t U)
     (hdepth : ∀ z ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t y) ≤ metricDistance (S.base.metric t) y z)
+      10000 / Real.sqrt (S.scalar t y) ≤ Geometry.Metric.metricDistance (S.base.metric t) y z)
     {W : Set M} (hcompact : IsCompact W) (hW : closure (interior W) = W)
     (hconn : IsPreconnected (interior W))
     (hfront : frontier W = ⋃ j ∈ alive, range (fun z : Sphere 2 => (neck j).map (z, level j))) :

@@ -81,13 +81,13 @@ theorem eventually_stage_ray_necks_of_timeCore
       (∀ᶠ v : Ico (0 : ℝ) rho in
           comap (Subtype.val : Ico (0 : ℝ) rho → ℝ) (𝓝 rho),
         ∀ᶠ n in atTop,
-          ∃ W : SpatialCanonicalWitness (X.obj (σ n)).metric ε C1 C2 (γ n v),
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness (X.obj (σ n)).metric ε C1 C2 (γ n v),
             W.capTubeHasNeckChart ε ∧
-              ∃ neck : SpatialLocalNeck (X.obj (σ n)).metric ε (γ n v) W.domain.carrier,
-                W.alternative = SpatialCanonicalAlternative.neck neck) ∧
+              ∃ neck : Geometry.Neck.SpatialLocalNeck (X.obj (σ n)).metric ε (γ n v) W.domain.carrier,
+                W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck neck) ∧
       ∀ᶠ v : Ico (0 : ℝ) rho in
           comap (Subtype.val : Ico (0 : ℝ) rho → ℝ) (𝓝 rho),
-        Nonempty (SpatialNeck Pl.metric (1 / 4000000) (ray v)) := by
+        Nonempty (Geometry.Neck.SpatialNeck Pl.metric (1 / 4000000) (ray v)) := by
   intro stage metric X σ hσ Pl maps M hcanonical hcompact ell γ hell
     hstart hmin hsegment hhigh ray hconv hscalar hblow
   obtain ⟨Kb, Tb, _hKb, _hTb, hcan⟩ := hcore Awork hA
@@ -103,10 +103,10 @@ theorem eventually_stage_ray_necks_of_timeCore
   have hsource : ∀ᶠ v : Ico (0 : ℝ) rho in
       comap (Subtype.val : Ico (0 : ℝ) rho → ℝ) (𝓝 rho),
       ∀ᶠ n in atTop,
-        ∃ W : SpatialCanonicalWitness (X.obj (σ n)).metric ε C1 C2 (γ n v),
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness (X.obj (σ n)).metric ε C1 C2 (γ n v),
           W.capTubeHasNeckChart ε ∧
-            ∃ neck : SpatialLocalNeck (X.obj (σ n)).metric ε (γ n v) W.domain.carrier,
-              W.alternative = SpatialCanonicalAlternative.neck neck := by
+            ∃ neck : Geometry.Neck.SpatialLocalNeck (X.obj (σ n)).metric ε (γ n v) W.domain.carrier,
+              W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck neck := by
     have hvpos : ∀ᶠ v : Ico (0 : ℝ) rho in
         comap (Subtype.val : Ico (0 : ℝ) rho → ℝ) (𝓝 rho), 0 < (v : ℝ) :=
       (tendsto_comap : Tendsto (Subtype.val : Ico (0 : ℝ) rho → ℝ) _ (𝓝 rho)).eventually
@@ -154,10 +154,10 @@ theorem eventually_stage_ray_necks_of_timeCore
     exact ⟨W, hchartW, neck, hneck⟩
   refine ⟨hsource, ?_⟩
   let alpha : ℝ := 1 / 4000000
-  let tol : ℝ := min (neckModelTolerance (alpha / 26000)) (alpha / 26000 / 64)
+  let tol : ℝ := min (Geometry.Neck.neckModelTolerance (alpha / 26000)) (alpha / 26000 / 64)
   have halpha : 0 < alpha := by norm_num [alpha]
   have halphaSmall : alpha < 1 / 11 := by norm_num [alpha]
-  have htol : 0 < tol := lt_min (neckModelTolerance_pos (by positivity)) (by positivity)
+  have htol : 0 < tol := lt_min (Geometry.Neck.neckModelTolerance_pos (by positivity)) (by positivity)
   have hεtol : ε ≤ tol := by
     have hh : ε ≤ tol / (13000 * 13000) := hε
     exact hh.trans (div_le_self htol.le (by norm_num))

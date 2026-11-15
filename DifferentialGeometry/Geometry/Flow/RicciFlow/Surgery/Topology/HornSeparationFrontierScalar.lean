@@ -259,8 +259,8 @@ theorem exists_strongNeck_threshold_of_horn_point_at_slice_of_frontier_scalar_lt
             Nonempty (StrongNeck D.slab.flow delta N.center.val τ) := by
   obtain ⟨eta1, heta1, hsides⟩ := exists_horn_centralSphere_side_points_of_frontier_scalar_lt.{u}
   have hα : (0 : ℝ) < 1 / 504 := by norm_num
-  have hm := neckModelTolerance_pos hα
-  refine ⟨min eta1 (neckModelTolerance (1 / 504) / 2), lt_min heta1 (by positivity), ?_⟩
+  have hm := Geometry.Neck.neckModelTolerance_pos hα
+  refine ⟨min eta1 (Geometry.Neck.neckModelTolerance (1 / 504) / 2), lt_min heta1 (by positivity), ?_⟩
   intro delta hdelta hdelta1 kappa hkappa rho hrho Phi hPhi
   obtain ⟨A, Q₀, theta, hA, hQ₀, htheta, hthr⟩ :=
     exists_strongNeck_threshold_of_locally_separating_centralSphere.{u}
@@ -289,8 +289,8 @@ theorem exists_strongNeck_threshold_of_horn_point_at_slice_of_frontier_scalar_lt
       (div_pos (mul_pos (by norm_num) hA) hsq)
       (hcpt 2 (by norm_num) (by norm_num)) hbase
   have hεpos : 0 < ε := P.epsilon_pos
-  have hεm : ε ≤ neckModelTolerance (1 / 504) / 2 := hε.trans (min_le_right _ _)
-  have hkm : ⌈(neckModelTolerance (1 / 504) / 2)⁻¹⌉₊ ≤ k :=
+  have hεm : ε ≤ Geometry.Neck.neckModelTolerance (1 / 504) / 2 := hε.trans (min_le_right _ _)
+  have hkm : ⌈(Geometry.Neck.neckModelTolerance (1 / 504) / 2)⁻¹⌉₊ ≤ k :=
     (Nat.ceil_mono (inv_anti₀ hεpos hεm)).trans ((Nat.ceil_le_floor_add_one _).trans hk)
   have hneck := D.terminal.eventually_exists_spatialNeck_of_normalizedNeck N hα (by norm_num)
     (hδ.trans hεm) hkm

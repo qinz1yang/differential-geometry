@@ -30,7 +30,7 @@ theorem exists_collarWitness_of_standardClose {ε : ℝ} (hε : 0 < ε) (hε' : 
       ε₀ ≤ εcap → Rcap ≤ D → mcap ≤ m →
       ∀ C1 C2 : ℝ, Cs ≤ C1 → Cs ≤ C2 →
       ∀ x : standardCapWindow D, ‖x.val‖ ≤ StandardCap.transitionEnd + 10 →
-      ∃ W : SpatialCanonicalWitness E.outputMetric ε C1 C2 (S.window x),
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness E.outputMetric ε C1 C2 (S.window x),
         W.capTubeHasNeckChart ε := by
   obtain ⟨ε₀', c₀, B, hε₀', hc₀, hB, hjet⟩ :=
     exists_presentedStaticCap_window_curvature_bounds.{u}
@@ -99,8 +99,8 @@ theorem exists_collarWitness_of_standardClose {ε : ℝ} (hε : 0 < ε) (hε' : 
     rw [localPullMetric_inner, scaleMetric_inner]
     exact S'.window_inner y v w
   obtain ⟨hRout, hjout⟩ := hjet S' hεjet h4m z (show ‖z.val‖ < Dw by linarith)
-  have hgradOut : ∀ w : TangentSpace ThreeSpaceModel (S'.window z),
-      |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt E.outputMetric) (S'.window z) w)| ≤
+  have hgradOut : ∀ w : TangentSpace Topology.Manifold.ThreeSpaceModel (S'.window z),
+      |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt E.outputMetric) (S'.window z) w)| ≤
         C2 * metricScalarAt E.outputMetric (S'.window z) *
           Real.sqrt (metricScalarAt E.outputMetric (S'.window z)) *
           Real.sqrt (E.outputMetric.inner (S'.window z) w w) := by
@@ -116,12 +116,12 @@ theorem exists_collarWitness_of_standardClose {ε : ℝ} (hε : 0 < ε) (hε' : 
       (mul_le_mul_of_nonneg_right hCgC2 hR0) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _)
   have hgradG := abs_mfderiv_metricScalarAt_localPullMetric_scaleMetric_le E.outputMetric
     S'.window S'.window_isLocalDiffeomorph hq z hgradOut
-  have key : ∃ W : SpatialCanonicalWitness (localPullMetric (scaleMetric S'.neck.scale hq
+  have key : ∃ W : Geometry.Neck.SpatialCanonicalWitness (localPullMetric (scaleMetric S'.neck.scale hq
       E.outputMetric) S'.window S'.window_isLocalDiffeomorph) ε Cw C2 z,
       W.capTubeHasNeckChart ε ∧ 2 * W.radius < L := by
     rw [← hg]
-    have hgradG' : ∀ v : TangentSpace ThreeSpaceModel z,
-        |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt S'.witness.windowMetric) z v)| ≤
+    have hgradG' : ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel z,
+        |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt S'.witness.windowMetric) z v)| ≤
           C2 * metricScalarAt S'.witness.windowMetric z *
             Real.sqrt (metricScalarAt S'.witness.windowMetric z) *
             Real.sqrt (S'.witness.windowMetric.inner z v v) := by
@@ -158,7 +158,7 @@ theorem exists_collarWitness_of_standardClose {ε : ℝ} (hε : 0 < ε) (hε' : 
   rw [← hzS, ← hscale]
   exact ⟨((W.pushforwardOfInjectiveULift S'.window_isLocalDiffeomorph hinj hWr hcpt).scaleMetric
       S'.neck.scale⁻¹ (inv_pos.mpr hq)).enlargeConstants hC1' le_rfl,
-    (SpatialCanonicalWitness.capTubeHasNeckChart.scaleMetric S'.neck.scale⁻¹ (inv_pos.mpr hq)
+    (Geometry.Neck.SpatialCanonicalWitness.capTubeHasNeckChart.scaleMetric S'.neck.scale⁻¹ (inv_pos.mpr hq)
       (hW.pushforwardOfInjectiveULift S'.window_isLocalDiffeomorph hinj hWr hcpt)).enlarge_constants
       hC1' le_rfl⟩
 
@@ -190,7 +190,7 @@ theorem capCollarCs_spec {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
       ε₀ ≤ εcap → Rcap ≤ D → mcap ≤ m →
       ∀ C1 C2 : ℝ, capCollarCs.{u} ε ≤ C1 → capCollarCs.{u} ε ≤ C2 →
       ∀ x : standardCapWindow D, ‖x.val‖ ≤ StandardCap.transitionEnd + 10 →
-      ∃ W : SpatialCanonicalWitness E.outputMetric ε C1 C2 (S.window x),
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness E.outputMetric ε C1 C2 (S.window x),
         W.capTubeHasNeckChart ε := by
   unfold capCollarCs
   rw [dite_eq_left ⟨hε, hε'⟩]
@@ -206,7 +206,7 @@ theorem capCollar_of_record {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
       ∀ C1 C2 : ℝ, capCollarCs.{u} ε ≤ C1 → capCollarCs.{u} ε ≤ C2 →
       ∀ (b : (H.event i).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
         ‖x.val‖ ≤ StandardCap.transitionEnd + 10 →
-        ∃ W : SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2 ((R.static b).window x),
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2 ((R.static b).window x),
           W.capTubeHasNeckChart ε := by
   obtain ⟨Rcap, mcap, εcap, hCs, hεcap, hR, hev⟩ := capCollarCs_spec.{u} hε hε'
   exact ⟨Rcap, mcap, εcap, hCs, hεcap, hR,

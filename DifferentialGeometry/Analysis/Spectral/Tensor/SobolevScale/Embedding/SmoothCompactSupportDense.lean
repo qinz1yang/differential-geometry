@@ -72,7 +72,7 @@ theorem ccToHsLin_repr
 
 theorem ccToHs_eigen
     (g : SmoothRiemannianMetric I M) (s : ℕ) {σ : ℝ} (hσ : 0 ≤ σ)
-    (i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    (i : Parabolic.TensorSpectral.TensorEigenIdx
       (I := I) (M := M) g 0 s) :
     ccTensorToHs (I := I) (M := M) g s σ
         (eigenvectorSmooth (I := I) (M := M) g 0 s i) =

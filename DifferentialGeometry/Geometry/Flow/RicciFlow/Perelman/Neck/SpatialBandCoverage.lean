@@ -16,10 +16,10 @@ open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.nonempty_at_of_mem_image_central_band
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps alpha : ℝ} {p : M}
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps alpha : ℝ} {p : M}
     (nk : SpatialNeck g eps p) (hsmall : alpha < 1 / 11)
     (hreserve : 13000 * eps ≤ alpha) {x : M}
     (hx : x ∈ nk.map '' (univ ×ˢ Icc (-4 : ℝ) 4)) :
@@ -31,7 +31,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.nonempty_at_of_mem
   exact ⟨hxt.symm ▸ out⟩
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.nonempty_spatial_neck_of_subset_iUnion_central_bands
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps alpha : ℝ} {ι : Type*}
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps alpha : ℝ} {ι : Type*}
     (hsmall : alpha < 1 / 11) (hreserve : 13000 * eps ≤ alpha)
     (A : ι → Set M) (point : ι → M) (nk : ∀ i, SpatialNeck g eps (point i))
     (hcover : ∀ i, A i ⊆ (nk i).map '' (univ ×ˢ Icc (-4 : ℝ) 4))

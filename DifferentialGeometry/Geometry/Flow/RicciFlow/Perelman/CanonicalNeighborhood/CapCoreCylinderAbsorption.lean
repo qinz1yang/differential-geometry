@@ -82,7 +82,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 theorem CapCore.subset_or_nonempty_union_cylinder_of_frontier
     {K : Set M} (cap : CapCore K)
-    (A : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)
+    (A : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞)
     (hA : univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source)
     (hfront : frontier K = range (fun q : Sphere 2 => A (q,1))) :
     A '' (univ ×ˢ Icc (0 : ℝ) 1) ⊆ K ∨
@@ -198,7 +198,7 @@ theorem CapCore.subset_or_nonempty_union_cylinder_of_frontier
       have hh := congrArg Prod.snd (A.injOn (hA ⟨mem_univ _,⟨zero_le_one, le_rfl⟩⟩)
         (hA ⟨mem_univ _,⟨sub_nonneg.mpr ht.2, sub_le_self _ ht.1⟩⟩) he)
       exact sub_eq_self.mp hh.symm
-    have hc := DifferentialGeometry.Topology.ThreeManifold.CapCore.nonempty_union_cylinder cap B hBs hfrontB hside
+    have hc := CapCore.nonempty_union_cylinder cap B hBs hfrontB hside
     rw [hBi] at hc
     refine ⟨hc, ?_, ?_⟩
     · simpa only [hT0] using hinter

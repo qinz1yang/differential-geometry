@@ -23,10 +23,10 @@ open Perelman.CanonicalNeighborhood.FiniteHorn
 section Recovery
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric ThreeSpaceModel M}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
   {x : M}
 
-theorem hasMargins_mono {eps C1 C2 m m' : ℝ} {W : SpatialCanonicalWitness g eps C1 C2 x}
+theorem hasMargins_mono {eps C1 C2 m m' : ℝ} {W : Geometry.Neck.SpatialCanonicalWitness g eps C1 C2 x}
     (h : W.HasMargins m') (hm : m ≤ m') : W.HasMargins m := by
   obtain ⟨hshape, hrad, hin, hout, hdeep⟩ := h
   have hsq : 0 < Real.sqrt (metricScalarAt g x) := Real.sqrt_pos.mpr W.Q_pos
@@ -40,9 +40,9 @@ theorem hasMargins_mono {eps C1 C2 m m' : ℝ} {W : SpatialCanonicalWitness g ep
 
 theorem fineMargin_of_recovery {ηrec ηbad C1r C2r C1 C2 m m' : ℝ} (hη : ηrec ≤ ηbad)
     (hsmall : ηbad < 1 / 11) (hC1 : C1r ≤ C1) (hC2 : C2r ≤ C2) (hm : m ≤ m')
-    {W : SpatialCanonicalWitness g ηrec C1r C2r x} (hc : W.capTubeHasNeckChart ηrec)
+    {W : Geometry.Neck.SpatialCanonicalWitness g ηrec C1r C2r x} (hc : W.capTubeHasNeckChart ηrec)
     (hW : W.HasMargins m') :
-    ∃ W' : SpatialCanonicalWitness g ηbad C1 C2 x,
+    ∃ W' : Geometry.Neck.SpatialCanonicalWitness g ηbad C1 C2 x,
       W'.capTubeHasNeckChart ηbad ∧ W'.HasMargins m :=
   ⟨(W.monoEps hη hsmall).enlargeConstants hC1 hC2,
     (hc.mono_eps hη hsmall hη hsmall).enlarge_constants hC1 hC2,
@@ -56,11 +56,11 @@ variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a
   {p : P.Carrier} {q : Q.Carrier} {ηfine ηout C1 C2 m : ℝ} {k : ℕ}
 
 theorem frequently_not_fineMargin (D : E.BufferedFootprintData p q ηout C1 C2 m k)
-    (hle : ηfine ≤ neckModelTolerance (ηout / 2)) {C1out C2out : ℝ} (h1 : 2 * C1 ≤ C1out)
+    (hle : ηfine ≤ Geometry.Neck.neckModelTolerance (ηout / 2)) {C1out C2out : ℝ} (h1 : 2 * C1 ≤ C1out)
     (h2 : 1000 * C2 ≤ C2out)
-    (hnot : ¬ ∃ W : SpatialCanonicalWitness E.outputMetric ηout C1out C2out q,
+    (hnot : ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness E.outputMetric ηout C1out C2out q,
       W.capTubeHasNeckChart ηout) :
-    ∃ᶠ n in atTop, ¬ ∃ W : SpatialCanonicalWitness (E.incoming.flow.base.metric (D.v n)) ηfine
+    ∃ᶠ n in atTop, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (E.incoming.flow.base.metric (D.v n)) ηfine
       C1 C2 p, W.capTubeHasNeckChart ηfine ∧ W.HasMargins m := by
   intro h
   exact hnot (spatialWitness_of_bufferedTransfer
@@ -84,9 +84,9 @@ variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
 
 theorem stage_class_localizedBad (R : GeometricCutoffRecord H i p)
     {ηfine ηout C1 C2 m C1out C2out : ℝ} {k : ℕ} {Ctime : ℝ≥0}
-    (h1 : 2 * C1 ≤ C1out) (h2 : 1000 * C2 ≤ C2out) (hle : ηfine ≤ neckModelTolerance (ηout / 2))
+    (h1 : 2 * C1 ≤ C1out) (h2 : 1000 * C2 ≤ C2out) (hle : ηfine ≤ Geometry.Neck.neckModelTolerance (ηout / 2))
     (hcapW : ∀ (b : (H.event i).RetainedBoundaryIndex) (x : Topology.Manifold.ThreeBall),
-      ∃ W : SpatialCanonicalWitness (H.event i).outputMetric ηout C1out C2out
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.event i).outputMetric ηout C1out C2out
         ((R.static b).inclusion ((R.static b).witness.cap x)), W.capTubeHasNeckChart ηout)
     {y : (H.stageAt (H.stageTime i.succ)).Carrier}
     (seed : ∀ t : Icc (0 : ℝ) H.horizon, (H.stageAt t).Carrier) {L : ℝ} {D0 : ℝ≥0∞}
@@ -100,7 +100,7 @@ theorem stage_class_localizedBad (R : GeometricCutoffRecord H i p)
               (H.stageMetric (H.activeStage (H.stageTime i.succ)) (H.stageTime i.succ)) y))))
     (hsel : ¬ H.HasSpatialCanonicalTimeControl ηout C1out C2out Ctime (H.stageTime i.succ) y) :
     LeftLocalizedBadAt (fun t : Icc (0 : ℝ) H.horizon => (t : ℝ))
-      (fun t z => ¬ ∃ W : SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ηfine C1 C2 z,
+      (fun t z => ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ηfine C1 C2 z,
         W.capTubeHasNeckChart ηfine ∧ W.HasMargins m)
       (fun t z => metricScalarAt (H.stageMetric (H.activeStage t) t) z)
       (fun t z => riemannianEDistOf (H.stageMetric (H.activeStage t) t) (seed t) z)
@@ -118,7 +118,7 @@ theorem stage_class_localizedBad (R : GeometricCutoffRecord H i p)
   rcases R.postCover q with ⟨b, x, hbx⟩ | ⟨p', hcross⟩
   · exact (R.false_of_stage_cap hcapW b x (hq.trans (heq_of_eq hbx)) hsel).elim
   obtain ⟨D, hD⟩ := hfoot p' q hq hcross
-  have hnot : ¬ ∃ W : SpatialCanonicalWitness (H.event i).outputMetric ηout C1out C2out q,
+  have hnot : ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.event i).outputMetric ηout C1out C2out q,
       W.capTubeHasNeckChart ηout := fun hW =>
     hsel ((ObservedHistory.hasSpatialCanonicalTimeControl_iff_of_boundary
       (Or.inl (H.boundary_of_stageTime i.succ))).mpr

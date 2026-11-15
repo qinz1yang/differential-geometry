@@ -46,7 +46,7 @@ theorem end_cone_exclusion_of_pos_depth_scale_lower_bounds {kappa : ℝ} (hkappa
       (∀ i t, t ∈ Icc (-depth i) 0 → ∀ x,
         2 ≤ (X.term i).S.scalar t x → OrientedWitness (X.term i).S (orientation i) eps kappa x t) →
       ∀ f : ℕ → ℕ,
-      ∀ L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel,
+      ∀ L : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel,
       ∀ maps : PointedRiemannianConvergenceMaps (X.atTime 0) L f,
       ∀ conv : MetricConvergenceData maps,
       (∀ i, conv.domain i = CanonicalMetricCompactness.canonicalSourceData maps i) →
@@ -110,7 +110,7 @@ theorem finite_ray_exclusion_of_pos_depth_scale_lower_bounds {kappa : ℝ} (hkap
       (∀ i t, t ∈ Icc (-depth i) 0 → ∀ x,
         2 ≤ (X.term i).S.scalar t x → OrientedWitness (X.term i).S (orientation i) eps kappa x t) →
       ∀ f : ℕ → ℕ,
-      ∀ L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel,
+      ∀ L : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel,
       ∀ maps : PointedRiemannianConvergenceMaps (X.atTime 0) L f,
       ∀ conv : MetricConvergenceData maps,
       (∀ i, conv.domain i = CanonicalMetricCompactness.canonicalSourceData maps i) →
@@ -120,7 +120,7 @@ theorem finite_ray_exclusion_of_pos_depth_scale_lower_bounds {kappa : ℝ} (hkap
       let _ : MetricSpace L.M := EMetricSpace.toMetricSpace
         (fun x y => riemannianEDistOf_ne_top L.metric x y)
       ∀ b alpha : ℝ, 0 < b → 0 < alpha → alpha < 1 / 2000000 →
-      (∀ (x : L.M) (v w : TangentSpace ThreeSpaceModel x),
+      (∀ (x : L.M) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
         0 ≤ metricRm04StandardAt L.metric x v w w v) →
       ∀ g : C(Ico 0 b, L.M), Isometry g →
       Tendsto (fun t => metricScalarAt L.metric (g t))
@@ -129,7 +129,7 @@ theorem finite_ray_exclusion_of_pos_depth_scale_lower_bounds {kappa : ℝ} (hkap
       Tendsto (fun t => (g t : UniformSpace.Completion L.M))
         (comap (Subtype.val : Ico 0 b → ℝ) (𝓝 b)) (𝓝 q) →
       (∀ᶠ t : Ico 0 b in comap (Subtype.val : Ico 0 b → ℝ) (𝓝 b),
-        Nonempty (SpatialNeck L.metric alpha (g t))) → False := by
+        Nonempty (Geometry.Neck.SpatialNeck L.metric alpha (g t))) → False := by
   obtain ⟨epsStar, hepsStar, hexclude⟩ :=
     end_cone_exclusion_of_pos_depth_scale_lower_bounds.{u} hkappa
   refine ⟨epsStar, hepsStar, ?_⟩
@@ -194,7 +194,7 @@ theorem finite_ray_exclusion_of_minimizing_segment_convergence {kappa : ℝ} (hk
       (∀ i t, t ∈ Icc (-depth i) 0 → ∀ x,
         2 ≤ (X.term i).S.scalar t x → OrientedWitness (X.term i).S (orientation i) eps kappa x t) →
       ∀ f : ℕ → ℕ,
-      ∀ L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel,
+      ∀ L : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel,
       ∀ maps : PointedRiemannianConvergenceMaps (X.atTime 0) L f,
       ∀ conv : MetricConvergenceData maps,
       (∀ i, conv.domain i = CanonicalMetricCompactness.canonicalSourceData maps i) →
@@ -212,7 +212,7 @@ theorem finite_ray_exclusion_of_minimizing_segment_convergence {kappa : ℝ} (hk
       (∀ n, ∀ s ∈ Icc 0 (ell n), ∀ t ∈ Icc 0 (ell n),
         riemannianEDistOf ((X.term (f n)).S.base.metric 0) (gamma n s) (gamma n t) =
           ENNReal.ofReal |s - t|) →
-      (∀ (x : L.M) (v w : TangentSpace ThreeSpaceModel x),
+      (∀ (x : L.M) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
         0 ≤ metricRm04StandardAt L.metric x v w w v) →
       ∀ g : C(Ico 0 b, L.M), Isometry g →
       (∀ t : Ico 0 b,

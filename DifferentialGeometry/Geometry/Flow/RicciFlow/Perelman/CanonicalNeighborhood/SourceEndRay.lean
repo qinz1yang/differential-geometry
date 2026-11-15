@@ -30,7 +30,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 variable {W : Type v} [MetricSpace W]
 
 theorem exists_endRay_subseq_of_source_scalar_convergence
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} Topology.Manifold.ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -51,7 +51,7 @@ theorem exists_endRay_subseq_of_source_scalar_convergence
               (∀ s ∈ Ico 0 ell, Tendsto
                 (fun i => (X.term i).S.scalar 0 (y i s) - f (beta i s)) atTop (𝓝 0)) →
               (∀ s ∈ Ico 0 ell, Tendsto
-                (fun i => metricDistance ((X.term i).S.base.metric 0) (y i s) (points i))
+                (fun i => Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (y i s) (points i))
                 atTop (𝓝 (ell - s))) →
               ∃ (phi : ℕ → ℕ) (E : UniformSpace.Completion W) (a : Geometry.EndRay E),
                 StrictMono phi ∧ a.length = ell ∧
@@ -63,7 +63,7 @@ theorem exists_endRay_subseq_of_source_scalar_convergence
   obtain ⟨epsStar, hepsStar, hlower⟩ := exists_scalar_mul_sq_distance_limit_lower_bound hmod
   exact ⟨epsStar, hepsStar, fun eps heps hsmall sigma hsigma Phi hPhi X ell hell y points beta
       hcompact hLip hpair f hf hhigh hcurv hscalar hdistance =>
-    exists_endRay_subseq_of_eventually_lipschitzOnWith hell beta hcompact hLip hpair f hf
+    Geometry.Neck.exists_endRay_subseq_of_eventually_lipschitzOnWith hell beta hcompact hLip hpair f hf
       (fun phi hphi s hs w hw =>
         hlower eps heps hsmall sigma hsigma Phi hPhi (X.reindex phi hphi)
           (fun i => y (phi i) s) (fun i => points (phi i))

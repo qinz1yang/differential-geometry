@@ -41,9 +41,9 @@ private theorem side_le_of_scaled_separation {Q s a b c : ℝ} (hQ : 0 < Q)
   have hh := mul_le_mul_of_nonneg_left hmin (mul_nonneg (by norm_num : 0 ≤ (2 : ℝ)) hs)
   linarith only [hh, hgap]
 
-variable {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+variable {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
   [SigmaCompactSpace M]
-  (g : SmoothRiemannianMetric ThreeSpaceModel M)
+  (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
   (hmetric : ∀ x y : M, edist x y = riemannianEDistOf g x y)
   (hsec : HasNonnegativeSectionalCurvature g)
   {q : UniformSpace.Completion M} (hq : q ∉ range (fun x : M => (x : UniformSpace.Completion M)))
@@ -189,8 +189,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Toponogov
 
 theorem totallyBounded_limiting_directions_of_convergent_neck_separators
-    {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-    [SigmaCompactSpace M] (g : SmoothRiemannianMetric ThreeSpaceModel M)
+    {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    [SigmaCompactSpace M] (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
     (hmetric : ∀ x y : M, edist x y = riemannianEDistOf g x y)
     (hsec : HasNonnegativeSectionalCurvature g)
     {q : UniformSpace.Completion M} (hq : q ∉ range (fun x : M => (x : UniformSpace.Completion M)))

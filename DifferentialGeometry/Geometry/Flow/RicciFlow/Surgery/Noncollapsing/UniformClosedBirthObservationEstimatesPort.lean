@@ -45,7 +45,7 @@ theorem exists_uniform_closed_birth_observation_estimate :
         K.toHistory.activeStage t ≠ 0 →
         ∀ y : (K.toHistory.stageAt t).Carrier,
           Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-          ∃ W : SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
             ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε := by
   obtain ⟨εa, hεa, analytic⟩ := exists_uniform_observation_estimates.{u}
   obtain ⟨εb, hεb, birth⟩ :=

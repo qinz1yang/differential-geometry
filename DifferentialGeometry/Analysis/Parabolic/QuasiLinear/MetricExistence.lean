@@ -67,10 +67,10 @@ theorem Analysis.Parabolic.QuasiLinear.quasilinear_metric_short_time_existence_o
         (hgforce : ‖gforce‖ ≤ 1 / (16 * ((C₁ : ℝ) + 1)))
         (htrace : timeH1.trace0 _ T u = 0),
       ∃ (d₂F : ℝ), 0 < d₂F ∧ d₂F ≤ T ∧
-        ∃ (f : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ),
+        ∃ (f : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ),
           (∀ i, ContDiff ℝ ∞ (f i)) ∧
           (∀ (j : ℕ) (τ : ℝ), 0 ≤ τ →
-            ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+            ∃ B : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
               ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) d₂F,
                 tensorSobolevWeight (I := I) (M := M) i τ *
                     (iteratedDeriv j (f i) t) ^ 2 ≤ B i) ∧
@@ -80,7 +80,7 @@ theorem Analysis.Parabolic.QuasiLinear.quasilinear_metric_short_time_existence_o
                 (tensorHsToL2 (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                   (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
                   (Nat.cast_nonneg a) (timeH1.toFun u t)) i =
-              perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) (f i) t) ∧
+              perModeConvolution (Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) (f i) t) ∧
           ∃ (R₀ : ℝ), 0 < R₀ ∧
             (∃ d₂ : ℝ, 0 < d₂ ∧ d₂ ≤ T ∧
               ∀ t ∈ Set.Icc (0 : ℝ) d₂, ∀ S : SmoothCcTensor g₀ 0 2,
@@ -120,10 +120,10 @@ theorem Analysis.Parabolic.QuasiLinear.quasilinear_metric_short_time_existence_o
       g₀ a Nfun hLipN C₁ C₂ D (norm_nonneg _) le_rfl H2 hT_pos hT_le₀
   have hForce2 :
       ∃ (d₂F : ℝ), 0 < d₂F ∧ d₂F ≤ T ∧
-        ∃ (f : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ),
+        ∃ (f : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ),
           (∀ i, ContDiff ℝ ∞ (f i)) ∧
           (∀ (j : ℕ) (τ : ℝ), 0 ≤ τ →
-            ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
+            ∃ B : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
               ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) d₂F,
                 tensorSobolevWeight (I := I) (M := M) i τ *
                     (iteratedDeriv j (f i) t) ^ 2 ≤ B i) ∧
@@ -133,7 +133,7 @@ theorem Analysis.Parabolic.QuasiLinear.quasilinear_metric_short_time_existence_o
                 (tensorHsToL2 (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                   (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
                   (Nat.cast_nonneg a) (timeH1.toFun u t)) i =
-              perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) (f i) t) ∧
+              perModeConvolution (Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) (f i) t) ∧
           ∃ (R₀ : ℝ), 0 < R₀ ∧
             (∃ d₂ : ℝ, 0 < d₂ ∧ d₂ ≤ T ∧
               ∀ t ∈ Set.Icc (0 : ℝ) d₂, ∀ S : SmoothCcTensor g₀ 0 2,

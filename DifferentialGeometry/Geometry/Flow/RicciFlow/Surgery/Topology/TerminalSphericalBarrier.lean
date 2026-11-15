@@ -49,8 +49,8 @@ theorem TerminalLimitMetric.eventually_spatialNeck_of_incoming_spatialNecks_of_s
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x)
     {eps δ : ℝ} (hδ : 0 < δ) (hδsmall : δ < 1 / 11) (hepsδ : eps < δ)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹)
-    (neck : ∀ n, SpatialNeck (G.flow.base.metric (τ n)) eps x.val) :
-    ∀ᶠ n in atTop, ∃ nk : SpatialNeck L.metric δ x,
+    (neck : ∀ n, Geometry.Neck.SpatialNeck (G.flow.base.metric (τ n)) eps x.val) :
+    ∀ᶠ n in atTop, ∃ nk : Geometry.Neck.SpatialNeck L.metric δ x,
       nk.center = (neck n).center ∧
         ∀ z : neckBuffer δ, (nk.map z.val).val = (neck n).map z.val := by
   have hk : ⌈δ⁻¹⌉₊ ≤ ⌈eps⁻¹⌉₊ :=
@@ -61,7 +61,7 @@ theorem TerminalLimitMetric.eventually_spatialNeck_of_incoming_spatialNecks_of_s
   filter_upwards [hevent] with n hn
   obtain ⟨N, hN, hmark, hmap⟩ := hn
   obtain ⟨nk, hnkmark, hnkmap⟩ := N.exists_spatialNeck le_rfl hδsmall le_rfl
-  let nk' : SpatialNeck L.metric δ x := hN ▸ nk
+  let nk' : Geometry.Neck.SpatialNeck L.metric δ x := hN ▸ nk
   have hcenter : nk'.center = (neck n).center := by
     cases hN
     exact hnkmark.trans hmark
@@ -77,7 +77,7 @@ theorem TerminalLimitMetric.eventually_spatialNeck_of_incoming_strongNecks
     {eps δ : ℝ} (hδ : 0 < δ) (hδsmall : δ < 1 / 11) (hepsδ : eps < δ)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹)
     (neck : ∀ n, StrongNeck G.flow eps x.val (τ n)) :
-    ∀ᶠ n in atTop, ∃ nk : SpatialNeck L.metric δ x,
+    ∀ᶠ n in atTop, ∃ nk : Geometry.Neck.SpatialNeck L.metric δ x,
       nk.center = (neck n).center ∧
         ∀ z : neckBuffer δ, (nk.map z.val).val = (neck n).map z.val := by
   obtain ⟨epsCan, hepsCan, hm⟩ := G.exists_all_point_canonical_neighborhoods
@@ -97,25 +97,25 @@ theorem TerminalLimitMetric.exists_neck_spherical_barrier_of_incoming_spatialNec
       |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ Ctime * G.flow.scalar t y ^ 2)
     (x : G.terminalRegularOpen) {eps δ : ℝ} (hδ : 0 < δ) (hδsmall : δ < 1 / 8646)
     (hepsδ : eps < δ) (hfit : δ⁻¹ + 1 ≤ eps⁻¹)
-    (neck : ∀ n, SpatialNeck (G.flow.base.metric (τ n)) eps x.val)
+    (neck : ∀ n, Geometry.Neck.SpatialNeck (G.flow.base.metric (τ n)) eps x.val)
     (A C2 : ℝ) (hA : 0 < A) (hC2 : 1 ≤ C2)
     (hscale : metricScalarAt L.metric x = 4 * C2 * A) :
-    ∃ (n : ℕ) (nk : SpatialNeck L.metric δ x) (K : CompactDomain G.terminalRegularOpen),
+    ∃ (n : ℕ) (nk : Geometry.Neck.SpatialNeck L.metric δ x) (K : Geometry.Neck.CompactDomain G.terminalRegularOpen),
       (∀ z : neckBuffer δ, (nk.map z.val).val = (neck n).map z.val) ∧
       K.carrier = nk.map '' (univ ×ˢ Icc (-3 : ℝ) 3) ∧ x ∈ interior K.carrier ∧
       frontier K.carrier = range (fun y : Sphere 2 => nk.map (y, -3)) ∪
         range (fun y : Sphere 2 => nk.map (y, 3)) ∧
       Disjoint (range (fun y : Sphere 2 => nk.map (y, -3)))
         (range (fun y : Sphere 2 => nk.map (y, 3))) ∧
-      (∀ t ∈ ({-3, 3} : Set ℝ), IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun y : Sphere 2 => nk.map (y, t))) ∧
+      (∀ t ∈ ({-3, 3} : Set ℝ), IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ (fun y : Sphere 2 => nk.map (y, t))) ∧
       (∀ y ∈ K.carrier, 2 * A < metricScalarAt L.metric y ∧ metricScalarAt L.metric y ≤ 8 * C2 ^ 2 * A) ∧
-      (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Cylinder),
+      (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Geometry.Neck.Cylinder),
         2 * A < metricScalarAt L.metric (nk.map z) ∧ metricScalarAt L.metric (nk.map z) ≤ 8 * C2 ^ 2 * A) ∧
       nk.cylindricalChart.metricCloseOn L.metric δ
         {z : nk.cylindricalChart.domain | z.val.2 ∈ Icc (-101 : ℝ) 101} ∧
       (∀ y t, t ∈ Icc (-101 : ℝ) 101 → (y, t) ∈ nk.cylindricalChart.domain) ∧
-      ∃ (cneg : DifferentialGeometry.Topology.SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun y : Sphere 2 => nk.map (y, -3)))
-        (cpos : DifferentialGeometry.Topology.SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun y : Sphere 2 => nk.map (y, 3))),
+      ∃ (cneg : DifferentialGeometry.Topology.SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel (fun y : Sphere 2 => nk.map (y, -3)))
+        (cpos : DifferentialGeometry.Topology.SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel (fun y : Sphere 2 => nk.map (y, 3))),
         cneg.radius < 1 ∧ cpos.radius < 1 ∧
         (∀ q, cneg.toFun q = nk.map (q.1, -3 - (q.2 : ℝ)) ∧
           (cneg.toFun q ∈ K.carrier ↔ (q.2 : ℝ) ≤ 0)) ∧
@@ -135,22 +135,22 @@ theorem TerminalLimitMetric.exists_neck_spherical_barrier_of_incoming_strongNeck
     (neck : ∀ n, StrongNeck G.flow eps x.val (τ n))
     (A C2 : ℝ) (hA : 0 < A) (hC2 : 1 ≤ C2)
     (hscale : metricScalarAt L.metric x = 4 * C2 * A) :
-    ∃ (n : ℕ) (nk : SpatialNeck L.metric δ x) (K : CompactDomain G.terminalRegularOpen),
+    ∃ (n : ℕ) (nk : Geometry.Neck.SpatialNeck L.metric δ x) (K : Geometry.Neck.CompactDomain G.terminalRegularOpen),
       (∀ z : neckBuffer δ, (nk.map z.val).val = (neck n).map z.val) ∧
       K.carrier = nk.map '' (univ ×ˢ Icc (-3 : ℝ) 3) ∧ x ∈ interior K.carrier ∧
       frontier K.carrier = range (fun y : Sphere 2 => nk.map (y, -3)) ∪
         range (fun y : Sphere 2 => nk.map (y, 3)) ∧
       Disjoint (range (fun y : Sphere 2 => nk.map (y, -3)))
         (range (fun y : Sphere 2 => nk.map (y, 3))) ∧
-      (∀ t ∈ ({-3, 3} : Set ℝ), IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun y : Sphere 2 => nk.map (y, t))) ∧
+      (∀ t ∈ ({-3, 3} : Set ℝ), IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ (fun y : Sphere 2 => nk.map (y, t))) ∧
       (∀ y ∈ K.carrier, 2 * A < metricScalarAt L.metric y ∧ metricScalarAt L.metric y ≤ 8 * C2 ^ 2 * A) ∧
-      (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Cylinder),
+      (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Geometry.Neck.Cylinder),
         2 * A < metricScalarAt L.metric (nk.map z) ∧ metricScalarAt L.metric (nk.map z) ≤ 8 * C2 ^ 2 * A) ∧
       nk.cylindricalChart.metricCloseOn L.metric δ
         {z : nk.cylindricalChart.domain | z.val.2 ∈ Icc (-101 : ℝ) 101} ∧
       (∀ y t, t ∈ Icc (-101 : ℝ) 101 → (y, t) ∈ nk.cylindricalChart.domain) ∧
-      ∃ (cneg : DifferentialGeometry.Topology.SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun y : Sphere 2 => nk.map (y, -3)))
-        (cpos : DifferentialGeometry.Topology.SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun y : Sphere 2 => nk.map (y, 3))),
+      ∃ (cneg : DifferentialGeometry.Topology.SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel (fun y : Sphere 2 => nk.map (y, -3)))
+        (cpos : DifferentialGeometry.Topology.SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel (fun y : Sphere 2 => nk.map (y, 3))),
         cneg.radius < 1 ∧ cpos.radius < 1 ∧
         (∀ q, cneg.toFun q = nk.map (q.1, -3 - (q.2 : ℝ)) ∧
           (cneg.toFun q ∈ K.carrier ↔ (q.2 : ℝ) ≤ 0)) ∧
@@ -172,9 +172,9 @@ theorem TerminalLimitMetric.eventually_spatialNeck_of_canonical_caps
     (hW : ∀ n, (W n).capTubeHasNeckChart eps)
     (cap : ∀ n, LocalCap G.flow epsCanonical x.val (τ n) (W n).domain.carrier)
     (depth : ∀ n, ∀ y ∈ (cap n).tube,
-      10000 / Real.sqrt (G.flow.scalar (τ n) x.val) ≤ metricDistance (G.flow.base.metric (τ n)) x.val y)
+      10000 / Real.sqrt (G.flow.scalar (τ n) x.val) ≤ Geometry.Metric.metricDistance (G.flow.base.metric (τ n)) x.val y)
     (hcap : ∀ n, (W n).alternative = CanonicalAlternative.cap (cap n) (depth n)) :
-    ∀ᶠ n in atTop, ∃ (v : G.terminalRegularOpen) (nk : SpatialNeck L.metric δ v),
+    ∀ᶠ n in atTop, ∃ (v : G.terminalRegularOpen) (nk : Geometry.Neck.SpatialNeck L.metric δ v),
       v.val ∈ (cap n).tube ∧
         ∀ z : neckBuffer δ, (nk.map z.val).val = (cap n).tubeMap z.val := by
   have heps : 0 < eps := by
@@ -186,7 +186,7 @@ theorem TerminalLimitMetric.eventually_spatialNeck_of_canonical_caps
   filter_upwards [hevent] with n hn
   obtain ⟨v, source, hsource, hv, N, hNv, _, hNmap⟩ := hn
   obtain ⟨nk, _, hnkmap⟩ := N.exists_spatialNeck le_rfl hδsmall le_rfl
-  let nk' : SpatialNeck L.metric δ v := hNv ▸ nk
+  let nk' : Geometry.Neck.SpatialNeck L.metric δ v := hNv ▸ nk
   have hm : ∀ z : neckBuffer δ, (nk'.map z.val).val = (cap n).tubeMap z.val := by
     cases hNv
     intro z
@@ -203,24 +203,24 @@ theorem TerminalLimitMetric.eventually_cap_spherical_barrier
     (hW : ∀ n, (W n).capTubeHasNeckChart eps)
     (cap : ∀ n, LocalCap G.flow epsCanonical x.val (τ n) (W n).domain.carrier)
     (depth : ∀ n, ∀ y ∈ (cap n).tube,
-      10000 / Real.sqrt (G.flow.scalar (τ n) x.val) ≤ metricDistance (G.flow.base.metric (τ n)) x.val y)
+      10000 / Real.sqrt (G.flow.scalar (τ n) x.val) ≤ Geometry.Metric.metricDistance (G.flow.base.metric (τ n)) x.val y)
     (hcap : ∀ n, (W n).alternative = CanonicalAlternative.cap (cap n) (depth n)) :
-    ∀ᶠ n in atTop, ∃ (v : G.terminalRegularOpen) (nk : SpatialNeck L.metric δ v)
-      (K : CompactDomain G.terminalRegularOpen),
+    ∀ᶠ n in atTop, ∃ (v : G.terminalRegularOpen) (nk : Geometry.Neck.SpatialNeck L.metric δ v)
+      (K : Geometry.Neck.CompactDomain G.terminalRegularOpen),
       Subtype.val '' K.carrier = (cap n).core.carrier ∪
         (cap n).tubeMap '' (univ ×ˢ Icc (0 : ℝ) (1 / 2)) ∧
       x ∈ interior K.carrier ∧ K.carrier ⊆ Subtype.val ⁻¹' (W n).domain.carrier ∧
       (∀ y ∈ K.carrier, metricScalarAt L.metric x / (2 * C2) < metricScalarAt L.metric y ∧
         metricScalarAt L.metric y < 2 * C2 * metricScalarAt L.metric x) ∧
-      (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Cylinder),
+      (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Geometry.Neck.Cylinder),
         metricScalarAt L.metric x / (2 * C2) < metricScalarAt L.metric (nk.map z) ∧
           metricScalarAt L.metric (nk.map z) < 2 * C2 * metricScalarAt L.metric x) ∧
       frontier K.carrier = range (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
-      IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
+      IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
       nk.cylindricalChart.metricCloseOn L.metric δ
         {z : nk.cylindricalChart.domain | z.val.2 ∈ Icc (-101 : ℝ) 101} ∧
       (∀ q z, z ∈ Icc (-101 : ℝ) 101 → (q, z) ∈ nk.cylindricalChart.domain) ∧
-      ∃ c : DifferentialGeometry.Topology.SmoothTwoSidedCollar SphereModel ThreeSpaceModel
+      ∃ c : DifferentialGeometry.Topology.SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel
         (fun q : Sphere 2 => nk.map (q, 1 / 2)),
         c.radius < 1 / 4 ∧ ∀ q,
           c.toFun q = nk.map (q.1, 1 / 2 + (q.2 : ℝ)) ∧
@@ -259,7 +259,7 @@ theorem TerminalLimitMetric.eventually_cap_spherical_barrier
 
 private theorem neck_half_slice_edist_le
     (L : G.TerminalLimitMetric) {δ : ℝ} {v : G.terminalRegularOpen}
-    (nk : SpatialNeck L.metric δ v) (p q : Sphere 2) :
+    (nk : Geometry.Neck.SpatialNeck L.metric δ v) (p q : Sphere 2) :
     riemannianEDistOf L.metric (nk.map (p, 1 / 2)) (nk.map (q, 1 / 2)) ≤
       ENNReal.ofReal (28 / Real.sqrt (metricScalarAt L.metric v)) := by
   have hlen : (1 : ℝ) < δ⁻¹ := by
@@ -294,9 +294,9 @@ private theorem neck_half_slice_edist_le
 
 private theorem neck_boundary_edist_le_of_scalar_comparison
     (L : G.TerminalLimitMetric) {δ C Q : ℝ} (hC : 1 ≤ C) (hQ : 0 < Q)
-    {v : G.terminalRegularOpen} (nk : SpatialNeck L.metric δ v)
+    {v : G.terminalRegularOpen} (nk : Geometry.Neck.SpatialNeck L.metric δ v)
     (hscalar : Q / (2 * C) < metricScalarAt L.metric v)
-    (K : CompactDomain G.terminalRegularOpen)
+    (K : Geometry.Neck.CompactDomain G.terminalRegularOpen)
     (hfront : frontier K.carrier = range (fun z : Sphere 2 => nk.map (z, 1 / 2))) :
     ∀ y ∈ frontier K.carrier, ∀ z ∈ frontier K.carrier,
       riemannianEDistOf L.metric y z ≤ ENNReal.ofReal (56 * C / Real.sqrt Q) := by
@@ -381,7 +381,7 @@ private theorem eventually_canonical_region_subset_ball_of_neck_boundary
     {K₀ : Set G.terminalRegularOpen} (hK₀ : IsCompact K₀)
     (hcapture : ∀ᶠ n in atTop, (W n).domain.carrier ⊆ Subtype.val '' K₀) :
     ∀ᶠ n in atTop, ∀ {δ : ℝ} {v : G.terminalRegularOpen}
-      (nk : SpatialNeck L.metric δ v) (K : CompactDomain G.terminalRegularOpen),
+      (nk : Geometry.Neck.SpatialNeck L.metric δ v) (K : Geometry.Neck.CompactDomain G.terminalRegularOpen),
       x ∈ K.carrier → K.carrier ⊆ Subtype.val ⁻¹' (W n).domain.carrier →
       metricScalarAt L.metric x / (2 * C2) < metricScalarAt L.metric v →
       frontier K.carrier = range (fun z : Sphere 2 => nk.map (z, 1 / 2)) →
@@ -436,10 +436,10 @@ theorem TerminalLimitMetric.spatial_neck_or_cap_of_canonical_neighborhoods
     (hx : q < metricScalarAt L.metric x)
     (hy : y.val ∈ connectedComponent x.val)
     (hscalar : C2 * metricScalarAt L.metric y < metricScalarAt L.metric x) :
-    Nonempty (SpatialNeck L.metric δ x) ∨
-      ∃ (v : G.terminalRegularOpen) (nk : SpatialNeck L.metric δ v)
-        (K : CompactDomain G.terminalRegularOpen),
-        Nonempty (CapCore K.carrier) ∧ x ∈ interior K.carrier ∧
+    Nonempty (Geometry.Neck.SpatialNeck L.metric δ x) ∨
+      ∃ (v : G.terminalRegularOpen) (nk : Geometry.Neck.SpatialNeck L.metric δ v)
+        (K : Geometry.Neck.CompactDomain G.terminalRegularOpen),
+        Nonempty (Geometry.Neck.CapCore K.carrier) ∧ x ∈ interior K.carrier ∧
         riemannianBallOf L.metric x (1000 / Real.sqrt (metricScalarAt L.metric x)) ⊆
           interior K.carrier ∧
         K.carrier ⊆ riemannianBallOf L.metric x
@@ -447,12 +447,12 @@ theorem TerminalLimitMetric.spatial_neck_or_cap_of_canonical_neighborhoods
         (∀ w ∈ K.carrier,
           metricScalarAt L.metric x / (2 * C2) < metricScalarAt L.metric w ∧
             metricScalarAt L.metric w < 2 * C2 * metricScalarAt L.metric x) ∧
-        (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Cylinder),
+        (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Geometry.Neck.Cylinder),
           metricScalarAt L.metric x / (2 * C2) < metricScalarAt L.metric (nk.map z) ∧
             metricScalarAt L.metric (nk.map z) < 2 * C2 * metricScalarAt L.metric x) ∧
         frontier K.carrier = range (fun z : Sphere 2 => nk.map (z, 1 / 2)) ∧
-        IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun z : Sphere 2 => nk.map (z, 1 / 2)) ∧
-        ∃ c : DifferentialGeometry.Topology.SmoothTwoSidedCollar SphereModel ThreeSpaceModel
+        IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ (fun z : Sphere 2 => nk.map (z, 1 / 2)) ∧
+        ∃ c : DifferentialGeometry.Topology.SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel
           (fun z : Sphere 2 => nk.map (z, 1 / 2)),
           c.radius < 1 / 4 ∧ ∀ z,
             c.toFun z = nk.map (z.1, 1 / 2 + (z.2 : ℝ)) ∧
@@ -517,12 +517,12 @@ theorem TerminalLimitMetric.exists_spherical_barrier_at_level_of_canonical
     (hcanonical : ∀ t ∈ Ioo a s, q < G.flow.scalar t x.val →
       ∃ W : CanonicalWitness G.flow (δ / 4) C1 C2 x.val t,
         W.capTubeHasNeckChart (δ / 4)) :
-    ∃ (K : CompactDomain G.terminalRegularOpen) (v : G.terminalRegularOpen)
-      (nk : SpatialNeck L.metric δ v),
+    ∃ (K : Geometry.Neck.CompactDomain G.terminalRegularOpen) (v : G.terminalRegularOpen)
+      (nk : Geometry.Neck.SpatialNeck L.metric δ v),
       x ∈ interior K.carrier ∧
       (∀ z ∈ K.carrier, 2 * A < metricScalarAt L.metric z ∧
         metricScalarAt L.metric z ≤ 8 * C2 ^ 2 * A) ∧
-      (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Cylinder),
+      (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Geometry.Neck.Cylinder),
         2 * A < metricScalarAt L.metric (nk.map z) ∧
           metricScalarAt L.metric (nk.map z) ≤ 8 * C2 ^ 2 * A) ∧
       nk.cylindricalChart.metricCloseOn L.metric δ
@@ -533,11 +533,11 @@ theorem TerminalLimitMetric.exists_spherical_barrier_at_level_of_canonical
           range (fun q : Sphere 2 => nk.map (q, 3)) ∧
         Disjoint (range (fun q : Sphere 2 => nk.map (q, -3)))
           (range (fun q : Sphere 2 => nk.map (q, 3))) ∧
-        (∀ b ∈ ({-3, 3} : Set ℝ), IsSmoothEmbedding SphereModel ThreeSpaceModel ∞
+        (∀ b ∈ ({-3, 3} : Set ℝ), IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞
           (fun q : Sphere 2 => nk.map (q, b))) ∧
-        ∃ (cneg : SmoothTwoSidedCollar SphereModel ThreeSpaceModel
+        ∃ (cneg : SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel
             (fun q : Sphere 2 => nk.map (q, -3)))
-          (cpos : SmoothTwoSidedCollar SphereModel ThreeSpaceModel
+          (cpos : SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel
             (fun q : Sphere 2 => nk.map (q, 3))),
           cneg.radius < 1 ∧ cpos.radius < 1 ∧
           (∀ q, cneg.toFun q = nk.map (q.1, -3 - (q.2 : ℝ)) ∧
@@ -545,8 +545,8 @@ theorem TerminalLimitMetric.exists_spherical_barrier_at_level_of_canonical
           (∀ q, cpos.toFun q = nk.map (q.1, 3 + (q.2 : ℝ)) ∧
             (cpos.toFun q ∈ K.carrier ↔ (q.2 : ℝ) ≤ 0))) ∨
       (frontier K.carrier = range (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
-        IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
-        ∃ c : SmoothTwoSidedCollar SphereModel ThreeSpaceModel
+        IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
+        ∃ c : SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel
             (fun q : Sphere 2 => nk.map (q, 1 / 2)),
           c.radius < 1 / 4 ∧ ∀ q,
             c.toFun q = nk.map (q.1, 1 / 2 + (q.2 : ℝ)) ∧
@@ -610,11 +610,11 @@ theorem exists_uniform_spherical_barrier_at_level
       ∀ (L : G.TerminalLimitMetric) (A : ℝ) (x y : G.terminalRegularOpen), 0 < A → q < 4 * C2 * A →
         metricScalarAt L.metric x = 4 * C2 * A →
         y.val ∈ connectedComponent x.val → metricScalarAt L.metric y ≤ A →
-        ∃ (K : CompactDomain G.terminalRegularOpen) (v : G.terminalRegularOpen)
-          (nk : SpatialNeck L.metric δ v),
+        ∃ (K : Geometry.Neck.CompactDomain G.terminalRegularOpen) (v : G.terminalRegularOpen)
+          (nk : Geometry.Neck.SpatialNeck L.metric δ v),
           x ∈ interior K.carrier ∧
           (∀ z ∈ K.carrier, 2 * A < metricScalarAt L.metric z ∧ metricScalarAt L.metric z ≤ 8 * C2 ^ 2 * A) ∧
-          (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Cylinder),
+          (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Geometry.Neck.Cylinder),
             2 * A < metricScalarAt L.metric (nk.map z) ∧ metricScalarAt L.metric (nk.map z) ≤ 8 * C2 ^ 2 * A) ∧
           nk.cylindricalChart.metricCloseOn L.metric δ
             {z : nk.cylindricalChart.domain | z.val.2 ∈ Icc (-101 : ℝ) 101} ∧
@@ -624,17 +624,17 @@ theorem exists_uniform_spherical_barrier_at_level
               range (fun q : Sphere 2 => nk.map (q, 3)) ∧
             Disjoint (range (fun q : Sphere 2 => nk.map (q, -3)))
               (range (fun q : Sphere 2 => nk.map (q, 3))) ∧
-            (∀ b ∈ ({-3, 3} : Set ℝ), IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q, b))) ∧
-            ∃ (cneg : SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, -3)))
-              (cpos : SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, 3))),
+            (∀ b ∈ ({-3, 3} : Set ℝ), IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q, b))) ∧
+            ∃ (cneg : SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, -3)))
+              (cpos : SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, 3))),
               cneg.radius < 1 ∧ cpos.radius < 1 ∧
               (∀ q, cneg.toFun q = nk.map (q.1, -3 - (q.2 : ℝ)) ∧
                 (cneg.toFun q ∈ K.carrier ↔ (q.2 : ℝ) ≤ 0)) ∧
               (∀ q, cpos.toFun q = nk.map (q.1, 3 + (q.2 : ℝ)) ∧
                 (cpos.toFun q ∈ K.carrier ↔ (q.2 : ℝ) ≤ 0))) ∨
           (frontier K.carrier = range (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
-            IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
-            ∃ c : SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, 1 / 2)),
+            IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
+            ∃ c : SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, 1 / 2)),
               c.radius < 1 / 4 ∧ ∀ q,
                 c.toFun q = nk.map (q.1, 1 / 2 + (q.2 : ℝ)) ∧
                   (c.toFun q ∈ K.carrier ↔ (q.2 : ℝ) ≤ 0))) := by
@@ -656,11 +656,11 @@ theorem TerminalLimitMetric.exists_spherical_barrier_at_level
       ∀ (A : ℝ) (x y : G.terminalRegularOpen), 0 < A → q < 4 * C2 * A →
         metricScalarAt L.metric x = 4 * C2 * A →
         y.val ∈ connectedComponent x.val → metricScalarAt L.metric y ≤ A →
-        ∃ (K : CompactDomain G.terminalRegularOpen) (v : G.terminalRegularOpen)
-          (nk : SpatialNeck L.metric δ v),
+        ∃ (K : Geometry.Neck.CompactDomain G.terminalRegularOpen) (v : G.terminalRegularOpen)
+          (nk : Geometry.Neck.SpatialNeck L.metric δ v),
           x ∈ interior K.carrier ∧
           (∀ z ∈ K.carrier, 2 * A < metricScalarAt L.metric z ∧ metricScalarAt L.metric z ≤ 8 * C2 ^ 2 * A) ∧
-          (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Cylinder),
+          (∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Geometry.Neck.Cylinder),
             2 * A < metricScalarAt L.metric (nk.map z) ∧ metricScalarAt L.metric (nk.map z) ≤ 8 * C2 ^ 2 * A) ∧
           nk.cylindricalChart.metricCloseOn L.metric δ
             {z : nk.cylindricalChart.domain | z.val.2 ∈ Icc (-101 : ℝ) 101} ∧
@@ -670,17 +670,17 @@ theorem TerminalLimitMetric.exists_spherical_barrier_at_level
               range (fun q : Sphere 2 => nk.map (q, 3)) ∧
             Disjoint (range (fun q : Sphere 2 => nk.map (q, -3)))
               (range (fun q : Sphere 2 => nk.map (q, 3))) ∧
-            (∀ b ∈ ({-3, 3} : Set ℝ), IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q, b))) ∧
-            ∃ (cneg : SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, -3)))
-              (cpos : SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, 3))),
+            (∀ b ∈ ({-3, 3} : Set ℝ), IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q, b))) ∧
+            ∃ (cneg : SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, -3)))
+              (cpos : SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, 3))),
               cneg.radius < 1 ∧ cpos.radius < 1 ∧
               (∀ q, cneg.toFun q = nk.map (q.1, -3 - (q.2 : ℝ)) ∧
                 (cneg.toFun q ∈ K.carrier ↔ (q.2 : ℝ) ≤ 0)) ∧
               (∀ q, cpos.toFun q = nk.map (q.1, 3 + (q.2 : ℝ)) ∧
                 (cpos.toFun q ∈ K.carrier ↔ (q.2 : ℝ) ≤ 0))) ∨
           (frontier K.carrier = range (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
-            IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
-            ∃ c : SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, 1 / 2)),
+            IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
+            ∃ c : SmoothTwoSidedCollar SphereModel Manifold.ThreeSpaceModel (fun q : Sphere 2 => nk.map (q, 1 / 2)),
               c.radius < 1 / 4 ∧ ∀ q,
                 c.toFun q = nk.map (q.1, 1 / 2 + (q.2 : ℝ)) ∧
                   (c.toFun q ∈ K.carrier ↔ (q.2 : ℝ) ≤ 0))) := by
@@ -701,7 +701,7 @@ theorem TerminalLimitMetric.nonempty_spatialNeck_of_canonical_along_minimizer
     (hx : q < metricScalarAt L.metric (γ t))
     (hleft : 2 * C2 * metricScalarAt L.metric (γ l) < metricScalarAt L.metric (γ t))
     (hright : 2 * C2 * metricScalarAt L.metric (γ t) ≤ metricScalarAt L.metric (γ r)) :
-    Nonempty (SpatialNeck L.metric α (γ t)) := by
+    Nonempty (Geometry.Neck.SpatialNeck L.metric α (γ t)) := by
   have hδsmall : δ < 1 / 20000 := by linarith only [hα, hreserve]
   have hxpos : 0 < metricScalarAt L.metric (γ t) := hq.trans hx
   have hy : (γ l).val ∈ connectedComponent (γ t).val := by

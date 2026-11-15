@@ -65,7 +65,7 @@ theorem PreparedSpatialStepRetention.isParabolicallyRmControlledBall_at_reserve_
   obtain ⟨hslabs, _, hcurrent, hfinal, hpoint⟩ := W.own_threshold_native_certificates t htop
   obtain ⟨s, G, _, _, _, hG, _, _, _, _⟩ :=
     W.oldNative_estimates.exists_outgoingSlab_of_lt_horizon t htop
-  have hgradNow : ∀ w, M < G.flow.scalar t w → ∀ v : TangentSpace ThreeSpaceModel w,
+  have hgradNow : ∀ w, M < G.flow.scalar t w → ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel w,
       |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t w v| ≤
         C.Cgrad * G.flow.scalar t w * Real.sqrt (G.flow.scalar t w) *
           Real.sqrt ((G.flow.base.metric t).inner w v v) := by
@@ -73,8 +73,8 @@ theorem PreparedSpatialStepRetention.isParabolicallyRmControlledBall_at_reserve_
     have hw' : M < metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage t) t) w := by
       change M < metricScalarAt (G.flow.base.metric t) w at hw
       rwa [hG t] at hw
-    change ∀ v : TangentSpace ThreeSpaceModel w,
-      |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (G.flow.base.metric t)) w v)| ≤
+    change ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel w,
+      |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (G.flow.base.metric t)) w v)| ≤
         C.Cgrad * metricScalarAt (G.flow.base.metric t) w *
           Real.sqrt (metricScalarAt (G.flow.base.metric t) w) *
           Real.sqrt ((G.flow.base.metric t).inner w v v)

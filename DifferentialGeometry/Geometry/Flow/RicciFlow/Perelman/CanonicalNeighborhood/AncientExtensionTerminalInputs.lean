@@ -33,7 +33,7 @@ def TerminalCompactnessInput (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
   ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
     ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
       BoundedAtDistance X → TerminalDerivativeBounds X →
-      ∃ P : MetricCompactLimit.{u, 0, 0} (I := ThreeSpaceModel) (X.toFlowSequence.atTime 0),
+      ∃ P : MetricCompactLimit.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) (X.toFlowSequence.atTime 0),
         (∀ k : ℕ, P.convergence.metrics.domain k =
           CanonicalMetricCompactness.canonicalSourceData P.maps k) ∧
         ConnectedSpace P.limit.M ∧
@@ -44,7 +44,7 @@ def TerminalCompactnessInput (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
           (P.maps.partialDiffeomorph (i + 1)).source) ∧
         (∃ o : TangentOrientationSection P.limit.M,
           ∀ i y, y ∈ (P.maps.partialDiffeomorph i).source →
-            ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel (P.maps.partialDiffeomorph i) y),
+            ∃ hf : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph i) y),
               PreservesTangentOrientationAt o (X.orientation (P.subseq i))
                 (P.maps.partialDiffeomorph i) y hf) ∧
         (∃ C : ℝ, ∀ x, metricScalarAt P.limit.metric x ≤ C) ∧
@@ -93,7 +93,7 @@ theorem exists_scalar_le_of_mem_recenteredBall_of_localPropagation {kappa : ℝ}
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in Filter.atTop,
             ∀ s ∈ Set.Icc (-(X.depth i / 2)) 0, ∀ z y : (X.term i).M,
               (X.term i).S.scalar s z ≤ A →
-              metricDistance ((X.term i).S.base.metric s) z y ≤
+              Geometry.Metric.metricDistance ((X.term i).S.base.metric s) z y ≤
                 c / Real.sqrt (1 + max A (6 * Phi 0)) →
                 (X.term i).S.scalar s y ≤ 4 * (1 + max A (6 * Phi 0)) := by
   obtain ⟨epsStar, hepsStar, hprop⟩ := hlocal
@@ -143,11 +143,11 @@ theorem exists_scalar_le_of_mem_recenteredBall_of_localPropagation {kappa : ℝ}
     refine ⟨?_, ?_⟩
     · refine le_trans ?_ (ENNReal.ofReal_le_ofReal hrad)
       have : PreconnectedSpace (X.term i).M := (X.connected i).toPreconnectedSpace
-      have hfin : riemannianEDistOf (I := ThreeSpaceModel) ((X.term i).S.base.metric s) z y ≠ ⊤ :=
-        riemannianEDistOf_ne_top (I := ThreeSpaceModel) ((X.term i).S.base.metric s) z y
+      have hfin : riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric s) z y ≠ ⊤ :=
+        riemannianEDistOf_ne_top (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric s) z y
       exact (ENNReal.le_ofReal_iff_toReal_le hfin
         (div_pos hc (Real.sqrt_pos.mpr hLam)).le).mpr
-        (by simpa only [metricDistance] using hd)
+        (by simpa only [Geometry.Metric.metricDistance] using hd)
     · refine ⟨?_, le_rfl⟩
       have hcL : 0 < c / (1 + |(X.term i).S.scalar s z|) := div_pos hc hLpos
       exact sub_le_self s hcL.le
@@ -160,7 +160,7 @@ def RecenteredScalarBoundBeyondRadius (kappa sigma : ℝ) (Phi : ℝ → ℝ) (c
       ∃ C : ℝ, ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in Filter.atTop,
         ∀ s ∈ Set.Icc (-(X.depth i / 2)) 0, ∀ z y : (X.term i).M,
           (X.term i).S.scalar s z ≤ A →
-          metricDistance ((X.term i).S.base.metric s) z y ≤ D →
+          Geometry.Metric.metricDistance ((X.term i).S.base.metric s) z y ≤ D →
             (X.term i).S.scalar s y ≤ C
 
 theorem recentered_source_bound_of_beyondRadius {kappa sigma : ℝ} {Phi : ℝ → ℝ}
@@ -172,7 +172,7 @@ theorem recentered_source_bound_of_beyondRadius {kappa sigma : ℝ} {Phi : ℝ �
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in Filter.atTop,
           ∀ s ∈ Set.Icc (-(X.depth i / 2)) 0, ∀ z y : (X.term i).M,
             (X.term i).S.scalar s z ≤ A →
-            metricDistance ((X.term i).S.base.metric s) z y ≤ D →
+            Geometry.Metric.metricDistance ((X.term i).S.base.metric s) z y ≤ D →
               (X.term i).S.scalar s y ≤ C := by
   obtain ⟨epsStarL, hepsStarL, hloc⟩ :=
     exists_scalar_le_of_mem_recenteredBall_of_localPropagation hc hlocal

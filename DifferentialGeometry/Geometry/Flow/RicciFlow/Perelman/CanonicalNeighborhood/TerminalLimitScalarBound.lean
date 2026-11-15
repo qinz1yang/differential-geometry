@@ -30,13 +30,13 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem terminal_limit_scalar_bound_frontier {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) : TerminalLimitScalarBoundFrontier.{u} kappa sigma Phi := by
   obtain ⟨alpha0, ha0, hsmall0, hneckbound⟩ := exists_eventually_spatialNeck_scalar_upper_bound.{u}
-  let alpha := neckModelTolerance alpha0 / 2
-  have htol : neckModelTolerance alpha0 < alpha0 :=
-    (neckModelTolerance_le_smallness alpha0).trans_lt
-      (backgroundJetSmallness_ceil_lt_self _ ha0 hsmall0)
-  have ha : 0 < alpha := half_pos (neckModelTolerance_pos ha0)
+  let alpha := Neck.neckModelTolerance alpha0 / 2
+  have htol : Neck.neckModelTolerance alpha0 < alpha0 :=
+    (Neck.neckModelTolerance_le_smallness alpha0).trans_lt
+      (Neck.backgroundJetSmallness_ceil_lt_self _ ha0 hsmall0)
+  have ha : 0 < alpha := half_pos (Neck.neckModelTolerance_pos ha0)
   have hsmall : alpha < 1 / 32 := by dsimp only [alpha]; linarith
-  have hnktol : 2 * alpha = neckModelTolerance alpha0 := by dsimp [alpha]; ring
+  have hnktol : 2 * alpha = Neck.neckModelTolerance alpha0 := by dsimp [alpha]; ring
   obtain ⟨epsStar, r, C, hepsStar, hr, hC, hwindow⟩ :=
     exists_windowed_scalar_comparison_or_spatial_neck.{u} kappa ha hsmall
   refine ⟨epsStar, hepsStar, ?_⟩
@@ -47,7 +47,7 @@ theorem terminal_limit_scalar_bound_frontier {kappa sigma : ℝ} {Phi : ℝ → 
     apply (hasNonnegativeSectionalCurvature_iff P.limit.metric).mpr
     intro x v w
     have hh := hnonneg x (mem_univ x) v w
-    have hvec : (fun i : Fin 4 => ![v, w, w, v] i) = vec4 (I := ThreeSpaceModel) v w w v := by
+    have hvec : (fun i : Fin 4 => ![v, w, w, v] i) = vec4 (I := Topology.Manifold.ThreeSpaceModel) v w w v := by
       funext i
       fin_cases i <;> simp [vec4]
     simpa only [zero_mul, metricRm04StandardAt, tensor04StandardAt, hvec] using hh
@@ -81,9 +81,9 @@ theorem terminal_limit_scalar_bound_frontier {kappa sigma : ℝ} {Phi : ℝ → 
     have hroot : 1 ≤ Real.sqrt ((X.term (P.subseq i)).S.scalar 0 (P.maps.map i x)) := by
       simpa only [Real.sqrt_one] using Real.sqrt_le_sqrt (show 1 ≤
         (X.term (P.subseq i)).S.scalar 0 (P.maps.map i x) by linarith)
-    have hdist0 : metricDistance ((X.term (P.subseq i)).S.base.metric 0)
+    have hdist0 : Metric.metricDistance ((X.term (P.subseq i)).S.base.metric 0)
         (P.maps.map i x) (W.embedding y) ≤ r := by
-      have hnn : 0 ≤ metricDistance ((X.term (P.subseq i)).S.base.metric 0)
+      have hnn : 0 ≤ Metric.metricDistance ((X.term (P.subseq i)).S.base.metric 0)
           (P.maps.map i x) (W.embedding y) := ENNReal.toReal_nonneg
       nlinarith
     have hball : W.embedding y ∈ riemannianClosedBallOf

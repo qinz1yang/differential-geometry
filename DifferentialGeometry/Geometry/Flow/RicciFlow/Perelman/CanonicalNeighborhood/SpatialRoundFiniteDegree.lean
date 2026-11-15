@@ -15,15 +15,15 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 theorem spatialRound_volume_lower_div_fundamental_degree
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M} {U : Set M}
-    (D : SpatialRoundComponent g eps x U) (y₀ : U) :
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {x : M} {U : Set M}
+    (D : Neck.SpatialRoundComponent g eps x U) (y₀ : U) :
     Finite (FundamentalGroup U y₀) ∧ 0 < Nat.card (FundamentalGroup U y₀) ∧
     ENNReal.ofReal ((4 * Real.sqrt 3 * Real.pi / (Nat.card (FundamentalGroup U y₀) : ℝ)) /
         (metricScalarAt g x * Real.sqrt (metricScalarAt g x))) ≤
-      riemannianVolumeMeasure ThreeSpaceModel M g U := by
+      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M g U := by
   let _ := D.topology
   let _ := D.charted
   let _ := D.smooth
@@ -45,7 +45,7 @@ theorem spatialRound_volume_lower_div_fundamental_degree
   have hfU : Finite (FundamentalGroup U y₀) := Finite.of_equiv _ eπ.toEquiv
   rw [hcard] at hpos hvolZ
   refine ⟨hfU,hpos,?_⟩
-  have hsand := riemannianVolumeMeasure_image_sandwich D.metric g D.map isOpen_univ
+  have hsand := Neck.riemannianVolumeMeasure_image_sandwich D.metric g D.map isOpen_univ
     (by rw [D.source_eq]) isCompact_univ (subset_univ _)
     (by positivity : (0 : ℝ) < 2 * Q) (by positivity : (0 : ℝ) < 2 / Q)
     (fun y _ v => by
@@ -89,7 +89,7 @@ theorem spatialRound_volume_lower_div_fundamental_degree
     exact ENNReal.ofReal_ne_zero_iff.mpr (by positivity)
   have hchain : ENNReal.ofReal (Real.sqrt ((2 * Q) ^ 3)) *
       ENNReal.ofReal ((4 * Real.sqrt 3 * Real.pi / (Nat.card (FundamentalGroup U y₀) : ℝ)) / (Q * Real.sqrt Q)) ≤
-      ENNReal.ofReal (Real.sqrt ((2 * Q) ^ 3)) * riemannianVolumeMeasure ThreeSpaceModel M g U := by
+      ENNReal.ofReal (Real.sqrt ((2 * Q) ^ 3)) * riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M g U := by
     rw [hprod]
     exact hvolZ.trans hlower
   exact (ENNReal.mul_le_mul_iff_right hB0 ENNReal.ofReal_ne_top).mp hchain

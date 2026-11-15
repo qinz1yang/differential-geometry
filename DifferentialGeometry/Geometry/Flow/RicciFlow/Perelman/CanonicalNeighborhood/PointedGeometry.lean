@@ -27,9 +27,9 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-variable {X : FlowSequence.{u}} {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel}
+variable {X : FlowSequence.{u}} {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
   {f : ℕ → ℕ} {F : PointedRiemannianConvergenceMaps (X.atTime 0) P f}
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := P.M) D}
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) D}
 
 theorem ConvergesOn.eventually_mem_carrier
     (hconv : ConvergesOn F S) {t : ℝ} (ht : t ∈ D.carrier) :
@@ -75,7 +75,7 @@ theorem ConvergesOn.secLower_zero_of_admissible_pinching
     have h : curvatureOperatorLowerBoundAt ((X.term (f i)).S.base.metric t) y
         ⟨(X.term (f i)).S.base.rm04 t y,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule
-            (I := ThreeSpaceModel) ((X.term (f i)).S.base.metric t) y⟩
+            (I := Topology.Manifold.ThreeSpaceModel) ((X.term (f i)).S.base.metric t) y⟩
         (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (f i)) Phi ((X.term (f i)).S.scalar t y)) :=
       hpinching (f i) t hi y
     have hval : (X.term (f i)).S.base.rm04 t y =
@@ -94,7 +94,7 @@ theorem ConvergesOn.secLower_zero_of_admissible_pinching
   have hmain := sectional_nonnegative_of_pointed_admissible_pinching_eventually
     C hcanonical hPhi Q hQpos (hQ.comp hf.tendsto_atTop) hpin
   intro x _ v w
-  have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := ThreeSpaceModel) v w w v := by
+  have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := Topology.Manifold.ThreeSpaceModel) v w w v := by
     funext i
     fin_cases i <;> simp [vec4]
   simpa only [SecLower, zero_mul, metricRm04StandardAt_apply, hvec] using hmain x v w

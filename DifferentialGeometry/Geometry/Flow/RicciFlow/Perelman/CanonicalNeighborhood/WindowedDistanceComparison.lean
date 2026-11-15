@@ -23,19 +23,19 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
 
 theorem WindowedModelWitness.metricDistance_bounds_on_model_ball
     {delta kappa rho : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S x t)
     (hdelta : delta ≤ 1 / 4) (hrho : 0 ≤ rho) (hbuffer : 8 * rho ≤ modelRadius delta) :
     ∀ a ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint rho,
       ∀ b ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint rho,
-        Real.sqrt (1 - delta) * metricDistance (W.model.S.base.metric 0) a b ≤
-            Real.sqrt (S.scalar t x) * metricDistance (S.base.metric t) (W.embedding a) (W.embedding b) ∧
-          Real.sqrt (S.scalar t x) * metricDistance (S.base.metric t) (W.embedding a) (W.embedding b) ≤
-            Real.sqrt (1 + delta) * metricDistance (W.model.S.base.metric 0) a b := by
-  let _ : IsManifold ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
+        Real.sqrt (1 - delta) * Geometry.Metric.metricDistance (W.model.S.base.metric 0) a b ≤
+            Real.sqrt (S.scalar t x) * Geometry.Metric.metricDistance (S.base.metric t) (W.embedding a) (W.embedding b) ∧
+          Real.sqrt (S.scalar t x) * Geometry.Metric.metricDistance (S.base.metric t) (W.embedding a) (W.embedding b) ≤
+            Real.sqrt (1 + delta) * Geometry.Metric.metricDistance (W.model.S.base.metric 0) a b := by
+  let _ : IsManifold Topology.Manifold.ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   have hR : 0 < modelRadius delta := inv_pos.mpr (Real.sqrt_pos.mpr W.eps_pos)
   have hcomplete : RiemannianMetricComplete (W.model.S.base.metric 0) :=
@@ -48,12 +48,12 @@ theorem WindowedModelWitness.metricDistance_bounds_on_model_ball
   have ht0 : (0 : ℝ) ∈ Icc (-modelDepth delta) 0 :=
     ⟨neg_nonpos.mpr (inv_nonneg.mpr W.eps_pos.le), le_rfl⟩
   have hequiv : ∀ y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
-      (modelRadius delta), ∀ v : TangentSpace ThreeSpaceModel y,
+      (modelRadius delta), ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
       (1 - delta) * (W.model.S.base.metric 0).inner y v v ≤
           (rescaledMetric S t (S.scalar t x) W.scalar_pos 0).inner (W.embedding y)
-            (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y v) (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y v) ∧
+            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y v) ∧
         (rescaledMetric S t (S.scalar t x) W.scalar_pos 0).inner (W.embedding y)
-            (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y v) (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y v) ≤
+            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y v) ≤
           (1 + delta) * (W.model.S.base.metric 0).inner y v v := by
     intro y hy v
     have hh := W.comparison.equivalence 0 ht0 y hy v
@@ -73,7 +73,7 @@ theorem WindowedModelWitness.metricDistance_bounds_on_model_ball
   have hh := Geometry.Metric.Comparison.crossModel_metricDistance_transfer (W.model.S.base.metric 0)
     (rescaledMetric S t (S.scalar t x) W.scalar_pos 0) W.embedding W.model.basepoint
     hR W.eps_pos.le W.eps_lt_one hrho hcpt hsource hequiv hroom
-  simpa only [rescaledMetric, parabolicTime_zero, metricDistance, edistOf_scale,
+  simpa only [rescaledMetric, parabolicTime_zero, Geometry.Metric.metricDistance, edistOf_scale,
     ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.sqrt_nonneg (S.scalar t x))] using hh
 
 theorem WindowedModelWitness.metricDistance_ge_on_image
@@ -81,9 +81,9 @@ theorem WindowedModelWitness.metricDistance_ge_on_image
     (hdelta : delta ≤ 1 / 4) (hrho : 0 ≤ rho) (hbuffer : 8 * rho ≤ modelRadius delta)
     {A : Set W.model.M}
     (hA : A ⊆ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint rho)
-    (hfar : ∀ y ∈ A, 2 * H ≤ metricDistance (W.model.S.base.metric 0) W.model.basepoint y) :
+    (hfar : ∀ y ∈ A, 2 * H ≤ Geometry.Metric.metricDistance (W.model.S.base.metric 0) W.model.basepoint y) :
     ∀ y ∈ W.embedding '' A,
-      H / Real.sqrt (S.scalar t x) ≤ metricDistance (S.base.metric t) x y := by
+      H / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x y := by
   rintro _ ⟨y, hy, rfl⟩
   have hp : W.model.basepoint ∈ riemannianClosedBallOf (W.model.S.base.metric 0)
       W.model.basepoint rho := by
@@ -96,10 +96,10 @@ theorem WindowedModelWitness.metricDistance_ge_on_image
   have hhalf : (1 : ℝ) / 2 ≤ Real.sqrt (1 - delta) := by
     rw [Real.le_sqrt (by norm_num) (by linarith)]
     nlinarith
-  have hdist : 0 ≤ metricDistance (W.model.S.base.metric 0) W.model.basepoint y :=
+  have hdist : 0 ≤ Geometry.Metric.metricDistance (W.model.S.base.metric 0) W.model.basepoint y :=
     ENNReal.toReal_nonneg
   have hmul := mul_le_mul_of_nonneg_right hhalf hdist
-  have hbound : H ≤ Real.sqrt (S.scalar t x) * metricDistance (S.base.metric t) x (W.embedding y) := by
+  have hbound : H ≤ Real.sqrt (S.scalar t x) * Geometry.Metric.metricDistance (S.base.metric t) x (W.embedding y) := by
     linarith [hfar y hy]
   exact (div_le_iff₀ (Real.sqrt_pos.mpr W.scalar_pos)).mpr (by
     simpa only [mul_comm] using hbound)

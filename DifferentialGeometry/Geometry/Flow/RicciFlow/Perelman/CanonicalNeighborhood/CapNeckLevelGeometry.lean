@@ -23,8 +23,8 @@ open DifferentialGeometry.Geometry.Metric
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-  {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps eta : ℝ} {x v : M} {U : Set M}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps eta : ℝ} {x v : M} {U : Set M}
 
 omit [T2Space M] in
 theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.mem_source (nk : SpatialNeck g eta v) (θ : Sphere 2) {t : ℝ}

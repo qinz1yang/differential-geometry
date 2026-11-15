@@ -170,7 +170,7 @@ theorem exists_prepared_time_scalar_escape
     dsimp only [Qbase]
     nlinarith only [hmul]
   have hbase : ∀ᶠ i in atTop,
-      ∃ W : SpatialCanonicalWitness (metric i) ε C1 C2 (anchor i),
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness (metric i) ε C1 C2 (anchor i),
         W.capTubeHasNeckChart ε ∧ ∃ y ∈ connectedComponent (anchor i),
           C2 * metricScalarAt (metric i) y < metricScalarAt (metric i) (anchor i) := by
     filter_upwards [htlim.eventually_ge_atTop Tb] with i hi

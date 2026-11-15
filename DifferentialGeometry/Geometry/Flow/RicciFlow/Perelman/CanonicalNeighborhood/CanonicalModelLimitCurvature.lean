@@ -29,13 +29,13 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.metric_lower_of_quarte
   linarith only [h, ha]
 
 theorem CanonicalWitness.eventually_ancient_curvature_bounds_of_comparisons
-    (P : ℕ → PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
+    (P : ℕ → PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
     {kappa : ℕ → ℝ} (hP : ∀ i, IsAncientKappaSolution (kappa i) (P i))
-    (L : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
+    (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
     (hcomplete : MetricComplete (L.atTime 0)) {phi : ℕ → ℕ}
     (F : PointedRiemannianConvergenceMaps ⟨fun i => (P i).atTime 0⟩ (L.atTime 0) phi)
     (hcmp : ∀ A : Set L.M, IsCompact A → ∀ᶠ i in atTop,
-      Nonempty (MetricComparisonOn L.S.base.metric (P (phi i)).S.base.metric
+      Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (P (phi i)).S.base.metric
         (F.map i) A {0} 2 (1 / 4)))
     {eps C1 C2 : ℝ} (K : CanonicalWitness L.S eps C1 C2 L.basepoint 0)
     (hscalar : L.S.scalar 0 L.basepoint = 1) :
@@ -44,10 +44,10 @@ theorem CanonicalWitness.eventually_ancient_curvature_bounds_of_comparisons
       (P (phi i)).rmNormSq t y ≤ (18 * sourceCurvatureBound 3 C2) ^ 2 := by
   let _ : TopologicalSpace L.M := L.topology
   let _ : ChartedSpace ThreeSpace L.M := L.charted
-  let _ : IsManifold ThreeSpaceModel ∞ L.M := L.smooth
+  let _ : IsManifold Topology.Manifold.ThreeSpaceModel ∞ L.M := L.smooth
   let _ : T2Space L.M := L.t2
   let _ : SigmaCompactSpace L.M := L.sigmaCompact
-  let _ : IsManifold ThreeSpaceModel 1 L.M := IsManifold.of_le (n := ∞) (by decide)
+  let _ : IsManifold Topology.Manifold.ThreeSpaceModel 1 L.M := IsManifold.of_le (n := ∞) (by decide)
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   have hC2 : 0 < C2 := zero_lt_one.trans_le K.one_le_comparison_constant
   have hc : RiemannianMetricComplete (L.S.base.metric 0) :=
@@ -63,22 +63,22 @@ theorem CanonicalWitness.eventually_ancient_curvature_bounds_of_comparisons
   let Q := P (phi i)
   let _ : TopologicalSpace Q.M := Q.topology
   let _ : ChartedSpace ThreeSpace Q.M := Q.charted
-  let _ : IsManifold ThreeSpaceModel ∞ Q.M := Q.smooth
+  let _ : IsManifold Topology.Manifold.ThreeSpaceModel ∞ Q.M := Q.smooth
   let _ : T2Space Q.M := Q.t2
   let _ : SigmaCompactSpace Q.M := Q.sigmaCompact
-  let _ : IsManifold ThreeSpaceModel 1 Q.M := IsManifold.of_le (n := ∞) (by decide)
-  have hlow : ∀ z ∈ B, ∀ v : TangentSpace ThreeSpaceModel z,
+  let _ : IsManifold Topology.Manifold.ThreeSpaceModel 1 Q.M := IsManifold.of_le (n := ∞) (by decide)
+  have hlow : ∀ z ∈ B, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel z,
       (L.S.base.metric 0).inner z v v ≤ (2 : ℝ) ^ 2 *
         (Q.S.base.metric 0).inner (F.map i z)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (F.map i) z v) (mfderiv ThreeSpaceModel ThreeSpaceModel (F.map i) z v) := by
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.map i) z v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.map i) z v) := by
     intro z hz v
     have hh := (cmp.equivalence 0 (by simp) z hz v).1
     rw [cmp.pullback_eq 0 z hz (fun _ => v)] at hh
     change (1 - (1 / 4 : ℝ)) * (L.S.base.metric 0).inner z v v ≤
       (Q.S.base.metric 0).inner (F.map i z)
-        (mfderiv ThreeSpaceModel ThreeSpaceModel (F.map i) z v) (mfderiv ThreeSpaceModel ThreeSpaceModel (F.map i) z v) at hh
+        (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.map i) z v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.map i) z v) at hh
     exact _root_.DifferentialGeometry.Geometry.Neck.metric_lower_of_quarter_comparison _ _
-      (HasCurvDerivBound.inner_self_nonneg (I := ThreeSpaceModel) (L.S.base.metric 0) z v) hh
+      (HasCurvDerivBound.inner_self_nonneg (I := Topology.Manifold.ThreeSpaceModel) (L.S.base.metric 0) z v) hh
   have hcapture := Geometry.Metric.Comparison.closedBall_subset_image_of_metric_lower
     (L.S.base.metric 0) (Q.S.base.metric 0) (F.partialDiffeomorph i)
     L.basepoint (R := 9) (L := 2) (r := 2) (by norm_num) (by norm_num)
@@ -91,7 +91,7 @@ theorem CanonicalWitness.eventually_ancient_curvature_bounds_of_comparisons
     have hh := K.rm_bound z (hBK hz)
     rw [hscalar, mul_one] at hh
     exact Analysis.le_sq_of_sqrt_le (normSq0S_nonneg _ _ _ _) hh
-  have hnorm := MetricComparisonOn.rmNormSq_le_on_closedBall
+  have hnorm := Geometry.Metric.Comparison.MetricComparisonOn.rmNormSq_le_on_closedBall
     (N := L.M) (M := Q.M) (L.S.base.metric 0) hc L.basepoint
     (by norm_num : (0 : ℝ) < 9) (h := L.S.base.metric)
     (g := Q.S.base.metric) (F := F.partialDiffeomorph i) cmp

@@ -121,10 +121,10 @@ theorem s16d_castSlab_heq {P Q : OrientedThreeStage.{u}} {a a' s : ℝ} (hP : P 
 
 theorem s16d_witness_transport {P Q : OrientedThreeStage.{u}} (h : P = Q) {g : P.Metric}
     {g' : Q.Metric} (hg : HEq g g') {x : P.Carrier} {y : Q.Carrier} (hx : HEq x y)
-    {ε C1 C2 : ℝ} (W : SpatialCanonicalWitness g ε C1 C2 x) (hW : W.capTubeHasNeckChart ε) :
-    ∃ W' : SpatialCanonicalWitness g' ε C1 C2 y, W'.capTubeHasNeckChart ε ∧
-      ∀ nk', W'.alternative = SpatialCanonicalAlternative.neck nk' →
-        ∃ nk, W.alternative = SpatialCanonicalAlternative.neck nk := by
+    {ε C1 C2 : ℝ} (W : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 x) (hW : W.capTubeHasNeckChart ε) :
+    ∃ W' : Geometry.Neck.SpatialCanonicalWitness g' ε C1 C2 y, W'.capTubeHasNeckChart ε ∧
+      ∀ nk', W'.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk' →
+        ∃ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk := by
   cases h
   cases eq_of_heq hg
   cases eq_of_heq hx

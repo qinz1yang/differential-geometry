@@ -18,10 +18,10 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow.Surg
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.mul_metricDistance_ge_of_neckChain {g : SmoothRiemannianMetric ThreeSpaceModel M}
+theorem _root_.DifferentialGeometry.Geometry.Neck.mul_metricDistance_ge_of_neckChain {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
     (hg : RiemannianMetricComplete g) {eps L : ℝ} (hL : 0 < L) (hLeps : L < eps⁻¹)
     (c : ℕ → M) (nk : ∀ k, SpatialNeck g eps (c k)) {x : M} {i n : ℕ} (hin : i < n)
     (hstep : ∀ k, i ≤ k → k < n → c (k + 1) = (nk k).map ((nk k).center, L))
@@ -30,17 +30,17 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.mul_metricDistance_ge_of_neckC
       Disjoint ((nk (k + 1)).map '' (univ ×ˢ ({0} : Set ℝ)))
         (connectedComponentIn ((nk k).map '' (univ ×ˢ ({0} : Set ℝ)))ᶜ (c i))) :
     (Real.sqrt (1 - eps) * L - 14) * ((n - i : ℕ) : ℝ) / 2 ≤
-      Real.sqrt (metricScalarAt g x) * metricDistance g (c i) (c n) := by
+      Real.sqrt (metricScalarAt g x) * Geometry.Metric.metricDistance g (c i) (c n) := by
   set A := Real.sqrt (1 - eps) * L - 14 with hA
   set sQ := Real.sqrt (metricScalarAt g x) with hsQdef
   have hsQ0 : 0 ≤ sQ := Real.sqrt_nonneg _
-  have hd0 : 0 ≤ metricDistance g (c i) (c n) := ENNReal.toReal_nonneg
+  have hd0 : 0 ≤ Geometry.Metric.metricDistance g (c i) (c n) := ENNReal.toReal_nonneg
   rcases lt_or_ge A 0 with hAneg | hApos
   · have : A * ((n - i : ℕ) : ℝ) / 2 ≤ 0 :=
       div_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonpos_of_nonneg hAneg.le (by positivity))
         (by norm_num)
     exact this.trans (mul_nonneg hsQ0 hd0)
-  let ell' : ℕ → ℝ := fun k => metricDistance g (c k) (c (k + 1))
+  let ell' : ℕ → ℝ := fun k => Geometry.Metric.metricDistance g (c k) (c (k + 1))
   let e : ℕ → ℝ := fun k => 7 / Real.sqrt (metricScalarAt g (c k))
   have he : ∀ k, 0 ≤ e k := fun k => div_nonneg (by norm_num) (Real.sqrt_nonneg _)
   have hstepb : ∀ k, i ≤ k → k < n → riemannianEDistOf g (c k) (c (k + 1)) ≠ ⊤ ∧
@@ -50,7 +50,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.mul_metricDistance_ge_of_neckC
     simp only [ell']
     rw [hstep k hk1 hk2]
     exact (nk k).metricDistance_center_axial_bounds hL hLeps
-  have hslice := metricDistance_ge_of_separating_slices hg c
+  have hslice := Topology.ThreeManifold.metricDistance_ge_of_separating_slices hg c
     (fun k => (nk k).map '' (univ ×ˢ ({0} : Set ℝ))) e (i := i) (m := n) hin he
     (fun k _ _ => ⟨((nk k).center, 0), ⟨mem_univ _, mem_singleton 0⟩, (nk k).center_eq⟩)
     (fun k _ _ y hy => (nk k).central_sphere_subset_closedBall hy)
@@ -89,12 +89,12 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.mul_metricDistance_ge_of_neckC
   rw [Finset.sum_const, Nat.card_Ico, nsmul_eq_mul, ← Finset.mul_sum, Finset.sum_sub_distrib,
     ← Finset.mul_sum] at hsum
   have hmono : sQ * (∑ j ∈ Finset.Ico i n, ell' j - 2 * ∑ j ∈ Finset.Ico i n, e j) ≤
-      sQ * metricDistance g (c i) (c n) :=
+      sQ * Geometry.Metric.metricDistance g (c i) (c n) :=
     mul_le_mul_of_nonneg_left (by linarith) hsQ0
   have hcast : ((n - i : ℕ) : ℝ) * (A / 2) = A * ((n - i : ℕ) : ℝ) / 2 := by ring
   linarith
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.exists_minimizingArms_of_localNeckChain {g : SmoothRiemannianMetric ThreeSpaceModel M}
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_minimizingArms_of_localNeckChain {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
     (hg : RiemannianMetricComplete g) {eps L D : ℝ} (hL : 0 < L) (hLeps : L < eps⁻¹)
     (hLD : 3 * L ≤ D) (c : ℕ → M) (nk : ∀ k, SpatialNeck g eps (c k)) {m : ℕ}
     (hstep : ∀ k < 2 * m, c (k + 1) = (nk k).map ((nk k).center, L))
@@ -109,7 +109,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_minimizingArms_of_local
       (∀ j, Real.sqrt (metricScalarAt g (c m)) * ell j ∈ Icc D (2 * D)) ∧
       Real.arccos (9 / 2 * (14 / (Real.sqrt (1 - eps) * L)) - 1) ≤
         comparisonAngle (ell 0) (ell 1)
-          (metricDistance g ((arms 0).point (ell 0)) ((arms 1).point (ell 1))) := by
+          (Geometry.Metric.metricDistance g ((arms 0).point (ell 0)) ((arms 1).point (ell 1))) := by
   have hD : 0 < D := by linarith
   have hm : 0 < m := by
     rcases Nat.eq_zero_or_pos m with h | h
@@ -124,11 +124,11 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_minimizingArms_of_local
     (fun k _ hk => (hscalar k (by omega)).2) (fun k hk1 hk2 => hsep 0 k hk1 (by omega))
   rw [show 2 * m - m = m by omega] at hhigh
   rw [Nat.sub_zero] at hlow
-  have hcomm : metricDistance g (c 0) (c m) = metricDistance g (c m) (c 0) := by
-    unfold metricDistance
+  have hcomm : Geometry.Metric.metricDistance g (c 0) (c m) = Geometry.Metric.metricDistance g (c m) (c 0) := by
+    unfold Geometry.Metric.metricDistance
     rw [DifferentialGeometry.riemannianEDistOf_comm]
   rw [hcomm] at hlow
-  exact exists_minimizingArms_of_neckNecklace hg hL hLeps hLD c nk (i₀ := m) (m := 2 * m)
+  exact Topology.ThreeManifold.exists_minimizingArms_of_neckNecklace hg hL hLeps hLD c nk (i₀ := m) (m := 2 * m)
     (by omega) hstep (fun k hk => (hscalar k hk).1) hsep (by linarith) (by linarith)
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

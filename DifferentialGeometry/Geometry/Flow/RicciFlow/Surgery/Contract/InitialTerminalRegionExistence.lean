@@ -25,7 +25,7 @@ private theorem exists_initialTerminalRegion_of_component_regions
       ∃ B : ℝ, (r ^ 2)⁻¹ < B ∧ ∃ S : SmoothSphericalRegion D.stage,
         ∃ (F : TerminalNeckFrontier D S ε)
           (v : S.Boundary → D.slab.terminalRegularOpen)
-          (neck : ∀ b, SpatialNeck D.terminal.metric δ (v b)),
+          (neck : ∀ b, Geometry.Neck.SpatialNeck D.terminal.metric δ (v b)),
           (∀ b, F.chart b = (neck b).cylindricalChart ∧ |F.level b| ≤ 3) ∧
         S.region ⊆ Subtype.val '' connectedComponent y ∧
         (∀ x : D.slab.terminalRegularOpen, x ∈ connectedComponent y →
@@ -34,7 +34,7 @@ private theorem exists_initialTerminalRegion_of_component_regions
           metricScalarAt D.terminal.metric x ≤ B) :
     ∃ Λ : ℝ, 1 ≤ Λ ∧ ∃ (R : InitialTerminalRegion D ε Λ)
       (v : ∀ c : {c // c ∈ R.component}, (R.core c).Boundary → D.slab.terminalRegularOpen)
-      (neck : ∀ c b, SpatialNeck D.terminal.metric δ (v c b)),
+      (neck : ∀ c b, Geometry.Neck.SpatialNeck D.terminal.metric δ (v c b)),
       ∀ c b, (R.neckFrontier c).chart b = (neck c b).cylindricalChart ∧
         |(R.neckFrontier c).level b| ≤ 3 := by
   classical
@@ -57,7 +57,7 @@ private theorem exists_initialTerminalRegion_of_component_regions
           metricScalarAt D.terminal.metric x ≤ (r ^ 2)⁻¹ → x.val ∈ interior S.region) ∧
         ∃ (F : TerminalNeckFrontier D S ε)
           (v : S.Boundary → D.slab.terminalRegularOpen)
-          (neck : ∀ b, SpatialNeck D.terminal.metric δ (v b)),
+          (neck : ∀ b, Geometry.Neck.SpatialNeck D.terminal.metric δ (v b)),
           (∀ b, F.chart b = (neck b).cylindricalChart ∧ |F.level b| ≤ 3) ∧
         ∀ (b : S.Boundary) (z : Sphere 2),
           metricScalarAt D.terminal.metric ⟨(S.sphere b z).1, ht (S.sphere b z).2⟩ ≤
@@ -147,7 +147,7 @@ theorem exists_initialTerminalRegion_with_spatial_necks (D : OneStepIncoming.{u}
     (hε : 0 < ε) (hε1 : ε < 1) :
     ∃ δ Λ : ℝ, 0 < δ ∧ δ < ε ∧ 1 ≤ Λ ∧ ∃ (R : InitialTerminalRegion D ε Λ)
       (v : ∀ c : {c // c ∈ R.component}, (R.core c).Boundary → D.slab.terminalRegularOpen)
-      (neck : ∀ c b, SpatialNeck D.terminal.metric δ (v c b)),
+      (neck : ∀ c b, Geometry.Neck.SpatialNeck D.terminal.metric δ (v c b)),
       ∀ c b, (R.neckFrontier c).chart b = (neck c b).cylindricalChart ∧
         |(R.neckFrontier c).level b| ≤ 3 := by
   have ht : 0 ≤ D.endTime := D.startTime_nonneg.trans D.startTime_lt_endTime.le

@@ -16,15 +16,15 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 theorem spatialRound_volume_lower_of_degree_bound
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {ε : ℝ} {x : M} {U : Set M}
-    (D : SpatialRoundComponent g ε x U) (y₀ : U) (N : ℕ)
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {ε : ℝ} {x : M} {U : Set M}
+    (D : Geometry.Neck.SpatialRoundComponent g ε x U) (y₀ : U) (N : ℕ)
     (hN : Nat.card (FundamentalGroup U y₀) ≤ N) :
     ENNReal.ofReal ((4 * Real.sqrt 3 * Real.pi / (N : ℝ)) /
       (metricScalarAt g x * Real.sqrt (metricScalarAt g x))) ≤
-      riemannianVolumeMeasure ThreeSpaceModel M g U := by
+      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M g U := by
   obtain ⟨_hf,hpos,hvolume⟩ := spatialRound_volume_lower_div_fundamental_degree D y₀
   apply le_trans (ENNReal.ofReal_le_ofReal ?_) hvolume
   apply div_le_div_of_nonneg_right _ (mul_nonneg D.Q_pos.le (Real.sqrt_nonneg _))
@@ -32,8 +32,8 @@ theorem spatialRound_volume_lower_of_degree_bound
     (by exact_mod_cast hN)
 
 def ReservedCanonicalWitness.ofDegreeBound
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {ε C1 C2 : ℝ} {x : M}
-    (W : SpatialCanonicalWitness g ε C1 C2 x) (hc : W.capTubeHasNeckChart ε) (N : ℕ)
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {ε C1 C2 : ℝ} {x : M}
+    (W : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 x) (hc : W.capTubeHasNeckChart ε) (N : ℕ)
     (hN : ¬ W.alternative.requiresVolume →
       Nat.card (FundamentalGroup W.domain.carrier ⟨x, interior_subset W.center_inside⟩) ≤ N) :
     ReservedCanonicalWitness g ε C1 C2 (4 * Real.sqrt 3 * Real.pi / (N : ℝ)) x where
@@ -52,11 +52,11 @@ def ReservedCanonicalWitness.ofDegreeBound
 
 theorem exists_uniform_ball_volume_lower_of_canonicalWitness_degreeBound (ε C1 C2 : ℝ) (N : ℕ) (hN : 0 < N) :
     ∃ κ : ℝ, 0 < κ ∧ ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {x : P.Carrier}
-      (W : SpatialCanonicalWitness g ε C1 C2 x), W.capTubeHasNeckChart ε →
+      (W : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 x), W.capTubeHasNeckChart ε →
       (¬ W.alternative.requiresVolume →
         Nat.card (FundamentalGroup W.domain.carrier ⟨x, interior_subset W.center_inside⟩) ≤ N) →
       ∀ r : ℝ, 0 < r → r^4 * normSq0S g x 4 (metricRm04At g x) ≤ 1 →
-      ENNReal.ofReal (κ*r^3) ≤ riemannianVolumeMeasure ThreeSpaceModel P.Carrier g
+      ENNReal.ofReal (κ*r^3) ≤ riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.Carrier g
         (riemannianBallOf g x r) := by
   obtain ⟨κ,hκ,hball⟩ := exists_ball_volume_of_reservedCanonicalWitness.{u} ε C1 C2
     (4 * Real.sqrt 3 * Real.pi / (N : ℝ)) (by positivity)

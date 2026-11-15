@@ -25,26 +25,26 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted Poin
   PointedFlowData.t2 PointedFlowData.sigmaCompact
 private local instance sphereTwoC1 : IsManifold SphereModel 1 (Sphere 2) :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance cylinderC1 : IsManifold Neck.CylinderModel 1 Cylinder :=
+private local instance cylinderC1 : IsManifold Neck.CylinderModel 1 Neck.Cylinder :=
   IsManifold.of_le (n := ∞) (by decide)
 
-variable {P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval}
-private local instance sourceC1 : IsManifold ThreeSpaceModel 1 P.M :=
+variable {P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval}
+private local instance sourceC1 : IsManifold Topology.Manifold.ThreeSpaceModel 1 P.M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem ShrinkingCylinderCover.projection_eq_diagonal (C : ShrinkingCylinderCover P)
-    (hdiag : C.DiagonalModel) (z : Cylinder) :
+    (hdiag : C.DiagonalModel) (z : Neck.Cylinder) :
     C.projection (cylinderDiagonalDiffeomorph z) = C.projection z := by
   have hd := (hdiag.2 cylinderDiagonalDiffeomorph.toHomeomorph).mpr (Or.inr rfl)
   exact congrFun hd z
 
 theorem ShrinkingCylinderCover.projection_edist_le_of_scalar_at_base_one
-    (C : ShrinkingCylinderCover P) (hbase : PointedFlowScalarAtBase P 1) (z w : Cylinder) :
+    (C : ShrinkingCylinderCover P) (hbase : PointedFlowScalarAtBase P 1) (z w : Neck.Cylinder) :
     riemannianEDistOf (P.S.base.metric 0) (C.projection z) (C.projection w) ≤
       riemannianEDistOf (Neck.cylinderReference.metric 0) z w := by
-  have hmetric : ∀ q : Cylinder, ∀ v : TangentSpace Neck.CylinderModel q,
+  have hmetric : ∀ q : Neck.Cylinder, ∀ v : TangentSpace Neck.CylinderModel q,
       (P.S.base.metric 0).inner (C.projection q)
-        (mfderiv Neck.CylinderModel ThreeSpaceModel C.projection q v) (mfderiv Neck.CylinderModel ThreeSpaceModel C.projection q v) ≤
+        (mfderiv Neck.CylinderModel Topology.Manifold.ThreeSpaceModel C.projection q v) (mfderiv Neck.CylinderModel Topology.Manifold.ThreeSpaceModel C.projection q v) ≤
       (1 : ℝ) * (Neck.cylinderReference.metric 0).inner q v v := by
     rintro ⟨y, s⟩ ⟨v, a⟩
     have hh := C.projection_metric 0 le_rfl y s v v a a
@@ -64,15 +64,15 @@ theorem ShrinkingCylinderCover.projection_edist_le_of_scalar_at_base_one
   simpa only [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] using hh
 
 theorem exists_diagonal_projection_distance_upper_constant :
-    ∃ D : ℝ, 0 < D ∧ ∀ (P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
+    ∃ D : ℝ, 0 < D ∧ ∀ (P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
       (C : ShrinkingCylinderCover P), C.DiagonalModel → PointedFlowScalarAtBase P 1 →
-      ∀ z w : Cylinder,
+      ∀ z w : Neck.Cylinder,
         (riemannianEDistOf (P.S.base.metric 0) (C.projection z) (C.projection w)).toReal ≤
           abs (|z.2| - |w.2|) + D := by
   obtain ⟨D, hD, hbound⟩ := Neck.exists_cylinderReference_axial_distance_error
   refine ⟨D, hD, ?_⟩
   intro P C hdiag hbase z w
-  have hup (a b : Cylinder) :
+  have hup (a b : Neck.Cylinder) :
       (riemannianEDistOf (P.S.base.metric 0) (C.projection a) (C.projection b)).toReal ≤
         |a.2 - b.2| + D := by
     have hfin : riemannianEDistOf (Neck.cylinderReference.metric 0) a b ≠ ⊤ :=
@@ -94,7 +94,7 @@ theorem exists_diagonal_projection_distance_upper_constant :
   · simpa only [abs_of_nonpos hz, abs_of_nonpos hw, neg_sub_neg, abs_sub_comm] using hup z w
 
 theorem ShrinkingCylinderCover.abs_height_eq_of_projection_eq_diagonal
-    (C : ShrinkingCylinderCover P) (hdiag : C.DiagonalModel) {z w : Cylinder}
+    (C : ShrinkingCylinderCover P) (hdiag : C.DiagonalModel) {z w : Neck.Cylinder}
     (heq : C.projection z = C.projection w) : |z.2| = |w.2| := by
   obtain ⟨e, he⟩ := hdiag.1
   have hquot : CylinderDiagonalQuotient.proj z = CylinderDiagonalQuotient.proj w := by
@@ -127,7 +127,7 @@ private theorem shrinkingCylinderCover_localPullMetric_eq_of_scalar_at_base_one
 
 theorem ShrinkingCylinderCover.abs_height_sub_le_projection_distance
     (C : ShrinkingCylinderCover P) (hdiag : C.DiagonalModel)
-    (hbase : PointedFlowScalarAtBase P 1) (z w : Cylinder) :
+    (hbase : PointedFlowScalarAtBase P 1) (z w : Neck.Cylinder) :
     abs (|z.2| - |w.2|) ≤
       (riemannianEDistOf (P.S.base.metric 0) (C.projection z) (C.projection w)).toReal := by
   have hpull := shrinkingCylinderCover_localPullMetric_eq_of_scalar_at_base_one C hbase
@@ -151,7 +151,7 @@ theorem ShrinkingCylinderCover.abs_height_sub_le_projection_distance
 
 theorem ShrinkingCylinderCover.exists_nonnegative_height_lift
     (C : ShrinkingCylinderCover P) (hdiag : C.DiagonalModel) (x : P.M) :
-    ∃ z : Cylinder, 0 ≤ z.2 ∧ C.projection z = x := by
+    ∃ z : Neck.Cylinder, 0 ≤ z.2 ∧ C.projection z = x := by
   obtain ⟨z, hz⟩ := C.surjective x
   change C.projection z = x at hz
   by_cases hheight : 0 ≤ z.2
@@ -161,9 +161,9 @@ theorem ShrinkingCylinderCover.exists_nonnegative_height_lift
     linarith
 
 theorem exists_diagonal_radial_error_constant :
-    ∃ D : ℝ, 0 < D ∧ ∀ (P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
+    ∃ D : ℝ, 0 < D ∧ ∀ (P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
       (C : ShrinkingCylinderCover P), C.DiagonalModel → PointedFlowScalarAtBase P 1 →
-      ∀ z w : Cylinder, 0 ≤ z.2 → 0 ≤ w.2 →
+      ∀ z w : Neck.Cylinder, 0 ≤ z.2 → 0 ≤ w.2 →
         (riemannianEDistOf (P.S.base.metric 0) (C.projection z) (C.projection w)).toReal ≤
           |z.2 - w.2| + D := by
   obtain ⟨D, hD, hup⟩ := exists_diagonal_projection_distance_upper_constant

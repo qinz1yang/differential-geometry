@@ -171,12 +171,12 @@ theorem neckThreshold_mono (Hp : DifferentialGeometry.RicciFlow.LongTime.Analyti
 theorem sliceSlab_canonical (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (s : RegularSlice F.observation) :
     ∀ x, (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < (sliceSlab F s).flow.scalar s.time x →
-      ∃ W : SpatialCanonicalWitness ((sliceSlab F s).flow.base.metric s.time)
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((sliceSlab F s).flow.base.metric s.time)
           Hp.epsilon Hp.C1 Hp.C2 x, W.capTubeHasNeckChart Hp.epsilon := by
   obtain ⟨hst, hm⟩ := postData_slice F s s.time (slice_preceding F s).le le_rfl
   exact stageMetric_transport hst hm
     (fun Q m => ∀ x : Q.Carrier, (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt m x →
-      ∃ W : SpatialCanonicalWitness m Hp.epsilon Hp.C1 Hp.C2 x,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness m Hp.epsilon Hp.C1 Hp.C2 x,
         W.capTubeHasNeckChart Hp.epsilon)
     (Hp.canonical s.time s.positive.le)
 
@@ -268,7 +268,7 @@ theorem sliceSlab_gradient (Hp : DifferentialGeometry.RicciFlow.LongTime.Analyti
   obtain ⟨hst, hm⟩ := postData_slice F s τ hτ.1.le hτ.2.le
   have key := stageMetric_transport hst hm
     (fun Q m => ∀ x : Q.Carrier, (Hp.parameters.neckRadius τ ^ 2)⁻¹ < metricScalarAt m x →
-      ∀ w : TangentSpace ThreeSpaceModel x, |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt m) x w)| ≤
+      ∀ w : TangentSpace Topology.Manifold.ThreeSpaceModel x, |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt m) x w)| ≤
         Hp.C2 * metricScalarAt m x * Real.sqrt (metricScalarAt m x) *
           Real.sqrt (m.inner x w w))
     (fun x hx w => by

@@ -101,7 +101,7 @@ private theorem normalizedNeck_map_mfderiv_eq
     (hmap : ∀ z : neckBuffer δ, (N.chart z).1 = nk.map z.1)
     (z : neckBuffer δ) (v : TangentSpace NeckCylinderModel z) :
     mfderiv NeckCylinderModel ThreeModel N.chart z v =
-      mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map z.1 v := by
+      mfderiv Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel nk.map z.1 v := by
   have hsource : z.1 ∈ nk.map.source := nk.domain
     ⟨mem_univ _, by have := z.2.1; linarith, z.2.2.trans_le hfit⟩
   have heq : (fun y : neckBuffer δ => (N.chart y).1) =
@@ -149,7 +149,7 @@ theorem TerminalLimitMetric.strongNeck_comparison_timeJet_eq
     (fun q u => nk.comparison.jet q u z.1 w) F
     (fun q u hu => nk.comparison.jet_succ q u hu z.1 hdomain w) ?_ ?_ q v hv
   · intro b u hu
-    have hB := Perelman.CanonicalNeighborhood.FiniteHorn.hasDerivWithinAt_rescaled_time_tower_parabolicTime
+    have hB := Geometry.Neck.hasDerivWithinAt_rescaled_time_tower_parabolicTime
       (fun q u => B q u (N.chart z) slots) t Q
       (fun u hu => (htime u hu).imp_right le_of_lt)
       (fun q u hu => (tensor0SEvalCLM (I := ThreeModel) slots).hasFDerivAt.comp_hasDerivWithinAt

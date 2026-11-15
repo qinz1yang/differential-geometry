@@ -65,17 +65,17 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 theorem pointed_local_flow_rescaled_cone_exclusion
-    {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel}
+    {X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
     {f : ℕ → ℕ} (F : PointedRiemannianConvergenceMaps X P f) (C : MetricConvergenceData F)
     (hcanonical : ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
     (V : TopologicalSpace.Opens P.M) (hsource : ∀ n, (V : Set P.M) ⊆ (F.partialDiffeomorph n).source)
-    {D : RealTimeInterval} (S : ℕ → SolutionOn (I := ThreeSpaceModel) (M := V) D)
+    {D : RealTimeInterval} (S : ℕ → SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := V) D)
     (hS : ∀ n, IsSolutionOn (S n))
     {tau : ℝ} (htau : 0 < tau) (hslab : Icc (-tau) 0 ⊆ D.carrier)
     (hreg : Ico (-tau) 0 ⊆ D.regular)
-    (hterminal : ∀ n (x : V) (v w : TangentSpace ThreeSpaceModel x),
+    (hterminal : ∀ n (x : V) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
       ((S n).base.metric 0).inner x v w = (X.obj (f n)).metric.inner (F.partialDiffeomorph n x)
-        (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph n) x v) (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph n) x w))
+        (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph n) x v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph n) x w))
     (hcurv : ∀ K : Set V, IsCompact K → ∀ m : ℕ,
       ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ n in atTop, ∀ t ∈ Icc (-tau) 0, ∀ x ∈ K,
         curvDerivNorm m ((S n).base.metric t) x ≤ B)
@@ -109,17 +109,17 @@ theorem pointed_local_flow_rescaled_cone_exclusion
   intro p hscalar W instW q d cone x maps rho hrho hrho0 hbase R lower B hR hlower
     hcompact hcenter hcover hdist
   let _ : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel V.isOpen)
+    (Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel V.isOpen)
   obtain ⟨_, _, g, hzero, hsol, hnonneg, _⟩ :=
     exists_nonnegative_solution_subsequence_of_pointed_terminal_pullback F C hcanonical V hsource
       S hS (neg_lt_zero.mpr htau) hslab hreg hterminal hcurv hPhi Q hQpos hQ hpinching
-  let T : SolutionOn (I := ThreeSpaceModel) (M := V)
+  let T : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := V)
       (RealTimeInterval.closed (-tau) 0 (neg_nonpos.mpr htau.le)) := {base.metric := g}
   have hsec : ∀ t ∈ Icc (-tau) 0, SecLower (T.base.metric t) 0 univ := by
     intro t ht z _ v w
     have h := (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
       (g t) z (by simp [ThreeSpace])).mp (hnonneg t ht z) v w
-    have hslots : (fun i => ![v, w, w, v] i) = vec4 (I := ThreeSpaceModel) v w w v := by
+    have hslots : (fun i => ![v, w, w, v] i) = vec4 (I := Topology.Manifold.ThreeSpaceModel) v w w v := by
       funext i
       fin_cases i <;> rfl
     simpa only [T, zero_mul, metricRm04StandardAt_apply, hslots] using h
@@ -128,32 +128,32 @@ theorem pointed_local_flow_rescaled_cone_exclusion
     rfl
   have hscalar0 : metricScalarAt (g 0) p ≠ 0 := by rw [hzero]; exact hscalar
   apply solution_not_rescaled_cone_limit (M := V) htau
-    ({base.metric := g} : SolutionOn (I := ThreeSpaceModel) (M := V)
+    ({base.metric := g} : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := V)
       (RealTimeInterval.closed (-tau) 0 (neg_nonpos.mpr htau.le)))
     hsol hmetric0 hsec p hscalar0 cone x maps rho hrho hrho0 hbase hR hlower
     hcompact hcenter hcover hdist
 
 theorem pointed_local_flow_on_rescaled_end_exclusion
-    {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
+    {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
     [SigmaCompactSpace W]
-    (gW : SmoothRiemannianMetric ThreeSpaceModel W)
+    (gW : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
     (hWmetric : ∀ a b : W, edist a b = riemannianEDistOf gW a b)
     (x : ℕ → W) (A : ℕ → ℝ) (hA : ∀ n, 0 < A n) :
-    let X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel :=
+    let X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel :=
       { obj := fun n => { M := W, basepoint := x n, metric := scaleMetric (A n) (hA n) gW } }
-    ∀ (P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel) (f : ℕ → ℕ)
+    ∀ (P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel) (f : ℕ → ℕ)
       (F : PointedRiemannianConvergenceMaps X P f) (C : MetricConvergenceData F),
       (∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData F n) →
       ∀ (V : TopologicalSpace.Opens P.M) (hp : P.basepoint ∈ V),
       (∀ n, (V : Set P.M) ⊆ (F.partialDiffeomorph n).source) →
-      ∀ (D : RealTimeInterval) (S : ℕ → SolutionOn (I := ThreeSpaceModel) (M := V) D),
+      ∀ (D : RealTimeInterval) (S : ℕ → SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := V) D),
       (∀ n, IsSolutionOn (S n)) → ∀ tau : ℝ, 0 < tau →
       Icc (-tau) 0 ⊆ D.carrier → Ico (-tau) 0 ⊆ D.regular →
-      (∀ n (z : V) (v w : TangentSpace ThreeSpaceModel z),
+      (∀ n (z : V) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel z),
         ((S n).base.metric 0).inner z v w =
           (scaleMetric (A (f n)) (hA (f n)) gW).inner (F.partialDiffeomorph n z)
-            (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph n) z v)
-            (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph n) z w)) →
+            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph n) z v)
+            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph n) z w)) →
       (∀ K : Set V, IsCompact K → ∀ m : ℕ,
         ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ n in atTop, ∀ t ∈ Icc (-tau) 0, ∀ z ∈ K,
           curvDerivNorm m ((S n).base.metric t) z ≤ B) →
@@ -180,7 +180,7 @@ theorem pointed_local_flow_on_rescaled_end_exclusion
           (fun z : V => F.partialDiffeomorph n z) '' Metric.closedBall p r) →
       (∀ eta : ℝ, 0 < eta → ∀ᶠ n in atTop,
         ∀ z ∈ Metric.closedBall p r, ∀ y ∈ Metric.closedBall p r,
-          |metricDistance (scaleMetric (A (f n)) (hA (f n)) gW)
+          |Geometry.Metric.metricDistance (scaleMetric (A (f n)) (hA (f n)) gW)
             (F.partialDiffeomorph n z) (F.partialDiffeomorph n y) - dist z y| < eta) → False := by
   dsimp only
   intro P f F C hcanonical V hp hsource D S hS tau htau hslab hreg hterminal hcurv
@@ -211,8 +211,8 @@ theorem pointed_local_flow_on_rescaled_end_exclusion
     rw [← hWmetric, edist_dist,
       ENNReal.ofReal_le_ofReal_iff (mul_pos (div_pos hr (by norm_num)) (hrho n)).le, dist_comm]
   have hdistScaled (n : ℕ) (z y : W) :
-      metricDistance (scaleMetric (A (f n)) (hA (f n)) gW) z y = dist z y / rho n := by
-    rw [metricDistance, edistOf_scale, ENNReal.toReal_mul,
+      Geometry.Metric.metricDistance (scaleMetric (A (f n)) (hA (f n)) gW) z y = dist z y / rho n := by
+    rw [Geometry.Metric.metricDistance, edistOf_scale, ENNReal.toReal_mul,
       ENNReal.toReal_ofReal (Real.sqrt_nonneg _), ← hWmetric, edist_dist,
       ENNReal.toReal_ofReal dist_nonneg]
     dsimp only [rho]
@@ -230,12 +230,12 @@ theorem pointed_local_flow_on_rescaled_end_exclusion
     simpa only [hdistScaled] using hn z hz y hy
 
 theorem pointed_source_flow_rescaled_cone_exclusion_of_local_comparison
-    {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel}
+    {X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
     {f : ℕ → ℕ} (F : PointedRiemannianConvergenceMaps X P f) (C : MetricConvergenceData F)
     (hcanonical : ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
     (V : TopologicalSpace.Opens P.M) (hp : P.basepoint ∈ V) [PathConnectedSpace V]
     (hsource : ∀ n, (V : Set P.M) ⊆ (F.partialDiffeomorph n).source)
-    {D : RealTimeInterval} (S : ∀ n, SolutionOn (I := ThreeSpaceModel) (M := (X.obj (f n)).M) D)
+    {D : RealTimeInterval} (S : ∀ n, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := (X.obj (f n)).M) D)
     (hS : ∀ n, IsSolutionOn (S n))
     {tau : ℝ} (htau : 0 < tau) (hslab : Icc (-tau) 0 ⊆ D.carrier)
     (hreg : Ico (-tau) 0 ⊆ D.regular)
@@ -251,14 +251,14 @@ theorem pointed_source_flow_rescaled_cone_exclusion_of_local_comparison
         (metricAlgebraicCurvatureTensorAt ((S n).base.metric t) (F.partialDiffeomorph n x))
         (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi
           (metricScalarAt ((S n).base.metric t) (F.partialDiffeomorph n x))))
-    {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
-    (gW : SmoothRiemannianMetric ThreeSpaceModel W)
+    {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
+    (gW : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
     (hWmetric : ∀ a b : W, edist a b = riemannianEDistOf gW a b)
     {q : UniformSpace.Completion W} {d : ℝ}
     (cone : DifferentialGeometry.Toponogov.PuncturedConeApproximation q d)
     (x : ℕ → W) (scale : ℕ → ℝ) (hscale : ∀ n, 0 < scale n)
     (hscaleTop : Tendsto scale atTop atTop)
-    (Bmap : ∀ n, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel W (X.obj (f n)).M ∞)
+    (Bmap : ∀ n, PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W (X.obj (f n)).M ∞)
     {R lower upper : ℝ} (hR : 0 < R) (hlower : 0 < lower)
     (hBsource : ∀ n, riemannianClosedBallOf (scaleMetric (scale n) (hscale n) gW) (x n) R ⊆ (Bmap n).source)
     (hBbase : ∀ n, Bmap n (x n) = (X.obj (f n)).basepoint)
@@ -266,20 +266,20 @@ theorem pointed_source_flow_rescaled_cone_exclusion_of_local_comparison
       (Bmap n) '' riemannianClosedBallOf (scaleMetric (scale n) (hscale n) gW) (x n) R)
     (hBconv : ∀ eta : ℝ, 0 < eta → ∀ᶠ n in atTop,
       ∀ y ∈ riemannianClosedBallOf (scaleMetric (scale n) (hscale n) gW) (x n) R,
-      ∀ v : TangentSpace ThreeSpaceModel y,
+      ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
         (1-eta)*(scaleMetric (scale n) (hscale n) gW).inner y v v ≤
-          (X.obj (f n)).metric.inner (Bmap n y) (mfderiv ThreeSpaceModel ThreeSpaceModel (Bmap n) y v) (mfderiv ThreeSpaceModel ThreeSpaceModel (Bmap n) y v) ∧
-        (X.obj (f n)).metric.inner (Bmap n y) (mfderiv ThreeSpaceModel ThreeSpaceModel (Bmap n) y v) (mfderiv ThreeSpaceModel ThreeSpaceModel (Bmap n) y v) ≤
+          (X.obj (f n)).metric.inner (Bmap n y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Bmap n) y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Bmap n) y v) ∧
+        (X.obj (f n)).metric.inner (Bmap n y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Bmap n) y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Bmap n) y v) ≤
           (1+eta)*(scaleMetric (scale n) (hscale n) gW).inner y v v)
     (hcenter : ∀ᶠ n in atTop, dist (x n : UniformSpace.Completion W) q /
       (1 / Real.sqrt (scale n)) ∈ Icc lower upper) : False := by
   let _ : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel V.isOpen)
+    (Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel V.isOpen)
   choose L hL hmetric using fun n => Perelman.KappaSolutions.exists_local_solution_of_partialDiffeomorph
     (S n) (hS n) (F.partialDiffeomorph n) V (hsource n)
-  have hterm (n) (z : V) (v w : TangentSpace ThreeSpaceModel z) :
+  have hterm (n) (z : V) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel z) :
       ((L n).base.metric 0).inner z v w = (X.obj (f n)).metric.inner (F.partialDiffeomorph n z)
-        (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph n) z v) (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph n) z w) := by
+        (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph n) z v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph n) z w) := by
     rw [hmetric,hterminal]
   have hjets : ∀ K : Set V, IsCompact K → ∀ m : ℕ,
       ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ n in atTop, ∀ t ∈ Icc (-tau) 0, ∀ z ∈ K,
@@ -305,7 +305,7 @@ theorem pointed_source_flow_rescaled_cone_exclusion_of_local_comparison
     exact curvatureOperatorLowerBoundAt_of_partialDiffeomorph_restriction
       (F.partialDiffeomorph n) V (hsource n) ((L n).base.metric t)
       ((S n).base.metric t) (hmetric n t) z _ (hn z)
-  let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeSpaceModel) V ⟨⟨P.basepoint,hp⟩⟩
+  let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := Topology.Manifold.ThreeSpaceModel) V ⟨⟨P.basepoint,hp⟩⟩
   let compare := fun n => (inc.trans (F.partialDiffeomorph n)).trans (Bmap n).symm
   obtain ⟨ψ,hψ,g,hg0,hg,hcone,_,r,hr,hKr,hbase,hcap,hdist⟩ :=
     exists_nonnegative_local_flow_with_end_comparison F C hcanonical V hp hsource L hL
@@ -322,7 +322,7 @@ theorem pointed_source_flow_rescaled_cone_exclusion_of_local_comparison
     intro t ht z _ v w
     have hn := (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
       (g t) z (by simp [ThreeSpace])).mp (hcone t ht z) v w
-    have hslots : (fun i => ![v,w,w,v] i) = vec4 (I := ThreeSpaceModel) v w w v := by
+    have hslots : (fun i => ![v,w,w,v] i) = vec4 (I := Topology.Manifold.ThreeSpaceModel) v w w v := by
       funext i
       fin_cases i <;> rfl
     simpa only [SecLower,zero_mul,metricRm04StandardAt_apply,hslots] using hn
@@ -347,16 +347,16 @@ theorem pointed_source_flow_rescaled_cone_exclusion_of_local_comparison
     change riemannianEDistOf gW (x n) z ≤ ENNReal.ofReal (r/4*rho n) ↔ dist z (x n) ≤ r/4*rho n
     rw [← hWmetric,edist_dist,
       ENNReal.ofReal_le_ofReal_iff (mul_pos (div_pos hr (by norm_num)) (hrho n)).le,dist_comm]
-  have hdistScaled (n) (a b : W) : metricDistance (scaleMetric (scale n) (hscale n) gW) a b =
+  have hdistScaled (n) (a b : W) : Geometry.Metric.metricDistance (scaleMetric (scale n) (hscale n) gW) a b =
       dist a b / rho n := by
-    rw [metricDistance,edistOf_scale,ENNReal.toReal_mul,ENNReal.toReal_ofReal (Real.sqrt_nonneg _),
+    rw [Geometry.Metric.metricDistance,edistOf_scale,ENNReal.toReal_mul,ENNReal.toReal_ofReal (Real.sqrt_nonneg _),
       ← hWmetric,edist_dist,ENNReal.toReal_ofReal dist_nonneg]
     dsimp only [rho]
     rw [one_div,div_inv_eq_mul,mul_comm]
-  have hdist0 (a b : V) : metricDistance (g 0) a b = dist a b := by
-    rw [metricDistance,← hmetric0,edist_dist,ENNReal.toReal_ofReal dist_nonneg]
+  have hdist0 (a b : V) : Geometry.Metric.metricDistance (g 0) a b = dist a b := by
+    rw [Geometry.Metric.metricDistance,← hmetric0,edist_dist,ENNReal.toReal_ofReal dist_nonneg]
   apply solution_not_rescaled_cone_limit htau
-    ({base.metric := g} : SolutionOn (I := ThreeSpaceModel) (M := V)
+    ({base.metric := g} : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := V)
       (RealTimeInterval.closed (-tau) 0 (neg_nonpos.mpr htau.le)))
     hg hmetric0 hsec p (by rw [hscalar]; exact one_ne_zero) cone x
     (fun n z => compare n z) rho hrho hrho0 hbase hr hlower (hball ▸ hKr) hcenter
@@ -369,8 +369,8 @@ theorem pointed_source_flow_rescaled_cone_exclusion_of_local_comparison
     filter_upwards [hdist eta heta] with n hn
     intro a ha b hb
     have hh := hn a (hball.symm ▸ ha) b (hball.symm ▸ hb)
-    change |metricDistance (scaleMetric (scale n) (hscale n) gW) (compare n a) (compare n b) -
-      metricDistance (g 0) a b| < eta at hh
+    change |Geometry.Metric.metricDistance (scaleMetric (scale n) (hscale n) gW) (compare n a) (compare n b) -
+      Geometry.Metric.metricDistance (g 0) a b| < eta at hh
     rwa [hdistScaled,hdist0] at hh
 
 end DifferentialGeometry.RicciFlow

@@ -27,7 +27,7 @@ private theorem exists_smoothSphericalRegion_of_filled_neck_frontier
     (U : TopologicalSpace.Opens P.Carrier) (g : SmoothRiemannianMetric ThreeModel U)
     {ι : Type u} [Finite ι] {eps : ℝ}
     (point : ι → U)
-    (neck : ∀ i, SpatialNeck g eps (point i)) (level : ι → ℝ)
+    (neck : ∀ i, Geometry.Neck.SpatialNeck g eps (point i)) (level : ι → ℝ)
     (hlevel : ∀ i, |level i| < eps⁻¹)
     (hdisjoint : Pairwise (fun i j => Disjoint
       (range (fun q : Sphere 2 => (neck i).map (q, level i)))
@@ -55,7 +55,7 @@ private theorem exists_smoothSphericalRegion_of_filled_neck_frontier
             c.toFun p = ((neck i.val).map (p.1, level i.val + σ * (p.2 : ℝ))).val ∧
             (c.toFun p ∈ S.region ↔ (p.2 : ℝ) ≤ 0) ∧
             (c.toFun p ∈ interior S.region ↔ (p.2 : ℝ) < 0) := by
-  have hsmooth (i : ι) : IsSmoothEmbedding SphereModel ThreeSpaceModel ∞
+  have hsmooth (i : ι) : IsSmoothEmbedding SphereModel Topology.Manifold.ThreeSpaceModel ∞
       (fun q : Sphere 2 => (neck i).map (q, level i)) :=
     (neck i).isSmoothEmbedding_level (hlevel i)
   let V := W ∪ C
@@ -156,7 +156,7 @@ theorem exists_smoothSphericalRegion_union_compact_exterior_component
     (U : TopologicalSpace.Opens P.Carrier) (g : SmoothRiemannianMetric ThreeModel U)
     {ι : Type u} [Finite ι] {eps : ℝ}
     (point : ι → U)
-    (neck : ∀ i, SpatialNeck g eps (point i)) (level : ι → ℝ)
+    (neck : ∀ i, Geometry.Neck.SpatialNeck g eps (point i)) (level : ι → ℝ)
     (hlevel : ∀ i, |level i| < eps⁻¹)
     (hdisjoint : Pairwise (fun i j => Disjoint
       (range (fun q : Sphere 2 => (neck i).map (q, level i)))
@@ -190,7 +190,7 @@ theorem exists_smoothSphericalRegion_union_compact_exterior_component
   let _ : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
     (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
       (0 : ThreeSpace) (by norm_num : (0 : ℝ) ≤ 1))
-  let e : ι → PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder U ∞ := fun i =>
+  let e : ι → PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder U ∞ := fun i =>
     (((Diffeomorph.refl SphereModel (Sphere 2) ∞).prodCongr
       (DifferentialGeometry.Topology.translateDiffeomorph (level i))).toPartialDiffeomorph).trans
       (neck i).map
@@ -204,7 +204,7 @@ theorem exists_smoothSphericalRegion_union_compact_exterior_component
   let _ : ChartedSpace (EuclideanSpace ℝ (Fin (2 + 1))) U :=
     inferInstanceAs (ChartedSpace ThreeSpace U)
   let _ : IsManifold (𝓡 (2 + 1)) ∞ U :=
-    inferInstanceAs (IsManifold ThreeSpaceModel ∞ U)
+    inferInstanceAs (IsManifold Topology.Manifold.ThreeSpaceModel ∞ U)
   obtain ⟨_, hregular, hfront, _⟩ :=
     exists_smoothBoundaryAtlas_union_connectedComponentIn_closed_exterior
       (n := 2)
@@ -225,7 +225,7 @@ theorem exists_smoothSphericalRegion_of_compact_bridging_exterior_components
     (U : TopologicalSpace.Opens P.Carrier) (g : SmoothRiemannianMetric ThreeModel U)
     [PreconnectedSpace U] {ι : Type u} [Finite ι] {eps : ℝ}
     (point : ι → U)
-    (neck : ∀ i, SpatialNeck g eps (point i)) (level : ι → ℝ)
+    (neck : ∀ i, Geometry.Neck.SpatialNeck g eps (point i)) (level : ι → ℝ)
     (hlevel : ∀ i, |level i| < eps⁻¹)
     (hdisjoint : Pairwise (fun i j => Disjoint
       (range (fun q : Sphere 2 => (neck i).map (q, level i)))
@@ -319,7 +319,7 @@ theorem exists_smoothSphericalRegion_of_spatial_neck_exterior_tolerance :
       ∀ (P : OrientedThreeStage.{u}) (U : TopologicalSpace.Opens P.Carrier)
         [PreconnectedSpace U] (g : SmoothRiemannianMetric ThreeModel U)
         (ι : Type u) [Finite ι] (point : ι → U)
-        (neck : ∀ i, SpatialNeck g eps (point i)) (level : ι → ℝ),
+        (neck : ∀ i, Geometry.Neck.SpatialNeck g eps (point i)) (level : ι → ℝ),
         (∀ i, |level i| ≤ 4) →
         Pairwise (fun i j => Disjoint
           (range (fun q : Sphere 2 => (neck i).map (q, level i)))
@@ -330,7 +330,7 @@ theorem exists_smoothSphericalRegion_of_spatial_neck_exterior_tolerance :
         (∀ i q, A < metricScalarAt g ((neck i).map (q, level i)) ∧
           metricScalarAt g ((neck i).map (q, level i)) ≤ B) →
         W.Nonempty →
-        (∀ x : U, x ∉ interior W → Nonempty (SpatialNeck g eps x)) →
+        (∀ x : U, x ∉ interior W → Nonempty (Geometry.Neck.SpatialNeck g eps x)) →
         (∀ R : ℝ, IsCompact {x : U | metricScalarAt g x ≤ R}) →
     ∃ (rep : ConnectedComponents ↥((interior W)ᶜ) → ↥((interior W)ᶜ))
       (chosen : Finset (ConnectedComponents ↥((interior W)ᶜ))),

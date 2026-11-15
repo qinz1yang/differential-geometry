@@ -51,14 +51,14 @@ theorem scalarEig_jet_le
     {K : Set EuclN} (hK : IsCompact K)
     (hK_sub : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g 0 0) (y : EuclN),
+      ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0) (y : EuclN),
         y ∈ K →
           ‖iteratedFDerivWithin ℝ m
               (tensorComponentEuclideanChart (I := I) (M := M) g 0 0
                 (eigenvectorSmooth (I := I) (M := M) g 0 0 i) α
                 Fin.elim0 Fin.elim0)
               (chartTargetEuclid (I := I) (M := M) α) y‖ ≤
-            C * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * k) := by
+            C * (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * k) := by
   classical
   obtain ⟨Cjet, hCjet_nn, hjet⟩ :=
     rawPullR_jet_le (I := I) (M := M) g 0 0 α
@@ -81,10 +81,10 @@ theorem scalarEig_jet_le
               (eigenvectorSmooth (I := I) (M := M) g 0 0 i)‖ :=
           hjet (eigenvectorSmooth (I := I) (M := M) g 0 0 i) y hy
     _ ≤ Cjet *
-          (Ceig * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * k)) :=
+          (Ceig * (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * k)) :=
       mul_le_mul_of_nonneg_left (heig i) hCjet_nn
     _ = (Cjet * Ceig) *
-          (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * k) := by
+          (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * k) := by
       ring
 
 end DifferentialGeometry.Analysis.Spectral

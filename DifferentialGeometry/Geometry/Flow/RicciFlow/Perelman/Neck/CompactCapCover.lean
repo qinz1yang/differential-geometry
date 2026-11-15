@@ -21,9 +21,9 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] {eps : ℝ}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] {eps : ℝ}
 
-private structure StaticStoppedCap (g : SmoothRiemannianMetric ThreeSpaceModel M) (eps : ℝ) where
+private structure StaticStoppedCap (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (eps : ℝ) where
   region : Set M
   cap : CapCore region
   point : M
@@ -33,12 +33,12 @@ private structure StaticStoppedCap (g : SmoothRiemannianMetric ThreeSpaceModel M
   frontier_eq : frontier region = range (fun q : Sphere 2 => neck.map (q, level))
   stopped : ¬ Nonempty (SpatialNeck g eps (neck.map (neck.center, level)))
 
-private def StaticStoppedCap.center {g : SmoothRiemannianMetric ThreeSpaceModel M} (T : StaticStoppedCap g eps) : M :=
+private def StaticStoppedCap.center {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} (T : StaticStoppedCap g eps) : M :=
   T.neck.map (T.neck.center, T.level)
 
 private theorem static_cap_frontier_nested_or_cover
     [PreconnectedSpace M]
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {W U : Set M}
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {W U : Set M}
     (old : CapCore W) {p : M}
     (nk : SpatialNeck g eps p) {level : ℝ} (hlevel : |level| ≤ 4)
     (hfront : frontier W = range (fun q : Sphere 2 => nk.map (q, level)))
@@ -89,8 +89,8 @@ private theorem static_cap_frontier_nested_or_cover
 theorem exists_compact_spatial_neck_cap_cover_alternatives_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [PreconnectedSpace M]
-        (g : SmoothRiemannianMetric ThreeSpaceModel M),
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [PreconnectedSpace M]
+        (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M),
         (∀ x : M, ¬ Nonempty (SpatialNeck g eps x) →
           ∃ (K : CompactDomain M) (v : M) (nk : SpatialNeck g eps v) (a : ℝ),
             0 < metricScalarAt g x ∧ Nonempty (CapCore K.carrier) ∧ |a| ≤ 4 ∧
@@ -128,7 +128,7 @@ theorem exists_compact_spatial_neck_cap_cover_alternatives_tolerance :
       (hsmall.trans (by norm_num) : eps ≤ 1 / 8646) T.neck.center T.bound rfl hball
     have hlevel : |T.level| < eps⁻¹ := T.bound.trans_lt
       ((lt_inv_comm₀ (by norm_num) T.neck.eps_pos).mpr (by linarith [T.neck.eps_small]))
-    have hfill := DifferentialGeometry.Topology.ThreeManifold.CapCore.exists_cap_core_side_of_sphere_embedding hcU.some
+    have hfill := CapCore.exists_cap_core_side_of_sphere_embedding hcU.some
       (fun q : Sphere 2 => T.neck.map (q, T.level)) (T.neck.isSmoothEmbedding_level hlevel)
       (by
         rintro z ⟨q, rfl⟩

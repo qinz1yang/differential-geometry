@@ -34,7 +34,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-noncomputable abbrev TensorEigenIdx.lambda
+noncomputable abbrev _root_.DifferentialGeometry.Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (i : TensorEigenIdx (I := I) (M := M) g r s) : ℝ :=
   Laplacian.laplacianEigenvalueOf i.fst.val

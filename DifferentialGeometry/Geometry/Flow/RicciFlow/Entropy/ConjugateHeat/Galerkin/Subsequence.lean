@@ -40,10 +40,10 @@ structure IsConjGalerkinSubseq
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (T : D.RegularTime) (tau : Real) (u0 : SmoothCcTensor
       (S.family.metric (T : Real)) 0 0)
-    (V : Nat → Real → TensorEigenIdx (I := I) (M := M)
+    (V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
       (S.family.metric (T : Real)) 0 0 → Real)
     (phi : Nat → Nat)
-    (ulim : Real → TensorEigenIdx (I := I) (M := M)
+    (ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
       (S.family.metric (T : Real)) 0 0 → Real) : Prop where
   cont : ∀ N i, i ∈ eigenFinset (I := I) (M := M)
     (S.family.metric (T : Real)) 0 0 N →
@@ -52,7 +52,7 @@ structure IsConjGalerkinSubseq
     ∀ i, i ∈ eigenFinset (I := I) (M := M)
       (S.family.metric (T : Real)) 0 0 N →
       HasDerivWithinAt (fun r => V N r i)
-        (-(TensorEigenIdx.lambda (I := I) (M := M) i) * V N t i +
+        (-(Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * V N t i +
           (scalarGalerkinPert (I := I) (M := M) S T t
             (scalarGalerkinVec (I := I) (M := M)
               (S.family.metric (T : Real))
@@ -91,10 +91,10 @@ omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem galerkin_lim_mass
     (q : SmoothRiemannianMetric I M) {tau : Real}
-    (Fs : Nat → Finset (TensorEigenIdx (I := I) (M := M) q 0 0))
+    (Fs : Nat → Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0))
     (phi : Nat → Nat)
-    (V : Nat → Real → TensorEigenIdx (I := I) (M := M) q 0 0 → Real)
-    (ulim : Real → TensorEigenIdx (I := I) (M := M) q 0 0 → Real)
+    (V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0 → Real)
+    (ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0 → Real)
     (hFs_phi : Tendsto (fun n => Fs (phi n)) atTop atTop)
     (hconv : ∀ i, TendstoUniformlyOn
       (fun n t => V (phi n) t i) (fun t => ulim t i)
@@ -217,13 +217,13 @@ theorem galerkin_subseq_on
     (hsolve :
       let q := S.family.metric (T : Real)
       ∀ (u0 : SmoothCcTensor q 0 0)
-        (Fs : Nat → Finset (TensorEigenIdx (I := I) (M := M) q 0 0)),
-        ∃ V : Nat → Real → TensorEigenIdx (I := I) (M := M) q 0 0 → Real,
+        (Fs : Nat → Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0)),
+        ∃ V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0 → Real,
           (∀ N i, i ∈ Fs N →
             ContinuousOn (fun t => V N t i) (Set.Icc (0 : Real) tau)) ∧
           (∀ N t, t ∈ Set.Ico (0 : Real) tau → ∀ i, i ∈ Fs N →
             HasDerivWithinAt (fun r => V N r i)
-              (-(TensorEigenIdx.lambda (I := I) (M := M) i) * V N t i +
+              (-(Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * V N t i +
                 (scalarGalerkinPert (I := I) (M := M) S T t
                   (scalarGalerkinVec (I := I) (M := M) q (Fs N) (V N t) 2)).coeff i)
               (Set.Ici t) t) ∧
@@ -243,15 +243,15 @@ theorem galerkin_subseq_on
       (Set.Icc (0 : Real) tau)) :
     let q := S.family.metric (T : Real)
     ∀ u0 : SmoothCcTensor q 0 0,
-        ∃ V : Nat → Real → TensorEigenIdx (I := I) (M := M) q 0 0 → Real,
+        ∃ V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0 → Real,
         ∃ phi : Nat → Nat,
-        ∃ ulim : Real → TensorEigenIdx (I := I) (M := M) q 0 0 → Real,
+        ∃ ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0 → Real,
           IsConjGalerkinSubseq (I := I) (M := M) S T tau u0 V phi ulim := by
   classical
   dsimp only at hsolve ⊢
   let q : SmoothRiemannianMetric I M := S.family.metric (T : Real)
   intro u0
-  let Fs : Nat → Finset (TensorEigenIdx (I := I) (M := M) q 0 0) :=
+  let Fs : Nat → Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0) :=
     eigenFinset (I := I) (M := M) q 0 0
   obtain ⟨V, hcont, hderiv, hinit, hsupp, henergy⟩ := hsolve u0 Fs
   obtain ⟨B0, hB0⟩ := henergy 0
@@ -261,7 +261,7 @@ theorem galerkin_subseq_on
     (galerkinEnergy_nonneg (I := I) (M := M) (Fs 0) (V 0) 0 0).trans
       (by simpa only [Nat.cast_zero] using hB0 0 0 htau0)
   have hcoord_sq (N : Nat) (t : Real) (ht : t ∈ Icc (0 : Real) tau)
-      (i : TensorEigenIdx (I := I) (M := M) q 0 0) :
+      (i : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0) :
       (V N t i) ^ 2 ≤ B0 := by
     by_cases hi : i ∈ Fs N
     · have hterm :
@@ -280,7 +280,7 @@ theorem galerkin_subseq_on
     · rw [hsupp N t i hi]
       simpa only [zero_pow (by decide : 2 ≠ 0)] using hB0_nonneg
   have hcoord (N : Nat) (t : Real) (ht : t ∈ Icc (0 : Real) tau)
-      (i : TensorEigenIdx (I := I) (M := M) q 0 0) :
+      (i : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0) :
       |V N t i| ≤ Real.sqrt B0 := by
     calc
       |V N t i| = Real.sqrt ((V N t i) ^ 2) :=
@@ -305,7 +305,7 @@ theorem galerkin_subseq_on
     exact ((scalarGalerkinPert (I := I) (M := M) S T t).le_opNorm v).trans
       (mul_le_mul_of_nonneg_right (hCp t ht) (norm_nonneg v))
   have hforce (N : Nat) (t : Real) (ht : t ∈ Icc (0 : Real) tau)
-      (i : TensorEigenIdx (I := I) (M := M) q 0 0) :
+      (i : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0) :
       |(scalarGalerkinPert (I := I) (M := M) S T t
         (scalarGalerkinVec (I := I) (M := M) q (Fs N) (V N t) 2)).coeff i| ≤
           Kpert * Real.sqrt B2 := by
@@ -319,37 +319,37 @@ theorem galerkin_subseq_on
         using hcoeff
     exact hcoeff'.trans ((hpert_apply t ht v).trans
       (mul_le_mul_of_nonneg_left (hvec_norm N t ht) hKpert))
-  let rhs : Nat → Real → TensorEigenIdx (I := I) (M := M) q 0 0 → Real :=
+  let rhs : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0 → Real :=
     fun N t i =>
-      -(TensorEigenIdx.lambda (I := I) (M := M) i) * V N t i +
+      -(Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * V N t i +
         (scalarGalerkinPert (I := I) (M := M) S T t
           (scalarGalerkinVec (I := I) (M := M) q (Fs N) (V N t) 2)).coeff i
-  let L : TensorEigenIdx (I := I) (M := M) q 0 0 → NNReal := fun i =>
-    ⟨TensorEigenIdx.lambda (I := I) (M := M) i * Real.sqrt B0 +
+  let L : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0 → NNReal := fun i =>
+    ⟨Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i * Real.sqrt B0 +
       Kpert * Real.sqrt B2, by
         exact add_nonneg
           (mul_nonneg (tensor_lambda_nonneg (I := I) (M := M) i)
             (Real.sqrt_nonneg B0))
           (mul_nonneg hKpert (Real.sqrt_nonneg B2))⟩
   have hrhs_bound (N : Nat) (t : Real) (ht : t ∈ Ico (0 : Real) tau)
-      (i : TensorEigenIdx (I := I) (M := M) q 0 0) (hi : i ∈ Fs N) :
+      (i : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0) (hi : i ∈ Fs N) :
       ‖rhs N t i‖ ≤ (L i : Real) := by
     have ht' : t ∈ Icc (0 : Real) tau := Set.Ico_subset_Icc_self ht
-    have hlam : 0 ≤ TensorEigenIdx.lambda (I := I) (M := M) i :=
+    have hlam : 0 ≤ Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i :=
       tensor_lambda_nonneg (I := I) (M := M) i
     have h := real_abs_neg_mul_add_le hlam (hcoord N t ht' i) (hforce N t ht' i)
     have hL : (L i : Real) =
-        TensorEigenIdx.lambda (I := I) (M := M) i * Real.sqrt B0 +
+        Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i * Real.sqrt B0 +
           Kpert * Real.sqrt B2 := by
       rfl
     rw [hL]
     simpa only [Real.norm_eq_abs, rhs] using h
   have hlip := support_right_lip (tau := tau) Fs V rhs L hcont
     hderiv hsupp hrhs_bound
-  have hC : ∀ _ : TensorEigenIdx (I := I) (M := M) q 0 0,
+  have hC : ∀ _ : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0,
       0 ≤ Real.sqrt B0 := fun _ => Real.sqrt_nonneg B0
   let Kq := tensorResolventL2_isCompactOperator (I := I) (M := M) q 0 0
-  let : Countable (TensorEigenIdx (I := I) (M := M) q 0 0) :=
+  let : Countable (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0) :=
     DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.countable_tensorEigenIdx
       (I := I) (M := M) (g := q) (r := 0) (s := 0) Kq
   obtain ⟨phi, hphi, ulim, hulim_cont, hconv⟩ :=
@@ -386,9 +386,9 @@ theorem scalar_galerkin_subseq
     let q := S.family.metric (T : Real)
     ∃ tau : Real, 0 < tau ∧ tau ≤ 1 ∧
       ∀ u0 : SmoothCcTensor q 0 0,
-        ∃ V : Nat → Real → TensorEigenIdx (I := I) (M := M) q 0 0 → Real,
+        ∃ V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0 → Real,
         ∃ phi : Nat → Nat,
-        ∃ ulim : Real → TensorEigenIdx (I := I) (M := M) q 0 0 → Real,
+        ∃ ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0 → Real,
           IsConjGalerkinSubseq (I := I) (M := M) S T tau u0 V phi ulim := by
   classical
   dsimp only
@@ -458,10 +458,10 @@ noncomputable def galerkinLimHs
     {S : SolutionOn (I := I) (M := M) D}
     {T : D.RegularTime} {tau : Real}
     {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
-    {V : Nat → Real → TensorEigenIdx (I := I) (M := M)
+    {V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
       (S.family.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
-    {ulim : Real → TensorEigenIdx (I := I) (M := M)
+    {ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
       (S.family.metric (T : Real)) 0 0 → Real}
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim)
@@ -476,10 +476,10 @@ noncomputable def galerkinLimPath
     {S : SolutionOn (I := I) (M := M) D}
     {T : D.RegularTime} {tau : Real}
     {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
-    {V : Nat → Real → TensorEigenIdx (I := I) (M := M)
+    {V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
       (S.family.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
-    {ulim : Real → TensorEigenIdx (I := I) (M := M)
+    {ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
       (S.family.metric (T : Real)) 0 0 → Real}
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim) (m : Nat) :
@@ -493,10 +493,10 @@ theorem galerkinLimPath_cont
     {S : SolutionOn (I := I) (M := M) D}
     {T : D.RegularTime} {tau : Real}
     {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
-    {V : Nat → Real → TensorEigenIdx (I := I) (M := M)
+    {V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
       (S.family.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
-    {ulim : Real → TensorEigenIdx (I := I) (M := M)
+    {ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
       (S.family.metric (T : Real)) 0 0 → Real}
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim) (m : Nat) :
@@ -514,7 +514,7 @@ theorem galerkinLimPath_cont
       simpa only [W, galerkinLimPath, galerkinLimHs, q] using (hB t t.2).2
     have hsqrt := Real.sqrt_le_sqrt hsq
     rwa [Real.sqrt_sq (norm_nonneg _)] at hsqrt
-  have hcoeff (i : TensorEigenIdx (I := I) (M := M) q 0 0) :
+  have hcoeff (i : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0) :
       Continuous (fun t => (W t).coeff i) := by
     have hfun : (fun t => (W t).coeff i) =
         (fun t : Real => ulim t i) ∘ Subtype.val := by
@@ -541,10 +541,10 @@ theorem galerkinLim_tendsto
     {S : SolutionOn (I := I) (M := M) D}
     {T : D.RegularTime} {tau : Real}
     {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
-    {V : Nat → Real → TensorEigenIdx (I := I) (M := M)
+    {V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
       (S.family.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
-    {ulim : Real → TensorEigenIdx (I := I) (M := M)
+    {ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
       (S.family.metric (T : Real)) 0 0 → Real}
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim)
@@ -570,7 +570,7 @@ theorem galerkinLim_tendsto
       ((m + 1 : Nat) : Real) := galerkinLimHs hlim (m + 1) t ht with hW_def
   set d : Nat → TensorHs (I := I) (M := M) q 0 0
       ((m + 1 : Nat) : Real) := fun n => u n - W with hd_def
-  have hW_coeff (i : TensorEigenIdx (I := I) (M := M) q 0 0) :
+  have hW_coeff (i : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0) :
       W.coeff i = ulim t i := by
     rw [hW_def]
     rfl
@@ -597,26 +597,26 @@ theorem galerkinLim_tendsto
       atTop atTop :=
     (eigenFinset_tendsto (I := I) (M := M) q 0 0).comp
       hlim.mono.tendsto_atTop
-  have hmem (i : TensorEigenIdx (I := I) (M := M) q 0 0) :
+  have hmem (i : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0) :
       ∀ᶠ n in atTop,
         i ∈ eigenFinset (I := I) (M := M) q 0 0 (phi n) := by
     have hs : ∀ᶠ n in atTop,
-        ({i} : Finset (TensorEigenIdx (I := I) (M := M) q 0 0)) ⊆
+        ({i} : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0)) ⊆
           eigenFinset (I := I) (M := M) q 0 0 (phi n) :=
       hF.eventually_ge_atTop {i}
     filter_upwards [hs] with n hn
     exact hn (Finset.mem_singleton_self i)
-  have hu_coeff (i : TensorEigenIdx (I := I) (M := M) q 0 0) :
+  have hu_coeff (i : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0) :
       Tendsto (fun n => (u n).coeff i) atTop (𝓝 (ulim t i)) := by
     refine ((hlim.convergence i).tendsto_at ht).congr' ?_
     filter_upwards [hmem i] with n hn
     rw [hu_def, scalarGalerkinVec_coeff, ite_eq_left hn]
   have hsub_coeff
       (a b : TensorHs (I := I) (M := M) q 0 0 ((m + 1 : Nat) : Real))
-      (i : TensorEigenIdx (I := I) (M := M) q 0 0) :
+      (i : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0) :
       (a - b).coeff i = a.coeff i - b.coeff i := by
     simp only [sub_eq_add_neg, TensorHs.add_coeff, TensorHs.neg_coeff]
-  have hd_coeff (i : TensorEigenIdx (I := I) (M := M) q 0 0) :
+  have hd_coeff (i : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0) :
       Tendsto (fun n => (d n).coeff i) atTop (𝓝 0) := by
     have hc := (hu_coeff i).sub_const (W.coeff i)
     rw [hW_coeff i, sub_self] at hc

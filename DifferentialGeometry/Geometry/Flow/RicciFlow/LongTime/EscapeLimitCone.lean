@@ -96,7 +96,7 @@ theorem exists_escape_limit_with_isometric_ray_of_limit_compactness {P : Oriente
             riemannianEDistOf gL (γ t₁) (γ t₂) = ENNReal.ofReal |t₁ - t₂|) ∧
           Tendsto (fun t => metricScalarAt gL (γ t)) (𝓝[<] ρ) atTop ∧
           ∃ t₀ : ℝ, 0 ≤ t₀ ∧ t₀ < ρ ∧
-            ∀ t ∈ Ico t₀ ρ, Nonempty (SpatialNeck gL (1 / 4000000) (γ t)))) :
+            ∀ t ∈ Ico t₀ ρ, Nonempty (Geometry.Neck.SpatialNeck gL (1 / 4000000) (γ t)))) :
     ∀ A : ℝ, 0 < A → ∀ (s : ℕ → RegularSlice F.observation)
       (y z : ∀ n, (s n).stage.Carrier) (ρ : ℝ),
       Tendsto (fun n => (s n).time) atTop atTop →
@@ -183,9 +183,9 @@ theorem b12_of_escape_limit
     (hqlim : Tendsto (fun i => q i / (A i).flow.scalar (s i) (x i).val) atTop (𝓝 0))
     {eps C1 C2 alpha : ℝ} (halpha : 0 < alpha) (halpha1 : alpha < 1 / 11)
     (heps : 13000 * (13000 * eps) ≤
-      min (neckModelTolerance (alpha / 26000)) ((alpha / 26000) / 64))
+      min (Geometry.Neck.neckModelTolerance (alpha / 26000)) ((alpha / 26000) / 64))
     (hW : ∀ i y, q i < (A i).flow.scalar (s i) y →
-      ∃ W : SpatialCanonicalWitness ((A i).flow.base.metric (s i)) eps C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.base.metric (s i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     {rho : ℝ} (hrho : 0 < rho) (f : ℕ → ℕ) (hf : StrictMono f)
     (r : ℕ → ℝ) (hr : ∀ n, 0 < r n) (hrlim : Tendsto r atTop (𝓝 rho))
@@ -238,7 +238,7 @@ theorem b12_of_escape_limit
         (∀ t₁ ∈ Ico (0 : ℝ) rho, ∀ t₂ ∈ Ico (0 : ℝ) rho,
           riemannianEDistOf gL (γ t₁) (γ t₂) = ENNReal.ofReal |t₁ - t₂|) ∧
         Tendsto (fun t => metricScalarAt gL (γ t)) (𝓝[<] rho) atTop ∧
-        ∃ t₀ : ℝ, 0 ≤ t₀ ∧ t₀ < rho ∧ ∀ t ∈ Ico t₀ rho, Nonempty (SpatialNeck gL alpha (γ t)) := by
+        ∃ t₀ : ℝ, 0 ≤ t₀ ∧ t₀ < rho ∧ ∀ t ∈ Ico t₀ rho, Nonempty (Geometry.Neck.SpatialNeck gL alpha (γ t)) := by
   have h1 := escape_ray_necks P a s A Ctime Cgrad q htime hgradient x hQ hqQ hqlim halpha
     halpha1 heps hW hrho f hf r hr hrlim Pl F M hcanonical hradial hcompact hcapture hlower z
     hfinite hdist hhigh

@@ -68,31 +68,31 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace ThreeSpace (M i)]
-  [∀ i, IsManifold ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
+  [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
 theorem WindowedModelWitness.eventually_composed_comparison
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := M i) (D i)}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
     (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
     (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i s, s ∈ Ioo (-modelDepth (delta i)) 0 →
       parabolicTime (t i) ((S i).scalar (t i) (x i)) s ∈ (D i).regular)
-    (L : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
+    (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
     [PreconnectedSpace L.M] (hcomplete : MetricComplete (L.atTime 0))
     {phi : ℕ → ℕ} (hphi : Tendsto phi atTop atTop)
     (F : PointedRiemannianConvergenceMaps ⟨fun i => (W i).model.atTime 0⟩
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ alpha : ℝ, 0 < alpha → ∀ᶠ i in atTop,
-        Nonempty (MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
           (F.map i) K (Icc (-A) 0) order alpha))
     {K : Set L.M} (hK : IsCompact K) {A : ℝ} (hA : 0 < A)
     (order : ℕ) {eta : ℝ} (heta : 0 < eta) :
     ∀ᶠ i in atTop,
-      K ⊆ (partialDiffeomorphTransMixed (F.partialDiffeomorph i)
+      K ⊆ (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i)
         (W (phi i)).embedding).source ∧
-      Nonempty (MetricComparisonOn L.S.base.metric
+      Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric
         (rescaledMetric (S (phi i)) (t (phi i)) ((S (phi i)).scalar (t (phi i)) (x (phi i)))
           (W (phi i)).scalar_pos)
         (fun y => (W (phi i)).embedding (F.map i y)) K (Icc (-A) 0) order eta) := by
@@ -103,9 +103,9 @@ theorem WindowedModelWitness.eventually_composed_comparison
     exists_open_between_and_isCompact_closure hK isOpen_univ (subset_univ K)
   let U' : TopologicalSpace.Opens L.M := ⟨U, hUopen⟩
   have hupper : ∀ K' : Set L.M, IsCompact K' → ∀ᶠ i in atTop,
-      ∀ z ∈ K', ∀ v : TangentSpace ThreeSpaceModel z,
+      ∀ z ∈ K', ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel z,
         ((W (phi i)).model.S.base.metric 0).inner (F.map i z)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (F.map i) z v) (mfderiv ThreeSpaceModel ThreeSpaceModel (F.map i) z v) ≤
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.map i) z v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.map i) z v) ≤
           (2 : ℝ) ^ 2 * (L.S.base.metric 0).inner z v v := by
     intro K' hK'
     filter_upwards [hcmp K' hK' 1 zero_lt_one 0 1 zero_lt_one] with i hi
@@ -138,7 +138,7 @@ theorem WindowedModelWitness.eventually_composed_comparison
   filter_upwards [himage, hdrad.eventually_ge_atTop R, hdinv.eventually_gt_atTop A,
     hdinv.eventually_ge_atTop (order : ℝ), herr,
     hcmp (closure U) hUcompact A hA order alpha halpha] with i hi hrad hdepth horder he hiCmp
-  let Phi : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel L.M (W (phi i)).model.M ∞ := F.partialDiffeomorph i
+  let Phi : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel L.M (W (phi i)).model.M ∞ := F.partialDiffeomorph i
   have hsource : (U' : Set L.M) ⊆ Phi.source :=
     subset_closure.trans hi.1
   have him : MapsTo Phi (U' : Set L.M)
@@ -152,8 +152,8 @@ theorem WindowedModelWitness.eventually_composed_comparison
   obtain ⟨C⟩ := hiCmp
   obtain ⟨C'⟩ := (W (phi i)).exists_composed_comparison (hS (phi i)) (hreg (phi i)) L
     Phi U' hsource him hA hdepth horder' halpha halphasmall
-    (Geometry.Metric.MetricComparisonOn.mono C subset_closure le_rfl le_rfl) hK hKU
-  refine ⟨?_, ⟨Geometry.Metric.MetricComparisonOn.mono C' subset_rfl le_rfl (by linarith)⟩⟩
+    (Geometry.Metric.Comparison.MetricComparisonOn.mono C subset_closure le_rfl le_rfl) hK hKU
+  refine ⟨?_, ⟨Geometry.Metric.Comparison.MetricComparisonOn.mono C' subset_rfl le_rfl (by linarith)⟩⟩
   intro y hy
   refine ⟨hsource (hKU hy), ?_⟩
   exact (W (phi i)).buffered_ball

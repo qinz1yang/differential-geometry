@@ -64,8 +64,8 @@ variable (g : SmoothRiemannianMetric I M)
 
 open scoped Classical in
 theorem finiteEigenCombo_iterRawConnLap_l2NormSq_le_spectral
-    (F : Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2))
-    (c : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
+    (F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
     {j k : ℕ} (hjk : j ≤ k) :
     ‖SmoothCcTensor.toL2
         (rawTensorConnLapIter (I := I) g 0 2 j
@@ -79,8 +79,8 @@ theorem finiteEigenCombo_iterRawConnLap_l2NormSq_le_spectral
     (fun i => tensor_lambda_nonneg (I := I) (M := M) i) F c hjk
 
 theorem finiteEigenCombo_iterRawConnLap_l2Norm_le_spectral
-    (F : Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2))
-    (c : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
+    (F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
     {j k : ℕ} (hjk : j ≤ k) :
     ‖SmoothCcTensor.toL2
         (rawTensorConnLapIter (I := I) g 0 2 j
@@ -93,8 +93,8 @@ theorem finiteEigenCombo_iterRawConnLap_l2Norm_le_spectral
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem finiteEigenComboHs_norm_eq_sqrt_spectral
-    (F : Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2))
-    (c : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (k : ℕ) :
+    (F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (k : ℕ) :
     ‖finiteEigenComboHs (I := I) (M := M) g F c ((2 * k : ℕ) : ℝ)‖ =
       Real.sqrt
         (∑ i ∈ F,
@@ -106,8 +106,8 @@ theorem finiteEigenComboHs_norm_eq_sqrt_spectral
 
 open scoped Classical in
 theorem eigenSpan_pouHs_le_spectral_of_elliptic
-    (F : Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2))
-    (c : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (k : ℕ)
+    (F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (k : ℕ)
     {C : ℝ} (hC : 0 ≤ C)
     (h_elliptic :
       (tensorPouSobolevHsNorm (I := I) (M := M) g k
@@ -120,7 +120,7 @@ theorem eigenSpan_pouHs_le_spectral_of_elliptic
         (finiteEigenCombo (I := I) (M := M) g F c)).toReal ≤
       (C * (k + 1)) * ‖finiteEigenComboHs (I := I) (M := M) g F c ((2 * k : ℕ) : ℝ)‖ := by
   classical
-  let c' : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
+  let c' : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
     fun i => if i ∈ F then c i else 0
   have hc' : (Function.support c').Finite := by
     refine Set.Finite.subset F.finite_toSet ?_

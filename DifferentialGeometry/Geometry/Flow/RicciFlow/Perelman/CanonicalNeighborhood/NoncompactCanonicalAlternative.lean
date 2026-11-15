@@ -15,16 +15,16 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [PreconnectedSpace M] [NoncompactSpace M]
-  {D : RealTimeInterval} {flow : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [PreconnectedSpace M] [NoncompactSpace M]
+  {D : RealTimeInterval} {flow : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
   {eps C1 C2 time : ℝ} {x : M}
 
 theorem CanonicalWitness.neck_or_cap_on_noncompact
     (witness : CanonicalWitness flow eps C1 C2 x time) :
-    Nonempty (SpatialNeck (flow.base.metric time) eps x) ∨
+    Nonempty (Geometry.Neck.SpatialNeck (flow.base.metric time) eps x) ∨
       ∃ cap : LocalCap flow eps x time witness.domain.carrier,
         ∃ depth : ∀ z ∈ cap.tube, 10000 / Real.sqrt (flow.scalar time x) ≤
-          metricDistance (flow.base.metric time) x z,
+          Geometry.Metric.metricDistance (flow.base.metric time) x z,
           witness.alternative = CanonicalAlternative.cap cap depth := by
   cases witness.alternative with
   | neck data => exact Or.inl ⟨data.strong.toSpatialNeck⟩

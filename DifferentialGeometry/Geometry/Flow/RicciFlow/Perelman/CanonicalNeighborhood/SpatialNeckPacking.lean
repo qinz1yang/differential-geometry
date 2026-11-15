@@ -24,8 +24,8 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem _root_.DifferentialGeometry.Geometry.Neck.central_sphere_edist_lt_of_round_edist_lt
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {x : M}
     (nk : SpatialNeck g eps x) {p q : Sphere 2} {r : ℝ}
     (hpq : riemannianEDistOf (roundMetric (E := ThreeSpace) (n := 2)) p q < ENNReal.ofReal r) :
     riemannianEDistOf (scaleMetric (metricScalarAt g x) nk.Q_pos g)
@@ -38,7 +38,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.central_sphere_edist_l
       (gamma s, (0 : ℝ)) ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ := by
     intro s _
     exact ⟨mem_univ _, neg_lt_zero.mpr (inv_pos.mpr nk.eps_pos), inv_pos.mpr nk.eps_pos⟩
-  have hcomp : ContMDiffOn 𝓘(ℝ, ℝ) ThreeSpaceModel 1
+  have hcomp : ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel 1
       ((nk.map : Cylinder → M) ∘ (fun s => (gamma s, (0 : ℝ)))) (Icc (0 : ℝ) 1) :=
     (nk.map.contMDiffOn_toFun.of_le (by simp)).comp hcyl (fun s hs => nk.domain (hinside s hs))
   have hdist := edistOf_le_metricPathELength
@@ -97,8 +97,8 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_round_sphere_ne
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.exists_uniform_central_sphere_cover {eta : ℝ} (heta : 0 < eta) :
     ∃ A : Finset (Sphere 2), ∀ {M : Type*} [TopologicalSpace M]
-      [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-      {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M}
+      [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+      {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {x : M}
       (nk : SpatialNeck g eps x) (p : Sphere 2), ∃ q ∈ A,
         riemannianEDistOf (scaleMetric (metricScalarAt g x) nk.Q_pos g)
           (nk.map (p, 0)) (nk.map (q, 0)) < ENNReal.ofReal eta := by
@@ -110,8 +110,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_uniform_central_sphere_
     central_sphere_edist_lt_of_round_edist_lt nk hpq
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.exists_uniform_central_sphere_packing_bound {eta : ℝ} (heta : 0 < eta) :
-    ∃ N : ℕ, ∀ {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-      {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M}
+    ∃ N : ℕ, ∀ {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+      {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {x : M}
       (nk : SpatialNeck g eps x),
       (∀ y z : M, edist y z = riemannianEDistOf g y z) →
       ∀ S : Finset M, (S : Set M) ⊆ nk.map '' (univ ×ˢ {(0 : ℝ)}) →

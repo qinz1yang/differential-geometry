@@ -22,7 +22,7 @@ universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
   PointedFlowData.t2 PointedFlowData.sigmaCompact
 
-variable {P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval}
+variable {P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval}
 
 theorem ShrinkingCylinderCover.tendsto_rays_comparisonAngle_zero_of_diagonalModel
     (C : ShrinkingCylinderCover P) (hdiag : C.DiagonalModel)

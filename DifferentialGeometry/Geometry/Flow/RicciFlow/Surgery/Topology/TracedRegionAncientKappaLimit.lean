@@ -23,8 +23,9 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Perelman.CanonicalNeighborhood (ancientTimeInterval IsAncientKappaSolution
   PointedFlowScalarAtBase)
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness
+open Perelman.CanonicalNeighborhood.FiniteHorn (
   isAncientKappaSolution_flowOfMetric_of_curvatureOperator_nonnegative)
+open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (mem_Icc_of_mem_window)
 
@@ -63,7 +64,7 @@ theorem exists_ancientKappa_pointed_limit_of_isTracedRegion :
     (∀ n (v : Icc (0 : ℝ) (H n).horizon), (v : ℝ) < t₀ n →
       (H n).time ((H n).activeStage v) < v → ∀ p : ((H n).stageAt v).Carrier,
         qs n < metricScalarAt ((H n).stageMetric ((H n).activeStage v) v) p →
-        ∃ Wt : SpatialCanonicalWitness ((H n).stageMetric ((H n).activeStage v) v) eps C1 C2 p,
+        ∃ Wt : Geometry.Neck.SpatialCanonicalWitness ((H n).stageMetric ((H n).activeStage v) v) eps C1 C2 p,
           Wt.capTubeHasNeckChart eps) →
     (∀ n (v : Icc (0 : ℝ) (H n).horizon), (v : ℝ) < t₀ n →
       (H n).time ((H n).activeStage v) < v → ∀ p : ((H n).stageAt v).Carrier,

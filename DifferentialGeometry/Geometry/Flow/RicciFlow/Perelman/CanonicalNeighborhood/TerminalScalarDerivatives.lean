@@ -28,7 +28,7 @@ theorem exists_eventually_curvDerivNorm_le_of_terminal_scalar_le
         ∀ A : ℝ, ∀ m : ℕ, ∃ C : ℝ,
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in atTop,
             ∀ y : (X.term i).M, (X.term i).S.scalar 0 y ≤ A →
-              curvDerivNorm (I := ThreeSpaceModel) m ((X.term i).S.base.metric 0) y ≤ C := by
+              curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m ((X.term i).S.base.metric 0) y ≤ C := by
   obtain ⟨epsStar, hepsStar, hprop⟩ := exists_uniform_recentered_backward_curvature_bound hkappa
   refine ⟨epsStar, hepsStar, ?_⟩
   intro eps heps hle sigma hsigma Phi hPhi A m
@@ -45,14 +45,14 @@ theorem exists_eventually_curvDerivNorm_le_of_terminal_scalar_le
     rw [X.regular_eq i]
     intro t ht
     exact ⟨by linarith [ht.1], ht.2⟩
-  have hcomplete : RiemannianMetricComplete (I := ThreeSpaceModel)
+  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel)
       ((X.term i).S.base.metric (-(delta / 2))) :=
     ⟨X.complete i _ (hcarrier ⟨by linarith, by linarith⟩)⟩
   have hrm : ∀ t ∈ Icc (-delta) 0, ∀ z ∈
       riemannianClosedBallOf ((X.term i).S.base.metric 0) y r,
-      curvDerivNormSq (I := ThreeSpaceModel) 0 ((X.term i).S.base.metric t) z ≤ K ^ 2 := by
+      curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.base.metric t) z ≤ K ^ 2 := by
     intro t ht z hz
-    have hd : metricDistance ((X.term i).S.base.metric 0) y z ≤ r :=
+    have hd : Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) y z ≤ r :=
       ENNReal.toReal_le_of_le_ofReal hr.le hz
     exact (Real.sqrt_le_iff.mp (hcurv z t hd ht).2).2
   exact curvDerivNorm_le_on_terminal_ball_of_curvature_bound (X.term i).S (X.term i).isSolution

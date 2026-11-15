@@ -22,9 +22,9 @@ theorem strongCanonicalSupply_of_pointwise_full {P : OrientedThreeStage.{u}} {g 
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {ε C1 C2 : ℝ}
     (hfull : ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier, (ρ s.time ^ 2)⁻¹ < metricScalarAt s.metric x →
-      ∃ W : SpatialCanonicalWitness s.metric ε C1 C2 x,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness s.metric ε C1 C2 x,
         W.capTubeHasNeckChart ε ∧
-        ∀ nk, W.alternative = SpatialCanonicalAlternative.neck nk →
+        ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
           ∃ (s' : ℝ)
             (G : s.stage.IncomingSlab (s.history.time (Fin.last s.history.eventCount)) s'),
             (∀ τ ∈ Icc (s.history.time (Fin.last s.history.eventCount)) s.time,
@@ -43,9 +43,9 @@ theorem strongCanonicalSupply_of_towerFull {P : OrientedThreeStage.{u}} {g : P.M
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {ε C1 C2 : ℝ}
     (hfull : ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier, (ρ s.time ^ 2)⁻¹ < metricScalarAt s.metric x →
-      ∃ W : SpatialCanonicalWitness s.metric ε C1 C2 x,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness s.metric ε C1 C2 x,
         W.capTubeHasNeckChart ε ∧
-        ∀ nk, W.alternative = SpatialCanonicalAlternative.neck nk →
+        ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
           ∃ (s' : ℝ)
             (G : s.stage.IncomingSlab (s.history.time (Fin.last s.history.eventCount)) s'),
             (∀ τ ∈ Icc (s.history.time (Fin.last s.history.eventCount)) s.time,
@@ -75,9 +75,9 @@ theorem a12Enhanced_of_chain_towerFull {pBase : CutoffParameters}
         LateLinkedRecordsSupply F q ∧ LargerBallCanonicalLateSupply F ε C1 C2 ∧
         (∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
           ∀ x : s.stage.Carrier, (q.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x →
-          ∃ W : SpatialCanonicalWitness s.metric ε C1 C2 x,
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness s.metric ε C1 C2 x,
             W.capTubeHasNeckChart ε ∧
-            ∀ nk, W.alternative = SpatialCanonicalAlternative.neck nk →
+            ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
               ∃ (s' : ℝ)
                 (G : s.stage.IncomingSlab (s.history.time (Fin.last s.history.eventCount)) s'),
                 (∀ τ ∈ Icc (s.history.time (Fin.last s.history.eventCount)) s.time,

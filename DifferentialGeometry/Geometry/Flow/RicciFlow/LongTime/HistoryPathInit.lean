@@ -80,7 +80,7 @@ theorem pathState_initial (H : ObservedHistory.{u})
     rw [hηval]
     simpa only [pathBudget, sub_self, mul_zero, Real.exp_zero, mul_one] using hlen
   · intro z hz
-    rw [hL, Perelman.CanonicalNeighborhood.FiniteHorn.rmNormSq_restrictOpen]
+    rw [hL, Geometry.Neck.rmNormSq_restrictOpen]
     exact hcurv z hz
   · intro v _ hvt htv
     have h : v = t := Subtype.ext (le_antisymm hvt htv)

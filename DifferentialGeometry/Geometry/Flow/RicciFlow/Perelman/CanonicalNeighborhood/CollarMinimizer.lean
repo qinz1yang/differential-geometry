@@ -26,18 +26,18 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [T2Space (TangentBundle ThreeSpaceModel M)] [SigmaCompactSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] [SigmaCompactSpace M]
 
 theorem exists_fixed_collar_minimizer_depth :
     ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (C : CylinderReference) (h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder)
-      (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M)
-      (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
+      (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
+      (F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞)
       (U : Set Cylinder) (times : Set ℝ) (order : ℕ) (eps : ℝ),
-      MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 →
+      Metric.Comparison.MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 →
       0 ≤ eps → eps ≤ 1 / 2 → 0 ∈ times → U ⊆ F.source →
       univ ×ˢ Icc (-H₀) H₀ ⊆ U → ∀ p q : Sphere 2,
       ∃ gamma : ℝ → M, gamma 0 = F (p, 0) ∧ gamma 1 = F (q, 0) ∧
-        ContMDiff 𝓘(ℝ, ℝ) ThreeSpaceModel ∞ gamma ∧
+        ContMDiff 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel ∞ gamma ∧
         (∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ F '' (univ ×ˢ Icc (-H₀) H₀)) ∧
         metricPathELength (g 0) gamma 0 1 = riemannianEDistOf (g 0) (F (p, 0)) (F (q, 0)) := by
   obtain ⟨H₀, hH₀, htrap⟩ := exists_uniform_ambient_collar_trapping (M := M)
@@ -66,16 +66,16 @@ theorem exists_fixed_collar_minimizer_depth :
   simpa only [hstart, hend] using hnear
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold ThreeSpaceModel ∞ W] [T2Space (TangentBundle ThreeSpaceModel W)] [SigmaCompactSpace W]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel W)] [SigmaCompactSpace W]
 
 theorem exists_finiteHorn_collar_minimizer_depth :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ∃ i, ∀ x ∈ H.subend i,
-      ∃ (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder W ∞) (p : Sphere 2),
+      ∃ (F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder W ∞) (p : Sphere 2),
         F (p, 0) = x ∧ IsCompact (F '' (univ ×ˢ Icc (-H₀) H₀)) ∧
         ∀ q r : Sphere 2, ∃ gamma : ℝ → W,
           gamma 0 = F (q, 0) ∧ gamma 1 = F (r, 0) ∧
-          ContMDiff 𝓘(ℝ, ℝ) ThreeSpaceModel ∞ gamma ∧
+          ContMDiff 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel ∞ gamma ∧
           (∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ F '' (univ ×ˢ Icc (-H₀) H₀)) ∧
           metricPathELength g gamma 0 1 = riemannianEDistOf g (F (q, 0)) (F (r, 0)) := by
   obtain ⟨H₀, hH₀, hminimize⟩ := exists_fixed_collar_minimizer_depth (M := W)

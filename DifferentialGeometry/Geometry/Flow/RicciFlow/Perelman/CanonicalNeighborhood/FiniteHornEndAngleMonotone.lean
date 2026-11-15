@@ -20,19 +20,19 @@ open DifferentialGeometry.Toponogov
 universe u
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
-omit [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
+omit [ChartedSpace ThreeSpace W] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
 theorem endComparisonAngle_eq_comparisonAngle {E : UniformSpace.Completion W} (a b : Geometry.EndRay E)
     (s t : ℝ) :
     Geometry.Neck.endComparisonAngle a b s t = comparisonAngle s t (dist (a.point s) (b.point t)) :=
   rfl
 
 omit [SigmaCompactSpace W] in
-private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endComparisonAngle_mono_of_ray_approximation {g : SmoothRiemannianMetric ThreeSpaceModel W}
+private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endComparisonAngle_mono_of_ray_approximation {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
     (H : Geometry.Neck.FiniteHorn g) {inner : ℕ} {d : ℝ}
     (hcmp : ∀ (arm : Fin 2 → ℝ → W) (L : Fin 2 → ℝ), (∀ k, 0 < L k) →
-      (∀ k, ContMDiffOn 𝓘(ℝ, ℝ) ThreeSpaceModel ∞ (arm k) (Icc 0 (L k))) →
+      (∀ k, ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel ∞ (arm k) (Icc 0 (L k))) →
       (∀ k s, s ∈ Icc 0 (L k) → arm k s ∈ H.subend inner) →
       arm 0 0 = arm 1 0 →
       (∀ k s, s ∈ Icc 0 (L k) → ∀ t ∈ Icc 0 (L k), dist (arm k s) (arm k t) = |s - t|) →
@@ -169,7 +169,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endComparis
   exact hfinal
 
 theorem finite_horn_end_angle_monotone :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
       H₀ ≤ H.collarDepth → ∃ d : ℝ, 0 < d ∧ ∀ a b : Geometry.EndRay H.endpoint,
         CoordinatewiseNonincreasingOn (endRayLength H.endpoint d a) (endRayLength H.endpoint d b)
           (radialComparisonAngle (endRayFamily H.endpoint) a b) := by
@@ -196,17 +196,17 @@ theorem finite_horn_end_angle_monotone :
   exact hfull a b
 
 theorem finite_horn_end_angle_of_depth :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
       H₀ ≤ H.collarDepth → Nonempty (Geometry.Neck.FiniteHorn.EndAngles H) := by
   obtain ⟨H₀, hH₀, hmono⟩ := finite_horn_end_angle_monotone (W := W)
   refine ⟨H₀, hH₀, ?_⟩
   intro g H hdepth
   obtain ⟨d, hd, hmono'⟩ := hmono g H hdepth
-  exact finite_horn_end_angle_of_monotone H d hd hmono'
+  exact FiniteHorn.finite_horn_end_angle_of_monotone H d hd hmono'
 
 omit [SigmaCompactSpace W] in
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_end_angle_monotone_of_endRay_dist_lt_sum
-    (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
     (hsave : ∀ a b : Geometry.EndRay H.endpoint,
       dist (a.point a.length) (b.point b.length) < a.length + b.length) :
     ∃ d : ℝ, 0 < d ∧ ∀ a b : Geometry.EndRay H.endpoint,

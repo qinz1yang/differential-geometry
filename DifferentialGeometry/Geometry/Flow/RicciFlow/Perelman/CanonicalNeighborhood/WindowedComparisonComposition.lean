@@ -49,29 +49,29 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {J : ModelWithCorners ℝ E H} [J.Boundaryless]
 
 theorem WindowedModelWitness.exists_composed_comparison
-    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
     (hS : IsSolutionOn S) {delta kappa : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness delta kappa S x t)
     (hreg : ∀ s ∈ Ioo (-modelDepth delta) 0,
       parabolicTime t (S.scalar t x) s ∈ D.regular)
     (L : PointedFlowData.{v, uE, uH} J ancientTimeInterval)
-    (Phi : PartialDiffeomorph J ThreeSpaceModel L.M W.model.M ∞)
+    (Phi : PartialDiffeomorph J Topology.Manifold.ThreeSpaceModel L.M W.model.M ∞)
     (U : TopologicalSpace.Opens L.M) (hU : (U : Set L.M) ⊆ Phi.source)
     (himage : MapsTo Phi U (riemannianClosedBallOf (W.model.S.base.metric 0)
       W.model.basepoint (modelRadius delta)))
     {A alpha : ℝ} (hA : 0 < A) (hdepth : A < modelDepth delta)
     {order : ℕ} (horder : order ≤ modelOrder delta)
     (halpha : 0 < alpha) (hsmall : alpha ≤ Geometry.Metric.backgroundJetSmallness E order)
-    (C : MetricComparisonOn L.S.base.metric W.model.S.base.metric Phi U
+    (C : Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric W.model.S.base.metric Phi U
       (Icc (-A) 0) order alpha)
     {K : Set L.M} (hK : IsCompact K) (hKU : K ⊆ U) :
-    Nonempty (MetricComparisonOn L.S.base.metric
+    Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric
       (rescaledMetric S t (S.scalar t x) W.scalar_pos)
       (fun y => W.embedding (Phi y)) K (Icc (-A) 0) order
       (alpha + Geometry.Metric.backgroundJetConstant E order * ((order : ℝ) + 1) * delta)) := by
@@ -79,12 +79,12 @@ theorem WindowedModelWitness.exists_composed_comparison
     Icc_subset_Icc (neg_le_neg hdepth.le) le_rfl
   have hderiv (b : ℕ) {s : ℝ} (hs : s ∈ Icc (-A) 0) (y : W.model.M)
       (hy : y ∈ riemannianClosedBallOf (W.model.S.base.metric 0)
-        W.model.basepoint (modelRadius delta)) (v : Fin 2 → TangentSpace ThreeSpaceModel y) :
+        W.model.basepoint (modelRadius delta)) (v : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel y) :
       HasDerivWithinAt (fun r => W.comparison.jet b r y v)
         (W.comparison.jet (b + 1) s y v) (Icc (-A) 0) s :=
     (W.hasDerivWithinAt_comparison_jet hS hreg b
       ⟨lt_of_lt_of_le (neg_lt_neg hdepth) hs.1, hs.2⟩ y hy v).mono htimes
-  let c : MetricComparisonOn W.model.S.base.metric
+  let c : Geometry.Metric.Comparison.MetricComparisonOn W.model.S.base.metric
       (rescaledMetric S t (S.scalar t x) W.scalar_pos) W.embedding
       (riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius delta))
       (Icc (-A) 0) (modelOrder delta) delta := {
@@ -99,7 +99,7 @@ theorem WindowedModelWitness.exists_composed_comparison
   have hball : riemannianClosedBallOf (W.model.S.base.metric 0)
       W.model.basepoint (modelRadius delta) ⊆ W.embedding.source :=
     (riemannianClosedBallOf_mono _ _ (le_add_of_nonneg_right zero_le_one)).trans W.buffered_ball
-  exact MetricComparisonOn.exists_trans_on_compact Phi W.embedding U hU hball himage
+  exact Geometry.Metric.Comparison.MetricComparisonOn.exists_trans_on_compact Phi W.embedding U hU hball himage
     C c horder W.eps_pos.le halpha hsmall (by
       intro b s hs _hu y hy v
       exact (C.jet_contDiffOn_of_solutions L.S L.isSolution W.model.S W.model.isSolution

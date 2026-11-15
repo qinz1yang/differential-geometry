@@ -29,15 +29,15 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
 
 def WindowedCanonicalPullbackAt (eps : ℝ) : Prop :=
   ∃ C1 C2 : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧ ∀ kappa : ℝ, 0 < kappa →
     ∃ delta : ℝ, 0 < delta ∧ delta < 1 ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D),
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
         IsSolutionOn S → ∀ (x : M) (t : ℝ),
         Set.Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
         WindowedModelWitness delta kappa S x t → Nonempty (CanonicalWitness S eps C1 C2 x t)
@@ -46,8 +46,8 @@ def OrientedCanonicalPullbackAt (eps : ℝ) : Prop :=
   ∃ C1 C2 : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧ ∀ kappa : ℝ, 0 < kappa →
     ∃ delta : ℝ, 0 < delta ∧ delta < 1 ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D),
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
         IsSolutionOn S → ∀ (o : TangentOrientationSection M) (x : M) (t : ℝ),
         Set.Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
         OrientedWitness S o delta kappa x t → Nonempty (CanonicalWitness S eps C1 C2 x t)
@@ -102,8 +102,8 @@ theorem windowedCanonicalPullbackAt_iff_kappa_le_one {eps : ℝ} :
       ∃ C1 C2 : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧ ∀ kappa : ℝ, 0 < kappa → kappa ≤ 1 →
         ∃ delta : ℝ, 0 < delta ∧ delta < 1 ∧
           ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-            [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-            (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D),
+            [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+            (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
             IsSolutionOn S → ∀ (x : M) (t : ℝ),
             Set.Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
             WindowedModelWitness delta kappa S x t →
@@ -126,8 +126,8 @@ theorem orientedCanonicalPullbackAt_iff_kappa_le_one {eps : ℝ} :
       ∃ C1 C2 : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧ ∀ kappa : ℝ, 0 < kappa → kappa ≤ 1 →
         ∃ delta : ℝ, 0 < delta ∧ delta < 1 ∧
           ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-            [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-            (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D),
+            [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+            (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
             IsSolutionOn S → ∀ (o : TangentOrientationSection M) (x : M) (t : ℝ),
             Set.Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
             OrientedWitness S o delta kappa x t →
@@ -194,9 +194,9 @@ theorem windowedCanonicalPullback_iff_forall_nat :
     exact windowedCanonicalPullbackAt_mono (h N) hbase (by linarith)
 
 theorem not_windowedCanonicalPullbackAt_of_one_le {kappa : ℝ}
-    (P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
-    (hanc : IsAncientKappaSolution (I := ThreeSpaceModel) kappa P)
-    (hbase : PointedFlowScalarAtBase (I := ThreeSpaceModel) P 1)
+    (P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
+    (hanc : IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa P)
+    (hbase : PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) P 1)
     (o : TangentOrientationSection P.M) {eps : ℝ} (heps : 1 ≤ eps) :
     ¬ WindowedCanonicalPullbackAt.{u} eps := by
   intro h
@@ -207,9 +207,9 @@ theorem not_windowedCanonicalPullbackAt_of_one_le {kappa : ℝ}
   exact absurd Wc.eps_lt_one (not_lt.mpr heps)
 
 theorem not_orientedCanonicalPullbackAt_of_one_le {kappa : ℝ}
-    (P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
-    (hanc : IsAncientKappaSolution (I := ThreeSpaceModel) kappa P)
-    (hbase : PointedFlowScalarAtBase (I := ThreeSpaceModel) P 1)
+    (P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
+    (hanc : IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa P)
+    (hbase : PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) P 1)
     (o : TangentOrientationSection P.M) {eps : ℝ} (heps : 1 ≤ eps) :
     ¬ OrientedCanonicalPullbackAt.{u} eps := by
   intro h
@@ -223,8 +223,8 @@ theorem kappa_canonical_neighborhood_of_windowedCanonicalPullback
     (h : windowedCanonicalPullback.{u}) :
     ∃ epsCan : ℝ, 0 < epsCan ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsCan →
       ∃ C1 C2 : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧ ∀ kappa : ℝ, 0 < kappa →
-        ∀ P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval,
-          IsAncientKappaSolution (I := ThreeSpaceModel) kappa P → PointedFlowScalarAtBase (I := ThreeSpaceModel) P 1 →
+        ∀ P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval,
+          IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa P → PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) P 1 →
           TangentOrientationSection P.M →
             Nonempty (CanonicalWitness P.S eps C1 C2 P.basepoint 0) := by
   obtain ⟨epsCan, hepsCan, hmain⟩ := h
@@ -237,21 +237,21 @@ theorem kappa_canonical_neighborhood_of_windowedCanonicalPullback
 
 theorem windowedCanonicalPullback_of_ancientModelClassification_halfWindow
     (hgap : ∀ (kappa : ℝ), 0 < kappa →
-      ∀ P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval,
-        IsAncientKappaSolution (I := ThreeSpaceModel) kappa P →
-          IsShrinkingSphericalSpaceFormFlow (I := ThreeSpaceModel) P ∨
-            IsAncientKappaSolution (I := ThreeSpaceModel) universalKappaConstant P)
+      ∀ P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval,
+        IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa P →
+          IsShrinkingSphericalSpaceFormFlow (I := Topology.Manifold.ThreeSpaceModel) P ∨
+            IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) universalKappaConstant P)
     (hclass : ∀ eps : ℝ, 0 < eps → eps ≤ 1 / 44 →
       ∃ C1 C2 : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧
-        ∀ P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval,
-          (IsShrinkingSphericalSpaceFormFlow (I := ThreeSpaceModel) P ∨
-            IsAncientKappaSolution (I := ThreeSpaceModel) universalKappaConstant P) →
-          PointedFlowScalarAtBase (I := ThreeSpaceModel) P 1 →
+        ∀ P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval,
+          (IsShrinkingSphericalSpaceFormFlow (I := Topology.Manifold.ThreeSpaceModel) P ∨
+            IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) universalKappaConstant P) →
+          PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) P 1 →
             Nonempty (CanonicalWitness P.S (eps / 2) C1 C2 P.basepoint 0))
     (htransfer : ∀ (eps C1 C2 kappa : ℝ)
       (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-      (D : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) D),
+      [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+      (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
       IsSolutionOn S → ∀ (x : M) (t : ℝ),
       Set.Ioo (t - ((1 / 2) * S.scalar t x)⁻¹) t ⊆ D.regular →
       ∀ (W : WindowedModelWitness (1 / 2) kappa S x t),

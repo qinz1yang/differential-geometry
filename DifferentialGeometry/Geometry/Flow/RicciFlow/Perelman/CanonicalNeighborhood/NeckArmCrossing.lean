@@ -22,8 +22,8 @@ open DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
   {eps : ℝ} {x : M} {t : ℝ}
 
 theorem StrongNeck.exists_arm_slice_crossing
@@ -81,10 +81,10 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M]
+  [IsManifold Manifold.ThreeSpaceModel ∞ M]
 
 theorem MinimizingArm.not_mem_centralSphere_of_scaled_radius
-    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+    {D : RealTimeInterval} {S : SolutionOn (I := Manifold.ThreeSpaceModel) (M := M) D}
     {eps : ℝ} {x : M} {t : ℝ}
     (a : MinimizingArm (S.base.metric t) x) (nk : StrongNeck S eps x t)
     {s : ℝ} (hfar : 17 ≤ Real.sqrt (S.scalar t x) * s) :
@@ -129,10 +129,10 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  [IsManifold Manifold.ThreeSpaceModel ∞ M] [T2Space M]
 
 theorem MinimizingArm.not_mem_centralSphere_of_height_reserve
-    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+    {D : RealTimeInterval} {S : SolutionOn (I := Manifold.ThreeSpaceModel) (M := M) D}
     {eps : ℝ} {x : M} {t : ℝ}
     (a : MinimizingArm (S.base.metric t) x) (nk : StrongNeck S eps x t)
     {R : ℝ} (hR : 0 < R) (hreserve : 17 ≤ Real.sqrt (1 - eps) * R)
@@ -159,10 +159,10 @@ open DifferentialGeometry.Topology.ThreeManifold
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
 
 theorem exists_transversePath_of_opposite_slices_of_radial_reserve
-    {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
     {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S eps x t)
     {R H : ℝ} (hR : 0 < R) (hRH : R < H)
     (hreserve : 17 ≤ Real.sqrt (1 - eps) * R) (hinside : H < eps⁻¹)

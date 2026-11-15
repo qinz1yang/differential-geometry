@@ -64,8 +64,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem WindowedModelWitness.exists_common_source_slab
@@ -83,12 +83,12 @@ theorem WindowedModelWitness.exists_common_raw_time_towers
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular) :
     ∃ (U : TopologicalSpace.Opens W.model.M)
-      (A B : ℕ → ℝ → Tensor0SField (I := ThreeSpaceModel) (M := W.model.M) (n := ∞) 2),
+      (A B : ℕ → ℝ → Tensor0SField (I := Topology.Manifold.ThreeSpaceModel) (M := W.model.M) (n := ∞) 2),
       riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
         (modelRadius eps + 1) ⊆ U ∧ (U : Set W.model.M) ⊆ W.embedding.source ∧
-      (∀ s, ∀ y ∈ U, ∀ v : Fin 2 → TangentSpace ThreeSpaceModel y,
+      (∀ s, ∀ y ∈ U, ∀ v : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel y,
         A 0 s y v = (S.base.metric s).inner (W.embedding y)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y (v 0)) (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y (v 1))) ∧
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y (v 0)) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y (v 1))) ∧
       (∀ s, B 0 s = metricTensorField (W.model.S.base.metric s)) ∧
       (∀ q s, s ∈ Icc c b → ∀ y,
         HasDerivWithinAt (fun r => A q r y) (A (q + 1) s y) (Icc c b) s) ∧
@@ -96,14 +96,14 @@ theorem WindowedModelWitness.exists_common_raw_time_towers
         HasDerivWithinAt (fun r => B q r y) (B (q + 1) s y)
           (Icc (-2 * modelDepth eps - 1) 0) s) := by
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  have hcomplete : RiemannianMetricComplete (I := ThreeSpaceModel) (W.model.S.base.metric 0) := by
+  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.base.metric 0) := by
     refine ⟨?_⟩
     exact MetricComplete.complete (W.model.atTime 0)
       (W.model_ancient.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))
   let K := riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps + 1)
   have hK : IsCompact K := RiemannianMetricComplete.closedEBall_isCompact hcomplete _ _
   obtain ⟨chi, hchi, _hcompact, hchiOne, hsupp, _hrange⟩ :=
-    DifferentialGeometry.Analysis.exists_mfd_bump (I := ThreeSpaceModel) hK W.embedding.open_source W.buffered_ball
+    DifferentialGeometry.Analysis.exists_mfd_bump (I := Topology.Manifold.ThreeSpaceModel) hK W.embedding.open_source W.buffered_ball
   obtain ⟨V, hV, hKV, hVone⟩ := mem_nhdsSet_iff_exists.mp hchiOne
   let U : TopologicalSpace.Opens W.model.M := ⟨V ∩ W.embedding.source, hV.inter W.embedding.open_source⟩
   have hKU : K ⊆ U := fun y hy => ⟨hKV hy, W.buffered_ball hy⟩
@@ -187,7 +187,7 @@ theorem WindowedModelWitness.eventually_admissible_recentering
     have hh := hscalar.tendsto.comp hInvLim
     rw [hcone] at hh
     exact hh
-  have hcomplete : RiemannianMetricComplete (I := ThreeSpaceModel) (W.model.S.base.metric 0) := by
+  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.base.metric 0) := by
     refine ⟨?_⟩
     exact MetricComplete.complete (W.model.atTime 0)
       (W.model_ancient.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))

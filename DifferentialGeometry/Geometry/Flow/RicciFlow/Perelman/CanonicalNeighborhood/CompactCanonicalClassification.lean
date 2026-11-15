@@ -19,7 +19,7 @@ universe u
 theorem exists_compact_canonical_poincareStandard_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : ConnectedClosedOrientedManifold.{u} 3) {D : RealTimeInterval}
-        (S : SolutionOn (I := ThreeSpaceModel) (M := M.Carrier) D) (C1 C2 t : ℝ)
+        (S : SolutionOn (I := Manifold.ThreeSpaceModel) (M := M.Carrier) D) (C1 C2 t : ℝ)
         (W : ∀ x : M.Carrier, CanonicalWitness S eps C1 C2 x t),
         (∀ x, (W x).capTubeHasNeckChart eps) → isPoincareStandard M.Carrier := by
   obtain ⟨eta, heta, hclass⟩ := exists_compact_spatial_poincareStandard_tolerance.{u}
@@ -36,7 +36,7 @@ theorem exists_compact_canonical_poincareStandard_tolerance :
 theorem exists_compact_component_canonical_poincareStandard_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : ClosedOrientedManifold.{u} 3) {D : RealTimeInterval}
-        (S : SolutionOn (I := ThreeSpaceModel) (M := M.Carrier) D)
+        (S : SolutionOn (I := Manifold.ThreeSpaceModel) (M := M.Carrier) D)
         (c : ConnectedComponents M.Carrier) (C1 C2 t : ℝ)
         (W : ∀ x : (M.component c).Carrier, CanonicalWitness S eps C1 C2 x.val t),
         (∀ x, (W x).capTubeHasNeckChart eps) →

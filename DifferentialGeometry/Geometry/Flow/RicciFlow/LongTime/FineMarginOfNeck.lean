@@ -20,11 +20,11 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-  [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+  [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {x : M}
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.exists_hasMargins_of_neck {eps C1 C2 alpha : ℝ}
-    (W : SpatialCanonicalWitness g eps C1 C2 x) (hneck : ∃ n, W.alternative = .neck n) :
+    (W : SpatialCanonicalWitness g eps C1 C2 x) (hneck : ∃ n, W.alternative = SpatialCanonicalAlternative.neck n) :
     ∃ W' : SpatialCanonicalWitness g eps (max C1 9) C2 x,
       W'.capTubeHasNeckChart alpha ∧ W'.HasMargins (1 / 20) ∧ W'.domain = W.domain := by
   obtain ⟨data, hdata⟩ := hneck
@@ -84,7 +84,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_hasMargins_of_neck {eps
       alternative := W.alternative
       volume := W.volume
       gradient := W.gradient }
-  have halt : W'.alternative = .neck data := hdata
+  have halt : W'.alternative = SpatialCanonicalAlternative.neck data := hdata
   refine ⟨W', ?_, ⟨Or.inl ⟨data, halt⟩, ?_, hinner', houter', ?_⟩, rfl⟩
   · intro cap depth heq
     rw [halt] at heq
@@ -96,7 +96,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_hasMargins_of_neck {eps
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.fineMarginGood_of_neck {η η' C1 C2 C1' C2' m : ℝ} (hη : η ≤ η')
     (hη' : η' < 1 / 11) (hC1 : max C1 9 ≤ C1') (hC2 : C2 ≤ C2') (hm : m ≤ 1 / 20)
-    (W : SpatialCanonicalWitness g η C1 C2 x) (hneck : ∃ n, W.alternative = .neck n) :
+    (W : SpatialCanonicalWitness g η C1 C2 x) (hneck : ∃ n, W.alternative = SpatialCanonicalAlternative.neck n) :
     ∃ W' : SpatialCanonicalWitness g η' C1' C2' x, W'.capTubeHasNeckChart η' ∧ W'.HasMargins m := by
   obtain ⟨W₁, hW₁, hM₁, -⟩ := exists_hasMargins_of_neck (alpha := η) W hneck
   have hM₃ := (hasMargins_mono (hasMargins_monoEps hM₁ hη hη') hm).enlarge_constants
@@ -109,7 +109,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_hasMargins_or_cap_or_wh
     (hgood : ∃ W : SpatialCanonicalWitness g η C1 C2 x, W.capTubeHasNeckChart η) :
     (∃ W' : SpatialCanonicalWitness g η' C1' C2' x, W'.capTubeHasNeckChart η' ∧ W'.HasMargins m) ∨
       ∃ W : SpatialCanonicalWitness g η C1 C2 x, W.capTubeHasNeckChart η ∧
-        ((∃ c d, W.alternative = .cap c d) ∨ W.domain.carrier = connectedComponent x) := by
+        ((∃ c d, W.alternative = SpatialCanonicalAlternative.cap c d) ∨ W.domain.carrier = connectedComponent x) := by
   obtain ⟨W, hW⟩ := hgood
   cases hA : W.alternative with
   | neck data => exact Or.inl (fineMarginGood_of_neck hη hη' hC1 hC2 hm W ⟨data, hA⟩)
@@ -121,12 +121,12 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.neck_free_of_not_fineMarginGoo
     (hη' : η' < 1 / 11) (hC1 : max C1 9 ≤ C1') (hC2 : C2 ≤ C2') (hm : m ≤ 1 / 20)
     (hbad : ¬ ∃ W' : SpatialCanonicalWitness g η' C1' C2' x,
       W'.capTubeHasNeckChart η' ∧ W'.HasMargins m)
-    (W : SpatialCanonicalWitness g η C1 C2 x) : ¬ ∃ n, W.alternative = .neck n :=
+    (W : SpatialCanonicalWitness g η C1 C2 x) : ¬ ∃ n, W.alternative = SpatialCanonicalAlternative.neck n :=
   fun hneck => hbad (fineMarginGood_of_neck hη hη' hC1 hC2 hm W hneck)
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.cap_or_whole_of_not_neck {η C1 C2 : ℝ} (W : SpatialCanonicalWitness g η C1 C2 x)
-    (h : ¬ ∃ n, W.alternative = .neck n) :
-    (∃ c d, W.alternative = .cap c d) ∨ W.domain.carrier = connectedComponent x := by
+    (h : ¬ ∃ n, W.alternative = SpatialCanonicalAlternative.neck n) :
+    (∃ c d, W.alternative = SpatialCanonicalAlternative.cap c d) ∨ W.domain.carrier = connectedComponent x := by
   cases hA : W.alternative with
   | neck data => exact absurd ⟨data, hA⟩ h
   | cap data deep => exact Or.inl ⟨data, deep, rfl⟩
@@ -158,7 +158,7 @@ theorem frequently_neck_free (D : E.BufferedFootprintData p q ηout C1' C2 m k)
     (hnot : ¬ ∃ W : SpatialCanonicalWitness E.outputMetric ηout C1out C2out q,
       W.capTubeHasNeckChart ηout) :
     ∃ᶠ n in atTop, ∀ W : SpatialCanonicalWitness (E.incoming.flow.base.metric (D.v n)) η C1 C2 p,
-      ¬ ∃ nn, W.alternative = .neck nn := by
+      ¬ ∃ nn, W.alternative = SpatialCanonicalAlternative.neck nn := by
   have hfine : ηfine < 1 / 11 := by
     have := (hle.trans (neckModelTolerance_le _))
     linarith [D.ηout_lt]

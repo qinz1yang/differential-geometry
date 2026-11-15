@@ -24,10 +24,10 @@ theorem exists_seed_point {P : OrientedThreeStage.{u}} {g : P.Metric}
         HasNormalizedSeed s p a v →
         ∀ y ∈ riemannianBallOf s.metric p (L * Real.sqrt s.time),
           Cq / s.time ≤ metricScalarAt s.metric y →
-          ∃ W : SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 y,
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 y,
             W.capTubeHasNeckChart Hp.epsilon)
     (hκ : ∀ (s : RegularSlice F.observation) (z : s.stage.Carrier)
-        (W : SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 z),
+        (W : Geometry.Neck.SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 z),
         W.capTubeHasNeckChart Hp.epsilon → W.alternative.requiresVolume →
         ∀ r : ℝ, 0 < r → r ^ 4 * Tensor0SBundle.normSq0S s.metric z 4 (metricRm04At s.metric z) ≤ 1 →
           ENNReal.ofReal (κ * r ^ 3) ≤ ballVolume s.metric z r)

@@ -25,9 +25,9 @@ universe u
 
 section NeckScalar
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Manifold.ThreeSpaceModel ∞ M]
   [T2Space M] {D : RealTimeInterval}
-  {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps t : ℝ} {x : M}
+  {S : SolutionOn (I := Manifold.ThreeSpaceModel) (M := M) D} {eps t : ℝ} {x : M}
 
 theorem strongNeck_scalar_sub_le (nk : StrongNeck S eps x t) {r : ℝ}
     (hr : r ∈ Icc (-1 : ℝ) 0) (z : Cylinder) (hz : z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) :
@@ -46,13 +46,13 @@ theorem strongNeck_scalar_sub_le (nk : StrongNeck S eps x t) {r : ℝ}
   let _ : IsManifold Geometry.Neck.CylinderModel 1 O := IsManifold.of_le (n := ∞) (by decide)
   let _ : BoundarylessManifold Geometry.Neck.CylinderModel O := inferInstance
   let f : O → M := fun z => nk.map z.val
-  have hf : IsLocalDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel ∞ f := by
+  have hf : IsLocalDiffeomorph Geometry.Neck.CylinderModel Manifold.ThreeSpaceModel ∞ f := by
     intro z
-    exact (DifferentialGeometry.isLocalDiffeomorph_subtype_val O z).comp ThreeSpaceModel M
-      (nk.map.isLocalDiffeomorphAt Geometry.Neck.CylinderModel ThreeSpaceModel ∞ (nk.domain z.property))
+    exact (DifferentialGeometry.isLocalDiffeomorph_subtype_val O z).comp Manifold.ThreeSpaceModel M
+      (nk.map.isLocalDiffeomorphAt Geometry.Neck.CylinderModel Manifold.ThreeSpaceModel ∞ (nk.domain z.property))
   have hfd (z : O) (v : TangentSpace Geometry.Neck.CylinderModel z) :
-      mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel f z v = mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map z.val v := by
-    change mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel (nk.map ∘ (Subtype.val : O → Cylinder)) z v = _
+      mfderiv Geometry.Neck.CylinderModel Manifold.ThreeSpaceModel f z v = mfderiv Geometry.Neck.CylinderModel Manifold.ThreeSpaceModel nk.map z.val v := by
+    change mfderiv Geometry.Neck.CylinderModel Manifold.ThreeSpaceModel (nk.map ∘ (Subtype.val : O → Cylinder)) z v = _
     have hd := (nk.map.contMDiffOn_toFun.contMDiffAt
       (nk.map.open_source.mem_nhds (nk.domain z.property))).mdifferentiableAt
         (by decide : (∞ : WithTop ℕ∞) ≠ 0)
@@ -63,7 +63,7 @@ theorem strongNeck_scalar_sub_le (nk : StrongNeck S eps x t) {r : ℝ}
     localPullMetric (rescaledMetric S t Q hQ r) f hf
   have hG (z : O) (v w : TangentSpace Geometry.Neck.CylinderModel z) :
       G.inner z v w = (rescaledMetric S t Q hQ r).inner (nk.map z.val)
-        (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map z.val v) (mfderiv Geometry.Neck.CylinderModel ThreeSpaceModel nk.map z.val w) := by
+        (mfderiv Geometry.Neck.CylinderModel Manifold.ThreeSpaceModel nk.map z.val v) (mfderiv Geometry.Neck.CylinderModel Manifold.ThreeSpaceModel nk.map z.val w) := by
     dsimp only [G]
     rw [localPullMetric_inner, hfd, hfd]
   let gRef : SmoothRiemannianMetric Geometry.Neck.CylinderModel O := (nk.cylinder.metric r).restrictOpen O
@@ -156,9 +156,9 @@ theorem strongNeck_scalar_le (nk : StrongNeck S eps x t) {z : Cylinder}
 end NeckScalar
 
 theorem sectionalBoundedBelowAt_localPull {M N : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-    [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N] [T2Space N]
-    (g : SmoothRiemannianMetric ThreeSpaceModel N) (f : M → N) (hf : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ f)
+    [ChartedSpace ThreeSpace M] [IsManifold Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+    [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold Manifold.ThreeSpaceModel ∞ N] [T2Space N]
+    (g : SmoothRiemannianMetric Manifold.ThreeSpaceModel N) (f : M → N) (hf : IsLocalDiffeomorph Manifold.ThreeSpaceModel Manifold.ThreeSpaceModel ∞ f)
     (x : M) (K : ℝ) (h : SectionalBoundedBelowAt g (f x) K) :
     SectionalBoundedBelowAt (localPullMetric g f hf) x K := by
   intro v w
@@ -260,9 +260,9 @@ theorem hC1 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile
     (hStrong2 : ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier,
       ∀ hR : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x,
-      ∃ W : SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x,
         W.capTubeHasNeckChart Hp.epsilon ∧
-        ∀ nk, W.alternative = SpatialCanonicalAlternative.neck nk →
+        ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
           ∃ (U : TopologicalSpace.Opens s.stage.Carrier) (hxU : x ∈ U)
             (a : Icc (0 : ℝ) s.history.horizon)
             (E : RegularOpenBackwardTraceWithCrossings s.history (s.history.activeStage a) U)
@@ -312,9 +312,9 @@ theorem hC1 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile
             riemannianEDistOf gL (γ t₁) (γ t₂) = ENNReal.ofReal |t₁ - t₂|) ∧
           Tendsto (fun t => metricScalarAt gL (γ t)) (𝓝[<] ρ) atTop) →
       ∀ᶠ t in 𝓝[<] ρ, ∀ᶠ k in atTop,
-        ∀ W : SpatialCanonicalWitness (s (f k)).metric Hp.epsilon Hp.C1 Hp.C2 (φ k (γ t)),
+        ∀ W : Geometry.Neck.SpatialCanonicalWitness (s (f k)).metric Hp.epsilon Hp.C1 Hp.C2 (φ k (γ t)),
           W.capTubeHasNeckChart Hp.epsilon →
-            ∃ nk, W.alternative = SpatialCanonicalAlternative.neck nk) :
+            ∃ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk) :
     ∀ A : ℝ, 0 < A → ∀ (s : ℕ → RegularSlice F.observation)
       (y : ∀ n, (s n).stage.Carrier) (ρ : ℝ),
       Tendsto (fun n => (s n).time) atTop atTop →

@@ -36,8 +36,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] {D : RealTimeInterval}
-  {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] {D : RealTimeInterval}
+  {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
 
 theorem WindowedModelWitness.eventually_recentered_model
     {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S x t) :
@@ -46,10 +46,10 @@ theorem WindowedModelWitness.eventually_recentered_model
         W.model_ancient.regular_eq 0 (W.model.S.scalar 0 z) hQ
         (by change (0 : ℝ) ≤ 0; exact le_rfl) z
       IsAncientKappaSolution kappa A ∧ PointedFlowScalarAtBase A 1 ∧
-        riemannianClosedBallOf (I := ThreeSpaceModel) (A.S.base.metric 0)
+        riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (A.S.base.metric 0)
           A.basepoint (modelRadius eps + 1) ⊆ W.embedding.source := by
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  have hcomplete : RiemannianMetricComplete (I := ThreeSpaceModel) (W.model.S.base.metric 0) := by
+  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.base.metric 0) := by
     refine ⟨?_⟩
     exact MetricComplete.complete (W.model.atTime 0)
       (W.model_ancient.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))
@@ -67,7 +67,7 @@ theorem WindowedModelWitness.eventually_recentered_model
     curvatureNormalizedFlow_scalar_base W.model W.model_ancient.carrier_eq
       W.model_ancient.regular_eq 0 _ hQ
       (by change (0 : ℝ) ≤ 0; exact le_rfl) z rfl, ?_⟩
-  change riemannianClosedBallOf (I := ThreeSpaceModel)
+  change riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel)
     (rescaledMetric W.model.S 0 (W.model.S.scalar 0 z) hQ 0) z
     (modelRadius eps + 1) ⊆ W.embedding.source
   simpa only [rescaledMetric, parabolicTime_zero] using hball
@@ -81,7 +81,7 @@ theorem WindowedModelWitness.eventually_recentered_model_at_source [T2Space M]
           (by change (0 : ℝ) ≤ 0; exact le_rfl) (W.embedding.symm y)
         IsAncientKappaSolution kappa A ∧ PointedFlowScalarAtBase A 1 ∧
           W.embedding A.basepoint = y ∧
-          riemannianClosedBallOf (I := ThreeSpaceModel) (A.S.base.metric 0)
+          riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (A.S.base.metric 0)
             A.basepoint (modelRadius eps + 1) ⊆ W.embedding.source := by
   have hp : W.model.basepoint ∈ W.embedding.source := by
     apply W.buffered_ball

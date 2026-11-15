@@ -16,19 +16,19 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open Surgery.Topology
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.exists_global_product_chart_of_neck_slabs
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} (p : ℕ → M)
-    (neck : ∀ n, SpatialNeck g eps (p n)) (D : ℕ → Set M)
-    (P : ℕ → PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)
-    (hsource : ∀ n, (univ ×ˢ Icc (0 : ℝ) 1 : Set Cylinder) ⊆ (P n).source)
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} (p : ℕ → M)
+    (neck : ∀ n, Geometry.Neck.SpatialNeck g eps (p n)) (D : ℕ → Set M)
+    (P : ℕ → PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M ∞)
+    (hsource : ∀ n, (univ ×ˢ Icc (0 : ℝ) 1 : Set Geometry.Neck.Cylinder) ⊆ (P n).source)
     (himage : ∀ n, P n '' (univ ×ˢ Icc (0 : ℝ) 1) = D n)
     (hbottom : ∀ n, P n '' (univ ×ˢ ({0} : Set ℝ)) = (neck n).map '' (univ ×ˢ ({0} : Set ℝ)))
     (htop : ∀ n, P n '' (univ ×ˢ ({1} : Set ℝ)) = (neck (n + 1)).map '' (univ ×ˢ ({0} : Set ℝ)))
-    (hseam : ∀ n, ∃ V : Set Cylinder, IsOpen V ∧ univ ×ˢ ({0} : Set ℝ) ⊆ V ∧
+    (hseam : ∀ n, ∃ V : Set Geometry.Neck.Cylinder, IsOpen V ∧ univ ×ˢ ({0} : Set ℝ) ⊆ V ∧
       ∀ z ∈ V, P (n + 1) z = P n (z.1, z.2 + 1))
     (hadjacent : ∀ n, D n ∩ D (n + 1) = (neck (n + 1)).map '' (univ ×ˢ ({0} : Set ℝ)))
     (hseparated : ∀ m n : ℕ, m + 1 < n → Disjoint (D m) (D n)) :
-    ∃ Q : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞,
+    ∃ Q : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M ∞,
       Q.source = univ ×ˢ Ioi (0 : ℝ) ∧
       Q.target = (⋃ n, D n) \ ((neck 0).map '' (univ ×ˢ ({0} : Set ℝ))) ∧
       IsOpen ((⋃ n, D n) \ ((neck 0).map '' (univ ×ˢ ({0} : Set ℝ)))) ∧
@@ -63,8 +63,8 @@ open Surgery.Topology
 theorem _root_.DifferentialGeometry.Geometry.Neck.global_product_chart_tendsto_endpoint
     {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M]
     (endpoint : UniformSpace.Completion M) (t : ℕ → ℝ) (D : ℕ → Set M)
-    (P : ℕ → PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)
-    (Q : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)
+    (P : ℕ → PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M ∞)
+    (Q : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M ∞)
     (B : ℝ) (ht : Tendsto t atTop (𝓝 0))
     (himage : ∀ n, P n '' (univ ×ˢ Icc (0 : ℝ) 1) = D n)
     (hbound : ∀ n, ∀ x ∈ D n, dist (x : UniformSpace.Completion M) endpoint < B * t (n + 1))

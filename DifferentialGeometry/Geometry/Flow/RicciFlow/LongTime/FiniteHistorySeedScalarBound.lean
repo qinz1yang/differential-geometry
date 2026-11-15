@@ -290,7 +290,7 @@ theorem exists_finite_history_low_base_scalar_bound
         intro v hv y
         exact hpin j v ⟨hv.1, hv.2.trans ht'.2⟩ y
       have hSlW : ∀ y, q < Sl.flow.scalar t y →
-          ∃ W : SpatialCanonicalWitness (Sl.flow.base.metric t) eps C C y,
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness (Sl.flow.base.metric t) eps C C y,
             W.capTubeHasNeckChart eps := by
         intro y hRy
         obtain ⟨W, hchart⟩ := hcan j y t ht' hRy

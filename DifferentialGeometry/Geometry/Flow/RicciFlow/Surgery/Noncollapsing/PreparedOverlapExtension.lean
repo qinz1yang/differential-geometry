@@ -28,7 +28,7 @@ theorem NativeEstimates.exists_spatialCanonicalWitness_of_strict_birth
     (hbirth : K.time (K.toHistory.activeStage t) < (t : ℝ)) :
     ∀ x : (K.toHistory.stageAt t).Carrier,
       qs < metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage t) t) x →
-      ∃ W : SpatialCanonicalWitness
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness
         (K.toHistory.stageMetric (K.toHistory.activeStage t) t) ε C1s C2s x,
         W.capTubeHasNeckChart ε := by
   have hdom := K.toHistory.activeStage_mem t
@@ -72,7 +72,7 @@ theorem exists_spatialCanonicalWitness_on_buffered_same_tail_observation
     ∀ x : ((J.restrict T).toHistory.stageAt t).Carrier,
       qs < metricScalarAt
         ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t) t) x →
-      ∃ W : SpatialCanonicalWitness
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness
         ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t) t)
         ε C1s C2s x, W.capTubeHasNeckChart ε := by
   dsimp only
@@ -153,7 +153,7 @@ theorem exists_spatialCanonicalWitness_on_buffered_same_tail_observation_with_bi
       ∀ y : (Kplus.toHistory.stageAt tK).Carrier,
         Qbirth < metricScalarAt
           (Kplus.initialMetric (Kplus.toHistory.activeStage tK)) y →
-        ∃ W : SpatialCanonicalWitness
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness
           (Kplus.initialMetric (Kplus.toHistory.activeStage tK))
           ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε)
     (T : Icc (0 : ℝ) J.horizon) (hbuffer : (T : ℝ) < J.horizon)
@@ -161,7 +161,7 @@ theorem exists_spatialCanonicalWitness_on_buffered_same_tail_observation_with_bi
     ∀ x : ((J.restrict T).toHistory.stageAt t).Carrier,
       Qbirth < metricScalarAt
         ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t) t) x →
-      ∃ W : SpatialCanonicalWitness
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness
         ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t) t)
         ε (max C1s Cbirth) (max C2s (max Cbirth (Cgrad : ℝ))) x,
         W.capTubeHasNeckChart ε := by
@@ -212,7 +212,7 @@ theorem exists_spatialCanonicalWitness_on_buffered_same_tail_observation_with_bi
       (Kplus.toHistory.stageMetric (Kplus.toHistory.activeStage tK) tK) xK := by
     rw [← hscalarJK, ← hscalarOJ]
     exact hx
-  have hsource : ∃ WK : SpatialCanonicalWitness
+  have hsource : ∃ WK : Geometry.Neck.SpatialCanonicalWitness
       (Kplus.toHistory.stageMetric (Kplus.toHistory.activeStage tK) tK)
       ε (max C1s Cbirth) (max C2s (max Cbirth (Cgrad : ℝ))) xK,
       WK.capTubeHasNeckChart ε := by
@@ -277,7 +277,7 @@ theorem exists_spatialCanonicalWitness_on_buffered_same_tail_observation_with_cl
       ∀ y : (Kplus.toHistory.stageAt tK).Carrier,
         Qbirth < metricScalarAt
           (Kplus.initialMetric (Kplus.toHistory.activeStage tK)) y →
-        ∃ W : SpatialCanonicalWitness
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness
           (Kplus.initialMetric (Kplus.toHistory.activeStage tK))
           ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε)
     (hZero : ∀ (V : ObservedHistory.{u}), InitialIdentification PK gK V →
@@ -288,7 +288,7 @@ theorem exists_spatialCanonicalWitness_on_buffered_same_tail_observation_with_cl
     ∀ x : ((J.restrict T).toHistory.stageAt t).Carrier,
       Qall < metricScalarAt
         ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t) t) x →
-      ∃ W : SpatialCanonicalWitness
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness
         ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t) t)
         ε (max C1s Cbirth) (max C2s (max Cbirth (Cgrad : ℝ))) x,
         W.capTubeHasNeckChart ε := by
@@ -345,7 +345,7 @@ theorem exists_spatialCanonicalWitness_on_buffered_same_tail_observation_with_cl
   have hZeroAll : Qzero ≤ Qall := by
     rw [hQall]
     exact le_max_right _ _
-  have hsource : ∃ WK : SpatialCanonicalWitness
+  have hsource : ∃ WK : Geometry.Neck.SpatialCanonicalWitness
       (Kplus.toHistory.stageMetric (Kplus.toHistory.activeStage tK) tK)
       ε (max C1s Cbirth) (max C2s (max Cbirth (Cgrad : ℝ))) xK,
       WK.capTubeHasNeckChart ε := by

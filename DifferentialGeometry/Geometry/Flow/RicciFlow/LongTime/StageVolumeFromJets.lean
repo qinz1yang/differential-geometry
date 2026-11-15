@@ -30,7 +30,7 @@ theorem exists_stage_scaled_inner_volume (ε C1 C2 : ℝ) {S R J C : ℝ}
     ∃ a κ : ℝ, 0 < a ∧ 0 < κ ∧ S + a ≤ R ∧ a ^ 4 * C ^ 2 ≤ 1 ∧
       ∀ {P : OrientedThreeStage.{u}} {g : P.Metric}
         (Q : ℝ) (hQ : 0 < Q) (p : P.Carrier)
-        (W : SpatialCanonicalWitness g ε C1 C2 p), W.capTubeHasNeckChart ε →
+        (W : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 p), W.capTubeHasNeckChart ε →
         ∀ y ∈ connectedComponent p, C2 * metricScalarAt g y < metricScalarAt g p →
         (∀ z ∈ riemannianClosedBallOf (scaleMetric Q hQ g) p R,
           Real.sqrt (normSq0S (scaleMetric Q hQ g) z 4
@@ -56,7 +56,7 @@ theorem stage_volume_window_of_jets
     (Q : ℕ → ℝ) (hQ : ∀ n, 0 < Q n) (x : ∀ n, (P n).Carrier)
     (ε C1 C2 : ℝ) {rho : ℝ}
     (hcan : ∀ᶠ n in atTop,
-      ∃ W : SpatialCanonicalWitness (g n) ε C1 C2 (x n),
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness (g n) ε C1 C2 (x n),
         W.capTubeHasNeckChart ε ∧ ∃ y ∈ connectedComponent (x n),
           C2 * metricScalarAt (g n) y < metricScalarAt (g n) (x n)) :
     let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=

@@ -32,15 +32,15 @@ structure ParabolicCurvatureBoundsAtBase {eps kappa sigma : ℝ} {Phi : ℝ → 
     (∀ i, Set.Icc start 0 ⊆ (X.interval i).carrier) ∧
     (∀ i, Set.Ico start 0 ⊆ (X.interval i).regular) ∧
     (∀ i, IsCompact {y : (X.term i).M |
-      riemannianEDistOf (I := ThreeSpaceModel) ((X.term i).S.base.metric start) (X.term i).basepoint y ≤
+      riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric start) (X.term i).basepoint y ≤
         ENNReal.ofReal (radius / Real.sqrt curvature)}) ∧
     (∀ i, ∀ t ∈ Set.Icc start 0, ∀ y : (X.term i).M,
-      riemannianEDistOf (I := ThreeSpaceModel) ((X.term i).S.base.metric start) (X.term i).basepoint y ≤
+      riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric start) (X.term i).basepoint y ≤
         ENNReal.ofReal (radius / Real.sqrt curvature) →
-      curvDerivNormSq (I := ThreeSpaceModel) 0 ((X.term i).S.base.metric t) y ≤ curvature ^ 2) ∧
+      curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.base.metric t) y ≤ curvature ^ 2) ∧
     (∀ i, ∀ y : (X.term i).M,
-      metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y ≤ rho →
-      riemannianEDistOf (I := ThreeSpaceModel) ((X.term i).S.base.metric start) (X.term i).basepoint y ≤
+      Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y ≤ rho →
+      riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric start) (X.term i).basepoint y ≤
         ENNReal.ofReal (radius / (2 * Real.sqrt curvature)))
 
 theorem boundedAtDistance_of_parabolicCurvatureBounds {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
@@ -50,23 +50,23 @@ theorem boundedAtDistance_of_parabolicCurvatureBounds {eps kappa sigma : ℝ} {P
   obtain ⟨start, curvature, radius, hstart, hK, hR, hcarrier, hregular, hball, hcurv, hcover⟩ :=
     h.exists_window rho hrho
   refine ⟨(Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (curvature ^ 2), fun i y hy => ?_⟩
-  have hrm : Tensor0SBundle.normSq0S (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) y 4
-      (metricRm04At (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) y) ≤ curvature ^ 2 := by
+  have hrm : Tensor0SBundle.normSq0S (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0) y 4
+      (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0) y) ≤ curvature ^ 2 := by
     have hpos : 0 < Real.sqrt curvature := Real.sqrt_pos.mpr hK
     have hle : radius / (2 * Real.sqrt curvature) ≤ radius / Real.sqrt curvature :=
       div_le_div_of_nonneg_left hR.le hpos (by linarith only [hpos])
-    have hcover' : riemannianEDistOf (I := ThreeSpaceModel) ((X.term i).S.base.metric start)
+    have hcover' : riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric start)
         (X.term i).basepoint y ≤ ENNReal.ofReal (radius / Real.sqrt curvature) :=
       (hcover i y hy).trans (ENNReal.ofReal_le_ofReal hle)
     have hz := hcurv i 0 ⟨hstart.le, le_rfl⟩ y hcover'
     exact hz
   have hscalar := DifferentialGeometry.Geometry.Curvature.scalar_abs_le_rm
-    (I := ThreeSpaceModel) (M := (X.term i).M) ((X.term i).S.base.metric 0) y
-  calc metricScalarAt (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) y
-      ≤ |metricScalarAt (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) y| := le_abs_self _
+    (I := Topology.Manifold.ThreeSpaceModel) (M := (X.term i).M) ((X.term i).S.base.metric 0) y
+  calc metricScalarAt (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0) y
+      ≤ |metricScalarAt (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0) y| := le_abs_self _
     _ ≤ (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 *
-          Real.sqrt (Tensor0SBundle.normSq0S (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) y 4
-            (metricRm04At (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) y)) := hscalar
+          Real.sqrt (Tensor0SBundle.normSq0S (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0) y 4
+            (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0) y)) := hscalar
     _ ≤ (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (curvature ^ 2) :=
         mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hrm) (sq_nonneg _)
 
@@ -116,15 +116,15 @@ def TerminalParabolicCurvatureControl {eps kappa sigma : ℝ} {Phi : ℝ → ℝ
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (start : ℝ) : Prop :=
   ∀ rho : ℝ, 0 < rho → ∃ curvature radius : ℝ, 0 < curvature ∧ 0 < radius ∧
     (∀ i, IsCompact {y : (X.term i).M |
-      riemannianEDistOf (I := ThreeSpaceModel) ((X.term i).S.base.metric start) (X.term i).basepoint y ≤
+      riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric start) (X.term i).basepoint y ≤
         ENNReal.ofReal (radius / Real.sqrt curvature)}) ∧
     (∀ i, ∀ t ∈ Set.Icc start 0, ∀ y : (X.term i).M,
-      riemannianEDistOf (I := ThreeSpaceModel) ((X.term i).S.base.metric start) (X.term i).basepoint y ≤
+      riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric start) (X.term i).basepoint y ≤
         ENNReal.ofReal (radius / Real.sqrt curvature) →
-      curvDerivNormSq (I := ThreeSpaceModel) 0 ((X.term i).S.base.metric t) y ≤ curvature ^ 2) ∧
+      curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.base.metric t) y ≤ curvature ^ 2) ∧
     (∀ i, ∀ y : (X.term i).M,
-      metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y ≤ rho →
-      riemannianEDistOf (I := ThreeSpaceModel) ((X.term i).S.base.metric start) (X.term i).basepoint y ≤
+      Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y ≤ rho →
+      riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric start) (X.term i).basepoint y ≤
         ENNReal.ofReal (radius / (2 * Real.sqrt curvature)))
 
 theorem parabolicCurvatureBoundsAtBase_of_terminalParabolicCurvatureControl

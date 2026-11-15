@@ -149,7 +149,7 @@ def deTurckGeometricN (g_bg : SmoothRiemannianMetric I M) (a : ℕ)
 
 @[simp] theorem deTurckGeometricN_coeff (g_bg : SmoothRiemannianMetric I M)
     (a : ℕ) (u : TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 1))
-    (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    (i : Parabolic.TensorSpectral.TensorEigenIdx
       (I := I) (M := M) g_bg 0 2) :
     (deTurckGeometricN (I := I) g_bg a u).coeff i =
       tensorL2Coeff (I := I) (M := M) (hCompact (I := I) g_bg)

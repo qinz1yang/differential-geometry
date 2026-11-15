@@ -81,7 +81,7 @@ private theorem heatKernel_pair_jet_uniform (g : SmoothRiemannianMetric I M)
     (hKsub : K ⊆ chartTargetEuclid (I := I) α)
     (hLsub : L ⊆ chartTargetEuclid (I := I) β) :
     ∃ (C : Real) (p : Nat), 0 ≤ C ∧ ∀ m : Nat, m ≤ N →
-      ∀ (i : TensorEigenIdx g 0 0) z, z ∈ K ×ˢ L →
+      ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx g 0 0) z, z ∈ K ×ˢ L →
         ‖iteratedFDerivWithin Real m
           (fun q : EuclN × EuclN =>
             tensorComponentEuclideanChart g 0 0 (eigenvectorSmooth g 0 0 i)
@@ -89,20 +89,20 @@ private theorem heatKernel_pair_jet_uniform (g : SmoothRiemannianMetric I M)
             tensorComponentEuclideanChart g 0 0 (eigenvectorSmooth g 0 0 i)
               β Fin.elim0 Fin.elim0 q.2)
           (chartTargetEuclid (I := I) α ×ˢ chartTargetEuclid (I := I) β) z‖ ≤
-          C * (1 + TensorEigenIdx.lambda i) ^ p := by
+          C * (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda i) ^ p := by
   obtain ⟨Cα, pα, hCα, hα⟩ := scalar_jet_uniform g α N hK hKsub
   obtain ⟨Cβ, pβ, hCβ, hβ⟩ := scalar_jet_uniform g β N hL hLsub
   let Oα := chartTargetEuclid (I := I) α
   let Oβ := chartTargetEuclid (I := I) β
   have hOα : IsOpen Oα := chartTargetEuclid_isOpen α
   have hOβ : IsOpen Oβ := chartTargetEuclid_isOpen β
-  let ψα := fun i : TensorEigenIdx g 0 0 =>
+  let ψα := fun i : Parabolic.TensorSpectral.TensorEigenIdx g 0 0 =>
     tensorComponentEuclideanChart g 0 0 (eigenvectorSmooth g 0 0 i) α Fin.elim0 Fin.elim0
-  let ψβ := fun i : TensorEigenIdx g 0 0 =>
+  let ψβ := fun i : Parabolic.TensorSpectral.TensorEigenIdx g 0 0 =>
     tensorComponentEuclideanChart g 0 0 (eigenvectorSmooth g 0 0 i) β Fin.elim0 Fin.elim0
-  have hψα (i : TensorEigenIdx g 0 0) : ContDiffOn Real ∞ (ψα i) Oα :=
+  have hψα (i : Parabolic.TensorSpectral.TensorEigenIdx g 0 0) : ContDiffOn Real ∞ (ψα i) Oα :=
     Sobolev.rawPullR_contDiffOn g 0 0 (eigenvectorSmooth g 0 0 i) α Fin.elim0 Fin.elim0
-  have hψβ (i : TensorEigenIdx g 0 0) : ContDiffOn Real ∞ (ψβ i) Oβ :=
+  have hψβ (i : Parabolic.TensorSpectral.TensorEigenIdx g 0 0) : ContDiffOn Real ∞ (ψβ i) Oβ :=
     Sobolev.rawPullR_contDiffOn g 0 0 (eigenvectorSmooth g 0 0 i) β Fin.elim0 Fin.elim0
   refine ⟨2 ^ N * Cα * Cβ, pα + pβ, by positivity, ?_⟩
   intro m hm i z hz
@@ -113,7 +113,7 @@ private theorem heatKernel_pair_jet_uniform (g : SmoothRiemannianMetric I M)
     (hψβ i).comp contDiffOn_snd (fun q hq => hq.2)
   have hleft (j : Nat) (hj : j ≤ N) :
       ‖iteratedFDerivWithin Real j (fun q : EuclN × EuclN => ψα i q.1) (Oα ×ˢ Oβ) z‖ ≤
-        Cα * (1 + TensorEigenIdx.lambda i) ^ pα := by
+        Cα * (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda i) ^ pα := by
     let F : (EuclN × EuclN) →L[Real] EuclN := ContinuousLinearMap.fst Real EuclN EuclN
     have hpre : IsOpen (F ⁻¹' Oα) := hOα.preimage F.continuous
     have heq := F.iteratedFDerivWithin_comp_right (hψα i) hOα.uniqueDiffOn
@@ -129,7 +129,7 @@ private theorem heatKernel_pair_jet_uniform (g : SmoothRiemannianMetric I M)
     exact mul_le_of_le_one_right (norm_nonneg _) hprod
   have hright (j : Nat) (hj : j ≤ N) :
       ‖iteratedFDerivWithin Real j (fun q : EuclN × EuclN => ψβ i q.2) (Oα ×ˢ Oβ) z‖ ≤
-        Cβ * (1 + TensorEigenIdx.lambda i) ^ pβ := by
+        Cβ * (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda i) ^ pβ := by
     let F : (EuclN × EuclN) →L[Real] EuclN := ContinuousLinearMap.snd Real EuclN EuclN
     have hpre : IsOpen (F ⁻¹' Oβ) := hOβ.preimage F.continuous
     have heq := F.iteratedFDerivWithin_comp_right (hψβ i) hOβ.uniqueDiffOn
@@ -143,15 +143,15 @@ private theorem heatKernel_pair_jet_uniform (g : SmoothRiemannianMetric I M)
     have hprod : (∏ _j : Fin j, ‖F‖) ≤ 1 :=
       Finset.prod_le_one₀ (fun _ _ => norm_nonneg F) (fun _ _ => ContinuousLinearMap.norm_snd_le ..)
     exact mul_le_of_le_one_right (norm_nonneg _) hprod
-  have hbase : 0 ≤ 1 + TensorEigenIdx.lambda i := by
+  have hbase : 0 ≤ 1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda i := by
     linarith [tensor_lambda_nonneg (I := I) (M := M) i]
   have hle := norm_iteratedFDerivWithin_mul_le hfst hsnd (hOα.prod hOβ).uniqueDiffOn hzO
     (by exact_mod_cast (le_top : (m : ℕ∞) ≤ ⊤))
   refine hle.trans ?_
   calc
     _ ≤ ∑ j ∈ Finset.range (m + 1), (m.choose j : Real) *
-        ((Cα * (1 + TensorEigenIdx.lambda i) ^ pα) *
-          (Cβ * (1 + TensorEigenIdx.lambda i) ^ pβ)) := by
+        ((Cα * (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda i) ^ pα) *
+          (Cβ * (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda i) ^ pβ)) := by
       apply Finset.sum_le_sum
       intro j hj
       have hjm : j ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
@@ -160,7 +160,7 @@ private theorem heatKernel_pair_jet_uniform (g : SmoothRiemannianMetric I M)
         (norm_nonneg _) (mul_nonneg hCα (pow_nonneg hbase _))
       simpa only [mul_assoc] using mul_le_mul_of_nonneg_left hprod
         (Nat.cast_nonneg (m.choose j))
-    _ = 2 ^ m * (Cα * Cβ) * (1 + TensorEigenIdx.lambda i) ^ (pα + pβ) := by
+    _ = 2 ^ m * (Cα * Cβ) * (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda i) ^ (pα + pβ) := by
       rw [← Finset.sum_mul]
       have hsum : (∑ j ∈ Finset.range (m + 1), (m.choose j : Real)) = 2 ^ m := by
         exact_mod_cast Nat.sum_range_choose m
@@ -173,39 +173,39 @@ private theorem heatKernel_pair_jet_uniform (g : SmoothRiemannianMetric I M)
 
 private theorem heatKernel_time_deriv_majorant (g : SmoothRiemannianMetric I M)
     {a : Real} (ha : 0 < a) (j m : Nat) :
-    ∃ C : TensorEigenIdx g 0 0 → Real, Summable C ∧ ∀ i t, a ≤ t →
+    ∃ C : Parabolic.TensorSpectral.TensorEigenIdx g 0 0 → Real, Summable C ∧ ∀ i t, a ≤ t →
       tensorSobolevWeight i (m : Real) *
-        (iteratedDeriv j (fun s => Real.exp (-TensorEigenIdx.lambda i * s)) t) ^ 2 ≤ C i := by
+        (iteratedDeriv j (fun s => Real.exp (-Parabolic.TensorSpectral.TensorEigenIdx.lambda i * s)) t) ^ 2 ≤ C i := by
   have hsum := summable_weighted_heat_trace (scalar_eigen_tail g)
     (m + 2 * j : Nat) (by positivity) ha
   refine ⟨fun i => tensorSobolevWeight i (m + 2 * j : Nat) *
-    Real.exp (-(2 * TensorEigenIdx.lambda i * a)), hsum, ?_⟩
+    Real.exp (-(2 * Parabolic.TensorSpectral.TensorEigenIdx.lambda i * a)), hsum, ?_⟩
   intro i t hat
   have hnonneg := tensor_lambda_nonneg (I := I) (M := M) i
-  have hbase : 0 ≤ 1 + TensorEigenIdx.lambda i := by linarith
-  have hpow : ((-TensorEigenIdx.lambda i) ^ j) ^ 2 =
-      TensorEigenIdx.lambda i ^ (2 * j) := by
+  have hbase : 0 ≤ 1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda i := by linarith
+  have hpow : ((-Parabolic.TensorSpectral.TensorEigenIdx.lambda i) ^ j) ^ 2 =
+      Parabolic.TensorSpectral.TensorEigenIdx.lambda i ^ (2 * j) := by
     rw [← pow_mul, Nat.mul_comm j 2, pow_mul, neg_sq, ← pow_mul]
-  have hexp : (Real.exp (-TensorEigenIdx.lambda i * t)) ^ 2 =
-      Real.exp (-(2 * TensorEigenIdx.lambda i * t)) := by
+  have hexp : (Real.exp (-Parabolic.TensorSpectral.TensorEigenIdx.lambda i * t)) ^ 2 =
+      Real.exp (-(2 * Parabolic.TensorSpectral.TensorEigenIdx.lambda i * t)) := by
     rw [← Real.exp_nat_mul]
     congr 1
     ring
   rw [iteratedDeriv_exp_const_mul]
   dsimp only
   rw [mul_pow, hpow, hexp]
-  have hpower : TensorEigenIdx.lambda i ^ (2 * j) ≤
-      (1 + TensorEigenIdx.lambda i) ^ (2 * j) :=
+  have hpower : Parabolic.TensorSpectral.TensorEigenIdx.lambda i ^ (2 * j) ≤
+      (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda i) ^ (2 * j) :=
     pow_le_pow_left₀ hnonneg (by linarith) _
-  have htime : Real.exp (-(2 * TensorEigenIdx.lambda i * t)) ≤
-      Real.exp (-(2 * TensorEigenIdx.lambda i * a)) := by
+  have htime : Real.exp (-(2 * Parabolic.TensorSpectral.TensorEigenIdx.lambda i * t)) ≤
+      Real.exp (-(2 * Parabolic.TensorSpectral.TensorEigenIdx.lambda i * a)) := by
     apply Real.exp_le_exp.mpr
     nlinarith
   simp only [tensorSobolevWeight, Real.rpow_natCast]
   calc
-    _ ≤ (1 + TensorEigenIdx.lambda i) ^ m *
-        ((1 + TensorEigenIdx.lambda i) ^ (2 * j) *
-          Real.exp (-(2 * TensorEigenIdx.lambda i * a))) :=
+    _ ≤ (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda i) ^ m *
+        ((1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda i) ^ (2 * j) *
+          Real.exp (-(2 * Parabolic.TensorSpectral.TensorEigenIdx.lambda i * a))) :=
       mul_le_mul_of_nonneg_left
         (mul_le_mul hpower htime (Real.exp_pos _).le (pow_nonneg hbase _))
         (pow_nonneg hbase _)
@@ -221,8 +221,8 @@ private theorem heatKernel_chart_contDiffOn (g : SmoothRiemannianMetric I M)
     (hLsub : L ⊆ chartTargetEuclid (I := I) β) :
     ContDiffOn Real (N : Nat)
       (fun q : Real × (EuclN × EuclN) =>
-        ∑' i : TensorEigenIdx g 0 0,
-          Real.exp (-TensorEigenIdx.lambda i * q.1) *
+        ∑' i : Parabolic.TensorSpectral.TensorEigenIdx g 0 0,
+          Real.exp (-Parabolic.TensorSpectral.TensorEigenIdx.lambda i * q.1) *
             (tensorComponentEuclideanChart g 0 0 (eigenvectorSmooth g 0 0 i)
               α Fin.elim0 Fin.elim0 q.2.1 *
             tensorComponentEuclideanChart g 0 0 (eigenvectorSmooth g 0 0 i)
@@ -230,21 +230,21 @@ private theorem heatKernel_chart_contDiffOn (g : SmoothRiemannianMetric I M)
       (Icc a b ×ˢ (K ×ˢ L)) := by
   let Oα := chartTargetEuclid (I := I) α
   let Oβ := chartTargetEuclid (I := I) β
-  let ψ := fun (i : TensorEigenIdx g 0 0) (z : EuclN × EuclN) =>
+  let ψ := fun (i : Parabolic.TensorSpectral.TensorEigenIdx g 0 0) (z : EuclN × EuclN) =>
     tensorComponentEuclideanChart g 0 0 (eigenvectorSmooth g 0 0 i)
       α Fin.elim0 Fin.elim0 z.1 *
     tensorComponentEuclideanChart g 0 0 (eigenvectorSmooth g 0 0 i)
       β Fin.elim0 Fin.elim0 z.2
-  let c := fun (i : TensorEigenIdx g 0 0) (t : Real) => Real.exp (-TensorEigenIdx.lambda i * t)
-  have hψ (i : TensorEigenIdx g 0 0) : ContDiffOn Real ∞ (ψ i) (Oα ×ˢ Oβ) :=
+  let c := fun (i : Parabolic.TensorSpectral.TensorEigenIdx g 0 0) (t : Real) => Real.exp (-Parabolic.TensorSpectral.TensorEigenIdx.lambda i * t)
+  have hψ (i : Parabolic.TensorSpectral.TensorEigenIdx g 0 0) : ContDiffOn Real ∞ (ψ i) (Oα ×ˢ Oβ) :=
     ((Sobolev.rawPullR_contDiffOn g 0 0 (eigenvectorSmooth g 0 0 i)
       α Fin.elim0 Fin.elim0).comp contDiffOn_fst (fun z hz => hz.1)).mul
       ((Sobolev.rawPullR_contDiffOn g 0 0 (eigenvectorSmooth g 0 0 i)
         β Fin.elim0 Fin.elim0).comp contDiffOn_snd (fun z hz => hz.2))
-  have hc (i : TensorEigenIdx g 0 0) : ContDiff Real ∞ (c i) :=
+  have hc (i : Parabolic.TensorSpectral.TensorEigenIdx g 0 0) : ContDiff Real ∞ (c i) :=
     Real.contDiff_exp.comp (contDiff_const.mul contDiff_id)
   obtain ⟨Csp, pSp, hCsp, hsp⟩ := heatKernel_pair_jet_uniform g α β N hK hL hKsub hLsub
-  have hmajor (k : Nat) : ∃ v : TensorEigenIdx g 0 0 → Real, k ≤ N → Summable v ∧
+  have hmajor (k : Nat) : ∃ v : Parabolic.TensorSpectral.TensorEigenIdx g 0 0 → Real, k ≤ N → Summable v ∧
       ∀ i q, q ∈ Icc a b ×ˢ (K ×ˢ L) →
         ‖iteratedFDerivWithin Real k
           (fun z : Real × (EuclN × EuclN) => c i z.1 * ψ i z.2)
@@ -261,7 +261,7 @@ private theorem heatKernel_chart_contDiffOn (g : SmoothRiemannianMetric I M)
       exact ⟨v, fun _ => ⟨hv, hbound⟩⟩
     · exact ⟨fun _ => 0, fun h => absurd h hk⟩
   choose v hv using hmajor
-  have hmode (i : TensorEigenIdx g 0 0) :
+  have hmode (i : Parabolic.TensorSpectral.TensorEigenIdx g 0 0) :
       ContDiffOn Real (N : Nat) (fun z : Real × (EuclN × EuclN) => c i z.1 * ψ i z.2)
         (Icc a b ×ˢ (K ×ˢ L)) := by
     exact ((hc i).contDiffOn.comp contDiffOn_fst (mapsTo_univ _ _)).mul
@@ -317,7 +317,7 @@ theorem contMDiffOn_heatKernel (g : SmoothRiemannianMetric I M) :
     exact ⟨y, Metric.mem_ball_self (half_pos hry)⟩
   have hab : q.1 / 2 < q.1 + 1 := by linarith
   let G : Real × (EuclN × EuclN) → Real := fun z =>
-    ∑' i : TensorEigenIdx g 0 0, Real.exp (-TensorEigenIdx.lambda i * z.1) *
+    ∑' i : Parabolic.TensorSpectral.TensorEigenIdx g 0 0, Real.exp (-Parabolic.TensorSpectral.TensorEigenIdx.lambda i * z.1) *
       (tensorComponentEuclideanChart g 0 0 (eigenvectorSmooth g 0 0 i)
         α Fin.elim0 Fin.elim0 z.2.1 *
       tensorComponentEuclideanChart g 0 0 (eigenvectorSmooth g 0 0 i)
@@ -359,7 +359,7 @@ theorem contMDiffOn_heatKernel (g : SmoothRiemannianMetric I M) :
     have hny := (continuous_snd.snd.tendsto q)
       ((chartAt H β).open_source.mem_nhds (mem_chart_source H β))
     filter_upwards [hnx, hny] with z hx hy
-    have hchart (γ w : M) (hw : w ∈ (chartAt H γ).source) (i : TensorEigenIdx g 0 0) :
+    have hchart (γ w : M) (hw : w ∈ (chartAt H γ).source) (i : Parabolic.TensorSpectral.TensorEigenIdx g 0 0) :
         tensorComponentEuclideanChart g 0 0 (eigenvectorSmooth g 0 0 i) γ Fin.elim0 Fin.elim0
           (toEuclidean (E := E) (extChartAt I γ w)) = (scalarEigenFunction g i).toFun w := by
       have h := scalarMode_eq g (fun _ _ => 1) γ i (t := 0)
@@ -367,8 +367,8 @@ theorem contMDiffOn_heatKernel (g : SmoothRiemannianMetric I M) :
       dsimp only [scalarMode, one_mul] at h
       rw [Parabolic.TensorSpectral.symm_toEuclidean_symm_toEuclidean_extChartAt γ hw] at h
       simpa only [one_mul, scalarEigenFunction] using h
-    change (∑' i : TensorEigenIdx g 0 0,
-      Real.exp (-TensorEigenIdx.lambda i * z.1) * (scalarEigenFunction g i).toFun z.2.1 *
+    change (∑' i : Parabolic.TensorSpectral.TensorEigenIdx g 0 0,
+      Real.exp (-Parabolic.TensorSpectral.TensorEigenIdx.lambda i * z.1) * (scalarEigenFunction g i).toFun z.2.1 *
         (scalarEigenFunction g i).toFun z.2.2) = _
     dsimp only [Function.comp_apply, G, F]
     apply tsum_congr

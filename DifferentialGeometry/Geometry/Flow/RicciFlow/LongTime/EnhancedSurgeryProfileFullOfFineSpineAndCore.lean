@@ -58,7 +58,7 @@ theorem strongCanonicalSupply_monoEps {P : OrientedThreeStage.{u}} {g : P.Metric
   refine ⟨T, fun s hs x hR => ?_⟩
   obtain ⟨W, hWc, hWn⟩ := hT s hs x hR
   refine ⟨W.monoEps hε hsmall, hWc.mono_eps hε hsmall hε hsmall, fun nk heq => ?_⟩
-  change W.alternative.monoEps W.eps_pos hε hsmall = SpatialCanonicalAlternative.neck nk at heq
+  change W.alternative.monoEps W.eps_pos hε hsmall = Geometry.Neck.SpatialCanonicalAlternative.neck nk at heq
   cases halt : W.alternative with
   | neck data =>
     obtain ⟨U, hxU, a, E, S, h1, h2, h3, h4, ⟨nkS⟩⟩ := hWn data halt

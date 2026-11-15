@@ -23,7 +23,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 def p6EtaN (Γ : ClosedBirthConstants) : ℝ :=
-  neckModelTolerance (Γ.epsilon / 2)
+  Geometry.Neck.neckModelTolerance (Γ.epsilon / 2)
 
 def fineFirstComparisonConstant (Γ : ClosedBirthConstants) : ℝ :=
   max (p6FineC.{u} Γ.epsilon) 9 + Real.sqrt (p6FineC.{u} Γ.epsilon)
@@ -61,12 +61,12 @@ theorem chain03_ceil (Γ : ClosedBirthConstants) :
   ⟨surgeryFirstCeiling_le_firstCeiling Γ, surgerySecondCeiling_le_secondCeiling Γ⟩
 
 theorem chain04_etaFine (Γ : ClosedBirthConstants) :
-    p6EtaN Γ ≤ neckModelTolerance (Γ.epsilon / 2) ∧ 0 < p6EtaN Γ ∧
+    p6EtaN Γ ≤ Geometry.Neck.neckModelTolerance (Γ.epsilon / 2) ∧ 0 < p6EtaN Γ ∧
       p6EtaN Γ < 1 / 11 := by
   have hε := epsilon_mem Γ
-  refine ⟨le_rfl, neckModelTolerance_pos (by linarith [hε.1]), ?_⟩
-  have h := neckModelTolerance_le (Γ.epsilon / 2)
-  change neckModelTolerance (Γ.epsilon / 2) < 1 / 11
+  refine ⟨le_rfl, Geometry.Neck.neckModelTolerance_pos (by linarith [hε.1]), ?_⟩
+  have h := Geometry.Neck.neckModelTolerance_le (Γ.epsilon / 2)
+  change Geometry.Neck.neckModelTolerance (Γ.epsilon / 2) < 1 / 11
   linarith [hε.2]
 
 theorem chain05_recover (Γ : ClosedBirthConstants) :
@@ -201,7 +201,7 @@ theorem chain15_badLower (Γ : ClosedBirthConstants) :
 
 theorem chain16_noCtimeCoupling (H : ObservedHistory.{u}) {η C1 C2 : ℝ} (Ctime : ℝ≥0)
     {v : Icc (0 : ℝ) H.horizon} {z : (H.stageAt v).Carrier}
-    (hbad : ¬ ∃ W : SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) η C1 C2 z,
+    (hbad : ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) η C1 C2 z,
       W.capTubeHasNeckChart η) :
     ¬ H.HasSpatialCanonicalTimeControl η C1 C2 Ctime v z :=
   fun h => hbad h.1
@@ -235,18 +235,18 @@ def CutTubeDisjoint {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : Topology.Met
 
 section Consumers
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-  [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+  [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {x : M}
 
 theorem fineGood_neck (Γ : ClosedBirthConstants) {C₁ C₂ : ℝ}
     (hC₁ : C₁ ≤ p6FineC.{u} Γ.epsilon) (hC₂ : C₂ ≤ p6FineC.{u} Γ.epsilon)
-    (hgood : ∃ W : SpatialCanonicalWitness g (p6FineEta Γ.epsilon) C₁ C₂ x,
+    (hgood : ∃ W : Geometry.Neck.SpatialCanonicalWitness g (p6FineEta Γ.epsilon) C₁ C₂ x,
       W.capTubeHasNeckChart (p6FineEta Γ.epsilon)) :
-    (∃ W' : SpatialCanonicalWitness g (p6EtaN Γ) (fineFirstComparisonConstant.{u} Γ) (fineSecondComparisonConstant.{u} Γ) x,
+    (∃ W' : Geometry.Neck.SpatialCanonicalWitness g (p6EtaN Γ) (fineFirstComparisonConstant.{u} Γ) (fineSecondComparisonConstant.{u} Γ) x,
         W'.capTubeHasNeckChart (p6EtaN Γ) ∧ W'.HasMargins (p6M.{u} Γ)) ∨
-      ∃ W : SpatialCanonicalWitness g (p6FineEta Γ.epsilon) C₁ C₂ x,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness g (p6FineEta Γ.epsilon) C₁ C₂ x,
         W.capTubeHasNeckChart (p6FineEta Γ.epsilon) ∧
-          ((∃ c d, W.alternative = .cap c d) ∨ W.domain.carrier = connectedComponent x) := by
+          ((∃ c d, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.cap c d) ∨ W.domain.carrier = connectedComponent x) := by
   have h8 := chain08_neck.{u} Γ hC₁ hC₂
   exact Geometry.Neck.exists_hasMargins_or_cap_or_wholeComponent h8.1 (chain09_capPrecision Γ).2 h8.2.1
     h8.2.2.1 h8.2.2.2 hgood
@@ -254,10 +254,10 @@ theorem fineGood_neck (Γ : ClosedBirthConstants) {C₁ C₂ : ℝ}
 theorem fineMarginGood_cap (Γ : ClosedBirthConstants) {C₁ C₂ : ℝ} (h1 : 1 ≤ C₁)
     (h2 : 1 ≤ C₂) (hC₁ : C₁ ≤ p6FineC.{u} Γ.epsilon)
     (hC₂ : C₂ ≤ p6FineC.{u} Γ.epsilon)
-    (W : SpatialCanonicalWitness g (p6FineEta Γ.epsilon) C₁ C₂ x)
+    (W : Geometry.Neck.SpatialCanonicalWitness g (p6FineEta Γ.epsilon) C₁ C₂ x)
     (hW : W.capTubeHasNeckChart (p6FineEta Γ.epsilon))
-    (hcap : ∃ c d, W.alternative = .cap c d) :
-    ∃ W' : SpatialCanonicalWitness g (p6EtaN Γ) (fineFirstComparisonConstant.{u} Γ) (fineSecondComparisonConstant.{u} Γ) x,
+    (hcap : ∃ c d, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.cap c d) :
+    ∃ W' : Geometry.Neck.SpatialCanonicalWitness g (p6EtaN Γ) (fineFirstComparisonConstant.{u} Γ) (fineSecondComparisonConstant.{u} Γ) x,
       W'.capTubeHasNeckChart (p6EtaN Γ) ∧ W'.HasMargins (p6M.{u} Γ) := by
   have h10 := chain10_capAmplify.{u} Γ hC₁ hC₂
   have h11 := chain11_margin.{u} Γ h1 h2 hC₁ hC₂
@@ -268,22 +268,22 @@ theorem fineMarginGood_cap (Γ : ClosedBirthConstants) {C₁ C₂ : ℝ} (h1 : 1
 
 theorem hasMargins_cap (Γ : ClosedBirthConstants) {C₁ C₂ : ℝ} (h1 : 1 ≤ C₁) (h2 : 1 ≤ C₂)
     (hC₁ : C₁ ≤ p6FineC.{u} Γ.epsilon) (hC₂ : C₂ ≤ p6FineC.{u} Γ.epsilon)
-    (W : SpatialCanonicalWitness g (p6FineEta Γ.epsilon) C₁ C₂ x)
+    (W : Geometry.Neck.SpatialCanonicalWitness g (p6FineEta Γ.epsilon) C₁ C₂ x)
     (hW : W.capTubeHasNeckChart (p6FineEta Γ.epsilon))
-    (hcap : ∃ c d, W.alternative = .cap c d) :
-    ∃ W' : SpatialCanonicalWitness g (p6EtaN Γ) (C₁ + Real.sqrt C₂) (1200 * C₂) x,
+    (hcap : ∃ c d, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.cap c d) :
+    ∃ W' : Geometry.Neck.SpatialCanonicalWitness g (p6EtaN Γ) (C₁ + Real.sqrt C₂) (1200 * C₂) x,
       W'.capTubeHasNeckChart (p6EtaN Γ) ∧ W'.HasMargins (p6M.{u} Γ) ∧
         W.domain.carrier ⊆ W'.domain.carrier :=
-  exists_hasMargins_of_cap (chain09_capPrecision Γ).1 (chain09_capPrecision Γ).2
+  Geometry.Neck.exists_hasMargins_of_cap (chain09_capPrecision Γ).1 (chain09_capPrecision Γ).2
     W hW hcap (chain11_margin.{u} Γ h1 h2 hC₁ hC₂).1
 
 theorem fineGood_cxcc (Γ : ClosedBirthConstants) {C₁ C₂ : ℝ} (h1 : 1 ≤ C₁) (h2 : 1 ≤ C₂)
     (hC₁ : C₁ ≤ p6FineC.{u} Γ.epsilon) (hC₂ : C₂ ≤ p6FineC.{u} Γ.epsilon)
-    (hgood : ∃ W : SpatialCanonicalWitness g (p6FineEta Γ.epsilon) C₁ C₂ x,
+    (hgood : ∃ W : Geometry.Neck.SpatialCanonicalWitness g (p6FineEta Γ.epsilon) C₁ C₂ x,
       W.capTubeHasNeckChart (p6FineEta Γ.epsilon)) :
-    (∃ W' : SpatialCanonicalWitness g (p6EtaN Γ) (fineFirstComparisonConstant.{u} Γ) (fineSecondComparisonConstant.{u} Γ) x,
+    (∃ W' : Geometry.Neck.SpatialCanonicalWitness g (p6EtaN Γ) (fineFirstComparisonConstant.{u} Γ) (fineSecondComparisonConstant.{u} Γ) x,
         W'.capTubeHasNeckChart (p6EtaN Γ) ∧ W'.HasMargins (p6M.{u} Γ)) ∨
-      ∃ W : SpatialCanonicalWitness g (p6FineEta Γ.epsilon) C₁ C₂ x,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness g (p6FineEta Γ.epsilon) C₁ C₂ x,
         W.capTubeHasNeckChart (p6FineEta Γ.epsilon) ∧
           W.domain.carrier = connectedComponent x := by
   have h10 := chain10_capAmplify.{u} Γ hC₁ hC₂
@@ -292,13 +292,13 @@ theorem fineGood_cxcc (Γ : ClosedBirthConstants) {C₁ C₂ : ℝ} (h1 : 1 ≤ 
   exact Geometry.Neck.fineGood_implies_fineMarginGood h9.1 h9.2 h10.1 h10.2 h11.2 h11.1 hgood
 
 theorem fineGood_cxcc_fixed (Γ : ClosedBirthConstants)
-    (hgood : ∃ W : SpatialCanonicalWitness g (p6FineEta Γ.epsilon)
+    (hgood : ∃ W : Geometry.Neck.SpatialCanonicalWitness g (p6FineEta Γ.epsilon)
       (p6CoarseC.{u} (p6FineEta Γ.epsilon))
       (p6CoarseC.{u} (p6FineEta Γ.epsilon)) x,
       W.capTubeHasNeckChart (p6FineEta Γ.epsilon)) :
-    (∃ W' : SpatialCanonicalWitness g (p6EtaN Γ) (fineFirstComparisonConstant.{u} Γ) (fineSecondComparisonConstant.{u} Γ) x,
+    (∃ W' : Geometry.Neck.SpatialCanonicalWitness g (p6EtaN Γ) (fineFirstComparisonConstant.{u} Γ) (fineSecondComparisonConstant.{u} Γ) x,
         W'.capTubeHasNeckChart (p6EtaN Γ) ∧ W'.HasMargins (p6M.{u} Γ)) ∨
-      ∃ W : SpatialCanonicalWitness g (p6FineEta Γ.epsilon)
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness g (p6FineEta Γ.epsilon)
         (p6CoarseC.{u} (p6FineEta Γ.epsilon))
         (p6CoarseC.{u} (p6FineEta Γ.epsilon)) x,
         W.capTubeHasNeckChart (p6FineEta Γ.epsilon) ∧
@@ -316,12 +316,12 @@ theorem frequently_whole (Γ : ClosedBirthConstants) {E : Topology.MetricCutCapE
     {p : P.Carrier} {q : Q.Carrier} (hfoot : Footprint.{u} Γ E p q) {C₁ C₂ : ℝ}
     (h1 : 1 ≤ C₁) (h2 : 1 ≤ C₂) (hC₁ : C₁ ≤ p6FineC.{u} Γ.epsilon)
     (hC₂ : C₂ ≤ p6FineC.{u} Γ.epsilon)
-    (hnot : ¬ ∃ W : SpatialCanonicalWitness E.outputMetric Γ.epsilon
+    (hnot : ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness E.outputMetric Γ.epsilon
       (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ) (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) q,
       W.capTubeHasNeckChart Γ.epsilon) :
     ∃ D : E.BufferedFootprintData p q Γ.epsilon (fineFirstComparisonConstant.{u} Γ) (fineSecondComparisonConstant.{u} Γ)
       (p6M.{u} Γ) (p6kk Γ),
-    ∃ᶠ n in atTop, ∀ W : SpatialCanonicalWitness (E.incoming.flow.base.metric (D.v n))
+    ∃ᶠ n in atTop, ∀ W : Geometry.Neck.SpatialCanonicalWitness (E.incoming.flow.base.metric (D.v n))
       (p6FineEta Γ.epsilon) C₁ C₂ p, W.capTubeHasNeckChart (p6FineEta Γ.epsilon) →
         W.domain.carrier = connectedComponent p := by
   obtain ⟨D⟩ := hfoot
@@ -335,13 +335,13 @@ theorem frequently_whole (Γ : ClosedBirthConstants) {E : Topology.MetricCutCapE
 theorem frequently_neckFree (Γ : ClosedBirthConstants) {E : Topology.MetricCutCapEvent P Q a s}
     {p : P.Carrier} {q : Q.Carrier} (hfoot : Footprint.{u} Γ E p q) {C₁ C₂ : ℝ}
     (hC₁ : C₁ ≤ p6FineC.{u} Γ.epsilon) (hC₂ : C₂ ≤ p6FineC.{u} Γ.epsilon)
-    (hnot : ¬ ∃ W : SpatialCanonicalWitness E.outputMetric Γ.epsilon
+    (hnot : ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness E.outputMetric Γ.epsilon
       (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ) (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) q,
       W.capTubeHasNeckChart Γ.epsilon) :
     ∃ D : E.BufferedFootprintData p q Γ.epsilon (fineFirstComparisonConstant.{u} Γ) (fineSecondComparisonConstant.{u} Γ)
       (p6M.{u} Γ) (p6kk Γ),
-    ∃ᶠ n in atTop, ∀ W : SpatialCanonicalWitness (E.incoming.flow.base.metric (D.v n))
-      (p6FineEta Γ.epsilon) C₁ C₂ p, ¬ ∃ nn, W.alternative = .neck nn := by
+    ∃ᶠ n in atTop, ∀ W : Geometry.Neck.SpatialCanonicalWitness (E.incoming.flow.base.metric (D.v n))
+      (p6FineEta Γ.epsilon) C₁ C₂ p, ¬ ∃ nn, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nn := by
   obtain ⟨D⟩ := hfoot
   have h8 := chain08_neck.{u} Γ hC₁ hC₂
   have h4 := chain04_etaFine Γ
@@ -356,12 +356,12 @@ theorem frequently_not_wholeComponent (Γ : ClosedBirthConstants)
     (hvt : Tendsto v atTop (𝓝 s)) (hQ : 0 < metricScalarAt E.outputMetric q) {C₁ C₂ : ℝ}
     (h1 : 1 ≤ C₁) (h2 : 1 ≤ C₂) (hC₁ : C₁ ≤ p6FineC.{u} Γ.epsilon)
     (hC₂ : C₂ ≤ p6FineC.{u} Γ.epsilon)
-    (hnot : ¬ ∃ W : SpatialCanonicalWitness E.outputMetric Γ.epsilon
+    (hnot : ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness E.outputMetric Γ.epsilon
       (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ) (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) q,
       W.capTubeHasNeckChart Γ.epsilon) :
-    ∃ᶠ n in atTop, ¬ ∃ W : SpatialCanonicalWitness (E.incoming.flow.base.metric (v n))
+    ∃ᶠ n in atTop, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (E.incoming.flow.base.metric (v n))
       (p6FineEta Γ.epsilon) C₁ C₂ p,
-      (∃ wh d sc, W.alternative = .positive wh d sc) ∨ ∃ wh R, W.alternative = .round wh R := by
+      (∃ wh d sc, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.positive wh d sc) ∨ ∃ wh R, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.round wh R := by
   have h13 := chain13_round.{u} Γ hC₁ hC₂
   exact E.frequently_not_wholeComponent hcross htube hv hvt hQ h1 h2 h13.1 h13.2.1
     h13.2.2.1 h13.2.2.2.1 h13.2.2.2.2.1 h13.2.2.2.2.2 hnot
@@ -372,12 +372,12 @@ theorem wholeComponent_positive (Γ : ClosedBirthConstants)
     (hvt : Tendsto v atTop (𝓝 s)) (hQ : 0 < metricScalarAt E.outputMetric q) {C₁ C₂ : ℝ}
     (h1 : 1 ≤ C₁) (h2 : 1 ≤ C₂) (hC₁ : C₁ ≤ p6FineC.{u} Γ.epsilon)
     (hC₂ : C₂ ≤ p6FineC.{u} Γ.epsilon)
-    (hfine : ∀ᶠ n in atTop, ∃ W : SpatialCanonicalWitness (E.incoming.flow.base.metric (v n))
-      (p6FineEta Γ.epsilon) C₁ C₂ p, ∃ wh d sc, W.alternative = .positive wh d sc) :
-    ∃ W : SpatialCanonicalWitness E.outputMetric Γ.epsilon
+    (hfine : ∀ᶠ n in atTop, ∃ W : Geometry.Neck.SpatialCanonicalWitness (E.incoming.flow.base.metric (v n))
+      (p6FineEta Γ.epsilon) C₁ C₂ p, ∃ wh d sc, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.positive wh d sc) :
+    ∃ W : Geometry.Neck.SpatialCanonicalWitness E.outputMetric Γ.epsilon
       (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ) (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) q,
       W.capTubeHasNeckChart Γ.epsilon ∧ W.domain.carrier = connectedComponent q ∧
-        ∃ wh d sc, W.alternative = .positive wh d sc := by
+        ∃ wh d sc, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.positive wh d sc := by
   have h12 := chain12_positive.{u} Γ h1 h2 hC₁ hC₂
   exact E.wholeComponent_positive_transfer hcross htube hv hvt hQ h1 h2 hfine h12.2.2.1
     h12.2.2.2.1 h12.2.2.2.2.1 h12.2.2.2.2.2

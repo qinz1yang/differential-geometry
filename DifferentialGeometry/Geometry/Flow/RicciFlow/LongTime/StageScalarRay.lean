@@ -30,7 +30,7 @@ private theorem segment_scalar_le_of_canonical_level_CXSP
     (hleft : metricScalarAt g (γ a) < Λ)
     (hright : Λ < metricScalarAt g (γ b))
     (hcan : ∀ v ∈ Icc a b, metricScalarAt g (γ v) = Λ →
-      Nonempty (SpatialCanonicalWitness g ε C1 C2 (γ v)))
+      Nonempty (Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 (γ v)))
     (hlen : b - a < (Real.sqrt Λ)⁻¹) :
     metricScalarAt g (γ b) ≤ C2 * Λ := by
   refine DifferentialGeometry.Geometry.scalar_le_mul_of_minimizing_segment_level
@@ -136,7 +136,7 @@ theorem scalar_limit_tendsto_atTop_of_timeCore_segments
     Icc_subset_Icc u.property.1 le_rfl
   have hcanNorm : ∀ v ∈ Icc (u : ℝ) (ell n),
       metricScalarAt (scaleMetric (Q n) (hQ n) (gm n)) (γ n v) = Λ →
-      Nonempty (SpatialCanonicalWitness (scaleMetric (Q n) (hQ n) (gm n))
+      Nonempty (Geometry.Neck.SpatialCanonicalWitness (scaleMetric (Q n) (hQ n) (gm n))
         ε C1 C2 (γ n v)) := by
     intro v hv hlevel
     have hlevelRaw : metricScalarAt (gm n) (γ n v) = Λ * Q n := by

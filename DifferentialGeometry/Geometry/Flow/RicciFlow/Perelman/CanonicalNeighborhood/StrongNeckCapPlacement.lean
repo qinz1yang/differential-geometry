@@ -25,11 +25,11 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 variable {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [SigmaCompactSpace M] [ConnectedSpace M] [NoncompactSpace M]
-  [RiemannianBundle (fun q : M => TangentSpace ThreeSpaceModel q)]
-  [IsRiemannianManifold ThreeSpaceModel M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
-  {h : SmoothRiemannianMetric ThreeSpaceModel M}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [SigmaCompactSpace M] [ConnectedSpace M] [NoncompactSpace M]
+  [RiemannianBundle (fun q : M => TangentSpace Topology.Manifold.ThreeSpaceModel q)]
+  [IsRiemannianManifold Topology.Manifold.ThreeSpaceModel M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {h : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
   {mark : SpatialNeckSphere} {centers : ℕ → M} {eps eta t : ℝ}
 
 theorem exists_oriented_strongNeck_of_disjoint_escaping_neckWitnesses
@@ -41,7 +41,7 @@ theorem exists_oriented_strongNeck_of_disjoint_escaping_neckWitnesses
     {c : ℝ≥0 → M} (hc : Isometry c)
     (hcores : Pairwise fun i j => Disjoint (spatial i).core (spatial j).core)
     (hescape : Tendsto centers atTop (cocompact M))
-    (psi : M ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ ThreeSpace) (p : M) (K : Set M) (hK : IsCompact K) :
+    (psi : M ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ ThreeSpace) (p : M) (K : Set M) (hK : IsCompact K) :
     ∃ (i : ℕ) (nk : StrongNeck S eps (centers i) t),
       nk.map.source = spatialNeckBuffer eps ∧ nk.map.target = range (strong i).embedding ∧
       nk.center = mark ∧ (∀ z : spatialNeckBuffer eps, nk.map z.val = (strong i).embedding z) ∧
@@ -80,7 +80,7 @@ theorem exists_localCap_of_disjoint_escaping_neckWitnesses
     {c : ℝ≥0 → M} (hc : Isometry c)
     (hcores : Pairwise fun i j => Disjoint (spatial i).core (spatial j).core)
     (hescape : Tendsto centers atTop (cocompact M))
-    (psi : M ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ ThreeSpace) (p : M) (K : Set M) (hK : IsCompact K) :
+    (psi : M ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ ThreeSpace) (p : M) (K : Set M) (hK : IsCompact K) :
     ∃ (i : ℕ) (nk : StrongNeck S eps (centers i) t),
       nk.map.source = spatialNeckBuffer eps ∧ nk.map.target = range (strong i).embedding ∧
       nk.center = mark ∧ (∀ z : spatialNeckBuffer eps, nk.map z.val = (strong i).embedding z) ∧

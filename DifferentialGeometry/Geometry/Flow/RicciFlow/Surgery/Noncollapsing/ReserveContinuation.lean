@@ -129,7 +129,7 @@ theorem reservedContinuation_ball_volume_lower_bound {ε C1 C2 C1s C2s qcan qs �
       qs < G.flow.scalar t y → ∀ r : ℝ, 0 < r →
       r^4 * normSq0S (G.flow.base.metric t) y 4
         (metricRm04At (G.flow.base.metric t) y) ≤ 1 →
-      ENNReal.ofReal (k*r^3) ≤ riemannianVolumeMeasure ThreeSpaceModel P.Carrier
+      ENNReal.ofReal (k*r^3) ≤ riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.Carrier
         (G.flow.base.metric t) (riemannianBallOf (G.flow.base.metric t) y r) := by
   have hend := canonicalBefore_end_of_continuation_reserved G N hN hNa hcont
   obtain ⟨k,hk,hball⟩ := exists_ball_volume_of_reservedCanonicalWitness.{u} ε C1s C2s ν hν

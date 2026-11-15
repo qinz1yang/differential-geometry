@@ -45,7 +45,7 @@ private theorem exists_prepared_closed_birth_class_before_quality_with_native_ce
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε)
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ Qzero : ℝ, 0 < Qzero ∧
@@ -85,7 +85,7 @@ private theorem exists_prepared_closed_birth_class_before_quality_with_native_ce
           V.toHistory.activeStage t ≠ 0 →
           ∀ y : (V.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (V.initialMetric (V.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε := by
   obtain ⟨Qzero, hQzero, zeroBound⟩ := exists_scalar_lt_at_initial_metric P g
   refine ⟨Qzero, hQzero, zeroBound, ?_⟩
@@ -183,7 +183,7 @@ private theorem exists_prepared_closed_birth_class_before_quality_with_native_ce
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε)
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ Qzero : ℝ, 0 < Qzero ∧
@@ -209,7 +209,7 @@ private theorem exists_prepared_closed_birth_class_before_quality_with_native_ce
           V.toHistory.activeStage t ≠ 0 →
           ∀ y : (V.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (V.initialMetric (V.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε := by
   obtain ⟨Qzero, hQzero, zeroBound, prepare⟩ :=
     exists_prepared_closed_birth_class_before_quality_with_native_certificate_with_reserve_quality
@@ -262,7 +262,7 @@ theorem exists_prepared_closed_birth_class_before_quality
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε)
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ Qzero : ℝ, 0 < Qzero ∧
@@ -288,7 +288,7 @@ theorem exists_prepared_closed_birth_class_before_quality
           V.toHistory.activeStage t ≠ 0 →
           ∀ y : (V.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (V.initialMetric (V.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε := by
   have nativeResult :=
     @exists_prepared_closed_birth_class_before_quality_with_native_certificate.{u} (fun _ => True)
@@ -344,7 +344,7 @@ theorem exists_prepared_closed_birth_class_before_quality_with_distance_scalars
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε)
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ Qzero : ℝ, 0 < Qzero ∧
@@ -370,7 +370,7 @@ theorem exists_prepared_closed_birth_class_before_quality_with_distance_scalars
           V.toHistory.activeStage t ≠ 0 →
           ∀ y : (V.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (V.initialMetric (V.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε := by
   exact @exists_prepared_closed_birth_class_before_quality_with_native_certificate.{u} (fun K => ∀ i
     : Fin K.eventCount, (K.toHistory.event i).HasUniformDistanceScalar Cdist) fixed recenter
@@ -402,7 +402,7 @@ theorem exists_prepared_closed_birth_class_before_quality_with_distance_scalars_
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε)
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ Qzero : ℝ, 0 < Qzero ∧
@@ -442,7 +442,7 @@ theorem exists_prepared_closed_birth_class_before_quality_with_distance_scalars_
           V.toHistory.activeStage t ≠ 0 →
           ∀ y : (V.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (V.initialMetric (V.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε := by
   exact @exists_prepared_closed_birth_class_before_quality_with_native_certificate_with_reserve_quality.{u}
     Dstar εReserve hDstar hεReserve (fun K => ∀ i : Fin K.eventCount,

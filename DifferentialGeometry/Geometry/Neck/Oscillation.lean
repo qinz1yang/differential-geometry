@@ -53,8 +53,8 @@ open scoped _root_.Manifold ContDiff ENNReal
 universe u
 
 private theorem SpatialNeck.slab_coordinates {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
+    [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
     {x : M} (hx : x ∈ nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1)) :
     ∃ q : Sphere 2, ∃ t : ℝ, t ∈ Icc (-1 : ℝ) 1 ∧ nk.map (q, t) = x ∧
       nk.map.symm x = (q, t) := by
@@ -66,12 +66,12 @@ private theorem SpatialNeck.slab_coordinates {M : Type*} [TopologicalSpace M]
   exact ⟨q, t, ht, rfl, nk.map.left_inv' (nk.domain ⟨mem_univ q, ht'⟩)⟩
 
 private theorem scale_mfderiv_bound
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-    (g : SmoothRiemannianMetric ThreeSpaceModel M) {Q L : ℝ} (hQ : 0 < Q) {f : M → ℝ} {x : M}
-    (h : ∀ v : TangentSpace ThreeSpaceModel x,
-      |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ) f x v)| ≤ L * Real.sqrt (g.inner x v v)) :
-    ∀ v : TangentSpace ThreeSpaceModel x,
-      |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ) f x v)| ≤
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) {Q L : ℝ} (hQ : 0 < Q) {f : M → ℝ} {x : M}
+    (h : ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x,
+      |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ) f x v)| ≤ L * Real.sqrt (g.inner x v v)) :
+    ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x,
+      |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ) f x v)| ≤
         (L / Real.sqrt Q) * Real.sqrt
           ((DifferentialGeometry.scaleMetric Q hQ g).inner x v v) := by
   intro v
@@ -83,7 +83,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem abs_sub_le_of_neck_slab_shortcuts
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeSpaceModel ∞ M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
+    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {p : M}
     (nk : SpatialNeck g eps p) {D A L : ℝ} (hD : 0 ≤ D) (hA : 0 ≤ A) (hL : 0 ≤ L)
     (hshort : ∀ x ∈ nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1),
       ∀ y ∈ nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1),
@@ -91,7 +91,7 @@ private theorem abs_sub_le_of_neck_slab_shortcuts
           γ b ∈ nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1) ∧
           (nk.map.symm (γ b)).1 = (nk.map.symm y).1 ∧
           (nk.map.symm (γ b)).2 = (nk.map.symm x).2 ∧
-          ContMDiffOn 𝓘(ℝ) ThreeSpaceModel 1 γ (Icc a b) ∧
+          ContMDiffOn 𝓘(ℝ) Topology.Manifold.ThreeSpaceModel 1 γ (Icc a b) ∧
           (∀ t ∈ Icc a b, γ t ∈ nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1)) ∧
           metricPathELength
             (DifferentialGeometry.scaleMetric (metricScalarAt g p) nk.Q_pos g)
@@ -101,15 +101,15 @@ private theorem abs_sub_le_of_neck_slab_shortcuts
         (nk.map.symm x).1 = (nk.map.symm y).1 →
         (nk.map.symm x).2 ≤ (nk.map.symm y).2 →
         ∃ γ : ℝ → M, ∃ a b : ℝ, a ≤ b ∧ γ a = x ∧ γ b = y ∧
-          ContMDiffOn 𝓘(ℝ) ThreeSpaceModel 1 γ (Icc a b) ∧
+          ContMDiffOn 𝓘(ℝ) Topology.Manifold.ThreeSpaceModel 1 γ (Icc a b) ∧
           (∀ t ∈ Icc a b, γ t ∈ nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1)) ∧
           metricPathELength
             (DifferentialGeometry.scaleMetric (metricScalarAt g p) nk.Q_pos g)
             γ a b ≤ ENNReal.ofReal (A * ((nk.map.symm y).2 - (nk.map.symm x).2)))
     {f : M → ℝ}
-    (hf : ∀ x ∈ nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1), ContMDiffAt ThreeSpaceModel 𝓘(ℝ) 1 f x)
-    (hbound : ∀ x ∈ nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1), ∀ v : TangentSpace ThreeSpaceModel x,
-      |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ) f x v)| ≤ L * Real.sqrt (g.inner x v v))
+    (hf : ∀ x ∈ nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1), ContMDiffAt Topology.Manifold.ThreeSpaceModel 𝓘(ℝ) 1 f x)
+    (hbound : ∀ x ∈ nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1), ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x,
+      |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ) f x v)| ≤ L * Real.sqrt (g.inner x v v))
     {x y : M} (hx : x ∈ nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1))
     (hy : y ∈ nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1)) :
     |f x - f y| ≤ (D + 2 * A) * L / Real.sqrt (metricScalarAt g p) := by
@@ -117,8 +117,8 @@ private theorem abs_sub_le_of_neck_slab_shortcuts
   let gQ := DifferentialGeometry.scaleMetric (metricScalarAt g p) nk.Q_pos g
   let C : ℝ := L / Real.sqrt (metricScalarAt g p)
   have hC : 0 ≤ C := div_nonneg hL (Real.sqrt_nonneg _)
-  have hscaled : ∀ z ∈ S, ∀ v : TangentSpace ThreeSpaceModel z,
-      |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ) f z v)| ≤ C * Real.sqrt (gQ.inner z v v) := by
+  have hscaled : ∀ z ∈ S, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel z,
+      |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ) f z v)| ≤ C * Real.sqrt (gQ.inner z v v) := by
     intro z hz v
     exact scale_mfderiv_bound g nk.Q_pos (hbound z hz) v
   obtain ⟨γ₁, a₁, b₁, hab₁, hγ₁a, hγ₁S, hγ₁level, hγ₁height, hγ₁, hγ₁inside, hγ₁len⟩ :=
@@ -190,26 +190,26 @@ universe u
 theorem exists_uniform_neck_slab_oscillation
     (D A : ℝ) (hD : 0 < D) (hA : 0 ≤ A)
     (hshort : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold ThreeSpaceModel ∞ M] (g : SmoothRiemannianMetric ThreeSpaceModel M) (eps : ℝ) (p : M)
+      [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (eps : ℝ) (p : M)
       (nk : SpatialNeck g eps p), ∀ x ∈ nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1),
         ∀ y ∈ nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1),
           ∃ γ : ℝ → M, ∃ a b : ℝ, a ≤ b ∧ γ a = x ∧
             γ b ∈ nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1) ∧
             (nk.map.symm (γ b)).1 = (nk.map.symm y).1 ∧
             (nk.map.symm (γ b)).2 = (nk.map.symm x).2 ∧
-            ContMDiffOn 𝓘(ℝ) ThreeSpaceModel 1 γ (Icc a b) ∧
+            ContMDiffOn 𝓘(ℝ) Topology.Manifold.ThreeSpaceModel 1 γ (Icc a b) ∧
             (∀ t ∈ Icc a b, γ t ∈ nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1)) ∧
             metricPathELength
               (DifferentialGeometry.scaleMetric (metricScalarAt g p) nk.Q_pos g)
               γ a b ≤ ENNReal.ofReal D)
     (haxial : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold ThreeSpaceModel ∞ M] (g : SmoothRiemannianMetric ThreeSpaceModel M) (eps : ℝ) (p : M)
+      [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (eps : ℝ) (p : M)
       (nk : SpatialNeck g eps p), ∀ x ∈ nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1),
         ∀ y ∈ nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1),
           (nk.map.symm x).1 = (nk.map.symm y).1 →
           (nk.map.symm x).2 ≤ (nk.map.symm y).2 →
           ∃ γ : ℝ → M, ∃ a b : ℝ, a ≤ b ∧ γ a = x ∧ γ b = y ∧
-            ContMDiffOn 𝓘(ℝ) ThreeSpaceModel 1 γ (Icc a b) ∧
+            ContMDiffOn 𝓘(ℝ) Topology.Manifold.ThreeSpaceModel 1 γ (Icc a b) ∧
             (∀ t ∈ Icc a b, γ t ∈ nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1)) ∧
             metricPathELength
               (DifferentialGeometry.scaleMetric (metricScalarAt g p) nk.Q_pos g)
@@ -217,11 +217,11 @@ theorem exists_uniform_neck_slab_oscillation
               ENNReal.ofReal (A * ((nk.map.symm y).2 - (nk.map.symm x).2))) :
     ∃ D' : ℝ, 0 < D' ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeSpaceModel ∞ M] (g : SmoothRiemannianMetric ThreeSpaceModel M) (eps : ℝ) (p : M)
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (eps : ℝ) (p : M)
         (nk : SpatialNeck g eps p) (f : M → ℝ) (L : ℝ), 0 ≤ L →
-        (∀ x ∈ nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1), ContMDiffAt ThreeSpaceModel 𝓘(ℝ) 1 f x) →
-        (∀ x ∈ nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1), ∀ v : TangentSpace ThreeSpaceModel x,
-          |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ) f x v)| ≤
+        (∀ x ∈ nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1), ContMDiffAt Topology.Manifold.ThreeSpaceModel 𝓘(ℝ) 1 f x) →
+        (∀ x ∈ nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1), ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x,
+          |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ) f x v)| ≤
             L * Real.sqrt (g.inner x v v)) →
         ∀ x ∈ nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1),
           ∀ y ∈ nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1),

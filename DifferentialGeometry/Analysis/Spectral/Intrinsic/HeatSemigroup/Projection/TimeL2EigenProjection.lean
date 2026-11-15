@@ -71,7 +71,7 @@ variable (g : SmoothRiemannianMetric I M)
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 lemma norm_finiteEigenComboHs_self_le (σ : ℝ)
-    (F : Finset (TensorEigenIdx (I := I) (M := M) g 0 2))
+    (F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
     (W : TensorHs (I := I) (M := M) g 0 2 σ) :
     ‖finiteEigenComboHs (I := I) (M := M) g F W.coeff σ‖ ≤ ‖W‖ := by
   classical
@@ -123,14 +123,14 @@ omit [BoundarylessManifold I M] in
 open scoped Classical in
 omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
 private lemma tensorHsHilbertBasis_coeff (σ : ℝ)
-    (i j : TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (i j : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
     ((tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := 0) (s := 2) σ) j).coeff i =
       if i = j then (Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ))⁻¹ else 0 := by
   have h := tensorHsHilbertBasis_repr_apply_apply (I := I) (M := M)
     (g := g) (r := 0) (s := 2) σ
     ((tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := 0) (s := 2) σ) j) i
   rw [HilbertBasis.repr_self, lp.single_apply, Pi.single_apply] at h
-  have hw (k : TensorEigenIdx (I := I) (M := M) g 0 2) :
+  have hw (k : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
       Real.sqrt (tensorSobolevWeight (I := I) (M := M) k σ) ≠ 0 :=
     (Real.sqrt_pos.2 (tensorSobolevWeight_pos (I := I) (M := M) k σ)).ne'
   by_cases hij : i = j
@@ -144,10 +144,10 @@ private lemma tensorHsHilbertBasis_coeff (σ : ℝ)
 
 omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
 private lemma tensorHs_sum_coeff (σ : ℝ)
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g 0 2))
-    (c : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
-    (v : TensorEigenIdx (I := I) (M := M) g 0 2 → TensorHs (I := I) (M := M) g 0 2 σ)
-    (j : TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (S : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
+    (v : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → TensorHs (I := I) (M := M) g 0 2 σ)
+    (j : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
     (∑ i ∈ S, c i • v i).coeff j = ∑ i ∈ S, c i * (v i).coeff j := by
   classical
   induction S using Finset.induction with
@@ -160,7 +160,7 @@ private lemma tensorHs_sum_coeff (σ : ℝ)
 
 omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
 private lemma tensorHsHilbertBasis_inner (σ : ℝ)
-    (i : TensorEigenIdx (I := I) (M := M) g 0 2)
+    (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2)
     (W : TensorHs (I := I) (M := M) g 0 2 σ) :
     inner ℝ (tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := 0) (s := 2) σ i) W =
       Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) * W.coeff i := by
@@ -179,14 +179,14 @@ private lemma tensorHsHilbertBasis_inner (σ : ℝ)
 open scoped Classical in
 omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
 private lemma finsetProjection_tensorHs_coeff (σ : ℝ)
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g 0 2))
+    (S : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
     (W : TensorHs (I := I) (M := M) g 0 2 σ)
-    (j : TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (j : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
     ((tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := 0) (s := 2) σ).finsetProjection S W).coeff j =
       if j ∈ S then W.coeff j else 0 := by
   classical
   rw [HilbertBasis.finsetProjection_apply, tensorHs_sum_coeff]
-  have hterm (i : TensorEigenIdx (I := I) (M := M) g 0 2) :
+  have hterm (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
       inner ℝ (tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := 0) (s := 2) σ i) W *
           (tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := 0) (s := 2) σ i).coeff j =
         if j = i then W.coeff j else 0 := by

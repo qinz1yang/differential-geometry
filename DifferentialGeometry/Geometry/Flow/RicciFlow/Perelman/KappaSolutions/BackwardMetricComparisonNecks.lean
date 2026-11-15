@@ -70,15 +70,15 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact
 
 theorem backwardMetricComparisons_eventually_strongNeckWitness
-    (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval)
+    (F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval)
     (epsilon : ℝ) (hepsilon : 0 < epsilon) (hepsilon_one : epsilon < 1)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M) (yStar : SpatialNeckSphere)
     (f : ℕ → C(spatialNeckBuffer epsilon, F.M))
     (hfactor : Tendsto (fun i => tau i * F.S.scalar (-tau i) (q i)) atTop (𝓝 (1 : ℝ)))
-    (hmaps : ∀ᶠ i in atTop, IsSmoothEmbedding SpatialNeckCylinderModel ThreeSpaceModel ∞ (f i) ∧
+    (hmaps : ∀ᶠ i in atTop, IsSmoothEmbedding SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel ∞ (f i) ∧
       f i (spatialNeckCentralPoint epsilon hepsilon yStar) = q i)
     (hcomparison : ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-      Nonempty (MetricComparisonOn
+      Nonempty (Geometry.Metric.Comparison.MetricComparisonOn
         (fun theta => strongNeckBackgroundMetric epsilon (1 - theta))
         (backwardScaledMetric F.S (tau i) (htau i)) (f i) univ
         (Icc (1 : ℝ) 3) (Nat.ceil epsilon⁻¹) eta)) :
@@ -122,18 +122,18 @@ theorem backwardMetricComparisons_eventually_strongNeckWitness
   · exact backwardMetricComparison_hasDerivWithinAt F (tau i) (htau i) epsilon C
 
 theorem canonicalBackwardMetricComparisons_eventually_strongNeckWitness
-    (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval)
+    (F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
-    {L : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel)} {phi : ℕ → ℕ}
-    (Phi : PointedRiemannianConvergenceMaps (I := ThreeSpaceModel) (backwardSliceSequence F tau htau q) L phi)
-    (C : MetricConvergenceData (I := ThreeSpaceModel) Phi)
+    {L : PointedRiemannianManifold.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)} {phi : ℕ → ℕ}
+    (Phi : PointedRiemannianConvergenceMaps (I := Topology.Manifold.ThreeSpaceModel) (backwardSliceSequence F tau htau q) L phi)
+    (C : MetricConvergenceData (I := Topology.Manifold.ThreeSpaceModel) Phi)
     (hcanonical : ∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData Phi i)
     (hscalar : metricScalarAt L.metric L.basepoint = 1)
-    (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, ThreeSpaceModel⟯ L.M)
+    (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, Topology.Manifold.ThreeSpaceModel⟯ L.M)
     (yStar : SpatialNeckSphere) (hmarked : e (yStar, 0) = L.basepoint)
     (epsilon : ℝ) (hepsilon : 0 < epsilon) (hepsilon_one : epsilon < 1)
     (hcomparison : ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-      Nonempty (MetricComparisonOn
+      Nonempty (Geometry.Metric.Comparison.MetricComparisonOn
         (fun theta => strongNeckBackgroundMetric epsilon (1 - theta))
         (backwardScaledMetric F.S (tau (phi i)) (htau (phi i)))
         (fun x : spatialNeckBuffer epsilon => Phi.map i (e (x : SpatialNeckCylinder))) univ
@@ -156,14 +156,14 @@ theorem canonicalBackwardMetricComparisons_eventually_strongNeckWitness
     if hU : e '' (U : Set SpatialNeckCylinder) ⊆ Phi.source i then
       pointedDomainEmbedding Phi e U i hU
     else ContinuousMap.const U (q (phi i))
-  have hmaps : ∀ᶠ i in atTop, IsSmoothEmbedding SpatialNeckCylinderModel ThreeSpaceModel ∞ (f i) ∧
+  have hmaps : ∀ᶠ i in atTop, IsSmoothEmbedding SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel ∞ (f i) ∧
       ∀ x : U, f i x = Phi.map i (e (x : SpatialNeckCylinder)) := by
     filter_upwards [hsource] with i hi
     dsimp only [f]
     rw [dite_eq_left hi]
     exact ⟨pointedMaps_restrict_isSmoothEmbedding Phi e U i hi, fun _ => rfl⟩
   have hcomparison_f : ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-      Nonempty (MetricComparisonOn
+      Nonempty (Geometry.Metric.Comparison.MetricComparisonOn
         (fun theta => strongNeckBackgroundMetric epsilon (1 - theta))
         (backwardScaledMetric F.S (tau (phi i)) (htau (phi i))) (f i) univ
         (Icc (1 : ℝ) 3) (Nat.ceil epsilon⁻¹) eta) := by
@@ -174,7 +174,7 @@ theorem canonicalBackwardMetricComparisons_eventually_strongNeckWitness
     rw [hfeq]
     exact hi
   have hfactor := backwardScalarFactor_tendsto_one F tau htau q Phi C hcanonical hscalar
-  have hgood : ∀ᶠ i in atTop, IsSmoothEmbedding SpatialNeckCylinderModel ThreeSpaceModel ∞ (f i) ∧
+  have hgood : ∀ᶠ i in atTop, IsSmoothEmbedding SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel ∞ (f i) ∧
       f i (spatialNeckCentralPoint epsilon hepsilon yStar) = q (phi i) := by
     filter_upwards [hmaps] with i hi
     refine ⟨hi.1, ?_⟩

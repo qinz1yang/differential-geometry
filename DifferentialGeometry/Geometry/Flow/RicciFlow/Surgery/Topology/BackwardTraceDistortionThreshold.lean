@@ -139,7 +139,7 @@ private theorem scalar_le_four_mul_on_ball_of_gradient_bound (t : Icc (0 : ℝ) 
     (i : Fin H.eventCount) (hi : H.toHistory.activeStage t = i.castSucc)
     {Cgrad : ℝ≥0} {qcan N r : ℝ}
     (hgrad : ∀ w, qcan < (H.toHistory.event i).incoming.flow.scalar t w →
-      ∀ v : TangentSpace ThreeSpaceModel w,
+      ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel w,
         |Perelman.CanonicalNeighborhood.scalarDifferential (H.toHistory.event i).incoming.flow
           t w v| ≤
           Cgrad * (H.toHistory.event i).incoming.flow.scalar t w *
@@ -156,7 +156,7 @@ private theorem scalar_le_four_mul_on_ball_of_gradient_bound (t : Icc (0 : ℝ) 
   rw [ObservedHistory.stageMetric_castSucc_apply] at hyN hx ⊢
   have hx' : x ∈ riemannianClosedBallOf ((H.toHistory.event i).incoming.flow.base.metric t) y r :=
     le_of_lt (α := ENNReal) hx
-  have : IsManifold ThreeSpaceModel 1 (H.stage i.castSucc).Carrier := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold Topology.Manifold.ThreeSpaceModel 1 (H.stage i.castSucc).Carrier := IsManifold.of_le (n := ∞) (by decide)
   exact Perelman.CanonicalNeighborhood.scalar_le_four_mul_of_gradient_bound
     (H.toHistory.event i).incoming.flow hgrad hN hyN hqN hr hx'
 
@@ -165,7 +165,7 @@ private theorem scalar_le_four_mul_on_ball_of_gradient_bound_of_activeStage_eq_l
     (hlastA : H.toHistory.activeStage t = Fin.last H.eventCount)
     {Cgrad : ℝ≥0} {qcan N r : ℝ}
     (hgrad : ∀ w, qcan < (H.finalSlab h).flow.scalar t w →
-      ∀ v : TangentSpace ThreeSpaceModel w,
+      ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel w,
         |Perelman.CanonicalNeighborhood.scalarDifferential (H.finalSlab h).flow t w v| ≤
           Cgrad * (H.finalSlab h).flow.scalar t w *
             Real.sqrt ((H.finalSlab h).flow.scalar t w) *
@@ -181,7 +181,7 @@ private theorem scalar_le_four_mul_on_ball_of_gradient_bound_of_activeStage_eq_l
   rw [ObservedHistory.stageMetric_last_of_lt (h := h)] at hyN hx ⊢
   have hx' : x ∈ riemannianClosedBallOf ((H.finalSlab h).flow.base.metric t) y r :=
     le_of_lt (α := ENNReal) hx
-  have : IsManifold ThreeSpaceModel 1 (H.stage (Fin.last H.eventCount)).Carrier :=
+  have : IsManifold Topology.Manifold.ThreeSpaceModel 1 (H.stage (Fin.last H.eventCount)).Carrier :=
     IsManifold.of_le (n := ∞) (by decide)
   exact Perelman.CanonicalNeighborhood.scalar_le_four_mul_of_gradient_bound
     (H.finalSlab h).flow hgrad hN hyN hqN hr hx'
@@ -247,7 +247,7 @@ theorem exists_isParabolicallyRmControlledBall_or_capWindowPoint_of_scalar_le
     (hslabs : H.EventSlabsDerivative Ctime qcan (H.toHistory.activeStage t))
     (hcurrent : (H.toHistory.event i).incoming.DerivativeBoundBefore Ctime qcan t)
     (hgrad : ∀ w, qcan < (H.toHistory.event i).incoming.flow.scalar t w →
-      ∀ v : TangentSpace ThreeSpaceModel w,
+      ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel w,
         |Perelman.CanonicalNeighborhood.scalarDifferential (H.toHistory.event i).incoming.flow
           t w v| ≤
           Cgrad * (H.toHistory.event i).incoming.flow.scalar t w *
@@ -320,7 +320,7 @@ theorem exists_isParabolicallyRmControlledBall_or_capWindowPoint_of_scalar_le_of
     (hfinal : ((H.finalSlab h).restrictIncoming le_rfl h le_rfl).DerivativeBoundBefore Ctime
       qcan t)
     (hgrad : ∀ w, qcan < (H.finalSlab h).flow.scalar t w →
-      ∀ v : TangentSpace ThreeSpaceModel w,
+      ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel w,
         |Perelman.CanonicalNeighborhood.scalarDifferential (H.finalSlab h).flow t w v| ≤
           Cgrad * (H.finalSlab h).flow.scalar t w *
             Real.sqrt ((H.finalSlab h).flow.scalar t w) *

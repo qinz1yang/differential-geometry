@@ -47,8 +47,8 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 def _root_.DifferentialGeometry.Geometry.Neck.SpatialCanonicalAlternative.isWholeComponent :
     SpatialCanonicalAlternative g eps C x U → Prop
-  | .positive _ _ _ => True
-  | .round _ _ => True
+  | SpatialCanonicalAlternative.positive _ _ _ => True
+  | SpatialCanonicalAlternative.round _ _ => True
   | _ => False
 
 omit [T2Space M] [SigmaCompactSpace M] in

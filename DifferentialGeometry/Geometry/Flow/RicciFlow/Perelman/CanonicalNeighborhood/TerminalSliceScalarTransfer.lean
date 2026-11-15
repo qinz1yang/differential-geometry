@@ -34,22 +34,22 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 theorem ricci_quadratic_form_bound_of_slice_rm_bound
-    {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
+    {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N]
     [T2Space N]
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := N) D) {t C : ℝ}
+    {D : RealTimeInterval} (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := N) D) {t C : ℝ}
     (hC : ∀ x : N, FlowMetricBall.rmNormSq S t x ≤ C) :
-    ∀ (y : N) (v : TangentSpace ThreeSpaceModel y),
-      |ricciTensor (I := ThreeSpaceModel) (S.base.metric t) y v v| ≤
+    ∀ (y : N) (v : TangentSpace Topology.Manifold.ThreeSpaceModel y),
+      |ricciTensor (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) y v v| ≤
         (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt C *
           (S.base.metric t).inner y v v := by
   intro y v
-  have hN : Tensor0SBundle.normSq0S (I := ThreeSpaceModel) (S.base.metric t) y 4
-      (metricRm04At (I := ThreeSpaceModel) (S.base.metric t) y) ≤ C := by
+  have hN : Tensor0SBundle.normSq0S (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) y 4
+      (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) y) ≤ C := by
     simpa only [FlowMetricBall.rmNormSq, SolutionFamily.rm04, metricRm04_apply] using hC y
   have hbase := abs_ricciTensor_apply_le_finrank_mul_norm
-    (I := ThreeSpaceModel) (M := N) (g := S.base.metric t) y v
-  have hsqrt : Real.sqrt (Tensor0SBundle.normSq0S (I := ThreeSpaceModel) (S.base.metric t) y 4
-      (metricRm04At (I := ThreeSpaceModel) (S.base.metric t) y)) ≤ Real.sqrt C :=
+    (I := Topology.Manifold.ThreeSpaceModel) (M := N) (g := S.base.metric t) y v
+  have hsqrt : Real.sqrt (Tensor0SBundle.normSq0S (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) y 4
+      (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) y)) ≤ Real.sqrt C :=
     Real.sqrt_le_sqrt hN
   by_cases hn : Module.finrank ℝ ThreeSpace = 0
   · simpa [hn] using hbase
@@ -60,13 +60,13 @@ theorem ricci_quadratic_form_bound_of_slice_rm_bound
         (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 := by
       nlinarith [sq_nonneg ((Module.finrank ℝ ThreeSpace : ℝ) - 1)]
     have hcoef : (Module.finrank ℝ ThreeSpace : ℝ) *
-        Real.sqrt (Tensor0SBundle.normSq0S (I := ThreeSpaceModel) (S.base.metric t) y 4
-          (metricRm04At (I := ThreeSpaceModel) (S.base.metric t) y)) ≤
+        Real.sqrt (Tensor0SBundle.normSq0S (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) y 4
+          (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) y)) ≤
         (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt C := by
       calc
         (Module.finrank ℝ ThreeSpace : ℝ) *
-            Real.sqrt (Tensor0SBundle.normSq0S (I := ThreeSpaceModel) (S.base.metric t) y 4
-              (metricRm04At (I := ThreeSpaceModel) (S.base.metric t) y))
+            Real.sqrt (Tensor0SBundle.normSq0S (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) y 4
+              (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) y))
             ≤ (Module.finrank ℝ ThreeSpace : ℝ) * Real.sqrt C :=
           mul_le_mul_of_nonneg_left hsqrt hn0
         _ ≤ (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt C :=
@@ -82,7 +82,7 @@ theorem terminal_slice_scalar_transfer {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
   intro X L J B s hs K hK
   have hIcc : Set.Icc s s ⊆ J.carrier := by
     simpa only [Set.Icc_self, Set.singleton_subset_iff] using hs
-  have hrs : RiemannianMetricComplete (I := ThreeSpaceModel) (B.solution.base.metric s) :=
+  have hrs : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (B.solution.base.metric s) :=
     ⟨MetricComplete.complete { L.space with metric := B.solution.base.metric s }
       (B.complete s hs)⟩
   obtain ⟨C, hC⟩ := B.compact_time_bound s s le_rfl hIcc
@@ -90,8 +90,8 @@ theorem terminal_slice_scalar_transfer {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
       FlowMetricBall.rmNormSq B.solution s x ≤ max C 0 := fun x =>
     (hC s (Set.left_mem_Icc.mpr le_rfl) x).trans (le_max_left _ _)
   set Kb : ℝ := (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (max C 0) with hKbdef
-  have hKb : ∀ (y : L.space.M) (v : TangentSpace ThreeSpaceModel y),
-      |ricciTensor (I := ThreeSpaceModel) (B.solution.base.metric s) y v v| ≤
+  have hKb : ∀ (y : L.space.M) (v : TangentSpace Topology.Manifold.ThreeSpaceModel y),
+      |ricciTensor (I := Topology.Manifold.ThreeSpaceModel) (B.solution.base.metric s) y v v| ≤
         Kb * (B.solution.base.metric s).inner y v v := by
     intro y v
     rw [hKbdef]
@@ -135,26 +135,26 @@ theorem terminal_slice_scalar_transfer {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
     have hm := (le_div_iff₀ h2).mp h1
     nlinarith only [hlam, hm, hnR0, heps'_pos.le]
   obtain ⟨t, ht⟩ := hK.elim_finite_subcover (ι := ↥K)
-    (fun p : ↥K => riemannianBallOf (I := ThreeSpaceModel) (B.solution.base.metric s) (p : L.space.M) 1)
-    (fun p => Geometry.Metric.isOpen_riemannianBallOf (I := ThreeSpaceModel) (B.solution.base.metric s) (p : L.space.M) 1)
+    (fun p : ↥K => riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (B.solution.base.metric s) (p : L.space.M) 1)
+    (fun p => Geometry.Metric.isOpen_riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (B.solution.base.metric s) (p : L.space.M) 1)
     (fun x hx => Set.mem_iUnion.mpr ⟨⟨x, hx⟩, by
-      change riemannianEDistOf (I := ThreeSpaceModel) (B.solution.base.metric s) x x < ENNReal.ofReal 1
+      change riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) (B.solution.base.metric s) x x < ENNReal.ofReal 1
       rw [riemannianEDistOf_self]
       exact ENNReal.ofReal_pos.mpr one_pos⟩)
   have hev : ∀ᶠ i in Filter.atTop, ∀ p ∈ t,
-      riemannianClosedBallOf (I := ThreeSpaceModel) (B.solution.base.metric s) (p : L.space.M) 1 ⊆
+      riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (B.solution.base.metric s) (p : L.space.M) 1 ⊆
           (L.maps.partialDiffeomorph (B.subseq i)).source ∧
-        Nonempty (MetricComparisonOn (fun t => B.solution.base.metric t)
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun t => B.solution.base.metric t)
           (fun t => (X.term (L.subseq (B.subseq i))).S.base.metric t)
           (L.maps.partialDiffeomorph (B.subseq i))
-          (riemannianClosedBallOf (I := ThreeSpaceModel) (B.solution.base.metric s) (p : L.space.M) 1)
+          (riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (B.solution.base.metric s) (p : L.space.M) 1)
           (Set.Icc s s) 2 eps') := by
     rw [Filter.eventually_all_finset]
     intro p _
-    have hball : IsCompact (riemannianClosedBallOf (I := ThreeSpaceModel) (B.solution.base.metric s)
+    have hball : IsCompact (riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (B.solution.base.metric s)
         (p : L.space.M) 1) :=
       RiemannianMetricComplete.closedEBall_isCompact hrs (p : L.space.M) 1
-    filter_upwards [B.convergence (riemannianClosedBallOf (I := ThreeSpaceModel)
+    filter_upwards [B.convergence (riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel)
       (B.solution.base.metric s) (p : L.space.M) 1) hball s s le_rfl hIcc 2 eps'
       heps'_pos] with i hi
     exact ⟨hi.2.1, hi.2.2⟩
@@ -163,9 +163,9 @@ theorem terminal_slice_scalar_transfer {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
   obtain ⟨p, hp, hyp⟩ := by
     simpa only [Set.mem_iUnion] using ht hy
   obtain ⟨hp_mem, hne⟩ := hi p hp
-  have hyc : y ∈ riemannianClosedBallOf (I := ThreeSpaceModel) (B.solution.base.metric s)
+  have hyc : y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (B.solution.base.metric s)
       (p : L.space.M) 1 := by
-    change riemannianEDistOf (I := ThreeSpaceModel) (B.solution.base.metric s) (p : L.space.M) y ≤
+    change riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) (B.solution.base.metric s) (p : L.space.M) y ≤
       ENNReal.ofReal 1
     exact le_of_lt hyp
   have hsrc : y ∈ (L.maps.partialDiffeomorph (B.subseq i)).source := hp_mem hyc
@@ -189,7 +189,7 @@ theorem uniform_moving_slice_propagation_of_recenteredSourceBound
           (J : RealTimeInterval) (B : BackwardExtension L J),
           ∀ s ∈ J.carrier, ∀ z y : L.space.M,
             B.solution.scalar s z ≤ A →
-            metricDistance (B.solution.base.metric s) z y ≤ D →
+            Geometry.Metric.metricDistance (B.solution.base.metric s) z y ≤ D →
               B.solution.scalar s y ≤ C :=
   uniform_moving_slice_propagation_of_recenteredSourceBound_and_scalarTransfer hsrc
     terminal_slice_scalar_transfer
@@ -205,7 +205,7 @@ theorem uniform_moving_slice_propagation_of_canonical_beyondRadius
           (J : RealTimeInterval) (B : BackwardExtension L J),
           ∀ s ∈ J.carrier, ∀ z y : L.space.M,
             B.solution.scalar s z ≤ A →
-            metricDistance (B.solution.base.metric s) z y ≤ D →
+            Geometry.Metric.metricDistance (B.solution.base.metric s) z y ≤ D →
               B.solution.scalar s y ≤ C :=
   uniform_moving_slice_propagation_of_canonical_beyondRadius_and_scalarTransfer
     hsigma hPhi hc hlocal hfar terminal_slice_scalar_transfer

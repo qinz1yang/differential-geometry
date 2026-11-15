@@ -36,11 +36,11 @@ theorem pointedFlowRmNormSqBounded_of_scalarBounded_and_pinching
   have hub : (X.term i).S.scalar t y ≤ 4 * (max C 1 / 4) := by
     rw [hquarter]
     exact le_trans (hscal t ht y).2 (le_max_left C 1)
-  have hbridge : RmNormBoundOn (I := ThreeSpaceModel) (X.term i).S (2 * Real.sqrt 3) :=
+  have hbridge : RmNormBoundOn (I := Topology.Manifold.ThreeSpaceModel) (X.term i).S (2 * Real.sqrt 3) :=
     fun t' w' basis horth _ ha =>
-      sqrt_rmNormSq_le_of_abs_orderedSectionalCurvaturesAt_le (I := ThreeSpaceModel) (X.term i).S t' w'
+      sqrt_rmNormSq_le_of_abs_orderedSectionalCurvaturesAt_le (I := Topology.Manifold.ThreeSpaceModel) (X.term i).S t' w'
         basis horth ha
-  have hrm := sqrt_rmNormSq_le_of_scalar_le (I := ThreeSpaceModel) (by positivity) hbridge
+  have hrm := sqrt_rmNormSq_le_of_scalar_le (I := Topology.Manifold.ThreeSpaceModel) (by positivity) hbridge
     (hPhi.rescale (X.scale_pos i)) (X.pinching i) hdim ht y hP hub
   have hfour := DifferentialGeometry.Analysis.rescalePinchingFunction_le_phi_one_mul_max hPhi hQ (C := C)
     (u := 4 * (max C 1 / 4)) (by rw [hquarter])
@@ -54,20 +54,20 @@ theorem pointedFlowRmNormSqBounded_of_scalarBounded_and_pinching
     have hK : (0 : ℝ) ≤ Phi 1 * max C 1 :=
       le_of_lt (mul_pos (hPhi.pos 1) (lt_of_lt_of_le zero_lt_one (le_max_right C 1)))
     nlinarith [hfour, hzero, hsqrt3, hK]
-  have hsqrt : Real.sqrt (FlowMetricBall.rmNormSq (I := ThreeSpaceModel) (X.term i).S t y) ≤
+  have hsqrt : Real.sqrt (FlowMetricBall.rmNormSq (I := Topology.Manifold.ThreeSpaceModel) (X.term i).S t y) ≤
       2 * (2 * Real.sqrt 3) * (max C 1 / 4 + 2 * (Phi 1 * max C 1)) :=
     le_trans hrm hle
-  have hnonneg : 0 ≤ FlowMetricBall.rmNormSq (I := ThreeSpaceModel) (X.term i).S t y :=
-    Tensor0SBundle.normSq0S_nonneg (I := ThreeSpaceModel) ((X.term i).S.base.metric t) y 4
-      (metricRm04At (I := ThreeSpaceModel) ((X.term i).S.base.metric t) y)
-  have hsq : FlowMetricBall.rmNormSq (I := ThreeSpaceModel) (X.term i).S t y ≤
+  have hnonneg : 0 ≤ FlowMetricBall.rmNormSq (I := Topology.Manifold.ThreeSpaceModel) (X.term i).S t y :=
+    Tensor0SBundle.normSq0S_nonneg (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric t) y 4
+      (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric t) y)
+  have hsq : FlowMetricBall.rmNormSq (I := Topology.Manifold.ThreeSpaceModel) (X.term i).S t y ≤
       (2 * (2 * Real.sqrt 3) * (max C 1 / 4 + 2 * (Phi 1 * max C 1))) ^ 2 := by
     rw [← Real.sq_sqrt hnonneg]
     exact pow_le_pow_left₀ (Real.sqrt_nonneg _) hsqrt 2
   calc (X.term i).rmNormSq t y
-      = curvDerivNormSq (I := ThreeSpaceModel) 0 ((X.term i).S.base.metric t) y :=
+      = curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.base.metric t) y :=
         rmNormSq_eq_curvDerivNormSq X i t y
-    _ = FlowMetricBall.rmNormSq (I := ThreeSpaceModel) (X.term i).S t y := rfl
+    _ = FlowMetricBall.rmNormSq (I := Topology.Manifold.ThreeSpaceModel) (X.term i).S t y := rfl
     _ ≤ (2 * (2 * Real.sqrt 3) * (max C 1 / 4 + 2 * (Phi 1 * max C 1))) ^ 2 := hsq
 
 theorem uniformRmNormSqBound_of_uniformScalarBound_and_pinching

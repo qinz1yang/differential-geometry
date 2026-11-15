@@ -40,8 +40,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {g : SmoothRiemannianMetric ThreeSpaceModel M}
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
 
 def SpatialOrderedNeckChain.monoEps {eps eps' : ℝ} {V : Set M}
     (c : SpatialOrderedNeckChain g eps V) (heps : eps ≤ eps') (hsmall : eps' < 1 / 11) :
@@ -90,7 +90,7 @@ def SpatialRoundComponent.monoEps {eps eps' : ℝ} {x : M} {U : Set M}
     SpatialRoundComponent g eps' x U := by
   letI : TopologicalSpace R.Z := R.topology
   letI : ChartedSpace ThreeSpace R.Z := R.charted
-  letI : IsManifold ThreeSpaceModel ∞ R.Z := R.smooth
+  letI : IsManifold Topology.Manifold.ThreeSpaceModel ∞ R.Z := R.smooth
   letI : T2Space R.Z := R.t2
   letI : CompactSpace R.Z := R.compact
   letI : ConnectedSpace R.Z := R.connected
@@ -111,7 +111,7 @@ def SpatialRoundComponent.monoEps {eps eps' : ℝ} {x : M} {U : Set M}
       target_eq := R.target_eq
       center_eq := R.center_eq
       Q_pos := R.Q_pos
-      comparison := Geometry.Metric.MetricComparisonOn.mono R.comparison (subset_refl _)
+      comparison := Metric.Comparison.MetricComparisonOn.mono R.comparison (subset_refl _)
         (Nat.ceil_mono (inv_anti₀ hpos heps)) heps
       metric_bounds := R.metric_bounds }
 
@@ -121,7 +121,7 @@ def SpatialCanonicalAlternative.monoEps {eps eps' C : ℝ} {x : M} {U : Set M}
   cases A with
   | neck data => exact .neck (DifferentialGeometry.Geometry.Neck.SpatialLocalNeck.monoEps data heps hsmall)
   | cap data deep => exact .cap (DifferentialGeometry.Geometry.Neck.SpatialLocalCap.monoEps data heps hsmall) deep
-  | positive whole data sec => exact .positive whole data sec
+  | positive whole data sec => exact SpatialCanonicalAlternative.positive whole data sec
   | round whole data => exact .round whole (DifferentialGeometry.Geometry.Neck.SpatialRoundComponent.monoEps data hpos heps)
 
 omit [T2Space M] [SigmaCompactSpace M] in

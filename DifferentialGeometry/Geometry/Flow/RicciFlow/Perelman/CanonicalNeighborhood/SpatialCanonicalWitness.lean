@@ -23,9 +23,9 @@ open scoped _root_.Manifold ContDiff ENNReal
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-structure SpatialOrderedNeckChain (g : SmoothRiemannianMetric ThreeSpaceModel M) (eps : ℝ) (V : Set M) where
+structure SpatialOrderedNeckChain (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (eps : ℝ) (V : Set M) where
   count : ℕ
   count_pos : 0 < count
   centers : Fin count → M
@@ -40,18 +40,18 @@ structure SpatialOrderedNeckChain (g : SmoothRiemannianMetric ThreeSpaceModel M)
       0 < fderiv ℝ (fun a : ℝ =>
         ((necks j).map.symm ((necks i).map (z.1, a))).2) z.2 1
 
-structure SpatialLocalNeck (g : SmoothRiemannianMetric ThreeSpaceModel M) (eps : ℝ) (x : M) (U : Set M) where
+structure SpatialLocalNeck (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (eps : ℝ) (x : M) (U : Set M) where
   neck : SpatialNeck g eps x
   region_eq : U = neck.map '' (Set.univ ×ˢ Set.Icc (-10) 10)
   boundary_eq : frontier U = neck.map '' (Set.univ ×ˢ ({-10, 10} : Set ℝ))
 
-structure SpatialLocalCap (g : SmoothRiemannianMetric ThreeSpaceModel M) (eps : ℝ) (x : M) (U : Set M) where
+structure SpatialLocalCap (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (eps : ℝ) (x : M) (U : Set M) where
   core : CompactDomain M
   core_inside : core.carrier ⊆ interior U
   center_inside : x ∈ interior core.carrier
   coreModel : CapCore core.carrier
   tube : Set M
-  tubeMap : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞
+  tubeMap : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞
   tube_domain : Set.univ ×ˢ Set.Icc (0 : ℝ) 1 ⊆ tubeMap.source
   tube_eq : tubeMap '' (Set.univ ×ˢ Set.Icc (0 : ℝ) 1) = tube
   union_eq : U = core.carrier ∪ tube
@@ -64,40 +64,40 @@ structure SpatialLocalCap (g : SmoothRiemannianMetric ThreeSpaceModel M) (eps : 
   coreBoundaryMap : Sphere 2 → M
   core_boundary_eq : ∀ z, coreBoundaryMap z = tubeMap (z, 0)
 
-structure SpatialRoundComponent (g : SmoothRiemannianMetric ThreeSpaceModel M) (eps : ℝ) (x : M)
+structure SpatialRoundComponent (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (eps : ℝ) (x : M)
     (U : Set M) where
   Z : Type u
   [topology : TopologicalSpace Z]
   [charted : ChartedSpace ThreeSpace Z]
-  [smooth : IsManifold ThreeSpaceModel ∞ Z]
+  [smooth : IsManifold Topology.Manifold.ThreeSpaceModel ∞ Z]
   [t2 : T2Space Z]
   [compact : CompactSpace Z]
   [connected : ConnectedSpace Z]
-  metric : SmoothRiemannianMetric ThreeSpaceModel Z
+  metric : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel Z
   p : Z
   scalar_one : ∀ z, metricScalarAt metric z = 1
-  constant_curvature : ∀ z (v w : TangentSpace ThreeSpaceModel z),
+  constant_curvature : ∀ z (v w : TangentSpace Topology.Manifold.ThreeSpaceModel z),
     metricRm04At metric z (fun i : Fin 4 => ![v, w, w, v] i) =
       (1 / 6 : ℝ) * (metric.inner z v v * metric.inner z w w - (metric.inner z v w) ^ 2)
-  map : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Z M ∞
+  map : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Z M ∞
   source_eq : map.source = Set.univ
   target_eq : map.target = U
   center_eq : map p = x
   Q_pos : 0 < metricScalarAt g x
-  comparison : MetricComparisonOn (fun _ => metric)
+  comparison : Metric.Comparison.MetricComparisonOn (fun _ => metric)
     (fun _ => scaleMetric (metricScalarAt g x) Q_pos g) map Set.univ {0} (⌈eps⁻¹⌉₊) eps
-  metric_bounds : ∀ z (v : TangentSpace ThreeSpaceModel z),
+  metric_bounds : ∀ z (v : TangentSpace Topology.Manifold.ThreeSpaceModel z),
     (1 / 2 : ℝ) * metric.inner z v v ≤
-      metricScalarAt g x * g.inner (map z) (mfderiv ThreeSpaceModel ThreeSpaceModel map z v) (mfderiv ThreeSpaceModel ThreeSpaceModel map z v) ∧
-    metricScalarAt g x * g.inner (map z) (mfderiv ThreeSpaceModel ThreeSpaceModel map z v) (mfderiv ThreeSpaceModel ThreeSpaceModel map z v) ≤
+      metricScalarAt g x * g.inner (map z) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel map z v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel map z v) ∧
+    metricScalarAt g x * g.inner (map z) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel map z v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel map z v) ≤
       2 * metric.inner z v v
 
-inductive SpatialCanonicalAlternative (g : SmoothRiemannianMetric ThreeSpaceModel M) (eps C : ℝ) (x : M)
+inductive SpatialCanonicalAlternative (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (eps C : ℝ) (x : M)
     (U : Set M) : Type (u + 1)
   | neck (data : SpatialLocalNeck g eps x U) : SpatialCanonicalAlternative g eps C x U
   | cap (data : SpatialLocalCap g eps x U)
       (deep : ∀ y ∈ data.tube,
-        10000 / Real.sqrt (metricScalarAt g x) ≤ metricDistance g x y) :
+        10000 / Real.sqrt (metricScalarAt g x) ≤ Metric.metricDistance g x y) :
       SpatialCanonicalAlternative g eps C x U
   | positive (whole : U = connectedComponent x) (data : PositiveComponent U)
       (sec : SecLower g (C⁻¹ * metricScalarAt g x) U) :
@@ -105,12 +105,12 @@ inductive SpatialCanonicalAlternative (g : SmoothRiemannianMetric ThreeSpaceMode
   | round (whole : U = connectedComponent x) (data : SpatialRoundComponent g eps x U) :
       SpatialCanonicalAlternative g eps C x U
 
-def SpatialCanonicalAlternative.requiresVolume {g : SmoothRiemannianMetric ThreeSpaceModel M}
+def SpatialCanonicalAlternative.requiresVolume {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
     {eps C : ℝ} {x : M} {U : Set M} : SpatialCanonicalAlternative g eps C x U → Prop
   | .round _ _ => False
   | _ => True
 
-structure SpatialCanonicalWitness (g : SmoothRiemannianMetric ThreeSpaceModel M) (eps C1 C2 : ℝ) (x : M) where
+structure SpatialCanonicalWitness (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (eps C1 C2 : ℝ) (x : M) where
   Q_pos : 0 < metricScalarAt g x
   eps_pos : 0 < eps
   eps_lt_one : eps < 1
@@ -119,29 +119,29 @@ structure SpatialCanonicalWitness (g : SmoothRiemannianMetric ThreeSpaceModel M)
   radius : ℝ
   radius_lower : (Real.sqrt (metricScalarAt g x))⁻¹ ≤ radius
   radius_upper : radius ≤ C1 / Real.sqrt (metricScalarAt g x)
-  ball_inside : riemannianBallOf (I := ThreeSpaceModel) g x radius ⊆ domain.carrier
-  inside_ball : domain.carrier ⊆ riemannianBallOf (I := ThreeSpaceModel) g x (2 * radius)
+  ball_inside : riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) g x radius ⊆ domain.carrier
+  inside_ball : domain.carrier ⊆ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) g x (2 * radius)
   scalar_bounds : ∀ y ∈ domain.carrier,
     C2⁻¹ * metricScalarAt g x ≤ metricScalarAt g y ∧
       metricScalarAt g y ≤ C2 * metricScalarAt g x
   rm_bound : ∀ y ∈ domain.carrier,
-    Real.sqrt (normSq0S (I := ThreeSpaceModel) g y 4 (metricRm04 g y)) ≤ C2 * metricScalarAt g x
+    Real.sqrt (normSq0S (I := Topology.Manifold.ThreeSpaceModel) g y 4 (metricRm04 g y)) ≤ C2 * metricScalarAt g x
   alternative : SpatialCanonicalAlternative g eps C2 x domain.carrier
   volume : alternative.requiresVolume →
     ENNReal.ofReal (C2⁻¹ / (metricScalarAt g x * Real.sqrt (metricScalarAt g x))) ≤
-      riemannianVolumeMeasure ThreeSpaceModel M g domain.carrier
-  gradient : ∀ v : TangentSpace ThreeSpaceModel x,
-    |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g) x v)| ≤
+      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M g domain.carrier
+  gradient : ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x,
+    |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g) x v)| ≤
       C2 * metricScalarAt g x * Real.sqrt (metricScalarAt g x) * Real.sqrt (g.inner x v v)
 
-def SpatialCanonicalWitness.capTubeHasNeckChart {g : SmoothRiemannianMetric ThreeSpaceModel M}
+def SpatialCanonicalWitness.capTubeHasNeckChart {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
     {eps C1 C2 : ℝ} {x : M} (K : SpatialCanonicalWitness g eps C1 C2 x) (alpha : ℝ) : Prop :=
   ∀ (cap : SpatialLocalCap g eps x K.domain.carrier)
-    (depth : ∀ y ∈ cap.tube, 10000 / Real.sqrt (metricScalarAt g x) ≤ metricDistance g x y),
+    (depth : ∀ y ∈ cap.tube, 10000 / Real.sqrt (metricScalarAt g x) ≤ Metric.metricDistance g x y),
     K.alternative = SpatialCanonicalAlternative.cap cap depth →
       ∃ (v : M) (nk : SpatialNeck g alpha v), ∀ z, cap.tubeMap z = nk.map z
 
-variable {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps C1 C2 alpha : ℝ} {x : M}
+variable {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps C1 C2 alpha : ℝ} {x : M}
 
 def SpatialCanonicalAlternative.monoConstant {C C' : ℝ} {U : Set M}
     (A : SpatialCanonicalAlternative g eps C x U) (hC : 0 < C) (hCC : C ≤ C')

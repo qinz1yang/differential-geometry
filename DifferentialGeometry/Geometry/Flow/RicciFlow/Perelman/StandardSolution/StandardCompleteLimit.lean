@@ -54,15 +54,15 @@ theorem standard_complete_pointed_limit_scalar_bounded
       tensor04StandardAt_apply, metricAlgebraicCurvatureTensorAt_coe, metricRm04StandardAt_apply] using hh
   let _ : ∀ i, ConnectedSpace (X.obj i).M := fun _ => by change ConnectedSpace StandardCompleteLimit.E3; infer_instance
   obtain ⟨alpha0, ha0, hsmall0, hneckbound⟩ := exists_eventually_spatialNeck_scalar_upper_bound
-  let alpha := neckModelTolerance alpha0 / 2
-  have htol : neckModelTolerance alpha0 < alpha0 :=
-    (neckModelTolerance_le_smallness alpha0).trans_lt
-      (backgroundJetSmallness_ceil_lt_self _ ha0 hsmall0)
-  have ha : 0 < alpha := half_pos (neckModelTolerance_pos ha0)
+  let alpha := Geometry.Neck.neckModelTolerance alpha0 / 2
+  have htol : Geometry.Neck.neckModelTolerance alpha0 < alpha0 :=
+    (Geometry.Neck.neckModelTolerance_le_smallness alpha0).trans_lt
+      (Geometry.Neck.backgroundJetSmallness_ceil_lt_self _ ha0 hsmall0)
+  have ha : 0 < alpha := half_pos (Geometry.Neck.neckModelTolerance_pos ha0)
   have hsmall : alpha < 1 / 32 := by
     dsimp [alpha]
     linarith only [htol, hsmall0, ha0]
-  have hnktol : 2 * alpha = neckModelTolerance alpha0 := by dsimp [alpha]; ring
+  have hnktol : 2 * alpha = Geometry.Neck.neckModelTolerance alpha0 := by dsimp [alpha]; ring
   let kappa := standardModelKappa
   obtain ⟨epsStar, r, D, hepsStar, hr, hD, hwindow⟩ :=
     exists_windowed_scalar_comparison_or_spatial_neck kappa ha hsmall
@@ -107,10 +107,10 @@ theorem standard_complete_pointed_limit_scalar_bounded
     have hroot : 1 ≤ Real.sqrt (metricScalarAt ((S (subseq i)).metric (time (subseq i))) (maps.map i x)) := by
       simpa only [Real.sqrt_one] using Real.sqrt_le_sqrt hone
     change Real.sqrt (metricScalarAt ((S (subseq i)).metric (time (subseq i))) (maps.map i x)) *
-      metricDistance ((S (subseq i)).metric (time (subseq i))) (maps.map i x) (W.embedding y) ≤ r at hdist
-    have hdist0 : metricDistance ((S (subseq i)).metric (time (subseq i)))
+      Geometry.Metric.metricDistance ((S (subseq i)).metric (time (subseq i))) (maps.map i x) (W.embedding y) ≤ r at hdist
+    have hdist0 : Geometry.Metric.metricDistance ((S (subseq i)).metric (time (subseq i)))
         (maps.map i x) (W.embedding y) ≤ r := by
-      have hn : 0 ≤ metricDistance ((S (subseq i)).metric (time (subseq i)))
+      have hn : 0 ≤ Geometry.Metric.metricDistance ((S (subseq i)).metric (time (subseq i)))
           (maps.map i x) (W.embedding y) := ENNReal.toReal_nonneg
       have hm := mul_le_mul_of_nonneg_right hroot hn
       simpa only [one_mul] using hm.trans hdist

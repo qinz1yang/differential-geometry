@@ -495,7 +495,7 @@ theorem exists_strongNeck_threshold_of_neckNecklace
     (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ D Q₀ theta : ℝ, 0 < D ∧ 0 < Q₀ ∧ 0 < theta ∧
       ∀ (P : OrientedThreeStage.{u}) (a s : ℝ) (G : P.IncomingSlab a s) (t : ℝ)
-        (c : ℕ → P.Carrier) (nk : ∀ k, SpatialNeck (G.flow.base.metric t) (3000)⁻¹ (c k))
+        (c : ℕ → P.Carrier) (nk : ∀ k, Geometry.Neck.SpatialNeck (G.flow.base.metric t) (3000)⁻¹ (c k))
         (i₀ m : ℕ), i₀ ≤ m →
         (∀ k < m, c (k + 1) = (nk k).map ((nk k).center, 100)) →
         (∀ k ≤ m, G.flow.scalar t (c i₀) ≤ 4 * G.flow.scalar t (c k)) →
@@ -503,9 +503,9 @@ theorem exists_strongNeck_threshold_of_neckNecklace
           Disjoint ((nk (k + 1)).map '' (Set.univ ×ˢ ({0} : Set ℝ)))
             (connectedComponentIn ((nk k).map '' (Set.univ ×ˢ ({0} : Set ℝ)))ᶜ (c i))) →
         D ≤ Real.sqrt (G.flow.scalar t (c i₀)) *
-          metricDistance (G.flow.base.metric t) (c i₀) (c 0) →
+          Geometry.Metric.metricDistance (G.flow.base.metric t) (c i₀) (c 0) →
         D ≤ Real.sqrt (G.flow.scalar t (c i₀)) *
-          metricDistance (G.flow.base.metric t) (c i₀) (c m) →
+          Geometry.Metric.metricDistance (G.flow.base.metric t) (c i₀) (c m) →
         t < s → Q₀ ≤ G.flow.scalar t (c i₀) →
         a ≤ t - theta / G.flow.scalar t (c i₀) →
         Perelman.PhiAlmostNonnegative G.flow

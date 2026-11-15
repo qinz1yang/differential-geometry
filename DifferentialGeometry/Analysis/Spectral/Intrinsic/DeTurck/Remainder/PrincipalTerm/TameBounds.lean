@@ -2815,11 +2815,11 @@ theorem smoothCcToTensorHs_rawTensorConnLapSmooth_le
   classical
   set h_compact := tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2
     with hcompact_def
-  set lam : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+  set lam : TensorSpectral.TensorEigenIdx
       (I := I) (M := M) g₀ 0 2 → ℝ :=
-    fun i => DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
+    fun i => TensorEigenIdx.lambda
       (I := I) (M := M) i with hlam_def
-  set c : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+  set c : TensorSpectral.TensorEigenIdx
       (I := I) (M := M) g₀ 0 2 → ℝ :=
     fun i => tensorL2Coeff (I := I) (M := M) h_compact (SmoothCcTensor.toL2 T) i
     with hc_def

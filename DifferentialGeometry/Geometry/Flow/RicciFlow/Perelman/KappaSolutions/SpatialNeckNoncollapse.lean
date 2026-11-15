@@ -31,7 +31,7 @@ theorem exists_tensor_noncollapsed_of_eventually_spatialNeck_at_mapped_centers :
         (∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k) →
         MetricComplete (I := ThreeModel) L →
         (∀ z : L.M, ∀ᶠ i in atTop, ∃ eps : ℝ,
-          Nonempty (SpatialNeck (X.obj (subseq i)).metric eps (Phi.map i z))) →
+          Nonempty (Geometry.Neck.SpatialNeck (X.obj (subseq i)).metric eps (Phi.map i z))) →
         ∀ (z : L.M) (r : ℝ), 0 < r →
           (∀ x ∈ riemannianBallOf L.metric z r,
             r ^ 4 * normSq0S L.metric x 4 (metricRm04At L.metric x) ≤ 1) →

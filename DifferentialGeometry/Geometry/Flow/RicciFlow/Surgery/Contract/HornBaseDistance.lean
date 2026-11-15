@@ -24,7 +24,7 @@ theorem eventually_scaled_distance_to_horn_base_gt_of_base_necks
     (c : ∀ i, ConnectedComponents (D i).slab.terminalRegularOpen)
     (e : ∀ i, (P i).hornIndex (c i))
     (x p : ∀ i, (D i).slab.terminalRegularOpen)
-    (N : ∀ i, SpatialNeck (D i).terminal.metric (1 / 156000) (p i))
+    (N : ∀ i, Geometry.Neck.SpatialNeck (D i).terminal.metric (1 / 156000) (p i))
     (level : ℕ → ℝ) (hlevel : ∀ i, |level i| ≤ 3)
     (hbase : ∀ i y, (P i).horn (c i) (e i) (y, 0) = (N i).map (y, level i))
     {B : ℝ} (hB : 0 < B)
@@ -36,7 +36,7 @@ theorem eventually_scaled_distance_to_horn_base_gt_of_base_necks
       ENNReal.ofReal R < riemannianEDistOf
         (scaleMetric (Q i) (hQ i) (D i).terminal.metric) (x i)
         ((P i).horn (c i) (e i) (y, 0)) := by
-  have h := eventually_scaled_ball_disjoint_spatial_neck_sphere
+  have h := Geometry.Neck.eventually_scaled_ball_disjoint_spatial_neck_sphere
     (fun i => (D i).terminal.metric) p x le_rfl hB N level
     (fun i => (hlevel i).trans (by norm_num)) hscalar Q hQ hQeq hQlim R
   filter_upwards [h] with i hi y
@@ -51,7 +51,7 @@ theorem eventually_scaled_closedBall_subset_positive_horn_of_base_necks
     (e : ∀ i, (P i).hornIndex (c i))
     (x p : ∀ i, (D i).slab.terminalRegularOpen)
     (hx : ∀ i, x i ∈ (P i).horn (c i) (e i) '' (univ ×ˢ Ioi (0 : ℝ)))
-    (N : ∀ i, SpatialNeck (D i).terminal.metric (1 / 156000) (p i))
+    (N : ∀ i, Geometry.Neck.SpatialNeck (D i).terminal.metric (1 / 156000) (p i))
     (level : ℕ → ℝ) (hlevel : ∀ i, |level i| ≤ 3)
     (hbase : ∀ i y, (P i).horn (c i) (e i) (y, 0) = (N i).map (y, level i))
     {B : ℝ} (hB : 0 < B)
@@ -66,7 +66,7 @@ theorem eventually_scaled_closedBall_subset_positive_horn_of_base_necks
       range (fun y : Sphere 2 => (N i).map (y, level i)) := by
     rw [(P i).frontier_positive_horn_eq_base]
     exact congrArg range (funext (hbase i))
-  have h := eventually_scaled_closedBall_subset_of_spatial_neck_frontier
+  have h := Geometry.Neck.eventually_scaled_closedBall_subset_of_spatial_neck_frontier
     (fun i => (D i).terminal.metric) p x le_rfl hB N level
     (fun i => (hlevel i).trans (by norm_num)) hscalar
     (fun i => (P i).horn (c i) (e i) '' (univ ×ˢ Ioi (0 : ℝ)))

@@ -8,7 +8,7 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.FiniteDisj
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.SpatialNeck (signedLevelChart signedLevelChart_apply signedLevelChart_source)
+open DifferentialGeometry.Geometry.Neck.SpatialNeck (signedLevelChart signedLevelChart_apply signedLevelChart_source)
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 set_option autoImplicit false
@@ -27,8 +27,8 @@ theorem exists_compact_region_of_finite_spatial_neck_barriers_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric ThreeSpaceModel M) (ι : Type v) (p : ι → M)
+          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (ι : Type v) (p : ι → M)
           (nk : ∀ i, SpatialNeck g eps (p i)) (a : ι → ℝ) (s : Finset ι),
           (∀ i ∈ s, |a i| ≤ 3) →
           ∀ (A : ℝ) (P : Set M), IsCompact P →

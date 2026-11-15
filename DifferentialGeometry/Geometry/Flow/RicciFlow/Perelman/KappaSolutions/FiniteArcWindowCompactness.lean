@@ -390,11 +390,11 @@ section Blowup
 
 variable {M : Type u}
 variable [TopologicalSpace M] [ChartedSpace Surgery.Topology.ThreeSpace M]
-variable [IsManifold CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+variable [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem highCurvatureInterval_eq_arcInterval {T : Real} (hT : 0 < T)
-    (S : SolutionOn (I := CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel) (M := M)
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M)
       (RealTimeInterval.closedOpen 0 T hT))
     (x : Nat → M) (t : Nat → Real) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i)) (i : Nat) :
@@ -410,12 +410,12 @@ theorem highCurvatureInterval_eq_arcInterval {T : Real} (hT : 0 < T)
     rfl
 
 noncomputable def highCurvatureArcSeq {T : Real} (hT : 0 < T)
-    (S : SolutionOn (I := CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel) (M := M)
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M)
       (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (x : Nat → M) (t : Nat → Real)
     (htmem : ∀ i, t i ∈ Set.Ico (0 : Real) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i)) :
-    FiniteArcFlowSeq.{u, 0, 0} (I := CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel) where
+    FiniteArcFlowSeq.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) where
   horizon i := t i * S.scalar (t i) (x i)
   horizon_pos i := mul_pos (htpos i) (hpos i)
   term i := (highCurvatureInterval_eq_arcInterval hT S x t htpos hpos i) ▸
@@ -423,7 +423,7 @@ noncomputable def highCurvatureArcSeq {T : Real} (hT : 0 < T)
       hpos).term i
 
 theorem highCurvatureArcSeq_horizon {T : Real} (hT : 0 < T)
-    (S : SolutionOn (I := CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel) (M := M)
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M)
       (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (x : Nat → M) (t : Nat → Real)
     (htmem : ∀ i, t i ∈ Set.Ico (0 : Real) T) (htpos : ∀ i, 0 < t i)
@@ -432,7 +432,7 @@ theorem highCurvatureArcSeq_horizon {T : Real} (hT : 0 < T)
       fun i => t i * S.scalar (t i) (x i) := rfl
 
 theorem highCurvatureArcSeq_horizon_tendsto {T theta : Real} (hT : 0 < T) (htheta : 0 < theta)
-    (S : SolutionOn (I := CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel) (M := M)
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M)
       (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (x : Nat → M) (t : Nat → Real)
     (htmem : ∀ i, t i ∈ Set.Ico (0 : Real) T) (htpos : ∀ i, 0 < t i)

@@ -25,18 +25,18 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem scalarAtBase_one_and_notFlat_of_blowupLimit {D : RealTimeInterval}
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) D) (o : TangentOrientationSection M)
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D) (o : TangentOrientationSection M)
     {kappa : ℝ} {x : ℕ → M} {t : ℕ → ℝ} (L : BlowupLimit S o kappa x t) :
-    L.model.S.scalar 0 L.model.basepoint = 1 ∧ PointedFlowNotFlat (I := ThreeSpaceModel) L.model :=
+    L.model.S.scalar 0 L.model.basepoint = 1 ∧ PointedFlowNotFlat (I := Topology.Manifold.ThreeSpaceModel) L.model :=
   ⟨L.normalized, L.ancient.notFlat⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem not_nonempty_blowupLimit_of_scalar_eq_zero {D : RealTimeInterval}
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) D) (o : TangentOrientationSection M)
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D) (o : TangentOrientationSection M)
     (kappa : ℝ) (x : ℕ → M) (t : ℕ → ℝ)
     (hscalar : ∀ (s : ℝ) (y : M), S.scalar s y = 0) :
     ¬ Nonempty (BlowupLimit S o kappa x t) := by
@@ -57,7 +57,7 @@ theorem not_nonempty_blowupLimit_euclideanConstant {D : RealTimeInterval}
       (fun v w => DifferentialGeometry.Geometry.euclideanMetric_ricciTensor y v w)
 
 theorem not_isAncientKappaSolution_euclideanFlatFlow (kappa : ℝ) :
-    ¬ IsAncientKappaSolution (I := ThreeSpaceModel) kappa KappaSolutions.euclideanFlatFlow :=
+    ¬ IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa KappaSolutions.euclideanFlatFlow :=
   fun hK => KappaSolutions.euclideanFlatFlow_not_notFlat hK.notFlat
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

@@ -135,7 +135,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_minimizingA
       (∀ j, Real.sqrt (metricScalarAt g x) * ell j ∈ Icc D (2 * D)) ∧
       Real.pi / 2 ≤ comparisonAngle (ell 0) (ell 1)
         (metricDistance g ((arms 0).point (ell 0)) ((arms 1).point (ell 1))) := by
-  exact DifferentialGeometry.Geometry.Comparison.SpatialNeck.exists_minimizing_arms_of_locally_separating_central_sphere
+  exact SpatialNeck.exists_minimizing_arms_of_locally_separating_central_sphere
     (M := M) nk hD hr hK nk.central_sphere_subset_closedBall hU hV hUV hcover
     hyU hzV hy hy' hz hz'
 
@@ -162,7 +162,7 @@ theorem exists_strongNeck_threshold_of_locally_separating_centralSphere
           (B : Perelman.FlowMetricBall G.flow τ),
           t - theta / G.flow.scalar t x ≤ τ → (τ : ℝ) ≤ t → B.radius ≤ rho →
             B.IsParabolicallyRmControlled → B.IsKappaNoncollapsed kappa) →
-        ∀ {eps : ℝ} (nk : SpatialNeck (G.flow.base.metric t) eps x), eps ≤ 1 / 252 →
+        ∀ {eps : ℝ} (nk : Geometry.Neck.SpatialNeck (G.flow.base.metric t) eps x), eps ≤ 1 / 252 →
         ∀ U V : Set P.Carrier, IsOpen U → IsOpen V → Disjoint U V →
           riemannianBallOf (G.flow.base.metric t) x (4 * D / Real.sqrt (G.flow.scalar t x)) \
             nk.map '' (univ ×ˢ ({0} : Set ℝ)) ⊆ U ∪ V →
@@ -412,7 +412,7 @@ theorem exists_minimizingArms_of_horn_point :
             (∀ j, Real.sqrt (metricScalarAt D.terminal.metric N.center) * ell j ∈
               Icc A (2 * A)) ∧
             Real.pi / 2 ≤ comparisonAngle (ell 0) (ell 1)
-              (metricDistance D.terminal.metric ((arms 0).point (ell 0))
+              (Geometry.Metric.metricDistance D.terminal.metric ((arms 0).point (ell 0))
                 ((arms 1).point (ell 1))) := by
   obtain ⟨eta, heta, hdeep⟩ := exists_deep_horn_neck_end_separation_tolerance.{u}
   refine ⟨min eta (1 / 12), lt_min heta (by norm_num), ?_⟩

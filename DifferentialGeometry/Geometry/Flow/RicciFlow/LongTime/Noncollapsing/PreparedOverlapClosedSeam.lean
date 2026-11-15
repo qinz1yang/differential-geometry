@@ -45,7 +45,7 @@ private theorem exists_prepared_two_overlap_extension_with_closed_seam_with_nati
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε)
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (H : RetainedCoreHistory.{u}) (IH : InitialIdentification P g H.toHistory)
@@ -77,7 +77,7 @@ private theorem exists_prepared_two_overlap_extension_with_closed_seam_with_nati
         V.toHistory.activeStage t ≠ 0 →
         ∀ y : (V.toHistory.stageAt t).Carrier,
           QbirthOld < metricScalarAt (V.initialMetric (V.toHistory.activeStage t)) y →
-          ∃ W : SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
             ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε)
     (hZeroOld : ∀ (V : ObservedHistory.{u}), InitialIdentification PK gK V →
       ∀ y : (V.stage 0).Carrier, metricScalarAt (V.initialMetric 0) y < QzeroOld)
@@ -134,7 +134,7 @@ private theorem exists_prepared_two_overlap_extension_with_closed_seam_with_nati
           V.toHistory.activeStage t ≠ 0 →
           ∀ y : (V.toHistory.stageAt t).Carrier,
             QbirthNew < metricScalarAt (V.initialMetric (V.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε) ∧
     ∀ (δcut ρcut εcut Dcut : ℝ) (mcut : ℕ),
       0 < δcut → 0 < ρcut → 0 < εcut → 0 < Dcut →
@@ -245,7 +245,7 @@ private theorem exists_prepared_two_overlap_extension_with_closed_seam_with_nati
           Kplus.toHistory.activeStage t ≠ 0 →
           ∀ y : (Kplus.toHistory.stageAt t).Carrier,
             QbirthOld < metricScalarAt (Kplus.initialMetric (Kplus.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (Kplus.initialMetric (Kplus.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (Kplus.initialMetric (Kplus.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε) ∧
         NativeEstimates L ε C1 C2 C1s C2s qNew qsNew τmin Ctime Cgrad ∧
         (∀ t : Icc (0 : ℝ) L.toHistory.horizon,
@@ -253,7 +253,7 @@ private theorem exists_prepared_two_overlap_extension_with_closed_seam_with_nati
           L.toHistory.activeStage t ≠ 0 →
           ∀ y : (L.toHistory.stageAt t).Carrier,
             QbirthNew < metricScalarAt (L.initialMetric (L.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (L.initialMetric (L.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (L.initialMetric (L.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε) ∧
         (∀ (T : Icc (0 : ℝ) J.horizon) (_hbuffer : (T : ℝ) < J.horizon)
           (t : Icc (0 : ℝ) (J.restrict T).horizon), b ≤ (t : ℝ) →
@@ -261,7 +261,7 @@ private theorem exists_prepared_two_overlap_extension_with_closed_seam_with_nati
             QallOld < metricScalarAt
               ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t)
                 t) x →
-            ∃ W : SpatialCanonicalWitness
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness
               ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t)
                 t) ε (max C1s Cbirth) (max C2s (max Cbirth (Cgrad : ℝ))) x,
               W.capTubeHasNeckChart ε) ∧
@@ -281,7 +281,7 @@ private theorem exists_prepared_two_overlap_extension_with_closed_seam_with_nati
             ∀ x : (O.toHistory.stageAt t).Carrier,
               QallOld < metricScalarAt
                 (O.toHistory.stageMetric (O.toHistory.activeStage t) t) x →
-              ∃ W : SpatialCanonicalWitness
+              ∃ W : Geometry.Neck.SpatialCanonicalWitness
                 (O.toHistory.stageMetric (O.toHistory.activeStage t) t)
                 ε (max C1s Cbirth) (max C2s (max Cbirth (Cgrad : ℝ))) x,
                 W.capTubeHasNeckChart ε
@@ -495,7 +495,7 @@ private theorem exists_prepared_two_overlap_extension_with_closed_seam_with_nati
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε)
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (H : RetainedCoreHistory.{u}) (IH : InitialIdentification P g H.toHistory)
@@ -527,7 +527,7 @@ private theorem exists_prepared_two_overlap_extension_with_closed_seam_with_nati
         V.toHistory.activeStage t ≠ 0 →
         ∀ y : (V.toHistory.stageAt t).Carrier,
           QbirthOld < metricScalarAt (V.initialMetric (V.toHistory.activeStage t)) y →
-          ∃ W : SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
             ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε)
     (hZeroOld : ∀ (V : ObservedHistory.{u}), InitialIdentification PK gK V →
       ∀ y : (V.stage 0).Carrier, metricScalarAt (V.initialMetric 0) y < QzeroOld)
@@ -567,7 +567,7 @@ private theorem exists_prepared_two_overlap_extension_with_closed_seam_with_nati
           V.toHistory.activeStage t ≠ 0 →
           ∀ y : (V.toHistory.stageAt t).Carrier,
             QbirthNew < metricScalarAt (V.initialMetric (V.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε) ∧
     ∀ (δcut ρcut εcut Dcut : ℝ) (mcut : ℕ),
       0 < δcut → 0 < ρcut → 0 < εcut → 0 < Dcut →
@@ -678,7 +678,7 @@ private theorem exists_prepared_two_overlap_extension_with_closed_seam_with_nati
           Kplus.toHistory.activeStage t ≠ 0 →
           ∀ y : (Kplus.toHistory.stageAt t).Carrier,
             QbirthOld < metricScalarAt (Kplus.initialMetric (Kplus.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (Kplus.initialMetric (Kplus.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (Kplus.initialMetric (Kplus.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε) ∧
         NativeEstimates L ε C1 C2 C1s C2s qNew qsNew τmin Ctime Cgrad ∧
         (∀ t : Icc (0 : ℝ) L.toHistory.horizon,
@@ -686,7 +686,7 @@ private theorem exists_prepared_two_overlap_extension_with_closed_seam_with_nati
           L.toHistory.activeStage t ≠ 0 →
           ∀ y : (L.toHistory.stageAt t).Carrier,
             QbirthNew < metricScalarAt (L.initialMetric (L.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (L.initialMetric (L.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (L.initialMetric (L.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε) ∧
         (∀ (T : Icc (0 : ℝ) J.horizon) (_hbuffer : (T : ℝ) < J.horizon)
           (t : Icc (0 : ℝ) (J.restrict T).horizon), b ≤ (t : ℝ) →
@@ -694,7 +694,7 @@ private theorem exists_prepared_two_overlap_extension_with_closed_seam_with_nati
             QallOld < metricScalarAt
               ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t)
                 t) x →
-            ∃ W : SpatialCanonicalWitness
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness
               ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t)
                 t) ε (max C1s Cbirth) (max C2s (max Cbirth (Cgrad : ℝ))) x,
               W.capTubeHasNeckChart ε) ∧
@@ -714,7 +714,7 @@ private theorem exists_prepared_two_overlap_extension_with_closed_seam_with_nati
             ∀ x : (O.toHistory.stageAt t).Carrier,
               QallOld < metricScalarAt
                 (O.toHistory.stageMetric (O.toHistory.activeStage t) t) x →
-              ∃ W : SpatialCanonicalWitness
+              ∃ W : Geometry.Neck.SpatialCanonicalWitness
                 (O.toHistory.stageMetric (O.toHistory.activeStage t) t)
                 ε (max C1s Cbirth) (max C2s (max Cbirth (Cgrad : ℝ))) x,
                 W.capTubeHasNeckChart ε
@@ -782,7 +782,7 @@ theorem exists_prepared_two_overlap_extension_with_closed_seam
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε)
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (H : RetainedCoreHistory.{u}) (IH : InitialIdentification P g H.toHistory)
@@ -814,7 +814,7 @@ theorem exists_prepared_two_overlap_extension_with_closed_seam
         V.toHistory.activeStage t ≠ 0 →
         ∀ y : (V.toHistory.stageAt t).Carrier,
           QbirthOld < metricScalarAt (V.initialMetric (V.toHistory.activeStage t)) y →
-          ∃ W : SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
             ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε)
     (hZeroOld : ∀ (V : ObservedHistory.{u}), InitialIdentification PK gK V →
       ∀ y : (V.stage 0).Carrier, metricScalarAt (V.initialMetric 0) y < QzeroOld)
@@ -854,7 +854,7 @@ theorem exists_prepared_two_overlap_extension_with_closed_seam
           V.toHistory.activeStage t ≠ 0 →
           ∀ y : (V.toHistory.stageAt t).Carrier,
             QbirthNew < metricScalarAt (V.initialMetric (V.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε) ∧
     ∀ (δcut ρcut εcut Dcut : ℝ) (mcut : ℕ),
       0 < δcut → 0 < ρcut → 0 < εcut → 0 < Dcut →
@@ -965,7 +965,7 @@ theorem exists_prepared_two_overlap_extension_with_closed_seam
           Kplus.toHistory.activeStage t ≠ 0 →
           ∀ y : (Kplus.toHistory.stageAt t).Carrier,
             QbirthOld < metricScalarAt (Kplus.initialMetric (Kplus.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (Kplus.initialMetric (Kplus.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (Kplus.initialMetric (Kplus.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε) ∧
         NativeEstimates L ε C1 C2 C1s C2s qNew qsNew τmin Ctime Cgrad ∧
         (∀ t : Icc (0 : ℝ) L.toHistory.horizon,
@@ -973,7 +973,7 @@ theorem exists_prepared_two_overlap_extension_with_closed_seam
           L.toHistory.activeStage t ≠ 0 →
           ∀ y : (L.toHistory.stageAt t).Carrier,
             QbirthNew < metricScalarAt (L.initialMetric (L.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (L.initialMetric (L.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (L.initialMetric (L.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε) ∧
         (∀ (T : Icc (0 : ℝ) J.horizon) (_hbuffer : (T : ℝ) < J.horizon)
           (t : Icc (0 : ℝ) (J.restrict T).horizon), b ≤ (t : ℝ) →
@@ -981,7 +981,7 @@ theorem exists_prepared_two_overlap_extension_with_closed_seam
             QallOld < metricScalarAt
               ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t)
                 t) x →
-            ∃ W : SpatialCanonicalWitness
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness
               ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t)
                 t) ε (max C1s Cbirth) (max C2s (max Cbirth (Cgrad : ℝ))) x,
               W.capTubeHasNeckChart ε) ∧
@@ -1001,7 +1001,7 @@ theorem exists_prepared_two_overlap_extension_with_closed_seam
             ∀ x : (O.toHistory.stageAt t).Carrier,
               QallOld < metricScalarAt
                 (O.toHistory.stageMetric (O.toHistory.activeStage t) t) x →
-              ∃ W : SpatialCanonicalWitness
+              ∃ W : Geometry.Neck.SpatialCanonicalWitness
                 (O.toHistory.stageMetric (O.toHistory.activeStage t) t)
                 ε (max C1s Cbirth) (max C2s (max Cbirth (Cgrad : ℝ))) x,
                 W.capTubeHasNeckChart ε
@@ -1130,7 +1130,7 @@ theorem exists_prepared_two_overlap_extension_with_closed_seam_with_distance_sca
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε)
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (H : RetainedCoreHistory.{u}) (IH : InitialIdentification P g H.toHistory)
@@ -1162,7 +1162,7 @@ theorem exists_prepared_two_overlap_extension_with_closed_seam_with_distance_sca
         V.toHistory.activeStage t ≠ 0 →
         ∀ y : (V.toHistory.stageAt t).Carrier,
           QbirthOld < metricScalarAt (V.initialMetric (V.toHistory.activeStage t)) y →
-          ∃ W : SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
             ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε)
     (hZeroOld : ∀ (V : ObservedHistory.{u}), InitialIdentification PK gK V →
       ∀ y : (V.stage 0).Carrier, metricScalarAt (V.initialMetric 0) y < QzeroOld)
@@ -1202,7 +1202,7 @@ theorem exists_prepared_two_overlap_extension_with_closed_seam_with_distance_sca
           V.toHistory.activeStage t ≠ 0 →
           ∀ y : (V.toHistory.stageAt t).Carrier,
             QbirthNew < metricScalarAt (V.initialMetric (V.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (V.initialMetric (V.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε) ∧
     ∀ (δcut ρcut εcut Dcut : ℝ) (mcut : ℕ),
       0 < δcut → 0 < ρcut → 0 < εcut → 0 < Dcut →
@@ -1314,7 +1314,7 @@ theorem exists_prepared_two_overlap_extension_with_closed_seam_with_distance_sca
           Kplus.toHistory.activeStage t ≠ 0 →
           ∀ y : (Kplus.toHistory.stageAt t).Carrier,
             QbirthOld < metricScalarAt (Kplus.initialMetric (Kplus.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (Kplus.initialMetric (Kplus.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (Kplus.initialMetric (Kplus.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε) ∧
         NativeEstimates L ε C1 C2 C1s C2s qNew qsNew τmin Ctime Cgrad ∧
         (∀ t : Icc (0 : ℝ) L.toHistory.horizon,
@@ -1322,7 +1322,7 @@ theorem exists_prepared_two_overlap_extension_with_closed_seam_with_distance_sca
           L.toHistory.activeStage t ≠ 0 →
           ∀ y : (L.toHistory.stageAt t).Carrier,
             QbirthNew < metricScalarAt (L.initialMetric (L.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (L.initialMetric (L.toHistory.activeStage t))
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (L.initialMetric (L.toHistory.activeStage t))
               ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε) ∧
         (∀ (T : Icc (0 : ℝ) J.horizon) (_hbuffer : (T : ℝ) < J.horizon)
           (t : Icc (0 : ℝ) (J.restrict T).horizon), b ≤ (t : ℝ) →
@@ -1330,7 +1330,7 @@ theorem exists_prepared_two_overlap_extension_with_closed_seam_with_distance_sca
             QallOld < metricScalarAt
               ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t)
                 t) x →
-            ∃ W : SpatialCanonicalWitness
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness
               ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t)
                 t) ε (max C1s Cbirth) (max C2s (max Cbirth (Cgrad : ℝ))) x,
               W.capTubeHasNeckChart ε) ∧
@@ -1350,7 +1350,7 @@ theorem exists_prepared_two_overlap_extension_with_closed_seam_with_distance_sca
             ∀ x : (O.toHistory.stageAt t).Carrier,
               QallOld < metricScalarAt
                 (O.toHistory.stageMetric (O.toHistory.activeStage t) t) x →
-              ∃ W : SpatialCanonicalWitness
+              ∃ W : Geometry.Neck.SpatialCanonicalWitness
                 (O.toHistory.stageMetric (O.toHistory.activeStage t) t)
                 ε (max C1s Cbirth) (max C2s (max Cbirth (Cgrad : ℝ))) x,
                 W.capTubeHasNeckChart ε
