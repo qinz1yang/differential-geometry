@@ -30,11 +30,11 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-private local instance _root_.DifferentialGeometry.CheegerGromovCompactness.opensSigmaCompactShifted {Y : Type*} [TopologicalSpace Y]
+private local instance opensSigmaCompactShifted {Y : Type*} [TopologicalSpace Y]
     [ChartedSpace ThreeSpace Y] [SigmaCompactSpace Y] (U : Opens Y) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel U.isOpen)
 
-private theorem _root_.DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm_localPullMetric_of_injective {M N : Type*} [TopologicalSpace M]
+private theorem metricDerivNorm_localPullMetric_of_injective {M N : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
     [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N] [T2Space N]
     (g g' g'' : SmoothRiemannianMetric ThreeSpaceModel N) {e : M → N} (he : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ e)
