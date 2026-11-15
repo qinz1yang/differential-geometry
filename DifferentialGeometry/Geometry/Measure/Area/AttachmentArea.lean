@@ -10,6 +10,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 public import DifferentialGeometry.Topology.StandardModel
 public import DifferentialGeometry.Geometry.Metric.Comparison.MetricEquivalence
 public import DifferentialGeometry.Topology.Homotopy.LoopModel
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Strip
 
 @[expose] public section
 
@@ -161,14 +162,11 @@ private theorem diskBoundary_lipschitz :
 
 abbrev Annulus := Icc (0 : ℝ) 1 × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle
 
-def annulusRectangle : Set ℂ :=
-  {z | z.re ∈ Icc (0 : ℝ) 1 ∧ z.im ∈ Icc (0 : ℝ) 1}
-
-private theorem annulusRectangle_convex : Convex ℝ annulusRectangle :=
+private theorem annulusRectangle_convex : Convex ℝ unitSquare :=
   ((convex_Icc (0 : ℝ) 1).linear_preimage Complex.reLm).inter
     ((convex_Icc (0 : ℝ) 1).linear_preimage Complex.imLm)
 
-private theorem annulusRectangle_compact : IsCompact annulusRectangle := by
+private theorem annulusRectangle_compact : IsCompact unitSquare := by
   change IsCompact (Icc (0 : ℝ) 1 ×ℂ Icc (0 : ℝ) 1)
   exact Metric.isCompact_of_isClosed_isBounded (isClosed_Icc.reProdIm isClosed_Icc)
     (isCompact_Icc.isBounded.reProdIm isCompact_Icc.isBounded)
@@ -223,12 +221,12 @@ def annulusExtension (u : Annulus → Q) (z : ℂ) : Q := by
 
 omit [TopologicalSpace Q] in
 theorem annulusExtension_agrees (u : Annulus → Q) {z : ℂ}
-    (hz : z ∈ annulusRectangle) :
+    (hz : z ∈ unitSquare) :
     annulusExtension u z = u (⟨z.re, hz.1⟩, (z.im : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) := by
   simp only [annulusExtension, dite_eq_left hz.1]
 
 def annulusArea (g : SmoothRiemannianMetric I Q) (u : Annulus → Q) : ℝ :=
-  ∫ z in annulusRectangle, parametricJacobian g (annulusExtension u) annulusRectangle z
+  ∫ z in unitSquare, parametricJacobian g (annulusExtension u) unitSquare z
 
 structure LipschitzAnnulus (g : SmoothRiemannianMetric I Q) where
   map : C(Annulus, Q)
@@ -283,15 +281,15 @@ theorem parametricJacobian_eq_riemannianAreaDensity_of_mem_nhds
 
 
 private theorem ae_annulusRectangle_interior :
-    ∀ᵐ z ∂volume.restrict annulusRectangle, z ∈ interior annulusRectangle := by
-  have hfront : volume (frontier annulusRectangle) = 0 :=
+    ∀ᵐ z ∂volume.restrict unitSquare, z ∈ interior unitSquare := by
+  have hfront : volume (frontier unitSquare) = 0 :=
     annulusRectangle_convex.addHaar_frontier volume
-  have hdiff : volume (annulusRectangle \ interior annulusRectangle) = 0 := by
+  have hdiff : volume (unitSquare \ interior unitSquare) = 0 := by
     refine measure_mono_null ?_ hfront
     intro z hz
     rw [frontier, annulusRectangle_compact.isClosed.closure_eq]
     exact hz
-  have h : ∀ᵐ z ∂volume, z ∉ annulusRectangle \ interior annulusRectangle := by
+  have h : ∀ᵐ z ∂volume, z ∉ unitSquare \ interior unitSquare := by
     rw [ae_iff]
     simpa only [not_not, Set.ofPred_mem_eq] using hdiff
   filter_upwards [ae_restrict_mem annulusRectangle_compact.isClosed.measurableSet,
@@ -300,7 +298,7 @@ private theorem ae_annulusRectangle_interior :
 
 
 private theorem annulusArea_eq_riemannianArea (g : SmoothRiemannianMetric I Q) (u : Annulus → Q) :
-    annulusArea g u = Geometry.riemannianArea g (annulusExtension u) annulusRectangle := by
+    annulusArea g u = Geometry.riemannianArea g (annulusExtension u) unitSquare := by
   rw [annulusArea, Geometry.riemannianArea]
   refine integral_congr_ae ?_
   filter_upwards [ae_annulusRectangle_interior] with z hz
@@ -546,7 +544,7 @@ theorem _root_.DifferentialGeometry.Geometry.exists_diskCompetitor_diskArea_eq_a
     rw [riemannianAreaDensity_pullbackMetricCross_standardModel g Φ.symm (Geometry.cylinderLift H') z]
     refine (Geometry.riemannianAreaDensity_congr g ?_).symm
     filter_upwards [isOpen_interior.mem_nhds hz] with w hw
-    have hwmem : w ∈ annulusRectangle := interior_subset hw
+    have hwmem : w ∈ unitSquare := interior_subset hw
     have hp : proj (w.re, (w.im : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) =
         ((⟨w.re, hwmem.1⟩ : Icc (0 : ℝ) 1), (w.im : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) := by
       simp only [proj, projIcc_of_mem zero_le_one hwmem.1]

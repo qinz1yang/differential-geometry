@@ -80,15 +80,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 private local instance ballLowerMeasurable : MeasurableSpace M := borel M
 private local instance ballLowerBorel : BorelSpace M := ⟨rfl⟩
 
-theorem asymptoticVolumeRatio_lower_of_ball_volume_lower
-    (g : SmoothRiemannianMetric I M) (p : M) (v : ℝ≥0∞)
-    (hvolume : ∀ r : ℝ, 0 < r →
-      v * ENNReal.ofReal (r ^ Module.finrank ℝ E) ≤
-        riemannianVolumeMeasure (I := I) (M := M) g (riemannianBallOf g p r)) :
-    v / DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E) ≤
-      DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (I := I) g p := by
-  exact DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio_lower_of_ball_volume_lower
-    g p v hvolume
 
 end Static
 
@@ -243,7 +234,7 @@ theorem pointed_ball_volume_lower_of_expanding_radii
           ENNReal.ofReal (s ^ Module.finrank ℝ E) := by ac_rfl
       _ ≤ _ := hraw
   have hlimit := pointed_ball_volume_lower_of_eventually C hcanonical hcomplete v hfixed
-  exact ⟨hlimit, asymptoticVolumeRatio_lower_of_ball_volume_lower
+  exact ⟨hlimit, DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio_lower_of_ball_volume_lower
     (I := I) (M := L.M) L.metric L.basepoint v hlimit,
     fun hv => DifferentialGeometry.Geometry.Comparison.Volume.noncompact_of_positive_ball_volume_lower
       (I := I) (M := L.M) L.metric L.basepoint v hv hlimit⟩

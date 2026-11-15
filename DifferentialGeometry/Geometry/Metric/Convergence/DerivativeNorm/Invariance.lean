@@ -70,58 +70,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-def nestedOpen {U V : Opens M} : Opens U :=
-  ⟨Subtype.val ⁻¹' (V : Set M), V.isOpen.preimage continuous_subtype_val⟩
-
-def flatNestedEquiv {U V : Opens M} (hVU : V ≤ U) :
-    V ≃ nestedOpen (M := M) (U := U) (V := V) where
-  toFun x := ⟨⟨x.1, hVU x.2⟩, x.2⟩
-  invFun y := ⟨y.1.1, y.2⟩
-  left_inv _ := rfl
-  right_inv y := by
-    apply Subtype.ext
-    apply Subtype.ext
-    rfl
-
-noncomputable def flatNestedDiffeo {U V : Opens M} (hVU : V ≤ U) :
-    V ≃ₘ⟮I, I⟯ nestedOpen (M := M) (U := U) (V := V) where
-  toEquiv := flatNestedEquiv (M := M) hVU
-  contMDiff_toFun := by
-    intro x
-    exact codRestr_contMDiffAt (fun y => y.2) (contMDiff_inclusion hVU).contMDiffAt
-  contMDiff_invFun := by
-    intro x
-    apply codRestr_contMDiffAt (fun y => y.2)
-    exact ((contMDiff_subtype_val (I := I) (U := U)).comp
-      (contMDiff_subtype_val (I := I)
-        (U := nestedOpen (M := M) (U := U) (V := V)))).contMDiffAt
-
-omit [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M] in
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-theorem flatNested_mfderiv {U V : Opens M} (hVU : V ≤ U) (x : V) :
-    mfderiv I I (flatNestedDiffeo (H := H) (I := I) (M := M) hVU :
-      V → nestedOpen (M := M) (U := U) (V := V)) x =
-      ContinuousLinearMap.id Real E := by
-  let F := flatNestedDiffeo (H := H) (I := I) (M := M) hVU
-  have hF : MDifferentiableAt I I
-      (F : V → nestedOpen (M := M) (U := U) (V := V)) x :=
-    F.contMDiff.contMDiffAt.mdifferentiableAt
-      (by decide : (∞ : WithTop ℕ∞) ≠ 0)
-  have hval : MDifferentiableAt I I
-      (Subtype.val : nestedOpen (M := M) (U := U) (V := V) → U) (F x) :=
-    (contMDiff_subtype_val (I := I)
-      (U := nestedOpen (M := M) (U := U) (V := V))).contMDiffAt.mdifferentiableAt
-      (by decide : (∞ : WithTop ℕ∞) ≠ 0)
-  have hcomp := mfderiv_comp x hval hF
-  change mfderiv I I (Opens.inclusion hVU : V → U) x =
-    (mfderiv I I (Subtype.val : nestedOpen (M := M) (U := U) (V := V) → U) (F x)).comp
-      (mfderiv I I (F : V → nestedOpen (M := M) (U := U) (V := V)) x) at hcomp
-  rw [mfderiv_opens_incl (I := I) hVU x,
-    mfderiv_subtype_val (I := I) (nestedOpen (M := M) (U := U) (V := V)) (F x)] at hcomp
-  ext v
-  have hv := DFunLike.congr_fun hcomp v
-  change v = mfderiv I I (F : V → nestedOpen (M := M) (U := U) (V := V)) x v at hv
-  exact hv.symm
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
     [SigmaCompactSpace M] in

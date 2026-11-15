@@ -17,6 +17,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
 public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantCoordinates
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricDerivative
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
 public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.ZeroExtension
 public import DifferentialGeometry.Analysis.InnerProductSpace.Conormal
 public import DifferentialGeometry.Geometry.Connection.SourceSectionNaturality
@@ -43,9 +44,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-def gramA (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M) (z : ℂ) : ℝ :=
-  g.inner (U z) (diskMapPartial U z 1) (diskMapPartial U z 1)
-
 def gramB (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M) (z : ℂ) : ℝ :=
   g.inner (U z) (diskMapPartial U z 1) (diskMapPartial U z Complex.I)
 
@@ -56,7 +54,7 @@ def immersedSectionDivergence (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) (W : ∀ z, TangentSpace 𝓘(ℝ, E) (U z)) (z : ℂ) : ℝ :=
   (gramC g U z * g.inner (U z)
       (sourceSectionCovariantDerivative g U W z 1) (diskMapPartial U z 1) +
-    gramA g U z * g.inner (U z)
+    diskMapConformalCoefficient g U z * g.inner (U z)
       (sourceSectionCovariantDerivative g U W z Complex.I) (diskMapPartial U z Complex.I) -
     gramB g U z * (g.inner (U z)
       (sourceSectionCovariantDerivative g U W z 1) (diskMapPartial U z Complex.I) +
@@ -72,7 +70,7 @@ def fluxOne (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
 
 def fluxI (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) (W : ∀ z, TangentSpace 𝓘(ℝ, E) (U z)) (z : ℂ) : ℝ :=
-  gramA g U z / riemannianAreaDensity g U z *
+  diskMapConformalCoefficient g U z / riemannianAreaDensity g U z *
       g.inner (U z) (W z) (diskMapPartial U z Complex.I) -
     gramB g U z / riemannianAreaDensity g U z *
       g.inner (U z) (W z) (diskMapPartial U z 1)
@@ -81,7 +79,7 @@ omit [FiniteDimensional ℝ E] in
 private theorem smooth_gram (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {U : ℂ → M} {s : Set ℂ} (hs : IsOpen s)
     (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s) :
-    ContDiffOn ℝ ∞ (gramA g U) s ∧ ContDiffOn ℝ ∞ (gramB g U) s ∧
+    ContDiffOn ℝ ∞ (diskMapConformalCoefficient g U) s ∧ ContDiffOn ℝ ∞ (gramB g U) s ∧
       ContDiffOn ℝ ∞ (gramC g U) s := by
   have hp := contMDiffOn_source_partial hs hU (m := ∞) (by simp)
   exact ⟨contDiffOn_sourceSectionPairing g hU (hp 1) (hp 1),
@@ -178,13 +176,13 @@ def correctionOne (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M) (z
     fderiv ℝ (fun q => gramB g U q / riemannianAreaDensity g U q) z Complex.I
 
 def correctionI (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M) (z : ℂ) : ℝ :=
-  fderiv ℝ (fun q => gramA g U q / riemannianAreaDensity g U q) z Complex.I -
+  fderiv ℝ (fun q => diskMapConformalCoefficient g U q / riemannianAreaDensity g U q) z Complex.I -
     fderiv ℝ (fun q => gramB g U q / riemannianAreaDensity g U q) z 1
 
 def meanDensity (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M) (z : ℂ) :
     TangentSpace 𝓘(ℝ, E) (U z) :=
   (gramC g U z / riemannianAreaDensity g U z) • diskMapCovariantPartial g U z 1 1 +
-    (gramA g U z / riemannianAreaDensity g U z) •
+    (diskMapConformalCoefficient g U z / riemannianAreaDensity g U z) •
       diskMapCovariantPartial g U z Complex.I Complex.I -
     (2 * gramB g U z / riemannianAreaDensity g U z) •
       diskMapCovariantPartial g U z 1 Complex.I +
@@ -216,8 +214,8 @@ private theorem directional_density (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {z : ℂ} (hz : z ∈ s)
     (hi : Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z)) (v : ℂ) :
     fderiv ℝ (riemannianAreaDensity g U) z v =
-      (gramC g U z * fderiv ℝ (gramA g U) z v +
-        gramA g U z * fderiv ℝ (gramC g U) z v -
+      (gramC g U z * fderiv ℝ (diskMapConformalCoefficient g U) z v +
+        diskMapConformalCoefficient g U z * fderiv ℝ (gramC g U) z v -
         2 * gramB g U z * fderiv ℝ (gramB g U) z v) /
           (2 * riemannianAreaDensity g U z) := by
   obtain ⟨hA, hB, hC⟩ := smooth_gram g hs hU
@@ -232,8 +230,8 @@ private theorem directional_density (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   simp only [_root_.smul_apply, _root_.add_apply,
     _root_.sub_apply, smul_eq_mul, nsmul_eq_mul, Nat.cast_ofNat, Nat.reduceSub, pow_one]
   change (1 / (2 * riemannianAreaDensity g U z)) *
-    (gramA g U z * fderiv ℝ (gramC g U) z v +
-      gramC g U z * fderiv ℝ (gramA g U) z v -
+    (diskMapConformalCoefficient g U z * fderiv ℝ (gramC g U) z v +
+      gramC g U z * fderiv ℝ (diskMapConformalCoefficient g U) z v -
       (2 * gramB g U z) * fderiv ℝ (gramB g U) z v) = _
   ring
 
@@ -285,7 +283,7 @@ private theorem meanDensity_normal
     (hi : ∀ z ∈ s, Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z))
     {z : ℂ} (hz : z ∈ s) :
     ∀ v : ℂ, g.inner (U z) (meanDensity g U z) (diskMapPartial U z v) = 0 := by
-  let A := gramA g U z
+  let A := diskMapConformalCoefficient g U z
   let B := gramB g U z
   let C := gramC g U z
   let J := riemannianAreaDensity g U z
@@ -306,13 +304,13 @@ private theorem meanDensity_normal
   have dC := ((hC z hz).contDiffAt (hs.mem_nhds hz)).differentiableAt (by simp)
   have dJ := ((hJsmooth z hz).contDiffAt (hs.mem_nhds hz)).differentiableAt (by simp)
   have hsym := diskMapCovariantPartial_symm g hs hU hz Complex.I 1
-  have hAx : fderiv ℝ (gramA g U) z 1 = 2 * X := by
+  have hAx : fderiv ℝ (diskMapConformalCoefficient g U) z 1 = 2 * X := by
     change fderiv ℝ (fun q => g.inner (U q)
       (diskMapPartial U q 1) (diskMapPartial U q 1)) z _ = _
     rw [fderiv_diskMapMetricPairing g hs hU hz, g.symm (U z) (P 1)]
     change X + X = 2 * X
     exact (two_mul X).symm
-  have hAy : fderiv ℝ (gramA g U) z Complex.I = 2 * Z := by
+  have hAy : fderiv ℝ (diskMapConformalCoefficient g U) z Complex.I = 2 * Z := by
     change fderiv ℝ (fun q => g.inner (U q)
       (diskMapPartial U q 1) (diskMapPartial U q 1)) z _ = _
     rw [fderiv_diskMapMetricPairing g hs hU hz, hsym,
@@ -416,8 +414,8 @@ def inducedMeanTrace (N : TopologicalSpace.Opens ℂ)
     TangentSpace 𝓘(ℝ, E) (U z) :=
   let gN := g.pullback (fun q : N => U q) hU hi
   let II := secondFundamentalFormAmbientAt gN g (fun q : N => U q) z
-  (gramA g U z * gramC g U z - gramB g U z ^ 2)⁻¹ •
-    (gramC g U z • II (1 : ℂ) (1 : ℂ) + gramA g U z • II Complex.I Complex.I -
+  (diskMapConformalCoefficient g U z * gramC g U z - gramB g U z ^ 2)⁻¹ •
+    (gramC g U z • II (1 : ℂ) (1 : ℂ) + diskMapConformalCoefficient g U z • II Complex.I Complex.I -
       (2 * gramB g U z) • II (1 : ℂ) Complex.I)
 
 private theorem meanDensity_eq_zero_of_inducedMeanTrace_eq_zero
@@ -441,9 +439,9 @@ private theorem meanDensity_eq_zero_of_inducedMeanTrace_eq_zero
     exact (congrArg (fun L : ℂ →L[ℝ] E => Function.Injective L) hdf).mp (hi ⟨q, hq⟩)
   have hJ : 0 < riemannianAreaDensity g U z :=
     riemannianAreaDensity_pos_of_injective_mfderiv g (hion z z.property)
-  have hdet : gramA g U z * gramC g U z - gramB g U z ^ 2 ≠ 0 :=
+  have hdet : diskMapConformalCoefficient g U z * gramC g U z - gramB g U z ^ 2 ≠ 0 :=
     ne_of_gt (Real.sqrt_pos.mp hJ)
-  have hS : gramC g U z • II (1 : ℂ) (1 : ℂ) + gramA g U z • II Complex.I Complex.I -
+  have hS : gramC g U z • II (1 : ℂ) (1 : ℂ) + diskMapConformalCoefficient g U z • II Complex.I Complex.I -
       (2 * gramB g U z) • II (1 : ℂ) Complex.I = 0 := by
     exact (smul_eq_zero.mp hmean).resolve_left (inv_ne_zero hdet)
   have hnormal := meanDensity_normal g N.isOpen hUon hion z.property
@@ -457,12 +455,12 @@ private theorem meanDensity_eq_zero_of_inducedMeanTrace_eq_zero
       (diskMapCovariantPartial g U z Complex.I Complex.I)
       (diskMapCovariantPartial g U z 1 Complex.I)
       (diskMapPartial U z 1) (diskMapPartial U z Complex.I)
-      (gramA g U z) (gramB g U z) (gramC g U z) (riemannianAreaDensity g U z)
+      (diskMapConformalCoefficient g U z) (gramB g U z) (gramC g U z) (riemannianAreaDensity g U z)
       (correctionOne g U z) (correctionI g U z) (hnormal 1) (hnormal Complex.I)
     change g.inner (U z) (meanDensity g U z) (meanDensity g U z) = _ at htrace
     rw [htrace, ← hpair 1 1, ← hpair Complex.I Complex.I, ← hpair 1 Complex.I]
     change (gramC g U z * g.inner (U z) (meanDensity g U z) (II (1 : ℂ) (1 : ℂ)) +
-      gramA g U z * g.inner (U z) (meanDensity g U z) (II Complex.I Complex.I) -
+      diskMapConformalCoefficient g U z * g.inner (U z) (meanDensity g U z) (II Complex.I Complex.I) -
       2 * gramB g U z * g.inner (U z) (meanDensity g U z) (II (1 : ℂ) Complex.I)) /
         riemannianAreaDensity g U z = 0
     rw [hSinner, zero_div]
@@ -888,7 +886,7 @@ theorem contDiffOn_stressWithin_of_smooth_interior
         (mem_interior_iff_mem_nhds.mp (hNS hq)))
   simp only [stressWithin, gramWithin, densityWithin, hw,
     DifferentialGeometry.Geometry.ImmersedDiskDivergence.fluxOne, DifferentialGeometry.Geometry.ImmersedDiskDivergence.fluxI,
-    DifferentialGeometry.Geometry.ImmersedDiskDivergence.gramA, DifferentialGeometry.Geometry.ImmersedDiskDivergence.gramB,
+    DifferentialGeometry.Geometry.diskMapConformalCoefficient, DifferentialGeometry.Geometry.ImmersedDiskDivergence.gramB,
     DifferentialGeometry.Geometry.ImmersedDiskDivergence.gramC, riemannianAreaDensity, diskMapPartial]
 
 theorem complexDivergence_eq_ambientDivergenceWithin_of_mean_zero
@@ -920,7 +918,7 @@ theorem complexDivergence_eq_ambientDivergenceWithin_of_mean_zero
     filter_upwards [N.isOpen.mem_nhds z.property] with q hq
     simp only [stressWithin, gramWithin, densityWithin, hw q hq,
       DifferentialGeometry.Geometry.ImmersedDiskDivergence.fluxOne, DifferentialGeometry.Geometry.ImmersedDiskDivergence.fluxI,
-      DifferentialGeometry.Geometry.ImmersedDiskDivergence.gramA, DifferentialGeometry.Geometry.ImmersedDiskDivergence.gramB,
+      DifferentialGeometry.Geometry.diskMapConformalCoefficient, DifferentialGeometry.Geometry.ImmersedDiskDivergence.gramB,
       DifferentialGeometry.Geometry.ImmersedDiskDivergence.gramC, riemannianAreaDensity, diskMapPartial]
   have hdiv := DifferentialGeometry.Geometry.ImmersedDiskDivergence.complexDivergence_flux_eq_immersedSectionDivergence_of_mean_zero
     N g U hU hi hW z hmean
@@ -935,7 +933,7 @@ theorem complexDivergence_eq_ambientDivergenceWithin_of_mean_zero
   simp only [DifferentialGeometry.Geometry.ImmersedDiskDivergence.immersedSectionDivergence,
     ambientDivergenceWithin, gramWithin, densityWithin, ambientPartialWithin, hw z z.property,
     sourceSectionCovariantDerivative_ambient g hzU Y hY,
-    DifferentialGeometry.Geometry.ImmersedDiskDivergence.gramA, DifferentialGeometry.Geometry.ImmersedDiskDivergence.gramB,
+    DifferentialGeometry.Geometry.diskMapConformalCoefficient, DifferentialGeometry.Geometry.ImmersedDiskDivergence.gramB,
     DifferentialGeometry.Geometry.ImmersedDiskDivergence.gramC, riemannianAreaDensity, diskMapPartial]
 
 end DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within

@@ -16,6 +16,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 open Bundle Tensor0SBundle
+open DifferentialGeometry.Tensor.LinearAlgebra
 open DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff BigOperators
 
@@ -25,13 +26,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M] [SigmaCompactSpace M] [T2Space M]
-
-def bivectorIndex3 (i : Fin 3) : Fin 3 × Fin 3 :=
-  if i = 0 then (0, 1) else if i = 1 then (0, 2) else (1, 2)
-
-private theorem bivectorIndex3_eq (i : Fin 3) :
-    bivectorIndex3 i =
-      DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i := rfl
 
 noncomputable def curvatureOperatorMatrixAt
     (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x))

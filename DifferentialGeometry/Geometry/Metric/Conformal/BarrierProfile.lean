@@ -26,33 +26,31 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Metric.BarrierProfile
 
-def cutoff (a r : ℝ) : ℝ := 1 - Real.smoothTransition (2 * r / a - 1)
+def logWeight (a r : ℝ) : ℝ := -Real.log (smoothCutoff a r)
 
-def logWeight (a r : ℝ) : ℝ := -Real.log (cutoff a r)
+def barrier (a r : ℝ) : ℝ := ∫ s in (0 : ℝ)..r, (smoothCutoff a s)⁻¹ ^ 2
 
-def barrier (a r : ℝ) : ℝ := ∫ s in (0 : ℝ)..r, (cutoff a s)⁻¹ ^ 2
-
-theorem cutoff_smooth (a : ℝ) : ContDiff ℝ ∞ (cutoff a) := by
-  unfold cutoff
+theorem cutoff_smooth (a : ℝ) : ContDiff ℝ ∞ (smoothCutoff a) := by
+  unfold smoothCutoff
   fun_prop
 
 theorem cutoff_eq_one {a : ℝ} (ha : 0 < a) {r : ℝ} (hr : r ≤ a / 2) :
-    cutoff a r = 1 := by
-  unfold cutoff
+    smoothCutoff a r = 1 := by
+  unfold smoothCutoff
   rw [Real.smoothTransition.zero_of_nonpos]
   · ring
   · have hh : 2 * r / a ≤ 1 := (div_le_iff₀ ha).2 (by linarith)
     linarith
 
 theorem cutoff_pos_iff {a : ℝ} (ha : 0 < a) (r : ℝ) :
-    0 < cutoff a r ↔ r < a := by
+    0 < smoothCutoff a r ↔ r < a := by
   constructor
   · intro h
     by_contra hn
     have hh : 1 ≤ 2 * r / a - 1 := by
       have hh : 2 ≤ 2 * r / a := (le_div_iff₀ ha).2 (by linarith)
       linarith
-    simp only [cutoff, Real.smoothTransition.one_of_one_le hh, sub_self] at h
+    simp only [smoothCutoff, Real.smoothTransition.one_of_one_le hh, sub_self] at h
     exact lt_irrefl _ h
   · intro hr
     have hh : 2 * r / a - 1 < 1 := by
@@ -60,7 +58,7 @@ theorem cutoff_pos_iff {a : ℝ} (ha : 0 < a) (r : ℝ) :
       linarith
     exact sub_pos.mpr (Real.smoothTransition.lt_one_of_lt_one hh)
 
-theorem cutoff_antitone {a : ℝ} (ha : 0 < a) : Antitone (cutoff a) := by
+theorem cutoff_antitone {a : ℝ} (ha : 0 < a) : Antitone (smoothCutoff a) := by
   intro r s hrs
   have hh : 2 * r / a - 1 ≤ 2 * s / a - 1 := by
     gcongr
@@ -71,7 +69,7 @@ theorem logWeight_smoothOn {a : ℝ} (ha : 0 < a) :
   ((cutoff_smooth a).contDiffOn.log (fun r hr => ((cutoff_pos_iff ha r).2 hr).ne')).neg
 
 private theorem inverse_square_smoothOn {a : ℝ} (ha : 0 < a) :
-    ContDiffOn ℝ ∞ (fun r => (cutoff a r)⁻¹ ^ 2) (Iio a) :=
+    ContDiffOn ℝ ∞ (fun r => (smoothCutoff a r)⁻¹ ^ 2) (Iio a) :=
   ((cutoff_smooth a).contDiffOn.inv (fun r hr => ((cutoff_pos_iff ha r).2 hr).ne')).pow 2
 
 private theorem interval_subset {a r : ℝ} (ha : 0 < a) (hr : r < a) :
@@ -82,7 +80,7 @@ private theorem interval_subset {a r : ℝ} (ha : 0 < a) (hr : r < a) :
   · exact hs.2.trans_lt ha
 
 theorem barrier_hasDerivAt {a : ℝ} (ha : 0 < a) {r : ℝ} (hr : r < a) :
-    HasDerivAt (barrier a) ((cutoff a r)⁻¹ ^ 2) r := by
+    HasDerivAt (barrier a) ((smoothCutoff a r)⁻¹ ^ 2) r := by
   have hc := (inverse_square_smoothOn ha).continuousOn
   exact intervalIntegral.integral_hasDerivAt_right
     (hc.mono (interval_subset ha hr)).intervalIntegrable
@@ -90,7 +88,7 @@ theorem barrier_hasDerivAt {a : ℝ} (ha : 0 < a) {r : ℝ} (hr : r < a) :
     ((hc r hr).continuousAt (isOpen_Iio.mem_nhds hr))
 
 theorem deriv_barrier {a : ℝ} (ha : 0 < a) {r : ℝ} (hr : r < a) :
-    deriv (barrier a) r = (cutoff a r)⁻¹ ^ 2 :=
+    deriv (barrier a) r = (smoothCutoff a r)⁻¹ ^ 2 :=
   (barrier_hasDerivAt ha hr).deriv
 
 theorem barrier_smoothOn {a : ℝ} (ha : 0 < a) :
@@ -105,10 +103,10 @@ theorem deriv_barrier_pos {a : ℝ} (ha : 0 < a) {r : ℝ} (hr : r < a) :
   exact sq_pos_of_pos (inv_pos.mpr ((cutoff_pos_iff ha r).2 hr))
 
 private theorem logWeight_hasDerivAt {a : ℝ} (ha : 0 < a) {r : ℝ} (hr : r < a) :
-    HasDerivAt (logWeight a) (-deriv (cutoff a) r / cutoff a r) r := by
+    HasDerivAt (logWeight a) (-deriv (smoothCutoff a) r / smoothCutoff a r) r := by
   have hh := (((cutoff_smooth a).differentiable (by simp) r).hasDerivAt.log
     ((cutoff_pos_iff ha r).2 hr).ne').neg
-  exact hh.congr_deriv (neg_div (cutoff a r) (deriv (cutoff a) r)).symm
+  exact hh.congr_deriv (neg_div (smoothCutoff a r) (deriv (smoothCutoff a) r)).symm
 
 theorem deriv_logWeight_nonneg {a : ℝ} (ha : 0 < a) {r : ℝ} (hr : r < a) :
     0 ≤ deriv (logWeight a) r := by
@@ -119,14 +117,14 @@ theorem deriv_logWeight_nonneg {a : ℝ} (ha : 0 < a) {r : ℝ} (hr : r < a) :
 theorem second_deriv_barrier {a : ℝ} (ha : 0 < a) {r : ℝ} (hr : r < a) :
     deriv (deriv (barrier a)) r =
       2 * deriv (logWeight a) r * deriv (barrier a) r := by
-  have heq : deriv (barrier a) =ᶠ[𝓝 r] (fun s => (cutoff a s)⁻¹ ^ 2) := by
+  have heq : deriv (barrier a) =ᶠ[𝓝 r] (fun s => (smoothCutoff a s)⁻¹ ^ 2) := by
     filter_upwards [isOpen_Iio.mem_nhds hr] with s hs
     exact deriv_barrier ha hs
-  have hn : cutoff a r ≠ 0 := ((cutoff_pos_iff ha r).2 hr).ne'
+  have hn : smoothCutoff a r ≠ 0 := ((cutoff_pos_iff ha r).2 hr).ne'
   have hd := ((((cutoff_smooth a).differentiable (by simp) r).hasDerivAt.inv hn).pow 2).deriv
-  change deriv (fun s : ℝ => (cutoff a s)⁻¹ ^ 2) r =
-    (2 : ℝ) * (cutoff a r)⁻¹ ^ (2 - 1) *
-      (-deriv (cutoff a) r / cutoff a r ^ 2) at hd
+  change deriv (fun s : ℝ => (smoothCutoff a s)⁻¹ ^ 2) r =
+    (2 : ℝ) * (smoothCutoff a r)⁻¹ ^ (2 - 1) *
+      (-deriv (smoothCutoff a) r / smoothCutoff a r ^ 2) at hd
   rw [heq.deriv_eq, hd, (logWeight_hasDerivAt ha hr).deriv, deriv_barrier ha hr]
   simp only [Nat.reduceSub, pow_one, div_eq_mul_inv, inv_pow]
   ring
@@ -135,14 +133,14 @@ theorem barrier_eq_self {a : ℝ} (ha : 0 < a) {r : ℝ} (hr : r ≤ a / 2) :
     barrier a r = r := by
   unfold barrier
   calc
-    (∫ s in (0 : ℝ)..r, (cutoff a s)⁻¹ ^ 2) = ∫ _s in (0 : ℝ)..r, (1 : ℝ) := by
+    (∫ s in (0 : ℝ)..r, (smoothCutoff a s)⁻¹ ^ 2) = ∫ _s in (0 : ℝ)..r, (1 : ℝ) := by
       apply intervalIntegral.integral_congr
       intro s hs
       have hs' : s ≤ a / 2 := by
         rcases mem_uIcc.mp hs with hs | hs
         · exact hs.2.trans hr
         · exact hs.2.trans (by positivity)
-      change (cutoff a s)⁻¹ ^ 2 = 1
+      change (smoothCutoff a s)⁻¹ ^ 2 = 1
       rw [cutoff_eq_one ha hs', inv_one, one_pow]
     _ = r := by simp
 
@@ -208,8 +206,8 @@ theorem profileMetric_inner
     (ρ : M → ℝ) (hρ : ContMDiff I 𝓘(ℝ) ∞ ρ) (hρa : ∀ x, ρ x < a)
     (x : M) (v w : TangentSpace I x) :
     (profileMetric g a ha ρ hρ hρa).inner x v w =
-      (cutoff a (ρ x))⁻¹ ^ 2 * g.inner x v w := by
-  change Real.exp (2 * -Real.log (cutoff a (ρ x))) * g.inner x v w = _
+      (smoothCutoff a (ρ x))⁻¹ ^ 2 * g.inner x v w := by
+  change Real.exp (2 * -Real.log (smoothCutoff a (ρ x))) * g.inner x v w = _
   simp only [two_mul, Real.exp_add, Real.exp_neg,
     Real.exp_log ((cutoff_pos_iff ha (ρ x)).2 (hρa x)), pow_two]
 
@@ -225,7 +223,7 @@ theorem hess_profileMetric_barrier
     (ρ : M → ℝ) (hρ : ContMDiff I 𝓘(ℝ) ∞ ρ) (hρa : ∀ x, ρ x < a)
     (x : M) (v : TangentSpace I x) :
     hessFun (profileMetric g a ha ρ hρ hρa) (fun y => barrier a (ρ y)) x v v =
-      (cutoff a (ρ x))⁻¹ ^ 2 *
+      (smoothCutoff a (ρ x))⁻¹ ^ 2 *
         (hessFun g ρ x v v + deriv (logWeight a) (ρ x) *
           g.inner x (gradFun g ρ x) (gradFun g ρ x) * g.inner x v v) := by
   have hF : ContMDiff I 𝓘(ℝ) ∞ (fun y => logWeight a (ρ y)) :=

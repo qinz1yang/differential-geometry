@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Solution
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Global.InteriorInterval
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.BoundedC0Semigroup
 public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.Basic
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Linear
@@ -38,26 +39,22 @@ variable
 
 namespace CutoffExtension
 
-noncomputable def cutoffEta (a b δ : ℝ) (s : ℝ) : ℝ :=
-  Real.smoothTransition ((s - (a - 2 * δ)) / δ) *
-    Real.smoothTransition (((b + 2 * δ) - s) / δ)
-
-theorem cutoffEta_contDiff (a b δ : ℝ) : ContDiff ℝ ∞ (cutoffEta a b δ) := by
-  unfold cutoffEta
+theorem cutoffEta_contDiff (a b δ : ℝ) : ContDiff ℝ ∞ (timeWindowBump a b δ) := by
+  unfold timeWindowBump
   exact (Real.smoothTransition.contDiff.comp (by fun_prop)).mul
     (Real.smoothTransition.contDiff.comp (by fun_prop))
 
 theorem cutoffEta_eq_one (a b δ s : ℝ) (hδ : 0 < δ) (hs : s ∈ Set.Ioo (a - δ) (b + δ)) :
-    cutoffEta a b δ s = 1 := by
+    timeWindowBump a b δ s = 1 := by
   obtain ⟨hs1, hs2⟩ := hs
-  unfold cutoffEta
+  unfold timeWindowBump
   rw [Real.smoothTransition.one_of_one_le, Real.smoothTransition.one_of_one_le, mul_one]
   · rw [le_div_iff₀ hδ]; linarith
   · rw [le_div_iff₀ hδ]; linarith
 
 theorem cutoffEta_mem_Icc_of_ne_zero (a b δ s : ℝ) (hδ : 0 < δ)
-    (hs : cutoffEta a b δ s ≠ 0) : s ∈ Set.Icc (a - 2 * δ) (b + 2 * δ) := by
-  unfold cutoffEta at hs
+    (hs : timeWindowBump a b δ s ≠ 0) : s ∈ Set.Icc (a - 2 * δ) (b + 2 * δ) := by
+  unfold timeWindowBump at hs
   refine ⟨?_, ?_⟩
   · by_contra h
     have hlt : s < a - 2 * δ := lt_of_not_ge h
@@ -76,7 +73,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
   [BoundarylessManifold I M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 omit [IsManifold I ∞ M] in
 theorem cutoffEta_section_contMDiff (a b δ : ℝ) :
-    ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => cutoffEta a b δ q.1) :=
+    ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => timeWindowBump a b δ q.1) :=
   (cutoffEta_contDiff a b δ).contMDiff.comp contMDiff_fst
 
 end CutoffExtension

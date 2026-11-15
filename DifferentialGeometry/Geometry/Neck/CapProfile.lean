@@ -6,17 +6,17 @@ public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothRamp
+public import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 @[expose] public section
 
 open Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped ContDiff
 
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
-noncomputable def transitionStart : ℝ := Real.pi / Real.sqrt 2 - 1 / 2
-
-noncomputable def transitionEnd : ℝ := transitionStart + 1
+noncomputable def transitionEnd : ℝ := standardCapA0 + 1
 
 noncomputable def angle (r : ℝ) : ℝ :=
   (1 / Real.sqrt 2) * ∫ t in (0 : ℝ)..r, Real.smoothTransition (transitionEnd - t)
@@ -24,24 +24,24 @@ noncomputable def angle (r : ℝ) : ℝ :=
 noncomputable def warpingFunction (r : ℝ) : ℝ :=
   Real.sqrt 2 * Real.sin (angle r)
 
-theorem transitionStart_pos : 0 < transitionStart := by
+theorem transitionStart_pos : 0 < standardCapA0 := by
   have hs : 0 < Real.sqrt 2 := by positivity
   have hs2 : Real.sqrt 2 ≤ 2 := (Real.sqrt_le_iff).mpr ⟨by norm_num, by norm_num⟩
-  unfold transitionStart
+  unfold standardCapA0
   rw [sub_pos, lt_div_iff₀ hs]
   linarith [Real.two_le_pi]
 
-theorem transitionStart_lt_transitionEnd : transitionStart < transitionEnd := by
+theorem transitionStart_lt_transitionEnd : standardCapA0 < transitionEnd := by
   simp [transitionEnd]
 
 theorem transitionEnd_pos : 0 < transitionEnd :=
   transitionStart_pos.trans transitionStart_lt_transitionEnd
 
-private theorem transitionEnd_sub_transitionStart : transitionEnd - transitionStart = 1 := by
+private theorem transitionEnd_sub_transitionStart : transitionEnd - standardCapA0 = 1 := by
   simp [transitionEnd]
 
 private theorem angle_eq_ramp :
-    angle = DifferentialGeometry.Analysis.smoothTransitionRamp transitionStart transitionEnd
+    angle = DifferentialGeometry.Analysis.smoothTransitionRamp standardCapA0 transitionEnd
       (1 / Real.sqrt 2) := by
   funext r
   simp [angle, DifferentialGeometry.Analysis.smoothTransitionRamp,
@@ -56,7 +56,7 @@ theorem hasDerivAt_angle (r : ℝ) :
   rw [angle_eq_ramp]
   simpa [transitionEnd_sub_transitionStart] using
     (DifferentialGeometry.Analysis.hasDerivAt_smoothTransitionRamp
-      (a := transitionStart) (b := transitionEnd) (c := 1 / Real.sqrt 2)
+      (a := standardCapA0) (b := transitionEnd) (c := 1 / Real.sqrt 2)
       transitionStart_lt_transitionEnd (r := r))
 
 theorem deriv_angle (r : ℝ) :
@@ -68,7 +68,7 @@ theorem contDiff_angle : ContDiff ℝ ∞ angle := by
   exact DifferentialGeometry.Analysis.contDiff_smoothTransitionRamp
     transitionStart_lt_transitionEnd
 
-theorem angle_eq_div_sqrt_two {r : ℝ} (hr : r ≤ transitionStart) :
+theorem angle_eq_div_sqrt_two {r : ℝ} (hr : r ≤ standardCapA0) :
     angle r = r / Real.sqrt 2 := by
   rw [angle_eq_ramp,
     DifferentialGeometry.Analysis.smoothTransitionRamp_of_le_left transitionStart_pos
@@ -78,13 +78,13 @@ theorem angle_eq_div_sqrt_two {r : ℝ} (hr : r ≤ transitionStart) :
 @[simp] theorem angle_zero : angle 0 = 0 := by simp [angle]
 
 private theorem angle_right_value :
-    (1 / Real.sqrt 2) * (transitionStart + transitionEnd) / 2 = Real.pi / 2 := by
+    (1 / Real.sqrt 2) * (standardCapA0 + transitionEnd) / 2 = Real.pi / 2 := by
   have hs : Real.sqrt 2 ≠ 0 := by positivity
-  have hts : transitionStart = Real.pi / Real.sqrt 2 - 1 / 2 := rfl
+  have hts : standardCapA0 = Real.pi / Real.sqrt 2 - 1 / 2 := rfl
   have hte : transitionEnd = Real.pi / Real.sqrt 2 + 1 / 2 := by
-    rw [show transitionEnd = transitionStart + 1 from rfl, hts]
+    rw [show transitionEnd = standardCapA0 + 1 from rfl, hts]
     ring
-  have hsum : transitionStart + transitionEnd = 2 * Real.pi / Real.sqrt 2 := by
+  have hsum : standardCapA0 + transitionEnd = 2 * Real.pi / Real.sqrt 2 := by
     rw [hts, hte]
     field_simp
     ring
@@ -136,10 +136,10 @@ theorem angle_le_pi_div_two (r : ℝ) : angle r ≤ Real.pi / 2 := by
   · exact (angle_eq_pi_div_two hr).le
 
 theorem angle_pos {r : ℝ} (hr : 0 < r) : 0 < angle r := by
-  rcases le_total r transitionStart with h | h
+  rcases le_total r standardCapA0 with h | h
   · rw [angle_eq_div_sqrt_two h]
     positivity
-  · have ha : 0 < angle transitionStart := by
+  · have ha : 0 < angle standardCapA0 := by
       rw [angle_eq_div_sqrt_two le_rfl]
       exact div_pos transitionStart_pos (by positivity)
     exact ha.trans_le (monotone_angle h)
@@ -162,7 +162,7 @@ theorem contDiff_warpingFunction : ContDiff ℝ ∞ warpingFunction :=
 @[simp] theorem warpingFunction_zero : warpingFunction 0 = 0 := by
   simp [warpingFunction]
 
-theorem warpingFunction_eq_sqrt_two_mul_sin {r : ℝ} (hr : r ≤ transitionStart) :
+theorem warpingFunction_eq_sqrt_two_mul_sin {r : ℝ} (hr : r ≤ standardCapA0) :
     warpingFunction r = Real.sqrt 2 * Real.sin (r / Real.sqrt 2) := by
   rw [warpingFunction, angle_eq_div_sqrt_two hr]
 

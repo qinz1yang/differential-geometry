@@ -3,6 +3,7 @@ module
 public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Analysis.Estimates.UniformScaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CollapseDegreeFrontierReduction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalRegionConvexity
 
 @[expose] public section
 
@@ -59,28 +60,25 @@ theorem riemannianEDistOf_eq_top_of_isEmpty_path (g : SmoothRiemannianMetric I M
   rw [edistOf_iInf]
   exact le_antisymm le_top (le_iInf fun γ => (h.false γ).elim)
 
-def puncturedLineOpen : TopologicalSpace.Opens ℝ :=
-  ⟨{x : ℝ | x ≠ 0}, isOpen_compl_singleton⟩
-
-def puncturedLineNeg : ↥puncturedLineOpen :=
+def puncturedLineNeg : ↥puncturedRealLineOpen :=
   ⟨-1, by exact (by norm_num : (-1 : ℝ) ≠ 0)⟩
 
-def puncturedLinePos : ↥puncturedLineOpen :=
+def puncturedLinePos : ↥puncturedRealLineOpen :=
   ⟨1, by exact (by norm_num : (1 : ℝ) ≠ 0)⟩
 
 theorem puncturedLineOpen_isEmpty_path :
     IsEmpty (Path puncturedLineNeg puncturedLinePos) := by
   refine ⟨?_⟩
   rintro γ
-  have hcont : Continuous fun t : unitInterval => ((γ t : ↥puncturedLineOpen) : ℝ) :=
+  have hcont : Continuous fun t : unitInterval => ((γ t : ↥puncturedRealLineOpen) : ℝ) :=
     continuous_subtype_val.comp γ.continuous
-  have h0 : ((γ (0 : unitInterval) : ↥puncturedLineOpen) : ℝ) = -1 := by
+  have h0 : ((γ (0 : unitInterval) : ↥puncturedRealLineOpen) : ℝ) = -1 := by
     rw [γ.source, puncturedLineNeg]
-  have h1 : ((γ (1 : unitInterval) : ↥puncturedLineOpen) : ℝ) = 1 := by
+  have h1 : ((γ (1 : unitInterval) : ↥puncturedRealLineOpen) : ℝ) = 1 := by
     rw [γ.target, puncturedLinePos]
   have hmem : (0 : ℝ) ∈ Icc
-      (((fun t : unitInterval => ((γ t : ↥puncturedLineOpen) : ℝ)) (0 : unitInterval)))
-      (((fun t : unitInterval => ((γ t : ↥puncturedLineOpen) : ℝ)) 1)) := by
+      (((fun t : unitInterval => ((γ t : ↥puncturedRealLineOpen) : ℝ)) (0 : unitInterval)))
+      (((fun t : unitInterval => ((γ t : ↥puncturedRealLineOpen) : ℝ)) 1)) := by
     simp only [h0, h1]
     norm_num
   obtain ⟨c, -, hcv⟩ := intermediate_value_Icc (show (0 : unitInterval) ≤ 1 from zero_le_one)
@@ -88,11 +86,11 @@ theorem puncturedLineOpen_isEmpty_path :
   exact (γ c).2 hcv
 
 theorem not_riemannianEDistOf_restrictOpen_le_puncturedLine :
-    ¬ (riemannianEDistOf ((standardEuclideanMetric ℝ).restrictOpen puncturedLineOpen)
+    ¬ (riemannianEDistOf ((standardEuclideanMetric ℝ).restrictOpen puncturedRealLineOpen)
         puncturedLineNeg puncturedLinePos ≤
       riemannianEDistOf (standardEuclideanMetric ℝ) (-1) 1) := by
   intro hbad
-  have htop : riemannianEDistOf ((standardEuclideanMetric ℝ).restrictOpen puncturedLineOpen)
+  have htop : riemannianEDistOf ((standardEuclideanMetric ℝ).restrictOpen puncturedRealLineOpen)
       puncturedLineNeg puncturedLinePos = ⊤ :=
     riemannianEDistOf_eq_top_of_isEmpty_path _ puncturedLineOpen_isEmpty_path
   have hbase : riemannianEDistOf (standardEuclideanMetric ℝ) (-1 : ℝ) 1 =

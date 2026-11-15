@@ -71,37 +71,11 @@ theorem bilinear_bound : ∃ K : ℝ, 0 ≤ K ∧ ∀ (Φ : E →ₗ[ℝ] E →�
     ∀ ξ : E, |Φ ξ ξ| ≤ δ * K ^ 2 * ‖ξ‖ ^ 2 := by
   exact bilinearForm_bound
 
-def chartMetricDiff (H H' : SmoothRiemannianMetric 𝓘(ℝ, E) M) (e : OpenPartialHomeomorph M E)
-    (y : E) : E →ₗ[ℝ] E →ₗ[ℝ] ℝ :=
-  LinearMap.mk₂ ℝ (fun ξ η : E => H.inner (e.symm y) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ)
-      (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y η) -
-    H'.inner (e.symm y) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ)
-      (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y η))
-    (fun m₁ m₂ η => by
-      have hD := (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y).map_add m₁ m₂
-      erw [hD]
-      simp only [map_add, add_apply]
-      ring)
-    (fun c m η => by
-      have hD := (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y).map_smul c m
-      erw [hD]
-      simp only [map_smul, smul_apply, smul_eq_mul]
-      ring)
-    (fun m η₁ η₂ => by
-      have hD := (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y).map_add η₁ η₂
-      erw [hD]
-      simp only [map_add]
-      ring)
-    (fun c m η => by
-      have hD := (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y).map_smul c η
-      erw [hD]
-      simp only [map_smul, smul_eq_mul]
-      ring)
 
 omit [FiniteDimensional ℝ E] in
 theorem chartMetricDiff_apply (H H' : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (e : OpenPartialHomeomorph M E) (y ξ η : E) :
-    chartMetricDiff H H' e y ξ η =
+    chartMetricDiffAt H H' e y ξ η =
       H.inner (e.symm y) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ)
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y η) -
       H'.inner (e.symm y) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ)

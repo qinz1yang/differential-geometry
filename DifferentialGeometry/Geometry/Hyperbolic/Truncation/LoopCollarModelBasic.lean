@@ -11,6 +11,7 @@ public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
 public import Mathlib.Geometry.Euclidean.Sphere.Basic
 public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
 
 @[expose] public section
 
@@ -58,9 +59,7 @@ def bcOuter (p : Torus × ℝ) : H.Carrier :=
 def bcFun (p : Torus × ℝ) : H.Carrier :=
   if p.2 ≤ 0 then bcInner T q p else bcOuter T q p
 
-def bcSource : Set (Torus × ℝ) := {p | -1 < p.2 ∧ p.2 < 1}
-
-theorem isOpen_bcSource : IsOpen bcSource :=
+theorem isOpen_bcSource : IsOpen signedCollarSource :=
   (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)
 
 theorem collar_mem_source {p : Torus × ℝ} (hp : -1 < p.2) :
@@ -106,7 +105,7 @@ theorem bcFun_of_nonneg {p : Torus × ℝ} (h : 0 ≤ p.2) : bcFun T q p = bcOut
     subst h'
     rw [bcInner_zero, bcOuter_zero]
 
-theorem continuousOn_bcFun : ContinuousOn (bcFun T q) bcSource := by
+theorem continuousOn_bcFun : ContinuousOn (bcFun T q) signedCollarSource := by
   intro p hp
   have hin : ContinuousAt (bcInner T q) p :=
     (continuousOn_bcInner T q).continuousAt

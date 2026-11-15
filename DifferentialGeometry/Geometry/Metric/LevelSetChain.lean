@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Distance.SublevelMinimizer
 public import DifferentialGeometry.Geometry.Metric.GradientPropagation
+public import DifferentialGeometry.Geometry.Comparison.ScalarGradientBallBound
 
 @[expose] public section
 
@@ -16,6 +17,7 @@ open scoped Manifold ContDiff Topology ENNReal NNReal Bundle
 namespace DifferentialGeometry.Geometry.Metric
 
 open DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.Comparison
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -23,15 +25,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-noncomputable def propagationRadius (C : ℝ) : ℝ := 1 / (20 * (C + 1))
-
-theorem propagationRadius_pos {C : ℝ} (hC : 0 ≤ C) : 0 < propagationRadius C := by
-  unfold propagationRadius
+theorem propagationRadius_pos {C : ℝ} (hC : 0 ≤ C) : 0 < localPropagationRadius C := by
+  unfold localPropagationRadius
   positivity
 
 theorem mul_propagationRadius_lt {C : ℝ} (hC : 0 ≤ C) :
-    C * propagationRadius C < 1 / 20 := by
-  unfold propagationRadius
+    C * localPropagationRadius C < 1 / 20 := by
+  unfold localPropagationRadius
   rw [mul_one_div, div_lt_div_iff₀ (by linarith) (by norm_num)]
   linarith
 
@@ -103,19 +103,19 @@ private theorem scalar_le_three_mul_of_gradient_bound
       |(NormedSpace.fromTangentSpace (f w)) (mfderiv I 𝓘(ℝ, ℝ) f w v)| ≤
         2 * C * (f w * Real.sqrt (f w)) * Real.sqrt (g.inner w v v))
     {z y : M} (hz : f z ≤ Q)
-    (hy : y ∈ riemannianClosedBallOf g z (propagationRadius C / Real.sqrt Q)) :
+    (hy : y ∈ riemannianClosedBallOf g z (localPropagationRadius C / Real.sqrt Q)) :
     f y ≤ 3 * Q := by
-  have hcpos : 0 < propagationRadius C := propagationRadius_pos hC
-  have hcsmall : C * propagationRadius C < 1 / 20 := mul_propagationRadius_lt hC
-  have hradpos : 0 < propagationRadius C / Real.sqrt Q :=
+  have hcpos : 0 < localPropagationRadius C := propagationRadius_pos hC
+  have hcsmall : C * localPropagationRadius C < 1 / 20 := mul_propagationRadius_lt hC
+  have hradpos : 0 < localPropagationRadius C / Real.sqrt Q :=
     div_pos hcpos (Real.sqrt_pos.2 hQ)
   have hsqP : 0 < Real.sqrt Q := Real.sqrt_pos.2 hQ
   obtain ⟨gam, hgam, hgam0, hgam1, hspeed⟩ :=
     exists_path_lintegral_speed_lt_of_mem_closedBall (I := I) g hradpos.le hradpos hy
   have hspeed2 := hspeed.le
-  rw [show propagationRadius C / Real.sqrt Q + propagationRadius C / Real.sqrt Q =
-      2 * (propagationRadius C / Real.sqrt Q) from by ring] at hspeed2
-  have hbudnn : (0 : ℝ) ≤ 2 * (propagationRadius C / Real.sqrt Q) := by positivity
+  rw [show localPropagationRadius C / Real.sqrt Q + localPropagationRadius C / Real.sqrt Q =
+      2 * (localPropagationRadius C / Real.sqrt Q) from by ring] at hspeed2
+  have hbudnn : (0 : ℝ) ≤ 2 * (localPropagationRadius C / Real.sqrt Q) := by positivity
   have hcont : ContinuousOn (fun sig : ℝ => f (gam sig)) (Icc 0 1) :=
     (hf.continuous.comp hgam.continuous).continuousOn
   have hkey : ∀ t ∈ Icc (0 : ℝ) 1, f (gam t) ≤ 3 * Q := by
@@ -160,7 +160,7 @@ private theorem scalar_le_three_mul_of_gradient_bound
       exact hgd
     have hbud : |(Real.sqrt (f (gam vv)))⁻¹ -
         (Real.sqrt (f (gam uu)))⁻¹| ≤
-          C * (2 * (propagationRadius C / Real.sqrt Q)) :=
+          C * (2 * (localPropagationRadius C / Real.sqrt Q)) :=
       Analysis.abs_sub_le_of_abs_deriv_le_mul_of_lintegral_le
         (f := fun sig : ℝ => (Real.sqrt (f (gam sig)))⁻¹)
         (a := uu) (b := vv)
@@ -188,19 +188,19 @@ private theorem scalar_le_three_mul_of_gradient_bound
       rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 2),
         Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 3), mul_inv, mul_inv]
       ring
-    have hbudEq : C * (2 * (propagationRadius C / Real.sqrt Q)) =
-        2 * (C * propagationRadius C) * (Real.sqrt Q)⁻¹ := by
+    have hbudEq : C * (2 * (localPropagationRadius C / Real.sqrt Q)) =
+        2 * (C * localPropagationRadius C) * (Real.sqrt Q)⁻¹ := by
       rw [div_eq_mul_inv]
       ring
-    have hnum : 2 * (C * propagationRadius C) <
+    have hnum : 2 * (C * localPropagationRadius C) <
         (Real.sqrt 2)⁻¹ - (Real.sqrt 3)⁻¹ := by
       linarith [one_div_ten_lt_inv_sqrt_two_sub_inv_sqrt_three]
-    have hfin : C * (2 * (propagationRadius C / Real.sqrt Q)) <
+    have hfin : C * (2 * (localPropagationRadius C / Real.sqrt Q)) <
         (Real.sqrt (2 * Q))⁻¹ - (Real.sqrt (3 * Q))⁻¹ := by
       rw [hgapEq, hbudEq]
       exact mul_lt_mul_of_pos_right hnum (inv_pos.2 hsqP)
     have hdrop : (Real.sqrt (2 * Q))⁻¹ - (Real.sqrt (3 * Q))⁻¹ ≤
-        C * (2 * (propagationRadius C / Real.sqrt Q)) := by
+        C * (2 * (localPropagationRadius C / Real.sqrt Q)) := by
       refine le_trans ?_ hbud
       linarith [hA, hB, neg_le_abs ((Real.sqrt (f (gam vv)))⁻¹ -
         (Real.sqrt (f (gam uu)))⁻¹)]
@@ -239,15 +239,15 @@ theorem exists_chain_to_level_set_of_gradient_bound
       riemannianEDistOf g y x < ENNReal.ofReal r ∧
       p 0 = y ∧ p N = x ∧
       (∀ k < N, riemannianEDistOf g (p k) (p (k + 1)) <
-        ENNReal.ofReal (propagationRadius C / (2 * Real.sqrt (2 * max q (f y))))) ∧
+        ENNReal.ofReal (localPropagationRadius C / (2 * Real.sqrt (2 * max q (f y))))) ∧
       (∀ k < N, ∀ w, riemannianEDistOf g (p k) w <
-        ENNReal.ofReal (propagationRadius C / (2 * Real.sqrt (2 * max q (f y)))) →
+        ENNReal.ofReal (localPropagationRadius C / (2 * Real.sqrt (2 * max q (f y)))) →
         f w ≤ 6 * max q (f y)) ∧
-      (N : ℝ) * (propagationRadius C / (2 * Real.sqrt (2 * max q (f y)))) ≤
-        2 * r + 2 * (propagationRadius C / (2 * Real.sqrt (2 * max q (f y)))) := by
+      (N : ℝ) * (localPropagationRadius C / (2 * Real.sqrt (2 * max q (f y)))) ≤
+        2 * r + 2 * (localPropagationRadius C / (2 * Real.sqrt (2 * max q (f y)))) := by
   classical
   have hmpos : 0 < max q (f y) := lt_of_lt_of_le hq (le_max_left _ _)
-  have hr0pos : 0 < propagationRadius C / (2 * Real.sqrt (2 * max q (f y))) :=
+  have hr0pos : 0 < localPropagationRadius C / (2 * Real.sqrt (2 * max q (f y))) :=
     div_pos (propagationRadius_pos hC)
       (mul_pos two_pos (Real.sqrt_pos.2 (mul_pos two_pos hmpos)))
   have hr : 0 < r := ENNReal.ofReal_pos.mp (lt_of_le_of_lt bot_le hyz)
@@ -274,7 +274,7 @@ theorem exists_chain_to_level_set_of_gradient_bound
         hyq hzq hfinite
     set l := (riemannianEDistOf g y x).toReal with hldef
     have hl : 0 ≤ l := ENNReal.toReal_nonneg
-    set N := ⌈l / (propagationRadius C / (2 * Real.sqrt (2 * m)) / 2)⌉₊ + 1 with hNdef
+    set N := ⌈l / (localPropagationRadius C / (2 * Real.sqrt (2 * m)) / 2)⌉₊ + 1 with hNdef
     have hN : (0 : ℝ) < N := by positivity
     let p : ℕ → M := fun k => gamma (min (k * l / N) l)
     have hmem (k : ℕ) : min (k * l / N) l ∈ Icc 0 l :=
@@ -320,21 +320,21 @@ theorem exists_chain_to_level_set_of_gradient_bound
         nlinarith
       rw [min_eq_left h1, min_eq_left h2]
       have hstep : |(k : ℝ) * l / N - ((k + 1 : ℕ) : ℝ) * l / N| <
-          propagationRadius C / (2 * Real.sqrt (2 * m)) := by
+          localPropagationRadius C / (2 * Real.sqrt (2 * m)) := by
         have heq : (k : ℝ) * l / N - ((k + 1 : ℕ) : ℝ) * l / N = -(l / N) := by
           push_cast
           ring
         rw [heq, abs_neg, abs_of_nonneg (by positivity)]
         have hdiv := div_lt_of_ceil_div_add_one (l := l)
-          (r0 := propagationRadius C / (2 * Real.sqrt (2 * m))) hr0pos
+          (r0 := localPropagationRadius C / (2 * Real.sqrt (2 * m))) hr0pos
         simpa only [hNdef] using hdiv
       exact (ENNReal.ofReal_lt_ofReal_iff hr0pos).mpr hstep
     · intro k hk w hw
       have hpk : f (p k) ≤ m := by
         exact (hbelow _ (hmem k)).trans (le_max_left _ _)
       have hQ : f (p k) ≤ 2 * m := by linarith only [hpk, hm]
-      have hwclosed : w ∈ riemannianClosedBallOf g (p k) (propagationRadius C / Real.sqrt (2 * m)) := by
-        change riemannianEDistOf g (p k) w ≤ ENNReal.ofReal (propagationRadius C / Real.sqrt (2 * m))
+      have hwclosed : w ∈ riemannianClosedBallOf g (p k) (localPropagationRadius C / Real.sqrt (2 * m)) := by
+        change riemannianEDistOf g (p k) w ≤ ENNReal.ofReal (localPropagationRadius C / Real.sqrt (2 * m))
         refine le_of_lt (lt_of_lt_of_le hw ?_)
         apply ENNReal.ofReal_le_ofReal
         have hden : Real.sqrt (2 * m) ≤ 2 * Real.sqrt (2 * m) := by
@@ -355,7 +355,7 @@ theorem exists_chain_to_level_set_of_scalar_bound
     (hsub : IsCompact {x : M | f x ≤ q})
     (hball : ∀ (z : M) (Q : ℝ), 0 < Q → q ≤ Q → f z ≤ Q →
       ∀ y : M, riemannianEDistOf g z y <
-        ENNReal.ofReal (propagationRadius C / (2 * Real.sqrt (2 * Q))) → f y ≤ 6 * Q)
+        ENNReal.ofReal (localPropagationRadius C / (2 * Real.sqrt (2 * Q))) → f y ≤ 6 * Q)
     {y z : M} {r : ℝ} (hyz : riemannianEDistOf g y z < ENNReal.ofReal r)
     (hz : max q (f y) ≤ f z) :
     ∃ (x : M) (N : ℕ) (p : ℕ → M),
@@ -363,15 +363,15 @@ theorem exists_chain_to_level_set_of_scalar_bound
       riemannianEDistOf g y x < ENNReal.ofReal r ∧
       p 0 = y ∧ p N = x ∧
       (∀ k < N, riemannianEDistOf g (p k) (p (k + 1)) <
-        ENNReal.ofReal (propagationRadius C / (2 * Real.sqrt (2 * max q (f y))))) ∧
+        ENNReal.ofReal (localPropagationRadius C / (2 * Real.sqrt (2 * max q (f y))))) ∧
       (∀ k < N, ∀ w, riemannianEDistOf g (p k) w <
-        ENNReal.ofReal (propagationRadius C / (2 * Real.sqrt (2 * max q (f y)))) →
+        ENNReal.ofReal (localPropagationRadius C / (2 * Real.sqrt (2 * max q (f y)))) →
         f w ≤ 6 * max q (f y)) ∧
-      (N : ℝ) * (propagationRadius C / (2 * Real.sqrt (2 * max q (f y)))) ≤
-        2 * r + 2 * (propagationRadius C / (2 * Real.sqrt (2 * max q (f y)))) := by
+      (N : ℝ) * (localPropagationRadius C / (2 * Real.sqrt (2 * max q (f y)))) ≤
+        2 * r + 2 * (localPropagationRadius C / (2 * Real.sqrt (2 * max q (f y)))) := by
   classical
   have hmpos : 0 < max q (f y) := lt_of_lt_of_le hq (le_max_left _ _)
-  have hr0pos : 0 < propagationRadius C / (2 * Real.sqrt (2 * max q (f y))) :=
+  have hr0pos : 0 < localPropagationRadius C / (2 * Real.sqrt (2 * max q (f y))) :=
     div_pos (propagationRadius_pos hC)
       (mul_pos two_pos (Real.sqrt_pos.2 (mul_pos two_pos hmpos)))
   have hr : 0 < r := ENNReal.ofReal_pos.mp (lt_of_le_of_lt bot_le hyz)
@@ -398,7 +398,7 @@ theorem exists_chain_to_level_set_of_scalar_bound
         hyq hzq hfinite
     set l := (riemannianEDistOf g y x).toReal with hldef
     have hl : 0 ≤ l := ENNReal.toReal_nonneg
-    set N := ⌈l / (propagationRadius C / (2 * Real.sqrt (2 * m)) / 2)⌉₊ + 1 with hNdef
+    set N := ⌈l / (localPropagationRadius C / (2 * Real.sqrt (2 * m)) / 2)⌉₊ + 1 with hNdef
     have hN : (0 : ℝ) < N := by positivity
     let p : ℕ → M := fun k => gamma (min (k * l / N) l)
     have hmem (k : ℕ) : min (k * l / N) l ∈ Icc 0 l :=
@@ -426,13 +426,13 @@ theorem exists_chain_to_level_set_of_scalar_bound
         nlinarith
       rw [min_eq_left h1, min_eq_left h2]
       have hstep : |(k : ℝ) * l / N - ((k + 1 : ℕ) : ℝ) * l / N| <
-          propagationRadius C / (2 * Real.sqrt (2 * m)) := by
+          localPropagationRadius C / (2 * Real.sqrt (2 * m)) := by
         have heq : (k : ℝ) * l / N - ((k + 1 : ℕ) : ℝ) * l / N = -(l / N) := by
           push_cast
           ring
         rw [heq, abs_neg, abs_of_nonneg (by positivity)]
         have hdiv := div_lt_of_ceil_div_add_one (l := l)
-          (r0 := propagationRadius C / (2 * Real.sqrt (2 * m))) hr0pos
+          (r0 := localPropagationRadius C / (2 * Real.sqrt (2 * m))) hr0pos
         simpa only [hNdef] using hdiv
       exact (ENNReal.ofReal_lt_ofReal_iff hr0pos).mpr hstep
     · intro k hk w hw

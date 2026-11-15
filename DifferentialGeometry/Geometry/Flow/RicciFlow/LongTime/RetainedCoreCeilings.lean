@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WitnessCeili
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CeilingDomination
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PrehorizonCapWindowAbsence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelOuterGates
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialWitnessCeilings
 
 @[expose] public section
 
@@ -20,36 +21,25 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def canonicalWitnessTimeCeiling (ε : ℝ) : ℝ≥0 :=
-  if h : 0 < ε ∧ ε < 1 / 11 then
-    Classical.choose (RetainedCoreHistory.hnotK_cww.{u} h.1 h.2)
-  else 1
-
-def canonicalWitnessSpatialCeiling (ε : ℝ) : ℝ :=
-  if h : 0 < ε ∧ ε < 1 / 11 then
-    Classical.choose
-      (Classical.choose_spec (RetainedCoreHistory.hnotK_cww.{u} h.1 h.2))
-  else 1
-
-theorem one_le_cs (ε : ℝ) : 1 ≤ canonicalWitnessSpatialCeiling.{u} ε := by
+theorem one_le_cs (ε : ℝ) : 1 ≤ spatialWitnessCeiling.{u} ε := by
   by_cases h : 0 < ε ∧ ε < 1 / 11
-  · unfold canonicalWitnessSpatialCeiling
+  · unfold spatialWitnessCeiling
     rw [dite_eq_left h]
     exact (Classical.choose_spec
       (Classical.choose_spec (RetainedCoreHistory.hnotK_cww.{u} h.1 h.2))).2.1
-  · unfold canonicalWitnessSpatialCeiling
+  · unfold spatialWitnessCeiling
     rw [dite_eq_right h]
 
-def combinedTimeCeiling (ε : ℝ) : ℝ≥0 := max (canonicalWitnessTimeCeiling.{u} ε) (jointDriverResidualUniformTimeBound.{u} ε)
+def combinedTimeCeiling (ε : ℝ) : ℝ≥0 := max (spatialWitnessTimeCeiling.{u} ε) (jointDriverResidualUniformTimeBound.{u} ε)
 
-def combinedSpatialCeiling (ε : ℝ) : ℝ := max (canonicalWitnessSpatialCeiling.{u} ε) (jointDriverResidualUniformCoefficientBound.{u} ε)
+def combinedSpatialCeiling (ε : ℝ) : ℝ := max (spatialWitnessCeiling.{u} ε) (jointDriverResidualUniformCoefficientBound.{u} ε)
 
 theorem one_le_combinedSpatialCeiling (ε : ℝ) : 1 ≤ combinedSpatialCeiling.{u} ε :=
   (one_le_cs.{u} ε).trans (le_max_left _ _)
 
-theorem canonicalWitnessSpatialCeiling_le_combinedSpatialCeiling (ε : ℝ) : canonicalWitnessSpatialCeiling.{u} ε ≤ combinedSpatialCeiling.{u} ε := le_max_left _ _
+theorem canonicalWitnessSpatialCeiling_le_combinedSpatialCeiling (ε : ℝ) : spatialWitnessCeiling.{u} ε ≤ combinedSpatialCeiling.{u} ε := le_max_left _ _
 
-theorem canonicalWitnessTimeCeiling_le_combinedTimeCeiling (ε : ℝ) : canonicalWitnessTimeCeiling.{u} ε ≤ combinedTimeCeiling.{u} ε := le_max_left _ _
+theorem canonicalWitnessTimeCeiling_le_combinedTimeCeiling (ε : ℝ) : spatialWitnessTimeCeiling.{u} ε ≤ combinedTimeCeiling.{u} ε := le_max_left _ _
 
 theorem retainedWitnessSpatialCeiling_le_combinedSpatialCeiling (ε : ℝ) : jointDriverResidualUniformCoefficientBound.{u} ε ≤ combinedSpatialCeiling.{u} ε :=
   le_max_right _ _

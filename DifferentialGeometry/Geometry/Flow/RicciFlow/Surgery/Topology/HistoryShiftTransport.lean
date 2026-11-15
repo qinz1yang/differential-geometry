@@ -240,16 +240,6 @@ private theorem ball_mem_iff_of_metric_heq {P Q : OrientedThreeStage.{u}}
   cases eq_of_heq hp
   rfl
 
-def traceIndexEquiv {H : ObservedHistory.{u}}
-    {first last first' last' : Fin (H.eventCount + 1)}
-    (hf : first' = first) (hl : last' = last) (hle : first ≤ last) (hle' : first' ≤ last')
-    (p : (H.stage last).Carrier) (p' : (H.stage last').Carrier) (hp : HEq p' p) :
-    BackwardPointTrace H first last hle p ≃ BackwardPointTrace H first' last' hle' p' := by
-  cases hf
-  cases hl
-  cases eq_of_heq hp
-  exact Equiv.refl _
-
 private theorem traceIndexEquiv_point_heq {H : ObservedHistory.{u}}
     {first last first' last' : Fin (H.eventCount + 1)}
     (hf : first' = first) (hl : last' = last) (hle : first ≤ last) (hle' : first' ≤ last')
@@ -257,7 +247,7 @@ private theorem traceIndexEquiv_point_heq {H : ObservedHistory.{u}}
     (B : BackwardPointTrace H first last hle p)
     {j j' : Fin (H.eventCount + 1)} (hj : j' = j)
     (hfj : first ≤ j) (hjl : j ≤ last) (hfj' : first' ≤ j') (hjl' : j' ≤ last') :
-    HEq ((traceIndexEquiv hf hl hle hle' p p' hp B).point j' hfj' hjl')
+    HEq ((DifferentialGeometry.RicciFlow.Surgery.traceIndexEquiv hf hl hle hle' p p' hp B).point j' hfj' hjl')
       (B.point j hfj hjl) := by
   cases hf
   cases hl
@@ -423,7 +413,7 @@ def backwardPointTrace_shiftEquiv_time {K J : ObservedHistory.{u}} {c : ℝ} {of
           (J.stageAt (shiftTime hcount htime hhor t)).Carrier) :=
   (backwardPointTrace_shiftEquiv hcount htime hstage hmetric hcross
       (K.activeStage a) (K.activeStage t) (K.activeStage_mono hat) p).trans
-    (traceIndexEquiv (activeStage_shift_eq hcount htime hhor a)
+    (DifferentialGeometry.RicciFlow.Surgery.traceIndexEquiv (activeStage_shift_eq hcount htime hhor a)
       (activeStage_shift_eq hcount htime hhor t) _ _ _ _
       ((castPoint_heq (stageAt_shift_eq hcount htime hstage hhor t).symm p).trans
         (castPoint_heq (hstage (K.activeStage t)).symm p).symm))
