@@ -1877,7 +1877,7 @@ theorem pinchRough_smulMetric
 
 theorem pinchRough_hessMetric
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] [T2Space M]
+    [T2Space M]
     (S : SolutionOn (I := I) (M := M) D) (t : Real)
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))

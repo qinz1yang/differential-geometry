@@ -140,7 +140,7 @@ theorem lcConn_scaleMetric_apply
 
 omit [SigmaCompactSpace M] [T2Space M] in
 omit [CompleteSpace E] in
-theorem lcConn_scaleMetric [CompleteSpace E]
+theorem lcConn_scaleMetric
     (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M) :
     leviCivitaConnection (I := I) (scaleMetric (I := I) c hc g) =
       leviCivitaConnection (I := I) g := by

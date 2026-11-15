@@ -210,7 +210,7 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M] [SigmaCompac
       fun s => scaleMetric (I := I) R hR (S.base.metric (parabolicTime τ R s)) := by
   rfl
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 @[simp] theorem parabolicSolution_connection
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -771,7 +771,7 @@ theorem parabolicBackward_parabolic_metric
   rw [parabolicTime_back (τ := τ) (R := R) (t := t) (ne_of_gt hR)]
   rw [← mul_assoc, inv_mul_cancel₀ (ne_of_gt hR), one_mul]
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem parabolicBackward_parabolic_connection
     (G : SolutionFamily (I := I) (M := M))
     (τ R : Real) (hR : 0 < R) (t : Real) :
@@ -807,7 +807,7 @@ theorem parabolic_parabolicBackward_metric
   rw [parabolicBackward_time (τ := τ) (R := R) (s := s) (ne_of_gt hR)]
   rw [← mul_assoc, mul_inv_cancel₀ (ne_of_gt hR), one_mul]
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem parabolic_parabolicBackward_connection
     (G : SolutionFamily (I := I) (M := M))
     (τ R : Real) (hR : 0 < R) (s : Real) :
