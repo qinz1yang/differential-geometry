@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
-public import DifferentialGeometry.Geometry.Collapse.EdgeScaledSmoothing
+public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeScaledSmoothing
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.LongRankTwoAnchors
 public import DifferentialGeometry.Analysis.InnerProductSpace.RankTwoOperator
 

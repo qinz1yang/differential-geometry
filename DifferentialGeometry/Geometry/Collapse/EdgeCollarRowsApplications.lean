@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeAdaptedStability
-public import DifferentialGeometry.Geometry.Collapse.EdgeSharedProfiles
+public import DifferentialGeometry.Geometry.Metric.Approximation.SharedEdgeSmoothing
 
 @[expose] public section
 

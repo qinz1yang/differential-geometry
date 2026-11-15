@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.EdgeSharedProfiles
+public import DifferentialGeometry.Geometry.Metric.Approximation.SharedEdgeSmoothing
 public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeBorderAdapters
 public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeDiskCoverage
 public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale

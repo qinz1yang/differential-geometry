@@ -1,11 +1,21 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeSublevelProfile
-public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
-public import DifferentialGeometry.Geometry.Collapse.EdgeNearestDirections
 public import DifferentialGeometry.Geometry.Comparison.Distance.GradientEstimate
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
+public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+public import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
+public import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderNearestDirections
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
+public import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 public import DifferentialGeometry.Geometry.Operator.Gradient.Quotient
+public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 @[expose] public section
 
@@ -36,7 +46,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-
 theorem inner_gradFun_le_of_mem_minimizingDirectionsTo (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {A : Set M} {ε : ℝ} (hε : 0 ≤ ε) {F : M → ℝ}
     (hlip : ∀ x y, |(F x - infDist x A) - (F y - infDist y A)| ≤ ε * dist x y) {q : M}
@@ -66,6 +75,8 @@ theorem inner_gradFun_le_of_mem_minimizingDirectionsTo (g : SmoothRiemannianMetr
   change g.inner q (gradientFun (I := I) g F q) u ≤ -(1 - ε)
   rw [inner_gradientFun]
   linarith
+
+
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I ∞ M]
   [SigmaCompactSpace M]
@@ -200,7 +211,7 @@ theorem exists_edge_profile_smoothing_of_directions (g : SmoothRiemannianMetric 
       have hd0 : 0 ≤ infDist x A := infDist_nonneg
       rw [abs_le]
       constructor <;> nlinarith
-    have h := DifferentialGeometry.Geometry.Operator.sqrt_gInner_gradFun_div_sub_le g hEnorm hFx hρx hFgrad hρgrad hr (by nlinarith) hFb
+    have h := sqrt_gInner_gradFun_div_sub_le g hEnorm hFx hρx hFgrad hρgrad hr (by nlinarith) hFb
     refine h.trans ?_
     have hΔΛ : 0 ≤ Δ * Λ := by positivity
     nlinarith [mul_le_mul_of_nonneg_left hε1.le hΔΛ]

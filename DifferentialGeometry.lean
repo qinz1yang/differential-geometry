@@ -6396,7 +6396,6 @@ public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFun
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunctionAtScale
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunctionAtScaleApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgeAdaptedStability
-public import DifferentialGeometry.Geometry.Collapse.EdgeBandGradient
 public import DifferentialGeometry.Geometry.Collapse.EdgeChart
 public import DifferentialGeometry.Geometry.Collapse.EdgeCollarApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgeCollarRowsApplications
@@ -6443,7 +6442,6 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeModelDirectionTransfer
 public import DifferentialGeometry.Geometry.Collapse.EdgeModelDirectionTransferApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgeModelFibreDisk
 public import DifferentialGeometry.Geometry.Collapse.EdgeModelGradientClauseApplications
-public import DifferentialGeometry.Geometry.Collapse.EdgeNearestDirections
 public import DifferentialGeometry.Geometry.Collapse.EdgePointRigidity
 public import DifferentialGeometry.Geometry.Collapse.EdgePrescribedGradientPinning
 public import DifferentialGeometry.Geometry.Collapse.EdgePrescribedGradientPinningApplications
@@ -6459,14 +6457,11 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequenceHpreserving
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowSlab
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowSlabHpreserving
-public import DifferentialGeometry.Geometry.Collapse.EdgeScaledSmoothing
 public import DifferentialGeometry.Geometry.Collapse.EdgeSectionHeight
 public import DifferentialGeometry.Geometry.Collapse.EdgeSectionHeightApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgeSharedLowCollar
 public import DifferentialGeometry.Geometry.Collapse.EdgeSharedNormalizedProfiles
 public import DifferentialGeometry.Geometry.Collapse.EdgeSharedNormalizedProfilesApplications
-public import DifferentialGeometry.Geometry.Collapse.EdgeSharedProfiles
-public import DifferentialGeometry.Geometry.Collapse.EdgeSharedSmoothing
 public import DifferentialGeometry.Geometry.Collapse.EdgeSlabBoundaryRank
 public import DifferentialGeometry.Geometry.Collapse.EdgeSourceCutoff
 public import DifferentialGeometry.Geometry.Collapse.EdgeSourceCutoffApplications
@@ -31418,3 +31413,7 @@ public import DifferentialGeometry.Topology.VectorField.RiemannianGradientLinear
 public import DifferentialGeometry.Topology.VectorField.Spanning
 public import DifferentialGeometry.Topology.VectorField.Transport
 public import DifferentialGeometry.Topology.VectorField.VerticalLinearization
+public import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderNearestDirections
+public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeScaledSmoothing
+public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeBandGradient
+public import DifferentialGeometry.Geometry.Metric.Approximation.SharedEdgeSmoothing

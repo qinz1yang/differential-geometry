@@ -1,8 +1,23 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.AnnularDirections
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.HyperbolicEstimates
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalToGlobal
+public import DifferentialGeometry.Geometry.Comparison.Geodesic.DistanceBound
 public import DifferentialGeometry.Geometry.Comparison.Hinge.NearestDirections
+public import DifferentialGeometry.Geometry.Comparison.ModelAngle
+public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
+public import DifferentialGeometry.Geometry.Comparison.Soul.InwardMinimizingDirections
+public import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.HyperbolicComparisonAngle
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureHinge
+public import DifferentialGeometry.Geometry.Comparison.TriangleExcessAngle
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
 public import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderDistance
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+public import DifferentialGeometry.Geometry.Metric.TangentNorm
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
 
 @[expose] public section
 

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.EdgeScaledSmoothing
+public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeScaledSmoothing
 public import DifferentialGeometry.Geometry.Collapse.EdgeSourceCutoff
 
 @[expose] public section

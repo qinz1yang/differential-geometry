@@ -1,8 +1,23 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.EdgeScaledSmoothing
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.HyperbolicEstimates
+public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
+public import DifferentialGeometry.Geometry.Comparison.Soul.InwardMinimizingDirections
+public import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
+public import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderDistance
+public import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderNearestDirections
 public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeBandEnclosure
+public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeScaledSmoothing
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Geometry.Metric.Scaling
+public import DifferentialGeometry.Geometry.Metric.TangentNorm
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
+public import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 public import DifferentialGeometry.Geometry.Operator.Gradient.Quotient
+public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+public import DifferentialGeometry.Geometry.Operator.Scaling
 
 @[expose] public section
 
@@ -30,7 +45,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
@@ -239,7 +253,7 @@ theorem edgeBand_vertical_gradient (g : SmoothRiemannianMetric I M) (hEnorm : Is
     hexcess hκ hκΔ hsec hv hw
   have hFdiff := hFs y hyC
   have hρdiff := (hρs.contMDiffAt (x := y)).mdifferentiableAt (by simp : (∞ : WithTop ℕ∞) ≠ 0)
-  have hquot' := DifferentialGeometry.Geometry.Operator.edge_quotient_gradient_error g hEnorm hΔpos hε hε1 hμ1 hFL
+  have hquot' := edgeQuotient_gradient_error g hEnorm hΔpos hε hε1 hμ1 hFL
     (hval y) hFdiff hρ hρp hρdiff hlam (by linarith only [hypdist, hΔpos]) hyA'
   have hFG : ‖gradFun g F y + v‖ < ε := by
     rw [DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm]

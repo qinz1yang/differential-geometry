@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.EdgeBandGradient
+public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeBandGradient
 public import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartApplications
 public import DifferentialGeometry.Geometry.Metric.Approximation.ImageClauses
 public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
