@@ -249,7 +249,7 @@ theorem isLocalDiffeomorphOn_mirrorMap (hσ : σ.θ₂ = 0) :
   rcases lt_trichotomy (p 0) 0 with h | h | h
   · have hev : D.mirrorMap.{u} c =ᶠ[𝓝 p] conjMap ∘ D.totalMap c ∘ flipMap := by
       have ho : IsOpen {p' : ModelCoordinates | p' 0 < 0} :=
-        isOpen_lt (ConeFoldDescentLocal.coord 0).continuous continuous_const
+        isOpen_lt (DifferentialGeometry.Geometry.CoordinateMetrics.coord 0).continuous continuous_const
       exact Filter.eventually_of_mem (ho.mem_nhds h) fun p' hp' => ite_eq_left hp'
     have hz : (logPoint (flipMap p) : ℂ) ∈ D.patches c hθ := by
       rw [coe_logPoint_flipMap]
@@ -279,7 +279,7 @@ theorem isLocalDiffeomorphOn_mirrorMap (hσ : σ.θ₂ = 0) :
       (D.isLocalDiffeomorphAt_totalMap c hθ hσ hz (by rw [logPoint_re_eq, h]))
   · have hev : D.mirrorMap.{u} c =ᶠ[𝓝 p] D.totalMap c := by
       have ho : IsOpen {p' : ModelCoordinates | 0 < p' 0} :=
-        isOpen_lt continuous_const (ConeFoldDescentLocal.coord 0).continuous
+        isOpen_lt continuous_const (DifferentialGeometry.Geometry.CoordinateMetrics.coord 0).continuous
       exact Filter.eventually_of_mem (ho.mem_nhds h) fun p' hp' => ite_eq_right (not_lt.2 hp'.le)
     have hz : (logPoint p : ℂ) ∈ D.patches c hθ :=
       D.mem_patches_of_mem_descentBase c hθ hp (by rw [logPoint_re_eq]; exact h.le)

@@ -110,7 +110,7 @@ instance : ProperlyDiscontinuousSMul (pantsGroup × Multiplicative ℤ) ModelCoo
   refine ⟨fun {K L} hK hL => ?_⟩
   have h1 := ProperlyDiscontinuousSMul.finite_disjoint_inter_image (Γ := pantsGroup)
     (hK.image continuous_logPoint) (hL.image continuous_logPoint)
-  obtain ⟨R, hR⟩ := (hK.union hL).exists_bound_of_continuousOn (PantsGeometry.coord 2).continuous.continuousOn
+  obtain ⟨R, hR⟩ := (hK.union hL).exists_bound_of_continuousOn (DifferentialGeometry.Geometry.CoordinateMetrics.coord 2).continuous.continuousOn
   let B : ℤ := ⌈2 * R⌉
   have h2 : (Multiplicative.toAdd ⁻¹' Set.Icc (-B) B).Finite :=
     (Set.finite_Icc (-B) B).preimage Multiplicative.toAdd.injective.injOn
