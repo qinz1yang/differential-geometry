@@ -15,7 +15,7 @@ open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Topology.MetricSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -33,4 +33,4 @@ theorem hasCompactSupport_annularCutoff_comp_radial [ProperSpace M] {φ : ℝ �
   rw [Metric.mem_closedBall]
   linarith [h.2]
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Topology.MetricSpace

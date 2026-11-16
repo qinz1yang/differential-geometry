@@ -13,7 +13,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.Geometry.Collapse.EdgeDisk
+namespace DifferentialGeometry.Topology
 
 theorem isCompact_image_of_weak_limit_replacement {M B ι : Type*} [TopologicalSpace M]
     [CompactSpace M] [TopologicalSpace B] [Finite ι] {S K : Set M} (hK : IsClosed K) (hSK : S ⊆ K)
@@ -44,4 +44,4 @@ theorem relativeRemoval_saturated {Y Z : Type*} [TopologicalSpace Y] (f : Y → 
     (interior A)ᶜ = f ⁻¹' (A' ∩ P)ᶜ := by
   rw [hint, hA, ← preimage_inter, preimage_compl]
 
-end DifferentialGeometry.Geometry.Collapse.EdgeDisk
+end DifferentialGeometry.Topology

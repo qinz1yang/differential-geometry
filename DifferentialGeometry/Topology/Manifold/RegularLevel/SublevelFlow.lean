@@ -12,7 +12,7 @@ noncomputable section
 open Set Filter
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Topology.Manifold
 
 section Exhaustion
 
@@ -111,4 +111,4 @@ theorem mvfderiv_eq_one_of_ray_flow {B : Type*} {e : B → N} {nE : B → ℝ} {
 
 end Flow
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Topology.Manifold

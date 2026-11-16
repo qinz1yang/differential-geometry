@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.ClosedOriented
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.RegularSublevel
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Module.Pi
 import all Mathlib.Algebra.Ring.Defs

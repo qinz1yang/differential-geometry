@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.EdgeCylinderSourceChart
+public import DifferentialGeometry.Topology.Manifold.ProductSourceChart
 public import DifferentialGeometry.Geometry.Collapse.EdgeModelFibreDisk
 
 @[expose] public section

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Maps
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Orientation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.RegularSublevel
 
 @[expose] public section
 

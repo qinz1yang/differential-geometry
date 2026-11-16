@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.RadialAnnularCutoff
+public import DifferentialGeometry.Topology.MetricSpace.RadialAnnularCutoff
 public import DifferentialGeometry.Geometry.Collapse.RadialFunctionBand
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.AnnularCutoffComp
 

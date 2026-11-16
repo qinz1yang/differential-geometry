@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Topology.Order.Interval
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.RegularSublevel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Module.Pi

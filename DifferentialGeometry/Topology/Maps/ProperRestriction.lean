@@ -11,7 +11,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.Geometry.Collapse.EdgeDisk
+namespace DifferentialGeometry.Topology
 
 theorem isProperMap_restrictPreimage_inter_isClosed {M H : Type*} [TopologicalSpace M]
     [CompactSpace M] [TopologicalSpace H] [T2Space H] {f : M → H} (hf : Continuous f) (B : Set H)
@@ -63,4 +63,4 @@ theorem isCompact_preimage_of_subset_compact_prod {Y Z T : Type*} [TopologicalSp
     (hsub : Φ ⁻¹' C ⊆ Q ×ˢ univ) : IsCompact (Φ ⁻¹' C) :=
   (hQ.prod isCompact_univ).of_isClosed_subset (hC.preimage hΦ) hsub
 
-end DifferentialGeometry.Geometry.Collapse.EdgeDisk
+end DifferentialGeometry.Topology

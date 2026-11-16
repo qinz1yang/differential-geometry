@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SublevelEmbedding
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelEmbedding
 public import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.SmoothModelTransportTarget

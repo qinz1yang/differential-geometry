@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskSmale
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamCollar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimEdgeSlab
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimEndCollar
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.DiskCollar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Edges
 
 @[expose] public section

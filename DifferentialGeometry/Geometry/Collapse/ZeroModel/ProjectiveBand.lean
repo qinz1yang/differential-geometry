@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Abs
 public import Mathlib.Analysis.Calculus.ImplicitContDiff
 public import Mathlib.LinearAlgebra.QuadraticForm.Real
 public import Mathlib.LinearAlgebra.QuadraticForm.Signature
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DiskCoreFlow
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelFlow
 public import DifferentialGeometry.Geometry.Bundle.TotalSpaceOpenDisk
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalOpenDiskBundle
 public import DifferentialGeometry.Geometry.Bundle.TotalSpaceSmul

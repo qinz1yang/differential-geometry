@@ -16,7 +16,7 @@ noncomputable section
 open Set Manifold DifferentialGeometry.Topology.Morse DifferentialGeometry.Manifold.RegularLevel
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Collapse.ZeroModel.SublevelEmbedding
+namespace DifferentialGeometry.Manifold.RegularLevel
 
 variable {m : ℕ} {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {J : ModelWithCorners ℝ E H} [J.Boundaryless]
@@ -82,4 +82,4 @@ theorem isSmoothEmbedding_sublevel_val (e : E ≃L[ℝ] MorseModel (m + 1)) {f :
   exact congrArg e.symm
     (((chartAt (MorseHalfSpace m) x).extend (morseModelWithCornersHalfSpace m)).right_inv hu)
 
-end DifferentialGeometry.Geometry.Collapse.ZeroModel.SublevelEmbedding
+end DifferentialGeometry.Manifold.RegularLevel

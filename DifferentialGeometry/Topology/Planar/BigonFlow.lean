@@ -12,7 +12,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.Planar
 
 private theorem isCompact_lens :
     IsCompact {z : ℝ × ℝ | 0 ≤ z.1 ∧ z.1 ≤ 1 - z.2 ^ 2} := by
@@ -126,4 +126,4 @@ theorem exists_lens_push {W : Set (ℝ × ℝ)} (hW : IsOpen W)
     have hτ := sq_nonneg τ
     linarith
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.Planar

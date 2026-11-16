@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CompactEdgePiece
+public import DifferentialGeometry.Topology.Maps.CompactRelativeRemoval
 public import DifferentialGeometry.Geometry.Fibration.EdgeHeightFactors
 public import DifferentialGeometry.Geometry.Fibration.EdgeWitnessSubsequence
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks

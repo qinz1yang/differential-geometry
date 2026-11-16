@@ -7,25 +7,25 @@ public import Mathlib.Tactic.NormNum
 
 @[expose] public section
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Topology.Order
 
 open Set
 
-def CurveShorteningRegularityWindow (a b : ℝ) : Prop :=
+def IntervalWindow (a b : ℝ) : Prop :=
   ∀ (T : ℝ), a < T → T ≤ b → ∀ J : Set ℝ, (J = Ico a T ∨ J = Icc a T) →
     ∀ tstar ∈ Ico a T, ∀ d : ℝ, 0 ≤ d → tstar + d ∈ J →
       Icc (tstar + d / 2) (tstar + d) ⊆ J
 
-namespace CurveShorteningRegularityWindow
+namespace IntervalWindow
 
 theorem window_subset {a b T tstar d : ℝ} {J : Set ℝ}
-    (hW : CurveShorteningRegularityWindow a b) (hT : a < T) (hTb : T ≤ b)
+    (hW : IntervalWindow a b) (hT : a < T) (hTb : T ≤ b)
     (hJ : J = Ico a T ∨ J = Icc a T) (htstar : tstar ∈ Ico a T)
     (hd : 0 ≤ d) (hend : tstar + d ∈ J) :
     Icc (tstar + d / 2) (tstar + d) ⊆ J :=
   hW T hT hTb J hJ tstar htstar d hd hend
 
-theorem isRegularityWindow (a b : ℝ) : CurveShorteningRegularityWindow a b := by
+theorem isRegularityWindow (a b : ℝ) : IntervalWindow a b := by
   intro T hT hTb J hJ tstar htstar d hd hend t ht
   have h1 : a ≤ t := le_trans htstar.1 (le_trans (by linarith : tstar ≤ tstar + d / 2) ht.1)
   have h2 : t ≤ tstar + d := ht.2
@@ -36,7 +36,7 @@ theorem isRegularityWindow (a b : ℝ) : CurveShorteningRegularityWindow a b := 
     exact ⟨h1, le_trans h2 hend.2⟩
 
 theorem window_subset_delta {a b T tstar δ r : ℝ} {J : Set ℝ}
-    (hW : CurveShorteningRegularityWindow a b) (hT : a < T) (hTb : T ≤ b)
+    (hW : IntervalWindow a b) (hT : a < T) (hTb : T ≤ b)
     (hJ : J = Ico a T ∨ J = Icc a T) (htstar : tstar ∈ Ico a T)
     (hδ : 0 < δ) (hr : 0 < r) (hfit : tstar + δ * r ^ 2 ∈ J) :
     Icc (tstar + δ * r ^ 2 / 2) (tstar + δ * r ^ 2) ⊆ J :=
@@ -123,7 +123,7 @@ theorem forall_mem_of_window_of_inner {tstar d : ℝ} {J : Set ℝ} (P : ℝ →
   · exact hwindow t ⟨(not_le.mp h).le, h2⟩
 
 theorem window_of_forall_mem {a b T tstar d : ℝ} {J : Set ℝ}
-    (hW : CurveShorteningRegularityWindow a b) (hT : a < T) (hTb : T ≤ b)
+    (hW : IntervalWindow a b) (hT : a < T) (hTb : T ≤ b)
     (hJ : J = Ico a T ∨ J = Icc a T) (htstar : tstar ∈ Ico a T) (hd : 0 < d)
     (hend : tstar + d ∈ J) (P : ℝ → Prop)
     (h : ∀ t ∈ J, tstar < t → t ≤ tstar + d → P t) :
@@ -177,6 +177,6 @@ theorem witness_Ico :
   · norm_num
   · norm_num
 
-end CurveShorteningRegularityWindow
+end IntervalWindow
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Topology.Order

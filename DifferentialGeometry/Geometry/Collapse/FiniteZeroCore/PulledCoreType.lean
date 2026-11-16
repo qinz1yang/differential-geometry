@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCore
 public import DifferentialGeometry.Geometry.Comparison.Soul.DirectionMargin
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallCoreType
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphInterior
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallDiffeomorph
 
 @[expose] public section

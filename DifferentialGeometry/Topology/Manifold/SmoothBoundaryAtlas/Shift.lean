@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.Instances.Real
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.RegularSublevel
 
 @[expose] public section
 

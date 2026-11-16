@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallCoreType
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphInterior
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallDiffeomorph
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceCoreApplications
 

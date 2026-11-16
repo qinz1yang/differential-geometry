@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallCoreType
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphInterior
 public import DifferentialGeometry.Topology.VectorBundle.DiscRadiusDiffeomorph
 public import DifferentialGeometry.Topology.VectorBundle.DiscBundle
 import all Mathlib.Algebra.Group.Basic

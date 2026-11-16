@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimEndCollar
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.DiskCollar
 
 @[expose] public section
 

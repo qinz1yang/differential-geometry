@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ProjectiveBallChart
-public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SublevelEmbedding
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelEmbedding
 public import DifferentialGeometry.Topology.Embedding.Diffeomorph
 public import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedProjectiveSpace
 public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Descend

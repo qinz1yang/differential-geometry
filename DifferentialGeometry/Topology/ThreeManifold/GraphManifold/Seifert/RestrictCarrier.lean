@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.HalfLine
 public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Interior
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Orientation
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.RegularSublevel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Restrict
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
 public import Mathlib.RingTheory.SimpleRing.Principal

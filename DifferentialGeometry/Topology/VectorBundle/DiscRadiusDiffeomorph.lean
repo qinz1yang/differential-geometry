@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DiskCoreFlow
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelFlow
 public import DifferentialGeometry.Geometry.Bundle.TotalSpaceOpenDisk
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalOpenDiskBundle
 public import DifferentialGeometry.Geometry.Bundle.TotalSpaceSmul

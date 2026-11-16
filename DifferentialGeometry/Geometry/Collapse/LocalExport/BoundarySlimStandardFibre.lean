@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Boundary.InteriorTargetEmbedding
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSurfaceSubmersion
-public import DifferentialGeometry.Geometry.Fibration.ProductChart
+public import DifferentialGeometry.Topology.Manifold.ProductChartSlice
 public import DifferentialGeometry.Topology.Fibration.LocalProductChart
 public import DifferentialGeometry.Topology.Fibration.Slice
 

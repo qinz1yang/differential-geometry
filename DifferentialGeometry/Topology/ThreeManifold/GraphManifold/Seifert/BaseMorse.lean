@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.Manifold.BoundaryExtrema
 public import DifferentialGeometry.Topology.Manifold.ConnectedInterior
 public import DifferentialGeometry.Topology.Morse.RegularLevel.Components
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.RegularSublevel
 public import DifferentialGeometry.Topology.Morse.RegularLevel.SuperlevelAtlas
 public import Mathlib.Algebra.Order.PUnit
 public import DifferentialGeometry.Analysis.Calculus.LipschitzFamily

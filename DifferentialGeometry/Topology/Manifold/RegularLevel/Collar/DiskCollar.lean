@@ -14,7 +14,7 @@ open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+namespace DifferentialGeometry.Manifold.RegularLevel
 
 local instance diskChartsEC : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -233,4 +233,4 @@ theorem exists_polarEndCollar {g T : Y → ℝ} (hg : ContMDiff I 𝓘(ℝ, ℝ)
   · intro w hw
     exact hDη w hw
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+end DifferentialGeometry.Manifold.RegularLevel

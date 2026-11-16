@@ -19,7 +19,7 @@ noncomputable section
 open Set Topology
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Topology.Manifold
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -107,4 +107,4 @@ theorem exists_partialDiffeomorph_interior_of_core_isotopies
   · change J (H₁ (Φ₀ (K₁.symm x))) = _
     rw [hΦ₀]
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Topology.Manifold

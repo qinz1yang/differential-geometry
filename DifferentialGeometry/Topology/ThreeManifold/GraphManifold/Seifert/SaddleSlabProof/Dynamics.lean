@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Morse.Strip.StripFlow
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Model
+public import DifferentialGeometry.Topology.Morse.Strip.Foundations.SaddleModel
 
 @[expose] public section
 

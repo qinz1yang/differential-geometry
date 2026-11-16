@@ -13,7 +13,7 @@ noncomputable section
 open Set Function Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Fibration
+namespace DifferentialGeometry.Topology.Manifold
 
 universe u
 
@@ -35,4 +35,4 @@ theorem isSmoothEmbedding_slice_of_productChart
       (IsManifold.chart_mem_maximalAtlas (0 : EuclideanSpace ℝ (Fin 1))) (by simp)
   exact hφ.comp hslice (by simp)
 
-end DifferentialGeometry.Geometry.Fibration
+end DifferentialGeometry.Topology.Manifold

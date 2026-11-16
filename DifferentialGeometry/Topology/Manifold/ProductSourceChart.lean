@@ -16,7 +16,7 @@ noncomputable section
 open Set Function Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Topology.Manifold
 
 open DifferentialGeometry.Manifold
 
@@ -139,4 +139,4 @@ theorem exists_edgeCylinder_source_partialDiffeomorph
   have h := hψs y hy
   exact h
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Topology.Manifold

@@ -13,7 +13,7 @@ open Set
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
 open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negIdx posIdx)
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
+namespace DifferentialGeometry.Topology.Morse
 
 def saddleQ (y : MorseModel 2) : ℝ := (y 1 ^ 2 - y 0 ^ 2) / 2
 
@@ -139,4 +139,4 @@ theorem footPt_zero (ε σ t : ℝ) : footPt ε σ t 0 = σ * Real.sqrt (2 * ε 
 
 theorem footPt_one (ε σ t : ℝ) : footPt ε σ t 1 = t := rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
+end DifferentialGeometry.Topology.Morse
