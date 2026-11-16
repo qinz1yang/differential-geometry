@@ -53,6 +53,23 @@ theorem cylinderAxialReflection_axial_fderiv (z : Cylinder) :
   rw [h]
   simp
 
+theorem cylinderAxialReflection_trans_ne
+    {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
+    {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H' M]
+    {Φ : PartialDiffeomorph CylinderModel J Cylinder M ∞}
+    {q : Sphere 2} (hpos : (q, (1 : ℝ)) ∈ Φ.source) (hneg : (q, (-1 : ℝ)) ∈ Φ.source) :
+    cylinderAxialReflection.trans Φ ≠ Φ := by
+  intro h
+  have hpt : (cylinderAxialReflection.trans Φ) (q, (1 : ℝ)) = Φ (q, (1 : ℝ)) := by rw [h]
+  change Φ (cylinderAxialReflection (q, (1 : ℝ))) = Φ (q, (1 : ℝ)) at hpt
+  rw [cylinderAxialReflection_apply] at hpt
+  have hinj : (q, (-1 : ℝ)) = (q, (1 : ℝ)) := by
+    have h2 : Φ.invFun (Φ (q, (-1 : ℝ))) = Φ.invFun (Φ (q, (1 : ℝ))) := by rw [hpt]
+    rwa [Φ.left_inv' hneg, Φ.left_inv' hpos] at h2
+  have : (-1 : ℝ) = 1 := congrArg Prod.snd hinj
+  norm_num at this
+
 def cylinderAxialReflectionTangent (y : Cylinder) (v : TangentSpace CylinderModel y) :
     TangentSpace CylinderModel (cylinderAxialReflection y) :=
   (v.1, -v.2)

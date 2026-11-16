@@ -21804,6 +21804,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialRestriction
 public import DifferentialGeometry.Geometry.Neck.SpatialRestrictionSections
 public import DifferentialGeometry.Geometry.Neck.SpatialSectionCurvature
 public import DifferentialGeometry.Geometry.Neck.SpatialTolerance
+public import DifferentialGeometry.Geometry.Neck.SpatialTransport
 public import DifferentialGeometry.Geometry.Neck.Stability
 public import DifferentialGeometry.Geometry.Neck.StandardCapCurvature
 public import DifferentialGeometry.Geometry.Neck.StandardCapMetric

@@ -44,23 +44,10 @@ theorem StrongNeck.mem_source_of_abs_lt_inv (nk : StrongNeck S eps x t) {a : ℝ
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem StrongNeck.axialReflection_map_ne (nk : StrongNeck S eps x t) :
     nk.axialReflection.map ≠ nk.map := by
-  intro h
-  have hsrc : (nk.center, (1 : ℝ)) ∈ nk.map.source :=
-    nk.mem_source_of_abs_lt_inv (by rw [abs_one]; exact nk.one_lt_inv_eps)
-  have hsrc' : (nk.center, (-1 : ℝ)) ∈ nk.map.source :=
-    nk.mem_source_of_abs_lt_inv (by rw [abs_neg, abs_one]; exact nk.one_lt_inv_eps)
-  have hkey : nk.map (nk.center, (-1 : ℝ)) = nk.map (nk.center, (1 : ℝ)) := by
-    have hpt : nk.axialReflection.map (nk.center, (1 : ℝ)) = nk.map (nk.center, (1 : ℝ)) := by
-      rw [h]
-    rwa [StrongNeck.axialReflection_map, PartialDiffeomorph.trans_apply,
-      Geometry.Neck.cylinderAxialReflection_apply] at hpt
-  have hinj : (nk.center, (-1 : ℝ)) = (nk.center, (1 : ℝ)) := by
-    have h2 : nk.map.invFun (nk.map (nk.center, (-1 : ℝ))) =
-        nk.map.invFun (nk.map (nk.center, (1 : ℝ))) := by rw [hkey]
-    rw [nk.map.left_inv' hsrc', nk.map.left_inv' hsrc] at h2
-    exact h2
-  have : (-1 : ℝ) = 1 := congrArg Prod.snd hinj
-  norm_num at this
+  rw [StrongNeck.axialReflection_map]
+  exact Geometry.Neck.cylinderAxialReflection_trans_ne
+    (nk.mem_source_of_abs_lt_inv (by rw [abs_one]; exact nk.one_lt_inv_eps))
+    (nk.mem_source_of_abs_lt_inv (by rw [abs_neg, abs_one]; exact nk.one_lt_inv_eps))
 
 end MapDistinctness
 

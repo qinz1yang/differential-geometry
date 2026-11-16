@@ -46,4 +46,17 @@ def SpatialNeck.axialReflection (nk : SpatialNeck g eps p) : SpatialNeck g eps p
     (nk : SpatialNeck g eps p) (q : Sphere 2) (t : ℝ) :
     (SpatialNeck.axialReflection nk).map (q, t) = nk.map (q, -t) := rfl
 
+theorem SpatialNeck.axialReflection_map_ne (nk : SpatialNeck g eps p) :
+    nk.axialReflection.map ≠ nk.map := by
+  have h1 : (1 : ℝ) < eps⁻¹ := by
+    have h : (1 / 11 : ℝ)⁻¹ < eps⁻¹ :=
+      (inv_lt_inv₀ (by norm_num : (0 : ℝ) < 1 / 11) nk.eps_pos).2 nk.eps_small
+    norm_num at h
+    linarith
+  have hpos : (nk.center, (1 : ℝ)) ∈ nk.map.source :=
+    nk.domain ⟨mem_univ _, by linarith, h1⟩
+  have hneg : (nk.center, (-1 : ℝ)) ∈ nk.map.source :=
+    nk.domain ⟨mem_univ _, by linarith, by linarith⟩
+  exact cylinderAxialReflection_trans_ne hpos hneg
+
 end DifferentialGeometry.Geometry.Neck
