@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.Background
+public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
@@ -50,7 +51,6 @@ open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
 
-abbrev _root_.DifferentialGeometry.Topology.Manifold.ThreeSpaceModel := ThreeModel
 abbrev _root_.DifferentialGeometry.Geometry.Neck.Cylinder := Sphere 2 × ℝ
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -91,28 +91,6 @@ structure _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricCompariso
       pullback s y (fun _ => v) ≤ (1 + eps) * (h s).inner y v v
   close : ∀ a b, a + 2 * b ≤ order → ∀ s ∈ times, ∀ y ∈ U,
     tensor02CovDerivNormWith (I := J) a (jet b s) (h s) (h s) y ≤ eps
-
-structure _root_.DifferentialGeometry.Geometry.Neck.ProjectivePresentation
-    (Z : Type*) [TopologicalSpace Z] [ChartedSpace ThreeSpace Z] where
-  quotient : Sphere 3 → Z
-  smooth : ContMDiff (𝓡 3) ThreeSpaceModel ∞ quotient
-  onto : Function.Surjective quotient
-  fibers : ∀ a b : Sphere 3,
-    quotient a = quotient b ↔ a = b ∨ (a : EuclideanSpace ℝ (Fin 4)) = -(b : EuclideanSpace ℝ (Fin 4))
-  local_diffeo : ∀ a, Function.Bijective (mfderiv (𝓡 3) ThreeSpaceModel quotient a)
-
-inductive _root_.DifferentialGeometry.Geometry.Neck.CapCore (X : Set M) : Type (u + 1)
-  | ball (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞)
-      (contains : Metric.closedBall (0 : ThreeSpace) 1 ⊆ F.source)
-      (image_eq : F '' Metric.closedBall (0 : ThreeSpace) 1 = X) : CapCore X
-  | projective (Z : Type u) [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
-      [IsManifold ThreeSpaceModel ∞ Z] [T2Space Z] [CompactSpace Z]
-      (presentation : DifferentialGeometry.Geometry.Neck.ProjectivePresentation Z)
-      (ball : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace Z ∞)
-      (contains_ball : Metric.closedBall (0 : ThreeSpace) 2 ⊆ ball.source)
-      (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Z M ∞)
-      (contains : (ball '' Metric.ball (0 : ThreeSpace) 1)ᶜ ⊆ F.source)
-      (image_eq : F '' (ball '' Metric.ball (0 : ThreeSpace) 1)ᶜ = X) : CapCore X
 
 inductive _root_.DifferentialGeometry.Geometry.Neck.PositiveComponent (U : Set M) : Type (u + 1)
   | sphere (F : PartialDiffeomorph (𝓡 3) ThreeSpaceModel (Sphere 3) M ∞)

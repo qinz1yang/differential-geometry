@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBoundary
 public import DifferentialGeometry.Topology.PuncturedConnected
-public import DifferentialGeometry.Geometry.Neck.CapRegionStructure
+public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 
 @[expose] public section
 open DifferentialGeometry.Geometry.Metric

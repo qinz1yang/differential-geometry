@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Geometry.Manifold.Instances.Sphere
-public import DifferentialGeometry.Geometry.Neck.CapRegionStructure
+public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 public import DifferentialGeometry.Geometry.Neck.PositiveComponent
 public import DifferentialGeometry.Topology.Manifold.InverseFunction
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Globalization

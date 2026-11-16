@@ -5,6 +5,8 @@ public import DifferentialGeometry.Topology.Connected.OpenPartition
 public import DifferentialGeometry.Topology.Embedding.Factor
 public import DifferentialGeometry.Topology.Embedding.LocalSeparation
 public import DifferentialGeometry.Topology.SphereSeparation.HalfSpaceClosure
+import DifferentialGeometry.Topology.Manifold.SliceEmbedding
+import DifferentialGeometry.Topology.Manifold.SphereBoundaryDomain
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -31,28 +33,11 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 omit [SigmaCompactSpace M] in
 theorem LocalCap.outer_boundary_isSmoothEmbedding (cap : LocalCap S eps x t U) :
-    Manifold.IsSmoothEmbedding SphereModel Topology.Manifold.ThreeSpaceModel ∞ (fun z : Sphere 2 => cap.tubeMap (z, 1)) := by
-  let f : Sphere 2 → Geometry.Neck.Cylinder := fun z => (z, 1)
-  have hf : Manifold.IsSmoothEmbedding SphereModel Geometry.Neck.CylinderModel ∞ f :=
-    (Manifold.IsSmoothEmbedding.id : Manifold.IsSmoothEmbedding SphereModel SphereModel ∞ (Prod.fst ∘ f)).of_comp
-      (J := Geometry.Neck.CylinderModel) (by simp) (contMDiff_id.prodMk contMDiff_const) contMDiff_fst
-  have hsrc (z : Sphere 2) : f z ∈ cap.tubeMap.source :=
-    cap.tube_domain ⟨mem_univ _, zero_le_one, le_rfl⟩
-  have hcont : ContMDiff SphereModel Topology.Manifold.ThreeSpaceModel ∞ (cap.tubeMap ∘ f) :=
-    contMDiffOn_univ.mp (cap.tubeMap.contMDiffOn_toFun.comp hf.contMDiff.contMDiffOn
-      (fun z _ => hsrc z))
-  have hinj : Function.Injective (cap.tubeMap ∘ f) := by
-    intro a b hab
-    exact congrArg Prod.fst (cap.tubeMap.toPartialEquiv.injOn (hsrc a) (hsrc b) hab)
-  refine ⟨DifferentialGeometry.Topology.Manifold.isImmersion_of_injective_mfderiv (by simp) hcont ?_,
-    (hcont.continuous.isClosedEmbedding hinj).isEmbedding⟩
-  intro z
-  change Function.Injective (mfderiv SphereModel Topology.Manifold.ThreeSpaceModel (cap.tubeMap ∘ f) z)
-  have hlocal := cap.tubeMap.isLocalDiffeomorphAt Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel ∞ (hsrc z)
-  rw [mfderiv_comp z (hlocal.contMDiffAt.mdifferentiableAt (by simp))
-    (hf.contMDiff.mdifferentiable (by simp) z)]
-  exact (hlocal.mfderivToContinuousLinearEquiv (by simp)).injective.comp
-    ((hf.isImmersion.isImmersionAt z).mfderiv_injective (by simp))
+    Manifold.IsSmoothEmbedding SphereModel Topology.Manifold.ThreeSpaceModel ∞ (fun z : Sphere 2 => cap.tubeMap (z, 1)) :=
+  (fun (_ : T2Space M) =>
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.isSmoothEmbedding_slice
+      (I := SphereModel) (J := Topology.Manifold.ThreeSpaceModel) (B := Sphere 2) (M := M)
+      cap.tubeMap 1 (fun z => cap.tube_domain ⟨mem_univ z, zero_le_one, le_rfl⟩)) inferInstance
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem LocalCap.range_outer_boundary_eq (cap : LocalCap S eps x t U) :
@@ -95,32 +80,13 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 omit [SigmaCompactSpace M] in
 theorem LocalCap.isConnected_interior_and_compl [PreconnectedSpace M]
-    (cap : LocalCap S eps x t U) : IsConnected (interior U) ∧ IsConnected Uᶜ := by
-  let _ : ConnectedSpace (Sphere 2) := Subtype.connectedSpace
-    (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp))
-      (0 : EuclideanSpace ℝ (Fin 3)) zero_le_one)
-  have hc : IsClosed U := cap.isCompact_carrier.isClosed
-  have hi : (interior U).Nonempty := ⟨x, cap.core_inside (interior_subset cap.center_inside)⟩
-  have hfront : (frontier U).Nonempty := by
-    let p : Sphere 2 := ⟨EuclideanSpace.single 0 1, by simp [PiLp.norm_single]⟩
-    refine ⟨cap.tubeMap (p, 1), ?_⟩
-    rw [← cap.outer_boundary]
-    exact ⟨(p, 1), ⟨mem_univ _, rfl⟩, rfl⟩
-  have hext : Uᶜ.Nonempty := by
-    by_contra h
-    have hU : U = univ := eq_univ_of_forall fun y => by
-      by_contra hy
-      exact h ⟨y, hy⟩
-    simp only [hU, frontier_univ, Set.not_nonempty_empty] at hfront
-  have hcover : interior U ∪ Uᶜ = (frontier U)ᶜ := by
-    rw [compl_frontier_eq_union_interior, hc.isOpen_compl.interior_eq]
-  have hcard : ENat.card (ConnectedComponents ↥(interior U ∪ Uᶜ)) ≤ 2 := by
-    rw [hcover, ← cap.range_outer_boundary_eq]
-    exact cap.outer_boundary_isSmoothEmbedding.card_connectedComponents_compl_le_two_of_compact
-      (by simp [ThreeSpace])
-  exact DifferentialGeometry.Topology.isConnected_open_partition_of_card_connectedComponents_le_two
-    isOpen_interior hc.isOpen_compl
-    (disjoint_compl_right.mono_left interior_subset) hi hext hcard
+    (cap : LocalCap S eps x t U) : IsConnected (interior U) ∧ IsConnected Uᶜ :=
+  DifferentialGeometry.Topology.Manifold.isConnected_interior_and_compl_of_sphere_boundary
+    cap.isCompact_carrier.isClosed
+    ⟨x, cap.core_inside (interior_subset cap.center_inside)⟩
+    (fun z : Sphere 2 => cap.tubeMap (z, 1))
+    cap.outer_boundary_isSmoothEmbedding
+    cap.range_outer_boundary_eq.symm
 
 omit [SigmaCompactSpace M] in
 theorem LocalCap.complementary_region [PreconnectedSpace M] [CompactSpace M]

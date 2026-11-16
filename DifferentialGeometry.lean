@@ -21648,7 +21648,6 @@ public import DifferentialGeometry.Geometry.Neck.BufferedRotation
 public import DifferentialGeometry.Geometry.Neck.CapAttachment
 public import DifferentialGeometry.Geometry.Neck.CapCoordinates
 public import DifferentialGeometry.Geometry.Neck.CapProfile
-public import DifferentialGeometry.Geometry.Neck.CapRegionStructure
 public import DifferentialGeometry.Geometry.Neck.CapSeparation
 public import DifferentialGeometry.Geometry.Neck.Chart
 public import DifferentialGeometry.Geometry.Neck.ChartAxis
@@ -29121,6 +29120,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.CapCollarMatching
 public import DifferentialGeometry.Topology.ThreeManifold.CapComponentBallChart
 public import DifferentialGeometry.Topology.ThreeManifold.CapComponentDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.CapComponentQuotient
+public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 public import DifferentialGeometry.Topology.ThreeManifold.CapCoreAbsorption
 public import DifferentialGeometry.Topology.ThreeManifold.CapCoreBallReplacement
 public import DifferentialGeometry.Topology.ThreeManifold.CapCoreSimplyConnected

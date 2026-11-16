@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.RelativeBallReplacement
-public import DifferentialGeometry.Geometry.Neck.CapRegionStructure
+public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.Algebra.Category.ModuleCat.Abelian

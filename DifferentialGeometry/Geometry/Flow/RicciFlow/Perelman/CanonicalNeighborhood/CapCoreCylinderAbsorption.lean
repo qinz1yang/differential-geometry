@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.CapCoreAbsorption
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.BallComplementCylinder
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CapCylinder
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CapFilling
-public import DifferentialGeometry.Geometry.Neck.CapRegionStructure
+public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 public import DifferentialGeometry.Analysis.Calculus.SecondDifference
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 import all Mathlib.Algebra.CharZero.Defs
