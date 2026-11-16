@@ -797,6 +797,7 @@ theorem exists_lieCorrectionZeroRiemann_covariantJetNormSq_difference_bound
       dsimp only [C]
       ring
 
+omit [I.Boundaryless] in
 private theorem lieSecondOrder_jet_le
     (g gT gU : SmoothRiemannianMetric I M) :
     covariantJetNormSq (I := I) (M := M) g 2
@@ -868,6 +869,7 @@ private theorem lieSecondOrder_jet_le
             connectionDifferenceSection (I := I) gU g)‖ ^ 2 := by
       rw [Finset.mul_sum]
 
+omit [I.Boundaryless] in
 private theorem lieSecondOrder_jet1_le
     (g gT gU : SmoothRiemannianMetric I M) :
     covariantJetNormSq (I := I) (M := M) g 1

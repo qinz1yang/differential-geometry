@@ -1105,7 +1105,7 @@ theorem connLow_tame
   simpa only [lowJetGrid, Combinatorics.compositionGrid] using
     hpt g₁ P htie hδ_le hδ_nonneg hbound i x
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem kappaSelf_h1
     (g₀ g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
     (htie : ∀ (y : M) (v w : TangentSpace I y),
@@ -1146,7 +1146,7 @@ theorem kappaSelf_h1
     sq_nonneg ‖iteratedCovGrad (I := I) g₀ 0 2 1 P‖,
     sq_nonneg ‖iteratedCovGrad (I := I) g₀ 0 2 2 P‖]
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem kappaSelf_h2
     (g₀ g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
     (htie : ∀ (y : M) (v w : TangentSpace I y),
@@ -1209,7 +1209,7 @@ theorem koszul_covec_sub
     domDomCongrSection_sub]
   module
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem kappa_self_pair_h2
     (g gT gU : SmoothRiemannianMetric I M)
     (T U : SmoothCcTensor g 0 2)

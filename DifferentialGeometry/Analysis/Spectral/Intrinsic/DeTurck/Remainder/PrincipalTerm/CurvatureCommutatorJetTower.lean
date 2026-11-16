@@ -190,6 +190,7 @@ private lemma pointwiseTensorCurvRS_jet_le (g : SmoothRiemannianMetric I M) (r s
         add_le_add (add_le_add h₀ h₁) h₂
     _ = (Real.sqrt (cc₀ j) + Real.sqrt (cc₁ j) + Real.sqrt (cc₂ j)) * Sj := by ring
 
+omit [I.Boundaryless] in
 private lemma curvature_commutator_jet_tower (g : SmoothRiemannianMetric I M) (r s : ℕ) (m : ℕ) :
     ∃ K : ℕ → ℝ, (∀ j, 0 ≤ K j) ∧
       ∀ (j : ℕ) (S : SmoothCcTensor g r s),

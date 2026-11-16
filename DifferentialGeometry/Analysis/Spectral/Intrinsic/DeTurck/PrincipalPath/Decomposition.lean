@@ -191,6 +191,7 @@ theorem lieDecomposition2_cap
   rw [htarget]
   nlinarith [hscaled, sq_nonneg B]
 
+omit [I.Boundaryless] in
 theorem metricPrincipalDefect_cap
     (g : SmoothRiemannianMetric I M) :
     ∃ K : ℝ, 0 ≤ K ∧

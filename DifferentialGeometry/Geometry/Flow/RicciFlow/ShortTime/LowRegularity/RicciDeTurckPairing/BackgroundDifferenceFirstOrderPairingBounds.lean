@@ -99,6 +99,7 @@ private theorem exists_operatorFieldComposition_covariantJetNormSq_one_le_one_tw
         covariantJetNormSq (I := I) (M := M) g 2 W := by
       rw [mul_pow, mul_pow, hAsq, hBsq]
 
+omit [I.Boundaryless] in
 private theorem deTurckLieCovariantDerivativeSecondOrderCoefficient_difference_covariantJetNormSq_one_le
     (g gT gU : SmoothRiemannianMetric I M) :
     covariantJetNormSq (I := I) (M := M) g 1

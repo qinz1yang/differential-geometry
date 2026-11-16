@@ -310,6 +310,7 @@ private lemma pou_sq_mul_le_of_sq_le
     _ ≤ K * L * 3 * (ρ * Q) :=
       mul_le_mul_of_nonneg_right hthree (mul_nonneg hρ hQ)
 
+omit [BoundarylessManifold I M] in
 theorem tensorChartComp_rawConnLap_sq_le_pou_pouSobolev_summand
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     ∃ K : ℝ, 0 ≤ K ∧
@@ -587,6 +588,7 @@ private lemma pouWeightedSummand_aemeasurable_on_chartTarget
     h_prod_cont.aemeasurable h_meas_set
   exact ENNReal.measurable_ofReal.comp_aemeasurable h_prod_aemeas
 
+omit [BoundarylessManifold I M] in
 private lemma sq_eLpNorm_tensorChartComp_le_pou_summand
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     ∃ K : ℝ, 0 ≤ K ∧
@@ -849,7 +851,7 @@ private lemma sq_eLpNorm_tensorChartComp_le_pou_summand
       (I := I) (M := M) g r s T α IJ' j
   rw [h_swap_j]
 
-omit [I.Boundaryless] [T2Space M] [CompactSpace M] in
+omit [I.Boundaryless] [T2Space M] [CompactSpace M] [BoundarylessManifold I M] in
 theorem wtwokTwoNorm_zero_rawTensorConnLap_le_tensorPouSobolevNorm_one
     [I.Boundaryless] [T2Space M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
