@@ -48,30 +48,42 @@ theorem surjective_of_unit_pp_tangent {V H E : Type*} [AddCommGroup V] [Module �
     (hQ : ‖Q - L.starProjection‖ ≤ Ξ) (hΞ : 0 ≤ Ξ) (hsmall : δ + Ξ * (Cu + e + δ) < 1 / 2)
     (Tm : Submodule ℝ H) (hQT : LinearMap.range (Q : H →ₗ[ℝ] H) ≤ Tm)
     (hTdim : Module.finrank ℝ Tm = Module.finrank ℝ E) (hE : Module.finrank ℝ E = 1)
+    (hLdim : Module.finrank ℝ L = 1)
     (κ : H →L[ℝ] E) {m a : ℝ} (hcof : ∀ w ∈ Tm, m * ‖w‖ ≤ a * ‖κ w‖) (hm : 0 < m) :
     Surjective fun v => κ (Q (B v)) := by
-  have hne := ne_zero_of_unit_pp_comparison L D0 B Q w₀ hw₀ hnormal hup hB hQ hΞ hsmall
-  have hrank : Module.finrank ℝ E ≤
-      Module.finrank ℝ (LinearMap.range ((Q : H →ₗ[ℝ] H) ∘ₗ B)) := by
-    rw [hE, Nat.one_le_iff_ne_zero, Ne, Submodule.finrank_eq_zero]
+  have hu : L.orthogonalProjectionOnto (D0 w₀) ≠ 0 := by
     intro h0
-    have hmem : (Q : H →ₗ[ℝ] H) (B w₀) ∈ LinearMap.range ((Q : H →ₗ[ℝ] H) ∘ₗ B) := ⟨w₀, rfl⟩
-    rw [h0, Submodule.mem_bot] at hmem
-    exact hne hmem
-  have hinj : Set.InjOn (κ : H →ₗ[ℝ] E) Tm := by
-    intro w₁ h₁ w₂ h₂ h12
-    have hw : w₁ - w₂ ∈ Tm := Tm.sub_mem h₁ h₂
-    have h0 : κ (w₁ - w₂) = 0 := by
-      rw [map_sub, sub_eq_zero]
-      exact h12
-    have h := hcof _ hw
-    rw [h0, norm_zero, mul_zero] at h
-    have hn : ‖w₁ - w₂‖ = 0 := le_antisymm
-      (le_of_not_gt fun hn => (mul_pos hm hn).not_ge h) (norm_nonneg _)
-    rw [norm_eq_zero, sub_eq_zero] at hn
-    exact hn
-  exact DifferentialGeometry.Analysis.surjective_of_rank_le B (Q : H →ₗ[ℝ] H) Tm hQT
-    (κ : H →ₗ[ℝ] E) hinj hTdim hrank
+    have h1 : L.starProjection (D0 w₀) = 0 := by
+      simpa [Submodule.coe_orthogonalProjectionOnto_apply] using congrArg Subtype.val h0
+    rw [h1, norm_zero] at hw₀
+    linarith
+  have hsurj : Surjective fun t : ℝ =>
+      L.orthogonalProjectionOnto (LinearMap.toSpanSingleton ℝ H (D0 w₀) t) := by
+    intro y
+    obtain ⟨t, ht⟩ := (finrank_eq_one_iff_of_nonzero' _ hu).mp hLdim y
+    exact ⟨t, by simpa [LinearMap.toSpanSingleton_apply, map_smul] using ht⟩
+  have hcomp := surjective_comp_of_rank_comparison (V := ℝ) (H := H) (E := E)
+    L (0 : ℝ →ₗ[ℝ] ℝ →ₗ[ℝ] ℝ) (fun t : ℝ => |t|) (fun _ ht => abs_pos.mpr ht)
+    (LinearMap.toSpanSingleton ℝ H (D0 w₀)) (LinearMap.toSpanSingleton ℝ H (B w₀)) Q
+    hsurj
+    (fun t => by
+      simpa [LinearMap.toSpanSingleton_apply, map_smul, ← smul_sub, norm_smul,
+        Real.norm_eq_abs, mul_comm] using
+        mul_le_mul_of_nonneg_left hnormal.le (abs_nonneg t))
+    (fun t _ => by
+      have h := mul_le_mul_of_nonneg_left hw₀ (abs_nonneg t)
+      simpa [LinearMap.toSpanSingleton_apply, map_smul, norm_smul, Real.norm_eq_abs,
+        mul_comm, mul_assoc] using h)
+    (fun t => by
+      simpa [LinearMap.toSpanSingleton_apply, map_smul, norm_smul, Real.norm_eq_abs,
+        mul_comm] using mul_le_mul_of_nonneg_left hup (abs_nonneg t))
+    (fun t => by
+      simpa [LinearMap.toSpanSingleton_apply, ← smul_sub, norm_smul, Real.norm_eq_abs,
+        mul_comm] using mul_le_mul_of_nonneg_left hB (abs_nonneg t))
+    hQ hΞ hsmall Tm hQT (hTdim.trans (hE.trans hLdim.symm)) (hLdim.trans hE.symm) κ hcof hm
+  intro y
+  obtain ⟨t, ht⟩ := hcomp y
+  exact ⟨t • w₀, by simpa [LinearMap.toSpanSingleton_apply, map_smul] using ht⟩
 
 theorem stage_rank_small_delta {Ξ Ω Cu e δ : ℝ} (hΩ : 1 ≤ Ω) (hΞ0 : 0 ≤ Ξ)
     (hΞ : Ξ < 1 / (1000 * (Ω + 1))) (hCu : Cu ≤ 3 * Ω) (he : e ≤ 1)
@@ -330,7 +342,7 @@ theorem edge_stage_finish (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw
           one_div_le_one_div_of_le (by norm_num) (by linarith only [hΩ])
         linarith only [he2, h48])
       (hHd.le.trans (C.c_le 0)))
-    Tm hT.1 hTdim' (Module.finrank_self ℝ) ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) hcof' hm0
+    Tm hT.1 hTdim' (Module.finrank_self ℝ) (hdim1.trans (Module.finrank_self ℝ)) ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) hcof' hm0
   intro y
   obtain ⟨v, hv⟩ := hsurj y
   refine ⟨(ρ i)⁻¹ • v, ?_⟩

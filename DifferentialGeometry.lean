@@ -3997,6 +3997,7 @@ public import DifferentialGeometry.Analysis.Schauder.Parabolic.EvolvingMetric
 public import DifferentialGeometry.Analysis.Schauder.Parabolic.Jet.Compactness
 public import DifferentialGeometry.Analysis.Schauder.Parabolic.Jet.Convergence
 public import DifferentialGeometry.Analysis.Sequences.MonotoneRecurrence
+public import DifferentialGeometry.Analysis.Series.DyadicStepGap
 public import DifferentialGeometry.Analysis.Series.MultiplicativeDensity
 public import DifferentialGeometry.Analysis.Sobolev.Absorption
 public import DifferentialGeometry.Analysis.Sobolev.AddCircle.Composition
@@ -8928,6 +8929,7 @@ public import DifferentialGeometry.Geometry.Comparison.Splitting.LineRank
 public import DifferentialGeometry.Geometry.Comparison.Splitting.MetricApproximateLineLimit
 public import DifferentialGeometry.Geometry.Comparison.Splitting.MetricLineLimit
 public import DifferentialGeometry.Geometry.Comparison.Splitting.RicciTwoEnds
+public import DifferentialGeometry.Geometry.Comparison.Splitting.ThreeManifold
 public import DifferentialGeometry.Geometry.Comparison.Splitting.TwoEndsMetricLine
 public import DifferentialGeometry.Geometry.Comparison.Splitting.TwoEndsScalarBound
 public import DifferentialGeometry.Geometry.Comparison.Splitting.WarpedProduct
@@ -19528,6 +19530,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.ClosedBall
 public import DifferentialGeometry.Geometry.Metric.Approximation.ClosedBallConvergence
 public import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderDistance
 public import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderEnclosure
+public import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderNearestDirections
 public import DifferentialGeometry.Geometry.Metric.Approximation.CommonCoordinateCancellation
 public import DifferentialGeometry.Geometry.Metric.Approximation.CommonLongChordEstimates
 public import DifferentialGeometry.Geometry.Metric.Approximation.CommonSourceControl
@@ -19550,6 +19553,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.Cylinder
 public import DifferentialGeometry.Geometry.Metric.Approximation.DimensionLimit
 public import DifferentialGeometry.Geometry.Metric.Approximation.DirectedSplittingCompatibility
 public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeBandEnclosure
+public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeBandGradient
 public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeBorderAdapters
 public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeBorderAdaptersApplications
 public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeBorderLifts
@@ -19562,6 +19566,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeHalfPlaneMo
 public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeHeight
 public import DifferentialGeometry.Geometry.Metric.Approximation.EdgePoint
 public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeRescalingBounds
+public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeScaledSmoothing
 public import DifferentialGeometry.Geometry.Metric.Approximation.Enclosure
 public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointModel
 public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
@@ -19733,6 +19738,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.ScaledProductAn
 public import DifferentialGeometry.Geometry.Metric.Approximation.ScaledProductCollapse
 public import DifferentialGeometry.Geometry.Metric.Approximation.SelectedModelOneEnd
 public import DifferentialGeometry.Geometry.Metric.Approximation.SequentialPrescribedSplitting
+public import DifferentialGeometry.Geometry.Metric.Approximation.SharedEdgeSmoothing
 public import DifferentialGeometry.Geometry.Metric.Approximation.ShortTestAnchorCosines
 public import DifferentialGeometry.Geometry.Metric.Approximation.SlimChartCutoffSupport
 public import DifferentialGeometry.Geometry.Metric.Approximation.SmallErrorKleinerLott
@@ -31408,7 +31414,3 @@ public import DifferentialGeometry.Topology.VectorField.RiemannianGradientLinear
 public import DifferentialGeometry.Topology.VectorField.Spanning
 public import DifferentialGeometry.Topology.VectorField.Transport
 public import DifferentialGeometry.Topology.VectorField.VerticalLinearization
-public import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderNearestDirections
-public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeScaledSmoothing
-public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeBandGradient
-public import DifferentialGeometry.Geometry.Metric.Approximation.SharedEdgeSmoothing

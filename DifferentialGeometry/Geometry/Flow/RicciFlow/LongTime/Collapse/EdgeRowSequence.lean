@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeQuotientModelDerivatives
-public import DifferentialGeometry.Geometry.Collapse.EdgeRowModelChart
+public import DifferentialGeometry.Geometry.Comparison.Splitting.ThreeManifold
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowSlab
 public import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabEnclosure
 public import DifferentialGeometry.Geometry.Collapse.EdgeValueComparison
@@ -160,7 +160,7 @@ theorem eventually_edgeSourceSlab_disk_bundle
   have _ : CompleteSpace N := complete_of_proper
   have _ : SecondCountableTopology N := secondCountable_of_proper
   obtain ⟨S, mS, cS, iS, ψ, κ0, Θ, hcS, hconnS, ⟨oS⟩, hsecS, hRS, he, hpull, hvert⟩ :=
-    edgeRowModelChart_of_carrier G hk2 hGnorm hGsec oN e
+    ExactSplitting.exists_productChart_of_metricSplitting G hk2 hGnorm hGsec oN e
   let _ := mS
   let _ := cS
   have _ := iS

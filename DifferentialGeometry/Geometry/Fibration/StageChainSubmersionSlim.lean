@@ -175,30 +175,67 @@ theorem slim_stage_core (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
     have h := C.slim_retained_coordinate R j hx rfl hp (by linarith only [hη, hΔ]) v hv
     rw [ContinuousLinearMap.comp_apply, div_mul_eq_mul_div, one_mul, div_le_iff₀ (by positivity)]
     exact h.trans_eq (mul_comm _ _)
-  refine (StageOutput.ambient_injOn_tangent O ⟨_, hx⟩ hz
-    (axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
-    (norm_slimCoord_le j) hm (R.eps_lt_margin 2).2).elim fun Tm hT =>
-      (C.slim_stage_rank R O hx hz).elim fun i hrank => ?_
+  have : FiniteDimensional ℝ (TangentSpace 𝓘(ℝ, E3) p) := inferInstanceAs (FiniteDimensional ℝ E3)
+  obtain ⟨i, hPP⟩ := C.test2.2.2.1 _ hx
+  obtain ⟨Hd, hH⟩ := C.stage_derivative_lt.2.1
+  have hPPp := hPP p rfl
+  have hρi := hρ i.1
+  have hΞ0 := (C.numbers.1 2).1
+  have hQ := (O.ambient_value_deriv hx hz).2.2
+  obtain ⟨Tm, hQT, hTdim, hcof⟩ :=
+    _root_.DifferentialGeometry.MetricGeometry.CloudManifold.ambient_tangent_coframe O ⟨_, hx⟩ hz
+      (axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
+      (norm_slimCoord_le j) hm (R.eps_lt_margin 2).2
+  have hm0 : 0 < 1 / (2 * gafGraphOmega) - Ξ 2 / 3 := by
+    linarith [(R.eps_lt_margin 2).2]
+  have hcof' : ∀ w ∈ Tm, (1 / (2 * gafGraphOmega) - Ξ 2 / 3) * ‖w‖ ≤
+      ((1 + Ξ 2 / 3) * ρ j.1) *
+        ‖((ρ j.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j)) w‖ := by
+    intro w hw
+    have h := hcof w hw
+    rw [smul_apply, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hρj)]
+    have hr : ρ j.1 * ((ρ j.1)⁻¹ *
+        ‖(axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j)) w‖) =
+        ‖(axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j)) w‖ := by
+      field_simp
+    calc _ ≤ (1 + Ξ 2 / 3) *
+          ‖(axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j)) w‖ := h
+      _ = _ := by rw [mul_assoc, hr]
   have hLdim : Module.finrank ℝ (C.plane 2 (cgpProjMap P.toLocalChartFamily P.zero
       (cgpSlimProjectionTags P.toLocalChartFamily P.zero) p)) = Module.finrank ℝ ℝ := by
     rw [(C.test2.1 _ hx).1, Module.finrank_self]
     rfl
-  have hρi := hρ i.1
-  have hs := surjective_of_rank_le
-    (((ρ i.1)⁻¹ • ((gafStageQ P.toLocalChartFamily P.zero 2).starProjection.comp
-      (mvfderiv 𝓘(ℝ, E3) C.g₂ p)) : TangentSpace 𝓘(ℝ, E3) p →L[ℝ] BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :
+  have hsurj := surjective_comp_of_rank_comparison (V := TangentSpace 𝓘(ℝ, E3) p)
+    (C.plane 2 (cgpProjMap P.toLocalChartFamily P.zero
+      (cgpSlimProjectionTags P.toLocalChartFamily P.zero) p))
+    (ContinuousLinearMap.toLinearMap₁₂ (g.inner p))
+    (fun w => Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner p w w))
+    (fun w hw => Real.sqrt_pos.mpr (mul_pos (by positivity) (g.pos p w hw)))
+    (((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
+      (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) p :
+      TangentSpace 𝓘(ℝ, E3) p →L[ℝ] BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :
         TangentSpace 𝓘(ℝ, E3) p →ₗ[ℝ] BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
-    (fderiv ℝ O.ambient z : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) Tm hT.1
-    (axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j) : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) hT.2.2
-    (hT.2.1.trans hLdim) (hLdim ▸ hrank)
+    (((ρ i.1)⁻¹ • ((gafStageQ P.toLocalChartFamily P.zero 2).starProjection.comp
+      (mvfderiv 𝓘(ℝ, E3) C.g₂ p)) :
+      TangentSpace 𝓘(ℝ, E3) p →L[ℝ] BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :
+        TangentSpace 𝓘(ℝ, E3) p →ₗ[ℝ] BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+    (fderiv ℝ O.ambient z) (δ := Hd)
+    hPPp.1 hPPp.2.1 (fun w hw => hPPp.2.2.1 w (fun k hk => by simpa using hw k hk)) hPPp.2.2.2
+    (C.slim_stage_input_close p hH.2 hρi) hQ hΞ0.le (C.slim_rank_margin R hH.1)
+    Tm hQT hTdim hLdim ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
+    hcof' hm0
   intro y
-  refine (hs (ρ j.1 * y)).elim fun v hv => ⟨(ρ i.1)⁻¹ • v, ?_⟩
-  have hv' : axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j)
+  obtain ⟨v, hv⟩ := hsurj y
+  refine ⟨(ρ i.1)⁻¹ • v, ?_⟩
+  have hv' : ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
       (fderiv ℝ O.ambient z ((gafStageQ P.toLocalChartFamily P.zero 2).starProjection
-        (mvfderiv 𝓘(ℝ, E3) C.g₂ p ((ρ i.1)⁻¹ • v)))) = ρ j.1 * y := by
-    rw [map_smul, map_smul]
-    exact hv
-  rw [smul_apply, hv', smul_eq_mul, ← mul_assoc, inv_mul_cancel₀ hρj.ne', one_mul]
+        (mvfderiv 𝓘(ℝ, E3) C.g₂ p ((ρ i.1)⁻¹ • v)))) = y := by
+    rw [map_smul, map_smul, map_smul, map_smul]
+    change ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
+      (fderiv ℝ O.ambient z ((ρ i.1)⁻¹ • ((gafStageQ P.toLocalChartFamily P.zero 2).starProjection
+        (mvfderiv 𝓘(ℝ, E3) C.g₂ p v)))) = _ at hv
+    simpa [map_smul] using hv
+  exact hv'
 
 theorem slimKappa_starProjection (j : P.slim.finite_centres.toFinset) (y : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :
     ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))

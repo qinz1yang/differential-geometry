@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Comparison.Splitting.ThreeManifold
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowSlabHpreserving
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
@@ -166,7 +167,7 @@ theorem eventually_edgeSourceSlab_disk_bundle_Hpreserving
   have _ : CompleteSpace N := complete_of_proper
   have _ : SecondCountableTopology N := secondCountable_of_proper
   obtain ⟨S, mS, cS, iS, ψ, κ0, Θ, hcS, hconnS, ⟨oS⟩, hsecS, hRS, he, hpull, hvert⟩ :=
-    edgeRowModelChart_of_carrier G hk2 hGnorm hGsec oN e
+    ExactSplitting.exists_productChart_of_metricSplitting G hk2 hGnorm hGsec oN e
   let _ := mS
   let _ := cS
   have _ := iS

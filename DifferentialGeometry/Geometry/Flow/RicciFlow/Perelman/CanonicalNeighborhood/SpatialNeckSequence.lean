@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Series.DyadicStepGap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckAnnulus
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckSeparation
 public import DifferentialGeometry.Topology.Connected.FrontierChain
@@ -30,29 +31,6 @@ private theorem sqrt_le_two_mul_sqrt_of_le_four_mul {x y : ℝ}
     (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) (Real.sqrt_nonneg y))).mp
   simpa only [mul_pow, Real.sq_sqrt hx, Real.sq_sqrt hy,
     show (2 : ℝ) ^ 2 = 4 from by norm_num] using hxy
-
-private theorem sequence_gap_gt_six_fifths_step_sum
-    (x step : ℕ → ℝ) (hmono : StrictMono x) (hpos : ∀ n, 0 < step n)
-    (hspacing : ∀ n, step n ≤ 2 * step (n + 1) ∧ step (n + 1) ≤ 2 * step n)
-    (hstep : ∀ n, x (n + 1) = x n + step n)
-    (i j : ℕ) (hij : i + 1 < j) :
-    (6 : ℝ) / 5 * (step i + step j) < x (j + 1) - x i := by
-  by_cases hj : j = i + 2
-  · subst j
-    have hh := (hspacing (i + 1)).2
-    have hj' : i + 1 + 1 = i + 2 := by omega
-    rw [hj'] at hh
-    linarith only [hh, hpos i, hpos (i + 2), (hspacing i).1,
-      hstep i, hstep (i + 1), hstep (i + 2)]
-  · have hjpos : 1 ≤ j := by omega
-    have hprev : j - 1 + 1 = j := Nat.sub_add_cancel hjpos
-    have hc := (hspacing (j - 1)).2
-    rw [hprev] at hc
-    have hjstep := hstep (j - 1)
-    rw [hprev] at hjstep
-    have hmiddle := hmono.monotone (show i + 1 + 1 ≤ j - 1 by omega)
-    linarith only [hc, hjstep, hmiddle, hpos i, hpos j, (hspacing i).1,
-      hstep i, hstep (i + 1), hstep j]
 
 private theorem step_lt_remaining_length {eps Q gap : ℝ}
     (heps : 0 < eps) (hQ : 0 < Q) (hgap : 0 < gap)
@@ -337,9 +315,8 @@ theorem exists_spatialNeck_sequence_along_isometric_curve
             div_le_two_mul_div_of_le_two_mul hi hn' hn (hscale n).1
       have hfar (i j : ℕ) (hij : i + 1 < j) :
           (6 : ℝ) / 5 * (d (s i) + d (s j)) < (s (j + 1) : ℝ) - s i := by
-        exact sequence_gap_gt_six_fifths_step_sum
-          (fun n => (s n : ℝ)) (fun n => d (s n)) hmono
-          (fun n => hd (s n)) hspacing hstep i j hij
+        exact DifferentialGeometry.Analysis.six_fifths_mul_step_sum_lt_gap
+          hmono (fun n => hd (s n)) hspacing hstep hij
       intro i j hij
       apply Set.disjoint_left.mpr
       intro z hzi hzj

@@ -132,49 +132,13 @@ theorem exists_minimizing_curve_speed
   have hEnorm : Riemannian.IsMetricNorm (I := ThreeModel) (M := Q.Carrier) g := by
     intro x v
     exact Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := ThreeModel) g x v
-  obtain ⟨v, hv, hnorm⟩ :=
-    Riemannian.Exponential.minExp_of_ne_top
-      g hEnorm p q hfin
-  let γ : ℝ → Q.Carrier := Riemannian.Exponential.intrinsicGeodesic g hEnorm p v
-  let c : ℝ := Real.sqrt (g.inner p v v)
-  have hc : 0 ≤ c := Real.sqrt_nonneg _
-  have hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ γ :=
-    Riemannian.Exponential.intrinsicGeodesic_contMDiff g hEnorm p v
-  have hγ0 : γ 0 = p := Riemannian.Exponential.intrinsicGeodesic_zero g hEnorm p v
-  have hγ1 : γ 1 = q := hv
-  have hspeed (t : ℝ) : riemannianCurveSpeed g γ t = c := by
-    exact congrArg Real.sqrt
-      (Riemannian.Exponential.intrinsicGeodesic_speedSq_eq g hEnorm p v t)
-  have hlen (l r : ℝ) (_hlr : l ≤ r) :
-      riemannianCurveELength g γ l r = ENNReal.ofReal (c * (r - l)) := by
-    unfold riemannianCurveELength
-    simp_rw [hspeed]
-    rw [setLIntegral_const, Real.volume_Icc, ← ENNReal.ofReal_mul hc]
-  have hupper (l r : ℝ) (hlr : l ≤ r) :
-      riemannianEDistOf g (γ l) (γ r) ≤ ENNReal.ofReal (c * (r - l)) := by
-    exact (edist_le_elength g hlr (hγ.of_le (by simp)).contMDiffOn).trans_eq (hlen l r hlr)
-  have hfinite (l r : ℝ) (hlr : l ≤ r) : riemannianEDistOf g (γ l) (γ r) ≠ ⊤ :=
-    ne_top_of_le_ne_top ENNReal.ofReal_ne_top (hupper l r hlr)
-  have hupperReal (l r : ℝ) (hlr : l ≤ r) :
-      (riemannianEDistOf g (γ l) (γ r)).toReal ≤ c * (r - l) := by
-    have h := ENNReal.toReal_mono ENNReal.ofReal_ne_top (hupper l r hlr)
-    simpa only [ENNReal.toReal_ofReal (mul_nonneg hc (sub_nonneg.mpr hlr))] using h
-  have h01 : (riemannianEDistOf g (γ 0) (γ 1)).toReal = c := by
-    rw [hγ0, hγ1]
-    exact hnorm.symm
-  refine ⟨γ, c, hc, hγ, hγ0, hγ1, hspeed, hlen, ?_⟩
-  intro l r hl hlr hr
-  apply (ENNReal.toReal_eq_toReal_iff' (hfinite l r hlr) ENNReal.ofReal_ne_top).mp
-  rw [ENNReal.toReal_ofReal (mul_nonneg hc (sub_nonneg.mpr hlr))]
-  refine le_antisymm (hupperReal l r hlr) ?_
-  have htri1 := riemannianEDistOf_toReal_triangle g (γ 0) (γ r) (γ 1)
-    (hfinite 0 r (hl.trans hlr)) (hfinite r 1 hr)
-  have htri2 := riemannianEDistOf_toReal_triangle g (γ 0) (γ l) (γ r)
-    (hfinite 0 l hl) (hfinite l r hlr)
-  rw [h01] at htri1
-  have ha := hupperReal 0 l hl
-  have hb := hupperReal r 1 hr
-  nlinarith
+  obtain ⟨γ, c, hc, hγ, hγ0, hγ1, hspeed, hlen, hdist⟩ :=
+    Riemannian.Exponential.exists_minimizing_geodesic_of_finite_distance g hEnorm p q hfin
+  refine ⟨γ, c, hc, hγ, hγ0, hγ1, fun t => ?_, fun l r hlr => ?_, hdist⟩
+  · exact (ENNReal.ofReal_eq_ofReal_iff (riemannianCurveSpeed_nonneg g γ t) hc).mp
+      ((hEnorm (γ t) (mfderiv 𝓘(ℝ, ℝ) ThreeModel γ t (1 : ℝ))).symm.trans (hspeed t))
+  · rw [riemannianCurveELength_eq_pathELength]
+    exact hlen l r hlr
 
 local notation "𝒯" => StandardCap.transitionEnd
 

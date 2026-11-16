@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Comparison.Splitting.ThreeManifold
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LConsMergeNoncompact
 public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
@@ -170,7 +171,7 @@ theorem edgeChart_productModel_threshold {Δ μ τ : ℝ} {Λ : ℝ≥0} (hΔ : 
     rfl
   have hk2 : (2 : ℕ∞) ≤ (k : ℕ∞) := by exact_mod_cast (show 2 ≤ k by omega)
   obtain ⟨S, mS, cS, iS, ψ, κ0, Θ, -, -, ⟨oS⟩, hsecS, hRS, heΘ, hpull, -⟩ :=
-    edgeRowModelChart_of_carrier G' hk2 hGnorm (fun x u w => hsecG x u w) oN e
+    ExactSplitting.exists_productChart_of_metricSplitting G' hk2 hGnorm (fun x u w => hsecG x u w) oN e
   let _ := mS
   let _ := cS
   have _ := iS
