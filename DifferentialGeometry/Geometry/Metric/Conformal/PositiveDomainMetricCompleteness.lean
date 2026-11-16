@@ -19,15 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M] [SecondCountableTopology M]
 
-omit [SecondCountableTopology M] in
-theorem canonicalPositiveDomainMetric_eq_geometry
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {δ : M → ℝ}
-    (hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ)
-    (U : TopologicalSpace.Opens M) (hU : ∀ x : M, x ∈ U ↔ 0 < δ x) :
-    canonicalPositiveDomainMetric g hδ U hU =
-      DifferentialGeometry.Geometry.Metric.canonicalPositiveDomainMetric g hδ U hU :=
-  rfl
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem canonicalPositiveDomainMetric_complete

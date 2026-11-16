@@ -21,10 +21,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem smoothCutoff_eq_barrierProfile_cutoff (a r : ℝ) :
-    smoothCutoff a r = Metric.smoothCutoff a r :=
-  rfl
-
 theorem canonicalPositiveDomainMetric_eq
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]

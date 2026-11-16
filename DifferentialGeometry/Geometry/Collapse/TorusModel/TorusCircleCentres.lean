@@ -23,9 +23,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 attribute [local instance] DifferentialGeometry.FlatTorus.torusMetricSpace
 
 
-private theorem torNode_eq_general (R : ℝ) (a b : ℤ) :
-    DifferentialGeometry.FlatTorus.torNode R a b = DifferentialGeometry.FlatTorus.torNode R a b := rfl
-
 
 
 
@@ -55,11 +52,6 @@ variable (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {R : ℝ} (N : ℕ
 def torCentres (R : ℝ) (N : ℕ) : Set (DifferentialGeometry.FlatTorus.Tor Λ) :=
   (fun m : ℤ × ℤ => DifferentialGeometry.FlatTorus.torPi Λ (DifferentialGeometry.FlatTorus.torNode R m.1 m.2)) '' (Ico (0 : ℤ) N ×ˢ Ico (0 : ℤ) N)
 
-
-theorem flatTorus_torNode_eq (R : ℝ) (a b : ℤ) :
-    DifferentialGeometry.FlatTorus.torNode R a b = DifferentialGeometry.FlatTorus.torNode R a b := by
-  ext i
-  fin_cases i <;> rfl
 
 theorem flatTorus_planeL_eq : DifferentialGeometry.FlatTorus.planeL = planeL := by
   ext x i
@@ -99,7 +91,7 @@ include hL0 hL1 in
 theorem torPi_node_shift (a b k₀ k₁ : ℤ) :
     DifferentialGeometry.FlatTorus.torPi Λ (DifferentialGeometry.FlatTorus.torNode R (a + N * k₀) (b + N * k₁)) =
       DifferentialGeometry.FlatTorus.torPi Λ (DifferentialGeometry.FlatTorus.torNode R a b) := by
-  simpa only [toFlatTorusPeriods, torNode_eq_general] using
+  simpa only [toFlatTorusPeriods] using
     DifferentialGeometry.FlatTorus.TorusPeriods.torPi_node_shift
       (T := toFlatTorusPeriods Λ) hL0 hL1 a b k₀ k₁
 
@@ -133,7 +125,6 @@ theorem torCentres_sep (hR : 0 < R) {a b a' b' : ℤ} (ha : a ∈ Ico (0 : ℤ) 
   have h := DifferentialGeometry.FlatTorus.TorusPeriods.exists_sep (toFlatTorusPeriods Λ)
     hR N hL0 hL1 ha hb ha' hb' hne
   dsimp only [toFlatTorusPeriods, DifferentialGeometry.FlatTorus.TorusPeriods.dist] at h ⊢
-  rw [← flatTorus_torNode_eq R a b, ← flatTorus_torNode_eq R a' b']
   exact h
 
 end Net

@@ -22,9 +22,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem blockKappa_eq_ure : LongTime.ureBlockKappa = ureBlockKappa :=
-  rfl
-
 theorem kappa_noncollapsing_data_of_canonical_supplies (ε C1 C2 : ℝ) {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {Cw Db : ℝ → ℝ} {Ctime : ℝ≥0}
     (records : CutoffRecords F q)

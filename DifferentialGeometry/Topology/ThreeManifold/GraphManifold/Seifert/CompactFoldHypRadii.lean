@@ -72,10 +72,6 @@ theorem radTan_pos {a b c : ℝ} (ha0 : -1 < a) (ha1 : a < 1) (hb0 : -1 < b) (hb
   rw [Real.lt_sqrt zero_le_one, one_pow, one_lt_div pc, cay_mul_cay ha0 ha1 hb0 hb1]
   exact cay_lt_cay hab1 h
 
-theorem bracketCof_eq (t X Y r m : ℝ) :
-    bracketCof t X Y r m =
-      _root_.DifferentialGeometry.Geometry.Hyperbolic.bracketCof t X Y r m := rfl
-
 theorem bracket_identity_real {t X Y r m : ℝ} (hr : r ^ 2 = X ^ 2 + Y ^ 2)
     (hm : m ^ 2 * ((1 - t * X) ^ 2 + t ^ 2 * Y ^ 2) = (X - t) ^ 2 + Y ^ 2)
     (hN : 0 < (1 - t * X) ^ 2 + t ^ 2 * Y ^ 2) (h1 : 0 < r + X)

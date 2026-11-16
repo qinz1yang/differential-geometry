@@ -105,13 +105,6 @@ lemma gradFun_smoothScalarMulFun
   exact LaplacianDomainVariationalLimitGeneral.gradFun_smul_smooth_eq_pointwise
     (I := I) (M := M) g φ.contMDiff v.smooth x
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [CompactSpace M] in
-lemma smoothMulH1Fun_eq_smoothScalarMulFun
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
-    DifferentialGeometry.Analysis.Sobolev.H1.smoothMulH1Fun
-        (I := I) (M := M) g φ v =
-      DifferentialGeometry.Analysis.Sobolev.H1.smoothMulH1Fun (I := I) (M := M) g φ v := rfl
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] in
 private lemma phi_sq_le_phiSupBound_sq
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (x : M) :
@@ -169,7 +162,6 @@ theorem norm_smoothScalarMulFun_sq_le
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
     ‖DifferentialGeometry.Analysis.Sobolev.H1.smoothMulH1Fun (I := I) (M := M) g φ v‖ ^ 2 ≤
       smoothMulH1ComplConst (I := I) (M := M) g φ ^ 2 * ‖v‖ ^ 2 := by
-  rw [← smoothMulH1Fun_eq_smoothScalarMulFun]
   have h := DifferentialGeometry.Analysis.Sobolev.H1.norm_smoothMulH1Fun_sq_le
     (I := I) (M := M) g φ (C₀ := phiSupBound (I := I) (M := M) g φ ^ 2)
     (C₁ := gradSupBound (I := I) (M := M) g φ ^ 2)
@@ -183,7 +175,6 @@ theorem norm_smoothScalarMulFun_le
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
     ‖DifferentialGeometry.Analysis.Sobolev.H1.smoothMulH1Fun (I := I) (M := M) g φ v‖ ≤
       smoothMulH1ComplConst (I := I) (M := M) g φ * ‖v‖ := by
-  rw [← smoothMulH1Fun_eq_smoothScalarMulFun]
   have h := DifferentialGeometry.Analysis.Sobolev.H1.norm_smoothMulH1Fun_le
     (I := I) (M := M) g φ (C₀ := phiSupBound (I := I) (M := M) g φ ^ 2)
     (C₁ := gradSupBound (I := I) (M := M) g φ ^ 2)

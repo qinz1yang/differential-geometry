@@ -34,9 +34,6 @@ theorem canonicalWindowsSupply_of_linked {P : OrientedThreeStage.{u}} {g : P.Met
 theorem epsilonSmall_of_cone {ε : ℝ} (h : ConeEpsilonSupply ε) : ε < 1 / 100 :=
   lt_of_le_of_lt h profile_cone_tolerance_lt_one_hundredth
 
-theorem profile_cone_tolerance_eq_cone_accuracy : Surgery.Topology.coneAccuracy = coneAccuracy :=
-  rfl
-
 theorem coneEpsilonSupply_of_le_coneAccuracy {ε : ℝ} (h : ε ≤ coneAccuracy) :
     ConeEpsilonSupply ε :=
   h
