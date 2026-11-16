@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
@@ -263,4 +263,4 @@ theorem not_nonempty_hornOnLimit_euclideanFlowSequence :
   rintro ⟨K⟩
   exact not_nonempty_finiteHorn_euclideanMetric ⟨K.horn⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

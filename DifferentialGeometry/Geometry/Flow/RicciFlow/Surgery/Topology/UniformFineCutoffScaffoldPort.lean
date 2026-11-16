@@ -27,7 +27,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCutNecks_with_distance_scalars)
 

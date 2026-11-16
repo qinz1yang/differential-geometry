@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
@@ -150,14 +150,14 @@ theorem CanonicalWitness.exists_bufferedCanonical
   obtain ⟨B, _, _⟩ := W.exists_bufferedCanonical_with_witness htol hcap
   exact ⟨B⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 noncomputable section
 
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -247,6 +247,6 @@ theorem CanonicalWitness.exists_bufferedCanonical_of_positive
       cases heq }
   exact ⟨B, rfl, rfl, rfl, whole', data', sec', halt⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

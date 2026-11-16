@@ -12,7 +12,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -62,12 +62,12 @@ theorem CanonicalWitness.exists_backward_window_or_isCompact_connectedComponent
       hsource.image_of_continuousOn data.map.toOpenPartialHomeomorph.continuousOn
     exact data.target_eq ▸ data.map.toPartialEquiv.image_source_eq_target ▸ hc
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 theorem PartialStandardSolution.isEmpty_canonicalWitness_of_time_mul_scalar_lt
     (S : PartialStandardSolution) {eps C1 C2 t : ℝ} (x : EuclideanSpace ℝ (Fin 3))

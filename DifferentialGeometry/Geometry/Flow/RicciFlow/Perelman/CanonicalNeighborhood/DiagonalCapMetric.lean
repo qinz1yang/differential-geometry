@@ -21,7 +21,7 @@ noncomputable section
 open Bundle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open Surgery.Topology
@@ -65,7 +65,7 @@ theorem scalar_eq_one_of_diagonal_shrinking_model
   change metricScalarAt (S.base.metric 0) (d (cylinderDiagonalQuotientMap p)) = 1
   simpa only [j, Function.comp_apply, cylinderLineTranslation_apply, add_zero, Prod.mk.eta] using hh.symm
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 

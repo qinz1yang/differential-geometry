@@ -57,7 +57,7 @@ open scoped Topology
 namespace DifferentialGeometry.RicciFlow
 
 open _root_.Bundle Filter Set
-open Perelman.CanonicalNeighborhood.FiniteHorn
+open Perelman.CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff BigOperators
 open DifferentialGeometry.Analysis DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection

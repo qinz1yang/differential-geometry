@@ -18,7 +18,7 @@ open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Oper
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
 open scoped EuclideanSpace
 namespace DifferentialGeometry.RicciFlow.Surgery

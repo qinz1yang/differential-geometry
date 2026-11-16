@@ -31,7 +31,7 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow
 
 open Geometry.Curvature CheegerGromovCompactness
-open Perelman Perelman.CanonicalNeighborhood.FiniteHorn
+open Perelman Perelman.CanonicalNeighborhood
 
 universe u uN uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

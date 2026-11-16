@@ -11,7 +11,7 @@ public import DifferentialGeometry.Analysis.Pinching.Admissible
 noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff ENNReal
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
@@ -196,4 +196,4 @@ def terminalCurvatureRescale (X : NormalizedSequence.{u} eps kappa sigma Phi)
         (fun i => by rw [X.carrier_eq]; exact ⟨by linarith [X.depth_pos i], le_rfl⟩) := rfl
 
 end NormalizedSequence
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

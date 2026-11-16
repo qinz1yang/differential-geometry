@@ -10,7 +10,7 @@ noncomputable section
 open Filter Set
 open scoped ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
@@ -212,4 +212,4 @@ theorem parabolicallyKappaNoncollapsedBelowScale_restrictOpen_of_isClosed
 
 end Restriction
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

@@ -13,7 +13,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Neck
 
@@ -331,4 +331,4 @@ theorem WindowedModelWitness.orientedWitness_toRestrictOpen
 
 end RestrictOpen
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

@@ -13,7 +13,7 @@ open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace DifferentialGeometry.Geometry.Neck
 

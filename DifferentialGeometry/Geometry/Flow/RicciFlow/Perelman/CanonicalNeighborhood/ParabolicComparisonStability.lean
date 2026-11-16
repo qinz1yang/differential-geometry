@@ -14,7 +14,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -122,6 +122,6 @@ theorem exists_rescaledMetric_comparison_tolerance_on_compact
         (neg_lt_zero.mpr hdepth) hcDomain hcRegular hTdomain hTregular q y hy v s hs).differentiableWithinAt (by simp)) hK hKU
   exact ⟨Geometry.Metric.Comparison.MetricComparisonOn.mono Cfinal subset_rfl le_rfl herror⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

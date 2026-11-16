@@ -12,7 +12,7 @@ noncomputable section
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal ENNReal Topology
 open scoped EuclideanSpace
 namespace DifferentialGeometry.RicciFlow.Surgery

@@ -13,7 +13,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Topology.DoubleCylinder
   (nonempty_diffeomorph_sphereTwoTimesCircle_of_oriented_opposite_slabs)
@@ -56,7 +56,7 @@ end DifferentialGeometry.Geometry.Neck
 
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 
 universe u

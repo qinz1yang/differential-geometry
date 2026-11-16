@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
@@ -240,4 +240,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.not_unrestricted_su
   rw [hrad, show (1 + 0.05) * d i = 1.05 * d i by norm_num] at hx2
   linarith [hd i]
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

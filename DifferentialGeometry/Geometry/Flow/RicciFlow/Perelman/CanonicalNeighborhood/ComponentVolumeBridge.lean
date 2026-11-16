@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 universe u
 
 theorem exists_ball_volume_of_normalizedComponentVolume (C1 C2 ν : ℝ) (hν : 0 < ν) :

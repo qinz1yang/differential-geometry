@@ -10,7 +10,7 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 section CylinderCoOrientation
 

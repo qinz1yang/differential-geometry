@@ -19,7 +19,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 section CylinderReparametrization
 

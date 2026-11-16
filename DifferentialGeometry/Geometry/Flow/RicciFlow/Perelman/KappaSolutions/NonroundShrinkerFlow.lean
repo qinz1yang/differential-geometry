@@ -18,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.CheegerGromovCompactness
-open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
+open CanonicalNeighborhood CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
 open DifferentialGeometry.Geometry.Metric.RicciSoliton
 

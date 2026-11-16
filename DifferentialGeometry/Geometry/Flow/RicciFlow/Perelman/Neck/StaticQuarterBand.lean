@@ -13,7 +13,7 @@ open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
@@ -73,4 +73,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.quarter_band_subse
   exact hAout ⟨z, ⟨by linarith only [(abs_lt.mp (hsmall z.1)).2, hz.2.1],
     by linarith only [hz.2.2]⟩, rfl⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

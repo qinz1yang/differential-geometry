@@ -12,7 +12,7 @@ noncomputable section
 
 open Set TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology

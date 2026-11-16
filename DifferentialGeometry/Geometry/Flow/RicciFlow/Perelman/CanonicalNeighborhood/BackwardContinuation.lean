@@ -11,7 +11,7 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
@@ -414,7 +414,7 @@ theorem exists_backwardExtension_before_time_of_uniform_scalar_bound
   have hlow := hlower d hd
   linarith
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 
@@ -423,7 +423,7 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -573,6 +573,6 @@ theorem exists_cofinal_backwardExtensions_of_scalar_bounds
   intro n t ht
   exact (seq n).2.2.choose_spec.2.2 t ht
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

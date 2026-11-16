@@ -13,7 +13,7 @@ section
 
 open Set
 open scoped Manifold ContDiff
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 
@@ -66,7 +66,7 @@ end
 section
 
 open Set
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
@@ -134,7 +134,7 @@ noncomputable section
 
 open Set Manifold
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 

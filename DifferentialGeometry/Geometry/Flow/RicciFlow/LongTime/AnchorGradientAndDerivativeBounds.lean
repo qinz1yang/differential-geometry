@@ -24,7 +24,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn
+open Perelman.CanonicalNeighborhood
 open ObservedHistory
 
 theorem hgradLStar_of_anchor {P : OrientedThreeStage.{u}} {g : P.Metric}

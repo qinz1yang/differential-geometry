@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
@@ -175,4 +175,4 @@ theorem terminalDerivativeBoundShell_of_terminalScalarBallBoundAtSameTimeShell_a
       (kappa := kappa) (sigma := sigma) (Phi := Phi) hPhi hK hscl hric
   exact ⟨e, he, fun eps hp hle X => (hb eps hp hle X).2⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

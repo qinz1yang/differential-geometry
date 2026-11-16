@@ -9,7 +9,7 @@ noncomputable section
 open Set Filter
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -92,4 +92,4 @@ def StrongNeck.restrictOpen (nk : StrongNeck S eps (x : M) t)
     exact congrArg (fun w => S.scalar t (x : M) * ((S.base.metric (parabolicTime t
       (S.scalar t (x : M)) τ)).inner w) _ _) (hval y hy).symm
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

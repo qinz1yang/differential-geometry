@@ -28,7 +28,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (riemannian
 
 namespace ObservedHistory
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (
+open Perelman.CanonicalNeighborhood (
   parabolicallyKappaNoncollapsedBelowScale_of_local_flow_limit_on_openClosed
 )
 open DifferentialGeometry.Geometry.Neck (monotone_and_cover_of_riemannianBallOf_eq)

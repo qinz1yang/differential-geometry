@@ -10,7 +10,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -107,4 +107,4 @@ def StrongNeck.ofLocalPullback {D : RealTimeInterval} {S : SolutionOn (I := Topo
     rw [PartialDiffeomorph.trans_source]
     exact ⟨nk.domain hy, hmem _⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

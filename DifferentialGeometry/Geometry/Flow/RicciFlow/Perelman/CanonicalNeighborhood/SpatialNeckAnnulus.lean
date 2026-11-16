@@ -12,7 +12,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature
@@ -209,4 +209,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_annulus_in_
     exact ⟨by simpa only [mul_one] using (mul_le_mul_of_nonpos_left ht.2.2 hh),
       mul_nonpos_of_nonpos_of_nonneg hh ht.2.1⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

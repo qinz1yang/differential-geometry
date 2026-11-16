@@ -12,7 +12,7 @@ noncomputable section
 
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Neck
 
@@ -239,6 +239,6 @@ theorem not_pointedFlowScalarBounded_of_scalarAtBase_lt
   have heq : P.S.scalar 0 P.basepoint = r := hbase
   linarith
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

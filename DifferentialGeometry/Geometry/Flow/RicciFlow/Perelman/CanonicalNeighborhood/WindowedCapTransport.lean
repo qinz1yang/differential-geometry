@@ -11,7 +11,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
@@ -53,4 +53,4 @@ theorem WindowedModelWitness.canonicalAlternative_cap_of_transported_necks
   exact canonicalAlternative_transport_cap_of_necks (L.monoEps heps hsmall)
     W.embedding hsource necks hmap W.base_map hdeep
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

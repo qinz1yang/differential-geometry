@@ -17,7 +17,7 @@ open scoped Manifold ContDiff Topology ENNReal Bundle
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology

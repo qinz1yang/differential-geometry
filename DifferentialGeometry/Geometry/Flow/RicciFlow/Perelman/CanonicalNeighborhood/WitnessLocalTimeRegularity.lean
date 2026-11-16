@@ -23,7 +23,7 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
@@ -130,6 +130,6 @@ theorem partial_pullback_time_tower_contDiffOn_closed
     (DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU x (v 0))
     (DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU x (v 1))).symm
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

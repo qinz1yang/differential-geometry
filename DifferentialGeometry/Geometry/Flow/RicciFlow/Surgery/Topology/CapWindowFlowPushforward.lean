@@ -118,7 +118,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.Inc
 universe u
 
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} (Gk : P.IncomingSlab a s)
   {N : Type} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]

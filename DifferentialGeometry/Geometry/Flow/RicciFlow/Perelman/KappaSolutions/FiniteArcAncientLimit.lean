@@ -242,7 +242,7 @@ theorem exists_strictMono_forall_shift_of_windowConverges
 end CheegerGromovCompactness
 end DifferentialGeometry
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
   (windowInterval windowInterval_carrier windowInterval_carrier_subset_closed_iff
@@ -289,4 +289,4 @@ theorem eventually_windowInterval_carrier_subset_highCurvatureInterval {T theta 
   filter_upwards [hclosed] with i hi
   rwa [highCurvatureInterval_carrier]
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

@@ -11,7 +11,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -82,4 +82,4 @@ theorem CanonicalWitness.exists_cap_with_strict_depth [PreconnectedSpace M]
       volume := fun _ => K.volume hv }
   exact ⟨K', rfl, rfl, cap', hdeep, rfl, fun y hy => hrr'.trans_le (hdepth y hy)⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

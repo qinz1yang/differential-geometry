@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
@@ -241,4 +241,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.ball_subset_subendR
   intro x hx
   exact htip x (hinner hgood (endChart g H (ray.point (d i)) hgood) x hx).le
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

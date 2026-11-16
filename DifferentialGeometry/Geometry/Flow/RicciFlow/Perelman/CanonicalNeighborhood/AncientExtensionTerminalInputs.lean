@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Metric.Convergence
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -193,4 +193,4 @@ theorem recentered_source_bound_of_beyondRadius {kappa sigma : ℝ} {Phi : ℝ �
       intro s hs z y hz hd
       exact hi s hs z y (le_trans hz (le_max_left A 1)) hd⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

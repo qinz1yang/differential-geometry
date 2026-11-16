@@ -12,7 +12,7 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -304,4 +304,4 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_and_disjoint_neck_se
   exact Geometry.Neck.exists_spatialNeck_sequence_with_punctured_completion L.metric (fun _ _ => rfl)
     F.radius_pos ha hsmall hsec g hg hblow q hq hnecks'
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

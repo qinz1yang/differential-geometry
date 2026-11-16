@@ -38,7 +38,7 @@ theorem componentTimeShift_rescaledMetric (c : ConnectedComponents P.Carrier)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 
@@ -163,11 +163,11 @@ theorem WindowedModelWitness.ofComponentTimeShift_target
     _ = Subtype.val '' W.embedding.target :=
       congrArg (Set.image Subtype.val) W.embedding.toPartialEquiv.image_source_eq_target
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-open Perelman.CanonicalNeighborhood.FiniteHorn
+open Perelman.CanonicalNeighborhood
 
 universe u
 

@@ -13,13 +13,13 @@ open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 section Orientation
 
@@ -102,7 +102,7 @@ end Orientation
 
 end DifferentialGeometry.Geometry.Neck
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Neck
 
@@ -134,4 +134,4 @@ theorem WindowedModelWitness.exists_toRestrictOpen_orientation
 
 end WitnessGeometry
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

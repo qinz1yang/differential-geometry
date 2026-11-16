@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Pinching.Admissible
 noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff ENNReal
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
@@ -50,4 +50,4 @@ theorem exists_noncompact_backwardExtension_of_not_boundedAtDistance
   exact ⟨D, hD, f, hf, x, r, hQ, hr, hlarge, hQr, hcontrol, L, hnoncompact, hupper,
     hbackward eps heps (hle.trans (min_le_right _ _)) _ L⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

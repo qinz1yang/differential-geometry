@@ -10,7 +10,7 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -54,4 +54,4 @@ theorem exists_cap_filling_at_crossed_cut_neck_tolerance :
       hW hconn hR hfront hdis
   exact ⟨K, hK, hKr, hKf, hcases⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

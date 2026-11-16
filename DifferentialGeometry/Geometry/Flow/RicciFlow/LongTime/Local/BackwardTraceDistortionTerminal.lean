@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Cros
 
 noncomputable section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Set TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle

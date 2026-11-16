@@ -24,7 +24,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
@@ -58,7 +58,7 @@ namespace DifferentialGeometry.Topology.SphericalCapping
 open Set _root_.Metric
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 

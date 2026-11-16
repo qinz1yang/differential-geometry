@@ -400,7 +400,7 @@ theorem exists_neckRadius_horn_cutoff_history_extension_with_canonical_windows_a
   · rw [hpρ]
     exact (hρle D.endTime (D.startTime_nonneg.trans D.startTime_lt_endTime.le)).trans hρseed
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 private theorem cap_neck_chart_mono_tolerances
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]

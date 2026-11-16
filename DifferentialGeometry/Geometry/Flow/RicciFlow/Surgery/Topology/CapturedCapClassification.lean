@@ -15,7 +15,7 @@ section
 
 open Set
 open scoped Manifold
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 namespace DifferentialGeometry.Topology.SphericalCapping
@@ -54,7 +54,7 @@ section
 open Set
 open DifferentialGeometry.RicciFlow (SolutionOn)
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold
 
@@ -124,7 +124,7 @@ section
 open Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow (SolutionOn)
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold
 
@@ -231,7 +231,7 @@ section
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
@@ -277,7 +277,7 @@ section
 
 open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord

@@ -11,7 +11,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
@@ -133,14 +133,14 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.cap_or_whole_of_not_neck {η C
   | positive whole data sec => exact Or.inr whole
   | round whole data => exact Or.inr whole
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open Perelman.CanonicalNeighborhood.FiniteHorn
+open Perelman.CanonicalNeighborhood
 
 universe u
 

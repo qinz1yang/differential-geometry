@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Neck
@@ -83,4 +83,4 @@ theorem farPointSeparatingNeckInput_of_sigma_nonpos {kappa sigma : ℝ} {Phi : �
   refine ⟨1, one_pos, fun eps _ _ X _ _ _ _ _ _ _ _ => ?_⟩
   exact (normalizedSequence_false_of_sigma_nonpos hsigma X).elim
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

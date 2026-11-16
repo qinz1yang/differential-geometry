@@ -11,7 +11,7 @@ noncomputable section
 open Set Metric Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Neck
 
@@ -362,4 +362,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_cap_filling_on_finite_s
   · exact ⟨K, remaining, hK, hKr, hKin, hKf, hV, hVr, hremaining,
       hfrontV, hother, hremoved, hiout, hcard, hfill⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

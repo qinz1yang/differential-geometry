@@ -9,7 +9,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
@@ -72,4 +72,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_complete_metric_extensi
     hgen gn N.center ha hρ hR hcompact hcurv hvol
   exact ⟨g', U, hcomplete, hU, hballU, heq, hle, hcurvEq, hclosed, hinj⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

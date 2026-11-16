@@ -24,7 +24,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 mutual
 theorem lateCoreAt_of_normalized_prefix {P : OrientedThreeStage.{u}} {g : P.Metric}

@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn
+open Perelman.CanonicalNeighborhood
 
 private local instance opensSigmaCompactAnchor_P6L {Y : Type*} [TopologicalSpace Y]
     [ChartedSpace ThreeSpace Y] [SigmaCompactSpace Y] (U : TopologicalSpace.Opens Y) :

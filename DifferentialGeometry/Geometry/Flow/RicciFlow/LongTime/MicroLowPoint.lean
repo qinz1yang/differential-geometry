@@ -13,7 +13,7 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set
 open DifferentialGeometry.RicciFlow.LongTime

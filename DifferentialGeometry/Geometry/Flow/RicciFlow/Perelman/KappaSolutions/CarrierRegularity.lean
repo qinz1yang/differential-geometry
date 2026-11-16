@@ -36,7 +36,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open CanonicalNeighborhood.FiniteHorn _root_.Bundle Filter Set
+open CanonicalNeighborhood _root_.Bundle Filter Set
 open DifferentialGeometry.Analysis DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem

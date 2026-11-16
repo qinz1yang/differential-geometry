@@ -13,7 +13,7 @@ noncomputable section
 open Bundle Manifold Filter Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
@@ -211,6 +211,6 @@ theorem isOpen_setOf_regular_strict_model_witness (hS : IsSolutionOn S) (eps kap
   obtain ⟨hwindow, W, hstrict⟩ := hq
   exact W.eventually_strict_of_regular_window hS hwindow hstrict
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

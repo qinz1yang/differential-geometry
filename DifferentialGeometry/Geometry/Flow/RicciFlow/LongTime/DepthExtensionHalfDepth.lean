@@ -224,7 +224,7 @@ end DifferentialGeometry.RicciFlow.LongTime
 open Set Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -17,7 +17,7 @@ open Bundle Manifold Set
 open scoped Manifold ContDiff Topology ENNReal
 
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
@@ -257,6 +257,6 @@ theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonO
         (Real.sqrt_nonneg _) (by positivity)
     _ = _ := by rw [← hr4]; ring
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

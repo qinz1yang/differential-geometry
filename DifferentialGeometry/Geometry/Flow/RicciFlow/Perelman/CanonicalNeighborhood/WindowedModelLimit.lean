@@ -15,7 +15,7 @@ noncomputable section
 open Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
@@ -168,4 +168,4 @@ theorem WindowedModelWitness.exists_blowup_limit
       mul_le_mul_of_nonneg_right hdepth (inv_nonneg.mpr (W (rho i)).scalar_pos.le)
   linarith
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

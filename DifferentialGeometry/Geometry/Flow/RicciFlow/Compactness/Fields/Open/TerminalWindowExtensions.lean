@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Fl
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -86,4 +86,4 @@ theorem StaticTerminalLimit.exists_metric_extensions_on_window
       (fun t ht => ⟨by linarith [ht.1], ht.2⟩)
       (fun t ht => ⟨by linarith [ht.1], ht.2⟩) i K hK p
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
@@ -37,7 +37,7 @@ structure ConeBlowupLimit {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
   compact_patch : IsCompact (closure patch)
   connected_patch : IsConnected patch
   base_mem : flow.basepoint ∈ patch
-  cone : DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.ConeChart (flow.S.base.metric 0) patch
+  cone : DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ConeChart (flow.S.base.metric 0) patch
   nonflat : ∃ x ∈ patch, metricScalarAt (flow.S.base.metric 0) x ≠ 0
   nonnegative : ∀ s ∈ Set.Icc (-delta) 0, SecLower (flow.S.base.metric s) 0 patch
   normalized : PointedFlowScalarAtBase flow 1
@@ -223,4 +223,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.exists_metricScalar
   exact ⟨H.axial.point (d / 2),
     ne_of_gt (hi _ (hmem (d / 2) ⟨by linarith, by linarith⟩))⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

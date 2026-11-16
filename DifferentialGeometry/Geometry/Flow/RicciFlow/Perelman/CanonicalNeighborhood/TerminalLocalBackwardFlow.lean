@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.Pinching.Admissible
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -226,14 +226,14 @@ theorem exists_local_pullback_solutions_of_terminal_metric_convergence
   · exact fun i => (hpull i).choose_spec.2
   · exact fun i m t ht x => (htail i).1.2.2 m t ht x (hU x.property)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -311,14 +311,14 @@ theorem exists_local_pullback_curvature_bounds_of_terminal_metric_convergence
       (P.maps.partialDiffeomorph (i + N) x)
   exact he.trans_le ((congrArg Real.sqrt hs).trans_le (hjet i m t ht x))
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -395,14 +395,14 @@ theorem exists_local_metric_subsequence_of_terminal_metric_convergence
   exact ⟨delta, hd, N, S, hS, hsource, hmetric, hterminal,
     ⟨C, hC, hjet⟩, hextract⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -495,6 +495,6 @@ theorem exists_local_backward_flow_of_terminal_metric_convergence
   exact ⟨delta, hd, N, S, hS, hsource, hmetric, hterminal, hjets,
     rho, hrho, g, hg0, hsolution, hconv⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

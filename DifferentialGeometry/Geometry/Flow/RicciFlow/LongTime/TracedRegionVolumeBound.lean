@@ -79,7 +79,7 @@ end Slice
 section Assembly
 
 open DifferentialGeometry.Topology
-  DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+  DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 

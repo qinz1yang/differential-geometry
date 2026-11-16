@@ -11,7 +11,7 @@ noncomputable section
 open Filter Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -207,4 +207,4 @@ theorem exists_curvDerivNorm_bound_on_terminal_cylinder {kappa : ℝ} (hkappa : 
       Nat.cast_ofNat, show (3 : ℝ) ^ 2 = 9 by norm_num, zero_sub, neg_neg,
       add_zero, neg_div] using hb
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

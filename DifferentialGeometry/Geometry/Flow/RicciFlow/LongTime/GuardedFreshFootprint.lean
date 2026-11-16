@@ -24,7 +24,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn
+open Perelman.CanonicalNeighborhood
 open ObservedHistory
 
 theorem hfootE_of_fresh_late_guarded {P : OrientedThreeStage.{u}} {g : P.Metric}

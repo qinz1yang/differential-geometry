@@ -10,7 +10,7 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Topology.Manifold
 
 noncomputable section
@@ -22,7 +22,7 @@ open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology BigOperators NNReal
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -137,7 +137,7 @@ theorem StrongNeck.exists_terminal_neckBuffer_pullback_bound
           (Surgery.Topology.roundCylinderMetric.restrictOpen (neckBuffer δ)) z ≤ eps := by
   exact DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_terminal_neckBuffer_pullback_bound G nk.toSpatialNeck hfit hregular
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
@@ -388,7 +388,7 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_moving_strongNecks
     (x : ℕ → G.terminalRegularOpen) (hx : ∀ n, 0 < metricScalarAt L.metric (x n))
     {eps δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) (hepsδ : eps < δ)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹) (k : ℕ) (hk : k ≤ ⌈eps⁻¹⌉₊)
-    (neck : ∀ n, Perelman.CanonicalNeighborhood.FiniteHorn.StrongNeck G.flow eps (x n).1 (τ n))
+    (neck : ∀ n, Perelman.CanonicalNeighborhood.StrongNeck G.flow eps (x n).1 (τ n))
     (hregular : ∀ n, ∀ z : neckBuffer δ,
       (neck n).map z.1 ∈ G.terminalRegularRegion)
     {K : Set G.terminalRegularOpen} (hK : IsCompact K)
@@ -433,7 +433,7 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_strongNecks
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x)
     {eps δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) (hepsδ : eps < δ)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹) (k : ℕ) (hk : k ≤ ⌈eps⁻¹⌉₊)
-    (neck : ∀ n, Perelman.CanonicalNeighborhood.FiniteHorn.StrongNeck G.flow eps x.1 (τ n))
+    (neck : ∀ n, Perelman.CanonicalNeighborhood.StrongNeck G.flow eps x.1 (τ n))
     (hregular : ∀ n, ∀ z : neckBuffer δ,
       (neck n).map z.1 ∈ G.terminalRegularRegion)
     {K : Set G.terminalRegularOpen} (hK : IsCompact K)
@@ -541,7 +541,7 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_strongNecks_of_scalar_c
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x)
     {eps δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) (hepsδ : eps < δ)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹) (k : ℕ) (hk : k ≤ ⌈eps⁻¹⌉₊)
-    (neck : ∀ n, Perelman.CanonicalNeighborhood.FiniteHorn.StrongNeck
+    (neck : ∀ n, Perelman.CanonicalNeighborhood.StrongNeck
       G.flow eps x.1 (τ n)) :
     ∀ᶠ n in atTop, ∃ N : NormalizedNeck L.metric δ k,
       N.center = x ∧ N.sphereMark = (neck n).center ∧
@@ -553,14 +553,14 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_canonical_neighborhoods
     (L : G.TerminalLimitMetric) {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] s))
     {q epsCanonical C1 C2 : ℝ} (hq : 0 < q)
     (hcanonical : ∀ y : P.Carrier, ∀ t ∈ Ioo a s, q < G.flow.scalar t y →
-      Nonempty (Perelman.CanonicalNeighborhood.FiniteHorn.CanonicalWitness
+      Nonempty (Perelman.CanonicalNeighborhood.CanonicalWitness
         G.flow epsCanonical C1 C2 y t))
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : Perelman.PhiAlmostNonnegative G.flow (Ico a s) Phi)
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x)
     {eps δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) (hepsδ : eps < δ)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹) (k : ℕ) (hk : k ≤ ⌈eps⁻¹⌉₊)
-    (neck : ∀ n, Perelman.CanonicalNeighborhood.FiniteHorn.StrongNeck
+    (neck : ∀ n, Perelman.CanonicalNeighborhood.StrongNeck
       G.flow eps x.1 (τ n)) :
     ∀ᶠ n in atTop, ∃ N : NormalizedNeck L.metric δ k,
       N.center = x ∧ N.sphereMark = (neck n).center ∧

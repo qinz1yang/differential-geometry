@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Metric.Convergence
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 

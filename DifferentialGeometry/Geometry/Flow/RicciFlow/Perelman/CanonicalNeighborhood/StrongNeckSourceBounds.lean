@@ -14,7 +14,7 @@ noncomputable section
 open scoped Manifold ContDiff
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
@@ -69,4 +69,4 @@ theorem StrongNeck.exists_neckBuffer_pullback_bound (nk : StrongNeck S eps x t)
     z.val (hdomain z.property)
   simpa only [href] using hclose
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

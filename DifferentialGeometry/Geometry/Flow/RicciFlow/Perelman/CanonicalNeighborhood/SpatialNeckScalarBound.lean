@@ -12,7 +12,7 @@ noncomputable section
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Neck
 
@@ -59,4 +59,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatialNeck_scalar_uppe
     tendsto_atTop_mono (fun n => (hn n).le) (tendsto_natCast_atTop_atTop (R := ℝ))
   exact not_tendsto_scalar_spatialNeck_centers_of_nonnegative W hEnorm le_rfl hsec hdiverges
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

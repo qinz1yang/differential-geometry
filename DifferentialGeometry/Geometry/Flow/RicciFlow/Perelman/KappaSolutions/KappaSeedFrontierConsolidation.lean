@@ -82,7 +82,7 @@ theorem modelCurvatureBoundNearBase_of_seedAncientLimit_and_almostAncientCollaps
     (hseed : KLimSeedAncientLimit.{u, uE, uH} (I := I) kappa)
     (hcollapse : KLimAlmostAncientCollapse.{u, uE, uH} (I := I) kappa) :
     ModelCurvatureBoundNearBase.{u, uE, uH} I kappa :=
-  CanonicalNeighborhood.FiniteHorn.modelCurvatureBoundNearBase_of_harnackCollapseBound
+  CanonicalNeighborhood.modelCurvatureBoundNearBase_of_harnackCollapseBound
     (I := I) hdim
     (kLimHarnackCollapseBound_of_seedAncientLimit_and_almostAncientCollapse
       (I := I) hdim hseed hcollapse)

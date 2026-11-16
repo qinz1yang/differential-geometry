@@ -11,7 +11,7 @@ open scoped Manifold ContDiff ENNReal Topology
 
 universe u
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.CheegerGromovCompactness
@@ -171,4 +171,4 @@ theorem kappaUniformCanonicalClassification_iff_single_constant :
     obtain ⟨C, hC, hfinal⟩ := hclass eps heps heps44
     exact ⟨C, C, hC, hC, fun kappa hkappa => hfinal kappa hkappa⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

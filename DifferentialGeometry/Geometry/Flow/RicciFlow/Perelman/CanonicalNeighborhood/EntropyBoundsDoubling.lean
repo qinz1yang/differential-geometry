@@ -124,7 +124,7 @@ theorem local_volume_doubling_of_localDoubling
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature MeasureTheory
 open DifferentialGeometry.Geometry.Riemannian
@@ -179,4 +179,4 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 end StrongContext
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

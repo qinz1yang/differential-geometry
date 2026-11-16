@@ -21,7 +21,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (
+open Perelman.CanonicalNeighborhood (
    exists_ball_volume_of_spatialCanonicalWitness)
 open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 open DifferentialGeometry.Geometry.Neck (SpatialCanonicalAlternative)

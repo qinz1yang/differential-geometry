@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open _root_.Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
@@ -68,4 +68,4 @@ theorem eventually_metricComparisonOn_of_local_flow_convergence
     exact (hC q t (hJsub ht) x).mono hJsub
   · intro p q hpq t ht x hx
     exact hn ⟨p, by omega⟩ ⟨q, by omega⟩ t (hJsub ht) x hx
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

@@ -121,7 +121,7 @@ theorem exists_pointed_extension_time_jets_on_closed_window
     let : T2Space (SourceDomain Phi i) := sourceDomT2 Phi i
     let : SigmaCompactSpace (SourceDomain Phi i) := sourceDomSigmaOf Phi i (hsrc i)
     obtain ⟨A, hA0, hA⟩ :=
-      CanonicalNeighborhood.FiniteHorn.exists_closedWindow_metric_time_fields
+      CanonicalNeighborhood.exists_closedWindow_metric_time_fields
         (sourceFlow Phi i (hsrc i) (htgt i)) (isSolutionOn_sourceFlow Phi i (hsrc i) (htgt i))
         hac hcb hslab hreg
     exact Geometry.Metric.exists_bump_metric_time_jets_of_tower R (sourceOpen Phi i)

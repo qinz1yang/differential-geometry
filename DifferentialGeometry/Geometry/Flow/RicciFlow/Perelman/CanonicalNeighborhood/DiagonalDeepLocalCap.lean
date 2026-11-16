@@ -17,7 +17,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open Surgery.Topology
@@ -69,6 +69,6 @@ theorem exists_localCap_diagonal_shrinking_model
   apply lt_of_le_of_lt (max_le_max le_rfl (le_max_left H eps⁻¹))
   exact hdepth y (htube ▸ hy)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

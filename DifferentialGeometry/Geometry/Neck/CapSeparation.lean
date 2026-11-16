@@ -13,7 +13,7 @@ open Set Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
 open scoped EuclideanSpace
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -92,4 +92,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.interior_eq_empty_
 
 end
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

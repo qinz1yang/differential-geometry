@@ -105,7 +105,7 @@ theorem smoothCGHConverges_compSubseq_of_sourceDomainMetricDataReindexing
 
 end DifferentialGeometry.CheegerGromovCompactness
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -394,7 +394,7 @@ structure LimitConeData {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
   compact_patch : IsCompact (closure patch)
   connected_patch : IsConnected patch
   base_mem : L.flow.basepoint ∈ patch
-  cone : DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.ConeChart (L.flow.S.base.metric 0) patch
+  cone : DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ConeChart (L.flow.S.base.metric 0) patch
   nonflat : ∃ x ∈ patch, metricScalarAt (L.flow.S.base.metric 0) x ≠ 0
   nonnegative : ∀ s ∈ Set.Icc (-L.delta) 0, SecLower (L.flow.S.base.metric s) 0 patch
   contains_patch : ∀ i, patch ⊆ (L.map i).source
@@ -507,4 +507,4 @@ theorem parabolicRmBallBound_of_flat_slice {D : RealTimeInterval}
   simpa using ((Tensor0SBundle.normSq0S_eq_zero_iff (I := Topology.Manifold.ThreeSpaceModel)
     (F.S.base.metric s) y 4 0).mpr rfl).le
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

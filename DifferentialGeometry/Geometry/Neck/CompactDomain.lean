@@ -13,7 +13,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 private theorem frontier_image_univ_prod_Icc
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]

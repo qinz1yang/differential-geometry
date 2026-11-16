@@ -14,7 +14,7 @@ open Filter Manifold Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Topology Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -305,4 +305,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_deep_min
   change dist (gamma s : UniformSpace.Completion W) H.endpoint ≤ dist (gamma s) x + rx at htri
   linarith
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

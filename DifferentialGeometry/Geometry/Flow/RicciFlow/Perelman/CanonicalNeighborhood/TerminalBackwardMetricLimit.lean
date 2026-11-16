@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 set_option autoImplicit false
 noncomputable section
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -178,4 +178,4 @@ theorem exists_backward_metric_limit_of_terminal_scalar_bound
     rw [hG n t ht]
     exact hj i hi t ht
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

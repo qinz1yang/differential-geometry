@@ -11,7 +11,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -72,4 +72,4 @@ theorem LocalCap.exists_ball_chart_of_core_ball_chart
     cap.exists_ball_chart_eqOn_tube_neighborhood_of_core_ball_chart A hA hcore
   exact ⟨B, hBs, hBU, F, hF, hcoreMap, htubeMap⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

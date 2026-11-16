@@ -14,7 +14,7 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.RicciFlow
@@ -299,7 +299,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_axial_minim
     exact axial_comparisonAngle_lower_bound heps0 heps1 hH
       (mul_pos hsQ (arms 0).length_pos) (mul_pos hsQ (arms 1).length_pos) hhi0 hhi1 hlo2
 
-theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.StrongNeck.exists_axial_minimizingArms {J : RealTimeInterval}
+theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.StrongNeck.exists_axial_minimizingArms {J : RealTimeInterval}
     {S : SolutionOn (I := ThreeSpaceModel) (M := M) J} {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S eps x t)
     (hg : RiemannianMetricComplete (S.base.metric t)) {D : ℝ} (hD : 0 < D)
     (hDeps : 9 * D < eps⁻¹) :
@@ -315,7 +315,7 @@ end DifferentialGeometry.Topology.ThreeManifold
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

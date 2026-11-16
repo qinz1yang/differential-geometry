@@ -50,7 +50,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle _root_.DifferentialGeometry.Manifold Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
+open CanonicalNeighborhood CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u

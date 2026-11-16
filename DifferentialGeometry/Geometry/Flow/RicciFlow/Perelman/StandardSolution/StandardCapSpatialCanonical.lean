@@ -9,7 +9,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff InnerProductSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
@@ -40,7 +40,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_tip_cap_spatial
   exact DifferentialGeometry.Geometry.Comparison.exists_cap_canonical_witness_of_curvature_and_radial_bounds
     heps hsmall B K G Λ D hΛ hD
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Neck
@@ -48,7 +48,7 @@ open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 theorem StandardSolution.exists_cap_spatialCanonicalWitness_with_margins
     {eps Θ : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) (hΘ : Θ < 1) (Dcore : ℝ) :

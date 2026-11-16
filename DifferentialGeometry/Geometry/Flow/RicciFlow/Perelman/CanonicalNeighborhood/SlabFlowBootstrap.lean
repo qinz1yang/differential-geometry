@@ -10,7 +10,7 @@ noncomputable section
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Analysis DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Curvature
@@ -198,4 +198,4 @@ theorem IsSlabLimit.isSolutionOn_of_spatialJets
     (IsSlabLimit.ricciTensor_cont L hle hlim)
     (IsSlabLimit.rm04Tensor_cont L hle hlim)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

@@ -127,7 +127,7 @@ theorem ambient_time_jet_chart_eq_local_on_closedWindow
     B q t (x : M) (fun j => chartBasisVecFiber (I := I) (p : M) (slots j) (x : M)) =
       (iteratedDerivWithin q (fun s => metricTensorField (T.base.metric s) x) (Icc c b) t)
         (fun j => chartBasisVecFiber (I := I) p (slots j) x) := by
-  obtain ⟨C, hCzero, hC⟩ := CanonicalNeighborhood.FiniteHorn.exists_closedWindow_metric_time_fields T hT hac hcb hslab hregular
+  obtain ⟨C, hCzero, hC⟩ := CanonicalNeighborhood.exists_closedWindow_metric_time_fields T hT hac hcb hslab hregular
   let vM : Fin 2 → TangentSpace I (x : M) :=
     fun j => chartBasisVecFiber (I := I) (p : M) (slots j) (x : M)
   let vU : Fin 2 → TangentSpace I x := fun j => chartBasisVecFiber (I := I) p (slots j) x

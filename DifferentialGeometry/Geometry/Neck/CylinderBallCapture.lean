@@ -13,7 +13,7 @@ namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 theorem CylinderReference.closedBall_subset_slab (C : CylinderReference)
     (p : Cylinder) {R : ℝ} (hR : 0 ≤ R) :

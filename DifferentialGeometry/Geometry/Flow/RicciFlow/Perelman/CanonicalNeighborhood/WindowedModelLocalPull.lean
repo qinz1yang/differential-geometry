@@ -140,7 +140,7 @@ theorem TangentOrientationSection.preservesTangentOrientationAt_pullback
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -485,4 +485,4 @@ theorem OrientedWitness.ofLocalPull_of_pullback {o : TangentOrientationSection M
   h.ofLocalPull Φ hΦ (o.preservesTangentOrientationAt_pullback hΦl) ht hwin
     fun τ hτ y v w => by rw [hmetric τ hτ, localPullMetric_inner]
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

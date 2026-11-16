@@ -15,7 +15,7 @@ noncomputable section
 open Set Filter Function Manifold MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal InnerProductSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
@@ -147,7 +147,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_uniform_spatialNeck_can
     change SpatialCanonicalAlternative.neck data = _ at heq
     cases heq
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Neck
@@ -156,7 +156,7 @@ open DifferentialGeometry.Geometry.Neck.FiniteHorn
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 private theorem exists_tip_spatialCanonicalWitness_with_margins
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) (B K G Λ D : ℝ) (hΛ : 1 ≤ Λ)

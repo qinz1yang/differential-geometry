@@ -13,7 +13,7 @@ noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
@@ -147,4 +147,4 @@ theorem WindowedModelWitness.volume_lower_bound_on_canonical_domain_of_le_half
   have hbound := mul_le_mul_of_nonneg_right hsqrt (inv_nonneg.mpr hC2)
   simpa only [mul_inv, show (4 : ℝ)⁻¹ = 1 / 4 by norm_num] using hbound
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

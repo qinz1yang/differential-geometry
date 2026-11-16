@@ -52,7 +52,7 @@ namespace DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 

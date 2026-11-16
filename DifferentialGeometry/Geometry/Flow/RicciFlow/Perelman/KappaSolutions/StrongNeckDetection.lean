@@ -61,7 +61,7 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open CanonicalNeighborhood.FiniteHorn
+open CanonicalNeighborhood
 open _root_.Bundle _root_.Manifold Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle CanonicalNeighborhood

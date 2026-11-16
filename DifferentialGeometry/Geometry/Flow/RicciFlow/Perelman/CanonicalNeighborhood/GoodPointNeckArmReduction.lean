@@ -10,7 +10,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -177,4 +177,4 @@ def BufferedCanonical.enlargeConstants {M : Type u} [TopologicalSpace M]
       fun y hy z hz =>
         (hdiam y hy z hz).trans (div_le_div_of_nonneg_right hC'.le (Real.sqrt_nonneg _))⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

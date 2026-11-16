@@ -55,7 +55,7 @@ theorem mixedCurvatureNorm_eq_rpow_mul_curvatureNormalized
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Set
 open DifferentialGeometry.CheegerGromovCompactness
@@ -176,6 +176,6 @@ theorem exists_ancientModelMixedBound_of_localCurvatureBound (a b : ℕ)
     exists_kappa_universal_derivatives_of_localCurvatureBound.{u} a b hlocal hgap
   exact ⟨C, hC, ancientModelMixedBound_of_jetBound a b hjet hne⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

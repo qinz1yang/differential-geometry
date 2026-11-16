@@ -10,7 +10,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -176,6 +176,6 @@ theorem exists_windowed_scalar_mul_sq_distance_limit_lower_bound {r : ℝ} (hr :
     r ^ 2 ≤ (Real.sqrt Q * d) ^ 2 := pow_le_pow_left₀ hr hmul 2
     _ = Q * d ^ 2 := by rw [mul_pow, Real.sq_sqrt hQ.le]
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

@@ -12,7 +12,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Neck
 
@@ -319,4 +319,4 @@ theorem exists_transversePath_of_opposite_arms [T2Space M] {J : RealTimeInterval
     have hneg : ¬ (0 : ℝ) < (l - k) * 3 := not_lt.mpr (by linarith only [hkpos, hlneg])
     simp only [Topology.ThreeManifold.TransversePath.intersection, Finset.sum_singleton, hderiv, ite_eq_right hneg]
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

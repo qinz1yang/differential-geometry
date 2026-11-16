@@ -55,7 +55,7 @@ private theorem IsSolutionOn.continuousAt_least_curvature_eigenvalue
         (metricAlgebraicCurvatureTensorAt (S.base.metric (p.1 - a + a)) p.2)
   rw [sub_add_cancel]
 
-open Perelman.CanonicalNeighborhood.FiniteHorn
+open Perelman.CanonicalNeighborhood
 
 theorem IsSolutionOn.eventually_secLower_on_compact
     (hS : IsSolutionOn S) {t : ℝ} (ht : t ∈ D.regular)
@@ -192,7 +192,7 @@ open Set Filter Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
@@ -280,7 +280,7 @@ open Set Filter Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature.DimensionThree

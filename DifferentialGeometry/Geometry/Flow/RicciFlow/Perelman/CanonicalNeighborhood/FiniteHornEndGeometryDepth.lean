@@ -10,7 +10,7 @@ noncomputable section
 open Filter Set Manifold
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
@@ -75,4 +75,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.one_le_hornDepthThreshold : (1
 theorem _root_.DifferentialGeometry.Geometry.Neck.hornDepthThreshold_pos : 0 < hornDepthThreshold.{u} :=
   zero_lt_one.trans_le one_le_hornDepthThreshold.{u}
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

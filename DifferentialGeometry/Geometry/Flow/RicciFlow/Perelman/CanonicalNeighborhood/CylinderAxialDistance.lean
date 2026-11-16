@@ -12,7 +12,7 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 theorem CylinderReference.axial_edist_le (C : CylinderReference) (p : Sphere 2) (a b : ℝ) :
     riemannianEDistOf (C.metric 0) (p, a) (p, b) ≤ ENNReal.ofReal |a - b| := by

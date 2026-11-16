@@ -13,7 +13,7 @@ noncomputable section
 open Filter Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Neck
@@ -293,4 +293,4 @@ theorem exists_parabolic_curvature_bound_on_normalized_end {kappa : ℝ} (hkappa
       (hy.trans (ENNReal.ofReal_le_ofReal hrad))
     exact hb.trans_eq (show C * (2 * Q n) = (2 * C) * Q n by ring)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

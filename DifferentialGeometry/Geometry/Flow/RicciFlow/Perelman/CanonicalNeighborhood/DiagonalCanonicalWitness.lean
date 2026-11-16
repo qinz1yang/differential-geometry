@@ -14,7 +14,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open Surgery.Topology
@@ -75,6 +75,6 @@ theorem exists_canonicalWitness_diagonal_shrinking_model
     rw [hroot, mul_one]
   exact Eq.mp (congrArg result hparam) hh
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

@@ -20,7 +20,7 @@ end DifferentialGeometry.Geometry.Metric.Comparison
 
 open DifferentialGeometry.Geometry.Metric.Comparison
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
@@ -273,4 +273,4 @@ theorem ConvergesOn.parabolicallyKappaNoncollapsedBelowScale
 
 end Limit
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

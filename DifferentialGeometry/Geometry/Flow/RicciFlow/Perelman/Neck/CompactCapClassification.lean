@@ -14,7 +14,7 @@ noncomputable section
 open Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology

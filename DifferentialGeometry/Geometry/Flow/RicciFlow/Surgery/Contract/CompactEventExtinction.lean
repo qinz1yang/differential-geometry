@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.CutCapWithoutCuts
 
 noncomputable section
 open Set
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff
 open DifferentialGeometry.Geometry.Curvature
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology

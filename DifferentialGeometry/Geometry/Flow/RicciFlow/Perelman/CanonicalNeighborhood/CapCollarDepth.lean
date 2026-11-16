@@ -10,7 +10,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -98,4 +98,4 @@ theorem LocalCap.exists_uniform_depth_on_tube_strip
   obtain ⟨⟨w, b⟩, hb, rfl⟩ := hy
   exact cap.lt_metricDistance_of_pos_tube_coordinate g hdepth ⟨ha.trans_le hb.2.1, hb.2.2⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

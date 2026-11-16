@@ -37,7 +37,7 @@ import all Mathlib.Topology.VectorBundle.Constructions
 
 noncomputable section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Set Filter
 open scoped Manifold ContDiff Topology

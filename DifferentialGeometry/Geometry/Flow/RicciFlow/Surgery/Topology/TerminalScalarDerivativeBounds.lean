@@ -219,7 +219,7 @@ theorem TerminalLimitMetric.scalar_differential_le_of_incoming_bound
 theorem TerminalLimitMetric.scalar_derivative_bounds_of_canonical_on_time_window
     (L : G.TerminalLimitMetric) {c eps C1 C2 q : ℝ} (hac : a ≤ c) (hcs : c < s)
     (hcanonical : ∀ y : P.Carrier, ∀ t ∈ Ioo c s, q < G.flow.scalar t y →
-      Nonempty (Perelman.CanonicalNeighborhood.FiniteHorn.CanonicalWitness G.flow eps C1 C2 y t))
+      Nonempty (Perelman.CanonicalNeighborhood.CanonicalWitness G.flow eps C1 C2 y t))
     (x : G.terminalRegularOpen) (hq : q < metricScalarAt L.metric x) :
     (∀ v : TangentSpace ThreeModel x,
       |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (metricScalarAt L.metric) x v)| ≤

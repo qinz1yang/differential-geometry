@@ -19,7 +19,7 @@ open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 section Pointed
 
-open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
+open CanonicalNeighborhood CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u

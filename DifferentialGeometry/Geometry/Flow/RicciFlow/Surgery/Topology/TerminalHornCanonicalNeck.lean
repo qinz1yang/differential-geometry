@@ -19,7 +19,7 @@ open scoped Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 

@@ -34,7 +34,7 @@ theorem mem_connectedComponent_of_riemannianEDistOf_lt_top (g : SmoothRiemannian
 
 end DifferentialGeometry
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -174,11 +174,11 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_scalar_bound_at_distanc
   exact hQb g q hq
     (fun x hx => (hW x hx).elim fun W _ hz => (DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.scalar_bounds_of_mem_ball W) hz) y hy z hz
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 

@@ -10,7 +10,7 @@ noncomputable section
 open Manifold Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -85,4 +85,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_compact_conn
   rw [hend, abs_of_nonpos (by linarith [hs.2] : s - 1 ≤ 0)] at hright
   nlinarith
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

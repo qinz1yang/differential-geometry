@@ -43,7 +43,7 @@ noncomputable section
 open Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Geometry.Curvature
 open CheegerGromovCompactness
@@ -138,7 +138,7 @@ theorem exists_source_high_scalar_segment
     (show 2 ≤ (X.term i).S.scalar 0 (gamma L) by rw [hend]; exact hq.le)
   exact ⟨gamma, a, hzero, hend, hcont, hdist, ha, heq, hhigh⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -147,7 +147,7 @@ noncomputable section
 open Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Geometry.Curvature
 open CheegerGromovCompactness
@@ -197,7 +197,7 @@ theorem exists_source_tail_endpoint_distance_lower
   rw [hp] at hbound
   linarith
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -206,7 +206,7 @@ noncomputable section
 open Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Geometry.Curvature
 open CheegerGromovCompactness
@@ -251,4 +251,4 @@ theorem exists_eventually_nontrivial_high_scalar_tail
     a, ha.1, ha.2, hzero, hend, hdist, heq, hhigh, ?_⟩
   simpa only [hend] using hsep
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

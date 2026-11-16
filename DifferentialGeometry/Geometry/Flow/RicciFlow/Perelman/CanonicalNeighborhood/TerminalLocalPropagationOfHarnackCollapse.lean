@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
@@ -115,4 +115,4 @@ theorem recentered_source_bound_of_harnackCollapseBound {kappa sigma : ℝ} {Phi
   exact ⟨c, hc, hlocal, fun hfar =>
     recentered_source_bound_of_beyondRadius hsigma hPhi hc hlocal hfar⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

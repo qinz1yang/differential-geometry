@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped _root_.Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
@@ -148,4 +148,4 @@ theorem kappa_canonical_neighborhood_of_buffered_canonical_pullback :
     (o := o) (x := P.basepoint) (t := 0) (fun _ hs => hs.2)
     (orientedWitness_self P hanc hbase o hd hd1)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

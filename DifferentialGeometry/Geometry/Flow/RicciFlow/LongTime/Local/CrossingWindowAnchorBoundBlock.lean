@@ -20,7 +20,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology (ObservedHistory.scaleMetri
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace ObservedHistory
 

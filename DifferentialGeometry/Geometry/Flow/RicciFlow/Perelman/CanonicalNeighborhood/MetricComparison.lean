@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.Unifo
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open _root_.Bundle Filter Set
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Tensor0SBundle
@@ -71,14 +71,14 @@ theorem eventually_metric_comparison_of_extension_gram_convergence
     hac hcb hslab hregular hslab₀ hregular₀ G hG B C hBzero hCzero hB
     (fun q t ht x => (hC q t ht x).2) huv hJb hgram K hK order ε hε
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open _root_.Bundle Filter Set
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Tensor0SBundle
@@ -121,14 +121,14 @@ theorem eventually_metric_comparison_of_extension_convergence
   exact uniform_chartGram_jets_of_metricDerivNormSupOn gRef (gSeqExt Phi R bf hsrc htgt)
     L.base.metric (Icc u v) hconv p hQ hQt r i j
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open _root_.Bundle Filter Set
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Tensor0SBundle
@@ -170,7 +170,7 @@ theorem eventually_metric_comparison_of_extension_subsequence_convergence
     (bf.compSubseq Phi f hf) (hsrc.compSubseq Phi f hf) (htgt.compSubseq Phi f hf)
     L hL hac hcb hslab hregular hslab₀ hregular₀ huv hJb gRef hconv K hK order ε hε
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 
@@ -183,7 +183,7 @@ open _root_.Bundle Filter Set
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow
-open Perelman.CanonicalNeighborhood.FiniteHorn
+open Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

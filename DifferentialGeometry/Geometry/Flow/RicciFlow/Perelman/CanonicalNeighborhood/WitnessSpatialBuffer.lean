@@ -11,7 +11,7 @@ noncomputable section
 open Set Bundle
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Riemannian
@@ -67,6 +67,6 @@ theorem WindowedModelWitness.exists_moving_spatial_buffer
   exact Geometry.Metric.exists_moving_riemannianClosedBall_subset _ hcomplete W.model.basepoint
     (by unfold modelRadius; positivity) W.embedding.open_source W.buffered_ball
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

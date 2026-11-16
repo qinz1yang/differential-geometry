@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 universe u
 variable {Z : Type u} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ Z] [T2Space Z] [CompactSpace Z] [ConnectedSpace Z]

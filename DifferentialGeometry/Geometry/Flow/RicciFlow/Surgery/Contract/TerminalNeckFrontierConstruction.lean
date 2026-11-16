@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 noncomputable section

@@ -12,7 +12,7 @@ noncomputable section
 
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
@@ -38,6 +38,6 @@ theorem high_curvature_derivatives_of_windowedWitnessJetTransfer_and_universalMi
   exists_jetLocalBound_of_modelWitnessExistence_and_transfer hC heta hmodel htransfer
     (ancientModelMixedBound_of_universalMixedJetBound a b hU)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

@@ -13,7 +13,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
@@ -333,4 +333,4 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.isCompact_closure_s
   exact _root_.DifferentialGeometry.Topology.isCompact_closure_source_of_subset_closedBall
     (I := Topology.Manifold.ThreeSpaceModel) F hcomplete hbounded
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

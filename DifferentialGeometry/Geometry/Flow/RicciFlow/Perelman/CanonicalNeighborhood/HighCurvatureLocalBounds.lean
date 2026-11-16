@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle
@@ -124,4 +124,4 @@ theorem exists_high_curvature_rescaled_curvature_bounds :
   have h := (hbound x t ht hQ).2 a ha s hs y hy 0
   exact Analysis.le_sq_of_sqrt_le (normSq0S_nonneg _ _ _ _) h
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

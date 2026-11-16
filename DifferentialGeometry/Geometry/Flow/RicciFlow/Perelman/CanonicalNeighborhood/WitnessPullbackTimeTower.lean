@@ -21,7 +21,7 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
 
@@ -74,6 +74,6 @@ theorem exists_closedWindow_pullback_metric_time_tower
   intro t y hy v
   rw [hvalue 0 t y hy v, hzero t, metricTensorField_apply]
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

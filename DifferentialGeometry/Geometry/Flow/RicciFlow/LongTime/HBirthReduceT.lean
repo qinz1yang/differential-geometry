@@ -15,7 +15,7 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-  DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+  DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
   DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
   DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff ENNReal NNReal

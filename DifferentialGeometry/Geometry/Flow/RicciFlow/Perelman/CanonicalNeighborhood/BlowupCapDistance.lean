@@ -10,7 +10,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Filter
 open DifferentialGeometry.Geometry.Riemannian
@@ -137,4 +137,4 @@ theorem BlowupLimit.eventually_canonicalAlternative_cap
   intro chain
   exact canonicalAlternative_transport_cap cap (L.map i) hi.2.1 chain (L.base_eq i) hdi
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

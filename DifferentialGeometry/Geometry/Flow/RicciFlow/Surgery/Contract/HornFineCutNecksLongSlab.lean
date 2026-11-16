@@ -278,7 +278,7 @@ end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 

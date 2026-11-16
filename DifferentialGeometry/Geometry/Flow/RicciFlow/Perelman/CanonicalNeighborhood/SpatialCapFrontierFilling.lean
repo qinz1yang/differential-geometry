@@ -10,7 +10,7 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -252,4 +252,4 @@ theorem exists_connected_region_with_neck_alternatives_on_finite_spatial_neck_fr
           hremoved j (Finset.mem_erase.mpr ⟨hji, hj⟩) hjn
         exact ⟨hinside, cap', depth', htag'⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

@@ -10,7 +10,7 @@ noncomputable section
 open Set Filter
 open scoped Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
@@ -91,6 +91,6 @@ theorem exists_uniform_recentered_backward_curvature_bound
   refine ⟨hb.2.1.trans ((by linarith : 4 * L ≤ 4 * L0).trans (le_max_left _ _)), ?_⟩
   exact hb.2.2.trans ((mul_le_mul_of_nonneg_left (by linarith) hK.le).trans (le_max_right _ _))
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

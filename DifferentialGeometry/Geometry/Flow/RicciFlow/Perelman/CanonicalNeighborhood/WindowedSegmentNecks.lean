@@ -13,7 +13,7 @@ noncomputable section
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
@@ -371,5 +371,5 @@ theorem exists_eventually_windowed_strongNeck_near_scalar_blowup_endpoint (kappa
   · simpa only [sub_zero, Function.comp_def] using hlefti.le
   · exact hrighti.le
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 end

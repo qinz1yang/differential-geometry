@@ -11,7 +11,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Topology
 
@@ -66,7 +66,7 @@ theorem exists_spatial_neck_shared_collar_tolerance :
 
 end DifferentialGeometry.Geometry.Neck
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -131,4 +131,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.unit_slab_local_si
         have hh := congrArg Prod.snd he
         linarith [hx.2.1]
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

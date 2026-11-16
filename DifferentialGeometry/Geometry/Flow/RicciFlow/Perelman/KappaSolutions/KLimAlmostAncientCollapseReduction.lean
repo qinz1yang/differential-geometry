@@ -96,7 +96,7 @@ open _root_.Bundle Filter _root_.DifferentialGeometry.Manifold Set _root_.Measur
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
-open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
+open CanonicalNeighborhood CanonicalNeighborhood
 open scoped _root_.DifferentialGeometry.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
@@ -179,7 +179,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open CanonicalNeighborhood.FiniteHorn
+open CanonicalNeighborhood
 open scoped _root_.DifferentialGeometry.Manifold ContDiff _root_.Topology ENNReal
 
 universe u

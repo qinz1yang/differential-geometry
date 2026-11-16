@@ -9,7 +9,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 set_option autoImplicit false
 noncomputable section
 open scoped Topology
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open scoped _root_.Manifold ContDiff ENNReal
@@ -38,14 +38,14 @@ def FlowSequence.timeShift (X : FlowSequence.{u}) (s : ℝ) : FlowSequence.{u} w
 theorem FlowSequence.timeShift_atTime (X : FlowSequence.{u}) (s t : ℝ) :
     (X.timeShift s).atTime t = X.atTime (t + s) := rfl
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 
 set_option autoImplicit false
 noncomputable section
 open scoped Topology
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -87,6 +87,6 @@ theorem ConvergesOn.metric_eq_on_overlap
   exact tendsto_nhds_unique (h₁.tendsto_metric_inner ht₁ x v w)
     (h₂.tendsto_metric_inner ht₂ x v w)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Order.SmallConstants
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 noncomputable section

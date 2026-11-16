@@ -48,7 +48,7 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology ENNReal ContinuousMap
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -167,4 +167,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.not_compactSpace_of_line (g : 
 
 end LineNotCompact
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

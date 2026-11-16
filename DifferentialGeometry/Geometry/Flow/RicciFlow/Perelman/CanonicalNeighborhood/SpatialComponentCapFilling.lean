@@ -10,7 +10,7 @@ noncomputable section
 open Set Metric Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -70,4 +70,4 @@ theorem exists_cap_filling_on_finite_spatial_neck_frontier_of_componentwise_mul_
   intro z hz
   exact witness.scalar_bounds z (interior_subset (cap.core_inside (interior_subset (hKin hz))))
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

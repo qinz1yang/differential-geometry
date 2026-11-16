@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Pinching.Admissible
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -162,4 +162,4 @@ theorem exists_eventually_curvDerivNorm_bound_of_terminal_scalar_le {kappa : ℝ
     (shiLocalUniformBound (Module.finrank ℝ ThreeSpace) m (K * delta) R * K /
       Real.sqrt delta ^ m)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

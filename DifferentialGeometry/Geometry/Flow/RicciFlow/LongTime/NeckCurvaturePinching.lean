@@ -16,7 +16,7 @@ open DifferentialGeometry.Geometry.Riemannian Set Filter Topology
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff ENNReal NNReal BigOperators
 
 namespace DifferentialGeometry.RicciFlow.LongTime

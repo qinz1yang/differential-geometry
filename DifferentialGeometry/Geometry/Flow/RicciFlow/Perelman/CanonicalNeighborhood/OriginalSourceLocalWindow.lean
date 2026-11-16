@@ -11,7 +11,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open Filter Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 
@@ -157,4 +157,4 @@ theorem RealizedFiniteHorn.exists_original_source_local_solutions
   · intro y t ht hy
     exact hcurv y t ⟨by linarith [ht.1], ht.2⟩ hy
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

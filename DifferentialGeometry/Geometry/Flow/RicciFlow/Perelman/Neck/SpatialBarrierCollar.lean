@@ -12,7 +12,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature
@@ -151,4 +151,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatial_neck_half_colla
   refine ⟨z, ⟨hpos, ?_⟩, by simpa only [γ, mul_one] using hzγ⟩
   rcases hν with rfl | rfl <;> linarith [hz.2.1, hz.2.2]
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

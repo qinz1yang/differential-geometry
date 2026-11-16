@@ -14,7 +14,7 @@ open Set Filter TopologicalSpace
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Metric.Comparison
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -54,7 +54,7 @@ namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
-open Perelman.CanonicalNeighborhood.FiniteHorn
+open Perelman.CanonicalNeighborhood
   (exists_local_metric_time_lipschitz_before_terminal)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]

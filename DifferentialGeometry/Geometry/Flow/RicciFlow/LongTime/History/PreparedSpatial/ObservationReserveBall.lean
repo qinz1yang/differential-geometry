@@ -6,7 +6,7 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.Sp
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 noncomputable section

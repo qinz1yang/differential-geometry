@@ -11,10 +11,10 @@ noncomputable section
 open Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
   PointedFlowData.t2 PointedFlowData.sigmaCompact
@@ -44,7 +44,7 @@ theorem OrientedWitness.ofComponentTimeShift
     OrientedThreeStage.componentOrientation, TangentSpace] at hpres ⊢
   convert! hpres using 1
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 

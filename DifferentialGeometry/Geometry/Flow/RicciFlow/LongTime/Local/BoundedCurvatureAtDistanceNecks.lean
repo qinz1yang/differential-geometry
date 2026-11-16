@@ -15,7 +15,7 @@ universe u
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 variable {P : OrientedThreeStage.{u}} {a b : ℝ}
 

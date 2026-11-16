@@ -11,7 +11,7 @@ noncomputable section
 open Bundle Manifold Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
@@ -160,6 +160,6 @@ theorem eventually_rescaledMetric_comparison_on_compact
   · intro i j hij s hs y hy
     exact (hn (i, j) hij s hs y hy).le
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

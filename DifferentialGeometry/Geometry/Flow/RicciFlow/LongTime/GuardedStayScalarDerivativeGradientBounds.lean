@@ -21,7 +21,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn
+open Perelman.CanonicalNeighborhood
 open ObservedHistory
 
 theorem hderivLStar_of_hgood_stayStar {P : OrientedThreeStage.{u}} {g : P.Metric}

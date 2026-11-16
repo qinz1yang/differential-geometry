@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped NNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology

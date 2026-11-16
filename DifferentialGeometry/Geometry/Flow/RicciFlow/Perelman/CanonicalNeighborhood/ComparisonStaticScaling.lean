@@ -39,7 +39,7 @@ import all Mathlib.Topology.Metrizable.Basic
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open _root_.Bundle Set
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
@@ -129,4 +129,4 @@ def _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.re
           MetricFiberData.inner, map_zero, Real.sqrt_zero]
       exact hz.le.trans herror
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

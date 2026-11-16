@@ -13,7 +13,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -357,4 +357,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finite_disjoint_spatial
     closure_minimal hsub (isClosed_closure.union hKcompact.isClosed)
   exact ⟨((hcompact x hxP hx).union hKcompact).of_isClosed_subset isClosed_closure hclsub, hclsub⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

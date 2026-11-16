@@ -10,7 +10,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -235,4 +235,4 @@ theorem nonempty_coOrientedNeckChain_of_map_eq {eps t : ℝ} {x : M}
       (nk₀.map '' (Set.univ ×ˢ Set.Icc (0 : ℝ) 1))) :=
   ⟨CoOrientedNeckChain.pairOfMapEq nk₀ nk₁ h⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

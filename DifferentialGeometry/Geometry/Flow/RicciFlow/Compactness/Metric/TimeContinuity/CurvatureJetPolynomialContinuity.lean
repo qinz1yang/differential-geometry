@@ -26,7 +26,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle _root_.Manifold Filter DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
-open CanonicalNeighborhood.FiniteHorn
+open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]

@@ -15,7 +15,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Operator
@@ -118,4 +118,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.not_scalarBoundedAbove_conform
   obtain ⟨x, hx⟩ := exists_metricScalarAt_conformalCylinderMetric_gt hdelta hsmall C
   exact absurd (hC x) (not_le.mpr hx)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

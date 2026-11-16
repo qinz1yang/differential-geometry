@@ -16,7 +16,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
@@ -76,6 +76,6 @@ theorem exists_bufferedCanonical_of_compact_ancientKappa_of_projectivePresentati
   exists_bufferedCanonical_of_compact_ancientKappa_of_positiveComponent F hF
     (Neck.positiveComponentOfDiffeomorphProjective F.M pr (Diffeomorph.refl Topology.Manifold.ThreeSpaceModel F.M ∞)) ht x
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

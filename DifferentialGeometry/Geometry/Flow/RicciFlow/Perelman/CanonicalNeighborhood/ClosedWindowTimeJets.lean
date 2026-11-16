@@ -60,7 +60,7 @@ end Calculus
 
 end DifferentialGeometry.Geometry.Neck
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -124,6 +124,6 @@ theorem solution_chartGram_timeJets_mapCInf_of_time_sequence
       (fun u => chartGramOnE (I := I) (S.base.metric u) p i j y) (Icc c b) s)
     hV (htime k i j) tau htau ht htend
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

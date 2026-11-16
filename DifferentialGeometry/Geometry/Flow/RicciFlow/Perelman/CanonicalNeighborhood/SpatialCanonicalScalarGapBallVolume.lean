@@ -13,7 +13,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 
@@ -47,4 +47,4 @@ theorem exists_ball_volume_of_spatialCanonicalWitness_of_scalar_gap (ε C1 C2 : 
   intro P g x W hchart p hp hgap r hr hcurv
   exact hvol W hchart (requiresVolume_of_scalar_gap_CXSP W hp hgap) r hr hcurv
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

@@ -14,7 +14,7 @@ open scoped Manifold ContDiff Topology NNReal
 namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_proper_neck_product_of_fresh_slabs_eq_on_first_slab

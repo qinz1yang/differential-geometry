@@ -14,7 +14,7 @@ open scoped Topology Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Neck.FiniteHorn
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u

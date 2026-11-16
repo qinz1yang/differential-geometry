@@ -13,7 +13,7 @@ open scoped Topology
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.CheegerGromovCompactness
 
 universe u
@@ -28,7 +28,7 @@ private theorem subsequenceMaps_strictMono_congr {X : PointedRiemannianSeq.{u, 0
 
 end DifferentialGeometry.Geometry.Neck
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Neck
 
@@ -97,4 +97,4 @@ theorem halfLineAncientLimitFrontier_of_windowedTerminalComparison {eps kappa si
   halfLineAncientLimitFrontier_of_exists_ancient
     (halfLineExtensionExists_of_windowedTerminalComparison B hconv) hancient
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

@@ -11,7 +11,7 @@ noncomputable section
 
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Tensor0SBundle
@@ -272,6 +272,6 @@ theorem exists_pastMaximumSequence {T : ℝ} (hT : 0 < T) {theta t0 : ℝ}
     fun _ => ⟨le_trans htheta.le htheta0, ht0T⟩, fun _ => hpos0,
     fun _ s hs y => hmax0 s hs y⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

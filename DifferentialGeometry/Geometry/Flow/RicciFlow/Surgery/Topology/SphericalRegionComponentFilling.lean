@@ -15,7 +15,7 @@ open Set Manifold
 open DifferentialGeometry.Topology
   (exists_smoothBoundaryAtlas_union_connectedComponentIn_closed_exterior)
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology

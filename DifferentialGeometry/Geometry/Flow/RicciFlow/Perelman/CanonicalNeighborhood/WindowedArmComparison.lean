@@ -16,7 +16,7 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Comparison
@@ -137,7 +137,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Riemannian
@@ -214,7 +214,7 @@ theorem exists_windowed_tolerances_for_original_arm_lenses :
       (normalized i 0) (normalized i 1) hs' hv'
       (hs.2.trans (le_max_left _ _)) (hv.2.trans (le_max_right _ _)) hlens
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 end
 
 end
@@ -224,7 +224,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Comparison.Toponogov
@@ -301,7 +301,7 @@ theorem exists_windowed_tolerances_for_original_arm_comparisonAngles :
   intro r hr
   simpa only [normalized, MinimizingArm.scaleMetric, g, Q, rescaledMetric_zero, Geometry.Metric.metricDistance] using hh r hr
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 end
 
 end

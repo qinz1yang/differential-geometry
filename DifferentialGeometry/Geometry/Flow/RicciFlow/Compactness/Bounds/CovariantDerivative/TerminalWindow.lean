@@ -16,7 +16,7 @@ section
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -142,7 +142,7 @@ theorem StaticTerminalLimit.eventually_positive_covariant_bounds_of_local_pullba
   have h := hb (i - N) t ht x (hKint hx)
   simpa only [gSeq, Nat.sub_add_cancel hi] using h
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 
@@ -153,7 +153,7 @@ section
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -215,7 +215,7 @@ theorem StaticTerminalLimit.eventually_covariant_bounds_of_local_pullbacks
   exact (hi q hqp t ht x hx).trans
     (Finset.single_le_sum (fun j _ => hC0 j) hqp)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 

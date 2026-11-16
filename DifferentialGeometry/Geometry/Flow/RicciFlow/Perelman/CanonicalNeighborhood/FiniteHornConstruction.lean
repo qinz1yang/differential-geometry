@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
@@ -66,4 +66,4 @@ theorem finite_horn_construction_of_rmBallBound_and_ricciTensorBound
       bounded_curvature_at_distance_of_rmBallBound_and_ricciTensorBound hK hrm hric
     exact ⟨epsStar, hepsStar, fun eps heps hle X => (h eps heps hle X).1⟩)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

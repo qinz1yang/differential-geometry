@@ -15,7 +15,7 @@ open Set
 namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 theorem StandardSolution.exists_youngSpatiallyCanonical_of_le_initial_time
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) :

@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
@@ -148,4 +148,4 @@ theorem boundedAtDistance_family_iff_coneFlowLimit_of_not_boundedAtDistance {kap
     exact ⟨e, he, fun eps hp hle X =>
       boundedAtDistance_of_coneFlowLimit_of_not_boundedAtDistance X (hc eps hp hle X)⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

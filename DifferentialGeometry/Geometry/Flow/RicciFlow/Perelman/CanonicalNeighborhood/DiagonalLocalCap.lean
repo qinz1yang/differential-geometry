@@ -15,7 +15,7 @@ noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open Surgery.Topology
@@ -92,6 +92,6 @@ theorem exists_localCap_diagonal_slab
     core_boundary_eq := fun _ => rfl }
   exact ⟨cap, hK, rfl, htube_result, hcount, hchain_result⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

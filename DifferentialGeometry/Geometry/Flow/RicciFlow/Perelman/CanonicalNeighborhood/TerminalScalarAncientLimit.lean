@@ -12,7 +12,7 @@ public import DifferentialGeometry.Analysis.Pinching.Admissible
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
@@ -555,4 +555,4 @@ theorem exists_complete_nonnegative_bounded_ancient_limit_of_strongNeck_above
   obtain ⟨eps,⟨nk⟩⟩ := hj x hx t ht hhigh
   exact (nk.scalar_derivWithin_pos (hS n j) (hjreg x hx t ht hhigh)).le
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

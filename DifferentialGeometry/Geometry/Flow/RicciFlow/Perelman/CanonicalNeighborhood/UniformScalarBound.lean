@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -137,4 +137,4 @@ theorem boundedAtDistanceShell_of_uniformScalarBoundAndRicciNonnegativeShell
   boundedAtDistanceShell_of_uniformRmNormSqBoundShell
     (uniformRmNormSqBoundShell_of_uniformScalarBoundAndRicciNonnegativeShell h)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

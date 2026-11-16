@@ -12,7 +12,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
@@ -242,4 +242,4 @@ theorem exists_ancient_solution_subsequence_on_terminal_maps_of_terminal_converg
     rw [hG n t ht]
     exact hj i hi t ht
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

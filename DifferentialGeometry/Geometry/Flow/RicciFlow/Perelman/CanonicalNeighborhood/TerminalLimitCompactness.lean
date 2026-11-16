@@ -16,7 +16,7 @@ noncomputable section
 
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry.Metric
 
@@ -96,4 +96,4 @@ theorem terminal_limit_compactness_frontier {kappa sigma : ℝ} {Phi : ℝ → �
     X.exists_oriented_metric_compact_limit (hncX eps heps hle sigma X) hd
   exact ⟨P, h1, h2, h3, h4, h5, h6, h7, kappa', hkappa', h8⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

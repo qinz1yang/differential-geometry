@@ -22,7 +22,7 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
 open DifferentialGeometry.Topology (SphereTwo)
@@ -87,7 +87,7 @@ def _root_.DifferentialGeometry.Geometry.Neck.CompactDomain.ofSphereSides
     (d : SphereSides A) (hA : Set.range e = A) :
     (DifferentialGeometry.Geometry.Neck.CompactDomain.ofSphereSides he d hA).carrier = closure d.compactSide := rfl
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 
@@ -102,7 +102,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
 open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
@@ -269,7 +269,7 @@ theorem exists_localCap_of_capCore (nk : StrongNeck S eps v t)
 
 end StrongNeck
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 
@@ -282,7 +282,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
 open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
@@ -350,7 +350,7 @@ theorem exists_localCap_of_mem_compactSide (nk : StrongNeck S eps v t)
 
 end StrongNeck
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 
@@ -361,7 +361,7 @@ noncomputable section
 open Set Bundle
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
 open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
@@ -463,6 +463,6 @@ theorem exists_busemann_upper_bound_on_localCapOfCompactSide :
     exact hbound.trans (add_le_add_right
       (div_le_div_of_nonneg_right (le_max_right _ _) (Real.sqrt_nonneg _)) _)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

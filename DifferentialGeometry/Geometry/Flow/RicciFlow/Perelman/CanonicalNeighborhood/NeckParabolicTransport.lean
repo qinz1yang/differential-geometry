@@ -39,7 +39,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Neck
 
@@ -162,6 +162,6 @@ def StrongNeck.ofParabolic {eps : ℝ} {x : M}
     (nk : StrongNeck (parabolicSolution S tau A hA htau) eps x s) :
     (nk.ofParabolic tau A hA htau s).map = nk.map := rfl
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

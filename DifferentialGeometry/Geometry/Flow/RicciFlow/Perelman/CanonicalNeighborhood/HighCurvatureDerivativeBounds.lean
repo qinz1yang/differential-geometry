@@ -11,7 +11,7 @@ noncomputable section
 
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -124,6 +124,6 @@ theorem high_curvature_derivatives_of_windowedWitnessJetTransfer (a b : ℕ)
   high_curvature_derivatives_of_harnackCollapse a b hcollapse hgap heta
     (highCurvatureDerivativePullback_of_modelWitnessExistence_and_transfer hmodel htransfer)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

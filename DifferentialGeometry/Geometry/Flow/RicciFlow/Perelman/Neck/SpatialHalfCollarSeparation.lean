@@ -12,7 +12,7 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -185,4 +185,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatial_neck_disjoint_h
         ⟨z₀, ⟨lt_of_le_of_ne hz₀.1 (Ne.symm h₀), hz₀.2⟩, rfl⟩
         ⟨z₁, ⟨lt_of_le_of_ne hz₁.1 (Ne.symm h₁), hz₁.2⟩, hmeet⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

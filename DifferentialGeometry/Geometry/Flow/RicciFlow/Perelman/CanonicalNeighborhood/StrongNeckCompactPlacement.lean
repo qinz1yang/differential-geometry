@@ -13,7 +13,7 @@ noncomputable section
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
 open DifferentialGeometry.Geometry.Riemannian (IsMetricNorm)
@@ -71,4 +71,4 @@ theorem exists_strongNeck_compactSide_contains_compact_of_disjoint_escaping_fami
   rw [hside]
   exact hn
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

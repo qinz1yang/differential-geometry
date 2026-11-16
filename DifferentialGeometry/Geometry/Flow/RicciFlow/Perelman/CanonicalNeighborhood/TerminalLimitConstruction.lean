@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Metric.Convergence
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -130,4 +130,4 @@ theorem terminal_limit_global_bound_of_frontier {kappa sigma : ℝ} {Phi : ℝ �
             hP.2.2.2.2.1 hP.2.2.2.2.2.1 o hor hP.2.2.2.2.2.2.2.1
             hP.2.2.2.2.2.2.2.2 hP.2.1⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

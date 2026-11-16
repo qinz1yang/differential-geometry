@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
@@ -34,7 +34,7 @@ theorem terminalDerivativeBoundShell_iff_boundedAtDistance_and_terminalDerivativ
           BoundedAtDistance X ∧ TerminalDerivativeBounds X) :=
   (boundedAtDistance_and_terminalDerivativeBounds_iff_terminalDerivativeBoundShell).symm
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace DifferentialGeometry.Geometry.Curvature
 
@@ -83,7 +83,7 @@ theorem sqrt_normSq_metricRm04_le_hundred_mul_scalar_of_ricci_nonnegative
 
 end DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u uE uH
 
@@ -217,4 +217,4 @@ theorem uniformScalarBoundAndRicciNonnegativeShell_of_curvatureOperatorNonnegati
     metricRicciAt_nonnegative_of_curvatureOperator_nonnegative (I := Topology.Manifold.ThreeSpaceModel)
       ((X.term i).S.base.metric t) x (hcone eps hp hle X i t ht x) v⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

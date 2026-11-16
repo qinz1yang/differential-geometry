@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Neck.FiniteHorn
@@ -157,4 +157,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_compact_connected_nonem
   exact ⟨Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1,
     isCompact_sphere (0 : EuclideanSpace ℝ (Fin 3)) 1, hconn, hconn.nonempty⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

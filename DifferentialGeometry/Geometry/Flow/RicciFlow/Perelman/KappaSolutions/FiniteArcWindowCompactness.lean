@@ -398,14 +398,14 @@ theorem highCurvatureInterval_eq_arcInterval {T : Real} (hT : 0 < T)
       (RealTimeInterval.closedOpen 0 T hT))
     (x : Nat → M) (t : Nat → Real) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i)) (i : Nat) :
-    CanonicalNeighborhood.FiniteHorn.highCurvatureInterval hT S x t htpos hpos i =
+    CanonicalNeighborhood.highCurvatureInterval hT S x t htpos hpos i =
       arcInterval (t i * S.scalar (t i) (x i)) := by
   have hc : 0 < t i * S.scalar (t i) (x i) := mul_pos (htpos i) (hpos i)
   refine RealTimeInterval.ext ?_ ?_ ?_
   · rw [arcInterval_carrier hc,
-      CanonicalNeighborhood.FiniteHorn.highCurvatureInterval_carrier]
+      CanonicalNeighborhood.highCurvatureInterval_carrier]
   · rw [arcInterval_regular hc,
-      CanonicalNeighborhood.FiniteHorn.highCurvatureInterval_regular]
+      CanonicalNeighborhood.highCurvatureInterval_regular]
   · rw [arcInterval_initial _ hc]
     rfl
 
@@ -419,7 +419,7 @@ noncomputable def highCurvatureArcSeq {T : Real} (hT : 0 < T)
   horizon i := t i * S.scalar (t i) (x i)
   horizon_pos i := mul_pos (htpos i) (hpos i)
   term i := (highCurvatureInterval_eq_arcInterval hT S x t htpos hpos i) ▸
-    (CanonicalNeighborhood.FiniteHorn.highCurvatureFlowSequence hT S hS x t htmem htpos
+    (CanonicalNeighborhood.highCurvatureFlowSequence hT S hS x t htmem htpos
       hpos).term i
 
 theorem highCurvatureArcSeq_horizon {T : Real} (hT : 0 < T)

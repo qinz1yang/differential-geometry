@@ -41,7 +41,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (RoundComponent)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood (RoundComponent)
 
 universe u v
 

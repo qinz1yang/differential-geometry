@@ -23,7 +23,7 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.Geometry
 
 open DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem ofReal_abs_snd_sub_le
@@ -190,7 +190,7 @@ theorem exists_cylinderDiagonalQuotient_slab_ball_bound :
     ne_top_of_le_ne_top hfiniteSource (cylinderDiagonalQuotientMap_edist_le z w)
   exact (ENNReal.lt_ofReal_iff_toReal_lt hfinite).mpr (hdist.trans_lt hr)
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem ofReal_abs_abs_snd_sub_le_diagonalQuotient_edist
@@ -228,7 +228,7 @@ end DifferentialGeometry.Geometry
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.MetricGeometry
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal

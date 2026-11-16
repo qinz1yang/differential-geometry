@@ -15,7 +15,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 theorem cylinderAxialReflectionShift_trans_apply (c d : ℝ) (y : Cylinder) :
     (Geometry.Neck.cylinderAxialReflectionShift c).trans (Geometry.Neck.cylinderAxialReflectionShift d) y =

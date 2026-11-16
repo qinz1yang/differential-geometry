@@ -20,7 +20,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
@@ -81,14 +81,14 @@ theorem StrongNeck.toSpatialNeck_map
     {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S eps x t) :
     nk.toSpatialNeck.map = nk.map := rfl
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
@@ -210,4 +210,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.eventually_transpo
     ha (by linarith) (neckSourceTolerance_pos ha).le le_rfl le_rfl rfl houter
     ((hAK.trans interior_subset).trans hk.1)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

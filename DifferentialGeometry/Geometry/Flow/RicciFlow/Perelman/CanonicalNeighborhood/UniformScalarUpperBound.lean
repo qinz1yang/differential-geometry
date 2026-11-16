@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -241,4 +241,4 @@ theorem noSubsequenceCurvatureEscapeShell_iff_boundedAtDistanceShell_of_harnackC
   noSubsequenceCurvatureEscapeShell_iff_boundedAtDistanceShell_of_smallScale
     (exists_curvatureBoundedWithin_of_harnackCollapseBound hsigma hPhi h)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

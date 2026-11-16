@@ -10,7 +10,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
@@ -83,4 +83,4 @@ theorem StrongNeck.sqrt_one_sub_mul_le_edistOf_of_height
   have hh : |l| ≤ R := abs_le.mpr ⟨hz.2.1, hz.2.2⟩
   exact (not_lt_of_ge hh) hRl
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

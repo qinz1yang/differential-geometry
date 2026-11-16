@@ -15,7 +15,7 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 private theorem nonempty_positiveAge_tangentOrientation :
     Nonempty (Surgery.Topology.TangentOrientationSection (EuclideanSpace ℝ (Fin 3))) := by

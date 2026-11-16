@@ -172,7 +172,7 @@ theorem scalar_le_max_at_time_of_backwardSurvivorFootprint_strongNeck
     (hmetric : ∀ r ∈ Icc a b, S.base.metric r = G r)
     (hstrip : Icc a b ⊆ D.carrier)
     (x : H.backwardSurvivorFootprintInterior first i hle K)
-    (hneck : ∀ r ∈ Ioo a b, q < S.scalar r x → ∃ eps : ℝ, Nonempty (Perelman.CanonicalNeighborhood.FiniteHorn.StrongNeck S eps x r))
+    (hneck : ∀ r ∈ Ioo a b, q < S.scalar r x → ∃ eps : ℝ, Nonempty (Perelman.CanonicalNeighborhood.StrongNeck S eps x r))
     (hregular : ∀ r ∈ Ioo a b, q < S.scalar r x → ∀ s ∈ Ioo (-1 : ℝ) 0,
       parabolicTime r (S.scalar r x) s ∈ D.regular)
     (j k : Fin H.eventCount) (hjf : first ≤ j.castSucc) (hji : j.castSucc ≤ i.castSucc)
@@ -184,7 +184,7 @@ theorem scalar_le_max_at_time_of_backwardSurvivorFootprint_strongNeck
       (H.backwardSurvivorMap first i.castSucc hle j.castSucc hjf hji x.val.val) ≤
       max q ((H.event k).incoming.flow.scalar b
         (H.backwardSurvivorMap first i.castSucc hle k.castSucc hkf hki x.val.val)) := by
-  have hh := Perelman.CanonicalNeighborhood.FiniteHorn.scalar_le_max_terminal_of_strongNeck_above hS x hstrip hneck hregular ht
+  have hh := Perelman.CanonicalNeighborhood.scalar_le_max_terminal_of_strongNeck_above hS x hstrip hneck hregular ht
   change metricScalarAt (S.base.metric t) x ≤ max q (metricScalarAt (S.base.metric b) x) at hh
   rw [hmetric t ht, hmetric b ⟨ht.1.trans ht.2,le_rfl⟩,
     H.metricScalarAt_backwardSurvivorFootprint first i hle K G hslabs hlast j hjf hji htj x,

@@ -11,7 +11,7 @@ noncomputable section
 open Filter Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Metric.Convergence
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -155,4 +155,4 @@ theorem RealizedFiniteHorn.exists_original_source_curvature_derivative_bounds_an
   exact hasInjRadiusAt_of_expMap_injOn P y (mul_pos hiota hrho)
     (hinj P.M P.metric hcomplete0 y rho hrho hcontrol hvol')
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

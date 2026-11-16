@@ -14,7 +14,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
@@ -204,4 +204,4 @@ theorem exists_backward_extension_of_model_curvature_bound
   · intro a b _hab htimes
     exact ⟨100 ^ 2 * C ^ 2, fun t ht y => hrm t (htimes ht) y⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

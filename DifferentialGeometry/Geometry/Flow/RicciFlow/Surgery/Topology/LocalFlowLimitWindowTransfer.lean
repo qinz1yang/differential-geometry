@@ -14,10 +14,10 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (metricDerivNorm_localPullMetric_of_injective)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood (metricDerivNorm_localPullMetric_of_injective)
 open TopologicalSpace DifferentialGeometry.CheegerGromovCompactness
 
 universe w
@@ -405,4 +405,4 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.curvatureOperator_n
   exact (metricAlgebraicCurvatureTensorAt_restrictOpen_mem_curvatureOperatorNonnegativeCone_iff
     (G t) (V n) ⟨x, hxn⟩).mp hnonneg
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

@@ -40,7 +40,7 @@ theorem isAncientKappaSolution_of_kappa_le
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -80,4 +80,4 @@ theorem kappaUniformCanonicalClassification_of_ancientModelClassification
   exact htransfer eps C1 C2 kappa (1 / 2) M D S hS x t hreg W
     (hmain W.model (hgap kappa hkappa W.model W.model_ancient) W.model_scalar_base)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

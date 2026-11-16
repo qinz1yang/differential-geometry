@@ -24,7 +24,7 @@ universe u
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 theorem abs_mfderiv_metricScalarAt_le_of_scaled_jet {Q : OrientedThreeStage.{u}}
     (g : Q.Metric) {q B c : ℝ} (hq : 0 < q) (hc : 0 < c) (x : Q.Carrier)

@@ -21,7 +21,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn
+open Perelman.CanonicalNeighborhood
 
 theorem witness_heq {A B : OrientedThreeStage.{u}} (hAB : A = B) {gA : A.Metric}
     {gB : B.Metric} (hg : HEq gA gB) {a : A.Carrier} {b : B.Carrier} (hab : HEq a b)

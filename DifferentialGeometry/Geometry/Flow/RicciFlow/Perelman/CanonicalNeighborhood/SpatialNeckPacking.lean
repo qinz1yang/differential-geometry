@@ -15,7 +15,7 @@ open Set
 open scoped Manifold ContDiff Topology ENNReal Bundle
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Neck
 
@@ -147,4 +147,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_uniform_central_sphere_
     (DifferentialGeometry.Topology.Finset.card_le_of_cover_ball_of_separated hcover hsep')
     Finset.card_image_le
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Geometry.Metric
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal
 
 def hornHeightProfile (delta : ℝ) : ℝ → ℝ :=

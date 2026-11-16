@@ -47,7 +47,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Set Filter
@@ -121,7 +121,7 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.MetricCompactLimit.
     (KappaSolutions.pointed_srcMetric_inner_eq_pullback Φ hsrc htgt
       ((ρ ∘ τ) i) t x hy v w).symm
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 
@@ -133,7 +133,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Set Filter
@@ -208,7 +208,7 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.MetricCompactLimit.
       ((co.φ ∘ fun i => i + N) i) t x hx v w).trans
     (KappaSolutions.pointed_srcMetric_inner_eq_pullback Ψ ksrc ktgt i t x hy v w).symm
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 

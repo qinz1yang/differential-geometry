@@ -13,7 +13,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -61,4 +61,4 @@ theorem StaticTerminalLimit.open_window_subset_regular {X : FlowSequence.{u}} {d
     Set.Ioo (-delta) 0 ⊆ (X.interval i).regular :=
   (Set.Ioo_subset_Ioo (by linarith) le_rfl).trans (L.regular_window i)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

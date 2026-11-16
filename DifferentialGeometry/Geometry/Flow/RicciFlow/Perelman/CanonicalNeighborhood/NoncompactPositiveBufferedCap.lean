@@ -15,7 +15,7 @@ noncomputable section
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
@@ -85,6 +85,6 @@ theorem exists_bufferedCanonical_of_noncompact_ancient_positive
     r * Real.sqrt (F.S.scalar 0 p), C, hA, hC, K, hKU, hKr,
     ⟨capK, depthK, hKalt, hcapK⟩, C', hC', B, hBeps, hBK.trans hKU, hBradius.trans hKr, capB, depthB, hBcap, hcapB.trans hcapK⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

@@ -13,7 +13,7 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -159,4 +159,4 @@ theorem exists_highCurvatureFlowSequence_terminal_metric_limit
       hT S hS x t htmem htpos hpos hmax i 0
       ⟨neg_nonpos.mpr (mul_pos (htpos i) (hpos i)).le, le_rfl⟩ y
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

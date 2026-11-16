@@ -11,7 +11,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric.Collar
@@ -77,4 +77,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_uniform_collar_band_dia
     ring
   exact htri.trans (hstep.trans hsum.le)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

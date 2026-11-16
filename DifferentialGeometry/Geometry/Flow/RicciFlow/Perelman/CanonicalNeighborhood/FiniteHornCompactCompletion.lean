@@ -9,7 +9,7 @@ noncomputable section
 open Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Curvature
@@ -267,4 +267,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_compact_
   refine ⟨hdist.trans (Geometry.Neck.FiniteHorn.edist_eq_ofReal_dist g H x y), hpointTrap x hx y hy, ?_⟩
   simpa only [H.edist_eq_ofReal_dist] using htrap x hx y hy
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

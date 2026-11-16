@@ -174,7 +174,7 @@ theorem ancient_pointed_flow_limit_curvatureOperator_nonnegative_and_complete
 
 end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -238,6 +238,6 @@ theorem isAncientKappaSolution_flowOfMetric_of_curvatureOperator_nonnegative
               rw [h1]
               norm_num) }, hbase'⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

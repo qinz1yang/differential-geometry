@@ -11,7 +11,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
@@ -84,14 +84,14 @@ theorem exists_windowed_spatial_neck_transfer_threshold {alpha C1 C2 : ℝ}
     ((riemannianClosedBallOf_mono (W.model.S.base.metric 0) W.model.basepoint
       (by linarith : modelRadius delta ≤ modelRadius delta + 1)).trans W.buffered_ball)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -218,4 +218,4 @@ theorem exists_windowed_spatial_neck_center_transfer_threshold
   exact hdistance.trans ((mul_le_mul hsqrt hyreal ENNReal.toReal_nonneg
     (by norm_num : (0 : ℝ) ≤ 2)))
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

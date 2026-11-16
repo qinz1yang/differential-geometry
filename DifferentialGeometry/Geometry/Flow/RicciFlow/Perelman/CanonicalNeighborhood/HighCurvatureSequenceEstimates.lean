@@ -16,7 +16,7 @@ open Filter Set
 open scoped Topology Manifold ContDiff
 open DifferentialGeometry.Geometry.Metric.Convergence
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -46,7 +46,7 @@ theorem high_curvature_interval_eventually_contains_closed_window
   · intro s hs
     exact ⟨(neg_le_neg hdeep).trans_lt hs.1, hs.2⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 
@@ -56,7 +56,7 @@ open Filter Set
 open scoped Topology Manifold ContDiff
 open DifferentialGeometry.Geometry.Metric.Convergence
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -124,7 +124,7 @@ theorem highCurvatureFlowSequence_curvDerivNorm_eventually_le_on_closed_window
   have hspan : s - (s - 1) = 1 := by ring
   simpa only [hdim, hspan, mul_one, Real.sqrt_one, one_pow, div_one] using hb
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 
@@ -132,7 +132,7 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff
 open DifferentialGeometry.Geometry.Metric.Convergence
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle
@@ -207,14 +207,14 @@ theorem exists_highCurvatureFlowSequence_mixedCurvatureNorm_bound_on_closed_wind
     (mixedCurvatureTensor F.S p q s y) hactual.2 B (fun j _ => hi j s hs y)
   exact hb.trans (le_add_of_nonneg_left zero_le_one)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 end
 
 noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff
 open DifferentialGeometry.Geometry.Metric.Convergence
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle
@@ -270,7 +270,7 @@ theorem exists_highCurvatureFlowSequence_mixedCurvatureNorm_bound_through_order_
   have hv := hi ⟨p, by omega⟩ ⟨q, by omega⟩ s hs y
   exact ⟨hv.1, hv.2.trans (hCK p q hp hq)⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 end
 
 noncomputable section
@@ -278,7 +278,7 @@ open Filter Set
 open scoped Topology Manifold ContDiff ENNReal
 open DifferentialGeometry.Geometry.Metric.Convergence
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -313,6 +313,6 @@ theorem highCurvatureFlowSequence_metricNoncollapsed
     (parabolic_spatial_noncollapse S (t i) (S.scalar (t i) (x i)) (hpos i) (htmem i)
       kappa radius hbelow)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

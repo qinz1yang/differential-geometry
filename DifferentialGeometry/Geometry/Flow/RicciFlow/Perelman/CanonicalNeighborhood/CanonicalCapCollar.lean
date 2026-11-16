@@ -17,7 +17,7 @@ import all Mathlib.Order.Notation
 set_option autoImplicit false
 open scoped ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -87,4 +87,4 @@ theorem CanonicalWitness.capTubeHasNeckChart.mono_eps
     rw [halt] at heq
     cases heq
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

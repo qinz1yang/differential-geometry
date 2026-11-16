@@ -14,7 +14,7 @@ public import DifferentialGeometry.Analysis.Pinching.Admissible
 noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff ENNReal
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -422,4 +422,4 @@ theorem exists_terminalCurvatureRescaledSequence_noncompact_metric_limit_of_not_
     (fun i => (X.term (f (P.subseq i))).basepoint)
   exact hescape.comp P.strictMono.tendsto_atTop
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

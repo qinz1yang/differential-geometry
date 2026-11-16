@@ -21,7 +21,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn
+open Perelman.CanonicalNeighborhood
 open ObservedHistory
 
 theorem terminalScalarBound_of_localScalarBound_and_neckScaleWindow {P : OrientedThreeStage.{u}} {g : P.Metric}

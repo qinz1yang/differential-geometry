@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
@@ -241,4 +241,4 @@ theorem terminalWindowShells_of_uniformScalarBoundShell_and_uniformNonnegativeCu
   ⟨terminalWindowScalarUpperBoundShell_of_uniformScalarBoundShell hscl,
     terminalWindowCurvatureOperatorConeShell_of_uniformNonnegativeCurvatureOperatorShell hcone⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

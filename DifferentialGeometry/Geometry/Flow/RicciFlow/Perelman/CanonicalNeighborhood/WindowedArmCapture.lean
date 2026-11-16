@@ -40,7 +40,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
@@ -165,4 +165,4 @@ theorem WindowedModelWitness.eventually_composed_minimizingArm_prefix_capture
     (congrArg Psi.symm (a.start.trans hbase.symm)).trans (Psi.left_inv' hp)
   exact ⟨hcont, hzero, hcaptured⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

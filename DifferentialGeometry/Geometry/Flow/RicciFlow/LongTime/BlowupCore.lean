@@ -26,7 +26,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood (ancientTimeInterval
   IsAncientKappaSolution PointedFlowScalarAtBase)
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
   (isAncientKappaSolution_flowOfMetric_of_curvatureOperator_nonnegative)
 open scoped Manifold ContDiff Topology NNReal ENNReal
 

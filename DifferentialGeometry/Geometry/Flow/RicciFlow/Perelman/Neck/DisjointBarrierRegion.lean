@@ -9,7 +9,7 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.FiniteDisj
 @[expose] public section
 
 open DifferentialGeometry.Geometry.Neck.SpatialNeck (signedLevelChart signedLevelChart_apply signedLevelChart_source)
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 noncomputable section

@@ -14,7 +14,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -108,7 +108,7 @@ theorem StaticTerminalLimit.isSolutionOn_of_bumpMetricConvergence
     (fun t ht => ⟨by linarith [ht.1], ht.2⟩) i K hK p
   exact ⟨C, hbound⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 
@@ -119,7 +119,7 @@ section
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Set Filter
@@ -198,7 +198,7 @@ theorem StaticTerminalLimit.slab_limit_exists
   intro K hK a b hab hsub order epsilon hepsilon
   exact (hconv K hK a b hab hsub order epsilon hepsilon).mono fun _ hi => hi.2.2
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 

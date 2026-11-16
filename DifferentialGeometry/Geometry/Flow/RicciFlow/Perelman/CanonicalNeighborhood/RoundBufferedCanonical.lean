@@ -11,7 +11,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.CheegerGromovCompactness
@@ -58,4 +58,4 @@ theorem exists_bufferedCanonical_of_shrinkingSphericalSpaceFormFlow
   exfalso
   linarith
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

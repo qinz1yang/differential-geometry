@@ -9,7 +9,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Comparison.Toponogov
@@ -154,4 +154,4 @@ theorem good_point_neck_arm_bounds
   let P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D := { M := M, basepoint := x, S := S, isSolution := hS }
   exact hbody D P o epsStar x t hW.choose le_rfl hreg
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

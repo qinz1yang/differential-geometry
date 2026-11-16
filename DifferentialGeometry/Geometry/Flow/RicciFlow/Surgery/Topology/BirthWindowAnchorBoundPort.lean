@@ -19,7 +19,7 @@ open scoped Manifold ContDiff NNReal Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open Perelman.CanonicalNeighborhood.FiniteHorn
+open Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (opensSigmaCompactAnchor)
 open DifferentialGeometry.RicciFlow.Surgery.Topology (depth_schedule_pos_monotone_cofinal)

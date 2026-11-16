@@ -41,7 +41,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Geometry.Curvature CanonicalNeighborhood.FiniteHorn
+open Geometry.Curvature CanonicalNeighborhood
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]

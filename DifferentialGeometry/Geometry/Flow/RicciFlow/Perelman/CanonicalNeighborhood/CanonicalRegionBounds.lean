@@ -9,7 +9,7 @@ set_option autoImplicit false
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -56,4 +56,4 @@ theorem CanonicalWitness.scalar_le_max_on_union_region_of_anchor
   · exact (hB x hxW).trans (le_max_left _ _)
   · exact (witness.scalar_le_sq_mul_at_mem_domain hanchor x hxV).trans (le_max_right _ _)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

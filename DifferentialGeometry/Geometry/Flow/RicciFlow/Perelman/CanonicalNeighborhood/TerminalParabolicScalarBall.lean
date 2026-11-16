@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
@@ -182,4 +182,4 @@ theorem finite_horn_construction_of_scalarBallBoundAtSameTime_and_ricciTensorBou
         (-(modelDepth eps)) ρ (fun i => (normalizedSequence_modelDepth_window X hp i).1)
         (hscl eps hp hle X ρ hρ)⟩ hric
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

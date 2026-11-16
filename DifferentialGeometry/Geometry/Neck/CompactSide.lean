@@ -20,7 +20,7 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -501,4 +501,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatial_neck_first_half
   intro k l hkl hlj hl
   exact Nat.find_min hreturn hlj ⟨k, hkl, hl⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

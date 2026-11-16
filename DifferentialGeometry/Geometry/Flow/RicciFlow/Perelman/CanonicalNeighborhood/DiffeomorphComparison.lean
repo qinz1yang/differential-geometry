@@ -10,7 +10,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -68,4 +68,4 @@ theorem eventually_metricComparisonOn_of_diffeomorph_tendsto
   rw [SmoothRiemannianMetric.restrictOpen_inner]
   exact Diffeomorph.pullbackMetricCross_inner (S.base.metric t) (Y (τ n)) (x : M) v w
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

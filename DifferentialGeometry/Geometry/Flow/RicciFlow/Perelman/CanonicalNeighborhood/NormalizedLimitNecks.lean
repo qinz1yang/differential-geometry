@@ -15,7 +15,7 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
@@ -209,5 +209,5 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_and_spatialNecks
     have heq : 2 * (Geometry.Neck.neckModelTolerance alpha / 2) = Geometry.Neck.neckModelTolerance alpha := by ring
     simpa only [heq] using hn
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 end

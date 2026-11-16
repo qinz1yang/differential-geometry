@@ -13,7 +13,7 @@ noncomputable section
 open Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Geometry.Curvature
 open CheegerGromovCompactness
@@ -113,4 +113,4 @@ theorem exists_positive_tail_length_subsequence
     exact ⟨ha (psi i), hzero (psi i), hend (psi i), hcont (psi i), hdist (psi i),
       heq (psi i), hhigh (psi i), hsep (psi i)⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

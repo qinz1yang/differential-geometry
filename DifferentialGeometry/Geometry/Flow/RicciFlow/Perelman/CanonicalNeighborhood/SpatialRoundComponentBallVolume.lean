@@ -15,7 +15,7 @@ noncomputable section
 open Set MeasureTheory
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
@@ -135,4 +135,4 @@ theorem exists_ball_volume_of_spatialRoundComponent (C1 C2 : ℝ) :
   rw [hcoef, ENNReal.ofReal_mul (by positivity)]
   exact (mul_le_mul' le_rfl hU).trans hmain
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

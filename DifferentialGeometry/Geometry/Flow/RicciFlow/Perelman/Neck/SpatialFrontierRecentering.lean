@@ -13,7 +13,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -77,4 +77,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_outward_at_
   exact DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_outward_at_coordinate_of_tolerance nk (by linarith) le_rfl u ha
     hregular hS hfront hdisjoint
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

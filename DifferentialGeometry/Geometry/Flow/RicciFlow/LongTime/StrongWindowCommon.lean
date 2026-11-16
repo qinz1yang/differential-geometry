@@ -16,7 +16,7 @@ open scoped NNReal Manifold ContDiff
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness (metricScalarAt_restrictOpen)
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -196,7 +196,7 @@ def strongNeck_ofLocalPullback {D : RealTimeInterval} {S : SolutionOn (I := Topo
       change rescaledMetric (S.localPullback ι hι) t
           ((S.localPullback ι hι).scalar t x) nk.Q_pos s =
         localPullMetric (rescaledMetric S t (S.scalar t (ι x)) hQpos s) ι hι
-      rw [DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.rescaledMetric_congr_scale S t hQpos nk.Q_pos hQ]
+      rw [DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.rescaledMetric_congr_scale S t hQpos nk.Q_pos hQ]
       simp only [rescaledMetric]
       rw [SolutionOn.localPullback_metric]
       exact (DifferentialGeometry.localPullMetric_scaleMetric

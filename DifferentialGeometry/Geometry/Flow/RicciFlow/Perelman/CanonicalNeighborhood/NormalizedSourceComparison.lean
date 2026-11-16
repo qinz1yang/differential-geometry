@@ -13,7 +13,7 @@ set_option autoImplicit false
 noncomputable section
 open Filter Set
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
@@ -76,4 +76,4 @@ theorem exists_terminal_rescaled_source_comparison
     SolutionFamily.scalar, metricScalarAt, parabolicSolution, parabolicFamily, parabolicTime,
     zero_add, zero_div, SolutionOn.family_metric] using! hcomp
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

@@ -9,7 +9,7 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -228,4 +228,4 @@ theorem RealizedFiniteHorn.exists_original_source_local_ricci_flow_limit
     hVU, T, hT, hTmetric, hterminal, rho, hrho, ?_, g, hg0, hflow, hconv⟩
   exact horiginal'.comp (hshift.comp hrho)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

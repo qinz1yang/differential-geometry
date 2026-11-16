@@ -209,7 +209,7 @@ theorem TerminalLimitMetric.exists_time_derivative_fields_clipped_convergence
 theorem TerminalLimitMetric.exists_time_derivative_fields_clipped_convergence_of_strongNecks
     (L : G.TerminalLimitMetric) {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] s))
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x)
-    {eps : ℝ} (neck : ∀ n, Perelman.CanonicalNeighborhood.FiniteHorn.StrongNeck
+    {eps : ℝ} (neck : ∀ n, Perelman.CanonicalNeighborhood.StrongNeck
       G.flow eps x.1 (τ n)) :
     ∃ B : ℕ → ℝ → Tensor0SField (I := ThreeModel) (M := G.terminalRegularOpen) ∞ 2,
       (∀ t, B 0 t = metricTensorField (L.extendedMetric t)) ∧
@@ -338,7 +338,7 @@ theorem TerminalLimitMetric.exists_time_fields_clipped_neck_pullback_convergence
     (L : G.TerminalLimitMetric)
     {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] s))
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x)
-    {eps : ℝ} (neck : ∀ n, Perelman.CanonicalNeighborhood.FiniteHorn.StrongNeck
+    {eps : ℝ} (neck : ∀ n, Perelman.CanonicalNeighborhood.StrongNeck
       G.flow eps x.1 (τ n))
     {δ : ℝ} (hδ : δ < 1 / 4) (k : ℕ)
     (N : ℕ → NormalizedNeck L.metric δ k) (hcenter : ∀ n, (N n).center = x)

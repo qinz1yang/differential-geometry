@@ -10,7 +10,7 @@ noncomputable section
 
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -100,7 +100,7 @@ theorem pointedFlowScalarAtBase_one_of_canonicalMetricSourceConverges {T : ℝ} 
       simpa only [PointedRiemannianConvergenceMaps.map, PointedFlowData.atTime]
         using F.basepoint_map k
     rw [hmap]
-    exact DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.highCurvatureFlowSequence_scalar_at_base hT S hS x t htmem htpos hpos (phi k)
+    exact DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.highCurvatureFlowSequence_scalar_at_base hT S hS x t htmem htpos hpos (phi k)
   rw [funext hconst] at hlim
   have hone : metricScalarAt (I := Topology.Manifold.ThreeSpaceModel) (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0).metric L.basepoint = 1 :=
     (tendsto_nhds_unique tendsto_const_nhds hlim).symm
@@ -173,6 +173,6 @@ theorem maximal_point_singularity_model_of_blowupLimitSelection
   maximal_point_singularity_model_of_maximalPointSlabCompactness hT S hS o
     (maximalPointSlabCompactness_of_blowupLimitSelection hT S hS o hkappa h)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

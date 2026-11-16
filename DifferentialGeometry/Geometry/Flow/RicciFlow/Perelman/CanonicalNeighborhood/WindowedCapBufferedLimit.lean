@@ -13,7 +13,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
@@ -119,7 +119,7 @@ theorem CanonicalWitness.exists_eventually_buffered_image_of_windowed_models_of_
   exact ⟨Ki, hKiCarrier, capi, depthi, hKiAlt, htubei, hcorei, hmapi, ni, hniMap,
     B, hBeps, hBdomain, hBradius, capB, depthB, hBcap, hcapB⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 
@@ -131,7 +131,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
@@ -295,7 +295,7 @@ theorem CanonicalWitness.exists_eventually_buffered_image_of_windowed_models_of_
       exact ⟨hz.1, by rw [hz0]; norm_num⟩)
     hv ha hasmall heps hfar
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 

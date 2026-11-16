@@ -36,7 +36,7 @@ import all Mathlib.Topology.Neighborhoods
 
 set_option autoImplicit false
 noncomputable section
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open _root_.Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem
@@ -150,4 +150,4 @@ theorem solution_metricNabla2Ric_eval_continuousWithinAt_terminal
 
 end Flow
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

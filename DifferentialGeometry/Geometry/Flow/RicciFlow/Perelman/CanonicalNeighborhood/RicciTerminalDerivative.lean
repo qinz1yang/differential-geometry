@@ -11,7 +11,7 @@ noncomputable section
 open Bundle Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
@@ -72,4 +72,4 @@ theorem ricciPair_terminal_nonpos_of_nonnegative_of_rhsContinuous
       (Filter.mem_of_superset (isOpen_Ioo.mem_nhds ht) (Set.Ioo_subset_Icc_self.trans hslab))
   exact DifferentialGeometry.Analysis.hasDerivWithinAt_nonpos_of_nonnegative_of_eq_zero
     hab hcont hderiv hrhs.tendsto hnonneg hzero
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

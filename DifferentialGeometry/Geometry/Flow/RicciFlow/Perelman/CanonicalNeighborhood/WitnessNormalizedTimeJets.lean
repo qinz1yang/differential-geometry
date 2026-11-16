@@ -45,7 +45,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Metric.Comparison
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 section ChainRule
 
@@ -93,7 +93,7 @@ theorem hasDerivWithinAt_rescaledTensorTimeTower
     (fun q r hr => hA q r hr y) q s hs
   exact hd
 
-theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.exists_uniform_rescaled_pullback_time_tower
+theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.exists_uniform_rescaled_pullback_time_tower
     [I.Boundaryless] [SigmaCompactSpace M]
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)

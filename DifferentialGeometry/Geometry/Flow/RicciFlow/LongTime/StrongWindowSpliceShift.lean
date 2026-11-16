@@ -67,7 +67,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 theorem exists_background_close_of_cyl2_close (ε : ℝ) (p : ℕ) {δ : ℝ} (hδ : 0 < δ) :
     ∃ η : ℝ, 0 < η ∧ ∀ (g : SmoothRiemannianMetric SpatialNeckCylinderModel (spatialNeckBuffer ε))

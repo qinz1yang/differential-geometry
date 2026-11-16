@@ -10,7 +10,7 @@ noncomputable section
 open scoped Topology
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -222,4 +222,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.scalarBoundedAbove_roundCylind
       (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) :=
   ⟨1, fun x => (metricScalarAt_roundCylinderModel_eq_one x).le⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

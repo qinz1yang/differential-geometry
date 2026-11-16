@@ -9,7 +9,7 @@ noncomputable section
 open Set
 open scoped _root_.Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
@@ -144,4 +144,4 @@ theorem LocalCap.exists_canonicalWitness_of_scalar_pos_of_ball_sandwich
     hpositive hxU cap.isCompact_carrier
   exact ⟨hC1, C, hC, hmain eps cap r hr hinner houter hdepth⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

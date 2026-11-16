@@ -12,7 +12,7 @@ open scoped Topology
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Neck
 
@@ -180,4 +180,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_endRay_subseq_of_eventu
   rw [← hgamma]
   exact hconv r hr
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

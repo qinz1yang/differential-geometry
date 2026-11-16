@@ -10,7 +10,7 @@ noncomputable section
 
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Set
 open DifferentialGeometry.CheegerGromovCompactness
@@ -122,6 +122,6 @@ theorem derivativePullback_inner_of_nonpositive_scalar {a b : ℕ} {eta : ℝ}
 
 end Vacuity
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

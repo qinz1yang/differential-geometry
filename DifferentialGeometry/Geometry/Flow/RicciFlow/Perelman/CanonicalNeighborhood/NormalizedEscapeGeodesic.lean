@@ -12,7 +12,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Filter Set
 open scoped Topology Manifold ContDiff ENNReal
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 universe u
@@ -86,4 +86,4 @@ theorem exists_high_curvature_geodesic_tail {kappa : ℝ} (hkappa : 0 < kappa) :
   rw [hnum] at hh
   exact (not_le.mpr hy) hh
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

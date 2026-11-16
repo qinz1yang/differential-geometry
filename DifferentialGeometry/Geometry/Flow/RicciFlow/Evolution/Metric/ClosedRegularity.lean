@@ -187,7 +187,7 @@ private theorem solution_metricCLMSection_contMDiffOn_closed_of_innerProductSpac
       (Icc c b ×ˢ (Set.univ : Set M)) := by
   apply metricCLMSection_jointContMDiffOn_of_chartGram_on (I := I) S.base.metric (Icc c b)
   intro x i j
-  have hjets := Perelman.CanonicalNeighborhood.FiniteHorn.solution_chartGram_jets_continuousOn_closed S hS hac hcb hslab hreg x
+  have hjets := Perelman.CanonicalNeighborhood.solution_chartGram_jets_continuousOn_closed S hS hac hcb hslab hreg x
   have hmetric : ∀ t ∈ Ioo c b, ∀ y : M, ∀ v w : TangentSpace I y,
       HasDerivAt (fun s => (S.base.metric s).inner y v w)
         (-2 * ricciTensor (I := I) (S.base.metric t) y v w) t := by

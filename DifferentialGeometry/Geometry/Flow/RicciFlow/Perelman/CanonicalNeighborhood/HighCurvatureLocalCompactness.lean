@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 open Filter Set
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Integral.Measure
@@ -135,4 +135,4 @@ theorem exists_highCurvatureFlowSequence_metric_limit
           hT S hS o x t htmem htpos hpos hscalar hr.le)
   exact ⟨P, hcanonical, hgeometry⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

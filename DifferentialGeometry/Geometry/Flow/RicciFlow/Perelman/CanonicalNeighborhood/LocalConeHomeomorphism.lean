@@ -12,7 +12,7 @@ noncomputable section
 open Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
@@ -54,7 +54,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_local_distance_cone_of_
     obtain ⟨y, hy, hey⟩ := heforward x hx
     exact ⟨y, hy, (heEval x).trans (congrArg (fun z : ℝ × Y => (lambda * z.1, z.2)) hey)⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 
@@ -66,7 +66,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
@@ -147,7 +147,7 @@ theorem RealizedFiniteHorn.exists_marked_original_source_local_distance_cone
   refine ⟨e, he, ?_, hpos, hmetric⟩
   simpa only [o, mul_one] using heo
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 

@@ -74,7 +74,7 @@ open scoped Manifold ContDiff Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 private theorem hasDerivWithinAt_ricci_component_of_metric_jet
     {u r e0 e1 : ℝ → ℝ} {a b A B e2 : ℝ} (hab : a < b)
@@ -100,7 +100,7 @@ private def cylinderDomain (eps : ℝ) : TopologicalSpace.Opens Cylinder :=
 
 end DifferentialGeometry.Geometry.Neck
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Neck
 
@@ -330,4 +330,4 @@ theorem scalar_le_terminal_of_strongNeck_above
     rw [← hleft]
     exact (nk.scalar_derivWithin_pos hS (hregular s hs hhigh)).le
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

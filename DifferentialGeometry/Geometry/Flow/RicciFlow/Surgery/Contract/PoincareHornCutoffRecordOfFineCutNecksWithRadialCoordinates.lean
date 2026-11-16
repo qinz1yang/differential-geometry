@@ -498,7 +498,7 @@ open DifferentialGeometry.Integral.Measure
 universe u
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 private theorem horn_cutoff_record_map_right {p q r : Prop}
     (h : q → r) (hpq : p ∧ q) : p ∧ r :=

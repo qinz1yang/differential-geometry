@@ -14,7 +14,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Integral.Measure
@@ -332,6 +332,6 @@ theorem CanonicalWitness.eventually_scalar_derivative_bounds_of_windowed_models
     fun s hs y hy => hi s hs.2 y hy
   exact ⟨fun v => (W (phi i)).scalar_gradient_bound (hS (phi i)) hd.le hK (hreg (phi i)) hb v,
     (W (phi i)).scalar_left_derivative_bound (hS (phi i)) hd.le hK (hreg (phi i)) hb⟩
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

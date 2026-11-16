@@ -40,7 +40,7 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff BigOperators NNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Tensor.Coordinates
 
@@ -162,4 +162,4 @@ theorem solution_chartGram_jets_continuousOn_closed
     exact (DifferentialGeometry.Analysis.spaceJet_contAt hsmooth r
       (by exact_mod_cast le_top)).continuousWithinAt
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

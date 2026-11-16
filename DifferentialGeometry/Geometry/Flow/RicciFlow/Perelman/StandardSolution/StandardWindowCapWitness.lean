@@ -20,7 +20,7 @@ namespace DifferentialGeometry.RicciFlow
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 theorem exists_window_cap_spatialCanonicalWitness_of_standard_close {ε Θ r : ℝ} (hε : 0 < ε)
     (hε' : ε < 1 / 11) (hΘ : Θ < 1) :

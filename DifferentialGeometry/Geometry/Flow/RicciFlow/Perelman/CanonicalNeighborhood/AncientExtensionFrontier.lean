@@ -16,7 +16,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Metric.Convergence
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -253,4 +253,4 @@ theorem good_point_buffered_canonical_of_frontier {kappa alpha theta : ℝ}
       exact ⟨v, neck, hv, hlo, hhi, hfar, hdiam⟩
     · exact good_point_neck_separation_of_frontier harm M D S o x t hw
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

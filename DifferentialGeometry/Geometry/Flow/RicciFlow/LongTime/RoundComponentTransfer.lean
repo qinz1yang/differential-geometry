@@ -19,7 +19,7 @@ open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Manifold
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Metric.Comparison
@@ -424,7 +424,7 @@ end DifferentialGeometry.Geometry.Metric.Comparison
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
-open Perelman.CanonicalNeighborhood.FiniteHorn
+open Perelman.CanonicalNeighborhood
 
 universe u
 

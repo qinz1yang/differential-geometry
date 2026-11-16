@@ -121,7 +121,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry (RealProjectiveThreeSpace)
 
 universe u
@@ -215,7 +215,7 @@ theorem nonempty_positiveComponent_of_univ_eq {U : Set M} (h : Set.univ = U)
   h ▸ hP
 
 omit [SigmaCompactSpace M] in
-theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.nonempty_canonicalAlternative_positive_of_diffeomorph_sphereThree
+theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.nonempty_canonicalAlternative_positive_of_diffeomorph_sphereThree
     {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
     {eps C c : ℝ} {x : M} {t : ℝ}
     (hwhole : Set.univ = connectedComponent x)

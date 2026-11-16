@@ -16,7 +16,7 @@ open scoped Manifold ContDiff ENNReal Topology
 open scoped Bundle
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
@@ -335,4 +335,4 @@ theorem exists_canonicalWitness_roundSphereQuotient
   exact exists_canonicalWitness_of_constantCurvature (roundSphereQuotientUnitMetric Dq)
     hcurv hscalar x heps heps_one
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

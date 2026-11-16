@@ -21,7 +21,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn
+open Perelman.CanonicalNeighborhood
 
 private theorem exists_heq_of_stage_eq_P6F3 (H : ObservedHistory.{u})
     {l m : Fin (H.eventCount + 1)} (h : l = m) (x : (H.stage l).Carrier) :

@@ -15,7 +15,7 @@ noncomputable section
 open Set Filter Manifold
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.CheegerGromovCompactness
@@ -210,4 +210,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.eventually_exists_localNeck_of
     (hk x hxA hqx (DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.scaleMetric (c (subseq k)) (hc (subseq k)) W)
       (DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.capTubeHasNeckChart.scaleMetric (c (subseq k)) (hc (subseq k)) hW) heps)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

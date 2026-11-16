@@ -15,7 +15,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -38,4 +38,4 @@ theorem exists_uniform_neck_image_radius {beta alpha : ℝ}
   simpa only [rescaledMetric, parabolicTime_zero, StrongNeck.toSpatialNeck_map, hscale] using
     hbound M (S.base.metric t) x nk.toSpatialNeck y hy
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

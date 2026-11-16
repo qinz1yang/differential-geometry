@@ -17,7 +17,7 @@ open _root_.Bundle Filter _root_.DifferentialGeometry.Manifold Set _root_.Measur
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
+open CanonicalNeighborhood CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.DifferentialGeometry.Manifold ContDiff _root_.Topology ENNReal
 
@@ -275,7 +275,7 @@ theorem boundedAtDistanceShell_of_seedAncientLimit_and_almostAncientCollapse_and
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 
@@ -291,6 +291,6 @@ theorem boundedAtDistanceShell_of_modelCurvatureBoundNearBase_and_noSubsequenceC
     ⟨epsStar, r, hepsStar, hr, fun eps heps hle X =>
       hbound eps heps hle sigma hsigma Phi hPhi X⟩ hescape
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

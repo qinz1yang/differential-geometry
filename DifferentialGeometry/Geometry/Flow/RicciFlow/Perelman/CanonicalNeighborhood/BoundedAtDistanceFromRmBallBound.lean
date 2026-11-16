@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
@@ -120,4 +120,4 @@ theorem bounded_curvature_at_distance_of_terminalRmBallBound
   obtain ⟨e, he, hb⟩ := h
   exact ⟨e, he, fun eps hp hle X => boundedAtDistance_of_terminalRmBallBound X (hb eps hp hle X)⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

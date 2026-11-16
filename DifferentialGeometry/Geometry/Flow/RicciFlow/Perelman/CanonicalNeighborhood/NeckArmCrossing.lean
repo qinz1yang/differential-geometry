@@ -14,7 +14,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -61,7 +61,7 @@ theorem StrongNeck.exists_arm_slice_crossing
   rw [hpair]
   exact (neck.map.right_inv' (himage s' hs')).symm
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 end
 
 end
@@ -74,7 +74,7 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry.RicciFlow (SolutionOn)
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -122,7 +122,7 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry.RicciFlow (SolutionOn)
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -150,7 +150,7 @@ theorem MinimizingArm.not_mem_centralSphere_of_height_reserve
 
 end DifferentialGeometry.Topology.ThreeManifold
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -192,7 +192,7 @@ theorem exists_transversePath_of_opposite_slices_of_radial_reserve
       hsides.1 hsides.2 (mul_neg_of_pos_of_neg hH (neg_neg_of_pos hH)) hp hn hano hbno
     exact ⟨hano, hbno, path, Or.inr (hinter (neg_neg_of_pos hH))⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 end
 
 end

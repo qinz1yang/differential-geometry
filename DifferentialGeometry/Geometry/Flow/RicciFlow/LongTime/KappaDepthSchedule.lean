@@ -25,7 +25,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (riemannian
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn
+open Perelman.CanonicalNeighborhood
 
 open scoped TopologicalSpace.Opens
 

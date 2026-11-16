@@ -23,7 +23,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn
+open Perelman.CanonicalNeighborhood
 
 theorem tendsto_delta_of_accuracyDecay (q : CutoffParameters)
     (h : DifferentialGeometry.RicciFlow.LongTime.AccuracyDecaySupply q.delta) : Tendsto q.delta atTop (𝓝 0) := by

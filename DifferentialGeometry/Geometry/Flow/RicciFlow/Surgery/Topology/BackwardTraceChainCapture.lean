@@ -7,7 +7,7 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Backwar
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 

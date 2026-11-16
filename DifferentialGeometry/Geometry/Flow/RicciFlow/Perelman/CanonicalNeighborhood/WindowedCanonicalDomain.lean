@@ -11,7 +11,7 @@ open scoped Manifold ContDiff ENNReal Topology
 
 universe u
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
@@ -81,4 +81,4 @@ theorem WindowedModelWitness.mem_interior_canonicalDomainImage
     x ∈ interior (W.canonicalDomainImage K hbuffer).carrier :=
   W.mem_interior_image_canonical_domain K hbuffer
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

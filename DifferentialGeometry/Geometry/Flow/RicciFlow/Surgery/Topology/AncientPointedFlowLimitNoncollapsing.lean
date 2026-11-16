@@ -23,7 +23,7 @@ open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Manifold
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
@@ -35,7 +35,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovC
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (opensInclusion opensInclusion_symm_apply)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood (opensInclusion opensInclusion_symm_apply)
 open DifferentialGeometry (mfderiv_restrict_open)
 
 universe u
@@ -184,7 +184,7 @@ private theorem localPullMetric_inner_eq_partialDiffeomorph
   simp only [DifferentialGeometry.mfderiv_restrict_open]
   rfl
 
-theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.isKappaNoncollapsed_of_local_flow_limit
+theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.isKappaNoncollapsed_of_local_flow_limit
     {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel}
     {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M}
     {h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeSpaceModel (W k n)}
@@ -358,7 +358,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.Fin
     (hKV.trans (hsrcE i)) heps heps10 hepsK hκ.le hcurvG
     (hti.2.2.2 t htk (E i p) (r / 5) (div_pos hr (by norm_num)) hti.2.2.1 hwin5)
 
-theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.parabolicallyKappaNoncollapsedBelowScale_of_local_flow_limit
+theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.parabolicallyKappaNoncollapsedBelowScale_of_local_flow_limit
     {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel}
     {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M}
     {h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeSpaceModel (W k n)}
@@ -396,7 +396,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.Fin
   ⟨hρ, fun _ B _ hB => isKappaNoncollapsed_of_local_flow_limit hsol hκ hradii hnc hf F hVmono
     hVcover hVF φ hφ hφF hG hcomplete hψ hconv B hB⟩
 
-theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.parabolicallyKappaNoncollapsedBelowScale_of_local_pinching_flow_limit
+theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.parabolicallyKappaNoncollapsedBelowScale_of_local_pinching_flow_limit
     {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel}
     {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M}
     {h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeSpaceModel (W k n)}

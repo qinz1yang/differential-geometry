@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 private theorem distance_lower_of_radial (g : SmoothRiemannianMetric (𝓡 3) ThreeSpace)
     {D θ Λ : ℝ} (hθ0 : 0 ≤ θ) (hθ : θ < 1) (hΛ : 1 ≤ Λ)

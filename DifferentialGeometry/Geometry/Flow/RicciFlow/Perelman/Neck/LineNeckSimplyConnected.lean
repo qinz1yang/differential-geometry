@@ -15,7 +15,7 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology ENNReal ContinuousMap
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace Sphere)
@@ -94,4 +94,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.simplyConnectedSpa
     rw [edistOf_scale, hline, ← ENNReal.ofReal_mul hsc.le, ← sub_div, abs_div,
       abs_of_pos hsc, mul_div_cancel₀ _ hsc.ne']
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

@@ -16,13 +16,13 @@ noncomputable section
 open Set Filter TopologicalSpace
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (opensInclusion opensInclusion_symm_apply)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood (opensInclusion opensInclusion_symm_apply)
 open DifferentialGeometry (mfderiv_restrict_open)
 
 universe u
@@ -277,4 +277,4 @@ theorem parabolicallyKappaNoncollapsedBelowScale_of_local_pinching_flow_limit_of
   change interior (Iic (0 : ℝ)) ⊆ Iio 0
   rw [interior_Iic]
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

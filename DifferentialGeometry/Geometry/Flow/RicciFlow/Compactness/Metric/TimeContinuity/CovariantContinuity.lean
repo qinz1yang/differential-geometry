@@ -51,7 +51,7 @@ namespace DifferentialGeometry.RicciFlow
 open _root_.Bundle Filter Set DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
-open Perelman.CanonicalNeighborhood.FiniteHorn
+open Perelman.CanonicalNeighborhood
   (exists_local_curvature_derivative_bounds_before_terminal)
 
 section Regular

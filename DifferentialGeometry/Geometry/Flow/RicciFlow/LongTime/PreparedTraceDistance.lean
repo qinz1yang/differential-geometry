@@ -12,7 +12,7 @@ public import DifferentialGeometry.Analysis.Calculus.UniformSeedWindowConstants
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Analysis.Calculus
 

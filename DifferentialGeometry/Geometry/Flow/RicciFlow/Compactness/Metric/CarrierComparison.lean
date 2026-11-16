@@ -11,7 +11,7 @@ noncomputable section
 open Bundle
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
@@ -60,4 +60,4 @@ theorem solution_compact_carrier_metric_curvature_bounds
   dsimp [C]
   nlinarith [sq_nonneg ((L ^ 2) ^ 4 * max B 0)]
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

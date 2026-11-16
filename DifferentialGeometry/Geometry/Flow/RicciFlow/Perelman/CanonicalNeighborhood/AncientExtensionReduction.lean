@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Metric.Convergence
@@ -139,4 +139,4 @@ theorem terminal_limit_global_bound_of_metricCompactnessInput {kappa sigma : ℝ
   terminal_limit_global_bound_of_compactnessInput hkappa hsigma hPhi
     (terminal_compactnessInput_of_metricCompactnessInput h)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

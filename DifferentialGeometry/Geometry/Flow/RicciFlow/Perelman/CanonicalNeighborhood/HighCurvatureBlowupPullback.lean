@@ -12,7 +12,7 @@ noncomputable section
 
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
@@ -101,4 +101,4 @@ theorem arbitrary_high_curvature_blowup_of_maximalPointSlabCompactnessWithoutBas
   arbitrary_high_curvature_blowup_of_maximalPointSlabCompactness hT S hS o
     (maximalPointSlabCompactness_of_withoutBaseNormalization hT S hS o h)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

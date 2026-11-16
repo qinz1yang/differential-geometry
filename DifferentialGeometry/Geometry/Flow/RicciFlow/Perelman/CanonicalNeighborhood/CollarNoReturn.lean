@@ -11,7 +11,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -102,4 +102,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_fixed_collar_shortening
       ENNReal.ofReal_le_ofReal hcost
     _ ≤ _ := DifferentialGeometry.Geometry.Neck.collar_return_length_lower C g F cmp hmetric heps heps1 hzero hsource hgamma hU hstart hend hs
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

@@ -12,7 +12,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Set Filter DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -124,4 +124,4 @@ theorem ConvergesOn.rmNormSq_le_of_admissible_pinching_of_scalar_le
     (hconv.secLower_zero_of_admissible_pinching hf hPhi Q hQpos hQ hpinching ht)
     (mem_univ x) (hconv.scalar_le_of_eventually_le hf hbound ht x)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

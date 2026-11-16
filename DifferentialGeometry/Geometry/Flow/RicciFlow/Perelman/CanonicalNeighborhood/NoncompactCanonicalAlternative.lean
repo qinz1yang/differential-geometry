@@ -9,7 +9,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -36,4 +36,4 @@ theorem CanonicalWitness.neck_or_cap_on_noncompact
     have hu : witness.domain.carrier = univ := whole.trans (PreconnectedSpace.connectedComponent_eq_univ x)
     exact (noncompact_univ (X := M) (hu ▸ witness.domain.compact)).elim
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

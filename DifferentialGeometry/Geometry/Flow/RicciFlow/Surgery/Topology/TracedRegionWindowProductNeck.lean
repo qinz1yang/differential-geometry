@@ -21,7 +21,7 @@ open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (metricDerivNorm_localPullMetric_of_injective)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood (metricDerivNorm_localPullMetric_of_injective)
 
 namespace ObservedHistory
 

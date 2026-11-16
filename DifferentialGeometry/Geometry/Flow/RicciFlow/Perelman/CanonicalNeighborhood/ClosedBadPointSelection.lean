@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -98,4 +98,4 @@ theorem exists_closed_window_bad_point
   refine ⟨x, t, hbadx, hRle, ⟨by linarith only [hthat, hhalf, hdepthRx, hwin], htle⟩, hratio, ?_, hgood⟩
   exact (Set.Icc_subset_Icc (by linarith only [hthat, hhalf, hdepthRx, hwin]) (htle.trans hthatT)).trans hwindow
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

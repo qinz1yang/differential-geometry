@@ -31,7 +31,7 @@ end DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace DifferentialGeometry.Geometry.Comparison.EndAngles
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 variable {W : Type*} [MetricSpace W] {E : UniformSpace.Completion W}

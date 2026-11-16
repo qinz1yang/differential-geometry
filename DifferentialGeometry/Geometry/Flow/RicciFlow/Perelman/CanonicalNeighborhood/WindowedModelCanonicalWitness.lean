@@ -12,7 +12,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -54,4 +54,4 @@ theorem exists_uniform_canonicalWitness_with_cap_neck_charts_of_windowedModelWit
   · exact key Cn (le_max_left _ _)
       (hnonround kappa M D S hS delta x t W (hd.trans (min_le_left _ _)) hreg hr orient)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

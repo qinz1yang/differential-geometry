@@ -9,13 +9,13 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighb
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.CanonicalWitness (exists_cap_core_with_spatial_neck_frontier)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalWitness (exists_cap_core_with_spatial_neck_frontier)
 
 noncomputable section
 open Set Manifold
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem

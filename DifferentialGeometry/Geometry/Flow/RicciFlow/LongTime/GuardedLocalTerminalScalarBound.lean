@@ -21,7 +21,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn
+open Perelman.CanonicalNeighborhood
 open ObservedHistory
 
 theorem local_terminal_scalar_bound_of_local_supplies {P : OrientedThreeStage.{u}} {g : P.Metric}

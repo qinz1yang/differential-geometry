@@ -38,7 +38,7 @@ import all Mathlib.Topology.Order.OrderClosed
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
@@ -131,4 +131,4 @@ theorem rescaled_end_cone_exclusion
     (Real.sqrt_pos.mpr (half_pos hc)) hcenter
     P hpath tau htau S C hS hterminal hsec hscalar hbase r hr hK hcapture hdist
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

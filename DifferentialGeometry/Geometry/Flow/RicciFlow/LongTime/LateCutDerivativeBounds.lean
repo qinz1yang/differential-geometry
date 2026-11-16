@@ -31,7 +31,7 @@ open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Rieman
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Hyperbolic

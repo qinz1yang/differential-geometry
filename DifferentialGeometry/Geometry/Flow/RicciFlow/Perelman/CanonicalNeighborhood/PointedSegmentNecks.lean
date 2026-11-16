@@ -12,7 +12,7 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 universe u
@@ -123,5 +123,5 @@ theorem exists_eventually_strongNeck_at_pointed_images_near_scalar_blowup_endpoi
   exact hneck eps sigma Phi X heps f γ ell rho tau hell ht tau.property.2 hsegment
     L maps C hcanonical (g tau) hR (hstay tau) (hconv tau) hl hr
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 end

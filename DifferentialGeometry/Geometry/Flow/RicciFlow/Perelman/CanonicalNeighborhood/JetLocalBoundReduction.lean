@@ -11,7 +11,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
+open CanonicalNeighborhood CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -51,7 +51,7 @@ theorem exists_ancientModelMixedBound_of_harnackCollapse (a b : ℕ)
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Set
 open DifferentialGeometry.CheegerGromovCompactness
@@ -168,6 +168,6 @@ theorem jetLocalBound_of_scalar_nonpositive (a b : ℕ) {C eta : ℝ}
   refine ⟨1, one_pos, fun _J x t ht hQ _y _hy => ?_⟩
   exact absurd hQ (not_le.mpr (lt_of_le_of_lt (hneg M T hT S t ht x) zero_lt_one))
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

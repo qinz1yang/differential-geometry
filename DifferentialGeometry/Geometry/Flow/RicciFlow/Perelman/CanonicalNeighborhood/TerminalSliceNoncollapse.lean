@@ -11,7 +11,7 @@ noncomputable section
 open Filter Set
 open scoped ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Metric.Convergence
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
@@ -91,4 +91,4 @@ theorem NormalizedSequence.TerminalSliceNoncollapsed.eventually_metricNoncollaps
     riemannianBallOf] at hvol ⊢
   with_unfolding_all exact hvol
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

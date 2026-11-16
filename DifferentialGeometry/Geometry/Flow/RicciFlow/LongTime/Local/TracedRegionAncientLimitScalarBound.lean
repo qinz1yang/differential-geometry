@@ -25,7 +25,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology (ObservedHistory.scaleMetri
 
 namespace ObservedHistory
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (
+open Perelman.CanonicalNeighborhood (
   exists_scalar_bound_of_ancient_pointed_flow_limit_of_approximants_of_time_lipschitz)
 open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 open DifferentialGeometry.Geometry.Neck (SpatialNeck)

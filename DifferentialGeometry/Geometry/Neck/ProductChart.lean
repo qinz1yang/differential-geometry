@@ -12,7 +12,7 @@ noncomputable section
 open Set Bundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open Surgery.Topology
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.exists_global_product_chart_of_neck_slabs
@@ -48,7 +48,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_global_product_chart_of
   intro p s hs
   exact heq (show (p, s) ∈ univ ×ˢ Ioi (0 : ℝ) from ⟨mem_univ _, hs⟩)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 
@@ -57,7 +57,7 @@ noncomputable section
 open Set Bundle Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open Surgery.Topology
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.global_product_chart_tendsto_endpoint
@@ -81,6 +81,6 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.global_product_chart_tendsto_e
   intro p s hs
   exact hR s (by linarith [Nat.lt_floor_add_one R]) p
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

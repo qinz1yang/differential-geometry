@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing
 set_option autoImplicit false
 noncomputable section
 open scoped Topology
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
@@ -102,4 +102,4 @@ theorem NormalizedSequence.TerminalSliceNoncollapsed.eventually_metricNoncollaps
   rw [hmetric] at hvol
   exact hvol
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

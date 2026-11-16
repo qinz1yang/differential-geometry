@@ -90,7 +90,7 @@ end DifferentialGeometry.RicciFlow.Surgery
 
 namespace DifferentialGeometry.RicciFlow.Surgery
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman
 
 theorem roundSphereThreeSolution_local_surgery_witness

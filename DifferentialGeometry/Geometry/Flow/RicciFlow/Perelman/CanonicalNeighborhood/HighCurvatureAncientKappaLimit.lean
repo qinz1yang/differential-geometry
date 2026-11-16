@@ -13,7 +13,7 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -187,4 +187,4 @@ theorem highCurvatureFlowSequence_ancient_kappa_limit
     (fun s hs y => (hbound s hs y).2)
   exact ⟨hancient, hbase, hbound⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

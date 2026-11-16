@@ -25,7 +25,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn
+open Perelman.CanonicalNeighborhood
 
 theorem eventually_event_slab_ball_subset_seed_ball_of_fresh :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧

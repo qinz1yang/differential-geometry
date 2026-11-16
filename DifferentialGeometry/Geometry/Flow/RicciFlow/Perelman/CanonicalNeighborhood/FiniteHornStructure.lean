@@ -15,7 +15,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology _root_.Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
@@ -1333,7 +1333,7 @@ structure ConeFlowLimit (X : FlowSequence.{u}) where
   compact_patch : IsCompact (closure patch)
   connected_patch : IsConnected patch
   base_mem : flow.basepoint ∈ patch
-  cone : DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.ConeChart (flow.S.base.metric 0) patch
+  cone : DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ConeChart (flow.S.base.metric 0) patch
   nonnegative : ∀ s ∈ Set.Icc (-delta) 0, SecLower (flow.S.base.metric s) 0 patch
   normalized : PointedFlowScalarAtBase flow 1
   subseq : ℕ → ℕ
@@ -1353,7 +1353,7 @@ structure ConeFlowLimit (X : FlowSequence.{u}) where
 
 theorem cone_terminal_exclusion {delta : ℝ} (hd : 0 < delta)
     (P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel (RealTimeInterval.closed (-delta) 0 (by linarith)))
-    (U : Set P.M) (_hU : IsOpen U) (cone : DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.ConeChart (P.S.base.metric 0) U)
+    (U : Set P.M) (_hU : IsOpen U) (cone : DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ConeChart (P.S.base.metric 0) U)
     (hsec : ∀ s ∈ Set.Icc (-delta) 0, SecLower (P.S.base.metric s) 0 U)
     (hnonflat : ∃ x ∈ U, metricScalarAt (P.S.base.metric 0) x ≠ 0) : False := by
   exact solution_cone_terminal_exclusion P.S P.isSolution (neg_lt_zero.mpr hd)
@@ -1718,4 +1718,4 @@ theorem bounded_curvature_at_distance {kappa sigma : ℝ} {Phi : ℝ → ℝ}
   have hb := hbound eps heps (hle.trans (min_le_left _ _)) sigma hsigma Phi hPhi X
   exact ⟨hb, hderiv eps heps (hle.trans (min_le_right _ _)) sigma hsigma Phi hPhi X hb⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

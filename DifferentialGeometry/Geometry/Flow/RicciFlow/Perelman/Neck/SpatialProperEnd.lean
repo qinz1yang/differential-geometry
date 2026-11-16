@@ -10,7 +10,7 @@ noncomputable section
 open Set Filter Manifold
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature
@@ -53,4 +53,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_at_central_
   rw [← hEq]
   exact ⟨out, u, hcenter⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

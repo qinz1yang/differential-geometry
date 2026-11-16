@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
+open CanonicalNeighborhood CanonicalNeighborhood
 
 universe u
 

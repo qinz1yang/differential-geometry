@@ -10,7 +10,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
@@ -75,4 +75,4 @@ theorem LocalCap.exists_windowed_transport_tolerance
   exact W.canonicalAlternative_cap_of_transported_necks L hd4 hrho.le hbuffer houter
     ((Geometry.Neck.neckModelTolerance_le alpha).trans (by linarith)) (by linarith) necks hmap hfar
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

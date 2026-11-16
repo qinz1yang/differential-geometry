@@ -15,7 +15,7 @@ open Set Manifold
 open scoped Manifold ContDiff
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
@@ -88,4 +88,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.rmNormSq_roundCylinder (y : Ne
     metricScalarAt_roundMetric_eq (by norm_num)]
   norm_num
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

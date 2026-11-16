@@ -17,9 +17,9 @@ open Set Topology
 open scoped Manifold ContDiff
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Topology
@@ -61,12 +61,12 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.ProjectivePresentation.not_sim
   exact not_simplyConnectedSpace_realProjectiveSpace (E := EuclideanSpace ℝ (Fin 4))
     (n := 3) (by decide) inferInstance
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 private theorem nonempty_capCore_preimage_opens {N : Type*} [TopologicalSpace N]
     [ChartedSpace ThreeSpace N] {X : Set N} (cap : CapCore X)
@@ -112,7 +112,7 @@ theorem exists_ball_of_simplyConnected_capCore [SimplyConnectedSpace M] {K : Set
 
 end DifferentialGeometry.Topology.ThreeManifold
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -151,4 +151,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.CapCore.exists_ball_of_compone
   · intro y hy
     exact ⟨⟨y, hKU hy⟩, hy, rfl⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

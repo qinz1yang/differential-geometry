@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Compactness.RunningMaximum
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -58,4 +58,4 @@ theorem exists_scalar_running_maximum_sequence_with_time_exhaustion [CompactSpac
     eventually_windowInterval_carrier_subset_highCurvatureInterval
       hT hθ S x t htpos hpos (fun i => (ht i).1.le) hscalar⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

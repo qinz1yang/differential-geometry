@@ -13,7 +13,7 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature
@@ -452,4 +452,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_long_spatial_neck_chain
 
 end
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

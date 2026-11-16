@@ -19,7 +19,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Analysis
@@ -248,7 +248,7 @@ theorem abstract_model_theorem {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
   obtain ⟨e, he, hno⟩ := no_selected_countersequence.{u} hkappa hsigma hPhi
   have hsmall : 0 < min eps e := lt_min heps he
   exact hno (min eps e) hsmall ((min_le_left _ _).trans_lt heps1) (min_le_right _ _)
-    (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.selected_countersequence_of_radius_failure' heps heps1 hsmall (min_le_left _ _)
+    (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.selected_countersequence_of_radius_failure' heps heps1 hsmall (min_le_left _ _)
       failure)
 
 theorem closed_flow_models [CompactSpace M] [ConnectedSpace M]
@@ -603,4 +603,4 @@ theorem high_curvature_derivatives (a b : ℕ) :
   · exact (show riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x y <
       ENNReal.ofReal (eta / Real.sqrt (S.scalar t x)) from hy).le
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

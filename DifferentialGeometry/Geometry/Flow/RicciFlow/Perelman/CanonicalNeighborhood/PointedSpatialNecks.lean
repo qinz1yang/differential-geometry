@@ -13,7 +13,7 @@ noncomputable section
 open Bundle Filter Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
@@ -113,5 +113,5 @@ theorem exists_spatialNeck_of_pointed_strongNecks_on_compact_ball
     (Geometry.Neck.neckSourceTolerance_pos ha).le le_rfl le_rfl hbase houter hVsource
   exact ⟨nk'⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 end

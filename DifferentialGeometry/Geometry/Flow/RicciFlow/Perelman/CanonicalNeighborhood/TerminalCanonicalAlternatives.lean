@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 
@@ -136,4 +136,4 @@ theorem NormalizedSequence.eventually_canonicalWitness_alternative_eq_neck_or_ca
     subst K
     exact Filter.Eventually.of_forall fun _ => ⟨Set.empty_subset _, by simp⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

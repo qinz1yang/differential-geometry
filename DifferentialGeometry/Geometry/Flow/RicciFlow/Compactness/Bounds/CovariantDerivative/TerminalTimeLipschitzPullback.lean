@@ -34,7 +34,7 @@ section
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Set Filter
@@ -154,7 +154,7 @@ theorem StaticTerminalLimit.eventually_metric_time_lipschitz_of_local_pullbacks
   have hfinal := hh.trans (mul_le_mul_of_nonneg_right hle (abs_nonneg _))
   simpa only [gSeq, Nat.sub_add_cancel hi] using hfinal
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 

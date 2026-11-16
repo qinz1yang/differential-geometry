@@ -42,7 +42,7 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open OrientedThreeStage.IncomingSlab
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted

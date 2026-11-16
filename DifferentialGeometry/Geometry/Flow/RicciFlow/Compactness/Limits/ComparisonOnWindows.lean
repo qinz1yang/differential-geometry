@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -57,4 +57,4 @@ theorem convergesOn_of_eventually_metricComparisonOn {X : FlowSequence.{u}}
     Filter.eventually_ge_atTop k₀] with i hw hc hi
   exact ⟨hw, hk₀ i hi, hc⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

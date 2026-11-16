@@ -12,7 +12,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
@@ -247,4 +247,4 @@ theorem StrongNeck.exists_windowed_transport_tolerance
   exact nk.exists_windowed_transport_tolerance_on_compact ha (by linarith) U hVc hK hKV
     (by intro z hz; exact ⟨z, ⟨hz.1, hz.2.1.le, hz.2.2.le⟩, rfl⟩) hR hUR
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

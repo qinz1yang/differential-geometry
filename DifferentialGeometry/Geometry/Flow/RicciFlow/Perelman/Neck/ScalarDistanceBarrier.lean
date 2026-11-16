@@ -10,7 +10,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature
@@ -181,4 +181,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.eventually_scaled_closedBall_s
     exact ((neck n).scalar_bounds_on_image_window ⟨(q,level n),hsrc,rfl⟩).2.trans
       (mul_le_mul_of_nonneg_left (hbase n) (by positivity))
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

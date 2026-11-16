@@ -20,7 +20,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn
+open Perelman.CanonicalNeighborhood
 
 private theorem radius_div_le_of_four_mul_le_P6BT {r L s : ℝ}
     (hs : 0 < s) (h : 4 * r ≤ L) : 2 * r / s ≤ L / (2 * s) := by

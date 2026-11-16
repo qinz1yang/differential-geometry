@@ -24,7 +24,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn
+open Perelman.CanonicalNeighborhood
 open ObservedHistory
 
 private theorem radius_le_of_four_mul_le_gate_P6F4 (rad l s : ℝ) (hs : 0 < s)

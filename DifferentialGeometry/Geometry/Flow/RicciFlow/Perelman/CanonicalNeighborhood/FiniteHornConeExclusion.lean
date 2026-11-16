@@ -12,7 +12,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -63,7 +63,7 @@ theorem RealizedFiniteHorn.exists_original_source_local_coneChart
             (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (f k) x v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (f k) x w))
     (hbase : ∀ k, f k q = H.maps (j (psi (nseq k))) (ray.point (d (N + nseq k))))
  :
-    ∃ W : Set V, IsOpen W ∧ (⟨q, hq⟩ : V) ∈ W ∧ Nonempty (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.ConeChart (g.restrictOpen V) W) := by
+    ∃ W : Set V, IsOpen W ∧ (⟨q, hq⟩ : V) ∈ W ∧ Nonempty (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ConeChart (g.restrictOpen V) W) := by
   obtain ⟨e, he, _, hpos, hdist⟩ :=
     H.exists_marked_original_source_local_distance_cone X angles ray d N C hd j psi nseq
       hpsi hnseq hQ ha hlambda ha1 h1b hR hscale hcompact hdiagonal
@@ -77,7 +77,7 @@ theorem RealizedFiniteHorn.exists_original_source_local_coneChart
       (g.restrictOpen V) e hpos hdist (m := 2) (by simp [ThreeSpace]) he
   exact ⟨W, hW, hqW, hcone⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 
@@ -89,7 +89,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -153,13 +153,13 @@ theorem RealizedFiniteHorn.false_of_original_source_nonnegative_local_flow_limit
   let : LocallyCompactSpace Q := Manifold.locallyCompact_of_finiteDimensional (M := Q) Topology.Manifold.ThreeSpaceModel
   let : LocallyCompactSpace V := V.isOpen.locallyCompactSpace
   let : SigmaCompactSpace V := inferInstance
-  have cone' : DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.ConeChart (S.base.metric 0) W := hterminal.symm ▸ cone
+  have cone' : DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ConeChart (S.base.metric 0) W := hterminal.symm ▸ cone
   exact solution_cone_terminal_exclusion S hS (neg_lt_zero.mpr hdelta)
     (fun _ ht => ht) (fun _ ht => ht) W cone'
     (fun t ht x _ => hnonnegative t ht x (mem_univ x))
     ⟨⟨q, hq⟩, hqW, by rw [hnormalized]; norm_num⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 
@@ -171,7 +171,7 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -321,7 +321,7 @@ theorem exists_pos_not_nonempty_realizedFiniteHorn
       (RealTimeInterval.closed (-(c / 24)) 0 (le_of_lt (neg_lt_zero.mpr hdelta))))
     hflow hg0 hnonnegative (hnormalized hqV)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 

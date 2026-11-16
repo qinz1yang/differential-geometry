@@ -12,7 +12,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold _root_.Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
@@ -205,6 +205,6 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_cap
   obtain ⟨K', himage, cap', depth, halt, _⟩ := hi
   exact ⟨K', by simpa only [hdomain] using himage, cap', depth, halt⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

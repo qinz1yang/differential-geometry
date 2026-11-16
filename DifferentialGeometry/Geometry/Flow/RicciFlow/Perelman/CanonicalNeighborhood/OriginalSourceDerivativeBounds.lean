@@ -9,7 +9,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -93,4 +93,4 @@ theorem RealizedFiniteHorn.exists_original_source_curvature_derivative_bounds
     (hcomplete (-((c / 6) / 2)) ⟨by linarith, by linarith⟩)
     (H.maps j (x n)) hcurvSq m t ht' y hy'
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

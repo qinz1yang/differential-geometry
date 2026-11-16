@@ -12,7 +12,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
@@ -88,6 +88,6 @@ theorem CanonicalWitness.eventually_image_of_windowed_models
       (by positivity : 0 < 2 * alpha) (by linarith : 2 * alpha ≤ 1 / 2) hea hround
     exact hh.mono fun _ ⟨K', himage, _⟩ => ⟨K', himage⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

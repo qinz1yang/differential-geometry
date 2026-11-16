@@ -16,7 +16,7 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 theorem PartialStandardSolution.exists_spatialCanonicalWitness_with_cap_neck_charts_of_age
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) :

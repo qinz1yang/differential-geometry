@@ -64,7 +64,7 @@ open Set MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
 open scoped EuclideanSpace
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace DifferentialGeometry.Geometry.Neck
 

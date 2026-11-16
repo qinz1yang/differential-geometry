@@ -17,7 +17,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
 open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
@@ -58,7 +58,7 @@ theorem bicollar_zero_sides_eq_of_centralSphere_eq (nk : StrongNeck S eps v t)
 
 end StrongNeck
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 
@@ -69,7 +69,7 @@ open scoped Manifold ContDiff Topology NNReal
 
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SpatialNeckWitness (side_data_of_oriented)
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
 open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
@@ -286,6 +286,6 @@ theorem exists_localCapOfCompactSide_outer_radius :
     exact (htri.trans (add_le_add (le_refl (dist p v)) (hd.trans hCdle))).trans
       (le_add_of_nonneg_right (Metric.diam_nonneg (s := {z : M | busemann c z ≤ 0})))
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

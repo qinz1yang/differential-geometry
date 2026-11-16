@@ -16,14 +16,14 @@ noncomputable section
 open Set Filter TopologicalSpace
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.PartialDiffeomorph (image_riemannianBall_eq_of_isometric_on_compact_ball)
 open KappaSolutions
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (opensInclusion opensInclusion_symm_apply windowedModelWitnessOfLimitComparison)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood (opensInclusion opensInclusion_symm_apply windowedModelWitnessOfLimitComparison)
 open DifferentialGeometry (mfderiv_restrict_open scaleMetric_restrictOpen)
 
 universe u
@@ -269,4 +269,4 @@ theorem eventually_exists_canonicalWitness_survivor_of_normalized_local_flow_lim
 
 end Limit
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

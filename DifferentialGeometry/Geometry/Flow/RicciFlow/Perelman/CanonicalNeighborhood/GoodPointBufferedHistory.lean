@@ -11,7 +11,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 
@@ -57,4 +57,4 @@ theorem exists_good_point_buffered_bounds_for_normalized_sequences
   exact hbody (X.term i).M (X.interval i) (X.term i).S (X.orientation i) x t
     (X.term i).isSolution (X.regular_window_of_higher_good i ht hx hw.choose) hw
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

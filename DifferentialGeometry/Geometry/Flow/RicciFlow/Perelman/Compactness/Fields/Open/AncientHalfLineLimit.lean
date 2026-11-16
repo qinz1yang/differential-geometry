@@ -16,7 +16,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Curvature
-open Perelman.CanonicalNeighborhood Perelman.CanonicalNeighborhood.FiniteHorn
+open Perelman.CanonicalNeighborhood
 open Perelman.KappaSolutions
 
 universe u

@@ -23,7 +23,7 @@ open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Manifold
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Metric.Comparison

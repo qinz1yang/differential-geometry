@@ -64,7 +64,7 @@ open scoped Manifold ContDiff ENNReal Topology
 open scoped Bundle
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Neck
 
@@ -346,4 +346,4 @@ theorem exists_canonicalWitness_roundSphereThree (x : RoundSphereThree)
     rw [roundSphereThree_time_derivative_zero, roundSphereThree_solution_scalar]
     simpa only [abs_zero, one_pow, mul_one] using Real.sqrt_nonneg 3
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

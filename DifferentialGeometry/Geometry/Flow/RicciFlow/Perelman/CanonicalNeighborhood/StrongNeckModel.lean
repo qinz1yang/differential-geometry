@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
-open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn KappaSolutions
+open CanonicalNeighborhood CanonicalNeighborhood KappaSolutions
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem strongNeckBackgroundMetric_eq_reference (epsilon s : ℝ) (hs : s ≤ 0) :

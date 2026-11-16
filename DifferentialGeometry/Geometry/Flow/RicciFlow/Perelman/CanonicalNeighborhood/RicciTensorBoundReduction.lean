@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -188,7 +188,7 @@ theorem terminalDerivativeBoundShell_of_uniformScalarBoundShell_and_ricciNonnega
     (terminalRicciTensorBoundShell_of_scalarUpperBoundShell_and_ricciNonnegativeShell
       (terminalWindowScalarUpperBoundShell_of_uniformScalarBoundShell hscl) hric)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace DifferentialGeometry.Geometry.Curvature
 

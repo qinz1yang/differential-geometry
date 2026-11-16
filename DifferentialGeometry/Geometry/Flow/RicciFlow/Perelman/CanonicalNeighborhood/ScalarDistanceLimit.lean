@@ -13,7 +13,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open Filter
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
@@ -65,6 +65,6 @@ theorem exists_scalar_mul_sq_distance_limit_lower_bound
   have hlt := mul_lt_mul_of_pos_left hQi hD
   exact (not_lt_of_ge hbound) (hlt.trans hpi)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

@@ -14,7 +14,7 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
 open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
@@ -58,7 +58,7 @@ theorem StrongNeck.bicollar_isSmoothEmbedding (nk : StrongNeck S eps x t) :
   · exact congrArg (fun p : Geometry.Neck.Cylinder => p.1) hcoords
   · exact Subtype.ext (congrArg (fun p : Geometry.Neck.Cylinder => p.2) hcoords)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 
@@ -73,7 +73,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
 open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
@@ -225,7 +225,7 @@ theorem exists_oriented_slab_decomposition (nk : StrongNeck S eps x t)
 
 end StrongNeck
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 

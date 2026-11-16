@@ -13,7 +13,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature
@@ -221,4 +221,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.edist_axial_le (nk
   apply div_le_div_of_nonneg_right _ (Real.sqrt_nonneg _)
   exact mul_le_mul_of_nonneg_right hs (abs_nonneg _)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

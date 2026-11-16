@@ -10,7 +10,7 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -137,4 +137,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.loop_crossing_cent
   · exact Or.inl ⟨hconn, DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_loop_crossing_center_once_of_return_path nk q γ hγ⟩
   · exact Or.inr hsep
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

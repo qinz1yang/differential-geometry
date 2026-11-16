@@ -16,7 +16,7 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -184,4 +184,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatial_neck_cap_fronti
   exact Geometry.Neck.not_forall_spatial_neck_unit_band_subset_sdiff g isCompact_univ hepsrec point neck
     (fun _ => mem_univ _) (fun n => (seq n).val.region) hmono hfresh
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

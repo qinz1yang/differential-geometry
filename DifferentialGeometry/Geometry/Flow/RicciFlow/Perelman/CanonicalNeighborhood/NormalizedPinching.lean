@@ -15,7 +15,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 
@@ -51,4 +51,4 @@ theorem NormalizedSequence.curvatureOperatorLowerBoundAt_scaleMetric
   rw [hcoefficient]
   exact hp
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

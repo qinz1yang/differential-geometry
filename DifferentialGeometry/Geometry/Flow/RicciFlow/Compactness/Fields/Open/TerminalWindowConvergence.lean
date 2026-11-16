@@ -11,7 +11,7 @@ noncomputable section
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -61,4 +61,4 @@ theorem StaticTerminalLimit.exists_bumpMetricConvergence_on_window
     (derivNorm_le_sup hK hq (G (rho i) t) (gInf t) L.space.metric hx).trans_lt
       (hN i hi t ht)⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

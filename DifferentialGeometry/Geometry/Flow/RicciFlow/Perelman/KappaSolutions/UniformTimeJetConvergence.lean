@@ -65,7 +65,7 @@ theorem solution_chartGram_mapCInf_of_closed_time_sequence {D : RealTimeInterval
   exact mapCInfConvergenceOnCompacts_of_continuous_spatial_jets
     (isOpen_extChartAt_target (I := I) p)
     (fun t _ => chartGramOnE_contDiffOn (I := I) (S.base.metric t) p i j)
-    (fun r => CanonicalNeighborhood.FiniteHorn.solution_chartGram_jets_continuousOn_closed
+    (fun r => CanonicalNeighborhood.solution_chartGram_jets_continuousOn_closed
       S hS hac hcb hslab hreg p r i j) τ hτ ht hτt
 
 theorem uniform_ordinary_metric_jets_on_compact_time {D : RealTimeInterval}
@@ -239,7 +239,7 @@ theorem uniform_chartInvGram_jets_of_metric_convergence_on_closed_interval
     exact chartGram_jets_uniform_of_metric_convergence g S.base.metric R hconv
       p i j hQ hQt r hepsilon
   · intro i j r
-    exact (CanonicalNeighborhood.FiniteHorn.solution_chartGram_jets_continuousOn_closed
+    exact (CanonicalNeighborhood.solution_chartGram_jets_continuousOn_closed
       S hS hac hcb hslab hreg p r i j).mono (prod_mono_left hJb)
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -264,7 +264,7 @@ theorem uniform_chartChristoffel_jets_of_metric_convergence_on_closed_interval
     exact chartGram_jets_uniform_of_metric_convergence g S.base.metric R hconv
       p i j hQ hQt r hepsilon
   · intro i j r
-    exact (CanonicalNeighborhood.FiniteHorn.solution_chartGram_jets_continuousOn_closed
+    exact (CanonicalNeighborhood.solution_chartGram_jets_continuousOn_closed
       S hS hac hcb hslab hreg p r i j).mono (prod_mono_left hJb)
 
 theorem uniform_metricScalar_jets_of_metric_convergence_on_closed_interval
@@ -288,7 +288,7 @@ theorem uniform_metricScalar_jets_of_metric_convergence_on_closed_interval
     exact chartGram_jets_uniform_of_metric_convergence g S.base.metric R hconv
       p i j hQ hQt r hepsilon
   · intro i j r
-    exact (CanonicalNeighborhood.FiniteHorn.solution_chartGram_jets_continuousOn_closed
+    exact (CanonicalNeighborhood.solution_chartGram_jets_continuousOn_closed
       S hS hac hcb hslab hreg p r i j).mono (prod_mono_left hJb)
 
 omit [NeZero (Module.finrank ℝ E)] in

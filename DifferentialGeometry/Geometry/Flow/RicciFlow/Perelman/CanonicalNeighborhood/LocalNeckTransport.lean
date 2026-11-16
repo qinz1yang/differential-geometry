@@ -59,7 +59,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Tensor0SBundle
@@ -269,4 +269,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_transport_o
     (backgroundJetConstant_mul_le_of_le_neckSourceTolerance ha heps') hbase
     (fun y hy => houter y (hWU hy)) hVsource, rfl⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

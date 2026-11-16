@@ -12,7 +12,7 @@ open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open scoped Manifold ContDiff ENNReal Topology
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
@@ -169,4 +169,4 @@ theorem exists_canonicalWitness_of_shrinkingSphericalSpaceFormFlow
     P hround hbase heps heps1
   exact ⟨W⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

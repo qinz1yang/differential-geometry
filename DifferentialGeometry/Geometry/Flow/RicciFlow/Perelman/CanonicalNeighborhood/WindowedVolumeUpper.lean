@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Metric.Sphere.Round.BasisPoints
 noncomputable section
 open Set MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
@@ -80,4 +80,4 @@ theorem WindowedModelWitness.normalized_ball_volume_le
   exact (measure_mono hcapture).trans (hvol.trans
     (mul_le_mul' hfactor (measure_mono hKV)))
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

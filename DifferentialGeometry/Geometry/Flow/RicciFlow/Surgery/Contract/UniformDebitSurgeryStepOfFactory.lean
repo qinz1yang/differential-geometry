@@ -32,7 +32,7 @@ universe u
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open OneStepIncoming in
 private theorem exists_horn_cutoff_record_of_fineCutNecks_of_le

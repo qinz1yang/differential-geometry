@@ -10,7 +10,7 @@ open Bundle Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure

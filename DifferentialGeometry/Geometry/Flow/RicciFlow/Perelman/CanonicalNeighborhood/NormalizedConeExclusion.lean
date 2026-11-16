@@ -13,7 +13,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
@@ -116,4 +116,4 @@ theorem normalized_end_cone_exclusion {kappa : ℝ} (hkappa : 0 < kappa) :
     hQ hratio hlower hupper P hpath tau htau S C hS hterminal hsec hscalar hbase r hr hK
     hcapture hdist
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

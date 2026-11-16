@@ -14,7 +14,7 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -66,14 +66,14 @@ theorem exists_cap_inner_boundary_graph_at_neck_crossing_tolerance :
     exact ⟨(eta z, 0), ⟨mem_univ _, rfl⟩,
       ((heq z).trans (hmap (eta z, 0)).symm).symm.trans hz⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 noncomputable section
 
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -135,4 +135,4 @@ theorem exists_cap_inner_boundary_to_cut_neck_level_annulus_tolerance :
     fun z => (hzero z).trans (hmap z), hone, hcompact, hinter, hmodel,
     cap.core.compact.union hcompact, hreg, hnew⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

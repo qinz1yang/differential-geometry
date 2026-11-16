@@ -18,7 +18,7 @@ namespace DifferentialGeometry.Geometry
 namespace SpatialNeck
 
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.Manifold

@@ -9,7 +9,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
@@ -95,4 +95,4 @@ theorem exists_windowed_spatial_neck_transfer_threshold_of_strongNeck
     exact hdist.trans (ENNReal.ofReal_le_ofReal hbuffer)
   exact hd M D S delta kappa eps x t W hdd K y hy nk.toSpatialNeck houter
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

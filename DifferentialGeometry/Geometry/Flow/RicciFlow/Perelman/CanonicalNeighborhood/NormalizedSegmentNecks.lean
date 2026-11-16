@@ -12,7 +12,7 @@ noncomputable section
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 
@@ -188,5 +188,5 @@ theorem exists_eventually_strongNeck_near_scalar_blowup_endpoint (kappa : ℝ)
   exact hneck eps sigma Phi X heps f γ ell rho tau (R tau) hell ht tau.property.2
     hR hsegment (hscalar tau) hl hr
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 end

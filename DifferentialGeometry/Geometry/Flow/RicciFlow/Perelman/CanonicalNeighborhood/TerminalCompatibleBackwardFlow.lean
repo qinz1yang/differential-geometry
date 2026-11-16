@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Pinching.Admissible
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -266,4 +266,4 @@ theorem exists_compatible_local_backward_flows_on_exhaustion_of_terminal_metric_
   exact ⟨U, fun _ => rfl, hexhausts, hcompact,
     hlocal eps heps hle sigma hsigma Phi hPhi X P hcanonical U hbase hbounded⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

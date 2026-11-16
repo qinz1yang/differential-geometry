@@ -23,7 +23,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Perelman.CanonicalNeighborhood (ancientTimeInterval IsAncientKappaSolution
   PointedFlowScalarAtBase)
-open Perelman.CanonicalNeighborhood.FiniteHorn (
+open Perelman.CanonicalNeighborhood (
   isAncientKappaSolution_flowOfMetric_of_curvatureOperator_nonnegative)
 open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 

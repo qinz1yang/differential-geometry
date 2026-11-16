@@ -16,7 +16,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -210,4 +210,4 @@ theorem uniform_moving_slice_propagation_of_canonical_beyondRadius
   uniform_moving_slice_propagation_of_canonical_beyondRadius_and_scalarTransfer
     hsigma hPhi hc hlocal hfar terminal_slice_scalar_transfer
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
@@ -110,4 +110,4 @@ theorem not_nonempty_finiteControlledRadius_of_boundedAtDistance
     (h : BoundedAtDistance X) : ¬ Nonempty (FiniteControlledRadius X) :=
   fun hc => finiteControlledRadius_false_of_boundedAtDistance X h hc.some
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

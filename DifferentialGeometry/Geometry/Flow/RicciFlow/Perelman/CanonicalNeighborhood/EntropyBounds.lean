@@ -14,7 +14,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Curvature MeasureTheory
@@ -186,4 +186,4 @@ theorem parabolic_noncollapse_of_spatial {D : RealTimeInterval}
     (h : SpatialNoLocalCollapsing S rho) : ParabolicNoLocalCollapsing S rho :=
   parabolicNoLocalCollapsing_of_spatial h
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

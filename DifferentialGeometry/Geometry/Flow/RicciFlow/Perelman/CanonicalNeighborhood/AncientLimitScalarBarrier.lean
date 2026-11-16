@@ -73,7 +73,7 @@ theorem ancientKappa_scalar_strictLowerBound_of_compact
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 
@@ -128,4 +128,4 @@ theorem scalarLowerBarrier_strict_of_maximalPointSlabLimitSelection
   · exact fun t' ht' => ancientKappa_scalarLowerBarrier_lt L hanc hc ht'
   · exact ancientKappa_scalarBase_lowerBarrier_lt L hanc hc L.basepoint
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

@@ -26,7 +26,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Perelman.CanonicalNeighborhood (IsAncientKappaSolution PointedFlowScalarAtBase
   ancientTimeInterval)
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (CanonicalWitness eventually_exists_canonicalWitness_survivor_of_normalized_local_flow_limit exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen isAncientKappaSolution_flowOfMetric_of_curvatureOperator_nonnegative)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood (CanonicalWitness eventually_exists_canonicalWitness_survivor_of_normalized_local_flow_limit exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen isAncientKappaSolution_flowOfMetric_of_curvatureOperator_nonnegative)
 open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 open DifferentialGeometry.Topology.Manifold (ThreeSpaceModel)
 
@@ -35,7 +35,7 @@ open DifferentialGeometry.Topology.Manifold (ThreeSpaceModel)
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (mem_Icc_of_mem_window riemannianBallOf_scaleMetric_eq)
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (scalar_derivative_bounds_of_local_canonicalWitness)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood (scalar_derivative_bounds_of_local_canonicalWitness)
 
 namespace ObservedHistory
 
@@ -279,7 +279,7 @@ theorem ancientWitness_decoupled :
       (RealTimeInterval.closed _ _ ((H m).closedPrefixAt (t m) hlt).lt.le).carrier :=
     fun τ hτ => ⟨by linarith only [hτ.1], hτ.2⟩
   have key :=
-    (Perelman.CanonicalNeighborhood.FiniteHorn.scalar_derivative_bounds_of_local_canonicalWitness S
+    (Perelman.CanonicalNeighborhood.scalar_derivative_bounds_of_local_canonicalWitness S
     ((H m).closedPrefixAt (t m) hlt).equation (hR m) (sub_pos.mpr hlt)
     (by positivity : (0 : ℝ) < ((k + 2 : ℕ) : ℝ)) hSR hηs (W k m) hy (h k m) hid
     (neg_nonpos.mpr (Nat.cast_nonneg _)) K).1

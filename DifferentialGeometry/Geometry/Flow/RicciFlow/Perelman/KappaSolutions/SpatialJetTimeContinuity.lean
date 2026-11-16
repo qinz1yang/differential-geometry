@@ -51,7 +51,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open CanonicalNeighborhood.FiniteHorn
+open CanonicalNeighborhood
 open DifferentialGeometry.Tensor.Coordinates
 open _root_.Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators NNReal

@@ -14,7 +14,7 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.RicciFlow
@@ -451,7 +451,7 @@ theorem exists_minimizingArms_of_neckNecklace {g : SmoothRiemannianMetric ThreeS
     · rw [Real.arccos_eq_zero.mpr (by linarith only [hδ1])]
       exact Real.arccos_nonneg _
 
-theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.exists_minimizingArms_of_strongNeckNecklace {J : RealTimeInterval}
+theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.exists_minimizingArms_of_strongNeckNecklace {J : RealTimeInterval}
     {S : SolutionOn (I := ThreeSpaceModel) (M := M) J} {eps L D t : ℝ}
     (hg : RiemannianMetricComplete (S.base.metric t)) (hL : 0 < L) (hLeps : L < eps⁻¹)
     (hLD : 3 * L ≤ D) (c : ℕ → M) (nk : ∀ k, StrongNeck S eps (c k) t) {i₀ m : ℕ}
@@ -478,7 +478,7 @@ end DifferentialGeometry.Topology.ThreeManifold
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u

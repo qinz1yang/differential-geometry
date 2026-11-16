@@ -13,7 +13,7 @@ noncomputable section
 open Set Filter Bundle
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open Geometry.Curvature CheegerGromovCompactness Surgery.Topology
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
@@ -80,5 +80,5 @@ theorem NormalizedSequence.basepoint_distance_and_compact_ball_on_affine_endRay
   · simpa only [Geometry.Metric.metricDistance, ray'] using h.1
   · simpa only [ray'] using h.2
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 end

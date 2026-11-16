@@ -13,7 +13,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal Bundle
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
@@ -160,4 +160,4 @@ theorem StrongNeck.closedBall_subset_region {eps r : ℝ} {x : M} {t : ℝ}
     exact div_pos (mul_pos (by norm_num) (Real.sqrt_pos.mpr hminus))
       (Real.sqrt_pos.mpr nk.Q_pos))).mpr hr)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.RicciSoliton.HamiltonNormaliz
 
 noncomputable section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 

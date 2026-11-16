@@ -17,7 +17,7 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open Perelman.CanonicalNeighborhood Perelman.CanonicalNeighborhood.FiniteHorn
+open Perelman.CanonicalNeighborhood
 
 universe u
 
@@ -73,7 +73,7 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
-open Perelman.CanonicalNeighborhood Perelman.CanonicalNeighborhood.FiniteHorn
+open Perelman.CanonicalNeighborhood
 
 universe u
 
@@ -100,7 +100,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Curvature
-open Perelman.CanonicalNeighborhood Perelman.CanonicalNeighborhood.FiniteHorn
+open Perelman.CanonicalNeighborhood
 open Perelman.KappaSolutions
 
 universe u

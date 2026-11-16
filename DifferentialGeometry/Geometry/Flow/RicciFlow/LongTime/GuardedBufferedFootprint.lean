@@ -23,7 +23,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood.FiniteHorn
+open Perelman.CanonicalNeighborhood
 open ObservedHistory
 
 theorem eventually_exists_bufferedFootprint_of_guardedLocalSupplies {P : OrientedThreeStage.{u}} {g : P.Metric}

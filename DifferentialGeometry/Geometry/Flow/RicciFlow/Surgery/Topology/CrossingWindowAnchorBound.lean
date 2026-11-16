@@ -117,7 +117,7 @@ theorem depth_schedule_pos_monotone_cofinal {T : ℝ} (hT : 0 < T) :
     rw [mul_div_assoc, hβ]
     nlinarith [mul_nonneg hT.le (sq_nonneg (1 / ((n + 2 : ℕ) : ℝ)))]
 
-open Perelman.CanonicalNeighborhood.FiniteHorn
+open Perelman.CanonicalNeighborhood
 
 private local instance opensSigmaCompactAnchor {Y : Type*} [TopologicalSpace Y]
     [ChartedSpace ThreeSpace Y] [SigmaCompactSpace Y] (U : TopologicalSpace.Opens Y) :

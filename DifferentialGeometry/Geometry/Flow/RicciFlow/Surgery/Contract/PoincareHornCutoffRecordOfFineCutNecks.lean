@@ -585,7 +585,7 @@ private theorem exists_poincareStandardDiscarded_of_retainedEvent_heq_of_spatial
     ((H.toHistory.event i).transition.toSmoothCutCapCompletion (hKboundary.mpr hBoundary))
   exact ⟨hKstd.mp hstd, hstd⟩
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open OneStepIncoming in
 theorem exists_horn_cutoff_record_with_uniform_volume_debit_of_spatiallyCanonical_of_fineCutNecks
