@@ -361,7 +361,7 @@ private theorem exists_neck_of_alternative_scaleMetric_eq_neck
 private theorem exists_neck_of_toSpatial_eq_neck {D : RealTimeInterval}
     {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps C1 C2 t : ℝ} {x : M}
     (K : CanonicalWitness S eps C1 C2 x t)
-    (h : ∃ n, K.toSpatial.alternative = SpatialCanonicalAlternative.neck n) : ∃ n, K.alternative = .neck n := by
+    (h : ∃ n, K.toSpatial.alternative = SpatialCanonicalAlternative.neck n) : ∃ n, K.alternative = CanonicalAlternative.neck n := by
   obtain ⟨n, hn⟩ := h
   change K.alternative.toSpatial = SpatialCanonicalAlternative.neck n at hn
   cases halt : K.alternative with
@@ -386,7 +386,7 @@ theorem exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen [Compact
     (hK : K.capTubeHasNeckChart ε)
     (hball : riemannianClosedBallOf (scaleMetric R hR g) x.val (2 * C + 1) ⊆ U) :
     ∃ W : SpatialCanonicalWitness g ε C C x.val, W.capTubeHasNeckChart ε ∧
-      ((∃ n, W.alternative = SpatialCanonicalAlternative.neck n) → ∃ n, K.alternative = .neck n) := by
+      ((∃ n, W.alternative = SpatialCanonicalAlternative.neck n) → ∃ n, K.alternative = CanonicalAlternative.neck n) := by
   set g' : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M := scaleMetric R hR g with hg'
   have hpull : h 0 = localPullMetric g' Subtype.val (isLocalDiffeomorph_subtype_val U) := by
     rw [hh0, DifferentialGeometry.scaleMetric_restrictOpen g U hR, localPullMetric_subtype_val]
@@ -401,7 +401,7 @@ theorem exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen [Compact
   obtain ⟨W₀, hW₀, hn₀, hrad⟩ : ∃ W₀ : SpatialCanonicalWitness
       (localPullMetric g' Subtype.val (isLocalDiffeomorph_subtype_val U)) ε C C x,
       W₀.capTubeHasNeckChart ε ∧
-      ((∃ n, W₀.alternative = SpatialCanonicalAlternative.neck n) → ∃ n, K.alternative = .neck n) ∧ W₀.radius ≤ C := by
+      ((∃ n, W₀.alternative = SpatialCanonicalAlternative.neck n) → ∃ n, K.alternative = CanonicalAlternative.neck n) ∧ W₀.radius ≤ C := by
     obtain ⟨W₀, hW₀, hn₀, hr⟩ := exists_neck_of_cast_metric hpull K.toSpatial
       (K.capTubeHasNeckChart_toSpatial hK)
     exact ⟨W₀, hW₀, fun hn => exists_neck_of_toSpatial_eq_neck K (hn₀ hn), hr ▸ hrad0⟩
@@ -421,7 +421,7 @@ theorem exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen [Compact
   let W₁ := W₀.pushforwardOfInjective (isLocalDiffeomorph_subtype_val U) Subtype.val_injective
     hR' hcpt
   have hW₁ : W₁.capTubeHasNeckChart ε := hW₀.pushforwardOfInjective _ _ hR' hcpt
-  have hn₁ : (∃ n, W₁.alternative = SpatialCanonicalAlternative.neck n) → ∃ n, K.alternative = .neck n := by
+  have hn₁ : (∃ n, W₁.alternative = SpatialCanonicalAlternative.neck n) → ∃ n, K.alternative = CanonicalAlternative.neck n := by
     intro hn
     refine hn₀ ?_
     obtain ⟨n, hn'⟩ := exists_neck_of_cast_point _ _ hn

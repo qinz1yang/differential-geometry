@@ -167,7 +167,7 @@ theorem modelCurvatureBoundNearBase_of_seedAncientLimit_and_ballBound
       ∃ A L : ℝ, 1 ≤ A ∧
         KLimAlmostAncientCollapseBallBound.{u, uE, uH} (I := I) kappa eps A L) :
     ModelCurvatureBoundNearBase.{u, uE, uH} I kappa :=
-  FiniteHorn.modelCurvatureBoundNearBase_of_harnackCollapseBound (I := I) hdim
+  CanonicalNeighborhood.modelCurvatureBoundNearBase_of_harnackCollapseBound (I := I) hdim
     (kLimHarnackCollapseBound_of_seedAncientLimit_and_ballBound (I := I) hdim hseed hcollapse)
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

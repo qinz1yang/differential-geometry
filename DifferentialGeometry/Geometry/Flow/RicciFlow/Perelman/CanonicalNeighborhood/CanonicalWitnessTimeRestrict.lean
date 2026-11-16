@@ -115,10 +115,10 @@ def CanonicalAlternative.timeRestrict {eps C : ℝ} {x : M} {t : ℝ} {U : Set M
     (A : CanonicalAlternative S eps C x t U) (hD : D.carrier ⊆ D'.carrier) :
     CanonicalAlternative (S.timeRestrict D') eps C x t U := by
   cases A with
-  | neck data => exact .neck (data.timeRestrict hD)
-  | cap data deep => exact .cap (data.timeRestrict hD) deep
-  | positive whole data sec => exact .positive whole data sec
-  | round whole data => exact .round whole (data.timeRestrict D')
+  | neck data => exact CanonicalAlternative.neck (data.timeRestrict hD)
+  | cap data deep => exact CanonicalAlternative.cap (data.timeRestrict hD) deep
+  | positive whole data sec => exact CanonicalAlternative.positive whole data sec
+  | round whole data => exact CanonicalAlternative.round whole (data.timeRestrict D')
 
 omit [T2Space M] [SigmaCompactSpace M] in
 @[simp] theorem CanonicalAlternative.timeRestrict_requiresVolume {eps C : ℝ} {x : M} {t : ℝ}

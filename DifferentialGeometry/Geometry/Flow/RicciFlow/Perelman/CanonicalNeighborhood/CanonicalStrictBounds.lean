@@ -88,12 +88,12 @@ def CanonicalAlternative.monoConstant {C C' : ℝ} {U : Set M}
     (A : CanonicalAlternative S eps C x t U) (hC : 0 < C) (hCC : C ≤ C')
     (hQ : 0 ≤ S.scalar t x) : CanonicalAlternative S eps C' x t U := by
   cases A with
-  | neck data => exact .neck data
-  | cap data deep => exact .cap data deep
+  | neck data => exact CanonicalAlternative.neck data
+  | cap data deep => exact CanonicalAlternative.cap data deep
   | positive whole data hsec =>
     have hinv : C'⁻¹ ≤ C⁻¹ := (inv_le_inv₀ (hC.trans_le hCC) hC).mpr hCC
-    exact .positive whole data (hsec.mono (mul_le_mul_of_nonneg_right hinv hQ))
-  | round whole data => exact .round whole data
+    exact CanonicalAlternative.positive whole data (hsec.mono (mul_le_mul_of_nonneg_right hinv hQ))
+  | round whole data => exact CanonicalAlternative.round whole data
 
 omit [T2Space M] [SigmaCompactSpace M] in
 @[simp] theorem CanonicalAlternative.mono_constant_requiresVolume

@@ -149,7 +149,7 @@ theorem exists_eventually_curvDerivNorm_bound_of_terminal_convergence_of_strongN
     (hq : ∀ᶠ n in atTop, q n ≤ q0)
     (hneck : ∀ K : Set M0, IsCompact K → ∀ᶠ n in atTop, ∀ x ∈ K, ∀ t ∈ Ioo a b,
       q n < (S n).scalar t x →
-        ∃ eps : ℝ, Nonempty (FiniteHorn.StrongNeck (S n) eps x t))
+        ∃ eps : ℝ, Nonempty (CanonicalNeighborhood.StrongNeck (S n) eps x t))
     (hneckRegular : ∀ K : Set M0, IsCompact K → ∀ᶠ n in atTop, ∀ x ∈ K, ∀ t ∈ Ioo a b,
       q n < (S n).scalar t x → ∀ s ∈ Ioo (-1 : ℝ) 0,
         parabolicTime t ((S n).scalar t x) s ∈ (D n).regular)

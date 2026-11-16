@@ -122,10 +122,10 @@ def CanonicalAlternative.monoEps {eps eps' C : ℝ} {x : M} {t : ℝ} {U : Set M
     (A : CanonicalAlternative S eps C x t U) (hpos : 0 < eps) (heps : eps ≤ eps')
     (hsmall : eps' < 1 / 11) : CanonicalAlternative S eps' C x t U := by
   cases A with
-  | neck data => exact .neck (data.monoEps heps hsmall)
-  | cap data deep => exact .cap (data.monoEps heps hsmall) deep
-  | positive whole data sec => exact .positive whole data sec
-  | round whole data => exact .round whole (data.monoEps hpos heps)
+  | neck data => exact CanonicalAlternative.neck (data.monoEps heps hsmall)
+  | cap data deep => exact CanonicalAlternative.cap (data.monoEps heps hsmall) deep
+  | positive whole data sec => exact CanonicalAlternative.positive whole data sec
+  | round whole data => exact CanonicalAlternative.round whole (data.monoEps hpos heps)
 
 omit [T2Space M] [SigmaCompactSpace M] in
 @[simp] theorem CanonicalAlternative.mono_eps_requiresVolume {eps eps' C : ℝ} {x : M} {t : ℝ}

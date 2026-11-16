@@ -99,7 +99,7 @@ theorem TerminalLimitMetric.exists_normalizedNeck_of_eventually_strongNeck
     (hpinch : Perelman.PhiAlmostNonnegative G.flow (Ico a s) phi)
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x) {εc : ℝ} (hεc : 0 < εc)
     (hεc2 : εc < 1 / 2)
-    (hev : ∀ᶠ τ in 𝓝[<] s, Nonempty (FiniteHorn.StrongNeck G.flow (εc / 8) x.1 τ)) :
+    (hev : ∀ᶠ τ in 𝓝[<] s, Nonempty (Perelman.CanonicalNeighborhood.StrongNeck G.flow (εc / 8) x.1 τ)) :
     ∃ N : NormalizedNeck L.metric εc (⌊εc⁻¹⌋₊ + 1), N.center = x := by
   obtain ⟨τs, hτs⟩ := (𝓝[<] s).exists_seq_tendsto
   obtain ⟨n₀, hn₀⟩ := eventually_atTop.mp (hτs.eventually hev)
@@ -244,8 +244,8 @@ theorem eventually_strongNeck_of_terminal_window
         (B : Perelman.FlowMetricBall G.flow τ'),
         τ - θ / G.flow.scalar τ x.1 ≤ τ' → (τ' : ℝ) ≤ τ → B.radius ≤ ρ →
           B.IsParabolicallyRmControlled → B.IsKappaNoncollapsed κ) →
-      Nonempty (FiniteHorn.StrongNeck G.flow δ x.1 τ)) :
-    ∀ᶠ τ in 𝓝[<] s, Nonempty (FiniteHorn.StrongNeck G.flow δ x.1 τ) := by
+      Nonempty (Perelman.CanonicalNeighborhood.StrongNeck G.flow δ x.1 τ)) :
+    ∀ᶠ τ in 𝓝[<] s, Nonempty (Perelman.CanonicalNeighborhood.StrongNeck G.flow δ x.1 τ) := by
   set R := metricScalarAt L.metric x with hRdef
   have hlate : H.time (Fin.last H.eventCount) + 2 * θ / R < s := by
     have h : 2 * θ / R < s - H.time (Fin.last H.eventCount) := by

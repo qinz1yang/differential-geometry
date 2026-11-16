@@ -181,7 +181,7 @@ theorem HalfLineMetricConvergenceData.eventually_parabolicRescale_fixed_metric_c
       rw [hUeq (s / c i) y hy.1 v w]
     rw [metricDerivNorm_eq_of_metric_eventuallyEq a _ _ _ R x hlocal]
     exact ((derivNorm_le_sup hQ ha _ _ _ hx).trans_lt (hconv s hs)).le
-  have hh := eventually_metric_comparison_of_extension_convergence Psi R bf' hsrc' htgt'
+  have hh := Perelman.CanonicalNeighborhood.eventually_metric_comparison_of_extension_convergence Psi R bf' hsrc' htgt'
     L hL (by linarith : -T - 1 < -T) (by linarith : -T < 0)
     (by intro s hs; exact hs.2) (by intro s hs; exact hs.2)
     (by intro s hs; exact hs.2) (by intro s hs; exact hs.2)

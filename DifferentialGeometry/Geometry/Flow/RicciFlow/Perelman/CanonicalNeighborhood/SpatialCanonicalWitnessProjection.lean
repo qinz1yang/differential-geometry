@@ -86,10 +86,10 @@ def RoundComponent.toSpatial (R : RoundComponent S eps x t U) :
 
 def CanonicalAlternative.toSpatial :
     CanonicalAlternative S eps C x t U → Geometry.Neck.SpatialCanonicalAlternative (S.base.metric t) eps C x U
-  | .neck data => Geometry.Neck.SpatialCanonicalAlternative.neck data.toSpatial
-  | .cap data deep => Geometry.Neck.SpatialCanonicalAlternative.cap data.toSpatial deep
-  | .positive whole data sec => Geometry.Neck.SpatialCanonicalAlternative.positive whole data sec
-  | .round whole data => Geometry.Neck.SpatialCanonicalAlternative.round whole data.toSpatial
+  | CanonicalAlternative.neck data => Geometry.Neck.SpatialCanonicalAlternative.neck data.toSpatial
+  | CanonicalAlternative.cap data deep => Geometry.Neck.SpatialCanonicalAlternative.cap data.toSpatial deep
+  | CanonicalAlternative.positive whole data sec => Geometry.Neck.SpatialCanonicalAlternative.positive whole data sec
+  | CanonicalAlternative.round whole data => Geometry.Neck.SpatialCanonicalAlternative.round whole data.toSpatial
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem CanonicalAlternative.requiresVolume_toSpatial (A : CanonicalAlternative S eps C x t U) :
