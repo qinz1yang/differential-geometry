@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Me
 import DifferentialGeometry.Analysis.Parabolic.Comparison
 public import Mathlib.Topology.Order.IsLUB
 public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowDecayEstimates
+public import DifferentialGeometry.Analysis.Parabolic.PowerDecay
 public import Mathlib.Order.CompletePartialOrder
 
 @[expose] public section

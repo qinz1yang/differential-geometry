@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Quotient.Evolution
+public import DifferentialGeometry.Analysis.Parabolic.QuotientEvolution
 
 @[expose] public section
 

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.AnnularDirections
-public import DifferentialGeometry.Geometry.Collapse.DistancePerturbationGradient
+public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceGradientPerturbation
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 public import DifferentialGeometry.Geometry.Metric.RadialConeData
 

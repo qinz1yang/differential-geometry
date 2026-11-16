@@ -6413,7 +6413,6 @@ public import DifferentialGeometry.Geometry.Collapse.CutPieceBallsCurvature
 public import DifferentialGeometry.Geometry.Collapse.CutPieceBallsImage
 public import DifferentialGeometry.Geometry.Collapse.DihedralLocalChartFamily
 public import DifferentialGeometry.Geometry.Collapse.DihedralZeroSublevelSelectedSmoothCore
-public import DifferentialGeometry.Geometry.Collapse.DistancePerturbationGradient
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Boundary.CompactSmoothing
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Boundary.LipschitzDerivativeBound
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScale
@@ -6946,7 +6945,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterio
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorEmbedding
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorFirstScale
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorLocalModel
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorOrientation
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorRanks
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSection
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection
@@ -7299,7 +7297,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBallApplications
 public import DifferentialGeometry.Geometry.Collapse.LocalGradientLipschitz
 public import DifferentialGeometry.Geometry.Collapse.LocalVolumeApplications
-public import DifferentialGeometry.Geometry.Collapse.LocalVolumeCubes
 public import DifferentialGeometry.Geometry.Collapse.LocalVolumeRescaledCorollaries
 public import DifferentialGeometry.Geometry.Collapse.LocalVolumeRescaledCubes
 public import DifferentialGeometry.Geometry.Collapse.LongTestValuesRiemannian
@@ -11363,7 +11360,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Co
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.LocalWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.MovingShi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.TowerBridge
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.PointedScalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.QuadraticForm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Tower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
@@ -16460,7 +16456,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalPrecompactness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalReducedVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalScalarDifferentialBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.VolumeNaturality
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.WindowEstimatesTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.CarrierAction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.CarrierKineticEnergy
@@ -17120,7 +17115,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Evolution.Intrinsic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Evolution.Solution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Local
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Quotient.Evolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Reaction.Hamilton
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.HeatEquation
@@ -17143,7 +17137,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.ScalarDerivat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Compact
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.CutoffExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Properties
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Construction.DuhamelTimeDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Construction.InteriorScaleContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.Existence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.InitialData
@@ -22178,7 +22171,6 @@ public import DifferentialGeometry.Geometry.Thurston.SphericalSpaceFormReduction
 public import DifferentialGeometry.Geometry.Thurston.SphericalStructureStandard
 public import DifferentialGeometry.Geometry.Thurston.StandardFactorGeometry
 public import DifferentialGeometry.Geometry.Thurston.SurfaceCurvatureAlgebra
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowDecayEstimates
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtensionSlice
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowHessianLinearity
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowIteratedCovariantEvolution

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceEntropyBasic
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.VolumeNaturality
+public import DifferentialGeometry.Geometry.Comparison.Volume.DiffeomorphVolume
 
 @[expose] public section
 

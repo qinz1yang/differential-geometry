@@ -96,4 +96,13 @@ theorem one_sub_le_norm_gradFun_and_le_one_add (g : SmoothRiemannianMetric I M)
       constructor <;> nlinarith [abs_le.mp htri]
     exact grad_norm_le_lip_ne g hu hF
 
+theorem one_sub_le_norm_gradFun_and_le_one_add_on (g : SmoothRiemannianMetric I M)
+    (hEnorm : IsMetricNorm g) (p : M) {ε : ℝ} (hε : 0 ≤ ε) {F : M → ℝ}
+    (hlip : ∀ x y, |(F x - dist x p) - (F y - dist y p)| ≤ ε * dist x y) {W : Set M}
+    (hW : IsOpen W) (hpW : p ∉ W) (hF : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ F W) :
+    ∀ q ∈ W, 1 - ε ≤ Real.sqrt (g.inner q (gradFun g F q) (gradFun g F q)) ∧
+      Real.sqrt (g.inner q (gradFun g F q) (gradFun g F q)) ≤ 1 + ε := fun q hq =>
+  one_sub_le_norm_gradFun_and_le_one_add g hEnorm p hε hlip (fun h => hpW (h ▸ hq))
+    ((hF.contMDiffAt (hW.mem_nhds hq)).mdifferentiableAt (by simp))
+
 end DifferentialGeometry.Geometry.Riemannian

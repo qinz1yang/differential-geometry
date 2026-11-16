@@ -20,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M]
 
-private theorem rpowBarrier_hasDerivAt {Tst p K s : ℝ} (hs : s < Tst) :
+theorem rpowBarrier_hasDerivAt {Tst p K s : ℝ} (hs : s < Tst) :
     HasDerivAt (fun r : ℝ => K * (Tst - r) ^ p)
       ((-p) / (Tst - s) * (K * (Tst - s) ^ p)) s := by
   have hpos : 0 < Tst - s := sub_pos.mpr hs

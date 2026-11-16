@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterRowThresholds
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorOrientation
+public import DifferentialGeometry.Geometry.Boundary.InteriorCompletion
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Rim
 
 @[expose] public section

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.RadialEuclideanPacking
 public import DifferentialGeometry.Topology.MetricSpace.CeilCoveringBound
 public import DifferentialGeometry.Topology.MetricSpace.FiniteNets
 public import DifferentialGeometry.Topology.MetricSpace.PolynomialCovering
-public import DifferentialGeometry.Geometry.Collapse.LocalVolumeCubes
+public import DifferentialGeometry.Geometry.Comparison.RankThreeComparison
 public import DifferentialGeometry.Geometry.Comparison.HausdorffDimension
 public import DifferentialGeometry.Geometry.Comparison.LocalVolumePackets
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianSequenceVolume
