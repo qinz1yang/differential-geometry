@@ -4,6 +4,7 @@ public import Mathlib.Topology.MetricSpace.Bounded
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExteriorRegion
 public import DifferentialGeometry.Topology.Manifold.FiniteCollarDefiningFunction
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Convexity
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -652,21 +653,7 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
   {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
-theorem PersistentHyperbolicCores.isOpenEmbedding_domainMap
-    (C : PersistentHyperbolicCores F K) (i : Fin C.count)
-    (t : ℝ) (ht : C.start ≤ t) :
-    _root_.Topology.IsOpenEmbedding (fun x : C.domain i t => C.map i t ht x) := by
-  have he := C.embedding i t ht
-  exact DifferentialGeometry.Topology.Manifold.isOpenEmbedding_of_injective_immersion
-    (fun x : C.domain i t => C.map i t ht x) he.contMDiff he.isEmbedding.injective
-    (fun x => he.isImmersion.mfderiv_injective (by simp) x) rfl
-
 variable {C : PersistentHyperbolicCores F K}
-
-theorem PersistentCuspExterior.truncation_range_subset_domain
-    (E : PersistentCuspExterior C) (i : Fin C.count) (t : ℝ) (ht : E.start ≤ t) :
-    range (E.truncation i).inclusion ⊆ C.domain i t :=
-  (E.in_ball i t ht).trans (C.advertised_ball i t (E.after_cores.trans ht))
 
 theorem PersistentCuspExterior.isOpen_coreInteriorImage
     (E : PersistentCuspExterior C) (i : Fin C.count) (t : ℝ) (ht : E.start ≤ t) :
@@ -674,7 +661,7 @@ theorem PersistentCuspExterior.isOpen_coreInteriorImage
       ((E.truncation i).inclusion '' ((E.truncation i).core.interior : Set _))) := by
   let S := (E.truncation i).inclusion '' ((E.truncation i).core.interior : Set _)
   have hS : S ⊆ C.domain i t :=
-    (image_subset_range _ _).trans (E.truncation_range_subset_domain i t ht)
+    (image_subset_range _ _).trans (E.truncation_range_subset_domain i ht)
   have hopen := (C.isOpenEmbedding_domainMap i t (E.after_cores.trans ht)).isOpenMap
     (Subtype.val ⁻¹' S) ((E.truncation i).interior_image.preimage continuous_subtype_val)
   have heq : (fun x : C.domain i t => C.map i t (E.after_cores.trans ht) x) ''
@@ -687,14 +674,6 @@ theorem PersistentCuspExterior.isOpen_coreInteriorImage
       exact ⟨⟨x, hS hx⟩, hx, rfl⟩
   rw [heq] at hopen
   exact hopen
-
-theorem PersistentCuspExterior.isClosed_region (E : PersistentCuspExterior C) (t : ℝ) :
-    IsClosed (E.region t) := by
-  by_cases ht : E.start ≤ t
-  · rw [PersistentCuspExterior.region, dite_eq_left ht]
-    exact (isOpen_iUnion (fun i => E.isOpen_coreInteriorImage i t ht)).isClosed_compl
-  · rw [PersistentCuspExterior.region, dite_eq_right ht]
-    exact isClosed_univ
 
 theorem PersistentCuspExterior.isCompact_region (E : PersistentCuspExterior C) (t : ℝ) :
     IsCompact (E.region t) :=

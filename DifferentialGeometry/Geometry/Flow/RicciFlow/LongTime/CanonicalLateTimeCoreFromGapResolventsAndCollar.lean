@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCurvatureRadiusGapFromCutoffRecordsWithWitnessCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNeighborhoodEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterTwoLevelTimeEstimates
@@ -548,7 +549,7 @@ theorem canonicalLateTimeCore_of_gap_resolvents_and_collar
     (C2f := 1200 * p6Bad.{u} Γ) (m := retainedTransitionMargin.{u} Γ) (kk := max 2 ⌈Γ.epsilon⁻¹⌉₊)
     Γf.Ctime T₀ (fun _ => (0 : ℝ)) (cb := p6Bad.{u} Γ) hcb hL1 hL2
     hOS.1 hT₀m monotone_const hCtt
-    (local_gap_estimate_at_eight_radius_with_refined_ceiling_mono_delta hler sJ8)
+    (local_gap_estimate_at_eight_radius_mono_delta hler sJ8)
     sF
     sF8
     (capWindow_witness_of_late_linked_records Γ hP5L₀)

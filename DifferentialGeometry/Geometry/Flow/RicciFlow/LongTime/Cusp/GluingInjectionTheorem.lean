@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.FundamentalGroup.GluingInjectionMain
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.VertexGroupInjective
 
 @[expose] public section
 
@@ -20,14 +21,6 @@ attribute [local instance] TorusPresentation.locallyPathConnectedSpace_carrier
 
 section Final
 variable {W : CompactCarrier.{u}} {G : TorusPresentation W}
-
-theorem seamLevelsInj_of_empty (h0 : G.SeamLevelsInj ∅) (K : Finset (Fin G.pairing.count)) :
-    G.SeamLevelsInj K := by
-  induction K using Finset.induction_on with
-  | empty => exact h0
-  | insert j K hj ih =>
-    exact fun k => ⟨TorusPresentation.injInto_insert hj ih _ (ih k).1,
-      TorusPresentation.injInto_insert hj ih _ (ih k).2⟩
 
 theorem cutOpen_empty_subset (K : Finset (Fin G.pairing.count)) :
     G.cutOpen ∅ ⊆ G.cutOpen K := fun _ hy =>
@@ -62,7 +55,7 @@ theorem injective_pieceComponent_of_seamLevelsInj (h0 : G.SeamLevelsInj ∅) (x 
       hD0.trans pathComponentIn_subset
     have h1 := injective_inner_inclusion hD0 (pathComponentIn_subset : pathComponentIn
       (G.cutOpen K) x ⊆ G.cutOpen K) ⟨x, mem_pathComponentIn_self hx⟩ (ih hD0K)
-    have h2 := step hj (seamLevelsInj_of_empty h0 K) x hKx
+    have h2 := step hj (G.seamLevelsInj_of_empty h0 K) x hKx
     exact injective_inclusion_trans hD0 _ ⟨x, mem_pathComponentIn_self hx⟩ h1 h2
 
 theorem injective_subsetToAmbient_of_eq_univ {M : Type u} [TopologicalSpace M] {S S' : Set M}
@@ -88,32 +81,6 @@ theorem injective_pieceComponent (hext : G.externalCount = 0)
   have h := injective_pieceComponent_of_seamLevelsInj h0 (x : W.Carrier) x.2 Finset.univ
     (pathComponentIn_subset.trans (cutOpen_empty_subset Finset.univ))
   exact injective_subsetToAmbient_of_eq_univ _ G.cutOpen_univ _ h
-
-theorem injective_pieceInterior_inclusion (hext : G.externalCount = 0)
-    (hports : ∀ i, (G.pieceBoundaryTori i).incompressible) (x : G.cutOpen ∅) :
-    Function.Injective (FundamentalGroup.map (subsetToAmbient (G.cutOpen ∅)) x) := by
-  have hcomp := injective_pieceComponent hext hports x
-  have hcl : IsClopen (Subtype.val ⁻¹' pathComponentIn (G.cutOpen ∅) (x : W.Carrier) :
-      Set (G.cutOpen ∅)) := by
-    refine isClopen_preimage_of_cover (D := G.cutOpen ∅ \ pathComponentIn (G.cutOpen ∅) x)
-      ((G.isOpen_cutOpen ∅).pathComponentIn _)
-      (isOpen_diff_pathComponentIn (G.isOpen_cutOpen ∅) _) (fun y hy => ?_) ?_
-    · by_cases hm : y ∈ pathComponentIn (G.cutOpen ∅) (x : W.Carrier)
-      · exact Or.inl hm
-      · exact Or.inr ⟨hy, hm⟩
-    · rw [Set.disjoint_left]
-      exact fun y hy hy' => hy'.2 hy
-  set x' : pathComponentIn (G.cutOpen ∅) (x : W.Carrier) := ⟨x, mem_pathComponentIn_self x.2⟩
-  have hsurj : Function.Surjective (FundamentalGroup.map
-      (inclusionMap (pathComponentIn_subset : pathComponentIn (G.cutOpen ∅) (x : W.Carrier) ⊆
-        G.cutOpen ∅)) x') := by
-    refine surjective_fundamentalGroup_map_of_clopen _
-      (clopenRetraction _ _ hcl x') (fun z => Subtype.ext
-        (clopenRetraction_apply_of_mem _ _ hcl x' _ z.2)) _ hcl
-      (fun y hy => Subtype.ext (clopenRetraction_apply_of_mem _ _ hcl x' _ hy)) x' x'.2
-  have := injective_fundamentalGroup_map_of_comp _ (subsetToAmbient (G.cutOpen ∅)) x' hsurj
-    hcomp
-  exact this
 
 end Final
 

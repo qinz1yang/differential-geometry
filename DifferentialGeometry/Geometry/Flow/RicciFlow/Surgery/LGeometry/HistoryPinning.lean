@@ -24,11 +24,6 @@ theorem stageMetric_eq_closedPrefixAt {H : ObservedHistory.{u}} (t : Icc (0 : �
   funext τ
   exact (H.closedPrefixAt_metric t h τ).symm
 
-theorem stageMetric_castSucc_eq_flow {H : ObservedHistory.{u}} (i : Fin H.eventCount) :
-    H.stageMetric i.castSucc = (H.event i).incoming.flow.base.metric := by
-  funext t
-  simp only [ObservedHistory.stageMetric, Fin.lastCases_castSucc]
-
 def IsTowerAdmissiblePath {H : ObservedHistory.{u}} (p : (H.stage 0).Carrier) (τ : ℝ)
     (γ : ℝ → (H.stage 0).Carrier) : Prop :=
   ContinuousOn γ (Icc (0 : ℝ) τ) ∧ γ 0 = p

@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.Surgery
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeLateHist
 public import DifferentialGeometry.Geometry.Metric.QuadraticComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LiftBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStageMetric
 
 @[expose] public section
 
@@ -359,7 +360,7 @@ theorem window_quad_left_close (T : ObservationTower P g) (N : ℕ)
     have e : (T.history N).stageMetric i.succ τ₀ = (T.history N).initialMetric i.succ := by
       have := ObservedHistory.stageMetric_initial (T.history N) i.succ
       rwa [hBi] at this
-    rw [e, DifferentialGeometry.RicciFlow.LongTime.stageMetric_castSucc]
+    rw [e, ObservedHistory.stageMetric_castSucc]
     exact hdd t htmem x hx u
   · have hlt : (T.history N).time ((T.history N).activeStage ⟨τ₀, h0, h1⟩) < τ₀ :=
       lt_of_le_of_ne htime hB

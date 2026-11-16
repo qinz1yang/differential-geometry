@@ -93,7 +93,7 @@ theorem range_inclusion_subset_domain_both (E : PersistentCuspExterior cores)
     (i : Fin cores.count) {t₀ t : ℝ} (ht₀ : E.start ≤ t₀) (ht : E.start ≤ t) :
     range (E.truncation i).inclusion ⊆
       (cores.domain i t₀ : Set (cores.model i).Carrier) ∩ cores.domain i t :=
-  subset_inter (range_inclusion_subset_domain_of_start_le E i ht₀) (range_inclusion_subset_domain_of_start_le E i ht)
+  subset_inter (E.truncation_range_subset_domain i ht₀) (E.truncation_range_subset_domain i ht)
 
 theorem map_inclusion_mem_collarSet (E : PersistentCuspExterior cores) (i : Fin cores.count)
     {t₀ t : ℝ} (ht₀ : E.start ≤ t₀) (ht : E.start ≤ t) (c : (E.truncation i).core.Carrier) :
@@ -176,11 +176,11 @@ theorem mem_cuspUnion_iff {E : PersistentCuspExterior cores} {i : Fin cores.coun
     by_cases hji : j = i
     · subst hji
       have := injOn_map_domain j (E.after_cores.trans ht)
-        (range_inclusion_subset_domain_of_start_le E j ht ⟨c, rfl⟩) hx hy
+        (E.truncation_range_subset_domain j ht ⟨c, rfl⟩) hx hy
       exact this ▸ ⟨c, hc, rfl⟩
     · exfalso
       exact Set.disjoint_left.1 (cores.disjoint t (E.after_cores.trans ht) hji)
-        ⟨_, range_inclusion_subset_domain_of_start_le E j ht ⟨c, rfl⟩, rfl⟩ ⟨x, hx, hy.symm⟩
+        ⟨_, E.truncation_range_subset_domain j ht ⟨c, rfl⟩, rfl⟩ ⟨x, hx, hy.symm⟩
   · rintro ⟨c, hc, rfl⟩
     exact Set.mem_iUnion.2 ⟨i, _, ⟨c, hc, rfl⟩, rfl⟩
 
@@ -203,11 +203,11 @@ theorem collarTransport_cuspPart (E : PersistentCuspExterior cores) (i : Fin cor
   ext z
   constructor
   · rintro ⟨_, ⟨_, ⟨c, hc, rfl⟩, rfl⟩, rfl⟩
-    rw [collarTransport_map i _ _ (range_inclusion_subset_domain_of_start_le E i ht₀ ⟨c, rfl⟩)]
+    rw [collarTransport_map i _ _ (E.truncation_range_subset_domain i ht₀ ⟨c, rfl⟩)]
     exact ⟨_, ⟨c, hc, rfl⟩, rfl⟩
   · rintro ⟨_, ⟨c, hc, rfl⟩, rfl⟩
     refine ⟨_, ⟨_, ⟨c, hc, rfl⟩, rfl⟩, ?_⟩
-    rw [collarTransport_map i _ _ (range_inclusion_subset_domain_of_start_le E i ht₀ ⟨c, rfl⟩)]
+    rw [collarTransport_map i _ _ (E.truncation_range_subset_domain i ht₀ ⟨c, rfl⟩)]
 
 theorem collarTransport_frontierPart (E : PersistentCuspExterior cores)
     (i : Fin cores.count) {t₀ t : ℝ} (ht₀ : E.start ≤ t₀) (ht : E.start ≤ t) :
@@ -221,11 +221,11 @@ theorem collarTransport_frontierPart (E : PersistentCuspExterior cores)
   ext z
   constructor
   · rintro ⟨_, ⟨_, ⟨c, hc, rfl⟩, rfl⟩, rfl⟩
-    rw [collarTransport_map i _ _ (range_inclusion_subset_domain_of_start_le E i ht₀ ⟨c, rfl⟩)]
+    rw [collarTransport_map i _ _ (E.truncation_range_subset_domain i ht₀ ⟨c, rfl⟩)]
     exact ⟨_, ⟨c, hc, rfl⟩, rfl⟩
   · rintro ⟨_, ⟨c, hc, rfl⟩, rfl⟩
     refine ⟨_, ⟨_, ⟨c, hc, rfl⟩, rfl⟩, ?_⟩
-    rw [collarTransport_map i _ _ (range_inclusion_subset_domain_of_start_le E i ht₀ ⟨c, rfl⟩)]
+    rw [collarTransport_map i _ _ (E.truncation_range_subset_domain i ht₀ ⟨c, rfl⟩)]
 
 theorem collarTransport_transported (M : PrescribedCuspMeridian cores) {t₀ t : ℝ}
     (ht₀ : M.exterior.start ≤ t₀) (ht : M.exterior.start ≤ t) (x : loopCircle) :
@@ -234,7 +234,7 @@ theorem collarTransport_transported (M : PrescribedCuspMeridian cores) {t₀ t :
   have hmem : (M.exterior.truncation M.model).cuspMap M.port (M.loop x, halfZero) ∈
       (cores.domain M.model t₀ : Set (cores.model M.model).Carrier) := by
     rw [(M.exterior.truncation M.model).cusp_zero]
-    exact range_inclusion_subset_domain_of_start_le M.exterior M.model ht₀ ⟨_, rfl⟩
+    exact M.exterior.truncation_range_subset_domain M.model ht₀ ⟨_, rfl⟩
   rw [M.prescribed t₀ ht₀ x, M.prescribed t ht x, collarTransport_map _ _ _ hmem]
 
 theorem collarTransport_range_transported (M : PrescribedCuspMeridian cores) {t₀ t : ℝ}

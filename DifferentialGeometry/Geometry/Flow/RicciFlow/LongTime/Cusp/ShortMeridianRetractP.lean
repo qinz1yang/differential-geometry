@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicDeepMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortMeridianRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortMeridianRetractH
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExteriorRegion
 
 @[expose] public section
 
@@ -26,7 +27,7 @@ theorem intImg_deepen {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTrunc
 theorem deepSet_subset_domain (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2 ≤ b) {t : ℝ}
     (ht : (deepExteriorOf E hb).start ≤ t) (i : Fin cores.count) :
     deepSet (E.truncation i) b ⊆ (cores.domain i t : Set (cores.model i).Carrier) :=
-  fun p hp => range_inclusion_subset_domain (deepExteriorOf E hb) ht i ⟨⟨p, hp⟩, rfl⟩
+  fun p hp => (deepExteriorOf E hb).truncation_range_subset_domain i ht ⟨⟨p, hp⟩, rfl⟩
 
 theorem start_le_of_deep (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2 ≤ b) {t : ℝ}
     (ht : (deepExteriorOf E hb).start ≤ t) : E.start ≤ t :=
@@ -185,7 +186,7 @@ theorem continuousOn_retr (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2 �
     rw [← continuousWithinAt_inter (hMopen.mem_nhds hmem), region_inter_image E hb ht i]
     have hind : _root_.Topology.IsInducing
         (fun y : ↥(cores.domain i t) => cores.map i t hc y.1) :=
-      (isOpenEmbedding_map (cores := cores) i t hc).isEmbedding.isInducing
+      (cores.isOpenEmbedding_domainMap i t hc).isEmbedding.isInducing
     have hco : ContinuousOn (retr E b t hc)
         ((fun y : ↥(cores.domain i t) => cores.map i t hc y.1) ''
           {y | y.1 ∈ extSet (E.truncation i)}) := by

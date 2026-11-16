@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCurvatureRadiusGapFromCutoffRecordsWithWitnessCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNeighborhoodEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterTwoLevelTimeEstimates
@@ -476,7 +477,7 @@ theorem canonical_late_time_core_of_slot_residuals (P : OrientedThreeStage.{u}) 
     (C2f := 1200 * p6Bad.{u} Γ) (m := retainedTransitionMargin.{u} Γ) (kk := max 2 ⌈Γ.epsilon⁻¹⌉₊)
     Γf.Ctime T₀ (fun _ => (0 : ℝ)) (cb := p6Bad.{u} Γ) hcb hL1 hL2
     hOS.1 hT₀m monotone_const hCtt
-    (local_gap_estimate_at_eight_radius_with_refined_ceiling_mono_delta hler sJ8)
+    (local_gap_estimate_at_eight_radius_mono_delta hler sJ8)
     (canonicalNeighborhoodContract_of_cutoff_records hanti hδ₀ records hnom hTD hCtt ha₀ hHI
     (fun n => (le_max_right _ _).trans (hbF n))
     (kappa_noncollapsing_at_four_radius_of_depth_extension (T₀ := T₀) (Qt := fun _ => (0 : ℝ)) (a₀ := a₀) hanti hfresh hC2pos

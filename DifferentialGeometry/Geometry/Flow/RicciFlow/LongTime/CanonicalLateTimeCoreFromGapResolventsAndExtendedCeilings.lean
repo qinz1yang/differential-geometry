@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledLocallyCanonicalFromRecentCutoff
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterTwoLevelTimeEstimatesExtended
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExtendedCapWindowWitness
@@ -574,7 +575,7 @@ theorem canonicalLateTimeCore_of_gap_resolvents_and_extended_ceilings
     (C2f := 1200 * badSpatialWitnessCeiling.{u} Γ) (m := badTransitionMargin.{u} Γ) (kk := max 2 ⌈Γ.epsilon⁻¹⌉₊)
     Γf.Ctime T₀ (fun _ => (0 : ℝ)) (cb := badSpatialWitnessCeiling.{u} Γ) hcb hL1 hL2
     hOS.1 hT₀m monotone_const hCtt
-    (local_gap_estimate_at_eight_radius_with_spatial_witness_ceiling_mono_delta hler sJ8)
+    (local_gap_estimate_at_eight_radius_mono_delta hler sJ8)
     sF
     sF8
     (extended_capWindow_witness_of_late_linked_records Γ hP5L₀)

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeLate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStageMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
 
 @[expose] public section
@@ -14,11 +15,6 @@ universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
-
-theorem stageMetric_castSucc (H : ObservedHistory.{u}) (i : Fin H.eventCount) :
-    H.stageMetric i.castSucc = (H.event i).incoming.flow.base.metric := by
-  unfold ObservedHistory.stageMetric
-  rw [Fin.lastCases_castSucc]
 
 theorem history_late_chain (H : ObservedHistory.{u}) {c : ℝ} (hc : 0 < c)
     (hlt : H.time (Fin.last H.eventCount) < H.horizon)
@@ -59,7 +55,7 @@ theorem history_late_chain (H : ObservedHistory.{u}) {c : ℝ} (hc : 0 < c)
       subst hi
       have hnx := hnext i rfl
       have h := event_step_gen (H.event i) hc T0 hk0 hnx (H.time_nonneg _) (hRev i) (hB i hnx)
-      rw [H.event_output i, stageMetric_castSucc] at *
+      rw [H.event_output i, ObservedHistory.stageMetric_castSucc] at *
       exact h
     let Vb : ℝ := (riemannianVolumeMeasure ThreeModel (H.stage k0).Carrier (H.stageMetric k0 T0) univ).toReal /
         (T0 + c) ^ (3 / 2 : ℝ)

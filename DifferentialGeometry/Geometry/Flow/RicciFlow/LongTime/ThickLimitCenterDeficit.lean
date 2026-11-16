@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeLateMain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStageMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckBandEstimates
 
 @[expose] public section
@@ -256,7 +257,7 @@ theorem history_chain_deficit (H : ObservedHistory.{u}) {c d : ℝ} (hc : 0 < c)
       have hnx := hnext i rfl
       have h := event_step_deficit (H.event i) hc (H.time_nonneg _) T0 hk0 hnx
         (fun t ht => hdefEv i t ⟨lt_of_le_of_lt hk0 ht.1, ht.2⟩ ht.1) (hB i hnx)
-      rw [H.event_output i, stageMetric_castSucc] at *
+      rw [H.event_output i, ObservedHistory.stageMetric_castSucc] at *
       exact h
     let Vb : ℝ := phiDeficit (riemannianVolumeMeasure ThreeModel (H.stage k0).Carrier
         (H.stageMetric k0 T0) univ).toReal c d T0
@@ -413,7 +414,7 @@ theorem slice_step_deficit {F : DifferentialGeometry.RicciFlow.Surgery.RawSurger
     change d ≤ metricDeficit (H.stageMetric (H.activeStage ⟨t, ht0.le, htB⟩) t) c t at h1
     have h2 : d ≤ metricDeficit (H.stageMetric i.castSucc t) c t :=
       h1.trans_eq (congrArg (fun j => metricDeficit (H.stageMetric j t) c t) hact)
-    rw [stageMetric_castSucc] at h2
+    rw [ObservedHistory.stageMetric_castSucc] at h2
     exact h2
   have hdefFin : ∀ t ∈ Ioo (H.time (Fin.last H.eventCount)) H.horizon, s1.time < t →
       d ≤ metricDeficit ((H.finalSlab hlt).flow.base.metric t) c t := by

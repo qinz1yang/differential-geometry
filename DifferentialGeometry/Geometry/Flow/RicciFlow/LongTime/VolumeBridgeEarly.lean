@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeLateHist
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStageMetric
 
 @[expose] public section
 
@@ -90,7 +91,7 @@ theorem history_slice_bound (H : ObservedHistory.{u}) {c : ℝ} (hc : 0 < c)
     exact h.trans (mul_le_mul_of_nonneg_right (hsum _) hK)
   · intro i hj hnext
     have hti := hnext i rfl
-    rw [stageMetric_castSucc]
+    rw [ObservedHistory.stageMetric_castSucc]
     have ha := H.time_nonneg i.castSucc
     have hanti := flowVolume_normalized_antitone (H.event i).incoming.flow (H.event i).incoming.equation
       (c := c) (convex_Ico _ _) (by

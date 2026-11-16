@@ -96,7 +96,7 @@ theorem window_data_of_no_event (cores : PersistentHyperbolicCores F K)
   have hSc : ∀ i, IsCompact (range (E.truncation i).inclusion) := fun i =>
     isCompact_range (E.truncation i).inclusion.continuous
   have hdom : ∀ i, range (E.truncation i).inclusion ⊆ cores.domain i t₀ := fun i =>
-    range_inclusion_subset_domain_of_start_le E i ht₀.le
+    E.truncation_range_subset_domain i ht₀.le
   obtain ⟨N, Fs, Ls, hFL, J, U, z, hJh, hst, hτJ, hJo, -, hJstart, hUo, hSU, hUd, hz, hemb, hag,
       -⟩ :=
     exists_static_identification cores hcs (fun i => range (E.truncation i).inclusion) hSc hdom

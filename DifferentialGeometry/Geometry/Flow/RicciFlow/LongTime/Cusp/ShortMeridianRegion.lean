@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExteriorRegion
 
 @[expose] public section
 
@@ -19,17 +20,9 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.R
 def intImg {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H) : Set H.Carrier :=
   T.inclusion '' (T.core.interior : Set T.core.Carrier)
 
-theorem isOpenEmbedding_map (i : Fin cores.count) (t : ℝ) (hc : cores.start ≤ t) :
-    _root_.Topology.IsOpenEmbedding (fun x : ↥(cores.domain i t) => cores.map i t hc x) := by
-  have hf := cores.embedding i t hc
-  exact DifferentialGeometry.Topology.Manifold.isOpenEmbedding_of_injective_immersion _
-    hf.contMDiff hf.isEmbedding.injective
-    (fun z => DifferentialGeometry.Topology.Manifold.injective_mfderiv_of_isImmersionAt
-      (𝓡 3) (𝓡 3) _ z (hf.isImmersion.isImmersionAt z)) rfl
-
 theorem isOpen_image_domain (i : Fin cores.count) (t : ℝ) (hc : cores.start ≤ t) :
     IsOpen (cores.map i t hc '' (cores.domain i t : Set (cores.model i).Carrier)) := by
-  have := (isOpenEmbedding_map (cores := cores) i t hc).isOpen_range
+  have := (cores.isOpenEmbedding_domainMap i t hc).isOpen_range
   rw [image_eq_range (cores.map i t hc) (cores.domain i t : Set (cores.model i).Carrier)]
   exact this
 
@@ -43,16 +36,11 @@ theorem region_eq (E : PersistentCuspExterior cores) {t : ℝ} (ht : E.start ≤
   rw [dite_eq_left ht]
   rfl
 
-theorem range_inclusion_subset_domain (E : PersistentCuspExterior cores) {t : ℝ}
-    (ht : E.start ≤ t) (i : Fin cores.count) :
-    range (E.truncation i).inclusion ⊆ (cores.domain i t : Set (cores.model i).Carrier) :=
-  fun _ hp => cores.advertised_ball i t (E.after_cores.trans ht) (E.in_ball i t ht hp)
-
 theorem intImg_subset_domain (E : PersistentCuspExterior cores) {t : ℝ}
     (ht : E.start ≤ t) (i : Fin cores.count) :
     intImg (E.truncation i) ⊆ (cores.domain i t : Set (cores.model i).Carrier) := by
   rintro _ ⟨c, -, rfl⟩
-  exact range_inclusion_subset_domain E ht i ⟨c, rfl⟩
+  exact E.truncation_range_subset_domain i ht ⟨c, rfl⟩
 
 theorem mem_region_image_iff (E : PersistentCuspExterior cores) {t : ℝ} (ht : E.start ≤ t)
     (i : Fin cores.count) {x : (cores.model i).Carrier}

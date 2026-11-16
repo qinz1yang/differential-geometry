@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCurvatureRadiusGapFromRecentCutoff
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterTwoLevelTimeEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StandardCapWindowWitness
@@ -597,7 +598,7 @@ theorem canonicalLateTimeCore_of_conjugate_joint_gap_resolvents_collar
     (C2f := c2fHi) (m := retainedTransitionMargin.{u} Γ) (kk := kkHi)
     Γf.Ctime T₀ (fun _ => (0 : ℝ)) (cb := p6Bad.{u} Γ) hcb hL1 hL2
     hOS.1 hT₀m monotone_const hCtt
-    (local_gap_estimate_at_eight_radius_with_refined_ceiling_mono_delta (P := P) (g := g) (F := F) (q := q)
+    (local_gap_estimate_at_eight_radius_mono_delta (P := P) (g := g) (F := F) (q := q)
       (η₁ := p6FineEta Γ.epsilon)
       (C1₁ := p6Coarse.{u} (p6FineEta Γ.epsilon))
       (C2₁ := p6Coarse.{u} (p6FineEta Γ.epsilon))

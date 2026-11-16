@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExteriorRegion
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.LoopCollarFamilyBicollar
 
 @[expose] public section
@@ -28,11 +29,6 @@ theorem region_eq_familyRegion (E : PersistentCuspExterior cores) (t : ℝ)
   unfold PersistentCuspExterior.region familyRegion
   rw [dite_eq_left ht]
 
-theorem range_truncation_inclusion_subset_domain (E : PersistentCuspExterior cores) (t : ℝ)
-    (ht : E.start ≤ t) (i : Fin cores.count) :
-    range (E.truncation i).inclusion ⊆ (cores.domain i t : Set (cores.model i).Carrier) :=
-  (E.in_ball i t ht).trans (cores.advertised_ball i t (E.after_cores.trans ht))
-
 theorem exists_bicollar_of_exterior (E : PersistentCuspExterior cores) (t : ℝ)
     (ht : E.start ≤ t) [Nonempty (TorusIdx E.truncation)] :
     ∃ σ : OpenPartialHomeomorph ((TorusIdx E.truncation × Torus) × ℝ)
@@ -56,6 +52,6 @@ theorem exists_bicollar_of_exterior (E : PersistentCuspExterior cores) (t : ℝ)
           (fun x : cores.domain i t => cores.map i t hT x) ⟨y, hy⟩ from h)
       exact congrArg Subtype.val this)
     (fun i i' hii => cores.disjoint t hT hii)
-    (fun i => range_truncation_inclusion_subset_domain E t ht i)
+    (fun i => E.truncation_range_subset_domain i ht)
 
 end DifferentialGeometry.RicciFlow.LongTime
