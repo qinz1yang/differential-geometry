@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.LocalVolumeCube
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianCubeVolume
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import DifferentialGeometry.Geometry.Comparison.RadialEuclideanPacking
 public import DifferentialGeometry.Topology.MetricSpace.CeilCoveringBound
@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.MetricSpace.PolynomialCovering
 public import DifferentialGeometry.Geometry.Collapse.LocalVolumeCubes
 public import DifferentialGeometry.Geometry.Comparison.HausdorffDimension
 public import DifferentialGeometry.Geometry.Comparison.LocalVolumePackets
-public import DifferentialGeometry.Geometry.Collapse.LocalVolumeSequence
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianSequenceVolume
 
 @[expose] public section
 

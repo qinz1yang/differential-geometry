@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.ComparisonImageContainment
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianImageContainment
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartCoefficientTransfer
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartPullbackSequence
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic

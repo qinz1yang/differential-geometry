@@ -54,6 +54,9 @@ namespace SmallManifoldModel
 
 variable (S : SmallManifoldModel (I := I) M)
 
+instance instCompactSpaceCarrier [CompactSpace M] : CompactSpace S.Carrier :=
+  S.diffeo.toHomeomorph.symm.compactSpace
+
 def metric (g : SmoothRiemannianMetric I M) : SmoothRiemannianMetric I S.Carrier :=
   Diffeomorph.pullbackMetricCross g S.diffeo
 

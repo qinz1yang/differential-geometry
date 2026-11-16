@@ -32,7 +32,7 @@ open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.MetricGeometry
 
 section Metric
 
@@ -92,7 +92,7 @@ theorem Icc_subset_image_ball_of_rankOne (g : SmoothRiemannianMetric I M)
     intro c' hc'
     set y : WithLp 2 (ℝ × Y) := WithLp.toLp 2 (c', y₀) with hy
     have hyq : dist y (WithLp.toLp 2 ((0 : ℝ), y₀)) < β⁻¹ - β := by
-      have h := dist_withLp_le_sqrt (u := y) (v := WithLp.toLp 2 ((0 : ℝ), y₀)) (c := c) (D := 0)
+      have h := DifferentialGeometry.Geometry.dist_withLp_le_sqrt (u := y) (v := WithLp.toLp 2 ((0 : ℝ), y₀)) (c := c) (D := 0)
         (by simp [hy, hc']) (by simp [hy])
       rw [zero_pow two_ne_zero, add_zero, Real.sqrt_sq hc] at h
       linarith
@@ -100,7 +100,7 @@ theorem Icc_subset_image_ball_of_rankOne (g : SmoothRiemannianMetric I M)
     have hrad := (abs_le.mp (α.radial_error x hxβ)).1
     have h1 := dist_triangle (α.toFun x) y (WithLp.toLp 2 ((0 : ℝ), y₀))
     have h2 : dist y (WithLp.toLp 2 ((0 : ℝ), y₀)) ≤ c := by
-      have h := dist_withLp_le_sqrt (u := y) (v := WithLp.toLp 2 ((0 : ℝ), y₀)) (c := c) (D := 0)
+      have h := DifferentialGeometry.Geometry.dist_withLp_le_sqrt (u := y) (v := WithLp.toLp 2 ((0 : ℝ), y₀)) (c := c) (D := 0)
         (by simp [hy, hc']) (by simp [hy])
       rwa [zero_pow two_ne_zero, add_zero, Real.sqrt_sq hc] at h
     have hfst := DifferentialGeometry.Geometry.abs_fst_sub_le_dist_withLp (α.toFun x) y
@@ -123,4 +123,4 @@ theorem Icc_subset_image_ball_of_rankOne (g : SmoothRiemannianMetric I M)
     have := (abs_lt.mp hxpc).1
     linarith
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.MetricGeometry

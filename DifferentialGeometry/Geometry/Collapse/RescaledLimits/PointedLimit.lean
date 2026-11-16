@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
-public import DifferentialGeometry.Geometry.Collapse.RiemannianConeScale
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianConeScale
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianExtraction
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution

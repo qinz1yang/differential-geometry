@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.RiemannianConeAtInfinityDimension
-public import DifferentialGeometry.Geometry.Collapse.RiemannianConeScale
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianConeScale
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Analysis.Calculus.ImplicitContDiff

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
 public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeScaledSmoothing
-public import DifferentialGeometry.Geometry.Collapse.RankTwoCoordinateKernel
+public import DifferentialGeometry.Geometry.Metric.Approximation.RankTwoCoordinateKernel
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.RankTwoProductAnchors
 
 @[expose] public section

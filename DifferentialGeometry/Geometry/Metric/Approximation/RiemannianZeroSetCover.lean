@@ -11,7 +11,7 @@ open Bundle Set
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Riemannian
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -64,4 +64,4 @@ theorem exists_zero_set_small_core_cover_riemannianBallOf [T3Space M] [Connected
       ((∀ i ∈ J, ∀ z ∈ Z, ¬ (r i / 10 ≤ dist i z ∧ dist i z ≤ 10 * r i)) →
         Z ⊆ ⋃ i ∈ J, Metric.ball i (r i / 10)) from
       ⟨I, hfin, hmaxI, hdisj, hlocal', hcover, hann⟩)
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Metric

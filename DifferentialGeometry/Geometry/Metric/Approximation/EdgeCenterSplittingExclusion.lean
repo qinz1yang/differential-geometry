@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.RankStrata
+public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
 public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeHalfPlaneModel
 public import DifferentialGeometry.Geometry.Metric.HalfPlanePacking
 

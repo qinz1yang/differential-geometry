@@ -48,7 +48,7 @@ open DifferentialGeometry DifferentialGeometry.Manifold Set
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Manifold
 
 universe u
 
@@ -216,17 +216,4 @@ theorem smallModel_backCone_apply {q : N} {δ : ℝ}
 
 end MetricFields
 
-end DifferentialGeometry.Geometry.Collapse
-
-namespace SmallModel
-
-universe u
-
-variable {M : Type u} [MetricSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
-  [IsManifold (𝓡 3) ∞ M]
-
-instance instCompactSpaceCarrier [CompactSpace M]
-    (S : SmallManifoldModel (I := 𝓡 3) M) : CompactSpace S.Carrier :=
-  S.diffeo.toHomeomorph.symm.compactSpace
-
-end SmallModel
+end DifferentialGeometry.Manifold

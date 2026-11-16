@@ -1,8 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.AnnularAdaptedCoordinates
-public import DifferentialGeometry.Geometry.Collapse.RiemannianConeScale
-public import DifferentialGeometry.Geometry.Collapse.ZeroStratumRiemannian
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianConeScale
+public import DifferentialGeometry.Geometry.Metric.Approximation.ZeroStratumRiemannian
 public import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialExport
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom

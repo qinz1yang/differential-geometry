@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.ComparisonImageContainment
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianImageContainment
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.BasepointInjectivity
 public import DifferentialGeometry.Geometry.Metric.Approximation.BufferedPartialDiffeomorph
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom

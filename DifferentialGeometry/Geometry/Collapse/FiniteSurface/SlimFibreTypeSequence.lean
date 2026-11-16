@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimCoordinateClauses
+public import DifferentialGeometry.Geometry.Metric.Approximation.SlabCoordinateClauses
 public import DifferentialGeometry.Geometry.Metric.Splitting.Distance
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreType
 public import DifferentialGeometry.Geometry.Metric.Splitting.CompactCylinder

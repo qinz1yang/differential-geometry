@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Convergence
 public import DifferentialGeometry.Geometry.Collapse.CircleFiberBundleFamily
 public import DifferentialGeometry.Geometry.Collapse.CircleFiberBundleSupport
-public import DifferentialGeometry.Geometry.Collapse.RankStrata
+public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScaleSmooth
 
 @[expose] public section

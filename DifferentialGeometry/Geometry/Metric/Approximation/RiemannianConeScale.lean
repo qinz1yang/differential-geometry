@@ -13,7 +13,7 @@ open Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.MetricGeometry
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.MetricGeometry
 
 universe u w z
 
@@ -88,4 +88,4 @@ theorem exists_riemannian_point_cone_of_compactSpace {M : Type*} [m : MetricSpac
   exact ⟨R₀, fun R hR hRR => ⟨riemannianEDistOf_scaleMetric_inv_sq_eq_rescale g hmetric hR,
     hR₀ R hR hRR⟩⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.MetricGeometry

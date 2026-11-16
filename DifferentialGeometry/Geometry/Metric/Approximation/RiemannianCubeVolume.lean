@@ -12,7 +12,7 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Metric
 
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Riemannian
 
@@ -65,4 +65,4 @@ theorem volume_lower_of_subtype_image_cube
     g hEnorm hdim U] at h
   exact h
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Metric

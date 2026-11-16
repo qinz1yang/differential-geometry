@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.ComparisonImageContainment
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimCoordinateClauses
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianImageContainment
+public import DifferentialGeometry.Geometry.Metric.Approximation.SlabCoordinateClauses
 
 @[expose] public section
 

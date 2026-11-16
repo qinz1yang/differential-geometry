@@ -10,7 +10,7 @@ set_option autoImplicit false
 open Set Metric DifferentialGeometry.MetricGeometry
 open scoped RealInnerProductSpace
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.MetricGeometry
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
@@ -91,4 +91,4 @@ theorem rankTwo_norm_of_almostOrthonormal {V : Type*} [NormedAddCommGroup V] [In
     exact abs_le_of_sq_le_sq' hb hr |>.2 |> fun h => (le_abs_self _).trans
       (by rw [abs_of_nonneg (norm_nonneg _)]; exact h)
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.MetricGeometry

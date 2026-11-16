@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.LocalVolumeSequence
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianSequenceVolume
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.PointedLimit
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution

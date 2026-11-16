@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.QuotientDifferen
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdge
 public import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimCoordinateClauses
+public import DifferentialGeometry.Geometry.Metric.Approximation.SlabCoordinateClauses
 public import DifferentialGeometry.Geometry.Collapse.StrongEdgeDiskCover
 public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 

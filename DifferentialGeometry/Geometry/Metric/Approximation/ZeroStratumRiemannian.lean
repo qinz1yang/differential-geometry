@@ -39,7 +39,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.MetricGeometry
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.MetricGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -253,7 +253,7 @@ theorem exists_annular_exact_scale_strainer_riemannian {σ : ℝ} (hσ : 0 < σ)
       have h1 : dist y q < σ⁻¹ / lam := hy'
       change dist y p < 400
       linarith [dist_triangle y q p, dist_comm q p]
-    have h := Curvature.sectionalBoundedBelowAt_scaleMetric
+    have h := DifferentialGeometry.Geometry.Curvature.sectionalBoundedBelowAt_scaleMetric
       ((hsec y hyp).mono (show -(σ * lam ^ 2) ≤ -((1 / 60) ^ 2) by nlinarith))
       (lam ^ 2) (pow_pos hlam 2)
     rwa [show -(σ * lam ^ 2) / lam ^ 2 = -σ by field_simp] at h
@@ -264,4 +264,4 @@ theorem exists_annular_exact_scale_strainer_riemannian {σ : ℝ} (hσ : 0 < σ)
     rw [← inducedMetricSpace_ball g] at hy ⊢
     exact _root_.Metric.ball_subset_ball (by norm_num) hy
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.MetricGeometry

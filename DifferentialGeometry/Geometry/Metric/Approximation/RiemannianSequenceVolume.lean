@@ -15,7 +15,7 @@ open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Comparison.Toponogov DifferentialGeometry.MetricGeometry
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 
@@ -38,7 +38,7 @@ theorem eventually_volume_ball_two_lower_of_growing_sectional_bound
     (hρ : Tendsto ρ atTop atTop)
     (hsec : ∀ n, ∀ y ∈ ball (p n) (ρ n), SectionalBoundedBelowAt (g n) y (-κ n))
     (hconv : PointedGHConverges p x) (hdimlo : 2 < dimH (univ : Set X)) :
-    ∃ v : ℝ, 0 < v ∧ ∀ᶠ n in atTop, ENNReal.ofReal v ≤ ballVolume (g n) (p n) 2 := by
+    ∃ v : ℝ, 0 < v ∧ ∀ᶠ n in atTop, ENNReal.ofReal v ≤ DifferentialGeometry.Geometry.Collapse.ballVolume (g n) (p n) 2 := by
   have hcompκ : ∀ R : ℝ, 0 < R →
       ∀ᶠ n in atTop, fourPointComparison (κ n) (ball (p n) R) := by
     intro R _
@@ -90,7 +90,7 @@ theorem eventually_volume_ball_two_lower_of_growing_sectional_bound
   have hEnorm : IsMetricNorm (I := I) (g n) := isMetricNorm_of_riemannianBundle (g n)
   rw [normalizedHausdorffMeasure_three_apply_eq_riemannianVolumeMeasure_apply
     (g n) hEnorm hdim (ball (p n) 2)] at hn
-  simpa only [ballVolume, riemannianBallOf_eq_ball_of_isMetricNorm
+  simpa only [DifferentialGeometry.Geometry.Collapse.ballVolume, riemannianBallOf_eq_ball_of_isMetricNorm
     (g n) hEnorm (p n) 2] using hn
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.MetricGeometry

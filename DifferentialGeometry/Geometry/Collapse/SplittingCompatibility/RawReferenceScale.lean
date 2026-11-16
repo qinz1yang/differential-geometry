@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.RawScaleThreshold
+public import DifferentialGeometry.Geometry.Metric.Approximation.RawScaleThreshold
 public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
 
 @[expose] public section

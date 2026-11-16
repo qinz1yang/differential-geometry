@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCore
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreTransfer
+public import DifferentialGeometry.Geometry.Metric.Comparison.BufferedOutwardGradient
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ProperSublevel
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Frontier
 
@@ -176,7 +177,7 @@ theorem transverse_core_isotopy {N : Type*} [TopologicalSpace N] [ChartedSpace H
     hDb _ hρ
   intro q hq
   obtain ⟨x, hx, rfl⟩ := frontier_image_subset_image_frontier j hDNcpt (hDN10.trans hsrc) hq
-  obtain ⟨U', hU', hxU', hsm, hset, hpos⟩ := transverse_core_outward gN g j (hDN10.trans hsrc)
+  obtain ⟨U', hU', hxU', hsm, hset, hpos⟩ := DifferentialGeometry.Geometry.Metric.Comparison.transverse_core_outward gN g j (hDN10.trans hsrc)
     (hsrc (hDN10 (hDNc.frontier_subset hx))) hU (hfrU hx) hv hdefN (hηd x hx) hδ hδ1
     (hlowδ x hx) (hupδ x hx) hmpos (hmv x hx) (herror x hx) hbudget
   refine ⟨U', hU', hxU', _, hsm, hset, ?_⟩

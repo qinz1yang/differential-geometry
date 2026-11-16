@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithScaleComparison
-public import DifferentialGeometry.Geometry.Collapse.SmallFields
+public import DifferentialGeometry.Geometry.Metric.Approximation.SmallModelFields
 public import DifferentialGeometry.Geometry.Collapse.SmallRadial
 
 @[expose] public section
