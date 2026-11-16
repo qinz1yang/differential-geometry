@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicSubmanifold
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShapeTwo
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveOpenCore
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.StrictConvexBall
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.SimpleRing.Principal
@@ -46,23 +47,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 variable {r : ℕ∞}
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem proj_geodesicFlow_add_eq_expMap_of_complete
-    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
-    (hr : 2 ≤ r)
-    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
-    (p : TangentBundle I M) (t₀ s : ℝ) :
-    (g.geodesicFlow p (t₀ + s)).proj =
-      g.expMap (⟨(g.geodesicFlow p t₀).proj, (s • ((g.geodesicFlow p t₀).snd : E) : E)⟩ :
-        TangentBundle I M) := by
-  have hr1 : 1 ≤ r := one_le_two.trans hr
-  have hD : g.geodesicFlowDomain = univ :=
-    Bundle.ContMDiffRiemannianMetric.geodesicFlowDomain_eq_univ g hr hnorm
-  have h1 := g.expMap_smul_eq_proj_geodesicFlow hr1 (g.geodesicFlow p t₀).proj
-    (g.geodesicFlow p t₀).snd s (by rw [hD]; exact mem_univ _)
-  rw [g.geodesicFlow_add hr1 (by rw [hD]; exact mem_univ _) (by rw [hD]; exact mem_univ _)]
-  exact h1.symm
-
-omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_pos_injOn_proj_geodesicFlow
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -87,7 +71,7 @@ theorem exists_pos_injOn_proj_geodesicFlow
   have heq : ∀ t ∈ Ioo (t₀ - ρ) (t₀ + ρ), (g.geodesicFlow p t).proj = e ((t - t₀) • (V : E)) := by
     intro t ht
     rw [(hexp _ (hmemS t ht)).2]
-    have h := proj_geodesicFlow_add_eq_expMap_of_complete g hr hnorm p t₀ (t - t₀)
+    have h := proj_geodesicFlow_add_eq_expMap g hr hnorm p t₀ (t - t₀)
     rw [add_sub_cancel] at h
     exact h
   refine ⟨ρ, hρ, ?_⟩
@@ -223,7 +207,7 @@ theorem arc_geodesic_eq
       change g.inner z (s₂ • V) (s₂ • V) < ρ ^ 2
       rw [inner_smul_smul_self_finite, hV1, mul_one]; exact hs₂ρ
     have hwC : e (s₂ • (V : E)) ∈ C := by
-      have h := proj_geodesicFlow_add_eq_expMap_of_complete g hr hnorm p t₀ s₂
+      have h := proj_geodesicFlow_add_eq_expMap g hr hnorm p t₀ s₂
       have h' : g.expMap (⟨z, s₂ • V⟩ : TangentBundle I M) = (g.geodesicFlow p (t₀ + s₂)).proj :=
         h.symm
       rw [(hexp _ hwS).2, h', hC]

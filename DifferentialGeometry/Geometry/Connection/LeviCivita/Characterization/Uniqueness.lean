@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 
 @[expose] public section
 
@@ -125,8 +126,8 @@ theorem coordinateFrame_christoffel_formula_point_of_isLeviCivita
   have hcoord :
       basis.coord k A =
         ∑ l : CoordinateIdx (𝕜 := Real) E, gInv k l * g.inner x (basis l) A :=
-    coordinate_basis_coord_eq_sum_inv_metric_inner
-      (I := I) g basis gInv hinv k A
+    coord_eq_sum_inverseMetric_mul_inner
+      (I := I) g x basis gInv hinv k A
   have hinner :
       ∀ l : CoordinateIdx (𝕜 := Real) E,
         g.inner x (basis l) A =

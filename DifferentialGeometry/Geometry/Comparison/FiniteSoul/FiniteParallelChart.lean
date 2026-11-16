@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelDefs
 public import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
+public import DifferentialGeometry.Geometry.Manifold.MFDeriv.ExtChartAt
 
 @[expose] public section
 
@@ -141,15 +142,6 @@ theorem mfderiv_extChartAt_symm_apply_mfderiv {q x : M} (hx : x ∈ (chartAt H q
   rw [I.range_eq_univ, mfderivWithin_univ] at h
   exact congrArg (fun L : TangentSpace I x →L[ℝ] TangentSpace I x => L v) h
 
-omit [FiniteDimensional ℝ E] in
-theorem mfderiv_extChartAt_apply_mfderiv_symm {q : M} {y : E} (hy : y ∈ (extChartAt I q).target)
-    (w : E) :
-    (mfderiv I 𝓘(ℝ, E) (extChartAt I q) ((extChartAt I q).symm y)
-      (mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm y w) : E) = w := by
-  have h := mfderiv_extChartAt_comp_mfderivWithin_extChartAt_symm (I := I) (x := q) hy
-  rw [I.range_eq_univ, mfderivWithin_univ] at h
-  exact congrArg (fun L : E →L[ℝ] E => L w) h
-
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem isOpen_transition_source (q₁ q₂ : M) :
     IsOpen ((extChartAt I q₁).symm ≫ extChartAt I q₂).source := by
@@ -202,7 +194,7 @@ theorem fderiv_transition_apply {q₁ q₂ : M} {y : E}
   have hy' : extChartAt I q₁ ((extChartAt I q₁).symm y) = y := (extChartAt I q₁).right_inv hy.1
   rw [mfderiv_extChartAt_eq_fderiv_transition (I := I) h₁ h₂
     (mfderiv 𝓘(ℝ, E) I (extChartAt I q₁).symm y w),
-    mfderiv_extChartAt_apply_mfderiv_symm hy.1, hy']
+    DifferentialGeometry.Geometry.Manifold.mfderiv_extChartAt_apply_mfderiv_symm hy.1, hy']
 
 omit [FiniteDimensional ℝ E] in
 theorem isInvertible_fderiv_transition {q₁ q₂ : M} {y : E}
@@ -275,7 +267,7 @@ theorem isCoercive_chartCoeffFinite {n : ℕ∞ω}
   apply g.pos
   intro hzero
   apply hv
-  have h := mfderiv_extChartAt_apply_mfderiv_symm (I := I) hy v
+  have h := DifferentialGeometry.Geometry.Manifold.mfderiv_extChartAt_apply_mfderiv_symm (I := I) hy v
   rw [← h]
   exact (congrArg (mfderiv I 𝓘(ℝ, E) (extChartAt I q) ((extChartAt I q).symm y)) hzero).trans
     (map_zero _)

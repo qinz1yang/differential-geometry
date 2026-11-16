@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Basic
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Scalar
 public import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
 public import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
 
 @[expose] public section
@@ -107,43 +108,6 @@ theorem torsion_free_family_apply
     G.connectionAt t Y x (X x) - G.connectionAt t X x (Y x) =
       VectorField.mlieBracket I X Y x :=
   torsion_free_apply (I := I) (htf t) hX hY
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem coordinate_basis_coord_eq_sum_inv_metric_inner
-    {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (g : SmoothRiemannianMetric I M) {x : M}
-    (basis : Module.Basis Idx Real (TangentSpace I x))
-    (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
-    (a : Idx) (V : TangentSpace I x) :
-    basis.coord a V =
-      ∑ k : Idx, gInv a k * g.inner x (basis k) V := by
-  symm
-  calc
-    (∑ k : Idx, gInv a k * g.inner x (basis k) V)
-        = ∑ k : Idx, gInv a k *
-            g.inner x (basis k) (∑ j : Idx, basis.coord j V • basis j) := by
-          rw [show (∑ j : Idx, basis.coord j V • basis j) = V from basis.sum_repr V]
-    _ = ∑ k : Idx, ∑ j : Idx,
-          gInv a k * (basis.coord j V * g.inner x (basis k) (basis j)) := by
-          refine Finset.sum_congr rfl fun k _ => ?_
-          rw [map_sum]
-          rw [Finset.mul_sum]
-          refine Finset.sum_congr rfl fun j _ => ?_
-          rw [map_smul]
-          simp [smul_eq_mul]
-    _ = ∑ j : Idx, basis.coord j V *
-          (∑ k : Idx, gInv a k * g.inner x (basis k) (basis j)) := by
-          rw [Finset.sum_comm]
-          refine Finset.sum_congr rfl fun j _ => ?_
-          rw [Finset.mul_sum]
-          refine Finset.sum_congr rfl fun k _ => ?_
-          ring
-    _ = ∑ j : Idx, basis.coord j V * (if a = j then 1 else 0) := by
-          refine Finset.sum_congr rfl fun j _ => ?_
-          rw [(hinv a j).1]
-    _ = basis.coord a V := by
-      simp
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem koszulScalar_coordinateFrame_eq_metric_derivs_of_mem
@@ -331,8 +295,8 @@ theorem leviCivitaConnection_coordinate_christoffel_formula
   have hcoord :
       basis.coord k A =
         ∑ l : CoordinateIdx (𝕜 := Real) E, gInv k l * g.inner x0 (basis l) A :=
-    coordinate_basis_coord_eq_sum_inv_metric_inner
-      (I := I) g basis gInv hinv k A
+    coord_eq_sum_inverseMetric_mul_inner
+      (I := I) g x0 basis gInv hinv k A
   have hinner :
       ∀ l : CoordinateIdx (𝕜 := Real) E,
         g.inner x0 (basis l) A =

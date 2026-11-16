@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.CalabiSupport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Curvature.RicciBound
+public import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
 
 @[expose] public section
 
@@ -284,7 +285,7 @@ private theorem dist0_le_core
           (S.base.metric s) zero_le_one hgamma.contMDiffOn
       have hgamma_u : ContMDiffOn 𝓘(Real, Real) I 1 gamma
           (Set.Icc 0 u) := hgamma.contMDiffOn
-      have hedist := edistOf_le_arcLength
+      have hedist := riemannianEDistOf_le_arcLength
         (I := I) (S.base.metric s) hu.1 hgamma_u
       rw [show gamma 0 = B.center by
         exact intrinsicGeodesic_zero
@@ -346,7 +347,7 @@ private theorem dist0_le_core
   have hdist0 :
       riemannianEDistOf (I := I) (S.base.metric 0) B.center x ≤
         ENNReal.ofReal (L 0) := by
-    have hedist := edistOf_le_arcLength
+    have hedist := riemannianEDistOf_le_arcLength
       (I := I) (S.base.metric 0) zero_le_one hgamma.contMDiffOn
     rw [show gamma 0 = B.center by
       exact intrinsicGeodesic_zero
@@ -534,7 +535,7 @@ private theorem dist0_fwd_core
         rw [uIcc_of_le zero_le_one]
         exact Geodesic.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn
           (S.base.metric s) zero_le_one hgamma.contMDiffOn
-      have hedist := edistOf_le_arcLength
+      have hedist := riemannianEDistOf_le_arcLength
         (I := I) (S.base.metric s) hu.1 hgamma.contMDiffOn
       rw [show gamma 0 = B.center by
         exact intrinsicGeodesic_zero (I := I) g hEnorm B.center v] at hedist
@@ -593,7 +594,7 @@ private theorem dist0_fwd_core
     hf_anti (left_mem_Icc.mpr ht) (right_mem_Icc.mpr ht) ht
   have hdist_t : riemannianEDistOf (I := I) (S.base.metric t) B.center x ≤
       ENNReal.ofReal (L t) := by
-    have hedist := edistOf_le_arcLength
+    have hedist := riemannianEDistOf_le_arcLength
       (I := I) (S.base.metric t) zero_le_one hgamma.contMDiffOn
     rw [show gamma 0 = B.center by
       exact intrinsicGeodesic_zero (I := I) g hEnorm B.center v,

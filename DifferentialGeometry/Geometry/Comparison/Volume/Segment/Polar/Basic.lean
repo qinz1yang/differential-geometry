@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Integration.Measure.Lebesgue.RatioMonotonicity
 public import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
+public import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
 public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Gradient
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Ball
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.Measure
@@ -347,7 +348,7 @@ theorem segmentDom_not_conj
         rw [← (ENNReal.ofReal_toReal hfin)]
         congr 1
         exact hv.symm.trans hℓ_def.symm
-      have hd := DifferentialGeometry.edistOf_le_arcLength (I := I) g
+      have hd := DifferentialGeometry.riemannianEDistOf_le_arcLength (I := I) g
         (a := 0) (b := ℓ) hℓ_pos.le hη
       have hdist_le' : riemannianEDist I x (η ℓ) ≤
           ENNReal.ofReal (arcLength (I := I) g η 0 ℓ) := by

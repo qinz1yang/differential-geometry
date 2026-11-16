@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Laplacian.Radial
 public import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimizingSegment
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.IntrinsicLocal
 public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
+public import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
 import all DifferentialGeometry.Geometry.Exponential.Inverse.Radius
 
 @[expose] public section
@@ -1185,29 +1186,6 @@ omit [FiniteDimensional ℝ E]
   [I.Boundaryless]
   [T2Space M]
   [SigmaCompactSpace M] in
-theorem edistOf_le_arcLength
-    (g : SmoothRiemannianMetric I M) {γ : Real → M} {a b : Real}
-    (hab : a ≤ b)
-    (hγ : ContMDiffOn 𝓘(Real, Real) I 1 γ (Set.Icc a b)) :
-    riemannianEDistOf (I := I) g (γ a) (γ b) ≤
-      ENNReal.ofReal
-        (Geometry.Riemannian.Variation.arcLength (I := I) g γ a b) := by
-  let _ : RiemannianBundle (fun x : M => TangentSpace I x) :=
-    ⟨g.toRiemannianMetric⟩
-  change riemannianEDist I (γ a) (γ b) ≤ _
-  apply Geometry.Riemannian.Geodesic.riemannianEDist_le_arcLength
-    (I := I) g hab hγ
-  intro t ht
-  rw [← ofReal_norm, norm_eq_sqrt_real_inner]
-  congr 2
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-omit [FiniteDimensional ℝ E]
-  [NeZero (Module.finrank ℝ E)]
-  [I.Boundaryless]
-  [T2Space M]
-  [SigmaCompactSpace M] in
 theorem edistOf_le_two_arcs
     (g : SmoothRiemannianMetric I M)
     {γ δ : Real → M} {a b c d : Real}
@@ -1235,8 +1213,8 @@ theorem edistOf_le_two_arcs
         ENNReal.ofReal
           (Geometry.Riemannian.Variation.arcLength (I := I) g δ c d) :=
       add_le_add
-        (edistOf_le_arcLength (I := I) g hab hγ)
-        (edistOf_le_arcLength (I := I) g hcd hδ)
+        (riemannianEDistOf_le_arcLength (I := I) g hab hγ)
+        (riemannianEDistOf_le_arcLength (I := I) g hcd hδ)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

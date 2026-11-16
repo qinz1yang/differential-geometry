@@ -4,6 +4,7 @@ public import Mathlib.MeasureTheory.Measure.Restrict
 public import Mathlib.Topology.Compactness.Lindelof
 public import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
 public import DifferentialGeometry.Geometry.Metric.Coordinates.OpenChartTimeJets
+public import DifferentialGeometry.Geometry.Metric.Coordinates.OpenRestriction
 public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
 public import DifferentialGeometry.Geometry.Metric.Measure.ChartSource
 
@@ -88,7 +89,7 @@ private theorem openRestrictionVolume_chart_density
         DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
           (I := I) g (a : M) (x : M) := by
     ext i j
-    exact Geometry.Riemannian.Geodesic.chartGram_open g U a x
+    exact DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_restrictOpen g U a x
       ((openRestrictionVolume_chart_source U a x).mp hx) i j
   unfold chartDensity
   rw [hGram]

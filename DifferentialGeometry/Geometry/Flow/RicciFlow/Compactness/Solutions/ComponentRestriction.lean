@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.ConnectedComponent
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.Basic
 public import DifferentialGeometry.Geometry.Curvature.RicciRestriction
 public import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
+public import DifferentialGeometry.Geometry.Metric.Coordinates.OpenRestriction
 public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Ring.Defs
@@ -107,8 +108,8 @@ theorem compRestrict_smooth
     simpa only [trivializationAt_baseSet_eq_chartAt_source] using
       compBase_mem (I := I) p x₀ q.2 hq.2
   simpa only [Function.comp_apply, ρ, compRestrict] using
-    (chartGram_open (I := I) (g q.1) (connectedComponentOpen (I := I) p) x₀ q.2
-      hsource i j)
+    (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_restrictOpen (I := I) (g q.1)
+      (connectedComponentOpen (I := I) p) x₀ q.2 hsource i j)
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -142,8 +143,8 @@ theorem compRestrict_cont
     simpa only [trivializationAt_baseSet_eq_chartAt_source] using
       compBase_mem (I := I) p x₀ q.2 hq.2
   simpa only [Function.comp_apply, ρ, compRestrict] using
-    (chartGram_open (I := I) (g q.1) (connectedComponentOpen (I := I) p) x₀ q.2
-      hsource i j)
+    (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_restrictOpen (I := I) (g q.1)
+      (connectedComponentOpen (I := I) p) x₀ q.2 hsource i j)
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in

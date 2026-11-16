@@ -17,6 +17,7 @@ public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.
 public import DifferentialGeometry.Geometry.Connection.RicciIdentity.MixedComponents
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 
 @[expose] public section
 
@@ -1994,8 +1995,8 @@ theorem coord_eq_inner_id
     (a : Idx) (V : TangentSpace I x) :
     basis.coord a V = h.inner x (basis a) V := by
   have hcoord :=
-    DifferentialGeometry.Geometry.Connection.coordinate_basis_coord_eq_sum_inv_metric_inner
-      (I := I) h basis (Tensor0SBundle.identityInvMetric (Idx := Idx))
+    Tensor0SBundle.coord_eq_sum_inverseMetric_mul_inner
+      (I := I) h x basis (Tensor0SBundle.identityInvMetric (Idx := Idx))
       hinv a V
   simpa [Tensor0SBundle.identityInvMetric, Tensor0SBundle.diagonalInvMetric]
     using hcoord

@@ -15,6 +15,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.PointedConvergence
 public import DifferentialGeometry.Geometry.Comparison.Volume.VolumeNaturality
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+public import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
 
 @[expose] public section
 
@@ -845,7 +846,7 @@ theorem pointedEmbeddingPreimage_openBall_subset_limitOpenBall_of_capture
       Variation.arcLength (I := I) L.metric valγ 0 1 :=
     arcLength_restrictOpen_eq (I := I) (M := L.M) L.metric
       (metricSourceOpenSubset (I := I) Φ k) zero_le_one hγ
-  have hed := edistOf_le_arcLength (I := I) L.metric zero_le_one hvalγ
+  have hed := riemannianEDistOf_le_arcLength (I := I) L.metric zero_le_one hvalγ
   change riemannianEDistOf (I := I) L.metric L.basepoint (x : L.M) < ENNReal.ofReal r
   have hval0 : valγ 0 = L.basepoint := by
     simp only [valγ, Function.comp_apply, hγ0, baseS]

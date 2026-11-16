@@ -4,6 +4,7 @@ public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteJacobiChart
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChart
+public import DifferentialGeometry.Geometry.Manifold.MFDeriv.ExtChartAt
 public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
 public import DifferentialGeometry.Analysis.FiniteDimensional.QuadraticNormBound
 
@@ -251,7 +252,7 @@ theorem finiteRm04_le_of_sectional (hr : 1 ≤ r)
     by_cases hind : LinearIndependent ℝ ![D X, D u]
     · have hsurj : ∀ U : E, D ((mfderiv 𝓘(ℝ, E) I (extChartAt I y).symm x : E →L[ℝ] E) U) = U := by
         intro U
-        have h := mfderiv_extChartAt_apply_mfderiv_symm (I := I) (q := y)
+        have h := DifferentialGeometry.Geometry.Manifold.mfderiv_extChartAt_apply_mfderiv_symm (I := I) (q := y)
           ((extChartAt I y).map_source (mem_extChartAt_source y)) U
         rwa [(extChartAt I y).left_inv (mem_extChartAt_source y)] at h
       have e : g.sectionalCurvature y X u =

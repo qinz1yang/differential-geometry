@@ -19361,6 +19361,7 @@ public import DifferentialGeometry.Geometry.Manifold.IntegralCurve.SmoothDepende
 public import DifferentialGeometry.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Geometry.Manifold.LocallyPathConnected
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Contraction
+public import DifferentialGeometry.Geometry.Manifold.MFDeriv.ExtChartAt
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Fermat
 public import DifferentialGeometry.Geometry.Manifold.Orientation.OrientedChart
 public import DifferentialGeometry.Geometry.Manifold.OrientedThreeStage.Components

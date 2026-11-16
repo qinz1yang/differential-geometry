@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.ConvexAcuteCone
+public import DifferentialGeometry.Geometry.Comparison.ConvexTangentCone
 public import DifferentialGeometry.Geometry.Comparison.ConvexTangentParallel
 public import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryConcavityTangent
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulShaving
@@ -70,7 +71,7 @@ private theorem shiftT_no_escape
   refine mem_maxSliceLocus_of_mem_sliceTangent hEnorm hC hCclosed hp hv
     (O := (relBoundary I C)ᶜ) ?_ hT hstay
   intro z hz
-  rw [← diff_relBoundary (I := I) C]
+  rw [← sdiff_relBoundary (I := I) (C := C)]
   exact ⟨hz.2, hz.1⟩
 
 private theorem shiftT_mem_of_before_after
@@ -121,7 +122,7 @@ theorem hasOrthogonalBoundaryShiftTangent_relBoundary
     isClosed_relBoundary (I := I) hEnorm hC hCclosed
   have hproper : ProperSpace M := ⟨soul_isCompact_closedBall (I := I) g hEnorm⟩
   intro x hx
-  have hxN : x ∈ maxSliceLocus I C := by rwa [← diff_relBoundary (I := I) C]
+  have hxN : x ∈ maxSliceLocus I C := by rwa [← sdiff_relBoundary (I := I) (C := C)]
   have hlx : 0 < Metric.infDist x (relBoundary I C) :=
     infDist_relBoundary_pos (I := I) hEnorm hC hCclosed hBne hxN
   set L : ℝ := Metric.infDist x (relBoundary I C) + 1 with hLdef
@@ -187,7 +188,7 @@ theorem hasOrthogonalBoundaryShiftTangent_relBoundary
   have hτN : ∀ t : ℝ, 0 ≤ t → t < l →
       intrinsicGeodesic (I := I) g hEnorm y u t ∈ maxSliceLocus I C := by
     intro t ht0 htl
-    rw [← diff_relBoundary (I := I) C]
+    rw [← sdiff_relBoundary (I := I) (C := C)]
     refine ⟨hτC t ⟨ht0, htl.le⟩, fun hb => ?_⟩
     have h := (hτfacts t ht0 htl.le).2
     rw [Metric.infDist_zero_of_mem hb] at h
@@ -237,7 +238,7 @@ theorem hasOrthogonalBoundaryShiftTangent_relBoundary
     obtain ⟨s, hs1, hs2⟩ := hcomb.exists
     have hsmall := hstar (s / h) ⟨div_pos hs2.1 hhpos, (div_le_one hhpos).2 hs2.2.le⟩
     rw [smul_smul, div_mul_cancel₀ s (ne_of_gt hhpos)] at hsmall
-    rw [diff_relBoundary (I := I) C] at hs1
+    rw [sdiff_relBoundary (I := I) (C := C)] at hs1
     exact hs1 hsmall
   set A : Set ℝ := {t : ℝ | t ∈ Icc (0 : ℝ) l ∧ ∃ s ∈ Icc (0 : ℝ) h,
     parallelShift (I := I) g hEnorm y u ξ s t ∈ relBoundary I C} with hAdef
@@ -403,7 +404,7 @@ theorem hasOrthogonalBoundaryShiftTangent_relBoundary
         have hnb : parallelShift (I := I) g hEnorm y u ξ s t₀ ∉ relBoundary I C := by
           intro hb
           exact hnotS ⟨⟨hs0, hsh⟩, hb⟩
-        rw [← hPS s t₀, ← diff_relBoundary (I := I) C]
+        rw [← hPS s t₀, ← sdiff_relBoundary (I := I) (C := C)]
         exact ⟨hCt₀ s ⟨hs0, hsh⟩, hnb⟩
       rcases eq_or_lt_of_le hs₀S.1.2 with hs₀h | hs₀h
       · rw [← hs₀h]
@@ -445,7 +446,7 @@ theorem concaveOn_infDist_relBoundary_tangent
     ConcaveOn ℝ (Icc a b) (fun s => Metric.infDist (γ s) (relBoundary I C)) :=
   concaveOn_infDist_boundary_tangent (I := I) g hEnorm hsec hC
     (isClosed_relBoundary (I := I) hEnorm hC hCclosed) hBne relBoundary_subset
-    (diff_relBoundary (I := I) C)
+    (sdiff_relBoundary (I := I) (C := C))
     (hasOrthogonalBoundaryShiftTangent_relBoundary (I := I) g hEnorm hC hCclosed hBne
       hsupp hrauch hpar)
     (hasOpenCore_relBoundary (I := I) g hEnorm hC) hab hgeo hcont hmaps
@@ -462,7 +463,7 @@ theorem isTotallyConvex_superlevel_infDist_relBoundary_tangent
     IsTotallyConvex (I := I) g {z ∈ C | t ≤ Metric.infDist z (relBoundary I C)} :=
   isTotallyConvex_superlevel_infDist_tangent (I := I) g hEnorm hsec hC
     (isClosed_relBoundary (I := I) hEnorm hC hCclosed) hBne relBoundary_subset
-    (diff_relBoundary (I := I) C)
+    (sdiff_relBoundary (I := I) (C := C))
     (hasOrthogonalBoundaryShiftTangent_relBoundary (I := I) g hEnorm hC hCclosed hBne
       hsupp hrauch hpar)
     (hasOpenCore_relBoundary (I := I) g hEnorm hC) t

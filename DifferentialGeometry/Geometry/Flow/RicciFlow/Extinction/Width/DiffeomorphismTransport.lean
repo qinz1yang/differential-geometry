@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.LocalVelocity
 public import DifferentialGeometry.Geometry.Metric.Pullback.CrossDifferential
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Pullback
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackCross
@@ -351,15 +352,6 @@ theorem disk_curvature_inequality_of_standardModelCopy
     exact hineq
 
 omit [FiniteDimensional ℝ E] in
-theorem chartRepAt_velocityField_differentiableAt {γ : ℝ → Q} {t : ℝ}
-    (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ γ t) :
-    DifferentiableAt ℝ (chartRepAt (I := I) γ
-      (fun s => mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ)) t) t := by
-  refine CovariantDerivativeAlong.differentiableAt_chartRepAt_of_contMDiffAt_two
-    (I := I) (V := fun s => mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ)) ?_
-  exact hγ.velocityLift (m := 2) (by decide)
-
-omit [FiniteDimensional ℝ E] in
 theorem mfderiv_straightLine_apply_one (z v : ℂ) (s : ℝ) :
     mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) (fun t : ℝ => z + t • v) s (1 : ℝ) = v := by
   have h : HasFDerivAt (fun t : ℝ => z + t • v) ((1 : ℝ →L[ℝ] ℝ).smulRight v) s :=
@@ -400,7 +392,7 @@ theorem chartRepAt_straightLine_differentiableAt {F : ℂ → Q} {z v : ℂ}
   have hγ : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ (fun t : ℝ => F (z + t • v)) 0 :=
     (show ContMDiffAt 𝓘(ℝ, ℝ) I ∞ (F ∘ fun t : ℝ => z + t • v) 0 from
       hF.comp_of_eq (contMDiffAt_straightLine z v 0) (by simp))
-  refine (chartRepAt_velocityField_differentiableAt (I := I) hγ).congr_of_eventuallyEq ?_
+  refine (Variation.velocity_rep_diffAt (I := I) _ _ hγ).congr_of_eventuallyEq ?_
   have hline : Tendsto (fun t : ℝ => z + t • v) (𝓝 (0 : ℝ)) (𝓝 z) := by
     have hc : Continuous fun t : ℝ => z + t • v := by fun_prop
     simpa only [zero_smul, add_zero] using hc.tendsto (0 : ℝ)

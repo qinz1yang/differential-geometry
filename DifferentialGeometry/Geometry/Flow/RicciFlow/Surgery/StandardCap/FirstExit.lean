@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricWindowCapture
+public import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
@@ -45,7 +46,7 @@ private theorem first_exit_distance_lower
       hγ.continuousOn hstart hexit
   have hfinite : riemannianEDistOf gX (γ 0) (γ τ) ≠ ⊤ :=
     ne_top_of_le_ne_top ENNReal.ofReal_ne_top
-      (DifferentialGeometry.edistOf_le_arcLength gX hτ.1.le
+      (DifferentialGeometry.riemannianEDistOf_le_arcLength gX hτ.1.le
         (hγ.mono (Icc_subset_Icc le_rfl hτ.2)))
   refine ⟨τ, hτ, hstay, hfront, hdist, hfinite, ?_⟩
   exact (ENNReal.ofReal_le_iff_le_toReal hfinite).mp hdist

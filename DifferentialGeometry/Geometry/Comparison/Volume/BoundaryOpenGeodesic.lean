@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
+public import DifferentialGeometry.Geometry.Metric.Coordinates.OpenRestriction
 
 @[expose] public section
 
@@ -45,7 +46,7 @@ private theorem boundaryOpen_gram_germ (g : SmoothRiemannianMetric I M)
   change chartGramMatrix (g.restrictOpen U) a x i j =
     chartGramMatrix g (a : M) ((extChartAt I (a : M)).symm y) i j
   rw [← hval]
-  exact chartGram_open g U a x hx i j
+  exact chartGramMatrix_restrictOpen g U a x hx i j
 
 theorem boundaryOpen_christoffel (g : SmoothRiemannianMetric I M)
     (U : Opens M) [openSeparated : T2Space U] (a : U)
@@ -55,7 +56,7 @@ theorem boundaryOpen_christoffel (g : SmoothRiemannianMetric I M)
   have hgram : chartGramMatrix (g.restrictOpen U) a a =
       chartGramMatrix g (a : M) (a : M) := by
     ext r s
-    exact chartGram_open g U a a (mem_chart_source H (a : M)) r s
+    exact chartGramMatrix_restrictOpen g U a a (mem_chart_source H (a : M)) r s
   have hinv : chartInvGramMatrix (g.restrictOpen U) a a =
       chartInvGramMatrix g (a : M) (a : M) := congrArg (fun A => A⁻¹) hgram
   have hpartial (r s q : Fin (Module.finrank ℝ E)) :

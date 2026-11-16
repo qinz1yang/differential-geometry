@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.Polarization
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.UniformConvergence
 public import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetricSmooth
+public import DifferentialGeometry.Geometry.Manifold.MFDeriv.ExtChartAt
 public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.SmoothingConvergence
 
 @[expose] public section
@@ -61,19 +62,6 @@ theorem mfderiv_extChartAt_symm_apply_mfderiv (q : M) {x : M}
     exact (extChartAt I q).left_inv hz
   have hc := (mfderiv_comp x h2 h1).symm.trans (heq.mfderiv_eq.trans mfderiv_id)
   exact congrArg (fun L => L v) hc
-
-omit [FiniteDimensional ℝ E] in
-theorem mfderiv_extChartAt_apply_mfderiv_symm (q : M) {y : E}
-    (hy : y ∈ (extChartAt I q).target) (V : E) :
-    (mfderiv I 𝓘(ℝ, E) (extChartAt I q) ((extChartAt I q).symm y) : E →L[ℝ] E)
-      ((mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm y : E →L[ℝ] E) V) = V := by
-  have hc := mfderiv_extChartAt_comp_symm (I := I) q q
-    (show y ∈ transitionDomain (I := I) q q from ⟨hy, (extChartAt I q).map_target hy⟩)
-  have heq : chartTransition (I := I) q q =ᶠ[𝓝 y] id := by
-    filter_upwards [(isOpen_extChartAt_target q).mem_nhds hy] with z hz
-    exact (extChartAt I q).right_inv hz
-  rw [heq.fderiv_eq, fderiv_id] at hc
-  exact congrArg (fun L => L V) hc
 
 omit [FiniteDimensional ℝ E] in
 theorem chartCoeff_mfderiv {n : ℕ∞ω}
@@ -160,7 +148,7 @@ theorem coefficientRm04_chart_nonneg_of_sectional {n : ℕ∞ω}
   · have hsurj : ∀ U : E, (mfderiv I 𝓘(ℝ, E) (extChartAt I q) x : E →L[ℝ] E)
         ((mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm (extChartAt I q x) : E →L[ℝ] E) U) = U := by
       intro U
-      have h := mfderiv_extChartAt_apply_mfderiv_symm (I := I) q hy U
+      have h := DifferentialGeometry.Geometry.Manifold.mfderiv_extChartAt_apply_mfderiv_symm (I := I) (q := q) hy U
       rwa [(extChartAt I q).left_inv hx] at h
     let v : TangentSpace I x :=
       (mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm (extChartAt I q x) : E →L[ℝ] E) V

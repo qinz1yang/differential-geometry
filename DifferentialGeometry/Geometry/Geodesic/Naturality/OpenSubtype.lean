@@ -9,6 +9,7 @@ public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 public import Mathlib.Tactic
 public import DifferentialGeometry.Geometry.Bundle.TangentOpenRestriction
 public import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
+public import DifferentialGeometry.Geometry.Metric.Coordinates.OpenRestriction
 public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
 
 @[expose] public section
@@ -36,44 +37,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
-
-omit [NeZero (Module.finrank Real E)]
-    in
-private theorem chartBasisVec_open
-    (U : Opens M)
-    (a x : U)
-    (hx : (x : M) ∈ (chartAt H (a : M)).source)
-    (i : Fin (Module.finrank Real E)) :
-    DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) a i x =
-      DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) (a : M) i (x : M) := by
-  let : Nonempty U := ⟨a⟩
-  have hxU : x ∈ (chartAt H a).source := by
-    rw [TopologicalSpace.Opens.chartAt_eq,
-      OpenPartialHomeomorph.subtypeRestr_source]
-    exact hx
-  change
-    (trivializationAt E (TangentSpace I (M := U)) a).symmL Real x
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) =
-      (trivializationAt E (TangentSpace I (M := M)) (a : M)).symmL Real (x : M)
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
-  rw [TangentBundle.symmL_trivializationAt_eq_core (I := I) hxU,
-    TangentBundle.symmL_trivializationAt_eq_core (I := I) hx,
-    tangentCoordChange_opens (I := I) a x x hx]
-  rfl
-
-omit [NeZero (Module.finrank Real E)]
-    in
-theorem chartGram_open
-    (g : SmoothRiemannianMetric I M) (U : Opens M)
-    [T2Space U] (a x : U)
-    (hx : (x : M) ∈ (chartAt H (a : M)).source)
-    (i j : Fin (Module.finrank Real E)) :
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g.restrictOpen (I := I) U) a x i j =
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g (a : M) (x : M) i j := by
-  rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply,
-    SmoothRiemannianMetric.restrictOpen_inner,
-    chartBasisVec_open (I := I) U a x hx i,
-    chartBasisVec_open (I := I) U a x hx j]
 
 omit [NeZero (Module.finrank Real E)]
     in
@@ -108,7 +71,7 @@ private theorem chartGramOnE_open [I.Boundaryless]
     rw [TopologicalSpace.Opens.chartAt_eq] at hyTarget ⊢
     exact OpenPartialHomeomorph.subtypeRestr_symm_apply _ _ hyTarget
   rw [← hval]
-  exact chartGram_open (I := I) g U a ((extChartAt I a).symm y) hzM i j
+  exact DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_restrictOpen (I := I) g U a ((extChartAt I a).symm y) hzM i j
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem christoffel_open [I.Boundaryless]
@@ -139,7 +102,7 @@ theorem christoffel_open [I.Boundaryless]
       DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g.restrictOpen (I := I) U) a a =
         DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g (a : M) (a : M) := by
     ext p q
-    exact chartGram_open (I := I) g U a a (mem_chart_source H (a : M)) p q
+    exact DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_restrictOpen (I := I) g U a a (mem_chart_source H (a : M)) p q
   have hInvGramEq :
       chartInvGramMatrix (I := I) (g.restrictOpen (I := I) U) a a k l =
         chartInvGramMatrix (I := I) g (a : M) (a : M) k l := by

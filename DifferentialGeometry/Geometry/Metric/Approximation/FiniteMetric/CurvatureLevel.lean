@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.UniformConvergenceLower
+public import DifferentialGeometry.Geometry.Manifold.MFDeriv.ExtChartAt
 public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
 
 @[expose] public section
@@ -41,7 +42,7 @@ theorem coefficientRm04_chart_lower_of_sectional {n : ℕ∞ω}
   · have hsurj : ∀ U : E, (mfderiv I 𝓘(ℝ, E) (extChartAt I q) x : E →L[ℝ] E)
         ((mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm (extChartAt I q x) : E →L[ℝ] E) U) = U := by
       intro U
-      have h := mfderiv_extChartAt_apply_mfderiv_symm (I := I) q hy U
+      have h := DifferentialGeometry.Geometry.Manifold.mfderiv_extChartAt_apply_mfderiv_symm (I := I) (q := q) hy U
       rwa [(extChartAt I q).left_inv hx] at h
     let v : TangentSpace I x :=
       (mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm (extChartAt I q x) : E →L[ℝ] E) V

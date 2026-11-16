@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.ConvexStratum
+public import DifferentialGeometry.Geometry.Comparison.ConvexTangentCone
 public import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryConcavity
 public import DifferentialGeometry.Geometry.Comparison.Nonnegative.RauchParallel
 public import DifferentialGeometry.Geometry.Comparison.Geodesic.DistanceBound
@@ -44,15 +45,6 @@ theorem dist_intrinsicGeodesic_le_speed_mul
       ≤ Real.sqrt (g.inner p v v) * t := by
   have h := Collapse.dist_intrinsicGeodesic_le_mul (I := I) g hEnorm p v ht
   rwa [intrinsicGeodesic_zero, sub_zero] at h
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M] [CompleteSpace M]
-  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-  [T2Space (TangentBundle I M)] in
-theorem diff_relBoundary (C : Set M) : C \ relBoundary I C = maxSliceLocus I C := by
-  rw [relBoundary, sdiff_sdiff_right_self,
-    inter_eq_self_of_subset_right (maxSliceLocus_subset (I := I) (C := C))]
 
 theorem isOpen_maxSliceLocus_of_maxSliceDim
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
@@ -284,7 +276,7 @@ theorem hasOpenCore_relBoundary
     obtain ⟨t₀, ht₀, ht₀B⟩ := hex
     have hs₀N : intrinsicGeodesic (I := I) g hEnorm q v (t₀ - r) ∈ maxSliceLocus I C := by
       have hmem : γ t₀ ∈ maxSliceLocus I C := by
-        rw [← diff_relBoundary (I := I) C]
+        rw [← sdiff_relBoundary (I := I) (C := C)]
         exact ⟨hmaps ht₀, ht₀B⟩
       rwa [hγeq t₀ ht₀] at hmem
     have hs₀ : t₀ - r ∈ Icc (a - r) (b - r) := ⟨by linarith [ht₀.1], by linarith [ht₀.2]⟩
@@ -341,7 +333,7 @@ theorem hasOrthogonalBoundaryShift_relBoundary
   have hBclosed : IsClosed (relBoundary I C) := isClosed_relBoundary (I := I) hEnorm hC hCclosed
   have hproper : ProperSpace M := ⟨soul_isCompact_closedBall (I := I) g hEnorm⟩
   intro x hx
-  have hxN : x ∈ maxSliceLocus I C := by rwa [← diff_relBoundary (I := I) C]
+  have hxN : x ∈ maxSliceLocus I C := by rwa [← sdiff_relBoundary (I := I) (C := C)]
   obtain ⟨ρ₁, hρ₁, hball₁⟩ := Metric.isOpen_iff.1 hNopen x hxN
   set L : ℝ := Metric.infDist x (relBoundary I C) + 1 with hLdef
   have hL : 0 < L := by
@@ -426,7 +418,7 @@ theorem hasOrthogonalBoundaryShift_relBoundary
     have hsmall := hstar (s / h) ⟨div_pos hs2.1 hhpos,
       (div_le_one hhpos).2 hs2.2.le⟩
     rw [smul_smul, div_mul_cancel₀ s (ne_of_gt hhpos)] at hsmall
-    rw [diff_relBoundary (I := I) C] at hs1
+    rw [sdiff_relBoundary (I := I) (C := C)] at hs1
     exact hs1 hsmall
   have hAne : {t : ℝ | t ∈ Icc (0 : ℝ) l ∧
       parallelShift (I := I) g hEnorm y u ξ h t ∉ maxSliceLocus I C}.Nonempty :=
