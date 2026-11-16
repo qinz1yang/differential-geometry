@@ -37,7 +37,7 @@ theorem partialDiffeomorph_of_open_smooth_embedding [Nonempty M]
     have hder : fderiv ℝ (writtenInExtChartAt I I y f) (extChartAt I y y) = mfderiv I I f y := by
       rw [hmd.mfderiv_abuse, I.range_eq_univ, fderivWithin_univ]
     rw [hder]
-    exact Geometry.Collapse.FiniteCategory.isInvertible_of_injective_endo hinjm
+    exact ContinuousLinearMap.isInvertible_of_injective hinjm
   exact exists_partialDiffeomorph_of_injOn U.isOpen
     (DifferentialGeometry.Coordinates.contMDiffOn_isLocalDiffeomorphOn_infty U.isOpen hf hinv)
     hinj

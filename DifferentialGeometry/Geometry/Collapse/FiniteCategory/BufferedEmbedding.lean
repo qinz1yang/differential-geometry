@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Normed.LinearMap
 public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.ShortGeodesicsManifold
 public import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackChartGeodesic
 public import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
@@ -23,9 +24,6 @@ open DifferentialGeometry.Geometry.MetricSmoothing (chartCoeff chartCoeff_pos co
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-
-theorem isInvertible_of_injective_endo {T : E →L[ℝ] E} (hT : Injective T) : T.IsInvertible :=
-  ⟨(LinearEquiv.ofInjectiveEndo (T : E →ₗ[ℝ] E) hT).toContinuousLinearEquiv, by ext a; rfl⟩
 
 theorem injective_mfderiv_of_pullback_pos {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
@@ -256,7 +254,7 @@ theorem eventually_exists_partialDiffeomorph_ball
   have hloc : IsLocalDiffeomorphOn I I m (f i) (ball p R) :=
     ContMDiffOn.isLocalDiffeomorphOn_of_isInvertible_mfderiv
       ((hf i).mono ((hRW.trans hWsub).trans hWi)) isOpen_ball hm1
-      (fun x hx => isInvertible_of_injective_endo (hinji x (hWsub1 (hRW hx))))
+      (fun x hx => ContinuousLinearMap.isInvertible_of_injective (hinji x (hWsub1 (hRW hx))))
   exact DifferentialGeometry.Topology.Manifold.exists_partialDiffeomorph_of_injOn isOpen_ball hloc
     hinjOn
 

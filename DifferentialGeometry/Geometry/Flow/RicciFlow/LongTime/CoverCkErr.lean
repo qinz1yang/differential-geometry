@@ -66,7 +66,7 @@ theorem exists_partialDiffeomorph_of_lower (H : FiniteVolumeHyperbolicModel.{u})
         simp
       rw [h3] at h1
       nlinarith
-    exact isInvertible_of_injective_threeSpace _ hinj'
+    exact ContinuousLinearMap.isInvertible_of_injective hinj'
   have hloc : IsLocalDiffeomorphOn (𝓡 3) (𝓡 3) (∞ : WithTop ℕ∞) f (U : Set H.Carrier) :=
     fun x => DifferentialGeometry.Topology.isLocalDiffeomorphAt_of_contMDiffOn_of_isInvertible_mfderiv
       U.isOpen x.2 hf (hinv x x.2)
