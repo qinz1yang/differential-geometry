@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FarBallVolumeLowerBound
+public import DifferentialGeometry.Geometry.Comparison.Volume.RecenteredBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceWindowEstimate
 
 @[expose] public section

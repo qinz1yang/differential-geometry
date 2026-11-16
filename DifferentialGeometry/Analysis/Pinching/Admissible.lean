@@ -170,4 +170,18 @@ theorem exists_forall_rescalePinchingFunction_le {Phi : Real → Real}
   rw [inv_mul_eq_div, div_le_iff₀ hQpos]
   linarith
 
+theorem exists_forall_rescalePinchingFunction_le_of_tendsto {Phi : ℝ → ℝ}
+    (hPhi : AdmissiblePinchingFunction Phi) {Q : ℕ → ℝ} (hQ : Tendsto Q atTop atTop)
+    (B δ : ℝ) (hδ : 0 < δ) :
+    ∀ᶠ n in atTop, ∀ u : ℝ, u ≤ B → rescalePinchingFunction (Q n) Phi u ≤ δ := by
+  obtain ⟨Q0, hQ0, hle⟩ := exists_forall_rescalePinchingFunction_le hPhi (B := max B 0) hδ
+  filter_upwards [hQ.eventually_ge_atTop Q0] with n hn u hu
+  have hpos : 0 < Q n := hQ0.trans_le hn
+  calc
+    rescalePinchingFunction (Q n) Phi u ≤ rescalePinchingFunction (Q n) Phi (max B 0) :=
+      mul_le_mul_of_nonneg_left
+        (hPhi.mono (mul_le_mul_of_nonneg_left (hu.trans (le_max_left B 0)) hpos.le))
+        (inv_nonneg.mpr hpos.le)
+    _ ≤ δ := hle (Q n) hn (max B 0) ⟨le_max_right B 0, le_rfl⟩
+
 end DifferentialGeometry.Analysis

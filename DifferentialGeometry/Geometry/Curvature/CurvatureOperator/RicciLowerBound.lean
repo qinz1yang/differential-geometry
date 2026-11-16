@@ -44,4 +44,23 @@ theorem neg_mul_inner_le_metricRicciAt_of_curvatureOperatorLowerBoundAt [I.Bound
 
 end DifferentialGeometry.Geometry.Curvature
 
+namespace DifferentialGeometry.Geometry.Curvature
+
+open scoped _root_.Manifold ContDiff
+
+theorem neg_two_mul_inner_le_metricRicciAt_of_curvatureOperatorLowerBoundAt {M : Type*}
+    [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
+    [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ M] [T2Space M]
+    (g : SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) M) (x : M) {δ : ℝ}
+    (h : curvatureOperatorLowerBoundAt g x (metricAlgebraicCurvatureTensorAt g x) δ)
+    (u : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) x) :
+    -(2 * δ) * g.inner x u u ≤ metricRicciAt g x (vec2 u u) := by
+  have hric := neg_mul_inner_le_metricRicciAt_of_curvatureOperatorLowerBoundAt g x h u
+  have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := finrank_euclideanSpace_fin
+  rw [hdim] at hric
+  norm_num at hric
+  linarith
+
+end DifferentialGeometry.Geometry.Curvature
+
 end

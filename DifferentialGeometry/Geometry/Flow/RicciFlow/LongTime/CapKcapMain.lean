@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Neck.StandardCapBallWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapInitScalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapRecordsCompat
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapScalarJet0
+public import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowScalarEstimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LapRJet
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateLinkedWitness

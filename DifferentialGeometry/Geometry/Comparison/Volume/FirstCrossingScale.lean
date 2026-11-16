@@ -125,6 +125,57 @@ theorem ballVolume_toReal_le_total
 def firstVolumeScale (g : SmoothRiemannianMetric I M) (p : M) (w : ℝ) : ℝ :=
   Real.firstPositiveCrossing (fun r => (ballVolume g p r).toReal) (fun r => w * r ^ 3)
 
+omit [CompactSpace M] in
+theorem firstVolumeScale_nonneg (g : SmoothRiemannianMetric I M) (p : M) (w : ℝ) :
+    0 ≤ firstVolumeScale g p w :=
+  Real.sInf_nonneg fun _ hr => hr.1.le
+
+omit [CompactSpace M] in
+theorem firstVolumeScale_le_of_ballVolume_toReal_le (g : SmoothRiemannianMetric I M)
+    (p : M) {w s : ℝ} (hs : 0 < s) (hvol : (ballVolume g p s).toReal ≤ w * s ^ 3) :
+    firstVolumeScale g p w ≤ s :=
+  csInf_le ⟨0, fun _ hr => hr.1.le⟩ ⟨hs, hvol⟩
+
+omit [CompactSpace M] in
+theorem lt_ballVolume_toReal_of_lt_firstVolumeScale (g : SmoothRiemannianMetric I M)
+    (p : M) {w r : ℝ} (hr : 0 < r) (hlt : r < firstVolumeScale g p w) :
+    w * r ^ 3 < (ballVolume g p r).toReal := by
+  by_contra! hle
+  exact (firstVolumeScale_le_of_ballVolume_toReal_le g p hr hle).not_gt hlt
+
+theorem le_ballVolume_toReal_firstVolumeScale_of_pos (g : SmoothRiemannianMetric I M)
+    (p : M) {w : ℝ} (hpos : 0 < firstVolumeScale g p w) :
+    w * firstVolumeScale g p w ^ 3 ≤ (ballVolume g p (firstVolumeScale g p w)).toReal := by
+  have hF : ContinuousWithinAt (fun r : ℝ => w * r ^ 3) (Iio (firstVolumeScale g p w))
+      (firstVolumeScale g p w) := by
+    fun_prop
+  apply le_of_tendsto_of_tendsto hF
+    (ballVolume_toReal_continuousWithinAt_left g p (firstVolumeScale g p w))
+  filter_upwards [self_mem_nhdsWithin,
+    mem_nhdsWithin_of_mem_nhds (Ioi_mem_nhds hpos)] with r hrs hr
+  exact (lt_ballVolume_toReal_of_lt_firstVolumeScale g p hr hrs).le
+
+theorem exists_ballVolume_toReal_le_cube (g : SmoothRiemannianMetric I M) (p : M) {w : ℝ}
+    (hw : 0 < w) : ∃ s > 0, (ballVolume g p s).toReal ≤ w * s ^ 3 := by
+  set C := (riemannianVolumeMeasure (I := I) (M := M) g univ).toReal
+  set R := max 1 (C / w + 1) with hRdef
+  have hR1 : 1 ≤ R := le_max_left _ _
+  have hCR : C / w < R := by
+    have h := le_max_right 1 (C / w + 1)
+    linarith
+  have hCw : C < w * R := by
+    simpa only [mul_comm] using (div_lt_iff₀ hw).mp hCR
+  refine ⟨R, zero_lt_one.trans_le hR1, (ballVolume_toReal_le_total g p R).trans ?_⟩
+  exact hCw.le.trans (mul_le_mul_of_nonneg_left (le_self_pow₀ hR1 (by norm_num)) hw.le)
+
+theorem firstVolumeScale_anti_of_le (g : SmoothRiemannianMetric I M) (p : M) {w w' : ℝ}
+    (hw : 0 < w) (hww' : w ≤ w') :
+    firstVolumeScale g p w' ≤ firstVolumeScale g p w := by
+  obtain ⟨s, hs, hvol⟩ := exists_ballVolume_toReal_le_cube g p hw
+  refine csInf_le_csInf ⟨0, fun _ hr => hr.1.le⟩ ⟨s, hs, hvol⟩ ?_
+  intro r hr
+  exact ⟨hr.1, hr.2.trans (mul_le_mul_of_nonneg_right hww' (pow_pos hr.1 3).le)⟩
+
 theorem div_cube_ge_of_le_two_mul_firstVolumeScale (g : SmoothRiemannianMetric I M) (p : M)
     {w' ρ : ℝ} (hw' : 0 < w') (hρ : 0 < ρ) (hρu : ρ ≤ 2 * firstVolumeScale g p w') :
     w' / 8 ≤ (ballVolume g p ρ).toReal / ρ ^ 3 := by

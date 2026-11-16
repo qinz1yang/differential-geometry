@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusPullback
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Stability
 public import DifferentialGeometry.Geometry.Hyperbolic.TruncationThinness
 
 @[expose] public section

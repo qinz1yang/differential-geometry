@@ -241,3 +241,26 @@ theorem ballVolume_recenter_near_of_sectionalBoundedBelow
   rwa [he] at hh
 
 end DifferentialGeometry.Geometry.Comparison.Volume
+
+namespace DifferentialGeometry.Geometry.Comparison.Volume
+
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Riemannian
+
+universe u
+
+theorem ballVolume_recenter_three_of_sectionalBoundedBelow
+    {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
+    [IsManifold (𝓡 3) ∞ M] [T2Space M] [SigmaCompactSpace M]
+    (g : SmoothRiemannianMetric (𝓡 3) M) (hg : RiemannianMetricComplete g) (p x : M)
+    {r w s : ℝ} (hr : 0 < r) (hs : 0 < s) (hsr : s ≤ 17 * r / 32)
+    (hx : x ∈ riemannianBallOf g p (15 * r / 32))
+    (hsec : ∀ z ∈ riemannianBallOf g p r, SectionalBoundedBelowAt g z (-(r ^ 2)⁻¹))
+    (hvol : ENNReal.ofReal (w * (r / 4) ^ 3 / 10) ≤ ballVolume g p (r / 4)) :
+    ENNReal.ofReal (w / 10 * (2 / 17) ^ 3 * s ^ 3 / Real.exp (25 / 16)) ≤
+      ballVolume g x s :=
+  ballVolume_recenter_of_sectionalBoundedBelow
+    g hg (by simp) p x hr hs hsr hx hsec hvol
+
+end DifferentialGeometry.Geometry.Comparison.Volume

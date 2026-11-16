@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
 
 @[expose] public section
 
@@ -101,5 +102,30 @@ theorem scalar_abs_le_div_sq_of_rm_bound
     |metricScalarAt g x| ≤ (Module.finrank ℝ E : ℝ) ^ 2 / r ^ 2 := by
   apply (le_div_iff₀ (sq_pos_of_ne_zero hr)).mpr
   simpa only [mul_comm] using sq_mul_scalar_abs_le_of_rm_bound g x hbound
+
+end DifferentialGeometry.Geometry.Curvature
+
+namespace DifferentialGeometry.Geometry.Curvature
+
+open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Tensor0SBundle
+open scoped Manifold ContDiff
+
+theorem metricScalarAt_le_nine_abs_of_curvDerivNormSq_zero {M : Type*} [TopologicalSpace M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
+    [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ M] [T2Space M]
+    (g : SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) M) (x : M) {K : ℝ}
+    (h : curvDerivNormSq 0 g x ≤ K ^ 2) :
+    metricScalarAt g x ≤ 9 * |K| := by
+  have hsq : Real.sqrt (normSq0S g x 4 (metricRm04At g x)) ≤ |K| := by
+    rw [← Real.sqrt_sq_eq_abs]
+    exact Real.sqrt_le_sqrt h
+  have hrank0 : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by simp
+  have hrank : Module.finrank ℝ (TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) x) = 3 := hrank0
+  have h1 := (le_abs_self _).trans ((scalar_abs_le_rm g x).trans
+    (mul_le_mul_of_nonneg_left hsq (by positivity)))
+  rw [hrank] at h1
+  norm_num at h1
+  exact h1
 
 end DifferentialGeometry.Geometry.Curvature

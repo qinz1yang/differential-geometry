@@ -795,6 +795,62 @@ theorem connTraceField_coord
               (A x) (fun _ : Fin 1 => p)
               (fun q : Fin 2 => if q = 0 then i else j) := rfl
 
+private theorem coordinateFrameAt_coeff_one_eq
+    (x₀ : M) {x : M} (hx : x ∈ coordinateFrameSet (I := I) x₀)
+    (v : TangentSpace I x) (p : CoordinateIdx (𝕜 := Real) E) :
+    (coordinateFrameAt_isLocalFrame_one (I := I) x₀).coeff p x v =
+      (coordinateFrameAt_isLocalFrame (I := I) x₀).coeff p x v := by
+  classical
+  have hbasis :
+      (coordinateFrameAt_isLocalFrame_one (I := I) x₀).toBasisAt hx =
+        (coordinateFrameAt_isLocalFrame (I := I) x₀).toBasisAt hx := by
+    unfold IsLocalFrameOn.toBasisAt
+    congr 1
+  unfold IsLocalFrameOn.coeff
+  rw [dite_eq_left hx, dite_eq_left hx, hbasis]
+
+def gInvFun
+    (g : SmoothRiemannianMetric I M)
+    (x : M) (i j : CoordinateIdx (𝕜 := Real) E) : M -> Real :=
+  fun y : M =>
+    inverseMetricFlatModelInChartComponent (I := I) g x i j (extChartAt I x y)
+
+def compFun
+    (A : Tensor0SBundle.TensorRSField (𝕜 := Real) (E := E) (H := H)
+      (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 1 2)
+    (x : M) (p i j : CoordinateIdx (𝕜 := Real) E) : M -> Real :=
+  fun y : M =>
+    (A y
+      (Tensor0SSpace.constInChart (𝕜 := Real) (E := E) (H := H)
+        (I := I) (M := M) 1 x
+        ((continuousMultilinearMapBasis
+          (𝕜 := Real) (F := E) (Module.finBasis Real E) 1)
+          (fun _ : Fin 1 => p)) y))
+      (fun q : Fin 2 =>
+        coordinateFrameAt (I := I) x (if q = 0 then i else j) y)
+
+theorem connTraceCoeff_one_eventually
+    (g : SmoothRiemannianMetric I M)
+    (A : Tensor0SBundle.TensorRSField (𝕜 := Real) (E := E) (H := H)
+      (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 1 2)
+    (x₀ : M) (p : CoordinateIdx (𝕜 := Real) E) :
+    (fun y : M =>
+        (coordinateFrameAt_isLocalFrame_one (I := I) x₀).coeff p y
+          ((connTraceField (I := I) g A).toFun y))
+      =ᶠ[nhds x₀]
+      fun y : M =>
+        ∑ i : CoordinateIdx (𝕜 := Real) E,
+          ∑ j : CoordinateIdx (𝕜 := Real) E,
+            gInvFun (I := I) g x₀ i j y * compFun (I := I) A x₀ p i j y := by
+  classical
+  have hcoeff := connTraceCoeff_eventually (I := I) g A x₀ p
+  filter_upwards
+    [(coordinateFrameSet_open (I := I) x₀).mem_nhds
+      (coordinateFrameAt_mem (I := I) x₀), hcoeff] with y hy hcoeff_y
+  rw [coordinateFrameAt_coeff_one_eq (I := I) x₀ hy _ p]
+  rw [show ((connTraceField (I := I) g A).toFun y) = connTraceAt (I := I) g (A y) from rfl]
+  exact hcoeff_y
+
 end
 
 end DifferentialGeometry.Tensor.RSTensor

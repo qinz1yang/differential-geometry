@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RiemannCurvatureBoundFromSectional
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalCurvatureBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FarBallVolumeLowerBound
+public import DifferentialGeometry.Geometry.Comparison.Volume.RecenteredBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceWindowEstimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceStart
 

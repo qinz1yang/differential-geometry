@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Divergence.FrameInvariance
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.RicciCoord
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.ChartTrace
+public import DifferentialGeometry.Geometry.Connection.MetricTrace.Connection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.TraceAlgebra
 
 @[expose] public section
