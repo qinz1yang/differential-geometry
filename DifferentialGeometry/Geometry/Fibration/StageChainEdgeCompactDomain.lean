@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CompactDomain
+public import DifferentialGeometry.Topology.Ehresmann.DiskPieceCompactDomain
 public import Mathlib.Algebra.Category.ModuleCat.Projective
 public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 public import Mathlib.Algebra.Homology.HomologySequenceLemmas

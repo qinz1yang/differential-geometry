@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CompactDomain
+public import DifferentialGeometry.Topology.Ehresmann.DiskPieceCompactDomain
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
 @[expose] public section

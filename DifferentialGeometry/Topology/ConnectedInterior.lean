@@ -8,7 +8,7 @@ public import Mathlib.Topology.Compactness.Compact
 set_option autoImplicit false
 open Set
 
-namespace DifferentialGeometry.Geometry.Collapse.BoundaryCloud
+namespace DifferentialGeometry.Topology
 
 theorem mem_preimage_iff_of_fiber {M H B K : Type*} {E : M → H} (π : H → B) {J : H → K}
     (J' : B → K) (hJ : ∀ h, J h = J' (π h)) {T : Set K} {p q : M} (hpq : π (E p) = π (E q)) :
@@ -43,4 +43,4 @@ theorem disjoint_compl_interior_of_isOpen_subset {Z C N : Set M} (hN : IsOpen N)
 theorem isCompact_compl_interior [CompactSpace M] (S : Set M) : IsCompact (interior S)ᶜ :=
   isOpen_interior.isClosed_compl.isCompact
 
-end DifferentialGeometry.Geometry.Collapse.BoundaryCloud
+end DifferentialGeometry.Topology

@@ -12,7 +12,7 @@ noncomputable section
 open Set Function Topology Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Fibration
+namespace DifferentialGeometry.Topology.Fibration
 
 variable {EP HP EF HF EB HB EE HE P F B E : Type*}
   [NormedAddCommGroup EP] [NormedSpace ℝ EP] [TopologicalSpace HP]
@@ -82,4 +82,4 @@ theorem image_of_bundleChart (U : TopologicalSpace.Opens E) (proj : U → B)
       β.injOn hp.1 (hS hz) (hproj.symm.trans he.symm)
     exact ⟨φ.symm y.val, ⟨hz'.symm ▸ hz, mem_univ _⟩, φ.right_inv hy⟩
 
-end DifferentialGeometry.Geometry.Fibration
+end DifferentialGeometry.Topology.Fibration

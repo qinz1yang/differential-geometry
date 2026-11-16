@@ -19,7 +19,7 @@ noncomputable section
 open Set Function Manifold Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Fibration
+namespace DifferentialGeometry.Topology.Fibration
 
 variable {EB HB EF HF EM HM EC HC : Type*}
   [NormedAddCommGroup EB] [NormedSpace ℝ EB] [TopologicalSpace HB]
@@ -124,4 +124,4 @@ theorem exists_fibreBundle_of_freeInvolution
   exact (hfP (D.symm x)).symm.trans
     (congrArg P (congrArg (fun w : W => w.val) (D.apply_symm_apply x)))
 
-end DifferentialGeometry.Geometry.Fibration
+end DifferentialGeometry.Topology.Fibration

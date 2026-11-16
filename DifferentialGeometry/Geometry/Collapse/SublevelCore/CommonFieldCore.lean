@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBand
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.GraphIsotopy
+public import DifferentialGeometry.Topology.Diffeomorph.GraphLevelIsotopy
 public import DifferentialGeometry.Geometry.Comparison.Soul.SmoothFlowCrossing
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Sign
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve

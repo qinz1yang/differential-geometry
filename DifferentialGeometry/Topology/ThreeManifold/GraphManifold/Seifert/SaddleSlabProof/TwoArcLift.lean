@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.CircleArc
+public import DifferentialGeometry.Topology.Manifold.AddCircle.ArcDiffeomorphism
 
 @[expose] public section
 

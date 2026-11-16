@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DistanceCrossing
+public import DifferentialGeometry.Topology.Homeomorph.SublevelIsotopy
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBandSmooth
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenGraphStraightening
 import all Mathlib.Algebra.Group.Basic

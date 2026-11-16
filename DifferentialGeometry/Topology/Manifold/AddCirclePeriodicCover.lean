@@ -3,7 +3,6 @@ module
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import DifferentialGeometry.Topology.Diffeomorph.FiniteProduct
 public import DifferentialGeometry.Topology.Manifold.PeriodicCover
-public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
 
 @[expose] public section
 
@@ -14,7 +13,7 @@ noncomputable section
 open Bundle Manifold Set Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Collapse.ZeroModel
+namespace DifferentialGeometry.Topology.Manifold
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -68,4 +67,4 @@ theorem exists_diffeomorph_addCircle_prod_apply_of_periodic_cover (hdim : Module
   rw [hb0, hb1]
   abel
 
-end DifferentialGeometry.Geometry.Collapse.ZeroModel
+end DifferentialGeometry.Topology.Manifold

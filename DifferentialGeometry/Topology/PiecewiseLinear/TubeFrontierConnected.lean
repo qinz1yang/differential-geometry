@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeNeighborhoodExists
 public import DifferentialGeometry.Topology.PiecewiseLinear.TwoComponentsOfPseudoCell
-public import DifferentialGeometry.Geometry.Fibration.PuncturedTotalSpace
+public import DifferentialGeometry.Topology.Connected.TubeComplement
 
 @[expose] public section
 

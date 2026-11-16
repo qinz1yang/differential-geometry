@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.Topology.Instances.AddCircle.Real
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.WeaklyMonotoneLimit
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.CircleArc
+public import DifferentialGeometry.Topology.Manifold.AddCircle.ArcDiffeomorphism
 
 @[expose] public section
 

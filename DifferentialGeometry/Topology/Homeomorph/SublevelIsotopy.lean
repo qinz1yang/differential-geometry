@@ -13,7 +13,7 @@ noncomputable section
 open Set Filter
 open scoped Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Topology
 
 variable {X : Type*} [TopologicalSpace X]
 
@@ -159,9 +159,9 @@ theorem exists_distance_crossing_height {η d : X → ℝ} (hη : Continuous η)
     change |hρ y - φ y (hρ y)| < e at h2
     rwa [hcross] at h2
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Topology
 
 def pwAffine (a b ρ k u : ℝ) : ℝ :=
   a + (k - a) / (ρ - a) * (min u ρ - a) + (b - k) / (b - ρ) * (max u ρ - ρ)
@@ -275,9 +275,9 @@ theorem abs_pwAffine_sub_le (hρa : a < ρ) (hρb : ρ < b) {u : ℝ} (hu : u �
 
 end PwAffine
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Topology
 
 variable {X : Type*} [TopologicalSpace X]
 
@@ -564,4 +564,4 @@ theorem exists_distance_sublevel_isotopy {η d : X → ℝ} (hη : Continuous η
       change H0 t x = Φ 0 x
       rw [(hout t x hy).1, hΦ0]
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Topology

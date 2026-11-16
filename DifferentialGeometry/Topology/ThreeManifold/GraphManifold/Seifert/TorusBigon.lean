@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonRegular
+public import DifferentialGeometry.Topology.Circle.RegularValue
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClass
 
 @[expose] public section

@@ -16,7 +16,7 @@ noncomputable section
 
 open Multiplicative
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.Algebra.Matrix
 
 abbrev ClosedTriangleGL := (Matrix (Fin 2) (Fin 2) ℂ)ˣ
 
@@ -204,4 +204,4 @@ theorem closedTriangle_neg_one_mem_center (x : ClosedTriangleGL) :
     x * (-1) * x⁻¹ = -1 := by
   rw [mul_neg_one, neg_mul, mul_inv_cancel]
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.Algebra.Matrix

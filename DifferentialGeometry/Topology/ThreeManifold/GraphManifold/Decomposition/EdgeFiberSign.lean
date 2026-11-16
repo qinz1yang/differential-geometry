@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CuspFaceModel
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CompactDomain
+public import DifferentialGeometry.Topology.Ehresmann.DiskPieceCompactDomain
 public import DifferentialGeometry.Topology.Maps.Proper.FibreNeighborhood
 public import DifferentialGeometry.Topology.RelativeInterior
 

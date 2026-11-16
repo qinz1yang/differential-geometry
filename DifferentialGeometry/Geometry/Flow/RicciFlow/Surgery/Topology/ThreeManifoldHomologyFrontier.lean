@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassRealizationCriterion
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LocalOrientationClassGeneratorCriterion
+public import DifferentialGeometry.Topology.Homology.LocalOrientationClassGeneratorCriterion
 public import Mathlib.Algebra.Homology.HomologicalComplexBiprod
 public import Mathlib.Algebra.Homology.Opposite
 public import Mathlib.Analysis.Convex.GaugeRescale

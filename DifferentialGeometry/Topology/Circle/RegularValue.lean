@@ -16,7 +16,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology
 
 attribute [local instance] finrank_real_complex_fact'
 
@@ -150,4 +150,4 @@ theorem circle_exists_regular_mem {f : Circle → Circle} (hf : ContMDiff (𝓡 
     apply circle_mfderiv_ne_zero_of_im hf (Circle.exp (-θp))
     exact hgne
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology

@@ -23,7 +23,7 @@ noncomputable section
 open Set Function Filter Manifold
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Collapse.EdgeDisk
+namespace DifferentialGeometry.Topology.Ehresmann
 
 open DifferentialGeometry.Topology
 
@@ -136,7 +136,7 @@ theorem mfderiv_ne_zero_of_descent (O : TopologicalSpace.Opens Y)
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc
 
-theorem edgeCompactDomain_of_faces74 (O : TopologicalSpace.Opens Y)
+theorem edgeCompactDomain_of_faces (O : TopologicalSpace.Opens Y)
     (proj : O → B) (hproj : ContMDiff I IB ∞ proj) (height : O → ℝ) (L : ℝ) (M₂ : Set Y)
     (hdisk : ∀ c, ∃ φ : ClosedCell 2 → Y, Continuous φ ∧
       range φ = Subtype.val '' {x : O | proj x = c ∧ height x ≤ L})
@@ -185,4 +185,4 @@ theorem edgeCompactDomain_of_faces74 (O : TopologicalSpace.Opens Y)
   exact ⟨U, hc₀U, b, hb,
     descent_zero_of_mem_frontier U.isOpen hb.continuousOn hinter hc₀U hc₀, hdb, hinter⟩
 
-end DifferentialGeometry.Geometry.Collapse.EdgeDisk
+end DifferentialGeometry.Topology.Ehresmann

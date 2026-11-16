@@ -14,7 +14,7 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Topology
 
 open DifferentialGeometry.Analysis.ODE
 
@@ -279,4 +279,4 @@ theorem exists_graphIsotopy_compactSupport [CompactSpace Q] {n : ℕ∞} {a b ρ
 
 end Graph
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Topology

@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Geometry.Manifold.Instances.Sphere
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.GraphIsotopy
+public import DifferentialGeometry.Topology.Diffeomorph.GraphLevelIsotopy
 
 @[expose] public section
 

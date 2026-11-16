@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 open Set
 
-namespace DifferentialGeometry.Geometry.Fibration
+namespace DifferentialGeometry.Topology
 
 theorem isConnected_compl_openTube {X : Type*} [TopologicalSpace X] [ConnectedSpace X]
     {T : Set X} (hfront : IsConnected (frontier T)) :
@@ -64,4 +64,4 @@ theorem isConnected_compl_openTube {X : Type*} [TopologicalSpace X] [ConnectedSp
     rw [inter_comm v u]
     exact hZdis
 
-end DifferentialGeometry.Geometry.Fibration
+end DifferentialGeometry.Topology

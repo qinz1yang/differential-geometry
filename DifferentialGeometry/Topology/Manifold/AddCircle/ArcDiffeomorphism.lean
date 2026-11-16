@@ -22,7 +22,7 @@ noncomputable section
 open Set Filter
 open scoped ContDiff Topology Manifold
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
+namespace DifferentialGeometry.Topology.Manifold.AddCircle
 
 def periodize (v : ℝ) (φ : ℝ → ℝ) (s : ℝ) : ℝ := φ (v + Int.fract (s - v))
 
@@ -769,4 +769,4 @@ theorem exists_addCircle_diffeo_arc {β β' : ℝ → AddCircle (1 : ℝ)} {T₁
   change e'.symm (k₁ (e (β t))) = β' t
   rw [← hlift t (hIcc ht), hk₁ t ht, hlift' t (hIcc ht), Diffeomorph.symm_apply_apply]
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
+end DifferentialGeometry.Topology.Manifold.AddCircle

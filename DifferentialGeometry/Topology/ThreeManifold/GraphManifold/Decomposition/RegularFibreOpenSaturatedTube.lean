@@ -115,7 +115,7 @@ public import Mathlib.Topology.Sheaves.EtaleSpace
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.UniformSpace.Dini
 public import Mathlib.Topology.UniformSpace.OfCompactT2
-public import DifferentialGeometry.Geometry.Fibration.SaturatedTube
+public import DifferentialGeometry.Topology.Fibration.BundleChartSaturation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RegularFibreTube
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Action.Units

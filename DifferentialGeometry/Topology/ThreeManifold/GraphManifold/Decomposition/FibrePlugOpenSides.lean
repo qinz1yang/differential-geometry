@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugTwoComponentsTopology
+public import DifferentialGeometry.Topology.Connected.TwoOpenSides
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugZeroImage
 
 @[expose] public section

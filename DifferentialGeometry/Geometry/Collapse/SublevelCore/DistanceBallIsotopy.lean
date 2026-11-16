@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DistanceCrossing
+public import DifferentialGeometry.Topology.Homeomorph.SublevelIsotopy
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.GradientBand
 
 @[expose] public section

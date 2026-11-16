@@ -12,7 +12,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
+namespace DifferentialGeometry.Topology
 
 def realShift (d : ℝ) : ℝ ≃ₘ[ℝ] ℝ where
   toEquiv := Equiv.addRight d
@@ -68,4 +68,4 @@ theorem exists_levelMatch {a b c a' b' c' δ : ℝ} (hδ : 0 ≤ δ) (ha : a < c
       hRfix (t + (c' - c)) (by rw [mem_Ioi, not_lt]; linarith [ht.2])]
     ring
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
+end DifferentialGeometry.Topology

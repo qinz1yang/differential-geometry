@@ -13,7 +13,7 @@ open Set Function Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+namespace DifferentialGeometry.Topology
 
 variable {X : Type u} [TopologicalSpace X]
 variable (A : Bool → Set X) (Z : Set X)
@@ -155,4 +155,4 @@ theorem twoOpenSides_components_card : Nat.card (ConnectedComponents ↥(Zᶜ)) 
   rw [Nat.card_congr (twoOpenSidesComponentsEquiv A Z hA hd ho hz)]
   simp
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+end DifferentialGeometry.Topology

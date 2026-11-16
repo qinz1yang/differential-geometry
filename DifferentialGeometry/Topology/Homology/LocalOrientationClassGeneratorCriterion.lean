@@ -12,9 +12,10 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology
 
 open DifferentialGeometry.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 section ZsmulBasisCriterion
 
@@ -130,4 +131,4 @@ theorem bijective_zsmul_of_puncturedBoundaryClassDetectingFunctional_of_unique_r
   ThreeManifold.bijective_zsmul_of_forall_absoluteToRelative_eq_and_injective o x z hz
     (localOrientationClass_generator_of_exists_functional_eq_one o x hF) hinj
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology
