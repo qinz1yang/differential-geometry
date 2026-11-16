@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Fibration.Boundary
 public import DifferentialGeometry.Analysis.Calculus.LipschitzFamily
 public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SeifertArithmetic
+public import DifferentialGeometry.Analysis.Real.PlatonicReciprocals
 import all Mathlib.Analysis.Normed.Group.Constructions
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real

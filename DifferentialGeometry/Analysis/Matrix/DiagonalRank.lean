@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Analysis.Matrix
 
 def diagonalMatrixRank (t : ℝ) : ℕ :=
   (Matrix.diagonal (fun i : Fin 3 => if i = (0 : Fin 3) then (1 : ℝ) else t)).rank
@@ -67,6 +67,6 @@ theorem pointwise_rank_ne_two_not_constant :
     omega
   omega
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Analysis.Matrix
 
 end

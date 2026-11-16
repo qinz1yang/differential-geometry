@@ -3,31 +3,21 @@ module
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.BoundaryExtension.ClosedInterval
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.BoundaryExtension.SeeleyTimeExtension
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DiffeomorphismFamily.ChartBridge
-public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.BoundedC0Semigroup
-public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.Basic
-public import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
 public import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
 public import DifferentialGeometry.Geometry.Metric.Perturbation.Pointwise
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Pullback
-
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis.ODE
 
 open Bundle
 open scoped _root_.Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
 open DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.RicciFlow.DeTurck
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
 
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -373,4 +363,4 @@ theorem forward_flow_existence_onesided_of_jointsmooth_field
     forward_flow_existence_smooth_neighborhood_of_jointsmooth_field (I := I) X_DT T hT hsmooth0
   exact ⟨Φ, hΦ0, hdiffeo, hode, hcont0, hbundle0, horbit, hsection⟩
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.ODE

@@ -534,6 +534,21 @@ theorem maximalRegularityDuhamelMap_lipschitzWith (hT : 0 < T)
   rw [show ((2 : ℝ≥0) : ℝ) = (2 : ℝ) from by norm_num]
   exact h
 
+omit [NeZero (Module.finrank ℝ E)] in
+theorem forcing_continuous_interior
+    (g_bg : SmoothRiemannianMetric I M) (a : ℕ) {T : ℝ}
+    (u₁ : ℝ → TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 1))
+    (N_cont : TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 1) →
+      TensorHs (I := I) (M := M) g_bg 0 2 (a : ℝ))
+    (hN_cont : Continuous N_cont)
+    (hcont : ∀ ε : ℝ, 0 < ε → ContinuousOn u₁ (Set.Icc ε T))
+    :
+    ∀ ε : ℝ, 0 < ε →
+      ContinuousOn (fun s => (N_cont (u₁ s) :
+        TensorHs (I := I) (M := M) g_bg 0 2 (a : ℝ))) (Set.Icc ε T) := by
+  intro ε hε
+  exact hN_cont.comp_continuousOn (hcont ε hε)
+
 end QuasiLinear
 end Parabolic
 end Analysis

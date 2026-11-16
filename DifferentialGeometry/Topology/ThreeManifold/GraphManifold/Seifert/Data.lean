@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Thurston.Models
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SeifertArithmetic
+public import DifferentialGeometry.Analysis.Real.PlatonicReciprocals
 
 @[expose] public section
 

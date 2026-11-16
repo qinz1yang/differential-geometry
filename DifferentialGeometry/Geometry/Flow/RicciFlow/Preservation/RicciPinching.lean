@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Weak
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricVariation
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Barrier.MetricGainControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.PositiveRicci
 
 @[expose] public section

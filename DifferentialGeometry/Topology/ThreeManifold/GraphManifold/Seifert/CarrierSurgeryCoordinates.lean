@@ -14,7 +14,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Geometry.Metric.Gluing
 public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SeifertArithmetic
+public import DifferentialGeometry.Analysis.Real.PlatonicReciprocals
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Module.Defs

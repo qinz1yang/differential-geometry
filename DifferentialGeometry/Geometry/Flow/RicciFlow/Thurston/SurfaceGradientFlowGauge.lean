@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.ForwardFlow
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.BoundaryExtension.OneSidedForwardFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Properties
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Gradient

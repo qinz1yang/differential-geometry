@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.TimeDependentH2
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Regularity.DuhamelBootstrap
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Regularity.DuhamelCrossScale
 import all DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.H2
 import all DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.TimeDependentH2
 

@@ -19,7 +19,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis.Parabolic
 
 open Bundle
 open DifferentialGeometry.Tensor0SBundle
@@ -1706,4 +1706,4 @@ theorem shiftNBasisScaled
     (shiftNAtBasis (I := I) (M := M) delta g basis A) r (basis 0) (basis 0)]
   rw [shiftNAtBasis_comp_shiftBlock (I := I) (M := M) hreal hblock]
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.Parabolic

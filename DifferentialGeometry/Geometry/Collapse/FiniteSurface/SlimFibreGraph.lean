@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Splitting.Distance
 public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingFrame
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimGraph
+public import DifferentialGeometry.Analysis.Real.InterpolationBounds
 public import DifferentialGeometry.Analysis.Calculus.Inverse.MonotoneRoot
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom

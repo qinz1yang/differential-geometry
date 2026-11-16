@@ -9,7 +9,7 @@ public import Mathlib.Tactic
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Analysis
 
 private lemma sorted_shape (a b c : ℕ) (ha : 2 ≤ a) (hab : a ≤ b) (hbc : b ≤ c)
     (h : a * b * c < b * c + a * c + a * b) :
@@ -97,4 +97,4 @@ theorem sum_div_ne_zero_of_three_cones (p : Fin 3 → ℕ) (q : Fin 3 → ℤ)
   rw [← Equiv.sum_comp σ, Fin.sum_univ_three]
   exact ne_zero_of_shape _ _ _ _ _ _ (hp _) (hcop _) (hcop _) (hcop _) hσ
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Analysis

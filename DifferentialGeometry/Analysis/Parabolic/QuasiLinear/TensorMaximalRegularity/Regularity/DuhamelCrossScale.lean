@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Trace
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Parabolic
+open DifferentialGeometry.Analysis.Parabolic
     DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 
@@ -15,7 +15,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
@@ -273,83 +273,6 @@ theorem duhamelReprL2_ae_le
   rw [hcoe, hrepr]
   exact ht
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
-
-namespace DifferentialGeometry.RicciFlow
-
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
-open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
-variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-  [T2Space M] [SigmaCompactSpace M]
-
-variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
-
-def duhamelCross (g : SmoothRiemannianMetric I M) (r s : ℕ) (a : ℝ)
-    {T : ℝ} (hT : 0 < T)
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
-    CrossScaleField (I := I) (M := M) g r s a T :=
-  IntrinsicSpectral.duhamelCross (I := I) (M := M)
-    g r s a hT u₀ f
-
-omit [BoundarylessManifold I M] in
-theorem duhamelRepr_toFun
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (a : ℝ)
-    {T : ℝ} (hT : 0 < T)
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
-    {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) :
-    tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
-        (show a ≤ a + 1 by linarith)
-        ((duhamelCross (I := I) (M := M) g r s a hT u₀ f).repr t) =
-      (maximalRegularityDuhamelMap (I := I) (M := M) a hT u₀ f).toFun t := by
-  simpa only [duhamelCross] using
-    IntrinsicSpectral.duhamelRepr_toFun (I := I) (M := M)
-      g r s a hT u₀ f ht
-
-omit [BoundarylessManifold I M] in
-theorem duhamelRepr_field_ae
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (a : ℝ)
-    {T : ℝ} (hT : 0 < T)
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
-    (fun t => (duhamelCross (I := I) (M := M)
-        g r s a hT u₀ f).repr t) =ᵐ[timeMeasure T]
-      fun t => tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
-        (show a + 1 ≤ a + 2 by linarith)
-        (maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT u₀ f t) := by
-  simpa only [duhamelCross] using
-    IntrinsicSpectral.duhamelRepr_field_ae (I := I) (M := M)
-      g r s a hT u₀ f
-
-omit [BoundarylessManifold I M] in
-theorem duhamelRepr_ball
-    (g₀ : SmoothRiemannianMetric I M) {T R : ℝ}
-    (hT : 0 < T)
-    (f : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2
-      ((1 : ℕ) : ℝ)) T)
-    (hR : 0 ≤ R)
-    (hstate : ∀ᵐ t ∂(timeMeasure T),
-      maximalRegularityDuhamelSolutionField (I := I) (M := M) ((1 : ℕ) : ℝ) hT
-          (0 : TensorHs (I := I) (M := M) g₀ 0 2
-            (((1 : ℕ) : ℝ) + 2)) f t ∈
-        lowerState (I := I) (M := M) g₀ 1 R) :
-    ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ‖(duhamelCross (I := I) (M := M) g₀ 0 2
-        ((1 : ℕ) : ℝ) hT 0 f).repr t‖ ≤ R := by
-  simpa only [duhamelCross] using
-    IntrinsicSpectral.duhamelRepr_ball (I := I) (M := M)
-      g₀ hT f hR hstate
-
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.Parabolic
 
 end

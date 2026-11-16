@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 
 @[expose] public section
@@ -94,5 +95,19 @@ theorem exists_continuousOn_unique_root {Z : Type*} [TopologicalSpace Z] {f : �
     have := hval _ hT z
     rwa [hfT, abs_sub_comm] at this
   · exact (hmono z).injOn ht (hTspec s hs z).1 (hts.trans (hTspec s hs z).2.symm)
+
+theorem exists_continuousOn_root_of_deriv {Z : Type*} [TopologicalSpace Z] {f : ℝ × Z → ℝ}
+    {a b c : ℝ} (hf : Continuous f)
+    (hderiv : ∀ z, ∀ t ∈ Ioo (-b) b, 0 < deriv (fun t => f (t, z)) t)
+    (hval : ∀ t ∈ Icc (-b) b, ∀ z, |f (t, z) - t| < c) (hc : 0 < c) (habc : a + c ≤ b) :
+    ∃ T : ℝ × Z → ℝ, ContinuousOn T (Icc (-a) a ×ˢ univ) ∧
+      ∀ s ∈ Icc (-a) a, ∀ z, T (s, z) ∈ Ioo (-b) b ∧ f (T (s, z), z) = s ∧
+        |T (s, z) - s| < c ∧ ∀ t ∈ Icc (-b) b, f (t, z) = s → t = T (s, z) := by
+  refine DifferentialGeometry.Analysis.exists_continuousOn_unique_root hf (fun z => ?_) hval hc habc
+  apply strictMonoOn_of_deriv_pos (convex_Icc _ _)
+    (hf.comp (continuous_id.prodMk continuous_const)).continuousOn
+  intro t ht
+  rw [interior_Icc] at ht
+  exact hderiv z t ht
 
 end DifferentialGeometry.Analysis

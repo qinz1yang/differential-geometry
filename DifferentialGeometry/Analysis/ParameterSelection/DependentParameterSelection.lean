@@ -12,7 +12,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.Geometry.Fibration
+namespace DifferentialGeometry.Analysis.ParameterSelection
 
 theorem exists_dependent_parameter_selection {ι κ : Type*} [Finite ι] {r : ι → ι → Prop}
     (hacyclic : ∀ i, ¬ Relation.TransGen r i i) (mode : ι → Fin 3)
@@ -48,4 +48,4 @@ theorem exists_dependent_parameter_selection {ι κ : Type*} [Finite ι] {r : ι
       exact ⟨x, mem_univ x, hx⟩)
   exact ⟨f, hf⟩
 
-end DifferentialGeometry.Geometry.Fibration
+end DifferentialGeometry.Analysis.ParameterSelection

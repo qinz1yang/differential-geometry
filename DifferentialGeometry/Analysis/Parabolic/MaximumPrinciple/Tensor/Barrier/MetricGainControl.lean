@@ -16,7 +16,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis.Parabolic
 
 open Bundle DifferentialGeometry.Tensor0SBundle Set
 open scoped Manifold ContDiff
@@ -448,4 +448,4 @@ theorem metricGainControl_of_metricVariationOn_closedOpen
           lt_of_le_of_lt (le_trans hs.2 hdeltaRawT) hTω⟩)
   · exact hAcont t0 deltaRaw
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.Parabolic
