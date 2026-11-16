@@ -110,6 +110,7 @@ private noncomputable def lpFiberJetLadder_rs
             ((DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad (I := I) g r s i u).toSection x)) ^ ((k : ℝ) / i)
         ∂(Integral.Measure.riemannianVolumeMeasure I M g)) ^ ((i : ℝ) / (2 * k))
 
+omit [BoundarylessManifold I M] in
 private theorem lpFiberJet_logConvex_iteratedCovGrad_rs
     (g : SmoothRiemannianMetric I M) (r s k : ℕ) (hk : 1 ≤ k) :
     ∃ K : ℝ,
@@ -358,6 +359,7 @@ private theorem gn_rs_power_bound
     _ = (K ^ (2 * k ^ 2) * (max 1 V) ^ 2) * Λ₀ ^ (2 * (1 - (j : ℝ) / k)) *
           ak ^ (2 * (j : ℝ) / k) := by ring
 
+omit [BoundarylessManifold I M] in
 theorem gn_rs_bound
     (g : SmoothRiemannianMetric I M) (r s k : ℕ) (_hk : 1 ≤ k) :
     0 ≤ gnRsConst (Module.finrank ℝ E) k
@@ -434,6 +436,7 @@ theorem gn_rs_bound
   rw [← hcj_sq, ← hck_eq, hC]
   exact gn_rs_power_bound c K Λ₀ V j k hc_nn hK1 hΛ₀ hVnn hj0 hjk hc0_eq hpow
 
+omit [BoundarylessManifold I M] in
 theorem exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs
     (g : SmoothRiemannianMetric I M) (r s k : ℕ) (hk : 1 ≤ k) :
     ∃ C : ℝ, 0 ≤ C ∧

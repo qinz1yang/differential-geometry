@@ -45,6 +45,7 @@ theorem order2IterateNspec_nonneg (g : SmoothRiemannianMetric I M)
     0 ≤ order2ConnLapIterateL2Sum (I := I) (M := M) g T :=
   Finset.sum_nonneg (fun _ _ => norm_nonneg _)
 
+omit [BoundarylessManifold I M] in
 theorem exists_order2IterateNspec_le_tensorPouSobolevHsNorm
     (g : SmoothRiemannianMetric I M) :
     ∃ C₁ : ℝ, 0 ≤ C₁ ∧

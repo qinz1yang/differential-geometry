@@ -287,6 +287,7 @@ private theorem normSq_scaled
   · exact (integrable_riemannianFiberNormSq_toSection
       (I := I) (M := M) g r₂ s₂ Y).const_mul c
 
+omit [I.Boundaryless] in
 private theorem slotIns_h1
     (g₀ : SmoothRiemannianMetric I M)
     (N : ContMDiffSection I (E →L[ℝ] E) ∞

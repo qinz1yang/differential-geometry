@@ -48,6 +48,7 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
+omit [I.Boundaryless] in
 private theorem iteratedCovGrad_slotInsertEndoCc_norm_sq_le
     (g : SmoothRiemannianMetric I M) (s i : ℕ)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞

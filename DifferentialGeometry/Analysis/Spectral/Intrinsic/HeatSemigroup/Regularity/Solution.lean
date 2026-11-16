@@ -4628,6 +4628,7 @@ theorem maxreg_solution_jointly_smooth_representative_of_tame_nemytskii
       φ hφ_smooth hcoeff hmodemass
   exact ⟨F, 1 / 2, hδ_lt, hF_small, hF_zero, hF_pin, hF_flow, hF_joint⟩
 
+omit [BoundarylessManifold I M] in
 theorem hs2_opBound_at_two (hDim : Module.finrank ℝ E = 3)
     (g₀ : SmoothRiemannianMetric I M) :
     ∃ C : ℝ, 0 < C ∧ ∀ S : SmoothCcTensor g₀ 0 2,

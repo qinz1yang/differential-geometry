@@ -526,7 +526,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_koszulCovecCc_pointwise (g₀ : Smoo
   linarith [hsum, hR2_nn,
     riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (3 + i) x (PA + PB - PC)]
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 lemma riemannianFiberNormSq_iteratedCovGrad_raisedKoszul_pointwise (g₀ g₁ : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2)
     (htie : ∀ (y : M) (v w : TangentSpace I y),
@@ -540,7 +540,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_raisedKoszul_pointwise (g₀ g₁ : 
   rw [riemannianFiberNormSq_iteratedCovGrad_cometricRaiseSlot0Field_koszul_eq (I := I) (M := M) g₀ T i x]
   exact DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.riemannianFiberNormSq_iteratedCovGrad_koszulCovecCc_pointwise (I := I) (M := M) g₀ T i x
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem sharpFlat_grid_uniform
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ S : ℕ → ℝ, (∀ l, 0 ≤ S l) ∧
@@ -631,7 +631,7 @@ theorem sharpFlat_grid_uniform
         linarith
     _ = (2 * CD l + 2 * cid) * Combinatorics.compositionGrid b l := by ring
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem exists_riemannianFiberNormSq_iteratedCovGrad_sharpFlatEndoCc_tgrid
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ S : ℕ → ℝ, (∀ l, 0 ≤ S l) ∧
@@ -771,7 +771,7 @@ private lemma topOrderSeparated_remainder_le
   rw [← Finset.mul_sum]
   simp only [mul_assoc]
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceSection_topOrderSeparated_le
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Ktop : ℝ, 0 ≤ Ktop ∧ ∃ Kc : ℕ → ℝ, (∀ j, 0 ≤ Kc j) ∧
@@ -1084,7 +1084,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_termSlotPass_connectionDifferenceTer
 
 end CurvatureCoefficientDifferenceJetTower
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem connectionDifference_grid_uniform
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ CA : ℕ → ℝ, (∀ j, 0 ≤ CA j) ∧
@@ -1194,7 +1194,7 @@ theorem connectionDifference_grid_uniform
           ∑ i ∈ Finset.range (j + 1), 10 * ∑ l ∈ Finset.range (j + 1 - i), S l) * G := by
         ring
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem exists_riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceSection_tgrid
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ CA : ℕ → ℝ, (∀ j, 0 ≤ CA j) ∧

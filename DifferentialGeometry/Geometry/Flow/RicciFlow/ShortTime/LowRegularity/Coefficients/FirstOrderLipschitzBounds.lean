@@ -1300,6 +1300,7 @@ theorem sharp_h2_low
   simpa only [covariantJetNormSq, Nat.reduceAdd] using
     (hFlow gm P htie hδ_le hδ0 hδ hsup).2 2 (by omega)
 
+omit [I.Boundaryless] in
 private theorem endo_slot_l2
     (g : SmoothRiemannianMetric I M) (s i : ℕ)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
@@ -1340,6 +1341,7 @@ private theorem endo_slot_l2
   rw [MeasureTheory.integral_const_mul, hint] at hsq
   exact hsq
 
+omit [I.Boundaryless] in
 private theorem endo_slot_h2
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞

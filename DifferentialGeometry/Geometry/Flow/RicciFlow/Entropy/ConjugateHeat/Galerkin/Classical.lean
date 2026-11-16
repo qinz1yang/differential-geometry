@@ -395,6 +395,7 @@ theorem galerkinLimExt_coeff
   rw [galerkinLimExt_mem hτ hlim m ht]
   rfl
 
+omit [BoundarylessManifold I M] in
 theorem galerkinLimExt_zero
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {S : SolutionOn (I := I) (M := M) D}

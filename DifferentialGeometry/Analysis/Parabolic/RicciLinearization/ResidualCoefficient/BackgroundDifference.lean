@@ -425,7 +425,7 @@ private lemma tensor0S_toModel_secondSlot_orthoFrame_sum (g₁ : SmoothRiemannia
   rw [hfinal, hkey]
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma ricciOrderZero_core_pointwise (g₀ g₁ : SmoothRiemannianMetric I M)
     (P : SmoothCcTensor g₀ 0 2)
     (htie : ∀ (y : M) (v w : TangentSpace I y),

@@ -108,7 +108,7 @@ theorem joint_riemannianFiberNormSq_cont
     (I := I) (M := M) g₀ r s x ((Φ t).toSection x),
     DifferentialGeometry.Tensor.TensorRSRiemannianBundle.tensorRSRiemannianInnerCLM_apply]
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] [CompactSpace M] [SigmaCompactSpace M] in
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem covGrad_iter_joint
@@ -132,7 +132,7 @@ theorem covGrad_iter_joint
       exact covGrad_step_jointContMDiffOn (I := I) (M := M) g₀ r (s + j)
         (fun t => iteratedCovGrad (I := I) g₀ r s j (Φ t)) S ih
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] [CompactSpace M] [SigmaCompactSpace M] in
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem joint_jet_riemannianFiberNormSq
@@ -200,7 +200,7 @@ private theorem joint_small
   obtain ⟨x, hxF, hyW⟩ := Set.mem_iUnion₂.mp (hF (Set.mem_univ y))
   exact hloc x t (ht x hxF) y hyW
 
-omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem joint_jet_small
@@ -256,7 +256,7 @@ theorem joint_jet_small
   intro i hip x
   exact ht i (by simp only [Finset.mem_range]; omega) x
 
-omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem joint_jet_bdd

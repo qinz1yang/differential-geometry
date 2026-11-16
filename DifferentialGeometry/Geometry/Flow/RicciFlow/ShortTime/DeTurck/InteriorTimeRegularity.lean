@@ -46,6 +46,7 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [BoundarylessManifold I M]
       [I.Boundaryless] [T2Space M]
 
+omit [BoundarylessManifold I M] in
 theorem deturck_interior_time_regularity
     (g_bg : SmoothRiemannianMetric I M) (a : ℕ) {T : ℝ}
     (u : MaximalRegularitySolutionSpace (I := I) (M := M) (a : ℝ) T)

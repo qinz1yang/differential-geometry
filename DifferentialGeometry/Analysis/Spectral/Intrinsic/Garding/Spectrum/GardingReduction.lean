@@ -63,6 +63,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 variable (g : SmoothRiemannianMetric I M)
 
 open scoped Classical in
+omit [BoundarylessManifold I M] in
 theorem finiteEigenCombo_iterRawConnLap_l2NormSq_le_spectral
     (F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
     (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
@@ -78,6 +79,7 @@ theorem finiteEigenCombo_iterRawConnLap_l2NormSq_le_spectral
     (fun i => TensorEigenIdx.lambda (I := I) (M := M) i)
     (fun i => tensor_lambda_nonneg (I := I) (M := M) i) F c hjk
 
+omit [BoundarylessManifold I M] in
 theorem finiteEigenCombo_iterRawConnLap_l2Norm_le_spectral
     (F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
     (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
@@ -105,6 +107,7 @@ theorem finiteEigenComboHs_norm_eq_sqrt_spectral
   rw [← h_sq, Real.sqrt_sq (norm_nonneg _)]
 
 open scoped Classical in
+omit [BoundarylessManifold I M] in
 theorem eigenSpan_pouHs_le_spectral_of_elliptic
     (F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
     (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (k : ℕ)

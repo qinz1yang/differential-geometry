@@ -93,6 +93,7 @@ private lemma oneMinusConnLapSmoothIter_comp
       rw [h1, ih]
       rfl
 
+omit [BoundarylessManifold I M] in
 private lemma norm_ccTensorToHs_zero_eq_toL2
     (g₀ : SmoothRiemannianMetric I M) (w : SmoothCcTensor g₀ 0 2) :
     ‖ccTensorToHs (I := I) (M := M) g₀ 2 0 w‖ =
@@ -113,6 +114,7 @@ private lemma norm_ccTensorToHs_zero_eq_toL2
     sq_nonneg (‖ccTensorToHs (I := I) (M := M) g₀ 2 0 w‖ -
       ‖SmoothCcTensor.toL2 w‖)]
 
+omit [BoundarylessManifold I M] in
 private lemma norm_ccTensorToHs_even_iter
     (g₀ : SmoothRiemannianMetric I M) (p : ℕ) (w : SmoothCcTensor g₀ 0 2) :
     ‖ccTensorToHs (I := I) (M := M) g₀ 2 ((2 : ℝ) * p) w‖ =
@@ -133,6 +135,7 @@ private lemma norm_ccTensorToHs_even_iter
         ih (oneMinusConnLapSmooth (I := I) g₀ 0 2 w),
         oneMinusConnLapSmoothIter_comp]
 
+omit [BoundarylessManifold I M] in
 private lemma norm_ccTensorToHs_odd_iter
     (g₀ : SmoothRiemannianMetric I M) (p : ℕ) (w : SmoothCcTensor g₀ 0 2) :
     ‖ccTensorToHs (I := I) (M := M) g₀ 2 ((2 : ℝ) * p + 1) w‖ =
@@ -153,6 +156,7 @@ private lemma norm_ccTensorToHs_odd_iter
         ih (oneMinusConnLapSmooth (I := I) g₀ 0 2 w),
         oneMinusConnLapSmoothIter_comp]
 
+omit [BoundarylessManifold I M] in
 private lemma norm_sq_ccTensorToHs_one_eq_toL2_add_covGrad
     (g₀ : SmoothRiemannianMetric I M) (w : SmoothCcTensor g₀ 0 2) :
     ‖ccTensorToHs (I := I) (M := M) g₀ 2 1 w‖ ^ 2 =
@@ -190,6 +194,7 @@ private lemma norm_sq_ccTensorToHs_one_eq_toL2_add_covGrad
     tensorL2Inner_self_eq_norm_toL2_sq (I := I) (M := M) g₀ 0 (2 + 1)
       (covGrad (I := I) (M := M) g₀ 0 2 w)]
 
+omit [BoundarylessManifold I M] in
 theorem smoothCcToTensorHs_even_norm_eq_toL2_iter (g₀ : SmoothRiemannianMetric I M)
     (p : ℕ) (w : SmoothCcTensor g₀ 0 2) :
     ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((2 * p : ℕ) : ℝ) w‖ =
@@ -204,6 +209,7 @@ theorem smoothCcToTensorHs_even_norm_eq_toL2_iter (g₀ : SmoothRiemannianMetric
   exact norm_ccTensorToHs_zero_eq_toL2 (I := I) (M := M) g₀
     (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p w)
 
+omit [BoundarylessManifold I M] in
 theorem smoothCcToTensorHs_odd_norm_sq_eq_toL2_iter_add_covGrad
     (g₀ : SmoothRiemannianMetric I M) (p : ℕ) (w : SmoothCcTensor g₀ 0 2) :
     ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((2 * p + 1 : ℕ) : ℝ) w‖ ^ 2 =
@@ -220,6 +226,7 @@ theorem smoothCcToTensorHs_odd_norm_sq_eq_toL2_iter_add_covGrad
   exact norm_sq_ccTensorToHs_one_eq_toL2_add_covGrad (I := I) (M := M) g₀
     (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p w)
 
+omit [BoundarylessManifold I M] in
 theorem smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap
     (g₀ : SmoothRiemannianMetric I M) (j : ℕ) (w : SmoothCcTensor g₀ 0 2) :
     ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((j + 2 : ℕ) : ℝ) w‖ =

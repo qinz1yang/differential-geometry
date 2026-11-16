@@ -223,6 +223,7 @@ private theorem galerkin_closure
   exact hnf
 
 open scoped Classical in
+omit [BoundarylessManifold I M] in
 private theorem galerkin_initial_energy_bound
     (q : SmoothRiemannianMetric I M) (u0 : SmoothCcTensor q 0 0)
     (Fs : Nat → Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0))

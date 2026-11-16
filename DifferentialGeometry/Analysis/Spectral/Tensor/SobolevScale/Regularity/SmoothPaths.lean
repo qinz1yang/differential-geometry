@@ -76,6 +76,7 @@ private theorem operatorFieldApplication_one (g : SmoothRiemannianMetric I M) (c
   intro A
   rw [ContinuousLinearMap.comp_apply, oneCc_apply (I := I) (M := M)]
 
+omit [BoundarylessManifold I M] in
 theorem ccHs_eq_smoothHs (g : SmoothRiemannianMetric I M) (sigma : ℝ)
     (Phi : SmoothCcTensor g 0 2) :
     ccTensorToHs (I := I) (M := M) g 2 sigma Phi =

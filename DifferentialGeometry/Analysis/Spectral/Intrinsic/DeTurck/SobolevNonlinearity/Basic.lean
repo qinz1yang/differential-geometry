@@ -54,6 +54,7 @@ def deTurckSmoothRemainderTensorHs (g₀ g_bg : SmoothRiemannianMetric I M) (a :
 
 abbrev deTurckSmoothN := @deTurckSmoothRemainderTensorHs
 
+omit [BoundarylessManifold I M] in
 @[simp] theorem deTurckSmoothN_coeff (g₀ g_bg : SmoothRiemannianMetric I M)
     (a : ℕ) (T : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
@@ -96,6 +97,7 @@ theorem smoothCcToTensorHs_denseRange (g₀ : SmoothRiemannianMetric I M) (σ : 
       exact (Function.notMem_support.mp hi).symm
   exact (tensorHsFiniteSupportSubmodule_dense (I := I) (M := M)).mono hsub
 
+omit [BoundarylessManifold I M] in
 theorem smoothCcToTensorHs_add (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
     (S T : SmoothCcTensor g₀ 0 2) :
     smoothCcToTensorHs (I := I) (M := M) g₀ σ (S + T) =
@@ -109,6 +111,7 @@ theorem smoothCcToTensorHs_add (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
         SmoothCcTensor.toL2 S + SmoothCcTensor.toL2 T from map_add _ _ _,
     tensorL2Coeff_add]
 
+omit [BoundarylessManifold I M] in
 theorem smoothCcToTensorHs_neg (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
     (S : SmoothCcTensor g₀ 0 2) :
     smoothCcToTensorHs (I := I) (M := M) g₀ σ (-S) =
@@ -123,6 +126,7 @@ theorem smoothCcToTensorHs_neg (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
   rw [tensorL2Coeff_smul]
   ring
 
+omit [BoundarylessManifold I M] in
 theorem smoothCcToTensorHs_sub (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
     (S T : SmoothCcTensor g₀ 0 2) :
     smoothCcToTensorHs (I := I) (M := M) g₀ σ (S - T) =
@@ -587,6 +591,7 @@ theorem deTurckSmoothRemainderTensorHs_ballLipschitz_dataWeighted_of_symm
     ← smoothCcToTensorHs_sub (I := I) (M := M) g₀ ((a : ℝ) + 2) T T',
     tensorHsInclusion_smoothCcToTensorHs (I := I) (M := M) g₀ _ (T - T')]
 
+omit [BoundarylessManifold I M] in
 theorem smoothCcToTensorHs_smul (g₀ : SmoothRiemannianMetric I M) (σ : ℝ) (c : ℝ)
     (T : SmoothCcTensor g₀ 0 2) :
     smoothCcToTensorHs (I := I) (M := M) g₀ σ (c • T) =
@@ -715,6 +720,7 @@ def radialScaleSmooth (g₀ : SmoothRiemannianMetric I M) (a : ℕ) (R₀ : ℝ)
     (T : SmoothCcTensor g₀ 0 2) : SmoothCcTensor g₀ 0 2 :=
   (min 1 (R₀ / ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) T‖)) • T
 
+omit [BoundarylessManifold I M] in
 theorem norm_smoothCcToTensorHs_radialScaleSmooth_le
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R₀ : ℝ} (hR₀ : 0 ≤ R₀)
     (T : SmoothCcTensor g₀ 0 2) :
@@ -731,6 +737,7 @@ theorem norm_smoothCcToTensorHs_radialScaleSmooth_le
           mul_le_mul_of_nonneg_right hmin_le hn0
       _ = R₀ := by field_simp
 
+omit [BoundarylessManifold I M] in
 theorem smoothCcToTensorHs_radialScaleSmooth_eq_ballRetraction
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ) (R₀ : ℝ) (T : SmoothCcTensor g₀ 0 2) :
     smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2)

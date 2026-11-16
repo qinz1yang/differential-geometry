@@ -354,7 +354,7 @@ private theorem double_trace_jet_four
   norm_num
   simpa only [iteratedCovGrad_zero] using h0
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem full_slot_pointwise
     (g gm : SmoothRiemannianMetric I M)
     (P : SmoothCcTensor g 0 2)

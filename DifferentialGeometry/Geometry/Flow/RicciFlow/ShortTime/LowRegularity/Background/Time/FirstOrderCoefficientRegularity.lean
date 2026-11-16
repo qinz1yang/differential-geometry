@@ -48,6 +48,7 @@ noncomputable abbrev FirstOrderCoefficientRegularity.incl12
   tensorHsInclusion (I := I) (M := M) (g := g)
     (r := 0) (s := 2) (by norm_num)
 
+omit [BoundarylessManifold I M] in
 private theorem incl32_core
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2) :
     FirstOrderCoefficientRegularity.incl32 (I := I) (M := M) g

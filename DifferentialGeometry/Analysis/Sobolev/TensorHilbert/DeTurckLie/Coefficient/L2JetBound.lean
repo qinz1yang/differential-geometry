@@ -210,7 +210,7 @@ private theorem normSq_iteratedCovGrad_le_scaled_of_pointwise
   exact (tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g₀ 1 (1 + i)
     (iteratedCovGrad (I := I) g₀ 1 1 i Y)).symm
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem riemannianFiberNormSq_iteratedCovGrad_deTurckLieCovariantDerivativeInsertionFirstSummand_le
     (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
@@ -226,7 +226,7 @@ private theorem riemannianFiberNormSq_iteratedCovGrad_deTurckLieCovariantDerivat
   rw [pow_one] at h
   exact h
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem riemannianFiberNormSq_iteratedCovGrad_deTurckLieCovariantDerivativeInsertionSecondSummand_le
     (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
@@ -358,6 +358,7 @@ theorem deTurckLieCovariantDerivativeInsertionField_metricPerturbationPath_jetL2
     (norm_nonneg _) (norm_nonneg _) (norm_nonneg _)
     (norm_add_le _ _) hL2A hL2B
 
+omit [I.Boundaryless] in
 theorem normSq_iteratedCovGrad_deTurckLieCovariantDerivativeInsertionField_le (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (i : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 2 2 i (deTurckLieCovariantDerivativeInsertionField (I := I) g₀ g₁ g_bg)‖ ^ 2 ≤
       4 * (Module.finrank ℝ E : ℝ) *
@@ -476,6 +477,7 @@ lemma deTurckLieCovariantDerivativeInsertion_reindex_sub (g₀ : SmoothRiemannia
     reindexCoefficientInputSlotsFiber_apply, reindexCoefficientInputSlotsFiber_apply,
     sub_apply]
 
+omit [I.Boundaryless] in
 theorem normSq_iteratedCovGrad_deTurckLieCovariantDerivativeInsertion_backgroundDifference_le
     (g₀ g₁ g_bg g_ref : SmoothRiemannianMetric I M) (i : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 2 2 i

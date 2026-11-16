@@ -37,6 +37,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M]
 
+omit [BoundarylessManifold I M] in
 theorem ccTensorToHs_add_two_norm_eq_oneMinusConnLap (g : SmoothRiemannianMetric I M)
     (s : ℕ) (σ : ℝ) (S : SmoothCcTensor g 0 s) :
     ‖ccTensorToHs g s (σ + 2) S‖ =

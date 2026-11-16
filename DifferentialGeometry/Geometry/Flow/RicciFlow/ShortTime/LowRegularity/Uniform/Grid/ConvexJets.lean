@@ -127,6 +127,7 @@ structure HasUniformConvexPerturbationJetBounds
             (convexPerturbation (I := I) g T T' s)‖ ^ 2) ≤
           (C.thirdOrder * R) ^ 2)
 
+omit [BoundarylessManifold I M] in
 private theorem convex_hs_norm_le
     (g : SmoothRiemannianMetric I M) (q : ℝ)
     (T T' : SmoothCcTensor g 0 2) {R s : ℝ} (_hR : 0 ≤ R)

@@ -522,6 +522,7 @@ theorem scalarPotHs_app
     simp only [ccToHsLin_apply]
     rw [scalarPotHs_apply_ccTensorToHs, appHs_apply_ccTensorToHs, app_scalarCc]
 
+omit [BoundarylessManifold I M] in
 private theorem ccHs_inc
     (q : SmoothRiemannianMetric I M) {τ σ : Real} (hτσ : τ ≤ σ)
     (U : SmoothCcTensor q 0 0) :

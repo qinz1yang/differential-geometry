@@ -546,7 +546,7 @@ theorem deTurckLieFirstOrderBackgroundLoweredConnectionDifference_eq_neg_lieCorr
     map_neg, neg_apply]
   ring
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem raise_dom_normSq
     (g : SmoothRiemannianMetric I M) (σ : Equiv.Perm (Fin 3))
     (W : SmoothCcTensor g 0 3) (i : ℕ) :

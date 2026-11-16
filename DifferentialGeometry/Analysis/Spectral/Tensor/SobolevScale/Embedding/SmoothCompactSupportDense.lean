@@ -50,6 +50,7 @@ noncomputable def ccToHsLin
   map_add' := ccTensorToHs_add (I := I) (M := M) g s σ
   map_smul' := ccTensorToHs_smul (I := I) (M := M) g s σ
 
+omit [BoundarylessManifold I M] in
 @[simp] theorem ccToHsLin_apply
     (g : SmoothRiemannianMetric I M) (s : ℕ) (σ : ℝ)
     (S : SmoothCcTensor g 0 s) :
@@ -57,6 +58,7 @@ noncomputable def ccToHsLin
       ccTensorToHs (I := I) (M := M) g s σ S :=
   rfl
 
+omit [BoundarylessManifold I M] in
 theorem ccToHsLin_repr
     (g : SmoothRiemannianMetric I M) (s : ℕ) {σ : ℝ} (hσ : 0 ≤ σ)
     (v : TensorHs (I := I) (M := M) g 0 s σ)
@@ -70,6 +72,7 @@ theorem ccToHsLin_repr
     tensorHsSmoothRepr_toL2 (I := I) (M := M) hσ v hv,
     tensorHsToL2_tensorL2Coeff (I := I) (M := M) hσ]
 
+omit [BoundarylessManifold I M] in
 theorem ccToHs_eigen
     (g : SmoothRiemannianMetric I M) (s : ℕ) {σ : ℝ} (hσ : 0 ≤ σ)
     (i : Parabolic.TensorSpectral.TensorEigenIdx
@@ -99,6 +102,7 @@ theorem ccToHs_eigen
   rw [← hre, ← ccToHsLin_apply]
   exact ccToHsLin_repr (I := I) (M := M) g s hσ v hv
 
+omit [BoundarylessManifold I M] in
 theorem ccToHsLin_dense
     (g : SmoothRiemannianMetric I M) (s : ℕ) {σ : ℝ} (hσ : 0 ≤ σ) :
     DenseRange (ccToHsLin (I := I) (M := M) g s σ) := by

@@ -1028,8 +1028,7 @@ theorem connectionDifferenceMetricLoweringCoefficient_metricPerturbationPath_joi
   have hout := jointlySmoothCcTensorFamily_ccOperatorFieldComp (I := I) (M := M) g hins hinner
   simpa only [S, connectionDifferenceMetricLoweringCoefficient] using hout
 
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem connectionDifferenceMetricLoweringCoefficient_apply
     (g gm : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     (hT : ∀ (x : M) (u v : TangentSpace I x),
@@ -1174,8 +1173,7 @@ theorem connectionDifferenceQuadraticCurvatureDerivativeCoefficient_metricPertur
           (jointlySmoothCcTensorFamily_add (I := I) (M := M) g h₀ hqb) h₂) h₃) h₄) h₅
   simpa only [S, connectionDifferenceQuadraticCurvatureDerivativeCoefficient] using hout
 
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem connectionDifferenceQuadraticCurvatureDerivativeCoefficient_apply
     (g gm : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     (hT : ∀ (x : M) (u v : TangentSpace I x),
@@ -1765,7 +1763,7 @@ theorem lieCorrectionQuadraticFirstDerivativeCoefficient_metricPerturbationPath_
     jointlySmoothCcTensorFamily_ccOperatorFieldComp (I := I) (M := M) g hpair hσ
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem lieCorrectionQuadraticFirstDerivativeCoefficient_apply
     (g gm : SmoothRiemannianMetric I M)
     (P W : SmoothCcTensor g 0 2)
@@ -3408,6 +3406,7 @@ theorem exists_connectionDifferenceContravariantInsertionField_covariantJetNormS
       mul_le_mul_of_nonneg_left hs (by norm_num)
     _ = (B R * (1 + A)) ^ 2 := by simp only [B]; ring
 
+omit [I.Boundaryless] in
 theorem iteratedCovGrad_slotInsertEndoCc_normSq_le
     (g : SmoothRiemannianMetric I M) (s i : ℕ)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
@@ -3448,6 +3447,7 @@ theorem iteratedCovGrad_slotInsertEndoCc_normSq_le
   rw [MeasureTheory.integral_const_mul, hint] at hsq
   exact hsq
 
+omit [I.Boundaryless] in
 theorem covariantJetNormSq_slotInsertEndoCc_le
     (g : SmoothRiemannianMetric I M) (s m : ℕ)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞

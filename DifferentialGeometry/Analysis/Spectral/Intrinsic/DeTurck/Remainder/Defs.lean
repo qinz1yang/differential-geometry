@@ -93,6 +93,7 @@ def smoothCcToTensorHs (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
     smoothCcTensor_tensorL2Coeff_weighted_summable (I := I) (M := M) g₀ σ T
       (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
 
+omit [BoundarylessManifold I M] in
 @[simp] theorem smoothCcToTensorHs_coeff (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
     (T : SmoothCcTensor g₀ 0 2)
     (i : Parabolic.TensorSpectral.TensorEigenIdx
@@ -103,6 +104,7 @@ def smoothCcToTensorHs (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
         (SmoothCcTensor.toL2 T) i :=
   rfl
 
+omit [BoundarylessManifold I M] in
 @[simp] theorem smoothCcToTensorHs_zero (g₀ : SmoothRiemannianMetric I M) (σ : ℝ) :
     smoothCcToTensorHs (I := I) (M := M) g₀ σ (0 : SmoothCcTensor g₀ 0 2) = 0 := by
   refine DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorHs.ext ?_
@@ -112,12 +114,14 @@ def smoothCcToTensorHs (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
   rw [tensorL2Coeff_eq_inner, inner_zero_right]
   rfl
 
+omit [BoundarylessManifold I M] in
 theorem norm_smoothCcToTensorHs_zero_le (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
     {R : ℝ} (hR : 0 ≤ R) :
     ‖smoothCcToTensorHs (I := I) (M := M) g₀ σ (0 : SmoothCcTensor g₀ 0 2)‖ ≤ R := by
   rw [smoothCcToTensorHs_zero, norm_zero]
   exact hR
 
+omit [BoundarylessManifold I M] in
 theorem finiteEigenComboHs_eq (g₀ : SmoothRiemannianMetric I M)
     (F : Finset (Parabolic.TensorSpectral.TensorEigenIdx
       (I := I) (M := M) g₀ 0 2))

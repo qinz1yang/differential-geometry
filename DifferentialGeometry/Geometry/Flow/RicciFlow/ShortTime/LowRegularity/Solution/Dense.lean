@@ -32,6 +32,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M]
 
+omit [BoundarylessManifold I M] in
 private theorem realize_at_thr
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
@@ -66,6 +67,7 @@ private theorem realize_at_thr
     (mul_le_mul_of_nonneg_right hdelta (Real.sqrt_nonneg _))
     (Real.sqrt_nonneg _)
 
+omit [BoundarylessManifold I M] in
 theorem realizeOfLE
     (g₀ : SmoothRiemannianMetric I M) {δ R Q : ℝ} (hRQ : R ≤ Q)
     (hrealQ : ∀ T : SmoothCcTensor g₀ 0 2,

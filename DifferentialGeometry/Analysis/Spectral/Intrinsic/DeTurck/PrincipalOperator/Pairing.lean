@@ -79,6 +79,7 @@ private local instance rank4End2Space
     NormedSpace ℝ (rank4End2 (I := I) (M := M) g) :=
   ContinuousLinearMap.toNormedSpace
 
+omit [BoundarylessManifold I M] in
 private theorem incl_core
     (g : SmoothRiemannianMetric I M) {s : ℕ}
     {τ σ : ℝ} (hτσ : τ ≤ σ) (W : SmoothCcTensor g 0 s) :
@@ -130,6 +131,7 @@ private theorem traceH1_core
   exact appHs_apply_ccTensorToHs (I := I) (M := M) g 4 2 1
     (cometricDoubleTraceField (I := I) g 2) V
 
+omit [I.Boundaryless] in
 private theorem pcoeff_iteratedCovGrad_le
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2) (i : ℕ) :

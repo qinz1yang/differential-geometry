@@ -135,6 +135,7 @@ theorem lowRegularityFirstOrderActionTime_memLp
       hmeas hΦ hΦ haffine
   exact ⟨hmeas, hbound, hmem⟩
 
+omit [BoundarylessManifold I M] in
 private theorem highCorePair {Y : Type*} [SeminormedAddCommGroup Y]
     (g : SmoothRiemannianMetric I M) {C : ℝ}
     (F : LowerScaleTime.ThirdOrderDenseCore (I := I) (M := M) g → Y)

@@ -37,6 +37,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
+omit [I.Boundaryless] in
 theorem iteratedCovGrad_slotInsertEndoCc_one_le_three_mul_slotInsertEndoCc_zero
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (i : ℕ)
@@ -98,7 +99,7 @@ theorem iteratedCovGrad_slotInsertEndoCc_one_le_three_mul_slotInsertEndoCc_zero
         ‖iteratedCovGrad (I := I) g 1 1 i
           (slotInsertEndoCc (I := I) (M := M) g 0 Λ)‖]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem riemannianFiberNormSq_slotInsertEndoCc_metricComparisonEndomorphismField_le
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (x : M) :
@@ -123,6 +124,7 @@ theorem riemannianFiberNormSq_slotInsertEndoCc_metricComparisonEndomorphismField
     exact hb
   linarith
 
+omit [I.Boundaryless] in
 theorem iteratedCovGrad_slotInsertEndoCc_metricComparisonEndomorphismField_succ_eq_zero
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (m : ℕ) :
@@ -135,6 +137,7 @@ theorem iteratedCovGrad_slotInsertEndoCc_metricComparisonEndomorphismField_succ_
     (I := I) (M := M) g m, norm_zero, mul_zero] at h
   exact le_antisymm h (norm_nonneg _)
 
+omit [I.Boundaryless] in
 private theorem idSlotJet
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :

@@ -42,6 +42,7 @@ private local instance tensorRSNormedAddCommGroupOfRiemannianBundle
   Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
     (E := fun y : M => Tensor0SBundle.TensorRSSpace r s I y) x
 
+omit [BoundarylessManifold I M] in
 private lemma cometricDoubleTraceField_iteratedCovGrad_norm_le
     (g₀ : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g₀ 0 2) (i : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 4 2 i (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)‖ ≤

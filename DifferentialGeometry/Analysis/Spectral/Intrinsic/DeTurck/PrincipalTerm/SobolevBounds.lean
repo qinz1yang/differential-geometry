@@ -45,6 +45,7 @@ private local instance tensorRSNormedAddCommGroupOfRiemannianBundle
   Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
     (E := fun y : M => Tensor0SBundle.TensorRSSpace r s I y) x
 
+omit [BoundarylessManifold I M] in
 theorem smoothCcToTensorHs_zero_norm_eq (g₀ : SmoothRiemannianMetric I M)
     (X : SmoothCcTensor g₀ 0 2) :
     ‖smoothCcToTensorHs (I := I) (M := M) g₀ 0 X‖ =
@@ -68,12 +69,14 @@ theorem smoothCcToTensorHs_zero_norm_eq (g₀ : SmoothRiemannianMetric I M)
   nlinarith [hsq, hnn_lhs, hnn_rhs, sq_nonneg
     (‖smoothCcToTensorHs (I := I) (M := M) g₀ 0 X‖ - ‖SmoothCcTensor.toL2 X‖)]
 
+omit [BoundarylessManifold I M] in
 theorem smoothCcToTensorHs_norm_order_congr (g₀ : SmoothRiemannianMetric I M)
     {σ σ' : ℝ} (h : σ = σ') (T : SmoothCcTensor g₀ 0 2) :
     ‖smoothCcToTensorHs (I := I) (M := M) g₀ σ T‖ =
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ σ' T‖ := by
   subst h; rfl
 
+omit [BoundarylessManifold I M] in
 theorem smoothCcToTensorHs_inner_order_congr (g₀ : SmoothRiemannianMetric I M)
     {σ σ' : ℝ} (h : σ = σ') (S T : SmoothCcTensor g₀ 0 2) :
     (inner ℝ (smoothCcToTensorHs (I := I) (M := M) g₀ σ S)
@@ -82,6 +85,7 @@ theorem smoothCcToTensorHs_inner_order_congr (g₀ : SmoothRiemannianMetric I M)
         (smoothCcToTensorHs (I := I) (M := M) g₀ σ' T) : ℝ) := by
   subst h; rfl
 
+omit [BoundarylessManifold I M] in
 private lemma smoothCcToTensorHs_rawConnLap_coeff (g₀ : SmoothRiemannianMetric I M)
     (σ : ℝ) (T₀ : SmoothCcTensor g₀ 0 2)
     (i : Parabolic.TensorSpectral.TensorEigenIdx
@@ -109,6 +113,7 @@ private lemma smoothCcToTensorHs_rawConnLap_coeff (g₀ : SmoothRiemannianMetric
   rw [pow_one] at hdiag
   linear_combination -hdiag
 
+omit [BoundarylessManifold I M] in
 private lemma smoothCcToTensorHs_two_le_connLap_add (g₀ : SmoothRiemannianMetric I M)
     (T₀ : SmoothCcTensor g₀ 0 2) :
     ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((2 : ℕ) : ℝ) T₀‖ ≤
@@ -176,6 +181,7 @@ private lemma smoothCcToTensorHs_two_le_connLap_add (g₀ : SmoothRiemannianMetr
   refine le_of_sq_le_sq ?_ (by positivity)
   nlinarith [hsq, hs2, mul_nonneg (mul_nonneg hsqrt2_nn hb_nn) hc_nn]
 
+omit [BoundarylessManifold I M] in
 lemma delta_nonneg_of_ball_gFibreOpBound [Nonempty M] (g₀ : SmoothRiemannianMetric I M)
     (a : ℕ) {R₀ : ℝ} (hR₀ : 0 ≤ R₀) {δ : ℝ}
     (hδ_fibre : ∀ (T₀ : SmoothCcTensor g₀ 0 2),
@@ -356,6 +362,7 @@ theorem term_realize_Hs_norm_zero_le [Nonempty M]
             (Real.sqrt 2 + Real.sqrt Cgap) *
           ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((0 : ℝ) + 1) T₀‖ := by ring
 
+omit [BoundarylessManifold I M] in
 lemma smoothCcToTensorHs_add_two_le_rawTensorConnLapSmooth_add (g₀ : SmoothRiemannianMetric I M)
     (k : ℕ) (u : SmoothCcTensor g₀ 0 2) :
     ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 2 : ℕ) : ℝ) u‖ ≤
@@ -427,6 +434,7 @@ lemma smoothCcToTensorHs_add_two_le_rawTensorConnLapSmooth_add (g₀ : SmoothRie
   refine le_of_sq_le_sq ?_ (by positivity)
   nlinarith [hsq, hs2, mul_nonneg (mul_nonneg hsqrt2_nn hb_nn) hc_nn]
 
+omit [BoundarylessManifold I M] in
 lemma smoothCcToTensorHs_rawConnLap_order_le (g₀ : SmoothRiemannianMetric I M)
     (k : ℕ) (u : SmoothCcTensor g₀ 0 2) :
     ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k : ℕ) : ℝ)
@@ -456,6 +464,7 @@ lemma smoothCcToTensorHs_rawConnLap_order_le (g₀ : SmoothRiemannianMetric I M)
     nlinarith [hbase_nn, sq_nonneg ci, hlam_nn, mul_nonneg hbase_nn (sq_nonneg ci)]
   exact le_of_sq_le_sq hsq hnn
 
+omit [BoundarylessManifold I M] in
 lemma smoothCcToTensorHs_norm_mono (g₀ : SmoothRiemannianMetric I M)
     {σ τ : ℝ} (hστ : σ ≤ τ) (w : SmoothCcTensor g₀ 0 2) :
     ‖smoothCcToTensorHs (I := I) (M := M) g₀ σ w‖ ≤

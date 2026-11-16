@@ -147,6 +147,7 @@ def deTurckGeometricN (g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     smoothCcTensor_tensorL2Coeff_weighted_summable (I := I) (M := M) g_bg
       (a : ℝ) (deTurckRemainderSection (I := I) g_bg u) (hCompact (I := I) g_bg)
 
+omit [BoundarylessManifold I M] in
 @[simp] theorem deTurckGeometricN_coeff (g_bg : SmoothRiemannianMetric I M)
     (a : ℕ) (u : TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 1))
     (i : Parabolic.TensorSpectral.TensorEigenIdx
@@ -156,6 +157,7 @@ def deTurckGeometricN (g_bg : SmoothRiemannianMetric I M) (a : ℕ)
         (SmoothCcTensor.toL2 (deTurckRemainderSection (I := I) g_bg u)) i :=
   rfl
 
+omit [BoundarylessManifold I M] in
 theorem deTurckGeometricN_of_not_realizable (g_bg : SmoothRiemannianMetric I M)
     (a : ℕ) (u : TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 1))
     (hu : ¬ isRealizableMetricPerturbationAt (I := I) g_bg u) :

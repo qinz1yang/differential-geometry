@@ -533,7 +533,7 @@ theorem omRecover_add
           (ccTensor02Symm (I := I) (M := M) g₀ T) := by
   exact palatiniOmRecover_eq_idEndo_add_raise (I := I) (M := M) g₀ g₁ T htie
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem palatiniOmRecover_gridWindow (g₀ : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} :
     ∃ C : ℕ → ℝ, (∀ l, 0 ≤ C l) ∧
@@ -629,6 +629,7 @@ theorem palatiniOmRecover_gridWindow (g₀ : SmoothRiemannianMetric I M)
     nlinarith only [hW1, hcid_nn, hfrδ_nn]
   linarith only [hA, hB, hstep]
 
+omit [I.Boundaryless] in
 private theorem palatiniLambdaSlotInsert3_gridWindow (g₀ : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} :
     ∃ C : ℕ → ℝ, (∀ l, 0 ≤ C l) ∧

@@ -89,6 +89,7 @@ noncomputable def lowBackgroundRep
     SmoothCcTensor g 0 2 :=
   Classical.choose x.property
 
+omit [BoundarylessManifold I M] in
 private theorem lowBackgroundRep_spec
     (g : SmoothRiemannianMetric I M)
     (x : LowerScaleTime.SecondOrderDenseCore (I := I) (M := M) g) :
@@ -135,6 +136,7 @@ noncomputable def highBackgroundRep
     SmoothCcTensor g 0 2 :=
   Classical.choose x.property
 
+omit [BoundarylessManifold I M] in
 private theorem highBackgroundRep_spec
     (g : SmoothRiemannianMetric I M)
     (x : LowerScaleTime.ThirdOrderDenseCore (I := I) (M := M) g) :

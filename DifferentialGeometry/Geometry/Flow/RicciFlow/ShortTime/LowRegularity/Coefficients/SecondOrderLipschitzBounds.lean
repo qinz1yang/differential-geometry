@@ -796,6 +796,7 @@ private theorem jet3_smul_c2
   rw [iteratedCovGrad_smul, norm_smul, Real.norm_eq_abs]
   rw [mul_pow, sq_abs]
 
+omit [I.Boundaryless] in
 private theorem insert1_iteratedCovGrad_le
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (i : ℕ)

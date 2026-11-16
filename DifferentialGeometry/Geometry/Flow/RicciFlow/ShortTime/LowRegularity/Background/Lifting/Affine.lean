@@ -45,6 +45,7 @@ noncomputable def lowerScaleForceBackground
   incl21Background (I := I) (M := M) g
     (zeroStateDeTurckRemainderH2 (I := I) (M := M) g gB)
 
+omit [BoundarylessManifold I M] in
 theorem lowerScaleForceBackground_eq_ccTensorToHs
     (g gB : SmoothRiemannianMetric I M) :
     lowerScaleForceBackground (I := I) (M := M) g gB =

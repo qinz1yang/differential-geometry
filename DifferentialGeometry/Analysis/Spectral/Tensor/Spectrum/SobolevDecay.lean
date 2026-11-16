@@ -63,6 +63,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (eigenvectorSmooth) in
+omit [BoundarylessManifold I M] in
 theorem ccSpectralEmbed_eigenvectorSmooth_norm_sq
     (g : SmoothRiemannianMetric I M) (σ : ℝ)
     (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
@@ -117,6 +118,7 @@ private theorem eigen_coeff
   exact horth j i
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (eigenvectorSmooth) in
+omit [BoundarylessManifold I M] in
 theorem ccEigen_norm_sq
     (g : SmoothRiemannianMetric I M) (s : ℕ) (σ : ℝ)
     (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 s) :
@@ -140,6 +142,7 @@ theorem ccEigen_norm_sq
   rw [tsum_ite_eq i]
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (eigenvectorSmooth) in
+omit [BoundarylessManifold I M] in
 private theorem eigen_cc_norm
     (g : SmoothRiemannianMetric I M) (s k : ℕ)
     (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 s) :

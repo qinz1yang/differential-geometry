@@ -396,6 +396,7 @@ section BalLadder
 
 variable (g₀ : SmoothRiemannianMetric I M)
 
+omit [BoundarylessManifold I M] in
 lemma DeTurckRemainderPrincipalTerm.smoothCcToTensorHs_norm_natCast_congr (g₀ : SmoothRiemannianMetric I M)
     (T₀ : SmoothCcTensor g₀ 0 2) {k k' : ℕ} (h : k = k') :
     ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k : ℕ) : ℝ) T₀‖ =
@@ -972,6 +973,7 @@ lemma natCast_two_mul_add_one_add_one (p : ℕ) :
   push_cast
   ring
 
+omit [BoundarylessManifold I M] in
 lemma DeTurckRemainderPrincipalTerm.connLapIterate_operatorFieldApplication_sobolevHs_bound_of_high_order
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R₀ : ℝ} (hR₀ : 0 ≤ R₀)
@@ -2807,6 +2809,7 @@ private lemma sq_le_three_of_le_add_add_two {x y z w : ℝ}
   nlinarith [mul_le_mul hxyz hxyz hx (by positivity), sq_nonneg (y - z),
     sq_nonneg (y - 2 * w), sq_nonneg (z - 2 * w)]
 
+omit [BoundarylessManifold I M] in
 theorem smoothCcToTensorHs_rawTensorConnLapSmooth_le
     (g₀ : SmoothRiemannianMetric I M) (σ : ℝ) (T : SmoothCcTensor g₀ 0 2) :
     ‖smoothCcToTensorHs (I := I) (M := M) g₀ σ

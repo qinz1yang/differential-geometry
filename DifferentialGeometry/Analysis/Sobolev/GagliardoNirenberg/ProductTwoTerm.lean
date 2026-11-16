@@ -150,6 +150,7 @@ theorem young_inequality_two_term
     _ ≤ CS * CT * (wi * (ΛT ^ 2 * NS ^ 2) + wl * (ΛS ^ 2 * NT ^ 2)) :=
         mul_le_mul_of_nonneg_left hyoung (by positivity)
 
+omit [BoundarylessManifold I M] in
 theorem exists_integrated_iteratedCovGrad_diagonalProductGrid_twoTerm_le
     (g : SmoothRiemannianMetric I M) (s₁ s₂ k : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -534,6 +535,7 @@ theorem exists_integrated_iteratedCovGrad_diagonalProductGrid_twoTerm_le
     rw [hc]
     ring
 
+omit [BoundarylessManifold I M] in
 theorem exists_integrated_diagonalProductGrid_twoTerm_pair_le
     (g : SmoothRiemannianMetric I M) (s₁ s₂ k j : ℕ) :
     ∃ Cd : ℝ, 0 ≤ Cd ∧
@@ -796,6 +798,7 @@ private theorem young_term_split_scaled
     _ ≤ CS * CT * (t * X + (1 / t) ^ k * Y) :=
         mul_le_mul_of_nonneg_left hXY (by positivity)
 
+omit [BoundarylessManifold I M] in
 theorem exists_integrated_iteratedCovGrad_antiDiagGrid_topTerm_scaled_le
     (g : SmoothRiemannianMetric I M) (s₁ s₂ k : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧

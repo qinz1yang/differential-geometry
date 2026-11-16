@@ -380,7 +380,7 @@ private noncomputable def secondCovDerivCommutatorSum
         (fun y : M => S.toSection y) x)
       (unitZeroSec (I := I) (M := M) x)
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma slot0Curry_secondCovDeriv_sub_eq_commutatorSum
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     {V X : Π b : M, TangentSpace I b}
@@ -437,6 +437,7 @@ private lemma wrap_carrierSevenInner_eq
     tensor0SToTensorRS_unitZeroSec, tensor0SToTensorRS_unitZeroSec, tensor0SToTensorRS_unitZeroSec,
     tensor0SToTensorRS_unitZeroSec]
 
+omit [I.Boundaryless] in
 private lemma slot0_read_curv_eq_sum_carrier
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     {X : Π b : M, TangentSpace I b}
@@ -570,6 +571,7 @@ private lemma frameSum_secondCovDeriv_pair_eq_zero
   rw [smul_neg]
   abel
 
+omit [I.Boundaryless] in
 lemma slot0_read_curv_eq_frameFree
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     {X : Π b : M, TangentSpace I b}
@@ -1227,6 +1229,7 @@ private lemma pointwiseTensorCurv_sum_weighted_bound
       rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
       ring
 
+omit [I.Boundaryless] in
 private lemma pointwiseTensorCurv_fiberNormSq_squared_bound
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M)
     (Kpure Cd Cc : ℕ → ℝ)

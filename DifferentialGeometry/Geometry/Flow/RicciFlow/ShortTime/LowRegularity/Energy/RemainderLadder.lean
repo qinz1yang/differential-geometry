@@ -69,6 +69,7 @@ theorem operatorFieldApplication_cap_hs_le
   · intro C₂ T₀ hball hsup hjets m
     simpa only [mul_assoc] using hmain hR₀ C₂ T₀ hball hsup hjets m
 
+omit [BoundarylessManifold I M] in
 private lemma hsMono (g₀ : SmoothRiemannianMetric I M)
     {σ τ : ℝ} (hστ : σ ≤ τ) (w : SmoothCcTensor g₀ 0 2) :
     ‖smoothCcToTensorHs (I := I) (M := M) g₀ σ w‖ ≤

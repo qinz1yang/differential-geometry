@@ -120,6 +120,7 @@ theorem tensorL2Inner_eq_tsum_l2Coeff_cross
   rw [show (⟪SmoothCcTensor.toL2 A, b i⟫_ℝ : ℝ) = ⟪b i, SmoothCcTensor.toL2 A⟫_ℝ from
     real_inner_comm _ _]
 
+omit [BoundarylessManifold I M] in
 private theorem rawConnLapIter_l2NormSq_eq_tsum
     (g₀ : SmoothRiemannianMetric I M) (s t : ℕ) (S : SmoothCcTensor g₀ 0 s) :
     ‖SmoothCcTensor.toL2 (rawTensorConnLapIter (I := I) g₀ 0 s t S)‖ ^ 2 =
@@ -140,6 +141,7 @@ private theorem rawConnLapIter_l2NormSq_eq_tsum
   set L := TensorEigenIdx.lambda (I := I) (M := M) m with hL_def
   rw [mul_pow, ← pow_mul, mul_comm t 2, (even_two_mul t).neg_pow L]
 
+omit [BoundarylessManifold I M] in
 private theorem covGrad_rawConnLapIter_l2NormSq_eq_tsum
     (g₀ : SmoothRiemannianMetric I M) (s i : ℕ) (S : SmoothCcTensor g₀ 0 s) :
     ‖covGrad (I := I) (M := M) g₀ 0 s
@@ -180,6 +182,7 @@ private theorem covGrad_rawConnLapIter_l2NormSq_eq_tsum
   rw [hpow, (odd_two_mul_add_one i).neg_pow L]
   ring
 
+omit [BoundarylessManifold I M] in
 private theorem spectralModeMass_succ_le_smoothCcToTensorHs_succ_normSq
     (g₀ : SmoothRiemannianMetric I M) (n : ℕ) (u : SmoothCcTensor g₀ 0 2) :
     ∑' m : Parabolic.TensorSpectral.TensorEigenIdx
@@ -233,6 +236,7 @@ private theorem spectralModeMass_succ_le_smoothCcToTensorHs_succ_normSq
       1 + TensorEigenIdx.lambda (I := I) (M := M) m := by linarith
   exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hL_nn hle (n + 1)) (sq_nonneg _)
 
+omit [BoundarylessManifold I M] in
 private theorem cc_raw_hs_le
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (σ : ℝ)
     (T : SmoothCcTensor g₀ 0 s) :
@@ -299,6 +303,7 @@ private theorem cc_raw_hs_le
           (sq_nonneg (tensorL2Coeff (I := I) (M := M) hc
             (SmoothCcTensor.toL2 T) m)))
 
+omit [BoundarylessManifold I M] in
 private theorem cc_mass_le
     (g₀ : SmoothRiemannianMetric I M) (s n : ℕ)
     (u : SmoothCcTensor g₀ 0 s) :
@@ -338,6 +343,7 @@ private theorem cc_mass_le
       exact mul_le_mul_of_nonneg_right
         (pow_le_pow_left₀ hlam (by linarith) (n + 1)) (sq_nonneg _)
 
+omit [BoundarylessManifold I M] in
 theorem covGrad_rawTensorConnLapIter_l2Norm_le_ccSpectralEmbed_odd
     (g₀ : SmoothRiemannianMetric I M) (i : ℕ) (S : SmoothCcTensor g₀ 0 2) :
     ‖covGrad (I := I) (M := M) g₀ 0 2
@@ -1235,6 +1241,7 @@ private theorem iteratedCovGrad_l2NormSq_succ_le_rawConnLap_base_add_lower
   rw [hLHS_norm_sq, hweitz, hbase_eq, hbase_toL2]
   exact sub_error_le_combined hbase_le hpair_bound
 
+omit [BoundarylessManifold I M] in
 private theorem spectralModeMass_base0
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (u : SmoothCcTensor g₀ 0 s) :
     ‖SmoothCcTensor.toL2 (iteratedCovGrad (I := I) g₀ 0 s (0 + 1) u)‖ ^ 2 =

@@ -60,6 +60,7 @@ private lemma tensorSobolevWeight_sqrt_mul
   rw [hpow]
   exact (Real.sqrt_sq (pow_nonneg hbase m)).symm
 
+omit [BoundarylessManifold I M] in
 theorem abs_inner_oneMinusConnLap_pow_le
     (g : SmoothRiemannianMetric I M) (s m : ℕ) (hm : 1 ≤ m)
     (W A : SmoothCcTensor g 0 s) :

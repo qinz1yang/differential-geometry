@@ -1479,7 +1479,7 @@ private theorem deTurckVectorFieldCovariantDerivativeEndomorphismInsertLowered_o
         ‖iteratedCovGrad (I := I) g₀ 0 2 i
           (deTurckVectorFieldCovariantDerivativeEndomorphismBilinConnectionDifferenceTerm (I := I) (M := M) g₀ g₁ g_bg)‖)]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma
     deTurckVectorFieldCovariantDerivativeEndomorphismInsert_iteratedCovGrad_fiber_norm_sq_eq_bilin
     (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
@@ -1494,6 +1494,7 @@ private lemma
   exact riemannianFiberNormSq_iteratedCovGrad_cometricRaiseSlot0Field_eq (I := I) (M := M) g₀ 0
     (deTurckVectorFieldCovariantDerivativeEndomorphismBilin (I := I) (M := M) g₀ g₁ g_bg) i x
 
+omit [I.Boundaryless] in
 private lemma deTurckVectorFieldCovariantDerivativeEndomorphismInsert_iteratedCovGrad_norm_eq_bilin (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
     (i : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 1 1 i

@@ -1121,6 +1121,7 @@ theorem galerkinLim_mode_c1
           (galerkinLimVelocity_cont hτ.le hlim)).mono Ioo_subset_Icc_self
     exact hvel.congr fun t ht ↦ (galerkinLim_mode_deriv hτ hlim ht i).deriv
 
+omit [BoundarylessManifold I M] in
 theorem galerkinLim_ftc
     {D : RealTimeInterval}
     {S : SolutionOn (I := I) (M := M) D}
@@ -1443,6 +1444,7 @@ theorem galerkinLimExt_smooth
   intro k
   exact hfin k m
 
+omit [BoundarylessManifold I M] in
 theorem scalar_galerkin_limit
     {D : RealTimeInterval}
     {S : SolutionOn (I := I) (M := M) D}

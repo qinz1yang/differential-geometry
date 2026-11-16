@@ -51,6 +51,7 @@ private theorem ccBilin_smul
   rw [ccTensorBilin_apply, ccTensorBilin_apply, ccTensorModel_smul,
     smul_apply, smul_eq_mul]
 
+omit [BoundarylessManifold I M] in
 private theorem ccToHs_neg
     (g : SmoothRiemannianMetric I M) (σ : ℝ)
     (T : SmoothCcTensor g 0 2) :
@@ -59,6 +60,7 @@ private theorem ccToHs_neg
   rw [show -T = (-1 : ℝ) • T by simp, ccTensorToHs_smul]
   simp
 
+omit [BoundarylessManifold I M] in
 theorem ccTensorToHs_sub
     (g : SmoothRiemannianMetric I M) (σ : ℝ)
     (T U : SmoothCcTensor g 0 2) :
@@ -77,6 +79,7 @@ noncomputable def symmRep
     SmoothCcTensor g 0 2 :=
   Classical.choose x.property
 
+omit [BoundarylessManifold I M] in
 private theorem symmRep_spec
     (g : SmoothRiemannianMetric I M) (σ : ℝ)
     (x : symmCore (I := I) (M := M) g σ) :
@@ -294,6 +297,7 @@ theorem symmHs_le
     dist_zero_right, dist_zero_right] at h
   exact h
 
+omit [BoundarylessManifold I M] in
 private theorem hsIncl_core
     (g : SmoothRiemannianMetric I M) {τ σ : ℝ}
     (hτσ : τ ≤ σ) (T : SmoothCcTensor g 0 2) :
@@ -448,6 +452,7 @@ noncomputable def lowRadial
           (ccTensor02Symm (I := I) (M := M) g T)‖)) •
     ccTensor02Symm (I := I) (M := M) g T
 
+omit [BoundarylessManifold I M] in
 @[simp] theorem lowRadial_zero
     (g : SmoothRiemannianMetric I M) (ρ : ℝ) :
     lowRadial (I := I) (M := M) g ρ
@@ -459,6 +464,7 @@ noncomputable def lowRadial
         (0 : SmoothCcTensor g 0 2)
   rw [lowRadial, hs, smul_zero]
 
+omit [BoundarylessManifold I M] in
 theorem lowRadial_embed
     (g : SmoothRiemannianMetric I M) (ρ : ℝ)
     (T : SmoothCcTensor g 0 2) :
@@ -469,6 +475,7 @@ theorem lowRadial_embed
           (ccTensor02Symm (I := I) (M := M) g T)) := by
   rw [lowRadial, ccTensorToHs_smul, ballRetraction]
 
+omit [BoundarylessManifold I M] in
 theorem lowRadial_norm
     (g : SmoothRiemannianMetric I M) {ρ : ℝ} (hρ : 0 ≤ ρ)
     (T : SmoothCcTensor g 0 2) :
@@ -496,6 +503,7 @@ theorem lowRadial_eq_self
     rw [lowRadial, hS, smul_zero]
   · rw [lowRadial, min_eq_left ((one_le_div hz).mpr hT), one_smul]
 
+omit [BoundarylessManifold I M] in
 theorem lowRadial_symm
     (g : SmoothRiemannianMetric I M) (ρ : ℝ)
     (T : SmoothCcTensor g 0 2)
@@ -557,6 +565,7 @@ abbrev LowOrderOperators.incl32 (g : SmoothRiemannianMetric I M) :
   tensorHsInclusion (I := I) (M := M) (g := g)
     (r := 0) (s := 2) (by norm_num)
 
+omit [BoundarylessManifold I M] in
 private theorem incl32_ccToHs
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2) :
     LowOrderOperators.incl32 (I := I) (M := M) g
@@ -566,6 +575,7 @@ private theorem incl32_ccToHs
   funext i
   simp only [LowOrderOperators.incl32, tensorHsInclusion_coeff_apply, ccTensorToHs_coeff]
 
+omit [BoundarylessManifold I M] in
 theorem lowRadial_h3_eq
     (g : SmoothRiemannianMetric I M) (ρ : ℝ)
     (T : SmoothCcTensor g 0 2) :
@@ -688,6 +698,7 @@ noncomputable def highRep
     SmoothCcTensor g 0 2 :=
   Classical.choose x.property
 
+omit [BoundarylessManifold I M] in
 private theorem highRep_spec
     (g : SmoothRiemannianMetric I M) (x : highCore (I := I) (M := M) g) :
     ccToHsLin (I := I) (M := M) g 2 (3 : ℝ)
@@ -1039,6 +1050,7 @@ noncomputable def lowRep
     SmoothCcTensor g 0 2 :=
   Classical.choose x.property
 
+omit [BoundarylessManifold I M] in
 private theorem lowRep_spec
     (g : SmoothRiemannianMetric I M) (x : lowCore (I := I) (M := M) g) :
     ccToHsLin (I := I) (M := M) g 2 (2 : ℝ)
@@ -1297,6 +1309,7 @@ theorem zeroBound
     (mul_nonneg hδ (Real.sqrt_nonneg _))
     (Real.sqrt_nonneg _)
 
+omit [BoundarylessManifold I M] in
 theorem exists_lowRadius
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :

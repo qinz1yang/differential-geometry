@@ -548,6 +548,7 @@ private theorem curvCap (g₀ : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ1 : 1
     (capAdd (I := I) (M := M) g₀ P h1 h2)
 
 open DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower in
+omit [I.Boundaryless] in
 private theorem revEndoAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (_hδ₀ : δ₀ < 1) (s : ℕ) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)

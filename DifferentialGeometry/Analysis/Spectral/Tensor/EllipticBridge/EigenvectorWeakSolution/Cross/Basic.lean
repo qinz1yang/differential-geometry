@@ -120,7 +120,7 @@ private lemma prependCovGradSlot_tsupport_subset
       (covGrad (I := I) (M := M) g r s S) hx_notin
   rw [hfst, hsnd, sub_zero]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem tensorCovDerivCrossLeft_integral_eq_inner
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ζ : C^∞⟮I, M; ℝ⟯) (w : SmoothCcTensorH1 g r s)

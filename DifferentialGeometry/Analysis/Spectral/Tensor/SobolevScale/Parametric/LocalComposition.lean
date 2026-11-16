@@ -23,11 +23,13 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℝ M]
 
 local notation "I" => 𝓘(ℝ, ℝ)
 
+omit [BoundarylessManifold I M] in
 private theorem ccTensorToHs_sub
     (g : SmoothRiemannianMetric I M) (S T : SmoothCcTensor g 0 0) :
     ccTensorToHs g 0 1 (S - T) = ccTensorToHs g 0 1 S - ccTensorToHs g 0 1 T :=
   (ccToHsLin g 0 1).map_sub S T
 
+omit [BoundarylessManifold 𝓘(ℝ, ℝ) M] in
 private theorem scalar0_sub_norm_le_piLp
     (g : SmoothRiemannianMetric I M) (S T : ι → SmoothCcTensor g 0 0) (x : M) :
     ‖(fun i => TensorRSField.scalar0 (S i).toSection x) -

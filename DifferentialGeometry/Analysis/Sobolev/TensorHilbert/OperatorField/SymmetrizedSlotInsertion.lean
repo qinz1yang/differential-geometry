@@ -47,6 +47,7 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
+omit [I.Boundaryless] in
 private theorem iteratedCovGrad_slotInsertEndoCc_normSq_le
     (g : SmoothRiemannianMetric I M) (s i : ℕ)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
@@ -87,6 +88,7 @@ private theorem iteratedCovGrad_slotInsertEndoCc_normSq_le
   rw [MeasureTheory.integral_const_mul, hint] at hsq
   exact hsq
 
+omit [I.Boundaryless] in
 private theorem covariantJetNormSq_slotInsertEndoCc_le
     (g : SmoothRiemannianMetric I M) (s m : ℕ)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
@@ -123,6 +125,7 @@ noncomputable def symmetrizedSlotInsertion
       (Equiv.swap (0 : Fin 2) 1) X)
     (Equiv.swap (0 : Fin 2) 1)
 
+omit [I.Boundaryless] in
 theorem covariantJetNormSq_symmetrizedSlotInsertion_le
     (g : SmoothRiemannianMetric I M) (k : ℕ)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞

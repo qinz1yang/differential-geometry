@@ -223,6 +223,7 @@ theorem bilin_smoothRem_symm (g₀ g_bg : SmoothRiemannianMetric I M)
   bilin_symm_of_ccTensor02Symm (I := I) (M := M) g₀
     (ccTensor02Symm_smoothRem (I := I) (M := M) g₀ g_bg T hδ_lt hδ hT) x v w
 
+omit [BoundarylessManifold I M] in
 theorem smoothN_eq_embed (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (T : SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : gFibreOpBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ) :

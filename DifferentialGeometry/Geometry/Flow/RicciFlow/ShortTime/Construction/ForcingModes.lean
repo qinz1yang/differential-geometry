@@ -55,6 +55,7 @@ theorem forcing_continuous_interior
   exact hN_cont.comp_continuousOn (hcont ε hε)
 
 open MeasureTheory in
+omit [BoundarylessManifold I M] in
 theorem permode_sum_hasderivat
     (g_bg : SmoothRiemannianMetric I M) (a : ℕ) {T : ℝ}
     (u : MaximalRegularitySolutionSpace (I := I) (M := M) (a : ℝ) T)

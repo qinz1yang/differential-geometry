@@ -387,6 +387,7 @@ theorem finite_symm_scale
     connIter_ccTensor02Symm (I := I) (M := M), SmoothCcTensor.toFun_smul,
     tensorL2Inner_smul_left, hsymm_pair, hsymmA]
 
+omit [BoundarylessManifold I M] in
 theorem finite_repr_norm
     (g : SmoothRiemannianMetric I M) (s m : ℕ)
     (T : TensorHs (I := I) (M := M) g 0 s 0)

@@ -77,7 +77,7 @@ private lemma jetEnvelope_covGrad_one_le (g₀ : SmoothRiemannianMetric I M)
 
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem exists_perMetric_linearizedRicciFirstOrderFib_le_of_jetEnvelope
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (B : ℝ) :
     ∃ Λ : ℝ, 0 ≤ Λ ∧
@@ -171,7 +171,7 @@ theorem exists_perMetric_linearizedRicciFirstOrderFib_le_of_jetEnvelope
 
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem exists_riemannianFiberNormSq_linearizedRicciFirstOrderFib_metricPerturbationPath_le_of_jetEnvelope
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (B : ℝ) :
     ∃ Λ : ℝ, 0 ≤ Λ ∧
@@ -234,7 +234,7 @@ theorem exists_riemannianFiberNormSq_linearizedRicciFirstOrderFib_metricPerturba
 
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem exists_firstOrderKoszul_metricPerturbationPath_pointwise_le_of_jetEnvelope
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (B : ℝ) :
     ∃ Λarm1 : ℝ, 0 ≤ Λarm1 ∧

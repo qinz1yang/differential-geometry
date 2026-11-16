@@ -37,12 +37,14 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
+omit [BoundarylessManifold I M] in
 theorem smoothCcToTensorHs_eq_ccToHs (g : SmoothRiemannianMetric I M) (σ : ℝ)
     (S : SmoothCcTensor g 0 2) :
     smoothCcToTensorHs (I := I) (M := M) g σ S =
       ccTensorToHs (I := I) (M := M) g 2 σ S :=
   TensorHs.ext (funext fun _ => rfl)
 
+omit [BoundarylessManifold I M] in
 theorem tensorHsCongr_smoothCc (g : SmoothRiemannianMetric I M) {a b : ℝ}
     (hab : a = b) (S : SmoothCcTensor g 0 2) :
     tensorHsCongr (I := I) (M := M) g 0 2 hab
@@ -51,6 +53,7 @@ theorem tensorHsCongr_smoothCc (g : SmoothRiemannianMetric I M) {a b : ℝ}
   cases hab
   rfl
 
+omit [BoundarylessManifold I M] in
 theorem tensorHsInclusion_ccToHs (g : SmoothRiemannianMetric I M) {τ σ : ℝ}
     (hτσ : τ ≤ σ) (S : SmoothCcTensor g 0 2) :
     tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2) hτσ
@@ -68,6 +71,7 @@ theorem tensorHsCongr_symm_self (g : SmoothRiemannianMetric I M) {a b : ℝ}
   cases hab
   rfl
 
+omit [BoundarylessManifold I M] in
 theorem norm_smoothCc_congr (g : SmoothRiemannianMetric I M) {a b : ℝ}
     (hab : a = b) (S : SmoothCcTensor g 0 2) :
     ‖smoothCcToTensorHs (I := I) (M := M) g a S‖ =

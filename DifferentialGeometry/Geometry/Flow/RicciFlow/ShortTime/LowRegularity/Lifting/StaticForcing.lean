@@ -90,6 +90,7 @@ theorem staticForce_incl (g₀ g_bg : SmoothRiemannianMetric I M) {τ σ : ℝ}
       staticForce (I := I) (M := M) g₀ g_bg τ :=
   tensorHsInclusion_smoothCcToTensorHs (I := I) (M := M) g₀ hτσ _
 
+omit [BoundarylessManifold I M] in
 theorem staticForce_congr (g₀ g_bg : SmoothRiemannianMetric I M) {a b : ℝ}
     (hab : a = b) :
     tensorHsCongr (I := I) (M := M) g₀ 0 2 hab
@@ -98,6 +99,7 @@ theorem staticForce_congr (g₀ g_bg : SmoothRiemannianMetric I M) {a b : ℝ}
   cases hab
   rfl
 
+omit [BoundarylessManifold I M] in
 theorem staticForcing_eq_zeroStateDeTurckRemainderH2 (g₀ g_bg : SmoothRiemannianMetric I M) :
     zeroStateDeTurckRemainderH2 (I := I) (M := M) g₀ g_bg =
       staticForce (I := I) (M := M) g₀ g_bg (2 : ℝ) := by
@@ -166,12 +168,14 @@ theorem lift_force_incl (g₀ g_bg : SmoothRiemannianMetric I M) (T : ℝ) :
       liftForceLo (I := I) (M := M) g₀ g_bg T :=
   timeConst_static_incl (I := I) (M := M) g₀ g_bg _ T
 
+omit [BoundarylessManifold I M] in
 theorem norm_liftForceHi_le (g₀ g_bg : SmoothRiemannianMetric I M) (T : ℝ)
     {D : ℝ} (hD : ‖staticForce (I := I) (M := M) g₀ g_bg (2 : ℝ)‖ ≤ D) :
     ‖liftForceHi (I := I) (M := M) g₀ g_bg T‖ ≤ D * Real.sqrt T :=
   (norm_timeConstL2_le T _).trans
     (mul_le_mul_of_nonneg_right hD (Real.sqrt_nonneg T))
 
+omit [BoundarylessManifold I M] in
 theorem norm_liftForceLo_le (g₀ g_bg : SmoothRiemannianMetric I M) (T : ℝ)
     {D : ℝ} (hD : ‖staticForce (I := I) (M := M) g₀ g_bg (1 : ℝ)‖ ≤ D) :
     ‖liftForceLo (I := I) (M := M) g₀ g_bg T‖ ≤ D * Real.sqrt T :=

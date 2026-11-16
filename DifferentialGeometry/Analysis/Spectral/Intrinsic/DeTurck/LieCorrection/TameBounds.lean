@@ -706,8 +706,7 @@ private lemma lieCorrectionZero_pbLow_raise_eq (g₀ : SmoothRiemannianMetric I 
       (RicciFlow.DeTurck.connectionDifference (I := I) gA gB x (YZ 0) (YZ 1))
   exact hLHS.trans (hLHSval.trans hRHS.symm)
 
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma lieCorrectionZero_riemannianFiberNormSq_iteratedCovGrad_pbLow_eq (g₀ : SmoothRiemannianMetric I M)
     (P : SmoothCcTensor g₀ 0 2) (gA gB : SmoothRiemannianMetric I M)
     (Ψc : SmoothCcTensor g₀ 1 2)
@@ -744,7 +743,7 @@ lemma lieCorrectionZero_riemannianFiberNormSq_iteratedCovGrad_pbLow_eq (g₀ : S
                 (ccTensor02Symm (I := I) (M := M) g₀ P)))).toSection x) := by
         rw [lieCorrectionZero_pbLow_raise_eq (I := I) (M := M) g₀ P gA gB Ψc hΨc]
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma lieCorrectionZero_normSq_iteratedCovGrad_pbLow_eq (g₀ : SmoothRiemannianMetric I M)
     (P : SmoothCcTensor g₀ 0 2) (gA gB : SmoothRiemannianMetric I M)
     (Ψc : SmoothCcTensor g₀ 1 2)

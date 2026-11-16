@@ -150,7 +150,7 @@ lemma cometricRaiseSlot0Field_sub (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
         rw [Tensor0SSpace.toModel_sub]
         simp only [sub_apply]
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 lemma riemannianFiberNormSq_cometricRaiseSlot0Field_eq (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
     (W : SmoothCcTensor g₀ 0 (s + 2)) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 1 (s + 1) x
@@ -258,6 +258,7 @@ lemma riemannianFiberNormSq_operatorFieldComposition_parallel_argument_residual_
 
 end CurvatureCoefficientDifferenceJetTower
 
+omit [I.Boundaryless] in
 theorem exists_ricEndoBackgroundDifferenceField_top_order_split
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Ktop : ℝ, 0 ≤ Ktop ∧ ∃ Kc : ℕ → ℝ, (∀ i, 0 ≤ Kc i) ∧
@@ -807,6 +808,7 @@ end TopOrderSeparatedRungSlotInsert
 
 section TopOrderSeparatedRungLoweringSplit
 
+omit [I.Boundaryless] in
 theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweringDifference_topOrderSeparated_le
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Ktop : ℝ, 0 ≤ Ktop ∧ ∃ Kc : ℕ → ℝ, (∀ i, 0 ≤ Kc i) ∧
@@ -1346,6 +1348,7 @@ lemma exists_rsDomDomCongrSection_head_transport (g₀ : SmoothRiemannianMetric 
 
 end CurvatureCoefficientDifferenceJetTower
 
+omit [I.Boundaryless] in
 theorem exists_ricciOrderZeroCurvCoeff_sub_top_order_split
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Ktop : ℝ, 0 ≤ Ktop ∧ ∃ Kc : ℕ → ℝ, (∀ i, 0 ≤ Kc i) ∧

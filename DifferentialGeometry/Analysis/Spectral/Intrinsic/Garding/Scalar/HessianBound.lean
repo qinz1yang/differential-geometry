@@ -222,6 +222,7 @@ theorem grad_energy_eq
       rw [← repr_lap_inner (I := I) (M := M) g v hv]
     _ = ‖covGrad (I := I) (M := M) g 0 0 S‖ ^ 2 := htensor.symm
 
+omit [BoundarylessManifold I M] in
 theorem lap_energy_le
     (g : SmoothRiemannianMetric I M)
     (v : TensorHs (I := I) (M := M) g 0 0 2)
@@ -235,6 +236,7 @@ theorem lap_energy_le
     (rawTensorConnLapSmooth (I := I) g 0 0
       (tensorHsSmoothRepr (I := I) (M := M) v hv)), norm_nonneg v]
 
+omit [BoundarylessManifold I M] in
 theorem grad_energy_le
     (g : SmoothRiemannianMetric I M)
     (v : TensorHs (I := I) (M := M) g 0 0 2)
@@ -260,6 +262,7 @@ private theorem du_normSq
     inner0S_differential1FormFun_pair_eq_grad_inner]
   rfl
 
+omit [BoundarylessManifold I M] in
 theorem du_energy_le
     (g : SmoothRiemannianMetric I M)
     (v : TensorHs (I := I) (M := M) g 0 0 2)

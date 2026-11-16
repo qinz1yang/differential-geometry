@@ -72,6 +72,7 @@ private theorem oneMinusConnLapSmoothIter_succ'
   | succ k ih =>
       rw [oneMinusConnLapSmoothIter_succ, ih, ← oneMinusConnLapSmoothIter_succ]
 
+omit [BoundarylessManifold I M] in
 private theorem exists_oneMinusConnLapSmooth_toHs_le_toHs_succ
     (g₀ : SmoothRiemannianMetric I M) (m : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -107,6 +108,7 @@ private theorem exists_oneMinusConnLapSmooth_toHs_le_toHs_succ
     _ = (1 + C₁) * ‖DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensor.toHs
             (g := g₀) (r := 0) (s := 2) (m + 1) U‖ := by ring
 
+omit [BoundarylessManifold I M] in
 private theorem exists_oneMinusConnLapSmoothIter_toHs_le_toHs
     (g₀ : SmoothRiemannianMetric I M) (k : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -191,6 +193,7 @@ private theorem tensorL2Inner_eq_tsum_tensorL2Coeff_cross
     tensorL2Coeff_eq_inner (I := I) (M := M) h_compact (SmoothCcTensor.toL2 B) i]
   rw [real_inner_comm (SmoothCcTensor.toL2 A) (b i)]
 
+omit [BoundarylessManifold I M] in
 private theorem covGrad_rawConnLapIter_l2NormSq_eq_tsum
     (g₀ : SmoothRiemannianMetric I M) (i : ℕ) (S : SmoothCcTensor g₀ 0 2) :
     ‖covGrad (I := I) (M := M) g₀ 0 2
@@ -232,6 +235,7 @@ private theorem covGrad_rawConnLapIter_l2NormSq_eq_tsum
   rw [(odd_two_mul_add_one i).neg_pow L]
   ring
 
+omit [BoundarylessManifold I M] in
 private theorem rawConnLapIter_l2NormSq_eq_tsum
     (g₀ : SmoothRiemannianMetric I M) (t : ℕ) (S : SmoothCcTensor g₀ 0 2) :
     ‖SmoothCcTensor.toL2 (rawTensorConnLapIter (I := I) g₀ 0 2 t S)‖ ^ 2 =

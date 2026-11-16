@@ -523,6 +523,7 @@ theorem exists_affineLowerScaleActionCoefficients_pairing_secondOrder_bound
   have hop := hact AT AU Qt hQt hcoeff
   simpa only [AT, AU, Qt, Q, Q0, Q1] using hop
 
+omit [BoundarylessManifold I M] in
 theorem tensorHsInclusion_ccTensorToHs_two_three
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2) :
     tensorHsInclusion (I := I) (M := M) (g := g)

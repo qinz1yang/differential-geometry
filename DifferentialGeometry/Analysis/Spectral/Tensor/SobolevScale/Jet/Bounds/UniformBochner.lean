@@ -778,6 +778,7 @@ theorem iterRawLap_uniform
           mul_le_mul_of_nonneg_left hinner (hCfun_nn p)
       _ = (Cfun p * ∑ a ∈ Finset.range (2 * i + p + 1), coef a) * FULL := by ring
 
+omit [BoundarylessManifold I M] in
 theorem modeLeJet_uniform
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
@@ -875,6 +876,7 @@ theorem modeLeJet_uniform
       _ = (Cfun 1) ^ 2 * (∑ a ∈ Finset.range (j + 1),
             ‖iteratedCovGrad (I := I) g₀ 0 s a S‖) ^ 2 := by ring
 
+omit [BoundarylessManifold I M] in
 theorem hsCovsum_uniform
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
@@ -1510,6 +1512,7 @@ theorem h2CovsumC_nonneg (K : ℝ) : 0 ≤ h2CovsumC K := by
   unfold h2CovsumC
   positivity
 
+omit [BoundarylessManifold I M] in
 theorem covsum_hs_two
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) {K : ℝ}
     (hact : IsCurvAction0 (I := I) (M := M) g₀ s K)
@@ -1613,6 +1616,7 @@ theorem h3CovsumC_nonneg (K₀ K₁ : ℝ) : 0 ≤ h3CovsumC K₀ K₁ := by
   unfold h3CovsumC
   exact add_nonneg (h2CovsumC_nonneg K₀) (Real.sqrt_nonneg _)
 
+omit [BoundarylessManifold I M] in
 theorem covsum_hs_three
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) {K₀ K₁ : ℝ}
     (hact₀ : IsCurvAction0 (I := I) (M := M) g₀ s K₀)
@@ -2328,6 +2332,7 @@ theorem ellipticLapSum_const
   exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono (by omega))
     (fun i _ _ => norm_nonneg _)
 
+omit [BoundarylessManifold I M] in
 theorem jetEven_const
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
@@ -2453,6 +2458,7 @@ theorem iterRawLap_const
       _ = (iterRawLapC Fc (Module.finrank ℝ E) i p * ∑ a ∈ Finset.range (2 * i + p + 1),
             rawLapIterC Fc (Module.finrank ℝ E) a) * FULL := by ring
 
+omit [BoundarylessManifold I M] in
 theorem modeLeJet_const
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
@@ -2554,6 +2560,7 @@ theorem modeLeJet_const
       _ = iterRawLapC Fc (Module.finrank ℝ E) i 1 ^ 2 * (∑ a ∈ Finset.range (j + 1),
             ‖iteratedCovGrad (I := I) g₀ 0 s a S‖) ^ 2 := by ring
 
+omit [BoundarylessManifold I M] in
 theorem hsCovsum_uniform_const
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
@@ -2869,6 +2876,7 @@ theorem lapCovComm_const
   have h := lapGradComm_const (I := I) (M := M) g₀ Fc hFc hcurv s i 0 S
   simpa only [iteratedCovGrad_zero, Nat.add_zero] using h
 
+omit [BoundarylessManifold I M] in
 theorem jetOdd_const
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
@@ -3017,6 +3025,7 @@ theorem jetOdd_const
     _ = (jetEvenC Fc (Module.finrank ℝ E) k + ellipticEngC Fc (Module.finrank ℝ E) (2 * k) *
           (((k + 1 : ℕ) : ℝ) + (∑ i ∈ Finset.range (k + 1), lapGradCommC Fc (Module.finrank ℝ E) i 0) * jetEvenC Fc (Module.finrank ℝ E) k)) * Nspec := by ring
 
+omit [BoundarylessManifold I M] in
 theorem covsum_hs_uniform_const
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
@@ -3063,6 +3072,7 @@ theorem elliptic_lapSum_uniform
     ellipticEngC_nonneg Fc (Module.finrank ℝ E) (2 * k), ?_⟩
   exact fun j hj S => ellipticLapSum_const (I := I) (M := M) g₀ Fc hFc hcurv s k j hj S
 
+omit [BoundarylessManifold I M] in
 theorem covsum_hs_uniform
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
@@ -3078,6 +3088,7 @@ theorem covsum_hs_uniform
   refine ⟨covsumHsC Fc (Module.finrank ℝ E) n, covsumHsC_nonneg hFc n, ?_⟩
   exact fun S => covsum_hs_uniform_const (I := I) (M := M) g₀ Fc hFc hcurv s n S
 
+omit [BoundarylessManifold I M] in
 theorem jetEven_uniform
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
@@ -3092,6 +3103,7 @@ theorem jetEven_uniform
         C * ‖ccTensorToHs (I := I) (M := M) g₀ s ((2 * k : ℕ) : ℝ) S‖ := by
   exact covsum_hs_uniform (I := I) (M := M) g₀ Fc hFc hcurv s (2 * k)
 
+omit [BoundarylessManifold I M] in
 theorem jetOdd_uniform
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)

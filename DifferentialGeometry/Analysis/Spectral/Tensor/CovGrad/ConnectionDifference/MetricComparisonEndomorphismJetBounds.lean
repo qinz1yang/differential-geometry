@@ -652,7 +652,7 @@ private lemma slotInsert_recovery_decomp
   rw [slotInsertEndoCc_gInvDiffRaised_eq_cometricRaise (I := I) (M := M) g₀ g₁ T htie]
   exact add_comm _ _
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private lemma riemannianFiberNormSq_iteratedCovGrad_SI_M_succ_le
     (g₀ g₁ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     (htie : ∀ (y : M) (v w : TangentSpace I y),
@@ -688,7 +688,7 @@ private lemma riemannianFiberNormSq_iteratedCovGrad_SI_M_succ_le
     g₀ 0
     (ccTensor02Symm (I := I) (M := M) g₀ T) (j + 1) x
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 private lemma riemannianFiberNormSq_operatorFieldApplicationLeibnizPsi_recovery_le
     (g₀ g₁ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     (htie : ∀ (y : M) (v w : TangentSpace I y),
@@ -713,7 +713,7 @@ private lemma riemannianFiberNormSq_operatorFieldApplicationLeibnizPsi_recovery_
       (show 0 + ((m + 1) - k) = (m - k) + 1 by omega)]
     exact riemannianFiberNormSq_iteratedCovGrad_SI_M_succ_le (I := I) (M := M) g₀ g₁ T htie (m - k) x
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 private lemma riemannianFiberNormSq_iteratedCovGrad_SI_F_leibniz_grid_bound
     (g₀ g₁ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     (htie : ∀ (y : M) (v w : TangentSpace I y),
@@ -1012,7 +1012,7 @@ private lemma riemannianFiberNormSq_slotInsertE_zero_le
         rw [← hnE]
         ring
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem
     exists_metricComparisonEndomorphismField_jet_recursion
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -1111,7 +1111,7 @@ private theorem
       (I := I) (M := M) g₀ g₁ T htie m x).trans
       (scalar_bound d a hd ha F G hF hG hbase m)
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem invDiff_zero_uniform
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -1214,7 +1214,7 @@ theorem invDiff_zero_uniform
         (fun j => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + j) x _) (i' + 1))
     exact le_add_of_nonneg_right hD₀nn
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem exists_metricComparisonDifferenceEndomorphismField_covariant_jet_bound
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -1236,7 +1236,7 @@ theorem exists_metricComparisonDifferenceEndomorphismField_covariant_jet_bound
   obtain ⟨C, hC, hbnd⟩ := invDiff_zero_uniform (I := I) (M := M) hδ₀
   exact ⟨C, hC, hbnd g₀⟩
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem invDiff_slot_uniform
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -1268,7 +1268,7 @@ theorem invDiff_slot_uniform
   rw [mul_assoc]
   exact mul_le_mul_of_nonneg_left hchild (Nat.cast_nonneg _)
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem exists_metricComparisonDifferenceEndomorphismField_slot_covariant_jet_bound
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -1290,7 +1290,7 @@ theorem exists_metricComparisonDifferenceEndomorphismField_slot_covariant_jet_bo
   obtain ⟨C, hC, hbnd⟩ := invDiff_slot_uniform (I := I) (M := M) hδ₀
   exact ⟨C, hC, hbnd g₀⟩
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem invDiff_grid_uniform
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -1313,7 +1313,7 @@ theorem invDiff_grid_uniform
   rw [inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (E := E) (I := I) g₀ g₁]
   exact hbnd g₀ g₁ T htie hδ_le hδ0 hbound i x
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem riemannianFiberNormSq_iteratedCovGrad_inverseMetricDifferenceSlotCoefficient_diagonalProductGrid_le
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧

@@ -244,6 +244,7 @@ lemma tensorL2_ext_of_coeff_eq {U V : TensorL2 0 2 g}
   ext k
   exact h k
 
+omit [BoundarylessManifold I M] in
 theorem toL2_rawConnLapSmooth_eigenSmooth
     (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
     SmoothCcTensor.toL2 (rawTensorConnLapSmooth (I := I) g 0 2

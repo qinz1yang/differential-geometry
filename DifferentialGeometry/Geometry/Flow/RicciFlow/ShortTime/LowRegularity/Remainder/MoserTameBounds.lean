@@ -526,6 +526,7 @@ theorem HasMoserTameBounds.sharpFlatEndomorphism (g : SmoothRiemannianMetric I M
   refine (hmain n T g₁ P hpert).2.trans ?_
   exact mul_le_mul_of_nonneg_left (by linarith [hpert.2.2.2 n]) (hKf n)
 
+omit [I.Boundaryless] in
 theorem HasMoserTameBounds.slotInsertEndomorphism {g : SmoothRiemannianMetric I M}
     {T : SmoothCcTensor g 0 2} {A : ℕ → ℝ} {S : ℝ} (s : ℕ)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞

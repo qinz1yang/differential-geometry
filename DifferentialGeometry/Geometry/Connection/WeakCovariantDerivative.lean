@@ -33,7 +33,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem covariantDerivative_chartComponent_ae_eq
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (w : TensorH1Compl (I := I) (M := M) g r s) (α : M)

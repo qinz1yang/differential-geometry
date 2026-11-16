@@ -165,7 +165,7 @@ theorem firstOrderKernel_jet_bound
             ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) :=
   firstOrderKernel_jet_bound_background (I := I) (M := M) g g
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem selfLow_split_bg
     (g g_bg : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     (hT : ∀ (x : M) (u v : TangentSpace I x),
@@ -216,7 +216,7 @@ theorem selfLow_split_bg
   rw [h']
   abel
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem selfLow_split
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     (hT : ∀ (x : M) (u v : TangentSpace I x),

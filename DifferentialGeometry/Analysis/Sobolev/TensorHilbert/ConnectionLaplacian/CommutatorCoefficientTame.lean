@@ -597,6 +597,7 @@ private lemma fixed_coeffContraction_Hs_of_jet_le
         rw [← Finset.sum_mul]
         ring
 
+omit [BoundarylessManifold I M] in
 private lemma coeff_jet_linear_of_sq (g₀ : SmoothRiemannianMetric I M)
     (Kc : ℕ → ℝ) (hKc_nn : ∀ i, 0 ≤ Kc i)
     (Cbr : ℕ → ℝ) (hCbr_nn : ∀ m, 0 ≤ Cbr m)

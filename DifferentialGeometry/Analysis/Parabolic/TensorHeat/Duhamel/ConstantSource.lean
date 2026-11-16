@@ -53,6 +53,7 @@ def constantHeatResponseField (g : SmoothRiemannianMetric I M) (m T c : ℝ) :
     timeL2 (TensorHs g 0 0 (m + 2)) T :=
   (constantHeatResponse g (m + 2) T c).toFunL2
 
+omit [BoundarylessManifold I M] in
 theorem constantHeatResponse_toFun (g : SmoothRiemannianMetric I M)
     (m T c : ℝ) {t : ℝ} (ht : t ∈ Set.Icc 0 T) :
     (constantHeatResponse g m T c).toFun t =
@@ -60,14 +61,17 @@ theorem constantHeatResponse_toFun (g : SmoothRiemannianMetric I M)
   rw [constantHeatResponse]
   exact (timeH1.toFun_mk_const 0 _ ht).trans (zero_add _)
 
+omit [BoundarylessManifold I M] in
 theorem constantHeatResponse_trace0 (g : SmoothRiemannianMetric I M) (m T c : ℝ) :
     timeH1.trace0 _ T (constantHeatResponse g m T c) = 0 := rfl
 
+omit [BoundarylessManifold I M] in
 theorem constantHeatResponse_timeDeriv (g : SmoothRiemannianMetric I M) (m T c : ℝ) :
     timeH1.timeDeriv _ T (constantHeatResponse g m T c) =
       TimeSobolev.const T
         (ccTensorToHs g 0 m (scalarCc g ⟨fun _ => c, contMDiff_const⟩)) := rfl
 
+omit [BoundarylessManifold I M] in
 theorem constantHeatResponseField_inclusion
     (g : SmoothRiemannianMetric I M) (m T c : ℝ) :
     (tensorHsInclusion (g := g) (r := 0) (s := 0)

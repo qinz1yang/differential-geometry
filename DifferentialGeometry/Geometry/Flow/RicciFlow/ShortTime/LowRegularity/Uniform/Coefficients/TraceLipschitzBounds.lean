@@ -553,6 +553,7 @@ private theorem zeroTie (g : SmoothRiemannianMetric I M)
     ccTensorBilinSymm_smul]
   ring
 
+omit [BoundarylessManifold I M] in
 private theorem zeroHs (g : SmoothRiemannianMetric I M) :
     ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
       (0 : SmoothCcTensor g 0 2) = 0 := by
@@ -560,6 +561,7 @@ private theorem zeroHs (g : SmoothRiemannianMetric I M) :
       (0 : ℝ) • (0 : SmoothCcTensor g 0 2) from (zero_smul ℝ _).symm,
     ccTensorToHs_smul, zero_smul]
 
+omit [BoundarylessManifold I M] in
 private theorem movWin (gBase g gm : SmoothRiemannianMetric I M) {Λ ρ Ct : ℝ}
     (hEq : MetricUniformEquivalentOn (I := I) Set.univ gBase g Λ)
     (hρ : 0 < ρ) (hCt : 0 ≤ Ct)

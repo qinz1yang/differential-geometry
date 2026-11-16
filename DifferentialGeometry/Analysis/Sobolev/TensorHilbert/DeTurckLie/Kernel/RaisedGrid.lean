@@ -428,7 +428,7 @@ lemma riemannianFiberNormSq_ccTensor02Symm_zero_le_deTurckLieConnectionDifferenc
   · exact @DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.riemannianFiberNormSq_ccTensor02Symm_zero_le_of_ball
       E _ _ _ (NeZero.mk h0) _ _ _ _ _ _ _ _ g₀ T δ hδ0 hbound x
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 lemma riemannianFiberNormSq_iteratedCovGrad_slotInsert3_deTurckLieConnectionDifferenceDerivativePerturb_le (g₀ : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2) (j : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 4 (4 + j) x

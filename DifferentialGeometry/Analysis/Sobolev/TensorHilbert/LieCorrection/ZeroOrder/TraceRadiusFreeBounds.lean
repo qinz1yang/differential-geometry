@@ -40,7 +40,7 @@ variable
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem trace_grid_of
     (p : ℕ) (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ}
     (CD S : ℕ → ℝ) (hCD_nn : ∀ i, 0 ≤ CD i)

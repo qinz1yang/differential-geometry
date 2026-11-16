@@ -115,7 +115,7 @@ private theorem connectionDifferenceLowOrderOperator_decomposition
               permCoeff (I := I) (M := M) g
                 (Equiv.swap (1 : Fin 3) 2)))) := rfl
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem ricciConnectionPrincipalCoefficient_fiberNormSq_le
     (g gm : SmoothRiemannianMetric I M) {P : SmoothCcTensor g 0 2} {δ : ℝ}
     (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 3)

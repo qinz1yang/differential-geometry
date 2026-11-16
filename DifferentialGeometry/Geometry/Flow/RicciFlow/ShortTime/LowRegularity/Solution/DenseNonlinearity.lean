@@ -98,6 +98,7 @@ def coreRep (g₀ : SmoothRiemannianMetric I M) {R : ℝ}
     (x : smoothCore (I := I) (M := M) g₀ R) : SmoothCcTensor g₀ 0 2 :=
   Classical.choose x.property
 
+omit [BoundarylessManifold I M] in
 theorem coreRep_spec (g₀ : SmoothRiemannianMetric I M) {R : ℝ}
     (x : smoothCore (I := I) (M := M) g₀ R) :
     smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 2) (coreRep g₀ x) =

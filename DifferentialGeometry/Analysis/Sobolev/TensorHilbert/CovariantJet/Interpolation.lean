@@ -94,6 +94,7 @@ private theorem tensorSobolevWeight_three_le_weighted_average_two_four
     nlinarith [sq_nonneg (t * w - w ^ 2)]
   exact le_of_mul_le_mul_left hprod ht
 
+omit [BoundarylessManifold I M] in
 private theorem ccTensorToHs_norm_three_sq_le_weighted_average_two_four
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (S : SmoothCcTensor g 0 s) {t : ℝ} (ht : 0 < t) :
@@ -149,6 +150,7 @@ private theorem ccTensorToHs_norm_three_sq_le_weighted_average_two_four
   rw [← htsum]
   exact hle
 
+omit [BoundarylessManifold I M] in
 theorem ccTensorToHs_norm_three_sq_le_norm_two_mul_norm_four
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
     ‖ccTensorToHs (I := I) (M := M) g s ((3 : ℕ) : ℝ) S‖ ^ 2 ≤

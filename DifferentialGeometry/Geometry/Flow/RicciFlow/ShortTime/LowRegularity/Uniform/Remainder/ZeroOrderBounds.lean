@@ -108,6 +108,7 @@ theorem deTurckRem_zero (g₀ g_bg : SmoothRiemannianMetric I M) {δ : ℝ} (hδ
   exact congrArg
     (fun h : SmoothRiemannianMetric I M => (deTurckRHSSection (I := I) g_bg h).toSection) hg
 
+omit [BoundarylessManifold I M] in
 theorem deTurckSmoothN_zero (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ) {δ : ℝ}
     (hδ : δ < 1)
     (hb : gFibreOpBound (I := I) (M := M) g₀

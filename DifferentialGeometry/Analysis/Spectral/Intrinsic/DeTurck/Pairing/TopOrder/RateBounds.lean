@@ -216,7 +216,7 @@ theorem exists_ricciDeTurck_pairing_coefficient_decomposition
       g g_bg W hWsymm hdelta_lt hdelta x v w hs
     rw [hslope, hnormal s hscc]
 
-omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem edge_lap_smul
     (g : SmoothRiemannianMetric I M) (c : Real)
     (W : SmoothCcTensor g 0 2) :
@@ -245,7 +245,7 @@ private theorem edge_lap_smul
         (cometricDoubleTraceCoefficient (I := I) (M := M) g g)
         (iteratedCovGrad (I := I) g 0 2 2 W)) x v]
 
-omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem edge_core_smul
     (g gm : SmoothRiemannianMetric I M)
     (C0 : SmoothCcTensor g 2 2) (C1 : SmoothCcTensor g 3 2)

@@ -69,6 +69,7 @@ def CurvatureCrossTermBound (g : SmoothRiemannianMetric I M) (Ccross : ℝ) : Pr
             tensorL2Norm (I := I) (M := M) g 0 (s + 1)
               (covGrad (I := I) (M := M) g 0 s S).toFun)
 
+omit [BoundarylessManifold I M] in
 theorem order2GardingFamily_of_curvatureCrossTermBound
     (g : SmoothRiemannianMetric I M) (Ccross : ℝ)
     (hcross : CurvatureCrossTermBound (I := I) (M := M) g Ccross) :

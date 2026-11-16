@@ -73,6 +73,7 @@ theorem sqrt_sum_le_sum_sqrt_finset {ι : Type*} (s : Finset ι) (f : ι → ℝ
         (Finset.sum_nonneg (fun i _ => hf i))) ?_
       exact add_le_add le_rfl ih
 
+omit [I.Boundaryless] in
 theorem iteratedCovGrad_secondOrderAction_bound
     (hDim : Module.finrank ℝ E = 3) {g : SmoothRiemannianMetric I M}
     (C : SmoothCcTensor g 4 2) {Cδ : ℝ} (hCδ : 0 ≤ Cδ)
@@ -197,6 +198,7 @@ theorem iteratedCovGrad_secondOrderAction_bound
         mul_le_mul_of_nonneg_right hle (Real.sqrt_nonneg _)
     _ = K i * (1 + Real.sqrt (J i)) * Real.sqrt (J (q - i)) := rfl
 
+omit [I.Boundaryless] in
 theorem iteratedCovGrad_secondOrderAction_sq_bound_of_jet_bound
     (hDim : Module.finrank ℝ E = 3) {g : SmoothRiemannianMetric I M}
     (C : SmoothCcTensor g 4 2) {Cδ : ℝ}
@@ -280,6 +282,7 @@ theorem iteratedCovGrad_secondOrderAction_sq_bound_of_jet_bound
     rw [ite_eq_right hne]
     exact mul_le_mul_of_nonneg_left hd (mul_nonneg (hK i) (by linarith [hJ_nn i]))
 
+omit [I.Boundaryless] in
 theorem iteratedCovGrad_secondOrderAction_bound_of_jet_bound
     (hDim : Module.finrank ℝ E = 3) {g : SmoothRiemannianMetric I M}
     (C : SmoothCcTensor g 4 2) {Cδ : ℝ} (hCδ : 0 ≤ Cδ)

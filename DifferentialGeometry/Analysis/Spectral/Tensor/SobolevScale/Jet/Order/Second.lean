@@ -99,6 +99,7 @@ theorem rawLap_le_grad2
   rw [Finset.sum_const, Finset.card_range, one_nsmul, hHH] at hpack
   exact hpack
 
+omit [BoundarylessManifold I M] in
 private theorem mode_summable_two
     (g : SmoothRiemannianMetric I M) (s j : ℕ)
     (S : SmoothCcTensor g 0 s) (hj : j = 0 ∨ j = 2) :
@@ -140,6 +141,7 @@ private theorem mode_summable_two
     rw [ccTensorToHs_coeff, hweight]
     exact mul_le_mul_of_nonneg_right hpow (sq_nonneg c)
 
+omit [BoundarylessManifold I M] in
 theorem hs_two_le_jet
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
     ‖ccTensorToHs (I := I) (M := M) g s (2 : ℝ) S‖ ≤
@@ -275,6 +277,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
+omit [BoundarylessManifold I M] in
 theorem hs_two_norm_le_of_covariantJetNormSq_le (g : SmoothRiemannianMetric I M)
     (Y : SmoothCcTensor g 0 2) {A : ℝ} (hA : 0 ≤ A)
     (hY : covariantJetNormSq (I := I) (M := M) g 2 Y ≤ A ^ 2) :

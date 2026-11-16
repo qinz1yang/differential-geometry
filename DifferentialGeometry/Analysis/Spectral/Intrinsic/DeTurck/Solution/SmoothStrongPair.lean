@@ -305,6 +305,7 @@ theorem smoothLap_eq_scale (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
   rw [tensorScaleLaplacian_coeff, smoothLap_coeff]
   rfl
 
+omit [BoundarylessManifold I M] in
 theorem smoothRem_eq_N (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (T : SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀

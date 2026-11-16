@@ -841,6 +841,7 @@ theorem lieCorrectionZeroInsDiff_eq (g₀ g₁ g_bg : SmoothRiemannianMetric I M
   rw [ContinuousMultilinearMap.map_update_sub, ContinuousMultilinearMap.map_update_sub]
   ring
 
+omit [I.Boundaryless] in
 theorem normSq_iteratedCovGrad_lieCorrectionZeroInsertionDiff_le (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (i : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 2 2 i
         (lieCorrectionZeroInsertion (I := I) (M := M) g₀ g₁ g_bg -

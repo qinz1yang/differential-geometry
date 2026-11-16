@@ -529,7 +529,7 @@ lemma tensorRS_domDomCongr_sub {r s : ℕ} {x : M} (σ : Equiv.Perm (Fin s))
         rw [e2, Tensor0SSpace.toModel_sub]
         simp only [sub_apply]
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 lemma exists_lowerContravariantSlot_head_transport (g₀ : SmoothRiemannianMetric I M)
     (σ₀ : Equiv.Perm (Fin (2 + 2)))
     (Y : SmoothCcTensor g₀ 1 (2 + 1)) (i : ℕ) (HY : SmoothCcTensor g₀ 1 ((2 + 1) + i)) :
@@ -883,7 +883,7 @@ lemma connectionDifferenceResidualGridSum_le_boundedFactorGridWindow (b : ℕ �
     _ = (j : ℝ) * Combinatorics.boundedFactorGridWindow b j (j + 2) := by
         rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem exists_quadraticConnectionDifferenceCc_iteratedCovGrad_riemannianFiberNormSq_le (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ}
     (hδ₀ : δ₀ < 1) :
     ∃ KQ : ℕ → ℝ, (∀ m, 0 ≤ KQ m) ∧
@@ -1024,7 +1024,7 @@ theorem exists_quadraticConnectionDifferenceCc_iteratedCovGrad_riemannianFiberNo
   refine mul_le_mul_of_nonneg_left ?_ (operatorFieldApplicationGdiag_nonneg (E := E) m)
   exact Finset.sum_le_sum hterm
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem exists_palatiniConnectionDifferencePair_iteratedCovGrad_riemannianFiberNormSq_le (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ}
     (hδ₀ : δ₀ < 1) :
     ∃ KP : ℕ → ℝ, (∀ m, 0 ≤ KP m) ∧
@@ -1115,6 +1115,7 @@ theorem exists_palatiniConnectionDifferencePair_iteratedCovGrad_riemannianFiberN
 
 end CurvatureCoefficientDifferenceJetTower
 
+omit [I.Boundaryless] in
 theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweredBackgroundDifference_topOrderSeparated_le
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Ktop : ℝ, 0 ≤ Ktop ∧ ∃ Kc : ℕ → ℝ, (∀ i, 0 ≤ Kc i) ∧

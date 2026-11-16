@@ -2641,7 +2641,7 @@ noncomputable def lieCorrectionZeroVectorBundleDerivativeCoefficient
     SmoothCcTensor g 3 2 :=
   (2 : ℝ) • lieCorrectionZeroVectorBundleUnscaledDerivativeCoefficient (I := I) (M := M) g gm W
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem lieCorrectionZeroVectorBundleDerivativeCoefficient_apply
     (g gm : SmoothRiemannianMetric I M) (P W : SmoothCcTensor g 0 2)
     (hP : ∀ (x : M) (u v : TangentSpace I x),
@@ -2782,8 +2782,7 @@ noncomputable def connectionDifferenceInsertionInnerActionCoefficient
     (connectionDifferenceInsertionInnerDerivativeCoefficient (I := I) (M := M) g W)
     (RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator (I := I) (M := M) g gm)
 
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem connectionDifferenceInsertionInnerActionCoefficient_apply
     (g gm : SmoothRiemannianMetric I M) (P W : SmoothCcTensor g 0 2)
     (hP : ∀ (x : M) (u v : TangentSpace I x),
@@ -2902,8 +2901,7 @@ noncomputable def ricciQuadraticKernelDerivativeNestedTerm
         (permCoeff (I := I) (M := M) g mid)
         (connectionDifferenceInsertionInnerActionCoefficient (I := I) (M := M) g gm W)))
 
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem ricciQuadraticKernelDerivativeNestedTerm_apply
     (g gm : SmoothRiemannianMetric I M) (P W : SmoothCcTensor g 0 2)
     (mid : Equiv.Perm (Fin 3)) (out : Equiv.Perm (Fin 4))
@@ -2934,7 +2932,7 @@ theorem ricciQuadraticKernelDerivativeNestedTerm_apply
     rw [← Analysis.Spectral.operatorFieldApply_assoc, ← Analysis.Spectral.operatorFieldApply_assoc, ← Analysis.Spectral.operatorFieldApply_assoc]
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem nestedConnectionDifferenceKernelTerm_swapZeroOne_cycleZeroThreeOneTwo_apply
     (g gm : SmoothRiemannianMetric I M) (P W : SmoothCcTensor g 0 2)
     (hP : ∀ (x : M) (u v : TangentSpace I x),
@@ -3040,8 +3038,7 @@ noncomputable def ricciQuadraticKernelDerivativeDirectTerm
       (connectionDifferenceContravariantInsertionField (I := I) g gm)
       (connectionDifferenceInsertionInnerActionCoefficient (I := I) (M := M) g gm W))
 
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem ricciQuadraticKernelDerivativeDirectTerm_apply
     (g gm : SmoothRiemannianMetric I M) (P W : SmoothCcTensor g 0 2)
     (out : Equiv.Perm (Fin 4))
@@ -3070,7 +3067,7 @@ theorem ricciQuadraticKernelDerivativeDirectTerm_apply
     rw [← Analysis.Spectral.operatorFieldApply_assoc, ← Analysis.Spectral.operatorFieldApply_assoc]
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem reindexedNestedConnectionDifferenceKernelTerm_swapZeroOne_swapBlocks_apply
     (g gm : SmoothRiemannianMetric I M) (P W : SmoothCcTensor g 0 2)
     (hP : ∀ (x : M) (u v : TangentSpace I x),
@@ -3089,7 +3086,7 @@ private theorem reindexedNestedConnectionDifferenceKernelTerm_swapZeroOne_swapBl
     ricciQuadraticPermutationSwapZeroOne ricciQuadraticPermutationSwapBlocks hP htie
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem nestedConnectionDifferenceKernelTerm_rotateInputs_cycleZeroThreeTwo_apply
     (g gm : SmoothRiemannianMetric I M) (P W : SmoothCcTensor g 0 2)
     (hP : ∀ (x : M) (u v : TangentSpace I x),
@@ -3108,7 +3105,7 @@ private theorem nestedConnectionDifferenceKernelTerm_rotateInputs_cycleZeroThree
     ricciQuadraticPermutationRotateInputs ricciQuadraticPermutationCycleZeroThreeTwo hP htie
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem reindexedDirectConnectionDifferenceKernelTerm_cycleZeroOneThreeTwo_apply
     (g gm : SmoothRiemannianMetric I M) (P W : SmoothCcTensor g 0 2)
     (hP : ∀ (x : M) (u v : TangentSpace I x),
@@ -3126,7 +3123,7 @@ private theorem reindexedDirectConnectionDifferenceKernelTerm_cycleZeroOneThreeT
   exact ricciQuadraticKernelDerivativeDirectTerm_apply (I := I) (M := M) g gm P W ricciQuadraticPermutationCycleZeroOneThreeTwo hP htie
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem directConnectionDifferenceKernelTerm_cycleZeroOneTwo_apply
     (g gm : SmoothRiemannianMetric I M) (P W : SmoothCcTensor g 0 2)
     (hP : ∀ (x : M) (u v : TangentSpace I x),
@@ -3144,7 +3141,7 @@ private theorem directConnectionDifferenceKernelTerm_cycleZeroOneTwo_apply
   exact ricciQuadraticKernelDerivativeDirectTerm_apply (I := I) (M := M) g gm P W ricciQuadraticPermutationCycleZeroOneTwo hP htie
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem reindexedNestedConnectionDifferenceKernelTerm_rotateInputs_swapZeroTwo_apply
     (g gm : SmoothRiemannianMetric I M) (P W : SmoothCcTensor g 0 2)
     (hP : ∀ (x : M) (u v : TangentSpace I x),
@@ -3180,7 +3177,7 @@ noncomputable def ricciConnectionDifferenceQuadraticDerivativeCoefficient
     (ricciQuadraticKernelDerivativeCoefficient (I := I) (M := M) g gm W)
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem ricciConnectionDifferenceQuadraticDerivativeCoefficient_apply
     (g gm : SmoothRiemannianMetric I M) (P W : SmoothCcTensor g 0 2)
     (hP : ∀ (x : M) (u v : TangentSpace I x),
@@ -3239,7 +3236,7 @@ noncomputable def ricciConnectionDifferenceDerivativeCoefficient
     RicciDeTurckLowOrder.ricciConnectionDerivativeTransposedCoefficient (I := I) (M := M) g gm
       (ccTensor02Symm (I := I) (M := M) g W)
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem ricciConnectionDifferenceDerivativeCoefficient_apply
     (g gm : SmoothRiemannianMetric I M) (P W : SmoothCcTensor g 0 2)
     (hP : ∀ (x : M) (u v : TangentSpace I x),
@@ -3263,7 +3260,7 @@ theorem ricciConnectionDifferenceDerivativeCoefficient_apply
   rw [haa, hda]
   rw [ricciConnectionDifferenceDerivativeCoefficient, operatorFieldApplication_add_left]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem lowerScalePathIntegrand_decomposition
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     (hT : ∀ (x : M) (u v : TangentSpace I x),

@@ -147,7 +147,7 @@ lemma symm_iteratedCovGrad_norm
   have hnn : 0 ≤ ‖iteratedCovGrad (I := I) g 0 2 k T‖ := norm_nonneg _
   linarith
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma raise_iteratedCovGrad_norm
     (g : SmoothRiemannianMetric I M) (s i : ℕ)
     (W : SmoothCcTensor g 0 (s + 2)) :
@@ -167,6 +167,7 @@ lemma raise_iteratedCovGrad_norm
       (I := I) (M := M) g s W i x
   exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hsq
 
+omit [I.Boundaryless] in
 lemma norm_iteratedCovGrad_slotInsertEndoCc_le_of_finrank_eq_three
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (i : ℕ)
