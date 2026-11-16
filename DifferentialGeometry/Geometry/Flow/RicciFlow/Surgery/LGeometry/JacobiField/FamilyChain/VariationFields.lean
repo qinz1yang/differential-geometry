@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Regularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.AdaptedField.Existence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.Defs
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.SectionOperations
+public import DifferentialGeometry.Geometry.Bundle.Section.AlongCurve
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.Basic
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CarrierChart
 public import Mathlib.Topology.MetricSpace.Thickening

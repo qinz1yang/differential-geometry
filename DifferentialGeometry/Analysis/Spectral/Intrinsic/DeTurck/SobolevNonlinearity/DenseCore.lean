@@ -16,7 +16,7 @@ noncomputable section
 open Bundle
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis.Spectral
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
@@ -147,6 +147,6 @@ def deTurckRemainderOnSmoothCore (g₀ g_bg : SmoothRiemannianMetric I M) {R δ 
     (ccTensor02Symm (I := I) (M := M) g₀ (coreRep g₀ x)) hδ
     (hreal _ (coreSymm_h2 (I := I) (M := M) g₀ x))
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.Spectral
 
 end

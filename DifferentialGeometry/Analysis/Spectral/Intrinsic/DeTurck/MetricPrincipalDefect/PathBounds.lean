@@ -14,7 +14,7 @@ noncomputable section
 open Bundle Manifold Set Filter Topology DifferentialGeometry.Tensor0SBundle ContinuousLinearMap
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.Analysis.Spectral
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_add_le riemannianFiberNormSq_nonneg
@@ -881,6 +881,6 @@ theorem exists_principalDefect_path_bound
       mul_le_mul_of_nonneg_right hC₃le hS
     exact hsum₃.trans (pow_le_pow_left₀ (mul_nonneg hC₃ hS) hCS 2)
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.Analysis.Spectral
 
 end

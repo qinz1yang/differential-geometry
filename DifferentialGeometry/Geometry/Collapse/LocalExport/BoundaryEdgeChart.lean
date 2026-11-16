@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleChart
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskChart
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskComposition
+public import DifferentialGeometry.Geometry.Boundary.InteriorDiskEmbedding
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentSet
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFibreLevel
 public import DifferentialGeometry.Analysis.Calculus.ImplicitFunction.LocalRecord

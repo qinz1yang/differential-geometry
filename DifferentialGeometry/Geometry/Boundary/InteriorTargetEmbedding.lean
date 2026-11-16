@@ -15,7 +15,9 @@ open Set Function Topology Manifold
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Boundary
+
+open DifferentialGeometry.Geometry.Collapse
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
@@ -50,4 +52,4 @@ theorem isSmoothEmbedding_toInterior (W : CompactCarrier.{0}) {E H : Type*}
   isSmoothEmbedding_toInterior_aux W (N₀ := W.pieceInterior ⊤)
     (DifferentialGeometry.Manifold.interiorAtlasDiffeomorph W.model ∞) φ hφ hr
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Boundary

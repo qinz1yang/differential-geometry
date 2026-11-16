@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
+public import DifferentialGeometry.Geometry.Bundle.TotalSpaceOpenDisk
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalOpenDiskBundle
 public import DifferentialGeometry.Geometry.Bundle.TotalSpaceSmul
 
 @[expose] public section

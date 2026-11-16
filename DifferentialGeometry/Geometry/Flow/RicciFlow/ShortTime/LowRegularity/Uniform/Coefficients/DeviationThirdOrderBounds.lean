@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.InverseThirdOrderBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.PrincipalDefectBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect.PathBounds
 
 @[expose] public section
 

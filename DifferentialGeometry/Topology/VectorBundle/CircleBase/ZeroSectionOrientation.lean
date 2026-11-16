@@ -1,7 +1,8 @@
 module
 
 public import Mathlib.Data.Bundle
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
+public import DifferentialGeometry.Geometry.Bundle.TotalSpaceOpenDisk
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalOpenDiskBundle
 public import DifferentialGeometry.Geometry.Bundle.TotalSpaceSmul
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientation
 public import DifferentialGeometry.Topology.VectorBundle.CircleBase.FrameAlong

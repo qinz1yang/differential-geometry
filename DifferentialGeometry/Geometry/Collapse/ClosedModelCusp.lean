@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.ClosedMemberModel
+public import DifferentialGeometry.Geometry.Boundary.ClosedMemberModel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransportEmpty
 
 @[expose] public section

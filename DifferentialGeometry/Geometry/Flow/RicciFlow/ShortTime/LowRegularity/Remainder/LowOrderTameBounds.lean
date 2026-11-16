@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.ConnectionInsertionFirstOrderBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.FirstOrderBounds
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Convexity
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.GridTameBound
 

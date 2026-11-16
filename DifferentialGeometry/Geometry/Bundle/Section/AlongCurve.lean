@@ -19,7 +19,9 @@ noncomputable section
 open Set Filter Bundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.Geometry.Bundle
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 section Along
 
@@ -91,4 +93,4 @@ theorem contMDiffAt_totalSpace_zero (hα : ContMDiffAt 𝓘(ℝ, ℝ) ThreeModel
 
 end Along
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.Geometry.Bundle

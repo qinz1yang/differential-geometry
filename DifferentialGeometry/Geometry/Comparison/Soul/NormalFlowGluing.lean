@@ -4,7 +4,8 @@ public import Mathlib.Geometry.Manifold.Algebra.LieGroup
 public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceLevelProduct
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalExponential
 public import DifferentialGeometry.Geometry.Comparison.Soul.SmoothFlowCrossing
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
+public import DifferentialGeometry.Geometry.Bundle.TotalSpaceOpenDisk
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalOpenDiskBundle
 public import DifferentialGeometry.Geometry.Bundle.TotalSpaceSmul
 
 @[expose] public section

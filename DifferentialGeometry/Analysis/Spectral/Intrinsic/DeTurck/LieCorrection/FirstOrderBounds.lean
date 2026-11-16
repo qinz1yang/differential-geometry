@@ -20,7 +20,9 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis.Spectral
+
+open DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
@@ -502,6 +504,6 @@ theorem insert_h1
     dsimp only [B]
     ring)
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.Spectral
 
 end

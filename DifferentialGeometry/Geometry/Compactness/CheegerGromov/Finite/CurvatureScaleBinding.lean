@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CurvatureScale
+public import DifferentialGeometry.Geometry.Comparison.BallCurvatureScale
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CheegerGromovLimit
 
 @[expose] public section

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskComposition
+public import DifferentialGeometry.Geometry.Boundary.InteriorDiskEmbedding
 public import DifferentialGeometry.Topology.Embedding.CrossModelInstances
 public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 public import DifferentialGeometry.Topology.Manifold.ProductSectionEmbedding

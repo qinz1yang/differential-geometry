@@ -12,7 +12,7 @@ noncomputable section
 open Filter
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison
 
 def curvatureScale (L ε : ℝ) : ℝ :=
   if ε = 0 then L else min L (Real.sqrt ε)⁻¹
@@ -72,4 +72,4 @@ theorem exists_curvature_scale_of_ball_lower_bounds (g : ∀ i, SmoothRiemannian
     rw [ENNReal.ofReal_of_nonpos (not_lt.mp hpos)] at hy'
     exact ENNReal.not_lt_zero hy'
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison

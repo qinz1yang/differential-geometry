@@ -11,7 +11,7 @@ noncomputable section
 
 open DifferentialGeometry.Geometry.Comparison
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.CheegerGromovCompactness
 
 open _root_.Bundle Filter _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
@@ -220,6 +220,6 @@ theorem timeZero_surface_product_in_rescaled_metricCompactness
     timeZero_surface_product_of_riemannian_line L.metric hLcomplete hdim hLsec
       L.basepoint gamma hgamma0 hgammaDist⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.CheegerGromovCompactness
 
 end

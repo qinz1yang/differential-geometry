@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotientSmoothModels
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
+public import DifferentialGeometry.Geometry.Bundle.TotalSpaceOpenDisk
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalOpenDiskBundle
 public import DifferentialGeometry.Geometry.Bundle.TotalSpaceSmul
 public import DifferentialGeometry.Topology.Morse.Defs
 public import DifferentialGeometry.Topology.Order.Interval

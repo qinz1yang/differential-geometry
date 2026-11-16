@@ -743,7 +743,6 @@ public import DifferentialGeometry.Analysis.Calculus.PeriodicDistance
 public import DifferentialGeometry.Analysis.Calculus.PeriodicLevelArc
 public import DifferentialGeometry.Analysis.Calculus.PerturbedIdentity
 public import DifferentialGeometry.Analysis.Calculus.PerturbedProjection
-public import DifferentialGeometry.Analysis.Calculus.PinchingEnvelope
 public import DifferentialGeometry.Analysis.Calculus.PinchingRadius
 public import DifferentialGeometry.Analysis.Calculus.PolarJacobian
 public import DifferentialGeometry.Analysis.Calculus.PolarNormalForm
@@ -4767,6 +4766,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.DeTurckPr
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Existence.Quasilinear
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.BackgroundDifference.FirstOrder
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.BackgroundDifference.SecondOrder
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.FirstOrderBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.OperatorDecompositions
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.TameBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.TraceDiagonalGrid
@@ -4774,6 +4774,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Lineariza
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect.CurvatureContraction
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect.Defs
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect.Deviation
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect.PathBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect.SelfBound
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect.Symmetry
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Nonlinearity
@@ -4819,6 +4820,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decom
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Realization.Section
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.FirstOrderBound
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.ForcingFirstOrderBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.HigherOrderTame
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.PrincipalTerm.CoefficientFieldSobolevEnvelope
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.PrincipalTerm.CometricCoefficientFibreSupremum
@@ -4849,6 +4851,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConn
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.QuadraticBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.TopOrderBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinearity.Basic
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinearity.DenseCore
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinearity.RemainderDifferenceBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.MovingMetricDifferenceEnergy
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.SmoothStrongPair
@@ -5917,6 +5920,7 @@ public import DifferentialGeometry.Geometry.Boundary.BoundaryLevelStrips
 public import DifferentialGeometry.Geometry.Boundary.ChartAnnulus
 public import DifferentialGeometry.Geometry.Boundary.ChartCrossSection
 public import DifferentialGeometry.Geometry.Boundary.ChartTangent
+public import DifferentialGeometry.Geometry.Boundary.ClosedMemberModel
 public import DifferentialGeometry.Geometry.Boundary.Collar
 public import DifferentialGeometry.Geometry.Boundary.Collar.Flow
 public import DifferentialGeometry.Geometry.Boundary.CollarCoordinates
@@ -5943,6 +5947,8 @@ public import DifferentialGeometry.Geometry.Boundary.Gradient
 public import DifferentialGeometry.Geometry.Boundary.GradientFlow
 public import DifferentialGeometry.Geometry.Boundary.InteriorCollar
 public import DifferentialGeometry.Geometry.Boundary.InteriorCompletion
+public import DifferentialGeometry.Geometry.Boundary.InteriorDiskEmbedding
+public import DifferentialGeometry.Geometry.Boundary.InteriorTargetEmbedding
 public import DifferentialGeometry.Geometry.Boundary.InwardVector
 public import DifferentialGeometry.Geometry.Boundary.LevelComponents
 public import DifferentialGeometry.Geometry.Boundary.LiftedChart
@@ -6044,6 +6050,7 @@ public import DifferentialGeometry.Geometry.Bundle.PullbackSection
 public import DifferentialGeometry.Geometry.Bundle.Restrict
 public import DifferentialGeometry.Geometry.Bundle.RightInverse
 public import DifferentialGeometry.Geometry.Bundle.Section
+public import DifferentialGeometry.Geometry.Bundle.Section.AlongCurve
 public import DifferentialGeometry.Geometry.Bundle.Section.BumpTimeExtension
 public import DifferentialGeometry.Geometry.Bundle.Section.CompactSupport
 public import DifferentialGeometry.Geometry.Bundle.Section.Evaluation
@@ -6071,6 +6078,7 @@ public import DifferentialGeometry.Geometry.Bundle.TangentMap
 public import DifferentialGeometry.Geometry.Bundle.TangentOpenRestriction
 public import DifferentialGeometry.Geometry.Bundle.TangentSectionPullback
 public import DifferentialGeometry.Geometry.Bundle.TangentSpace
+public import DifferentialGeometry.Geometry.Bundle.TotalSpaceOpenDisk
 public import DifferentialGeometry.Geometry.Bundle.TotalSpaceSmul
 public import DifferentialGeometry.Geometry.Bundle.Trivialization
 public import DifferentialGeometry.Geometry.Bundle.VectorField.Basic
@@ -6445,14 +6453,12 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVectors
 public import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVectorsApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVerticalDirection
 public import DifferentialGeometry.Geometry.Collapse.EdgeDensityTail
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.AdjustedScale
 public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.Applications
 public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CompactDomain
 public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CompactEdgePiece
 public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerRelativeInterior
 public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerTube
 public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.FibreSaturation
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
 public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.ProperRestriction
 public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.ReplacementStratum
 public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
@@ -6549,7 +6555,6 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.FarPointBandB
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.FarPointDirections
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.FiniteSurfaceApplications
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.LevelSetDiskTopology
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.MetricDistortion
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.RegularLevelCircle
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimChartEstimates
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimCoordinateClauses
@@ -6560,7 +6565,6 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreProj
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreType
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeApplications
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeSequence
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimGraph
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelComparisonThreshold
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelComparisonThresholdApplications
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbedding
@@ -6598,7 +6602,6 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactClass
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactNonnegativeTypeMetric
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CoreBoundary
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CoreCollar
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CurvatureScale
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.DiscCoreEmbedding
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.DiscCoreSurfaceSoulTypes
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.DiscCoreSurfaceTypes
@@ -6906,7 +6909,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCut
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDensity
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskChart
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskChartFromTrivialization
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskComposition
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskModelCylinder
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFaceHomotopy
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFaces
@@ -6986,7 +6988,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterio
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorRanks
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSection
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorTargetEmbedding
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorTransfer
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryJointAffineHeightApproximation
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryJunctionFaces
@@ -7294,7 +7295,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleChartAppl
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleFamily
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleFamilyApplications
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleResidualEnclosure
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.ClosedMemberModel
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.ContributorSlot
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChartApplications
@@ -7637,7 +7637,6 @@ public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelT
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeJoint
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallSublevelType
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiscCoreType
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundleApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenGraphStraightening
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenGraphStraighteningApplications
@@ -8052,6 +8051,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoor
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition.ReceivingCoordinates
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition.SourceRootCompatibility
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition.Subsequence
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.BallComplement
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.BallGeometry
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.BoundedGeometry
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.CurvatureOperator
@@ -8102,6 +8102,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Curves
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Cutoff
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Defs
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.DiagonalComposition
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.DiffeomorphRows
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Distance
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.DomainEmbedding
@@ -8164,7 +8165,9 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Ri
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.SliceExtraction
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.SliceLocalCompactness
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Subsequence
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.SurfaceProduct
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.ThickLimitApproximation
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.PointedPinchingLimit
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ScalarLimit
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.SourceCapture
 public import DifferentialGeometry.Geometry.Compactness.CurvaturePolynomialConvergence
@@ -8195,7 +8198,9 @@ public import DifferentialGeometry.Geometry.Comparison.BalancedAngleDifference
 public import DifferentialGeometry.Geometry.Comparison.BalancedCrossAngles
 public import DifferentialGeometry.Geometry.Comparison.BalancedMidpoint
 public import DifferentialGeometry.Geometry.Comparison.BallCapture
+public import DifferentialGeometry.Geometry.Comparison.BallCurvatureScale
 public import DifferentialGeometry.Geometry.Comparison.BallGradientBound
+public import DifferentialGeometry.Geometry.Comparison.BallVolumeDiameterBound
 public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Compactness
 public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Diameter
 public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.FundamentalGroup
@@ -8874,6 +8879,7 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.NormalExpDerivative
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalExponential
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowGluing
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFrames
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalOpenDiskBundle
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalTube
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalTubeInjectivity
@@ -11589,7 +11595,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.UniversalCover
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.WindowPullback
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.TerminalConstantRankFrontier
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.PrincipalDefectBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.Pullback
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.PullbackEvaluationChainRule
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.PullbackFlat
@@ -12088,7 +12093,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.MinimalDiskAreaVariation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.MinimalDiskAreaVariationReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParabolicGaugeLocalExistence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParabolicMappingTheory
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParabolicReconstruction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParabolicReparametrization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParabolicReparametrizationExistence
@@ -14994,7 +14998,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCe
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitClosedness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCompactness
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitComposition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitDiagonal
@@ -15640,7 +15643,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingScaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PointedGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PointedInverseComparison
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PointedPinchingLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PointedProductLimitNeck
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PointedSegmentNecks
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PointedSpatialNeckLimit
@@ -16489,7 +16491,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyNaturality
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyRigidity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropySolitonRigidity
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceProduct
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceProductSplitting
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceRoundScaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceScalarBound
@@ -16888,7 +16889,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Metric.Appro
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Metric.Approximation.NonnegativeSectional
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Metric.Approximation.NonnegativeSectionalCarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.AncientCylindricalChain
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.BallComplement
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.BallVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.CapSeparation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.CompactCapClassification
@@ -17289,7 +17289,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegulari
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.RicciTopOrderBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.SecondOrderJetBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.SecondOrderLipschitzBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.ConnectionInsertionFirstOrderBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Energy.Absorption
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Energy.Dissipation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Energy.GalerkinLadder
@@ -17312,7 +17311,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegulari
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Regularity.AllOrders
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Regularity.DirectJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.FirstOrderBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.ForcingFirstOrderBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.LowOrderBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.LowOrderTameBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.MoserTameBounds
@@ -17337,7 +17335,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegulari
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.Adapted
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.DeTurckOpenCondition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.Dense
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.DenseNonlinearity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.FixedPoint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.GaugeRemoval
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.Lipschitz
@@ -17723,7 +17720,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jac
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.LCurveFamilyAgreement
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.LinearIndependence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.LocalFamilies
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.SectionOperations
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.VariationFields
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.AlongGeodesic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.Basic
@@ -22122,7 +22118,6 @@ public import DifferentialGeometry.Geometry.TensorField.SlotSubstitution
 public import DifferentialGeometry.Geometry.TensorField.Smoothness.Parametric
 public import DifferentialGeometry.Geometry.TensorField.Tensoriality
 public import DifferentialGeometry.Geometry.Thurston.Atlas
-public import DifferentialGeometry.Geometry.Thurston.BallVolumeDiameterBound
 public import DifferentialGeometry.Geometry.Thurston.CentralDeckRecognition
 public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
 public import DifferentialGeometry.Geometry.Thurston.CyclicCovector

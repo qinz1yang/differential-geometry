@@ -24,7 +24,7 @@ open DifferentialGeometry.Geometry.Curvature
 open Set Filter TopologicalSpace
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.CheegerGromovCompactness
 universe u
 
 attribute [local instance] PointedRiemannianManifold.topology
@@ -112,4 +112,4 @@ theorem exists_convergence_of_diagonal
     linarith
   · exact hε1
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.CheegerGromovCompactness

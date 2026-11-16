@@ -36,7 +36,9 @@ open Set Function Topology Manifold
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Boundary
+
+open DifferentialGeometry.Geometry.Collapse
 
 attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc
   DifferentialGeometry.Topology.Handle.closedCellIsManifold
@@ -114,4 +116,4 @@ theorem isSmoothEmbedding_val_comp_diskChart (W : CompactCarrier.{0})
 
 end Production
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Boundary

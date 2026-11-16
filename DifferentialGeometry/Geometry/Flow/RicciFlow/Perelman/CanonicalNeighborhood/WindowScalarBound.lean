@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Estimates.Distance.TerminalScalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ScalarMinimum
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialScalarBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.BallComplement
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.BallComplement
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SeparatingSphere
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialDiameter
 public import DifferentialGeometry.Geometry.Curvature.ScalarControlsRm

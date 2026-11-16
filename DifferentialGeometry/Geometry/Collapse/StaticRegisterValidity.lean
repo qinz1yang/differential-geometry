@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.ClosedMemberModel
+public import DifferentialGeometry.Geometry.Boundary.ClosedMemberModel
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
 public import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
 public import DifferentialGeometry.Geometry.Fibration.AdjustmentChoice

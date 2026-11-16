@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Analysis.Calculus.Resolvent
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 public import DifferentialGeometry.Geometry.Collapse.GraphManifold
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.ClosedMemberModel
+public import DifferentialGeometry.Geometry.Boundary.ClosedMemberModel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Module.Pi

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitComposition
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.DiagonalComposition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitDiagonal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitExtraction
 

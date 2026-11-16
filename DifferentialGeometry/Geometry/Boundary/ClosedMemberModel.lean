@@ -17,7 +17,9 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riema
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Boundary
+
+open DifferentialGeometry.Geometry.Collapse
 
 universe u
 
@@ -142,4 +144,4 @@ theorem curvatureDerivativeNorm_eq (k : ℕ) (p : M.X) :
 
 end ClosedModel
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Boundary
