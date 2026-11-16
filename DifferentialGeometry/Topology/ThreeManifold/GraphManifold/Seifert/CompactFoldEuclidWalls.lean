@@ -29,7 +29,12 @@ theorem angle_open_combo {τ x y : ℝ} (h0 : 0 ≤ τ) (h1 : τ ≤ 1) (hx : 0 
   have hM := max_lt hx.2 hy.2
   constructor <;> nlinarith
 
-namespace Geometry.Euclidean.EuclidShape
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+namespace DifferentialGeometry.Geometry.Euclidean.EuclidShape
+
+open DifferentialGeometry.Geometry.Euclidean
+open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable (σ : Geometry.Euclidean.EuclidShape)
 
@@ -724,6 +729,8 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.preFold_refl_
   simp only [c5, ite_false]
   exact σ.bridgeTwo_refl_two z
 
-end EuclidShape
+end DifferentialGeometry.Geometry.Euclidean.EuclidShape
+
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert

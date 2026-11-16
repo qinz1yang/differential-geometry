@@ -30,7 +30,12 @@ theorem gap_bound {r v δ β ρ : ℝ} (hr : ρ ≤ r) (hδρ : δ < ρ) (hvr : 
     linarith
   linarith
 
-namespace Geometry.Euclidean.EuclidShape
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+namespace DifferentialGeometry.Geometry.Euclidean.EuclidShape
+
+open DifferentialGeometry.Geometry.Euclidean
+open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable (σ : Geometry.Euclidean.EuclidShape)
 
@@ -443,6 +448,8 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.shape236_desi
     exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
   linarith
 
-end EuclidShape
+end DifferentialGeometry.Geometry.Euclidean.EuclidShape
+
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert

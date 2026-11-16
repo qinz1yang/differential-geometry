@@ -35,7 +35,12 @@ theorem halfArg_lt_negHalfArg_of_re {S R J R' J' : ℝ} (hS : 0 < S) (hR : 0 < R
   unfold halfArg negHalfArg
   linarith
 
-namespace Geometry.Euclidean.EuclidShape
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+namespace DifferentialGeometry.Geometry.Euclidean.EuclidShape
+
+open DifferentialGeometry.Geometry.Euclidean
+open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable (σ : Geometry.Euclidean.EuclidShape)
 
@@ -795,6 +800,8 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_pr
       exact σ.params.2.2.2.2.2.2.2.2.2.2.2.2.1)
   exact (σ.good_preFold hz h1 h2).1
 
-end EuclidShape
+end DifferentialGeometry.Geometry.Euclidean.EuclidShape
+
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert

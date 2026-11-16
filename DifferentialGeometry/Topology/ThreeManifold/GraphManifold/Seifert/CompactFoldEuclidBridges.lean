@@ -15,7 +15,12 @@ open scoped ComplexConjugate ContDiff
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace Geometry.Euclidean.EuclidShape
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+namespace DifferentialGeometry.Geometry.Euclidean.EuclidShape
+
+open DifferentialGeometry.Geometry.Euclidean
+open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable (σ : Geometry.Euclidean.EuclidShape)
 
@@ -653,6 +658,8 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.norm_bridgeTw
   have hsq : ‖σ.bridgeTwo z‖ ^ 2 < (3 / 2) ^ 2 := by nlinarith
   exact lt_of_pow_lt_pow_left₀ 2 (by norm_num) hsq
 
-end EuclidShape
+end DifferentialGeometry.Geometry.Euclidean.EuclidShape
+
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert

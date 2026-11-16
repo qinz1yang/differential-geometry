@@ -126,7 +126,7 @@ private theorem kinetic_integrable_chart_on_carrier [I.Boundaryless]
     (continuous_const.sub ((continuous_const.add continuous_id).pow 2)).continuousOn.prodMk
       u.continuousOn_toFun
   have hAcont : ContinuousOn A (Icc (0 : ℝ) L) :=
-    ((chartGramOp_continuousOn_carrier hMet hJ p hK).comp hpair
+    (((chartGramOp_continuousOn_carrier hMet p (hK.trans interior_subset)).mono (Set.prod_mono hJ subset_rfl)).comp hpair
       (fun r hr ↦ ⟨⟨r, hr, rfl⟩, ⟨r, hr, rfl⟩⟩)).const_smul (1 / 2 : ℝ)
   have hquad := DifferentialGeometry.Analysis.Parabolic.TimeSobolev.intervalIntegrable_quadratic_of_continuousOn
     (E := E) (L := L) hL hAcont u
@@ -174,7 +174,7 @@ theorem chartKin_tendsto_on_carrier
     exact hback hr
   let F : ℝ × E → E →L[ℝ] E := fun q ↦ chartGramOp G p q
   have hF : ContinuousOn F (J ×ˢ K) :=
-    chartGramOp_continuousOn_carrier hG hJ p hK
+    (chartGramOp_continuousOn_carrier hG p (hK.trans interior_subset)).mono (Set.prod_mono hJ subset_rfl)
   let A : ℕ → ℝ → E →L[ℝ] E := fun n r ↦ F (tau r, (u n).toFun r)
   let ALim : ℝ → E →L[ℝ] E := fun r ↦ F (tau r, uLim.toFun r)
   have hAcont (n : ℕ) :

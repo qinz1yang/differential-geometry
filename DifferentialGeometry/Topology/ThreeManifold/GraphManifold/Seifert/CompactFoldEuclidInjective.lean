@@ -78,7 +78,12 @@ theorem convex_mem_angle {τ x y : ℝ} (h0 : 0 ≤ τ) (h1 : τ ≤ 1) (hx : 0 
     (hy : 0 ≤ y ∧ y ≤ Real.pi) : 0 ≤ (1 - τ) * x + τ * y ∧ (1 - τ) * x + τ * y ≤ Real.pi := by
   constructor <;> nlinarith only [h0, h1, hx, hy]
 
-namespace Geometry.Euclidean.EuclidShape
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+namespace DifferentialGeometry.Geometry.Euclidean.EuclidShape
+
+open DifferentialGeometry.Geometry.Euclidean
+open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable (σ : Geometry.Euclidean.EuclidShape)
 
@@ -1140,6 +1145,8 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.injOn_preFold
     linarith [σ.image_regionLens b]
   · exact σ.injOn_regionThree a b h
 
-end EuclidShape
+end DifferentialGeometry.Geometry.Euclidean.EuclidShape
+
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert

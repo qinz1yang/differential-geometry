@@ -120,7 +120,12 @@ theorem exists_hasDerivAt_outerRadial {p : ℕ} (hp : 1 ≤ p) {a b r₀ d : ℝ
   have := convex_comb_pos hτ0 hτ1 h2 h3
   linarith
 
-namespace Geometry.Euclidean.EuclidShape
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+namespace DifferentialGeometry.Geometry.Euclidean.EuclidShape
+
+open DifferentialGeometry.Geometry.Euclidean
+open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable (σ : Geometry.Euclidean.EuclidShape)
 
@@ -880,6 +885,8 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cornerThree_r
       linear_combination (-2) * (1 - timeCutoff a b ‖z‖) * hp
   rw [Geometry.Euclidean.EuclidShape.cornerThree, Geometry.Euclidean.EuclidShape.cornerThree, hn, hΘ, Geometry.Euclidean.EuclidShape.conj_polar]
 
-end EuclidShape
+end DifferentialGeometry.Geometry.Euclidean.EuclidShape
+
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert

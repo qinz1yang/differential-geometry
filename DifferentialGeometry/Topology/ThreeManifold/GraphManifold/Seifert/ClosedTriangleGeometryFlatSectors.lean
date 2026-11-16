@@ -125,6 +125,8 @@ open scoped ComplexConjugate ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
+open DifferentialGeometry.Geometry.Euclidean
+
 namespace ClosedTriangle
 
 open TwoConeFold

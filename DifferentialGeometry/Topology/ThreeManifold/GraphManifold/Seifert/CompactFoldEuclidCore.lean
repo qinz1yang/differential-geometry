@@ -72,7 +72,12 @@ theorem norm_compactOuterGerm {p : ℕ} {z : ℂ} (hz : z ≠ 0) (hm : ‖z‖ ^
   rw [compactOuterGerm, norm_neg, norm_mul, norm_pow, hn, one_pow, mul_one, Complex.norm_real,
     Real.norm_eq_abs, abs_of_nonneg (by linarith)]
 
-namespace Geometry.Euclidean.EuclidShape
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+namespace DifferentialGeometry.Geometry.Euclidean.EuclidShape
+
+open DifferentialGeometry.Geometry.Euclidean
+open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable (σ : Geometry.Euclidean.EuclidShape)
 
@@ -420,6 +425,8 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_foldCo
     · rw [hF1 z (not_lt.1 h)]
       exact ⟨σ.norm_preFold_lt hzT hz0, σ.im_preFold_nonneg hzT hz0⟩
 
-end EuclidShape
+end DifferentialGeometry.Geometry.Euclidean.EuclidShape
+
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert

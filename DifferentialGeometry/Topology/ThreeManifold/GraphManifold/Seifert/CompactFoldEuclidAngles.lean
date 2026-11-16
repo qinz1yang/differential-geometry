@@ -110,7 +110,12 @@ theorem hasDerivAt_negHalfArg_circ {a b : ℝ} (hab : a ≠ b) {A B W P : ℂ �
     (hev.mono fun t ht => by rw [← hA t]; exact hH _ ht) (by simpa only [circ_zero] using hpos)
   simpa only [circ_zero] using h
 
-namespace Geometry.Euclidean.EuclidShape
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+namespace DifferentialGeometry.Geometry.Euclidean.EuclidShape
+
+open DifferentialGeometry.Geometry.Euclidean
+open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable (σ : Geometry.Euclidean.EuclidShape)
 
@@ -1056,6 +1061,8 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleZeroAtTh
   rw [Geometry.Euclidean.EuclidShape.angleZeroAtThree, Geometry.Euclidean.EuclidShape.angleZeroAtThree, hm, Geometry.Euclidean.EuclidShape.bridgeZero_refl_zero, conj_re, conj_im,
     negHalfArg_neg]
 
-end EuclidShape
+end DifferentialGeometry.Geometry.Euclidean.EuclidShape
+
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert

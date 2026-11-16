@@ -15,6 +15,8 @@ open scoped ComplexConjugate ContDiff
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
+open DifferentialGeometry.Geometry.Euclidean
+
 namespace ClosedTriangle
 
 variable {σ : Geometry.Euclidean.EuclidShape} (D : σ.toCompactShape.FoldData)

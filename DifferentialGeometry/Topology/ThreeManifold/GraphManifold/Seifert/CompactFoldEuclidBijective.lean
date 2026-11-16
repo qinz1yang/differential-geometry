@@ -26,7 +26,12 @@ theorem isPreconnected_openHalfSeven : IsPreconnected openHalfSeven := by
 theorem isOpen_openHalfSeven : IsOpen openHalfSeven :=
   (isOpen_lt continuous_norm continuous_const).inter (isOpen_lt continuous_const continuous_im)
 
-namespace Geometry.Euclidean.EuclidShape
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+namespace DifferentialGeometry.Geometry.Euclidean.EuclidShape
+
+open DifferentialGeometry.Geometry.Euclidean
+open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable (σ : Geometry.Euclidean.EuclidShape)
 
@@ -333,6 +338,8 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.bijOn_of_loca
 
 end Local
 
-end EuclidShape
+end DifferentialGeometry.Geometry.Euclidean.EuclidShape
+
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert

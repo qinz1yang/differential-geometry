@@ -50,6 +50,8 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
+open DifferentialGeometry.Geometry.Euclidean
+
 namespace SeifertBlockCharts
 
 section Data

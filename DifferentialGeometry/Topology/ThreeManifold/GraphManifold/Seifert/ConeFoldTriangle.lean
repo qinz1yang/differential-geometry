@@ -178,13 +178,20 @@ theorem coneDisc_vertexOne_refl_two {z : ℂ} (hz : z ≠ σ.centre) :
     Geometry.Hyperbolic.coneDisc σ.vertexOne (σ.refl 2 z) =
       exp (2 * σ.θ₁ * I) * conj (Geometry.Hyperbolic.coneDisc σ.vertexOne z) := by
   rw [vertexOne_eq]
-  exact Geometry.Hyperbolic.coneDisc_circle hz
+  have h := Geometry.Hyperbolic.coneDisc_circle (c := σ.centre) (ψ := σ.θ₁) (r := 1 / 4) (by norm_num) hz
+  rw [show ((1 / 4 : ℝ) : ℂ) * exp (σ.θ₁ * I) = exp (σ.θ₁ * I) / 4 by push_cast; ring,
+    show ((1 / 4 : ℝ) : ℂ) ^ 2 = 1 / 16 by push_cast; norm_num] at h
+  exact h
 
 theorem coneDisc_vertexTwo_refl_two {z : ℂ} (hz : z ≠ σ.centre) :
     Geometry.Hyperbolic.coneDisc σ.vertexTwo (σ.refl 2 z) =
       exp (2 * ((Real.pi - σ.θ₂ : ℝ) : ℂ) * I) * conj (Geometry.Hyperbolic.coneDisc σ.vertexTwo z) := by
   rw [vertexTwo_eq]
-  exact Geometry.Hyperbolic.coneDisc_circle hz
+  have h := Geometry.Hyperbolic.coneDisc_circle (c := σ.centre) (ψ := Real.pi - σ.θ₂) (r := 1 / 4) (by norm_num) hz
+  rw [show ((1 / 4 : ℝ) : ℂ) * exp (((Real.pi - σ.θ₂ : ℝ) : ℂ) * I) = exp (((Real.pi - σ.θ₂ : ℝ) : ℂ) * I) / 4 by
+      push_cast; ring,
+    show ((1 / 4 : ℝ) : ℂ) ^ 2 = 1 / 16 by push_cast; norm_num] at h
+  exact h
 
 theorem im_coneDisc_vertexOne_mul (z : ℂ) :
     (Geometry.Hyperbolic.coneDisc σ.vertexOne z).im * normSq (z - conj σ.vertexOne) =
@@ -201,15 +208,18 @@ theorem im_coneDisc_vertexTwo_mul (z : ℂ) :
 theorem im_rot_coneDisc_vertexOne_mul (z : ℂ) :
     (exp (-(σ.θ₁ * I)) * Geometry.Hyperbolic.coneDisc σ.vertexOne z).im * normSq (z - conj σ.vertexOne) =
       -(Real.sin σ.θ₁ * σ.wallSide 2 z) := by
-  rw [vertexOne_eq, Geometry.Hyperbolic.im_rot_coneDisc_mul]
-  simp [wallSide]
+  rw [vertexOne_eq, show exp ((σ.θ₁ : ℂ) * I) / 4 = ((1 / 4 : ℝ) : ℂ) * exp ((σ.θ₁ : ℂ) * I) by push_cast; ring,
+    Geometry.Hyperbolic.im_rot_coneDisc_mul]
+  norm_num [wallSide]
 
 theorem im_rot_coneDisc_vertexTwo_mul (z : ℂ) :
     (exp (-(((Real.pi - σ.θ₂ : ℝ) : ℂ) * I)) * Geometry.Hyperbolic.coneDisc σ.vertexTwo z).im *
         normSq (z - conj σ.vertexTwo) =
       -(Real.sin σ.θ₂ * σ.wallSide 2 z) := by
-  rw [vertexTwo_eq, Geometry.Hyperbolic.im_rot_coneDisc_mul, Real.sin_pi_sub]
-  simp [wallSide]
+  rw [vertexTwo_eq, show exp (((Real.pi - σ.θ₂ : ℝ) : ℂ) * I) / 4 =
+      ((1 / 4 : ℝ) : ℂ) * exp (((Real.pi - σ.θ₂ : ℝ) : ℂ) * I) by push_cast; ring,
+    Geometry.Hyperbolic.im_rot_coneDisc_mul, Real.sin_pi_sub]
+  norm_num [wallSide]
 
 theorem centre_ne {z : ℂ} (hz : 0 < z.im) : z - σ.centre ≠ 0 := by
   intro h

@@ -14,7 +14,12 @@ open scoped ComplexConjugate ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-namespace Geometry.Euclidean.EuclidShape
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+namespace DifferentialGeometry.Geometry.Euclidean.EuclidShape
+
+open DifferentialGeometry.Geometry.Euclidean
+open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable (σ : Geometry.Euclidean.EuclidShape)
 
@@ -104,7 +109,9 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ne_zero_of_ne
   rw [zero_sub, norm_neg, σ.norm_vertexTwo] at h
   exact absurd h (not_lt_of_ge (le_trans (le_of_lt σ.cornerShrink_lt_half) σ.half_le_sin_θ₁))
 
-end EuclidShape
+end DifferentialGeometry.Geometry.Euclidean.EuclidShape
+
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace CompactShape
 
