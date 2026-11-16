@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.Volume.AllCentreSeedVolumeApplications
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.SeedVolumeScaling
+public import DifferentialGeometry.Geometry.Measure.BallComparison
 public import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Scaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.TracedRegion

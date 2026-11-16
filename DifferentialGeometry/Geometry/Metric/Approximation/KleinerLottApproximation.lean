@@ -91,6 +91,22 @@ theorem witness_error (f : KleinerLottApprox p q δ) {ι : Type*} (y : ι → Y)
     rw [abs_le] at hr
     linarith [hr.1, hr.2]
 
+theorem witness_error_three_twentieths (f : KleinerLottApprox p q (3 / 20)) {ι : Type*}
+    (y : ι → Y) (hy : ∀ i, dist (y i) q < 391 / 60) :
+    ∃ x : ι → X, (∀ i, x i ∈ Metric.ball p (20 / 3)) ∧
+      (∀ i j, |dist (x i) (x j) - dist (y i) (y j)| < 3 / 4) ∧
+      (∀ i, dist (x i) p < dist (y i) q + 9 / 20) := by
+  have hinv : (3 / 20 : ℝ)⁻¹ = 20 / 3 := by norm_num
+  obtain ⟨x, hx, -, hpair, hrad⟩ := f.witness_error y (fun i => by
+    have := hy i
+    rw [hinv]
+    linarith)
+  refine ⟨x, fun i => by simpa only [hinv] using hx i, fun i j => ?_, fun i => ?_⟩
+  · have := hpair i j
+    linarith
+  · have := hrad i
+    linarith
+
 theorem distortion_and_coverage_on_ball {X Z : Type*} [MetricSpace X] [MetricSpace Z] {p : X} {z : Z}
     {β δ L : ℝ} (hL : 1 ≤ L) (f : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), z)) β)
     (hβ : β ≤ min (1 / (1000 * L)) (δ / 100)) :
@@ -302,4 +318,34 @@ noncomputable def toKleinerLott
     exact (Metric.infDist_le_dist_of_mem hmem).trans (by linarith)
 
 end PointedBallApprox
+
+theorem exists_reals_dist_close_to_one :
+    ∃ x₀ x₁ : ℝ, |x₀| < 20 / 3 ∧ |x₁| < 20 / 3 ∧ |dist x₀ x₁ - 1| < 3 / 4 ∧
+      |x₀| < 1 + 9 / 20 ∧ |x₁| < 2 + 9 / 20 := by
+  let f : KleinerLottApprox (0 : ℝ) (0 : ℝ) (3 / 20) :=
+    { error_pos := by norm_num
+      error_lt_one := by norm_num
+      toFun := id
+      basepoint := rfl
+      distortion := fun _ _ _ _ => by simp; norm_num
+      coverage := fun y hy => by
+        have hy' : y ∈ Metric.ball (0 : ℝ) (3 / 20 : ℝ)⁻¹ := by
+          rw [Metric.mem_ball]
+          linarith
+        have himg : y ∈ id '' Metric.ball (0 : ℝ) (3 / 20 : ℝ)⁻¹ := ⟨y, hy', rfl⟩
+        exact (Metric.infDist_zero_of_mem himg).le.trans (by norm_num) }
+  obtain ⟨x, hx, hpair, hrad⟩ := f.witness_error_three_twentieths
+    (fun i : Fin 2 => ((i : ℕ) + 1 : ℝ)) (fun i => by
+      fin_cases i <;> simp <;> norm_num)
+  refine ⟨x 0, x 1, ?_, ?_, ?_, ?_, ?_⟩
+  · simpa [Real.dist_eq] using hx 0
+  · simpa [Real.dist_eq] using hx 1
+  · have := hpair 0 1
+    simpa [Real.dist_eq] using this
+  · have := hrad 0
+    simpa [Real.dist_eq] using this
+  · have := hrad 1
+    simp at this
+    linarith
+
 end DifferentialGeometry.MetricGeometry

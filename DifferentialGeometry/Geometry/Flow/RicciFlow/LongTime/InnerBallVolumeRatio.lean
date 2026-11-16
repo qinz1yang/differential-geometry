@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.Volume.BallChainVolumeLowerBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompactBallChain
+public import DifferentialGeometry.Geometry.Metric.BallChain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalScalarGapBallVolume
 
 @[expose] public section

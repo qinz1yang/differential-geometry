@@ -7296,12 +7296,9 @@ public import DifferentialGeometry.Geometry.Collapse.LocalVolumeRescaledCorollar
 public import DifferentialGeometry.Geometry.Collapse.LocalVolumeRescaledCubes
 public import DifferentialGeometry.Geometry.Collapse.LongTestValuesRiemannian
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.ApproxRankWiring
-public import DifferentialGeometry.Geometry.Collapse.MetricRank.HalfPlaneBinding
-public import DifferentialGeometry.Geometry.Collapse.MetricRank.KleinerLottErrorBounds
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.KleinerLottVertexImages
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.LineBallExclusion
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.NotSmallFactor
-public import DifferentialGeometry.Geometry.Collapse.MetricRank.PlanarBallExclusion
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.PlanarFourPoints
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.RankAdapters
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.RankAdaptersBinding
@@ -7558,7 +7555,6 @@ public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ModelCoreTrans
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallBundleType
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallBundleTypeApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallDiffeomorph
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallDiffeomorphApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeAtScale
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeAtScaleApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeJoint
@@ -7665,7 +7661,6 @@ public import DifferentialGeometry.Geometry.Collapse.ZeroShellSplitting
 public import DifferentialGeometry.Geometry.Collapse.ZeroStratumCutoffFamily
 public import DifferentialGeometry.Geometry.Collapse.ZeroStratumCutoffFamilyApplications
 public import DifferentialGeometry.Geometry.Collapse.ZeroStratumRiemannianComplete
-public import DifferentialGeometry.Geometry.Collapse.ZeroStratumRiemannianCompleteApplications
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.DirectedSubsequence.ChainEstimates
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.DirectedSubsequence.Existence
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.DirectedSubsequence.FiniteRadius
@@ -11490,7 +11485,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Op
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.PointedLocalFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Regularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.ScalarTerminalBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.SeedVolumeScaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.SmoothCheegerGromovLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.StaticTerminal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.AncientHalfLine
@@ -12926,7 +12920,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompImmersion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompLocalDiffeo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompNaturality
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompactBallChain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Comparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Comparison.Volume.BishopGromovBoundaryBufferApplications
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompatibleCaps
