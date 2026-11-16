@@ -79,7 +79,7 @@ theorem nablaKRm04Field_cast
     (S : SolutionOn (I := I) (M := M) D) (t : Real) (k : ℕ) :
     nablaKRm04Field (I := I) (S.timeRestrict D') t k = nablaKRm04Field (I := I) S t k := by
   induction k with
-  | zero => simp only [nablaKRm04Field_zero, SolutionOn.cast_base]
+  | zero => simp only [nablaKRm04Field_zero, SolutionOn.timeRestrict_base]
   | succ k ih =>
       simp only [nablaKRm04Field_succ, ih, SolutionOn.cast_family_connection]
 

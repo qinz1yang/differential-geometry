@@ -68,7 +68,7 @@ theorem spatialNeck_scaledBallVolume_le_half_euclideanBallVolume (nk : Geometry.
     linarith
   have hmodel : riemannianVolumeMeasure Geometry.Neck.CylinderModel Geometry.Neck.Cylinder (nk.cylinder.metric 0) K =
       ENNReal.ofReal (960 * Real.pi) := by
-    rw [Geometry.Neck.cylinder_metric_zero_eq_round]
+    rw [Geometry.Neck.CylinderReference.metric_zero_eq_roundCylinder]
     rw [Geometry.Measure.riemannianVolumeMeasure_roundCylinder_interval]
     rw [← ENNReal.ofReal_mul (by positivity : 0 ≤ 8 * Real.pi)]
     congr 1

@@ -28,30 +28,4 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
 
-theorem closedWindow_metric_time_jet_components_mapCInf_of_gram {D D₀ : RealTimeInterval}
-    (S : ℕ → SolutionOn (I := I) (M := M) D) (hS : ∀ n, IsSolutionOn (S n))
-    (S₀ : SolutionOn (I := I) (M := M) D₀) (hS₀ : IsSolutionOn S₀)
-    {a c b a₀ c₀ b₀ : ℝ} (hac : a < c) (hcb : c < b)
-    (ha₀c₀ : a₀ < c₀) (hc₀b₀ : c₀ < b₀)
-    (hcarrier : D.carrier = Icc a b) (hregular : Ioo a b ⊆ D.regular)
-    (hcarrier₀ : D₀.carrier = Icc a₀ b₀) (hregular₀ : Ioo a₀ b₀ ⊆ D₀.regular)
-    (τ : ℕ → ℝ) (hτ : ∀ n, τ n ∈ Icc c b) (t₀ : ℝ) (ht₀ : t₀ ∈ Icc c₀ b₀) (x₀ : M)
-    {W : Set E} (hW : IsOpen W) (hWt : W ⊆ (extChartAt I x₀).target)
-    (hgram : ∀ i j : CoordinateIdx (𝕜 := ℝ) E, MapCInfConvergenceOnCompacts W
-      (fun n => chartGramOnE (I := I) ((S n).base.metric (τ n)) x₀ i j)
-      (chartGramOnE (I := I) (S₀.base.metric t₀) x₀ i j)) (q : ℕ)
-    (slots : Fin 2 → CoordinateIdx (𝕜 := ℝ) E) :
-    MapCInfConvergenceOnCompacts W
-      (fun n y =>
-        (iteratedDerivWithin q
-          (fun s => metricTensorField ((S n).base.metric s) ((extChartAt I x₀).symm y)) (Icc c b) (τ n))
-          (fun j => chartBasisVecFiber (I := I) x₀ (slots j) ((extChartAt I x₀).symm y)))
-      (fun y =>
-        (iteratedDerivWithin q
-          (fun s => metricTensorField (S₀.base.metric s) ((extChartAt I x₀).symm y)) (Icc c₀ b₀) t₀)
-          (fun j => chartBasisVecFiber (I := I) x₀ (slots j) ((extChartAt I x₀).symm y))) := by
-  exact ordinary_metric_time_jet_components_mapCInf_of_gram_on_closed_interval
-    S hS S₀ hS₀ hac hcb ha₀c₀ hc₀b₀ hcarrier hregular hcarrier₀ hregular₀
-    τ hτ t₀ ht₀ x₀ hW hWt hgram q slots
-
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

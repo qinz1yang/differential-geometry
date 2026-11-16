@@ -88,13 +88,6 @@ namespace SolutionOn
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M] [SigmaCompactSpace M]
     [T2Space M] in
-@[simp] theorem cast_base
-    {D D' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) :
-    (S.timeRestrict D').base = S.base := rfl
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M] [SigmaCompactSpace M]
-    [T2Space M] in
 @[simp] theorem cast_metric
     {D D' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (t : Real) :

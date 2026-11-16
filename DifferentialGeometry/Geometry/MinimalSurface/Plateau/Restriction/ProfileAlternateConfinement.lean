@@ -37,9 +37,9 @@ theorem profile_alternate_negative_margin_and_compact_original_preimage
     let U : Opens M := ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
     let δ : M → ℝ := fun x => Metric.smoothCutoff a (ρ x)
     let hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ :=
-      (BarrierProfile.cutoff_smooth a).contMDiff.comp hρ
+      (DifferentialGeometry.Geometry.Metric.cutoff_smooth a).contMDiff.comp hρ
     let hU : ∀ x : M, x ∈ U ↔ 0 < δ x :=
-      fun x => (cutoff_pos_iff ha (ρ x)).symm
+      fun x => (DifferentialGeometry.Geometry.Metric.smoothCutoff_pos_iff ha (ρ x)).symm
     let G := canonicalPositiveDomainMetric g hδ U hU
     ∀ (γU : freeLoop U) (q : C(closedDisk, U)),
       IsSmoothEmbeddedLoop (E := E) γU → IsMorreyDisk G γU q →

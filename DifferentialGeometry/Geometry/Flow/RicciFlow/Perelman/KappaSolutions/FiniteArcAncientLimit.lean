@@ -40,14 +40,6 @@ theorem le_apply_self_of_strictMono {f : ℕ → ℕ} (hf : StrictMono f) (n : �
     have hlt : f n < f (n + 1) := hf (Nat.lt_succ_self n)
     omega
 
-theorem exists_strictMono_forall_shift_of_forall_exists_subseq
-    (P : ℕ → (ℕ → ℕ) → Prop)
-    (hsub : ∀ n (φ ψ : ℕ → ℕ), P n φ → StrictMono ψ → P n (φ ∘ ψ))
-    (hstep : ∀ n (φ : ℕ → ℕ), StrictMono φ →
-      ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ P n (φ ∘ ψ)) :
-    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ n : ℕ, P n (fun k => φ (n + k)) :=
-  DifferentialGeometry.Analysis.Order.exists_strictMono_forall_shift P hsub hstep
-
 theorem exists_strictMono_forall_shift_ne :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ n k : ℕ, φ (n + k) ≠ n := by
   refine DifferentialGeometry.Analysis.Order.exists_strictMono_forall_shift
@@ -137,8 +129,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-  (windowInterval windowInterval_carrier windowInterval_regular
-    exists_strictMono_forall_shift_of_forall_exists_subseq)
+  (windowInterval windowInterval_carrier windowInterval_regular)
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
   (ancientTimeInterval ancientTimeInterval_carrier ancientTimeInterval_regular)
 open DifferentialGeometry.Geometry.Curvature

@@ -660,7 +660,7 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
       unfold parabolicTime
       rw [htaudef, sub_div]
       ring
-    simp only [hS'def, SolutionOn.cast_base, hPdef, parabolicSolution_metric, witnessGhat,
+    simp only [hS'def, SolutionOn.timeRestrict_base, hPdef, parabolicSolution_metric, witnessGhat,
       rescaledMetric, hpt]
     rfl
   have hmodelball : ∀ s ∈ Set.Icc (-(4 : ℝ)) 0, ∀ y : W.model.M,

@@ -21,19 +21,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem ObservedHistory.lt_time_succ_of_le_castSucc (H : ObservedHistory.{u})
-    (v : Icc (0 : ℝ) H.horizon) (e : Fin H.eventCount) (h : H.activeStage v ≤ e.castSucc) :
-    (v : ℝ) < H.time e.succ := by
-  have hlt : (H.activeStage v : ℕ) < H.eventCount :=
-    lt_of_le_of_lt (Fin.le_iff_val_le_val.mp h) e.isLt
-  have h1 := H.activeStage_before_next v hlt
-  refine h1.trans_le (H.time_strictMono.monotone ?_)
-  rw [Fin.le_iff_val_le_val]
-  simp only [Fin.val_succ]
-  have := Fin.le_iff_val_le_val.mp h
-  simp only [Fin.val_castSucc] at this
-  omega
-
 theorem ObservedHistory.hprotC_of_ceiling_guarded
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb T : ℝ} (H : ObservedHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier} {r : ℝ}
@@ -91,7 +78,7 @@ theorem ObservedHistory.hprotC_of_ceiling_guarded
   intro e h1 h2 h3 h4 he hgoodE b
   have hτσ : H.time e.succ ≤ σ :=
     (H.time_strictMono.monotone h4).trans (H.activeStage_time_le σ)
-  have haτ : (a : ℝ) < H.time e.succ := Topology.ObservedHistory.lt_time_succ_of_le_castSucc H a e h3
+  have haτ : (a : ℝ) < H.time e.succ := DifferentialGeometry.RicciFlow.LongTime.lt_time_succ_of_activeStage_le H a e h3
   let τI : Icc (0 : ℝ) H.horizon := ⟨H.time e.succ, H.time_nonneg _, hτσ.trans σ.2.2⟩
   have haτI : a ≤ τI := haτ.le
   have hτIσ : τI ≤ σ := hτσ

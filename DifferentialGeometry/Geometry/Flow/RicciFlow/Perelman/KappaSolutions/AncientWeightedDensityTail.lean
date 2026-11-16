@@ -78,7 +78,7 @@ theorem ancient_sqrt_redLength_mul_redDensity_tail_le_of_redLength_le
       (((1 / (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)) / tau) / 2) *
         (riemannianEDistOf (I := I) g q x).toReal ^ 2 - (1 + B) / 2 ≤
       redLength F.S 0 p x tau / 2 := by
-    have h := ancientKappa_reducedCost_two_point_between F hF p q x htau
+    have h := ancient_reducedCost_two_point_between F hF p q x htau
     change _ - 1 - redLength F.S 0 p q tau ≤ redLength F.S 0 p x tau at h
     have hbase :
         ((1 / (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)) / tau) *

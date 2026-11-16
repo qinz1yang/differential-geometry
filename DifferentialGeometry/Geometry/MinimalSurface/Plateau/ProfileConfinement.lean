@@ -65,7 +65,7 @@ theorem IsMorreyDisk.profile_confinement
     have hxzero : ρ x = 0 :=
       (barrier_eq_self ha (hxle.trans (half_pos ha).le)).symm.trans hx
     rw [hess_profileMetric_barrier]
-    exact mul_pos (sq_pos_of_pos (inv_pos.mpr ((cutoff_pos_iff ha (ρ x)).2 (hρa x))))
+    exact mul_pos (sq_pos_of_pos (inv_pos.mpr ((DifferentialGeometry.Geometry.Metric.smoothCutoff_pos_iff ha (ρ x)).2 (hρa x))))
       (add_pos_of_pos_of_nonneg (hcontact x hxzero v hv)
         (mul_nonneg (hnonneg x) (metric_inner_self_nonneg g x v)))
   have hstrict := lt_of_planarTension_eq_zero_of_hessian_pos_of_finite_critical_set

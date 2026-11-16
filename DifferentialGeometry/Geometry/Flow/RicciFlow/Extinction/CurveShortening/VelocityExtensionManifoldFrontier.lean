@@ -25,22 +25,6 @@ variable [hBoundary : I.Boundaryless] [hT2 : T2Space M] [hCompact : CompactSpace
     [hNonempty : Nonempty M] [SigmaCompactSpace M]
 variable {a b : ℝ}
 
-omit [CompleteSpace E] hNonempty in
-theorem loopFamily_boundary_isotopy_of_velocityExtensionProperty
-    (h : HasBoundaryIsotopyVelocityExtension (I := I) (M := M) a b)
-    (γ : ℝ → ContinuousFreeLoop M)
-    (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
-    (hi : (curveOfLoopFamily γ).ImmersedOn (I := I) (Icc a b))
-    (hemb : ∀ t ∈ Icc a b, Topology.IsEmbedding (γ t))
-    (t₀ : ℝ) (ht₀ : t₀ ∈ Icc a b) (hab : a < b) :
-    ∃ ε > 0, ∃ Φ : ℝ → Diffeomorph I I M M ∞,
-      ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) I ∞ (fun p : M × ℝ => Φ p.2 p.1)
-        (univ ×ˢ (Icc a b ∩ Ioo (t₀ - ε) (t₀ + ε))) ∧
-      (∀ p, Φ t₀ p = p) ∧
-      ∀ t ∈ Icc a b ∩ Ioo (t₀ - ε) (t₀ + ε), ∀ z, Φ t (γ t₀ z) = γ t z :=
-  let _ := hab
-  rfs_csf_boundary_isotopy_of_velocityExtension a b γ t₀ ht₀ (h γ hγ hi hemb)
-
 omit [CompleteSpace E] [FiniteDimensional ℝ E] hBoundary hT2 hCompact hNonempty
   [SigmaCompactSpace M] in
 theorem loopFamilyVelocityExtensionProperty_of_allWindows

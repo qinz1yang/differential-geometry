@@ -35,8 +35,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
 
-local instance QuotientCollapse.instRegularSpaceSubtypeMemOpensControlledImage (d : normalizedDatum g x₀ δ k) : RegularSpace d.controlledImage :=
-  d.controlledChart.symm.toHomeomorph.isEmbedding.isInducing.regularSpace
+attribute [local instance] DifferentialGeometry.Geometry.Neck.normalizedDatum.NormalizedCollapse.instRegularSpaceSubtypeMemOpensControlledImage
 
 theorem positiveSideInsertionMetric_eq_pullback_collapseMetric (d : normalizedDatum g x₀ δ k)
     {A : ℝ} (hA : 0 < A) (hAB : 2 * A < δ⁻¹) :

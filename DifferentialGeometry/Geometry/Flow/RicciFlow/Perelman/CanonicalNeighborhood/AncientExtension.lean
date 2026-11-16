@@ -48,21 +48,6 @@ theorem good_point_derivatives {kappa : ℝ} (hkappa : 0 < kappa) :
     (KappaSolutions.ancientKappa_modelCurvatureBoundNearBase
       (I := Topology.Manifold.ThreeSpaceModel) (by simp [ThreeSpace]) hkappa)
 
-theorem local_propagation {kappa : ℝ} (hkappa : 0 < kappa) :
-    ∃ epsStar c C : ℝ, 0 < epsStar ∧ 0 < c ∧ 0 < C ∧
-      ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
-        ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
-          ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in Filter.atTop,
-            ∀ s ∈ Set.Icc (-(X.depth i / 2)) 0, ∀ z : (X.term i).M,
-              let L := 1 + |(X.term i).S.scalar s z|
-              Set.Icc (s - c / L) s ⊆ (X.interval i).carrier ∧
-                ∀ y v, (y, v) ∈ frozenBackwardCylinder (X.term i).S z s c c L →
-                  -6 * (X.scale i)⁻¹ * Phi 0 ≤ (X.term i).S.scalar v y ∧
-                  (X.term i).S.scalar v y ≤ 4 * L ∧
-                  Real.sqrt (FlowMetricBall.rmNormSq (X.term i).S v y) ≤
-                    C * (L + (Phi (4 * X.scale i * L) + Phi 0) / X.scale i) := by
-  exact canonical_neighborhood_local_propagation hkappa
-
 theorem first_backward_slab {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (hkappa : 0 < kappa) (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →

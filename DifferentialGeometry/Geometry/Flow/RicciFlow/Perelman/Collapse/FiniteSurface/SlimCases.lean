@@ -23,8 +23,7 @@ attribute [local instance] threeMetric threeUniform threeEMetric threePseudoMetr
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-local instance : SigmaCompactSpace sphereCylinderRechart :=
-  sphereCylinderRechartDiffeomorph.symm.toHomeomorph.isClosedEmbedding.sigmaCompactSpace
+attribute [local instance] DifferentialGeometry.Geometry.Collapse.instSigmaCompactSpaceSphereCylinderRechart
 
 theorem exists_slimCylinder_modelSurface (τ : ℝ) (hτ : 0 < τ) :
     ∃ Δ β : ℝ, 1 ≤ Δ ∧ 0 < β ∧ β < τ ∧ β < 1 ∧

@@ -338,7 +338,7 @@ theorem ricciDeTurckRemainderFirstOrderCoefficient_h2_uniform_bound
   classical
   obtain ⟨C, hC⟩ := exists_convex_jets (I := I) (M := M) gBase hΛ
   obtain ⟨Br0, Br1, hBr0, hBr1, hric⟩ :=
-    exists_uniform_linearizedRicciConnectionDifferenceOrderOneCoefficient_covariantJetNormSq_two_bound (I := I) (M := M) hDim gBase hΛ hδ₀_lt
+    DifferentialGeometry.RicciFlow.exists_uniform_linearizedRicciConnectionDifferenceOrder1CoeffField_jet_two_tame_bound (IU := I) (MU := M) hDim gBase hΛ hδ₀_lt
   obtain ⟨Bl0, Bl1, hBl0, hBl1, hlie⟩ :=
     deTurckLieFirstOrder_h2_uniform_bound (I := I) (M := M) hDim gBase hΛ hδ₀_lt
   let R0 : ℝ → ℝ := fun R => Br0 (C.secondOrder * R)

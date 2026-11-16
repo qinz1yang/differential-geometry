@@ -28,11 +28,11 @@ theorem canonicalPositiveDomainMetric_eq
     (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) :
     let U : Opens M := ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
     canonicalPositiveDomainMetric g
-        ((cutoff_smooth a).contMDiff.comp hρ) U
+        ((DifferentialGeometry.Geometry.Metric.cutoff_smooth a).contMDiff.comp hρ) U
         (fun x => (smoothCutoff_pos_iff ha (ρ x)).symm) =
       Metric.canonicalPositiveDomainMetric g
-        ((DifferentialGeometry.Geometry.Metric.BarrierProfile.cutoff_smooth a).contMDiff.comp hρ)
-        U (fun x => (DifferentialGeometry.Geometry.Metric.BarrierProfile.cutoff_pos_iff ha
+        ((DifferentialGeometry.Geometry.Metric.cutoff_smooth a).contMDiff.comp hρ)
+        U (fun x => (DifferentialGeometry.Geometry.Metric.smoothCutoff_pos_iff ha
           (ρ x)).symm) :=
   rfl
 
@@ -74,7 +74,7 @@ theorem interior_immersion_of_strictly_convex_barrier
       ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
     let δ : (postStage F.observation t).Carrier → ℝ := fun x => smoothCutoff a (ρ x)
     let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
-      (cutoff_smooth a).contMDiff.comp hρ
+      (DifferentialGeometry.Geometry.Metric.cutoff_smooth a).contMDiff.comp hρ
     let hU : ∀ x : (postStage F.observation t).Carrier, x ∈ U ↔ 0 < δ x :=
       fun x => (smoothCutoff_pos_iff ha (ρ x)).symm
     let G := canonicalPositiveDomainMetric (postMetric F.observation t) hδ U hU
@@ -120,7 +120,7 @@ theorem PrescribedCuspMeridianTop.exists_eventual_confined_morrey_disk_interior_
             ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
           let δ : (postStage F.observation t).Carrier → ℝ := fun x => smoothCutoff a (ρ x)
           let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
-            (cutoff_smooth a).contMDiff.comp hρ
+            (DifferentialGeometry.Geometry.Metric.cutoff_smooth a).contMDiff.comp hρ
           let hU : ∀ x : (postStage F.observation t).Carrier, x ∈ U ↔ 0 < δ x :=
             fun x => (smoothCutoff_pos_iff ha (ρ x)).symm
           let G := canonicalPositiveDomainMetric (postMetric F.observation t) hδ U hU

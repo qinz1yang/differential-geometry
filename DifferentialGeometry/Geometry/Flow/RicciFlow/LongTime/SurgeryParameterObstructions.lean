@@ -30,20 +30,6 @@ open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf 
 namespace ObservedHistory
 open DifferentialGeometry.RicciFlow.Surgery (PreparedSpatialChain)
 
-theorem tuple_premises :
-    (∀ (C : ℝ≥0) (n : ℕ), 0 < cexCb C n ∧ cexCb C n ≤ 1 / ((n : ℝ) + 1) ^ (2 : ℕ)) ∧
-    (∀ (C : ℝ≥0) (n : ℕ), 0 < cexDelta C n ∧ cexDelta C n ≤ 1 / ((n : ℝ) + 1)) ∧
-    (∀ (C : ℝ≥0) (n : ℕ), (n : ℝ) + 1 ≤ cexRn C n) ∧
-    (∀ (C : ℝ≥0) (n : ℕ), n + 2 ≤ counterexampleModelOrder C n) :=
-  ⟨fun _ n => ⟨by
-      unfold cexCb
-      exact one_div_pos.mpr (pow_pos (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) zero_lt_one) 2),
-    le_rfl⟩,
-    fun _ n => ⟨by
-      unfold cexDelta
-      exact one_div_pos.mpr (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) zero_lt_one),
-    le_rfl⟩, fun _ _ => le_rfl, fun _ _ => le_rfl⟩
-
 def stepRho : ℝ → ℝ := fun t => if t < 1 then 1 else 1 / 4
 
 def halfDelta : ℝ → ℝ := fun _ => 1 / 2
@@ -162,7 +148,7 @@ theorem false_of_uniform_cutoff_derivative_residual_and_not_surgeryParamCompat (
     (hHI : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     (hbad : ¬ SurgeryParamCompat (LongTime.chainDiagonal T.toChain) 2) : False := by
-  obtain ⟨h1, h2, h3, h4⟩ := tuple_premises
+  obtain ⟨h1, h2, h3, h4⟩ := cexTuple_premises
   obtain ⟨Θ, hΘ⟩ := _hresJ cexCb cexRn cexDelta cexDelta counterexampleModelOrder h1 h2 h2 h3 h4
     hfine he1 he2 Cdist εR T hbud hS F q hFT hq hacc hrad hord ha₀ hHI
   have hpc := (hΘ (T₀ := Θ) rfl rfl rfl rfl rfl (fun _ => le_rfl)).1
@@ -212,7 +198,7 @@ theorem false_of_uniform_depth_extendability_residual_and_not_surgeryParamCompat
     (hHI : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     (hbad : ¬ SurgeryParamCompat (LongTime.chainDiagonal T.toChain) 2) : False := by
-  obtain ⟨h1, h2, h3, h4⟩ := tuple_premises
+  obtain ⟨h1, h2, h3, h4⟩ := cexTuple_premises
   obtain ⟨Θ, hΘ⟩ := _hresJ8 cexCb cexRn cexDelta cexDelta counterexampleModelOrder h1 h2 h2 h3 h4
     hfine he1 he2 Cdist εR T hbud hS F q hFT hq hacc hrad hord ha₀ hHI
   have hpc := (hΘ (T₀ := Θ) rfl rfl rfl rfl rfl (fun _ => le_rfl)).1

@@ -273,7 +273,7 @@ theorem pointed_error_jets_uniform_on_compact_closedWindow
     have hh := hN n hn t ht y hy
     rw [← hsub] at hh
     exact hh
-  exact uniform_tensor02_covariant_norm_on_compact_closedWindow L hL
+  exact uniform_tensor02_covariant_norm_on_compact_time_of_closed_interval L hL
     hac hcb hslab₀ hregular₀ hJ hJb F (p : P.M) hU hUt hcoord hQ hQt r
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

@@ -148,7 +148,7 @@ private theorem exists_reduced_minimizing_curves_with_endpoint_controls
         (continuous_redLength_of_ancient F hF p hs.1)
         (fun z => exists_lRegularized_minimizer_of_ancient F hF p z hs.1)
 
-theorem ancientKappa_reducedCost_two_point_between
+theorem ancient_reducedCost_two_point_between
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (p q₁ q₂ : F.M) {tau : ℝ} (htau : 0 < tau) :
     (1 / (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)) *
@@ -233,14 +233,14 @@ theorem ancientKappa_reducedCost_two_point_between
   rw [ht₁, ht₂] at hh
   linarith
 
-theorem ancientKappa_reducedCost_two_point
+theorem ancient_reducedCost_two_point
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (p q : F.M) {tau : ℝ} (htau : 0 < tau) :
     (1 / (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)) *
         ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
       lCost F.S 0 p p tau / (2 * Real.sqrt tau) ≤
         lCost F.S 0 p q tau / (2 * Real.sqrt tau) := by
-  exact ancientKappa_reducedCost_two_point_between F hF p p q htau
+  exact ancient_reducedCost_two_point_between F hF p p q htau
 
 theorem ancientKappaThree_reducedCost_two_point_between
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)
@@ -250,7 +250,7 @@ theorem ancientKappaThree_reducedCost_two_point_between
       lCost F.S 0 p q₁ tau / (2 * Real.sqrt tau) ≤
         lCost F.S 0 p q₂ tau / (2 * Real.sqrt tau) := by
   simpa only [hdim, Nat.cast_ofNat, collapsedVolumeChi] using
-    ancientKappa_reducedCost_two_point_between F hF p q₁ q₂ htau
+    ancient_reducedCost_two_point_between F hF p q₁ q₂ htau
 
 theorem ancientKappaThree_reducedCost_two_point
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)
@@ -265,10 +265,3 @@ end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Analysis.Integration
-
-alias ancient_reducedCost_two_point_between := ancientKappa_reducedCost_two_point_between
-alias ancient_reducedCost_two_point := ancientKappa_reducedCost_two_point
-
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

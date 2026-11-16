@@ -21,21 +21,12 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem one_le_cs (ε : ℝ) : 1 ≤ spatialWitnessCeiling.{u} ε := by
-  by_cases h : 0 < ε ∧ ε < 1 / 11
-  · unfold spatialWitnessCeiling
-    rw [dite_eq_left h]
-    exact (Classical.choose_spec
-      (Classical.choose_spec (RetainedCoreHistory.hnotK_cww.{u} h.1 h.2))).2.1
-  · unfold spatialWitnessCeiling
-    rw [dite_eq_right h]
-
 def combinedTimeCeiling (ε : ℝ) : ℝ≥0 := max (spatialWitnessTimeCeiling.{u} ε) (jointDriverResidualUniformTimeBound.{u} ε)
 
 def combinedSpatialCeiling (ε : ℝ) : ℝ := max (spatialWitnessCeiling.{u} ε) (jointDriverResidualUniformCoefficientBound.{u} ε)
 
 theorem one_le_combinedSpatialCeiling (ε : ℝ) : 1 ≤ combinedSpatialCeiling.{u} ε :=
-  (one_le_cs.{u} ε).trans (le_max_left _ _)
+  (one_le_spatialWitnessCeiling.{u} ε).trans (le_max_left _ _)
 
 theorem canonicalWitnessSpatialCeiling_le_combinedSpatialCeiling (ε : ℝ) : spatialWitnessCeiling.{u} ε ≤ combinedSpatialCeiling.{u} ε := le_max_left _ _
 

@@ -71,7 +71,7 @@ theorem ancient_lintegral_exp_neg_mul_redLength_le
           (riemannianEDistOf (I := I) g q x).toReal ^ 2 - η * (1 + B) ≤
         η * redLength F.S 0 p x 1 := by
     intro x
-    have htwo := ancientKappa_reducedCost_two_point_between F hF p q x (by norm_num : (0 : ℝ) < 1)
+    have htwo := ancient_reducedCost_two_point_between F hF p q x (by norm_num : (0 : ℝ) < 1)
     have hbase :
         (1 / (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)) *
             (riemannianEDistOf (I := I) (F.S.base.metric (-1)) q x).toReal ^ 2 -

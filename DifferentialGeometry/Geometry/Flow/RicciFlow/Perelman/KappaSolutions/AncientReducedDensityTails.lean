@@ -76,7 +76,7 @@ theorem ancient_redDensity_tail_le_of_redLength_le
       ((1 / (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)) / tau) *
         (riemannianEDistOf (I := I) g q x).toReal ^ 2 - (1 + B) ≤
       redLength F.S 0 p x tau := by
-    have h := ancientKappa_reducedCost_two_point_between F hF p q x htau
+    have h := ancient_reducedCost_two_point_between F hF p q x htau
     change _ - 1 - redLength F.S 0 p q tau ≤ redLength F.S 0 p x tau at h
     dsimp only [g]
     rw [div_mul_eq_mul_div, sub_add_eq_sub_sub]

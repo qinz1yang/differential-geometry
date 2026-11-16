@@ -50,8 +50,8 @@ local instance threeCompleteApp : CompleteSpace C :=
     ((RiemannianMetricComplete.of_compact
       (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))).prod
         (euclideanMetric_complete (E := ℝ)))).complete
-local instance threeC1App : IsManifold (𝓡 3) 1 C :=
-  IsManifold.of_le (n := ∞) (by decide)
+
+attribute [local instance] DifferentialGeometry.Geometry.Collapse.threeC1
 
 theorem exists_slimSphere_productModel :
     ∃ Δ β : ℝ, 1 ≤ Δ ∧ 0 < β ∧ β < 1 ∧

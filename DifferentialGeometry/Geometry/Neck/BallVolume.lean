@@ -74,16 +74,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem cylinder_metric_zero_eq_round (C : CylinderReference) :
-    C.metric 0 = Geometry.Metric.roundCylinderMetric (E := ThreeSpace) (n := 2) := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro z v w
-  have hC := C.inner_eq 0 le_rfl z v w
-  apply hC.trans
-  rw [Geometry.Metric.roundCylinderMetric_inner (E := ThreeSpace) (n := 2)]
-  simp only [sub_zero, mul_one]
-  rfl
-
 theorem exists_pos_le_spatialNeck_normalized_ball_volume {ρ : ℝ} (hρ : 0 < ρ) :
     ∃ v : ℝ, 0 < v ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -117,7 +107,7 @@ theorem exists_pos_le_spatialNeck_normalized_ball_volume {ρ : ℝ} (hρ : 0 < �
   rw [hdim] at hge
   have hreference : ENNReal.ofReal v ≤ riemannianVolumeMeasure CylinderModel Cylinder h K := by
     have hh := hvol z
-    rw [← cylinder_metric_zero_eq_round nk.cylinder] at hh
+    rw [← CylinderReference.metric_zero_eq_roundCylinder nk.cylinder] at hh
     exact hh.trans (measure_mono (show riemannianBallOf (nk.cylinder.metric 0) z (ρ / 4) ⊆ K from
       by
         intro y hy
@@ -198,7 +188,7 @@ theorem exists_pos_mul_cube_le_spatialNeck_normalized_ball_volume :
   rw [hdim] at hge
   have hreference : ENNReal.ofReal (ν * (r / 4) ^ 3) ≤ riemannianVolumeMeasure CylinderModel Cylinder h K := by
     have hh := hvol z (r / 4) (by positivity) (by linarith only [hrone])
-    rw [← cylinder_metric_zero_eq_round nk.cylinder] at hh
+    rw [← CylinderReference.metric_zero_eq_roundCylinder nk.cylinder] at hh
     exact hh.trans (measure_mono (show riemannianBallOf (nk.cylinder.metric 0) z (r / 4) ⊆ K from
       by
         intro y hy
