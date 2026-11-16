@@ -48,6 +48,7 @@ private lemma real_two_mul_add_nonneg {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) 
 private lemma real_le_mul_add_one {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
     a ≤ a * (b + 1) := by nlinarith
 
+omit [BoundarylessManifold I M] in
 theorem secondOrderInterp_lpFiberJet_fin_rs
     (g : SmoothRiemannianMetric I M) (k r : ℕ) (_hk : 1 ≤ k) :
     ∃ K' : ℝ, K' = gnStepConst (Module.finrank ℝ E) k ∧ 1 ≤ K' ∧

@@ -919,6 +919,7 @@ private lemma block_iteratedFDeriv_norm_le
   refine le_trans (Finset.sum_le_sum hsummand') ?_
   rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
 
+omit [BoundarylessManifold I M] in
 private lemma exists_rawConnLapComp_iteratedFDeriv_norm_sq_le_rawConnLapRhsHsContent_perAlpha
     (g : SmoothRiemannianMetric I M) (r s k : ℕ) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
@@ -1274,6 +1275,7 @@ private lemma exists_rawConnLapComp_iteratedFDeriv_norm_sq_le_rawConnLapRhsHsCon
       ≤ (Ktot * Real.sqrt R) ^ 2 := pow_le_pow_left₀ (norm_nonneg _) h_norm_le 2
     _ = Ktot ^ 2 * R := by rw [mul_pow, Real.sq_sqrt hR_nn]
 
+omit [BoundarylessManifold I M] in
 theorem exists_rawConnLapComp_iteratedFDeriv_norm_sq_le_rawConnLapRhsHsContent
     (g : SmoothRiemannianMetric I M) (r s k : ℕ) :
     ∃ B : ℝ, 0 ≤ B ∧
@@ -1838,6 +1840,7 @@ private lemma rawConnLap_per_alpha_inner_bound
   rw [← ENNReal.ofReal_mul hCcomb_nn]
   exact ENNReal.ofReal_le_ofReal hpt
 
+omit [BoundarylessManifold I M] in
 theorem exists_rawConnLapSmooth_tensorPouSobolevHsNorm_le_perChart
     (g : SmoothRiemannianMetric I M) (r s k : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -1887,6 +1890,7 @@ theorem exists_rawConnLapSmooth_tensorPouSobolevHsNorm_le_perChart
   · rfl
   · rfl
 
+omit [BoundarylessManifold I M] in
 theorem exists_rawConnLapSmooth_tensorPouSobolevHsNorm_le
     (g : SmoothRiemannianMetric I M) (r s k : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -1915,6 +1919,7 @@ theorem exists_rawConnLapSmooth_tensorPouSobolevHsNorm_le
 
 end RawConnLapOrderDrop
 
+omit [BoundarylessManifold I M] in
 theorem exists_rawConnLapSmooth_toHs_le_toHs_succ
     (g : SmoothRiemannianMetric I M) (k : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -1943,6 +1948,7 @@ theorem exists_rawConnLapSmooth_toHs_le_toHs_succ
     _ = C * (tensorPouSobolevHsNorm (I := I) (M := M) g (k + 1) T).toReal := by
         rw [ENNReal.toReal_ofReal hC_nn]
 
+omit [BoundarylessManifold I M] in
 theorem exists_rawConnLapIter_toHs_le_toHs
     (g : SmoothRiemannianMetric I M) (i k : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧

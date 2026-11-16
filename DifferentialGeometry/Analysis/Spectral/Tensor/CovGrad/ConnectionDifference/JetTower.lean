@@ -1919,7 +1919,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceSection_diagon
     (I := I) (M := M) g₀ j 1 1 2
     (raisedKoszul (I := I) g₀ g₁) (sharpFlatEndoCc (I := I) g₀ g₁) x
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceSection_le
     (g₀ g₁ : SmoothRiemannianMetric I M) (j : ℕ) (x : M)
     (B S : ℕ → ℝ)
@@ -2060,7 +2060,7 @@ theorem norm_iteratedCovGrad_two_ccTensor02Symm_le
     riemannianFiberNormSq_eq_bundle_norm_sq (I := I) (M := M) g₀ 0 4 x] at h
   exact le_of_sq_le_sq h (norm_nonneg _)
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem covDerivConnectionDifference_g1inner_eq_half_secondCovGrad_sub_connectionDifferenceSq
     (g₀ g₁ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     (hg₁ : ∀ (b : M) (u w : TangentSpace I b),

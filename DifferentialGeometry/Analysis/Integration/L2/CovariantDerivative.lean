@@ -136,7 +136,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
       ((covGrad (I := I) (M := M) g r s w.toCcTensor :
         SmoothCcTensor g r (s + 1)) : TensorL2 r (s + 1) g) := rfl
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 lemma covGradL2Lin_norm_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (w : SmoothCcTensorH1 g r s) :
@@ -150,7 +150,7 @@ noncomputable def tensorCovGradL2
   (covGradL2Lin (I := I) (M := M) g r s).mkContinuous 1
     (fun w => covGradL2Lin_norm_le (I := I) (M := M) g r s w)
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 @[simp] lemma tensorCovGradL2_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (w : SmoothCcTensorH1 g r s) :
@@ -188,7 +188,7 @@ noncomputable def tensorCovGradL2Compl
   ContinuousLinearMap.extend (tensorCovGradL2 (I := I) (M := M) g r s)
     (smoothToTensorH1Compl (I := I) (M := M) g r s)
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem tensorCovGradL2Compl_smoothToTensorH1Compl
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (w : SmoothCcTensorH1 g r s) :
@@ -202,7 +202,7 @@ theorem tensorCovGradL2Compl_smoothToTensorH1Compl
     (denseRange_smoothToTensorH1Compl (I := I) (M := M) g r s)
     (isUniformInducing_smoothToTensorH1Compl (I := I) (M := M) g r s) w
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem tensorCovGradL2Compl_smoothToTensorH1Compl_eq_coe
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (w : SmoothCcTensorH1 g r s) :
@@ -213,14 +213,14 @@ theorem tensorCovGradL2Compl_smoothToTensorH1Compl_eq_coe
   rw [tensorCovGradL2Compl_smoothToTensorH1Compl (I := I) (M := M) g r s w,
     tensorCovGradL2_apply]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem tensorCovGradL2_opNorm_le_one
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     ‖tensorCovGradL2 (I := I) (M := M) g r s‖ ≤ 1 :=
   LinearMap.mkContinuous_norm_le (covGradL2Lin (I := I) (M := M) g r s)
     zero_le_one (fun w => covGradL2Lin_norm_le (I := I) (M := M) g r s w)
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem tensorCovGradL2Compl_apply_norm_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (x : TensorH1Compl g r s) :
@@ -252,7 +252,7 @@ theorem tensorCovGradL2Compl_apply_norm_le
   exact (denseRange_smoothToTensorH1Compl (I := I) (M := M) g r s).induction_on
     x h_closed h_dense
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem tensorCovGradL2Compl_opNorm_le_one
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     ‖tensorCovGradL2Compl (I := I) (M := M) g r s‖ ≤ 1 :=
@@ -261,7 +261,7 @@ theorem tensorCovGradL2Compl_opNorm_le_one
       rw [one_mul]
       exact tensorCovGradL2Compl_apply_norm_le (I := I) (M := M) g r s x)
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem tensorCovGradL2_inner_smooth
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (w : SmoothCcTensorH1 g r s) (T : SmoothCcTensor g r (s + 1)) :

@@ -37,6 +37,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
+omit [I.Boundaryless] in
 theorem app_jet_sq_le
     (g : SmoothRiemannianMetric I M) (b c j : ℕ)
     (Φ : SmoothCcTensor g b c) (W : SmoothCcTensor g 0 b) (B : ℕ → ℝ)
@@ -101,6 +102,7 @@ theorem app_jet_sq_le
       tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
         (I := I) (M := M) g 0 (b + l)])
 
+omit [I.Boundaryless] in
 theorem app_jet_sq_head
     (g : SmoothRiemannianMetric I M) (b c j : ℕ)
     (Φ : SmoothCcTensor g b c) (W : SmoothCcTensor g 0 b) (B : ℝ) (D : ℕ → ℝ)
@@ -198,6 +200,7 @@ theorem app_jet_sq_head
       tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
         (I := I) (M := M) g b (c + i)]
 
+omit [I.Boundaryless] in
 theorem exists_forall_iteratedCovGrad_operatorFieldApply_le_of_fiberNormSq_bounds
     (g : SmoothRiemannianMetric I M) (b c : ℕ) {α : Type*}
     (Φ : α → SmoothCcTensor g b c) (K : Set α) (B : ℕ → ℝ)

@@ -104,6 +104,7 @@ private theorem oneMinusIter_coeff
         ih, pow_succ]
       ring
 
+omit [BoundarylessManifold I M] in
 private theorem ccWeight_even
     (g₀ : SmoothRiemannianMetric I M) (s k : ℕ) (S : SmoothCcTensor g₀ 0 s)
     (h_compact : IsCompactOperator
@@ -130,6 +131,7 @@ private theorem ccWeight_even
   exact tensorL2Coeff_summable_sq (I := I) (M := M) h_compact
     (SmoothCcTensor.toL2 (oneMinusConnLapSmoothIter (I := I) g₀ 0 s k S))
 
+omit [BoundarylessManifold I M] in
 theorem ccWeight_sum
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (σ : ℝ) (S : SmoothCcTensor g₀ 0 s)
     (h_compact : IsCompactOperator
@@ -157,6 +159,7 @@ def ccTensorToHs (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (σ : ℝ)
   weighted_summable := ccWeight_sum (I := I) (M := M) g₀ s σ S
     (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 s)
 
+omit [BoundarylessManifold I M] in
 @[simp] theorem ccTensorToHs_coeff
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (σ : ℝ)
     (S : SmoothCcTensor g₀ 0 s)
@@ -168,6 +171,7 @@ def ccTensorToHs (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (σ : ℝ)
       (SmoothCcTensor.toL2 S) m :=
   rfl
 
+omit [BoundarylessManifold I M] in
 @[simp] theorem ccTensorToHs_add
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (sigma : ℝ)
     (S T : SmoothCcTensor g₀ 0 s) :
@@ -182,6 +186,7 @@ def ccTensorToHs (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (σ : ℝ)
       SmoothCcTensor.toL2 S + SmoothCcTensor.toL2 T from map_add _ _ _,
     tensorL2Coeff_add]
 
+omit [BoundarylessManifold I M] in
 @[simp] theorem ccTensorToHs_smul
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (sigma c : ℝ)
     (S : SmoothCcTensor g₀ 0 s) :
@@ -194,6 +199,7 @@ def ccTensorToHs (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (σ : ℝ)
   rw [show SmoothCcTensor.toL2 (c • S) = c • SmoothCcTensor.toL2 S from map_smul _ _ _,
     tensorL2Coeff_smul]
 
+omit [BoundarylessManifold I M] in
 theorem ccToHs_norm_sq
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (σ : ℝ)
     (S : SmoothCcTensor g₀ 0 s) :
@@ -207,6 +213,7 @@ theorem ccToHs_norm_sq
   rw [TensorHs.norm_sq_eq_tsum]
   exact tsum_congr (fun m => by rw [ccTensorToHs_coeff])
 
+omit [BoundarylessManifold I M] in
 theorem cc_partial_le_norm
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (σ : ℝ)
     (S : SmoothCcTensor g₀ 0 s)
@@ -224,6 +231,7 @@ theorem cc_partial_le_norm
     (fun m _ => mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) m σ)
       (sq_nonneg _))
 
+omit [BoundarylessManifold I M] in
 theorem ccToHs_norm_mono
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) {σ τ : ℝ} (hστ : σ ≤ τ)
     (S : SmoothCcTensor g₀ 0 s) :
@@ -247,6 +255,7 @@ theorem ccToHs_norm_mono
     · exact (ccTensorToHs (I := I) (M := M) g₀ s τ S).weighted_summable
   exact le_of_sq_le_sq hsq hnn
 
+omit [BoundarylessManifold I M] in
 theorem tensorL2Coeff_rawTensorConnLapIter_eq_neg_lambda_pow_mul
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
     (h_compact : IsCompactOperator
@@ -268,6 +277,7 @@ theorem tensorL2Coeff_rawTensorConnLapIter_eq_neg_lambda_pow_mul
         ih, pow_succ]
       ring
 
+omit [BoundarylessManifold I M] in
 theorem rawIter_tsum
     (g₀ : SmoothRiemannianMetric I M) (s i : ℕ) (S : SmoothCcTensor g₀ 0 s) :
     ‖SmoothCcTensor.toL2 (rawTensorConnLapIter (I := I) g₀ 0 s i S)‖ ^ 2 =
@@ -289,6 +299,7 @@ theorem rawIter_tsum
     (I := I) (M := M) m
   rw [mul_pow, ← pow_mul, mul_comm i 2, (even_two_mul i).neg_pow L]
 
+omit [BoundarylessManifold I M] in
 theorem covIter_tsum
     (g₀ : SmoothRiemannianMetric I M) (s i : ℕ) (S : SmoothCcTensor g₀ 0 s) :
     ‖covGrad (I := I) (M := M) g₀ 0 s
@@ -356,6 +367,7 @@ theorem covIter_tsum
   rw [hpow, (odd_two_mul_add_one i).neg_pow L]
   ring
 
+omit [BoundarylessManifold I M] in
 theorem covIter_odd
     (g₀ : SmoothRiemannianMetric I M) (s i : ℕ) (S : SmoothCcTensor g₀ 0 s) :
     ‖covGrad (I := I) (M := M) g₀ 0 s
@@ -427,6 +439,7 @@ theorem covIter_odd
         ((2 * i + 1 : ℕ) : ℝ) S).weighted_summable
   exact le_of_sq_le_sq hsq hnn
 
+omit [BoundarylessManifold I M] in
 theorem rawIter_even
     (g₀ : SmoothRiemannianMetric I M) (s i : ℕ) (S : SmoothCcTensor g₀ 0 s) :
     ‖SmoothCcTensor.toL2 (rawTensorConnLapIter (I := I) g₀ 0 s i S)‖ ≤
@@ -574,6 +587,7 @@ private theorem mode_le_jet
       _ = (Cfun 1) ^ 2 * (∑ a ∈ Finset.range (j + 1),
             ‖iteratedCovGrad (I := I) g₀ 0 s a S‖) ^ 2 := by ring
 
+omit [BoundarylessManifold I M] in
 theorem summable_lambda_pow_mul_tensorL2Coeff_sq
     (g₀ : SmoothRiemannianMetric I M) (s j : ℕ) (S : SmoothCcTensor g₀ 0 s) :
     Summable (fun m : Parabolic.TensorSpectral.TensorEigenIdx

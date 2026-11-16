@@ -140,7 +140,7 @@ lemma curry_abstract_covDeriv_covApply_unitGrad_unfold
     ((hY x).mdifferentiableAt (by simp))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 lemma curry_abstract_covDeriv_covApply_unitGrad_unfold_inner
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
     {X Vfield Y : Π b : M, TangentSpace I b} {x : M}

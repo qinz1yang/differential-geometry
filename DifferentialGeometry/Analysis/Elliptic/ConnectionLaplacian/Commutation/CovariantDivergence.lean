@@ -478,7 +478,7 @@ theorem iteratedCovGrad_two_operatorFieldApplication_cometricDoubleTrace_eq
         (iteratedCovGrad (I := I) g₀ 0 (p + 2) 2 W) :=
   covGrad_covGrad_operatorFieldApplication_cometricDoubleTrace_eq (I := I) (M := M) g₀ p W
 
-omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem rawTensorConnLapSmooth_cometricDoubleTrace_apply_comm
     (g₀ : SmoothRiemannianMetric I M) (t : ℕ) (W : SmoothCcTensor g₀ 0 (t + 2)) :
     rawTensorConnLapSmooth (I := I) g₀ 0 t
@@ -555,7 +555,7 @@ theorem rawTensorConnLapSmooth_cometricDoubleTrace_apply_comm
   rw [Finset.sum_congr rfl (fun i _ => hlhs i), Finset.sum_congr rfl (fun k _ => hrhs k)]
   rw [Finset.sum_comm]
 
-omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem rawConnLap_covDivergence_commutator_eq_operatorFieldApplication_pointwiseTensorCurv
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (Z : SmoothCcTensor g₀ 0 (s + 1)) :
     rawTensorConnLapSmooth (I := I) g₀ 0 s (covDivergence (I := I) (M := M) g₀ s Z) -
@@ -582,7 +582,7 @@ theorem rawConnLap_covDivergence_commutator_eq_operatorFieldApplication_pointwis
     (cometricDoubleTraceField (I := I) g₀ s)]
   rfl
 
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem exists_iteratedCovGrad_covDivergence_l2_le
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) :
     ∃ K : ℕ → ℝ, (∀ p, 0 ≤ K p) ∧

@@ -146,6 +146,7 @@ theorem finiteEigenCombo_tensorL2Coeff
       (tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
         (hCompact (I := I) (M := M) g)) F c i
 
+omit [BoundarylessManifold I M] in
 theorem finiteEigenCombo_weakSolution
     (F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
     (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
@@ -170,6 +171,7 @@ theorem finiteEigenCombo_weakSolution
   rw [tensorL2Inner_smul_left]
   ring
 
+omit [BoundarylessManifold I M] in
 theorem rawConnLapSmooth_tensorL2Coeff
     (T : SmoothCcTensor g 0 2)
     (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
@@ -190,6 +192,7 @@ theorem rawConnLapSmooth_tensorL2Coeff
       (I := I) (M := M) g (hCompact (I := I) (M := M) g) T i]
   ring
 
+omit [BoundarylessManifold I M] in
 theorem rawConnLapIter_tensorL2Coeff
     (T : SmoothCcTensor g 0 2)
     (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) (j : ℕ) :
@@ -207,6 +210,7 @@ theorem rawConnLapIter_tensorL2Coeff
       ring
 
 open scoped Classical in
+omit [BoundarylessManifold I M] in
 private lemma finiteEigenCombo_iterRawConnLap_tensorL2Coeff
     (F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
     (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (j : ℕ)
@@ -225,6 +229,7 @@ private lemma finiteEigenCombo_iterRawConnLap_tensorL2Coeff
     finiteEigenCombo_tensorL2Coeff (I := I) (M := M) g F c i]
   by_cases h : i ∈ F <;> simp [h]
 
+omit [BoundarylessManifold I M] in
 theorem finiteEigenCombo_iterRawConnLap_l2NormSq
     (F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
     (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (j : ℕ) :
@@ -284,7 +289,9 @@ omit [NeZero (Module.finrank ℝ E)] in
     (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (σ : ℝ)
     (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
     (finiteEigenComboHs (I := I) (M := M) g F c σ).coeff i =
-      (if i ∈ F then c i else 0) := rfl
+      (if i ∈ F then c i else 0) := by
+  let _ : I.Boundaryless := inferInstance
+  rfl
 
 omit [BoundarylessManifold I M] in
 lemma finiteEigenComboHs_coeff_eq

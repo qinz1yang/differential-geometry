@@ -164,6 +164,7 @@ theorem thirdOrder_ricci_identity_firstSlot
 
 end MetricTraceAlgebra
 
+omit [BoundarylessManifold I M] in
 theorem secondCovGrad_globalL2Bound_of_pointwise_curvatureBound
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) (C₀ : ℝ) (hC₀ : 0 ≤ C₀)
     (hpt : ∀ x : M,

@@ -41,7 +41,7 @@ lemma pointwiseTensorCurv_eq_covGradRoughLapCurv_covariantTensor
     pointwiseTensorCurv (I := I) (M := M) g s S =
       covGradRoughLapCurvCovariantTensor (I := I) (M := M) g s S := rfl
 
-omit [CompactSpace M] [BoundarylessManifold I M] in
+omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 lemma tensor0S_curry_pointwiseTensorCurv_eq_genuine_add_obstruction
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     (x : M) (w : TangentSpace I x) :
@@ -114,7 +114,7 @@ noncomputable def bracketThirdCurvFieldFib
           (unitZeroSec (I := I) (M := M) x) -
         covGradRoughLapMovingFrameResidualCovariantTensor (I := I) (M := M) g s S x (e a)) m
 
-omit [CompactSpace M] [BoundarylessManifold I M] in
+omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem pointwiseTensorCurv_toSection_eq_genuine_add_bracket_field
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M) :
     ∃ (n : ℕ) (e : Fin n → TangentSpace I x),

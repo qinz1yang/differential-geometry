@@ -78,6 +78,7 @@ omit [BoundarylessManifold I M] in
       oneMinusConnLapSmooth (I := I) g r s
         (oneMinusConnLapSmoothIter (I := I) g r s k T) := rfl
 
+omit [BoundarylessManifold I M] in
 theorem oneMinusConnLapSmooth_toL2_inner_eq_h1_two
     (g : SmoothRiemannianMetric I M) (T v : SmoothCcTensor g 0 2) :
     ⟪((oneMinusConnLapSmooth (I := I) g 0 2 T : SmoothCcTensor g 0 2) :

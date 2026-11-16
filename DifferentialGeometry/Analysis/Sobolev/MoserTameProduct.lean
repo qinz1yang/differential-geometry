@@ -904,6 +904,7 @@ private theorem l2Interp_pow_iteratedCovGrad
         apply mul_le_mul_of_nonneg_right _ hak_pow_nn
         apply mul_le_mul_of_nonneg_right hKV_le_Ck (by positivity)
 
+omit [BoundarylessManifold I M] in
 theorem exists_gagliardoNirenberg_iteratedCovGrad_l2Norm_le
     (g : SmoothRiemannianMetric I M) (s k : ℕ) (hk : 1 ≤ k) :
     ∃ C : ℝ, 0 ≤ C ∧

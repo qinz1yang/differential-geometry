@@ -75,6 +75,7 @@ def ccSpectralEmbed (g : SmoothRiemannianMetric I M) (σ : ℝ)
     smoothCcTensor_tensorL2Coeff_weighted_summable (I := I) (M := M) g σ T
       (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2)
 
+omit [BoundarylessManifold I M] in
 @[simp] theorem ccSpectralEmbed_coeff (g : SmoothRiemannianMetric I M) (σ : ℝ)
     (T : SmoothCcTensor g 0 2)
     (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
@@ -84,6 +85,7 @@ def ccSpectralEmbed (g : SmoothRiemannianMetric I M) (σ : ℝ)
         (SmoothCcTensor.toL2 T) i :=
   rfl
 
+omit [BoundarylessManifold I M] in
 theorem ccSpectralEmbed_norm_sq_eq_tsum (g : SmoothRiemannianMetric I M) (σ : ℝ)
     (T : SmoothCcTensor g 0 2) :
     ‖ccSpectralEmbed (I := I) (M := M) g σ T‖ ^ 2 =
@@ -96,6 +98,7 @@ theorem ccSpectralEmbed_norm_sq_eq_tsum (g : SmoothRiemannianMetric I M) (σ : �
     (ccSpectralEmbed (I := I) (M := M) g σ T)]
   exact tsum_congr (fun i => by rw [ccSpectralEmbed_coeff])
 
+omit [BoundarylessManifold I M] in
 theorem ccSpectralEmbed_norm_mono (g : SmoothRiemannianMetric I M)
     {σ τ : ℝ} (hστ : σ ≤ τ) (T : SmoothCcTensor g 0 2) :
     ‖ccSpectralEmbed (I := I) (M := M) g σ T‖ ≤
@@ -117,6 +120,7 @@ theorem ccSpectralEmbed_norm_mono (g : SmoothRiemannianMetric I M)
     · exact (ccSpectralEmbed (I := I) (M := M) g τ T).weighted_summable
   exact le_of_sq_le_sq hsq hnn_τ
 
+omit [BoundarylessManifold I M] in
 theorem ccSpectralEmbed_even_norm_sq_eq_oneMinusConnLap_l2
     (g : SmoothRiemannianMetric I M) (k : ℕ) (T : SmoothCcTensor g 0 2) :
     ‖ccSpectralEmbed (I := I) (M := M) g ((2 * k : ℕ) : ℝ) T‖ ^ 2 =
@@ -144,6 +148,7 @@ theorem ccSpectralEmbed_even_norm_sq_eq_oneMinusConnLap_l2
   exact tensorParseval_l2Coeff_ofCompact_sq (I := I) (M := M) h_compact
     (SmoothCcTensor.toL2 (oneMinusConnLapSmoothIter (I := I) g 0 2 k T))
 
+omit [BoundarylessManifold I M] in
 theorem tensorL2Coeff_ofCompact_rawTensorConnLapSmooth
     (g : SmoothRiemannianMetric I M)
     (h_compact : IsCompactOperator
@@ -167,6 +172,7 @@ theorem tensorL2Coeff_ofCompact_rawTensorConnLapSmooth
     tensorL2Coeff_ofCompact_oneMinusConnLapSmooth (I := I) (M := M) g h_compact T i]
   ring
 
+omit [BoundarylessManifold I M] in
 theorem tensorL2Coeff_ofCompact_rawTensorConnLapIter
     (g : SmoothRiemannianMetric I M)
     (h_compact : IsCompactOperator
@@ -186,6 +192,7 @@ theorem tensorL2Coeff_ofCompact_rawTensorConnLapIter
         ih, pow_succ]
       ring
 
+omit [BoundarylessManifold I M] in
 theorem rawConnLapIter_l2_le_ccSpectralEmbed_even
     (g : SmoothRiemannianMetric I M) (j : ℕ) (T : SmoothCcTensor g 0 2) :
     ‖SmoothCcTensor.toL2 (rawTensorConnLapIter (I := I) g 0 2 j T)‖ ≤

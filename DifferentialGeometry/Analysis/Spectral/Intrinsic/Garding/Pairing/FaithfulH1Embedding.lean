@@ -388,6 +388,7 @@ theorem tensorL2Coeff_ofCompact_oneMinusConnLapSmooth
           (SmoothCcTensor.toL2 T) i := by
   exact oneMinus_coeff (I := I) (M := M) g 2 h_compact T i
 
+omit [BoundarylessManifold I M] in
 theorem tensorL2Coeff_ofCompact_oneMinusConnLapSmoothIter
     (g : SmoothRiemannianMetric I M)
     (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g 0 2))
@@ -409,6 +410,7 @@ theorem tensorL2Coeff_ofCompact_oneMinusConnLapSmoothIter
         ih, pow_succ]
       ring
 
+omit [BoundarylessManifold I M] in
 theorem smoothCcTensor_tensorL2Coeff_weighted_summable
     (g : SmoothRiemannianMetric I M) (a : ℝ) (T : SmoothCcTensor g 0 2)
     (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g 0 2)) :
@@ -447,6 +449,7 @@ theorem smoothCcTensor_tensorL2Coeff_weighted_summable
   exact tensorL2Coeff_summable_sq (I := I) (M := M) h_compact
     (SmoothCcTensor.toL2 (oneMinusConnLapSmoothIter (I := I) g 0 2 k T))
 
+omit [BoundarylessManifold I M] in
 theorem smoothCcTensor_tensorL2Coeff_weighted_summable_even
     (g : SmoothRiemannianMetric I M) (k : ℕ) (T : SmoothCcTensor g 0 2)
     (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g 0 2)) :

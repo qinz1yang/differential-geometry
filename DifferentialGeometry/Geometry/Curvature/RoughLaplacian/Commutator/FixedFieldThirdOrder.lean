@@ -445,7 +445,7 @@ private lemma riemannOp_self_eq_connection_covApply
   rw [riemannSec_def, hbrx, map_sub]
 
 omit [NeZero (Module.finrank ℝ E)] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 private lemma secondCovDeriv_covGrad_sub_covGrad_secondCovDeriv_slot0_expansion
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     {V X : Π b : M, TangentSpace I b}
@@ -847,7 +847,7 @@ private lemma secondCovDeriv_covGrad_sub_covGrad_secondCovDeriv_slot0_curvature
           ((leviCivitaConnection (I := I) g).toFun V x
             (covApply (leviCivitaConnection (I := I) g) X V x)))))
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem secondCovDeriv_covGrad_sub_covGrad_secondCovDeriv_slot0_eq
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     {V X : Π b : M, TangentSpace I b}

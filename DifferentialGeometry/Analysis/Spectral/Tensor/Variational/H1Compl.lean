@@ -134,7 +134,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
       (S.toCcTensor : TensorL2 r s g) := rfl
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma smoothCcTensorH1ToTensorL2Lin_norm_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensorH1 g r s) :
@@ -151,6 +151,7 @@ lemma smoothCcTensorH1ToTensorL2Lin_norm_le
 noncomputable def smoothCcTensorH1ToTensorL2
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     SmoothCcTensorH1 g r s →L[ℝ] TensorL2 r s g :=
+  let _ : I.Boundaryless := inferInstance
   (smoothCcTensorH1ToTensorL2Lin (I := I) (M := M) g r s).mkContinuous 1
     (fun S => smoothCcTensorH1ToTensorL2Lin_norm_le (I := I) (M := M) g r s S)
 
@@ -165,6 +166,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 noncomputable def TensorH1ComplToTensorL2
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     TensorH1Compl g r s →L[ℝ] TensorL2 r s g :=
+  let _ : I.Boundaryless := inferInstance
   ContinuousLinearMap.extend (smoothCcTensorH1ToTensorL2 (I := I) (M := M) g r s)
     (UniformSpace.Completion.toComplL :
       SmoothCcTensorH1 g r s →L[ℝ] TensorH1Compl g r s)

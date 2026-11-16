@@ -597,7 +597,7 @@ theorem dropTower_riemannianFiberNormSq_op_le (g : SmoothRiemannianMetric I M) (
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem exists_dropTower_jet_bound (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ)
     (C : SmoothCcTensor g b₀ s₀) (p w : ℕ) :
     ∃ kappa : ℝ, 0 ≤ kappa ∧
@@ -612,7 +612,7 @@ theorem exists_dropTower_jet_bound (g : SmoothRiemannianMetric I M) (b₀ s₀ :
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem dropTower_riemannianFiberNormSq_iteratedCovGrad_grid (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ)
     (C : SmoothCcTensor g b₀ s₀) (j : ℕ) :
     ∀ (p w : ℕ) (W : SmoothCcTensor g 0 (b₀ + w)) (x : M),
@@ -754,7 +754,7 @@ theorem dropTowerOp_zero_eq_operatorFieldApply (g : SmoothRiemannianMetric I M) 
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem operatorFieldApplication_iteratedCovGrad_drop_singleSum_le_explicit (g : SmoothRiemannianMetric I M)
     (b₀ s₀ : ℕ)
     (C : SmoothCcTensor g b₀ s₀) (W : SmoothCcTensor g 0 b₀) (j : ℕ) (x : M) :
@@ -771,7 +771,7 @@ theorem operatorFieldApplication_iteratedCovGrad_drop_singleSum_le_explicit (g :
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem operatorFieldApplication_iteratedCovGrad_drop_singleSum_le (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ)
     (C : SmoothCcTensor g b₀ s₀) :
     ∃ K : ℕ → ℝ, (∀ j, 0 ≤ K j) ∧

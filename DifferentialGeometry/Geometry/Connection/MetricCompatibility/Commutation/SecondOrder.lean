@@ -494,7 +494,7 @@ lemma covGrad_covDeriv_leadingSlot_secondOrder_eq_abstract
     abel
   exact hcancel _ _ _ _ _
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covGrad_covDeriv_leadingSlot_secondOrder_commutation
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     {B w : Π b : M, TangentSpace I b}

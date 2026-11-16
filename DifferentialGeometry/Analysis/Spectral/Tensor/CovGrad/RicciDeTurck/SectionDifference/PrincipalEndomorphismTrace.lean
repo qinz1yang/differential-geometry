@@ -426,7 +426,7 @@ private lemma g1Principal_splitC
         (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x w v)) from rfl]
   ring
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma alignedPrincipalEndoC_inner_secondKoszul
     (g₀ g₁ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2)
     (hbil : ∀ (b : M) (u w : TangentSpace I b),
@@ -533,7 +533,7 @@ def secondKoszulFrameRemainder (g₀ g₁ : SmoothRiemannianMetric I M)
                   (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                     ((Module.finBasis ℝ E).cDualBasis k))))])
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma alignedPrincipalEndoC_trace_eq
     (g₀ g₁ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2)
     (hbil : ∀ (b : M) (u w : TangentSpace I b),
@@ -583,7 +583,7 @@ def palatiniTracedPrincipalRemainder (g₀ g₁ : SmoothRiemannianMetric I M)
   secondKoszulFrameRemainder (I := I) (M := M) g₀ g₁ S Z Y x
     + alignedPrincipalCorrectionTrace (I := I) (M := M) g₀ g₁ Z Y x
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem palatini_tracedPrincipal_eq_combinedTrace
     (g₀ g₁ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2)
     (hbil : ∀ (b : M) (u w : TangentSpace I b),
@@ -1220,7 +1220,7 @@ lemma alignedPrincipalEndo_metricPerturbation_trace_eq (g₀ g₁ : SmoothRieman
   convert h using 1
   all_goals with_unfolding_all rfl
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem alignedPrincipalEndo_sub_metricPerturbation_inner (g₀ g₁ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2)
     (hbil : ∀ (b : M) (u w : TangentSpace I b),

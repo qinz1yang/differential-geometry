@@ -367,7 +367,7 @@ lemma ofReal_tensorL2Norm_le_nnnorm
   rw [coe_nnnorm_eq_ofReal_norm S]
   exact ENNReal.ofReal_le_ofReal h_l2_le_h1
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem exists_integral_indicator_tsupp_raw_sq_le_const_mul_h1NormSq
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     ∃ C : ℝ, 0 ≤ C ∧

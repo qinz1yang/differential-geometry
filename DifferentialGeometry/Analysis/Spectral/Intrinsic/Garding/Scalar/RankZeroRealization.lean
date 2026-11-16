@@ -96,6 +96,7 @@ omit [NeZero (Module.finrank ℝ E)] in
     -TensorEigenIdx.lambda (I := I) (M := M) i * v.coeff i
   rw [TensorHs.castEquiv_coeff]
 
+omit [BoundarylessManifold I M] in
 theorem tensorScaleLaplacian_apply_ccTensorToHs
     (g : SmoothRiemannianMetric I M)
     (m : ℝ) (S : SmoothCcTensor g 0 0) :
@@ -345,6 +346,7 @@ theorem rawLap_repr_scalar
   exact rawLap_scalar (I := I) (M := M) g
     (reprScalar0_smooth (I := I) (M := M) v hv) x
 
+omit [BoundarylessManifold I M] in
 theorem rawLap_repr_toL2
     (g : SmoothRiemannianMetric I M)
     (v : TensorHs (I := I) (M := M) g 0 0 2)
@@ -374,6 +376,7 @@ theorem rawLap_repr_toL2
   rw [SmoothCcTensor.toL2_apply, hrepr, tensorHsToL2_tensorL2Coeff,
     tensorHsToL2_tensorL2Coeff, scalarScaleLap_coeff]
 
+omit [BoundarylessManifold I M] in
 theorem rawLap_repr_norm
     (g : SmoothRiemannianMetric I M)
     (v : TensorHs (I := I) (M := M) g 0 0 2)
@@ -389,6 +392,7 @@ theorem rawLap_repr_norm
     (scalarScaleLap (I := I) (M := M) g v)).trans
       (norm_scalarLap_le (I := I) (M := M) g v)
 
+omit [BoundarylessManifold I M] in
 theorem grad_repr_norm
     (g : SmoothRiemannianMetric I M)
     (v : TensorHs (I := I) (M := M) g 0 0 2)

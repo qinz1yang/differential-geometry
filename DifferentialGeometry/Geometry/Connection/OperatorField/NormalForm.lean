@@ -838,7 +838,7 @@ theorem normalForm_zero (g : SmoothRiemannianMetric I M)
     (fun W => by rw [hbase W, ← operatorFieldComposition_zero_eq_operatorFieldApply])
 
 omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem normalForm_of_base (g : SmoothRiemannianMetric I M)
     (op : ∀ (p r : ℕ), SmoothCcTensor g 0 r → SmoothCcTensor g 0 (r + p))
     (covGrad_op : ∀ (p r : ℕ) (W : SmoothCcTensor g 0 r),
@@ -931,7 +931,7 @@ theorem exists_jet_bound_of_isOperatorNormalForm (g : SmoothRiemannianMetric I M
     _ = (p + 1 : ℝ) * (∑ k ∈ Finset.range (p + 1), C k) * ∑ k ∈ Finset.range (p + 1), a k := by ring
 
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem exists_normalForm_and_jetBound (g : SmoothRiemannianMetric I M) (r : ℕ)
     (A₀ : ∀ rr : ℕ, SmoothCcTensor g (rr + 0) (rr + 0))
     (op : ∀ (p rr : ℕ), SmoothCcTensor g r rr → SmoothCcTensor g r (rr + p))

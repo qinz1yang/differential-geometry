@@ -47,7 +47,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem rawTensorConnLapSmooth_eq_operatorFieldApplication_cometricDoubleTrace
     (g₀ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2) (x : M)
     (v : Fin 2 → TangentSpace I x) :

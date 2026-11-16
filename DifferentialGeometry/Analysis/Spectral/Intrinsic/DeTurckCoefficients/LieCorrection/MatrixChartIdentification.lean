@@ -124,7 +124,7 @@ theorem partialDeriv_chartCoeffOnE_deTurckVF_eq
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem chartLieDerivMetricMatrix_deTurckVF_eq_chartLieDeTurckComp
     (g g_bg : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E)) {x : M}

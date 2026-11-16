@@ -1575,6 +1575,7 @@ private theorem weightedCovIBP_lpFiberJet_sup
 
 end SecondOrderInterpCore
 
+omit [BoundarylessManifold I M] in
 private theorem secondOrderInterp_lpFiberJet_fin
     (g : SmoothRiemannianMetric I M) (k : ℕ) (_hk : 1 ≤ k) :
     ∃ K' : ℝ, 1 ≤ K' ∧
@@ -1753,6 +1754,7 @@ private theorem secondOrderInterp_lpFiberJet_fin
         _ = K' * Aw * C := by ring
   · exfalso; omega
 
+omit [BoundarylessManifold I M] in
 private theorem secondOrderInterp_lpFiberJet_sup
     (g : SmoothRiemannianMetric I M) (k : ℕ) (_hk : 1 ≤ k) :
     ∃ K' : ℝ, 1 ≤ K' ∧
@@ -1898,6 +1900,7 @@ private theorem secondOrderInterp_lpFiberJet_sup
       _ ≤ K' * (A * C) := mul_le_mul_of_nonneg_right hcoef_le hAC_nn
       _ = K' * A * C := by ring
 
+omit [BoundarylessManifold I M] in
 private theorem lpFiberJet_logConvex_iteratedCovGrad
     (g : SmoothRiemannianMetric I M) (s k : ℕ) (hk : 1 ≤ k) :
     ∃ K : ℝ, 1 ≤ K ∧
@@ -2048,6 +2051,7 @@ private theorem lpFiberJet_logConvex_iteratedCovGrad
         apply mul_le_mul_of_nonneg_right hKf_le hJinn
       exact le_trans (le_of_eq (by rfl)) hbase
 
+omit [BoundarylessManifold I M] in
 theorem exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le
     (g : SmoothRiemannianMetric I M) (s k : ℕ) (_hk : 1 ≤ k) :
     ∃ C : ℝ, 0 ≤ C ∧

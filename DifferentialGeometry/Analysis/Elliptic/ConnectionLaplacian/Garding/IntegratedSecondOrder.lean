@@ -68,6 +68,7 @@ theorem covGrad_l2NormSq_le_rawConnLap_mul_self_covariantTensor
     SmoothCcTensor.norm_def] at h
   exact h
 
+omit [BoundarylessManifold I M] in
 theorem secondCovGrad_l2NormSq_le_of_cross_bound
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     (Ccross : ℝ) (hCcross : 0 ≤ Ccross)
