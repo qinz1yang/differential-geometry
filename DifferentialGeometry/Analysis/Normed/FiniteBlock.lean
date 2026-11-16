@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteBlockMap
+public import DifferentialGeometry.Geometry.Metric.BlockMap
 
 @[expose] public section
 

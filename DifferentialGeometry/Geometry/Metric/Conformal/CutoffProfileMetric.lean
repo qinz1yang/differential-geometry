@@ -41,6 +41,15 @@ theorem smoothCutoff_pos_iff {a : ℝ} (ha : 0 < a) (r : ℝ) :
       linarith
     exact sub_pos.mpr (Real.smoothTransition.lt_one_of_lt_one hh)
 
+theorem cutoff_eq_one_of_le_half {a r : ℝ} (ha : 0 < a) (hr : r ≤ a / 2) :
+    smoothCutoff a r = 1 := by
+  have h : 2 * r / a - 1 ≤ 0 := by
+    have h2 : 2 * r / a ≤ 1 := by
+      rw [div_le_one ha]
+      linarith
+    linarith
+  simp only [smoothCutoff, Real.smoothTransition.zero_of_nonpos h, sub_zero]
+
 theorem logWeight_smoothOn {a : ℝ} (ha : 0 < a) :
     ContDiffOn ℝ ∞ (logWeight a) (Iio a) :=
   ((cutoff_smooth a).contDiffOn.log

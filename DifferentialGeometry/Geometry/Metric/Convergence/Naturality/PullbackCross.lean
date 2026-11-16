@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 public import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.Pullback
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 
 @[expose] public section
 
@@ -520,6 +522,86 @@ theorem metricDerivNorm_pullbackCross
   intro slots
   exact metricDiffCovDerivAt_pullbackCross
     (I := I) (J := J) gk gInf gRef Phi a x slots
+
+section Local
+
+open Set TopologicalSpace
+
+variable [T2Space M] [SigmaCompactSpace M] [T2Space N] [SigmaCompactSpace N]
+
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
+  [FiniteDimensional ℝ F] [CompleteSpace F] [NeZero (Module.finrank ℝ F)]
+  [IsManifold I ∞ M] [IsManifold J ∞ N] [T2Space M] [SigmaCompactSpace M]
+  [T2Space N] [SigmaCompactSpace N] in
+abbrev partialImage (Φ : PartialDiffeomorph I J M N (∞ : WithTop ℕ∞)) (U : Opens M)
+    (hU : (U : Set M) ⊆ Φ.source) : Opens N :=
+  ⟨(Φ : M → N) '' (U : Set M), DifferentialGeometry.image_opens_isOpen Φ hU⟩
+
+omit [NeZero (Module.finrank ℝ E)] [NeZero (Module.finrank ℝ F)] in
+def localPullbackMetric (Φ : PartialDiffeomorph I J M N (∞ : WithTop ℕ∞)) (U : Opens M)
+    (hU : (U : Set M) ⊆ Φ.source) (W : Opens N) (hW : (Φ : M → N) '' (U : Set M) ⊆ W)
+    (g : SmoothRiemannianMetric J W) : SmoothRiemannianMetric I U :=
+  Diffeomorph.pullbackMetricCross
+    (g.restrictOpenOfSubset (I := J) (V := partialImage Φ U hU) hW)
+    (DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Φ hU)
+
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
+  [CompleteSpace F] [NeZero (Module.finrank ℝ F)] [SigmaCompactSpace N] in
+theorem localPullbackMetric_inner
+    (Φ : PartialDiffeomorph I J M N (∞ : WithTop ℕ∞)) (U : Opens M)
+    (hU : (U : Set M) ⊆ Φ.source) (W : Opens N) (hW : (Φ : M → N) '' (U : Set M) ⊆ W)
+    (g : SmoothRiemannianMetric J W) (x : U) (v w : TangentSpace I x) :
+    (localPullbackMetric Φ U hU W hW g).inner x v w =
+      g.inner ⟨Φ x, hW ⟨x, x.2, rfl⟩⟩
+        (mfderiv I J (Φ : M → N) (x : M) v) (mfderiv I J (Φ : M → N) (x : M) w) := by
+  have hd (a : TangentSpace I x) :
+      mfderiv I J (DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Φ hU) x a =
+        mfderiv I J (Φ : M → N) (x : M) a :=
+    DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo Φ hU x a
+  have hpull := Diffeomorph.pullbackMetricCross_inner
+    (g.restrictOpenOfSubset (I := J) (V := partialImage Φ U hU) hW)
+    (DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Φ hU) x v w
+  have hrestrict := SmoothRiemannianMetric.restrictSubset_inner g hW
+    (DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Φ hU x)
+    (mfderiv I J (DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Φ hU) x v)
+    (mfderiv I J (DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Φ hU) x w)
+  exact (hpull.trans hrestrict).trans (congrArg₂
+    (fun V Z : F => g.inner ⟨Φ x, hW ⟨x, x.2, rfl⟩⟩ V Z) (hd v) (hd w))
+
+omit [NeZero (Module.finrank ℝ E)] [NeZero (Module.finrank ℝ F)] in
+theorem metricDerivNorm_localPullback
+    (Φ : PartialDiffeomorph I J M N (∞ : WithTop ℕ∞)) (U : Opens M)
+    (hU : (U : Set M) ⊆ Φ.source) (W : Opens N) (hW : (Φ : M → N) '' (U : Set M) ⊆ W)
+    (gk gInf gRef : SmoothRiemannianMetric J W) (a : ℕ) (x : U) :
+    metricDerivNorm (I := I) a (localPullbackMetric Φ U hU W hW gk)
+        (localPullbackMetric Φ U hU W hW gInf)
+        (localPullbackMetric Φ U hU W hW gRef) x =
+      metricDerivNorm (I := J) a gk gInf gRef ⟨Φ x, hW ⟨x, x.2, rfl⟩⟩ := by
+  let V := partialImage Φ U hU
+  let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
+    (Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+  let _ : SigmaCompactSpace W := isSigmaCompact_iff_sigmaCompactSpace.mp
+    (Geometry.isSigmaCompact_of_isOpen J W.isOpen)
+  let _ : IsManifold I 1 U := IsManifold.of_le (n := ∞) (by decide)
+  let _ : IsManifold I 2 U := IsManifold.of_le (n := ∞) (by decide)
+  let _ : IsManifold I ((∞ : WithTop ℕ∞) + 1) U := by
+    simpa using (inferInstance : IsManifold I ∞ U)
+  let _ : IsManifold J 1 V := IsManifold.of_le (n := ∞) (by decide)
+  let _ : IsManifold J 2 V := IsManifold.of_le (n := ∞) (by decide)
+  let _ : IsManifold J ((∞ : WithTop ℕ∞) + 1) V := by
+    simpa using (inferInstance : IsManifold J ∞ V)
+  change metricDerivNorm (I := I) a
+      (Diffeomorph.pullbackMetricCross (gk.restrictOpenOfSubset (I := J) hW)
+        (DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Φ hU))
+      (Diffeomorph.pullbackMetricCross (gInf.restrictOpenOfSubset (I := J) hW)
+        (DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Φ hU))
+      (Diffeomorph.pullbackMetricCross (gRef.restrictOpenOfSubset (I := J) hW)
+        (DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Φ hU)) x = _
+  rw [metricDerivNorm_pullbackCross]
+  exact metricDerivNorm_flat (I := J) (U := W) (V := V) hW
+    gk gInf gRef a (DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Φ hU x)
+
+end Local
 
 end CheegerGromovCompactness
 end DifferentialGeometry

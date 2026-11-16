@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Completeness.PositiveDomain
 public import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomainCharts
 public import DifferentialGeometry.Geometry.Metric.Conformal.CutoffProfileMetric
+public import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
 public import Mathlib.Topology.Separation.CompletelyRegular
 
 @[expose] public section
@@ -13,7 +14,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Metric
 
 open Bundle Filter _root_.Manifold Set TopologicalSpace DifferentialGeometry
-open DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open scoped Bundle _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -51,6 +52,60 @@ theorem canonicalPositiveDomainMetric_inner_eventuallyEq
   ext v w
   rw [canonicalPositiveDomainMetric_inner, hO y hy]
   norm_num
+
+theorem canonicalPositiveDomainMetric_inner_eq_of_le_half
+    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {a : ℝ} (ha : 0 < a)
+    {ρ : M → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) :
+    let U : Opens M := ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
+    let δ : M → ℝ := fun x => smoothCutoff a (ρ x)
+    let hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ := (cutoff_smooth a).contMDiff.comp hρ
+    let hU : ∀ x : M, x ∈ U ↔ 0 < δ x := fun x => (smoothCutoff_pos_iff ha (ρ x)).symm
+    ∀ x : U, ρ (x : M) ≤ a / 2 →
+      (canonicalPositiveDomainMetric g hδ U hU).inner x =
+        (g.restrictOpen U).inner x := by
+  intro U δ hδ hU x hx
+  have h1 : δ (x : M) = 1 := cutoff_eq_one_of_le_half ha hx
+  ext v w
+  change Real.exp (2 * -Real.log (δ (x : M))) * (g.restrictOpen U).inner x v w = _
+  rw [h1, Real.log_one, neg_zero, mul_zero, Real.exp_zero, one_mul]
+
+theorem canonicalPositiveDomainMetric_inner_eventuallyEq_of_nonpos
+    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {a : ℝ} (ha : 0 < a)
+    {ρ : M → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) :
+    let U : Opens M := ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
+    let δ : M → ℝ := fun x => smoothCutoff a (ρ x)
+    let hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ := (cutoff_smooth a).contMDiff.comp hρ
+    let hU : ∀ x : M, x ∈ U ↔ 0 < δ x := fun x => (smoothCutoff_pos_iff ha (ρ x)).symm
+    ∀ x : U, ρ (x : M) ≤ 0 → ∀ᶠ y : U in 𝓝 x,
+      (canonicalPositiveDomainMetric g hδ U hU).inner y =
+        (g.restrictOpen U).inner y := by
+  intro U δ hδ hU x hx
+  have hopen : IsOpen {y : U | ρ (y : M) < a / 2} :=
+    isOpen_lt (hρ.continuous.comp continuous_subtype_val) continuous_const
+  have hmem : x ∈ {y : U | ρ (y : M) < a / 2} := by
+    change ρ (x : M) < a / 2
+    linarith
+  filter_upwards [hopen.mem_nhds hmem] with y hy
+  exact canonicalPositiveDomainMetric_inner_eq_of_le_half g ha hρ y (le_of_lt hy)
+
+theorem riemannianDiskArea_canonicalPositiveDomainMetric_eq_of_range_le_half
+    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {a : ℝ} (ha : 0 < a)
+    {ρ : M → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) :
+    let U : Opens M := ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
+    let δ : M → ℝ := fun x => smoothCutoff a (ρ x)
+    let hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ := (cutoff_smooth a).contMDiff.comp hρ
+    let hU : ∀ x : M, x ∈ U ↔ 0 < δ x := fun x => (smoothCutoff_pos_iff ha (ρ x)).symm
+    ∀ u : closedDisk → U, (∀ z, ρ (u z : M) ≤ a / 2) →
+      riemannianDiskArea (canonicalPositiveDomainMetric g hδ U hU) u =
+        riemannianDiskArea g (Subtype.val ∘ u) := by
+  intro U δ hδ hU u hu
+  rw [← riemannianDiskArea_restrictOpen g U u]
+  apply MeasureTheory.integral_congr_ae
+  apply Filter.Eventually.of_forall
+  intro z
+  unfold riemannianAreaDensity tangentTwoJacobian
+  rw [canonicalPositiveDomainMetric_inner_eq_of_le_half g ha hρ (diskExtension u z)
+    (hu (diskRetraction z))]
 
 variable [SecondCountableTopology M]
 

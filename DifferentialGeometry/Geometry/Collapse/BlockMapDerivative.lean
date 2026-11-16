@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import Mathlib.Analysis.Calculus.FDeriv.Prod
-public import DifferentialGeometry.Geometry.Collapse.FiniteBlockMap
+public import DifferentialGeometry.Geometry.Metric.BlockMap
 
 @[expose] public section
 

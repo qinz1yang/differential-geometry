@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.BufferedEdgeCutoff
-public import DifferentialGeometry.Geometry.Collapse.FiniteBlockMap
+public import DifferentialGeometry.Geometry.Metric.BlockMap
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyWithZero
 public import DifferentialGeometry.Geometry.Fibration.EdgeSupportRows
 public import DifferentialGeometry.Geometry.Fibration.SupportRows

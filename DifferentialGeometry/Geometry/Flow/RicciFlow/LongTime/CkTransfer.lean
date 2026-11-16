@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrBridge
 public import DifferentialGeometry.Geometry.Metric.Convergence.ReferenceChange
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompImmersion
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompNaturality
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RightFamily
 public import DifferentialGeometry.Geometry.Metric.CkCloseness

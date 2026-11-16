@@ -3,12 +3,15 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Lp.ProdLp
 public import Mathlib.Topology.Algebra.Support
+public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Geometry.Manifold.Algebra.SMul
 public import DifferentialGeometry.Geometry.Metric.MarkerRecovery
 
 @[expose] public section
 
 open Set Function
-open scoped Topology
+open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -29,7 +32,111 @@ variable {M : Type*} (R ζ : κ → M → ℝ) (η : ∀ i, M → V i)
 theorem blockMap_apply (p : M) (i : κ) :
     blockMap R ζ η p i = WithLp.toLp 2 ((R i p * ζ i p) • η i p, R i p * ζ i p) := rfl
 
+theorem blockMap_apply_fst (p : M) (i : κ) :
+    (blockMap R ζ η p i).fst = (R i p * ζ i p) • η i p := rfl
+
+theorem blockMap_apply_snd (p : M) (i : κ) :
+    (blockMap R ζ η p i).snd = R i p * ζ i p := rfl
+
+theorem blockMap_marker_one {M : Type*} (R ζ : κ → M → ℝ) (η : ∀ i, M → V i) {i : κ}
+    {x y : M} (hR : R i x = R i y) (hR0 : R i y ≠ 0) (hy : ζ i y = 1)
+    (h : blockMap R ζ η x i = blockMap R ζ η y i) : ζ i x = 1 ∧ η i x = η i y := by
+  have h2 : (blockMap R ζ η x i).snd = (blockMap R ζ η y i).snd := by rw [h]
+  have h1 : (blockMap R ζ η x i).fst = (blockMap R ζ η y i).fst := by rw [h]
+  rw [blockMap_apply_snd, blockMap_apply_snd, hR, hy, mul_one] at h2
+  have hx : ζ i x = 1 := mul_left_cancel₀ hR0 (h2.trans (mul_one _).symm)
+  refine ⟨hx, ?_⟩
+  rw [blockMap_apply_fst, blockMap_apply_fst, hR, hy, hx] at h1
+  exact smul_right_injective _ (by rwa [mul_one]) h1
+
+theorem blockMap_congr_of_eqOn [TopologicalSpace M] {U : κ → Set M} {η' : ∀ i, M → V i}
+    (hsupp : ∀ i, tsupport (ζ i) ⊆ U i) (hη : ∀ i, EqOn (η i) (η' i) (U i)) :
+    blockMap R ζ η = blockMap R ζ η' := by
+  funext p
+  refine congrArg (WithLp.toLp 2) (funext fun i => ?_)
+  by_cases hp : p ∈ U i
+  · simp only [hη i hp]
+  · have hz : ζ i p = 0 := image_eq_zero_of_notMem_tsupport fun h => hp (hsupp i h)
+    simp [hz]
+
+theorem blockMap_marker_mem_Icc {p : M} {i : κ} (hR : 0 ≤ R i p) (hζ : ζ i p ∈ Icc 0 1) :
+    (blockMap R ζ η p i).snd ∈ Icc 0 (R i p) := by
+  rw [blockMap_apply_snd]
+  exact ⟨mul_nonneg hR hζ.1, mul_le_of_le_one_right hR hζ.2⟩
+
+theorem norm_blockMap_fst_le {p : M} {i : κ} {C : ℝ} (hR : 0 ≤ R i p) (hζ : 0 ≤ ζ i p)
+    (hC : ζ i p ≠ 0 → ‖η i p‖ ≤ C) :
+    ‖(blockMap R ζ η p i).fst‖ ≤ C * (blockMap R ζ η p i).snd := by
+  rw [blockMap_apply_fst, blockMap_apply_snd, norm_smul, Real.norm_eq_abs,
+    abs_of_nonneg (mul_nonneg hR hζ)]
+  by_cases h0 : ζ i p = 0
+  · simp [h0]
+  · rw [mul_comm C]
+    exact mul_le_mul_of_nonneg_left (hC h0) (mul_nonneg hR hζ)
+
 end Basic
+
+theorem fderiv_apply_own_block {κ E : Type*} [Finite κ] [NormedAddCommGroup E]
+    [NormedSpace ℝ E] {V : κ → Type*} [(i : κ) → NormedAddCommGroup (V i)]
+    [(i : κ) → InnerProductSpace ℝ (V i)] (f : E → BlockSpace V) (t : κ)
+    (L : E →L[ℝ] V t) (c : ℝ) (hown : ∀ u, f u t = WithLp.toLp 2 (L u, c))
+    (u₀ : E) (hd : DifferentiableAt ℝ f u₀) (v : E) :
+    fderiv ℝ f u₀ v t = WithLp.toLp 2 (L v, 0) := by
+  have := Fintype.ofFinite κ
+  let proj : BlockSpace V →L[ℝ] WithLp 2 (V t × ℝ) :=
+    PiLp.proj (𝕜 := ℝ) 2 (fun i => WithLp 2 (V i × ℝ)) t
+  have hp : HasFDerivAt (fun y : E => ((L y, c) : V t × ℝ))
+      (L.prod (0 : E →L[ℝ] ℝ)) u₀ :=
+    L.hasFDerivAt.prodMk (hasFDerivAt_const c u₀)
+  have h2 := ((WithLp.prodContinuousLinearEquiv 2 ℝ (V t) ℝ).symm :
+    (V t × ℝ) →L[ℝ] WithLp 2 (V t × ℝ)).hasFDerivAt.comp u₀ hp
+  have h1 : HasFDerivAt (fun u => proj (f u)) (proj.comp (fderiv ℝ f u₀)) u₀ :=
+    proj.hasFDerivAt.comp _ hd.hasFDerivAt
+  have heq : (fun u => proj (f u)) =
+      (((WithLp.prodContinuousLinearEquiv 2 ℝ (V t) ℝ).symm :
+        (V t × ℝ) →L[ℝ] WithLp 2 (V t × ℝ)) ∘
+        fun y : E => ((L y, c) : V t × ℝ)) := by
+    funext u
+    exact hown u
+  rw [heq] at h1
+  have h3 := congrArg (fun L' : E →L[ℝ] WithLp 2 (V t × ℝ) => L' v) (h1.unique h2)
+  simpa [proj] using h3
+
+section Smooth
+
+variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] {HM : Type*}
+  [TopologicalSpace HM] {I : ModelWithCorners ℝ EM HM} {M : Type*} [TopologicalSpace M]
+  [ChartedSpace HM M]
+
+theorem contMDiff_blockMap [Fintype κ] {n : WithTop ℕ∞} {R ζ : κ → M → ℝ} {η : ∀ i, M → V i}
+    {U : κ → Set M} (hU : ∀ i, IsOpen (U i)) (hη : ∀ i, ContMDiffOn I 𝓘(ℝ, V i) n (η i) (U i))
+    (hζ : ∀ i, ContMDiff I 𝓘(ℝ) n (ζ i)) (hR : ∀ i, ContMDiff I 𝓘(ℝ) n (R i))
+    (hsupp : ∀ i, tsupport (ζ i) ⊆ U i) :
+    ContMDiff I 𝓘(ℝ, BlockSpace V) n (blockMap R ζ η) := by
+  have hpi : ContMDiff I 𝓘(ℝ, ∀ i, WithLp 2 (V i × ℝ)) n
+      (fun p i => WithLp.toLp 2 ((R i p * ζ i p) • η i p, R i p * ζ i p)) := by
+    refine contMDiff_pi_space.2 fun i => ?_
+    have hmark : ContMDiff I 𝓘(ℝ) n fun p => R i p * ζ i p := by
+      have h := (hR i).smul (hζ i)
+      exact h
+    have hvec : ContMDiff I 𝓘(ℝ, V i) n fun p => (R i p * ζ i p) • η i p := by
+      intro p
+      by_cases hp : p ∈ tsupport (ζ i)
+      · have hηp : ContMDiffAt I 𝓘(ℝ, V i) n (η i) p :=
+          (hη i).contMDiffAt ((hU i).mem_nhds (hsupp i hp))
+        exact ContMDiffAt.smul (hmark p) hηp
+      · have hev : (fun q => (R i q * ζ i q) • η i q) =ᶠ[𝓝 p] fun _ => (0 : V i) := by
+          filter_upwards [(isClosed_tsupport (ζ i)).isOpen_compl.mem_nhds hp] with q hq
+          rw [image_eq_zero_of_notMem_tsupport hq, mul_zero, zero_smul]
+        exact (contMDiffAt_const).congr_of_eventuallyEq hev
+    have hprod : ContMDiff I 𝓘(ℝ, V i × ℝ) n
+        fun p => ((R i p * ζ i p) • η i p, R i p * ζ i p) := hvec.prodMk_space hmark
+    exact ((WithLp.prodContinuousLinearEquiv 2 ℝ (V i) ℝ).symm :
+      (V i × ℝ) →L[ℝ] WithLp 2 (V i × ℝ)).contMDiff.comp hprod
+  exact ((PiLp.continuousLinearEquiv 2 ℝ fun i => WithLp 2 (V i × ℝ)).symm :
+    (∀ i, WithLp 2 (V i × ℝ)) →L[ℝ] BlockSpace V).contMDiff.comp hpi
+
+end Smooth
 
 section Restrict
 
@@ -47,7 +154,73 @@ theorem blockRestrict_apply (s : Finset κ) (x : BlockSpace V) (i : κ) :
     blockRestrict s x i = if i ∈ s then x i else 0 := by
   by_cases h : i ∈ s <;> simp [blockRestrict, h]
 
+theorem blockRestrict_comp (s t : Finset κ) :
+    (blockRestrict (V := V) t).comp (blockRestrict s) = blockRestrict (s ∩ t) := by
+  ext x i
+  simp only [ContinuousLinearMap.comp_apply, blockRestrict_apply, Finset.mem_inter]
+  by_cases hs : i ∈ s <;> by_cases ht : i ∈ t <;> simp [hs, ht]
+
+theorem norm_blockRestrict_apply_le [Fintype κ] (s : Finset κ) (x : BlockSpace V) :
+    ‖blockRestrict s x‖ ≤ ‖x‖ := by
+  have h : ‖blockRestrict s x‖ ^ 2 ≤ ‖x‖ ^ 2 := by
+    rw [PiLp.norm_sq_eq_of_L2, PiLp.norm_sq_eq_of_L2]
+    refine Finset.sum_le_sum fun i _ => ?_
+    rw [blockRestrict_apply]
+    split_ifs <;> simp
+  exact (pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).mp h
+
+theorem norm_blockRestrict_le [Fintype κ] (s : Finset κ) : ‖blockRestrict (V := V) s‖ ≤ 1 :=
+  ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x => by
+    rw [one_mul]; exact norm_blockRestrict_apply_le s x
+
+theorem blockRestrict_univ [Fintype κ] :
+    blockRestrict (V := V) Finset.univ = ContinuousLinearMap.id ℝ _ := by
+  ext x i
+  simp [blockRestrict_apply]
+
 end Restrict
+
+section Scale
+
+variable {M : Type*}
+
+noncomputable def scaleRadius (iρ : κ) (σ : ℝ) (x : BlockSpace V) : ℝ := σ * (x iρ).snd
+
+theorem scaleRadius_blockMap {R ζ : κ → M → ℝ} {η : ∀ i, M → V i} {iρ : κ} {ρ : M → ℝ}
+    (hR : ∀ p, R iρ p = ρ p) (hζ : ∀ p, ζ iρ p = 1) (σ : ℝ) (p : M) :
+    scaleRadius iρ σ (blockMap R ζ η p) = σ * ρ p := by
+  rw [scaleRadius, blockMap_apply_snd, hR, hζ, mul_one]
+
+theorem scale_eq_of_blockMap_eq {R ζ : κ → M → ℝ} {η : ∀ i, M → V i} {iρ : κ} {ρ : M → ℝ}
+    (hR : ∀ p, R iρ p = ρ p) (hζ : ∀ p, ζ iρ p = 1) {p q : M}
+    (hpq : blockMap R ζ η p = blockMap R ζ η q) : ρ p = ρ q := by
+  have := scaleRadius_blockMap (η := η) hR hζ 1 p
+  rw [hpq, scaleRadius_blockMap hR hζ, one_mul, one_mul] at this
+  exact this.symm
+
+omit [∀ i, InnerProductSpace ℝ (V i)] in
+theorem abs_scaleRadius_sub_le [Fintype κ] (iρ : κ) {σ : ℝ} (hσ : 0 ≤ σ) (x y : BlockSpace V) :
+    |scaleRadius iρ σ x - scaleRadius iρ σ y| ≤ σ * ‖x - y‖ := by
+  rw [scaleRadius, scaleRadius, ← mul_sub, abs_mul, abs_of_nonneg hσ]
+  refine mul_le_mul_of_nonneg_left ?_ hσ
+  calc |(x iρ).snd - (y iρ).snd| = ‖((x - y) iρ).snd‖ := by
+        rw [PiLp.sub_apply, Real.norm_eq_abs]; rfl
+    _ ≤ ‖(x - y) iρ‖ := by apply WithLp.norm_snd_le
+    _ ≤ ‖x - y‖ := PiLp.norm_apply_le _ _
+
+theorem exists_scaleRadius_bounds [TopologicalSpace M] [CompactSpace M] [Nonempty M]
+    {R ζ : κ → M → ℝ} {η : ∀ i, M → V i} {iρ : κ} {ρ : M → ℝ} (hR : ∀ p, R iρ p = ρ p)
+    (hζ : ∀ p, ζ iρ p = 1) (hρc : Continuous ρ) (hρ : ∀ p, 0 < ρ p) {σ : ℝ} (hσ : 0 < σ) :
+    ∃ m Mx : ℝ, 0 < m ∧ ∀ p, m ≤ scaleRadius iρ σ (blockMap R ζ η p) ∧
+      scaleRadius iρ σ (blockMap R ζ η p) ≤ Mx := by
+  obtain ⟨p₀, -, hmin⟩ := isCompact_univ.exists_isMinOn univ_nonempty hρc.continuousOn
+  obtain ⟨p₁, -, hmax⟩ := isCompact_univ.exists_isMaxOn univ_nonempty hρc.continuousOn
+  refine ⟨σ * ρ p₀, σ * ρ p₁, mul_pos hσ (hρ p₀), fun p => ?_⟩
+  rw [scaleRadius_blockMap hR hζ]
+  exact ⟨mul_le_mul_of_nonneg_left (hmin (mem_univ p)) hσ.le,
+    mul_le_mul_of_nonneg_left (hmax (mem_univ p)) hσ.le⟩
+
+end Scale
 
 section Marker
 

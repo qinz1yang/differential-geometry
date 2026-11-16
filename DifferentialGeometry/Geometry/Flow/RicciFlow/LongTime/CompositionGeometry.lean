@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrBridge
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompNaturality
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
 
 @[expose] public section
 

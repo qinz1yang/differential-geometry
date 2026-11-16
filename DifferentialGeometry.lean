@@ -6494,7 +6494,6 @@ public import DifferentialGeometry.Geometry.Collapse.EventualAnnularCutoffRieman
 public import DifferentialGeometry.Geometry.Collapse.EventualAnnularCutoffRiemannianApplications
 public import DifferentialGeometry.Geometry.Collapse.EventuallyCircleFiberBundleCutoffCover
 public import DifferentialGeometry.Geometry.Collapse.EventuallyCircleFiberBundleFamily
-public import DifferentialGeometry.Geometry.Collapse.FiniteBlockMap
 public import DifferentialGeometry.Geometry.Collapse.FiniteBlockMapApplications
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.BasepointInjectivity
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.EventualCurvatureBounds
@@ -12919,7 +12918,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompImmersion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompLocalDiffeo
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompNaturality
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Comparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Comparison.Volume.BishopGromovBoundaryBufferApplications
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompatibleCaps
@@ -12977,7 +12975,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvaturePoi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureRetainedEventWindowDriverResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureTailShiftDriverResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureThresholdDriverResidual
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CanonicalMetricAgreement
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ClosedDiskRadiusBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ClosedRank
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CollarMorreyDisk
@@ -15316,12 +15313,9 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CompactScalarMinimum
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CompactTimeComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonComposition
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonCongruence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonCurvatureBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonDistanceConvergence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonJetDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonParabolicScaling
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonRestriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonScalarCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonSectionalCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonStaticScaling
@@ -16898,8 +16892,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CostChartLipComplete
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CostLocalBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CostUpperSemicontinuity
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeAlgebra
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeProduct
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CurvatureExpressionRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CurvatureTimeBounds
