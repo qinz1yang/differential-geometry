@@ -175,7 +175,7 @@ theorem StrongNeck.exists_transport_of_local_comparisons
   let C : Geometry.Metric.Comparison.MetricComparisonOn nk.cylinder.metric
       (rescaledMetric Sm t₀ (Sm.scalar t₀ p) nk.Q_pos) nk.map
       (W : Set Cylinder) (Set.Icc (-1) 0) ⌈(2 * alpha)⁻¹⌉₊ (neckModelTolerance alpha) :=
-    Geometry.Metric.Comparison.MetricComparisonOn.mono nk.comparison hsub hord le_rfl
+    (nk.comparison).mono hsub hord le_rfl
   have hsmall' : neckModelTolerance alpha ≤
       DifferentialGeometry.Geometry.Metric.backgroundJetSmallness
         (EuclideanSpace ℝ (Fin 2) × ℝ) ⌈(2 * alpha)⁻¹⌉₊ := by
@@ -208,7 +208,7 @@ theorem StrongNeck.exists_transport_of_local_comparisons
   have comp' : Geometry.Metric.Comparison.MetricComparisonOn nk.cylinder.metric
       (rescaledMetric S t (S.scalar t x) hQ) (fun y => Fmap (nk.map y))
       (W : Set Cylinder) (Set.Icc (-1) 0) ⌈(2 * alpha)⁻¹⌉₊ (2 * alpha) :=
-    Geometry.Metric.Comparison.MetricComparisonOn.mono comp le_rfl le_rfl hdelta
+    comp.mono le_rfl le_rfl hdelta
   exact ⟨StrongNeck.ofComparison nk hQ Fmap comp' ha hsmall
     (neckModelTolerance_le alpha) hbase (fun y hy => houter y (hWU hy)) hVsource htime, rfl⟩
 
@@ -259,7 +259,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_transport_o
       ((neckModelTolerance_le alpha).trans (by linarith)))
   obtain ⟨T⟩ := Geometry.Metric.MetricTransportedErrorTower.nonempty_of_partial_pullback cmp
     (fun _ => nk.cylinder.metric 0) nk.map U W hU hWU houter chi hchi hsupp hchiW
-    (Geometry.Metric.Comparison.MetricComparisonOn.mono nk.comparison hsub hord le_rfl)
+    ((nk.comparison).mono hsub hord le_rfl)
     horder heps (neckModelTolerance_pos ha) (neckModelTolerance_le_smallness alpha) (by
       intro b s hs z hz v
       have hs0 : s = 0 := hs

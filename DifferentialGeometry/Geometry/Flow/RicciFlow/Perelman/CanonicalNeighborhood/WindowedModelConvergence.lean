@@ -152,8 +152,8 @@ theorem WindowedModelWitness.eventually_composed_comparison
   obtain ⟨C⟩ := hiCmp
   obtain ⟨C'⟩ := (W (phi i)).exists_composed_comparison (hS (phi i)) (hreg (phi i)) L
     Phi U' hsource him hA hdepth horder' halpha halphasmall
-    (Geometry.Metric.Comparison.MetricComparisonOn.mono C subset_closure le_rfl le_rfl) hK hKU
-  refine ⟨?_, ⟨Geometry.Metric.Comparison.MetricComparisonOn.mono C' subset_rfl le_rfl (by linarith)⟩⟩
+    (C.mono subset_closure le_rfl le_rfl) hK hKU
+  refine ⟨?_, ⟨C'.mono subset_rfl le_rfl (by linarith)⟩⟩
   intro y hy
   refine ⟨hsource (hKU hy), ?_⟩
   exact (W (phi i)).buffered_ball

@@ -89,7 +89,7 @@ theorem eventually_comparison_of_terminal (E : MetricCutCapEvent P Q a s)
       (gplus := E.outputMetric) (J := J) (U := U) (K := K) (s := s) (k := k)
       hK hUK hKΩ hKJ hiso hconv hδ] with t ht
   obtain ⟨D⟩ := ht
-  exact ⟨Geometry.Metric.Comparison.MetricComparisonOn.mono (Geometry.Metric.Comparison.MetricComparisonOn.ofMapMetricApproximation D {0})
+  exact ⟨(Geometry.Metric.Comparison.MetricComparisonOn.ofMapMetricApproximation D {0}).mono
     subset_rfl le_rfl (min_le_left _ _)⟩
 
 theorem comparison_seq_of_terminal (E : MetricCutCapEvent P Q a s)

@@ -87,7 +87,7 @@ def toConeFlowLimit (L : ConeBlowupLimit X) : ConeFlowLimit X.toFlowSequence whe
     intro K hK hKU m eps heps
     filter_upwards [L.annular_convergence K hK hKU m,
       L.rate_tendsto.eventually (eventually_lt_nhds heps)] with i hi hri
-    exact ⟨Geometry.Metric.Comparison.MetricComparisonOn.mono hi.some (subset_refl K) le_rfl hri.le⟩
+    exact ⟨(hi.some).mono (subset_refl K) le_rfl hri.le⟩
 
 theorem false (L : ConeBlowupLimit X) : False :=
   solution_cone_terminal_exclusion L.flow.S L.flow.isSolution (by linarith [L.delta_pos])

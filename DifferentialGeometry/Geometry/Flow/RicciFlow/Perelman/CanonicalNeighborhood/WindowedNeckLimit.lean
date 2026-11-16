@@ -106,7 +106,7 @@ theorem StrongNeck.eventually_transport_of_windowed_models
     intro A hA order eta heta
     refine (hcomp A hA order eta heta).mono fun i hi => ?_
     obtain ⟨C⟩ := hi.2
-    exact ⟨Geometry.Metric.Comparison.MetricComparisonOn.mono C subset_closure le_rfl le_rfl⟩
+    exact ⟨C.mono subset_closure le_rfl le_rfl⟩
   have hnecks := nk0.eventually_transport_of_comparisons L.isSolution ha hsmall U' hUcompact
     hK hKU houter T hT Psi hsource htimes hcompare
   refine hnecks.mono fun i hi => ?_

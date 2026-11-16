@@ -196,7 +196,7 @@ theorem exists_window_spatialCanonicalWitness_of_standard_close {ε : ℝ} (hε 
       exact hgrad
     obtain ⟨W', hW', -⟩ := htr (Q.val.metric T) z.val W0 hW0 hM0 hR1 (standardCapWindow (D - 1))
       hcpt hsub (standardCapWindow D) (S.base.metric T) F hUF
-      (Geometry.Metric.Comparison.MetricComparisonOn.mono Cmp subset_rfl le_rfl (min_le_left _ _)) C2 hC2'
+      (Cmp.mono subset_rfl le_rfl (min_le_left _ _)) C2 hC2'
       hgrad'
     have hCw : 2 * Cs ≤ max Cold (1000 * Cs) :=
       (by linarith only [hCs] : 2 * Cs ≤ 1000 * Cs).trans

@@ -75,7 +75,7 @@ theorem witness_of_frequently_positive (S : P.ClosedSlab a σ) {y : P.Carrier}
     (S.flow.base.metric σ)
     (DifferentialGeometry.PartialDiffeomorph.refl (I := ThreeModel) P.Carrier)
     le_rfl (fun _ _ => mem_univ _)
-    (Geometry.Metric.Comparison.MetricComparisonOn.mono C (subset_univ _) le_rfl le_rfl) hε0 hε1 h1 h2 hgrad
+    (C.mono (subset_univ _) le_rfl le_rfl) hε0 hε1 h1 h2 hgrad
   exact ⟨W', hW'⟩
 
 theorem witness_of_frequently_round (S : P.ClosedSlab a σ) {y : P.Carrier}
@@ -111,7 +111,7 @@ theorem witness_of_frequently_round (S : P.ClosedSlab a σ) {y : P.Carrier}
     hδ.le hδ1 hδθ hδK hδc (S.flow.base.metric t) y W hW hlo (S.flow.base.metric σ)
     (DifferentialGeometry.PartialDiffeomorph.refl (I := ThreeModel) P.Carrier) (le_max_left _ _)
     (fun _ _ => mem_univ _)
-    (Geometry.Metric.Comparison.MetricComparisonOn.mono C (subset_univ _) le_rfl le_rfl) order horderR
+    (C.mono (subset_univ _) le_rfl le_rfl) order horderR
     hη0 hsmall (le_max_right _ _) hge le_rfl hεhalf h1 h2 hgrad
   exact ⟨W', hW'⟩
 

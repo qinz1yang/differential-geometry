@@ -250,7 +250,7 @@ theorem StrongNeck.exists_transport_tolerance_of_metricComparisonOn
     rwa [nk.center_eq] at hh
   have C₁ : Geometry.Metric.Comparison.MetricComparisonOn S.base.metric S'.base.metric F U
       (Icc (t - 2 * Q⁻¹) t) order delta₁ :=
-    Geometry.Metric.Comparison.MetricComparisonOn.mono C (subset_refl _) le_rfl (min_le_left _ _)
+    C.mono (subset_refl _) le_rfl (min_le_left _ _)
   have hclose : |S'.scalar t (F p) - Q| < min eta (Q / 2) :=
     hscalar N C₁ U hF (subset_refl _) ht horder2 hpU
   set c := S'.scalar t (F p)
@@ -316,7 +316,7 @@ theorem StrongNeck.exists_transport_tolerance_of_metricComparisonOn
     constructor <;> linarith
   have C₂ : Geometry.Metric.Comparison.MetricComparisonOn (rescaledMetric S t c hc) (rescaledMetric S' t c hc)
       F U (Icc (-1 : ℝ) 0) order beta :=
-    Geometry.Metric.Comparison.MetricComparisonOn.mono hscaled (subset_refl _) le_rfl hdelta
+    hscaled.mono (subset_refl _) le_rfl hdelta
   exact htransfer c hc hceta N S' hS' hc hb hdomain hregular F hF rfl C₂
 
 theorem LocalNeck.exists_transport_tolerance_of_metricComparisonOn

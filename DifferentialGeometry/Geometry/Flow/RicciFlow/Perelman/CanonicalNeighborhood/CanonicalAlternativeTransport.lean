@@ -193,7 +193,7 @@ theorem roundComponent_transport_of_comparison {P : Type u} [TopologicalSpace P]
   have hc₁ : Geometry.Metric.Comparison.MetricComparisonOn (fun _ => R.metric)
       (fun _ => scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (Sm.scalar 0 p) R.Q_pos (Sm.base.metric 0))
       (R.map : R.Z → P) Set.univ {0} order epsR :=
-    Geometry.Metric.Comparison.MetricComparisonOn.mono R.comparison (subset_refl _) horderR le_rfl
+    (R.comparison).mono (subset_refl _) horderR le_rfl
   have hV' : ∀ y ∈ (Set.univ : Set R.Z), Phi y ∈ V := fun y _ => hPhi y ▸ hUV (hmap_mem y)
   have hT := Geometry.Metric.MetricTransportedErrorTower.ofPullbackCrossOfClose cmp (fun _ => R.metric) Phi
     (R.map : R.Z → P) (fun y => (hPhi y).symm) hc₁ isOpen_univ hV' horder heps
@@ -205,9 +205,9 @@ theorem roundComponent_transport_of_comparison {P : Type u} [TopologicalSpace P]
   have hF : ∀ y ∈ (Set.univ : Set R.Z),
       MDifferentiableAt Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Fmap : P → M) (R.map y) :=
     fun y _ => Fmap.mdifferentiableAt (by decide) (hU_source (hmap_mem y))
-  have hcc := Geometry.Metric.Comparison.MetricComparisonOn.trans hc₁ cmp hT hGV hG hF
+  have hcc := hc₁.trans cmp hT hGV hG hF
     (fun _ _ _ _ _ _ _ => DifferentiableWithinAt.singleton)
-  have hcc' := Geometry.Metric.Comparison.MetricComparisonOn.mono hcc (subset_refl _) horder' (by linarith)
+  have hcc' := hcc.mono (subset_refl _) horder' (by linarith)
   refine
     { Z := R.Z
       topology := R.topology

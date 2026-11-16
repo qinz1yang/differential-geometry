@@ -135,7 +135,7 @@ theorem NormalizedNeck.exists_spatialNeck
             center := N.sphereMark
             center_eq := ?_
             domain := fun z hz => hsource.symm ▸ hKU (hUK hz)
-            comparison := Geometry.Metric.Comparison.MetricComparisonOn.mono cmp hUK le_rfl le_rfl },rfl,hF⟩
+            comparison := cmp.mono hUK le_rfl le_rfl },rfl,hF⟩
   have hm : (N.sphereMark,(0:ℝ)) ∈ neckBuffer δ := by
     have hp := inv_pos.mpr N.delta_pos
     exact ⟨(sub_lt_self _ zero_lt_one).trans (neg_lt_zero.mpr hp), hp.trans (lt_add_one _)⟩

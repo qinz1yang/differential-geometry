@@ -114,7 +114,7 @@ theorem exists_window_spatialCanonicalWitness_uniform {ε Θ : ℝ} (hε : 0 < �
     exact hgrad
   obtain ⟨W', hW', -⟩ := htr (Q.val.metric T) z.val W0 hW0 hM0 hR1
     (standardCapWindow (D - 1)) hcpt hsub (standardCapWindow D) g F hUF
-    (Geometry.Metric.Comparison.MetricComparisonOn.mono Cmp subset_rfl le_rfl (min_le_left _ _)) C2 hC2' hgrad'
+    (Cmp.mono subset_rfl le_rfl (min_le_left _ _)) C2 hC2' hgrad'
   have hCw : 2 * Cs ≤ 1000 * Cs := by linarith
   rw [← hFz, show ε = 2 * (ε / 2) by ring]
   exact ⟨W'.enlargeConstants hCw le_rfl, hW'.enlarge_constants hCw le_rfl⟩

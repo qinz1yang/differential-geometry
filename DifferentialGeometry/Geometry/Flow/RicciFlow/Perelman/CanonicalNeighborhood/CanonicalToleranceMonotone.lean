@@ -114,7 +114,7 @@ def RoundComponent.monoEps {eps eps' : ℝ} {x : M} {t : ℝ} {U : Set M}
       target_eq := R.target_eq
       center_eq := R.center_eq
       Q_pos := R.Q_pos
-      comparison := Geometry.Metric.Comparison.MetricComparisonOn.mono R.comparison (subset_refl _)
+      comparison := (R.comparison).mono (subset_refl _)
         (Nat.ceil_mono (inv_anti₀ hpos heps)) heps
       metric_bounds := R.metric_bounds }
 

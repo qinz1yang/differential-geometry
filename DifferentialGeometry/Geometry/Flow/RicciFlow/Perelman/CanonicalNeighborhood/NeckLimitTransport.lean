@@ -107,7 +107,7 @@ theorem StrongNeck.eventually_transport_of_comparisons
       _ = beta := by dsimp only [delta]; field_simp
   have Cnorm : Geometry.Metric.Comparison.MetricComparisonOn (rescaledMetric Sm 0 (q i) hq)
       (rescaledMetric (S i) 0 (q i) hq) (F i) U (Icc (-1 : ℝ) 0) order beta :=
-    Geometry.Metric.Comparison.MetricComparisonOn.mono C' (subset_refl _) le_rfl hloss
+    C'.mono (subset_refl _) le_rfl hloss
   apply htransfer (q i) hq hnear (M i) (S i) (hS i)
     hq (b := -2) (by norm_num) ?_ ?_ (F i) hi rfl Cnorm
   · intro s hs

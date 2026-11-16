@@ -166,7 +166,7 @@ theorem StrongNeck.exists_windowed_transport_tolerance_on_compact
       (rescaledMetric S t (S.scalar t (W.embedding y)) hQ) W.embedding
       U (Icc (-1 : ℝ) 0) n beta := by
     rw [← hg]
-    exact Geometry.Metric.Comparison.MetricComparisonOn.mono cmp hUball le_rfl (hloss.trans hbudget)
+    exact cmp.mono hUball le_rfl (hloss.trans hbudget)
   have hFsource : (U : Set W.model.M) ⊆ W.embedding.source :=
     hUball.trans ((riemannianClosedBallOf_mono _ _
       (le_add_of_nonneg_right zero_le_one)).trans W.buffered_ball)

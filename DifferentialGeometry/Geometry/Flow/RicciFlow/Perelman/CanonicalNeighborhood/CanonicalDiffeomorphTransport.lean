@@ -70,7 +70,7 @@ theorem StrongNeck.eventually_transport_of_diffeomorph_tendsto
       (uniqueDiffOn_Icc (neg_neg_of_pos hA)) (Subset.rfl) hUcompact order hdelta
     filter_upwards [hc] with n hn
     obtain ⟨C⟩ := hn
-    exact ⟨Geometry.Metric.Comparison.MetricComparisonOn.mono C subset_closure le_rfl le_rfl⟩
+    exact ⟨C.mono subset_closure le_rfl le_rfl⟩
 
 theorem LocalCap.eventually_transport_of_diffeomorph_tendsto
     {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) ancientTimeInterval} (hS : IsSolutionOn S)

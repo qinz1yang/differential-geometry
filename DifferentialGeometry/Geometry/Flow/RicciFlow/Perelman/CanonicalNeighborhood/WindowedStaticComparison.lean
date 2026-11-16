@@ -163,7 +163,7 @@ theorem WindowedModelWitness.exists_source_scalar_normalized_spatial_comparison_
     (mul_pos (inv_pos.mpr (mul_pos (by norm_num) hK0)) W.scalar_pos).trans_le hsource.1
   have hc : 0 < c := div_pos hR W.scalar_pos
   have hcupper : c ≤ 2 * K := (div_le_iff₀ W.scalar_pos).mpr hsource.2
-  let C := Geometry.Metric.Comparison.MetricComparisonOn.mono W.comparison (subset_refl _) hn le_rfl
+  let C := (W.comparison).mono (subset_refl _) hn le_rfl
   let C' := C.staticRescale
     (delta := (2 * K * K ^ (n + 2) + 243 * (1 + 3 * K) * K * Real.sqrt 3) * delta)
     ht0 (W.model.S.scalar 0 y) c hq0 hc

@@ -84,7 +84,7 @@ theorem exists_rescaledMetric_comparison_tolerance_on_compact
   let Phi := PartialDiffeomorph.refl (I := Topology.Manifold.ThreeSpaceModel) P
   let C : Geometry.Metric.Comparison.MetricComparisonOn (rescaledMetric S t Q hQ) (rescaledMetric S t c hc)
       Phi U (Icc (-depth) 0) order alpha :=
-    Geometry.Metric.Comparison.MetricComparisonOn.mono C₀ subset_closure le_rfl le_rfl
+    C₀.mono subset_closure le_rfl le_rfl
   have hscaledDomain (R : ℝ) (hR : 0 < R) (hstartR : a < parabolicTime t R start) :
       Icc start 0 ⊆ (parabolicInterval D t R ht).carrier := by
     intro s hs
@@ -120,7 +120,7 @@ theorem exists_rescaledMetric_comparison_tolerance_on_compact
       obtain ⟨y, hy, rfl⟩ := hz
       exact (C'.jet_contDiffOn_of_solutions Sc hSc T hT hstart hb
         (neg_lt_zero.mpr hdepth) hcDomain hcRegular hTdomain hTregular q y hy v s hs).differentiableWithinAt (by simp)) hK hKU
-  exact ⟨Geometry.Metric.Comparison.MetricComparisonOn.mono Cfinal subset_rfl le_rfl herror⟩
+  exact ⟨Cfinal.mono subset_rfl le_rfl herror⟩
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

@@ -242,7 +242,7 @@ def StrongNeck.mono {D : RealTimeInterval} {M : Type u} [TopologicalSpace M]
   time_domain := neck.time_domain
   comparison := by
     have hle : eps'⁻¹ ≤ eps⁻¹ := inv_anti₀ neck.eps_pos heps
-    exact Geometry.Metric.Comparison.MetricComparisonOn.mono neck.comparison (Set.prod_mono (subset_refl _)
+    exact (neck.comparison).mono (Set.prod_mono (subset_refl _)
       (Set.Ioo_subset_Ioo (neg_le_neg hle) hle)) (Nat.ceil_mono hle) heps
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.neck_window_subset_of_le {alpha beta : ℝ} (hbeta : 0 < beta) (hle : beta ≤ alpha) :
@@ -304,11 +304,9 @@ def StrongNeck.transport' {Dm : RealTimeInterval} {Sm : SolutionOn (I := Topolog
     have hmapdiff : ∀ y ∈ Set.univ ×ˢ Set.Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹,
         MDifferentiableAt Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel (nk.map : Cylinder → P) y := fun y hy =>
       nk.map.mdifferentiableAt (by simp) (nk.domain (hsub hy))
-    exact Geometry.Metric.Comparison.MetricComparisonOn.mono
-      (Geometry.Metric.Comparison.MetricComparisonOn.trans
-        (Geometry.Metric.Comparison.MetricComparisonOn.mono nk.comparison hsub horder le_rfl) cmp T hcore
-        hmapdiff (fun y hy => Fmap.mdifferentiableAt (by simp) (hVsource (hcore y hy))) hjet)
-      (subset_refl _) le_rfl (by linarith)
+    exact (((nk.comparison).mono hsub horder le_rfl).trans cmp T hcore
+      hmapdiff (fun y hy => Fmap.mdifferentiableAt (by simp) (hVsource (hcore y hy)))
+      hjet).mono (subset_refl _) le_rfl (by linarith)
 
 def _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.transport' {gm : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P} {p : P}
     {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {x : M} {alpha beta eps K : ℝ} {V : Set P}
@@ -345,11 +343,9 @@ def _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.transport' {gm : Smoot
     have hmapdiff : ∀ y ∈ Set.univ ×ˢ Set.Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹,
         MDifferentiableAt Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel (nk.map : Cylinder → P) y := fun y hy =>
       nk.map.mdifferentiableAt (by simp) (nk.domain (hsub hy))
-    exact Geometry.Metric.Comparison.MetricComparisonOn.mono
-      (Geometry.Metric.Comparison.MetricComparisonOn.trans
-        (Geometry.Metric.Comparison.MetricComparisonOn.mono nk.comparison hsub horder le_rfl) cmp T hcore
-        hmapdiff (fun y hy => Fmap.mdifferentiableAt (by simp) (hVsource (hcore y hy)))
-        (fun _ _ _ _ _ _ _ => DifferentiableWithinAt.singleton))
+    exact (((nk.comparison).mono hsub horder le_rfl).trans cmp T hcore
+      hmapdiff (fun y hy => Fmap.mdifferentiableAt (by simp) (hVsource (hcore y hy)))
+      (fun _ _ _ _ _ _ _ => DifferentiableWithinAt.singleton)).mono
       (subset_refl _) le_rfl (by linarith)
 
 def StrongNeck.transportOfComparisons' {Dm : RealTimeInterval}
@@ -397,7 +393,7 @@ def StrongNeck.transportOfComparisons' {Dm : RealTimeInterval}
   exact StrongNeck.transport' nk hQ Fmap cmp
     (Geometry.Metric.MetricTransportedErrorTower.ofPullbackCrossOfClose cmp nk.cylinder.metric Phi
       (nk.map : Cylinder → P) (fun y => (hPhi y).symm)
-      (Geometry.Metric.Comparison.MetricComparisonOn.mono nk.comparison hsub horder2 le_rfl) hUopen hV
+      ((nk.comparison).mono hsub horder2 le_rfl) hUopen hV
       horder heps hbeta_pos hbeta_small hdiff)
     hsmall hbeta_le hKeps hbase hcore hVsource htime hjet
 
@@ -432,7 +428,7 @@ def _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.transportOfComparisons
   exact SpatialNeck.transport' nk hQ Fmap cmp
     (Geometry.Metric.MetricTransportedErrorTower.ofPullbackCrossOfClose cmp (fun _ => nk.cylinder.metric 0) Phi
       (nk.map : Cylinder → P) (fun y => (hPhi y).symm)
-      (Geometry.Metric.Comparison.MetricComparisonOn.mono nk.comparison hsub horder2 le_rfl) hUopen hV
+      ((nk.comparison).mono hsub horder2 le_rfl) hUopen hV
       horder heps hbeta_pos hbeta_small
       (fun _ _ _ _ _ _ _ => DifferentiableWithinAt.singleton))
     hsmall hbeta_le hKeps hbase hcore hVsource

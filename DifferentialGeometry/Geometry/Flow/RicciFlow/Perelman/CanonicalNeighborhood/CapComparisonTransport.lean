@@ -75,11 +75,10 @@ theorem LocalCap.exists_transport_tolerance_of_metricComparisonOn
     have hsub : Icc (t - 2 * (S.scalar t (L.chain.centers i))⁻¹) t ⊆ Icc b t :=
       Icc_subset_Icc_left (hwindow i)
     exact htr i N S' hS' hslab' hreg' F hF
-      (Geometry.Metric.Comparison.MetricComparisonOn.mono
-        (Geometry.Metric.Comparison.MetricComparisonOn.restrictTimes C hsub
+      ((Geometry.Metric.Comparison.MetricComparisonOn.restrictTimes C hsub
           (uniqueDiffOn_Icc hlt) fun q s hs y hy v =>
-          ((hjet q y hy v).differentiableOn (by simp) s (hsub hs))) (subset_refl _) le_rfl
-        (Finset.inf'_le _ (Finset.mem_univ i)))
+          ((hjet q y hy v).differentiableOn (by simp) s (hsub hs))).mono
+        (subset_refl _) le_rfl (Finset.inf'_le _ (Finset.mem_univ i)))
   choose necks hmap using hneck
   have hW : W ⊆ F.source := hWK.trans (hKV.trans hF)
   have htube : L₂.tube ⊆ F.source :=
@@ -160,7 +159,7 @@ theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.exists_tolerance_
     rw [riemannianEDistOf_self]
     exact zero_le
   have hclose := hscalar N
-    (Geometry.Metric.Comparison.MetricComparisonOn.mono C (subset_refl _) le_rfl (min_le_left _ _)) U hsource
+    (C.mono (subset_refl _) le_rfl (min_le_left _ _)) U hsource
     (subset_refl _) hs horder (hball hxball)
   have hRlow : Rlow < metricScalarAt (g s) (F x) := by
     have hh := (abs_lt.mp hclose).1
@@ -243,7 +242,7 @@ theorem LocalCap.exists_deep_transport_tolerance_of_metricComparisonOn
   refine ⟨min delta₁ delta₂, lt_min hdelta₁ hdelta₂, ?_⟩
   intro N _ _ _ _ _ D' S' hS' hslab' hreg' F hF C
   obtain ⟨L', htm, ht, hc⟩ := hcap N S' hS' hslab' hreg' F hF
-    (Geometry.Metric.Comparison.MetricComparisonOn.mono C (subset_refl _) le_rfl (min_le_left _ _))
+    (C.mono (subset_refl _) le_rfl (min_le_left _ _))
   have hbt : b < t := by
     have hQi := (L.chain.necks ⟨0, L.chain.count_pos⟩).Q_pos
     have h0 := hwindow ⟨0, L.chain.count_pos⟩
@@ -256,7 +255,7 @@ theorem LocalCap.exists_deep_transport_tolerance_of_metricComparisonOn
   refine ⟨L', htm, ht, hc, ?_⟩
   rw [ht]
   exact hdepth N
-    (Geometry.Metric.Comparison.MetricComparisonOn.mono C (subset_refl _) le_rfl (min_le_right _ _))
+    (C.mono (subset_refl _) le_rfl (min_le_right _ _))
     (hball.trans hKV)
     hF ⟨hbt.le, le_rfl⟩ horder2
 

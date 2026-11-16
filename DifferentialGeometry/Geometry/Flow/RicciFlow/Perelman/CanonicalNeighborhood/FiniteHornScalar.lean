@@ -123,7 +123,7 @@ theorem RealizedFiniteHorn.scalar_tendsto {X : FlowSequence.{u}}
     exact hUK.trans hi.1
   · intro δ hδ
     filter_upwards [H.convergence K hK 2 δ hδ] with i hi
-    exact hi.2.map fun C => Geometry.Metric.Comparison.MetricComparisonOn.mono C hUK le_rfl le_rfl
+    exact hi.2.map fun C => C.mono hUK le_rfl le_rfl
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
