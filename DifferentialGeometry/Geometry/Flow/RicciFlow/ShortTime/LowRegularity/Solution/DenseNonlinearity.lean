@@ -89,6 +89,7 @@ def smoothCore (g₀ : SmoothRiemannianMetric I M) (R : ℝ) :
     (tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
       (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)) R
 
+omit [BoundarylessManifold I M] in
 theorem smoothCore_dense (g₀ : SmoothRiemannianMetric I M)
     {R : ℝ} (hR : 0 < R) : Dense (smoothCore (I := I) (M := M) g₀ R) := by
   exact dense_lowerCore

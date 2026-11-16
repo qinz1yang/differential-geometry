@@ -762,6 +762,7 @@ noncomputable def galerkinCoordFieldSymm
       (deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
         (galerkinCoordEmbed (I := I) (M := M) g₀ a S w))
 
+omit [BoundarylessManifold I M] in
 private lemma galerkinCoordFieldSymm_apply
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
@@ -3573,6 +3574,7 @@ private theorem metricPerturbationPathily_jointChartGramSmooth
   jointChartGramSmooth_of_spectralSmooth_timeSmooth (I := I) (M := M)
     g hT T_rep hδ_lt hδ φ hφ_smooth hcoeff hmodemass
 
+omit [BoundarylessManifold I M] in
 private theorem forcingSmoothTimeCoordsSymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ) (C₁ C₂ : ℝ≥0)
     (ha_super : 4 * Module.finrank ℝ E + 10 ≤ a)
@@ -3612,6 +3614,7 @@ private theorem forcingSmoothTimeCoordsSymm
   deTurckForcing_smoothTimeCoordinateFamilySymm (C₁ := C₁) (C₂ := C₂) (hMix := hMix) (I := I) (M := M) g₀ g_bg a ha_super hT hT1
     hTT₀ gforce hforce hgforce
 
+omit [BoundarylessManifold I M] in
 private theorem forcingSmoothCoordsRealizeSymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ) (C₁ C₂ : ℝ≥0)
     (ha_super : 4 * Module.finrank ℝ E + 10 ≤ a)
@@ -3686,6 +3689,7 @@ private theorem forcingSmoothCoordsRealizeSymm
     (measurableSet_Icc (a := (0 : ℝ)) (b := d₂))] with s hs
   rw [Set.IccExtend_of_mem hd₂_pos.le _ hs, hF_coeff s hs i]
 
+omit [BoundarylessManifold I M] in
 private theorem realizedSolution_solutionField_smallnessHorizon_Ha2Symm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ) (C₁ C₂ : ℝ≥0)
     (ha_super : 4 * Module.finrank ℝ E + 10 ≤ a)

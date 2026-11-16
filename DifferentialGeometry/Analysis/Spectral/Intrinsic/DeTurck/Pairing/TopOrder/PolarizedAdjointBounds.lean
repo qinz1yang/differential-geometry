@@ -101,7 +101,7 @@ private lemma edgeRaise_zero_mul (g gm : SmoothRiemannianMetric I M)
         (P.toSection x)) := mul_le_mul_of_nonneg_left hS0' (sq_nonneg _)
     _ = _ := by simp only [F]; ring
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma edgeRaise_one_mul (g : SmoothRiemannianMetric I M) :
     ∃ D : Real, 0 ≤ D ∧
       ∀ (gm : SmoothRiemannianMetric I M)
@@ -449,7 +449,7 @@ theorem topOrderBilinearPairingAdjoint_norm_bound (g : SmoothRiemannianMetric I 
   obtain ⟨C, hC, hbound⟩ := topOrderBilinearPairingCoefficient_uniform_norm_bound (I := I) (M := M)
   exact ⟨C, hC, hbound g⟩
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem topOrderBilinearPairingAdjoint_covariantDerivative_bound (g : SmoothRiemannianMetric I M) :
     ∃ C : Real, 0 ≤ C ∧
       ∀ (gm : SmoothRiemannianMetric I M)

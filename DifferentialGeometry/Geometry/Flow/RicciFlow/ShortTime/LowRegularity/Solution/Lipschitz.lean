@@ -247,7 +247,7 @@ theorem ricciDeTurckLowOrderDifference_toModel
   unfold ricciDeTurckLowOrderDifference
   exact pathIntegralCoeffField_toModel (I := I) (M := M) g 2 2 _ _ _ _ _ x
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem selfLow_parts
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     (hT : ∀ (x : M) (u v : TangentSpace I x),
@@ -5020,6 +5020,7 @@ private theorem amix_factorization_lip
       (2 * (K + L)) * (x ^ 4 * (d ^ 2 + n ^ 2)) := by
   ring
 
+omit [BoundarylessManifold I M] in
 private theorem trace_pair_h2_to_sum_lip
     (g : SmoothRiemannianMetric I M) (p : ℕ)
     (P Q : SmoothCcTensor g 0 2)
@@ -5061,6 +5062,7 @@ private theorem trace_pair_h2_to_sum_lip
   exact mul_le_mul_of_nonneg_left
     (le_add_of_nonneg_left (sq_nonneg D2)) (sq_nonneg Cp)
 
+omit [BoundarylessManifold I M] in
 private theorem trace_pair_h2_bdd_lip
     (g : SmoothRiemannianMetric I M) (p : ℕ)
     (P Q : SmoothCcTensor g 0 2)
@@ -8727,7 +8729,7 @@ private theorem good_pair_h1
       simp only [B, hZ]
       ring
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem ricciDeTurckLowOrder_pathIntegrand_sub_eq_sum_parts
     (g : SmoothRiemannianMetric I M) (T U : SmoothCcTensor g 0 2)
     (hT : ∀ (x : M) (u v : TangentSpace I x),

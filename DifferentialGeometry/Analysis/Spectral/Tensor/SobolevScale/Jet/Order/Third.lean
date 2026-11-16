@@ -70,6 +70,7 @@ private theorem norm_iterCovGrad_comp_three
       ‖iteratedCovGrad (I := I) g 0 2 3 S‖ := by
   rfl
 
+omit [BoundarylessManifold I M] in
 theorem hs_three_le_jet
     (g : SmoothRiemannianMetric I M) {K : ℝ}
     (hact : IsCurvAction0 (I := I) (M := M) g 2 K)

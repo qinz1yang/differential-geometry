@@ -56,7 +56,7 @@ private theorem lieCorrectionZeroPureDT_eq_pureTrace
     cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 2 =
       pureTrace (I := I) (M := M) g₀ g₁ 2 := rfl
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem conn_norm_eq
     (g₀ g₁ : SmoothRiemannianMetric I M) (i : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 1 2 i
@@ -73,6 +73,7 @@ private theorem conn_norm_eq
     (Filter.Eventually.of_forall fun x =>
       (metricLoweredConnectionDifferenceCoefficient_fiber_norm_sq_eq (I := I) (M := M) g₀ g₁ i x).symm)
 
+omit [I.Boundaryless] in
 private theorem core_h2
     (hDim : Module.finrank ℝ E = 3)
     (g₀ g₁ : SmoothRiemannianMetric I M) (A : ℝ)

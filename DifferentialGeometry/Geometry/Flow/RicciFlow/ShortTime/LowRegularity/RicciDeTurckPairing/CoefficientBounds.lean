@@ -2849,7 +2849,7 @@ theorem affineLowOrderFirstDerivativeCoefficientPath_jointlySmooth
         (metricPerturbationPath (I := I) g T 0 hδ hδZ t) T)
   exact jointlySmoothCcTensorFamily_add (I := I) (M := M) g hL hQP
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem lowerScalePathIntegrand_apply_decomposition
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     (hT : ∀ (x : M) (u v : TangentSpace I x),
@@ -2906,7 +2906,7 @@ theorem lowerScalePathIntegrand_apply_decomposition
     operatorFieldApplication_add_left, operatorFieldApplication_smul_left, smul_smul]
   abel
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem lowerScalePathIntegrand_apply_affine_decomposition
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     (hT : ∀ (x : M) (u v : TangentSpace I x),
@@ -3475,6 +3475,7 @@ theorem covariantJetNormSq_slotInsertEndoCc_le
             (slotInsertEndoCc (I := I) (M := M) g 0 Λ)‖ ^ 2 := by
       rw [Finset.mul_sum]
 
+omit [I.Boundaryless] in
 theorem covariantJetNormSq_slotInsertEndoCc_symmRaiseEndo_le
     (g : SmoothRiemannianMetric I M) (s m : ℕ)
     (D : SmoothCcTensor g 0 2)
@@ -4063,7 +4064,7 @@ theorem exists_ricciConnectionDifferenceDerivativeCoefficient_covariantJetNormSq
       simpa only [mul_pow] using
         congrArg (fun x : ℝ => x * (1 + A) ^ 2) hBR.symm
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem covariantJetNormSq_cometricRaiseSlot0Field
     (g : SmoothRiemannianMetric I M) (s m : ℕ)
     (W : SmoothCcTensor g 0 (s + 2)) :
@@ -4704,6 +4705,7 @@ theorem metricComparisonSlotInsertion_eq
       _ = _ := add_comm _ _
   rw [hfull, slotInsertEndoCc_add]
 
+omit [I.Boundaryless] in
 theorem exists_metricComparisonSlotInsertion_covariantJetNormSq_two_bound
     (g : SmoothRiemannianMetric I M) :
     ∃ B : ℝ → ℝ, (∀ R : ℝ, 0 ≤ R → 0 ≤ B R) ∧

@@ -1479,6 +1479,7 @@ theorem riemannianFiberNormSq_secondMetricPairTraceOperator_leibnizDiagonal_ricc
             ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) P).toSection x) := by
         rw [pow_two ((1 / (1 - δ₀)) ^ 2), mul_assoc]
 
+omit [I.Boundaryless] in
 theorem decompositionKernelContractionMonomialField_leibniz_remainder_norm_sq_le
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧

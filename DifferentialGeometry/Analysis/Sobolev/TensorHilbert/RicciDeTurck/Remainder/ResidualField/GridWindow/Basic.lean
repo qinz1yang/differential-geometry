@@ -80,6 +80,7 @@ private lemma riemannianFiberNormSq_smul_value (g : SmoothRiemannianMetric I M) 
 
 end NormedScalarHelpers
 
+omit [I.Boundaryless] in
 theorem riemannianFiberNormSq_iteratedCovGrad_ricciOrderZeroBackgroundRCommCoeffDiff_gridWindow_le
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -534,6 +535,7 @@ theorem ricciCovariantTermSharpGradKoszulResidualField_metric_difference_jet_nor
               CX w * Combinatorics.windowPairCellCount (u + 1) (w + 3))) *
           Combinatorics.boundedFactorGridWindow b (i + 1) (i + 3) := by ring
 
+omit [I.Boundaryless] in
 theorem
     ricciContractionRemainderField_metric_difference_jet_norm_sq_le_gridWindow
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -1809,6 +1811,7 @@ theorem decompositionKernelContractionMonomialField_eq_movingMetricPairTraceOper
       simp only [Equiv.Perm.mul_apply, Equiv.swap_apply_def] <;> rfl
   exact hcons (σ j)
 
+omit [I.Boundaryless] in
 private theorem exists_riemannianFiberNormSq_iteratedCovGrad_decompositionKernelContractionMonomialField_window
     (g₀ : SmoothRiemannianMetric I M) (σ : Equiv.Perm (Fin 4)) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -1989,6 +1992,7 @@ private lemma quarter_four_term_bound
     (1 / 4 : ℝ) * z ≤ (2 * c1 + 2 * c2 + c3 + c4) * w := by
   nlinarith
 
+omit [I.Boundaryless] in
 private theorem exists_riemannianFiberNormSq_iteratedCovGrad_decompositionKernelContractionField_window
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -2083,6 +2087,7 @@ private theorem exists_riemannianFiberNormSq_iteratedCovGrad_decompositionKernel
     Combinatorics.boundedFactorGridWindow_nonneg b hb_nn _ _
   exact quarter_four_term_bound h1 h2 h3 h4 hs1 hs2 hs3 hgrid_nn (hC4_nn i)
 
+omit [I.Boundaryless] in
 theorem decompositionKernelContractionField_input_symm_jet_norm_sq_le_gridWindow
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧

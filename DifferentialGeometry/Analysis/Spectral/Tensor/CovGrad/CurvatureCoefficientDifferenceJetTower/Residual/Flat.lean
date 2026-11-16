@@ -53,6 +53,7 @@ open CurvatureCoefficientDifferenceJetTower
 
 section TopOrderSeparatedResidualIntegrator
 
+omit [BoundarylessManifold I M] in
 theorem boundedFactorGrid_cappedTopLayer_integral_flat
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R) :

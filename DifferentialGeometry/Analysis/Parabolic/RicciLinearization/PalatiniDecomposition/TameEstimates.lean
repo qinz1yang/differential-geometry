@@ -1121,16 +1121,10 @@ theorem exists_deTurckLieEndoTerm_backgroundDifference_perOrder_l2_tameEnvelope
   intro g₁ P δ hδ_le hδ htie hPball i
   have hwin_nn : (0 : ℝ) ≤ 1 + ∑ j ∈ Finset.range (i + 2),
       ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 := by positivity
-  have hsubj : deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g_bg -
-      deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g₀ =
-      deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g_bg -
-        deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g₀ := by
-    rw [endomorphismTermField_eq_deTurckLieCovariantDerivativeInsertionCoeffField, endomorphismTermField_eq_deTurckLieCovariantDerivativeInsertionCoeffField]
   by_cases hM : Nonempty M
   · obtain ⟨x₀⟩ := hM
     have hδ0 : 0 ≤ δ := metricCauchySchwarzBound_nonneg (I := I) (M := M) g₀ x₀ P hδ
     have hδ_le' : δ ≤ δ₁ := le_trans hδ_le (le_max_left _ _)
-    rw [hsubj]
     exact hKg P hPball i (C i) (hC_nn i)
       (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g_bg -
         deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g₀)
@@ -1271,12 +1265,10 @@ theorem exists_deTurckLieEndoTerm_backgroundDifference_order0_bounds
     have h1 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
         ((deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg).toSection x) ≤ Λbg := by
-      rw [endomorphismTermField_eq_deTurckLieCovariantDerivativeInsertionCoeffField]
       exact hsup_bg T 0 hδ_le hδ hδ_le hδZ hball hZball s hs x
     have h2 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
         ((deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀).toSection x) ≤ Λz := by
-      rw [endomorphismTermField_eq_deTurckLieCovariantDerivativeInsertionCoeffField]
       exact hsup_z T 0 hδ_le hδ hδ_le hδZ hball hZball s hs x
     rw [Real.sq_sqrt hS_nn, SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub,
       Pi.sub_apply]

@@ -2434,7 +2434,7 @@ noncomputable def metricConnectionDifferenceLoweringCoefficient
     (Geometry.Connection.koszulOp (I := I) (M := M) g)
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem metricConnectionDifferenceLoweringCoefficient_apply
     (g gm : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     (hT : ∀ (x : M) (u v : TangentSpace I x),
@@ -2547,7 +2547,7 @@ noncomputable def lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient
             (metricConnectionDifferenceLoweringCoefficient (I := I) (M := M) g)))))
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_apply
     (g gm gB : SmoothRiemannianMetric I M) (P W : SmoothCcTensor g 0 2)
     (σlast : Equiv.Perm (Fin 4))
@@ -2602,7 +2602,7 @@ noncomputable def lieCorrectionZeroMixedConnectionDerivativeCoefficient
         (Analysis.Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne))
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem lieCorrectionZeroMixedConnectionDerivativeCoefficient_apply
     (g gm gB : SmoothRiemannianMetric I M) (P W : SmoothCcTensor g 0 2)
     (hP : ∀ (x : M) (u v : TangentSpace I x),

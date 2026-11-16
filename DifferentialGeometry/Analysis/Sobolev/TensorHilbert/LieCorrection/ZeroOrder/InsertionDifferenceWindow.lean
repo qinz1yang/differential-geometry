@@ -51,6 +51,7 @@ private def insAlphaDiff
   deTurckVectorFieldCovariantDerivativeLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g₀ -
     deTurckVectorFieldCovariantDerivativeLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg
 
+omit [I.Boundaryless] in
 private theorem omegaDiffAntidiagonalTupleGridWindow
     (g₀ g_bg : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -101,6 +102,7 @@ private theorem omegaDiffAntidiagonalTupleGridWindow
     ← operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g₀ 3 1]
   simpa only [Wfix, Nat.add_zero] using hfold
 
+omit [I.Boundaryless] in
 private theorem alphaDiffAntidiagonalTupleGridWindow
     (g₀ g_bg : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -160,6 +162,7 @@ private theorem alphaDiffAntidiagonalTupleGridWindow
   rw [hform]
   exact hfold
 
+omit [I.Boundaryless] in
 theorem lieCorrectionZeroInsDiffAntidiagonalTupleGridWindow
     (g₀ g_bg : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :

@@ -291,6 +291,7 @@ private theorem curvatureDecomposition_fourfold_bound
           (mul_le_mul_of_nonneg_left h0 hf)) hf)) hf)) hf)
   simpa only [mul_assoc] using htower
 
+omit [I.Boundaryless] in
 private theorem curvatureDecompositionMonomialCoeffField_pointwise_gridWindow
     (g₀ : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (σ : Equiv.Perm (Fin 4)) :
@@ -530,6 +531,7 @@ private theorem curvatureDecompositionMonomialCoeffField_pointwise_gridWindow
     (operatorFieldApplicationGdiag_nonneg (E := E) i)) ?_
   rw [← Finset.sum_mul, ← mul_assoc]
 
+omit [BoundarylessManifold I M] in
 private theorem iteratedCovGrad_normSq_tameEnvelope_of_gridWindow_rank42
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R) :

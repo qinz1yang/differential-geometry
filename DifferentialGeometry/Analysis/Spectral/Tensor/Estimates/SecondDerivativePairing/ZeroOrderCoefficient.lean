@@ -32,6 +32,7 @@ variable
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
+omit [BoundarylessManifold I M] in
 theorem operator_field_application_second_covariant_derivative_pairing_h2_bound
     (g : SmoothRiemannianMetric I M) {K B : ℝ}
     (hact : IsCurvAction0 (I := I) (M := M) g 2 K)
@@ -96,6 +97,7 @@ theorem operator_field_application_second_covariant_derivative_pairing_h2_bound
       exact mul_le_mul_of_nonneg_left hA hH2
     _ = B * h2CovsumC K * H2 ^ 2 := by ring
 
+omit [BoundarylessManifold I M] in
 theorem operator_field_application_second_covariant_derivative_pairing_h4_bound
     (g : SmoothRiemannianMetric I M) {K B : ℝ}
     (hact : IsCurvAction0 (I := I) (M := M) g 2 K)

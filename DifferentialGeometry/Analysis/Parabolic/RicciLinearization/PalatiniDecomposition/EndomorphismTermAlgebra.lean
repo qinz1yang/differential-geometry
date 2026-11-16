@@ -44,27 +44,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 
-omit [I.Boundaryless] in
-omit [SigmaCompactSpace M] in
-theorem covariantDerivativeTermField_eq_deTurckLieConnectionDifferenceDerivativeCoeffField
-    (g₀ g₁ g_bg : SmoothRiemannianMetric I M) :
-    deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀ g₁ g_bg =
-      deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀ g₁ g_bg := by
-  apply SmoothCcTensor.ext
-  refine ContMDiffSection.ext (fun x => ?_)
-  rfl
-
-omit [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
-theorem endomorphismTermField_eq_deTurckLieCovariantDerivativeInsertionCoeffField
-    (g₀ g₁ g_bg : SmoothRiemannianMetric I M) :
-    deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g_bg =
-      deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g_bg := by
-  apply SmoothCcTensor.ext
-  refine ContMDiffSection.ext (fun x => ?_)
-  rfl
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 theorem covariantJetJointSmoothness_sub_local (g₀ : SmoothRiemannianMetric I M) {r : ℕ}

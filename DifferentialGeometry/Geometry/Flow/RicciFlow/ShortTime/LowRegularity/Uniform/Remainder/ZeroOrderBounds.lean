@@ -183,6 +183,7 @@ theorem deTurckRemainderOnLowerState_zero_eq_deTurckRHS (g₀ g_bg : SmoothRiema
           (deTurckRHSSection (I := I) g_bg g₀) :=
         deTurckSmoothN_zero (I := I) (M := M) g₀ g_bg 1 hδ hb0
 
+omit [BoundarylessManifold I M] in
 private theorem hsOne_sq (g₀ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) :
     ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((1 : ℕ) : ℝ) S‖ ^ 2 =
@@ -291,6 +292,7 @@ theorem nZeroC_nonneg {Ksup : ℝ} (hKsup : 0 ≤ Ksup) (Λ volBase : ℝ) (n : 
   unfold zeroStateRemainderBound
   positivity
 
+omit [BoundarylessManifold I M] in
 theorem staticN_h1_le (gBase g₀ : SmoothRiemannianMetric I M)
     {Λ Ksup : ℝ} (hKsup : 0 ≤ Ksup)
     (hEq : MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ)

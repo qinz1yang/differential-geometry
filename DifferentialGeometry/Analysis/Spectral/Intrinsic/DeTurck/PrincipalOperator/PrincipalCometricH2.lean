@@ -62,6 +62,7 @@ theorem principalCometricOperatorH2_norm_bound
     A hA (by simpa only [A, N] using hjet)
   simpa only [principalCometricOperatorH2, A, N, mul_assoc] using hbound
 
+omit [BoundarylessManifold I M] in
 theorem principalCometricOperatorH2_apply_smoothCore
     (hDim : Module.finrank ℝ E = 3)
     (g₀ g₁ : SmoothRiemannianMetric I M)

@@ -1010,6 +1010,7 @@ private theorem deTurckLieBackgroundDifferenceLoweredCoefficient_secondOrder_bou
         dsimp only [C0, C1, L]
         ring
 
+omit [I.Boundaryless] in
 private theorem reindexedThirdSlot_secondOrder_bound
     (g : SmoothRiemannianMetric I M) :
     ∃ B : ℝ → ℝ,

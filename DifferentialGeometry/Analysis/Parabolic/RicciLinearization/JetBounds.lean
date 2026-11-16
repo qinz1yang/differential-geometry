@@ -2290,7 +2290,6 @@ theorem deTurckLieLowerOrderTail_split
           deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g₀) +
         (lieCorrectionZeroField (I := I) (M := M) g₀ g₁ g_bg +
           deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g₀) := by
-  rw [endomorphismTermField_eq_deTurckLieCovariantDerivativeInsertionCoeffField (I := I) (M := M) g₀ g₁ g₀]
   abel
 
 omit [NeZero (Module.finrank ℝ E)] in

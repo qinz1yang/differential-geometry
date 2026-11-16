@@ -208,6 +208,7 @@ lemma deTurckLieConnectionDifferenceDerivativeQuad_tower_of_factors (g₀ ga gb 
           antidiagonalTupleGridPartialSum b (j + 3) := by
         rw [← Finset.sum_mul, ← mul_assoc]
 
+omit [I.Boundaryless] in
 private theorem exists_riemannianFiberNormSq_deTurckLieConnectionDifferenceDerivativeKernelRaised_tgrid (g₀ g_bg : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -374,6 +375,7 @@ private theorem exists_riemannianFiberNormSq_deTurckLieConnectionDifferenceDeriv
   have h6 := le_trans t6 (hcombine h5 hP3_le)
   exact le_trans t7 (hcombine h6 hP4_le)
 
+omit [I.Boundaryless] in
 theorem exists_riemannianFiberNormSq_deTurckLieConnectionDifferenceDerivativeLowered_tgrid (g₀ g_bg : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -449,6 +451,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_slotInsert3_deTurckLieConnectionDiff
   rw [riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection (I := I) (M := M) g₀
     (Equiv.swap (0 : Fin 2) 1) (ccTensor02Symm (I := I) (M := M) g₀ T) j x]
 
+omit [I.Boundaryless] in
 theorem exists_riemannianFiberNormSq_deTurckLieConnectionDifferenceDerivativeSym_tgrid (g₀ g_bg : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧

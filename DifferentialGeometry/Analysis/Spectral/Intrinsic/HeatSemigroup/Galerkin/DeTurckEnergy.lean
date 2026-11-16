@@ -47,6 +47,7 @@ def deTurckGalerkinForcing (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
   else 0
 
 open scoped Classical in
+omit [BoundarylessManifold I M] in
 @[simp] lemma deTurckGalerkinForcing_apply (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (U : ℕ → ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) (N : ℕ) (t : ℝ)
     (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
@@ -68,6 +69,7 @@ def deTurckGalerkinForcingSymm (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ
   else 0
 
 open scoped Classical in
+omit [BoundarylessManifold I M] in
 @[simp] lemma deTurckGalerkinForcingSymm_apply (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (U : ℕ → ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) (N : ℕ) (t : ℝ)
     (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
@@ -185,6 +187,7 @@ noncomputable def galerkinCoordField
       (deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
         (galerkinCoordEmbed (I := I) (M := M) g₀ a S w))
 
+omit [BoundarylessManifold I M] in
 @[simp] lemma galerkinCoordField_apply
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (S : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
@@ -500,6 +503,7 @@ private noncomputable def galerkinCoordFieldSymm
       (deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
         (galerkinCoordEmbed (I := I) (M := M) g₀ a S w))
 
+omit [BoundarylessManifold I M] in
 private lemma galerkinCoordFieldSymm_apply
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (S : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))

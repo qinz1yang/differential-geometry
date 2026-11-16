@@ -542,6 +542,7 @@ theorem galerkinLim_jet_mass
   intro i t ht
   simpa only [jet] using hB_le i t ht
 
+omit [BoundarylessManifold I M] in
 theorem galerkinLim_mass0
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {S : SolutionOn (I := I) (M := M) D}
@@ -593,6 +594,7 @@ theorem galerkinLim_mass0
   exact mass_le_of_compact (I := I) (M := M) q hneg isCompact_Icc
     W hW.continuousOn (fun i t => ulim t i) hcoeff
 
+omit [BoundarylessManifold I M] in
 theorem galerkinLim_slice_cc
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {S : SolutionOn (I := I) (M := M) D}
@@ -696,6 +698,7 @@ theorem galerkinLim_slice_cc
         simpa only [hc] using scalarSpec_cc (I := I) (M := M)
           (S.family.metric (T : Real)) U
 
+omit [BoundarylessManifold I M] in
 theorem galerkinLim_initial
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {S : SolutionOn (I := I) (M := M) D}
@@ -732,6 +735,7 @@ theorem galerkinLim_initial
     _ = TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) u0.toSection :=
       scalarSpec_cc (I := I) (M := M) (S.family.metric (T : Real)) u0
 
+omit [BoundarylessManifold I M] in
 theorem galerkinLim_d_zero
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {S : SolutionOn (I := I) (M := M) D}
@@ -847,6 +851,7 @@ theorem galerkinLim_d_zero
     (tendsto_zero_iff_abs_tendsto_zero _).2 habs
   simpa only [f, q, f0, sub_add_cancel, zero_add] using hzero.add_const f0
 
+omit [BoundarylessManifold I M] in
 theorem galerkinLim_d_joint
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {S : SolutionOn (I := I) (M := M) D}
@@ -1025,6 +1030,7 @@ theorem galerkinLim_d_joint
   change Tendsto _ (𝓝[_] ((0 : Real), a)) (𝓝 _)
   simpa only [q, e, Xf, f, f0, base, K, hfzero] using hmain
 
+omit [BoundarylessManifold I M] in
 theorem galerkinLim_grad_zero
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {S : SolutionOn (I := I) (M := M) D}

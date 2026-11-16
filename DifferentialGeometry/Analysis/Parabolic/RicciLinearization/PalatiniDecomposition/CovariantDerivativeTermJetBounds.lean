@@ -308,6 +308,7 @@ private theorem riemannCurvatureCoefficientFieldGridWindow (g₀ : SmoothRiemann
   have h2 := hpart (riemannLoweredContractionB (I := I) (M := M) g₀) cW2 hcW2_nn hcW2
   nlinarith [h1, h2, hW_nn]
 
+omit [I.Boundaryless] in
 private theorem lrOmegaHat_gridWindow (g₀ : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ l, 0 ≤ C l) ∧
@@ -453,6 +454,7 @@ private theorem lrOmegaHat_gridWindow (g₀ : SmoothRiemannianMetric I M)
     (operatorFieldApplicationGdiag_nonneg (E := E) l)) ?_
   rw [← Finset.sum_mul, ← mul_assoc]
 
+omit [I.Boundaryless] in
 private theorem connectionDifferenceQuadraticCurvatureTermGridWindow (g₀ : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ w, 0 ≤ C w) ∧
@@ -717,6 +719,7 @@ private theorem connectionDifferenceQuadraticCurvatureTermGridWindow (g₀ : Smo
   refine le_trans h6 (le_of_eq ?_)
   ring
 
+omit [I.Boundaryless] in
 private theorem riemannCurvatureRemainderGridWindow (g₀ : SmoothRiemannianMetric I M) (Λ0 : ℝ)
     (hΛ0 : 0 ≤ Λ0)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :

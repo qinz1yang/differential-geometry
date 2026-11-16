@@ -82,6 +82,7 @@ theorem constantHeatResponseField_inclusion
     timeH1.compLpL_toFunL2_mk_const, map_zero, tensorHsInclusion_ccTensorToHs]
   rfl
 
+omit [BoundarylessManifold I M] in
 theorem constantHeatResponseField_laplacian
     (g : SmoothRiemannianMetric I M) (m T c : ℝ) :
     timeScaleLaplacian m (constantHeatResponseField g m T c) = 0 := by
@@ -90,6 +91,7 @@ theorem constantHeatResponseField_laplacian
     tensorScaleLaplacian_ccTensorToHs_scalarCc_const, TimeSobolev.const_zero]
   exact map_zero (timeH1.toTimeL2 (TensorHs g 0 0 m) T)
 
+omit [BoundarylessManifold I M] in
 theorem constantHeatResponse_equation
     (g : SmoothRiemannianMetric I M) (m T c : ℝ) :
     timeH1.timeDeriv _ T (constantHeatResponse g m T c) =

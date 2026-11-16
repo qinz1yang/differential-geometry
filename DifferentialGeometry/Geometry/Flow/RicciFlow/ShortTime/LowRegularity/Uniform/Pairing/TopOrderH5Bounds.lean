@@ -45,6 +45,7 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
+omit [BoundarylessManifold I M] in
 theorem oneMinusConnLapSmooth_pair_h5_h3
     (g : SmoothRiemannianMetric I M)
     (T Y : SmoothCcTensor g 0 2) :
@@ -555,6 +556,7 @@ theorem ricciDeTurck_low_order_path_action_h3_bound
       dsimp only [D]
       ring
 
+omit [BoundarylessManifold I M] in
 theorem fifth_order_energy_pairing_bound_of_h3_action_bound
     (g : SmoothRiemannianMetric I M)
     (T Y : SmoothCcTensor g 0 2) {eta D : ℝ}

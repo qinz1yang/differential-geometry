@@ -270,6 +270,7 @@ lemma iteratedCovGrad_positive_cometricDoubleTraceField_eq_zero (g₀ : SmoothRi
   | succ m' ih =>
       rw [iteratedCovGrad_succ, ih, covGrad_zero]
 
+omit [I.Boundaryless] in
 private theorem exists_riemannianFiberNormSq_pureDT_tgrid (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ j, 0 ≤ C j) ∧
@@ -405,6 +406,7 @@ private theorem exists_riemannianFiberNormSq_pureDT_tgrid (g₀ : SmoothRiemanni
   rw [← mul_assoc, ← mul_assoc]
   rw [mul_assoc (diagonalGridGrowthFactor (E := E) j) (c0 0)]
 
+omit [I.Boundaryless] in
 theorem deTurckLieConnectionDifferenceDerivativePairTraceOperator_covariant_antidiagonal_sum_bound (g₀ : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ j, 0 ≤ C j) ∧

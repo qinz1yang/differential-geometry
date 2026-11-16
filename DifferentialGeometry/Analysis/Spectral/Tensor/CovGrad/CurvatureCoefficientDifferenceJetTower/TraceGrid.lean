@@ -53,6 +53,7 @@ open CurvatureCoefficientDifferenceJetTower
 
 namespace CurvatureCoefficientDifferenceJetTower
 
+omit [I.Boundaryless] in
 theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ CΔ : ℕ → ℝ, (∀ j, 0 ≤ CΔ j) ∧
@@ -597,6 +598,7 @@ private lemma tracegrid_add_tail
       (mul_le_mul_of_nonneg_left hb (by norm_num)))
   exact mul_le_mul_of_nonneg_left hsum (sq_nonneg 2)
 
+omit [I.Boundaryless] in
 theorem riemannianFiberNormSq_iteratedCovGrad_riemannCoeff_metricFactorTelescope_traceConversion_le
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -1014,6 +1016,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannCoeff_metricFactorTelescope
           ring
         rw [hEq]
 
+omit [I.Boundaryless] in
 theorem riemannianFiberNormSq_iteratedCovGrad_riemannMixedCoeff_backgroundDifference_diagonalProductGrid_le
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧

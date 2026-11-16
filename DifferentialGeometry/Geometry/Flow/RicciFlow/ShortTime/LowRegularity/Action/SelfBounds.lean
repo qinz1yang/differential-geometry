@@ -94,6 +94,7 @@ private lemma sieSplit (g₀ g₁ : SmoothRiemannianMetric I M) (s : ℕ) :
   rw [hsub, slotInsertEndoCc_sub]
   abel
 
+omit [I.Boundaryless] in
 private theorem endoAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (s : ℕ) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -207,6 +208,7 @@ private lemma connectionDifferenceLowOrderOperator_eq_comparison
   rw [DifferentialGeometry.Geometry.Comparison.connectionDifferenceLowOrderOperator]
   rw [connectionDifferenceLowOrderOperator_eq_permCoeff_comp_slotInsertEndoCc]
 
+omit [I.Boundaryless] in
 private theorem clAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -228,6 +230,7 @@ private theorem clAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M
   rw [connectionDifferenceLowOrderOperator_eq_comparison (I := I) (M := M) g₀ g₁]
   exact hC g₁ P htie hδ0 hδ_le hδ i x
 
+omit [I.Boundaryless] in
 theorem exists_ricciCovariantDerivativeConnectionDifferenceLowOrder_capWindow (g₀ : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) {Λ : ℝ} (hΛ1 : 1 ≤ Λ) :
     ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧
@@ -333,6 +336,7 @@ theorem exists_ricciCovariantDerivativeConnectionDifferenceLowOrder_capWindow (g
     exact capApp (I := I) (M := M) g₀ P _ _ hKRK_nn hKE1_nn hRK hE1
   exact capSub (I := I) (M := M) g₀ P (hMono Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation) (hMono DifferentialGeometry.RicciFlow.IntrinsicSpectral.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap)
 
+omit [I.Boundaryless] in
 private theorem ptAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (s : ℕ) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -448,6 +452,7 @@ private theorem ptAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M
     le_mul_of_one_le_right (hSΦ_nn i) hone
   exact (lieCovJet_two_term_window_bound hB (hA.trans hAw)).trans (le_of_eq (by ring))
 
+omit [I.Boundaryless] in
 private theorem pairCap (g₀ : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) {Λ : ℝ} (hΛ1 : 1 ≤ Λ) :
     ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧
@@ -677,6 +682,7 @@ private theorem revEndoAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetri
   refine le_trans h1 (le_trans ?_ hstep)
   exact mul_le_mul_of_nonneg_left h2 (pow_nonneg hfr_nn s)
 
+omit [I.Boundaryless] in
 private theorem omegaCap (g₀ : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) {Λ : ℝ} (hΛ1 : 1 ≤ Λ) :
     ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧
@@ -717,6 +723,7 @@ private theorem omegaCap (g₀ : SmoothRiemannianMetric I M)
     (capApp (I := I) (M := M) g₀ P _ _ hKE_nn hKC_nn hEndo
       (capDdc0 (I := I) (M := M) g₀ P (finRotate 3) hCL))
 
+omit [I.Boundaryless] in
 private theorem lrQuadCap (g₀ : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) {Λ : ℝ} (hΛ1 : 1 ≤ Λ) :
     ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧
@@ -865,6 +872,7 @@ theorem lieCovCap (g₀ : SmoothRiemannianMetric I M)
   exact capSmul (I := I) (M := M) g₀ P (-1 : ℝ)
     (capApp (I := I) (M := M) g₀ P _ _ hKP_nn hKE_nn hPw hExt)
 
+omit [I.Boundaryless] in
 theorem pairMark (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -1284,7 +1292,7 @@ private lemma iteratedCovGradSm (g₀ : SmoothRiemannianMetric I M) (r c j : ℕ
   | succ j ih => rw [iteratedCovGrad_succ, iteratedCovGrad_succ, ih, covGrad_smul]
 
 open DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem clExact (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -1306,7 +1314,7 @@ private theorem clExact (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ�
   rw [connectionDifferenceLowOrderOperator_eq_comparison (I := I) (M := M) g₀ g₁]
   exact hC g₁ P htie hδ_le hδ0 hδ i x
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem clCovMk (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -1327,6 +1335,7 @@ private theorem clCovMk (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ�
     (DifferentialGeometry.RicciFlow.IntrinsicSpectral.RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator (I := I) (M := M) g₀ g₁) x]
   exact hC g₁ P htie hδ_le hδ0 hδ i x
 
+omit [I.Boundaryless] in
 theorem exists_ricciCovariantDerivativeConnectionDifferenceLowOrder_markWindow (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)

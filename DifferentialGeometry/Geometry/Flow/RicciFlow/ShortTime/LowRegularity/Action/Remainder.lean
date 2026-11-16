@@ -614,6 +614,7 @@ private theorem ricciConnectionDifferenceDerivativeTransposedCoefficient_fiberNo
   have hB := daMono_cap (I := I) (M := M) g T hT
     hδ_lt hδ hTδ hδZ s hs ricciConnectionDifferenceDerivativeFirstPairSwap x
   nlinarith only [hA, hB]
+omit [I.Boundaryless] in
 private theorem fullSlot_cap
     (g : SmoothRiemannianMetric I M) :
     ∃ K : ℝ, 0 ≤ K ∧
@@ -694,6 +695,7 @@ private theorem fullSlot_cap
   have hbase := hK0b x
   dsimp only [K]
   nlinarith only [hdiff, hbase]
+omit [I.Boundaryless] in
 private theorem dagTop_cap
     (g : SmoothRiemannianMetric I M) :
     ∃ K : ℝ, 0 ≤ K ∧
@@ -1047,6 +1049,7 @@ def ricciConnectionDifferenceTopOrderCoefficient
     SmoothCcTensor g 4 2 :=
   ricciCovariantDerivativeConnectionDifferenceTopOrder (I := I) (M := M) g gm T
 
+omit [I.Boundaryless] in
 private theorem ricciTop_cap
     (g : SmoothRiemannianMetric I M) :
     ∃ K : ℝ, 0 ≤ K ∧
@@ -2335,8 +2338,9 @@ private theorem lieLow_decomp
 
 omit sigmaCompactSpace in
 omit [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] in
+omit [I.Boundaryless] in
 private theorem selfLow_decomp
-    [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
+    [BoundarylessManifold I M] [T2Space M]
     (g g_bg : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     {δ : ℝ}
     (hδ : gFibreOpBound (I := I) (M := M) g
@@ -2387,7 +2391,7 @@ private def oldRicci
 
 omit [SigmaCompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] in
 private theorem selfLow_eq
-    [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
+    [BoundarylessManifold I M] [T2Space M]
     (g g_bg : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     {δ : ℝ}
     (hδ : gFibreOpBound (I := I) (M := M) g
@@ -5000,7 +5004,7 @@ private theorem aa_h2_of
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [I.Boundaryless] sigmaCompactSpace in
 theorem norm_iteratedCovGrad_covGrad_sq_eq
-    [I.Boundaryless] [T2Space M] [sigmaCompactSpace : SigmaCompactSpace M]
+    [T2Space M] [sigmaCompactSpace : SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (r s i : ℕ)
     (S : SmoothCcTensor g r s) :
     ‖iteratedCovGrad (I := I) g r (s + 1) i
@@ -5016,7 +5020,7 @@ theorem norm_iteratedCovGrad_covGrad_sq_eq
     (I := I) (M := M) g r s i S x
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covariantJetNormSq_two_covGrad_le_three
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (S : SmoothCcTensor g r s) :
@@ -5033,7 +5037,7 @@ theorem covariantJetNormSq_two_covGrad_le_three
   nlinarith only [sq_nonneg ‖S‖]
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem jet3_le_grad2
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (S : SmoothCcTensor g r s) :
@@ -5996,7 +6000,7 @@ theorem exists_ricciConnectionDerivativeCoefficient_covariantJetNormSq_two_radiu
     hp_app_of (I := I) (M := M) g P C hC (happ _ _) hp hg
   simpa only [K, ricciConnectionDerivativeCoefficient, Nat.zero_add, H2Poly, pow_one] using hout.2
 
-omit [CompactSpace M] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [CompactSpace M] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem gradP_hp
     (g : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2) :
     H2Poly (I := I) (M := M) g P 1 1
@@ -12823,7 +12827,7 @@ theorem exists_lowerScaleFirstOrderAction_thirdToSecondOrder_bound
 
 omit [BoundarylessManifold I M] [T2Space M] sigmaCompactSpace in
 theorem exists_lowerScaleFirstOrderAction_secondToFirstOrder_bound
-    [BoundarylessManifold I M] [T2Space M] [sigmaCompactSpace : SigmaCompactSpace M]
+    [T2Space M] [sigmaCompactSpace : SigmaCompactSpace M]
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
     ∃ C : ℝ, 0 ≤ C ∧

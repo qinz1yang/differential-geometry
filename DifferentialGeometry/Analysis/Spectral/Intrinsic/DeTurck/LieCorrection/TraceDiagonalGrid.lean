@@ -37,6 +37,7 @@ variable
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
+omit [I.Boundaryless] in
 theorem lieCorrectionZeroTr_pointwise_antidiagonalGrid_le
     (p : ℕ) (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -207,6 +208,7 @@ theorem lieCorrectionZeroTr_pointwise_antidiagonalGrid_le
     _ ≤ 2 * (CQ i * G) + 2 * (S i * G) := add_le_add hQ' hfixed'
     _ = (2 * CQ i + 2 * S i) * G := by ring
 
+omit [I.Boundaryless] in
 theorem lieCorrectionZeroTr_two_pointwise_antidiagonalGrid_le
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧

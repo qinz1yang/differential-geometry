@@ -83,6 +83,7 @@ def staticForce (g₀ g_bg : SmoothRiemannianMetric I M) (σ : ℝ) :
   smoothCcToTensorHs (I := I) (M := M) g₀ σ
     (deTurckRHSSection (I := I) g_bg g₀)
 
+omit [BoundarylessManifold I M] in
 theorem staticForce_incl (g₀ g_bg : SmoothRiemannianMetric I M) {τ σ : ℝ}
     (hτσ : τ ≤ σ) :
     tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2) hτσ
@@ -107,6 +108,7 @@ theorem staticForcing_eq_zeroStateDeTurckRemainderH2 (g₀ g_bg : SmoothRiemanni
     (deTurckRem_zero (I := I) (M := M) g₀ g_bg _ _)) ?_
   exact TensorHs.ext (funext fun _ => rfl)
 
+omit [BoundarylessManifold I M] in
 theorem lowerScaleForce_eq_static (g : SmoothRiemannianMetric I M) :
     lowerScaleForce (I := I) (M := M) g =
       staticForce (I := I) (M := M) g g (1 : ℝ) := by
@@ -154,6 +156,7 @@ def liftForceLo (g₀ g_bg : SmoothRiemannianMetric I M) (T : ℝ) :
     timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (1 : ℝ)) T :=
   timeConstL2 T (staticForce (I := I) (M := M) g₀ g_bg (1 : ℝ))
 
+omit [BoundarylessManifold I M] in
 theorem timeConst_static_incl (g₀ g_bg : SmoothRiemannianMetric I M) {τ σ : ℝ}
     (hτσ : τ ≤ σ) (T : ℝ) :
     timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2) hτσ
@@ -161,6 +164,7 @@ theorem timeConst_static_incl (g₀ g_bg : SmoothRiemannianMetric I M) {τ σ : 
       timeConstL2 T (staticForce (I := I) (M := M) g₀ g_bg τ) := by
   rw [timeL2Inclusion_const, staticForce_incl]
 
+omit [BoundarylessManifold I M] in
 theorem lift_force_incl (g₀ g_bg : SmoothRiemannianMetric I M) (T : ℝ) :
     timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
         (by norm_num : (1 : ℝ) ≤ (2 : ℝ))
@@ -182,6 +186,7 @@ theorem norm_liftForceLo_le (g₀ g_bg : SmoothRiemannianMetric I M) (T : ℝ)
   (norm_timeConstL2_le T _).trans
     (mul_le_mul_of_nonneg_right hD (Real.sqrt_nonneg T))
 
+omit [BoundarylessManifold I M] in
 theorem liftForceLo_lowerScale (g : SmoothRiemannianMetric I M) (T : ℝ) :
     liftForceLo (I := I) (M := M) g g T =
       timeConstL2 T (lowerScaleForce (I := I) (M := M) g) := by

@@ -374,6 +374,7 @@ theorem deTurckRemainderOnSmoothCoreAt_one (g₀ g_bg : SmoothRiemannianMetric I
       deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ g_bg hδ hreal :=
   rfl
 
+omit [BoundarylessManifold I M] in
 theorem deTurckSmoothN_incl (g₀ g_bg : SmoothRiemannianMetric I M)
     {a b : ℕ} (hab : (a : ℝ) ≤ (b : ℝ)) (S : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)

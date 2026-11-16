@@ -1719,6 +1719,7 @@ lemma metricPerturbationLoweringCoefficient_antidiagonalTupleGridWindow_bound (g
     _ = (∑ i' ∈ Finset.range (l + 1), SΦ i') *
           (fr ^ 3 * (((l : ℝ) + 1) * (1 + Λ₀ ^ 2)) * antidiagonalTupleGridWindow) := by rw [Finset.sum_mul]
 
+omit [I.Boundaryless] in
 private lemma b4_app_antidiagonalTupleGridWindow (g₀ gb : SmoothRiemannianMetric I M) (σ : Equiv.Perm (Fin 5))
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) {Λ₀ : ℝ} :
     ∃ Kap : ℕ → ℝ, (∀ n, 0 ≤ Kap n) ∧
@@ -1831,6 +1832,7 @@ private lemma b4_app_antidiagonalTupleGridWindow (g₀ gb : SmoothRiemannianMetr
         rw [Finset.sum_mul]
         exact Finset.sum_congr rfl (fun i' _ => by rw [Finset.sum_mul])
 
+omit [I.Boundaryless] in
 theorem metricConnectionDifferenceLoweredCoefficient_antidiagonalTupleGridWindow_bound (g₀ gb : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) {Λ₀ : ℝ} :
     ∃ Kmcd : ℕ → ℝ, (∀ n, 0 ≤ Kmcd n) ∧
@@ -2027,6 +2029,7 @@ theorem metricConnectionDifferenceLoweredCoefficient_l2_radius_free
       simp only [S]
       ring
 
+omit [I.Boundaryless] in
 private lemma b4_vbPass_antidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) {Λ₀ : ℝ} :
     ∃ Kvp : ℕ → ℝ, (∀ n, 0 ≤ Kvp n) ∧
@@ -2183,6 +2186,7 @@ private lemma b4_vbPass_antidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetr
         rw [Finset.sum_mul]
         exact Finset.sum_congr rfl (fun i' _ => by rw [Finset.sum_mul])
 
+omit [I.Boundaryless] in
 private lemma b4_vb_antidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) {Λ₀ : ℝ} :
     ∃ Kvb : ℕ → ℝ, (∀ i, 0 ≤ Kvb i) ∧

@@ -166,6 +166,7 @@ theorem operatorFieldComposition_antidiagonalTupleGridWindow_bound (g₀ : Smoot
         rw [Finset.sum_mul]
         exact Finset.sum_congr rfl (fun i' _ => by rw [Finset.sum_mul])
 
+omit [BoundarylessManifold I M] in
 theorem antidiagonalTupleGridWindow_bound_to_covariant_jet_bound_rs (g₀ : SmoothRiemannianMetric I M) (rb sb : ℕ)
     {Λ₀ : ℝ} (hΛ₀0 : 0 ≤ Λ₀) :
     ∃ Kint : ℕ → ℝ, (∀ k, 0 ≤ Kint k) ∧
@@ -263,6 +264,7 @@ theorem antidiagonalTupleGridWindow_bound_to_covariant_jet_bound_rs (g₀ : Smoo
           (1 + ∑ j ∈ Finset.range (n + w),
             ‖iteratedCovGrad (I := I) g₀ rb sb j P‖ ^ 2) := by ring
 
+omit [BoundarylessManifold I M] in
 theorem antidiagonalTupleGridWindow_bound_to_covariant_jet_bound (g₀ : SmoothRiemannianMetric I M) {Λ₀ : ℝ} (hΛ₀0 : 0 ≤ Λ₀) :
     ∃ Kint : ℕ → ℝ, (∀ k, 0 ≤ Kint k) ∧
       ∀ (P : SmoothCcTensor g₀ 0 2),

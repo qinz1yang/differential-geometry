@@ -134,7 +134,7 @@ private lemma riemannianFiberNormSqTermEq (g₀ g₁ : SmoothRiemannianMetric I 
     (fun y d => by
       rw [rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply]) l x
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem insertAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Cins : ℕ → ℝ, (∀ l, 0 ≤ Cins l) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -182,7 +182,7 @@ theorem insertAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) {�
           (hcd g₁ P htie hδ_le hδ0 hδ l x) hfr_nn) hfr_nn
     _ = (Module.finrank ℝ E : ℝ) * ((Module.finrank ℝ E : ℝ) * Ccd l) * W := by ring
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem ricciKerAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Kk : ℕ → ℝ, (∀ l, 0 ≤ Kk l) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)

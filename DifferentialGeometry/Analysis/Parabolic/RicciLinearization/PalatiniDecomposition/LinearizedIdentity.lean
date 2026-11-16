@@ -643,12 +643,10 @@ theorem exists_deTurckLieCovariantDerivativeTerm_decomposition_identity_with_bou
     have h1 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
         ((deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg).toSection x) ≤ Λbg := by
-      rw [covariantDerivativeTermField_eq_deTurckLieConnectionDifferenceDerivativeCoeffField]
       exact hsup_bg T 0 hδ_le hδ hδ_le hδZ hball hZball s hs x
     have h2 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
         ((deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀).toSection x) ≤ Λz := by
-      rw [covariantDerivativeTermField_eq_deTurckLieConnectionDifferenceDerivativeCoeffField]
       exact hsup_z T 0 hδ_le hδ hδ_le hδZ hball hZball s hs x
     have hdiff : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
         ((deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀

@@ -236,6 +236,7 @@ lemma palatiniPairTraceOp_apply_toModel (g₀ gm : SmoothRiemannianMetric I M)
   rw [hYval]
   rfl
 
+omit [I.Boundaryless] in
 private theorem metricComparisonEndomorphismField_iteratedCovGrad_gridWindow (g₀ : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ S : ℕ → ℝ, (∀ l, 0 ≤ S l) ∧
@@ -1798,6 +1799,7 @@ private theorem palatiniCovDerivTermDiff_eq_pairTrace
   rw [hS]
   exact palatiniCovDerivTerm_neg_sub_scalar _ _
 
+omit [I.Boundaryless] in
 theorem cometricDoubleTrace_iteratedCovGrad_gridWindow (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ j, 0 ≤ C j) ∧
@@ -1930,6 +1932,7 @@ theorem cometricDoubleTrace_iteratedCovGrad_gridWindow (g₀ : SmoothRiemannianM
   rw [← mul_assoc, ← mul_assoc]
   rw [mul_assoc (diagonalGridGrowthFactor (E := E) j) (c0 0)]
 
+omit [I.Boundaryless] in
 theorem palatiniPairTraceOp_tgrid (g₀ : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ j, 0 ≤ C j) ∧
@@ -2049,6 +2052,7 @@ theorem palatiniPairTraceOp_tgrid (g₀ : SmoothRiemannianMetric I M)
     _ = _ := by
         rw [← Finset.sum_mul, ← mul_assoc]
 
+omit [I.Boundaryless] in
 private theorem palatiniQuadLow_movingOuter_gridWindow (g₀ g_bg : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ l, 0 ≤ C l) ∧
@@ -2141,6 +2145,7 @@ private theorem palatiniQuadLow_movingOuter_gridWindow (g₀ g_bg : SmoothRieman
     (operatorFieldApplicationGdiag_nonneg (E := E) l)) ?_
   rw [← Finset.sum_mul, ← mul_assoc]
 
+omit [I.Boundaryless] in
 private theorem palatiniQuadLow_movingTerm_gridWindow (g₀ g_bg : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ l, 0 ≤ C l) ∧
@@ -2280,6 +2285,7 @@ private lemma palatini_seven_term_binary_bound
     z ≤ (64 * A + 64 * B + 32 * C + 16 * D + 8 * E + 4 * F + 2 * G) * W := by
   linarith
 
+omit [I.Boundaryless] in
 private theorem palatiniLow0_gridWindow (g₀ g_bg : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ l, 0 ≤ C l) ∧
@@ -2382,6 +2388,7 @@ private theorem palatiniLow0_gridWindow (g₀ g_bg : SmoothRiemannianMetric I M)
   have h6 := riemannianFiberNormSq_iteratedCovGrad_add_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 0 4 l A B x
   exact palatini_seven_term_binary_bound h1 h2 h3 h4 h5 h6 hA' hB' hC' hD' hE' hF' hG'
 
+omit [I.Boundaryless] in
 private theorem palatiniXd_gridWindow (g₀ g_bg : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ l, 0 ≤ C l) ∧
@@ -2611,6 +2618,7 @@ private lemma palatiniCovDerivTerm_scalarGrid_le
   rw [Finset.sum_mul]
   exact Finset.sum_le_sum hcell
 
+omit [I.Boundaryless] in
 theorem palatiniCovDerivTermDiff_pointwise_gridWindow (g₀ g_bg : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -2725,16 +2733,10 @@ theorem exists_deTurckLieCovariantDerivativeTerm_backgroundDifference_perOrder_l
   intro g₁ P δ hδ_le hδ htie hPball i
   have hwin_nn : (0 : ℝ) ≤ 1 + ∑ j ∈ Finset.range (i + 2),
       ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 := by positivity
-  have hsubj : deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀ g₁ g_bg -
-      deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀ g₁ g₀ =
-      deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀ g₁ g_bg -
-        deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀ g₁ g₀ := by
-    rw [covariantDerivativeTermField_eq_deTurckLieConnectionDifferenceDerivativeCoeffField, covariantDerivativeTermField_eq_deTurckLieConnectionDifferenceDerivativeCoeffField]
   by_cases hM : Nonempty M
   · obtain ⟨x₀⟩ := hM
     have hδ0 : 0 ≤ δ := metricCauchySchwarzBound_nonneg (I := I) (M := M) g₀ x₀ P hδ
     have hδ_le' : δ ≤ δ₁ := le_trans hδ_le (le_max_left _ _)
-    rw [hsubj]
     exact hKg P hPball 2 2 i
       (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀ g₁ g_bg -
         deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀ g₁ g₀)

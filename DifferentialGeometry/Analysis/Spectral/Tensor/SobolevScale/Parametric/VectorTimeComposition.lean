@@ -14,6 +14,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℝ M]
   [IsManifold 𝓘(ℝ, ℝ) ∞ M] [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
   [BoundarylessManifold 𝓘(ℝ, ℝ) M]
 
+omit [BoundarylessManifold 𝓘(ℝ, ℝ) M] in
 theorem exists_vectorH1_time_composition_on_symmetric_time_interval
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) (n : ℕ)
     (F : (Option ι → ℝ) → (Fin n → ℝ)) {U : Set (Option ι → ℝ)}
@@ -76,6 +77,7 @@ theorem exists_vectorH1_time_composition_on_symmetric_time_interval
       ⟨(neg_le_neg (hRle (some j))).trans ht.1, ht.2.trans (hRle (some j))⟩
       (incl (some j) u) x
 
+omit [BoundarylessManifold 𝓘(ℝ, ℝ) M] in
 theorem exists_vectorH1_time_composition_on_closedBall
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) (n : ℕ)
     (F : (Option ι → ℝ) → (Fin n → ℝ)) {U : Set (Option ι → ℝ)}

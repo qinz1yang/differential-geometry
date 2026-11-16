@@ -64,6 +64,7 @@ noncomputable def LowerScaleActionCoefficients.secondOrderActionThirdToFirstOrde
   (secondOrderActionCore (I := I) (M := M) g A (1 : ℝ)).extendOfNorm
     (ccToHsLin (I := I) (M := M) g 2 (3 : ℝ))
 
+omit [BoundarylessManifold I M] in
 theorem secondOrderAction_sobolev_extension_bounds
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
@@ -191,6 +192,7 @@ private noncomputable def secondOrderCoefficientDifference
   firstOrderCoefficient := 0
   secondOrderCoefficient := A.secondOrderCoefficient - B.secondOrderCoefficient
 
+omit [BoundarylessManifold I M] in
 theorem secondOrderActionFourthToSecondOrder_ccTensorToHs
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (A : LowerScaleActionCoefficients g)
@@ -202,6 +204,7 @@ theorem secondOrderActionFourthToSecondOrder_ccTensorToHs
   simpa only [LowerScaleActionCoefficients.secondOrderActionFourthToSecondOrder, LowerScaleActionCoefficients.secondOrderAction] using
     secondCovariantDerivativeApplication_ccTensorToHs (I := I) (M := M) hDim g 2 2 A.secondOrderCoefficient W
 
+omit [BoundarylessManifold I M] in
 theorem secondOrderActionThirdToFirstOrder_ccTensorToHs
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (A : LowerScaleActionCoefficients g)
@@ -234,6 +237,7 @@ theorem secondOrderActionThirdToFirstOrder_ccTensorToHs
     exact le_add_of_nonneg_left hK
   exact (hpair A B hB hpointB hjetB).2.2.2.1 W
 
+omit [BoundarylessManifold I M] in
 theorem secondOrderAction_sobolev_extensions_commute
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (A : LowerScaleActionCoefficients g) :
@@ -276,6 +280,7 @@ theorem secondOrderAction_sobolev_extensions_commute
   intro W
   exact congrFun hfun W
 
+omit [BoundarylessManifold I M] in
 theorem secondOrderAction_sobolev_extension_difference_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :

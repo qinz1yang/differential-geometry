@@ -490,6 +490,7 @@ private theorem trace_three_app_h1_h5
   have h11R := outer Q11R
   nlinarith
 
+omit [BoundarylessManifold I M] in
 private theorem three_corner_pair_h5_le
     (g : SmoothRiemannianMetric I M)
     (T P20 P11L P11R : SmoothCcTensor g 0 2) :

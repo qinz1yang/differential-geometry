@@ -798,6 +798,7 @@ theorem lieCorrectionZeroMixedConnectionJetBackground (hDim : Module.finrank ℝ
           ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) := by
       rw [← hH3_def, ← hJS_def]
 
+omit [I.Boundaryless] in
 theorem lieCorrectionZeroRiemMark (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)

@@ -466,6 +466,7 @@ theorem ricciDeTurck_low_order_path_action_h2_bound
       dsimp only [D]
       ring
 
+omit [BoundarylessManifold I M] in
 theorem fourth_order_energy_pairing_bound_of_h2_polynomial_bound
     (g : SmoothRiemannianMetric I M)
     (T Y : SmoothCcTensor g 0 2)
@@ -580,6 +581,7 @@ theorem fourth_order_energy_pairing_bound_of_h2_polynomial_bound
       dsimp only [e]
       ring
 
+omit [BoundarylessManifold I M] in
 theorem fourth_order_energy_pairing_bound_of_h2_action_bound
     (g : SmoothRiemannianMetric I M)
     (T Y : SmoothCcTensor g 0 2)
@@ -719,6 +721,7 @@ theorem fourth_order_energy_pairing_bound_of_h2_action_bound
       dsimp only [e]
       ring
 
+omit [BoundarylessManifold I M] in
 theorem fourth_order_energy_pairing_bound_of_affine_h2_action_bound
     (g : SmoothRiemannianMetric I M)
     (T Y : SmoothCcTensor g 0 2)
@@ -856,6 +859,7 @@ theorem fourth_order_energy_pairing_bound_of_affine_h2_action_bound
       dsimp only [e]
       ring
 
+omit [BoundarylessManifold I M] in
 theorem fourth_order_energy_pairing_bound_of_linear_quadratic_h2_action_bound
     (g : SmoothRiemannianMetric I M)
     (T Y : SmoothCcTensor g 0 2)
