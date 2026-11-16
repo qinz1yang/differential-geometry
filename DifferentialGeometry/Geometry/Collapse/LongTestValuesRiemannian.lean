@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalSaturation
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.DirectionTestIntegration
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.DirectionTestIntegration
 public import DifferentialGeometry.Geometry.Metric.Approximation.LongTestValues
 public import DifferentialGeometry.Geometry.Metric.L2Product
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialArms

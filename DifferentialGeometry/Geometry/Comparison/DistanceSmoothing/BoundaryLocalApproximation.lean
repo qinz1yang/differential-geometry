@@ -14,7 +14,7 @@ open Bundle Manifold Set Filter DifferentialGeometry
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Analysis.Calculus
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -164,4 +164,4 @@ theorem exists_local_lipschitz_approximation_of_corners [RegularSpace M]
           congr 2
           ring
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison.DistanceSmoothing

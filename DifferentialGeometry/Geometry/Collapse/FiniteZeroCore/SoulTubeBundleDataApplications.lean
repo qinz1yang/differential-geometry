@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.IsometryTransport
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SoulTubeBundleData
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulTubeBundle
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMap
 
 @[expose] public section

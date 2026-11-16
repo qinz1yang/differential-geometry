@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
-public import DifferentialGeometry.Geometry.Collapse.RankOneValueCoordinates
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RankOneValueCoordinates
 public import DifferentialGeometry.Geometry.Collapse.StrongEdgeFullCollarCover
 public import DifferentialGeometry.Geometry.Metric.CoarseBorder
 

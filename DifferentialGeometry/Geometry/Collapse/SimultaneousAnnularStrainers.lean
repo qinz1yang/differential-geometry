@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.RiemannianOutwardPoint
+public import DifferentialGeometry.Geometry.Comparison.RiemannianOutwardPoint
 public import DifferentialGeometry.Geometry.Comparison.AnnularStrainers
 public import DifferentialGeometry.Geometry.Comparison.ModelSide
 public import DifferentialGeometry.Geometry.Comparison.OutwardPrefixCalibration

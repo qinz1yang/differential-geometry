@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.LocalApproximation
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.FiniteLocalApproximation
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.LipschitzHittingTime
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.QuantitativePatch
 

@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Boundary.LocalApproximation
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.BoundaryLocalApproximation
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 
 @[expose] public section

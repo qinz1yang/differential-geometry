@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.AnnularDirections
-public import DifferentialGeometry.Geometry.Collapse.RankOneAdaptedCoordinates
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RankOneAdaptedCoordinates
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScaleSmooth
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionApplications
 

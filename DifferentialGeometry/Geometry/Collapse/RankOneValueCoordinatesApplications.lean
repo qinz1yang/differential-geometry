@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.RankOneValueCoordinates
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RankOneValueCoordinates
 
 @[expose] public section
 

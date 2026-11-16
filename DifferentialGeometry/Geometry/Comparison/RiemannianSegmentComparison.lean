@@ -13,7 +13,7 @@ open Bundle Filter Manifold MeasureTheory Set Metric
 open scoped Manifold ContDiff ENNReal NNReal Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-namespace DifferentialGeometry.Geometry.Fibration
+namespace DifferentialGeometry.Geometry.Comparison
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -174,4 +174,4 @@ theorem centered_affine_c1_of_mfderiv_bound {k m : ℕ}
       ((le_of_lt (by simpa only [mem_ball, dist_comm] using hx)).trans (le_max_right 1 L)) hc)
   · exact (hd x hx).trans (le_mul_of_one_le_left hc (le_max_left 1 L))
 
-end DifferentialGeometry.Geometry.Fibration
+end DifferentialGeometry.Geometry.Comparison

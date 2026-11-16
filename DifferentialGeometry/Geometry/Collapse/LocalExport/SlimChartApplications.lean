@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimChartEstimates
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChart
-public import DifferentialGeometry.Geometry.Collapse.RankOneValueCoordinates
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RankOneValueCoordinates
 
 @[expose] public section
 

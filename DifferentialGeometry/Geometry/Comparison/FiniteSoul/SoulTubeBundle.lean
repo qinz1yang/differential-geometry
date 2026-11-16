@@ -32,7 +32,7 @@ noncomputable section
 open Bundle Manifold Set Filter Function Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.FiniteSoul
 
 open DifferentialGeometry.Geometry.FiniteSoul
 
@@ -241,4 +241,4 @@ theorem exists_finite_soul_tube_bundle_data_dim_three [NoncompactSpace M] [Conne
     exact finish hslice (by norm_num) (EB := Fin 2 → ℝ) (Module.finrank_fin_fun ℝ) b hb hbinj hbS
       ⟨R, hRb, hR⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.FiniteSoul

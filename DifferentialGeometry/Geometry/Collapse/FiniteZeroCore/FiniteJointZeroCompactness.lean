@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierPacka
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.IsometryTransport
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroCompactModel
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.NoncompactCarrierData
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SoulTubeBundleData
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulTubeBundle
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMarginTransportApplications
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs

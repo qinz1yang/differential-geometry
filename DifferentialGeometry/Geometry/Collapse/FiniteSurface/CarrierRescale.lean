@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteScaledMinimizingDirections
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.ScaledMinimizingDirections
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Scaling
 public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
 import all DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
 public import DifferentialGeometry.Analysis.InnerProductSpace.BlockNormBounds
 public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalComparison
 public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalSaturation
-public import DifferentialGeometry.Geometry.Fibration.RiemannianSegmentComparison
+public import DifferentialGeometry.Geometry.Comparison.RiemannianSegmentComparison
 
 @[expose] public section
 

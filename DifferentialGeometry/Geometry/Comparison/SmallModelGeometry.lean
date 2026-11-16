@@ -16,8 +16,9 @@ open DifferentialGeometry DifferentialGeometry.Manifold Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff
+open DifferentialGeometry.Geometry.Collapse
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Manifold
 
 universe u
 
@@ -54,7 +55,7 @@ theorem smallModel_ballVolume (g : SmoothRiemannianMetric I3 M)
     change riemannianEDistOf (S.metric g) p (S.diffeo.symm x) < ENNReal.ofReal r ↔
       riemannianEDistOf g (S.diffeo p) x < ENNReal.ofReal r
     rw [S.metric_edist, S.diffeo.apply_symm_apply]
-  · exact (isOpen_lt (Riemannian.continuous_riemannianEDist (S.metric g) p)
+  · exact (isOpen_lt (DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist (S.metric g) p)
       continuous_const).measurableSet
 
 theorem smallModel_firstVolumeScale (g : SmoothRiemannianMetric I3 M)
@@ -106,4 +107,4 @@ theorem smallModel_curvDerivNorm (g : SmoothRiemannianMetric I3 M)
       CheegerGromovCompactness.curvDerivNorm k g (S.diffeo p) :=
   DifferentialGeometry.Geometry.Curvature.curvatureDerivativeNorm_pullbackMetricCross g S.diffeo k p
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Manifold

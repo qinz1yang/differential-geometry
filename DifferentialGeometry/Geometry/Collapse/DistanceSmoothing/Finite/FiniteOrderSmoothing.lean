@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.LocalApproximation
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.FiniteLocalApproximation
 
 @[expose] public section
 

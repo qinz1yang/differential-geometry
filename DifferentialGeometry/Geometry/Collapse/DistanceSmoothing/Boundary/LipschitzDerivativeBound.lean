@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Boundary.LocalApproximation
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.BoundaryLocalApproximation
 public import DifferentialGeometry.Analysis.Calculus.Lipschitz.DerivativeBound
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 

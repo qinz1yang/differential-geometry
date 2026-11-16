@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.LevelSet.FlowBand
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreSmoothDisk
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.LevelSetDiskTopology
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.LevelSetHomeomorph
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreBinding
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.SurfaceTypes
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.DistanceLevelCircle

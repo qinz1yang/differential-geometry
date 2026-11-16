@@ -14,8 +14,9 @@ open scoped Topology ContDiff Manifold NNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Analysis.Calculus
+open DifferentialGeometry.Geometry.Collapse
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 section RiemannianBlock
 
@@ -203,4 +204,4 @@ theorem exists_contMDiff_lipschitz_approx
 
 end Closed
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison.DistanceSmoothing

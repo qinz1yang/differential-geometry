@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.DistanceLevel
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.LipschitzHittingTimeBinding
 public import DifferentialGeometry.Geometry.Curvature.Surface.FlatTorusTranslation
 public import DifferentialGeometry.Topology.Surface.Recognition.JordanDomainDisk
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.LevelSetDiskTopology
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.LevelSetHomeomorph
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.SurfaceTypes
 
 @[expose] public section

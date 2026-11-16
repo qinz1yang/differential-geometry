@@ -117,7 +117,9 @@ end Bundle.ContMDiffRiemannianMetric
 
 end Spray
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace Bundle.ContMDiffRiemannianMetric
+
+open DifferentialGeometry
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -148,4 +150,4 @@ theorem finiteMinimizingDirectionsTo_scaleMetric {n : ℕ∞ω}
           TangentBundle I M) ∈ ({o} : Set M))
   rw [hexp, hinf, hinner, smul_smul, mul_comm (Metric.infDist q {o}) R⁻¹]
 
-end DifferentialGeometry.Geometry.Collapse
+end Bundle.ContMDiffRiemannianMetric

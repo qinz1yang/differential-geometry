@@ -12,8 +12,9 @@ noncomputable section
 
 open Set Filter Bundle Metric
 open scoped Manifold ContDiff Topology
+open DifferentialGeometry.Geometry.Collapse
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -112,4 +113,4 @@ theorem exists_uniform_collar_of_frontier_finite {r : ℕ∞} (hr : 2 ≤ r)
   exact exists_uniform_collar_of_strict_point_directions_finite hr G hGnorm n
     (hDc.of_isClosed_subset isClosed_frontier hfrD) hC₀n hO hDO V hV hneg
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison.FiniteMetric

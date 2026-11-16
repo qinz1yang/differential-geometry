@@ -20,7 +20,7 @@ open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Comparison
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -387,4 +387,4 @@ theorem radial_smoothing_adapted_clauses
     have hd := unit_derivative_difference_bound g hEnorm (hgrad x hx) w hw
     exact derivative_clause_of_perturbation hζ hc hd
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison

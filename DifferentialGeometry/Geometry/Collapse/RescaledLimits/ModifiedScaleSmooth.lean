@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LipschitzSmoothing
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LipschitzSmoothing
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.MetricModelTail
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScale
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom

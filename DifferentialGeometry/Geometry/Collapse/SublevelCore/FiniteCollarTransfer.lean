@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteUniformCollar
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.UniformCollar
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMinimizingLimit
 public import DifferentialGeometry.Geometry.Metric.Convergence.Pushforward
 

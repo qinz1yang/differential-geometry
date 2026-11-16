@@ -17,8 +17,9 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Collapse
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -275,4 +276,4 @@ theorem exists_rankOne_coordinate_value_tolerance {L T e σ : ℝ} (hL : 0 < L)
   · intro x hx x' hx' hxx' w hw hwx'
     exact (hφtest x hx x' (hballT hx') hxx' w hw hwx').trans (by linarith)
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison

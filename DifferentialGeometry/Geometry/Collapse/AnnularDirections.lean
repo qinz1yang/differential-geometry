@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureHinge
 public import DifferentialGeometry.Analysis.InnerProductSpace.Angle
 public import DifferentialGeometry.Geometry.Metric.TangentNorm
-public import DifferentialGeometry.Geometry.Collapse.RiemannianOutwardPoint
+public import DifferentialGeometry.Geometry.Comparison.RiemannianOutwardPoint
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialArms
 public import DifferentialGeometry.Geometry.Metric.Approximation.ConeRadialExtension
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation

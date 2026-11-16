@@ -20,7 +20,7 @@ noncomputable section
 open Bundle Manifold Set Metric Function Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.FiniteSoul
 
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Surface
 open DifferentialGeometry.Geometry.FiniteSoul
@@ -85,4 +85,4 @@ theorem exists_homeomorph_level_of_hittingTime {Φ : ℝ → X → X}
 
 end Kernels
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.FiniteSoul
