@@ -2015,7 +2015,7 @@ theorem lieCorrectionZeroVectorBundleField_h1_bound
     rw [hVf_field]
   have hT1i_field : T1i =
       reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 1
-        (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 1)
+        (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 1)
         lieCorrectionZeroIVPerm := by
     rfl
   have hIv_field : Iv =
@@ -2289,7 +2289,7 @@ theorem deTurckLieLowerOrderTail_split
       (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g_bg -
           deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g₀) +
         (lieCorrectionZeroField (I := I) (M := M) g₀ g₁ g_bg +
-          deTurckLieEndoTermField (I := I) (M := M) g₀ g₁ g₀) := by
+          deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g₀) := by
   rw [endomorphismTermField_eq_deTurckLieCovariantDerivativeInsertionCoeffField (I := I) (M := M) g₀ g₁ g₀]
   abel
 

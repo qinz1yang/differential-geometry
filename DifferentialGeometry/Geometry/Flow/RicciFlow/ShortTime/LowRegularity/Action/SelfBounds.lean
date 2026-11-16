@@ -788,7 +788,7 @@ theorem lieCovCap (g₀ : SmoothRiemannianMetric I M)
         (_hP1 : ∀ x : M, covariantJetFiberNormSqGrid (I := I) (M := M) g₀
           (convexPerturbation (I := I) g₀ T 0 s) x 1 ≤ Λ),
         HasCapWin (I := I) (M := M) g₀ (convexPerturbation (I := I) g₀ T 0 s)
-          (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+          (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T 0 hδg hδZ s) g₀ -
             deTurckLieTopOrderPairingFamily (I := I) (M := M) g₀ T hδg hδZ
               lieDecompositionQ lieDecompositionEps s) K := by
@@ -1088,7 +1088,7 @@ theorem lieCovJet (hDim : Module.finrank ℝ E = 3)
           ((convexPerturbation (I := I) g₀ T 0 s).toSection x) ≤ 1)
         (i : ℕ),
         ‖iteratedCovGrad (I := I) g₀ 2 2 i
-            (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+            (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T 0 hδg hδZ s) g₀ -
               deTurckLieTopOrderPairingFamily (I := I) (M := M) g₀ T hδg hδZ
                 lieDecompositionQ lieDecompositionEps s)‖ ^ 2 ≤
@@ -1183,7 +1183,7 @@ theorem lieCovJet (hDim : Module.finrank ℝ E = 3)
       (hasMarkedGridWindow_domainReindex (I := I) (M := M) g₀ P deTurckLieCovariantDerivativePairTracePermutation
         (hasMarkedGridWindow_slotExtendIter (I := I) (M := M) g₀ P 2 hBw))
   have hres :
-      deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+      deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T 0 hδg hδZ s) g₀ -
         deTurckLieTopOrderPairingFamily (I := I) (M := M) g₀ T hδg hδZ
           lieDecompositionQ lieDecompositionEps s =
@@ -1199,7 +1199,7 @@ theorem lieCovJet (hDim : Module.finrank ℝ E = 3)
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               (((-(1 / 2) : ℝ)) • riemannCurvatureCoefficientField (I := I) (M := M) g₀ P))) := by
     have hres0 :
-        deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+        deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
             (metricPerturbationPath (I := I) g₀ T 0 hδg hδZ s) g₀ -
           deTurckLieTopOrderPairingFamily (I := I) (M := M) g₀ T hδg hδZ
             lieDecompositionQ lieDecompositionEps s =

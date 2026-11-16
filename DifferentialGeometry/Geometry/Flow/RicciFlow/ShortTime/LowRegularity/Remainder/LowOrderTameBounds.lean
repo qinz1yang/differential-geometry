@@ -464,14 +464,14 @@ theorem lieCorrectionZeroVectorBundle_h1_tame_bound
       (hBt2 R hR) (hNb R hR (R + A) hRA) hT2 hInn
   rw [lieCorrectionZeroVectorBundle_eq_field (I := I) (M := M) g₀ g₁]
   have htwo := sum_iteratedCovGrad_norm_sq_two_smul (I := I) (M := M) g₀ 2 2 2 Out
-  have hT1_base : lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 1 = T1 := by
+  have hT1_base : cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 1 = T1 := by
     exact (reindexCoefficientInputSlots_refl_local g₀ 3 1
-      (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 1)).symm
+      (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 1)).symm
   have hVFlat : lieCorrectionZeroVFlat (I := I) (M := M) g₀ g₁ g₀ = Vf := by
     rw [lieCorrectionZeroVFlat, hT1_base]
   have hT1i_def :
       reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 1
-        (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 1)
+        (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 1)
           lieCorrectionZeroIVPerm = T1i := by
     rfl
   have hVs_def : slotExtendIter (I := I) (M := M) g₀ 0 1 2 Vf = Vs := by

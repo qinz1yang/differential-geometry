@@ -303,7 +303,7 @@ private theorem covDeriv_joint
     (hdeltaZ : gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) delta) :
     linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g 2
-      (fun t => deTurckLieCovariantDerivativeTermField (I := I) (M := M) g
+      (fun t => deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g
         (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ t) g_bg)
       (δ := delta) (δ' := delta) := by
   rw [linearizedRicciCovariantJetJointSmoothness]
@@ -320,7 +320,7 @@ private theorem endo_joint
     (hdeltaZ : gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) delta) :
     linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g 2
-      (fun t => deTurckLieEndoTermField (I := I) (M := M) g
+      (fun t => deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g
         (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ t) g_bg)
       (δ := delta) (δ' := delta) := by
   have hall := deTurckLieCoeffField_metricPerturbationPath_jointSmooth
@@ -386,7 +386,7 @@ theorem rhsDecomposition0_joint
             (lieDecomposition0 (I := I) (M := M) g
                 (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s) g_bg
                 T hdelta hdeltaZ s +
-              deTurckLieEndoTermField (I := I) (M := M) g
+              deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g
                 (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s) g_bg +
               lieCorrectionZeroField (I := I) (M := M) g
                 (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s) g_bg) := by

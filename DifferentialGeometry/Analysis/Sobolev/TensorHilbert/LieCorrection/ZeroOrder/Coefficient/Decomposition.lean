@@ -26,7 +26,7 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (deTurckLieEndoTermField deTurckLieEndoTermField_toSection deTurckLieCovariantDerivativeInsertionFib reindexCoefficientInputSlots reindexCoefficientInputSlots_toSection reindexCoefficientInputSlotsFiber reindexCoefficientInputSlotsFiber_apply unitModel unitTensor metricConnectionDifferenceLoweredFib metricConnectionDifferenceLoweredFib_contMDiff metricConnectionDifferenceLoweredFib_toModel)
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (deTurckLieCovariantDerivativeInsertionFib reindexCoefficientInputSlots reindexCoefficientInputSlots_toSection reindexCoefficientInputSlotsFiber reindexCoefficientInputSlotsFiber_apply unitModel unitTensor metricConnectionDifferenceLoweredFib metricConnectionDifferenceLoweredFib_contMDiff metricConnectionDifferenceLoweredFib_toModel)
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
   (metricPerturbationPath convexPerturbation convexPerturbation_gFibreOpBound metricPerturbationPath_inner_of_mem
     Icc_subset_metricPerturbationPathDomain)
@@ -48,12 +48,9 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem deTurckLieEndomorphismTerm_eq_covariantDerivativeInsertion (g₀ g₁ g_bg : SmoothRiemannianMetric I M) :
-    deTurckLieEndoTermField (I := I) (M := M) g₀ g₁ g_bg =
-      deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g_bg := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  rw [deTurckLieEndoTermField_toSection, deTurckLieCovariantDerivativeInsertionField_toSection]
+    deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g_bg =
+      deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g_bg :=
+  rfl
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in

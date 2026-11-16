@@ -2321,9 +2321,9 @@ private theorem lieLow_decomp
     (Q : SmoothCcTensor g 2 2) :
     deTurckLieCoeffField (I := I) (M := M) g gm g_bg +
           lieCorrectionZeroField (I := I) (M := M) g gm g_bg - Q =
-      (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g gm g_bg - Q) +
-        (deTurckLieEndoTermField (I := I) (M := M) g gm g_bg -
-          deTurckLieEndoTermField (I := I) (M := M) g gm g) +
+      (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gm g_bg - Q) +
+        (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g gm g_bg -
+          deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g gm g) +
         ((((lieCorrectionZeroInsertion (I := I) (M := M) g gm g_bg -
               lieCorrectionZeroInsertion (I := I) (M := M) g gm g) +
             lieCorrectionZeroVectorBundle (I := I) (M := M) g gm) +
@@ -2348,11 +2348,11 @@ private theorem selfLow_decomp
     pathIntegrand (I := I) (M := M) g g_bg T hδ hδZ s =
       let gm := metricPerturbationPath (I := I) g T 0 hδ hδZ s
       (-2 : ℝ) • reducedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gm (s • T) +
-        ((deTurckLieCovariantDerivativeTermField (I := I) (M := M) g gm g_bg -
+        ((deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gm g_bg -
             deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδ hδZ
               lieDecompositionQ lieDecompositionEps s) +
-          (deTurckLieEndoTermField (I := I) (M := M) g gm g_bg -
-            deTurckLieEndoTermField (I := I) (M := M) g gm g) +
+          (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g gm g_bg -
+            deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g gm g) +
           ((((lieCorrectionZeroInsertion (I := I) (M := M) g gm g_bg -
                 lieCorrectionZeroInsertion (I := I) (M := M) g gm g) +
               lieCorrectionZeroVectorBundle (I := I) (M := M) g gm) +
@@ -10551,7 +10551,7 @@ private theorem lieCov_h2_rf
             (0 : SmoothCcTensor g 0 2)) δ)
         {s : ℝ} (_hs : s ∈ Set.Icc (0 : ℝ) 1),
       covariantJetNormSq (I := I) (M := M) g 2
-          (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g
+          (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g
               (metricPerturbationPath (I := I) g T 0 hδ hδZ s) g -
             deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδ hδZ
               lieDecompositionQ lieDecompositionEps s) ≤
@@ -10668,7 +10668,7 @@ private theorem lieCov_h2_tame
         covariantJetNormSq (I := I) (M := M) g 3 T ≤ A ^ 2 →
         ∀ {s : ℝ}, s ∈ Set.Icc (0 : ℝ) 1 →
       covariantJetNormSq (I := I) (M := M) g 2
-          (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g
+          (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g
               (metricPerturbationPath (I := I) g T 0 hδ hδZ s) g -
             deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδ hδZ
               lieDecompositionQ lieDecompositionEps s) ≤
@@ -10791,7 +10791,7 @@ private theorem lieCov_act_tame
         ∀ {s : ℝ}, s ∈ Set.Icc (0 : ℝ) 1 →
       covariantJetNormSq (I := I) (M := M) g 2
           (operatorFieldApply (I := I) (M := M) g 2 2
-            (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g
+            (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g
                 (metricPerturbationPath (I := I) g T 0 hδ hδZ s) g -
               deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδ hδZ
                 lieDecompositionQ lieDecompositionEps s) W) ≤
@@ -10808,7 +10808,7 @@ private theorem lieCov_act_tame
   intro T W hT δ hδ_le hδ0 hδ hδZ
     R A hR hA hT2 hT3 hW2 s hs
   let Φ : SmoothCcTensor g 2 2 :=
-    deTurckLieCovariantDerivativeTermField (I := I) (M := M) g
+    deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g
         (metricPerturbationPath (I := I) g T 0 hδ hδZ s) g -
       deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδ hδZ
         lieDecompositionQ lieDecompositionEps s
@@ -10862,7 +10862,7 @@ private theorem selfBase_decomp
     pathIntegrand (I := I) (M := M) g g T hδ hδZ s =
       let gm := metricPerturbationPath (I := I) g T 0 hδ hδZ s
       ((((-2 : ℝ) • symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gm (s • T) +
-          (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g gm g -
+          (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gm g -
             deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδ hδZ
               lieDecompositionQ lieDecompositionEps s)) +
         lieCorrectionZeroVectorBundle (I := I) (M := M) g gm) +
@@ -10881,9 +10881,9 @@ private theorem selfBase_decomp
       simp only [gm, Q]
       abel
     _ = (-2 : ℝ) • symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gm (s • T) +
-        ((deTurckLieCovariantDerivativeTermField (I := I) (M := M) g gm g - Q) +
-          (deTurckLieEndoTermField (I := I) (M := M) g gm g -
-            deTurckLieEndoTermField (I := I) (M := M) g gm g) +
+        ((deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gm g - Q) +
+          (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g gm g -
+            deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g gm g) +
           ((((lieCorrectionZeroInsertion (I := I) (M := M) g gm g -
                 lieCorrectionZeroInsertion (I := I) (M := M) g gm g) +
               lieCorrectionZeroVectorBundle (I := I) (M := M) g gm) +
@@ -11034,7 +11034,7 @@ private theorem rhsSelf_act_tame
   have hRic := reweight hrEq hRic0
   let Lie : SmoothCcTensor g 0 2 :=
     operatorFieldApply (I := I) (M := M) g 2 2
-      (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g gm g -
+      (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gm g -
         deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδ hδZ
           lieDecompositionQ lieDecompositionEps s) T
   have hLie0 : H2Poly (I := I) (M := M) g T 0
@@ -11724,7 +11724,7 @@ private theorem rhsSelf_h2_rf
   have hRicS :=
     hp_smul (I := I) (M := M) g T (-2 : ℝ) hRic6
   have hLie : H2Poly (I := I) (M := M) g T 6 Kl
-      (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g gm g -
+      (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gm g -
         deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδ hδZ
           lieDecompositionQ lieDecompositionEps s) :=
     ⟨hKl, hlie T hT hδ_le hδ0 hδ hδZ hs⟩

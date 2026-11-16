@@ -1024,7 +1024,7 @@ theorem exists_deTurckLieCovariantDerivativeTerm_curvatureDecomposition_with_bou
           linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 4 C2da (δ := δ) (δ' := δ) ∧
           (∀ s ∈ Set.Icc (0 : ℝ) 1,
             operatorFieldApply (I := I) (M := M) g₀ 2 2
-                (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+                (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
                   (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg)
                 (iteratedCovGrad (I := I) g₀ 0 2 0 T) =
               operatorFieldApply (I := I) (M := M) g₀ 2 2 (C0da s)
@@ -1107,8 +1107,8 @@ theorem exists_deTurckLieEndoTerm_backgroundDifference_perOrder_l2_tameEnvelope
         (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ≤ R) →
         ∀ (i : ℕ),
           ‖iteratedCovGrad (I := I) g₀ 2 2 i
-              (deTurckLieEndoTermField (I := I) (M := M) g₀ g₁ g_bg -
-                deTurckLieEndoTermField (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2 ≤
+              (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g_bg -
+                deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2 ≤
             K i * (1 + ∑ j ∈ Finset.range (i + 2),
               ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) := by
   classical
@@ -1121,8 +1121,8 @@ theorem exists_deTurckLieEndoTerm_backgroundDifference_perOrder_l2_tameEnvelope
   intro g₁ P δ hδ_le hδ htie hPball i
   have hwin_nn : (0 : ℝ) ≤ 1 + ∑ j ∈ Finset.range (i + 2),
       ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 := by positivity
-  have hsubj : deTurckLieEndoTermField (I := I) (M := M) g₀ g₁ g_bg -
-      deTurckLieEndoTermField (I := I) (M := M) g₀ g₁ g₀ =
+  have hsubj : deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g_bg -
+      deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g₀ =
       deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g_bg -
         deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g₀ := by
     rw [endomorphismTermField_eq_deTurckLieCovariantDerivativeInsertionCoeffField, endomorphismTermField_eq_deTurckLieCovariantDerivativeInsertionCoeffField]
@@ -1137,8 +1137,8 @@ theorem exists_deTurckLieEndoTerm_backgroundDifference_perOrder_l2_tameEnvelope
       (fun x => hpt g₁ P htie hδ_le' hδ0 hδ i x)
   · have hM' : IsEmpty M := not_nonempty_iff.mp hM
     have hz : ‖iteratedCovGrad (I := I) g₀ 2 2 i
-        (deTurckLieEndoTermField (I := I) (M := M) g₀ g₁ g_bg -
-          deTurckLieEndoTermField (I := I) (M := M) g₀ g₁ g₀)‖ = 0 :=
+        (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g_bg -
+          deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g₀)‖ = 0 :=
       smoothCcTensor_norm_eq_zero_of_isEmpty (I := I) (M := M) g₀ 2 (2 + i) _
     rw [hz]
     have hK_nn : 0 ≤ C i * ∑ k ∈ Finset.range (i + 2), Kg k :=
@@ -1158,9 +1158,9 @@ theorem exists_deTurckLieEndoTerm_backgroundDifference_l2JetWindow
         (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R) →
         ∀ i : ℕ, ∀ s ∈ Set.Icc (0 : ℝ) 1,
           ‖iteratedCovGrad (I := I) g₀ 2 2 i
-            (deTurckLieEndoTermField (I := I) (M := M) g₀
+            (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg
-              - deTurckLieEndoTermField (I := I) (M := M) g₀
+              - deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀)‖ ^ 2 ≤
             K i * (1 + ∑ j ∈ Finset.range (i + 2),
               ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2) := by
@@ -1223,21 +1223,21 @@ theorem exists_deTurckLieEndoTerm_backgroundDifference_order0_bounds
           (ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ),
         (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R) →
         linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2
-          (fun s => deTurckLieEndoTermField (I := I) (M := M) g₀
+          (fun s => deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg
-            - deTurckLieEndoTermField (I := I) (M := M) g₀
+            - deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀) (δ := δ) (δ' := δ) ∧
         (∀ s ∈ Set.Icc (0 : ℝ) 1, ∀ x : M,
           riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
-            ((deTurckLieEndoTermField (I := I) (M := M) g₀
+            ((deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg
-              - deTurckLieEndoTermField (I := I) (M := M) g₀
+              - deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀).toSection x) ≤ Λ ^ 2) ∧
         (∀ i : ℕ, ∀ s ∈ Set.Icc (0 : ℝ) 1,
           ‖iteratedCovGrad (I := I) g₀ 2 2 i
-            (deTurckLieEndoTermField (I := I) (M := M) g₀
+            (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg
-              - deTurckLieEndoTermField (I := I) (M := M) g₀
+              - deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀)‖ ^ 2 ≤
             K i * (1 + ∑ j ∈ Finset.range (i + 2),
               ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2)) := by
@@ -1269,12 +1269,12 @@ theorem exists_deTurckLieEndoTerm_backgroundDifference_order0_bounds
       (endomorphismTermField_metricPerturbationPath_covariantJetJointSmoothness (I := I) (M := M) g₀ T hδ hδZ g₀)
   · intro s hs x
     have h1 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
-        ((deTurckLieEndoTermField (I := I) (M := M) g₀
+        ((deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg).toSection x) ≤ Λbg := by
       rw [endomorphismTermField_eq_deTurckLieCovariantDerivativeInsertionCoeffField]
       exact hsup_bg T 0 hδ_le hδ hδ_le hδZ hball hZball s hs x
     have h2 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
-        ((deTurckLieEndoTermField (I := I) (M := M) g₀
+        ((deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀).toSection x) ≤ Λz := by
       rw [endomorphismTermField_eq_deTurckLieCovariantDerivativeInsertionCoeffField]
       exact hsup_z T 0 hδ_le hδ hδ_le hδZ hball hZball s hs x

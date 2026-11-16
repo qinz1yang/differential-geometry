@@ -823,9 +823,9 @@ theorem exists_bilinearSlotInsertionCoefficient_connectionDifferenceEndomorphism
         covariantJetNormSq (I := I) (M := M) g 3 (T - U) ≤ D3 ^ 2 →
       covariantJetNormSq (I := I) (M := M) g 2
           (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-              (connectionDifferenceEndomorphism (I := I) (M := M) g gT) -
+              (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gT) -
             bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-              (connectionDifferenceEndomorphism (I := I) (M := M) g gU)) ≤
+              (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU)) ≤
         ((Module.finrank ℝ E : ℝ) * B0 R * D3 +
           (Module.finrank ℝ E : ℝ) * B1 R * D2 +
           (Module.finrank ℝ E : ℝ) * B1 R * A * D2) ^ 2 := by
@@ -836,20 +836,20 @@ theorem exists_bilinearSlotInsertionCoefficient_connectionDifferenceEndomorphism
   intro gT gU T U hT hU hTtie hUtie δ hδ_le hδ0 hδT hδU
     R A D2 D3 hR hA hD2 hD3 hU2 hT3 hTU2 hTU3
   have hbT : bilinearSlotInsertionCoefficient (I := I) (M := M) g 0
-      (connectionDifferenceEndomorphism (I := I) (M := M) g gT) =
+      (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gT) =
       connectionDifferenceSection (I := I) gT g :=
     (connectionDifferenceSection_eq_bilinearSlotInsertionCoefficient_zero
       (I := I) (M := M) g gT).symm
   have hbU : bilinearSlotInsertionCoefficient (I := I) (M := M) g 0
-      (connectionDifferenceEndomorphism (I := I) (M := M) g gU) =
+      (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU) =
       connectionDifferenceSection (I := I) gU g :=
     (connectionDifferenceSection_eq_bilinearSlotInsertionCoefficient_zero
       (I := I) (M := M) g gU).symm
   have h0 : covariantJetNormSq (I := I) (M := M) g 2
       (bilinearSlotInsertionCoefficient (I := I) (M := M) g 0
-          (connectionDifferenceEndomorphism (I := I) (M := M) g gT) -
+          (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gT) -
         bilinearSlotInsertionCoefficient (I := I) (M := M) g 0
-          (connectionDifferenceEndomorphism (I := I) (M := M) g gU)) ≤
+          (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU)) ≤
       (B0 R * D3 + B1 R * D2 + B1 R * A * D2) ^ 2 := by
     rw [hbT, hbU]
     exact hpair gT gU T U hT hU hTtie hUtie
@@ -858,26 +858,26 @@ theorem exists_bilinearSlotInsertionCoefficient_connectionDifferenceEndomorphism
   calc
     covariantJetNormSq (I := I) (M := M) g 2
         (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-            (connectionDifferenceEndomorphism (I := I) (M := M) g gT) -
+            (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gT) -
           bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-            (connectionDifferenceEndomorphism (I := I) (M := M) g gU)) =
+            (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU)) =
       covariantJetNormSq (I := I) (M := M) g 2
         (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-          (connectionDifferenceEndomorphism (I := I) (M := M) g gT -
-            connectionDifferenceEndomorphism (I := I) (M := M) g gU)) := by
+          (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gT -
+            deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU)) := by
       rw [DifferentialGeometry.Analysis.Sobolev.termSlotEndoCc_sub]
     _ ≤ (Module.finrank ℝ E : ℝ) ^ 2 *
         covariantJetNormSq (I := I) (M := M) g 2
           (bilinearSlotInsertionCoefficient (I := I) (M := M) g 0
-            (connectionDifferenceEndomorphism (I := I) (M := M) g gT -
-              connectionDifferenceEndomorphism (I := I) (M := M) g gU)) :=
+            (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gT -
+              deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU)) :=
       covariantJetNormSq_bilinearSlotInsertionCoefficient_two_le (I := I) (M := M) g _
     _ = (Module.finrank ℝ E : ℝ) ^ 2 *
         covariantJetNormSq (I := I) (M := M) g 2
           (bilinearSlotInsertionCoefficient (I := I) (M := M) g 0
-              (connectionDifferenceEndomorphism (I := I) (M := M) g gT) -
+              (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gT) -
             bilinearSlotInsertionCoefficient (I := I) (M := M) g 0
-              (connectionDifferenceEndomorphism (I := I) (M := M) g gU)) := by
+              (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU)) := by
       rw [DifferentialGeometry.Analysis.Sobolev.termSlotEndoCc_sub]
     _ ≤ (Module.finrank ℝ E : ℝ) ^ 2 *
         (B0 R * D3 + B1 R * D2 + B1 R * A * D2) ^ 2 :=
@@ -972,7 +972,7 @@ theorem exists_connectionDifferenceQuadraticCurvatureTerm_covariantJetNormSq_bou
             (connectionDifferenceQuadraticCurvatureTerm (I := I) (M := M) g gm) ≤
           C * (covariantJetNormSq (I := I) (M := M) g 2
                 (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-                  (connectionDifferenceEndomorphism (I := I) (M := M) g gm)) *
+                  (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gm)) *
               covariantJetNormSq (I := I) (M := M) g 2
                 (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gm)) := by
   obtain ⟨Ca, hCa, happ⟩ := exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 0 3 4
@@ -982,7 +982,7 @@ theorem exists_connectionDifferenceQuadraticCurvatureTerm_covariantJetNormSq_bou
       (connectionDifferenceQuadraticPairedTensor (I := I) (M := M) g gm) ≤
       Ca * (covariantJetNormSq (I := I) (M := M) g 2
             (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-              (connectionDifferenceEndomorphism (I := I) (M := M) g gm)) *
+              (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gm)) *
           covariantJetNormSq (I := I) (M := M) g 2
             (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gm)) := by
     rw [connectionDifferenceQuadraticPairedTensor]
@@ -992,7 +992,7 @@ theorem exists_connectionDifferenceQuadraticCurvatureTerm_covariantJetNormSq_bou
       (connectionDifferenceQuadraticComposedTensor (I := I) (M := M) g gm) ≤
       Ca * (covariantJetNormSq (I := I) (M := M) g 2
             (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-              (connectionDifferenceEndomorphism (I := I) (M := M) g gm)) *
+              (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gm)) *
           covariantJetNormSq (I := I) (M := M) g 2
             (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gm)) := by
     rw [connectionDifferenceQuadraticComposedTensor]
@@ -1013,15 +1013,15 @@ theorem exists_connectionDifferenceQuadraticCurvatureTerm_covariantJetNormSq_dif
               connectionDifferenceQuadraticCurvatureTerm (I := I) (M := M) g gU) ≤
           C * (covariantJetNormSq (I := I) (M := M) g 2
                   (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-                    (connectionDifferenceEndomorphism (I := I) (M := M) g gU)) *
+                    (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU)) *
                 covariantJetNormSq (I := I) (M := M) g 2
                   (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gT -
                     connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gU) +
               covariantJetNormSq (I := I) (M := M) g 2
                   (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-                      (connectionDifferenceEndomorphism (I := I) (M := M) g gT) -
+                      (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gT) -
                     bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-                      (connectionDifferenceEndomorphism (I := I) (M := M) g gU)) *
+                      (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU)) *
                 covariantJetNormSq (I := I) (M := M) g 2
                   (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gT)) := by
   obtain ⟨Ca, hCa, happ⟩ := exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 0 3 4
@@ -1031,59 +1031,59 @@ theorem exists_connectionDifferenceQuadraticCurvatureTerm_covariantJetNormSq_dif
       (connectionDifferenceQuadraticPairedTensor (I := I) (M := M) g gT - connectionDifferenceQuadraticPairedTensor (I := I) (M := M) g gU) ≤
       2 * Ca * (covariantJetNormSq (I := I) (M := M) g 2
               (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-                (connectionDifferenceEndomorphism (I := I) (M := M) g gU)) *
+                (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU)) *
             covariantJetNormSq (I := I) (M := M) g 2
               (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gT -
                 connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gU) +
           covariantJetNormSq (I := I) (M := M) g 2
               (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-                  (connectionDifferenceEndomorphism (I := I) (M := M) g gT) -
+                  (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gT) -
                 bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-                  (connectionDifferenceEndomorphism (I := I) (M := M) g gU)) *
+                  (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU)) *
             covariantJetNormSq (I := I) (M := M) g 2
               (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gT)) := by
     rw [quadB_tel]
     refine (Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
     have e1 := happ
       (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-        (connectionDifferenceEndomorphism (I := I) (M := M) g gU))
+        (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU))
       (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gT -
         connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gU)
     have e2 := happ
       (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-          (connectionDifferenceEndomorphism (I := I) (M := M) g gT) -
+          (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gT) -
         bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-          (connectionDifferenceEndomorphism (I := I) (M := M) g gU))
+          (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU))
       (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gT)
     linarith
   have hQAd : covariantJetNormSq (I := I) (M := M) g 2
       (connectionDifferenceQuadraticComposedTensor (I := I) (M := M) g gT - connectionDifferenceQuadraticComposedTensor (I := I) (M := M) g gU) ≤
       2 * Ca * (covariantJetNormSq (I := I) (M := M) g 2
               (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-                (connectionDifferenceEndomorphism (I := I) (M := M) g gU)) *
+                (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU)) *
             covariantJetNormSq (I := I) (M := M) g 2
               (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gT -
                 connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gU) +
           covariantJetNormSq (I := I) (M := M) g 2
               (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-                  (connectionDifferenceEndomorphism (I := I) (M := M) g gT) -
+                  (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gT) -
                 bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-                  (connectionDifferenceEndomorphism (I := I) (M := M) g gU)) *
+                  (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU)) *
             covariantJetNormSq (I := I) (M := M) g 2
               (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gT)) := by
     rw [quadA_tel]
     refine (Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
     have e1 := happ
       (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-        (connectionDifferenceEndomorphism (I := I) (M := M) g gU))
+        (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU))
       (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 3) 1)
         (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gT -
           connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gU))
     have e2 := happ
       (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-          (connectionDifferenceEndomorphism (I := I) (M := M) g gT) -
+          (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gT) -
         bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-          (connectionDifferenceEndomorphism (I := I) (M := M) g gU))
+          (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU))
       (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 3) 1)
         (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gT))
     rw [covariantJetNormSq_domDomCongrSection] at e1
@@ -1191,7 +1191,7 @@ theorem exists_deTurckLieCovariantDerivativeRemainderTensor_covariantJetNormSq_b
       hCc)
   have harm : covariantJetNormSq (I := I) (M := M) g 2
       (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-        (connectionDifferenceEndomorphism (I := I) (M := M) g gm)) ≤ (fr * Bs R * A) ^ 2 :=
+        (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gm)) ≤ (fr * Bs R * A) ^ 2 :=
     harmb gm P hPsymm hPtie hδ_le hδ0 hδP hδZ R A hR hA hP2 hP3
   have hhat : covariantJetNormSq (I := I) (M := M) g 2
       (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gm) ≤ (Bt R * A) ^ 2 :=
@@ -1438,7 +1438,7 @@ theorem exists_deTurckLieCovariantDerivativeRemainderTensor_covariantJetNormSq_d
     exact (hcurv (T - U)).trans (mul_le_mul_of_nonneg_left hTU2 hCc)
   have harmU : covariantJetNormSq (I := I) (M := M) g 2
       (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-        (connectionDifferenceEndomorphism (I := I) (M := M) g gmU)) ≤ (fr * Bs R * A) ^ 2 :=
+        (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gmU)) ≤ (fr * Bs R * A) ^ 2 :=
     harmb gmU Q hQsymm hQtie hδ_le hδ0 hδQ hδZ R A hR hA hQ2 hQ3
   have hhatT : covariantJetNormSq (I := I) (M := M) g 2
       (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gmT) ≤ (Bt R * A) ^ 2 :=
@@ -1452,9 +1452,9 @@ theorem exists_deTurckLieCovariantDerivativeRemainderTensor_covariantJetNormSq_d
     exact three_term_sq_le_weighted_product hpl21 hplA2 hd0 le_rfl
   have harmD : covariantJetNormSq (I := I) (M := M) g 2
       (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-          (connectionDifferenceEndomorphism (I := I) (M := M) g gmT) -
+          (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gmT) -
         bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-          (connectionDifferenceEndomorphism (I := I) (M := M) g gmU)) ≤
+          (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gmU)) ≤
       Ma R * (pl2 * D3 ^ 2) := by
     refine (harmp gmT gmU P Q hPsymm hQsymm hPtie hQtie
       hδ_le hδ0 hδP hδQ R A D3 D3 hR hA hD3 hD3
@@ -1467,7 +1467,7 @@ theorem exists_deTurckLieCovariantDerivativeRemainderTensor_covariantJetNormSq_d
     refine (hquadp gmT gmU).trans ?_
     have e1 : covariantJetNormSq (I := I) (M := M) g 2
         (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-          (connectionDifferenceEndomorphism (I := I) (M := M) g gmU)) *
+          (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gmU)) *
         covariantJetNormSq (I := I) (M := M) g 2
           (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gmT -
             connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gmU) ≤
@@ -1485,9 +1485,9 @@ theorem exists_deTurckLieCovariantDerivativeRemainderTensor_covariantJetNormSq_d
         (mul_nonneg hpl20 hd0)
     have e2 : covariantJetNormSq (I := I) (M := M) g 2
         (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-            (connectionDifferenceEndomorphism (I := I) (M := M) g gmT) -
+            (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gmT) -
           bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-            (connectionDifferenceEndomorphism (I := I) (M := M) g gmU)) *
+            (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gmU)) *
         covariantJetNormSq (I := I) (M := M) g 2
           (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gmT) ≤
         Ma R * (Bt R) ^ 2 * ((1 + A) ^ 4 * D3 ^ 2) := by
@@ -1778,11 +1778,11 @@ theorem exists_deTurckLieCovariantDerivativeRemainder_covariantJetNormSq_differe
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖ ≤ N →
         ∀ {s : ℝ}, s ∈ Set.Icc (0 : ℝ) 1 →
       covariantJetNormSq (I := I) (M := M) g 2
-          ((deTurckLieCovariantDerivativeTermField (I := I) (M := M) g
+          ((deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g
               (metricPerturbationPath (I := I) g T 0 hδT hδZ s) g -
             deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδT hδZ
               lieDecompositionQ lieDecompositionEps s) -
-          (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g
+          (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g
               (metricPerturbationPath (I := I) g U 0 hδU hδZ s) g -
             deTurckLieTopOrderPairingFamily (I := I) (M := M) g U hδU hδZ
               lieDecompositionQ lieDecompositionEps s)) ≤
@@ -1885,7 +1885,7 @@ theorem exists_deTurckLieCovariantDerivativeRemainder_covariantJetNormSq_differe
     rw [hu]
     linarith [sq_nonneg D3]
   have hUT :
-      deTurckLieCovariantDerivativeTermField (I := I) (M := M) g gmT g -
+      deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gmT g -
         deTurckLieCovariantDerivativeDecompositionPairTraceFamily (I := I) (M := M)
           g T hδT hδZ
             ![Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2,
@@ -1901,7 +1901,7 @@ theorem exists_deTurckLieCovariantDerivativeRemainder_covariantJetNormSq_differe
     rw [hgmT]
     exact lieCov_residual (I := I) (M := M) g T hδ_lt hδT hδZ hT hs
   have hUU :
-      deTurckLieCovariantDerivativeTermField (I := I) (M := M) g gmU g -
+      deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gmU g -
         deTurckLieCovariantDerivativeDecompositionPairTraceFamily (I := I) (M := M)
           g U hδU hδZ
             ![Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2,
@@ -2071,7 +2071,8 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Sobolev
-  (iteratedCovGrad iteratedCovGrad_succ iteratedCovGrad_zero metricConnectionDifferenceLoweredCoefficient
+  (deTurckLieConnectionDifferenceDerivCoeffField deTurckLieCovariantDerivativeInsertionField
+   iteratedCovGrad iteratedCovGrad_succ iteratedCovGrad_zero metricConnectionDifferenceLoweredCoefficient
    rsDomDomCongrSection rsDomDomCongrSection_toSection)
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 open DifferentialGeometry.Analysis.Spectral (operatorFieldApply operatorFieldApplication_add_left operatorFieldApplication_add_right operatorFieldApply_assoc operatorFieldApplication_smul_left operatorFieldApplication_smul_right operatorFieldApplication_sub_left operatorFieldApplication_toSection ccOperatorFieldComp operatorFieldComposition_toSection operatorFieldComposition_zero_eq_operatorFieldApply ccInputSlotSymm ccInputSlotSymm ccOperatorFieldComp ccSlotSwapField ccSlotSwapField_toSection deTurckLieTopOrderPairingFamily lieCorrectionZeroMixedConnection lieCorrectionZeroKappa lieCorrectionZeroRiemann lieCorrectionZeroVectorBundle lieCorrectionZeroField operatorFieldApply permCoeff ricciConnectionDifferenceQuadraticTerm ricciConnectionDifferenceQuadraticKernel rsDomDomCongr slotExtend slotSwapFib slotSwapFib_apply slotExtendFib_apply slotExtend_toSection slotExtendIter ccTensor02Symm_eq_self tail_base_split toModel_rsDomDomCongr_apply)
@@ -3277,7 +3278,7 @@ theorem lowerScalePathIntegrand_decomposition
       let gm := metricPerturbationPath (I := I) g T 0 hδ hδZ s
       ((((-2 : ℝ) •
             RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gm (s • T) +
-          (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g gm g -
+          (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gm g -
             deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδ hδZ
               lieDecompositionQ lieDecompositionEps s)) +
         lieCorrectionZeroVectorBundle (I := I) (M := M) g gm) +
@@ -3291,14 +3292,14 @@ theorem lowerScalePathIntegrand_decomposition
   have hlie :
       deTurckLieCoeffField (I := I) (M := M) g gm g +
           lieCorrectionZeroField (I := I) (M := M) g gm g - Q =
-        (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g gm g - Q) +
+        (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gm g - Q) +
           lieCorrectionZeroVectorBundle (I := I) (M := M) g gm +
           lieCorrectionZeroMixedConnection (I := I) (M := M) g gm g +
           lieCorrectionZeroRiemann (I := I) (M := M) g gm := by
     calc
-      _ = (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g gm g - Q) +
+      _ = (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gm g - Q) +
           (lieCorrectionZeroField (I := I) (M := M) g gm g +
-            deTurckLieEndoTermField (I := I) (M := M) g gm g) := by
+            deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g gm g) := by
         rw [deTurckLieCoeffField_eq_covDerivTerm_add_endoTerm]
         abel
       _ = _ := by

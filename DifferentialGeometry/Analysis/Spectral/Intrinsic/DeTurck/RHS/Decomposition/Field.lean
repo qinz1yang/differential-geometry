@@ -219,27 +219,20 @@ theorem rhsDecomposition_eq
     dsimp only [P]
     rw [bilin_smul (I := I) (M := M),
       bilin_smul (I := I) (M := M), hTsymm x v w]
-  have hlie :
-      deTurckLieCovariantDerivativeTermField (I := I) (M := M) g g1 g_bg +
-          deTurckLieEndoTermField (I := I) (M := M) g g1 g_bg =
-        deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g g1 g_bg +
-          deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g g1 g_bg := by
-    rw [← deTurckLieCoeffField_eq_covDerivTerm_add_endoTerm,
-      deTurckLieConnectionDifferenceDerivCoeffField_add_deTurckLieCovariantDerivativeInsertionField]
   rw [rhsDecomposition0]
   rw [ricciDecomposition_eq (I := I) (M := M) g g1 P htie hPsymm]
   rw [lieDecomposition0]
   rw [show
-    deTurckLieCovariantDerivativeTermField (I := I) (M := M) g g1 g_bg -
+    deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g g1 g_bg -
           deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hdelta hdeltaZ
             lieDecompositionQ lieDecompositionEps s +
-          deTurckLieEndoTermField (I := I) (M := M) g g1 g_bg +
+          deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g g1 g_bg +
           lieCorrectionZeroField (I := I) (M := M) g g1 g_bg =
-        (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g g1 g_bg +
-          deTurckLieEndoTermField (I := I) (M := M) g g1 g_bg) +
+        (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g g1 g_bg +
+          deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g g1 g_bg) +
           lieCorrectionZeroField (I := I) (M := M) g g1 g_bg -
           deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hdelta hdeltaZ
-            lieDecompositionQ lieDecompositionEps s by module, hlie]
+            lieDecompositionQ lieDecompositionEps s by module]
   module
 
 end DifferentialGeometry.RicciFlow.IntrinsicSpectral

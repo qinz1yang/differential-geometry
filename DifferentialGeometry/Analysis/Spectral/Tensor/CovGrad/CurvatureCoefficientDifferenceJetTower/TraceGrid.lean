@@ -318,11 +318,11 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
   have hP4jets : ∀ l : ℕ,
       riemannianFiberNormSq (I := I) (M := M) g₀ 6 (4 + l) x
         ((iteratedCovGrad (I := I) g₀ 6 4 l
-          (pureDoubleTraceField (I := I) (M := M) g₀ g₁ 4)).toSection x) ≤
+          (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 4)).toSection x) ≤
       (2 * K4 l + 2 * c4) * Ggrid l := by
     intro l
     have hsec : (iteratedCovGrad (I := I) g₀ 6 4 l
-        (pureDoubleTraceField (I := I) (M := M) g₀ g₁ 4)).toSection x =
+        (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 4)).toSection x =
         (iteratedCovGrad (I := I) g₀ 6 4 l
           (ccOperatorFieldComp (I := I) (M := M) g₀ 6 6 4
             (cometricDoubleTraceField (I := I) g₀ 4)
@@ -330,7 +330,7 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
               (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))).toSection x +
         (iteratedCovGrad (I := I) g₀ 6 4 l
           (cometricDoubleTraceField (I := I) g₀ 4)).toSection x := by
-      rw [show pureDoubleTraceField (I := I) (M := M) g₀ g₁ 4 =
+      rw [show cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 4 =
           ccOperatorFieldComp (I := I) (M := M) g₀ 6 6 4
             (cometricDoubleTraceField (I := I) g₀ 4)
             (slotInsertEndoCc (I := I) (M := M) g₀ 5
@@ -367,7 +367,7 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
           (cometricDoubleTraceField (I := I) g₀ 2)
           (slotInsertEndoCc (I := I) (M := M) g₀ 3
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
-        (pureDoubleTraceField (I := I) (M := M) g₀ g₁ 4) +
+        (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 4) +
       ccOperatorFieldComp (I := I) (M := M) g₀ 6 4 2
         (cometricDoubleTraceField (I := I) g₀ 2)
         (ccOperatorFieldComp (I := I) (M := M) g₀ 6 6 4
@@ -376,12 +376,12 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))) := by
     rw [show pairTraceOp (I := I) (M := M) g₀ g₁ =
         ccOperatorFieldComp (I := I) (M := M) g₀ 6 4 2
-          (pureDoubleTraceField (I := I) (M := M) g₀ g₁ 2)
-          (pureDoubleTraceField (I := I) (M := M) g₀ g₁ 4) from rfl]
+          (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 2)
+          (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 4) from rfl]
     rw [pureDoubleTraceField_cross_split (I := I) (M := M) g₀ g₁ 2]
     rw [operatorFieldComposition_add_left (I := I) (M := M) g₀ 6 4 2]
     conv_lhs =>
-      rw [show pureDoubleTraceField (I := I) (M := M) g₀ g₁ 4 =
+      rw [show cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 4 =
           ccOperatorFieldComp (I := I) (M := M) g₀ 6 6 4
             (cometricDoubleTraceField (I := I) g₀ 4)
             (slotInsertEndoCc (I := I) (M := M) g₀ 5
@@ -393,7 +393,7 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
     rw [pairTraceOp_self_eq (I := I) (M := M) g₀]
     rw [phiDtPair]
     conv_rhs =>
-      rw [show pureDoubleTraceField (I := I) (M := M) g₀ g₁ 4 =
+      rw [show cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 4 =
           ccOperatorFieldComp (I := I) (M := M) g₀ 6 6 4
             (cometricDoubleTraceField (I := I) g₀ 4)
             (slotInsertEndoCc (I := I) (M := M) g₀ 5
@@ -413,7 +413,7 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
           (cometricDoubleTraceField (I := I) g₀ 2)
           (slotInsertEndoCc (I := I) (M := M) g₀ 3
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
-        (pureDoubleTraceField (I := I) (M := M) g₀ g₁ 4) +
+        (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 4) +
       ccOperatorFieldComp (I := I) (M := M) g₀ 6 4 2
         (cometricDoubleTraceField (I := I) g₀ 2)
         (ccOperatorFieldComp (I := I) (M := M) g₀ 6 6 4
@@ -426,7 +426,7 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
             (cometricDoubleTraceField (I := I) g₀ 2)
             (slotInsertEndoCc (I := I) (M := M) g₀ 3
               (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
-          (pureDoubleTraceField (I := I) (M := M) g₀ g₁ 4))).toSection x +
+          (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 4))).toSection x +
       (iteratedCovGrad (I := I) g₀ 6 2 j
         (ccOperatorFieldComp (I := I) (M := M) g₀ 6 4 2
           (cometricDoubleTraceField (I := I) g₀ 2)
@@ -445,7 +445,7 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
             (cometricDoubleTraceField (I := I) g₀ 2)
             (slotInsertEndoCc (I := I) (M := M) g₀ 3
               (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
-          (pureDoubleTraceField (I := I) (M := M) g₀ g₁ 4))).toSection x) ≤
+          (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 4))).toSection x) ≤
       (operatorFieldApplicationGdiag (E := E) j *
         ∑ m ∈ Finset.range (j + 1), ∑ l ∈ Finset.range (j + 1 - m),
           K2 m * (2 * K4 l + 2 * c4) * gridSumPairCount (m + 1) (l + 1)) * Ggrid j := by
@@ -455,7 +455,7 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
         (cometricDoubleTraceField (I := I) g₀ 2)
         (slotInsertEndoCc (I := I) (M := M) g₀ 3
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
-      (pureDoubleTraceField (I := I) (M := M) g₀ g₁ 4) x) ?_
+      (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 4) x) ?_
     have hA : ∀ m : ℕ,
         riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + m) x
           ((iteratedCovGrad (I := I) g₀ 4 2 m
@@ -518,7 +518,7 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
               (cometricDoubleTraceField (I := I) g₀ 2)
               (slotInsertEndoCc (I := I) (M := M) g₀ 3
                 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
-            (pureDoubleTraceField (I := I) (M := M) g₀ g₁ 4))).toSection x) +
+            (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 4))).toSection x) +
       2 * riemannianFiberNormSq (I := I) (M := M) g₀ 6 (2 + j) x
         ((iteratedCovGrad (I := I) g₀ 6 2 j
           (ccOperatorFieldComp (I := I) (M := M) g₀ 6 4 2

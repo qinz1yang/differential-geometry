@@ -18,7 +18,7 @@ open DifferentialGeometry.Analysis.Spectral (ccTensorToHs deTurckLieTopOrderPair
   lieCorrectionZeroVectorBundle lieCorrectionZeroField tail_base_split)
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev (covariantJetNormSq
+open DifferentialGeometry.Analysis.Sobolev (covariantJetNormSq deTurckLieConnectionDifferenceDerivCoeffField
   covariantJetNormSq_add_le covariantJetNormSq_smul)
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
@@ -170,10 +170,10 @@ theorem exists_pathIntegrand_covariantJetNormSq_tame_difference_bound
       RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmU (s • U)
     with hY1
   set Y2 : SmoothCcTensor g 2 2 :=
-    (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g gmT g -
+    (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gmT g -
         deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδT hδZ
           lieDecompositionQ lieDecompositionEps s) -
-      (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g gmU g -
+      (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gmU g -
         deTurckLieTopOrderPairingFamily (I := I) (M := M) g U hδU hδZ
           lieDecompositionQ lieDecompositionEps s) with hY2
   set Y3 : SmoothCcTensor g 2 2 :=
@@ -468,11 +468,11 @@ private theorem exists_pathIntegrand_covariantJetNormSq_difference_bound
             (add_nonneg (by norm_num) (sq_nonneg A))))
       _ = 2 * K * F := by simp only [F]; ring
   have hXl : covariantJetNormSq (I := I) (M := M) g 2
-      ((deTurckLieCovariantDerivativeTermField (I := I) (M := M) g
+      ((deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g
             (metricPerturbationPath (I := I) g T 0 hδT hδZ s) g -
           deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδT hδZ
             lieDecompositionQ lieDecompositionEps s) -
-        (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g
+        (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g
             (metricPerturbationPath (I := I) g U 0 hδU hδZ s) g -
           deTurckLieTopOrderPairingFamily (I := I) (M := M) g U hδU hδZ
             lieDecompositionQ lieDecompositionEps s)) ≤ Zl ^ 2 := by
@@ -517,10 +517,10 @@ private theorem exists_pathIntegrand_covariantJetNormSq_difference_bound
     RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmT (s • T) -
       RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmU (s • U) with hY1_def
   set Y2 : SmoothCcTensor g 2 2 :=
-    (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g gmT g -
+    (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gmT g -
         deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδT hδZ
           lieDecompositionQ lieDecompositionEps s) -
-      (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g gmU g -
+      (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gmU g -
         deTurckLieTopOrderPairingFamily (I := I) (M := M) g U hδU hδZ
           lieDecompositionQ lieDecompositionEps s) with hY2_def
   set Y3 : SmoothCcTensor g 2 2 :=

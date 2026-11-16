@@ -92,7 +92,7 @@ def backgroundRiemannCommWeightKernel (g₀ : SmoothRiemannianMetric I M) : Smoo
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private lemma cometricDoubleTraceCc_eq_secondMetric (g₀ g₁ : SmoothRiemannianMetric I M) (s : ℕ) :
-    cometricDoubleTraceCc (I := I) (M := M) g₀ g₁ s =
+    cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ s =
       secondMetricCometricDoubleTraceField (I := I) (M := M) g₀ g₁ s := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
@@ -127,7 +127,7 @@ omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem palatiniBackgroundRComm_eq_decomposition (g₀ g : SmoothRiemannianMetric I M) :
     ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g₀ g =
       ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2
-        (cometricDoubleTraceCc (I := I) (M := M) g₀ g 2)
+        (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g 2)
         (backgroundRiemannCommWeightKernel (I := I) (M := M) g₀) := by
   rw [cometricDoubleTraceCc_eq_secondMetric, backgroundRiemannCommWeightKernel_eq]
   exact bgRCommCoeffField_eq_decomposition (I := I) (M := M) g₀ g
@@ -891,7 +891,7 @@ theorem ricciOrderZeroBackgroundRCommCoeffField_metricPerturbationPath_covariant
               (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2)).toSection q.1) (Y q.1) := rfl
       _ = (show Tensor0SSpace 2 I q.1 →L[ℝ] Tensor0SSpace 2 I q.1 from
             (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2
-              (cometricDoubleTraceCc (I := I) (M := M) g₀
+              (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 2)
               (backgroundRiemannCommWeightKernel (I := I) (M := M) g₀)).toSection q.1) (Y q.1) := by
           rw [palatiniBackgroundRComm_eq_decomposition (I := I) (M := M) g₀

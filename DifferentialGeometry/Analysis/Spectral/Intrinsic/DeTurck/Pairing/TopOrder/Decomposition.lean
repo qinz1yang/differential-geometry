@@ -66,7 +66,7 @@ def ricciPalatiniHalfCoefficient (g g₁ : SmoothRiemannianMetric I M) :
 
 def ricciPalatiniZeroOrderContraction (g g₁ g_bg : SmoothRiemannianMetric I M) :
     SmoothCcTensor g 2 2 :=
-  ((deTurckLieEndoTermField (I := I) (M := M) g g₁ g_bg +
+  ((deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g g₁ g_bg +
       lieCorrectionZeroField (I := I) (M := M) g g₁ g_bg) +
     metricPrincipalDefectCurvCoeff (I := I) g g₁) -
       backgroundZeroOrderCoefficient (I := I) (M := M) g g_bg

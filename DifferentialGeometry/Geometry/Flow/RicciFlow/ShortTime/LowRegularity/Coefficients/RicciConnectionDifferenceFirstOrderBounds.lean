@@ -47,13 +47,13 @@ omit [I.Boundaryless] in
 private theorem pure_eq
     (g₀ g₁ : SmoothRiemannianMetric I M) :
     cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁ =
-      lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 2 := rfl
+      cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 2 := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 private theorem lieCorrectionZeroPureDT_eq_pureTrace
     (g₀ g₁ : SmoothRiemannianMetric I M) :
-    lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 2 =
+    cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 2 =
       pureTrace (I := I) (M := M) g₀ g₁ 2 := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in

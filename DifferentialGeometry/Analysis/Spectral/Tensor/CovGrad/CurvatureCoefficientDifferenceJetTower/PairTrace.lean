@@ -971,15 +971,6 @@ instance tensorRSModelNormedSpaceCurvatureCoefficient {r s : ℕ} :
     NormedSpace ℝ (TensorRSModel r s ℝ E) :=
   Tensor0SBundle.tensorRSModelNormedSpace r s
 
-set_option backward.isDefEq.respectTransparency false in
-def pureDoubleTraceField (g₀ g₁ : SmoothRiemannianMetric I M) (s : ℕ) :
-    SmoothCcTensor g₀ (s + 2) s where
-  toSection :=
-    { toFun := fun x : M =>
-        (show TensorRSSpace (s + 2) s I x from cometricDoubleTraceFib (I := I) g₁ s x)
-      contMDiff_toFun := cometricDoubleTraceFib_contMDiff (I := I) g₁ s }
-  hasCompactSupport := HasCompactSupport.of_compactSpace _
-
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 lemma operatorFieldComposition_slotInsert_id_eq (g₀ : SmoothRiemannianMetric I M) (s c : ℕ)
@@ -1016,7 +1007,7 @@ set_option backward.isDefEq.respectTransparency false in
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
 lemma pureDoubleTraceField_eq_trace_fullRaised (g₀ g₁ : SmoothRiemannianMetric I M)
     (s : ℕ) :
-    pureDoubleTraceField (I := I) (M := M) g₀ g₁ s =
+    cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ s =
       ccOperatorFieldComp (I := I) (M := M) g₀ (s + 2) (s + 2) s
         (cometricDoubleTraceField (I := I) g₀ s)
         (slotInsertEndoCc (I := I) (M := M) g₀ (s + 1)
@@ -1032,7 +1023,7 @@ lemma pureDoubleTraceField_eq_trace_fullRaised (g₀ g₁ : SmoothRiemannianMetr
   intro mm
   have hLHS : Tensor0SSpace.toModel
       ((show Tensor0SSpace (s + 2) I x →L[ℝ] Tensor0SSpace s I x from
-        (pureDoubleTraceField (I := I) (M := M) g₀ g₁ s).toSection x) Z) mm =
+        (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ s).toSection x) Z) mm =
       ∑ c : Fin (Module.finrank ℝ E),
         Tensor0SSpace.toModel Z
           (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
@@ -1040,7 +1031,7 @@ lemma pureDoubleTraceField_eq_trace_fullRaised (g₀ g₁ : SmoothRiemannianMetr
             (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
               (smoothOrthoFrame (I := I) g₁ x c x)) mm)) := by
     rw [show ((show Tensor0SSpace (s + 2) I x →L[ℝ] Tensor0SSpace s I x from
-        (pureDoubleTraceField (I := I) (M := M) g₀ g₁ s).toSection x) Z) =
+        (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ s).toSection x) Z) =
         cometricDoubleTraceFib (I := I) g₁ s x Z from rfl]
     rw [cometricDoubleTraceFib_toModel (I := I) g₁ s x Z]
     rw [modelDoubleTrace_apply (E := E) s (cometricLmodel (I := I) g₁ x)]
@@ -1169,8 +1160,8 @@ lemma pureDoubleTraceField_eq_trace_fullRaised (g₀ g₁ : SmoothRiemannianMetr
 
 def pairTraceOp (g₀ gm : SmoothRiemannianMetric I M) : SmoothCcTensor g₀ 6 2 :=
   ccOperatorFieldComp (I := I) (M := M) g₀ 6 4 2
-    (pureDoubleTraceField (I := I) (M := M) g₀ gm 2)
-    (pureDoubleTraceField (I := I) (M := M) g₀ gm 4)
+    (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ gm 2)
+    (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ gm 4)
 
 omit [I.Boundaryless] in
 set_option backward.isDefEq.respectTransparency false in
@@ -1380,7 +1371,7 @@ omit [I.Boundaryless] in
 set_option backward.isDefEq.respectTransparency false in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 lemma pureDoubleTraceField_self_eq (g₀ : SmoothRiemannianMetric I M) (s : ℕ) :
-    pureDoubleTraceField (I := I) (M := M) g₀ g₀ s = cometricDoubleTraceField (I := I) g₀ s := by
+    cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₀ s = cometricDoubleTraceField (I := I) g₀ s := by
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
@@ -1397,7 +1388,7 @@ lemma pairTraceOp_self_eq (g₀ : SmoothRiemannianMetric I M) :
 omit [I.Boundaryless] in
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
 lemma pureDoubleTraceField_cross_split (g₀ g₁ : SmoothRiemannianMetric I M) (s : ℕ) :
-    pureDoubleTraceField (I := I) (M := M) g₀ g₁ s =
+    cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ s =
       ccOperatorFieldComp (I := I) (M := M) g₀ (s + 2) (s + 2) s
         (cometricDoubleTraceField (I := I) g₀ s)
         (slotInsertEndoCc (I := I) (M := M) g₀ (s + 1)
@@ -1415,7 +1406,7 @@ end CurvatureCoefficientDifferenceJetTower
 
 noncomputable def pureTrace (g₀ g₁ : SmoothRiemannianMetric I M) (s : ℕ) :
     SmoothCcTensor g₀ (s + 2) s :=
-  pureDoubleTraceField (I := I) (M := M) g₀ g₁ s
+  cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ s
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in

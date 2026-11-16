@@ -48,7 +48,7 @@ omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem covariantDerivativeTermField_eq_deTurckLieConnectionDifferenceDerivativeCoeffField
     (g₀ g₁ g_bg : SmoothRiemannianMetric I M) :
-    deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀ g₁ g_bg =
+    deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀ g₁ g_bg =
       deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀ g₁ g_bg := by
   apply SmoothCcTensor.ext
   refine ContMDiffSection.ext (fun x => ?_)
@@ -59,7 +59,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem endomorphismTermField_eq_deTurckLieCovariantDerivativeInsertionCoeffField
     (g₀ g₁ g_bg : SmoothRiemannianMetric I M) :
-    deTurckLieEndoTermField (I := I) (M := M) g₀ g₁ g_bg =
+    deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g_bg =
       deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g_bg := by
   apply SmoothCcTensor.ext
   refine ContMDiffSection.ext (fun x => ?_)
@@ -91,7 +91,7 @@ theorem covariantDerivativeTermField_metricPerturbationPath_covariantJetJointSmo
       (ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ)
     (g_bg : SmoothRiemannianMetric I M) :
     linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2
-      (fun s => deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+      (fun s => deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
         (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg) (δ := δ) (δ' := δ) := by
   have h := deTurckLieConnectionDifferenceDerivativeBiContrFib_metricPerturbationPath_jointContMDiffOn (I := I) (M := M)
     g₀ T 0 hδ hδZ g_bg
@@ -106,7 +106,7 @@ theorem endomorphismTermField_metricPerturbationPath_covariantJetJointSmoothness
       (ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ)
     (g_bg : SmoothRiemannianMetric I M) :
     linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2
-      (fun s => deTurckLieEndoTermField (I := I) (M := M) g₀
+      (fun s => deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀
         (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg) (δ := δ) (δ' := δ) := by
   have hC := deTurckLieCoeffField_metricPerturbationPath_jointContMDiff (I := I)
     g₀ T 0 hδ hδZ g_bg
@@ -116,23 +116,23 @@ theorem endomorphismTermField_metricPerturbationPath_covariantJetJointSmoothness
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ))
     (fun p : M × ℝ => (deTurckLieCoeffField (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ p.2) g_bg).toSection p.1)
-    (fun p : M × ℝ => (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+    (fun p : M × ℝ => (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ p.2) g_bg).toSection p.1)
     hC hA
   refine hsub.congr (fun p _ => ?_)
   refine congrArg (fun t => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 2 2 ℝ E)
     (E := fun z : M => Tensor0SBundle.TensorRSSpace 2 2 I z) p.1 t) ?_
-  change (deTurckLieEndoTermField (I := I) (M := M) g₀
+  change (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ p.2) g_bg).toSection p.1 =
     (deTurckLieCoeffField (I := I) (M := M) g₀
         (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ p.2) g_bg).toSection p.1
-      - (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+      - (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
         (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ p.2) g_bg).toSection p.1
-  have hsplit : deTurckLieEndoTermField (I := I) (M := M) g₀
+  have hsplit : deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ p.2) g_bg =
       deTurckLieCoeffField (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ p.2) g_bg
-        - deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+        - deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ p.2) g_bg := by
     rw [eq_sub_iff_add_eq, add_comm]
     exact (deTurckLieCoeffField_eq_covDerivTerm_add_endoTerm (I := I) (M := M) g₀
@@ -343,13 +343,8 @@ def palatiniAlphaA (g₀ g₁ g_bg : SmoothRiemannianMetric I M) : SmoothCcTenso
   domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1)
     (covGrad (I := I) (M := M) g₀ 0 1 (palatiniOmega (I := I) (M := M) g₀ g₁ g_bg))
 
-def palatiniConnectionDifferenceRaised (g₀ g₁ : SmoothRiemannianMetric I M) : SmoothCcTensor g₀ 1 2 :=
-  cometricRaiseSlot0Field (I := I) (M := M) g₀ 1
-    (domDomCongrSection (I := I) g₀ (Equiv.swap (1 : Fin 3) 2)
-      (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁))
-
 def palatiniAlphaB (g₀ g₁ g_bg : SmoothRiemannianMetric I M) : SmoothCcTensor g₀ 0 2 :=
-  ccOperatorFieldComp (I := I) (M := M) g₀ 0 1 2 (palatiniConnectionDifferenceRaised (I := I) (M := M) g₀ g₁)
+  ccOperatorFieldComp (I := I) (M := M) g₀ 0 1 2 (connectionDifferenceRaisedSwapSlot0 (I := I) (M := M) g₀ g₁)
     (palatiniOmega (I := I) (M := M) g₀ g₁ g_bg)
 
 def palatiniAlpha (g₀ g₁ g_bg : SmoothRiemannianMetric I M) : SmoothCcTensor g₀ 0 2 :=
@@ -582,7 +577,7 @@ private lemma palatiniAlphaB_unitModel_apply (g₀ g₁ g_bg : SmoothRiemannianM
   rw [unitModel, palatiniAlphaB, operatorFieldComposition_toSection]
   rw [ContinuousLinearMap.comp_apply]
   rw [palatiniOmega_toSection_unit_eq_flat (I := I) (M := M) g₀ g₁ g_bg x]
-  rw [palatiniConnectionDifferenceRaised, cometricRaiseSlot0Field_toSection]
+  rw [connectionDifferenceRaisedSwapSlot0, cometricRaiseSlot0Field_toSection]
   set D : Tensor0SSpace 3 I x :=
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
       (domDomCongrSection (I := I) g₀ (Equiv.swap (1 : Fin 3) 2)

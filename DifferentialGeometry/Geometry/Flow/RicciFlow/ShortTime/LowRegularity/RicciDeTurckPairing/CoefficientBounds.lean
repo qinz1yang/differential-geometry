@@ -23,7 +23,8 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Sobolev
-  (termSlotEndoCc_toSection termSlotFib termSlotFib_apply_eval metricConnectionDifferenceLoweredCoefficient
+  (deTurckLieConnectionDifferenceDerivativeConnTermPt deTurckLieConnectionDifferenceDerivCoeffField
+   termSlotEndoCc_toSection termSlotFib termSlotFib_apply_eval metricConnectionDifferenceLoweredCoefficient
    rsDomDomCongrSection_toSection)
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 open DifferentialGeometry.Analysis.Spectral (operatorFieldApply operatorFieldApplication_add_left operatorFieldApply_assoc operatorFieldApplication_smul_right operatorFieldApplication_toSection ccOperatorFieldComp operatorFieldComposition_smul_right ccOperatorFieldComp_sub_right operatorFieldComposition_toSection operatorFieldComposition_zero_eq_operatorFieldApply deTurckLieTopOrderPairingFamily metricComparisonEndomorphismField permCoeff pureTrace pureTrace_toSection rsDomDomCongr slotExtend slotExtend_sub slotExtendIter toModel_rsDomDomCongr_apply)
@@ -875,7 +876,7 @@ theorem deTurckLieCovariantDerivativeSecondOrderCoefficient_eq_permuted_connecti
   intro v
   change Tensor0SSpace.toModel
       (termSlotFib (I := I) (M := M) 2 x
-        (connectionDifferenceEndomorphism (I := I) (M := M) g gm x) D) v =
+        (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gm x) D) v =
     Tensor0SSpace.toModel
       ((rsDomDomCongr Analysis.Spectral.ricciQuadraticPermutationSwapBlocks
         ((connectionDifferenceContravariantInsertionField (I := I) g gm).toSection x)) D) v
@@ -1316,7 +1317,7 @@ theorem deTurckLieCovariantDerivative_affineZero_decomposition
         (0 : SmoothCcTensor g 0 2)) δ)
     {s : ℝ} (hs : s ∈ Set.Icc (0 : ℝ) 1) :
     let gm := metricPerturbationPath (I := I) g T 0 hδ hδZ s
-    (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g gm g -
+    (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gm g -
         deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδ hδZ
           lieDecompositionQ lieDecompositionEps s) -
       lieCorrectionQuadraticZeroCoefficient (I := I) (M := M) g gm =
@@ -1898,6 +1899,7 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Sobolev
   (cometricCastG0 covariantJetNormSq covariantJetNormSq_add_le covariantJetNormSq_nonneg
+    deTurckLieConnectionDifferenceDerivCoeffField
     covariantJetNormSq_reindexCoefficientInputSlots covariantJetNormSq_rsDomDomCongrSection
     covariantJetNormSq_slotExtend_le covariantJetNormSq_smul covariantJetNormSq_sub_le
     covariantJetNormSq_sum_six_le exists_covariantJetNormSq_two_operatorFieldComposition_le iteratedCovGrad
@@ -1950,7 +1952,7 @@ noncomputable def lowOrderZeroCoefficientPath
         (0 : SmoothCcTensor g 0 2)) δ)
     (s : ℝ) : SmoothCcTensor g 2 2 :=
   let gm := metricPerturbationPath (I := I) g T 0 hδ hδZ s
-  (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g gm g -
+  (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gm g -
       deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδ hδZ
         lieDecompositionQ lieDecompositionEps s) +
     lieCorrectionZeroRiemann (I := I) (M := M) g gm
@@ -2015,7 +2017,7 @@ theorem affineLowOrderZeroCoefficientPath_eq
   dsimp only
   rw [affineLowOrderZeroCoefficientPath, lowOrderZeroCoefficientPath]
   calc
-    (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g
+    (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g
           (metricPerturbationPath (I := I) g T 0 hδ hδZ s) g -
         deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδ hδZ
           lieDecompositionQ lieDecompositionEps s) +
@@ -2023,7 +2025,7 @@ theorem affineLowOrderZeroCoefficientPath_eq
             (metricPerturbationPath (I := I) g T 0 hδ hδZ s) -
         lieCorrectionQuadraticZeroCoefficient (I := I) (M := M) g
           (metricPerturbationPath (I := I) g T 0 hδ hδZ s) =
-      ((deTurckLieCovariantDerivativeTermField (I := I) (M := M) g
+      ((deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g
             (metricPerturbationPath (I := I) g T 0 hδ hδZ s) g -
           deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδ hδZ
             lieDecompositionQ lieDecompositionEps s) -
@@ -2793,7 +2795,7 @@ theorem lowOrderZeroCoefficientPath_jointlySmooth
   change JointlySmoothCcTensorFamily (I := I) g 2 2
     (metricPerturbationPathDomain (δ := δ) (δ' := δ))
     (fun t =>
-      (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g
+      (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g
           (metricPerturbationPath (I := I) g T 0 hδ hδZ t) g -
         deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδ hδZ
           lieDecompositionQ lieDecompositionEps t) +

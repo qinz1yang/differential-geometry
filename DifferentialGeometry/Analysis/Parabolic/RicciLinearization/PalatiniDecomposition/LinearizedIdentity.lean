@@ -364,7 +364,7 @@ theorem exists_deTurckLieCovariantDerivativeTerm_basepointBackground_pairTraceRe
           (ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ),
         (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R) →
         linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2
-          (fun s => deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+          (fun s => deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀
             - deTurckLieCovariantDerivativeDecompositionPairTraceFamily (I := I) (M := M) g₀ T hδ hδZ
               ![Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2,
@@ -373,7 +373,7 @@ theorem exists_deTurckLieCovariantDerivativeTerm_basepointBackground_pairTraceRe
               ![(-1 : ℝ), -1, 1] s) (δ := δ) (δ' := δ) ∧
         (∀ s ∈ Set.Icc (0 : ℝ) 1, ∀ x : M,
           riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
-            ((deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+            ((deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀
               - deTurckLieCovariantDerivativeDecompositionPairTraceFamily (I := I) (M := M) g₀ T hδ hδZ
                 ![Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2,
@@ -382,7 +382,7 @@ theorem exists_deTurckLieCovariantDerivativeTerm_basepointBackground_pairTraceRe
                 ![(-1 : ℝ), -1, 1] s).toSection x) ≤ Λ ^ 2) ∧
         (∀ i : ℕ, ∀ s ∈ Set.Icc (0 : ℝ) 1,
           ‖iteratedCovGrad (I := I) g₀ 2 2 i
-            (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+            (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀
               - deTurckLieCovariantDerivativeDecompositionPairTraceFamily (I := I) (M := M) g₀ T hδ hδZ
                 ![Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2,
@@ -444,7 +444,7 @@ theorem exists_deTurckLieCovariantDerivativeTerm_basepointBackground_pairTraceRe
       have hptx : ∀ x : M,
           riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
               ((iteratedCovGrad (I := I) g₀ 2 2 i
-                (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+                (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
                     (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀
                   - deTurckLieCovariantDerivativeDecompositionPairTraceFamily (I := I) (M := M) g₀ T hδ hδZ
                     ![Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2,
@@ -460,7 +460,7 @@ theorem exists_deTurckLieCovariantDerivativeTerm_basepointBackground_pairTraceRe
       have key := normSq_le_integral_of_pointwise_fiberNormSq_le_rs (I := I) (M := M) g₀
         2 (2 + i)
         (iteratedCovGrad (I := I) g₀ 2 2 i
-          (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+          (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀
             - deTurckLieCovariantDerivativeDecompositionPairTraceFamily (I := I) (M := M) g₀ T hδ hδZ
               ![Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2,
@@ -478,7 +478,7 @@ theorem exists_deTurckLieCovariantDerivativeTerm_basepointBackground_pairTraceRe
       ring
     · have hM' : IsEmpty M := not_nonempty_iff.mp hM
       have hz : ‖iteratedCovGrad (I := I) g₀ 2 2 i
-          (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+          (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀
             - deTurckLieCovariantDerivativeDecompositionPairTraceFamily (I := I) (M := M) g₀ T hδ hδZ
               ![Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2,
@@ -509,7 +509,7 @@ theorem exists_deTurckLieCovariantDerivativeTerm_basepointBackground_decompositi
           linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2 C0da (δ := δ) (δ' := δ) ∧
           (∀ s ∈ Set.Icc (0 : ℝ) 1,
             operatorFieldApply (I := I) (M := M) g₀ 2 2
-                (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+                (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
                   (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀)
                 (iteratedCovGrad (I := I) g₀ 0 2 0 T) =
               operatorFieldApply (I := I) (M := M) g₀ 2 2 (C0da s)
@@ -537,7 +537,7 @@ theorem exists_deTurckLieCovariantDerivativeTerm_basepointBackground_decompositi
     fin_cases i <;> norm_num
   intro T hTsymm δ hδ_le hδ hδZ hball
   obtain ⟨hjoint, hcap, hwin⟩ := hres T hTsymm hδ_le hδ hδZ hball
-  refine ⟨fun s => deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+  refine ⟨fun s => deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀
     - deTurckLieCovariantDerivativeDecompositionPairTraceFamily (I := I) (M := M) g₀ T hδ hδZ
       ![Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2,
@@ -573,7 +573,7 @@ theorem exists_deTurckLieCovariantDerivativeTerm_decomposition_identity_with_bou
           linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2 C0da (δ := δ) (δ' := δ) ∧
           (∀ s ∈ Set.Icc (0 : ℝ) 1,
             operatorFieldApply (I := I) (M := M) g₀ 2 2
-                (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+                (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
                   (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg)
                 (iteratedCovGrad (I := I) g₀ 0 2 0 T) =
               operatorFieldApply (I := I) (M := M) g₀ 2 2 (C0da s)
@@ -618,22 +618,22 @@ theorem exists_deTurckLieCovariantDerivativeTerm_decomposition_identity_with_bou
     rw [hzero, norm_zero]
     exact hR
   refine ⟨fun s => C0v s +
-      (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+      (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg
-        - deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+        - deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀), ?_, ?_, ?_, ?_⟩
   · exact linearizedRicciCovariantJetJointSmoothness_add (I := I) (M := M) g₀ _ _ _ hjv
       (covariantJetJointSmoothness_sub_local (I := I) (M := M) g₀ _ _
         (covariantDerivativeTermField_metricPerturbationPath_covariantJetJointSmoothness (I := I) (M := M) g₀ T hδ hδZ g_bg)
         (covariantDerivativeTermField_metricPerturbationPath_covariantJetJointSmoothness (I := I) (M := M) g₀ T hδ hδZ g₀))
   · intro s hs
-    have hsplit : deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+    have hsplit : deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
         (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg =
-        deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+        deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
             (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀ +
-          (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+          (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg
-            - deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+            - deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀) := by
       rw [add_sub_cancel]
     conv_lhs => rw [hsplit, operatorFieldApplication_add_left, hidv s hs]
@@ -641,19 +641,19 @@ theorem exists_deTurckLieCovariantDerivativeTerm_decomposition_identity_with_bou
     abel
   · intro s hs x
     have h1 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
-        ((deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+        ((deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg).toSection x) ≤ Λbg := by
       rw [covariantDerivativeTermField_eq_deTurckLieConnectionDifferenceDerivativeCoeffField]
       exact hsup_bg T 0 hδ_le hδ hδ_le hδZ hball hZball s hs x
     have h2 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
-        ((deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+        ((deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀).toSection x) ≤ Λz := by
       rw [covariantDerivativeTermField_eq_deTurckLieConnectionDifferenceDerivativeCoeffField]
       exact hsup_z T 0 hδ_le hδ hδ_le hδZ hball hZball s hs x
     have hdiff : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
-        ((deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+        ((deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
             (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg
-          - deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+          - deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
             (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀).toSection x) ≤
         2 * Λbg + 2 * Λz := by
       rw [SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply]
@@ -662,9 +662,9 @@ theorem exists_deTurckLieCovariantDerivativeTerm_decomposition_identity_with_bou
       linarith [h1, h2]
     have hsum : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
         (((fun s => C0v s +
-          (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+          (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg
-            - deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+            - deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀)) s).toSection x) ≤
         2 * Λv ^ 2 + 2 * (2 * Λbg + 2 * Λz) := by
       rw [SmoothCcTensor.toSection_add, ContMDiffSection.coe_add, Pi.add_apply]
@@ -676,56 +676,56 @@ theorem exists_deTurckLieCovariantDerivativeTerm_decomposition_identity_with_bou
   · intro i s hs
     have hlin : iteratedCovGrad (I := I) g₀ 2 2 i
         (C0v s +
-          (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+          (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg
-            - deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+            - deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀)) =
         iteratedCovGrad (I := I) g₀ 2 2 i (C0v s) +
           iteratedCovGrad (I := I) g₀ 2 2 i
-            (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+            (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg
-              - deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+              - deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀) :=
       iteratedCovGrad_add (I := I) (g := g₀) (r := 2) (s := 2) (j := i) _ _
     have hv := henvv i s hs
     have hd := henv_d T hδ_le hδ hδZ hball i s hs
     have htri : ‖iteratedCovGrad (I := I) g₀ 2 2 i
         (C0v s +
-          (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+          (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg
-            - deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+            - deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀))‖ ^ 2 ≤
         2 * ‖iteratedCovGrad (I := I) g₀ 2 2 i (C0v s)‖ ^ 2 +
           2 * ‖iteratedCovGrad (I := I) g₀ 2 2 i
-            (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+            (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg
-              - deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+              - deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀)‖ ^ 2 := by
       rw [hlin]
       have hn := norm_add_le (iteratedCovGrad (I := I) g₀ 2 2 i (C0v s))
         (iteratedCovGrad (I := I) g₀ 2 2 i
-          (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+          (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg
-            - deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+            - deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀))
       nlinarith [mul_le_mul hn hn
           (norm_nonneg (iteratedCovGrad (I := I) g₀ 2 2 i (C0v s) +
             iteratedCovGrad (I := I) g₀ 2 2 i
-              (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+              (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
                   (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg
-                - deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+                - deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
                   (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀)))
           (add_nonneg (norm_nonneg (iteratedCovGrad (I := I) g₀ 2 2 i (C0v s)))
             (norm_nonneg (iteratedCovGrad (I := I) g₀ 2 2 i
-              (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+              (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
                   (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg
-                - deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+                - deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
                   (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀)))),
         sq_nonneg (‖iteratedCovGrad (I := I) g₀ 2 2 i (C0v s)‖ -
           ‖iteratedCovGrad (I := I) g₀ 2 2 i
-            (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+            (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg
-              - deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+              - deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀)‖)]
     refine le_trans htri ?_
     have hwin_nn : (0 : ℝ) ≤ 1 + ∑ j ∈ Finset.range (i + 2),

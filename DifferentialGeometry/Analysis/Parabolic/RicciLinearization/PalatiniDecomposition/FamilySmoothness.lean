@@ -97,38 +97,20 @@ lemma not_isFramePairPartner_self (q : Fin 4 → Equiv.Perm (Fin 4)) :
   rw [Equiv.swap_apply_left, Equiv.Perm.one_apply] at h1
   exact absurd h1 (by decide)
 
-def deTurckLieCovariantDerivativeTermField (g₀ g₁ g_bg : SmoothRiemannianMetric I M) :
-    SmoothCcTensor g₀ 2 2 where
-  toSection :=
-    { toFun := fun x : M =>
-        (show TensorRSSpace 2 2 I x from
-          TensorRSSpace.ofCLM (connectionDifferenceCovDerivBiContrFib (I := I) g₁ g_bg x))
-      contMDiff_toFun := deTurckLieConnectionDifferenceDerivativeBiContrFib_contMDiff (I := I) g₁ g_bg }
-  hasCompactSupport := HasCompactSupport.of_compactSpace _
-
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 @[simp] theorem deTurckLieCovariantDerivativeTermField_toSection
     (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x : M) :
-    (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀ g₁ g_bg).toSection x =
+    (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀ g₁ g_bg).toSection x =
       (show TensorRSSpace 2 2 I x from
         TensorRSSpace.ofCLM (connectionDifferenceCovDerivBiContrFib (I := I) g₁ g_bg x)) := rfl
-
-def deTurckLieEndoTermField (g₀ g₁ g_bg : SmoothRiemannianMetric I M) :
-    SmoothCcTensor g₀ 2 2 where
-  toSection :=
-    { toFun := fun x : M =>
-        (show TensorRSSpace 2 2 I x from
-          TensorRSSpace.ofCLM (deTurckLieCovariantDerivativeInsertionFib (I := I) g₁ g_bg x))
-      contMDiff_toFun := deTurckLieCovariantDerivativeInsertionFib_contMDiff (I := I) g₁ g_bg }
-  hasCompactSupport := HasCompactSupport.of_compactSpace _
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 @[simp] theorem deTurckLieEndoTermField_toSection
     (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x : M) :
-    (deTurckLieEndoTermField (I := I) (M := M) g₀ g₁ g_bg).toSection x =
+    (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g_bg).toSection x =
       (show TensorRSSpace 2 2 I x from
         TensorRSSpace.ofCLM (deTurckLieCovariantDerivativeInsertionFib (I := I) g₁ g_bg x)) := rfl
 
@@ -137,8 +119,8 @@ omit [SigmaCompactSpace M] in
 theorem deTurckLieCoeffField_eq_covDerivTerm_add_endoTerm
     (g₀ g₁ g_bg : SmoothRiemannianMetric I M) :
     deTurckLieCoeffField (I := I) (M := M) g₀ g₁ g_bg =
-      deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀ g₁ g_bg
-        + deTurckLieEndoTermField (I := I) (M := M) g₀ g₁ g_bg := by
+      deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀ g₁ g_bg
+        + deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g_bg := by
   refine SmoothCcTensor.ext ?_
   refine ContMDiffSection.ext (fun x => ?_)
   rw [SmoothCcTensor.toSection_add, ContMDiffSection.coe_add, Pi.add_apply,

@@ -507,19 +507,19 @@ private theorem connectionDifferenceQuadraticCurvatureTermGridWindow (g₀ : Smo
       riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + w) x
           ((iteratedCovGrad (I := I) g₀ 0 4 w
             (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 4
-              (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 2 (connectionDifferenceEndomorphism (I := I) (M := M) g₀ g₁))
+              (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 2 (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g₀ g₁))
               S)).toSection x) ≤
         CQ w * W := by
     intro S hS
     refine le_trans
       (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
       (I := I) (M := M) g₀ w 0 3 4
-      (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 2 (connectionDifferenceEndomorphism (I := I) (M := M) g₀ g₁)) S x) ?_
+      (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 2 (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g₀ g₁)) S x) ?_
     have hcell : ∀ u' ∈ Finset.range (w + 1),
         riemannianFiberNormSq (I := I) (M := M) g₀ 3 (4 + u') x
             ((iteratedCovGrad (I := I) g₀ 3 4 u'
               (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 2
-                (connectionDifferenceEndomorphism (I := I) (M := M) g₀ g₁))).toSection x) *
+                (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g₀ g₁))).toSection x) *
           ∑ w' ∈ Finset.range (w + 1 - u'),
             riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + w') x
               ((iteratedCovGrad (I := I) g₀ 0 3 w' S).toSection x) ≤
@@ -531,7 +531,7 @@ private theorem connectionDifferenceQuadraticCurvatureTermGridWindow (g₀ : Smo
       have hA1 : riemannianFiberNormSq (I := I) (M := M) g₀ 3 (4 + u') x
           ((iteratedCovGrad (I := I) g₀ 3 4 u'
             (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 2
-              (connectionDifferenceEndomorphism (I := I) (M := M) g₀ g₁))).toSection x) ≤
+              (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g₀ g₁))).toSection x) ≤
           (fr ^ 2 * CA u') * Combinatorics.antidiagonalTupleGridWindow b (u' + 2) := by
         refine le_trans (palatiniTermSlot2_riemannianFiberNormSq_le (I := I) (M := M) g₀ g₁ u' x) ?_
         rw [← hfr_def, mul_assoc]
@@ -846,7 +846,7 @@ theorem deTurckLieCovariantDerivativeTermDifferenceGridWindow (g₀ : SmoothRiem
         {s : ℝ} (_hs : s ∈ Set.Icc (0 : ℝ) 1) (i : ℕ) (x : M),
         riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
             ((iteratedCovGrad (I := I) g₀ 2 2 i
-              (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+              (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
                   (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀
                 - deTurckLieCovariantDerivativeDecompositionPairTraceFamily (I := I) (M := M) g₀ T hδ hδZ
                   ![Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2,
@@ -926,7 +926,7 @@ theorem deTurckLieCovariantDerivativeTermDifferenceGridWindow (g₀ : SmoothRiem
         ((iteratedCovGrad (I := I) g₀ 0 2 l' T).toSection y))
   have hlift : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
       ((iteratedCovGrad (I := I) g₀ 2 2 i
-        (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+        (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
             (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀
           - deTurckLieCovariantDerivativeDecompositionPairTraceFamily (I := I) (M := M) g₀ T hδ hδZ
             ![Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2,

@@ -66,7 +66,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private theorem lieCorrectionZeroPureDT_eq_pureTrace_local
     (g₀ g₁ : SmoothRiemannianMetric I M) (p : ℕ) :
-    lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ p =
+    cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ p =
       pureTrace (I := I) (M := M) g₀ g₁ p := rfl
 
 omit [CompactSpace M] in

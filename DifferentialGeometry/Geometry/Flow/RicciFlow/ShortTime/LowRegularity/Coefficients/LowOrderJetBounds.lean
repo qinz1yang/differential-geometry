@@ -181,11 +181,11 @@ theorem selfLow_split_bg
     pathIntegrand (I := I) (M := M) g g_bg T hδ hδZ s =
       let gm := metricPerturbationPath (I := I) g T 0 hδ hδZ s
       (-2 : ℝ) • symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gm (s • T) +
-          (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g gm g_bg -
+          (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gm g_bg -
             deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδ hδZ
               lieDecompositionQ lieDecompositionEps s) +
-          (deTurckLieEndoTermField (I := I) (M := M) g gm g_bg -
-            deTurckLieEndoTermField (I := I) (M := M) g gm g) +
+          (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g gm g_bg -
+            deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g gm g) +
           (lieCorrectionZeroInsertion (I := I) (M := M) g gm g_bg -
             lieCorrectionZeroInsertion (I := I) (M := M) g gm g) +
           lieCorrectionZeroVectorBundle (I := I) (M := M) g gm +
@@ -208,7 +208,7 @@ theorem selfLow_split_bg
           (metricPerturbationPath (I := I) g T 0 hδ hδZ s) g_bg) +
         lieCorrectionZeroRiemann (I := I) (M := M) g
           (metricPerturbationPath (I := I) g T 0 hδ hδZ s) -
-        deTurckLieEndoTermField (I := I) (M := M) g
+        deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g
           (metricPerturbationPath (I := I) g T 0 hδ hδZ s) g := by
     rw [← h]
     abel
@@ -232,7 +232,7 @@ theorem selfLow_split
     pathIntegrand (I := I) (M := M) g g T hδ hδZ s =
       let gm := metricPerturbationPath (I := I) g T 0 hδ hδZ s
       (-2 : ℝ) • symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gm (s • T) +
-          (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g gm g -
+          (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gm g -
             deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδ hδZ
               lieDecompositionQ lieDecompositionEps s) +
           lieCorrectionZeroVectorBundle (I := I) (M := M) g gm +
@@ -248,7 +248,7 @@ theorem selfLow_split
           (metricPerturbationPath (I := I) g T 0 hδ hδZ s) g +
         lieCorrectionZeroRiemann (I := I) (M := M) g
           (metricPerturbationPath (I := I) g T 0 hδ hδZ s) -
-        deTurckLieEndoTermField (I := I) (M := M) g
+        deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g
           (metricPerturbationPath (I := I) g T 0 hδ hδZ s) g := by
     rw [← h]; abel
   change RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M) g g T hδ hδZ s = _
@@ -575,13 +575,13 @@ theorem lieBackgroundJet
           ((convexPerturbation (I := I) g T 0 s).toSection x) ≤ 1)
         (i : ℕ),
         covariantJetNormSq (I := I) (M := M) g i
-            ((deTurckLieCovariantDerivativeTermField (I := I) (M := M) g
+            ((deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g
                 (metricPerturbationPath (I := I) g T 0 hδg hδZ s) g_bg -
               deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδg hδZ
                 lieDecompositionQ lieDecompositionEps s) +
-              (deTurckLieEndoTermField (I := I) (M := M) g
+              (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g
                   (metricPerturbationPath (I := I) g T 0 hδg hδZ s) g_bg -
-                deTurckLieEndoTermField (I := I) (M := M) g
+                deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g
                   (metricPerturbationPath (I := I) g T 0 hδg hδZ s) g)) ≤
           (K0 i + K2 i * ∑ j ∈ Finset.range 3,
               ‖iteratedCovGrad (I := I) g 0 2 (1 + j) T‖ ^ 2) *
@@ -653,14 +653,14 @@ theorem lieBackgroundJet
     intro x
     simpa only [one_pow, hP_def] using hP0 x
   let Xc : SmoothCcTensor g 2 2 :=
-    deTurckLieCovariantDerivativeTermField (I := I) (M := M) g gm g -
+    deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gm g -
       deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδg hδZ lieDecompositionQ lieDecompositionEps s
   let Xa : SmoothCcTensor g 2 2 :=
-    deTurckLieCovariantDerivativeTermField (I := I) (M := M) g gm g_bg -
-      deTurckLieCovariantDerivativeTermField (I := I) (M := M) g gm g
+    deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gm g_bg -
+      deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gm g
   let Xb : SmoothCcTensor g 2 2 :=
-    deTurckLieEndoTermField (I := I) (M := M) g gm g_bg -
-      deTurckLieEndoTermField (I := I) (M := M) g gm g
+    deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g gm g_bg -
+      deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g gm g
   have hcovL : covariantJetNormSq (I := I) (M := M) g i Xc ≤
       ((∑ q ∈ Finset.range (i + 1), Ac q) +
           (∑ q ∈ Finset.range (i + 1), Bc q) *
@@ -686,9 +686,7 @@ theorem lieBackgroundJet
       (Ca q) (hCa_nn q) hpt
     have hxa : Xa =
         deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gm g_bg -
-          deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gm g := by
-      dsimp only [Xa]
-      congr 1
+          deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gm g := rfl
     rw [hxa]
     simpa only [hAa_def, zero_mul, add_zero] using hraw
   have hbStep : ∀ q : ℕ,
@@ -705,8 +703,7 @@ theorem lieBackgroundJet
       (Cb q) (hCb_nn q) hpt
     have hxb : Xb =
         deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g gm g_bg -
-          deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g gm g := by
-      simp only [Xb, DifferentialGeometry.Integral.Connection.deTurckLieEndomorphismTerm_eq_covariantDerivativeInsertion]
+          deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g gm g := rfl
     rw [hxb]
     simpa only [hAb_def, zero_mul, add_zero] using hraw
   have haL : covariantJetNormSq (I := I) (M := M) g i Xa ≤
@@ -724,10 +721,10 @@ theorem lieBackgroundJet
       (jetTrans (I := I) (M := M) g Xb i Ab (fun _ => 0) hAb_nn
         (fun _ => le_rfl) P T hPk hbStep)
   have hrw :
-      (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g gm g_bg -
+      (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gm g_bg -
           deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδg hδZ lieDecompositionQ lieDecompositionEps s) +
-        (deTurckLieEndoTermField (I := I) (M := M) g gm g_bg -
-          deTurckLieEndoTermField (I := I) (M := M) g gm g) =
+        (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g gm g_bg -
+          deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g gm g) =
       (Xc + Xa) + Xb := by
     dsimp only [Xc, Xa, Xb]
     abel
@@ -1029,11 +1026,11 @@ theorem selfLowJetQBackground
     norm_num only
     exact mul_le_mul_of_nonneg_left h hnn
   let L : SmoothCcTensor g 2 2 :=
-    (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g gm g_bg -
+    (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gm g_bg -
         deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδg hδZ
           lieDecompositionQ lieDecompositionEps s) +
-      (deTurckLieEndoTermField (I := I) (M := M) g gm g_bg -
-        deTurckLieEndoTermField (I := I) (M := M) g gm g)
+      (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g gm g_bg -
+        deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g gm g)
   let X : SmoothCcTensor g 2 2 :=
     lieCorrectionZeroInsertion (I := I) (M := M) g gm g_bg -
       lieCorrectionZeroInsertion (I := I) (M := M) g gm g

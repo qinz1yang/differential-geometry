@@ -118,14 +118,13 @@ private lemma rsDomDomCongrSection_sub (g₀ : SmoothRiemannianMetric I M)
     toModel_rsDomDomCongr_apply, toModel_rsDomDomCongr_apply]
   simp only [ContinuousMultilinearMap.domDomCongr_apply, sub_apply]
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (deTurckLieEndoTermField
-  deTurckLieCovariantDerivativeInsertionFib deTurckLieCovariantDerivativeInsertionFib_toModel deTurckVectorFieldCovariantDerivativeEndomorphism) in
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (deTurckLieCovariantDerivativeInsertionFib deTurckLieCovariantDerivativeInsertionFib_toModel deTurckVectorFieldCovariantDerivativeEndomorphism) in
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 private theorem lieCorrectionZero_insertionField_add_baseEndomorphism (g₀ g₁ g_bg : SmoothRiemannianMetric I M) :
     lieCorrectionZeroInsertionField (I := I) (M := M) g₀ g₁ g_bg +
-        deTurckLieEndoTermField (I := I) (M := M) g₀ g₁ g₀ =
+        deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g₀ =
       lieCorrectionZeroInsertionField (I := I) (M := M) g₀ g₁ g_bg -
         lieCorrectionZeroInsertionField (I := I) (M := M) g₀ g₁ g₀ := by
   apply SmoothCcTensor.ext
@@ -139,11 +138,11 @@ private theorem lieCorrectionZero_insertionField_add_baseEndomorphism (g₀ g₁
   beta_reduce
   have hL : ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
       ((lieCorrectionZeroInsertionField (I := I) (M := M) g₀ g₁ g_bg +
-        deTurckLieEndoTermField (I := I) (M := M) g₀ g₁ g₀).toSection x)) D) =
+        deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g₀).toSection x)) D) =
       ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
         (lieCorrectionZeroInsertionField (I := I) (M := M) g₀ g₁ g_bg).toSection x) D) +
       ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
-        (deTurckLieEndoTermField (I := I) (M := M) g₀ g₁ g₀).toSection x) D) := rfl
+        (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g₀).toSection x) D) := rfl
   have hR : ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
       ((lieCorrectionZeroInsertionField (I := I) (M := M) g₀ g₁ g_bg -
         lieCorrectionZeroInsertionField (I := I) (M := M) g₀ g₁ g₀).toSection x)) D) =
@@ -158,7 +157,7 @@ private theorem lieCorrectionZero_insertionField_add_baseEndomorphism (g₀ g₁
   rw [lieCorrectionZeroInsertionFib_toModel (I := I) g₀ g₁ g_bg x D m,
     lieCorrectionZeroInsertionFib_toModel (I := I) g₀ g₁ g₀ x D m]
   rw [show ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
-      (deTurckLieEndoTermField (I := I) (M := M) g₀ g₁ g₀).toSection x) D) =
+      (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g₀).toSection x) D) =
       deTurckLieCovariantDerivativeInsertionFib (I := I) g₁ g₀ x D from rfl]
   rw [deTurckLieCovariantDerivativeInsertionFib_toModel (I := I) g₁ g₀ x D m]
   have hN0 : ∀ v : TangentSpace I x,
@@ -209,12 +208,11 @@ private theorem lieCorrectionZero_insertionField_add_baseEndomorphism (g₀ g₁
   rw [e0, e1]
   ring
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (deTurckLieEndoTermField) in
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 private theorem lieCorrectionZero_add_baseEndomorphism_decomposition (g₀ g₁ g_bg : SmoothRiemannianMetric I M) :
     lieCorrectionZeroField (I := I) (M := M) g₀ g₁ g_bg +
-        deTurckLieEndoTermField (I := I) (M := M) g₀ g₁ g₀ =
+        deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g₀ =
       endoSlotZeroCcTensor (I := I) (M := M) g₀ 1
           (lieCorrectionZeroNEndoSec (I := I) (M := M) g₀ g₁ g_bg -
             lieCorrectionZeroNEndoSec (I := I) (M := M) g₀ g₁ g₀)
@@ -234,7 +232,7 @@ private theorem lieCorrectionZero_add_baseEndomorphism_decomposition (g₀ g₁ 
   rw [show lieCorrectionZeroInsertionField (I := I) (M := M) g₀ g₁ g_bg -
       lieCorrectionZeroInsertionField (I := I) (M := M) g₀ g₁ g₀ =
       lieCorrectionZeroInsertionField (I := I) (M := M) g₀ g₁ g_bg +
-        deTurckLieEndoTermField (I := I) (M := M) g₀ g₁ g₀ from h6.symm]
+        deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g₀ from h6.symm]
   abel
 
 omit [BoundarylessManifold I M] [CompactSpace M] in
@@ -391,11 +389,11 @@ private theorem exists_pureDoubleTraceCoeff_coeffJetEnvelope (g₀ : SmoothRiema
         (_hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ),
         (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ≤ R) →
         (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ (s + 2) s x
-            ((lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ s).toSection x) ≤ Λ) ∧
+            ((cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ s).toSection x) ≤ Λ) ∧
         (∀ i : ℕ,
           ∑ q ∈ Finset.range (i + 1),
             ‖iteratedCovGrad (I := I) g₀ (s + 2) s q
-              (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ s)‖ ^ 2 ≤
+              (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ s)‖ ^ 2 ≤
           K i * (1 + ∑ j ∈ Finset.range (i + 2),
             ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2)) := by
   classical
@@ -487,7 +485,7 @@ private theorem exists_pureDoubleTraceCoeff_coeffJetEnvelope (g₀ : SmoothRiema
         ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ Fsfw q * Win :=
       mul_le_mul_of_nonneg_left (l2JetWindow_mono (I := I) (M := M) g₀ P hq) (hFsfw_nn q)
     refine le_trans (mul_le_mul_of_nonneg_left h2 hfrpow_nn) (le_of_eq (by ring))
-  rw [show lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ s =
+  rw [show cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ s =
       ccOperatorFieldComp (I := I) (M := M) g₀ (s + 2) (s + 2) s
         (cometricDoubleTraceField (I := I) g₀ s) Wf from
     lieCorrectionZeroPureDeTurck_eq_trace_fullRaised (I := I) (M := M) g₀ g₁ s]
@@ -541,7 +539,7 @@ private theorem exists_deTurckVectorFieldFlat_coeffJetEnvelope (g₀ gB : Smooth
   have hKΦ : ∀ q : ℕ, q ≤ i →
       ∑ q' ∈ Finset.range (q + 1),
         ‖iteratedCovGrad (I := I) g₀ 3 1 q'
-          (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 1)‖ ^ 2 ≤ Kdt q * Win :=
+          (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 1)‖ ^ 2 ≤ Kdt q * Win :=
     fun q hq => le_trans (hdtK q) (mul_le_mul_of_nonneg_left
       (l2JetWindow_mono (I := I) (M := M) g₀ P hq) (hKdt_nn q))
   have hKW : ∀ q : ℕ, q ≤ i →
@@ -551,7 +549,7 @@ private theorem exists_deTurckVectorFieldFlat_coeffJetEnvelope (g₀ gB : Smooth
     fun q hq => le_trans (hκK q) (mul_le_mul_of_nonneg_left
       (l2JetWindow_mono (I := I) (M := M) g₀ P hq) (hKκ_nn q))
   exact operatorFieldComposition_l2JetWindow_le (I := I) (M := M) g₀ 0 3 1 i Win hWin1
-    (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 1) (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB)
+    (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 1) (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB)
     C2 hC2_nn hC2 Λdt Λκ Kdt Kκ hΛdt_nn hΛκ_nn
     (hdt0) (hκ0) hKΦ hKW
 
@@ -603,7 +601,7 @@ private theorem exists_deTurckVectorFieldInteriorProduct_coeffJetEnvelope
   have hdtWin : ∀ q : ℕ, q ≤ i →
       ∑ q' ∈ Finset.range (q + 1),
         ‖iteratedCovGrad (I := I) g₀ 3 1 q'
-          (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 1)‖ ^ 2 ≤ Kdt q * Win :=
+          (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 1)‖ ^ 2 ≤ Kdt q * Win :=
     fun q hq => le_trans (hdtK q) (mul_le_mul_of_nonneg_left
       (l2JetWindow_mono (I := I) (M := M) g₀ P hq) (hKdt_nn q))
   have hvfWin : ∀ q : ℕ, q ≤ i →
@@ -613,7 +611,7 @@ private theorem exists_deTurckVectorFieldInteriorProduct_coeffJetEnvelope
     fun q hq => le_trans (hvfK q) (mul_le_mul_of_nonneg_left
       (l2JetWindow_mono (I := I) (M := M) g₀ P hq) (hKvf_nn q))
   obtain ⟨hre0, hreL2⟩ := lieCorrectionZero_reindex_bounds (I := I) (M := M) g₀ 3 1
-    (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 1) lieCorrectionZeroIVPerm Λdt (fun q => Kdt q * Win) i
+    (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 1) lieCorrectionZeroIVPerm Λdt (fun q => Kdt q * Win) i
     hdt0 hdtWin
   obtain ⟨hse0, hseL2⟩ := lieCorrectionZero_slotExtendIter_bounds (I := I) (M := M) g₀ 0 1 2
     (lieCorrectionZeroVFlat (I := I) (M := M) g₀ g₁ gB) Λvf (fun q => Kvf q * Win) i hvf0 hvfWin
@@ -634,7 +632,7 @@ private theorem exists_deTurckVectorFieldInteriorProduct_coeffJetEnvelope
     rw [hfr2_def]
   exact operatorFieldComposition_l2JetWindow_le (I := I) (M := M) g₀ 2 3 1 i Win hWin1
     (reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 1
-      (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 1) lieCorrectionZeroIVPerm)
+      (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 1) lieCorrectionZeroIVPerm)
     (slotExtendIter (I := I) (M := M) g₀ 0 1 2 (lieCorrectionZeroVFlat (I := I) (M := M) g₀ g₁ gB))
     C2 hC2_nn hC2 Λdt (fr2 * Λvf) Kdt (fun q => fr2 * Kvf q)
     hΛdt_nn (mul_nonneg hfr2_nn hΛvf_nn) hre0 hse0' hreL2 hseWin
@@ -771,7 +769,7 @@ private theorem lieCorrectionZeroWindow_vectorBundle_bounds (g₀ : SmoothRieman
   have hdt2Win : ∀ q : ℕ, q ≤ i →
       ∑ q' ∈ Finset.range (q + 1),
         ‖iteratedCovGrad (I := I) g₀ 4 2 q'
-          (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 2)‖ ^ 2 ≤ Kdt2 q * Win :=
+          (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 2)‖ ^ 2 ≤ Kdt2 q * Win :=
     fun q hq => le_trans (hdt2K q) (mul_le_mul_of_nonneg_left
       (l2JetWindow_mono (I := I) (M := M) g₀ P hq) (hKdt2_nn q))
   have hκWin : ∀ q : ℕ, q ≤ i →
@@ -822,14 +820,14 @@ private theorem lieCorrectionZeroWindow_vectorBundle_bounds (g₀ : SmoothRieman
   have htr0 : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
       ((lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation).toSection x) ≤ Λdt2 :=
     (lieCorrectionZero_reindex_bounds (I := I) (M := M) g₀ 4 2
-      (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 2) Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation Λdt2
+      (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 2) Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation Λdt2
       (fun q => Kdt2 q * Win) i hdt20 hdt2Win).1
   have htrWin : ∀ q : ℕ, q ≤ i →
       ∑ q' ∈ Finset.range (q + 1),
         ‖iteratedCovGrad (I := I) g₀ 4 2 q'
           (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation)‖ ^ 2 ≤ Kdt2 q * Win :=
     fun q hq => (lieCorrectionZero_reindex_bounds (I := I) (M := M) g₀ 4 2
-      (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 2) Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation Λdt2
+      (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 2) Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation Λdt2
       (fun q' => Kdt2 q' * Win) i hdt20 hdt2Win).2 q hq
   have hout0 : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
       ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2
@@ -959,19 +957,19 @@ private theorem lieCorrectionZeroWindow_mixedConnectionHalf_bounds (g₀ g_bg : 
   have hdt2Win : ∀ q : ℕ, q ≤ i →
       ∑ q' ∈ Finset.range (q + 1),
         ‖iteratedCovGrad (I := I) g₀ 4 2 q'
-          (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 2)‖ ^ 2 ≤ Kdt2 q * Win :=
+          (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 2)‖ ^ 2 ≤ Kdt2 q * Win :=
     fun q hq => le_trans (hdt2K q) (mul_le_mul_of_nonneg_left
       (l2JetWindow_mono (I := I) (M := M) g₀ P hq) (hKdt2_nn q))
   have hdt3Win : ∀ q : ℕ, q ≤ i →
       ∑ q' ∈ Finset.range (q + 1),
         ‖iteratedCovGrad (I := I) g₀ 5 3 q'
-          (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 3)‖ ^ 2 ≤ Kdt3 q * Win :=
+          (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 3)‖ ^ 2 ≤ Kdt3 q * Win :=
     fun q hq => le_trans (hdt3K q) (mul_le_mul_of_nonneg_left
       (l2JetWindow_mono (I := I) (M := M) g₀ P hq) (hKdt3_nn q))
   have hdt4Win : ∀ q : ℕ, q ≤ i →
       ∑ q' ∈ Finset.range (q + 1),
         ‖iteratedCovGrad (I := I) g₀ 6 4 q'
-          (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 4)‖ ^ 2 ≤ Kdt4 q * Win :=
+          (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 4)‖ ^ 2 ≤ Kdt4 q * Win :=
     fun q hq => le_trans (hdt4K q) (mul_le_mul_of_nonneg_left
       (l2JetWindow_mono (I := I) (M := M) g₀ P hq) (hKdt4_nn q))
   have hκ0Win : ∀ q : ℕ, q ≤ i →
@@ -1013,14 +1011,14 @@ private theorem lieCorrectionZeroWindow_mixedConnectionHalf_bounds (g₀ g_bg : 
   have htr30 : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 5 3 x
       ((lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour).toSection x) ≤ Λdt3 :=
     (lieCorrectionZero_reindex_bounds (I := I) (M := M) g₀ 5 3
-      (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 3) lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour Λdt3
+      (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 3) lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour Λdt3
       (fun q => Kdt3 q * Win) i hdt30 hdt3Win).1
   have htr3Win : ∀ q : ℕ, q ≤ i →
       ∑ q' ∈ Finset.range (q + 1),
         ‖iteratedCovGrad (I := I) g₀ 5 3 q'
           (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour)‖ ^ 2 ≤ Kdt3 q * Win :=
     fun q hq => (lieCorrectionZero_reindex_bounds (I := I) (M := M) g₀ 5 3
-      (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 3) lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour Λdt3
+      (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 3) lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour Λdt3
       (fun q' => Kdt3 q' * Win) i hdt30 hdt3Win).2 q hq
   have h10 : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 2 3 x
       ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 5 3
@@ -1081,14 +1079,14 @@ private theorem lieCorrectionZeroWindow_mixedConnectionHalf_bounds (g₀ g_bg : 
   have htr40 : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 6 4 x
       ((lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne).toSection x) ≤ Λdt4 :=
     (lieCorrectionZero_reindex_bounds (I := I) (M := M) g₀ 6 4
-      (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 4) lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne Λdt4
+      (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 4) lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne Λdt4
       (fun q => Kdt4 q * Win) i hdt40 hdt4Win).1
   have htr4Win : ∀ q : ℕ, q ≤ i →
       ∑ q' ∈ Finset.range (q + 1),
         ‖iteratedCovGrad (I := I) g₀ 6 4 q'
           (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne)‖ ^ 2 ≤ Kdt4 q * Win :=
     fun q hq => (lieCorrectionZero_reindex_bounds (I := I) (M := M) g₀ 6 4
-      (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 4) lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne Λdt4
+      (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 4) lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne Λdt4
       (fun q' => Kdt4 q' * Win) i hdt40 hdt4Win).2 q hq
   have h30 : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 2 4 x
       ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 4
@@ -1136,14 +1134,14 @@ private theorem lieCorrectionZeroWindow_mixedConnectionHalf_bounds (g₀ g_bg : 
   have htr20 : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
       ((lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 σlast).toSection x) ≤ Λdt2 :=
     (lieCorrectionZero_reindex_bounds (I := I) (M := M) g₀ 4 2
-      (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 2) σlast Λdt2
+      (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 2) σlast Λdt2
       (fun q => Kdt2 q * Win) i hdt20 hdt2Win).1
   have htr2Win : ∀ q : ℕ, q ≤ i →
       ∑ q' ∈ Finset.range (q + 1),
         ‖iteratedCovGrad (I := I) g₀ 4 2 q'
           (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 σlast)‖ ^ 2 ≤ Kdt2 q * Win :=
     fun q hq => (lieCorrectionZero_reindex_bounds (I := I) (M := M) g₀ 4 2
-      (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 2) σlast Λdt2
+      (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 2) σlast Λdt2
       (fun q' => Kdt2 q' * Win) i hdt20 hdt2Win).2 q hq
   exact operatorFieldComposition_l2JetWindow_le (I := I) (M := M) g₀ 2 4 2 i Win hWin1
     (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 σlast)
@@ -1258,20 +1256,20 @@ private theorem exists_lieDerivativeRiemannCoeff_coeffJetEnvelope (g₀ : Smooth
   have hdt2Win : ∀ q : ℕ, q ≤ i →
       ∑ q' ∈ Finset.range (q + 1),
         ‖iteratedCovGrad (I := I) g₀ 4 2 q'
-          (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 2)‖ ^ 2 ≤ Kdt2 q * Win :=
+          (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 2)‖ ^ 2 ≤ Kdt2 q * Win :=
     fun q hq => le_trans (hdt2K q) (mul_le_mul_of_nonneg_left
       (l2JetWindow_mono (I := I) (M := M) g₀ P hq) (hKdt2_nn q))
   have htr0 : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
       ((lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Spectral.ricciQuadraticPermutationSwapBlocks).toSection x) ≤ Λdt2 :=
     (lieCorrectionZero_reindex_bounds (I := I) (M := M) g₀ 4 2
-      (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 2) Spectral.ricciQuadraticPermutationSwapBlocks Λdt2
+      (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 2) Spectral.ricciQuadraticPermutationSwapBlocks Λdt2
       (fun q => Kdt2 q * Win) i hdt20 hdt2Win).1
   have htrWin : ∀ q : ℕ, q ≤ i →
       ∑ q' ∈ Finset.range (q + 1),
         ‖iteratedCovGrad (I := I) g₀ 4 2 q'
           (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Spectral.ricciQuadraticPermutationSwapBlocks)‖ ^ 2 ≤ Kdt2 q * Win :=
     fun q hq => (lieCorrectionZero_reindex_bounds (I := I) (M := M) g₀ 4 2
-      (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 2) Spectral.ricciQuadraticPermutationSwapBlocks Λdt2
+      (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 2) Spectral.ricciQuadraticPermutationSwapBlocks Λdt2
       (fun q' => Kdt2 q' * Win) i hdt20 hdt2Win).2 q hq
   have hFrrWin : ∀ q : ℕ, q ≤ i →
       ∑ q' ∈ Finset.range (q + 1),
@@ -1323,7 +1321,6 @@ private theorem exists_lieDerivativeRiemannCoeff_coeffJetEnvelope (g₀ : Smooth
     i hcomp0 hcompWin'
   exact le_trans (hsL2 i le_rfl) (le_of_eq (by ring))
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (deTurckLieEndoTermField) in
 private theorem lieDerivativeCorrectionPlusEndoTerm_l2JetWindow
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
@@ -1339,7 +1336,7 @@ private theorem lieDerivativeCorrectionPlusEndoTerm_l2JetWindow
           ‖iteratedCovGrad (I := I) g₀ 2 2 i
             (lieCorrectionZeroField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg
-              + deTurckLieEndoTermField (I := I) (M := M) g₀
+              + deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀)‖ ^ 2 ≤
             K i * (1 + ∑ j ∈ Finset.range (i + 2),
               ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2) := by
@@ -1544,7 +1541,6 @@ private theorem lieDerivativeCorrectionPlusEndoTerm_l2JetWindow
   nlinarith only [k1, k2, k3, k4, hswap, hIΔ_tot, hvbi, hami, hrii,
     mul_nonneg hfrK hWinT_nn]
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (deTurckLieEndoTermField) in
 private theorem exists_lieDerivativeCorrectionPlusEndoTerm_order0_data
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
@@ -1559,19 +1555,19 @@ private theorem exists_lieDerivativeCorrectionPlusEndoTerm_order0_data
         linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2
           (fun s => lieCorrectionZeroField (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg
-            + deTurckLieEndoTermField (I := I) (M := M) g₀
+            + deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀) (δ := δ) (δ' := δ) ∧
         (∀ s ∈ Set.Icc (0 : ℝ) 1, ∀ x : M,
           riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
             ((lieCorrectionZeroField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg
-              + deTurckLieEndoTermField (I := I) (M := M) g₀
+              + deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀).toSection x) ≤ Λ ^ 2) ∧
         (∀ i : ℕ, ∀ s ∈ Set.Icc (0 : ℝ) 1,
           ‖iteratedCovGrad (I := I) g₀ 2 2 i
             (lieCorrectionZeroField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg
-              + deTurckLieEndoTermField (I := I) (M := M) g₀
+              + deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀)‖ ^ 2 ≤
             K i * (1 + ∑ j ∈ Finset.range (i + 2),
               ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2)) := by
@@ -1597,7 +1593,7 @@ private theorem exists_lieDerivativeCorrectionPlusEndoTerm_order0_data
     rw [hzero, norm_zero]
     exact hR
   have hEndoEq : ∀ u : ℝ,
-      deTurckLieEndoTermField (I := I) (M := M) g₀
+      deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀
         (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ u) g₀ =
       DifferentialGeometry.Analysis.Sobolev.deTurckLieCovariantDerivativeInsertionField (I := I) (M := M)
         g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ u) g₀ := by
@@ -1609,7 +1605,7 @@ private theorem exists_lieDerivativeCorrectionPlusEndoTerm_order0_data
   · have hjA := lieCorrectionZero_path_joint (I := I) g₀ T 0 hδ hδZ g_bg
     have hjC := deTurckLieCoeffField_metricPerturbationPath_jointSmooth (I := I) g₀ T 0 hδ hδZ g₀
     have hjD : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2
-        (fun u => DifferentialGeometry.Analysis.Parabolic.TensorSpectral.deTurckLieCovariantDerivativeTermField
+        (fun u => DifferentialGeometry.Analysis.Sobolev.deTurckLieConnectionDifferenceDerivCoeffField
           (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ u) g₀)
         (δ := δ) (δ' := δ) := by
       have h :=
@@ -1618,25 +1614,25 @@ private theorem exists_lieDerivativeCorrectionPlusEndoTerm_order0_data
       refine h.congr (fun p _ => ?_)
       rfl
     have hjB : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2
-        (fun u => deTurckLieEndoTermField (I := I) (M := M) g₀
+        (fun u => deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ u) g₀) (δ := δ) (δ' := δ) := by
       have hsub := jointTotalSpaceRS_sub (I := I) (r := 2) (s := 2)
         (S := metricPerturbationPathDomain (δ := δ) (δ' := δ))
         (fun p : M × ℝ => (deTurckLieCoeffField (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ p.2) g₀).toSection p.1)
         (fun p : M × ℝ =>
-          (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.deTurckLieCovariantDerivativeTermField
+          (DifferentialGeometry.Analysis.Sobolev.deTurckLieConnectionDifferenceDerivCoeffField
             (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ p.2) g₀).toSection p.1)
         hjC hjD
       refine hsub.congr (fun p _ => ?_)
       refine congrArg (fun t => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 2 2 ℝ E)
         (E := fun z : M => Tensor0SBundle.TensorRSSpace 2 2 I z) p.1 t) ?_
       beta_reduce
-      have hsplit : deTurckLieEndoTermField (I := I) (M := M) g₀
+      have hsplit : deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ p.2) g₀ =
           deTurckLieCoeffField (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ p.2) g₀
-            - DifferentialGeometry.Analysis.Parabolic.TensorSpectral.deTurckLieCovariantDerivativeTermField
+            - DifferentialGeometry.Analysis.Sobolev.deTurckLieConnectionDifferenceDerivCoeffField
               (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ p.2) g₀ := by
         rw [eq_sub_iff_add_eq, add_comm]
         exact
@@ -1649,18 +1645,17 @@ private theorem exists_lieDerivativeCorrectionPlusEndoTerm_order0_data
     rw [Real.sq_sqrt hS_nn]
     have h1 := hsupL T 0 hδ_le hδ hδ_le hδZ hball hZball s hs x
     have h2 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
-        ((deTurckLieEndoTermField (I := I) (M := M) g₀
+        ((deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀).toSection x) ≤ Λz := by
       rw [hEndoEq s]
       exact hsupz T 0 hδ_le hδ hδ_le hδZ hball hZball s hs x
     refine le_trans (DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2
       (lieCorrectionZeroField (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg)
-      (deTurckLieEndoTermField (I := I) (M := M) g₀
+      (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀
         (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀) x) ?_
     linarith
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (deTurckLieEndoTermField
-  deTurckLieCovariantDerivativeTermField deTurckLieCoeffField_eq_covDerivTerm_add_endoTerm
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (deTurckLieCoeffField_eq_covDerivTerm_add_endoTerm
   exists_deTurckLieCovariantDerivativeTerm_curvatureDecomposition_with_bounds
   exists_deTurckLieEndoTerm_backgroundDifference_order0_bounds) in
 theorem exists_lieDerivativeCorrection_curvatureDecomposition_coeffFields
@@ -1729,21 +1724,21 @@ theorem exists_lieDerivativeCorrection_curvatureDecomposition_coeffFields
   obtain ⟨hjrs, hsuprs, henvrs⟩ := hRS T hδ_le hδ hδZ hball
   set fam := metricPerturbationPath (I := I) g₀ T 0 hδ hδZ
   refine ⟨fun s => C0da s
-      + (deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g_bg
-        - deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g₀)
+      + (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ (fam s) g_bg
+        - deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ (fam s) g₀)
       + (lieCorrectionZeroField (I := I) (M := M) g₀ (fam s) g_bg
-        + deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g₀),
+        + deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ (fam s) g₀),
     C2da, ?_, hj2da, ?_, ?_, ?_, ?_, ?_⟩
   · exact linearizedRicciCovariantJetJointSmoothness_add (I := I) (M := M) g₀ 2 _ _
       (linearizedRicciCovariantJetJointSmoothness_add (I := I) (M := M) g₀ 2 _ _ hj0da hjdf) hjrs
   · intro s hs
     have hsplit : deTurckLieCoeffField (I := I) (M := M) g₀ (fam s) g_bg
         + lieCorrectionZeroField (I := I) (M := M) g₀ (fam s) g_bg =
-        deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀ (fam s) g_bg
-        + (deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g_bg
-          - deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g₀)
+        deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀ (fam s) g_bg
+        + (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ (fam s) g_bg
+          - deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ (fam s) g₀)
         + (lieCorrectionZeroField (I := I) (M := M) g₀ (fam s) g_bg
-          + deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g₀) := by
+          + deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ (fam s) g₀) := by
       rw [deTurckLieCoeffField_eq_covDerivTerm_add_endoTerm (I := I) (M := M) g₀
         (fam s) g_bg]
       abel
@@ -1762,8 +1757,8 @@ theorem exists_lieDerivativeCorrection_curvatureDecomposition_coeffFields
     refine le_trans (riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 2 2 x _ _) ?_
     have h12 := riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 2 2 x
       ((C0da s).toSection x)
-      ((deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g_bg
-        - deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g₀).toSection x)
+      ((deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ (fam s) g_bg
+        - deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ (fam s) g₀).toSection x)
     linarith only [h1, h2, h3, h12]
   · intro s hs x
     refine le_trans (hcapda s hs x) ?_
@@ -1800,67 +1795,67 @@ theorem exists_lieDerivativeCorrection_curvatureDecomposition_coeffFields
     try dsimp only
     have e1 := iteratedCovGrad_add (I := I) (g := g₀) (r := 2) (s := 2) (j := i)
       (C0da s
-        + (deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g_bg
-          - deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g₀))
+        + (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ (fam s) g_bg
+          - deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ (fam s) g₀))
       (lieCorrectionZeroField (I := I) (M := M) g₀ (fam s) g_bg
-        + deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g₀)
+        + deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ (fam s) g₀)
     have e2 := iteratedCovGrad_add (I := I) (g := g₀) (r := 2) (s := 2) (j := i)
       (C0da s)
-      (deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g_bg
-        - deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g₀)
+      (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ (fam s) g_bg
+        - deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ (fam s) g₀)
     rw [e1, e2]
     have htri : ‖iteratedCovGrad (I := I) g₀ 2 2 i (C0da s)
           + iteratedCovGrad (I := I) g₀ 2 2 i
-            (deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g_bg
-              - deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g₀)
+            (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ (fam s) g_bg
+              - deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ (fam s) g₀)
           + iteratedCovGrad (I := I) g₀ 2 2 i
             (lieCorrectionZeroField (I := I) (M := M) g₀ (fam s) g_bg
-              + deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g₀)‖
+              + deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ (fam s) g₀)‖
         ≤ ‖iteratedCovGrad (I := I) g₀ 2 2 i (C0da s)‖
           + ‖iteratedCovGrad (I := I) g₀ 2 2 i
-              (deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g_bg
-                - deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g₀)‖
+              (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ (fam s) g_bg
+                - deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ (fam s) g₀)‖
           + ‖iteratedCovGrad (I := I) g₀ 2 2 i
               (lieCorrectionZeroField (I := I) (M := M) g₀ (fam s) g_bg
-                + deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g₀)‖ := by
+                + deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ (fam s) g₀)‖ := by
       have t1 := norm_add_le
         (iteratedCovGrad (I := I) g₀ 2 2 i (C0da s)
           + iteratedCovGrad (I := I) g₀ 2 2 i
-            (deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g_bg
-              - deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g₀))
+            (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ (fam s) g_bg
+              - deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ (fam s) g₀))
         (iteratedCovGrad (I := I) g₀ 2 2 i
           (lieCorrectionZeroField (I := I) (M := M) g₀ (fam s) g_bg
-            + deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g₀))
+            + deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ (fam s) g₀))
       have t2 := norm_add_le
         (iteratedCovGrad (I := I) g₀ 2 2 i (C0da s))
         (iteratedCovGrad (I := I) g₀ 2 2 i
-          (deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g_bg
-            - deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g₀))
+          (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ (fam s) g_bg
+            - deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ (fam s) g₀))
       linarith only [t1, t2]
     refine le_trans (pow_le_pow_left₀ (norm_nonneg _) htri 2) ?_
     nlinarith only [ha, hb, hc, mul_nonneg (hKda_nn i) hW, mul_nonneg (hKdf_nn i) hW,
       mul_nonneg (hKrs_nn i) hW,
       sq_nonneg (‖iteratedCovGrad (I := I) g₀ 2 2 i (C0da s)‖
         - ‖iteratedCovGrad (I := I) g₀ 2 2 i
-            (deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g_bg
-              - deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g₀)‖),
+            (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ (fam s) g_bg
+              - deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ (fam s) g₀)‖),
       sq_nonneg (‖iteratedCovGrad (I := I) g₀ 2 2 i
-            (deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g_bg
-              - deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g₀)‖
+            (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ (fam s) g_bg
+              - deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ (fam s) g₀)‖
         - ‖iteratedCovGrad (I := I) g₀ 2 2 i
             (lieCorrectionZeroField (I := I) (M := M) g₀ (fam s) g_bg
-              + deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g₀)‖),
+              + deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ (fam s) g₀)‖),
       sq_nonneg (‖iteratedCovGrad (I := I) g₀ 2 2 i (C0da s)‖
         - ‖iteratedCovGrad (I := I) g₀ 2 2 i
             (lieCorrectionZeroField (I := I) (M := M) g₀ (fam s) g_bg
-              + deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g₀)‖),
+              + deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ (fam s) g₀)‖),
       norm_nonneg (iteratedCovGrad (I := I) g₀ 2 2 i (C0da s)),
       norm_nonneg (iteratedCovGrad (I := I) g₀ 2 2 i
-        (deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g_bg
-          - deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g₀)),
+        (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ (fam s) g_bg
+          - deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ (fam s) g₀)),
       norm_nonneg (iteratedCovGrad (I := I) g₀ 2 2 i
         (lieCorrectionZeroField (I := I) (M := M) g₀ (fam s) g_bg
-          + deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g₀))]
+          + deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ (fam s) g₀))]
   · intro i s hs
     have hW : (0 : ℝ) ≤ 1 + ∑ j ∈ Finset.range (i + 2),
         ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 := by positivity

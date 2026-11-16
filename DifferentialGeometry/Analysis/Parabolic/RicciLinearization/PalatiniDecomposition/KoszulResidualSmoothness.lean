@@ -318,7 +318,7 @@ private lemma palatiniSGKMvWeight_unitModel_gen (g₀ g₁ : SmoothRiemannianMet
     (σ : Equiv.Perm (Fin 6)) (P S : SmoothCcTensor g₀ 0 2) (x : M) (m : Fin 4 → E) :
     unitModel (I := I) (M := M) g₀ 4
         (ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4
-          (cometricDoubleTraceCc (I := I) (M := M) g₀ g₁ 4)
+          (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 4)
           (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 σ
             (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
               (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ S))
@@ -406,7 +406,7 @@ private lemma palatiniSGKMvWeight_unitModel_gen (g₀ g₁ : SmoothRiemannianMet
         fin_cases k <;> rfl]
   rw [show unitModel (I := I) (M := M) g₀ 4
       (ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4
-        (cometricDoubleTraceCc (I := I) (M := M) g₀ g₁ 4)
+        (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 4)
         (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 σ
           (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
             (slotExtendIter (I := I) (M := M) g₀ 0 3 3 κ3)
@@ -426,7 +426,7 @@ private lemma palatiniSGKMvWeight_unitModel_gen (g₀ g₁ : SmoothRiemannianMet
 
 def sharpGradKoszulWeightedTerm (g₀ g₁ : SmoothRiemannianMetric I M) (σ : Equiv.Perm (Fin 6))
     (P S : SmoothCcTensor g₀ 0 2) : SmoothCcTensor g₀ 0 4 :=
-  ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4 (cometricDoubleTraceCc (I := I) (M := M) g₀ g₁ 4)
+  ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4 (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 4)
     (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 σ
       (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
         (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ S))
@@ -458,7 +458,7 @@ private lemma palatiniSGKWeights_unitModel_eq_kernel (g₀ g₁ : SmoothRiemanni
               tangentSpaceModelContinuousLinearEquiv (I := I) x q, tangentSpaceModelContinuousLinearEquiv (I := I) x v0] := by
     rw [show sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ sharpGradKoszulPermutationOne P S =
         ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4
-          (cometricDoubleTraceCc (I := I) (M := M) g₀ g₁ 4)
+          (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 4)
           (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationOne
             (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
               (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ S))
@@ -485,7 +485,7 @@ private lemma palatiniSGKWeights_unitModel_eq_kernel (g₀ g₁ : SmoothRiemanni
               tangentSpaceModelContinuousLinearEquiv (I := I) x q, tangentSpaceModelContinuousLinearEquiv (I := I) x v0] := by
     rw [show sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ sharpGradKoszulPermutationTwo P S =
         ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4
-          (cometricDoubleTraceCc (I := I) (M := M) g₀ g₁ 4)
+          (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 4)
           (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationTwo
             (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
               (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ S))
@@ -512,7 +512,7 @@ private lemma palatiniSGKWeights_unitModel_eq_kernel (g₀ g₁ : SmoothRiemanni
               tangentSpaceModelContinuousLinearEquiv (I := I) x q, tangentSpaceModelContinuousLinearEquiv (I := I) x p] := by
     rw [show sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ sharpGradKoszulPermutationThree P S =
         ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4
-          (cometricDoubleTraceCc (I := I) (M := M) g₀ g₁ 4)
+          (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 4)
           (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationThree
             (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
               (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ S))
@@ -539,7 +539,7 @@ private lemma palatiniSGKWeights_unitModel_eq_kernel (g₀ g₁ : SmoothRiemanni
               tangentSpaceModelContinuousLinearEquiv (I := I) x q, tangentSpaceModelContinuousLinearEquiv (I := I) x p] := by
     rw [show sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ sharpGradKoszulPermutationFour P S =
         ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4
-          (cometricDoubleTraceCc (I := I) (M := M) g₀ g₁ 4)
+          (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 4)
           (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationFour
             (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
               (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ S))
@@ -847,7 +847,7 @@ private lemma palatiniSGKMvWeight_smul (g₀ g₁ : SmoothRiemannianMetric I M)
   rw [smul_apply, smul_eq_mul]
   rw [show sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ σ (c • T) (c • T) =
       ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4
-        (cometricDoubleTraceCc (I := I) (M := M) g₀ g₁ 4)
+        (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 4)
         (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 σ
           (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
             (slotExtendIter (I := I) (M := M) g₀ 0 3 3
@@ -855,7 +855,7 @@ private lemma palatiniSGKMvWeight_smul (g₀ g₁ : SmoothRiemannianMetric I M)
             (koszulCovecCc (I := I) g₀ (c • T)))) from rfl]
   rw [show sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ σ T T =
       ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4
-        (cometricDoubleTraceCc (I := I) (M := M) g₀ g₁ 4)
+        (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 4)
         (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 σ
           (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
             (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ T))

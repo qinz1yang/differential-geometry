@@ -80,7 +80,7 @@ def lieDecomposition0
     (hδZ : gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) δ)
     (s : ℝ) : SmoothCcTensor g 2 2 :=
-  deTurckLieCovariantDerivativeTermField (I := I) (M := M) g g₁ g_bg -
+  deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g g₁ g_bg -
     deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδ hδZ
       lieDecompositionQ lieDecompositionEps s
 
@@ -106,7 +106,7 @@ def rhsDecomposition0
   (-2 : ℝ) • ricciPalatiniHalfCoefficient (I := I) (M := M) g g₁ +
     ricciDecomposition0 (I := I) (M := M) g g₁ (s • T) +
     (lieDecomposition0 (I := I) (M := M) g g₁ g_bg T hδ hδZ s +
-      deTurckLieEndoTermField (I := I) (M := M) g g₁ g_bg +
+      deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g g₁ g_bg +
       lieCorrectionZeroField (I := I) (M := M) g g₁ g_bg)
 
 def rhsDecomposition2
@@ -233,7 +233,7 @@ theorem lieDecomposition_app
       (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) δ)
     (s : ℝ) :
     operatorFieldApply (I := I) (M := M) g 2 2
-        (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g g₁ g_bg) T =
+        (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g g₁ g_bg) T =
       operatorFieldApply (I := I) (M := M) g 2 2
           (lieDecomposition0 (I := I) (M := M) g g₁ g_bg T hδ hδZ s) T +
         operatorFieldApply (I := I) (M := M) g 4 2
@@ -274,9 +274,9 @@ theorem rhsLow0_decomposition
         ((-2 : ℝ) •
             linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g
               (metricPerturbationPath (I := I) g T 0 hδ hδZ s) +
-          (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g
+          (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g
               (metricPerturbationPath (I := I) g T 0 hδ hδZ s) g_bg +
-            deTurckLieEndoTermField (I := I) (M := M) g
+            deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g
               (metricPerturbationPath (I := I) g T 0 hδ hδZ s) g_bg +
             lieCorrectionZeroField (I := I) (M := M) g
               (metricPerturbationPath (I := I) g T 0 hδ hδZ s) g_bg)) T =

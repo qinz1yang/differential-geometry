@@ -883,12 +883,12 @@ private lemma lrOmegaHat_unitModel_apply (g₀ gm : SmoothRiemannianMetric I M)
 
 def connectionDifferenceQuadraticPairedTensor (g₀ gm : SmoothRiemannianMetric I M) : SmoothCcTensor g₀ 0 4 :=
   ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 4
-    (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 2 (connectionDifferenceEndomorphism (I := I) (M := M) g₀ gm))
+    (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 2 (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g₀ gm))
     (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g₀ gm)
 
 def connectionDifferenceQuadraticComposedTensor (g₀ gm : SmoothRiemannianMetric I M) : SmoothCcTensor g₀ 0 4 :=
   ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 4
-    (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 2 (connectionDifferenceEndomorphism (I := I) (M := M) g₀ gm))
+    (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 2 (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g₀ gm))
     (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 3) 1)
       (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g₀ gm))
 
@@ -899,7 +899,7 @@ private lemma lrTermSlotTuple (g₀ gm : SmoothRiemannianMetric I M) (x : M)
         (fun i : Fin 3 => tangentSpaceModelContinuousLinearEquiv (I := I) x
           (Matrix.vecTail m i)) 0
         (tangentLinearMapToModel
-          ((connectionDifferenceEndomorphism (I := I) (M := M) g₀ gm x) (m 0))
+          ((deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g₀ gm x) (m 0))
           (tangentSpaceModelContinuousLinearEquiv (I := I) x (Matrix.vecTail m 0))) =
       (fun i : Fin 3 => tangentSpaceModelContinuousLinearEquiv (I := I) x
         ((![(show TangentSpace I x from
@@ -941,7 +941,7 @@ private lemma lrQB_unitModel_apply (g₀ gm : SmoothRiemannianMetric I M)
   rw [unitModel]
   rw [show (connectionDifferenceQuadraticPairedTensor (I := I) (M := M) g₀ gm).toSection x
         (unitTensor (I := I) (M := M) x) =
-      bilinearSlotInsertCLM (I := I) (M := M) 2 x (connectionDifferenceEndomorphism (I := I) (M := M) g₀ gm x)
+      bilinearSlotInsertCLM (I := I) (M := M) 2 x (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g₀ gm x)
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
           (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g₀ gm).toSection x)
           (unitTensor (I := I) (M := M) x)) from by
@@ -949,7 +949,7 @@ private lemma lrQB_unitModel_apply (g₀ gm : SmoothRiemannianMetric I M)
     rfl]
   rw [Tensor0SSpace.toModel_apply_tangent]
   rw [termSlotFib_apply_eval (I := I) (M := M) 2 x
-    (connectionDifferenceEndomorphism (I := I) (M := M) g₀ gm x)
+    (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g₀ gm x)
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
       (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g₀ gm).toSection x)
       (unitTensor (I := I) (M := M) x)) m]
@@ -977,7 +977,7 @@ private lemma lrQA_unitModel_apply (g₀ gm : SmoothRiemannianMetric I M)
   rw [unitModel]
   rw [show (connectionDifferenceQuadraticComposedTensor (I := I) (M := M) g₀ gm).toSection x
         (unitTensor (I := I) (M := M) x) =
-      bilinearSlotInsertCLM (I := I) (M := M) 2 x (connectionDifferenceEndomorphism (I := I) (M := M) g₀ gm x)
+      bilinearSlotInsertCLM (I := I) (M := M) 2 x (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g₀ gm x)
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
           (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 3) 1)
             (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g₀ gm)).toSection x)
@@ -986,7 +986,7 @@ private lemma lrQA_unitModel_apply (g₀ gm : SmoothRiemannianMetric I M)
     rfl]
   rw [Tensor0SSpace.toModel_apply_tangent]
   rw [termSlotFib_apply_eval (I := I) (M := M) 2 x
-    (connectionDifferenceEndomorphism (I := I) (M := M) g₀ gm x)
+    (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g₀ gm x)
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
       (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 3) 1)
         (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g₀ gm)).toSection x)
@@ -2189,7 +2189,7 @@ theorem lrTerm_sub_family_eq_pairTrace (g₀ : SmoothRiemannianMetric I M)
     (hTsymm : ∀ (x : M) (v w : TangentSpace I x),
       smoothCcTensorBilinForm (I := I) g₀ T x v w = smoothCcTensorBilinForm (I := I) g₀ T x w v)
     {s : ℝ} (hs : s ∈ Set.Icc (0 : ℝ) 1) :
-    deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+    deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
         (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀
       - deTurckLieCovariantDerivativeDecompositionPairTraceFamily (I := I) (M := M) g₀ T hδ hδZ
         ![Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2,
@@ -2280,7 +2280,7 @@ theorem lrTerm_sub_family_eq_pairTrace (g₀ : SmoothRiemannianMetric I M)
     rw [sub_apply, Tensor0SSpace.toModel_sub, sub_apply]
   have hARM : Tensor0SSpace.toModel
       ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
-        ((deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+        ((deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
           gm g₀).toSection x)) D) v =
       (-1 : ℝ) * ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
         (gm.inner x
@@ -2295,7 +2295,7 @@ theorem lrTerm_sub_family_eq_pairTrace (g₀ : SmoothRiemannianMetric I M)
             (v 0)) *
           weight a b := by
     rw [show ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
-        ((deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+        ((deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
           gm g₀).toSection x)) D) =
       connectionDifferenceCovDerivBiContrFib (I := I) gm g₀ x D from rfl]
     rw [show (connectionDifferenceCovDerivBiContrFib (I := I) gm g₀ x :
@@ -2687,7 +2687,7 @@ theorem lieCov_residual (g₀ : SmoothRiemannianMetric I M)
       smoothCcTensorBilinForm (I := I) g₀ T x v w =
         smoothCcTensorBilinForm (I := I) g₀ T x w v)
     {s : ℝ} (hs : s ∈ Set.Icc (0 : ℝ) 1) :
-    deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
+    deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
         (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀ -
       deTurckLieCovariantDerivativeDecompositionPairTraceFamily (I := I) (M := M)
         g₀ T hδ hδZ

@@ -208,7 +208,7 @@ private lemma koszulResidual_weightedTerm_normSq_le
     (g₀ g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     (x : M) (τ : Equiv.Perm (Fin 6)) {CD K : ℝ}
     (hD : riemannianFiberNormSq (I := I) (M := M) g₀ 6 4 x
-      ((cometricDoubleTraceCc (I := I) (M := M) g₀ g 4).toSection x) ≤ CD)
+      ((cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g 4).toSection x) ≤ CD)
     (hRaw : riemannianFiberNormSq (I := I) (M := M) g₀ 0 3 x
       ((koszulCovGradRaw (I := I) (M := M) g₀ T).toSection x) ≤ K)
     (hK : riemannianFiberNormSq (I := I) (M := M) g₀ 0 3 x
@@ -360,7 +360,7 @@ theorem koszul_residual_uniform_bound_on_metric_path
     rw [Combinatorics.antidiagonalTupleGridWindow, Finset.sum_range_one,
       Combinatorics.antidiagonalTupleGrid_zero, mul_one]
   have hDT4cap : riemannianFiberNormSq (I := I) (M := M) g₀ 6 4 x
-      ((cometricDoubleTraceCc (I := I) (M := M) g₀ g
+      ((cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g
         4).toSection x) ≤ C4 0 := by
     have h := hC4 g
       (convexPerturbation (I := I) g₀ T 0 s) htie0 hδ_le' hδ0 hδP 0 x

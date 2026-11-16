@@ -544,7 +544,7 @@ private lemma sharpGradKoszulMvWeight_gridWindow (g₀ : SmoothRiemannianMetric 
   have hW3L_nn : 0 ≤ W3L := Combinatorics.boundedFactorGridWindow_nonneg b hb K (l + 3)
   rw [show sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ τ T T =
       ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4
-        (cometricDoubleTraceCc (I := I) (M := M) g₀ g₁ 4)
+        (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 4)
         (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 τ
         (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
           (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ T))
@@ -552,7 +552,7 @@ private lemma sharpGradKoszulMvWeight_gridWindow (g₀ : SmoothRiemannianMetric 
   refine le_trans
     (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
     (I := I) (M := M) g₀ l 0 6 4
-    (cometricDoubleTraceCc (I := I) (M := M) g₀ g₁ 4)
+    (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 4)
     (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 τ
         (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
           (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ T))
@@ -560,7 +560,7 @@ private lemma sharpGradKoszulMvWeight_gridWindow (g₀ : SmoothRiemannianMetric 
   have hcell : ∀ u ∈ Finset.range (l + 1),
       riemannianFiberNormSq (I := I) (M := M) g₀ 6 (4 + u) x
           ((iteratedCovGrad (I := I) g₀ 6 4 u
-            (cometricDoubleTraceCc (I := I) (M := M) g₀ g₁ 4)).toSection x) *
+            (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 4)).toSection x) *
         ∑ w ∈ Finset.range (l + 1 - u),
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (6 + w) x
             ((iteratedCovGrad (I := I) g₀ 0 6 w
@@ -574,7 +574,7 @@ private lemma sharpGradKoszulMvWeight_gridWindow (g₀ : SmoothRiemannianMetric 
     rw [Finset.mem_range] at hu
     have hDT : riemannianFiberNormSq (I := I) (M := M) g₀ 6 (4 + u) x
         ((iteratedCovGrad (I := I) g₀ 6 4 u
-          (cometricDoubleTraceCc (I := I) (M := M) g₀ g₁ 4)).toSection x) ≤
+          (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 4)).toSection x) ≤
         C4 u * Combinatorics.boundedFactorGridWindow b K (u + 1) := by
       refine le_trans (hC4 g₁ P htie hδ_le hδ0 hboundP u x) ?_
       refine mul_le_mul_of_nonneg_left ?_ (hC4_nn u)
