@@ -19,31 +19,6 @@ public import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCu
 
 @[expose] public section
 
-/-!
-# Smooth dependence of the maximal integral curve near time zero
-
-Let `v` be a vector field on a separated boundaryless `C^1` manifold `M` modelled on a
-finite-dimensional space. This file shows that if `v` is `C^(n+1)` at `x₀`, then the maximal flow
-`(x, t) ↦ maximalIntegralCurve v x t` is jointly `C^(n+1)` in the initial point and the time at
-`(x₀, 0)`. Together with
-`TauCeti.eventually_mem_maximalIntegralCurveInterval`, which puts a neighbourhood of `(x₀, 0)` in
-the domain of the maximal flow, this is the local input to the smooth flow of a vector field, and
-in particular to the geodesic flow, which is the flow of the geodesic spray on the tangent bundle.
-
-## Main results
-
-* `contMDiffAt_maximalIntegralCurve`: the maximal flow is `C^(n+1)` in the initial point and the
-  time at `(x₀, 0)`.
-
-## References
-
-* [Lee, J. M. (2012). _Introduction to Smooth Manifolds_. Springer New York.][lee2012],
-  Chapter 9, Theorem 9.12.
-* [Winston Yin, mathlib4#26394: _Existence of local flows on
-  manifolds_](https://github.com/leanprover-community/mathlib4/pull/26394), for the manifold
-  local-flow formulation.
--/
-
 section
 
 open Filter Manifold Set
@@ -56,16 +31,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M] [BoundarylessManifold I M]
   [FiniteDimensional ℝ E] [T2Space M] {v : (x : M) → TangentSpace I x} {x₀ : M}
 
-/- The proof applies `DifferentialGeometry.Analysis.ODE.exists_contDiffAt_integralCurve_family` to the vector field in the extended chart
-at `x₀`, then pulls the resulting coordinate flow back through the inverse chart. Fixed-chart
-uniqueness identifies these local curves with the maximal integral curves. Thus the maximal flow
-agrees near `(x₀, 0)` with the visibly `C^(n+1)` chart expression. Finite orders then assemble
-into the smooth case because the maximal flow does not depend on a choice of local flow. -/
-
-/-- **The maximal flow in a chart.** If the vector field `v`, read in the extended chart at `x₀`,
-is `C^(n+1)` near the image of `x₀`, then there is a coordinate map `Φ` with `Φ z 0 = z`, jointly
-`C^(n+1)` at `(extChartAt I x₀ x₀, 0)`, such that near `(x₀, 0)` the maximal flow is `Φ` read back
-through the chart. -/
 private theorem exists_contDiffAt_maximalIntegralCurve_eq_extChartAt_symm {n : ℕ∞}
     {u : Set E} (hu : u ∈ 𝓝 (extChartAt I x₀ x₀))
     (hvu : ContDiffOn ℝ (n + 1) (fun z ↦ tangentCoordChange I ((extChartAt I x₀).symm z) x₀
@@ -79,14 +44,12 @@ private theorem exists_contDiffAt_maximalIntegralCurve_eq_extChartAt_symm {n : �
     DifferentialGeometry.Analysis.ODE.exists_contDiffAt_integralCurve_family
       (k := n + 1) (by simp) (by exact_mod_cast hvu) hu
   refine ⟨Φ, hΦ, hΦ0, ?_⟩
-  -- Near `(φ x₀, 0)` the coordinate flow solves the equation and stays inside the chart target.
   have htarget : interior φ.target ∈ 𝓝 (φ x₀) :=
     isOpen_interior.mem_nhds (I.isInteriorPoint_iff.mp BoundarylessManifold.isInteriorPoint)
   have hmem : ∀ᶠ p in 𝓝 ((φ x₀, 0) : E × ℝ), Φ p.1 p.2 ∈ interior φ.target :=
     hΦ.continuousAt.eventually_mem (by simpa [hΦ0] using htarget)
   have hmemu : ∀ᶠ p in 𝓝 ((φ x₀, 0) : E × ℝ), Φ p.1 p.2 ∈ o :=
     hΦ.continuousAt.eventually_mem (by simpa [hΦ0] using ho.mem_nhds hxo)
-  -- Shrink to a product of a neighbourhood of `φ x₀` and a symmetric interval of times.
   have hbox := hΦderiv.and (hmem.and hmemu)
   rw [nhds_prod_eq] at hbox
   obtain ⟨pa, hpa, pb, hpb, hab⟩ := Filter.eventually_prod_iff.mp hbox
@@ -95,8 +58,6 @@ private theorem exists_contDiffAt_maximalIntegralCurve_eq_extChartAt_symm {n : �
     rw [Real.ball_eq_Ioo, zero_sub, zero_add]
     exact ht
   have h0 : (0 : ℝ) ∈ Ioo (-ε) ε := ⟨neg_lt_zero.mpr hε, hε⟩
-  -- For each nearby initial point, the chart image of the coordinate flow is an integral curve of
-  -- `v` through that point on `Ioo (-ε) ε`.
   have hcurve : ∀ x ∈ φ.source, pa (φ x) →
       IsMIntegralCurveOn (φ.symm ∘ Φ (φ x)) v (Ioo (-ε) ε) ∧ (φ.symm ∘ Φ (φ x)) 0 = x := by
     intro x hx hpax
@@ -133,14 +94,10 @@ private theorem exists_contDiffAt_maximalIntegralCurve_eq_extChartAt_symm {n : �
     ((hvu.mono hou).of_le (by simp)) (hδ.mono hsubδ) hγsrc hγu h0' (hγ0.trans hδ0.symm)
   exact hmax.trans (heq hp').symm
 
-/-- The finite-order case of `contMDiffAt_maximalIntegralCurve`, where a field which is `C^(n+1)` at
-`x₀` is `C^(n+1)` on a neighbourhood of `x₀`. -/
 private theorem contMDiffAt_maximalIntegralCurve_nat (n : ℕ)
     (hvx : CMDiffAt (n + 1) (fun y ↦ (⟨y, v y⟩ : TangentBundle I M)) x₀) :
     ContMDiffAt (I.prod 𝓘(ℝ, ℝ)) I (n + 1) (fun p : M × ℝ ↦ maximalIntegralCurve v p.1 p.2)
       (x₀, 0) := by
-  -- Read in the extended chart at `x₀`, the field is `C^(n+1)` on a neighbourhood of `x₀`, since
-  -- the order is finite.
   have hvc : ContDiffAt ℝ (n + 1) (fun z ↦ tangentCoordChange I ((extChartAt I x₀).symm z) x₀
       ((extChartAt I x₀).symm z) (v ((extChartAt I x₀).symm z))) (extChartAt I x₀ x₀) :=
     ((contMDiffAt_iff.mp hvx).2.contDiffAt (range_mem_nhds_isInteriorPoint
@@ -162,11 +119,6 @@ private theorem contMDiffAt_maximalIntegralCurve_nat (n : ℕ)
   have hflow := hsymm.comp_of_eq (hΦ'.comp (x₀, (0 : ℝ)) hchart) (by simp [hΦ0])
   exact hflow.congr_of_eventuallyEq h
 
-/-- **The maximal flow is `C^(n+1)` near time zero.** Suppose `v` is `C^(n+1)` at `x₀`, for `n`
-finite or infinite, on a separated boundaryless manifold modelled on a finite-dimensional space.
-Then the maximal flow
-`(x, t) ↦ maximalIntegralCurve v x t` is `C^(n+1)` jointly in the initial point and the time at
-`(x₀, 0)`. -/
 theorem contMDiffAt_maximalIntegralCurve {n : ℕ∞}
     (hvx : CMDiffAt (n + 1) (fun y ↦ (⟨y, v y⟩ : TangentBundle I M)) x₀) :
     ContMDiffAt (I.prod 𝓘(ℝ, ℝ)) I (n + 1) (fun p : M × ℝ ↦ maximalIntegralCurve v p.1 p.2)

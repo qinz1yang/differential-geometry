@@ -42,8 +42,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 local notation "BI" => BoundaryIntTag (M := M) (Bscale := Bscale) (F := F)
 local notation "BA" => BoundaryAmbient BI (Fin P.cusp.count)
 
-/-! ### Numerical steps of the chain estimates -/
-
 private theorem stage_tube_lt_of_error_V2_BAUGD {d cc sg rho radius : ℝ}
     (herror : d < cc * rho) (hbudget : cc ≤ 3 * sg / 10) (hrho : 0 ≤ rho)
     (hradius : 3 / 5 * (sg * rho) ≤ radius) (hscale : 0 ≤ sg * rho) : d < radius := by
@@ -106,8 +104,6 @@ private theorem contributor_scale_bound_BAUGD (a b R d di dq L : ℝ) (hL : 0 �
     _ ≤ L * (10 * R + 10 * R) := mul_le_mul_of_nonneg_left (add_le_add hdi hdq) hL
     _ = L * (20 * R) := by ring
     _ ≤ _ := hscale
-
-/-! ### Points in the support of a stage cutoff -/
 
 section CutoffSupport
 
@@ -205,8 +201,6 @@ theorem scale_eq_blend (C : Chain D Kj Ξ Sg eg c cw bcut bder κ)
 end BoundaryStageChain
 
 end CutoffSupport
-
-/-! ### Error bounds along the chain -/
 
 section ChainErrors
 
@@ -476,8 +470,6 @@ end BoundaryStageChain
 
 end ChainErrors
 
-/-! ### The scale of a chain with bounds -/
-
 section WithBoundsScale
 
 variable {Γ Sg eg : Fin 3 → ℝ} {DP : AugmentedPlaneModel P M Bscale F Φ Γ Sg eg} {Kj : ℕ}
@@ -500,8 +492,6 @@ theorem scale_pos (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cad
 end BoundaryStageChainWithBounds
 
 end WithBoundsScale
-
-/-! ### Derivative of one stage -/
 
 theorem deriv_step {Γ Sg eg : Fin 3 → ℝ} (DP : AugmentedPlaneModel P M Bscale F Φ Γ Sg eg)
     {st : Fin 3} {Kj : ℕ} {Ξs cws : ℝ}
@@ -559,8 +549,6 @@ theorem deriv_step {Γ Sg eg : Fin 3 → ℝ} (DP : AugmentedPlaneModel P M Bsca
       congrArg (fun u : BA => ‖u - mvfderiv W.model Φ.stageMap p v‖) hstep
     exact hnorm.trans_le
       ((hprior v).trans (mul_le_mul_of_nonneg_right hbig (Real.sqrt_nonneg _)))
-
-/-! ### The circle contributor of the scale marker -/
 
 theorem circle_contributor_scale (hmap : Φ.stageMap = boundaryOriginalMap P M Bscale F)
     (h0 : Φ.stageTags 0 = Finset.univ)
@@ -684,8 +672,6 @@ theorem scale_smv_zero (hmap : Φ.stageMap = boundaryOriginalMap P M Bscale F)
         hsg hsgΞ j q hqd hqη hi hw) _ hz
     exact ⟨hsmv.1, hsmv.2.trans (smv_const_le hcw hsg hΛ hρ hr)⟩
 
-/-! ### Boundary markers along one adjustment step -/
-
 section SlotMarkers
 
 variable {Γ Sg eg : Fin 3 → ℝ} {DP : AugmentedPlaneModel P M Bscale F Φ Γ Sg eg} {Kj : ℕ}
@@ -773,8 +759,6 @@ theorem adjustment_marker_eq_one (hmap : Φ.stageMap = boundaryOriginalMap P M B
 end BoundaryStageSlot
 
 end SlotMarkers
-
-/-! ### The kernel of the chain: errors and boundary isolation -/
 
 section ChainKernel
 
@@ -1090,8 +1074,6 @@ end BoundaryStageChain
 
 end ChainKernel
 
-/-! ### Zero blocks along the chain -/
-
 section ChainZeroBlocks
 
 variable {Γ Sg eg : Fin 3 → ℝ} {DP : AugmentedPlaneModel P M Bscale F Φ Γ Sg eg} {Kj : ℕ}
@@ -1326,8 +1308,6 @@ end BoundaryStageChain
 
 end ChainZeroBlocks
 
-/-! ### Chains over the actual slots -/
-
 theorem BoundaryStageChain.actualSlots {Γ Sg eg : Fin 3 → ℝ}
     {DP : AugmentedPlaneModel P M Bscale F (BoundaryStage.actualSlots P M Bscale F) Γ Sg eg}
     {Kj : ℕ} {Ξ c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
@@ -1375,8 +1355,6 @@ theorem BoundaryStageChain.boundary_marker_eq_one {Γ Sg eg : Fin 3 → ℝ}
         (augmentedBoundaryCoord i (C.stage k p)).2 = 1 :=
   BoundaryStageChain.augmentedBoundaryCoord_stage_snd_eq_one_on_safeBand C rfl hcusp hcircle
     hedge hslim hrow0 hrow1 hrow2 (fun _ _ hx => hx) hθ hrd hrd4 hprem hΛ hΔ hΛΔ
-
-/-! ### Rows of a buffered decomposition from its exits -/
 
 theorem boundary_rows_of_decomposition74b_of_exits {D : AugmentedData P M Bscale F Φ} {Kj : ℕ}
     {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}

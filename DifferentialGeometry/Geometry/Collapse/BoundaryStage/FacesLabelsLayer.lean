@@ -73,8 +73,6 @@ private theorem surjective_const_of_ne_zero_P04 {ι V : Type*} [AddCommGroup V] 
     rw [Subsingleton.elim i i₀, map_smul, smul_eq_mul, div_mul_cancel₀ _ hv₀]
   · exact ⟨0, funext fun i => absurd ⟨i⟩ hι⟩
 
-/-! ### Smoothness of the stages -/
-
 section Smooth
 
 variable {Γ Sg eg : Fin 3 → ℝ} {DP : AugmentedPlaneModel P M Bscale F Φ Γ Sg eg} {Kj : ℕ}
@@ -216,8 +214,6 @@ theorem stage_error_lt (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder �
   · exact BoundaryStageChain.g₂_error_lt_of_augmentedPlane C.toChain hmap hcore p
   · exact BoundaryStageChain.E_error_lt C.toChain hmap hcore p
 
-/-! ### Derivatives of the stages -/
-
 theorem deriv_stage (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
     (hmap : Φ.stageMap = boundaryOriginalMap P M Bscale F)
     (hcore : ∀ st, ⋃ m ∈ {m : MarkerIdx (M := M) (Bscale := Bscale) (F := F) |
@@ -295,8 +291,6 @@ theorem deriv_lt_one (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ 
       (mul_le_mul_of_nonneg_right hd0.le (Real.sqrt_nonneg _))) v
   refine h.trans (le_of_eq ?_)
   simp only [Matrix.cons_val_one, Matrix.cons_val_zero]
-
-/-! ### The scale of a chain -/
 
 theorem scale_error_lt_of_mem_tsupport
     (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
@@ -466,8 +460,6 @@ end BoundaryStageChainWithBounds
 
 end WithBoundsSmooth
 
-/-! ### Boundary rows of the chain -/
-
 section Rows
 
 variable {Γ Sg eg : Fin 3 → ℝ} {DP : AugmentedPlaneModel P M Bscale F Φ Γ Sg eg} {Kj : ℕ}
@@ -515,8 +507,6 @@ theorem row (C : Chain DP.toAugmentedData Kj Ξ Sg eg c cw bcut bder κ)
 end BoundaryStageChain
 
 end Rows
-
-/-! ### Zero domains of the chain -/
 
 section ZeroDomains
 
@@ -799,8 +789,6 @@ end BoundaryStageChain
 
 end ZeroDomains
 
-/-! ### Zero domains of a chain over the actual slots -/
-
 theorem BoundaryStageChain.zeroBlock_error_lt_on_actualSlots {Γ Sg eg : Fin 3 → ℝ}
     {DP : AugmentedPlaneModel P M Bscale F (BoundaryStage.actualSlots P M Bscale F) Γ Sg eg}
     {Kj : ℕ} {Ξ c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
@@ -816,8 +804,6 @@ theorem BoundaryStageChain.zeroBlock_error_lt_on_actualSlots {Γ Sg eg : Fin 3 �
         200 * c 2 / T * zeroRadius M Bscale F k :=
   BoundaryStageChain.zeroBlock_error_lt_on_chain C rfl (fun _ _ hx => hx) k
     (fun st => zeroTag_mem_stageTags (P := P) st k) hT he p
-
-/-! ### Zero domains of a chain with bounds -/
 
 section WithBoundsZero
 
@@ -960,8 +946,6 @@ theorem actualZeroFace_subset_closure_interior
   rw [Zd.domain_eq k]
   exact interior_maximal (fun y (hy : Zd.defFn k y < 0) => le_of_lt hy)
     (isOpen_lt (Zd.defFn_smooth k).continuous continuous_const)
-
-/-! ### The height ratio near the vertical face -/
 
 theorem mvfderiv_heightRatio_ne_zero (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
     {Bs : Bases C.toChain} {p : W.Carrier}
@@ -1142,8 +1126,6 @@ theorem verticalOnly_localData (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcu
 end BoundaryStageChainWithBounds
 
 end WithBoundsZero
-
-/-! ### Corners of the circle base -/
 
 section CircleCorners
 

@@ -47,8 +47,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 local notation "BI" => BoundaryIntTag (M := M) (Bscale := Bscale) (F := F)
 local notation "BA" => BoundaryAmbient BI (Fin P.cusp.count)
 
-/-! ### Edge marker and slot membership -/
-
 namespace BoundarySupplyCore
 
 theorem edgeBMarker_eq_one (hΔ : 0 < Δ) (j : EdgeIdx (M := M) (Bscale := Bscale) (F := F))
@@ -147,8 +145,6 @@ theorem zeroTag_mem_stageTags (st : Fin 3) (k : ZeroIdx (M := M) (Bscale := Bsca
   · exact (mem_stageTags_one M Bscale F).mpr rfl
   · exact (mem_stageTags_two M Bscale F).mpr rfl
 
-/-! ### Scale marker and cutoffs along a chain -/
-
 theorem scaleMarker_adjust {st : Fin 3}
     (hst : scaleTag (M := M) (Bscale := Bscale) (F := F) ∉ Φ.stageTags st)
     (a : BA → BA) (z : BA) :
@@ -228,8 +224,6 @@ theorem bcut_nonneg (C : Chain D Kj Ξ Sg eg c cw bcut bder κ) (p : W.Carrier) 
 end BoundaryStageChainWithBounds
 
 end ChainP02b
-
-/-! ### Derivative of one stage -/
 
 theorem deriv_step_tube {Γ Sg eg : Fin 3 → ℝ} (DP : AugmentedPlaneModel P M Bscale F Φ Γ Sg eg)
     {st : Fin 3} {Ξs : ℝ} (hΞ : 0 ≤ Ξs) (hsg : 0 < Sg st)
@@ -337,8 +331,6 @@ theorem circle_cutoff_one_of_window (hmap : Φ.stageMap = boundaryOriginalMap P 
     rw [h, mul_one]
   exact mul_left_cancel₀ hR.ne' h2
 
-/-! ### Circle faces -/
-
 section CircleFaces
 
 variable {D : AugmentedData P M Bscale F Φ} {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ}
@@ -376,8 +368,6 @@ theorem fibre_disjoint_faces_of_labels_empty {Bs : Bases C.toChain}
 end BoundaryStageChainWithBounds
 
 end CircleFaces
-
-/-! ### The edge piece and the remainder -/
 
 section Pieces
 
@@ -563,8 +553,6 @@ end CompactSlimChoice
 
 end Pieces
 
-/-! ### Rows of a buffered decomposition -/
-
 section Rows
 
 variable {D : AugmentedData P M Bscale F Φ} {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ}
@@ -627,8 +615,6 @@ theorem boundary_rows_of_decomposition74b_of_assembler
   exact ⟨hz, hc, hslim, hedge, hcircle, hreg.1, hreg.2.1, hreg.2.2.1⟩
 
 end Rows
-
-/-! ### Boundary blocks along one adjustment step -/
 
 section SlotSteps
 
@@ -724,8 +710,6 @@ theorem adjustment_step (hmap : Φ.stageMap = boundaryOriginalMap P M Bscale F)
 end BoundaryStageSlot
 
 end SlotSteps
-
-/-! ### Marker windows -/
 
 namespace BoundaryStageReferences
 

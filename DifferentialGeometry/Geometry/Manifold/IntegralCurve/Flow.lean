@@ -18,35 +18,6 @@ public import Mathlib.Topology.Connected.Clopen
 
 @[expose] public section
 
-/-!
-# The flow law for maximal integral curves
-
-The maximal integral curve of an autonomous vector field can be restarted at any time in its
-interval of existence. Its new maximal interval is the translate of the original interval, and
-the restarted curve is the corresponding translate of the original curve. These are the domain
-and value laws that turn the family `maximalIntegralCurve v` into a partial flow.
-
-The domain statement is essential: `maximalIntegralCurve` is total only by assigning its initial
-point as a junk value outside the interval of existence, so an unconditional flow equation would
-be false. The results below always carry the precise membership hypotheses.
-
-## Main results
-
-* `mem_maximalIntegralCurveInterval_maximalIntegralCurve_iff`: the maximal interval after
-  restarting at `t` is exactly the translate by `-t` of the original interval.
-* `maximalIntegralCurve_add`: the domain-aware flow law
-  `φ x (t + s) = φ (φ x t) s`.
-* `maximalIntegralCurveFlowDomain`: the natural domain of the maximal flow.
-* `isOpen_maximalIntegralCurveFlowDomain`: the natural domain is open.
-* `contMDiffOn_maximalIntegralCurve`: the maximal flow of a `C^n` vector field (`1 ≤ n ≤ ∞`) is
-  `C^n` on its natural domain.
-
-## References
-
-* [Lee, J. M. (2012). _Introduction to Smooth Manifolds_. Springer New York.][lee2012],
-  Chapter 9, especially Theorem 9.12.
--/
-
 section
 
 open Function Manifold Set
@@ -61,8 +32,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 variable [T2Space M] [IsManifold I 1 M] [BoundarylessManifold I M]
 
-/-- Any two times in the maximal interval lie in a common open subinterval on which the maximal
-curve is an integral curve. -/
 private theorem exists_common_Ioo_maximalIntegralCurveInterval
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M)))
     (ht : t ∈ maximalIntegralCurveInterval v x)
@@ -90,9 +59,6 @@ private theorem exists_common_Ioo_maximalIntegralCurveInterval
     · exact hδ.subset_maximalIntegralCurveInterval hδ0 hδx
         ⟨hδ0.1.trans_le hr0, hmax ▸ hr.2⟩
 
-/-- If `s` and `t` belong to the maximal interval through `x`, then `s - t` belongs to the
-maximal interval through the point reached at time `t`. This is the domain half of restarting an
-autonomous integral curve at time `t`. -/
 private theorem sub_mem_maximalIntegralCurveInterval
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M)))
     (ht : t ∈ maximalIntegralCurveInterval v x)
@@ -109,9 +75,6 @@ private theorem sub_mem_maximalIntegralCurveInterval
     ⟨by linarith [ht'.1], by linarith [ht'.2]⟩ (by simp)
     ⟨by linarith [hs'.1], by linarith [hs'.2]⟩
 
-/-- **The flow law for the maximal integral curve.** If both `t` and `t + s` lie in the maximal
-interval through `x`, restarting the curve at time `t` and running it for time `s` gives its value
-at time `t + s`. -/
 theorem maximalIntegralCurve_add
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M)))
     (ht : t ∈ maximalIntegralCurveInterval v x)
@@ -133,9 +96,6 @@ theorem maximalIntegralCurve_add
   simpa only [comp_apply, add_comm] using
     hshift.eqOn_maximalIntegralCurve hv h0shift (by simp) hsshift
 
-/-- Restarting a maximal integral curve at time `t` translates its maximal interval by `-t`.
-This characterizes the domain of the partial flow without reference to the chosen integral-curve
-witnesses. -/
 @[simp] theorem mem_maximalIntegralCurveInterval_maximalIntegralCurve_iff
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M)))
     (ht : t ∈ maximalIntegralCurveInterval v x) :
@@ -160,8 +120,6 @@ witnesses. -/
     simpa only [add_sub_cancel_left] using
       sub_mem_maximalIntegralCurveInterval hv ht hst
 
-/-- Set form of `mem_maximalIntegralCurveInterval_maximalIntegralCurve_iff`: the maximal interval
-after restarting at `t` is the preimage of the original interval under translation by `t`. -/
 theorem maximalIntegralCurveInterval_maximalIntegralCurve_eq_preimage
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M)))
     (ht : t ∈ maximalIntegralCurveInterval v x) :
@@ -170,21 +128,14 @@ theorem maximalIntegralCurveInterval_maximalIntegralCurve_eq_preimage
   ext s
   exact mem_maximalIntegralCurveInterval_maximalIntegralCurve_iff hv ht
 
-/-! ### The domain and regularity of the maximal flow -/
-
-/-- The natural domain of the maximal flow of `v`, consisting of the pairs `(x, t)` for which the
-maximal integral curve through `x` is defined at time `t`. -/
 def maximalIntegralCurveFlowDomain (v : (x : M) → TangentSpace I x) : Set (M × ℝ) :=
   {p | p.2 ∈ maximalIntegralCurveInterval v p.1}
 
 omit [T2Space M] [IsManifold I 1 M] [BoundarylessManifold I M] in
-/-- Membership in the natural domain of the maximal flow. -/
 @[simp] theorem mem_maximalIntegralCurveFlowDomain {p : M × ℝ} :
     p ∈ maximalIntegralCurveFlowDomain v ↔ p.2 ∈ maximalIntegralCurveInterval v p.1 :=
   Iff.rfl
 
-/-- A point is good for the order-`n + 1` maximal flow if the natural domain is a neighbourhood
-of that point and the total, junk-extended flow is `C^(n+1)` there. -/
 private def IsMaximalIntegralCurveFlowPoint (n : ℕ) (v : (x : M) → TangentSpace I x)
     (p : M × ℝ) : Prop :=
   maximalIntegralCurveFlowDomain v ∈ 𝓝 p ∧
@@ -192,8 +143,6 @@ private def IsMaximalIntegralCurveFlowPoint (n : ℕ) (v : (x : M) → TangentSp
       (fun q : M × ℝ ↦ maximalIntegralCurve v q.1 q.2) p
 
 omit [T2Space M] [IsManifold I 1 M] [BoundarylessManifold I M] in
-/-- For finite differentiability order, being a regular point of the maximal flow is an open
-condition. -/
 private theorem isOpen_isMaximalIntegralCurveFlowPoint (n : ℕ)
     [IsManifold I (n + 1 : ℕ) M]
     (v : (x : M) → TangentSpace I x) :
@@ -209,7 +158,6 @@ private theorem isOpen_isMaximalIntegralCurveFlowPoint (n : ℕ)
   rintro q ⟨hqu, hq⟩
   refine ⟨Filter.mem_of_superset (hu.mem_nhds hqu) hup, hq⟩
 
-/-- Every initial state at time zero is a regular point of the finite-order maximal flow. -/
 private theorem isMaximalIntegralCurveFlowPoint_zero [CompleteSpace E] [FiniteDimensional ℝ E]
     (n : ℕ) (hv : CMDiff (n + 1 : ℕ) (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) (x : M) :
     IsMaximalIntegralCurveFlowPoint (I := I) n v (x, 0) := by
@@ -219,7 +167,6 @@ private theorem isMaximalIntegralCurveFlowPoint_zero [CompleteSpace E] [FiniteDi
   apply contMDiffAt_maximalIntegralCurve (n := (n : ℕ∞))
   simpa using hv.contMDiffAt
 
-/-- Regular points compose according to the flow law. -/
 private theorem IsMaximalIntegralCurveFlowPoint.add (n : ℕ)
     (hv : CMDiff (n + 1 : ℕ) (fun y ↦ (⟨y, v y⟩ : TangentBundle I M)))
     {x : M} {s u : ℝ}
@@ -262,8 +209,6 @@ private theorem IsMaximalIntegralCurveFlowPoint.add (n : ℕ)
       (v := v) (x := p.1) (t := s) (s := -s + p.2) hvone hps).mp hpinner
     ring_nf at this
     exact this
-  -- On this neighbourhood the domain identity supplies the hypotheses of the flow law, so the
-  -- maximal flow agrees with a composition of its time-`s` slice and the restarted flow.
   refine ⟨hdomain, ?_⟩
   have hcomp : ContMDiffAt (I.prod 𝓘(ℝ, ℝ)) I (n + 1 : ℕ) (F ∘ G) (x, s + u) :=
     hu.2.comp_of_eq hG hGvalue
@@ -279,7 +224,6 @@ private theorem IsMaximalIntegralCurveFlowPoint.add (n : ℕ)
   ring_nf at hadd
   simpa only [F, G, Function.comp_apply] using hadd
 
-/-- Every point in the natural domain is a regular point of the finite-order maximal flow. -/
 private theorem isMaximalIntegralCurveFlowPoint_of_mem [CompleteSpace E]
     [FiniteDimensional ℝ E] (n : ℕ) [IsManifold I (n + 1 : ℕ) M]
     (hv : CMDiff (n + 1 : ℕ) (fun y ↦ (⟨y, v y⟩ : TangentBundle I M)))
@@ -306,8 +250,6 @@ private theorem isMaximalIntegralCurveFlowPoint_of_mem [CompleteSpace E]
     exact hPopen.preimage (continuous_const.prodMk continuous_id)
   have hcurve : ContinuousOn (maximalIntegralCurve v x) K :=
     (isMIntegralCurveOn_maximalIntegralCurve hvone).continuousOn.mono hKsub
-  -- A limit of regular times is regular: restart at a nearby regular time and use continuity of
-  -- the fixed maximal trajectory to make the remaining time lie in the regular time-zero germ.
   have hSKclosed : IsClosed (S ∩ K) := by
     rw [← closure_subset_iff_isClosed]
     intro r hr
@@ -350,8 +292,6 @@ private theorem isMaximalIntegralCurveFlowPoint_of_mem [CompleteSpace E]
       · exact fun hr ↦ hr.1
       · exact fun hr ↦ ⟨hr, r.property⟩
     rwa [heq] at h
-  -- The regular times form a nonempty clopen subset of the connected compact interval from
-  -- `0` to `t`, so they fill that interval.
   let _ : PreconnectedSpace K := Subtype.preconnectedSpace isPreconnected_Icc
   have h0S : (0 : ℝ) ∈ S :=
     isMaximalIntegralCurveFlowPoint_zero (I := I) n hv x
@@ -362,8 +302,6 @@ private theorem isMaximalIntegralCurveFlowPoint_of_mem [CompleteSpace E]
         exact ⟨_, mem_inter (mem_univ _) hz⟩)
   exact hKT (mem_univ (⟨t, htK⟩ : K))
 
-/-- **The natural domain of the maximal flow is open.** This is openness jointly in the initial
-point and time, not merely openness of each individual maximal interval. -/
 theorem isOpen_maximalIntegralCurveFlowDomain [FiniteDimensional ℝ E]
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) :
     IsOpen (maximalIntegralCurveFlowDomain v) := by
@@ -373,9 +311,6 @@ theorem isOpen_maximalIntegralCurveFlowDomain [FiniteDimensional ℝ E]
   intro p hp
   exact (isMaximalIntegralCurveFlowPoint_of_mem (I := I) 0 hv hp).1
 
-/-- **Smoothness of the maximal flow.** The maximal flow of a `C^n` vector field, `1 ≤ n ≤ ∞`, on
-a finite-dimensional boundaryless manifold is jointly `C^n` in its initial point and time on its
-natural domain. -/
 theorem contMDiffOn_maximalIntegralCurve [FiniteDimensional ℝ E] {n : ℕ∞} (hn : 1 ≤ n)
     [IsManifold I n M] (hv : CMDiff n (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) I n
@@ -385,7 +320,6 @@ theorem contMDiffOn_maximalIntegralCurve [FiniteDimensional ℝ E] {n : ℕ∞} 
   intro p hp
   rw [contMDiffWithinAt_iff_nat]
   intro m hm
-  -- Order `m` follows from the finite-order result at an order `k + 1` with `m ≤ k + 1 ≤ n`.
   obtain ⟨k, hmk, hkn⟩ : ∃ k : ℕ, m ≤ k + 1 ∧ ((k + 1 : ℕ) : WithTop ℕ∞) ≤ n := by
     rcases m with _ | k
     · exact ⟨0, by omega, by simpa using WithTop.coe_le_coe.mpr hn⟩

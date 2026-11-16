@@ -50,8 +50,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 local notation "BI" => BoundaryIntTag (M := M) (Bscale := Bscale) (F := F)
 local notation "BA" => BoundaryAmbient BI (Fin P.cusp.count)
 
-/-! ### Interior blocks of the original map -/
-
 namespace BoundarySupplyCore
 
 theorem circleBlock_boundaryOriginalMap (j : CircleIdx (M := M) (Bscale := Bscale) (F := F))
@@ -319,8 +317,6 @@ theorem scaleTag_notMem_stageTags {st : Fin 3} (hst : st ≠ 0) :
 
 end BoundarySupplyCore
 
-/-! ### The marker slots -/
-
 def markerStageSlotsWithScale
     (P : BoundaryCollarWithProductOrSeparation W g K A δn (cuspTolerance (β 1) βd εN))
     (M : BoundaryCompletion W g)
@@ -373,8 +369,6 @@ theorem markerCore7_subset_actualSlots_stageCore
     (show m ∈ {m' : MarkerIdx (M := M) (Bscale := Bscale) (F := F) |
       markerStage (M := M) (Bscale := Bscale) (F := F) m' =
         markerStage (M := M) (Bscale := Bscale) (F := F) m} from rfl)
-
-/-! ### Stage adjustments of a chain -/
 
 theorem adjust_sub_le_stageProj_V2_BAUGD {D : AugmentedData P M Bscale F Φ} {st : Fin 3} {Kj : ℕ}
     {Ξ sg cw : ℝ} (σ : StageSlot D st Kj Ξ sg cw) {z : BA}
@@ -706,8 +700,6 @@ theorem slimCut_faces {C : Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Bases C}
 
 end ChainP02a
 
-/-! ### Cut geometry of a buffered decomposition -/
-
 section CutGeometry
 
 variable {D : AugmentedData P M Bscale F Φ} {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ}
@@ -764,8 +756,6 @@ theorem cut_M₂_M₃_eq (G : BoundaryStageGeometryOfBufferedDecomposition zc) :
 end BoundaryStageChainWithBounds
 
 end CutGeometry
-
-/-! ### One adjustment step at a slot -/
 
 section SlotSteps
 
@@ -956,8 +946,6 @@ theorem stage_zero_step {st : Fin 3} {Ξs cws : ℝ}
 end BoundaryStageSlot
 
 end SlotSteps
-
-/-! ### Contributor windows -/
 
 namespace BoundaryStageReferences
 

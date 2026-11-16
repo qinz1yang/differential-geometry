@@ -243,7 +243,6 @@ theorem row_supply
 
 end BoundarySupplyCore
 
-
 section RegionM1
 
 variable {D : AugmentedData P M Bscale F Φ} {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ}
@@ -263,7 +262,6 @@ theorem regionM1_eq (zc : BoundaryZeroCuspExitOfBufferedDecomposition C dec) :
 
 end RegionM1
 
-
 theorem abs_scaleMarker_mvfderiv_le (hΛ : 0 ≤ Λ) (p : W.Carrier)
     (hF : MDifferentiableAt W.model 𝓘(ℝ, BA) (boundaryOriginalMap P M Bscale F) p)
     (v : TangentSpace W.model p) :
@@ -279,7 +277,6 @@ theorem abs_scaleMarker_mvfderiv_le (hΛ : 0 ≤ Λ) (p : W.Carrier)
   exact abs_mvfderiv_le_of_lipschitz_riemannianEDistOf g
     ((Bscale.smooth p).of_le (by exact_mod_cast le_top)) hΛ Filter.univ_mem
     (fun x _ y _ => Bscale.lipschitz x y) v
-
 
 namespace BoundarySlimCut
 
@@ -311,7 +308,6 @@ theorem piece_inter_frontier_subset
 
 end BoundarySlimCut
 
-
 theorem boundaryBlock_original_eq_zero
     (hcusp : ∀ (r : ℝ), 0 < r →
       1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (r / 4) ^ 2 →
@@ -326,7 +322,6 @@ theorem boundaryBlock_original_eq_zero
   rw [boundaryOriginalMap_boundary_block,
     BoundarySupplyCore.block_eq_zero_of_le_rho hcusp hrd hprem i hp, map_zero]
 
-
 theorem zeroBlock_original_of_notMem
     (k : ZeroIdx (M := M) (Bscale := Bscale) (F := F)) {y : W.Carrier}
     (hy : ¬ ∃ x : W.pieceInterior ⊤, x.val = y) :
@@ -338,7 +333,6 @@ theorem zeroBlock_original_of_notMem
       (zeroTag (M := M) (Bscale := Bscale) (F := F) k)) 0 y = 0
   rw [Function.extend_apply' _ _ _ (fun ⟨x, hx⟩ => hy ⟨x, hx⟩)]
   rfl
-
 
 end P01cFinal
 
@@ -381,7 +375,6 @@ theorem M₁_inter_open {D : AugmentedData P M Bscale F Φ} {Kj : ℕ} {Ξ Sg eg
       rwa [BoundaryZeroDomains.interior_actualZeroDomain (C := C) (M := M) (Bscale := Bscale) (F := F) Zd k] at hpi0
     have hp0' : 0 ≤ Zd.defFn k p := hp0
     linarith
-
 
 section P01cHelpers
 
@@ -544,8 +537,6 @@ theorem pre_ge_rsel {Γ sg eg : ℝ} (hR : BoundaryEnhancedPlaneSpecWithComparab
 end BoundaryStageReferences
 
 end P01cHelpers
-
-/-! ### Zero defining functions and the height ratio -/
 
 section ZeroDefHeight
 
