@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Approximation.HalfPlaneExclusion
-public import DifferentialGeometry.Geometry.Collapse.MetricRank.LineBallExclusion
+public import DifferentialGeometry.Geometry.Metric.Rank.LineExclusion
 public import DifferentialGeometry.Geometry.Metric.Approximation.PlanarExclusion
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.RankAdapters
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrDef
 public import DifferentialGeometry.Geometry.Hyperbolic.PullbackErrorModel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartPullbackError
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.InterpolationIter
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Metric.TensorInner.FiberMetric.ChartNormEquivalence
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.ChartNormEquivalence
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 import all Mathlib.Algebra.Group.Action.Pi

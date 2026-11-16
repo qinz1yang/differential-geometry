@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreGraphApplications
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SplittingLineVelocity
+public import DifferentialGeometry.Geometry.Metric.Splitting.LineVelocity
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimSurfaceFactor
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom

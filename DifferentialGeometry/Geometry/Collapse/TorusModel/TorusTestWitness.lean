@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
-public import DifferentialGeometry.Geometry.Collapse.TorusModel.LatticeTorusPlaneChart
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusGeodesic
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
 public import DifferentialGeometry.Geometry.Thurston.Descent

@@ -6540,7 +6540,6 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelOrie
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSlabBundle
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorExistence
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimThresholdInputs
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SplittingLineVelocity
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrier
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrierApplications
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrierNoncompact
@@ -7295,10 +7294,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalVolumeRescaledCorollar
 public import DifferentialGeometry.Geometry.Collapse.LocalVolumeRescaledCubes
 public import DifferentialGeometry.Geometry.Collapse.LongTestValuesRiemannian
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.ApproxRankWiring
-public import DifferentialGeometry.Geometry.Collapse.MetricRank.KleinerLottVertexImages
-public import DifferentialGeometry.Geometry.Collapse.MetricRank.LineBallExclusion
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.NotSmallFactor
-public import DifferentialGeometry.Geometry.Collapse.MetricRank.PlanarFourPoints
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.RankAdapters
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.RankAdaptersBinding
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.RankAdaptersExamples
@@ -7598,7 +7594,6 @@ public import DifferentialGeometry.Geometry.Collapse.ThresholdDisjunctive
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.ChainCentreRecords
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.ChainCirclePatch
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.LatticeTorusEll
-public import DifferentialGeometry.Geometry.Collapse.TorusModel.LatticeTorusPlaneChart
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.LatticeTorusRank
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.NoEdgeOfSplitting
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusAdaptedLines
@@ -14181,7 +14176,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBa
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromTracedRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MappedTimeJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MemberOfDrift
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Metric.TensorInner.FiberMetric.ChartNormEquivalence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricChain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricCompare
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricCutCapPresentationInvariants
@@ -17687,7 +17681,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.F
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteOldMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FinitePreparedMetricOverlap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteStaticCapInclusion
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteStaticRequests
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteVolumeDebit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FirstExit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FixedFiniteInsertion

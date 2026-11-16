@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.JetNormEquivalence
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
+public import DifferentialGeometry.Analysis.Normed.Operator.HomogeneousBounds
 public import Mathlib.Algebra.Order.Star.Real
 public import DifferentialGeometry.Geometry.Metric.UnitTangentBundle
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
@@ -29,6 +31,105 @@ theorem fiberNorm_smul (g : SmoothRiemannianMetric I M) (x : M) (s : ℕ) (t : �
   unfold tensor0SFiberNorm normSq0S
   rw [inner0S_smul_left, inner0S_smul_right, ← mul_assoc, ← sq, Real.sqrt_mul (sq_nonneg _),
     Real.sqrt_sq_eq_abs]
+
+omit [I.Boundaryless] in
+private theorem compact_tensor_fiber_norm_bounds
+    (g : SmoothRiemannianMetric I M) (s : ℕ) {X : Type*} [TopologicalSpace X]
+    {K : Set X} (hK : IsCompact K) (b : X → M)
+    (e : Trivialization (Tensor0SModel s ℝ E)
+      (π (Tensor0SModel s ℝ E) (fun p : M => Tensor0SSpace s I p))) [e.IsLinear ℝ]
+    (hbase : ∀ y ∈ K, b y ∈ e.baseSet) (hb : ContinuousOn b K) :
+    ∃ m C : ℝ, 0 < m ∧ 0 ≤ C ∧ ∀ y (hy : y ∈ K), ∀ A : Tensor0SSpace s I (b y),
+      m * ‖e.continuousLinearEquivAt ℝ (b y) (hbase y hy) A‖ ≤
+          tensor0SFiberNorm g (b y) s A ∧
+        tensor0SFiberNorm g (b y) s A ≤
+          C * ‖e.continuousLinearEquivAt ℝ (b y) (hbase y hy) A‖ := by
+  let f : X × Tensor0SModel s ℝ E → ℝ := fun z =>
+    tensor0SFiberNorm g (b z.1) s (e.symm (b z.1) z.2)
+  have hmap : ContinuousOn (fun z : X × Tensor0SModel s ℝ E =>
+      (TotalSpace.mk' (Tensor0SModel s ℝ E) (b z.1) (e.symm (b z.1) z.2) :
+        TotalSpace (Tensor0SModel s ℝ E) (fun p : M => Tensor0SSpace s I p)))
+      (K ×ˢ univ) := by
+    have h1 : ContinuousOn (fun z : X × Tensor0SModel s ℝ E => (b z.1, z.2))
+        (K ×ˢ univ) :=
+      (hb.comp continuousOn_fst (fun z (hz : z ∈ K ×ˢ univ) => hz.1)).prodMk continuousOn_snd
+    exact e.continuousOn_symm.comp h1 (fun z hz => ⟨hbase z.1 hz.1, mem_univ _⟩)
+  have hf_aux :=
+    Real.continuous_sqrt.comp_continuousOn
+      ((normSq0S_total_cont (I := I) (s := s) g).comp_continuousOn hmap)
+  have hf : ContinuousOn f (K ×ˢ univ) := hf_aux
+  have hsy : ∀ (p : M) (hp : p ∈ e.baseSet) (v : Tensor0SModel s ℝ E),
+      e.symm p v = (e.continuousLinearEquivAt ℝ p hp).symm v := by
+    intro p hp v
+    rw [e.symm_continuousLinearEquivAt_eq hp, e.symmL_apply hp]
+  have hpos : ∀ z ∈ K ×ˢ sphere (0 : Tensor0SModel s ℝ E) 1, 0 < f z := by
+    intro z hz
+    have hz2 : z.2 ≠ 0 := ne_zero_of_mem_unit_sphere ⟨z.2, hz.2⟩
+    have hne : e.symm (b z.1) z.2 ≠ 0 := by
+      rw [hsy _ (hbase z.1 hz.1)]
+      intro h0
+      have h1 := congrArg (e.continuousLinearEquivAt ℝ _ (hbase z.1 hz.1)) h0
+      rw [ContinuousLinearEquiv.apply_symm_apply, map_zero] at h1
+      exact hz2 h1
+    have h0 := normSq0S_nonneg g (b z.1) s (e.symm (b z.1) z.2)
+    have h1 : normSq0S g (b z.1) s (e.symm (b z.1) z.2) ≠ 0 :=
+      fun h => hne ((normSq0S_eq_zero_iff g _ s _).1 h)
+    exact Real.sqrt_pos.2 (lt_of_le_of_ne h0 (Ne.symm h1))
+  have hhom : ∀ y ∈ K, ∀ (t : ℝ) (v : Tensor0SModel s ℝ E),
+      f (y, t • v) = |t| * f (y, v) := by
+    intro y hy t v
+    simp only [f, hsy _ (hbase y hy), map_smul, fiberNorm_smul]
+  obtain ⟨m, C, hm, hC, hbound⟩ :=
+    _root_.DifferentialGeometry.Analysis.exists_pos_mul_norm_le_of_continuousOn_homogeneous
+      (f := f) hK hf hhom hpos
+  refine ⟨m, C, hm, hC, fun y hy A => ?_⟩
+  have hA : e.symm (b y) (e.continuousLinearEquivAt ℝ (b y) (hbase y hy) A) = A := by
+    rw [hsy _ (hbase y hy)]
+    exact ContinuousLinearEquiv.symm_apply_apply _ A
+  have h := hbound y hy (e.continuousLinearEquivAt ℝ (b y) (hbase y hy) A)
+  dsimp only [f] at h
+  rw [hA] at h
+  exact h
+
+omit [I.Boundaryless] in
+theorem chartFiberNorm_equiv (g : SmoothRiemannianMetric I M) (c : M) {K : Set E}
+    (hK : IsCompact K) (hKt : K ⊆ (extChartAt I c).target) (s : ℕ) :
+    ∃ m C : ℝ, 0 < m ∧ 0 ≤ C ∧ ∀ y ∈ K, ∀ A : Tensor0SSpace s I ((extChartAt I c).symm y),
+      m * ‖tensor0SModelAt s c ((extChartAt I c).symm y) A‖ ≤
+          tensor0SFiberNorm g ((extChartAt I c).symm y) s A ∧
+        tensor0SFiberNorm g ((extChartAt I c).symm y) s A ≤
+          C * ‖tensor0SModelAt s c ((extChartAt I c).symm y) A‖ := by
+  let e := trivializationAt (Tensor0SModel s ℝ E) (fun p : M => Tensor0SSpace s I p) c
+  have hbase : ∀ y ∈ (extChartAt I c).target, (extChartAt I c).symm y ∈ e.baseSet := by
+    intro y hy
+    change (extChartAt I c).symm y ∈
+      (trivializationAt E (TangentSpace I : M → Type _) c).baseSet
+    simpa only [TangentBundle.trivializationAt_baseSet, extChartAt_source] using
+      (extChartAt I c).map_target hy
+  obtain ⟨m, C, hm, hC, h⟩ := compact_tensor_fiber_norm_bounds g s hK
+    (extChartAt I c).symm e (fun y hy => hbase y (hKt hy))
+    ((continuousOn_extChartAt_symm c).mono hKt)
+  exact ⟨m, C, hm, hC, fun y hy A => h y hy A⟩
+
+omit [I.Boundaryless] in
+theorem chartCovNorm (g : SmoothRiemannianMetric I M) (c : M) {K : Set E} (hK : IsCompact K)
+    (hKt : K ⊆ (extChartAt I c).target) (s : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, ∀ A : Tensor0SSpace s I ((extChartAt I c).symm y),
+      ‖tensor0SModelAt s c ((extChartAt I c).symm y) A‖ ≤
+        C * tensor0SFiberNorm g ((extChartAt I c).symm y) s A := by
+  obtain ⟨m, C, hm, -, h⟩ := chartFiberNorm_equiv g c hK hKt s
+  refine ⟨m⁻¹, inv_nonneg.2 hm.le, fun y hy A => ?_⟩
+  rw [inv_mul_eq_div, le_div_iff₀ hm, mul_comm]
+  exact (h y hy A).1
+
+omit [I.Boundaryless] in
+theorem chartCovNormRev (g : SmoothRiemannianMetric I M) (c : M) {K : Set E}
+    (hK : IsCompact K) (hKt : K ⊆ (extChartAt I c).target) (s : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, ∀ A : Tensor0SSpace s I ((extChartAt I c).symm y),
+      tensor0SFiberNorm g ((extChartAt I c).symm y) s A ≤
+        C * ‖tensor0SModelAt s c ((extChartAt I c).symm y) A‖ := by
+  obtain ⟨m, C, -, hC, h⟩ := chartFiberNorm_equiv g c hK hKt s
+  exact ⟨C, hC, fun y hy A => (h y hy A).2⟩
 
 variable [T2Space M]
 
@@ -124,5 +225,48 @@ theorem chartCovModelRevUnif (g : SmoothRiemannianMetric I M) (c : M) {K : Set E
   have h0 := h W hW hKW T hT y hy
   rw [norm_iteratedFDeriv_zero] at h0
   exact h0
+
+theorem chartCov (g : SmoothRiemannianMetric I M) (c : M) {W : Set M} (hW : IsOpen W)
+    {K : Set E} (hK : IsCompact K)
+    (hKW : K ⊆ (extChartAt I c).target ∩ (extChartAt I c).symm ⁻¹' W) (s k : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ T : (p : M) → Tensor0SSpace s I p,
+      ContMDiffOn I (I.prod 𝓘(ℝ, Tensor0SModel s ℝ E)) ∞
+        (fun p => (⟨p, T p⟩ : TotalSpace (Tensor0SModel s ℝ E)
+          (fun q => Tensor0SSpace s I q))) W →
+      ∀ y ∈ K, ∀ k' ≤ k, ‖iteratedFDeriv ℝ k' (tensor0SModelInChart s c T) y‖ ≤
+        C * ∑ i ∈ Finset.range (k + 1), tensor0SFiberNorm g ((extChartAt I c).symm y) (s + i)
+          (iteratedMetricCovariantDerivative g s T i ((extChartAt I c).symm y)) := by
+  obtain ⟨CA, hCA, hA⟩ := chartCovModel g c hW hK hKW s k
+  have hKt : K ⊆ (extChartAt I c).target := fun y hy => (hKW hy).1
+  choose CN hCN hN using fun i : ℕ => chartCovNorm g c hK hKt (s + i)
+  set B := ∑ i ∈ Finset.range (k + 1), CN i with hB
+  have hB0 : 0 ≤ B := Finset.sum_nonneg (fun i _ => hCN i)
+  refine ⟨CA * B, mul_nonneg hCA hB0, fun T hT y hy k' hk' => ?_⟩
+  refine (hA T hT y hy k' hk').trans ?_
+  rw [mul_assoc]
+  refine mul_le_mul_of_nonneg_left ?_ hCA
+  rw [Finset.mul_sum]
+  refine Finset.sum_le_sum (fun i hi => ?_)
+  have hfib : 0 ≤ tensor0SFiberNorm g ((extChartAt I c).symm y) (s + i)
+      (iteratedMetricCovariantDerivative g s T i ((extChartAt I c).symm y)) := Real.sqrt_nonneg _
+  have hCi : CN i ≤ B := Finset.single_le_sum (fun i _ => hCN i) hi
+  exact (hN i y hy _).trans (mul_le_mul_of_nonneg_right hCi hfib)
+
+theorem chartCovRev (g : SmoothRiemannianMetric I M) (c : M) {K : Set E}
+    (hK : IsCompact K) (hKt : K ⊆ (extChartAt I c).target) (s j : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ W : Set M, IsOpen W → K ⊆ (extChartAt I c).symm ⁻¹' W →
+      ∀ T : (p : M) → Tensor0SSpace s I p,
+      ContMDiffOn I (I.prod 𝓘(ℝ, Tensor0SModel s ℝ E)) ∞
+        (fun p => (⟨p, T p⟩ : TotalSpace (Tensor0SModel s ℝ E)
+          (fun q => Tensor0SSpace s I q))) W →
+      ∀ y ∈ K, tensor0SFiberNorm g ((extChartAt I c).symm y) (s + j)
+          (iteratedMetricCovariantDerivative g s T j ((extChartAt I c).symm y)) ≤
+        C * ∑ i ∈ Finset.range (j + 1), ‖iteratedFDeriv ℝ i (tensor0SModelInChart s c T) y‖ := by
+  obtain ⟨CA, hCA, hA⟩ := chartCovModelRevUnif g c hK hKt s j
+  obtain ⟨CN, hCN, hN⟩ := chartCovNormRev g c hK hKt (s + j)
+  refine ⟨CN * CA, mul_nonneg hCN hCA, fun W hW hKW T hT y hy => ?_⟩
+  refine (hN y hy _).trans ?_
+  rw [mul_assoc]
+  exact mul_le_mul_of_nonneg_left (hA W hW hKW T hT y hy) hCN
 
 end DifferentialGeometry.Geometry.Metric
