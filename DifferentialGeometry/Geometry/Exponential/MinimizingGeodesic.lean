@@ -1848,13 +1848,14 @@ private lemma hasGeodesicEquationAt_comp_add_const
       (I := I) g η (t + T)) :
     DifferentialGeometry.Geometry.Riemannian.Geodesic.HasGeodesicEquationAt
       (I := I) g (fun s => η (s + T)) t := by
-  obtain ⟨v, a, hv, hev, ha, hgeo⟩ := h
+  obtain ⟨hcont, v, a, hv, hev, ha, hgeo⟩ := h
   have hshift :
       DifferentialGeometry.Geometry.Riemannian.Geodesic.chartLocalCurve
         (I := I) (fun s => η (s + T)) t =
       fun s => DifferentialGeometry.Geometry.Riemannian.Geodesic.chartLocalCurve
         (I := I) η (t + T) (s + T) := by funext s; rfl
-  refine ⟨v, a, ?_, ?_, ?_, ?_⟩
+  refine ⟨ContinuousAt.comp (f := fun s => s + T) hcont
+    (continuous_add_const T).continuousAt, v, a, ?_, ?_, ?_, ?_⟩
   · rw [hshift]; exact hv.comp_add_const t T
   · rw [hshift]
     have hderiv : ∀ s,

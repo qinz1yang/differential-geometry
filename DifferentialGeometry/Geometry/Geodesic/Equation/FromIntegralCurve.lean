@@ -188,7 +188,11 @@ theorem hasGeodesicEquationAt_of_chartCentered_of_phase_identity
   set a : E := - chartChristoffelContraction (I := I) g β v v (u t₀) with ha_def
   have hu_t₀ : u t₀ = extChartAt I β (γ t₀) := by
     rw [hu_eq, chartLocalCurve_def]
-  refine ⟨v, a, ?_, ?_, ?_, ?_⟩
+  have hγ_cont : ContinuousAt γ t₀ := by
+    have hproj_eq : (fun t => (f t).proj) = γ := funext hproj
+    rw [← hproj_eq]
+    exact (FiberBundle.continuous_proj E (TangentSpace I)).continuousAt.comp hf.continuousAt
+  refine ⟨hγ_cont, v, a, ?_, ?_, ?_, ?_⟩
   · have hphase_t₀ : HasDerivAt (chartPushLift (I := I) f t₀)
         (chartPhaseVF (I := I) g β (chartPushLift (I := I) f t₀ t₀)) t₀ :=
       hphase_push.self_of_nhds
@@ -361,8 +365,8 @@ theorem HasGeodesicEquationAt.congr_of_eventuallyEq_at
     filter_upwards [heq] with s hs
     change extChartAt I (γ t₀) (γ s) = extChartAt I (γ' t₀) (γ' s)
     rw [hγt₀, hs]
-  obtain ⟨v, a, hv, hev, ha, halg⟩ := h
-  refine ⟨v, a, ?_, ?_, ?_, ?_⟩
+  obtain ⟨hcont, v, a, hv, hev, ha, halg⟩ := h
+  refine ⟨hcont.congr heq.symm, v, a, ?_, ?_, ?_, ?_⟩
   · exact hv.congr_of_eventuallyEq hcurve_eq
   · have hev_eq_nhds : ∀ᶠ s in 𝓝 t₀,
         chartLocalCurve (I := I) γ t₀ =ᶠ[𝓝 s] chartLocalCurve (I := I) γ' t₀ :=

@@ -82,6 +82,8 @@ theorem boundaryOpen_geodesicEquation_iff {g : SmoothRiemannianMetric I M}
     funext s
     change extChartAt I (γ t) (γ s) = extChartAt I (γ t : M) (γ s : M)
     rfl
-  simp only [HasGeodesicEquationAt, hcurve, hcontr]
+  have hcont : ContinuousAt γ t ↔ ContinuousAt (fun s => (γ s : M)) t :=
+    Topology.IsInducing.subtypeVal.continuousAt_iff (f := γ)
+  simp only [HasGeodesicEquationAt, hcont, hcurve, hcontr]
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

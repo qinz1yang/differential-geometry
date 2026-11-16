@@ -105,7 +105,8 @@ theorem isGeodesic_geodesicLine [FiniteDimensional ℝ E] (x : Hyperboloid E) (v
   have hderiv : deriv
       (Geometry.Riemannian.Geodesic.chartLocalCurve (I := 𝓘(ℝ, E)) c t) = u :=
     funext fun s => (hd s).deriv
-  refine ⟨u t, (c t).space, hd t, Filter.Eventually.of_forall (fun s => ?_), ?_, ?_⟩
+  refine ⟨(contMDiff_geodesicLine (n := ∞) x v hv ho).continuous.continuousAt,
+    u t, (c t).space, hd t, Filter.Eventually.of_forall (fun s => ?_), ?_, ?_⟩
   · rw [hderiv]
     exact hd s
   · rw [hderiv]

@@ -146,7 +146,7 @@ theorem hasGeodesicEquationAt_fixedChart_hasDerivAt_velocity_uniq
   classical
   set α : M := γ t with hα_def
   set x : E := chartCurve (I := I) α γ t with hx_def
-  obtain ⟨v, a, hv0, hev0, ha0, hgeo⟩ := h
+  obtain ⟨-, v, a, hv0, hev0, ha0, hgeo⟩ := h
   have hwdef : chartLocalCurve (I := I) γ t = chartCurve (I := I) α γ := by
     funext s; rw [chartLocalCurve_def, hα_def, chartCurve_def]
   rw [hwdef] at hv0 hev0 ha0
@@ -280,7 +280,7 @@ theorem hasGeodesicEquationAt_fixedChart_eventually_hasDerivAt_uniq
       HasDerivAt (chartCurve (I := I) y γ) (deriv (chartCurve (I := I) y γ) s) s := by
   classical
   set α : M := γ t with hα_def
-  obtain ⟨v, a, hv0, hev0, ha0, hgeo⟩ := h
+  obtain ⟨-, v, a, hv0, hev0, ha0, hgeo⟩ := h
   have hwdef : chartLocalCurve (I := I) γ t = chartCurve (I := I) α γ := by
     funext s; rw [chartLocalCurve_def, hα_def, chartCurve_def]
   rw [hwdef] at hev0

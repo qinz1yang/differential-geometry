@@ -1219,7 +1219,7 @@ private theorem hasGeodesicEquationAt_comp_const_smul
     (hgeo : Geodesic.HasGeodesicEquationAt (I := I) g γ (c * t)) :
     Geodesic.HasGeodesicEquationAt (I := I) g (fun s => γ (c * s)) t := by
   classical
-  obtain ⟨v, a, hv, hev, ha, hid⟩ := hgeo
+  obtain ⟨hcont, v, a, hv, hev, ha, hid⟩ := hgeo
   set η : ℝ → M := fun s => γ (c * s) with hη_def
   have hηt : η t = γ (c * t) := rfl
   have hcl_eq : Geodesic.chartLocalCurve (I := I) η t
@@ -1269,7 +1269,8 @@ private theorem hasGeodesicEquationAt_comp_const_smul
   have hfoot : (fun s => γ (c * s)) t = γ (c * t) := rfl
   have hbase : extChartAt I (η t) (η t) = extChartAt I (γ (c * t)) (γ (c * t)) := by
     rw [hηt]
-  refine ⟨c • v, c • (c • a), hv', hev', ha', ?_⟩
+  refine ⟨ContinuousAt.comp (f := fun s => c * s) hcont (continuous_const_mul c).continuousAt,
+    c • v, c • (c • a), hv', hev', ha', ?_⟩
   have hΓ : Geodesic.chartChristoffelContraction (I := I) g (η t) (c • v) (c • v)
         (extChartAt I (η t) (η t))
       = (c * c) • Geodesic.chartChristoffelContraction (I := I) g (γ (c * t)) v v

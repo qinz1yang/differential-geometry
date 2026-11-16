@@ -47,7 +47,7 @@ private theorem hasMFDerivAt_velocityLift
   let y : M := gamma t
   let u : ℝ → E := chartLocalCurve (I := I) gamma t
   let c : ℝ → E × E := fun s => (u s, deriv u s)
-  obtain ⟨v, a, hv, _hev, ha, halg⟩ := hgeo
+  obtain ⟨-, v, a, hv, _hev, ha, halg⟩ := hgeo
   have hc : HasDerivAt c (v, a) t := by
     simpa only [c] using hv.prodMk ha
   have hreg_ev : ∀ᶠ s in nhds t,

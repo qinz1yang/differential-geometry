@@ -32,13 +32,13 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem hasGeodesicEquationAt_congr {g : SmoothRiemannianMetric I M} {γ γ' : ℝ → M} {t : ℝ}
     (h : γ' =ᶠ[𝓝 t] γ) (hg : HasGeodesicEquationAt (I := I) g γ t) :
     HasGeodesicEquationAt (I := I) g γ' t := by
-  obtain ⟨v, a, h1, h2, h3, h4⟩ := hg
+  obtain ⟨hcont, v, a, h1, h2, h3, h4⟩ := hg
   have hγt : γ' t = γ t := h.self_of_nhds
   have hc : chartLocalCurve (I := I) γ' t =ᶠ[𝓝 t] chartLocalCurve (I := I) γ t :=
     h.mono fun s hs => by simp [chartLocalCurve, hs, hγt]
   have hcc : ∀ᶠ s in 𝓝 t, chartLocalCurve (I := I) γ' t =ᶠ[𝓝 s] chartLocalCurve (I := I) γ t :=
     eventually_eventually_nhds.mpr hc
-  refine ⟨v, a, h1.congr_of_eventuallyEq hc, ?_, ?_, ?_⟩
+  refine ⟨hcont.congr h.symm, v, a, h1.congr_of_eventuallyEq hc, ?_, ?_, ?_⟩
   · filter_upwards [h2, hcc] with s hs hs'
     have := hs.congr_of_eventuallyEq hs'
     rwa [hs'.deriv_eq]

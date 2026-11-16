@@ -27,12 +27,13 @@ private theorem isGeodesicOn_comp_add {g : SmoothRiemannianMetric I M} {γ : ℝ
     (hγ : IsGeodesicOn g γ s) (b : ℝ) :
     IsGeodesicOn g (fun t => γ (t + b)) {t | t + b ∈ s} := by
   intro t ht
-  obtain ⟨v, a, hv, hev, ha, hgeo⟩ := hγ (t + b) (by simpa using ht)
+  obtain ⟨hcont, v, a, hv, hev, ha, hgeo⟩ := hγ (t + b) (by simpa using ht)
   have hshift : chartLocalCurve (I := I) (fun u => γ (u + b)) t =
       fun u => chartLocalCurve (I := I) γ (t + b) (u + b) := by
     funext u
     rfl
-  refine ⟨v, a, ?_, ?_, ?_, ?_⟩
+  refine ⟨ContinuousAt.comp (f := fun u => u + b) hcont
+    (continuous_add_const b).continuousAt, v, a, ?_, ?_, ?_, ?_⟩
   · rw [hshift]
     exact hv.comp_add_const t b
   · rw [hshift]

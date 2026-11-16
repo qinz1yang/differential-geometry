@@ -210,8 +210,9 @@ private theorem geodesicEq_open_iff [I.Boundaryless]
   unfold HasGeodesicEquationAt chartLocalCurve
   rw [hcurve]
   constructor
-  · rintro ⟨v, a, hv, hev, ha, hid⟩
-    refine ⟨v, a, by simpa using hv, by simpa using hev, by simpa using ha, ?_⟩
+  · rintro ⟨hcont, v, a, hv, hev, ha, hid⟩
+    refine ⟨continuous_subtype_val.continuousAt.comp hcont, v, a,
+      by simpa using hv, by simpa using hev, by simpa using ha, ?_⟩
     calc
       a + chartChristoffelContraction (I := I) g (gamma t : M) v v
             (extChartAt I (gamma t : M) (gamma t : M)) =
@@ -221,8 +222,9 @@ private theorem geodesicEq_open_iff [I.Boundaryless]
         congrArg (fun z => a + z)
           (contr_open (I := I) g U (gamma t) v v).symm
       _ = 0 := hid
-  · rintro ⟨v, a, hv, hev, ha, hid⟩
-    refine ⟨v, a, by simpa using hv, by simpa using hev, by simpa using ha, ?_⟩
+  · rintro ⟨hcont, v, a, hv, hev, ha, hid⟩
+    refine ⟨(Topology.IsInducing.subtypeVal.continuousAt_iff (f := gamma)).mpr hcont,
+      v, a, by simpa using hv, by simpa using hev, by simpa using ha, ?_⟩
     calc
       a + chartChristoffelContraction (I := I)
             (g.restrictOpen (I := I) U) (gamma t) v v

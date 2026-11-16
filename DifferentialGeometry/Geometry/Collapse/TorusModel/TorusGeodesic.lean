@@ -51,7 +51,7 @@ theorem isGeodesic_euclidean_line (x v : E3) :
     have h := ((hasDerivAt_id s).smul_const v).const_add x
     rwa [one_smul] at h
   have hder : deriv (fun s : ℝ => x + s • v) = fun _ => v := funext fun s => (hd s).deriv
-  refine ⟨v, 0, ?_, ?_, ?_, ?_⟩
+  refine ⟨(hd t).continuousAt, v, 0, ?_, ?_, ?_, ?_⟩
   · rw [hcl]; exact hd t
   · filter_upwards with s
     rw [hcl]; exact (hd s).differentiableAt.hasDerivAt

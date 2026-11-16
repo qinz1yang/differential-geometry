@@ -129,7 +129,9 @@ theorem hasGeodesicEquationAt_comp_of_pullback (g : SmoothRiemannianMetric I M)
       (fun s => fderiv ℝ φ (γ s) (γ' s)) := by
     filter_upwards [hu] with s hs
     exact hs.deriv
-  refine ⟨fderiv ℝ φ (γ t) (γ' t), _, hu.self_of_nhds, ?_, hB.congr_of_eventuallyEq hderiv_ev, ?_⟩
+  refine ⟨ContinuousAt.comp (f := γ) (hF.continuousOn.continuousAt (hU.mem_nhds hγt))
+    hd.self_of_nhds.continuousAt, fderiv ℝ φ (γ t) (γ' t), _, hu.self_of_nhds,
+    ?_, hB.congr_of_eventuallyEq hderiv_ev, ?_⟩
   · filter_upwards [hu] with s hs
     change HasDerivAt (fun r => φ (γ r)) (deriv (fun r => φ (γ r)) s) s
     rw [hs.deriv]

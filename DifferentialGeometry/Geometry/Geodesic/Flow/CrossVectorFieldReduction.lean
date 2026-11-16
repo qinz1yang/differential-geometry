@@ -114,10 +114,11 @@ private lemma hasGeodesicEquationAt_comp_sub_const
     {g : SmoothRiemannianMetric I M} {η : ℝ → M} {T t : ℝ}
     (h : HasGeodesicEquationAt (I := I) g η (t - T)) :
     HasGeodesicEquationAt (I := I) g (fun s => η (s - T)) t := by
-  obtain ⟨v, a, hv, hev, ha, hgeo⟩ := h
+  obtain ⟨hcont, v, a, hv, hev, ha, hgeo⟩ := h
   have hshift : chartLocalCurve (I := I) (fun s => η (s - T)) t =
       fun s => chartLocalCurve (I := I) η (t - T) (s - T) := by funext s; rfl
-  refine ⟨v, a, ?_, ?_, ?_, ?_⟩
+  refine ⟨ContinuousAt.comp (f := fun s => s - T) hcont
+    (continuous_sub_right T).continuousAt, v, a, ?_, ?_, ?_, ?_⟩
   · rw [hshift]; exact hv.comp_sub_const t T
   · rw [hshift]
     have hderiv : ∀ s,

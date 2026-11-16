@@ -227,6 +227,7 @@ omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] 
 
 def HasGeodesicEquationAt (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     (t : ℝ) : Prop :=
+  ContinuousAt γ t ∧
   ∃ v a : E,
     HasDerivAt (chartLocalCurve (I := I) γ t) v t ∧
     (∀ᶠ s in nhds t, HasDerivAt (chartLocalCurve (I := I) γ t)
@@ -234,6 +235,12 @@ def HasGeodesicEquationAt (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     HasDerivAt (fun s => deriv (chartLocalCurve (I := I) γ t) s) a t ∧
     a + chartChristoffelContraction (I := I) g (γ t) v v
         (extChartAt I (γ t) (γ t)) = 0
+
+omit [NeZero (Module.finrank ℝ E)] in
+lemma HasGeodesicEquationAt.continuousAt {g : SmoothRiemannianMetric I M}
+    {γ : ℝ → M} {t : ℝ} (hγ : HasGeodesicEquationAt (I := I) g γ t) :
+    ContinuousAt γ t :=
+  hγ.1
 
 def geodesicVectorFieldChartFiber (g : SmoothRiemannianMetric I M) (α : M)
     (p : TangentBundle I M) : E × E :=
@@ -328,6 +335,12 @@ lemma IsGeodesic.hasGeodesicEquationAt {g : SmoothRiemannianMetric I M}
     HasGeodesicEquationAt (I := I) g γ t :=
   hγ t
 
+omit [NeZero (Module.finrank ℝ E)] in
+lemma IsGeodesic.continuous {g : SmoothRiemannianMetric I M}
+    {γ : ℝ → M} (hγ : IsGeodesic (I := I) g γ) :
+    Continuous γ :=
+  continuous_iff_continuousAt.mpr fun t => (hγ t).continuousAt
+
 def IsGeodesicOn (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     (s : Set ℝ) : Prop :=
   ∀ t ∈ s, HasGeodesicEquationAt (I := I) g γ t
@@ -338,6 +351,12 @@ lemma IsGeodesicOn.hasGeodesicEquationAt {g : SmoothRiemannianMetric I M}
     (hγ : IsGeodesicOn (I := I) g γ s) (ht : t ∈ s) :
     HasGeodesicEquationAt (I := I) g γ t :=
   hγ t ht
+
+omit [NeZero (Module.finrank ℝ E)] in
+lemma IsGeodesicOn.continuousOn {g : SmoothRiemannianMetric I M}
+    {γ : ℝ → M} {s : Set ℝ} (hγ : IsGeodesicOn (I := I) g γ s) :
+    ContinuousOn γ s :=
+  fun t ht => (hγ t ht).continuousAt.continuousWithinAt
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma IsGeodesicOn.mono {g : SmoothRiemannianMetric I M}
@@ -360,7 +379,7 @@ theorem isGeodesic_const (g : SmoothRiemannianMetric I M) (p : M) :
   have hconst : chartLocalCurve (I := I) (fun _ : ℝ => p) t =
       fun _ : ℝ => extChartAt I p p := by
     funext s; rfl
-  refine ⟨(0 : E), (0 : E), ?_, ?_, ?_, ?_⟩
+  refine ⟨continuousAt_const, (0 : E), (0 : E), ?_, ?_, ?_, ?_⟩
   · rw [hconst]; exact hasDerivAt_const t (extChartAt I p p)
   · refine Filter.Eventually.of_forall (fun s => ?_)
     rw [hconst]
@@ -388,11 +407,12 @@ theorem isGeodesic_comp_add
     (hγ : IsGeodesic (I := I) g γ) (b : ℝ) :
     IsGeodesic (I := I) g (fun s => γ (s + b)) := by
   intro t
-  obtain ⟨v, a, hv, hev, ha, hgeo⟩ := hγ (t + b)
+  obtain ⟨hcont_γ, v, a, hv, hev, ha, hgeo⟩ := hγ (t + b)
   have hshift : chartLocalCurve (I := I) (fun s => γ (s + b)) t =
       fun s => chartLocalCurve (I := I) γ (t + b) (s + b) := by
     funext s; rfl
-  refine ⟨v, a, ?_, ?_, ?_, ?_⟩
+  refine ⟨ContinuousAt.comp (f := fun s => s + b) hcont_γ
+    (continuous_add_const b).continuousAt, v, a, ?_, ?_, ?_, ?_⟩
   · rw [hshift]
     exact hv.comp_add_const t b
   · rw [hshift]
@@ -430,14 +450,14 @@ theorem hasGeodesicEquationAt_comp_neg
     {g : SmoothRiemannianMetric I M} {γ : ℝ → M} {τ : ℝ}
     (hγ : HasGeodesicEquationAt (I := I) g γ (-τ)) :
     HasGeodesicEquationAt (I := I) g (fun s => γ (-s)) τ := by
-  obtain ⟨v, a, hv, hev, ha, hgeo⟩ := hγ
+  obtain ⟨hcont_γ, v, a, hv, hev, ha, hgeo⟩ := hγ
   set u : ℝ → E := chartLocalCurve (I := I) γ (-τ) with hu_def
   have hrev : chartLocalCurve (I := I) (fun s => γ (-s)) τ = (fun s => u (-s)) :=
     chartLocalCurve_comp_neg (I := I) γ τ
   have hderiv_rev : deriv (chartLocalCurve (I := I) (fun s => γ (-s)) τ) =
       (fun s => -(deriv u (-s))) := by
     rw [hrev]; funext s; exact deriv_comp_neg u s
-  refine ⟨-v, a, ?_, ?_, ?_, ?_⟩
+  refine ⟨hcont_γ.comp continuous_neg.continuousAt, -v, a, ?_, ?_, ?_, ?_⟩
   · rw [hrev]
     have hcomp : HasDerivAt (fun s => u (-s)) ((-1 : ℝ) • v) τ := by
       have := (hv.scomp τ (hasDerivAt_neg τ))
@@ -492,7 +512,7 @@ theorem hasGeodesicEquationAt_comp_affine
     {g : SmoothRiemannianMetric I M} {γ : ℝ → M} {c d t : ℝ}
     (hγ : HasGeodesicEquationAt (I := I) g γ (c * t + d)) :
     HasGeodesicEquationAt (I := I) g (fun s => γ (c * s + d)) t := by
-  obtain ⟨v, a, hv, hev, ha, hgeo⟩ := hγ
+  obtain ⟨hcont_γ, v, a, hv, hev, ha, hgeo⟩ := hγ
   set u : ℝ → E := chartLocalCurve (I := I) γ (c * t + d) with hu_def
   have haff : ∀ s : ℝ, HasDerivAt (fun x : ℝ => c * x + d) c s := fun s => by
     simpa using ((hasDerivAt_id s).const_mul c).add_const d
@@ -507,7 +527,8 @@ theorem hasGeodesicEquationAt_comp_affine
     filter_upwards [hev_pb] with s hs
     have hch := hs.scomp s (haff s)
     simpa [Function.comp_def] using hch.deriv
-  refine ⟨c • v, (c * c) • a, ?_, ?_, ?_, ?_⟩
+  refine ⟨ContinuousAt.comp (f := fun s => c * s + d) hcont_γ hcont,
+    c • v, (c * c) • a, ?_, ?_, ?_, ?_⟩
   · rw [hshift]
     have := hv.scomp t (haff t)
     simpa [Function.comp_def] using this

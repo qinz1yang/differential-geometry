@@ -107,7 +107,7 @@ theorem normalGeoOn_of_phase
   have hacc : HasDerivAt (fun r ↦ deriv gamma r)
       (normalAccel (I := I) Y x (Z t)) t :=
     (hvel t ht).congr_of_eventuallyEq hderiv
-  refine ⟨velocity t, normalAccel (I := I) Y x (Z t), ?_, ?_, ?_, ?_⟩
+  refine ⟨(hgamma t ht).continuousAt, velocity t, normalAccel (I := I) Y x (Z t), ?_, ?_, ?_, ?_⟩
   · change HasDerivAt gamma (velocity t) t
     exact hgamma t ht
   · filter_upwards [hs.mem_nhds ht] with r hr
@@ -278,7 +278,7 @@ theorem chartGeoOn_of_phase (g : SmoothRiemannianMetric I M) {p : M}
   have hacc : HasDerivAt (fun r ↦ deriv gamma r)
       (c.accel g (Z t)) t :=
     (hvel t ht).congr_of_eventuallyEq hderiv
-  refine ⟨velocity t, c.accel g (Z t), ?_, ?_, ?_, ?_⟩
+  refine ⟨(hgamma t ht).continuousAt, velocity t, c.accel g (Z t), ?_, ?_, ?_, ?_⟩
   · change HasDerivAt gamma (velocity t) t
     exact hgamma t ht
   · filter_upwards [hs.mem_nhds ht] with r hr

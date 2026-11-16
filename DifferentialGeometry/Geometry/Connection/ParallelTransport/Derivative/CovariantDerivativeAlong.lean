@@ -485,13 +485,13 @@ theorem covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt
   rw [hchart]
   constructor
   · intro heq
-    refine ⟨deriv u t, deriv (deriv u) t, ?_, ?_, ?_, ?_⟩
+    refine ⟨hγ.continuous.continuousAt, deriv u t, deriv (deriv u) t, ?_, ?_, ?_, ?_⟩
     · exact hu_hasDerivAt
     · exact hu_eventually_hasDerivAt
     · exact hderiv_u_hasDerivAt
     · exact heq
   · intro hgeo
-    obtain ⟨v, a, hv, _hev, ha, hid⟩ := hgeo
+    obtain ⟨-, v, a, hv, _hev, ha, hid⟩ := hgeo
     have hv_eq : v = deriv u t := by
       have : HasDerivAt u v t := hv
       exact this.deriv.symm ▸ rfl
@@ -584,7 +584,7 @@ theorem hasGeodesicEquationAt_of_covDerivAlong_velocity_eq_zero_of_contMDiffAt_t
       ℝ →L[ℝ] TangentSpace I (γ s)) (1 : ℝ)) t] at hzero
   change chartCovDerivAlong (I := I) g (γ t) γ rep t = 0 at hzero
   rw [hchart] at hzero
-  exact ⟨deriv u t, deriv (deriv u) t, hu_hasDerivAt,
+  exact ⟨hγ.continuousAt, deriv u t, deriv (deriv u) t, hu_hasDerivAt,
     hu_eventually_hasDerivAt, hderiv_hasDerivAt, hzero⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -654,7 +654,7 @@ theorem covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_t
     (fun s => (mfderiv 𝓘(ℝ, ℝ) I γ s : ℝ →L[ℝ] _) (1 : ℝ)) t]
   change chartCovDerivAlong (I := I) g (γ t) γ rep t = 0
   rw [hchart]
-  obtain ⟨v, a, hv, _hev, ha, hid⟩ := hgeo
+  obtain ⟨-, v, a, hv, _hev, ha, hid⟩ := hgeo
   have hv_eq : v = deriv u t := by
     have : HasDerivAt u v t := hv
     exact this.deriv.symm ▸ rfl

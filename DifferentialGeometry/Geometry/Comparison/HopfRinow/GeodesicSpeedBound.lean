@@ -125,7 +125,7 @@ theorem geodesic_speed_constant
     intro t
     have hγ_eq : HasGeodesicEquationAt (I := I) g γ t := hγ t
     set α : M := γ t with hα_def
-    obtain ⟨v, a, hv, hev, ha, hgeo⟩ := hγ_eq
+    obtain ⟨-, v, a, hv, hev, ha, hgeo⟩ := hγ_eq
     set u : ℝ → E := chartCurve (I := I) α γ with hu_def
     set V : ℝ → E := fun s => deriv u s with hV_def
     have hv' : HasDerivAt u v t := hv
@@ -231,7 +231,7 @@ theorem isGeodesicOn_speedSq_hasDerivAt_zero
         (mfderiv 𝓘(ℝ, ℝ) I γ r 1) with hF_def
   have hγ_eq : HasGeodesicEquationAt (I := I) g γ t := hγ t ht
   set α : M := γ t with hα_def
-  obtain ⟨v, a, hv, hev, ha, hgeo⟩ := hγ_eq
+  obtain ⟨-, v, a, hv, hev, ha, hgeo⟩ := hγ_eq
   set u : ℝ → E := chartCurve (I := I) α γ with hu_def
   set V : ℝ → E := fun r => deriv u r with hV_def
   have hv' : HasDerivAt u v t := hv
