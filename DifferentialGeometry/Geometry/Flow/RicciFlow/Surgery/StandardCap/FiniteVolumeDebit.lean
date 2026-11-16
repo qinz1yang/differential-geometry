@@ -332,6 +332,6 @@ theorem exists_finiteFullPreparedMetric_volume_debit (A : ℝ) (hA : 0 < A) :
     hsmall hquarter hone Q hQ hscale hlocal hprecision
   exact hfactory I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside D m ε w
     hsmall hquarter hone Q hQ hscale hlocal (ENNReal.ofReal (Q ^ (-3 / 2 : ℝ)))
-    (fun i => cap_volume_margin_of_precision_le (precision i) Q (hδ i) hQ (hprecision i))
+    (fun i => StandardCap.cap_volume_margin_of_precision_le (precision i) Q (hδ i) hQ (hprecision i))
 
 end DifferentialGeometry.RicciFlow.StandardCap

@@ -243,7 +243,7 @@ theorem uniform_joint_zero_witnesses_boundary_succ :
     calc w / (2 * (1 + 2 * Λ⁻¹) ^ 3) ≤ w := div_le_self hw.le h2
       _ < euclideanThreeUnitBallVolume := hwc
   obtain ⟨δ, hδ0, hδ1', hδδ', hδr⟩ := exists_coneError_below_thresholds hε hδ'
-  obtain ⟨V, hTV, α₀, hGC⟩ := exists_uniform_scale_interval_of_eventual_witnesses
+  obtain ⟨V, hTV, α₀, hGC⟩ := Analysis.exists_uniform_parameter_interval_of_eventual_witnesses
     (X := fun n => {pr : (W n).pieceInterior ⊤ × ℝ //
       ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) pr.1 ∧ 0 < pr.2 ∧
         pr.2 ≤ 2 * firstVolumeScale (g n) pr.1 (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))})

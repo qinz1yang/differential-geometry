@@ -32,7 +32,7 @@ theorem eventually_ball_image_subset_ball_add_one_of_persistent_model_patch {P :
         riemannianBallOf H₀.metric H₀.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t) ∧
       (∀ t (ht : s₀ ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf H₀.metric H₀.basepoint (2 * (α t)⁻¹),
-          metricPullbackError H₀ (postMetric F.observation t) t⁻¹ (m₀ t ht) k p < α t) ∧
+          Geometry.Hyperbolic.ckErr H₀ (postMetric F.observation t) t⁻¹ (m₀ t ht) k p < α t) ∧
       (∀ t (_ht : s₀ ≤ t), ∀ x ∈ sourceSlice Ω t,
         Nonempty (PersistentModelPatch F H₀ s₀ α (sourceSlice Ω) m₀ t x))) →
       ∀ ρ : ℝ, ∃ T : ℝ, ∀ (t : ℝ) (hi : s₀ ≤ t), T ≤ t → ∃ δ : ℝ, 0 < δ ∧
@@ -66,7 +66,7 @@ theorem eventually_ball_image_subset_ball_add_one_of_persistent_model_patch {P :
     simpa [one_div] using hαt
   have hrad : ρ + 1 ≤ 2 * (α t)⁻¹ := by linarith
   have hck0 : ∀ t' (ht' : s₀ ≤ t'), ∀ q ∈ riemannianBallOf H₀.metric H₀.basepoint (2 * (α t')⁻¹),
-      metricPullbackError H₀ (postMetric F.observation t') t'⁻¹ (m₀ t' ht') 0 q < α t' :=
+      Geometry.Hyperbolic.ckErr H₀ (postMetric F.observation t') t'⁻¹ (m₀ t' ht') 0 q < α t' :=
     fun t' ht' q hq => hck t' ht' 0 (Nat.zero_le _) q hq
   have hKc : IsCompact (riemannianClosedBallOf H₀.metric H₀.basepoint ρ) :=
     isCompact_riemannianClosedBallOf H₀.complete _ ρ

@@ -41,7 +41,7 @@ theorem rankOne_coordinate_derivative_lower (g : SmoothRiemannianMetric I M)
           intrinsicGeodesic g hEnorm x w (dist x x') = x' → ∀ κ : ℝ,
           1 - κ ≤ ((α.toFun x').fst - (α.toFun x).fst) / dist x x' →
           1 - κ - σ < mvfderiv (I := I) η x w := by
-  obtain ⟨β₀, hβ₀, hcoord⟩ := exists_rankOne_coordinate_value_tolerance hL hT he hσ hσone
+  obtain ⟨β₀, hβ₀, hcoord⟩ := Comparison.exists_rankOne_coordinate_value_tolerance hL hT he hσ hσone
   refine ⟨β₀, hβ₀, fun β hβ hβsmall α hsec => ?_⟩
   obtain ⟨η, -, -, -, -, hηp, -, hvalue, -, -, htest⟩ :=
     hcoord β hβ hβsmall E H I M g hEnorm Y p y₀ α hsec
@@ -76,7 +76,7 @@ theorem exists_edge_tangential_coordinate {Δ μ σ : ℝ} (hΔ : 1 ≤ Δ) (hμ
             intrinsicGeodesic g hEnorm x w (dist x x') = x' →
             |mvfderiv (I := I) f x w -
               ((α.toFun x').fst - (α.toFun x).fst) / dist x x'| < σ := by
-  obtain ⟨β₀, hβ₀, hcoord⟩ := exists_rankOne_coordinate_value_tolerance.{uE, uH, u, v}
+  obtain ⟨β₀, hβ₀, hcoord⟩ := Comparison.exists_rankOne_coordinate_value_tolerance.{uE, uH, u, v}
     (by linarith : (0 : ℝ) < 100 * Δ) (by linarith : 2 * (100 * Δ) < 1000 * Δ)
     (by positivity : 0 < μ * Δ) hσ hσone
   refine ⟨β₀, hβ₀, fun β hβ hβsmall E _ _ _ _ H _ I _ M _ _ _ _ _ _ _ _ g hEnorm Y _ p y₀ α

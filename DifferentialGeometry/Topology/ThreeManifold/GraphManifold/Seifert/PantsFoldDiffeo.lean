@@ -134,14 +134,14 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 attribute [local instance] finrank_real_complex_fact'
 
 def PantsFoldJacobianBound : Prop :=
-  ∀ z : ℍ, z ∈ idealTriangle → 0 < (fderiv ℝ foldCore (z : ℂ)).det
+  ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → 0 < (fderiv ℝ foldCore (z : ℂ)).det
 
 def PantsFoldImageBound : Prop :=
-  ∀ z : ℍ, z ∈ idealTriangle → planarFunction 3 (foldCore z) < 0
+  ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → planarFunction 3 (foldCore z) < 0
 
 def PantsFoldCoreBijective : Prop :=
-  Set.InjOn (fun z : ℍ => foldCore z) idealTriangle ∧
-    ∀ u : ℂ, planarFunction 3 u < 0 → 0 ≤ u.im → ∃ z : ℍ, z ∈ idealTriangle ∧ foldCore z = u
+  Set.InjOn (fun z : ℍ => foldCore z) Hyperbolic.idealTriangle ∧
+    ∀ u : ℂ, planarFunction 3 u < 0 → 0 ≤ u.im → ∃ z : ℍ, z ∈ Hyperbolic.idealTriangle ∧ foldCore z = u
 
 theorem planarFunction_three_conj (u : ℂ) : planarFunction 3 (conj u) = planarFunction 3 u := by
   have h (c : ℝ) : ‖conj u - (c : ℂ)‖ = ‖u - (c : ℂ)‖ := by
@@ -167,7 +167,7 @@ theorem range_pantsFold (hI : PantsFoldImageBound) (hB : PantsFoldCoreBijective)
       exact ⟨z, by rw [pantsFold_of_mem_idealTriangle hz, hzu]⟩
     · obtain ⟨z, hz, hzu⟩ := hB.2 (conj u) (by rwa [planarFunction_three_conj])
         (by rw [Complex.conj_im]; linarith)
-      refine ⟨wallReflection 0 • z, ?_⟩
+      refine ⟨Hyperbolic.wallReflection 0 • z, ?_⟩
       rw [pantsFold_wallReflection_smul, pantsFold_of_mem_idealTriangle hz, hzu,
         Complex.conj_conj]
 
@@ -208,8 +208,8 @@ theorem injective_fderiv_pantsFold (hJ : PantsFoldJacobianBound) {u : ℂ} (hu :
   set z₀ : ℍ := ⟨u, hu⟩
   set w := foldChoice z₀
   set ζ : ℍ := w • ofComplex u
-  have hζ : ζ ∈ idealTriangle := by
-    change w • ofComplex u ∈ idealTriangle
+  have hζ : ζ ∈ Hyperbolic.idealTriangle := by
+    change w • ofComplex u ∈ Hyperbolic.idealTriangle
     rw [ofComplex_apply_of_im_pos hu]
     exact foldChoice_smul_mem z₀
   obtain ⟨S, hSinj, hS⟩ := exists_hasFDerivAt_foldSign w

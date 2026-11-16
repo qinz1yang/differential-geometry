@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 attribute [local instance] BoundaryStandingSequence.conn
 
 theorem exists_boundarySequenceAssignmentX_std {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
-    {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w}
+    {hA : ∀ w, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume → 0 < A w}
     {χ : BoundaryChainThresholds} (E : BoundaryEarlyChoicesX K hK A hA χ)
     (S : BoundaryStandingSequence K A (bdryThresholds K hK A hA).δStar) :
     ∃ V : ℝ, ∃ R : BoundaryRegisterOverX E V,

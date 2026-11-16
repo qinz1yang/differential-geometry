@@ -53,7 +53,7 @@ theorem curvature_derivative_bound_near_window_anchor
     intro x hx v
     simpa only [show (2:ℝ)^2=4 by norm_num] using (hmetric x hx v).2
   obtain ⟨⟨v, hv, hvy⟩, hcapture⟩ :=
-    window_exists_preimage_and_ball_subset_image_of_scaled_metric_bounds g hR₁ hR₁₂ hR₂D
+    Geometry.Neck.StandardCap.window_exists_preimage_and_ball_subset_image_of_scaled_metric_bounds g hR₁ hR₁₂ hR₂D
       (by norm_num) (by norm_num) hq hQ hC hscale hd hr Φ hΦ hinj hlower hupper
       u hu huR y hnear hinner houter
   have hbound (x : standardCapWindow D) (hx : ‖x.val‖ ≤ R₂) (j : ℕ) (hj : j ≤ N) :

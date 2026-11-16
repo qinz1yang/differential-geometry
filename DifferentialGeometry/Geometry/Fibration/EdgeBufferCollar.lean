@@ -59,11 +59,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem mvfderiv_edgeReferenceCoordinates_congr {f h h' : M → ℝ} {x : M}
     (hh : h =ᶠ[𝓝 x] h') :
-    mvfderiv I (edgeReferenceCoordinates ![f, h]) x =
-      mvfderiv I (edgeReferenceCoordinates ![f, h']) x := by
-  have he : edgeReferenceCoordinates ![f, h] =ᶠ[𝓝 x] edgeReferenceCoordinates ![f, h'] := by
+    mvfderiv I (Comparison.Toponogov.edgeReferenceCoordinates ![f, h]) x =
+      mvfderiv I (Comparison.Toponogov.edgeReferenceCoordinates ![f, h']) x := by
+  have he : Comparison.Toponogov.edgeReferenceCoordinates ![f, h] =ᶠ[𝓝 x] Comparison.Toponogov.edgeReferenceCoordinates ![f, h'] := by
     filter_upwards [hh] with y hy
-    unfold edgeReferenceCoordinates
+    unfold Comparison.Toponogov.edgeReferenceCoordinates
     congr 1
     funext i
     fin_cases i
@@ -96,9 +96,9 @@ theorem EdgeFamily.collar_conorm_phys
     ∀ ξ : EuclideanSpace ℝ (Fin 2), ‖ξ‖ = 1 → ∃ W : TangentSpace 𝓘(ℝ, E3) x,
       g.inner x W W = ρ j ^ 2 ∧
       (1 - (γc + βc)) / (ρ x / ρ j) < inner ℝ (mvfderiv 𝓘(ℝ, E3)
-        (edgeReferenceCoordinates ![Fe.coord j, fun z => Fe.smoothing z / ρ z]) x W) ξ ∧
+        (Comparison.Toponogov.edgeReferenceCoordinates ![Fe.coord j, fun z => Fe.smoothing z / ρ z]) x W) ξ ∧
       9 / 10 < inner ℝ (mvfderiv 𝓘(ℝ, E3)
-        (edgeReferenceCoordinates ![Fe.coord j, fun z => Fe.smoothing z / ρ z]) x W) ξ := by
+        (Comparison.Toponogov.edgeReferenceCoordinates ![Fe.coord j, fun z => Fe.smoothing z / ρ z]) x W) ξ := by
   have hrj := hρ j
   have hd : (ρ j)⁻¹ * dist x j < 100 * Δ := inv_mul_dist_lt_of_mem_ball hrj hx
   have hq : ∀ y, Fe.smoothing y / ρ j / (ρ y / ρ j) = Fe.smoothing y / ρ y := fun y => by
@@ -126,8 +126,8 @@ theorem EdgeFamily.collar_conorm_phys
     rw [hηdef]
     unfold EdgeFamily.coord
     rw [dite_eq_left hj]
-  have hJ : edgeReferenceCoordinates ![c.coord, fun z => Fs z / ρ j / (ρ z / ρ j)] =
-      edgeReferenceCoordinates ![η, fun z => Fs z / ρ z] := by
+  have hJ : Comparison.Toponogov.edgeReferenceCoordinates ![c.coord, fun z => Fs z / ρ j / (ρ z / ρ j)] =
+      Comparison.Toponogov.edgeReferenceCoordinates ![η, fun z => Fs z / ρ z] := by
     rw [hc]
     simp_rw [hq]
   have hη' : |c.coord x| ≤ 10 * Δ := by
@@ -155,17 +155,17 @@ theorem EdgeFamily.collar_height_conorm
     {x : X} (hx : x ∈ ball j (100 * Δ * ρ j)) (hη : |Fe.coord j x| < 5 * Δ)
     (ht1 : 39 / 10 * Δ < Fe.smoothing x / ρ x) (ht2 : Fe.smoothing x / ρ x < 41 / 10 * Δ) :
     edgeRowHeight Δ Fe.smoothing ρ =ᶠ[𝓝 x] (fun z => Fe.smoothing z / ρ z) ∧
-    mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![Fe.coord j, edgeRowHeight Δ Fe.smoothing ρ]) x =
+    mvfderiv 𝓘(ℝ, E3) (Comparison.Toponogov.edgeReferenceCoordinates ![Fe.coord j, edgeRowHeight Δ Fe.smoothing ρ]) x =
       mvfderiv 𝓘(ℝ, E3)
-        (edgeReferenceCoordinates ![Fe.coord j, fun z => Fe.smoothing z / ρ z]) x ∧
+        (Comparison.Toponogov.edgeReferenceCoordinates ![Fe.coord j, fun z => Fe.smoothing z / ρ z]) x ∧
     Function.Surjective (mvfderiv 𝓘(ℝ, E3)
-      (edgeReferenceCoordinates ![Fe.coord j, edgeRowHeight Δ Fe.smoothing ρ]) x) ∧
+      (Comparison.Toponogov.edgeReferenceCoordinates ![Fe.coord j, edgeRowHeight Δ Fe.smoothing ρ]) x) ∧
     ∀ ξ : EuclideanSpace ℝ (Fin 2), ‖ξ‖ = 1 → ∃ W : TangentSpace 𝓘(ℝ, E3) x,
       g.inner x W W = ρ j ^ 2 ∧
       (1 - (γc + βc)) / (ρ x / ρ j) < inner ℝ (mvfderiv 𝓘(ℝ, E3)
-        (edgeReferenceCoordinates ![Fe.coord j, edgeRowHeight Δ Fe.smoothing ρ]) x W) ξ ∧
+        (Comparison.Toponogov.edgeReferenceCoordinates ![Fe.coord j, edgeRowHeight Δ Fe.smoothing ρ]) x W) ξ ∧
       9 / 10 < inner ℝ (mvfderiv 𝓘(ℝ, E3)
-        (edgeReferenceCoordinates ![Fe.coord j, edgeRowHeight Δ Fe.smoothing ρ]) x W) ξ := by
+        (Comparison.Toponogov.edgeReferenceCoordinates ![Fe.coord j, edgeRowHeight Δ Fe.smoothing ρ]) x W) ξ := by
   have htc : ContinuousAt (fun z => Fe.smoothing z / ρ z) x :=
     (Fe.contMDiffAt_height_of_collar hj hx (by linarith) (by linarith) (by linarith)).continuousAt
   have hev := edgeRowHeight_eventuallyEq hΔ htc (by linarith)
@@ -173,12 +173,12 @@ theorem EdgeFamily.collar_height_conorm
   obtain ⟨-, hco⟩ := Fe.collar_conorm_phys hγc hγc1 hβc1 hΔ hj hx hη ht1 ht2
   refine ⟨hev, hD, ?_, ?_⟩
   · refine surjective_of_conorm_pos (mvfderiv 𝓘(ℝ, E3)
-      (edgeReferenceCoordinates ![Fe.coord j, edgeRowHeight Δ Fe.smoothing ρ]) x).toLinearMap
+      (Comparison.Toponogov.edgeReferenceCoordinates ![Fe.coord j, edgeRowHeight Δ Fe.smoothing ρ]) x).toLinearMap
       (fun ξ hξ => ?_)
     obtain ⟨W, -, -, h9⟩ := hco ξ hξ
     refine ⟨W, ?_⟩
     change 0 < inner ℝ (mvfderiv 𝓘(ℝ, E3)
-      (edgeReferenceCoordinates ![Fe.coord j, edgeRowHeight Δ Fe.smoothing ρ]) x W) ξ
+      (Comparison.Toponogov.edgeReferenceCoordinates ![Fe.coord j, edgeRowHeight Δ Fe.smoothing ρ]) x W) ξ
     rw [hD]
     linarith
   · intro ξ hξ

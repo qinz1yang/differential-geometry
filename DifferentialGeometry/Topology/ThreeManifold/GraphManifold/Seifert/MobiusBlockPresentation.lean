@@ -954,7 +954,7 @@ def mobiusSeam (j : Fin 3) (hj : j.val ≠ 0) :
           ‖mobiusBundleBase y - planarCenter 3 j‖ by ring, coe_norm_mul_unitOf]
       ring
     · exact (mobiusBundleFibre_eq_unitOf y h1 h2).symm
-  open_source := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.isOpen_signedCollarSource
+  open_source := ThreeManifold.isOpen_signedCollarSource
   open_target := by
     have hn : Continuous fun y : mobiusBundleSet.{u} =>
         4 * ‖mobiusBundleBase y - planarCenter 3 j‖ - 2 :=

@@ -29,7 +29,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem ClosedChainOrientedRowsSource.exists_zeroDomains {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)} {R : ClosedStaticRegister (earlyDataShared K) T}
     {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
-    {M : ClosedModel W g} {δ εr Λz : ℝ} (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
+    {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ} (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
     (hεr : εr < 1 / 2)
     (Q : ∀ k : S.F.family.zero.finite_centres.toFinset, SelectedSmoothCore.{u, 0}
       {z | (S.F.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z ≤ 2 / 5}) :

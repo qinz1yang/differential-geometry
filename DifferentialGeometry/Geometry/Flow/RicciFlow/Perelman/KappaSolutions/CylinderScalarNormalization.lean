@@ -106,20 +106,20 @@ private theorem scalarCylinderTranslation_inner
     (g : SmoothRiemannianMetric I M) (d : Cylinder ≃ₘ⟮CylinderI, I⟯ M)
     (c : ℝ) (x : SphereTwo) (s : ℝ)
     (v w : TangentSpace (𝓡 2) x) (a b : ℝ) :
-    g.inner (((cylinderLineTranslation c).trans d) (x, s))
-      (mfderiv CylinderI I ((cylinderLineTranslation c).trans d) (x, s) (v, a))
-      (mfderiv CylinderI I ((cylinderLineTranslation c).trans d) (x, s) (w, b)) =
+    g.inner (((Metric.Cylinder.cylinderLineTranslation c).trans d) (x, s))
+      (mfderiv CylinderI I ((Metric.Cylinder.cylinderLineTranslation c).trans d) (x, s) (v, a))
+      (mfderiv CylinderI I ((Metric.Cylinder.cylinderLineTranslation c).trans d) (x, s) (w, b)) =
         g.inner (d (x, s + c)) (mfderiv CylinderI I d (x, s + c) (v, a))
           (mfderiv CylinderI I d (x, s + c) (w, b)) := by
   have hderiv (u : TangentSpace (𝓡 2) x) (r : ℝ) :
-      mfderiv CylinderI I ((cylinderLineTranslation c).trans d) (x, s) (u, r) =
+      mfderiv CylinderI I ((Metric.Cylinder.cylinderLineTranslation c).trans d) (x, s) (u, r) =
         mfderiv CylinderI I d (x, s + c) (u, r) := by
     change mfderiv CylinderI I
-      ((d : Cylinder → M) ∘ cylinderLineTranslation c) (x, s) (u, r) = _
+      ((d : Cylinder → M) ∘ Metric.Cylinder.cylinderLineTranslation c) (x, s) (u, r) = _
     have h := mfderiv_comp_apply (x, s)
-      (d.mdifferentiable (by decide) (cylinderLineTranslation c (x, s)))
-      ((cylinderLineTranslation c).mdifferentiable (by decide) (x, s)) (u, r)
-    rw [mfderiv_cylinderLineTranslation, cylinderLineTranslation_apply] at h
+      (d.mdifferentiable (by decide) (Metric.Cylinder.cylinderLineTranslation c (x, s)))
+      ((Metric.Cylinder.cylinderLineTranslation c).mdifferentiable (by decide) (x, s)) (u, r)
+    rw [Metric.Cylinder.mfderiv_cylinderLineTranslation, Metric.Cylinder.cylinderLineTranslation_apply] at h
     exact h
   exact congrArg₂ (fun V W => g.inner (d (x, s + c)) V W) (hderiv v a) (hderiv w b)
 
@@ -144,7 +144,7 @@ theorem exists_marked_normalized_cylinder
     (by simpa only [sub_zero] using hproduct 0 le_rfl) p hscalar
   subst T
   let q := d.symm p
-  let e := (cylinderLineTranslation q.2).trans d
+  let e := (Metric.Cylinder.cylinderLineTranslation q.2).trans d
   have hmarked : e (q.1, 0) = p := by
     change d (q.1, (0 : ℝ) + q.2) = p
     rw [zero_add]

@@ -119,7 +119,7 @@ theorem eventually_zero_cutoff_family_of_assignment (hdim : Module.finrank ℝ E
       obtain ⟨d1, d2, d3, d4, d5, d6, d7, -⟩ := hdata j hj
       exact ⟨hsec j, d1, d2, d3, d4, d5, d6, d7⟩
     obtain ⟨L, hL0, hcut, hdisjsupp⟩ :=
-      exists_pairwise_disjoint_annular_cutoffs (I := I) (g i) J r
+      Metric.exists_pairwise_disjoint_annular_cutoffs (I := I) (g i) J r
         (fun j => (mul_pos hT (hρpos j)).trans_le (hlower j)) hdisj η O hε.le he
         (fun j hj => (hdata j hj).2.2.2.2.2.2.2.1)
         (fun j hj => (hdata j hj).2.2.2.2.2.2.2.2.1)

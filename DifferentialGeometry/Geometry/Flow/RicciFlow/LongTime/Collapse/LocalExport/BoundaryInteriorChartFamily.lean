@@ -222,7 +222,7 @@ theorem exists_interior_chartFamily_withCircleAdaptedCentresAndEdgeFamily_rank_l
   have hcN : CompleteSpace (W.pieceInterior ⊤) := completeSpace_completion W ĝ hcomp
   have hpN : ProperSpace (W.pieceInterior ⊤) :=
     inducedMetricSpace_properSpace_of_riemannianMetricComplete hcomp
-  obtain ⟨o⟩ := nonempty_interiorOrientation W
+  obtain ⟨o⟩ := Boundary.nonempty_interiorOrientation W
   have hL₀b : L₀ ≤ Lbig := (le_max_left _ _).trans hLbig
   have hLmb : Lm ≤ Lbig := (le_max_right _ _).trans hLbig
   have hLbig0 : 0 ≤ Lbig := hL₀.le.trans hL₀b

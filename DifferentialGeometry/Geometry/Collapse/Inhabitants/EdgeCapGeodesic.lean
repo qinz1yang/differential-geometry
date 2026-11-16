@@ -133,11 +133,11 @@ theorem actualComponent_geodesic_secant (i : Fin 2) (x z : E3)
   apply (eq_div_iff hd.ne').mpr
   nlinarith
 
-def actualJ : E3 → E2 := edgeReferenceCoordinates actualComponent
+def actualJ : E3 → E2 := Comparison.Toponogov.edgeReferenceCoordinates actualComponent
 
 theorem actualJ_smooth : ContMDiff (𝓡 3) 𝓘(ℝ, E2) ∞ actualJ := by
   rw [← contMDiffOn_univ]
-  exact edgeReferenceCoordinates_smooth (fun i => (actualComponent_smooth i).contMDiffOn)
+  exact Comparison.Toponogov.edgeReferenceCoordinates_smooth (fun i => (actualComponent_smooth i).contMDiffOn)
 
 theorem capF_eq_axisRadius (x : E3) (hx : 9 * capExampleEpsilon ≤ axisRadius x) :
     capExampleF x = axisRadius x := by
@@ -167,9 +167,9 @@ theorem actualJ_geodesic_secant (x z : E3)
     (hgeo : intrinsicGeodesic capExampleMetric capExampleMetricNorm x u (dist x z) = z) :
     mvfderiv (I := 𝓡 3) actualJ x u = (dist x z)⁻¹ • (actualJ z - actualJ x) := by
   ext i
-  change mvfderiv (I := 𝓡 3) (edgeReferenceCoordinates actualComponent) x u i =
+  change mvfderiv (I := 𝓡 3) (Comparison.Toponogov.edgeReferenceCoordinates actualComponent) x u i =
     (dist x z)⁻¹ * (actualComponent i z - actualComponent i x)
-  rw [edgeReferenceCoordinates_derivative (fun j => (actualComponent_smooth j).contMDiffAt)]
+  rw [Comparison.Toponogov.edgeReferenceCoordinates_derivative (fun j => (actualComponent_smooth j).contMDiffAt)]
   rw [actualComponent_geodesic_secant i x z u hu hd hx hgeo, div_eq_mul_inv, mul_comm]
 
 theorem coord_geodesic_secant (x z : E3)

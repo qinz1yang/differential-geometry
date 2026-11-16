@@ -156,7 +156,7 @@ structure ClosedStaticChoices (D : ClosedEarlyData) (T : ClosedStaticThresholds 
   regScale_two : 100 * (2 * 10 ^ 6) * excl.Δ * scale.Λ < 1
   scale_lt_s' : scale.Λ < err.wk.s' / (10 ^ 8 * excl.Δ ^ 2)
   w_pos : 0 < scale.w
-  w_lt : scale.w < min (T.wUp st circle excl err scale.Λ) euclideanThreeUnitBallVolume
+  w_lt : scale.w < min (T.wUp st circle excl err scale.Λ) Riemannian.euclideanThreeUnitBallVolume
   b_pos : 0 < split.b
   b_lt : split.b < min (T.splitUp st circle excl err scale) (1 / 10 ^ 6)
   β₁_pos : 0 < split.β₁
@@ -257,7 +257,7 @@ theorem exists_closedStaticChoices (D : ClosedEarlyData) (T : ClosedStaticThresh
   simp only [lt_min_iff] at hΛl
   obtain ⟨hΛ1, hΛ2, hΛ3, hΛ4, hΛ5, hΛ6, hΛ7⟩ := hΛl
   obtain ⟨w, hw, hwl⟩ := exists_pos_lt (lt_min (T.wUp_pos st ci ex er Λ)
-    (show 0 < euclideanThreeUnitBallVolume by unfold euclideanThreeUnitBallVolume; positivity))
+    (show 0 < Riemannian.euclideanThreeUnitBallVolume by unfold Riemannian.euclideanThreeUnitBallVolume; positivity))
   let sc : ClosedScales := ⟨Λ, w⟩
   obtain ⟨b, hb, hbl⟩ := exists_pos_lt
     (lt_min (T.splitUp_pos st ci ex er sc) (show (0 : ℝ) < 1 / 10 ^ 6 by norm_num))
@@ -437,7 +437,7 @@ theorem Lmax_pos (la : ClosedStaticChoices D T st) : 0 < la.Lmax := by
   linarith
 
 theorem w_lt_volume (la : ClosedStaticChoices D T st) :
-    la.scale.w < euclideanThreeUnitBallVolume :=
+    la.scale.w < Riemannian.euclideanThreeUnitBallVolume :=
   la.w_lt.trans_le (min_le_right _ _)
 
 theorem wPrime_pos (la : ClosedStaticChoices D T st) : 0 < closedWPrime la.scale := by

@@ -23,7 +23,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 structure ClosedRowsNumerics {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz) : Prop where
   eps_lt : εr < 1 / 2
   qe_le : R.later.err.co.qe ≤ 1 / 2
@@ -36,7 +36,7 @@ structure ClosedRowsNumerics {K : ℕ} {T : ClosedStaticThresholds (earlyDataSha
 
 structure ClosedCutDecompositionFacts {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     {S : ClosedChainOrientedRowsSource K R M δ εr Λz} {B : ClosedStageBases S}
     (D : ClosedCutChoice S B) : Prop where
   edge_compact : IsCompact D.edgeSet
@@ -52,13 +52,13 @@ structure ClosedCutDecompositionFacts {K : ℕ} {T : ClosedStaticThresholds (ear
 
 structure ClosedCutDecompositionFactsForAllChoices {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S) : Prop where
   facts : ∀ D : ClosedCutChoice S B, ClosedCutDecompositionFacts D
 
 structure ClosedExitsOverWithoutCharts {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     {S : ClosedChainOrientedRowsSource K R M δ εr Λz} {B : ClosedStageBases S}
     (choice : ClosedCutChoice S B) where
   zero : ZeroDomainExit S
@@ -71,7 +71,7 @@ structure ClosedExitsOverWithoutCharts {K : ℕ} {T : ClosedStaticThresholds (ea
 
 def ClosedExitsOverWithoutCharts.toExports {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     {S : ClosedChainOrientedRowsSource K R M δ εr Λz} {B : ClosedStageBases S}
     {choice : ClosedCutChoice S B} (O : ClosedExitsOverWithoutCharts choice) :
     ClosedGeometricExportsWithoutCharts S B :=
@@ -79,13 +79,13 @@ def ClosedExitsOverWithoutCharts.toExports {K : ℕ} {T : ClosedStaticThresholds
 
 structure RemainingRowExitsForAllChoices {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S) : Prop where
   exits : ∀ D : ClosedCutChoice S B, ClosedCutDecompositionFacts D → Nonempty (ClosedExitsOverWithoutCharts D)
 
 theorem closed_geometric_exports_without_charts_of_rows {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
     (N : ClosedRowsNumerics S) (Htail : ClosedCutDecompositionFactsForAllChoices S B)
     (Hrows : RemainingRowExitsForAllChoices S B) : Nonempty (ClosedGeometricExportsWithoutCharts S B) := by
@@ -94,7 +94,7 @@ theorem closed_geometric_exports_without_charts_of_rows {K : ℕ} {T : ClosedSta
 
 theorem closed_rows_of_stage_rows_link {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (hJ1 : ∀ (A : SmoothDecompositionGeometry W (BoundaryTori.empty W)) (D : CutChoice A),
       CutGeometry A D →
       ∃ Rw : Rows W (BoundaryTori.empty W), RowsDecompositionLink A D Rw)

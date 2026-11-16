@@ -23,7 +23,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 theorem exists_closedCutChoice_with_fdcFacts {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     {S : ClosedChainOrientedRowsSource K R M δ εr Λz} (B : ClosedStageBases S)
     (N : ClosedRowsNumerics S) (H : ClosedCutDecompositionFactsForAllChoices S B) :
     ∃ D : ClosedCutChoice S B,
@@ -37,7 +37,7 @@ theorem exists_closedCutChoice_with_fdcFacts {K : ℕ} {T : ClosedStaticThreshol
 
 theorem closedFdcFacts_M₂_compact {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     {S : ClosedChainOrientedRowsSource K R M δ εr Λz} {B : ClosedStageBases S}
     {D : ClosedCutChoice S B} (H : ClosedCutDecompositionFacts D) : IsCompact D.M₂ := by
   rw [H.M₂_eq]

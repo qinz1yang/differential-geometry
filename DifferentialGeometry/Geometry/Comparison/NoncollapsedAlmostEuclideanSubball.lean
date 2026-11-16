@@ -60,7 +60,7 @@ theorem hcore :
   let g' := scaleMetric (r⁻¹ ^ 2) (pow_pos (inv_pos.mpr hr) 2) gU
   let : MetricSpace U := m.rescale r⁻¹ (inv_pos.mpr hr)
   have hm' : ∀ a b : U, riemannianEDistOf g' a b = ENNReal.ofReal (dist a b) :=
-    riemannianEDistOf_scaleMetric_inv_sq_eq_rescale (m := m) gU hm hr
+    MetricGeometry.riemannianEDistOf_scaleMetric_inv_sq_eq_rescale (m := m) gU hm hr
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   have hsqrt : Real.sqrt (r⁻¹ ^ 2) * r = 1 := by
     rw [Real.sqrt_sq (inv_pos.mpr hr).le, inv_mul_cancel₀ hr.ne']

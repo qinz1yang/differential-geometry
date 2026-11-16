@@ -56,7 +56,7 @@ theorem step_isotopy (H : FiniteVolumeHyperbolicModel.{u})
       IsCompact D → D ⊆ A.cover → 0 < ε → ∃ δ : ℝ, 0 < δ ∧
         ∀ (F : H.Carrier → H.Carrier) (O : Set H.Carrier), IsOpen O → D ⊆ O →
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ F O → CkCloseInAtlas A D (k + 1) δ F →
-          ∀ j : ℕ, j ≤ k → ∀ q ∈ D, metricPullbackError H H.metric 1 F j q ≤ ε)
+          ∀ j : ℕ, j ≤ k → ∀ q ∈ D, Geometry.Hyperbolic.ckErr H H.metric 1 F j q ≤ ε)
     (A : CkAtlas (𝓡 3) H.Carrier) (D' : Set H.Carrier) (B : Opens H.Carrier)
     (hD'c : IsCompact D') (hBD' : (B : Set H.Carrier) ⊆ D') (hD'A : D' ⊆ A.cover) (k : ℕ)
     {ε : ℝ} (hε : 0 < ε) :
@@ -78,7 +78,7 @@ theorem step_isotopy (H : FiniteVolumeHyperbolicModel.{u})
       (∀ p, Ψ 0 0 p = p) ∧
       (∀ μ p, p ∉ (B : Set H.Carrier) → Ψ μ 0 p = p) ∧
       (∀ μ ∈ Icc (0 : ℝ) 1, ∀ j : ℕ, j ≤ k → ∀ p : H.Carrier,
-        metricPullbackError H H.metric 1 (fun x => Ψ μ 0 x) j p ≤ ε) ∧
+        Geometry.Hyperbolic.ckErr H H.metric 1 (fun x => Ψ μ 0 x) j p ≤ ε) ∧
       (∀ p, Ψ 1 0 p ∈ Dend → f (Ψ 1 0 p) = φ (e p)) := by
   obtain ⟨ε₀, hε₀, hS80⟩ := ckErr_of_chartJets H hchart A univ D' B hD'c
     (by rw [interior_univ]; exact subset_univ _) hD'A k hε

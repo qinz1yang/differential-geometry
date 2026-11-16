@@ -23,11 +23,11 @@ namespace ConeShape
 
 variable (σ : ConeShape)
 
-theorem discTwo_self_aux : coneDisc σ.vertexTwo σ.vertexTwo = 0 := coneDisc_self _
+theorem discTwo_self_aux : Geometry.Hyperbolic.coneDisc σ.vertexTwo σ.vertexTwo = 0 := Geometry.Hyperbolic.coneDisc_self _
 
 theorem hasDerivAt_coneApexTwo (hθ : 0 < σ.θ₂) (q : ℕ) {z : ℂ} (hz : 0 < z.im) :
     HasDerivAt (σ.coneApexTwo q)
-      (-(q * coneDisc σ.vertexTwo z ^ (q - 1) *
+      (-(q * Geometry.Hyperbolic.coneDisc σ.vertexTwo z ^ (q - 1) *
         ((σ.vertexTwo - conj σ.vertexTwo) / (z - conj σ.vertexTwo) ^ 2) / 2)) z := by
   have h := ((hasDerivAt_coneDisc (σ.vertexTwo_im_pos hθ) hz).pow q).div_const 2
   exact (h.const_sub (-(3 / 2))).congr_deriv (by ring)
@@ -37,9 +37,9 @@ theorem det_fderiv_coneApexTwo_pos (hθ : 0 < σ.θ₂) {q : ℕ} (hq : q ≠ 0)
   have hv := σ.vertexTwo_im_pos hθ
   rw [det_fderiv_of_hasDerivAt (σ.hasDerivAt_coneApexTwo hθ q hz)]
   apply normSq_pos.2
-  have h1 : coneDisc σ.vertexTwo z ≠ 0 := coneDisc_ne_zero hv hz hzv
+  have h1 : Geometry.Hyperbolic.coneDisc σ.vertexTwo z ≠ 0 := coneDisc_ne_zero hv hz hzv
   have h2 : σ.vertexTwo - conj σ.vertexTwo ≠ 0 := sub_conj_self_ne hv
-  have h3 := sub_conj_ne_zero hv hz
+  have h3 := Geometry.Hyperbolic.sub_conj_ne_zero hv hz
   have hq' : (q : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hq
   exact neg_ne_zero.2 (div_ne_zero (mul_ne_zero (mul_ne_zero hq' (pow_ne_zero _ h1))
     (div_ne_zero h2 (pow_ne_zero _ h3))) two_ne_zero)

@@ -152,7 +152,7 @@ theorem mfderiv_descended_ne_zero (F : JunctionFaceFacts A D R) (e : R.edge.Edge
     obtain ⟨hws, hweq⟩ := hNeq w hw
     have hww : (⟨(w : W.Carrier), hws⟩ : R.edge.source) = w := Subtype.ext rfl
     rwa [hww] at hweq
-  have h := DifferentialGeometry.Geometry.Collapse.EdgeDisk.mfderiv_ne_zero_of_descent
+  have h := Ehresmann.mfderiv_ne_zero_of_descent
     R.edge.source z hproj hbd' hF hFne hev
   rwa [hz1] at h
 

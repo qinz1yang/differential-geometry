@@ -22,10 +22,10 @@ variable (W : CompactCarrier) (g : SmoothRiemannianMetric W.model W.Carrier)
 
 theorem exists_ballVolume_gt_cube_of_boundary (p : W.Carrier)
     (hp : p ∈ W.model.boundary W.Carrier) {w : ℝ} (hw : 0 < w)
-    (hwc : w < euclideanThreeUnitBallVolume / 2) :
+    (hwc : w < Riemannian.euclideanThreeUnitBallVolume / 2) :
     ∃ a > 0, ∀ r : ℝ, 0 < r → r ≤ a → w * r ^ 3 < (ballVolume g p r).toReal := by
-  let c := euclideanThreeUnitBallVolume / 2
-  have hc : 0 < c := by dsimp only [c, euclideanThreeUnitBallVolume]; positivity
+  let c := Riemannian.euclideanThreeUnitBallVolume / 2
+  have hc : 0 < c := by dsimp only [c, Riemannian.euclideanThreeUnitBallVolume]; positivity
   let b := (c + w) / 2
   have hb : 0 < b := by dsimp only [b]; linarith
   have hwb : w < b := by dsimp only [b, c]; linarith
@@ -48,7 +48,7 @@ theorem exists_ballVolume_gt_cube_of_boundary (p : W.Carrier)
 
 theorem firstVolumeScale_spec_of_boundary (p : W.Carrier)
     (hp : p ∈ W.model.boundary W.Carrier) {w : ℝ} (hw : 0 < w)
-    (hwc : w < euclideanThreeUnitBallVolume / 2) :
+    (hwc : w < Riemannian.euclideanThreeUnitBallVolume / 2) :
     0 < firstVolumeScale g p w ∧
       (ballVolume g p (firstVolumeScale g p w)).toReal = w * firstVolumeScale g p w ^ 3 ∧
       ∀ r : ℝ, 0 < r → r < firstVolumeScale g p w →
@@ -62,7 +62,7 @@ theorem firstVolumeScale_spec_of_boundary (p : W.Carrier)
 
 theorem firstVolumeScale_pos_of_boundary (p : W.Carrier)
     (hp : p ∈ W.model.boundary W.Carrier) {w : ℝ} (hw : 0 < w)
-    (hwc : w < euclideanThreeUnitBallVolume / 2) : 0 < firstVolumeScale g p w :=
+    (hwc : w < Riemannian.euclideanThreeUnitBallVolume / 2) : 0 < firstVolumeScale g p w :=
   (firstVolumeScale_spec_of_boundary W g p hp hw hwc).1
 
 private theorem distanceToBoundary_pos_of_interior (p : W.Carrier)
@@ -86,22 +86,22 @@ private theorem distanceToBoundary_pos_of_interior (p : W.Carrier)
     (ofReal_lt_distanceToBoundary_iff (W := W) (g := g) (r := 0)).mpr hzero
 
 theorem firstVolumeScale_spec_everywhere (p : W.Carrier) {w : ℝ} (hw : 0 < w)
-    (hwc : w < euclideanThreeUnitBallVolume / 4) :
+    (hwc : w < Riemannian.euclideanThreeUnitBallVolume / 4) :
     0 < firstVolumeScale g p w ∧
       (ballVolume g p (firstVolumeScale g p w)).toReal = w * firstVolumeScale g p w ^ 3 ∧
       ∀ r : ℝ, 0 < r → r < firstVolumeScale g p w →
         w * r ^ 3 < (ballVolume g p r).toReal := by
-  have hc : 0 < euclideanThreeUnitBallVolume := by
-    dsimp only [euclideanThreeUnitBallVolume]; positivity
+  have hc : 0 < Riemannian.euclideanThreeUnitBallVolume := by
+    dsimp only [Riemannian.euclideanThreeUnitBallVolume]; positivity
   rcases W.model.isInteriorPoint_or_isBoundaryPoint p with hi | hb
   · exact firstVolumeScale_spec_of_distanceToBoundary_pos W g p
       (distanceToBoundary_pos_of_interior W g p hi) hw (by
-        change w < euclideanThreeUnitBallVolume
+        change w < Riemannian.euclideanThreeUnitBallVolume
         linarith)
   · exact firstVolumeScale_spec_of_boundary W g p hb hw (by linarith)
 
 theorem firstVolumeScale_pos_everywhere (p : W.Carrier) {w : ℝ} (hw : 0 < w)
-    (hwc : w < euclideanThreeUnitBallVolume / 4) : 0 < firstVolumeScale g p w :=
+    (hwc : w < Riemannian.euclideanThreeUnitBallVolume / 4) : 0 < firstVolumeScale g p w :=
   (firstVolumeScale_spec_everywhere W g p hw hwc).1
 
 end DifferentialGeometry.Geometry.Collapse

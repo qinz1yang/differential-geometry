@@ -31,26 +31,26 @@ theorem eventually_metricPullbackError_comp_lt_one_div {P : OrientedThreeStage.{
     (hsupp : ∀ j μ p, p ∉ riemannianBallOf H.metric H.basepoint (4 * ρ j) → E j (μ, p) = p)
     (hEclose : ∀ j, ∀ μ ∈ Icc (0 : ℝ) 1, ∀ k : ℕ, k ≤ ν j →
       ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-        metricPullbackError H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j)
+        Geometry.Hyperbolic.ckErr H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j)
     (hacc : ∀ j t (ht : t ∈ Icc (dyadicTime T j) (dyadicTime T (j + 1))),
       ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
       ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-        metricPullbackError H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j)
+        Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j)
     (hcomp : ∀ (k : ℕ) (R ε : ℝ), 0 < ε → ∃ δ : ℝ, 0 < δ ∧
       ∀ {N : Type u} [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
         [IsManifold (𝓡 3) ∞ N] (g' : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ)
         (f : H.Carrier → N) (E : H.Carrier → H.Carrier),
         ContMDiff (𝓡 3) (𝓡 3) ∞ E →
         (∀ i : ℕ, i ≤ k → ∀ p ∈ riemannianBallOf H.metric H.basepoint R,
-          metricPullbackError H H.metric 1 E i p ≤ δ) →
+          Geometry.Hyperbolic.ckErr H H.metric 1 E i p ≤ δ) →
         (∀ i : ℕ, i ≤ k → ∀ q ∈ E '' riemannianBallOf H.metric H.basepoint R,
-          metricPullbackError H g' c f i q ≤ δ) →
-        ∀ p ∈ riemannianBallOf H.metric H.basepoint R, metricPullbackError H g' c (f ∘ E) k p < ε)
+          Geometry.Hyperbolic.ckErr H g' c f i q ≤ δ) →
+        ∀ p ∈ riemannianBallOf H.metric H.basepoint R, Geometry.Hyperbolic.ckErr H g' c (f ∘ E) k p < ε)
     (m : ℕ) (hm : 1 ≤ m) :
     ∃ J : ℕ, ∀ j, J ≤ j → ∀ μ ∈ Icc (0 : ℝ) 1,
       ∀ t (ht : t ∈ Icc (dyadicTime T j) (dyadicTime T (j + 1))),
       ∀ k : ℕ, k ≤ max K m → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * m),
-        metricPullbackError H (postMetric F.observation t) t⁻¹ (fun x => f j t ht (E j (μ, x))) k p <
+        Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (fun x => f j t ht (E j (μ, x))) k p <
           1 / (m : ℝ) := by
   have hmpos : (0 : ℝ) < 1 / (m : ℝ) := by
     have : (0 : ℝ) < m := by exact_mod_cast hm
@@ -58,7 +58,7 @@ theorem eventually_metricPullbackError_comp_lt_one_div {P : OrientedThreeStage.{
   have hQ : ∀ k : ℕ, ∀ᶠ j in atTop, ∀ μ ∈ Icc (0 : ℝ) 1,
       ∀ t (ht : t ∈ Icc (dyadicTime T j) (dyadicTime T (j + 1))),
       ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * m),
-        metricPullbackError H (postMetric F.observation t) t⁻¹ (fun x => f j t ht (E j (μ, x))) k p <
+        Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (fun x => f j t ht (E j (μ, x))) k p <
           1 / (m : ℝ) := by
     intro k
     obtain ⟨δ, hδ, hδc⟩ := hcomp k (2 * m) (1 / (m : ℝ)) hmpos

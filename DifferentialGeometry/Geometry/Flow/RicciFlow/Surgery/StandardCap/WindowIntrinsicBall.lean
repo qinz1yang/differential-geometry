@@ -90,7 +90,7 @@ theorem exists_window_intrinsic_ball_control
       (standardCapWindow D) id hid injective_id p hρ (by norm_num : (0 : ℝ) < 2)
       (by linarith : ρ/4 < ρ/2) hcpt hsource hlow
   refine ⟨p,rfl,hc,hsub,?_⟩
-  obtain ⟨q,hq,hinner⟩ := window_image_closedBall_subset_ball_of_metric_upper
+  obtain ⟨q,hq,hinner⟩ := StandardCap.window_image_closedBall_subset_ball_of_metric_upper
     w.windowMetric (r := ρ/32) (R := ρ) (by positivity) (by linarith) hρD
     id hid injective_id (by
       intro x hx v

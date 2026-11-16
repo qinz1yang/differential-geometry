@@ -26,7 +26,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 theorem closed_rows_at_of_exits {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
     (D : ClosedCutChoice S B) (O : ClosedExitsOver D) :
     ∃ Rw : Rows W (BoundaryTori.empty W), ClosedRowsLinkAt S B D Rw :=
@@ -34,7 +34,7 @@ theorem closed_rows_at_of_exits {K : ℕ} {T : ClosedStaticThresholds (earlyData
 
 theorem closed_rows_at_of_rows {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
     (D : ClosedCutChoice S B) (Htail : ClosedCutDecompositionFacts D)
     (Hrows : RemainingRowExits S B D) :
@@ -44,7 +44,7 @@ theorem closed_rows_at_of_rows {K : ℕ} {T : ClosedStaticThresholds (earlyDataS
 
 theorem closed_link_values_at_cut {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
     (D : ClosedCutChoice S B)
     (hcov : S.chain.zeroUnion ∪ D.slimSet ∪ D.M₂ = univ)
@@ -70,7 +70,7 @@ theorem closed_link_values_at_cut {K : ℕ} {T : ClosedStaticThresholds (earlyDa
 theorem closed_link_values_goodCut {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
     (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
     (hεr : εr < 1 / 2) :
@@ -90,7 +90,7 @@ theorem closed_link_values_goodCut {K : ℕ}
 
 theorem exists_rows_link_with_values {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
     (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
     (hεr : εr < 1 / 2) (Htail : ClosedCutDecompositionFacts (S.goodCut B hT hεr))
@@ -132,7 +132,7 @@ theorem exists_rows_link_with_values {K : ℕ} {T : ClosedStaticThresholds (earl
 theorem exists_rows_link_of_numerics {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
     (N : ClosedRowsNumerics S) (Htail : ClosedCutDecompositionFactsForAllChoices S B)
     (Hrows : RemainingRowExits S B (S.goodCut B N.strategy_below N.eps_lt)) :

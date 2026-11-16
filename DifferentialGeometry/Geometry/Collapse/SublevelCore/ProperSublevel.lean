@@ -137,10 +137,10 @@ theorem radialSublevel_structure (g : SmoothRiemannianMetric I M)
     ⟨O₀, hO₀, hKann, hO₀W, fun x hx => hgrad x hx.1.le hx.2.le⟩, ?_⟩
   intro t ht
   obtain ⟨f, hf, ⟨O, hOo, hKO, hOW, hEq⟩, hlo, hhi⟩ :=
-    exists_contMDiff_eqOn_band hη hW hηW (by norm_num : (1 / 8 : ℝ) < 3) hK hKW
-  have hle : ∀ x, f x ≤ t ↔ η x ≤ t := fun x => band_le_iff hEq hKO hlo hhi ht
-  have hlt : ∀ x, f x < t ↔ η x < t := fun x => band_lt_iff hEq hKO hlo hhi ht
-  have heq : ∀ x, f x = t ↔ η x = t := fun x => band_eq_iff hEq hKO hlo hhi ht
+    Topology.Manifold.exists_contMDiff_eqOn_band hη hW hηW (by norm_num : (1 / 8 : ℝ) < 3) hK hKW
+  have hle : ∀ x, f x ≤ t ↔ η x ≤ t := fun x => Topology.Manifold.band_le_iff hEq hKO hlo hhi ht
+  have hlt : ∀ x, f x < t ↔ η x < t := fun x => Topology.Manifold.band_lt_iff hEq hKO hlo hhi ht
+  have heq : ∀ x, f x = t ↔ η x = t := fun x => Topology.Manifold.band_eq_iff hEq hKO hlo hhi ht
   have hlevelK : {x | η x = t} ⊆ K := fun x hx => by
     change η x ∈ Icc (1 / 8 : ℝ) 3
     rw [show η x = t from hx]

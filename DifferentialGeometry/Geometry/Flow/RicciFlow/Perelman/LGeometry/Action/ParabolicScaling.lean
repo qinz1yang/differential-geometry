@@ -71,7 +71,7 @@ theorem unweighted_action_parabolic_rescaling
       (g t).inner (alpha t) (lVelocity (I := I) alpha t) (lVelocity (I := I) alpha t))) b s q hq]
   apply lintegral_congr
   intro t
-  rw [metricScalarAt_scaleMetric, lVelocity_comp_affine_time alpha b q t hq.ne']
+  rw [metricScalarAt_scaleMetric, Geometry.Metric.lVelocity_comp_affine_time alpha b q t hq.ne']
   simp only [scaleMetric_inner, map_smul, smul_apply, smul_eq_mul]
   rw [← ENNReal.ofReal_mul (inv_pos.mpr hq).le]
   congr 1

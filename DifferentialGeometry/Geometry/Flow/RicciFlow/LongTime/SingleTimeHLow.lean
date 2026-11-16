@@ -33,7 +33,7 @@ theorem image_volume_lower_single (hs : 0 < s) (hsm : ContMDiffOn (𝓡 3) (𝓡
       Function.Injective (fun x : U => φ x))
     (hU : riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹) ⊆ U)
     (hck : ∀ k : ℕ, k ≤ 2 → ∀ p ∈ riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹),
-      metricPullbackError Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
+      Geometry.Hyperbolic.ckErr Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
     (hδ0 : 0 < δ) (y : Hm.Carrier) (hy : y ∈ riemannianBallOf Hm.metric Hm.basepoint δ⁻¹)
     {R : ℝ} (hRn : R ≤ δ⁻¹) (hδ : δ ≤ 1 / 8)
     {S : Set Hm.Carrier} (hS : IsOpen S) (hSR : S ⊆ riemannianClosedBallOf Hm.metric y R) :
@@ -110,7 +110,7 @@ theorem ball_image_volume_lower_single (hs : 0 < s) (hsm : ContMDiffOn (𝓡 3) 
       Function.Injective (fun x : U => φ x))
     (hU : riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹) ⊆ U)
     (hck : ∀ k : ℕ, k ≤ 2 → ∀ p ∈ riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹),
-      metricPullbackError Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
+      Geometry.Hyperbolic.ckErr Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
     (hδ0 : 0 < δ) (y : Hm.Carrier) (hy : y ∈ riemannianBallOf Hm.metric Hm.basepoint δ⁻¹)
     (hδ : δ ≤ 1 / 8) {r : ℝ} (hr : 0 < r) (hrn : r ≤ δ⁻¹) :
     ENNReal.ofReal (2 / 3) *
@@ -165,7 +165,7 @@ theorem hlow_single {P : OrientedThreeStage.{u}} {g : P.Metric}
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ q (riemannianBallOf H.metric H.basepoint (2 * δ⁻¹)) →
         Set.InjOn q (riemannianBallOf H.metric H.basepoint (2 * δ⁻¹)) →
         (∀ k : ℕ, k ≤ 2 → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * δ⁻¹),
-          metricPullbackError H (postMetric F.observation s) s⁻¹ q k p < δ) →
+          Geometry.Hyperbolic.ckErr H (postMetric F.observation s) s⁻¹ q k p < δ) →
         ∀ y ∈ riemannianBallOf H.metric H.basepoint R, ∃ r : ℝ, 0 < r ∧
           curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s)) (q y) =
             ENNReal.ofReal r ∧

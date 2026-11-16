@@ -88,7 +88,7 @@ theorem exists_partialDiffeomorph_discCore_interior
     change (T⁻¹) ^ 2 * inner ℝ (c • z.2) (c • z.2) = c ^ 2 * ((T⁻¹) ^ 2 * inner ℝ z.2 z.2)
     rw [real_inner_smul_left, real_inner_smul_right]
     ring
-  obtain ⟨Ψ₀, hΨ₀s, hΨ₀t, -, -⟩ := exists_openDisk_partialDiffeomorph Q hQ hQ0 hQsmul
+  obtain ⟨Ψ₀, hΨ₀s, hΨ₀t, -, -⟩ := VectorBundle.exists_openDisk_partialDiffeomorph Q hQ hQ0 hQsmul
   have hQdisc : {z : TotalSpace F V | Q z < 1} = {z | ‖z.2‖ < T} := by
     ext z
     change (T⁻¹) ^ 2 * inner ℝ z.2 z.2 < 1 ↔ ‖z.2‖ < T
@@ -113,7 +113,7 @@ theorem exists_partialDiffeomorph_discCore_interior
       (e.symm.toHomeomorph.preimage_interior _).symm
     rw [hOdef, hpre, hint, interior_closedDisc_eq_openDisc IB hT]
     exact image_preimage_eq _ e.symm.surjective
-  obtain ⟨Φ₀, hΦ₀s, hΦ₀t, hΦ₀⟩ := exists_partialDiffeomorph_restrict
+  obtain ⟨Φ₀, hΦ₀s, hΦ₀t, hΦ₀⟩ := Topology.Manifold.exists_partialDiffeomorph_restrict
     e.symm.toPartialDiffeomorph isOpen_interior (subset_univ O)
   refine ⟨Φ₀.trans Ψ₀, ?_, ?_⟩
   · rw [PartialDiffeomorph.trans_source, hΦ₀s, hΨ₀s, hQdisc]

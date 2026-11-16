@@ -243,10 +243,10 @@ theorem boundedPlugSideBallMap_cover_tube (t : Bool) (z : SphereTwo) {s : ℝ}
   refine ⟨r • (z : EuclideanSpace ℝ (Fin 3)), by rw [hnorm]; exact hr2, ?_⟩
   have hmap := boundedPlugSideBallMap_shell d hs hI A hA hav E h hlin
     (boundedPlugSideSolidIndex t) (r • (z : EuclideanSpace ℝ (Fin 3))) (by rw [hnorm]; exact hr1)
-  have hp : (ULift.up (sphereDirection poleS2 (r • (z : EuclideanSpace ℝ (Fin 3)))),
+  have hp : (ULift.up (sphereDirection SphericalCapping.poleS2 (r • (z : EuclideanSpace ℝ (Fin 3)))),
       ‖r • (z : EuclideanSpace ℝ (Fin 3))‖) = (ULift.up z, r) := by
     refine Prod.ext ?_ hnorm
-    exact congrArg ULift.up (sphereDirection_pos_smul poleS2 z (by linarith))
+    exact congrArg ULift.up (sphereDirection_pos_smul SphericalCapping.poleS2 z (by linarith))
   have hraw : (z, boundedPlugCapShellSign (boundedPlugSideSolidIndex t) *
       boundedPlugCapProfile r) = (z, sgnR t * s) := by
     rw [boundedPlugSideSolidIndex_sign, hr]
@@ -340,13 +340,13 @@ theorem boundedPlugSideBallMap_mem_component (t : Bool) (x : EuclideanSpace ℝ 
     apply Or.inl
     change sphereCutFold (boundedPlugCutCollars d)
       (boundedPlugCapShellLift d hs E h hlin (boundedPlugSideSolidIndex t)
-        (ULift.up (sphereDirection poleS2 x), ‖x‖)) ∈
+        (ULift.up (sphereDirection SphericalCapping.poleS2 x), ‖x‖)) ∈
         E.fibrePlugSide h hlin (!sphereCutBoundarySide (boundedPlugSideSolidIndex t))
     rw [boundedPlugSideSolidIndex_side, boundedPlugCapShellLift_fold d hs E h hlin heq _ _
       (lt_of_not_ge hx1)
       (by change ‖x‖ < 5 / 2; linarith)]
     change E.boundedSplitTubeMap h hlin
-      ((sphereDirection poleS2 x), boundedPlugCapShellSign (boundedPlugSideSolidIndex t) *
+      ((sphereDirection SphericalCapping.poleS2 x), boundedPlugCapShellSign (boundedPlugSideSolidIndex t) *
         boundedPlugCapProfile ‖x‖) ∈ E.fibrePlugSide h hlin t
     rw [boundedPlugSideSolidIndex_sign]
     have hp0 : 0 < boundedPlugCapProfile ‖x‖ := by

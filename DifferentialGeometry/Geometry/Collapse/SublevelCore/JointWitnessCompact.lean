@@ -84,7 +84,7 @@ theorem exists_scale_eventually_compact_joint_type [CompactSpace N] [Nonempty N]
   apply eq_univ_of_forall
   intro y
   obtain ⟨x, rfl⟩ : ∃ x, j i x = y := ⟨d.symm y, by rw [← hd, d.apply_symm_apply]⟩
-  have hmap := riemannianEDistOf_map_le_two_mul g (gSeq i) (j i) (hj i)
+  have hmap := Metric.Comparison.riemannianEDistOf_map_le_two_mul g (gSeq i) (j i) (hj i)
     (fun z v => by
       have h := (hi z (mem_univ z) v).2
       rw [hmetric i z v v] at h

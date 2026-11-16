@@ -209,9 +209,9 @@ theorem exists_flowBand_diffeomorph_of_contMDiffOn {m : ℕ} (hdim : Module.finr
         (∀ y, ((d.symm y).1 : M) = Φ (c - η y) y) ∧
         (∀ y, ((d.symm y).2 : ℝ) = η y) := by
   obtain ⟨f, hf, ⟨O, hOo, hKO, -, hEq⟩, hlo, hhi⟩ :=
-    exists_contMDiff_eqOn_band hη hW hηW hab hK hKW
+    Topology.Manifold.exists_contMDiff_eqOn_band hη hW hηW hab hK hKW
   have hband : ∀ x, f x ∈ Icc a b ↔ η x ∈ Icc a b := fun x =>
-    band_mem_Icc_iff hEq hKO hlo hhi
+    Topology.Manifold.band_mem_Icc_iff hEq hKO hlo hhi
   have hfη : ∀ x ∈ η ⁻¹' Icc a b, f x = η x := fun x hx => hEq (hKO hx)
   have hreg : ∀ x, f x ∈ Icc a b → ¬ IsCriticalPointAt I f x := by
     intro x hx hcrit
@@ -232,7 +232,7 @@ theorem exists_flowBand_diffeomorph_of_contMDiffOn {m : ℕ} (hdim : Module.finr
       exact hs
     rw [hfη _ hin]
     exact h
-  have hL : {x | f x = c} = {x | η x = c} := Set.ext fun x => band_eq_iff hEq hKO hlo hhi hc
+  have hL : {x | f x = c} = {x | η x = c} := Set.ext fun x => Topology.Manifold.band_eq_iff hEq hKO hlo hhi hc
   have hKs : sublevel (fun x => (f x - a) * (f x - b)) 0 = η ⁻¹' Icc a b :=
     (DifferentialGeometry.Morse.sublevel_bandDefiningFunction f hab.le).trans (Set.ext fun x => hband x)
   obtain ⟨cs₁, cs₂, hm₁, hm₂, hinc₁, hinc₂, hbdry, d, hd, hds₁, hds₂⟩ :=

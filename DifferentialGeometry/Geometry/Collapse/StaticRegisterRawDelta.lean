@@ -100,7 +100,7 @@ theorem ClosedStaticRegister.three_mul_β₂_lt_δ_of_below {D : ClosedEarlyData
 theorem ClosedFamilyInstanceAtRegister.raw_buffer {K : ℕ} {D : ClosedEarlyData}
     {T U : ClosedStaticThresholds D} (h : ClosedStrategyBelow T U.withRawβ₂)
     {R : ClosedStaticRegister D T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (F : ClosedFamilyInstanceAtRegister K R M δ εr Λz) :
     circleChartsRawBuffer F.family.toLocalChartAtlas R.later.circle.δ := by
   refine raw_buffer_of_β _ ?_ ?_
@@ -112,7 +112,7 @@ theorem ClosedFamilyInstanceAtRegister.raw_buffer {K : ℕ} {D : ClosedEarlyData
 theorem ClosedFamilyInstanceDensity.raw_buffer {K : ℕ} {D : ClosedEarlyData}
     {T U : ClosedStaticThresholds D} (h : ClosedStrategyBelow T U.withRawβ₂)
     {R : ClosedStaticRegister D T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (F : ClosedFamilyInstanceDensity K R M δ εr Λz) :
     circleChartsRawBuffer F.family.toLocalChartAtlas R.later.circle.δ :=
   F.toUnorientedInstance.raw_buffer h
@@ -125,7 +125,7 @@ theorem closedFamilyAtDensity.three_deltas {K : ℕ} {Wseq : ℕ → CompactCarr
       3 * R.later.excl.β₂ < R.later.circle.δ) ∧
     ∃ εr δ'cone Λz : ℝ, 0 < δ'cone ∧ 0 < εr ∧ εr < R.later.err.co.ε₀ ∧ 0 < Λz ∧
       ∃ δcone : ℝ, 0 < δcone ∧ δcone < δ'cone ∧ ∀ m, R.later.tail ≤ m →
-        ∃ M : ClosedModel (Wseq m) (gseq m), ∃ F : ClosedFamilyInstanceDensity K R M δcone εr Λz,
+        ∃ M : Boundary.ClosedModel (Wseq m) (gseq m), ∃ F : ClosedFamilyInstanceDensity K R M δcone εr Λz,
           circleChartsRawBuffer F.family.toLocalChartAtlas R.later.circle.δ := by
   refine ⟨⟨R.later.δ_pos, R.later.δ_lt.trans_le (min_le_left _ _),
     R.three_mul_β₂_lt_δ_of_below h⟩, ?_⟩

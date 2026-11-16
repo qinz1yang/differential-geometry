@@ -28,9 +28,9 @@ theorem metricPullbackError_comp_le_of_diffeomorph (H : FiniteVolumeHyperbolicMo
       (∀ x : U, ∀ q : ℕ, q ≤ p → metricDerivNorm (I := 𝓡 3) q gHat gBase gBase x ≤ δ) →
       (∀ x : U, ∀ q : ℕ, q ≤ p → metricDerivNorm (I := 𝓡 3) q A gHat gHat x ≤ δ) →
       ∀ x : U, ∀ q : ℕ, q ≤ p → metricDerivNorm (I := 𝓡 3) q A gBase gBase x ≤ ε)
-    (hE : ∀ q : ℕ, q ≤ p → ∀ x ∈ (U : Set H.Carrier), metricPullbackError H H.metric 1 e q x ≤ δ)
-    (hF : ∀ q : ℕ, q ≤ p → ∀ y ∈ e '' (U : Set H.Carrier), metricPullbackError H g' c f q y ≤ δ) :
-    ∀ q : ℕ, q ≤ p → ∀ x ∈ (U : Set H.Carrier), metricPullbackError H g' c (f ∘ e) q x ≤ ε := by
+    (hE : ∀ q : ℕ, q ≤ p → ∀ x ∈ (U : Set H.Carrier), Geometry.Hyperbolic.ckErr H H.metric 1 e q x ≤ δ)
+    (hF : ∀ q : ℕ, q ≤ p → ∀ y ∈ e '' (U : Set H.Carrier), Geometry.Hyperbolic.ckErr H g' c f q y ≤ δ) :
+    ∀ q : ℕ, q ≤ p → ∀ x ∈ (U : Set H.Carrier), Geometry.Hyperbolic.ckErr H g' c (f ∘ e) q x ≤ ε := by
   intro q hq x hx
   have he : ContMDiffOn (𝓡 3) (𝓡 3) ∞ (e : H.Carrier → H.Carrier) U :=
     e.contMDiff.contMDiffOn

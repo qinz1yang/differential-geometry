@@ -239,7 +239,7 @@ theorem exists_uniform_nearby_scaled_window_ball_volume_lower (R₁ : ℝ) (hR�
   have hnorm : ‖u.val‖ < R₁ := by
     nlinarith [norm_nonneg u.val, mul_nonneg hd (Real.sqrt_nonneg C)]
   obtain ⟨⟨v, hv, hvy⟩, _⟩ :=
-    window_exists_preimage_and_ball_subset_image_of_scaled_metric_bounds
+    Geometry.Neck.StandardCap.window_exists_preimage_and_ball_subset_image_of_scaled_metric_bounds
       g (D := D) (R₀ := ‖u.val‖) (R₁ := R₁) (R₂ := R₁)
       (L := 2) (U := 2) (q := q) (Q := Q) (C := C) (d := d) (r := 0)
       hR₁ le_rfl (by linarith) (by norm_num) (by norm_num) hq hQ hC hscale hd le_rfl

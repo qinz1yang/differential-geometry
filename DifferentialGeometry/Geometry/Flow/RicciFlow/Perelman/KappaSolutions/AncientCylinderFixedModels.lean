@@ -134,16 +134,16 @@ theorem ancientKappa_null_plane_fixed_cylinder_smooth_models {kappa : ℝ}
     rw [hD]
     exact hd p
   · let Psi' : Cylinder ≃ₘ⟮CylinderI, I⟯ UniversalCover F.M :=
-      (cylinderLineTranslation c).trans Psi
+      (Metric.Cylinder.cylinderLineTranslation c).trans Psi
     have hlocal' := fixedCylinder_local F Psi'
     have hcover' := fixedCylinder_covering F Psi'
-    have hsurj' := cylinderDeck_recenter_surjective Psi hsurj c
+    have hsurj' := Metric.Cylinder.cylinderDeck_recenter_surjective Psi hsurj c
     have hfibres : ∀ p q : Cylinder,
         UniversalCover.proj (Psi' p) = UniversalCover.proj (Psi' q) ↔
           q = p ∨ q = (-p.1, -p.2) := by
       simpa only [fixedCylinder_antipodal] using
-        cylinderDeck_recenter_fibres Psi c hdiagonal
-    have hproduct' := cylinderLineTranslation_trans_pullback
+        Metric.Cylinder.cylinderDeck_recenter_fibres Psi c hdiagonal
+    have hproduct' := Metric.Cylinder.cylinderLineTranslation_trans_pullback
       F.S.family.metric T Psi hproduct c
     refine ⟨Psi', hproduct', hlocal', hcover', hsurj', Or.inr (Or.inr ⟨?_, hfibres⟩)⟩
     obtain ⟨d, hd⟩ := CylinderDiagonalQuotient.exists_homeomorph

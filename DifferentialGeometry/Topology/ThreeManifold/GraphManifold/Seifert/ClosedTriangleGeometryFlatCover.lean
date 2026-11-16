@@ -128,7 +128,7 @@ namespace ClosedTriangle
 
 open TwoConeFold
 
-variable {σ : EuclidShape} (D : σ.toCompactShape.FoldData)
+variable {σ : Geometry.Euclidean.EuclidShape} (D : σ.toCompactShape.FoldData)
 
 theorem ofReal_mem_wedgeSet {x a : ℝ} (hx : 0 < x) (ha : 0 < a) : (x : ℂ) ∈ wedgeSet a :=
   ⟨by exact_mod_cast hx.ne', by rw [arg_ofReal_of_nonneg hx.le, abs_zero]; exact ha⟩
@@ -136,7 +136,7 @@ theorem ofReal_mem_wedgeSet {x a : ℝ} (hx : 0 < x) (ha : 0 < a) : (x : ℂ) �
 omit D in
 theorem rotOne_smul_vertexOne (t : ℝ) :
     σ.rotOne ((t : ℂ) * σ.vertexOne) = (((1 - t) * Real.sin σ.θ₂ : ℝ) : ℂ) := by
-  rw [EuclidShape.rotOne, EuclidShape.vertexOne]
+  rw [Geometry.Euclidean.EuclidShape.rotOne, Geometry.Euclidean.EuclidShape.vertexOne]
   have e : exp (-((σ.θ₃ : ℂ) * I)) * exp ((σ.θ₃ : ℂ) * I) = 1 := by
     rw [← Complex.exp_add, neg_add_cancel, Complex.exp_zero]
   rw [ofReal_mul, ofReal_sub, ofReal_one]
@@ -145,7 +145,7 @@ theorem rotOne_smul_vertexOne (t : ℝ) :
 omit D in
 theorem rot_smul_vertexOne (t : ℝ) :
     exp (-((σ.θ₃ : ℂ) * I)) * ((t : ℂ) * σ.vertexOne) = ((t * Real.sin σ.θ₂ : ℝ) : ℂ) := by
-  rw [EuclidShape.vertexOne]
+  rw [Geometry.Euclidean.EuclidShape.vertexOne]
   have e : exp (-((σ.θ₃ : ℂ) * I)) * exp ((σ.θ₃ : ℂ) * I) = 1 := by
     rw [← Complex.exp_add, neg_add_cancel, Complex.exp_zero]
   rw [ofReal_mul]
@@ -155,7 +155,7 @@ omit D in
 theorem rotTwo_smul_vertexTwo (t : ℝ) :
     exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo ((t : ℂ) * σ.vertexTwo) =
       (((1 - t) * Real.sin σ.θ₁ : ℝ) : ℂ) := by
-  rw [EuclidShape.rotTwo, EuclidShape.vertexTwo]
+  rw [Geometry.Euclidean.EuclidShape.rotTwo, Geometry.Euclidean.EuclidShape.vertexTwo]
   have e : exp (-((σ.θ₂ : ℂ) * I)) * exp ((σ.θ₂ : ℂ) * I) = 1 := by
     rw [← Complex.exp_add, neg_add_cancel, Complex.exp_zero]
   rw [ofReal_mul, ofReal_sub, ofReal_one]
@@ -165,7 +165,7 @@ omit D in
 theorem rotTwo_segTwo (t : ℝ) :
     σ.rotTwo (σ.vertexTwo + (t : ℂ) * (σ.vertexOne - σ.vertexTwo)) =
       ((t * Real.sin σ.θ₃ : ℝ) : ℂ) := by
-  rw [EuclidShape.rotTwo, add_sub_cancel_left, ← neg_sub σ.vertexTwo σ.vertexOne,
+  rw [Geometry.Euclidean.EuclidShape.rotTwo, add_sub_cancel_left, ← neg_sub σ.vertexTwo σ.vertexOne,
     σ.vertexTwo_sub_vertexOne]
   have e : exp ((σ.θ₂ : ℂ) * I) * exp (-((σ.θ₂ : ℂ) * I)) = 1 := by
     rw [← Complex.exp_add, add_neg_cancel, Complex.exp_zero]
@@ -267,7 +267,7 @@ theorem mem_cover_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSi
     (re_f_wallZero D hz hw h0 h2).2, Or.inr ?_, Or.inr ?_⟩
   · rw [hzb, rotTwo_smul_vertexTwo]
     exact ofReal_mem_wedgeSet (by nlinarith) (by linarith [σ.θ₂_pos])
-  · rw [hzb, EuclidShape.vertexTwo, ← ofReal_mul]
+  · rw [hzb, Geometry.Euclidean.EuclidShape.vertexTwo, ← ofReal_mul]
     exact ofReal_mem_wedgeSet (by nlinarith) (by linarith [σ.θ₃_pos])
 
 theorem mem_cover_of_wallTwo {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSide 2 z = 0)

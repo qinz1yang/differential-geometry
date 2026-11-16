@@ -28,7 +28,7 @@ theorem step_thick {P : OrientedThreeStage.{u}} {g : P.Metric}
           R₀ ≤ R'' →
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ q (riemannianBallOf H.metric H.basepoint (4 * R'')) →
           (∀ k'' : ℕ, k'' ≤ k₀ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
-            metricPullbackError H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
+            Geometry.Hyperbolic.ckErr H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
           ∀ y ∈ riemannianBallOf H.metric H.basepoint (4 * R''), ∃ r : ℝ, 0 < r ∧
             curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le hT₀ hs))
               (postMetric F.observation s)) (q y) = ENNReal.ofReal r ∧
@@ -42,7 +42,7 @@ theorem step_thick {P : OrientedThreeStage.{u}} {g : P.Metric}
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f s hs) (riemannianBallOf H.metric H.basepoint (4 * R')) ∧
           Set.InjOn (f s hs) (riemannianBallOf H.metric H.basepoint (4 * R')) ∧
           ∀ k'' : ℕ, k'' ≤ k' → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R'),
-            metricPullbackError H (postMetric F.observation s) s⁻¹ (f s hs) k'' p < ε') →
+            Geometry.Hyperbolic.ckErr H (postMetric F.observation s) s⁻¹ (f s hs) k'' p < ε') →
       ∀ E : ℝ × H.Carrier → H.Carrier, (∀ μ, Function.Bijective (fun p => E (μ, p))) →
         (∀ μ p, p ∉ riemannianBallOf H.metric H.basepoint (4 * R) → E (μ, p) = p) →
         (∀ s (hs : s ∈ Icc t t₂) (μ : ℝ), ∀ y ∈ riemannianBallOf H.metric H.basepoint (a), ∃ r : ℝ, 0 < r ∧

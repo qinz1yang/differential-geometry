@@ -124,8 +124,8 @@ theorem curveShorteningLeastAreaAttainment_constLoops
       (DifferentialGeometry.Geometry.Measure.constantDiskCompetitor (B.family.metric t) q).1.map = 0 :=
     DifferentialGeometry.Geometry.Measure.diskArea_const (B.family.metric t) q
   have hA : loopFamilyLeastArea B.family.metric (fun _ => constantLoops q) t = 0 := by
-    change sInf (Width.competitorAreas (B.family.metric t) (constantLoops q)) = 0
-    exact Width.leastArea_const (B.family.metric t) q
+    change sInf (Geometry.Measure.Area.FreeLoop.competitorAreas (B.family.metric t) (constantLoops q)) = 0
+    exact Geometry.Measure.Area.FreeLoop.leastArea_const (B.family.metric t) q
   rw [hD, hA]
 
 omit hBoundary hCompact hNonempty [SigmaCompactSpace M] in

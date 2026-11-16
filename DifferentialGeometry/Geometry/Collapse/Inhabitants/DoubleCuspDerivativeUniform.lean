@@ -157,7 +157,7 @@ theorem mfderiv_circleScale (a t u : ℝ) :
   rfl
 
 theorem standardCuspCircleMetric_inner_cexp (s u u' : ℝ) :
-    standardCuspCircleMetric.inner (AnnulusStraightening.cexp s)
+    Hyperbolic.standardCuspCircleMetric.inner (AnnulusStraightening.cexp s)
       (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) AnnulusStraightening.cexp s u)
       (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) AnnulusStraightening.cexp s u') = u * u' := by
   have h1 : AddCircle.diffeomorphCircle.symm ∘ AnnulusStraightening.cexp =
@@ -173,7 +173,7 @@ theorem standardCuspCircleMetric_inner_cexp (s u u' : ℝ) :
   have h3 : AddCircle.diffeomorphCircle.symm (AnnulusStraightening.cexp s) =
       (s : AddCircle (1 : ℝ)) :=
     AddCircle.diffeomorphCircle.symm_apply_apply _
-  rw [standardCuspCircleMetric, Diffeomorph.pullbackMetricCross_inner, h2, h2, h3]
+  rw [Hyperbolic.standardCuspCircleMetric, Diffeomorph.pullbackMetricCross_inner, h2, h2, h3]
   exact AddCircle.flatMetric_inner_mfderiv_coe s u u'
 
 def doubleCuspScaleChart (a : ℝ) : ℝ × (ℝ × ℝ) → ℝ × Topology.Torus :=
@@ -210,14 +210,14 @@ theorem doubleCuspRealMetric_inner_scaleChart (a : ℝ) (ha : 0 < a) (q : ℝ ×
   erw [SmoothRiemannianMetric.prod_inner]
   change (DifferentialGeometry.euclideanMetric (E := ℝ)).inner q.1 v.1 w.1 +
       doubleCuspWarp a q.1 ^ 2 *
-        (standardCuspCircleMetric.inner (circleScale a q.2.1)
+        (Hyperbolic.standardCuspCircleMetric.inner (circleScale a q.2.1)
             (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) (circleScale a) q.2.1 v.2.1)
             (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) (circleScale a) q.2.1 w.2.1) +
-          standardCuspCircleMetric.inner (circleScale a q.2.2)
+          Hyperbolic.standardCuspCircleMetric.inner (circleScale a q.2.2)
             (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) (circleScale a) q.2.2 v.2.2)
             (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) (circleScale a) q.2.2 w.2.2)) = _
   have hcircle (s x y : ℝ) :
-      standardCuspCircleMetric.inner (circleScale a s)
+      Hyperbolic.standardCuspCircleMetric.inner (circleScale a s)
         (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) (circleScale a) s x)
         (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) (circleScale a) s y) =
       (a⁻¹ * x) * (a⁻¹ * y) := by

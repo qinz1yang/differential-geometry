@@ -72,7 +72,7 @@ private theorem halfSpace_chart_ratio
     (g : SmoothRiemannianMetric (𝓡∂ 3) M) (p : M)
     (hp : (𝓡∂ 3).IsBoundaryPoint p) (ε : ℝ) (hε : 0 < ε) (hε1 : ε < 1) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ r : ℝ, 0 < r → r < ρ →
-      ENNReal.ofReal ((1 - ε) * (euclideanThreeUnitBallVolume / 2) * r ^ 3) ≤
+      ENNReal.ofReal ((1 - ε) * (Riemannian.euclideanThreeUnitBallVolume / 2) * r ^ 3) ≤
         ballVolume g p r := by
   let A := metricChartEuclideanEquiv g p
   let cp := extChartAt (𝓡∂ 3) p p
@@ -165,8 +165,8 @@ private theorem halfSpace_chart_ratio
   change ENNReal.ofReal a * volume Q ≤ ballVolume g p r at hballlow
   have hhalf : (volume : Measure BoundaryEuStd)
       (Metric.ball 0 R ∩ {v | 0 ≤ ell v}) =
-        ENNReal.ofReal ((euclideanThreeUnitBallVolume / 2) * R ^ 3) := by
-    rw [Geometry.Measure.measure_ball_inter_nonnegative_halfspace volume ell hell,
+        ENNReal.ofReal ((Riemannian.euclideanThreeUnitBallVolume / 2) * R ^ 3) := by
+    rw [Measure.measure_ball_inter_nonnegative_halfspace volume ell hell,
       Measure.addHaar_ball volume 0 hR.le]
     simp only [finrank_euclideanSpace_fin]
     have hunit : (volume : Measure BoundaryEuStd) (Metric.ball 0 1) =
@@ -180,24 +180,24 @@ private theorem halfSpace_chart_ratio
     rw [htwo]
     rw [← ENNReal.ofReal_div_of_pos (by norm_num : (0 : ℝ) < 2)]
     congr 1
-    rw [euclideanThreeUnitBallVolume]
+    rw [Riemannian.euclideanThreeUnitBallVolume]
     ring
   have hhalfQ : (volume : Measure BoundaryEuStd)
       (Metric.ball 0 R ∩ {v | 0 ≤ ell v}) ≤ volume Q :=
     measure_mono (inter_subset_inter Metric.ball_subset_closedBall Subset.rfl)
-  have hω : 0 < euclideanThreeUnitBallVolume := by
+  have hω : 0 < Riemannian.euclideanThreeUnitBallVolume := by
     change 0 < 4 * Real.pi / 3
     positivity
   calc
-    ENNReal.ofReal ((1 - ε) * (euclideanThreeUnitBallVolume / 2) * r ^ 3) ≤
-        ENNReal.ofReal (a * ((euclideanThreeUnitBallVolume / 2) * R ^ 3)) := by
+    ENNReal.ofReal ((1 - ε) * (Riemannian.euclideanThreeUnitBallVolume / 2) * r ^ 3) ≤
+        ENNReal.ofReal (a * ((Riemannian.euclideanThreeUnitBallVolume / 2) * R ^ 3)) := by
       apply ENNReal.ofReal_le_ofReal
       have hc := mul_le_mul_of_nonneg_right hcoeff.le
         (mul_nonneg (half_pos hω).le (pow_pos hr 3).le)
       dsimp only [R]
       convert hc using 1 <;> field_simp
     _ = ENNReal.ofReal a * ENNReal.ofReal
-        ((euclideanThreeUnitBallVolume / 2) * R ^ 3) := ENNReal.ofReal_mul ha.le
+        ((Riemannian.euclideanThreeUnitBallVolume / 2) * R ^ 3) := ENNReal.ofReal_mul ha.le
     _ ≤ ENNReal.ofReal a * volume Q := by rw [← hhalf]; exact mul_le_mul_right hhalfQ _
     _ ≤ ballVolume g p r := hballlow
 
@@ -208,7 +208,7 @@ theorem exists_ballVolume_boundary_ratio
     (p : W.Carrier) (hp : p ∈ W.model.boundary W.Carrier)
     (ε : ℝ) (hε : 0 < ε) (hε1 : ε < 1) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ r : ℝ, 0 < r → r < ρ →
-      ENNReal.ofReal ((1 - ε) * (euclideanThreeUnitBallVolume / 2) * r ^ 3) ≤
+      ENNReal.ofReal ((1 - ε) * (Riemannian.euclideanThreeUnitBallVolume / 2) * r ^ 3) ≤
         ballVolume g p r := by
   cases W with
   | mk k M orientation =>

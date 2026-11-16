@@ -246,7 +246,7 @@ theorem edgeBase_frontier_facePoint (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c
   have hC : IsCompact {cc : Ĉ.edgeBaseOpens | ((Subtype.val '' {x : Ĉ.edgeSource |
         Ĉ.edgeProj x = cc ∧ Ĉ.edgeHeight x ≤ 4 * Δ}) ∩ M₂).Nonempty} := by
     rw [hC2eq]
-    exact EdgeDisk.isCompact_edgeBase (Ĉ.edgeSource : Set X) hproj Ĉ.edgeHeight
+    exact Ehresmann.isCompact_edgeBase (Ĉ.edgeSource : Set X) hproj Ĉ.edgeHeight
       (4 * Δ) M₂ hcpt
   have hcont2 : Continuous fun y : X =>
       (gafStageQ L.toLocalChartFamily L.zero 1).starProjection (Ĉ.toChain.E y) :=
@@ -410,7 +410,7 @@ theorem edgeCompactDomain
         C.edgeHeight x ≤ 4 * Δ} := fun cc =>
     (C.toStageChainWithPlanes.edgeProj_disk hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 cc).imp
       (fun φ hφ => ⟨hDiskCont hφ.1, hφ.2⟩)
-  refine EdgeDisk.edgeCompactDomain_of_faces74 (I := 𝓘(ℝ, E3)) (IB := 𝓡 1)
+  refine Ehresmann.edgeCompactDomain_of_faces (I := 𝓘(ℝ, E3)) (IB := 𝓡 1)
     C.edgeSource C.edgeProj hproj C.edgeHeight (4 * Δ)
     (C.toStageChainWithPlanes.outsideSlimPieceInterior K₃.carrier) hdisk ?_ hcpt ?_
   · exact fun cc => C.edgeDisk_face_saturated hεr hΔ2 K₃ D₃ hD hKs hKF hDreg hdD cc

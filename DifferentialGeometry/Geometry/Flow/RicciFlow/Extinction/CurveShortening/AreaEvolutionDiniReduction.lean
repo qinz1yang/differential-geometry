@@ -197,9 +197,9 @@ theorem rfs_csf_embedded_area_of_loopFamilyDiskAreaDiniVariation
           rw [ContinuousMap.comp_apply, u.2 θ]
           exact htraj h hpos hb θ⟩
     have hmem : DifferentialGeometry.Geometry.Measure.diskArea (B.family.metric (t + h)) (fun z : DifferentialGeometry.Geometry.Measure.Disk => φ h (u.1.map z))
-        ∈ Width.competitorAreas (B.family.metric (t + h)) (γ (t + h)) :=
+        ∈ Geometry.Measure.Area.FreeLoop.competitorAreas (B.family.metric (t + h)) (γ (t + h)) :=
       ⟨hv, rfl⟩
-    exact csInf_le (Width.competitorAreas_bddBelow _ _) hmem
+    exact csInf_le (Geometry.Measure.Area.FreeLoop.competitorAreas_bddBelow _ _) hmem
   have hsub : loopFamilyLeastArea B.family.metric γ (t + h) -
       loopFamilyLeastArea B.family.metric γ t ≤
       DifferentialGeometry.Geometry.Measure.diskArea (B.family.metric (t + h)) (fun z : DifferentialGeometry.Geometry.Measure.Disk => φ h (u.1.map z)) -

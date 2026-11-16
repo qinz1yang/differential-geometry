@@ -51,7 +51,7 @@ theorem exists_new_model_inst {P : OrientedThreeStage.{u}} {g : P.Metric}
             riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t) ∧
           (∀ t (ht : start ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
             ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹),
-              metricPullbackError H (postMetric F.observation t) t⁻¹ (map t ht) k p < α t) ∧
+              Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (map t ht) k p < α t) ∧
           (∀ Ω' : TopologicalSpace.Opens (ℝ × H.Carrier), Ω' ≤ Ω →
             ∀ t (_ht : start ≤ t), ∀ x ∈ sourceSlice Ω' t,
               Nonempty (PersistentModelPatch F H start α (sourceSlice Ω') map t x)) ∧
@@ -79,7 +79,7 @@ theorem exists_new_model_inst {P : OrientedThreeStage.{u}} {g : P.Metric}
           riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t) ∧
         (∀ t (ht : start ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
           ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹),
-            metricPullbackError H (postMetric F.observation t) t⁻¹ (map t ht) k p < α t) ∧
+            Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (map t ht) k p < α t) ∧
         (∀ Ω' : TopologicalSpace.Opens (ℝ × H.Carrier), Ω' ≤ Ω →
           ∀ t (_ht : start ≤ t), ∀ x ∈ sourceSlice Ω' t,
             Nonempty (PersistentModelPatch F H start α (sourceSlice Ω') map t x)) ∧

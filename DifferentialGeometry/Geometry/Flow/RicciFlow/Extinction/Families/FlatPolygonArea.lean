@@ -29,11 +29,11 @@ theorem exists_uniform_flatPolygon_area_error {K : Type*} [TopologicalSpace K] [
     ∃ N : ℕ, 2 ≤ N ∧ ∀ n : ℕ, N ≤ n → ∀ k,
       ∀ c : ContractibleRegularLoop (I := I) (Q := Q),
         (∀ z, c.1 z = flatPolygon g P n (Γ k).1 z) →
-        |regularLeastArea g c - regularLeastArea g (Γ k)| < eta := by
+        |Area.FreeLoop.regularLeastArea g c - Area.FreeLoop.regularLeastArea g (Γ k)| < eta := by
   obtain ⟨L, hL, hlen⟩ := regularFamily_uniform_bounds g Γ
   obtain ⟨radius, hradius, hshort, _, _⟩ := shortSegment_neighborhood g
   obtain ⟨N₀, hN₀, hedge⟩ := exists_uniform_short_polygon_edges g Γ hradius
-  obtain ⟨ρ, C, hρ, hC, harea⟩ := leastArea_nearby_abs_bound g
+  obtain ⟨ρ, C, hρ, hC, harea⟩ := Area.FreeLoop.leastArea_nearby_abs_bound g
   obtain ⟨N₁, hN₁⟩ := exists_nat_gt (2 * (L : ℝ) / ρ)
   obtain ⟨N₂, hN₂⟩ := exists_nat_gt (4 * C * (L : ℝ) ^ 2 / eta)
   refine ⟨max N₀ (max N₁ N₂), hN₀.trans (le_max_left _ _), ?_⟩
@@ -66,7 +66,7 @@ theorem exists_uniform_flatPolygon_area_error {K : Type*} [TopologicalSpace K] [
       (ENNReal.toReal_ofReal (by positivity))
   have hestimate := harea c.1.toContinuousLoop (Γ k).1.toContinuousLoop c.2 (Γ k).2
     (c.1.isLipschitz g) ((Γ k).1.isLipschitz g) hnear
-  change |regularLeastArea g c - regularLeastArea g (Γ k)| ≤ _ at hestimate
+  change |Area.FreeLoop.regularLeastArea g c - Area.FreeLoop.regularLeastArea g (Γ k)| ≤ _ at hestimate
   have hcoef : 0 ≤ C * loopUniformDistance g c.1.toContinuousLoop (Γ k).1.toContinuousLoop :=
     mul_nonneg hC.le hdnonneg
   apply hestimate.trans_lt

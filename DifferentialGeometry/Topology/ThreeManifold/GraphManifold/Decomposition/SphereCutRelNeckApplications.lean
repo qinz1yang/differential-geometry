@@ -78,7 +78,7 @@ theorem exists_neckCollar {W : CompactCarrier.{u}} (S : SphereSeam W) {a m₀ m�
         (z, s) ∈ N.source ∧ N (z, s) = S.collar (z, c₀ + m₀ * s)) ∧
       ∀ z s, s ≤ -a → -1 < c₁ + m₁ * s →
         (z, s) ∈ N.source ∧ N (z, s) = S.collar (z, c₁ + m₁ * s) := by
-  obtain ⟨h, -, h₀, h₁⟩ := exists_neckProfile ha hm₀ hm₁ hgap
+  obtain ⟨h, -, h₀, h₁⟩ := Analysis.exists_neckProfile ha hm₀ hm₁ hgap
   refine ⟨S.neckCollar h, S.neckCollar_target h, fun z s hs hs1 => ?_, fun z s hs hs1 => ?_⟩
   · have he := h₀ s hs
     refine ⟨?_, by rw [S.neckCollar_apply, he]⟩

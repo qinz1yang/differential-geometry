@@ -78,13 +78,13 @@ theorem dihedralEndRawMetric_complete (ε : ℝ) (hε : 0 < ε) :
 
 open private localPullMetric_eq_pullbackMetricCross localPullMetric_symm_pullbackMetricCross from DifferentialGeometry.Geometry.Metric.DistancePullback
 abbrev dihedralEndCarrier :=
-  CarrierRechart (Homeomorph.refl CylinderDiagonalQuotient) (productModelEquiv 2)
+  Metric.CarrierRechart (Homeomorph.refl CylinderDiagonalQuotient) (productModelEquiv 2)
 local instance dihedralEndSigma : SigmaCompactSpace dihedralEndCarrier :=
-  (CarrierRechart.homeomorphPoint (Homeomorph.refl CylinderDiagonalQuotient)
+  (Metric.CarrierRechart.homeomorphPoint (Homeomorph.refl CylinderDiagonalQuotient)
     (productModelEquiv 2)).isClosedEmbedding.sigmaCompactSpace
 def dihedralEndRechart : CylinderDiagonalQuotient ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), 𝓡 3⟯
     dihedralEndCarrier :=
-  CarrierRechart.diffeomorph (Homeomorph.refl CylinderDiagonalQuotient) (productModelEquiv 2)
+  Metric.CarrierRechart.diffeomorph (Homeomorph.refl CylinderDiagonalQuotient) (productModelEquiv 2)
 def dihedralEndMetric (ε : ℝ) (hε : 0 < ε) : SmoothRiemannianMetric (𝓡 3) dihedralEndCarrier :=
   Diffeomorph.pullbackMetricCross (dihedralEndRawMetric ε hε) dihedralEndRechart.symm
 def dihedralEndProjection : sphereCylinderRechart → dihedralEndCarrier :=

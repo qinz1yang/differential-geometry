@@ -26,13 +26,13 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem exists_partialClosedThresholdValidityRows_volume (K : ℕ) (hK : 10 ≤ K)
     (A : ℝ → ℝ) (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m))
+    (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
       PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
       T.Nb = maxNb ∧ T.cw = maxCw ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T,
-        ∃ δ εr Λz : ℝ, ∀ m, R.later.tail ≤ m → ∃ M : ClosedModel (Wseq m) (gseq m),
+        ∃ δ εr Λz : ℝ, ∀ m, R.later.tail ≤ m → ∃ M : Boundary.ClosedModel (Wseq m) (gseq m),
           ∃ F : ClosedFamilyInstanceAtRegister K R M δ εr Λz, ∀ p : M.X,
             0 < closedStaticVStar T R.later.scale ∧
               closedStaticVStar T R.later.scale ≤ (ballVolume M.gX p (F.ρ p)).toReal / F.ρ p ^ 3 := by

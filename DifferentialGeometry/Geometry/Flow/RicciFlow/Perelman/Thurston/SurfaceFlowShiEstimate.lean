@@ -57,7 +57,7 @@ theorem surfaceFlow_normalized_curvatureDerivative_bound (hdim : Module.finrank 
     have hu : s + (t - τ) ∈ Ico 0 Tm := ⟨by linarith [hs.1], by linarith [hs.2]⟩
     have hpos := surfaceFlow_scalar_pos S hS hscal hu y
     have hRm : nablaKRm04NormSqIntrinsic S 0 (s + (t - τ)) y = S.scalar (s + (t - τ)) y ^ 2 := by
-      have h := normSq0S_metricRm04At_eq_sq_of_finrank_two hdim (S.family.metric (s + (t - τ))) y
+      have h := Curvature.metricRm_normSq_eq_scalar_sq_of_finrank_two hdim (S.family.metric (s + (t - τ))) y
       simp only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero, Nat.add_zero]
       exact h
     rw [hRm]

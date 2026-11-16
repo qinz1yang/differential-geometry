@@ -149,14 +149,14 @@ theorem edge_coord_height_surj (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw) 
     · exact Ĉ.contMDiff_edgeHeightGlobal.contMDiffAt
   refine ⟨k, fun r s => ?_⟩
   obtain ⟨v, hv0⟩ := hsurj (WithLp.toLp 2 ![r, s])
-  have hv' : mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates
+  have hv' : mvfderiv 𝓘(ℝ, E3) (Comparison.Toponogov.edgeReferenceCoordinates
       ![Ĉ.edgeCoordG k, Ĉ.edgeHeightGlobal]) x.1 v = WithLp.toLp 2 ![r, s] := hv0
   refine ⟨v, ?_, ?_⟩
-  · have h0 := edgeReferenceCoordinates_derivative (I := 𝓘(ℝ, E3))
+  · have h0 := Comparison.Toponogov.edgeReferenceCoordinates_derivative (I := 𝓘(ℝ, E3))
       (f := ![Ĉ.edgeCoordG k, Ĉ.edgeHeightGlobal]) hfc v 0
     rw [hv'] at h0
     simpa using h0.symm
-  · have h0 := edgeReferenceCoordinates_derivative (I := 𝓘(ℝ, E3))
+  · have h0 := Comparison.Toponogov.edgeReferenceCoordinates_derivative (I := 𝓘(ℝ, E3))
       (f := ![Ĉ.edgeCoordG k, Ĉ.edgeHeightGlobal]) hfc v 1
     rw [hv'] at h0
     simpa using h0.symm

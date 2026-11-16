@@ -85,7 +85,7 @@ theorem mvfderiv_discCoreRadius_eq_one_of_ray
   have hdiff : MDifferentiableAt IN 𝓘(ℝ, ℝ) (fun y : N => ‖(e.symm y).2‖) x :=
     (((contMDiffOn_discCoreRadius_off_zero e).mono hsub).contMDiffAt
       (hopen.mem_nhds hxpos)).mdifferentiableAt (by norm_num)
-  refine mvfderiv_eq_one_of_translating hdiff (Flow.map_zero_apply ϕ x) (hW x) ?_
+  refine Topology.Manifold.mvfderiv_eq_one_of_translating hdiff (Flow.map_zero_apply ϕ x) (hW x) ?_
   have hev : ∀ᶠ t in 𝓝 (0 : ℝ), ℓ - ‖(e.symm x).2‖ < t := eventually_gt_nhds (by linarith)
   filter_upwards [hev] with t ht
   exact discCoreRadius_flow_eq_add e hℓ hray hx (by linarith)

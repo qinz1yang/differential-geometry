@@ -57,7 +57,7 @@ theorem soul_openDisk_bundle_onto_manifold
   obtain ⟨S, hconv, hB, hSne, hScomp, -, -, -, -, Θ, hΘ⟩ :=
     exists_soul_normal_diffeomorph (I := I) g hEnorm hsec p
   refine ⟨S, hconv, hB, hSne, hScomp, ?_⟩
-  obtain ⟨Ψ, hs, ht, hΨ⟩ := exists_soul_normal_openDisk_partialDiffeomorph (I := I) g hEnorm hconv hB
+  obtain ⟨Ψ, hs, ht, hΨ⟩ := Comparison.Soul.exists_soul_normal_openDisk_partialDiffeomorph (I := I) g hEnorm hconv hB
   refine ⟨Ψ, Θ, hs, ht, fun q => ?_⟩
   rw [hΨ]
   simp only [smul_zero]

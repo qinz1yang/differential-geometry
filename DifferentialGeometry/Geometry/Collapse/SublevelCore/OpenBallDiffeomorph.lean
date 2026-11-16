@@ -155,9 +155,9 @@ theorem exists_openBand_levelChart [T2Space M] [SigmaCompactSpace M] {m : ℕ}
         (∀ y ∈ bc.source, ((bc y).1 : M) = Φ (1 - η y) y ∧ (bc y).2 = η y) ∧
         ∀ z, bc.symm z = Φ (z.2 - 1) z.1 := by
   obtain ⟨f, hf, ⟨O, hOo, hKO, -, hEq⟩, hlo, hhi⟩ :=
-    exists_contMDiff_eqOn_band hη hW hηW hab hK hKW
+    Topology.Manifold.exists_contMDiff_eqOn_band hη hW hηW hab hK hKW
   have hband : ∀ x, f x ∈ Icc a b ↔ η x ∈ Icc a b := fun x =>
-    band_mem_Icc_iff hEq hKO hlo hhi
+    Topology.Manifold.band_mem_Icc_iff hEq hKO hlo hhi
   have hfη : ∀ x, η x ∈ Icc a b → f x = η x := fun x hx => hEq (hKO hx)
   have hreg : ∀ x, f x ∈ Icc a b → ¬ IsCriticalPointAt I f x := by
     intro x hx hcrit
@@ -168,7 +168,7 @@ theorem exists_openBand_levelChart [T2Space M] [SigmaCompactSpace M] {m : ℕ}
     rw [hloc.symm.mfderiv_eq, hcrit]
     exact ContinuousLinearMap.comp_zero _
   have hL : {x | f x = 1} = {x | η x = 1} :=
-    Set.ext fun x => band_eq_iff hEq hKO hlo hhi ⟨ha1, h1b⟩
+    Set.ext fun x => Topology.Manifold.band_eq_iff hEq hKO hlo hhi ⟨ha1, h1b⟩
   obtain ⟨x₀, hx₀⟩ := hne
   exact openBandChart_aux hdim hf (fun x hx => hreg x (by rw [hx]; exact ⟨ha1, h1b⟩)) hη hW hηW
     ha1 h1b hKW hfη hΦc hΦadd hΦ0 hval hL (fun _ hx => hx) x₀ hx₀

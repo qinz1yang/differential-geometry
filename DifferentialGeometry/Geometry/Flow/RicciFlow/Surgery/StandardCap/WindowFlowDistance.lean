@@ -76,7 +76,7 @@ theorem exists_uniform_window_flow_edist_bound_of_initial_metric_upper (K : ℝ)
   intro D J θ hθτ hcarrier hregular L hL hinit hcurv t ht x y
   have hid : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (@id (standardCapWindow D)) :=
     (Diffeomorph.refl ThreeModel (standardCapWindow D) ∞).isLocalDiffeomorph
-  apply window_edist_map_le_of_metric_upper_on_source (L.base.metric t) (L := 2) (by norm_num)
+  apply StandardCap.window_edist_map_le_of_metric_upper_on_source (L.base.metric t) (L := 2) (by norm_num)
     id hid injective_id ?_ x y
   intro z v
   rw [mfderiv_id]
@@ -117,7 +117,7 @@ theorem exists_uniform_window_flow_edist_bound_of_local_curvature (K : ℝ) :
     J θ hθτ hcarrier hregular L hL hzero hcurv t ht x y hx hy
   have hid : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (@id (standardCapWindow D)) :=
     (Diffeomorph.refl ThreeModel (standardCapWindow D) ∞).isLocalDiffeomorph
-  apply window_edist_map_le_of_metric_upper (L.base.metric t) (L := 2) (by norm_num)
+  apply StandardCap.window_edist_map_le_of_metric_upper (L.base.metric t) (L := 2) (by norm_num)
     id hid injective_id ?_ x y hx hy
   intro z hz v
   rw [mfderiv_id]
@@ -177,7 +177,7 @@ theorem exists_uniform_window_flow_edist_bound_on_bounded_horizon
   refine ⟨L, hL, ?_⟩
   intro D J θ hθ hcarrier hregular S hS hinit hcurv t ht x y
   have hid := (Diffeomorph.refl ThreeModel (standardCapWindow D) ∞).isLocalDiffeomorph
-  apply window_edist_map_le_of_metric_upper_on_source (S.base.metric t) hL id hid injective_id _ x y
+  apply StandardCap.window_edist_map_le_of_metric_upper_on_source (S.base.metric t) hL id hid injective_id _ x y
   intro z v
   rw [mfderiv_id]
   exact hupper D J θ hθ hcarrier hregular S hS hinit hcurv t ht z v

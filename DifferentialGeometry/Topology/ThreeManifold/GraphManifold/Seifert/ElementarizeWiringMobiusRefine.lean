@@ -283,7 +283,7 @@ theorem exists_gseam (a : P.pieces.MobiusPieceIndex × Fin S.seamCount) :
   have hne : (signedCollarSource : Set (Torus × ℝ)).Nonempty :=
     ⟨((1 : Torus), 0), by norm_num, by norm_num⟩
   obtain ⟨G, hGs, hGt, hGf⟩ :=
-    hloc.exists_partialDiffeomorph_of_injOn DifferentialGeometry.Topology.ThreeManifold.GraphManifold.isOpen_signedCollarSource hne hinj
+    hloc.exists_partialDiffeomorph_of_injOn ThreeManifold.isOpen_signedCollarSource hne hinj
   refine ⟨G, hGs, fun y => congrFun hGf y, ?_⟩
   intro y hy
   rw [hGt] at hy

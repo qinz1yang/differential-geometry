@@ -121,7 +121,7 @@ def HasCompatibleSecondOrderSolution
       R ≤ ρ ∧
       Continuous (deTurckRemainderOnLowerState (I := I) (M := M) g g hR
         (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1)) hreal) ∧
-      Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g g
+      Continuous (Analysis.Spectral.deTurckRemainderOnSmoothCore (I := I) (M := M) g g
         (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1)) hreal) ∧
       Continuous (lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ.le hδ0 hδ_le hreal') ∧
       (∀ S : SmoothCcTensor g 0 2,
@@ -170,7 +170,7 @@ theorem hasCompatibleSecondOrderSolution_of_bounds
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ)
     (hNcont : Continuous (deTurckRemainderOnLowerState (I := I) (M := M) g g hR hδ hreal))
-    (hcoreN : Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g g hδ hreal))
+    (hcoreN : Continuous (Analysis.Spectral.deTurckRemainderOnSmoothCore (I := I) (M := M) g g hδ hreal))
     (hA2cont : Continuous
       (lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ.le hδ0 hδ_le hreal'))
     (hA2core : ∀ S : SmoothCcTensor g 0 2,

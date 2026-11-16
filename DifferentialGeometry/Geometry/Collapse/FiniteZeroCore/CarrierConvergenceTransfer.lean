@@ -172,7 +172,7 @@ theorem mapCPConvergenceOn_chartCoeff_of_diffeomorph [FiniteDimensional ℝ E]
     exact ⟨U (Φ (cy.symm u), r), ⟨(Φ (cy.symm u), r), rfl⟩, hLt hu,
       mem_extChartAt_source _, mem_ball.mpr hr⟩
 
-theorem CarrierRechart.mapCPConvergenceOn_chartCoeff [FiniteDimensional ℝ E]
+theorem _root_.DifferentialGeometry.Geometry.Metric.CarrierRechart.mapCPConvergenceOn_chartCoeff [FiniteDimensional ℝ E]
     {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [NormedAddCommGroup F]
     [NormedSpace ℝ F] {X : Type*} [TopologicalSpace X] [ChartedSpace (ModelProd EB F) X]
     [IsManifold (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) ∞ X]
@@ -191,13 +191,13 @@ theorem CarrierRechart.mapCPConvergenceOn_chartCoeff [FiniteDimensional ℝ E]
         (fun i => pullbackMetricCoefficients (g i)
           ((j i : N → Y i) ∘ (extChartAt 𝓘(ℝ, E) x).symm))
         (chartCoeff G x))
-    (y : CarrierRechart e.toHomeomorph Λ) {L : Set E} (hL : IsCompact L)
+    (y : Metric.CarrierRechart e.toHomeomorph Λ) {L : Set E} (hL : IsCompact L)
     (hLt : L ⊆ (extChartAt 𝓘(ℝ, E) y).target) :
     MapCPConvergenceOn L m
       (fun i => pullbackMetricCoefficients (g i)
-        ((j i : N → Y i) ∘ CarrierRechart.identity Λ e ∘ (extChartAt 𝓘(ℝ, E) y).symm))
-      (chartCoeff (CarrierRechart.metric Λ e G hmn hms) y) :=
-  mapCPConvergenceOn_chartCoeff_of_diffeomorph hms hmn (CarrierRechart.identity Λ e) G
-    (CarrierRechart.metric Λ e G hmn hms) (fun _ _ _ => rfl) g hmk j hexh hconv y hL hLt
+        ((j i : N → Y i) ∘ Metric.CarrierRechart.identity Λ e ∘ (extChartAt 𝓘(ℝ, E) y).symm))
+      (chartCoeff (Metric.CarrierRechart.metric Λ e G hmn hms) y) :=
+  mapCPConvergenceOn_chartCoeff_of_diffeomorph hms hmn (Metric.CarrierRechart.identity Λ e) G
+    (Metric.CarrierRechart.metric Λ e G hmn hms) (fun _ _ _ => rfl) g hmk j hexh hconv y hL hLt
 
 end DifferentialGeometry.Geometry.Collapse

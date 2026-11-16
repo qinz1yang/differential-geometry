@@ -79,20 +79,20 @@ theorem exists_carrierRechart_riemannian [CompleteSpace N] [ProperSpace N] {r : 
         ∀ z, κ (D' z) = e z := by
   have hmn := carrierRechart_order_le r
   have hms := carrierRechart_order_add_one_le (le_trans (by norm_num) hr : (4 : ℕ∞) ≤ r)
-  set G' := CarrierRechart.metric Λ e G hmn hms with hG'
+  set G' := Metric.CarrierRechart.metric Λ e G hmn hms with hG'
   let rb : RiemannianBundle
-      (fun y : CarrierRechart e.toHomeomorph Λ => TangentSpace 𝓘(ℝ, E) y) := ⟨G'.toRiemannianMetric⟩
-  have hRM : IsRiemannianManifold 𝓘(ℝ, E) (CarrierRechart e.toHomeomorph Λ) :=
-    CarrierRechart.isRiemannianManifold Λ e G hmn hms hGnorm
-  have hκ : (CarrierRechart.isometryEquiv e.toHomeomorph Λ : CarrierRechart e.toHomeomorph Λ → N) =
-      CarrierRechart.identity Λ e := rfl
+      (fun y : Metric.CarrierRechart e.toHomeomorph Λ => TangentSpace 𝓘(ℝ, E) y) := ⟨G'.toRiemannianMetric⟩
+  have hRM : IsRiemannianManifold 𝓘(ℝ, E) (Metric.CarrierRechart e.toHomeomorph Λ) :=
+    Metric.CarrierRechart.isRiemannianManifold Λ e G hmn hms hGnorm
+  have hκ : (Metric.CarrierRechart.isometryEquiv e.toHomeomorph Λ : Metric.CarrierRechart e.toHomeomorph Λ → N) =
+      Metric.CarrierRechart.identity Λ e := rfl
   have h1 : (1 : ℕ∞ω) ≤ ((r - 2 : ℕ∞) : ℕ∞ω) := le_trans le_add_self hms
-  refine ⟨CarrierRechart e.toHomeomorph Λ, inferInstance, inferInstance, inferInstance, rb, hRM,
-    r - 4, carrierRechart_two_le_order hr, G', CarrierRechart.isometryEquiv e.toHomeomorph Λ,
-    CarrierRechart.diffeomorph e.toHomeomorph Λ, inferInstance, inferInstance,
-    CarrierRechart.enorm_eq Λ e G hmn hms, ?_, fun y v w => ?_, fun z => ?_⟩
+  refine ⟨Metric.CarrierRechart e.toHomeomorph Λ, inferInstance, inferInstance, inferInstance, rb, hRM,
+    r - 4, carrierRechart_two_le_order hr, G', Metric.CarrierRechart.isometryEquiv e.toHomeomorph Λ,
+    Metric.CarrierRechart.diffeomorph e.toHomeomorph Λ, inferInstance, inferInstance,
+    Metric.CarrierRechart.enorm_eq Λ e G hmn hms, ?_, fun y v w => ?_, fun z => ?_⟩
   · rw [hκ]
-    exact (CarrierRechart.identity Λ e).contMDiff.of_le h1
+    exact (Metric.CarrierRechart.identity Λ e).contMDiff.of_le h1
   · rw [hκ]
     rfl
   · rfl
@@ -119,12 +119,12 @@ def carrierRechartExampleDiffeomorph :
     exact h1.prodMk h2
 
 abbrev carrierRechartExample : Type :=
-  CarrierRechart carrierRechartExampleDiffeomorph.toHomeomorph (productModelEquiv 2)
+  Metric.CarrierRechart carrierRechartExampleDiffeomorph.toHomeomorph (productModelEquiv 2)
 
 def carrierRechartExampleMetric :
     ContMDiffRiemannianMetric 𝓘(ℝ, E3) 3 E3
       (TangentSpace 𝓘(ℝ, E3) : carrierRechartExample → Type _) :=
-  CarrierRechart.metric (productModelEquiv 2) carrierRechartExampleDiffeomorph
+  Metric.CarrierRechart.metric (productModelEquiv 2) carrierRechartExampleDiffeomorph
     (riemannianMetricVectorSpace E3) le_top (by norm_num)
 
 theorem carrierRechartExample_isRiemannianManifold :
@@ -133,10 +133,10 @@ theorem carrierRechartExample_isRiemannianManifold :
       (letI : RiemannianBundle (fun y : carrierRechartExample => TangentSpace 𝓘(ℝ, E3) y) :=
         ⟨carrierRechartExampleMetric.toRiemannianMetric⟩
        IsRiemannianManifold 𝓘(ℝ, E3) carrierRechartExample) ∧
-      CarrierRechart.identity (productModelEquiv 2) carrierRechartExampleDiffeomorph
+      Metric.CarrierRechart.identity (productModelEquiv 2) carrierRechartExampleDiffeomorph
         (⟨0⟩ : carrierRechartExample) = 0 :=
   ⟨inferInstance, inferInstance, inferInstance,
-    CarrierRechart.isRiemannianManifold (productModelEquiv 2) carrierRechartExampleDiffeomorph
+    Metric.CarrierRechart.isRiemannianManifold (productModelEquiv 2) carrierRechartExampleDiffeomorph
       (riemannianMetricVectorSpace E3) _ _
       (fun x w => DifferentialGeometry.Topology.Manifold.enorm_tangent_eq_sqrt_inner
         (riemannianMetricVectorSpace E3) x w), rfl⟩

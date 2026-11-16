@@ -325,12 +325,12 @@ theorem shellMap_injOn (t : Bool) : InjOn (σ.shellMap h SD hlin t) shellSet := 
     have := congrArg (fun p : S2 × ℝ => |p.2|) e3
     simp only [abs_shellDir_snd] at this
     linarith
-  have hd : Manifold.sphereDirection poleS2 x = Manifold.sphereDirection poleS2 y :=
+  have hd : Manifold.sphereDirection SphericalCapping.poleS2 x = Manifold.sphereDirection SphericalCapping.poleS2 y :=
     congrArg Prod.fst e3
   have hx0 : x ≠ 0 := fun h0 => by have := hx.1; rw [h0, norm_zero] at this; linarith
   have hy0 : y ≠ 0 := fun h0 => by have := hy.1; rw [h0, norm_zero] at this; linarith
-  rw [← Manifold.norm_smul_sphereDirection poleS2 hx0, ← Manifold.norm_smul_sphereDirection
-    poleS2 hy0, hn, hd]
+  rw [← Manifold.norm_smul_sphereDirection SphericalCapping.poleS2 hx0, ← Manifold.norm_smul_sphereDirection
+    SphericalCapping.poleS2 hy0, hn, hd]
 
 theorem exists_shellPD (t : Bool) :
     ∃ F : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) E3 E3 ∞,

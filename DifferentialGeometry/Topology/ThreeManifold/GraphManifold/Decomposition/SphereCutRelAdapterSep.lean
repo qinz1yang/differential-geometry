@@ -56,7 +56,7 @@ theorem componentShellChart_target_subset_interior (t : Fin 2) :
     exact hy
   have hval : y.val ∈ X.Q.model.interior X.Q.Carrier :=
     X.shellChart_target_subset t hy'.1
-  exact (mem_interior_val_iff (I := X.Q.model) (x := y)).mp hval
+  exact (Manifold.mem_interior_val_iff (I := X.Q.model) (x := y)).mp hval
 
 theorem exists_sidePlacement (t : Fin 2)
     (R : RawGraphPresentation
@@ -118,26 +118,26 @@ theorem exists_sidePlacement (t : Fin 2)
   have hKo : IsCompact Ko := hK'
   have hKIo : Ko ⊆ X.Q.model.interior (DQ.piece i) := hK'I
   have hfixo : ∀ x, x ∉ Ko → Ψo x = x := hfix'
-  obtain ⟨Ψ, hΨU, hΨfix⟩ := exists_extend_of_isCompact (I := X.Q.model) (DQ.piece i) Ψo Ko hKo
+  obtain ⟨Ψ, hΨU, hΨfix⟩ := Manifold.Diffeomorph.exists_extend_of_isCompact (I := X.Q.model) (DQ.piece i) Ψo Ko hKo
     hfixo
-  refine ⟨Ψ, Subtype.val '' Ko, pushOpens (DQ.piece i) hne φo, L, Subtype.val ∘ ηo,
+  refine ⟨Ψ, Subtype.val '' Ko, Manifold.pushOpens (DQ.piece i) hne φo, L, Subtype.val ∘ ηo,
     R'.external.collar (Fin.cast he.symm (Fin.last (R.externalCount))), Θ, ε, r,
-    hKo.image continuous_subtype_val, ?_, ?_, hΨfix, ?_, ?_, pushOpens_target_subset _ _ _,
-    hLk, hLc, ⟨R'⟩, isSmoothEmbedding_val_comp _ ηo hηo,
-    fun x => bijective_mfderiv_val_comp _ ηo x (hbijo x), ?_, R'.external.source_eq _, ?_, ?_,
+    hKo.image continuous_subtype_val, ?_, ?_, hΨfix, ?_, ?_, Manifold.pushOpens_target_subset _ _ _,
+    hLk, hLc, ⟨R'⟩, Manifold.isSmoothEmbedding_val_comp _ ηo hηo,
+    fun x => Manifold.bijective_mfderiv_val_comp _ ηo x (hbijo x), ?_, R'.external.source_eq _, ?_, ?_,
     hr, hΘ, ?_⟩
   · rintro _ ⟨x, hx, rfl⟩
-    exact (mem_interior_val_iff (I := X.Q.model) (x := x)).mpr (hKIo hx)
+    exact (Manifold.mem_interior_val_iff (I := X.Q.model) (x := x)).mpr (hKIo hx)
   · rintro _ ⟨x, -, rfl⟩
     exact x.property
-  · rw [pushOpens_source]
+  · rw [Manifold.pushOpens_source]
     exact h3o
-  · exact pushOpens_target_subset_interior _ _ _ hIo
-  · rw [range_val_comp _ ηo _ hrangeo, pushOpens_image]
+  · exact Manifold.pushOpens_target_subset_interior _ _ _ hIo
+  · rw [Manifold.range_val_comp _ ηo _ hrangeo, Manifold.pushOpens_image]
   · intro p hp
     change (η' _).val = (φ' _).val
     rw [hnew' p hp]
-  · rw [image_val_comp_boundary _ ηo hbo, ← range_comp]
+  · rw [Manifold.image_val_comp_boundary _ ηo hbo, ← range_comp]
     rfl
   · intro x hx
     have hxs : x ∈ X.shellCore t := X.closedBall_subset_shellCore t hx

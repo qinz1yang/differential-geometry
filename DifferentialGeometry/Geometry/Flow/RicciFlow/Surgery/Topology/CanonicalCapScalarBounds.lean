@@ -365,14 +365,14 @@ private theorem exists_eventually_scalar_derivative_bounds_on_captured_cap_ball
     rw [hmetric i (age i) ⟨hage, le_rfl⟩, hclock,
       hlast i (time i) ⟨(A i).lt.le, le_rfl⟩, (hambient i).choose_spec.2]
     exact localPullMetric_inner _ _ _ _ _ _
-  have hquad := StandardCap.eventually_window_scaled_metric_bounds_of_metric_cp_convergence hR₂D
+  have hquad := Geometry.Neck.StandardCap.eventually_window_scaled_metric_bounds_of_metric_cp_convergence hR₂D
     (fun i => (S i).base.metric (age i))
     (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) hconv
     (fun i => (A i).flow.base.metric (time i)) q hq Phi (fun i y _ v => hmet i y v v)
-  have hscalar := StandardCap.eventually_half_lt_metricScalarAt_of_metric_cp_convergence
+  have hscalar := Geometry.Neck.StandardCap.eventually_half_lt_metricScalarAt_of_metric_cp_convergence
     hR₂D hN (fun i => (S i).base.metric (age i)) hconv
   filter_upwards [hb, hquad, hscalar] with i hi hqi hsi
-  have hc := StandardCap.window_exists_preimage_and_ball_subset_image_of_scaled_metric_bounds
+  have hc := Geometry.Neck.StandardCap.window_exists_preimage_and_ball_subset_image_of_scaled_metric_bounds
     ((A i).flow.base.metric (time i)) hR₁ hR₁₂ hR₂D (by norm_num : (0 : ℝ) < 2)
     (by norm_num : (0 : ℝ) < 2) (hq i) (hQ i) hC (hscale i) hd hr
     (Phi i) (hPhi i) (hinj i) (fun y hy v => (hqi y hy v).1)
@@ -802,14 +802,14 @@ private theorem exists_uniform_scalar_derivative_bounds_on_captured_cap_ball :
     rw [hmetric i (age i) ⟨hage, le_rfl⟩, hclock,
       hlast i (time i) ⟨(A i).lt.le, le_rfl⟩, (hambient i).choose_spec.2]
     exact localPullMetric_inner _ _ _ _ _ _
-  have hquad := StandardCap.eventually_window_scaled_metric_bounds_of_metric_cp_convergence hR₂D
+  have hquad := Geometry.Neck.StandardCap.eventually_window_scaled_metric_bounds_of_metric_cp_convergence hR₂D
     (fun i => (S i).base.metric (age i))
     (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) hconv
     (fun i => (A i).flow.base.metric (time i)) q hq Phi (fun i y _ v => hmet i y v v)
-  have hscalar := StandardCap.eventually_half_lt_metricScalarAt_of_metric_cp_convergence
+  have hscalar := Geometry.Neck.StandardCap.eventually_half_lt_metricScalarAt_of_metric_cp_convergence
     hR₂D (by omega : 2 ≤ N) (fun i => (S i).base.metric (age i)) hconv
   filter_upwards [hb, hquad, hscalar] with i hi hqi hsi
-  have hc := StandardCap.window_exists_preimage_and_ball_subset_image_of_scaled_metric_bounds
+  have hc := Geometry.Neck.StandardCap.window_exists_preimage_and_ball_subset_image_of_scaled_metric_bounds
     ((A i).flow.base.metric (time i)) hR₁ hR₁₂ hR₂D (by norm_num : (0 : ℝ) < 2)
     (by norm_num : (0 : ℝ) < 2) (hq i) (hQ i) hC (hscale i) hd hr
     (Phi i) (hPhi i) (hinj i) (fun y hy v => (hqi y hy v).1)

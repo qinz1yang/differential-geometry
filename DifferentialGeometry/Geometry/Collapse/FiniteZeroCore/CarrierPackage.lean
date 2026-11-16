@@ -102,28 +102,28 @@ theorem exists_carrierRechart_with_unitRadialField
     ⟨by rw [finrank_euclideanSpace_fin]; norm_num⟩
   have hmn := carrierRechart_order_le r
   have hms := carrierRechart_order_add_one_le (le_trans (by norm_num) hr : (4 : ℕ∞) ≤ r)
-  let G' := CarrierRechart.metric Λ e G hmn hms
+  let G' := Metric.CarrierRechart.metric Λ e G hmn hms
   let rb : RiemannianBundle
-      (fun y : CarrierRechart e.toHomeomorph Λ => TangentSpace I3 y) := ⟨G'.toRiemannianMetric⟩
-  have hRM : IsRiemannianManifold I3 (CarrierRechart e.toHomeomorph Λ) :=
-    CarrierRechart.isRiemannianManifold Λ e G hmn hms hGnorm
+      (fun y : Metric.CarrierRechart e.toHomeomorph Λ => TangentSpace I3 y) := ⟨G'.toRiemannianMetric⟩
+  have hRM : IsRiemannianManifold I3 (Metric.CarrierRechart e.toHomeomorph Λ) :=
+    Metric.CarrierRechart.isRiemannianManifold Λ e G hmn hms hGnorm
   have h1 : (1 : ℕ∞ω) ≤ ((r - 2 : ℕ∞) : ℕ∞ω) := le_trans le_add_self hms
-  have hκ1 : ContMDiff I3 I3 1 (CarrierRechart.identity Λ e) :=
-    (CarrierRechart.identity Λ e).contMDiff.of_le h1
+  have hκ1 : ContMDiff I3 I3 1 (Metric.CarrierRechart.identity Λ e) :=
+    (Metric.CarrierRechart.identity Λ e).contMDiff.of_le h1
   obtain ⟨jt, hjtpt, hjtexh, hjtconv, hjtdist, hjtcov⟩ :=
-    CarrierRechart.exists_smooth_comparison_maps Λ e G hmn hms le_add_self g hmetric
+    Metric.CarrierRechart.exists_smooth_comparison_maps Λ e G hmn hms le_add_self g hmetric
       (WithTop.coe_le_coe.mpr le_top) jN q hexh hconv hdist
-  let Ψ := CarrierRechart.ofTransported e.toHomeomorph Λ
+  let Ψ := Metric.CarrierRechart.ofTransported e.toHomeomorph Λ
   have hinf : (∞ : ℕ∞ω) ≠ 0 := by simp
-  refine ⟨CarrierRechart e.toHomeomorph Λ, inferInstance, inferInstance, inferInstance, rb, hRM,
-    r - 4, carrierRechart_two_le_order hr, G', CarrierRechart.isometryEquiv e.toHomeomorph Λ,
-    CarrierRechart.diffeomorph e.toHomeomorph Λ, pushField Ψ W, jt, inferInstance,
-    CarrierRechart.enorm_eq Λ e G hmn hms, hκ1, fun y v w => rfl, fun z => rfl,
-    contMDiff_pushField Ψ hW, fun y => ?_, fun y hy => ?_, hjtpt, hjtexh, hjtconv, hjtdist,
+  refine ⟨Metric.CarrierRechart e.toHomeomorph Λ, inferInstance, inferInstance, inferInstance, rb, hRM,
+    r - 4, carrierRechart_two_le_order hr, G', Metric.CarrierRechart.isometryEquiv e.toHomeomorph Λ,
+    Metric.CarrierRechart.diffeomorph e.toHomeomorph Λ, Metric.pushField Ψ W, jt, inferInstance,
+    Metric.CarrierRechart.enorm_eq Λ e G hmn hms, hκ1, fun y v w => rfl, fun z => rfl,
+    Metric.contMDiff_pushField Ψ hW, fun y => ?_, fun y hy => ?_, hjtpt, hjtexh, hjtconv, hjtdist,
     hjtcov⟩
-  · have hd : MDifferentiableAt I3 I3 (CarrierRechart.identity Λ e) (Ψ ⟨y.point⟩) :=
+  · have hd : MDifferentiableAt I3 I3 (Metric.CarrierRechart.identity Λ e) (Ψ ⟨y.point⟩) :=
       (hκ1 _).mdifferentiableAt one_ne_zero
-    exact mfderiv_pushField hinf Ψ W (CarrierRechart.identity Λ e) ⟨y.point⟩ hd
+    exact Metric.mfderiv_pushField hinf Ψ W (Metric.CarrierRechart.identity Λ e) ⟨y.point⟩ hd
   · let uT : TransportedCarrier e.toHomeomorph → ℝ := fun y' =>
       ‖((TransportedCarrier.diffeomorph (IX := 𝓘(ℝ, EB).prod 𝓘(ℝ, F))
         e.toHomeomorph).symm y').2‖
@@ -134,8 +134,8 @@ theorem exists_carrierRechart_with_unitRadialField
       rw [mvfderiv, ContinuousLinearMap.comp_apply, h0, zero_apply, map_zero] at h1'
       exact zero_ne_one h1'
     have hu : MDifferentiableAt I3 𝓘(ℝ, ℝ)
-        (fun y' : CarrierRechart e.toHomeomorph Λ =>
-          ‖((CarrierRechart.diffeomorph e.toHomeomorph Λ).symm y').2‖) (Ψ ⟨y.point⟩) := by
+        (fun y' : Metric.CarrierRechart e.toHomeomorph Λ =>
+          ‖((Metric.CarrierRechart.diffeomorph e.toHomeomorph Λ).symm y').2‖) (Ψ ⟨y.point⟩) := by
       have hs : MDifferentiableAt I3 (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) Ψ.symm (Ψ ⟨y.point⟩) :=
         Ψ.symm.mdifferentiable hinf _
       have hdiff' : MDifferentiableAt (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) 𝓘(ℝ, ℝ) uT
@@ -143,7 +143,7 @@ theorem exists_carrierRechart_with_unitRadialField
         rw [Ψ.symm_apply_apply]
         exact hdiff
       exact hdiff'.comp (Ψ ⟨y.point⟩) hs
-    have h := mvfderiv_pushField hinf Ψ W _ ⟨y.point⟩ hu
+    have h := Metric.mvfderiv_pushField hinf Ψ W _ ⟨y.point⟩ hu
     exact h.trans h1'
 
 end Package

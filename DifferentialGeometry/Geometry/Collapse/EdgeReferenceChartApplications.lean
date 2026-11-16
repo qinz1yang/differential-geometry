@@ -183,7 +183,7 @@ theorem exists_coarse_edge_reference_parameters {β ε R : ℝ}
               ∀ y, Φ.toFun y = @planeComparisonMap M mM Q p x Δ q y)
     := by
   obtain ⟨s₀, hs₀, ν₀, hν₀, hparams⟩ :=
-    exists_smooth_long_reference_parameters.{uE, uH, uM, 0} (b := 305) (ρ := 400)
+    Comparison.Toponogov.exists_smooth_long_reference_parameters.{uE, uH, uM, 0} (b := 305) (ρ := 400)
       (by norm_num) (by norm_num) (by norm_num) hR hε hε1
   obtain ⟨Δ₀, hΔ₀⟩ := exists_gt (max (max (40 * s₀) (100000 / β))
     (max (max (30 / ν₀) (R + 4)) 1000))
@@ -293,9 +293,9 @@ theorem edgeReferenceCoordinates_lipschitz
       |g.inner y (gradFun g (f i) y) (gradFun g (f j) y) -
         (if i = j then 1 else 0)| ≤ c)
     {y z : M} (hy : y ∈ ball x a) (hz : z ∈ ball x a) :
-    ‖edgeReferenceCoordinates f y - edgeReferenceCoordinates f z‖ ≤
+    ‖Comparison.Toponogov.edgeReferenceCoordinates f y - Comparison.Toponogov.edgeReferenceCoordinates f z‖ ≤
       Real.sqrt (1 + 4 * c) * dist y z := by
-  have hχ := edgeReferenceCoordinates_smooth hf
+  have hχ := Comparison.Toponogov.edgeReferenceCoordinates_smooth hf
   have hfAt (y : M) (hy : y ∈ ball x (3 * a)) (j : Fin 2) :=
     ((hf j).contMDiffAt (Metric.isOpen_ball.mem_nhds hy))
   apply DifferentialGeometry.Geometry.Metric.norm_sub_le_of_gradFun_inner_le_on_ball g hEnorm ?_ ?_ hy hz
@@ -304,14 +304,14 @@ theorem edgeReferenceCoordinates_lipschitz
       (Metric.isOpen_ball.mem_nhds hy) |>.mdifferentiableAt (by simp)
   · intro e he y hy
     rw [← DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm,
-      edgeReferenceCoordinates_covector_gradient g hEnorm (hfAt y hy)]
+      Comparison.Toponogov.edgeReferenceCoordinates_covector_gradient g hEnorm (hfAt y hy)]
     calc
-      _ ≤ ‖(mvfderiv (I := I) (edgeReferenceCoordinates f) y).adjoint‖ * ‖e‖ :=
+      _ ≤ ‖(mvfderiv (I := I) (Comparison.Toponogov.edgeReferenceCoordinates f) y).adjoint‖ * ‖e‖ :=
         ContinuousLinearMap.le_opNorm _ _
-      _ = ‖mvfderiv (I := I) (edgeReferenceCoordinates f) y‖ := by
+      _ = ‖mvfderiv (I := I) (Comparison.Toponogov.edgeReferenceCoordinates f) y‖ := by
         rw [LinearIsometryEquiv.norm_map, he, mul_one]
       _ ≤ Real.sqrt (1 + 4 * c) :=
-        edgeReferenceCoordinates_operator_bound g hEnorm hc (hfAt y hy) (hgram y hy)
+        Comparison.Toponogov.edgeReferenceCoordinates_operator_bound g hEnorm hc (hfAt y hy) (hgram y hy)
 
 end BufferedLipschitz
 

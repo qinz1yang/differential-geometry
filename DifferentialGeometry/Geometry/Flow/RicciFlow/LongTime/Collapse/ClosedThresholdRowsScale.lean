@@ -21,7 +21,7 @@ universe u
 theorem exists_closed_realization_with_scale_budget_and_rows (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m))
+    (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2)))
     {D : ClosedEarlyData} (hC : ∀ j, gafGraphConst j ≤ D.C j) :
     ∃ T : ClosedCollapseThresholds D, (∀ m, T.H m = (m : ℝ) + 2) ∧
@@ -29,7 +29,7 @@ theorem exists_closed_realization_with_scale_budget_and_rows (K : ℕ) (hK : 10 
       PartialClosedFamilyAt K Wseq gseq T ∧
       (∀ R : ClosedCollapseRegister D T, ClosedScaleBudget R) ∧
       ∀ (R : ClosedCollapseRegister D T) (δ εr Λz : ℝ), εr < R.later.err.co.ε₀ →
-        20 * Λz ≤ R.later.split.T₀ → ∀ m (M : ClosedModel (Wseq m) (gseq m))
+        20 * Λz ≤ R.later.split.T₀ → ∀ m (M : Boundary.ClosedModel (Wseq m) (gseq m))
         (F : PartialClosedFamilyInstance K R M δ εr Λz),
         PartialClosedRowOuts R F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections := by
   obtain ⟨T, hTU, hH, hlc, hfam⟩ :=

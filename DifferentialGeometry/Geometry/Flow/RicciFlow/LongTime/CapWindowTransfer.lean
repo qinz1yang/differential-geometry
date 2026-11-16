@@ -45,7 +45,7 @@ theorem ball_subset_window (hε : ε ≤ 3 / 4) (z0 : standardCapWindow D) {ρ :
       S.window '' {w : standardCapWindow D | ‖w.val‖ < ‖z0.val‖ + 2 * (Real.sqrt S.neck.scale * ρ)} := by
   have hq := S.neck.scale_pos
   have hsq : 0 < Real.sqrt S.neck.scale := Real.sqrt_pos.mpr hq
-  have key := ball_subset_image_window (scaleMetric S.neck.scale hq E.outputMetric) S.window
+  have key := Geometry.Neck.StandardCap.ball_subset_image_window (scaleMetric S.neck.scale hq E.outputMetric) S.window
     S.window_isLocalDiffeomorph S.window_smooth.isEmbedding.injective
     (fun w hw v => window_hcmp S hε w hw v) z0 (a := Real.sqrt S.neck.scale * ρ)
     (mul_pos hsq hρ) hroom

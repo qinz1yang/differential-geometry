@@ -53,7 +53,7 @@ theorem abs_mvfderiv_le_of_lipschitz_riemannianEDistOf [RegularSpace M]
   have hz₀ : φ p ∈ range I := extChartAt_target_subset_range p (mem_extChartAt_target p)
   have hκ : ∀ κ : ℝ, 1 < κ → |mvfderiv I f p v| ≤ L * κ * Real.sqrt (g.inner p v v) := by
     intro κ hκ
-    obtain ⟨U', hU'o, hpU', -, hcmp⟩ := exists_open_chart_euclidean_comparison g p hκ
+    obtain ⟨U', hU'o, hpU', -, hcmp⟩ := Comparison.DistanceSmoothing.exists_open_chart_euclidean_comparison g p hκ
     have hWn : U ∩ U' ∈ 𝓝 p := inter_mem hU (hU'o.mem_nhds hpU')
     have hreal : ∀ x ∈ U ∩ U', ∀ y ∈ U ∩ U',
         |f x - f y| ≤ L * κ * ‖A (φ y) - A (φ x)‖ := by

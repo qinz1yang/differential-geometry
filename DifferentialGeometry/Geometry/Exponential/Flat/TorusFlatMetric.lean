@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Manifold.ClosedOriented
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.FlatSurface

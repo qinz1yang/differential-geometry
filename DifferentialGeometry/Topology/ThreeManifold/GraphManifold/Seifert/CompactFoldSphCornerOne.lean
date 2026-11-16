@@ -118,7 +118,7 @@ theorem one_add_conj_vertexOne_refl_two_ne_sph {z : ℂ} (hz : z ∈ σ.reflChar
   have ha : a = u * conj a := by
     rw [ha_def, sphMoeb_vertexTwo_vertexOne hs, hu_def, map_neg, map_mul,
       Complex.conj_ofReal, conj_exp_neg_sph, exp_neg_two_mul_eq_sph]
-    have := EuclidShape.exp_mul_I_mul_exp_neg σ.θ₂
+    have := Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg σ.θ₂
     linear_combination (exp (-((σ.θ₂ : ℂ) * I)) * σ.sphTOneTwo) * this
   have hω : sphMoeb σ.vertexTwo (σ.refl 2 z) = u * conj (sphMoeb σ.vertexTwo z) := by
     rw [sphMoeb_refl_two hs hz, reflTwoAux_sph hs]
@@ -161,8 +161,8 @@ theorem rotOne_refl_two_sph {z : ℂ} (hz : z ∈ σ.reflChart 2)
     exact one_add_vertexTwo_mul_refl_two_sph hs hz
   rw [rotOne_eq_rotTwo_sph hs h1' h2', rotOne_eq_rotTwo_sph hs h1 h2, rotTwo_refl_two_sph hs hz,
     ← Complex.conj_ofReal σ.sphTOneTwo, sphMoeb_conj, Complex.conj_ofReal, map_neg, map_mul,
-    EuclidShape.conj_exp_mul_I, exp_two_mul_eq_sph]
-  have := EuclidShape.exp_mul_I_mul_exp_neg σ.θ₁
+    Geometry.Euclidean.EuclidShape.conj_exp_mul_I, exp_two_mul_eq_sph]
+  have := Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg σ.θ₁
   linear_combination (exp ((σ.θ₁ : ℂ) * I) * conj (sphMoeb σ.sphTOneTwo (σ.rotTwo z))) * this
 
 theorem contDiffAt_sphLensSwitch (β β' : ℝ) {z : ℂ} (hv2 : 1 + σ.vertexTwo * z ≠ 0) :
@@ -245,7 +245,7 @@ theorem exists_hasDerivAt_sphAngleCornerOne_circ {a b β β' : ℝ} (hβ : β < 
   have hsw' : deriv (Analysis.Parabolic.Energy.timeCutoff β β') (σ.sphSideTwo z) *
       (((σ.rotTwo z - σ.sphTOneTwo) * (1 + σ.sphTOneTwo * σ.rotTwo z)).re /
         (1 + σ.sphTOneTwo ^ 2)) ≤ 0 := by
-    apply EuclidShape.lensSwitch_deriv_nonpos hβ
+    apply Geometry.Euclidean.EuclidShape.lensSwitch_deriv_nonpos hβ
     rcases hlam with h | h | h
     · left
       exact div_nonpos_of_nonpos_of_nonneg h (by positivity)
@@ -343,7 +343,7 @@ theorem det_fderiv_sphCornerOne_pos {a b β β' : ℝ} (hab : a < b) (hb : b ≤
     exact hne' this.symm
   have hcross : 0 < (sphRayDir σ.vertexOne z).re * (sphRayDir σ.vertexOne z * I).im -
       (sphRayDir σ.vertexOne z * I).re * (sphRayDir σ.vertexOne z).im := by
-    rw [EuclidShape.cross_mul_I]
+    rw [Geometry.Euclidean.EuclidShape.cross_mul_I]
     exact pow_pos (norm_pos_iff.mpr hN) 2
   have hS0 := sphInnerRadial_pos (p := σ.p₁) (a := a) (b := b) (sphTau_pos hs 0).le
     (sphTau_lt_one hs 0) hϖ
@@ -353,7 +353,7 @@ theorem det_fderiv_sphCornerOne_pos {a b β β' : ℝ} (hab : a < b) (hb : b ≤
     (S := sphInnerRadial σ.p₁ a b (σ.sphTau 0)) (ρ := fun u => ‖σ.rotOne u‖)
     (Θ := σ.sphAngleCornerOne a b β β') (N := sphRayDir σ.vertexOne z) hSd hρ hΘd hγ
     (sphCirc_zero hv1) hργ hΘγ hρN
-    (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.hasDerivAt_comp_ray hΘd)
+    (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.hasDerivAt_comp_ray hΘd)
     hcross hsign
 
 omit hs in
@@ -366,7 +366,7 @@ theorem sphCornerOne_eq_apex {a b β β' : ℝ} (hab : a < b) (ha : 0 ≤ a) {z 
   · simp only [sphCornerOne, sphInnerRadial, h, norm_zero]
     rw [coneStep_eq_zero hab ha]
     simp [zero_pow hp]
-  · rw [sphCornerOne, sphAngleCornerOne, sphInnerRadial, hτ, EuclidShape.polar_pow h, sphPsiOne]
+  · rw [sphCornerOne, sphAngleCornerOne, sphInnerRadial, hτ, Geometry.Euclidean.EuclidShape.polar_pow h, sphPsiOne]
     simp only [sub_zero, one_mul, zero_mul, add_zero]
     push_cast
     ring
@@ -405,14 +405,14 @@ theorem sphCornerOne_refl_one (a b β β' : ℝ) {z : ℂ}
       ring
     · rw [h1, h2]
       ring
-  rw [sphCornerOne, sphCornerOne, hn, hΘ, EuclidShape.conj_polar]
+  rw [sphCornerOne, sphCornerOne, hn, hΘ, Geometry.Euclidean.EuclidShape.conj_polar]
 
 theorem sphPsiOne_refl_two {z : ℂ} (hz : z ∈ σ.reflChart 2) (hv1 : 1 + conj σ.vertexOne * z ≠ 0)
     (hψ : 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re)
     (h1 : -Real.pi < 2 * σ.θ₁ - σ.sphPsiOne z) (h2 : 2 * σ.θ₁ - σ.sphPsiOne z < Real.pi) :
     σ.sphPsiOne (σ.refl 2 z) = 2 * σ.θ₁ - σ.sphPsiOne z := by
-  rw [sphPsiOne, rotOne_refl_two_sph hs hz hv1, EuclidShape.two_mul_ofReal_mul_I]
-  exact _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.discAngle_exp_mul_conj hψ h1 h2
+  rw [sphPsiOne, rotOne_refl_two_sph hs hz hv1, Geometry.Euclidean.EuclidShape.two_mul_ofReal_mul_I]
+  exact _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.discAngle_exp_mul_conj hψ h1 h2
 
 theorem sphCornerOne_refl_two (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.reflChart 2)
     (hv1 : 1 + conj σ.vertexOne * z ≠ 0) (hψ : 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re)
@@ -433,7 +433,7 @@ theorem sphCornerOne_refl_two (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.reflCh
       linear_combination 2 * hp
     · rw [h3, h4]
       linear_combination 2 * (1 - Analysis.Parabolic.Energy.timeCutoff a b ‖σ.rotOne z‖) * hp
-  rw [sphCornerOne, sphCornerOne, hn, hΘ, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.exp_two_pi_sub, EuclidShape.conj_polar]
+  rw [sphCornerOne, sphCornerOne, hn, hΘ, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exp_two_pi_sub, Geometry.Euclidean.EuclidShape.conj_polar]
 
 end Spherical
 

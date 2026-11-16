@@ -47,7 +47,7 @@ theorem EdgeFamily.collar_singular_margin
       ∀ y ∈ ball x (100 * (ρ x / ρ j)), ∀ ξ : EuclideanSpace ℝ (Fin 2), ‖ξ‖ = 1 →
         ∃ W : TangentSpace 𝓘(ℝ, E3) y, gR.inner y W W = 1 ∧
           9 / 10 < inner ℝ ((ρ x / ρ j) • mvfderiv (I := 𝓘(ℝ, E3))
-            (edgeReferenceCoordinates ![c.coord, fun z => Fs z / ρ j / (ρ z / ρ j)]) y W) ξ := by
+            (Comparison.Toponogov.edgeReferenceCoordinates ![c.coord, fun z => Fs z / ρ j / (ρ z / ρ j)]) y W) ξ := by
   have hcc0 := Fe.chart_center j hj
   intro c Fs hMc gR x hx hη hF1 hF2 y hy ξ hξ
   let _ := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))

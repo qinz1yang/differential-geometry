@@ -63,9 +63,9 @@ theorem eventually_stage_pointed_seed_distance
   rw [hx0] at hn
   have hball : F.map n z ∈ riemannianClosedBallOf
       (scaleMetric (Qbase (f n)) (hQbase (f n)) (g (f n))) (anchor (f n)) rho := hn.le
-  rw [scaled_seed_closedBall_eq (g (f n)) (anchor (f n)) (hQbase (f n)) rho,
+  rw [Geometry.Metric.scaled_seed_closedBall_eq (g (f n)) (anchor (f n)) (hQbase (f n)) rho,
     hscale (f n)] at hball
-  exact seed_closedBall_distance (g (f n)) hHbase (hr (f n)) hrho.le hdAnchor
+  exact Geometry.Metric.seed_closedBall_distance (g (f n)) hHbase (hr (f n)) hrho.le hdAnchor
     le_rfl (hanchor (f n)) _ hball
 
 theorem stage_primary_ball_subset_seed
@@ -82,8 +82,8 @@ theorem stage_primary_ball_subset_seed
   change riemannianEDistOf _ _ _ < ENNReal.ofReal Rad at hz
   have hball : z ∈ riemannianClosedBallOf
       (scaleMetric (Qbase i) (hQbase i) (g i)) (anchor i) Rad := hz.le
-  rw [scaled_seed_closedBall_eq (g i) (anchor i) (hQbase i) Rad, hscale i] at hball
-  have hb := seed_closedBall_distance (g i) hHbase (hr i) hRad hdAnchor
+  rw [Geometry.Metric.scaled_seed_closedBall_eq (g i) (anchor i) (hQbase i) Rad, hscale i] at hball
+  have hb := Geometry.Metric.seed_closedBall_distance (g i) hHbase (hr i) hRad hdAnchor
     le_rfl (hanchor i) z hball
   have hA : 0 < Afac :=
     (add_nonneg hdAnchor (div_nonneg hRad (Real.sqrt_nonneg _))).trans_lt hroom

@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -16,7 +16,7 @@ universe u
 
 theorem exists_compact_curvatureDerivativeControl (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) {w₀ : ℝ} (hw₀ : 0 < w₀) :
-    ∃ A : ℝ → ℝ, (∀ w, 0 < A w) ∧ curvatureDerivativesControlled g K A w₀ := by
+    ∃ A : ℝ → ℝ, (∀ w, 0 < A w) ∧ Riemannian.curvatureDerivativesControlled g K A w₀ := by
   obtain ⟨R, _hRpos, hR⟩ := exists_radius_bound_of_volume_lower W g w₀ hw₀
   obtain ⟨B, hB, hderiv⟩ := exists_bound_curvatureDerivativeNorm_of_compactSpace g K
   let C := B * (max 1 R) ^ (K + 2) + 1

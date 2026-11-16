@@ -65,7 +65,7 @@ theorem BoundaryCollarWithProductOrSeparation.zeroBall_curvature_bounds
   have hκ : 1 / 8 ≤ (((curvatureRadius g z).toReal) ^ 2)⁻¹ := by
     nlinarith
   have hRp : 0 < (curvatureRadius g z).toReal :=
-    ENNReal.toReal_pos (curvatureRadius_pos g z).ne' hfin
+    ENNReal.toReal_pos (Riemannian.curvatureRadius_pos g z).ne' hfin
   have hmul := mul_le_mul_of_nonneg_right hκ (sq_nonneg (curvatureRadius g z).toReal)
   rw [inv_mul_cancel₀ (pow_ne_zero 2 hRp.ne')] at hmul
   have hsqrt : (curvatureRadius g z).toReal ≤ Real.sqrt 8 :=

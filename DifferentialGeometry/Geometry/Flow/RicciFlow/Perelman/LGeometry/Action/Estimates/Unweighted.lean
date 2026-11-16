@@ -31,7 +31,7 @@ private theorem lRegularizedLagrangian_eq_physical_density
         (S.base.metric (T - r ^ 2)).inner (alpha r)
           (lVelocity (I := I) (fun t => alpha (Real.sqrt (T - t))) (T - r ^ 2))
           (lVelocity (I := I) (fun t => alpha (Real.sqrt (T - t))) (T - r ^ 2))) := by
-  have hvel := lVelocity_comp_affine_time (I := I)
+  have hvel := Geometry.Metric.lVelocity_comp_affine_time (I := I)
     (squareRootReparametrization alpha) T (-1) (T - r ^ 2) (by norm_num)
   have hfun : (fun t : ℝ => squareRootReparametrization alpha (T + t / (-1))) =
       (fun t => alpha (Real.sqrt (T - t))) := by

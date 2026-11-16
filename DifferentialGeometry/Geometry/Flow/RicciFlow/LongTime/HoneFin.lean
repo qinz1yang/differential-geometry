@@ -30,14 +30,14 @@ theorem hone {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeomet
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
         IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
         (∀ j : ℕ, j ≤ k' + 3 → ∀ p ∈ riemannianBallOf H'.metric H'.basepoint (2 * R'),
-          metricPullbackError H' (postMetric F.observation t) t⁻¹ f j p < δ') →
+          Geometry.Hyperbolic.ckErr H' (postMetric F.observation t) t⁻¹ f j p < δ') →
         ∃ fs : (s : ℝ) → s ∈ Icc t (2 * t) → H'.Carrier → (postStage F.observation s).Carrier,
           (∀ p ∈ riemannianBallOf H'.metric H'.basepoint (R'), fs t ⟨le_rfl, by linarith⟩ p = f p) ∧
           ∀ (s : ℝ) (hs : s ∈ Icc t (2 * t)),
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fs s hs) (riemannianBallOf H'.metric H'.basepoint (R')) ∧
             Set.InjOn (fs s hs) (riemannianBallOf H'.metric H'.basepoint (R')) ∧
             (∀ j : ℕ, j ≤ k' → ∀ p ∈ riemannianBallOf H'.metric H'.basepoint (R'),
-              metricPullbackError H' (postMetric F.observation s) s⁻¹ (fs s hs) j p < ε') ∧
+              Geometry.Hyperbolic.ckErr H' (postMetric F.observation s) s⁻¹ (fs s hs) j p < ε') ∧
             ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
               (ordered : first ≤ last) (a b : ℝ) (_ : a ≤ t) (_ : a ≤ s) (_ : s < b)
               (_ : b ≤ (F.tower.history n).horizon)
@@ -68,7 +68,7 @@ theorem hone {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeomet
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
         Set.InjOn (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
         ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-          metricPullbackError H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) →
+          Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) →
       ∃ J1 : ℕ, ∀ j, J1 ≤ j → ∀ (t : ℝ) (ht : t ∈ Icc (dyadicTime T j) (dyadicTime T (j + 1))),
         ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
           metricScalarAt (postMetric F.observation t) (f j t ht p) ≤ 0)
@@ -94,7 +94,7 @@ theorem hone {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeomet
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => sliceApprox S H Φ i x) ∧
           ∀ k : ℕ, k ≤ ⌈(β (S.slices i).time)⁻¹⌉₊ →
             ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (β (S.slices i).time)⁻¹),
-            metricPullbackError H (postMetric F.observation (S.slices i).time) (S.slices i).time⁻¹
+            Geometry.Hyperbolic.ckErr H (postMetric F.observation (S.slices i).time) (S.slices i).time⁻¹
               (sliceApprox S H Φ i) k p < β (S.slices i).time) ∧
       ∀ (ε R : ℝ) (k : ℕ), 0 < ε → 0 < R → ∃ (ε' R' : ℝ) (k' : ℕ), 0 < ε' ∧ 0 < R' ∧
         ε' ≤ ε ∧ R ≤ R' ∧ k ≤ k' ∧ ∃ Te : ℝ,
@@ -105,14 +105,14 @@ theorem hone {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeomet
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ g₁ U ∧
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => g₁ x) ∧
           ∀ k : ℕ, k ≤ ⌈(β t)⁻¹⌉₊ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (β t)⁻¹),
-            metricPullbackError H (postMetric F.observation t) t⁻¹ g₁ k p < β t) →
+            Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ g₁ k p < β t) →
         ∀ f : (s : ℝ) → s ∈ Icc t t₂ → H.Carrier → (postStage F.observation s).Carrier,
           (∀ (h0 : t ∈ Icc t t₂), ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R'), f t h0 p = g₁ p) →
           (∀ s (hs : s ∈ Icc t t₂),
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f s hs) (riemannianBallOf H.metric H.basepoint (4 * R')) ∧
             Set.InjOn (f s hs) (riemannianBallOf H.metric H.basepoint (4 * R')) ∧
             ∀ k'' : ℕ, k'' ≤ k' → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R'),
-              metricPullbackError H (postMetric F.observation s) s⁻¹ (f s hs) k'' p < ε') →
+              Geometry.Hyperbolic.ckErr H (postMetric F.observation s) s⁻¹ (f s hs) k'' p < ε') →
         ∃ (E : ℝ × H.Carrier → H.Carrier)
           (g₂ : H.Carrier → (postStage F.observation t₂).Carrier),
           (∃ U : TopologicalSpace.Opens H.Carrier,
@@ -120,7 +120,7 @@ theorem hone {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeomet
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ g₂ U ∧
             IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => g₂ x) ∧
             ∀ k : ℕ, k ≤ ⌈(β t₂)⁻¹⌉₊ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (β t₂)⁻¹),
-              metricPullbackError H (postMetric F.observation t₂) t₂⁻¹ g₂ k p < β t₂) ∧
+              Geometry.Hyperbolic.ckErr H (postMetric F.observation t₂) t₂⁻¹ g₂ k p < β t₂) ∧
           ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞ E ∧
           (∀ μ, ContMDiff (𝓡 3) (𝓡 3) ∞ (fun p => E (μ, p)) ∧
             Function.Bijective (fun p => E (μ, p))) ∧
@@ -131,7 +131,7 @@ theorem hone {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeomet
               ((NormedSpace.fromTangentSpace (𝕜 := ℝ) μ).symm (1 : ℝ));
             H.metric.inner (E (μ, p)) v v ≤ ε ^ 2) ∧
           (∀ μ ∈ Icc (0 : ℝ) 1, ∀ i : ℕ, i ≤ k → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R),
-            metricPullbackError H H.metric 1 (fun x => E (μ, x)) i p ≤ ε) ∧
+            Geometry.Hyperbolic.ckErr H H.metric 1 (fun x => E (μ, x)) i p ≤ ε) ∧
           (∀ (h1 : t₂ ∈ Icc t t₂), ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R), f t₂ h1 (E (1, p)) = g₂ p) ∧
           (∀ s (hs : s ∈ Icc t t₂) (μ : ℝ), ∀ y ∈ riemannianBallOf H.metric H.basepoint (a), ∃ r : ℝ, 0 < r ∧
             curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le ht hs.1))
@@ -165,7 +165,7 @@ theorem hone {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeomet
             ((NormedSpace.fromTangentSpace (𝕜 := ℝ) μ).symm (1 : ℝ));
           H.metric.inner (E j (μ, p)) v v ≤ η j ^ 2) ∧
         (∀ j, ∀ μ ∈ Icc (0 : ℝ) 1, ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-          metricPullbackError H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j) ∧
+          Geometry.Hyperbolic.ckErr H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j) ∧
         (∀ j (h1 : 2 ^ (j + 1) * T ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T))
             (h2 : 2 ^ (j + 1) * T ∈ Icc (2 ^ (j + 1) * T) (2 ^ (j + 1 + 1) * T)),
           ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * ρ j),
@@ -174,7 +174,7 @@ theorem hone {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeomet
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
           Set.InjOn (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
           ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-            metricPullbackError H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) ∧
+            Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) ∧
         (∃ J₀ : ℕ, ∀ j, J₀ ≤ j → ∀ (s : ℝ), s ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T) →
         ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
           (ordered : first ≤ last) (a b : ℝ) (_ : a < s) (_ : s < b)
@@ -225,7 +225,7 @@ theorem hone {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeomet
         riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t) ∧
       (∀ t (ht : start ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹),
-          metricPullbackError H (postMetric F.observation t) t⁻¹ (map t ht) k p < α t) ∧
+          Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (map t ht) k p < α t) ∧
       (∀ Ω' : TopologicalSpace.Opens (ℝ × H.Carrier), Ω' ≤ Ω →
         ∀ t (_ht : start ≤ t), ∀ x ∈ sourceSlice Ω' t,
           Nonempty (PersistentModelPatch F H start α (sourceSlice Ω') map t x)) ∧

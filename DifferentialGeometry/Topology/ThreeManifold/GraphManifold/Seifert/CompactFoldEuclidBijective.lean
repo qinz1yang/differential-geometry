@@ -26,11 +26,11 @@ theorem isPreconnected_openHalfSeven : IsPreconnected openHalfSeven := by
 theorem isOpen_openHalfSeven : IsOpen openHalfSeven :=
   (isOpen_lt continuous_norm continuous_const).inter (isOpen_lt continuous_const continuous_im)
 
-namespace EuclidShape
+namespace Geometry.Euclidean.EuclidShape
 
-variable (σ : EuclidShape)
+variable (σ : Geometry.Euclidean.EuclidShape)
 
-theorem isOpen_interiorSet : IsOpen (ClosedTriangle.intT σ) := by
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.isOpen_interiorSet : IsOpen (ClosedTriangle.intT σ) := by
   have e : ClosedTriangle.intT σ = ⋂ i, {z | 0 < σ.wallSide i z} := by
     ext z
     simp [ClosedTriangle.intT]
@@ -38,23 +38,23 @@ theorem isOpen_interiorSet : IsOpen (ClosedTriangle.intT σ) := by
   exact isOpen_iInter_of_finite fun i =>
     isOpen_lt continuous_const (σ.contDiff_wallSide i).continuous
 
-theorem isClosed_triangle : IsClosed σ.triangle := by
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.isClosed_triangle : IsClosed σ.triangle := by
   have e : σ.triangle = ⋂ i, {z | 0 ≤ σ.wallSide i z} := by
     ext z
-    simp [triangle]
+    simp [Geometry.Euclidean.EuclidShape.triangle]
   rw [e]
   exact isClosed_iInter fun i => isClosed_le continuous_const (σ.contDiff_wallSide i).continuous
 
-theorem isCompact_triangle_cut (δ : ℝ) : IsCompact {z | z ∈ σ.triangle ∧ δ ≤ ‖z‖} := by
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.isCompact_triangle_cut (δ : ℝ) : IsCompact {z | z ∈ σ.triangle ∧ δ ≤ ‖z‖} := by
   refine Metric.isCompact_of_isClosed_isBounded
     (σ.isClosed_triangle.inter (isClosed_le continuous_const continuous_norm)) ?_
   refine (Metric.isBounded_closedBall (x := (0 : ℂ)) (r := 1)).subset fun z hz => ?_
   rw [mem_closedBall, dist_zero_right]
   exact σ.norm_le_one_of_mem hz.1
 
-theorem half_le_sin_θ₃ : 1 / 2 ≤ Real.sin σ.θ₃ := half_le_sin_aux σ.two_le_p₃ σ.p_le_six.2.2
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.half_le_sin_θ₃ : 1 / 2 ≤ Real.sin σ.θ₃ := Geometry.Euclidean.EuclidShape.half_le_sin_aux σ.two_le_p₃ σ.p_le_six.2.2
 
-theorem germ_wallZero {a : ℝ} (ha : 0 < a) :
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.germ_wallZero {a : ℝ} (ha : 0 < a) :
     compactOuterGerm σ.p₃ (a : ℂ) = ((-(7 / 2 - a ^ σ.p₃ / 2) : ℝ) : ℂ) := by
   have hn : ‖(a : ℂ)‖ = a := by rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos ha]
   have hq : conj (a : ℂ) / ((a : ℝ) : ℂ) = 1 := by
@@ -63,12 +63,12 @@ theorem germ_wallZero {a : ℝ} (ha : 0 < a) :
   push_cast
   ring
 
-theorem germ_wallOne {a : ℝ} (ha : 0 < a) :
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.germ_wallOne {a : ℝ} (ha : 0 < a) :
     compactOuterGerm σ.p₃ ((a : ℂ) * exp ((σ.θ₃ : ℂ) * I)) = ((7 / 2 - a ^ σ.p₃ / 2 : ℝ) : ℂ) := by
   have hn : ‖(a : ℂ) * exp ((σ.θ₃ : ℂ) * I)‖ = a := by
     rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos ha,
       _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
-  have hc : conj (exp ((σ.θ₃ : ℂ) * I)) = exp (-((σ.θ₃ : ℂ) * I)) := conj_exp_mul_I σ.θ₃
+  have hc : conj (exp ((σ.θ₃ : ℂ) * I)) = exp (-((σ.θ₃ : ℂ) * I)) := Geometry.Euclidean.EuclidShape.conj_exp_mul_I σ.θ₃
   have hq : conj ((a : ℂ) * exp ((σ.θ₃ : ℂ) * I)) / ((a : ℝ) : ℂ) =
       exp (-((σ.θ₃ : ℂ) * I)) := by
     rw [map_mul, Complex.conj_ofReal, hc, mul_div_right_comm, div_self (ofReal_ne_zero.2 ha.ne'),
@@ -81,13 +81,13 @@ theorem germ_wallOne {a : ℝ} (ha : 0 < a) :
   rw [compactOuterGerm, hn, hq, hp]
   ring
 
-theorem vertexOne_ne_zero : σ.vertexOne ≠ 0 := by
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.vertexOne_ne_zero : σ.vertexOne ≠ 0 := by
   intro h
   have := σ.norm_vertexOne
   rw [h, norm_zero] at this
   linarith [σ.sin_θ₂_pos]
 
-theorem vertexTwo_ne_zero : σ.vertexTwo ≠ 0 := by
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.vertexTwo_ne_zero : σ.vertexTwo ≠ 0 := by
   intro h
   have := σ.norm_vertexTwo
   rw [h, norm_zero] at this
@@ -98,7 +98,7 @@ section Local
 variable {σ}
 variable {U : Set ℂ} {F : ℂ → ℂ}
 
-theorem bijOn_of_local (hU : IsOpen U) (hTU : σ.triangle \ {0} ⊆ U) (hF : ContDiffOn ℝ ∞ F U)
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.bijOn_of_local (hU : IsOpen U) (hTU : σ.triangle \ {0} ⊆ U) (hF : ContDiffOn ℝ ∞ F U)
     (hdet : ∀ z ∈ U, z ≠ σ.vertexOne → z ≠ σ.vertexTwo → (fderiv ℝ F z).det ≠ 0)
     (hreal : ∀ i, ∀ z ∈ σ.triangle, z ≠ 0 → σ.wallSide i z = 0 → (F z).im = 0)
     (hinj : InjOn F (σ.triangle \ {0})) (hmaps : MapsTo F (σ.triangle \ {0}) basePlusSeven)
@@ -244,7 +244,7 @@ theorem bijOn_of_local (hU : IsOpen U) (hTU : σ.triangle \ {0} ⊆ U) (hF : Con
         ring
     have hgt : g t = ((a : ℝ) : ℂ) * exp ((σ.θ₃ : ℂ) * I) := by
       simp only [hg, zero_add, sub_zero]
-      rw [vertexOne, ← mul_assoc, ← ofReal_mul, ht, div_mul_cancel₀ _ hsp.ne']
+      rw [Geometry.Euclidean.EuclidShape.vertexOne, ← mul_assoc, ← ofReal_mul, ht, div_mul_cancel₀ _ hsp.ne']
     have hnt : ‖g t‖ = a := by
       rw [hgt, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos ha0,
         _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
@@ -288,7 +288,7 @@ theorem bijOn_of_local (hU : IsOpen U) (hTU : σ.triangle \ {0} ⊆ U) (hF : Con
         ring
     have hgt : g t = ((a : ℝ) : ℂ) := by
       simp only [hg, zero_add, sub_zero]
-      rw [vertexTwo, ← ofReal_mul, ht, div_mul_cancel₀ _ hsp.ne']
+      rw [Geometry.Euclidean.EuclidShape.vertexTwo, ← ofReal_mul, ht, div_mul_cancel₀ _ hsp.ne']
     have hnt : ‖g t‖ = a := by
       rw [hgt, Complex.norm_real, Real.norm_eq_abs, abs_of_pos ha0]
     have hFt : (F (g t)).re = -(7 / 2 - a ^ σ.p₃ / 2) := by
@@ -306,7 +306,7 @@ theorem bijOn_of_local (hU : IsOpen U) (hTU : σ.triangle \ {0} ⊆ U) (hF : Con
   set g : ℝ → ℂ := fun s => σ.vertexTwo + (s : ℂ) * (σ.vertexOne - σ.vertexTwo) with hg
   have hgc : Continuous g := by fun_prop
   have hw20 : σ.wallSide 2 0 ≠ 0 := by
-    rw [wallSide_two_apply]
+    rw [Geometry.Euclidean.EuclidShape.wallSide_two_apply]
     simp only [zero_re, zero_im, mul_zero, sub_zero]
     exact (mul_pos σ.sin_θ₁_pos σ.sin_θ₂_pos).ne'
   have hgm : ∀ s ∈ Icc (0 : ℝ) 1, g s ∈ σ.triangle \ {0} ∧ σ.wallSide 2 (g s) = 0 := by

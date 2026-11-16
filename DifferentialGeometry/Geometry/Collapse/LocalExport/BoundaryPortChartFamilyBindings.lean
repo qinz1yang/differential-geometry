@@ -107,7 +107,7 @@ theorem circle_support_scale_buffer
       ball j ((102 + 4 * R) * ρ j) ⊆ ball j (200 * ρ j) ∧
       ∀ x ∈ ball p (R * ρ p), (ball j (200 * ρ j))ᶜ.Nonempty →
         (200 - 102 - 4 * R) * ρ j ≤ infDist x (ball j (200 * ρ j))ᶜ :=
-  DifferentialGeometry.Geometry.Fibration.support_scale_buffer_of_lipschitz L.lipschitz_scale
+  MetricGeometry.support_scale_buffer_of_lipschitz L.lipschitz_scale
     (hρ p) (hρ j) hR (by norm_num) (by rwa [Real.coe_toNNReal _ hΛ]) (by linarith)
     (L.circle.tsupport_cutoff_subset_closedBall hj) subset_rfl hmeet
 
@@ -130,7 +130,7 @@ theorem slim_support_scale_buffer
     rw [dite_eq_left hj]
     exact (L.slim.centre j hj).tsupport_cutoff_subset
   exact ⟨(L.slim.centre j hj).contMDiffOn_coord,
-    DifferentialGeometry.Geometry.Fibration.support_scale_buffer_of_lipschitz L.lipschitz_scale
+    MetricGeometry.support_scale_buffer_of_lipschitz L.lipschitz_scale
       (hρ p) (hρ j) hR (by positivity) (by rwa [Real.coe_toNNReal _ hΛ]) hgap hS subset_rfl hmeet⟩
 
 end LocalChartFamilyWithEdgeFamilyOn

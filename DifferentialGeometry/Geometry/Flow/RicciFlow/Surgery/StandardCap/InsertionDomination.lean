@@ -32,31 +32,31 @@ theorem exp_two_conformalFactor_le_one (z : ℝ) :
     0 ≤ 1 + warpingFunction (conformalRadius z) / Real.sqrt 2)]
 
 theorem original_mem {A B : ℝ} (hAB : 2 * A < B)
-    (q : insertionCylinder A B) : q.val ∈ DifferentialGeometry.Geometry.Neck.openCylinder B := by
+    (q : Geometry.Neck.insertionCylinder A B) : q.val ∈ DifferentialGeometry.Geometry.Neck.openCylinder B := by
   change -B < q.val.2 ∧ q.val.2 < B
   exact ⟨by have hz := q.property.1; linarith, q.property.2⟩
 
 theorem insertedMetric_inner_le_of_cylinder_lower {A B η : ℝ}
     (hA : 0 < A) (hAB : 2 * A < B) (hη : 0 < η)
     (h : SmoothRiemannianMetric InsertionDomination.IC (DifferentialGeometry.Geometry.Neck.openCylinder B))
-    (q : insertionCylinder A B) (v : TangentSpace InsertionDomination.IC q)
+    (q : Geometry.Neck.insertionCylinder A B) (v : TangentSpace InsertionDomination.IC q)
     (hlower : η * (roundCylinderMetric (E := InsertionDomination.E3) (n := 2)).inner q.val v v ≤
       h.inner ⟨q.val, original_mem hAB q⟩ v v) :
-    (insertedMetric hA hAB hη h).inner (insertionMap hA hAB q)
-      (mfderiv InsertionDomination.IC (𝓡 3) (insertionMap hA hAB) q v)
-      (mfderiv InsertionDomination.IC (𝓡 3) (insertionMap hA hAB) q v) ≤
+    (Geometry.Neck.insertedMetric hA hAB hη h).inner (Geometry.Neck.insertionMap hA hAB q)
+      (mfderiv InsertionDomination.IC (𝓡 3) (Geometry.Neck.insertionMap hA hAB) q v)
+      (mfderiv InsertionDomination.IC (𝓡 3) (Geometry.Neck.insertionMap hA hAB) q v) ≤
       h.inner ⟨q.val, original_mem hAB q⟩ v v := by
-  rw [insertedMetric_interpolation]
-  have hc : 0 ≤ insertionCutoff A q.val.2 ∧ insertionCutoff A q.val.2 ≤ 1 :=
+  rw [Geometry.Neck.insertedMetric_interpolation]
+  have hc : 0 ≤ Geometry.Neck.insertionCutoff A q.val.2 ∧ Geometry.Neck.insertionCutoff A q.val.2 ≤ 1 :=
     ⟨Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩
   have hpos := metric_inner_self_nonneg h
     (⟨q.val, original_mem hAB q⟩) v
   have hcomb := mul_le_mul_of_nonneg_left hlower (sub_nonneg.mpr hc.2)
   have hexp := Real.exp_pos (2 * Geometry.Neck.StandardCap.conformalFactor q.val.2)
   have hfactor := exp_two_conformalFactor_le_one q.val.2
-  have hblend : insertionCutoff A q.val.2 *
+  have hblend : Geometry.Neck.insertionCutoff A q.val.2 *
       h.inner ⟨q.val, original_mem hAB q⟩ v v +
-      (1 - insertionCutoff A q.val.2) * η *
+      (1 - Geometry.Neck.insertionCutoff A q.val.2) * η *
         (roundCylinderMetric (E := InsertionDomination.E3) (n := 2)).inner q.val v v ≤
       h.inner ⟨q.val, original_mem hAB q⟩ v v := by
     nlinarith
@@ -66,7 +66,7 @@ theorem insertedMetric_inner_le_of_cylinder_lower {A B η : ℝ}
 theorem insertedMetric_inner_le_of_metricDerivNorm_le {A B δ : ℝ}
     (hA : 0 < A) (hAB : 2 * A < B) (hδ : 0 ≤ δ) (hδ1 : δ < 1)
     (h : SmoothRiemannianMetric InsertionDomination.IC (DifferentialGeometry.Geometry.Neck.openCylinder B))
-    (q : insertionCylinder A B)
+    (q : Geometry.Neck.insertionCylinder A B)
     (herr : metricDerivNorm 0 h
       ((roundCylinderMetric (E := InsertionDomination.E3) (n := 2)).restrictOpen
         (DifferentialGeometry.Geometry.Neck.openCylinder B))
@@ -74,11 +74,11 @@ theorem insertedMetric_inner_le_of_metricDerivNorm_le {A B δ : ℝ}
         (DifferentialGeometry.Geometry.Neck.openCylinder B))
       ⟨q.val, original_mem hAB q⟩ ≤ δ)
     (v : TangentSpace InsertionDomination.IC q) :
-    (insertedMetric hA hAB
+    (Geometry.Neck.insertedMetric hA hAB
       (sub_pos.mpr ((Real.sqrt_lt hδ zero_le_one).mpr (by simpa using hδ1))) h).inner
-      (insertionMap hA hAB q)
-      (mfderiv InsertionDomination.IC (𝓡 3) (insertionMap hA hAB) q v)
-      (mfderiv InsertionDomination.IC (𝓡 3) (insertionMap hA hAB) q v) ≤
+      (Geometry.Neck.insertionMap hA hAB q)
+      (mfderiv InsertionDomination.IC (𝓡 3) (Geometry.Neck.insertionMap hA hAB) q v)
+      (mfderiv InsertionDomination.IC (𝓡 3) (Geometry.Neck.insertionMap hA hAB) q v) ≤
       h.inner ⟨q.val, original_mem hAB q⟩ v v := by
   apply insertedMetric_inner_le_of_cylinder_lower
   have hb := (inner_bounds_of_metricDerivNorm_le

@@ -53,10 +53,10 @@ theorem EdgeHandle.exists_reparam_eq_necks_of_product {W : CompactCarrier.{u}} (
       range h = range H.map ∧ (∀ b, h '' {q | q.2 = iccEnd b} = H.endDisk b) ∧
       ∀ b (q : ClosedCell 2 × Icc (0 : ℝ) 1), |(q.2 : ℝ) - (iccEnd b : ℝ)| < 2 * ε →
         h q = N b (handleEnd b q) := by
-  obtain ⟨α, hα⟩ := exists_handlePlaneRot_eq ((A true).trans (A false).symm)
+  obtain ⟨α, hα⟩ := Geometry.Euclidean.exists_handlePlaneRot_eq ((A true).trans (A false).symm)
     (det_trans_symm_eq_one hA)
   have h2ε : 2 * ε < 1 - 2 * ε := by linarith
-  obtain ⟨φ, hφ, hφd, hφ0, hφ1⟩ := exists_handleHeight (a := 2 * ε) (by linarith) (by linarith)
+  obtain ⟨φ, hφ, hφd, hφ0, hφ1⟩ := Analysis.exists_handleHeight (a := 2 * ε) (by linarith) (by linarith)
     (hT false) (hT true) (fun s hs => hTmono false s hs.1 hs.2)
     (fun s hs => hTmono true s hs.1 hs.2) hTsep
   have hφzero : φ 0 = 0 := by rw [hφ0 0 (by linarith), hT0]
@@ -73,14 +73,14 @@ theorem EdgeHandle.exists_reparam_eq_necks_of_product {W : CompactCarrier.{u}} (
     rw [hφzero] at h0
     rw [hφone] at h1
     exact ⟨h0, h1⟩
-  set β := handleStep (2 * ε) (1 - 2 * ε) with hβdef
+  set β := Analysis.handleStep (2 * ε) (1 - 2 * ε) with hβdef
   set F := handleProductMap (A false) α (P false) (P true) β φ with hFdef
   have hFs : ContDiff ℝ ∞ F :=
-    contDiff_handleProductMap (A false) α (hP false) (hP true) (contDiff_handleStep _ _) hφ
+    contDiff_handleProductMap (A false) α (hP false) (hP true) (Analysis.contDiff_handleStep _ _) hφ
   have hF : MapsTo F (closedBall 0 1 ×ˢ Icc 0 1) (closedBall 0 1 ×ˢ Icc 0 1) :=
     handleProductMap_mapsTo (A false) α (hP false) (hP true) (hP1 false) (hP1 true)
-      (hPpos false) (hPpos true) (hPmono false) (hPmono true) (handleStep_nonneg _ _)
-      (handleStep_le_one _ _) hφmaps
+      (hPpos false) (hPpos true) (hPmono false) (hPmono true) (Analysis.handleStep_nonneg _ _)
+      (Analysis.handleStep_le_one _ _) hφmaps
   set R := handleLift F hF with hRdef
   have hRs : ContMDiff ((𝓡∂ 2).prod (𝓡∂ 1)) ((𝓡∂ 2).prod (𝓡∂ 1)) ∞ R :=
     contMDiff_handleLift hF hFs
@@ -89,10 +89,10 @@ theorem EdgeHandle.exists_reparam_eq_necks_of_product {W : CompactCarrier.{u}} (
       (hP1 false) (hP1 true) hφ.continuous.continuousOn hφzero hφone)
   have hRinj : Injective R :=
     injective_handleLift hF (handleProductMap_injOn (A false) α (hP false) (hP true)
-      (hPpos false) (hPpos true) (hPmono false) (hPmono true) (handleStep_nonneg _ _)
-      (handleStep_le_one _ _) hφmono)
+      (hPpos false) (hPpos true) (hPmono false) (hPmono true) (Analysis.handleStep_nonneg _ _)
+      (Analysis.handleStep_le_one _ _) hφmono)
   have hR1 : ∀ q, ((R q).1 : EuclideanSpace ℝ (Fin 2)) =
-      A false (handlePlaneRot (β q.2 * α) (handleProfileMix (P false) (P true) (β q.2)
+      A false (Geometry.Euclidean.handlePlaneRot (β q.2 * α) (handleProfileMix (P false) (P true) (β q.2)
         (‖(q.1 : EuclideanSpace ℝ (Fin 2))‖ ^ 2) • (q.1 : EuclideanSpace ℝ (Fin 2)))) :=
     fun _ => rfl
   have hR2 : ∀ q, ((R q).2 : ℝ) = φ q.2 := fun _ => rfl
@@ -101,9 +101,9 @@ theorem EdgeHandle.exists_reparam_eq_necks_of_product {W : CompactCarrier.{u}} (
     rw [mfderiv_comp q (H.smooth.mdifferentiableAt (by simp)) (hRs.mdifferentiableAt (by simp))]
     exact (H.mfderiv_bijective (R q)).comp (bijective_mfderiv_handleLift hF hFs q
       (bijective_fderiv_handleProductMap (A false) α (hP false) (hP true) (hPpos false)
-        (hPpos true) (hPmono false) (hPmono true) (contDiff_handleStep _ _) hφ
-        (mem_closedBall_zero_iff.mp (handleVal_mem q).1) (handleStep_nonneg _ _ _)
-        (handleStep_le_one _ _ _) (hφd _ q.2.2).ne'))
+        (hPpos true) (hPmono false) (hPmono true) (Analysis.contDiff_handleStep _ _) hφ
+        (mem_closedBall_zero_iff.mp (handleVal_mem q).1) (Analysis.handleStep_nonneg _ _ _)
+        (Analysis.handleStep_le_one _ _ _) (hφd _ q.2.2).ne'))
   · intro b
     have hφe : φ (iccEnd b : ℝ) = iccEnd b := by
       cases b
@@ -135,19 +135,19 @@ theorem EdgeHandle.exists_reparam_eq_necks_of_product {W : CompactCarrier.{u}} (
     · have h0 : ((iccEnd false : Icc (0 : ℝ) 1) : ℝ) = 0 := rfl
       rw [h0, sub_zero] at hq
       have ht : (q.2 : ℝ) < 2 * ε := (abs_lt.mp hq).2
-      have hβq : β q.2 = 0 := handleStep_of_le h2ε ht.le
+      have hβq : β q.2 = 0 := Analysis.handleStep_of_le h2ε ht.le
       have he : handleEnd false q = ((q.1 : EuclideanSpace ℝ (Fin 2)), (q.2 : ℝ)) := by
         simp [handleEnd, endCoord]
       rw [comp_apply, he]
       refine (hprod false q.1 q.2 (R q).1 (R q).2 q.2.2.1 ht ?_ ?_).symm
-      · rw [hR1, hβq, zero_mul, handlePlaneRot_zero, handleProfileMix, sub_zero, one_mul,
+      · rw [hR1, hβq, zero_mul, Geometry.Euclidean.handlePlaneRot_zero, handleProfileMix, sub_zero, one_mul,
           zero_mul, add_zero]
       · rw [hR2, hφ0 _ ht.le]
         simp [endCoord]
     · have h1 : ((iccEnd true : Icc (0 : ℝ) 1) : ℝ) = 1 := rfl
       rw [h1] at hq
       have ht : 1 - 2 * ε < (q.2 : ℝ) := by linarith [(abs_lt.mp hq).1]
-      have hβq : β q.2 = 1 := handleStep_of_ge h2ε ht.le
+      have hβq : β q.2 = 1 := Analysis.handleStep_of_ge h2ε ht.le
       have he : handleEnd true q = ((q.1 : EuclideanSpace ℝ (Fin 2)), 1 - (q.2 : ℝ)) := by
         simp [handleEnd, endCoord]
       rw [comp_apply, he]

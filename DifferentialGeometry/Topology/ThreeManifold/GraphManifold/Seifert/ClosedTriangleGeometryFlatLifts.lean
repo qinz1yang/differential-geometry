@@ -82,7 +82,7 @@ namespace ClosedTriangle
 open TwoConeFold
 
 structure FlatDatum where
-  σ : EuclidShape
+  σ : Euclidean.EuclidShape
   D : σ.toCompactShape.FoldData
   q₁ : ℤ
   q₂ : ℤ
@@ -175,7 +175,7 @@ theorem outerFwd_conjPair (P : ℕ) (p q a b : ℤ) (y : ℂ × Circle) :
 
 section Pieces
 
-variable {σ : EuclidShape} (D : σ.toCompactShape.FoldData)
+variable {σ : Euclidean.EuclidShape} (D : σ.toCompactShape.FoldData)
 
 theorem im_pos_of_main_not_patchZero {z : ℂ} (hm : z ∈ mainSet D) (hz : z ∉ patchZero D) :
     0 < z.im := by
@@ -636,7 +636,7 @@ theorem conjPair_tubeOne_reflect {x : ModelCoordinates} (hd : conj (planeOf x) �
 section Smooth
 
 omit K in
-theorem mainSet_ne_vertex {σ : EuclidShape} {D : σ.toCompactShape.FoldData} {z : ℂ}
+theorem mainSet_ne_vertex {σ : Euclidean.EuclidShape} {D : σ.toCompactShape.FoldData} {z : ℂ}
     (hm : z ∈ mainSet D) : z ≠ σ.vertexOne ∧ z ≠ σ.vertexTwo := by
   have hk := kap_pos D
   rcases hm with ((h | h) | h) | h
@@ -655,7 +655,7 @@ theorem mainSet_ne_vertex {σ : EuclidShape} {D : σ.toCompactShape.FoldData} {z
     · rw [σ.wallSide_zero_vertexTwo] at h0; linarith
 
 omit K in
-theorem mainSet_phase {σ : EuclidShape} {D : σ.toCompactShape.FoldData} {z : ℂ}
+theorem mainSet_phase {σ : Euclidean.EuclidShape} {D : σ.toCompactShape.FoldData} {z : ℂ}
     (hm : z ∈ mainSet D) : D.f z ∈ phaseDomain (3 / 2) ∧ D.f z ∈ phaseDomain (-(3 / 2)) ∧
       (D.f z ∈ phaseDomain 0 ∨ normSq (D.f z) < 121 / 16) := by
   rcases hm with ((h | h) | h) | h
@@ -705,7 +705,7 @@ theorem contDiffOn_betaOne : ContDiffOn ℝ ∞ K.betaOne (discOne K.D) := by
   intro z hz
   have hph := contDiffAt_phaseArg (c := -(3 / 2)) (mem_phaseDomain_of_re_ne
     (ne_of_gt (K.re_apexOne_gt hz)))
-  have h := hph.comp z (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.contDiff_apexOne K.σ).contDiffAt
+  have h := hph.comp z (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiff_apexOne K.σ).contDiffAt
   exact ((((K.phase.contDiff_psi _).contDiffAt.div_const _).neg).sub
     (((contDiffAt_const.mul h).sub contDiffAt_const).div_const _)).contDiffWithinAt
 
@@ -713,7 +713,7 @@ theorem contDiffOn_betaTwo : ContDiffOn ℝ ∞ K.betaTwo (discTwo K.D) := by
   intro z hz
   have hph := contDiffAt_phaseArg (c := 3 / 2) (mem_phaseDomain_of_re_ne
     (ne_of_lt (K.re_apexTwo_lt hz)))
-  have h := hph.comp z (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.contDiff_apexTwo K.σ).contDiffAt
+  have h := hph.comp z (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiff_apexTwo K.σ).contDiffAt
   exact ((((K.phase.contDiff_psi _).contDiffAt.div_const _).neg).sub
     ((contDiffAt_const.mul h).div_const _)).contDiffWithinAt
 
@@ -723,7 +723,7 @@ theorem isLocalDiffeomorphAt_tubeOne {x : ModelCoordinates} (hd : planeOf x ∈ 
   have h := DifferentialGeometry.Analysis.isLocalDiffeomorphAt_flatTubeLift hμ K.σ.vertexOne K.a₁ K.p₁_pos.ne' K.ℓ_ne
     (isOpen_discOne K.D) K.contDiffOn_betaOne hd
   refine IsLocalDiffeomorphAt.of_eventuallyEq (Filter.Eventually.of_forall fun y => ?_) h
-  simp only [tubeOne, sOne, EuclidShape.rotOne]
+  simp only [tubeOne, sOne, Euclidean.EuclidShape.rotOne]
   congr 1
   ring
 
@@ -733,7 +733,7 @@ theorem isLocalDiffeomorphAt_tubeTwo {x : ModelCoordinates} (hd : planeOf x ∈ 
   have h := DifferentialGeometry.Analysis.isLocalDiffeomorphAt_flatTubeLift hμ K.σ.vertexTwo K.a₂ K.p₂_pos.ne' K.ℓ_ne
     (isOpen_discTwo K.D) K.contDiffOn_betaTwo hd
   refine IsLocalDiffeomorphAt.of_eventuallyEq (Filter.Eventually.of_forall fun y => ?_) h
-  simp only [tubeTwo, sTwo, EuclidShape.rotTwo]
+  simp only [tubeTwo, sTwo, Euclidean.EuclidShape.rotTwo]
   congr 1
   ring
 

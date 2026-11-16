@@ -309,7 +309,7 @@ theorem foldE₂_local_lens {p q : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.
   have hzv2 : z ≠ σ.vertexTwo := by
     rintro rfl
     have h0 : σ.etaTwoC σ.vertexTwo = σ.vertexTwo.im := by
-      simp [etaTwoC, coneHeight, coneDisc_self]
+      simp [etaTwoC, Geometry.Hyperbolic.coneHeight, Geometry.Hyperbolic.coneDisc_self]
     have := σ.vertexTwo_im_lt_foldH hθ h₁ h₂
     linarith
   have hz1 := σ.mem_domOne_of_mem_triangle hz hzv
@@ -345,7 +345,7 @@ theorem foldE₂_local_inf {p q : ℕ} {z : ℂ} (hz : z ∈ σ.triangle)
   have hzv2 : z ≠ σ.vertexTwo := by
     rintro rfl
     have h0 : σ.etaTwoC σ.vertexTwo = σ.vertexTwo.im := by
-      simp [etaTwoC, coneHeight, coneDisc_self]
+      simp [etaTwoC, Geometry.Hyperbolic.coneHeight, Geometry.Hyperbolic.coneDisc_self]
     have := σ.vertexTwo_im_lt_foldH hθ h₁ h₂
     linarith
   have hz1 := σ.mem_domOne_of_mem_triangle hz hzv
@@ -353,7 +353,7 @@ theorem foldE₂_local_inf {p q : ℕ} {z : ℂ} (hz : z ∈ σ.triangle)
   have hne2 : ∀ w ∈ σ.domZeroC, w ≠ σ.vertexTwo := by
     rintro w hw rfl
     have := hw.2
-    rw [discTwo, coneDisc_self, norm_zero, zero_re, add_zero] at this
+    rw [discTwo, Geometry.Hyperbolic.coneDisc_self, norm_zero, zero_re, add_zero] at this
     exact lt_irrefl _ this
   refine ⟨σ.cornerInfC σ.blendWeight σ.foldY₁ σ.foldY₂, σ.domOne ∩ σ.domZeroC,
     σ.isOpen_domOne.inter (σ.isOpen_domZeroC hθ), ⟨hz1, hz0⟩,
@@ -415,7 +415,7 @@ theorem foldE₂_eventually_apexTwo {p q : ℕ} :
   have hv := σ.vertexTwo_im_pos hθ
   have h2 : σ.etaTwoC σ.vertexTwo < σ.foldH := by
     have h0 : σ.etaTwoC σ.vertexTwo = σ.vertexTwo.im := by
-      simp [etaTwoC, coneHeight, coneDisc_self]
+      simp [etaTwoC, Geometry.Hyperbolic.coneHeight, Geometry.Hyperbolic.coneDisc_self]
     rw [h0]; exact σ.vertexTwo_im_lt_foldH hθ h₁ h₂
   filter_upwards [(σ.continuousAt_etaTwoC hθ hv).eventually_lt continuousAt_const h2,
     σ.regionTwoC_eventually_apex hθ h₁ h₂ (q := q)] with w hw2 hwa

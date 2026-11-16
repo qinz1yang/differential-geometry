@@ -221,7 +221,7 @@ theorem exists_uniform_collar_finite_limit {r : ℕ∞} (hr : 2 ≤ r)
         ∀ w ∈ ContMDiffRiemannianMetric.finiteMinimizingDirectionsTo (g i) {j i n} (j i x),
           (g i).inner (j i x) (mfderiv I I (j i : N → M i) x (V x)) w ≤ -α := by
   obtain ⟨α, B, hα, hB, U, hUo, hDU, hcpt, hsub, hU⟩ :=
-    exists_uniform_collar_of_frontier_finite hr G hGnorm n hDc hin hout hO hDO V hV hneg
+    Comparison.FiniteMetric.exists_uniform_collar_of_frontier_finite hr G hGnorm n hDc hin hout hO hDO V hV hneg
   refine ⟨α, B, hα, hB, U, hUo, hDU, hcpt, hsub, ?_⟩
   exact eventually_pushforward_inner_le_of_finite_limit (one_le_two.trans hr) G hGnorm g hmetric
     hK q j hexh hconv hdist hcover hcpt n V (hV.mono fun x hx => (hsub hx).2) hB

@@ -6,7 +6,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Bernstein.Truncation
 
 open DifferentialGeometry.Analysis.Parabolic (towerReactionSum TowerHeatBoundOn towerReactionSum_mono_const)
 
-open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
@@ -31,7 +30,7 @@ variable [VectorBundle Real E (TangentSpace I : M -> Type _)]
 namespace BernsteinTower
 
 omit [CompleteSpace E] [T2Space M] in
-theorem estimate_of_heat
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.BernsteinTower.Tower.estimate_of_heat
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily
       (I := I) (M := M) Real)
@@ -59,7 +58,7 @@ theorem estimate_of_heat
     (m : Nat) (c : Real) (hc : 0 <= c)
     (hlevelC : forall k : Nat, k <= m -> levelC k <= c)
     {t : Real} (htmem : t ∈ Set.Icc 0 T) (htpos : 0 < t) (x : M) :
-    w m t x <= (towerConst c aScale m) ^ 2 * K ^ 2 / t ^ m := by
+    w m t x <= (Analysis.Parabolic.BernsteinTower.towerConst c aScale m) ^ 2 * K ^ 2 / t ^ m := by
   classical
   let w' : Nat -> Real -> M -> Real := fun k =>
     if k <= m then w k else fun _ _ => 0
@@ -110,7 +109,7 @@ theorem estimate_of_heat
     have hj_le : j <= m := le_trans hjk hk
     have hkj_le : k - j <= m := le_trans (Nat.sub_le k j) hk
     rw [hw'_val_le j hj_le, hw'_val_le (k - j) hkj_le, hw'_val_le k hk]
-  let B : BernsteinTower (I := I) G :=
+  let B : Analysis.Parabolic.BernsteinTower.Tower (I := I) G :=
     { D := D
       w := w'
       wLap := wLap'
@@ -246,7 +245,7 @@ theorem estimate_of_heat
           filter_upwards with z
           exact congrArg (fun v => (⟨z, v⟩ : TotalSpace E (TangentSpace I)))
             (DifferentialGeometry.Geometry.Operator.gradientFun_const (I := I) (G.metric s) 0 z) }
-  have hkey : B.w m t x <= (towerConst B.c B.α m) ^ 2 * B.K ^ 2 / t ^ m :=
+  have hkey : B.w m t x <= (Analysis.Parabolic.BernsteinTower.towerConst B.c B.α m) ^ 2 * B.K ^ 2 / t ^ m :=
     B.estimate_div m htmem htpos x
   simp only [B] at hkey
   rw [hw'_val_le m le_rfl t x] at hkey

@@ -24,8 +24,8 @@ section Generic
 theorem ckErr_cast (H : FiniteVolumeHyperbolicModel.{u}) {A B : OrientedThreeStage.{u}}
     (h : A = B) (gA : A.Metric) (gB : B.Metric) (hg : HEq gA gB) (c : ℝ)
     (f : H.Carrier → A.Carrier) (k : ℕ) (p : H.Carrier) :
-    metricPullbackError H gA c f k p =
-      metricPullbackError H gB c (fun q => cast (congrArg OrientedThreeStage.Carrier h) (f q)) k p := by
+    Geometry.Hyperbolic.ckErr H gA c f k p =
+      Geometry.Hyperbolic.ckErr H gB c (fun q => cast (congrArg OrientedThreeStage.Carrier h) (f q)) k p := by
   subst h
   rw [eq_of_heq hg]
   rfl
@@ -115,9 +115,9 @@ theorem ckErr_liftMap (H : FiniteVolumeHyperbolicModel.{u}) (n : ℕ)
     (hl : (F.tower.history n).toHistory.activeStage r ≤ last)
     (φ : H.Carrier → (F.tower.history n).toHistory.backwardSurvivorDomain first last ordered)
     (c : ℝ) (j : ℕ) (p : H.Carrier) :
-    metricPullbackError H (postMetric F.observation (r : ℝ)) c
+    Geometry.Hyperbolic.ckErr H (postMetric F.observation (r : ℝ)) c
       (fun q => liftMap (F := F) n first last ordered r hf hl (φ q)) j p =
-    metricPullbackError H ((F.tower.history n).toHistory.stageMetric
+    Geometry.Hyperbolic.ckErr H ((F.tower.history n).toHistory.stageMetric
         ((F.tower.history n).toHistory.activeStage r) (r : ℝ)) c
       (fun q => (F.tower.history n).toHistory.backwardSurvivorMap first last ordered
         ((F.tower.history n).toHistory.activeStage r) hf hl (φ q)) j p := by

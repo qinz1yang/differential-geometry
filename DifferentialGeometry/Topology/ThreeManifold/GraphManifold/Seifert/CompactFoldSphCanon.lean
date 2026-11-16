@@ -283,10 +283,10 @@ theorem rotOne_eq_neg_sphMoeb (z : ℂ) :
   set w := exp (-((σ.θ₃ : ℂ) * I)) * z with hw
   have hu : conj (exp ((σ.θ₃ : ℂ) * I)) * exp ((σ.θ₃ : ℂ) * I) = 1 := conj_exp_mul_exp_sph σ.θ₃
   have hz : z = exp ((σ.θ₃ : ℂ) * I) * w := by
-    rw [hw, ← mul_assoc, EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
+    rw [hw, ← mul_assoc, Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
   rw [rotOne_eq_mul_sph hs, vertexOne_eq_sph]
   conv_lhs => rw [hz, mul_comm (σ.sideTanOne : ℂ), sphMoeb_mul_unit hu]
-  have := EuclidShape.exp_mul_I_mul_exp_neg σ.θ₃
+  have := Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg σ.θ₃
   linear_combination (-sphMoeb (σ.sideTanOne : ℂ) w) * this
 
 theorem tOneTwo_eq_norm_sph : σ.sphTOneTwo = ‖sphMoeb σ.vertexTwo σ.vertexOne‖ := by
@@ -345,7 +345,7 @@ theorem tri_two_sph :
   have hre : (conj (σ.rotTwo 0) * σ.rotTwo σ.vertexOne).re =
       σ.sideTanTwo * σ.sphTOneTwo * Real.cos σ.θ₂ := by
     rw [rotTwo_zero_sph hs, rotTwo_vertexOne_sph hs, map_mul, Complex.conj_ofReal,
-      EuclidShape.conj_exp_mul_I, exp_neg_ofReal_mul_I_sph]
+      Geometry.Euclidean.EuclidShape.conj_exp_mul_I, exp_neg_ofReal_mul_I_sph]
     simp only [mul_re, ofReal_re, ofReal_im, Complex.exp_ofReal_mul_I_re,
       Complex.exp_ofReal_mul_I_im, zero_mul, sub_zero, mul_im, add_zero, Real.cos_neg]
     ring
@@ -574,7 +574,7 @@ theorem conditions_one_sph {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h1
     intro h
     apply h1
     rw [vertexOne_eq_sph, ← h]
-    have := EuclidShape.exp_mul_I_mul_exp_neg σ.θ₃
+    have := Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg σ.θ₃
     linear_combination (-z) * this
   rw [← norm_exp_neg_mul_sph z]
   exact pair_conditions_sph (tOneThree_pos_sph hs) (tOneThree_le_one_sph hs)

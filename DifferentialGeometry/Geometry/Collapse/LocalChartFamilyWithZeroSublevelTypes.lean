@@ -60,7 +60,7 @@ private theorem zero_sublevel_carrier_of_types_FAMZ
           Ψ '' frontier A = frontier (Ψ '' A) := by
     have hcl : IsClosed (Ψ '' A) := hΨi ▸ isClosed_le hr continuous_const
     exact Or.inr ⟨Ψ, hΨs, hcl,
-      partialDiffeomorph_image_frontier_of_subset_source Ψ hA hΨs hcl⟩
+      Operator.partialDiffeomorph_image_frontier_of_subset_source Ψ hA hΨs hcl⟩
   rcases htypes with ⟨hu, -⟩ |
       ⟨F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, -, T₀, -, Ψ, hΨs, hΨi, -⟩ |
       ⟨F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, -, T₀, -, Ψ, hΨs, hΨi, -⟩ |

@@ -281,11 +281,11 @@ theorem exists_ball_eq_tube (z : S2) {r : ℝ} (h1 : 1 < r) (h2 : r < 5 / 2) :
     have _ : ConnectedSpace S2 := isConnected_iff_connectedSpace.mp hsp
     exact isPreconnected_univ.prod isPreconnected_Ioo
   have hne : ((univ ×ˢ Ioo (1 : ℝ) (5 / 2)) ∩ B).Nonempty := by
-    set x₀ : E3 := (2 : ℝ) • ((poleS2 : S2) : E3) with hx₀def
+    set x₀ : E3 := (2 : ℝ) • ((SphericalCapping.poleS2 : S2) : E3) with hx₀def
     have hx₀ : ‖x₀‖ = 2 := by
-      rw [hx₀def, norm_smul, norm_eq_of_mem_sphere poleS2, Real.norm_of_nonneg (by norm_num)]
+      rw [hx₀def, norm_smul, norm_eq_of_mem_sphere SphericalCapping.poleS2, Real.norm_of_nonneg (by norm_num)]
       norm_num
-    refine ⟨(Manifold.sphereDirection poleS2 x₀, ‖x₀‖), ⟨trivial, by rw [hx₀]; norm_num,
+    refine ⟨(Manifold.sphereDirection SphericalCapping.poleS2 x₀, ‖x₀‖), ⟨trivial, by rw [hx₀]; norm_num,
       by rw [hx₀]; norm_num⟩, by rw [hx₀]; norm_num, by rw [hx₀]; norm_num, x₀, rfl, ?_⟩
     exact S.shell' x₀ (by rw [hx₀]; linarith [S.r_le]) (by rw [hx₀]; norm_num)
   have hall := hconn.subset_of_closure_inter_subset hopen hne hclosed

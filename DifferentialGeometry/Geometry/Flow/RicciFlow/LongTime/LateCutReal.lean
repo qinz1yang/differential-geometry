@@ -159,7 +159,7 @@ theorem exists_lateCutFamily {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hfin : ∀ j, ⌈B.start⌉₊ ≤ j → ∀ C i, thin j C i → ∀ p,
       curvatureRadius (Geometry.Metric.Pullback.cutMetric ((slices j).componentMetric C)
         (realDec B base level two_le slices htimes hball j C) i) p ≠ ⊤)
-    (halt : ∀ w : ℝ, 0 < w → w < euclideanThreeUnitBallVolume →
+    (halt : ∀ w : ℝ, 0 < w → w < Geometry.Riemannian.euclideanThreeUnitBallVolume →
       ∃ N : ℕ, ∀ j (hj : ⌈B.start⌉₊ ≤ j), N ≤ j →
         ∀ C (i : Fin (realDec B base level two_le slices htimes hball j C).components.count),
           (∀ c : Fin B.count,

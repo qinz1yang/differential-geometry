@@ -25,7 +25,7 @@ namespace ClosedChainOrientedRowsSource
 
 variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-  {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+  {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
 
 theorem ker_projection_eq_ker_stageMap (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (st : Fin 3) (p : M.X)
     (hp : p ∈ S.chain.toChain.carrier st) :

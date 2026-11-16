@@ -112,7 +112,7 @@ theorem discCore_val_mfderiv_injective
     apply mfderiv_fiberRadiusSquared_level_ne_zero (IB := IB) hT z hz
     exact (isCriticalPointAt_transContinuousLinearEquiv_iff (IB.prod 𝓘(ℝ, F))
       (bundleRadiusBoundaryEquiv hd) (fiberRadiusSquared (F := F) (V := V)) z).mp hzero
-  have hemb := ZeroModel.SublevelEmbedding.isSmoothEmbedding_sublevel_val
+  have hemb := Manifold.RegularLevel.isSmoothEmbedding_sublevel_val
     (J := IB.prod 𝓘(ℝ, F)) (e := bundleRadiusBoundaryEquiv hd) hf hr
   let Φ : Diffeomorph (morseModelWithCornersHalfSpace m) (morseModelWithCornersHalfSpace m)
       {x : N // ‖(D.symm x).2‖ ≤ T}
@@ -153,7 +153,7 @@ theorem exists_isSmoothEmbedding_frontier_of_level
     (hcl : IsClosed (Ψ '' A)) (j : S → Nc) (hj : ContMDiff IS I3 ∞ j) (hinj : Injective j)
     (hdj : ∀ x, Injective (mfderiv IS I3 j x)) (hrange : range j = frontier (Ψ '' A)) :
     ∃ e : S → M, IsSmoothEmbedding IS I3 ∞ e ∧ range e = frontier A := by
-  have hfr := partialDiffeomorph_image_frontier_of_subset_source Ψ hA hAs hcl
+  have hfr := Operator.partialDiffeomorph_image_frontier_of_subset_source Ψ hA hAs hcl
   have hsub : range j ⊆ Ψ.symm.source := by
     rw [hrange, PartialDiffeomorph.symm_source]
     exact hcl.frontier_subset.trans (fun y ⟨x, hx, hxy⟩ => hxy ▸ Ψ.map_source (hAs hx))
@@ -207,7 +207,7 @@ theorem PointSoulCoreSublevel.frontier_standard_param (hA : IsClosed A)
     exact isClosed_le hu continuous_const
   have hfr : frontier (Ψ '' A) = {y : Nc | ‖(D.symm y).2‖ = T₀} := by
     rw [hΨA]
-    exact frontier_discCore_eq D.toHomeomorph hu hT₀
+    exact Operator.frontier_discCore_eq D.toHomeomorph hu hT₀
   let s : Metric.sphere (0 : E3) 1 → ClosedCell 3 := fun x =>
     ⟨x.val, le_of_eq (mem_sphere_zero_iff_norm.mp x.2)⟩
   have hemb := DifferentialGeometry.Topology.Handle.closedCellInclusion_isSmoothEmbedding 2
@@ -306,7 +306,7 @@ theorem CircleSoulCoreSublevel.frontier_standard_param (hA : IsClosed A)
     exact isClosed_le hu continuous_const
   have hfr : frontier (Ψ '' A) = {y : Nc | ‖(D.symm y).2‖ = T₀} := by
     rw [hΨA]
-    exact frontier_discCore_eq D.toHomeomorph hu hT₀
+    exact Operator.frontier_discCore_eq D.toHomeomorph hu hT₀
   obtain ⟨hs, hsinj, hds⟩ := collar_boundary_param DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCollar.{0}
     DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCollar_source.{0}
   let j : Torus → Nc := fun t => (Φ (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCollar.{0} (t, halfZero))).val
@@ -351,7 +351,7 @@ theorem KleinSoulCoreSublevel.frontier_standard_param (hA : IsClosed A)
     exact isClosed_le hu continuous_const
   have hfr : frontier (Ψ '' A) = {y : Nc | ‖(D.symm y).2‖ = T₀} := by
     rw [hΨA]
-    exact frontier_discCore_eq D.toHomeomorph hu hT₀
+    exact Operator.frontier_discCore_eq D.toHomeomorph hu hT₀
   obtain ⟨hs, hsinj, hds⟩ := collar_boundary_param DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusExternalCollar.{0}
     DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusExternalCollar_source.{0}
   let j : Torus → Nc := fun t => (Φ.symm (DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusExternalCollar.{0} (t, halfZero))).val
@@ -418,7 +418,7 @@ theorem ProjectiveSoulCoreSublevel.frontier_standard_param (hA : IsClosed A)
     exact isClosed_le hu continuous_const
   have hfr : frontier (Ψ '' A) = {y : Nc | ‖(D.symm y).2‖ = T₀} := by
     rw [hΨA]
-    exact frontier_discCore_eq D.toHomeomorph hu hT₀
+    exact Operator.frontier_discCore_eq D.toHomeomorph hu hT₀
   have hsph : Metric.sphere (0 : E3) 1 ⊆ cb.chart.source := fun x hx =>
     cb.closedBall_subset_source (by
       rw [mem_closedBall, dist_zero_right]

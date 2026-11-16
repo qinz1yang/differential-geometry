@@ -164,7 +164,7 @@ theorem mean_value
   have hSC : ∀ y ∈ J, |ρ (q y) - ρ i.1| ≤ 10 * Λ * ρ i.1 := fun y hy =>
     (contributor_scale P hΔ hΛ hsmall hε hσ hσε i hpxi hηx (hq y hy).1
       (hq y hy).2).1
-  have hmean := EdgeDisk.abs_weightedMean_sub_le J w (fun y => ρ (q y)) hw0 hw1 hSC
+  have hmean := Calculus.abs_weightedMean_sub_le J w (fun y => ρ (q y)) hw0 hw1 hSC
   have hpx : |ρ px - ρ i.1| ≤ 10 * Λ * ρ i.1 :=
     abs_scale_sub_le_of_coord P hΛ i hpxi (by linarith)
   have hΛ10 : 10 * Λ ≤ 1 / 4 := by nlinarith
@@ -205,7 +205,7 @@ theorem mean_deriv
   have hSC : ∀ y ∈ J, |ρ (q y) - ρ i.1| ≤ 10 * Λ * ρ i.1 := fun y hy =>
     (contributor_scale P hΔ hΛ hsmall hε hσ.le hσε i hpxi hηx (hq y hy).1
       (hq y hy).2).1
-  obtain ⟨hd, hn⟩ := EdgeDisk.weightedMean_hasFDerivAt_norm_le J w w' (fun y => ρ (q y)) hw hpart
+  obtain ⟨hd, hn⟩ := Calculus.weightedMean_hasFDerivAt_norm_le J w w' (fun y => ρ (q y)) hw hpart
     hSC hw'
   refine ⟨hd, hn.trans ?_⟩
   have hpx : |ρ px - ρ i.1| ≤ 10 * Λ * ρ i.1 :=

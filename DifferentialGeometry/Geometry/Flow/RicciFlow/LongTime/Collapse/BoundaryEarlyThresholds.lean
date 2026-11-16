@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 attribute [local instance] BoundaryStandingSequence.conn
 
 theorem exists_bdryThresholdsAugmented_of_parameter_bounds (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
-    (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) {θ ν : ℝ} (hθ : 0 < θ)
+    (hA : ∀ w, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume → 0 < A w) {θ ν : ℝ} (hθ : 0 < θ)
     (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1 / 1000000) :
     ∃ Θ : BoundaryStratumThresholds, ∀ (E : BoundaryEarlyScale Θ θ ν)
       (S : BoundaryStandingSequence K A Θ.δStar),
@@ -219,7 +219,7 @@ theorem exists_bdryThresholdsAugmented_of_parameter_bounds (K : ℕ) (hK : 10 �
     (hev Lmax hLmax o1 (eSE ▸ o2) (eSS ▸ o3) βd εN hβd hεN hεNθ)
 
 theorem exists_bdryThresholdsAugmented (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
-    (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) (θ ν : ℝ) :
+    (hA : ∀ w, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume → 0 < A w) (θ ν : ℝ) :
     ∃ Θ : BoundaryStratumThresholds, 0 < θ → θ < 1 → 0 < ν → ν < 1 / 1000000 →
       ∀ (E : BoundaryEarlyScale Θ θ ν) (S : BoundaryStandingSequence K A Θ.δStar),
       ∃ V : ℝ, E.T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < E.δ' ∧ ∀ Lmax : ℝ, 0 < Lmax → Θ.σC⁻¹ ≤ Lmax →
@@ -238,16 +238,16 @@ theorem exists_bdryThresholdsAugmented (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
     exact ⟨Θ, fun hθ hθ1 hν hν1 => absurd ⟨hθ, hθ1, hν, hν1⟩ h⟩
 
 def bdryThresholdsAugmented (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
-    (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) (θ ν : ℝ) :
+    (hA : ∀ w, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume → 0 < A w) (θ ν : ℝ) :
     BoundaryStratumThresholds :=
   Classical.choose (exists_bdryThresholdsAugmented K hK A hA θ ν)
 
 abbrev BoundaryEarlyChoicesAugmented (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
-    (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) (θ ν : ℝ) : Type :=
+    (hA : ∀ w, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume → 0 < A w) (θ ν : ℝ) : Type :=
   BoundaryEarlyScale (bdryThresholdsAugmented K hK A hA θ ν) θ ν
 
 theorem bdry_early_continuation_augmented {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
-    {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w} {θ ν : ℝ} (hθ : 0 < θ)
+    {hA : ∀ w, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume → 0 < A w} {θ ν : ℝ} (hθ : 0 < θ)
     (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1 / 1000000)
     (E : BoundaryEarlyChoicesAugmented K hK A hA θ ν)
     (S : BoundaryStandingSequence K A (bdryThresholdsAugmented K hK A hA θ ν).δStar) :

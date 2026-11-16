@@ -334,7 +334,7 @@ theorem hasDerivAt_psiOne_hcirc {z : ℂ} (hz : ‖z‖ < 1)
     funext t
     rw [psiOne, rotOne_hcirc h hz]
   rw [e]
-  exact EuclidShape.hasDerivAt_discAngle_mul_exp hψ
+  exact Geometry.Euclidean.EuclidShape.hasDerivAt_discAngle_mul_exp hψ
 
 theorem hasDerivAt_psiTwo_hcirc {z : ℂ} (hz : ‖z‖ < 1)
     (hψ : 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re) :
@@ -344,7 +344,7 @@ theorem hasDerivAt_psiTwo_hcirc {z : ℂ} (hz : ‖z‖ < 1)
     funext t
     rw [psiTwo, rotTwo_hcirc h hz]
   rw [e]
-  exact EuclidShape.hasDerivAt_discAngle_mul_exp hψ
+  exact Geometry.Euclidean.EuclidShape.hasDerivAt_discAngle_mul_exp hψ
 
 omit h in
 theorem hasDerivAt_psiThree_hcirc {z : ℂ} (hψ : 0 < ‖z‖ + z.re) :
@@ -354,15 +354,15 @@ theorem hasDerivAt_psiThree_hcirc {z : ℂ} (hψ : 0 < ‖z‖ + z.re) :
     funext t
     rw [hcirc_zero_left]
   rw [e]
-  exact EuclidShape.hasDerivAt_discAngle_mul_exp hψ
+  exact Geometry.Euclidean.EuclidShape.hasDerivAt_discAngle_mul_exp hψ
 
 theorem contDiffAt_psiOne {z : ℂ} (hz : ‖z‖ < 1) (hψ : 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re) :
     ContDiffAt ℝ ∞ (psiOne σ) z :=
-  _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.contDiffAt_discAngle_comp (contDiffAt_rotOne h hz) hψ
+  _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_discAngle_comp (contDiffAt_rotOne h hz) hψ
 
 theorem contDiffAt_psiTwo {z : ℂ} (hz : ‖z‖ < 1) (hψ : 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re) :
     ContDiffAt ℝ ∞ (psiTwo σ) z :=
-  _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.contDiffAt_discAngle_comp (contDiffAt_rotTwo h hz) hψ
+  _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_discAngle_comp (contDiffAt_rotTwo h hz) hψ
 
 theorem contDiffAt_modOne {z : ℂ} (hz : ‖z‖ < 1) (hne : hd σ 0 z ≠ 0) :
     ContDiffAt ℝ ∞ (modOne σ) z :=
@@ -500,7 +500,7 @@ theorem exists_hasDerivAt_angleCornerOne {a b β β' : ℝ} (hβ : β < β') {z 
   set sw' := deriv (timeCutoff β β') (lensCoord σ z) *
     -(2 * (exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).re / (1 - normSq (σ.rotOne z))) with hsw'
   have hsw0 : sw' ≤ 0 := by
-    apply EuclidShape.lensSwitch_deriv_nonpos hβ
+    apply Geometry.Euclidean.EuclidShape.lensSwitch_deriv_nonpos hβ
     rcases hlam with hl | hl | hl
     · left
       have : 0 ≤ 2 * (exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).re / (1 - normSq (σ.rotOne z)) :=
@@ -586,14 +586,14 @@ theorem det_fderiv_cornerOne_pos {a b β β' : ℝ} (hab : a < b) (hβ : β < β
   have key := Analysis.det_fderiv_polar (c := ((3 / 2 : ℝ) : ℂ))
     (S := hypInnerRadial σ.p₁ a b (tauOne σ)) (ρ := hd σ 0)
     (Θ := angleCornerOne σ a b β β') (N := hrad σ.vertexOne z) hSd hρ hΘd
-    (hasDerivAt_hcirc hv1 hz) (hcirc_zero hv1 hz) hργ hΘγ hρN (EuclidShape.hasDerivAt_comp_ray hΘd)
+    (hasDerivAt_hcirc hv1 hz) (hcirc_zero hv1 hz) hργ hΘγ hρN (Geometry.Euclidean.EuclidShape.hasDerivAt_comp_ray hΘd)
   rw [cross_I_mul] at key
   have hN : 0 < ‖hrad σ.vertexOne z‖ ^ 2 := by
     have := norm_pos_iff.2 (hrad_ne_zero hv1 hz hm0)
     positivity
   have hS0 := hypInnerRadial_pos (p := σ.p₁) (a := a) (b := b) (tauOne_pos h) tauOne_lt_one
     hd0 hd1
-  exact EuclidShape.det_pos_of_polar hN key (by positivity)
+  exact Geometry.Euclidean.EuclidShape.det_pos_of_polar hN key (by positivity)
 
 theorem norm_rotOne_eq_hd (z : ℂ) : ‖σ.rotOne z‖ = hd σ 0 z := norm_rotOne h z
 
@@ -610,7 +610,7 @@ theorem cornerOne_eq_apexOne {a b β β' : ℝ} (hab : a < b) (ha : 0 ≤ a) {z 
     have hr : σ.rotOne σ.vertexOne = 0 := by rw [rotOne_eq_mul_mob h, mob_self, mul_zero]
     rw [cornerOne, hypInnerRadial, h0, coneStep_eq_zero hab ha, hr]
     simp [zero_pow (by omega : σ.p₁ ≠ 0)]
-  · rw [cornerOne, angleCornerOne, hypInnerRadial, hτ, EuclidShape.polar_pow hz, norm_rotOne_eq_hd h, psiOne]
+  · rw [cornerOne, angleCornerOne, hypInnerRadial, hτ, Geometry.Euclidean.EuclidShape.polar_pow hz, norm_rotOne_eq_hd h, psiOne]
     simp only [sub_zero, one_mul, zero_mul, add_zero]
     push_cast
     ring
@@ -730,7 +730,7 @@ theorem exists_hasDerivAt_angleCornerTwo {a b β β' : ℝ} (hβ : β < β') {z 
   set sw' := deriv (timeCutoff β β') (lensCoord σ z) *
     (2 * (σ.rotTwo z).re / (1 - normSq (σ.rotTwo z))) with hsw'
   have hsw0 : 0 ≤ sw' := by
-    apply EuclidShape.lensSwitch_deriv_nonneg hβ
+    apply Geometry.Euclidean.EuclidShape.lensSwitch_deriv_nonneg hβ
     rcases hlam with hl | hl | hl
     · exact Or.inl (div_nonneg (by linarith) hden.le)
     · exact Or.inr (Or.inl hl)
@@ -812,14 +812,14 @@ theorem det_fderiv_cornerTwo_pos {a b β β' : ℝ} (hab : a < b) (hβ : β < β
   have key := Analysis.det_fderiv_polar (c := ((-(3 / 2) : ℝ) : ℂ))
     (S := hypInnerRadial σ.p₂ a b (tauTwo σ)) (ρ := hd σ 1)
     (Θ := angleCornerTwo σ a b β β') (N := hrad σ.vertexTwo z) hSd hρ hΘd
-    (hasDerivAt_hcirc hv2 hz) (hcirc_zero hv2 hz) hργ hΘγ hρN (EuclidShape.hasDerivAt_comp_ray hΘd)
+    (hasDerivAt_hcirc hv2 hz) (hcirc_zero hv2 hz) hργ hΘγ hρN (Geometry.Euclidean.EuclidShape.hasDerivAt_comp_ray hΘd)
   rw [cross_I_mul] at key
   have hN : 0 < ‖hrad σ.vertexTwo z‖ ^ 2 := by
     have := norm_pos_iff.2 (hrad_ne_zero hv2 hz hm0)
     positivity
   have hS0 := hypInnerRadial_pos (p := σ.p₂) (a := a) (b := b) (tauTwo_pos h) tauTwo_lt_one
     hd0 hd1
-  exact EuclidShape.det_pos_of_polar hN key (by positivity)
+  exact Geometry.Euclidean.EuclidShape.det_pos_of_polar hN key (by positivity)
 
 theorem norm_rotTwo_eq_hd (z : ℂ) : ‖σ.rotTwo z‖ = hd σ 1 z := norm_rotTwo h z
 
@@ -836,7 +836,7 @@ theorem cornerTwo_eq_apexTwo {a b β β' : ℝ} (hab : a < b) (ha : 0 ≤ a) {z 
     have hr : σ.rotTwo σ.vertexTwo = 0 := DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.rotTwo_vertexTwo h
     rw [cornerTwo, hypInnerRadial, h0, coneStep_eq_zero hab ha, hr]
     simp [zero_pow (by omega : σ.p₂ ≠ 0)]
-  · rw [cornerTwo, angleCornerTwo, hypInnerRadial, hτ, EuclidShape.polar_pow hz, norm_rotTwo_eq_hd h,
+  · rw [cornerTwo, angleCornerTwo, hypInnerRadial, hτ, Geometry.Euclidean.EuclidShape.polar_pow hz, norm_rotTwo_eq_hd h,
       psiTwo]
     simp only [sub_zero, one_mul, zero_mul, add_zero]
     push_cast
@@ -884,7 +884,7 @@ theorem one_le_p₃ : 1 ≤ σ.p₃ := le_trans (by norm_num) σ.two_le_p₃
 theorem contDiffAt_nuThree (w δ : ℝ) {z : ℂ} (hz : ‖z‖ < 1) (hψ : 0 < ‖z‖ + z.re)
     (h1 : hd σ 0 z ≠ 0) (h2 : hd σ 1 z ≠ 0) : ContDiffAt ℝ ∞ (nuThree σ w δ) z := by
   have hB : ContDiffAt ℝ ∞ (blendThree σ w δ) z :=
-    (contDiffAt_const.mul (((contDiffAt_const.mul (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.contDiffAt_discAngle_comp
+    (contDiffAt_const.mul (((contDiffAt_const.mul (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_discAngle_comp
       contDiffAt_id hψ)).div_const _).sub contDiffAt_const)).add (contDiffAt_const.mul
         ((contDiffAt_canon h 1 hz h2).sub (contDiffAt_canon h 0 hz h1)))
   exact (contDiff_coneStep (-w) w).contDiffAt.comp z hB
@@ -901,7 +901,7 @@ theorem contDiffAt_angleCornerThree (a b w δ : ℝ) {z : ℂ} (hz1 : z ∈ domO
     (contDiff_coneStep a b).contDiffAt.comp z (contDiffAt_norm ℝ (norm_ne_zero_iff.1 hv1.1))
   have hν := contDiffAt_nuThree h w δ hz hψ hv1.2 hv0.2
   exact ((contDiffAt_const.sub hτ).mul (contDiffAt_const.sub (contDiffAt_const.mul
-    (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.contDiffAt_discAngle_comp contDiffAt_id hψ)))).add
+    (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_discAngle_comp contDiffAt_id hψ)))).add
     (hτ.mul (((contDiffAt_const.sub hν).mul (contDiffAt_angleZeroAtThree h hz0 hpos0)).add
       (hν.mul (contDiffAt_angleOneAtThree h hz1 hpos1))))
 
@@ -1051,7 +1051,7 @@ theorem det_fderiv_cornerThree_pos {a b w δ : ℝ} (hab : a < b) (hb : b ≤ 1 
   have key := Analysis.det_fderiv_polar (c := ((0 : ℝ) : ℂ))
     (S := hypOuterRadial σ.p₃ a b (tauThree σ)) (ρ := fun u : ℂ => ‖u‖)
     (Θ := angleCornerThree σ a b w δ) (N := hrad 0 z) hSd hρ hΘd
-    (hasDerivAt_hcirc h00 hz) (hcirc_zero h00 hz) hργ hΘγ hρN (EuclidShape.hasDerivAt_comp_ray hΘd)
+    (hasDerivAt_hcirc h00 hz) (hcirc_zero h00 hz) hργ hΘγ hρN (Geometry.Euclidean.EuclidShape.hasDerivAt_comp_ray hΘd)
   rw [cross_I_mul] at key
   have hN : 0 < ‖hrad 0 z‖ ^ 2 := by
     have := norm_pos_iff.2 (hrad_ne_zero h00 hz hm0)
@@ -1064,13 +1064,13 @@ theorem det_fderiv_cornerThree_pos {a b w δ : ℝ} (hab : a < b) (hb : b ≤ 1 
     have h2 : 0 < hypOuterRadial σ.p₃ a b (tauThree σ) ‖z‖ * S' * D :=
       mul_pos_of_neg_of_neg h1 hD
     exact mul_pos h2 hd0
-  exact EuclidShape.det_pos_of_polar hN key hpos
+  exact Geometry.Euclidean.EuclidShape.det_pos_of_polar hN key hpos
 
 omit h in
 theorem cornerThree_eq_outerGerm {a b w δ : ℝ} (hab : a < b) {z : ℂ} (hd : ‖z‖ ≤ a)
     (hψ : 0 < ‖z‖ + z.re) : cornerThree σ a b w δ z = compactOuterGerm σ.p₃ z := by
   rw [cornerThree, angleCornerThree, hypOuterRadial, coneStep_eq_zero hab hd, compactOuterGerm,
-    EuclidShape.conj_div_norm_eq_exp hψ, ← Complex.exp_nat_mul]
+    Geometry.Euclidean.EuclidShape.conj_div_norm_eq_exp hψ, ← Complex.exp_nat_mul]
   simp only [sub_zero, one_mul, zero_mul, add_zero]
   rw [show ((Real.pi - σ.p₃ * discAngle z : ℝ) : ℂ) * I =
       Real.pi * I + (σ.p₃ : ℂ) * (((-discAngle z : ℝ) : ℂ) * I) by push_cast; ring,

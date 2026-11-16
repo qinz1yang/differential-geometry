@@ -30,7 +30,7 @@ theorem exists_graph_threshold_disj_of_bindings (K : ℕ) (A : ℝ → ℝ)
           (g : SmoothRiemannianMetric W.model W.Carrier)
           (B : NearlyCuspidalBoundary W g K (boundaryCounterexampleRatio D.δStar n)),
           boundaryVolumeCollapsed W g (boundaryCounterexampleRatio D.δStar n) →
-          curvatureDerivativesControlled g K A (boundaryCounterexampleRatio D.δStar n) →
+          Riemannian.curvatureDerivativesControlled g K A (boundaryCounterexampleRatio D.δStar n) →
           ∃ E : BoundaryTori W B.count,
             Nonempty (DecompositionCertificate W E) ∧
             ∀ i, Set.range (E.torusMap i) = B.component i)
@@ -39,7 +39,7 @@ theorem exists_graph_threshold_disj_of_bindings (K : ℕ) (A : ℝ → ℝ)
         Nonempty (RawGraphPresentation W) ∨
           (W.model.boundary W.Carrier = ∅ ∧ ∃ g' : SmoothRiemannianMetric W.model W.Carrier,
             Riemannian.SectionalBoundedBelow g' 0)) :
-    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
+    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Riemannian.euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier),
         staticCollapseHypotheses W g K A w₀ →

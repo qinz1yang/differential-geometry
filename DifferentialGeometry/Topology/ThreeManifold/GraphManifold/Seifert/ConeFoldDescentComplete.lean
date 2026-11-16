@@ -42,7 +42,7 @@ theorem invMatrix_det : 0 < invMatrix.det := by
 
 theorem mobiusLogMap_inv_one (p : ModelCoordinates) :
     mobiusLogMap (glOfDet invMatrix invMatrix_det) 0 p 1 =
-      -Real.log (cuspZeroHeight (logPoint p : ℂ)) := by
+      -Real.log (Hyperbolic.cuspZeroHeight (logPoint p : ℂ)) := by
   have hz := logPoint_im_pos p
   have hdet : |((glOfDet invMatrix invMatrix_det).det : ℝ)| = 1 := by
     simp [glOfDet, invMatrix, Matrix.det_fin_two_of]
@@ -51,7 +51,7 @@ theorem mobiusLogMap_inv_one (p : ModelCoordinates) :
       (logPoint p : ℂ) := by
     change ((invMatrix 1 0 : ℝ) : ℂ) * _ + ((invMatrix 1 1 : ℝ) : ℂ) = _
     simp [invMatrix]
-  rw [hden, cuspZeroHeight, ← Real.log_inv, inv_div, UpperHalfPlane.coe_im]
+  rw [hden, Hyperbolic.cuspZeroHeight, ← Real.log_inv, inv_div, UpperHalfPlane.coe_im]
 
 namespace ConeShape.FoldData
 
@@ -73,7 +73,7 @@ theorem conePoint_totalMap_eq_f {p : ModelCoordinates} (hσ : σ.θ₂ = 0)
 theorem exists_exhaustFn_eq (hσ : σ.θ₂ = 0) {p : ModelCoordinates}
     (hp : p ∈ D.descentDomain c hθ) :
     ∃ z' : ℂ, z' ∈ D.U ∧ z'.im = Real.exp (p 1) ∧
-      cuspZeroHeight z' = cuspZeroHeight (logPoint p : ℂ) ∧
+      Hyperbolic.cuspZeroHeight z' = Hyperbolic.cuspZeroHeight (logPoint p : ℂ) ∧
       D.exhaustFn.{u} c p = D.exhaust (D.f z') := by
   have hp' : (logPoint p : ℂ) ∈ D.descentBase c hθ := hp
   have him : (logPoint p : ℂ).im = Real.exp (p 1) := by rw [coe_logPoint']
@@ -87,7 +87,7 @@ theorem exists_exhaustFn_eq (hσ : σ.θ₂ = 0) {p : ModelCoordinates}
     obtain ⟨hU, hf⟩ := D.conePoint_totalMap_eq_f c hθ hσ hz hre
     refine ⟨_, hU, ?_, ?_, ?_⟩
     · rw [coe_logPoint_flipMap, σ.im_refl_zero, him]
-    · rw [coe_logPoint_flipMap, cuspZeroHeight, cuspZeroHeight, σ.im_refl_zero]
+    · rw [coe_logPoint_flipMap, Hyperbolic.cuspZeroHeight, Hyperbolic.cuspZeroHeight, σ.im_refl_zero]
       congr 1
       simp [ConeShape.refl, Complex.normSq_neg, Complex.normSq_conj]
     · rw [exhaustFn, D.mirrorMap_of_neg c h, conePoint_conjMap, hf, D.exhaust_conj]
@@ -147,16 +147,16 @@ theorem exhaustFn_eq_cuspInf (hσ : σ.θ₂ = 0) {p : ModelCoordinates}
   linarith
 
 theorem exhaustFn_eq_cuspZero (hσ : σ.θ₂ = 0) {p : ModelCoordinates}
-    (hp : p ∈ D.descentDomain c hθ) (hη : cuspZeroHeight (logPoint p : ℂ) < D.bottomHeight) :
-    D.exhaustFn.{u} c p = -Real.log (cuspZeroHeight (logPoint p : ℂ)) := by
+    (hp : p ∈ D.descentDomain c hθ) (hη : Hyperbolic.cuspZeroHeight (logPoint p : ℂ) < D.bottomHeight) :
+    D.exhaustFn.{u} c p = -Real.log (Hyperbolic.cuspZeroHeight (logPoint p : ℂ)) := by
   obtain ⟨z', hU, him, hη', he⟩ := D.exists_exhaustFn_eq c hθ hσ hp
   have hK := σ.constK_pos
   have hY := D.outerY₂_pos
-  have hpos : 0 < cuspZeroHeight (logPoint p : ℂ) := by
-    unfold cuspZeroHeight
+  have hpos : 0 < Hyperbolic.cuspZeroHeight (logPoint p : ℂ) := by
+    unfold Hyperbolic.cuspZeroHeight
     have hz := logPoint_im_pos p
     exact div_pos (Complex.normSq_pos.2 (ConeShape.ne_zero_of_im_pos hz)) hz
-  have h1 : cuspZeroHeight z' < D.cuspZeroBound := by
+  have h1 : Hyperbolic.cuspZeroHeight z' < D.cuspZeroBound := by
     rw [hη']
     exact lt_of_lt_of_le hη (min_le_left _ _)
   have hn := D.norm_f_cuspZero hσ z' hU h1
@@ -164,7 +164,7 @@ theorem exhaustFn_eq_cuspZero (hσ : σ.θ₂ = 0) {p : ModelCoordinates}
   rw [he, exhaust, hn, D.innerExhaust_coneProfile hpos (hη.le.trans (min_le_right _ _)),
     D.outerExhaust_eq_zero, zero_add]
   have hlt := D.bottomHeight_lt
-  have hG : coneProfile σ.constK (cuspZeroHeight (logPoint p : ℂ)) <
+  have hG : coneProfile σ.constK (Hyperbolic.cuspZeroHeight (logPoint p : ℂ)) <
       coneProfile σ.constK D.outerY₂ :=
     strictMonoOn_coneProfile hK hpos.le hY.le (by linarith)
   have htri : ‖D.f z'‖ ≤ ‖D.f z' + 3 / 2‖ + 3 / 2 := by
@@ -178,7 +178,7 @@ theorem exhaustFn_eq_cuspZero (hσ : σ.θ₂ = 0) {p : ModelCoordinates}
   linarith
 
 theorem lowHeight_le (hσ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈ σ.triangle)
-    (hη : D.bottomHeight ≤ cuspZeroHeight z) :
+    (hη : D.bottomHeight ≤ Hyperbolic.cuspZeroHeight z) :
     min (1 / 2) (D.bottomHeight / (2 * (1 / (1 / 2 - σ.width) ^ 2 + 1))) ≤ z.im := by
   set w := 1 / 2 - σ.width
   have hw : 0 < w := by have := σ.descentWidth_lt_half; simp only [w]; linarith
@@ -217,8 +217,8 @@ theorem lowHeight_le (hσ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈ σ.triangle)
     have : y ^ 2 / w ^ 2 = y ^ 2 * (1 / w ^ 2) := by ring
     simp only [Cw]
     nlinarith
-  have hη2 : cuspZeroHeight z ≤ y * Cw := by
-    unfold cuspZeroHeight
+  have hη2 : Hyperbolic.cuspZeroHeight z ≤ y * Cw := by
+    unfold Hyperbolic.cuspZeroHeight
     rw [div_le_iff₀ hy]
     nlinarith
   have : y * Cw < D.bottomHeight / 2 := by

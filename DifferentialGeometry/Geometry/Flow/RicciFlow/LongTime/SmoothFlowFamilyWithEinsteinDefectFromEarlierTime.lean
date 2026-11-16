@@ -57,7 +57,7 @@ theorem exists_smooth_flow_family_with_einsteinDefect_from_earlier_time {P : Ori
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
         IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
         (∀ j : ℕ, j ≤ 2 → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-          metricPullbackError H (postMetric F.observation t) t⁻¹ f j p < δ') →
+          Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ f j p < δ') →
         ∀ s ∈ Icc t (2 * t),
           ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
             (ordered : first ≤ last) (a b : ℝ) (_ : a < t) (_ : s < b)
@@ -76,7 +76,7 @@ theorem exists_smooth_flow_family_with_einsteinDefect_from_earlier_time {P : Ori
             (∀ (r : Icc (0 : ℝ) (F.tower.history n).horizon) (hr : (r : ℝ) ∈ Ico a b),
               (r : ℝ) ∈ Icc t (2 * t) →
               ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-                metricPullbackError H ((F.tower.history n).toHistory.stageMetric
+                Geometry.Hyperbolic.ckErr H ((F.tower.history n).toHistory.stageMetric
                   ((F.tower.history n).toHistory.activeStage r) r) r⁻¹
                   (fun q => (F.tower.history n).toHistory.backwardSurvivorMap first last ordered
                     ((F.tower.history n).toHistory.activeStage r) (stages r hr).1 (stages r hr).2
@@ -112,7 +112,7 @@ theorem exists_smooth_flow_family_with_einsteinDefect_from_earlier_time {P : Ori
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
           (∀ j : ℕ, j ≤ k + 3 → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-            metricPullbackError H (postMetric F.observation t) t⁻¹ f j p < δ') →
+            Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ f j p < δ') →
           ∀ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
             (ordered : first ≤ last) (a b : ℝ) (_ : a < t) (_ : 2 * t < b)
             (_ : b ≤ (F.tower.history n).horizon)
@@ -130,7 +130,7 @@ theorem exists_smooth_flow_family_with_einsteinDefect_from_earlier_time {P : Ori
             (∀ (r : Icc (0 : ℝ) (F.tower.history n).horizon) (hr : (r : ℝ) ∈ Ico a b),
               (r : ℝ) ∈ Icc t (2 * t) →
               ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-                metricPullbackError H ((F.tower.history n).toHistory.stageMetric
+                Geometry.Hyperbolic.ckErr H ((F.tower.history n).toHistory.stageMetric
                   ((F.tower.history n).toHistory.activeStage r) r) r⁻¹
                   (fun q => (F.tower.history n).toHistory.backwardSurvivorMap first last ordered
                     ((F.tower.history n).toHistory.activeStage r) (stages r hr).1 (stages r hr).2
@@ -160,7 +160,7 @@ theorem exists_smooth_flow_family_with_einsteinDefect_from_earlier_time {P : Ori
             ∀ (r : Icc (0 : ℝ) (F.tower.history n).horizon) (hr : (r : ℝ) ∈ Ico a b),
               (r : ℝ) ∈ Icc t (2 * t) → ∀ j : ℕ, j ≤ k →
               ∀ p ∈ riemannianBallOf H.metric H.basepoint R,
-                metricPullbackError H ((F.tower.history n).toHistory.stageMetric
+                Geometry.Hyperbolic.ckErr H ((F.tower.history n).toHistory.stageMetric
                   ((F.tower.history n).toHistory.activeStage r) r) r⁻¹
                   (fun q => (F.tower.history n).toHistory.backwardSurvivorMap first last ordered
                     ((F.tower.history n).toHistory.activeStage r) (stages r hr).1 (stages r hr).2
@@ -174,14 +174,14 @@ theorem exists_smooth_flow_family_with_einsteinDefect_from_earlier_time {P : Ori
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
         IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
         (∀ j : ℕ, j ≤ k + 3 → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-          metricPullbackError H (postMetric F.observation t) t⁻¹ f j p < δ') →
+          Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ f j p < δ') →
         ∃ fs : (s : ℝ) → s ∈ Icc t (2 * t) → H.Carrier → (postStage F.observation s).Carrier,
           (∀ p ∈ riemannianBallOf H.metric H.basepoint R, fs t ⟨le_rfl, by linarith⟩ p = f p) ∧
           ∀ (s : ℝ) (hs : s ∈ Icc t (2 * t)),
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fs s hs) (riemannianBallOf H.metric H.basepoint R) ∧
             Set.InjOn (fs s hs) (riemannianBallOf H.metric H.basepoint R) ∧
             (∀ j : ℕ, j ≤ k → ∀ p ∈ riemannianBallOf H.metric H.basepoint R,
-              metricPullbackError H (postMetric F.observation s) s⁻¹ (fs s hs) j p < ε) ∧
+              Geometry.Hyperbolic.ckErr H (postMetric F.observation s) s⁻¹ (fs s hs) j p < ε) ∧
             ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
               (ordered : first ≤ last) (a b : ℝ) (_ : a ≤ t) (_ : a ≤ s) (_ : s < b)
               (_ : b ≤ (F.tower.history n).horizon)
@@ -205,10 +205,10 @@ theorem exists_smooth_flow_family_with_einsteinDefect_from_earlier_time {P : Ori
   have htA : TA ≤ t := le_trans (le_max_left _ _) htT
   have htB : TB ≤ t := le_trans (le_max_right _ _) htT
   have herrA : ∀ j : ℕ, j ≤ 2 → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-      metricPullbackError H (postMetric F.observation t) t⁻¹ f j p < δA :=
+      Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ f j p < δA :=
     fun j hj p hp => lt_of_lt_of_le (herr0 j (by omega) p hp) (min_le_left _ _)
   have herrB : ∀ j : ℕ, j ≤ k + 3 → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-      metricPullbackError H (postMetric F.observation t) t⁻¹ f j p < δB :=
+      Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ f j p < δB :=
     fun j hj p hp => lt_of_lt_of_le (herr0 j (by omega) p hp) (min_le_right _ _)
   obtain ⟨n, first, last, ordered, a, b, hat, htb, hbh, stages, φ, hφ, hIC, h0, hdef⟩ :=
     hA t ht0 htA U f hU hsm hemb herrA (2 * t) ⟨by linarith, le_rfl⟩

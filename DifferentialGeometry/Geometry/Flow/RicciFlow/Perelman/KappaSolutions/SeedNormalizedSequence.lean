@@ -202,7 +202,7 @@ theorem exists_seedNormalizedSequence [I.Boundaryless]
     intro i
     rw [hdim]
     exact hN (i + N) (Nat.le_add_left N i)
-  obtain ⟨delta, hd, hzero⟩ := exists_halfEuclideanScales_tendsto_zero
+  obtain ⟨delta, hd, hzero⟩ := Geometry.Comparison.Volume.exists_halfEuclideanScales_tendsto_zero
     (I := I) (Z.atZero (I := I)) hcomplete
     (fun i => (hK (i + N)).connected) hsmall
     (hcollapse.comp (tendsto_add_atTop_nat N))

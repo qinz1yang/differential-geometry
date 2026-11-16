@@ -69,37 +69,37 @@ theorem sphereHeight_smooth : ContMDiff (𝓡 2) 𝓘(ℝ, ℝ) ∞ sphereHeight
     DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.splitCoords.toContinuousLinearMap
   exact c.contDiff.contMDiff.comp contMDiff_coe_sphere
 
-def sphereEquatorRadius (s : ℝ) : ℝ := √(1 - seamClamp s ^ 2)
+def sphereEquatorRadius (s : ℝ) : ℝ := √(1 - ThreeManifold.seamClamp s ^ 2)
 
 theorem sphereEquatorRadius_sq (s : ℝ) :
-    sphereEquatorRadius s ^ 2 = 1 - seamClamp s ^ 2 := by
+    sphereEquatorRadius s ^ 2 = 1 - ThreeManifold.seamClamp s ^ 2 := by
   apply Real.sq_sqrt
-  have hl := neg_one_le_seamClamp s
-  have hr := seamClamp_le_one s
+  have hl := ThreeManifold.neg_one_le_seamClamp s
+  have hr := ThreeManifold.seamClamp_le_one s
   nlinarith
 
 theorem sphereEquatorRadius_pos {s : ℝ} (hs : s ∈ Ioo (-1) 1) :
     0 < sphereEquatorRadius s := by
-  rw [sphereEquatorRadius, seamClamp_of_mem hs.1.le hs.2.le]
+  rw [sphereEquatorRadius, ThreeManifold.seamClamp_of_mem hs.1.le hs.2.le]
   apply Real.sqrt_pos.mpr
   nlinarith [hs.1, hs.2]
 
 def sphereEquatorMap (y : Circle × ℝ) : SphereTwo :=
-  sphereOfPlaneHeight (sphereEquatorRadius y.2 • (y.1 : ℂ)) (seamClamp y.2) (by
+  sphereOfPlaneHeight (sphereEquatorRadius y.2 • (y.1 : ℂ)) (ThreeManifold.seamClamp y.2) (by
     have hr : 0 ≤ sphereEquatorRadius y.2 := Real.sqrt_nonneg _
     rw [norm_smul, Real.norm_of_nonneg hr, Circle.norm_coe, mul_one,
       sphereEquatorRadius_sq]
     ring)
 
 def sphereEquatorInverse (x : SphereTwo) : Circle × ℝ :=
-  (unitOf (spherePlane x), sphereHeight x)
+  (ThreeManifold.unitOf (spherePlane x), sphereHeight x)
 
 theorem sphereEquatorMap_plane (y : Circle × ℝ) :
     spherePlane (sphereEquatorMap y) = sphereEquatorRadius y.2 • (y.1 : ℂ) :=
   spherePlane_ofPlaneHeight _ _ _
 
 theorem sphereEquatorMap_height (y : Circle × ℝ) :
-    sphereHeight (sphereEquatorMap y) = seamClamp y.2 :=
+    sphereHeight (sphereEquatorMap y) = ThreeManifold.seamClamp y.2 :=
   sphereHeight_ofPlaneHeight _ _ _
 
 theorem sphereEquator_height_mem {x : SphereTwo} (hx : spherePlane x ≠ 0) :
@@ -112,7 +112,7 @@ theorem sphereEquator_height_mem {x : SphereTwo} (hx : spherePlane x ≠ 0) :
 theorem sphereEquatorRadius_height (x : SphereTwo) :
     sphereEquatorRadius (sphereHeight x) = ‖spherePlane x‖ := by
   have hb := sphereHeight_bounds x
-  rw [sphereEquatorRadius, seamClamp_of_mem hb.1 hb.2]
+  rw [sphereEquatorRadius, ThreeManifold.seamClamp_of_mem hb.1 hb.2]
   have he : 1 - sphereHeight x ^ 2 = ‖spherePlane x‖ ^ 2 := by
     linarith [sphere_coordinates x]
   rw [he, Real.sqrt_sq (norm_nonneg _)]
@@ -125,8 +125,8 @@ theorem sphereEquatorRadius_smooth :
     (Real.contDiffAt_sqrt hn).comp s (contDiff_const.sub (contDiff_id.pow 2)).contDiffAt
   apply hd.contDiffWithinAt.congr
   · intro t ht
-    rw [sphereEquatorRadius, seamClamp_of_mem ht.1.le ht.2.le]
-  · rw [sphereEquatorRadius, seamClamp_of_mem hs.1.le hs.2.le]
+    rw [sphereEquatorRadius, ThreeManifold.seamClamp_of_mem ht.1.le ht.2.le]
+  · rw [sphereEquatorRadius, ThreeManifold.seamClamp_of_mem hs.1.le hs.2.le]
 
 def sphereEquatorCoordinates :
     PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (𝓡 2) (Circle × ℝ) SphereTwo ∞ where
@@ -143,19 +143,19 @@ def sphereEquatorCoordinates :
   left_inv' := by
     intro y hy
     apply Prod.ext
-    · change unitOf (spherePlane (sphereEquatorMap y)) = y.1
+    · change ThreeManifold.unitOf (spherePlane (sphereEquatorMap y)) = y.1
       rw [sphereEquatorMap_plane]
-      exact unitOf_smul (sphereEquatorRadius_pos hy) y.1
-    · exact (sphereEquatorMap_height y).trans (seamClamp_of_mem hy.1.le hy.2.le)
+      exact ThreeManifold.unitOf_smul (sphereEquatorRadius_pos hy) y.1
+    · exact (sphereEquatorMap_height y).trans (ThreeManifold.seamClamp_of_mem hy.1.le hy.2.le)
   right_inv' := by
     intro x hx
     apply sphere_ext
     · rw [sphereEquatorMap_plane]
       change sphereEquatorRadius (sphereHeight x) •
-        (unitOf (spherePlane x) : ℂ) = spherePlane x
-      rw [sphereEquatorRadius_height, norm_smul_unitOf]
+        (ThreeManifold.unitOf (spherePlane x) : ℂ) = spherePlane x
+      rw [sphereEquatorRadius_height, ThreeManifold.norm_smul_unitOf]
     · rw [sphereEquatorMap_height]
-      exact seamClamp_of_mem (sphereHeight_bounds x).1 (sphereHeight_bounds x).2
+      exact ThreeManifold.seamClamp_of_mem (sphereHeight_bounds x).1 (sphereHeight_bounds x).2
   open_source :=
     (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)
   open_target := isOpen_ne.preimage spherePlane_smooth.continuous
@@ -163,22 +163,22 @@ def sphereEquatorCoordinates :
     have ho : IsOpen {y : Circle × ℝ | -1 < y.2 ∧ y.2 < 1} :=
       (isOpen_lt continuous_const continuous_snd).inter
         (isOpen_lt continuous_snd continuous_const)
-    apply contMDiffOn_sphere_of_val ho
+    apply ThreeManifold.contMDiffOn_sphere_of_val ho
     have hs : ContMDiffOn ((𝓡 1).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
         (fun y : Circle × ℝ => y.2) {y | -1 < y.2 ∧ y.2 < 1} :=
       contMDiff_snd.contMDiffOn
     have hr := sphereEquatorRadius_smooth.contMDiffOn.comp hs (fun y hy => hy)
-    have hp := contMDiffOn_smul_of_real hr
-      (contMDiff_circle_coe.comp contMDiff_fst).contMDiffOn
+    have hp := ThreeManifold.contMDiffOn_smul_of_real hr
+      (ThreeManifold.contMDiff_circle_coe.comp contMDiff_fst).contMDiffOn
     have hh : ContMDiffOn ((𝓡 1).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
-        (fun y : Circle × ℝ => seamClamp y.2) {y | -1 < y.2 ∧ y.2 < 1} := by
+        (fun y : Circle × ℝ => ThreeManifold.seamClamp y.2) {y | -1 < y.2 ∧ y.2 < 1} := by
       apply hs.congr
       intro y hy
-      exact seamClamp_of_mem hy.1.le hy.2.le
+      exact ThreeManifold.seamClamp_of_mem hy.1.le hy.2.le
     exact DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.splitCoords.symm.contDiff.contMDiff.comp_contMDiffOn
       (hp.prodMk_space hh)
   contMDiffOn_invFun :=
-    (contMDiffOn_unitOf.comp spherePlane_smooth.contMDiffOn (fun x hx => hx)).prodMk
+    (ThreeManifold.contMDiffOn_unitOf.comp spherePlane_smooth.contMDiffOn (fun x hx => hx)).prodMk
       sphereHeight_smooth.contMDiffOn
 
 theorem sphereEquatorCoordinates_source :
@@ -198,14 +198,14 @@ theorem sphereEquator_height (t : Circle) : sphereHeight (sphereEquator t) = 0 :
 
 theorem sphere_eq_sphereEquator_of_height_zero (x : SphereTwo)
     (hx : sphereHeight x = 0) :
-    x = sphereEquator (unitOf (spherePlane x)) := by
+    x = sphereEquator (ThreeManifold.unitOf (spherePlane x)) := by
   have hn : ‖spherePlane x‖ = 1 := by
     have hc := sphere_coordinates x
     rw [hx] at hc
     nlinarith [norm_nonneg (spherePlane x)]
   apply sphere_ext
   · rw [sphereEquator_plane]
-    have hu := norm_smul_unitOf (spherePlane x)
+    have hu := ThreeManifold.norm_smul_unitOf (spherePlane x)
     rw [hn, one_smul] at hu
     exact hu.symm
   · rw [sphereEquator_height, hx]

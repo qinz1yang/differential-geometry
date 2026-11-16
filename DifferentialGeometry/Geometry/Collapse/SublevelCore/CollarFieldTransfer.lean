@@ -66,7 +66,7 @@ theorem exists_isotopy_of_collar_direction_margin
     have hpx : p ≠ x := fun h => hpWc (h ▸ hx.1)
     have hd : MDifferentiableAt I 𝓘(ℝ, ℝ) η x :=
       (hηW.contMDiffAt (hW.mem_nhds (hKW hx.2))).mdifferentiableAt (by norm_num)
-    have h := sub_mul_le_mvfderiv_of_lipschitz_sub_dist (I := I) g hEnorm hpx hd hlip
+    have h := Comparison.Soul.sub_mul_le_mvfderiv_of_lipschitz_sub_dist (I := I) g hEnorm hpx hd hlip
       (hZB x hx.1) (hdir x hx.1)
     linarith
   exact exists_isotopy_of_collar_field hη hW hηW hρ hK hKW (gradientFun (I := I) g η) hY₀ hpos₀

@@ -56,7 +56,7 @@ theorem increment_small {ψ : ℝ → ℝ} (hψm : Monotone ψ) (hψp : ∀ t, �
       linarith
     have hψy : ∀ j, ∃ m : ℤ, ψ (y j) = c j + m := fun j => by
       obtain ⟨m, hm⟩ := hmark j
-      exact ⟨m + k j, by simp only [y]; rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof.add_int_of_add_one hψp, hm]; push_cast; ring⟩
+      exact ⟨m + k j, by simp only [y]; rw [Manifold.AddCircle.add_int_of_add_one hψp, hm]; push_cast; ring⟩
     have hysep : ∀ i j, i ≠ j → g₀ ≤ |y i - y j| := fun i j hij => by
       have := hx i j hij (-(k i - k j))
       simp only [y]

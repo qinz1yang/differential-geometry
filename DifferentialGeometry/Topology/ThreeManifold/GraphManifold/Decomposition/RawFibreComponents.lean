@@ -423,7 +423,7 @@ private theorem selected_fibration :
     have hp' : ‖p.1.down‖ = 1 := hp
     exact ⟨⟨φ p, hAclU ⟨p, le_of_eq hp', rfl⟩⟩, rfl⟩
   have hconnU : IsConnected (interior (Subtype.val ⁻¹' Acl : Set U))ᶜ :=
-    @DifferentialGeometry.Geometry.Fibration.isConnected_compl_openTube U _
+    @Topology.isConnected_compl_openTube U _
       (G.components.connected i) _ hfront
   have hinteriorU : interior (Subtype.val ⁻¹' Acl : Set U) = Subtype.val ⁻¹' Aop := by
     rw [← hUopen.isOpenMap_subtype_val.preimage_interior_eq_interior_preimage
@@ -507,7 +507,7 @@ theorem exists_rawFibreComponents :
             exact mem_univ _
           obtain ⟨j, hj⟩ := mem_iUnion.mp hi
           exact mem_iUnion.mpr ⟨j, hj⟩
-      interior_connected := fun j => connectedSpace_pieceInterior_of_connectedSpace K
+      interior_connected := fun j => CompactCarrier.connectedSpace_pieceInterior_of_connectedSpace K
         (G.rawFibrePreimagePiece K ι hι j) (hc j) }
   exact ⟨D, ⟨hF⟩, rfl, fun j x => Iff.rfl⟩
 

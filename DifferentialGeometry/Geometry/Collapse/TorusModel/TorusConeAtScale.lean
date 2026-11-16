@@ -67,11 +67,11 @@ theorem torAtBig (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) (K : ℕ) 
   have hn : ((K - 1 : ℕ) : ℕ∞ω) ≤ ∞ := by simp
   have hsr : 0 < s * r := mul_pos hs hr
   have hsec : ∀ y, SectionalBoundedBelowAt (DifferentialGeometry.FlatTorus.torMetric Λ) y 0 := fun y =>
-    torMetric_sectional Λ y le_rfl
+    FlatTorus.torMetric_sectional Λ y le_rfl
   obtain ⟨φ⟩ := kleinerLottApprox_punit_of_diam_le p (isCompact_univ.isBounded) hδ hδ1 (s * r) hsr hdiam
   have hF := exists_buffered_radial_cutoff_at_scale (DifferentialGeometry.FlatTorus.torMetric Λ) (DifferentialGeometry.FlatTorus.torusMetricSpace_riemannianEDist_eq_dist Λ)
     hsr φ RadialConeData.punit
-    (fun y _ => torMetric_sectional Λ y (neg_nonpos.mpr (mul_nonneg (sq_nonneg _) (sq_nonneg _))))
+    (fun y _ => FlatTorus.torMetric_sectional Λ y (neg_nonpos.mpr (mul_nonneg (sq_nonneg _) (sq_nonneg _))))
     hε hε1 hδ2 he he1
   have hδ5 : δ < 1 / 5 := hδ2.trans_le ((min_le_left _ _).trans (by norm_num))
   have hΨ : ∀ ρ' ∈ Icc (1 / 5 : ℝ) 2, ∃ Ψ : PartialDiffeomorph I3 I3 (DifferentialGeometry.FlatTorus.Tor Λ)
@@ -98,7 +98,7 @@ theorem torAtBig (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) (K : ℕ) 
     PUnit.{1}, inferInstance, PUnit.unit, ⟨RadialConeData.punit⟩, inferInstance,
     fun τ hτ hτ1 => exists_kleinerLottApprox_rescale_point_of_compactSpace p hτ hτ1,
     DifferentialGeometry.FlatTorus.Tor Λ, inferInstance, inferInstance, inferInstance, Homeomorph.refl _,
-    fun y _ => torMetric_sectional Λ y (neg_nonpos.mpr (mul_nonneg (sq_nonneg _) (sq_nonneg _))), ⟨φ⟩, hF, hΨ⟩
+    fun y _ => FlatTorus.torMetric_sectional Λ y (neg_nonpos.mpr (mul_nonneg (sq_nonneg _) (sq_nonneg _))), ⟨φ⟩, hF, hΨ⟩
 
 theorem euclid_hmetric (a b : E3) :
     riemannianEDistOf (gE3) a b = ENNReal.ofReal (dist a b) := by
@@ -118,10 +118,10 @@ theorem torAtSmall (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {f : ℝ
   have hn : ((K - 1 : ℕ) : ℕ∞ω) ≤ ∞ := by simp
   have hsr0 : 0 < s * r := mul_pos hs hr
   have hsec : ∀ y, SectionalBoundedBelowAt (DifferentialGeometry.FlatTorus.torMetric Λ) y 0 := fun y =>
-    torMetric_sectional Λ y le_rfl
+    FlatTorus.torMetric_sectional Λ y le_rfl
   have hbuf : ∀ y ∈ Metric.ball p (400 * (s * r)),
       SectionalBoundedBelowAt (DifferentialGeometry.FlatTorus.torMetric Λ) y (-((1 / 60) ^ 2 * (s * r)⁻¹ ^ 2)) :=
-    fun y _ => torMetric_sectional Λ y (by
+    fun y _ => FlatTorus.torMetric_sectional Λ y (by
       have : 0 ≤ ((1 / 60 : ℝ) ^ 2 * ((s * r)⁻¹) ^ 2) := by positivity
       linarith)
   obtain ⟨pt, rfl⟩ := DifferentialGeometry.FlatTorus.torPi_surjective Λ p

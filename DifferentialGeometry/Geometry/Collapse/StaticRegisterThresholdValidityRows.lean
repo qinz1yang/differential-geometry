@@ -28,7 +28,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 def closedRowConclusions {K : ℕ} {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
     {R : ClosedStaticRegister D T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (F : ClosedFamilyInstanceAtRegister K R M δ εr Λz) : Prop :=
   circleCoordDifferentialAlmostIsometry F.family.toLocalChartAtlas ∧
   circleRawAlignment F.family.toLocalChartAtlas R.later.circle.E ∧
@@ -65,7 +65,7 @@ structure PartialClosedStaticThresholdValidityRows (K : ℕ) (A : ℝ → ℝ)
   C_ge : ∀ j, gafGraphConst j ≤ D.C j
   scale_budget : ∀ R : ClosedStaticRegister D T, closedScaleBudget R
   rows : ∀ (R : ClosedStaticRegister D T) (δ εr Λz : ℝ), εr < R.later.err.co.ε₀ →
-    20 * Λz ≤ R.later.split.T₀ → ∀ m (M : ClosedModel (Wseq m) (gseq m))
+    20 * Λz ≤ R.later.split.T₀ → ∀ m (M : Boundary.ClosedModel (Wseq m) (gseq m))
     (F : ClosedFamilyInstanceAtRegister K R M δ εr Λz), closedRowConclusions F
 
 namespace PartialClosedStaticThresholdValidityRows
@@ -76,9 +76,9 @@ variable {K : ℕ} {A : ℝ → ℝ} {Wseq : ℕ → CompactCarrier.{u}}
 
 theorem exists_family_rows_on_tail
     (hv : PartialClosedStaticThresholdValidityRows K A Wseq gseq D T)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m)) (R : ClosedStaticRegister D T) :
+    (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m)) (R : ClosedStaticRegister D T) :
     ∃ N : ℕ, R.later.tail ≤ N ∧ ∃ δ εr Λz : ℝ, 20 * Λz ≤ R.later.split.T₀ ∧
-      εr < R.later.err.co.ε₀ ∧ ∀ m, N ≤ m → ∃ M : ClosedModel (Wseq m) (gseq m),
+      εr < R.later.err.co.ε₀ ∧ ∀ m, N ≤ m → ∃ M : Boundary.ClosedModel (Wseq m) (gseq m),
         ∃ F : ClosedFamilyInstanceAtRegister K R M δ εr Λz, closedRowConclusions F := by
   obtain ⟨εrF, δ'F, ΛzF, h⟩ := hv.family hf
   obtain ⟨-, -, hcap, -, -, hT, δ, -, -, ht⟩ := h R
@@ -89,7 +89,7 @@ theorem exists_family_rows_on_tail
 
 theorem graph_derivative_le_C
     (hv : PartialClosedStaticThresholdValidityRows K A Wseq gseq D T) {R : ClosedStaticRegister D T}
-    {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g}
+    {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g}
     {δ εr Λz : ℝ} (F : ClosedFamilyInstanceAtRegister K R M δ εr Λz) (hF : closedRowConclusions F) (i : M.X)
     (hi : i ∈ F.family.circle.centres) :
     ∃ Φ : ℝ² → BlockSpace (fun _ : GlobalBlockIndex F.family.toLocalChartFamily F.family.zero => ℝ²),

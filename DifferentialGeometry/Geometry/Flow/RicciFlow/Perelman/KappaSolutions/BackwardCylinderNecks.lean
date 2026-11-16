@@ -67,7 +67,7 @@ theorem backwardCylinderLimit_eventually_strongNeck_with_map
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0, DifferentialGeometry.Diffeomorph.pullbackMetricCross (h t) d =
       Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num))) :
     let z := d.symm L.basepoint
-    let e := (cylinderLineTranslation z.2).trans d
+    let e := (Geometry.Metric.Cylinder.cylinderLineTranslation z.2).trans d
     e (z.1, 0) = L.basepoint ∧
       (∀ y : SpatialNeckCylinder, e y = d (y.1, y.2 + z.2)) ∧
       ∀ eps : ℝ, 0 < eps → eps < 1 / 11 → ∀ᶠ i in atTop,
@@ -79,7 +79,7 @@ theorem backwardCylinderLimit_eventually_strongNeck_with_map
           nk.map '' (univ ×ˢ ({0} : Set ℝ)) =
             (Phi.map i ∘ e) '' (univ ×ˢ ({0} : Set ℝ)) := by
   let z := d.symm L.basepoint
-  let e := (cylinderLineTranslation z.2).trans d
+  let e := (Geometry.Metric.Cylinder.cylinderLineTranslation z.2).trans d
   obtain ⟨hmarked, hmap, hemetric⟩ := cylinderLineTranslation_centered_pullback h d hmetric L.basepoint
   have hterminal : DifferentialGeometry.Diffeomorph.pullbackMetricCross L.metric e =
       Geometry.Metric.Cylinder.doubleSphereCylinderMetric := by

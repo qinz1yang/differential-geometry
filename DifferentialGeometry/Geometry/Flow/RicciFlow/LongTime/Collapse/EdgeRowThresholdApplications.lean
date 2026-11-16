@@ -100,8 +100,8 @@ theorem edgeSourceSlab_fibre_homeomorph_closedCell_threshold {Δ σ ε μ τ : �
   obtain ⟨hΨ, hB, hreg, hregb, hrest⟩ :=
     hrow (-(2 * Δ)) (2 * Δ) (by linarith only [hΔ0])
       ⟨by linarith only [hΔ0], by linarith only [hΔ0]⟩ (by linarith only [hΔ0])
-  let _ := chartedSpaceTransHomeomorph (M := O) euclideanThreeProdHomeomorph
-  have _ : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ O := edgeSource_isManifold
+  let _ := chartedSpaceTransHomeomorph (M := O) Manifold.euclideanThreeProdHomeomorph
+  have _ : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ O := Manifold.edgeSource_isManifold
   let _ := regularSublevelChartedSpace finrank_real_prod_euclideanTwo hΨ hB hreg hregb
   obtain ⟨hφ, hc, hconn, -⟩ := hrest
   obtain ⟨φ⟩ := hφ

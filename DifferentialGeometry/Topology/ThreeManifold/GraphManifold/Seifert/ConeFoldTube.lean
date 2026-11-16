@@ -70,7 +70,7 @@ theorem mulLeftEquiv_apply (d : ℂ) (hd : d ≠ 0) (w : ℂ) : mulLeftEquiv d h
 
 theorem isLocalDiffeomorphAt_coneDisc_prod {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) (s : ℝ) :
     IsLocalDiffeomorphAt 𝓘(ℝ, ℂ × ℝ) 𝓘(ℝ, ℂ × ℝ) ∞
-      (fun y : ℂ × ℝ => (coneDisc v y.1, y.2)) (z, s) := by
+      (fun y : ℂ × ℝ => (Hyperbolic.coneDisc v y.1, y.2)) (z, s) := by
   set d := (v - conj v) / (z - conj v) ^ 2 with hd
   have hd0 : d ≠ 0 := by
     have h2 : v - conj v ≠ 0 := by
@@ -78,7 +78,7 @@ theorem isLocalDiffeomorphAt_coneDisc_prod {v z : ℂ} (hv : 0 < v.im) (hz : 0 <
       have := congrArg Complex.im h
       simp at this
       linarith
-    exact div_ne_zero h2 (pow_ne_zero _ (sub_conj_ne_zero hv hz))
+    exact div_ne_zero h2 (pow_ne_zero _ (Hyperbolic.sub_conj_ne_zero hv hz))
   refine
     DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_contMDiffOn_of_hasMFDerivAt_equiv
     _ (U := {y : ℂ × ℝ | 0 < y.1.im}) ?_ ?_ (z, s) hz
@@ -91,7 +91,7 @@ theorem isLocalDiffeomorphAt_coneDisc_prod {v z : ℂ} (hv : 0 < v.im) (hz : 0 <
   · refine HasFDerivAt.hasMFDerivAt ?_
     have hfst : HasFDerivAt (Prod.fst : ℂ × ℝ → ℂ) (ContinuousLinearMap.fst ℝ ℂ ℝ) (z, s) :=
       hasFDerivAt_fst
-    have h1 : HasFDerivAt (coneDisc v ∘ Prod.fst)
+    have h1 : HasFDerivAt (Hyperbolic.coneDisc v ∘ Prod.fst)
         (((ContinuousLinearMap.smulRight (1 : ℂ →L[ℂ] ℂ) d).restrictScalars ℝ).comp
           (ContinuousLinearMap.fst ℝ ℂ ℝ)) (z, s) :=
       ((hasDerivAt_coneDisc hv hz).hasFDerivAt.restrictScalars ℝ).comp (z, s) hfst
@@ -116,7 +116,7 @@ def tubeOf (w : ℂ) (s : ℝ) : PlaneLift.{u} × Circle :=
   (ULift.up (3 * w * (Circle.exp (2 * Real.pi * c.a * s) : ℂ)),
     Circle.exp (2 * Real.pi * c.p * s))
 
-def coneTube (v z : ℂ) (s : ℝ) : PlaneLift.{u} × Circle := c.tubeOf (coneDisc v z) s
+def coneTube (v z : ℂ) (s : ℝ) : PlaneLift.{u} × Circle := c.tubeOf (Hyperbolic.coneDisc v z) s
 
 def tubeModel (x : ModelCoordinates) : PlaneLift.{u} × Circle := c.tubeOf (planeOf x) (x 2)
 
@@ -128,7 +128,7 @@ theorem tubeOf_fst_down (w : ℂ) (s : ℝ) :
 theorem tubeOf_snd (w : ℂ) (s : ℝ) :
     (c.tubeOf.{u} w s).2 = Circle.exp (2 * Real.pi * c.p * s) := rfl
 
-theorem coneTube_eq (v z : ℂ) (s : ℝ) : c.coneTube.{u} v z s = c.tubeOf (coneDisc v z) s := rfl
+theorem coneTube_eq (v z : ℂ) (s : ℝ) : c.coneTube.{u} v z s = c.tubeOf (Hyperbolic.coneDisc v z) s := rfl
 
 theorem p_ne_zero : (c.p : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne c.p)
 
@@ -156,7 +156,7 @@ theorem conePoint_tubeOf (w : ℂ) (s : ℝ) :
   ring
 
 theorem conePoint_coneTube (v z : ℂ) (s : ℝ) :
-    c.conePoint (c.coneTube.{u} v z s) = 3 / 2 + coneDisc v z ^ c.p / 2 :=
+    c.conePoint (c.coneTube.{u} v z s) = 3 / 2 + Hyperbolic.coneDisc v z ^ c.p / 2 :=
   c.conePoint_tubeOf _ s
 
 theorem conePoint_coneTube_vertexOne (σ : ConeShape) (z : ℂ) (s : ℝ) :
@@ -253,7 +253,7 @@ theorem tubeOf_eq_tubeOf_iff (w w' : ℂ) (s s' : ℝ) :
 
 theorem coneTube_eq_coneTube_iff (v z z' : ℂ) (s s' : ℝ) :
     c.coneTube.{u} v z s = c.coneTube v z' s' ↔
-      ∃ k n : ℤ, coneDisc v z' = (Circle.exp (2 * Real.pi * k / c.p) : ℂ) * coneDisc v z ∧
+      ∃ k n : ℤ, Hyperbolic.coneDisc v z' = (Circle.exp (2 * Real.pi * k / c.p) : ℂ) * Hyperbolic.coneDisc v z ∧
         s' = s + k * c.q / c.p + n :=
   c.tubeOf_eq_tubeOf_iff _ _ s s'
 
@@ -289,7 +289,7 @@ theorem coneTube_refl (σ : ConeShape) (hθ : σ.θ₁ * c.p = Real.pi) {z : ℂ
     linarith
   have hθ' : 2 * σ.θ₁ = 2 * Real.pi * 1 / c.p := by
     rw [mul_one, eq_div_iff hp, mul_assoc, hθ]
-  have h := c.tubeOf_rotate.{u} (coneDisc σ.vertexOne z) s 1 0
+  have h := c.tubeOf_rotate.{u} (Hyperbolic.coneDisc σ.vertexOne z) s 1 0
   rw [Int.cast_zero, zero_mul, add_zero, Int.cast_one, one_mul] at h
   rw [coneTube_eq, coneTube_eq, σ.coneDisc_vertexOne_refl_two hc, σ.coneDisc_vertexOne_refl_one,
     Complex.conj_conj, ← h]

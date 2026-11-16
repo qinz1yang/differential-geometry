@@ -45,7 +45,7 @@ theorem centered_affine_c1_of_common_directions {k m : ℕ}
       max ‖F x - (A (G x) + b)‖ ‖mvfderiv I F x - A.comp (mvfderiv I G x)‖ ≤
         2 * max 1 L * Real.sqrt (k * (4 * ε + ε ^ 2)) := by
   have hc : 0 ≤ 2 * Real.sqrt (k * (4 * ε + ε ^ 2)) := by positivity
-  have hh := centered_affine_c1_of_mfderiv_bound g hmetric F G A p hL hc hF hG
+  have hh := Comparison.centered_affine_c1_of_mfderiv_bound g hmetric F G A p hL hc hF hG
     (fun x hx => DifferentialGeometry.Analysis.norm_sub_le_of_common_directions
       (mvfderiv I F x) (mvfderiv I G x) A hA hε (hrows x hx) (hDG x hx) (htests x hx))
   dsimp only at hh ⊢

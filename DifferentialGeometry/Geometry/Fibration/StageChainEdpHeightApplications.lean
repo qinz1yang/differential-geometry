@@ -131,7 +131,7 @@ theorem edge_vertical_rank {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
       ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩ (C.E p)) / ρ j| < 4 * Δ)
     (hT4 : EuclideanSpace.proj (0 : Fin 2)
       (gafHeightVector L.toLocalChartFamily L.zero (C.E p)) / C.scale p = 4 * Δ) :
-    Function.Surjective (mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates
+    Function.Surjective (mvfderiv 𝓘(ℝ, E3) (Comparison.Toponogov.edgeReferenceCoordinates
       ![fun z => EuclideanSpace.proj (0 : Fin 2) (gafEdgeVector L.toLocalChartFamily L.zero
           ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩ (C.E z)) / ρ j,
         fun z => EuclideanSpace.proj (0 : Fin 2)

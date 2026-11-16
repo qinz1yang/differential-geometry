@@ -108,7 +108,7 @@ theorem rescaled_metricDerivNorm_duhamel {D : RealTimeInterval}
       _ = η / s := by field_simp
       _ ≤ η / t := div_le_div_of_nonneg_left hη ht hs.1.le
   intro s hs x hx
-  exact metricDerivNorm_le_of_closed_evolution (rescaledMetric S.base.metric t ht) t u
+  exact Geometry.Metric.metricDerivNorm_le_of_closed_evolution (rescaledMetric S.base.metric t ht) t u
     (rescaled_hgram S.base.metric ht hgram) h N Ev K (η / t) (div_nonneg hη ht.le)
     hev hb s hs t ⟨le_rfl, htu⟩ x hx
 

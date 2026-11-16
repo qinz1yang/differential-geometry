@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 universe u
 
 theorem a01_of_closed (K : ℕ) (hK : staticDerivativeOrder ≤ K) (A : ℝ → ℝ) :
-    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
+    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Riemannian.euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier),
         (∀ p, curvatureRadius g p ≠ ⊤) → closedCollapseHypotheses W g K A w₀ →

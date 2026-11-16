@@ -34,7 +34,7 @@ abbrev torCarrier (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) : Compact
   NoCuts.carrier (torManifold Λ)
 
 def torClosedModel (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) :
-    ClosedModel (torCarrier Λ) (DifferentialGeometry.FlatTorus.torMetric Λ) where
+    Boundary.ClosedModel (torCarrier Λ) (DifferentialGeometry.FlatTorus.torMetric Λ) where
   X := DifferentialGeometry.FlatTorus.Tor Λ
   mX := DifferentialGeometry.FlatTorus.torusMetricSpace Λ
   ψ := Diffeomorph.refl 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.Tor Λ) ∞
@@ -42,7 +42,7 @@ def torClosedModel (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) :
   metric_eq := (Diffeomorph.pullbackMetricCross_refl _).symm
   hmetric := DifferentialGeometry.FlatTorus.torusMetricSpace_riemannianEDist_eq_dist Λ
 
-theorem torCarrier_facts (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) : ClosedMemberFacts (torCarrier Λ) :=
+theorem torCarrier_facts (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) : Boundary.ClosedMemberFacts (torCarrier Λ) :=
   ⟨closedCarrier_boundary_eq_empty (torManifold Λ), inferInstance⟩
 
 theorem torClosedModel_X (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) :
@@ -79,7 +79,7 @@ variable {D : ClosedEarlyData} {T : ClosedStaticThresholds D} (R : ClosedStaticR
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC D))
   (hlc : T.threeSplittingExclusionBound ≤ threeSplittingExclusionThreshold.{0, 0})
 
-abbrev torRegModel : ClosedModel
+abbrev torRegModel : Boundary.ClosedModel
     (torCarrier (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos))
     (DifferentialGeometry.FlatTorus.torMetric (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos)) :=
   torClosedModel (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos)

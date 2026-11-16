@@ -64,7 +64,7 @@ theorem exists_modelFamilyCover_of_decaying_accuracy {P : OrientedThreeStage.{u}
             ((NormedSpace.fromTangentSpace (𝕜 := ℝ) μ).symm (1 : ℝ));
           H.metric.inner (E j (μ, p)) v v ≤ η j ^ 2) ∧
         (∀ j, ∀ μ ∈ Icc (0 : ℝ) 1, ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-          metricPullbackError H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j) ∧
+          Geometry.Hyperbolic.ckErr H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j) ∧
         (∀ j (h1 : 2 ^ (j + 1) * T ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T))
             (h2 : 2 ^ (j + 1) * T ∈ Icc (2 ^ (j + 1) * T) (2 ^ (j + 1 + 1) * T)),
           ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * ρ j),
@@ -73,7 +73,7 @@ theorem exists_modelFamilyCover_of_decaying_accuracy {P : OrientedThreeStage.{u}
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
           Set.InjOn (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
           ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-            metricPullbackError H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) ∧
+            Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) ∧
         (∀ j (s : ℝ), s ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T) →
         ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
           (ordered : first ≤ last) (a b : ℝ) (_ : a < s) (_ : s < b)
@@ -115,7 +115,7 @@ theorem exists_modelFamilyCover_of_decaying_accuracy {P : OrientedThreeStage.{u}
         riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t) ∧
       (∀ t (ht : start ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹),
-          metricPullbackError H (postMetric F.observation t) t⁻¹ (map t ht) k p < α t) ∧
+          Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (map t ht) k p < α t) ∧
       (∀ Ω' : TopologicalSpace.Opens (ℝ × H.Carrier), Ω' ≤ Ω →
         ∀ t (_ht : start ≤ t), ∀ x ∈ sourceSlice Ω' t,
           Nonempty (PersistentModelPatch F H start α (sourceSlice Ω') map t x)) ∧
@@ -143,7 +143,7 @@ theorem exists_modelFamilyCover_of_decaying_accuracy {P : OrientedThreeStage.{u}
         (2 * (α i t)⁻¹) ⊆ sourceSlice (Ω i) t) ∧
       (∀ i t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α i t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (α i t)⁻¹),
-          LongTime.metricPullbackError (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
+          Geometry.Hyperbolic.ckErr (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
       (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice (Ω i) t,
         Nonempty (PersistentModelPatch F (model i) (start i) (α i)
           (sourceSlice (Ω i)) (map i) t x))) →
@@ -169,7 +169,7 @@ theorem exists_modelFamilyCover_of_decaying_accuracy {P : OrientedThreeStage.{u}
             ((NormedSpace.fromTangentSpace (𝕜 := ℝ) μ).symm (1 : ℝ));
           H.metric.inner (E j (μ, p)) v v ≤ η j ^ 2) ∧
         (∀ j, ∀ μ ∈ Icc (0 : ℝ) 1, ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-          metricPullbackError H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j) ∧
+          Geometry.Hyperbolic.ckErr H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j) ∧
         (∀ j (h1 : 2 ^ (j + 1) * T ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T))
             (h2 : 2 ^ (j + 1) * T ∈ Icc (2 ^ (j + 1) * T) (2 ^ (j + 1 + 1) * T)),
           ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * ρ j),
@@ -178,7 +178,7 @@ theorem exists_modelFamilyCover_of_decaying_accuracy {P : OrientedThreeStage.{u}
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
           Set.InjOn (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
           ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-            metricPullbackError H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) ∧
+            Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) ∧
         (∀ j (s : ℝ), s ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T) →
         ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
           (ordered : first ≤ last) (a b : ℝ) (_ : a < s) (_ : s < b)
@@ -220,7 +220,7 @@ theorem exists_modelFamilyCover_of_decaying_accuracy {P : OrientedThreeStage.{u}
       (∀ t, sH ≤ t → riemannianBallOf H.metric H.basepoint (2 * (αH t)⁻¹) ⊆ sourceSlice ΩH t) →
       (∀ t (ht : sH ≤ t), ∀ k : ℕ, k ≤ max K ⌈(αH t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (αH t)⁻¹),
-          LongTime.metricPullbackError H (postMetric F.observation t) t⁻¹ (mapH t ht) k p < αH t) →
+          Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (mapH t ht) k p < αH t) →
       ∀ R : ℝ, ∃ w : ℝ, 0 < w ∧ ∃ T : ℝ, ∀ t (ht : sH ≤ t), T ≤ t →
         ∀ y ∈ riemannianBallOf H.metric H.basepoint R, ∃ r : ℝ, 0 < r ∧
           curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (hsH.trans_le ht))
@@ -243,7 +243,7 @@ theorem exists_modelFamilyCover_of_decaying_accuracy {P : OrientedThreeStage.{u}
         (2 * (α i t)⁻¹) ⊆ sourceSlice (Ω i) t) ∧
       (∀ i t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α i t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (α i t)⁻¹),
-          LongTime.metricPullbackError (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
+          Geometry.Hyperbolic.ckErr (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
       (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice (Ω i) t,
         Nonempty (PersistentModelPatch F (model i) (start i) (α i)
           (sourceSlice (Ω i)) (map i) t x))) →       (∃ Td : ℝ, ∀ t (i j : Fin count) (hi : start i ≤ t) (hj : start j ≤ t), Td ≤ t → i ≠ j →
@@ -267,7 +267,7 @@ theorem exists_modelFamilyCover_of_decaying_accuracy {P : OrientedThreeStage.{u}
         (2 * (α i t)⁻¹) ⊆ sourceSlice (Ω i) t) ∧
       (∀ i t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α i t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (α i t)⁻¹),
-          LongTime.metricPullbackError (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
+          Geometry.Hyperbolic.ckErr (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
       (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice (Ω i) t,
         Nonempty (PersistentModelPatch F (model i) (start i) (α i)
           (sourceSlice (Ω i)) (map i) t x)) ∧

@@ -43,7 +43,7 @@ theorem step_property_of_bounded_window_thickness {P : OrientedThreeStage.{u}} {
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
           (∀ k : ℕ, k ≤ n + 1 → ∀ p ∈ riemannianClosedBallOf H.metric o ξ⁻¹,
-            LongTime.metricPullbackError H H'.metric 1 f k p < ξ / 3) →
+            Hyperbolic.ckErr H H'.metric 1 f k p < ξ / 3) →
           ∃ e : H.Carrier ≃ H'.Carrier, ContMDiff (𝓡 3) (𝓡 3) ∞ e ∧
             ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm ∧
             (∀ p, localPullInner H'.metric e p = H.metric.inner p) ∧
@@ -61,7 +61,7 @@ theorem step_property_of_bounded_window_thickness {P : OrientedThreeStage.{u}} {
           riemannianBallOf H.metric o (2 * R) ⊆ U → ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
           (∀ j : ℕ, j ≤ m → ∀ p ∈ riemannianBallOf H.metric o (2 * R),
-            LongTime.metricPullbackError H H'.metric 1 f j p < δ) →
+            Hyperbolic.ckErr H H'.metric 1 f j p < δ) →
           (∀ p ∈ riemannianBallOf H.metric o R,
             riemannianEDistOf H'.metric (e p) (f p) < ENNReal.ofReal θ) →
           (∀ p ∈ O, riemannianEDistOf H.metric p (e.symm (f p)) < ENNReal.ofReal ρ) ∧
@@ -79,7 +79,7 @@ theorem step_property_of_bounded_window_thickness {P : OrientedThreeStage.{u}} {
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ q (riemannianBallOf H.metric H.basepoint (4 * R'')) →
           Set.InjOn q (riemannianBallOf H.metric H.basepoint (4 * R'')) →
           (∀ k'' : ℕ, k'' ≤ k₀ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
-            metricPullbackError H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
+            Hyperbolic.ckErr H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
           ∀ y ∈ riemannianBallOf H.metric H.basepoint (a + 1), ∃ r : ℝ, 0 < r ∧
             curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le hT₀ hs))
               (postMetric F.observation s)) (q y) = ENNReal.ofReal r ∧
@@ -92,14 +92,14 @@ theorem step_property_of_bounded_window_thickness {P : OrientedThreeStage.{u}} {
       ContMDiffOn (𝓡 3) (𝓡 3) ∞ q (riemannianBallOf H.metric H.basepoint (4 * R'')) →
       Set.InjOn q (riemannianBallOf H.metric H.basepoint (4 * R'')) →
       (∀ k'' : ℕ, k'' ≤ k₁ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
-        metricPullbackError H (postMetric F.observation t₂) t₂⁻¹ q k'' p < ε₁) →
+        Hyperbolic.ckErr H (postMetric F.observation t₂) t₂⁻¹ q k'' p < ε₁) →
       ∃ (φ : H.Carrier → (postStage F.observation t₂).Carrier)
         (U' : TopologicalSpace.Opens H.Carrier) (y₀ : H.Carrier),
         riemannianBallOf H.metric y₀ (4 * (βw t₂)⁻¹) ⊆ U' ∧
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U' ∧
         IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U' => φ x) ∧
         (∀ k : ℕ, k ≤ ⌈(βw t₂)⁻¹⌉₊ → ∀ p ∈ riemannianBallOf H.metric y₀ (4 * (βw t₂)⁻¹),
-          metricPullbackError H (postMetric F.observation t₂) t₂⁻¹ φ k p < βw t₂) ∧
+          Hyperbolic.ckErr H (postMetric F.observation t₂) t₂⁻¹ φ k p < βw t₂) ∧
         φ y₀ = q H.basepoint) :
   ∃ βw : ℝ → ℝ, (∀ t, 0 < βw t) ∧ Filter.Tendsto βw Filter.atTop (nhds 0) ∧
       ∀ (ε R : ℝ) (k : ℕ), 0 < ε → 0 < R → ∃ (ε' R' : ℝ) (k' : ℕ), 0 < ε' ∧ 0 < R' ∧
@@ -110,7 +110,7 @@ theorem step_property_of_bounded_window_thickness {P : OrientedThreeStage.{u}} {
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f s hs) (riemannianBallOf H.metric H.basepoint (4 * R')) ∧
             Set.InjOn (f s hs) (riemannianBallOf H.metric H.basepoint (4 * R')) ∧
             ∀ k'' : ℕ, k'' ≤ k' → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R'),
-              metricPullbackError H (postMetric F.observation s) s⁻¹ (f s hs) k'' p < ε') →
+              Hyperbolic.ckErr H (postMetric F.observation s) s⁻¹ (f s hs) k'' p < ε') →
         ∃ (E : ℝ × H.Carrier → H.Carrier)
           (g₂ : H.Carrier → (postStage F.observation t₂).Carrier),
           (∃ U : TopologicalSpace.Opens H.Carrier,
@@ -118,7 +118,7 @@ theorem step_property_of_bounded_window_thickness {P : OrientedThreeStage.{u}} {
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ g₂ U ∧
             IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => g₂ x) ∧
             ∀ k : ℕ, k ≤ ⌈(βw t₂)⁻¹⌉₊ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (βw t₂)⁻¹),
-              metricPullbackError H (postMetric F.observation t₂) t₂⁻¹ g₂ k p < βw t₂) ∧
+              Hyperbolic.ckErr H (postMetric F.observation t₂) t₂⁻¹ g₂ k p < βw t₂) ∧
           ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞ E ∧
           (∀ μ, ContMDiff (𝓡 3) (𝓡 3) ∞ (fun p => E (μ, p)) ∧
             Function.Bijective (fun p => E (μ, p))) ∧
@@ -129,7 +129,7 @@ theorem step_property_of_bounded_window_thickness {P : OrientedThreeStage.{u}} {
               ((NormedSpace.fromTangentSpace (𝕜 := ℝ) μ).symm (1 : ℝ));
             H.metric.inner (E (μ, p)) v v ≤ ε ^ 2) ∧
           (∀ μ ∈ Icc (0 : ℝ) 1, ∀ i : ℕ, i ≤ k → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R),
-            metricPullbackError H H.metric 1 (fun x => E (μ, x)) i p ≤ ε) ∧
+            Hyperbolic.ckErr H H.metric 1 (fun x => E (μ, x)) i p ≤ ε) ∧
           (∀ (h1 : t₂ ∈ Icc t t₂), ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R), f t₂ h1 (E (1, p)) = g₂ p) ∧
           (∀ s (hs : s ∈ Icc t t₂) (μ : ℝ), ∀ y ∈ riemannianBallOf H.metric H.basepoint (a), ∃ r : ℝ, 0 < r ∧
             curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le ht hs.1))
@@ -252,7 +252,7 @@ theorem exists_sliceApprox_ambientIsotopy {P : OrientedThreeStage.{u}} {g : P.Me
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
           (∀ k : ℕ, k ≤ n + 1 → ∀ p ∈ riemannianClosedBallOf H.metric o ξ⁻¹,
-            LongTime.metricPullbackError H H'.metric 1 f k p < ξ / 3) →
+            Hyperbolic.ckErr H H'.metric 1 f k p < ξ / 3) →
           ∃ e : H.Carrier ≃ H'.Carrier, ContMDiff (𝓡 3) (𝓡 3) ∞ e ∧
             ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm ∧
             (∀ p, localPullInner H'.metric e p = H.metric.inner p) ∧
@@ -270,7 +270,7 @@ theorem exists_sliceApprox_ambientIsotopy {P : OrientedThreeStage.{u}} {g : P.Me
           riemannianBallOf H.metric o (2 * R) ⊆ U → ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
           (∀ j : ℕ, j ≤ m → ∀ p ∈ riemannianBallOf H.metric o (2 * R),
-            LongTime.metricPullbackError H H'.metric 1 f j p < δ) →
+            Hyperbolic.ckErr H H'.metric 1 f j p < δ) →
           (∀ p ∈ riemannianBallOf H.metric o R,
             riemannianEDistOf H'.metric (e p) (f p) < ENNReal.ofReal θ) →
           (∀ p ∈ O, riemannianEDistOf H.metric p (e.symm (f p)) < ENNReal.ofReal ρ) ∧
@@ -288,7 +288,7 @@ theorem exists_sliceApprox_ambientIsotopy {P : OrientedThreeStage.{u}} {g : P.Me
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ q (riemannianBallOf H.metric H.basepoint (4 * R'')) →
           Set.InjOn q (riemannianBallOf H.metric H.basepoint (4 * R'')) →
           (∀ k'' : ℕ, k'' ≤ k₀ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
-            metricPullbackError H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
+            Hyperbolic.ckErr H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
           ∀ y ∈ riemannianBallOf H.metric H.basepoint (a + 1), ∃ r : ℝ, 0 < r ∧
             curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le hT₀ hs))
               (postMetric F.observation s)) (q y) = ENNReal.ofReal r ∧
@@ -301,14 +301,14 @@ theorem exists_sliceApprox_ambientIsotopy {P : OrientedThreeStage.{u}} {g : P.Me
       ContMDiffOn (𝓡 3) (𝓡 3) ∞ q (riemannianBallOf H.metric H.basepoint (4 * R'')) →
       Set.InjOn q (riemannianBallOf H.metric H.basepoint (4 * R'')) →
       (∀ k'' : ℕ, k'' ≤ k₁ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
-        metricPullbackError H (postMetric F.observation t₂) t₂⁻¹ q k'' p < ε₁) →
+        Hyperbolic.ckErr H (postMetric F.observation t₂) t₂⁻¹ q k'' p < ε₁) →
       ∃ (φ : H.Carrier → (postStage F.observation t₂).Carrier)
         (U' : TopologicalSpace.Opens H.Carrier) (y₀ : H.Carrier),
         riemannianBallOf H.metric y₀ (4 * (βw t₂)⁻¹) ⊆ U' ∧
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U' ∧
         IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U' => φ x) ∧
         (∀ k : ℕ, k ≤ ⌈(βw t₂)⁻¹⌉₊ → ∀ p ∈ riemannianBallOf H.metric y₀ (4 * (βw t₂)⁻¹),
-          metricPullbackError H (postMetric F.observation t₂) t₂⁻¹ φ k p < βw t₂) ∧
+          Hyperbolic.ckErr H (postMetric F.observation t₂) t₂⁻¹ φ k p < βw t₂) ∧
         φ y₀ = q H.basepoint) :
     ∃ β : ℝ → ℝ, (∀ t, 0 < β t) ∧ Filter.Tendsto β Filter.atTop (nhds 0) ∧
       (∃ I : ℕ, ∀ i : ℕ, I ≤ i →
@@ -318,7 +318,7 @@ theorem exists_sliceApprox_ambientIsotopy {P : OrientedThreeStage.{u}} {g : P.Me
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => sliceApprox S H Φ i x) ∧
           ∀ k : ℕ, k ≤ ⌈(β (S.slices i).time)⁻¹⌉₊ →
             ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (β (S.slices i).time)⁻¹),
-            metricPullbackError H (postMetric F.observation (S.slices i).time) (S.slices i).time⁻¹
+            Hyperbolic.ckErr H (postMetric F.observation (S.slices i).time) (S.slices i).time⁻¹
               (sliceApprox S H Φ i) k p < β (S.slices i).time) ∧
       ∀ (ε R : ℝ) (k : ℕ), 0 < ε → 0 < R → ∃ (ε' R' : ℝ) (k' : ℕ), 0 < ε' ∧ 0 < R' ∧
         ε' ≤ ε ∧ R ≤ R' ∧ k ≤ k' ∧ ∃ Te : ℝ,
@@ -329,14 +329,14 @@ theorem exists_sliceApprox_ambientIsotopy {P : OrientedThreeStage.{u}} {g : P.Me
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ g₁ U ∧
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => g₁ x) ∧
           ∀ k : ℕ, k ≤ ⌈(β t)⁻¹⌉₊ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (β t)⁻¹),
-            metricPullbackError H (postMetric F.observation t) t⁻¹ g₁ k p < β t) →
+            Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ g₁ k p < β t) →
         ∀ f : (s : ℝ) → s ∈ Icc t t₂ → H.Carrier → (postStage F.observation s).Carrier,
           (∀ (h0 : t ∈ Icc t t₂), ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R'), f t h0 p = g₁ p) →
           (∀ s (hs : s ∈ Icc t t₂),
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f s hs) (riemannianBallOf H.metric H.basepoint (4 * R')) ∧
             Set.InjOn (f s hs) (riemannianBallOf H.metric H.basepoint (4 * R')) ∧
             ∀ k'' : ℕ, k'' ≤ k' → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R'),
-              metricPullbackError H (postMetric F.observation s) s⁻¹ (f s hs) k'' p < ε') →
+              Hyperbolic.ckErr H (postMetric F.observation s) s⁻¹ (f s hs) k'' p < ε') →
         ∃ (E : ℝ × H.Carrier → H.Carrier)
           (g₂ : H.Carrier → (postStage F.observation t₂).Carrier),
           (∃ U : TopologicalSpace.Opens H.Carrier,
@@ -344,7 +344,7 @@ theorem exists_sliceApprox_ambientIsotopy {P : OrientedThreeStage.{u}} {g : P.Me
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ g₂ U ∧
             IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => g₂ x) ∧
             ∀ k : ℕ, k ≤ ⌈(β t₂)⁻¹⌉₊ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (β t₂)⁻¹),
-              metricPullbackError H (postMetric F.observation t₂) t₂⁻¹ g₂ k p < β t₂) ∧
+              Hyperbolic.ckErr H (postMetric F.observation t₂) t₂⁻¹ g₂ k p < β t₂) ∧
           ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞ E ∧
           (∀ μ, ContMDiff (𝓡 3) (𝓡 3) ∞ (fun p => E (μ, p)) ∧
             Function.Bijective (fun p => E (μ, p))) ∧
@@ -355,7 +355,7 @@ theorem exists_sliceApprox_ambientIsotopy {P : OrientedThreeStage.{u}} {g : P.Me
               ((NormedSpace.fromTangentSpace (𝕜 := ℝ) μ).symm (1 : ℝ));
             H.metric.inner (E (μ, p)) v v ≤ ε ^ 2) ∧
           (∀ μ ∈ Icc (0 : ℝ) 1, ∀ i : ℕ, i ≤ k → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R),
-            metricPullbackError H H.metric 1 (fun x => E (μ, x)) i p ≤ ε) ∧
+            Hyperbolic.ckErr H H.metric 1 (fun x => E (μ, x)) i p ≤ ε) ∧
           (∀ (h1 : t₂ ∈ Icc t t₂), ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R), f t₂ h1 (E (1, p)) = g₂ p) ∧
           (∀ s (hs : s ∈ Icc t t₂) (μ : ℝ), ∀ y ∈ riemannianBallOf H.metric H.basepoint (a), ∃ r : ℝ, 0 < r ∧
             curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le ht hs.1))

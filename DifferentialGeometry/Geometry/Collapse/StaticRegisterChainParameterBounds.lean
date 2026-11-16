@@ -52,7 +52,7 @@ namespace ClosedChainOrientedRowsSource
 
 variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-  {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+  {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
 
 theorem stage_error_bounds (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (j : Fin 3) :
     8 * R.stage.e j * (1 + gafGraphOmega) ≤ 1 ∧

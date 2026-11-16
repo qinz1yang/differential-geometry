@@ -30,7 +30,7 @@ theorem hreg (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u})
     (hJ : ContMDiffOn ThreeModel ThreeModel ∞ J (riemannianBallOf H.metric H.basepoint (2 * R)))
     (hJinj : Set.InjOn J (riemannianBallOf H.metric H.basepoint (2 * R)))
     (hck : ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-      metricPullbackError H (K.stageMetric j0 t) t⁻¹ J 0 p < 1 / 2)
+      Geometry.Hyperbolic.ckErr H (K.stageMetric j0 t) t⁻¹ J 0 p < 1 / 2)
     (hTt : T' ≤ t)
     (hK : ∀ s' : ℝ, T' ≤ s' → ∀ hs' : 0 < s', s' ≤ K.horizon → K.time (actS K s') < s' →
       ∀ p' : (K.stage (actS K s')).Carrier,

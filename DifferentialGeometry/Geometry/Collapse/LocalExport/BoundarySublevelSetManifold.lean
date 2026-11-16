@@ -195,7 +195,7 @@ theorem cuspLevel_data {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     fun x hx => ?_, fun x hx => ?_, ?_, ?_⟩
   · have hx40 : S.boundaryCollar.toBoundaryCollar.coreLevel i
         (chainBoundaryU C.toChain.E i) x = 40 := by linarith
-    rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.mfderiv_sub_const]
+    rw [MFDeriv.mfderiv_sub_const]
     exact S.boundaryCollar.toBoundaryCollar.mfderiv_coreLevel_ne_zero i
       (cuspTolerance_le_thousandth _ _ _) hu C.toChain.c_two_pos.le hR
       (fun y _ => (hBI y).1) (C.derivative_on_boundary_chain i) (le_of_eq hx40)

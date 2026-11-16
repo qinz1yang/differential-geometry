@@ -14,7 +14,7 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Manifold Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Boundary

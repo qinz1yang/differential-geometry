@@ -37,7 +37,7 @@ theorem exists_flowFamily_of_globalLift (H : FiniteVolumeHyperbolicModel.{u}) (R
     (herr : ∀ (r : Icc (0 : ℝ) (F.tower.history n).horizon) (hr : (r : ℝ) ∈ Ico a b),
       (r : ℝ) ∈ Icc t (2 * t) → ∀ j : ℕ, j ≤ k →
       ∀ p ∈ riemannianBallOf H.metric H.basepoint R,
-        metricPullbackError H ((F.tower.history n).toHistory.stageMetric
+        Geometry.Hyperbolic.ckErr H ((F.tower.history n).toHistory.stageMetric
           ((F.tower.history n).toHistory.activeStage r) r) r⁻¹
           (fun q => (F.tower.history n).toHistory.backwardSurvivorMap first last ordered
             ((F.tower.history n).toHistory.activeStage r) (stages r hr).1 (stages r hr).2
@@ -48,7 +48,7 @@ theorem exists_flowFamily_of_globalLift (H : FiniteVolumeHyperbolicModel.{u}) (R
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fs s hs) (riemannianBallOf H.metric H.basepoint R) ∧
         Set.InjOn (fs s hs) (riemannianBallOf H.metric H.basepoint R) ∧
         (∀ j : ℕ, j ≤ k → ∀ p ∈ riemannianBallOf H.metric H.basepoint R,
-          metricPullbackError H (postMetric F.observation s) s⁻¹ (fs s hs) j p < ε) ∧
+          Geometry.Hyperbolic.ckErr H (postMetric F.observation s) s⁻¹ (fs s hs) j p < ε) ∧
         ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
           (ordered : first ≤ last) (a b : ℝ) (_ : a ≤ s) (_ : s < b)
           (_ : b ≤ (F.tower.history n).horizon)

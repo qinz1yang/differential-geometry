@@ -311,17 +311,17 @@ theorem mfderiv_lensFold_bijective (x : LensCut p q hpq) :
 def lensCutOrientation : ManifoldOrientation (𝓡∂ 3) (LensCut p q hpq) 3 :=
   Manifold.manifoldOrientationPullback (𝓡∂ 3) (𝓡 3) finrank_euclideanSpace_fin (lensFold p q hpq)
     (contMDiff_lensFold p q hpq) (mfderiv_lensFold_bijective p q hpq)
-    (DifferentialGeometry.Topology.ThreeManifold.Seifert.lensSpaceFormGroup p q hpq).manifold.orientation
+    (ThreeManifold.lensSpaceFormGroup p q hpq).manifold.orientation
 
 theorem orientation_map_lensCutOrientation (x : LensCut p q hpq) :
     Orientation.map (Fin 3) (Manifold.differentialEquivOfBijective (𝓡∂ 3) (𝓡 3) (lensFold p q hpq)
       (mfderiv_lensFold_bijective p q hpq) x).toLinearEquiv
       ((lensCutOrientation p q hpq).orientation x) =
-      (DifferentialGeometry.Topology.ThreeManifold.Seifert.lensSpaceFormGroup p q hpq).manifold.orientation.orientation
+      (ThreeManifold.lensSpaceFormGroup p q hpq).manifold.orientation.orientation
         (lensFold p q hpq x) :=
   Manifold.orientation_map_manifoldOrientationPullback (𝓡∂ 3) (𝓡 3) finrank_euclideanSpace_fin
     (lensFold p q hpq) (contMDiff_lensFold p q hpq) (mfderiv_lensFold_bijective p q hpq)
-    (DifferentialGeometry.Topology.ThreeManifold.Seifert.lensSpaceFormGroup p q hpq).manifold.orientation x
+    (ThreeManifold.lensSpaceFormGroup p q hpq).manifold.orientation x
 
 theorem secondCountable_lensCarrier : SecondCountableTopology (LensCarrier p q hpq) :=
   ChartedSpace.secondCountable_of_sigmaCompact (EuclideanSpace ℝ (Fin 3)) _

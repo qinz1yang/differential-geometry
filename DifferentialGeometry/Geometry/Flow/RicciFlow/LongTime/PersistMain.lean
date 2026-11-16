@@ -6,7 +6,6 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Local
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Measure
 

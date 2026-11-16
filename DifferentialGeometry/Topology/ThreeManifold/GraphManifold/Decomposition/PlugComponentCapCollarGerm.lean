@@ -41,7 +41,7 @@ private theorem capExtension_polar {C : CompactCarrier.{u}} (B : MixedBoundaryCe
       (B.sphereCapOrientationData.attaching i z, r) := by
   rw [capExtension_smul, capExtension_sphere, boundedPlugSidePolar_apply]
   apply Prod.ext
-  · exact congrArg ULift.up (sphereDirection_pos_smul SplitTube.poleS2
+  · exact congrArg ULift.up (sphereDirection_pos_smul SphericalCapping.poleS2
       (B.sphereCapOrientationData.attaching i z).down hr)
   · rw [norm_smul, Real.norm_eq_abs, abs_of_pos hr]
     have hz : ‖(B.sphereCapOrientationData.attaching i z).down.val‖ = 1 :=

@@ -33,6 +33,6 @@ noncomputable def ricciUpperBoundReactAt
   let Ric := trA • metricTensorField (I := I) g x - A
   let sc := metricTracePair0SAt (I := I) g Ric
   inner0S (I := I) g x 2 Ric Ric • metricTensorField (I := I) g x -
-    sc • Ric - ricciReaction3At (I := I) (M := M) g Ric
+    sc • Ric - Analysis.Parabolic.ricciReaction3At (I := I) (M := M) g Ric
 
 end DifferentialGeometry.RicciFlow

@@ -155,7 +155,7 @@ def seam : PartialDiffeomorph signedCollarModel (𝓡 3) (Torus × ℝ) W ∞ wh
   map_target' _ hw := hw
   left_inv' _ hy := T.seamInv_seamMap hy
   right_inv' _ hw := T.seamMap_seamInv hw
-  open_source := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.isOpen_signedCollarSource
+  open_source := ThreeManifold.isOpen_signedCollarSource
   open_target := T.isOpen_seamTarget
   contMDiffOn_toFun y hy :=
     (T.contMDiffAt_cover_root (f := fun y : Torus × ℝ => y.1.2)

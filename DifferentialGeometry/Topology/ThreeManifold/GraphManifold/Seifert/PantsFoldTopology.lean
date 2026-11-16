@@ -135,16 +135,16 @@ def triangleSet : Set ℂ :=
 def foldPantsUpper : Set ℂ := {u | planarFunction 3 u < 0 ∧ 0 < u.im}
 
 theorem coe_mem_triangleSet_iff (z : UpperHalfPlane) :
-    (z : ℂ) ∈ triangleSet ↔ z ∈ idealTriangle := by
-  rw [mem_idealTriangle_iff]
+    (z : ℂ) ∈ triangleSet ↔ z ∈ Geometry.Hyperbolic.idealTriangle := by
+  rw [Geometry.Hyperbolic.mem_idealTriangle_iff]
   constructor
   · rintro ⟨-, h0, h1, h2⟩ i
     fin_cases i
     · exact h0
     · change 0 ≤ 1 / 2 - (z : ℂ).re
       linarith
-    · change 0 ≤ wallSide 2 z
-      rw [wallSide_two]
+    · change 0 ≤ Geometry.Hyperbolic.wallSide 2 z
+      rw [Geometry.Hyperbolic.wallSide_two]
       exact h2
   · intro h
     refine ⟨z.im_pos, h 0, ?_, ?_⟩
@@ -153,7 +153,7 @@ theorem coe_mem_triangleSet_iff (z : UpperHalfPlane) :
       change z.re ≤ 1 / 2
       linarith
     · have := h 2
-      rw [wallSide_two] at this
+      rw [Geometry.Hyperbolic.wallSide_two] at this
       exact this
 
 theorem norm_sub_foldCenter_sq (w : ℂ) :

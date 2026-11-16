@@ -163,7 +163,7 @@ theorem remainder_inter_frontier_subset {Bs : Bases C.toChain}
     ⟨s (r / 2, 4 * Δ + ε), ⟨r / 2, ⟨by linarith, le_rfl⟩, rfl⟩, interior_subset hint₁⟩
   have hnt : (((fun τ : ℝ => s (τ, 4 * Δ + ε)) '' Icc (-(r / 2)) (r / 2)) \ Kc.M₂).Nonempty :=
     ⟨s (-(r / 2), 4 * Δ + ε), ⟨-(r / 2), ⟨le_rfl, by linarith⟩, rfl⟩, hout₂⟩
-  obtain ⟨x, ⟨τ, hτ, rfl⟩, hxF⟩ := GraphManifold.Decomposition.inter_frontier_nonempty_of_isPreconnected hS hne hnt
+  obtain ⟨x, ⟨τ, hτ, rfl⟩, hxF⟩ := Topology.inter_frontier_nonempty_of_isPreconnected hS hne hnt
   obtain ⟨hxO, -, hxT⟩ := hs1 (τ, 4 * Δ + ε) (hmem τ ε (abs_le.mpr ⟨hτ.1, hτ.2⟩) hε)
   have hxX : s (τ, 4 * Δ + ε) ∈ Bs.source 1 := (hOsub ⟨hxO, hxF⟩).2
   rw [Bs.parent.edgeParent_cut] at hxX

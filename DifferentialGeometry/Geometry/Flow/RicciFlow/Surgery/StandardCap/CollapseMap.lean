@@ -75,7 +75,7 @@ private theorem continuous_collapseMapAmbient (A : ℝ) : Continuous (collapseMa
     (continuous_subtype_val.comp continuous_fst)
 
 theorem collapseMapAmbient_mem {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B)
-    (q : DifferentialGeometry.Geometry.Neck.openCylinder B) : collapseMapAmbient A q.val ∈ insertionBall B := by
+    (q : DifferentialGeometry.Geometry.Neck.openCylinder B) : collapseMapAmbient A q.val ∈ Geometry.Neck.insertionBall B := by
   change ‖collapseMapAmbient A q.val‖ < transitionEnd + B
   rw [collapseMapAmbient_norm]
   have hB : 0 < B := by linarith
@@ -90,7 +90,7 @@ theorem collapseMapAmbient_mem {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B)
       linarith [q.property.2]
 
 def collapseMap {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B) :
-    DifferentialGeometry.Geometry.Neck.openCylinder B → insertionBall B :=
+    DifferentialGeometry.Geometry.Neck.openCylinder B → Geometry.Neck.insertionBall B :=
   fun q => ⟨collapseMapAmbient A q.val, collapseMapAmbient_mem hA hAB q⟩
 
 theorem collapseMap_apply {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B)
@@ -132,11 +132,11 @@ theorem collapseMap_retained {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B)
     max_eq_right (conformalRadius_pos _).le, conformalRadius_cylindrical hq]
 
 theorem collapseMap_insertionMap {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B)
-    (q : insertionCylinder A B) :
-    collapseMap hA hAB (Opens.inclusion (insertionCylinder_le_original hAB) q) =
-      insertionMap hA hAB q := by
+    (q : Geometry.Neck.insertionCylinder A B) :
+    collapseMap hA hAB (Opens.inclusion (Geometry.Neck.insertionCylinder_le_original hAB) q) =
+      Geometry.Neck.insertionMap hA hAB q := by
   apply Subtype.ext
-  rw [collapseMap_apply, insertionMap_apply]
+  rw [collapseMap_apply, Geometry.Neck.insertionMap_apply]
   change max 0 (collapseRadius A q.val.2) • (q.val.1 : CollapseMap.E3) = conformalMap q.val
   rw [collapseRadius_eq_conformalRadius q.property.1.le,
     max_eq_right (conformalRadius_pos _).le]
@@ -237,12 +237,12 @@ theorem collapseMap_mfderiv_of_tip_lt {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B)
       (Ioi_mem_nhds hq))] with u hu
     exact collapseMap_radial hA hAB u hu.le
   have hinc := congrArg (fun D => D v) (mfderiv_comp q
-    ((contMDiff_subtype_val (I := 𝓡 3) (U := insertionBall B) (n := ∞)).mdifferentiable (by decide)
+    ((contMDiff_subtype_val (I := 𝓡 3) (U := Geometry.Neck.insertionBall B) (n := ∞)).mdifferentiable (by decide)
       (collapseMap hA hAB q))
     ((contMDiffAt_collapseMap_of_height_ne hA hAB q hq.ne').mdifferentiableAt (by decide)))
   change mfderiv CollapseMap.IC (𝓡 3) (fun u : DifferentialGeometry.Geometry.Neck.openCylinder B =>
       collapseMapAmbient A u.val) q v =
-    mfderiv (𝓡 3) (𝓡 3) (Subtype.val : insertionBall B → CollapseMap.E3) (collapseMap hA hAB q)
+    mfderiv (𝓡 3) (𝓡 3) (Subtype.val : Geometry.Neck.insertionBall B → CollapseMap.E3) (collapseMap hA hAB q)
       (mfderiv CollapseMap.IC (𝓡 3) (collapseMap hA hAB) q v) at hinc
   rw [mfderiv_subtype_val_apply] at hinc
   have hlocal := congrArg (fun D => D v) (heq.mfderiv_eq (I := CollapseMap.IC) (I' := 𝓡 3))
@@ -302,13 +302,13 @@ private theorem cylinderAmbientInclusion_smooth (B : ℝ) :
   (((contMDiff_coe_sphere (n := 2)).comp contMDiff_fst).prodMk_space contMDiff_snd).comp
     (contMDiff_subtype_val (U := DifferentialGeometry.Geometry.Neck.openCylinder B))
 
-private theorem euclidean_open_chart (B : ℝ) (p x : insertionBall B) :
+private theorem euclidean_open_chart (B : ℝ) (p x : Geometry.Neck.insertionBall B) :
     extChartAt (𝓡 3) p x = (x : CollapseMap.E3) := by
   simp [extChartAt, TopologicalSpace.Opens.chartAt_eq, chartAt_self_eq]
 
 private theorem collapseMap_coordinate_lipschitz {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B)
     (g : SmoothRiemannianMetric CollapseMap.IC (DifferentialGeometry.Geometry.Neck.openCylinder B))
-    (k : SmoothRiemannianMetric (𝓡 3) (insertionBall B))
+    (k : SmoothRiemannianMetric (𝓡 3) (Geometry.Neck.insertionBall B))
     (p : DifferentialGeometry.Geometry.Neck.openCylinder B) :
     ∃ C : ℝ≥0, ∃ s ∈ 𝓝 (metricChartEuclideanEquiv g p (extChartAt CollapseMap.IC p p)),
       LipschitzOnWith C (euclideanChartExpression g k (collapseMap hA hAB) p
@@ -349,7 +349,7 @@ private theorem collapseMap_coordinate_lipschitz {A B : ℝ} (hA : 0 < A) (hAB :
 
 theorem collapseMap_local_intrinsic_bound {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B)
     (g : SmoothRiemannianMetric CollapseMap.IC (DifferentialGeometry.Geometry.Neck.openCylinder B))
-    (k : SmoothRiemannianMetric (𝓡 3) (insertionBall B))
+    (k : SmoothRiemannianMetric (𝓡 3) (Geometry.Neck.insertionBall B))
     (p : DifferentialGeometry.Geometry.Neck.openCylinder B) :
     ∃ L : ℝ≥0, ∃ t ∈ 𝓝 p, ∀ x ∈ t, ∀ y ∈ t,
       riemannianEDistOf k (collapseMap hA hAB x) (collapseMap hA hAB y) ≤
@@ -370,15 +370,15 @@ theorem locallyLipschitz_collapseMap {A B η : ℝ} (hA : 0 < A) (hAB : 2 * A < 
        inferInstance
      letI : PseudoEMetricSpace (DifferentialGeometry.Geometry.Neck.openCylinder B) :=
        .ofRiemannianMetric CollapseMap.IC (DifferentialGeometry.Geometry.Neck.openCylinder B)
-     let k := insertedMetric hA hAB hη g
+     let k := Geometry.Neck.insertedMetric hA hAB hη g
      let ck := k.toContinuousRiemannianMetric
-     letI : RiemannianBundle (TangentSpace (𝓡 3) : insertionBall B → Type _) :=
+     letI : RiemannianBundle (TangentSpace (𝓡 3) : Geometry.Neck.insertionBall B → Type _) :=
        ⟨ck.toRiemannianMetric⟩
-     letI : IsContinuousRiemannianBundle CollapseMap.E3 (TangentSpace (𝓡 3) : insertionBall B → Type _) :=
+     letI : IsContinuousRiemannianBundle CollapseMap.E3 (TangentSpace (𝓡 3) : Geometry.Neck.insertionBall B → Type _) :=
        inferInstance
-     letI : PseudoEMetricSpace (insertionBall B) := .ofRiemannianMetric (𝓡 3) (insertionBall B)
+     letI : PseudoEMetricSpace (Geometry.Neck.insertionBall B) := .ofRiemannianMetric (𝓡 3) (Geometry.Neck.insertionBall B)
      LocallyLipschitz (collapseMap hA hAB)) :=
-  (locallyLipschitz_iff_local_riemannianEDistOf_le g (insertedMetric hA hAB hη g)
+  (locallyLipschitz_iff_local_riemannianEDistOf_le g (Geometry.Neck.insertedMetric hA hAB hη g)
     (collapseMap hA hAB)).mpr (collapseMap_local_intrinsic_bound hA hAB g _)
 
 end DifferentialGeometry.RicciFlow.StandardCap

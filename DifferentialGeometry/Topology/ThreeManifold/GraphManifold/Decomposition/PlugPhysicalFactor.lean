@@ -48,7 +48,7 @@ private theorem plugPhysicalPorts_reversal
     (hW : W.kind = .withBoundary) (K : CompactCarrier.{u})
     (hK : K.kind = .withBoundary) [Nonempty K.Carrier]
     (Γ : BoundaryTori K 1) (i : Fin 2) (f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :
-    let : Nonempty (Cᵢ i).Carrier := ⟨(zᵢ i) (ULift.up poleS2)⟩
+    let : Nonempty (Cᵢ i).Carrier := ⟨(zᵢ i) (ULift.up SphericalCapping.poleS2)⟩
     let : Nonempty W.Carrier := ⟨(EW).torusMap i torusBase⟩
     ReversesBoundaryOrientation (K.withBoundarySum (Cᵢ i) hK rfl)
       (boundaryPortLeftCollar K (Cᵢ i) hK rfl Γ)
@@ -56,7 +56,7 @@ private theorem plugPhysicalPorts_reversal
     ReversesBoundaryOrientation (K.withBoundarySum W hK hW)
       (boundaryPortLeftCollar K W hK hW Γ)
       (fun p => boundaryPortRightCollar K W hK hW (EW) i (f p.1, p.2)) := by
-  let : Nonempty (Cᵢ i).Carrier := ⟨(zᵢ i) (ULift.up poleS2)⟩
+  let : Nonempty (Cᵢ i).Carrier := ⟨(zᵢ i) (ULift.up SphericalCapping.poleS2)⟩
   let : Nonempty W.Carrier := ⟨(EW).torusMap i torusBase⟩
   dsimp only
   intro hr
@@ -84,8 +84,8 @@ variable (hW : W.kind = .withBoundary) [ConnectedSpace W.Carrier]
 include hI havρ hb0 hb1 in
 theorem exists_plugPhysicalFactor
     (R0 : RawGraphPresentation K0) (R1 : RawGraphPresentation K1) :
-    let : Nonempty (Cᵢ (0 : Fin 2)).Carrier := ⟨(zᵢ (0 : Fin 2)) (ULift.up poleS2)⟩
-    let : Nonempty (Cᵢ (1 : Fin 2)).Carrier := ⟨(zᵢ (1 : Fin 2)) (ULift.up poleS2)⟩
+    let : Nonempty (Cᵢ (0 : Fin 2)).Carrier := ⟨(zᵢ (0 : Fin 2)) (ULift.up SphericalCapping.poleS2)⟩
+    let : Nonempty (Cᵢ (1 : Fin 2)).Carrier := ⟨(zᵢ (1 : Fin 2)) (ULift.up SphericalCapping.poleS2)⟩
     ∀ (hr0 : ReversesBoundaryOrientation (K0.withBoundarySum (Cᵢ (0 : Fin 2)) hK0 rfl)
       (boundaryPortLeftCollar K0 (Cᵢ (0 : Fin 2)) hK0 rfl Γ0)
       (fun p => boundaryPortRightCollar K0 (Cᵢ (0 : Fin 2)) hK0 rfl
@@ -136,8 +136,8 @@ theorem exists_plugPhysicalFactor
           (∀ x y, L x = R y ↔ ∃ z : ClosureSphere.{u},
             x = P0.quotientMap (Sum.inr ((zᵢ 0) z)) ∧
               y = P1.quotientMap (Sum.inr ((zᵢ 1) z))) ∧ range L ∪ range R = univ := by
-  let : Nonempty (Cᵢ (0 : Fin 2)).Carrier := ⟨(zᵢ (0 : Fin 2)) (ULift.up poleS2)⟩
-  let : Nonempty (Cᵢ (1 : Fin 2)).Carrier := ⟨(zᵢ (1 : Fin 2)) (ULift.up poleS2)⟩
+  let : Nonempty (Cᵢ (0 : Fin 2)).Carrier := ⟨(zᵢ (0 : Fin 2)) (ULift.up SphericalCapping.poleS2)⟩
+  let : Nonempty (Cᵢ (1 : Fin 2)).Carrier := ⟨(zᵢ (1 : Fin 2)) (ULift.up SphericalCapping.poleS2)⟩
   dsimp only
   intro hr0 hr1
   have hrev0 := E.plugPhysicalPorts_reversal h hlin d hs hI heq hc hn hρ hρ1 havρ

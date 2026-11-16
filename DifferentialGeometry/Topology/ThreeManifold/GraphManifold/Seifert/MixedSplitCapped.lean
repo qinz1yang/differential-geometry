@@ -116,13 +116,13 @@ theorem tubeMap_ne_seam {q : S2 × ℝ} (hq : |q.2| < 3) {c : Fin σ.toTorus.pai
     exact (σ.toTorus.cutMap_ne_pieceChart _ _ _ _ hy (isLocalDiffeomorphAt_clampDisc hn)).symm
   · rw [C.tubeMap_of_zero h1, SplitTube.SplitCharts.seamModel_of_zero h1]
     intro he
-    have hmem : σ.seamCoord j b ((DifferentialGeometry.Topology.ThreeManifold.GraphManifold.unitOf (SplitTube.planeOf q.1),
+    have hmem : σ.seamCoord j b ((ThreeManifold.unitOf (SplitTube.planeOf q.1),
         SplitTube.tubeFibre C.e₀ (SplitTube.SplitCharts.side q) q.2), 0) ∈
         (σ.toTorus.seam j).source := by
       rw [σ.toTorus.seam_source, seamCoord_apply, neg_zero]
       change -1 < sideHeight b 0 ∧ sideHeight b 0 < 1
       cases b <;> simp [sideHeight]
-    have h2 : C.seam ((DifferentialGeometry.Topology.ThreeManifold.GraphManifold.unitOf (SplitTube.planeOf q.1),
+    have h2 : C.seam ((ThreeManifold.unitOf (SplitTube.planeOf q.1),
         SplitTube.tubeFibre C.e₀ (SplitTube.SplitCharts.side q) q.2), 0) ∈
         (σ.toTorus.seam j).target := (σ.toTorus.seam j).map_source' hmem
     rw [he] at h2

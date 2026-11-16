@@ -313,7 +313,7 @@ theorem blowup_core_local
     have := hk _ hbase s hs le_rfl
     rw [← ENNReal.ofReal_mul hv.le]
     simpa [ThreeSpace] using this
-  have hlimvol := pointed_ball_volume_lower_of_eventually C0 hC0 hPc (ENNReal.ofReal v) hsource
+  have hlimvol := Geometry.Comparison.Volume.pointed_ball_volume_lower_of_eventually C0 hC0 hPc (ENNReal.ofReal v) hsource
   have hv0 : ENNReal.ofReal v ≠ 0 := (ENNReal.ofReal_pos.mpr hv).ne'
   have hG0vol : ∀ r : ℝ, 0 < r →
       ENNReal.ofReal v * ENNReal.ofReal (r ^ Module.finrank ℝ ThreeSpace) ≤

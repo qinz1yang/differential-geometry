@@ -40,13 +40,13 @@ theorem row_strong {X : Type} [MetricSpace X] [ChartedSpace E3 X]
 theorem eventually_exists_chain_with_circle_slim_local_triviality (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m))
+    (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
       ClosedStaticStrategyRefines T (closedStrategyCompleteC (earlyDataShared K)) ∧
       PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, ∀ᶠ m in atTop,
-        ∃ M : ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧ ∀ x₀ : M.X,
+        ∃ M : Boundary.ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧ ∀ x₀ : M.X,
           ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
             ∃ (hβ : R.β 2 ≤ 1 / 10000000) (hd : R.later.circle.γ + R.β 2 < 1 / 10) (h5 : 5 ≤ K),
               type_of% (StageChainWithAdjustmentBound.circle_slim_local_triviality S.chain hβ hd h5

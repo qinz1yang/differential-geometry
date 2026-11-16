@@ -39,7 +39,7 @@ theorem memberRowReady_of_tailIndex {Θ : BoundaryParameterThresholds}
 
 theorem exists_member_orientation (W : CompactCarrier.{0}) :
     Nonempty (ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3) :=
-  nonempty_interiorOrientation W
+  Boundary.nonempty_interiorOrientation W
 
 attribute [local instance] BoundaryStandingSequence.conn
 

@@ -20,15 +20,15 @@ theorem exists_threshold_components_rawGraph_or_closedGeometric (K : ℕ)
     (ι : ℕ → Type*) [∀ j, Finite (ι j)]
     (W : (j : ℕ) → ι j → CompactCarrier.{u}) [∀ j i, ConnectedSpace (W j i).Carrier]
     (g : (j : ℕ) → (i : ι j) → SmoothRiemannianMetric (W j i).model (W j i).Carrier)
-    (eventual_bound : ∀ w : ℝ, 0 < w → w < euclideanThreeUnitBallVolume →
+    (eventual_bound : ∀ w : ℝ, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume →
       ∃ N : ℕ, ∃ C : ℝ, 0 < C ∧
         ∀ j, N ≤ j → ∀ (i : ι j) (p : (W j i).Carrier) (r : ℝ), 0 < r →
           ENNReal.ofReal r < curvatureRadius (g j i) p →
           ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (g j i) p r →
           ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf (g j i) p r,
             curvatureDerivativeNorm (g j i) k q ≤ C * (r ^ (k + 2))⁻¹)
-    (static : ∀ A : ℝ → ℝ, (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
-      ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
+    (static : ∀ A : ℝ → ℝ, (∀ w, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume → 0 < A w) →
+      ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Riemannian.euclideanThreeUnitBallVolume ∧
         ∀ (V : CompactCarrier.{u}) [ConnectedSpace V.Carrier]
           (h : SmoothRiemannianMetric V.model V.Carrier),
           staticCollapseHypotheses V h K A w₀ →
@@ -36,9 +36,9 @@ theorem exists_threshold_components_rawGraph_or_closedGeometric (K : ℕ)
               (V.model.boundary V.Carrier = ∅ ∧
                 ∃ G : DifferentialGeometry.Geometry.GeometricStructure V.model V.Carrier,
                   G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean)) :
-    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
+    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Riemannian.euclideanThreeUnitBallVolume ∧
       (∀ j (i : ι j), (W j i).model.boundary (W j i).Carrier = ∅ →
-        (∀ p, volumeCollapsedAtCurvatureScale (g j i) w₀ p) →
+        (∀ p, Riemannian.volumeCollapsedAtCurvatureScale (g j i) w₀ p) →
         Nonempty (RawGraphPresentation (W j i)) ∨
           ∃ G : DifferentialGeometry.Geometry.GeometricStructure (W j i).model (W j i).Carrier,
             G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean) ∧

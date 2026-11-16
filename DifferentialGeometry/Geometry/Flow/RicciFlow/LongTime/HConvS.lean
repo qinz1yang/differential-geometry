@@ -31,8 +31,8 @@ theorem stageCast_transport (H : FiniteVolumeHyperbolicModel.{u})
         (fun x => cast (congrArg (·.Carrier) h).symm (f x)) U) ∧
     (IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
       IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => cast (congrArg (·.Carrier) h).symm (f x))) ∧
-    ∀ (k : ℕ) (p : H.Carrier), metricPullbackError H mA c (fun x => cast (congrArg (·.Carrier) h).symm (f x)) k p =
-      metricPullbackError H mB c f k p := by
+    ∀ (k : ℕ) (p : H.Carrier), Geometry.Hyperbolic.ckErr H mA c (fun x => cast (congrArg (·.Carrier) h).symm (f x)) k p =
+      Geometry.Hyperbolic.ckErr H mB c f k p := by
   subst h
   obtain rfl := eq_of_heq hm
   exact ⟨id, id, fun _ _ => rfl⟩
@@ -49,7 +49,7 @@ theorem hconvS {P : OrientedThreeStage.{u}} {g : P.Metric}
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ (sliceApprox S H Φ i) U ∧
         IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => sliceApprox S H Φ i x) ∧
         ∀ k : ℕ, k ≤ m → ∀ p ∈ riemannianBallOf H.metric H.basepoint r,
-          metricPullbackError H (postMetric F.observation (S.slices i).time) (S.slices i).time⁻¹
+          Geometry.Hyperbolic.ckErr H (postMetric F.observation (S.slices i).time) (S.slices i).time⁻¹
             (sliceApprox S H Φ i) k p < δ := by
   intro δ r m hδ _hr
   have hε : 0 < min (δ / 2) (1 / 2 : ℝ) := lt_min (by linarith) (by norm_num)
@@ -100,8 +100,8 @@ theorem hconvS {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [Geometry.Metric.Pullback.mfderiv_comp_val _ U hφs z v, Geometry.Metric.Pullback.mfderiv_comp_val _ U hφs z w]
     rfl
   rw [heq] at hb
-  calc metricPullbackError H (postMetric F.observation (S.slices i).time) (S.slices i).time⁻¹
-        (sliceApprox S H Φ i) k p = metricPullbackError H (S.slices i).metric (S.slices i).time⁻¹ φ k p :=
+  calc Geometry.Hyperbolic.ckErr H (postMetric F.observation (S.slices i).time) (S.slices i).time⁻¹
+        (sliceApprox S H Φ i) k p = Geometry.Hyperbolic.ckErr H (S.slices i).metric (S.slices i).time⁻¹ φ k p :=
         t3 k p
     _ = _ := hb
     _ ≤ min (δ / 2) (1 / 2 : ℝ) :=

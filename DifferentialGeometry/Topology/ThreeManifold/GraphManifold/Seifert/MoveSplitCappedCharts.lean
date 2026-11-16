@@ -183,7 +183,7 @@ theorem isLocalDiffeomorphAt_tubeFibre {e : ℤ} (he : e = 1 ∨ e = -1) (s : Bo
     funext t
     exact Circle.coe_exp _
   apply injective_mfderiv_of_comp (g := fun z : Circle => (z : ℂ))
-    (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.contMDiff_circle_coe.mdifferentiableAt (by simp))
+    (ThreeManifold.contMDiff_circle_coe.mdifferentiableAt (by simp))
     ((contMDiff_tubeFibre e s).mdifferentiableAt (by simp))
   rw [hcomp, mfderiv_eq_fderiv, hexp.hasFDerivAt.fderiv]
   intro v w hvw
@@ -388,7 +388,7 @@ def capChart (s : Bool) : PartialDiffeomorph (𝓡 2) 𝓘(ℝ, ℂ) S2 ℂ ∞ 
   open_target := isOpen_ball
   contMDiffOn_toFun := contMDiff_planeOf.contMDiffOn
   contMDiffOn_invFun := by
-    refine DifferentialGeometry.Topology.ThreeManifold.GraphManifold.contMDiffOn_sphere_of_val (k := 2) isOpen_ball ?_
+    refine ThreeManifold.contMDiffOn_sphere_of_val (k := 2) isOpen_ball ?_
     intro z hz
     have hz' : ‖z‖ < 1 := mem_ball_zero_iff.mp hz
     have hpos : (1 : ℝ) - ‖z‖ ^ 2 ≠ 0 := by nlinarith [norm_nonneg z]
@@ -424,7 +424,7 @@ theorem planeOf_ne_zero {p : S2} (hp : |heightOf p| < 1) : planeOf p ≠ 0 := by
   exact (latRadius_pos hp).ne'
 
 def bandChart : PartialDiffeomorph (𝓡 2) (𝓘(ℝ, ℝ).prod (𝓡 1)) S2 (ℝ × Circle) ∞ where
-  toFun p := (heightOf p, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.unitOf (planeOf p))
+  toFun p := (heightOf p, ThreeManifold.unitOf (planeOf p))
   invFun := bandPoint
   source := {p | |heightOf p| < 1}
   target := {q | |q.1| < 1}
@@ -439,33 +439,33 @@ def bandChart : PartialDiffeomorph (𝓡 2) (𝓘(ℝ, ℝ).prod (𝓡 1)) S2 (�
     have hp' : |heightOf p| < 1 := hp
     apply eq_of_planeOf_heightOf
     · rw [planeOf_bandPoint hp']
-      change latRadius (heightOf p) • (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.unitOf (planeOf p) : ℂ) = planeOf p
+      change latRadius (heightOf p) • (ThreeManifold.unitOf (planeOf p) : ℂ) = planeOf p
       rw [← norm_planeOf]
-      exact DifferentialGeometry.Topology.ThreeManifold.GraphManifold.norm_smul_unitOf _
+      exact ThreeManifold.norm_smul_unitOf _
     · exact heightOf_bandPoint hp'
   right_inv' := by
     intro q hq
     have hq' : |q.1| < 1 := hq
     refine Prod.ext (heightOf_bandPoint hq') ?_
-    change DifferentialGeometry.Topology.ThreeManifold.GraphManifold.unitOf (planeOf (bandPoint q)) = q.2
+    change ThreeManifold.unitOf (planeOf (bandPoint q)) = q.2
     rw [planeOf_bandPoint hq']
-    exact DifferentialGeometry.Topology.ThreeManifold.GraphManifold.unitOf_smul (latRadius_pos hq') q.2
+    exact ThreeManifold.unitOf_smul (latRadius_pos hq') q.2
   open_source := isOpen_lt (continuous_abs.comp contMDiff_heightOf.continuous) continuous_const
   open_target := isOpen_lt (continuous_abs.comp continuous_fst) continuous_const
   contMDiffOn_toFun := by
     refine contMDiff_heightOf.contMDiffOn.prodMk ?_
-    exact DifferentialGeometry.Topology.ThreeManifold.GraphManifold.contMDiffOn_unitOf.comp contMDiff_planeOf.contMDiffOn
+    exact ThreeManifold.contMDiffOn_unitOf.comp contMDiff_planeOf.contMDiffOn
       fun p hp => planeOf_ne_zero hp
   contMDiffOn_invFun := by
     have hU : IsOpen {q : ℝ × Circle | |q.1| < 1} :=
       isOpen_lt (continuous_abs.comp continuous_fst) continuous_const
-    refine DifferentialGeometry.Topology.ThreeManifold.GraphManifold.contMDiffOn_sphere_of_val (k := 2) hU ?_
+    refine ThreeManifold.contMDiffOn_sphere_of_val (k := 2) hU ?_
     intro q hq
     have hq' : |q.1| < 1 := hq
     have hr : ContMDiffAt (𝓘(ℝ, ℝ).prod (𝓡 1)) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × Circle => latRadius q.1) q :=
       (contDiffAt_latRadius hq').contMDiffAt.comp q contMDiffAt_fst
     have hu : ContMDiffAt (𝓘(ℝ, ℝ).prod (𝓡 1)) 𝓘(ℝ, ℂ) ∞ (fun q : ℝ × Circle => (q.2 : ℂ)) q :=
-      DifferentialGeometry.Topology.ThreeManifold.GraphManifold.contMDiff_circle_coe.contMDiffAt.comp q contMDiffAt_snd
+      ThreeManifold.contMDiff_circle_coe.contMDiffAt.comp q contMDiffAt_snd
     have hpair : ContMDiffAt (𝓘(ℝ, ℝ).prod (𝓡 1)) 𝓘(ℝ, ℂ × ℝ) ∞
         (fun q : ℝ × Circle => (latRadius q.1 • (q.2 : ℂ), q.1)) q :=
       (hr.smul hu).prodMk_space contMDiffAt_fst

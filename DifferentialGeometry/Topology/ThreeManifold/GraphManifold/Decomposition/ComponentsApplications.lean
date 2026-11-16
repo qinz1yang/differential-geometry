@@ -28,7 +28,7 @@ theorem SphereCutCapped.nonempty_components {W : CompactCarrier.{u}} [ConnectedS
     {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n} (X : SphereCutCapped W S E) :
     Nonempty X.Q.Components := by
   have := X.nonempty_Q
-  exact nonempty_components_of_nonempty X.Q
+  exact CompactCarrier.nonempty_components_of_nonempty X.Q
 
 theorem SphereCutCapped.exists_components_count {W : CompactCarrier.{u}} [ConnectedSpace W.Carrier]
     {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n} (X : SphereCutCapped W S E) :

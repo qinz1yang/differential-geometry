@@ -142,9 +142,9 @@ theorem localPullMetric_shrinkingCylinderCover_projection_translate
     (P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
     (C : ShrinkingCylinderCover P) (hbase : PointedFlowScalarAtBase P 1)
     (R t : ℝ) (ht : t ≤ 0) :
-    localPullMetric (P.S.base.metric t) (C.projection ∘ cylinderLineTranslation R)
+    localPullMetric (P.S.base.metric t) (C.projection ∘ Metric.Cylinder.cylinderLineTranslation R)
       (isLocalDiffeomorph_comp C.projection_local
-        (cylinderLineTranslation R).isLocalDiffeomorph) = Neck.cylinderReferenceMetric t := by
+        (Metric.Cylinder.cylinderLineTranslation R).isLocalDiffeomorph) = Neck.cylinderReferenceMetric t := by
   have hT : C.extinctionTime = 1 := C.extinctionTime_eq_one_of_scalar_at_base_one hbase
   refine SmoothRiemannianMetric.ext_inner ?_
   rintro ⟨x, s⟩ ⟨v, a⟩ ⟨w, b⟩
@@ -152,7 +152,7 @@ theorem localPullMetric_shrinkingCylinderCover_projection_translate
     (fun T : ℝ => 2 * (T - t) *
       (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner x v w + a * b) hT
   exact (localPullMetric_inner (P.S.base.metric t)
-    (C.projection ∘ cylinderLineTranslation R) _ (x, s) (v, a) (w, b)).trans
+    (C.projection ∘ Metric.Cylinder.cylinderLineTranslation R) _ (x, s) (v, a) (w, b)).trans
     ((C.projection_translate_metric R t ht x s v w a b).trans
       (hnormalized.trans (Neck.cylinderReferenceMetric_inner t ht (x, s) (v, a) (w, b)).symm))
 
@@ -161,7 +161,7 @@ private def spatialNeckOfNormalizedCylinderProjection
     (C : ShrinkingCylinderCover P) (hT : C.extinctionTime = 1)
     (p : Sphere 2) (R : ℝ)
     (Phi : PartialDiffeomorph Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Neck.Cylinder P.M ∞)
-    (hPhi : (Phi : Neck.Cylinder → P.M) = C.projection ∘ cylinderLineTranslation R)
+    (hPhi : (Phi : Neck.Cylinder → P.M) = C.projection ∘ Metric.Cylinder.cylinderLineTranslation R)
     (hsource : Phi.source = Set.univ ×ˢ Set.Ioi (-R))
     (hscalar : metricScalarAt (P.S.base.metric 0) (C.projection (p, R)) = 1)
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) (hR : eps⁻¹ ≤ R) :
@@ -175,9 +175,9 @@ private def spatialNeckOfNormalizedCylinderProjection
         mfderiv Neck.CylinderModel Topology.Manifold.ThreeSpaceModel C.projection (x, s + R) (v, a) := by
     rw [hPhi]
     have h := mfderiv_comp_apply (x, s)
-      (C.projection_local.mdifferentiable (by decide) (cylinderLineTranslation R (x, s)))
-      ((cylinderLineTranslation R).mdifferentiable (by decide) (x, s)) (v, a)
-    rw [mfderiv_cylinderLineTranslation, cylinderLineTranslation_apply] at h
+      (C.projection_local.mdifferentiable (by decide) (Metric.Cylinder.cylinderLineTranslation R (x, s)))
+      ((Metric.Cylinder.cylinderLineTranslation R).mdifferentiable (by decide) (x, s)) (v, a)
+    rw [Metric.Cylinder.mfderiv_cylinderLineTranslation, Metric.Cylinder.cylinderLineTranslation_apply] at h
     exact h
   have hmetric (y : Neck.Cylinder) (v w : TangentSpace Neck.CylinderModel y) :
       (P.S.base.metric 0).inner (Phi y)
@@ -253,7 +253,7 @@ theorem exists_spatialNeck_of_shrinkingCylinderCover_diagonalModel_at
     (p : Sphere 2) (R : ℝ) (hR : eps⁻¹ ≤ R) :
     ∃ N : Neck.SpatialNeck (P.S.base.metric 0) eps (C.projection (p, R)),
       N.center = p ∧ N.map.source = Set.univ ×ˢ Set.Ioi (-R) ∧
-      (N.map : Neck.Cylinder → P.M) = C.projection ∘ cylinderLineTranslation R := by
+      (N.map : Neck.Cylinder → P.M) = C.projection ∘ Metric.Cylinder.cylinderLineTranslation R := by
   obtain ⟨Phi, hsource, _, hPhi⟩ :=
     C.exists_partialDiffeomorph_projection_translate_of_diagonalModel hmodel R
   exact ⟨spatialNeckOfNormalizedCylinderProjection P C

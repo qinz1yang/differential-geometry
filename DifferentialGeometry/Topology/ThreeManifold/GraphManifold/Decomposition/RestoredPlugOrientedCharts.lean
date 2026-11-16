@@ -85,7 +85,7 @@ theorem exists_restoredPlugOrientedBallChart :
   obtain ⟨c, hcs, hcx, hcimage, hrad⟩ := E.exists_restoredPlugCapBallChart
     h hlin d hs hI heq hc hn hρ hρ1 havρ i M φ h3 g ε
   have hpositive : ∀ x, ∀ hx : x ∈ c.chart.source,
-      Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv c.chart hx)
+      Orientation.map (Fin 3) (Manifold.carrierSurgeryPatchTangentEquiv c.chart hx)
         (((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.map
           (NormedSpace.fromTangentSpace x).symm.toLinearEquiv).orientation) =
         M.orientation.orientation (c.chart x) := by
@@ -106,8 +106,8 @@ theorem exists_restoredPlugOrientedBallChart :
         ((markedRestorationFill_smooth M φ h3 (Sᵢ) g ε).mdifferentiableAt (by simp))
         ((Pᵢ).chart.mdifferentiableAt (by simp) hp)
     let H' : EuclideanSpace ℝ (Fin 3) ≃ₗ[ℝ] EuclideanSpace ℝ (Fin 3) := H.toLinearEquiv
-    have hchain : carrierSurgeryPatchTangentEquiv c.chart hx =
-        (carrierSurgeryPatchTangentEquiv (Pᵢ).chart hp).trans H' := by
+    have hchain : Manifold.carrierSurgeryPatchTangentEquiv c.chart hx =
+        (Manifold.carrierSurgeryPatchTangentEquiv (Pᵢ).chart hp).trans H' := by
       apply LinearEquiv.ext
       intro v
       change mfderiv (𝓡 3) (𝓡 3) c.chart x v =

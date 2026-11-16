@@ -54,7 +54,7 @@ namespace ConeShape
 variable (σ : ConeShape)
 
 def foldE (p : ℕ) (z : ℂ) : ℂ :=
-  if cuspZeroHeight z < σ.foldH then σ.cornerZero σ.foldA₀ σ.foldB₀ z
+  if Geometry.Hyperbolic.cuspZeroHeight z < σ.foldH then σ.cornerZero σ.foldA₀ σ.foldB₀ z
   else if σ.etaOne z < σ.foldA₁ then σ.apexBefore p z
   else if σ.etaOne z < σ.foldH then σ.cornerCone p σ.foldA₁ σ.foldB₁ σ.foldPhiA σ.foldPhiB z
   else if |σ.sinhN z| < 1 / 10 then σ.bridgeTwo z
@@ -62,11 +62,11 @@ def foldE (p : ℕ) (z : ℂ) : ℂ :=
 
 theorem continuousAt_etaOne {z : ℂ} (hz : 0 < z.im) : ContinuousAt σ.etaOne z := by
   have hv := σ.vertexOne_im_pos
-  have hd : ContinuousAt (coneDisc σ.vertexOne) z := (contDiffAt_coneDisc hv hz).continuousAt
-  have hn : ContinuousAt (fun u => ‖coneDisc σ.vertexOne u‖) z := hd.norm
-  have h1 : 1 - ‖coneDisc σ.vertexOne z‖ ≠ 0 := (sub_pos.2 (norm_coneDisc_lt_one hv hz)).ne'
-  change ContinuousAt (fun u => σ.vertexOne.im * (1 + ‖coneDisc σ.vertexOne u‖) /
-    (1 - ‖coneDisc σ.vertexOne u‖)) z
+  have hd : ContinuousAt (Geometry.Hyperbolic.coneDisc σ.vertexOne) z := (contDiffAt_coneDisc hv hz).continuousAt
+  have hn : ContinuousAt (fun u => ‖Geometry.Hyperbolic.coneDisc σ.vertexOne u‖) z := hd.norm
+  have h1 : 1 - ‖Geometry.Hyperbolic.coneDisc σ.vertexOne z‖ ≠ 0 := (sub_pos.2 (Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz)).ne'
+  change ContinuousAt (fun u => σ.vertexOne.im * (1 + ‖Geometry.Hyperbolic.coneDisc σ.vertexOne u‖) /
+    (1 - ‖Geometry.Hyperbolic.coneDisc σ.vertexOne u‖)) z
   exact (continuousAt_const.mul (continuousAt_const.add hn)).div (continuousAt_const.sub hn) h1
 
 theorem continuous_wallSide_two : Continuous (σ.wallSide 2) := by
@@ -77,24 +77,24 @@ theorem continuousAt_sinhN {z : ℂ} (hz : 0 < z.im) : ContinuousAt σ.sinhN z :
   (continuousAt_const.mul σ.continuous_wallSide_two.continuousAt).div
     continuous_im.continuousAt hz.ne'
 
-theorem continuousAt_cuspZeroHeight {z : ℂ} (hz : 0 < z.im) : ContinuousAt cuspZeroHeight z :=
+theorem continuousAt_cuspZeroHeight {z : ℂ} (hz : 0 < z.im) : ContinuousAt Geometry.Hyperbolic.cuspZeroHeight z :=
   (contDiffAt_cuspZeroHeight hz).continuousAt
 
 theorem continuousAt_discAngle {z : ℂ} (hz : z ∈ σ.domOne) :
     ContinuousAt (fun u => discAngle (σ.discOne u)) z :=
   (σ.contDiffAt_discAngle hz).continuousAt
 
-theorem etaTwo_eq_of_cusp (hθ : σ.θ₂ = 0) : σ.etaTwo = cuspZeroHeight :=
+theorem etaTwo_eq_of_cusp (hθ : σ.θ₂ = 0) : σ.etaTwo = Geometry.Hyperbolic.cuspZeroHeight :=
   funext fun z => by simp [etaTwo, hθ]
 
 theorem continuousAt_blendFn (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im) :
     ContinuousAt σ.blendFn z := by
   have h0 := continuousAt_cuspZeroHeight hz
   have h1 := σ.continuousAt_etaOne hz
-  have hne : cuspZeroHeight z + σ.etaOne z ≠ 0 :=
+  have hne : Geometry.Hyperbolic.cuspZeroHeight z + σ.etaOne z ≠ 0 :=
     (add_pos (cuspZeroHeight_pos hz) (σ.etaOne_pos hz)).ne'
   have e : σ.blendFn = fun u => 2 * u.re / σ.width - 1 +
-      42 * (cuspZeroHeight u - σ.etaOne u) / (cuspZeroHeight u + σ.etaOne u) := by
+      42 * (Geometry.Hyperbolic.cuspZeroHeight u - σ.etaOne u) / (Geometry.Hyperbolic.cuspZeroHeight u + σ.etaOne u) := by
     funext u
     rw [blendFn, σ.etaTwo_eq_of_cusp hθ]
     rfl
@@ -106,10 +106,10 @@ theorem contDiffAt_blendFn (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im) (hzv :
     ContDiffAt ℝ ∞ σ.blendFn z := by
   have h0 := contDiffAt_cuspZeroHeight hz
   have h1 : ContDiffAt ℝ ∞ σ.etaOne z := contDiffAt_coneHeight σ.vertexOne_im_pos hz hzv
-  have hne : cuspZeroHeight z + σ.etaOne z ≠ 0 :=
+  have hne : Geometry.Hyperbolic.cuspZeroHeight z + σ.etaOne z ≠ 0 :=
     (add_pos (cuspZeroHeight_pos hz) (σ.etaOne_pos hz)).ne'
   have e : σ.blendFn = fun u => 2 * u.re / σ.width - 1 +
-      42 * (cuspZeroHeight u - σ.etaOne u) / (cuspZeroHeight u + σ.etaOne u) := by
+      42 * (Geometry.Hyperbolic.cuspZeroHeight u - σ.etaOne u) / (Geometry.Hyperbolic.cuspZeroHeight u + σ.etaOne u) := by
     funext u
     rw [blendFn, σ.etaTwo_eq_of_cusp hθ]
     rfl
@@ -123,7 +123,7 @@ theorem contDiffAt_blendWeight (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im)
 
 theorem contDiffAt_cornerZero (hθ : σ.θ₂ = 0) (a b : ℝ) {z : ℂ} (hz : z ∈ σ.domTwo) :
     ContDiffAt ℝ ∞ (σ.cornerZero a b) z := by
-  have h1 : ContDiffAt ℝ ∞ (fun u => ((coneProfile σ.constK (cuspZeroHeight u) : ℝ) : ℂ)) z :=
+  have h1 : ContDiffAt ℝ ∞ (fun u => ((coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight u) : ℝ) : ℂ)) z :=
     Complex.ofRealCLM.contDiff.contDiffAt.comp z (σ.contDiffAt_holeModulus hz.1)
   have h2 : ContDiffAt ℝ ∞ (fun u : ℂ => exp ((σ.angleHole a b u : ℂ) * I)) z :=
     (Complex.contDiff_exp (𝕜 := ℝ)).contDiffAt.comp z
@@ -185,7 +185,7 @@ theorem sinhN_nonneg_of_mem_triangle {z : ℂ} (hz : z ∈ σ.triangle) : 0 ≤ 
   positivity
 
 theorem etaOne_vertexOne : σ.etaOne σ.vertexOne = σ.vertexOne.im := by
-  simp [etaOne, coneHeight, coneDisc_self]
+  simp [etaOne, Geometry.Hyperbolic.coneHeight, Geometry.Hyperbolic.coneDisc_self]
 
 theorem ne_vertexOne_of_foldA₁_le (h₁ : Real.cos σ.θ₁ = 0 ∨ 1 / 2 ≤ Real.cos σ.θ₁)
     (h₂ : Real.cos σ.θ₂ = 0 ∨ 1 / 2 ≤ Real.cos σ.θ₂) {z : ℂ} (h : σ.foldA₁ ≤ σ.etaOne z) :
@@ -195,7 +195,7 @@ theorem ne_vertexOne_of_foldA₁_le (h₁ : Real.cos σ.θ₁ = 0 ∨ 1 / 2 ≤ 
   linarith [σ.vertexOne_im_lt_foldA₁ h₁ h₂]
 
 theorem ne_vertexOne_of_cuspZeroHeight_le (hθ : σ.θ₂ = 0)
-    (h₁ : Real.cos σ.θ₁ = 0 ∨ 1 / 2 ≤ Real.cos σ.θ₁) {z : ℂ} (h : cuspZeroHeight z ≤ σ.foldH) :
+    (h₁ : Real.cos σ.θ₁ = 0 ∨ 1 / 2 ≤ Real.cos σ.θ₁) {z : ℂ} (h : Geometry.Hyperbolic.cuspZeroHeight z ≤ σ.foldH) :
     z ≠ σ.vertexOne := by
   have h₂ : Real.cos σ.θ₂ = 0 ∨ 1 / 2 ≤ Real.cos σ.θ₂ :=
     Or.inr (by rw [hθ, Real.cos_zero]; norm_num)
@@ -220,7 +220,7 @@ variable (hθ : σ.θ₂ = 0) (h₁ : Real.cos σ.θ₁ = 0 ∨ 1 / 2 ≤ Real.c
 
 include hθ h₁ in
 theorem foldE_local_zero {p : ℕ} {z : ℂ} (hz : z ∈ σ.triangle)
-    (h0 : cuspZeroHeight z < σ.foldH) :
+    (h0 : Geometry.Hyperbolic.cuspZeroHeight z < σ.foldH) :
     ∃ g : ℂ → ℂ, ∃ D : Set ℂ, IsOpen D ∧ z ∈ D ∧ ContDiffOn ℝ ∞ g D ∧
       σ.foldE p =ᶠ[𝓝 z] g ∧ (z ≠ σ.vertexOne → (fderiv ℝ g z).det ≠ 0) := by
   have hzv := σ.ne_vertexOne_of_cuspZeroHeight_le hθ h₁ h0.le
@@ -242,7 +242,7 @@ theorem foldE_local_apex {p : ℕ} (hp : p ≠ 0) {z : ℂ} (hz : 0 < z.im)
   have h₂ := σ.adm_two_of_cusp hθ
   have hAB := σ.foldA₁_lt_foldB₁ h₁ h₂
   have hBH := σ.foldB₁_lt_foldH h₁ h₂
-  have h0 : σ.foldH < cuspZeroHeight z :=
+  have h0 : σ.foldH < Geometry.Hyperbolic.cuspZeroHeight z :=
     σ.foldH_lt_cuspZeroHeight_of_etaOne_le hθ hz (by linarith)
   refine ⟨σ.apexBefore p, {w | 0 < w.im}, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.isOpen_upper, hz,
     fun w hw => (σ.contDiffAt_apexBefore p hw).contDiffWithinAt, ?_,
@@ -262,7 +262,7 @@ theorem foldE_local_cone {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.trian
   have hz2 := σ.mem_domTwo_of_mem_triangle hz hzv
   have hAB := σ.foldA₁_lt_foldB₁ h₁ h₂
   have hφ := σ.foldPhiA_lt_foldPhiB h₁ h₂
-  have h0 : σ.foldH < cuspZeroHeight z := σ.foldH_lt_cuspZeroHeight_of_etaOne_le hθ hz.1 h1.le
+  have h0 : σ.foldH < Geometry.Hyperbolic.cuspZeroHeight z := σ.foldH_lt_cuspZeroHeight_of_etaOne_le hθ hz.1 h1.le
   refine ⟨σ.cornerCone p σ.foldA₁ σ.foldB₁ σ.foldPhiA σ.foldPhiB, σ.domOne ∩ σ.domTwo,
     σ.isOpen_domOne.inter σ.isOpen_domTwo, ⟨hz1, hz2⟩,
     fun w hw => (σ.contDiffAt_cornerCone hθ p _ _ _ _ hw.1 hw.2).contDiffWithinAt, ?_, fun _ => ?_⟩
@@ -279,7 +279,7 @@ theorem foldE_local_cone {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.trian
 
 include hθ h₁ in
 theorem foldE_local_of_cuspZeroHeight_eq_foldH_and_sinhN_lt_one_tenth {p : ℕ} {z : ℂ} (hz : z ∈ σ.triangle)
-    (he : cuspZeroHeight z = σ.foldH) (hs : σ.sinhN z < 1 / 10) :
+    (he : Geometry.Hyperbolic.cuspZeroHeight z = σ.foldH) (hs : σ.sinhN z < 1 / 10) :
     ∃ g : ℂ → ℂ, ∃ D : Set ℂ, IsOpen D ∧ z ∈ D ∧ ContDiffOn ℝ ∞ g D ∧
       σ.foldE p =ᶠ[𝓝 z] g ∧ (z ≠ σ.vertexOne → (fderiv ℝ g z).det ≠ 0) := by
   have h₂ := σ.adm_two_of_cusp hθ
@@ -299,7 +299,7 @@ theorem foldE_local_of_cuspZeroHeight_eq_foldH_and_sinhN_lt_one_tenth {p : ℕ} 
   · filter_upwards [hcz, continuousAt_const.eventually_lt (σ.continuousAt_etaOne hz.1) h1,
       (continuous_abs.continuousAt.comp (σ.continuousAt_sinhN hz.1)).eventually_lt
         continuousAt_const hs'] with w hcw hw1 hwL
-    by_cases hw0 : cuspZeroHeight w < σ.foldH
+    by_cases hw0 : Geometry.Hyperbolic.cuspZeroHeight w < σ.foldH
     · simp only [foldE, hw0, ↓reduceIte]
       exact hcw
     · simp only [Function.comp] at hwL
@@ -312,7 +312,7 @@ theorem foldE_local_of_cuspZeroHeight_eq_foldH_and_sinhN_lt_one_tenth {p : ℕ} 
 
 include hθ h₁ in
 theorem foldE_local_of_cuspZeroHeight_eq_foldH_and_seven_fiftieths_lt_sinhN {p : ℕ} {z : ℂ} (hz : z ∈ σ.triangle)
-    (he : cuspZeroHeight z = σ.foldH) (hs : 7 / 50 < σ.sinhN z) :
+    (he : Geometry.Hyperbolic.cuspZeroHeight z = σ.foldH) (hs : 7 / 50 < σ.sinhN z) :
     ∃ g : ℂ → ℂ, ∃ D : Set ℂ, IsOpen D ∧ z ∈ D ∧ ContDiffOn ℝ ∞ g D ∧
       σ.foldE p =ᶠ[𝓝 z] g ∧ (z ≠ σ.vertexOne → (fderiv ℝ g z).det ≠ 0) := by
   have h₂ := σ.adm_two_of_cusp hθ
@@ -342,7 +342,7 @@ theorem foldE_local_of_cuspZeroHeight_eq_foldH_and_seven_fiftieths_lt_sinhN {p :
       (σ.continuousAt_blendFn hθ hz.1).eventually_lt continuousAt_const hbl,
       continuous_im.continuousAt.eventually_lt continuousAt_const hy,
       _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.isOpen_upper.mem_nhds hz.1] with w hcw hw1 hwL hwb hwy hwu
-    by_cases hw0 : cuspZeroHeight w < σ.foldH
+    by_cases hw0 : Geometry.Hyperbolic.cuspZeroHeight w < σ.foldH
     · simp only [foldE, hw0, ↓reduceIte]
       exact hcw
     · simp only [Function.comp] at hwL
@@ -368,7 +368,7 @@ theorem foldE_local_of_etaOne_eq_foldH_and_sinhN_lt_one_tenth {p : ℕ} (hp : 1 
   have hz2 := σ.mem_domTwo_of_mem_triangle hz hzv
   have hφ := σ.foldPhiA_lt_foldPhiB h₁ h₂
   have hφb := σ.foldPhiB_lt_of_sinhN_lt h₁ h₂ hz1 he (σ.discAngle_mem_of_mem_triangle hz hzv) hs
-  have h0 : σ.foldH < cuspZeroHeight z := σ.foldH_lt_cuspZeroHeight_of_etaOne_le hθ hz.1 he.le
+  have h0 : σ.foldH < Geometry.Hyperbolic.cuspZeroHeight z := σ.foldH_lt_cuspZeroHeight_of_etaOne_le hθ hz.1 he.le
   have hb : σ.foldB₁ < σ.etaOne z := by rw [he]; exact hBH
   have hs' : |σ.sinhN z| < 1 / 10 := by rwa [abs_of_nonneg (σ.sinhN_nonneg_of_mem_triangle hz)]
   have hcc : σ.cornerCone p σ.foldA₁ σ.foldB₁ σ.foldPhiA σ.foldPhiB =ᶠ[𝓝 z] σ.bridgeTwo := by
@@ -406,7 +406,7 @@ theorem foldE_local_of_etaOne_eq_foldH_and_seven_fiftieths_lt_sinhN {p : ℕ} (h
   have hz2 := σ.mem_domTwo_of_mem_triangle hz hzv
   have hφ := σ.foldPhiA_lt_foldPhiB h₁ h₂
   have hφa := σ.lt_foldPhiA_of_sinhN_gt h₁ h₂ hz1 he (σ.discAngle_mem_of_mem_triangle hz hzv) hs
-  have h0 : σ.foldH < cuspZeroHeight z := σ.foldH_lt_cuspZeroHeight_of_etaOne_le hθ hz.1 he.le
+  have h0 : σ.foldH < Geometry.Hyperbolic.cuspZeroHeight z := σ.foldH_lt_cuspZeroHeight_of_etaOne_le hθ hz.1 he.le
   have hb : σ.foldB₁ < σ.etaOne z := by rw [he]; exact hBH
   have hs' : 1 / 10 < |σ.sinhN z| := by
     rw [abs_of_nonneg (σ.sinhN_nonneg_of_mem_triangle hz)]; linarith
@@ -446,7 +446,7 @@ theorem foldE_local_of_etaOne_eq_foldH_and_seven_fiftieths_lt_sinhN {p : ℕ} (h
 
 include hθ h₁ in
 theorem foldE_local_lens {p : ℕ} {z : ℂ} (hz : z ∈ σ.triangle)
-    (h0 : σ.foldH < cuspZeroHeight z) (h1 : σ.foldH < σ.etaOne z) (hL : |σ.sinhN z| < 1 / 10) :
+    (h0 : σ.foldH < Geometry.Hyperbolic.cuspZeroHeight z) (h1 : σ.foldH < σ.etaOne z) (hL : |σ.sinhN z| < 1 / 10) :
     ∃ g : ℂ → ℂ, ∃ D : Set ℂ, IsOpen D ∧ z ∈ D ∧ ContDiffOn ℝ ∞ g D ∧
       σ.foldE p =ᶠ[𝓝 z] g ∧ (z ≠ σ.vertexOne → (fderiv ℝ g z).det ≠ 0) := by
   have h₂ := σ.adm_two_of_cusp hθ
@@ -476,7 +476,7 @@ theorem foldE_local_lens {p : ℕ} {z : ℂ} (hz : z ∈ σ.triangle)
 
 include hθ h₁ in
 theorem foldE_local_inf {p : ℕ} {z : ℂ} (hz : z ∈ σ.triangle)
-    (h0 : σ.foldH < cuspZeroHeight z) (h1 : σ.foldH < σ.etaOne z) (hL : 1 / 10 < |σ.sinhN z|) :
+    (h0 : σ.foldH < Geometry.Hyperbolic.cuspZeroHeight z) (h1 : σ.foldH < σ.etaOne z) (hL : 1 / 10 < |σ.sinhN z|) :
     ∃ g : ℂ → ℂ, ∃ D : Set ℂ, IsOpen D ∧ z ∈ D ∧ ContDiffOn ℝ ∞ g D ∧
       σ.foldE p =ᶠ[𝓝 z] g ∧ (z ≠ σ.vertexOne → (fderiv ℝ g z).det ≠ 0) := by
   have h₂ := σ.adm_two_of_cusp hθ
@@ -509,7 +509,7 @@ theorem foldE_local {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.triangle)
   have hc : ¬ normSq (σ.fermiChart z - ConeLayout.coreCentre) < ConeLayout.coreInner ^ 2 :=
     not_lt.2 hcore
   have hsn := σ.sinhN_nonneg_of_mem_triangle hz
-  rcases lt_trichotomy (cuspZeroHeight z) σ.foldH with h0 | h0 | h0
+  rcases lt_trichotomy (Geometry.Hyperbolic.cuspZeroHeight z) σ.foldH with h0 | h0 | h0
   · exact σ.foldE_local_zero hθ h₁ hz h0
   · rcases lt_or_ge (σ.sinhN z) (1 / 10) with hs | hs
     · exact σ.foldE_local_of_cuspZeroHeight_eq_foldH_and_sinhN_lt_one_tenth hθ h₁ hz h0 hs

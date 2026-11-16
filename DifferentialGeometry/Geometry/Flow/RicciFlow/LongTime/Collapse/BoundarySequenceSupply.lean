@@ -18,7 +18,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 universe u
 
 theorem boundarySupply_holds (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
-    (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
+    (hA : ∀ w, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume → 0 < A w) :
     boundarySupply.{u} K A := by
   obtain ⟨δ, hδ, h⟩ := exists_sourced_boundary_sequence_supply K hK A hA
   refine ⟨boundaryEarlyDataSrc K δ hδ, fun W _ g B hs => ?_⟩

@@ -81,7 +81,7 @@ theorem hdrift_one {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Differential
       riemannianBallOf Hold.metric Hold.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t)
     (hck : ∀ t (ht : start ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
       ∀ p ∈ riemannianBallOf Hold.metric Hold.basepoint (2 * (α t)⁻¹),
-        metricPullbackError Hold (postMetric F.observation t) t⁻¹ (mold t ht) k p < α t)
+        Geometry.Hyperbolic.ckErr Hold (postMetric F.observation t) t⁻¹ (mold t ht) k p < α t)
     (hpatch : ∀ t (_ : start ≤ t), ∀ x ∈ sourceSlice Ω t,
       Nonempty (PersistentModelPatch F Hold start α (sourceSlice Ω) mold t x))
     (Rold : ℝ) (ε : ℝ) (hε : 0 < ε) :
@@ -126,7 +126,7 @@ theorem hdrift_one {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Differential
     have hpos : 0 < (α s)⁻¹ := inv_pos.mpr hα0
     linarith only [h1, this, hpos]
   have hck0 : ∀ t (ht : start ≤ t), ∀ q ∈ riemannianBallOf Hold.metric Hold.basepoint (2 * (α t)⁻¹),
-      metricPullbackError Hold (postMetric F.observation t) t⁻¹ (mold t ht) 0 q < α t :=
+      Geometry.Hyperbolic.ckErr Hold (postMetric F.observation t) t⁻¹ (mold t ht) 0 q < α t :=
     fun t ht q hq => hck t ht 0 (Nat.zero_le _) q hq
   have hrpos : 0 < r := hstart.trans_le hri
   have hαr0 := hαpos r hri
@@ -272,7 +272,7 @@ theorem hdrift {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeom
         riemannianBallOf (Hold i').metric (Hold i').basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t) ∧
       (∀ t (ht : sold i' ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (Hold i').metric (Hold i').basepoint (2 * (α t)⁻¹),
-          metricPullbackError (Hold i') (postMetric F.observation t) t⁻¹ (mold i' t ht) k p < α t) ∧
+          Geometry.Hyperbolic.ckErr (Hold i') (postMetric F.observation t) t⁻¹ (mold i' t ht) k p < α t) ∧
       (∀ t (_ht : sold i' ≤ t), ∀ x ∈ sourceSlice Ω t,
         Nonempty (PersistentModelPatch F (Hold i') (sold i') α (sourceSlice Ω) (mold i') t x))) →
       ∀ ε : ℝ, 0 < ε → ∃ T0 : ℝ, ∀ (r t : ℝ) (hri : sold i' ≤ r) (hti : sold i' ≤ t),

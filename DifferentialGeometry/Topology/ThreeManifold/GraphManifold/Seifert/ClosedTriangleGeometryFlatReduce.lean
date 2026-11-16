@@ -137,7 +137,7 @@ end Angles
 
 section SectorsT
 
-variable {σ : EuclidShape} (D : σ.toCompactShape.FoldData)
+variable {σ : Euclidean.EuclidShape} (D : σ.toCompactShape.FoldData)
 
 theorem mem_triangle_of_discOne {z : ℂ} (hd : z ∈ discOne D) (h0 : 0 ≤ arg (σ.rotOne z))
     (h1 : arg (σ.rotOne z) ≤ σ.θ₁) : z ∈ σ.triangle := by
@@ -333,19 +333,19 @@ theorem iterate_screwThree {x : ModelCoordinates} (hd : planeOf x ∈ discThree 
     rw [K.planeOf_screwThree, hrot, pow_succ]
     ring
 
-theorem rotOne_eq_zero_iff (σ : EuclidShape) {z : ℂ} : σ.rotOne z = 0 ↔ z = σ.vertexOne := by
+theorem rotOne_eq_zero_iff (σ : Euclidean.EuclidShape) {z : ℂ} : σ.rotOne z = 0 ↔ z = σ.vertexOne := by
   constructor
   · intro h
-    rw [EuclidShape.rotOne, neg_eq_zero, mul_eq_zero] at h
+    rw [Euclidean.EuclidShape.rotOne, neg_eq_zero, mul_eq_zero] at h
     rcases h with h | h
     · exact absurd h (Complex.exp_ne_zero _)
     · exact sub_eq_zero.mp h
   · rintro rfl; exact σ.rotOne_vertexOne
 
-theorem rotTwo_eq_zero_iff (σ : EuclidShape) {z : ℂ} : σ.rotTwo z = 0 ↔ z = σ.vertexTwo := by
+theorem rotTwo_eq_zero_iff (σ : Euclidean.EuclidShape) {z : ℂ} : σ.rotTwo z = 0 ↔ z = σ.vertexTwo := by
   constructor
   · intro h
-    rw [EuclidShape.rotTwo, neg_eq_zero, mul_eq_zero] at h
+    rw [Euclidean.EuclidShape.rotTwo, neg_eq_zero, mul_eq_zero] at h
     rcases h with h | h
     · exact absurd h (Complex.exp_ne_zero _)
     · exact sub_eq_zero.mp h

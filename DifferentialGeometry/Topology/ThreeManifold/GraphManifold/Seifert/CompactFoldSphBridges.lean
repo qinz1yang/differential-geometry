@@ -67,7 +67,7 @@ theorem contDiffAt_pairQ_sph {t : ℝ} {ζ : ℂ} (h1 : 0 < ‖ζ‖ + ζ.re) (h
     (h3 : 0 < sphPairNum t ζ) : ContDiffAt ℝ ∞ (sphPairQ t) ζ := by
   have hne := sphMoeb_ne_zero_of_pairNum h2 h3
   have hr : ContDiffAt ℝ ∞ (fun w : ℂ => w.re) ζ := EuclidShape.contDiff_re_aux.contDiffAt
-  have hi : ContDiffAt ℝ ∞ (fun w : ℂ => w.im) ζ := _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.contDiff_im_aux.contDiffAt
+  have hi : ContDiffAt ℝ ∞ (fun w : ℂ => w.im) ζ := _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiff_im_aux.contDiffAt
   have hn : ContDiffAt ℝ ∞ (fun w : ℂ => ‖w‖) ζ :=
     contDiffAt_norm ℝ (ne_zero_of_pos_norm_add_re_sph h1)
   have hm := contDiffAt_norm_sphMoeb_real h2 hne
@@ -502,14 +502,14 @@ theorem contDiffAt_exp_neg_mul (z : ℂ) :
   (contDiff_const.mul contDiff_id).contDiffAt
 
 theorem contDiffAt_wallSide_zero_sph (z : ℂ) : ContDiffAt ℝ ∞ (σ.wallSide 0) z :=
-  _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.contDiff_im_aux.contDiffAt
+  _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiff_im_aux.contDiffAt
 
 theorem contDiffAt_wallSide_one_sph (z : ℂ) : ContDiffAt ℝ ∞ (σ.wallSide 1) z := by
   have h : σ.wallSide 1 = fun w => Real.sin σ.θ₃ * w.re - Real.cos σ.θ₃ * w.im :=
     funext wallSide_one_apply_sph
   rw [h]
   exact (contDiffAt_const.mul EuclidShape.contDiff_re_aux.contDiffAt).sub
-    (contDiffAt_const.mul _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.contDiff_im_aux.contDiffAt)
+    (contDiffAt_const.mul _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiff_im_aux.contDiffAt)
 
 section Spherical
 
@@ -574,7 +574,7 @@ theorem contDiffAt_sphCanon_of {j : Fin 3} {z : ℂ} {d : ℂ → ℝ} (hd : Con
 
 theorem contDiffAt_sphSideTwo {z : ℂ} (h : 1 + σ.vertexTwo * z ≠ 0) :
     ContDiffAt ℝ ∞ σ.sphSideTwo z :=
-  _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.contDiff_im_aux.contDiffAt.comp z (contDiffAt_rotTwo_sph hs h)
+  _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiff_im_aux.contDiffAt.comp z (contDiffAt_rotTwo_sph hs h)
 
 theorem contDiffAt_sphBridgeZero {z : ℂ} (hz : z ∈ σ.sphDomZero) :
     ContDiffAt ℝ ∞ σ.sphBridgeZero z := by

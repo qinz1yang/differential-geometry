@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 instance hasInvarianceOfDomain_signedCollar :
     DifferentialGeometry.Topology.HasInvarianceOfDomain
       ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × ℝ) :=
-  hasInvarianceOfDomain_of_equiv
+  Topology.hasInvarianceOfDomain_of_continuousLinearEquiv_symm
     (ContinuousLinearEquiv.ofFinrankEq (F := EuclideanSpace ℝ (Fin 3)) (by simp [Module.finrank_prod]))
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
@@ -177,7 +177,7 @@ theorem exists_nhds_disjoint_boundary (k i : Fin T.count) (hik : i ≠ k) (x : T
     rw [DifferentialGeometry.Topology.Manifold.lift_val_of_nonneg (by linarith)]; linarith
   let z₀ : thetaDom := ⟨(x, 0), by constructor <;> norm_num⟩
   have hz₀ : signedCollarModel.IsInteriorPoint z₀ := BoundarylessManifold.isInteriorPoint
-  have hnhds := image_interior_mem_nhds (N := H.Carrier) signedCollarModel
+  have hnhds := Topology.image_interior_mem_nhds_of_finrank_three (N := H.Carrier) signedCollarModel
     (by simp [Module.finrank_prod]) (e := fun z : thetaDom => boundaryBicollarCoordinate T k z.val)
     (continuous_theta T k) (injective_theta T k) hz₀
   have hval : boundaryBicollarCoordinate T k z₀.val = T.cuspMap k (x, halfZero) := theta_zero T k x

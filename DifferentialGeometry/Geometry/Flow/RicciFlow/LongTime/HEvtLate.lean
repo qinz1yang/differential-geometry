@@ -43,7 +43,7 @@ theorem hEvtLate {P : OrientedThreeStage.{u}} {g : P.Metric}
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ (q m) (riemannianBallOf H.metric H.basepoint (4 * R'')) ∧
           Set.InjOn (q m) (riemannianBallOf H.metric H.basepoint (4 * R'')) ∧
           ∀ k'' : ℕ, k'' ≤ k → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
-            metricPullbackError H (postMetric F.observation (t m)) (t m)⁻¹ (q m) k'' p < ε) →
+            Geometry.Hyperbolic.ckErr H (postMetric F.observation (t m)) (t m)⁻¹ (q m) k'' p < ε) →
         (∀ (i : Fin old) (ρ : ℝ), ∃ M : ℕ, ∀ m, M ≤ m → ∀ hi : sold i ≤ t m,
           q m H.basepoint ∉ mold i (t m) hi '' riemannianBallOf (Hold i).metric (Hold i).basepoint ρ) →
         ∃ σ : ℕ → ℕ, StrictMono σ ∧
@@ -60,13 +60,13 @@ theorem hEvtLate {P : OrientedThreeStage.{u}} {g : P.Metric}
                 ContMDiffOn (𝓡 3) (𝓡 3) ∞ (ψ m) U ∧
                 IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => ψ m x) ∧
                 ∀ k : ℕ, k ≤ m' → ∀ p ∈ riemannianBallOf H'.metric H'.basepoint r,
-                  metricPullbackError H' (postMetric F.observation (t (σ m))) (t (σ m))⁻¹ (ψ m) k p < δ) ∧
+                  Geometry.Hyperbolic.ckErr H' (postMetric F.observation (t (σ m))) (t (σ m))⁻¹ (ψ m) k p < δ) ∧
             ∃ (U : TopologicalSpace.Opens H.Carrier) (f : H.Carrier → H'.Carrier),
               riemannianClosedBallOf H.metric H.basepoint ξ⁻¹ ⊆ U ∧
               ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U ∧
               IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) ∧
               ∀ k : ℕ, k ≤ n' + 1 → ∀ p ∈ riemannianClosedBallOf H.metric H.basepoint ξ⁻¹,
-                LongTime.metricPullbackError H H'.metric 1 f k p < ξ / 3) →
+                Geometry.Hyperbolic.ckErr H H'.metric 1 f k p < ξ / 3) →
       ∀ (ξ : ℝ) (n' : ℕ), 0 < ξ → ∃ (ε R : ℝ) (k : ℕ), 0 < ε ∧ 0 < R ∧
         ∀ (t : ℕ → ℝ), Filter.Tendsto t Filter.atTop Filter.atTop →
         ∀ (q : (m : ℕ) → H.Carrier → (postStage F.observation (t m)).Carrier),
@@ -74,7 +74,7 @@ theorem hEvtLate {P : OrientedThreeStage.{u}} {g : P.Metric}
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ (q m) (riemannianBallOf H.metric H.basepoint (4 * R'')) ∧
           Set.InjOn (q m) (riemannianBallOf H.metric H.basepoint (4 * R'')) ∧
           ∀ k'' : ℕ, k'' ≤ k → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
-            metricPullbackError H (postMetric F.observation (t m)) (t m)⁻¹ (q m) k'' p < ε) →
+            Geometry.Hyperbolic.ckErr H (postMetric F.observation (t m)) (t m)⁻¹ (q m) k'' p < ε) →
         (∀ (i : Fin old) (ρ : ℝ), ∃ M : ℕ, ∀ m, M ≤ m → ∀ hi : sold i ≤ t m,
           q m H.basepoint ∉ mold i (t m) hi '' riemannianBallOf (Hold i).metric (Hold i).basepoint ρ) →
         ∃ σ : ℕ → ℕ, StrictMono σ ∧
@@ -91,13 +91,13 @@ theorem hEvtLate {P : OrientedThreeStage.{u}} {g : P.Metric}
                 ContMDiffOn (𝓡 3) (𝓡 3) ∞ (ψ m) U ∧
                 IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => ψ m x) ∧
                 ∀ k : ℕ, k ≤ m' → ∀ p ∈ riemannianBallOf H'.metric H'.basepoint r,
-                  metricPullbackError H' (postMetric F.observation (t (σ m))) (t (σ m))⁻¹ (ψ m) k p < δ) ∧
+                  Geometry.Hyperbolic.ckErr H' (postMetric F.observation (t (σ m))) (t (σ m))⁻¹ (ψ m) k p < δ) ∧
             ∃ (U : TopologicalSpace.Opens H.Carrier) (f : H.Carrier → H'.Carrier),
               riemannianClosedBallOf H.metric H.basepoint ξ⁻¹ ⊆ U ∧
               ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U ∧
               IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) ∧
               ∀ k : ℕ, k ≤ n' + 1 → ∀ p ∈ riemannianClosedBallOf H.metric H.basepoint ξ⁻¹,
-                LongTime.metricPullbackError H H'.metric 1 f k p < ξ / 3
+                Geometry.Hyperbolic.ckErr H H'.metric 1 f k p < ξ / 3
     := by
   classical
   intro hreg ξ n' hξ
@@ -109,12 +109,12 @@ theorem hEvtLate {P : OrientedThreeStage.{u}} {g : P.Metric}
         (q : H₁.Carrier → (postStage F.observation t).Carrier)
         (q' : H₁.Carrier → (postStage F.observation s).Carrier),
         HEq q q' → ContMDiffOn (𝓡 3) (𝓡 3) ∞ q U → Set.InjOn q U →
-        ((∀ j : ℕ, j ≤ p → ∀ x ∈ U, metricPullbackError H₁ (postMetric F.observation t) t⁻¹ q j x ≤ δ) →
+        ((∀ j : ℕ, j ≤ p → ∀ x ∈ U, Geometry.Hyperbolic.ckErr H₁ (postMetric F.observation t) t⁻¹ q j x ≤ δ) →
           ∀ j : ℕ, j ≤ p → ∀ x ∈ U,
-            metricPullbackError H₁ (postMetric F.observation s) s⁻¹ q' j x ≤ 1 / ((N : ℝ) + 1)) ∧
-        ((∀ j : ℕ, j ≤ p → ∀ x ∈ U, metricPullbackError H₁ (postMetric F.observation s) s⁻¹ q' j x ≤ δ) →
+            Geometry.Hyperbolic.ckErr H₁ (postMetric F.observation s) s⁻¹ q' j x ≤ 1 / ((N : ℝ) + 1)) ∧
+        ((∀ j : ℕ, j ≤ p → ∀ x ∈ U, Geometry.Hyperbolic.ckErr H₁ (postMetric F.observation s) s⁻¹ q' j x ≤ δ) →
           ∀ j : ℕ, j ≤ p → ∀ x ∈ U,
-            metricPullbackError H₁ (postMetric F.observation t) t⁻¹ q j x ≤ 1 / ((N : ℝ) + 1)) :=
+            Geometry.Hyperbolic.ckErr H₁ (postMetric F.observation t) t⁻¹ q j x ≤ 1 / ((N : ℝ) + 1)) :=
     fun p N => ckTransfer F.observation p (1 / ((N : ℝ) + 1)) (by positivity)
   choose δB hδB hTB using hB
   refine ⟨δF, R, k, hδF, hR, ?_⟩
@@ -129,11 +129,11 @@ theorem hEvtLate {P : OrientedThreeStage.{u}} {g : P.Metric}
         (q' : H₁.Carrier → (postStage F.observation s).Carrier),
         HEq q q' → ContMDiffOn (𝓡 3) (𝓡 3) ∞ q U → Set.InjOn q U →
         ((∀ j : ℕ, j ≤ k → ∀ x ∈ U,
-            metricPullbackError H₁ (postMetric F.observation (u m)) (u m)⁻¹ q j x ≤ δF) →
-          ∀ j : ℕ, j ≤ k → ∀ x ∈ U, metricPullbackError H₁ (postMetric F.observation s) s⁻¹ q' j x ≤ εr / 2) ∧
-        ((∀ j : ℕ, j ≤ k → ∀ x ∈ U, metricPullbackError H₁ (postMetric F.observation s) s⁻¹ q' j x ≤ δF) →
+            Geometry.Hyperbolic.ckErr H₁ (postMetric F.observation (u m)) (u m)⁻¹ q j x ≤ δF) →
+          ∀ j : ℕ, j ≤ k → ∀ x ∈ U, Geometry.Hyperbolic.ckErr H₁ (postMetric F.observation s) s⁻¹ q' j x ≤ εr / 2) ∧
+        ((∀ j : ℕ, j ≤ k → ∀ x ∈ U, Geometry.Hyperbolic.ckErr H₁ (postMetric F.observation s) s⁻¹ q' j x ≤ δF) →
           ∀ j : ℕ, j ≤ k → ∀ x ∈ U,
-            metricPullbackError H₁ (postMetric F.observation (u m)) (u m)⁻¹ q j x ≤ εr / 2) :=
+            Geometry.Hyperbolic.ckErr H₁ (postMetric F.observation (u m)) (u m)⁻¹ q j x ≤ εr / 2) :=
     fun m => hTF (u m) (hu m)
   choose τF hτF0 hτF using hF'
   choose τB hτB0 hτB using fun (m p N : ℕ) => hTB p N (u m) (hu m)
@@ -178,7 +178,7 @@ theorem hEvtLate {P : OrientedThreeStage.{u}} {g : P.Metric}
       ContMDiffOn (𝓡 3) (𝓡 3) ∞ (q' m) (riemannianBallOf H.metric H.basepoint (4 * R'')) ∧
       Set.InjOn (q' m) (riemannianBallOf H.metric H.basepoint (4 * R'')) ∧
       ∀ k'' : ℕ, k'' ≤ k → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
-        metricPullbackError H (postMetric F.observation (t' m)) (t' m)⁻¹ (q' m) k'' p < εr := by
+        Geometry.Hyperbolic.ckErr H (postMetric F.observation (t' m)) (t' m)⁻¹ (q' m) k'' p < εr := by
     intro m
     obtain ⟨R'', hR'', hsm, hinj, hck⟩ := hadm (m + M₀)
     let UQ : TopologicalSpace.Opens H.Carrier :=

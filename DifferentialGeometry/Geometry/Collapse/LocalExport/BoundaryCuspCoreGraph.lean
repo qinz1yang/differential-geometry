@@ -463,7 +463,7 @@ theorem coreLevel_eq_levelBase (u : W.Carrier → ℝ) {x : W.Carrier}
     have hqd : q ∈ cuspDomain :=
       cusp_mem_cuspDomain_of_le (b := 98) (by norm_num [cuspDepth]) hq.2.le
     have h := P.collar_bands_disjoint b hqd (mem_cuspDomain_halfZero t) hqx
-    have h0 : q.2.val 0 = 0 := by rw [h]; exact Seifert.halfZero_coord
+    have h0 : q.2.val 0 = 0 := by rw [h]; exact Topology.ThreeManifold.halfZero_coord
     linarith [hq.1]
   rw [coreLevel, coreCorrection, indicator_of_notMem hnot, add_zero,
     P.level_eq_levelBase_of_mem_component b hx]

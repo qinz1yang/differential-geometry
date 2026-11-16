@@ -358,7 +358,7 @@ theorem exists_klein_diffeomorph_of_flat_involution (o : SmoothOrientation (𝓡
     rw [hfdA] at hdetσ
     exact hdetσ
   obtain ⟨u, v, q, j, hli, -, hmem, hAu, hAv, hq⟩ :=
-    exists_glide_lattice_normal_form finrank_euclideanSpace_fin Λ A (σ 0) hAΛ hA2 hdet
+    Analysis.exists_glide_lattice_normal_form finrank_euclideanSpace_fin Λ A (σ 0) hAΛ hA2 hdet
       (by rw [hb]; exact hl₀Λ) hfree
   have hfib' : ∀ y z, c y = c z ↔ ∃ m n : ℤ, z - y = m • u + n • v := fun y z => by
     rw [hfib, hmem]

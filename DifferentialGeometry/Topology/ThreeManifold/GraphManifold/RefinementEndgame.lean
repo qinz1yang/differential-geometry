@@ -11,7 +11,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 set_option autoImplicit false
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.Seifert
-open DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
 
 universe u
 

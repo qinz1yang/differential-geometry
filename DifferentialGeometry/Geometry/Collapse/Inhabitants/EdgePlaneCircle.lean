@@ -222,7 +222,7 @@ theorem edgePlaneCircle_coordinate_smooth (j : Fin 2) :
     (Prod.fst : M → EuclideanSpace ℝ (Fin 2)) from contMDiff_fst)
 
 private def edgePlaneCircleJ : M → EuclideanSpace ℝ (Fin 2) :=
-  edgeReferenceCoordinates ![fun x => x.1 0,
+  Comparison.Toponogov.edgeReferenceCoordinates ![fun x => x.1 0,
     fun x => edgePlaneCircleHeight x / edgePlaneCircleRho x]
 
 private theorem edgePlaneCircleJ_eq {x : M} (hx : 0 < x.1 1) :
@@ -230,7 +230,7 @@ private theorem edgePlaneCircleJ_eq {x : M} (hx : 0 < x.1 1) :
   apply PiLp.ext
   intro j
   fin_cases j <;>
-    simp [edgePlaneCircleJ, edgeReferenceCoordinates, edgePlaneCircleHeight,
+    simp [edgePlaneCircleJ, Comparison.Toponogov.edgeReferenceCoordinates, edgePlaneCircleHeight,
       edgePlaneCircleRho, max_eq_left hx.le]
 
 private theorem edgePlaneCircle_positive_buffer {x y : M}
@@ -358,7 +358,7 @@ private theorem edgePlaneCircle_coordinate_geodesic (j : Fin 2) (x : M)
       x v t).1 j = x.1 j + t * v.1 j := by
   have hH (p : M) : Operator.hessFun edgePlaneCircleMetric
       (fun y : M => y.1 j) p = 0 :=
-    hessFun_euclideanProduct_coordinate smallFlatCircleMetric (EuclideanSpace.proj j) p
+    Operator.hessFun_euclideanProduct_coordinate smallFlatCircleMetric (EuclideanSpace.proj j) p
   have h := DifferentialGeometry.Geometry.Topology.affineFunction_comp_intrinsicGeodesic
     edgePlaneCircleMetric edgePlaneCircleMetricNorm (edgePlaneCircle_coordinate_smooth j)
     hH x v t

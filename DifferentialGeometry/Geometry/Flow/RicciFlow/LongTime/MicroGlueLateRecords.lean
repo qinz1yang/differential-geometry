@@ -112,7 +112,7 @@ private theorem exists_window_point_of_edist_le_O3L (H : RetainedCoreHistory.{u}
         (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow p.modelRadius)) w.windowMetric x
         hn.le v
   have hacc0 := p.modelAccuracy_pos
-  have hball := StandardCap.window_ball_subset_image_ball_of_metric_bounds
+  have hball := Geometry.Neck.StandardCap.window_ball_subset_image_ball_of_metric_bounds
     (H.toHistory.initialMetric j.succ) (D := p.modelRadius) (R := Dcap) (r := r')
     (by linarith) hL hU hdd0 (R.static b).window hlocW hinjW
     (fun x hx v => by

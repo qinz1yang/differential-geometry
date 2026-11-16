@@ -87,9 +87,9 @@ theorem wbCoreBall (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u} [Topologic
       Real.sqrt (normSq0S (H.metric.restrictOpen U) x (0 + 2)
         (defectJet S' (H.metric.restrictOpen U) 0 r x)) ≤ wbEta k (R / (k + 1)) B ε * r)
     (h0 : ∀ j ≤ k, ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-      metricPullbackError H (g t) t⁻¹ f j p < ε / 2) :
+      Geometry.Hyperbolic.ckErr H (g t) t⁻¹ f j p < ε / 2) :
     ∀ j ≤ k, ∀ s ∈ Icc t (2 * t), ∀ x : U,
-      (x : H.Carrier) ∈ riemannianBallOf H.metric H.basepoint R → metricPullbackError H (g s) s⁻¹ f j x < ε := by
+      (x : H.Carrier) ∈ riemannianBallOf H.metric H.basepoint R → Geometry.Hyperbolic.ckErr H (g s) s⁻¹ f j x < ε := by
   have hℓ : 0 < R / ((k : ℝ) + 1) := by positivity
   intro j hj s hs x hx
   exact wbCore H g f U hF hinj k (ballLevel H U R k) (ballLevel_succ_subset H U hR k)

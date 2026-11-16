@@ -30,14 +30,14 @@ theorem dyadic_window_lift {P : OrientedThreeStage.{u}} {g : P.Metric}
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
         IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
         (∀ j : ℕ, j ≤ k' + 3 → ∀ p ∈ riemannianBallOf H'.metric H'.basepoint (2 * R'),
-          metricPullbackError H' (postMetric F.observation t) t⁻¹ f j p < δ') →
+          Geometry.Hyperbolic.ckErr H' (postMetric F.observation t) t⁻¹ f j p < δ') →
         ∃ fs : (s : ℝ) → s ∈ Icc t (2 * t) → H'.Carrier → (postStage F.observation s).Carrier,
           (∀ p ∈ riemannianBallOf H'.metric H'.basepoint (R'), fs t ⟨le_rfl, by linarith⟩ p = f p) ∧
           ∀ (s : ℝ) (hs : s ∈ Icc t (2 * t)),
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fs s hs) (riemannianBallOf H'.metric H'.basepoint (R')) ∧
             Set.InjOn (fs s hs) (riemannianBallOf H'.metric H'.basepoint (R')) ∧
             (∀ j : ℕ, j ≤ k' → ∀ p ∈ riemannianBallOf H'.metric H'.basepoint (R'),
-              metricPullbackError H' (postMetric F.observation s) s⁻¹ (fs s hs) j p < ε') ∧
+              Geometry.Hyperbolic.ckErr H' (postMetric F.observation s) s⁻¹ (fs s hs) j p < ε') ∧
             ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
               (ordered : first ≤ last) (a b : ℝ) (_ : a ≤ t) (_ : a ≤ s) (_ : s < b)
               (_ : b ≤ (F.tower.history n).horizon)
@@ -61,14 +61,14 @@ theorem dyadic_window_lift {P : OrientedThreeStage.{u}} {g : P.Metric}
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ g₁ U ∧
         IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => g₁ x) ∧
         ∀ k : ℕ, k ≤ ⌈b⁻¹⌉₊ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * b⁻¹),
-          metricPullbackError H (postMetric F.observation t) t⁻¹ g₁ k p < b) →
+          Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ g₁ k p < b) →
       ∃ f : (s : ℝ) → s ∈ Icc t t₂ → H.Carrier → (postStage F.observation s).Carrier,
         (∀ (h0 : t ∈ Icc t t₂), ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R), f t h0 p = g₁ p) ∧
         ∀ s (hs : s ∈ Icc t t₂),
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f s hs) (riemannianBallOf H.metric H.basepoint (4 * R)) ∧
           Set.InjOn (f s hs) (riemannianBallOf H.metric H.basepoint (4 * R)) ∧
           (∀ k' : ℕ, k' ≤ k → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R),
-            metricPullbackError H (postMetric F.observation s) s⁻¹ (f s hs) k' p < ε) ∧
+            Geometry.Hyperbolic.ckErr H (postMetric F.observation s) s⁻¹ (f s hs) k' p < ε) ∧
   ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
     (ordered : first ≤ last) (a b : ℝ) (_ : a ≤ t) (_ : a ≤ s) (_ : s < b)
     (_ : b ≤ (F.tower.history n).horizon)

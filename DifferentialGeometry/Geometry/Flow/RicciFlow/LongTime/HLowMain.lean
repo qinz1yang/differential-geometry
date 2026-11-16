@@ -134,7 +134,7 @@ theorem exists_uniform_ballVolume_lower_of_hyperbolic_model_embedding {P : Orien
       (∀ t, sH ≤ t → riemannianBallOf H.metric H.basepoint (2 * (αH t)⁻¹) ⊆ sourceSlice ΩH t) →
       (∀ t (ht : sH ≤ t), ∀ k : ℕ, k ≤ max K ⌈(αH t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (αH t)⁻¹),
-          LongTime.metricPullbackError H (postMetric F.observation t) t⁻¹ (mapH t ht) k p < αH t) →
+          Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (mapH t ht) k p < αH t) →
       ∀ R : ℝ, ∃ w : ℝ, 0 < w ∧ ∃ T : ℝ, ∀ t (ht : sH ≤ t), T ≤ t →
         ∀ y ∈ riemannianBallOf H.metric H.basepoint R, ∃ r : ℝ, 0 < r ∧
           curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (hsH.trans_le ht))

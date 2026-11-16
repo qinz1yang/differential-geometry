@@ -136,7 +136,7 @@ theorem rowOuts_of_below {D : ClosedEarlyData} (hC : ∀ j, gafGraphConst j ≤ 
 theorem closedRowOuts_of_below {K : ℕ} {D : ClosedEarlyData}
     (hC : ∀ j, gafGraphConst j ≤ D.C j) {T : ClosedStaticThresholds D}
     (hTU : ClosedStrategyBelow T (rowsStrategy D)) {R : ClosedStaticRegister D T}
-    {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g}
+    {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g}
     {δ εr Λz : ℝ} (F : ClosedFamilyInstanceAtRegister K R M δ εr Λz) (hεr : εr < R.later.err.co.ε₀)
     (hΛz : 20 * Λz ≤ R.later.split.T₀) : closedRowConclusions F := by
   unfold closedRowConclusions

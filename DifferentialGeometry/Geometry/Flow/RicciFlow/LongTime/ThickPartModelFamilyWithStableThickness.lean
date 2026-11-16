@@ -40,7 +40,7 @@ theorem exists_disjoint_family_of_steps_with_stableThickness {P : OrientedThreeS
         IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => mold i t hi x) ∧
         ∀ k : ℕ, k ≤ ⌈(α i t)⁻¹⌉₊ →
           ∀ p ∈ riemannianBallOf (Hold i).metric (Hold i).basepoint (2 * (α i t)⁻¹),
-          metricPullbackError (Hold i) (postMetric F.observation t) t⁻¹ (mold i t hi) k p < α i t)) →
+          Geometry.Hyperbolic.ckErr (Hold i) (postMetric F.observation t) t⁻¹ (mold i t hi) k p < α i t)) →
       (∀ (i : Fin old) (ρ : ℝ), ∃ T : ℝ, ∀ (t : ℝ) (hi : sold i ≤ t), T ≤ t → ∃ δ : ℝ, 0 < δ ∧
           ∀ (s : ℝ) (hs : sold i ≤ s), t ≤ s → s < t + δ →
           postStage F.observation t = postStage F.observation s →
@@ -85,7 +85,7 @@ theorem exists_disjoint_family_of_steps_with_stableThickness {P : OrientedThreeS
             ((NormedSpace.fromTangentSpace (𝕜 := ℝ) μ).symm (1 : ℝ));
           H.metric.inner (E j (μ, p)) v v ≤ η j ^ 2) ∧
         (∀ j, ∀ μ ∈ Icc (0 : ℝ) 1, ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-          metricPullbackError H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j) ∧
+          Geometry.Hyperbolic.ckErr H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j) ∧
         (∀ j (h1 : 2 ^ (j + 1) * T ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T))
             (h2 : 2 ^ (j + 1) * T ∈ Icc (2 ^ (j + 1) * T) (2 ^ (j + 1 + 1) * T)),
           ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * ρ j),
@@ -94,7 +94,7 @@ theorem exists_disjoint_family_of_steps_with_stableThickness {P : OrientedThreeS
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
           Set.InjOn (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
           ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-            metricPullbackError H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) ∧
+            Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) ∧
         (∀ j (s : ℝ), s ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T) →
         ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
           (ordered : first ≤ last) (a b : ℝ) (_ : a < s) (_ : s < b)
@@ -136,7 +136,7 @@ theorem exists_disjoint_family_of_steps_with_stableThickness {P : OrientedThreeS
         riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t) ∧
       (∀ t (ht : start ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹),
-          metricPullbackError H (postMetric F.observation t) t⁻¹ (map t ht) k p < α t) ∧
+          Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (map t ht) k p < α t) ∧
       (∀ Ω' : TopologicalSpace.Opens (ℝ × H.Carrier), Ω' ≤ Ω →
         ∀ t (_ht : start ≤ t), ∀ x ∈ sourceSlice Ω' t,
           Nonempty (PersistentModelPatch F H start α (sourceSlice Ω') map t x)) ∧
@@ -164,7 +164,7 @@ theorem exists_disjoint_family_of_steps_with_stableThickness {P : OrientedThreeS
         (2 * (α i t)⁻¹) ⊆ sourceSlice (Ω i) t) ∧
       (∀ i t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α i t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (α i t)⁻¹),
-          LongTime.metricPullbackError (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
+          Geometry.Hyperbolic.ckErr (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
       (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice (Ω i) t,
         Nonempty (PersistentModelPatch F (model i) (start i) (α i)
           (sourceSlice (Ω i)) (map i) t x))) →
@@ -190,7 +190,7 @@ theorem exists_disjoint_family_of_steps_with_stableThickness {P : OrientedThreeS
             ((NormedSpace.fromTangentSpace (𝕜 := ℝ) μ).symm (1 : ℝ));
           H.metric.inner (E j (μ, p)) v v ≤ η j ^ 2) ∧
         (∀ j, ∀ μ ∈ Icc (0 : ℝ) 1, ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-          metricPullbackError H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j) ∧
+          Geometry.Hyperbolic.ckErr H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j) ∧
         (∀ j (h1 : 2 ^ (j + 1) * T ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T))
             (h2 : 2 ^ (j + 1) * T ∈ Icc (2 ^ (j + 1) * T) (2 ^ (j + 1 + 1) * T)),
           ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * ρ j),
@@ -199,7 +199,7 @@ theorem exists_disjoint_family_of_steps_with_stableThickness {P : OrientedThreeS
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
           Set.InjOn (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
           ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-            metricPullbackError H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) ∧
+            Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) ∧
         (∀ j (s : ℝ), s ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T) →
         ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
           (ordered : first ≤ last) (a b : ℝ) (_ : a < s) (_ : s < b)
@@ -247,7 +247,7 @@ theorem exists_disjoint_family_of_steps_with_stableThickness {P : OrientedThreeS
         (2 * (α i t)⁻¹) ⊆ sourceSlice (Ω i) t) ∧
       (∀ i t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α i t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (α i t)⁻¹),
-          LongTime.metricPullbackError (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
+          Geometry.Hyperbolic.ckErr (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
       (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice (Ω i) t,
         Nonempty (PersistentModelPatch F (model i) (start i) (α i)
           (sourceSlice (Ω i)) (map i) t x))) →
@@ -260,7 +260,7 @@ theorem exists_disjoint_family_of_steps_with_stableThickness {P : OrientedThreeS
         sourceSlice Ω' t) ∧
       (∀ t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(β t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (β t)⁻¹),
-          LongTime.metricPullbackError (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < β t) ∧
+          Geometry.Hyperbolic.ckErr (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < β t) ∧
       (∀ t, start i ≤ t → (sourceSlice (Ω i) t : Set (model i).Carrier) ⊆
         riemannianBallOf (model i).metric (model i).basepoint (2 * β t)⁻¹))) →
               (∃ Td : ℝ, ∀ t (i j : Fin count) (hi : start i ≤ t) (hj : start j ≤ t), Td ≤ t → i ≠ j →
@@ -278,7 +278,7 @@ theorem exists_disjoint_family_of_steps_with_stableThickness {P : OrientedThreeS
           riemannianBallOf H.metric H.basepoint (2 * (αH t)⁻¹) ⊆ sourceSlice ΩH t) ∧
         (∀ t (ht : sH ≤ t), ∀ k : ℕ, k ≤ max K ⌈(αH t)⁻¹⌉₊ →
           ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (αH t)⁻¹),
-            metricPullbackError H (postMetric F.observation t) t⁻¹ (mapH t ht) k p < αH t) ∧
+            Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (mapH t ht) k p < αH t) ∧
         (∀ Ω' : TopologicalSpace.Opens (ℝ × H.Carrier), Ω' ≤ ΩH →
           ∀ t (_ht : sH ≤ t), ∀ x ∈ sourceSlice Ω' t,
             Nonempty (PersistentModelPatch F H sH αH (sourceSlice Ω') mapH t x)) ∧
@@ -299,7 +299,7 @@ theorem exists_disjoint_family_of_steps_with_stableThickness {P : OrientedThreeS
             (∀ t, sH ≤ t → riemannianBallOf H.metric H.basepoint (2 * (αn t)⁻¹) ⊆ sourceSlice Ωn t) ∧
             (∀ t (ht : sH ≤ t), ∀ k : ℕ, k ≤ max K ⌈(αn t)⁻¹⌉₊ →
               ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (αn t)⁻¹),
-                LongTime.metricPullbackError H (postMetric F.observation t) t⁻¹ (mapH t ht) k p < αn t) ∧
+                Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (mapH t ht) k p < αn t) ∧
             (∀ t (_ht : sH ≤ t), ∀ x ∈ sourceSlice Ωn t,
               Nonempty (PersistentModelPatch F H sH αn (sourceSlice Ωn) mapH t x)) ∧
             (∃ (β : ℝ → ℝ) (Ω' : TopologicalSpace.Opens (ℝ × (H).Carrier)),
@@ -311,7 +311,7 @@ theorem exists_disjoint_family_of_steps_with_stableThickness {P : OrientedThreeS
         sourceSlice Ω' t) ∧
       (∀ t (ht : sH ≤ t), ∀ k : ℕ, k ≤ max K ⌈(β t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (H).metric (H).basepoint (2 * (β t)⁻¹),
-          LongTime.metricPullbackError (H) (postMetric F.observation t) t⁻¹ (mapH t ht) k p < β t) ∧
+          Geometry.Hyperbolic.ckErr (H) (postMetric F.observation t) t⁻¹ (mapH t ht) k p < β t) ∧
       (∀ t, sH ≤ t → (sourceSlice Ωn t : Set (H).Carrier) ⊆
         riemannianBallOf (H).metric (H).basepoint (2 * β t)⁻¹)) ∧
             ∃ Td : ℝ, ∀ t (i : Fin count) (hi : start i ≤ t) (hn : sH ≤ t), Td ≤ t →
@@ -333,7 +333,7 @@ theorem exists_disjoint_family_of_steps_with_stableThickness {P : OrientedThreeS
         (2 * (α i t)⁻¹) ⊆ sourceSlice (Ω i) t) ∧
       (∀ i t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α i t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (α i t)⁻¹),
-          LongTime.metricPullbackError (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
+          Geometry.Hyperbolic.ckErr (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
       (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice (Ω i) t,
         Nonempty (PersistentModelPatch F (model i) (start i) (α i)
           (sourceSlice (Ω i)) (map i) t x))) →       (∃ Td : ℝ, ∀ t (i j : Fin count) (hi : start i ≤ t) (hj : start j ≤ t), Td ≤ t → i ≠ j →
@@ -357,7 +357,7 @@ theorem exists_disjoint_family_of_steps_with_stableThickness {P : OrientedThreeS
         (2 * (α i t)⁻¹) ⊆ sourceSlice (Ω i) t) ∧
       (∀ i t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α i t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (α i t)⁻¹),
-          LongTime.metricPullbackError (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
+          Geometry.Hyperbolic.ckErr (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
       (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice (Ω i) t,
         Nonempty (PersistentModelPatch F (model i) (start i) (α i)
           (sourceSlice (Ω i)) (map i) t x)) ∧
@@ -381,7 +381,7 @@ theorem exists_disjoint_family_of_steps_with_stableThickness {P : OrientedThreeS
             (∀ t, y.2.1 ≤ t → riemannianBallOf y.1.metric y.1.basepoint (2 * (y.2.2.1 t)⁻¹) ⊆ sourceSlice y.2.2.2.1 t) ∧
             (∀ t (ht : y.2.1 ≤ t), ∀ k : ℕ, k ≤ max K ⌈(y.2.2.1 t)⁻¹⌉₊ →
               ∀ p ∈ riemannianBallOf y.1.metric y.1.basepoint (2 * (y.2.2.1 t)⁻¹),
-                LongTime.metricPullbackError y.1 (postMetric F.observation t) t⁻¹ (y.2.2.2.2 t ht) k p < y.2.2.1 t) ∧
+                Geometry.Hyperbolic.ckErr y.1 (postMetric F.observation t) t⁻¹ (y.2.2.2.2 t ht) k p < y.2.2.1 t) ∧
             (∀ t (_ht : y.2.1 ≤ t), ∀ x ∈ sourceSlice y.2.2.2.1 t,
               Nonempty (PersistentModelPatch F y.1 y.2.1 y.2.2.1 (sourceSlice y.2.2.2.1) y.2.2.2.2 t x)) ∧
             (∃ (β : ℝ → ℝ) (Ω' : TopologicalSpace.Opens (ℝ × (y.1).Carrier)),
@@ -393,7 +393,7 @@ theorem exists_disjoint_family_of_steps_with_stableThickness {P : OrientedThreeS
         sourceSlice Ω' t) ∧
       (∀ t (ht : y.2.1 ≤ t), ∀ k : ℕ, k ≤ max K ⌈(β t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (y.1).metric (y.1).basepoint (2 * (β t)⁻¹),
-          LongTime.metricPullbackError (y.1) (postMetric F.observation t) t⁻¹ (y.2.2.2.2 t ht) k p < β t) ∧
+          Geometry.Hyperbolic.ckErr (y.1) (postMetric F.observation t) t⁻¹ (y.2.2.2.2 t ht) k p < β t) ∧
       (∀ t, y.2.1 ≤ t → (sourceSlice y.2.2.2.1 t : Set (y.1).Carrier) ⊆
         riemannianBallOf (y.1).metric (y.1).basepoint (2 * β t)⁻¹))
   let PD : Y → Y → Prop := fun y y' => ∃ Td : ℝ, ∀ t (h : y.2.1 ≤ t) (h' : y'.2.1 ≤ t), Td ≤ t →
@@ -419,7 +419,7 @@ theorem exists_disjoint_family_of_steps_with_stableThickness {P : OrientedThreeS
         (2 * ((fam i).2.2.1 t)⁻¹) ⊆ sourceSlice (fam i).2.2.2.1 t) ∧
       (∀ i t (ht : (fam i).2.1 ≤ t), ∀ k : ℕ, k ≤ max K ⌈((fam i).2.2.1 t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (fam i).1.metric (fam i).1.basepoint (2 * ((fam i).2.2.1 t)⁻¹),
-          LongTime.metricPullbackError (fam i).1 (postMetric F.observation t) t⁻¹ ((fam i).2.2.2.2 t ht) k p <
+          Geometry.Hyperbolic.ckErr (fam i).1 (postMetric F.observation t) t⁻¹ ((fam i).2.2.2.2 t ht) k p <
             (fam i).2.2.1 t) ∧
       (∀ i t (_ht : (fam i).2.1 ≤ t), ∀ x ∈ sourceSlice (fam i).2.2.2.1 t,
         Nonempty (PersistentModelPatch F (fam i).1 (fam i).2.1 (fam i).2.2.1

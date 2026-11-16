@@ -259,9 +259,9 @@ theorem norm_bridgeOne {z : ℂ} (hz : z ∈ domOneThree σ) :
   have hP := (cofBridgeOne_pos h hz).le
   have hH := heron_bridgeOne h hz
   constructor
-  · have h' := norm_twoCircle_sub_left hab hP (by linarith [(modThree_mem h hz1).1]) hH
+  · have h' := Geometry.Euclidean.norm_twoCircle_sub_left hab hP (by linarith [(modThree_mem h hz1).1]) hH
     simpa [bridgeOne] using h'
-  · have h' := norm_twoCircle_sub_right hab hP (by linarith [(modOne_mem h hz1).1]) hH
+  · have h' := Geometry.Euclidean.norm_twoCircle_sub_right hab hP (by linarith [(modOne_mem h hz1).1]) hH
     rw [bridgeOne]
     rw [show ((3 / 2 : ℝ) : ℂ) = 3 / 2 by push_cast; ring] at h'
     exact h'
@@ -273,9 +273,9 @@ theorem norm_bridgeZero {z : ℂ} (hz : z ∈ domZeroThree σ) :
   have hP := (cofBridgeZero_pos h hz).le
   have hH := heron_bridgeZero h hz
   constructor
-  · have h' := norm_twoCircle_sub_left hab hP (by linarith [(modThree_mem h hz1).1]) hH
+  · have h' := Geometry.Euclidean.norm_twoCircle_sub_left hab hP (by linarith [(modThree_mem h hz1).1]) hH
     simpa [bridgeZero] using h'
-  · have h' := norm_twoCircle_sub_right hab hP (by linarith [(modTwo_mem h hz1).1]) hH
+  · have h' := Geometry.Euclidean.norm_twoCircle_sub_right hab hP (by linarith [(modTwo_mem h hz1).1]) hH
     rw [bridgeZero]
     rw [show ((-(3 / 2) : ℝ) : ℂ) = -(3 / 2) by push_cast; ring, sub_neg_eq_add] at h'
     exact h'
@@ -287,39 +287,39 @@ theorem norm_bridgeTwo {z : ℂ} (hz : z ∈ domOneTwo σ) :
   have hP := (cofBridgeTwo_pos h hz).le
   have hH := heron_bridgeTwo h hz
   constructor
-  · have h' := norm_twoCircle_sub_left hab hP (by linarith [(modOne_mem h hz1).1]) hH
+  · have h' := Geometry.Euclidean.norm_twoCircle_sub_left hab hP (by linarith [(modOne_mem h hz1).1]) hH
     rw [bridgeTwo]
     rw [show ((3 / 2 : ℝ) : ℂ) = 3 / 2 by push_cast; ring] at h'
     exact h'
-  · have h' := norm_twoCircle_sub_right hab hP (by linarith [(modTwo_mem h hz1).1]) hH
+  · have h' := Geometry.Euclidean.norm_twoCircle_sub_right hab hP (by linarith [(modTwo_mem h hz1).1]) hH
     rw [bridgeTwo]
     rw [show ((-(3 / 2) : ℝ) : ℂ) = -(3 / 2) by push_cast; ring, sub_neg_eq_add] at h'
     exact h'
 
 theorem im_bridgeOne_pos {z : ℂ} (hz : z ∈ domOneThree σ) (hw : 0 < σ.wallSide 1 z) :
     0 < (bridgeOne σ z).im :=
-  twoCircle_im_pos (by norm_num) hw (cofBridgeOne_pos h hz)
+  Geometry.Euclidean.twoCircle_im_pos (by norm_num) hw (cofBridgeOne_pos h hz)
 
 theorem im_bridgeZero_pos {z : ℂ} (hz : z ∈ domZeroThree σ) (hw : 0 < σ.wallSide 0 z) :
     0 < (bridgeZero σ z).im :=
-  twoCircle_im_pos (by norm_num) hw (cofBridgeZero_pos h hz)
+  Geometry.Euclidean.twoCircle_im_pos (by norm_num) hw (cofBridgeZero_pos h hz)
 
 theorem im_bridgeTwo_pos {z : ℂ} (hz : z ∈ domOneTwo σ) (hw : 0 < sideTwo σ z) :
     0 < (bridgeTwo σ z).im :=
-  twoCircle_im_pos (by norm_num) hw (cofBridgeTwo_pos h hz)
+  Geometry.Euclidean.twoCircle_im_pos (by norm_num) hw (cofBridgeTwo_pos h hz)
 
 omit h in
 theorem im_bridgeOne_eq_zero {z : ℂ} (hw : σ.wallSide 1 z = 0) : (bridgeOne σ z).im = 0 := by
-  rw [bridgeOne, hw, twoCircle_im_eq_zero]
+  rw [bridgeOne, hw, Geometry.Euclidean.twoCircle_im_eq_zero]
 
 omit h in
 theorem im_bridgeZero_eq_zero {z : ℂ} (hw : σ.wallSide 0 z = 0) :
     (bridgeZero σ z).im = 0 := by
-  rw [bridgeZero, hw, twoCircle_im_eq_zero]
+  rw [bridgeZero, hw, Geometry.Euclidean.twoCircle_im_eq_zero]
 
 omit h in
 theorem im_bridgeTwo_eq_zero {z : ℂ} (hw : sideTwo σ z = 0) : (bridgeTwo σ z).im = 0 := by
-  rw [bridgeTwo, hw, twoCircle_im_eq_zero]
+  rw [bridgeTwo, hw, Geometry.Euclidean.twoCircle_im_eq_zero]
 
 theorem re_bridgeOne_pos {z : ℂ} (hz : ‖z‖ < 1) : 0 < (bridgeOne σ z).re := by
   have hA := modThree_mem h hz
@@ -400,7 +400,7 @@ theorem bridgeOne_refl_one (z : ℂ) : bridgeOne σ (σ.refl 1 z) = conj (bridge
   have hb : cofBridgeOne σ (σ.refl 1 z) = cofBridgeOne σ z := by
     rw [cofBridgeOne, cofBridgeOne, modThree, modThree, modOne, modOne, h0, h2, hc]
   rw [bridgeOne, bridgeOne, modThree, modThree, modOne, modOne, h0, h2, hb, CompactShape.wallSide_refl_one_sph,
-    twoCircle_neg]
+    Geometry.Euclidean.twoCircle_neg]
 
 theorem bridgeZero_refl_zero (z : ℂ) : bridgeZero σ (σ.refl 0 z) = conj (bridgeZero σ z) := by
   have h1 := canon_eq_of_hd (hd_refl_zero_one h z)
@@ -412,7 +412,7 @@ theorem bridgeZero_refl_zero (z : ℂ) : bridgeZero σ (σ.refl 0 z) = conj (bri
     rw [cofBridgeZero, cofBridgeZero, modThree, modThree, modTwo, modTwo, h1, h2, hc]
   rw [bridgeZero, bridgeZero, modThree, modThree, modTwo, modTwo, h1, h2, hb,
     show σ.wallSide 0 (σ.refl 0 z) = -σ.wallSide 0 z from Complex.conj_im z,
-    twoCircle_neg]
+    Geometry.Euclidean.twoCircle_neg]
 
 theorem sideTwo_refl_two {z : ℂ} (hz : ‖z‖ < 1) : sideTwo σ (σ.refl 2 z) = -sideTwo σ z := by
   rw [sideTwo, sideTwo, rotTwo_refl_two h hz, Complex.conj_im]
@@ -426,7 +426,7 @@ theorem bridgeTwo_refl_two {z : ℂ} (hz : ‖z‖ < 1) :
   have hb : cofBridgeTwo σ (σ.refl 2 z) = cofBridgeTwo σ z := by
     rw [cofBridgeTwo, cofBridgeTwo, modOne, modOne, modTwo, modTwo, h0, h1, hc]
   rw [bridgeTwo, bridgeTwo, modOne, modOne, modTwo, modTwo, h0, h1, hb, sideTwo_refl_two h hz,
-    twoCircle_neg]
+    Geometry.Euclidean.twoCircle_neg]
 
 theorem contDiffAt_hd (j : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) (hne : hd σ j z ≠ 0) :
     ContDiffAt ℝ ∞ (hd σ j) z := by
@@ -523,7 +523,7 @@ theorem contDiffAt_bridgeOne {z : ℂ} (hz : z ∈ domOneThree σ) :
   have hP : ContDiffAt ℝ ∞ (cofBridgeOne σ) z :=
     ((((hA.add hB).pow 2).sub contDiffAt_const).mul ((contDiffAt_const.add hA).sub hB)).mul
       (contDiffAt_const.mul (contDiffAt_cofOneThree h hz))
-  exact contDiffAt_twoCircle hA hB contDiff_wallSide_one.contDiffAt hP
+  exact Geometry.Euclidean.contDiffAt_twoCircle hA hB contDiff_wallSide_one.contDiffAt hP
     (cofBridgeOne_pos h hz) (by norm_num)
 
 theorem contDiffAt_bridgeZero {z : ℂ} (hz : z ∈ domZeroThree σ) :
@@ -537,7 +537,7 @@ theorem contDiffAt_bridgeZero {z : ℂ} (hz : z ∈ domZeroThree σ) :
   have hP : ContDiffAt ℝ ∞ (cofBridgeZero σ) z :=
     ((((hA.add hB).pow 2).sub contDiffAt_const).mul ((contDiffAt_const.add hA).sub hB)).mul
       (contDiffAt_const.mul (contDiffAt_cofZeroThree h hz))
-  exact contDiffAt_twoCircle hA hB contDiff_wallSide_zero.contDiffAt hP
+  exact Geometry.Euclidean.contDiffAt_twoCircle hA hB contDiff_wallSide_zero.contDiffAt hP
     (cofBridgeZero_pos h hz) (by norm_num)
 
 theorem contDiffAt_bridgeTwo {z : ℂ} (hz : z ∈ domOneTwo σ) :
@@ -551,7 +551,7 @@ theorem contDiffAt_bridgeTwo {z : ℂ} (hz : z ∈ domOneTwo σ) :
   have hP : ContDiffAt ℝ ∞ (cofBridgeTwo σ) z :=
     (((hA.add hB).add contDiffAt_const).mul (contDiffAt_const.sub ((hA.sub hB).pow 2))).mul
       (contDiffAt_const.mul (contDiffAt_cofTwo h hz))
-  exact contDiffAt_twoCircle hA hB (contDiffAt_sideTwo h hz1) hP
+  exact Geometry.Euclidean.contDiffAt_twoCircle hA hB (contDiffAt_sideTwo h hz1) hP
     (cofBridgeTwo_pos h hz) (by norm_num)
 
 theorem isOpen_domZeroThree : IsOpen (domZeroThree σ) :=

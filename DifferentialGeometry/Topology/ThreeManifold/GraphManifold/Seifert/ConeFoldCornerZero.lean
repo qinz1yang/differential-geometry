@@ -54,9 +54,9 @@ theorem horoCurve_im_pos {z : ℂ} (hz : 0 < z.im) (t : ℝ) : 0 < (horoCurve z 
   positivity
 
 theorem cuspZeroHeight_horoCurve {z : ℂ} (hz : 0 < z.im) (t : ℝ) :
-    cuspZeroHeight (horoCurve z t) = cuspZeroHeight z := by
+    Geometry.Hyperbolic.cuspZeroHeight (horoCurve z t) = Geometry.Hyperbolic.cuspZeroHeight z := by
   have hn : normSq (1 - 4 * (t : ℂ) * z) ≠ 0 := normSq_eq_zero.not.2 (one_sub_four_mul_ne hz t)
-  rw [cuspZeroHeight, cuspZeroHeight, horoCurve_im hz, horoCurve, map_div₀]
+  rw [Geometry.Hyperbolic.cuspZeroHeight, Geometry.Hyperbolic.cuspZeroHeight, horoCurve_im hz, horoCurve, map_div₀]
   field_simp
 
 theorem horoX_horoCurve {z : ℂ} (hz : 0 < z.im) (t : ℝ) : horoX (horoCurve z t) = horoX z + t := by
@@ -104,36 +104,36 @@ theorem hasDerivAt_normSq_curve {γ : ℝ → ℂ} {V : ℂ} (hγ : HasDerivAt �
 
 theorem hasDerivAt_coneHeight_curve {v : ℂ} {γ : ℝ → ℂ} {V : ℂ} (hv : 0 < v.im)
     (hγ : HasDerivAt γ V 0) (hz : 0 < (γ 0).im) (hzv : γ 0 ≠ v) :
-    HasDerivAt (fun t => coneHeight v (γ t))
-      (v.im / ((1 - ‖coneDisc v (γ 0)‖) ^ 2 * ‖coneDisc v (γ 0)‖) *
+    HasDerivAt (fun t => Geometry.Hyperbolic.coneHeight v (γ t))
+      (v.im / ((1 - ‖Geometry.Hyperbolic.coneDisc v (γ 0)‖) ^ 2 * ‖Geometry.Hyperbolic.coneDisc v (γ 0)‖) *
         ((2 * ((γ 0 - v).re * V.re + (γ 0 - v).im * V.im) * normSq (γ 0 - conj v) -
           normSq (γ 0 - v) * (2 * ((γ 0 - conj v).re * V.re + (γ 0 - conj v).im * V.im))) /
             normSq (γ 0 - conj v) ^ 2)) 0 := by
-  have hN := normSq_sub_conj_pos hv hz
-  have hr1 := norm_coneDisc_lt_one hv hz
-  have hr0 : 0 < ‖coneDisc v (γ 0)‖ := norm_pos_iff.2 (coneDisc_ne_zero hv hz hzv)
+  have hN := Geometry.Hyperbolic.normSq_sub_conj_pos hv hz
+  have hr1 := Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz
+  have hr0 : 0 < ‖Geometry.Hyperbolic.coneDisc v (γ 0)‖ := norm_pos_iff.2 (coneDisc_ne_zero hv hz hzv)
   have hq := (hasDerivAt_normSq_curve hγ v).div (hasDerivAt_normSq_curve hγ (conj v)) hN.ne'
   have hq0 : normSq (γ 0 - v) / normSq (γ 0 - conj v) ≠ 0 := by
     have : 0 < normSq (γ 0 - v) := normSq_pos.2 (sub_ne_zero.2 hzv)
     positivity
   have hs := hq.sqrt hq0
-  have e : (fun t => ‖coneDisc v (γ t)‖) =
+  have e : (fun t => ‖Geometry.Hyperbolic.coneDisc v (γ t)‖) =
       fun t => Real.sqrt (normSq (γ t - v) / normSq (γ t - conj v)) :=
     funext fun t => norm_coneDisc_eq_sqrt v (γ t)
-  have hsq : Real.sqrt (normSq (γ 0 - v) / normSq (γ 0 - conj v)) = ‖coneDisc v (γ 0)‖ :=
+  have hsq : Real.sqrt (normSq (γ 0 - v) / normSq (γ 0 - conj v)) = ‖Geometry.Hyperbolic.coneDisc v (γ 0)‖ :=
     (norm_coneDisc_eq_sqrt v (γ 0)).symm
-  have hs' : HasDerivAt (fun t => ‖coneDisc v (γ t)‖)
+  have hs' : HasDerivAt (fun t => ‖Geometry.Hyperbolic.coneDisc v (γ t)‖)
       ((2 * ((γ 0 - v).re * V.re + (γ 0 - v).im * V.im) * normSq (γ 0 - conj v) -
           normSq (γ 0 - v) * (2 * ((γ 0 - conj v).re * V.re + (γ 0 - conj v).im * V.im))) /
-            normSq (γ 0 - conj v) ^ 2 / (2 * ‖coneDisc v (γ 0)‖)) 0 := by
+            normSq (γ 0 - conj v) ^ 2 / (2 * ‖Geometry.Hyperbolic.coneDisc v (γ 0)‖)) 0 := by
     rw [e, ← hsq]
     exact hs
-  have hne : (fun t => 1 - ‖coneDisc v (γ t)‖) 0 ≠ 0 := by
+  have hne : (fun t => 1 - ‖Geometry.Hyperbolic.coneDisc v (γ t)‖) 0 ≠ 0 := by
     dsimp only
     linarith
   have h := ((hs'.const_add 1).const_mul v.im).div (hs'.const_sub 1) hne
   refine h.congr_deriv ?_
-  have h1 : 1 - ‖coneDisc v (γ 0)‖ ≠ 0 := by linarith
+  have h1 : 1 - ‖Geometry.Hyperbolic.coneDisc v (γ 0)‖ ≠ 0 := by linarith
   field_simp
   ring
 
@@ -142,33 +142,33 @@ namespace ConeShape
 variable (σ : ConeShape)
 
 def angleZeroHole (z : ℂ) : ℝ :=
-  halfArg (coneProfile σ.constK (cuspZeroHeight z)) ((σ.bridgeZero z).re - 3 / 2)
+  halfArg (coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z)) ((σ.bridgeZero z).re - 3 / 2)
     (σ.bridgeZero z).im
 
 theorem bridgeZero_eq_twoCircle (z : ℂ) :
-    σ.bridgeZero z = DifferentialGeometry.Geometry.Euclidean.twoCircle (3 / 2) 0 (coneProfile σ.constK (cuspZeroHeight z))
+    σ.bridgeZero z = DifferentialGeometry.Geometry.Euclidean.twoCircle (3 / 2) 0 (coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z))
       (3 / 2 + coneProfile σ.constK z.im) z.re
-      (outerCofactor σ.constK (3 / 2) z.im (cuspZeroHeight z) (1 / z.im)) := by
+      (outerCofactor σ.constK (3 / 2) z.im (Geometry.Hyperbolic.cuspZeroHeight z) (1 / z.im)) := by
   rw [bridgeZero, outerBridge, twoCircle_swap]
 
 theorem three_halves_hole_pos {z : ℂ} (hz : 0 < z.im) :
-    0 < coneProfile σ.constK (cuspZeroHeight z) + ((σ.bridgeZero z).re - 3 / 2) := by
+    0 < coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z) + ((σ.bridgeZero z).re - 3 / 2) := by
   have hK := σ.constK_pos
   have h1 := σ.norm_bridgeZero_sub hz
   have h2 := σ.norm_bridgeZero hz
   have hG := half_lt_coneProfile hK (cuspZeroHeight_pos hz).ne'
-  have hG' := coneProfile_lt hK (cuspZeroHeight z)
+  have hG' := coneProfile_lt hK (Geometry.Hyperbolic.cuspZeroHeight z)
   have hR : 2 < 3 / 2 + coneProfile σ.constK z.im := by
     have := half_lt_coneProfile hK hz.ne'
     linarith
   have e1 : ((σ.bridgeZero z).re - 3 / 2) ^ 2 + (σ.bridgeZero z).im ^ 2 =
-      coneProfile σ.constK (cuspZeroHeight z) ^ 2 := by
+      coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z) ^ 2 := by
     have := sq_add_sq_eq_of_norm h1
     simpa using this
   have e2 : (σ.bridgeZero z).re ^ 2 + (σ.bridgeZero z).im ^ 2 =
       (3 / 2 + coneProfile σ.constK z.im) ^ 2 := sq_add_sq_eq_of_norm h2
   by_contra hc
-  have hle : (σ.bridgeZero z).re ≤ 3 / 2 - coneProfile σ.constK (cuspZeroHeight z) := by
+  have hle : (σ.bridgeZero z).re ≤ 3 / 2 - coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z) := by
     linarith [not_lt.1 hc]
   nlinarith
 
@@ -176,7 +176,7 @@ theorem exists_hasDerivAt_angleZeroHole {z : ℂ} (hz : 0 < z.im) :
     ∃ D : ℝ, D < 0 ∧ HasDerivAt (fun t : ℝ => σ.angleZeroHole (horoCurve z t)) D 0 := by
   set K := σ.constK
   have hK := σ.constK_pos
-  set η₀ := cuspZeroHeight z with hη₀
+  set η₀ := Geometry.Hyperbolic.cuspZeroHeight z with hη₀
   have hη₀pos : 0 < η₀ := cuspZeroHeight_pos hz
   set A₀ := coneProfile K η₀ with hA₀
   have hA₀pos : 0 < A₀ := by have := half_le_coneProfile hK η₀; linarith
@@ -271,7 +271,7 @@ theorem exists_hasDerivAt_angleZeroHole {z : ℂ} (hz : 0 < z.im) :
     linarith
 
 def angleTwoHole (z : ℂ) : ℝ :=
-  negHalfArg (coneProfile σ.constK (cuspZeroHeight z)) ((σ.bridgeTwo z).re - 3 / 2)
+  negHalfArg (coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z)) ((σ.bridgeTwo z).re - 3 / 2)
     (σ.bridgeTwo z).im
 
 theorem isOpen_domTwo : IsOpen σ.domTwo := by
@@ -294,7 +294,7 @@ theorem isOpen_domTwo : IsOpen σ.domTwo := by
 theorem contDiffAt_etaOne_of_domTwo {z : ℂ} (hz : z ∈ σ.domTwo) :
     ContDiffAt ℝ ∞ σ.etaOne z :=
   contDiffAt_coneHeight σ.vertexOne_im_pos hz.1 (fun h => σ.discOne_ne_zero_of_domTwo hz (by
-    rw [discOne, h, coneDisc_self]))
+    rw [discOne, h, Geometry.Hyperbolic.coneDisc_self]))
 
 theorem contDiffAt_cofTwo {z : ℂ} (hz : z ∈ σ.domTwo) : ContDiffAt ℝ ∞ σ.cofTwo z := by
   have hd1 := σ.contDiffAt_discOne hz.1
@@ -336,18 +336,18 @@ theorem exists_hasDerivAt_etaOne_horo (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈
       HasDerivAt (fun t => σ.etaOne (horoCurve z t)) (σ.wallTwo z * κ₁) 0 := by
   have hv := σ.vertexOne_im_pos
   have hzv : z ≠ σ.vertexOne := fun h => σ.discOne_ne_zero_of_domTwo hz (by
-    rw [discOne, h, coneDisc_self])
+    rw [discOne, h, Geometry.Hyperbolic.coneDisc_self])
   have hγ := hasDerivAt_horoCurve hz.1
   have h0 : horoCurve z 0 = z := horoCurve_zero z
   have h := hasDerivAt_coneHeight_curve hv hγ (by rw [h0]; exact hz.1) (by rw [h0]; exact hzv)
   rw [h0] at h
-  have hN := normSq_sub_conj_pos hv hz.1
-  have hr1 := norm_coneDisc_lt_one hv hz.1
-  have hr0 : 0 < ‖coneDisc σ.vertexOne z‖ :=
+  have hN := Geometry.Hyperbolic.normSq_sub_conj_pos hv hz.1
+  have hr1 := Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz.1
+  have hr0 : 0 < ‖Geometry.Hyperbolic.coneDisc σ.vertexOne z‖ :=
     norm_pos_iff.2 (coneDisc_ne_zero hv hz.1 hzv)
-  refine ⟨σ.vertexOne.im / ((1 - ‖coneDisc σ.vertexOne z‖) ^ 2 * ‖coneDisc σ.vertexOne z‖) *
+  refine ⟨σ.vertexOne.im / ((1 - ‖Geometry.Hyperbolic.coneDisc σ.vertexOne z‖) ^ 2 * ‖Geometry.Hyperbolic.coneDisc σ.vertexOne z‖) *
     (2 * (1 + Real.cos σ.θ₁) * z.im / normSq (z - conj σ.vertexOne)), ?_, ?_⟩
-  · have h1 : 0 < 1 - ‖coneDisc σ.vertexOne z‖ := by linarith
+  · have h1 : 0 < 1 - ‖Geometry.Hyperbolic.coneDisc σ.vertexOne z‖ := by linarith
     have := σ.one_add_cos_θ₁_pos
     have := hz.1
     positivity
@@ -371,7 +371,7 @@ theorem exists_hasDerivAt_etaOne_horo (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈
     rw [e3, e4, e5, e6, e7, e8]
     rw [← e1, ← e2] at hid
     rw [hid]
-    have h1 : 1 - ‖coneDisc σ.vertexOne z‖ ≠ 0 := by linarith
+    have h1 : 1 - ‖Geometry.Hyperbolic.coneDisc σ.vertexOne z‖ ≠ 0 := by linarith
     have hw' : σ.wallTwo z = Real.sin σ.θ₁ * ((z.re - 1 / 4) ^ 2 + z.im ^ 2 - 1 / 16) /
         normSq (z - conj σ.vertexOne) := by
       rw [eq_div_iff hN.ne']
@@ -417,7 +417,7 @@ theorem wallTwo_horo_deriv (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im) :
     rcases mul_eq_zero.1 h.symm with h' | h'
     · linarith
     · exact h'
-  have hN := normSq_sub_conj_pos σ.vertexOne_im_pos hz
+  have hN := Geometry.Hyperbolic.normSq_sub_conj_pos σ.vertexOne_im_pos hz
   have hs := σ.sin_θ₁_pos
   have hpos : 0 < Real.sin σ.θ₁ * (2 * (z.re - 1 / 4) * (4 * (z.re ^ 2 - z.im ^ 2)) +
       2 * z.im * (8 * z.re * z.im)) := by
@@ -430,20 +430,20 @@ theorem wallTwo_horo_deriv (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im) :
   linarith
 
 theorem bridgeTwo_hole_pos (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈ σ.domTwo) :
-    0 < coneProfile σ.constK (cuspZeroHeight z) - ((σ.bridgeTwo z).re - 3 / 2) := by
+    0 < coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z) - ((σ.bridgeTwo z).re - 3 / 2) := by
   have hK := σ.constK_pos
   have h1 := σ.norm_bridgeTwo_sub hθ hz
   have h2 := σ.norm_bridgeTwo_lt_two hθ hz
   have hG := half_lt_coneProfile hK (cuspZeroHeight_pos hz.1).ne'
   have e1 : ((σ.bridgeTwo z).re - 3 / 2) ^ 2 + (σ.bridgeTwo z).im ^ 2 =
-      coneProfile σ.constK (cuspZeroHeight z) ^ 2 := by
+      coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z) ^ 2 := by
     have := sq_add_sq_eq_of_norm h1
     simpa using this
   have e2 : (σ.bridgeTwo z).re ^ 2 + (σ.bridgeTwo z).im ^ 2 < 4 := by
     have := sq_add_sq_eq_of_norm (u := σ.bridgeTwo z) rfl
     nlinarith [norm_nonneg (σ.bridgeTwo z)]
   by_contra hc
-  have hle : 3 / 2 + coneProfile σ.constK (cuspZeroHeight z) ≤ (σ.bridgeTwo z).re := by
+  have hle : 3 / 2 + coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z) ≤ (σ.bridgeTwo z).re := by
     linarith [not_lt.1 hc]
   nlinarith
 
@@ -451,7 +451,7 @@ theorem exists_hasDerivAt_angleTwoHole (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z �
     ∃ D : ℝ, D < 0 ∧ HasDerivAt (fun t : ℝ => σ.angleTwoHole (horoCurve z t)) D 0 := by
   set K := σ.constK
   have hK := σ.constK_pos
-  set η₀ := cuspZeroHeight z with hη₀
+  set η₀ := Geometry.Hyperbolic.cuspZeroHeight z with hη₀
   have hη₀pos : 0 < η₀ := cuspZeroHeight_pos hz.1
   set A₀ := coneProfile K η₀ with hA₀
   have hA₀pos : 0 < A₀ :=
@@ -538,27 +538,27 @@ def angleHole (a b : ℝ) (z : ℂ) : ℝ :=
   Analysis.Parabolic.Energy.timeCutoff a b (horoX z) * σ.angleZeroHole z + (1 - Analysis.Parabolic.Energy.timeCutoff a b (horoX z)) * σ.angleTwoHole z
 
 def cornerZero (a b : ℝ) (z : ℂ) : ℂ :=
-  (3 / 2 : ℂ) + ((coneProfile σ.constK (cuspZeroHeight z) : ℝ) : ℂ) *
+  (3 / 2 : ℂ) + ((coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z) : ℝ) : ℂ) *
     exp ((σ.angleHole a b z : ℂ) * I)
 
 theorem bridgeZero_hole_sq {z : ℂ} (hz : 0 < z.im) :
     ((σ.bridgeZero z).re - 3 / 2) ^ 2 + (σ.bridgeZero z).im ^ 2 =
-      coneProfile σ.constK (cuspZeroHeight z) ^ 2 := by
+      coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z) ^ 2 := by
   have := sq_add_sq_eq_of_norm (σ.norm_bridgeZero_sub hz)
   simpa using this
 
 theorem bridgeTwo_hole_sq (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈ σ.domTwo) :
     ((σ.bridgeTwo z).re - 3 / 2) ^ 2 + (σ.bridgeTwo z).im ^ 2 =
-      coneProfile σ.constK (cuspZeroHeight z) ^ 2 := by
+      coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z) ^ 2 := by
   have := sq_add_sq_eq_of_norm (σ.norm_bridgeTwo_sub hθ hz)
   simpa using this
 
-theorem holeModulus_pos (z : ℂ) : 0 < coneProfile σ.constK (cuspZeroHeight z) := by
-  have := half_le_coneProfile σ.constK_pos (cuspZeroHeight z)
+theorem holeModulus_pos (z : ℂ) : 0 < coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z) := by
+  have := half_le_coneProfile σ.constK_pos (Geometry.Hyperbolic.cuspZeroHeight z)
   linarith
 
 theorem contDiffAt_holeModulus {z : ℂ} (hz : 0 < z.im) :
-    ContDiffAt ℝ ∞ (fun u => coneProfile σ.constK (cuspZeroHeight u)) z :=
+    ContDiffAt ℝ ∞ (fun u => coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight u)) z :=
   (contDiff_coneProfile σ.constK_pos).contDiffAt.comp z (contDiffAt_cuspZeroHeight hz)
 
 theorem contDiffAt_angleZeroHole {z : ℂ} (hz : 0 < z.im) :
@@ -595,7 +595,7 @@ theorem contDiffAt_angleHole (hθ : σ.θ₂ = 0) (a b : ℝ) {z : ℂ} (hz : z 
 theorem angleZeroHole_le_angleTwoHole (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈ σ.domTwo)
     (hx : 0 ≤ z.re) (hw : 0 ≤ σ.wallTwo z) : σ.angleZeroHole z ≤ σ.angleTwoHole z := by
   have hK := σ.constK_pos
-  set G := coneProfile σ.constK (cuspZeroHeight z)
+  set G := coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z)
   have hG := σ.holeModulus_pos z
   have h0 := σ.bridgeZero_hole_sq hz.1
   have h2 := σ.bridgeTwo_hole_sq hθ hz
@@ -680,19 +680,19 @@ theorem det_fderiv_cornerZero_ne_zero (hθ : σ.θ₂ = 0) {a b : ℝ} (hab : a 
   have hK := σ.constK_pos
   obtain ⟨D, hD, hDd⟩ := σ.exists_hasDerivAt_angleHole hθ hab hz hβγ
   have hη := cuspZeroHeight_pos hz.1
-  have hS := hasDerivAt_coneProfile hK (cuspZeroHeight z)
-  have hρd : DifferentiableAt ℝ cuspZeroHeight z :=
+  have hS := hasDerivAt_coneProfile hK (Geometry.Hyperbolic.cuspZeroHeight z)
+  have hρd : DifferentiableAt ℝ Geometry.Hyperbolic.cuspZeroHeight z :=
     (contDiffAt_cuspZeroHeight hz.1).differentiableAt (by simp)
   have hΘd := (σ.contDiffAt_angleHole hθ a b hz).differentiableAt (by simp)
   have hγ := hasDerivAt_horoCurve hz.1
-  have hργ : ∀ᶠ t : ℝ in 𝓝 0, cuspZeroHeight (horoCurve z t) = cuspZeroHeight z :=
+  have hργ : ∀ᶠ t : ℝ in 𝓝 0, Geometry.Hyperbolic.cuspZeroHeight (horoCurve z t) = Geometry.Hyperbolic.cuspZeroHeight z :=
     Eventually.of_forall fun t => cuspZeroHeight_horoCurve hz.1 t
-  have hρN : HasDerivAt (fun t : ℝ => cuspZeroHeight (z + t * z)) (cuspZeroHeight z) 0 := by
-    have e : (fun t : ℝ => cuspZeroHeight (z + t * z)) =
+  have hρN : HasDerivAt (fun t : ℝ => Geometry.Hyperbolic.cuspZeroHeight (z + t * z)) (Geometry.Hyperbolic.cuspZeroHeight z) 0 := by
+    have e : (fun t : ℝ => Geometry.Hyperbolic.cuspZeroHeight (z + t * z)) =
         fun t : ℝ => ((1 + t) ^ 2 * normSq z) / ((1 + t) * z.im) := by
       funext t
       have : z + (t : ℂ) * z = ((1 + t : ℝ) : ℂ) * z := by push_cast; ring
-      rw [cuspZeroHeight, this, map_mul, normSq_ofReal]
+      rw [Geometry.Hyperbolic.cuspZeroHeight, this, map_mul, normSq_ofReal]
       simp
       ring
     rw [e]
@@ -706,7 +706,7 @@ theorem det_fderiv_cornerZero_ne_zero (hθ : σ.θ₂ = 0) {a b : ℝ} (hab : a 
       simp
     have h3 := h1.div h2 (by simpa using hz.1.ne')
     refine h3.congr_deriv ?_
-    simp [cuspZeroHeight]
+    simp [Geometry.Hyperbolic.cuspZeroHeight]
     field_simp
     ring
   have hΘN : HasDerivAt (fun t : ℝ => σ.angleHole a b (z + t * z))
@@ -716,23 +716,23 @@ theorem det_fderiv_cornerZero_ne_zero (hθ : σ.θ₂ = 0) {a b : ℝ} (hab : a 
     have hF' : HasFDerivAt (σ.angleHole a b) (fderiv ℝ (σ.angleHole a b) z)
         (z + ((0 : ℝ) : ℂ) * z) := by simpa using hΘd.hasFDerivAt
     exact hF'.comp_hasDerivAt 0 hl
-  have hdet := Analysis.det_fderiv_polar (c := 3 / 2) (S := coneProfile σ.constK) (ρ := cuspZeroHeight)
+  have hdet := Analysis.det_fderiv_polar (c := 3 / 2) (S := coneProfile σ.constK) (ρ := Geometry.Hyperbolic.cuspZeroHeight)
     (Θ := σ.angleHole a b) (V := 4 * z ^ 2) (N := z) hS hρd hΘd hγ (horoCurve_zero z) hργ hDd
     hρN hΘN
-  have hfun : (fun u => (3 / 2 : ℂ) + ((coneProfile σ.constK (cuspZeroHeight u) : ℝ) : ℂ) *
+  have hfun : (fun u => (3 / 2 : ℂ) + ((coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight u) : ℝ) : ℂ) *
       exp ((σ.angleHole a b u : ℂ) * I)) = σ.cornerZero a b := rfl
   rw [hfun] at hdet
   intro h0
   simp only [ContinuousLinearMap.det] at h0
   rw [h0, zero_mul] at hdet
   have hS0 := σ.holeModulus_pos z
-  have hS' : 0 < 4 * σ.constK * cuspZeroHeight z / (cuspZeroHeight z ^ 2 + σ.constK) ^ 2 := by
+  have hS' : 0 < 4 * σ.constK * Geometry.Hyperbolic.cuspZeroHeight z / (Geometry.Hyperbolic.cuspZeroHeight z ^ 2 + σ.constK) ^ 2 := by
     positivity
-  have : coneProfile σ.constK (cuspZeroHeight z) *
-      (4 * σ.constK * cuspZeroHeight z / (cuspZeroHeight z ^ 2 + σ.constK) ^ 2) * D *
-        cuspZeroHeight z < 0 := by
-    have : 0 < coneProfile σ.constK (cuspZeroHeight z) *
-        (4 * σ.constK * cuspZeroHeight z / (cuspZeroHeight z ^ 2 + σ.constK) ^ 2) := by positivity
+  have : coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z) *
+      (4 * σ.constK * Geometry.Hyperbolic.cuspZeroHeight z / (Geometry.Hyperbolic.cuspZeroHeight z ^ 2 + σ.constK) ^ 2) * D *
+        Geometry.Hyperbolic.cuspZeroHeight z < 0 := by
+    have : 0 < coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z) *
+        (4 * σ.constK * Geometry.Hyperbolic.cuspZeroHeight z / (Geometry.Hyperbolic.cuspZeroHeight z ^ 2 + σ.constK) ^ 2) := by positivity
     have := mul_neg_of_pos_of_neg this hD
     exact mul_neg_of_neg_of_pos this hη
   linarith
@@ -758,8 +758,8 @@ theorem cornerZero_eq_bridgeTwo (hθ : σ.θ₂ = 0) {a b : ℝ} (hab : a < b) {
 theorem cornerZero_refl_zero {a b : ℝ} (hab : a < b) {z : ℂ} (hX : b ≤ horoX z)
     (hX' : b ≤ horoX (σ.refl 0 z)) :
     σ.cornerZero a b (σ.refl 0 z) = conj (σ.cornerZero a b z) := by
-  have e1 : cuspZeroHeight (σ.refl 0 z) = cuspZeroHeight z := by
-    simp [cuspZeroHeight, ConeShape.refl, normSq_apply]
+  have e1 : Geometry.Hyperbolic.cuspZeroHeight (σ.refl 0 z) = Geometry.Hyperbolic.cuspZeroHeight z := by
+    simp [Geometry.Hyperbolic.cuspZeroHeight, ConeShape.refl, normSq_apply]
   have hβ : σ.angleZeroHole (σ.refl 0 z) = -σ.angleZeroHole z := by
     rw [angleZeroHole, angleZeroHole, σ.bridgeZero_refl_zero, e1, conj_re, conj_im, halfArg_neg]
   rw [cornerZero, cornerZero, angleHole, angleHole, coneStep_eq_one hab hX,

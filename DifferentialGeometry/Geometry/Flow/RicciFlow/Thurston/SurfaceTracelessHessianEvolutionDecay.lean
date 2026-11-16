@@ -75,11 +75,11 @@ theorem surfaceFlow_tracelessHess_decay [CompactSpace M]
     (I := I) (M := M) (DifferentialGeometry.RicciFlow.flowG S) hTT
     (u := fun s y => normSq0S (S.family.metric s) y 2 (Mf s y))
     (surfaceFlow_tracelessHess_normSq_contMDiffOn hdim S hS f hf hTT hfeq Mf hM)
-    (fun t _ x => normSq0S_nonneg_of_basis _ x 2 _) (fun t ht x => ?_)
+    (fun t _ x => Tensor0SBundle.normSq0S_nonneg _ x 2 _) (fun t ht x => ?_)
     (fun t ht x => hlow t (Ioo_subset_Ico_self ht) x) ht₀
   refine ⟨_, surfaceFlow_tracelessHess_normSq_evolution hdim S hS hscal f hf hfeq hft Mf hM t ht
     x, ?_⟩
-  have h := normSq0S_nonneg_of_basis (S.family.metric t) x (2 + 1)
+  have h := Tensor0SBundle.normSq0S_nonneg (S.family.metric t) x (2 + 1)
     (iterCov (S.family.metric t) 2 (Mf t) 1 x)
   linarith
 

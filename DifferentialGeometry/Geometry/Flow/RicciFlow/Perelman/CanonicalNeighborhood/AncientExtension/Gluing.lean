@@ -78,7 +78,7 @@ theorem exists_isHalfLineExtension_of_compatible_slabs
         ((F n).convergence K hK a b hab hn order tolerance htol)] with i hi
       rw [hfactor i]
       obtain ⟨C⟩ := hi.2.2
-      exact Geometry.Metric.Comparison.nonempty_metricComparisonOn_congr_reference C (fun t ht => hgn n (hn ht))
+      exact Geometry.Metric.Comparison.MetricComparisonOn.congr_reference C (fun t ht => hgn n (hn ht))
     obtain ⟨N, hN⟩ := Filter.eventually_atTop.mp htail
     refine Filter.eventually_atTop.mpr ⟨k + N, fun i hi => ?_⟩
     obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le (show k ≤ i by omega)

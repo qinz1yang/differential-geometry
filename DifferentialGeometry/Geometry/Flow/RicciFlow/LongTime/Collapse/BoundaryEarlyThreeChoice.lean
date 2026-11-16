@@ -18,7 +18,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 theorem exists_boundaryEarlyWithChoice_of_three (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
-    (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) {Ch : Type}
+    (hA : ∀ w, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume → 0 < A w) {Ch : Type}
     (egOf : Ch → Fin 3 → ℝ) (c : Ch) (χ : BoundaryChainThresholds) (heg : χ.eg = egOf c)
     {θ νBA : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1 / 100) (hθχ : θ ≤ χ.ϑ₀) (hν : 0 < νBA)
     (hν1 : νBA < 1 / 1000000) (hν3 : 3 * νBA ≤ threeSplittingExclusionThreshold.{0, 0})
@@ -36,7 +36,7 @@ theorem exists_boundaryEarlyWithChoice_of_three (K : ℕ) (hK : 10 ≤ K) (A : �
   exact h3
 
 theorem exists_boundaryEarlyWithChoice_three (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
-    (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) {Ch : Type}
+    (hA : ∀ w, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume → 0 < A w) {Ch : Type}
     (egOf : Ch → Fin 3 → ℝ) (c : Ch) (χ : BoundaryChainThresholds) (heg : χ.eg = egOf c) :
     ∃ EW : BoundaryEarlyWithChoice K hK A hA egOf, EW.choice = c ∧ EW.χ = χ ∧
       3 * EW.early.βc ≤ EW.early.β₂ := by

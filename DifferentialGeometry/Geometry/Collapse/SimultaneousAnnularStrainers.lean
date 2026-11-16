@@ -95,7 +95,7 @@ theorem exists_simultaneous_original_annular_strainers {σ : ℝ} (hσ : 0 < σ)
     intro y hy
     exact hsec y (_root_.Metric.ball_subset_ball (by norm_num) hy)
   obtain ⟨z, hz, he, ha, hpref, hanchors⟩ :=
-    hkernel M C (exists_riemannian_metric_segment g hEnorm) p o H φ hδ hcomp q hq1 hq2
+    hkernel M C (Comparison.exists_riemannian_metric_segment g hEnorm) p o H φ hδ hcomp q hq1 hq2
   refine ⟨z, hz, he, ha, hpref, ?_⟩
   intro lam hΛ
   have hL : σ⁻¹ ≤ lam := by

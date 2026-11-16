@@ -129,7 +129,7 @@ theorem faces_puncturedProjectiveThreeSpace {W : CompactCarrier.{u}} (P : PieceE
     exact Subtype.ext (chart_injOn hc2 (by rw [hsph z]; norm_num) (by rw [hsph z']; norm_num) h1)
   · ext q
     simp only [mem_iUnion, mem_range]
-    have hbd := isBoundaryPoint_iff_mem_image_sphere c.chart hf hc1 hr (q := q)
+    have hbd := Manifold.isBoundaryPoint_iff_mem_image_sphere c.chart hf hc1 hr (q := q)
     change _ ↔ (𝓡∂ 3).IsBoundaryPoint q
     rw [hbd]
     constructor

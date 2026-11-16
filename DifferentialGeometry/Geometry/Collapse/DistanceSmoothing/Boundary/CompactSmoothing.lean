@@ -45,7 +45,7 @@ theorem exists_contMDiff_edist_lipschitz_approx [T2Space M] [CompactSpace M]
       nlinarith
     rw [hLa, hκsq]
     nlinarith
-  choose V hVo hbV happ using fun b => exists_local_lipschitz_approximation_of_corners g hf hκ1 b
+  choose V hVo hbV happ using fun b => Comparison.DistanceSmoothing.exists_local_lipschitz_approximation_of_corners g hf hκ1 b
   obtain ⟨t, -, ht⟩ := isCompact_univ.elim_nhds_subcover V (fun b _ => (hVo b).mem_nhds (hbV b))
   let ι := {b : M // b ∈ t}
   let W : ι → Set M := fun i => V i.1
@@ -59,7 +59,7 @@ theorem exists_contMDiff_edist_lipschitz_approx [T2Space M] [CompactSpace M]
   have hmemW : ∀ i x, x ∈ tsupport (ψ i) → x ∈ W i := fun i x hx => hψ i hx
   have hKψ : ∀ i : ι, ∃ C : ℝ≥0, ∀ b : M, ∃ O ∈ 𝓝 b, ∀ x ∈ O, ∀ y ∈ O,
       ENNReal.ofReal |ψ i x - ψ i y| ≤ C * riemannianEDistOf g x y := fun i =>
-    exists_uniform_local_lipschitz_of_contMDiff g ((ψ i).contMDiff.of_le (mod_cast le_top))
+    Comparison.DistanceSmoothing.exists_uniform_local_lipschitz_of_contMDiff g ((ψ i).contMDiff.of_le (mod_cast le_top))
   choose Kψ O hO hOlip using hKψ
   set Ks : ℝ := ∑ i, (Kψ i : ℝ) with hKs
   have hKs0 : 0 ≤ Ks := Finset.sum_nonneg fun i _ => (Kψ i).coe_nonneg

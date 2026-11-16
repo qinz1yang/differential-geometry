@@ -34,14 +34,14 @@ end PartialClosedStaticThresholdValidity
 theorem exists_partialClosedThresholdValidityRows_with_chart_bounds (K : ℕ) (hK : 10 ≤ K)
     (A : ℝ → ℝ) (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m))
+    (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
       PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
       T.Nb = sharedNb ∧ T.cw = sharedCw ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T,
         3 * R.later.circle.βc ≤ R.β 2 ∧ R.β 3 ≤ threeSplittingExclusionThreshold.{0, 0} ∧
-        ∃ δ εr Λz : ℝ, ∀ m, R.later.tail ≤ m → ∃ M : ClosedModel (Wseq m) (gseq m),
+        ∃ δ εr Λz : ℝ, ∀ m, R.later.tail ≤ m → ∃ M : Boundary.ClosedModel (Wseq m) (gseq m),
           ∃ F : ClosedFamilyInstanceAtRegister K R M δ εr Λz,
           ∀ h : ℝ, h ≤ 1 / 1000 → ∀ j (hj : j ∈ F.family.edge.centres) (x : M.X),
             dist x j < 100 * R.later.excl.Δ * F.ρ j →

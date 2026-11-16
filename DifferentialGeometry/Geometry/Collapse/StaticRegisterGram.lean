@@ -142,7 +142,7 @@ theorem ClosedStaticRegister.gram_request_of_below {D : ClosedEarlyData}
 theorem ClosedFamilyInstanceAtRegister.gram {K : ℕ} {D : ClosedEarlyData}
     {T U : ClosedStaticThresholds D} (h : ClosedStrategyBelow T U.withGram)
     {R : ClosedStaticRegister D T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (F : ClosedFamilyInstanceAtRegister K R M δ εr Λz) :
     circleCoordGramQuadBound F.family.toLocalChartAtlas (3 * R.later.circle.γ) ∧
       3 * R.later.circle.γ < 16 * R.later.circle.γ / 4 ∧
@@ -164,7 +164,7 @@ theorem ClosedFamilyInstanceAtRegister.gram {K : ℕ} {D : ClosedEarlyData}
 theorem ClosedFamilyInstanceDensity.gram {K : ℕ} {D : ClosedEarlyData}
     {T U : ClosedStaticThresholds D} (h : ClosedStrategyBelow T U.withGram)
     {R : ClosedStaticRegister D T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (F : ClosedFamilyInstanceDensity K R M δ εr Λz) :
     circleCoordGramQuadBound F.family.toLocalChartAtlas (3 * R.later.circle.γ) ∧
       3 * R.later.circle.γ < 16 * R.later.circle.γ / 4 ∧

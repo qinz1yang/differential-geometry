@@ -43,7 +43,7 @@ theorem spatialNeck_scaledBall_subset_cylinderImage (nk : Geometry.Neck.SpatialN
 theorem spatialNeck_scaledBallVolume_le_half_euclideanBallVolume (nk : Geometry.Neck.SpatialNeck g eps p)
     (heps : eps ≤ 1 / 100) :
     ballVolume (scaleMetric (metricScalarAt g p) nk.Q_pos g) p 30 ≤
-      ENNReal.ofReal ((1 / 2 : ℝ) * euclideanThreeUnitBallVolume * 30 ^ 3) := by
+      ENNReal.ofReal ((1 / 2 : ℝ) * Geometry.Riemannian.euclideanThreeUnitBallVolume * 30 ^ 3) := by
   let V : Set Geometry.Neck.Cylinder := univ ×ˢ Ioo (-eps⁻¹) eps⁻¹
   let K : Set Geometry.Neck.Cylinder := univ ×ˢ Icc (-60 : ℝ) 60
   have hbuffer : (60 : ℝ) < eps⁻¹ := by
@@ -82,16 +82,16 @@ theorem spatialNeck_scaledBallVolume_le_half_euclideanBallVolume (nk : Geometry.
           riemannianVolumeMeasure Geometry.Neck.CylinderModel Geometry.Neck.Cylinder (nk.cylinder.metric 0) K := hvol
     _ ≤ ENNReal.ofReal 3 * ENNReal.ofReal (960 * Real.pi) :=
       mul_le_mul' (ENNReal.ofReal_le_ofReal hfactor) hmodel.le
-    _ ≤ ENNReal.ofReal ((1 / 2 : ℝ) * euclideanThreeUnitBallVolume * 30 ^ 3) := by
+    _ ≤ ENNReal.ofReal ((1 / 2 : ℝ) * Geometry.Riemannian.euclideanThreeUnitBallVolume * 30 ^ 3) := by
       rw [← ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 3)]
       apply ENNReal.ofReal_le_ofReal
-      dsimp [euclideanThreeUnitBallVolume]
+      dsimp [Geometry.Riemannian.euclideanThreeUnitBallVolume]
       nlinarith [Real.pi_pos]
 
 theorem spatialNeck_ballVolume_le_half_euclideanBallVolume (nk : Geometry.Neck.SpatialNeck g eps p)
     (heps : eps ≤ 1 / 100) :
     ballVolume g p (30 / Real.sqrt (metricScalarAt g p)) ≤
-      ENNReal.ofReal ((1 / 2 : ℝ) * euclideanThreeUnitBallVolume *
+      ENNReal.ofReal ((1 / 2 : ℝ) * Geometry.Riemannian.euclideanThreeUnitBallVolume *
         (30 / Real.sqrt (metricScalarAt g p)) ^ 3) := by
   have hs : 0 < Real.sqrt (metricScalarAt g p) := Real.sqrt_pos.mpr nk.Q_pos
   have h := spatialNeck_scaledBallVolume_le_half_euclideanBallVolume nk heps
@@ -102,10 +102,10 @@ theorem spatialNeck_ballVolume_le_half_euclideanBallVolume (nk : Geometry.Neck.S
   rw [← hrad, riemannianBallOf_scaleMetric, volume_scale_apply] at h
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp
   rw [hdim] at h
-  have hright : ENNReal.ofReal ((1 / 2 : ℝ) * euclideanThreeUnitBallVolume *
+  have hright : ENNReal.ofReal ((1 / 2 : ℝ) * Geometry.Riemannian.euclideanThreeUnitBallVolume *
       (Real.sqrt (metricScalarAt g p) * (30 / Real.sqrt (metricScalarAt g p))) ^ 3) =
       ENNReal.ofReal (Real.sqrt (metricScalarAt g p)) ^ 3 *
-        ENNReal.ofReal ((1 / 2 : ℝ) * euclideanThreeUnitBallVolume *
+        ENNReal.ofReal ((1 / 2 : ℝ) * Geometry.Riemannian.euclideanThreeUnitBallVolume *
           (30 / Real.sqrt (metricScalarAt g p)) ^ 3) := by
     rw [← ENNReal.ofReal_pow hs.le, ← ENNReal.ofReal_mul (by positivity)]
     congr 1

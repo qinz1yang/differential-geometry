@@ -12,7 +12,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Module Submodule DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.FlatSurface

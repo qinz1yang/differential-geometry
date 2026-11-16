@@ -691,7 +691,7 @@ def SeifertBlockCharts.singleFilledWholeInteriorDiffeomorph
   have hU : Nonempty (W.pieceInterior ⊤) := by
     obtain ⟨x⟩ := C.annulusRegion_nonempty hk
     exact ⟨⟨x, trivial, C.productRegion_interior x.property⟩⟩
-  refine gluePartialDiffeomorphsOnOpens patches (W.pieceInterior ⊤) (solidWholeInterior p)
+  refine Manifold.gluePartialDiffeomorphsOnOpens patches (W.pieceInterior ⊤) (solidWholeInterior p)
     hU (solidWholeInterior_nonempty p) ?_ ?_ ?_ ?_ ?_ ?_
   · intro b x hx
     cases b

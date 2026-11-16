@@ -62,7 +62,7 @@ theorem exists_poleEndpoint_strongNecks_or_quotient_models_of_not_round
         Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num))) ∧
       (∀ x : SpatialNeckCylinder, f (d x) = 1 + x.2 ^ 2 / 4) ∧
       let z := d.symm P.basepoint
-      let e := (cylinderLineTranslation z.2).trans d
+      let e := (Metric.Cylinder.cylinderLineTranslation z.2).trans d
       e (z.1, 0) = P.basepoint ∧
         (∀ y : SpatialNeckCylinder, e y = d (y.1, y.2 + z.2)) ∧
         (∀ y : SpatialNeckCylinder, f (e y) = 1 + (y.2 + z.2) ^ 2 / 4) ∧
@@ -164,14 +164,14 @@ theorem exists_poleEndpoint_strongNecks_or_quotient_models_of_not_round
       · apply htarget.trans
         apply image_congr
         intro y _hy
-        exact congrFun (hmapeq i) (((cylinderLineTranslation (d.symm P.basepoint).2).trans d) y)
+        exact congrFun (hmapeq i) (((Metric.Cylinder.cylinderLineTranslation (d.symm P.basepoint).2).trans d) y)
       · intro y
         exact (hnk y).trans (congrFun (hmapeq i)
-          (((cylinderLineTranslation (d.symm P.basepoint).2).trans d) y.val))
+          (((Metric.Cylinder.cylinderLineTranslation (d.symm P.basepoint).2).trans d) y.val))
       · apply hcentral.trans
         apply image_congr
         intro y _hy
-        exact congrFun (hmapeq i) (((cylinderLineTranslation (d.symm P.basepoint).2).trans d) y)
+        exact congrFun (hmapeq i) (((Metric.Cylinder.cylinderLineTranslation (d.symm P.basepoint).2).trans d) y)
   · exact Or.inr (Or.inl hantipodal)
   · exact Or.inr (Or.inr hdiagonal)
 

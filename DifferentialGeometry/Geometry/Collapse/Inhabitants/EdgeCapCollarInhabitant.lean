@@ -348,7 +348,7 @@ theorem capChart_cutoff_eq_one :
   norm_num
 
 def capChartJ (x : E3) : E2 :=
-  edgeReferenceCoordinates ![capThreeCoord, capExampleF] x
+  Comparison.Toponogov.edgeReferenceCoordinates ![capThreeCoord, capExampleF] x
 
 theorem capChartJ_eq_actualJ : capChartJ = actualJ := by
   funext x
@@ -646,14 +646,14 @@ noncomputable def capExampleEdgeChart :
       refine ⟨capChartPlaneApprox hx hlowF, ?_⟩
       intro y
       rfl
-    · let J := edgeReferenceCoordinates ![capThreeCoord,
+    · let J := Comparison.Toponogov.edgeReferenceCoordinates ![capThreeCoord,
         fun z => capExampleF z / ((fun _ => (1 : ℝ)) z)]
       have hJactual : J = actualJ := by
         funext y
-        simp [J, actualJ, actualComponent, edgeReferenceCoordinates]
+        simp [J, actualJ, actualComponent, Comparison.Toponogov.edgeReferenceCoordinates]
       have hJchart : J = capChartJ := by
         funext y
-        simp [J, capChartJ, edgeReferenceCoordinates]
+        simp [J, capChartJ, Comparison.Toponogov.edgeReferenceCoordinates]
       have hlow' : capExampleDelta / 10 ≤ capExampleF x := hlowF
       refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
       · change ContMDiffOn (𝓡 3) (𝓘(ℝ, E2)) ∞ J (ball x (300 * 1))
@@ -848,7 +848,7 @@ theorem capSlabChart_eq_sourceProductChart :
     DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceNativeChart =
       DifferentialGeometry.Manifold.chartedSpaceTransHomeomorph
         (M := DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceSlab)
-      euclideanThreeProdHomeomorph := rfl
+      Topology.Manifold.euclideanThreeProdHomeomorph := rfl
 
 noncomputable def capProductMetricG :
     Bundle.ContMDiffRiemannianMetric (𝓘(ℝ, E3)) 4 E3

@@ -88,7 +88,7 @@ theorem wholeSupportCounts_of_below_rows {D : ClosedEarlyData} (hN : gafMultipli
 theorem ClosedFamilyInstanceAtRegister.wholeSupportCounts {K : ℕ} {D : ClosedEarlyData}
     (hN : gafMultiplicity ≤ D.N) {T : ClosedStaticThresholds D}
     (hTU : ClosedStrategyBelow T (staticPartialRowsStrategy D)) {R : ClosedStaticRegister D T}
-    {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g}
+    {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g}
     {δ εr Λz : ℝ} (F : ClosedFamilyInstanceAtRegister K R M δ εr Λz) :
     supportCountBound + 1 ≤ D.N ∧
     (∀ i : M.X,
@@ -112,7 +112,7 @@ theorem ClosedFamilyInstanceAtRegister.wholeSupportCounts {K : ℕ} {D : ClosedE
 theorem ClosedFamilyInstanceDensity.wholeSupportCounts {K : ℕ} {D : ClosedEarlyData}
     (hN : gafMultiplicity ≤ D.N) {T : ClosedStaticThresholds D}
     (hTU : ClosedStrategyBelow T (staticPartialRowsStrategy D)) {R : ClosedStaticRegister D T}
-    {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g}
+    {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g}
     {δ εr Λz : ℝ} (F : ClosedFamilyInstanceDensity K R M δ εr Λz) :
     supportCountBound + 1 ≤ D.N ∧
     (∀ i : M.X,
@@ -138,7 +138,7 @@ theorem PartialClosedStaticThresholdValidity.wholeSupportCounts {K : ℕ} {A : �
     {gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier} {D : ClosedEarlyData}
     {T : ClosedStaticThresholds D} (hv : PartialClosedStaticThresholdValidity K A Wseq gseq D T)
     (hTU : ClosedStrategyBelow T (staticPartialRowsStrategy D)) {R : ClosedStaticRegister D T}
-    {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g}
+    {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g}
     {δ εr Λz : ℝ} (F : ClosedFamilyInstanceAtRegister K R M δ εr Λz) :
     supportCountBound + 1 ≤ D.N ∧
     (∀ i : M.X,

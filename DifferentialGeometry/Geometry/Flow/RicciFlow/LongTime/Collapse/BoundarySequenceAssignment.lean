@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 attribute [local instance] BoundaryStandingSequence.conn
 
 theorem boundarySequenceAssignment_of_register {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
-    {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w}
+    {hA : ∀ w, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume → 0 < A w}
     (E : BoundaryEarlyChoices K hK A hA)
     (S : BoundaryStandingSequence K A (bdryThresholds K hK A hA).δStar) :
     ∃ V : ℝ, E.T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < E.δ' ∧
@@ -37,7 +37,7 @@ theorem boundarySequenceAssignment_of_register {K : ℕ} {hK : 10 ≤ K} {A : �
   exact ⟨n₀, fun n hn => ⟨hn₀ n hn⟩⟩
 
 theorem exists_boundarySequenceAssignment_req {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
-    {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w}
+    {hA : ∀ w, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume → 0 < A w}
     (E : BoundaryEarlyChoices K hK A hA)
     (S : BoundaryStandingSequence K A (bdryThresholds K hK A hA).δStar)
     (Rq : BoundaryLateRequests) :
@@ -52,7 +52,7 @@ theorem exists_boundarySequenceAssignment_req {K : ℕ} {hK : 10 ≤ K} {A : ℝ
   exact ⟨V, hTV, R, h1, h2, h3, h4, h5, hR R rfl⟩
 
 theorem exists_boundarySequenceAssignment {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
-    {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w}
+    {hA : ∀ w, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume → 0 < A w}
     (E : BoundaryEarlyChoices K hK A hA)
     (S : BoundaryStandingSequence K A (bdryThresholds K hK A hA).δStar) :
     ∃ V : ℝ, ∃ R : BoundaryRegisterOver E V, ∃ n₀ : ℕ, ∀ n, n₀ ≤ n →

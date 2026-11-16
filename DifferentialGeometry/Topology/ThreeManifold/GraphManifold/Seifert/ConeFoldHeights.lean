@@ -60,14 +60,14 @@ open scoped ComplexConjugate ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem norm_coneDisc_eq_sqrt (v z : ℂ) :
-    ‖coneDisc v z‖ = Real.sqrt (normSq (z - v) / normSq (z - conj v)) := by
-  rw [← normSq_coneDisc, ← Complex.sq_norm, Real.sqrt_sq (norm_nonneg _)]
+    ‖Geometry.Hyperbolic.coneDisc v z‖ = Real.sqrt (normSq (z - v) / normSq (z - conj v)) := by
+  rw [← Geometry.Hyperbolic.normSq_coneDisc, ← Complex.sq_norm, Real.sqrt_sq (norm_nonneg _)]
 
 theorem hasDerivAt_coneHeight_horizontal {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im)
     (hzv : z ≠ v) :
-    HasDerivAt (fun t : ℝ => coneHeight v (z + t))
-      ((coneDisc v z).im * (-(4 * z.im * v.im) /
-        ((1 - ‖coneDisc v z‖) ^ 2 * ‖coneDisc v z‖ * normSq (z - conj v)))) 0 := by
+    HasDerivAt (fun t : ℝ => Geometry.Hyperbolic.coneHeight v (z + t))
+      ((Geometry.Hyperbolic.coneDisc v z).im * (-(4 * z.im * v.im) /
+        ((1 - ‖Geometry.Hyperbolic.coneDisc v z‖) ^ 2 * ‖Geometry.Hyperbolic.coneDisc v z‖ * normSq (z - conj v)))) 0 := by
   set x := z.re
   set y := z.im
   let N : ℝ → ℝ := fun t => (x + t - v.re) ^ 2 + (y - v.im) ^ 2
@@ -88,12 +88,12 @@ theorem hasDerivAt_coneHeight_horizontal {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z
     have h := normSq_pos.2 (sub_ne_zero.2 hzv)
     rw [← hN 0]
     simpa using h
-  set r := ‖coneDisc v z‖ with hr
-  have hrt : ∀ t : ℝ, ‖coneDisc v (z + t)‖ = Real.sqrt (N t / D t) := fun t => by
+  set r := ‖Geometry.Hyperbolic.coneDisc v z‖ with hr
+  have hrt : ∀ t : ℝ, ‖Geometry.Hyperbolic.coneDisc v (z + t)‖ = Real.sqrt (N t / D t) := fun t => by
     rw [norm_coneDisc_eq_sqrt, hN, hD]
   have hr0 : r = Real.sqrt (N 0 / D 0) := by rw [hr, ← hrt 0]; simp
   have hrpos : 0 < r := by rw [hr0]; exact Real.sqrt_pos.2 (div_pos hN0 (hDpos 0))
-  have hr1 : r < 1 := norm_coneDisc_lt_one hv hz
+  have hr1 : r < 1 := Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz
   have hND : HasDerivAt (fun t => N t / D t)
       (2 * (x - v.re) * (4 * y * v.im) / D 0 ^ 2) 0 := by
     have h1 : HasDerivAt N (2 * (x - v.re)) 0 := by
@@ -127,18 +127,18 @@ theorem hasDerivAt_coneHeight_horizontal {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z
     rw [← hr0]
     field_simp
     ring
-  have heq : (fun t : ℝ => coneHeight v (z + t)) =
+  have heq : (fun t : ℝ => Geometry.Hyperbolic.coneHeight v (z + t)) =
       fun t : ℝ => v.im * (1 + Real.sqrt (N t / D t)) / (1 - Real.sqrt (N t / D t)) := by
     funext t
-    rw [coneHeight, hrt]
+    rw [Geometry.Hyperbolic.coneHeight, hrt]
   rw [heq]
   refine hη.congr_deriv ?_
-  have hIm := im_coneDisc_mul v z
+  have hIm := Geometry.Hyperbolic.im_coneDisc_mul v z
   have hD0 : D 0 = normSq (z - conj v) := by rw [← hD 0]; simp
   rw [← hD0] at hIm
   rw [← hD0]
   have hDp := hDpos 0
-  have : (coneDisc v z).im = 2 * v.im * (v.re - x) / D 0 := by
+  have : (Geometry.Hyperbolic.coneDisc v z).im = 2 * v.im * (v.re - x) / D 0 := by
     rw [eq_div_iff hDp.ne']
     exact hIm
   rw [this]
@@ -146,11 +146,11 @@ theorem hasDerivAt_coneHeight_horizontal {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z
   ring
 
 theorem hasDerivAt_cuspZeroHeight_horizontal (z : ℂ) :
-    HasDerivAt (fun t : ℝ => cuspZeroHeight (z + t)) (2 * z.re / z.im) 0 := by
-  have h : (fun t : ℝ => cuspZeroHeight (z + t)) =
+    HasDerivAt (fun t : ℝ => Geometry.Hyperbolic.cuspZeroHeight (z + t)) (2 * z.re / z.im) 0 := by
+  have h : (fun t : ℝ => Geometry.Hyperbolic.cuspZeroHeight (z + t)) =
       fun t : ℝ => ((z.re + t) ^ 2 + z.im ^ 2) / z.im := by
     funext t
-    simp [cuspZeroHeight, normSq_apply]
+    simp [Geometry.Hyperbolic.cuspZeroHeight, normSq_apply]
     ring
   rw [h]
   have := (((hasDerivAt_id' (0 : ℝ)).const_add z.re).pow 2 |>.add_const (z.im ^ 2)).div_const z.im

@@ -26,7 +26,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem closed_binding (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m))
+    (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
       ClosedStaticStrategyRefines T (closedStrategyCompleteC (earlyDataShared K)) ∧
@@ -67,7 +67,7 @@ theorem closed_binding (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
         closedStaticScaleConstant (earlyDataShared K) T R.stage * R.later.excl.Δ *
           R.later.scale.Λ < 1 / 10 ^ 6 ∧
         ∃ εr δ Λz : ℝ, ∀ m, R.later.tail ≤ m →
-          ∃ M : ClosedModel (Wseq m) (gseq m),
+          ∃ M : Boundary.ClosedModel (Wseq m) (gseq m),
             ∃ F : ClosedFamilyInstanceDensity K R M δ εr Λz,
               ∃ sel : Fin 3 → BlockSpace (fun _ : GlobalBlockIndex F.family.toLocalChartFamily
                   F.family.zero => ℝ²) → M.X,

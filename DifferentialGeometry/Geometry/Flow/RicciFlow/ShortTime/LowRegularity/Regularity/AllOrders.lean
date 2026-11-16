@@ -77,7 +77,7 @@ private theorem coord_eq_smoothN
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ)
     (hNcont : Continuous (deTurckRemainderOnLowerState (I := I) (M := M) g g hR hδlt hreal))
-    (hcoreN : Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g g hδlt hreal))
+    (hcoreN : Continuous (Analysis.Spectral.deTurckRemainderOnSmoothCore (I := I) (M := M) g g hδlt hreal))
     (hA2cont : Continuous
       (lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ.le hδ0 hδ_le hreal'))
     (hA2core : ∀ S : SmoothCcTensor g 0 2,
@@ -287,7 +287,7 @@ private theorem coord_eq_smoothN
   refine (congrArg (fun v : TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ) => v.coeff i)
     (deTurckRemainderOnLowerState_on_smooth (I := I) (M := M) g g hR hδlt hreal hcoreN (F t) hS)).trans ?_
   refine (congrArg (fun v : TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ) => v.coeff i)
-    (deTurckSmoothRemainderTensorHs_eq_of_smoothCcToTensorHs_eq (I := I) (M := M) g g 1
+    (Analysis.Spectral.deTurckSmoothRemainderTensorHs_eq_of_smoothCcToTensorHs_eq (I := I) (M := M) g g 1
       (ccTensor02Symm (I := I) (M := M) g (F t)) (ccTensor02Symm (I := I) (M := M) g (F t))
       hδlt (hreal _ (symm_h2_of_state (I := I) (M := M) g (F t) hS))
       hδ_lt (gFibreOpBound_ccTensor02Symm (I := I) (M := M) g (F t) (hδ' t)) rfl)).trans ?_
@@ -309,7 +309,7 @@ private theorem liftN_smoothN_coeff
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ)
     (hNcont : Continuous (deTurckRemainderOnLowerState (I := I) (M := M) g g hR hδlt hreal))
-    (hcoreN : Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g g hδlt hreal))
+    (hcoreN : Continuous (Analysis.Spectral.deTurckRemainderOnSmoothCore (I := I) (M := M) g g hδlt hreal))
     (hA2cont : Continuous
       (lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ.le hδ0 hδ_le hreal'))
     (hA2core : ∀ S : SmoothCcTensor g 0 2,
@@ -390,7 +390,7 @@ private theorem liftN_smoothN_coeff
         (((1 : ℕ) : ℝ) + 2) S, hS⟩
   rw [h1, ← hAff, tensorHsCongr_coeff,
     deTurckRemainderOnLowerState_on_smooth (I := I) (M := M) g g hR hδlt hreal hcoreN S hS,
-    deTurckSmoothRemainderTensorHs_eq_of_smoothCcToTensorHs_eq (I := I) (M := M) g g 1
+    Analysis.Spectral.deTurckSmoothRemainderTensorHs_eq_of_smoothCcToTensorHs_eq (I := I) (M := M) g g 1
       (ccTensor02Symm (I := I) (M := M) g S) (ccTensor02Symm (I := I) (M := M) g S)
       hδlt (hreal _ (symm_h2_of_state (I := I) (M := M) g S hS))
       hδ_lt (gFibreOpBound_ccTensor02Symm (I := I) (M := M) g S hδ') rfl]
@@ -875,7 +875,7 @@ theorem exists_forcing_spectral_jet_mass_control (hDim : Module.finrank ℝ E = 
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ)
     (hNcont : Continuous (deTurckRemainderOnLowerState (I := I) (M := M) g g hR hδlt hreal))
-    (hcoreN : Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g g hδlt hreal))
+    (hcoreN : Continuous (Analysis.Spectral.deTurckRemainderOnSmoothCore (I := I) (M := M) g g hδlt hreal))
     (hA2cont : Continuous
       (lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ.le hδ0 hδ_le hreal'))
     (hA2core : ∀ S : SmoothCcTensor g 0 2,

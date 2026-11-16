@@ -149,7 +149,7 @@ theorem exists_spatial_cap_frontier_of_window_metric_close
       intro x hx
       have hh := metricDerivNorm_lt_of_sup_lt _ _ _ _ _ hclose (Nat.zero_le _) hx
       exact hh.le.trans (hηsmall.trans (by norm_num))
-    obtain ⟨z',hz',hball⟩ := window_image_closedBall_subset_ball_of_metric_close
+    obtain ⟨z',hz',hball⟩ := StandardCap.window_image_closedBall_subset_ball_of_metric_close
       h hrs hR hRD Φ hΦ hinj g hmetric hnorm
     have hzz : z' = z := Subtype.ext (hz'.trans hz.symm)
     rw [hzz] at hball
@@ -284,7 +284,7 @@ theorem eventually_spatial_cap_frontier_with_ball_of_metric_cp_convergence
       change ‖x‖ ≤ r+eps⁻¹ at hx
       linarith)
   obtain ⟨η, C, hη, hC, hscalar⟩ :=
-    exists_uniform_window_scalar_bounds_of_metric_close D (r+eps⁻¹) (by linarith)
+    StandardCap.exists_uniform_window_scalar_bounds_of_metric_close D (r+eps⁻¹) (by linarith)
   obtain ⟨n₀, hn₀⟩ := hconv (min (1 / 2) η) (lt_min (by norm_num) hη)
   filter_upwards [eventually_spatial_cap_frontier_of_metric_cp_convergence
     D r eps heps hsmall hr hfit N hN g hconv P h Φ hΦ hinj hmetric,
@@ -314,7 +314,7 @@ theorem eventually_spatial_cap_frontier_with_ball_of_metric_cp_convergence
     (hmetric n) x).1] at hscx
   refine ⟨hmarks x hx, hscx, ?_⟩
   apply subset_trans ?_ himage
-  apply window_ball_subset_image_ball_of_metric_bounds (h n) (R := r)
+  apply StandardCap.window_ball_subset_image_ball_of_metric_bounds (h n) (R := r)
     (L := 2) (U := 2) (d := 0) (by linarith) (by norm_num) (by norm_num)
     le_rfl (Φ n) (hΦ n) (hinj n) ?_ ?_ x (by linarith) (Φ n x) ?_ ?_
   · intro y hy v

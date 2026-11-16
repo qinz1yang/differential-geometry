@@ -44,7 +44,7 @@ theorem thick_limit_convergence {P : OrientedThreeStage.{u}} {g : P.Metric}
           R₀ ≤ R'' →
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ q (riemannianBallOf H.metric H.basepoint (4 * R'')) →
           (∀ k'' : ℕ, k'' ≤ k₀ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
-            metricPullbackError H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
+            Geometry.Hyperbolic.ckErr H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
           ∀ y ∈ riemannianBallOf H.metric H.basepoint (4 * R''), ∃ r : ℝ, 0 < r ∧
             curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le hT₀ hs))
               (postMetric F.observation s)) (q y) = ENNReal.ofReal r ∧
@@ -57,7 +57,7 @@ theorem thick_limit_convergence {P : OrientedThreeStage.{u}} {g : P.Metric}
       (∀ m, ∃ R'' : ℝ, R₀ ≤ R'' ∧
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ (q m) (riemannianBallOf H.metric H.basepoint (4 * R'')) ∧
         ∀ k'' : ℕ, k'' ≤ k₀ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
-          metricPullbackError H (postMetric F.observation (t m)) (t m)⁻¹ (q m) k'' p < ε₀) →
+          Geometry.Hyperbolic.ckErr H (postMetric F.observation (t m)) (t m)⁻¹ (q m) k'' p < ε₀) →
       (∀ (i : Fin old) (ρ : ℝ), ∃ M : ℕ, ∀ m, M ≤ m → ∀ hi : sold i ≤ t m,
         q m H.basepoint ∉ mold i (t m) hi '' riemannianBallOf (Hold i).metric (Hold i).basepoint ρ) →
       ∃ σ : ℕ → ℕ, StrictMono σ ∧
@@ -74,7 +74,7 @@ theorem thick_limit_convergence {P : OrientedThreeStage.{u}} {g : P.Metric}
               ContMDiffOn (𝓡 3) (𝓡 3) ∞ (ψ m) U ∧
               IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => ψ m x) ∧
               ∀ k : ℕ, k ≤ m' → ∀ p ∈ riemannianBallOf H'.metric H'.basepoint r,
-                metricPullbackError H' (postMetric F.observation (t (σ m))) (t (σ m))⁻¹ (ψ m) k p < δ) := by
+                Geometry.Hyperbolic.ckErr H' (postMetric F.observation (t (σ m))) (t (σ m))⁻¹ (ψ m) k p < δ) := by
   obtain ⟨εT, RT, TT, kT, hεT, hTT, hthick⟩ := hthickW
   refine ⟨εT, max RT 1, kT, hεT, lt_of_lt_of_le one_pos (le_max_right _ _), ?_⟩
   intro t ht hreg

@@ -43,7 +43,7 @@ theorem sphApexOne_refl_two {z : ℂ} (hz : z ∈ σ.reflChart 2)
     (hv1 : 1 + conj σ.vertexOne * z ≠ 0) :
     σ.sphApexOne (σ.refl 2 z) = conj (σ.sphApexOne z) := by
   simp only [sphApexOne, rotOne_refl_two_sph hs hz hv1, mul_pow,
-    EuclidShape.exp_pow_eq_one σ.θ₁_mul_sph, one_mul, map_add, map_div₀, map_pow, map_ofNat]
+    Geometry.Euclidean.EuclidShape.exp_pow_eq_one σ.θ₁_mul_sph, one_mul, map_add, map_div₀, map_pow, map_ofNat]
 
 theorem sphApexTwo_refl_two {z : ℂ} (hz : z ∈ σ.reflChart 2) :
     σ.sphApexTwo (σ.refl 2 z) = conj (σ.sphApexTwo z) := by
@@ -52,7 +52,7 @@ theorem sphApexTwo_refl_two {z : ℂ} (hz : z ∈ σ.reflChart 2) :
 
 theorem sphApexTwo_refl_zero (z : ℂ) : σ.sphApexTwo (σ.refl 0 z) = conj (σ.sphApexTwo z) := by
   simp only [sphApexTwo, rotTwo_refl_zero_sph hs, mul_pow,
-    EuclidShape.exp_pow_eq_one σ.θ₂_mul_sph, one_mul, map_add, map_div₀, map_pow, map_ofNat,
+    Geometry.Euclidean.EuclidShape.exp_pow_eq_one σ.θ₂_mul_sph, one_mul, map_add, map_div₀, map_pow, map_ofNat,
     map_neg]
 
 theorem norm_rotOne_refl_one_sph (z : ℂ) : ‖σ.rotOne (σ.refl 1 z)‖ = ‖σ.rotOne z‖ := by
@@ -417,7 +417,7 @@ theorem sphSideTwo_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallS
   set u := exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z with hu
   have him : u.im = 0 := im_rot_rotTwo_of_wallZero_sph hs hz hw
   have hW : σ.rotTwo z = exp ((σ.θ₂ : ℂ) * I) * u := by
-    rw [hu, ← mul_assoc, EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
+    rw [hu, ← mul_assoc, Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
   have hY : σ.sphSideTwo z = Real.sin σ.θ₂ * u.re := by
     rw [sphSideTwo, hW, mul_im, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, him,
       mul_zero, zero_add]
@@ -499,7 +499,7 @@ theorem continuousAt_sphBlendThree_sph (w δ : ℝ) {z : ℂ} (hψ : 0 < ‖z‖
   have c1 : ContinuousAt (σ.sphCanon 1) z :=
     continuousAt_sphCanon_sph hs (continuousAt_normRotTwo_sph hs hv2)
   have ca : ContinuousAt (fun u : ℂ => discAngle u) z :=
-    (EuclidShape.contDiffAt_psiThree hψ).continuousAt
+    (Geometry.Euclidean.EuclidShape.contDiffAt_psiThree hψ).continuousAt
   change ContinuousAt (fun u => w * (2 * discAngle u / σ.θ₃ - 1) +
     w / δ * (σ.sphCanon 1 u - σ.sphCanon 0 u)) z
   exact (continuousAt_const.mul (((continuousAt_const.mul ca).div_const _).sub
@@ -641,7 +641,7 @@ theorem isOpen_sphWallSetOne {G : Set ℂ} (hG : IsOpen G) (P : SphFoldParams) :
   have c4 : ContinuousAt (fun u : ℂ => ‖u‖ + u.re) z :=
     (continuous_norm.add Complex.continuous_re).continuousAt
   have cA : ContinuousAt (fun u : ℂ => 2 * σ.θ₃ - discAngle u) z :=
-    continuousAt_const.sub (EuclidShape.contDiffAt_psiThree a4).continuousAt
+    continuousAt_const.sub (Geometry.Euclidean.EuclidShape.contDiffAt_psiThree a4).continuousAt
   filter_upwards [hG.mem_nhds a1, c1.eventually_ne a2, c2.eventually_ne a3,
     c4.eventually (lt_mem_nhds a4),
     (continuousAt_normRotTwo_sph hs a3).eventually (lt_mem_nhds a5),

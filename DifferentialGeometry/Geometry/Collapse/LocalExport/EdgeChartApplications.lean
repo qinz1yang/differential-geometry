@@ -80,7 +80,7 @@ theorem exists_edgeCharts_of_strong_edge_family {β γ : ℝ} (hβ : 0 < β) (h�
   intro σ ε μ τ κ s b' s' Λ hσ hσσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ hκ hκκ₀ hlam hbudget hscale hend
     hb'domain hs'domain hb'error hs'error hsb' hss'
   have hΔ0 : 0 < Δ := lt_of_lt_of_le hΔ₀ hΔ
-  obtain ⟨b₁, hb₁, h19⟩ := exists_rankOne_coordinate_value_tolerance
+  obtain ⟨b₁, hb₁, h19⟩ := Comparison.exists_rankOne_coordinate_value_tolerance
     (L := 100 * Δ) (T := 1000 * Δ) (e := μ * Δ) (σ := σ) (mul_pos (by norm_num) hΔ0)
     (by rw [← mul_assoc]; exact mul_lt_mul_of_pos_right (by norm_num) hΔ0)
     (mul_pos hμ hΔ0) hσ ((hσσ₀.trans (min_le_right _ _)).trans_lt (by norm_num))

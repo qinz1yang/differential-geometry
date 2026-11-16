@@ -100,8 +100,8 @@ theorem torus_regular_periods_second_axis_eq_side_length :
 theorem torus_regular_periods_third_axis_le_beta_two : (torusRegularPeriods β₂ hβ₂).L 2 ≤ 1 * β₂ := by
   simp [torusRegularPeriods]
 
-theorem torRegPeriods_plane : 8 * 1 / β₂ ≤ planePeriod (torusRegularPeriods β₂ hβ₂) := by
-  simp only [planePeriod, torusRegularPeriods, Matrix.cons_val_zero, Matrix.cons_val_one,
+theorem torRegPeriods_plane : 8 * 1 / β₂ ≤ FlatTorus.planePeriod (torusRegularPeriods β₂ hβ₂) := by
+  simp only [FlatTorus.planePeriod, torusRegularPeriods, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_zero, min_self, mul_one]
   exact Nat.le_ceil _
 

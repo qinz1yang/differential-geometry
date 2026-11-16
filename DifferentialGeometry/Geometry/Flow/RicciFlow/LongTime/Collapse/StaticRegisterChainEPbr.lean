@@ -25,7 +25,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem exists_static_register_and_rows_source (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m))
+    (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
       ClosedStaticStrategyRefines T (closedStrategyCompleteC (earlyDataShared K)) ∧
@@ -33,7 +33,7 @@ theorem exists_static_register_and_rows_source (K : ℕ) (hK : 10 ≤ K) (A : �
       T.Nb = maxNb ∧ T.cw = maxCw ∧
       Nonempty (ClosedStaticRegister (earlyDataShared K) T) ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, ∀ m, R.later.tail ≤ m →
-        ∃ M : ClosedModel (Wseq m) (gseq m),
+        ∃ M : Boundary.ClosedModel (Wseq m) (gseq m),
           M.gX = Diffeomorph.pullbackMetricCross (gseq m) M.ψ ∧ Nonempty M.X ∧
           ∀ x₀ : M.X, ∃ S : ClosedChainERowsSource K R M δ εr Λz, S.chain.x₀ = x₀ := by
   obtain ⟨T, hTU, hv, hNb, hcw, hR⟩ :=
@@ -52,7 +52,7 @@ theorem uniform_volume_threshold_or_counterexample (K : ℕ) (hK : 10 ≤ K) (A 
         (∀ p, curvatureRadius g p ≠ ⊤) → closedCollapseHypotheses W g K A w₀ → Good W) ∨
     ∃ (Wseq : ℕ → CompactCarrier.{u})
       (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier),
-      (∀ m, ClosedMemberFacts (Wseq m) ∧ (∀ p, curvatureRadius (gseq m) p ≠ ⊤) ∧
+      (∀ m, Boundary.ClosedMemberFacts (Wseq m) ∧ (∀ p, curvatureRadius (gseq m) p ≠ ⊤) ∧
         closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2)) ∧
         ¬ Good (Wseq m)) ∧
       ∃ T : ClosedStaticThresholds (earlyDataShared K),
@@ -60,7 +60,7 @@ theorem uniform_volume_threshold_or_counterexample (K : ℕ) (hK : 10 ≤ K) (A 
         PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
         Nonempty (ClosedStaticRegister (earlyDataShared K) T) ∧
         ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, ∀ m, R.later.tail ≤ m →
-          ∃ M : ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧
+          ∃ M : Boundary.ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧
             ∀ x₀ : M.X, ∃ S : ClosedChainERowsSource K R M δ εr Λz, S.chain.x₀ = x₀ := by
   by_cases h : ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
@@ -69,7 +69,7 @@ theorem uniform_volume_threshold_or_counterexample (K : ℕ) (hK : 10 ≤ K) (A 
   · exact Or.inl h
   right
   obtain ⟨W, hW, g, hseq⟩ := exists_closed_standing_sequence_of_no_threshold K A Good h
-  have hf : ∀ m, ClosedMemberFacts (W m) := fun m => ⟨(hseq m).2.1.1, hW m⟩
+  have hf : ∀ m, Boundary.ClosedMemberFacts (W m) := fun m => ⟨(hseq m).2.1.1, hW m⟩
   obtain ⟨T, hTU, hv, -, -, hreg, hR⟩ :=
     exists_static_register_and_rows_source K hK A hA W g hf (fun m => (hseq m).2.1)
   refine ⟨W, g, fun m => ⟨hf m, (hseq m).1, (hseq m).2.1, (hseq m).2.2.1⟩, T, hTU, hv, hreg,
@@ -82,7 +82,7 @@ theorem uniform_volume_threshold_or_counterexample (K : ℕ) (hK : 10 ≤ K) (A 
 theorem exists_register_with_bounds_and_rows_source (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m))
+    (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
       ClosedStaticStrategyRefines T (closedStrategyCompleteC (earlyDataShared K)) ∧
@@ -102,7 +102,7 @@ theorem exists_register_with_bounds_and_rows_source (K : ℕ) (hK : 10 ≤ K) (A
           R.later.scale.Λ < 1 / 10 ^ 6 ∧
         R.later.err.co.ε < 1 ∧ R.later.circle.γc < 1 / 100 ∧ R.later.circle.βc < 1 / 100000 ∧
         ∃ εr δ Λz : ℝ, ∀ m, R.later.tail ≤ m →
-          ∃ M : ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧
+          ∃ M : Boundary.ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧
             ∀ x₀ : M.X, ∃ S : ClosedChainERowsSource K R M δ εr Λz, S.chain.x₀ = x₀ := by
   obtain ⟨T, hTU, hv, hNb, hcw, hreg, hR⟩ := exists_static_register_and_rows_source K hK A hA Wseq gseq hf hg
   have hb := hTU.below

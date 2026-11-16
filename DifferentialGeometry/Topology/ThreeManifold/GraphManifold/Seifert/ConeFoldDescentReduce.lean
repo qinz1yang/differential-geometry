@@ -39,11 +39,11 @@ private theorem theta_eq (hθ : σ.θ₁ * c.p = Real.pi) : σ.θ₁ = Real.pi /
   field_simp [c.p_ne_zero]
 
 theorem mem_triangle_of_disc_sector {z : ℂ} (hz : z ∈ D.patchDisc c hθ) {r ψ : ℝ} (hr : 0 ≤ r)
-    (hω : coneDisc σ.vertexOne z = r * exp (ψ * I)) (h0 : 0 ≤ ψ) (h1 : ψ ≤ σ.θ₁) :
+    (hω : Hyperbolic.coneDisc σ.vertexOne z = r * exp (ψ * I)) (h0 : 0 ≤ ψ) (h1 : ψ ≤ σ.θ₁) :
     z ∈ σ.triangle := by
   have hz0 := hz.1
   have hv := σ.vertexOne_im_pos
-  have hN := normSq_sub_conj_pos hv hz0
+  have hN := Hyperbolic.normSq_sub_conj_pos hv hz0
   have hθpi : σ.θ₁ ≤ Real.pi := by linarith [σ.θ₁_le, Real.pi_pos]
   refine ⟨hz0, fun i => ?_⟩
   fin_cases i
@@ -92,7 +92,7 @@ theorem mirrorMap_of_foldRel {b : Bool} {y y' : ModelCoordinates} (h : D.FoldRel
 theorem exists_foldRel_triangle_of_disc {y : ModelCoordinates}
     (hy : (logPoint y : ℂ) ∈ D.patchDisc c hθ) :
     ∃ b y₁, (logPoint y₁ : ℂ) ∈ σ.triangle ∧ D.FoldRel.{u} c hθ b y y₁ := by
-  set w0 := coneDisc σ.vertexOne (logPoint y) with hwdef
+  set w0 := Hyperbolic.coneDisc σ.vertexOne (logPoint y) with hwdef
   set r := ‖w0‖
   set φ := arg w0
   have hwe : w0 = r * exp (φ * I) := (Complex.norm_mul_exp_arg_mul_I w0).symm
@@ -123,7 +123,7 @@ theorem exists_foldRel_triangle_of_disc {y : ModelCoordinates}
     (((-k : ℤ) : ℝ) * c.q / c.p + ((0 : ℤ) : ℝ)) y with hy₂
   have h₂ : D.FoldRel.{u} c hθ false y y₂ := D.foldRel_screw c hθ (-k) 0 hy
   have hd₂ : (logPoint y₂ : ℂ) ∈ D.patchDisc c hθ := D.screw_mem_patchDisc c hθ (-k) _ hy
-  have hw₂ : coneDisc σ.vertexOne (logPoint y₂) = r * exp (ψ * I) := by
+  have hw₂ : Hyperbolic.coneDisc σ.vertexOne (logPoint y₂) = r * exp (ψ * I) := by
     rw [hy₂, coneDisc_screw (σ := σ) c, ← hwdef, hwe, circleExp_mul_ofReal_mul_exp]
     congr 3
     simp only [ψ]
@@ -137,14 +137,14 @@ theorem exists_foldRel_triangle_of_disc {y : ModelCoordinates}
     have hd₃ : (logPoint y₃ : ℂ) ∈ D.patchDisc c hθ := by
       rw [hy₃, σ.coe_logPoint_wallOneLift]
       exact D.refl_one_mem_patchDisc c hθ hd₂
-    have hw₃ : coneDisc σ.vertexOne (logPoint y₃) = r * exp (((-ψ : ℝ) : ℂ) * I) := by
+    have hw₃ : Hyperbolic.coneDisc σ.vertexOne (logPoint y₃) = r * exp (((-ψ : ℝ) : ℂ) * I) := by
       rw [hy₃, σ.coe_logPoint_wallOneLift, σ.coneDisc_vertexOne_refl_one, hw₂,
         conj_ofReal_mul_exp]
     set y₄ := screwLift σ.vertexOne σ.vertexOne_im_pos (Real.pi * ((1 : ℤ) : ℝ) / c.p)
       (((1 : ℤ) : ℝ) * c.q / c.p + ((0 : ℤ) : ℝ)) y₃ with hy₄
     have h₄ : D.FoldRel.{u} c hθ false y₃ y₄ := D.foldRel_screw c hθ 1 0 hd₃
     have hd₄ : (logPoint y₄ : ℂ) ∈ D.patchDisc c hθ := D.screw_mem_patchDisc c hθ 1 _ hd₃
-    have hw₄ : coneDisc σ.vertexOne (logPoint y₄) =
+    have hw₄ : Hyperbolic.coneDisc σ.vertexOne (logPoint y₄) =
         r * exp (((2 * Real.pi / c.p - ψ : ℝ) : ℂ) * I) := by
       rw [hy₄, coneDisc_screw (σ := σ) c, hw₃, circleExp_mul_ofReal_mul_exp]
       congr 3
@@ -313,7 +313,7 @@ theorem foldRel_of_mirrorMap_eq_false (hσ : σ.θ₂ = 0) {y y' : ModelCoordina
     · rw [hv']
       symm
       apply eq_vertex_of_coneDisc_eq_zero σ.vertexOne_im_pos (logPoint_im_pos _)
-      rw [coneDisc_screw (σ := σ) c, hv, coneDisc_self, mul_zero]
+      rw [coneDisc_screw (σ := σ) c, hv, Hyperbolic.coneDisc_self, mul_zero]
     · rw [screwLift_two, hs]
       ring
   · have hv' : (logPoint y' : ℂ) ≠ σ.vertexOne := by rw [hz]; exact hv

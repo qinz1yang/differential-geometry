@@ -406,7 +406,7 @@ def christoffelWeightedDivergenceTrace
       ∑ j : CoordinateIdx (𝕜 := Real) E,
         inverseMetricFlatModelInChartComponent (I := I) g x i j
             (extChartAt I x x) *
-          christoffelWeightedDivergenceInFrame nablaChristoffelVariation
+          Geometry.Operator.christoffelWeightedDivergenceInFrame nablaChristoffelVariation
             christoffelVariation gradPotential x i j
 
 theorem weightedTrace_eq
@@ -426,7 +426,7 @@ theorem weightedTrace_eq
   classical
   funext x
   unfold christoffelWeightedDivergenceTrace gammaRawDivergenceTrace
-    gammaActionTrace christoffelWeightedDivergenceInFrame
+    gammaActionTrace Geometry.Operator.christoffelWeightedDivergenceInFrame
   rw [show
       (∑ i : CoordinateIdx (𝕜 := Real) E,
         ∑ j : CoordinateIdx (𝕜 := Real) E,

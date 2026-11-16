@@ -27,11 +27,11 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem closed_sequence_decomposition_certificate_of_rows (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m))
+    (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2)))
     (hrows : ∀ (T : ClosedStaticThresholds (earlyDataShared K))
       (R : ClosedStaticRegister (earlyDataShared K) T) (V : CompactCarrier.{u})
-      (gV : SmoothRiemannianMetric V.model V.Carrier) (M : ClosedModel V gV) (δ εr Λz : ℝ),
+      (gV : SmoothRiemannianMetric V.model V.Carrier) (M : Boundary.ClosedModel V gV) (δ εr Λz : ℝ),
       (∀ x₀ : M.X, ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀) →
         Nonempty (Rows V (BoundaryTori.empty V))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
@@ -40,7 +40,7 @@ theorem closed_sequence_decomposition_certificate_of_rows (K : ℕ) (hK : 10 ≤
       T.Nb = maxNb ∧ T.cw = maxCw ∧
       Nonempty (ClosedStaticRegister (earlyDataShared K) T) ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, ∀ m, R.later.tail ≤ m →
-        ∃ M : ClosedModel (Wseq m) (gseq m),
+        ∃ M : Boundary.ClosedModel (Wseq m) (gseq m),
           M.gX = Diffeomorph.pullbackMetricCross (gseq m) M.ψ ∧ Nonempty M.X ∧
           (∀ x₀ : M.X, ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀) ∧
           ∃ Dc : ClosedDecompositionCertificate (Wseq m), Dc.cert.RimProduct ∧
@@ -63,7 +63,7 @@ theorem eventually_closed_decomposition_certificate_of_rows (K : ℕ) (hK : 10 �
     (hA : ∀ x, 0 < x → 0 < A x)
     (hrows : ∀ (T : ClosedStaticThresholds (earlyDataShared K))
       (R : ClosedStaticRegister (earlyDataShared K) T) (V : CompactCarrier.{u})
-      (gV : SmoothRiemannianMetric V.model V.Carrier) (M : ClosedModel V gV) (δ εr Λz : ℝ),
+      (gV : SmoothRiemannianMetric V.model V.Carrier) (M : Boundary.ClosedModel V gV) (δ εr Λz : ℝ),
       (∀ x₀ : M.X, ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀) →
         Nonempty (Rows V (BoundaryTori.empty V)))
     (W : ℕ → CompactCarrier.{u}) [hW : ∀ m, ConnectedSpace (W m).Carrier]
@@ -82,7 +82,7 @@ theorem closed_collapse_graph_or_nonnegative_of_rows (K : ℕ) (hK : 10 ≤ K) (
     (hA : ∀ x, 0 < x → 0 < A x)
     (hrows : ∀ (T : ClosedStaticThresholds (earlyDataShared K))
       (R : ClosedStaticRegister (earlyDataShared K) T) (V : CompactCarrier.{u})
-      (gV : SmoothRiemannianMetric V.model V.Carrier) (M : ClosedModel V gV) (δ εr Λz : ℝ),
+      (gV : SmoothRiemannianMetric V.model V.Carrier) (M : Boundary.ClosedModel V gV) (δ εr Λz : ℝ),
       (∀ x₀ : M.X, ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀) →
         Nonempty (Rows V (BoundaryTori.empty V))) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧

@@ -101,7 +101,7 @@ theorem splitSurface_noncollapsed_all_scales {kappa : ℝ}
     simpa only [FlowMetricBall.rmNormSq, SolutionFamily.rm04,
       metricRm04_apply, SolutionOn.family] using hRm z hz
   have ht : (time : ℝ) ≤ 0 := by simpa using time.property
-  have hvolume := universalCover_split_surface_tensor_half_noncollapsed
+  have hvolume := Geometry.Comparison.Volume.noncollapsed_factor_of_product
     (F.S.family.metric (time : ℝ)) hdim (G.S.family.metric (time : ℝ))
     Phi (hproduct (time : ℝ) ht) kappa hF.kappa_pos.le hbase
     B.center B.radius B.radius_pos hsurface

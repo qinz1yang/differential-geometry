@@ -27,7 +27,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 theorem exists_closed_realization_density (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m))
+    (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2)))
     {D : ClosedEarlyData} (U : ClosedStaticThresholds D) :
     ∃ T : ClosedStaticThresholds D, ClosedStaticStrategyRefines T U ∧ (∀ m, T.H m = (m : ℝ) + 2) ∧
@@ -35,7 +35,7 @@ theorem exists_closed_realization_density (K : ℕ) (hK : 10 ≤ K) (A : ℝ →
         closedFamilyAtDensity K Wseq gseq T := by
   classical
   have hseq := exists_closedModel_sequence K A Wseq gseq hf hg
-  let M : ∀ m, ClosedModel (Wseq m) (gseq m) := Classical.choose hseq
+  let M : ∀ m, Boundary.ClosedModel (Wseq m) (gseq m) := Classical.choose hseq
   have hst := (Classical.choose_spec hseq).1
   have hder := (Classical.choose_spec hseq).2.1
   have hor := (Classical.choose_spec hseq).2.2
@@ -606,7 +606,7 @@ theorem exists_closed_realization_density (K : ℕ) (hK : 10 ≤ K) (A : ℝ →
 theorem exists_closed_realization_with_registers (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m))
+    (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2)))
     {D : ClosedEarlyData} (U : ClosedStaticThresholds D) :
     ∃ T : ClosedStaticThresholds D, ClosedStaticStrategyRefines T U ∧ (∀ m, T.H m = (m : ℝ) + 2) ∧

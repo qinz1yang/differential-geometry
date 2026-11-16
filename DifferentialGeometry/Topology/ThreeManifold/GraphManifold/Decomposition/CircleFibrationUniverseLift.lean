@@ -39,36 +39,36 @@ abbrev surfaceOpenLift (S : CompactSurface.{0}) (V : TopologicalSpace.Opens S.Ca
 
 def surfaceOpenDown (S : CompactSurface.{0}) (V : TopologicalSpace.Opens S.Carrier) :
     surfaceOpenLift.{u} S V ≃ₘ⟮S.kind.model 2, S.kind.model 2⟯ V where
-  toEquiv := (setDown (V : Set S.Carrier)).toEquiv
+  toEquiv := (CompactCarrier.setDown (V : Set S.Carrier)).toEquiv
   contMDiff_toFun := (ContMDiff.subtypeVal_comp_iff _ _).mp
     ((surfaceUp S).symm.contMDiff.comp contMDiff_subtype_val)
   contMDiff_invFun := (ContMDiff.subtypeVal_comp_iff _ _).mp
     ((surfaceUp S).contMDiff.comp contMDiff_subtype_val)
 
 def fibration (C : CompactCarrier.{0}) (U : TopologicalSpace.Opens C.Carrier)
-    (F : CircleFibration C U) : CircleFibration (carrier.{u} C) (openLift C U) where
+    (F : CircleFibration C U) : CircleFibration (CompactCarrier.carrier.{u} C) (CompactCarrier.openLift C U) where
   base := surface F.base
-  projection := ⟨fun x => ULift.up (F.projection (openDown C U x)),
-    continuous_uliftUp.comp (F.projection.continuous.comp (openDown C U).continuous)⟩
+  projection := ⟨fun x => ULift.up (F.projection (CompactCarrier.openDown C U x)),
+    continuous_uliftUp.comp (F.projection.continuous.comp (CompactCarrier.openDown C U).continuous)⟩
   surjective := (surfaceUp F.base).surjective.comp
-    (F.surjective.comp (openDown C U).surjective)
-  smooth := (surfaceUp F.base).contMDiff.comp (F.smooth.comp (openDown C U).contMDiff)
+    (F.surjective.comp (CompactCarrier.openDown C U).surjective)
+  smooth := (surfaceUp F.base).contMDiff.comp (F.smooth.comp (CompactCarrier.openDown C U).contMDiff)
   neighborhood b := surfaceOpenLift F.base (F.neighborhood b.down)
   mem_neighborhood b := F.mem_neighborhood b.down
   trivialization b :=
-    ((opensComapDiffeomorph (openDown C U)
+    ((opensComapDiffeomorph (CompactCarrier.openDown C U)
       (TopologicalSpace.Opens.comap F.projection (F.neighborhood b.down))).trans
         (F.trivialization b.down)).trans
       ((surfaceOpenDown F.base (F.neighborhood b.down)).symm.prodCongr
         (Diffeomorph.refl (𝓡 1) Circle ∞))
   projection_trivialization b x := by
     change ULift.up (((F.trivialization b.down
-      (opensComapDiffeomorph (openDown C U)
+      (opensComapDiffeomorph (CompactCarrier.openDown C U)
         (TopologicalSpace.Opens.comap F.projection (F.neighborhood b.down)) x)).1).val) =
-      ULift.up (F.projection (openDown C U x.val))
+      ULift.up (F.projection (CompactCarrier.openDown C U x.val))
     congr 1
     exact F.projection_trivialization b.down
-      (opensComapDiffeomorph (openDown C U)
+      (opensComapDiffeomorph (CompactCarrier.openDown C U)
         (TopologicalSpace.Opens.comap F.projection (F.neighborhood b.down)) x)
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawUniverseLift

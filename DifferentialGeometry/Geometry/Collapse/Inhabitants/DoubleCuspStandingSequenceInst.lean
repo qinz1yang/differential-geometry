@@ -33,7 +33,7 @@ theorem doubleCuspMetric_volume (a : ℝ) (ha : 0 < a) :
     (Real.contDiff_exp.comp doubleCuspLogProfile_smooth).contMDiff
   have hp (r : ℝ) : 0 < w r := Real.exp_pos _
   have he : (DifferentialGeometry.euclideanMetric (E := ℝ)).warpedProduct
-      standardCuspTorusMetric w hw hp =
+      Hyperbolic.standardCuspTorusMetric w hw hp =
       doubleCuspRealMetric 1 zero_lt_one := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v z
@@ -46,7 +46,7 @@ theorem doubleCuspMetric_volume (a : ℝ) (ha : 0 < a) :
     (by simp : Module.finrank ℝ
       (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) = 2)
     (by simp : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3)
-    standardCuspTorusMetric w hw hp
+    Hyperbolic.standardCuspTorusMetric w hw hp
     doubleCuspCoordinate.{u} doubleCuspCoordinate_smooth.{u}
     doubleCuspCoordinate_immersion.{u} a ha
   change Integral.Measure.riemannianVolumeMeasure (𝓡∂ 3) (productSet.{u} 2)
@@ -116,7 +116,7 @@ theorem doubleCuspControl_pos {B : ℝ} (hB : 0 ≤ B) (V : ℝ) (K : ℕ) (w : 
 
 theorem doubleCusp_curvatureDerivativesControlled (K : ℕ) :
     ∃ A : ℝ → ℝ, (∀ w, 0 < A w) ∧ ∀ (a : ℝ) (ha : 0 < a), a ≤ 1 → ∀ w₀ : ℝ, 0 < w₀ →
-      curvatureDerivativesControlled (doubleCuspMetric.{u} a ha) K A w₀ := by
+      Riemannian.curvatureDerivativesControlled (doubleCuspMetric.{u} a ha) K A w₀ := by
   obtain ⟨B, hB, hb⟩ := exists_doubleCuspMetric_derivative_bound.{u} K
   obtain ⟨V, hV, hvol⟩ := exists_doubleCuspMetric_volume_bound.{u}
   refine ⟨doubleCuspControl B V K, doubleCuspControl_pos hB V K, ?_⟩
@@ -171,7 +171,7 @@ theorem exists_doubleCusp_standing_sequence (K : ℕ) :
         (∀ n, (B n).count = 2) ∧
         (∀ n, boundaryVolumeCollapsed annulusCircleCarrier.{u}
           (doubleCuspMetric.{u} (a n) (ha n)) (d n)) ∧
-        ∀ n, curvatureDerivativesControlled (doubleCuspMetric.{u} (a n) (ha n)) K A (d n) := by
+        ∀ n, Riemannian.curvatureDerivativesControlled (doubleCuspMetric.{u} (a n) (ha n)) K A (d n) := by
   obtain ⟨A, hA, hctrl⟩ := doubleCusp_curvatureDerivativesControlled.{u} K
   obtain ⟨V, hV, hvol⟩ := exists_doubleCuspMetric_volume_bound.{u}
   obtain ⟨R, hR, _hR1, hfloor⟩ := exists_doubleCuspMetric_curvatureRadius_floor.{u}

@@ -81,7 +81,7 @@ private theorem equation_through_initial (τ : ℝ) (hτ : 0 < τ)
   have hg (x : StandardInitialExistence.E3) (v w : TangentSpace (𝓡 3) x) :
       ContinuousOn (fun t => (g t).inner x v w) (Ico 0 τ) := by
     exact (tensor0SEvalCLM (I := 𝓡 3) (vec2 v w)).continuous.comp_continuousOn
-      (metricCovDeriv_contDiffOn_time g (Ico 0 τ) hjoint Geometry.Neck.StandardCap.metric 0 x).continuousOn
+      (Geometry.Metric.metricCovDeriv_contDiffOn_time g (Ico 0 τ) hjoint Geometry.Neck.StandardCap.metric 0 x).continuousOn
   have hRicField :=
     (DifferentialGeometry.Geometry.Curvature.continuousOn_ricci_riemann_scalar_of_chartGram
       g (Ico 0 τ) hjoint).1

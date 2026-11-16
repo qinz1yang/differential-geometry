@@ -54,35 +54,35 @@ def cuspCoordEquiv : E₃ ≃L[ℝ] E₂ × ℝ :=
 
 def cuspModelForm (gT : SmoothRiemannianMetric torusModel Topology.Torus) (u : E₂) (s : ℝ) :
     LinearMap.BilinForm ℝ (E₂ × ℝ) :=
-  Real.exp (-s) • ((gT.inner (torusAngleParam u)).toLinearMap₁₂.compl₁₂
-      (mfderiv 𝓘(ℝ, E₂) torusModel torusAngleParam u).toLinearMap
-      (mfderiv 𝓘(ℝ, E₂) torusModel torusAngleParam u).toLinearMap).compl₁₂
+  Real.exp (-s) • ((gT.inner (Measure.torusAngleParam u)).toLinearMap₁₂.compl₁₂
+      (mfderiv 𝓘(ℝ, E₂) torusModel Measure.torusAngleParam u).toLinearMap
+      (mfderiv 𝓘(ℝ, E₂) torusModel Measure.torusAngleParam u).toLinearMap).compl₁₂
       (LinearMap.fst ℝ E₂ ℝ) (LinearMap.fst ℝ E₂ ℝ) +
     (LinearMap.mul ℝ ℝ).compl₁₂ (LinearMap.snd ℝ E₂ ℝ) (LinearMap.snd ℝ E₂ ℝ)
 
 theorem cuspModelForm_apply (gT : SmoothRiemannianMetric torusModel Topology.Torus) (u : E₂) (s : ℝ)
     (x y : E₂ × ℝ) :
-    cuspModelForm gT u s x y = Real.exp (-s) * gT.inner (torusAngleParam u)
-      (mfderiv 𝓘(ℝ, E₂) torusModel torusAngleParam u x.1)
-      (mfderiv 𝓘(ℝ, E₂) torusModel torusAngleParam u y.1) + x.2 * y.2 :=
+    cuspModelForm gT u s x y = Real.exp (-s) * gT.inner (Measure.torusAngleParam u)
+      (mfderiv 𝓘(ℝ, E₂) torusModel Measure.torusAngleParam u x.1)
+      (mfderiv 𝓘(ℝ, E₂) torusModel Measure.torusAngleParam u y.1) + x.2 * y.2 :=
   rfl
 
 def cuspProdBasis : Module.Basis (Fin (Module.finrank ℝ E₂) ⊕ Fin 1) ℝ (E₂ × ℝ) :=
   (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E₂).prod (Module.Basis.singleton (Fin 1) ℝ)
 
 theorem torusAngle_inner_zero_right (gT : SmoothRiemannianMetric torusModel Topology.Torus) (u x : E₂) :
-    gT.inner (torusAngleParam u) (mfderiv 𝓘(ℝ, E₂) torusModel torusAngleParam u x)
-      (mfderiv 𝓘(ℝ, E₂) torusModel torusAngleParam u 0) = 0 := by
+    gT.inner (Measure.torusAngleParam u) (mfderiv 𝓘(ℝ, E₂) torusModel Measure.torusAngleParam u x)
+      (mfderiv 𝓘(ℝ, E₂) torusModel Measure.torusAngleParam u 0) = 0 := by
   rw [ContinuousLinearMap.map_zero, ContinuousLinearMap.map_zero]
 
 theorem torusAngle_inner_zero_left (gT : SmoothRiemannianMetric torusModel Topology.Torus) (u x : E₂) :
-    gT.inner (torusAngleParam u) (mfderiv 𝓘(ℝ, E₂) torusModel torusAngleParam u 0)
-      (mfderiv 𝓘(ℝ, E₂) torusModel torusAngleParam u x) = 0 := by
+    gT.inner (Measure.torusAngleParam u) (mfderiv 𝓘(ℝ, E₂) torusModel Measure.torusAngleParam u 0)
+      (mfderiv 𝓘(ℝ, E₂) torusModel Measure.torusAngleParam u x) = 0 := by
   rw [ContinuousLinearMap.map_zero, ContinuousLinearMap.map_zero, _root_.zero_apply]
 
 theorem toMatrix_cuspModelForm (gT : SmoothRiemannianMetric torusModel Topology.Torus) (u : E₂) (s : ℝ) :
     LinearMap.BilinForm.toMatrix cuspProdBasis (cuspModelForm gT u s) =
-      fromBlocks (Real.exp (-s) • paramGramMatrix gT torusAngleParam u) 0 0 1 := by
+      fromBlocks (Real.exp (-s) • paramGramMatrix gT Measure.torusAngleParam u) 0 0 1 := by
   ext (i | i) (j | j)
   · simp [LinearMap.BilinForm.toMatrix_apply, cuspModelForm_apply, cuspProdBasis]
   · rw [LinearMap.BilinForm.toMatrix_apply, cuspModelForm_apply, fromBlocks_apply₁₂]
@@ -106,7 +106,7 @@ theorem finrank_torusModelSpace' : Module.finrank ℝ E₂ = 2 := by
 
 theorem det_toMatrix_cuspModelForm (gT : SmoothRiemannianMetric torusModel Topology.Torus) (u : E₂) (s : ℝ) :
     (LinearMap.BilinForm.toMatrix cuspProdBasis (cuspModelForm gT u s)).det =
-      Real.exp (-s) ^ 2 * (paramGramMatrix gT torusAngleParam u).det := by
+      Real.exp (-s) ^ 2 * (paramGramMatrix gT Measure.torusAngleParam u).det := by
   have h2 : Real.exp (-s) ^ Module.finrank ℝ E₂ = Real.exp (-s) ^ 2 := by
     rw [finrank_torusModelSpace']
   rw [toMatrix_cuspModelForm, det_fromBlocks_zero₂₁, det_one, mul_one, det_smul, Fintype.card_fin,
@@ -138,7 +138,7 @@ theorem sqrt_det_toMatrix_cuspModelForm_comp (gT : SmoothRiemannianMetric torusM
     (u : E₂) (s : ℝ) :
     Real.sqrt (LinearMap.BilinForm.toMatrix (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E₃)
         ((cuspModelForm gT u s).compl₁₂ cuspCoordEquiv.toLinearMap cuspCoordEquiv.toLinearMap)).det =
-      cuspAngleConstant * (Real.exp (-s) * paramDensity gT torusAngleParam u) := by
+      cuspAngleConstant * (Real.exp (-s) * paramDensity gT Measure.torusAngleParam u) := by
   rw [LinearMap.BilinForm.sqrt_det_toMatrix_basis_change _ cuspAngleBasis, det_toMatrix_cuspAngleBasis,
     det_toMatrix_cuspModelForm, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (Real.exp_pos _).le]
   rfl

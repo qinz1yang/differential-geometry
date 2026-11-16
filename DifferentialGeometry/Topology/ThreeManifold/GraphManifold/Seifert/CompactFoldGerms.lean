@@ -176,25 +176,25 @@ theorem det_fderiv_compactOuterGerm_pos {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz :
   by_contra hneg
   nlinarith [not_lt.1 hneg]
 
-namespace EuclidShape
+namespace Geometry.Euclidean.EuclidShape
 
-variable (σ : EuclidShape)
+variable (σ : Geometry.Euclidean.EuclidShape)
 
-theorem hasDerivAt_rotOne (z : ℂ) : HasDerivAt σ.rotOne (-exp (-((σ.θ₃ : ℂ) * I))) z := by
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.hasDerivAt_rotOne (z : ℂ) : HasDerivAt σ.rotOne (-exp (-((σ.θ₃ : ℂ) * I))) z := by
   have h : HasDerivAt (fun y : ℂ => -(exp (-((σ.θ₃ : ℂ) * I)) * (y - σ.vertexOne)))
       (-(exp (-((σ.θ₃ : ℂ) * I)) * 1)) z :=
     (((hasDerivAt_id' z).sub_const σ.vertexOne).const_mul _).neg
   rw [mul_one] at h
   exact h
 
-theorem hasDerivAt_rotTwo (z : ℂ) : HasDerivAt σ.rotTwo (-exp ((σ.θ₂ : ℂ) * I)) z := by
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.hasDerivAt_rotTwo (z : ℂ) : HasDerivAt σ.rotTwo (-exp ((σ.θ₂ : ℂ) * I)) z := by
   have h : HasDerivAt (fun y : ℂ => -(exp ((σ.θ₂ : ℂ) * I) * (y - σ.vertexTwo)))
       (-(exp ((σ.θ₂ : ℂ) * I) * 1)) z :=
     (((hasDerivAt_id' z).sub_const σ.vertexTwo).const_mul _).neg
   rw [mul_one] at h
   exact h
 
-theorem det_fderiv_apexOne_pos {z : ℂ} (hz : z ≠ σ.vertexOne) :
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.det_fderiv_apexOne_pos {z : ℂ} (hz : z ≠ σ.vertexOne) :
     0 < (fderiv ℝ σ.apexOne z).det := by
   have hd : HasDerivAt σ.apexOne
       ((σ.p₁ : ℂ) * σ.rotOne z ^ (σ.p₁ - 1) * -exp (-((σ.θ₃ : ℂ) * I)) / 2) z := by
@@ -212,7 +212,7 @@ theorem det_fderiv_apexOne_pos {z : ℂ} (hz : z ≠ σ.vertexOne) :
   exact div_ne_zero (mul_ne_zero (mul_ne_zero hp (pow_ne_zero _ hr))
     (neg_ne_zero.2 (Complex.exp_ne_zero _))) two_ne_zero
 
-theorem det_fderiv_apexTwo_pos {z : ℂ} (hz : z ≠ σ.vertexTwo) :
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.det_fderiv_apexTwo_pos {z : ℂ} (hz : z ≠ σ.vertexTwo) :
     0 < (fderiv ℝ σ.apexTwo z).det := by
   have hd : HasDerivAt σ.apexTwo
       ((σ.p₂ : ℂ) * σ.rotTwo z ^ (σ.p₂ - 1) * -exp ((σ.θ₂ : ℂ) * I) / 2) z := by
@@ -230,15 +230,15 @@ theorem det_fderiv_apexTwo_pos {z : ℂ} (hz : z ≠ σ.vertexTwo) :
   exact div_ne_zero (mul_ne_zero (mul_ne_zero hp (pow_ne_zero _ hr))
     (neg_ne_zero.2 (Complex.exp_ne_zero _))) two_ne_zero
 
-theorem contDiff_apexOne : ContDiff ℝ ∞ σ.apexOne := by
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiff_apexOne : ContDiff ℝ ∞ σ.apexOne := by
   have h : ContDiff ℂ ∞ σ.apexOne := by
-    unfold apexOne rotOne
+    unfold Geometry.Euclidean.EuclidShape.apexOne Geometry.Euclidean.EuclidShape.rotOne
     fun_prop
   exact h.restrict_scalars ℝ
 
-theorem contDiff_apexTwo : ContDiff ℝ ∞ σ.apexTwo := by
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiff_apexTwo : ContDiff ℝ ∞ σ.apexTwo := by
   have h : ContDiff ℂ ∞ σ.apexTwo := by
-    unfold apexTwo rotTwo
+    unfold Geometry.Euclidean.EuclidShape.apexTwo Geometry.Euclidean.EuclidShape.rotTwo
     fun_prop
   exact h.restrict_scalars ℝ
 

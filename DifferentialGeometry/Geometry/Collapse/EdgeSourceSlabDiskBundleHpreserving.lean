@@ -80,8 +80,8 @@ theorem edgeSourceSlab_disk_bundle_of_model_Hpreserving
     (hprop : ∀ K : Set ℝ, IsCompact K → K ⊆ Ioo (-β) β →
       IsCompact ((fun y : O => f y) ⁻¹' K ∩ {y : O | 0 ≤ 4 * Δ - H y}))
     {a₀ b₀ : ℝ} (ha₀ : -β < a₀) (h0 : (0 : ℝ) ∈ Ioo a₀ b₀) (hb₀ : b₀ < β) :
-    letI := chartedSpaceTransHomeomorph (M := O) euclideanThreeProdHomeomorph
-    letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ O := edgeSource_isManifold
+    letI := chartedSpaceTransHomeomorph (M := O) Manifold.euclideanThreeProdHomeomorph
+    letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ O := Manifold.edgeSource_isManifold
     ∃ (hΨ : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ) ∞ (fun y : O => f y))
       (hB : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ) ∞ (fun y : O => 4 * Δ - H y))
       (hreg : ∀ y : O, f y = 0 → 0 ≤ 4 * Δ - H y →
@@ -118,15 +118,15 @@ theorem edgeSourceSlab_disk_bundle_of_model_Hpreserving
                 Θ' (⟨R y, hR⟩, ⟨f y, hy⟩) = y) ∧
       ∀ y : {y : O // f y = 0 ∧ 0 ≤ 4 * Δ - H y},
         (𝓡∂ (1 + 1)).IsBoundaryPoint y ↔ H y = 4 * Δ := by
-  let _ := chartedSpaceTransHomeomorph (M := O) euclideanThreeProdHomeomorph
-  have _ : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ O := edgeSource_isManifold
+  let _ := chartedSpaceTransHomeomorph (M := O) Manifold.euclideanThreeProdHomeomorph
+  have _ : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ O := Manifold.edgeSource_isManifold
   have _ : LocallyCompactSpace O := O.isOpen.locallyCompactSpace
   have _ : SigmaCompactSpace O := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen 𝓘(ℝ, E3) O.isOpen)
   have hUne : Nonempty (edgeModelCylinder z₀ Δ) :=
     ⟨⟨((0 : ℝ), z₀), ⟨⟨by linarith, by linarith⟩, by rw [dist_self]; norm_num⟩⟩⟩
   obtain ⟨J, hJs, hJ, hJt⟩ :=
-    exists_edgeCylinder_source_partialDiffeomorph Θ jN (edgeModelCylinder z₀ Δ) hUne O hU
+    Manifold.exists_edgeCylinder_source_partialDiffeomorph Θ jN (edgeModelCylinder z₀ Δ) hUne O hU
   let u : O → ℝ × ℝ := fun y => (f y, H y)
   have huE : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ × ℝ) ∞ u := by
     intro y
@@ -135,7 +135,7 @@ theorem edgeSourceSlab_disk_bundle_of_model_Hpreserving
     exact (contMDiffAt_subtype_iff.mpr h1).prodMk_space (contMDiffAt_subtype_iff.mpr h2)
   have hu : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ) ∞ u :=
     (contMDiff_chartedSpaceTransHomeomorph_source_iff 𝓘(ℝ, E3) (𝓘(ℝ, ℝ).prod (𝓡 2))
-      euclideanThreeProdHomeomorph euclideanThreeProdEquiv euclideanThreeProd_compat
+      Manifold.euclideanThreeProdHomeomorph Manifold.euclideanThreeProdEquiv Manifold.euclideanThreeProd_compat
       𝓘(ℝ, ℝ × ℝ) (N := O)).mpr huE
   have huJ : ∀ z : edgeModelCylinder z₀ Δ, u (J z) = ((f (jN (Θ z)), H (jN (Θ z))) : ℝ × ℝ) := by
     intro z

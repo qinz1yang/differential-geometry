@@ -37,14 +37,14 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawUniverseLift
 
 def boundaryTori (C : CompactCarrier.{0}) {n : ℕ} (T : BoundaryTori C n) :
-    BoundaryTori (carrier.{u} C) n where
-  collar i := (T.collar i).trans (up.{u} C).toPartialDiffeomorph
+    BoundaryTori (CompactCarrier.carrier.{u} C) n where
+  collar i := (T.collar i).trans (CompactCarrier.up.{u} C).toPartialDiffeomorph
   source_eq i := by
     change (T.collar i).source ∩ (T.collar i) ⁻¹' univ = halfCollarSource
     simpa only [preimage_univ, inter_univ] using T.source_eq i
   boundary_zero i t := by
-    change (carrier.{u} C).model.IsBoundaryPoint ((up.{u} C) (T.collar i (t, halfZero)))
-    exact (((up.{u} C).isLocalDiffeomorph (T.collar i (t, halfZero))).isBoundaryPoint_iff
+    change (CompactCarrier.carrier.{u} C).model.IsBoundaryPoint ((CompactCarrier.up.{u} C) (T.collar i (t, halfZero)))
+    exact (((CompactCarrier.up.{u} C).isLocalDiffeomorph (T.collar i (t, halfZero))).isBoundaryPoint_iff
       (by simp)).mp (T.boundary_zero i t)
   disjoint i j hij := by
     change Disjoint (univ ∩ ULift.down ⁻¹' (T.collar i).target)
@@ -66,14 +66,14 @@ theorem boundaryTori_image (C : CompactCarrier.{0}) {n : ℕ} (T : BoundaryTori 
 theorem reverses_up (C : CompactCarrier.{0})
     (l r : Torus × EuclideanHalfSpace 1 → C.Carrier)
     (h : ReversesBoundaryOrientation C l r) :
-    ReversesBoundaryOrientation (carrier.{u} C) (ULift.up ∘ l) (ULift.up ∘ r) := by
+    ReversesBoundaryOrientation (CompactCarrier.carrier.{u} C) (ULift.up ∘ l) (ULift.up ∘ r) := by
   intro t
   obtain ⟨L, R, hL, hR, ho⟩ := h t
   have hd (f : Torus × EuclideanHalfSpace 1 → C.Carrier) :
       mfderiv halfCollarModel C.model (ULift.up ∘ f) (t, halfZero) =
         mfderiv halfCollarModel C.model f (t, halfZero) := by
-    change mfderiv halfCollarModel C.model ((up.{u} C) ∘ f) (t, halfZero) = _
-    rw [(up.{u} C).mfderiv_comp (by simp)]
+    change mfderiv halfCollarModel C.model ((CompactCarrier.up.{u} C) ∘ f) (t, halfZero) = _
+    rw [(CompactCarrier.up.{u} C).mfderiv_comp (by simp)]
     change (mfderiv C.model C.model (ULift.up : C.Carrier → ULift.{u} C.Carrier)
       (f (t, halfZero))).comp (mfderiv halfCollarModel C.model f (t, halfZero)) = _
     rw [mfderiv_ulift_up]
@@ -92,7 +92,7 @@ theorem reverses_up (C : CompactCarrier.{0})
     rw [uliftTangentOrientation_apply, uliftTangentOrientation_apply]
     exact ho
 
-def pairing (C : CompactCarrier.{0}) (P : TorusPairing C) : TorusPairing (carrier.{u} C) where
+def pairing (C : CompactCarrier.{0}) (P : TorusPairing C) : TorusPairing (CompactCarrier.carrier.{u} C) where
   count := P.count
   gluing := boundaryGluing P.gluing
   leftParam i := (P.leftParam i).trans (boundarySetDown (P.gluing.left i)).symm
@@ -101,8 +101,8 @@ def pairing (C : CompactCarrier.{0}) (P : TorusPairing C) : TorusPairing (carrie
   matching_eq i t := by
     apply Subtype.ext
     exact congrArg ULift.up (congrArg Subtype.val (P.matching_eq i t))
-  leftCollar i := (P.leftCollar i).trans (up.{u} C).toPartialDiffeomorph
-  rightCollar i := (P.rightCollar i).trans (up.{u} C).toPartialDiffeomorph
+  leftCollar i := (P.leftCollar i).trans (CompactCarrier.up.{u} C).toPartialDiffeomorph
+  rightCollar i := (P.rightCollar i).trans (CompactCarrier.up.{u} C).toPartialDiffeomorph
   left_source i := by
     change (P.leftCollar i).source ∩ (P.leftCollar i) ⁻¹' univ = halfCollarSource
     simpa only [preimage_univ, inter_univ] using P.left_source i
@@ -116,37 +116,37 @@ def pairing (C : CompactCarrier.{0}) (P : TorusPairing C) : TorusPairing (carrie
     change ULift.up (P.rightCollar i (t, halfZero)) = ULift.up ((P.rightParam i) t)
     exact congrArg ULift.up (P.right_zero i t)
   reversing i := by
-    change ReversesBoundaryOrientation (carrier.{u} C)
+    change ReversesBoundaryOrientation (CompactCarrier.carrier.{u} C)
       (ULift.up ∘ (P.leftCollar i : Torus × EuclideanHalfSpace 1 → C.Carrier))
       (ULift.up ∘ fun p => P.rightCollar i (P.matching i p.1, p.2))
     exact reverses_up C (P.leftCollar i)
       (fun p => P.rightCollar i (P.matching i p.1, p.2)) (P.reversing i)
 
 theorem boundary_lift (C : CompactCarrier.{0}) :
-    (carrier.{u} C).model.boundary (carrier.{u} C).Carrier =
+    (CompactCarrier.carrier.{u} C).model.boundary (CompactCarrier.carrier.{u} C).Carrier =
       ULift.down ⁻¹' C.model.boundary C.Carrier := by
   ext x
-  exact (((up.{u} C).isLocalDiffeomorph x.down).isBoundaryPoint_iff (by simp)).symm
+  exact (((CompactCarrier.up.{u} C).isLocalDiffeomorph x.down).isBoundaryPoint_iff (by simp)).symm
 
-theorem derivative_down (C : CompactCarrier.{0}) (x : (carrier.{u} C).Carrier) :
-    mfderiv C.model C.model (ULift.down : (carrier.{u} C).Carrier → C.Carrier) x =
+theorem derivative_down (C : CompactCarrier.{0}) (x : (CompactCarrier.carrier.{u} C).Carrier) :
+    mfderiv C.model C.model (ULift.down : (CompactCarrier.carrier.{u} C).Carrier → C.Carrier) x =
       ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 3)) := by
   obtain ⟨x⟩ := x
   have h := _root_.mfderiv_comp x
-    ((up.{u} C).symm.mdifferentiable (by simp) (up.{u} C x))
-    ((up.{u} C).mdifferentiable (by simp) x)
+    ((CompactCarrier.up.{u} C).symm.mdifferentiable (by simp) (CompactCarrier.up.{u} C x))
+    ((CompactCarrier.up.{u} C).mdifferentiable (by simp) x)
   change mfderiv C.model C.model (id : C.Carrier → C.Carrier) x =
-    (mfderiv C.model C.model (ULift.down : (carrier.{u} C).Carrier → C.Carrier)
+    (mfderiv C.model C.model (ULift.down : (CompactCarrier.carrier.{u} C).Carrier → C.Carrier)
       (ULift.up x)).comp
-        (mfderiv C.model C.model (ULift.up : C.Carrier → (carrier.{u} C).Carrier) x) at h
+        (mfderiv C.model C.model (ULift.up : C.Carrier → (CompactCarrier.carrier.{u} C).Carrier) x) at h
   rw [mfderiv_id, mfderiv_ulift_up] at h
   ext v
   exact (congrArg (fun A => A v) h).symm
 
 def raw (W : CompactCarrier.{0}) (G : RawGraphPresentation W) :
-    RawGraphPresentation (carrier.{u} W) where
-  cutCarrier := carrier.{u} G.cutCarrier
-  components := components.{u} G.cutCarrier G.components
+    RawGraphPresentation (CompactCarrier.carrier.{u} W) where
+  cutCarrier := CompactCarrier.carrier.{u} G.cutCarrier
+  components := CompactCarrier.components.{u} G.cutCarrier G.components
   fibration i := fibration.{u} G.cutCarrier (G.components.piece i) (G.fibration i)
   pairing := pairing.{u} G.cutCarrier G.pairing
   externalCount := G.externalCount
@@ -162,11 +162,11 @@ def raw (W : CompactCarrier.{0}) (G : RawGraphPresentation W) :
     change Disjoint (⋃ i, ULift.down ⁻¹' G.pairing.gluing.block i)
       (ULift.down ⁻¹' G.cutExternal.image)
     simpa only [preimage_iUnion] using G.external_disjoint.preimage
-      (ULift.down : (carrier.{u} G.cutCarrier).Carrier → G.cutCarrier.Carrier)
+      (ULift.down : (CompactCarrier.carrier.{u} G.cutCarrier).Carrier → G.cutCarrier.Carrier)
   reconstruction := ((quotientDown.{u} G.pairing.gluing).trans G.reconstruction).trans
-    (up.{u} W).toHomeomorph
-  quotient_smooth := (up.{u} W).contMDiff.comp
-    (G.quotient_smooth.comp (up.{u} G.cutCarrier).symm.contMDiff)
+    (CompactCarrier.up.{u} W).toHomeomorph
+  quotient_smooth := (CompactCarrier.up.{u} W).contMDiff.comp
+    (G.quotient_smooth.comp (CompactCarrier.up.{u} G.cutCarrier).symm.contMDiff)
   quotient_oriented := by
     intro x
     obtain ⟨L, hL, ho⟩ := G.quotient_oriented x.down
@@ -175,21 +175,21 @@ def raw (W : CompactCarrier.{0}) (G : RawGraphPresentation W) :
       let f := G.reconstruction ∘ G.pairing.quotientMap
       have hd := _root_.mfderiv_comp x
         (G.quotient_smooth.mdifferentiable (by simp) x.down)
-        ((up.{u} G.cutCarrier).symm.mdifferentiable (by simp) x)
+        ((CompactCarrier.up.{u} G.cutCarrier).symm.mdifferentiable (by simp) x)
       change mfderiv G.cutCarrier.model W.model
         (f ∘ ULift.down) x = (mfderiv G.cutCarrier.model W.model f x.down).comp
           (mfderiv G.cutCarrier.model G.cutCarrier.model
-            (ULift.down : (carrier.{u} G.cutCarrier).Carrier → G.cutCarrier.Carrier) x) at hd
+            (ULift.down : (CompactCarrier.carrier.{u} G.cutCarrier).Carrier → G.cutCarrier.Carrier) x) at hd
       rw [derivative_down] at hd
       have hd' : mfderiv G.cutCarrier.model W.model (f ∘ ULift.down) x =
           mfderiv G.cutCarrier.model W.model f x.down := by
         ext w
         exact congrArg (fun A => A w) hd
       change L v = mfderiv G.cutCarrier.model W.model
-        ((up.{u} W) ∘ (f ∘ ULift.down)) x v
-      rw [(up.{u} W).mfderiv_comp (by simp)]
+        ((CompactCarrier.up.{u} W) ∘ (f ∘ ULift.down)) x v
+      rw [(CompactCarrier.up.{u} W).mfderiv_comp (by simp)]
       change L v = ((mfderiv W.model W.model
-        (ULift.up : W.Carrier → (carrier.{u} W).Carrier) (f x.down)).comp
+        (ULift.up : W.Carrier → (CompactCarrier.carrier.{u} W).Carrier) (f x.down)).comp
           (mfderiv G.cutCarrier.model W.model (f ∘ ULift.down) x)) v
       rw [mfderiv_ulift_up]
       change L v = mfderiv G.cutCarrier.model W.model (f ∘ ULift.down) x v
@@ -202,11 +202,11 @@ def raw (W : CompactCarrier.{0}) (G : RawGraphPresentation W) :
           (ULift.up (G.reconstruction (G.pairing.quotientMap x.down)))
       rw [uliftTangentOrientation_apply, uliftTangentOrientation_apply]
       exact ho
-  interiorImage := openLift.{u} W G.interiorImage
-  interiorDiffeomorph := ((interiorDown.{u} G.cutCarrier).trans G.interiorDiffeomorph).trans
-    (openDown.{u} W G.interiorImage).symm
-  interior_map x := congrArg ULift.up (G.interior_map (interiorDown.{u} G.cutCarrier x))
-  seam i := (G.seam i).trans (up.{u} W).toPartialDiffeomorph
+  interiorImage := CompactCarrier.openLift.{u} W G.interiorImage
+  interiorDiffeomorph := ((CompactCarrier.interiorDown.{u} G.cutCarrier).trans G.interiorDiffeomorph).trans
+    (CompactCarrier.openDown.{u} W G.interiorImage).symm
+  interior_map x := congrArg ULift.up (G.interior_map (CompactCarrier.interiorDown.{u} G.cutCarrier x))
+  seam i := (G.seam i).trans (CompactCarrier.up.{u} W).toPartialDiffeomorph
   seam_source i := by
     change (G.seam i).source ∩ (G.seam i) ⁻¹' univ = signedCollarSource
     simpa only [preimage_univ, inter_univ] using G.seam_source i
@@ -225,13 +225,13 @@ def raw (W : CompactCarrier.{0}) (G : RawGraphPresentation W) :
         (t, halfSpacePoint (-s) (neg_nonneg.mpr hs)))))
     exact congrArg ULift.up (G.seam_negative i t s hs h)
   seam_interior i x hx := by
-    apply (interior_up.{u} (C := W) (x := x.down)).mpr
+    apply (CompactCarrier.interior_up.{u} (C := W) (x := x.down)).mpr
     exact G.seam_interior i hx.2
   seam_disjoint i j hij := by
     change Disjoint (univ ∩ ULift.down ⁻¹' (G.seam i).target)
       (univ ∩ ULift.down ⁻¹' (G.seam j).target)
     simpa only [univ_inter] using (G.seam_disjoint hij).preimage
-      (ULift.down : (carrier.{u} W).Carrier → W.Carrier)
+      (ULift.down : (CompactCarrier.carrier.{u} W).Carrier → W.Carrier)
   marked_collar i p hp := by
     change ULift.up (G.reconstruction (G.pairing.quotientMap (G.cutExternal.collar i p))) =
       ULift.up (G.external.collar i p)
@@ -240,7 +240,7 @@ def raw (W : CompactCarrier.{0}) (G : RawGraphPresentation W) :
     change Disjoint (univ ∩ ULift.down ⁻¹' (G.external.collar i).target)
       (univ ∩ ULift.down ⁻¹' (G.seam j).target)
     simpa only [univ_inter] using (G.external_seam_disjoint i j).preimage
-      (ULift.down : (carrier.{u} W).Carrier → W.Carrier)
+      (ULift.down : (CompactCarrier.carrier.{u} W).Carrier → W.Carrier)
   leftPiece := G.leftPiece
   rightPiece := G.rightPiece
   left_owned i x hx := G.left_owned i hx

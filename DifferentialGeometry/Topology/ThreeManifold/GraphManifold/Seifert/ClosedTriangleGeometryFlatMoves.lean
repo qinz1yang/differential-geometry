@@ -198,22 +198,22 @@ theorem two_screwThree (x : ModelCoordinates) :
 
 theorem rotOne_screwOne (x : ModelCoordinates) : K.σ.rotOne (planeOf (K.screwOne x)) =
     (Circle.exp (-2 * Real.pi / K.σ.p₁) : ℂ) * K.σ.rotOne (planeOf x) := by
-  rw [K.planeOf_screwOne, EuclidShape.rotOne, EuclidShape.rotOne]
+  rw [K.planeOf_screwOne, Euclidean.EuclidShape.rotOne, Euclidean.EuclidShape.rotOne]
   ring
 
 theorem rotTwo_screwTwo (x : ModelCoordinates) : K.σ.rotTwo (planeOf (K.screwTwo x)) =
     (Circle.exp (-2 * Real.pi / K.σ.p₂) : ℂ) * K.σ.rotTwo (planeOf x) := by
-  rw [K.planeOf_screwTwo, EuclidShape.rotTwo, EuclidShape.rotTwo]
+  rw [K.planeOf_screwTwo, Euclidean.EuclidShape.rotTwo, Euclidean.EuclidShape.rotTwo]
   ring
 
 theorem apexOne_screwOne (x : ModelCoordinates) :
     K.σ.apexOne (planeOf (K.screwOne x)) = K.σ.apexOne (planeOf x) := by
-  rw [EuclidShape.apexOne, EuclidShape.apexOne, K.rotOne_screwOne, mul_pow,
+  rw [Euclidean.EuclidShape.apexOne, Euclidean.EuclidShape.apexOne, K.rotOne_screwOne, mul_pow,
     circle_exp_pow_eq_one K.p₁_pos, one_mul]
 
 theorem apexTwo_screwTwo (x : ModelCoordinates) :
     K.σ.apexTwo (planeOf (K.screwTwo x)) = K.σ.apexTwo (planeOf x) := by
-  rw [EuclidShape.apexTwo, EuclidShape.apexTwo, K.rotTwo_screwTwo, mul_pow,
+  rw [Euclidean.EuclidShape.apexTwo, Euclidean.EuclidShape.apexTwo, K.rotTwo_screwTwo, mul_pow,
     circle_exp_pow_eq_one K.p₂_pos, one_mul]
 
 theorem sOne_screwOne (x : ModelCoordinates) :
@@ -359,7 +359,7 @@ theorem liftM_screwThree {y : ModelCoordinates} (hp : planeOf y ∈ patchOne K.D
   rw [phase_e] at hθ
   linear_combination hθ
 
-theorem midpoint_refl_two (σ : EuclidShape) (z : ℂ) : ∃ τ : ℝ,
+theorem midpoint_refl_two (σ : Euclidean.EuclidShape) (z : ℂ) : ∃ τ : ℝ,
     (z + σ.refl 2 z) / 2 = σ.vertexOne + τ * (σ.vertexTwo - σ.vertexOne) := by
   set w := σ.rotTwo z with hw
   set E := exp (-((σ.θ₂ : ℂ) * I)) with hE
@@ -367,11 +367,11 @@ theorem midpoint_refl_two (σ : EuclidShape) (z : ℂ) : ∃ τ : ℝ,
   have hEE : E * exp ((σ.θ₂ : ℂ) * I) = 1 := by
     rw [hE, ← Complex.exp_add, neg_add_cancel, Complex.exp_zero]
   have h1 : z - σ.vertexTwo = -(E * w) := by
-    rw [hw, EuclidShape.rotTwo]
+    rw [hw, Euclidean.EuclidShape.rotTwo]
     linear_combination (-(z - σ.vertexTwo)) * hEE
   have hcE : conj E = exp ((σ.θ₂ : ℂ) * I) := by
     rw [hE, show -((σ.θ₂ : ℂ) * I) = ((-σ.θ₂ : ℝ) : ℂ) * I by push_cast; ring,
-      EuclidShape.conj_exp_mul_I]
+      Euclidean.EuclidShape.conj_exp_mul_I]
     congr 1
     push_cast
     ring
@@ -448,7 +448,7 @@ theorem liftM_rotTwoInv {y : ModelCoordinates} (hp : planeOf y ∈ patchTwo K.D)
     K.phase_closing
   have hX : planeCrossC K.σ.vertexTwo (z - conj (K.σ.refl 2 z)) =
       2 * planeCrossC K.σ.vertexTwo ((z + K.σ.refl 2 z) / 2) := by
-    simp only [planeCrossC, EuclidShape.vertexTwo, ofReal_re, ofReal_im, sub_im, conj_im,
+    simp only [planeCrossC, Euclidean.EuclidShape.vertexTwo, ofReal_re, ofReal_im, sub_im, conj_im,
       add_im, div_ofNat_im, sub_re, conj_re, add_re, div_ofNat_re]
     ring
   unfold FlatDatum.liftM liftP conjPair

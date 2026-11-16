@@ -74,7 +74,7 @@ def truncatedAnnulusDistance (p : M) (R : ℝ≥0) (x : ThreeSpace) : ℝ :=
 theorem truncatedAnnulusDistance_lipschitzOn (p : M) (R : ℝ≥0)
     {x₀ : ThreeSpace} (hx₀ : ‖x₀‖ = Neck.StandardCap.standardCapL) :
     LipschitzOnWith N.annulusDerivativeConstant (N.truncatedAnnulusDistance p R)
-      (Metric.ball x₀ capSeamWidth) := by
+      (Metric.ball x₀ Neck.capSeamWidth) := by
   intro x hx y hy
   have : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace ThreeSpace M
   let : RiemannianBundle (TangentSpace ThreeModel : M → Type _) := ⟨g.toRiemannianMetric⟩
@@ -134,7 +134,7 @@ theorem exists_local_scalar_glue (p : E.incoming.terminalRegularOpen) (R : ℝ�
       (∀ x, Neck.StandardCap.standardCapL ≤ ‖x‖ → φ x = S.neck.truncatedAnnulusDistance p R x) ∧
       ∀ x₀ : ThreeSpace, ‖x₀‖ = Neck.StandardCap.standardCapL →
         LipschitzOnWith (S.boundaryExtensionConstant + S.neck.annulusDerivativeConstant)
-          φ (Metric.ball x₀ capSeamWidth) := by
+          φ (Metric.ball x₀ Neck.capSeamWidth) := by
   classical
   obtain ⟨f, hf, hboundary⟩ := S.exists_boundary_distance_extension p R
   let exterior := S.neck.truncatedAnnulusDistance p R
@@ -145,7 +145,7 @@ theorem exists_local_scalar_glue (p : E.incoming.terminalRegularOpen) (R : ℝ�
     have hL : 0 < Neck.StandardCap.standardCapL := by
       rw [Neck.StandardCap.standardCapL_eq_transitionEnd]
       exact StandardCap.transitionEnd_pos
-    let y : Sphere 2 := (capRadialCoordinates x).1
+    let y : Sphere 2 := (Neck.capRadialCoordinates x).1
     have hcoord : capBoundaryCoordinate y = x := by
       change Neck.StandardCap.standardCapL • (DifferentialGeometry.Topology.Manifold.sphereDirection
         (Classical.choice (inferInstance : Nonempty (Sphere 2))) x : ThreeSpace) = x
@@ -168,7 +168,7 @@ theorem exists_local_scalar_glue (p : E.incoming.terminalRegularOpen) (R : ℝ�
     · exact Set.piecewise_eq_of_notMem _ _ _ hmem
   · intro x₀ hx₀
     apply DifferentialGeometry.Analysis.lipschitzOnWith_piecewise_closedBall_of_eqOn_sphere
-      (convex_ball x₀ capSeamWidth)
+      (convex_ball x₀ Neck.capSeamWidth)
     · exact hf.lipschitzOnWith
     · exact (S.neck.truncatedAnnulusDistance_lipschitzOn p R hx₀).mono inter_subset_left
     · exact hseam.mono inter_subset_right
@@ -193,7 +193,7 @@ theorem exists_local_scalar_glue_on_cap
             (E.oldTerminal (S.collarOldPoint hOld x)) p) (R : ℝ≥0∞)).toReal) ∧
       ∀ x₀ : ThreeSpace, ‖x₀‖ = Neck.StandardCap.standardCapL →
         LipschitzOnWith (S.boundaryExtensionConstant + S.neck.annulusDerivativeConstant)
-          φ (Metric.ball x₀ capSeamWidth) := by
+          φ (Metric.ball x₀ Neck.capSeamWidth) := by
   obtain ⟨f, φ, hf, hinside, houtside, hlocal⟩ := S.exists_local_scalar_glue p R
   refine ⟨f, φ, hf, ?_, ?_, hlocal⟩
   · intro x hx hc

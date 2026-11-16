@@ -62,7 +62,7 @@ theorem rfs_essential_short_family (g : SmoothRiemannianMetric I Q) :
             ∃ p : Sphere 2, ell ≤ loopLength g (Γ.1 p).1.toContinuousLoop) ∧
       (∀ (γ : ContractibleRegularLoop (I := I) (Q := Q)) (ell : ℝ),
         0 < ell → ell ≤ sigma → loopLength g γ.1.toContinuousLoop < ell →
-          regularLeastArea g γ ≤ K * ell ^ 2) := by
+          Geometry.Measure.Area.FreeLoop.regularLeastArea g γ ≤ K * ell ^ 2) := by
   obtain ⟨sigma, K, hsigma, hK, hfill, hlong⟩ :=
     Geometry.exists_short_loop_filling_and_long_nonconstant_family (I := I) (Q := Q) g
   refine ⟨sigma, K, hsigma, hK, ?_, ?_⟩
@@ -75,7 +75,7 @@ theorem rfs_essential_short_family (g : SmoothRiemannianMetric I Q) :
       (hshort.trans_le hellsigma)
     have hsq : loopLength g γ.1.toContinuousLoop ^ 2 ≤ ell ^ 2 := by
       nlinarith [loopLength_nonneg g γ.1.toContinuousLoop]
-    exact (leastArea_le_competitor g γ.1.toContinuousLoop γ.2
+    exact (Geometry.Measure.Area.FreeLoop.leastArea_le_competitor g γ.1.toContinuousLoop γ.2
       (γ.1.isLipschitz g) u).trans
       (hu.trans (mul_le_mul_of_nonneg_left hsq hK))
 

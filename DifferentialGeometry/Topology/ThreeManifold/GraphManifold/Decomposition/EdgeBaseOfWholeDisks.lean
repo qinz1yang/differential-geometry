@@ -49,7 +49,7 @@ theorem edgeBundle_cbase_of_wholeDisks (W : CompactCarrier.{u}) {Base : Type*}
           ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ φ U ∧ φ c = 0 ∧ mfderiv (𝓡 1) 𝓘(ℝ, ℝ) φ c ≠ 0 ∧
           proj '' {x : source | (x : W.Carrier) ∈ M₂ ∧ height x ≤ level} ∩ U =
             {c' | c' ∈ U ∧ 0 ≤ φ c'} :=
-  edgeCompactDomain_of_faces74 (I := W.model) (IB := 𝓡 1)
+  Ehresmann.edgeCompactDomain_of_faces (I := W.model) (IB := 𝓡 1)
     source proj hproj height level M₂
     (fun c =>
       let ⟨φ, hφ, hr⟩ := hfib c

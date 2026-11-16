@@ -229,8 +229,8 @@ theorem bigon_add_mul_int {d : ℤ} (hper : ∀ t, g (t + 1) = g t + d) (t : ℝ
   simp only [mul_one] at this
   linarith
 
-theorem IsUpperArc.shift_add {d : ℤ} (hper : ∀ t, g (t + 1) = g t + d) {a b : ℝ}
-    (h : IsUpperArc g a b) (m : ℤ) : IsUpperArc g (a + m) (b + m) := by
+theorem _root_.DifferentialGeometry.Analysis.IsUpperArc.shift_add {d : ℤ} (hper : ∀ t, g (t + 1) = g t + d) {a b : ℝ}
+    (h : Analysis.IsUpperArc g a b) (m : ℤ) : Analysis.IsUpperArc g (a + m) (b + m) := by
   refine ⟨by linarith [h.lt], ?_, ?_, ?_⟩
   · obtain ⟨k, hk⟩ := h.level
     exact ⟨k + d * m, by rw [bigon_add_mul_int hper, hk]; push_cast; ring⟩
@@ -243,17 +243,17 @@ theorem IsUpperArc.shift_add {d : ℤ} (hper : ∀ t, g (t + 1) = g t + d) {a b 
 
 theorem exists_minimal_upperArc_add (hg : Continuous g) {d : ℤ}
     (hper : ∀ t, g (t + 1) = g t + d) (hdiff : Differentiable ℝ g)
-    (htr : ∀ t ∈ crossSet g, deriv g t ≠ 0) {a₀ b₀ : ℝ} (h₀ : IsUpperArc g a₀ b₀)
+    (htr : ∀ t ∈ Analysis.crossSet g, deriv g t ≠ 0) {a₀ b₀ : ℝ} (h₀ : Analysis.IsUpperArc g a₀ b₀)
     {y : ℝ → ℝ} (hy : ∀ t, y (t + 1) = y t) :
-    ∃ a b, IsUpperArc g a b ∧ ∀ a' b', IsUpperArc g a' b' → |y b - y a| ≤ |y b' - y a'| := by
+    ∃ a b, Analysis.IsUpperArc g a b ∧ ∀ a' b', Analysis.IsUpperArc g a' b' → |y b - y a| ≤ |y b' - y a'| := by
   have hym : ∀ t (m : ℤ), y (t + m) = y t := by
     intro t m
     have := (show Function.Periodic y 1 from hy).int_mul m t
     rwa [mul_one] at this
-  set S₀ : Set (ℝ × ℝ) := {p | IsUpperArc g p.1 p.2 ∧ p.1 ∈ Ico 0 1}
+  set S₀ : Set (ℝ × ℝ) := {p | Analysis.IsUpperArc g p.1 p.2 ∧ p.1 ∈ Ico 0 1}
   have hfin : S₀.Finite := by
     refine Set.Finite.of_finite_image (f := Prod.fst)
-      ((finite_crossSet_Icc hg hdiff htr 0 1).subset ?_) ?_
+      ((Analysis.finite_crossSet_Icc hg hdiff htr 0 1).subset ?_) ?_
     · rintro _ ⟨p, hp, rfl⟩
       exact ⟨⟨_, hp.1.level.choose_spec⟩, hp.2.1, hp.2.2.le⟩
     · intro p hp q hq he
@@ -274,16 +274,16 @@ theorem exists_minimal_upperArc_add (hg : Continuous g) {d : ℤ}
   exact this
 
 theorem exists_minimal_upperArc_Ioo (hg : Continuous g) (hdiff : Differentiable ℝ g)
-    (htr : ∀ t ∈ crossSet g, deriv g t ≠ 0) {a₀ b₀ : ℝ} (h₀ : IsUpperArc g a₀ b₀)
+    (htr : ∀ t ∈ Analysis.crossSet g, deriv g t ≠ 0) {a₀ b₀ : ℝ} (h₀ : Analysis.IsUpperArc g a₀ b₀)
     (ha₀ : a₀ ∈ Ioo (0 : ℝ) 1) (hb₀ : b₀ ∈ Ioo (0 : ℝ) 1) (y : ℝ → ℝ) :
-    ∃ a b, IsUpperArc g a b ∧ a ∈ Ioo (0 : ℝ) 1 ∧ b ∈ Ioo (0 : ℝ) 1 ∧
-      ∀ a' b', IsUpperArc g a' b' → a' ∈ Ioo (0 : ℝ) 1 → b' ∈ Ioo (0 : ℝ) 1 →
+    ∃ a b, Analysis.IsUpperArc g a b ∧ a ∈ Ioo (0 : ℝ) 1 ∧ b ∈ Ioo (0 : ℝ) 1 ∧
+      ∀ a' b', Analysis.IsUpperArc g a' b' → a' ∈ Ioo (0 : ℝ) 1 → b' ∈ Ioo (0 : ℝ) 1 →
         |y b - y a| ≤ |y b' - y a'| := by
-  set S₀ : Set (ℝ × ℝ) := {p | IsUpperArc g p.1 p.2 ∧ p.1 ∈ Ioo (0 : ℝ) 1 ∧
+  set S₀ : Set (ℝ × ℝ) := {p | Analysis.IsUpperArc g p.1 p.2 ∧ p.1 ∈ Ioo (0 : ℝ) 1 ∧
     p.2 ∈ Ioo (0 : ℝ) 1}
   have hfin : S₀.Finite := by
     refine Set.Finite.of_finite_image (f := Prod.fst)
-      ((finite_crossSet_Icc hg hdiff htr 0 1).subset ?_) ?_
+      ((Analysis.finite_crossSet_Icc hg hdiff htr 0 1).subset ?_) ?_
     · rintro _ ⟨p, hp, rfl⟩
       exact ⟨⟨_, hp.1.level.choose_spec⟩, hp.2.1.1.le, hp.2.1.2.le⟩
     · intro p hp q hq he
@@ -353,14 +353,14 @@ theorem exists_annulus_bigon (Φ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
   have hGx (t : ℝ) : (γ t).1 = θ + τ * G t := by
     simp only [hGdef]
     linear_combination (-((γ t).1 - θ)) * hτ2
-  have htrG : ∀ t ∈ crossSet G, deriv G t ≠ 0 := by
+  have htrG : ∀ t ∈ Analysis.crossSet G, deriv G t ≠ 0 := by
     rintro t ⟨j, hj⟩
     rw [hderivG]
     refine mul_ne_zero hτ0 (htr t (d * j) ?_)
     rw [hGx, hj]
     push_cast
     ring
-  have hup : IsUpperArc G t₁ t₂ := by
+  have hup : Analysis.IsUpperArc G t₁ t₂ := by
     refine ⟨h₁₂, ⟨d * k₀, ?_⟩, ?_, fun t ht => ?_⟩
     · simp only [hGdef, h₁]
       push_cast
@@ -386,8 +386,8 @@ theorem exists_annulus_bigon (Φ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
   have hga : (γ a).1 = c := by rw [hGx, hK]
   have hgb : (γ b).1 = c := by rw [hGx, hab.same, hK]
   have hHd (t : ℝ) : HasDerivAt G (deriv G t) t := (hGd t).hasDerivAt
-  have hcross_a : a ∈ crossSet G := ⟨K, hK⟩
-  have hcross_b : b ∈ crossSet G := ⟨K, hab.same.trans hK⟩
+  have hcross_a : a ∈ Analysis.crossSet G := ⟨K, hK⟩
+  have hcross_b : b ∈ Analysis.crossSet G := ⟨K, hab.same.trans hK⟩
   have hdpos : 0 < deriv G a := by
     by_contra hle
     push Not at hle
@@ -510,7 +510,7 @@ theorem exists_annulus_bigon (Φ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
         linarith [le_abs_self R, le_abs_self X]
     · have e := hΓ'2 i t
       rw [ht, sub_self] at e
-      have hct : t ∈ crossSet G := ⟨K, by linarith⟩
+      have hct : t ∈ Analysis.crossSet G := ⟨K, by linarith⟩
       obtain ⟨u, hu, hu'⟩ := exists_lt_of_hasDerivAt_ne (hHd t) (htrG t hct) hδ
       refine ⟨u, hu, ?_⟩
       have := hΓ'2 i u
@@ -520,7 +520,7 @@ theorem exists_annulus_bigon (Φ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
       rw [ha', sub_self] at ea
       rw [hb', sub_self] at eb
       have hGa' : G a' = K := by linarith
-      have hupa : IsUpperArc G a' b' := by
+      have hupa : Analysis.IsUpperArc G a' b' := by
         refine ⟨hab', ⟨K, hGa'⟩, by linarith, fun u hu => ?_⟩
         have := hbetw u hu
         have e := hΓ'2 i u

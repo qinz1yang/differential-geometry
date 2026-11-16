@@ -61,7 +61,7 @@ theorem tubeOne_congr {p p' : ModelCoordinates} (hz : zOf p' = zOf p) (k : ℤ)
   unfold tubeOne
   rw [hz, h2]
   apply Prod.ext
-  · change coneDisc σ.vertexOne (zOf p) * (eC _ : ℂ) = coneDisc σ.vertexOne (zOf p) * (eC _ : ℂ)
+  · change Hyperbolic.coneDisc σ.vertexOne (zOf p) * (eC _ : ℂ) = Hyperbolic.coneDisc σ.vertexOne (zOf p) * (eC _ : ℂ)
     congr 2
     rw [show (n.a₁ : ℝ) * (p 2 + k + betaOne D n (zOf p)) =
       n.a₁ * (p 2 + betaOne D n (zOf p)) + ((n.a₁ * k : ℤ) : ℝ) by push_cast; ring, eC_add_int]
@@ -74,8 +74,8 @@ theorem tubeTwo_congr {p p' : ModelCoordinates} (hz : zOf p' = zOf p) (k : ℤ)
   unfold tubeTwo
   rw [hz, h2]
   apply Prod.ext
-  · change exp (σ.θ₂ * I) * coneDisc σ.vertexTwo (zOf p) * (eC _ : ℂ) =
-      exp (σ.θ₂ * I) * coneDisc σ.vertexTwo (zOf p) * (eC _ : ℂ)
+  · change exp (σ.θ₂ * I) * Hyperbolic.coneDisc σ.vertexTwo (zOf p) * (eC _ : ℂ) =
+      exp (σ.θ₂ * I) * Hyperbolic.coneDisc σ.vertexTwo (zOf p) * (eC _ : ℂ)
     congr 2
     rw [show (n.a₂ : ℝ) * (p 2 + k + betaTwo D n (zOf p)) =
       n.a₂ * (p 2 + betaTwo D n (zOf p)) + ((n.a₂ * k : ℤ) : ℝ) by push_cast; ring, eC_add_int]
@@ -131,8 +131,8 @@ theorem tubeOne_rhoOne {p : ModelCoordinates} (hV : zOf p ∈ D.V 1)
   unfold tubeOne conjPair
   rw [zOf_rhoOne, rhoOne_two, betaOne_refl_one D n hV hre, σ.coneDisc_vertexOne_refl_one]
   apply Prod.ext
-  · change conj (coneDisc σ.vertexOne (zOf p)) * (eC _ : ℂ) =
-      conj (coneDisc σ.vertexOne (zOf p) * (eC _ : ℂ))
+  · change conj (Hyperbolic.coneDisc σ.vertexOne (zOf p)) * (eC _ : ℂ) =
+      conj (Hyperbolic.coneDisc σ.vertexOne (zOf p) * (eC _ : ℂ))
     rw [map_mul, ← Circle.coe_inv_eq_conj, ← eC_neg]
     congr 3
     ring
@@ -144,8 +144,8 @@ theorem tubeOne_rhoOne {p : ModelCoordinates} (hV : zOf p ∈ D.V 1)
 variable {n}
 
 theorem coneDisc_rot_one {z : ℂ} (hz : 0 < z.im) :
-    coneDisc σ.vertexOne (σ.refl 1 (σ.refl 2 z)) =
-      exp (((-2 * σ.θ₁ : ℝ) : ℂ) * I) * coneDisc σ.vertexOne z := by
+    Hyperbolic.coneDisc σ.vertexOne (σ.refl 1 (σ.refl 2 z)) =
+      exp (((-2 * σ.θ₁ : ℝ) : ℂ) * I) * Hyperbolic.coneDisc σ.vertexOne z := by
   have hc : z ≠ σ.centre := fun h => by
     have := congrArg Complex.im h; simp at this; linarith
   rw [σ.coneDisc_vertexOne_refl_one, σ.coneDisc_vertexOne_refl_two hc, map_mul,
@@ -179,8 +179,8 @@ theorem tubeOne_screw (hθ₁ : σ.θ₁ * n.p₁ = Real.pi) (hb₁ : (n.p₁ : 
   unfold tubeOne
   rw [hβ, h2]
   apply Prod.ext
-  · change coneDisc σ.vertexOne (zOf (rhoOne σ (rhoTwo σ n.k₁ p))) * (eC _ : ℂ) =
-      coneDisc σ.vertexOne (zOf p) * (eC _ : ℂ)
+  · change Hyperbolic.coneDisc σ.vertexOne (zOf (rhoOne σ (rhoTwo σ n.k₁ p))) * (eC _ : ℂ) =
+      Hyperbolic.coneDisc σ.vertexOne (zOf p) * (eC _ : ℂ)
     rw [hz, hrot,
       show exp (((-2 * σ.θ₁ : ℝ) : ℂ) * I) = (Circle.exp (-2 * σ.θ₁) : ℂ)
         from (Circle.coe_exp (-2 * σ.θ₁)).symm,
@@ -201,8 +201,8 @@ theorem tubeOne_screw (hθ₁ : σ.θ₁ * n.p₁ = Real.pi) (hb₁ : (n.p₁ : 
       eC_add_int]
 
 theorem coneDisc_rot_two {z : ℂ} (hz : 0 < z.im) :
-    coneDisc σ.vertexTwo (σ.refl 2 (σ.refl 0 z)) =
-      exp (((-2 * σ.θ₂ : ℝ) : ℂ) * I) * coneDisc σ.vertexTwo z := by
+    Hyperbolic.coneDisc σ.vertexTwo (σ.refl 2 (σ.refl 0 z)) =
+      exp (((-2 * σ.θ₂ : ℝ) : ℂ) * I) * Hyperbolic.coneDisc σ.vertexTwo z := by
   have hz0 : 0 < (σ.refl 0 z).im := σ.refl_im_pos hz 0
   have hc : σ.refl 0 z ≠ σ.centre := fun h => by
     have := congrArg Complex.im h; simp at this; linarith
@@ -235,8 +235,8 @@ theorem tubeTwo_screw (hθ₂ : σ.θ₂ * n.p₂ = Real.pi) (hb₂ : (n.p₂ : 
   unfold tubeTwo
   rw [hβ, h2]
   apply Prod.ext
-  · change exp (σ.θ₂ * I) * coneDisc σ.vertexTwo (zOf (rhoTwo σ n.k₁ (rhoZero n.c₀ p))) *
-      (eC _ : ℂ) = exp (σ.θ₂ * I) * coneDisc σ.vertexTwo (zOf p) * (eC _ : ℂ)
+  · change exp (σ.θ₂ * I) * Hyperbolic.coneDisc σ.vertexTwo (zOf (rhoTwo σ n.k₁ (rhoZero n.c₀ p))) *
+      (eC _ : ℂ) = exp (σ.θ₂ * I) * Hyperbolic.coneDisc σ.vertexTwo (zOf p) * (eC _ : ℂ)
     have key : Circle.exp (-2 * σ.θ₂) * eC (n.a₂ * (p 2 - n.k₂ + betaTwo D n (zOf p))) =
         eC (n.a₂ * (p 2 + betaTwo D n (zOf p))) := by
       rw [eC, eC, ← Circle.exp_add]

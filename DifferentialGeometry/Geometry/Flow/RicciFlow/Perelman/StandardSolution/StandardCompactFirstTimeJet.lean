@@ -218,7 +218,7 @@ theorem standard_closed_source_first_time_jet_converges_on_compacts
     fun r hr => hfdAll r ⟨hr.1, hr.2.le⟩
   have hgc : ContinuousOn g (Icc 0 τ) := by
     exact (tensor0SEvalCLM (I := 𝓡 3) (vec2 v w)).continuous.comp_continuousOn
-      (metricCovDeriv_contDiffOn_time co.gInf (Icc 0 τ) hgram P.metric 0 q).continuousOn
+      (Geometry.Metric.metricCovDeriv_contDiffOn_time co.gInf (Icc 0 τ) hgram P.metric 0 q).continuousOn
   have hgd (r : ℝ) (hr : r ∈ Ico 0 τ) : HasDerivWithinAt g (g' r) (Ici 0) r := by
     rcases eq_or_lt_of_le hr.1 with heq | hpos
     · subst r

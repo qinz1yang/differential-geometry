@@ -222,7 +222,7 @@ theorem ancientKappa_fixed_cylinder_deck_translation_eq_zero {kappa : ℝ}
     riemannianVolumeMeasure (I := I) (M := F.M) (F.S.family.metric t)
       (riemannianBallOf (I := I) (F.S.family.metric t) F.basepoint r) at hlower
   rw [hdim] at hlower
-  have htotal := cylinderDeck_translation_total_volume_le
+  have htotal := Comparison.Volume.cylinderDeck_translation_total_volume_le
     (F.S.family.metric t) hScaled Psi hprodLift gamma A c hc hdeck
   have hvolscale : riemannianVolumeMeasure (I := 𝓡 2) (M := SphereTwo) hScaled univ =
       ENNReal.ofReal (z ^ 2) * ENNReal.ofReal Harea := by

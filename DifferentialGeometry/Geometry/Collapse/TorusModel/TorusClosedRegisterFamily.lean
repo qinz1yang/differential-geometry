@@ -29,7 +29,7 @@ variable {D : ClosedEarlyData} {T : ClosedStaticThresholds D} (R : ClosedStaticR
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC D))
   (hlc : T.threeSplittingExclusionBound ≤ threeSplittingExclusionThreshold.{0, 0})
 
-abbrev torRegModelF : ClosedModel (torCarrier (torRegPeriodsR R))
+abbrev torRegModelF : Boundary.ClosedModel (torCarrier (torRegPeriodsR R))
     (DifferentialGeometry.FlatTorus.torMetric (torRegPeriodsR R)) :=
   torClosedModel (torRegPeriodsR R)
 

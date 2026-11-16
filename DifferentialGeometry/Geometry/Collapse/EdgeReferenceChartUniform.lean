@@ -78,7 +78,7 @@ theorem exists_coarse_edge_reference_parameters_uniform {β ε R : ℝ}
               ∀ y, Φ.toFun y = @planeComparisonMap M mM Q p x Δ q y)
     := by
   obtain ⟨s₀, hs₀, ν₀, hν₀, hparams⟩ :=
-    exists_smooth_long_reference_parameters.{uE, uH, uM, 0} (b := 305) (ρ := 400)
+    Toponogov.exists_smooth_long_reference_parameters.{uE, uH, uM, 0} (b := 305) (ρ := 400)
       (by norm_num) (by norm_num) (by norm_num) hR hε hε1
   obtain ⟨Δ₀, hΔ₀⟩ := exists_gt (max (max (40 * s₀) (100000 / β))
     (max (max (30 / ν₀) (R + 4)) 1000))
@@ -258,7 +258,7 @@ theorem exists_edge_reference_chart_parameters_uniform {β γ ι : ℝ}
   obtain ⟨anchors, f, hanchors, hf, hf0, hgrad, hvalue, htest, hgram, hPhi⟩ :=
     hparametersτ τ hττ₀ E H I M g hEnorm Q p A hsec hQp hdist hheight hcover hpA hborder hbordercover
       x hx hxA hxA'
-  let F := edgeReferenceCoordinates f
+  let F := Toponogov.edgeReferenceCoordinates f
   let χ : M → EuclideanSpace ℝ (Fin 2) := q⁻¹ • F
   let c := ε ^ 2 / 40 + 2 * ε + ε ^ 2
   have hc : 0 ≤ c := by dsimp [c]; positivity
@@ -270,7 +270,7 @@ theorem exists_edge_reference_chart_parameters_uniform {β γ ι : ℝ}
   have h300 : 300 * q < 305 := by linarith only [hq']
   have h100 : 100 * q < 305 := by linarith only [hq']
   have hF : ContMDiffOn I 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) ∞ F (ball x 305) :=
-    edgeReferenceCoordinates_smooth hf
+    Toponogov.edgeReferenceCoordinates_smooth hf
   have hFAt (y : M) (hy : y ∈ ball x 305) :=
     hF.contMDiffAt (Metric.isOpen_ball.mem_nhds hy)
   have hfAt (y : M) (hy : y ∈ ball x 305) (j : Fin 2) :=
@@ -285,7 +285,7 @@ theorem exists_edge_reference_chart_parameters_uniform {β γ ι : ℝ}
     apply lt_of_le_of_lt (InnerProductSpace.rank_two_gram_operator_bound _
       (fun j => gradFun g (f j) y) hc ?_ ?_) hcγ
     · intro v i
-      rw [edgeReferenceCoordinates_derivative (hfAt y hy)]
+      rw [Toponogov.edgeReferenceCoordinates_derivative (hfAt y hy)]
       have hh := inner_gradFun g (f i) y v
       change g.inner y (gradFun g (f i) y) v = mvfderiv (I := I) (f i) y v at hh
       exact hh.symm.trans (hEnorm.inner_eq y _ _).symm
@@ -316,7 +316,7 @@ theorem exists_edge_reference_chart_parameters_uniform {β γ ι : ℝ}
         2 * (ε * dist y x + ε ^ 2 / 40) := by
       apply rankTwo_norm_le (by positivity)
       intro j
-      simpa only [F, edgeReferenceCoordinates, PiLp.sub_apply] using (hvalue j y hRy).le
+      simpa only [F, Toponogov.edgeReferenceCoordinates, PiLp.sub_apply] using (hvalue j y hRy).le
     rw [planeReferenceIsometry_planeComparisonMap_scale]
     change ‖q⁻¹ • F y - q⁻¹ • planeReferenceIsometry
       (planeComparisonMap Q p x Δ 1 y)‖ < _
@@ -424,10 +424,10 @@ theorem exists_edge_reference_chart_parameters_uniform {β γ ι : ℝ}
       (rankTwo_norm_le (a := ε + ε ^ 2 / 40) (by positivity) ?_) (by nlinarith only [hε, hε1, hεγ, hγ])
     intro j
     have ht := htest j y hy305 z hzR (by linarith only [hyz, hq] : 1 / 2 < dist y z) W hW hWz
-    change |mvfderiv (I := I) (edgeReferenceCoordinates f) y W j -
+    change |mvfderiv (I := I) (Toponogov.edgeReferenceCoordinates f) y W j -
       (dist y z)⁻¹ * (planeReferenceIsometry (planeComparisonMap Q p x Δ 1 z) j -
         planeReferenceIsometry (planeComparisonMap Q p x Δ 1 y) j)| ≤ _
-    rw [edgeReferenceCoordinates_derivative (hfAt y hy305)]
+    rw [Toponogov.edgeReferenceCoordinates_derivative (hfAt y hy305)]
     simpa only [div_eq_inv_mul] using ht.le
 
 end DifferentialGeometry.Geometry.Collapse

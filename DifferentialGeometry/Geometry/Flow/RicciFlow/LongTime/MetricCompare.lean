@@ -62,7 +62,7 @@ theorem metric_compare (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistor
     (φ : H.Carrier → K.backwardSurvivorDomain j0 last hle)
     (hφ : ContMDiffOn ThreeModel ThreeModel ∞ φ B)
     (hφJ : ∀ p ∈ B, K.backwardSurvivorMap j0 last hle j0 le_rfl hle (φ p) = J p)
-    (hck : ∀ p ∈ B, metricPullbackError H (K.stageMetric j0 t) t⁻¹ J 0 p < 1 / 2) :
+    (hck : ∀ p ∈ B, Geometry.Hyperbolic.ckErr H (K.stageMetric j0 t) t⁻¹ J 0 p < 1 / 2) :
     ∀ p ∈ B, ∀ w : TangentSpace ThreeModel p,
       (1 / 4 : ℝ) * H.metric.inner p w w ≤
           s⁻¹ * (K.stageMetric last s).inner (φ p).val (mfderiv ThreeModel ThreeModel φ p w)

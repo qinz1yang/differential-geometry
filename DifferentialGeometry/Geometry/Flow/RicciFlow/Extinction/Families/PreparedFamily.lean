@@ -29,7 +29,7 @@ theorem rfs_prepared_family (g : SmoothRiemannianMetric I Q) {d : ℕ}
         (∀ p z, (prepared p).1 z = flatPolygon g P N (Γ p).1 z) ∧
         HasContinuousSmoothLoopJets e prepared ∧
         ContinuousMap.Homotopic prepared Γ ∧
-        (∀ p, |regularLeastArea g (prepared p) - regularLeastArea g (Γ p)| < eta) ∧
+        (∀ p, |Geometry.Measure.Area.FreeLoop.regularLeastArea g (prepared p) - Geometry.Measure.Area.FreeLoop.regularLeastArea g (Γ p)| < eta) ∧
         let L₀ := 1 + sSup (Set.range (fun p => loopLength g (Γ p).1.toContinuousLoop))
         let Theta₀ := (N : ℝ) * Real.pi
         let Ainit := familyMaximum g Γ + eta
@@ -39,7 +39,7 @@ theorem rfs_prepared_family (g : SmoothRiemannianMetric I Q) {d : ℕ}
             (initialRamp (prepared p).1).IsRampOn (fun _ => g) lambda univ ∧
             (initialRamp (prepared p).1).length (fun _ => g) lambda 0 ≤ L₀ ∧
             (initialRamp (prepared p).1).totalCurvature (fun _ => g) lambda 0 ≤ Theta₀ ∧
-            regularLeastArea g (prepared p) ≤ Ainit := by
+            Geometry.Measure.Area.FreeLoop.regularLeastArea g (prepared p) ≤ Ainit := by
   let P : FlatteningProfile := Classical.choice flatteningProfile_exists
   obtain ⟨radius, hradius, hbound, hjets⟩ := rfs_flat_polygon_bounds g P e
   obtain ⟨rho, hrho, hshort, _, _⟩ := shortSegment_neighborhood g

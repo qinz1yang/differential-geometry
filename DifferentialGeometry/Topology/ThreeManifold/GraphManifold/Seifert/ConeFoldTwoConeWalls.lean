@@ -37,7 +37,7 @@ def wallSetC (hθ : 0 < σ.θ₂) : Fin 3 → Set ℂ
   | 2 => σ.wallSetTwoC hθ
 
 theorem etaTwoC_refl_zero (z : ℂ) : σ.etaTwoC (σ.refl 0 z) = σ.etaTwoC z := by
-  simp only [etaTwoC, coneHeight]
+  simp only [etaTwoC, Geometry.Hyperbolic.coneHeight]
   rw [← discTwo, ← discTwo, σ.discTwo_refl_zero, Complex.norm_conj]
 
 theorem swap_blendFn (hθ : 0 < σ.θ₂) (z : ℂ) :
@@ -46,9 +46,9 @@ theorem swap_blendFn (hθ : 0 < σ.θ₂) (z : ℂ) :
   have h1 := σ.etaOne_pos (z := z)
   have e1 : (σ.swap hθ).etaTwo (σ.swapPt z) = σ.etaOne z := by
     rw [(σ.swap hθ).etaTwo_eq_of_cone σ.θ₁_pos, σ.swap_etaTwoC hθ]
-  have e2 : coneHeight (σ.swap hθ).vertexOne (σ.swapPt z) = σ.etaTwoC z := σ.swap_etaOne hθ z
+  have e2 : Geometry.Hyperbolic.coneHeight (σ.swap hθ).vertexOne (σ.swapPt z) = σ.etaTwoC z := σ.swap_etaOne hθ z
   have e3 : σ.etaTwo z = σ.etaTwoC z := by rw [σ.etaTwo_eq_of_cone hθ]
-  have e4 : coneHeight σ.vertexOne z = σ.etaOne z := rfl
+  have e4 : Geometry.Hyperbolic.coneHeight σ.vertexOne z = σ.etaOne z := rfl
   rw [blendFn, blendFn, e1, e2, e3, e4, σ.swap_width hθ, swapPt_re]
   by_cases hs : σ.etaTwoC z + σ.etaOne z = 0
   · have hs' : σ.etaOne z + σ.etaTwoC z = 0 := by linarith
@@ -333,14 +333,14 @@ theorem bridgeZeroC_im_of_wallZero {z : ℂ} (hz : 0 < z.im) (hx : z.re = 0) :
     (σ.bridgeZeroC z).im = 0 := by
   have hv2 := σ.vertexTwo_im_pos hθ
   have h1 := σ.im_coneDisc_vertexTwo_mul z
-  have hN := normSq_sub_conj_pos hv2 hz
+  have hN := Geometry.Hyperbolic.normSq_sub_conj_pos hv2 hz
   have hw : σ.wallZeroC z = 0 := by
-    have : (coneDisc σ.vertexTwo z).im * normSq (z - conj σ.vertexTwo) = 0 := by
+    have : (Geometry.Hyperbolic.coneDisc σ.vertexTwo z).im * normSq (z - conj σ.vertexTwo) = 0 := by
       rw [h1]; simp [wallSide, hx]
     have := (mul_eq_zero.1 this).resolve_right hN.ne'
     rw [wallZeroC, discTwo, this, neg_zero]
   rw [bridgeZeroC, outerBridge, hw]
-  exact twoCircle_im_eq_zero _ _ _ _ _
+  exact Geometry.Euclidean.twoCircle_im_eq_zero _ _ _ _ _
 
 include hθ h₁ h₂ in
 theorem foldE₂_wall_one_re {p q : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.triangle)

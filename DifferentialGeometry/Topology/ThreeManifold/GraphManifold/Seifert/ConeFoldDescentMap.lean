@@ -208,11 +208,11 @@ namespace ConeShape
 variable (σ : ConeShape) (c : ConeFilling)
 
 def tubeMap (p : ModelCoordinates) : PlaneLift.{u} × Circle :=
-  (ULift.up (3 * coneDisc σ.vertexOne (logPoint p) * (Circle.exp (2 * Real.pi * c.a * p 2) : ℂ)),
+  (ULift.up (3 * Hyperbolic.coneDisc σ.vertexOne (logPoint p) * (Circle.exp (2 * Real.pi * c.a * p 2) : ℂ)),
     Circle.exp (2 * Real.pi * c.p * p 2))
 
 theorem tubeMap_fst (p : ModelCoordinates) : (σ.tubeMap.{u} c p).1.down =
-    3 * coneDisc σ.vertexOne (logPoint p) * (Circle.exp (2 * Real.pi * c.a * p 2) : ℂ) := rfl
+    3 * Hyperbolic.coneDisc σ.vertexOne (logPoint p) * (Circle.exp (2 * Real.pi * c.a * p 2) : ℂ) := rfl
 
 theorem tubeMap_snd (p : ModelCoordinates) :
     (σ.tubeMap.{u} c p).2 = Circle.exp (2 * Real.pi * c.p * p 2) := rfl
@@ -221,9 +221,9 @@ theorem conePoint_tubeMap (p : ModelCoordinates) :
     c.conePoint (σ.tubeMap.{u} c p) = σ.coneApexOne c.p (logPoint p) := by
   simp only [ConeFilling.conePoint, tubeMap_fst, tubeMap_snd, coneApexOne, Circle.coe_zpow,
     Circle.coe_exp]
-  have h1 : (3 : ℂ) * coneDisc σ.vertexOne (logPoint p) *
+  have h1 : (3 : ℂ) * Hyperbolic.coneDisc σ.vertexOne (logPoint p) *
       exp (((2 * Real.pi * c.a * p 2 : ℝ) : ℂ) * I) / 3 =
-      coneDisc σ.vertexOne (logPoint p) * exp (((2 * Real.pi * c.a * p 2 : ℝ) : ℂ) * I) := by
+      Hyperbolic.coneDisc σ.vertexOne (logPoint p) * exp (((2 * Real.pi * c.a * p 2 : ℝ) : ℂ) * I) := by
     ring
   have h2 : exp (((2 * Real.pi * c.a * p 2 : ℝ) : ℂ) * I) ^ c.p *
       exp (((2 * Real.pi * c.p * p 2 : ℝ) : ℂ) * I) ^ (-c.a) = 1 := by
@@ -236,11 +236,11 @@ theorem conePoint_tubeMap (p : ModelCoordinates) :
   ring
 
 theorem coneDisc_ne_zero_of_ne {z : ℂ} (hz : 0 < z.im) (hv : z ≠ σ.vertexOne) :
-    coneDisc σ.vertexOne z ≠ 0 := by
+    Hyperbolic.coneDisc σ.vertexOne z ≠ 0 := by
   intro h
   apply hv
-  have hne := sub_conj_ne_zero σ.vertexOne_im_pos hz
-  rw [coneDisc, div_eq_zero_iff] at h
+  have hne := Hyperbolic.sub_conj_ne_zero σ.vertexOne_im_pos hz
+  rw [Hyperbolic.coneDisc, div_eq_zero_iff] at h
   rcases h with h | h
   · exact sub_eq_zero.mp h
   · exact absurd h hne
@@ -248,7 +248,7 @@ theorem coneDisc_ne_zero_of_ne {z : ℂ} (hz : 0 < z.im) (hv : z ≠ σ.vertexOn
 theorem coneChart_tubeMap {p : ModelCoordinates} (hv : (logPoint p : ℂ) ≠ σ.vertexOne) :
     c.coneChart (σ.tubeMap.{u} c p) =
       (ULift.up (σ.coneApexOne c.p (logPoint p)),
-        Circle.exp (2 * Real.pi * p 2) * (unitOf (coneDisc σ.vertexOne (logPoint p)) ^ c.q)⁻¹) := by
+        Circle.exp (2 * Real.pi * p 2) * (unitOf (Hyperbolic.coneDisc σ.vertexOne (logPoint p)) ^ c.q)⁻¹) := by
   have hω := σ.coneDisc_ne_zero_of_ne (logPoint_im_pos p) hv
   refine Prod.ext (ULift.ext (σ.conePoint_tubeMap c p)) ?_
   change (linearTorusMap c.chartMatrix

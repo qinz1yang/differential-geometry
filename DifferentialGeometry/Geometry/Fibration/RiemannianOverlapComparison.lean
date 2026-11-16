@@ -90,7 +90,7 @@ theorem centered_affine_c1_of_common_endpoints {k m : ℕ} {Z : Type*} [PseudoMe
     (minimizingInitialDirections g hmetric)
     (minimizingInitialDirections_nonempty g hmetric)
     (fun _x _y _w hw => hw.1) (mvfderiv I F) (mvfderiv I G) hDF hDG htestF htestG
-  have hh := centered_affine_c1_of_mfderiv_bound g hmetric F G A p hL
+  have hh := Comparison.centered_affine_c1_of_mfderiv_bound g hmetric F G A p hL
     (c := 2 * Real.sqrt (k * (4 * ε + ε ^ 2))) (by positivity) hF hG hd
   dsimp only at hh ⊢
   intro x hx
@@ -136,7 +136,7 @@ theorem centered_affine_c1_of_long_short_tests {k m : ℕ}
     intro a
     obtain ⟨y, z, w, hw⟩ := htests x hx a
     exact ⟨w, hw.1.1, y, z, dist x y, hw.2.2⟩
-  have hh := centered_affine_c1_of_mfderiv_bound g hmetric F G A p hL
+  have hh := Comparison.centered_affine_c1_of_mfderiv_bound g hmetric F G A p hL
     (c := 2 * Real.sqrt (k * (4 * ε + ε ^ 2))) (by positivity) hF hG hd
   dsimp only at hh ⊢
   intro x hx

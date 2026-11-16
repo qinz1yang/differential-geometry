@@ -38,7 +38,7 @@ theorem integral_pullbackMetric_comp
     (∫ x, f (Phi x)
       ∂(riemannianVolumeMeasure (I := I) (M := M) (Diffeomorph.pullbackMetric g Phi))) =
       ∫ y, f y ∂(riemannianVolumeMeasure (I := I) (M := N) g) :=
-  (volumeMeasurePreserving_pullbackMetric g Phi).integral_comp
+  (Geometry.Riemannian.VolumeComparison.measurePreserving_riemannianVolume_pullback g Phi).integral_comp
     Phi.toHomeomorph.measurableEmbedding f
 
 omit [CompleteSpace E] in

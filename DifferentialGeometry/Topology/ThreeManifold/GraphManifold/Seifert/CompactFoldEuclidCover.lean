@@ -72,11 +72,11 @@ theorem discAngle_sector {w : ℂ} {θ : ℝ} (hθ0 : 0 < θ) (hθ1 : θ ≤ Rea
     rw [him2] at h
     nlinarith
 
-namespace EuclidShape
+namespace Geometry.Euclidean.EuclidShape
 
-variable (σ : EuclidShape)
+variable (σ : Geometry.Euclidean.EuclidShape)
 
-theorem wallSide_one_eq_proj (z : ℂ) :
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.wallSide_one_eq_proj (z : ℂ) :
     σ.wallSide 1 z = Real.sin σ.θ₁ * (Real.sin σ.θ₃ - (σ.rotTwo z).re) -
       Real.cos σ.θ₁ * σ.wallSide 2 z := by
   have h := σ.rotTwo_eq_rotOne z
@@ -84,52 +84,52 @@ theorem wallSide_one_eq_proj (z : ℂ) :
     have e2 : (Real.sin σ.θ₃ : ℂ) - (-(exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z) +
         (Real.sin σ.θ₃ : ℂ)) = exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z := by ring
     rw [h, e2, ← mul_assoc, ← Complex.exp_add, add_neg_cancel, Complex.exp_zero, one_mul]
-  rw [wallSide_one_eq_im_rotOne, e]
+  rw [Geometry.Euclidean.EuclidShape.wallSide_one_eq_im_rotOne, e]
   change _ = _ - _ * (σ.rotTwo z).im
   simp only [mul_im, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, sub_re, sub_im,
     ofReal_re, ofReal_im]
   ring
 
-theorem wallSide_zero_eq_proj (z : ℂ) :
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.wallSide_zero_eq_proj (z : ℂ) :
     σ.wallSide 0 z = Real.sin σ.θ₂ * (σ.rotTwo z).re - Real.cos σ.θ₂ * σ.wallSide 2 z := by
-  rw [wallSide_zero_eq_rotTwo, show -((σ.θ₂ : ℂ) * I) = ((-σ.θ₂ : ℝ) : ℂ) * I by push_cast; ring]
+  rw [Geometry.Euclidean.EuclidShape.wallSide_zero_eq_rotTwo, show -((σ.θ₂ : ℂ) * I) = ((-σ.θ₂ : ℝ) : ℂ) * I by push_cast; ring]
   change _ = _ - _ * (σ.rotTwo z).im
   simp only [mul_im, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, Real.cos_neg,
     Real.sin_neg]
   ring
 
-theorem discAngle_mem {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) :
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.discAngle_mem {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) :
     0 ≤ discAngle z ∧ discAngle z ≤ σ.θ₃ ∧ (0 < σ.wallSide 0 z → 0 < discAngle z) ∧
       (0 < σ.wallSide 1 z → discAngle z < σ.θ₃) ∧ (σ.wallSide 0 z = 0 → discAngle z = 0) ∧
       (σ.wallSide 1 z = 0 → discAngle z = σ.θ₃) := by
   have h1 := hz 1
-  rw [wallSide_one_eq_rotThree] at h1 ⊢
+  rw [Geometry.Euclidean.EuclidShape.wallSide_one_eq_rotThree] at h1 ⊢
   exact discAngle_sector σ.θ₃_pos σ.θ₃_le (σ.cof_pos_zero_three_left hz h0) (hz 0) h1
 
-theorem psiOne_mem {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h1 : z ≠ σ.vertexOne) :
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.psiOne_mem {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h1 : z ≠ σ.vertexOne) :
     0 ≤ σ.psiOne z ∧ σ.psiOne z ≤ σ.θ₁ := by
   have hd := σ.psiOne_pos_of_domOne (σ.triangle_subset_domOne hz h0 h1)
   have a := hz 1
   have b := hz 2
-  rw [wallSide_one_eq_im_rotOne] at a
-  rw [wallSide_two_eq_rotOne] at b
+  rw [Geometry.Euclidean.EuclidShape.wallSide_one_eq_im_rotOne] at a
+  rw [Geometry.Euclidean.EuclidShape.wallSide_two_eq_rotOne] at b
   obtain ⟨c, d, -⟩ := discAngle_sector σ.θ₁_pos σ.θ₁_le hd a b
   exact ⟨c, d⟩
 
-theorem psiTwo_mem {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.vertexOne)
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.psiTwo_mem {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.vertexOne)
     (h2 : z ≠ σ.vertexTwo) : 0 ≤ σ.psiTwo z ∧ σ.psiTwo z ≤ σ.θ₂ := by
   have hd := σ.psiTwo_pos_of_domTwo (σ.triangle_subset_domTwo hz h1 h2)
   have a := hz 2
   have b := hz 0
-  rw [wallSide_zero_eq_rotTwo] at b
+  rw [Geometry.Euclidean.EuclidShape.wallSide_zero_eq_rotTwo] at b
   obtain ⟨c, d, -⟩ := discAngle_sector σ.θ₂_pos σ.θ₂_le hd a b
   exact ⟨c, d⟩
 
-theorem switchTop_pos : 0 < σ.switchTop := by
-  unfold switchTop
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.switchTop_pos : 0 < σ.switchTop := by
+  unfold Geometry.Euclidean.EuclidShape.switchTop
   linarith [σ.inradius_pos]
 
-theorem hlam_one {z : ℂ} (hz : z ∈ σ.triangle) (hd : σ.switchTop < ‖z - σ.vertexOne‖) :
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.hlam_one {z : ℂ} (hz : z ∈ σ.triangle) (hd : σ.switchTop < ‖z - σ.vertexOne‖) :
     (σ.rotTwo z).re - Real.sin σ.θ₃ < 0 ∨ σ.switchTop < σ.wallSide 2 z ∨
       σ.wallSide 2 z < σ.lensWidth := by
   have h1 := hz 1
@@ -151,7 +151,7 @@ theorem hlam_one {z : ℂ} (hz : z ∈ σ.triangle) (hd : σ.switchTop < ‖z - 
     have hst := σ.switchTop_pos
     nlinarith [norm_nonneg (z - σ.vertexOne)]
 
-theorem hlam_two {z : ℂ} (hz : z ∈ σ.triangle) (hd : σ.switchTop < ‖z - σ.vertexTwo‖) :
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.hlam_two {z : ℂ} (hz : z ∈ σ.triangle) (hd : σ.switchTop < ‖z - σ.vertexTwo‖) :
     0 < (σ.rotTwo z).re ∨ σ.switchTop < σ.wallSide 2 z ∨ σ.wallSide 2 z < σ.lensWidth := by
   have h0 := hz 0
   have h2 := hz 2
@@ -171,28 +171,28 @@ theorem hlam_two {z : ℂ} (hz : z ∈ σ.triangle) (hd : σ.switchTop < ‖z - 
     have hst := σ.switchTop_pos
     nlinarith [norm_nonneg (z - σ.vertexTwo)]
 
-theorem modOne_le_of {z : ℂ} (h : ‖z - σ.vertexOne‖ ≤ σ.radOne) : σ.modOne z ≤ 3 / 2 := by
-  rw [modOne_eq]
-  unfold profileSlope
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.modOne_le_of {z : ℂ} (h : ‖z - σ.vertexOne‖ ≤ σ.radOne) : σ.modOne z ≤ 3 / 2 := by
+  rw [Geometry.Euclidean.EuclidShape.modOne_eq]
+  unfold Geometry.Euclidean.EuclidShape.profileSlope
   linarith
 
-theorem modTwo_le_of {z : ℂ} (h : ‖z - σ.vertexTwo‖ ≤ σ.radTwo) : σ.modTwo z ≤ 3 / 2 := by
-  rw [modTwo_eq]
-  unfold profileSlope
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.modTwo_le_of {z : ℂ} (h : ‖z - σ.vertexTwo‖ ≤ σ.radTwo) : σ.modTwo z ≤ 3 / 2 := by
+  rw [Geometry.Euclidean.EuclidShape.modTwo_eq]
+  unfold Geometry.Euclidean.EuclidShape.profileSlope
   linarith
 
-theorem three_halves_lt_re_bridgeOne {z : ℂ} (hz : z ∈ σ.triangle)
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.three_halves_lt_re_bridgeOne {z : ℂ} (hz : z ∈ σ.triangle)
     (h : ‖z - σ.vertexOne‖ ≤ σ.radOne) : 3 / 2 < (σ.bridgeOne z).re := by
   have hA := σ.modThree_mem hz
   have hB := σ.modOne_mem hz
   have hle := σ.modOne_le_of h
-  rw [bridgeOne, DifferentialGeometry.Geometry.Euclidean.twoCircle_re]
+  rw [Geometry.Euclidean.EuclidShape.bridgeOne, DifferentialGeometry.Geometry.Euclidean.twoCircle_re]
   have e : (0 : ℝ) + (σ.modThree z ^ 2 - σ.modOne z ^ 2 + (3 / 2 - 0) ^ 2) / (2 * (3 / 2 - 0)) =
       (σ.modThree z ^ 2 - σ.modOne z ^ 2 + 9 / 4) / 3 := by ring
   rw [e, lt_div_iff₀ (by norm_num)]
   nlinarith
 
-theorem re_bridgeZero_lt {z : ℂ} (hz : z ∈ σ.triangle)
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.re_bridgeZero_lt {z : ℂ} (hz : z ∈ σ.triangle)
     (h : ‖z - σ.vertexTwo‖ ≤ σ.radTwo) : (σ.bridgeZero z).re < -(3 / 2) := by
   have hA := σ.modThree_mem hz
   have hB := σ.modTwo_mem hz
@@ -203,7 +203,7 @@ theorem re_bridgeZero_lt {z : ℂ} (hz : z ∈ σ.triangle)
   rw [e, neg_lt_neg_iff, lt_div_iff₀ (by norm_num)]
   nlinarith
 
-theorem re_bridgeTwo_mem {z : ℂ} (hz : z ∈ σ.triangle) :
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.re_bridgeTwo_mem {z : ℂ} (hz : z ∈ σ.triangle) :
     -(3 / 2) < (σ.bridgeTwo z).re ∧ (σ.bridgeTwo z).re < 3 / 2 := by
   have hA := σ.modOne_mem hz
   have hB := σ.modTwo_mem hz
@@ -217,35 +217,35 @@ theorem re_bridgeTwo_mem {z : ℂ} (hz : z ∈ σ.triangle) :
   · rw [div_lt_iff₀ (by norm_num)]
     nlinarith
 
-theorem cornerShrink_pos : 0 < σ.cornerShrink := by
-  unfold cornerShrink
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cornerShrink_pos : 0 < σ.cornerShrink := by
+  unfold Geometry.Euclidean.EuclidShape.cornerShrink
   linarith [σ.inradius_pos]
 
-theorem cornerShrink_lt_inradius : σ.cornerShrink < σ.inradius := by
-  unfold cornerShrink
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cornerShrink_lt_inradius : σ.cornerShrink < σ.inradius := by
+  unfold Geometry.Euclidean.EuclidShape.cornerShrink
   linarith [σ.inradius_pos]
 
-theorem im_pos_of_cornerOne {z : ℂ} (hz : z ∈ σ.triangle)
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.im_pos_of_cornerOne {z : ℂ} (hz : z ∈ σ.triangle)
     (h : ‖z - σ.vertexOne‖ ≤ σ.radOne) : 0 < z.im := by
   rcases (hz 0).lt_or_eq with h0 | h0
   · exact h0
   · exfalso
     have hi := Complex.abs_im_le_norm (z - σ.vertexOne)
-    rw [sub_im, vertexOne_im, ← wallSide_zero_apply, ← h0, zero_sub, abs_neg,
+    rw [sub_im, vertexOne_im, ← Geometry.Euclidean.EuclidShape.wallSide_zero_apply, ← h0, zero_sub, abs_neg,
       abs_of_pos (mul_pos σ.sin_θ₂_pos σ.sin_θ₃_pos)] at hi
     linarith [σ.radOne_lt_altitude]
 
-theorem wallSide_one_vertexTwo' : σ.wallSide 1 σ.vertexTwo = Real.sin σ.θ₁ * Real.sin σ.θ₃ := by
-  rw [wallSide_one_apply, show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _, vertexTwo_im']
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.wallSide_one_vertexTwo' : σ.wallSide 1 σ.vertexTwo = Real.sin σ.θ₁ * Real.sin σ.θ₃ := by
+  rw [Geometry.Euclidean.EuclidShape.wallSide_one_apply, show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _, Geometry.Euclidean.EuclidShape.vertexTwo_im']
   ring
 
-theorem abs_wallSide_one_sub_le (z w : ℂ) : |σ.wallSide 1 z - σ.wallSide 1 w| ≤ ‖z - w‖ := by
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.abs_wallSide_one_sub_le (z w : ℂ) : |σ.wallSide 1 z - σ.wallSide 1 w| ≤ ‖z - w‖ := by
   change |(exp ((σ.θ₃ : ℂ) * I) * conj z).im - (exp ((σ.θ₃ : ℂ) * I) * conj w).im| ≤ _
   rw [← sub_im, ← mul_sub, ← map_sub]
   refine le_trans (Complex.abs_im_le_norm _) ?_
   rw [norm_mul, norm_exp_ofReal_mul_I, one_mul, Complex.norm_conj]
 
-theorem wallSide_one_pos_of_cornerTwo {z : ℂ} (hz : z ∈ σ.triangle)
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.wallSide_one_pos_of_cornerTwo {z : ℂ} (hz : z ∈ σ.triangle)
     (h : ‖z - σ.vertexTwo‖ ≤ σ.radTwo) : 0 < σ.wallSide 1 z := by
   rcases (hz 1).lt_or_eq with h0 | h0
   · exact h0
@@ -255,12 +255,12 @@ theorem wallSide_one_pos_of_cornerTwo {z : ℂ} (hz : z ∈ σ.triangle)
       abs_of_pos (mul_pos σ.sin_θ₁_pos σ.sin_θ₃_pos)] at hi
     linarith [σ.radTwo_lt_altitude]
 
-theorem foldBlend_eq (z : ℂ) : σ.foldBlend z = (2 * discAngle z / σ.θ₃ - 1) +
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.foldBlend_eq (z : ℂ) : σ.foldBlend z = (2 * discAngle z / σ.θ₃ - 1) +
     (σ.canon 1 z - σ.canon 0 z) / σ.cornerShrink := by
-  unfold foldBlend blendThree
+  unfold Geometry.Euclidean.EuclidShape.foldBlend Geometry.Euclidean.EuclidShape.blendThree
   ring
 
-theorem foldBlend_gt_of_cornerOne {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.foldBlend_gt_of_cornerOne {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
     (hd : ‖z - σ.vertexOne‖ = σ.radOne - σ.cornerShrink) : 1 < σ.foldBlend z := by
   have hδ := σ.cornerShrink_pos
   have him := σ.im_pos_of_cornerOne hz (by linarith)
@@ -270,13 +270,13 @@ theorem foldBlend_gt_of_cornerOne {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠
   have hs := σ.radOne_add_radTwo
   have hq : 2 ≤ (σ.canon 1 z - σ.canon 0 z) / σ.cornerShrink := by
     rw [le_div_iff₀ hδ]
-    simp only [canon]
+    simp only [Geometry.Euclidean.EuclidShape.canon]
     linarith
   have : 0 < 2 * discAngle z / σ.θ₃ := by positivity
-  rw [foldBlend_eq]
+  rw [Geometry.Euclidean.EuclidShape.foldBlend_eq]
   linarith
 
-theorem foldBlend_lt_of_cornerTwo {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.foldBlend_lt_of_cornerTwo {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
     (hd : ‖z - σ.vertexTwo‖ = σ.radTwo - σ.cornerShrink) : σ.foldBlend z < -1 := by
   have hδ := σ.cornerShrink_pos
   have hw := σ.wallSide_one_pos_of_cornerTwo hz (by linarith)
@@ -286,17 +286,17 @@ theorem foldBlend_lt_of_cornerTwo {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠
   have hs := σ.radOne_add_radTwo
   have hq : (σ.canon 1 z - σ.canon 0 z) / σ.cornerShrink ≤ -2 := by
     rw [div_le_iff₀ hδ]
-    simp only [canon]
+    simp only [Geometry.Euclidean.EuclidShape.canon]
     linarith
   have : 2 * discAngle z / σ.θ₃ < 2 := by
     rw [div_lt_iff₀ hθ]
     linarith
-  rw [foldBlend_eq]
+  rw [Geometry.Euclidean.EuclidShape.foldBlend_eq]
   linarith
 
-theorem cos_θ₃_lt_one : Real.cos σ.θ₃ < 1 := cos_lt_one_aux σ.θ₃_pos σ.θ₃_le
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cos_θ₃_lt_one : Real.cos σ.θ₃ < 1 := Geometry.Euclidean.EuclidShape.cos_lt_one_aux σ.θ₃_pos σ.θ₃_le
 
-theorem foldBlend_lt_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.foldBlend_lt_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
     (hw : σ.wallSide 0 z = 0) : σ.foldBlend z < -1 := by
   have hδ := σ.cornerShrink_pos
   have hψ := (σ.discAngle_mem hz h0).2.2.2.2.1 hw
@@ -311,7 +311,7 @@ theorem foldBlend_lt_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 
   have hcs := Real.sin_sq_add_cos_sq σ.θ₃
   have h2 : ‖z - σ.vertexTwo‖ = Real.sin σ.θ₁ - z.re := by
     rw [← pow_left_inj₀ (norm_nonneg _) (by linarith) two_ne_zero,
-      Geometry.sq_norm_complex, sub_re, sub_im, show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _, vertexTwo_im', hy]
+      Geometry.sq_norm_complex, sub_re, sub_im, show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _, Geometry.Euclidean.EuclidShape.vertexTwo_im', hy]
     ring
   have h1 : ‖z - σ.vertexOne‖ ^ 2 - (Real.sin σ.θ₂ - z.re) ^ 2 =
       2 * z.re * Real.sin σ.θ₂ * (1 - Real.cos σ.θ₃) := by
@@ -323,22 +323,22 @@ theorem foldBlend_lt_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 
   have hd1 : Real.sin σ.θ₂ - z.re < ‖z - σ.vertexOne‖ := by
     nlinarith [norm_nonneg (z - σ.vertexOne)]
   have hr : σ.radOne - σ.radTwo = Real.sin σ.θ₂ - Real.sin σ.θ₁ := by
-    unfold radOne radTwo
+    unfold Geometry.Euclidean.EuclidShape.radOne Geometry.Euclidean.EuclidShape.radTwo
     ring
   have hq : (σ.canon 1 z - σ.canon 0 z) / σ.cornerShrink < 0 := by
     apply div_neg_of_neg_of_pos _ hδ
-    simp only [canon]
+    simp only [Geometry.Euclidean.EuclidShape.canon]
     linarith
-  rw [foldBlend_eq, hψ, mul_zero, zero_div]
+  rw [Geometry.Euclidean.EuclidShape.foldBlend_eq, hψ, mul_zero, zero_div]
   linarith
 
-theorem foldBlend_gt_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.foldBlend_gt_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
     (hw : σ.wallSide 1 z = 0) : 1 < σ.foldBlend z := by
   have hδ := σ.cornerShrink_pos
   have hψ := (σ.discAngle_mem hz h0).2.2.2.2.2 hw
   have hθ := σ.θ₃_pos
   have hw' : Real.sin σ.θ₃ * z.re - Real.cos σ.θ₃ * z.im = 0 := by
-    rw [← hw, wallSide_one_apply]
+    rw [← hw, Geometry.Euclidean.EuclidShape.wallSide_one_apply]
   set t := Real.cos σ.θ₃ * z.re + Real.sin σ.θ₃ * z.im with htdef
   have hcs := Real.sin_sq_add_cos_sq σ.θ₃
   have hxr : z.re = Real.cos σ.θ₃ * t := by
@@ -370,7 +370,7 @@ theorem foldBlend_gt_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0
     linear_combination (t - Real.sin σ.θ₂) ^ 2 * hcs
   have h2 : ‖z - σ.vertexTwo‖ ^ 2 - (Real.sin σ.θ₁ - t) ^ 2 =
       2 * t * Real.sin σ.θ₁ * (1 - Real.cos σ.θ₃) := by
-    rw [Geometry.sq_norm_complex, sub_re, sub_im, show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _, vertexTwo_im', hxr, hyr]
+    rw [Geometry.sq_norm_complex, sub_re, sub_im, show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _, Geometry.Euclidean.EuclidShape.vertexTwo_im', hxr, hyr]
     linear_combination t ^ 2 * hcs
   have hpos : 0 < 2 * t * Real.sin σ.θ₁ * (1 - Real.cos σ.θ₃) := by
     have : 0 < 1 - Real.cos σ.θ₃ := by linarith
@@ -378,25 +378,25 @@ theorem foldBlend_gt_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0
   have hd2 : Real.sin σ.θ₁ - t < ‖z - σ.vertexTwo‖ := by
     nlinarith [norm_nonneg (z - σ.vertexTwo)]
   have hr : σ.radOne - σ.radTwo = Real.sin σ.θ₂ - Real.sin σ.θ₁ := by
-    unfold radOne radTwo
+    unfold Geometry.Euclidean.EuclidShape.radOne Geometry.Euclidean.EuclidShape.radTwo
     ring
   have hq : 0 < (σ.canon 1 z - σ.canon 0 z) / σ.cornerShrink := by
     apply div_pos _ hδ
-    simp only [canon]
+    simp only [Geometry.Euclidean.EuclidShape.canon]
     linarith
-  rw [foldBlend_eq, hψ, mul_div_assoc, div_self hθ.ne']
+  rw [Geometry.Euclidean.EuclidShape.foldBlend_eq, hψ, mul_div_assoc, div_self hθ.ne']
   linarith
 
-theorem ne_of_norm_pos {z v : ℂ} {r : ℝ} (hr : 0 < r) (h : r ≤ ‖z - v‖) : z ≠ v := by
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ne_of_norm_pos {z v : ℂ} {r : ℝ} (hr : 0 < r) (h : r ≤ ‖z - v‖) : z ≠ v := by
   rintro rfl
   rw [sub_self, norm_zero] at h
   linarith
 
-theorem mem_goodSet {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.mem_goodSet {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
     (hc : σ.coreRadius - σ.coreMargin ≤ ‖z - σ.incenter‖) : z ∈ σ.goodSet := by
   obtain ⟨hρ, hgb, hbb, hb1, hb2, -, hog, -, -, -, hlt, hδ, hg, hor3, hβ⟩ := σ.params
   have hst : σ.switchTop < σ.germRadius := by
-    unfold switchTop germRadius
+    unfold Geometry.Euclidean.EuclidShape.switchTop Geometry.Euclidean.EuclidShape.germRadius
     linarith
   have ht := σ.triangle_vertexOne_vertexTwo z
   have hs12 := σ.radOne_add_radTwo
@@ -407,8 +407,8 @@ theorem mem_goodSet {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
   by_cases o : ‖z‖ < σ.outerGermRadius
   · exact Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr ⟨norm_pos_iff.2 h0, o⟩))))))
   rw [not_lt] at a1 a2 o
-  have h1 : z ≠ σ.vertexOne := ne_of_norm_pos hg a1
-  have h2 : z ≠ σ.vertexTwo := ne_of_norm_pos hg a2
+  have h1 : z ≠ σ.vertexOne := Geometry.Euclidean.EuclidShape.ne_of_norm_pos hg a1
+  have h2 : z ≠ σ.vertexTwo := Geometry.Euclidean.EuclidShape.ne_of_norm_pos hg a2
   have d1 := σ.triangle_subset_domOne hz h0 h1
   have d0 := σ.triangle_subset_domZero hz h0 h2
   have d2 := σ.triangle_subset_domTwo hz h1 h2

@@ -106,7 +106,7 @@ theorem exists_rechoose_β₂_of_lt_bound (la₀ : ClosedStaticChoices D T st) {
   simp only [lt_min_iff] at hΛl
   obtain ⟨hΛ1, hΛ2, hΛ3, hΛ4, hΛ5, hΛ6, hΛ7⟩ := hΛl
   obtain ⟨w, hw, hwl⟩ := exists_pos_lt (lt_min (T.wUp_pos st ci ex er Λ)
-    (show 0 < euclideanThreeUnitBallVolume by unfold euclideanThreeUnitBallVolume; positivity))
+    (show 0 < Riemannian.euclideanThreeUnitBallVolume by unfold Riemannian.euclideanThreeUnitBallVolume; positivity))
   let sc : ClosedScales := ⟨Λ, w⟩
   obtain ⟨b, hb, hbl⟩ := exists_pos_lt
     (lt_min (T.splitUp_pos st ci ex er sc) (show (0 : ℝ) < 1 / 10 ^ 6 by norm_num))

@@ -436,7 +436,7 @@ theorem liftM_eq_liftP {x : ModelCoordinates} (hV : hb x ∈ K.D.V 0)
 theorem apexTwo_conj (z : ℂ) : CompactShape.sphApexTwo K.σ (conj z) = conj (CompactShape.sphApexTwo K.σ z) := by
   have hr : K.σ.rotTwo (conj z) = exp (2 * (K.σ.θ₂ : ℂ) * I) * conj (K.σ.rotTwo z) :=
     HypFold.rotTwo_refl_zero K.hσ z
-  simp only [CompactShape.sphApexTwo, hr, mul_pow, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.exp_pow_eq_one (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_mul_sph K.σ), one_mul,
+  simp only [CompactShape.sphApexTwo, hr, mul_pow, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exp_pow_eq_one (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_mul_sph K.σ), one_mul,
     map_add, map_div₀, map_pow, map_ofNat, map_neg]
 
 theorem apexOne_refl_one (z : ℂ) :

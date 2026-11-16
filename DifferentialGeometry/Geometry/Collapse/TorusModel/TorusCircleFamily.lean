@@ -32,7 +32,7 @@ attribute [local instance] DifferentialGeometry.FlatTorus.torusMetricSpace
 section Family
 
 variable (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ} (hβ2 : 0 < β 2)
-  (hβ2s : β 2 ≤ 1 / 10 ^ 7) (hL2 : Λ.L 2 ≤ R * β 2) (hLp : 8 * R / β 2 ≤ planePeriod Λ)
+  (hβ2s : β 2 ≤ 1 / 10 ^ 7) (hL2 : Λ.L 2 ≤ R * β 2) (hLp : 8 * R / β 2 ≤ FlatTorus.planePeriod Λ)
 
 include hR hβ2 hβ2s hL2 hLp in
 def torCutoff (j : DifferentialGeometry.FlatTorus.Tor Λ) : DifferentialGeometry.FlatTorus.Tor Λ → ℝ :=

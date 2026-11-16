@@ -73,19 +73,19 @@ theorem conjugateAmbient_apply (x : E4) :
   rw [conjugateAmbient_quaternion]
   ext <;> simp [s3Quat]
 
-theorem hopfMap_ambient (p : SphereCarrier.{0}) :
-    ((hopfMap p).down : EuclideanSpace ℝ (Fin 3)) = ambientHopf (sphereDown p) := by
-  change planeHeightCoordinates.symm (hopfPlane p, cliffordHeight p) =
-    ambientHopf (sphereDown p)
+theorem hopfMap_ambient (p : ThreeManifold.SphereCarrier.{0}) :
+    ((hopfMap p).down : EuclideanSpace ℝ (Fin 3)) = ambientHopf (ThreeManifold.sphereDown p) := by
+  change planeHeightCoordinates.symm (hopfPlane p, ThreeManifold.cliffordHeight p) =
+    ambientHopf (ThreeManifold.sphereDown p)
   ext i
   fin_cases i <;>
-    simp [planeHeightCoordinates, hopfPlane, cliffordHeight, sphereFirst, sphereSecond,
-      pairCoordinates, ambientHopf, Complex.sq_norm, Complex.normSq_apply] <;> ring
+    simp [planeHeightCoordinates, hopfPlane, ThreeManifold.cliffordHeight, ThreeManifold.sphereFirst, ThreeManifold.sphereSecond,
+      ThreeManifold.pairCoordinates, ambientHopf, Complex.sq_norm, Complex.normSq_apply] <;> ring
 
 theorem hopfMap_lift_ambient (x : Metric.sphere (0 : E4) 1) :
     ((hopfMap (standardThreeSphereLiftDiffeomorph.{0} x)).down :
       EuclideanSpace ℝ (Fin 3)) = ambientHopf (x : E4) := by
-  have hdown : sphereDown (standardThreeSphereLiftDiffeomorph.{0} x) = (x : E4) :=
+  have hdown : ThreeManifold.sphereDown (standardThreeSphereLiftDiffeomorph.{0} x) = (x : E4) :=
     congrArg (fun z : Metric.sphere (0 : E4) 1 => (z : E4))
       (standardThreeSphereLiftDiffeomorph.{0}.symm_apply_apply x)
   exact (hopfMap_ambient _).trans (congrArg ambientHopf hdown)

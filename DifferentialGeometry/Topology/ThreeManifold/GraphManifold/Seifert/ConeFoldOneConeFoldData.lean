@@ -116,7 +116,7 @@ theorem isPreconnected_triangle_diff : IsPreconnected (σ.triangle \ {σ.vertexO
       ⟨z.re, left_mem_uIcc, rfl⟩ (hvSc _ _ _) (hhSc _ _ _)
 
 theorem foldH_half_lt_of_coreMap_le (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im)
-    (h : ‖σ.coreMap z‖ ≤ 89 / 1000) : σ.foldH / 2 < cuspZeroHeight z := by
+    (h : ‖σ.coreMap z‖ ≤ 89 / 1000) : σ.foldH / 2 < Geometry.Hyperbolic.cuspZeroHeight z := by
   have hc := σ.outer_core_of_coreMap_le hz h
   obtain ⟨-, hN, -⟩ := core_facts hc
   rw [normSq_sub_coreCentre, coreOuter] at hc
@@ -128,7 +128,7 @@ theorem foldH_half_lt_of_coreMap_le (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.i
   unfold foldH
   by_contra hle
   push Not at hle
-  have h1 : (σ.fermiChart z).im * cuspZeroHeight z ≤ 1173 / 1000 * (20 / 21 * √σ.constK / 2) :=
+  have h1 : (σ.fermiChart z).im * Geometry.Hyperbolic.cuspZeroHeight z ≤ 1173 / 1000 * (20 / 21 * √σ.constK / 2) :=
     mul_le_mul hY hle (cuspZeroHeight_pos hz).le (by norm_num)
   nlinarith
 
@@ -318,7 +318,7 @@ theorem nonempty_foldData : Nonempty σ.FoldData := by
     have hHh := σ.foldH_lt_half
     have hd : z ∈ σ.domOne :=
       σ.mem_domOne_of_im_gt (by rw [vertexOne_im]; linarith [_root_.Real.sin_le_one σ.θ₁])
-    have h0 : σ.foldH ≤ cuspZeroHeight z := by linarith [im_le_cuspZeroHeight hz]
+    have h0 : σ.foldH ≤ Geometry.Hyperbolic.cuspZeroHeight z := by linarith [im_le_cuspZeroHeight hz]
     have h1 : σ.foldH ≤ σ.etaOne z := by linarith [σ.im_le_etaOne hd]
     have hL : 1 / 10 ≤ |σ.sinhN z| := by
       have hs : 1 / 10 ≤ σ.sinhN z := by
@@ -333,14 +333,14 @@ theorem nonempty_foldData : Nonempty σ.FoldData := by
     simp only [hfdef]
     rw [norm_neg, Complex.norm_conj, hF1 z hnc, σ.foldE_of_inf hθ h₁ h0 h1 hL, cornerInfW,
       norm_ofReal_mul_exp _ _ hR.le]
-  have hcuspZero : ∀ z ∈ U, cuspZeroHeight z < σ.foldH / 2 →
-      ‖f z + 3 / 2‖ = coneProfile σ.constK (cuspZeroHeight z) := by
+  have hcuspZero : ∀ z ∈ U, Geometry.Hyperbolic.cuspZeroHeight z < σ.foldH / 2 →
+      ‖f z + 3 / 2‖ = coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z) := by
     intro z hzU h0
     have hz := hUim z hzU
     have hnc : ¬ (0 < z.im ∧ ‖σ.coreMap z‖ < 87 / 1000) := fun h' =>
       absurd (σ.foldH_half_lt_of_coreMap_le hθ hz (by linarith [h'.2])) (by linarith)
     have hH := σ.foldH_pos
-    have h0' : cuspZeroHeight z < σ.foldH := by linarith
+    have h0' : Geometry.Hyperbolic.cuspZeroHeight z < σ.foldH := by linarith
     simp only [hfdef]
     rw [norm_neg_conj_add, hF1 z hnc, σ.foldE_of_zero h0', cornerZero, add_sub_cancel_left,
       norm_ofReal_mul_exp _ _ (σ.holeModulus_pos z).le]

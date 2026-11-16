@@ -27,7 +27,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem exists_rows_link_of_geometricExports_of_stageRowsLink {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (hJ1 : ∀ (A : SmoothDecompositionGeometry W (BoundaryTori.empty W)) (D : CutChoice A),
       CutGeometry A D →
       ∃ Rw : Rows W (BoundaryTori.empty W), RowsDecompositionLink A D Rw)
@@ -72,7 +72,7 @@ theorem exists_rows_link_of_geometricExports_of_stageRowsLink {K : ℕ}
 theorem closed_rows_of_chain_outputs74_of_assembler {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (hJ1 : ∀ (A : SmoothDecompositionGeometry W (BoundaryTori.empty W)) (D : CutChoice A),
       CutGeometry A D →
       ∃ Rw : Rows W (BoundaryTori.empty W), RowsDecompositionLink A D Rw)
@@ -85,7 +85,7 @@ theorem closed_rows_of_chain_outputs74_of_assembler {K : ℕ}
 theorem closed_strongCertificate_of_exports74_of_assembler {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (hJ1 : ∀ (A : SmoothDecompositionGeometry W (BoundaryTori.empty W)) (D : CutChoice A),
       CutGeometry A D →
       ∃ Rw : Rows W (BoundaryTori.empty W), RowsDecompositionLink A D Rw)

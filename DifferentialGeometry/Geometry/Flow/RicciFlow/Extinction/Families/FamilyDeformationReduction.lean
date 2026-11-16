@@ -329,13 +329,13 @@ theorem rfs_family_deformation_of_windowExtension
           (∀ t : Icc a b, HasContinuousSmoothLoopJets e (deformed t) ∧
             FreeHomotopyClass.mk (contractibleRegularLoopInclusion.comp (deformed t)) =
               FreeHomotopyClass.mk (contractibleRegularLoopInclusion.comp Γ)) ∧
-          (∀ p, |regularLeastArea (B.family.metric a) ((deformed ⟨a, le_rfl, B.lt.le⟩) p) -
-            regularLeastArea (B.family.metric a) (Γ p)| < epsilon) ∧
+          (∀ p, |Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) ((deformed ⟨a, le_rfl, B.lt.le⟩) p) -
+            Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p)| < epsilon) ∧
           ∀ p,
             loopLength (B.family.metric b)
               (((deformed ⟨b, B.lt.le, le_rfl⟩) p).1.toContinuousLoop) < ell ∨
-            regularLeastArea (B.family.metric b) ((deformed ⟨b, B.lt.le, le_rfl⟩) p) ≤
-              affineComparison B.family a b (regularLeastArea (B.family.metric a) (Γ p)) + epsilon := by
+            Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric b) ((deformed ⟨b, B.lt.le, le_rfl⟩) p) ≤
+              affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p)) + epsilon := by
   let _ := hdim
   let _ := hell
   exact rfs_family_deformation_of_input B e Γ epsilon ell hepsilon

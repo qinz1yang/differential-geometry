@@ -22,28 +22,28 @@ open AnnulusStraightening
 
 section SquareShift
 
-theorem sqCoordInv_zero : sqCoordInv 0 = 1 / 2 := by
-  simp [sqCoordInv]
+theorem sqCoordInv_zero : Planar.sqCoordInv 0 = 1 / 2 := by
+  simp [Planar.sqCoordInv]
 
-def sqShift (b c u : ℝ) : ℝ := b + sqCoordInv (sqCoord u + sqCoord (c - b))
+def sqShift (b c u : ℝ) : ℝ := b + Planar.sqCoordInv (Planar.sqCoord u + Planar.sqCoord (c - b))
 
-def sqShiftInv (b c y : ℝ) : ℝ := sqCoordInv (sqCoord (y - b) - sqCoord (c - b))
+def sqShiftInv (b c y : ℝ) : ℝ := Planar.sqCoordInv (Planar.sqCoord (y - b) - Planar.sqCoord (c - b))
 
 variable {b c : ℝ}
 
 theorem sqShift_mem (u : ℝ) : sqShift b c u ∈ Ioo b (b + 1) := by
-  have := sqCoordInv_mem (sqCoord u + sqCoord (c - b))
+  have := Planar.sqCoordInv_mem (Planar.sqCoord u + Planar.sqCoord (c - b))
   exact ⟨by unfold sqShift; linarith [this.1], by unfold sqShift; linarith [this.2]⟩
 
 theorem sqShiftInv_mem (y : ℝ) : sqShiftInv b c y ∈ Ioo (0 : ℝ) 1 :=
-  sqCoordInv_mem _
+  Planar.sqCoordInv_mem _
 
 theorem sub_mem_Ioo_of_mem {y : ℝ} (hy : y ∈ Ioo b (b + 1)) : y - b ∈ Ioo (0 : ℝ) 1 :=
   ⟨by linarith [hy.1], by linarith [hy.2]⟩
 
 theorem sqShift_half (hc : c ∈ Ioo b (b + 1)) : sqShift b c (1 / 2) = c := by
   unfold sqShift
-  rw [sqCoord_half, zero_add, sqCoordInv_sqCoord (sub_mem_Ioo_of_mem hc)]
+  rw [Planar.sqCoord_half, zero_add, Planar.sqCoordInv_sqCoord (sub_mem_Ioo_of_mem hc)]
   ring
 
 theorem sqShiftInv_self : sqShiftInv b c c = 1 / 2 := by
@@ -53,22 +53,22 @@ theorem sqShiftInv_self : sqShiftInv b c c = 1 / 2 := by
 theorem sqShiftInv_sqShift {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1) :
     sqShiftInv b c (sqShift b c u) = u := by
   unfold sqShiftInv sqShift
-  rw [add_sub_cancel_left, sqCoord_sqCoordInv, add_sub_cancel_right, sqCoordInv_sqCoord hu]
+  rw [add_sub_cancel_left, Planar.sqCoord_sqCoordInv, add_sub_cancel_right, Planar.sqCoordInv_sqCoord hu]
 
 theorem sqShift_sqShiftInv {y : ℝ} (hy : y ∈ Ioo b (b + 1)) :
     sqShift b c (sqShiftInv b c y) = y := by
   unfold sqShiftInv sqShift
-  rw [sqCoord_sqCoordInv, sub_add_cancel, sqCoordInv_sqCoord (sub_mem_Ioo_of_mem hy)]
+  rw [Planar.sqCoord_sqCoordInv, sub_add_cancel, Planar.sqCoordInv_sqCoord (sub_mem_Ioo_of_mem hy)]
   ring
 
 theorem contDiffOn_sqShift (b c : ℝ) : ContDiffOn ℝ ∞ (sqShift b c) (Ioo 0 1) :=
-  contDiffOn_const.add (contDiff_sqCoordInv.comp_contDiffOn
-    (contDiffOn_sqCoord.add contDiffOn_const))
+  contDiffOn_const.add (Planar.contDiff_sqCoordInv.comp_contDiffOn
+    (Planar.contDiffOn_sqCoord.add contDiffOn_const))
 
 theorem contDiffOn_sqShiftInv (b c : ℝ) :
     ContDiffOn ℝ ∞ (sqShiftInv b c) (Ioo b (b + 1)) := by
-  refine contDiff_sqCoordInv.comp_contDiffOn (ContDiffOn.sub ?_ contDiffOn_const)
-  exact contDiffOn_sqCoord.comp (contDiff_id.sub contDiff_const).contDiffOn
+  refine Planar.contDiff_sqCoordInv.comp_contDiffOn (ContDiffOn.sub ?_ contDiffOn_const)
+  exact Planar.contDiffOn_sqCoord.comp (contDiff_id.sub contDiff_const).contDiffOn
     (fun y hy => sub_mem_Ioo_of_mem hy)
 
 end SquareShift
@@ -208,23 +208,23 @@ theorem exists_isotopic_eqOn_nhds_axes_of_forall_ne (φ : TDiff) (h : torusMatri
   have hBinj : InjOn torusCover B := by
     have := injOn_torusCover_box a 0
     rwa [zero_add] at this
-  have hMd : ContDiffOn ℝ ∞ M openSquare := by
+  have hMd : ContDiffOn ℝ ∞ M Planar.openSquare := by
     refine ContDiffOn.prodMk ?_ Complex.imCLM.contDiff.contDiffOn
     exact (contDiffOn_sqShift a 0).comp Complex.reCLM.contDiff.contDiffOn
-      (fun z hz => (mem_openSquare.mp hz).1)
+      (fun z hz => (Planar.mem_openSquare.mp hz).1)
   have hNd : ContDiffOn ℝ ∞ N B := by
     refine ContDiffOn.add ?_ ?_
     · exact Complex.ofRealCLM.contDiff.comp_contDiffOn
         ((contDiffOn_sqShiftInv a 0).comp contDiff_fst.contDiffOn (fun p hp => hp.1))
     · exact (Complex.ofRealCLM.contDiff.comp contDiff_snd).contDiffOn.mul contDiffOn_const
-  have hMB : MapsTo M openSquare B := fun z hz => ⟨sqShift_mem _, (mem_openSquare.mp hz).2⟩
-  have hNB : MapsTo N B openSquare := fun p hp => by
-    rw [mem_openSquare, hNre, hNim]
+  have hMB : MapsTo M Planar.openSquare B := fun z hz => ⟨sqShift_mem _, (Planar.mem_openSquare.mp hz).2⟩
+  have hNB : MapsTo N B Planar.openSquare := fun p hp => by
+    rw [Planar.mem_openSquare, hNre, hNim]
     exact ⟨sqShiftInv_mem _, hp.2⟩
-  have hNM : ∀ z ∈ openSquare, N (M z) = z := by
+  have hNM : ∀ z ∈ Planar.openSquare, N (M z) = z := by
     intro z hz
     apply Complex.ext
-    · rw [hNre]; exact sqShiftInv_sqShift (mem_openSquare.mp hz).1
+    · rw [hNre]; exact sqShiftInv_sqShift (Planar.mem_openSquare.mp hz).1
     · rw [hNim]
   have hMN : ∀ p ∈ B, M (N p) = p := by
     intro p hp
@@ -325,7 +325,7 @@ theorem exists_isotopic_eqOn_nhds_axes_of_forall_ne (φ : TDiff) (h : torusMatri
       rw [hLder.deriv]
       exact Complex.I_ne_zero
     · intro h0
-      have hγt : γ t ∈ openSquare := by
+      have hγt : γ t ∈ Planar.openSquare := by
         rw [hγc t (Ioo_subset_Icc_self ht)]
         exact hNB (hcB t ht)
       have hMt : DifferentiableAt ℝ M (γ t) :=
@@ -357,7 +357,7 @@ theorem exists_isotopic_eqOn_nhds_axes_of_forall_ne (φ : TDiff) (h : torusMatri
     rcases ht with ht | ht
     · exact Or.inl (by change t < ε'; linarith)
     · exact Or.inr (by change 1 - ε' < t; linarith)
-  have hin : ∀ t ∈ Ioo (0 : ℝ) 1, γ t ∈ openSquare := by
+  have hin : ∀ t ∈ Ioo (0 : ℝ) 1, γ t ∈ Planar.openSquare := by
     intro t ht
     rw [hγc t (Ioo_subset_Icc_self ht)]
     exact hNB (hcB t ht)

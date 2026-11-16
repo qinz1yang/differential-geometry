@@ -65,7 +65,7 @@ theorem centered_affine_c1_of_splittingCompatible {j k : ℕ} {A B : Type*} [Met
       (minimizingInitialDirections g hmetric) (minimizingInitialDirections_nonempty g hmetric)
       (fun _x _y _w hw => hw.1) (mvfderiv I F) (mvfderiv I G) hDF hDG htestF htestG
   exact ⟨Λ, b, hΛ, hval, fun x hx =>
-    ((centered_affine_c1_of_mfderiv_bound g hmetric F G Λ p hL
+    ((Comparison.centered_affine_c1_of_mfderiv_bound g hmetric F G Λ p hL
       (c := 2 * Real.sqrt (j * (4 * (α + (3 * (3 * ε) + 2 * ((1 + 24 * j) * τ)) /
         (s - 2 * (3 * ε))) + (α + (3 * (3 * ε) + 2 * ((1 + 24 * j) * τ)) /
           (s - 2 * (3 * ε))) ^ 2)))

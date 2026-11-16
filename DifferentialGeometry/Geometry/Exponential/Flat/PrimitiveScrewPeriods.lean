@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Module Set DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus
+open Module Set
 
 namespace DifferentialGeometry.Geometry.FlatSurface
 

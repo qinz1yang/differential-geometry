@@ -35,7 +35,7 @@ theorem outerThin_ambient {P : OrientedThreeStage.{u}} {g : P.Metric}
             ((B.accuracy t)⁻¹ / 2) ⊆ Set.range (trunc i).inclusion) →
         ∀ x : (postStage F.observation t).Carrier,
           x ∉ ⋃ i : Fin B.count, B.map i t ht '' Set.range (trunc i).inclusion →
-          volumeCollapsedAtCurvatureScale
+          Geometry.Riemannian.volumeCollapsedAtCurvatureScale
             (scaleMetric t⁻¹ (inv_pos.mpr (B.start_pos.trans_le ht))
               (postMetric F.observation t)) w x := by
   intro w hw

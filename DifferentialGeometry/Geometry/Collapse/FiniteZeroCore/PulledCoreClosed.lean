@@ -215,7 +215,7 @@ theorem eventually_closed_core_of_pulled_core
       have hann1 : 1 / 20 ≤ dist n q := by linarith [hρ.1]
       have hann2 : dist n q ≤ 3 := by linarith [hρ.2]
       obtain ⟨hZB, hdir⟩ := hpairi q hqs hann1 hann2
-      have h := sub_mul_le_mvfderiv_of_lipschitz_sub_dist (I := I) (gSeq i) (hSeqNorm i) hpq
+      have h := Comparison.Soul.sub_mul_le_mvfderiv_of_lipschitz_sub_dist (I := I) (gSeq i) (hSeqNorm i) hpq
         hηd hlipη hZB hdir
       linarith
   obtain ⟨K, -, -, -, -, hK1⟩ := exists_isotopy_of_common_outward_field hu hWu huW

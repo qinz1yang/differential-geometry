@@ -373,7 +373,7 @@ def permDiffeo : ((ℝ × Circle) × ℝ) ≃ₘ⟮BandModel, ((𝓡 1).prod �
       (contMDiff_snd.comp contMDiff_fst)
 
 def seamModel (e : ℤ) (s : Bool) (q : S2 × ℝ) : DifferentialGeometry.Topology.Torus × ℝ :=
-  ((DifferentialGeometry.Topology.ThreeManifold.GraphManifold.unitOf (planeOf q.1), tubeFibre e s q.2), seamHeight (heightOf q.1))
+  ((ThreeManifold.unitOf (planeOf q.1), tubeFibre e s q.2), seamHeight (heightOf q.1))
 
 theorem isLocalDiffeomorphAt_seamModel {e : ℤ} (he : e = 1 ∨ e = -1) (s : Bool) {q : S2 × ℝ}
     (hq : |heightOf q.1| < 1) (hq0 : heightOf q.1 ≠ 0) :
@@ -412,7 +412,7 @@ theorem isLocalDiffeomorphAt_bandBase (l : Fin 3) {q : ℝ × ℝ} (hq : |q.1| <
 
 def bandModel (e₀ e₁ d : ℤ) (l : Fin 3) (q : S2 × ℝ) : ℂ × Circle :=
   (bandBase l (heightOf q.1, q.2),
-    DifferentialGeometry.Topology.ThreeManifold.GraphManifold.unitOf (planeOf q.1) ^ e₁ * bandPhase e₀ d (heightOf q.1) q.2)
+    ThreeManifold.unitOf (planeOf q.1) ^ e₁ * bandPhase e₀ d (heightOf q.1) q.2)
 
 theorem bandModel_eq (e₀ e₁ d : ℤ) (he₁ : e₁ = 1 ∨ e₁ = -1) (l : Fin 3) :
     bandModel e₀ e₁ d l =

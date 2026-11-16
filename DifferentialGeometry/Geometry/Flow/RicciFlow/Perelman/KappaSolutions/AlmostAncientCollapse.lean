@@ -148,7 +148,7 @@ theorem exists_normalized_klim_three_collapse_radius
           (riemannianBallOf (I := I) ((F i).S.base.metric 0) (F i).basepoint (a i)) := by
     intro i
     simpa only [hdim] using (hvolume i).le
-  obtain ⟨_hballs, havr, hnoncompact⟩ := pointed_ball_volume_lower_of_expanding_radii
+  obtain ⟨_hballs, havr, hnoncompact⟩ := Geometry.Comparison.Volume.pointed_ball_volume_lower_of_expanding_radii
     C0 hc0 (hcomplete 0 (by change (0 : ℝ) ∈ ancientTimeInterval.carrier; simp))
       hsourceComplete (fun i => (hK i).connected) hRic hphi a hexpand
       (ENNReal.ofReal epsilon) hsourceVolume

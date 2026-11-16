@@ -321,7 +321,7 @@ theorem exists_cappedSeam (D : E.SideData h K a δ₂) (hC : E.CappedConditions 
         Φ.toPartialEquiv.target = cappedSeamFun D c '' signedCollarSource ∧
           Φ.toFun = cappedSeamFun D c :=
   (isLocalDiffeomorphOn_cappedSeamFun D hC c).exists_partialDiffeomorph_of_injOn
-    DifferentialGeometry.Topology.ThreeManifold.GraphManifold.isOpen_signedCollarSource ⟨((1 : Torus), 0), by constructor <;> norm_num⟩
+    ThreeManifold.isOpen_signedCollarSource ⟨((1 : Torus), 0), by constructor <;> norm_num⟩
     (injOn_cappedSeamFun D hC c)
 
 def cappedSeam (D : E.SideData h K a δ₂) (hC : E.CappedConditions h a δ₂) (c : E.CappedSeam j) :
@@ -704,7 +704,7 @@ variable {P : ClosedOrientedManifold.{u} 3}
 theorem pieceComp_cappedSystem_inr (D : E.SideData h X.capping a δ₂)
     (hC : E.CappedConditions h a δ₂) (t : Bool) :
     (cappedSystem D hC).pieceComp (.inr t) = X.cutCapVertex a t := by
-  obtain ⟨q, hq⟩ := D.cap_mem t (sphereToClosedCell SplitTube.poleS2)
+  obtain ⟨q, hq⟩ := D.cap_mem t (sphereToClosedCell SphericalCapping.poleS2)
   rw [← (cappedSystem D hC).mk_map (.inr t) q]
   change ConnectedComponents.mk (D.solid t q) = _
   rw [hq]

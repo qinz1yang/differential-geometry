@@ -128,7 +128,7 @@ theorem exists_late_cut_family {P : OrientedThreeStage.{u}} {g : P.Metric}
       ∃ thin : ∀ j (C : ConnectedComponents (slices j).stage.Carrier),
           Fin (dec j C).components.count → Prop,
         (∀ j, ⌈B.start⌉₊ ≤ j → ∀ C i, thin j C i → ∀ p, curvatureRadius (met j C i) p ≠ ⊤) ∧
-        ∀ w : ℝ, 0 < w → w < euclideanThreeUnitBallVolume →
+        ∀ w : ℝ, 0 < w → w < Geometry.Riemannian.euclideanThreeUnitBallVolume →
           ∃ N : ℕ, ∀ j, N ≤ j → ∀ C (i : Fin (dec j C).components.count),
             (thin j C i ∧ hasThinVolumeGeometry ((dec j C).component i) (met j C i) K w) ∨
             (¬ thin j C i ∧

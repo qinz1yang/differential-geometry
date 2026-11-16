@@ -236,7 +236,7 @@ private theorem exists_trunc_tower
         (T% fun y : M ↦ gradientFun (I := I) (G.metric t) (w k t) y) x)
     (top : Nat) (c : Real) (hc : 0 ≤ c)
     (hlevelC : ∀ k : Nat, k ≤ top → levelC k ≤ c) :
-    ∃ B : BernsteinTower (I := I) G,
+    ∃ B : BernsteinTower.Tower.Tower (I := I) G,
       B.c = c ∧ B.K = K ∧ B.α = aScale ∧ B.T = T ∧
         ∀ k : Nat, k ≤ top → ∀ s : Real, ∀ y : M, B.w k s y = w k s y := by
   classical
@@ -308,7 +308,7 @@ private theorem exists_trunc_tower
             Real.sqrt (w k s y)) := mul_le_mul_of_nonneg_right hc01 hprod
       _ = c₁ * Real.sqrt (w j s y) * Real.sqrt (w (k - j) s y) *
             Real.sqrt (w k s y) := by ring
-  let B : BernsteinTower (I := I) G :=
+  let B : BernsteinTower.Tower.Tower (I := I) G :=
     { D := D
       w := w'
       wLap := wLap'
@@ -471,7 +471,7 @@ private theorem complete_of_cutoff
           (gradientFun (I := I) (G.metric s) (w k s) y) ≤
         4 * w k s y * w (k + 1) s y)
     {t : Real} (htmem : t ∈ Set.Icc 0 T) (htpos : 0 < t) (x : M) :
-    w m t x ≤ (towerConst c aScale m) ^ 2 * K ^ 2 / t ^ m := by
+    w m t x ≤ (BernsteinTower.towerConst c aScale m) ^ 2 * K ^ 2 / t ^ m := by
   obtain ⟨B, hBc, hBK, hBα, hBT, hwB⟩ :=
     exists_trunc_tower (I := I) G levelC K aScale T hT hK haScale hslab
       hregular hw_nonneg hw0_bound hTK hheat hLap hw_cont hw_space hw_grad
@@ -493,10 +493,10 @@ private theorem complete_of_cutoff
     simpa only [hwk, hwk1] using hKato k hk s hsT hspos y
   have htmemB : t ∈ Set.Icc 0 B.T := by
     simpa only [hBT] using htmem
-  have hkey := BernsteinTower.estimate_cutoff_at B cutB m hgradB
+  have hkey := BernsteinTower.Tower.estimate_cutoff_at B cutB m hgradB
     t htmemB htpos x
   have hdiv : B.w m t x ≤
-      (towerConst B.c B.α m) ^ 2 * B.K ^ 2 / t ^ m := by
+      (BernsteinTower.towerConst B.c B.α m) ^ 2 * B.K ^ 2 / t ^ m := by
     rw [le_div_iff₀ (pow_pos htpos m)]
     simpa only [mul_comm] using hkey
   rw [hwB m (by omega) t x] at hdiv
@@ -542,7 +542,7 @@ private theorem complete_of_barrier
           (gradientFun (I := I) (G.metric s) (w k s) y) ≤
         4 * w k s y * w (k + 1) s y)
     {t : Real} (htmem : t ∈ Set.Icc 0 T) (htpos : 0 < t) (x : M) :
-    w m t x ≤ (towerConst c aScale m) ^ 2 * K ^ 2 / t ^ m := by
+    w m t x ≤ (BernsteinTower.towerConst c aScale m) ^ 2 * K ^ 2 / t ^ m := by
   obtain ⟨B, hBc, hBK, hBα, hBT, hwB⟩ :=
     exists_trunc_tower (I := I) G levelC K aScale T hT hK haScale hslab
       hregular hw_nonneg hw0_bound hTK hheat hLap hw_cont hw_space hw_grad
@@ -566,10 +566,10 @@ private theorem complete_of_barrier
     simpa only [hwk, hwk1] using hKato k hk s hsT hspos y
   have htmemB : t ∈ Set.Icc 0 B.T := by
     simpa only [hBT] using htmem
-  have hkey := BernsteinTower.estimate_barrier_at B cutB m hgradB
+  have hkey := BernsteinTower.Tower.estimate_barrier_at B cutB m hgradB
     t htmemB htpos x
   have hdiv : B.w m t x ≤
-      (towerConst B.c B.α m) ^ 2 * B.K ^ 2 / t ^ m := by
+      (BernsteinTower.towerConst B.c B.α m) ^ 2 * B.K ^ 2 / t ^ m := by
     rw [le_div_iff₀ (pow_pos htpos m)]
     simpa only [mul_comm] using hkey
   rw [hwB m (by omega) t x] at hdiv
@@ -585,7 +585,7 @@ noncomputable def shiOpenConst
   Real.sqrt
     (∑ k ∈ Finset.range (N + 2),
       (d : Real) ^ ((2 + k) + 2) *
-        ((towerConst c (K * (psi - alpha)) k) ^ 2 * K ^ 2 /
+        ((BernsteinTower.towerConst c (K * (psi - alpha)) k) ^ 2 * K ^ 2 /
           ((beta - alpha) / 2) ^ k))
 
 theorem shiOpenConst_nonneg
@@ -598,7 +598,7 @@ noncomputable def rmOpenBound
   let K := max 1 C
   let c := max 0
     (∑ j ∈ Finset.range (N + 2), rmTowerCost d j)
-  (towerConst c (K * (psi - alpha)) k) ^ 2 * K ^ 2 /
+  (BernsteinTower.towerConst c (K * (psi - alpha)) k) ^ 2 * K ^ 2 /
     ((beta - alpha) / 2) ^ k
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -944,13 +944,13 @@ theorem movingRm_of_bound
     hcut
     k c hc (fun j hj ↦ hLevel j (hj.trans (Nat.succ_le_succ hk)))
     hKato htShiftMem htShiftPos x
-  have hNum : 0 ≤ (towerConst c aScale k) ^ 2 * K ^ 2 := by positivity
+  have hNum : 0 ≤ (BernsteinTower.towerConst c aScale k) ^ 2 * K ^ 2 := by positivity
   have hPow : delta ^ k ≤ (t - t0) ^ k := by
     gcongr
     rw [hdeltaEq]
     exact sub_le_sub_right ht.1 t0
   have hUniform : nablaKRm04NormSqIntrinsic (I := I) S0 k (t - t0) x ≤
-      (towerConst c aScale k) ^ 2 * K ^ 2 / delta ^ k :=
+      (BernsteinTower.towerConst c aScale k) ^ 2 * K ^ 2 / delta ^ k :=
     hEstimate.trans (div_le_div_of_nonneg_left hNum (pow_pos hDelta k) hPow)
   have hField :
       nablaKRm04Field (I := I) S0 (t - t0) k =
@@ -961,7 +961,7 @@ theorem movingRm_of_bound
     simp [S0, SShift, Sco, SolutionOn.timeRestrict, SolutionOn.timeShift,
       SolutionFamily.timeShift, SolutionFamily.rm04, hTime]
   have hUniformS : nablaKRm04NormSqIntrinsic (I := I) F.S k t x ≤
-      (towerConst c aScale k) ^ 2 * K ^ 2 / delta ^ k := by
+      (BernsteinTower.towerConst c aScale k) ^ 2 * K ^ 2 / delta ^ k := by
     unfold nablaKRm04NormSqIntrinsic at hUniform ⊢
     rw [hField] at hUniform
     simpa [S0, SShift, Sco, SolutionOn.timeRestrict, SolutionOn.timeShift,

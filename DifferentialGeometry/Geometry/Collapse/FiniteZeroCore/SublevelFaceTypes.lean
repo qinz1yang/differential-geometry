@@ -48,9 +48,9 @@ def frontierHomeomorphDiscLevel
   have hcl : IsClosed (Ψ '' A) := by
     rw [hΨA]
     exact isClosed_le hu continuous_const
-  have hfr := partialDiffeomorph_image_frontier_of_subset_source Ψ hA hAs hcl
+  have hfr := Operator.partialDiffeomorph_image_frontier_of_subset_source Ψ hA hAs hcl
   have hfd : frontier {y : Nc | ‖(D.symm y).2‖ ≤ T₀} = {y : Nc | ‖(D.symm y).2‖ = T₀} :=
-    frontier_discCore_eq D.toHomeomorph hu hT₀
+    Operator.frontier_discCore_eq D.toHomeomorph hu hT₀
   rw [hΨA, hfd] at hfr
   exact Ψ.toOpenPartialHomeomorph.homeomorphOfImageSubsetSource
     (hA.frontier_subset.trans hAs) hfr
@@ -111,13 +111,13 @@ protected theorem PointSoulCoreSublevel.frontier_sphere (hA : IsClosed A)
   exact ⟨e1.trans (e2.trans (e3.trans closedCellLevelHomeomorph))⟩
 
 def solidTorusLevelHomeomorph :
-    {y : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusSet.{0} | DifferentialGeometry.Topology.ThreeManifold.GraphManifold.cliffordHeight y.val = 0} ≃ₜ
+    {y : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusSet.{0} | ThreeManifold.cliffordHeight y.val = 0} ≃ₜ
       (AddCircle (1 : ℝ) × AddCircle (1 : ℝ)) := by
   have hemb : Topology.IsEmbedding DifferentialGeometry.Topology.ThreeManifold.GraphManifold.cliffordTorusPoint.{0} :=
     (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.continuous_cliffordTorusPoint.isClosedEmbedding
       DifferentialGeometry.Topology.ThreeManifold.GraphManifold.cliffordTorusPoint_injective).isEmbedding
   have hr : range DifferentialGeometry.Topology.ThreeManifold.GraphManifold.cliffordTorusPoint.{0} =
-      {y : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusSet.{0} | DifferentialGeometry.Topology.ThreeManifold.GraphManifold.cliffordHeight y.val = 0} := by
+      {y : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusSet.{0} | ThreeManifold.cliffordHeight y.val = 0} := by
     ext y
     constructor
     · rintro ⟨t, rfl⟩
@@ -138,7 +138,7 @@ theorem CircleSoulCoreSublevel.frontier_torus (hA : IsClosed A)
   let := discCoreChartedSpace D hd T₀ hT₀
   have e3 := homeomorphSetOfIff Φ.toHomeomorph
     (P := fun y : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCarrier.{0}.Carrier =>
-      DifferentialGeometry.Topology.ThreeManifold.GraphManifold.cliffordHeight (y : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusSet.{0}).val = 0)
+      ThreeManifold.cliffordHeight (y : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusSet.{0}).val = 0)
     (Q := fun z : {y : Nc // ‖(D.symm y).2‖ ≤ T₀} => ‖(D.symm z.val).2‖ = T₀) (fun y => hΦ y)
   exact ⟨e1.trans (e2.trans (e3.symm.trans solidTorusLevelHomeomorph))⟩
 

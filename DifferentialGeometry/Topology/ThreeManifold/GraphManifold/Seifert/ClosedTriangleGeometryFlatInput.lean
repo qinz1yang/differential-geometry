@@ -14,9 +14,9 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
-variable {σ : EuclidShape} (D : σ.toCompactShape.FoldData)
+variable {σ : Geometry.Euclidean.EuclidShape} (D : σ.toCompactShape.FoldData)
 
-theorem toCompactShape_toEuclidShape (σ : EuclidShape) :
+theorem toCompactShape_toEuclidShape (σ : Geometry.Euclidean.EuclidShape) :
     σ.toCompactShape.toEuclidShape rfl = σ := rfl
 
 theorem triangle_diff_subset_U' : σ.triangle \ {0} ⊆ D.U := by

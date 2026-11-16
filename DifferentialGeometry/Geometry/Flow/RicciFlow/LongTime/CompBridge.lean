@@ -35,11 +35,11 @@ theorem ckErr_comp_bridge (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
       (∀ x : U, ∀ q : ℕ, q ≤ p → metricDerivNorm (I := 𝓡 3) q A gHat gHat x ≤ δ) →
       ∀ x : U, ∀ q : ℕ, q ≤ p → metricDerivNorm (I := 𝓡 3) q A gBase gBase x ≤ ε)
     (hE : ∀ q : ℕ, q ≤ p → ∀ x ∈ (U : Set H.Carrier),
-      metricPullbackError H H.metric 1 (Φ : H.Carrier → H.Carrier) q x ≤ δ)
+      Geometry.Hyperbolic.ckErr H H.metric 1 (Φ : H.Carrier → H.Carrier) q x ≤ δ)
     (hF : ∀ q : ℕ, q ≤ p → ∀ y ∈ (Φ : H.Carrier → H.Carrier) '' (U : Set H.Carrier),
-      metricPullbackError H g' c f q y ≤ δ) :
+      Geometry.Hyperbolic.ckErr H g' c f q y ≤ δ) :
     ∀ q : ℕ, q ≤ p → ∀ x ∈ (U : Set H.Carrier),
-      metricPullbackError H g' c (f ∘ (Φ : H.Carrier → H.Carrier)) q x ≤ ε := by
+      Geometry.Hyperbolic.ckErr H g' c (f ∘ (Φ : H.Carrier → H.Carrier)) q x ≤ ε := by
   intro q hq x hx
   have he := contMDiffOn_partial H Φ U hU
   have hFe := contMDiffOn_comp_partial H Φ U hU f hf

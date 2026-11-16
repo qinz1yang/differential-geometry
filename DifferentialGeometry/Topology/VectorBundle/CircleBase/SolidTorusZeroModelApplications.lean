@@ -35,7 +35,7 @@ theorem exists_solidTorusCarrier_diffeomorph_discCore_of_orientable
         (morseModelWithCornersHalfSpace 2) DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCarrier.{u}.Carrier
         {x : N // ‖(e.symm x).2‖ ≤ T} ∞,
       ∀ x : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCarrier.{u}.Carrier,
-        DifferentialGeometry.Topology.ThreeManifold.GraphManifold.cliffordHeight (x : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusSet.{u}).val = 0 ↔
+        ThreeManifold.cliffordHeight (x : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusSet.{u}).val = 0 ↔
           ‖(e.symm (Φ x).val).2‖ = T := by
   have hd := finrank_real_prod_eq_three hF
   let csNorm_LFR54P1 := normClosedDiscBundleChartedSpace (IB := 𝓘(ℝ, ℝ)) (V := V) hd 1 one_pos

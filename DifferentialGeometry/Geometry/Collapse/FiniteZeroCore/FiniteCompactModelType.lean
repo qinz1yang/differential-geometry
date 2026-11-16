@@ -70,7 +70,7 @@ theorem exists_scale_eventually_compact_model_type_finite
   refine ⟨5 * (D + 2), by positivity, fun R hR => ?_⟩
   filter_upwards [hexh univ isCompact_univ, hdist (D + 1) 1 one_pos] with i hsrc hdi ρ hρ
   have hsrc' : (j i).source = univ := eq_univ_of_univ_subset hsrc
-  obtain ⟨d, hd⟩ := DifferentialGeometry.exists_diffeomorph_of_compactSpace (j i) hsrc'
+  obtain ⟨d, hd⟩ := Topology.Manifold.exists_diffeomorph_of_compactSpace (j i) hsrc'
   refine ⟨d.symm.toPartialDiffeomorph, ?_, rfl⟩
   symm
   apply eq_univ_of_forall

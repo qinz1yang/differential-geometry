@@ -118,7 +118,7 @@ theorem exists_lateCutFamily_of_supplies {P : OrientedThreeStage.{u}} {g : P.Met
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
           (∀ k : ℕ, k ≤ n + 1 → ∀ p ∈ riemannianClosedBallOf H.metric o ξ⁻¹,
-            LongTime.metricPullbackError H H'.metric 1 f k p < ξ / 3) →
+            Geometry.Hyperbolic.ckErr H H'.metric 1 f k p < ξ / 3) →
           ∃ e : H.Carrier ≃ H'.Carrier, ContMDiff (𝓡 3) (𝓡 3) ∞ e ∧
             ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm ∧
             (∀ p, localPullInner H'.metric e p = H.metric.inner p) ∧

@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 attribute [local instance] BoundaryStandingSequence.conn
 
 abbrev BoundaryEarlyChoicesX (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
-    (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w)
+    (hA : ∀ w, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume → 0 < A w)
     (χ : BoundaryChainThresholds) : Type :=
   BoundaryEarlyOverX (bdryThresholds K hK A hA) χ
 
@@ -36,7 +36,7 @@ variable {Θ : BoundaryParameterThresholds} {χ : BoundaryChainThresholds}
 end Values
 
 theorem exists_boundarySequenceAssignmentX_req {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
-    {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w}
+    {hA : ∀ w, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume → 0 < A w}
     {χ : BoundaryChainThresholds} (E : BoundaryEarlyChoicesX K hK A hA χ)
     (S : BoundaryStandingSequence K A (bdryThresholds K hK A hA).δStar)
     (Rq : BoundaryLateRequests) :
@@ -61,7 +61,7 @@ theorem exists_boundarySequenceAssignmentX_req {K : ℕ} {hK : 10 ≤ K} {A : �
   linarith
 
 theorem exists_boundarySequenceAssignmentX {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
-    {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w}
+    {hA : ∀ w, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume → 0 < A w}
     {χ : BoundaryChainThresholds} (E : BoundaryEarlyChoicesX K hK A hA χ)
     (S : BoundaryStandingSequence K A (bdryThresholds K hK A hA).δStar) :
     ∃ V : ℝ, ∃ R : BoundaryRegisterOverX E V, ∃ n₀ : ℕ, ∀ n, n₀ ≤ n →
@@ -78,7 +78,7 @@ variable {Θ : BoundaryParameterThresholds} {χ : BoundaryChainThresholds}
 end BoundaryRegisterOverX
 
 theorem nonempty_boundaryEarlyChoicesX (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
-    (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w)
+    (hA : ∀ w, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume → 0 < A w)
     (χ : BoundaryChainThresholds) :
     Nonempty (BoundaryEarlyChoicesX K hK A hA χ) := by
   let t : LocalChartFamilyTolerances :=

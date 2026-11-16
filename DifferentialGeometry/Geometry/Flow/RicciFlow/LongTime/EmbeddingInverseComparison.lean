@@ -36,16 +36,16 @@ theorem s7_of_hlift (H : FiniteVolumeHyperbolicModel.{u}) (R ε : ℝ) (j₀ : �
       ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U → IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
       ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U' → IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U' => φ x) →
       (∀ j : ℕ, j ≤ m → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R + 2),
-        LongTime.metricPullbackError H gN 1 f j p < δ) →
+        Geometry.Hyperbolic.ckErr H gN 1 f j p < δ) →
       (∀ j : ℕ, j ≤ m → ∀ p ∈ riemannianBallOf H'.metric H'.basepoint (8 * R + 8),
-        LongTime.metricPullbackError H' gN 1 φ j p < δ) →
+        Geometry.Hyperbolic.ckErr H' gN 1 φ j p < δ) →
       (∀ p ∈ riemannianBallOf H.metric H.basepoint R,
         ∃ q ∈ riemannianBallOf H'.metric H'.basepoint (8 * R + 8), φ q = f p) →
       (∀ p ∈ riemannianBallOf H.metric H.basepoint R, f p ∈ φ '' (U' : Set H'.Carrier)) ∧
       ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fun p => Function.invFunOn φ U' (f p))
         (riemannianBallOf H.metric H.basepoint R) ∧
       ∀ j : ℕ, j ≤ j₀ → ∀ p ∈ riemannianBallOf H.metric H.basepoint R,
-        LongTime.metricPullbackError H H'.metric 1 (fun p => Function.invFunOn φ U' (f p)) j p < ε := by
+        Geometry.Hyperbolic.ckErr H H'.metric 1 (fun p => Function.invFunOn φ U' (f p)) j p < ε := by
   have hn : (∞ : WithTop ℕ∞) ≠ 0 := by decide
   let V : TopologicalSpace.Opens H.Carrier :=
     ⟨riemannianBallOf H.metric H.basepoint R, isOpen_riemannianBallOf _ _ _⟩
@@ -65,7 +65,7 @@ theorem s7_of_hlift (H : FiniteVolumeHyperbolicModel.{u}) (R ε : ℝ) (j₀ : �
   have hfV : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f V := hfU.mono hVsub
   obtain ⟨hAsm, -⟩ := Topology.invFunOn_lift H H' U' f φ V hfV hφemb hrange
   have hgV : IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : V => f x) :=
-    isSmoothEmbedding_restrict_open f U V hVsub hfemb
+    Pullback.isSmoothEmbedding_restrict_open f U V hVsub hfemb
   have hrg : Set.range (fun x : V => f x) ⊆ Set.range (fun x : U' => φ x) := by
     rintro _ ⟨x, rfl⟩
     obtain ⟨q, hq, hqf⟩ := hrange x x.2
@@ -106,9 +106,9 @@ theorem s7_of_hlift (H : FiniteVolumeHyperbolicModel.{u}) (R ε : ℝ) (j₀ : �
     rintro _ ⟨x, rfl⟩
     exact ha_mem x
   have hfinjV : ∀ y ∈ V, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y) := fun y hy =>
-    injective_mfderiv_of_isSmoothEmbedding f U hfU hfemb y (hVsub hy)
+    Pullback.injective_mfderiv_of_isSmoothEmbedding f U hfU hfemb y (hVsub hy)
   have hφinj : ∀ y ∈ U', Function.Injective (mfderiv (𝓡 3) (𝓡 3) φ y) :=
-    injective_mfderiv_of_isSmoothEmbedding φ U' hφU' hφemb
+    Pullback.injective_mfderiv_of_isSmoothEmbedding φ U' hφU' hφemb
   have hφW : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ W := hφU'.mono hWU'
   have hφinjW : ∀ y ∈ W, Function.Injective (mfderiv (𝓡 3) (𝓡 3) φ y) := fun y hy =>
     hφinj y (hWU' hy)
@@ -131,7 +131,7 @@ theorem s7_of_hlift (H : FiniteVolumeHyperbolicModel.{u}) (R ε : ℝ) (j₀ : �
   let gφW : SmoothRiemannianMetric (𝓡 3) W :=
     gN.pullbackOfImmersion (I := 𝓡 3) (fun y : W => φ y) hFW hinjφW'
   have hg1 : g1 = Diffeomorph.pullbackMetricCross (I := 𝓡 3) (J := 𝓡 3) gφW e :=
-    pullbackOfImmersion_eq_cross gN e (fun z : V => f z) (fun y : W => φ y) hFV hinjfV hFW
+    Pullback.pullbackOfImmersion_eq_cross gN e (fun z : V => f z) (fun y : W => φ y) hFV hinjfV hFW
       hinjφW' (fun x => by
         change φ (a x) = f x
         exact hφa x)
@@ -174,10 +174,10 @@ theorem s7_of_hlift (H : FiniteVolumeHyperbolicModel.{u}) (R ε : ℝ) (j₀ : �
     have hvalinj : ∀ y : W, Function.Injective
         (mfderiv (𝓡 3) (𝓡 3) (Subtype.val : W → H'.Carrier) y) := fun y v w hvw => by
       rwa [mfderiv_subtype_val_apply, mfderiv_subtype_val_apply] at hvw
-    rw [pullbackOfImmersion_eq_cross H'.metric e _ (Subtype.val : W → H'.Carrier) hG hGinj
+    rw [Pullback.pullbackOfImmersion_eq_cross H'.metric e _ (Subtype.val : W → H'.Carrier) hG hGinj
       contMDiff_subtype_val hvalinj (fun x => (hAa x).symm)]
     change _ = Diffeomorph.pullbackMetricCross (I := 𝓡 3) (J := 𝓡 3) (H'.metric.restrictOpen W) e
-    rw [restrictOpen_eq_pullback_val H'.metric W]
+    rw [Pullback.restrictOpen_eq_pullback_val H'.metric W]
   have hfinal := h3 h g1 k hi hii ⟨p, hp⟩ j hj
   exact (congrArg (fun g => metricDerivNorm j g (H.metric.restrictOpen V)
     (H.metric.restrictOpen V) (⟨p, hp⟩ : V)) (hk _ _)).trans_lt hfinal

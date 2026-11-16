@@ -308,8 +308,8 @@ theorem familyMaximum_scale (g : SmoothRiemannianMetric ThreeModel M)
     (Γ : RegularFamily (I := ThreeModel) (Q := M) (Sphere 2)) {c : ℝ} (hc : 0 < c) :
     familyMaximum (scaleMetric c hc g) Γ = c * familyMaximum g Γ := by
   have hpoint (k : Sphere 2) :
-      regularLeastArea (scaleMetric c hc g) (Γ k) = c * regularLeastArea g (Γ k) :=
-    leastArea_scale g hc (Γ k).1.toContinuousLoop (Γ k).2 ((Γ k).1.isLipschitz g)
+      Geometry.Measure.Area.FreeLoop.regularLeastArea (scaleMetric c hc g) (Γ k) = c * Geometry.Measure.Area.FreeLoop.regularLeastArea g (Γ k) :=
+    Geometry.Measure.Area.FreeLoop.leastArea_scale g hc (Γ k).1.toContinuousLoop (Γ k).2 ((Γ k).1.isLipschitz g)
   apply le_antisymm
   · exact familyMaximum_le_mul g (scaleMetric c hc g) hc.le Γ (fun k => (hpoint k).le)
   · obtain ⟨k, hk⟩ := familyMaximum_attained g Γ

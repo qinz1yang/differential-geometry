@@ -198,7 +198,7 @@ theorem exists_disk_sublevel_of_smoothing (o : ManifoldOrientation (𝓡 2) Z 2)
     obtain ⟨u, -, hiso, hz⟩ := exists_farPoint_unit_speed_segment k hr2 hnorm
       (by linarith only [hδ']) hq0 hqnn hdist hdense
     exact Bundle.ContMDiffRiemannianMetric.false_of_nonneg_sectionalCurvature_torus_of_almost_isometry_on_ball hdim k
-      (two_le_coe_add_one_of_three_le hr) hnorm Φ'.symm hK hq0 hqnn hdist (by linarith only [hδ'])
+      (Analysis.two_le_coe_add_one_of_three_le hr) hnorm Φ'.symm hK hq0 hqnn hdist (by linarith only [hδ'])
       (γ := fun t => k.expMap (⟨z₀, t • u⟩ : TangentBundle (𝓡 2) Z)) hz
       (fun t ht t' ht' => hiso t ⟨ht.1, by linarith only [ht.2]⟩ t' ⟨ht'.1, by linarith only [ht'.2]⟩)
   · obtain ⟨φ⟩ := hP
@@ -305,7 +305,7 @@ theorem finiteSurface_edge_model_core (o : ManifoldOrientation (𝓡 2) Z 2) {r 
     exact one_half_lt_mvfderiv_of_gradient k hε' (hgrad x (hA x (by linarith) (by linarith)) v hv
       (V x)) (hVR x) (hOout x hxO v hv)
   have hcpt7 : IsCompact {x : Z | (fun x => dist x z₀) x ≤ 7} := isCompact_closedBall z₀ 7
-  refine ⟨edgeModelCore F, ?_, edgeModelCore_eqOn_zero hFc hμ' hFr2,
+  refine ⟨Analysis.edgeModelCore F, ?_, edgeModelCore_eqOn_zero hFc hμ' hFr2,
     fun x hx => edgeModelCore_mem_Icc hμ' hFr2 hx, fun x h1 h2 => ⟨abs_edgeModelCore_sub_lt hμ' hFr2 h1,
       fun v hv w => by
         rw [mvfderiv_edgeModelCore_eq hFc hμ' hFr2 h1]

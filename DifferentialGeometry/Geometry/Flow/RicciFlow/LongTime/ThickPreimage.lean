@@ -18,7 +18,7 @@ universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem window_of_ckErr0 (H H' : FiniteVolumeHyperbolicModel.{u}) (f : H.Carrier → H'.Carrier)
-    (p : H.Carrier) (h0 : LongTime.metricPullbackError H H'.metric 1 f 0 p < 1 / 8) (w : TangentSpace (𝓡 3) p) :
+    (p : H.Carrier) (h0 : Geometry.Hyperbolic.ckErr H H'.metric 1 f 0 p < 1 / 8) (w : TangentSpace (𝓡 3) p) :
     (1 / 4 : ℝ) * H.metric.inner p w w ≤
         H'.metric.inner (f p) (mfderiv (𝓡 3) (𝓡 3) f p w) (mfderiv (𝓡 3) (𝓡 3) f p w) ∧
       H'.metric.inner (f p) (mfderiv (𝓡 3) (𝓡 3) f p w) (mfderiv (𝓡 3) (𝓡 3) f p w) ≤
@@ -35,7 +35,7 @@ theorem basepoint_preimage (H H' : FiniteVolumeHyperbolicModel.{u})
       riemannianBallOf H.metric H.basepoint R ⊆ U →
       ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
       IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
-      (∀ p ∈ riemannianBallOf H.metric H.basepoint R, LongTime.metricPullbackError H H'.metric 1 f 0 p < 1 / 8) →
+      (∀ p ∈ riemannianBallOf H.metric H.basepoint R, Geometry.Hyperbolic.ckErr H H'.metric 1 f 0 p < 1 / 8) →
       ∃ p₀ ∈ riemannianBallOf H.metric H.basepoint (16 * (D + 1)), f p₀ = H'.basepoint := by
   classical
   set V₀ := ballVolume H.metric H.basepoint (1 / 2) with hV₀

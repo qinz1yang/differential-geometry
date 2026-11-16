@@ -288,13 +288,13 @@ theorem ramp_family_deformation_of_extinction_frontiers (B : RicciBackground (I 
           (∀ t : Icc a b, HasContinuousSmoothLoopJets e (deformed t) ∧
             FreeHomotopyClass.mk (contractibleRegularLoopInclusion.comp (deformed t)) =
               FreeHomotopyClass.mk (contractibleRegularLoopInclusion.comp Γ)) ∧
-          (∀ p, |regularLeastArea (B.family.metric a) ((deformed ⟨a, le_rfl, B.lt.le⟩) p) -
-            regularLeastArea (B.family.metric a) (Γ p)| < epsilon) ∧
+          (∀ p, |Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) ((deformed ⟨a, le_rfl, B.lt.le⟩) p) -
+            Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p)| < epsilon) ∧
           ∀ p,
             loopLength (B.family.metric b)
               (((deformed ⟨b, B.lt.le, le_rfl⟩) p).1.toContinuousLoop) < ell ∨
-            regularLeastArea (B.family.metric b) ((deformed ⟨b, B.lt.le, le_rfl⟩) p) ≤
-              affineComparison B.family a b (regularLeastArea (B.family.metric a) (Γ p)) + epsilon :=
+            Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric b) ((deformed ⟨b, B.lt.le, le_rfl⟩) p) ≤
+              affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p)) + epsilon :=
   rfs_family_deformation_of_projected_frontier B e Γ epsilon ell hepsilon L₀ Theta₀ Ainit hL₀
     hTheta₀ hAinit hcontinuous hexists hfamily
     (preparedFamilyInitialBoundsFront_of_length_curvatureFront B e L₀ Theta₀ hbounds)
@@ -337,8 +337,8 @@ structure PreparedFamilyShortEdgeFrontier (g : SmoothRiemannianMetric I Q) {d : 
     (flatPolygonLoop g profile bound ((Γ p).1) (polygon_contMDiff p)).toContinuousLoop
     (Γ p).1.toContinuousLoop
   polygon_area_error : ∀ p : Sphere 2,
-    |regularLeastArea g (flatPolygonPreparationFamily g profile bound Γ polygon_contMDiff
-        polygon_homotopic p) - regularLeastArea g (Γ p)| < eta
+    |Geometry.Measure.Area.FreeLoop.regularLeastArea g (flatPolygonPreparationFamily g profile bound Γ polygon_contMDiff
+        polygon_homotopic p) - Geometry.Measure.Area.FreeLoop.regularLeastArea g (Γ p)| < eta
   polygon_ramp_length : ∀ (p : Sphere 2) (lambda : ℝ), 0 < lambda → lambda ≤ 1 →
     (initialRamp (flatPolygon g profile bound ((Γ p).1))).length (fun _ => g) lambda 0 ≤
       loopLength g (Γ p).1.toContinuousLoop + 1
@@ -378,7 +378,7 @@ theorem rfs_prepared_family_of_shortEdgeFrontier (g : SmoothRiemannianMetric I Q
         (∀ p z, (prepared p).1 z = flatPolygon g P N (Γ p).1 z) ∧
         HasContinuousSmoothLoopJets e prepared ∧
         ContinuousMap.Homotopic prepared Γ ∧
-        (∀ p, |regularLeastArea g (prepared p) - regularLeastArea g (Γ p)| < eta) ∧
+        (∀ p, |Geometry.Measure.Area.FreeLoop.regularLeastArea g (prepared p) - Geometry.Measure.Area.FreeLoop.regularLeastArea g (Γ p)| < eta) ∧
         let L₀ := 1 + sSup (Set.range (fun p => loopLength g (Γ p).1.toContinuousLoop))
         let Theta₀ := (N : ℝ) * Real.pi
         let Ainit := familyMaximum g Γ + eta
@@ -388,7 +388,7 @@ theorem rfs_prepared_family_of_shortEdgeFrontier (g : SmoothRiemannianMetric I Q
             (initialRamp (prepared p).1).IsRampOn (fun _ => g) lambda univ ∧
             (initialRamp (prepared p).1).length (fun _ => g) lambda 0 ≤ L₀ ∧
             (initialRamp (prepared p).1).totalCurvature (fun _ => g) lambda 0 ≤ Theta₀ ∧
-            regularLeastArea g (prepared p) ≤ Ainit :=
+            Geometry.Measure.Area.FreeLoop.regularLeastArea g (prepared p) ≤ Ainit :=
   rfs_prepared_family_of_preparedFamilyFrontier g e Γ eta heta
     (preparedFamilyFrontierOfShortEdgeFrontier g e Γ eta f)
 

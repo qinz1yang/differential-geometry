@@ -41,11 +41,11 @@ theorem finiteSurface_edge_model_global_profile (o : ManifoldOrientation (𝓡 2
       ∀ μ : ℝ, 0 < μ → μ < 1 / 100 →
       ∃ F : Z → ℝ, ∀ Δ : ℝ, 0 < Δ →
         (∀ x, |Δ * F x - Δ * dist x z₀| < μ * Δ) ∧
-        (∀ x, Δ * edgeModelCore F x =
+        (∀ x, Δ * Analysis.edgeModelCore F x =
           Δ * DifferentialGeometry.Analysis.edgeSublevelProfile (Δ * F x / Δ)) ∧
         Nonempty (ClosedCell 2 ≃ₜ {x : edgeModelCylinder z₀ Δ //
-          (((x : ℝ × Z).1, Δ * edgeModelCore F (x : ℝ × Z).2) : ℝ × ℝ).1 = 0 ∧
-          0 ≤ 4 * Δ - (((x : ℝ × Z).1, Δ * edgeModelCore F (x : ℝ × Z).2) : ℝ × ℝ).2}) := by
+          (((x : ℝ × Z).1, Δ * Analysis.edgeModelCore F (x : ℝ × Z).2) : ℝ × ℝ).1 = 0 ∧
+          0 ≤ 4 * Δ - (((x : ℝ × Z).1, Δ * Analysis.edgeModelCore F (x : ℝ × Z).2) : ℝ × ℝ).2}) := by
   obtain ⟨δ₀, hδ₀, hrow⟩ := finiteSurface_edge_model_core_global o k hr hnorm hK hε hε1
   refine ⟨δ₀, hδ₀, fun z₀ q δ hδ hδ0 hq0 hqnn hdist hdense μ hμ hμ1 => ?_⟩
   obtain ⟨F, -, hFr, -, h, hEq, ⟨W, hW, hW9, hh⟩, -, -, -, hdisks, -, h4, -⟩ :=

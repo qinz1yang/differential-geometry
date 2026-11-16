@@ -46,7 +46,7 @@ private theorem force_step_one
       ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ)
-    (hcore : Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g g_bg hδ hreal))
+    (hcore : Continuous (Analysis.Spectral.deTurckRemainderOnSmoothCore (I := I) (M := M) g g_bg hδ hreal))
     {T : ℝ} (hT : 0 < T)
     (field : timeL2 (TensorHs (I := I) (M := M) g 0 2
       (((1 : ℕ) : ℝ) + 2)) T)
@@ -265,7 +265,7 @@ private theorem force_driver_one
       ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ)
-    (hcore : Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g g_bg hδ hreal))
+    (hcore : Continuous (Analysis.Spectral.deTurckRemainderOnSmoothCore (I := I) (M := M) g g_bg hδ hreal))
     {T : ℝ} (hT : 0 < T)
     (fLo : timeL2 (TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)) T)
     (hstate : ∀ᵐ t ∂timeMeasure T,
@@ -423,7 +423,7 @@ private theorem force_jet_of_mass
       ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ)
-    (hcore : Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g g_bg hδ hreal))
+    (hcore : Continuous (Analysis.Spectral.deTurckRemainderOnSmoothCore (I := I) (M := M) g g_bg hδ hreal))
     (hT : 0 < T)
     (fLo : timeL2 (TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)) T)
     (hstate : ∀ᵐ t ∂timeMeasure T,
@@ -683,7 +683,7 @@ private theorem duhamel_mode_pin
           (0 : TensorHs (I := I) (M := M) g 0 2 ((2 : ℝ) + 2)) fHi).toFun t =
         tensorHsCongr (I := I) (M := M) g 0 2
           (show ((1 : ℕ) : ℝ) + 1 = (2 : ℝ) by norm_num)
-          ((duhamelCross (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ) hT
+          ((Analysis.Parabolic.duhamelCross (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ) hT
             (0 : TensorHs (I := I) (M := M) g 0 2 (((1 : ℕ) : ℝ) + 2)) fLo).repr t) := by
   classical
   obtain ⟨B1, hB1s, hB1⟩ := hfc.2 0 ((1 : ℕ) : ℝ) (by norm_num)
@@ -703,7 +703,7 @@ private theorem duhamel_mode_pin
   intro t ht
   refine TensorHs.ext (funext fun i => ?_)
   rw [tensorHsCongr_coeff]
-  rw [(duhamelCross (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ) hT
+  rw [(Analysis.Parabolic.duhamelCross (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ) hT
     (0 : TensorHs (I := I) (M := M) g 0 2 (((1 : ℕ) : ℝ) + 2)) fLo).repr_coeff hT ht i]
   change _ = ((maximalRegularityDuhamelMap (I := I) (M := M) ((1 : ℕ) : ℝ) hT
     (0 : TensorHs (I := I) (M := M) g 0 2 (((1 : ℕ) : ℝ) + 2)) fLo).toFun t).coeff i
@@ -722,7 +722,7 @@ private theorem direct_state_bound
       timeH1.toFun uHi t =
         tensorHsCongr (I := I) (M := M) g 0 2
           (show ((1 : ℕ) : ℝ) + 1 = (2 : ℝ) by norm_num)
-          ((duhamelCross (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ) hT
+          ((Analysis.Parabolic.duhamelCross (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ) hT
             (0 : TensorHs (I := I) (M := M) g 0 2 (((1 : ℕ) : ℝ) + 2)) fLo).repr t))
     (hmem : ∀ᵐ t ∂timeMeasure T,
       maximalRegularityDuhamelSolutionField (I := I) (M := M) ((1 : ℕ) : ℝ) hT
@@ -732,7 +732,7 @@ private theorem direct_state_bound
   have hball : ∀ᵐ t ∂timeMeasure T,
       ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
         (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by norm_num)
-        ((duhamelCross (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ) hT
+        ((Analysis.Parabolic.duhamelCross (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ) hT
           (0 : TensorHs (I := I) (M := M) g 0 2 (((1 : ℕ) : ℝ) + 2)) fLo).highRegularity t)‖ ≤
           R := by
     filter_upwards [hmem] with t ht
@@ -740,8 +740,8 @@ private theorem direct_state_bound
         (0 : TensorHs (I := I) (M := M) g 0 2 (((1 : ℕ) : ℝ) + 2)) fLo t ∈
       lowerState (I := I) (M := M) g 1 R
     exact ht
-  have hrepr := crossRepr_ball (I := I) (M := M)
-    (duhamelCross (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ) hT
+  have hrepr := Analysis.Parabolic.crossRepr_ball (I := I) (M := M)
+    (Analysis.Parabolic.duhamelCross (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ) hT
       (0 : TensorHs (I := I) (M := M) g 0 2 (((1 : ℕ) : ℝ) + 2)) fLo)
     hT hR.le hball
   intro t ht
@@ -756,7 +756,7 @@ private theorem direct_force_coeff
       ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ)
-    (hcore : Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g g_bg hδ hreal))
+    (hcore : Continuous (Analysis.Spectral.deTurckRemainderOnSmoothCore (I := I) (M := M) g g_bg hδ hreal))
     (hT : 0 < T)
     (fLo : timeL2 (TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)) T)
     (hfield_mem : ∀ᵐ t ∂timeMeasure T,
@@ -778,7 +778,7 @@ private theorem direct_force_coeff
       timeH1.toFun uHi t =
         tensorHsCongr (I := I) (M := M) g 0 2
           (show ((1 : ℕ) : ℝ) + 1 = (2 : ℝ) by norm_num)
-          ((duhamelCross (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ) hT
+          ((Analysis.Parabolic.duhamelCross (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ) hT
             (0 : TensorHs (I := I) (M := M) g 0 2 (((1 : ℕ) : ℝ) + 2)) fLo).repr t))
     (hstate : ∀ t ∈ Set.Icc (0 : ℝ) T, ‖timeH1.toFun uHi t‖ ≤ R)
     (hf_id : ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ i,
@@ -854,7 +854,7 @@ private theorem direct_force_coeff
   have hfield_pin : ∀ᵐ t ∂timeMeasure T,
       smoothCcToTensorHs (I := I) (M := M) g
         (((1 : ℕ) : ℝ) + 2) (Fcut t) = field t := by
-    have hrepr := duhamelRepr_field_ae (I := I) (M := M)
+    have hrepr := Analysis.Parabolic.duhamelRepr_field_ae (I := I) (M := M)
       g 0 2 ((1 : ℕ) : ℝ) hT
       (0 : TensorHs (I := I) (M := M) g 0 2 (((1 : ℕ) : ℝ) + 2)) fLo
     filter_upwards [hrepr, MeasureTheory.ae_restrict_mem (μ := MeasureTheory.volume)
@@ -871,7 +871,7 @@ private theorem direct_force_coeff
     change (timeH1.toFun uHi t).coeff i =
       (tensorHsCongr (I := I) (M := M) g 0 2
         (show ((1 : ℕ) : ℝ) + 1 = (2 : ℝ) by norm_num)
-        ((duhamelCross (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ) hT
+        ((Analysis.Parabolic.duhamelCross (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ) hT
           (0 : TensorHs (I := I) (M := M) g 0 2 (((1 : ℕ) : ℝ) + 2))
           fLo).repr t)).coeff i at hm
     rw [tensorHsCongr_coeff] at hm
@@ -884,7 +884,7 @@ private theorem direct_force_coeff
               rw [show Fcut t = F t by simp only [hFcut_def, ht, ite_eq_left],
                 smoothCcToTensorHs_coeff, smoothCcToTensorHs_coeff]
       _ = (timeH1.toFun uHi t).coeff i := hi
-      _ = ((duhamelCross (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ) hT
+      _ = ((Analysis.Parabolic.duhamelCross (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ) hT
           (0 : TensorHs (I := I) (M := M) g 0 2 (((1 : ℕ) : ℝ) + 2))
           fLo).repr t).coeff i := hm
       _ = (field t).coeff i := by
@@ -952,7 +952,7 @@ private theorem direct_force_coeff
         deTurckSmoothN (I := I) (M := M) g g_bg 1
           (ccTensor02Symm (I := I) (M := M) g (F t)) hδ'_lt
           (gFibreOpBound_ccTensor02Symm (I := I) (M := M) g (F t) (hδ' t)) := by
-      apply deTurckSmoothRemainderTensorHs_eq_of_smoothCcToTensorHs_eq (I := I) (M := M)
+      apply Analysis.Spectral.deTurckSmoothRemainderTensorHs_eq_of_smoothCcToTensorHs_eq (I := I) (M := M)
       rw [hcut]
     calc fc i t = (fLo t).coeff i := (hpin_t).symm
       _ = (deTurckSmoothN (I := I) (M := M) g g_bg 1
@@ -1045,7 +1045,7 @@ theorem direct_jet_of_mass
       ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ)
-    (hcore : Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g g_bg hδ hreal))
+    (hcore : Continuous (Analysis.Spectral.deTurckRemainderOnSmoothCore (I := I) (M := M) g g_bg hδ hreal))
     (hT : 0 < T)
     (fLo : timeL2 (TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)) T)
     (hfield_mem : ∀ᵐ t ∂timeMeasure T,
@@ -1126,7 +1126,7 @@ theorem direct_jet_of_mass
       timeH1.toFun u t =
         tensorHsCongr (I := I) (M := M) g 0 2
           (show ((1 : ℕ) : ℝ) + 1 = (2 : ℝ) by norm_num)
-          ((duhamelCross (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ) hT
+          ((Analysis.Parabolic.duhamelCross (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ) hT
             (0 : TensorHs (I := I) (M := M) g 0 2 (((1 : ℕ) : ℝ) + 2))
             fLo).repr t) := by
     simpa only [u] using hcross

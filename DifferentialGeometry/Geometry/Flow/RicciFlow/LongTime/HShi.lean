@@ -36,9 +36,9 @@ theorem hShi_gen (H : FiniteVolumeHyperbolicModel.{u}) {R ρ : ℝ} (M : ℕ) (h
           (∀ r ∈ Icc t (2 * t),
             S'.base.metric r = pullbackRestrict H (g r) f (ballU H R) hF hinj)) →
         (∀ j ≤ M + 2, ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-          metricPullbackError H (g t) t⁻¹ f j p < δ') →
+          Geometry.Hyperbolic.ckErr H (g t) t⁻¹ f j p < δ') →
         (∀ r ∈ Icc t (2 * t), ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-          metricPullbackError H (g r) r⁻¹ f 0 p < η₀) →
+          Geometry.Hyperbolic.ckErr H (g r) r⁻¹ f 0 p < η₀) →
         (∀ r ∈ Icc t (2 * t), ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
           ∀ V : TangentSpace (𝓡 3) (f p),
             |2 * r * ricciTensor (g r) (f p) V V + (g r).inner (f p) V V| ≤
@@ -80,7 +80,7 @@ theorem hShi_gen (H : FiniteVolumeHyperbolicModel.{u}) {R ρ : ℝ} (M : ℕ) (h
       rw [pullbackRestrict_scale, ← hmet t ht2]
       change scaleMetric t⁻¹ (inv_pos.2 ht) (S'.base.metric (parabolicTime t t⁻¹ 0)) = _
       rw [parabolicTime_zero]
-  have hck : ∀ (j : ℕ) (y : U), metricPullbackError H (g t) t⁻¹ f j y = metricDerivNorm j (S.base.metric 0) G G y :=
+  have hck : ∀ (j : ℕ) (y : U), Geometry.Hyperbolic.ckErr H (g t) t⁻¹ f j y = metricDerivNorm j (S.base.metric 0) G G y :=
     fun j y => by
       as_aux_lemma =>
         exact (metricPullbackError_eq_metricDerivNorm H (g t) t⁻¹ (inv_pos.2 ht) f U hF hinj j y).trans
@@ -183,9 +183,9 @@ theorem hShi :
           (∀ r ∈ Icc t (2 * t),
             S'.base.metric r = pullbackRestrict H (g r) f (ballU H R) hF hinj)) →
         (∀ j ≤ k + 3, ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-          metricPullbackError H (g t) t⁻¹ f j p < δ') →
+          Geometry.Hyperbolic.ckErr H (g t) t⁻¹ f j p < δ') →
         (∀ r ∈ Icc t (2 * t), ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-          metricPullbackError H (g r) r⁻¹ f 0 p < η₀) →
+          Geometry.Hyperbolic.ckErr H (g r) r⁻¹ f 0 p < η₀) →
         (∀ r ∈ Icc t (2 * t), ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
           ∀ V : TangentSpace (𝓡 3) (f p),
             |2 * r * ricciTensor (g r) (f p) V V + (g r).inner (f p) V V| ≤

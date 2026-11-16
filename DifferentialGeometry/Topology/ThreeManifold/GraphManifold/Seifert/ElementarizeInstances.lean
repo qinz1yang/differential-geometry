@@ -509,7 +509,7 @@ theorem exists_actualSeam : ∃ Φ : PartialDiffeomorph signedCollarModel carrie
       Φ.toFun = actualSeamMap := by
   apply IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
     (actualSeamMap_local.isLocalDiffeomorphOn signedCollarSource)
-    DifferentialGeometry.Topology.ThreeManifold.GraphManifold.isOpen_signedCollarSource
+    ThreeManifold.isOpen_signedCollarSource
   · exact ⟨((1, 1), 0), by constructor <;> norm_num⟩
   · exact actualSeamMap_injOn
 

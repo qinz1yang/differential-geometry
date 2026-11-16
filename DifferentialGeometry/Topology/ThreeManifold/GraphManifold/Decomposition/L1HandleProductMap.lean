@@ -77,7 +77,7 @@ theorem handleDiskMap_surjOn (A : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] Eucl
 
 def handleProductMap (A₀ : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2)) (α : ℝ)
     (P₀ P₁ β φ : ℝ → ℝ) (p : EuclideanSpace ℝ (Fin 2) × ℝ) : EuclideanSpace ℝ (Fin 2) × ℝ :=
-  (handleDiskMap ((handlePlaneRot (β p.2 * α)).trans A₀) (handleProfileMix P₀ P₁ (β p.2)) p.1,
+  (handleDiskMap ((Geometry.Euclidean.handlePlaneRot (β p.2 * α)).trans A₀) (handleProfileMix P₀ P₁ (β p.2)) p.1,
     φ p.2)
 
 section Ambient
@@ -88,7 +88,7 @@ variable (A₀ : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (F
 private def handleProductRotation
     (A₀ : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2)) (α b : ℝ) :
     EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2) :=
-  (handlePlaneRot (b * α)).trans A₀
+  (Geometry.Euclidean.handlePlaneRot (b * α)).trans A₀
 
 private theorem handleProductMap_eq_radial :
     handleProductMap A₀ α P₀ P₁ β φ =
@@ -100,7 +100,7 @@ private theorem handleProductMap_eq_radial :
 
 theorem handleProductMap_fst (p : EuclideanSpace ℝ (Fin 2) × ℝ) :
     (handleProductMap A₀ α P₀ P₁ β φ p).1 =
-      A₀ (handlePlaneRot (β p.2 * α) (handleProfileMix P₀ P₁ (β p.2) (‖p.1‖ ^ 2) • p.1)) :=
+      A₀ (Geometry.Euclidean.handlePlaneRot (β p.2 * α) (handleProfileMix P₀ P₁ (β p.2) (‖p.1‖ ^ 2) • p.1)) :=
   rfl
 
 theorem handleProductMap_snd (p : EuclideanSpace ℝ (Fin 2) × ℝ) :
@@ -116,7 +116,7 @@ theorem contDiff_handleProductMap (hP₀ : ContDiff ℝ ∞ P₀) (hP₁ : ContD
   have hmix : ContDiff ℝ ∞ (fun p : EuclideanSpace ℝ (Fin 2) × ℝ =>
       handleProfileMix P₀ P₁ (β p.2) (‖p.1‖ ^ 2)) :=
     ((contDiff_const.sub hb).mul (hP₀.comp hn)).add (hb.mul (hP₁.comp hn))
-  have hrot := contDiff_handlePlaneRot.comp
+  have hrot := Geometry.Euclidean.contDiff_handlePlaneRot.comp
     ((hb.mul (contDiff_const (c := α))).prodMk (hmix.smul contDiff_fst))
   exact (A₀.toContinuousLinearEquiv.contDiff.comp hrot).prodMk (hφ.comp contDiff_snd)
 

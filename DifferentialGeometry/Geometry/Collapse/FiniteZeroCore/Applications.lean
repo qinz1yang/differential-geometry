@@ -108,7 +108,7 @@ theorem exists_pointed_limit_of_vanishing_ball_lower_bounds
           (fun i => (mX (φ i)).rescale (1 : ℝ)⁻¹ (inv_pos.mpr one_pos)) Y m
           (fun i => p (φ i)) q ∧
         fourPointComparison 0 (univ : Set Y) := by
-  obtain ⟨Hs, hHs, -, hball⟩ := exists_curvature_scale_of_ball_lower_bounds g p hL hε0 hε hsec
+  obtain ⟨Hs, hHs, -, hball⟩ := Comparison.exists_curvature_scale_of_ball_lower_bounds g p hL hε0 hε hsec
   obtain ⟨Y, m, q, φ, hφ, hY, hYp, hconv, -, hfour, -⟩ :=
     exists_rescaled_pointed_limit_of_sectional_buffer (ρ := fun _ => 1) (L := Hs) g hmetric p
       (fun _ => one_pos) hHs (fun i y hy => by

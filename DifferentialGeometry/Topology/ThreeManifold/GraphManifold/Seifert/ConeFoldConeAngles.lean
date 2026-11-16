@@ -32,7 +32,7 @@ theorem sub_conj_self_ne {v : ℂ} (hv : 0 < v.im) : v - conj v ≠ 0 := by
   linarith
 
 theorem coneDisc_circleCurve {v ω₀ : ℂ} (hv : 0 < v.im) (hω : ‖ω₀‖ < 1) (t : ℝ) :
-    coneDisc v (circleCurve v ω₀ t) = ω₀ * exp ((t : ℂ) * I) := by
+    Geometry.Hyperbolic.coneDisc v (circleCurve v ω₀ t) = ω₀ * exp ((t : ℂ) * I) := by
   set w := ω₀ * exp ((t : ℂ) * I) with hwdef
   have h1 : 1 - w ≠ 0 := DifferentialGeometry.Topology.ThreeManifold.Seifert.one_sub_ne_of_norm_lt (by rw [hwdef, norm_mul_exp_I_sph]; exact hω)
   have hvv := sub_conj_self_ne hv
@@ -44,13 +44,13 @@ theorem coneDisc_circleCurve {v ω₀ : ℂ} (hv : 0 < v.im) (hω : ‖ω₀‖ 
     rw [circleCurve, ← hwdef]
     field_simp
     ring
-  rw [coneDisc, e1, e2]
+  rw [Geometry.Hyperbolic.coneDisc, e1, e2]
   field_simp
 
 theorem circleCurve_zero {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) :
-    circleCurve v (coneDisc v z) 0 = z := by
-  have h1 : 1 - coneDisc v z ≠ 0 := DifferentialGeometry.Topology.ThreeManifold.Seifert.one_sub_ne_of_norm_lt (norm_coneDisc_lt_one hv hz)
-  have e := mul_one_sub_coneDisc hv hz
+    circleCurve v (Geometry.Hyperbolic.coneDisc v z) 0 = z := by
+  have h1 : 1 - Geometry.Hyperbolic.coneDisc v z ≠ 0 := DifferentialGeometry.Topology.ThreeManifold.Seifert.one_sub_ne_of_norm_lt (Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz)
+  have e := Geometry.Hyperbolic.mul_one_sub_coneDisc hv hz
   simp only [circleCurve, ofReal_zero, zero_mul, Complex.exp_zero, mul_one]
   rw [div_eq_iff h1]
   exact e.symm
@@ -93,16 +93,16 @@ theorem hasDerivAt_circleCurve {v ω₀ : ℂ} (hω : ‖ω₀‖ < 1) :
   ring
 
 theorem circle_velocity {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) :
-    (v - conj v) * (coneDisc v z * I) / (1 - coneDisc v z) ^ 2 =
+    (v - conj v) * (Geometry.Hyperbolic.coneDisc v z * I) / (1 - Geometry.Hyperbolic.coneDisc v z) ^ 2 =
       (z - v) * (z - conj v) / (2 * v.im) := by
-  have h1 := sub_conj_ne_zero hv hz
+  have h1 := Geometry.Hyperbolic.sub_conj_ne_zero hv hz
   have hb : (v - conj v) = 2 * v.im * I := by
     rw [Complex.sub_conj]
     push_cast
     ring
   have hb0 : (v.im : ℂ) ≠ 0 := by exact_mod_cast hv.ne'
   have hI : (I : ℂ) ≠ 0 := I_ne_zero
-  rw [one_sub_coneDisc hv hz, coneDisc, hb]
+  rw [Geometry.Hyperbolic.one_sub_coneDisc hv hz, Geometry.Hyperbolic.coneDisc, hb]
   field_simp
 
 theorem circle_velocity_im (v z : ℂ) (hv : 0 < v.im) :
@@ -151,7 +151,7 @@ theorem circle_y_identity {z : ℂ} (hz : 0 < z.im) :
       σ.wallOne z * (-(z.im * normSq (z - conj σ.vertexOne) / (2 * σ.vertexOne.im ^ 2))) := by
   have hv := σ.vertexOne_im_pos
   have hw := σ.im_coneDisc_vertexOne_mul z
-  have hN := normSq_sub_conj_pos hv hz
+  have hN := Geometry.Hyperbolic.normSq_sub_conj_pos hv hz
   rw [circle_velocity_im _ _ hv]
   have hw' : σ.wallOne z = 2 * σ.vertexOne.im * σ.wallSide 1 z /
       normSq (z - conj σ.vertexOne) := by
@@ -163,29 +163,29 @@ theorem circle_y_identity {z : ℂ} (hz : 0 < z.im) :
   ring
 
 theorem etaOne_circleCurve {z : ℂ} (hz : 0 < z.im) (t : ℝ) :
-    σ.etaOne (circleCurve σ.vertexOne (coneDisc σ.vertexOne z) t) = σ.etaOne z := by
+    σ.etaOne (circleCurve σ.vertexOne (Geometry.Hyperbolic.coneDisc σ.vertexOne z) t) = σ.etaOne z := by
   have hv := σ.vertexOne_im_pos
-  have hω := norm_coneDisc_lt_one hv hz
-  simp only [etaOne, coneHeight]
+  have hω := Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz
+  simp only [etaOne, Geometry.Hyperbolic.coneHeight]
   rw [coneDisc_circleCurve hv hω, norm_mul_exp_I_sph]
 
 theorem wallOne_circleCurve {z : ℂ} (hz : 0 < z.im) (t : ℝ) :
-    σ.wallOne (circleCurve σ.vertexOne (coneDisc σ.vertexOne z) t) =
-      (coneDisc σ.vertexOne z * exp ((t : ℂ) * I)).im := by
+    σ.wallOne (circleCurve σ.vertexOne (Geometry.Hyperbolic.coneDisc σ.vertexOne z) t) =
+      (Geometry.Hyperbolic.coneDisc σ.vertexOne z * exp ((t : ℂ) * I)).im := by
   rw [wallOne, discOne, coneDisc_circleCurve σ.vertexOne_im_pos
-    (norm_coneDisc_lt_one σ.vertexOne_im_pos hz)]
+    (Geometry.Hyperbolic.norm_coneDisc_lt_one σ.vertexOne_im_pos hz)]
 
 theorem wallTwo_circleCurve {z : ℂ} (hz : 0 < z.im) (t : ℝ) :
-    σ.wallTwo (circleCurve σ.vertexOne (coneDisc σ.vertexOne z) t) =
-      -(exp (-(σ.θ₁ * I)) * (coneDisc σ.vertexOne z * exp ((t : ℂ) * I))).im := by
+    σ.wallTwo (circleCurve σ.vertexOne (Geometry.Hyperbolic.coneDisc σ.vertexOne z) t) =
+      -(exp (-(σ.θ₁ * I)) * (Geometry.Hyperbolic.coneDisc σ.vertexOne z * exp ((t : ℂ) * I))).im := by
   rw [wallTwo, discOne, coneDisc_circleCurve σ.vertexOne_im_pos
-    (norm_coneDisc_lt_one σ.vertexOne_im_pos hz)]
+    (Geometry.Hyperbolic.norm_coneDisc_lt_one σ.vertexOne_im_pos hz)]
 
 theorem hasDerivAt_circle_velocity {z : ℂ} (hz : 0 < z.im) :
-    HasDerivAt (circleCurve σ.vertexOne (coneDisc σ.vertexOne z))
+    HasDerivAt (circleCurve σ.vertexOne (Geometry.Hyperbolic.coneDisc σ.vertexOne z))
       ((z - σ.vertexOne) * (z - conj σ.vertexOne) / (2 * σ.vertexOne.im)) 0 := by
   have hv := σ.vertexOne_im_pos
-  have h := hasDerivAt_circleCurve (v := σ.vertexOne) (norm_coneDisc_lt_one hv hz)
+  have h := hasDerivAt_circleCurve (v := σ.vertexOne) (Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz)
   rwa [circle_velocity hv hz] at h
 
 theorem bridgeOne_cone_pos {z : ℂ} (hz : z ∈ σ.domOne) :
@@ -207,22 +207,22 @@ theorem bridgeOne_cone_pos {z : ℂ} (hz : z ∈ σ.domOne) :
 
 theorem exists_hasDerivAt_angleOneCone {z : ℂ} (hz : z ∈ σ.domOne) :
     ∃ D : ℝ, D < 0 ∧ HasDerivAt
-      (fun t : ℝ => σ.angleOneCone (circleCurve σ.vertexOne (coneDisc σ.vertexOne z) t)) D 0 := by
+      (fun t : ℝ => σ.angleOneCone (circleCurve σ.vertexOne (Geometry.Hyperbolic.coneDisc σ.vertexOne z) t)) D 0 := by
   have hK := σ.constK_pos
   have hv := σ.vertexOne_im_pos
-  have hω := norm_coneDisc_lt_one hv hz.1
-  have h0 : circleCurve σ.vertexOne (coneDisc σ.vertexOne z) 0 = z := circleCurve_zero hv hz.1
+  have hω := Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz.1
+  have h0 : circleCurve σ.vertexOne (Geometry.Hyperbolic.coneDisc σ.vertexOne z) 0 = z := circleCurve_zero hv hz.1
   have hγ := σ.hasDerivAt_circle_velocity hz.1
-  have hev : ∀ᶠ t : ℝ in 𝓝 0, circleCurve σ.vertexOne (coneDisc σ.vertexOne z) t ∈ σ.domOne := by
+  have hev : ∀ᶠ t : ℝ in 𝓝 0, circleCurve σ.vertexOne (Geometry.Hyperbolic.coneDisc σ.vertexOne z) t ∈ σ.domOne := by
     have := (continuous_circleCurve (v := σ.vertexOne) hω).continuousAt (x := 0)
       |>.preimage_mem_nhds (σ.isOpen_domOne.mem_nhds (by rw [h0]; exact hz))
     exact this
-  have hwc : ∀ t : ℝ, σ.wallOne (circleCurve σ.vertexOne (coneDisc σ.vertexOne z) t) =
-      (coneDisc σ.vertexOne z * exp ((t : ℂ) * I)).im := fun t => σ.wallOne_circleCurve hz.1 t
-  have hηc : ∀ t : ℝ, σ.etaOne (circleCurve σ.vertexOne (coneDisc σ.vertexOne z) t) =
+  have hwc : ∀ t : ℝ, σ.wallOne (circleCurve σ.vertexOne (Geometry.Hyperbolic.coneDisc σ.vertexOne z) t) =
+      (Geometry.Hyperbolic.coneDisc σ.vertexOne z * exp ((t : ℂ) * I)).im := fun t => σ.wallOne_circleCurve hz.1 t
+  have hηc : ∀ t : ℝ, σ.etaOne (circleCurve σ.vertexOne (Geometry.Hyperbolic.coneDisc σ.vertexOne z) t) =
       σ.etaOne z := fun t => σ.etaOne_circleCurve hz.1 t
   set K := σ.constK
-  set ω₀ := coneDisc σ.vertexOne z with hω₀
+  set ω₀ := Geometry.Hyperbolic.coneDisc σ.vertexOne z with hω₀
   set γ := circleCurve σ.vertexOne ω₀ with hγdef
   set η₁ := σ.etaOne z with hη₁
   set A₀ := coneProfile K η₁ with hA₀
@@ -237,7 +237,7 @@ theorem exists_hasDerivAt_angleOneCone {z : ℂ} (hz : z ∈ σ.domOne) :
     exact σ.circle_y_identity hz.1
   set κy := -(z.im * normSq (z - conj σ.vertexOne) / (2 * σ.vertexOne.im ^ 2)) with hκy
   have hκyneg : κy < 0 := by
-    have := normSq_sub_conj_pos hv hz.1
+    have := Geometry.Hyperbolic.normSq_sub_conj_pos hv hz.1
     have := hz.1
     rw [hκy, neg_lt_zero]
     positivity
@@ -337,7 +337,7 @@ theorem circle_eta_zero_identity (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im) 
         (Real.sin σ.θ₁ ^ 2 * z.im))) := by
   have hv := σ.vertexOne_im_pos
   have hs1 := σ.sin_θ₁_pos
-  have hN := normSq_sub_conj_pos hv hz
+  have hN := Geometry.Hyperbolic.normSq_sub_conj_pos hv hz
   have hw := σ.wallTwo_mul hθ z
   have hs := Real.sin_sq_add_cos_sq σ.θ₁
   have hw' : σ.wallTwo z = Real.sin σ.θ₁ * ((z.re - 1 / 4) ^ 2 + z.im ^ 2 - 1 / 16) /
@@ -367,35 +367,35 @@ theorem bridgeTwo_cone_pos (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈ σ.domTwo)
 
 theorem exists_hasDerivAt_angleTwoCone (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈ σ.domTwo) :
     ∃ D : ℝ, D < 0 ∧ HasDerivAt
-      (fun t : ℝ => σ.angleTwoCone (circleCurve σ.vertexOne (coneDisc σ.vertexOne z) t)) D 0 := by
+      (fun t : ℝ => σ.angleTwoCone (circleCurve σ.vertexOne (Geometry.Hyperbolic.coneDisc σ.vertexOne z) t)) D 0 := by
   have hK := σ.constK_pos
   have hv := σ.vertexOne_im_pos
-  have hω := norm_coneDisc_lt_one hv hz.1
-  have h0 : circleCurve σ.vertexOne (coneDisc σ.vertexOne z) 0 = z := circleCurve_zero hv hz.1
+  have hω := Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz.1
+  have h0 : circleCurve σ.vertexOne (Geometry.Hyperbolic.coneDisc σ.vertexOne z) 0 = z := circleCurve_zero hv hz.1
   have hγ := σ.hasDerivAt_circle_velocity hz.1
-  have hev : ∀ᶠ t : ℝ in 𝓝 0, circleCurve σ.vertexOne (coneDisc σ.vertexOne z) t ∈ σ.domTwo := by
+  have hev : ∀ᶠ t : ℝ in 𝓝 0, circleCurve σ.vertexOne (Geometry.Hyperbolic.coneDisc σ.vertexOne z) t ∈ σ.domTwo := by
     have := (continuous_circleCurve (v := σ.vertexOne) hω).continuousAt (x := 0)
       |>.preimage_mem_nhds (σ.isOpen_domTwo.mem_nhds (by rw [h0]; exact hz))
     exact this
-  have hwc : ∀ t : ℝ, σ.wallTwo (circleCurve σ.vertexOne (coneDisc σ.vertexOne z) t) =
-      -(exp (-(σ.θ₁ * I)) * (coneDisc σ.vertexOne z * exp ((t : ℂ) * I))).im :=
+  have hwc : ∀ t : ℝ, σ.wallTwo (circleCurve σ.vertexOne (Geometry.Hyperbolic.coneDisc σ.vertexOne z) t) =
+      -(exp (-(σ.θ₁ * I)) * (Geometry.Hyperbolic.coneDisc σ.vertexOne z * exp ((t : ℂ) * I))).im :=
     fun t => σ.wallTwo_circleCurve hz.1 t
-  have hηc : ∀ t : ℝ, σ.etaOne (circleCurve σ.vertexOne (coneDisc σ.vertexOne z) t) =
+  have hηc : ∀ t : ℝ, σ.etaOne (circleCurve σ.vertexOne (Geometry.Hyperbolic.coneDisc σ.vertexOne z) t) =
       σ.etaOne z := fun t => σ.etaOne_circleCurve hz.1 t
   have hid := σ.circle_eta_zero_identity hθ hz.1
   set K := σ.constK
-  set ω₀ := coneDisc σ.vertexOne z with hω₀
+  set ω₀ := Geometry.Hyperbolic.coneDisc σ.vertexOne z with hω₀
   set γ := circleCurve σ.vertexOne ω₀ with hγdef
   set V := (z - σ.vertexOne) * (z - conj σ.vertexOne) / (2 * σ.vertexOne.im) with hV
   set η₁ := σ.etaOne z with hη₁
   set A₀ := coneProfile K η₁ with hA₀
   have hA₀pos : 0 < A₀ := by have := half_le_coneProfile hK η₁; linarith
-  set e : ℝ → ℝ := fun t => cuspZeroHeight (γ t) with hedef
-  have he0 : e 0 = cuspZeroHeight z := by simp [hedef, h0]
+  set e : ℝ → ℝ := fun t => Geometry.Hyperbolic.cuspZeroHeight (γ t) with hedef
+  have he0 : e 0 = Geometry.Hyperbolic.cuspZeroHeight z := by simp [hedef, h0]
   set κ₀ := -((1 + Real.cos σ.θ₁) * normSq (z - conj σ.vertexOne) /
     (Real.sin σ.θ₁ ^ 2 * z.im)) with hκ₀
   have hκ₀neg : κ₀ < 0 := by
-    have := normSq_sub_conj_pos hv hz.1
+    have := Geometry.Hyperbolic.normSq_sub_conj_pos hv hz.1
     have := σ.one_add_cos_θ₁_pos
     have := σ.sin_θ₁_pos
     have := hz.1
@@ -413,7 +413,7 @@ theorem exists_hasDerivAt_angleTwoCone (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z �
     have h := hn.div hi hne
     have e1 : (fun t => normSq (γ t - 0)) / (fun t => (γ t).im) = e := by
       funext t
-      simp [hedef, cuspZeroHeight]
+      simp [hedef, Geometry.Hyperbolic.cuspZeroHeight]
     rw [e1] at h
     refine h.congr_deriv ?_
     rw [← hid]
@@ -437,14 +437,14 @@ theorem exists_hasDerivAt_angleTwoCone (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z �
     simp
     ring
   have hPc : ContDiffAt ℝ ∞
-      (fun u : ℂ => innerCofactor K (cuspZeroHeight u) η₁ (σ.cofTwo u)) z := by
+      (fun u : ℂ => innerCofactor K (Geometry.Hyperbolic.cuspZeroHeight u) η₁ (σ.cofTwo u)) z := by
     have h1 := contDiffAt_cuspZeroHeight hz.1
     have h2 := σ.contDiffAt_cofTwo hz
     have hηz := σ.etaOne_pos hz.1
     have hcz := cuspZeroHeight_pos hz.1
     unfold innerCofactor
-    have hd : (cuspZeroHeight z ^ 2 + K) * (η₁ ^ 2 + K) ≠ 0 := by positivity
-    have hG' := (contDiff_coneProfile hK).contDiffAt (x := cuspZeroHeight z)
+    have hd : (Geometry.Hyperbolic.cuspZeroHeight z ^ 2 + K) * (η₁ ^ 2 + K) ≠ 0 := by positivity
+    have hG' := (contDiff_coneProfile hK).contDiffAt (x := Geometry.Hyperbolic.cuspZeroHeight z)
     exact ((((hG'.comp z h1).add contDiffAt_const).add contDiffAt_const).mul
       (contDiffAt_const.sub (((hG'.comp z h1).sub contDiffAt_const).pow 2))).mul
       (h2.mul ((contDiffAt_const.mul ((contDiffAt_const.mul h1).add contDiffAt_const)).div

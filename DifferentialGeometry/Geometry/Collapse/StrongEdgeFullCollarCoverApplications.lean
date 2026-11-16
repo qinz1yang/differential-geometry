@@ -95,7 +95,7 @@ theorem strong_edge_family_centre_in_disk_and_rankTwo :
           ∀ x ∈ ball p (100 * Δ), |f x| ≤ 10 * Δ →
             Δ / 10 ≤ F x / ρ p / (ρ x / ρ p) → F x / ρ p / (ρ x / ρ p) ≤ 10 * Δ →
             ∀ y ∈ ball x (100 * (ρ x / ρ p)), Function.Surjective (mvfderiv (I := I)
-              (edgeReferenceCoordinates ![f, fun z => F z / ρ p / (ρ z / ρ p)]) y)) := by
+              (Comparison.Toponogov.edgeReferenceCoordinates ![f, fun z => F z / ρ p / (ρ z / ρ p)]) y)) := by
   obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, hcov⟩ := exists_strong_edge_full_collar_cover.{w, uE, uH, uM}
     (β := 1 / 10000000) (γ := 1 / 1000) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num)

@@ -28,7 +28,7 @@ attribute [local instance] DifferentialGeometry.FlatTorus.torusMetricSpace
 section Adapted
 
 def torusPlaneKleinerLottAtPoint (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {R δ : ℝ} (hR : 0 < R) (hδ : 0 < δ) (hδ1 : δ < 1)
-    (hL2 : Λ.L 2 ≤ 2 * (R * δ)) (hLp : 4 * (R * δ⁻¹) ≤ planePeriod Λ) (j : DifferentialGeometry.FlatTorus.Tor Λ) :
+    (hL2 : Λ.L 2 ≤ 2 * (R * δ)) (hLp : 4 * (R * δ⁻¹) ≤ FlatTorus.planePeriod Λ) (j : DifferentialGeometry.FlatTorus.Tor Λ) :
     @KleinerLottApprox (DifferentialGeometry.FlatTorus.Tor Λ) (WithLp 2 (ℝ² × PUnit.{1}))
       ((DifferentialGeometry.FlatTorus.torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)) _ j
       (WithLp.toLp 2 ((0 : ℝ²), PUnit.unit)) δ := by
@@ -40,13 +40,13 @@ def torusPlaneKleinerLottAtPoint (Λ : DifferentialGeometry.FlatTorus.LatticePer
   · refine ell_dist_bounds Λ (torLift Λ j) q q' (r := R * δ⁻¹) (by linarith) ?_ ?_
     · rw [torPi_torLift, dist_comm]; exact hq
     · rw [torPi_torLift, dist_comm]; exact hq'
-  · have hLp0 := planePeriod_pos Λ
+  · have hLp0 := FlatTorus.planePeriod_pos Λ
     obtain ⟨q, hq, hd⟩ := exists_ell_eq Λ (torLift Λ j) u (by linarith)
     rw [torPi_torLift] at hd
     exact ⟨q, by rw [mem_ball, dist_comm]; exact lt_of_le_of_lt hd hu, hq⟩
 
 variable (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ} (hβ2 : 0 < β 2)
-  (hβ2s : β 2 ≤ 1 / 10 ^ 7) (hL2 : Λ.L 2 ≤ R * β 2) (hLp : 8 * R / β 2 ≤ planePeriod Λ)
+  (hβ2s : β 2 ≤ 1 / 10 ^ 7) (hL2 : Λ.L 2 ≤ R * β 2) (hLp : 8 * R / β 2 ≤ FlatTorus.planePeriod Λ)
   (N : ℕ) (hL0 : Λ.L 0 = N * R) (hL1 : Λ.L 1 = N * R) (hβ3 : β 3 ≤ 3 / 20)
 
 include hR hβ2 hβ2s hL2 hLp in
@@ -98,7 +98,7 @@ end Adapted
 section Residual
 
 variable (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ} (hβ2 : 0 < β 2)
-  (hβ2s : β 2 ≤ 1 / 10 ^ 7) (hL2 : Λ.L 2 ≤ R * β 2) (hLp : 8 * R / β 2 ≤ planePeriod Λ)
+  (hβ2s : β 2 ≤ 1 / 10 ^ 7) (hL2 : Λ.L 2 ≤ R * β 2) (hLp : 8 * R / β 2 ≤ FlatTorus.planePeriod Λ)
 
 include hR hβ2 hβ2s hL2 hLp in
 theorem torCircle_residual (j : DifferentialGeometry.FlatTorus.Tor Λ) :

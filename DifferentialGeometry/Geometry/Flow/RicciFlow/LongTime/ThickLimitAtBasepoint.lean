@@ -36,7 +36,7 @@ theorem thick_limit_convergence_at_basepoint {P : OrientedThreeStage.{u}} {g : P
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ q (riemannianBallOf H.metric H.basepoint (4 * R'')) →
           Set.InjOn q (riemannianBallOf H.metric H.basepoint (4 * R'')) →
           (∀ k'' : ℕ, k'' ≤ k₀ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
-            metricPullbackError H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
+            Geometry.Hyperbolic.ckErr H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
           ∀ y ∈ riemannianBallOf H.metric H.basepoint (1 + 1), ∃ r : ℝ, 0 < r ∧
             curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le hT₀ hs))
               (postMetric F.observation s)) (q y) = ENNReal.ofReal r ∧
@@ -50,7 +50,7 @@ theorem thick_limit_convergence_at_basepoint {P : OrientedThreeStage.{u}} {g : P
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ (q m) (riemannianBallOf H.metric H.basepoint (4 * R'')) ∧
         Set.InjOn (q m) (riemannianBallOf H.metric H.basepoint (4 * R'')) ∧
         ∀ k'' : ℕ, k'' ≤ k₀ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
-          metricPullbackError H (postMetric F.observation (t m)) (t m)⁻¹ (q m) k'' p < ε₀) →
+          Geometry.Hyperbolic.ckErr H (postMetric F.observation (t m)) (t m)⁻¹ (q m) k'' p < ε₀) →
       (∀ (i : Fin old) (ρ : ℝ), ∃ M : ℕ, ∀ m, M ≤ m → ∀ hi : sold i ≤ t m,
         q m H.basepoint ∉ mold i (t m) hi '' riemannianBallOf (Hold i).metric (Hold i).basepoint ρ) →
       ∃ σ : ℕ → ℕ, StrictMono σ ∧
@@ -67,7 +67,7 @@ theorem thick_limit_convergence_at_basepoint {P : OrientedThreeStage.{u}} {g : P
               ContMDiffOn (𝓡 3) (𝓡 3) ∞ (ψ m) U ∧
               IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => ψ m x) ∧
               ∀ k : ℕ, k ≤ m' → ∀ p ∈ riemannianBallOf H'.metric H'.basepoint r,
-                metricPullbackError H' (postMetric F.observation (t (σ m))) (t (σ m))⁻¹ (ψ m) k p < δ) := by
+                Geometry.Hyperbolic.ckErr H' (postMetric F.observation (t (σ m))) (t (σ m))⁻¹ (ψ m) k p < δ) := by
   obtain ⟨εT, RT, TT, kT, hεT, hTT, hthick⟩ := hthickW
   refine ⟨εT, max RT 1, kT, hεT, lt_of_lt_of_le one_pos (le_max_right _ _), ?_⟩
   intro t ht hreg
@@ -128,7 +128,7 @@ theorem thick_limit_regularity_at_basepoint {P : OrientedThreeStage.{u}} {g : P.
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ q (riemannianBallOf H.metric H.basepoint (4 * R'')) →
           Set.InjOn q (riemannianBallOf H.metric H.basepoint (4 * R'')) →
           (∀ k'' : ℕ, k'' ≤ k₀ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
-            metricPullbackError H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
+            Geometry.Hyperbolic.ckErr H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
           ∀ y ∈ riemannianBallOf H.metric H.basepoint (1 + 1), ∃ r : ℝ, 0 < r ∧
             curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le hT₀ hs))
               (postMetric F.observation s)) (q y) = ENNReal.ofReal r ∧
@@ -142,7 +142,7 @@ theorem thick_limit_regularity_at_basepoint {P : OrientedThreeStage.{u}} {g : P.
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ (q m) (riemannianBallOf H.metric H.basepoint (4 * R'')) ∧
         Set.InjOn (q m) (riemannianBallOf H.metric H.basepoint (4 * R'')) ∧
         ∀ k'' : ℕ, k'' ≤ k → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
-          metricPullbackError H (postMetric F.observation (t m)) (t m)⁻¹ (q m) k'' p < ε) →
+          Geometry.Hyperbolic.ckErr H (postMetric F.observation (t m)) (t m)⁻¹ (q m) k'' p < ε) →
       (∀ (i : Fin old) (ρ : ℝ), ∃ M : ℕ, ∀ m, M ≤ m → ∀ hi : sold i ≤ t m,
         q m H.basepoint ∉ mold i (t m) hi '' riemannianBallOf (Hold i).metric (Hold i).basepoint ρ) →
       ∃ σ : ℕ → ℕ, StrictMono σ ∧
@@ -159,13 +159,13 @@ theorem thick_limit_regularity_at_basepoint {P : OrientedThreeStage.{u}} {g : P.
               ContMDiffOn (𝓡 3) (𝓡 3) ∞ (ψ m) U ∧
               IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => ψ m x) ∧
               ∀ k : ℕ, k ≤ m' → ∀ p ∈ riemannianBallOf H'.metric H'.basepoint r,
-                metricPullbackError H' (postMetric F.observation (t (σ m))) (t (σ m))⁻¹ (ψ m) k p < δ) ∧
+                Geometry.Hyperbolic.ckErr H' (postMetric F.observation (t (σ m))) (t (σ m))⁻¹ (ψ m) k p < δ) ∧
           ∃ (U : TopologicalSpace.Opens H.Carrier) (f : H.Carrier → H'.Carrier),
             riemannianClosedBallOf H.metric H.basepoint ξ⁻¹ ⊆ U ∧
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U ∧
             IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) ∧
             ∀ k : ℕ, k ≤ n' + 1 → ∀ p ∈ riemannianClosedBallOf H.metric H.basepoint ξ⁻¹,
-              LongTime.metricPullbackError H H'.metric 1 f k p < ξ / 3 := by
+              Geometry.Hyperbolic.ckErr H H'.metric 1 f k p < ξ / 3 := by
   intro ξ n' hξ
   obtain ⟨ε₀, R₀, k₀, hε₀, hR₀, hcore⟩ :=
     thick_limit_convergence_at_basepoint F H wstar old Hold sold mold hw hcpt hthickW
@@ -201,7 +201,7 @@ theorem exists_thick_limit_with_ck_close_embedding_of_sequential_compactness_at_
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ q (riemannianBallOf H.metric H.basepoint (4 * R'')) →
           Set.InjOn q (riemannianBallOf H.metric H.basepoint (4 * R'')) →
           (∀ k'' : ℕ, k'' ≤ k₀ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
-            metricPullbackError H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
+            Geometry.Hyperbolic.ckErr H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
           ∀ y ∈ riemannianBallOf H.metric H.basepoint (1 + 1), ∃ r : ℝ, 0 < r ∧
             curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le hT₀ hs))
               (postMetric F.observation s)) (q y) = ENNReal.ofReal r ∧
@@ -215,7 +215,7 @@ theorem exists_thick_limit_with_ck_close_embedding_of_sequential_compactness_at_
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ (q m) (riemannianBallOf H.metric H.basepoint (4 * R'')) ∧
           Set.InjOn (q m) (riemannianBallOf H.metric H.basepoint (4 * R'')) ∧
           ∀ k'' : ℕ, k'' ≤ k → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
-            metricPullbackError H (postMetric F.observation (t m)) (t m)⁻¹ (q m) k'' p < ε) →
+            Geometry.Hyperbolic.ckErr H (postMetric F.observation (t m)) (t m)⁻¹ (q m) k'' p < ε) →
         (∀ (i : Fin old) (ρ : ℝ), ∃ M : ℕ, ∀ m, M ≤ m → ∀ hi : sold i ≤ t m,
           q m H.basepoint ∉ mold i (t m) hi '' riemannianBallOf (Hold i).metric (Hold i).basepoint ρ) →
         ∃ σ : ℕ → ℕ, StrictMono σ ∧
@@ -232,13 +232,13 @@ theorem exists_thick_limit_with_ck_close_embedding_of_sequential_compactness_at_
                 ContMDiffOn (𝓡 3) (𝓡 3) ∞ (ψ m) U ∧
                 IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => ψ m x) ∧
                 ∀ k : ℕ, k ≤ m' → ∀ p ∈ riemannianBallOf H'.metric H'.basepoint r,
-                  metricPullbackError H' (postMetric F.observation (t (σ m))) (t (σ m))⁻¹ (ψ m) k p < δ) ∧
+                  Geometry.Hyperbolic.ckErr H' (postMetric F.observation (t (σ m))) (t (σ m))⁻¹ (ψ m) k p < δ) ∧
             ∃ (U : TopologicalSpace.Opens H.Carrier) (f : H.Carrier → H'.Carrier),
               riemannianClosedBallOf H.metric H.basepoint ξ⁻¹ ⊆ U ∧
               ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U ∧
               IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) ∧
               ∀ k : ℕ, k ≤ n' + 1 → ∀ p ∈ riemannianClosedBallOf H.metric H.basepoint ξ⁻¹,
-                LongTime.metricPullbackError H H'.metric 1 f k p < ξ / 3) →
+                Geometry.Hyperbolic.ckErr H H'.metric 1 f k p < ξ / 3) →
       ∀ (ξ : ℝ) (n' : ℕ), 0 < ξ → ∃ (ε R : ℝ) (k : ℕ), 0 < ε ∧ 0 < R ∧
         ∀ (t : ℕ → ℝ), Filter.Tendsto t Filter.atTop Filter.atTop →
         ∀ (q : (m : ℕ) → H.Carrier → (postStage F.observation (t m)).Carrier),
@@ -246,7 +246,7 @@ theorem exists_thick_limit_with_ck_close_embedding_of_sequential_compactness_at_
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ (q m) (riemannianBallOf H.metric H.basepoint (4 * R'')) ∧
           Set.InjOn (q m) (riemannianBallOf H.metric H.basepoint (4 * R'')) ∧
           ∀ k'' : ℕ, k'' ≤ k → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
-            metricPullbackError H (postMetric F.observation (t m)) (t m)⁻¹ (q m) k'' p < ε) →
+            Geometry.Hyperbolic.ckErr H (postMetric F.observation (t m)) (t m)⁻¹ (q m) k'' p < ε) →
         (∀ (i : Fin old) (ρ : ℝ), ∃ M : ℕ, ∀ m, M ≤ m → ∀ hi : sold i ≤ t m,
           q m H.basepoint ∉ mold i (t m) hi '' riemannianBallOf (Hold i).metric (Hold i).basepoint ρ) →
         ∃ σ : ℕ → ℕ, StrictMono σ ∧
@@ -263,13 +263,13 @@ theorem exists_thick_limit_with_ck_close_embedding_of_sequential_compactness_at_
                 ContMDiffOn (𝓡 3) (𝓡 3) ∞ (ψ m) U ∧
                 IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => ψ m x) ∧
                 ∀ k : ℕ, k ≤ m' → ∀ p ∈ riemannianBallOf H'.metric H'.basepoint r,
-                  metricPullbackError H' (postMetric F.observation (t (σ m))) (t (σ m))⁻¹ (ψ m) k p < δ) ∧
+                  Geometry.Hyperbolic.ckErr H' (postMetric F.observation (t (σ m))) (t (σ m))⁻¹ (ψ m) k p < δ) ∧
             ∃ (U : TopologicalSpace.Opens H.Carrier) (f : H.Carrier → H'.Carrier),
               riemannianClosedBallOf H.metric H.basepoint ξ⁻¹ ⊆ U ∧
               ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U ∧
               IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) ∧
               ∀ k : ℕ, k ≤ n' + 1 → ∀ p ∈ riemannianClosedBallOf H.metric H.basepoint ξ⁻¹,
-                LongTime.metricPullbackError H H'.metric 1 f k p < ξ / 3) :
+                Geometry.Hyperbolic.ckErr H H'.metric 1 f k p < ξ / 3) :
     ∀ (ξ : ℝ) (n' : ℕ), 0 < ξ → ∃ (ε R : ℝ) (k : ℕ), 0 < ε ∧ 0 < R ∧
       ∀ (t : ℕ → ℝ), Filter.Tendsto t Filter.atTop Filter.atTop →
       ∀ (q : (m : ℕ) → H.Carrier → (postStage F.observation (t m)).Carrier),
@@ -277,7 +277,7 @@ theorem exists_thick_limit_with_ck_close_embedding_of_sequential_compactness_at_
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ (q m) (riemannianBallOf H.metric H.basepoint (4 * R'')) ∧
         Set.InjOn (q m) (riemannianBallOf H.metric H.basepoint (4 * R'')) ∧
         ∀ k'' : ℕ, k'' ≤ k → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
-          metricPullbackError H (postMetric F.observation (t m)) (t m)⁻¹ (q m) k'' p < ε) →
+          Geometry.Hyperbolic.ckErr H (postMetric F.observation (t m)) (t m)⁻¹ (q m) k'' p < ε) →
       (∀ (i : Fin old) (ρ : ℝ), ∃ M : ℕ, ∀ m, M ≤ m → ∀ hi : sold i ≤ t m,
         q m H.basepoint ∉ mold i (t m) hi '' riemannianBallOf (Hold i).metric (Hold i).basepoint ρ) →
       ∃ σ : ℕ → ℕ, StrictMono σ ∧
@@ -294,13 +294,13 @@ theorem exists_thick_limit_with_ck_close_embedding_of_sequential_compactness_at_
               ContMDiffOn (𝓡 3) (𝓡 3) ∞ (ψ m) U ∧
               IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => ψ m x) ∧
               ∀ k : ℕ, k ≤ m' → ∀ p ∈ riemannianBallOf H'.metric H'.basepoint r,
-                metricPullbackError H' (postMetric F.observation (t (σ m))) (t (σ m))⁻¹ (ψ m) k p < δ) ∧
+                Geometry.Hyperbolic.ckErr H' (postMetric F.observation (t (σ m))) (t (σ m))⁻¹ (ψ m) k p < δ) ∧
           ∃ (U : TopologicalSpace.Opens H.Carrier) (f : H.Carrier → H'.Carrier),
             riemannianClosedBallOf H.metric H.basepoint ξ⁻¹ ⊆ U ∧
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U ∧
             IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) ∧
             ∀ k : ℕ, k ≤ n' + 1 → ∀ p ∈ riemannianClosedBallOf H.metric H.basepoint ξ⁻¹,
-              LongTime.metricPullbackError H H'.metric 1 f k p < ξ / 3 :=
+              Geometry.Hyperbolic.ckErr H H'.metric 1 f k p < ξ / 3 :=
   exists_thick_limit_with_ck_close_embedding F H wstar old Hold sold mold hEvt
     (thick_limit_regularity_at_basepoint F H wstar old Hold sold mold hw hcpt hthickW)
 

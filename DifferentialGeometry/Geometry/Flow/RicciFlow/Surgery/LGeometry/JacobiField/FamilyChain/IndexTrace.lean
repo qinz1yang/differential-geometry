@@ -201,7 +201,7 @@ theorem contMDiff_scaled (hP : ch.IsAdaptedFrame P) (l : Fin (Module.finrank ℝ
     {k : ℕ} (hk : k < ch.n) (b : ℝ) :
     ContMDiff 𝓘(ℝ, ℝ) ThreeModel.tangent ∞ (fun r => (TotalSpace.mk' ThreeSpace (ch.γ k r)
       ((r / b) • P l k r) : TangentBundle ThreeModel (ch.W k).X)) := fun t =>
-  contMDiffAt_totalSpace_smul (contDiff_id.div_const b).contMDiff.contMDiffAt
+  Geometry.Bundle.contMDiffAt_totalSpace_smul (contDiff_id.div_const b).contMDiff.contMDiffAt
     ((hP.1 l k hk).1 t)
 
 private theorem intervalIntegrable_lagrangian {k : ℕ} (hk : k < ch.n) :

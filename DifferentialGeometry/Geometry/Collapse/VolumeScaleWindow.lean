@@ -195,7 +195,7 @@ universe u
 
 theorem ClosedFamilyInstanceOriented.rhoWindow {K : ℕ} {D : ClosedEarlyData}
     {T : ClosedStaticThresholds D} {R : ClosedStaticRegister D T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (F : ClosedFamilyInstanceOriented K R M δ εr Λz) (p : M.X) :
     (∃ r, 0 < r ∧ r < 2 * F.ρ p ∧
         (ballVolume M.gX p r).toReal ≤ R.later.scale.w * r ^ 3) ∧

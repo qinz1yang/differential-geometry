@@ -69,7 +69,7 @@ theorem modelWindow_eq_intrinsic (R : ℝ) :
   rw [Geometry.Neck.StandardCap.distance_zero]
 
 theorem modelWindow_le_insertionBall {R B : ℝ} (hfit : R ≤ transitionEnd + B) :
-    modelWindow R ≤ insertionBall B := fun _ hx => hx.trans_le hfit
+    modelWindow R ≤ Geometry.Neck.insertionBall B := fun _ hx => hx.trans_le hfit
 
 def modelWindowMap {R B : ℝ} (hB : 0 < B) (hfit : R ≤ transitionEnd + B) :
     modelWindow R → InsertionQuotient hB :=
@@ -125,7 +125,7 @@ private theorem smoothEmbedding_into_attachment {B : ℝ} (hB : 0 < B)
     {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
     (f : M → InsertionQuotient hB)
     (hf : IsSmoothEmbedding I (𝓡 3) ∞
-      (radialCapAttachmentHomeomorph transitionEnd_pos hB ∘ f : M → insertionBall B)) :
+      (radialCapAttachmentHomeomorph transitionEnd_pos hB ∘ f : M → Geometry.Neck.insertionBall B)) :
     letI := radialCapAttachmentChartedSpace transitionEnd_pos hB
     IsSmoothEmbedding I (𝓡 3) ∞ f := by
   let := radialCapAttachmentChartedSpace transitionEnd_pos hB
@@ -161,10 +161,10 @@ theorem isSmoothEmbedding_modelWindowMap {R B : ℝ} (hB : 0 < B)
     IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (modelWindowMap hB hfit) := by
   apply smoothEmbedding_into_attachment hB
   have he : (radialCapAttachmentHomeomorph transitionEnd_pos hB ∘ modelWindowMap hB hfit :
-      modelWindow R → insertionBall B) = Opens.inclusion (modelWindow_le_insertionBall hfit) :=
+      modelWindow R → Geometry.Neck.insertionBall B) = Opens.inclusion (modelWindow_le_insertionBall hfit) :=
     funext (modelWindowMap_realization hB hfit)
   rw [he]
-  apply smoothEmbedding_into_open (insertionBall B)
+  apply smoothEmbedding_into_open (Geometry.Neck.insertionBall B)
   exact IsSmoothEmbedding.of_opens (modelWindow R)
 
 theorem modelWindowMap_mfderiv_realization {R B : ℝ} (hB : 0 < B)
@@ -173,7 +173,7 @@ theorem modelWindowMap_mfderiv_realization {R B : ℝ} (hB : 0 < B)
       (modelWindowMap hB hfit x) (mfderiv (𝓡 3) (𝓡 3) (modelWindowMap hB hfit) x v) = v := by
   let e := radialCapAttachmentDiffeomorph transitionEnd_pos hB
   have hj := (isSmoothEmbedding_modelWindowMap hB hfit).contMDiff
-  have he : (e ∘ modelWindowMap hB hfit : modelWindow R → insertionBall B) =
+  have he : (e ∘ modelWindowMap hB hfit : modelWindow R → Geometry.Neck.insertionBall B) =
       Opens.inclusion (modelWindow_le_insertionBall hfit) :=
     funext (modelWindowMap_realization hB hfit)
   have hd := mfderiv_comp_apply x (e.contMDiff.mdifferentiableAt (by decide))
@@ -259,7 +259,7 @@ theorem modelWindowPullback_insertedQuotientMetric {A B η R : ℝ}
     (hfit : R ≤ transitionEnd + B) :
     let hB : 0 < B := (mul_pos (by norm_num : (0 : ℝ) < 2) hA).trans hAB
     modelWindowPullback hB hfit (insertedQuotientMetric hA hAB hη h) =
-      (insertedMetric hA hAB hη h).restrictOpenOfSubset
+      (Geometry.Neck.insertedMetric hA hAB hη h).restrictOpenOfSubset
         (modelWindow_le_insertionBall hfit) := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
@@ -279,7 +279,7 @@ theorem normalizedDatum_modelWindowPullback
     (hfit : R ≤ transitionEnd + δ⁻¹) :
     modelWindowPullback (inv_pos.mpr d.precision_pos) hfit
       (scaleMetric (metricScalarAt g x₀) d.scalar_pos (d.positiveSideInsertionMetric hA hAB)) =
-      (insertedMetric hA hAB d.controlledMetric_cylinder_lower.1 d.controlledMetric).restrictOpenOfSubset
+      (Geometry.Neck.insertedMetric hA hAB d.controlledMetric_cylinder_lower.1 d.controlledMetric).restrictOpenOfSubset
         (modelWindow_le_insertionBall hfit) := by
   rw [d.positiveSideInsertionMetric_normalization]
   exact modelWindowPullback_insertedQuotientMetric hA hAB _ _ hfit
@@ -289,18 +289,18 @@ private local instance (O : Opens ModelWindow.E3) : SigmaCompactSpace O :=
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) O.isOpen)
 
 private theorem window_norm_le_ball {R B D : ℝ} (hfit : R ≤ transitionEnd + B)
-    (g : SmoothRiemannianMetric (𝓡 3) (insertionBall B)) (m : ℕ) :
+    (g : SmoothRiemannianMetric (𝓡 3) (Geometry.Neck.insertionBall B)) (m : ℕ) :
     metricDerivENormSupOn
       {x : modelWindow R | (riemannianEDistOf Geometry.Neck.StandardCap.metric 0 x.val).toReal < D} m
       (g.restrictOpenOfSubset (modelWindow_le_insertionBall hfit))
       (Geometry.Neck.StandardCap.metric.restrictOpen (modelWindow R)) (Geometry.Neck.StandardCap.metric.restrictOpen (modelWindow R)) ≤
-    metricDerivENormSupOn {x : insertionBall B | ‖x.val‖ ≤ transitionEnd + D} m
-      g (Geometry.Neck.StandardCap.metric.restrictOpen (insertionBall B)) (Geometry.Neck.StandardCap.metric.restrictOpen (insertionBall B)) := by
+    metricDerivENormSupOn {x : Geometry.Neck.insertionBall B | ‖x.val‖ ≤ transitionEnd + D} m
+      g (Geometry.Neck.StandardCap.metric.restrictOpen (Geometry.Neck.insertionBall B)) (Geometry.Neck.StandardCap.metric.restrictOpen (Geometry.Neck.insertionBall B)) := by
   apply (metricDerivENormSupOn_le_iff _ _ _ _ _ _).mpr
   intro j hj x hx
   have hn := DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm_flat
-    (modelWindow_le_insertionBall hfit) g (Geometry.Neck.StandardCap.metric.restrictOpen (insertionBall B))
-    (Geometry.Neck.StandardCap.metric.restrictOpen (insertionBall B)) j x
+    (modelWindow_le_insertionBall hfit) g (Geometry.Neck.StandardCap.metric.restrictOpen (Geometry.Neck.insertionBall B))
+    (Geometry.Neck.StandardCap.metric.restrictOpen (Geometry.Neck.insertionBall B)) j x
   rw [SmoothRiemannianMetric.restrictOpen_flat] at hn
   rw [hn]
   apply ofReal_metricDerivNorm_le_sup _ m _ _ _ hj

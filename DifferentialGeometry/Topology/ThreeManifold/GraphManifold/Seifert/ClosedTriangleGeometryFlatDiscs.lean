@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ClosedTriangle
 
-variable {σ : EuclidShape} (D : σ.toCompactShape.FoldData)
+variable {σ : Geometry.Euclidean.EuclidShape} (D : σ.toCompactShape.FoldData)
 
 section Constants
 
@@ -230,7 +230,7 @@ theorem wallSide_one_of_mem_discTwo {z : ℂ} (hz : z ∈ discTwo D) :
     3 * rhoZero σ < σ.wallSide 1 z := by
   have h := σ.abs_wallSide_sub_le 1 z σ.vertexTwo
   have hv : σ.wallSide 1 σ.vertexTwo = Real.sin σ.θ₃ * Real.sin σ.θ₁ := by
-    rw [EuclidShape.wallSide_one_apply, EuclidShape.vertexTwo, ofReal_re, ofReal_im]
+    rw [Geometry.Euclidean.EuclidShape.wallSide_one_apply, Geometry.Euclidean.EuclidShape.vertexTwo, ofReal_re, ofReal_im]
     ring
   rw [hv] at h
   have hr := radTwo_le_rhoZero D
@@ -243,7 +243,7 @@ theorem wallSide_two_of_mem_discThree {z : ℂ} (hz : z ∈ discThree D) :
     3 * rhoZero σ < σ.wallSide 2 z := by
   have h := σ.abs_wallSide_sub_le 2 z 0
   have hv : σ.wallSide 2 0 = Real.sin σ.θ₁ * Real.sin σ.θ₂ := by
-    rw [EuclidShape.wallSide_two_apply]
+    rw [Geometry.Euclidean.EuclidShape.wallSide_two_apply]
     simp
   rw [hv, sub_zero] at h
   have hr := radThree_le_rhoZero D

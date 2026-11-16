@@ -35,8 +35,8 @@ theorem re_rot_nonneg {θ : ℝ} (hθ : 0 < θ) (hθ' : θ ≤ Real.pi / 2) {w :
     (h2 : (exp (-((θ : ℂ) * I)) * w).im ≤ 0) : 0 ≤ (exp (-((θ : ℂ) * I)) * w).re := by
   rw [DifferentialGeometry.Geometry.Hyperbolic.exp_neg_ofReal_mul_I_eq] at h2 ⊢
   simp only [mul_im, mul_re, sub_re, sub_im, ofReal_re, ofReal_im, I_re, I_im] at h2 ⊢
-  have hs := EuclidShape.sin_pos_aux hθ hθ'
-  have hc := EuclidShape.cos_nonneg_aux hθ hθ'
+  have hs := Geometry.Euclidean.EuclidShape.sin_pos_aux hθ hθ'
+  have hc := Geometry.Euclidean.EuclidShape.cos_nonneg_aux hθ hθ'
   have hx : 0 ≤ w.re := by nlinarith
   nlinarith
 
@@ -123,7 +123,7 @@ theorem det_fderiv_bridgeTwo_pos {z : ℂ} (hz : z ∈ domOneTwo σ)
   have hρN : HasDerivAt (fun t : ℝ => hd σ 0 (z + t * hrad σ.vertexOne z)) (hd σ 0 z) 0 :=
     hasDerivAt_norm_mob_hrad hv1 hz1 hm0
   have key := Analysis.det_fderiv_polar (c := ((3 / 2 : ℝ) : ℂ)) hS hρ hΘd
-    (hasDerivAt_hcirc hv1 hz1) (hcirc_zero hv1 hz1) hργ hΘγ hρN (EuclidShape.hasDerivAt_comp_ray hΘd)
+    (hasDerivAt_hcirc hv1 hz1) (hcirc_zero hv1 hz1) hργ hΘγ hρN (Geometry.Euclidean.EuclidShape.hasDerivAt_comp_ray hΘd)
   rw [cross_I_mul] at key
   have hN : 0 < ‖hrad σ.vertexOne z‖ ^ 2 := by
     have := norm_pos_iff.2 (hrad_ne_zero hv1 hz1 hm0)
@@ -136,7 +136,7 @@ theorem det_fderiv_bridgeTwo_pos {z : ℂ} (hz : z ∈ domOneTwo σ)
     have : 0 < 1 - tauOne σ ^ 2 := by nlinarith
     unfold compactProfileSlope
     positivity
-  exact EuclidShape.det_pos_of_polar hN key (by positivity)
+  exact Geometry.Euclidean.EuclidShape.det_pos_of_polar hN key (by positivity)
 
 theorem bridgeOne_polar {z : ℂ} (hz : z ∈ domOneThree σ) :
     bridgeOne σ z = ((0 : ℝ) : ℂ) + (modThree σ z : ℂ) * exp ((angleOneAtThree σ z : ℂ) * I) := by
@@ -180,7 +180,7 @@ theorem det_fderiv_bridgeOne_pos {z : ℂ} (hz : z ∈ domOneThree σ) :
     simp only [mob_zero_left] at this
     exact this
   have key := Analysis.det_fderiv_polar (c := ((0 : ℝ) : ℂ)) hS hρ hΘd
-    (hasDerivAt_hcirc h00 hz1) (hcirc_zero h00 hz1) hργ hΘγ hρN (EuclidShape.hasDerivAt_comp_ray hΘd)
+    (hasDerivAt_hcirc h00 hz1) (hcirc_zero h00 hz1) hργ hΘγ hρN (Geometry.Euclidean.EuclidShape.hasDerivAt_comp_ray hΘd)
   rw [cross_I_mul] at key
   have hN : 0 < ‖hrad 0 z‖ ^ 2 := by
     have := norm_pos_iff.2 (hrad_ne_zero h00 hz1 hm0)
@@ -198,7 +198,7 @@ theorem det_fderiv_bridgeOne_pos {z : ℂ} (hz : z ∈ domOneThree σ) :
     have := mul_pos_of_neg_of_neg (neg_neg_of_pos hS') hD0
     have := mul_pos hS0 this
     nlinarith
-  exact EuclidShape.det_pos_of_polar hN key hpos
+  exact Geometry.Euclidean.EuclidShape.det_pos_of_polar hN key hpos
 
 theorem bridgeZero_polar {z : ℂ} (hz : z ∈ domZeroThree σ) :
     bridgeZero σ z = ((0 : ℝ) : ℂ) + (modThree σ z : ℂ) * exp ((angleZeroAtThree σ z : ℂ) * I) := by
@@ -242,7 +242,7 @@ theorem det_fderiv_bridgeZero_pos {z : ℂ} (hz : z ∈ domZeroThree σ) :
     simp only [mob_zero_left] at this
     exact this
   have key := Analysis.det_fderiv_polar (c := ((0 : ℝ) : ℂ)) hS hρ hΘd
-    (hasDerivAt_hcirc h00 hz1) (hcirc_zero h00 hz1) hργ hΘγ hρN (EuclidShape.hasDerivAt_comp_ray hΘd)
+    (hasDerivAt_hcirc h00 hz1) (hcirc_zero h00 hz1) hργ hΘγ hρN (Geometry.Euclidean.EuclidShape.hasDerivAt_comp_ray hΘd)
   rw [cross_I_mul] at key
   have hN : 0 < ‖hrad 0 z‖ ^ 2 := by
     have := norm_pos_iff.2 (hrad_ne_zero h00 hz1 hm0)
@@ -260,7 +260,7 @@ theorem det_fderiv_bridgeZero_pos {z : ℂ} (hz : z ∈ domZeroThree σ) :
     have := mul_pos_of_neg_of_neg (neg_neg_of_pos hS') hD0
     have := mul_pos hS0 this
     nlinarith
-  exact EuclidShape.det_pos_of_polar hN key hpos
+  exact Geometry.Euclidean.EuclidShape.det_pos_of_polar hN key hpos
 
 theorem rotOne_ne_zero {z : ℂ} (hz : ‖z‖ < 1) (h1 : z ≠ σ.vertexOne) : σ.rotOne z ≠ 0 := by
   intro h0

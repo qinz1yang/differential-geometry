@@ -91,8 +91,8 @@ theorem exists_edgeDiskCollar_threshold {Δ σ ε μ τ : ℝ} {Λ : ℝ≥0} (h
     c.closedBall_subset_domain c.contMDiffOn_coord c.lipschitz c.value c.test
   have hr0 := hrow (-(2 * Δ)) (2 * Δ) (by linarith) ⟨by linarith, by linarith⟩ (by linarith)
   obtain ⟨hΨ, hB, hreg, hregb, hrest⟩ := hr0
-  let _ := chartedSpaceTransHomeomorph (M := O) euclideanThreeProdHomeomorph
-  have _ : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ O := edgeSource_isManifold
+  let _ := chartedSpaceTransHomeomorph (M := O) Manifold.euclideanThreeProdHomeomorph
+  have _ : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ O := Manifold.edgeSource_isManifold
   let _ := regularSublevelChartedSpace finrank_real_prod_euclideanTwo hΨ hB hreg hregb
   obtain ⟨hdisk, -, -, -, hbd⟩ := hrest
   have hρb : ∀ x ∈ ball c.center (100 * Δ), 0 < ρ x ∧ ρ x ≤ 1 + 1 / 10 ^ 6 := by

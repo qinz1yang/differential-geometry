@@ -85,7 +85,7 @@ theorem exists_smoothDisk_sequence_tendsto_area_of_diskArea_eq_leastArea
     (hupper : PlateauDiskDensityAreaUpperApproximation (I := I) (Q := Q) g γ.toContinuousLoop)
     (hctr : IsContractibleLoop γ.toContinuousLoop)
     (v : DiskCompetitor g γ.toContinuousLoop)
-    (hv : diskArea g v.1.map = leastArea g γ.toContinuousLoop hctr (γ.isLipschitz g)) :
+    (hv : diskArea g v.1.map = Area.FreeLoop.leastArea g γ.toContinuousLoop hctr (γ.isLipschitz g)) :
     ∃ w : ℕ → SmoothDisk (I := I) (Q := Q),
       (∀ j theta, (w j).map (diskBoundary theta) = γ theta) ∧
         Tendsto (fun j => diskArea g (w j).map) atTop (𝓝 (diskArea g v.1.map)) := by
@@ -94,7 +94,7 @@ theorem exists_smoothDisk_sequence_tendsto_area_of_diskArea_eq_leastArea
   intro u hu
   rw [hv]
   obtain ⟨ulip, hulip⟩ := u.exists_lipschitz g
-  simpa only [hulip] using leastArea_le_competitor g γ.toContinuousLoop hctr (γ.isLipschitz g)
+  simpa only [hulip] using Area.FreeLoop.leastArea_le_competitor g γ.toContinuousLoop hctr (γ.isLipschitz g)
     ⟨ulip, fun theta => by rw [hulip]; exact hu theta⟩
 
 omit hSigma in
@@ -108,12 +108,12 @@ theorem diskArea_eq_leastArea_of_minimizingSmoothDisk_and_areaUpperApproximation
     (hmin : ∀ v : SmoothDisk (I := I) (Q := Q),
       (∀ theta, v.map (diskBoundary theta) = γ theta) →
         diskArea g u.map ≤ diskArea g v.map) :
-    diskArea g u.map = leastArea g γ.toContinuousLoop hctr (γ.isLipschitz g) := by
+    diskArea g u.map = Area.FreeLoop.leastArea g γ.toContinuousLoop hctr (γ.isLipschitz g) := by
   apply le_antisymm
   · refine le_of_forall_pos_le_add fun epsilon hepsilon => ?_
     have hbound : diskArea g u.map - epsilon ≤
-        leastArea g γ.toContinuousLoop hctr (γ.isLipschitz g) := by
-      apply le_csInf (competitorAreas_nonempty g γ.toContinuousLoop hctr (γ.isLipschitz g))
+        Area.FreeLoop.leastArea g γ.toContinuousLoop hctr (γ.isLipschitz g) := by
+      apply le_csInf (Area.FreeLoop.competitorAreas_nonempty g γ.toContinuousLoop hctr (γ.isLipschitz g))
       rintro _ ⟨v, rfl⟩
       obtain ⟨w, hw, hle⟩ := hupper v (epsilon / 2) (half_pos hepsilon)
       exact sub_le_iff_le_add.mpr
@@ -124,7 +124,7 @@ theorem diskArea_eq_leastArea_of_minimizingSmoothDisk_and_areaUpperApproximation
         γ.toContinuousLoop (sigma.map theta) := by
       simpa only [hulip] using htrace
     obtain ⟨v, hv⟩ := zero_area_trace_annulus g γ hγ sigma ulip htracelip
-    have hle := leastArea_le_competitor g γ.toContinuousLoop hctr (γ.isLipschitz g) v
+    have hle := Area.FreeLoop.leastArea_le_competitor g γ.toContinuousLoop hctr (γ.isLipschitz g) v
     simpa only [hv, hulip] using hle
 
 omit hT2 hCompact hBoundary hSigma in
@@ -191,12 +191,12 @@ theorem diskArea_eq_leastArea_of_minimizingSmoothDisk_of_areaUpperApproximation
         DifferentialGeometry.Geometry.Measure.diskArea g u.map ≤ DifferentialGeometry.Geometry.Measure.diskArea g v.map)
     (hupper : Width.PlateauDiskDensityAreaUpperApproximation (I := I) (Q := M) g
       γ.toContinuousLoop) :
-    DifferentialGeometry.Geometry.Measure.diskArea g u.map = Width.leastArea g γ.toContinuousLoop hctr (γ.isLipschitz g) := by
+    DifferentialGeometry.Geometry.Measure.diskArea g u.map = Area.FreeLoop.leastArea g γ.toContinuousLoop hctr (γ.isLipschitz g) := by
   apply le_antisymm
   · refine le_of_forall_pos_le_add fun epsilon hepsilon => ?_
     have hbound : DifferentialGeometry.Geometry.Measure.diskArea g u.map - epsilon ≤
-        Width.leastArea g γ.toContinuousLoop hctr (γ.isLipschitz g) := by
-      apply le_csInf (Width.competitorAreas_nonempty g γ.toContinuousLoop hctr
+        Area.FreeLoop.leastArea g γ.toContinuousLoop hctr (γ.isLipschitz g) := by
+      apply le_csInf (Area.FreeLoop.competitorAreas_nonempty g γ.toContinuousLoop hctr
         (γ.isLipschitz g))
       rintro _ ⟨v, rfl⟩
       obtain ⟨w, hw, hle⟩ := hupper v (epsilon / 2) (half_pos hepsilon)
@@ -208,7 +208,7 @@ theorem diskArea_eq_leastArea_of_minimizingSmoothDisk_of_areaUpperApproximation
         γ.toContinuousLoop (sigma.map theta) := by
       simpa only [hulip] using htrace
     obtain ⟨v, hv⟩ := Width.zero_area_trace_annulus g γ hγ sigma ulip htracelip
-    have hle := Width.leastArea_le_competitor g γ.toContinuousLoop hctr (γ.isLipschitz g) v
+    have hle := Area.FreeLoop.leastArea_le_competitor g γ.toContinuousLoop hctr (γ.isLipschitz g) v
     simpa only [hv, hulip] using hle
 
 theorem exists_diskCompetitor_area_eq_leastArea_of_minimizingSmoothDisk_and_areaUpperApproximation
@@ -226,7 +226,7 @@ theorem exists_diskCompetitor_area_eq_leastArea_of_minimizingSmoothDisk_and_area
       γ.toContinuousLoop) :
     ∃ w : DifferentialGeometry.Geometry.Measure.DiskCompetitor g γ.toContinuousLoop,
       DifferentialGeometry.Geometry.Measure.diskArea g w.1.map =
-        Width.leastArea g γ.toContinuousLoop hctr (γ.isLipschitz g) := by
+        Area.FreeLoop.leastArea g γ.toContinuousLoop hctr (γ.isLipschitz g) := by
   have hA := diskArea_eq_leastArea_of_minimizingSmoothDisk_of_areaUpperApproximation g γ hγ hctr
     u sigma htrace hmin hupper
   obtain ⟨ulip, hulip⟩ := u.exists_lipschitz g

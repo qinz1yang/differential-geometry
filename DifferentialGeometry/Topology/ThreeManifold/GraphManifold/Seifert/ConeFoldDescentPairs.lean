@@ -22,11 +22,11 @@ theorem eq_of_coe_logPoint_eq_of_two_eq {p p' : ModelCoordinates}
   exact h.symm
 
 theorem eq_vertex_of_coneDisc_eq_zero {v w : ℂ} (hv : 0 < v.im) (hw : 0 < w.im)
-    (h : coneDisc v w = 0) : w = v := by
-  rw [coneDisc, div_eq_zero_iff] at h
+    (h : Hyperbolic.coneDisc v w = 0) : w = v := by
+  rw [Hyperbolic.coneDisc, div_eq_zero_iff] at h
   rcases h with h | h
   · exact sub_eq_zero.1 h
-  · exact absurd h (sub_conj_ne_zero hv hw)
+  · exact absurd h (Hyperbolic.sub_conj_ne_zero hv hw)
 
 theorem tubeOf_conj (c : ConeFilling) (w : ℂ) (s : ℝ) :
     c.tubeOf.{u} (conj w) (-s) = ConeShape.FoldData.conjMap (c.tubeOf w s) := by
@@ -191,7 +191,7 @@ theorem mem_descentDomain_of_patches {p : ModelCoordinates}
   D.patches_subset_descentBase c hθ hp
 
 theorem coneDisc_refl_one_norm (z : ℂ) :
-    ‖coneDisc σ.vertexOne (σ.refl 1 z)‖ = ‖coneDisc σ.vertexOne z‖ := by
+    ‖Hyperbolic.coneDisc σ.vertexOne (σ.refl 1 z)‖ = ‖Hyperbolic.coneDisc σ.vertexOne z‖ := by
   rw [σ.coneDisc_vertexOne_refl_one, Complex.norm_conj]
 
 theorem refl_one_mem_patchDisc {z : ℂ} (hz : z ∈ D.patchDisc c hθ) :
@@ -310,9 +310,9 @@ theorem foldRel_wallTwo (hσ : σ.θ₂ = 0) {y : ModelCoordinates}
   exact D.refl_two_mem_patchTwo hp
 
 theorem coneDisc_screw (k : ℤ) (t : ℝ) (p : ModelCoordinates) :
-    coneDisc σ.vertexOne (logPoint (screwLift σ.vertexOne σ.vertexOne_im_pos
+    Hyperbolic.coneDisc σ.vertexOne (logPoint (screwLift σ.vertexOne σ.vertexOne_im_pos
       (Real.pi * k / c.p) t p)) =
-      (Circle.exp (2 * Real.pi * k / c.p) : ℂ) * coneDisc σ.vertexOne (logPoint p) := by
+      (Circle.exp (2 * Real.pi * k / c.p) : ℂ) * Hyperbolic.coneDisc σ.vertexOne (logPoint p) := by
   rw [coneDisc_screwLift, Circle.coe_exp]
   congr 2
   push_cast

@@ -111,14 +111,14 @@ theorem exists_height_bigon (Φ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
     simp only [Int.cast_one] at this
     simp only [hxdef, this]
   have hderiv (t : ℝ) : deriv g t = deriv (fun u => (γ u).2) t := deriv_sub_const σ
-  have htr' : ∀ t ∈ crossSet g, deriv g t ≠ 0 := by
+  have htr' : ∀ t ∈ Analysis.crossSet g, deriv g t ≠ 0 := by
     rintro t ⟨k, hk⟩
     rw [hderiv]
     exact htr t k (by simp only [hgdef] at hk; linarith)
-  have hne' : (crossSet g).Nonempty := by
+  have hne' : (Analysis.crossSet g).Nonempty := by
     obtain ⟨t, k, hk⟩ := hne
     exact ⟨t, k, by simp only [hgdef]; linarith⟩
-  obtain ⟨a, b, hab, hmin⟩ := exists_minimal_upperArc hgc hper hgd htr' hne' hx
+  obtain ⟨a, b, hab, hmin⟩ := Analysis.exists_minimal_upperArc hgc hper hgd htr' hne' hx
   obtain ⟨k, hk⟩ := hab.level
   set c := σ + (k : ℝ) with hcdef
   have hga : (γ a).2 = c := by simp only [hgdef] at hk; linarith
@@ -127,8 +127,8 @@ theorem exists_height_bigon (Φ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
     simp only [hgdef] at this hk
     linarith
   have hHd (t : ℝ) : HasDerivAt g (deriv g t) t := (hgd t).hasDerivAt
-  have hcross_a : a ∈ crossSet g := ⟨k, hk⟩
-  have hcross_b : b ∈ crossSet g := ⟨k, hab.same.trans hk⟩
+  have hcross_a : a ∈ Analysis.crossSet g := ⟨k, hk⟩
+  have hcross_b : b ∈ Analysis.crossSet g := ⟨k, hab.same.trans hk⟩
   have hdpos : 0 < deriv g a := by
     by_contra hle
     push Not at hle
@@ -235,7 +235,7 @@ theorem exists_height_bigon (Φ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
       change (Φ (b', i)).2 = c at hb'
       rw [hΓ] at ha' hb'
       simp only at ha' hb'
-      have hup : IsUpperArc g a' b' := by
+      have hup : Analysis.IsUpperArc g a' b' := by
         refine ⟨hab', ⟨k - i, by simp only [hgdef]; push_cast; linarith⟩,
           by simp only [hgdef]; linarith, fun u hu => ?_⟩
         have := hbetw u hu

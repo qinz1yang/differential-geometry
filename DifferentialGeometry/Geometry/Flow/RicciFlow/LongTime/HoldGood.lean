@@ -40,7 +40,7 @@ theorem oldGood_of_single {P : OrientedThreeStage.{u}} {g : P.Metric}
       (2 * (αo i t)⁻¹) ⊆ sourceSlice (Ωo i) t)
     (hck : ∀ i t (ht : sold i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(αo i t)⁻¹⌉₊ →
       ∀ p ∈ riemannianBallOf (Hold i).metric (Hold i).basepoint (2 * (αo i t)⁻¹),
-        LongTime.metricPullbackError (Hold i) (postMetric F.observation t) t⁻¹ (mold i t ht) k p < αo i t) :
+        Geometry.Hyperbolic.ckErr (Hold i) (postMetric F.observation t) t⁻¹ (mold i t ht) k p < αo i t) :
   ∃ α : Fin old → ℝ → ℝ, (∀ i t, 0 < α i t) ∧
       (∀ i, Filter.Tendsto (α i) Filter.atTop (nhds 0)) ∧
       (∀ i t (hi : sold i ≤ t), ∃ U : TopologicalSpace.Opens (Hold i).Carrier,
@@ -49,7 +49,7 @@ theorem oldGood_of_single {P : OrientedThreeStage.{u}} {g : P.Metric}
         IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => mold i t hi x) ∧
         ∀ k : ℕ, k ≤ ⌈(α i t)⁻¹⌉₊ →
           ∀ p ∈ riemannianBallOf (Hold i).metric (Hold i).basepoint (2 * (α i t)⁻¹),
-          metricPullbackError (Hold i) (postMetric F.observation t) t⁻¹ (mold i t hi) k p < α i t)
+          Geometry.Hyperbolic.ckErr (Hold i) (postMetric F.observation t) t⁻¹ (mold i t hi) k p < α i t)
     := by
   classical
   refine ⟨fun i t => if sold i ≤ t then αo i t else 1, ?_, ?_, ?_⟩

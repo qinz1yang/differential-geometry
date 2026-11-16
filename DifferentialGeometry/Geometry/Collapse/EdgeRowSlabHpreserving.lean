@@ -74,8 +74,8 @@ theorem edgeRowSlab_disk_bundle_of_estimates_Hpreserving
     (hprop : ∀ K : Set ℝ, IsCompact K → K ⊆ Ioo (-(4 * Δ)) (4 * Δ) →
       IsCompact ((fun y : O => f y) ⁻¹' K ∩ {y : O | 0 ≤ 4 * Δ - H y}))
     {a₀ b₀ : ℝ} (ha₀ : -(4 * Δ) < a₀) (h0 : (0 : ℝ) ∈ Ioo a₀ b₀) (hb₀ : b₀ < 4 * Δ) :
-    letI := chartedSpaceTransHomeomorph (M := O) euclideanThreeProdHomeomorph
-    letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ O := edgeSource_isManifold
+    letI := chartedSpaceTransHomeomorph (M := O) Manifold.euclideanThreeProdHomeomorph
+    letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ O := Manifold.edgeSource_isManifold
     ∃ (hΨ : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ) ∞ (fun y : O => f y))
       (hB : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ) ∞ (fun y : O => 4 * Δ - H y))
       (hreg : ∀ y : O, f y = 0 → 0 ≤ 4 * Δ - H y →

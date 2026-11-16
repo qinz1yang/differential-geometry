@@ -24,7 +24,7 @@ section Gate
 
 variable (K : ℕ) (hres : ∀ (T : ClosedStaticThresholds (earlyDataShared K))
       (R : ClosedStaticRegister (earlyDataShared K) T) (W : CompactCarrier.{0})
-      (g : SmoothRiemannianMetric W.model W.Carrier) (M : ClosedModel W g) (δ εr Λz : ℝ)
+      (g : SmoothRiemannianMetric W.model W.Carrier) (M : Boundary.ClosedModel W g) (δ εr Λz : ℝ)
       (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (N : ClosedRowsNumerics S)
       (B : ClosedStageBases S)
       (Htail : ClosedCutDecompositionFacts (S.goodCut B N.strategy_below N.eps_lt)),
@@ -51,7 +51,7 @@ include hres
 theorem closed_rowsAt_all_of_residuals :
     ∀ (T : ClosedStaticThresholds (earlyDataShared K))
       (R : ClosedStaticRegister (earlyDataShared K) T) (W : CompactCarrier.{0})
-      (g : SmoothRiemannianMetric W.model W.Carrier) (M : ClosedModel W g) (δ εr Λz : ℝ)
+      (g : SmoothRiemannianMetric W.model W.Carrier) (M : Boundary.ClosedModel W g) (δ εr Λz : ℝ)
       (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (N : ClosedRowsNumerics S)
       (B : ClosedStageBases S),
       ClosedCutDecompositionFacts (S.goodCut B N.strategy_below N.eps_lt) →

@@ -16,49 +16,49 @@ open scoped ComplexConjugate ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem coneDisc_ne_zero {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) (hzv : z ≠ v) :
-    coneDisc v z ≠ 0 :=
-  div_ne_zero (sub_ne_zero.2 hzv) (sub_conj_ne_zero hv hz)
+    Geometry.Hyperbolic.coneDisc v z ≠ 0 :=
+  div_ne_zero (sub_ne_zero.2 hzv) (Geometry.Hyperbolic.sub_conj_ne_zero hv hz)
 
 theorem contDiffAt_coneHeight {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) (hzv : z ≠ v) :
-    ContDiffAt ℝ ∞ (coneHeight v) z := by
-  have hd : ContDiffAt ℝ ∞ (coneDisc v) z := (contDiffAt_coneDisc hv hz).restrict_scalars ℝ
+    ContDiffAt ℝ ∞ (Geometry.Hyperbolic.coneHeight v) z := by
+  have hd : ContDiffAt ℝ ∞ (Geometry.Hyperbolic.coneDisc v) z := (contDiffAt_coneDisc hv hz).restrict_scalars ℝ
   have h := hd.norm ℝ (coneDisc_ne_zero hv hz hzv)
-  have h1 : 1 - ‖coneDisc v z‖ ≠ 0 := (sub_pos.2 (norm_coneDisc_lt_one hv hz)).ne'
+  have h1 : 1 - ‖Geometry.Hyperbolic.coneDisc v z‖ ≠ 0 := (sub_pos.2 (Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz)).ne'
   exact (contDiffAt_const.mul (contDiffAt_const.add h)).div (contDiffAt_const.sub h) h1
 
 theorem coneHeight_deriv_factor_neg {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) (hzv : z ≠ v) :
-    -(4 * z.im * v.im) / ((1 - ‖coneDisc v z‖) ^ 2 * ‖coneDisc v z‖ * normSq (z - conj v)) < 0 := by
-  have hr1 := norm_coneDisc_lt_one hv hz
-  have hr0 : 0 < ‖coneDisc v z‖ := norm_pos_iff.2 (coneDisc_ne_zero hv hz hzv)
-  have hN := normSq_sub_conj_pos hv hz
-  have h1 : 0 < 1 - ‖coneDisc v z‖ := by linarith
+    -(4 * z.im * v.im) / ((1 - ‖Geometry.Hyperbolic.coneDisc v z‖) ^ 2 * ‖Geometry.Hyperbolic.coneDisc v z‖ * normSq (z - conj v)) < 0 := by
+  have hr1 := Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz
+  have hr0 : 0 < ‖Geometry.Hyperbolic.coneDisc v z‖ := norm_pos_iff.2 (coneDisc_ne_zero hv hz hzv)
+  have hN := Geometry.Hyperbolic.normSq_sub_conj_pos hv hz
+  have h1 : 0 < 1 - ‖Geometry.Hyperbolic.coneDisc v z‖ := by linarith
   apply div_neg_of_neg_of_pos (by nlinarith)
   positivity
 
 theorem exists_hasDerivAt_coneHeight_nonpos {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im)
     (hzv : z ≠ v) (hx : z.re ≤ v.re) :
-    ∃ d : ℝ, d ≤ 0 ∧ HasDerivAt (fun t : ℝ => coneHeight v (z + t)) d 0 := by
+    ∃ d : ℝ, d ≤ 0 ∧ HasDerivAt (fun t : ℝ => Geometry.Hyperbolic.coneHeight v (z + t)) d 0 := by
   refine ⟨_, ?_, hasDerivAt_coneHeight_horizontal hv hz hzv⟩
   have hf := coneHeight_deriv_factor_neg hv hz hzv
-  have hN := normSq_sub_conj_pos hv hz
-  have hI : 0 ≤ (coneDisc v z).im := by
-    have e := im_coneDisc_mul v z
+  have hN := Geometry.Hyperbolic.normSq_sub_conj_pos hv hz
+  have hI : 0 ≤ (Geometry.Hyperbolic.coneDisc v z).im := by
+    have e := Geometry.Hyperbolic.im_coneDisc_mul v z
     by_contra hc
-    have : (coneDisc v z).im * normSq (z - conj v) < 0 :=
+    have : (Geometry.Hyperbolic.coneDisc v z).im * normSq (z - conj v) < 0 :=
       mul_neg_of_neg_of_pos (not_le.1 hc) hN
     nlinarith
   exact mul_nonpos_of_nonneg_of_nonpos hI hf.le
 
 theorem exists_hasDerivAt_coneHeight_nonneg {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im)
     (hzv : z ≠ v) (hx : v.re ≤ z.re) :
-    ∃ d : ℝ, 0 ≤ d ∧ HasDerivAt (fun t : ℝ => coneHeight v (z + t)) d 0 := by
+    ∃ d : ℝ, 0 ≤ d ∧ HasDerivAt (fun t : ℝ => Geometry.Hyperbolic.coneHeight v (z + t)) d 0 := by
   refine ⟨_, ?_, hasDerivAt_coneHeight_horizontal hv hz hzv⟩
   have hf := coneHeight_deriv_factor_neg hv hz hzv
-  have hN := normSq_sub_conj_pos hv hz
-  have hI : (coneDisc v z).im ≤ 0 := by
-    have e := im_coneDisc_mul v z
+  have hN := Geometry.Hyperbolic.normSq_sub_conj_pos hv hz
+  have hI : (Geometry.Hyperbolic.coneDisc v z).im ≤ 0 := by
+    have e := Geometry.Hyperbolic.im_coneDisc_mul v z
     by_contra hc
-    have : 0 < (coneDisc v z).im * normSq (z - conj v) := mul_pos (not_le.1 hc) hN
+    have : 0 < (Geometry.Hyperbolic.coneDisc v z).im * normSq (z - conj v) := mul_pos (not_le.1 hc) hN
     nlinarith
   exact mul_nonneg_of_nonpos_of_nonpos hI hf.le
 
@@ -203,7 +203,7 @@ theorem exists_hasDerivAt_blendFn {z : ℂ} (hz : 0 < z.im) (h1 : z ≠ σ.verte
   obtain ⟨d₁, hd₁, h₁⟩ := exists_hasDerivAt_coneHeight_nonpos σ.vertexOne_im_pos hz h1
     (by rw [vertexOne_re]; exact hxW)
   obtain ⟨d₂, hd₂, h₂⟩ := σ.exists_hasDerivAt_etaTwo_nonneg hz h2 hx0
-  have e1 := coneHeight_pos σ.vertexOne_im_pos hz
+  have e1 := Geometry.Hyperbolic.coneHeight_pos σ.vertexOne_im_pos hz
   have e2 := σ.etaTwo_pos hz
   have hW := σ.width_pos
   have hlin : HasDerivAt (fun t : ℝ => 2 * (z + t).re / σ.width - 1) (2 / σ.width) 0 := by
@@ -215,27 +215,27 @@ theorem exists_hasDerivAt_blendFn {z : ℂ} (hz : 0 < z.im) (h1 : z ≠ σ.verte
     rw [this]
     simpa using ((hasDerivAt_id' (0 : ℝ)).const_mul (2 / σ.width)).add_const
       (2 * z.re / σ.width - 1)
-  have hne : σ.etaTwo (z + ((0 : ℝ) : ℂ)) + coneHeight σ.vertexOne (z + ((0 : ℝ) : ℂ)) ≠ 0 := by
+  have hne : σ.etaTwo (z + ((0 : ℝ) : ℂ)) + Geometry.Hyperbolic.coneHeight σ.vertexOne (z + ((0 : ℝ) : ℂ)) ≠ 0 := by
     simp only [ofReal_zero, add_zero]
     linarith
   have hq := ((h₂.sub h₁).div (h₂.add h₁) hne).const_mul 42
   have h := hlin.add hq
   have h' : HasDerivAt (fun t : ℝ => σ.blendFn (z + t)) (2 / σ.width + 42 *
-      (((d₂ - d₁) * (σ.etaTwo z + coneHeight σ.vertexOne z) -
-        (σ.etaTwo z - coneHeight σ.vertexOne z) * (d₂ + d₁)) /
-        (σ.etaTwo z + coneHeight σ.vertexOne z) ^ 2)) 0 := by
+      (((d₂ - d₁) * (σ.etaTwo z + Geometry.Hyperbolic.coneHeight σ.vertexOne z) -
+        (σ.etaTwo z - Geometry.Hyperbolic.coneHeight σ.vertexOne z) * (d₂ + d₁)) /
+        (σ.etaTwo z + Geometry.Hyperbolic.coneHeight σ.vertexOne z) ^ 2)) 0 := by
     convert h using 1
     · funext t
       simp only [blendFn, Pi.add_apply, Pi.sub_apply, Pi.div_apply]
       ring
     · simp
   refine ⟨_, ?_, h'⟩
-  have hnum : 0 ≤ (d₂ - d₁) * (σ.etaTwo z + coneHeight σ.vertexOne z) -
-      (σ.etaTwo z - coneHeight σ.vertexOne z) * (d₂ + d₁) := by
+  have hnum : 0 ≤ (d₂ - d₁) * (σ.etaTwo z + Geometry.Hyperbolic.coneHeight σ.vertexOne z) -
+      (σ.etaTwo z - Geometry.Hyperbolic.coneHeight σ.vertexOne z) * (d₂ + d₁) := by
     nlinarith [mul_nonneg e1.le hd₂, mul_nonneg e2.le (neg_nonneg.2 hd₁)]
-  have : 0 ≤ 42 * (((d₂ - d₁) * (σ.etaTwo z + coneHeight σ.vertexOne z) -
-      (σ.etaTwo z - coneHeight σ.vertexOne z) * (d₂ + d₁)) /
-      (σ.etaTwo z + coneHeight σ.vertexOne z) ^ 2) := by positivity
+  have : 0 ≤ 42 * (((d₂ - d₁) * (σ.etaTwo z + Geometry.Hyperbolic.coneHeight σ.vertexOne z) -
+      (σ.etaTwo z - Geometry.Hyperbolic.coneHeight σ.vertexOne z) * (d₂ + d₁)) /
+      (σ.etaTwo z + Geometry.Hyperbolic.coneHeight σ.vertexOne z) ^ 2) := by positivity
   have : 0 < 2 / σ.width := by positivity
   linarith
 

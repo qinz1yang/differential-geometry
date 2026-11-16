@@ -202,14 +202,14 @@ theorem boundaryPort_orientation_symm {S : CompactCarrier.{u}}
       (Torus × EuclideanHalfSpace 1) S.Carrier ∞)
     (hc : c.source = halfCollarSource)
     (O : ManifoldOrientation halfCollarModel surgeryHalfDomain 3)
-    (hO : ∀ p, Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv c
+    (hO : ∀ p, Orientation.map (Fin 3) (Manifold.carrierSurgeryPatchTangentEquiv c
       (hc.symm ▸ (show p.val ∈ halfCollarSource from p.property)))
       (O.orientation p) = S.orientation.orientation (c p.val)) (p : surgeryHalfDomain) :
-    Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv c
+    Orientation.map (Fin 3) (Manifold.carrierSurgeryPatchTangentEquiv c
       (hc.symm ▸ (show p.val ∈ halfCollarSource from p.property))).symm
       (S.orientation.orientation (c p.val)) = O.orientation p := by
   rw [← hO p]
-  exact (Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv c
+  exact (Orientation.map (Fin 3) (Manifold.carrierSurgeryPatchTangentEquiv c
     (hc.symm ▸ (show p.val ∈ halfCollarSource from p.property)))).symm_apply_apply _
 
 private theorem boundaryPortOpposite_reversing {S : CompactCarrier.{u}}
@@ -217,18 +217,18 @@ private theorem boundaryPortOpposite_reversing {S : CompactCarrier.{u}}
       (Torus × EuclideanHalfSpace 1) S.Carrier ∞)
     (hl : l.source = halfCollarSource) (hr : r.source = halfCollarSource)
     (OL OR : ManifoldOrientation halfCollarModel surgeryHalfDomain 3)
-    (hOL : ∀ p, Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv l
+    (hOL : ∀ p, Orientation.map (Fin 3) (Manifold.carrierSurgeryPatchTangentEquiv l
       (hl.symm ▸ (show p.val ∈ halfCollarSource from p.property)))
       (OL.orientation p) = S.orientation.orientation (l p.val))
-    (hOR : ∀ p, Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv r
+    (hOR : ∀ p, Orientation.map (Fin 3) (Manifold.carrierSurgeryPatchTangentEquiv r
       (hr.symm ▸ (show p.val ∈ halfCollarSource from p.property)))
       (OR.orientation p) = S.orientation.orientation (r p.val))
     (he : OL = OR.opposite) : ReversesBoundaryOrientation S l r := by
   intro t
   let p : surgeryHalfDomain := ⟨(t, halfZero), zero_mem_halfCollarSource t⟩
-  let L := carrierSurgeryPatchTangentEquiv l
+  let L := Manifold.carrierSurgeryPatchTangentEquiv l
     (hl.symm ▸ (show p.val ∈ halfCollarSource from p.property))
-  let R := carrierSurgeryPatchTangentEquiv r
+  let R := Manifold.carrierSurgeryPatchTangentEquiv r
     (hr.symm ▸ (show p.val ∈ halfCollarSource from p.property))
   refine ⟨L, R, fun v => rfl, fun v => rfl, ?_⟩
   change Orientation.map (Fin 3) L.symm (S.orientation.orientation (l p.val)) =
@@ -295,9 +295,9 @@ private theorem exists_boundaryPortCollarMatching {S : CompactCarrier.{u}}
     intro t
     let p : surgeryHalfDomain := ⟨(t, halfZero), zero_mem_halfCollarSource t⟩
     let q := a p
-    let L := carrierSurgeryPatchTangentEquiv l
+    let L := Manifold.carrierSurgeryPatchTangentEquiv l
       (hl.symm ▸ (show p.val ∈ halfCollarSource from p.property))
-    let R := carrierSurgeryPatchTangentEquiv r0
+    let R := Manifold.carrierSurgeryPatchTangentEquiv r0
       (hr0.symm ▸ (show q.val ∈ halfCollarSource from q.property))
     let A := (a.mfderivToContinuousLinearEquiv (by simp) p).toLinearEquiv
     refine ⟨L, A.trans R, fun v => rfl, ?_, ?_⟩

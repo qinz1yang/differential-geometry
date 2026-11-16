@@ -44,7 +44,7 @@ theorem ricciUpperBoundReactAt_eq_two_mul_of_ricciDiag
         (1 / 2 : ℝ) * metricTracePair0SAt g Ric := by
     dsimp only [A]
     rw [metricTracePair0SAt_sub, metricTracePair0SAt_smul,
-      metricTrace_metric3 basis horth]
+      Analysis.Parabolic.metricTrace_metric3 basis horth]
     ring
   have hrecover :
       metricTracePair0SAt g A • metricTensorField g x - A = Ric := by
@@ -59,18 +59,18 @@ theorem ricciUpperBoundReactAt_eq_two_mul_of_ricciDiag
     exact hdiag i j
   have hRm :
       (fun a b c d : Fin 3 =>
-        rm04OfRic3At g Ric
+        Analysis.Parabolic.rm04OfRic3At g Ric
           (vec4 (I := I) (basis a) (basis b) (basis c) (basis d))) =
-        standardRmOfRic3 (ricciDiag3 r1 r2 r3) := by
+        Analysis.Parabolic.standardRmOfRic3 (ricciDiag3 r1 r2 r3) := by
     funext a b c d
-    rw [rm04OfRic3At_comp_orthonormal basis horth Ric a b c d,
+    rw [Analysis.Parabolic.rm04OfRic3At_comp_orthonormal basis horth Ric a b c d,
       hcomponents]
-  have hnorm := ricciNorm3_comp_orthonormal basis horth Ric
+  have hnorm := Analysis.Parabolic.ricciNorm3_comp_orthonormal basis horth Ric
   rw [hcomponents] at hnorm
-  have htrace := metricTrace_comp_orthonormal basis horth Ric
+  have htrace := Analysis.Parabolic.metricTrace_comp_orthonormal basis horth Ric
   rw [hcomponents] at htrace
   have hreaction :=
-    ricciReaction3At_comp_orthonormal basis horth Ric 0 0
+    Analysis.Parabolic.ricciReaction3At_comp_orthonormal basis horth Ric 0 0
   rw [hRm, hcomponents] at hreaction
   have hmetric :
       metricTensorField g x
@@ -84,8 +84,8 @@ theorem ricciUpperBoundReactAt_eq_two_mul_of_ricciDiag
   rw [hrecover]
   simp only [Tensor0SSpace.sub_apply, Tensor0SSpace.smul_apply]
   rw [hnorm, htrace, hreaction, hmetric, hdiag 0 0]
-  norm_num [ricciNorm3, ricciScal3, ricciPresReact, ricciSq3,
-    standardRmOfRic3, ricciDiag3, delta3, Fin.sum_univ_three,
+  norm_num [Analysis.Parabolic.ricciNorm3, Analysis.Parabolic.ricciScal3, Analysis.Parabolic.ricciPresReact, Analysis.Parabolic.ricciSq3,
+    Analysis.Parabolic.standardRmOfRic3, ricciDiag3, delta3, Fin.sum_univ_three,
     show (2 : Fin 3) ≠ 0 by decide,
     show (0 : Fin 3) ≠ 2 by decide,
     show (2 : Fin 3) ≠ 1 by decide]

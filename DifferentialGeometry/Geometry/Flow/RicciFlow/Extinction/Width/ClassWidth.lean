@@ -26,21 +26,21 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem regularFamily_area_bddAbove (g : SmoothRiemannianMetric I Q)
     (Γ : RegularFamily (I := I) (Q := Q) (Sphere 2)) :
-    BddAbove (Set.range (fun k => regularLeastArea g (Γ k))) :=
+    BddAbove (Set.range (fun k => Area.FreeLoop.regularLeastArea g (Γ k))) :=
   (isCompact_range ((continuous_regularLeastArea g).comp Γ.continuous)).bddAbove
 
 def familyMaximum (g : SmoothRiemannianMetric I Q)
     (Γ : RegularFamily (I := I) (Q := Q) (Sphere 2)) : ℝ :=
-  sSup (Set.range (fun k => regularLeastArea g (Γ k)))
+  sSup (Set.range (fun k => Area.FreeLoop.regularLeastArea g (Γ k)))
 
 theorem regularLeastArea_le_familyMaximum (g : SmoothRiemannianMetric I Q)
     (Γ : RegularFamily (I := I) (Q := Q) (Sphere 2)) (k : Sphere 2) :
-    regularLeastArea g (Γ k) ≤ familyMaximum g Γ :=
+    Area.FreeLoop.regularLeastArea g (Γ k) ≤ familyMaximum g Γ :=
   le_csSup (regularFamily_area_bddAbove g Γ) ⟨k, rfl⟩
 
 theorem familyMaximum_attained (g : SmoothRiemannianMetric I Q)
     (Γ : RegularFamily (I := I) (Q := Q) (Sphere 2)) :
-    ∃ k : Sphere 2, familyMaximum g Γ = regularLeastArea g (Γ k) := by
+    ∃ k : Sphere 2, familyMaximum g Γ = Area.FreeLoop.regularLeastArea g (Γ k) := by
   obtain ⟨k, _, hk⟩ := isCompact_univ.exists_isMaxOn Set.univ_nonempty
     (((continuous_regularLeastArea g).comp Γ.continuous).continuousOn)
   refine ⟨k, le_antisymm ?_ (regularLeastArea_le_familyMaximum g Γ k)⟩
@@ -52,11 +52,11 @@ theorem familyMaximum_nonneg (g : SmoothRiemannianMetric I Q)
     (Γ : RegularFamily (I := I) (Q := Q) (Sphere 2)) : 0 ≤ familyMaximum g Γ := by
   obtain ⟨k, hk⟩ := familyMaximum_attained g Γ
   rw [hk]
-  exact regularLeastArea_nonneg g (Γ k)
+  exact Area.FreeLoop.regularLeastArea_nonneg g (Γ k)
 
 def regularAreaMap (g : SmoothRiemannianMetric I Q) :
     C(ContractibleRegularLoop (I := I) (Q := Q), ℝ) :=
-  ⟨regularLeastArea g, continuous_regularLeastArea g⟩
+  ⟨Area.FreeLoop.regularLeastArea g, continuous_regularLeastArea g⟩
 
 theorem familyMaximum_eq_norm (g : SmoothRiemannianMetric I Q)
     (Γ : RegularFamily (I := I) (Q := Q) (Sphere 2)) :
@@ -68,7 +68,7 @@ theorem familyMaximum_eq_norm (g : SmoothRiemannianMetric I Q)
   · apply (ContinuousMap.norm_le _ (familyMaximum_nonneg g Γ)).mpr
     intro k
     simpa only [ContinuousMap.comp_apply, regularAreaMap, ContinuousMap.coe_mk,
-      Real.norm_eq_abs, abs_of_nonneg (regularLeastArea_nonneg g (Γ k))] using
+      Real.norm_eq_abs, abs_of_nonneg (Area.FreeLoop.regularLeastArea_nonneg g (Γ k))] using
       regularLeastArea_le_familyMaximum g Γ k
 
 theorem continuous_familyMaximum (g : SmoothRiemannianMetric I Q) :
@@ -109,7 +109,7 @@ theorem classWidth_le_familyMaximum (g : SmoothRiemannianMetric I Q)
 
 theorem familyMaximum_le_mul (g h : SmoothRiemannianMetric I Q) {c : ℝ} (hc : 0 ≤ c)
     (Γ : RegularFamily (I := I) (Q := Q) (Sphere 2))
-    (hpoint : ∀ k, regularLeastArea h (Γ k) ≤ c * regularLeastArea g (Γ k)) :
+    (hpoint : ∀ k, Area.FreeLoop.regularLeastArea h (Γ k) ≤ c * Area.FreeLoop.regularLeastArea g (Γ k)) :
     familyMaximum h Γ ≤ c * familyMaximum g Γ := by
   apply csSup_le (Set.range_nonempty _)
   rintro _ ⟨k, rfl⟩
@@ -147,8 +147,8 @@ def constantRegularRepresentative (q : Q) : RegularRepresentative (I := I) (null
 
 omit connectedQ in
 theorem regularLeastArea_constant (g : SmoothRiemannianMetric I Q) (q : Q) :
-    regularLeastArea g (constantContractibleRegularLoop q) = 0 :=
-  leastArea_const g q
+    Area.FreeLoop.regularLeastArea g (constantContractibleRegularLoop q) = 0 :=
+  Area.FreeLoop.leastArea_const g q
 
 omit connectedQ in
 theorem familyMaximum_constant (g : SmoothRiemannianMetric I Q) (q : Q) :
@@ -232,13 +232,13 @@ theorem classWidth_metric_comparison (g h : SmoothRiemannianMetric I Q)
     apply classWidth_le_mul g h (sq_pos_of_pos hb) ξ
     intro Γ
     exact familyMaximum_le_mul g h (sq_nonneg b) Γ.1 fun k =>
-      (regularLeastArea_metric_comparison g h ha hab hmetric (Γ.1 k)).2
+      (Area.FreeLoop.regularLeastArea_metric_comparison g h ha hab hmetric (Γ.1 k)).2
   have hlower : classWidth g ξ ≤ (a ^ 2)⁻¹ * classWidth h ξ := by
     apply classWidth_le_mul h g (inv_pos.mpr (sq_pos_of_pos ha)) ξ
     intro Γ
     apply familyMaximum_le_mul h g (inv_nonneg.mpr (sq_nonneg a)) Γ.1
     intro k
-    have hk := (regularLeastArea_metric_comparison g h ha hab hmetric (Γ.1 k)).1
+    have hk := (Area.FreeLoop.regularLeastArea_metric_comparison g h ha hab hmetric (Γ.1 k)).1
     exact (le_inv_mul_iff₀ (sq_pos_of_pos ha)).mpr hk
   refine ⟨?_, hupper⟩
   exact (le_inv_mul_iff₀ (sq_pos_of_pos ha)).mp hlower
@@ -325,8 +325,8 @@ theorem leastArea_relative_metric_bound (g h : SmoothRiemannianMetric I Q)
       |h.inner q v v - g.inner q v v| ≤ δ * g.inner q v v)
     (γ : ContinuousFreeLoop Q) (hctr : IsContractibleLoop γ)
     (hlipg : IsLipschitzLoop g γ) (hliph : IsLipschitzLoop h γ) :
-    |leastArea h γ hctr hliph - leastArea g γ hctr hlipg| ≤
-      δ * leastArea g γ hctr hlipg := by
+    |Area.FreeLoop.leastArea h γ hctr hliph - Area.FreeLoop.leastArea g γ hctr hlipg| ≤
+      δ * Area.FreeLoop.leastArea g γ hctr hlipg := by
   have hminus : 0 < 1 - δ := sub_pos.mpr hδone
   have hplus : 0 ≤ 1 + δ := by linarith
   have hquad : ∀ q (v : TangentSpace I q),
@@ -336,7 +336,7 @@ theorem leastArea_relative_metric_bound (g h : SmoothRiemannianMetric I Q)
     rw [Real.sq_sqrt hminus.le, Real.sq_sqrt hplus]
     obtain ⟨hl, hu⟩ := abs_le.mp (hmetric q v)
     constructor <;> nlinarith
-  have ha := leastArea_metric_comparison g h (Real.sqrt_pos.mpr hminus)
+  have ha := Area.FreeLoop.leastArea_metric_comparison g h (Real.sqrt_pos.mpr hminus)
     (Real.sqrt_le_sqrt (by linarith)) hquad γ hctr hlipg hliph
   rw [Real.sq_sqrt hminus.le, Real.sq_sqrt hplus] at ha
   exact abs_le.mpr ⟨by nlinarith [ha.1], by nlinarith [ha.2]⟩
@@ -374,7 +374,7 @@ theorem continuousOn_leastArea_metricFamily
     (hg : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn D g)
     (g₀ : SmoothRiemannianMetric I Q) (γ : ContinuousFreeLoop Q)
     (hctr : IsContractibleLoop γ) (hlip : IsLipschitzLoop g₀ γ) :
-    ContinuousOn (fun t => leastArea (g t) γ hctr
+    ContinuousOn (fun t => Area.FreeLoop.leastArea (g t) γ hctr
       ((isLipschitzLoop_metric_iff g₀ (g t) γ).mp hlip)) D.carrier := by
   let hLip (t : ℝ) := (isLipschitzLoop_metric_iff g₀ (g t) γ).mp hlip
   apply continuousOn_iff_continuous_domRestrict.mpr
@@ -382,8 +382,8 @@ theorem continuousOn_leastArea_metricFamily
   intro t₀
   apply Metric.tendsto_nhds.mpr
   intro ε hε
-  let A := leastArea (g t₀) γ hctr (hLip t₀)
-  have hA : 0 ≤ A := leastArea_nonneg (g t₀) γ hctr (hLip t₀)
+  let A := Area.FreeLoop.leastArea (g t₀) γ hctr (hLip t₀)
+  have hA : 0 ≤ A := Area.FreeLoop.leastArea_nonneg (g t₀) γ hctr (hLip t₀)
   let δ := min (1 / 2 : ℝ) (ε / (A + 1))
   have hδ : 0 < δ := lt_min (by norm_num) (div_pos hε (by positivity))
   have hδone : δ < 1 := (min_le_left _ _).trans_lt (by norm_num)
@@ -402,7 +402,7 @@ theorem regularLeastArea_relative_metric_bound (g h : SmoothRiemannianMetric I Q
     (hmetric : ∀ q (v : TangentSpace I q),
       |h.inner q v v - g.inner q v v| ≤ δ * g.inner q v v)
     (γ : ContractibleRegularLoop (I := I) (Q := Q)) :
-    |regularLeastArea h γ - regularLeastArea g γ| ≤ δ * regularLeastArea g γ := by
+    |Area.FreeLoop.regularLeastArea h γ - Area.FreeLoop.regularLeastArea g γ| ≤ δ * Area.FreeLoop.regularLeastArea g γ := by
   have hminus : 0 < 1 - δ := sub_pos.mpr hδone
   have hplus : 0 ≤ 1 + δ := by linarith
   have hquad : ∀ q (v : TangentSpace I q),
@@ -412,7 +412,7 @@ theorem regularLeastArea_relative_metric_bound (g h : SmoothRiemannianMetric I Q
     rw [Real.sq_sqrt hminus.le, Real.sq_sqrt hplus]
     obtain ⟨hl, hu⟩ := abs_le.mp (hmetric q v)
     constructor <;> nlinarith
-  have harea := regularLeastArea_metric_comparison g h (Real.sqrt_pos.mpr hminus)
+  have harea := Area.FreeLoop.regularLeastArea_metric_comparison g h (Real.sqrt_pos.mpr hminus)
     (Real.sqrt_le_sqrt (by linarith)) hquad γ
   rw [Real.sq_sqrt hminus.le, Real.sq_sqrt hplus] at harea
   exact abs_le.mpr ⟨by nlinarith [harea.1], by nlinarith [harea.2]⟩
@@ -426,16 +426,16 @@ theorem tendsto_regularLeastArea_of_uniform_metric
     (γ : ContractibleRegularLoop (I := I) (Q := Q))
     (γseq : ℕ → ContractibleRegularLoop (I := I) (Q := Q))
     (hγ : Filter.Tendsto γseq Filter.atTop (𝓝 γ)) :
-    Filter.Tendsto (fun j => regularLeastArea (gseq j) (γseq j)) Filter.atTop
-      (𝓝 (regularLeastArea g γ)) := by
+    Filter.Tendsto (fun j => Area.FreeLoop.regularLeastArea (gseq j) (γseq j)) Filter.atTop
+      (𝓝 (Area.FreeLoop.regularLeastArea g γ)) := by
   let _ : Nonempty Q := ⟨γ.1.toContinuousLoop 0⟩
   have hbase := (continuous_regularLeastArea g).continuousAt.tendsto.comp hγ
   apply Metric.tendsto_nhds.mpr
   intro ε hε
-  let B := regularLeastArea g γ + 1
+  let B := Area.FreeLoop.regularLeastArea g γ + 1
   have hB : 0 < B := by
     dsimp [B]
-    linarith [regularLeastArea_nonneg g γ]
+    linarith [Area.FreeLoop.regularLeastArea_nonneg g γ]
   let δ := min (1 / 2 : ℝ) (ε / (2 * B))
   have hδ : 0 < δ := lt_min (by norm_num) (div_pos hε (by positivity))
   have hδone : δ < 1 := (min_le_left _ _).trans_lt (by norm_num)
@@ -448,18 +448,18 @@ theorem tendsto_regularLeastArea_of_uniform_metric
   filter_upwards [hg δ hδ, hclose] with j hj hclosej
   rw [Real.dist_eq] at hclosej ⊢
   simp only [Function.comp_apply] at hclosej
-  have hBbound : regularLeastArea g (γseq j) ≤ B := by
+  have hBbound : Area.FreeLoop.regularLeastArea g (γseq j) ≤ B := by
     have h := (abs_lt.mp (hclosej.trans_le (min_le_left _ _))).2
     dsimp [B]
     linarith
-  have hhalf : |regularLeastArea g (γseq j) - regularLeastArea g γ| < ε / 2 :=
+  have hhalf : |Area.FreeLoop.regularLeastArea g (γseq j) - Area.FreeLoop.regularLeastArea g γ| < ε / 2 :=
     hclosej.trans_le (min_le_right _ _)
   calc
-    |regularLeastArea (gseq j) (γseq j) - regularLeastArea g γ| ≤
-        |regularLeastArea (gseq j) (γseq j) - regularLeastArea g (γseq j)| +
-          |regularLeastArea g (γseq j) - regularLeastArea g γ| := abs_sub_le _ _ _
-    _ ≤ δ * regularLeastArea g (γseq j) +
-        |regularLeastArea g (γseq j) - regularLeastArea g γ| :=
+    |Area.FreeLoop.regularLeastArea (gseq j) (γseq j) - Area.FreeLoop.regularLeastArea g γ| ≤
+        |Area.FreeLoop.regularLeastArea (gseq j) (γseq j) - Area.FreeLoop.regularLeastArea g (γseq j)| +
+          |Area.FreeLoop.regularLeastArea g (γseq j) - Area.FreeLoop.regularLeastArea g γ| := abs_sub_le _ _ _
+    _ ≤ δ * Area.FreeLoop.regularLeastArea g (γseq j) +
+        |Area.FreeLoop.regularLeastArea g (γseq j) - Area.FreeLoop.regularLeastArea g γ| :=
       add_le_add (regularLeastArea_relative_metric_bound g (gseq j) hδ.le hδone hj
         (γseq j)) le_rfl
     _ < δ * B + ε / 2 :=
@@ -475,7 +475,7 @@ theorem continuousOn_regularLeastArea_family [Nonempty Q]
     {s : Set ℝ} (hs : s ⊆ D.regular)
     (Γ : ℝ → ContractibleRegularLoop (I := I) (Q := Q))
     (hΓ : ContinuousOn Γ s) :
-    ContinuousOn (fun t => regularLeastArea (g t) (Γ t)) s := by
+    ContinuousOn (fun t => Area.FreeLoop.regularLeastArea (g t) (Γ t)) s := by
   apply continuousOn_iff_continuous_domRestrict.mpr
   rw [continuous_iff_continuousAt]
   intro t₀
@@ -483,10 +483,10 @@ theorem continuousOn_regularLeastArea_family [Nonempty Q]
   intro ε hε
   have hΓc : ContinuousAt (fun t : s => Γ t.1) t₀ :=
     (continuousOn_iff_continuous_domRestrict.mp hΓ).continuousAt
-  have hbase : ContinuousAt (regularLeastArea (g t₀.1)) (Γ t₀.1) :=
+  have hbase : ContinuousAt (Area.FreeLoop.regularLeastArea (g t₀.1)) (Γ t₀.1) :=
     (continuous_regularLeastArea (g t₀.1)).continuousAt
-  let A := regularLeastArea (g t₀.1) (Γ t₀.1)
-  have hA : 0 ≤ A := regularLeastArea_nonneg (g t₀.1) (Γ t₀.1)
+  let A := Area.FreeLoop.regularLeastArea (g t₀.1) (Γ t₀.1)
+  have hA : 0 ≤ A := Area.FreeLoop.regularLeastArea_nonneg (g t₀.1) (Γ t₀.1)
   let δ := min (1 / 2 : ℝ) (ε / (2 * (A + 2)))
   have hδ : 0 < δ := lt_min (by norm_num) (div_pos hε (by positivity))
   have hδone : δ < 1 := (min_le_left _ _).trans_lt (by norm_num)
@@ -496,7 +496,7 @@ theorem continuousOn_regularLeastArea_family [Nonempty Q]
     have h3 := (le_div_iff₀ h2).mp h1
     nlinarith
   have hloop : ∀ᶠ t : s in 𝓝 t₀,
-      dist (regularLeastArea (g t₀.1) (Γ t.1)) A < δ :=
+      dist (Area.FreeLoop.regularLeastArea (g t₀.1) (Γ t.1)) A < δ :=
     Metric.tendsto_nhds.mp (hbase.tendsto.comp hΓc.tendsto) δ hδ
   have hι : Continuous (fun t : s =>
       (⟨t.1, D.regular_subset (hs t.2)⟩ : D.carrier)) :=
@@ -510,16 +510,16 @@ theorem continuousOn_regularLeastArea_family [Nonempty Q]
       simpa using ht
   filter_upwards [hmetric, hloop] with t ht hlt
   rw [Real.dist_eq] at hlt ⊢
-  have hloop' : |regularLeastArea (g t₀.1) (Γ t.1) - A| ≤ δ := le_of_lt hlt
-  have hbdd : regularLeastArea (g t₀.1) (Γ t.1) ≤ A + 1 := by
+  have hloop' : |Area.FreeLoop.regularLeastArea (g t₀.1) (Γ t.1) - A| ≤ δ := le_of_lt hlt
+  have hbdd : Area.FreeLoop.regularLeastArea (g t₀.1) (Γ t.1) ≤ A + 1 := by
     have h := (abs_le.mp hloop').2
     linarith
   have hrel := regularLeastArea_relative_metric_bound (g t₀.1) (g t.1) hδ.le hδone ht
     (Γ t.1)
-  calc |regularLeastArea (g t.1) (Γ t.1) - A| ≤
-      |regularLeastArea (g t.1) (Γ t.1) - regularLeastArea (g t₀.1) (Γ t.1)| +
-        |regularLeastArea (g t₀.1) (Γ t.1) - A| := abs_sub_le _ _ _
-    _ ≤ δ * regularLeastArea (g t₀.1) (Γ t.1) + δ := add_le_add hrel hloop'
+  calc |Area.FreeLoop.regularLeastArea (g t.1) (Γ t.1) - A| ≤
+      |Area.FreeLoop.regularLeastArea (g t.1) (Γ t.1) - Area.FreeLoop.regularLeastArea (g t₀.1) (Γ t.1)| +
+        |Area.FreeLoop.regularLeastArea (g t₀.1) (Γ t.1) - A| := abs_sub_le _ _ _
+    _ ≤ δ * Area.FreeLoop.regularLeastArea (g t₀.1) (Γ t.1) + δ := add_le_add hrel hloop'
     _ ≤ δ * (A + 2) := by nlinarith
     _ < ε := hδbound
 
@@ -555,7 +555,7 @@ theorem uniform_regularLeastArea_of_uniform_embeddingFirstJet
     (hjets : ∀ ε > 0, ∃ j₀ : ℕ, ∀ j ≥ j₀, ∀ t ∈ Icc a b,
       dist (embeddingFirstJet e (Γseq j t).1) (embeddingFirstJet e (Γ t).1) < ε) :
     ∀ ε > 0, ∃ j₀ : ℕ, ∀ j ≥ j₀, ∀ t ∈ Icc a b,
-      |regularLeastArea (g t) (Γseq j t) - regularLeastArea (g t) (Γ t)| < ε := by
+      |Area.FreeLoop.regularLeastArea (g t) (Γseq j t) - Area.FreeLoop.regularLeastArea (g t) (Γ t)| < ε := by
   classical
   let _ : Nonempty M := ⟨(Γ a).1.toContinuousLoop 0⟩
   by_contra h

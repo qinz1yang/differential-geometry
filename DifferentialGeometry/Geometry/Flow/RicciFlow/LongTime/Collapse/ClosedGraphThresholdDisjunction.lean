@@ -30,7 +30,7 @@ theorem closed_graph_threshold_at_register_disj (K : ℕ) (A : ℝ → ℝ)
           (W.model.boundary W.Carrier = ∅ ∧ ∃ g' : SmoothRiemannianMetric W.model W.Carrier,
             Riemannian.SectionalBoundedBelow g' 0)) :
     0 < closedCounterexampleRatio (max 2 R.later.tail) ∧
-      closedCounterexampleRatio (max 2 R.later.tail) < euclideanThreeUnitBallVolume ∧
+      closedCounterexampleRatio (max 2 R.later.tail) < Riemannian.euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier),
         (∀ p, curvatureRadius g p ≠ ⊤) →
@@ -55,7 +55,7 @@ theorem exists_closed_graph_threshold_of_finite_scales_disj_of_binding_weak
         Nonempty (RawGraphPresentation W) ∨
           (W.model.boundary W.Carrier = ∅ ∧ ∃ g' : SmoothRiemannianMetric W.model W.Carrier,
             Riemannian.SectionalBoundedBelow g' 0)) :
-    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
+    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Riemannian.euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier),
         (∀ p, curvatureRadius g p ≠ ⊤) →
@@ -79,7 +79,7 @@ theorem exists_closed_graph_threshold_of_finite_scales_disj_of_binding (K : ℕ)
         Nonempty (RawGraphPresentation W) ∨
           (W.model.boundary W.Carrier = ∅ ∧ ∃ g' : SmoothRiemannianMetric W.model W.Carrier,
             Riemannian.SectionalBoundedBelow g' 0)) :
-    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
+    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Riemannian.euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier),
         (∀ p, curvatureRadius g p ≠ ⊤) →
@@ -102,7 +102,7 @@ theorem closed_graph_threshold_of_sequence_binding_disj (K : ℕ) (A : ℝ → �
         Nonempty (RawGraphPresentation W) ∨
           (W.model.boundary W.Carrier = ∅ ∧ ∃ g' : SmoothRiemannianMetric W.model W.Carrier,
             Riemannian.SectionalBoundedBelow g' 0)) :
-    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
+    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Riemannian.euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier),
         (∀ p, curvatureRadius g p ≠ ⊤) →

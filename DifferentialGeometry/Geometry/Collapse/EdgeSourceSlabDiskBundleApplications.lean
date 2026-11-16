@@ -80,8 +80,8 @@ theorem edgeSourceSlab_disk_bundle_of_compact_slab
     {C : Set X} (hC : IsCompact C) (hCO : C ⊆ O)
     (hslab : ∀ y ∈ O, |f y| < β → H y ≤ 4 * Δ → y ∈ C)
     {a₀ b₀ : ℝ} (ha₀ : -β < a₀) (h0 : (0 : ℝ) ∈ Ioo a₀ b₀) (hb₀ : b₀ < β) :
-    letI := chartedSpaceTransHomeomorph (M := O) euclideanThreeProdHomeomorph
-    letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ O := edgeSource_isManifold
+    letI := chartedSpaceTransHomeomorph (M := O) Manifold.euclideanThreeProdHomeomorph
+    letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ O := Manifold.edgeSource_isManifold
     ∃ (hΨ : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ) ∞ (fun y : O => f y))
       (hB : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ) ∞ (fun y : O => 4 * Δ - H y))
       (hreg : ∀ y : O, f y = 0 → 0 ≤ 4 * Δ - H y →

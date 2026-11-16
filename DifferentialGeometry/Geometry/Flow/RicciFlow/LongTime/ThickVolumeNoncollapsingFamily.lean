@@ -32,7 +32,7 @@ theorem thick_volume_noncollapsing_family {P : OrientedThreeStage.{u}} {g : P.Me
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ q (riemannianBallOf H.metric H.basepoint (4 * R'')) →
           Set.InjOn q (riemannianBallOf H.metric H.basepoint (4 * R'')) →
           (∀ k'' : ℕ, k'' ≤ k₀ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
-            metricPullbackError H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
+            Geometry.Hyperbolic.ckErr H (postMetric F.observation s) s⁻¹ q k'' p < ε₀) →
           ∀ y ∈ riemannianBallOf H.metric H.basepoint (1 + 1), ∃ r : ℝ, 0 < r ∧
             curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le hT₀ hs))
               (postMetric F.observation s)) (q y) = ENNReal.ofReal r ∧
@@ -107,7 +107,7 @@ theorem thick_volume_noncollapsing_family {P : OrientedThreeStage.{u}} {g : P.Me
   let U : TopologicalSpace.Opens H.Carrier :=
     ⟨riemannianBallOf H.metric H.basepoint (2 * δ⁻¹), Geometry.Metric.isOpen_riemannianBallOf _ _ _⟩
   have hck' : ∀ k : ℕ, k ≤ 2 → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * δ⁻¹),
-      metricPullbackError H (postMetric F.observation s) s⁻¹ q k p < δ :=
+      Geometry.Hyperbolic.ckErr H (postMetric F.observation s) s⁻¹ q k p < δ :=
     fun k hk p hp => hck k hk p (hsub hp)
   have hf := localDiffeo_single (U := U) (hsm.mono hsub) (hinj.mono hsub)
     (fun p hp => (hck' 0 (Nat.zero_le _) p hp).trans_le (hacc1.trans (by norm_num)))

@@ -314,7 +314,7 @@ theorem lensSet_eq : lensSet = {z : ℝ × ℝ | 0 ≤ z.1 ∧ z.1 ≤ 1 - z.2 ^
   simp [lensSet]
 
 theorem frontier_lensSet :
-    frontier lensSet = lensCurve '' Icc (-1) 1 ∪ {0} ×ˢ Icc (-1) 1 := by
+    frontier lensSet = Planar.lensCurve '' Icc (-1) 1 ∪ {0} ×ˢ Icc (-1) 1 := by
   have h := DifferentialGeometry.Topology.PlanarJordan.frontier_parabolic_lens
     (a := 0) (A := 1) (B := 1) one_pos one_pos
   have hr : Real.sqrt ((1 - 0) / 1) = 1 := by norm_num
@@ -323,7 +323,7 @@ theorem frontier_lensSet :
   rw [h]
   congr 2
   funext u
-  simp [lensCurve]
+  simp [Planar.lensCurve]
 
 theorem isClosed_lensSet : IsClosed lensSet :=
   (isClosed_le continuous_const continuous_fst).inter
@@ -361,7 +361,7 @@ theorem interior_lensSet_nonempty : (interior lensSet).Nonempty := by
   constructor <;> norm_num
 
 theorem lensCurve_mem_frontier {τ : ℝ} (hτ : τ ∈ Icc (-1 : ℝ) 1) :
-    lensCurve τ ∈ frontier lensSet := by
+    Planar.lensCurve τ ∈ frontier lensSet := by
   rw [frontier_lensSet]
   exact Or.inl (mem_image_of_mem _ hτ)
 
@@ -371,11 +371,11 @@ theorem axis_mem_frontier {v : ℝ} (hv : v ∈ Icc (-1 : ℝ) 1) :
   exact Or.inr ⟨rfl, hv⟩
 
 theorem frontier_lensSet_subset_lensCore {ε : ℝ} (hε : 0 ≤ ε) :
-    frontier lensSet ⊆ lensCore ε := by
+    frontier lensSet ⊆ Planar.lensCore ε := by
   rw [frontier_lensSet]
   have hI : Icc (-1 : ℝ) 1 ⊆ Icc (-1 - ε) (1 + ε) := Icc_subset_Icc (by linarith) (by linarith)
   exact union_subset_union (image_mono hI) (prod_mono le_rfl hI) |>.trans
-    (by rw [lensCore, union_comm])
+    (by rw [Planar.lensCore, union_comm])
 
 theorem exists_bigon_push_normal {γ : ℝ → ℝ × ℝ} (hγ : ContDiff ℝ ∞ γ) {ε : ℝ} (hε : 0 < ε)
     (hγm : γ (-1) = (-1, 0)) (hγp : γ 1 = (1, 0))
@@ -395,7 +395,7 @@ theorem exists_bigon_push_normal {γ : ℝ → ℝ × ℝ} (hγ : ContDiff ℝ �
   set C := L '' bigonCurveSet γ (-1) 1
   have hI1 : Icc (-1 : ℝ) 1 ⊆ Icc (-1 - ε) (1 + ε) := Icc_subset_Icc (by linarith) (by linarith)
   obtain ⟨c₀, U, hU, hKU, hinjU, hlocU, hax, hcurve, hswap⟩ :=
-    exists_bigon_germ hγ hγm hγp hout hin htm htp himm hinj
+    Planar.exists_bigon_germ hγ hγm hγp hout hin htm htp himm hinj
   have hc₀cont : ContinuousOn c₀ U := fun x hx =>
     (hlocU x hx).contMDiffAt.continuousAt.continuousWithinAt
   have hfrU : frontier lensSet ⊆ U := (frontier_lensSet_subset_lensCore hε.le).trans hKU
@@ -447,7 +447,7 @@ theorem exists_bigon_push_normal {γ : ℝ → ℝ × ℝ} (hγ : ContDiff ℝ �
     intro z hz h0
     have hl : |(c₀ z).1| < 1 + ε := (hz.2 : (c₀ z).2 ≠ 0 ∨ _).resolve_left (not_not.mpr h0)
     set v := (c₀ z).1
-    have hvK : ((0 : ℝ), v) ∈ lensCore ε := by
+    have hvK : ((0 : ℝ), v) ∈ Planar.lensCore ε := by
       left
       rw [abs_lt] at hl
       exact ⟨rfl, by linarith, by linarith⟩
@@ -597,7 +597,7 @@ theorem exists_bigon_push_normal {γ : ℝ → ℝ × ℝ} (hγ : ContDiff ℝ �
     · exact Or.inl hzi
     · exact Or.inr (hfrV' ⟨subset_closure hz, hzi⟩)
   obtain ⟨Hm, hHm, hHm', hHm0, Sm, hSmc, hSmW, hSmbox, hSmfix, -, hpush⟩ :=
-    exists_lens_push hWf hXWf hr
+    Planar.exists_lens_push hWf hXWf hr
   have hGs : ContDiff ℝ ∞ (G : ℝ × ℝ → ℝ × ℝ) := contMDiff_iff_contDiff.mp G.contMDiff
   have hGs' : ContDiff ℝ ∞ (G.symm : ℝ × ℝ → ℝ × ℝ) := contMDiff_iff_contDiff.mp G.symm.contMDiff
   refine ⟨fun s => G.symm.trans ((Hm s).trans G), ?_, ?_, ?_, ⟨G '' Sm, hSmc.image G.continuous,
@@ -618,12 +618,12 @@ theorem exists_bigon_push_normal {γ : ℝ → ℝ × ℝ} (hγ : ContDiff ℝ �
     change (G (Hm 1 (G.symm (γ t)))).2 < 0
     set w := G.symm (γ t) with hwdef
     have hGw : G w = γ t := G.apply_symm_apply _
-    have hcurveV : ∀ τ ∈ Icc (-1 : ℝ) 1, lensCurve τ ∈ Sm := by
+    have hcurveV : ∀ τ ∈ Icc (-1 : ℝ) 1, Planar.lensCurve τ ∈ Sm := by
       intro τ hτ
       by_contra hn
       have h1 := hpush τ
-      rw [show ((1 - τ ^ 2, τ) : ℝ × ℝ) = lensCurve τ from rfl, hSmfix 1 _ hn] at h1
-      have : 0 ≤ (lensCurve τ).1 := by
+      rw [show ((1 - τ ^ 2, τ) : ℝ × ℝ) = Planar.lensCurve τ from rfl, hSmfix 1 _ hn] at h1
+      have : 0 ≤ (Planar.lensCurve τ).1 := by
         change 0 ≤ 1 - τ ^ 2
         nlinarith [hτ.1, hτ.2]
       linarith
@@ -633,7 +633,7 @@ theorem exists_bigon_push_normal {γ : ℝ → ℝ × ℝ} (hγ : ContDiff ℝ �
         · exact absurd (hGw ▸ mem_image_of_mem G hi) (hγint t ht)
         · exact hv
       have hwc : c₀ w = γ t := (hGV w hwV).symm.trans hGw
-      have hwl : w = lensCurve t := hinjU (hSU (hVS hwV)) (hKU (Or.inr (mem_image_of_mem _ ht)))
+      have hwl : w = Planar.lensCurve t := hinjU (hSU (hVS hwV)) (hKU (Or.inr (mem_image_of_mem _ ht)))
         (hwc.trans (hcurve t).symm)
       set z' := Hm 1 w
       have hz'S : z' ∈ Sm := by
@@ -642,7 +642,7 @@ theorem exists_bigon_push_normal {γ : ℝ → ℝ × ℝ} (hγ : ContDiff ℝ �
         exact hn ((Hm 1).injective this ▸ hwS)
       have hz'1 : z'.1 < 0 := by
         have := hpush t
-        rw [show ((1 - t ^ 2, t) : ℝ × ℝ) = lensCurve t from rfl, ← hwl] at this
+        rw [show ((1 - t ^ 2, t) : ℝ × ℝ) = Planar.lensCurve t from rfl, ← hwl] at this
         exact this
       have hz'B : z' ∈ B := hSmbox ⟨hz'S, hz'1⟩
       rw [hGV z' (hBV hz'B)]
@@ -650,7 +650,7 @@ theorem exists_bigon_push_normal {γ : ℝ → ℝ × ℝ} (hγ : ContDiff ℝ �
     · rw [hSmfix 1 w hwS, hGw]
       have hnot : t ∉ Icc (-1 : ℝ) 1 := by
         intro ht1
-        have hw' : w = lensCurve t := by
+        have hw' : w = Planar.lensCurve t := by
           rw [hwdef, ← hcurve t, ← hGV _ (hfrV' (lensCurve_mem_frontier ht1)),
             G.symm_apply_apply]
         exact hwS (hw' ▸ hcurveV t ht1)

@@ -383,7 +383,7 @@ theorem exists_nonseparatingPlacement (W : CompactCarrier.{u})
   have hB₀c : IsCompact (c₀' '' closedBall 0 2) :=
     (isCompact_closedBall 0 2).image_of_continuousOn (c₀'.contMDiffOn_toFun.continuousOn.mono hc₀')
   let V : TopologicalSpace.Opens X.Q.Carrier := ⟨(c₀' '' closedBall 0 2)ᶜ, hB₀c.isClosed.isOpen_compl⟩
-  have hVconn : ConnectedSpace V := connectedSpace_compl_ballImage c₀' hc₀'
+  have hVconn : ConnectedSpace V := Manifold.connectedSpace_compl_closedBall_image c₀' hc₀'
   have hB₀tube : c₀' '' closedBall 0 2 ⊆ φ₀ '' {p | ‖p.1.down‖ ≤ 1} := by
     rintro _ ⟨x, hx, rfl⟩
     rw [← hle₀]
@@ -441,7 +441,7 @@ theorem exists_nonseparatingPlacement (W : CompactCarrier.{u})
     rfl
   obtain ⟨ε₁, ΨV, Θ₁, KV, r₁, hKV, hKVI, hfixV, hr₁, hΘ₁, hmatchV⟩ :=
     exists_solidPlacement (M := V) φV h3V hIV cV hcV hcIV (v 1) (hv 1) (hvI 1)
-  obtain ⟨Ψ₁, hΨ₁U, hΨ₁fix⟩ := exists_extend_of_isCompact (I := X.Q.model) V ΨV KV hKV hfixV
+  obtain ⟨Ψ₁, hΨ₁U, hΨ₁fix⟩ := Diffeomorph.exists_extend_of_isCompact (I := X.Q.model) V ΨV KV hKV hfixV
   refine ⟨Ψ₀.trans Ψ₁, K₀ ∪ Subtype.val '' KV, ![ψ₀, ψ₁], L₂, η₁ ∘ η₂, ![Γ₀, Γ₁], X.shellChart,
     X.shellBase, X.shellSlope, X.shellBase_pos, X.shellSlope_pos, ![Θ₀, Θ₁], ![ε₀, ε₁], ![r₀, r₁],
     hK₀.union (hKV.image continuous_subtype_val), ?_, ?_,

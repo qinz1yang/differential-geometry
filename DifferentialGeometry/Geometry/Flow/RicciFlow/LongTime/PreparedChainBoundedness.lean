@@ -112,7 +112,7 @@ theorem exists_prepared_time_bounded_ball_bdd
       re p x ≤ ENNReal.ofReal (d0 * r) := by
     have hx' : re y x <
         ENNReal.ofReal (Rad / Real.sqrt Q) := hx
-    exact seed_closedBall_distance g
+    exact Geometry.Metric.seed_closedBall_distance g
       hHpos hr hRad.le hdCenter hfit hcenter x hx'.le
   have hpointX (x : (H.stageAt t).Carrier) (hx : x ∈ U) :=
     hpointN n t p r ((le_max_right _ _).trans ht) htime hsmall hvol hguard

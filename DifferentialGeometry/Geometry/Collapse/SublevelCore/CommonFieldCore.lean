@@ -332,7 +332,7 @@ theorem exists_isotopy_of_common_outward_field {η : M → ℝ} (hη : Continuou
     rw [← hinv x hx ρ hρI]
     exact hmem _ (mem_insert_of_mem ρ ⟨_, hy, rfl⟩)
   obtain ⟨a', b', ha', hab', hb', ψ, hψ, hψ0, hψadd, hψfix, hψmono, hψtrans⟩ :=
-    exists_real_flow_translating (hKhab (hKh.sInf_mem hKhne)).1 (hρm.1.trans hρm.2)
+    Topology.exists_real_flow_translating (hKhab (hKh.sInf_mem hKhne)).1 (hρm.1.trans hρm.2)
       (hKhab (hKh.sSup_mem hKhne)).2
   have hψab : ∀ u, ∀ s ∈ Icc a b, ψ u s ∈ Icc a b := by
     intro u s hs

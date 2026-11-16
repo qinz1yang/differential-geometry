@@ -49,7 +49,7 @@ theorem EdgeFamilyOn.collar_conorm_anchor
       ∀ y ∈ ball x (100 * (ρ x / ρ j)), ∀ ξ : EuclideanSpace ℝ (Fin 2), ‖ξ‖ = 1 →
         ∃ W : TangentSpace 𝓘(ℝ, E3) y, gR.inner y W W = 1 ∧
           9 / 10 < inner ℝ (mvfderiv (I := 𝓘(ℝ, E3))
-            (edgeReferenceCoordinates ![c.coord, fun z => Fs z / ρ j / (ρ z / ρ j)]) y W) ξ := by
+            (Comparison.Toponogov.edgeReferenceCoordinates ![c.coord, fun z => Fs z / ρ j / (ρ z / ρ j)]) y W) ξ := by
   have hcc0 := Fe.chart_center j hj
   intro c Fs hMc gR x hx hη hF1 hF2
   let _ := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -76,7 +76,7 @@ theorem EdgeFamilyOn.collar_conorm
     ∀ ξ : EuclideanSpace ℝ (Fin 2), ‖ξ‖ = 1 → ∃ W : TangentSpace 𝓘(ℝ, E3) x,
       g.inner x W W = ρ j ^ 2 ∧
       9 / 10 < inner ℝ (mvfderiv 𝓘(ℝ, E3)
-        (edgeReferenceCoordinates ![Fe.coord j, fun z => Fe.smoothing z / ρ z]) x W) ξ := by
+        (Comparison.Toponogov.edgeReferenceCoordinates ![Fe.coord j, fun z => Fe.smoothing z / ρ z]) x W) ξ := by
   have hrj := hρ j
   have hd : (ρ j)⁻¹ * dist x j < 100 * Δ := inv_mul_dist_lt_of_mem_ball hrj hx
   have hq : ∀ y, Fe.smoothing y / ρ j / (ρ y / ρ j) = Fe.smoothing y / ρ y := fun y => by
@@ -102,8 +102,8 @@ theorem EdgeFamilyOn.collar_conorm
   let _ : IsRiemannianManifold 𝓘(ℝ, E3) X :=
     radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let _ : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
-  have hJ : edgeReferenceCoordinates ![c.coord, fun z => Fs z / ρ j / (ρ z / ρ j)] =
-      edgeReferenceCoordinates ![c.coord, fun z => Fs z / ρ z] := by
+  have hJ : Comparison.Toponogov.edgeReferenceCoordinates ![c.coord, fun z => Fs z / ρ j / (ρ z / ρ j)] =
+      Comparison.Toponogov.edgeReferenceCoordinates ![c.coord, fun z => Fs z / ρ z] := by
     simp_rw [hq]
   have hη' : |c.coord x| ≤ 10 * Δ := hη
   have hxR : x ∈ ball j (100 * Δ) := hd

@@ -1090,7 +1090,7 @@ theorem sphAngleCornerOne_mem_sphInj {u : ℂ} (hu : u ∈ σ.triangle) (h0 : u 
   obtain ⟨-, ψ0, ψ1⟩ := sphPsiOne_mem_sphInj hs hu h1
   exact DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
     (mul_mem_angle_sphInj σ.θ₁_mul_sph ψ0 ψ1)
-    (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.convex_angle' (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
+    (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.convex_angle' (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
       ⟨a1.1, a1.2.le⟩ ⟨a2.1.le, a2.2⟩)
 
 theorem sphAngleCornerTwo_mem_sphInj {u : ℂ} (hu : u ∈ σ.triangle) (h0 : u ≠ 0)
@@ -1372,7 +1372,7 @@ theorem injOn_sphRegionThree : InjOn σ.sphPreFold σ.sphRegionThree := by
 theorem injOn_sphPreFold : InjOn σ.sphPreFold (σ.triangle \ {0}) := by
   intro z hz w hw h
   obtain ⟨hk, hk'⟩ := kappa_shrink_sphInj hs
-  have t := _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.three_le_norm_sub_add (σ.sphPreFold w)
+  have t := _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.three_le_norm_sub_add (σ.sphPreFold w)
   rcases mem_sphRegions hz.1 hz.2 with a | a | a | a <;>
     rcases mem_sphRegions hw.1 hw.2 with b | b | b | b
   · exact injOn_sphRegionOne hs a b h

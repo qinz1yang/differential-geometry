@@ -32,13 +32,13 @@ abbrev antipodalLensFirst : Fin antipodalLensRaw.components.count :=
   ⟨0, antipodalLensRaw.components.count_pos⟩
 
 theorem antipodalLensFibration_lift_projection
-    (x : RawUniverseLift.openLift.{u} antipodalLensRaw.cutCarrier
+    (x : CompactCarrier.openLift.{u} antipodalLensRaw.cutCarrier
       (antipodalLensRaw.components.piece antipodalLensFirst)) :
     (RawUniverseLift.fibration antipodalLensRaw.cutCarrier
       (antipodalLensRaw.components.piece antipodalLensFirst)
       (antipodalLensRaw.fibration antipodalLensFirst)).projection x =
         ULift.up ((antipodalLensRaw.fibration antipodalLensFirst).projection
-          (RawUniverseLift.openDown antipodalLensRaw.cutCarrier
+          (CompactCarrier.openDown antipodalLensRaw.cutCarrier
             (antipodalLensRaw.components.piece antipodalLensFirst) x)) := rfl
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

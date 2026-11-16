@@ -23,7 +23,6 @@ namespace DifferentialGeometry.Geometry.Collapse.ZeroModel.Klein
 
 open DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.VectorBundle.RankOneQuotient
-open DifferentialGeometry.Geometry.Collapse.ZeroModel.SpaceForm
 
 universe u
 
@@ -287,7 +286,7 @@ theorem kleinSphereMap_invariant (ν : T2 → TotalSpace F V)
 def kleinLensMap (ν : T2 → TotalSpace F V)
     (hνneg : ∀ p, ν (kleinDeck p) = ⟨(ν p).proj, -(ν p).2⟩) (y : mobiusLens.{u}.Carrier) :
     TotalSpace F V :=
-  orbitLift mobiusLensGroup (kleinSphereMap ν) (kleinSphereMap_invariant ν hνneg) (lensDown y)
+  SphericalSpaceFormGroup.orbitLift mobiusLensGroup (kleinSphereMap ν) (kleinSphereMap_invariant ν hνneg) (lensDown y)
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace B]
   [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V] in
@@ -349,9 +348,9 @@ theorem contMDiffAt_kleinLensMap (ν : T2 → TotalSpace F V)
     (hx : (lensPair x).1 ^ 2 - (lensPair x).2 ^ 2 ≠ 0) :
     ContMDiffAt (𝓡 3) (IB.prod 𝓘(ℝ, F)) ∞ (kleinLensMap.{u} ν hνneg)
       (lensUp (mobiusLensGroup.projection x)) := by
-  have h := contMDiffAt_orbitLift mobiusLensGroup (kleinSphereMap ν)
+  have h := SphericalSpaceFormGroup.contMDiffAt_orbitLift mobiusLensGroup (kleinSphereMap ν)
     (kleinSphereMap_invariant ν hνneg) x (contMDiffAt_kleinSphereMap ν hν hx)
-  exact ContMDiffAt.comp (g := orbitLift mobiusLensGroup (kleinSphereMap ν)
+  exact ContMDiffAt.comp (g := SphericalSpaceFormGroup.orbitLift mobiusLensGroup (kleinSphereMap ν)
     (kleinSphereMap_invariant ν hνneg)) (f := lensDown.{u})
     (lensUp (mobiusLensGroup.projection x)) h (contMDiff_lensDown.{u} _)
 

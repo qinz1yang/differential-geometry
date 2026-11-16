@@ -250,7 +250,7 @@ theorem exists_uniform_zeroModelFamily_with_carrier
     fun x y => ((hrad j).2 x y).trans (mul_le_mul_of_nonneg_right ((min_le_left _ _).trans (min_le_left _ _))
       (mul_nonneg (inv_nonneg.mpr (hr j).le) dist_nonneg))⟩
   clear himp
-  obtain ⟨L, hL0, hcut, hcutdisj⟩ := exists_pairwise_disjoint_annular_cutoffs (I := I3) (g i) J r hr hdisj η O
+  obtain ⟨L, hL0, hcut, hcutdisj⟩ := Metric.exists_pairwise_disjoint_annular_cutoffs (I := I3) (g i) J r hr hdisj η O
     hεpos.le he1 (fun j _ => @LipschitzWith.continuous (X i) ℝ
       ((mX i).rescale (r j)⁻¹ (inv_pos.mpr (hr j))).toPseudoEMetricSpace _ _ _ (hηs j).1) (fun j _ => (hO j).1)
     (fun j _ => (hO j).2.2.1)

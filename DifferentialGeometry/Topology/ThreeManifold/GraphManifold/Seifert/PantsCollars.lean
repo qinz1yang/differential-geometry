@@ -84,13 +84,13 @@ theorem cuspHeight_disjoint {h : ℝ} (hh : 1 / 2 < h) {i j : Fin 3} (hij : i �
     | exact disjoint_inf hh hy (A2 hi) (A1 hj)
 
 def pantsCollar (h : ℝ) (j : Fin 3) : Set ℍ :=
-  {z | z ∈ idealTriangle ∧ h ≤ cuspHeight j z}
+  {z | z ∈ Geometry.Hyperbolic.idealTriangle ∧ h ≤ cuspHeight j z}
 
 def pantsHexagon (h : ℝ) : Set ℍ :=
-  {z | z ∈ idealTriangle ∧ ∀ j, cuspHeight j z ≤ h}
+  {z | z ∈ Geometry.Hyperbolic.idealTriangle ∧ ∀ j, cuspHeight j z ≤ h}
 
 theorem idealTriangle_eq_union (h : ℝ) :
-    idealTriangle = pantsHexagon h ∪ ⋃ j, pantsCollar h j := by
+    Geometry.Hyperbolic.idealTriangle = pantsHexagon h ∪ ⋃ j, pantsCollar h j := by
   ext z
   simp only [Set.mem_union, Set.mem_iUnion, pantsHexagon, pantsCollar, Set.mem_ofPred_eq]
   constructor
@@ -114,12 +114,12 @@ theorem mem_pantsHexagon_iff (h : ℝ) (z : ℍ) : z ∈ pantsHexagon h ↔
   · rintro ⟨⟨a, b, c⟩, hj⟩
     refine ⟨a, b, ?_, (cuspHeight_le_zero_iff z).1 (hj 0), (cuspHeight_le_one_iff z).1 (hj 1),
       ?_⟩
-    · rw [← wallSide_two]
-      exact (quarter_le_norm_iff z).1 c
+    · rw [← Geometry.Hyperbolic.wallSide_two]
+      exact (Geometry.Hyperbolic.quarter_le_norm_iff z).1 c
     · have := hj 2
       rwa [cuspHeight_two_eq] at this
   · rintro ⟨a, b, c, d, e, f⟩
-    refine ⟨⟨a, b, (quarter_le_norm_iff z).2 (by rw [wallSide_two]; exact c)⟩, fun j => ?_⟩
+    refine ⟨⟨a, b, (Geometry.Hyperbolic.quarter_le_norm_iff z).2 (by rw [Geometry.Hyperbolic.wallSide_two]; exact c)⟩, fun j => ?_⟩
     fin_cases j
     · exact (cuspHeight_le_zero_iff z).2 d
     · exact (cuspHeight_le_one_iff z).2 e

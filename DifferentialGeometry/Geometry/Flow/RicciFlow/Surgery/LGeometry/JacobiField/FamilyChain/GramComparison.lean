@@ -95,10 +95,10 @@ private theorem contMDiff_of_mem_span {G : Set ch.toLWindowChain.Field}
         TangentBundle ThreeModel (ch.W k).X)) := by
   induction hY using Submodule.span_induction with
   | mem x hx => exact hG x hx
-  | zero => exact fun k _ t => contMDiffAt_totalSpace_zero (ch.contMDiff k).contMDiffAt
-  | add x y _ _ hx hy => exact fun k hk t => contMDiffAt_totalSpace_add (hx k hk t) (hy k hk t)
+  | zero => exact fun k _ t => Geometry.Bundle.contMDiffAt_totalSpace_zero (ch.contMDiff k).contMDiffAt
+  | add x y _ _ hx hy => exact fun k hk t => Geometry.Bundle.contMDiffAt_totalSpace_add (hx k hk t) (hy k hk t)
   | smul r x _ hx =>
-    exact fun k hk t => (contMDiffAt_totalSpace_smul (ρ := fun _ => r) contMDiffAt_const
+    exact fun k hk t => (Geometry.Bundle.contMDiffAt_totalSpace_smul (ρ := fun _ => r) contMDiffAt_const
       (hx k hk t) :)
 
 private theorem trace_inv_gram_le (hP : ch.IsAdaptedFrame P) (hn : 0 < ch.n) (hv : 0 < v)

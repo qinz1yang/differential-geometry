@@ -32,7 +32,7 @@ theorem exists_graph_threshold_disj_of_rimProduct_sequence_bindings_of_rawGraph_
         (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)
         (B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δStar (n + 1))),
         (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δStar (n + 1)) ∧
-          curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δStar (n + 1))) →
+          Geometry.Riemannian.curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δStar (n + 1))) →
         ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∃ E : BoundaryTori (W n) (B n).count,
           (∃ Dc : DecompositionCertificate (W n) E, Dc.RimProduct) ∧
           ∀ i, Set.range (E.torusMap i) = (B n).component i)
@@ -41,7 +41,7 @@ theorem exists_graph_threshold_disj_of_rimProduct_sequence_bindings_of_rawGraph_
         Nonempty (RawGraphPresentation W) ∨
           (W.model.boundary W.Carrier = ∅ ∧ ∃ g' : SmoothRiemannianMetric W.model W.Carrier,
             DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow g' 0)) :
-    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
+    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Geometry.Riemannian.euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier),
         staticCollapseHypotheses W g K A w₀ →
@@ -68,11 +68,11 @@ theorem exists_graph_threshold_disj_of_rimProduct_sequence_bindings_fc42 (K : �
         (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)
         (B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δStar (n + 1))),
         (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δStar (n + 1)) ∧
-          curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δStar (n + 1))) →
+          Geometry.Riemannian.curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δStar (n + 1))) →
         ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∃ E : BoundaryTori (W n) (B n).count,
           (∃ Dc : DecompositionCertificate (W n) E, Dc.RimProduct) ∧
           ∀ i, Set.range (E.torusMap i) = (B n).component i) :
-    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
+    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Geometry.Riemannian.euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier),
         staticCollapseHypotheses W g K A w₀ →

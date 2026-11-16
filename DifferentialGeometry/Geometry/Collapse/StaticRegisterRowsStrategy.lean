@@ -269,7 +269,7 @@ def PartialClosedRowOuts {K : ℕ} {D : ClosedEarlyData} {T : ClosedCollapseThre
 
 theorem ClosedRowOuts.toPartial {K : ℕ} {D : ClosedEarlyData} {T : ClosedCollapseThresholds D}
     {R : ClosedCollapseRegister D T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     {F : WitnessedClosedFamilyInstance K R M δ εr Λz} (h : ClosedRowOuts F) :
     PartialClosedRowOuts R F.family := by
   obtain ⟨h1, h2, -, -, -, -, h7, h8, h9, h10, h11, h12, h13, h14, h15⟩ := h

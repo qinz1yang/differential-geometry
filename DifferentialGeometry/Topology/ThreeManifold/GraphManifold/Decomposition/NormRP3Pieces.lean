@@ -146,7 +146,7 @@ theorem isInteriorPoint_of_not_mem (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) 
   rcases (𝓡∂ 3).isInteriorPoint_or_isBoundaryPoint q with h | h
   · exact h
   · exact absurd (image_mono Metric.sphere_subset_closedBall
-      ((isBoundaryPoint_iff_mem_image_sphere c hf
+      ((Manifold.isBoundaryPoint_iff_mem_image_sphere c hf
         ((_root_.Metric.closedBall_subset_closedBall (by norm_num)).trans hc) hr).mp h)) hq
 
 theorem transfer_mem_interior (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
@@ -192,7 +192,7 @@ theorem isLocalDiffeomorphAt_transfer (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 
       (mfderiv (𝓡 3) W.model (P.transfer f) (f q)).comp (mfderiv (𝓡∂ 3) (𝓡 3) f q) := by
     rw [← hcomp]
     exact mfderiv_comp q hd (hf.contMDiff.mdifferentiableAt (by simp))
-  have hfb := mfderiv_bijective_of_isSmoothEmbedding hf q
+  have hfb := Manifold.mfderiv_bijective_of_isSmoothEmbedding hf q
   have hPb := P.mfderiv_bijective q
   constructor
   · intro v w hvw
@@ -258,7 +258,7 @@ private theorem shellMap_lift_mfderiv_bijective
       (hr'.mdifferentiableAt (by simp))
   have hkb' : Bijective ((mfderiv (𝓡∂ 3) (𝓡 3) f (r p)).comp
       (mfderiv ((𝓡 2).prod (𝓡∂ 1)) (𝓡∂ 3) r p)) := hchain ▸ hkb p
-  have hfb := mfderiv_bijective_of_isSmoothEmbedding hf (r p)
+  have hfb := Manifold.mfderiv_bijective_of_isSmoothEmbedding hf (r p)
   constructor
   · intro v w hvw
     exact hkb'.1 (congrArg (mfderiv (𝓡∂ 3) (𝓡 3) f (r p)) hvw)
@@ -418,7 +418,7 @@ theorem mfderiv_pushedMap_bijective (q : P.Piece) :
   rw [mfderiv_comp q hTd (hPd.comp q hfd), mfderiv_comp q hPd hfd]
   exact (hT.mfderivToContinuousLinearEquiv (by simp)).bijective.comp
     ((hP.mfderivToContinuousLinearEquiv (by simp)).bijective.comp
-      (mfderiv_bijective_of_isSmoothEmbedding hf q))
+      (Manifold.mfderiv_bijective_of_isSmoothEmbedding hf q))
 
 include hf hc hr hB hη hηB hη4 in
 theorem injective_pushedMap : Injective (P.pushedMap f c η) := by
@@ -657,7 +657,7 @@ theorem image_boundary_eq_shellMap_zero :
   have hc1 : Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1 ⊆ c.source :=
     (_root_.Metric.closedBall_subset_closedBall (by norm_num)).trans hc
   have hbd : ∀ q, (𝓡∂ 3).IsBoundaryPoint q ↔ f q ∈ c '' Metric.sphere 0 1 := fun _ =>
-    isBoundaryPoint_iff_mem_image_sphere c hf hc1 hr
+    Manifold.isBoundaryPoint_iff_mem_image_sphere c hf hc1 hr
   have hz : ∀ z : ClosureSphere.{u}, pushShellRadial η (z.down, iccZero) = z.down := by
     intro z
     unfold pushShellRadial
@@ -737,7 +737,7 @@ theorem image_boundary_pushedMap :
   have hc1 : Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1 ⊆ c.source :=
     (_root_.Metric.closedBall_subset_closedBall (by norm_num)).trans hc
   have hbd : ∀ q, (𝓡∂ 3).IsBoundaryPoint q ↔ f q ∈ c '' Metric.sphere 0 1 := fun _ =>
-    isBoundaryPoint_iff_mem_image_sphere c hf hc1 hr
+    Manifold.isBoundaryPoint_iff_mem_image_sphere c hf hc1 hr
   have hz : ∀ w : EuclideanSpace ℝ (Fin 3), ‖w‖ = 1 →
       chartPush c η (c w) = c ((1 + η) • w) := by
     intro w hw

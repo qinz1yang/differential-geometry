@@ -135,7 +135,7 @@ namespace ClosedTriangle
 
 open TwoConeFold
 
-variable {σ : EuclidShape} (D : σ.toCompactShape.FoldData)
+variable {σ : Geometry.Euclidean.EuclidShape} (D : σ.toCompactShape.FoldData)
 
 theorem im_f_of_wall {i : Fin 3} {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSide i z = 0)
     (h0 : z ≠ 0) : (D.f z).im = 0 := by
@@ -212,12 +212,12 @@ theorem wallSide_smul_vertexOne (t : ℝ) :
       σ.wallSide 2 ((t : ℂ) * σ.vertexOne) = (1 - t) * (Real.sin σ.θ₁ * Real.sin σ.θ₂) := by
   have he := σ.sin_θ₁_eq
   refine ⟨?_, ?_, ?_⟩
-  · rw [EuclidShape.wallSide_zero_apply, mul_im, ofReal_re, ofReal_im, zero_mul, add_zero,
+  · rw [Geometry.Euclidean.EuclidShape.wallSide_zero_apply, mul_im, ofReal_re, ofReal_im, zero_mul, add_zero,
       EuclidShape.vertexOne_im]
-  · rw [EuclidShape.wallSide_one_apply, mul_re, mul_im, ofReal_re, ofReal_im, EuclidShape.vertexOne_re,
+  · rw [Geometry.Euclidean.EuclidShape.wallSide_one_apply, mul_re, mul_im, ofReal_re, ofReal_im, EuclidShape.vertexOne_re,
       EuclidShape.vertexOne_im]
     ring
-  · rw [EuclidShape.wallSide_two_apply, mul_re, mul_im, ofReal_re, ofReal_im, EuclidShape.vertexOne_re,
+  · rw [Geometry.Euclidean.EuclidShape.wallSide_two_apply, mul_re, mul_im, ofReal_re, ofReal_im, EuclidShape.vertexOne_re,
       EuclidShape.vertexOne_im, he]
     ring
 
@@ -227,11 +227,11 @@ theorem wallSide_smul_vertexTwo (t : ℝ) :
       σ.wallSide 1 ((t : ℂ) * σ.vertexTwo) = t * (Real.sin σ.θ₁ * Real.sin σ.θ₃) ∧
       σ.wallSide 2 ((t : ℂ) * σ.vertexTwo) = (1 - t) * (Real.sin σ.θ₁ * Real.sin σ.θ₂) := by
   refine ⟨?_, ?_, ?_⟩
-  · rw [EuclidShape.wallSide_zero_apply, EuclidShape.vertexTwo, ← ofReal_mul, ofReal_im]
-  · rw [EuclidShape.wallSide_one_apply, EuclidShape.vertexTwo, ← ofReal_mul, ofReal_re,
+  · rw [Geometry.Euclidean.EuclidShape.wallSide_zero_apply, Geometry.Euclidean.EuclidShape.vertexTwo, ← ofReal_mul, ofReal_im]
+  · rw [Geometry.Euclidean.EuclidShape.wallSide_one_apply, Geometry.Euclidean.EuclidShape.vertexTwo, ← ofReal_mul, ofReal_re,
       ofReal_im]
     ring
-  · rw [EuclidShape.wallSide_two_apply, EuclidShape.vertexTwo, ← ofReal_mul, ofReal_re,
+  · rw [Geometry.Euclidean.EuclidShape.wallSide_two_apply, Geometry.Euclidean.EuclidShape.vertexTwo, ← ofReal_mul, ofReal_re,
       ofReal_im]
     ring
 
@@ -244,17 +244,17 @@ theorem wallSide_segTwo (t : ℝ) :
       σ.wallSide 2 (σ.vertexTwo + (t : ℂ) * (σ.vertexOne - σ.vertexTwo)) = 0 := by
   have he := σ.sin_θ₁_eq
   refine ⟨?_, ?_, ?_⟩
-  · rw [EuclidShape.wallSide_zero_apply]
+  · rw [Geometry.Euclidean.EuclidShape.wallSide_zero_apply]
     simp only [add_im, mul_im, sub_im, sub_re, ofReal_re, ofReal_im, EuclidShape.vertexOne_im, EuclidShape.vertexOne_re,
-      EuclidShape.vertexTwo]
+      Geometry.Euclidean.EuclidShape.vertexTwo]
     ring
-  · rw [EuclidShape.wallSide_one_apply]
+  · rw [Geometry.Euclidean.EuclidShape.wallSide_one_apply]
     simp only [add_im, add_re, mul_im, mul_re, sub_im, sub_re, ofReal_re, ofReal_im, EuclidShape.vertexOne_im,
-      EuclidShape.vertexOne_re, EuclidShape.vertexTwo]
+      EuclidShape.vertexOne_re, Geometry.Euclidean.EuclidShape.vertexTwo]
     ring
-  · rw [EuclidShape.wallSide_two_apply]
+  · rw [Geometry.Euclidean.EuclidShape.wallSide_two_apply]
     simp only [add_im, add_re, mul_im, mul_re, sub_im, sub_re, ofReal_re, ofReal_im, EuclidShape.vertexOne_im,
-      EuclidShape.vertexOne_re, EuclidShape.vertexTwo]
+      EuclidShape.vertexOne_re, Geometry.Euclidean.EuclidShape.vertexTwo]
     rw [he]
     ring
 
@@ -268,7 +268,7 @@ omit D in
 theorem eq_smul_vertexOne_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSide 1 z = 0) :
     z = ((σ.baryOne z : ℝ) : ℂ) * σ.vertexOne ∧ 0 ≤ σ.baryOne z ∧ σ.baryOne z ≤ 1 := by
   have hb := σ.eq_bary z
-  have h2 : σ.baryTwo z = 0 := by rw [EuclidShape.baryTwo, hw, zero_div]
+  have h2 : σ.baryTwo z = 0 := by rw [Geometry.Euclidean.EuclidShape.baryTwo, hw, zero_div]
   rw [h2, ofReal_zero, zero_mul, zero_add] at hb
   obtain ⟨n1, -, n3⟩ := σ.bary_nonneg hz
   have hs := σ.bary_sum z
@@ -278,7 +278,7 @@ omit D in
 theorem eq_smul_vertexTwo_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSide 0 z = 0) :
     z = ((σ.baryTwo z : ℝ) : ℂ) * σ.vertexTwo ∧ 0 ≤ σ.baryTwo z ∧ σ.baryTwo z ≤ 1 := by
   have hb := σ.eq_bary z
-  have h1 : σ.baryOne z = 0 := by rw [EuclidShape.baryOne, hw, zero_div]
+  have h1 : σ.baryOne z = 0 := by rw [Geometry.Euclidean.EuclidShape.baryOne, hw, zero_div]
   rw [h1, ofReal_zero, zero_mul, add_zero] at hb
   obtain ⟨-, n2, n3⟩ := σ.bary_nonneg hz
   have hs := σ.bary_sum z
@@ -289,7 +289,7 @@ theorem eq_seg_of_wallTwo {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSide 2
     z = σ.vertexTwo + ((σ.baryOne z : ℝ) : ℂ) * (σ.vertexOne - σ.vertexTwo) ∧
       0 ≤ σ.baryOne z ∧ σ.baryOne z ≤ 1 := by
   have hb := σ.eq_bary z
-  have h3 : σ.baryThree z = 0 := by rw [EuclidShape.baryThree, hw, zero_div]
+  have h3 : σ.baryThree z = 0 := by rw [Geometry.Euclidean.EuclidShape.baryThree, hw, zero_div]
   have hs := σ.bary_sum z
   obtain ⟨n1, n2, -⟩ := σ.bary_nonneg hz
   have h2 : σ.baryTwo z = 1 - σ.baryOne z := by linarith
@@ -303,7 +303,7 @@ theorem outerGerm_smul_vertexOne {t : ℝ} (ht : 0 < t) :
       ((7 / 2 - ‖(t : ℂ) * σ.vertexOne‖ ^ σ.p₃ / 2 : ℝ) : ℂ) := by
   have hpos : 0 < t * Real.sin σ.θ₂ := mul_pos ht σ.sin_θ₂_pos
   have hz : (t : ℂ) * σ.vertexOne = ((t * Real.sin σ.θ₂ : ℝ) : ℂ) * exp ((σ.θ₃ : ℂ) * I) := by
-    rw [EuclidShape.vertexOne]; push_cast; ring
+    rw [Geometry.Euclidean.EuclidShape.vertexOne]; push_cast; ring
   have hn : ‖(t : ℂ) * σ.vertexOne‖ = t * Real.sin σ.θ₂ := by
     rw [hz, norm_mul, Complex.norm_real, Real.norm_of_nonneg hpos.le, Complex.norm_exp_ofReal_mul_I,
       mul_one]
@@ -328,7 +328,7 @@ theorem outerGerm_smul_vertexTwo {t : ℝ} (ht : 0 < t) :
       -((7 / 2 - ‖(t : ℂ) * σ.vertexTwo‖ ^ σ.p₃ / 2 : ℝ) : ℂ) := by
   have hpos : 0 < t * Real.sin σ.θ₁ := mul_pos ht σ.sin_θ₁_pos
   have hz : (t : ℂ) * σ.vertexTwo = ((t * Real.sin σ.θ₁ : ℝ) : ℂ) := by
-    rw [EuclidShape.vertexTwo]; push_cast; ring
+    rw [Geometry.Euclidean.EuclidShape.vertexTwo]; push_cast; ring
   have hc : conj ((t : ℂ) * σ.vertexTwo) / ‖(t : ℂ) * σ.vertexTwo‖ = 1 := by
     rw [hz, Complex.conj_ofReal, Complex.norm_real, Real.norm_of_nonneg hpos.le]
     exact div_self (by exact_mod_cast hpos.ne')
@@ -339,7 +339,7 @@ omit D in
 theorem rotOne_segOne (τ : ℝ) :
     σ.rotOne (σ.vertexOne + (τ : ℂ) * (σ.vertexTwo - σ.vertexOne)) =
       ((τ * Real.sin σ.θ₃ : ℝ) : ℂ) * exp ((σ.θ₁ : ℂ) * I) := by
-  rw [EuclidShape.rotOne, add_sub_cancel_left, σ.vertexTwo_sub_vertexOne]
+  rw [Geometry.Euclidean.EuclidShape.rotOne, add_sub_cancel_left, σ.vertexTwo_sub_vertexOne]
   have hs := σ.θ_sum
   have e : exp (-((σ.θ₃ : ℂ) * I)) * exp (-((σ.θ₂ : ℂ) * I)) = -exp ((σ.θ₁ : ℂ) * I) := by
     rw [← Complex.exp_add, show -((σ.θ₃ : ℂ) * I) + -((σ.θ₂ : ℂ) * I) =

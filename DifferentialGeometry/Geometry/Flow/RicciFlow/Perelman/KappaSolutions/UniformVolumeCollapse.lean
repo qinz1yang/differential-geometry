@@ -95,7 +95,7 @@ theorem exists_normalized_ancient_kappa_volume_collapse_radius
           (riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) ((X i).S.base.metric 0) (X i).basepoint (a i)) := by
     intro i
     simpa only [hdim] using (hvolume i).le
-  obtain ⟨_, havr, hnoncompact⟩ := pointed_ball_volume_lower_of_expanding_radii
+  obtain ⟨_, havr, hnoncompact⟩ := Geometry.Comparison.Volume.pointed_ball_volume_lower_of_expanding_radii
     C hcanonical (hL.complete 0 (by simp)) hsourceComplete
       (fun i => (hX i).connected) hRic hphi a hexpand
       (ENNReal.ofReal epsilon) hsourceVolume

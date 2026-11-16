@@ -47,7 +47,7 @@ theorem boundaryDerivativeConstant_pos {A : ℝ → ℝ} {K : ℕ} (hA : ∀ x, 
 
 structure PartialClosedZeroCurvatureFamily (K : ℕ) {D : ClosedEarlyData} {T : ClosedCollapseThresholds D}
     (R : ClosedCollapseRegister D T) {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} (M : ClosedModel W g) (δ εr Λz : ℝ) where
+    {g : SmoothRiemannianMetric W.model W.Carrier} (M : Boundary.ClosedModel W g) (δ εr Λz : ℝ) where
   ρ : M.X → ℝ
   ρ_pos : ∀ p, 0 < ρ p
   ρ_bounds : ∀ p, firstVolumeScale M.gX p R.later.scale.w / 2 < ρ p ∧
@@ -60,7 +60,7 @@ structure PartialClosedZeroCurvatureFamily (K : ℕ) {D : ClosedEarlyData} {T : 
 
 def WitnessedClosedFamilyInstance.toPartial {K : ℕ} {D : ClosedEarlyData} {T : ClosedCollapseThresholds D}
     {R : ClosedCollapseRegister D T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (F : WitnessedClosedFamilyInstance K R M δ εr Λz) : PartialClosedZeroCurvatureFamily K R M δ εr Λz :=
   ⟨F.ρ, F.ρ_pos, F.ρ_bounds, F.family⟩
 
@@ -70,7 +70,7 @@ def partialClosedZeroCurvatureFamilyOnTail (K : ℕ) (Wseq : ℕ → CompactCarr
   0 < εr ∧ εr < 1 / 4 ∧ εr < R.later.err.co.ε₀ ∧ 0 < δ' ∧ 0 < Λz ∧
     20 * Λz ≤ T.T₀Low R.stage R.later.circle R.later.excl R.later.err R.later.scale
       R.later.split.b R.later.split.β₁ ∧
-    ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ m, R.later.tail ≤ m → ∃ M : ClosedModel (Wseq m) (gseq m),
+    ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ m, R.later.tail ≤ m → ∃ M : Boundary.ClosedModel (Wseq m) (gseq m),
       Nonempty (PartialClosedZeroCurvatureFamily K R M δ εr Λz) ∧
         hasTwoDimensionalLimitModel R.later.err.σcol R.later.scale.Λ R.later.scale.w M ∧ noThreeSplittingOnCollapseScaleWindow R M
 

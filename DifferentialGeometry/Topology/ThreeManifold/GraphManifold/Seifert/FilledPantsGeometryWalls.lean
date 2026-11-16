@@ -222,8 +222,8 @@ theorem vertexTwo_mem_triangle' (hθ : 0 < σ.θ₂) : σ.vertexTwo ∈ σ.trian
     nlinarith [Real.sin_sq_add_cos_sq σ.θ₂]
 
 theorem coneDisc_vertical_point (v : ℂ) (y : ℝ) :
-    coneDisc v ((v.re : ℂ) + y * I) = (((y - v.im) / (y + v.im) : ℝ) : ℂ) := by
-  unfold coneDisc
+    Geometry.Hyperbolic.coneDisc v ((v.re : ℂ) + y * I) = (((y - v.im) / (y + v.im) : ℝ) : ℂ) := by
+  unfold Geometry.Hyperbolic.coneDisc
   have hden : (v.re : ℂ) + y * I - conj v = ((y + v.im : ℝ) : ℂ) * I := by
     apply Complex.ext <;> simp
   have hnum : (v.re : ℂ) + y * I - v = ((y - v.im : ℝ) : ℂ) * I := by
@@ -256,7 +256,7 @@ theorem f_vertexOne : D.f σ.vertexOne = 3 / 2 := by
 include hθ₂ in
 theorem f_vertexTwo : D.f σ.vertexTwo = -(3 / 2) := by
   rw [(D.f_apexTwo p₂ hθ₂).self_of_nhds]
-  simp [coneApexTwo, coneDisc_self, zero_pow (p₂_ne_zero hθ₂)]
+  simp [coneApexTwo, Geometry.Hyperbolic.coneDisc_self, zero_pow (p₂_ne_zero hθ₂)]
 
 theorem continuousOn_f : ContinuousOn D.f σ.triangle :=
   D.contDiffOn_f.continuousOn.mono D.triangle_subset_U
@@ -593,7 +593,7 @@ theorem isPreconnected_wallTwoSet : IsPreconnected (wallTwoSet (σ := σ)) :=
 include hθ₁ in
 theorem coneDisc_vertexOne_pow_of_wallTwo {z : ℂ} (hz : z ∈ σ.foldWall 2)
     (hx : z.re < σ.width) :
-    ∃ t : ℝ, 0 < t ∧ t < 1 ∧ coneDisc σ.vertexOne z ^ p₁ = -((t ^ p₁ : ℝ) : ℂ) := by
+    ∃ t : ℝ, 0 < t ∧ t < 1 ∧ Geometry.Hyperbolic.coneDisc σ.vertexOne z ^ p₁ = -((t ^ p₁ : ℝ) : ℂ) := by
   have hzim : 0 < z.im := hz.1.1
   have hc : z ≠ σ.centre := fun h => by
     have := congrArg Complex.im h
@@ -602,7 +602,7 @@ theorem coneDisc_vertexOne_pow_of_wallTwo {z : ℂ} (hz : z ∈ σ.foldWall 2)
   have hrefl : σ.refl 2 z = z := σ.refl_of_wallSide_eq_zero hzim hz.2
   have hη := σ.coneDisc_vertexOne_refl_two hc
   rw [hrefl] at hη
-  set η := coneDisc σ.vertexOne z with hηdef
+  set η := Geometry.Hyperbolic.coneDisc σ.vertexOne z with hηdef
   set ρ := exp (-(σ.θ₁ * I)) * η with hρdef
   have hconj : conj ρ = ρ := by
     have e1 : conj ρ = exp (σ.θ₁ * I) * conj η := by
@@ -623,7 +623,7 @@ theorem coneDisc_vertexOne_pow_of_wallTwo {z : ℂ} (hz : z ∈ σ.foldWall 2)
   have hw1 : 0 < σ.wallSide 1 z := by
     change 0 < σ.width - z.re
     linarith
-  have hnsq : 0 < normSq (z - conj σ.vertexOne) := normSq_sub_conj_pos σ.vertexOne_im_pos hzim
+  have hnsq : 0 < normSq (z - conj σ.vertexOne) := Geometry.Hyperbolic.normSq_sub_conj_pos σ.vertexOne_im_pos hzim
   have him : 0 < η.im := by
     have := σ.im_coneDisc_vertexOne_mul z
     rw [← hηdef] at this
@@ -641,7 +641,7 @@ theorem coneDisc_vertexOne_pow_of_wallTwo {z : ℂ} (hz : z ∈ σ.foldWall 2)
     exact pos_of_mul_pos_right him hsin.le
   have hnorm : ‖η‖ = t := by
     rw [hηt, norm_mul, norm_exp_ofReal_mul_I, one_mul, norm_real, Real.norm_of_nonneg htpos.le]
-  have ht1 : t < 1 := hnorm ▸ norm_coneDisc_lt_one σ.vertexOne_im_pos hzim
+  have ht1 : t < 1 := hnorm ▸ Geometry.Hyperbolic.norm_coneDisc_lt_one σ.vertexOne_im_pos hzim
   refine ⟨t, htpos, ht1, ?_⟩
   rw [hηt, mul_pow, ← exp_nat_mul, ofReal_pow]
   have : (p₁ : ℂ) * ((σ.θ₁ : ℂ) * I) = ((σ.θ₁ * p₁ : ℝ) : ℂ) * I := by push_cast; ring

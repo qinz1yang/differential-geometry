@@ -82,7 +82,7 @@ namespace ConeShape
 variable (σ : ConeShape)
 
 def foldLift (q : ℤ) (z : ℂ) : ℝ :=
-  q * ((1 - σ.foldChi z) * arg (coneDisc σ.vertexOne z)) / (2 * Real.pi)
+  q * ((1 - σ.foldChi z) * arg (Hyperbolic.coneDisc σ.vertexOne z)) / (2 * Real.pi)
 
 theorem cexp_foldLift (q : ℤ) (z : ℂ) :
     AnnulusStraightening.cexp (σ.foldLift q z) = σ.foldPhase q z := by
@@ -91,14 +91,14 @@ theorem cexp_foldLift (q : ℤ) (z : ℂ) :
   field_simp
 
 theorem contDiffAt_foldLift (q : ℤ) {z : ℂ} (hz : 0 < z.im)
-    (hs : coneDisc σ.vertexOne z ∈ slitPlane) : ContDiffAt ℝ ∞ (σ.foldLift q) z := by
-  have hlog : ContDiffAt ℝ ∞ (fun w => Complex.log (coneDisc σ.vertexOne w)) z :=
+    (hs : Hyperbolic.coneDisc σ.vertexOne z ∈ slitPlane) : ContDiffAt ℝ ∞ (σ.foldLift q) z := by
+  have hlog : ContDiffAt ℝ ∞ (fun w => Complex.log (Hyperbolic.coneDisc σ.vertexOne w)) z :=
     ((Complex.contDiffAt_log hs).comp z
       (contDiffAt_coneDisc σ.vertexOne_im_pos hz)).restrict_scalars ℝ
-  have him : ContDiffAt ℝ ∞ (fun w => (Complex.log (coneDisc σ.vertexOne w)).im) z :=
+  have him : ContDiffAt ℝ ∞ (fun w => (Complex.log (Hyperbolic.coneDisc σ.vertexOne w)).im) z :=
     Complex.imCLM.contDiff.contDiffAt.comp z hlog
-  have heq : (fun w => (Complex.log (coneDisc σ.vertexOne w)).im) =
-      fun w => arg (coneDisc σ.vertexOne w) := funext fun w => Complex.log_im _
+  have heq : (fun w => (Complex.log (Hyperbolic.coneDisc σ.vertexOne w)).im) =
+      fun w => arg (Hyperbolic.coneDisc σ.vertexOne w) := funext fun w => Complex.log_im _
   rw [heq] at him
   have hchi : ContDiffAt ℝ ∞ σ.foldChi z :=
     contDiffAt_const.sub ((contDiff_coneStep _ _).contDiffAt.comp z
@@ -132,15 +132,15 @@ theorem baseMap_eq_planeCircleUp (p : ModelCoordinates) :
 
 theorem isLocalDiffeomorphAt_baseMap (hσ : σ.θ₂ = 0) {p : ModelCoordinates}
     (hU : (logPoint p : ℂ) ∈ D.U) (hv : (logPoint p : ℂ) ≠ σ.vertexOne)
-    (hs : coneDisc σ.vertexOne (logPoint p) ∈ slitPlane) :
+    (hs : Hyperbolic.coneDisc σ.vertexOne (logPoint p) ∈ slitPlane) :
     IsLocalDiffeomorphAt (𝓡 3) PlaneCircleModel ∞ (D.baseMap.{u} c) p := by
-  set O : Set ℂ := {z | z ∈ D.U ∧ 0 < z.im ∧ coneDisc σ.vertexOne z ∈ slitPlane}
+  set O : Set ℂ := {z | z ∈ D.U ∧ 0 < z.im ∧ Hyperbolic.coneDisc σ.vertexOne z ∈ slitPlane}
   have hO : IsOpen O := by
     rw [isOpen_iff_mem_nhds]
     rintro z ⟨hz1, hz2, hz3⟩
     have e1 : D.U ∈ 𝓝 z := D.isOpen_U.mem_nhds hz1
     have e2 : {w : ℂ | 0 < w.im} ∈ 𝓝 z := (isOpen_lt continuous_const continuous_im).mem_nhds hz2
-    have e3 : ∀ᶠ w in 𝓝 z, coneDisc σ.vertexOne w ∈ slitPlane :=
+    have e3 : ∀ᶠ w in 𝓝 z, Hyperbolic.coneDisc σ.vertexOne w ∈ slitPlane :=
       (contDiffAt_coneDisc σ.vertexOne_im_pos hz2).continuousAt.preimage_mem_nhds
         (Complex.isOpen_slitPlane.mem_nhds hz3)
     filter_upwards [e1, e2, e3] with w hw1 hw2 hw3
@@ -160,7 +160,7 @@ theorem isLocalDiffeomorphAt_baseMap (hσ : σ.θ₂ = 0) {p : ModelCoordinates}
 
 theorem isLocalDiffeomorphAt_liftMap (hσ : σ.θ₂ = 0) {p : ModelCoordinates}
     (hU : (logPoint p : ℂ) ∈ D.U) (hv : (logPoint p : ℂ) ≠ σ.vertexOne)
-    (hs : coneDisc σ.vertexOne (logPoint p) ∈ slitPlane) (hf : D.f (logPoint p) ≠ 3 / 2) :
+    (hs : Hyperbolic.coneDisc σ.vertexOne (logPoint p) ∈ slitPlane) (hf : D.f (logPoint p) ≠ 3 / 2) :
     IsLocalDiffeomorphAt (𝓡 3) PlaneCircleModel ∞ (D.liftMap.{u} c) p := by
   have hsrc : D.baseMap.{u} c p ∈ c.coneLiftPartialDiffeomorph.source := by
     change (D.baseMap.{u} c p).1.down ≠ ((3 / 2 : ℝ) : ℂ)
@@ -293,9 +293,9 @@ theorem conePoint_totalMap_mem (hσ : σ.θ₂ = 0) {p : ModelCoordinates}
   · rw [D.totalMap_eq_tubeMap_of_mem_patchDisc c hθ hd, conePoint_tubeMap]
     apply mem_filledBase_of_norm_sub_lt
     rw [coneApexOne, add_sub_cancel_left, norm_div, norm_pow, Complex.norm_ofNat]
-    have h1 : ‖coneDisc σ.vertexOne (logPoint p)‖ < 1 :=
+    have h1 : ‖Hyperbolic.coneDisc σ.vertexOne (logPoint p)‖ < 1 :=
       lt_of_lt_of_le hd.2 (D.discRadius_le_one c hθ)
-    have h2 : ‖coneDisc σ.vertexOne (logPoint p)‖ ^ c.p < 1 :=
+    have h2 : ‖Hyperbolic.coneDisc σ.vertexOne (logPoint p)‖ ^ c.p < 1 :=
       pow_lt_one₀ (norm_nonneg _) h1 (NeZero.ne c.p)
     linarith
   · obtain ⟨-, hv, hfB, hf, -⟩ := D.patches_good c hθ hσ hz hre hd

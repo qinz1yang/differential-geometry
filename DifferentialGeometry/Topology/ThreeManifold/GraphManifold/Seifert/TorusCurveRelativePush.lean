@@ -21,7 +21,7 @@ open AnnulusStraightening
 theorem exists_upperArc_Icc {g : ℝ → ℝ} (hg : Continuous g)
     (htr : ∀ t, (∃ k : ℤ, g t = k) → deriv g t ≠ 0)
     {j : ℤ} (h0 : g 0 < j) (h1 : g 1 < j) {t₁ : ℝ} (ht₁ : t₁ ∈ Icc (0 : ℝ) 1)
-    (hj : (j : ℝ) ≤ g t₁) : ∃ a b, 0 < a ∧ b < 1 ∧ IsUpperArc g a b := by
+    (hj : (j : ℝ) ≤ g t₁) : ∃ a b, 0 < a ∧ b < 1 ∧ Analysis.IsUpperArc g a b := by
   obtain ⟨a, b, ha, hb, hab, hsame, hlevel, hbetween⟩ :=
     DifferentialGeometry.Analysis.exists_upperArc_Icc hg htr h0 h1 ht₁ hj
   exact ⟨a, b, ha, hb, ⟨hab, hlevel, hsame, hbetween⟩⟩
@@ -101,7 +101,7 @@ theorem exists_relative_bigon (Ψ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
     {ε₀ : ℝ} (hε₀ : 0 < ε₀) (hband : ∀ p : ℝ × ℝ, |p.1| < ε₀ → Ψ p = p)
     (σ : ℝ) (γ : ℝ → ℝ × ℝ) (hγ : ∀ t, γ t = Ψ (t, 0))
     (htr : ∀ t (k : ℤ), (γ t).2 = σ + k → deriv (fun u => (γ u).2) t ≠ 0)
-    (harc : ∃ a b, 0 < a ∧ b < 1 ∧ IsUpperArc (fun t => (γ t).2 - σ) a b) :
+    (harc : ∃ a b, 0 < a ∧ b < 1 ∧ Analysis.IsUpperArc (fun t => (γ t).2 - σ) a b) :
     ∃ (c a b ε : ℝ) (N : Set (ℝ × ℝ)), a < b ∧ 0 < ε ∧ (∃ k : ℤ, c = σ + k) ∧
       (γ a).2 = c ∧ (γ b).2 = c ∧ (∀ t ∈ Ioo a b, c < (γ t).2) ∧
       (∀ t ∈ Icc (a - ε) (b + ε), t < a ∨ b < t → (γ t).2 < c) ∧
@@ -133,14 +133,14 @@ theorem exists_relative_bigon (Ψ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
     simp only [Int.cast_one] at this
     simp only [hgdef, this]
   have hderiv (t : ℝ) : deriv g t = deriv (fun u => (γ u).2) t := deriv_sub_const σ
-  have htr' : ∀ t ∈ crossSet g, deriv g t ≠ 0 := by
+  have htr' : ∀ t ∈ Analysis.crossSet g, deriv g t ≠ 0 := by
     rintro t ⟨k, hk⟩
     rw [hderiv]
     exact htr t k (by simp only [hgdef] at hk; linarith only [hk])
-  set S₀ : Set (ℝ × ℝ) := {p | IsUpperArc g p.1 p.2 ∧ p.1 ∈ Ioo 0 1 ∧ p.2 < 1} with hS₀
+  set S₀ : Set (ℝ × ℝ) := {p | Analysis.IsUpperArc g p.1 p.2 ∧ p.1 ∈ Ioo 0 1 ∧ p.2 < 1} with hS₀
   have hfin : S₀.Finite := by
     refine Set.Finite.of_finite_image (f := Prod.fst)
-      ((finite_crossSet_Icc hgc hgd htr' 0 1).subset ?_) ?_
+      ((Analysis.finite_crossSet_Icc hgc hgd htr' 0 1).subset ?_) ?_
     · rintro _ ⟨p, hp, rfl⟩
       exact ⟨hp.1.level, hp.2.1.1.le, (hp.1.lt.trans hp.2.2).le⟩
     · intro p hp q hq he
@@ -153,7 +153,7 @@ theorem exists_relative_bigon (Ψ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
   obtain ⟨p, hp, hmin⟩ := Set.exists_min_image S₀ (fun p => |x p.2 - x p.1|) hfin hS₀n
   set a := p.1
   set b := p.2
-  have hab : IsUpperArc g a b := hp.1
+  have hab : Analysis.IsUpperArc g a b := hp.1
   have ha0 : 0 < a := hp.2.1.1
   have hb1 : b < 1 := hp.2.2
   obtain ⟨k, hk⟩ := hab.level
@@ -164,8 +164,8 @@ theorem exists_relative_bigon (Ψ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
     simp only [hgdef] at this hk
     linarith only [this, hk]
   have hHd (t : ℝ) : HasDerivAt g (deriv g t) t := (hgd t).hasDerivAt
-  have hcross_a : a ∈ crossSet g := ⟨k, hk⟩
-  have hcross_b : b ∈ crossSet g := ⟨k, hab.same.trans hk⟩
+  have hcross_a : a ∈ Analysis.crossSet g := ⟨k, hk⟩
+  have hcross_b : b ∈ Analysis.crossSet g := ⟨k, hab.same.trans hk⟩
   have hdpos : 0 < deriv g a := by
     by_contra hle
     push Not at hle
@@ -332,7 +332,7 @@ theorem exists_relative_bigon (Ψ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
       simp only at ha' hb' ha'x hb'x
       have ha'I := hL2 a' (by rw [← hγ]; exact ha'x)
       have hb'I := hL2 b' (by rw [← hγ]; exact hb'x)
-      have hup : IsUpperArc g a' b' := by
+      have hup : Analysis.IsUpperArc g a' b' := by
         refine ⟨hab', ⟨k - i, by
           simp only [hgdef]
           push_cast
@@ -495,7 +495,7 @@ theorem exists_isotopic_beta_push_of_sign (φ : TDiff)
     (htr : ∀ t, (∃ k : ℤ, (Φ (0, t)).1 = θ + k) → deriv (fun u => (Φ (0, u)).1) t ≠ 0)
     (hfin : {w | (φ (betaCircle w)).1 = s}.Finite)
     {ζ : ℤ} (hζ : ζ * ζ = 1)
-    (harc : ∃ a b, 0 < a ∧ b < 1 ∧ IsUpperArc (fun t => (ζ : ℝ) * ((Φ (0, t)).1 - θ)) a b) :
+    (harc : ∃ a b, 0 < a ∧ b < 1 ∧ Analysis.IsUpperArc (fun t => (ζ : ℝ) * ((Φ (0, t)).1 - θ)) a b) :
     ∃ Q : TDiff, IsotopicDiffeomorph torusRefl Q ∧
       (∃ C : Set Torus, IsCompact C ∧ (∀ p ∉ C, Q p = p) ∧
         (∀ x : ℝ, torusCover (x, 0) ∉ C) ∧
@@ -554,7 +554,7 @@ theorem exists_isotopic_beta_push_of_sign (φ : TDiff)
     rw [he, deriv_const_mul _ ((hxo.differentiable (by simp)) t)]
     exact mul_ne_zero (by intro h0; rw [h0, zero_mul] at hζr; exact zero_ne_one hζr)
       (htr t (hcrossA t k hk))
-  have harcA : ∃ a b, 0 < a ∧ b < 1 ∧ IsUpperArc (fun t => (γA t).2 - (ζ : ℝ) * θ) a b := by
+  have harcA : ∃ a b, 0 < a ∧ b < 1 ∧ Analysis.IsUpperArc (fun t => (γA t).2 - (ζ : ℝ) * θ) a b := by
     obtain ⟨a, b, ha, hb, hab⟩ := harc
     refine ⟨a, b, ha, hb, ?_⟩
     have he : (fun t => (γA t).2 - (ζ : ℝ) * θ) = fun t => (ζ : ℝ) * ((Φ (0, t)).1 - θ) := by
@@ -737,7 +737,7 @@ theorem exists_isotopic_beta_push_add_two (φ : TDiff) (h : torusMatrix φ = 1) 
   have hfin := circle_finite_fiber_of_regular (contMDiff_betaHeight φ) hs
   have key : ∀ ζ : ℤ, ζ * ζ = 1 → ∀ j : ℤ, (ζ : ℝ) * (xo 0 - θ) < j →
       (j : ℝ) ≤ (ζ : ℝ) * (xo t₁ - θ) →
-      ∃ a b, 0 < a ∧ b < 1 ∧ IsUpperArc (fun t => (ζ : ℝ) * ((Φ (0, t)).1 - θ)) a b := by
+      ∃ a b, 0 < a ∧ b < 1 ∧ Analysis.IsUpperArc (fun t => (ζ : ℝ) * ((Φ (0, t)).1 - θ)) a b := by
     intro ζ hζ j hj0 hj1
     have hζr : (ζ : ℝ) * ζ = 1 := by exact_mod_cast hζ
     refine exists_upperArc_Icc (g := fun t => (ζ : ℝ) * ((Φ (0, t)).1 - θ))
@@ -759,7 +759,7 @@ theorem exists_isotopic_beta_push_add_two (φ : TDiff) (h : torusMatrix φ = 1) 
       rw [hxo1, ← hxo0]
       exact hj0
   have harc : ∃ ζ : ℤ, ζ * ζ = 1 ∧
-      ∃ a b, 0 < a ∧ b < 1 ∧ IsUpperArc (fun t => (ζ : ℝ) * ((Φ (0, t)).1 - θ)) a b := by
+      ∃ a b, 0 < a ∧ b < 1 ∧ Analysis.IsUpperArc (fun t => (ζ : ℝ) * ((Φ (0, t)).1 - θ)) a b := by
     rcases le_or_gt 0 k with hk0 | hk0
     · refine ⟨1, rfl, key 1 rfl 0 ?_ ?_⟩
       · rw [hxo0]; push_cast; linarith [hθ.1]

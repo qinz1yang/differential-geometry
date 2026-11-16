@@ -94,8 +94,8 @@ theorem image_frontier_discCore
   have hcl : IsClosed (Ψ '' A) := by
     rw [hΨA]
     exact isClosed_le hu continuous_const
-  rw [partialDiffeomorph_image_frontier_of_subset_source Ψ hA hAs hcl, hΨA]
-  exact frontier_discCore_eq D.toHomeomorph hu hT₀
+  rw [Operator.partialDiffeomorph_image_frontier_of_subset_source Ψ hA hAs hcl, hΨA]
+  exact Operator.frontier_discCore_eq D.toHomeomorph hu hT₀
 
 end Level
 
@@ -145,7 +145,7 @@ theorem CircleSoulCoreSublevel.frontier_model_boundary (hA : IsClosed A) (h :
         (morseModelWithCornersHalfSpace 2) DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCarrier.{0}.Carrier
         {y : Nc // ‖(D.symm y).2‖ ≤ T₀} ∞,
       ∀ y : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCarrier.{0}.Carrier,
-        DifferentialGeometry.Topology.ThreeManifold.GraphManifold.cliffordHeight (y : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusSet.{0}).val = 0 ↔
+        ThreeManifold.cliffordHeight (y : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusSet.{0}).val = 0 ↔
           ‖(D.symm (Φ y).val).2‖ = T₀ := by
   obtain ⟨F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D, hd, T₀, hT₀, Ψ, hAs, hΨA, hrest⟩ := h
   exact ⟨F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D, hd, T₀, hT₀, Ψ, hAs, hΨA,

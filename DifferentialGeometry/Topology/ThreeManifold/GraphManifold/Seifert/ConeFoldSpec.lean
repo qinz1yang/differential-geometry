@@ -48,8 +48,8 @@ structure FoldData where
     ‖f z‖ = outerProfile σ.constK outerY₁ outerY₂ z.im
   cuspZeroBound : ℝ
   cuspZeroBound_pos : 0 < cuspZeroBound
-  norm_f_cuspZero : σ.θ₂ = 0 → ∀ z ∈ U, cuspZeroHeight z < cuspZeroBound →
-    ‖f z + 3 / 2‖ = coneProfile σ.constK (cuspZeroHeight z)
+  norm_f_cuspZero : σ.θ₂ = 0 → ∀ z ∈ U, Geometry.Hyperbolic.cuspZeroHeight z < cuspZeroBound →
+    ‖f z + 3 / 2‖ = coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z)
 
 theorem foldWall_subset_triangle (i : Fin 3) : σ.foldWall i ⊆ σ.triangle := fun _ hz => hz.1
 

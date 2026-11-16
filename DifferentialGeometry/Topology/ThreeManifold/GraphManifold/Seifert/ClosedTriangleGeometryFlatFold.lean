@@ -171,9 +171,9 @@ namespace ClosedTriangle
 
 open TwoConeFold
 
-theorem planeCrossC_vertexOne_vertexTwo (σ : EuclidShape) :
+theorem planeCrossC_vertexOne_vertexTwo (σ : Euclidean.EuclidShape) :
     planeCrossC σ.vertexOne σ.vertexTwo = -sProd σ := by
-  simp only [planeCrossC, EuclidShape.vertexOne_re, EuclidShape.vertexOne_im, EuclidShape.vertexTwo, ofReal_re, ofReal_im,
+  simp only [planeCrossC, Euclidean.EuclidShape.vertexOne_re, EuclidShape.vertexOne_im, Euclidean.EuclidShape.vertexTwo, ofReal_re, ofReal_im,
     sProd]
   ring
 
@@ -258,7 +258,7 @@ end Datum
 
 section Model
 
-variable {σ : EuclidShape} (D : σ.toCompactShape.FoldData)
+variable {σ : Euclidean.EuclidShape} (D : σ.toCompactShape.FoldData)
 
 theorem f_main_props {z : ℂ} (hm : z ∈ mainSet D) :
     ‖D.f z‖ < 7 / 2 ∧ D.f z ≠ 3 / 2 ∧ D.f z ≠ -(3 / 2) := by
@@ -435,7 +435,7 @@ theorem tubeTwo_fst_ne_zero (K : FlatDatum) {x : ModelCoordinates}
     (h : K.σ.rotTwo (planeOf x) ≠ 0) : (K.tubeTwo x).1 ≠ 0 :=
   mul_ne_zero h (Circle.coe_ne_zero _)
 
-theorem rotTwo_ne_zero_of_conj (σ : EuclidShape) {z : ℂ} (h : σ.rotTwo (conj z) ≠ 0) :
+theorem rotTwo_ne_zero_of_conj (σ : Euclidean.EuclidShape) {z : ℂ} (h : σ.rotTwo (conj z) ≠ 0) :
     σ.rotTwo z ≠ 0 := by
   intro h0
   apply h

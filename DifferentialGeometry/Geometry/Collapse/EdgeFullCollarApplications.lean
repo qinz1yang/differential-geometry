@@ -64,7 +64,7 @@ theorem exists_low_collar_smoothing_with_rankTwo_collar :
           |mvfderiv (I := I) f x w - ((α.toFun x').fst - (α.toFun x).fst) / dist x x'| < σ) →
         ∀ x ∈ ball p (100 * Δ), |f x| ≤ 10 * Δ → Δ / 10 ≤ F x / ρ x → F x / ρ x ≤ 10 * Δ →
         ∀ y ∈ ball x (100 * ρ x), Function.Surjective
-          (mvfderiv (I := I) (edgeReferenceCoordinates ![f, fun z => F z / ρ z]) y) := by
+          (mvfderiv (I := I) (Comparison.Toponogov.edgeReferenceCoordinates ![f, fun z => F z / ρ z]) y) := by
   obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, hcollar⟩ := exists_edge_full_collar_parameters.{uE, uH, uM, uY}
     (β := 1 / 10000000) (γ := 1 / 1000) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num)

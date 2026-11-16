@@ -28,7 +28,7 @@ variable (K : ℕ)
 theorem exists_closed_threshold_and_static_data (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{0})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m))
+    (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
       ClosedStaticStrategyRefines T (closedStrategyCompleteC (earlyDataShared K)) ∧
@@ -37,7 +37,7 @@ theorem exists_closed_threshold_and_static_data (hK : 10 ≤ K) (A : ℝ → ℝ
       Nonempty (ClosedStaticRegister (earlyDataShared K) T) ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, 0 < εr ∧ εr < 1 / 4 ∧
         ∃ n : ℕ, R.later.tail ≤ n ∧ ∀ m, n ≤ m →
-          ∃ M : ClosedModel (Wseq m) (gseq m),
+          ∃ M : Boundary.ClosedModel (Wseq m) (gseq m),
             M.gX = Diffeomorph.pullbackMetricCross (gseq m) M.ψ ∧ Nonempty M.X ∧
             (∀ x₀ : M.X, ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀) ∧
             ∃ Dc : ClosedDecompositionCertificate (Wseq m), Dc.cert.RimProduct ∧
@@ -71,7 +71,7 @@ theorem exists_closed_graph_threshold (hK : 10 ≤ K) (A : ℝ → ℝ)
 theorem exists_rim_product_decomposition (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{0})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m))
+    (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
       ClosedStaticStrategyRefines T (closedStrategyCompleteC (earlyDataShared K)) ∧
@@ -113,7 +113,7 @@ theorem exists_rim_product_decomposition (hK : 10 ≤ K) (A : ℝ → ℝ)
         closedStaticScaleConstant (earlyDataShared K) T R.stage * R.later.excl.Δ *
           R.later.scale.Λ < 1 / 10 ^ 6 ∧
         ∃ εr δ Λz : ℝ, 0 < εr ∧ εr < 1 / 4 ∧
-          ∃ n : ℕ, R.later.tail ≤ n ∧ ∀ m, n ≤ m → ∃ M : ClosedModel (Wseq m) (gseq m),
+          ∃ n : ℕ, R.later.tail ≤ n ∧ ∀ m, n ≤ m → ∃ M : Boundary.ClosedModel (Wseq m) (gseq m),
             M.gX = Diffeomorph.pullbackMetricCross (gseq m) M.ψ ∧ Nonempty M.X ∧
             ∀ x₀ : M.X, ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
               ∃ N : ClosedRowsNumerics S, ∃ B : ClosedStageBases S,

@@ -105,7 +105,7 @@ theorem exists_circleSubmersion_of_cyclicAffineCover (W : CompactCarrier)
     DifferentialGeometry.Topology.Covering.exists_invariant_integer_covector
       G b hb g hfree n hn horder hcyclic
   obtain ⟨F, hF, hFs, hFd, hFe⟩ :=
-    exists_circleSubmersion_of_affineDeckCoordinate W G p hp hs hrel ell hel hlin hint
+    Geometry.FlatSurface.exists_circleSubmersion_of_affineDeckCoordinate W G p hp hs hrel ell hel hlin hint
   exact ⟨ell, F, hel, hF, hFs, hFd, hFe⟩
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus

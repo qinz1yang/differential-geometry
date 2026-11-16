@@ -71,7 +71,7 @@ theorem exists_edge_slab_boundary_rankTwo {β γ : ℝ} (hβ : 0 < β) (hβγ : 
         |mvfderiv (I := I) f x w - ((α.toFun x').fst - (α.toFun x).fst) / dist x x'| < σ) →
       ∀ x ∈ ball p (100 * Δ), |f x| < 4 * Δ → F x / ρ x = 4 * Δ →
       Function.Surjective
-          (mvfderiv (I := I) (edgeReferenceCoordinates ![f, fun z => F z / ρ z]) x) ∧
+          (mvfderiv (I := I) (Comparison.Toponogov.edgeReferenceCoordinates ![f, fun z => F z / ρ z]) x) ∧
         mvfderiv (I := I) f x ≠ 0 ∧ mvfderiv (I := I) (fun z => F z / ρ z) x ≠ 0 := by
   obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, hcollar⟩ := exists_edge_full_collar_parameters.{uE, uH, uM, uY}
     hβ hβγ hγ hγ1
@@ -98,13 +98,13 @@ theorem exists_edge_slab_boundary_rankTwo {β γ : ℝ} (hβ : 0 < β) (hβγ : 
   · intro h0
     obtain ⟨w, hw⟩ := hs (EuclideanSpace.single 0 1)
     have hc := mvfderiv_component_apply _ hJx w 0
-    have he : (fun z => edgeReferenceCoordinates ![f, fun z => F z / ρ z] z 0) = f := rfl
+    have he : (fun z => Comparison.Toponogov.edgeReferenceCoordinates ![f, fun z => F z / ρ z] z 0) = f := rfl
     rw [he, hw, h0] at hc
     simp at hc
   · intro h0
     obtain ⟨w, hw⟩ := hs (EuclideanSpace.single 1 1)
     have hc := mvfderiv_component_apply _ hJx w 1
-    have he : (fun z => edgeReferenceCoordinates ![f, fun z => F z / ρ z] z 1) =
+    have he : (fun z => Comparison.Toponogov.edgeReferenceCoordinates ![f, fun z => F z / ρ z] z 1) =
         fun z => F z / ρ z := rfl
     rw [he, hw, h0] at hc
     simp at hc

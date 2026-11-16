@@ -125,8 +125,8 @@ theorem torRegPeriodsF_L2_eq :
   simp [torusRegularWindowPeriods]
 
 theorem torRegPeriodsF_plane :
-    8 * 1 / β₂ ≤ planePeriod (torusRegularWindowPeriods β₂ w hβ₂ hw) := by
-  simp only [planePeriod, torusRegularWindowPeriods, Matrix.cons_val_zero, Matrix.cons_val_one,
+    8 * 1 / β₂ ≤ FlatTorus.planePeriod (torusRegularWindowPeriods β₂ w hβ₂ hw) := by
+  simp only [FlatTorus.planePeriod, torusRegularWindowPeriods, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_zero, min_self, mul_one]
   exact Nat.le_ceil _
 

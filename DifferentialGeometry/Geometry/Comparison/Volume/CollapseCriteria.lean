@@ -18,14 +18,14 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 theorem ofReal_two_mul_firstVolumeScale_lt_of_collapsed (g : SmoothRiemannianMetric I M)
     (p : M) {n δ : ℝ} (hn : 1 ≤ n) (hδn : δ * (16 * n ^ 4) ≤ 1)
-    (hcol : volumeCollapsedAtCurvatureScale g δ p) :
+    (hcol : Riemannian.volumeCollapsedAtCurvatureScale g δ p) :
     ENNReal.ofReal (2 * n * firstVolumeScale g p n⁻¹) < curvatureRadius g p := by
   by_cases htop : curvatureRadius g p = ⊤
   · rw [htop]
     exact ENNReal.ofReal_lt_top
   have hnpos : 0 < n := zero_lt_one.trans_le hn
   set R := (curvatureRadius g p).toReal with hRdef
-  have hRpos : 0 < R := ENNReal.toReal_pos (curvatureRadius_pos g p).ne' htop
+  have hRpos : 0 < R := ENNReal.toReal_pos (Riemannian.curvatureRadius_pos g p).ne' htop
   have hReq : curvatureRadius g p = ENNReal.ofReal R := (ENNReal.ofReal_toReal htop).symm
   have hvolR := hcol R hRpos hReq
   set s := 2 * R / (5 * n) with hsdef

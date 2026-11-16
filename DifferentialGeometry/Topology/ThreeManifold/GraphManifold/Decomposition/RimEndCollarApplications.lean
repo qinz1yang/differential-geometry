@@ -43,7 +43,7 @@ theorem exists_polarEndDisk {g T : Y → ℝ} (hg : ContMDiff I 𝓘(ℝ, ℝ) �
         (∀ z, |‖z‖ - 1| < δ → g (C z) = 0 ∧ T (C z) = c + κ * (‖z‖ - 1)) ∧
         ∀ w : ClosedCell 2, 1 - δ < ‖(w : EuclideanSpace ℝ (Fin 2))‖ → D w = C w := by
   obtain ⟨δ, hδ0, hδη, d, C, hCs, hCinj, hCimm, hCT, -, hCD, -, -⟩ :=
-    exists_polarEndCollar hg hT hgr ι₀ hι₀ hι₀inj hι₀imm hι₀g hTc hTle hpair hκ hη0 hη1
+    Manifold.RegularLevel.exists_polarEndCollar hg hT hgr ι₀ hι₀ hι₀inj hι₀imm hι₀g hTc hTle hpair hκ hη0 hη1
   have hn : (∞ : WithTop ℕ∞) ≠ 0 := by simp
   refine ⟨δ, hδ0, hδη, ι₀ ∘ d, hι₀.comp d.contMDiff, hι₀inj.comp d.injective, fun w => ?_, ?_,
     fun w hw => ?_, C, hCs, hCinj, hCimm, hCT, fun w hw => hCD w hw⟩

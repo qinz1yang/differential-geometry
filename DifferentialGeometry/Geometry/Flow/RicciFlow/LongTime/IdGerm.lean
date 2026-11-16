@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem ckErr_eq_zero_of_eq_id (H : FiniteVolumeHyperbolicModel.{u})
     (F : H.Carrier → H.Carrier) (U : Opens H.Carrier) (hFU : ∀ x ∈ U, F x = x) (j : ℕ)
-    (p : H.Carrier) (hp : p ∈ U) : metricPullbackError H H.metric 1 F j p = 0 := by
+    (p : H.Carrier) (hp : p ∈ U) : Geometry.Hyperbolic.ckErr H H.metric 1 F j p = 0 := by
   have hev : ∀ y ∈ U, F =ᶠ[𝓝 y] id := fun y hy =>
     Filter.eventually_of_mem (U.isOpen.mem_nhds hy) fun x hx => hFU x hx
   have hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ F U :=

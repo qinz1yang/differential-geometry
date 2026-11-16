@@ -163,7 +163,7 @@ def openHalfCollar (c : Fin D.torusSeamCount) (b : Bool) : Set W.Carrier :=
 theorem isOpen_openHalfCollar (c : Fin D.torusSeamCount) (b : Bool) :
     IsOpen (D.openHalfCollar c b) := by
   refine (D.torusSeam c).collar.toOpenPartialHomeomorph.isOpen_image_of_subset_source ?_ ?_
-  · have h1 : IsOpen (signedCollarSource : Set (Torus × ℝ)) := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.isOpen_signedCollarSource
+  · have h1 : IsOpen (signedCollarSource : Set (Torus × ℝ)) := ThreeManifold.isOpen_signedCollarSource
     cases b
     · exact h1.inter (isOpen_lt continuous_const continuous_snd)
     · exact h1.inter (isOpen_lt continuous_snd continuous_const)

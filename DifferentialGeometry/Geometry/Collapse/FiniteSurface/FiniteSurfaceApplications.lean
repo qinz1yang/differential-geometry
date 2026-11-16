@@ -26,7 +26,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 theorem edgeModelCore_line :
     (∃ W : Set ℝ, IsOpen W ∧ {x : ℝ | x ≤ 9} ⊆ W ∧
-      ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (edgeModelCore fun x : ℝ => x) W) ∧
+      ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (Analysis.edgeModelCore fun x : ℝ => x) W) ∧
     edgeCoreSublevel (fun x : ℝ => x) (fun x : ℝ => x) 4 = Iic 4 := by
   have hFr : ∀ x : ℝ, |x - x| < 1 / 100 := fun x => by simp
   refine ⟨contMDiffOn_edgeModelCore (r := fun x : ℝ => x) continuous_id isOpen_univ

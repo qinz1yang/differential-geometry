@@ -30,7 +30,7 @@ private theorem cylinder_centeredChartTangentEquiv
     centeredChartTangentEquiv (I := SpatialNeckCylinderModel) p v =
       (centeredChartTangentEquiv (I := 𝓡 2) p.1 v.1, v.2) := by
   exact (trivToE_self_apply (I := SpatialNeckCylinderModel) p v).symm.trans
-    ((cylinder_trivToE p p (mem_chart_source CylinderCurvature.SphereModel p.1) v).trans
+    ((Metric.Cylinder.cylinder_trivToE p p (mem_chart_source CylinderCurvature.SphereModel p.1) v).trans
       (congrArg (fun w : CylinderCurvature.SphereModel => (w, v.2))
         (trivToE_self_apply (I := 𝓡 2) p.1 v.1)))
 

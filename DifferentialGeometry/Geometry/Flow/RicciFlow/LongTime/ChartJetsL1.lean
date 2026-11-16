@@ -151,7 +151,7 @@ theorem chart_bounded_jets (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
     {W : Set H.Carrier} (hW : IsOpen W) {Kz : Set E3} (hKz : IsCompact Kz)
     (hKzW : Kz ⊆ (extChartAt (𝓡 3) c).target ∩ (extChartAt (𝓡 3) c).symm ⁻¹' W) (n : ℕ) :
     ∃ δ : ℝ, 0 < δ ∧ ∃ C : ℝ, ∀ Ψ : H.Carrier → H.Carrier, ContMDiffOn (𝓡 3) (𝓡 3) ∞ Ψ W →
-      (∀ j : ℕ, j ≤ n + 1 → ∀ p ∈ W, LongTime.metricPullbackError H H.metric 1 Ψ j p < δ) →
+      (∀ j : ℕ, j ≤ n + 1 → ∀ p ∈ W, Hyperbolic.ckErr H H.metric 1 Ψ j p < δ) →
       ∀ V : Set E3, IsOpen V → V ⊆ Kz →
       (∀ y ∈ V, Ψ ((extChartAt (𝓡 3) c).symm y) ∈ (extChartAt (𝓡 3) c).source ∧
         y + chartDisplacement (I := 𝓡 3) c Ψ y ∈ Kz) →
@@ -162,7 +162,7 @@ theorem chart_bounded_jets (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
   have hT : IsOpen (extChartAt (𝓡 3) c).target := isOpen_extChartAt_target c
   have hKzT : Kz ⊆ (extChartAt (𝓡 3) c).target := fun y hy => (hKzW hy).1
   obtain ⟨η, hη, C, hC⟩ := chart_jet_bound hT hP hsym hpos hKz hKzT n
-  obtain ⟨C₁, hC₁, hcov⟩ := chartCov H.metric c hW hKz hKzW 2 (n + 1)
+  obtain ⟨C₁, hC₁, hcov⟩ := Metric.chartCov H.metric c hW hKz hKzW 2 (n + 1)
   obtain ⟨γ, hγ⟩ := exists_leftInv_bilinearTensor02
   obtain ⟨R₀, hR₀⟩ := hKz.isBounded.exists_norm_le
   have hden : 0 < (‖γ‖ + 1) * (C₁ + 1) * ((n : ℝ) + 2) := by positivity
@@ -273,7 +273,7 @@ theorem chart_small_jets (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
     {r ε : ℝ} (hr : 0 < r) (hε : 0 < ε) :
     ∃ δ : ℝ, 0 < δ ∧ ∃ θ₀ : ℝ, 0 < θ₀ ∧ ∀ Ψ : H.Carrier → H.Carrier,
       ContMDiffOn (𝓡 3) (𝓡 3) ∞ Ψ W →
-      (∀ j : ℕ, j ≤ k + 1 → ∀ p ∈ W, LongTime.metricPullbackError H H.metric 1 Ψ j p < δ) →
+      (∀ j : ℕ, j ≤ k + 1 → ∀ p ∈ W, Hyperbolic.ckErr H H.metric 1 Ψ j p < δ) →
       ∀ V : Set E3, IsOpen V → V ⊆ Kz →
       (∀ y ∈ V, Ψ ((extChartAt (𝓡 3) c).symm y) ∈ (extChartAt (𝓡 3) c).source ∧
         y + chartDisplacement (I := 𝓡 3) c Ψ y ∈ Kz ∧

@@ -61,7 +61,7 @@ theorem localFaces_one {c : R.circle.Base} (N : TopologicalSpace.Opens R.circle.
     subst hl'
     exact ⟨hf, hfc, hface⟩
   · intro g
-    have hsurj : Surjective (mfderiv (𝓡 2) 𝓘(ℝ, ℝ) f c) := surjective_of_ne_zero hdf
+    have hsurj : Surjective (mfderiv (𝓡 2) 𝓘(ℝ, ℝ) f c) := Manifold.MFDeriv.surjective_of_ne_zero hdf
     obtain ⟨w, hw⟩ := hsurj (g ⟨l, Finset.mem_singleton_self l⟩)
     refine ⟨w, funext fun l' => ?_⟩
     have : l'.1 = l := Finset.mem_singleton.mp l'.2
@@ -152,7 +152,7 @@ theorem mfderiv_cornerT_ne_zero (p : R.circle.domain)
   have e2 : mfderiv W.model 𝓘(ℝ, ℝ) T (p : W.Carrier) =
       mfderiv W.model 𝓘(ℝ, ℝ) R.edge.height ⟨p, hpS⟩ := by
     have := mfderiv_restrict_open (I := W.model) (J := 𝓘(ℝ, ℝ)) T R.edge.source ⟨p, hpS⟩
-    rw [hTfun, mfderiv_sub_const] at this
+    rw [hTfun, Manifold.MFDeriv.mfderiv_sub_const] at this
     exact this.symm
   have hrest := mfderiv_restrict_open (I := W.model) (J := 𝓘(ℝ, ℝ)) T R.circle.domain p
   have hfun : (R.cornerT : R.circle.domain → ℝ) = fun z : R.circle.domain => T z := rfl

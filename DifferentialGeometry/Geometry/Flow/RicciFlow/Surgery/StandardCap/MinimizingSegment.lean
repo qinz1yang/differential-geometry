@@ -163,7 +163,7 @@ theorem exists_minimizing_segment_left_arm_bound_of_endpoint_scalar_gt
   let _ : SigmaCompactSpace (standardCapWindow D) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
       (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel (standardCapWindow D).isOpen)
-  obtain ⟨η, C, hη, hC, hscalar⟩ := exists_uniform_window_scalar_bounds_of_metric_close D r hRD
+  obtain ⟨η, C, hη, hC, hscalar⟩ := Geometry.Neck.StandardCap.exists_uniform_window_scalar_bounds_of_metric_close D r hRD
   refine ⟨C, hC, ?_⟩
   intro eps heps hsmall hr hfit hdepth N hN g hconv P _ _ _ _ h Φ hΦ hinj hmetric
   have hrpos : 0 < r := by linarith [transitionEnd_pos, inv_pos.mpr heps]
@@ -237,7 +237,7 @@ theorem exists_uniform_scalar_normalized_minimizing_segment_arm_bound :
           γ t = Φ n x →
           Real.sqrt (metricScalarAt (h n) (Φ n x)) * (t - a) < 4 * r * Real.sqrt C ∨
           Real.sqrt (metricScalarAt (h n) (Φ n x)) * (b - t) < 4 * r * Real.sqrt C := by
-  obtain ⟨C, hC, hcore⟩ := exists_uniform_scalar_bound_on_core_of_metric_cp_convergence
+  obtain ⟨C, hC, hcore⟩ := Geometry.Neck.StandardCap.exists_uniform_scalar_bound_on_core_of_metric_cp_convergence
   refine ⟨C, hC, ?_⟩
   intro D r eps heps hsmall hr hfit hdepth N hN g hconv P _ _ _ _ h q hq Φ hΦ hinj hmetric
   have hD : transitionEnd < D + 1 := by linarith [inv_pos.mpr heps]
@@ -349,7 +349,7 @@ theorem exists_uniform_scalar_normalized_left_arm_bound_of_endpoint_scalar_gt :
             riemannianEDistOf (h n) (γ s) (γ v) = ENNReal.ofReal |s - v|) →
           γ t = Φ n x → Cend * q n < metricScalarAt (h n) (γ b) →
           Real.sqrt (metricScalarAt (h n) (Φ n x)) * (t - a) < 4 * r * Real.sqrt C := by
-  obtain ⟨C, hC, hcore⟩ := exists_uniform_scalar_bound_on_core_of_metric_cp_convergence
+  obtain ⟨C, hC, hcore⟩ := Geometry.Neck.StandardCap.exists_uniform_scalar_bound_on_core_of_metric_cp_convergence
   refine ⟨C, hC, ?_⟩
   intro D r hRD
   obtain ⟨Cend, hCend, hleft⟩ := exists_minimizing_segment_left_arm_bound_of_endpoint_scalar_gt D r hRD
@@ -483,7 +483,7 @@ theorem exists_uniform_scalar_normalized_left_arm_bound_of_endpoint_scalar_tends
       apply (le_div_iff₀ heps).mpr
       linarith
     exact_mod_cast (hi.trans (Nat.le_ceil eps⁻¹)).trans (Nat.cast_le.mpr hN)
-  have hhalf := eventually_half_lt_metricScalarAt_of_metric_cp_convergence
+  have hhalf := Geometry.Neck.StandardCap.eventually_half_lt_metricScalarAt_of_metric_cp_convergence
     (show r + eps⁻¹ < D + 1 by linarith) htwo g hconv
   have hqm : ∀ᶠ n in atTop, (1 / 2 : ℝ) * q n ≤ metricScalarAt (h n) (γ n t) := by
     filter_upwards [hhalf, hu, hpoint] with n hn hun hpn
@@ -584,7 +584,7 @@ theorem exists_minimizing_segment_left_arm_bound_near_core_of_endpoint_scalar_gt
   let _ : SigmaCompactSpace (standardCapWindow D) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
       (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel (standardCapWindow D).isOpen)
-  obtain ⟨η, C, hη, hC, hscalar⟩ := exists_uniform_window_scalar_bounds_of_metric_close D r hRD
+  obtain ⟨η, C, hη, hC, hscalar⟩ := Geometry.Neck.StandardCap.exists_uniform_window_scalar_bounds_of_metric_close D r hRD
   refine ⟨C, hC, ?_⟩
   intro eps heps hsmall hr hfit hdepth N hN g hconv P _ _ _ _ h Φ hΦ hinj hmetric
   have hrpos : 0 < r := by linarith [transitionEnd_pos, inv_pos.mpr heps]

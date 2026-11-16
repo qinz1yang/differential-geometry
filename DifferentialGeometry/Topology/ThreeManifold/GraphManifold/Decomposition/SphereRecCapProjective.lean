@@ -27,17 +27,17 @@ local instance ballSmoothCapProj : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
 theorem shellRadial_iccZero (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
-    shellRadial (z, iccZero) = z := by
+    PartialDiffeomorph.shellRadial (z, iccZero) = z := by
   change (1 + (0 : ℝ) / 2) • (z : EuclideanSpace ℝ (Fin 3)) = z
   simp
 
 theorem shellRadial_iccOne (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
-    shellRadial (z, iccOne) = (3 / 2 : ℝ) • (z : EuclideanSpace ℝ (Fin 3)) := by
+    PartialDiffeomorph.shellRadial (z, iccOne) = (3 / 2 : ℝ) • (z : EuclideanSpace ℝ (Fin 3)) := by
   change (1 + (1 : ℝ) / 2) • (z : EuclideanSpace ℝ (Fin 3)) = _
   norm_num
 
 theorem exists_shellRadial_eq {w : EuclideanSpace ℝ (Fin 3)} (h1 : 1 ≤ ‖w‖) (h2 : ‖w‖ < 3 / 2) :
-    ∃ p, shellRadial p = w ∧ (p.2 : ℝ) < 1 := by
+    ∃ p, PartialDiffeomorph.shellRadial p = w ∧ (p.2 : ℝ) < 1 := by
   have hw0 : ‖w‖ ≠ 0 := by linarith
   have hz : ‖w‖⁻¹ • w ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 := by
     rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hw0]
@@ -217,9 +217,9 @@ theorem nonempty_closedDiffeomorph_of_capUnion {Y : ConnectedClosedOrientedManif
     rw [hrange] at hfq
     exact hfq ⟨w, mem_ball_zero_iff.mpr (lt_of_not_ge hlt), hqw.symm⟩
   obtain ⟨Φ, hΦs, hΦ⟩ := exists_partialDiffeomorph_comp_inv c hf hc1 hrange g hg hgi hgb
-  obtain ⟨F₀, hF₀, hF₀i, hF₀b, hF₀q⟩ := exists_shellLift c hf hc hrange g hg hgi hgb
+  obtain ⟨F₀, hF₀, hF₀i, hF₀b, hF₀q⟩ := PartialDiffeomorph.exists_shellLift c hf hc hrange g hg hgi hgb
   obtain ⟨G₀, hG₀s, hG₀eq⟩ := exists_ballChart_of_closedCell_bijective cap' hcap' hcap'i hcap'b
-  have hF₀r : ∀ p, ‖shellRadial p‖ ≤ 2 := fun p => (norm_shellRadial_le p).trans (by norm_num)
+  have hF₀r : ∀ p, ‖PartialDiffeomorph.shellRadial p‖ ≤ 2 := fun p => (PartialDiffeomorph.norm_shellRadial_le p).trans (by norm_num)
   have hGs : G₀ '' Metric.sphere 0 1 = range fun z => F₀ (z, iccZero) := by
     ext y
     constructor
@@ -332,7 +332,7 @@ theorem nonempty_closedDiffeomorph_of_capUnion {Y : ConnectedClosedOrientedManif
           exact hp
         · have ht1 : (p.2 : ℝ) < 1 := lt_of_le_of_ne p.2.2.2 ht
           refine hqb (hq'f ▸ hcb ?_)
-          rw [norm_shellRadial]
+          rw [PartialDiffeomorph.norm_shellRadial]
           linarith
       · let xc : ClosedCell 3 := ⟨x, mem_closedBall_zero_iff.mp hx⟩
         have hxq : L.map q = X.capping.cap J xc := by

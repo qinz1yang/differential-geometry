@@ -16,14 +16,14 @@ open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 namespace DifferentialGeometry.Geometry.Collapse
 
 theorem exists_boundary_sequence_realization_core (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
-    (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
+    (hA : ∀ w, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume → 0 < A w) :
     ∃ δStar : ℝ, 0 < δStar ∧ ∀ D : BoundaryEarlyData, D.δStar ≤ δStar →
       ∀ (W : ℕ → CompactCarrier.{0}) [∀ n, ConnectedSpace (W n).Carrier]
         (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)
         (B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K
           (boundaryCounterexampleRatio D.δStar (n + 1))),
         (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio D.δStar (n + 1)) ∧
-          curvatureDerivativesControlled (g n) K A
+          Riemannian.curvatureDerivativesControlled (g n) K A
             (boundaryCounterexampleRatio D.δStar (n + 1))) →
         ∃ P : BoundaryOutputParameters D, ∀ U : BoundaryThresholdsWithDetailedErrors D,
           ∃ T : BoundaryThresholdsWithDetailedErrors D,
@@ -558,14 +558,14 @@ theorem exists_boundary_sequence_realization_core (K : ℕ) (hK : 10 ≤ K) (A :
   exact hOut
 
 theorem exists_boundary_sequence_supply (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
-    (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
+    (hA : ∀ w, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume → 0 < A w) :
     ∃ δStar : ℝ, 0 < δStar ∧ ∀ D : BoundaryEarlyData, D.δStar ≤ δStar →
       ∀ (W : ℕ → CompactCarrier.{0}) [∀ n, ConnectedSpace (W n).Carrier]
         (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)
         (B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K
           (boundaryCounterexampleRatio D.δStar (n + 1))),
         (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio D.δStar (n + 1)) ∧
-          curvatureDerivativesControlled (g n) K A
+          Riemannian.curvatureDerivativesControlled (g n) K A
             (boundaryCounterexampleRatio D.δStar (n + 1))) →
         ∃ P : BoundaryOutputParameters D, ∀ U : BoundaryThresholdsWithDetailedErrors D,
           PartialBoundaryThresholdValidityWithCollarBounds K D U →
@@ -581,13 +581,13 @@ theorem exists_boundary_sequence_supply (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
   exact ⟨T, hT, hv.of_withV_refines hT, hF⟩
 
 theorem exists_sourced_boundary_sequence_supply (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
-    (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
+    (hA : ∀ w, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume → 0 < A w) :
     ∃ δ : ℝ, ∃ hδ : 0 < δ,
       ∀ (W : ℕ → CompactCarrier.{0}) [∀ n, ConnectedSpace (W n).Carrier]
         (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)
         (B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δ (n + 1))),
         (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δ (n + 1)) ∧
-          curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ (n + 1))) →
+          Riemannian.curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ (n + 1))) →
         ∃ P : BoundaryOutputParameters (boundaryEarlyDataSrc K δ hδ),
         ∃ T : BoundaryThresholdsWithDetailedErrors (boundaryEarlyDataSrc K δ hδ),
           PartialBoundaryThresholdValidityWithCollarBounds K (boundaryEarlyDataSrc K δ hδ) T ∧
@@ -600,13 +600,13 @@ theorem exists_sourced_boundary_sequence_supply (K : ℕ) (hK : 10 ≤ K) (A : �
   exact ⟨P, T, hv, hF⟩
 
 theorem exists_realized_boundaryRegister (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
-    (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
+    (hA : ∀ w, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume → 0 < A w) :
     ∃ δ : ℝ, ∃ hδ : 0 < δ,
       ∀ (W : ℕ → CompactCarrier.{0}) [∀ n, ConnectedSpace (W n).Carrier]
         (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)
         (B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δ (n + 1))),
         (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δ (n + 1)) ∧
-          curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ (n + 1))) →
+          Riemannian.curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ (n + 1))) →
         ∃ T : BoundaryThresholdsWithDetailedErrors (boundaryEarlyDataSrc K δ hδ),
           PartialBoundaryThresholdValidityWithCollarBounds K (boundaryEarlyDataSrc K δ hδ) T ∧
           ∃ R : BoundaryRegisterWithRefinedErrors (boundaryEarlyDataSrc K δ hδ) T, ∃ N : ℕ, R.tail ≤ N ∧

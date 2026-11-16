@@ -226,7 +226,7 @@ theorem exists_circle_range_eq_sphere_of_farPoint
     exact isConnected_iff_connectedSpace.mp h
   have hcpt : IsCompact {x | F x = 5} := by rw [← hrange0]; exact isCompact_range hc₀c
   have hconn : IsConnected {x | F x = 5} := by rw [← hrange0]; exact isConnected_range hc₀c
-  obtain ⟨c₁, hc₁c, hc₁i, hc₁r⟩ := exists_circle_of_regular_level (W := ⟨W, hWo⟩) hdim
+  obtain ⟨c₁, hc₁c, hc₁i, hc₁r⟩ := Topology.Surface.exists_circle_of_regular_level (W := ⟨W, hWo⟩) hdim
     (hFs.mono inter_subset_left) (fun y hy => (hC₀W y (hlev19 y hy)).1)
     (fun y hy => ⟨V y, (lt_of_lt_of_le (by norm_num) (hdFV y (hC₀W y (hlev19 y hy)).1)).ne'⟩)
     hcpt hconn

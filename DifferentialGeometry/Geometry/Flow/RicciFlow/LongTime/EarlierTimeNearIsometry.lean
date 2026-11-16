@@ -36,7 +36,7 @@ theorem near_isometry_at_earlier_time_of_drift {P : OrientedThreeStage.{u}} {g :
       riemannianBallOf Hold.metric Hold.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t)
     (hck : ∀ t (ht : start ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
       ∀ p ∈ riemannianBallOf Hold.metric Hold.basepoint (2 * (α t)⁻¹),
-        metricPullbackError Hold (postMetric F.observation t) t⁻¹ (mold t ht) k p < α t)
+        Geometry.Hyperbolic.ckErr Hold (postMetric F.observation t) t⁻¹ (mold t ht) k p < α t)
     (Rold : ℝ)
     (hdrift : ∀ ε : ℝ, 0 < ε → ∃ T0 : ℝ, ∀ (r t : ℝ) (hri : start ≤ r) (hti : start ≤ t),
       T0 ≤ r → ∀ (hrt : r ≤ t), t ≤ 2 * r →

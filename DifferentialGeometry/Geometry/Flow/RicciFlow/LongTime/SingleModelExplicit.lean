@@ -37,7 +37,7 @@ theorem singleModelExplicit {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Dif
       H.metric.inner (E j (μ, p)) v v ≤ η j ^ 2)
     (hEclose : ∀ j, ∀ μ ∈ Icc (0 : ℝ) 1, ∀ k : ℕ, k ≤ ν j →
       ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-        metricPullbackError H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j)
+        Geometry.Hyperbolic.ckErr H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j)
     (hend : ∀ j (h1 : dyadicTime T (j + 1) ∈ Icc (dyadicTime T j) (dyadicTime T (j + 1)))
       (h2 : dyadicTime T (j + 1) ∈ Icc (dyadicTime T (j + 1)) (dyadicTime T (j + 1 + 1))),
       ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * ρ j), f j _ h1 (E j (1, p)) = f (j + 1) _ h2 p)
@@ -45,7 +45,7 @@ theorem singleModelExplicit {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Dif
       ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
       Set.InjOn (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
       ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-        metricPullbackError H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j)
+        Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j)
     (J₀ : ℕ)
     (hlift0 : ∀ j, J₀ ≤ j → ∀ (s : ℝ), s ∈ Icc (dyadicTime T j) (dyadicTime T (j + 1)) →
       ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
@@ -82,7 +82,7 @@ theorem singleModelExplicit {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Dif
         riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t) ∧
       (∀ t (ht : start ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹),
-          metricPullbackError H (postMetric F.observation t) t⁻¹ (map t ht) k p < α t) ∧
+          Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (map t ht) k p < α t) ∧
       (∀ Ω' : TopologicalSpace.Opens (ℝ × H.Carrier), Ω' ≤ Ω →
         ∀ t (_ht : start ≤ t), ∀ x ∈ sourceSlice Ω' t,
           Nonempty (PersistentModelPatch F H start α (sourceSlice Ω') map t x)) ∧
@@ -96,7 +96,7 @@ theorem singleModelExplicit {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Dif
   have hacc2 : ∀ j t (ht : t ∈ Icc (dyadicTime T j) (dyadicTime T (j + 1))),
       ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
       ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-        metricPullbackError H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j :=
+        Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j :=
     fun j t ht => ⟨(hacc j t ht).1, (hacc j t ht).2.2⟩
   obtain ⟨start₀, α₀, hTs₀, hpos₀, hanti₀, hdec₀, hbud₀, hck₀⟩ :=
     exists_alpha_ckErr F H hT K B f E η ρ ν hηt hρ hν hEb hsupp hEclose hacc2

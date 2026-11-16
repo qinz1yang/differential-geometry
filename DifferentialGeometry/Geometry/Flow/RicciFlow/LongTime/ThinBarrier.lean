@@ -35,7 +35,7 @@ theorem thin_barrier {P : OrientedThreeStage.{u}} {g : P.Metric}
       riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t)
     (hck : ∀ t (ht : start ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
       ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹),
-        LongTime.metricPullbackError H (postMetric F.observation t) t⁻¹ (map t ht) k p < α t) :
+        Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (map t ht) k p < α t) :
     ∀ w : ℝ, 0 < w → ∃ s0 : ℝ, ∀ L : ℝ, 0 ≤ L → ∃ T : ℝ, ∀ t (ht : start ≤ t), T ≤ t →
       ∀ (q : Fin Tr.count) (p : CuspHalfSpace), s0 ≤ p.2.val 0 → p.2.val 0 ≤ s0 + L →
         ∀ r : ℝ, 0 < r →

@@ -185,7 +185,7 @@ private theorem exists_common_outward_direction_of_three [NeZero (Module.finrank
   have hc : dist p x₂ - D ≤ dist s x₂ := by
     have := dist_triangle p s x₂
     linarith
-  have hlt := Collapse.lt_neg_half_of_remote_two_hinge hD0 hn2 hk2 har ha hβpos (by linarith) hc
+  have hlt := Comparison.Soul.lt_neg_half_of_remote_two_hinge hD0 hn2 hk2 har ha hβpos (by linarith) hc
     hk1.le hfirst hsecond
   have hvw' : -(1 / 2) ≤ g.inner x₁ v w := by rw [g.symm]; exact hvw
   linarith

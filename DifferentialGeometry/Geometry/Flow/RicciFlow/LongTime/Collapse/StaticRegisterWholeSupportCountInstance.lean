@@ -32,12 +32,12 @@ attribute [local instance] instMetricCC14I_CNTb
 theorem exists_partialClosedThresholdValidityRows_wholeCounts (K : ℕ) (hK : 10 ≤ K)
     (A : ℝ → ℝ) (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m))
+    (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
       PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
       ∀ (R : ClosedStaticRegister (earlyDataShared K) T) (δ εr Λz : ℝ) (m : ℕ)
-        (M : ClosedModel (Wseq m) (gseq m)) (F : ClosedFamilyInstanceAtRegister K R M δ εr Λz) (i : M.X),
+        (M : Boundary.ClosedModel (Wseq m) (gseq m)) (F : ClosedFamilyInstanceAtRegister K R M δ εr Λz) (i : M.X),
         (circleSupportCentres F.family.toLocalChartFamily i).ncard +
             (edgeSupportCentres F.family.toLocalChartFamily i).ncard +
             (slimSupportCentres F.family.toLocalChartFamily i).ncard +

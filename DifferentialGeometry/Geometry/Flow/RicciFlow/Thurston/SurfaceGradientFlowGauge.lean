@@ -67,7 +67,7 @@ theorem surfaceFlow_exists_gradient_flow_window
     hfield.comp hshift.contMDiffOn (fun q hq =>
       ⟨⟨by linarith [hq.1.1], by linarith [hq.1.2]⟩, mem_univ _⟩)
   obtain ⟨Φ₀, hΦ₀0, hdiff, hvel, -, -, -, -, lo, hi, hlo, hhi, hsm⟩ :=
-    forward_flow_existence_smooth_neighborhood_of_jointsmooth_field X (t₁ - t₀)
+    Analysis.ODE.forward_flow_existence_smooth_neighborhood_of_jointsmooth_field X (t₁ - t₀)
       (sub_pos.mpr h01) hX
   refine ⟨fun s x => Φ₀ (s - t₀) x, fun x => by simpa using hΦ₀0 x, fun t ht => ?_,
     fun t ht x => ?_, lo + t₀, hi + t₀, by linarith, by linarith, ?_⟩

@@ -95,9 +95,9 @@ theorem exists_closedLater_smallW (D : ClosedEarlyData) (T : ClosedStaticThresho
   simp only [lt_min_iff] at hΛl
   obtain ⟨hΛ1, hΛ2, hΛ3, hΛ4, hΛ5, hΛ6, hΛ7⟩ := hΛl
   obtain ⟨w, hw, hwl'⟩ := exists_pos_lt (lt_min (lt_min (T.wUp_pos st ci ex er Λ)
-    (show 0 < euclideanThreeUnitBallVolume by unfold euclideanThreeUnitBallVolume; positivity))
+    (show 0 < Riemannian.euclideanThreeUnitBallVolume by unfold Riemannian.euclideanThreeUnitBallVolume; positivity))
     (show 0 < 3 / 10 * β₂ by positivity))
-  have hwl : w < min (T.wUp st ci ex er Λ) euclideanThreeUnitBallVolume :=
+  have hwl : w < min (T.wUp st ci ex er Λ) Riemannian.euclideanThreeUnitBallVolume :=
     lt_of_lt_of_le hwl' (min_le_left _ _)
   have hwβ : w ≤ 3 / 10 * β₂ := (lt_of_lt_of_le hwl' (min_le_right _ _)).le
   let sc : ClosedScales := ⟨Λ, w⟩

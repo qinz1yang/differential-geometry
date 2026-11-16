@@ -67,7 +67,7 @@ theorem exists_scalar_normalized_marked_window_limit
     rw [hmetricEq, metricScalarAt_localPull, metricScalarAt_scaleMetric, hpoint]
     ring
   obtain ⟨phi, z, hphi, hz, hmarklim, hscalarlim, hlim, hpositive⟩ :=
-    exists_subseq_marked_scalar_limit_of_metric_cp_convergence D r hmark hrD N hN g hconv u hu
+    Geometry.Neck.StandardCap.exists_subseq_marked_scalar_limit_of_metric_cp_convergence D r hmark hrD N hN g hconv u hu
   obtain ⟨N0, hN0⟩ := eventually_atTop.mp hpositive
   let ind : ℕ → ℕ := fun n => phi (n + N0)
   have hshift : StrictMono (fun n : ℕ => n + N0) := strictMono_id.add_const N0

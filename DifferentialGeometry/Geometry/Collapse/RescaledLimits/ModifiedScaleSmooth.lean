@@ -73,7 +73,7 @@ theorem eventually_exists_smooth_modifiedScale (hdim : Module.finrank ℝ E = 3)
     have := min_le_right (f p₀ / 2) (Λ / 2)
     linarith
   obtain ⟨ρ, hsmooth, hclose, hlip⟩ :=
-    exists_contMDiff_lipschitz_approx (g i) (hmetric i) hf hη
+    Comparison.DistanceSmoothing.exists_contMDiff_lipschitz_approx (g i) (hmetric i) hf hη
   refine ⟨ρ, hsmooth, hlip.weaken ?_, fun p => ?_⟩
   · have key : Real.toNNReal (Λ / 2) + Real.toNNReal η ≤ Real.toNNReal Λ := by
       rw [← Real.toNNReal_add (by positivity) hη.le]

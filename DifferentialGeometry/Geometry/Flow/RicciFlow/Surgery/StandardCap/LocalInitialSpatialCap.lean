@@ -160,7 +160,7 @@ private theorem spatial_cap_frontier_parameters
                   K.carrier ⊆ riemannianBallOf h
                     (Φ z) (2*(r+s)) := by
   obtain ⟨δ,C,hδ,hC,hsc⟩ :=
-    exists_uniform_window_scalar_bounds_of_metric_close D (r + eps⁻¹) (by linarith)
+    StandardCap.exists_uniform_window_scalar_bounds_of_metric_close D (r + eps⁻¹) (by linarith)
   let η := min (1/40000) (min (eps/20000) δ)
   have hη : 0 < η := lt_min (by norm_num) (lt_min (by positivity) hδ)
   have hηsmall : η ≤ 1/40000 := min_le_left _ _

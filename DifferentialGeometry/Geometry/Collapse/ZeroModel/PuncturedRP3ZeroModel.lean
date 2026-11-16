@@ -406,7 +406,7 @@ theorem exists_band_embedding_of_antipodal_unit_map
   let Ψ := D₁.trans Φ₀
   have hΨ : ∀ z, (Ψ z : projectiveThreeSpaceLift.{u}.Carrier) = fwd z.val := fun z => hΦ₀ (e₁ z)
   refine ⟨fun z => (Ψ z : projectiveThreeSpaceLift.{u}.Carrier), ?_, ?_, ?_⟩
-  · exact (SublevelEmbedding.isSmoothEmbedding_sublevel_val e hg hr).comp_diffeomorph Ψ
+  · exact (Manifold.RegularLevel.isSmoothEmbedding_sublevel_val e hg hr).comp_diffeomorph Ψ
   · ext y
     constructor
     · rintro ⟨z, rfl⟩

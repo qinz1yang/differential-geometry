@@ -36,7 +36,7 @@ theorem exists_uniform_margin_on_frontier_finite {r : ℕ∞} (hr : 2 ≤ r)
     ∃ α : ℝ, 0 < α ∧ ∀ x ∈ frontier D, ∀ v ∈ G.finiteMinimizingDirectionsTo {n} x,
       G.inner x (V x) v ≤ -(2 * α) := by
   obtain ⟨α, B, hα, hB, U, hUo, hDU, hcpt, hsub, hU⟩ :=
-    exists_uniform_collar_of_frontier_finite hr G hGnorm n hDc hin hout hO hDO V hV hneg
+    Comparison.FiniteMetric.exists_uniform_collar_of_frontier_finite hr G hGnorm n hDc hin hout hO hDO V hV hneg
   exact ⟨α, hα, fun x hx v hv => (hU x (subset_closure (hDU hx))).2 v hv⟩
 
 end Limit

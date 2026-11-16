@@ -63,7 +63,7 @@ theorem closed_graph_threshold_at_register (K : ℕ) (A : ℝ → ℝ)
           (W.model.boundary W.Carrier = ∅ ∧ ∃ g' : SmoothRiemannianMetric W.model W.Carrier,
             Riemannian.SectionalBoundedBelow g' 0)) :
     0 < closedCounterexampleRatio (max 2 R.later.tail) ∧
-      closedCounterexampleRatio (max 2 R.later.tail) < euclideanThreeUnitBallVolume ∧
+      closedCounterexampleRatio (max 2 R.later.tail) < Riemannian.euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier),
         (∀ p, curvatureRadius g p ≠ ⊤) →
@@ -83,7 +83,7 @@ theorem boundary_graph_threshold_at_register (K : ℕ) (A : ℝ → ℝ)
         (g : SmoothRiemannianMetric W.model W.Carrier)
         (B : NearlyCuspidalBoundary W g K (boundaryCounterexampleRatio D.δStar n)),
         boundaryVolumeCollapsed W g (boundaryCounterexampleRatio D.δStar n) →
-        curvatureDerivativesControlled g K A (boundaryCounterexampleRatio D.δStar n) →
+        Riemannian.curvatureDerivativesControlled g K A (boundaryCounterexampleRatio D.δStar n) →
         ∃ E : BoundaryTori W B.count,
           Nonempty (DecompositionCertificate W E) ∧
           ∀ i, Set.range (E.torusMap i) = B.component i)
@@ -93,12 +93,12 @@ theorem boundary_graph_threshold_at_register (K : ℕ) (A : ℝ → ℝ)
           (W.model.boundary W.Carrier = ∅ ∧ ∃ g' : SmoothRiemannianMetric W.model W.Carrier,
             Riemannian.SectionalBoundedBelow g' 0)) :
     0 < boundaryCounterexampleRatio D.δStar (max 2 R.tail) ∧
-      boundaryCounterexampleRatio D.δStar (max 2 R.tail) < euclideanThreeUnitBallVolume ∧
+      boundaryCounterexampleRatio D.δStar (max 2 R.tail) < Riemannian.euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier)
         (B : NearlyCuspidalBoundary W g K (boundaryCounterexampleRatio D.δStar (max 2 R.tail))),
         boundaryVolumeCollapsed W g (boundaryCounterexampleRatio D.δStar (max 2 R.tail)) →
-        curvatureDerivativesControlled g K A (boundaryCounterexampleRatio D.δStar (max 2 R.tail)) →
+        Riemannian.curvatureDerivativesControlled g K A (boundaryCounterexampleRatio D.δStar (max 2 R.tail)) →
         ∃ G : RawGraphPresentation W, ∃ e : Fin B.count ≃ Fin G.externalCount,
           ∀ i, Set.range (G.external.torusMap (e i)) = B.component i := by
   refine ⟨boundaryCounterexampleRatio_pos D.δStar_pos (by omega),
@@ -121,7 +121,7 @@ theorem exists_closed_graph_threshold_of_finite_scales_or_aux_nonneg_of_binding_
         Nonempty (RawGraphPresentation W) ∨
           (W.model.boundary W.Carrier = ∅ ∧ ∃ g' : SmoothRiemannianMetric W.model W.Carrier,
             Riemannian.SectionalBoundedBelow g' 0)) :
-    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
+    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Riemannian.euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier),
         (∀ p, curvatureRadius g p ≠ ⊤) → closedCollapseHypotheses W g K A w₀ →
@@ -138,7 +138,7 @@ theorem exists_boundary_graph_threshold_of_boundary_binding (K : ℕ) (A : ℝ �
           (g : SmoothRiemannianMetric W.model W.Carrier)
           (B : NearlyCuspidalBoundary W g K (boundaryCounterexampleRatio D.δStar n)),
           boundaryVolumeCollapsed W g (boundaryCounterexampleRatio D.δStar n) →
-          curvatureDerivativesControlled g K A (boundaryCounterexampleRatio D.δStar n) →
+          Riemannian.curvatureDerivativesControlled g K A (boundaryCounterexampleRatio D.δStar n) →
           ∃ E : BoundaryTori W B.count,
             Nonempty (DecompositionCertificate W E) ∧
             ∀ i, Set.range (E.torusMap i) = B.component i)
@@ -147,11 +147,11 @@ theorem exists_boundary_graph_threshold_of_boundary_binding (K : ℕ) (A : ℝ �
         Nonempty (RawGraphPresentation W) ∨
           (W.model.boundary W.Carrier = ∅ ∧ ∃ g' : SmoothRiemannianMetric W.model W.Carrier,
             Riemannian.SectionalBoundedBelow g' 0)) :
-    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
+    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Riemannian.euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier)
         (B : NearlyCuspidalBoundary W g K w₀),
-        boundaryVolumeCollapsed W g w₀ → curvatureDerivativesControlled g K A w₀ →
+        boundaryVolumeCollapsed W g w₀ → Riemannian.curvatureDerivativesControlled g K A w₀ →
         ∃ G : RawGraphPresentation W,
           ∃ e : Fin B.count ≃ Fin G.externalCount,
             ∀ i, Set.range (G.external.torusMap (e i)) = B.component i := by
@@ -170,7 +170,7 @@ theorem closed_graph_threshold_of_sequence_binding (K : ℕ) (A : ℝ → ℝ)
         Nonempty (RawGraphPresentation W) ∨
           (W.model.boundary W.Carrier = ∅ ∧ ∃ g' : SmoothRiemannianMetric W.model W.Carrier,
             Riemannian.SectionalBoundedBelow g' 0)) :
-    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
+    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Riemannian.euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier),
         (∀ p, curvatureRadius g p ≠ ⊤) → closedCollapseHypotheses W g K A w₀ →

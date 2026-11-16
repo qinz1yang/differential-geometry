@@ -29,7 +29,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem register_yields_fdcFacts_head (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m))
+    (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
       ClosedStaticStrategyRefines T (closedStrategyCompleteC (earlyDataShared K)) ∧
@@ -37,7 +37,7 @@ theorem register_yields_fdcFacts_head (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
       T.Nb = maxNb ∧ T.cw = maxCw ∧
       Nonempty (ClosedStaticRegister (earlyDataShared K) T) ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, 0 < εr ∧ εr < 1 / 4 ∧
-        ∃ n : ℕ, R.later.tail ≤ n ∧ ∀ m, n ≤ m → ∃ M : ClosedModel (Wseq m) (gseq m),
+        ∃ n : ℕ, R.later.tail ≤ n ∧ ∀ m, n ≤ m → ∃ M : Boundary.ClosedModel (Wseq m) (gseq m),
           M.gX = Diffeomorph.pullbackMetricCross (gseq m) M.ψ ∧ Nonempty M.X ∧
           ∀ x₀ : M.X, ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
             Nonempty (ClosedRowsNumerics S) ∧ ∀ B : ClosedStageBases S,
@@ -93,9 +93,9 @@ theorem register_yields_fdcFacts_head (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
       (w₄ R.later.excl.Δ R.later.excl.β₂ R.later.scale.Λ) :=
     lt_min (hw₂ _ _ _ hcond) (hw₄ _ _ _ hcond)
   obtain ⟨hμΔ, hw, hb, hβ1, hLcT⟩ := R.fdcCaps hTU.below hη₀p hw₀p
-  have hne : ∀ m, Nonempty (ClosedModel (Wseq m) (gseq m)) := fun m =>
-    nonempty_closedModel (Wseq m) (gseq m) (hf m)
-  let M' : ∀ m, ClosedModel (Wseq m) (gseq m) := fun m =>
+  have hne : ∀ m, Nonempty (Boundary.ClosedModel (Wseq m) (gseq m)) := fun m =>
+    Boundary.nonempty_closedModel (Wseq m) (gseq m) (hf m)
+  let M' : ∀ m, Boundary.ClosedModel (Wseq m) (gseq m) := fun m =>
     if h : R.later.tail ≤ m then Classical.choose (ht m h) else Classical.choice (hne m)
   have hM' : ∀ m (h : R.later.tail ≤ m),
       Nonempty (ClosedFamilyInstanceOriented K R (M' m) δc εr Λz) := fun m h => by

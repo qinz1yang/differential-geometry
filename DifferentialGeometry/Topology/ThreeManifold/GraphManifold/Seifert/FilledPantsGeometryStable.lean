@@ -66,8 +66,8 @@ theorem refl_one_mem_patchOne {z : ℂ} (hz : z ∈ patchOne D hθ₁) :
     · exact Or.inr (wedgeSet_conj (pi_div_le_one hθ₁) h)
 
 theorem xi_refl_two {z : ℂ} (hz : 0 < z.im) :
-    exp (σ.θ₂ * I) * coneDisc σ.vertexTwo (σ.refl 2 z) =
-      conj (exp (σ.θ₂ * I) * coneDisc σ.vertexTwo z) := by
+    exp (σ.θ₂ * I) * Hyperbolic.coneDisc σ.vertexTwo (σ.refl 2 z) =
+      conj (exp (σ.θ₂ * I) * Hyperbolic.coneDisc σ.vertexTwo z) := by
   have hc : z ≠ σ.centre := fun h => by
     have := congrArg Complex.im h; simp at this; linarith
   rw [σ.coneDisc_vertexTwo_refl_two hc, map_mul, ← exp_conj, ← mul_assoc, ← exp_add]
@@ -79,8 +79,8 @@ theorem xi_refl_two {z : ℂ} (hz : 0 < z.im) :
   rw [this, exp_add, exp_two_pi_mul_I, mul_one]
 
 theorem rot_coneDisc_one_refl_two {z : ℂ} (hz : 0 < z.im) :
-    exp (-(σ.θ₁ * I)) * coneDisc σ.vertexOne (σ.refl 2 z) =
-      conj (exp (-(σ.θ₁ * I)) * coneDisc σ.vertexOne z) := by
+    exp (-(σ.θ₁ * I)) * Hyperbolic.coneDisc σ.vertexOne (σ.refl 2 z) =
+      conj (exp (-(σ.θ₁ * I)) * Hyperbolic.coneDisc σ.vertexOne z) := by
   have hc : z ≠ σ.centre := fun h => by
     have := congrArg Complex.im h; simp at this; linarith
   rw [σ.coneDisc_vertexOne_refl_two hc, map_mul, ← exp_conj, ← mul_assoc, ← exp_add]
@@ -96,7 +96,7 @@ theorem refl_two_mem_patchTwo {z : ℂ} (hz : z ∈ patchTwo D hθ₁ hθ₂) :
     by rw [σ.refl_refl h0 2]; exact hx2, by rw [D.f_refl 2 z hV, conj_re]; exact hre1,
     by rw [D.f_refl 2 z hV, conj_re]; exact hre2, ?_, ?_⟩
   · rw [rot_coneDisc_one_refl_two h0]
-    have hn : ‖coneDisc σ.vertexOne (σ.refl 2 z)‖ = ‖coneDisc σ.vertexOne z‖ := by
+    have hn : ‖Hyperbolic.coneDisc σ.vertexOne (σ.refl 2 z)‖ = ‖Hyperbolic.coneDisc σ.vertexOne z‖ := by
       have hc : z ≠ σ.centre := fun h => by
         have := congrArg Complex.im h; simp at this; linarith
       rw [σ.coneDisc_vertexOne_refl_two hc, norm_mul, norm_conj, Complex.norm_exp]
@@ -106,7 +106,7 @@ theorem refl_two_mem_patchTwo {z : ℂ} (hz : z ∈ patchTwo D hθ₁ hθ₂) :
     · exact Or.inl h
     · exact Or.inr (wedgeSet_conj (pi_div_le_one hθ₁) h)
   · rw [xi_refl_two h0]
-    have hn : ‖coneDisc σ.vertexTwo (σ.refl 2 z)‖ = ‖coneDisc σ.vertexTwo z‖ := by
+    have hn : ‖Hyperbolic.coneDisc σ.vertexTwo (σ.refl 2 z)‖ = ‖Hyperbolic.coneDisc σ.vertexTwo z‖ := by
       have hc : z ≠ σ.centre := fun h => by
         have := congrArg Complex.im h; simp at this; linarith
       rw [σ.coneDisc_vertexTwo_refl_two hc, norm_mul, norm_conj, Complex.norm_exp]

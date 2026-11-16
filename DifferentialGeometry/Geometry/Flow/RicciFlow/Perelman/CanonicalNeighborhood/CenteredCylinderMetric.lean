@@ -20,12 +20,12 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 theorem scalarOneShrinkingCylinderMetric_pullback_lineTranslation
     (t : ℝ) (ht : t < 1) (c : ℝ) :
     Diffeomorph.pullbackMetricCross (Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht)
-      (cylinderLineTranslation c) = Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht := by
+      (Metric.Cylinder.cylinderLineTranslation c) = Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht := by
   apply SmoothRiemannianMetric.ext_inner
   rintro ⟨y, s⟩ ⟨v, a⟩ ⟨w, b⟩
   erw [Diffeomorph.pullbackMetricCross_inner]
-  simp only [cylinderLineTranslation_apply]
-  erw [mfderiv_cylinderLineTranslation, mfderiv_cylinderLineTranslation]
+  simp only [Metric.Cylinder.cylinderLineTranslation_apply]
+  erw [Metric.Cylinder.mfderiv_cylinderLineTranslation, Metric.Cylinder.mfderiv_cylinderLineTranslation]
   erw [Metric.Cylinder.scalarOneShrinkingCylinderMetric_inner, Metric.Cylinder.scalarOneShrinkingCylinderMetric_inner]
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -39,7 +39,7 @@ theorem cylinderLineTranslation_centered_pullback
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0, Diffeomorph.pullbackMetricCross (g t) d =
       Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num))) (p : M) :
     let z := d.symm p
-    let e := (cylinderLineTranslation z.2).trans d
+    let e := (Metric.Cylinder.cylinderLineTranslation z.2).trans d
     e (z.1, 0) = p ∧
       (∀ y : SpatialNeckCylinder, e y = d (y.1, y.2 + z.2)) ∧
       ∀ t : ℝ, ∀ ht : t ≤ 0, Diffeomorph.pullbackMetricCross (g t) e =

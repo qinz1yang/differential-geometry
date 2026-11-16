@@ -36,7 +36,7 @@ theorem initialConnectionDifferenceBound_sqrt_of_complete_bounded_curvature
       ((3 * Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 5) *
         Real.exp (3 * ((Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt K) * T)) *
           (2 * Real.sqrt ((2 : ℝ) ^ 1 *
-      (towerConst (max 0 (∑ j ∈ Finset.range 3, rmTowerCost (Module.finrank ℝ E) j))
+      (Analysis.Parabolic.BernsteinTower.towerConst (max 0 (∑ j ∈ Finset.range 3, rmTowerCost (Module.finrank ℝ E) j))
         (max 1 K * T) 1) ^ 2 * (max 1 K) ^ 2))) (fun t _ => Real.sqrt t) := by
   have hcurvNorm : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
       Tensor0SBundle.normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ K := by
@@ -53,7 +53,7 @@ theorem initialConnectionDifferenceBound_sqrt_of_complete_bounded_curvature
     continuousWithinAt_initial_connection_pairing_of_complete_bounded_curvature
       S hS hT hcarrier hregular hcomplete hK hcurvNorm
   let A : ℝ := ((2 : ℝ) ^ 1 *
-      (towerConst (max 0 (∑ j ∈ Finset.range 3, rmTowerCost (Module.finrank ℝ E) j))
+      (Analysis.Parabolic.BernsteinTower.towerConst (max 0 (∑ j ∈ Finset.range 3, rmTowerCost (Module.finrank ℝ E) j))
         (max 1 K * T) 1) ^ 2 * (max 1 K) ^ 2)
   have hweighted := time_weighted_curvature_derivative_bound_of_complete
     S hS hcarrier hregular hcomplete hK hcurvNorm 1
@@ -114,7 +114,7 @@ theorem exists_initialConnectionDifferenceBound_sqrt_of_complete_bounded_curvatu
   refine ⟨(3 * Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 5) *
         Real.exp (3 * ((Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt K) * T)) *
           (2 * Real.sqrt ((2 : ℝ) ^ 1 *
-      (towerConst (max 0 (∑ j ∈ Finset.range 3, rmTowerCost (Module.finrank ℝ E) j))
+      (Analysis.Parabolic.BernsteinTower.towerConst (max 0 (∑ j ∈ Finset.range 3, rmTowerCost (Module.finrank ℝ E) j))
         (max 1 K * T) 1) ^ 2 * (max 1 K) ^ 2)), by positivity, ?_⟩
   exact initialConnectionDifferenceBound_sqrt_of_complete_bounded_curvature
     S hS hT hcarrier hregular hcomplete hK hcurv

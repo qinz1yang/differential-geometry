@@ -17,22 +17,22 @@ namespace DifferentialGeometry.Geometry.Collapse
 universe u
 
 theorem exists_graph_threshold_disj_of_closed_disj {K : ℕ} {A : ℝ → ℝ}
-    (hclosed : ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
+    (hclosed : ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Riemannian.euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier),
         closedCollapseHypotheses W g K A w₀ →
           Nonempty (RawGraphPresentation W) ∨
             ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
               G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean)
-    (hboundary : ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
+    (hboundary : ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Riemannian.euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier)
         (B : NearlyCuspidalBoundary W g K w₀),
-        boundaryVolumeCollapsed W g w₀ → curvatureDerivativesControlled g K A w₀ →
+        boundaryVolumeCollapsed W g w₀ → Riemannian.curvatureDerivativesControlled g K A w₀ →
         ∃ G : RawGraphPresentation W,
           ∃ e : Fin B.count ≃ Fin G.externalCount,
             ∀ i, Set.range (G.external.torusMap (e i)) = B.component i) :
-    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
+    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Riemannian.euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier),
         staticCollapseHypotheses W g K A w₀ →

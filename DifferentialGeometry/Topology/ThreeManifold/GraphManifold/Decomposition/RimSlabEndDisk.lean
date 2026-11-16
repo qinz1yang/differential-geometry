@@ -282,7 +282,7 @@ theorem edgeSlab_polarEndDisk {P : EdgeBundle W} (M : EdgeComponentModels P)
     · rw [edgeSlab_mfderiv_height P hV y]
       exact hv2
   obtain ⟨δ, hδ0, hδη, d, C, hC, hCinj, hCimm, hCT, -, hCD, hdS, -⟩ :=
-    exists_polarEndCollar (I := interiorSeamModel) hgS hTS hgr ι₀ hι₀ hι₀inj hι₀imm hι₀g
+    Manifold.RegularLevel.exists_polarEndCollar (I := interiorSeamModel) hgS hTS hgr ι₀ hι₀ hι₀inj hι₀imm hι₀g
       hTc hTle hpair hκ hη0 hη1
   let Ψ := ContinuousLinearEquiv.toTransContinuousLinearEquiv (n := ∞)
     𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (W.pieceInterior (edgeSlab P V hV)) interiorSeamRechart

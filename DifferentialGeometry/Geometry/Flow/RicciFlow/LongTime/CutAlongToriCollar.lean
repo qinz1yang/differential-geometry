@@ -24,7 +24,7 @@ def heightTranslate (S : ℝ) : Diffeomorph (torusModel.prod 𝓘(ℝ, ℝ)) (to
 def levelSignedCollar (S : ℝ) (i : Fin T.count) :
     PartialDiffeomorph signedCollarModel (𝓡 3) (Torus × ℝ) H.Carrier ∞ :=
   (((heightTranslate S).toPartialDiffeomorph.trans interiorLift).trans
-    (cuspChartOfTruncation T i)).restrict signedCollarSource DifferentialGeometry.Topology.ThreeManifold.GraphManifold.isOpen_signedCollarSource
+    (cuspChartOfTruncation T i)).restrict signedCollarSource ThreeManifold.isOpen_signedCollarSource
 
 theorem levelSignedCollar_apply (S : ℝ) (i : Fin T.count) (p : Torus × ℝ) :
     levelSignedCollar T S i p = T.cuspMap i (p.1, halfSpaceOneLift (p.2 + S)) := by

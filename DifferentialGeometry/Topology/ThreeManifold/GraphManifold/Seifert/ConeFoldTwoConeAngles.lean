@@ -22,13 +22,13 @@ def angleTwoConeC (z : ℂ) : ℝ :=
   halfArg (coneProfile σ.constK (σ.etaOne z)) ((σ.bridgeTwoC z).re + 3 / 2) (σ.bridgeTwoC z).im
 
 theorem rotOne_circleCurve {z : ℂ} (hz : 0 < z.im) (t : ℝ) :
-    σ.rotOne (circleCurve σ.vertexOne (coneDisc σ.vertexOne z) t) =
-      exp (-(σ.θ₁ * I)) * (coneDisc σ.vertexOne z * exp ((t : ℂ) * I)) := by
+    σ.rotOne (circleCurve σ.vertexOne (Geometry.Hyperbolic.coneDisc σ.vertexOne z) t) =
+      exp (-(σ.θ₁ * I)) * (Geometry.Hyperbolic.coneDisc σ.vertexOne z * exp ((t : ℂ) * I)) := by
   rw [rotOne, discOne, coneDisc_circleCurve σ.vertexOne_im_pos
-    (norm_coneDisc_lt_one σ.vertexOne_im_pos hz)]
+    (Geometry.Hyperbolic.norm_coneDisc_lt_one σ.vertexOne_im_pos hz)]
 
 theorem vertexOne_ne_of_domTwoC {z : ℂ} (hz : z ∈ σ.domTwoC) : z ≠ σ.vertexOne := fun h =>
-  σ.discOne_ne_zero_of_domTwoC hz (by rw [h, discOne, coneDisc_self])
+  σ.discOne_ne_zero_of_domTwoC hz (by rw [h, discOne, Geometry.Hyperbolic.coneDisc_self])
 
 theorem contDiffAt_etaOne_of_domTwoC {z : ℂ} (hz : z ∈ σ.domTwoC) :
     ContDiffAt ℝ ∞ σ.etaOne z :=
@@ -39,20 +39,20 @@ theorem contDiffAt_etaTwoC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im) (hzv :
   contDiffAt_coneHeight (σ.vertexTwo_im_pos hθ) hz hzv
 
 theorem etaTwoC_pos (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im) : 0 < σ.etaTwoC z :=
-  coneHeight_pos (σ.vertexTwo_im_pos hθ) hz
+  Geometry.Hyperbolic.coneHeight_pos (σ.vertexTwo_im_pos hθ) hz
 
 theorem exists_hasDerivAt_etaTwoC_circle (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z ∈ σ.domTwoC) :
     ∃ κ : ℝ, κ < 0 ∧ HasDerivAt
-      (fun t : ℝ => σ.etaTwoC (circleCurve σ.vertexOne (coneDisc σ.vertexOne z) t))
+      (fun t : ℝ => σ.etaTwoC (circleCurve σ.vertexOne (Geometry.Hyperbolic.coneDisc σ.vertexOne z) t))
       (σ.wallTwo z * κ) 0 := by
   have hv := σ.vertexOne_im_pos
   have hv2 := σ.vertexTwo_im_pos hθ
-  have hω := norm_coneDisc_lt_one hv hz.1
+  have hω := Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz.1
   have ht1 := σ.tCone_lt_one hθ
   have ht0 := σ.tCone_pos
-  set γ := circleCurve σ.vertexOne (coneDisc σ.vertexOne z) with hγ
+  set γ := circleCurve σ.vertexOne (Geometry.Hyperbolic.coneDisc σ.vertexOne z) with hγ
   set c : ℂ := exp (-(σ.θ₁ * I)) with hc
-  set ω₀ := coneDisc σ.vertexOne z with hω₀
+  set ω₀ := Geometry.Hyperbolic.coneDisc σ.vertexOne z with hω₀
   set Wf : ℝ → ℂ := fun t => c * (ω₀ * exp ((t : ℂ) * I)) with hWf
   have hrot : ∀ t, σ.rotOne (γ t) = Wf t := fun t => σ.rotOne_circleCurve hz.1 t
   have hγim : ∀ t, 0 < (γ t).im := fun t => circleCurve_im_pos hv hω t
@@ -132,7 +132,7 @@ theorem exists_hasDerivAt_etaTwoC_circle (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z 
   have hfun : (fun t : ℝ => σ.etaTwoC (γ t)) =
       fun t => y₂ * (1 + Real.sqrt (N t / D t)) / (1 - Real.sqrt (N t / D t)) := by
     funext t
-    simp only [etaTwoC, coneHeight]
+    simp only [etaTwoC, Geometry.Hyperbolic.coneHeight]
     rw [← discTwo, hμ t]
   have hDN : D 0 - N 0 = (1 - ‖σ.discOne z‖ ^ 2) * (1 - τ ^ 2) := by
     have hr : ‖σ.discOne z‖ ^ 2 = X 0 ^ 2 + Y 0 ^ 2 := by
@@ -192,26 +192,26 @@ theorem contDiffAt_angleTwoConeC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z ∈ σ.d
 
 theorem exists_hasDerivAt_angleTwoConeC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z ∈ σ.domTwoC) :
     ∃ D : ℝ, D < 0 ∧ HasDerivAt
-      (fun t : ℝ => σ.angleTwoConeC (circleCurve σ.vertexOne (coneDisc σ.vertexOne z) t)) D 0 := by
+      (fun t : ℝ => σ.angleTwoConeC (circleCurve σ.vertexOne (Geometry.Hyperbolic.coneDisc σ.vertexOne z) t)) D 0 := by
   have hK := σ.constK_pos
   have hv := σ.vertexOne_im_pos
   have hv2 := σ.vertexTwo_im_pos hθ
-  have hω := norm_coneDisc_lt_one hv hz.1
-  have h0 : circleCurve σ.vertexOne (coneDisc σ.vertexOne z) 0 = z := circleCurve_zero hv hz.1
+  have hω := Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz.1
+  have h0 : circleCurve σ.vertexOne (Geometry.Hyperbolic.coneDisc σ.vertexOne z) 0 = z := circleCurve_zero hv hz.1
   have hγ := σ.hasDerivAt_circle_velocity hz.1
   have hev : ∀ᶠ t : ℝ in 𝓝 0,
-      circleCurve σ.vertexOne (coneDisc σ.vertexOne z) t ∈ σ.domTwoC := by
+      circleCurve σ.vertexOne (Geometry.Hyperbolic.coneDisc σ.vertexOne z) t ∈ σ.domTwoC := by
     have := (continuous_circleCurve (v := σ.vertexOne) hω).continuousAt (x := 0)
       |>.preimage_mem_nhds ((σ.isOpen_domTwoC hθ).mem_nhds (by rw [h0]; exact hz))
     exact this
-  have hwc : ∀ t : ℝ, σ.wallTwo (circleCurve σ.vertexOne (coneDisc σ.vertexOne z) t) =
-      -(exp (-(σ.θ₁ * I)) * (coneDisc σ.vertexOne z * exp ((t : ℂ) * I))).im :=
+  have hwc : ∀ t : ℝ, σ.wallTwo (circleCurve σ.vertexOne (Geometry.Hyperbolic.coneDisc σ.vertexOne z) t) =
+      -(exp (-(σ.θ₁ * I)) * (Geometry.Hyperbolic.coneDisc σ.vertexOne z * exp ((t : ℂ) * I))).im :=
     fun t => σ.wallTwo_circleCurve hz.1 t
-  have hηc : ∀ t : ℝ, σ.etaOne (circleCurve σ.vertexOne (coneDisc σ.vertexOne z) t) =
+  have hηc : ∀ t : ℝ, σ.etaOne (circleCurve σ.vertexOne (Geometry.Hyperbolic.coneDisc σ.vertexOne z) t) =
       σ.etaOne z := fun t => σ.etaOne_circleCurve hz.1 t
   obtain ⟨κ₀, hκ₀neg, he'⟩ := σ.exists_hasDerivAt_etaTwoC_circle hθ hz
   set K := σ.constK
-  set ω₀ := coneDisc σ.vertexOne z with hω₀
+  set ω₀ := Geometry.Hyperbolic.coneDisc σ.vertexOne z with hω₀
   set γ := circleCurve σ.vertexOne ω₀ with hγdef
   set η₁ := σ.etaOne z with hη₁
   set A₀ := coneProfile K η₁ with hA₀

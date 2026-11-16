@@ -133,8 +133,8 @@ structure PreparedFamilyFrontier (g : SmoothRiemannianMetric I Q) {d : ℕ}
     (flatPolygonLoop g profile bound ((Γ p).1) (polygon_contMDiff p)).toContinuousLoop
     (Γ p).1.toContinuousLoop
   polygon_area_error : ∀ p : Sphere 2,
-    |regularLeastArea g (flatPolygonPreparationFamily g profile bound Γ polygon_contMDiff
-        polygon_homotopic p) - regularLeastArea g (Γ p)| < eta
+    |Geometry.Measure.Area.FreeLoop.regularLeastArea g (flatPolygonPreparationFamily g profile bound Γ polygon_contMDiff
+        polygon_homotopic p) - Geometry.Measure.Area.FreeLoop.regularLeastArea g (Γ p)| < eta
   polygon_ramp_length : ∀ (p : Sphere 2) (lambda : ℝ), 0 < lambda → lambda ≤ 1 →
     (initialRamp (flatPolygon g profile bound ((Γ p).1))).length (fun _ => g) lambda 0 ≤
       loopLength g (Γ p).1.toContinuousLoop + 1
@@ -156,7 +156,7 @@ theorem rfs_prepared_family_of_preparedFamilyFrontier
         (∀ p z, (prepared p).1 z = flatPolygon g P N (Γ p).1 z) ∧
         HasContinuousSmoothLoopJets e prepared ∧
         ContinuousMap.Homotopic prepared Γ ∧
-        (∀ p, |regularLeastArea g (prepared p) - regularLeastArea g (Γ p)| < eta) ∧
+        (∀ p, |Geometry.Measure.Area.FreeLoop.regularLeastArea g (prepared p) - Geometry.Measure.Area.FreeLoop.regularLeastArea g (Γ p)| < eta) ∧
         let L₀ := 1 + sSup (Set.range (fun p => loopLength g (Γ p).1.toContinuousLoop))
         let Theta₀ := (N : ℝ) * Real.pi
         let Ainit := familyMaximum g Γ + eta
@@ -166,7 +166,7 @@ theorem rfs_prepared_family_of_preparedFamilyFrontier
             (initialRamp (prepared p).1).IsRampOn (fun _ => g) lambda univ ∧
             (initialRamp (prepared p).1).length (fun _ => g) lambda 0 ≤ L₀ ∧
             (initialRamp (prepared p).1).totalCurvature (fun _ => g) lambda 0 ≤ Theta₀ ∧
-            regularLeastArea g (prepared p) ≤ Ainit := by
+            Geometry.Measure.Area.FreeLoop.regularLeastArea g (prepared p) ≤ Ainit := by
   refine ⟨frontier.profile, frontier.bound, frontier.bound_two, ?_⟩
   refine ⟨flatPolygonPreparedFamily g frontier.profile frontier.bound Γ
     frontier.polygon_contMDiff frontier.polygon_homotopic e frontier.polygon_jets_continuous,
@@ -203,7 +203,7 @@ theorem rfs_prepared_family_of_preparedFamilyFrontier
         have hsup := le_csSup hbdd (Set.mem_range_self p)
         linarith
       · exact frontier.polygon_ramp_curvature p lambda hlambda hlambda_one
-      · change regularLeastArea g (flatPolygonPreparationFamily g frontier.profile
+      · change Geometry.Measure.Area.FreeLoop.regularLeastArea g (flatPolygonPreparationFamily g frontier.profile
           frontier.bound Γ frontier.polygon_contMDiff frontier.polygon_homotopic p) ≤
           familyMaximum g Γ + eta
         have hle := regularLeastArea_le_familyMaximum g Γ p

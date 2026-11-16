@@ -14,7 +14,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem loopSolidTorus_interior_height {p : SphereCarrier.{0}}
     (hp : p ∈ interior solidTorusSet.{0}) : cliffordHeight p < 0 := by
-  have hfr := DifferentialGeometry.Geometry.Collapse.frontier_sublevel_eq_level_of_regular
+  have hfr := Geometry.Operator.frontier_sublevel_eq_level_of_regular
     (I := 𝓡 3)
     contMDiff_cliffordHeight.continuous (c := 0) fun q hq =>
       ⟨contMDiff_cliffordHeight.contMDiffAt.of_le (by norm_num),

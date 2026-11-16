@@ -129,7 +129,7 @@ namespace ClosedTriangle
 
 open TwoConeFold
 
-variable {σ : EuclidShape} (D : σ.toCompactShape.FoldData)
+variable {σ : Geometry.Euclidean.EuclidShape} (D : σ.toCompactShape.FoldData)
 
 theorem arg_mem_of_sides {w : ℂ} {θ : ℝ} (hθ0 : 0 < θ) (hθ : θ ≤ Real.pi / 2)
     (h1 : 0 < w.im) (h2 : (exp (-((θ : ℂ) * I)) * w).im < 0) :
@@ -173,7 +173,7 @@ theorem arg_of_wedge {w : ℂ} {a : ℝ} (h : w ∈ wedgeSet a) :
   ⟨h.1, (abs_lt.mp h.2).1, (abs_lt.mp h.2).2⟩
 
 theorem re_f_of_mem_discOne {z : ℂ} (hd : z ∈ discOne D) : 1 ≤ (D.f z).re := by
-  rw [(f_of_mem_discOne D hd).2, EuclidShape.apexOne]
+  rw [(f_of_mem_discOne D hd).2, Geometry.Euclidean.EuclidShape.apexOne]
   have hn : ‖σ.rotOne z‖ ≤ 1 / 2 := by
     rw [EuclidShape.norm_rotOne]; exact (le_of_lt hd).trans (radOne_le_half D)
   have hp : ‖σ.rotOne z ^ σ.p₁ / 2‖ ≤ 1 / 2 := by
@@ -187,7 +187,7 @@ theorem re_f_of_mem_discOne {z : ℂ} (hd : z ∈ discOne D) : 1 ≤ (D.f z).re 
   linarith only [this.1]
 
 theorem re_f_of_mem_discTwo {z : ℂ} (hd : z ∈ discTwo D) : (D.f z).re ≤ -1 := by
-  rw [(f_of_mem_discTwo D hd).2, EuclidShape.apexTwo]
+  rw [(f_of_mem_discTwo D hd).2, Geometry.Euclidean.EuclidShape.apexTwo]
   have hn : ‖σ.rotTwo z‖ ≤ 1 / 2 := by
     rw [EuclidShape.norm_rotTwo]; exact (le_of_lt hd).trans (radTwo_le_half D)
   have hp : ‖σ.rotTwo z ^ σ.p₂ / 2‖ ≤ 1 / 2 := by
@@ -282,7 +282,7 @@ theorem sector_three {z : ℂ} (hm : z ∈ mainSet D) (hd : z ∈ discThree D) :
     have h0 : z ≠ 0 := by
       intro h0
       have := h.2.1
-      rw [h0, EuclidShape.wallSide_zero_zero] at this
+      rw [h0, Geometry.Euclidean.EuclidShape.wallSide_zero_zero] at this
       linarith only [this, kap_pos D]
     have h3 := norm_f_of_mem_discThree D hd h0
     have h4 := h.2.2.2.2.2.2.2.1

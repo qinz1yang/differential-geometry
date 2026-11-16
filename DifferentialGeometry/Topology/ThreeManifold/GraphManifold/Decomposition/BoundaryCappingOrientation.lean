@@ -35,9 +35,9 @@ private theorem cappingCollarPullback_comp {C Q : CompactCarrier.{u}}
         Orientation.map (Fin 3) A (C.orientation.orientation (l p0.val)) =
           Q.orientation.orientation (f (l p0.val))) :
     ∀ p (hp : p ∈ halfCollarSource),
-      Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv l (hl.symm ▸ hp)).symm
+      Orientation.map (Fin 3) (Manifold.carrierSurgeryPatchTangentEquiv l (hl.symm ▸ hp)).symm
         (C.orientation.orientation (l p)) =
-      Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv r (hr.symm ▸ hp)).symm
+      Orientation.map (Fin 3) (Manifold.carrierSurgeryPatchTangentEquiv r (hr.symm ▸ hp)).symm
         (Q.orientation.orientation (r p)) :=
   DifferentialGeometry.Topology.Manifold.boundary_orientation_eq_of_orientation_preserving_comp
     l r hl hr f p0 (hf.mdifferentiableAt (by simp)) he hpos
@@ -75,9 +75,9 @@ private theorem cappingSumLeft_pullback
     (l : PartialDiffeomorph halfCollarModel C.model
       (Torus × EuclideanHalfSpace 1) C.Carrier ∞) (hl : l.source = halfCollarSource)
     (p : Torus × EuclideanHalfSpace 1) (hp : p ∈ halfCollarSource) :
-    Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv l (hl.symm ▸ hp)).symm
+    Orientation.map (Fin 3) (Manifold.carrierSurgeryPatchTangentEquiv l (hl.symm ▸ hp)).symm
       (C.orientation.orientation (l p)) =
-    Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv
+    Orientation.map (Fin 3) (Manifold.carrierSurgeryPatchTangentEquiv
       (l.trans (withBoundarySumLeft C D hC hD)) (by
         change p ∈ l.source ∧ l p ∈ (withBoundarySumLeft C D hC hD).source
         exact ⟨hl.symm ▸ hp, (withBoundarySumLeft_source C D hC hD).symm ▸ mem_univ _⟩)).symm
@@ -100,9 +100,9 @@ private theorem cappingSumRight_pullback
     (l : PartialDiffeomorph halfCollarModel D.model
       (Torus × EuclideanHalfSpace 1) D.Carrier ∞) (hl : l.source = halfCollarSource)
     (p : Torus × EuclideanHalfSpace 1) (hp : p ∈ halfCollarSource) :
-    Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv l (hl.symm ▸ hp)).symm
+    Orientation.map (Fin 3) (Manifold.carrierSurgeryPatchTangentEquiv l (hl.symm ▸ hp)).symm
       (D.orientation.orientation (l p)) =
-    Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv
+    Orientation.map (Fin 3) (Manifold.carrierSurgeryPatchTangentEquiv
       (l.trans (withBoundarySumRight C D hC hD)) (by
         change p ∈ l.source ∧ l p ∈ (withBoundarySumRight C D hC hD).source
         exact ⟨hl.symm ▸ hp, (withBoundarySumRight_source C D hC hD).symm ▸ mem_univ _⟩)).symm
@@ -126,32 +126,32 @@ private theorem cappingReversing_iff {C : CompactCarrier.{u}}
     (hl : l.source = halfCollarSource) (hr : r.source = halfCollarSource) :
     ReversesBoundaryOrientation C l r ↔ ∀ t : Torus,
       Orientation.map (Fin 3)
-        (carrierSurgeryPatchTangentEquiv l (hl.symm ▸ zero_mem_halfCollarSource t)).symm
+        (Manifold.carrierSurgeryPatchTangentEquiv l (hl.symm ▸ zero_mem_halfCollarSource t)).symm
         (C.orientation.orientation (l (t, halfZero))) =
       -Orientation.map (Fin 3)
-        (carrierSurgeryPatchTangentEquiv r (hr.symm ▸ zero_mem_halfCollarSource t)).symm
+        (Manifold.carrierSurgeryPatchTangentEquiv r (hr.symm ▸ zero_mem_halfCollarSource t)).symm
         (C.orientation.orientation (r (t, halfZero))) := by
   constructor
   · intro h t
     obtain ⟨L, R, hL, hR, hO⟩ := h t
-    have heL : L = carrierSurgeryPatchTangentEquiv l
+    have heL : L = Manifold.carrierSurgeryPatchTangentEquiv l
         (hl.symm ▸ zero_mem_halfCollarSource t) :=
       LinearEquiv.ext fun v => (hL v).trans
-        (carrierSurgeryPatchTangentEquiv_apply l
+        (Manifold.carrierSurgeryPatchTangentEquiv_apply l
           (hl.symm ▸ zero_mem_halfCollarSource t) v).symm
-    have heR : R = carrierSurgeryPatchTangentEquiv r
+    have heR : R = Manifold.carrierSurgeryPatchTangentEquiv r
         (hr.symm ▸ zero_mem_halfCollarSource t) :=
       LinearEquiv.ext fun v => (hR v).trans
-        (carrierSurgeryPatchTangentEquiv_apply r
+        (Manifold.carrierSurgeryPatchTangentEquiv_apply r
           (hr.symm ▸ zero_mem_halfCollarSource t) v).symm
     rw [heL, heR] at hO
     exact hO
   · intro h t
-    exact ⟨carrierSurgeryPatchTangentEquiv l (hl.symm ▸ zero_mem_halfCollarSource t),
-      carrierSurgeryPatchTangentEquiv r (hr.symm ▸ zero_mem_halfCollarSource t),
-      fun v => carrierSurgeryPatchTangentEquiv_apply l
+    exact ⟨Manifold.carrierSurgeryPatchTangentEquiv l (hl.symm ▸ zero_mem_halfCollarSource t),
+      Manifold.carrierSurgeryPatchTangentEquiv r (hr.symm ▸ zero_mem_halfCollarSource t),
+      fun v => Manifold.carrierSurgeryPatchTangentEquiv_apply l
         (hl.symm ▸ zero_mem_halfCollarSource t) v,
-      fun v => carrierSurgeryPatchTangentEquiv_apply r
+      fun v => Manifold.carrierSurgeryPatchTangentEquiv_apply r
         (hr.symm ▸ zero_mem_halfCollarSource t) v,
       h t⟩
 
@@ -169,11 +169,11 @@ variable {C Q : CompactCarrier.{u}} {B : MixedBoundaryCertificate C}
 private theorem cappingRetainedMatched_pullback (i : Fin B.torusCount)
     (f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
     (p : Torus × EuclideanHalfSpace 1) (hp : p ∈ halfCollarSource) :
-    Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv
+    Orientation.map (Fin 3) (Manifold.carrierSurgeryPatchTangentEquiv
       (cappingMatchedCollar (B.tori.collar i) f)
       ((cappingMatchedCollar_source _ (B.tori.source_eq i) f).symm ▸ hp)).symm
       (C.orientation.orientation (cappingMatchedCollar (B.tori.collar i) f p)) =
-    Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv
+    Orientation.map (Fin 3) (Manifold.carrierSurgeryPatchTangentEquiv
       (cappingMatchedCollar (K.retained.collar i) f)
       ((cappingMatchedCollar_source _ (K.retained.source_eq i) f).symm ▸ hp)).symm
       (Q.orientation.orientation (cappingMatchedCollar (K.retained.collar i) f p)) := by
@@ -253,9 +253,9 @@ theorem boundaryCapping_reverses
   have he1 : (boundaryCappingRetained C2 Q2 B ht K).collar 0 =
       K.retained.collar (Fin.cast ht.symm 0) := cappingCastCollar ht K.retained 0
   have hc : Orientation.map (Fin 3)
-      (carrierSurgeryPatchTangentEquiv r0 (hr0.symm ▸ hp)).symm
+      (Manifold.carrierSurgeryPatchTangentEquiv r0 (hr0.symm ▸ hp)).symm
       (C2.orientation.orientation (r0 (t, halfZero))) =
-      Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv r1 (hr1.symm ▸ hp)).symm
+      Orientation.map (Fin 3) (Manifold.carrierSurgeryPatchTangentEquiv r1 (hr1.symm ▸ hp)).symm
         (Q2.orientation.orientation (r1 (t, halfZero))) := by
     dsimp only [r0, r1]
     convert hcore using 1

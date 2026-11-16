@@ -191,7 +191,7 @@ theorem sum_inv_holeOrder_of_flat (h0 : d.orbChi = 0) :
   push_cast at this
   exact this
 
-def closedEuclidShape (h0 : d.orbChi = 0) : EuclidShape where
+def closedEuclidShape (h0 : d.orbChi = 0) : Euclidean.EuclidShape where
   p₁ := C.holeOrder hc h3 1
   p₂ := C.holeOrder hc h3 2
   p₃ := C.holeOrder hc h3 0

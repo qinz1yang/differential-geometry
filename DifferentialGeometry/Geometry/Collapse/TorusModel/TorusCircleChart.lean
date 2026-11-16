@@ -65,10 +65,10 @@ theorem torEta_center (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) (R : 
 section Chart
 
 variable (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ} (hβ2 : 0 < β 2)
-  (hβ2s : β 2 ≤ 1 / 10 ^ 7) (hL2 : Λ.L 2 ≤ R * β 2) (hLp : 8 * R / β 2 ≤ planePeriod Λ)
+  (hβ2s : β 2 ≤ 1 / 10 ^ 7) (hL2 : Λ.L 2 ≤ R * β 2) (hLp : 8 * R / β 2 ≤ FlatTorus.planePeriod Λ)
 
 include hR hβ2 hβ2s hLp in
-theorem torLp_ge : 8 * 10 ^ 7 * R ≤ planePeriod Λ := by
+theorem torLp_ge : 8 * 10 ^ 7 * R ≤ FlatTorus.planePeriod Λ := by
   refine le_trans ?_ hLp
   rw [le_div_iff₀ hβ2]
   have : 8 * 10 ^ 7 * R * β 2 ≤ 8 * 10 ^ 7 * R * (1 / 10 ^ 7) :=
@@ -76,13 +76,13 @@ theorem torLp_ge : 8 * 10 ^ 7 * R ≤ planePeriod Λ := by
   linarith
 
 theorem mem_image_ellDom_of_dist_lt (pt : E3) (q : DifferentialGeometry.FlatTorus.Tor Λ) {r : ℝ}
-    (hr : r ≤ planePeriod Λ / 2) (h : dist (DifferentialGeometry.FlatTorus.torPi Λ pt) q < r) :
+    (hr : r ≤ FlatTorus.planePeriod Λ / 2) (h : dist (DifferentialGeometry.FlatTorus.torPi Λ pt) q < r) :
     q ∈ DifferentialGeometry.FlatTorus.torPi Λ '' ellDom Λ pt := by
   obtain ⟨y, rfl, hy⟩ := exists_lift_of_dist_lt Λ pt q h
   refine ⟨y, ?_, rfl⟩
-  change ‖planeL (y - pt)‖ < _
+  change ‖FlatTorus.planeL (y - pt)‖ < _
   rw [norm_sub_rev] at hy
-  linarith [norm_planeL_le (y - pt)]
+  linarith [FlatTorus.norm_planeL_le (y - pt)]
 
 include hR hβ2 hβ2s hLp in
 theorem contMDiffOn_torEta (j : DifferentialGeometry.FlatTorus.Tor Λ) :
@@ -129,9 +129,9 @@ theorem surjective_mfderiv_torEta (j q : DifferentialGeometry.FlatTorus.Tor Λ) 
   obtain ⟨y, rfl, hy⟩ := exists_lift_of_dist_lt Λ (torLift Λ j) q (r := 200 * R)
     (by rw [torPi_torLift, dist_comm]; exact hq)
   have hmem : y ∈ ellDom Λ (torLift Λ j) := by
-    change ‖planeL (y - torLift Λ j)‖ < _
+    change ‖FlatTorus.planeL (y - torLift Λ j)‖ < _
     rw [norm_sub_rev] at hy
-    nlinarith [norm_planeL_le (y - torLift Λ j)]
+    nlinarith [FlatTorus.norm_planeL_le (y - torLift Λ j)]
   have hell := surjective_mfderiv_ell Λ (torLift Λ j) hmem
   have hdiff : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (ell Λ (torLift Λ j))
       (DifferentialGeometry.FlatTorus.torPi Λ y) :=

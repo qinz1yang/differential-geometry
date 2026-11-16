@@ -167,7 +167,7 @@ private theorem exists_backgroundConnectionDifferenceLowering_pairing_secondOrde
         covariantJetNormSq (I := I) (M := M) g 2
             (backgroundConnectionDifferenceLowering (I := I) (M := M) g gT gB -
               backgroundConnectionDifferenceLowering (I := I) (M := M) g gU gB) ≤ (C * D) ^ 2) := by
-  obtain ⟨B, hB, hone⟩ := kappaDiff_h2 (I := I) (M := M) hDim g gB
+  obtain ⟨B, hB, hone⟩ := Analysis.Spectral.kappaDiff_h2 (I := I) (M := M) hDim g gB
   obtain ⟨C, hC, hpair⟩ := pbLow_h2_mul (I := I) (M := M) hDim g gB
   refine ⟨B, C, hB, hC, ?_, ?_⟩
   · intro gT T hTtie R hR hT

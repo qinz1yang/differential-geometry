@@ -71,7 +71,7 @@ theorem of_single
           riemannianBallOf H.metric o (2 * R) ⊆ U → ContMDiffOn (𝓡 3) (𝓡 3) ∞ Ψ U →
           Set.InjOn Ψ U →
           (∀ j : ℕ, j ≤ m → ∀ p ∈ riemannianBallOf H.metric o (2 * R),
-            LongTime.metricPullbackError H H.metric 1 Ψ j p < δ) →
+            Geometry.Hyperbolic.ckErr H H.metric 1 Ψ j p < δ) →
           (∀ p ∈ riemannianBallOf H.metric o R,
             riemannianEDistOf H.metric p (Ψ p) < ENNReal.ofReal θ) →
           (∀ p ∈ O, riemannianEDistOf H.metric p (Ψ p) < ENNReal.ofReal ρ) ∧
@@ -92,7 +92,7 @@ theorem of_single
         riemannianBallOf H.metric o (2 * R) ⊆ U → ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
         IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
         (∀ j : ℕ, j ≤ m → ∀ p ∈ riemannianBallOf H.metric o (2 * R),
-          LongTime.metricPullbackError H H'.metric 1 f j p < δ) →
+          Geometry.Hyperbolic.ckErr H H'.metric 1 f j p < δ) →
         (∀ p ∈ riemannianBallOf H.metric o R,
           riemannianEDistOf H'.metric (e p) (f p) < ENNReal.ofReal θ) →
         (∀ p ∈ O, riemannianEDistOf H.metric p (e.symm (f p)) < ENNReal.ofReal ρ) ∧
@@ -112,7 +112,7 @@ theorem of_single
     hinj hx hy (e.symm.injective hxy)
   have hΨs : ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fun q => e.symm (f q)) U := he'.comp_contMDiffOn hf
   have herrΨ : ∀ j : ℕ, j ≤ m → ∀ p ∈ riemannianBallOf H.metric o (2 * R),
-      LongTime.metricPullbackError H H.metric 1 (fun q => e.symm (f q)) j p < δ := fun j hj p hp => by
+      Geometry.Hyperbolic.ckErr H H.metric 1 (fun q => e.symm (f q)) j p < δ := fun j hj p hp => by
     rw [ckErr_comp_isometry_target H H H' e he he' hiso U f hf 1 j p (hU hp)]
     exact herr j hj p hp
   have hd : ∀ p, riemannianEDistOf H.metric p (e.symm (f p)) =

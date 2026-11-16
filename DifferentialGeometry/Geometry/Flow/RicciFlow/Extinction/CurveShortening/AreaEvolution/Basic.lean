@@ -522,7 +522,7 @@ end CurveMap
 
 def loopFamilyLeastArea (g : ℝ → SmoothRiemannianMetric I M)
     (γ : ℝ → ContinuousFreeLoop M) (t : ℝ) : ℝ :=
-  sInf (Width.competitorAreas (g t) (γ t))
+  sInf (Geometry.Measure.Area.FreeLoop.competitorAreas (g t) (γ t))
 
 variable [hBoundary : I.Boundaryless] [hT2 : T2Space M]
     [hCompact : CompactSpace M] [hNonempty : Nonempty M]
@@ -531,7 +531,7 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] hBoundary hT2 hCompact hNonempt
 theorem loopFamilyLeastArea_eq (g : ℝ → SmoothRiemannianMetric I M)
     (γ : ℝ → ContinuousFreeLoop M) (t : ℝ) (hctr : IsContractibleLoop (γ t))
     (hlip : Width.IsLipschitzLoop (g t) (γ t)) :
-    loopFamilyLeastArea g γ t = Width.leastArea (g t) (γ t) hctr hlip := rfl
+    loopFamilyLeastArea g γ t = Geometry.Measure.Area.FreeLoop.leastArea (g t) (γ t) hctr hlip := rfl
 
 def regularLoopSlice (γ : ℝ → ContinuousFreeLoop M) {J : Set ℝ}
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) J) (t : ℝ) (ht : t ∈ J) :
@@ -545,7 +545,7 @@ theorem loopFamilyLeastArea_nonneg (g : ℝ → SmoothRiemannianMetric I M)
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) J)
     (hctr : ∀ t ∈ J, IsContractibleLoop (γ t)) (t : ℝ) (ht : t ∈ J) :
     0 ≤ loopFamilyLeastArea g γ t :=
-  Width.leastArea_nonneg (g t) (γ t) (hctr t ht)
+  Geometry.Measure.Area.FreeLoop.leastArea_nonneg (g t) (γ t) (hctr t ht)
     ((regularLoopSlice γ hγ t ht).isLipschitz (g t))
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] hBoundary hT2 hCompact hNonempty in
@@ -554,7 +554,7 @@ theorem loopFamilyLeastArea_eq_regularLeastAreaSlice
     {J : Set ℝ} (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) J)
     (hctr : ∀ t ∈ J, IsContractibleLoop (γ t)) (t : ℝ) (ht : t ∈ J) :
     loopFamilyLeastArea g γ t =
-      Width.regularLeastArea (g t) ⟨regularLoopSlice γ hγ t ht, hctr t ht⟩ := rfl
+      Geometry.Measure.Area.FreeLoop.regularLeastArea (g t) ⟨regularLoopSlice γ hγ t ht, hctr t ht⟩ := rfl
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] hBoundary hT2 hCompact hNonempty in
 theorem loopFamily_spacetimeMap_injective
@@ -622,7 +622,7 @@ theorem continuousOn_loopFamilyLeastArea_of_continuousRegularFamily
     ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) :=
   (Width.continuousOn_regularLeastArea_family (I := I) (Q := M) D B.family.metric B.smooth
     B.regular Γ hΓ).congr fun t ht => by
-      simp only [Width.regularLeastArea, Width.leastArea, loopFamilyLeastArea,
+      simp only [Geometry.Measure.Area.FreeLoop.regularLeastArea, Geometry.Measure.Area.FreeLoop.leastArea, loopFamilyLeastArea,
         hagree t ht]
 
 theorem rfs_csf_boundary_isotopy (γ : ℝ → ContinuousFreeLoop M)

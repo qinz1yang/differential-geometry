@@ -28,13 +28,13 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 abbrev ClosedChainBlock {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz) : Type :=
   BlockSpace (fun _ : GlobalBlockIndex S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartFamily
     S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.zero => ℝ²)
 
 abbrev assembleStages {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
-    (M : ClosedModel W g) (Zr : ZeroDomains W) (sl : SlimSubmersion W) (ed : EdgeHeightSubmersion W)
+    (M : Boundary.ClosedModel W g) (Zr : ZeroDomains W) (sl : SlimSubmersion W) (ed : EdgeHeightSubmersion W)
     (ci : SmoothSubmersion W 2) : SmoothDecompositionGeometry W (BoundaryTori.empty W) where
   zero := Zr
   cusp := M.cusp
@@ -44,14 +44,14 @@ abbrev assembleStages {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.mod
 
 structure ZeroDomainExit {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz) where
   rows : ZeroDomains W
   link : ZeroLink M.ψ.toEquiv rows S.zeroDomain S.zeroInnerBall S.zeroOuterBall S.zero
 
 structure ClosedStageGeometryWithoutCharts {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     {S : ClosedChainOrientedRowsSource K R M δ εr Λz} {B : ClosedStageBases S}
     (choice : ClosedCutChoice S B) (zero : ZeroDomainExit S) where
   slim : SlimSubmersion W
@@ -82,7 +82,7 @@ structure ClosedStageGeometryWithoutCharts {K : ℕ} {T : ClosedStaticThresholds
 
 abbrev ClosedStageGeometryWithoutCharts.A {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     {S : ClosedChainOrientedRowsSource K R M δ εr Λz} {B : ClosedStageBases S}
     {choice : ClosedCutChoice S B} {zero : ZeroDomainExit S}
     (P : ClosedStageGeometryWithoutCharts choice zero) : SmoothDecompositionGeometry W (BoundaryTori.empty W) :=
@@ -90,7 +90,7 @@ abbrev ClosedStageGeometryWithoutCharts.A {K : ℕ} {T : ClosedStaticThresholds 
 
 structure SlimCutExit {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     {S : ClosedChainOrientedRowsSource K R M δ εr Λz} {B : ClosedStageBases S}
     {choice : ClosedCutChoice S B} {zero : ZeroDomainExit S}
     (P : ClosedStageGeometryWithoutCharts choice zero) where
@@ -98,7 +98,7 @@ structure SlimCutExit {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
 structure EdgeCutExit {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     {S : ClosedChainOrientedRowsSource K R M δ εr Λz} {B : ClosedStageBases S}
     {choice : ClosedCutChoice S B} {zero : ZeroDomainExit S}
     (P : ClosedStageGeometryWithoutCharts choice zero) where
@@ -109,7 +109,7 @@ structure EdgeCutExit {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 
 structure CircleCutExit {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     {S : ClosedChainOrientedRowsSource K R M δ εr Λz} {B : ClosedStageBases S}
     {choice : ClosedCutChoice S B} {zero : ZeroDomainExit S}
     (P : ClosedStageGeometryWithoutCharts choice zero) where
@@ -118,7 +118,7 @@ structure CircleCutExit {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K
 
 def ClosedStageGeometryWithoutCharts.rows {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     {S : ClosedChainOrientedRowsSource K R M δ εr Λz} {B : ClosedStageBases S}
     {choice : ClosedCutChoice S B} {zero : ZeroDomainExit S}
     (P : ClosedStageGeometryWithoutCharts choice zero) (slim : SlimCutExit P)
@@ -131,7 +131,7 @@ def ClosedStageGeometryWithoutCharts.rows {K : ℕ} {T : ClosedStaticThresholds 
 
 structure JunctionFaceExit {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     {S : ClosedChainOrientedRowsSource K R M δ εr Λz} {B : ClosedStageBases S}
     {choice : ClosedCutChoice S B} {zero : ZeroDomainExit S}
     (P : ClosedStageGeometryWithoutCharts choice zero) (slim : SlimCutExit P)
@@ -140,7 +140,7 @@ structure JunctionFaceExit {K : ℕ} {T : ClosedStaticThresholds (earlyDataShare
 
 structure JunctionRimExit {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     {S : ClosedChainOrientedRowsSource K R M δ εr Λz} {B : ClosedStageBases S}
     {choice : ClosedCutChoice S B} {zero : ZeroDomainExit S}
     (P : ClosedStageGeometryWithoutCharts choice zero) (slim : SlimCutExit P)
@@ -151,7 +151,7 @@ structure JunctionRimExit {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared
 
 def ClosedStageGeometryWithoutCharts.geometry {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     {S : ClosedChainOrientedRowsSource K R M δ εr Λz} {B : ClosedStageBases S}
     {choice : ClosedCutChoice S B} {zero : ZeroDomainExit S}
     (P : ClosedStageGeometryWithoutCharts choice zero) (slim : SlimCutExit P)
@@ -167,7 +167,7 @@ def ClosedStageGeometryWithoutCharts.geometry {K : ℕ} {T : ClosedStaticThresho
 
 structure ClosedGeometricExportsWithoutCharts {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S) where
   choice : ClosedCutChoice S B
   zero : ZeroDomainExit S

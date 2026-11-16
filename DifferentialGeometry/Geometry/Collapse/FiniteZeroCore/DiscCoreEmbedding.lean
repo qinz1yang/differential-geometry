@@ -84,7 +84,7 @@ theorem discCore_symm_isSmoothEmbedding
   refine DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_diffeomorph_precomp
     (Subtype.val : {z : TotalSpace F V // fiberRadiusSquared z ≤ T ^ 2} → TotalSpace F V)
     ?_ Φ
-  exact ZeroModel.SublevelEmbedding.isSmoothEmbedding_sublevel_val
+  exact Manifold.RegularLevel.isSmoothEmbedding_sublevel_val
     (J := IB.prod 𝓘(ℝ, F)) (e := bundleRadiusBoundaryEquiv hd)
     ((bundleRadiusBoundaryEquiv hd).contMDiff_transContinuousLinearEquiv_left.mpr
       contMDiff_fiberRadiusSquared) (by

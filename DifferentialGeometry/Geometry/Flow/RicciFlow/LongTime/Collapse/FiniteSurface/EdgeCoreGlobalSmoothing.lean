@@ -45,7 +45,7 @@ theorem finiteSurface_edge_model_core_global (o : ManifoldOrientation (𝓡 2) Z
           ∀ x ∈ OF, ∀ v ∈ k.finiteMinimizingDirectionsTo ({z₀} : Set Z) x,
             ∀ w : TangentSpace (𝓡 2) x,
               |mvfderiv (𝓡 2) F x w + k.inner x v w| ≤ ε / 25 * Real.sqrt (k.inner x w w)) ∧
-      ∃ h : Z → ℝ, h = edgeModelCore F ∧
+      ∃ h : Z → ℝ, h = Analysis.edgeModelCore F ∧
         (∃ W : Set Z, IsOpen W ∧ closedBall z₀ 9 ⊆ W ∧ ContMDiffOn (𝓡 2) 𝓘(ℝ, ℝ) ∞ h W) ∧
         (∃ O : Set Z, IsOpen O ∧ closedBall z₀ (1 / 2) ⊆ O ∧ EqOn h 0 O) ∧
         (∀ x, dist x z₀ ≤ 1 → h x ∈ Icc (0 : ℝ) 2) ∧
@@ -128,7 +128,7 @@ theorem finiteSurface_edge_model_core_global (o : ManifoldOrientation (𝓡 2) Z
     exact one_half_lt_mvfderiv_of_gradient k hε' (hgrad x (hA x (by linarith only [h1]) (by linarith only [h2])) v hv
       (V x)) (hVR x) (hOout x hxO v hv)
   have hcpt7 : IsCompact {x : Z | (fun x => dist x z₀) x ≤ 7} := isCompact_closedBall z₀ 7
-  refine ⟨F, hFc, hFr2, ⟨OF, hOF, fun x hx => hCOF ⟨hx.1, hx.2⟩, hFs, hgrad⟩, edgeModelCore F, rfl,
+  refine ⟨F, hFc, hFr2, ⟨OF, hOF, fun x hx => hCOF ⟨hx.1, hx.2⟩, hFs, hgrad⟩, Analysis.edgeModelCore F, rfl,
     ?_, edgeModelCore_eqOn_zero hFc hμ' hFr2,
     fun x hx => edgeModelCore_mem_Icc hμ' hFr2 hx, fun x h1 h2 => ⟨abs_edgeModelCore_sub_lt hμ' hFr2 h1,
       fun v hv w => by

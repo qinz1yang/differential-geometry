@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.VolumeGrowth
 
 set_option autoImplicit false
 noncomputable section
-open Bundle DifferentialGeometry DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeManifold MeasureTheory
+open Bundle DifferentialGeometry DifferentialGeometry.Geometry.Collapse MeasureTheory
 open scoped Bundle ENNReal
 namespace DifferentialGeometry.Geometry.Collapse
 

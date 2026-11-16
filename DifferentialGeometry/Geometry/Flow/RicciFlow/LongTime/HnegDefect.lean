@@ -27,12 +27,12 @@ theorem ckErr0_eval (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u} [Topologi
     (g' : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (f : H.Carrier → N) (p : H.Carrier)
     (V : TangentSpace (𝓡 3) p) :
     |c * g'.inner (f p) (mfderiv (𝓡 3) (𝓡 3) f p V) (mfderiv (𝓡 3) (𝓡 3) f p V) -
-        H.metric.inner p V V| ≤ metricPullbackError H g' c f 0 p * H.metric.inner p V V := by
+        H.metric.inner p V V| ≤ Geometry.Hyperbolic.ckErr H g' c f 0 p * H.metric.inner p V V := by
   let T : Tensor0SBundle.Tensor0SSpace 2 (𝓡 3) p :=
     ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) p) ℝ).symm.toContinuousLinearMap.comp
       (c • localPullInner g' f p - H.metric.inner p)).uncurryLeft
-  have hck : metricPullbackError H g' c f 0 p = tensor0SFiberNorm H.metric p 2 T := by
-    unfold metricPullbackError tensor0SFiberNorm
+  have hck : Geometry.Hyperbolic.ckErr H g' c f 0 p = tensor0SFiberNorm H.metric p 2 T := by
+    unfold Geometry.Hyperbolic.ckErr tensor0SFiberNorm
     rfl
   rw [hck]
   exact DifferentialGeometry.Geometry.Metric.abs_pullback_inner_sub_le_tensor0SFiberNorm_mul
@@ -41,7 +41,7 @@ theorem ckErr0_eval (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u} [Topologi
 theorem pos_inj_of_ckErr0 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u} [TopologicalSpace N]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (g' : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (f : H.Carrier → N) (p : H.Carrier)
-    (h : metricPullbackError H g' c f 0 p < 1) :
+    (h : Geometry.Hyperbolic.ckErr H g' c f 0 p < 1) :
     0 < c ∧ Function.Injective (mfderiv (𝓡 3) (𝓡 3) f p) := by
   have hpos : ∀ V : TangentSpace (𝓡 3) p, V ≠ 0 → 0 < H.metric.inner p V V :=
     fun V hV => H.metric.pos p V hV
@@ -80,7 +80,7 @@ theorem hneg {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeomet
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
         Set.InjOn (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
         ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-          metricPullbackError H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) →
+          Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) →
       ∀ j (t : ℝ) (ht : t ∈ Icc (dyadicTime T j) (dyadicTime T (j + 1))),
         ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
           metricScalarAt (postMetric F.observation t) (f j t ht p) ≤ 0 := by
@@ -88,10 +88,10 @@ theorem hneg {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeomet
   intro H T ρ η ν f hη hν hf j t ht p hp
   obtain ⟨hC, _hinjOn, herr⟩ := hf j t ht
   have hck : ∀ q ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j), ∀ k : ℕ, k ≤ 2 →
-      metricPullbackError H (postMetric F.observation t) t⁻¹ (f j t ht) k q < 1 / 2882 :=
+      Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (f j t ht) k q < 1 / 2882 :=
     fun q hq k hk => lt_of_lt_of_le (herr k (hk.trans (hν j)) q hq) (hη j)
   have hlt1 : ∀ q ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-      metricPullbackError H (postMetric F.observation t) t⁻¹ (f j t ht) 0 q < 1 :=
+      Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (f j t ht) 0 q < 1 :=
     fun q hq => lt_trans (hck q hq 0 (by norm_num)) (by norm_num)
   obtain ⟨htinv, _⟩ := pos_inj_of_ckErr0 H (postMetric F.observation t) t⁻¹ (f j t ht) p (hlt1 p hp)
   have htpos : 0 < t := inv_pos.mp htinv

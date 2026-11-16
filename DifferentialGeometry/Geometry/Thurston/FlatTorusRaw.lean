@@ -86,7 +86,7 @@ theorem rawGraphPresentation_of_periodicEuclideanCover
     (hp : IsLocalDiffeomorph (𝓡 3) W.model ∞ p) (hs : Surjective p)
     (hrel : ∀ x y, p x = p y ↔ ∃ m : Fin 3 → ℤ, y - x = ∑ i, m i • b i) :
     Nonempty (RawGraphPresentation W) := by
-  obtain ⟨e, he⟩ := exists_diffeomorph_torus_of_periodicCover W b p hp hs hrel
+  obtain ⟨e, he⟩ := Geometry.FlatSurface.exists_diffeomorph_torus_of_periodicCover W b p hp hs hrel
   exact nonempty_rawGraphPresentation_of_torusCoordinates W hboundary e
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus

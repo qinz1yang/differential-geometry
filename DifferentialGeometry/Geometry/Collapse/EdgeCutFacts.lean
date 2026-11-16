@@ -108,7 +108,7 @@ namespace ClosedChainOrientedRowsSource
 
 variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
-  {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+  {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
 
 theorem continuous_edgeCutProjection (S : ClosedChainOrientedRowsSource K R M δ εr Λz) :
     Continuous (S.chain.toStageChainWithPlanes.cutQ 1) :=

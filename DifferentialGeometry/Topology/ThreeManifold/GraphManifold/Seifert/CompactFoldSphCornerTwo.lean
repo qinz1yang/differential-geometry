@@ -37,7 +37,7 @@ theorem sphCornerTwo_eq_apex {σ : CompactShape} {a b β β' : ℝ} (hab : a < b
   · simp only [sphCornerTwo, sphInnerRadial, h, norm_zero]
     rw [coneStep_eq_zero hab ha]
     simp [zero_pow hp]
-  · rw [sphCornerTwo, sphAngleCornerTwo, sphInnerRadial, hτ, EuclidShape.polar_pow h, sphPsiTwo]
+  · rw [sphCornerTwo, sphAngleCornerTwo, sphInnerRadial, hτ, Geometry.Euclidean.EuclidShape.polar_pow h, sphPsiTwo]
     simp only [sub_zero, one_mul, zero_mul, add_zero]
     push_cast
     ring
@@ -91,7 +91,7 @@ theorem exists_hasDerivAt_sphAngleCornerTwo_circ {a b β β' : ℝ} (hβ : β < 
     rw [sphCirc_zero hv2'] at h
     exact h
   have hsw' : 0 ≤ deriv (Analysis.Parabolic.Energy.timeCutoff β β') (σ.sphSideTwo z) * (σ.rotTwo z).re :=
-    EuclidShape.lensSwitch_deriv_nonneg hβ hlam
+    Geometry.Euclidean.EuclidShape.lensSwitch_deriv_nonneg hβ hlam
   set τ₀ := Analysis.Parabolic.Energy.timeCutoff a b ‖σ.rotTwo z‖ with hτ₀
   set sw' := deriv (Analysis.Parabolic.Energy.timeCutoff β β') (σ.sphSideTwo z) * (σ.rotTwo z).re
   have hΘγ : HasDerivAt (fun t => σ.sphAngleCornerTwo a b β β' (sphCirc σ.vertexTwo z t))
@@ -183,7 +183,7 @@ theorem det_fderiv_sphCornerTwo_pos {a b β β' : ℝ} (hab : a < b) (hb : b ≤
     exact hne' this.symm
   have hcross : 0 < (sphRayDir σ.vertexTwo z).re * (sphRayDir σ.vertexTwo z * I).im -
       (sphRayDir σ.vertexTwo z * I).re * (sphRayDir σ.vertexTwo z).im := by
-    rw [EuclidShape.cross_mul_I]
+    rw [Geometry.Euclidean.EuclidShape.cross_mul_I]
     exact pow_pos (norm_pos_iff.mpr hN) 2
   have hS0 := sphInnerRadial_pos (p := σ.p₂) (a := a) (b := b) (sphTau_pos hs 1).le
     (sphTau_lt_one hs 1) hϖ
@@ -193,7 +193,7 @@ theorem det_fderiv_sphCornerTwo_pos {a b β β' : ℝ} (hab : a < b) (hb : b ≤
     (S := sphInnerRadial σ.p₂ a b (σ.sphTau 1)) (ρ := fun u => ‖σ.rotTwo u‖)
     (Θ := σ.sphAngleCornerTwo a b β β') (N := sphRayDir σ.vertexTwo z) hSd hρ hΘd hγ
     (sphCirc_zero hv2') hργ hΘγ hρN
-    (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.hasDerivAt_comp_ray hΘd)
+    (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.hasDerivAt_comp_ray hΘd)
     hcross hsign
 
 theorem sphCornerTwo_eq_bridgeTwo {a b β β' : ℝ} (hab : a < b) (hβ : β < β') {z : ℂ}
@@ -231,7 +231,7 @@ theorem sphCornerTwo_refl_two (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.reflCh
       ring
     · rw [h1, h2]
       ring
-  rw [sphCornerTwo, sphCornerTwo, hn, hΘ, EuclidShape.conj_polar]
+  rw [sphCornerTwo, sphCornerTwo, hn, hΘ, Geometry.Euclidean.EuclidShape.conj_polar]
 
 theorem sphCornerTwo_refl_zero (a b β β' : ℝ) {z : ℂ}
     (hψ : 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re)
@@ -252,7 +252,7 @@ theorem sphCornerTwo_refl_zero (a b β β' : ℝ) {z : ℂ}
       linear_combination 2 * hp
     · rw [h3, h4]
       linear_combination 2 * (1 - Analysis.Parabolic.Energy.timeCutoff a b ‖σ.rotTwo z‖) * hp
-  rw [sphCornerTwo, sphCornerTwo, hn, hΘ, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.exp_two_pi_sub, EuclidShape.conj_polar]
+  rw [sphCornerTwo, sphCornerTwo, hn, hΘ, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exp_two_pi_sub, Geometry.Euclidean.EuclidShape.conj_polar]
 
 end Spherical
 

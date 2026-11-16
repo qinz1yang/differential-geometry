@@ -23,32 +23,32 @@ def sideTanTwo : ℝ := σ.sideTan σ.θ₂ σ.θ₃ σ.θ₁
 
 def openTriangle : Set ℂ := {z | z ∈ σ.plane ∧ ∀ i, 0 < σ.wallSide i z}
 
-theorem θ₁_pos : 0 < σ.θ₁ := EuclidShape.θ_pos_aux σ.two_le_p₁
+theorem θ₁_pos : 0 < σ.θ₁ := Geometry.Euclidean.EuclidShape.θ_pos_aux σ.two_le_p₁
 
-theorem θ₂_pos : 0 < σ.θ₂ := EuclidShape.θ_pos_aux σ.two_le_p₂
+theorem θ₂_pos : 0 < σ.θ₂ := Geometry.Euclidean.EuclidShape.θ_pos_aux σ.two_le_p₂
 
-theorem θ₃_pos : 0 < σ.θ₃ := EuclidShape.θ_pos_aux σ.two_le_p₃
+theorem θ₃_pos : 0 < σ.θ₃ := Geometry.Euclidean.EuclidShape.θ_pos_aux σ.two_le_p₃
 
-theorem θ₁_le : σ.θ₁ ≤ Real.pi / 2 := EuclidShape.θ_le_aux σ.two_le_p₁
+theorem θ₁_le : σ.θ₁ ≤ Real.pi / 2 := Geometry.Euclidean.EuclidShape.θ_le_aux σ.two_le_p₁
 
-theorem θ₂_le : σ.θ₂ ≤ Real.pi / 2 := EuclidShape.θ_le_aux σ.two_le_p₂
+theorem θ₂_le : σ.θ₂ ≤ Real.pi / 2 := Geometry.Euclidean.EuclidShape.θ_le_aux σ.two_le_p₂
 
-theorem θ₃_le : σ.θ₃ ≤ Real.pi / 2 := EuclidShape.θ_le_aux σ.two_le_p₃
+theorem θ₃_le : σ.θ₃ ≤ Real.pi / 2 := Geometry.Euclidean.EuclidShape.θ_le_aux σ.two_le_p₃
 
-theorem sin_θ₁_pos : 0 < Real.sin σ.θ₁ := EuclidShape.sin_pos_aux σ.θ₁_pos σ.θ₁_le
+theorem sin_θ₁_pos : 0 < Real.sin σ.θ₁ := Geometry.Euclidean.EuclidShape.sin_pos_aux σ.θ₁_pos σ.θ₁_le
 
-theorem sin_θ₂_pos : 0 < Real.sin σ.θ₂ := EuclidShape.sin_pos_aux σ.θ₂_pos σ.θ₂_le
+theorem sin_θ₂_pos : 0 < Real.sin σ.θ₂ := Geometry.Euclidean.EuclidShape.sin_pos_aux σ.θ₂_pos σ.θ₂_le
 
-theorem sin_θ₃_pos : 0 < Real.sin σ.θ₃ := EuclidShape.sin_pos_aux σ.θ₃_pos σ.θ₃_le
+theorem sin_θ₃_pos : 0 < Real.sin σ.θ₃ := Geometry.Euclidean.EuclidShape.sin_pos_aux σ.θ₃_pos σ.θ₃_le
 
-theorem cos_θ₁_nonneg : 0 ≤ Real.cos σ.θ₁ := EuclidShape.cos_nonneg_aux σ.θ₁_pos σ.θ₁_le
+theorem cos_θ₁_nonneg : 0 ≤ Real.cos σ.θ₁ := Geometry.Euclidean.EuclidShape.cos_nonneg_aux σ.θ₁_pos σ.θ₁_le
 
-theorem cos_θ₂_nonneg : 0 ≤ Real.cos σ.θ₂ := EuclidShape.cos_nonneg_aux σ.θ₂_pos σ.θ₂_le
+theorem cos_θ₂_nonneg : 0 ≤ Real.cos σ.θ₂ := Geometry.Euclidean.EuclidShape.cos_nonneg_aux σ.θ₂_pos σ.θ₂_le
 
-theorem cos_θ₃_nonneg : 0 ≤ Real.cos σ.θ₃ := EuclidShape.cos_nonneg_aux σ.θ₃_pos σ.θ₃_le
+theorem cos_θ₃_nonneg : 0 ≤ Real.cos σ.θ₃ := Geometry.Euclidean.EuclidShape.cos_nonneg_aux σ.θ₃_pos σ.θ₃_le
 
 theorem θ₃_mul : σ.θ₃ * σ.p₃ = Real.pi := by
-  have := EuclidShape.p_pos_aux σ.two_le_p₃
+  have := Geometry.Euclidean.EuclidShape.p_pos_aux σ.two_le_p₃
   unfold θ₃
   field_simp
 
@@ -101,8 +101,8 @@ theorem sideCos_sub_one (a b c : ℝ) (hab : Real.sin a * Real.sin b ≠ 0) :
 
 theorem one_lt_sideCos {a b c : ℝ} (ha0 : 0 < a) (ha : a ≤ Real.pi / 2) (hb0 : 0 < b)
     (hb : b ≤ Real.pi / 2) (hc0 : 0 < c) (hs : a + b + c < Real.pi) : 1 < sideCos a b c := by
-  have hsa := EuclidShape.sin_pos_aux ha0 ha
-  have hsb := EuclidShape.sin_pos_aux hb0 hb
+  have hsa := Geometry.Euclidean.EuclidShape.sin_pos_aux ha0 ha
+  have hsb := Geometry.Euclidean.EuclidShape.sin_pos_aux hb0 hb
   have e := sideCos_sub_one a b c (mul_pos hsa hsb).ne'
   have hcos : Real.cos (Real.pi - (a + b)) < Real.cos c :=
     Real.cos_lt_cos_of_nonneg_of_le_pi hc0.le (by linarith) (by linarith)
@@ -114,8 +114,8 @@ theorem one_lt_sideCos {a b c : ℝ} (ha0 : 0 < a) (ha : a ≤ Real.pi / 2) (hb0
 theorem sideCos_lt_one {a b c : ℝ} (ha0 : 0 < a) (ha : a ≤ Real.pi / 2) (hb0 : 0 < b)
     (hb : b ≤ Real.pi / 2) (hc : c ≤ Real.pi / 2) (hs : Real.pi < a + b + c) :
     sideCos a b c < 1 := by
-  have hsa := EuclidShape.sin_pos_aux ha0 ha
-  have hsb := EuclidShape.sin_pos_aux hb0 hb
+  have hsa := Geometry.Euclidean.EuclidShape.sin_pos_aux ha0 ha
+  have hsb := Geometry.Euclidean.EuclidShape.sin_pos_aux hb0 hb
   have e := sideCos_sub_one a b c (mul_pos hsa hsb).ne'
   have hcos : Real.cos c < Real.cos (Real.pi - (a + b)) :=
     Real.cos_lt_cos_of_nonneg_of_le_pi (by linarith) (by linarith [Real.pi_pos]) (by linarith)

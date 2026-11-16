@@ -263,7 +263,7 @@ theorem discAngle_mem_sector_open {θ : ℝ} (hθ : 0 < θ) (hθ' : θ ≤ Real.
     rw [hp, ofReal_im] at h1
     exact lt_irrefl 0 h1
   · rw [e] at hp
-    rw [hp, mul_comm, mul_assoc, EuclidShape.exp_mul_I_mul_exp_neg, mul_one, ofReal_im] at h2
+    rw [hp, mul_comm, mul_assoc, Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg, mul_one, ofReal_im] at h2
     exact lt_irrefl 0 h2
 
 theorem im_pow_of_sector {θ : ℝ} {p : ℕ} (hθ : 0 < θ) (hθ' : θ ≤ Real.pi / 2)
@@ -285,7 +285,7 @@ theorem im_pow_of_sector {θ : ℝ} {p : ℕ} (hθ : 0 < θ) (hθ' : θ ≤ Real
   have hpos := DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_add_re_pos_of_re hw (re_nonneg_of_sector hθ hθ' h1 h2)
   have hψ := discAngle_mem_sector hθ hθ' hw h1 h2
   have e : (w ^ p).im = ‖w‖ ^ p * Real.sin (p * discAngle w) := by
-    rw [EuclidShape.polar_pow hpos, im_ofReal_mul, Complex.exp_ofReal_mul_I_im]
+    rw [Geometry.Euclidean.EuclidShape.polar_pow hpos, im_ofReal_mul, Complex.exp_ofReal_mul_I_im]
   have hle : (p : ℝ) * discAngle w ≤ Real.pi := by
     rw [← hp, mul_comm θ]
     exact mul_le_mul_of_nonneg_left hψ.2 hp0.le
@@ -421,11 +421,11 @@ theorem cornerOne_image (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h
   have hpθ : (σ.p₁ : ℝ) * σ.θ₁ = Real.pi := by rw [mul_comm]; exact _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_mul_sph σ
   have hA0 : 0 ≤ (σ.p₁ : ℝ) * psiOne σ z ∧ (σ.p₁ : ℝ) * psiOne σ z ≤ Real.pi :=
     ⟨mul_nonneg hp.le hψ.1, by rw [← hpθ]; exact mul_le_mul_of_nonneg_left hψ.2 hp.le⟩
-  have hA1 := DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.halfArg_mem_Ico (hpos_one_at_one h hz1)
+  have hA1 := Geometry.Euclidean.EuclidShape.halfArg_mem_Ico (hpos_one_at_one h hz1)
     (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg (hz.2 1) : 0 ≤ (bridgeOne σ z).im)
-  have hA2 := DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.negHalfArg_mem_Ioc (hpos_two_at_one h hd12)
+  have hA2 := Geometry.Euclidean.EuclidShape.negHalfArg_mem_Ioc (hpos_two_at_one h hd12)
     (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg (sector_two h hz).1 : 0 ≤ (bridgeTwo σ z).im)
-  have hin := DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.convex_angle' (coneStep_nonneg β β' (lensCoord σ z)) (coneStep_le_one β β' _)
+  have hin := Geometry.Euclidean.EuclidShape.convex_angle' (coneStep_nonneg β β' (lensCoord σ z)) (coneStep_le_one β β' _)
     ⟨hA1.1, hA1.2.le⟩ ⟨hA2.1.le, hA2.2⟩
   have hΘ : 0 ≤ angleCornerOne σ a b β β' z ∧ angleCornerOne σ a b β β' z ≤ Real.pi :=
     DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hA0 hin
@@ -474,9 +474,9 @@ theorem cornerTwo_image (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h
   have hpθ : (σ.p₂ : ℝ) * σ.θ₂ = Real.pi := by rw [mul_comm]; exact DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_mul_sph σ
   have hA0 : 0 ≤ (σ.p₂ : ℝ) * psiTwo σ z ∧ (σ.p₂ : ℝ) * psiTwo σ z ≤ Real.pi :=
     ⟨mul_nonneg hp.le hψ.1, by rw [← hpθ]; exact mul_le_mul_of_nonneg_left hψ.2 hp.le⟩
-  have hA2 := DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.halfArg_mem_Ico (hpos_two_at_two h hd12)
+  have hA2 := Geometry.Euclidean.EuclidShape.halfArg_mem_Ico (hpos_two_at_two h hd12)
     (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hs.1 : 0 ≤ (bridgeTwo σ z).im)
-  have hA0' := DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.negHalfArg_mem_Ioc (hpos_zero_at_two h hz1)
+  have hA0' := Geometry.Euclidean.EuclidShape.negHalfArg_mem_Ioc (hpos_zero_at_two h hz1)
     (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg (hz.2 0) : 0 ≤ (bridgeZero σ z).im)
   have hin := DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_mem_angle (coneStep_nonneg β β' (lensCoord σ z)) (coneStep_le_one β β' _)
     ⟨hA2.1, hA2.2.le⟩ ⟨hA0'.1.le, hA0'.2⟩
@@ -524,9 +524,9 @@ theorem cornerThree_image (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h
     exact mul_le_mul_of_nonneg_left hψ.2 hp.le
   have hA0 : 0 ≤ Real.pi - σ.p₃ * discAngle z ∧ Real.pi - σ.p₃ * discAngle z ≤ Real.pi :=
     ⟨sub_nonneg.2 hle, sub_le_self _ (mul_nonneg hp.le hψ.1)⟩
-  have hZ := DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.negHalfArg_mem_Ioc (hpos_zero_at_three h hz1)
+  have hZ := Geometry.Euclidean.EuclidShape.negHalfArg_mem_Ioc (hpos_zero_at_three h hz1)
     (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg (hz.2 0) : 0 ≤ (bridgeZero σ z).im)
-  have hO := DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.halfArg_mem_Ico (hpos_one_at_three h hz1)
+  have hO := Geometry.Euclidean.EuclidShape.halfArg_mem_Ico (hpos_one_at_three h hz1)
     (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg (hz.2 1) : 0 ≤ (bridgeOne σ z).im)
   have hin := DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_mem_angle (coneStep_nonneg (-w) w (blendThree σ w δ z)) (coneStep_le_one _ _ _)
     ⟨hZ.1.le, hZ.2⟩ ⟨hO.1, hO.2.le⟩

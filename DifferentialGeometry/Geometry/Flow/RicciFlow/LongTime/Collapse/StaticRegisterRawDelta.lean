@@ -37,7 +37,7 @@ end Out
 theorem exists_closed_realization_rawBuffer (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m))
+    (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2)))
     {D : ClosedEarlyData} (U : ClosedStaticThresholds D) :
     ∃ T : ClosedStaticThresholds D, ClosedStaticStrategyRefines T U.withRawβ₂ ∧
@@ -47,7 +47,7 @@ theorem exists_closed_realization_rawBuffer (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
           3 * R.later.excl.β₂ < R.later.circle.δ) ∧
         ∃ εr δ'cone Λz : ℝ, 0 < δ'cone ∧ 0 < εr ∧ εr < R.later.err.co.ε₀ ∧ 0 < Λz ∧
           ∃ δcone : ℝ, 0 < δcone ∧ δcone < δ'cone ∧ ∀ m, R.later.tail ≤ m →
-            ∃ M : ClosedModel (Wseq m) (gseq m),
+            ∃ M : Boundary.ClosedModel (Wseq m) (gseq m),
               ∃ F : ClosedFamilyInstanceDensity K R M δcone εr Λz,
                 circleChartsRawBuffer F.family.toLocalChartAtlas R.later.circle.δ := by
   obtain ⟨T, hTU, -, -, hfam⟩ :=

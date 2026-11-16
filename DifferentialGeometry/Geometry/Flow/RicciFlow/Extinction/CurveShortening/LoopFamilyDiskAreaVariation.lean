@@ -87,11 +87,11 @@ theorem rfs_csf_embedded_area_of_loopFamilyDiskAreaVariation
               exact htraj h hpos hb θ⟩
         have hmem : DifferentialGeometry.Geometry.Measure.diskArea (B.family.metric (t + h))
             (fun z : DifferentialGeometry.Geometry.Measure.Disk => φ h (u.1.map z))
-            ∈ Width.competitorAreas (B.family.metric (t + h)) (γ (t + h)) :=
+            ∈ Geometry.Measure.Area.FreeLoop.competitorAreas (B.family.metric (t + h)) (γ (t + h)) :=
           ⟨hv, by
             simp only [hv, f]
             congr 1⟩
-        exact csInf_le (Width.competitorAreas_bddBelow _ _) hmem
+        exact csInf_le (Geometry.Measure.Area.FreeLoop.competitorAreas_bddBelow _ _) hmem
       simpa only [F, A, ite_eq_left hb, add_sub_cancel_left] using hle
     · simp only [F, A, ite_eq_right hb]
       exact le_rfl

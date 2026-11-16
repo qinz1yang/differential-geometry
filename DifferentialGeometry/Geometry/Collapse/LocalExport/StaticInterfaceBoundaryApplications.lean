@@ -18,14 +18,14 @@ universe u
 theorem exists_threshold_fixed_family_rawGraph (K : ℕ) (ι : Type*) [Finite ι]
     (W : ι → CompactCarrier.{u}) [∀ i, ConnectedSpace (W i).Carrier]
     (g : (i : ι) → SmoothRiemannianMetric (W i).model (W i).Carrier)
-    (static : ∀ A : ℝ → ℝ, (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
-      ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
+    (static : ∀ A : ℝ → ℝ, (∀ w, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume → 0 < A w) →
+      ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Riemannian.euclideanThreeUnitBallVolume ∧
         ∀ (V : CompactCarrier.{u}) [ConnectedSpace V.Carrier]
           (h : SmoothRiemannianMetric V.model V.Carrier),
           staticCollapseHypotheses V h K A w₀ → Nonempty (RawGraphPresentation V)) :
-    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
+    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Riemannian.euclideanThreeUnitBallVolume ∧
       (∀ i : ι, (W i).model.boundary (W i).Carrier = ∅ →
-        (∀ p, volumeCollapsedAtCurvatureScale (g i) w₀ p) →
+        (∀ p, Riemannian.volumeCollapsedAtCurvatureScale (g i) w₀ p) →
         Nonempty (RawGraphPresentation (W i))) ∧
       (∀ (i : ι) (B : NearlyCuspidalBoundary (W i) (g i) K w₀),
         boundaryVolumeCollapsed (W i) (g i) w₀ →

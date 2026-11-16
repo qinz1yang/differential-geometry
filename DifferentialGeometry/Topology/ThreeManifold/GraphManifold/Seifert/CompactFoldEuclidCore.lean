@@ -72,44 +72,44 @@ theorem norm_compactOuterGerm {p : ℕ} {z : ℂ} (hz : z ≠ 0) (hm : ‖z‖ ^
   rw [compactOuterGerm, norm_neg, norm_mul, norm_pow, hn, one_pow, mul_one, Complex.norm_real,
     Real.norm_eq_abs, abs_of_nonneg (by linarith)]
 
-namespace EuclidShape
+namespace Geometry.Euclidean.EuclidShape
 
-variable (σ : EuclidShape)
+variable (σ : Geometry.Euclidean.EuclidShape)
 
-theorem wallSide_incenter (i : Fin 3) : σ.wallSide i σ.incenter = σ.inradius := by
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.wallSide_incenter (i : Fin 3) : σ.wallSide i σ.incenter = σ.inradius := by
   fin_cases i
   · exact σ.wallSide_zero_incenter
   · exact σ.wallSide_one_incenter
   · exact σ.wallSide_two_incenter
 
-theorem wallSide_pos_of_near {z : ℂ} (h : ‖z - σ.incenter‖ < σ.inradius) (i : Fin 3) :
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.wallSide_pos_of_near {z : ℂ} (h : ‖z - σ.incenter‖ < σ.inradius) (i : Fin 3) :
     0 < σ.wallSide i z := by
   have h1 := σ.abs_wallSide_sub_le i z σ.incenter
   rw [σ.wallSide_incenter] at h1
   linarith [(abs_le.1 h1).1]
 
-theorem mem_of_near {z : ℂ} (h : ‖z - σ.incenter‖ < σ.inradius) :
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.mem_of_near {z : ℂ} (h : ‖z - σ.incenter‖ < σ.inradius) :
     z ∈ σ.triangle ∧ (∀ i, 0 < σ.wallSide i z) ∧ z ≠ 0 ∧ z ≠ σ.vertexOne ∧
       z ≠ σ.vertexTwo :=
   ⟨fun i => (σ.wallSide_pos_of_near h i).le, σ.wallSide_pos_of_near h,
     σ.ne_of_interior (σ.wallSide_pos_of_near h)⟩
 
-theorem wallSide_lineMap (i : Fin 3) (a b : ℂ) (s : ℝ) :
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.wallSide_lineMap (i : Fin 3) (a b : ℂ) (s : ℝ) :
     σ.wallSide i (a + (s : ℂ) * (b - a)) = (1 - s) * σ.wallSide i a + s * σ.wallSide i b := by
   fin_cases i
   · change (a + (s : ℂ) * (b - a)).im = (1 - s) * a.im + s * b.im
     simp only [add_im, mul_im, ofReal_re, ofReal_im, sub_re, sub_im, zero_mul, add_zero]
     ring
   · change σ.wallSide 1 _ = (1 - s) * σ.wallSide 1 a + s * σ.wallSide 1 b
-    simp only [wallSide_one_apply, add_re, add_im, mul_re, mul_im, ofReal_re, ofReal_im, sub_re,
+    simp only [Geometry.Euclidean.EuclidShape.wallSide_one_apply, add_re, add_im, mul_re, mul_im, ofReal_re, ofReal_im, sub_re,
       sub_im, zero_mul, sub_zero, add_zero]
     ring
   · change σ.wallSide 2 _ = (1 - s) * σ.wallSide 2 a + s * σ.wallSide 2 b
-    simp only [wallSide_two_apply, add_re, add_im, mul_re, mul_im, ofReal_re, ofReal_im, sub_re,
+    simp only [Geometry.Euclidean.EuclidShape.wallSide_two_apply, add_re, add_im, mul_re, mul_im, ofReal_re, ofReal_im, sub_re,
       sub_im, zero_mul, sub_zero, add_zero]
     ring
 
-theorem lineMap_mem {a b : ℂ} (ha : a ∈ σ.triangle) (hb : b ∈ σ.triangle) {s : ℝ} (hs0 : 0 ≤ s)
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.lineMap_mem {a b : ℂ} (ha : a ∈ σ.triangle) (hb : b ∈ σ.triangle) {s : ℝ} (hs0 : 0 ≤ s)
     (hs1 : s ≤ 1) : a + (s : ℂ) * (b - a) ∈ σ.triangle := fun i => by
   rw [σ.wallSide_lineMap]
   have := ha i
@@ -117,27 +117,27 @@ theorem lineMap_mem {a b : ℂ} (ha : a ∈ σ.triangle) (hb : b ∈ σ.triangle
   have : 0 ≤ 1 - s := by linarith
   positivity
 
-theorem incenter_mem : σ.incenter ∈ σ.triangle := fun i => by
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.incenter_mem : σ.incenter ∈ σ.triangle := fun i => by
   rw [σ.wallSide_incenter]
   exact σ.inradius_pos.le
 
-theorem inradius_le_norm_incenter : σ.inradius ≤ ‖σ.incenter‖ := by
-  rw [← σ.wallSide_zero_incenter, wallSide_zero_apply]
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.inradius_le_norm_incenter : σ.inradius ≤ ‖σ.incenter‖ := by
+  rw [← σ.wallSide_zero_incenter, Geometry.Euclidean.EuclidShape.wallSide_zero_apply]
   exact le_trans (le_abs_self _) (Complex.abs_im_le_norm _)
 
-theorem core_consts : 0 < σ.coreMargin ∧ σ.coreMargin < σ.coreRadius ∧
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.core_consts : 0 < σ.coreMargin ∧ σ.coreMargin < σ.coreRadius ∧
     σ.coreRadius + σ.coreMargin < σ.inradius := by
   have := σ.inradius_pos
-  unfold coreRadius coreMargin
+  unfold Geometry.Euclidean.EuclidShape.coreRadius Geometry.Euclidean.EuclidShape.coreMargin
   refine ⟨?_, ?_, ?_⟩ <;> linarith
 
-def coreOut : Set ℂ := {z | z ∈ σ.triangle ∧ z ≠ 0 ∧ σ.coreRadius < ‖z - σ.incenter‖}
+def _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.coreOut : Set ℂ := {z | z ∈ σ.triangle ∧ z ≠ 0 ∧ σ.coreRadius < ‖z - σ.incenter‖}
 
-theorem norm_lineMap_sub (c z : ℂ) {s : ℝ} (hs : 0 ≤ s) :
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.norm_lineMap_sub (c z : ℂ) {s : ℝ} (hs : 0 ≤ s) :
     ‖c + (s : ℂ) * (z - c) - c‖ = s * ‖z - c‖ := by
   rw [add_sub_cancel_left, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hs]
 
-theorem isPreconnected_coreOut : IsPreconnected σ.coreOut := by
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.isPreconnected_coreOut : IsPreconnected σ.coreOut := by
   obtain ⟨hδ, hδr, hrρ⟩ := σ.core_consts
   set c := σ.incenter with hc
   set ρ₂ := σ.coreRadius + σ.coreMargin / 2 with hρ₂
@@ -176,7 +176,7 @@ theorem isPreconnected_coreOut : IsPreconnected σ.coreOut := by
   have hsegsub : g '' uIcc 1 (ρ₂ / d) ⊆ σ.coreOut := by
     rintro _ ⟨s, hs, rfl⟩
     obtain ⟨hs0, hlo, hhi⟩ := hsr s hs
-    have hn := norm_lineMap_sub c z hs0
+    have hn := Geometry.Euclidean.EuclidShape.norm_lineMap_sub c z hs0
     rcases le_or_gt s 1 with hs1 | hs1
     · refine ⟨σ.lineMap_mem σ.incenter_mem hzT hs0 hs1, ?_, by rw [hn]; exact hlo⟩
       rcases hs1.lt_or_eq with hs1 | hs1
@@ -198,11 +198,11 @@ theorem isPreconnected_coreOut : IsPreconnected σ.coreOut := by
   have hcC : g (ρ₂ / d) ∈ sphere c ρ₂ := by
     rw [mem_sphere_iff_norm, hg]
     dsimp only
-    rw [norm_lineMap_sub c z (div_nonneg hρ₂0.le hd0.le), ← hd, hk]
+    rw [Geometry.Euclidean.EuclidShape.norm_lineMap_sub c z (div_nonneg hρ₂0.le hd0.le), ← hd, hk]
   exact ⟨_ ∪ sphere c ρ₂, union_subset hsegsub hCsub, Or.inr hx₀, Or.inl hzseg,
     hsegc.union _ hcseg hcC hCc⟩
 
-theorem exists_foldCore : ∃ F : ℂ → ℂ, ∃ U : Set ℂ, IsOpen U ∧ (0 : ℂ) ∉ U ∧
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_foldCore : ∃ F : ℂ → ℂ, ∃ U : Set ℂ, IsOpen U ∧ (0 : ℂ) ∉ U ∧
     σ.triangle \ {0} ⊆ U ∧
     (∀ z, z ≠ 0 → z ∈ σ.goodSet → σ.coreRadius < ‖z - σ.incenter‖ → z ∈ U) ∧
     ContDiffOn ℝ ∞ F U ∧
@@ -285,7 +285,7 @@ theorem exists_foldCore : ∃ F : ℂ → ℂ, ∃ U : Set ℂ, IsOpen U ∧ (0 
   have hpow : s ^ σ.p₃ ≤ s := pow_le_of_le_one hs0.le hs1 (by have := σ.two_le_p₃; omega)
   have hEzt : E zt = compactOuterGerm σ.p₃ zt :=
     σ.preFold_eq_outer ⟨by rw [hztn]; exact hs0,
-      by rw [hztn]; unfold outerGermRadius; linarith only [hsρ, hρ]⟩
+      by rw [hztn]; unfold Geometry.Euclidean.EuclidShape.outerGermRadius; linarith only [hsρ, hρ]⟩
   have hnE : M < ‖E zt‖ := by
     rw [hEzt, norm_compactOuterGerm hzt0 (by rw [hztn]; linarith only [hpow, hs1]), hztn]
     linarith only [hpow, hsM, hs0]

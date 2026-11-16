@@ -323,8 +323,8 @@ theorem pullbackMetric_screwLift (v : ℂ) (hv : 0 < v.im) (β t : ℝ) :
   pullbackMetric_pairingDiffeo _ _ _
 
 theorem coneDisc_screwLift (v : ℂ) (hv : 0 < v.im) (β t : ℝ) (p : ModelCoordinates) :
-    coneDisc v (logPoint (screwLift v hv β t p)) =
-      exp (2 * (β : ℂ) * I) * coneDisc v (logPoint p) := by
+    Hyperbolic.coneDisc v (logPoint (screwLift v hv β t p)) =
+      exp (2 * (β : ℂ) * I) * Hyperbolic.coneDisc v (logPoint p) := by
   rw [screwLift_apply, coe_logPoint_mobiusLogMap, coe_glOfDet_smul]
   set z : ℂ := (logPoint p : ℂ) with hzdef
   have hz : 0 < z.im := logPoint_im_pos p
@@ -348,7 +348,7 @@ theorem coneDisc_screwLift (v : ℂ) (hv : 0 < v.im) (β t : ℝ) (p : ModelCoor
   have hu : exp (2 * (β : ℂ) * I) = ((co : ℂ) + si * I) ^ 2 := by
     rw [show 2 * (β : ℂ) * I = (β : ℂ) * I + (β : ℂ) * I by ring, Complex.exp_add, he]
     ring
-  have hzv : z - conj v ≠ 0 := sub_conj_ne_zero hv hz
+  have hzv : z - conj v ≠ 0 := Hyperbolic.sub_conj_ne_zero hv hz
   have h1 : Nm - v * Dn = ((co : ℂ) + si * I) * (z - v) := by
     rw [hNm, hDn, e00, e01, e10, e11, hv']
     push_cast
@@ -366,7 +366,7 @@ theorem coneDisc_screwLift (v : ℂ) (hv : 0 < v.im) (β t : ℝ) (p : ModelCoor
     have h2 : si = 0 := by simpa using congrArg Complex.im h
     rw [h1, h2] at hcs
     norm_num at hcs
-  unfold coneDisc
+  unfold Hyperbolic.coneDisc
   rw [show Nm / Dn - v = (Nm - v * Dn) / Dn by field_simp,
     show Nm / Dn - conj v = (Nm - conj v * Dn) / Dn by field_simp, h1, h2, hu]
   have hprod : ((co : ℂ) + si * I) * ((co : ℂ) - si * I) = 1 := by

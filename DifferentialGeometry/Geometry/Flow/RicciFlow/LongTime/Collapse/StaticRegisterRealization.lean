@@ -32,7 +32,7 @@ private theorem dite_pos_of_pos_VAL3 {p : Prop} [Decidable p] {f : p → ℝ}
 theorem exists_closed_realization_with_zero_curvature (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m))
+    (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2)))
     {D : ClosedEarlyData} (U : ClosedCollapseThresholds D) :
     ∃ T : ClosedCollapseThresholds D, ClosedStrategyRefines T U ∧ (∀ m, T.H m = (m : ℝ) + 2) ∧
@@ -560,12 +560,12 @@ theorem exists_closed_realization_with_zero_curvature (K : ℕ) (hK : 10 ≤ K) 
 theorem exists_realized_closedRegister_zero_curvature (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m))
+    (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2)))
     {D : ClosedEarlyData} (U : ClosedCollapseThresholds D) :
     ∃ T : ClosedCollapseThresholds D, ClosedStrategyRefines T U ∧ ∃ R : ClosedCollapseRegister D T,
       ∃ δ εr Λz : ℝ, 20 * Λz ≤ R.later.split.T₀ ∧ εr < R.later.err.co.ε₀ ∧
-        ∀ m, R.later.tail ≤ m → ∃ M : ClosedModel (Wseq m) (gseq m),
+        ∀ m, R.later.tail ≤ m → ∃ M : Boundary.ClosedModel (Wseq m) (gseq m),
           Nonempty (PartialClosedZeroCurvatureFamily K R M δ εr Λz) := by
   obtain ⟨T, hTU, -, -, εrF, δ'F, ΛzF, h⟩ :=
     exists_closed_realization_with_zero_curvature K hK A hA Wseq gseq hf hg U

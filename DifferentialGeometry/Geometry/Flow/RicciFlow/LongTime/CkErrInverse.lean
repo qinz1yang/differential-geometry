@@ -65,9 +65,9 @@ theorem ckErr_inverse (H : FiniteVolumeHyperbolicModel.{u}) (U : Opens H.Carrier
     {ε : ℝ} (hε : 0 < ε) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ e : H.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ H.Carrier,
       (∀ j : ℕ, j ≤ m → ∀ y ∈ e '' (U : Set H.Carrier),
-        metricPullbackError H H.metric 1 (e.symm : H.Carrier → H.Carrier) j y < δ) →
+        Geometry.Hyperbolic.ckErr H H.metric 1 (e.symm : H.Carrier → H.Carrier) j y < δ) →
       ∀ j : ℕ, j ≤ m → ∀ x ∈ (U : Set H.Carrier),
-        metricPullbackError H H.metric 1 (e : H.Carrier → H.Carrier) j x < ε := by
+        Geometry.Hyperbolic.ckErr H H.metric 1 (e : H.Carrier → H.Carrier) j x < ε := by
   obtain ⟨δ, hδ, h3⟩ := three_metric_closeness (M := U) m ε hε
   refine ⟨δ, hδ, fun e hF j hj x hx => ?_⟩
   have he : ContMDiffOn (𝓡 3) (𝓡 3) ∞ (e : H.Carrier → H.Carrier) U :=

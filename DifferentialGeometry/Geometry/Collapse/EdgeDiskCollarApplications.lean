@@ -41,8 +41,8 @@ theorem EdgeDiskCollarModel.fibre_homeomorph_closedCell
         edgeRowHeight Δ F ρ y ≤ 4 * Δ} ∧
       ConnectedSpace {y : M // y ∈ ball P.center (100 * Δ) ∧ P.coord y = 0 ∧
         edgeRowHeight Δ F ρ y ≤ 4 * Δ} := by
-  let _ := chartedSpaceTransHomeomorph (M := P.slabOpen) euclideanThreeProdHomeomorph
-  have _ : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := edgeSource_isManifold
+  let _ := chartedSpaceTransHomeomorph (M := P.slabOpen) Manifold.euclideanThreeProdHomeomorph
+  have _ : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := Manifold.edgeSource_isManifold
   let _ := regularSublevelChartedSpace finrank_real_prod_euclideanTwo P.contMDiff_coord_slab
     P.contMDiff_height_slab P.regular_fibre P.regular_boundary
   let T := subtypeFibreHomeomorph P.slabOpen (B := ball P.center (100 * Δ)) (f := P.coord)

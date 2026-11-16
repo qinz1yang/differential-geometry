@@ -42,7 +42,7 @@ theorem defect_of_ckErr (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     (U : Opens H.Carrier) (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
     (hinj : ∀ y ∈ U, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y))
     {δ η : ℝ} (hδ : δ ≤ 1 / 2) (hδη : 2882 * δ ≤ η) {x : H.Carrier} (hx : x ∈ U)
-    (hck : ∀ j : ℕ, j ≤ 2 → metricPullbackError H g' t⁻¹ f j x < δ) (V : TangentSpace (𝓡 3) (f x)) :
+    (hck : ∀ j : ℕ, j ≤ 2 → Geometry.Hyperbolic.ckErr H g' t⁻¹ f j x < δ) (V : TangentSpace (𝓡 3) (f x)) :
     |2 * t * ricciTensor g' (f x) V V + g'.inner (f x) V V| ≤ η * g'.inner (f x) V V := by
   classical
   have htinv : 0 < t⁻¹ := inv_pos.2 ht
@@ -52,7 +52,7 @@ theorem defect_of_ckErr (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
   let h : SmoothRiemannianMetric (𝓡 3) U := H.metric.restrictOpen U
   have hsmall : ∀ k : ℕ, k ≤ 2 → metricDerivNorm k u h h xU ≤ δ := by
     intro k hk
-    have e : metricPullbackError H g' t⁻¹ f k x = metricDerivNorm k u h h xU :=
+    have e : Geometry.Hyperbolic.ckErr H g' t⁻¹ f k x = metricDerivNorm k u h h xU :=
       metricPullbackError_eq_metricDerivNorm H g' t⁻¹ htinv f U hF hinj k xU
     exact (le_of_eq e.symm).trans (hck k hk).le
   have hε0 : 0 ≤ δ := le_trans (Real.sqrt_nonneg _) (hsmall 0 (by norm_num))
@@ -140,9 +140,9 @@ theorem h0_defect (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u}
     (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ J U)
     (hemb : IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => J x))
     (B : Set H.Carrier) (hBU : B ⊆ U) {δ η : ℝ} (hδ : δ ≤ 1 / 2) (hδη : 2882 * δ ≤ η)
-    (hck : ∀ j : ℕ, j ≤ 2 → ∀ p ∈ B, metricPullbackError H (K.stageMetric j0 t) t⁻¹ J j p < δ) :
+    (hck : ∀ j : ℕ, j ≤ 2 → ∀ p ∈ B, Geometry.Hyperbolic.ckErr H (K.stageMetric j0 t) t⁻¹ J j p < δ) :
     DefectAllAt K j0 J B η t := by
-  have hinj := injective_mfderiv_of_isSmoothEmbedding J U hF hemb
+  have hinj := Geometry.Metric.Pullback.injective_mfderiv_of_isSmoothEmbedding J U hF hemb
   refine defectAll_of_stage K j0 J B hact ?_
   intro hle x hx z hz V
   have hself : TrackedAt K (le_refl j0) J x (J x) :=

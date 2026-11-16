@@ -31,10 +31,10 @@ theorem fFunctionalFirstVariationFormula_of_pointwise_identity [MeasurableSpace 
     (hpoint :
       ∀ x : M,
         preIntegrand x =
-          fFunctionalFirstVariationIntegrand scalarCurvature lapPotential
+          Geometry.Operator.fFunctionalFirstVariationIntegrand scalarCurvature lapPotential
             gradPotentialNormSq potentialVariation metricVariationTrace
             metricVariationRicciHess x) :
-    FFunctionalFirstVariationFormula weightedMeasure firstVariation scalarCurvature
+    Geometry.Operator.FFunctionalFirstVariationFormula weightedMeasure firstVariation scalarCurvature
       lapPotential gradPotentialNormSq potentialVariation metricVariationTrace
       metricVariationRicciHess := by
   exact hfirst.trans
@@ -52,13 +52,13 @@ theorem fFunctionalFirstVariation_eq_integral_of_formula
       FFunctionalHasFirstVariationAt muPath scalarCurvaturePath
         gradPotentialNormSqPath potentialPath s0 firstVariation)
     (hformula :
-      FFunctionalFirstVariationFormula weightedMeasure firstVariation scalarCurvature
+      Geometry.Operator.FFunctionalFirstVariationFormula weightedMeasure firstVariation scalarCurvature
         lapPotential gradPotentialNormSq potentialVariation
         metricVariationTrace metricVariationRicciHess) :
     fFunctionalFirstVariation muPath scalarCurvaturePath
         gradPotentialNormSqPath potentialPath s0 =
       ∫ x,
-        fFunctionalFirstVariationIntegrand scalarCurvature lapPotential
+        Geometry.Operator.fFunctionalFirstVariationIntegrand scalarCurvature lapPotential
           gradPotentialNormSq potentialVariation metricVariationTrace
           metricVariationRicciHess x
         ∂weightedMeasure := by

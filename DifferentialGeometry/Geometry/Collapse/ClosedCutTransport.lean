@@ -26,7 +26,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 def PieceEmbedding.ofModel {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
-    (M : ClosedModel W g) (Q : Type u) [TopologicalSpace Q] [ChartedSpace (EuclideanHalfSpace 3) Q]
+    (M : Boundary.ClosedModel W g) (Q : Type u) [TopologicalSpace Q] [ChartedSpace (EuclideanHalfSpace 3) Q]
     [IsManifold (𝓡∂ 3) ∞ Q] [CompactSpace Q] [T2Space Q] [SecondCountableTopology Q]
     [ConnectedSpace Q] (j : Q → M.X) (hj : ContMDiff (𝓡∂ 3) 𝓘(ℝ, E3) ∞ j)
     (hjb : ∀ q, Bijective (mfderiv (𝓡∂ 3) 𝓘(ℝ, E3) j q)) (hji : Injective j) :
@@ -34,7 +34,7 @@ def PieceEmbedding.ofModel {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric 
   GraphManifold.PieceEmbedding.ofComp Q j hj hjb hji M.ψ
 
 theorem PieceEmbedding.ofModel_range {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} (M : ClosedModel W g) (Q : Type u)
+    {g : SmoothRiemannianMetric W.model W.Carrier} (M : Boundary.ClosedModel W g) (Q : Type u)
     [TopologicalSpace Q] [ChartedSpace (EuclideanHalfSpace 3) Q] [IsManifold (𝓡∂ 3) ∞ Q]
     [CompactSpace Q] [T2Space Q] [SecondCountableTopology Q] [ConnectedSpace Q] (j : Q → M.X)
     (hj : ContMDiff (𝓡∂ 3) 𝓘(ℝ, E3) ∞ j) (hjb : ∀ q, Bijective (mfderiv (𝓡∂ 3) 𝓘(ℝ, E3) j q))
@@ -46,7 +46,7 @@ theorem PieceEmbedding.ofModel_range {W : CompactCarrier.{u}}
 
 theorem ClosedCutChoice.transport {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     {S : ClosedChainOrientedRowsSource K R M δ εr Λz} {B : ClosedStageBases S}
     (D : ClosedCutChoice S B) :
     M.ψ '' D.M₃ = M.ψ '' D.M₂ \ Topology.relInterior (M.ψ '' D.M₂) (M.ψ '' D.edgeSet) ∧

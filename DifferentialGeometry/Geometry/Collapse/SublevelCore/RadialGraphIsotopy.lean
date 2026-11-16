@@ -108,7 +108,7 @@ theorem exists_band_graph_isotopy {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, �
     have : 0 < b - m₂ := by linarith [hm₂ab.2]
     rw [hεdef]; linarith
   obtain ⟨a', b', ha', hab', hb', φ, hφ, hφ0, hφadd, hφfix, hφmono, hφtr⟩ :=
-    exists_real_flow_translating (a := a) (b := b) (m₁ := m₁ - ε) (m₂ := m₂ + ε)
+    Topology.exists_real_flow_translating (a := a) (b := b) (m₁ := m₁ - ε) (m₂ := m₂ + ε)
       (by linarith) (by linarith) (by linarith)
   have hsub := Icc_subset_of_translating (by linarith) hφfix hφtr
   have ha'm : a' ≤ m₁ - ε := (hsub ⟨le_rfl, by linarith⟩).1
@@ -369,12 +369,12 @@ theorem exists_band_graph_isotopy_of_contMDiffOn {η : M → ℝ} (hη : Continu
         ∀ t x, x ∉ T → G t x = x ∧ (G t).symm x = x) ∧
       G 1 '' ({x | η x ≤ a} ∪ {y | ∃ x, η x = c ∧ ∃ u ∈ Icc a (h x), y = Φ (u - c) x}) =
         {x | η x ≤ ρ} := by
-  obtain ⟨f, hf, ⟨O, -, hKO, -, hEq⟩, hlo, hhi⟩ := exists_contMDiff_eqOn_band hη hW hηW hab hK hKW
-  have hband : ∀ x, f x ∈ Icc a b ↔ η x ∈ Icc a b := fun x => band_mem_Icc_iff hEq hKO hlo hhi
+  obtain ⟨f, hf, ⟨O, -, hKO, -, hEq⟩, hlo, hhi⟩ := Topology.Manifold.exists_contMDiff_eqOn_band hη hW hηW hab hK hKW
+  have hband : ∀ x, f x ∈ Icc a b ↔ η x ∈ Icc a b := fun x => Topology.Manifold.band_mem_Icc_iff hEq hKO hlo hhi
   have hfK : f ⁻¹' Icc a b = η ⁻¹' Icc a b := Set.ext hband
   have hfval : ∀ x, η x ∈ Icc a b → f x = η x := fun x hx => hEq (hKO hx)
-  have hlev : ∀ x, f x = c ↔ η x = c := fun x => band_eq_iff hEq hKO hlo hhi hc
-  have hle : ∀ t ∈ Icc a b, ∀ x, f x ≤ t ↔ η x ≤ t := fun t ht x => band_le_iff hEq hKO hlo hhi ht
+  have hlev : ∀ x, f x = c ↔ η x = c := fun x => Topology.Manifold.band_eq_iff hEq hKO hlo hhi hc
+  have hle : ∀ t ∈ Icc a b, ∀ x, f x ≤ t ↔ η x ≤ t := fun t ht x => Topology.Manifold.band_le_iff hEq hKO hlo hhi ht
   have hvalf : ∀ x, f x ∈ Icc a b → ∀ s ∈ Icc a b, f (Φ (s - f x) x) = s := by
     intro x hx s hs
     have hxη := (hband x).mp hx

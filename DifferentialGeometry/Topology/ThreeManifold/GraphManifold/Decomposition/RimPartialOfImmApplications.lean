@@ -43,7 +43,7 @@ theorem exists_rimChartUnscaled (hdim : Module.finrank ℝ E = 3) {P B : Y → �
   have hd : Module.finrank ℝ (EuclideanSpace ℝ (Fin 1) × (ℝ × ℝ)) = Module.finrank ℝ E := by
     rw [hdim]
     simp
-  obtain ⟨φ, hs, ht, hφ⟩ := exists_partialDiffeomorph_of_injOn_immersion
+  obtain ⟨φ, hs, ht, hφ⟩ := Manifold.exists_partialDiffeomorph_of_injOn_immersion
     (rimParam Fl C κ) hΩ hsm hinj (fun p hp => himm p hp.1 hp.2) hd
   refine ⟨φ, hs, ht, hφ, fun p hp => ?_⟩
   rw [hs] at hp

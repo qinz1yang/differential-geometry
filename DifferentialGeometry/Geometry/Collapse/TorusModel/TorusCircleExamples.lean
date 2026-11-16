@@ -57,8 +57,8 @@ theorem torus_circle_periods_second_axis_eq_eighty_million : torPeriodsC1.L 1 = 
 
 theorem torus_circle_periods_third_axis_eq_ten_millionth : torPeriodsC1.L 2 = 1 / 10 ^ 7 := by simp [torPeriodsC1]
 
-theorem torC1_planePeriod : planePeriod torPeriodsC1 = 80000000 := by
-  simp [planePeriod, torPeriodsC1]
+theorem torC1_planePeriod : FlatTorus.planePeriod torPeriodsC1 = 80000000 := by
+  simp [FlatTorus.planePeriod, torPeriodsC1]
 
 theorem torC1_chart :
     letI := (DifferentialGeometry.FlatTorus.torusMetricSpace torPeriodsC1).rescale (1 : ℝ)⁻¹ (inv_pos.mpr one_pos)

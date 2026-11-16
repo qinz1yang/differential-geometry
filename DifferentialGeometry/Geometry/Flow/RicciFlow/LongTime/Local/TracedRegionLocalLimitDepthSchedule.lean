@@ -304,7 +304,7 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule
     intro k
     set c := ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k with hcdef
     have hc0 : 0 < c := hc k
-    filter_upwards [hsurv k, Perelman.exists_forall_rescalePinchingFunction_le_of_tendsto hPhi
+    filter_upwards [hsurv k, Analysis.exists_forall_rescalePinchingFunction_le_of_tendsto hPhi
       hRlim ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * |K k|) (1 / (2 * c))
       (one_div_pos.mpr (by linarith only [hc0])), hpinchW k] with n hn hδ hpw s hs x u
     have hsk : -τ k < s := lt_of_lt_of_le (neg_lt_neg (hcτ k)) hs.1

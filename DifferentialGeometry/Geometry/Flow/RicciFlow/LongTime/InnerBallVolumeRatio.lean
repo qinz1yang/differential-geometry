@@ -29,7 +29,7 @@ theorem exists_inner_ball_volume_ratio {S δ q : ℝ}
         -(2 * q ^ 2) * g.inner z w w ≤ ricciTensor g z w w) →
       ∀ x ∈ riemannianClosedBallOf g p S,
         ENNReal.ofReal c * ballVolume g p δ ≤ ballVolume g x δ := by
-  obtain ⟨N, -, hchain⟩ := exists_uniform_compact_ball_chain.{u} hS hδ
+  obtain ⟨N, -, hchain⟩ := Geometry.Metric.exists_uniform_compact_ball_chain.{u} hS hδ
   let c₀ := Real.exp (-2 * q * 2 * δ) / (4 : ℝ) ^ 3
   have hc₀ : 0 < c₀ := by dsimp [c₀]; positivity
   refine ⟨c₀ ^ N, pow_pos hc₀ N, ?_⟩

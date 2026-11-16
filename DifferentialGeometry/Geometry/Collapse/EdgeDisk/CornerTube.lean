@@ -60,7 +60,7 @@ theorem exists_rankTwo_descended_chart74 (hEB : Module.finrank ℝ EB = 2) {f : 
     refine ⟨w, ?_⟩
     rw [hcomp] at hw
     exact hw
-  have hbij := bijective_of_comp_surjective_of_finrank_eq_two hEB _ _ hsurj
+  have hbij := Analysis.LinearAlgebra.bijective_of_comp_surjective_of_finrank_eq_two hEB _ _ hsurj
   have hinv : (mfderiv IB 𝓘(ℝ, ℝ × ℝ) Q (f x₀)).IsInvertible := by
     let L : EB →L[ℝ] ℝ × ℝ := mfderiv IB 𝓘(ℝ, ℝ × ℝ) Q (f x₀)
     have hL : Bijective L := hbij

@@ -80,7 +80,7 @@ namespace ClosedChainERowsSource
 
 variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-  {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+  {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
 
 theorem rim_rank
     (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
@@ -94,7 +94,7 @@ theorem rim_rank
       S.F.family.zero ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩ (S.chain.toChain.E p)) /
         S.F.ρ j| < 4 * R.later.excl.Δ)
     (hT4 : S.toRowsSource.height p = 4 * R.later.excl.Δ) :
-    Function.Surjective (mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates
+    Function.Surjective (mvfderiv 𝓘(ℝ, E3) (Comparison.Toponogov.edgeReferenceCoordinates
       ![fun z => EuclideanSpace.proj (0 : Fin 2) (gafEdgeVector S.F.family.toLocalChartFamily
           S.F.family.zero ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩ (S.chain.toChain.E z)) /
             S.F.ρ j, S.toRowsSource.height]) p) := by

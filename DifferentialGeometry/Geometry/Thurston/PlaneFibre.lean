@@ -177,7 +177,7 @@ theorem exists_torusFibre_of_primitiveDeckCoordinate
     ⟨Topology.Manifold.isImmersion_of_injective_mfderiv (by simp) hsm hd,
       (hsm.continuous.isClosedEmbedding hinj).isEmbedding⟩
   obtain ⟨F, hF, hFs, hFd, hFp⟩ :=
-    exists_circleSubmersion_of_affineDeckCoordinate (NoCuts.carrier Q) G p hp hs hrel
+    Geometry.FlatSurface.exists_circleSubmersion_of_affineDeckCoordinate (NoCuts.carrier Q) G p hp hs hrel
       ell hel hlin hint
   refine ⟨F, f, hF, hFd, hemb, ?_, hFp⟩
   ext z

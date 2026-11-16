@@ -24,7 +24,7 @@ theorem eventually_exists_smooth_firstVolumeScale_between :
         (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)
         (B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δ₀ n)),
         (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δ₀ n)) →
-        ∀ {Λ w : ℝ}, 0 < Λ → 0 < w → w < euclideanThreeUnitBallVolume / 4 →
+        ∀ {Λ w : ℝ}, 0 < Λ → 0 < w → w < Riemannian.euclideanThreeUnitBallVolume / 4 →
           ∃ ρ : ∀ n, (W n).Carrier → ℝ,
             (∀ᶠ n in atTop, ContMDiff (W n).model 𝓘(ℝ, ℝ) ∞ (ρ n) ∧ (∀ p, 0 < ρ n p) ∧
               (∀ p, firstVolumeScale (g n) p w / 2 ≤ ρ n p ∧

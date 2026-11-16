@@ -43,7 +43,7 @@ theorem exists_uniform_shiFixedCutoff_of_complete_bounded_curvature
   let C : ℝ := (3 * Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 5) *
         Real.exp (3 * ((Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt K) * T)) *
       (2 * Real.sqrt ((2 : ℝ) ^ 1 *
-        (towerConst (max 0 (∑ j ∈ Finset.range 3, rmTowerCost (Module.finrank ℝ E) j))
+        (BernsteinTower.towerConst (max 0 (∑ j ∈ Finset.range 3, rmTowerCost (Module.finrank ℝ E) j))
           (max 1 K * T) 1) ^ 2 * (max 1 K) ^ 2))
   have hC : 0 ≤ C := by dsimp only [C]; positivity
   let Clap := (Module.finrank ℝ E : ℝ) *

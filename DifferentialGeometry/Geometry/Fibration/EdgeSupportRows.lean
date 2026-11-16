@@ -248,7 +248,7 @@ theorem edge_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ 
   have hS' : tsupport (L.edge.cutoff j) ⊆ closedBall j ((14 * Δ) * ρ j) := by
     rw [show (14 * Δ) * ρ j = 14 * Δ * ρ j by ring]
     exact hS
-  exact DifferentialGeometry.Geometry.Fibration.support_scale_buffer_of_lipschitz
+  exact MetricGeometry.support_scale_buffer_of_lipschitz
     L.lipschitz_scale (hρ p) (hρ j) hR (by linarith) (by rwa [Real.coe_toNNReal _ hΛ]) hgap hS'
     (by rw [show 100 * Δ * ρ j = (100 * Δ) * ρ j by ring]) hmeet
 

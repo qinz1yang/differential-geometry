@@ -93,8 +93,8 @@ theorem exists_sphApexRadius :
   have O3o : IsOpen O3 := by
     refine IsOpen.inter (isOpen_iff_mem_nhds.2 fun z hz => ?_) hfo
     obtain ⟨a1, a2, a3, a4⟩ := hz
-    filter_upwards [ev_chartOne_sph a1, EuclidShape.ev_lt (continuousAt_normRotOne_sph hs a1) a2,
-      ev_chartTwo_sph a3, EuclidShape.ev_lt (continuousAt_normRotTwo_sph hs a3) a4] with
+    filter_upwards [ev_chartOne_sph a1, Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_normRotOne_sph hs a1) a2,
+      ev_chartTwo_sph a3, Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_normRotTwo_sph hs a3) a4] with
       u c1 c2 c3 c4
     exact ⟨c1, c2, c3, c4⟩
   have m3 : (0 : ℂ) ∈ O3 := by

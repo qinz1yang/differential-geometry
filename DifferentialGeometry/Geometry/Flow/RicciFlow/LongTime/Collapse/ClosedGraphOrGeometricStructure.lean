@@ -22,9 +22,9 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 namespace ClosedModel
 
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
-  (M : ClosedModel W g)
+  (M : Boundary.ClosedModel W g)
 
-end ClosedModel
+end Boundary.ClosedModel
 
 theorem a02_closed_univ (K : ℕ) (hK : staticDerivativeOrder ≤ K) (A : ℝ → ℝ) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧

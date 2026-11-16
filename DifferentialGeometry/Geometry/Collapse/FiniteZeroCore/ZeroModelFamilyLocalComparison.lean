@@ -215,7 +215,7 @@ theorem exists_uniform_zeroModelFamily_with_localComparison
     fun x y => ((hrad j).2 x y).trans (mul_le_mul_of_nonneg_right (min_le_left _ _)
       (mul_nonneg (inv_nonneg.mpr (hr j).le) dist_nonneg))⟩
   rcases hSelectedClauses with ⟨hshell, hcover, hcoord, hend⟩
-  have hCutoffData := exists_pairwise_disjoint_annular_cutoffs (I := I3) (g i) J r hr hdisj η O
+  have hCutoffData := Metric.exists_pairwise_disjoint_annular_cutoffs (I := I3) (g i) J r hr hdisj η O
     hεpos.le he1 (fun j _ => @LipschitzWith.continuous (X i) ℝ
       ((mX i).rescale (r j)⁻¹ (inv_pos.mpr (hr j))).toPseudoEMetricSpace _ _ _ (hηs j).1) (fun j _ => (hO j).1)
     (fun j _ => (hO j).2.2.1)

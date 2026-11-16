@@ -36,7 +36,7 @@ theorem smoothedPhysicalMap_mem_image_ball_of_distance_bound {P : OrientedThreeS
         riemannianBallOf (Hold i').metric (Hold i').basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t) ∧
       (∀ t (ht : sold i' ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (Hold i').metric (Hold i').basepoint (2 * (α t)⁻¹),
-          metricPullbackError (Hold i') (postMetric F.observation t) t⁻¹ (mold i' t ht) k p < α t))
+          Geometry.Hyperbolic.ckErr (Hold i') (postMetric F.observation t) t⁻¹ (mold i' t ht) k p < α t))
     (hdist :
       (∀ (L : Fin old → ℝ), (∀ i', 0 < L i') → ∃ J0 : ℕ, ∀ i : ℕ, J0 ≤ i → ∀ T : ℝ, T = (S.slices i).time → ∀ hT : 0 < T,
         ∀ θ : ℝ → ℝ, (∀ s, θ s ∈ Icc (0 : ℝ) 1) → (∀ s, s ≤ 7 / 4 → θ s = 0) →
@@ -57,7 +57,7 @@ theorem smoothedPhysicalMap_mem_image_ball_of_distance_bound {P : OrientedThreeS
             ((NormedSpace.fromTangentSpace (𝕜 := ℝ) μ).symm (1 : ℝ));
           H.metric.inner (E j (μ, p)) v v ≤ η j ^ 2) ∧
         (∀ j, ∀ μ ∈ Icc (0 : ℝ) 1, ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-          metricPullbackError H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j) ∧
+          Geometry.Hyperbolic.ckErr H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j) ∧
         (∀ j (h1 : 2 ^ (j + 1) * T ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T))
             (h2 : 2 ^ (j + 1) * T ∈ Icc (2 ^ (j + 1) * T) (2 ^ (j + 1 + 1) * T)),
           ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * ρ j),
@@ -66,7 +66,7 @@ theorem smoothedPhysicalMap_mem_image_ball_of_distance_bound {P : OrientedThreeS
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
           Set.InjOn (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
           ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-            metricPullbackError H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) ∧
+            Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) ∧
         (∀ j (s : ℝ), s ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T) →
         ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
           (ordered : first ≤ last) (a b : ℝ) (_ : a < s) (_ : s < b)
@@ -116,7 +116,7 @@ theorem smoothedPhysicalMap_mem_image_ball_of_distance_bound {P : OrientedThreeS
             ((NormedSpace.fromTangentSpace (𝕜 := ℝ) μ).symm (1 : ℝ));
           H.metric.inner (E j (μ, p)) v v ≤ η j ^ 2) ∧
         (∀ j, ∀ μ ∈ Icc (0 : ℝ) 1, ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-          metricPullbackError H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j) ∧
+          Geometry.Hyperbolic.ckErr H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j) ∧
         (∀ j (h1 : 2 ^ (j + 1) * T ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T))
             (h2 : 2 ^ (j + 1) * T ∈ Icc (2 ^ (j + 1) * T) (2 ^ (j + 1 + 1) * T)),
           ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * ρ j),
@@ -125,7 +125,7 @@ theorem smoothedPhysicalMap_mem_image_ball_of_distance_bound {P : OrientedThreeS
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
           Set.InjOn (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
           ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-            metricPullbackError H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) ∧
+            Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j) ∧
         (∀ j (s : ℝ), s ∈ Icc (2 ^ j * T) (2 ^ (j + 1) * T) →
         ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
           (ordered : first ≤ last) (a b : ℝ) (_ : a < s) (_ : s < b)

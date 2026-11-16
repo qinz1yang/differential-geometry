@@ -53,7 +53,7 @@ theorem ClosedStaticRegister.one_le_Δ {D : ClosedEarlyData} {T : ClosedStaticTh
 theorem ClosedFamilyInstanceDensity.edge_maps {K : ℕ} {D : ClosedEarlyData}
     {T U : ClosedStaticThresholds D} (h : ClosedStrategyBelow T U.withEdgeStripBounds)
     {R : ClosedStaticRegister D T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (F : ClosedFamilyInstanceDensity K R M δ εr Λz) (j : M.X) (hj : j ∈ F.family.edge.centres) :
     ∃ (Y : Type) (mY : MetricSpace Y) (q : Y) (C : ℝ) (hC : 0 ≤ C),
       200 * R.later.excl.Δ < C ∧

@@ -68,7 +68,7 @@ theorem fibreClass_ne_one_of_closed_three_cones (B : SeifertBlock W d) (hclosed 
       dsimp only
       omega
     | right n => exact absurd n.isLt (by omega)
-  obtain ⟨ι, hι1, hιrel⟩ := exists_closedTriangleMatrixHom (fun j => (d.fillingSlope (e j)).1)
+  obtain ⟨ι, hι1, hιrel⟩ := Algebra.Matrix.exists_closedTriangleMatrixHom (fun j => (d.fillingSlope (e j)).1)
     (fun j => (d.fillingSlope (e j)).2) (fun j => hp2 _) (fun j => d.isPrimitive_fillingSlope _)
   obtain ⟨b₀, κ, hκ⟩ := B.product.base.exists_pantsHom' hk (FreeGroup.of (0 : Fin 2))
     (FreeGroup.of (1 : Fin 2))
@@ -100,7 +100,7 @@ theorem fibreClass_ne_one_of_closed_three_cones (B : SeifertBlock W d) (hclosed 
     rw [← B.fibreClass_portMap, hfib, map_one, map_one]
   rw [hk' g, closedTriangle_torusTurnLoop_fst, closedTriangle_torusTurnLoop_snd, toAdd_one,
     zpow_zero, hι1] at hval
-  exact closedTriangle_neg_one_ne_one ((closedTriangle_neg_one_mem_center k).symm.trans hval)
+  exact Algebra.Matrix.closedTriangle_neg_one_ne_one ((Algebra.Matrix.closedTriangle_neg_one_mem_center k).symm.trans hval)
 
 end SeifertBlock
 

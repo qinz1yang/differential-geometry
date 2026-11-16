@@ -39,11 +39,11 @@ theorem exists_graph_threshold_disj_of_rimProduct_bindings_fc42 (K : ℕ) (A : �
           (g : SmoothRiemannianMetric W.model W.Carrier)
           (B : NearlyCuspidalBoundary W g K (boundaryCounterexampleRatio D.δStar n)),
           boundaryVolumeCollapsed W g (boundaryCounterexampleRatio D.δStar n) →
-          curvatureDerivativesControlled g K A (boundaryCounterexampleRatio D.δStar n) →
+          Geometry.Riemannian.curvatureDerivativesControlled g K A (boundaryCounterexampleRatio D.δStar n) →
           ∃ E : BoundaryTori W B.count,
             (∃ Dc : DecompositionCertificate W E, Dc.RimProduct) ∧
             ∀ i, Set.range (E.torusMap i) = B.component i) :
-    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
+    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Geometry.Riemannian.euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier),
         staticCollapseHypotheses W g K A w₀ →

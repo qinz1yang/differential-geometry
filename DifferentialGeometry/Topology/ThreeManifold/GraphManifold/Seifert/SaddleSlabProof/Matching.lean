@@ -309,8 +309,8 @@ theorem exists_levelMatching (D : GradientLikeStrip I f a b {p})
   set T := Real.sqrt (3 * eps D) with hT
   have hT₁0 : 0 ≤ T₁ := Real.sqrt_nonneg _
   have hT₁T : T₁ < T := Real.sqrt_lt_sqrt (by linarith) (by linarith)
-  obtain ⟨k₁, hk₁⟩ := exists_addCircle_diffeo_arc hT₁0 hT₁T hsm₁ hsmκ₁ hinj₁ hinjκ₁ himm₁ himmκ₁
-  obtain ⟨k₂, hk₂⟩ := exists_addCircle_diffeo_arc hT₁0 hT₁T hsm₂ hsmκ₂ hinj₂ hinjκ₂ himm₂ himmκ₂
+  obtain ⟨k₁, hk₁⟩ := Manifold.AddCircle.exists_addCircle_diffeo_arc hT₁0 hT₁T hsm₁ hsmκ₁ hinj₁ hinjκ₁ himm₁ himmκ₁
+  obtain ⟨k₂, hk₂⟩ := Manifold.AddCircle.exists_addCircle_diffeo_arc hT₁0 hT₁T hsm₂ hsmκ₂ hinj₂ hinjκ₂ himm₂ himmκ₂
   have hIcc : ∀ t, t ^ 2 ≤ 2 * eps D → t ∈ Icc (-T₁) T₁ := fun t ht =>
     abs_le.mp (Real.abs_le_sqrt ht)
   have h23 : ∀ t, t ^ 2 ≤ 2 * eps D → t ^ 2 ≤ 3 * eps D := fun t ht => by linarith

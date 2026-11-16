@@ -52,7 +52,7 @@ theorem edgeHeight_value_of_adjustedScale {ρ s A P R c₃ κ Δ : ℝ} (hR : 0 
 theorem adjustedScale_slow_const {ε : ℝ} (hε : |ε| ≤ 1) (x : ℝ) :
     |(1 - 1 / 2) * 1 + 1 / 2 * (1 + ε) - 1| ≤ 1 * 1 * 1 ∧
       ‖fderiv ℝ (fun _ : ℝ => (1 - 1 / 2) * (1 : ℝ) + 1 / 2 * (1 + ε)) x‖ ≤ (1 + 0 + 1 * 0) * 1 := by
-  have h := adjustedScale_slow (ρ := fun _ : ℝ => (1 : ℝ)) (z := fun _ => 1 + ε)
+  have h := Analysis.Calculus.adjustedScale_slow (ρ := fun _ : ℝ => (1 : ℝ)) (z := fun _ => 1 + ε)
     (χ := fun _ => 1 / 2) (Λ := 1) (K₁ := 1) (K₂ := 0) (K₃ := 0)
     (by first | exact zero_le_one)
     (by first | (rw [mul_zero, add_zero]))
@@ -68,7 +68,7 @@ theorem adjustedScale_slow_const {ε : ℝ} (hε : |ε| ≤ 1) (x : ℝ) :
 theorem circleHeight_upper_isProperMap :
     IsProperMap (fun x : ↥((fun z : Circle => (z : ℂ).re) ⁻¹' Ioo (-1 : ℝ) 1 ∩
         {z : Circle | 0 ≤ (z : ℂ).im}) => (⟨(x.1 : ℂ).re, x.2.1⟩ : Ioo (-1 : ℝ) 1)) :=
-  isProperMap_restrictPreimage_inter_isClosed (M := Circle)
+  Topology.isProperMap_restrictPreimage_inter_isClosed (M := Circle)
     (f := fun z : Circle => (z : ℂ).re) (B := Ioo (-1 : ℝ) 1)
     (V := {z : Circle | 0 ≤ (z : ℂ).im})
     (Complex.continuous_re.comp continuous_circle_coe)
@@ -98,7 +98,7 @@ theorem circle_axis_points_isCompact :
 
 theorem corner_pair_plane_bijective :
     Function.Bijective fun w : ℝ × ℝ => ((2 : ℝ) * w.1, w.2) :=
-  corner_base_pair_bijective (V := ℝ × ℝ) (W := ℝ × ℝ) (by simp)
+  Analysis.LinearAlgebra.corner_base_pair_bijective (V := ℝ × ℝ) (W := ℝ × ℝ) (by simp)
     (LinearMap.id : ℝ × ℝ →ₗ[ℝ] ℝ × ℝ) (LinearMap.id : ℝ × ℝ →ₗ[ℝ] ℝ × ℝ) (fun y => ⟨y, rfl⟩)
     two_ne_zero
 

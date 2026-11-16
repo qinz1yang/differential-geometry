@@ -242,7 +242,7 @@ private theorem exists_window_exit
   let K : Set Q.Carrier := S.window '' {y : standardCapWindow D | ‖y.val‖ ≤ R}
   let U : Set (standardCapWindow D) := {y | ‖y.val‖ < R}
   have hK : IsClosed K :=
-    ((StandardCap.isCompact_window_norm_le hR).image S.window.continuous).isClosed
+    ((Neck.StandardCap.isCompact_window_norm_le hR).image S.window.continuous).isClosed
   have hU : IsOpen U := isOpen_lt continuous_subtype_val.norm continuous_const
   have hJ := DifferentialGeometry.Topology.Manifold.isOpenEmbedding_of_injective_immersion
     S.window S.window_smooth.contMDiff S.window_smooth.isEmbedding.injective

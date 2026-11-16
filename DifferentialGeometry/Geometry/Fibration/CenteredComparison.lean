@@ -72,7 +72,7 @@ theorem centered_c1_of_pointwise_derivative (g : SmoothRiemannianMetric 𝓘(ℝ
     refine ContinuousLinearMap.opNorm_le_bound _ hc fun w => ?_
     rw [norm_tangent_radialScaled g hR x w]
     exact hd x hx w
-  have hh := Fibration.centered_affine_c1_of_mfderiv_bound gR hnR F G A p hL hc hF' hG' hd'
+  have hh := Comparison.centered_affine_c1_of_mfderiv_bound gR hnR F G A p hL hc hF' hG' hd'
   intro x hx
   have hxR : x ∈ @ball X mR.toPseudoMetricSpace p L := by rw [hball']; exact hx
   obtain ⟨h1, h2⟩ := hh x hxR

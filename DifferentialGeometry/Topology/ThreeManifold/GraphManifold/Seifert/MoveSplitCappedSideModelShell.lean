@@ -225,7 +225,7 @@ def shellScale (t : Bool) : (S2 × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), (
     (Units.mk0 (2 * sgnR t) (mul_ne_zero two_ne_zero
       (SplitCharts.sgnR_ne_zero t)))).toContinuousLinearEquiv.toDiffeomorph
 
-def shellDir (t : Bool) (x : E3) : S2 × ℝ := (Manifold.sphereDirection poleS2 x, 2 * sgnR t * ‖x‖)
+def shellDir (t : Bool) (x : E3) : S2 × ℝ := (Manifold.sphereDirection SphericalCapping.poleS2 x, 2 * sgnR t * ‖x‖)
 
 def shellSet : Set E3 := {x | 3 / 4 < ‖x‖ ∧ ‖x‖ < 6 / 5}
 
@@ -239,8 +239,8 @@ theorem sphere_subset_shellSet : sphere (0 : E3) 1 ⊆ shellSet := fun x hx => b
 theorem isLocalDiffeomorphAt_shellDir (t : Bool) {x : E3} (hx : x ≠ 0) :
     IsLocalDiffeomorphAt (𝓡 3) ((𝓡 2).prod 𝓘(ℝ, ℝ)) ∞ (shellDir t) x := by
   have h1 : IsLocalDiffeomorphAt (𝓡 3) ((𝓡 2).prod 𝓘(ℝ, ℝ)) ∞
-      (Manifold.spherePolarChart (n := 2) poleS2).symm x :=
-    (Manifold.spherePolarChart (n := 2) poleS2).symm.isLocalDiffeomorphAt _ _ ∞
+      (Manifold.spherePolarChart (n := 2) SphericalCapping.poleS2).symm x :=
+    (Manifold.spherePolarChart (n := 2) SphericalCapping.poleS2).symm.isLocalDiffeomorphAt _ _ ∞
       (show x ∈ ({0}ᶜ : Set E3) from hx)
   have h2 := h1.comp ((𝓡 2).prod 𝓘(ℝ, ℝ)) (S2 × ℝ) ((shellScale t).isLocalDiffeomorph _)
   refine IsLocalDiffeomorphAt.of_eventuallyEq (Eventually.of_forall fun y => ?_) h2
@@ -354,12 +354,12 @@ theorem shellMap_injOn (t : Bool) : InjOn (E.shellMap h hlin t) shellSet := by
     have := congrArg (fun p : S2 × ℝ => |p.2|) e3
     simp only [abs_shellDir_snd] at this
     linarith
-  have hd : Manifold.sphereDirection poleS2 x = Manifold.sphereDirection poleS2 y :=
+  have hd : Manifold.sphereDirection SphericalCapping.poleS2 x = Manifold.sphereDirection SphericalCapping.poleS2 y :=
     congrArg Prod.fst e3
   have hx0 : x ≠ 0 := fun h0 => by have := hx.1; rw [h0, norm_zero] at this; linarith
   have hy0 : y ≠ 0 := fun h0 => by have := hy.1; rw [h0, norm_zero] at this; linarith
-  rw [← Manifold.norm_smul_sphereDirection poleS2 hx0, ← Manifold.norm_smul_sphereDirection
-    poleS2 hy0, hn, hd]
+  rw [← Manifold.norm_smul_sphereDirection SphericalCapping.poleS2 hx0, ← Manifold.norm_smul_sphereDirection
+    SphericalCapping.poleS2 hy0, hn, hd]
 
 theorem exists_shellPD (t : Bool) :
     ∃ F : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) E3 E3 ∞,

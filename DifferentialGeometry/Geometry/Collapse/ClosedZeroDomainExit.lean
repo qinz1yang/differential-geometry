@@ -29,7 +29,7 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 theorem ClosedChainOrientedRowsSource.zero_eq_ratio {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)} {R : ClosedStaticRegister (earlyDataShared K) T}
     {W : CompactCarrier.{0}} {g : SmoothRiemannianMetric W.model W.Carrier}
-    {M : ClosedModel W g} {δ εr Λz : ℝ} (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
+    {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ} (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
     (k : S.ZeroCentreIndex) (z : M.X) : S.zero k z =
       ((S.chain.toStageChainWithPlanes.E z (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
         (S.chain.toStageChainWithPlanes.E z (.inr (.inr (.inr (.inl k))))).snd - 2 / 5 := by
@@ -39,7 +39,7 @@ theorem ClosedChainOrientedRowsSource.zero_eq_ratio {K : ℕ}
 def ClosedChainOrientedRowsSource.zeroDomainExit_of_exits {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)} {R : ClosedStaticRegister (earlyDataShared K) T}
     {W : CompactCarrier.{0}} {g : SmoothRiemannianMetric W.model W.Carrier}
-    {M : ClosedModel W g} {δ εr Λz : ℝ} (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
+    {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ} (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
     {A : S.ZeroCentreIndex → Set M.X} (Q : ∀ k, SelectedSmoothCore.{0, 0} (A k))
     (Ψ : S.ZeroCentreIndex → M.X ≃ₘ⟮𝓡 3, 𝓡 3⟯ M.X) (N : S.ZeroCentreIndex → Set M.X)
     (F : S.ZeroCentreIndex → M.X → ℝ)
@@ -77,7 +77,7 @@ def ClosedChainOrientedRowsSource.zeroDomainExit_of_exits {K : ℕ}
 theorem ClosedChainOrientedRowsSource.nonempty_zeroDomainExit {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)} {R : ClosedStaticRegister (earlyDataShared K) T}
     {W : CompactCarrier.{0}} {g : SmoothRiemannianMetric W.model W.Carrier}
-    {M : ClosedModel W g} {δ εr Λz : ℝ} (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
+    {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ} (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
     (hεr : εr < 1 / 2) : Nonempty (ZeroDomainExit S) := by
   have he : R.later.err.co.e₀ ≤ 1 / 1000 := (R.later.e₀_lt.trans_le (min_le_left _ _)).le
   let Q : ∀ k : S.ZeroCentreIndex, SelectedSmoothCore.{0, 0}
@@ -96,7 +96,7 @@ theorem ClosedChainOrientedRowsSource.nonempty_zeroDomainExit {K : ℕ}
 def ClosedChainOrientedRowsSource.zeroDomainExit {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)} {R : ClosedStaticRegister (earlyDataShared K) T}
     {W : CompactCarrier.{0}} {g : SmoothRiemannianMetric W.model W.Carrier}
-    {M : ClosedModel W g} {δ εr Λz : ℝ} (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
+    {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ} (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
     (hεr : εr < 1 / 2) : ZeroDomainExit S :=
   (S.nonempty_zeroDomainExit hεr).some
 

@@ -159,7 +159,7 @@ theorem plugComponentCapChart_mfderiv (i : Fin 2) (x : EuclideanSpace ℝ (Fin 3
 theorem plugComponentCapChart_positive (i : Fin 2) (x : EuclideanSpace ℝ (Fin 3))
     (hx : x ∈ (E.plugComponentCapChart h hlin d hs hI heq hc hn hρ hρ1 havρ i).source) :
     Orientation.map (Fin 3)
-      (carrierSurgeryPatchTangentEquiv
+      (Manifold.carrierSurgeryPatchTangentEquiv
         (E.plugComponentCapChart h hlin d hs hI heq hc hn hρ hρ1 havρ i) hx)
       sphereCapEuclideanOrientation =
         (E.plugComponentCapCarrier h hlin d hs hI heq hc hn hρ hρ1 havρ i).orientation.orientation
@@ -168,9 +168,9 @@ theorem plugComponentCapChart_positive (i : Fin 2) (x : EuclideanSpace ℝ (Fin 
     (E.plugComponentCapChart_source h hlin d hs hI heq hc hn hρ hρ1 havρ i).subset hx
   have hsrc : x ∈ (E.plugCapAmbientChart h hlin d hs hI heq hρ hρ1 havρ i).source :=
     (boundedPlugCapBallChart_source _ _ _ _ _ _ _ _ _ _ _).symm.subset hball
-  have he : carrierSurgeryPatchTangentEquiv
+  have he : Manifold.carrierSurgeryPatchTangentEquiv
       (E.plugComponentCapChart h hlin d hs hI heq hc hn hρ hρ1 havρ i) hx =
-      carrierSurgeryPatchTangentEquiv
+      Manifold.carrierSurgeryPatchTangentEquiv
         (E.plugCapAmbientChart h hlin d hs hI heq hρ hρ1 havρ i) hsrc := by
     apply LinearEquiv.ext
     intro v

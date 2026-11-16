@@ -25,7 +25,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 def JunctionRimExitWithCharts.ofCornerData {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     {S : ClosedChainOrientedRowsSource K R M δ εr Λz} {B : ClosedStageBases S}
     {choice : ClosedCutChoice S B} {zero : ZeroDomainExit S}
     {P : ClosedStageGeometry choice zero} {slim : SlimCutExitWithCharts P}
@@ -40,7 +40,7 @@ def JunctionRimExitWithCharts.ofCornerData {K : ℕ}
 theorem closed_strongCertificate_of_corner_data {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
     (choice : ClosedCutChoice S B) (zero : ZeroDomainExit S)
     (P : ClosedStageGeometry choice zero) (slim : SlimCutExitWithCharts P)

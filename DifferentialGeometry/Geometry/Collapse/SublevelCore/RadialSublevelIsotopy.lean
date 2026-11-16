@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.DirectionMargin
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.GradientBand
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.RadialGraphIsotopy
 public import DifferentialGeometry.Geometry.Metric.Comparison.BufferedEmbedding
+public import DifferentialGeometry.Topology.Sublevel
 
 @[expose] public section
 
@@ -60,7 +61,7 @@ theorem radial_inner_gradient_pos_of_direction_margin (g : SmoothRiemannianMetri
     (hdir : ∀ u ∈ inwardMinimizingDirections (I := I) g hEnorm p q, g.inner q Z u ≤ -a)
     (hmargin : ε * B < a) :
     0 < g.inner q (gradientFun (I := I) g η q) Z :=
-  inner_gradientFun_pos_of_lipschitz_sub_dist g hEnorm hpq
+  Comparison.Soul.inner_gradientFun_pos_of_lipschitz_sub_dist g hEnorm hpq
     ((hηW.contMDiffAt (hW.mem_nhds hq)).mdifferentiableAt (by simp)) hlip hZB hdir hmargin
 
 theorem radialSublevel_band_package (g : SmoothRiemannianMetric I M)
@@ -193,9 +194,9 @@ theorem compact_alternative_sublevel_type [CompactSpace N] [Nonempty N] [Connect
     (hsmall : 2 * D / R + e < 1 / 5) :
     (∀ ρ : ℝ, 1 / 5 ≤ ρ → {y | η y ≤ ρ} = univ) ∧
       ∃ d : Diffeomorph I I N M ∞, ∀ x, d x = j x :=
-  ⟨fun _ hρ => sublevel_eq_univ_of_lt_fifth
+  ⟨fun _ hρ => Topology.sublevel_eq_univ_of_lt
       (radial_lt_fifth_of_compact_model h g j hsrc hupper n hR hD0 hD hη hsmall) hρ,
-    exists_diffeomorph_of_compactSpace j hsrc⟩
+    Topology.Manifold.exists_diffeomorph_of_compactSpace j hsrc⟩
 
 end Compact
 

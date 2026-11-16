@@ -65,7 +65,7 @@ theorem surfaceFlow_scalar_le_of_ode (hdim : Module.finrank ℝ E = 2)
   have hden : ∀ r ∈ Icc 0 (t - a), q * r < 1 := fun r hr =>
     lt_of_le_of_lt (mul_le_mul_of_nonneg_left hr.2 hq0.le) hqt
   have hc_cont : ContinuousOn c (Icc 0 (t - a)) := fun r hr =>
-    (odeBarrier_hasDerivAt (hden r hr)).continuousAt.continuousWithinAt
+    (Analysis.odeBarrier_hasDerivAt (hden r hr)).continuousAt.continuousWithinAt
   let u : ℝ → M → ℝ := fun s y => U.scalar (s + a) y
   have hu_cont : ContinuousOn (fun p : ℝ × M => u p.1 p.2) (spacetimeSlab (M := M) (t - a)) :=
     hsub.jointCont
@@ -74,11 +74,11 @@ theorem surfaceFlow_scalar_le_of_ode (hdim : Module.finrank ℝ E = 2)
   have hcmp := scalar_weak_maximum_principle_ode_compare_subsolution_of_heat_pot
     (flowG (U.timeShift a)) (t - a) hT' u c (fun b _ => b ^ 2) (Real.toNNReal (2 * R0)) _ hsub
     hc_cont
-    (fun r hr _ => (odeBarrier_hasDerivAt (hden r hr)).differentiableAt.differentiableWithinAt)
+    (fun r hr _ => (Analysis.odeBarrier_hasDerivAt (hden r hr)).differentiableAt.differentiableWithinAt)
     (fun r _ y => le_of_eq (by ring))
     (fun r hr hr0 => by
       have hTpos : (0 : ℝ) < t - a := lt_of_lt_of_le hr0 hr.2
-      exact (odeBarrier_hasDerivAt (hden r hr)).hasDerivWithinAt.derivWithin
+      exact (Analysis.odeBarrier_hasDerivAt (hden r hr)).hasDerivWithinAt.derivWithin
         ((uniqueDiffOn_Icc hTpos) r hr))
     (fun y => by
       change U.scalar (0 + a) y ≤ q / (1 - q * 0)

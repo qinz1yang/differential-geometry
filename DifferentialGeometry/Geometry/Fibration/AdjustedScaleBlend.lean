@@ -73,7 +73,7 @@ theorem blend_scale_derivative_bound
     hγc hεr
   have hK₃ : 0 ≤ gafCutoffConstant * gafDerivativeBound :=
     mul_nonneg gafCutoffConstant_nonneg (le_trans zero_le_one one_le_gafDerivativeBound)
-  refine EdgeDisk.adjustedScale_slow_mfd (fun x v => Real.sqrt (g.inner x v v)) hΛ hK₁
+  refine Calculus.adjustedScale_slow_mfd (fun x v => Real.sqrt (g.inner x v v)) hΛ hK₁
     (add_nonneg hK₂ (mul_nonneg hK₁ hK₃))
     (fun x => (P.contMDiff_scale x).mdifferentiableAt (by simp)) hρ
     (abs_mvfderiv_scale_le P hΛ) (fun x => hχ01 x) fun x hx => ?_

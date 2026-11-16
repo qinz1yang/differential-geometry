@@ -25,7 +25,7 @@ universe u
 theorem pullback_inner_ge_of_ckErr (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (g' : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (f : H.Carrier → N) (p : H.Carrier) {δ : ℝ}
-    (h0 : metricPullbackError H g' c f 0 p < δ) (w : TangentSpace (𝓡 3) p) :
+    (h0 : Geometry.Hyperbolic.ckErr H g' c f 0 p < δ) (w : TangentSpace (𝓡 3) p) :
     (1 - δ) * H.metric.inner p w w ≤
       c * g'.inner (f p) (mfderiv (𝓡 3) (𝓡 3) f p w) (mfderiv (𝓡 3) (𝓡 3) f p w) := by
   change tensor0SFiberNorm H.metric p 2 (scaledMetricError H g' c f p) < δ at h0

@@ -303,13 +303,13 @@ theorem noncompact_sublevel_diffeomorph (g : SmoothRiemannianMetric I M)
   have hKW : η ⁻¹' Icc (1 / 8 : ℝ) 3 ⊆ W := fun x hx =>
     hCW x (hann hx).1.le (hann hx).2.le
   obtain ⟨f, hfI, ⟨O, hO, hKO, hOW, hEq⟩, hlo, hhi⟩ :=
-    exists_contMDiff_eqOn_band hη hW hηW (by norm_num : (1 / 8 : ℝ) < 3) hK hKW
+    Topology.Manifold.exists_contMDiff_eqOn_band hη hW hηW (by norm_num : (1 / 8 : ℝ) < 3) hK hKW
   have hρb : ρ ∈ Icc (1 / 8 : ℝ) 3 := ⟨by linarith [hρ.1], by linarith [hρ.2]⟩
-  have hle : ∀ x, f x ≤ ρ ↔ η x ≤ ρ := fun x => band_le_iff hEq hKO hlo hhi hρb
+  have hle : ∀ x, f x ≤ ρ ↔ η x ≤ ρ := fun x => Topology.Manifold.band_le_iff hEq hKO hlo hhi hρb
   have hf : ContMDiff I' 𝓘(ℝ, ℝ) ∞ f := eM.contMDiff_transContinuousLinearEquiv_left.mpr hfI
   have hr : ∀ x, f x = ρ → mfderiv I' 𝓘(ℝ, ℝ) f x ≠ 0 := by
     intro x hx hzero
-    have hηx : η x = ρ := (band_eq_iff hEq hKO hlo hhi hρb).1 hx
+    have hηx : η x = ρ := (Topology.Manifold.band_eq_iff hEq hKO hlo hhi hρb).1 hx
     have hxK : x ∈ η ⁻¹' Icc (1 / 8 : ℝ) 3 := by
       change η x ∈ Icc (1 / 8 : ℝ) 3
       rw [hηx]
@@ -337,7 +337,7 @@ theorem noncompact_sublevel_diffeomorph (g : SmoothRiemannianMetric I M)
     rw [hΨimg]
     ext x
     exact (hle x).symm
-  refine ⟨f, hf, hr, hle, fun x => band_eq_iff hEq hKO hlo hhi hρb, ⟨O, hO, hKO, hEq⟩, Hs, h0,
+  refine ⟨f, hf, hr, hle, fun x => Topology.Manifold.band_eq_iff hEq hKO hlo hhi hρb, ⟨O, hO, hKO, hEq⟩, Hs, h0,
     hs1, hs2, hsupp, ?_⟩
   obtain ⟨Φ, hΦ⟩ := exists_closedDisc_diffeomorph_sublevel hd eM Ψ hΨs hf hr himg
   exact ⟨Φ, fun z => (hΦ z).trans (hΨ z)⟩

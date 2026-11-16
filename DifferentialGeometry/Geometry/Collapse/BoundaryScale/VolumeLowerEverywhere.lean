@@ -64,7 +64,7 @@ theorem volume_lower_at_modified_scale_of_standing_everywhere (p : W.Carrier) {n
     hρ hρu
 
 theorem exists_modified_scale_volume_lower (p : W.Carrier) {w' : ℝ} (hw' : 0 < w')
-    (hwc : w' < euclideanThreeUnitBallVolume / 4) :
+    (hwc : w' < Riemannian.euclideanThreeUnitBallVolume / 4) :
     0 < firstVolumeScale g p w' ∧
       ∀ ρ ∈ Ioc 0 (2 * firstVolumeScale g p w'),
         w' / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) ≤ (ballVolume g p ρ).toReal / ρ ^ 3 := by

@@ -118,14 +118,14 @@ theorem holeX_of_wallTwo_eq_zero {x y : ℝ} (hy : 0 < y) (hw : wallTwo x y = 0)
   · rw [div_eq_iff (by positivity)]
     nlinarith
 
-theorem wallTwo_eq_zero_of_mem_wall {z : ℍ} (hz : z ∈ wall 2) :
+theorem wallTwo_eq_zero_of_mem_wall {z : ℍ} (hz : z ∈ Geometry.Hyperbolic.wall 2) :
     wallTwo (z : ℂ).re (z : ℂ).im = 0 := by
-  rw [mem_wall_iff, wallSide_two] at hz
+  rw [Geometry.Hyperbolic.mem_wall_iff, Geometry.Hyperbolic.wallSide_two] at hz
   exact hz
 
 theorem fold_hwall {F : ℂ → ℂ} (hF1 : ∀ z, 1 / 10 ≤ ‖z - foldCenter‖ → F z = foldMap z) :
-    ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ wall i ⊆ V ∧
-      ∀ z ∈ V, F ((wallReflection i • z : ℍ) : ℂ) = conj (F z) := by
+    ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ Geometry.Hyperbolic.wall i ⊆ V ∧
+      ∀ z ∈ V, F ((Geometry.Hyperbolic.wallReflection i • z : ℍ) : ℂ) = conj (F z) := by
   intro i
   fin_cases i
   · refine ⟨{z : ℍ | |(z : ℂ).re| < 1 / 100 ∧ |holeX (z : ℂ).re (z : ℂ).im| < 1 / 100},
@@ -140,7 +140,7 @@ theorem fold_hwall {F : ℂ → ℂ} (hF1 : ∀ z, 1 / 10 ≤ ‖z - foldCenter�
       norm_num
     · rintro z ⟨hx, hX⟩
       simp only [Fin.zero_eta]
-      rw [coe_wallReflection_zero_smul]
+      rw [Geometry.Hyperbolic.coe_wallReflection_zero_smul]
       have hre : (-conj (z : ℂ)).re = -(z : ℂ).re := by simp
       rw [hF1 _ (norm_sub_foldCenter_ge_of_re (Or.inl (by rw [hre]; linarith [(abs_lt.1 hx).1]))),
         hF1 _ (norm_sub_foldCenter_ge_of_re (Or.inl (by linarith [(abs_lt.1 hx).2])))]
@@ -158,7 +158,7 @@ theorem fold_hwall {F : ℂ → ℂ} (hF1 : ∀ z, 1 / 10 ≤ ‖z - foldCenter�
       norm_num
     · rintro z ⟨hx, hX⟩
       simp only [Fin.mk_one]
-      rw [coe_wallReflection_one_smul]
+      rw [Geometry.Hyperbolic.coe_wallReflection_one_smul]
       set w := foldMirror (z : ℂ)
       have hwre : w.re = 1 / 2 - (z : ℂ).re := foldMirror_re _
       have hwim : w.im = (z : ℂ).im := foldMirror_im _
@@ -184,13 +184,13 @@ theorem fold_hwall {F : ℂ → ℂ} (hF1 : ∀ z, 1 / 10 ≤ ‖z - foldCenter�
   · refine ⟨{z : ℍ | (|wallTwo (z : ℂ).re (z : ℂ).im| < 1 / 250 ∧
         |1 + 2 * holeX (z : ℂ).re (z : ℂ).im| < 1 / 5 ∧
         |1 + 2 * holeX (1 / 2 - (z : ℂ).re) (z : ℂ).im| < 1 / 5) ∧
-      (|wallTwo ((wallReflection 2 • z : ℍ) : ℂ).re ((wallReflection 2 • z : ℍ) : ℂ).im| < 1 / 250 ∧
-        |1 + 2 * holeX ((wallReflection 2 • z : ℍ) : ℂ).re ((wallReflection 2 • z : ℍ) : ℂ).im| <
+      (|wallTwo ((Geometry.Hyperbolic.wallReflection 2 • z : ℍ) : ℂ).re ((Geometry.Hyperbolic.wallReflection 2 • z : ℍ) : ℂ).im| < 1 / 250 ∧
+        |1 + 2 * holeX ((Geometry.Hyperbolic.wallReflection 2 • z : ℍ) : ℂ).re ((Geometry.Hyperbolic.wallReflection 2 • z : ℍ) : ℂ).im| <
           1 / 5 ∧
-        |1 + 2 * holeX (1 / 2 - ((wallReflection 2 • z : ℍ) : ℂ).re)
-          ((wallReflection 2 • z : ℍ) : ℂ).im| < 1 / 5)}, ?_, ?_, ?_⟩
-    · have hσ : Continuous fun z : ℍ => wallReflection 2 • z :=
-        (IsIsometricSMul.isometry_smul ℍ (wallReflection 2)).continuous
+        |1 + 2 * holeX (1 / 2 - ((Geometry.Hyperbolic.wallReflection 2 • z : ℍ) : ℂ).re)
+          ((Geometry.Hyperbolic.wallReflection 2 • z : ℍ) : ℂ).im| < 1 / 5)}, ?_, ?_, ?_⟩
+    · have hσ : Continuous fun z : ℍ => Geometry.Hyperbolic.wallReflection 2 • z :=
+        (IsIsometricSMul.isometry_smul ℍ (Geometry.Hyperbolic.wallReflection 2)).continuous
       have hA : IsOpen {z : ℍ | |wallTwo (z : ℂ).re (z : ℂ).im| < 1 / 250 ∧
           |1 + 2 * holeX (z : ℂ).re (z : ℂ).im| < 1 / 5 ∧
           |1 + 2 * holeX (1 / 2 - (z : ℂ).re) (z : ℂ).im| < 1 / 5} :=
@@ -201,7 +201,7 @@ theorem fold_hwall {F : ℂ → ℂ} (hF1 : ∀ z, 1 / 10 ≤ ‖z - foldCenter�
             (continuous_const.mul continuous_holeX_half_coe))) continuous_const))
       exact hA.inter (hA.preimage hσ)
     · intro z hz
-      have hfix := wallReflection_smul_of_mem_wall hz
+      have hfix := Geometry.Hyperbolic.wallReflection_smul_of_mem_wall hz
       have hw0 := wallTwo_eq_zero_of_mem_wall hz
       obtain ⟨e1, e2⟩ := holeX_of_wallTwo_eq_zero (x := (z : ℂ).re) (y := (z : ℂ).im) z.im_pos hw0
       have hA : |wallTwo (z : ℂ).re (z : ℂ).im| < 1 / 250 ∧
@@ -215,7 +215,7 @@ theorem fold_hwall {F : ℂ → ℂ} (hF1 : ∀ z, 1 / 10 ≤ ‖z - foldCenter�
       exact hA
     · rintro z ⟨⟨a1, a2, a3⟩, b1, b2, b3⟩
       simp only [Fin.reduceFinMk] at b1 b2 b3 ⊢
-      set z' := wallReflection 2 • z
+      set z' := Geometry.Hyperbolic.wallReflection 2 • z
       have hcond : ∀ w : ℂ, 0 < w.im → |wallTwo w.re w.im| < 1 / 250 →
           |1 + 2 * holeX w.re w.im| < 1 / 5 → |1 + 2 * holeX (1 / 2 - w.re) w.im| < 1 / 5 →
           F w = bridgeTwo w := by
@@ -250,20 +250,20 @@ theorem isOpen_triangleInterior : IsOpen triangleInterior :=
         (isOpen_lt continuous_const continuous_wallTwo)))
 
 theorem im_eq_zero_of_boundary {F : ℂ → ℂ}
-    (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ wall i ⊆ V ∧
-      ∀ z ∈ V, F ((wallReflection i • z : ℍ) : ℂ) = conj (F z))
+    (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ Geometry.Hyperbolic.wall i ⊆ V ∧
+      ∀ z ∈ V, F ((Geometry.Hyperbolic.wallReflection i • z : ℍ) : ℂ) = conj (F z))
     {z : ℂ} (hz : z ∈ triangleSet) (hnot : z ∉ triangleInterior) : (F z).im = 0 := by
   obtain ⟨hy, h0, h1, hw⟩ := hz
   set p : ℍ := ⟨z, hy⟩
   have hp : (p : ℂ) = z := rfl
-  have hreal : ∃ i, p ∈ wall i := by
+  have hreal : ∃ i, p ∈ Geometry.Hyperbolic.wall i := by
     by_contra hc
     push Not at hc
     apply hnot
     refine ⟨hy, lt_of_le_of_ne h0 fun h => hc 0 h.symm, lt_of_le_of_ne h1 fun h => hc 1 h,
       lt_of_le_of_ne hw fun h => hc 2 ?_⟩
     change ‖(p : ℂ) - 1 / 4‖ = 1 / 4
-    rw [norm_eq_quarter_iff, wallSide_two]
+    rw [Geometry.Hyperbolic.norm_eq_quarter_iff, Geometry.Hyperbolic.wallSide_two]
     exact h.symm
   obtain ⟨i, hi⟩ := hreal
   have := core_conj_of_mem_wall hwall i p hi
@@ -407,8 +407,8 @@ theorem exists_holeInv_wall_two {a : ℝ} (h1 : -1 < a) (h2 : a < 1) :
 theorem fold_surjOn {F : ℂ → ℂ} (hF1 : ∀ z, 1 / 10 ≤ ‖z - foldCenter‖ → F z = foldMap z)
     (hF2 : ∀ z, 0 < z.im → ContDiffAt ℝ ∞ F z) (hF3 : ∀ z, 0 < z.im → (fderiv ℝ F z).det ≠ 0)
     (hF6 : Set.MapsTo F triangleInterior foldPantsUpper)
-    (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ wall i ⊆ V ∧
-      ∀ z ∈ V, F ((wallReflection i • z : ℍ) : ℂ) = conj (F z)) :
+    (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ Geometry.Hyperbolic.wall i ⊆ V ∧
+      ∀ z ∈ V, F ((Geometry.Hyperbolic.wallReflection i • z : ℍ) : ℂ) = conj (F z)) :
     ∀ u ∈ pantsPlus, ∃ z : ℂ, z ∈ triangleSet ∧ F z = u := by
   intro u hu
   by_cases him : 0 < u.im

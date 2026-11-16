@@ -34,7 +34,7 @@ theorem nearIso {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeo
       riemannianBallOf Hold.metric Hold.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t)
     (hck : ∀ t (ht : start ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
       ∀ p ∈ riemannianBallOf Hold.metric Hold.basepoint (2 * (α t)⁻¹),
-        metricPullbackError Hold (postMetric F.observation t) t⁻¹ (mold t ht) k p < α t)
+        Geometry.Hyperbolic.ckErr Hold (postMetric F.observation t) t⁻¹ (mold t ht) k p < α t)
     (R L : ℝ) (hL : 0 < L) :
     ∃ T1 : ℝ, ∀ s (hs : start ≤ s), T1 ≤ s →
       α s < 1 / 2 ∧

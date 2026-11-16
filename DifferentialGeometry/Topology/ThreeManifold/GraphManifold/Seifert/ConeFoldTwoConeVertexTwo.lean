@@ -149,7 +149,7 @@ theorem ne_vertices_of_etaTwoC_eq {z : ℂ} (hz : 0 < z.im) (he : σ.etaTwoC z =
     linarith
   · rintro rfl
     have h0 : σ.etaTwoC σ.vertexTwo = σ.vertexTwo.im := by
-      simp [etaTwoC, coneHeight, coneDisc_self]
+      simp [etaTwoC, Geometry.Hyperbolic.coneHeight, Geometry.Hyperbolic.coneDisc_self]
     have := σ.vertexTwo_im_lt_foldH hθ h₁ h₂
     linarith
 

@@ -27,7 +27,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem exists_rows_link_at_cut_of_geometric_exports_of_stageRowsLink {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (hJ1 : ∀ (A : SmoothDecompositionGeometry W (BoundaryTori.empty W)) (D : CutChoice A),
       CutGeometry A D →
       ∃ Rw : Rows W (BoundaryTori.empty W), RowsDecompositionLink A D Rw)
@@ -72,7 +72,7 @@ theorem exists_rows_link_at_cut_of_geometric_exports_of_stageRowsLink {K : ℕ}
 theorem closed_rows_of_chain_outputs_of_stageRowsLink {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (hJ1 : ∀ (A : SmoothDecompositionGeometry W (BoundaryTori.empty W)) (D : CutChoice A),
       CutGeometry A D →
       ∃ Rw : Rows W (BoundaryTori.empty W), RowsDecompositionLink A D Rw)
@@ -85,7 +85,7 @@ theorem closed_rows_of_chain_outputs_of_stageRowsLink {K : ℕ}
 theorem exists_rows_link_of_geometricExports {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
     (G : ClosedGeometricExports S B) :
     ∃ Rw : Rows W (BoundaryTori.empty W), ClosedRowsLinkAt S B G.choice Rw :=
@@ -94,7 +94,7 @@ theorem exists_rows_link_of_geometricExports {K : ℕ}
 
 theorem closed_rows_of_chain_outputs {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
     (G : ClosedGeometricExports S B) :
     ∃ Rw : Rows W (BoundaryTori.empty W), closedRowsLink S B Rw :=
@@ -104,7 +104,7 @@ theorem closed_rows_of_chain_outputs {K : ℕ} {T : ClosedStaticThresholds (earl
 theorem closed_strongCertificate_of_exports {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
     (G : ClosedGeometricExports S B) :
     Nonempty (StrongCertificate W (BoundaryTori.empty W)) := by
@@ -113,7 +113,7 @@ theorem closed_strongCertificate_of_exports {K : ℕ}
 
 structure ClosedExitsOver {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     {S : ClosedChainOrientedRowsSource K R M δ εr Λz} {B : ClosedStageBases S}
     (choice : ClosedCutChoice S B) where
   zero : ZeroDomainExit S
@@ -126,7 +126,7 @@ structure ClosedExitsOver {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared
 
 def ClosedExitsOver.toExports {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     {S : ClosedChainOrientedRowsSource K R M δ εr Λz} {B : ClosedStageBases S}
     {choice : ClosedCutChoice S B} (O : ClosedExitsOver choice) :
     ClosedGeometricExports S B :=
@@ -134,7 +134,7 @@ def ClosedExitsOver.toExports {K : ℕ} {T : ClosedStaticThresholds (earlyDataSh
 
 structure RemainingRowExits {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
     (D : ClosedCutChoice S B) : Prop where
   exits : ClosedCutDecompositionFacts D → Nonempty (ClosedExitsOver D)
@@ -142,7 +142,7 @@ structure RemainingRowExits {K : ℕ} {T : ClosedStaticThresholds (earlyDataShar
 theorem closed_geometric_exports_of_rows {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
     (D : ClosedCutChoice S B) (Htail : ClosedCutDecompositionFacts D)
     (Hrows : RemainingRowExits S B D) :
@@ -152,7 +152,7 @@ theorem closed_geometric_exports_of_rows {K : ℕ}
 
 theorem closed_rows_of_rows {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
     (D : ClosedCutChoice S B) (Htail : ClosedCutDecompositionFacts D)
     (Hrows : RemainingRowExits S B D) :

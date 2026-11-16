@@ -119,7 +119,7 @@ theorem exists_isometric_ray_with_spatialNecks_of_bounded_threshold_window
             metricScalarAt (L (f n)).metric y / Q (f n) ≤ B := by
     intro R hR hRrho
     obtain ⟨B, hB⟩ :=
-      DifferentialGeometry.PDE.RicciFlow.eventually_scalar_le_on_inner_ball_of_pointed_convergence F M hcanonical hcompact hR
+      CheegerGromovCompactness.exists_eventually_scalar_bound_on_ball_of_pointed_convergence F M hcanonical hcompact hR
         hRrho
     refine ⟨B, hB.mono fun n hn y hy => ?_⟩
     rw [← hXscalar]

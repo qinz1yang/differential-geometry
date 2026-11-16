@@ -33,7 +33,7 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.R
 
 theorem localDiffeo_single {c : ℝ} (hsm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U)
     (hinj : Set.InjOn φ U)
-    (h0 : ∀ p ∈ (U : Set Hm.Carrier), metricPullbackError Hm (postMetric F.observation s) c φ 0 p < 1) :
+    (h0 : ∀ p ∈ (U : Set Hm.Carrier), Geometry.Hyperbolic.ckErr Hm (postMetric F.observation s) c φ 0 p < 1) :
     IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fun x : U => φ x) ∧
       Function.Injective (fun x : U => φ x) := by
   have hcm : ContMDiff (𝓡 3) (𝓡 3) ∞ (fun x : U => φ x) :=
@@ -57,19 +57,19 @@ theorem localDiffeo_single {c : ℝ} (hsm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ
 
 theorem metric_abs_le_single (hs : 0 < s)
     (hck : ∀ k : ℕ, k ≤ 2 → ∀ p ∈ riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹),
-      metricPullbackError Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
+      Geometry.Hyperbolic.ckErr Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
     (p : Hm.Carrier) (hp : p ∈ riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹))
     (v : TangentSpace (𝓡 3) p) :
     |(scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s)).inner
         (φ p) (mfderiv (𝓡 3) (𝓡 3) φ p v) (mfderiv (𝓡 3) (𝓡 3) φ p v) -
         Hm.metric.inner p v v| ≤ δ * Hm.metric.inner p v v := by
   have herr := hck 0 (Nat.zero_le _) p hp
-  have hscale : metricPullbackError Hm (postMetric F.observation s) s⁻¹ φ 0 p =
+  have hscale : Geometry.Hyperbolic.ckErr Hm (postMetric F.observation s) s⁻¹ φ 0 p =
       tensor0SFiberNorm Hm.metric p 2
         (Geometry.Metric.Pullback.rawPullbackError (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s))
           Hm.metric φ p) := by
-    rw [show metricPullbackError Hm (postMetric F.observation s) s⁻¹ φ 0 p =
-        LongTime.metricPullbackError Hm (postMetric F.observation s) s⁻¹ φ 0 p from rfl,
+    rw [show Geometry.Hyperbolic.ckErr Hm (postMetric F.observation s) s⁻¹ φ 0 p =
+        Geometry.Hyperbolic.ckErr Hm (postMetric F.observation s) s⁻¹ φ 0 p from rfl,
       ckErr_eq_scale Hm (postMetric F.observation s) s⁻¹ (inv_pos.mpr hs) φ 0 p,
       ckErr_one_eq_raw Hm
         (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s)) φ 0 p]
@@ -95,7 +95,7 @@ theorem metric_abs_le_single (hs : 0 < s)
 
 theorem metric_lower_single (hs : 0 < s)
     (hck : ∀ k : ℕ, k ≤ 2 → ∀ p ∈ riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹),
-      metricPullbackError Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
+      Geometry.Hyperbolic.ckErr Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
     (p : Hm.Carrier) (hp : p ∈ riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹))
     (v : TangentSpace (𝓡 3) p) :
     (1 - δ) * Hm.metric.inner p v v ≤
@@ -106,7 +106,7 @@ theorem metric_lower_single (hs : 0 < s)
 
 theorem metric_upper_single (hs : 0 < s)
     (hck : ∀ k : ℕ, k ≤ 2 → ∀ p ∈ riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹),
-      metricPullbackError Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
+      Geometry.Hyperbolic.ckErr Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
     (p : Hm.Carrier) (hp : p ∈ riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹))
     (v : TangentSpace (𝓡 3) p) :
     (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s)).inner
@@ -242,7 +242,7 @@ theorem curvature_bridge_single (hsm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U)
       Function.Injective (fun x : U => φ x))
     (hU : riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹) ⊆ U)
     (hck : ∀ k : ℕ, k ≤ 2 → ∀ p ∈ riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹),
-      metricPullbackError Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
+      Geometry.Hyperbolic.ckErr Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
     (gb : SmoothRiemannianMetric (𝓡 3) (postStage F.observation s).Carrier)
     (hgb : ∀ w, localPullInner (I := 𝓡 3) (J := 𝓡 3) gb φ w =
       (s⁻¹ : ℝ) • localPullInner (I := 𝓡 3) (J := 𝓡 3) (postMetric F.observation s) φ w)
@@ -260,7 +260,7 @@ theorem curvature_bridge_single (hsm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U)
     gb Hm.metric q (f := φ) (h := φ) (p := z) (n := 2)
     hzint BoundarylessManifold.isInteriorPoint rfl hφ hφ (fun _ _ => rfl) hgerm j hj
   have herr := hck j hj z hz
-  unfold metricPullbackError at herr
+  unfold Geometry.Hyperbolic.ckErr at herr
   simp only [← hgb] at herr
   rw [key]
   exact herr
@@ -270,7 +270,7 @@ theorem hUp_single (hs : 0 < s) (hsm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U)
       Function.Injective (fun x : U => φ x))
     (hU : riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹) ⊆ U)
     (hck : ∀ k : ℕ, k ≤ 2 → ∀ p ∈ riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹),
-      metricPullbackError Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
+      Geometry.Hyperbolic.ckErr Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
     (hδ : 0 < δ) (hacc : δ ≤ 1 / 10000)
     (y : Hm.Carrier) (hy : y ∈ riemannianBallOf Hm.metric Hm.basepoint δ⁻¹) :
     ¬ SectionalBoundedBelowAt (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s))
@@ -333,7 +333,7 @@ theorem hLow_single (Hm : FiniteVolumeHyperbolicModel.{u}) :
         Function.Injective (fun x : U => φ x)) →
       riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹) ⊆ U →
       (∀ k : ℕ, k ≤ 2 → ∀ p ∈ riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹),
-        metricPullbackError Hm (postMetric F.observation s) s⁻¹ φ k p < δ) →
+        Geometry.Hyperbolic.ckErr Hm (postMetric F.observation s) s⁻¹ φ k p < δ) →
       0 < δ → δ ≤ 1 / 10000 →
       ∀ y ∈ riemannianBallOf Hm.metric Hm.basepoint δ⁻¹,
       ∀ q ∈ riemannianBallOf (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s))

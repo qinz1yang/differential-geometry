@@ -276,7 +276,7 @@ theorem hKcap (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfi
   have hroom : ‖z.val‖ + 2 * (2 * A) < 32 * (Dc + 1) + 1 := by
     change ‖x.val‖ + 2 * (2 * A) < _
     rw [hDc]; linarith only [hxr, hDcap1, hA]
-  have hsubL := ball_subset_image_window (scaleMetric q hq L.metric) _ hΞloc.1 hΞloc.2
+  have hsubL := Geometry.Neck.StandardCap.ball_subset_image_window (scaleMetric q hq L.metric) _ hΞloc.1 hΞloc.2
     (fun w hw v => by
       have h := (hcontrol w hw v).1
       first

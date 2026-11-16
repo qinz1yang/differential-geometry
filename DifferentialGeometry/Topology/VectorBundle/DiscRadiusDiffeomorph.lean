@@ -111,7 +111,7 @@ theorem mfderiv_fiberRadiusSquared_level_ne_zero {R : ℝ} (hR : 0 < R)
     rw [heq]
     convert (((hasDerivAt_id (0 : ℝ)).const_add 1).pow 2).mul_const (R ^ 2) using 1 <;>
       norm_num
-  apply DifferentialGeometry.Geometry.Collapse.mfderiv_ne_zero_of_curve
+  apply Manifold.mfderiv_ne_zero_of_curve
     (contMDiff_fiberRadiusSquared.mdifferentiable (by norm_num) z)
     (by simp [γ]) (hγ.mdifferentiable (by norm_num) 0) hder
   positivity

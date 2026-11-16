@@ -34,7 +34,7 @@ theorem multiplicity_ratio_nonneg (K r₁ r₂ : ℝ) (hK : K < 0) (h₁ : 0 < r
 section Families
 
 variable (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ} (hβ2 : 0 < β 2)
-  (hβ2s : β 2 ≤ 1 / 10 ^ 7) (hL2 : Λ.L 2 ≤ R * β 2) (hLp : 8 * R / β 2 ≤ planePeriod Λ)
+  (hβ2s : β 2 ≤ 1 / 10 ^ 7) (hL2 : Λ.L 2 ≤ R * β 2) (hLp : 8 * R / β 2 ≤ FlatTorus.planePeriod Λ)
   (hβ3 : β 3 ≤ 3 / 20)
 
 include hR hβ2 hβ2s hL2 hLp hβ3 in
@@ -119,7 +119,7 @@ def torFamilyE (hb : b ≤ 1 / 6) (hs : s ≤ 1 / 7) (hbs : b + s ≤ 1 / 100) :
   circle_cutoff_eq := fun j _ => rfl
   slim_cutoff_eq := fun j hj => absurd hj (notMem_empty j)
   sectional_buffer := fun _ _ _ _ y _ =>
-    torMetric_sectional Λ y (neg_nonpos.mpr (inv_nonneg.mpr (sq_nonneg _)))
+    FlatTorus.torMetric_sectional Λ y (neg_nonpos.mpr (inv_nonneg.mpr (sq_nonneg _)))
   edge_coarse := fun j hj => absurd hj (notMem_empty j)
 
 end Families

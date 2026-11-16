@@ -125,7 +125,7 @@ theorem euler_ne_zero_of_three_cones (d : SeifertData) (hclosed : d.ports = 0)
     simp only [Fin.sum_univ_three]
     norm_num at hχ ⊢
     linarith
-  have h := sum_div_ne_zero_of_three_cones _ _ hp hcop hsum
+  have h := Analysis.sum_div_ne_zero_of_three_cones _ _ hp hcop hsum
   norm_num [Fin.sum_univ_three] at h
   norm_num [euler, hl, hn]
   contrapose! h

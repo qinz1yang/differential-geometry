@@ -237,7 +237,7 @@ theorem exists_uniform_metricDerivNorm_time_lipschitz_of_finite_ricci_bounds
         (mul_le_mul_of_nonneg_left (hnorm q (by omega) hq r hrc y hy) hc.1) le_rfl)
       simp only [Lq, ite_eq_right hzero]
       exact mul_le_mul_of_nonneg_left hh' (by norm_num)
-  have hlip := metricDerivNorm_le_of_closed_evolution S.base.metric 0 θ hgram R q Ev U
+  have hlip := Geometry.Metric.metricDerivNorm_le_of_closed_evolution S.base.metric 0 θ hgram R q Ev U
     (Lq q) (hLq q) hev hEv s hs t ht x hx
   have hsum : Lq q ≤ ∑ a ∈ Finset.range (N + 1), Lq a :=
     Finset.single_le_sum (fun a _ => hLq a) (Finset.mem_range.mpr (by omega))

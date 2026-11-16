@@ -99,7 +99,7 @@ theorem exists_prepared_time_bounded_ball
       riemannianEDistOf (H.stageMetric (H.activeStage t) t) p x ≤ ENNReal.ofReal (d0 * r) := by
     have hx' : riemannianEDistOf (H.stageMetric (H.activeStage t) t) y x <
         ENNReal.ofReal (Rad / Real.sqrt Q) := hx
-    exact seed_closedBall_distance (H.stageMetric (H.activeStage t) t)
+    exact Geometry.Metric.seed_closedBall_distance (H.stageMetric (H.activeStage t) t)
       hHpos hr hRad.le hdCenter hfit hcenter x hx'.le
   have hpointX (x : (H.stageAt t).Carrier) (hx : x ∈ U) :=
     hpointN n t p r ((le_max_right _ _).trans ht) htime hsmall hvol hguard

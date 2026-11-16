@@ -59,7 +59,7 @@ theorem exists_eventually_relative_scalar_derivative_bounds_of_metric_cp_converg
     (I := ThreeModel) (M := standardCapWindow D) B hB
   refine ⟨C, hC, ?_⟩
   intro J age hage S hS hcarrier hregular hjets hconv X _ _ _ _ gflow Phi hPhi q birth hq hmetric
-  have hlower := eventually_half_lt_metricScalarAt_of_metric_cp_convergence hrD hN
+  have hlower := Geometry.Neck.StandardCap.eventually_half_lt_metricScalarAt_of_metric_cp_convergence hrD hN
     (fun i => (S i).base.metric (age i)) hconv
   filter_upwards [hlower] with i hi
   intro y hy
@@ -135,7 +135,7 @@ theorem exists_uniform_relative_scalar_derivative_bounds_of_terminal_metric_cp_c
     (E := ThreeSpace) B (zero_le_one.trans hB)
   refine ⟨C, hC, ?_⟩
   intro D r hrD N hN J age hage S hS hcarrier hregular hconv X _ _ _ _ gflow Phi hPhi q birth hq hmetric
-  have hlower := eventually_half_lt_metricScalarAt_of_metric_cp_convergence hrD (by omega : 2 ≤ N)
+  have hlower := Geometry.Neck.StandardCap.eventually_half_lt_metricScalarAt_of_metric_cp_convergence hrD (by omega : 2 ≤ N)
     (fun i => (S i).base.metric (age i)) hconv
   filter_upwards [hlower, hjets D r hrD N hN (fun i => (S i).base.metric (age i)) hconv] with i hi hji
   intro y hy

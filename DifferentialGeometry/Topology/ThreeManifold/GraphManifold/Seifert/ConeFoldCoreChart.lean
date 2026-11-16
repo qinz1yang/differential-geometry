@@ -25,9 +25,9 @@ theorem discInv_im_pos {a w : ℂ} (ha : 0 < a.im) (hw : ‖w‖ < 1) : 0 < (dis
   nlinarith
 
 theorem discInv_coneDisc {a ζ : ℂ} (ha : 0 < a.im) (hζ : 0 < ζ.im) :
-    discInv a (coneDisc a ζ) = ζ := by
-  have e := mul_one_sub_coneDisc ha hζ
-  have h1 : 1 - coneDisc a ζ ≠ 0 := one_sub_ne_of_norm_lt (norm_coneDisc_lt_one ha hζ)
+    discInv a (Geometry.Hyperbolic.coneDisc a ζ) = ζ := by
+  have e := Geometry.Hyperbolic.mul_one_sub_coneDisc ha hζ
+  have h1 : 1 - Geometry.Hyperbolic.coneDisc a ζ ≠ 0 := one_sub_ne_of_norm_lt (Geometry.Hyperbolic.norm_coneDisc_lt_one ha hζ)
   rw [discInv, ← e, mul_div_cancel_right₀ _ h1]
 
 theorem hasDerivAt_discInv (a : ℂ) {w : ℂ} (hw : ‖w‖ < 1) :
@@ -201,12 +201,12 @@ namespace ConeShape
 
 variable (σ : ConeShape)
 
-def coreMap (z : ℂ) : ℂ := coneDisc coreHyp (σ.fermiChart z)
+def coreMap (z : ℂ) : ℂ := Geometry.Hyperbolic.coneDisc coreHyp (σ.fermiChart z)
 
 def coreInv (w : ℂ) : ℂ := σ.chartInv (discInv coreHyp w)
 
 theorem norm_coreMap_lt_one {z : ℂ} (hz : 0 < z.im) : ‖σ.coreMap z‖ < 1 :=
-  norm_coneDisc_lt_one coreHyp_im_pos (σ.fermiChart_im_pos hz)
+  Geometry.Hyperbolic.norm_coneDisc_lt_one coreHyp_im_pos (σ.fermiChart_im_pos hz)
 
 theorem coreInv_im_pos {w : ℂ} (hw : ‖w‖ < 1) : 0 < (σ.coreInv w).im :=
   σ.chartInv_im_pos (discInv_im_pos coreHyp_im_pos hw)
@@ -230,7 +230,7 @@ theorem hasDerivAt_coreMap {z : ℂ} (hz : 0 < z.im) :
     rw [← Complex.ofReal_sub, σ.rightFoot_sub_leftFoot]; norm_num
   apply mul_ne_zero
   · exact div_ne_zero (sub_conj_self_ne coreHyp_im_pos)
-      (pow_ne_zero 2 (sub_conj_ne_zero coreHyp_im_pos hY))
+      (pow_ne_zero 2 (Geometry.Hyperbolic.sub_conj_ne_zero coreHyp_im_pos hY))
   · exact div_ne_zero (mul_ne_zero hk hd) (pow_ne_zero 2 (σ.rightFoot_sub_ne hz))
 
 theorem hasDerivAt_coreInv {w : ℂ} (hw : ‖w‖ < 1) :
@@ -296,10 +296,10 @@ end ConeShape
 namespace ConeLayout
 
 theorem normSq_coneDisc_coreHyp (ζ : ℂ) :
-    normSq (coneDisc coreHyp ζ) =
+    normSq (Geometry.Hyperbolic.coneDisc coreHyp ζ) =
       ((ζ.re + 201 / 1000) ^ 2 + (ζ.im - 49 / 50) ^ 2) /
         ((ζ.re + 201 / 1000) ^ 2 + (ζ.im + 49 / 50) ^ 2) := by
-  rw [normSq_coneDisc, normSq_apply, normSq_apply]
+  rw [Geometry.Hyperbolic.normSq_coneDisc, normSq_apply, normSq_apply]
   simp [coreHyp]
   ring_nf
 
@@ -307,9 +307,9 @@ theorem denom_pos {ζ : ℂ} (hζ : 0 < ζ.im) :
     0 < (ζ.re + 201 / 1000) ^ 2 + (ζ.im + 49 / 50) ^ 2 := by positivity
 
 theorem norm_lt_of_inner_core {ζ : ℂ} (hζ : 0 < ζ.im)
-    (h : normSq (ζ - coreCentre) < coreInner ^ 2) : ‖coneDisc coreHyp ζ‖ < 17 / 200 := by
+    (h : normSq (ζ - coreCentre) < coreInner ^ 2) : ‖Geometry.Hyperbolic.coneDisc coreHyp ζ‖ < 17 / 200 := by
   rw [normSq_sub_coreCentre, coreInner] at h
-  have hsq : normSq (coneDisc coreHyp ζ) < (17 / 200) ^ 2 := by
+  have hsq : normSq (Geometry.Hyperbolic.coneDisc coreHyp ζ) < (17 / 200) ^ 2 := by
     rw [normSq_coneDisc_coreHyp, div_lt_iff₀ (denom_pos hζ)]
     have hY : 828 / 1000 < ζ.im := by nlinarith [sq_nonneg (-ζ.re - 201 / 1000)]
     nlinarith [sq_nonneg (ζ.re + 201 / 1000)]
@@ -317,15 +317,15 @@ theorem norm_lt_of_inner_core {ζ : ℂ} (hζ : 0 < ζ.im)
   exact lt_of_pow_lt_pow_left₀ 2 (by norm_num) hsq
 
 theorem le_norm_of_inner_core {ζ : ℂ} (hζ : 0 < ζ.im)
-    (h : 17 / 200 ≤ ‖coneDisc coreHyp ζ‖) : coreInner ^ 2 ≤ normSq (ζ - coreCentre) := by
+    (h : 17 / 200 ≤ ‖Geometry.Hyperbolic.coneDisc coreHyp ζ‖) : coreInner ^ 2 ≤ normSq (ζ - coreCentre) := by
   by_contra hlt
   push Not at hlt
   have := norm_lt_of_inner_core hζ hlt
   linarith
 
-theorem outer_core_of_norm_le {ζ : ℂ} (hζ : 0 < ζ.im) (h : ‖coneDisc coreHyp ζ‖ ≤ 89 / 1000) :
+theorem outer_core_of_norm_le {ζ : ℂ} (hζ : 0 < ζ.im) (h : ‖Geometry.Hyperbolic.coneDisc coreHyp ζ‖ ≤ 89 / 1000) :
     normSq (ζ - coreCentre) ≤ coreOuter ^ 2 := by
-  have hsq : normSq (coneDisc coreHyp ζ) ≤ (89 / 1000) ^ 2 := by
+  have hsq : normSq (Geometry.Hyperbolic.coneDisc coreHyp ζ) ≤ (89 / 1000) ^ 2 := by
     rw [← Complex.sq_norm]
     exact pow_le_pow_left₀ (norm_nonneg _) h 2
   rw [normSq_coneDisc_coreHyp, div_le_iff₀ (denom_pos hζ)] at hsq

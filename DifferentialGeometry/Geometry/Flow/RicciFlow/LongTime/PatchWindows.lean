@@ -42,7 +42,7 @@ theorem patch_core {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Differential
     (hacc : ∀ j t (ht : t ∈ Icc (dyadicTime T j) (dyadicTime T (j + 1))),
       ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
       ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-        metricPullbackError H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j)
+        Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j)
     (hbudget : ∀ t, start ≤ t → 4 * B * η (dyadicIndex T t) < α t)
     (Ω : TopologicalSpace.Opens (ℝ × H.Carrier)) (t₀ : ℝ) (p₀ : H.Carrier) (j m : ℕ)
     (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1)) (ordered : first ≤ last)

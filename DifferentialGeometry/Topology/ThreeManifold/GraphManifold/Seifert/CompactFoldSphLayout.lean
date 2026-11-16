@@ -33,7 +33,7 @@ theorem re_sphMoeb_nonpos_of_mem {z : ℂ} (hz : z ∈ σ.triangle) :
   set q := sphMoeb (σ.sphTOneTwo : ℂ) (σ.rotTwo z)
   have hq : q = -(exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z) := by
     rw [e]
-    have := EuclidShape.exp_mul_I_mul_exp_neg σ.θ₁
+    have := Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg σ.θ₁
     linear_combination (-q) * this
   rw [hq, neg_re, exp_neg_ofReal_mul_I_sph]
   simp only [mul_re, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, Real.cos_neg,

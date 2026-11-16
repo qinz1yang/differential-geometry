@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.EmbeddingPullback
 public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
 public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
+public import DifferentialGeometry.Geometry.Metric.LocalIsometryCovering
+public import DifferentialGeometry.Geometry.Metric.Path.LengthComparison
 
 @[expose] public section
 
@@ -39,9 +41,9 @@ theorem hlift (H H' : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     (hφemb : IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U' => φ x))
     (hbase : f H.basepoint = φ H'.basepoint)
     (hck : ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R + 2),
-      LongTime.metricPullbackError H gN 1 f 0 p < 1 / 8)
+      Geometry.Hyperbolic.ckErr H gN 1 f 0 p < 1 / 8)
     (hck' : ∀ q ∈ riemannianBallOf H'.metric H'.basepoint (8 * R + 8),
-      LongTime.metricPullbackError H' gN 1 φ 0 q < 1 / 8) :
+      Geometry.Hyperbolic.ckErr H' gN 1 φ 0 q < 1 / 8) :
     ∀ p ∈ riemannianBallOf H.metric H.basepoint R,
       ∃ q ∈ riemannianBallOf H'.metric H'.basepoint (8 * R + 8), φ q = f p := by
   intro p hp
@@ -55,9 +57,9 @@ theorem hlift (H H' : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
   have hfB : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f B := hfU.mono hBU
   have hφB' : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ B' := hφU'.mono hB'U'
   have hinjfB : ∀ y ∈ B, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y) := fun y hy =>
-    injective_mfderiv_of_isSmoothEmbedding f U hfU hfemb y (hBU hy)
+    Geometry.Metric.Pullback.injective_mfderiv_of_isSmoothEmbedding f U hfU hfemb y (hBU hy)
   have hinjφB' : ∀ y ∈ B', Function.Injective (mfderiv (𝓡 3) (𝓡 3) φ y) := fun y hy =>
-    injective_mfderiv_of_isSmoothEmbedding φ U' hφU' hφemb y (hB'U' hy)
+    Geometry.Metric.Pullback.injective_mfderiv_of_isSmoothEmbedding φ U' hφU' hφemb y (hB'U' hy)
   have spf := speed_comparison H gN f B hfB hinjfB hck
   have spφ := speed_comparison H' gN φ B' hφB' hinjφB' hck'
   set F : B' → N := fun z => φ z with hFdef
@@ -152,7 +154,7 @@ theorem hlift (H H' : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
       intro t ht η hη
       have hγt : ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 3) 1 (f ∘ γ0) (Icc 0 t) :=
         hγsm.mono (Icc_subset_Icc le_rfl ht.2)
-      have hη1 := isPathLiftOn_contMDiffOn_one hFld hγt hη
+      have hη1 := IsPathLiftOn.contMDiffOn_one hFld hγt hη
       have hηd : ∀ᵐ s ∂MeasureTheory.volume.restrict (Ioo 0 t),
           MDifferentiableAt 𝓘(ℝ, ℝ) (𝓡 3) η s :=
         (MeasureTheory.ae_restrict_mem measurableSet_Ioo).mono fun s hs =>
@@ -162,7 +164,7 @@ theorem hlift (H H' : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
           ((2 : NNReal) : ENNReal) * pathELength (𝓡 3) (f ∘ γ0) 0 1 := by
         calc pathELength (𝓡 3) η 0 t
             ≤ ((2 : NNReal) : ENNReal) * pathELength (𝓡 3) (F ∘ η) 0 t :=
-              pathELength_le_comp F 2 hηd
+              Manifold.pathELength_le_comp_of_enorm_mfderiv_le F 2 hηd
                 (Filter.Eventually.of_forall fun s => (hFsm (η s)).mdifferentiableAt hinf)
                 (Filter.Eventually.of_forall fun s => by
                   rw [hnX, hnN]

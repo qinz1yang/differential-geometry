@@ -10,7 +10,6 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace DifferentialGeometry.Geometry.SphericalCyclic
 
@@ -40,7 +39,7 @@ theorem exists_coprime_toCircle (p : ℕ) [NeZero p] (u : Circle)
 theorem lensPairRotation_zpowers_of_primitive_roots (p : ℕ) [NeZero p] (u v : Circle)
     (hu : IsPrimitiveRoot u p) (hv : IsPrimitiveRoot v p) :
     ∃ q : ℤ, ∃ hpq : IsCoprime (p : ℤ) q,
-      Subgroup.zpowers (lensPairRotation u v) = (lensSpaceFormGroup p q hpq).group := by
+      Subgroup.zpowers (Topology.ThreeManifold.lensPairRotation u v) = (Topology.ThreeManifold.lensSpaceFormGroup p q hpq).group := by
   obtain ⟨a, ha, hua⟩ := exists_coprime_toCircle p u hu
   obtain ⟨b, hb, hvb⟩ := exists_coprime_toCircle p v hv
   let ua : (ZMod p)ˣ := ((ZMod.isUnit_iff_coprime a p).mpr ha).unit
@@ -57,11 +56,11 @@ theorem lensPairRotation_zpowers_of_primitive_roots (p : ℕ) [NeZero p] (u v : 
   have hqa : (q : ZMod p) * (a : ZMod p) = (b : ZMod p) := by
     rw [hq, ← hau, ← hub]
     simp [r]
-  have haction : lensSpaceFormAction p q (Multiplicative.ofAdd (a : ZMod p)) =
-      lensPairRotation u v := by
-    rw [lensSpaceFormAction_apply, toAdd_ofAdd, hqa, hua, hvb]
-  have hfirst : Subgroup.zpowers (lensPairRotation u v) ≤
-      (lensSpaceFormGroup p q hpq).group := by
+  have haction : Topology.ThreeManifold.lensSpaceFormAction p q (Multiplicative.ofAdd (a : ZMod p)) =
+      Topology.ThreeManifold.lensPairRotation u v := by
+    rw [Topology.ThreeManifold.lensSpaceFormAction_apply, toAdd_ofAdd, hqa, hua, hvb]
+  have hfirst : Subgroup.zpowers (Topology.ThreeManifold.lensPairRotation u v) ≤
+      (Topology.ThreeManifold.lensSpaceFormGroup p q hpq).group := by
     apply Subgroup.zpowers_le.mpr
     exact MonoidHom.mem_range.mpr ⟨Multiplicative.ofAdd (a : ZMod p), haction⟩
   let i := (ua⁻¹ : ZMod p).val
@@ -72,22 +71,22 @@ theorem lensPairRotation_zpowers_of_primitive_roots (p : ℕ) [NeZero p] (u v : 
     rw [show (i : ZMod p) = (ua⁻¹ : ZMod p) from ZMod.natCast_zmod_val _, ← hub, hq]
     simp [r, mul_comm]
   have hpair (n : ℕ) :
-      (lensPairRotation u v) ^ n = lensPairRotation (u ^ n) (v ^ n) := by
+      (Topology.ThreeManifold.lensPairRotation u v) ^ n = Topology.ThreeManifold.lensPairRotation (u ^ n) (v ^ n) := by
     induction n with
-    | zero => simpa using lensPairRotation_one.symm
-    | succ n hn => rw [pow_succ, hn, pow_succ, pow_succ, lensPairRotation_mul]
-  have hstandard : (lensPairRotation u v) ^ i =
-      lensSpaceFormAction p q (Multiplicative.ofAdd 1) := by
+    | zero => simpa using Topology.ThreeManifold.lensPairRotation_one.symm
+    | succ n hn => rw [pow_succ, hn, pow_succ, pow_succ, Topology.ThreeManifold.lensPairRotation_mul]
+  have hstandard : (Topology.ThreeManifold.lensPairRotation u v) ^ i =
+      Topology.ThreeManifold.lensSpaceFormAction p q (Multiplicative.ofAdd 1) := by
     rw [hpair, ← hua, ← hvb,
       ← AddChar.map_nsmul_eq_pow (ZMod.toCircle (N := p)) i (a : ZMod p),
       ← AddChar.map_nsmul_eq_pow (ZMod.toCircle (N := p)) i (b : ZMod p),
       nsmul_eq_mul, nsmul_eq_mul, hia, hib]
-    simp only [lensSpaceFormAction_apply, toAdd_ofAdd, mul_one]
+    simp only [Topology.ThreeManifold.lensSpaceFormAction_apply, toAdd_ofAdd, mul_one]
   refine ⟨q, hpq, le_antisymm hfirst ?_⟩
-  rw [lensSpaceFormGroup_group_eq_zpowers]
+  rw [Topology.ThreeManifold.lensSpaceFormGroup_group_eq_zpowers]
   apply Subgroup.zpowers_le.mpr
   rw [← hstandard]
-  exact (Subgroup.zpowers (lensPairRotation u v)).pow_mem
-    (Subgroup.mem_zpowers (lensPairRotation u v)) i
+  exact (Subgroup.zpowers (Topology.ThreeManifold.lensPairRotation u v)).pow_mem
+    (Subgroup.mem_zpowers (Topology.ThreeManifold.lensPairRotation u v)) i
 
 end DifferentialGeometry.Geometry.SphericalCyclic

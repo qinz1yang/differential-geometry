@@ -35,7 +35,7 @@ def cutPresentation (M : ConnectedClosedOrientedManifold.{u} 3)
     (F : CollaredTorusFamily M.Carrier) : DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation (NoCuts.carrier M) :=
   haveI : Nonempty (cutCarrier F).Carrier := cutCarrier_nonempty F
   let D : (cutCarrier F).Components :=
-    (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.nonempty_components_of_nonempty (cutCarrier F)).some
+    (CompactCarrier.nonempty_components_of_nonempty (cutCarrier F)).some
   have hleft : ∀ i : Fin F.count, ∃ j, (cutPairing F).gluing.left i ⊆ (D.piece j : Set _) :=
     fun i => exists_owner F D (isPreconnected_range (continuous_sideTorus F i neg_one_eq_one_or_eq_neg_one))
       ⟨_, ⟨1, rfl⟩⟩

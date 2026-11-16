@@ -97,8 +97,8 @@ theorem ckErr_metric_change (gA gB : SmoothRiemannianMetric (𝓡 3) N) {cA cB :
       ∀ x : U, ∀ q : ℕ, q ≤ p → metricDerivNorm (I := 𝓡 3) q A gBase gBase x ≤ ε)
     (hN : ∀ y : N, ∀ j : ℕ, j ≤ p → metricDerivNorm (I := 𝓡 3) j (scaleMetric cB hcB gB)
       (scaleMetric cA hcA gA) (scaleMetric cA hcA gA) y ≤ δ)
-    (hA : ∀ j : ℕ, j ≤ p → ∀ x ∈ U, metricPullbackError H₁ gA cA f j x ≤ δ) :
-    ∀ j : ℕ, j ≤ p → ∀ x ∈ U, metricPullbackError H₁ gB cB f j x ≤ ε := by
+    (hA : ∀ j : ℕ, j ≤ p → ∀ x ∈ U, Geometry.Hyperbolic.ckErr H₁ gA cA f j x ≤ δ) :
+    ∀ j : ℕ, j ≤ p → ∀ x ∈ U, Geometry.Hyperbolic.ckErr H₁ gB cB f j x ≤ ε := by
   intro j hj x hx
   have hinj : ∀ y ∈ U, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y) := fun y hy =>
     (ckErr0_immersion H₁ gA cA f y ((hA 0 (Nat.zero_le _) y hy).trans_lt hδ1)).2
@@ -178,7 +178,7 @@ theorem ckErr_heq (H₁ : FiniteVolumeHyperbolicModel.{u}) {A B : OrientedThreeS
     (h : A = B) {gA : A.Metric} {gB : B.Metric} (hg : HEq gA gB)
     {qA : H₁.Carrier → A.Carrier} {qB : H₁.Carrier → B.Carrier} (hq : HEq qA qB) (c : ℝ)
     (j : ℕ) (x : H₁.Carrier) :
-    metricPullbackError H₁ gA c qA j x = metricPullbackError H₁ gB c qB j x := by
+    Geometry.Hyperbolic.ckErr H₁ gA c qA j x = Geometry.Hyperbolic.ckErr H₁ gB c qB j x := by
   subst h; cases hg; cases hq; rfl
 
 theorem contMDiffOn_heq {H₁ : FiniteVolumeHyperbolicModel.{u}} {A B : OrientedThreeStage.{u}}
@@ -200,10 +200,10 @@ theorem ckTransfer (O : ObservationTower P g) :
       ∀ (H₁ : FiniteVolumeHyperbolicModel.{u}) (U : TopologicalSpace.Opens H₁.Carrier)
         (q : H₁.Carrier → (postStage O t).Carrier) (q' : H₁.Carrier → (postStage O s).Carrier),
         HEq q q' → ContMDiffOn (𝓡 3) (𝓡 3) ∞ q U → Set.InjOn q U →
-        ((∀ j : ℕ, j ≤ p → ∀ x ∈ U, metricPullbackError H₁ (postMetric O t) t⁻¹ q j x ≤ δ) →
-          ∀ j : ℕ, j ≤ p → ∀ x ∈ U, metricPullbackError H₁ (postMetric O s) s⁻¹ q' j x ≤ ε) ∧
-        ((∀ j : ℕ, j ≤ p → ∀ x ∈ U, metricPullbackError H₁ (postMetric O s) s⁻¹ q' j x ≤ δ) →
-          ∀ j : ℕ, j ≤ p → ∀ x ∈ U, metricPullbackError H₁ (postMetric O t) t⁻¹ q j x ≤ ε) := by
+        ((∀ j : ℕ, j ≤ p → ∀ x ∈ U, Geometry.Hyperbolic.ckErr H₁ (postMetric O t) t⁻¹ q j x ≤ δ) →
+          ∀ j : ℕ, j ≤ p → ∀ x ∈ U, Geometry.Hyperbolic.ckErr H₁ (postMetric O s) s⁻¹ q' j x ≤ ε) ∧
+        ((∀ j : ℕ, j ≤ p → ∀ x ∈ U, Geometry.Hyperbolic.ckErr H₁ (postMetric O s) s⁻¹ q' j x ≤ δ) →
+          ∀ j : ℕ, j ≤ p → ∀ x ∈ U, Geometry.Hyperbolic.ckErr H₁ (postMetric O t) t⁻¹ q j x ≤ ε) := by
   intro p ε hε
   obtain ⟨δc, hδc, habs⟩ := Convergence.ckComp_abstract (E := EuclideanSpace ℝ (Fin 3)) (I := 𝓡 3) p hε
   set δ := min δc (1 / 2) with hδdef
@@ -233,9 +233,9 @@ theorem ckTransfer (O : ObservationTower P g) :
   let qQ : H₁.Carrier → Q.Carrier := fun x => cast (congrArg OrientedThreeStage.Carrier eT) (q x)
   have hq1 : HEq q qQ := heq_cast_comp eT q
   have hq2 : HEq q' qQ := hqq'.symm.trans hq1
-  have hcT : ∀ j x, metricPullbackError H₁ (postMetric O t) t⁻¹ q j x = metricPullbackError H₁ (G t) t⁻¹ qQ j x :=
+  have hcT : ∀ j x, Geometry.Hyperbolic.ckErr H₁ (postMetric O t) t⁻¹ q j x = Geometry.Hyperbolic.ckErr H₁ (G t) t⁻¹ qQ j x :=
     fun j x => ckErr_heq H₁ eT hGT hq1 _ j x
-  have hcS : ∀ j x, metricPullbackError H₁ (postMetric O s) s⁻¹ q' j x = metricPullbackError H₁ (G s) s⁻¹ qQ j x :=
+  have hcS : ∀ j x, Geometry.Hyperbolic.ckErr H₁ (postMetric O s) s⁻¹ q' j x = Geometry.Hyperbolic.ckErr H₁ (G s) s⁻¹ qQ j x :=
     fun j x => ckErr_heq H₁ eS hGS hq2 _ j x
   have hQs : ContMDiffOn (𝓡 3) (𝓡 3) ∞ qQ U := contMDiffOn_heq eT hq1 _ hqs
   have hQi : Set.InjOn qQ U := injOn_heq eT hq1 _ hqi

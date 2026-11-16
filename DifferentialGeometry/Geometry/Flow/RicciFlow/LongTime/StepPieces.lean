@@ -34,16 +34,16 @@ theorem good_comp_isometry (H : FiniteVolumeHyperbolicModel.{u})
     (hφ : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U')
     (hemb : IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U' => φ x))
     (herr : ∀ k : ℕ, k ≤ ⌈β⁻¹⌉₊ →
-      ∀ y ∈ e '' riemannianBallOf H.metric H.basepoint (2 * β⁻¹), metricPullbackError H gN c φ k y < β) :
+      ∀ y ∈ e '' riemannianBallOf H.metric H.basepoint (2 * β⁻¹), Geometry.Hyperbolic.ckErr H gN c φ k y < β) :
     ∃ U : Opens H.Carrier,
       riemannianBallOf H.metric H.basepoint (2 * β⁻¹) ⊆ U ∧
       ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fun x => φ (e x)) U ∧
       IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => φ (e x)) ∧
       ∀ k : ℕ, k ≤ ⌈β⁻¹⌉₊ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * β⁻¹),
-        metricPullbackError H gN c (fun x => φ (e x)) k p < β := by
+        Geometry.Hyperbolic.ckErr H gN c (fun x => φ (e x)) k p < β := by
   let U : Opens H.Carrier := ⟨e ⁻¹' U', U'.isOpen.preimage he.continuous⟩
   have hinj : ∀ y ∈ U', Function.Injective (mfderiv (𝓡 3) (𝓡 3) φ y) :=
-    injective_mfderiv_of_isSmoothEmbedding φ U' hφ hemb
+    Geometry.Metric.Pullback.injective_mfderiv_of_isSmoothEmbedding φ U' hφ hemb
   refine ⟨U, fun x hx => hU' ⟨x, hx, rfl⟩, ?_, ?_, fun k hk p hp => ?_⟩
   · exact hφ.comp he.contMDiffOn (fun x hx => hx)
   · let Φ := (isoDiffeo e he he').toPartialDiffeomorph
@@ -62,7 +62,7 @@ theorem good_comp_isometry (H : FiniteVolumeHyperbolicModel.{u})
       rw [hW]; exact hemb
     exact hemb'.comp_diffeomorph (PartialDiffeomorph.toOpensDiffeo Φ hUΦ)
   · have hep : e p ∈ U' := hU' ⟨p, hp, rfl⟩
-    change LongTime.metricPullbackError H gN c (fun q => φ (e q)) k p < β
+    change Geometry.Hyperbolic.ckErr H gN c (fun q => φ (e q)) k p < β
     rw [ckErr_comp_isometry_source H H e he he' hiso gN U' φ hφ hinj c hc k p hep]
     exact herr k hk (e p) ⟨p, hp, rfl⟩
 
@@ -71,7 +71,7 @@ theorem isotopy (H : FiniteVolumeHyperbolicModel.{u})
       IsCompact D → D ⊆ A.cover → 0 < ε → ∃ δ : ℝ, 0 < δ ∧
         ∀ (F : H.Carrier → H.Carrier) (O : Set H.Carrier), IsOpen O → D ⊆ O →
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ F O → CkCloseInAtlas A D (k + 1) δ F →
-          ∀ j : ℕ, j ≤ k → ∀ q ∈ D, metricPullbackError H H.metric 1 F j q ≤ ε)
+          ∀ j : ℕ, j ≤ k → ∀ q ∈ D, Geometry.Hyperbolic.ckErr H H.metric 1 F j q ≤ ε)
     (A : CkAtlas (𝓡 3) H.Carrier) (D D' : Set H.Carrier) (B : Opens H.Carrier)
     (hD'c : IsCompact D') (hD'D : D' ⊆ interior D) (hD'A : D' ⊆ A.cover) (k : ℕ)
     {ε : ℝ} (hε : 0 < ε) :
@@ -93,7 +93,7 @@ theorem isotopy (H : FiniteVolumeHyperbolicModel.{u})
       (∀ p, Ψ 0 0 p = p) ∧
       (∀ μ p, p ∉ riemannianBallOf H.metric H.basepoint ρ → Ψ μ 0 p = p) ∧
       (∀ μ ∈ Icc (0 : ℝ) 1, ∀ j : ℕ, j ≤ k → ∀ p ∈ (B : Set H.Carrier),
-        metricPullbackError H H.metric 1 (fun x => Ψ μ 0 x) j p ≤ ε) ∧
+        Geometry.Hyperbolic.ckErr H H.metric 1 (fun x => Ψ μ 0 x) j p ≤ ε) ∧
       (∀ p, Ψ 1 0 p ∈ D → f (Ψ 1 0 p) = φ (e p)) := by
   obtain ⟨ε₀, hε₀, hS80⟩ := ckErr_of_chartJets H hchart A D D' B hD'c hD'D hD'A k hε
   refine ⟨ε₀, hε₀, fun Ψ W C ρ N f φ U' e hΨ hid hgrp hC hCρ hW hjets hloc hf hΨ1 => ?_⟩

@@ -70,14 +70,14 @@ theorem arg_mem_Icc_of_sides {w : ℂ} {θ : ℝ} (hθ0 : 0 < θ) (hθ : θ ≤ 
   have := (div_pos_iff_of_pos_right hn).mp hpos
   linarith
 
-variable {σ : EuclidShape}
+variable {σ : Euclidean.EuclidShape}
 
 theorem triangle_sector_one {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.vertexOne) :
     σ.rotOne z ≠ 0 ∧ -(σ.θ₁ / 2) < arg (σ.rotOne z) ∧ arg (σ.rotOne z) < 3 * σ.θ₁ / 2 := by
   have hne : σ.rotOne z ≠ 0 := by
     intro h
     apply h1
-    rw [EuclidShape.rotOne, neg_eq_zero, mul_eq_zero] at h
+    rw [Euclidean.EuclidShape.rotOne, neg_eq_zero, mul_eq_zero] at h
     rcases h with h | h
     · exact absurd h (Complex.exp_ne_zero _)
     · exact sub_eq_zero.mp h
@@ -93,7 +93,7 @@ theorem triangle_sector_two {z : ℂ} (hz : z ∈ σ.triangle) (h2 : z ≠ σ.ve
   have hne : σ.rotTwo z ≠ 0 := by
     intro h
     apply h2
-    rw [EuclidShape.rotTwo, neg_eq_zero, mul_eq_zero] at h
+    rw [Euclidean.EuclidShape.rotTwo, neg_eq_zero, mul_eq_zero] at h
     rcases h with h | h
     · exact absurd h (Complex.exp_ne_zero _)
     · exact sub_eq_zero.mp h

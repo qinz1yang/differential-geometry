@@ -215,7 +215,7 @@ theorem eventually_buffered_embedding_of_basepoint_volume (k : ℕ) (hk : 2 ≤ 
     obtain ⟨ι, hι, h⟩ := exists_uniform_injOn_expMap_of_basepoint_volume k hk hr₀ hv₀ g hmetric q
       hvol hRm S
     exact ⟨ι, hι, Eventually.of_forall h⟩
-  have hemb := eventually_exists_partialDiffeomorph_ball G hn hG g hmetric f p q hp U hUo hUK hm
+  have hemb := Metric.eventually_exists_partialDiffeomorph_ball G hn hG g hmetric f p q hp U hUo hUK hm
     hf hconv hdist hinjrad R
   have hloc : ∀ᶠ i in atTop, IsLocalDiffeomorphOn 𝓘(ℝ, EuclideanSpace ℝ (Fin k))
       𝓘(ℝ, EuclideanSpace ℝ (Fin k)) m (f i) (ball p R) := by

@@ -528,7 +528,7 @@ theorem exists_fibrePullbackAtlas :
           (F.fibrePullbackPatch B' b hinj y) (F.fibrePullbackPatch B' b hinj y).source ∧
         ContMDiffOn (fibreRestrictionKind B'.kind).model ((SurfaceModel.model B'.kind).prod (𝓡 1)) ∞
           (F.fibrePullbackPatch B' b hinj y).symm (F.fibrePullbackPatch B' b hinj y).target := by
-  refine exists_carrierSurgeryAtlas_of_openCover ((fibreRestrictionKind B'.kind).model)
+  refine Manifold.exists_carrierSurgeryAtlas_of_openCover ((fibreRestrictionKind B'.kind).model)
     (F.fibrePullbackPatch B' b hinj) (F.fibrePullbackPatch_cover B' b hinj)
     (F.fibrePullbackPatch_compatible B' b hinj hsm) ?_
   intro y p hp

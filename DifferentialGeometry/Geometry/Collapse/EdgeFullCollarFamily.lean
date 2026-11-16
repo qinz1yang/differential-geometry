@@ -257,7 +257,7 @@ theorem exists_edge_full_collar_family {β γ : ℝ} (hβ : 0 < β) (hβγ : β 
             ∃ Φ : KleinerLottApprox x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β,
               ∀ y, Φ.toFun y = @planeComparisonMap M (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p)))
                 (fun z => (ρ p)⁻¹ • Q p z) p x Δ (ρ x / ρ p) y) ∧
-          let J := edgeReferenceCoordinates ![f, fun z => F z / ρ p / (ρ z / ρ p)]
+          let J := Comparison.Toponogov.edgeReferenceCoordinates ![f, fun z => F z / ρ p / (ρ z / ρ p)]
           ContMDiffOn I 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) ∞ J (ball x (300 * (ρ x / ρ p))) ∧
           (∀ y ∈ ball x (100 * (ρ x / ρ p)), Function.Surjective (mvfderiv (I := I) J y)) ∧
           (∀ y ∈ ball x (100 * (ρ x / ρ p)), ∀ z ∈ ball x (100 * (ρ x / ρ p)),
@@ -290,7 +290,7 @@ theorem exists_edge_full_collar_family {β γ : ℝ} (hβ : 0 < β) (hβγ : β 
   have hτsmall : τ < 1 / 10000 :=
     (hττ₀.trans (min_le_right _ _)).trans_lt (by norm_num)
   obtain ⟨F, O, hO, hFO, hF0, hFL, -, hcent⟩ :=
-    exists_shared_low_collar_smoothing g hEnorm hA hP hρpos hΔpos hτ hτsmall hQp hdist hheight
+    Metric.exists_shared_low_collar_smoothing g hEnorm hA hP hρpos hΔpos hτ hτsmall hQp hdist hheight
       hcover hpA hborder hbordercover hκ hκΔ
       (fun p hp z hz => hsec p hp z
         (_root_.Metric.ball_subset_ball (by nlinarith only [hΔpos, hρpos p]) hz))

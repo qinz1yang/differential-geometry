@@ -19,9 +19,6 @@ open DifferentialGeometry.Analysis.ODE
 open DifferentialGeometry.RicciFlow.DeTurck
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

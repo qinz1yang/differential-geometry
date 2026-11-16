@@ -173,6 +173,6 @@ theorem exists_uniform_shorter_initial_metric_time_bounds
         (mul_le_mul_of_nonneg_left (hnorm N r hrc y) hc.1) le_rfl)
       simp only [L, ite_eq_right hN]
       exact mul_le_mul_of_nonneg_left hh' (by norm_num)
-  exact metricDerivNorm_le_of_closed_evolution S.base.metric 0 θ hgram (S.base.metric 0)
+  exact Geometry.Metric.metricDerivNorm_le_of_closed_evolution S.base.metric 0 θ hgram (S.base.metric 0)
     N Ev univ (L N) (hL N) hev hEv s hs t ht x (mem_univ x)
 end DifferentialGeometry.RicciFlow

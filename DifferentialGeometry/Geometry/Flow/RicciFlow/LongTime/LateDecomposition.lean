@@ -79,8 +79,8 @@ def hasLateSequenceTests {P : OrientedThreeStage.{u}} {g : P.Metric}
     (∀ j : ℕ, (j : ℝ) < (slices j).time) →
     (∀ j : ℕ, Nonempty (slices j).stage.Carrier) →
     ∃ A : ℝ → ℝ,
-      (∀ w : ℝ, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) ∧
-      ∀ w₀ : ℝ, 0 < w₀ → w₀ < euclideanThreeUnitBallVolume →
+      (∀ w : ℝ, 0 < w → w < Geometry.Riemannian.euclideanThreeUnitBallVolume → 0 < A w) ∧
+      ∀ w₀ : ℝ, 0 < w₀ → w₀ < Geometry.Riemannian.euclideanThreeUnitBallVolume →
         ∃ N : ℕ, ∀ j : ℕ, N ≤ j →
           ∀ C : ConnectedComponents (slices j).stage.Carrier,
             ∃ D : TorusDecomposition ((slices j).stage.toClosedOrientedManifold.component C),

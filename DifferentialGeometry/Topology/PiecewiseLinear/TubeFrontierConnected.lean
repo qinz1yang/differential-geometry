@@ -102,7 +102,7 @@ theorem IsHandleDecompositionOfTube.isConnected_compl_interior
     (hd : IsHandleDecompositionOfTube K N C D Dbd h N' Ec Eint Ebd Cpp)
     (hconn : IsConnected K.space) : IsConnected (interior N')ᶜ := by
   have ht := hd.tube
-  apply Geometry.Fibration.isConnected_compl_openTube
+  apply Topology.isConnected_compl_openTube
   rw [ht.frontier_eq_image_frontier]
   exact (ht.isConnected_frontier hconn).image h
     (ht.continuousOn.mono (ht.isClosed.frontier_subset))

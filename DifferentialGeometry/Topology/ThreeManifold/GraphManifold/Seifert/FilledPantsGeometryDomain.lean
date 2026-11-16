@@ -166,7 +166,7 @@ theorem arg_exp_mul_of_mem {θ : ℝ} {w : ℂ} (hw : w ≠ 0) (h1 : -Real.pi < 
   rw [e, arg_real_mul _ (norm_pos_iff.mpr hw), exp_mul_I, arg_cos_add_sin_mul_I ⟨h1, h2⟩]
 
 theorem exists_disc_subset {v : ℂ} (hv : 0 < v.im) {S : Set ℂ} (hS : S ∈ 𝓝 v) :
-    ∃ r : ℝ, 0 < r ∧ r ≤ 1 ∧ ∀ z : ℂ, 0 < z.im → ‖coneDisc v z‖ < r → z ∈ S := by
+    ∃ r : ℝ, 0 < r ∧ r ≤ 1 ∧ ∀ z : ℂ, 0 < z.im → ‖Geometry.Hyperbolic.coneDisc v z‖ < r → z ∈ S := by
   set h : ℂ → ℂ := fun w => (v - conj v * w) / (1 - w)
   have hcont : ContinuousAt h 0 := by
     apply ContinuousAt.div (continuousAt_const.sub (continuousAt_const.mul continuousAt_id))
@@ -176,16 +176,16 @@ theorem exists_disc_subset {v : ℂ} (hv : 0 < v.im) {S : Set ℂ} (hS : S ∈ �
   rw [← h0] at hS
   obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1 (hcont.preimage_mem_nhds hS)
   refine ⟨min ε 1, lt_min hε one_pos, min_le_right _ _, fun z hz hω => ?_⟩
-  have hω1 : ‖coneDisc v z‖ < 1 := lt_of_lt_of_le hω (min_le_right _ _)
-  have hne : 1 - coneDisc v z ≠ 0 := by
+  have hω1 : ‖Geometry.Hyperbolic.coneDisc v z‖ < 1 := lt_of_lt_of_le hω (min_le_right _ _)
+  have hne : 1 - Geometry.Hyperbolic.coneDisc v z ≠ 0 := by
     intro h1
-    have : coneDisc v z = 1 := (sub_eq_zero.1 h1).symm
+    have : Geometry.Hyperbolic.coneDisc v z = 1 := (sub_eq_zero.1 h1).symm
     rw [this, norm_one] at hω1
     exact lt_irrefl _ hω1
-  have hz' : h (coneDisc v z) = z := by
+  have hz' : h (Geometry.Hyperbolic.coneDisc v z) = z := by
     simp only [h]
-    rw [div_eq_iff hne, mul_one_sub_coneDisc hv hz]
-  have hmem : coneDisc v z ∈ Metric.ball (0 : ℂ) ε := by
+    rw [div_eq_iff hne, Geometry.Hyperbolic.mul_one_sub_coneDisc hv hz]
+  have hmem : Geometry.Hyperbolic.coneDisc v z ∈ Metric.ball (0 : ℂ) ε := by
     rw [Metric.mem_ball, dist_zero_right]
     exact lt_of_lt_of_le hω (min_le_left _ _)
   have := hball hmem
@@ -193,13 +193,13 @@ theorem exists_disc_subset {v : ℂ} (hv : 0 < v.im) {S : Set ℂ} (hS : S ∈ �
   exact this
 
 theorem continuousOn_coneDisc {v : ℂ} (hv : 0 < v.im) :
-    ContinuousOn (coneDisc v) {z | 0 < z.im} := by
+    ContinuousOn (Geometry.Hyperbolic.coneDisc v) {z | 0 < z.im} := by
   intro z hz
   exact ((continuous_id.sub continuous_const).continuousAt.div
-    (continuous_id.sub continuous_const).continuousAt (sub_conj_ne_zero hv hz)).continuousWithinAt
+    (continuous_id.sub continuous_const).continuousAt (Geometry.Hyperbolic.sub_conj_ne_zero hv hz)).continuousWithinAt
 
 theorem isOpen_coneDisc_preimage {v : ℂ} (hv : 0 < v.im) {S : Set ℂ} (hS : IsOpen S) :
-    IsOpen {z : ℂ | 0 < z.im ∧ coneDisc v z ∈ S} := by
+    IsOpen {z : ℂ | 0 < z.im ∧ Geometry.Hyperbolic.coneDisc v z ∈ S} := by
   exact (continuousOn_coneDisc hv).isOpen_inter_preimage isOpen_upper hS
 
 section Rays
@@ -239,7 +239,7 @@ theorem wallSide_two_pos_of_wallOne {z : ℂ} (hz : z ∈ σ.foldWall 1) (hne : 
     exact Complex.ext (by rw [hx, vertexOne_re]) (by rw [hy, vertexOne_im])
 
 theorem coneDisc_vertexTwo_wallZero {z : ℂ} (hz : z ∈ σ.foldWall 0) (hne : z ≠ σ.vertexTwo)
-    (hθ : 0 < σ.θ₂) : coneDisc σ.vertexTwo z ≠ 0 ∧ arg (coneDisc σ.vertexTwo z) = 0 := by
+    (hθ : 0 < σ.θ₂) : Geometry.Hyperbolic.coneDisc σ.vertexTwo z ≠ 0 ∧ arg (Geometry.Hyperbolic.coneDisc σ.vertexTwo z) = 0 := by
   have hx : z.re = 0 := hz.2
   have hw2 := wallSide_two_pos_of_wallZero σ hz hne
   have hs := Real.sin_pos_of_pos_of_lt_pi hθ (by linarith [σ.θ₂_le, Real.pi_pos])
@@ -257,7 +257,7 @@ theorem coneDisc_vertexTwo_wallZero {z : ℂ} (hz : z ∈ σ.foldWall 0) (hne : 
   exact ⟨by exact_mod_cast hpos.ne', arg_ofReal_of_nonneg hpos.le⟩
 
 theorem coneDisc_vertexOne_wallOne {z : ℂ} (hz : z ∈ σ.foldWall 1) (hne : z ≠ σ.vertexOne) :
-    coneDisc σ.vertexOne z ≠ 0 ∧ arg (coneDisc σ.vertexOne z) = 0 := by
+    Geometry.Hyperbolic.coneDisc σ.vertexOne z ≠ 0 ∧ arg (Geometry.Hyperbolic.coneDisc σ.vertexOne z) = 0 := by
   have hx : z.re = σ.width := by have := hz.2; change σ.width - z.re = 0 at this; linarith
   have hw2 := wallSide_two_pos_of_wallOne σ hz hne
   have hs := σ.sin_θ₁_pos
@@ -276,9 +276,9 @@ theorem coneDisc_vertexOne_wallOne {z : ℂ} (hz : z ∈ σ.foldWall 1) (hne : z
 
 theorem arg_coneDisc_one_of_sides {z : ℂ} (hz : 0 < z.im) (h1 : 0 < σ.wallSide 1 z)
     (h2 : 0 < σ.wallSide 2 z) :
-    0 < arg (coneDisc σ.vertexOne z) ∧ arg (coneDisc σ.vertexOne z) < σ.θ₁ := by
-  set η := coneDisc σ.vertexOne z with hη
-  have hnsq : 0 < normSq (z - conj σ.vertexOne) := normSq_sub_conj_pos σ.vertexOne_im_pos hz
+    0 < arg (Geometry.Hyperbolic.coneDisc σ.vertexOne z) ∧ arg (Geometry.Hyperbolic.coneDisc σ.vertexOne z) < σ.θ₁ := by
+  set η := Geometry.Hyperbolic.coneDisc σ.vertexOne z with hη
+  have hnsq : 0 < normSq (z - conj σ.vertexOne) := Geometry.Hyperbolic.normSq_sub_conj_pos σ.vertexOne_im_pos hz
   have him : 0 < η.im := by
     have := σ.im_coneDisc_vertexOne_mul z
     rw [← hη] at this
@@ -316,13 +316,13 @@ theorem arg_coneDisc_one_of_sides {z : ℂ} (hz : 0 < z.im) (h1 : 0 < σ.wallSid
 
 theorem arg_xi_of_sides {z : ℂ} (hz : 0 < z.im) (hθ : 0 < σ.θ₂) (h0 : 0 < σ.wallSide 0 z)
     (h2 : 0 < σ.wallSide 2 z) :
-    0 < arg (exp (σ.θ₂ * I) * coneDisc σ.vertexTwo z) ∧
-      arg (exp (σ.θ₂ * I) * coneDisc σ.vertexTwo z) < σ.θ₂ := by
+    0 < arg (exp (σ.θ₂ * I) * Geometry.Hyperbolic.coneDisc σ.vertexTwo z) ∧
+      arg (exp (σ.θ₂ * I) * Geometry.Hyperbolic.coneDisc σ.vertexTwo z) < σ.θ₂ := by
   have hs := Real.sin_pos_of_pos_of_lt_pi hθ (by linarith [σ.θ₂_le, Real.pi_pos])
   have hv : 0 < σ.vertexTwo.im := by rw [vertexTwo_im]; positivity
-  set η := coneDisc σ.vertexTwo z with hη
+  set η := Geometry.Hyperbolic.coneDisc σ.vertexTwo z with hη
   set ξ := exp (σ.θ₂ * I) * η with hξ
-  have hnsq : 0 < normSq (z - conj σ.vertexTwo) := normSq_sub_conj_pos hv hz
+  have hnsq : 0 < normSq (z - conj σ.vertexTwo) := Geometry.Hyperbolic.normSq_sub_conj_pos hv hz
   have himη : η.im < 0 := by
     have := σ.im_coneDisc_vertexTwo_mul z
     rw [← hη] at this
@@ -364,7 +364,7 @@ theorem arg_xi_of_sides {z : ℂ} (hz : 0 < z.im) (hθ : 0 < σ.θ₂) (h0 : 0 <
   exact ⟨ha0, by linarith⟩
 
 theorem rot_coneDisc_one_of_wallTwo {z : ℂ} (hz : z ∈ σ.foldWall 2) (hx : z.re < σ.width) :
-    ∃ t : ℝ, 0 < t ∧ exp (-(σ.θ₁ * I)) * coneDisc σ.vertexOne z = t := by
+    ∃ t : ℝ, 0 < t ∧ exp (-(σ.θ₁ * I)) * Geometry.Hyperbolic.coneDisc σ.vertexOne z = t := by
   have hzim : 0 < z.im := hz.1.1
   have hc : z ≠ σ.centre := fun h => by
     have := congrArg Complex.im h
@@ -373,7 +373,7 @@ theorem rot_coneDisc_one_of_wallTwo {z : ℂ} (hz : z ∈ σ.foldWall 2) (hx : z
   have hrefl : σ.refl 2 z = z := σ.refl_of_wallSide_eq_zero hzim hz.2
   have hη := σ.coneDisc_vertexOne_refl_two hc
   rw [hrefl] at hη
-  set η := coneDisc σ.vertexOne z with hηdef
+  set η := Geometry.Hyperbolic.coneDisc σ.vertexOne z with hηdef
   set ρ := exp (-(σ.θ₁ * I)) * η with hρdef
   have hconj : conj ρ = ρ := by
     have e1 : conj ρ = exp (σ.θ₁ * I) * conj η := by
@@ -389,7 +389,7 @@ theorem rot_coneDisc_one_of_wallTwo {z : ℂ} (hz : z ∈ σ.foldWall 2) (hx : z
   have hηt : η = exp (σ.θ₁ * I) * (ρ.re : ℂ) := by
     rw [← hρreal, hρdef, ← mul_assoc, ← exp_add]
     simp
-  have hnsq : 0 < normSq (z - conj σ.vertexOne) := normSq_sub_conj_pos σ.vertexOne_im_pos hzim
+  have hnsq : 0 < normSq (z - conj σ.vertexOne) := Geometry.Hyperbolic.normSq_sub_conj_pos σ.vertexOne_im_pos hzim
   have him : 0 < η.im := by
     have := σ.im_coneDisc_vertexOne_mul z
     rw [← hηdef] at this
@@ -407,7 +407,7 @@ theorem rot_coneDisc_one_of_wallTwo {z : ℂ} (hz : z ∈ σ.foldWall 2) (hx : z
   exact pos_of_mul_pos_right him σ.sin_θ₁_pos.le
 
 theorem xi_of_wallTwo {z : ℂ} (hz : z ∈ σ.foldWall 2) (hx : 0 < z.re) (hθ : 0 < σ.θ₂) :
-    ∃ t : ℝ, 0 < t ∧ exp (σ.θ₂ * I) * coneDisc σ.vertexTwo z = t := by
+    ∃ t : ℝ, 0 < t ∧ exp (σ.θ₂ * I) * Geometry.Hyperbolic.coneDisc σ.vertexTwo z = t := by
   have hs := Real.sin_pos_of_pos_of_lt_pi hθ (by linarith [σ.θ₂_le, Real.pi_pos])
   have hv : 0 < σ.vertexTwo.im := by rw [vertexTwo_im]; positivity
   have hzim : 0 < z.im := hz.1.1
@@ -418,7 +418,7 @@ theorem xi_of_wallTwo {z : ℂ} (hz : z ∈ σ.foldWall 2) (hx : 0 < z.re) (hθ 
   have hrefl : σ.refl 2 z = z := σ.refl_of_wallSide_eq_zero hzim hz.2
   have hη := σ.coneDisc_vertexTwo_refl_two hc
   rw [hrefl] at hη
-  set η := coneDisc σ.vertexTwo z with hηdef
+  set η := Geometry.Hyperbolic.coneDisc σ.vertexTwo z with hηdef
   set ξ := exp (σ.θ₂ * I) * η with hξdef
   have hconj : conj ξ = ξ := by
     have e1 : conj ξ = exp (-(σ.θ₂ * I)) * conj η := by
@@ -435,7 +435,7 @@ theorem xi_of_wallTwo {z : ℂ} (hz : z ∈ σ.foldWall 2) (hx : 0 < z.re) (hθ 
   have hηt : η = exp (-(σ.θ₂ * I)) * (ξ.re : ℂ) := by
     rw [← hξreal, hξdef, ← mul_assoc, ← exp_add]
     simp
-  have hnsq : 0 < normSq (z - conj σ.vertexTwo) := normSq_sub_conj_pos hv hzim
+  have hnsq : 0 < normSq (z - conj σ.vertexTwo) := Geometry.Hyperbolic.normSq_sub_conj_pos hv hzim
   have him : η.im < 0 := by
     have := σ.im_coneDisc_vertexTwo_mul z
     rw [← hηdef] at this
@@ -467,7 +467,7 @@ theorem continuousAt_refl' (σ : ConeShape) {z : ℂ} (hz : 0 < z.im) (i : Fin 3
       (continuous_conj.continuousAt.sub continuousAt_const) (σ.conj_centre_ne hz))
 
 theorem continuousAt_coneDisc {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) :
-    ContinuousAt (coneDisc v) z :=
+    ContinuousAt (Geometry.Hyperbolic.coneDisc v) z :=
   (continuousOn_coneDisc hv).continuousAt (isOpen_upper.mem_nhds hz)
 
 theorem eventually_wedge2 {g₁ g₂ : ℂ → ℂ} {z : ℂ} (hg₁ : ContinuousAt g₁ z)
@@ -495,7 +495,7 @@ variable {σ : ConeShape} (D : σ.FoldData) {p₁ p₂ : ℕ} (hθ₁ : σ.θ₁
 
 include hθ₁ in
 theorem exists_radiusOne : ∃ r : ℝ, 0 < r ∧ r ≤ 1 ∧ ∀ z : ℂ, 0 < z.im →
-    ‖coneDisc σ.vertexOne z‖ < r → z ∈ D.U ∧ D.f z = σ.coneApexOne p₁ z ∧
+    ‖Geometry.Hyperbolic.coneDisc σ.vertexOne z‖ < r → z ∈ D.U ∧ D.f z = σ.coneApexOne p₁ z ∧
       σ.width / 2 < z.re ∧ z ∈ D.V 1 ∧ z ∈ D.V 2 := by
   have hT := vertexOne_mem_triangle' σ
   have hw1 : σ.vertexOne ∈ σ.foldWall 1 := ⟨hT, by
@@ -512,7 +512,7 @@ theorem exists_radiusOne : ∃ r : ℝ, 0 < r ∧ r ≤ 1 ∧ ∀ z : ℂ, 0 < z
 
 include hθ₂ in
 theorem exists_radiusTwo : ∃ r : ℝ, 0 < r ∧ r ≤ 1 ∧ ∀ z : ℂ, 0 < z.im →
-    ‖coneDisc σ.vertexTwo z‖ < r → z ∈ D.U ∧ D.f z = σ.coneApexTwo p₂ z ∧
+    ‖Geometry.Hyperbolic.coneDisc σ.vertexTwo z‖ < r → z ∈ D.U ∧ D.f z = σ.coneApexTwo p₂ z ∧
       |z.re| < σ.width / 2 ∧ z ∈ D.V 0 ∧ z ∈ D.V 2 := by
   have hθ := σ.θ₂_pos_of_mul_eq_pi hθ₂
   have hT := vertexTwo_mem_triangle' σ hθ
@@ -546,7 +546,7 @@ theorem radiusOne_pos : 0 < radiusOne D hθ₁ := (Classical.choose_spec (exists
 theorem radiusOne_le : radiusOne D hθ₁ ≤ 1 :=
   (Classical.choose_spec (exists_radiusOne D hθ₁)).2.1
 
-theorem radiusOne_spec {z : ℂ} (hz : 0 < z.im) (h : ‖coneDisc σ.vertexOne z‖ < radiusOne D hθ₁) :
+theorem radiusOne_spec {z : ℂ} (hz : 0 < z.im) (h : ‖Geometry.Hyperbolic.coneDisc σ.vertexOne z‖ < radiusOne D hθ₁) :
     z ∈ D.U ∧ D.f z = σ.coneApexOne p₁ z ∧ σ.width / 2 < z.re ∧ z ∈ D.V 1 ∧ z ∈ D.V 2 :=
   (Classical.choose_spec (exists_radiusOne D hθ₁)).2.2 z hz h
 
@@ -555,37 +555,37 @@ theorem radiusTwo_pos : 0 < radiusTwo D hθ₂ := (Classical.choose_spec (exists
 theorem radiusTwo_le : radiusTwo D hθ₂ ≤ 1 :=
   (Classical.choose_spec (exists_radiusTwo D hθ₂)).2.1
 
-theorem radiusTwo_spec {z : ℂ} (hz : 0 < z.im) (h : ‖coneDisc σ.vertexTwo z‖ < radiusTwo D hθ₂) :
+theorem radiusTwo_spec {z : ℂ} (hz : 0 < z.im) (h : ‖Geometry.Hyperbolic.coneDisc σ.vertexTwo z‖ < radiusTwo D hθ₂) :
     z ∈ D.U ∧ D.f z = σ.coneApexTwo p₂ z ∧ |z.re| < σ.width / 2 ∧ z ∈ D.V 0 ∧ z ∈ D.V 2 :=
   (Classical.choose_spec (exists_radiusTwo D hθ₂)).2.2 z hz h
 
 section Pieces
 
-def discOne : Set ℂ := {z | 0 < z.im ∧ ‖coneDisc σ.vertexOne z‖ < radiusOne D hθ₁}
+def discOne : Set ℂ := {z | 0 < z.im ∧ ‖Geometry.Hyperbolic.coneDisc σ.vertexOne z‖ < radiusOne D hθ₁}
 
-def discTwo : Set ℂ := {z | 0 < z.im ∧ ‖coneDisc σ.vertexTwo z‖ < radiusTwo D hθ₂}
+def discTwo : Set ℂ := {z | 0 < z.im ∧ ‖Geometry.Hyperbolic.coneDisc σ.vertexTwo z‖ < radiusTwo D hθ₂}
 
 def intT (σ : ConeShape) : Set ℂ := {z | 0 < z.im ∧ ∀ i, 0 < σ.wallSide i z}
 
 def patchZero : Set ℂ :=
   {z | 0 < z.im ∧ z ∈ D.V 0 ∧ |z.re| < σ.width / 2 ∧ 0 < σ.wallSide 2 z ∧
     0 < σ.wallSide 2 (σ.refl 0 z) ∧ (D.f z).re < -(3 / 2) ∧
-    (radiusTwo D hθ₂ < ‖coneDisc σ.vertexTwo z‖ ∨
-      coneDisc σ.vertexTwo z ∈ wedgeSet (Real.pi / (2 * p₂)))}
+    (radiusTwo D hθ₂ < ‖Geometry.Hyperbolic.coneDisc σ.vertexTwo z‖ ∨
+      Geometry.Hyperbolic.coneDisc σ.vertexTwo z ∈ wedgeSet (Real.pi / (2 * p₂)))}
 
 def patchOne : Set ℂ :=
   {z | 0 < z.im ∧ z ∈ D.V 1 ∧ σ.width / 2 < z.re ∧ z.re < 3 * σ.width / 2 ∧
     0 < σ.wallSide 2 z ∧ 0 < σ.wallSide 2 (σ.refl 1 z) ∧ 3 / 2 < (D.f z).re ∧
-    (radiusOne D hθ₁ < ‖coneDisc σ.vertexOne z‖ ∨
-      coneDisc σ.vertexOne z ∈ wedgeSet (Real.pi / (2 * p₁)))}
+    (radiusOne D hθ₁ < ‖Geometry.Hyperbolic.coneDisc σ.vertexOne z‖ ∨
+      Geometry.Hyperbolic.coneDisc σ.vertexOne z ∈ wedgeSet (Real.pi / (2 * p₁)))}
 
 def patchTwo : Set ℂ :=
   {z | 0 < z.im ∧ z ∈ D.V 2 ∧ 0 < z.re ∧ z.re < σ.width ∧ 0 < (σ.refl 2 z).re ∧
     (σ.refl 2 z).re < σ.width ∧ -(3 / 2) < (D.f z).re ∧ (D.f z).re < 3 / 2 ∧
-    (radiusOne D hθ₁ < ‖coneDisc σ.vertexOne z‖ ∨
-      exp (-(σ.θ₁ * I)) * coneDisc σ.vertexOne z ∈ wedgeSet (Real.pi / (2 * p₁))) ∧
-    (radiusTwo D hθ₂ < ‖coneDisc σ.vertexTwo z‖ ∨
-      exp (σ.θ₂ * I) * coneDisc σ.vertexTwo z ∈ wedgeSet (Real.pi / (2 * p₂)))}
+    (radiusOne D hθ₁ < ‖Geometry.Hyperbolic.coneDisc σ.vertexOne z‖ ∨
+      exp (-(σ.θ₁ * I)) * Geometry.Hyperbolic.coneDisc σ.vertexOne z ∈ wedgeSet (Real.pi / (2 * p₁))) ∧
+    (radiusTwo D hθ₂ < ‖Geometry.Hyperbolic.coneDisc σ.vertexTwo z‖ ∨
+      exp (σ.θ₂ * I) * Geometry.Hyperbolic.coneDisc σ.vertexTwo z ∈ wedgeSet (Real.pi / (2 * p₂)))}
 
 def mainSet : Set ℂ := intT σ ∪ patchZero D hθ₂ ∪ patchOne D hθ₁ ∪ patchTwo D hθ₁ hθ₂
 
@@ -719,10 +719,10 @@ theorem re_of_mem_discTwo {z : ℂ} (hz : z ∈ discTwo D hθ₂) : |z.re| < σ.
   (radiusTwo_spec D hθ₂ hz.1 hz.2).2.2.1
 
 theorem vertexOne_mem_discOne : σ.vertexOne ∈ discOne D hθ₁ :=
-  ⟨σ.vertexOne_im_pos, by rw [coneDisc_self, norm_zero]; exact radiusOne_pos D hθ₁⟩
+  ⟨σ.vertexOne_im_pos, by rw [Geometry.Hyperbolic.coneDisc_self, norm_zero]; exact radiusOne_pos D hθ₁⟩
 
 theorem vertexTwo_mem_discTwo : σ.vertexTwo ∈ discTwo D hθ₂ :=
-  ⟨vertexTwo_im_pos' hθ₂, by rw [coneDisc_self, norm_zero]; exact radiusTwo_pos D hθ₂⟩
+  ⟨vertexTwo_im_pos' hθ₂, by rw [Geometry.Hyperbolic.coneDisc_self, norm_zero]; exact radiusTwo_pos D hθ₂⟩
 
 include hθ₁ hθ₂ in
 theorem triangle_subset :
@@ -803,8 +803,8 @@ section Sectors
 
 include hθ₁ in
 theorem sector_one {z : ℂ} (hm : z ∈ mainSet D hθ₁ hθ₂) (hd : z ∈ discOne D hθ₁) :
-    coneDisc σ.vertexOne z ≠ 0 ∧ -(Real.pi / 2) < p₁ * arg (coneDisc σ.vertexOne z) ∧
-      p₁ * arg (coneDisc σ.vertexOne z) < 3 * Real.pi / 2 := by
+    Geometry.Hyperbolic.coneDisc σ.vertexOne z ≠ 0 ∧ -(Real.pi / 2) < p₁ * arg (Geometry.Hyperbolic.coneDisc σ.vertexOne z) ∧
+      p₁ * arg (Geometry.Hyperbolic.coneDisc σ.vertexOne z) < 3 * Real.pi / 2 := by
   have hp : (0 : ℝ) < p₁ := by exact_mod_cast Nat.pos_of_ne_zero (p₁_ne_zero hθ₁)
   have hθp : p₁ * σ.θ₁ = Real.pi := by rw [mul_comm]; exact hθ₁
   have hx := re_of_mem_discOne D hθ₁ hd
@@ -823,7 +823,7 @@ theorem sector_one {z : ℂ} (hm : z ∈ mainSet D hθ₁ hθ₂) (hd : z ∈ di
       refine ⟨hne, by nlinarith, by nlinarith [Real.pi_pos]⟩
   · rcases hm.2.2.2.2.2.2.2.2.1 with h | ⟨hne, ha⟩
     · exact absurd hd.2 (not_lt.mpr h.le)
-    · have hne' : coneDisc σ.vertexOne z ≠ 0 := by
+    · have hne' : Geometry.Hyperbolic.coneDisc σ.vertexOne z ≠ 0 := by
         intro h; apply hne; rw [h, mul_zero]
       rw [abs_lt] at ha
       have h1 : p₁ * (Real.pi / (2 * p₁)) = Real.pi / 2 := by field_simp
@@ -831,8 +831,8 @@ theorem sector_one {z : ℂ} (hm : z ∈ mainSet D hθ₁ hθ₂) (hd : z ∈ di
         rw [div_le_div_iff₀ (by positivity) (by norm_num)]
         have : (1 : ℝ) ≤ p₁ := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (p₁_ne_zero hθ₁)
         nlinarith [Real.pi_pos]
-      have heq : arg (exp ((σ.θ₁ : ℝ) * I) * (exp (-(σ.θ₁ * I)) * coneDisc σ.vertexOne z)) =
-          σ.θ₁ + arg (exp (-(σ.θ₁ * I)) * coneDisc σ.vertexOne z) :=
+      have heq : arg (exp ((σ.θ₁ : ℝ) * I) * (exp (-(σ.θ₁ * I)) * Geometry.Hyperbolic.coneDisc σ.vertexOne z)) =
+          σ.θ₁ + arg (exp (-(σ.θ₁ * I)) * Geometry.Hyperbolic.coneDisc σ.vertexOne z) :=
         arg_exp_mul_of_mem hne (by linarith [σ.θ₁_pos, Real.pi_pos])
           (by linarith [σ.θ₁_le, Real.pi_pos])
       rw [← mul_assoc, ← exp_add, show (σ.θ₁ : ℂ) * I + -(σ.θ₁ * I) = 0 by ring, exp_zero,
@@ -842,9 +842,9 @@ theorem sector_one {z : ℂ} (hm : z ∈ mainSet D hθ₁ hθ₂) (hd : z ∈ di
 
 include hθ₂ in
 theorem sector_two {z : ℂ} (hm : z ∈ mainSet D hθ₁ hθ₂) (hd : z ∈ discTwo D hθ₂) :
-    exp (σ.θ₂ * I) * coneDisc σ.vertexTwo z ≠ 0 ∧
-      -(Real.pi / 2) < p₂ * arg (exp (σ.θ₂ * I) * coneDisc σ.vertexTwo z) ∧
-      p₂ * arg (exp (σ.θ₂ * I) * coneDisc σ.vertexTwo z) < 3 * Real.pi / 2 := by
+    exp (σ.θ₂ * I) * Geometry.Hyperbolic.coneDisc σ.vertexTwo z ≠ 0 ∧
+      -(Real.pi / 2) < p₂ * arg (exp (σ.θ₂ * I) * Geometry.Hyperbolic.coneDisc σ.vertexTwo z) ∧
+      p₂ * arg (exp (σ.θ₂ * I) * Geometry.Hyperbolic.coneDisc σ.vertexTwo z) < 3 * Real.pi / 2 := by
   have hp : (0 : ℝ) < p₂ := by exact_mod_cast Nat.pos_of_ne_zero (p₂_ne_zero hθ₂)
   have hθp : p₂ * σ.θ₂ = Real.pi := by rw [mul_comm]; exact hθ₂
   have hx := re_of_mem_discTwo D hθ₂ hd
@@ -861,11 +861,11 @@ theorem sector_two {z : ℂ} (hm : z ∈ mainSet D hθ₁ hθ₂) (hd : z ∈ di
   · rcases hm.2.2.2.2.2.2 with h | ⟨hne, ha⟩
     · exact absurd hd.2 (not_lt.mpr h.le)
     · rw [abs_lt] at ha
-      have heq : arg (exp ((σ.θ₂ : ℝ) * I) * coneDisc σ.vertexTwo z) =
-          σ.θ₂ + arg (coneDisc σ.vertexTwo z) :=
+      have heq : arg (exp ((σ.θ₂ : ℝ) * I) * Geometry.Hyperbolic.coneDisc σ.vertexTwo z) =
+          σ.θ₂ + arg (Geometry.Hyperbolic.coneDisc σ.vertexTwo z) :=
         arg_exp_mul_of_mem hne (by linarith [σ.θ₂_nonneg, Real.pi_pos])
           (by linarith [σ.θ₂_le, Real.pi_pos])
-      have hne' : exp (σ.θ₂ * I) * coneDisc σ.vertexTwo z ≠ 0 :=
+      have hne' : exp (σ.θ₂ * I) * Geometry.Hyperbolic.coneDisc σ.vertexTwo z ≠ 0 :=
         mul_ne_zero (exp_ne_zero _) hne
       rw [heq]
       refine ⟨hne', by nlinarith, by nlinarith⟩

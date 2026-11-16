@@ -128,7 +128,7 @@ section Branches
 
 variable (hθ : σ.θ₂ = 0) (h₁ : Real.cos σ.θ₁ = 0 ∨ 1 / 2 ≤ Real.cos σ.θ₁)
 
-theorem foldE_of_zero {p : ℕ} {z : ℂ} (h0 : cuspZeroHeight z < σ.foldH) :
+theorem foldE_of_zero {p : ℕ} {z : ℂ} (h0 : Geometry.Hyperbolic.cuspZeroHeight z < σ.foldH) :
     σ.foldE p z = σ.cornerZero σ.foldA₀ σ.foldB₀ z := by
   simp only [foldE, h0, ↓reduceIte]
 
@@ -148,7 +148,7 @@ theorem foldE_of_cone {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.triangle
   · simp only [foldE, not_lt.2 h0.le, ha, h1, ↓reduceIte]
 
 include hθ h₁ in
-theorem foldE_of_lens {p : ℕ} {z : ℂ} (h0 : σ.foldH ≤ cuspZeroHeight z)
+theorem foldE_of_lens {p : ℕ} {z : ℂ} (h0 : σ.foldH ≤ Geometry.Hyperbolic.cuspZeroHeight z)
     (h1 : σ.foldH ≤ σ.etaOne z) (hL : |σ.sinhN z| < 1 / 10) : σ.foldE p z = σ.bridgeTwo z := by
   have h₂ := σ.adm_two_of_cusp hθ
   have hAH : σ.foldA₁ < σ.foldH :=
@@ -156,7 +156,7 @@ theorem foldE_of_lens {p : ℕ} {z : ℂ} (h0 : σ.foldH ≤ cuspZeroHeight z)
   simp only [foldE, not_lt.2 h0, not_lt.2 (le_trans hAH.le h1), not_lt.2 h1, hL, ↓reduceIte]
 
 include hθ h₁ in
-theorem foldE_of_inf {p : ℕ} {z : ℂ} (h0 : σ.foldH ≤ cuspZeroHeight z)
+theorem foldE_of_inf {p : ℕ} {z : ℂ} (h0 : σ.foldH ≤ Geometry.Hyperbolic.cuspZeroHeight z)
     (h1 : σ.foldH ≤ σ.etaOne z) (hL : 1 / 10 ≤ |σ.sinhN z|) :
     σ.foldE p z = σ.cornerInfW σ.blendWeight σ.foldY₁ σ.foldY₂ z := by
   have h₂ := σ.adm_two_of_cusp hθ
@@ -174,9 +174,9 @@ theorem half_lt_coneProfile_foldH : 1 / 2 < coneProfile σ.constK σ.foldH :=
 
 include hθ h₁ in
 theorem foldE_image_zero {p : ℕ} {z : ℂ} (hz : z ∈ σ.triangle)
-    (h0 : cuspZeroHeight z < σ.foldH) :
-    ‖σ.foldE p z - 3 / 2‖ = coneProfile σ.constK (cuspZeroHeight z) ∧
-      coneProfile σ.constK (cuspZeroHeight z) < coneProfile σ.constK σ.foldH ∧
+    (h0 : Geometry.Hyperbolic.cuspZeroHeight z < σ.foldH) :
+    ‖σ.foldE p z - 3 / 2‖ = coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z) ∧
+      coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z) < coneProfile σ.constK σ.foldH ∧
       0 ≤ (σ.foldE p z).im := by
   have hzv := σ.ne_vertexOne_of_cuspZeroHeight_le hθ h₁ h0.le
   have hz2 := σ.mem_domTwo_of_mem_triangle hz hzv
@@ -249,10 +249,10 @@ theorem foldE_image_cone {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Real.pi
 
 include hθ h₁ in
 theorem foldE_image_lens {p : ℕ} {z : ℂ} (hz : z ∈ σ.triangle)
-    (h0 : σ.foldH ≤ cuspZeroHeight z) (h1 : σ.foldH ≤ σ.etaOne z) (hL : |σ.sinhN z| < 1 / 10) :
-    ‖σ.foldE p z - 3 / 2‖ = coneProfile σ.constK (cuspZeroHeight z) ∧
+    (h0 : σ.foldH ≤ Geometry.Hyperbolic.cuspZeroHeight z) (h1 : σ.foldH ≤ σ.etaOne z) (hL : |σ.sinhN z| < 1 / 10) :
+    ‖σ.foldE p z - 3 / 2‖ = coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z) ∧
       ‖σ.foldE p z + 3 / 2‖ = coneProfile σ.constK (σ.etaOne z) ∧
-      coneProfile σ.constK σ.foldH ≤ coneProfile σ.constK (cuspZeroHeight z) ∧
+      coneProfile σ.constK σ.foldH ≤ coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z) ∧
       coneProfile σ.constK σ.foldH ≤ coneProfile σ.constK (σ.etaOne z) ∧
       ‖σ.foldE p z‖ < 2 ∧ 0 ≤ (σ.foldE p z).im := by
   have h₂ := σ.adm_two_of_cusp hθ
@@ -269,7 +269,7 @@ theorem foldE_image_lens {p : ℕ} {z : ℂ} (hz : z ∈ σ.triangle)
 
 include hθ h₁ in
 theorem foldE_image_inf {p : ℕ} {z : ℂ} (hz : z ∈ σ.triangle)
-    (h0 : σ.foldH ≤ cuspZeroHeight z) (h1 : σ.foldH ≤ σ.etaOne z) (hL : 1 / 10 ≤ |σ.sinhN z|) :
+    (h0 : σ.foldH ≤ Geometry.Hyperbolic.cuspZeroHeight z) (h1 : σ.foldH ≤ σ.etaOne z) (hL : 1 / 10 ≤ |σ.sinhN z|) :
     ‖σ.foldE p z‖ = outerProfile σ.constK σ.foldY₁ σ.foldY₂ z.im ∧
       coneProfile σ.constK σ.foldH ≤ ‖σ.foldE p z - 3 / 2‖ ∧
       coneProfile σ.constK σ.foldH ≤ ‖σ.foldE p z + 3 / 2‖ ∧ 0 ≤ (σ.foldE p z).im := by
@@ -291,7 +291,7 @@ theorem foldE_image_inf {p : ℕ} {z : ℂ} (hz : z ∈ σ.triangle)
   have hE : σ.foldE p z = (R : ℂ) * exp ((A : ℂ) * I) := by
     rw [σ.foldE_of_inf hθ h₁ h0 h1 hL]
     rfl
-  have hGη₀ : coneProfile σ.constK σ.foldH ≤ coneProfile σ.constK (cuspZeroHeight z) :=
+  have hGη₀ : coneProfile σ.constK σ.foldH ≤ coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z) :=
     (coneProfile_le_iff hK hH.le (by linarith)).2 h0
   have hGη₁ : coneProfile σ.constK σ.foldH ≤ coneProfile σ.constK (σ.etaOne z) :=
     (coneProfile_le_iff hK hH.le (by linarith)).2 h1
@@ -314,11 +314,11 @@ theorem foldE_image_inf {p : ℕ} {z : ℂ} (hz : z ∈ σ.triangle)
       rw [hb] at e2
       have hRc : R * Real.cos A ≤ R * Real.cos (σ.angleZeroInf z) :=
         mul_le_mul_of_nonneg_left hcos (by linarith)
-      have hsq : coneProfile σ.constK (cuspZeroHeight z) ^ 2 ≤
+      have hsq : coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z) ^ 2 ≤
           ‖(R : ℂ) * exp ((A : ℂ) * I) - 3 / 2‖ ^ 2 := by
         rw [e1]; nlinarith
-      have hG0 : 0 ≤ coneProfile σ.constK (cuspZeroHeight z) := by
-        linarith [half_le_coneProfile hK (cuspZeroHeight z)]
+      have hG0 : 0 ≤ coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z) := by
+        linarith [half_le_coneProfile hK (Geometry.Hyperbolic.cuspZeroHeight z)]
       have h3 := (sq_le_sq₀ hG0 (norm_nonneg _)).1 hsq
       linarith
     · have hmono := outerProfile_mono hK σ.sqrt_constK_le_half σ.foldY₁_pos.le σ.foldY₁_lt_foldY₂

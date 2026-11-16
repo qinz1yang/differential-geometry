@@ -31,7 +31,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem register_yields_chain (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m))
+    (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
       PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
@@ -49,7 +49,7 @@ theorem register_yields_chain (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
           closedStaticScaleConstant (earlyDataShared K) T R.stage * R.later.excl.Δ *
             R.later.scale.Λ < 1 / 10 ^ 6) ∧
         ∃ εr δ'cone Λz : ℝ, ∃ δcone : ℝ, 0 < δcone ∧ δcone < δ'cone ∧ ∀ m, R.later.tail ≤ m →
-          ∃ M : ClosedModel (Wseq m) (gseq m),
+          ∃ M : Boundary.ClosedModel (Wseq m) (gseq m),
             ∃ F : ClosedFamilyInstanceDensity K R M δcone εr Λz,
               circleChartsRawBuffer F.family.toLocalChartAtlas R.later.circle.δ ∧
               circleCoordGramQuadBound F.family.toLocalChartAtlas (3 * R.later.circle.γ) ∧

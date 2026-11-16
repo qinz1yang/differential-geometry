@@ -261,7 +261,7 @@ theorem closedChart_of_innerCollar_two {y : ℂ × Circle}
     exact (C.tubeMap_seamInv hj (C.fillingSlope_closedHoleEquiv_pos hc h3 2) h1
       (by rw [hsub]; exact hm) h).symm
   · have hn : ¬ ‖y.1 - 3 / 2‖ < C.collarRadius (C.closedHoleEquiv hc h3 1) := by
-      have := DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.three_le_norm_sub_add y.1
+      have := Euclidean.EuclidShape.three_le_norm_sub_add y.1
       have h1 := C.collarRadius_le_three_halves (m := C.closedHoleEquiv hc h3 1)
       have h2 := C.collarRadius_le_three_halves (m := C.closedHoleEquiv hc h3 2)
       intro hlt
@@ -356,7 +356,7 @@ theorem closedChart_core {y : ℂ × Circle} (hy : y ∈ closedDomain) (h : y.1 
       by_contra hlt
       apply h
       have hR := C.collarRadius_le_three_halves (m := C.closedHoleEquiv hc h3 1)
-      have := DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.three_le_norm_sub_add y.1
+      have := Euclidean.EuclidShape.three_le_norm_sub_add y.1
       refine (mem_planarOpen_iff hc h3).2 ⟨?_, lt_of_not_ge hlt, by linarith⟩
       have := norm_le_norm_add_norm_sub' y.1 (3 / 2)
       have e : ‖(3 / 2 : ℂ)‖ = 3 / 2 := by norm_num
@@ -378,7 +378,7 @@ theorem closedChart_core {y : ℂ × Circle} (hy : y ∈ closedDomain) (h : y.1 
       by_contra hlt
       apply h
       have hR := C.collarRadius_le_three_halves (m := C.closedHoleEquiv hc h3 2)
-      have := DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.three_le_norm_sub_add y.1
+      have := Euclidean.EuclidShape.three_le_norm_sub_add y.1
       refine (mem_planarOpen_iff hc h3).2 ⟨?_, by linarith, lt_of_not_ge hlt⟩
       have := norm_le_norm_add_norm_sub' y.1 (-(3 / 2))
       have e : ‖(-(3 / 2) : ℂ)‖ = 3 / 2 := by norm_num

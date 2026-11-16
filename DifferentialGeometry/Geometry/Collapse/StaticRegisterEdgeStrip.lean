@@ -177,7 +177,7 @@ theorem ClosedStaticRegister.of_below {D : ClosedEarlyData} {T U : ClosedStaticT
 theorem ClosedFamilyInstanceAtRegister.edge_strip_model {K : ℕ} {D : ClosedEarlyData}
     {T U : ClosedStaticThresholds D} (h : ClosedStrategyBelow T U.withEdgeStripBounds)
     {R : ClosedStaticRegister D T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (F : ClosedFamilyInstanceAtRegister K R M δ εr Λz) (j : M.X) (hj : j ∈ F.family.edge.centres) :
     ∃ (Y : Type) (mY : MetricSpace Y) (q : Y) (C : ℝ) (hC : 0 ≤ C),
       200 * R.later.excl.Δ < C ∧
@@ -198,7 +198,7 @@ theorem ClosedFamilyInstanceAtRegister.edge_strip_model {K : ℕ} {D : ClosedEar
 theorem ClosedFamilyInstanceDensity.edge_strip_model {K : ℕ} {D : ClosedEarlyData}
     {T U : ClosedStaticThresholds D} (h : ClosedStrategyBelow T U.withEdgeStripBounds)
     {R : ClosedStaticRegister D T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (F : ClosedFamilyInstanceDensity K R M δ εr Λz) (j : M.X) (hj : j ∈ F.family.edge.centres) :
     ∃ (Y : Type) (mY : MetricSpace Y) (q : Y) (C : ℝ) (hC : 0 ≤ C),
       200 * R.later.excl.Δ < C ∧

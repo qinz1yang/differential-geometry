@@ -134,7 +134,7 @@ open DifferentialGeometry.MetricGeometry
 universe u
 
 def hasTwoDimensionalLimitModel (σ Λ w : ℝ) {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
-    (M : ClosedModel W g) : Prop :=
+    (M : Boundary.ClosedModel W g) : Prop :=
   ∀ (p : M.X) (ρ : ℝ) (hρ : 0 < ρ), firstVolumeScale M.gX p w / 2 ≤ ρ →
     ρ ≤ 2 * firstVolumeScale M.gX p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)) →
     ∃ (Y : Type) (mY : MetricSpace Y),
@@ -151,7 +151,7 @@ theorem eventually_has_two_dimensional_limit_model {σ Λ : ℝ} (hσ : 0 < σ) 
     ∃ w₀ : ℝ, 0 < w₀ ∧ ∀ w : ℝ, 0 < w → w < w₀ → w < 4 * Real.pi / 3 →
       ∀ (Wseq : ℕ → CompactCarrier.{u})
         (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
-        (M : ∀ m, ClosedModel (Wseq m) (gseq m)) (α : ℕ → ℝ), Tendsto α atTop atTop →
+        (M : ∀ m, Boundary.ClosedModel (Wseq m) (gseq m)) (α : ℕ → ℝ), Tendsto α atTop atTop →
         (∀ m (p : (M m).X), ENNReal.ofReal (α m * firstVolumeScale (M m).gX p (α m)⁻¹) ≤
           curvatureRadius (M m).gX p) →
         ∀ᶠ m in atTop, hasTwoDimensionalLimitModel σ Λ w (M m) := by
@@ -162,7 +162,7 @@ theorem eventually_has_two_dimensional_limit_model {σ Λ : ℝ} (hσ : 0 < σ) 
 
 structure ClosedFamilyInstance (K : ℕ) {D : ClosedEarlyData} {T : ClosedThresholds D}
     (R : ClosedRegister D T) {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
-    (M : ClosedModel W g) (δ εr Λz : ℝ) where
+    (M : Boundary.ClosedModel W g) (δ εr Λz : ℝ) where
   ρ : M.X → ℝ
   ρ_pos : ∀ p, 0 < ρ p
   ρ_bounds : ∀ p, firstVolumeScale M.gX p R.later.scale.w / 2 < ρ p ∧
@@ -176,7 +176,7 @@ def ClosedFamilyAt (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier) {D : ClosedEarlyData}
     {T : ClosedThresholds D} (R : ClosedRegister D T) : Prop :=
   ∃ δ εr Λz : ℝ, 0 < δ ∧ 0 < εr ∧ εr < R.famCap ∧ 0 < Λz ∧ 20 * Λz ≤ R.later.split.T₀ ∧
-    ∀ m, R.later.tail ≤ m → ∃ M : ClosedModel (Wseq m) (gseq m),
+    ∀ m, R.later.tail ≤ m → ∃ M : Boundary.ClosedModel (Wseq m) (gseq m),
       Nonempty (ClosedFamilyInstance K R M δ εr Λz) ∧
         hasTwoDimensionalLimitModel T.σcol R.later.scale.Λ R.later.scale.w M
 
@@ -195,7 +195,7 @@ structure ClosedThresholdValidity (K : ℕ) (A : ℝ → ℝ) (Wseq : ℕ → Co
       ∀ y ∈ riemannianBallOf (gseq m) p (C * firstVolumeScale (gseq m) p v),
         curvatureDerivativeNorm (gseq m) k y ≤
           boundaryDerivativeConstant A K C v * (firstVolumeScale (gseq m) p v ^ (k + 2))⁻¹
-  family : (∀ m, ClosedMemberFacts (Wseq m)) →
+  family : (∀ m, Boundary.ClosedMemberFacts (Wseq m)) →
     ∀ R : ClosedRegister D T, ClosedFamilyAt K Wseq gseq R
 
 namespace ClosedThresholdValidity
@@ -205,14 +205,14 @@ variable {K : ℕ} {A : ℝ → ℝ} {Wseq : ℕ → CompactCarrier.{u}}
   {D : ClosedEarlyData} {T : ClosedThresholds D}
 
 theorem exists_family_on_tail (hv : ClosedThresholdValidity K A Wseq gseq D T)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m)) (R : ClosedRegister D T) :
+    (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m)) (R : ClosedRegister D T) :
     ∃ N : ℕ, R.later.tail ≤ N ∧ ∃ δ εr Λz : ℝ, ∀ m, N ≤ m →
-      ∃ M : ClosedModel (Wseq m) (gseq m), Nonempty (ClosedFamilyInstance K R M δ εr Λz) := by
+      ∃ M : Boundary.ClosedModel (Wseq m) (gseq m), Nonempty (ClosedFamilyInstance K R M δ εr Λz) := by
   obtain ⟨δ, εr, Λz, -, -, -, -, -, h⟩ := hv.family hf R
   exact ⟨R.later.tail, le_rfl, δ, εr, Λz, fun m hm => (h m hm).imp fun _ hM => hM.1⟩
 
 theorem standing_on_model (hv : ClosedThresholdValidity K A Wseq gseq D T) (m : ℕ)
-    (M : ClosedModel (Wseq m) (gseq m)) (p : M.X) :
+    (M : Boundary.ClosedModel (Wseq m) (gseq m)) (p : M.X) :
     ENNReal.ofReal (T.H m * firstVolumeScale M.gX p (T.H m)⁻¹) ≤ curvatureRadius M.gX p ∧
     ∀ v, 0 < v → v < 4 * Real.pi / 3 → (T.H m)⁻¹ ≤ v → ∀ C, 0 < C → C < T.H m → ∀ k ≤ K,
       ∀ y ∈ riemannianBallOf M.gX p (C * firstVolumeScale M.gX p v),

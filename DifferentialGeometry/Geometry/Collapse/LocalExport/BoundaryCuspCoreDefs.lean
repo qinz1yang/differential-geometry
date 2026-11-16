@@ -101,8 +101,8 @@ theorem exists_height_lt_of_mem_cuspNeighborhood {x : W.Carrier}
       rfl, hq⟩
   have h1 := (P.cusp.collar b).ofReal_le_riemannianEDistOf_of_not_mem_image_height_lt
     (h := 3501 / 100) (by norm_num [cuspDepth]) (p := (t, halfZero))
-    (by rw [Seifert.halfZero_coord]; norm_num) hnot'
-  rw [Seifert.halfZero_coord, sub_zero] at h1
+    (by rw [Topology.ThreeManifold.halfZero_coord]; norm_num) hnot'
+  rw [Topology.ThreeManifold.halfZero_coord, sub_zero] at h1
   have hw := P.threshold
   have hw0 : 0 ≤ w₀ := (P.cusp.collar b).delta_nonneg
   have hs : (35 / (3501 / 100) : ℝ) ≤ Real.sqrt (1 - w₀) :=
@@ -117,7 +117,7 @@ theorem mem_cuspNeighborhood_of_height_le {p : CuspHalfSpace} (hp : p ∈ cuspDo
   refine ⟨(P.cusp.collar b).toFun (p.1, halfZero), ?_, ?_⟩
   · exact (Set.ext_iff.mp (P.cusp.collar b).boundary_image _).mp ⟨p.1, rfl⟩
   · have h := (P.cusp.collar b).riemannianEDistOf_le_flat (mem_cuspDomain_halfZero p.1) hp
-    rw [riemannianEDistOf_self, ENNReal.toReal_zero, Seifert.halfZero_coord] at h
+    rw [riemannianEDistOf_self, ENNReal.toReal_zero, Topology.ThreeManifold.halfZero_coord] at h
     have hz0 : 0 ≤ p.2.val 0 := p.2.2
     have hsq : Real.sqrt ((0 - p.2.val 0) ^ 2 + 0 ^ 2) = p.2.val 0 := by
       rw [show (0 - p.2.val 0) ^ 2 + (0 : ℝ) ^ 2 = (p.2.val 0) ^ 2 by ring, Real.sqrt_sq hz0]

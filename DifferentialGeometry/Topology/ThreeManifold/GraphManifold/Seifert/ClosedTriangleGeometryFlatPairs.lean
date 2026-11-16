@@ -341,9 +341,9 @@ theorem foldRel_of_liftM_eq {x x' : ModelCoordinates} (hx : x ∈ flatDomain K)
   rw [K.eq_deck_of hz' hn']
   exact foldRel_deck C hc h3 K _ hx
 
-theorem rotOne_injective (σ : EuclidShape) : Function.Injective σ.rotOne := by
+theorem rotOne_injective (σ : Euclidean.EuclidShape) : Function.Injective σ.rotOne := by
   intro a b h
-  unfold EuclidShape.rotOne at h
+  unfold Euclidean.EuclidShape.rotOne at h
   have hne := Complex.exp_ne_zero (-((σ.θ₃ : ℂ) * I))
   have : exp (-((σ.θ₃ : ℂ) * I)) * (a - b) = 0 := by linear_combination -h
   exact sub_eq_zero.mp ((mul_eq_zero.mp this).resolve_left hne)

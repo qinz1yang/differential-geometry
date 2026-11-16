@@ -31,7 +31,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 private theorem register_chainEJA_scale_bounds {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)}
     (R : ClosedStaticRegister (earlyDataShared K) T) {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} (M : ClosedModel W g) {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} (M : Boundary.ClosedModel W g) {δ εr Λz : ℝ}
     (F : ClosedFamilyInstanceDensity K R M δ εr Λz)
     (C : StageChainWithAdjustmentBound F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections K
       (fun j => (earlyDataShared K).Ξ j (R.stage.Γ j)) R.stage.Γ R.stage.Sig
@@ -62,7 +62,7 @@ private theorem register_chainEJA_scale_bounds {K : ℕ}
 theorem exists_stage_chain_with_scale_bounds_of_density (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m))
+    (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
       PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
@@ -80,7 +80,7 @@ theorem exists_stage_chain_with_scale_bounds_of_density (K : ℕ) (hK : 10 ≤ K
           closedStaticScaleConstant (earlyDataShared K) T R.stage * R.later.excl.Δ *
             R.later.scale.Λ < 1 / 10 ^ 6) ∧
         ∃ εr δ'cone Λz : ℝ, ∃ δcone : ℝ, 0 < δcone ∧ δcone < δ'cone ∧ ∀ m, R.later.tail ≤ m →
-          ∃ M : ClosedModel (Wseq m) (gseq m),
+          ∃ M : Boundary.ClosedModel (Wseq m) (gseq m),
             ∃ F : ClosedFamilyInstanceDensity K R M δcone εr Λz,
               circleChartsRawBuffer F.family.toLocalChartAtlas R.later.circle.δ ∧
               circleCoordGramQuadBound F.family.toLocalChartAtlas (3 * R.later.circle.γ) ∧

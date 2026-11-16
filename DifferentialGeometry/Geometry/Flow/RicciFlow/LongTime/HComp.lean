@@ -36,19 +36,19 @@ theorem hComp {P : OrientedThreeStage.{u}} {g : P.Metric}
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ q (riemannianBallOf H.metric H.basepoint (4 * R'')) →
         Set.InjOn q (riemannianBallOf H.metric H.basepoint (4 * R'')) →
         (∀ k'' : ℕ, k'' ≤ k → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R''),
-          metricPullbackError H (postMetric F.observation t) t⁻¹ q k'' p < ε) →
+          Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ q k'' p < ε) →
         riemannianBallOf H'.metric H'.basepoint r ⊆ U' →
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ ψ U' →
         IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U' => ψ x) →
         (∀ k'' : ℕ, k'' ≤ m' → ∀ p ∈ riemannianBallOf H'.metric H'.basepoint r,
-          metricPullbackError H' (postMetric F.observation t) t⁻¹ ψ k'' p < δ) →
+          Geometry.Hyperbolic.ckErr H' (postMetric F.observation t) t⁻¹ ψ k'' p < δ) →
         ψ H'.basepoint = q H.basepoint →
         ∃ (U : TopologicalSpace.Opens H.Carrier) (f : H.Carrier → H'.Carrier),
           riemannianClosedBallOf H.metric H.basepoint ξ⁻¹ ⊆ U ∧
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U ∧
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) ∧
           ∀ k : ℕ, k ≤ n' + 1 → ∀ p ∈ riemannianClosedBallOf H.metric H.basepoint ξ⁻¹,
-            LongTime.metricPullbackError H H'.metric 1 f k p < ξ / 3 := by
+            Geometry.Hyperbolic.ckErr H H'.metric 1 f k p < ξ / 3 := by
   intro ξ n' hξ
   have hξi : 0 < ξ⁻¹ := inv_pos.mpr hξ
   have hR₁ : (0 : ℝ) < ξ⁻¹ + 1 := by linarith

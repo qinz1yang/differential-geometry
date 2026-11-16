@@ -230,7 +230,7 @@ theorem exists_cross_scale_field_of_background_lowRegularity_solution
               (v.repr t) = u.toFun t) ∧
         ∀ t ∈ Set.Icc (0 : ℝ) T, ‖v.repr t‖ ≤
           lowRegularityStateRadius K.top K.slope K.outer K.realize := by
-  let v := duhamelCross (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)
+  let v := Analysis.Parabolic.duhamelCross (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)
     hT 0 gforce
   have hvlo : v.lowRegularity = u := by
     change maximalRegularityDuhamelMap (I := I) (M := M) ((1 : ℕ) : ℝ)
@@ -249,8 +249,8 @@ theorem exists_cross_scale_field_of_background_lowRegularity_solution
     exact ht
   refine ⟨v, hvlo, rfl, ?_, ?_⟩
   · intro t ht
-    rw [crossRepr_toFun (I := I) (M := M) v hT ht, hvlo]
-  · exact crossRepr_ball (I := I) (M := M) v hT
+    rw [Analysis.Parabolic.crossRepr_toFun (I := I) (M := M) v hT ht, hvlo]
+  · exact Analysis.Parabolic.crossRepr_ball (I := I) (M := M) v hT
       (lowRegularityStateRadius_pos K.top_nonneg K.slope_nonneg K.outer_pos
         K.realize_pos).le hfield
 

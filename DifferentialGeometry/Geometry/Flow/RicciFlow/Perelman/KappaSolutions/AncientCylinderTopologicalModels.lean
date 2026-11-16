@@ -126,18 +126,18 @@ theorem ancientKappa_null_plane_cylinder_topological_models {kappa : ℝ}
       hlocal.contMDiff.continuous hlocal.isOpenMap hsurjective hfibres
     exact ⟨T, hT, _, hlocal, hsurjective,
       ancientCylinderModels_metric F T Psi hproduct, Or.inr (Or.inl ⟨d, hd⟩)⟩
-  · let Psi' := (cylinderLineTranslation c).trans Psi
+  · let Psi' := (Metric.Cylinder.cylinderLineTranslation c).trans Psi
     have hlocal' := ancientCylinderModels_local F Psi'
-    have hsurjective' := cylinderDeck_recenter_surjective Psi hsurjective c
+    have hsurjective' := Metric.Cylinder.cylinderDeck_recenter_surjective Psi hsurjective c
     have hfibres : ∀ p q : Cylinder,
         UniversalCover.proj (Psi' p) = UniversalCover.proj (Psi' q) ↔
           q = p ∨ q = (-p.1, -p.2) := by
       simpa only [ancientCylinderModels_antipodal] using
-        cylinderDeck_recenter_fibres Psi c hdiagonal
+        Metric.Cylinder.cylinderDeck_recenter_fibres Psi c hdiagonal
     obtain ⟨d, hd⟩ := CylinderDiagonalQuotient.exists_homeomorph
       (fun p : Cylinder => UniversalCover.proj (Psi' p))
       hlocal'.contMDiff.continuous hlocal'.isOpenMap hsurjective' hfibres
-    have hproduct' := cylinderLineTranslation_trans_pullback
+    have hproduct' := Metric.Cylinder.cylinderLineTranslation_trans_pullback
       F.S.family.metric T Psi hproduct c
     exact ⟨T, hT, _, hlocal', hsurjective',
       ancientCylinderModels_metric F T Psi' hproduct', Or.inr (Or.inr ⟨d, hd⟩)⟩

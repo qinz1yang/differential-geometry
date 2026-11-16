@@ -43,7 +43,7 @@ private theorem cylinder_rmNormSq_le_one_CXSP {s : ℝ} (hs : s ≤ 0) (y : Cyli
     change v.2 * w.2 = w.2 * v.2
     ring
   rw [hprod, normSq0S_metricRm04At_productReal,
-    DifferentialGeometry.Geometry.normSq0S_metricRm04At_eq_sq_of_finrank_two (by simp),
+    Geometry.Curvature.metricRm_normSq_eq_scalar_sq_of_finrank_two (by simp),
     metricScalarAt_scaleMetric, metricScalarAt_roundMetric_eq (by norm_num), hmax]
   have hi : 0 ≤ (2 * (1 - s))⁻¹ := inv_nonneg.mpr hp.le
   have hi' : (2 * (1 - s))⁻¹ ≤ 1 / 2 := by

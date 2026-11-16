@@ -37,7 +37,7 @@ theorem finiteSurface_types (o : ManifoldOrientation (𝓡 2) Z 2) {r : ℕ∞}
         ∀ x (v w : TangentSpace (𝓡 2) x), k.sectionalCurvature x v w = 0))) ∨
     (NoncompactSpace Z ∧ (Nonempty (Z ≃ₜ E2) ∨ Nonempty (Z ≃ₜ AddCircle (1 : ℝ) × ℝ))) := by
   by_cases hc : CompactSpace Z
-  · exact Or.inl ⟨hc, finiteSurface_sphere_or_flat_torus o (two_le_coe_add_one_of_three_le hr) k hK⟩
+  · exact Or.inl ⟨hc, finiteSurface_sphere_or_flat_torus o (Analysis.two_le_coe_add_one_of_three_le hr) k hK⟩
   · have : NoncompactSpace Z := not_compactSpace_iff.mp hc
     exact Or.inr ⟨this, FiniteSoul.nonempty_homeomorph_plane_or_cylinder_finite k hr hnorm hK
       (by simp) o⟩

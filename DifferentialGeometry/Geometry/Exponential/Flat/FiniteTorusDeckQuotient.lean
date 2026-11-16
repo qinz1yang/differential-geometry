@@ -12,7 +12,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Topology
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus
 open scoped Manifold
 
 namespace DifferentialGeometry.Geometry.FlatSurface

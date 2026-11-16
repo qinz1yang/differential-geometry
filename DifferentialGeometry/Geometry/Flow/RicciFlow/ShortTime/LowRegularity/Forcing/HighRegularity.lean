@@ -43,7 +43,7 @@ theorem force_hi_smooth
         (((1 : ℕ) : ℝ) + 1) P‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ P) δ)
-    (hcore : Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ g_bg hδ hreal))
+    (hcore : Continuous (Analysis.Spectral.deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ g_bg hδ hreal))
     (field : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2
       (((1 : ℕ) : ℝ) + 2)) T)
     (fHi : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (2 : ℝ)) T)
@@ -270,7 +270,7 @@ theorem deTurck_remainder_lower_scale_eq_included_higher_order_forcing
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ S) δ)
     (hNcont : Continuous (deTurckRemainderOnLowerState (I := I) (M := M) g₀ g₀ hR hδ hreal))
-    (hcore : Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ g₀ hδ hreal))
+    (hcore : Continuous (Analysis.Spectral.deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ g₀ hδ hreal))
     (hA2cont : Continuous
       (lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g₀ hρ.le hδ0 hδ_le hreal'))
     (hA2core : ∀ S : SmoothCcTensor g₀ 0 2,
@@ -335,7 +335,7 @@ theorem force_hi_id
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ S) δ)
     (hNcont : Continuous (deTurckRemainderOnLowerState (I := I) (M := M) g₀ g₀ hR hδ hreal))
-    (hcore : Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ g₀ hδ hreal))
+    (hcore : Continuous (Analysis.Spectral.deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ g₀ hδ hreal))
     (hA2cont : Continuous
       (lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g₀ hρ.le hδ0 hδ_le hreal'))
     (hA2core : ∀ S : SmoothCcTensor g₀ 0 2,

@@ -58,18 +58,18 @@ section Sector
 variable {σ : ConeShape}
 
 theorem mem_triangle_of_sector_one {z : ℂ} (hz : 0 < z.im) (hx : 0 ≤ z.re) {β : ℝ}
-    (hω : coneDisc σ.vertexOne z = ‖coneDisc σ.vertexOne z‖ * exp ((β : ℂ) * I))
+    (hω : Hyperbolic.coneDisc σ.vertexOne z = ‖Hyperbolic.coneDisc σ.vertexOne z‖ * exp ((β : ℂ) * I))
     (h0 : 0 ≤ β) (h1 : β ≤ σ.θ₁) : z ∈ σ.triangle := by
-  have hnsq : 0 < normSq (z - conj σ.vertexOne) := normSq_sub_conj_pos σ.vertexOne_im_pos hz
+  have hnsq : 0 < normSq (z - conj σ.vertexOne) := Hyperbolic.normSq_sub_conj_pos σ.vertexOne_im_pos hz
   have hθ := σ.θ₁_le
   have hs := σ.sin_θ₁_pos
-  have him : 0 ≤ (coneDisc σ.vertexOne z).im := by
+  have him : 0 ≤ (Hyperbolic.coneDisc σ.vertexOne z).im := by
     rw [hω]
     simp only [mul_im, ofReal_re, ofReal_im, zero_mul, add_zero, exp_ofReal_mul_I_im]
     exact mul_nonneg (norm_nonneg _) (Real.sin_nonneg_of_nonneg_of_le_pi h0 (by linarith))
-  have hrot : (exp (-(σ.θ₁ * I)) * coneDisc σ.vertexOne z).im ≤ 0 := by
-    rw [hω, show exp (-(σ.θ₁ * I)) * (‖coneDisc σ.vertexOne z‖ * exp ((β : ℂ) * I)) =
-      ‖coneDisc σ.vertexOne z‖ * exp (((β - σ.θ₁ : ℝ) : ℂ) * I) by
+  have hrot : (exp (-(σ.θ₁ * I)) * Hyperbolic.coneDisc σ.vertexOne z).im ≤ 0 := by
+    rw [hω, show exp (-(σ.θ₁ * I)) * (‖Hyperbolic.coneDisc σ.vertexOne z‖ * exp ((β : ℂ) * I)) =
+      ‖Hyperbolic.coneDisc σ.vertexOne z‖ * exp (((β - σ.θ₁ : ℝ) : ℂ) * I) by
         rw [mul_left_comm, ← exp_add]; push_cast; ring_nf]
     simp only [mul_im, ofReal_re, ofReal_im, zero_mul, add_zero, exp_ofReal_mul_I_im]
     exact mul_nonpos_of_nonneg_of_nonpos (norm_nonneg _)
@@ -82,40 +82,40 @@ theorem mem_triangle_of_sector_one {z : ℂ} (hz : 0 < z.im) (hx : 0 ≤ z.re) {
     change 0 ≤ σ.wallSide 1 z
     by_contra hneg
     push Not at hneg
-    have : (coneDisc σ.vertexOne z).im * normSq (z - conj σ.vertexOne) < 0 := by
+    have : (Hyperbolic.coneDisc σ.vertexOne z).im * normSq (z - conj σ.vertexOne) < 0 := by
       rw [this]; nlinarith
     nlinarith
   · have := σ.im_rot_coneDisc_vertexOne_mul z
     change 0 ≤ σ.wallSide 2 z
     by_contra hneg
     push Not at hneg
-    have : 0 < (exp (-(σ.θ₁ * I)) * coneDisc σ.vertexOne z).im *
+    have : 0 < (exp (-(σ.θ₁ * I)) * Hyperbolic.coneDisc σ.vertexOne z).im *
         normSq (z - conj σ.vertexOne) := by
       rw [this]; nlinarith
     nlinarith
 
 theorem mem_triangle_of_sector_two {z : ℂ} (hz : 0 < z.im) (hx : z.re ≤ σ.width)
     (hθ : 0 < σ.θ₂) {β : ℝ}
-    (hξ : exp (σ.θ₂ * I) * coneDisc σ.vertexTwo z =
-      ‖exp (σ.θ₂ * I) * coneDisc σ.vertexTwo z‖ * exp ((β : ℂ) * I))
+    (hξ : exp (σ.θ₂ * I) * Hyperbolic.coneDisc σ.vertexTwo z =
+      ‖exp (σ.θ₂ * I) * Hyperbolic.coneDisc σ.vertexTwo z‖ * exp ((β : ℂ) * I))
     (h0 : 0 ≤ β) (h1 : β ≤ σ.θ₂) : z ∈ σ.triangle := by
   have hs := Real.sin_pos_of_pos_of_lt_pi hθ (by linarith [σ.θ₂_le, Real.pi_pos])
   have hv : 0 < σ.vertexTwo.im := by rw [vertexTwo_im]; positivity
-  have hnsq : 0 < normSq (z - conj σ.vertexTwo) := normSq_sub_conj_pos hv hz
-  set r := ‖exp (σ.θ₂ * I) * coneDisc σ.vertexTwo z‖ with hr
-  have hω : coneDisc σ.vertexTwo z = r * exp (((β - σ.θ₂ : ℝ) : ℂ) * I) := by
-    have : coneDisc σ.vertexTwo z =
-        exp (-(σ.θ₂ * I)) * (exp (σ.θ₂ * I) * coneDisc σ.vertexTwo z) := by
+  have hnsq : 0 < normSq (z - conj σ.vertexTwo) := Hyperbolic.normSq_sub_conj_pos hv hz
+  set r := ‖exp (σ.θ₂ * I) * Hyperbolic.coneDisc σ.vertexTwo z‖ with hr
+  have hω : Hyperbolic.coneDisc σ.vertexTwo z = r * exp (((β - σ.θ₂ : ℝ) : ℂ) * I) := by
+    have : Hyperbolic.coneDisc σ.vertexTwo z =
+        exp (-(σ.θ₂ * I)) * (exp (σ.θ₂ * I) * Hyperbolic.coneDisc σ.vertexTwo z) := by
       rw [← mul_assoc, ← exp_add]; simp
     rw [this, hξ, mul_left_comm, ← exp_add]
     push_cast
     ring_nf
-  have him : (coneDisc σ.vertexTwo z).im ≤ 0 := by
+  have him : (Hyperbolic.coneDisc σ.vertexTwo z).im ≤ 0 := by
     rw [hω]
     simp only [mul_im, ofReal_re, ofReal_im, zero_mul, add_zero, exp_ofReal_mul_I_im]
     exact mul_nonpos_of_nonneg_of_nonpos (norm_nonneg _)
       (Real.sin_nonpos_of_nonpos_of_neg_pi_le (by linarith) (by linarith [σ.θ₂_le, Real.pi_pos]))
-  have hrot : (exp (-(((Real.pi - σ.θ₂ : ℝ) : ℂ) * I)) * coneDisc σ.vertexTwo z).im ≤ 0 := by
+  have hrot : (exp (-(((Real.pi - σ.θ₂ : ℝ) : ℂ) * I)) * Hyperbolic.coneDisc σ.vertexTwo z).im ≤ 0 := by
     rw [hω, show exp (-(((Real.pi - σ.θ₂ : ℝ) : ℂ) * I)) * (r * exp (((β - σ.θ₂ : ℝ) : ℂ) * I)) =
       r * exp (((β - Real.pi : ℝ) : ℂ) * I) by
         rw [mul_left_comm, ← exp_add]; push_cast; ring_nf]
@@ -129,7 +129,7 @@ theorem mem_triangle_of_sector_two {z : ℂ} (hz : 0 < z.im) (hx : z.re ≤ σ.w
     change 0 ≤ σ.wallSide 0 z
     by_contra hneg
     push Not at hneg
-    have : 0 < (coneDisc σ.vertexTwo z).im * normSq (z - conj σ.vertexTwo) := by
+    have : 0 < (Hyperbolic.coneDisc σ.vertexTwo z).im * normSq (z - conj σ.vertexTwo) := by
       rw [this]; nlinarith
     nlinarith
   · change 0 ≤ σ.width - z.re
@@ -138,7 +138,7 @@ theorem mem_triangle_of_sector_two {z : ℂ} (hz : 0 < z.im) (hx : z.re ≤ σ.w
     change 0 ≤ σ.wallSide 2 z
     by_contra hneg
     push Not at hneg
-    have : 0 < (exp (-(((Real.pi - σ.θ₂ : ℝ) : ℂ) * I)) * coneDisc σ.vertexTwo z).im *
+    have : 0 < (exp (-(((Real.pi - σ.θ₂ : ℝ) : ℂ) * I)) * Hyperbolic.coneDisc σ.vertexTwo z).im *
         normSq (z - conj σ.vertexTwo) := by
       rw [this]; nlinarith
     nlinarith
@@ -187,8 +187,8 @@ theorem polar_conj_rot {w : ℂ} {β : ℝ} (hw : w = ‖w‖ * exp ((β : ℂ) 
   ring_nf
 
 theorem xi_refl_zero (z : ℂ) :
-    exp (σ.θ₂ * I) * coneDisc σ.vertexTwo (σ.refl 0 z) =
-      exp (((2 * σ.θ₂ : ℝ) : ℂ) * I) * conj (exp (σ.θ₂ * I) * coneDisc σ.vertexTwo z) := by
+    exp (σ.θ₂ * I) * Hyperbolic.coneDisc σ.vertexTwo (σ.refl 0 z) =
+      exp (((2 * σ.θ₂ : ℝ) : ℂ) * I) * conj (exp (σ.θ₂ * I) * Hyperbolic.coneDisc σ.vertexTwo z) := by
   rw [σ.coneDisc_vertexTwo_refl_zero, map_mul, ← exp_conj, map_mul, conj_ofReal, conj_I,
     ← mul_assoc, ← exp_add]
   congr 2
@@ -263,8 +263,8 @@ theorem screwTwo_two (p : ModelCoordinates) :
 
 theorem screwOne_iter {y : ModelCoordinates} (hy : zOf y ∈ discOne D hθ₁) (j : ℕ) :
     zOf ((screwOne C m₁ m₂ (σ := σ))^[j] y) ∈ discOne D hθ₁ ∧
-      coneDisc σ.vertexOne (zOf ((screwOne C m₁ m₂ (σ := σ))^[j] y)) =
-        exp (((-2 * (j : ℝ) * σ.θ₁ : ℝ) : ℂ) * I) * coneDisc σ.vertexOne (zOf y) := by
+      Hyperbolic.coneDisc σ.vertexOne (zOf ((screwOne C m₁ m₂ (σ := σ))^[j] y)) =
+        exp (((-2 * (j : ℝ) * σ.θ₁ : ℝ) : ℂ) * I) * Hyperbolic.coneDisc σ.vertexOne (zOf y) := by
   induction j with
   | zero => simpa using hy
   | succ j ih =>
@@ -277,8 +277,8 @@ theorem screwOne_iter {y : ModelCoordinates} (hy : zOf y ∈ discOne D hθ₁) (
 
 theorem screwTwo_iter {y : ModelCoordinates} (hy : zOf y ∈ discTwo D hθ₂) (j : ℕ) :
     zOf ((screwTwo C m₁ m₂ (σ := σ))^[j] y) ∈ discTwo D hθ₂ ∧
-      coneDisc σ.vertexTwo (zOf ((screwTwo C m₁ m₂ (σ := σ))^[j] y)) =
-        exp (((-2 * (j : ℝ) * σ.θ₂ : ℝ) : ℂ) * I) * coneDisc σ.vertexTwo (zOf y) := by
+      Hyperbolic.coneDisc σ.vertexTwo (zOf ((screwTwo C m₁ m₂ (σ := σ))^[j] y)) =
+        exp (((-2 * (j : ℝ) * σ.θ₂ : ℝ) : ℂ) * I) * Hyperbolic.coneDisc σ.vertexTwo (zOf y) := by
   induction j with
   | zero => simpa using hy
   | succ j ih =>
@@ -316,17 +316,17 @@ theorem exists_foldRel_of_discOne {y : ModelCoordinates} (hy : zOf y ∈ discOne
         (foldMap C m₁ m₂ hk D hθ₁ hθ₂) y y₀ := by
   have hθpos : 0 < σ.θ₁ := σ.θ₁_pos
   obtain ⟨j, j₀, hj₀, hexp⟩ := exp_round hθ₁ (p₁_ne_zero hθ₁)
-    (arg (coneDisc σ.vertexOne (zOf y))) σ.θ₁
+    (arg (Hyperbolic.coneDisc σ.vertexOne (zOf y))) σ.θ₁
   obtain ⟨hd₁, hη₁⟩ := screwOne_iter C m₁ m₂ D hθ₁ hy j
   have hrel := foldRel_screwOne_iter C m₁ m₂ hk hp D hθ₁ hθ₂ hy j
   set y₁ := (screwOne C m₁ m₂ (σ := σ))^[j] y with hy₁
-  set β := arg (coneDisc σ.vertexOne (zOf y)) + (-2 * (j₀ : ℝ) * σ.θ₁) with hβ
-  have hpol : coneDisc σ.vertexOne (zOf y₁) =
-      ‖coneDisc σ.vertexOne (zOf y₁)‖ * exp ((β : ℂ) * I) := by
+  set β := arg (Hyperbolic.coneDisc σ.vertexOne (zOf y)) + (-2 * (j₀ : ℝ) * σ.θ₁) with hβ
+  have hpol : Hyperbolic.coneDisc σ.vertexOne (zOf y₁) =
+      ‖Hyperbolic.coneDisc σ.vertexOne (zOf y₁)‖ * exp ((β : ℂ) * I) := by
     rw [hη₁, hexp]
     exact polar_rot _ _
-  have hfl := Int.floor_le ((arg (coneDisc σ.vertexOne (zOf y)) + σ.θ₁) / (2 * σ.θ₁))
-  have hlt := Int.lt_floor_add_one ((arg (coneDisc σ.vertexOne (zOf y)) + σ.θ₁) / (2 * σ.θ₁))
+  have hfl := Int.floor_le ((arg (Hyperbolic.coneDisc σ.vertexOne (zOf y)) + σ.θ₁) / (2 * σ.θ₁))
+  have hlt := Int.lt_floor_add_one ((arg (Hyperbolic.coneDisc σ.vertexOne (zOf y)) + σ.θ₁) / (2 * σ.θ₁))
   rw [← hj₀] at hfl hlt
   have h2θ : 0 < 2 * σ.θ₁ := by positivity
   rw [le_div_iff₀ h2θ] at hfl
@@ -352,19 +352,19 @@ theorem exists_foldRel_of_discTwo {y : ModelCoordinates} (hy : zOf y ∈ discTwo
         (foldMap C m₁ m₂ hk D hθ₁ hθ₂) y y₀ := by
   have hθpos : 0 < σ.θ₂ := σ.θ₂_pos_of_mul_eq_pi hθ₂
   obtain ⟨j, j₀, hj₀, hexp⟩ := exp_round hθ₂ (p₂_ne_zero hθ₂)
-    (arg (exp (σ.θ₂ * I) * coneDisc σ.vertexTwo (zOf y))) 0
+    (arg (exp (σ.θ₂ * I) * Hyperbolic.coneDisc σ.vertexTwo (zOf y))) 0
   obtain ⟨hd₁, hη₁⟩ := screwTwo_iter C m₁ m₂ D hθ₂ hy j
   have hrel := foldRel_screwTwo_iter C m₁ m₂ hk hp D hθ₁ hθ₂ hy j
   set y₁ := (screwTwo C m₁ m₂ (σ := σ))^[j] y with hy₁
-  set β := arg (exp (σ.θ₂ * I) * coneDisc σ.vertexTwo (zOf y)) + (-2 * (j₀ : ℝ) * σ.θ₂)
+  set β := arg (exp (σ.θ₂ * I) * Hyperbolic.coneDisc σ.vertexTwo (zOf y)) + (-2 * (j₀ : ℝ) * σ.θ₂)
     with hβ
-  have hpol : exp (σ.θ₂ * I) * coneDisc σ.vertexTwo (zOf y₁) =
-      ‖exp (σ.θ₂ * I) * coneDisc σ.vertexTwo (zOf y₁)‖ * exp ((β : ℂ) * I) := by
+  have hpol : exp (σ.θ₂ * I) * Hyperbolic.coneDisc σ.vertexTwo (zOf y₁) =
+      ‖exp (σ.θ₂ * I) * Hyperbolic.coneDisc σ.vertexTwo (zOf y₁)‖ * exp ((β : ℂ) * I) := by
     rw [hη₁, hexp, mul_left_comm]
     exact polar_rot _ _
-  have hfl := Int.floor_le ((arg (exp (σ.θ₂ * I) * coneDisc σ.vertexTwo (zOf y)) + 0) /
+  have hfl := Int.floor_le ((arg (exp (σ.θ₂ * I) * Hyperbolic.coneDisc σ.vertexTwo (zOf y)) + 0) /
     (2 * σ.θ₂))
-  have hlt := Int.lt_floor_add_one ((arg (exp (σ.θ₂ * I) * coneDisc σ.vertexTwo (zOf y)) + 0) /
+  have hlt := Int.lt_floor_add_one ((arg (exp (σ.θ₂ * I) * Hyperbolic.coneDisc σ.vertexTwo (zOf y)) + 0) /
     (2 * σ.θ₂))
   rw [← hj₀] at hfl hlt
   have h2θ : 0 < 2 * σ.θ₂ := by positivity

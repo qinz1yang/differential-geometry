@@ -54,8 +54,8 @@ theorem symm_mem_V_of_level {q : ℂ × Circle} (h3 : ‖q.1‖ < 3)
   have hpn : ‖(p : E3)‖ = 1 := norm_eq_of_mem_sphere p
   have hdir : shellDir t (p : E3) = (p, σ.sideLevel h t q) := by
     refine Prod.ext ?_ ?_
-    · change Manifold.sphereDirection poleS2 (p : E3) = p
-      have := Manifold.sphereDirection_pos_smul poleS2 p one_pos
+    · change Manifold.sphereDirection SphericalCapping.poleS2 (p : E3) = p
+      have := Manifold.sphereDirection_pos_smul SphericalCapping.poleS2 p one_pos
       rwa [one_smul] at this
     · change 2 * sgnR t * ‖(p : E3)‖ = _
       rw [hpn, hL]

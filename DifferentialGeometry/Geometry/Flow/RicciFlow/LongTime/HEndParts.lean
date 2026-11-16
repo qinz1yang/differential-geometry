@@ -27,12 +27,12 @@ theorem good_mono {P : OrientedThreeStage.{u}} {g : P.Metric}
       riemannianBallOf H.metric H.basepoint (2 * β₁⁻¹) ⊆ U ∧ ContMDiffOn (𝓡 3) (𝓡 3) ∞ q U ∧
       IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => q x) ∧
       ∀ k : ℕ, k ≤ ⌈β₁⁻¹⌉₊ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * β₁⁻¹),
-        metricPullbackError H (postMetric F.observation t) t⁻¹ q k p < β₁) :
+        Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ q k p < β₁) :
     ∃ U : TopologicalSpace.Opens H.Carrier,
       riemannianBallOf H.metric H.basepoint (2 * β₂⁻¹) ⊆ U ∧ ContMDiffOn (𝓡 3) (𝓡 3) ∞ q U ∧
       IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => q x) ∧
       ∀ k : ℕ, k ≤ ⌈β₂⁻¹⌉₊ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * β₂⁻¹),
-        metricPullbackError H (postMetric F.observation t) t⁻¹ q k p < β₂ := by
+        Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ q k p < β₂ := by
   obtain ⟨U, hU, hs, he, hk⟩ := hq
   have hinv : β₂⁻¹ ≤ β₁⁻¹ := inv_anti₀ h1 h12
   have hball : riemannianBallOf H.metric H.basepoint (2 * β₂⁻¹) ⊆ riemannianBallOf H.metric H.basepoint (2 * β₁⁻¹) :=
@@ -81,7 +81,7 @@ theorem hEnd_S_of_parts {P : OrientedThreeStage.{u}} {g : P.Metric}
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ (sliceApprox S H Φ i) U ∧
         IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => sliceApprox S H Φ i x) ∧
         ∀ k : ℕ, k ≤ m → ∀ p ∈ riemannianBallOf H.metric H.basepoint r,
-          metricPullbackError H (postMetric F.observation (S.slices i).time) (S.slices i).time⁻¹
+          Geometry.Hyperbolic.ckErr H (postMetric F.observation (S.slices i).time) (S.slices i).time⁻¹
             (sliceApprox S H Φ i) k p < δ)
     (hstepW : ∃ βw : ℝ → ℝ, (∀ t, 0 < βw t) ∧ Filter.Tendsto βw Filter.atTop (nhds 0) ∧
       ∀ (ε R : ℝ) (k : ℕ), 0 < ε → 0 < R → ∃ (ε' R' : ℝ) (k' : ℕ), 0 < ε' ∧ 0 < R' ∧
@@ -92,7 +92,7 @@ theorem hEnd_S_of_parts {P : OrientedThreeStage.{u}} {g : P.Metric}
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f s hs) (riemannianBallOf H.metric H.basepoint (4 * R')) ∧
             Set.InjOn (f s hs) (riemannianBallOf H.metric H.basepoint (4 * R')) ∧
             ∀ k'' : ℕ, k'' ≤ k' → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R'),
-              metricPullbackError H (postMetric F.observation s) s⁻¹ (f s hs) k'' p < ε') →
+              Geometry.Hyperbolic.ckErr H (postMetric F.observation s) s⁻¹ (f s hs) k'' p < ε') →
         ∃ (E : ℝ × H.Carrier → H.Carrier)
           (g₂ : H.Carrier → (postStage F.observation t₂).Carrier),
           (∃ U : TopologicalSpace.Opens H.Carrier,
@@ -100,7 +100,7 @@ theorem hEnd_S_of_parts {P : OrientedThreeStage.{u}} {g : P.Metric}
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ g₂ U ∧
             IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => g₂ x) ∧
             ∀ k : ℕ, k ≤ ⌈(βw t₂)⁻¹⌉₊ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (βw t₂)⁻¹),
-              metricPullbackError H (postMetric F.observation t₂) t₂⁻¹ g₂ k p < βw t₂) ∧
+              Geometry.Hyperbolic.ckErr H (postMetric F.observation t₂) t₂⁻¹ g₂ k p < βw t₂) ∧
           ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞ E ∧
           (∀ μ, ContMDiff (𝓡 3) (𝓡 3) ∞ (fun p => E (μ, p)) ∧
             Function.Bijective (fun p => E (μ, p))) ∧
@@ -111,7 +111,7 @@ theorem hEnd_S_of_parts {P : OrientedThreeStage.{u}} {g : P.Metric}
               ((NormedSpace.fromTangentSpace (𝕜 := ℝ) μ).symm (1 : ℝ));
             H.metric.inner (E (μ, p)) v v ≤ ε ^ 2) ∧
           (∀ μ ∈ Icc (0 : ℝ) 1, ∀ i : ℕ, i ≤ k → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R),
-            metricPullbackError H H.metric 1 (fun x => E (μ, x)) i p ≤ ε) ∧
+            Geometry.Hyperbolic.ckErr H H.metric 1 (fun x => E (μ, x)) i p ≤ ε) ∧
           (∀ (h1 : t₂ ∈ Icc t t₂), ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R), f t₂ h1 (E (1, p)) = g₂ p) ∧
           (∀ s (hs : s ∈ Icc t t₂) (μ : ℝ), ∀ y ∈ riemannianBallOf H.metric H.basepoint (a), ∃ r : ℝ, 0 < r ∧
             curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le ht hs.1))
@@ -127,7 +127,7 @@ theorem hEnd_S_of_parts {P : OrientedThreeStage.{u}} {g : P.Metric}
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => sliceApprox S H Φ i x) ∧
           ∀ k : ℕ, k ≤ ⌈(β (S.slices i).time)⁻¹⌉₊ →
             ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (β (S.slices i).time)⁻¹),
-            metricPullbackError H (postMetric F.observation (S.slices i).time) (S.slices i).time⁻¹
+            Geometry.Hyperbolic.ckErr H (postMetric F.observation (S.slices i).time) (S.slices i).time⁻¹
               (sliceApprox S H Φ i) k p < β (S.slices i).time) ∧
       ∀ (ε R : ℝ) (k : ℕ), 0 < ε → 0 < R → ∃ (ε' R' : ℝ) (k' : ℕ), 0 < ε' ∧ 0 < R' ∧
         ε' ≤ ε ∧ R ≤ R' ∧ k ≤ k' ∧ ∃ Te : ℝ,
@@ -138,14 +138,14 @@ theorem hEnd_S_of_parts {P : OrientedThreeStage.{u}} {g : P.Metric}
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ g₁ U ∧
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => g₁ x) ∧
           ∀ k : ℕ, k ≤ ⌈(β t)⁻¹⌉₊ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (β t)⁻¹),
-            metricPullbackError H (postMetric F.observation t) t⁻¹ g₁ k p < β t) →
+            Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ g₁ k p < β t) →
         ∀ f : (s : ℝ) → s ∈ Icc t t₂ → H.Carrier → (postStage F.observation s).Carrier,
           (∀ (h0 : t ∈ Icc t t₂), ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R'), f t h0 p = g₁ p) →
           (∀ s (hs : s ∈ Icc t t₂),
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f s hs) (riemannianBallOf H.metric H.basepoint (4 * R')) ∧
             Set.InjOn (f s hs) (riemannianBallOf H.metric H.basepoint (4 * R')) ∧
             ∀ k'' : ℕ, k'' ≤ k' → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R'),
-              metricPullbackError H (postMetric F.observation s) s⁻¹ (f s hs) k'' p < ε') →
+              Geometry.Hyperbolic.ckErr H (postMetric F.observation s) s⁻¹ (f s hs) k'' p < ε') →
         ∃ (E : ℝ × H.Carrier → H.Carrier)
           (g₂ : H.Carrier → (postStage F.observation t₂).Carrier),
           (∃ U : TopologicalSpace.Opens H.Carrier,
@@ -153,7 +153,7 @@ theorem hEnd_S_of_parts {P : OrientedThreeStage.{u}} {g : P.Metric}
             ContMDiffOn (𝓡 3) (𝓡 3) ∞ g₂ U ∧
             IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => g₂ x) ∧
             ∀ k : ℕ, k ≤ ⌈(β t₂)⁻¹⌉₊ → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (β t₂)⁻¹),
-              metricPullbackError H (postMetric F.observation t₂) t₂⁻¹ g₂ k p < β t₂) ∧
+              Geometry.Hyperbolic.ckErr H (postMetric F.observation t₂) t₂⁻¹ g₂ k p < β t₂) ∧
           ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞ E ∧
           (∀ μ, ContMDiff (𝓡 3) (𝓡 3) ∞ (fun p => E (μ, p)) ∧
             Function.Bijective (fun p => E (μ, p))) ∧
@@ -164,7 +164,7 @@ theorem hEnd_S_of_parts {P : OrientedThreeStage.{u}} {g : P.Metric}
               ((NormedSpace.fromTangentSpace (𝕜 := ℝ) μ).symm (1 : ℝ));
             H.metric.inner (E (μ, p)) v v ≤ ε ^ 2) ∧
           (∀ μ ∈ Icc (0 : ℝ) 1, ∀ i : ℕ, i ≤ k → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R),
-            metricPullbackError H H.metric 1 (fun x => E (μ, x)) i p ≤ ε) ∧
+            Geometry.Hyperbolic.ckErr H H.metric 1 (fun x => E (μ, x)) i p ≤ ε) ∧
           (∀ (h1 : t₂ ∈ Icc t t₂), ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R), f t₂ h1 (E (1, p)) = g₂ p) ∧
           (∀ s (hs : s ∈ Icc t t₂) (μ : ℝ), ∀ y ∈ riemannianBallOf H.metric H.basepoint (a), ∃ r : ℝ, 0 < r ∧
             curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le ht hs.1))

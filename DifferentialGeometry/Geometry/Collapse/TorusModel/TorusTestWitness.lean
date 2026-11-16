@@ -28,8 +28,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 attribute [local instance] DifferentialGeometry.FlatTorus.torusMetricSpace
 
 
-theorem norm_planeL_torusFirstAxisUnitVector : ‖planeL DifferentialGeometry.Geometry.kleinAxis‖ = 1 := by
-  have h : planeL DifferentialGeometry.Geometry.kleinAxis = EuclideanSpace.single 0 1 := by
+theorem norm_planeL_torusFirstAxisUnitVector : ‖FlatTorus.planeL DifferentialGeometry.Geometry.kleinAxis‖ = 1 := by
+  have h : FlatTorus.planeL DifferentialGeometry.Geometry.kleinAxis = EuclideanSpace.single 0 1 := by
     ext i
     fin_cases i <;> simp [DifferentialGeometry.Geometry.kleinAxis]
   rw [h]
@@ -41,13 +41,13 @@ variable (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {R : ℝ} (hR : 0 
 
 include hR in
 theorem torPi_line_dist (xt : E3) {D : ℝ} (hD : 0 ≤ D)
-    (hDL : D * R ≤ planePeriod Λ / 2) :
+    (hDL : D * R ≤ FlatTorus.planePeriod Λ / 2) :
     dist (DifferentialGeometry.FlatTorus.torPi Λ xt) (DifferentialGeometry.FlatTorus.torPi Λ (xt + D • (R • DifferentialGeometry.Geometry.kleinAxis))) = D * R := by
   have hDR : 0 ≤ D * R := mul_nonneg hD hR.le
   have hn : ‖xt - (xt + D • (R • DifferentialGeometry.Geometry.kleinAxis))‖ = D * R := by
     rw [sub_add_cancel_left, norm_neg, norm_smul, norm_smul, DifferentialGeometry.Geometry.norm_kleinAxis, Real.norm_of_nonneg hD,
       Real.norm_of_nonneg hR.le, mul_one]
-  have hp : ‖planeL (xt - (xt + D • (R • DifferentialGeometry.Geometry.kleinAxis)))‖ = D * R := by
+  have hp : ‖FlatTorus.planeL (xt - (xt + D • (R • DifferentialGeometry.Geometry.kleinAxis)))‖ = D * R := by
     rw [sub_add_cancel_left, map_neg, norm_neg, map_smul, map_smul, norm_smul, norm_smul,
       norm_planeL_torusFirstAxisUnitVector, Real.norm_of_nonneg hD, Real.norm_of_nonneg hR.le, mul_one]
   refine le_antisymm ?_ ?_
@@ -55,7 +55,7 @@ theorem torPi_line_dist (xt : E3) {D : ℝ} (hD : 0 ≤ D)
     rw [← hn]
     exact DifferentialGeometry.FlatTorus.edist_torPi_le Λ _ _
   · rw [← hp]
-    exact norm_planeL_le_dist_torPi Λ _ _ (by rw [hp]; exact hDL)
+    exact FlatTorus.norm_planeL_le_dist_torPi Λ _ _ (by rw [hp]; exact hDL)
 
 include hR in
 theorem torIntrinsic_line (xt v : E3) :
@@ -128,7 +128,7 @@ theorem torIntrinsic_line (xt v : E3) :
   exact eq_intrinsicGeodesic_of_isGeodesic_scaleMetric gR hnR one_pos hΓ hcont h0 hder
 
 include hR in
-theorem torTest_witness (j : DifferentialGeometry.FlatTorus.Tor Λ) (hLp : 404 * R ≤ planePeriod Λ) :
+theorem torTest_witness (j : DifferentialGeometry.FlatTorus.Tor Λ) (hLp : 404 * R ≤ FlatTorus.planePeriod Λ) :
     let hMc : CompleteSpace (DifferentialGeometry.FlatTorus.Tor Λ) := complete_of_compact
     letI := (DifferentialGeometry.FlatTorus.torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)
     letI := radialScaledBundle (DifferentialGeometry.FlatTorus.torMetric Λ) R⁻¹ (inv_pos.mpr hR)

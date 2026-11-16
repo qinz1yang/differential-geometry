@@ -43,7 +43,7 @@ theorem riemannianEDistOf_normalizedCenterMetric {M : Type*} [m : MetricSpace M]
     riemannianEDistOf (normalizedCenterMetric g r hr) a b =
       ENNReal.ofReal (@dist M (m.rescale r⁻¹ (inv_pos.mpr hr)).toDist a b) := by
   rw [normalizedCenterMetric_eq_scaleMetric]
-  exact riemannianEDistOf_scaleMetric_inv_sq_eq_rescale g hmetric hr a b
+  exact MetricGeometry.riemannianEDistOf_scaleMetric_inv_sq_eq_rescale g hmetric hr a b
 
 theorem normalized_sequence_hypotheses (hdim : Module.finrank ℝ E = 3)
     (g : ∀ i, SmoothRiemannianMetric I (X i))

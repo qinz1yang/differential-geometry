@@ -348,7 +348,7 @@ theorem norm_mob_vertexOne_eq (z : ℂ) :
     ‖Complex.diskMoebius σ.vertexOne z‖ = ‖Complex.diskMoebius (CompactShape.sideTanOne σ : ℂ) (exp (-((σ.θ₃ : ℂ) * I)) * z)‖ := by
   have hu : ‖exp ((σ.θ₃ : ℂ) * I)‖ = 1 := _root_.Complex.norm_exp_ofReal_mul_I _
   have ez : z = exp ((σ.θ₃ : ℂ) * I) * (exp (-((σ.θ₃ : ℂ) * I)) * z) := by
-    rw [← mul_assoc, EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
+    rw [← mul_assoc, Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
   conv_lhs => rw [vertexOne_eq, mul_comm, ez, mob_mul_mul hu, norm_mul, hu, one_mul]
 
 theorem canon_add_canon_zero_three {z : ℂ} (hz : z ∈ domZeroThree σ) :
@@ -428,7 +428,7 @@ theorem mem_domZeroThree {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h2 :
         rw [hx, wallSide_two_ofReal h] at hw
         have hr1 : z.re < 1 := lt_of_le_of_lt (Complex.re_le_norm z) hz1
         have : 0 < 1 - CompactShape.sideTanTwo σ * z.re := by nlinarith
-        have := mul_pos (mul_pos (EuclidShape.sin_pos_aux (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ))
+        have := mul_pos (mul_pos (Geometry.Euclidean.EuclidShape.sin_pos_aux (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ))
           (show 0 < z.re - CompactShape.sideTanTwo σ by linarith)) this
         nlinarith
       · exact h2 (by rw [hx, vertexTwo_eq, hc])
@@ -442,7 +442,7 @@ theorem mem_domOneThree {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h1 : 
     rw [hW, norm_mul, show -((σ.θ₃ : ℂ) * I) = ((-σ.θ₃ : ℝ) : ℂ) * I by push_cast; ring,
       _root_.Complex.norm_exp_ofReal_mul_I, one_mul]
   have ez : z = exp ((σ.θ₃ : ℂ) * I) * W := by
-    rw [hW, ← mul_assoc, EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
+    rw [hW, ← mul_assoc, Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
   have hWi : W.im = -σ.wallSide 1 z := by
     rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.wallSide_one_eq_neg_im, neg_neg]
   have hre : 0 ≤ W.re := by
@@ -480,7 +480,7 @@ theorem mem_domOneThree {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h1 : 
         have hr1 : W.re < 1 := lt_of_le_of_lt (Complex.re_le_norm W) (by rw [hn]; exact hz1)
         have a1 : 0 < 1 - CompactShape.sideTanOne σ * W.re := by nlinarith
         have a2 := mul_pos (mul_pos (mul_pos (sideTwoThree_pos h)
-          (EuclidShape.sin_pos_aux (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ))) (show 0 < W.re - CompactShape.sideTanOne σ by linarith)) a1
+          (Geometry.Euclidean.EuclidShape.sin_pos_aux (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ))) (show 0 < W.re - CompactShape.sideTanOne σ by linarith)) a1
         nlinarith
       · exact h1 (by rw [ez, hx, vertexOne_eq, hc, mul_comm])
     · exact Or.inl hi
@@ -530,7 +530,7 @@ theorem mem_domOneTwo {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.vertexOn
         have a1 : 0 < 1 - CompactShape.sphTOneTwo σ * W.re := by nlinarith
         have a2 : 0 < (W.re - CompactShape.sphTOneTwo σ) / (1 - CompactShape.sphTOneTwo σ * W.re) :=
           div_pos (by linarith) a1
-        have a3 := EuclidShape.sin_pos_aux (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ)
+        have a3 := Geometry.Euclidean.EuclidShape.sin_pos_aux (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ)
         nlinarith
       · refine absurd (rotTwo_injOn h hz1 (norm_vertexOne_lt_one h) ?_) h1
         rw [← hW, hx, rotTwo_vertexOne h, hW, ← hc]

@@ -26,7 +26,7 @@ namespace ConeShape
 variable (σ : ConeShape)
 
 theorem etaOne_refl_one (z : ℂ) : σ.etaOne (σ.refl 1 z) = σ.etaOne z := by
-  simp only [etaOne, coneHeight, σ.coneDisc_vertexOne_refl_one, Complex.norm_conj]
+  simp only [etaOne, Geometry.Hyperbolic.coneHeight, σ.coneDisc_vertexOne_refl_one, Complex.norm_conj]
 
 theorem ne_centre_of_im_pos {z : ℂ} (hz : 0 < z.im) : z ≠ σ.centre :=
   sub_ne_zero.1 (σ.centre_ne hz)
@@ -42,12 +42,12 @@ theorem norm_discOne_refl_two {z : ℂ} (hz : 0 < z.im) :
   rw [σ.discOne_refl_two hz, norm_mul, Complex.norm_conj, _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
 
 theorem etaOne_refl_two {z : ℂ} (hz : 0 < z.im) : σ.etaOne (σ.refl 2 z) = σ.etaOne z := by
-  simp only [etaOne, coneHeight]
+  simp only [etaOne, Geometry.Hyperbolic.coneHeight]
   rw [← discOne, ← discOne, σ.norm_discOne_refl_two hz]
 
 theorem discAngle_discOne_refl_one (z : ℂ) :
     discAngle (σ.discOne (σ.refl 1 z)) = -discAngle (σ.discOne z) := by
-  rw [discOne_refl_one, DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.discAngle_conj]
+  rw [discOne_refl_one, Geometry.Euclidean.EuclidShape.discAngle_conj]
 
 theorem discAngle_discOne_refl_two {z : ℂ} (hz : z ∈ σ.domOne)
     (hφ : 2 * σ.θ₁ - Real.pi < discAngle (σ.discOne z)) :
@@ -61,11 +61,11 @@ theorem discAngle_discOne_refl_two {z : ℂ} (hz : z ∈ σ.domOne)
   have hpos : 0 < ‖conj (σ.discOne z)‖ + (conj (σ.discOne z)).re := by
     rw [Complex.norm_conj, conj_re]
     exact hz.2
-  rw [σ.discOne_refl_two hz.1, discAngle_mul_exp h0 hpos, DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.discAngle_conj]
+  rw [σ.discOne_refl_two hz.1, discAngle_mul_exp h0 hpos, Geometry.Euclidean.EuclidShape.discAngle_conj]
   · ring
-  · rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.discAngle_conj]
+  · rw [Geometry.Euclidean.EuclidShape.discAngle_conj]
     linarith [hm.2]
-  · rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.discAngle_conj]
+  · rw [Geometry.Euclidean.EuclidShape.discAngle_conj]
     linarith
 
 theorem angleOneCone_refl_one (z : ℂ) :

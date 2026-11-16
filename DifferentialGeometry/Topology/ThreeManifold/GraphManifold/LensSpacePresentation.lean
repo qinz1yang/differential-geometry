@@ -345,7 +345,7 @@ def lensInteriorDiffeomorph :
     (contMDiff_lensInteriorBackward_val p q hpq)
 
 def lensSpaceRawGraphPresentation :
-    RawGraphPresentation (NoCuts.carrier (DifferentialGeometry.Topology.ThreeManifold.Seifert.lensSpaceFormGroup p q hpq).manifold) where
+    RawGraphPresentation (NoCuts.carrier (ThreeManifold.lensSpaceFormGroup p q hpq).manifold) where
   cutCarrier := lensCutCarrier p q hpq
   components := lensComponents p q hpq
   fibration := lensFibration p q hpq

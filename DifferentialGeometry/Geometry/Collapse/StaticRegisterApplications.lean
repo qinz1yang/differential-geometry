@@ -51,14 +51,14 @@ theorem curvatureDerivativeNorm_le_closedAnalyticBound {D : ClosedEarlyData}
         (2 ^ (K + 2))⁻¹ * closedAnalyticBound K (boundaryDerivativeConstant A K) R.later.scale ρ *
           (firstVolumeScale g p (closedWPrime R.later.scale) ^ (k + 2))⁻¹ := by
   intro k hk q hq
-  have hwc : closedWPrime R.later.scale < euclideanThreeUnitBallVolume :=
+  have hwc : closedWPrime R.later.scale < Riemannian.euclideanThreeUnitBallVolume :=
     R.later.wPrime_lt_w.trans R.later.w_lt_volume
   have hb := closed_reduce_of_closedCollapseHypotheses hn h p hρ hw' hwc k hk q hq
   unfold closedAnalyticBound
   rwa [← mul_assoc, inv_mul_cancel₀ (by positivity), one_mul]
 
 theorem exists_closed_standing_sequence_of_no_aux_threshold (K : ℕ) (A : ℝ → ℝ)
-    (h : ¬ ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
+    (h : ¬ ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Riemannian.euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier),
         (∀ p, curvatureRadius g p ≠ ⊤) → closedCollapseHypotheses W g K A w₀ →

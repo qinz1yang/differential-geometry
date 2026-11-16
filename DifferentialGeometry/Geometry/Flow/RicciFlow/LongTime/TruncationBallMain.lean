@@ -22,7 +22,7 @@ theorem exists_distance_constant (x : H.Carrier) :
     ∃ A : ℝ, 0 ≤ A ∧ (∀ i, x ∉ T.cuspMap i '' {q : CuspHalfSpace | A < q.2.val 0}) ∧
       (∀ p ∈ range T.inclusion, riemannianEDistOf H.metric x p ≤ ENNReal.ofReal A) ∧
       (∀ i q, riemannianEDistOf H.metric x (T.cuspMap i q) ≤ ENNReal.ofReal (A + q.2.val 0)) := by
-  obtain ⟨a0, ha0, hx0⟩ := exists_basepoint_height T x
+  obtain ⟨a0, ha0, hx0⟩ := HyperbolicTruncation.exists_basepoint_height T x
   obtain ⟨Dc, hDc⟩ := exists_edist_core_le T x
   choose Di hDi0 hDi using fun i => exists_edist_cusp_le T x i
   set A : ℝ := max 0 (max a0 (max Dc (∑ i, Di i))) with hA

@@ -199,7 +199,7 @@ private theorem hasDerivAt_lRegularizedAction_fixed_exponential_reparametrizatio
         simpa only [Function.comp_def, neg_zero, Real.exp_zero, one_mul] using
           (Real.hasDerivAt_exp (-(0 : ℝ))).comp (0 : ℝ) (hasDerivAt_neg (0 : ℝ))
       simpa only [r, neg_one_mul] using (hneg.mul_const (b - c)).const_add c
-    have h := lVelocity_comp_of_hasDerivAt
+    have h := Geometry.Metric.lVelocity_comp_of_hasDerivAt
       (hgamma.contMDiffAt.mdifferentiableAt (by simp) :
         MDifferentiableAt 𝓘(ℝ, ℝ) I gamma (r 0)) hr
     have h' : lVelocity (I := I) (gamma ∘ r) 0 =

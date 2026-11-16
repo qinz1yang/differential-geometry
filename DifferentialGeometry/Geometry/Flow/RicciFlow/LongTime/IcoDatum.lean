@@ -29,7 +29,7 @@ theorem ckErr_and_defect_at_stage (H : FiniteVolumeHyperbolicModel.{u}) (K : Obs
     (hBne : (riemannianBallOf H.metric H.basepoint (2 * R)).Nonempty)
     (hJ : ContMDiffOn (𝓡 3) ThreeModel ∞ J (riemannianBallOf H.metric H.basepoint (2 * R)))
     (hck : ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-      metricPullbackError H (K.stageMetric j0 t) t⁻¹ J 0 p < δ')
+      Geometry.Hyperbolic.ckErr H (K.stageMetric j0 t) t⁻¹ J 0 p < δ')
     (hboot : ∀ s ∈ Icc t (2 * t),
       WeakAt K j0 J (riemannianBallOf H.metric H.basepoint (2 * R)) (η / 2) s)
     {last : Fin (K.eventCount + 1)} (ordered : j0 ≤ last)
@@ -39,7 +39,7 @@ theorem ckErr_and_defect_at_stage (H : FiniteVolumeHyperbolicModel.{u}) (K : Obs
     {r : ℝ} (hrI : r ∈ Icc t (2 * t)) (hrh : r ≤ K.horizon) {j : Fin (K.eventCount + 1)}
     (hj : actS K r = j) (hj1 : j0 ≤ j) (hj2 : j ≤ last) :
     (∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-      metricPullbackError H (K.stageMetric j r) r⁻¹
+      Geometry.Hyperbolic.ckErr H (K.stageMetric j r) r⁻¹
         (fun q => K.backwardSurvivorMap j0 last ordered j hj1 hj2 (φ q)) 0 p < ε) ∧
     (∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
       ∀ V : TangentSpace ThreeModel (K.backwardSurvivorMap j0 last ordered j hj1 hj2 (φ p)),
@@ -77,7 +77,7 @@ theorem ico_datum (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u}
     (hBne : (riemannianBallOf H.metric H.basepoint (2 * R)).Nonempty)
     (hJ : ContMDiffOn (𝓡 3) ThreeModel ∞ J (riemannianBallOf H.metric H.basepoint (2 * R)))
     (hck : ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-      metricPullbackError H (K.stageMetric j0 t) t⁻¹ J 0 p < δ')
+      Geometry.Hyperbolic.ckErr H (K.stageMetric j0 t) t⁻¹ J 0 p < δ')
     (hboot : ∀ s ∈ Icc t (2 * t),
       WeakAt K j0 J (riemannianBallOf H.metric H.basepoint (2 * R)) (η / 2) s) :
     ∃ (last : Fin (K.eventCount + 1)) (ordered : j0 ≤ last) (a b : ℝ) (_ : a ≤ t) (_ : 2 * t < b)
@@ -90,7 +90,7 @@ theorem ico_datum (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u}
         K.backwardSurvivorMap j0 last ordered j0 le_rfl ordered (φ p) = J p) ∧
       (∀ (r : Icc (0 : ℝ) K.horizon) (hr : (r : ℝ) ∈ Ico a b), (r : ℝ) ∈ Icc t (2 * t) →
         ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-          metricPullbackError H (K.stageMetric (K.activeStage r) r) r⁻¹
+          Geometry.Hyperbolic.ckErr H (K.stageMetric (K.activeStage r) r) r⁻¹
             (fun q => K.backwardSurvivorMap j0 last ordered (K.activeStage r) (stages r hr).1
               (stages r hr).2 (φ q)) 0 p < ε) ∧
       (∀ (r : Icc (0 : ℝ) K.horizon) (hr : (r : ℝ) ∈ Ico a b), (r : ℝ) ∈ Icc t (2 * t) →

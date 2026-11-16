@@ -179,7 +179,7 @@ theorem uniform_joint_zero_witnesses_boundary_withCarrier :
   have hδ1' := eδ.2.1
   have hδδ' := eδ.2.2.1
   have hδr := eδ.2.2.2
-  refine (exists_uniform_scale_interval_of_eventual_witnesses
+  refine (Analysis.exists_uniform_parameter_interval_of_eventual_witnesses
     (X := fun n => {pr : (W n).pieceInterior ⊤ × ℝ //
       ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) pr.1 ∧ 0 < pr.2 ∧
         pr.2 ≤ 2 * firstVolumeScale (g n) pr.1 (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))})

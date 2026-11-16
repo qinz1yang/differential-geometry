@@ -133,7 +133,7 @@ theorem movingRmBoundSolution
       omega
     exact (Finset.le_sup' towerSolutionConst hkMem).trans (le_max_right _ _)
   let B : Nat -> Real := fun k =>
-    (towerConst c aScale k) ^ 2 * K ^ 2 / delta ^ k
+    (BernsteinTower.towerConst c aScale k) ^ 2 * K ^ 2 / delta ^ k
   let KRm : Real := levels.sup' hLevels B
   have hKRm : 0 <= KRm := by
     have hB0 : 0 <= B 0 := by
@@ -223,12 +223,12 @@ theorem movingRmBoundSolution
       (nablaKNorm_smooth (I := I) S0 s j) y)
     k c hc
     (fun j hj => hLevel j (hj.trans hk)) htShiftMem htShiftPos x
-  have hNum : 0 <= (towerConst c aScale k) ^ 2 * K ^ 2 := by positivity
+  have hNum : 0 <= (BernsteinTower.towerConst c aScale k) ^ 2 * K ^ 2 := by positivity
   have hPow : delta ^ k <= (t - t0) ^ k := by
     gcongr
     linarith [ht.1]
   have hUniform : nablaKRm04NormSqIntrinsic (I := I) S0 k (t - t0) x <=
-      (towerConst c aScale k) ^ 2 * K ^ 2 / delta ^ k :=
+      (BernsteinTower.towerConst c aScale k) ^ 2 * K ^ 2 / delta ^ k :=
     hEstimate.trans (div_le_div_of_nonneg_left hNum (pow_pos hDelta k) hPow)
   have hField :
       nablaKRm04Field (I := I) S0 (t - t0) k =

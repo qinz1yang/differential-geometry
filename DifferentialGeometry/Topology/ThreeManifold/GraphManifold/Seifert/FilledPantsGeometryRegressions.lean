@@ -77,8 +77,8 @@ section Core
 variable {F : ℂ → ℂ}
 
 theorem coreFoldMap_mem_planarOpen (hk : d.k = 3)
-    (hreal : ∀ i : Fin 3, ∀ z ∈ wall i, conj (F z) = F z)
-    (hbij : Set.BijOn (fun z : ℍ => F z) idealTriangle
+    (hreal : ∀ i : Fin 3, ∀ z ∈ Hyperbolic.wall i, conj (F z) = F z)
+    (hbij : Set.BijOn (fun z : ℍ => F z) Hyperbolic.idealTriangle
       {u : ℂ | planarFunction 3 u < 0 ∧ 0 ≤ u.im}) (p : ModelCoordinates) :
     (coreFoldMap F p).1 ∈ planarOpen d.k := by
   have h : coreFold F (logPoint p) ∈ Set.range (coreFold F) := ⟨_, rfl⟩
@@ -86,16 +86,16 @@ theorem coreFoldMap_mem_planarOpen (hk : d.k = 3)
   exact mem_planarOpen_of_planarFunction_neg hk h
 
 theorem coreQuotientMap_mem_planarOpen (hk : d.k = 3)
-    (hreal : ∀ i : Fin 3, ∀ z ∈ wall i, conj (F z) = F z)
-    (hbij : Set.BijOn (fun z : ℍ => F z) idealTriangle
+    (hreal : ∀ i : Fin 3, ∀ z ∈ Hyperbolic.wall i, conj (F z) = F z)
+    (hbij : Set.BijOn (fun z : ℍ => F z) Hyperbolic.idealTriangle
       {u : ℂ | planarFunction 3 u < 0 ∧ 0 ≤ u.im}) (q : PantsQuotient) :
     (coreQuotientMap hreal q).1 ∈ planarOpen d.k := by
   obtain ⟨p, rfl⟩ := Quotient.mk''_surjective q
   exact coreFoldMap_mem_planarOpen hk hreal hbij p
 
 theorem exists_coreQuotientMap_eq (hk : d.k = 3)
-    (hreal : ∀ i : Fin 3, ∀ z ∈ wall i, conj (F z) = F z)
-    (hbij : Set.BijOn (fun z : ℍ => F z) idealTriangle
+    (hreal : ∀ i : Fin 3, ∀ z ∈ Hyperbolic.wall i, conj (F z) = F z)
+    (hbij : Set.BijOn (fun z : ℍ => F z) Hyperbolic.idealTriangle
       {u : ℂ | planarFunction 3 u < 0 ∧ 0 ≤ u.im}) (y : planarOpen d.k × Circle) :
     ∃ q : PantsQuotient, coreQuotientMap hreal q = ((y.1 : ℂ), y.2) := by
   have hy : ((y.1 : ℂ), y.2) ∈ (pantsImage : Set (ℂ × Circle)) :=
@@ -109,11 +109,11 @@ section Regression
 
 variable (C : SeifertBlockCharts W d) (h0 : d.fillingCount = 0) (hk : d.k = 3)
   {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
-  (hΔU : ∀ z : ℍ, z ∈ idealTriangle → (z : ℂ) ∈ U) (hF : ContDiffOn ℝ ∞ F U)
-  (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ wall i ⊆ V ∧
-    ∀ z ∈ V, F ((wallReflection i • z : ℍ) : ℂ) = conj (F z))
-  (hdet : ∀ z : ℍ, z ∈ idealTriangle → (fderiv ℝ F z).det ≠ 0)
-  (hbij : Set.BijOn (fun z : ℍ => F z) idealTriangle
+  (hΔU : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → (z : ℂ) ∈ U) (hF : ContDiffOn ℝ ∞ F U)
+  (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ Hyperbolic.wall i ⊆ V ∧
+    ∀ z ∈ V, F ((Hyperbolic.wallReflection i • z : ℍ) : ℂ) = conj (F z))
+  (hdet : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → (fderiv ℝ F z).det ≠ 0)
+  (hbij : Set.BijOn (fun z : ℍ => F z) Hyperbolic.idealTriangle
     {u : ℂ | planarFunction 3 u < 0 ∧ 0 ≤ u.im})
 
 def coreChartFold : (⊤ : TopologicalSpace.Opens ModelCoordinates) → W.pieceInterior ⊤ :=
@@ -133,8 +133,8 @@ include hU hΔU hF hdet in
 theorem injective_coreChartQuotientMap :
     Function.Injective (coreChartQuotientMap C hk hwall hbij) := by
   have hreal := core_conj_of_mem_wall hwall
-  have him : ∀ z : ℍ, z ∈ idealTriangle → 0 ≤ (F z).im := fun z hz => (hbij.mapsTo hz).2
-  have hwim : ∀ z : ℍ, z ∈ idealTriangle → (F z).im = 0 → ∃ i, z ∈ wall i := fun z hz h =>
+  have him : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → 0 ≤ (F z).im := fun z hz => (hbij.mapsTo hz).2
+  have hwim : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → (F z).im = 0 → ∃ i, z ∈ Hyperbolic.wall i := fun z hz h =>
     core_exists_mem_wall_of_im_eq_zero hU hΔU hF hdet him hz h
   intro q q' h
   exact injective_coreQuotientMap hreal hbij.injOn him hwim
@@ -185,8 +185,8 @@ theorem coreChartFold_pair (y y' : (⊤ : TopologicalSpace.Opens ModelCoordinate
           Set.MapsTo γ (V : Set ModelCoordinates) (⊤ : TopologicalSpace.Opens ModelCoordinates) ∧
           ∀ z ∈ V, coreFoldMap F (γ z) = coreFoldMap F z := by
   have hreal := core_conj_of_mem_wall hwall
-  have him : ∀ z : ℍ, z ∈ idealTriangle → 0 ≤ (F z).im := fun z hz => (hbij.mapsTo hz).2
-  have hwim : ∀ z : ℍ, z ∈ idealTriangle → (F z).im = 0 → ∃ i, z ∈ wall i := fun z hz h =>
+  have him : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → 0 ≤ (F z).im := fun z hz => (hbij.mapsTo hz).2
+  have hwim : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → (F z).im = 0 → ∃ i, z ∈ Hyperbolic.wall i := fun z hz h =>
     core_exists_mem_wall_of_im_eq_zero hU hΔU hF hdet him hz h
   have hq : (Quotient.mk'' (y : ModelCoordinates) : PantsQuotient) =
       Quotient.mk'' (y' : ModelCoordinates) :=
@@ -263,7 +263,7 @@ theorem SeifertBlock.exists_unfilledCoreInteriorGeometry (B : SeifertBlock W d)
       G.model = ThurstonModel.hyperbolicProduct := by
   obtain ⟨F, hF1, hF2, hF3, hF4, hF5, hF6⟩ := exists_foldCore
   have hwall := fold_hwall hF1
-  have hbij : Set.BijOn (fun z : ℍ => F z) idealTriangle
+  have hbij : Set.BijOn (fun z : ℍ => F z) Hyperbolic.idealTriangle
       {u : ℂ | planarFunction 3 u < 0 ∧ 0 ≤ u.im} := by
     refine ⟨?_, ?_, ?_⟩
     · intro z hz
@@ -282,11 +282,11 @@ theorem SeifertBlock.exists_unfilledCoreInteriorGeometry (B : SeifertBlock W d)
 
 theorem unfilledCoreInteriorGeometry_model_eq_routeQ (C : SeifertBlockCharts W d)
     (h0 : d.fillingCount = 0) (hk : d.k = 3) {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
-    (hΔU : ∀ z : ℍ, z ∈ idealTriangle → (z : ℂ) ∈ U) (hF : ContDiffOn ℝ ∞ F U)
-    (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ wall i ⊆ V ∧
-      ∀ z ∈ V, F ((wallReflection i • z : ℍ) : ℂ) = conj (F z))
-    (hdet : ∀ z : ℍ, z ∈ idealTriangle → (fderiv ℝ F z).det ≠ 0)
-    (hbij : Set.BijOn (fun z : ℍ => F z) idealTriangle
+    (hΔU : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → (z : ℂ) ∈ U) (hF : ContDiffOn ℝ ∞ F U)
+    (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ Hyperbolic.wall i ⊆ V ∧
+      ∀ z ∈ V, F ((Hyperbolic.wallReflection i • z : ℍ) : ℂ) = conj (F z))
+    (hdet : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → (fderiv ℝ F z).det ≠ 0)
+    (hbij : Set.BijOn (fun z : ℍ => F z) Hyperbolic.idealTriangle
       {u : ℂ | planarFunction 3 u < 0 ∧ 0 ≤ u.im}) :
     letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
     letI := Manifold.interiorIsManifold W.model ∞ (M := W.pieceInterior ⊤)

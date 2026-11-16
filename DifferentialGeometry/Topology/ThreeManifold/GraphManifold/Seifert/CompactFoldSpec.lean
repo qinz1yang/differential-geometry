@@ -206,7 +206,7 @@ theorem sum_inv_of_flat (h : σ.curv = .flat) : (1 / σ.p₁ + 1 / σ.p₂ + 1 /
   · rw [h] at h'
     exact absurd h' (by decide)
 
-def toEuclidShape (h : σ.curv = .flat) : EuclidShape where
+def toEuclidShape (h : σ.curv = .flat) : Geometry.Euclidean.EuclidShape where
   p₁ := σ.p₁
   p₂ := σ.p₂
   p₃ := σ.p₃
@@ -308,7 +308,7 @@ end Flat
 
 end CompactShape
 
-def EuclidShape.toCompactShape (σ : EuclidShape) : CompactShape where
+def _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.toCompactShape (σ : Geometry.Euclidean.EuclidShape) : CompactShape where
   curv := .flat
   p₁ := σ.p₁
   p₂ := σ.p₂
@@ -318,6 +318,6 @@ def EuclidShape.toCompactShape (σ : EuclidShape) : CompactShape where
   two_le_p₃ := σ.two_le_p₃
   angle_cond := Or.inr (Or.inl ⟨rfl, σ.sum_inv⟩)
 
-theorem EuclidShape.toCompactShape_curv (σ : EuclidShape) : σ.toCompactShape.curv = .flat := rfl
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.toCompactShape_curv (σ : Geometry.Euclidean.EuclidShape) : σ.toCompactShape.curv = .flat := rfl
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert

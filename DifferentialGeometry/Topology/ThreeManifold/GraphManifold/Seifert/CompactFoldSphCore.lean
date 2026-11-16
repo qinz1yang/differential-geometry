@@ -188,7 +188,7 @@ theorem segment_mem_sphChartRegion (ht : 0 ≤ σ.sphTOneTwo) {a b : ℂ}
 
 theorem im_outerGerm_eq_sph {z : ℂ} (hψ : 0 < ‖z‖ + z.re) :
     (compactOuterGerm σ.p₃ z).im = (7 / 2 - ‖z‖ ^ σ.p₃ / 2) * Real.sin (σ.p₃ * discAngle z) := by
-  rw [compactOuterGerm, EuclidShape.conj_div_norm_eq_exp hψ, ← Complex.exp_nat_mul,
+  rw [compactOuterGerm, Geometry.Euclidean.EuclidShape.conj_div_norm_eq_exp hψ, ← Complex.exp_nat_mul,
     show (σ.p₃ : ℂ) * (((-discAngle z : ℝ) : ℂ) * I) = ((-(σ.p₃ * discAngle z) : ℝ) : ℂ) * I by
       push_cast; ring, neg_im, im_ofReal_mul, Complex.exp_ofReal_mul_I_im, Real.sin_neg]
   ring
@@ -303,7 +303,7 @@ theorem norm_apex_le_sph {c : ℂ} (hc : ‖c‖ = 3 / 2) {w : ℂ} (hw : ‖w�
 omit hs in
 theorem im_apex_eq_sph (c : ℝ) {w : ℂ} (hψ : 0 < ‖w‖ + w.re) (p : ℕ) :
     ((c : ℂ) + w ^ p / 2).im = ‖w‖ ^ p / 2 * Real.sin (p * discAngle w) := by
-  rw [add_im, ofReal_im, zero_add, div_ofNat_im, EuclidShape.polar_pow hψ, im_ofReal_mul,
+  rw [add_im, ofReal_im, zero_add, div_ofNat_im, Geometry.Euclidean.EuclidShape.polar_pow hψ, im_ofReal_mul,
     Complex.exp_ofReal_mul_I_im]
   ring
 
@@ -404,7 +404,7 @@ theorem sphAngleCornerOne_mem_Icc (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.tr
   have a2 := negHalfArg_mem_Icc_sph r2.2 (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.im_sphBridgeTwo_nonneg_sphInj hs hz)
   unfold sphAngleCornerOne sphLensSwitch sphPsiOne sphAngleOneAtOne sphAngleTwoAtOne
   exact DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hb
-    (DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.convex_angle' (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) a1 a2)
+    (Geometry.Euclidean.EuclidShape.convex_angle' (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) a1 a2)
 
 theorem sphAngleCornerOne_mem_Ioo (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle)
     (hpos : ∀ i, 0 < σ.wallSide i z) :
@@ -675,14 +675,14 @@ theorem rotTwo_sphChartTwo {ζ : ℂ}
     (hd : 1 - conj σ.vertexTwo * (-exp (-((σ.θ₂ : ℂ) * I)) * ζ) ≠ 0) :
     σ.rotTwo (σ.sphChartTwo ζ) = ζ := by
   rw [rotTwo_eq_mul_sph hs, sphChartTwo, sphMoeb_sphMoebInv hd]
-  linear_combination ζ * EuclidShape.exp_mul_I_mul_exp_neg σ.θ₂
+  linear_combination ζ * Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg σ.θ₂
 
 theorem sphChartTwo_rotTwo {z : ℂ} (hv2 : 1 + σ.vertexTwo * z ≠ 0) :
     σ.sphChartTwo (σ.rotTwo z) = z := by
   rw [sphChartTwo, rotTwo_eq_mul_sph hs]
   have e : -exp (-((σ.θ₂ : ℂ) * I)) * (-exp ((σ.θ₂ : ℂ) * I) * sphMoeb σ.vertexTwo z) =
       sphMoeb σ.vertexTwo z := by
-    linear_combination sphMoeb σ.vertexTwo z * EuclidShape.exp_mul_I_mul_exp_neg σ.θ₂
+    linear_combination sphMoeb σ.vertexTwo z * Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg σ.θ₂
   rw [e]
   exact sphMoebInv_sphMoeb (by rwa [conj_vertexTwo_sph])
 
@@ -1054,7 +1054,7 @@ theorem exists_sphFoldCore_of {c : ℂ} {r δ : ℝ} (hδ : 0 < δ) (hδr : δ <
     have hsegsub : g '' uIcc 1 (ρ₂ / d) ⊆ O := by
       rintro _ ⟨s, hs', rfl⟩
       obtain ⟨hs0, hlo, hhi⟩ := hsr s hs'
-      have hn := EuclidShape.norm_lineMap_sub c ζ hs0
+      have hn := Geometry.Euclidean.EuclidShape.norm_lineMap_sub c ζ hs0
       rcases le_or_gt s 1 with hs1 | hs1
       · refine ⟨segment_mem_sphChartRegion ht0 hcR hζR hs0 hs1, ?_, by rw [hn]; exact hlo⟩
         rcases hs1.lt_or_eq with hs1 | hs1
@@ -1076,7 +1076,7 @@ theorem exists_sphFoldCore_of {c : ℂ} {r δ : ℝ} (hδ : 0 < δ) (hδr : δ <
     have hcC : g (ρ₂ / d) ∈ sphere c ρ₂ := by
       rw [mem_sphere_iff_norm, hg]
       dsimp only
-      rw [EuclidShape.norm_lineMap_sub c ζ (div_nonneg hρ₂0.le hd0.le), ← hd, hk]
+      rw [Geometry.Euclidean.EuclidShape.norm_lineMap_sub c ζ (div_nonneg hρ₂0.le hd0.le), ← hd, hk]
     exact ⟨_ ∪ sphere c ρ₂, union_subset hsegsub hCsub, Or.inr hx₀, Or.inl hzseg,
       hsegc.union _ hcseg hcC hCc⟩
   obtain ⟨qmax, hqmax, hmax⟩ := (isCompact_sphere c r).exists_isMaxOn

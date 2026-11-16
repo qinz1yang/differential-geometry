@@ -25,11 +25,11 @@ theorem collapseMap_riemannianCurveLength_le_of_cylinder_lower {A B η : ℝ}
     (γ : ℝ → DifferentialGeometry.Geometry.Neck.openCylinder B) (a b : ℝ)
     (hγ : ContinuousOn γ (Icc a b)) :
     CurveVariation.riemannianCurveLength
-        (insertedMetric hA hAB hη g) (collapseMap hA hAB ∘ γ) a b ≤
+        (Neck.insertedMetric hA hAB hη g) (collapseMap hA hAB ∘ γ) a b ≤
       CurveVariation.riemannianCurveLength g γ a b := by
   have h := collapseMap_eVariationOn_le_of_cylinder_lower hA hAB hη g hlower γ a b hγ
   rw [CurveVariation.riemannianCurveLength_eq_eVariationOn
-      (insertedMetric hA hAB hη g) (collapseMap hA hAB ∘ γ) a b,
+      (Neck.insertedMetric hA hAB hη g) (collapseMap hA hAB ∘ γ) a b,
     CurveVariation.riemannianCurveLength_eq_eVariationOn
       g γ a b]
   exact h
@@ -40,10 +40,10 @@ theorem collapseMap_riemannianEDistOf_le_of_cylinder_lower {A B η : ℝ}
     (hlower : ∀ q : DifferentialGeometry.Geometry.Neck.openCylinder B, ∀ v : TangentSpace CollapseMapDistance.IC q,
       η * (roundCylinderMetric (E := CollapseMapDistance.E3) (n := 2)).inner q.val v v ≤ g.inner q v v) :
     ∀ x y : DifferentialGeometry.Geometry.Neck.openCylinder B,
-      riemannianEDistOf (insertedMetric hA hAB hη g) (collapseMap hA hAB x)
+      riemannianEDistOf (Neck.insertedMetric hA hAB hη g) (collapseMap hA hAB x)
           (collapseMap hA hAB y) ≤
         riemannianEDistOf g x y := by
-  let F : C(DifferentialGeometry.Geometry.Neck.openCylinder B, insertionBall B) :=
+  let F : C(DifferentialGeometry.Geometry.Neck.openCylinder B, Neck.insertionBall B) :=
     ⟨collapseMap hA hAB, continuous_collapseMap hA hAB⟩
   have hF : ⇑F = collapseMap hA hAB := rfl
   have hloc : ∀ x : DifferentialGeometry.Geometry.Neck.openCylinder B,
@@ -52,7 +52,7 @@ theorem collapseMap_riemannianEDistOf_le_of_cylinder_lower {A B η : ℝ}
         a ≤ b → ContinuousOn γ (Icc a b) → MapsTo γ (Icc a b) U →
         CurveVariation.riemannianCurveLength g γ a b ≠ ⊤ →
         CurveVariation.riemannianCurveLength
-            (insertedMetric hA hAB hη g) (⇑F ∘ γ) a b ≤
+            (Neck.insertedMetric hA hAB hη g) (⇑F ∘ γ) a b ≤
           1 * CurveVariation.riemannianCurveLength
             g γ a b := by
     intro x
@@ -61,7 +61,7 @@ theorem collapseMap_riemannianEDistOf_le_of_cylinder_lower {A B η : ℝ}
       simpa only [← hF] using
         collapseMap_riemannianCurveLength_le_of_cylinder_lower hA hAB hη g hlower γ a b hγ⟩
   have hmain := CurveVariation.rfs_local_to_global_length_of_ne_zero
-    g (insertedMetric hA hAB hη g) F 1 (by norm_num) hloc
+    g (Neck.insertedMetric hA hAB hη g) F 1 (by norm_num) hloc
   intro x y
   simpa [hF, one_mul] using hmain x y
 

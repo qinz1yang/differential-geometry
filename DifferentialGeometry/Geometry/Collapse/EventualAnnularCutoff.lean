@@ -175,7 +175,7 @@ theorem exists_eventual_annularCutoff (g : ∀ α, SmoothRiemannianMetric I (M �
       (fun q hq => (hgrad q (hsub (hband hq))).2) hLΦ
   exact ⟨hid, ⟨C, mC, o, ⟨Hc⟩, ⟨φ⟩⟩, F, hLip, ⟨O, hO, hCO, hFO⟩, hclose, hout, hlip, hnn, hp0,
     hgrad, hsub, h1,
-    hasCompactSupport_annularCutoff_comp_radial (fun _ ht => cutoffProfile_eq_zero ht) p hclose',
+    Topology.MetricSpace.hasCompactSupport_annularCutoff_comp_radial (fun _ ht => cutoffProfile_eq_zero ht) p hclose',
     h2, h3, h4, h5⟩
 
 end DifferentialGeometry.Geometry.Collapse

@@ -963,7 +963,7 @@ theorem exists_outerProfile_gt {K Y₁ Y₂ : ℝ} (hK : 0 < K) (hY : Y₁ < Y�
   linarith [(abs_lt.1 this).1]
 
 theorem cuspZeroHeight_lt_of_norm_lt (h : σ.θ₂ = 0) {η : ℝ} (hη : 0 < η) :
-    ∃ δ > 0, ∀ z ∈ σ.triangle, ‖z‖ < δ → cuspZeroHeight z < η := by
+    ∃ δ > 0, ∀ z ∈ σ.triangle, ‖z‖ < δ → Geometry.Hyperbolic.cuspZeroHeight z < η := by
   refine ⟨min (1 / 4) (η / 2), lt_min (by norm_num) (by positivity), fun z hz hzn => ?_⟩
   have hc := σ.cusp_centre h
   have hy := hz.1
@@ -984,7 +984,7 @@ theorem cuspZeroHeight_lt_of_norm_lt (h : σ.θ₂ = 0) {η : ℝ} (hη : 0 < η
   have hx2 : z.re * z.re ≤ (4 * z.im ^ 2) * (4 * z.im ^ 2) := mul_le_mul hxy hxy h0 (by positivity)
   have hy2 : z.im ^ 2 ≤ 1 / 16 := by nlinarith
   have hy4' : (4 * z.im ^ 2) * (4 * z.im ^ 2) ≤ z.im * z.im := by nlinarith
-  rw [cuspZeroHeight, Complex.normSq_apply, div_lt_iff₀ hy]
+  rw [Geometry.Hyperbolic.cuspZeroHeight, Complex.normSq_apply, div_lt_iff₀ hy]
   nlinarith
 
 theorem bijOn_of_local' {U : Set ℂ} {f : ℂ → ℂ} (hU : IsOpen U) (hTU : σ.triangle ⊆ U)
@@ -999,8 +999,8 @@ theorem bijOn_of_local' {U : Set ℂ} {f : ℂ → ℂ} (hU : IsOpen U) (hTU : �
     {Y₁ Y₂ H : ℝ} (hY : Y₁ < Y₂)
     (hinf : ∀ z ∈ σ.triangle, H < z.im → ‖f z‖ = outerProfile σ.constK Y₁ Y₂ z.im)
     {B : ℝ} (hB : 0 < B)
-    (hzero : σ.θ₂ = 0 → ∀ z ∈ σ.triangle, cuspZeroHeight z < B →
-      ‖f z + 3 / 2‖ = coneProfile σ.constK (cuspZeroHeight z)) :
+    (hzero : σ.θ₂ = 0 → ∀ z ∈ σ.triangle, Geometry.Hyperbolic.cuspZeroHeight z < B →
+      ‖f z + 3 / 2‖ = coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z)) :
     Set.BijOn f σ.triangle σ.basePlus := by
   have hK := σ.constK_pos
   refine σ.bijOn_of_local hU hTU hf hdet hreal hinj hmaps hw0 hw1 hw2 hv1 hv2 ?_ ?_
@@ -1016,8 +1016,8 @@ theorem bijOn_of_local' {U : Set ℂ} {f : ℂ → ℂ} (hU : IsOpen U) (hTU : �
     refine ⟨δ, hδ, fun z hz hzn => ?_⟩
     have hlt := hδ' z hz hzn
     rw [hzero h z hz (lt_of_lt_of_le hlt (min_le_right _ _))]
-    have hnn : 0 ≤ cuspZeroHeight z := div_nonneg (normSq_nonneg _) hz.1.le
-    have := hηε (x := cuspZeroHeight z) (by
+    have hnn : 0 ≤ Geometry.Hyperbolic.cuspZeroHeight z := div_nonneg (normSq_nonneg _) hz.1.le
+    have := hηε (x := Geometry.Hyperbolic.cuspZeroHeight z) (by
       rw [Real.dist_eq, sub_zero, abs_of_nonneg hnn]
       exact lt_of_lt_of_le hlt (min_le_left _ _))
     have h0 : coneProfile σ.constK 0 = 1 / 2 := by simp [coneProfile]

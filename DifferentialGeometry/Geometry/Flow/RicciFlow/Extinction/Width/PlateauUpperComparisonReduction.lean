@@ -96,9 +96,9 @@ theorem loopFamilyLeastArea_transportedArea_le
     change Phi t (ulip.map (diskBoundary theta)) = (gamma t).toContinuousLoop (sigma.map theta)
     rw [hu, htrace theta, hboundary t ht (sigma.map theta)]
   obtain ⟨v, hv⟩ := zero_area_trace_annulus (W.family.metric t) γt hγtsmooth sigma w htracew
-  have hle : sInf (competitorAreas (W.family.metric t) ((gamma t).toContinuousLoop)) ≤
+  have hle : sInf (Area.FreeLoop.competitorAreas (W.family.metric t) ((gamma t).toContinuousLoop)) ≤
       diskArea (W.family.metric t) v.1.map :=
-    csInf_le (competitorAreas_bddBelow _ _) ⟨v, rfl⟩
+    csInf_le (Area.FreeLoop.competitorAreas_bddBelow _ _) ⟨v, rfl⟩
   rw [hv] at hle
   refine hle.trans_eq ?_
   rw [SmoothDisk.transportedArea]

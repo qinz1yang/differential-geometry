@@ -12,6 +12,7 @@ public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfe
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphCompactTarget
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+public import DifferentialGeometry.Topology.Sublevel
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Data.FunLike.Basic
 import all Mathlib.Data.FunLike.Equiv
@@ -59,7 +60,7 @@ theorem compact_sublevel_diffeomorph (j : N → M)
       ∃ d : Diffeomorph I I N A ∞,
         (∀ x, (d x).val = j x) ∧ (A : Set M) = univ := by
   have hset : {x : M | η x ≤ ρ} = univ :=
-    sublevel_eq_univ_of_lt_fifth hη hρ
+    Topology.sublevel_eq_univ_of_lt hη hρ
   have hA : IsOpen {x : M | η x ≤ ρ} := hset ▸ isOpen_univ
   let A : Opens M := ⟨{x : M | η x ≤ ρ}, hA⟩
   obtain ⟨d, hd⟩ := exists_compact_model_diffeomorph j hj

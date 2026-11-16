@@ -46,15 +46,15 @@ theorem wbN (H : FiniteVolumeHyperbolicModel.{u}) {R ε : ℝ} (k : ℕ) (hR : 0
               (pullbackRestrict H (g r) f (ballU H R) hF hinj) s x) * r ^ (2 + s) ≤
             KShi ^ 2) →
         (∀ j ≤ k + 3, ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-          metricPullbackError H (g t) t⁻¹ f j p < δ') →
+          Geometry.Hyperbolic.ckErr H (g t) t⁻¹ f j p < δ') →
         (∀ r ∈ Icc t (2 * t), ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-          metricPullbackError H (g r) r⁻¹ f 0 p < η₀) →
+          Geometry.Hyperbolic.ckErr H (g r) r⁻¹ f 0 p < η₀) →
         (∀ r ∈ Icc t (2 * t), ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
           ∀ V : TangentSpace (𝓡 3) (f p),
             |2 * r * ricciTensor (g r) (f p) V V + (g r).inner (f p) V V| ≤
               η₀ * (g r).inner (f p) V V) →
         ∀ j ≤ k, ∀ s ∈ Icc t (2 * t), ∀ p ∈ riemannianBallOf H.metric H.basepoint R,
-          metricPullbackError H (g s) s⁻¹ f j p < ε := by
+          Geometry.Hyperbolic.ckErr H (g s) s⁻¹ f j p < ε := by
   classical
   let U : Opens H.Carrier := ballU H R
   have hU : ∀ y : H.Carrier, y ∈ riemannianBallOf H.metric H.basepoint (2 * R) → y ∈ U := fun y hy => hy
@@ -149,7 +149,7 @@ theorem wbN (H : FiniteVolumeHyperbolicModel.{u}) {R ε : ℝ} (k : ℕ) (hR : 0
         (metricCovDeriv (pullbackRestrict H (g t) f U hF hinj) (H.metric.restrictOpen U) q x)) ≤
         (fun _ => (1 : ℝ)) q * t := by
     intro q hq1 hqk x _
-    have hlt : metricPullbackError H (g t) t⁻¹ f q x < 1 :=
+    have hlt : Geometry.Hyperbolic.ckErr H (g t) t⁻¹ f q x < 1 :=
       lt_of_lt_of_le (h0 q (Nat.le_trans hqk (Nat.add_le_add_left (by decide : 1 ≤ 3) k)) x x.2)
         (min_le_left _ _)
     rw [metricPullbackError_eq_metricDerivNorm H (g t) t⁻¹ (inv_pos.2 ht) f U hF hinj q x,
@@ -250,9 +250,9 @@ theorem wbN_of_hShi
           (∀ r ∈ Icc t (2 * t),
             S'.base.metric r = pullbackRestrict H (g r) f (ballU H R) hF hinj)) →
         (∀ j ≤ k + 3, ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-          metricPullbackError H (g t) t⁻¹ f j p < δ') →
+          Geometry.Hyperbolic.ckErr H (g t) t⁻¹ f j p < δ') →
         (∀ r ∈ Icc t (2 * t), ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-          metricPullbackError H (g r) r⁻¹ f 0 p < η₀) →
+          Geometry.Hyperbolic.ckErr H (g r) r⁻¹ f 0 p < η₀) →
         (∀ r ∈ Icc t (2 * t), ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
           ∀ V : TangentSpace (𝓡 3) (f p),
             |2 * r * ricciTensor (g r) (f p) V V + (g r).inner (f p) V V| ≤
@@ -282,15 +282,15 @@ theorem wbN_of_hShi
           (∀ r ∈ Icc t (2 * t),
             S'.base.metric r = pullbackRestrict H (g r) f (ballU H R) hF hinj)) →
         (∀ j ≤ k + 3, ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-          metricPullbackError H (g t) t⁻¹ f j p < δ') →
+          Geometry.Hyperbolic.ckErr H (g t) t⁻¹ f j p < δ') →
         (∀ r ∈ Icc t (2 * t), ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-          metricPullbackError H (g r) r⁻¹ f 0 p < η₀) →
+          Geometry.Hyperbolic.ckErr H (g r) r⁻¹ f 0 p < η₀) →
         (∀ r ∈ Icc t (2 * t), ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
           ∀ V : TangentSpace (𝓡 3) (f p),
             |2 * r * ricciTensor (g r) (f p) V V + (g r).inner (f p) V V| ≤
               η₀ * (g r).inner (f p) V V) →
         ∀ j ≤ k, ∀ s ∈ Icc t (2 * t), ∀ p ∈ riemannianBallOf H.metric H.basepoint R,
-          metricPullbackError H (g s) s⁻¹ f j p < ε := by
+          Geometry.Hyperbolic.ckErr H (g s) s⁻¹ f j p < ε := by
   obtain ⟨KShi, hK0, hS⟩ := hShi H R ε k hR hε
   obtain ⟨δ', η₀, hδ, hδ1, hη, hη1, hmain⟩ := wbN H k hR hε hK0
   refine ⟨δ', η₀, hδ, hδ1, hη, hη1, ?_⟩

@@ -27,14 +27,14 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem exists_closed_realization_with_rows (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m))
+    (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2)))
     {D : ClosedEarlyData} (hC : ∀ j, gafGraphConst j ≤ D.C j) :
     ∃ T : ClosedStaticThresholds D, ClosedStaticStrategyRefines T (rowsStrategy D) ∧
       (∀ m, T.H m = (m : ℝ) + 2) ∧ T.threeSplittingExclusionBound ≤ threeSplittingExclusionThreshold.{0, 0} ∧
       closedFamilyAtRegisters K Wseq gseq T ∧ (∀ R : ClosedStaticRegister D T, closedScaleBudget R) ∧
       ∀ (R : ClosedStaticRegister D T) (δ εr Λz : ℝ), εr < R.later.err.co.ε₀ →
-        20 * Λz ≤ R.later.split.T₀ → ∀ m (M : ClosedModel (Wseq m) (gseq m))
+        20 * Λz ≤ R.later.split.T₀ → ∀ m (M : Boundary.ClosedModel (Wseq m) (gseq m))
         (F : ClosedFamilyInstanceAtRegister K R M δ εr Λz), closedRowConclusions F := by
   obtain ⟨T, hTU, hH, hlc, hfam⟩ :=
     exists_closed_realization_with_registers K hK A hA Wseq gseq hf hg (rowsStrategy D)
@@ -48,7 +48,7 @@ theorem exists_closed_realization_with_rows (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
 theorem exists_partialClosedThresholdValidityRows (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m))
+    (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
       PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T := by

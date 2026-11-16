@@ -70,7 +70,7 @@ theorem discCore_types_with_boundary :
           (morseModelWithCornersHalfSpace 2) DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCarrier.{u}.Carrier
           {x : N // ‖(e.symm x).2‖ ≤ T} ∞,
         ∀ x : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCarrier.{u}.Carrier,
-          DifferentialGeometry.Topology.ThreeManifold.GraphManifold.cliffordHeight (x : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusSet.{u}).val = 0 ↔
+          ThreeManifold.cliffordHeight (x : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusSet.{u}).val = 0 ↔
             ‖(e.symm (Φ x).val).2‖ = T) ∧
       Nonempty ({x : N // ‖(e.symm x).2‖ = T} ≃ₜ
         (AddCircle (1 : ℝ) × Metric.sphere (0 : E2) 1))) ∧

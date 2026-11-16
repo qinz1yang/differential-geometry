@@ -34,8 +34,8 @@ def ClassWidthDeformationFrontier (B : RicciBackground (I := I) (M := Q) D a b)
         ∀ p : Sphere 2,
           loopLength (B.family.metric b)
             (((deformed ⟨b, B.lt.le, le_rfl⟩) p).1.toContinuousLoop) < ell ∨
-          regularLeastArea (B.family.metric b) ((deformed ⟨b, B.lt.le, le_rfl⟩) p) ≤
-            affineComparison B.family a b (regularLeastArea (B.family.metric a) (Γ p)) + epsilon
+          Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric b) ((deformed ⟨b, B.lt.le, le_rfl⟩) p) ≤
+            affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p)) + epsilon
 
 omit [SigmaCompactSpace Q] in
 theorem classWidth_le_affineComparison_of_classWidthDeformationFrontier
@@ -67,7 +67,7 @@ theorem classWidth_le_affineComparison_of_classWidthDeformationFrontier
   let Γb : Width.RegularRepresentative (I := I) ξ :=
     ⟨deformed tb, (hclass tb).2.trans Γ.2⟩
   have hmono (p : Sphere 2) :
-      affineComparison B.family a b (Width.regularLeastArea (B.family.metric a) (Γ.1 p)) ≤
+      affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ.1 p)) ≤
         affineComparison B.family a b (Width.familyMaximum (B.family.metric a) Γ.1) :=
     (affineComparison_strictMono B.family a b).monotone
       (Width.regularLeastArea_le_familyMaximum (B.family.metric a) Γ.1 p)
@@ -76,7 +76,7 @@ theorem classWidth_le_affineComparison_of_classWidthDeformationFrontier
       affineComparison B.family a b (Width.familyMaximum (B.family.metric a) Γ.1) + epsilon := by
     rcases halt p with hshortp | hlongp
     · exact False.elim ((not_lt_of_ge hp) hshortp)
-    · have harea := Width.regularLeastArea_nonneg (B.family.metric b) (Γb.1 p)
+    · have harea := Geometry.Measure.Area.FreeLoop.regularLeastArea_nonneg (B.family.metric b) (Γb.1 p)
       have hm := hmono p
       dsimp only [Γb, tb] at harea
       linarith
@@ -89,7 +89,7 @@ theorem classWidth_le_affineComparison_of_classWidthDeformationFrontier
     · have harea := (hshort (Γb.1 q) ell hell hellsigma hshortq).trans hsmall
       linarith
     · have hm := hmono q
-      change Width.regularLeastArea (B.family.metric b)
+      change Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric b)
         ((deformed ⟨b, B.lt.le, le_rfl⟩) q) ≤ _
       linarith
   exact (Width.classWidth_le_familyMaximum (B.family.metric b) ξ Γb).trans hmax

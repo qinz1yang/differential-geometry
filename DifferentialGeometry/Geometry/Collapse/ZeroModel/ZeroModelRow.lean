@@ -84,7 +84,7 @@ theorem exists_circle_soul_bundle_type (hF : finrank ℝ F = 2)
         (morseModelWithCornersHalfSpace 2) DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCarrier.{u}.Carrier
         {z : TotalSpace F V // ‖z.2‖ ≤ 1} ∞,
       ∀ x : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCarrier.{u}.Carrier,
-        DifferentialGeometry.Topology.ThreeManifold.GraphManifold.cliffordHeight (x : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusSet.{u}).val = 0 ↔
+        ThreeManifold.cliffordHeight (x : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusSet.{u}).val = 0 ↔
           ‖(Ψ x).val.2‖ = 1 := by
   obtain ⟨Φ₀, hproj, hnorm⟩ := exists_normPreserving_trivialization_of_orientable_totalSpace_circle hF oV
   refine ⟨⟨(trivialProdDiffeomorph 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)) E2).trans Φ₀,

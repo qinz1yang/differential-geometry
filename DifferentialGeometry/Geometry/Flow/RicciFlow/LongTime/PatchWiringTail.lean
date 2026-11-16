@@ -43,7 +43,7 @@ theorem persistentModelPatch_of_windows_tail {P : OrientedThreeStage.{u}} {g : P
     (hacc : ∀ j t (ht : t ∈ Icc (dyadicTime T j) (dyadicTime T (j + 1))),
       ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
       ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-        metricPullbackError H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j)
+        Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j)
     (hbudget : ∀ t, start ≤ t → 4 * B * η (dyadicIndex T t) < α t)
     (J₀ : ℕ)
     (hlift0 : ∀ j, J₀ ≤ j → ∀ (s : ℝ), s ∈ Icc (dyadicTime T j) (dyadicTime T (j + 1)) →

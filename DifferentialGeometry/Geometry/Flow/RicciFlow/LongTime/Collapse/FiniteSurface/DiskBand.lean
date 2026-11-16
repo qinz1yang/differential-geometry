@@ -71,7 +71,7 @@ theorem finiteSurface_sphere_connected_and_closedBall_disk (o : ManifoldOrientat
     obtain ⟨u, -, hiso, hz⟩ := exists_farPoint_unit_speed_segment k hr2 hnorm (by linarith) hq0 hqnn hdist
       hdense
     exact Bundle.ContMDiffRiemannianMetric.false_of_nonneg_sectionalCurvature_torus_of_almost_isometry_on_ball hdim k
-      (two_le_coe_add_one_of_three_le hr) hnorm Φ.symm hK hq0 hqnn hdist (by linarith)
+      (Analysis.two_le_coe_add_one_of_three_le hr) hnorm Φ.symm hK hq0 hqnn hdist (by linarith)
       (γ := fun t => k.expMap (⟨z₀, t • u⟩ : TangentBundle (𝓡 2) Z)) hz
       (fun t ht t' ht' => hiso t ⟨ht.1, by linarith [ht.2]⟩ t' ⟨ht'.1, by linarith [ht'.2]⟩)
   · obtain ⟨φ⟩ := hP

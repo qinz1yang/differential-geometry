@@ -18,7 +18,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawUniverseL
 variable {X : Type} [topX : TopologicalSpace X] {n : ℕ}
 
 abbrev boundarySetDown (S : Set X) : (ULift.down ⁻¹' S : Set (ULift.{u} X)) ≃ₜ S :=
-  setDown S
+  CompactCarrier.setDown S
 
 def boundaryGluing (G : BoundaryGluing X (Fin n)) : BoundaryGluing (ULift.{u} X) (Fin n) where
   left i := ULift.down ⁻¹' G.left i

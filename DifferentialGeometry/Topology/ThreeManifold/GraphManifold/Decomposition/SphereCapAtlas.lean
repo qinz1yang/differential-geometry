@@ -27,7 +27,7 @@ theorem exists_sphereCapQuotientAtlas :
           (B.sphereCapPatch a) (B.sphereCapPatch a).source ∧
         ContMDiffOn (𝓡∂ 3) (B.sphereCapPatchModel a) ∞
           (B.sphereCapPatch a).symm (B.sphereCapPatch a).target := by
-  refine exists_carrierSurgeryAtlas_of_openCover (𝓡∂ 3) B.sphereCapPatch
+  refine Manifold.exists_carrierSurgeryAtlas_of_openCover (𝓡∂ 3) B.sphereCapPatch
     B.sphereCapPatch_cover B.sphereCapPatch_compatible ?_
   intro a x hx
   exact B.sphereCapPatch_coordinates a x

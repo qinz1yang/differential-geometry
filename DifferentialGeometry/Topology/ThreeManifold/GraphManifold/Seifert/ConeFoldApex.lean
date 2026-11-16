@@ -20,8 +20,8 @@ open scoped ComplexConjugate ContDiff
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem hasDerivAt_coneDisc {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) :
-    HasDerivAt (coneDisc v) ((v - conj v) / (z - conj v) ^ 2) z := by
-  have h := sub_conj_ne_zero hv hz
+    HasDerivAt (Geometry.Hyperbolic.coneDisc v) ((v - conj v) / (z - conj v) ^ 2) z := by
+  have h := Geometry.Hyperbolic.sub_conj_ne_zero hv hz
   have h1 : HasDerivAt (fun w : ℂ => w - v) 1 z := (hasDerivAt_id z).sub_const v
   have h2 : HasDerivAt (fun w : ℂ => w - conj v) 1 z := (hasDerivAt_id z).sub_const (conj v)
   have e : (v - conj v) / (z - conj v) ^ 2 =
@@ -32,20 +32,20 @@ theorem hasDerivAt_coneDisc {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) :
   exact h1.div h2 h
 
 theorem contDiffAt_coneDisc {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) :
-    ContDiffAt ℂ ∞ (coneDisc v) z := by
-  have h := sub_conj_ne_zero hv hz
+    ContDiffAt ℂ ∞ (Geometry.Hyperbolic.coneDisc v) z := by
+  have h := Geometry.Hyperbolic.sub_conj_ne_zero hv hz
   exact (contDiffAt_id.sub contDiffAt_const).div (contDiffAt_id.sub contDiffAt_const) h
 
 namespace ConeShape
 
 variable (σ : ConeShape)
 
-def coneApexOne (p : ℕ) (z : ℂ) : ℂ := 3 / 2 + coneDisc σ.vertexOne z ^ p / 2
+def coneApexOne (p : ℕ) (z : ℂ) : ℂ := 3 / 2 + Geometry.Hyperbolic.coneDisc σ.vertexOne z ^ p / 2
 
-def coneApexTwo (q : ℕ) (z : ℂ) : ℂ := -(3 / 2) - coneDisc σ.vertexTwo z ^ q / 2
+def coneApexTwo (q : ℕ) (z : ℂ) : ℂ := -(3 / 2) - Geometry.Hyperbolic.coneDisc σ.vertexTwo z ^ q / 2
 
 theorem coneApexOne_vertexOne {p : ℕ} (hp : p ≠ 0) : σ.coneApexOne p σ.vertexOne = 3 / 2 := by
-  simp [coneApexOne, coneDisc_self, zero_pow hp]
+  simp [coneApexOne, Geometry.Hyperbolic.coneDisc_self, zero_pow hp]
 
 theorem coneApexOne_refl_one (p : ℕ) (z : ℂ) :
     σ.coneApexOne p (σ.refl 1 z) = conj (σ.coneApexOne p z) := by
@@ -55,7 +55,7 @@ theorem coneApexOne_refl_two {p : ℕ} (hθ : σ.θ₁ * p = Real.pi) {z : ℂ} 
     σ.coneApexOne p (σ.refl 2 z) = conj (σ.coneApexOne p z) := by
   have hc : z ≠ σ.centre := sub_ne_zero.1 (σ.centre_ne hz)
   simp only [coneApexOne, σ.coneDisc_vertexOne_refl_two hc, mul_pow,
-    DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.exp_pow_eq_one hθ, one_mul, map_add, map_div₀, map_pow, map_ofNat]
+    Geometry.Euclidean.EuclidShape.exp_pow_eq_one hθ, one_mul, map_add, map_div₀, map_pow, map_ofNat]
 
 theorem coneApexOne_rotate {p : ℕ} (hθ : σ.θ₁ * p = Real.pi) {z : ℂ} (hz : 0 < z.im) :
     σ.coneApexOne p (σ.refl 1 (σ.refl 2 z)) = σ.coneApexOne p z := by
@@ -63,7 +63,7 @@ theorem coneApexOne_rotate {p : ℕ} (hθ : σ.θ₁ * p = Real.pi) {z : ℂ} (h
 
 theorem hasDerivAt_coneApexOne (p : ℕ) {z : ℂ} (hz : 0 < z.im) :
     HasDerivAt (σ.coneApexOne p)
-      (p * coneDisc σ.vertexOne z ^ (p - 1) *
+      (p * Geometry.Hyperbolic.coneDisc σ.vertexOne z ^ (p - 1) *
         ((σ.vertexOne - conj σ.vertexOne) / (z - conj σ.vertexOne) ^ 2) / 2) z := by
   have h := ((hasDerivAt_coneDisc σ.vertexOne_im_pos hz).pow p).div_const 2
   exact h.const_add (3 / 2)
@@ -78,15 +78,15 @@ theorem det_fderiv_coneApexOne_pos {p : ℕ} (hp : p ≠ 0) {z : ℂ} (hz : 0 < 
     (hzv : z ≠ σ.vertexOne) : 0 < (fderiv ℝ (σ.coneApexOne p) z).det := by
   rw [det_fderiv_of_hasDerivAt (σ.hasDerivAt_coneApexOne p hz)]
   apply normSq_pos.2
-  have h1 : coneDisc σ.vertexOne z ≠ 0 := by
-    rw [coneDisc]
-    exact div_ne_zero (sub_ne_zero.2 hzv) (sub_conj_ne_zero σ.vertexOne_im_pos hz)
+  have h1 : Geometry.Hyperbolic.coneDisc σ.vertexOne z ≠ 0 := by
+    rw [Geometry.Hyperbolic.coneDisc]
+    exact div_ne_zero (sub_ne_zero.2 hzv) (Geometry.Hyperbolic.sub_conj_ne_zero σ.vertexOne_im_pos hz)
   have h2 : σ.vertexOne - conj σ.vertexOne ≠ 0 := by
     intro h
     have := congrArg Complex.im h
     simp at this
     linarith [σ.vertexOne_im_pos]
-  have h3 := sub_conj_ne_zero σ.vertexOne_im_pos hz
+  have h3 := Geometry.Hyperbolic.sub_conj_ne_zero σ.vertexOne_im_pos hz
   have hp' : (p : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hp
   exact div_ne_zero (mul_ne_zero (mul_ne_zero hp' (pow_ne_zero _ h1))
     (div_ne_zero h2 (pow_ne_zero _ h3))) two_ne_zero

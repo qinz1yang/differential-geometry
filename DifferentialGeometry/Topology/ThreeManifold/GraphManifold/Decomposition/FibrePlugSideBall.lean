@@ -102,12 +102,12 @@ private theorem boundedPlugCapInteriorChart_apply (i : Fin B.sphereCount)
 def boundedPlugSidePolar :
     PartialDiffeomorph (𝓡 3) sphereSignedCollarModel
       (EuclideanSpace ℝ (Fin 3)) (ClosureSphere.{u} × ℝ) ∞ :=
-  (spherePolarChart (n := 2) SplitTube.poleS2).symm.trans
+  (spherePolarChart (n := 2) SphericalCapping.poleS2).symm.trans
     ((uliftDiffeomorph (I := 𝓡 2) (M := SphereTwo)).prodCongr
       (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞)).toPartialDiffeomorph
 
 theorem boundedPlugSidePolar_apply (x : EuclideanSpace ℝ (Fin 3)) :
-    boundedPlugSidePolar x = (ULift.up (sphereDirection SplitTube.poleS2 x), ‖x‖) := by
+    boundedPlugSidePolar x = (ULift.up (sphereDirection SphericalCapping.poleS2 x), ‖x‖) := by
   rfl
 
 theorem boundedPlugSidePolar_source :
@@ -174,7 +174,7 @@ theorem boundedPlugSideBallMap_shell (i : Fin 2) (x : EuclideanSpace ℝ (Fin 3)
     (hx : 1 < ‖x‖) :
     boundedPlugSideBallMap d hs hI A hA hav E h hlin i x =
       boundedPlugCapShell d hs hI A hA hav E h hlin i
-        (ULift.up (sphereDirection SplitTube.poleS2 x), ‖x‖) :=
+        (ULift.up (sphereDirection SphericalCapping.poleS2 x), ‖x‖) :=
   dite_eq_right (not_le.mpr hx)
 
 include heq in
@@ -195,11 +195,11 @@ theorem exists_boundedPlugSideBallMap_normal_germ :
   by_cases hc : ‖x‖ ≤ 1
   · rw [boundedPlugSideBallMap_cap d hs hI A hA hav E h hlin i x hc]
     rw [boundedPlugSidePolar_apply]
-    have hr : boundedPlugCapRadialPoint (ULift.up (sphereDirection SplitTube.poleS2 x))
+    have hr : boundedPlugCapRadialPoint (ULift.up (sphereDirection SphericalCapping.poleS2 x))
         ‖x‖ (norm_nonneg x) hc = (⟨x, hc⟩ : ClosedCell 3) := by
       apply Subtype.ext
-      exact norm_smul_sphereDirection SplitTube.poleS2 hx0
-    exact hr ▸ hg i (ULift.up (sphereDirection SplitTube.poleS2 x))
+      exact norm_smul_sphereDirection SphericalCapping.poleS2 hx0
+    exact hr ▸ hg i (ULift.up (sphereDirection SphericalCapping.poleS2 x))
       ‖x‖ (norm_nonneg x) hc hx
   · have h1 : 1 < ‖x‖ := lt_of_not_ge hc
     rw [boundedPlugSideBallMap_shell d hs hI A hA hav E h hlin i x h1,
@@ -320,7 +320,7 @@ theorem boundedPlugSideBallMap_outer (i : Fin 2) (x : EuclideanSpace ℝ (Fin 3)
         (sphereCutAmbientPartialDiffeomorph (boundedPlugCutCollars d)
           (boundedPlugCutCollars_source d hs) (Subsingleton.pairwise)
           (E.boundedSplitTubeMap h hlin
-            (sphereDirection SplitTube.poleS2 x, boundedPlugCapShellSign i * ‖x‖))) := by
+            (sphereDirection SphericalCapping.poleS2 x, boundedPlugCapShellSign i * ‖x‖))) := by
   rw [boundedPlugSideBallMap_shell d hs hI A hA hav E h hlin i x (by linarith)]
   unfold boundedPlugCapShell boundedPlugCapShellLift boundedPlugCapShellPoint
   rw [boundedPlugCapProfile_outer hx]

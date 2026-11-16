@@ -217,7 +217,7 @@ theorem fibreRetainedQuotient_connected :
       intro p hp
       exact hsource (le_of_eq hp)))
   have hconn : IsConnected (interior T)ᶜ :=
-    DifferentialGeometry.Geometry.Fibration.isConnected_compl_openTube hfront
+    Topology.isConnected_compl_openTube hfront
   have hAmbient : IsConnected (G.FibreAmbientComplement φ h3 hI : Set M.Carrier) := by
     rw [show (G.FibreAmbientComplement φ h3 hI : Set M.Carrier) =
         (ψ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ < 1})ᶜ by rfl]

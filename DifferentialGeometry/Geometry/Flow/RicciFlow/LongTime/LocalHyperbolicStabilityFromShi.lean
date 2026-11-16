@@ -40,9 +40,9 @@ theorem eventually_seed_trace_edist_le_add_drift_of_shi_estimate {P : OrientedTh
           (∀ r ∈ Icc t (2 * t),
             S'.base.metric r = pullbackRestrict H (g r) f (ballU H R) hF hinj)) →
         (∀ j ≤ k + 3, ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-          metricPullbackError H (g t) t⁻¹ f j p < δ') →
+          Geometry.Hyperbolic.ckErr H (g t) t⁻¹ f j p < δ') →
         (∀ r ∈ Icc t (2 * t), ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-          metricPullbackError H (g r) r⁻¹ f 0 p < η₀) →
+          Geometry.Hyperbolic.ckErr H (g r) r⁻¹ f 0 p < η₀) →
         (∀ r ∈ Icc t (2 * t), ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
           ∀ V : TangentSpace (𝓡 3) (f p),
             |2 * r * ricciTensor (g r) (f p) V V + (g r).inner (f p) V V| ≤
@@ -62,7 +62,7 @@ theorem eventually_seed_trace_edist_le_add_drift_of_shi_estimate {P : OrientedTh
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
           IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
           (∀ j : ℕ, j ≤ k + 3 → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-            metricPullbackError H (postMetric F.observation t) t⁻¹ f j p < δ') →
+            Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ f j p < δ') →
           ∀ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
             (ordered : first ≤ last) (a b : ℝ) (_ : a < t) (_ : 2 * t < b)
             (_ : b ≤ (F.tower.history n).horizon)
@@ -80,7 +80,7 @@ theorem eventually_seed_trace_edist_le_add_drift_of_shi_estimate {P : OrientedTh
             (∀ (r : Icc (0 : ℝ) (F.tower.history n).horizon) (hr : (r : ℝ) ∈ Ico a b),
               (r : ℝ) ∈ Icc t (2 * t) →
               ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-                metricPullbackError H ((F.tower.history n).toHistory.stageMetric
+                Geometry.Hyperbolic.ckErr H ((F.tower.history n).toHistory.stageMetric
                   ((F.tower.history n).toHistory.activeStage r) r) r⁻¹
                   (fun q => (F.tower.history n).toHistory.backwardSurvivorMap first last ordered
                     ((F.tower.history n).toHistory.activeStage r) (stages r hr).1 (stages r hr).2
@@ -110,7 +110,7 @@ theorem eventually_seed_trace_edist_le_add_drift_of_shi_estimate {P : OrientedTh
             ∀ (r : Icc (0 : ℝ) (F.tower.history n).horizon) (hr : (r : ℝ) ∈ Ico a b),
               (r : ℝ) ∈ Icc t (2 * t) → ∀ j : ℕ, j ≤ k →
               ∀ p ∈ riemannianBallOf H.metric H.basepoint R,
-                metricPullbackError H ((F.tower.history n).toHistory.stageMetric
+                Geometry.Hyperbolic.ckErr H ((F.tower.history n).toHistory.stageMetric
                   ((F.tower.history n).toHistory.activeStage r) r) r⁻¹
                   (fun q => (F.tower.history n).toHistory.backwardSurvivorMap first last ordered
                     ((F.tower.history n).toHistory.activeStage r) (stages r hr).1 (stages r hr).2
@@ -148,14 +148,14 @@ theorem eventually_seed_trace_edist_le_add_drift_of_shi_estimate {P : OrientedTh
   have hLF := localFlow_package H φ W hφ hdφ hφinj t D G hG hreg hjoint
     (gStage (F.tower.history n).toHistory first last ordered a b stages g0) hgG
   have h0 : ∀ j ≤ k + 3, ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-      metricPullbackError H (gStage (F.tower.history n).toHistory first last ordered a b stages g0 t)
+      Geometry.Hyperbolic.ckErr H (gStage (F.tower.history n).toHistory first last ordered a b stages g0 t)
         t⁻¹ φ j p < δ' := by
     intro j hj p hp
     rw [ckErr_gStage_eq_post H n first last ordered a b t stages g0 ht0.le hth hat.le htb' f φ W hφ
       hheq' j p hp]
     exact herr0 j hj p hp
   have hC0 : ∀ r ∈ Icc t (2 * t), ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-      metricPullbackError H (gStage (F.tower.history n).toHistory first last ordered a b stages g0 r)
+      Geometry.Hyperbolic.ckErr H (gStage (F.tower.history n).toHistory first last ordered a b stages g0 r)
         r⁻¹ φ 0 p < η₀ := by
     intro r hr p hp
     obtain ⟨hs, hs0⟩ := hmem r hr

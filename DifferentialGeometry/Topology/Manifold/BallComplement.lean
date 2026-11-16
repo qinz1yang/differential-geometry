@@ -1111,7 +1111,7 @@ theorem exists_punctureAtlas :
           (puncturePatch B β hβ a) (puncturePatch B β hβ a).source ∧
         ContMDiffOn (𝓡∂ 2) (puncturePatchModel B a) ∞
           (puncturePatch B β hβ a).symm (puncturePatch B β hβ a).target := by
-  apply exists_carrierSurgeryAtlas_of_openCover (𝓡∂ 2) (puncturePatch B β hβ)
+  apply Manifold.exists_carrierSurgeryAtlas_of_openCover (𝓡∂ 2) (puncturePatch B β hβ)
   · intro x
     rcases puncture_cover B β hβ x with hx | hx
     · exact ⟨false, hx⟩

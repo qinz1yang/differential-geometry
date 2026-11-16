@@ -116,7 +116,7 @@ theorem surfaceFlow_exists_gradient_flow_window_open
     fun x => by simpa using hΦ0 x, hjoint, fun t ht x => ?_, fun t ht => ?_⟩
   · have hat := hvel (t - t₀) (hmem t ht) x
     have htrans : HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s : ℝ => s - t₀) t (1 : ℝ →L[ℝ] ℝ) := by
-      have h := hasMFDerivAt_add_const_one (-t₀) t
+      have h := Analysis.hasMFDerivAt_add_const_one (-t₀) t
       have hfun : (fun s : ℝ => s + -t₀) = fun s => s - t₀ := by
         funext s
         ring
@@ -216,7 +216,7 @@ theorem surfaceFlow_exists_gradient_flow
       (fun s hs y => hWv n s ⟨(le_max_left _ _).trans_lt hs.1, hs.2.trans_le (min_le_left _ _)⟩ y)
       (fun s hs y => hWv m s ⟨(le_max_right _ _).trans_lt hs.1, hs.2.trans_le (min_le_right _ _)⟩ y)
       t ⟨(max_lt (hlot n) (hlot m)).trans h, ht.2⟩ x
-  have hex : ∀ t, t < T → ∃ n, t < tseq n := fun t ht => exists_lt_seq_of_lt ht
+  have hex : ∀ t, t < T → ∃ n, t < tseq n := fun t ht => Analysis.exists_lt_seq_of_lt ht
   let idx : ℝ → ℕ := fun t => if h : ∃ n, t < tseq n then Nat.find h else 0
   have hidx : ∀ t, t < T → t < tseq (idx t) := by
     intro t ht

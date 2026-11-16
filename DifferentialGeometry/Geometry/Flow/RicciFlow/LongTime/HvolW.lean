@@ -55,7 +55,7 @@ theorem core_image {P : OrientedThreeStage.{u}} {g : P.Metric}
       riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t)
     (hck : ∀ t (ht : start ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
       ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹),
-        LongTime.metricPullbackError H (postMetric F.observation t) t⁻¹ (map t ht) k p < α t)
+        Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (map t ht) k p < α t)
     (t : ℝ) (ht : start ≤ t) (hδ : α t ≤ 1 / 8) (x : H.Carrier) (D : ℝ) (hD0 : 0 ≤ D)
     (hxD : x ∈ riemannianBallOf H.metric H.basepoint D) (hD2 : D + 2 ≤ (α t)⁻¹) :
     IsOpen (map t ht '' riemannianBallOf H.metric x 2) ∧
@@ -127,7 +127,7 @@ theorem hvolw {P : OrientedThreeStage.{u}} {g : P.Metric}
         (2 * (α i t)⁻¹) ⊆ sourceSlice (Ω i) t) ∧
       (∀ i t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α i t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (α i t)⁻¹),
-          LongTime.metricPullbackError (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
+          Geometry.Hyperbolic.ckErr (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
       (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice (Ω i) t,
         Nonempty (PersistentModelPatch F (model i) (start i) (α i)
           (sourceSlice (Ω i)) (map i) t x))) →       (∃ Td : ℝ, ∀ t (i j : Fin count) (hi : start i ≤ t) (hj : start j ≤ t), Td ≤ t → i ≠ j →

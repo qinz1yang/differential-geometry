@@ -332,12 +332,12 @@ theorem boundedPlugSideShellMap_injOn (t : Bool) : InjOn (E.boundedPlugSideShell
     have := congrArg (fun p : S2 × ℝ => |p.2|) e3
     simp only [abs_shellDir_snd] at this
     linarith
-  have hd : Manifold.sphereDirection poleS2 x = Manifold.sphereDirection poleS2 y :=
+  have hd : Manifold.sphereDirection SphericalCapping.poleS2 x = Manifold.sphereDirection SphericalCapping.poleS2 y :=
     congrArg Prod.fst e3
   have hx0 : x ≠ 0 := fun h0 => by have := hx.1; rw [h0, norm_zero] at this; linarith
   have hy0 : y ≠ 0 := fun h0 => by have := hy.1; rw [h0, norm_zero] at this; linarith
-  rw [← Manifold.norm_smul_sphereDirection poleS2 hx0, ← Manifold.norm_smul_sphereDirection
-    poleS2 hy0, hn, hd]
+  rw [← Manifold.norm_smul_sphereDirection SphericalCapping.poleS2 hx0, ← Manifold.norm_smul_sphereDirection
+    SphericalCapping.poleS2 hy0, hn, hd]
 
 theorem exists_boundedPlugSideShellPD (t : Bool) :
     ∃ F : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) E3 E3 ∞,
@@ -473,8 +473,8 @@ theorem exists_boundedPlugSideFill (t : Bool) :
     have hpn : ‖(p : E3)‖ = 1 := norm_eq_of_mem_sphere p
     have hdir : shellDir t (p : E3) = (p, E.boundedPlugSideLevel h t q) := by
       refine Prod.ext ?_ ?_
-      · change Manifold.sphereDirection poleS2 (p : E3) = p
-        have := Manifold.sphereDirection_pos_smul poleS2 p one_pos
+      · change Manifold.sphereDirection SphericalCapping.poleS2 (p : E3) = p
+        have := Manifold.sphereDirection_pos_smul SphericalCapping.poleS2 p one_pos
         rwa [one_smul] at this
       · change 2 * sgnR t * ‖(p : E3)‖ = _
         rw [hpn, hL]

@@ -51,30 +51,30 @@ structure EdgeDiskCollarModel (g : SmoothRiemannianMetric 𝓘(ℝ, E3) M) (hEno
   slab_subset : ∀ y ∈ ball center (100 * Δ), |coord y| ≤ 4 * Δ →
     edgeRowHeight Δ F ρ y ≤ 4 * Δ → y ∈ slabOpen
   contMDiff_coord_slab :
-    letI := chartedSpaceTransHomeomorph (M := slabOpen) euclideanThreeProdHomeomorph
+    letI := chartedSpaceTransHomeomorph (M := slabOpen) Manifold.euclideanThreeProdHomeomorph
     ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ) ∞ (fun y : slabOpen => coord y)
   contMDiff_height_slab :
-    letI := chartedSpaceTransHomeomorph (M := slabOpen) euclideanThreeProdHomeomorph
+    letI := chartedSpaceTransHomeomorph (M := slabOpen) Manifold.euclideanThreeProdHomeomorph
     ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ) ∞ (fun y : slabOpen => 4 * Δ - edgeRowHeight Δ F ρ y)
   regular_fibre :
-    letI := chartedSpaceTransHomeomorph (M := slabOpen) euclideanThreeProdHomeomorph
+    letI := chartedSpaceTransHomeomorph (M := slabOpen) Manifold.euclideanThreeProdHomeomorph
     ∀ y : slabOpen, coord y = 0 → 0 ≤ 4 * Δ - edgeRowHeight Δ F ρ y →
       Surjective (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ) (fun y : slabOpen => coord y) y)
   regular_boundary :
-    letI := chartedSpaceTransHomeomorph (M := slabOpen) euclideanThreeProdHomeomorph
+    letI := chartedSpaceTransHomeomorph (M := slabOpen) Manifold.euclideanThreeProdHomeomorph
     ∀ y : slabOpen, coord y = 0 → 4 * Δ - edgeRowHeight Δ F ρ y = 0 →
       Surjective (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
         (fun y : slabOpen => ((coord y, 4 * Δ - edgeRowHeight Δ F ρ y) : ℝ × ℝ)) y)
   diskModel :
-    letI := chartedSpaceTransHomeomorph (M := slabOpen) euclideanThreeProdHomeomorph
-    letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ slabOpen := edgeSource_isManifold
+    letI := chartedSpaceTransHomeomorph (M := slabOpen) Manifold.euclideanThreeProdHomeomorph
+    letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ slabOpen := Manifold.edgeSource_isManifold
     letI := regularSublevelChartedSpace finrank_real_prod_euclideanTwo contMDiff_coord_slab
       contMDiff_height_slab regular_fibre regular_boundary
     ClosedCell 2 ≃ₘ⟮𝓡∂ (1 + 1), 𝓡∂ (1 + 1)⟯
       {y : slabOpen // coord y = 0 ∧ 0 ≤ 4 * Δ - edgeRowHeight Δ F ρ y}
   boundary_level :
-    letI := chartedSpaceTransHomeomorph (M := slabOpen) euclideanThreeProdHomeomorph
-    letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ slabOpen := edgeSource_isManifold
+    letI := chartedSpaceTransHomeomorph (M := slabOpen) Manifold.euclideanThreeProdHomeomorph
+    letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ slabOpen := Manifold.edgeSource_isManifold
     letI := regularSublevelChartedSpace finrank_real_prod_euclideanTwo contMDiff_coord_slab
       contMDiff_height_slab regular_fibre regular_boundary
     (∀ y : {y : slabOpen // coord y = 0 ∧ 0 ≤ 4 * Δ - edgeRowHeight Δ F ρ y},
@@ -82,8 +82,8 @@ structure EdgeDiskCollarModel (g : SmoothRiemannianMetric 𝓘(ℝ, E3) M) (hEno
     ∀ y : {y : slabOpen // coord y = 0 ∧ 0 ≤ 4 * Δ - edgeRowHeight Δ F ρ y},
       edgeRowHeight Δ F ρ y = 4 * Δ → (𝓡∂ (1 + 1)).IsBoundaryPoint y
   trivial :
-    letI := chartedSpaceTransHomeomorph (M := slabOpen) euclideanThreeProdHomeomorph
-    letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ slabOpen := edgeSource_isManifold
+    letI := chartedSpaceTransHomeomorph (M := slabOpen) Manifold.euclideanThreeProdHomeomorph
+    letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ slabOpen := Manifold.edgeSource_isManifold
     letI := regularSublevelChartedSpace finrank_real_prod_euclideanTwo contMDiff_coord_slab
       contMDiff_height_slab regular_fibre regular_boundary
     ∀ (a₀ b₀ : ℝ), -(4 * Δ) < a₀ → ∀ (h0 : (0 : ℝ) ∈ Ioo a₀ b₀), b₀ < 4 * Δ →

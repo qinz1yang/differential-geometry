@@ -62,7 +62,7 @@ theorem exists_local_hyperbolic_presentation_of_weak_noncollapsing {P : Oriented
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
         IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
         (∀ j : ℕ, j ≤ 2 → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-          metricPullbackError H (postMetric F.observation t) t⁻¹ f j p < δ') →
+          Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ f j p < δ') →
         ∀ s ∈ Icc t (2 * t),
           ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
             (ordered : first ≤ last) (a b : ℝ) (_ : a < t) (_ : s < b)
@@ -81,7 +81,7 @@ theorem exists_local_hyperbolic_presentation_of_weak_noncollapsing {P : Oriented
             (∀ (r : Icc (0 : ℝ) (F.tower.history n).horizon) (hr : (r : ℝ) ∈ Ico a b),
               (r : ℝ) ∈ Icc t (2 * t) →
               ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-                metricPullbackError H ((F.tower.history n).toHistory.stageMetric
+                Geometry.Hyperbolic.ckErr H ((F.tower.history n).toHistory.stageMetric
                   ((F.tower.history n).toHistory.activeStage r) r) r⁻¹
                   (fun q => (F.tower.history n).toHistory.backwardSurvivorMap first last ordered
                     ((F.tower.history n).toHistory.activeStage r) (stages r hr).1 (stages r hr).2

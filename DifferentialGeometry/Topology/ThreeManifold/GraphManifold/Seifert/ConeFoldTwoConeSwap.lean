@@ -157,8 +157,8 @@ theorem swap_refl_two {z : ℂ} (hz : 0 < z.im) :
   ring
 
 theorem coneDisc_swapPt (a z : ℂ) :
-    coneDisc (σ.swapPt a) (σ.swapPt z) = conj (coneDisc a z) := by
-  simp only [coneDisc, swapPt, map_div₀, map_sub, Complex.conj_conj, Complex.conj_ofReal]
+    Geometry.Hyperbolic.coneDisc (σ.swapPt a) (σ.swapPt z) = conj (Geometry.Hyperbolic.coneDisc a z) := by
+  simp only [Geometry.Hyperbolic.coneDisc, swapPt, map_div₀, map_sub, Complex.conj_conj, Complex.conj_ofReal]
   conv_lhs => rw [← neg_div_neg_eq]
   congr 1 <;> ring
 
@@ -169,11 +169,11 @@ theorem swap_discTwo (z : ℂ) : (σ.swap hθ).discTwo (σ.swapPt z) = conj (σ.
   rw [discTwo, σ.swap_vertexTwo hθ, coneDisc_swapPt, discOne]
 
 theorem swap_etaOne (z : ℂ) : (σ.swap hθ).etaOne (σ.swapPt z) = σ.etaTwoC z := by
-  simp only [etaOne, etaTwoC, coneHeight]
+  simp only [etaOne, etaTwoC, Geometry.Hyperbolic.coneHeight]
   rw [← discOne, σ.swap_discOne hθ, Complex.norm_conj, discTwo, σ.swap_vertexOne hθ, swapPt_im]
 
 theorem swap_etaTwoC (z : ℂ) : (σ.swap hθ).etaTwoC (σ.swapPt z) = σ.etaOne z := by
-  simp only [etaOne, etaTwoC, coneHeight]
+  simp only [etaOne, etaTwoC, Geometry.Hyperbolic.coneHeight]
   rw [← discTwo, σ.swap_discTwo hθ, Complex.norm_conj, discOne, σ.swap_vertexTwo hθ, swapPt_im]
 
 theorem swap_wallOne (z : ℂ) : (σ.swap hθ).wallOne (σ.swapPt z) = σ.wallZeroC z := by
@@ -213,7 +213,7 @@ theorem swap_vertexTwo_im : (σ.swap hθ).vertexTwo.im = σ.vertexOne.im := rfl
 
 theorem swap_discAngle (z : ℂ) :
     discAngle ((σ.swap hθ).discOne (σ.swapPt z)) = -discAngle (σ.discTwo z) := by
-  rw [σ.swap_discOne hθ, DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.discAngle_conj]
+  rw [σ.swap_discOne hθ, Geometry.Euclidean.EuclidShape.discAngle_conj]
 
 theorem wallTwo_mul_normSq (z : ℂ) :
     σ.wallTwo z * normSq (z - conj σ.vertexOne) = Real.sin σ.θ₁ * σ.wallSide 2 z := by
@@ -260,8 +260,8 @@ theorem swap_bridgeTwoC {z : ℂ} (hz : z ∈ σ.domTwoC) (hz' : σ.swapPt z ∈
   have hww : w ^ 2 * q = w' ^ 2 * q' := by linarith
   set N := normSq (z - conj σ.vertexOne)
   set N' := normSq (σ.swapPt z - conj (σ.swap hθ).vertexOne)
-  have hN : 0 < N := normSq_sub_conj_pos hv1 hz.1
-  have hN' : 0 < N' := normSq_sub_conj_pos (σ.swap hθ).vertexOne_im_pos hz'.1
+  have hN : 0 < N := Geometry.Hyperbolic.normSq_sub_conj_pos hv1 hz.1
+  have hN' : 0 < N' := Geometry.Hyperbolic.normSq_sub_conj_pos (σ.swap hθ).vertexOne_im_pos hz'.1
   have hs1 := σ.sin_θ₁_pos
   have hs2 : 0 < Real.sin σ.θ₂ :=
     Real.sin_pos_of_pos_of_lt_pi hθ (by linarith [σ.θ₂_le, Real.pi_pos])

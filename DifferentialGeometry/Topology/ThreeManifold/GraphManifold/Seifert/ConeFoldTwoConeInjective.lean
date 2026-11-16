@@ -45,14 +45,14 @@ theorem re_pos_of_im_le {z : ℂ} (hz : z ∈ σ.triangle) (hzv : z ≠ σ.verte
 theorem ne_vertexTwo_of_domZeroC {w : ℂ} (hw : w ∈ σ.domZeroC) : w ≠ σ.vertexTwo := by
   rintro rfl
   have := hw.2
-  rw [discTwo, coneDisc_self, norm_zero, zero_re, add_zero] at this
+  rw [discTwo, Geometry.Hyperbolic.coneDisc_self, norm_zero, zero_re, add_zero] at this
   exact lt_irrefl _ this
 
 include hθ h₁ h₂ in
 theorem ne_vertexTwo_of_foldH_le {z : ℂ} (h : σ.foldH ≤ σ.etaTwoC z) : z ≠ σ.vertexTwo := by
   rintro rfl
   have h0 : σ.etaTwoC σ.vertexTwo = σ.vertexTwo.im := by
-    simp [etaTwoC, coneHeight, coneDisc_self]
+    simp [etaTwoC, Geometry.Hyperbolic.coneHeight, Geometry.Hyperbolic.coneDisc_self]
   have := σ.vertexTwo_im_lt_foldH hθ h₁ h₂
   linarith
 

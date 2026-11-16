@@ -42,8 +42,8 @@ theorem EdgeDiskCollarModel.slab_homeomorph (P : EdgeDiskCollarModel g hEnorm Δ
           edgeRowHeight Δ F ρ y ≤ 4 * Δ},
       (∀ p, P.coord (Φ p : M) = p.2) ∧ (∀ x, (Φ (x, ⟨0, h0⟩) : M) = x) ∧
       ∀ p, edgeRowHeight Δ F ρ (Φ p : M) = 4 * Δ ↔ edgeRowHeight Δ F ρ (p.1 : M) = 4 * Δ := by
-  let _ := chartedSpaceTransHomeomorph (M := P.slabOpen) euclideanThreeProdHomeomorph
-  have _ : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := edgeSource_isManifold
+  let _ := chartedSpaceTransHomeomorph (M := P.slabOpen) Manifold.euclideanThreeProdHomeomorph
+  have _ : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := Manifold.edgeSource_isManifold
   let _ := regularSublevelChartedSpace finrank_real_prod_euclideanTwo P.contMDiff_coord_slab
     P.contMDiff_height_slab P.regular_fibre P.regular_boundary
   obtain ⟨Θ', hΘs, hΘmem, hΘ0, hΘinj, ⟨r', hr', hrH, U, hU, D, -, hD0, hDadd, hΘD, -, hDH⟩,

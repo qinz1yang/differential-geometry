@@ -135,22 +135,22 @@ def coreFold (F : ℂ → ℂ) (z : ℍ) : ℂ :=
   foldSign (foldChoice z) (F ((foldChoice z • z : ℍ) : ℂ))
 
 theorem core_conj_of_mem_wall {F : ℂ → ℂ}
-    (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ wall i ⊆ V ∧
-      ∀ z ∈ V, F ((wallReflection i • z : ℍ) : ℂ) = conj (F z))
-    (i : Fin 3) (z : ℍ) (hz : z ∈ wall i) : conj (F z) = F z := by
+    (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ Hyperbolic.wall i ⊆ V ∧
+      ∀ z ∈ V, F ((Hyperbolic.wallReflection i • z : ℍ) : ℂ) = conj (F z))
+    (i : Fin 3) (z : ℍ) (hz : z ∈ Hyperbolic.wall i) : conj (F z) = F z := by
   obtain ⟨V, -, hV, hF⟩ := hwall i
   have h := hF z (hV hz)
-  rw [wallReflection_smul_of_mem_wall hz] at h
+  rw [Hyperbolic.wallReflection_smul_of_mem_wall hz] at h
   exact h.symm
 
-theorem coreFold_eq {F : ℂ → ℂ} (hreal : ∀ i : Fin 3, ∀ z ∈ wall i, conj (F z) = F z)
-    {w : GL (Fin 2) ℝ} (hw : w ∈ triangleGroup) {z : ℍ} (hz : w • z ∈ idealTriangle) :
+theorem coreFold_eq {F : ℂ → ℂ} (hreal : ∀ i : Fin 3, ∀ z ∈ Hyperbolic.wall i, conj (F z) = F z)
+    {w : GL (Fin 2) ℝ} (hw : w ∈ Hyperbolic.triangleGroup) {z : ℍ} (hz : w • z ∈ Hyperbolic.idealTriangle) :
     coreFold F z = foldSign w (F ((w • z : ℍ) : ℂ)) := by
   have h₀ := foldChoice_smul_mem z
-  have hmem : w * (foldChoice z)⁻¹ ∈ triangleGroup := mul_mem hw (inv_mem (foldChoice_mem z))
+  have hmem : w * (foldChoice z)⁻¹ ∈ Hyperbolic.triangleGroup := mul_mem hw (inv_mem (foldChoice_mem z))
   have hsm : (w * (foldChoice z)⁻¹) • (foldChoice z • z) = w • z := by
     rw [mul_smul, inv_smul_smul]
-  obtain ⟨heq, hcase⟩ := smul_mem_idealTriangle hmem h₀ (hsm.symm ▸ hz)
+  obtain ⟨heq, hcase⟩ := Hyperbolic.smul_mem_idealTriangle hmem h₀ (hsm.symm ▸ hz)
   rw [hsm] at heq
   unfold coreFold
   rw [heq]
@@ -160,27 +160,27 @@ theorem coreFold_eq {F : ℂ → ℂ} (hreal : ∀ i : Fin 3, ∀ z ∈ wall i, 
     rw [foldSign_of_conj_eq _ hr, foldSign_of_conj_eq _ hr]
 
 theorem coreFold_of_mem_idealTriangle {F : ℂ → ℂ}
-    (hreal : ∀ i : Fin 3, ∀ z ∈ wall i, conj (F z) = F z) {z : ℍ} (hz : z ∈ idealTriangle) :
+    (hreal : ∀ i : Fin 3, ∀ z ∈ Hyperbolic.wall i, conj (F z) = F z) {z : ℍ} (hz : z ∈ Hyperbolic.idealTriangle) :
     coreFold F z = F z := by
   rw [coreFold_eq hreal (one_mem _) (by rw [one_smul]; exact hz), one_smul,
     foldSign_of_det_pos (by simp)]
 
 theorem coreFold_wallReflection_smul {F : ℂ → ℂ}
-    (hreal : ∀ i : Fin 3, ∀ z ∈ wall i, conj (F z) = F z) (i : Fin 3) (z : ℍ) :
-    coreFold F (wallReflection i • z) = conj (coreFold F z) := by
-  have hw : foldChoice z * wallReflection i ∈ triangleGroup :=
-    mul_mem (foldChoice_mem z) (wallReflection_mem_triangleGroup i)
-  have hsm : (foldChoice z * wallReflection i) • (wallReflection i • z) = foldChoice z • z := by
-    rw [mul_smul, wallReflection_smul_smul]
+    (hreal : ∀ i : Fin 3, ∀ z ∈ Hyperbolic.wall i, conj (F z) = F z) (i : Fin 3) (z : ℍ) :
+    coreFold F (Hyperbolic.wallReflection i • z) = conj (coreFold F z) := by
+  have hw : foldChoice z * Hyperbolic.wallReflection i ∈ Hyperbolic.triangleGroup :=
+    mul_mem (foldChoice_mem z) (Hyperbolic.wallReflection_mem_triangleGroup i)
+  have hsm : (foldChoice z * Hyperbolic.wallReflection i) • (Hyperbolic.wallReflection i • z) = foldChoice z • z := by
+    rw [mul_smul, Hyperbolic.wallReflection_smul_smul]
   rw [coreFold_eq hreal hw (hsm.symm ▸ foldChoice_smul_mem z), hsm,
-    foldSign_mul_of_det_neg (by rw [val_det_wallReflection]; norm_num)]
+    foldSign_mul_of_det_neg (by rw [Hyperbolic.val_det_wallReflection]; norm_num)]
   rfl
 
-theorem coreFold_smul {F : ℂ → ℂ} (hreal : ∀ i : Fin 3, ∀ z ∈ wall i, conj (F z) = F z)
+theorem coreFold_smul {F : ℂ → ℂ} (hreal : ∀ i : Fin 3, ∀ z ∈ Hyperbolic.wall i, conj (F z) = F z)
     {γ : SL(2, ℤ)} (hγ : γ ∈ pantsGroup) (z : ℍ) : coreFold F (γ • z) = coreFold F z := by
   obtain ⟨w, hw, hdet, hγw⟩ := exists_triangleGroup_smul_eq hγ
   rw [hγw]
-  have hw' : foldChoice z * w⁻¹ ∈ triangleGroup := mul_mem (foldChoice_mem z) (inv_mem hw)
+  have hw' : foldChoice z * w⁻¹ ∈ Hyperbolic.triangleGroup := mul_mem (foldChoice_mem z) (inv_mem hw)
   have hsm : (foldChoice z * w⁻¹) • (w • z) = foldChoice z • z := by
     rw [mul_smul, inv_smul_smul]
   rw [coreFold_eq hreal hw' (hsm.symm ▸ foldChoice_smul_mem z), hsm,
@@ -188,34 +188,34 @@ theorem coreFold_smul {F : ℂ → ℂ} (hreal : ∀ i : Fin 3, ∀ z ∈ wall i
   rfl
 
 theorem coreFold_eventuallyEq {F : ℂ → ℂ}
-    (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ wall i ⊆ V ∧
-      ∀ z ∈ V, F ((wallReflection i • z : ℍ) : ℂ) = conj (F z)) (z₀ : ℍ) :
+    (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ Hyperbolic.wall i ⊆ V ∧
+      ∀ z ∈ V, F ((Hyperbolic.wallReflection i • z : ℍ) : ℂ) = conj (F z)) (z₀ : ℍ) :
     ∀ᶠ z in 𝓝 z₀,
       coreFold F z = foldSign (foldChoice z₀) (F ((foldChoice z₀ • z : ℍ) : ℂ)) := by
   have hreal := core_conj_of_mem_wall hwall
   have hw₀ := foldChoice_mem z₀
   have hζ₀ := foldChoice_smul_mem z₀
   have hc : Continuous (fun z : ℍ => foldChoice z₀ • z) := continuous_const_smul _
-  by_cases hint : ∀ i, 0 < wallSide i (foldChoice z₀ • z₀)
-  · have hev : ∀ᶠ z in 𝓝 z₀, ∀ i, 0 < wallSide i (foldChoice z₀ • z) := by
+  by_cases hint : ∀ i, 0 < Hyperbolic.wallSide i (foldChoice z₀ • z₀)
+  · have hev : ∀ᶠ z in 𝓝 z₀, ∀ i, 0 < Hyperbolic.wallSide i (foldChoice z₀ • z) := by
       rw [Filter.eventually_all]
       intro i
       exact ((continuous_wallSide i).comp hc).continuousAt.eventually (lt_mem_nhds (hint i))
     filter_upwards [hev] with z hz
-    exact coreFold_eq hreal hw₀ ((mem_idealTriangle_iff _).2 fun i => (hz i).le)
+    exact coreFold_eq hreal hw₀ ((Hyperbolic.mem_idealTriangle_iff _).2 fun i => (hz i).le)
   · push Not at hint
     obtain ⟨i, hi⟩ := hint
-    have hi0 : wallSide i (foldChoice z₀ • z₀) = 0 :=
-      le_antisymm hi ((mem_idealTriangle_iff _).1 hζ₀ i)
-    have hzw : foldChoice z₀ • z₀ ∈ wall i := (mem_wall_iff i _).2 hi0
-    have hother : ∀ j, j ≠ i → 0 < wallSide j (foldChoice z₀ • z₀) := fun j hj =>
-      pos_wallSide_of_mem_idealTriangle hζ₀
-        fun hj' => Set.disjoint_left.1 (wall_disjoint hj) hj' hzw
-    have hfix : wallReflection i • foldChoice z₀ • z₀ = foldChoice z₀ • z₀ :=
-      wallReflection_smul_of_mem_wall hzw
-    have hc2 : Continuous (fun z : ℍ => wallReflection i • foldChoice z₀ • z) :=
+    have hi0 : Hyperbolic.wallSide i (foldChoice z₀ • z₀) = 0 :=
+      le_antisymm hi ((Hyperbolic.mem_idealTriangle_iff _).1 hζ₀ i)
+    have hzw : foldChoice z₀ • z₀ ∈ Hyperbolic.wall i := (Hyperbolic.mem_wall_iff i _).2 hi0
+    have hother : ∀ j, j ≠ i → 0 < Hyperbolic.wallSide j (foldChoice z₀ • z₀) := fun j hj =>
+      Hyperbolic.pos_wallSide_of_mem_idealTriangle hζ₀
+        fun hj' => Set.disjoint_left.1 (Hyperbolic.wall_disjoint hj) hj' hzw
+    have hfix : Hyperbolic.wallReflection i • foldChoice z₀ • z₀ = foldChoice z₀ • z₀ :=
+      Hyperbolic.wallReflection_smul_of_mem_wall hzw
+    have hc2 : Continuous (fun z : ℍ => Hyperbolic.wallReflection i • foldChoice z₀ • z) :=
       (continuous_const_smul _).comp hc
-    have e1 : ∀ᶠ z in 𝓝 z₀, ∀ j, j ≠ i → 0 < wallSide j (foldChoice z₀ • z) := by
+    have e1 : ∀ᶠ z in 𝓝 z₀, ∀ j, j ≠ i → 0 < Hyperbolic.wallSide j (foldChoice z₀ • z) := by
       rw [Filter.eventually_all]
       intro j
       by_cases hj : j = i
@@ -223,12 +223,12 @@ theorem coreFold_eventuallyEq {F : ℂ → ℂ}
       · exact (((continuous_wallSide j).comp hc).continuousAt.eventually
           (lt_mem_nhds (hother j hj))).mono fun z hz hji => hz
     have e2 : ∀ᶠ z in 𝓝 z₀, ∀ j, j ≠ i →
-        0 < wallSide j (wallReflection i • foldChoice z₀ • z) := by
+        0 < Hyperbolic.wallSide j (Hyperbolic.wallReflection i • foldChoice z₀ • z) := by
       rw [Filter.eventually_all]
       intro j
       by_cases hj : j = i
       · exact Filter.Eventually.of_forall fun z h => absurd hj h
-      · have h0 : 0 < wallSide j (wallReflection i • foldChoice z₀ • z₀) := by
+      · have h0 : 0 < Hyperbolic.wallSide j (Hyperbolic.wallReflection i • foldChoice z₀ • z₀) := by
           rw [hfix]
           exact hother j hj
         exact (((continuous_wallSide j).comp hc2).continuousAt.eventually
@@ -237,28 +237,28 @@ theorem coreFold_eventuallyEq {F : ℂ → ℂ}
     have e3 : ∀ᶠ z in 𝓝 z₀, foldChoice z₀ • z ∈ V :=
       hc.continuousAt.preimage_mem_nhds (hVo.mem_nhds (hWV hzw))
     filter_upwards [e1, e2, e3] with z h1 h2 h3
-    by_cases hs : 0 ≤ wallSide i (foldChoice z₀ • z)
-    · refine coreFold_eq hreal hw₀ ((mem_idealTriangle_iff _).2 fun j => ?_)
+    by_cases hs : 0 ≤ Hyperbolic.wallSide i (foldChoice z₀ • z)
+    · refine coreFold_eq hreal hw₀ ((Hyperbolic.mem_idealTriangle_iff _).2 fun j => ?_)
       by_cases hj : j = i
       · rw [hj]
         exact hs
       · exact (h1 j hj).le
     · push Not at hs
-      have hmem : wallReflection i • foldChoice z₀ • z ∈ idealTriangle := by
-        refine (mem_idealTriangle_iff _).2 fun j => ?_
+      have hmem : Hyperbolic.wallReflection i • foldChoice z₀ • z ∈ Hyperbolic.idealTriangle := by
+        refine (Hyperbolic.mem_idealTriangle_iff _).2 fun j => ?_
         by_cases hj : j = i
         · rw [hj]
-          exact ((wallSide_wallReflection_smul_pos_iff i _).2 hs).le
+          exact ((Hyperbolic.wallSide_wallReflection_smul_pos_iff i _).2 hs).le
         · exact (h2 j hj).le
-      have hw' : wallReflection i * foldChoice z₀ ∈ triangleGroup :=
-        mul_mem (wallReflection_mem_triangleGroup i) hw₀
+      have hw' : Hyperbolic.wallReflection i * foldChoice z₀ ∈ Hyperbolic.triangleGroup :=
+        mul_mem (Hyperbolic.wallReflection_mem_triangleGroup i) hw₀
       rw [coreFold_eq hreal hw' (by rw [mul_smul]; exact hmem), mul_smul, hVF _ h3,
-        foldSign_comm_mul_of_det_neg (by rw [val_det_wallReflection]; norm_num), foldSign_conj,
+        foldSign_comm_mul_of_det_neg (by rw [Hyperbolic.val_det_wallReflection]; norm_num), foldSign_conj,
         Complex.conj_conj]
 
 theorem coreFold_ofComplex_eventuallyEq {F : ℂ → ℂ}
-    (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ wall i ⊆ V ∧
-      ∀ z ∈ V, F ((wallReflection i • z : ℍ) : ℂ) = conj (F z)) {u : ℂ} (hu : 0 < u.im) :
+    (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ Hyperbolic.wall i ⊆ V ∧
+      ∀ z ∈ V, F ((Hyperbolic.wallReflection i • z : ℍ) : ℂ) = conj (F z)) {u : ℂ} (hu : 0 < u.im) :
     ∀ᶠ v in 𝓝 u, coreFold F (ofComplex v) = foldSign (foldChoice ⟨u, hu⟩)
       (F ((foldChoice ⟨u, hu⟩ • ofComplex v : ℍ) : ℂ)) := by
   have hnhds : 𝓝 u = Filter.map UpperHalfPlane.coe (𝓝 (⟨u, hu⟩ : ℍ)) :=
@@ -267,9 +267,9 @@ theorem coreFold_ofComplex_eventuallyEq {F : ℂ → ℂ}
   exact (coreFold_eventuallyEq hwall _).mono fun z hz => by rw [ofComplex_apply]; exact hz
 
 theorem contDiffAt_coreFold_ofComplex {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
-    (hΔU : ∀ z : ℍ, z ∈ idealTriangle → (z : ℂ) ∈ U) (hF : ContDiffOn ℝ ∞ F U)
-    (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ wall i ⊆ V ∧
-      ∀ z ∈ V, F ((wallReflection i • z : ℍ) : ℂ) = conj (F z)) {u : ℂ} (hu : 0 < u.im) :
+    (hΔU : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → (z : ℂ) ∈ U) (hF : ContDiffOn ℝ ∞ F U)
+    (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ Hyperbolic.wall i ⊆ V ∧
+      ∀ z ∈ V, F ((Hyperbolic.wallReflection i • z : ℍ) : ℂ) = conj (F z)) {u : ℂ} (hu : 0 < u.im) :
     ContDiffAt ℝ ∞ (fun v : ℂ => coreFold F (ofComplex v)) u := by
   set z₀ : ℍ := ⟨u, hu⟩ with hz₀
   set w₀ := foldChoice z₀ with hw₀
@@ -308,16 +308,16 @@ private theorem injective_of_det_ne_zero {f : ℂ →L[ℝ] ℂ} (h : f.det ≠ 
   exact LinearMap.ker_eq_bot.1 ((LinearMap.isUnit_iff_ker_eq_bot _).1 hu)
 
 theorem injective_fderiv_coreFold {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
-    (hΔU : ∀ z : ℍ, z ∈ idealTriangle → (z : ℂ) ∈ U) (hF : ContDiffOn ℝ ∞ F U)
-    (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ wall i ⊆ V ∧
-      ∀ z ∈ V, F ((wallReflection i • z : ℍ) : ℂ) = conj (F z))
-    (hdet : ∀ z : ℍ, z ∈ idealTriangle → (fderiv ℝ F z).det ≠ 0) {u : ℂ} (hu : 0 < u.im) :
+    (hΔU : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → (z : ℂ) ∈ U) (hF : ContDiffOn ℝ ∞ F U)
+    (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ Hyperbolic.wall i ⊆ V ∧
+      ∀ z ∈ V, F ((Hyperbolic.wallReflection i • z : ℍ) : ℂ) = conj (F z))
+    (hdet : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → (fderiv ℝ F z).det ≠ 0) {u : ℂ} (hu : 0 < u.im) :
     Function.Injective (fderiv ℝ (fun v : ℂ => coreFold F (ofComplex v)) u) := by
   set z₀ : ℍ := ⟨u, hu⟩
   set w := foldChoice z₀
   set ζ : ℍ := w • ofComplex u
-  have hζ : ζ ∈ idealTriangle := by
-    change w • ofComplex u ∈ idealTriangle
+  have hζ : ζ ∈ Hyperbolic.idealTriangle := by
+    change w • ofComplex u ∈ Hyperbolic.idealTriangle
     rw [ofComplex_apply_of_im_pos hu]
     exact foldChoice_smul_mem z₀
   obtain ⟨S, hSinj, hS⟩ := exists_hasFDerivAt_foldSign w
@@ -331,22 +331,22 @@ theorem injective_fderiv_coreFold {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U
   exact hSinj.comp ((injective_of_det_ne_zero (hdet _ hζ)).comp (injective_smulFDeriv w z₀))
 
 theorem core_exists_mem_wall_of_im_eq_zero {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
-    (hΔU : ∀ z : ℍ, z ∈ idealTriangle → (z : ℂ) ∈ U) (hF : ContDiffOn ℝ ∞ F U)
-    (hdet : ∀ z : ℍ, z ∈ idealTriangle → (fderiv ℝ F z).det ≠ 0)
-    (him : ∀ z : ℍ, z ∈ idealTriangle → 0 ≤ (F z).im) {z : ℍ} (hz : z ∈ idealTriangle)
-    (h : (F z).im = 0) : ∃ i, z ∈ wall i := by
+    (hΔU : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → (z : ℂ) ∈ U) (hF : ContDiffOn ℝ ∞ F U)
+    (hdet : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → (fderiv ℝ F z).det ≠ 0)
+    (him : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → 0 ≤ (F z).im) {z : ℍ} (hz : z ∈ Hyperbolic.idealTriangle)
+    (h : (F z).im = 0) : ∃ i, z ∈ Hyperbolic.wall i := by
   by_contra hcon
   push Not at hcon
-  have hzI : z ∈ idealTriangleInterior :=
-    (mem_idealTriangleInterior_iff z).2 fun i => pos_wallSide_of_mem_idealTriangle hz (hcon i)
-  have hopen : IsOpen (UpperHalfPlane.coe '' idealTriangleInterior) :=
-    isOpenEmbedding_coe.isOpenMap _ (interior_idealTriangle ▸ isOpen_interior)
+  have hzI : z ∈ Hyperbolic.idealTriangleInterior :=
+    (Hyperbolic.mem_idealTriangleInterior_iff z).2 fun i => Hyperbolic.pos_wallSide_of_mem_idealTriangle hz (hcon i)
+  have hopen : IsOpen (UpperHalfPlane.coe '' Hyperbolic.idealTriangleInterior) :=
+    isOpenEmbedding_coe.isOpenMap _ (Hyperbolic.interior_idealTriangle ▸ isOpen_interior)
   have hstrict := (hF.contDiffAt (hU.mem_nhds (hΔU z hz))).hasStrictFDerivAt (by decide)
   have hrange : LinearMap.range (fderiv ℝ F (z : ℂ) : ℂ →ₗ[ℝ] ℂ) = ⊤ := by
     have hu : IsUnit ((fderiv ℝ F (z : ℂ)) : ℂ →ₗ[ℝ] ℂ) :=
       (LinearMap.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 (hdet z hz))
     exact (LinearMap.isUnit_iff_range_eq_top _).1 hu
-  have hmem : F '' (UpperHalfPlane.coe '' idealTriangleInterior) ∈ 𝓝 (F z) := by
+  have hmem : F '' (UpperHalfPlane.coe '' Hyperbolic.idealTriangleInterior) ∈ 𝓝 (F z) := by
     rw [← hstrict.map_nhds_eq_of_surj hrange]
     exact Filter.image_mem_map (hopen.mem_nhds ⟨z, hzI, rfl⟩)
   obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1 hmem
@@ -355,21 +355,21 @@ theorem core_exists_mem_wall_of_im_eq_zero {F : ℂ → ℂ} {U : Set ℂ} (hU :
       mul_one, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (by positivity)]
     linarith
   obtain ⟨-, ⟨y, hy, rfl⟩, hyv⟩ := hball hv
-  have hy0 := him y (idealTriangleInterior_subset hy)
+  have hy0 := him y (Hyperbolic.idealTriangleInterior_subset hy)
   rw [hyv] at hy0
   simp [h] at hy0
   linarith
 
 theorem exists_mem_pantsGroup_smul_eq_of_coreFold_eq {F : ℂ → ℂ}
-    (hinj : Set.InjOn (fun z : ℍ => F z) idealTriangle)
-    (him : ∀ z : ℍ, z ∈ idealTriangle → 0 ≤ (F z).im)
-    (hwim : ∀ z : ℍ, z ∈ idealTriangle → (F z).im = 0 → ∃ i, z ∈ wall i) {z z' : ℍ}
+    (hinj : Set.InjOn (fun z : ℍ => F z) Hyperbolic.idealTriangle)
+    (him : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → 0 ≤ (F z).im)
+    (hwim : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → (F z).im = 0 → ∃ i, z ∈ Hyperbolic.wall i) {z z' : ℍ}
     (h : coreFold F z = coreFold F z') : ∃ γ ∈ pantsGroup, γ • z = z' := by
   have hw := foldChoice_mem z
   have hw' := foldChoice_mem z'
   have hζ := foldChoice_smul_mem z
   have hζ' := foldChoice_smul_mem z'
-  suffices hv : ∃ v ∈ triangleGroup, v.det = 1 ∧ v • z = z' by
+  suffices hv : ∃ v ∈ Hyperbolic.triangleGroup, v.det = 1 ∧ v • z = z' by
     obtain ⟨v, hv, hdet, hvz⟩ := hv
     obtain ⟨γ, hγ, hγv⟩ := exists_pantsGroup_smul_eq hv hdet
     exact ⟨γ, hγ, by rw [← hγv, hvz]⟩
@@ -378,25 +378,25 @@ theorem exists_mem_pantsGroup_smul_eq_of_coreFold_eq {F : ℂ → ℂ}
   unfold coreFold at h
   have hdirect (heq : foldChoice z • z = foldChoice z' • z')
       (hd : (foldChoice z).det.val = (foldChoice z').det.val) :
-      ∃ v ∈ triangleGroup, v.det = 1 ∧ v • z = z' := by
+      ∃ v ∈ Hyperbolic.triangleGroup, v.det = 1 ∧ v • z = z' := by
     refine ⟨(foldChoice z')⁻¹ * foldChoice z, mul_mem (inv_mem hw') hw, ?_, ?_⟩
     · refine Units.val_eq_one.mp ?_
       rw [map_mul, map_inv, Units.val_mul, Units.val_inv_eq_inv_val, hd,
         inv_mul_cancel₀ (val_det_ne_zero _)]
     · rw [mul_smul, heq, inv_smul_smul]
   have hwl (heq : foldChoice z • z = foldChoice z' • z') (i : Fin 3)
-      (hiw : foldChoice z • z ∈ wall i)
+      (hiw : foldChoice z • z ∈ Hyperbolic.wall i)
       (hd : (foldChoice z).det.val = -(foldChoice z').det.val) :
-      ∃ v ∈ triangleGroup, v.det = 1 ∧ v • z = z' := by
-    refine ⟨(foldChoice z')⁻¹ * wallReflection i * foldChoice z,
-      mul_mem (mul_mem (inv_mem hw') (wallReflection_mem_triangleGroup i)) hw, ?_, ?_⟩
+      ∃ v ∈ Hyperbolic.triangleGroup, v.det = 1 ∧ v • z = z' := by
+    refine ⟨(foldChoice z')⁻¹ * Hyperbolic.wallReflection i * foldChoice z,
+      mul_mem (mul_mem (inv_mem hw') (Hyperbolic.wallReflection_mem_triangleGroup i)) hw, ?_, ?_⟩
     · refine Units.val_eq_one.mp ?_
       rw [map_mul, map_mul, map_inv, Units.val_mul, Units.val_mul, Units.val_inv_eq_inv_val,
-        val_det_wallReflection, hd, mul_neg_one, neg_mul_neg,
+        Hyperbolic.val_det_wallReflection, hd, mul_neg_one, neg_mul_neg,
         inv_mul_cancel₀ (val_det_ne_zero _)]
-    · rw [mul_smul, mul_smul, wallReflection_smul_of_mem_wall hiw, heq, inv_smul_smul]
-  rcases val_det_eq_one_or_of_mem_triangleGroup hw with hd | hd <;>
-    rcases val_det_eq_one_or_of_mem_triangleGroup hw' with hd' | hd'
+    · rw [mul_smul, mul_smul, Hyperbolic.wallReflection_smul_of_mem_wall hiw, heq, inv_smul_smul]
+  rcases Hyperbolic.val_det_eq_one_or_of_mem_triangleGroup hw with hd | hd <;>
+    rcases Hyperbolic.val_det_eq_one_or_of_mem_triangleGroup hw' with hd' | hd'
   · rw [foldSign_of_det_pos (by rw [hd]; exact zero_lt_one),
       foldSign_of_det_pos (by rw [hd']; exact zero_lt_one)]
       at h
@@ -430,8 +430,8 @@ theorem exists_mem_pantsGroup_smul_eq_of_coreFold_eq {F : ℂ → ℂ}
       at h
     exact hdirect (hinj hζ hζ' ((starRingEnd ℂ).injective h)) (by rw [hd, hd'])
 
-theorem range_coreFold {F : ℂ → ℂ} (hreal : ∀ i : Fin 3, ∀ z ∈ wall i, conj (F z) = F z)
-    (hbij : Set.BijOn (fun z : ℍ => F z) idealTriangle
+theorem range_coreFold {F : ℂ → ℂ} (hreal : ∀ i : Fin 3, ∀ z ∈ Hyperbolic.wall i, conj (F z) = F z)
+    (hbij : Set.BijOn (fun z : ℍ => F z) Hyperbolic.idealTriangle
       {u : ℂ | planarFunction 3 u < 0 ∧ 0 ≤ u.im}) :
     Set.range (coreFold F) = {u | planarFunction 3 u < 0} := by
   ext u
@@ -451,7 +451,7 @@ theorem range_coreFold {F : ℂ → ℂ} (hreal : ∀ i : Fin 3, ∀ z ∈ wall 
       exact ⟨z, (coreFold_of_mem_idealTriangle hreal hz).trans hzu⟩
     · obtain ⟨z, hz, hzu⟩ := hbij.surjOn (show conj u ∈ {u : ℂ | planarFunction 3 u < 0 ∧
         0 ≤ u.im} from ⟨by rwa [planarFunction_three_conj], by rw [Complex.conj_im]; linarith⟩)
-      refine ⟨wallReflection 0 • z, ?_⟩
+      refine ⟨Hyperbolic.wallReflection 0 • z, ?_⟩
       have hzu' : F z = conj u := hzu
       rw [coreFold_wallReflection_smul hreal, coreFold_of_mem_idealTriangle hreal hz, hzu',
         Complex.conj_conj]
@@ -459,7 +459,7 @@ theorem range_coreFold {F : ℂ → ℂ} (hreal : ∀ i : Fin 3, ∀ z ∈ wall 
 def coreFoldMap (F : ℂ → ℂ) (p : ModelCoordinates) : ℂ × Circle :=
   (coreFold F (logPoint p), Circle.exp (2 * Real.pi * p 2))
 
-theorem coreFoldMap_smul {F : ℂ → ℂ} (hreal : ∀ i : Fin 3, ∀ z ∈ wall i, conj (F z) = F z)
+theorem coreFoldMap_smul {F : ℂ → ℂ} (hreal : ∀ i : Fin 3, ∀ z ∈ Hyperbolic.wall i, conj (F z) = F z)
     (γ : pantsGroup × Multiplicative ℤ) (p : ModelCoordinates) :
     coreFoldMap F (γ • p) = coreFoldMap F p := by
   rw [coreFoldMap, coreFoldMap, logPoint_pants_smul, coreFold_smul hreal γ.1.2, pants_smul_two]
@@ -468,17 +468,17 @@ theorem coreFoldMap_smul {F : ℂ → ℂ} (hreal : ∀ i : Fin 3, ∀ z ∈ wal
     ((Multiplicative.toAdd γ.2 : ℤ) : ℝ) * (2 * Real.pi) by ring, Circle.exp_int_mul_two_pi,
     mul_one]
 
-def coreQuotientMap {F : ℂ → ℂ} (hreal : ∀ i : Fin 3, ∀ z ∈ wall i, conj (F z) = F z) :
+def coreQuotientMap {F : ℂ → ℂ} (hreal : ∀ i : Fin 3, ∀ z ∈ Hyperbolic.wall i, conj (F z) = F z) :
     PantsQuotient → ℂ × Circle :=
   Quotient.lift (coreFoldMap F) fun a b h => by
     obtain ⟨γ, rfl⟩ := MulAction.mem_orbit_iff.1 (MulAction.orbitRel_apply.1 h)
     exact coreFoldMap_smul hreal γ b
 
 theorem injective_coreQuotientMap {F : ℂ → ℂ}
-    (hreal : ∀ i : Fin 3, ∀ z ∈ wall i, conj (F z) = F z)
-    (hinj : Set.InjOn (fun z : ℍ => F z) idealTriangle)
-    (him : ∀ z : ℍ, z ∈ idealTriangle → 0 ≤ (F z).im)
-    (hwim : ∀ z : ℍ, z ∈ idealTriangle → (F z).im = 0 → ∃ i, z ∈ wall i) :
+    (hreal : ∀ i : Fin 3, ∀ z ∈ Hyperbolic.wall i, conj (F z) = F z)
+    (hinj : Set.InjOn (fun z : ℍ => F z) Hyperbolic.idealTriangle)
+    (him : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → 0 ≤ (F z).im)
+    (hwim : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → (F z).im = 0 → ∃ i, z ∈ Hyperbolic.wall i) :
     Function.Injective (coreQuotientMap hreal) := by
   rintro ⟨p⟩ ⟨q⟩ h
   change coreFoldMap F p = coreFoldMap F q at h
@@ -496,8 +496,8 @@ theorem injective_coreQuotientMap {F : ℂ → ℂ}
   rw [← hγp, inv_smul_smul, toAdd_ofAdd, ← hp2, logCoords_logPoint]
 
 theorem range_coreQuotientMap {F : ℂ → ℂ}
-    (hreal : ∀ i : Fin 3, ∀ z ∈ wall i, conj (F z) = F z)
-    (hbij : Set.BijOn (fun z : ℍ => F z) idealTriangle
+    (hreal : ∀ i : Fin 3, ∀ z ∈ Hyperbolic.wall i, conj (F z) = F z)
+    (hbij : Set.BijOn (fun z : ℍ => F z) Hyperbolic.idealTriangle
       {u : ℂ | planarFunction 3 u < 0 ∧ 0 ≤ u.im}) :
     Set.range (coreQuotientMap hreal) = (pantsImage : Set (ℂ × Circle)) := by
   ext y
@@ -521,9 +521,9 @@ theorem range_coreQuotientMap {F : ℂ → ℂ}
       exact circleExp_liftAngle 0 y.2
 
 theorem contDiff_coreFold_logPoint {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
-    (hΔU : ∀ z : ℍ, z ∈ idealTriangle → (z : ℂ) ∈ U) (hF : ContDiffOn ℝ ∞ F U)
-    (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ wall i ⊆ V ∧
-      ∀ z ∈ V, F ((wallReflection i • z : ℍ) : ℂ) = conj (F z)) :
+    (hΔU : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → (z : ℂ) ∈ U) (hF : ContDiffOn ℝ ∞ F U)
+    (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ Hyperbolic.wall i ⊆ V ∧
+      ∀ z ∈ V, F ((Hyperbolic.wallReflection i • z : ℍ) : ℂ) = conj (F z)) :
     ContDiff ℝ ∞ (fun p : ModelCoordinates => coreFold F (logPoint p)) := by
   have h : (fun p : ModelCoordinates => coreFold F (logPoint p)) =
       (fun v : ℂ => coreFold F (ofComplex v)) ∘ (fun p : ModelCoordinates => (logPoint p : ℂ)) :=
@@ -534,9 +534,9 @@ theorem contDiff_coreFold_logPoint {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen 
       contDiff_coe_logPoint.contDiffAt
 
 theorem contMDiff_coreFoldMap {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
-    (hΔU : ∀ z : ℍ, z ∈ idealTriangle → (z : ℂ) ∈ U) (hF : ContDiffOn ℝ ∞ F U)
-    (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ wall i ⊆ V ∧
-      ∀ z ∈ V, F ((wallReflection i • z : ℍ) : ℂ) = conj (F z)) :
+    (hΔU : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → (z : ℂ) ∈ U) (hF : ContDiffOn ℝ ∞ F U)
+    (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ Hyperbolic.wall i ⊆ V ∧
+      ∀ z ∈ V, F ((Hyperbolic.wallReflection i • z : ℍ) : ℂ) = conj (F z)) :
     ContMDiff (𝓡 3) (𝓘(ℝ, ℂ).prod (𝓡 1)) ∞ (coreFoldMap F) := by
   have hc : ContDiff ℝ ∞ (fun p : ModelCoordinates => p 2) :=
     (EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 3)).contDiff
@@ -544,9 +544,9 @@ theorem contMDiff_coreFoldMap {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
     (contMDiff_circleExp.comp (contDiff_const.mul hc).contMDiff)
 
 theorem contMDiff_coreQuotientMap {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
-    (hΔU : ∀ z : ℍ, z ∈ idealTriangle → (z : ℂ) ∈ U) (hF : ContDiffOn ℝ ∞ F U)
-    (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ wall i ⊆ V ∧
-      ∀ z ∈ V, F ((wallReflection i • z : ℍ) : ℂ) = conj (F z)) :
+    (hΔU : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → (z : ℂ) ∈ U) (hF : ContDiffOn ℝ ∞ F U)
+    (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ Hyperbolic.wall i ⊆ V ∧
+      ∀ z ∈ V, F ((Hyperbolic.wallReflection i • z : ℍ) : ℂ) = conj (F z)) :
     ContMDiff (𝓡 3) (𝓘(ℝ, ℂ).prod (𝓡 1)) ∞
       (coreQuotientMap (core_conj_of_mem_wall hwall)) :=
   (isLocalDiffeomorph_orbitMk (𝓡 3) (pantsGroup × Multiplicative ℤ)
@@ -557,10 +557,10 @@ def coreFoldPlane (F : ℂ → ℂ) (p : ModelCoordinates) : ℂ × ℂ :=
   (coreFold F (logPoint p), Complex.exp (((2 * Real.pi * p 2 : ℝ) : ℂ) * Complex.I))
 
 theorem injective_fderiv_coreFoldPlane {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
-    (hΔU : ∀ z : ℍ, z ∈ idealTriangle → (z : ℂ) ∈ U) (hF : ContDiffOn ℝ ∞ F U)
-    (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ wall i ⊆ V ∧
-      ∀ z ∈ V, F ((wallReflection i • z : ℍ) : ℂ) = conj (F z))
-    (hdet : ∀ z : ℍ, z ∈ idealTriangle → (fderiv ℝ F z).det ≠ 0) (p : ModelCoordinates) :
+    (hΔU : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → (z : ℂ) ∈ U) (hF : ContDiffOn ℝ ∞ F U)
+    (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ Hyperbolic.wall i ⊆ V ∧
+      ∀ z ∈ V, F ((Hyperbolic.wallReflection i • z : ℍ) : ℂ) = conj (F z))
+    (hdet : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → (fderiv ℝ F z).det ≠ 0) (p : ModelCoordinates) :
     Function.Injective (fderiv ℝ (coreFoldPlane F) p) := by
   have hu : 0 < ((logPoint p : ℂ)).im := (logPoint p).im_pos
   have hd1 :=
@@ -596,10 +596,10 @@ theorem injective_fderiv_coreFoldPlane {F : ℂ → ℂ} {U : Set ℂ} (hU : IsO
   fin_cases i <;> simp [hre, hv1', hv2']
 
 theorem injective_mfderiv_coreQuotientMap {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
-    (hΔU : ∀ z : ℍ, z ∈ idealTriangle → (z : ℂ) ∈ U) (hF : ContDiffOn ℝ ∞ F U)
-    (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ wall i ⊆ V ∧
-      ∀ z ∈ V, F ((wallReflection i • z : ℍ) : ℂ) = conj (F z))
-    (hdet : ∀ z : ℍ, z ∈ idealTriangle → (fderiv ℝ F z).det ≠ 0) (q : PantsQuotient) :
+    (hΔU : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → (z : ℂ) ∈ U) (hF : ContDiffOn ℝ ∞ F U)
+    (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ Hyperbolic.wall i ⊆ V ∧
+      ∀ z ∈ V, F ((Hyperbolic.wallReflection i • z : ℍ) : ℂ) = conj (F z))
+    (hdet : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → (fderiv ℝ F z).det ≠ 0) (q : PantsQuotient) :
     Function.Injective (mfderiv (𝓡 3) (𝓘(ℝ, ℂ).prod (𝓡 1))
       (coreQuotientMap (core_conj_of_mem_wall hwall)) q) := by
   obtain ⟨p, rfl⟩ := Quotient.mk''_surjective q
@@ -633,10 +633,10 @@ theorem injective_mfderiv_coreQuotientMap {F : ℂ → ℂ} {U : Set ℂ} (hU : 
   rw [hv0, map_zero]
 
 theorem isLocalDiffeomorph_coreQuotientMap {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
-    (hΔU : ∀ z : ℍ, z ∈ idealTriangle → (z : ℂ) ∈ U) (hF : ContDiffOn ℝ ∞ F U)
-    (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ wall i ⊆ V ∧
-      ∀ z ∈ V, F ((wallReflection i • z : ℍ) : ℂ) = conj (F z))
-    (hdet : ∀ z : ℍ, z ∈ idealTriangle → (fderiv ℝ F z).det ≠ 0) :
+    (hΔU : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → (z : ℂ) ∈ U) (hF : ContDiffOn ℝ ∞ F U)
+    (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ Hyperbolic.wall i ⊆ V ∧
+      ∀ z ∈ V, F ((Hyperbolic.wallReflection i • z : ℍ) : ℂ) = conj (F z))
+    (hdet : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → (fderiv ℝ F z).det ≠ 0) :
     IsLocalDiffeomorph (𝓡 3) (𝓘(ℝ, ℂ).prod (𝓡 1)) ∞
       (coreQuotientMap (core_conj_of_mem_wall hwall)) :=
   DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv
@@ -645,16 +645,16 @@ theorem isLocalDiffeomorph_coreQuotientMap {F : ℂ → ℂ} {U : Set ℂ} (hU :
     (by rw [finrank_euclideanSpace_fin, finrank_planeCircleModel])
 
 theorem pantsQuotientDiffeo_of_core {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
-    (hΔU : ∀ z : ℍ, z ∈ idealTriangle → (z : ℂ) ∈ U) (hF : ContDiffOn ℝ ∞ F U)
-    (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ wall i ⊆ V ∧
-      ∀ z ∈ V, F ((wallReflection i • z : ℍ) : ℂ) = conj (F z))
-    (hdet : ∀ z : ℍ, z ∈ idealTriangle → (fderiv ℝ F z).det ≠ 0)
-    (hbij : Set.BijOn (fun z : ℍ => F z) idealTriangle
+    (hΔU : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → (z : ℂ) ∈ U) (hF : ContDiffOn ℝ ∞ F U)
+    (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ Hyperbolic.wall i ⊆ V ∧
+      ∀ z ∈ V, F ((Hyperbolic.wallReflection i • z : ℍ) : ℂ) = conj (F z))
+    (hdet : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → (fderiv ℝ F z).det ≠ 0)
+    (hbij : Set.BijOn (fun z : ℍ => F z) Hyperbolic.idealTriangle
       {u : ℂ | planarFunction 3 u < 0 ∧ 0 ≤ u.im}) :
     PantsQuotientDiffeo := by
   have hreal := core_conj_of_mem_wall hwall
-  have him : ∀ z : ℍ, z ∈ idealTriangle → 0 ≤ (F z).im := fun z hz => (hbij.mapsTo hz).2
-  have hwim : ∀ z : ℍ, z ∈ idealTriangle → (F z).im = 0 → ∃ i, z ∈ wall i := fun z hz h =>
+  have him : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → 0 ≤ (F z).im := fun z hz => (hbij.mapsTo hz).2
+  have hwim : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → (F z).im = 0 → ∃ i, z ∈ Hyperbolic.wall i := fun z hz h =>
     core_exists_mem_wall_of_im_eq_zero hU hΔU hF hdet him hz h
   have hloc := isLocalDiffeomorph_coreQuotientMap hU hΔU hF hwall hdet
   have himg : hloc.image = pantsImage := TopologicalSpace.Opens.ext (by

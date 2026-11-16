@@ -151,11 +151,11 @@ theorem contMDiff_jacobiField (i : Fin (Module.finrank ℝ ThreeSpace)) {k : ℕ
   obtain ⟨δ, -, hρ, -, hzero, -⟩ := ch.bump_spec hk
   intro t
   by_cases ht : t ∈ ch.K k
-  · exact contMDiffAt_totalSpace_smul
+  · exact Geometry.Bundle.contMDiffAt_totalSpace_smul
       (V := fun t => (ch.familyDeriv k (chartModelBasis ThreeSpace i)
         t : TangentSpace ThreeModel (ch.γ k t))) hρ.contMDiff.contMDiffAt
       (ch.contMDiffAt_familyDeriv _ ht)
-  · refine (contMDiffAt_totalSpace_zero (ch.contMDiff k).contMDiffAt).congr_of_eventuallyEq ?_
+  · refine (Geometry.Bundle.contMDiffAt_totalSpace_zero (ch.contMDiff k).contMDiffAt).congr_of_eventuallyEq ?_
     filter_upwards [hzero t ht] with r hr
     simp only [jacobiField, hr, zero_smul]
     rfl
@@ -418,9 +418,9 @@ theorem exists_adaptedFrame (hn : 0 < ch.n) :
     obtain ⟨ρ, δ, hδ, hρ, hone, hzero, hIoo⟩ := exists_bump_eq_one hΩ (ch.lt k hk).le hsub
     refine ⟨ρ, δ, hδ, hone, fun t => ?_, fun s hs => had s (hIoo hs)⟩
     by_cases ht : t ∈ Ω
-    · exact contMDiffAt_totalSpace_smul hρ.contMDiff.contMDiffAt
+    · exact Geometry.Bundle.contMDiffAt_totalSpace_smul hρ.contMDiff.contMDiffAt
         ((hsm t ht).contMDiffAt (hΩ.mem_nhds ht))
-    · refine (contMDiffAt_totalSpace_zero (ch.contMDiff k).contMDiffAt).congr_of_eventuallyEq ?_
+    · refine (Geometry.Bundle.contMDiffAt_totalSpace_zero (ch.contMDiff k).contMDiffAt).congr_of_eventuallyEq ?_
       filter_upwards [hzero t ht] with r hr
       simp only [hr, zero_smul]
   choose ρ δ hδ hone hsm had using hex

@@ -211,7 +211,7 @@ theorem pointed_ball_volume_eq_of_eventually_eq
     riemannianVolumeMeasure (I := I) (M := L.M) L.metric
       (riemannianBallOf L.metric L.basepoint r) = V := by
   apply le_antisymm
-  · exact pointed_ball_volume_upper_of_eventually C hcanonical hcomplete hr V
+  · exact Geometry.Comparison.Volume.pointed_ball_volume_upper_of_eventually C hcanonical hcomplete hr V
       (hsource.mono fun _ h => h.le)
   · exact pointed_ball_volume_lower_of_eventually_at_radius C hcanonical hcomplete
       hsourceComplete hconnected hRic hr V (hsource.mono fun _ h => h.ge)

@@ -32,7 +32,7 @@ end Out
 theorem exists_closed_realization_with_edge_splittings (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m))
+    (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2)))
     {D : ClosedEarlyData} (U : ClosedStaticThresholds D) :
     ∃ T : ClosedStaticThresholds D, ClosedStaticStrategyRefines T U.withEdgeStripBounds ∧
@@ -41,7 +41,7 @@ theorem exists_closed_realization_with_edge_splittings (K : ℕ) (hK : 10 ≤ K)
         edgeStripNumericBounds R.later.excl.Δ R.later.err.bd.τ R.later.err.wk.b' R.later.err.wk.s'
           R.later.err.s R.later.scale.Λ R.later.split.b ∧
         ∃ εr δ' Λz : ℝ, ∃ δ : ℝ, δ < δ' ∧ ∀ m, R.later.tail ≤ m →
-          ∃ M : ClosedModel (Wseq m) (gseq m), ∃ F : ClosedFamilyInstanceDensity K R M δ εr Λz,
+          ∃ M : Boundary.ClosedModel (Wseq m) (gseq m), ∃ F : ClosedFamilyInstanceDensity K R M δ εr Λz,
             ∀ j ∈ F.family.edge.centres,
               ∃ (Y : Type) (mY : MetricSpace Y) (q : Y) (C : ℝ) (hC : 0 ≤ C),
                 200 * R.later.excl.Δ < C ∧

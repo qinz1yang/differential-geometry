@@ -45,8 +45,8 @@ theorem metric_compare_sharp (H : FiniteVolumeHyperbolicModel.{u}) (K : Observed
     (φ : H.Carrier → K.backwardSurvivorDomain j0 last hle)
     (hφ : ContMDiffOn ThreeModel ThreeModel ∞ φ B)
     (hφJ : ∀ p ∈ B, K.backwardSurvivorMap j0 last hle j0 le_rfl hle (φ p) = J p)
-    (hck : ∀ p ∈ B, metricPullbackError H (K.stageMetric j0 t) t⁻¹ J 0 p < δ) :
-    ∀ p ∈ B, metricPullbackError H (K.stageMetric last s) s⁻¹ (fun q => (φ q).val) 0 p < ε := by
+    (hck : ∀ p ∈ B, Geometry.Hyperbolic.ckErr H (K.stageMetric j0 t) t⁻¹ J 0 p < δ) :
+    ∀ p ∈ B, Geometry.Hyperbolic.ckErr H (K.stageMetric last s) s⁻¹ (fun q => (φ q).val) 0 p < ε := by
   intro p hp
   have hs0 : 0 < s := ht0.trans_le hts
   have hη1 : η ≤ 1 / 10 := by linarith only [hη, hε1]

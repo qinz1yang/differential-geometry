@@ -28,20 +28,20 @@ local instance instMeasTorus : MeasurableSpace Topology.Torus := borel Topology.
 private local instance instBorelTorus : BorelSpace Topology.Torus := ⟨rfl⟩
 
 def cuspAngleSet (S : Set (Topology.Torus × ℝ)) : Set E₃ :=
-  {v | (cuspCoordEquiv v).1 ∈ torusAngleDomain ∧
-    (torusAngleParam (cuspCoordEquiv v).1, v 2) ∈ S}
+  {v | (cuspCoordEquiv v).1 ∈ Measure.torusAngleDomain ∧
+    (Measure.torusAngleParam (cuspCoordEquiv v).1, v 2) ∈ S}
 
 theorem measurableSet_prod_of_borel {S : Set (Topology.Torus × ℝ)}
     (hS : MeasurableSet[borel (Topology.Torus × ℝ)] S) : MeasurableSet S := by
   rwa [BorelSpace.measurable_eq (α := Topology.Torus × ℝ)]
 
 theorem measurable_prodMap_torusAngleParam :
-    Measurable (Prod.map torusAngleParam id : E₂ × ℝ → Topology.Torus × ℝ) :=
-  measurable_torusAngleParam.prodMap measurable_id
+    Measurable (Prod.map Measure.torusAngleParam id : E₂ × ℝ → Topology.Torus × ℝ) :=
+  Measure.measurable_torusAngleParam.prodMap measurable_id
 
 theorem cuspAngleSet_eq_preimage (S : Set (Topology.Torus × ℝ)) :
     cuspAngleSet S = cuspCoordEquiv ⁻¹'
-      (Prod.map torusAngleParam id ⁻¹' S ∩ torusAngleDomain ×ˢ univ) := by
+      (Prod.map Measure.torusAngleParam id ⁻¹' S ∩ Measure.torusAngleDomain ×ˢ univ) := by
   ext v
   simp only [cuspAngleSet, mem_ofPred_eq, mem_preimage, mem_inter_iff, mem_prod, mem_univ, and_true,
     cuspCoordEquiv_apply_snd]
@@ -52,22 +52,22 @@ theorem measurableSet_cuspAngleSet {S : Set (Topology.Torus × ℝ)}
   rw [cuspAngleSet_eq_preimage]
   exact cuspCoordEquiv.continuous.measurable
     ((measurable_prodMap_torusAngleParam (measurableSet_prod_of_borel hS)).inter
-      (measurableSet_torusAngleDomain.prod MeasurableSet.univ))
+      (Measure.measurableSet_torusAngleDomain.prod MeasurableSet.univ))
 
 theorem preimage_cuspAngleSet (S : Set (Topology.Torus × ℝ)) :
     cuspCoordEquiv.symm ⁻¹' cuspAngleSet S =
-      Prod.map torusAngleParam id ⁻¹' S ∩ torusAngleDomain ×ˢ univ := by
+      Prod.map Measure.torusAngleParam id ⁻¹' S ∩ Measure.torusAngleDomain ×ˢ univ := by
   rw [cuspAngleSet_eq_preimage, ← preimage_comp]
   simp
 
 theorem setLIntegral_cuspAngleSet_eq (gT : SmoothRiemannianMetric torusModel Topology.Torus)
     {S : Set (Topology.Torus × ℝ)} (hS : MeasurableSet[borel (Topology.Torus × ℝ)] S) :
     ∫⁻ v in cuspAngleSet S, ENNReal.ofReal (cuspAngleConstant * (Real.exp (-v 2) *
-        paramDensity gT torusAngleParam (cuspCoordEquiv v).1)) ∂(modelHaar (E := E₃)) =
+        paramDensity gT Measure.torusAngleParam (cuspCoordEquiv v).1)) ∂(modelHaar (E := E₃)) =
       ((@Measure.prod Topology.Torus ℝ (borel Topology.Torus) _ (riemannianVolumeMeasure torusModel Topology.Torus gT)
         volume).withDensity fun p => ENNReal.ofReal (Real.exp (-p.2))) S := by
-  set ρ : E₂ → ℝ := paramDensity gT torusAngleParam with hρ
-  have hρc : Continuous ρ := continuous_paramDensity_torusAngleParam gT
+  set ρ : E₂ → ℝ := paramDensity gT Measure.torusAngleParam with hρ
+  have hρc : Continuous ρ := Measure.continuous_paramDensity_torusAngleParam gT
   set F : E₂ × ℝ → ℝ≥0∞ := fun w => ENNReal.ofReal (Real.exp (-w.2) * ρ w.1) with hF
   have hFm : Measurable F :=
     ENNReal.measurable_ofReal.comp
@@ -76,7 +76,7 @@ theorem setLIntegral_cuspAngleSet_eq (gT : SmoothRiemannianMetric torusModel Top
   have hK := measurableSet_cuspAngleSet hS
   have hL : ∫⁻ v in cuspAngleSet S, ENNReal.ofReal (cuspAngleConstant * (Real.exp (-v 2) *
       ρ (cuspCoordEquiv v).1)) ∂(modelHaar (E := E₃)) =
-      ∫⁻ w in Prod.map torusAngleParam id ⁻¹' S ∩ torusAngleDomain ×ˢ univ, F w
+      ∫⁻ w in Prod.map Measure.torusAngleParam id ⁻¹' S ∩ Measure.torusAngleDomain ×ˢ univ, F w
         ∂((modelHaar (E := E₂)).prod volume) := by
     rw [← preimage_cuspAngleSet, ← setLIntegral_smul_modelHaar_eq hK hFm, Measure.restrict_smul,
       lintegral_smul_measure, smul_eq_mul, ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
@@ -84,10 +84,10 @@ theorem setLIntegral_cuspAngleSet_eq (gT : SmoothRiemannianMetric torusModel Top
     rw [ENNReal.ofReal_mul cuspAngleConstant_nonneg]
     rfl
   have hμ0 : @Measure.prod Topology.Torus ℝ (borel Topology.Torus) _ (riemannianVolumeMeasure torusModel Topology.Torus gT)
-      volume = Measure.map (Prod.map torusAngleParam id)
-        ((((modelHaar (E := E₂)).restrict torusAngleDomain).withDensity
+      volume = Measure.map (Prod.map Measure.torusAngleParam id)
+        ((((modelHaar (E := E₂)).restrict Measure.torusAngleDomain).withDensity
           fun u => ENNReal.ofReal (ρ u)).prod volume) := by
-    rw [riemannianVolumeMeasure_torus_eq_map gT, ← Measure.map_prod_map _ _ measurable_torusAngleParam
+    rw [Measure.riemannianVolumeMeasure_torus_eq_map gT, ← Measure.map_prod_map _ _ Measure.measurable_torusAngleParam
       measurable_id, Measure.map_id (μ := (volume : Measure ℝ))]
   have hρm : Measurable fun u => ENNReal.ofReal (ρ u) :=
     ENNReal.measurable_ofReal.comp hρc.measurable
@@ -97,15 +97,15 @@ theorem setLIntegral_cuspAngleSet_eq (gT : SmoothRiemannianMetric torusModel Top
     ENNReal.measurable_ofReal.comp (Real.continuous_exp.comp continuous_snd.neg).measurable
   have hexpm' : Measurable fun w : E₂ × ℝ => ENNReal.ofReal (Real.exp (-w.2)) :=
     ENNReal.measurable_ofReal.comp (Real.continuous_exp.comp continuous_snd.neg).measurable
-  have hν : (((modelHaar (E := E₂)).restrict torusAngleDomain).withDensity
+  have hν : (((modelHaar (E := E₂)).restrict Measure.torusAngleDomain).withDensity
       fun u => ENNReal.ofReal (ρ u)).prod (volume : Measure ℝ) =
-      (((modelHaar (E := E₂)).prod volume).restrict (torusAngleDomain ×ˢ univ)).withDensity
+      (((modelHaar (E := E₂)).prod volume).restrict (Measure.torusAngleDomain ×ˢ univ)).withDensity
         fun w => ENNReal.ofReal (ρ w.1) := by
     rw [prod_withDensity_left hρm, Measure.restrict_prod_eq_prod_univ]
   have hpre := measurable_prodMap_torusAngleParam hS'
   rw [hL, withDensity_apply _ hS', hμ0, setLIntegral_map hS' hexpm
     measurable_prodMap_torusAngleParam, hν, setLIntegral_withDensity_eq_setLIntegral_mul _
-      (g := fun x => ENNReal.ofReal (Real.exp (-(Prod.map torusAngleParam id x).2))) hρm1 hexpm' hpre, Measure.restrict_restrict hpre]
+      (g := fun x => ENNReal.ofReal (Real.exp (-(Prod.map Measure.torusAngleParam id x).2))) hρm1 hexpm' hpre, Measure.restrict_restrict hpre]
   refine lintegral_congr fun w => ?_
   simp only [hF, Pi.mul_apply]
   change ENNReal.ofReal (Real.exp (-w.2) * ρ w.1) =
@@ -120,18 +120,18 @@ theorem image_lift_eq_image_cuspAngleSet (S : Set (Topology.Torus × ℝ)) :
   ext q
   constructor
   · rintro ⟨p, hp, rfl⟩
-    obtain ⟨u, hu, hut⟩ := exists_mem_torusAngleDomain_eq p.1
+    obtain ⟨u, hu, hut⟩ := Measure.exists_mem_torusAngleDomain_eq p.1
     refine ⟨cuspCoordEquiv.symm (u, p.2), ?_, ?_⟩
-    · change (cuspCoordEquiv (cuspCoordEquiv.symm (u, p.2))).1 ∈ torusAngleDomain ∧
-        (torusAngleParam (cuspCoordEquiv (cuspCoordEquiv.symm (u, p.2))).1,
+    · change (cuspCoordEquiv (cuspCoordEquiv.symm (u, p.2))).1 ∈ Measure.torusAngleDomain ∧
+        (Measure.torusAngleParam (cuspCoordEquiv (cuspCoordEquiv.symm (u, p.2))).1,
           (cuspCoordEquiv (cuspCoordEquiv.symm (u, p.2))).2) ∈ S
       rw [ContinuousLinearEquiv.apply_symm_apply]
       exact ⟨hu, by rw [hut]; exact hp⟩
-    · change (torusAngleParam (cuspCoordEquiv (cuspCoordEquiv.symm (u, p.2))).1,
+    · change (Measure.torusAngleParam (cuspCoordEquiv (cuspCoordEquiv.symm (u, p.2))).1,
         halfSpaceOneLift (cuspCoordEquiv (cuspCoordEquiv.symm (u, p.2))).2) = _
       rw [ContinuousLinearEquiv.apply_symm_apply, hut]
   · rintro ⟨v, hv, rfl⟩
-    exact ⟨(torusAngleParam (cuspCoordEquiv v).1, v 2), hv.2, rfl⟩
+    exact ⟨(Measure.torusAngleParam (cuspCoordEquiv v).1, v 2), hv.2, rfl⟩
 
 theorem halfSpaceOneLift_injOn_Ici : InjOn halfSpaceOneLift (Ici (0 : ℝ)) := by
   intro s hs t ht h
@@ -140,10 +140,10 @@ theorem halfSpaceOneLift_injOn_Ici : InjOn halfSpaceOneLift (Ici (0 : ℝ)) := b
   rwa [max_eq_left hs, max_eq_left ht] at h'
 
 theorem injOn_cuspAngleParam :
-    InjOn cuspAngleParam {v : E₃ | (cuspCoordEquiv v).1 ∈ torusAngleDomain ∧ 0 ≤ v 2} := by
+    InjOn cuspAngleParam {v : E₃ | (cuspCoordEquiv v).1 ∈ Measure.torusAngleDomain ∧ 0 ≤ v 2} := by
   intro v hv v' hv' h
   simp only [cuspAngleParam, Prod.mk.injEq] at h
-  have h1 := injOn_torusAngleParam hv.1 hv'.1 h.1
+  have h1 := Measure.injOn_torusAngleParam hv.1 hv'.1 h.1
   have h2 := halfSpaceOneLift_injOn_Ici hv.2 hv'.2 h.2
   apply cuspCoordEquiv.injective
   exact Prod.ext h1 h2

@@ -33,7 +33,7 @@ theorem hmetric_window {P : OrientedThreeStage.{u}} {g : P.Metric}
         ((F.tower.history n).toHistory.activeStage t) (stages t ht).1 (stages t ht).2 (φ p))
         (w t ht p))
     (hck : ∀ (t : Icc (0 : ℝ) (F.tower.history n).horizon) (ht : (t : ℝ) ∈ Ioo a b),
-      ∀ p ∈ A, metricPullbackError H (postMetric F.observation t) (t : ℝ)⁻¹ (w t ht) 0 p < 1) :
+      ∀ p ∈ A, Geometry.Hyperbolic.ckErr H (postMetric F.observation t) (t : ℝ)⁻¹ (w t ht) 0 p < 1) :
     ∀ (t : Icc (0 : ℝ) (F.tower.history n).horizon) (ht : (t : ℝ) ∈ Ioo a b),
       ∀ p ∈ A, ∀ v : TangentSpace (𝓡 3) p,
         let history := (F.tower.history n).toHistory;

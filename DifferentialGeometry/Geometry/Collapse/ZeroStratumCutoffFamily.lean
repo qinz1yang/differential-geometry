@@ -228,7 +228,7 @@ theorem exists_zero_splitting_cover_with_cutoffs (hE : Module.finrank ℝ E = 3)
     obtain ⟨d1, d2, d3, d4, d5, d6, d7, -⟩ := hdata i hi
     exact ⟨hsec i, d1, d2, d3, d4, d5, d6, d7⟩
   refine ⟨h1, h2, h3, h4, ?_⟩
-  exact exists_pairwise_disjoint_annular_cutoffs g J r hr hdisj η O hε.le he
+  exact Metric.exists_pairwise_disjoint_annular_cutoffs g J r hr hdisj η O hε.le he
     (fun i hi => (hdata i hi).2.2.2.2.2.2.2.1)
     (fun i hi => (hdata i hi).2.2.2.2.2.2.2.2.1)
     (fun i hi => (hdata i hi).2.2.2.2.2.2.2.2.2.1)

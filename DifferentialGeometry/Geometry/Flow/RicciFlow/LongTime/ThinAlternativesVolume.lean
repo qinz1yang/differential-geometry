@@ -29,7 +29,7 @@ theorem boundaryVolumeCollapsed_of_ambient
       ∀ p : ((L.decomposition j C).component i).Carrier,
         ENNReal.ofReal 10 <
           distanceToBoundary ((L.decomposition j C).component i) (L.metric j C i) p →
-        volumeCollapsedAtCurvatureScale ((slices j).componentMetric C) w
+        Geometry.Riemannian.volumeCollapsedAtCurvatureScale ((slices j).componentMetric C) w
           (cutPieceMap (L.decomposition j C) i p)) :
     ∃ N : ℕ, ∀ j, N ≤ j → ∀ C i, L.thin j C i →
       boundaryVolumeCollapsed ((L.decomposition j C).component i) (L.metric j C i) w := by
@@ -46,7 +46,7 @@ theorem hasThinVolumeGeometry_of_ambient
       ∀ p : ((L.decomposition j C).component i).Carrier,
         ENNReal.ofReal 10 <
           distanceToBoundary ((L.decomposition j C).component i) (L.metric j C i) p →
-        volumeCollapsedAtCurvatureScale ((slices j).componentMetric C) w
+        Geometry.Riemannian.volumeCollapsedAtCurvatureScale ((slices j).componentMetric C) w
           (cutPieceMap (L.decomposition j C) i p))
     (hB : ∀ j C i, L.thin j C i →
       ((L.decomposition j C).component i).model.boundary

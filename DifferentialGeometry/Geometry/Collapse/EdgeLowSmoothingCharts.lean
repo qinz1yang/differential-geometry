@@ -131,7 +131,7 @@ theorem exists_edge_full_collar_cover_with_low_collar_smoothing {β γ : ℝ} (h
               ∃ Φ : KleinerLottApprox x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β,
                 ∀ y, Φ.toFun y = @planeComparisonMap M
                   (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) Qn p x Δ (ρ x / ρ p) y) ∧
-            let J := edgeReferenceCoordinates ![f, fun z => F z / ρ p / (ρ z / ρ p)]
+            let J := Comparison.Toponogov.edgeReferenceCoordinates ![f, fun z => F z / ρ p / (ρ z / ρ p)]
             ContMDiffOn I 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) ∞ J (ball x (300 * (ρ x / ρ p))) ∧
             (∀ y ∈ ball x (100 * (ρ x / ρ p)), Function.Surjective (mvfderiv (I := I) J y)) ∧
             (∀ y ∈ ball x (100 * (ρ x / ρ p)), ∀ z ∈ ball x (100 * (ρ x / ρ p)),
@@ -284,7 +284,7 @@ theorem exists_edgeCharts_at_edge_points_with_low_collar_smoothing {β γ : ℝ}
   intro σ ε μ τ κ s b' s' hσ hσσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ hκ hκκ₀
     hb'domain hs'domain hb'error hs'error hsb' hss'
   have hΔ0 : 0 < Δ := by linarith
-  obtain ⟨b₁, hb₁, h19⟩ := exists_rankOne_coordinate_value_tolerance
+  obtain ⟨b₁, hb₁, h19⟩ := Comparison.exists_rankOne_coordinate_value_tolerance
     (L := 100 * Δ) (T := 1000 * Δ) (e := μ * Δ) (σ := σ) (by positivity) (by linarith)
     (by positivity) hσ ((hσσ₀.trans (min_le_right _ _)).trans_lt (by norm_num))
   refine ⟨b₁, hb₁, fun Λ hlam hbudget hscale hend => ?_⟩

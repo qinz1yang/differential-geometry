@@ -31,10 +31,10 @@ theorem smoothedMap_embedding (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     (g' : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (f : H.Carrier → N) (e : H.Carrier → H.Carrier)
     (ρ : ℝ) (hρ : 0 ≤ ρ) (he : ContMDiff (𝓡 3) (𝓡 3) ∞ e) (hbij : Function.Bijective e)
     (hsupp : ∀ p, p ∉ riemannianBallOf H.metric H.basepoint ρ → e p = p)
-    (he0 : ∀ p ∈ riemannianBallOf H.metric H.basepoint ρ, metricPullbackError H H.metric 1 e 0 p < 1)
+    (he0 : ∀ p ∈ riemannianBallOf H.metric H.basepoint ρ, Geometry.Hyperbolic.ckErr H H.metric 1 e 0 p < 1)
     (hf : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f (riemannianBallOf H.metric H.basepoint (4 * ρ)))
     (hfinj : Set.InjOn f (riemannianBallOf H.metric H.basepoint (4 * ρ)))
-    (hf0 : ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ), metricPullbackError H g' c f 0 p < 1)
+    (hf0 : ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ), Geometry.Hyperbolic.ckErr H g' c f 0 p < 1)
     (U : TopologicalSpace.Opens H.Carrier) (hU : (U : Set H.Carrier) ⊆ riemannianBallOf H.metric H.basepoint ρ) :
     ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fun x => f (e x)) U ∧
       IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f (e x)) := by
@@ -84,10 +84,10 @@ theorem isSmoothEmbedding_comp_of_support (H : FiniteVolumeHyperbolicModel.{u}) 
     (g' : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (f : H.Carrier → N) (e : H.Carrier → H.Carrier)
     (ρ : ℝ) (hρ : 0 ≤ ρ) (he : ContMDiff (𝓡 3) (𝓡 3) ∞ e) (hbij : Function.Bijective e)
     (hsupp : ∀ p, p ∉ riemannianBallOf H.metric H.basepoint (4 * ρ) → e p = p)
-    (he0 : ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ), metricPullbackError H H.metric 1 e 0 p < 1)
+    (he0 : ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ), Geometry.Hyperbolic.ckErr H H.metric 1 e 0 p < 1)
     (hf : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f (riemannianBallOf H.metric H.basepoint (4 * ρ)))
     (hfinj : Set.InjOn f (riemannianBallOf H.metric H.basepoint (4 * ρ)))
-    (hf0 : ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ), metricPullbackError H g' c f 0 p < 1)
+    (hf0 : ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ), Geometry.Hyperbolic.ckErr H g' c f 0 p < 1)
     (U : TopologicalSpace.Opens H.Carrier) (hU : (U : Set H.Carrier) ⊆ riemannianBallOf H.metric H.basepoint ρ) :
     ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fun x => f (e x)) U ∧
       IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f (e x)) := by

@@ -157,13 +157,13 @@ def foldDomain : TopologicalSpace.Opens ModelCoordinates :=
 
 theorem norm_tubeOne_fst {p : ModelCoordinates} (hd : zOf p ∈ discOne D hθ₁) :
     ‖(tubeOne D (chartNumbers C m₁ m₂) p).1‖ < 1 := by
-  change ‖coneDisc σ.vertexOne (zOf p) * _‖ < 1
+  change ‖Hyperbolic.coneDisc σ.vertexOne (zOf p) * _‖ < 1
   rw [norm_mul, Circle.norm_coe, mul_one]
   exact lt_of_lt_of_le hd.2 (radiusOne_le D hθ₁)
 
 theorem norm_tubeTwo_fst {p : ModelCoordinates} (hd : zOf p ∈ discTwo D hθ₂) :
     ‖(tubeTwo D (chartNumbers C m₁ m₂) p).1‖ < 1 := by
-  change ‖exp (σ.θ₂ * I) * coneDisc σ.vertexTwo (zOf p) * _‖ < 1
+  change ‖exp (σ.θ₂ * I) * Hyperbolic.coneDisc σ.vertexTwo (zOf p) * _‖ < 1
   rw [norm_mul, norm_mul, Circle.norm_coe, mul_one, norm_exp_ofReal_mul_I, one_mul]
   exact lt_of_lt_of_le hd.2 (radiusTwo_le D hθ₂)
 
@@ -175,12 +175,12 @@ theorem norm_tubeOneS_fst {p : ModelCoordinates} (hd : zOf p ∈ mirrorSet σ (d
   rw [norm_conj]
   exact norm_tubeOne_fst C m₁ m₂ D hθ₁ hd'
 
-theorem tubeOne_fst_ne_zero {p : ModelCoordinates} (h : coneDisc σ.vertexOne (zOf p) ≠ 0) :
+theorem tubeOne_fst_ne_zero {p : ModelCoordinates} (h : Hyperbolic.coneDisc σ.vertexOne (zOf p) ≠ 0) :
     (tubeOne D (chartNumbers C m₁ m₂) p).1 ≠ 0 :=
   mul_ne_zero h (Circle.coe_ne_zero _)
 
 theorem tubeTwo_fst_ne_zero {p : ModelCoordinates}
-    (h : exp (σ.θ₂ * I) * coneDisc σ.vertexTwo (zOf p) ≠ 0) :
+    (h : exp (σ.θ₂ * I) * Hyperbolic.coneDisc σ.vertexTwo (zOf p) ≠ 0) :
     (tubeTwo D (chartNumbers C m₁ m₂) p).1 ≠ 0 :=
   mul_ne_zero h (Circle.coe_ne_zero _)
 
@@ -480,7 +480,7 @@ theorem surjective_foldMap (hall : ∀ m, m = m₁ ∨ m = m₂) (x : W.pieceInt
            (by rw [hz']; exact vertexOne_mem_discOne D hθ₁)]
         congr 1
         unfold tubeOne
-        rw [hz', coneDisc_self, zero_mul, logCoords_two]
+        rw [hz', Hyperbolic.coneDisc_self, zero_mul, logCoords_two]
         congr 1
         rw [← ht]
         congr 1
@@ -503,7 +503,7 @@ theorem surjective_foldMap (hall : ∀ m, m = m₁ ∨ m = m₂) (x : W.pieceInt
            (by rw [hz']; exact vertexTwo_mem_discTwo D hθ₂)]
         congr 1
         unfold tubeTwo
-        rw [hz', coneDisc_self, mul_zero, zero_mul, logCoords_two]
+        rw [hz', Hyperbolic.coneDisc_self, mul_zero, zero_mul, logCoords_two]
         congr 1
         rw [← ht]
         congr 1

@@ -121,7 +121,7 @@ theorem deTurckRemainderOnLowerState_affine_background
           (ccTensorBilinSymm (I := I) g S) δ)
     (hNcont : Continuous
       (deTurckRemainderOnLowerState (I := I) (M := M) g gB hR hδ hreal))
-    (hcore : Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g gB hδ hreal))
+    (hcore : Continuous (Analysis.Spectral.deTurckRemainderOnSmoothCore (I := I) (M := M) g gB hδ hreal))
     (hA2cont : Continuous
       (lowerScaleSecondOrderActionThirdToFirstOrderBackground (I := I) (M := M) g gB hρ.le hδ0 hδ_le hreal'))
     (hA2core : ∀ S : SmoothCcTensor g 0 2,
@@ -170,7 +170,7 @@ theorem deTurckRemainderOnLowerState_affine_background
           (tensorHsCongr (I := I) (M := M) g 0 2
             (show ((1 : ℕ) : ℝ) + 2 = (3 : ℝ) by norm_num) v.1)} :=
     isClosed_eq hΦcont hΨcont
-  have hsub : smoothCore (I := I) (M := M) g R ⊆
+  have hsub : Analysis.Spectral.smoothCore (I := I) (M := M) g R ⊆
       {v : lowerState (I := I) (M := M) g 1 R |
         tensorHsCongr (I := I) (M := M) g 0 2
             (show ((1 : ℕ) : ℝ) = (1 : ℝ) by norm_num)
@@ -305,7 +305,7 @@ theorem deTurckRemainderOnLowerState_affine_background
       rw [← hrem, add_assoc, ← hsplit, hz0, ← hz1]
       abel
     rw [Set.mem_ofPred_eq, hLHS, hu, hRHS]
-  have hclos : closure (smoothCore (I := I) (M := M) g R) ⊆
+  have hclos : closure (Analysis.Spectral.smoothCore (I := I) (M := M) g R) ⊆
       {v : lowerState (I := I) (M := M) g 1 R |
         tensorHsCongr (I := I) (M := M) g 0 2
             (show ((1 : ℕ) : ℝ) = (1 : ℝ) by norm_num)
@@ -314,8 +314,8 @@ theorem deTurckRemainderOnLowerState_affine_background
             (tensorHsCongr (I := I) (M := M) g 0 2
               (show ((1 : ℕ) : ℝ) + 2 = (3 : ℝ) by norm_num) v.1)} :=
     hclosed.closure_subset_iff.mpr hsub
-  have hw : w ∈ closure (smoothCore (I := I) (M := M) g R) := by
-    rw [(smoothCore_dense (I := I) (M := M) g hR).closure_eq]
+  have hw : w ∈ closure (Analysis.Spectral.smoothCore (I := I) (M := M) g R) := by
+    rw [(Analysis.Spectral.smoothCore_dense (I := I) (M := M) g hR).closure_eq]
     trivial
   exact hclos hw
 

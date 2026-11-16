@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Calculus.UniformInversePowerBounds
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Collapse
 universe u
@@ -19,12 +19,12 @@ theorem exists_common_curvature_derivative_bound_for_families (K : ℕ)
     (R : ℕ → ℝ → ℝ) (B : ℕ → ℝ)
     (hR : ∀ j w, 0 < R j w) (hB : ∀ j, 0 ≤ B j)
     (radius_bound : ∀ j (i : ι j) (p : (W j i).Carrier) (w r : ℝ), 0 < w →
-      w < euclideanThreeUnitBallVolume → 0 < r →
+      w < Riemannian.euclideanThreeUnitBallVolume → 0 < r →
       ENNReal.ofReal r < curvatureRadius (g j i) p →
       ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (g j i) p r → r ≤ R j w)
     (derivative_bound : ∀ j (i : ι j) (k : ℕ), k ≤ K → ∀ p : (W j i).Carrier,
       curvatureDerivativeNorm (g j i) k p ≤ B j)
-    (eventual_bound : ∀ w : ℝ, 0 < w → w < euclideanThreeUnitBallVolume →
+    (eventual_bound : ∀ w : ℝ, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume →
       ∃ N : ℕ, ∃ C : ℝ, 0 < C ∧
         ∀ j, N ≤ j → ∀ (i : ι j) (p : (W j i).Carrier) (r : ℝ), 0 < r →
           ENNReal.ofReal r < curvatureRadius (g j i) p →
@@ -33,13 +33,13 @@ theorem exists_common_curvature_derivative_bound_for_families (K : ℕ)
             curvatureDerivativeNorm (g j i) k q ≤ C * (r ^ (k + 2))⁻¹) :
     ∃ A : ℝ → ℝ,
       (∀ w, 0 < w → 0 < A w) ∧
-      ∀ j (i : ι j) (w₀ : ℝ), 0 < w₀ → curvatureDerivativesControlled (g j i) K A w₀ := by
+      ∀ j (i : ι j) (w₀ : ℝ), 0 < w₀ → Riemannian.curvatureDerivativesControlled (g j i) K A w₀ := by
   classical
   let X : ℕ → Type _ := fun j => Σ i : ι j, (W j i).Carrier × (W j i).Carrier
   let f : (j : ℕ) → (k : ℕ) → X j → ℝ := fun j k x =>
     curvatureDerivativeNorm (g j x.1) k x.2.2
   let P : (j : ℕ) → X j → ℝ → ℝ → Prop := fun j x w r =>
-    0 < R j w ∧ w < euclideanThreeUnitBallVolume ∧
+    0 < R j w ∧ w < Riemannian.euclideanThreeUnitBallVolume ∧
       ENNReal.ofReal r < curvatureRadius (g j x.1) x.2.1 ∧
       ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (g j x.1) x.2.1 r ∧
       x.2.2 ∈ riemannianBallOf (g j x.1) x.2.1 r
@@ -50,7 +50,7 @@ theorem exists_common_curvature_derivative_bound_for_families (K : ℕ)
       ∀ j, N ≤ j → ∀ k, k ≤ K → ∀ (x : X j) (r : ℝ), 0 < r → r ≤ R j w →
         P j x w r → f j k x ≤ C * (r ^ (k + 2))⁻¹ := by
     intro w hw
-    by_cases hwc : w < euclideanThreeUnitBallVolume
+    by_cases hwc : w < Riemannian.euclideanThreeUnitBallVolume
     · obtain ⟨N, C, hC, h⟩ := eventual_bound w hw hwc
       refine ⟨N, C, hC, ?_⟩
       intro j hj k hk x r hr _ hP
@@ -73,12 +73,12 @@ theorem exists_common_curvature_derivative_bound_of_volume_tests (K : ℕ)
     (R : ℕ → ℝ → ℝ) (B : ℕ → ℝ)
     (hR : ∀ j w, 0 < R j w) (hB : ∀ j, 0 ≤ B j)
     (radius_bound : ∀ j (p : (W j).Carrier) (w r : ℝ), 0 < w →
-      w < euclideanThreeUnitBallVolume → 0 < r →
+      w < Riemannian.euclideanThreeUnitBallVolume → 0 < r →
       ENNReal.ofReal r < curvatureRadius (g j) p →
       ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (g j) p r → r ≤ R j w)
     (derivative_bound : ∀ j (k : ℕ), k ≤ K → ∀ p : (W j).Carrier,
       curvatureDerivativeNorm (g j) k p ≤ B j)
-    (eventual_bound : ∀ w : ℝ, 0 < w → w < euclideanThreeUnitBallVolume →
+    (eventual_bound : ∀ w : ℝ, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume →
       ∃ N : ℕ, ∃ C : ℝ, 0 < C ∧
         ∀ j, N ≤ j → ∀ (p : (W j).Carrier) (r : ℝ), 0 < r →
           ENNReal.ofReal r < curvatureRadius (g j) p →
@@ -87,7 +87,7 @@ theorem exists_common_curvature_derivative_bound_of_volume_tests (K : ℕ)
             curvatureDerivativeNorm (g j) k q ≤ C * (r ^ (k + 2))⁻¹) :
     ∃ A : ℝ → ℝ,
       (∀ w, 0 < w → 0 < A w) ∧
-      ∀ j (w₀ : ℝ), 0 < w₀ → curvatureDerivativesControlled (g j) K A w₀ := by
+      ∀ j (w₀ : ℝ), 0 < w₀ → Riemannian.curvatureDerivativesControlled (g j) K A w₀ := by
   exact exists_common_curvature_derivative_bound_for_families K (fun _ => Unit)
     (fun j _ => W j) (fun j _ => g j) R B hR hB
     (fun j _ => radius_bound j) (fun j _ => derivative_bound j)
@@ -104,7 +104,7 @@ theorem exists_common_curvature_derivative_bound (K : ℕ)
       ENNReal.ofReal r < curvatureRadius (g j) p → r ≤ R j)
     (derivative_bound : ∀ j (k : ℕ), k ≤ K → ∀ p : (W j).Carrier,
       curvatureDerivativeNorm (g j) k p ≤ B j)
-    (eventual_bound : ∀ w : ℝ, 0 < w → w < euclideanThreeUnitBallVolume →
+    (eventual_bound : ∀ w : ℝ, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume →
       ∃ N : ℕ, ∃ C : ℝ, 0 < C ∧
         ∀ j, N ≤ j → ∀ (p : (W j).Carrier) (r : ℝ), 0 < r →
           ENNReal.ofReal r < curvatureRadius (g j) p →
@@ -113,7 +113,7 @@ theorem exists_common_curvature_derivative_bound (K : ℕ)
             curvatureDerivativeNorm (g j) k q ≤ C * (r ^ (k + 2))⁻¹) :
     ∃ A : ℝ → ℝ,
       (∀ w, 0 < w → 0 < A w) ∧
-      ∀ j (w₀ : ℝ), 0 < w₀ → curvatureDerivativesControlled (g j) K A w₀ := by
+      ∀ j (w₀ : ℝ), 0 < w₀ → Riemannian.curvatureDerivativesControlled (g j) K A w₀ := by
   exact exists_common_curvature_derivative_bound_of_volume_tests K W g (fun j _ => R j) B
     (fun j _ => hR j) hB (fun j p _ r _ _ hr hρ _ => radius_bound j p r hr hρ)
     derivative_bound eventual_bound
@@ -122,7 +122,7 @@ theorem exists_common_curvature_derivative_bound_of_eventual (K : ℕ)
     (ι : ℕ → Type*) [∀ j, Finite (ι j)]
     (W : (j : ℕ) → ι j → CompactCarrier.{u})
     (g : (j : ℕ) → (i : ι j) → SmoothRiemannianMetric (W j i).model (W j i).Carrier)
-    (eventual_bound : ∀ w : ℝ, 0 < w → w < euclideanThreeUnitBallVolume →
+    (eventual_bound : ∀ w : ℝ, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume →
       ∃ N : ℕ, ∃ C : ℝ, 0 < C ∧
         ∀ j, N ≤ j → ∀ (i : ι j) (p : (W j i).Carrier) (r : ℝ), 0 < r →
           ENNReal.ofReal r < curvatureRadius (g j i) p →
@@ -131,7 +131,7 @@ theorem exists_common_curvature_derivative_bound_of_eventual (K : ℕ)
             curvatureDerivativeNorm (g j i) k q ≤ C * (r ^ (k + 2))⁻¹) :
     ∃ A : ℝ → ℝ,
       (∀ w, 0 < w → 0 < A w) ∧
-      ∀ j (i : ι j) (w₀ : ℝ), 0 < w₀ → curvatureDerivativesControlled (g j i) K A w₀ := by
+      ∀ j (i : ι j) (w₀ : ℝ), 0 < w₀ → Riemannian.curvatureDerivativesControlled (g j i) K A w₀ := by
   classical
   let _ (j : ℕ) : Fintype (ι j) := Fintype.ofFinite (ι j)
   choose b hbpos hb using fun j i => exists_bound_curvatureDerivativeNorm_of_compactSpace (g j i) K

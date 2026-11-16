@@ -46,22 +46,22 @@ attribute [local instance] DifferentialGeometry.FlatTorus.torusMetricSpace
 section Lines
 
 variable (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ} (hβ2 : 0 < β 2)
-  (hβ2s : β 2 ≤ 1 / 10 ^ 7) (hLp : 8 * R / β 2 ≤ planePeriod Λ)
+  (hβ2s : β 2 ≤ 1 / 10 ^ 7) (hLp : 8 * R / β 2 ≤ FlatTorus.planePeriod Λ)
 
 include hR hβ2 hβ2s hLp in
 theorem mem_ellDom_of_norm_lt (j : DifferentialGeometry.FlatTorus.Tor Λ) {y : E3}
     (hy : ‖y - torLift Λ j‖ < 4 * 10 ^ 7 * R) :
     y ∈ ellDom Λ (torLift Λ j) := by
   have hLp' := torLp_ge Λ hR hβ2 hβ2s hLp
-  change ‖planeL (y - torLift Λ j)‖ < _
-  have := norm_planeL_le (y - torLift Λ j)
+  change ‖FlatTorus.planeL (y - torLift Λ j)‖ < _
+  have := FlatTorus.norm_planeL_le (y - torLift Λ j)
   linarith
 
 include hR hβ2 hβ2s hLp in
 theorem torEta_line (j : DifferentialGeometry.FlatTorus.Tor Λ) (xt v : E3) {D : ℝ} (hD0 : 0 ≤ D)
     (hx : ‖xt - torLift Λ j‖ < 200 * R) (hv : ‖v‖ = R) (hD : D < 2010200) :
     torEta Λ R j (DifferentialGeometry.FlatTorus.torPi Λ (xt + D • v)) - torEta Λ R j (DifferentialGeometry.FlatTorus.torPi Λ xt) =
-      D • (R⁻¹ • planeL v) := by
+      D • (R⁻¹ • FlatTorus.planeL v) := by
   have hDv : ‖D • v‖ ≤ 2010200 * R := by
     rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hD0, hv]
     exact mul_le_mul_of_nonneg_right hD.le hR.le
@@ -78,7 +78,7 @@ include hR hβ2 hβ2s hLp in
 theorem mfderiv_torEta (j : DifferentialGeometry.FlatTorus.Tor Λ) (xt : E3) (hx : ‖xt - torLift Λ j‖ < 200 * R)
     (u : E3) :
     mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (torEta Λ R j) (DifferentialGeometry.FlatTorus.torPi Λ xt)
-      (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.torPi Λ) xt u) = R⁻¹ • planeL u := by
+      (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.torPi Λ) xt u) = R⁻¹ • FlatTorus.planeL u := by
   have hmem := mem_ellDom_of_norm_lt Λ hR hβ2 hβ2s hLp j (y := xt) (by linarith)
   have hell : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (ell Λ (torLift Λ j))
       (DifferentialGeometry.FlatTorus.torPi Λ xt) :=
@@ -88,14 +88,14 @@ theorem mfderiv_torEta (j : DifferentialGeometry.FlatTorus.Tor Λ) (xt : E3) (hx
   have hpi : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.torPi Λ) xt :=
     ((DifferentialGeometry.FlatTorus.contMDiff_torPi Λ) xt).mdifferentiableAt (by simp)
   have hev : (ell Λ (torLift Λ j) ∘ DifferentialGeometry.FlatTorus.torPi Λ) =ᶠ[nhds xt]
-      fun z : E3 => planeL (z - torLift Λ j) := by
+      fun z : E3 => FlatTorus.planeL (z - torLift Λ j) := by
     filter_upwards [(isOpen_ellDom Λ (torLift Λ j)).mem_nhds hmem] with z hz
     exact ell_torPi Λ hz
   have hcomp := mfderiv_comp xt hell hpi
   have hD : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (ell Λ (torLift Λ j) ∘ DifferentialGeometry.FlatTorus.torPi Λ) xt =
-      (planeL : E3 →L[ℝ] ℝ²) := by
+      (FlatTorus.planeL : E3 →L[ℝ] ℝ²) := by
     rw [hev.mfderiv_eq, mfderiv_eq_fderiv]
-    exact ((planeL.hasFDerivAt.comp xt
+    exact ((FlatTorus.planeL.hasFDerivAt.comp xt
       ((hasFDerivAt_id xt).sub_const (torLift Λ j)))).fderiv
   have h1 := DFunLike.congr_fun hcomp u
   rw [hD] at h1

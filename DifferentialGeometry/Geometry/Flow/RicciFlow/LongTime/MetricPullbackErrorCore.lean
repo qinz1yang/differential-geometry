@@ -67,8 +67,8 @@ theorem wbCore (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u} [TopologicalSp
     (hdef0 : ∀ r ∈ Ioo t (2 * t), ∀ x ∈ K 0,
       Real.sqrt (normSq0S (H.metric.restrictOpen U) x (0 + 2)
         (defectJet S' (H.metric.restrictOpen U) 0 r x)) ≤ wbEta k ℓ B ε * r)
-    (h0 : ∀ j ≤ k, ∀ x ∈ K k, metricPullbackError H (g t) t⁻¹ f j x < ε / 2) :
-    ∀ j ≤ k, ∀ s ∈ Icc t (2 * t), ∀ x ∈ K k, metricPullbackError H (g s) s⁻¹ f j x < ε := by
+    (h0 : ∀ j ≤ k, ∀ x ∈ K k, Geometry.Hyperbolic.ckErr H (g t) t⁻¹ f j x < ε / 2) :
+    ∀ j ≤ k, ∀ s ∈ Icc t (2 * t), ∀ x ∈ K k, Geometry.Hyperbolic.ckErr H (g s) s⁻¹ f j x < ε := by
   have hC := one_le_stepConst (E := EuclideanSpace ℝ (Fin 3)) k hℓ
   have hdefs := landau_small_uniform
     (fun j r x => Real.sqrt (normSq0S (H.metric.restrictOpen U) x (j + 2)

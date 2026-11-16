@@ -30,8 +30,8 @@ theorem LateCutFamily.exists_late_hyperbolicOrGraph_or_closedGeometric_disj
     {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {K : ℕ} {slices : ℕ → RegularSlice F.observation}
     (L : LateCutFamily F K slices) (h : L.hasEventualDerivativeBounds)
-    (static : ∀ A : ℝ → ℝ, (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
-      ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
+    (static : ∀ A : ℝ → ℝ, (∀ w, 0 < w → w < Geometry.Riemannian.euclideanThreeUnitBallVolume → 0 < A w) →
+      ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Geometry.Riemannian.euclideanThreeUnitBallVolume ∧
         ∀ (V : CompactCarrier.{u}) [ConnectedSpace V.Carrier]
           (h : SmoothRiemannianMetric V.model V.Carrier),
           staticCollapseHypotheses V h K A w₀ →
@@ -39,7 +39,7 @@ theorem LateCutFamily.exists_late_hyperbolicOrGraph_or_closedGeometric_disj
               (V.model.boundary V.Carrier = ∅ ∧
                 ∃ G : DifferentialGeometry.Geometry.GeometricStructure V.model V.Carrier,
                   G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean)) :
-    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧ ∃ N : ℕ, ∀ j, N ≤ j →
+    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Geometry.Riemannian.euclideanThreeUnitBallVolume ∧ ∃ N : ℕ, ∀ j, N ≤ j →
       ∀ (C : ConnectedComponents (slices j).stage.Carrier)
         (i : Fin (L.decomposition j C).components.count),
         Nonempty (HyperbolicOrGraph (L.decomposition j C).carrier
@@ -61,8 +61,8 @@ theorem LateCutFamily.exists_late_hyperbolicOrGraph_of_boundary_nonempty_disj
     {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {K : ℕ} {slices : ℕ → RegularSlice F.observation}
     (L : LateCutFamily F K slices) (h : L.hasEventualDerivativeBounds)
-    (static : ∀ A : ℝ → ℝ, (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
-      ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
+    (static : ∀ A : ℝ → ℝ, (∀ w, 0 < w → w < Geometry.Riemannian.euclideanThreeUnitBallVolume → 0 < A w) →
+      ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Geometry.Riemannian.euclideanThreeUnitBallVolume ∧
         ∀ (V : CompactCarrier.{u}) [ConnectedSpace V.Carrier]
           (h : SmoothRiemannianMetric V.model V.Carrier),
           staticCollapseHypotheses V h K A w₀ →
@@ -70,7 +70,7 @@ theorem LateCutFamily.exists_late_hyperbolicOrGraph_of_boundary_nonempty_disj
               (V.model.boundary V.Carrier = ∅ ∧
                 ∃ G : DifferentialGeometry.Geometry.GeometricStructure V.model V.Carrier,
                   G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean)) :
-    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧ ∃ N : ℕ, ∀ j, N ≤ j →
+    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Geometry.Riemannian.euclideanThreeUnitBallVolume ∧ ∃ N : ℕ, ∀ j, N ≤ j →
       ∀ (C : ConnectedComponents (slices j).stage.Carrier)
         (i : Fin (L.decomposition j C).components.count),
         (((L.decomposition j C).component i).model.boundary

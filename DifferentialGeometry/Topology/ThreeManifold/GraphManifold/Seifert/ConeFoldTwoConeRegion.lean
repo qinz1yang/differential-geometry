@@ -134,7 +134,7 @@ theorem coneRegion_eventually_apex {p : ℕ} :
 include h₁ h₂ in
 theorem coneRegion_vertexOne {p : ℕ} (hp : p ≠ 0) : σ.coneRegion p σ.vertexOne = -(3 / 2) := by
   rw [(σ.coneRegion_eventually_apex h₁ h₂ (p := p)).self_of_nhds, apexBefore,
-    show σ.discOne σ.vertexOne = 0 from coneDisc_self _, map_zero, zero_pow hp]
+    show σ.discOne σ.vertexOne = 0 from Geometry.Hyperbolic.coneDisc_self _, map_zero, zero_pow hp]
   norm_num
 
 include hθ h₁ h₂ in
@@ -296,7 +296,7 @@ theorem cornerConeC_injective {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Re
   set φ' := discAngle (σ.discOne z') with hφ'def
   set r := ‖w₁‖ with hr
   have hr0 : 0 < r := norm_pos_iff.2 (σ.discOne_ne_zero hz1)
-  have hr1 : r < 1 := norm_coneDisc_lt_one hv hz.1
+  have hr1 : r < 1 := Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz.1
   have hrt : r < σ.tCone := σ.norm_discOne_lt_tCone hθ h₁ h₂ hz.1 h1.le
   have hnorm : ‖σ.discOne z'‖ = r := by
     rw [hr, σ.norm_discOne_eq hz.1, σ.norm_discOne_eq hz'.1, hη]
@@ -324,7 +324,7 @@ theorem cornerConeC_injective {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Re
     set w := circleCurve σ.vertexOne w₁ s with hwdef
     have hwim : 0 < w.im := circleCurve_im_pos hv hr1 s
     have hwd : σ.discOne w = (r : ℂ) * exp (((φ + s : ℝ) : ℂ) * I) := by
-      change coneDisc σ.vertexOne w = _
+      change Geometry.Hyperbolic.coneDisc σ.vertexOne w = _
       rw [hwdef, coneDisc_circleCurve hv hr1 s]
       conv_lhs => rw [hω, hpol, ← hω, ← hr, ← hφdef]
       rw [mul_assoc, ← Complex.exp_add]
@@ -454,7 +454,7 @@ theorem coneRegion_wall_one {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.tr
 
 theorem bridgeTwoC_im_of_wallTwo {z : ℂ} (hw : σ.wallTwo z = 0) : (σ.bridgeTwoC z).im = 0 := by
   rw [bridgeTwoC, innerBridge, hw]
-  exact twoCircle_im_eq_zero _ _ _ _ _
+  exact Geometry.Euclidean.twoCircle_im_eq_zero _ _ _ _ _
 
 include h₁ h₂ in
 theorem coneRegion_wall_two {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Real.pi) {z : ℂ}
@@ -476,7 +476,7 @@ theorem coneRegion_wall_two {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Real
     rw [hφθ] at hpol
     set r := ‖σ.discOne z‖ with hr
     have hr0 : 0 ≤ r := norm_nonneg _
-    have hr1 : r < 1 := norm_coneDisc_lt_one hv hz.1
+    have hr1 : r < 1 := Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz.1
     have hc : conj (σ.discOne z) ^ p = -((r ^ p : ℝ) : ℂ) := by
       rw [hpol, map_mul, conj_ofReal, ← Complex.exp_conj, mul_pow, ← Complex.exp_nat_mul]
       have e : (p : ℂ) * conj ((σ.θ₁ : ℂ) * I) = -(Real.pi : ℂ) * I := by

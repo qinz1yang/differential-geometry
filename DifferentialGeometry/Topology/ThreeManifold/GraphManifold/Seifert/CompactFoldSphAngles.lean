@@ -619,7 +619,7 @@ theorem exists_hasDerivAt_sphAngleZeroAtTwo {z : ℂ} (hz : z ∈ σ.sphDomZero)
 theorem sphMoeb_vertexOne_eq_rotOne (z : ℂ) :
     sphMoeb σ.vertexOne z = -(exp ((σ.θ₃ : ℂ) * I) * σ.rotOne z) := by
   rw [rotOne_eq_mul_sph hs]
-  have := EuclidShape.exp_mul_I_mul_exp_neg σ.θ₃
+  have := Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg σ.θ₃
   linear_combination (-sphMoeb σ.vertexOne z) * this
 
 theorem eventually_rotOne_sphCirc {z : ℂ} (h : 1 + conj σ.vertexOne * z ≠ 0) :
@@ -632,16 +632,16 @@ theorem conj_sphMoeb_vertexOne_zero_mul (z : ℂ) :
     conj (sphMoeb σ.vertexOne 0) * sphMoeb σ.vertexOne z = σ.sideTanOne * σ.rotOne z := by
   have e : sphMoeb σ.vertexOne 0 = -σ.vertexOne := by simp [sphMoeb]
   rw [e, sphMoeb_vertexOne_eq_rotOne hs, map_neg, conj_vertexOne_sph]
-  have := EuclidShape.exp_mul_I_mul_exp_neg σ.θ₃
+  have := Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg σ.θ₃
   linear_combination (σ.sideTanOne * σ.rotOne z) * this
 
 theorem conj_sphMoeb_vertexOne_vertexTwo_mul (z : ℂ) :
     conj (sphMoeb σ.vertexOne σ.vertexTwo) * sphMoeb σ.vertexOne z =
       σ.sphTOneTwo * (exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z) := by
   rw [sphMoeb_vertexOne_eq_rotOne hs, sphMoeb_vertexOne_eq_rotOne hs, rotOne_vertexTwo_sph hs,
-    map_neg, map_mul, map_mul, EuclidShape.conj_exp_mul_I, EuclidShape.conj_exp_mul_I,
+    map_neg, map_mul, map_mul, Geometry.Euclidean.EuclidShape.conj_exp_mul_I, Geometry.Euclidean.EuclidShape.conj_exp_mul_I,
     Complex.conj_ofReal]
-  have := EuclidShape.exp_mul_I_mul_exp_neg σ.θ₃
+  have := Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg σ.θ₃
   linear_combination (σ.sphTOneTwo * exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z) * this
 
 theorem exists_hasDerivAt_sphAngleOneAtOne {z : ℂ} (hz : z ∈ σ.sphDomOne)
@@ -865,8 +865,8 @@ theorem exists_hasDerivAt_sphAngleTwoAtOne {z : ℂ} (hz : z ∈ σ.sphDomTwo)
       have hXt := re_lt_of_pairDom_im_zero hz.2.2 hY
       have h2' : 0 < 1 + σ.sphTOneTwo * (σ.rotTwo z).re := hz.2.2.2.1
       rw [hcdef, rotOne_eq_rotTwo_sph hs hv1 hv2, eq_ofReal_re_of_im_sph hY, sphMoeb_ofReal,
-        map_neg, map_mul, Complex.conj_ofReal, EuclidShape.conj_exp_mul_I, mul_neg, ← mul_assoc,
-        EuclidShape.exp_mul_I_mul_exp_neg, one_mul, neg_re, ofReal_re, neg_pos]
+        map_neg, map_mul, Complex.conj_ofReal, Geometry.Euclidean.EuclidShape.conj_exp_mul_I, mul_neg, ← mul_assoc,
+        Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg, one_mul, neg_re, ofReal_re, neg_pos]
       exact div_neg_of_neg_of_pos (by linarith) h2'
     have hw' : w' = -c.re * Complex.normSq (1 + σ.sphTOneTwo * σ.rotTwo z) /
         (1 + σ.sphTOneTwo ^ 2) := by

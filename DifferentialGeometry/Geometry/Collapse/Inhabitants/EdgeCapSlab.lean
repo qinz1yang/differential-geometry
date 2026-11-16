@@ -354,28 +354,28 @@ def slabCoordinates :
 
 def nativeSlabCoordinates :
     letI := DifferentialGeometry.Manifold.chartedSpaceTransHomeomorph
-      (M := sourceSlab) euclideanThreeProdHomeomorph
+      (M := sourceSlab) Manifold.euclideanThreeProdHomeomorph
     productSlab ≃ₘ⟮𝓘(ℝ, ℝ).prod (𝓡 2), 𝓘(ℝ, ℝ).prod (𝓡 2)⟯ sourceSlab := by
   letI := DifferentialGeometry.Manifold.chartedSpaceTransHomeomorph
-    (M := sourceSlab) euclideanThreeProdHomeomorph
+    (M := sourceSlab) Manifold.euclideanThreeProdHomeomorph
   exact {
     toEquiv := slabCoordinates.toEquiv
     contMDiff_toFun := (DifferentialGeometry.Manifold.contMDiff_chartedSpaceTransHomeomorph_iff
-      (𝓡 3) (𝓘(ℝ, ℝ).prod (𝓡 2)) euclideanThreeProdHomeomorph
-      euclideanThreeProdEquiv euclideanThreeProd_compat
+      (𝓡 3) (𝓘(ℝ, ℝ).prod (𝓡 2)) Manifold.euclideanThreeProdHomeomorph
+      Manifold.euclideanThreeProdEquiv Manifold.euclideanThreeProd_compat
       (𝓘(ℝ, ℝ).prod (𝓡 2))).mpr slabCoordinates.contMDiff
     contMDiff_invFun :=
       (DifferentialGeometry.Manifold.contMDiff_chartedSpaceTransHomeomorph_source_iff
-        (𝓡 3) (𝓘(ℝ, ℝ).prod (𝓡 2)) euclideanThreeProdHomeomorph
-        euclideanThreeProdEquiv euclideanThreeProd_compat
+        (𝓡 3) (𝓘(ℝ, ℝ).prod (𝓡 2)) Manifold.euclideanThreeProdHomeomorph
+        Manifold.euclideanThreeProdEquiv Manifold.euclideanThreeProd_compat
         (𝓘(ℝ, ℝ).prod (𝓡 2))).mpr slabCoordinates.symm.contMDiff }
 
 section NativeSource
 local instance sourceNativeChart : ChartedSpace (ModelProd ℝ E2) sourceSlab :=
   DifferentialGeometry.Manifold.chartedSpaceTransHomeomorph
-    (M := sourceSlab) euclideanThreeProdHomeomorph
+    (M := sourceSlab) Manifold.euclideanThreeProdHomeomorph
 local instance sourceNativeManifold :
-    IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ sourceSlab := edgeSource_isManifold
+    IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ sourceSlab := Manifold.edgeSource_isManifold
 
 def sourceCoord (x : sourceSlab) : ℝ := capThreeCoord x
 

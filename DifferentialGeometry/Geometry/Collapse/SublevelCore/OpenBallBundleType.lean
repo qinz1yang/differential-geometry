@@ -148,7 +148,7 @@ theorem eventually_open_ball_bundle_type {m : ℕ} (hdim : Module.finrank ℝ E 
       refine ⟨x.1, hx, ?_⟩
       change j i (ι.symm x.1) = j i x
       rw [openSubtypePartialDiffeomorph_symm_apply I U ⟨n⟩ x.2]
-  obtain ⟨Ψa, hΨas, hΨat, -⟩ := exists_partialDiffeomorph_interior_of_core_isotopies Φ hDΦ
+  obtain ⟨Ψa, hΨas, hΨat, -⟩ := Topology.Manifold.exists_partialDiffeomorph_interior_of_core_isotopies Φ hDΦ
     (Hs 1) (by rw [hΦD]; exact hHs) J hJs hJt (Diffeomorph.refl I N ∞)
     (by rw [Diffeomorph.coe_refl, image_id])
   refine ⟨Ψa.symm.trans Ψb, ?_, ?_⟩

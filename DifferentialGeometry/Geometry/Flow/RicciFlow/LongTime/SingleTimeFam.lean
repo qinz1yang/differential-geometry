@@ -34,7 +34,7 @@ theorem hLow1_single (hs : 0 < s) (hsm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U)
       Function.Injective (fun x : U => φ x))
     (hU : riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹) ⊆ U)
     (hck : ∀ k : ℕ, k ≤ 2 → ∀ p ∈ riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹),
-      metricPullbackError Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
+      Geometry.Hyperbolic.ckErr Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
     (hδ : 0 < δ) (hacc1 : δ ≤ 1 / 10000)
     (y : Hm.Carrier) (hy : y ∈ riemannianBallOf Hm.metric Hm.basepoint δ⁻¹) :
     ∀ q ∈ riemannianBallOf (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s)) (φ y) 1,
@@ -106,7 +106,7 @@ theorem ball_subset_image_single (hs : 0 < s) (hsm : ContMDiffOn (𝓡 3) (𝓡 
       Function.Injective (fun x : U => φ x))
     (hU : riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹) ⊆ U)
     (hck : ∀ k : ℕ, k ≤ 2 → ∀ p ∈ riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹),
-      metricPullbackError Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
+      Geometry.Hyperbolic.ckErr Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
     (hδ0 : 0 < δ) (y : Hm.Carrier) (hy : y ∈ riemannianBallOf Hm.metric Hm.basepoint δ⁻¹)
     {R : ℝ} (hR : 0 < R) (hRn : R ≤ δ⁻¹) (hδ : δ < 1) :
     riemannianBallOf (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s))
@@ -137,7 +137,7 @@ theorem image_volume_upper_single (hs : 0 < s) (hsm : ContMDiffOn (𝓡 3) (𝓡
       Function.Injective (fun x : U => φ x))
     (hU : riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹) ⊆ U)
     (hck : ∀ k : ℕ, k ≤ 2 → ∀ p ∈ riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹),
-      metricPullbackError Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
+      Geometry.Hyperbolic.ckErr Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
     (hδ0 : 0 < δ) (y : Hm.Carrier) (hy : y ∈ riemannianBallOf Hm.metric Hm.basepoint δ⁻¹)
     {R : ℝ} (hRn : R ≤ δ⁻¹) (hδ : δ ≤ 1 / 4) :
     DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (𝓡 3)
@@ -217,7 +217,7 @@ theorem ballVolume_upper_single (hs : 0 < s) (hsm : ContMDiffOn (𝓡 3) (𝓡 3
       Function.Injective (fun x : U => φ x))
     (hU : riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹) ⊆ U)
     (hck : ∀ k : ℕ, k ≤ 2 → ∀ p ∈ riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹),
-      metricPullbackError Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
+      Geometry.Hyperbolic.ckErr Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
     (hδ0 : 0 < δ) (y : Hm.Carrier) (hy : y ∈ riemannianBallOf Hm.metric Hm.basepoint δ⁻¹)
     (hδ : δ ≤ 1 / 4) {r : ℝ} (hr : 0 < r) (hr8 : r ^ 2 ≤ 8) :
     ballVolume (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s)) (φ y) r ≤
@@ -254,7 +254,7 @@ theorem thick_core_single (hs : 0 < s) (hsm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ 
       Function.Injective (fun x : U => φ x))
     (hU : riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹) ⊆ U)
     (hck : ∀ k : ℕ, k ≤ 2 → ∀ p ∈ riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹),
-      metricPullbackError Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
+      Geometry.Hyperbolic.ckErr Hm (postMetric F.observation s) s⁻¹ φ k p < δ)
     (hδ : 0 < δ) (hacc1 : δ ≤ 1 / 10000)
     (y : Hm.Carrier) (hy : y ∈ riemannianBallOf Hm.metric Hm.basepoint δ⁻¹) :
     ∃ r : ℝ, 0 < r ∧

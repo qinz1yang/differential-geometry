@@ -78,14 +78,14 @@ theorem efree
     (∀ p, t p ≤ 2 * Δ → H₀ p ≤ 2 * Δ) ∧ (∀ p, 2 * Δ ≤ t p → H₀ p = t p) ∧
     ∀ p ∈ Y, 39 / 10 * Δ < t p → t p < 41 / 10 * Δ →
       (99 / 100 ≤ ρ p / ρ j ∧ ρ p / ρ j ≤ 101 / 100) ∧ H₀ =ᶠ[𝓝 p] t ∧
-      mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![η, H₀]) p =
-        mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![η, t]) p ∧
-      Function.Surjective (mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![η, t]) p) ∧
+      mvfderiv 𝓘(ℝ, E3) (Comparison.Toponogov.edgeReferenceCoordinates ![η, H₀]) p =
+        mvfderiv 𝓘(ℝ, E3) (Comparison.Toponogov.edgeReferenceCoordinates ![η, t]) p ∧
+      Function.Surjective (mvfderiv 𝓘(ℝ, E3) (Comparison.Toponogov.edgeReferenceCoordinates ![η, t]) p) ∧
       ∀ ξ : EuclideanSpace ℝ (Fin 2), ‖ξ‖ = 1 → ∃ W : TangentSpace 𝓘(ℝ, E3) p,
         g.inner p W W = ρ j ^ 2 ∧
         (1 - (γc + βc)) / (ρ p / ρ j) <
-          inner ℝ (mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![η, t]) p W) ξ ∧
-        9 / 10 < inner ℝ (mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![η, t]) p W) ξ := by
+          inner ℝ (mvfderiv 𝓘(ℝ, E3) (Comparison.Toponogov.edgeReferenceCoordinates ![η, t]) p W) ξ ∧
+        9 / 10 < inner ℝ (mvfderiv 𝓘(ℝ, E3) (Comparison.Toponogov.edgeReferenceCoordinates ![η, t]) p W) ξ := by
   intro η t H₀ Y
   have hΔ0 : 0 < Δ := by linarith
   obtain ⟨hY8, hηs, hHs, hder, hQ⟩ := edge_buffer L.toLocalChartFamilyE hΔ hμ hτ hlam hσc hb hj
@@ -98,10 +98,10 @@ theorem efree
       ht2
     refine ⟨hratio, hev, hD, ?_, hco⟩
     refine surjective_of_conorm_pos
-      (mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![η, t]) p).toLinearMap (fun ξ hξ => ?_)
+      (mvfderiv 𝓘(ℝ, E3) (Comparison.Toponogov.edgeReferenceCoordinates ![η, t]) p).toLinearMap (fun ξ hξ => ?_)
     obtain ⟨W, -, -, h9⟩ := hco ξ hξ
     exact ⟨W, by
-      change 0 < inner ℝ (mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![η, t]) p W) ξ
+      change 0 < inner ℝ (mvfderiv 𝓘(ℝ, E3) (Comparison.Toponogov.edgeReferenceCoordinates ![η, t]) p W) ξ
       linarith⟩
 
 theorem efree_staged (P : LocalChartFamilyParameters)
@@ -123,14 +123,14 @@ theorem efree_staged (P : LocalChartFamilyParameters)
     (∀ p, t p ≤ 2 * P.Δ → H₀ p ≤ 2 * P.Δ) ∧ (∀ p, 2 * P.Δ ≤ t p → H₀ p = t p) ∧
     ∀ p ∈ Y, 39 / 10 * P.Δ < t p → t p < 41 / 10 * P.Δ →
       (99 / 100 ≤ ρ p / ρ j ∧ ρ p / ρ j ≤ 101 / 100) ∧ H₀ =ᶠ[𝓝 p] t ∧
-      mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![η, H₀]) p =
-        mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![η, t]) p ∧
-      Function.Surjective (mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![η, t]) p) ∧
+      mvfderiv 𝓘(ℝ, E3) (Comparison.Toponogov.edgeReferenceCoordinates ![η, H₀]) p =
+        mvfderiv 𝓘(ℝ, E3) (Comparison.Toponogov.edgeReferenceCoordinates ![η, t]) p ∧
+      Function.Surjective (mvfderiv 𝓘(ℝ, E3) (Comparison.Toponogov.edgeReferenceCoordinates ![η, t]) p) ∧
       ∀ ξ : EuclideanSpace ℝ (Fin 2), ‖ξ‖ = 1 → ∃ W : TangentSpace 𝓘(ℝ, E3) p,
         g.inner p W W = ρ j ^ 2 ∧
         (1 - (P.γc + P.βc)) / (ρ p / ρ j) <
-          inner ℝ (mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![η, t]) p W) ξ ∧
-        9 / 10 < inner ℝ (mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![η, t]) p W) ξ := by
+          inner ℝ (mvfderiv 𝓘(ℝ, E3) (Comparison.Toponogov.edgeReferenceCoordinates ![η, t]) p W) ξ ∧
+        9 / 10 < inner ℝ (mvfderiv 𝓘(ℝ, E3) (Comparison.Toponogov.edgeReferenceCoordinates ![η, t]) p W) ξ := by
   obtain ⟨hΔ, hμ, hτ, hlam, hσc, hb, hγc, hγc1, hβc1⟩ := preSplit_parameter_bounds P.toLocalChartFamilySplitParameters
   exact efree L hΔ hμ hτ hlam hσc hb hγc hγc1 hβc1 hj
 

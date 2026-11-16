@@ -29,7 +29,7 @@ def endNeighborhood (i : Fin T.count) : Set H.Carrier :=
 theorem endNeighborhood_open (i : Fin T.count) :
     IsOpen (endNeighborhood T i) := by
   apply IsOpen.union _ (isOpen_cuspW T i)
-  have h := isOpen_image_interior (N := H.Carrier) signedCollarModel
+  have h := Topology.isOpen_image_interior_of_finrank_three (N := H.Carrier) signedCollarModel
     (by simp [Module.finrank_prod]) (continuous_theta T i) (injective_theta T i)
   simpa only [ModelWithCorners.interior_eq_univ, image_univ] using h
 

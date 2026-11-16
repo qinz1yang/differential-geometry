@@ -190,7 +190,7 @@ omit [FiniteDimensional ℝ EB] [FiniteDimensional ℝ F] [IB.Boundaryless]
   [IsManifold IB ∞ B] [ContMDiffVectorBundle ∞ F V IB] in
 theorem discCore_strictly_nested {S T : ℝ} (hST : S < T) :
     {x : N | ‖(e.symm x).2‖ ≤ S} ⊆ interior {x : N | ‖(e.symm x).2‖ ≤ T} :=
-  DifferentialGeometry.Geometry.Collapse.sublevel_subset_interior_sublevel
+  Manifold.sublevel_subset_interior_sublevel
     (continuous_discCoreRadius e) hST
 
 omit [FiniteDimensional ℝ EB] [FiniteDimensional ℝ F] [IB.Boundaryless]
@@ -207,7 +207,7 @@ omit [FiniteDimensional ℝ EB] [FiniteDimensional ℝ F] [IB.Boundaryless]
   [IsManifold IB ∞ B] [ContMDiffVectorBundle ∞ F V IB] in
 theorem exists_eventually_compact_subset_discCore_interior {K : Set N} (hK : IsCompact K) :
     ∃ T₀ : ℝ, 0 < T₀ ∧ ∀ T, T₀ ≤ T → K ⊆ interior {x : N | ‖(e.symm x).2‖ ≤ T} := by
-  obtain ⟨R, hR⟩ := DifferentialGeometry.Geometry.Collapse.exists_subset_interior_sublevel
+  obtain ⟨R, hR⟩ := Manifold.exists_subset_interior_sublevel
     (continuous_discCoreRadius e) hK
   refine ⟨max R 1, lt_of_lt_of_le (by norm_num) (le_max_right R 1), ?_⟩
   intro T hT

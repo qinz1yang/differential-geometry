@@ -225,7 +225,7 @@ theorem exists_doubleCuspRealMetric_sectionalBound :
     simpa only [hL1] using hlog r
   have h := sectionalBoundedBelowAt_warpedProduct_of_log_derivative_bounds
     (J := torusModel) (N := Topology.Torus)
-    standardCuspTorusMetric standardCuspTorusMetric_flat
+    Hyperbolic.standardCuspTorusMetric Hyperbolic.standardCuspTorusMetric_flat
     (doubleCuspWarp a) (doubleCuspWarp_smooth a) (doubleCuspWarp_pos ha) hbd p
   simpa [doubleCuspRealMetric] using h
 

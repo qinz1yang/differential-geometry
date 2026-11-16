@@ -113,7 +113,7 @@ theorem mfderiv_ne_zero_of_eq (e : R.edge.EdgeEnd) (Fl : R.slimPieces.ResidualFa
     (R.edge.proj_smooth x).mdifferentiableAt (by simp)
   have hbd : MDifferentiableAt (𝓡 1) 𝓘(ℝ, ℝ) b (R.edge.proj x) :=
     (hb.contMDiffAt (U₀.isOpen.mem_nhds (by rw [hxc]; exact heU₀))).mdifferentiableAt (by simp)
-  have h := DifferentialGeometry.Geometry.Collapse.EdgeDisk.mfderiv_ne_zero_of_descent
+  have h := Ehresmann.mfderiv_ne_zero_of_descent
     R.edge.source x hpd hbd hF hFne hev
   rwa [hxc] at h
 

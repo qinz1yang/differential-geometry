@@ -123,7 +123,7 @@ theorem foldE_eventually_apex {p : ℕ} :
     rw [σ.etaOne_vertexOne]; exact σ.vertexOne_im_lt_foldA₁ h₁ h₂
   have hAB := σ.foldA₁_lt_foldB₁ h₁ h₂
   have hBH := σ.foldB₁_lt_foldH h₁ h₂
-  have h0 : σ.foldH < cuspZeroHeight σ.vertexOne :=
+  have h0 : σ.foldH < Geometry.Hyperbolic.cuspZeroHeight σ.vertexOne :=
     σ.foldH_lt_cuspZeroHeight_of_etaOne_le hθ hv (by linarith)
   filter_upwards [continuousAt_const.eventually_lt (continuousAt_cuspZeroHeight hv) h0,
     (σ.continuousAt_etaOne hv).eventually_lt continuousAt_const h1] with w hw0 hw1
@@ -265,7 +265,7 @@ theorem exists_foldCore {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Real.pi)
     have hH := σ.foldH_pos
     have hHh := σ.foldH_lt_half
     have hzt1 : zt ∈ σ.domOne := σ.mem_domOne_of_re_ne hztT.1 (by simp [hzt]; linarith)
-    have h0 : σ.foldH ≤ cuspZeroHeight zt := by
+    have h0 : σ.foldH ≤ Geometry.Hyperbolic.cuspZeroHeight zt := by
       linarith [im_le_cuspZeroHeight hztT.1, show zt.im = yt by simp [hzt]]
     have h1 : σ.foldH ≤ σ.etaOne zt := by
       linarith [σ.im_le_etaOne hzt1, show zt.im = yt by simp [hzt]]

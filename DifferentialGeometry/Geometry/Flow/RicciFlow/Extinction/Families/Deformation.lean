@@ -191,14 +191,14 @@ theorem rfs_family_deformation_of_prepared_flow
       ∃ prepared : RegularFamily (I := I) (Q := Q) (Sphere 2),
         HasContinuousSmoothLoopJets e prepared ∧
         ContinuousMap.Homotopic prepared Γ ∧
-        (∀ p, |regularLeastArea (B.family.metric a) (prepared p) -
-          regularLeastArea (B.family.metric a) (Γ p)| < eta) ∧
+        (∀ p, |Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (prepared p) -
+          Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p)| < eta) ∧
         ∀ p (lambda : ℝ), 0 < lambda → lambda ≤ 1 →
           (initialRamp (prepared p).1).SmoothOn (I := I) univ ∧
           (initialRamp (prepared p).1).IsRampOn (fun _ => B.family.metric a) lambda univ ∧
           (initialRamp (prepared p).1).length (fun _ => B.family.metric a) lambda 0 ≤ L₀ ∧
           (initialRamp (prepared p).1).totalCurvature (fun _ => B.family.metric a) lambda 0 ≤ Theta₀ ∧
-          regularLeastArea (B.family.metric a) (prepared p) ≤ Ainit)
+          Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (prepared p) ≤ Ainit)
     (hflow : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 →
       ∀ (prepared : RegularFamily (I := I) (Q := Q) (Sphere 2)),
         HasContinuousSmoothLoopJets e prepared →
@@ -244,13 +244,13 @@ theorem rfs_family_deformation_of_prepared_flow
           (∀ t : Icc a b, HasContinuousSmoothLoopJets e (deformed t) ∧
             FreeHomotopyClass.mk (contractibleRegularLoopInclusion.comp (deformed t)) =
               FreeHomotopyClass.mk (contractibleRegularLoopInclusion.comp Γ)) ∧
-          (∀ p, |regularLeastArea (B.family.metric a) ((deformed ⟨a, le_rfl, B.lt.le⟩) p) -
-            regularLeastArea (B.family.metric a) (Γ p)| < epsilon) ∧
+          (∀ p, |Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) ((deformed ⟨a, le_rfl, B.lt.le⟩) p) -
+            Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p)| < epsilon) ∧
           ∀ p,
             loopLength (B.family.metric b)
               (((deformed ⟨b, B.lt.le, le_rfl⟩) p).1.toContinuousLoop) < ell ∨
-            regularLeastArea (B.family.metric b) ((deformed ⟨b, B.lt.le, le_rfl⟩) p) ≤
-              affineComparison B.family a b (regularLeastArea (B.family.metric a) (Γ p)) + epsilon := by
+            Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric b) ((deformed ⟨b, B.lt.le, le_rfl⟩) p) ≤
+              affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p)) + epsilon := by
   have hMnn : 0 ≤ scalarComparisonBound B.family a b := (rfs_width_flow_background B).2.2.1
   set eta := epsilon / 2 * Real.exp (-(scalarComparisonBound B.family a b * (b - a))) with heta
   have heta_pos : 0 < eta := by rw [heta]; positivity
@@ -308,38 +308,38 @@ theorem rfs_family_deformation_of_prepared_flow
       rw [hγ]
       simp only [dite_eq_left hb_mem]
     have hinit : loopFamilyLeastArea B.family.metric γ a ≤ Ainit := by
-      have h1 : regularLeastArea (B.family.metric a) (prepared p) ≤ Ainit :=
+      have h1 : Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (prepared p) ≤ Ainit :=
         (hrampdata p lambda₀ hl₀pos hl₀one).2.2.2.2
-      simp only [loopFamilyLeastArea, hγa0, regularLeastArea, leastArea] at h1 ⊢
+      simp only [loopFamilyLeastArea, hγa0, Geometry.Measure.Area.FreeLoop.regularLeastArea, Geometry.Measure.Area.FreeLoop.leastArea] at h1 ⊢
       exact h1
     have hγa : loopFamilyLeastArea B.family.metric γ a =
-        regularLeastArea (B.family.metric a) (prepared p) := by
-      simp only [loopFamilyLeastArea, hγa0, regularLeastArea, leastArea]
+        Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (prepared p) := by
+      simp only [loopFamilyLeastArea, hγa0, Geometry.Measure.Area.FreeLoop.regularLeastArea, Geometry.Measure.Area.FreeLoop.leastArea]
     have hγb : loopFamilyLeastArea B.family.metric γ b =
-        regularLeastArea (B.family.metric b) ((projected ⟨b, B.lt.le, le_rfl⟩) p) := by
-      simp only [loopFamilyLeastArea, hγb0, regularLeastArea, leastArea]
-    have haff : affineComparison B.family a b (regularLeastArea (B.family.metric a) (prepared p)) ≤
-        affineComparison B.family a b (regularLeastArea (B.family.metric a) (Γ p)) + epsilon / 2 := by
+        Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric b) ((projected ⟨b, B.lt.le, le_rfl⟩) p) := by
+      simp only [loopFamilyLeastArea, hγb0, Geometry.Measure.Area.FreeLoop.regularLeastArea, Geometry.Measure.Area.FreeLoop.leastArea]
+    have haff : affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (prepared p)) ≤
+        affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p)) + epsilon / 2 := by
       have h := (rfs_width_affine_comparison B).2.2.2 a ha_mem b hb_mem
-        (regularLeastArea (B.family.metric a) (Γ p))
-        (regularLeastArea (B.family.metric a) (prepared p))
-      have h2 : affineComparison B.family a b (regularLeastArea (B.family.metric a) (prepared p)) -
-          affineComparison B.family a b (regularLeastArea (B.family.metric a) (Γ p)) ≤
+        (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p))
+        (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (prepared p))
+      have h2 : affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (prepared p)) -
+          affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p)) ≤
           Real.exp (scalarComparisonBound B.family a b * (b - a)) * eta :=
-        (le_abs_self (affineComparison B.family a b (regularLeastArea (B.family.metric a) (prepared p)) -
-          affineComparison B.family a b (regularLeastArea (B.family.metric a) (Γ p)))).trans
+        (le_abs_self (affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (prepared p)) -
+          affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p)))).trans
           (h.trans (mul_le_mul_of_nonneg_left (harea p).le (Real.exp_nonneg _)))
       linarith [h2, hexp]
     rcases halt' lambda₀ hl₀pos le_rfl (solutions p) (hsol p).1 (hsol p).2.1 (hsol p).2.2
       γ hγproj hγctr (hbounds p).1 (hbounds p).2 hinit with hshort | hlong
     · exact Or.inl (by rw [← hγb0]; exact hshort)
     · right
-      calc regularLeastArea (B.family.metric b) ((projected ⟨b, B.lt.le, le_rfl⟩) p)
+      calc Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric b) ((projected ⟨b, B.lt.le, le_rfl⟩) p)
           = loopFamilyLeastArea B.family.metric γ b := hγb.symm
         _ ≤ affineComparison B.family a b (loopFamilyLeastArea B.family.metric γ a) + epsilon / 2 := hlong
-        _ = affineComparison B.family a b (regularLeastArea (B.family.metric a) (prepared p)) +
+        _ = affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (prepared p)) +
               epsilon / 2 := by rw [hγa]
-        _ ≤ affineComparison B.family a b (regularLeastArea (B.family.metric a) (Γ p)) + epsilon := by
+        _ ≤ affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p)) + epsilon := by
             linarith [haff]
 
 omit [SigmaCompactSpace Q] hBoundary in
@@ -354,14 +354,14 @@ theorem rfs_family_deformation_of_prepared_family
     (L₀ Theta₀ Ainit : ℝ) (hL₀ : 0 ≤ L₀) (hTheta₀ : 0 ≤ Theta₀) (hAinit : 0 ≤ Ainit)
     (hjets : HasContinuousSmoothLoopJets e prepared)
     (hhom : ContinuousMap.Homotopic prepared Γ)
-    (harea : ∀ p, |regularLeastArea (B.family.metric a) (prepared p) -
-      regularLeastArea (B.family.metric a) (Γ p)| < eta)
+    (harea : ∀ p, |Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (prepared p) -
+      Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p)| < eta)
     (hrampdata : ∀ p (lambda : ℝ), 0 < lambda → lambda ≤ 1 →
       (initialRamp (prepared p).1).SmoothOn (I := I) univ ∧
       (initialRamp (prepared p).1).IsRampOn (fun _ => B.family.metric a) lambda univ ∧
       (initialRamp (prepared p).1).length (fun _ => B.family.metric a) lambda 0 ≤ L₀ ∧
       (initialRamp (prepared p).1).totalCurvature (fun _ => B.family.metric a) lambda 0 ≤ Theta₀ ∧
-      regularLeastArea (B.family.metric a) (prepared p) ≤ Ainit)
+      Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (prepared p) ≤ Ainit)
     (hflow : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 →
       ∀ (prepared : RegularFamily (I := I) (Q := Q) (Sphere 2)),
         HasContinuousSmoothLoopJets e prepared →
@@ -407,13 +407,13 @@ theorem rfs_family_deformation_of_prepared_family
           (∀ t : Icc a b, HasContinuousSmoothLoopJets e (deformed t) ∧
             FreeHomotopyClass.mk (contractibleRegularLoopInclusion.comp (deformed t)) =
               FreeHomotopyClass.mk (contractibleRegularLoopInclusion.comp Γ)) ∧
-          (∀ p, |regularLeastArea (B.family.metric a) ((deformed ⟨a, le_rfl, B.lt.le⟩) p) -
-            regularLeastArea (B.family.metric a) (Γ p)| < epsilon) ∧
+          (∀ p, |Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) ((deformed ⟨a, le_rfl, B.lt.le⟩) p) -
+            Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p)| < epsilon) ∧
           ∀ p,
             loopLength (B.family.metric b)
               (((deformed ⟨b, B.lt.le, le_rfl⟩) p).1.toContinuousLoop) < ell ∨
-            regularLeastArea (B.family.metric b) ((deformed ⟨b, B.lt.le, le_rfl⟩) p) ≤
-              affineComparison B.family a b (regularLeastArea (B.family.metric a) (Γ p)) + epsilon := by
+            Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric b) ((deformed ⟨b, B.lt.le, le_rfl⟩) p) ≤
+              affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p)) + epsilon := by
   have heta_lt : eta < epsilon := by
     have hMnn : 0 ≤ scalarComparisonBound B.family a b := (rfs_width_flow_background B).2.2.1
     have h1 : 1 ≤ Real.exp (scalarComparisonBound B.family a b * (b - a)) :=
@@ -458,38 +458,38 @@ theorem rfs_family_deformation_of_prepared_family
       rw [hγ]
       simp only [dite_eq_left hb_mem]
     have hinit : loopFamilyLeastArea B.family.metric γ a ≤ Ainit := by
-      have h1 : regularLeastArea (B.family.metric a) (prepared p) ≤ Ainit :=
+      have h1 : Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (prepared p) ≤ Ainit :=
         (hrampdata p lambda₀ hl₀pos hl₀one).2.2.2.2
-      simp only [loopFamilyLeastArea, hγa0, regularLeastArea, leastArea] at h1 ⊢
+      simp only [loopFamilyLeastArea, hγa0, Geometry.Measure.Area.FreeLoop.regularLeastArea, Geometry.Measure.Area.FreeLoop.leastArea] at h1 ⊢
       exact h1
     have hγa : loopFamilyLeastArea B.family.metric γ a =
-        regularLeastArea (B.family.metric a) (prepared p) := by
-      simp only [loopFamilyLeastArea, hγa0, regularLeastArea, leastArea]
+        Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (prepared p) := by
+      simp only [loopFamilyLeastArea, hγa0, Geometry.Measure.Area.FreeLoop.regularLeastArea, Geometry.Measure.Area.FreeLoop.leastArea]
     have hγb : loopFamilyLeastArea B.family.metric γ b =
-        regularLeastArea (B.family.metric b) ((projected ⟨b, B.lt.le, le_rfl⟩) p) := by
-      simp only [loopFamilyLeastArea, hγb0, regularLeastArea, leastArea]
-    have haff : affineComparison B.family a b (regularLeastArea (B.family.metric a) (prepared p)) ≤
-        affineComparison B.family a b (regularLeastArea (B.family.metric a) (Γ p)) + epsilon / 2 := by
+        Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric b) ((projected ⟨b, B.lt.le, le_rfl⟩) p) := by
+      simp only [loopFamilyLeastArea, hγb0, Geometry.Measure.Area.FreeLoop.regularLeastArea, Geometry.Measure.Area.FreeLoop.leastArea]
+    have haff : affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (prepared p)) ≤
+        affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p)) + epsilon / 2 := by
       have h := (rfs_width_affine_comparison B).2.2.2 a ha_mem b hb_mem
-        (regularLeastArea (B.family.metric a) (Γ p))
-        (regularLeastArea (B.family.metric a) (prepared p))
-      have h2 : affineComparison B.family a b (regularLeastArea (B.family.metric a) (prepared p)) -
-          affineComparison B.family a b (regularLeastArea (B.family.metric a) (Γ p)) ≤
+        (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p))
+        (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (prepared p))
+      have h2 : affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (prepared p)) -
+          affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p)) ≤
           Real.exp (scalarComparisonBound B.family a b * (b - a)) * eta :=
-        (le_abs_self (affineComparison B.family a b (regularLeastArea (B.family.metric a) (prepared p)) -
-          affineComparison B.family a b (regularLeastArea (B.family.metric a) (Γ p)))).trans
+        (le_abs_self (affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (prepared p)) -
+          affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p)))).trans
           (h.trans (mul_le_mul_of_nonneg_left (harea p).le (Real.exp_nonneg _)))
       linarith [h2, heta_exp]
     rcases halt' lambda₀ hl₀pos le_rfl (solutions p) (hsol p).1 (hsol p).2.1 (hsol p).2.2
       γ hγproj hγctr (hbounds p).1 (hbounds p).2 hinit with hshort | hlong
     · exact Or.inl (by rw [← hγb0]; exact hshort)
     · right
-      calc regularLeastArea (B.family.metric b) ((projected ⟨b, B.lt.le, le_rfl⟩) p)
+      calc Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric b) ((projected ⟨b, B.lt.le, le_rfl⟩) p)
           = loopFamilyLeastArea B.family.metric γ b := hγb.symm
         _ ≤ affineComparison B.family a b (loopFamilyLeastArea B.family.metric γ a) + epsilon / 2 := hlong
-        _ = affineComparison B.family a b (regularLeastArea (B.family.metric a) (prepared p)) +
+        _ = affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (prepared p)) +
               epsilon / 2 := by rw [hγa]
-        _ ≤ affineComparison B.family a b (regularLeastArea (B.family.metric a) (Γ p)) + epsilon := by
+        _ ≤ affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p)) + epsilon := by
             linarith [haff]
 
 def rampLen (B₀ L a b : ℝ) : ℝ := Real.exp (B₀ * (b - a)) * L
@@ -849,14 +849,14 @@ def PreparedFamilyApproximation (B : RicciBackground (I := I) (M := Q) D a b) {d
     ∃ prepared : RegularFamily (I := I) (Q := Q) (Sphere 2),
       HasContinuousSmoothLoopJets e prepared ∧
       ContinuousMap.Homotopic prepared Γ ∧
-      (∀ p, |regularLeastArea (B.family.metric a) (prepared p) -
-        regularLeastArea (B.family.metric a) (Γ p)| < eta) ∧
+      (∀ p, |Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (prepared p) -
+        Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p)| < eta) ∧
       ∀ p (lambda : ℝ), 0 < lambda → lambda ≤ 1 →
         (initialRamp (prepared p).1).SmoothOn (I := I) univ ∧
         (initialRamp (prepared p).1).IsRampOn (fun _ => B.family.metric a) lambda univ ∧
         (initialRamp (prepared p).1).length (fun _ => B.family.metric a) lambda 0 ≤ L₀ ∧
         (initialRamp (prepared p).1).totalCurvature (fun _ => B.family.metric a) lambda 0 ≤ Theta₀ ∧
-        regularLeastArea (B.family.metric a) (prepared p) ≤ Ainit
+        Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (prepared p) ≤ Ainit
 
 omit [SigmaCompactSpace Q] hBoundary in
 def PreparedFamilyFlowData (B : RicciBackground (I := I) (M := Q) D a b) {d : ℕ}
@@ -921,13 +921,13 @@ theorem rfs_family_deformation_of_frontier
           (∀ t : Icc a b, HasContinuousSmoothLoopJets e (deformed t) ∧
             FreeHomotopyClass.mk (contractibleRegularLoopInclusion.comp (deformed t)) =
               FreeHomotopyClass.mk (contractibleRegularLoopInclusion.comp Γ)) ∧
-          (∀ p, |regularLeastArea (B.family.metric a) ((deformed ⟨a, le_rfl, B.lt.le⟩) p) -
-            regularLeastArea (B.family.metric a) (Γ p)| < epsilon) ∧
+          (∀ p, |Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) ((deformed ⟨a, le_rfl, B.lt.le⟩) p) -
+            Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p)| < epsilon) ∧
           ∀ p,
             loopLength (B.family.metric b)
               (((deformed ⟨b, B.lt.le, le_rfl⟩) p).1.toContinuousLoop) < ell ∨
-            regularLeastArea (B.family.metric b) ((deformed ⟨b, B.lt.le, le_rfl⟩) p) ≤
-              affineComparison B.family a b (regularLeastArea (B.family.metric a) (Γ p)) + epsilon :=
+            Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric b) ((deformed ⟨b, B.lt.le, le_rfl⟩) p) ≤
+              affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p)) + epsilon :=
   rfs_family_deformation_of_prepared_flow B e Γ epsilon ell hepsilon L₀ Theta₀ Ainit hL₀ hTheta₀
     hAinit hprepared hflow halt
 
@@ -992,13 +992,13 @@ theorem rfs_family_deformation (B : RicciBackground (I := I) (M := Q) D a b)
           (∀ t : Icc a b, HasContinuousSmoothLoopJets e (deformed t) ∧
             FreeHomotopyClass.mk (contractibleRegularLoopInclusion.comp (deformed t)) =
               FreeHomotopyClass.mk (contractibleRegularLoopInclusion.comp Γ)) ∧
-          (∀ p, |regularLeastArea (B.family.metric a) ((deformed ⟨a, le_rfl, B.lt.le⟩) p) -
-            regularLeastArea (B.family.metric a) (Γ p)| < epsilon) ∧
+          (∀ p, |Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) ((deformed ⟨a, le_rfl, B.lt.le⟩) p) -
+            Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p)| < epsilon) ∧
           ∀ p,
             loopLength (B.family.metric b)
               (((deformed ⟨b, B.lt.le, le_rfl⟩) p).1.toContinuousLoop) < ell ∨
-            regularLeastArea (B.family.metric b) ((deformed ⟨b, B.lt.le, le_rfl⟩) p) ≤
-              affineComparison B.family a b (regularLeastArea (B.family.metric a) (Γ p)) + epsilon := by
+            Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric b) ((deformed ⟨b, B.lt.le, le_rfl⟩) p) ≤
+              affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p)) + epsilon := by
   let factor := Real.exp (scalarComparisonBound B.family a b * (b - a))
   have hfactor : 0 < factor := Real.exp_pos _
   let eta := min (epsilon / 2) (epsilon / (4 * factor))
@@ -1066,38 +1066,38 @@ theorem rfs_family_deformation (B : RicciBackground (I := I) (M := Q) D a b)
       rw [hγ]
       simp only [dite_eq_left hb_mem]
     have hinit : loopFamilyLeastArea B.family.metric γ a ≤ Ainit := by
-      have h1 : regularLeastArea (B.family.metric a) (prepared p) ≤ Ainit :=
+      have h1 : Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (prepared p) ≤ Ainit :=
         (hrampdata p lambda₀ hl₀pos hl₀one).2.2.2.2
-      simp only [loopFamilyLeastArea, hγa0, regularLeastArea, leastArea] at h1 ⊢
+      simp only [loopFamilyLeastArea, hγa0, Geometry.Measure.Area.FreeLoop.regularLeastArea, Geometry.Measure.Area.FreeLoop.leastArea] at h1 ⊢
       exact h1
     have hγa : loopFamilyLeastArea B.family.metric γ a =
-        regularLeastArea (B.family.metric a) (prepared p) := by
-      simp only [loopFamilyLeastArea, hγa0, regularLeastArea, leastArea]
+        Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (prepared p) := by
+      simp only [loopFamilyLeastArea, hγa0, Geometry.Measure.Area.FreeLoop.regularLeastArea, Geometry.Measure.Area.FreeLoop.leastArea]
     have hγb : loopFamilyLeastArea B.family.metric γ b =
-        regularLeastArea (B.family.metric b) ((projected ⟨b, B.lt.le, le_rfl⟩) p) := by
-      simp only [loopFamilyLeastArea, hγb0, regularLeastArea, leastArea]
-    have haff : affineComparison B.family a b (regularLeastArea (B.family.metric a) (prepared p)) ≤
-        affineComparison B.family a b (regularLeastArea (B.family.metric a) (Γ p)) + epsilon / 2 := by
+        Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric b) ((projected ⟨b, B.lt.le, le_rfl⟩) p) := by
+      simp only [loopFamilyLeastArea, hγb0, Geometry.Measure.Area.FreeLoop.regularLeastArea, Geometry.Measure.Area.FreeLoop.leastArea]
+    have haff : affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (prepared p)) ≤
+        affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p)) + epsilon / 2 := by
       have h := (rfs_width_affine_comparison B).2.2.2 a ha_mem b hb_mem
-        (regularLeastArea (B.family.metric a) (Γ p))
-        (regularLeastArea (B.family.metric a) (prepared p))
-      have h2 : affineComparison B.family a b (regularLeastArea (B.family.metric a) (prepared p)) -
-          affineComparison B.family a b (regularLeastArea (B.family.metric a) (Γ p)) ≤
+        (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p))
+        (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (prepared p))
+      have h2 : affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (prepared p)) -
+          affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p)) ≤
           Real.exp (scalarComparisonBound B.family a b * (b - a)) * eta :=
-        (le_abs_self (affineComparison B.family a b (regularLeastArea (B.family.metric a) (prepared p)) -
-          affineComparison B.family a b (regularLeastArea (B.family.metric a) (Γ p)))).trans
+        (le_abs_self (affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (prepared p)) -
+          affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p)))).trans
           (h.trans (mul_le_mul_of_nonneg_left (harea p).le (Real.exp_nonneg _)))
       linarith [h2, heta_exp]
     rcases halt' lambda₀ hl₀pos le_rfl (solutions p) (hsol p).1 (hsol p).2.1 (hsol p).2.2
       γ hγproj hγctr (hbounds p).1 (hbounds p).2 hinit with hshort | hlong
     · exact Or.inl (by rw [← hγb0]; exact hshort)
     · right
-      calc regularLeastArea (B.family.metric b) ((projected ⟨b, B.lt.le, le_rfl⟩) p)
+      calc Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric b) ((projected ⟨b, B.lt.le, le_rfl⟩) p)
           = loopFamilyLeastArea B.family.metric γ b := hγb.symm
         _ ≤ affineComparison B.family a b (loopFamilyLeastArea B.family.metric γ a) + epsilon / 2 := hlong
-        _ = affineComparison B.family a b (regularLeastArea (B.family.metric a) (prepared p)) +
+        _ = affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (prepared p)) +
               epsilon / 2 := by rw [hγa]
-        _ ≤ affineComparison B.family a b (regularLeastArea (B.family.metric a) (Γ p)) + epsilon := by
+        _ ≤ affineComparison B.family a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (B.family.metric a) (Γ p)) + epsilon := by
             linarith [haff]
 
 end DifferentialGeometry.RicciFlow.Extinction.Families

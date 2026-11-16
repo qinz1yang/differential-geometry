@@ -137,7 +137,7 @@ theorem exists_mergeDiffeomorph_core {M : ConnectedClosedOrientedManifold.{u} 3}
     PairedBallGluing.exists_smooth_quotient_step_atlas N ep ch hd (fun e => boundaryAttachment) a
       N' ep' ch' hd' H J hJ (𝓡 3) hcoreH hseamH hrad hc' hs'
   let _ := Qcharts
-  obtain ⟨U, hU⟩ := exists_pairedBallQuotient_diffeomorph_core E C Qcharts hc
+  obtain ⟨U, hU⟩ := SphericalCutCapTransition.exists_pairedBallQuotient_diffeomorph_core E C Qcharts hc
     (fun e z => hs e ⟨(z, 0), Set.mem_univ _, by
       norm_num [SelfAttachment.directSeamDomain]⟩)
   obtain ⟨w₀, hall, K, hK⟩ := sigma_fiber_formula N' ((U.symm.trans D).trans D')

@@ -37,11 +37,11 @@ theorem ckErr_localPull (H : FiniteVolumeHyperbolicModel.{u}) {N M' : Type u}
     (m : SmoothRiemannianMetric (𝓡 3) M') (ψ : N → M') (hψ : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ ψ)
     (hψs : ContMDiff (𝓡 3) (𝓡 3) ∞ ψ) (φ : H.Carrier → N) (W : Opens H.Carrier)
     (hφ : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ W) (c : ℝ) (j : ℕ) (p : H.Carrier) (hp : p ∈ W) :
-    metricPullbackError H (localPullMetric (I := 𝓡 3) (J := 𝓡 3) m ψ hψ) c φ j p =
-      metricPullbackError H m c (fun z => ψ (φ z)) j p := by
+    Geometry.Hyperbolic.ckErr H (localPullMetric (I := 𝓡 3) (J := 𝓡 3) m ψ hψ) c φ j p =
+      Geometry.Hyperbolic.ckErr H m c (fun z => ψ (φ z)) j p := by
   have hinf : (∞ : WithTop ℕ∞) ≠ 0 := by decide
-  change LongTime.metricPullbackError H _ c φ j p = LongTime.metricPullbackError H m c _ j p
-  unfold LongTime.metricPullbackError
+  change Geometry.Hyperbolic.ckErr H _ c φ j p = Geometry.Hyperbolic.ckErr H m c _ j p
+  unfold Geometry.Hyperbolic.ckErr
   congr 1
   refine iteratedMetricCovariantDerivative_congr_open H.metric _ _ W.isOpen ?_ j p hp
   intro q hq

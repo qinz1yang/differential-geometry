@@ -36,7 +36,7 @@ def sphCornerThree (σ : CompactShape) (a b w δ : ℝ) (z : ℂ) : ℂ :=
 theorem sphCornerThree_eq_outerGerm {a b w δ : ℝ} (hab : a < b) {z : ℂ} (hd : ‖z‖ ≤ a)
     (hψ : 0 < ‖z‖ + z.re) : σ.sphCornerThree a b w δ z = compactOuterGerm σ.p₃ z := by
   rw [sphCornerThree, sphAngleCornerThree, sphOuterRadial, coneStep_eq_zero hab hd,
-    compactOuterGerm, EuclidShape.conj_div_norm_eq_exp hψ, ← Complex.exp_nat_mul]
+    compactOuterGerm, Geometry.Euclidean.EuclidShape.conj_div_norm_eq_exp hψ, ← Complex.exp_nat_mul]
   simp only [sub_zero, one_mul, zero_mul, add_zero]
   rw [show ((Real.pi - σ.p₃ * discAngle z : ℝ) : ℂ) * I =
       Real.pi * I + (σ.p₃ : ℂ) * (((-discAngle z : ℝ) : ℂ) * I) by push_cast; ring,
@@ -60,7 +60,7 @@ theorem contDiffAt_sphBlendThree (w δ : ℝ) {z : ℂ} (hψ : 0 < ‖z‖ + z.r
     (hv1 : 1 + conj σ.vertexOne * z ≠ 0) (hne1 : sphMoeb σ.vertexOne z ≠ 0)
     (hv2 : 1 + conj σ.vertexTwo * z ≠ 0) (hne2 : sphMoeb σ.vertexTwo z ≠ 0) :
     ContDiffAt ℝ ∞ (σ.sphBlendThree w δ) z :=
-  (contDiffAt_const.mul (((contDiffAt_const.mul (EuclidShape.contDiffAt_psiThree hψ)).div_const
+  (contDiffAt_const.mul (((contDiffAt_const.mul (Geometry.Euclidean.EuclidShape.contDiffAt_psiThree hψ)).div_const
     _).sub contDiffAt_const)).add (contDiffAt_const.mul ((contDiffAt_sphCanon_one hs hv2 hne2).sub
       (contDiffAt_sphCanon_zero hs hv1 hne1)))
 
@@ -116,7 +116,7 @@ theorem contDiffAt_sphAngleCornerThree (a b w δ : ℝ) {z : ℂ} (hz1 : z ∈ �
       (one_add_conj_vertexOne_ne_of_domOne hz1) (sphMoeb_vertexOne_ne_of_domOne hs hz1)
       (one_add_vertexTwo_ne_of_domZero hz0) (sphMoeb_vertexTwo_ne_of_domZero hz0))
   exact ((contDiffAt_const.sub hτ).mul (contDiffAt_const.sub (contDiffAt_const.mul
-    (EuclidShape.contDiffAt_psiThree hψ)))).add (hτ.mul (((contDiffAt_const.sub hν).mul
+    (Geometry.Euclidean.EuclidShape.contDiffAt_psiThree hψ)))).add (hτ.mul (((contDiffAt_const.sub hν).mul
       (contDiffAt_sphAngleZeroAtThree hs hz0 hpos0)).add (hν.mul
         (contDiffAt_sphAngleOneAtThree hs hz1 hpos1))))
 
@@ -200,13 +200,13 @@ theorem det_fderiv_sphCornerThree_pos {a b w δ : ℝ} (hab : a < b) (hb : b ≤
   have hργ : ∀ᶠ t in 𝓝 (0 : ℝ), ‖sphCirc 0 z t‖ = ‖z‖ := Eventually.of_forall fun t => by
     rw [sphCirc_center_zero, norm_mul_exp_I_sph]
   have hρN : HasDerivAt (fun t : ℝ => ‖z + t * z‖) ‖z‖ 0 := by
-    have h := EuclidShape.hasDerivAt_norm_ray z 0
+    have h := Geometry.Euclidean.EuclidShape.hasDerivAt_norm_ray z 0
     simp only [sub_zero] at h
     exact h
   have hS0 := sphOuterRadial_pos (p := σ.p₃) hab hb (sphTau_pos hs 2).le hd.le
     (by linarith [hz1.2.2.2.2.1, norm_exp_neg_mul_sph (σ := σ) z])
   have hcross : 0 < z.re * (z * I).im - (z * I).re * z.im := by
-    rw [EuclidShape.cross_mul_I]
+    rw [Geometry.Euclidean.EuclidShape.cross_mul_I]
     exact pow_pos hd 2
   have hsign : 0 < sphOuterRadial σ.p₃ a b (σ.sphTau 2) ‖z‖ * S' * D * ‖z‖ := by
     have := mul_pos_of_neg_of_neg hS' hD
@@ -217,7 +217,7 @@ theorem det_fderiv_sphCornerThree_pos {a b w δ : ℝ} (hab : a < b) (hb : b ≤
     (S := sphOuterRadial σ.p₃ a b (σ.sphTau 2)) (ρ := fun u : ℂ => ‖u‖)
     (Θ := σ.sphAngleCornerThree a b w δ) (N := z) hSd hρ hΘd
     (hasDerivAt_sphCirc_center_zero z) (sphCirc_zero (by simp)) hργ hΘγ hρN
-    (EuclidShape.hasDerivAt_comp_ray hΘd) hcross hsign
+    (Geometry.Euclidean.EuclidShape.hasDerivAt_comp_ray hΘd) hcross hsign
 
 theorem sphCornerThree_eq_bridgeZero {a b w δ : ℝ} (hab : a < b) (hw : 0 < w) {z : ℂ}
     (hz0 : z ∈ σ.sphDomZero) (hpos0 : 0 < σ.sphModThree z - (σ.sphBridgeZero z).re)
@@ -253,7 +253,7 @@ theorem sphCornerThree_refl_zero (a b w δ : ℝ) {z : ℂ}
       ring
     · rw [h1, h2]
       ring
-  rw [sphCornerThree, sphCornerThree, hn, hΘ, EuclidShape.exp_two_pi_sub, EuclidShape.conj_polar]
+  rw [sphCornerThree, sphCornerThree, hn, hΘ, Geometry.Euclidean.EuclidShape.exp_two_pi_sub, Geometry.Euclidean.EuclidShape.conj_polar]
 
 theorem sphCornerThree_refl_one (a b w δ : ℝ) {z : ℂ} (hψ : 0 < ‖z‖ + z.re)
     (h1 : -Real.pi < 2 * σ.θ₃ - discAngle z) (h2 : 2 * σ.θ₃ - discAngle z < Real.pi)
@@ -270,7 +270,7 @@ theorem sphCornerThree_refl_one (a b w δ : ℝ) {z : ℂ} (hψ : 0 < ‖z‖ + 
       linear_combination (-2) * hp
     · rw [h3, h4]
       linear_combination (-2) * (1 - Analysis.Parabolic.Energy.timeCutoff a b ‖z‖) * hp
-  rw [sphCornerThree, sphCornerThree, hn, hΘ, EuclidShape.conj_polar]
+  rw [sphCornerThree, sphCornerThree, hn, hΘ, Geometry.Euclidean.EuclidShape.conj_polar]
 
 end Spherical
 

@@ -58,12 +58,12 @@ theorem abs_sub_le_of_mvfderiv_le_ball (g : SmoothRiemannianMetric 𝓘(ℝ, E3)
 
 omit [CompactSpace X] [IsManifold 𝓘(ℝ, E3) ∞ X] in
 theorem mvfderiv_edgeRef_one {f₀ f₁ : X → ℝ} {y : X}
-    (hJ : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (edgeReferenceCoordinates ![f₀, f₁]) y)
+    (hJ : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (Comparison.Toponogov.edgeReferenceCoordinates ![f₀, f₁]) y)
     (v : TangentSpace 𝓘(ℝ, E3) y) :
-    mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![f₀, f₁]) y v 1 = mvfderiv 𝓘(ℝ, E3) f₁ y v := by
+    mvfderiv 𝓘(ℝ, E3) (Comparison.Toponogov.edgeReferenceCoordinates ![f₀, f₁]) y v 1 = mvfderiv 𝓘(ℝ, E3) f₁ y v := by
   have : ContinuousSMul ℝ ℝ² := IsBoundedSMul.continuousSMul
   let projection : ℝ² →L[ℝ] ℝ := PiLp.proj 2 (fun _i : Fin 2 => ℝ) 1
-  have hprojection : projection ∘ edgeReferenceCoordinates ![f₀, f₁] = f₁ := rfl
+  have hprojection : projection ∘ Comparison.Toponogov.edgeReferenceCoordinates ![f₀, f₁] = f₁ := rfl
   have hh := _root_.mvfderiv_comp_apply y projection.differentiableAt.mdifferentiableAt hJ v
   rw [hprojection, mvfderiv_eq_fderiv, projection.fderiv] at hh
   exact hh.symm

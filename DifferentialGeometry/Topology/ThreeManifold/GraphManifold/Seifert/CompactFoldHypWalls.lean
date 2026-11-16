@@ -69,7 +69,7 @@ theorem hypApexOne_refl_one (z : ℂ) :
 
 theorem hypApexOne_refl_two {z : ℂ} (hz : ‖z‖ < 1) :
     3 / 2 + σ.rotOne (σ.refl 2 z) ^ σ.p₁ / 2 = conj (3 / 2 + σ.rotOne z ^ σ.p₁ / 2) := by
-  simp only [rotOne_refl_two h hz, mul_pow, EuclidShape.exp_pow_eq_one (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_mul_sph σ), one_mul, map_add,
+  simp only [rotOne_refl_two h hz, mul_pow, Geometry.Euclidean.EuclidShape.exp_pow_eq_one (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_mul_sph σ), one_mul, map_add,
     map_div₀, map_pow, map_ofNat]
 
 theorem hypApexTwo_refl_two {z : ℂ} (hz : ‖z‖ < 1) :
@@ -78,7 +78,7 @@ theorem hypApexTwo_refl_two {z : ℂ} (hz : ‖z‖ < 1) :
 
 theorem hypApexTwo_refl_zero (z : ℂ) :
     -(3 / 2) + σ.rotTwo (σ.refl 0 z) ^ σ.p₂ / 2 = conj (-(3 / 2) + σ.rotTwo z ^ σ.p₂ / 2) := by
-  simp only [rotTwo_refl_zero h, mul_pow, EuclidShape.exp_pow_eq_one (CompactShape.θ₂_mul_sph σ), one_mul, map_add,
+  simp only [rotTwo_refl_zero h, mul_pow, Geometry.Euclidean.EuclidShape.exp_pow_eq_one (CompactShape.θ₂_mul_sph σ), one_mul, map_add,
     map_div₀, map_pow, map_ofNat, map_neg]
 
 theorem lensCoord_refl_two {z : ℂ} (hz : ‖z‖ < 1) :
@@ -269,7 +269,7 @@ theorem lensCoord_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSi
       (normSq_pos_of_ne (one_sub_vertexTwo_mul_ne_zero h hz1)).ne'
   have hre : 0 ≤ u.re := re_rot_nonneg (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) hs.1 hs.2
   have hW : σ.rotTwo z = exp ((σ.θ₂ : ℂ) * I) * u := by
-    rw [hu, ← mul_assoc, EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
+    rw [hu, ← mul_assoc, Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
   have hn : ‖σ.rotTwo z‖ = u.re := by
     rw [hW, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, one_mul, eq_ofReal_re_of_im_sph him,
       Complex.norm_real, Real.norm_eq_abs, ofReal_re, abs_of_nonneg hre]
@@ -501,7 +501,7 @@ theorem continuousAt_canon_of_disc (j : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) :
 theorem continuousAt_blendThree_of_disc (w δ : ℝ) {z : ℂ} (hz : ‖z‖ < 1)
     (hψ : 0 < ‖z‖ + z.re) : ContinuousAt (blendThree σ w δ) z := by
   have hd : ContinuousAt (fun u : ℂ => discAngle u) z :=
-    (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.contDiffAt_discAngle_comp contDiffAt_id hψ).continuousAt
+    (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_discAngle_comp contDiffAt_id hψ).continuousAt
   exact (continuousAt_const.mul (((continuousAt_const.mul hd).div_const _).sub
     continuousAt_const)).add (continuousAt_const.mul
       ((continuousAt_canon_of_disc h 1 hz).sub (continuousAt_canon_of_disc h 0 hz)))
@@ -559,7 +559,7 @@ theorem isOpen_hypWallSetOne (L : HypLayout) : IsOpen (hypWallSetOne σ L) := by
   have c2 : ContinuousAt (fun u : ℂ => ‖u‖ + u.re) z :=
     (continuous_norm.add Complex.continuous_re).continuousAt
   have c8 : ContinuousAt (fun u : ℂ => 2 * σ.θ₃ - discAngle u) z :=
-    continuousAt_const.sub (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.contDiffAt_discAngle_comp contDiffAt_id a2).continuousAt
+    continuousAt_const.sub (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_discAngle_comp contDiffAt_id a2).continuousAt
   filter_upwards [continuous_norm.continuousAt.eventually (gt_mem_nhds a1),
     c2.eventually (lt_mem_nhds a2), (continuousAt_hd_of_disc h 1 a1).eventually (lt_mem_nhds a3),
     (continuousAt_canon_of_disc h 1 a1).eventually (lt_mem_nhds a4), e5,

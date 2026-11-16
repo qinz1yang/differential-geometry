@@ -128,7 +128,7 @@ theorem boundarySupply_doubleCusp
   refine t16.2.elim fun δ t17 => ?_
   refine ⟨V, t16.1, δ, t17.1, t17.2.1, fun Lmax hLmax o1 o2 o3 βd εN hβd hεN hεNθ => ?_⟩
   refine (t17.2.2 Lmax hLmax o1 o2 o3 βd εN hβd hεN hεNθ).mono fun n hn => ?_
-  obtain ⟨oM⟩ := nonempty_interiorOrientation (W n)
+  obtain ⟨oM⟩ := Boundary.nonempty_interiorOrientation (W n)
   exact ⟨oM, hn oM⟩
 
 end DifferentialGeometry.Geometry.Collapse

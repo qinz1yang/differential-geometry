@@ -54,8 +54,8 @@ theorem EdgeDiskCollarModel.exists_polar (P : EdgeDiskCollarModel g hEnorm Δ σ
           ((P'.diskModel z).1 : M) = ((P.diskModel z).1 : M)) ∧
         (∀ z : ClosedCell 2, ‖(z : E2)‖ ≤ 1 - η →
           ((P'.diskModel z).1 : M) = ((P.diskModel z).1 : M)) := by
-  let _ := chartedSpaceTransHomeomorph (M := P.slabOpen) euclideanThreeProdHomeomorph
-  have _ : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := edgeSource_isManifold
+  let _ := chartedSpaceTransHomeomorph (M := P.slabOpen) Manifold.euclideanThreeProdHomeomorph
+  have _ : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := Manifold.edgeSource_isManifold
   let hCoord := P.contMDiff_coord_slab
   let hHeight := P.contMDiff_height_slab
   let hFibre := P.regular_fibre

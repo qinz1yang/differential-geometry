@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.ExactMarker
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockModel
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportLists
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.TorusCollar
+public import DifferentialGeometry.Analysis.InnerProductSpace.AffineMarkerSpectralSection
+public import DifferentialGeometry.Topology.MetricSpace.LipschitzBallSeparation
 
 @[expose] public section
 
@@ -20,8 +22,8 @@ open DifferentialGeometry.Analysis
 
 theorem exists_modelBlock_derivative_bounds (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] :
     ∃ P : ℝ, 1 ≤ P ∧ ∀ (s₀ R : ℝ) (A : E →L[ℝ] ℝ) (z₀ z : E), 0 < R → ‖A‖ ≤ 1 →
-      ‖fderiv ℝ (modelBlock s₀ R A z₀) z‖ ≤ P ∧
-        ‖fderiv ℝ (fderiv ℝ (modelBlock s₀ R A z₀)) z‖ ≤ R * P := by
+      ‖fderiv ℝ (Analysis.boundaryModel s₀ R A z₀) z‖ ≤ P ∧
+        ‖fderiv ℝ (fderiv ℝ (Analysis.boundaryModel s₀ R A z₀)) z‖ ≤ R * P := by
   obtain ⟨P, hP1, hP, hP'⟩ := exists_boundaryBlock_deriv_bounds
   exact ⟨P, hP1, fun s₀ R A z₀ z hR hA =>
     ⟨norm_fderiv_modelBlock_le s₀ hR.ne' hA hP z₀ z,
@@ -33,7 +35,7 @@ theorem subsingleton_supports_meeting_reference_ball {X ι : Type*} [PseudoMetri
     (hr : r * (1000 * L) < 1) :
     {i | (S i ∩ ball p (C * R)).Nonempty}.Subsingleton := by
   intro i hi j hj
-  refine eq_of_supports_meet_small_set S (ball p (C * R)) hsep (fun x hx y hy => ?_) hi hj
+  refine Topology.eq_of_supports_meet_small_set S (ball p (C * R)) hsep (fun x hx y hy => ?_) hi hj
   have := dist_lt_of_mem_reference_ball hC hL hR0 hR hr hx hy
   linarith
 
@@ -61,7 +63,7 @@ theorem boundary_block_eq_zero_of_stages {H A : Type*} [NormedAddCommGroup H]
         ∑ i ∈ S, w i • (⨆ a ∈ s, Module.End.eigenspace
           (∑ k ∈ S, w k • (L k)ᗮ.starProjection).toLinearMap a).starProjection (g j - x i) = 0)
     (h0 : V.starProjection (f 0) = 0) : ∀ j ≤ n, V.starProjection (f j) = 0 :=
-  starProjection_stages_eq_of_contributors V 0 f g t n s hs hstep hcontrib h0
+  Submodule.starProjection_stages_eq_of_contributors V 0 f g t n s hs hstep hcontrib h0
 
 theorem exists_slim_base_interval_union {α β α' β' : ℝ} (hα : α' < α) (hβ : β < β')
     {F : Set ℝ} (hF : F.Finite) :

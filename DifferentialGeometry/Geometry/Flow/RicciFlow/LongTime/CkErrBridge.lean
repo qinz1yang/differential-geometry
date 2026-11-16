@@ -55,10 +55,10 @@ theorem metricPullbackError_eq_metricDerivNorm (g : SmoothRiemannianMetric (𝓡
     (hc : 0 < c) (f : H.Carrier → N) (U : Opens H.Carrier)
     (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
     (hinj : ∀ y ∈ U, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y)) (j : ℕ) (x : U) :
-    metricPullbackError H g c f j x =
+    Geometry.Hyperbolic.ckErr H g c f j x =
       metricDerivNorm j (pullbackRestrict H (scaleMetric c hc g) f U hF hinj)
         (H.metric.restrictOpen U) (H.metric.restrictOpen U) x := by
-  have e1 : metricPullbackError H g c f j x = LongTime.metricPullbackError H g c f j x := rfl
+  have e1 : Geometry.Hyperbolic.ckErr H g c f j x = Geometry.Hyperbolic.ckErr H g c f j x := rfl
   rw [e1, ckErr_eq_scale H g c hc, ckErr_one_eq_raw]
   exact Geometry.Metric.Pullback.rawNorm_eq_metricDerivNorm (scaleMetric c hc g) H.metric f U hF hinj j x
 
@@ -66,7 +66,7 @@ theorem metricPullbackError_eq_rescaledMetricDerivNorm (g : ℝ → SmoothRieman
     (f : H.Carrier → N) (U : Opens H.Carrier) (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
     (hinj : ∀ y ∈ U, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y)) {s : ℝ} (hs : t ≤ s)
     (j : ℕ) (x : U) :
-    metricPullbackError H (g s) s⁻¹ f j x =
+    Geometry.Hyperbolic.ckErr H (g s) s⁻¹ f j x =
       metricDerivNorm j
         (rescaledMetric (fun r => pullbackRestrict H (g r) f U hF hinj) t ht s)
         (H.metric.restrictOpen U) (H.metric.restrictOpen U) x := by
@@ -98,7 +98,7 @@ theorem ckErr_window (g : ℝ → SmoothRiemannianMetric (𝓡 3) N)
       Real.sqrt (normSq0S (H.metric.restrictOpen U) x (N' + 2)
         (defectJet S (H.metric.restrictOpen U) N' r x)) ≤ η * r) :
     ∀ s ∈ Icc t u, ∀ x ∈ K,
-      metricPullbackError H (g s) s⁻¹ f N' x ≤ metricPullbackError H (g t) t⁻¹ f N' x + η := by
+      Geometry.Hyperbolic.ckErr H (g s) s⁻¹ f N' x ≤ Geometry.Hyperbolic.ckErr H (g t) t⁻¹ f N' x + η := by
   intro s hs x hx
   have hres : ∀ r ∈ Icc t u, rescaledMetric S.base.metric t ht r =
       rescaledMetric (fun r => pullbackRestrict H (g r) f U hF hinj) t ht r := by
@@ -125,11 +125,11 @@ theorem ckErr_window_lt (g : ℝ → SmoothRiemannianMetric (𝓡 3) N)
         (Icc t u ×ˢ (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) x₀).baseSet))
     (hmet : ∀ r ∈ Icc t u, S.base.metric r = pullbackRestrict H (g r) f U hF hinj)
     (k : ℕ) (K : Set U) {δ η ε : ℝ} (hη : 0 ≤ η) (hδη : δ + η ≤ ε)
-    (h0 : ∀ j ≤ k, ∀ x ∈ K, metricPullbackError H (g t) t⁻¹ f j x < δ)
+    (h0 : ∀ j ≤ k, ∀ x ∈ K, Geometry.Hyperbolic.ckErr H (g t) t⁻¹ f j x < δ)
     (hdef : ∀ j ≤ k, ∀ x ∈ K, ∀ r ∈ Ioo t u,
       Real.sqrt (normSq0S (H.metric.restrictOpen U) x (j + 2)
         (defectJet S (H.metric.restrictOpen U) j r x)) ≤ η * r) :
-    ∀ j ≤ k, ∀ s ∈ Icc t u, ∀ x ∈ K, metricPullbackError H (g s) s⁻¹ f j x < ε := by
+    ∀ j ≤ k, ∀ s ∈ Icc t u, ∀ x ∈ K, Geometry.Hyperbolic.ckErr H (g s) s⁻¹ f j x < ε := by
   intro j hj s hs x hx
   have := ckErr_window H g f U hF hinj S hS ht htu hu hreg hgram hmet j K hη
     (hdef j hj) s hs x hx

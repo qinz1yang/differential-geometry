@@ -50,7 +50,7 @@ theorem sqrt_inner_sub_lt_of_one_add_inner_lt_finite (x : M) {v v' w : TangentSp
   have hn (z : TangentSpace I x) (hz : g.inner x z z = 1) : ‖z‖ = 1 := by
     rw [norm_eq_sqrt_real_inner]
     exact (congrArg Real.sqrt hz).trans Real.sqrt_one
-  have hk := norm_sub_lt_of_one_add_inner_lt (hn v hv) (hn v' hv') (hn w hw) h h'
+  have hk := Analysis.norm_sub_lt_of_one_add_inner_lt (hn v hv) (hn v' hv') (hn w hw) h h'
   rwa [norm_eq_sqrt_real_inner] at hk
 
 theorem inner_neg_lt_of_one_add_inner_lt_finite (x : M) {v v' w : TangentSpace I x} {c : ℝ}

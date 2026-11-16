@@ -135,13 +135,13 @@ theorem exists_scale_eventually_open_ball_model_type_joint {mdim : ℕ}
     filter_upwards [hupk] with k hk
     intro ρ hρ
     have : Nonempty N := ⟨n⟩
-    obtain ⟨d, hd⟩ := exists_diffeomorph_of_compactSpace (j (k + i₀)) (hsrc k)
+    obtain ⟨d, hd⟩ := Topology.Manifold.exists_diffeomorph_of_compactSpace (j (k + i₀)) (hsrc k)
     refine ⟨d.symm.toPartialDiffeomorph, ?_, rfl⟩
     symm
     apply eq_univ_of_forall
     intro y
     obtain ⟨x, rfl⟩ : ∃ x, j (k + i₀) x = y := ⟨d.symm y, by rw [← hd, d.apply_symm_apply]⟩
-    have hmap := riemannianEDistOf_map_le_two_mul g (gSeq (k + i₀)) (j (k + i₀)) (hsrc k) hk n x
+    have hmap := Metric.Comparison.riemannianEDistOf_map_le_two_mul g (gSeq (k + i₀)) (j (k + i₀)) (hsrc k) hk n x
     rw [DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment (gSeq (k + i₀)) (hSeqNorm (k + i₀)),
       DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hNorm] at hmap
     have hle : dist (j (k + i₀) n) (j (k + i₀) x) ≤ 2 * D := by

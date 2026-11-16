@@ -24,7 +24,7 @@ theorem ballVolume_le_of_volumeCollapsedAtCurvatureScale
     (hη : 0 ≤ η) (hr : 0 < r)
     (hscale : ENNReal.ofReal r ≤ curvatureRadius g p)
     (hupper : curvatureRadius g p ≤ ENNReal.ofReal R)
-    (hcollapse : volumeCollapsedAtCurvatureScale g η p) :
+    (hcollapse : Riemannian.volumeCollapsedAtCurvatureScale g η p) :
     ballVolume g p r ≤ ENNReal.ofReal (η * R ^ 3) := by
   have hfinite : curvatureRadius g p ≠ ⊤ :=
     ne_top_of_le_ne_top ENNReal.ofReal_ne_top hupper
@@ -55,7 +55,7 @@ theorem radius_lt_of_volumeCollapsedAtCurvatureScale
     (hη : 0 ≤ η) (hw : 0 < w) (hr : 0 < r)
     (hscale : ENNReal.ofReal r ≤ curvatureRadius g p)
     (hupper : curvatureRadius g p ≤ ENNReal.ofReal R)
-    (hcollapse : volumeCollapsedAtCurvatureScale g η p)
+    (hcollapse : Riemannian.volumeCollapsedAtCurvatureScale g η p)
     (hvol : ENNReal.ofReal (w * r ^ 3) ≤ ballVolume g p r)
     (hsmall : η * R ^ 3 < w * b ^ 3) : r < b := by
   have hR : 0 < R := ENNReal.ofReal_pos.mp

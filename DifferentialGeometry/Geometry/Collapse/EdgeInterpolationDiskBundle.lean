@@ -275,7 +275,7 @@ theorem edgeInterp_disk_bundle {r : ℕ} (hr : 3 ≤ r) {d : ℕ}
     have h2' : ((1 - t) • u₀ x + t • (fun z => u (j z)) x).2 ≤ e := by
       change 0 ≤ e - ((1 - t) • u₀ x + t • (fun z => u (j z)) x).2 at h2
       linarith
-    have h := edgeInterp_mem_window (w := fun z => u (j z)) ht (hval x).1 (hval x).2 h1' h2'
+    have h := Topology.Manifold.edgeInterp_mem_window (w := fun z => u (j z)) ht (hval x).1 (hval x).2 h1' h2'
     rw [sub_zero] at h
     exact h
   have htrans : ∀ t ∈ Icc (0 : ℝ) 1, ∀ x, (fun y : ℝ × ℝ => y.1) (F (t, x)) = 0 →
@@ -297,7 +297,7 @@ theorem edgeInterp_disk_bundle {r : ℕ} (hr : 3 ≤ r) {d : ℕ}
     intro t ht x h1 h2
     obtain ⟨hw1, -⟩ := hwin t ht x h1 h2.ge
     have hδ : 0 ≤ δ := (abs_nonneg _).trans (hval x).1
-    have hw3 := edgeInterp_mem_boundary_window (u₀ := u₀) (w := fun z => u (j z)) ht (hval x).2
+    have hw3 := Topology.Manifold.edgeInterp_mem_boundary_window (u₀ := u₀) (w := fun z => u (j z)) ht (hval x).2
       (show ((1 - t) • u₀ x + t • (fun z => u (j z)) x).2 = e by
         change e - ((1 - t) • u₀ x + t • (fun z => u (j z)) x).2 = 0 at h2
         linarith)

@@ -240,7 +240,7 @@ theorem exists_simultaneous_rankOne_minimizing_tests {γ : ℝ}
               ∀ w' ∈ minimizingDirectionsTo g hEnorm {z} x,
                 |mvfderiv (I := I) φ x w - mvfderiv (I := I) φ x w'| < 2 * γ := by
   obtain ⟨ν₀, hν₀, hν₀bound, hproduction⟩ :=
-    exists_rankOne_adapted_coordinate_parameters.{uE, uH, uR, v} hγ hγone
+    Comparison.exists_rankOne_adapted_coordinate_parameters.{uE, uH, uR, v} hγ hγone
   refine ⟨ν₀, hν₀, hν₀bound, ?_⟩
   intro ν hν hνsmall E instNorm instSpace instFinite instNe H instTop I instBoundary
     M instMetric instChart instManifold instSigma instComplete instRB instRiem instContinuous

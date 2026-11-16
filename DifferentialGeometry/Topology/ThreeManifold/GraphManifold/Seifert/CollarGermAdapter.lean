@@ -242,7 +242,7 @@ def signedShrink (hδ : 0 < δ) : (Torus × ℝ) ≃ₘ⟮signedCollarModel, sig
 def shrinkSignedCollar (hδ : 0 < δ) (c : PartialDiffeomorph signedCollarModel J (Torus × ℝ) N ∞) :
     PartialDiffeomorph signedCollarModel J (Torus × ℝ) N ∞ :=
   DifferentialGeometry.Topology.PartialDiffeomorph.restrict
-    ((signedShrink hδ).toPartialDiffeomorph.trans c) signedCollarSource DifferentialGeometry.Topology.ThreeManifold.GraphManifold.isOpen_signedCollarSource
+    ((signedShrink hδ).toPartialDiffeomorph.trans c) signedCollarSource ThreeManifold.isOpen_signedCollarSource
 
 private theorem shrinkSignedCollar_apply_aux (hδ : 0 < δ)
     (c : PartialDiffeomorph signedCollarModel J (Torus × ℝ) N ∞) (p : Torus × ℝ) :

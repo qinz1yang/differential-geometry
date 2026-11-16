@@ -195,7 +195,7 @@ theorem wallSide_two_pos_of_re_eq {z : ℂ} (hz : 0 < z.im) (hx : z.re = σ.widt
   lt_of_le_of_ne hw fun h => hv (σ.eq_vertexOne_of_re_eq hz hx h.symm)
 
 theorem coneDisc_mem_slitPlane_of_re_eq {z : ℂ} (hz : 0 < z.im) (hx : z.re = σ.width)
-    (hw : 0 < σ.wallSide 2 z) : coneDisc σ.vertexOne z ∈ slitPlane := by
+    (hw : 0 < σ.wallSide 2 z) : Hyperbolic.coneDisc σ.vertexOne z ∈ slitPlane := by
   have hc := σ.vertexOne_circle
   have hv := σ.vertexOne_im_pos
   have hy : σ.vertexOne.im < z.im := by
@@ -206,14 +206,14 @@ theorem coneDisc_mem_slitPlane_of_re_eq {z : ℂ} (hz : 0 < z.im) (hx : z.re = �
   have hzc : z - conj σ.vertexOne = ((z.im + σ.vertexOne.im : ℝ) : ℂ) * I := by
     apply Complex.ext <;> simp [hx, vertexOne_re]
   have hpos : 0 < z.im + σ.vertexOne.im := by linarith
-  have he : coneDisc σ.vertexOne z =
+  have he : Hyperbolic.coneDisc σ.vertexOne z =
       (((z.im - σ.vertexOne.im) / (z.im + σ.vertexOne.im) : ℝ) : ℂ) := by
-    rw [coneDisc, hzv, hzc, mul_div_mul_right _ _ I_ne_zero, ← Complex.ofReal_div]
+    rw [Hyperbolic.coneDisc, hzv, hzc, mul_div_mul_right _ _ I_ne_zero, ← Complex.ofReal_div]
   rw [he]
   exact ofReal_mem_slitPlane.2 (div_pos (by linarith) hpos)
 
 theorem coneDisc_vertexOne_mem_slitPlane' {z : ℂ} (hx : z.re < σ.width) :
-    coneDisc σ.vertexOne z ∈ slitPlane :=
+    Hyperbolic.coneDisc σ.vertexOne z ∈ slitPlane :=
   σ.coneDisc_mem_slitPlane hx.ne
 
 def patchInt : Set ℂ := {z | 0 < z.im ∧ ∀ i, 0 < σ.wallSide i z}
@@ -274,7 +274,7 @@ theorem f_good_of_refl (hθ : σ.θ₁ * c.p = Real.pi) (hσ : σ.θ₂ = 0) {i 
   simp only [map_div₀, map_ofNat]
 
 theorem exists_discRadius (hθ : σ.θ₁ * c.p = Real.pi) : ∃ r : ℝ, 0 < r ∧ r ≤ 1 ∧ ∀ z : ℂ, 0 < z.im →
-    ‖coneDisc σ.vertexOne z‖ < r →
+    ‖Hyperbolic.coneDisc σ.vertexOne z‖ < r →
       z ∈ D.U ∧ D.f z = σ.coneApexOne c.p z ∧ z ∈ σ.foldFar ∧ 0 < z.re := by
   set v := σ.vertexOne
   have hv := σ.vertexOne_im_pos
@@ -298,16 +298,16 @@ theorem exists_discRadius (hθ : σ.θ₁ * c.p = Real.pi) : ∃ r : ℝ, 0 < r 
   rw [← h0] at hS
   obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1 (hcont.preimage_mem_nhds hS)
   refine ⟨min ε 1, lt_min hε one_pos, min_le_right _ _, fun z hz hω => ?_⟩
-  have hω1 : ‖coneDisc v z‖ < 1 := lt_of_lt_of_le hω (min_le_right _ _)
-  have hne : 1 - coneDisc v z ≠ 0 := by
+  have hω1 : ‖Hyperbolic.coneDisc v z‖ < 1 := lt_of_lt_of_le hω (min_le_right _ _)
+  have hne : 1 - Hyperbolic.coneDisc v z ≠ 0 := by
     intro h1
-    have : coneDisc v z = 1 := (sub_eq_zero.1 h1).symm
+    have : Hyperbolic.coneDisc v z = 1 := (sub_eq_zero.1 h1).symm
     rw [this, norm_one] at hω1
     exact lt_irrefl _ hω1
-  have hz' : h (coneDisc v z) = z := by
+  have hz' : h (Hyperbolic.coneDisc v z) = z := by
     simp only [h]
-    rw [div_eq_iff hne, mul_one_sub_coneDisc hv hz]
-  have hmem : coneDisc v z ∈ Metric.ball (0 : ℂ) ε := by
+    rw [div_eq_iff hne, Hyperbolic.mul_one_sub_coneDisc hv hz]
+  have hmem : Hyperbolic.coneDisc v z ∈ Metric.ball (0 : ℂ) ε := by
     rw [Metric.mem_ball, dist_zero_right]
     exact lt_of_lt_of_le hω (min_le_left _ _)
   have := hball hmem
@@ -323,7 +323,7 @@ theorem discRadius_le_one : D.discRadius c hθ ≤ 1 :=
   (Classical.choose_spec (D.exists_discRadius c hθ)).2.1
 
 theorem discRadius_spec {z : ℂ} (hz : 0 < z.im)
-    (hω : ‖coneDisc σ.vertexOne z‖ < D.discRadius c hθ) :
+    (hω : ‖Hyperbolic.coneDisc σ.vertexOne z‖ < D.discRadius c hθ) :
     z ∈ D.U ∧ D.f z = σ.coneApexOne c.p z ∧ z ∈ σ.foldFar ∧ 0 < z.re :=
   (Classical.choose_spec (D.exists_discRadius c hθ)).2.2 z hz hω
 
@@ -339,7 +339,7 @@ def patchTwo : Set ℂ :=
   {z | 0 < z.im ∧ 0 < z.re ∧ z.re < σ.width ∧ 0 < (σ.refl 2 z).re ∧
     (σ.refl 2 z).re < σ.width ∧ z ∈ D.V 2 ∧ z ∈ σ.foldFar ∧ σ.refl 2 z ∈ σ.foldFar}
 
-def patchDisc : Set ℂ := {z | 0 < z.im ∧ ‖coneDisc σ.vertexOne z‖ < D.discRadius c hθ}
+def patchDisc : Set ℂ := {z | 0 < z.im ∧ ‖Hyperbolic.coneDisc σ.vertexOne z‖ < D.discRadius c hθ}
 
 def patches : Set ℂ := σ.patchInt ∪ D.patchZero ∪ D.patchOne ∪ D.patchTwo ∪ D.patchDisc c hθ
 
@@ -405,9 +405,9 @@ theorem isOpen_patchDisc : IsOpen (D.patchDisc c hθ) := by
   rw [isOpen_iff_mem_nhds]
   rintro z ⟨hz, h1⟩
   have e1 : {w : ℂ | 0 < w.im} ∈ 𝓝 z := (isOpen_lt continuous_const continuous_im).mem_nhds hz
-  have hcd : ContinuousAt (coneDisc σ.vertexOne) z :=
+  have hcd : ContinuousAt (Hyperbolic.coneDisc σ.vertexOne) z :=
     (contDiffAt_coneDisc σ.vertexOne_im_pos hz).continuousAt
-  have e2 : ∀ᶠ w in 𝓝 z, ‖coneDisc σ.vertexOne w‖ < D.discRadius c hθ :=
+  have e2 : ∀ᶠ w in 𝓝 z, ‖Hyperbolic.coneDisc σ.vertexOne w‖ < D.discRadius c hθ :=
     (continuous_norm.continuousAt.comp hcd).eventually_lt continuousAt_const h1
   filter_upwards [e1, e2] with w hw1 hw2
   exact ⟨hw1, hw2⟩
@@ -504,7 +504,7 @@ theorem refl_zero_mem_descentBase {z : ℂ} (hz : z ∈ D.descentBase c hθ) :
   · exact Or.inl hz
 
 theorem vertexOne_mem_patchDisc : σ.vertexOne ∈ D.patchDisc c hθ :=
-  ⟨σ.vertexOne_im_pos, by rw [coneDisc_self, norm_zero]; exact D.discRadius_pos c hθ⟩
+  ⟨σ.vertexOne_im_pos, by rw [Hyperbolic.coneDisc_self, norm_zero]; exact D.discRadius_pos c hθ⟩
 
 theorem triangle_subset_patches (hσ : σ.θ₂ = 0) : σ.triangle ⊆ D.patches c hθ := by
   intro z hz
@@ -639,10 +639,10 @@ theorem refl_ne_vertexOne_of_mem_patchTwo {z : ℂ} (hz : z ∈ D.patchTwo) :
 theorem patches_good (hσ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈ D.patches c hθ) (hre : 0 ≤ z.re)
     (hd : z ∉ D.patchDisc c hθ) :
     z ∈ D.U ∧ z ≠ σ.vertexOne ∧ D.f z ∈ filledBase ∧ D.f z ≠ 3 / 2 ∧
-      coneDisc σ.vertexOne z ∈ slitPlane := by
+      Hyperbolic.coneDisc σ.vertexOne z ∈ slitPlane := by
   have htri : ∀ {w : ℂ}, w ∈ σ.triangle → w ≠ σ.vertexOne → w.re < σ.width →
       w ∈ D.U ∧ w ≠ σ.vertexOne ∧ D.f w ∈ filledBase ∧ D.f w ≠ 3 / 2 ∧
-        coneDisc σ.vertexOne w ∈ slitPlane := fun hw hv hx =>
+        Hyperbolic.coneDisc σ.vertexOne w ∈ slitPlane := fun hw hv hx =>
     ⟨D.triangle_subset_U hw, hv, D.f_mem_filledBase_of_mem_triangle hσ hw,
       D.f_ne_of_mem_triangle c hθ hw hv, σ.coneDisc_vertexOne_mem_slitPlane' hx⟩
   rcases hz with (((h | h) | h) | h) | h
@@ -654,7 +654,7 @@ theorem patches_good (hσ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈ D.patches c hθ)
     linarith [le_abs_self z.re, h.2.1]
   · have hU : z ∈ D.U := D.V_subset_U 1 h.2.2.2.2.2.1
     have hv := D.ne_vertexOne_of_mem_patchOne h
-    have hslit : coneDisc σ.vertexOne z ∈ slitPlane := by
+    have hslit : Hyperbolic.coneDisc σ.vertexOne z ∈ slitPlane := by
       by_cases hx : z.re = σ.width
       · exact σ.coneDisc_mem_slitPlane_of_re_eq h.1 hx h.2.2.2.1
       · exact σ.coneDisc_mem_slitPlane hx

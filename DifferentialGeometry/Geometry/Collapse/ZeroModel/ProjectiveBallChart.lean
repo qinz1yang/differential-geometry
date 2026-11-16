@@ -61,7 +61,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse.ZeroModel.Projective
 
-open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Collapse.ZeroModel.SpaceForm
+open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ProjectiveSpace
 
 universe u
@@ -183,7 +183,7 @@ theorem chartInvSphere_invariant (x y : S3) (h : rpGroup.projection x = rpGroup.
       smul_neg, neg_neg]
 
 def bandChartInv (y : projectiveThreeSpaceLift.{u}.Carrier) : E3 :=
-  orbitLift rpGroup chartInvSphere chartInvSphere_invariant (rpDown y)
+  SphericalSpaceFormGroup.orbitLift rpGroup chartInvSphere chartInvSphere_invariant (rpDown y)
 
 theorem bandChartInv_rpUp (x : S3) :
     bandChartInv.{u} (rpUp (rpGroup.projection x)) = chartInvSphere x := by

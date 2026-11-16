@@ -1961,7 +1961,7 @@ theorem glueLift_add_one {b : F.base.Carrier} (hb : b ∈ V₁ ⊓ V₂) (t : �
 include h₁ h₂ hcov hdis hsc in
 theorem glueLift_add_int {b : F.base.Carrier} (hb : b ∈ V₁ ⊓ V₂) (t : ℝ) (n : ℤ) :
     glueLift τ₁ τ₂ O ℓ (b, t + n) = glueLift τ₁ τ₂ O ℓ (b, t) + n :=
-  SaddleSlabProof.add_int_of_add_one (G := fun s => glueLift τ₁ τ₂ O ℓ (b, s))
+  Manifold.AddCircle.add_int_of_add_one (G := fun s => glueLift τ₁ τ₂ O ℓ (b, s))
     (glueLift_add_one o h₁ h₂ hcov hdis hsc hb) t n
 
 include hcov hdis hsc hℓ in

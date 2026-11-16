@@ -203,7 +203,7 @@ theorem openSaturatedTube_saturated (F : CircleFibration C U)
     (hcover : ∀ xU : U, F.projection xU ∈ β.target →
       ∃ p ∈ φ.source, φ p = xU.val) :
     φ.target = Subtype.val '' {x : U | F.projection x ∈ β.target} :=
-  DifferentialGeometry.Geometry.Fibration.saturated_target_of_bundleChart
+  Fibration.saturated_target_of_bundleChart
     (IP := 𝓘(ℝ, ℂ)) (IF := 𝓡 1) (IB := SurfaceModel.model F.base.kind) (IE := C.model)
     (P := PlaneLift.{u}) (F := Circle) (B := F.base.Carrier) (E := C.Carrier)
     U F.projection β φ hφ hφU hprojection hcover
@@ -220,7 +220,7 @@ private theorem openSaturatedTube_image (F : CircleFibration C U)
     (hsaturated : φ.target = Subtype.val '' {x : U | F.projection x ∈ β.target})
     (S : Set PlaneLift.{u}) (hS : S ⊆ β.source) :
     φ '' (S ×ˢ univ) = Subtype.val '' {x : U | F.projection x ∈ β '' S} :=
-  DifferentialGeometry.Geometry.Fibration.image_of_bundleChart
+  Fibration.image_of_bundleChart
     (IP := 𝓘(ℝ, ℂ)) (IF := 𝓡 1) (IB := SurfaceModel.model F.base.kind) (IE := C.model)
     (P := PlaneLift.{u}) (F := Circle) (B := F.base.Carrier) (E := C.Carrier)
     U F.projection β φ hφ hφU hprojection hsaturated S hS

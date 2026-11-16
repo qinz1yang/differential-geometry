@@ -77,7 +77,7 @@ namespace ClosedChainOrientedRowsSource
 
 variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-  {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+  {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
 
 theorem zero_end_face (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
     (zero : ZeroDomainExit S) {n : ℕ} {E : BoundaryTori W n} {Cu : CuspCores W E}

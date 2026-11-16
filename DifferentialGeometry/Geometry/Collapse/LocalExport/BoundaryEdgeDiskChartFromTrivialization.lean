@@ -181,7 +181,7 @@ theorem exists_diskChart_of_sideBoundary_trivialization
       exact ⟨z.1.2, sub_eq_zero.mp z.2.1, z.2.2⟩
   let e₁ := hψ.diffeomorphOfRangeEq hι hrange1
   have he₁ : ∀ w, ((e₁ w).1 : N) = ψ w := hψ.comp_diffeomorphOfRangeEq hι hrange1
-  obtain ⟨hcsm, hcemb, hcrange, -, hcinj⟩ := univBall_data b₀ hε2
+  obtain ⟨hcsm, hcemb, hcrange, -, hcinj⟩ := Manifold.univBall_data b₀ hε2
   let β : ℝ¹ → ℝ¹ := fun x => OpenPartialHomeomorph.univBall b₀ (ε / 2) x - b₀
   have hβemb : IsSmoothEmbedding 𝓘(ℝ, ℝ¹) 𝓘(ℝ, ℝ¹) ∞ β := by
     refine

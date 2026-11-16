@@ -102,7 +102,7 @@ theorem point_distance_core_isotopy
     have hB : √(g.inner x (V x) (V x)) ≤ 2 :=
       (Real.sqrt_le_sqrt (hVB x h1 h2)).trans_eq (by
         rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)])
-    have h := sub_mul_le_mvfderiv_of_lipschitz_sub_dist (I := I) g hEnorm hpx hd hlip hB
+    have h := Comparison.Soul.sub_mul_le_mvfderiv_of_lipschitz_sub_dist (I := I) g hEnorm hpx hd hlip hB
       (hVdir x h1 h2)
     have hε2 : (ε : ℝ) * 2 ≤ 1 / 32 := by linarith
     linarith

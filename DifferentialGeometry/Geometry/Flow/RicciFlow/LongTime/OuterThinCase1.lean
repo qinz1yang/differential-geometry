@@ -23,7 +23,7 @@ theorem volumeCollapsed_of_not_covered {P : OrientedThreeStage.{u}} {g : P.Metri
       ∀ x : (postStage F.observation t).Carrier,
         x ∉ ⋃ i : Fin B.count, B.map i t ht ''
           riemannianBallOf (B.model i).metric (B.model i).basepoint (B.accuracy t)⁻¹ →
-        volumeCollapsedAtCurvatureScale
+        Geometry.Riemannian.volumeCollapsedAtCurvatureScale
           (scaleMetric t⁻¹ (inv_pos.mpr (B.start_pos.trans_le ht))
             (postMetric F.observation t)) w x := by
   obtain ⟨T, hT⟩ := B.accuracy_decay w hw

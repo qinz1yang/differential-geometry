@@ -419,7 +419,7 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_t
       (h k n 0).inner x u u ≤ Real.exp 2 * (h k n s).inner x u u := by
     intro k
     have hk1 : (0 : ℝ) < ((k + 1 : ℕ) : ℝ) := by positivity
-    filter_upwards [hsurv k, Perelman.exists_forall_rescalePinchingFunction_le_of_tendsto hPhi
+    filter_upwards [hsurv k, Analysis.exists_forall_rescalePinchingFunction_le_of_tendsto hPhi
       hRlim ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * |K k|) (1 / (2 * ((k + 1 : ℕ) : ℝ)))
       (by positivity), hpinchW k] with n hn hδ hpw s hs x u
     have hsk : -((k + 2 : ℕ) : ℝ) < s := by

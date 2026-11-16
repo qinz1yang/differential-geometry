@@ -28,7 +28,7 @@ theorem EdgeComponentModels.exists_intervalBase_twoSidedCoordinate {P : EdgeBund
       (∀ c ∈ V, Surjective (mfderiv (𝓡 1) 𝓘(ℝ, ℝ) φ c)) ∧
       φ '' V = Ioo (-ε) (1 + ε) ∧
       ∀ K : Set ℝ, IsCompact K → K ⊆ Ioo (-ε) (1 + ε) → IsCompact (V ∩ φ ⁻¹' K) :=
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.exists_axialCoordinate (M.intervalBase i) (M.intervalBase_embedding i).contMDiff
+  Manifold.OneManifold.exists_axialCoordinate (M.intervalBase i) (M.intervalBase_embedding i).contMDiff
     (M.intervalBase_embedding i).isEmbedding.injective
     (fun t => (M.intervalBase_embedding i).isImmersion.mfderiv_injective (by simp) t)
 

@@ -79,7 +79,7 @@ theorem blend_scale_derivative_bound_numerical
     calc 80 / 3 * Λ * ρ p = 80 / 3 * (Λ * ρ p) := by ring
       _ ≤ Cρ * (Λ * ρ p) := h
       _ = Cρ * Λ * ρ p := by ring
-  refine ⟨hd, hval, fun v => ?_, fun hCΛ => EdgeDisk.adjustedScale_pos hρp ?_ hCΛ⟩
+  refine ⟨hd, hval, fun v => ?_, fun hCΛ => Calculus.adjustedScale_pos hρp ?_ hCΛ⟩
   · refine (hD v).trans ?_
     have hn : 0 ≤ Λ * Real.sqrt (g.inner p v v) := mul_nonneg hΛ (Real.sqrt_nonneg _)
     have h := mul_le_mul_of_nonneg_right hC2 hn

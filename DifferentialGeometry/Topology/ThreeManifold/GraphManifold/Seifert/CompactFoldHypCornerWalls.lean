@@ -60,7 +60,7 @@ theorem rotOne_refl_one (z : ℂ) : σ.rotOne (σ.refl 1 z) = conj (σ.rotOne z)
     rw [map_mul, ← hcu, Complex.conj_conj, ← mul_assoc, hu, ← Complex.exp_add]
     ring_nf
   have e2 : z = u * (exp (-((σ.θ₃ : ℂ) * I)) * z) := by
-    rw [← mul_assoc, hu, EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
+    rw [← mul_assoc, hu, Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
   have hc : Complex.diskMoebius (CompactShape.sideTanOne σ : ℂ) (conj (exp (-((σ.θ₃ : ℂ) * I)) * z)) =
       conj (Complex.diskMoebius (CompactShape.sideTanOne σ : ℂ) (exp (-((σ.θ₃ : ℂ) * I)) * z)) := by
     rw [← mob_conj_conj, Complex.conj_ofReal]
@@ -84,22 +84,22 @@ theorem rotOne_refl_two {z : ℂ} (hz : ‖z‖ < 1) :
   ring_nf
 
 theorem psiOne_refl_one (z : ℂ) : psiOne σ (σ.refl 1 z) = -psiOne σ z := by
-  rw [psiOne, rotOne_refl_one h, EuclidShape.discAngle_conj, psiOne]
+  rw [psiOne, rotOne_refl_one h, Geometry.Euclidean.EuclidShape.discAngle_conj, psiOne]
 
 theorem psiOne_refl_two {z : ℂ} (hz : ‖z‖ < 1) (hψ : 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re)
     (h1 : -Real.pi < 2 * σ.θ₁ - psiOne σ z) (h2 : 2 * σ.θ₁ - psiOne σ z < Real.pi) :
     psiOne σ (σ.refl 2 z) = 2 * σ.θ₁ - psiOne σ z := by
-  rw [psiOne, rotOne_refl_two h hz, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.two_mul_ofReal_mul_I]
-  exact EuclidShape.discAngle_exp_mul_conj hψ h1 h2
+  rw [psiOne, rotOne_refl_two h hz, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.two_mul_ofReal_mul_I]
+  exact Geometry.Euclidean.EuclidShape.discAngle_exp_mul_conj hψ h1 h2
 
 theorem psiTwo_refl_two {z : ℂ} (hz : ‖z‖ < 1) : psiTwo σ (σ.refl 2 z) = -psiTwo σ z := by
-  rw [psiTwo, rotTwo_refl_two h hz, EuclidShape.discAngle_conj, psiTwo]
+  rw [psiTwo, rotTwo_refl_two h hz, Geometry.Euclidean.EuclidShape.discAngle_conj, psiTwo]
 
 theorem psiTwo_refl_zero {z : ℂ} (hψ : 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re)
     (h1 : -Real.pi < 2 * σ.θ₂ - psiTwo σ z) (h2 : 2 * σ.θ₂ - psiTwo σ z < Real.pi) :
     psiTwo σ (σ.refl 0 z) = 2 * σ.θ₂ - psiTwo σ z := by
-  rw [psiTwo, rotTwo_refl_zero h, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.two_mul_ofReal_mul_I]
-  exact EuclidShape.discAngle_exp_mul_conj hψ h1 h2
+  rw [psiTwo, rotTwo_refl_zero h, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.two_mul_ofReal_mul_I]
+  exact Geometry.Euclidean.EuclidShape.discAngle_exp_mul_conj hψ h1 h2
 
 theorem modOne_refl_one (z : ℂ) : modOne σ (σ.refl 1 z) = modOne σ z := by
   rw [modOne, modOne, canon_eq_of_hd (hd_refl_one_zero h z)]
@@ -161,7 +161,7 @@ theorem cornerOne_refl_one (a b β β' : ℝ) {z : ℂ}
       ring
     · rw [h1, h2]
       ring
-  rw [cornerOne, cornerOne, hn, hΘ, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.conj_polar]
+  rw [cornerOne, cornerOne, hn, hΘ, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.conj_polar]
 
 theorem cornerOne_refl_two (a b β β' : ℝ) {z : ℂ} (hz : ‖z‖ < 1)
     (hψ : 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re)
@@ -180,7 +180,7 @@ theorem cornerOne_refl_two (a b β β' : ℝ) {z : ℂ} (hz : ‖z‖ < 1)
       linear_combination 2 * hp
     · rw [h3, h4]
       linear_combination 2 * (1 - Analysis.Parabolic.Energy.timeCutoff a b (hd σ 0 z)) * hp
-  rw [cornerOne, cornerOne, hn, hΘ, EuclidShape.exp_two_pi_sub, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.conj_polar]
+  rw [cornerOne, cornerOne, hn, hΘ, Geometry.Euclidean.EuclidShape.exp_two_pi_sub, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.conj_polar]
 
 theorem cornerTwo_refl_two (a b β β' : ℝ) {z : ℂ} (hz : ‖z‖ < 1)
     (hc : Analysis.Parabolic.Energy.timeCutoff a b (hd σ 1 z) = 0 ∨
@@ -194,7 +194,7 @@ theorem cornerTwo_refl_two (a b β β' : ℝ) {z : ℂ} (hz : ‖z‖ < 1)
       ring
     · rw [h1, h2]
       ring
-  rw [cornerTwo, cornerTwo, hn, hΘ, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.conj_polar]
+  rw [cornerTwo, cornerTwo, hn, hΘ, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.conj_polar]
 
 theorem cornerTwo_refl_zero (a b β β' : ℝ) {z : ℂ}
     (hψ : 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re)
@@ -213,7 +213,7 @@ theorem cornerTwo_refl_zero (a b β β' : ℝ) {z : ℂ}
       linear_combination 2 * hp
     · rw [h3, h4]
       linear_combination 2 * (1 - Analysis.Parabolic.Energy.timeCutoff a b (hd σ 1 z)) * hp
-  rw [cornerTwo, cornerTwo, hn, hΘ, EuclidShape.exp_two_pi_sub, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.conj_polar]
+  rw [cornerTwo, cornerTwo, hn, hΘ, Geometry.Euclidean.EuclidShape.exp_two_pi_sub, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.conj_polar]
 
 theorem cornerThree_refl_zero (a b w δ : ℝ) {z : ℂ}
     (hc : Analysis.Parabolic.Energy.timeCutoff a b ‖z‖ = 0 ∨ (nuThree σ w δ z = 0 ∧ nuThree σ w δ (σ.refl 0 z) = 0)) :
@@ -228,7 +228,7 @@ theorem cornerThree_refl_zero (a b w δ : ℝ) {z : ℂ}
       ring
     · rw [h1, h2]
       ring
-  rw [cornerThree, cornerThree, hn, hΘ, EuclidShape.exp_two_pi_sub, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.conj_polar]
+  rw [cornerThree, cornerThree, hn, hΘ, Geometry.Euclidean.EuclidShape.exp_two_pi_sub, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.conj_polar]
 
 theorem cornerThree_refl_one (a b w δ : ℝ) {z : ℂ} (hψ : 0 < ‖z‖ + z.re)
     (h1 : -Real.pi < 2 * σ.θ₃ - discAngle z) (h2 : 2 * σ.θ₃ - discAngle z < Real.pi)
@@ -246,7 +246,7 @@ theorem cornerThree_refl_one (a b w δ : ℝ) {z : ℂ} (hψ : 0 < ‖z‖ + z.r
       linear_combination (-2) * hp
     · rw [h3, h4]
       linear_combination (-2) * (1 - Analysis.Parabolic.Energy.timeCutoff a b ‖z‖) * hp
-  rw [cornerThree, cornerThree, hn, hΘ, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.conj_polar]
+  rw [cornerThree, cornerThree, hn, hΘ, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.conj_polar]
 
 theorem three_halves_lt_re_bridgeOne {z : ℂ} (hz : ‖z‖ < 1) :
     3 / 2 < (bridgeOne σ z).re := by
@@ -286,7 +286,7 @@ theorem angleOneAtOne_le_angleTwoAtOne {z : ℂ} (hz1 : z ∈ domOneThree σ)
     rw [show ((3 / 2 : ℝ) : ℂ) = 3 / 2 by push_cast; ring]; exact (norm_bridgeTwo h hz2).1
   have hr1 := three_halves_lt_re_bridgeOne h hz
   have hr2 := abs_lt.1 (abs_re_bridgeTwo_lt h hz2)
-  exact EuclidShape.halfArg_le_negHalfArg (by linarith [(modOne_mem h hz).1]) hpos1 hpos2
+  exact Geometry.Euclidean.EuclidShape.halfArg_le_negHalfArg (by linarith [(modOne_mem h hz).1]) hpos1 hpos2
     (sq_of_norm_sub hn1) (sq_of_norm_sub hn2) (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hw1)
     (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hw2) (by linarith)
 
@@ -304,7 +304,7 @@ theorem angleTwoAtTwo_le_angleZeroAtTwo {z : ℂ} (hz2 : z ∈ domOneTwo σ)
     exact (norm_bridgeZero h hz0).2
   have hr0 := re_bridgeZero_lt h hz
   have hr2 := abs_lt.1 (abs_re_bridgeTwo_lt h hz2)
-  have := EuclidShape.halfArg_le_negHalfArg (by linarith [(modTwo_mem h hz).1])
+  have := Geometry.Euclidean.EuclidShape.halfArg_le_negHalfArg (by linarith [(modTwo_mem h hz).1])
     (by rw [sub_neg_eq_add]; exact hpos2) (by rw [sub_neg_eq_add]; exact hpos0)
     (sq_of_norm_sub hn2) (sq_of_norm_sub hn0) (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hw2)
     (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hw0) (by linarith)
@@ -323,7 +323,7 @@ theorem angleOneAtThree_le_angleZeroAtThree {z : ℂ} (hz1 : z ∈ domOneThree �
     rw [ofReal_zero, sub_zero]; exact (norm_bridgeZero h hz0).1
   have hr1 := re_bridgeOne_pos h hz
   have hr0 := re_bridgeZero_neg h hz
-  have := EuclidShape.halfArg_le_negHalfArg (by linarith [(modThree_mem h hz).1])
+  have := Geometry.Euclidean.EuclidShape.halfArg_le_negHalfArg (by linarith [(modThree_mem h hz).1])
     (by rw [sub_zero]; exact hpos1) (by rw [sub_zero]; exact hpos0)
     (sq_of_norm_sub hn1) (sq_of_norm_sub hn0) (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hw1)
     (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hw0) (by linarith)

@@ -113,8 +113,8 @@ theorem ckErr_comp_isometry_target (Hs H H' : FiniteVolumeHyperbolicModel.{u})
     (hiso : ∀ p, localPullInner H'.metric e p = H.metric.inner p)
     (U : TopologicalSpace.Opens Hs.Carrier) (f : Hs.Carrier → H'.Carrier)
     (hf : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U) (c : ℝ) (j : ℕ) (p : Hs.Carrier) (hp : p ∈ U) :
-    LongTime.metricPullbackError Hs H.metric c (fun q => e.symm (f q)) j p = LongTime.metricPullbackError Hs H'.metric c f j p := by
-  unfold LongTime.metricPullbackError
+    Geometry.Hyperbolic.ckErr Hs H.metric c (fun q => e.symm (f q)) j p = Geometry.Hyperbolic.ckErr Hs H'.metric c f j p := by
+  unfold Geometry.Hyperbolic.ckErr
   congr 1
   refine iteratedMetricCovariantDerivative_congr_open Hs.metric _ _ U.isOpen ?_ j p hp
   intro q hq

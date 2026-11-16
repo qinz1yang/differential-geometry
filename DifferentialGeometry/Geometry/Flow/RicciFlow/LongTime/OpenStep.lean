@@ -26,7 +26,7 @@ theorem hlow {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeomet
     (Hold : FiniteVolumeHyperbolicModel.{u}) (start : ℝ)
     (mold : ∀ t : ℝ, start ≤ t → Hold.Carrier → (postStage F.observation t).Carrier) (α : ℝ → ℝ)
     (hck0 : ∀ t (ht : start ≤ t), ∀ q ∈ riemannianBallOf Hold.metric Hold.basepoint (2 * (α t)⁻¹),
-      metricPullbackError Hold (postMetric F.observation t) t⁻¹ (mold t ht) 0 q < α t)
+      Geometry.Hyperbolic.ckErr Hold (postMetric F.observation t) t⁻¹ (mold t ht) 0 q < α t)
     {t : ℝ} (ht : start ≤ t) {q : Hold.Carrier}
     (hq : q ∈ riemannianBallOf Hold.metric Hold.basepoint (2 * (α t)⁻¹)) (w : TangentSpace (𝓡 3) q) :
     (1 - α t) * Hold.metric.inner q w w ≤
@@ -95,7 +95,7 @@ theorem open_step {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialG
     (α : ℝ → ℝ) (Ω : TopologicalSpace.Opens (ℝ × Hold.Carrier))
     (hαpos : ∀ t, start ≤ t → 0 < α t) (hanti : AntitoneOn α (Ici start))
     (hck0 : ∀ t (ht : start ≤ t), ∀ q ∈ riemannianBallOf Hold.metric Hold.basepoint (2 * (α t)⁻¹),
-      metricPullbackError Hold (postMetric F.observation t) t⁻¹ (mold t ht) 0 q < α t)
+      Geometry.Hyperbolic.ckErr Hold (postMetric F.observation t) t⁻¹ (mold t ht) 0 q < α t)
     (hball : ∀ t, start ≤ t →
       riemannianBallOf Hold.metric Hold.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t)
     (hpatch : ∀ t (_ : start ≤ t), ∀ x ∈ sourceSlice Ω t,

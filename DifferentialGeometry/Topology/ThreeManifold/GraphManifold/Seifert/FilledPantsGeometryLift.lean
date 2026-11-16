@@ -299,14 +299,14 @@ theorem isLocalDiffeomorphAt_baseLift {f : ℂ → ℂ} {Ψ : ℂ → Circle} {O
   exact eq_zero_of_coords h0 h1' (by exact_mod_cast h2v)
 
 theorem contDiffAt_coneDisc' {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) :
-    ContDiffAt ℝ ∞ (coneDisc v) z :=
+    ContDiffAt ℝ ∞ (Hyperbolic.coneDisc v) z :=
   (contDiffAt_coneDisc hv hz).restrict_scalars ℝ
 
 theorem isLocalDiffeomorphAt_tubeLift {v : ℂ} (hv : 0 < v.im) {μ : ℂ} (hμ : μ ≠ 0) (a : ℤ)
     {P : ℕ} (hP : P ≠ 0) {β : ℂ → ℝ} {O : Set ℂ} (hO : IsOpen O) (hOup : O ⊆ {z | 0 < z.im})
     (hβ : ContDiffOn ℝ ∞ β O) {p : ModelCoordinates} (hp : zOf p ∈ O) :
     IsLocalDiffeomorphAt (𝓡 3) PlaneCircleModel ∞
-      (fun x => (μ * coneDisc v (zOf x) * (eC (a * (x 2 + β (zOf x))) : ℂ),
+      (fun x => (μ * Hyperbolic.coneDisc v (zOf x) * (eC (a * (x 2 + β (zOf x))) : ℂ),
         eC (P * (x 2 + β (zOf x))))) p := by
   set U : Set ModelCoordinates := zOf ⁻¹' O with hUdef
   have hU : IsOpen U := hO.preimage contDiff_zOf.continuous
@@ -315,14 +315,14 @@ theorem isLocalDiffeomorphAt_tubeLift {v : ℂ} (hv : 0 < v.im) {μ : ℂ} (hμ 
     (EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 3)).contDiff
   have ht : ContDiffOn ℝ ∞ (fun x : ModelCoordinates => x 2 + β (zOf x)) U :=
     hproj.contDiffOn.add (hβ.comp contDiff_zOf.contDiffOn hmaps)
-  have hω : ContDiffOn ℝ ∞ (fun x => coneDisc v (zOf x)) U := fun x hx =>
+  have hω : ContDiffOn ℝ ∞ (fun x => Hyperbolic.coneDisc v (zOf x)) U := fun x hx =>
     ((contDiffAt_coneDisc' hv (hOup (hmaps hx))).comp x contDiff_zOf.contDiffAt).contDiffWithinAt
   have hcoe : ContMDiff (𝓡 1) 𝓘(ℝ, ℂ) ∞ (fun w : Circle => (w : ℂ)) := contMDiff_circle_coe
   have hGs : ContMDiffOn (𝓡 3) PlaneCircleModel ∞
-      (fun x => (μ * coneDisc v (zOf x) * (eC (a * (x 2 + β (zOf x))) : ℂ),
+      (fun x => (μ * Hyperbolic.coneDisc v (zOf x) * (eC (a * (x 2 + β (zOf x))) : ℂ),
         eC (P * (x 2 + β (zOf x))))) U := by
     refine ContMDiffOn.prodMk ?_ ?_
-    · have h1 : ContDiffOn ℝ ∞ (fun x => μ * coneDisc v (zOf x)) U := contDiffOn_const.mul hω
+    · have h1 : ContDiffOn ℝ ∞ (fun x => μ * Hyperbolic.coneDisc v (zOf x)) U := contDiffOn_const.mul hω
       have h2 : ContMDiffOn (𝓡 3) 𝓘(ℝ, ℂ) ∞ (fun x => (eC (a * (x 2 + β (zOf x))) : ℂ)) U :=
         hcoe.comp_contMDiffOn (contMDiff_eC.comp_contMDiffOn
           (contDiffOn_const.mul ht).contMDiffOn)
@@ -332,8 +332,8 @@ theorem isLocalDiffeomorphAt_tubeLift {v : ℂ} (hv : 0 < v.im) {μ : ℂ} (hμ 
   have hd := hasDerivAt_coneDisc hv hzp
   set d := (v - conj v) / (zOf p - conj v) ^ 2 with hddef
   have hdne : d ≠ 0 :=
-    div_ne_zero (sub_conj_ne_zero hv hv) (pow_ne_zero _ (sub_conj_ne_zero hv hzp))
-  have hωf : HasFDerivAt (coneDisc v)
+    div_ne_zero (Hyperbolic.sub_conj_ne_zero hv hv) (pow_ne_zero _ (Hyperbolic.sub_conj_ne_zero hv hzp))
+  have hωf : HasFDerivAt (Hyperbolic.coneDisc v)
       ((ContinuousLinearMap.smulRight (1 : ℂ →L[ℂ] ℂ) d).restrictScalars ℝ) (zOf p) :=
     hd.hasFDerivAt.restrictScalars ℝ
   have hβd : HasFDerivAt β (fderiv ℝ β (zOf p)) (zOf p) :=
@@ -360,9 +360,9 @@ theorem isLocalDiffeomorphAt_tubeLift {v : ℂ} (hv : 0 < v.im) {μ : ℂ} (hμ 
     have hPt := Complex.ofReal_eq_zero.mp ((mul_eq_zero.mp h2).resolve_left hne)
     change (P : ℝ) * tw = 0 at hPt
     exact (mul_eq_zero.mp hPt).resolve_left (by exact_mod_cast hP)
-  have h1 : (μ * coneDisc v (zOf p)) * L₁ w +
+  have h1 : (μ * Hyperbolic.coneDisc v (zOf p)) * L₁ w +
       (eC ((a : ℝ) * (p 2 + β (zOf p))) : ℂ) * (μ * (logPointDeriv p w * d)) = 0 := by
-    change (μ * coneDisc v (zOf p)) * L₁ w +
+    change (μ * Hyperbolic.coneDisc v (zOf p)) * L₁ w +
       (eC ((a : ℝ) * (p 2 + β (zOf p))) : ℂ) * (μ * (logPointDeriv p w * d)) = 0 at hw1
     exact hw1
   rw [hL₁v] at h1

@@ -40,7 +40,7 @@ theorem LateCutFamily.exists_eventual_collar_localization
             r < 13 ∧ riemannianBallOf (L.metric j C i) p r ⊆
               (B.collar a).toFun '' {x : CuspHalfSpace | x.2.val 0 < 25} := by
   obtain ⟨N, hN⟩ := L.alternatives (1 / 10000) (by norm_num) (by
-    dsimp only [euclideanThreeUnitBallVolume]
+    dsimp only [Geometry.Riemannian.euclideanThreeUnitBallVolume]
     nlinarith [Real.pi_gt_three])
   refine ⟨N, ?_⟩
   intro j hj C i hi p hp

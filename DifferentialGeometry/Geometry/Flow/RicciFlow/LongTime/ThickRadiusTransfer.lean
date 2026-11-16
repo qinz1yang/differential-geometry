@@ -35,7 +35,7 @@ theorem thick_transfer {P : OrientedThreeStage.{u}} {g : P.Metric}
       riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t)
     (hck : ∀ t (ht : start ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
       ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹),
-        LongTime.metricPullbackError H (postMetric F.observation t) t⁻¹ (map t ht) k p < α t) :
+        Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (map t ht) k p < α t) :
     ∃ w0 : ℝ, 0 < w0 ∧ ∃ T : ℝ, ∀ t (ht : start ≤ t), T ≤ t → ∀ w' : ℝ, 0 < w' → w' ≤ w0 →
       ∀ y ∈ riemannianBallOf H.metric H.basepoint (α t)⁻¹, ∀ r : ℝ, 0 < r →
         curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (hstart.trans_le ht))

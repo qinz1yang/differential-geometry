@@ -44,7 +44,7 @@ theorem exists_curvature_scale_of_signed_ball_lower_bounds
         SectionalBoundedBelowAt (g i) y (-(Hs i ^ 2)⁻¹) := by
   have hmax : Tendsto (fun i => max (η i) 0) atTop (𝓝 0) := by
     simpa only [max_self] using hη.max (tendsto_const_nhds (x := (0 : ℝ)))
-  exact Collapse.exists_curvature_scale_of_ball_lower_bounds g p hL
+  exact Comparison.exists_curvature_scale_of_ball_lower_bounds g p hL
     (fun i => le_max_right (η i) 0) hmax
     (fun i y hy => sectionalBoundedBelowAt_neg_max_zero (hsec i y hy))
 

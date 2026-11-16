@@ -34,7 +34,7 @@ theorem exists_presented_cap_window_scalar_lower_bound (Dcap Dstar : ℝ)
           ∀ x : standardCapWindow D, ‖x.val‖ < Dcap + 1 →
             S.neck.scale / 2 ≤ metricScalarAt E.outputMetric (S.window x) := by
   obtain ⟨ε₀, C, hε₀, _, hbound⟩ :=
-    StandardCap.exists_uniform_window_scalar_bounds_of_metric_close Dstar (Dcap + 1)
+    Geometry.Neck.StandardCap.exists_uniform_window_scalar_bounds_of_metric_close Dstar (Dcap + 1)
       (hD.trans (lt_add_one Dstar))
   refine ⟨ε₀, hε₀, ?_⟩
   intro P Q a s E fixed D m ε hDD hε hm b S hcanonical x hxn

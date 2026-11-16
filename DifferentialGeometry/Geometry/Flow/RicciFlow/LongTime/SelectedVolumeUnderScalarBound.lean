@@ -134,7 +134,7 @@ theorem selected_volume
       rw [div_le_div_iff₀ (by norm_num) (Real.exp_pos 2)]
       have h3 : 0 ≤ w * (r0 / 4) ^ 3 := by positivity
       nlinarith
-  exact ballVolume_recentre_far (H.stageMetric (H.activeStage s) s)
+  exact Geometry.Comparison.Volume.ballVolume_recenter_three_of_sectionalBoundedBelow (H.stageMetric (H.activeStage s) s)
     (RiemannianMetricComplete.of_compact _) _ x hr0 hρ hρr hx hsecs hquarter
 
 end DifferentialGeometry.RicciFlow.LongTime

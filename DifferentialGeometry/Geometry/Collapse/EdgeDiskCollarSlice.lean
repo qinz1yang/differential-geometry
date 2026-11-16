@@ -48,8 +48,8 @@ variable {M : Type*} [mM : MetricSpace M] [ChartedSpace E3 M] [IsManifold 𝓘(�
 
 def EdgeDiskCollarModel.slabRegular (P : EdgeDiskCollarModel g hEnorm Δ σ μ b γ β A ρ F) :
     TopologicalSpace.Opens P.slabOpen :=
-  letI := chartedSpaceTransHomeomorph (M := P.slabOpen) euclideanThreeProdHomeomorph
-  letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := edgeSource_isManifold
+  letI := chartedSpaceTransHomeomorph (M := P.slabOpen) Manifold.euclideanThreeProdHomeomorph
+  letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := Manifold.edgeSource_isManifold
   ⟨{y | Surjective (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ) (fun y : P.slabOpen => P.coord y) y)},
     Ehresmann.isOpen_setOf_surjective_mfderiv P.contMDiff_coord_slab⟩
 
@@ -58,13 +58,13 @@ abbrev EdgeDiskCollarModel.Slice (P : EdgeDiskCollarModel g hEnorm Δ σ μ b γ
 
 theorem EdgeDiskCollarModel.isSubmersionAt_coord_slabRegular
     (P : EdgeDiskCollarModel g hEnorm Δ σ μ b γ β A ρ F) :
-    letI := chartedSpaceTransHomeomorph (M := P.slabOpen) euclideanThreeProdHomeomorph
-    letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := edgeSource_isManifold
+    letI := chartedSpaceTransHomeomorph (M := P.slabOpen) Manifold.euclideanThreeProdHomeomorph
+    letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := Manifold.edgeSource_isManifold
     ∀ x : P.slabRegular, P.coord ((x : P.slabOpen) : M) = 0 →
       Manifold.IsSubmersionAtOfComplement E2 (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ) ∞
         (fun y : P.slabRegular => P.coord ((y : P.slabOpen) : M)) x := by
-  let _ := chartedSpaceTransHomeomorph (M := P.slabOpen) euclideanThreeProdHomeomorph
-  have _ : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := edgeSource_isManifold
+  let _ := chartedSpaceTransHomeomorph (M := P.slabOpen) Manifold.euclideanThreeProdHomeomorph
+  have _ : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := Manifold.edgeSource_isManifold
   intro x _
   have hf : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ) ∞
       (fun y : P.slabRegular => P.coord ((y : P.slabOpen) : M)) :=
@@ -83,24 +83,24 @@ theorem EdgeDiskCollarModel.isSubmersionAt_coord_slabRegular
 @[reducible]
 def EdgeDiskCollarModel.sliceChartedSpace (P : EdgeDiskCollarModel g hEnorm Δ σ μ b γ β A ρ F) :
     ChartedSpace E2 P.Slice :=
-  letI := chartedSpaceTransHomeomorph (M := P.slabOpen) euclideanThreeProdHomeomorph
-  letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := edgeSource_isManifold
+  letI := chartedSpaceTransHomeomorph (M := P.slabOpen) Manifold.euclideanThreeProdHomeomorph
+  letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := Manifold.edgeSource_isManifold
   Topology.Manifold.submersionFiberChartedSpace _ 0 P.isSubmersionAt_coord_slabRegular
 
 theorem EdgeDiskCollarModel.slice_isManifold (P : EdgeDiskCollarModel g hEnorm Δ σ μ b γ β A ρ F) :
     letI := P.sliceChartedSpace
     IsManifold (𝓡 2) ∞ P.Slice := by
-  let _ := chartedSpaceTransHomeomorph (M := P.slabOpen) euclideanThreeProdHomeomorph
-  have _ : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := edgeSource_isManifold
+  let _ := chartedSpaceTransHomeomorph (M := P.slabOpen) Manifold.euclideanThreeProdHomeomorph
+  have _ : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := Manifold.edgeSource_isManifold
   exact Topology.Manifold.submersionFiberIsManifold _ 0 P.isSubmersionAt_coord_slabRegular
 
 theorem EdgeDiskCollarModel.contMDiff_sliceVal (P : EdgeDiskCollarModel g hEnorm Δ σ μ b γ β A ρ F) :
-    letI := chartedSpaceTransHomeomorph (M := P.slabOpen) euclideanThreeProdHomeomorph
+    letI := chartedSpaceTransHomeomorph (M := P.slabOpen) Manifold.euclideanThreeProdHomeomorph
     letI := P.sliceChartedSpace
     ContMDiff (𝓡 2) (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞
       (fun s : P.Slice => ((s.1 : P.slabRegular) : P.slabOpen)) := by
-  let _ := chartedSpaceTransHomeomorph (M := P.slabOpen) euclideanThreeProdHomeomorph
-  have _ : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := edgeSource_isManifold
+  let _ := chartedSpaceTransHomeomorph (M := P.slabOpen) Manifold.euclideanThreeProdHomeomorph
+  have _ : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := Manifold.edgeSource_isManifold
   let _ := P.sliceChartedSpace
   exact contMDiff_subtype_val.comp
     (Topology.Manifold.contMDiff_submersionFiberInclusion _ 0 P.isSubmersionAt_coord_slabRegular)
@@ -116,14 +116,14 @@ theorem EdgeDiskCollarModel.injective_fibreToSlice (P : EdgeDiskCollarModel g hE
   exact congrArg (fun s : P.Slice => ((s.1 : P.slabRegular) : P.slabOpen)) h
 
 theorem EdgeDiskCollarModel.contMDiff_fibreToSlice (P : EdgeDiskCollarModel g hEnorm Δ σ μ b γ β A ρ F) :
-    letI := chartedSpaceTransHomeomorph (M := P.slabOpen) euclideanThreeProdHomeomorph
-    letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := edgeSource_isManifold
+    letI := chartedSpaceTransHomeomorph (M := P.slabOpen) Manifold.euclideanThreeProdHomeomorph
+    letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := Manifold.edgeSource_isManifold
     letI := regularSublevelChartedSpace finrank_real_prod_euclideanTwo P.contMDiff_coord_slab
       P.contMDiff_height_slab P.regular_fibre P.regular_boundary
     letI := P.sliceChartedSpace
     ContMDiff (𝓡∂ (1 + 1)) (𝓡 2) ∞ P.fibreToSlice := by
-  let _ := chartedSpaceTransHomeomorph (M := P.slabOpen) euclideanThreeProdHomeomorph
-  have _ : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := edgeSource_isManifold
+  let _ := chartedSpaceTransHomeomorph (M := P.slabOpen) Manifold.euclideanThreeProdHomeomorph
+  have _ : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := Manifold.edgeSource_isManifold
   let _ := regularSublevelChartedSpace finrank_real_prod_euclideanTwo P.contMDiff_coord_slab
     P.contMDiff_height_slab P.regular_fibre P.regular_boundary
   let _ := P.sliceChartedSpace
@@ -141,15 +141,15 @@ theorem EdgeDiskCollarModel.contMDiff_fibreToSlice (P : EdgeDiskCollarModel g hE
 
 theorem EdgeDiskCollarModel.injective_mfderiv_fibreToSlice
     (P : EdgeDiskCollarModel g hEnorm Δ σ μ b γ β A ρ F) :
-    letI := chartedSpaceTransHomeomorph (M := P.slabOpen) euclideanThreeProdHomeomorph
-    letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := edgeSource_isManifold
+    letI := chartedSpaceTransHomeomorph (M := P.slabOpen) Manifold.euclideanThreeProdHomeomorph
+    letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := Manifold.edgeSource_isManifold
     letI := regularSublevelChartedSpace finrank_real_prod_euclideanTwo P.contMDiff_coord_slab
       P.contMDiff_height_slab P.regular_fibre P.regular_boundary
     letI := P.sliceChartedSpace
     ∀ y : {y : P.slabOpen // P.coord y = 0 ∧ 0 ≤ 4 * Δ - edgeRowHeight Δ F ρ y},
       Injective (mfderiv (𝓡∂ (1 + 1)) (𝓡 2) P.fibreToSlice y) := by
-  let _ := chartedSpaceTransHomeomorph (M := P.slabOpen) euclideanThreeProdHomeomorph
-  have _ : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := edgeSource_isManifold
+  let _ := chartedSpaceTransHomeomorph (M := P.slabOpen) Manifold.euclideanThreeProdHomeomorph
+  have _ : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := Manifold.edgeSource_isManifold
   let _ := regularSublevelChartedSpace finrank_real_prod_euclideanTwo P.contMDiff_coord_slab
     P.contMDiff_height_slab P.regular_fibre P.regular_boundary
   let _ := P.sliceChartedSpace
@@ -169,16 +169,16 @@ theorem EdgeDiskCollarModel.injective_mfderiv_fibreToSlice
   rw [hcomp, ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply, huv]
 
 theorem EdgeDiskCollarModel.exists_sliceChart (P : EdgeDiskCollarModel g hEnorm Δ σ μ b γ β A ρ F) :
-    letI := chartedSpaceTransHomeomorph (M := P.slabOpen) euclideanThreeProdHomeomorph
-    letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := edgeSource_isManifold
+    letI := chartedSpaceTransHomeomorph (M := P.slabOpen) Manifold.euclideanThreeProdHomeomorph
+    letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := Manifold.edgeSource_isManifold
     letI := regularSublevelChartedSpace finrank_real_prod_euclideanTwo P.contMDiff_coord_slab
       P.contMDiff_height_slab P.regular_fibre P.regular_boundary
     letI := P.sliceChartedSpace
     ∃ j : PartialDiffeomorph (𝓡 2) (𝓡 2) E2 P.Slice ∞,
       closedBall (0 : E2) 1 ⊆ j.source ∧
       ∀ z : ClosedCell 2, (((j (z : E2)).1 : P.slabOpen) : M) = ((P.diskModel z).1 : M) := by
-  let _ := chartedSpaceTransHomeomorph (M := P.slabOpen) euclideanThreeProdHomeomorph
-  have _ : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := edgeSource_isManifold
+  let _ := chartedSpaceTransHomeomorph (M := P.slabOpen) Manifold.euclideanThreeProdHomeomorph
+  have _ : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := Manifold.edgeSource_isManifold
   let _ := regularSublevelChartedSpace finrank_real_prod_euclideanTwo P.contMDiff_coord_slab
     P.contMDiff_height_slab P.regular_fibre P.regular_boundary
   let _ := P.sliceChartedSpace
@@ -192,8 +192,8 @@ theorem EdgeDiskCollarModel.exists_sliceChart (P : EdgeDiskCollarModel g hEnorm 
 
 theorem EdgeDiskCollarModel.exists_polarCollar_twoSided (P : EdgeDiskCollarModel g hEnorm Δ σ μ b γ β A ρ F)
     {κ : ℝ} (hκ : 0 < κ) {η : ℝ} (hη0 : 0 < η) (hη1 : η < 1) :
-    letI := chartedSpaceTransHomeomorph (M := P.slabOpen) euclideanThreeProdHomeomorph
-    letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := edgeSource_isManifold
+    letI := chartedSpaceTransHomeomorph (M := P.slabOpen) Manifold.euclideanThreeProdHomeomorph
+    letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := Manifold.edgeSource_isManifold
     letI := regularSublevelChartedSpace finrank_real_prod_euclideanTwo P.contMDiff_coord_slab
       P.contMDiff_height_slab P.regular_fibre P.regular_boundary
     letI := P.sliceChartedSpace
@@ -210,8 +210,8 @@ theorem EdgeDiskCollarModel.exists_polarCollar_twoSided (P : EdgeDiskCollarModel
           ((D z).1 : M) = (((C (z : E2)).1 : P.slabOpen) : M)) ∧
         (∀ z : ClosedCell 2, ‖(z : E2)‖ = 1 → ((D z).1 : M) = ((P.diskModel z).1 : M)) ∧
         (∀ z : ClosedCell 2, ‖(z : E2)‖ ≤ 1 - η → ((D z).1 : M) = ((P.diskModel z).1 : M)) := by
-  let _ := chartedSpaceTransHomeomorph (M := P.slabOpen) euclideanThreeProdHomeomorph
-  have _ : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := edgeSource_isManifold
+  let _ := chartedSpaceTransHomeomorph (M := P.slabOpen) Manifold.euclideanThreeProdHomeomorph
+  have _ : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := Manifold.edgeSource_isManifold
   let _ := regularSublevelChartedSpace finrank_real_prod_euclideanTwo P.contMDiff_coord_slab
     P.contMDiff_height_slab P.regular_fibre P.regular_boundary
   let _ := P.sliceChartedSpace

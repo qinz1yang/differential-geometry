@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus
+open DifferentialGeometry.Topology.Manifold
 open Function
 open scoped Manifold ContDiff
 

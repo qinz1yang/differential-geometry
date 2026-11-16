@@ -105,7 +105,7 @@ theorem uniform_loopFamilyLeastArea_of_uniform_c1
   intro ε hε
   obtain ⟨j₀, hj₀⟩ := harea ε hε
   refine ⟨j₀, fun j hj t ht => ?_⟩
-  simpa only [Width.regularLeastArea, Width.leastArea, hΓseqeq j t ht, hΓeq t ht,
+  simpa only [Geometry.Measure.Area.FreeLoop.regularLeastArea, Geometry.Measure.Area.FreeLoop.leastArea, hΓseqeq j t ht, hΓeq t ht,
     loopFamilyLeastArea] using hj₀ j hj t ht
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

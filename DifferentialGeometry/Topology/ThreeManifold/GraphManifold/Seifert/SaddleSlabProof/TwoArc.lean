@@ -149,8 +149,8 @@ theorem exists_hasArcType {β₁ β₂ : ℝ → AddCircle (1 : ℝ)} {T₂ T : 
     (hβ₂ : ∀ t ∈ Ioo (-T) T, ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ β₂ t)
     (himm₂ : ∀ t ∈ Ioo (-T) T, mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) β₂ t ≠ 0) :
     ∃ s : ℝ, s ^ 2 = 1 ∧ HasArcType β₁ β₂ T₂ s := by
-  obtain ⟨b₁, hb₁, hb₁c, hl₁, hs₁⟩ := exists_lift_of_arc hT₂ hT hβ₁ himm₁
-  obtain ⟨b₂, hb₂, hb₂c, hl₂, hs₂⟩ := exists_lift_of_arc hT₂ hT hβ₂ himm₂
+  obtain ⟨b₁, hb₁, hb₁c, hl₁, hs₁⟩ := Manifold.AddCircle.exists_lift_of_arc hT₂ hT hβ₁ himm₁
+  obtain ⟨b₂, hb₂, hb₂c, hl₂, hs₂⟩ := Manifold.AddCircle.exists_lift_of_arc hT₂ hT hβ₂ himm₂
   obtain ⟨d₁, hd₁, hp₁⟩ := exists_sign_of_monotone hs₁
   obtain ⟨d₂, hd₂, hp₂⟩ := exists_sign_of_monotone hs₂
   exact ⟨d₁ * d₂, by rw [mul_pow, hd₁, hd₂, one_mul], b₁, b₂, d₁, d₂, hd₁, hd₂, rfl, hb₁, hb₂,
@@ -158,13 +158,13 @@ theorem exists_hasArcType {β₁ β₂ : ℝ → AddCircle (1 : ℝ)} {T₂ T : 
 
 def signDiffeo (d : ℝ) :
     Diffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)) (AddCircle (1 : ℝ)) ∞ :=
-  if d = 1 then Diffeomorph.refl _ _ _ else addCircleNeg
+  if d = 1 then Diffeomorph.refl _ _ _ else Manifold.AddCircle.addCircleNeg
 
 theorem signDiffeo_coe {d : ℝ} (hd : d ^ 2 = 1) (x : ℝ) :
     signDiffeo d (x : AddCircle (1 : ℝ)) = ((d * x : ℝ) : AddCircle (1 : ℝ)) := by
   rcases sq_eq_one_cases hd with rfl | rfl
   · simp [signDiffeo]
-  · rw [signDiffeo, ite_eq_right (by norm_num), addCircleNeg_apply, neg_one_mul, AddCircle.coe_neg]
+  · rw [signDiffeo, ite_eq_right (by norm_num), Manifold.AddCircle.addCircleNeg_apply, neg_one_mul, AddCircle.coe_neg]
 
 theorem mul_mem_Icc_of_sq {s t T : ℝ} (hs : s ^ 2 = 1) (ht : t ∈ Icc (-T) T) :
     s * t ∈ Icc (-T) T := by
@@ -354,7 +354,7 @@ theorem exists_addCircle_diffeo_twoArc {β₁ β₂ β'₁ β'₂ : ℝ → AddC
     ⟨by linarith [hu.1, min_le_left δ δ'], by linarith [hu.2, min_le_left δ δ']⟩
   have hJ' : Ioo (-T₃ - δ₀) (L + T₃ + δ₀) ⊆ Ioo (-T₃ - δ') (L + T₃ + δ') := fun u hu =>
     ⟨by linarith [hu.1, min_le_right δ δ'], by linarith [hu.2, min_le_right δ δ']⟩
-  obtain ⟨k₀, hk₀⟩ := exists_addCircle_diffeo_comp_eqOn (b := G) (b' := G') (u₀ := -T₃)
+  obtain ⟨k₀, hk₀⟩ := Manifold.AddCircle.exists_addCircle_diffeo_comp_eqOn (b := G) (b' := G') (u₀ := -T₃)
     (u₁ := L + T₃) isOpen_Ioo (fun u hu => ⟨by linarith [hu.1], by linarith [hu.2]⟩)
     (by linarith) hG.contDiffOn hG'.contDiffOn (fun u hu => hGd u (hJ hu))
     (fun u hu => hGd' u (hJ' hu)) hGlen hGlen'

@@ -129,7 +129,7 @@ theorem hstep {P : OrientedThreeStage.{u}} {g : P.Metric}
       (∀ t, sH ≤ t → riemannianBallOf H.metric H.basepoint (2 * (αH t)⁻¹) ⊆ sourceSlice ΩH t) →
       (∀ t (ht : sH ≤ t), ∀ k : ℕ, k ≤ max K ⌈(αH t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (αH t)⁻¹),
-          LongTime.metricPullbackError H (postMetric F.observation t) t⁻¹ (mapH t ht) k p < αH t) →
+          Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (mapH t ht) k p < αH t) →
       ∀ R : ℝ, ∃ w : ℝ, 0 < w ∧ ∃ T : ℝ, ∀ t (ht : sH ≤ t), T ≤ t →
         ∀ y ∈ riemannianBallOf H.metric H.basepoint R, ∃ r : ℝ, 0 < r ∧
           curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (hsH.trans_le ht))
@@ -153,7 +153,7 @@ theorem hstep {P : OrientedThreeStage.{u}} {g : P.Metric}
         (2 * (α i t)⁻¹) ⊆ sourceSlice (Ω i) t) ∧
       (∀ i t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α i t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (α i t)⁻¹),
-          LongTime.metricPullbackError (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
+          Geometry.Hyperbolic.ckErr (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
       (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice (Ω i) t,
         Nonempty (PersistentModelPatch F (model i) (start i) (α i)
           (sourceSlice (Ω i)) (map i) t x))) →
@@ -166,7 +166,7 @@ theorem hstep {P : OrientedThreeStage.{u}} {g : P.Metric}
         sourceSlice Ω' t) ∧
       (∀ t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(β t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (β t)⁻¹),
-          LongTime.metricPullbackError (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < β t) ∧
+          Geometry.Hyperbolic.ckErr (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < β t) ∧
       (∀ t, start i ≤ t → (sourceSlice (Ω i) t : Set (model i).Carrier) ⊆
         riemannianBallOf (model i).metric (model i).basepoint (2 * β t)⁻¹))) →
               (∃ Td : ℝ, ∀ t (i j : Fin count) (hi : start i ≤ t) (hj : start j ≤ t), Td ≤ t → i ≠ j →
@@ -184,7 +184,7 @@ theorem hstep {P : OrientedThreeStage.{u}} {g : P.Metric}
           riemannianBallOf H.metric H.basepoint (2 * (αH t)⁻¹) ⊆ sourceSlice ΩH t) ∧
         (∀ t (ht : sH ≤ t), ∀ k : ℕ, k ≤ max K ⌈(αH t)⁻¹⌉₊ →
           ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (αH t)⁻¹),
-            metricPullbackError H (postMetric F.observation t) t⁻¹ (mapH t ht) k p < αH t) ∧
+            Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (mapH t ht) k p < αH t) ∧
         (∀ Ω' : TopologicalSpace.Opens (ℝ × H.Carrier), Ω' ≤ ΩH →
           ∀ t (_ht : sH ≤ t), ∀ x ∈ sourceSlice Ω' t,
             Nonempty (PersistentModelPatch F H sH αH (sourceSlice Ω') mapH t x)) ∧
@@ -205,7 +205,7 @@ theorem hstep {P : OrientedThreeStage.{u}} {g : P.Metric}
             (∀ t, sH ≤ t → riemannianBallOf H.metric H.basepoint (2 * (αn t)⁻¹) ⊆ sourceSlice Ωn t) ∧
             (∀ t (ht : sH ≤ t), ∀ k : ℕ, k ≤ max K ⌈(αn t)⁻¹⌉₊ →
               ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (αn t)⁻¹),
-                LongTime.metricPullbackError H (postMetric F.observation t) t⁻¹ (mapH t ht) k p < αn t) ∧
+                Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (mapH t ht) k p < αn t) ∧
             (∀ t (_ht : sH ≤ t), ∀ x ∈ sourceSlice Ωn t,
               Nonempty (PersistentModelPatch F H sH αn (sourceSlice Ωn) mapH t x)) ∧
             (∃ (β : ℝ → ℝ) (Ω' : TopologicalSpace.Opens (ℝ × (H).Carrier)),
@@ -217,7 +217,7 @@ theorem hstep {P : OrientedThreeStage.{u}} {g : P.Metric}
         sourceSlice Ω' t) ∧
       (∀ t (ht : sH ≤ t), ∀ k : ℕ, k ≤ max K ⌈(β t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (H).metric (H).basepoint (2 * (β t)⁻¹),
-          LongTime.metricPullbackError (H) (postMetric F.observation t) t⁻¹ (mapH t ht) k p < β t) ∧
+          Geometry.Hyperbolic.ckErr (H) (postMetric F.observation t) t⁻¹ (mapH t ht) k p < β t) ∧
       (∀ t, sH ≤ t → (sourceSlice Ωn t : Set (H).Carrier) ⊆
         riemannianBallOf (H).metric (H).basepoint (2 * β t)⁻¹)) ∧
             ∃ Td : ℝ, ∀ t (i : Fin count) (hi : start i ≤ t) (hn : sH ≤ t), Td ≤ t →
@@ -230,7 +230,7 @@ theorem hstep {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨c1, c2, c3, c4, c5, c6, c7, c8, c9⟩ := hH
   have c7' : ∀ t (ht : sH ≤ t), ∀ k : ℕ, k ≤ max K ⌈(αH t)⁻¹⌉₊ →
       ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (αH t)⁻¹),
-        LongTime.metricPullbackError H (postMetric F.observation t) t⁻¹ (mapH t ht) k p < αH t := c7
+        Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (mapH t ht) k p < αH t := c7
   have hlow := HLOW H sH hsH αH ΩH mapH c1 c3 c4 c5 c6 c7'
   obtain ⟨L, U, hU, hUt, hLpos, hLmono, hLinf, hLa, Td, hTd⟩ :=
     DifferentialGeometry.Analysis.ParameterSelection.exists_slow_radius
@@ -270,7 +270,7 @@ theorem hstep {P : OrientedThreeStage.{u}} {g : P.Metric}
     nlinarith
   refine ⟨fun t => 2 / L t, Ωn, fun t _ => div_pos two_pos (hLpos t), ?_, ?_,
     fun t ht => (c4 t ht).mono (hsub t),
-    fun t ht => isSmoothEmbedding_restrict_open (mapH t ht) (sourceSlice ΩH t)
+    fun t ht => Geometry.Metric.Pullback.isSmoothEmbedding_restrict_open (mapH t ht) (sourceSlice ΩH t)
       (sourceSlice Ωn t) (hsub t) (c5 t ht), ?_, ?_, ?_,
     ⟨αH, ΩH, c1, c3, c4, c5, c6, c7', fun t ht => by
       rw [hsl t ht]; exact riemannianBallOf_mono _ _ (hLa t ht)⟩, Td, ?_⟩

@@ -345,7 +345,7 @@ theorem exists_twistedCoverTrivialization
     rw [Subtype.ext_iff]
     exact hrel x y
   obtain ⟨V, hb, e, he⟩ :=
-    DifferentialGeometry.Geometry.Fibration.exists_fibreBundle_of_freeInvolution
+    Fibration.exists_fibreBundle_of_freeInvolution
       (IP := mobiusCoverBaseModel) (IF := 𝓡 1) (IM := SurfaceModel.model mobiusSurface.{u}.kind)
       (IC := C.model) (B := MobiusCoverBase) (F := Circle)
       (M := mobiusSurface.{u}.Carrier) (C := (⊤ : TopologicalSpace.Opens C.Carrier))

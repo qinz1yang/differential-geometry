@@ -26,7 +26,7 @@ def RegularSlice.componentMetric {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 def hasThinVolumeGeometry (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (w : ℝ) : Prop :=
-  (W.model.boundary W.Carrier = ∅ ∧ ∀ p, volumeCollapsedAtCurvatureScale g w p) ∨
+  (W.model.boundary W.Carrier = ∅ ∧ ∀ p, Geometry.Riemannian.volumeCollapsedAtCurvatureScale g w p) ∨
     (Nonempty (NearlyCuspidalBoundary W g (K + 4) w) ∧ boundaryVolumeCollapsed W g w)
 
 inductive HyperbolicOrThin {M : ConnectedClosedOrientedManifold.{u} 3}
@@ -64,7 +64,7 @@ structure LateCutFamily {P : OrientedThreeStage.{u}} {g : P.Metric}
       (range (fun x : Torus => ((decomposition j C).reconstructionAtlas.torusInPrime
         (decomposition j C).reconstruction s x).val))
   finite_scales : ∀ j C i, thin j C i → ∀ p, curvatureRadius (metric j C i) p ≠ ⊤
-  alternatives : ∀ w : ℝ, 0 < w → w < euclideanThreeUnitBallVolume →
+  alternatives : ∀ w : ℝ, 0 < w → w < Geometry.Riemannian.euclideanThreeUnitBallVolume →
     ∃ N : ℕ, ∀ j, N ≤ j → ∀ C,
       Nonempty ((i : Fin (decomposition j C).components.count) →
         HyperbolicOrThin (decomposition j C) (metric j C) (thin j C) K w i)
@@ -84,7 +84,7 @@ instance (L : LateCutFamily F K slices) (j : ℕ) : Finite (L.thinIndex j) := by
   infer_instance
 
 def hasEventualDerivativeBounds (L : LateCutFamily F K slices) : Prop :=
-  ∀ w : ℝ, 0 < w → w < euclideanThreeUnitBallVolume →
+  ∀ w : ℝ, 0 < w → w < Geometry.Riemannian.euclideanThreeUnitBallVolume →
     ∃ N : ℕ, ∃ C : ℝ, 0 < C ∧
       ∀ j, N ≤ j → ∀ c i, L.thin j c i →
       ∀ (p : ((L.decomposition j c).component i).Carrier) (r : ℝ), 0 < r →
@@ -95,7 +95,7 @@ def hasEventualDerivativeBounds (L : LateCutFamily F K slices) : Prop :=
 
 theorem exists_common_control (L : LateCutFamily F K slices) (h : L.hasEventualDerivativeBounds) :
     ∃ A : ℝ → ℝ, (∀ w, 0 < w → 0 < A w) ∧
-      ∀ j C i, L.thin j C i → ∀ w, 0 < w → curvatureDerivativesControlled (L.metric j C i) K A w := by
+      ∀ j C i, L.thin j C i → ∀ w, 0 < w → Geometry.Riemannian.curvatureDerivativesControlled (L.metric j C i) K A w := by
   obtain ⟨A, hA, hcontrol⟩ := exists_common_curvature_derivative_bound_of_eventual K L.thinIndex
     (fun j i => (L.decomposition j i.1).component i.2.val)
     (fun j i => L.metric j i.1 i.2.val) (by
@@ -108,7 +108,7 @@ end LateCutFamily
 
 theorem hasThinVolumeGeometry.collapseHypotheses {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {w : ℝ} {A : ℝ → ℝ}
-    (h : hasThinVolumeGeometry W g K w) (hcontrol : curvatureDerivativesControlled g K A w) :
+    (h : hasThinVolumeGeometry W g K w) (hcontrol : Geometry.Riemannian.curvatureDerivativesControlled g K A w) :
     staticCollapseHypotheses W g K A w := by
   rcases h with h | ⟨⟨B⟩, hv⟩
   · exact Or.inl ⟨h.1, h.2, hcontrol⟩
@@ -121,7 +121,7 @@ def HyperbolicOrThin.toHyperbolicOrCollapsed {M : ConnectedClosedOrientedManifol
     (h : HyperbolicOrThin D metric thin K w i)
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier) (A : ℝ → ℝ)
     (hinduced : isInducedCutMetric g D i (metric i))
-    (hcontrol : thin i → curvatureDerivativesControlled (metric i) K A w) :
+    (hcontrol : thin i → Geometry.Riemannian.curvatureDerivativesControlled (metric i) K A w) :
     HyperbolicOrCollapsed g D K A w i := by
   cases h with
   | hyperbolic _ geometry model_eq => exact .hyperbolic geometry model_eq
@@ -132,8 +132,8 @@ theorem LateCutFamily.exists_late_tests_of_derivative_bounds
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {K : ℕ} {slices : ℕ → RegularSlice F.observation}
     (L : LateCutFamily F K slices) (h : L.hasEventualDerivativeBounds) :
-    ∃ A : ℝ → ℝ, (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) ∧
-      ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → ∃ N : ℕ, ∀ j, N ≤ j → ∀ C,
+    ∃ A : ℝ → ℝ, (∀ w, 0 < w → w < Geometry.Riemannian.euclideanThreeUnitBallVolume → 0 < A w) ∧
+      ∀ w, 0 < w → w < Geometry.Riemannian.euclideanThreeUnitBallVolume → ∃ N : ℕ, ∀ j, N ≤ j → ∀ C,
         Nonempty ((i : Fin (L.decomposition j C).components.count) →
           HyperbolicOrCollapsed ((slices j).componentMetric C) (L.decomposition j C) K A w i) := by
   obtain ⟨A, hA, hbound⟩ := L.exists_common_control h

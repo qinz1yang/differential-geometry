@@ -38,7 +38,7 @@ theorem pointSoulCoreSublevel_sphereOuter :
   let b₀ : Fin 0 → ℝ := 0
   let D : Diffeomorph (𝓘(ℝ, Fin 0 → ℝ).prod 𝓘(ℝ, E3)) I3
       (TotalSpace E3 (Trivial (Fin 0 → ℝ) E3)) E3 ∞ :=
-    ZeroModel.trivialPointDiffeomorph (IB := 𝓘(ℝ, Fin 0 → ℝ)) (B := Fin 0 → ℝ) (E := E3) b₀
+    VectorBundle.trivialPointDiffeomorph (IB := 𝓘(ℝ, Fin 0 → ℝ)) (B := Fin 0 → ℝ) (E := E3) b₀
   refine ⟨E3, inferInstance, inferInstance, inferInstance, Trivial (Fin 0 → ℝ) E3,
     inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
     inferInstance, D, hd, 1, one_pos, (cycleBallAmbient true).symm, ?_, ?_, ?_⟩
@@ -57,7 +57,7 @@ theorem pointSoulCoreSublevel_sphereOuter :
     · intro hy
       refine ⟨y, mem_closedBall_zero_iff.mpr hy, ?_⟩
       exact hl y
-  · exact ZeroModel.exists_closedCell_diffeomorph_discCore_of_subsingleton (m := 2) hd h0 D 1
+  · exact VectorBundle.exists_closedCell_diffeomorph_discCore_of_subsingleton (m := 2) hd h0 D 1
       one_pos
 
 theorem nonempty_selectedSmoothCore_sphereOuter :

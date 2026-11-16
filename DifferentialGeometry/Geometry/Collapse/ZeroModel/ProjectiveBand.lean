@@ -26,7 +26,7 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Collapse.ZeroModel.Projective
 
-open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Collapse.ZeroModel.SpaceForm
+open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.VectorBundle.RankOneQuotient
 
 universe u
@@ -158,9 +158,9 @@ theorem contMDiffAt_orbitLift_rpDown {EN : Type*} [NormedAddCommGroup EN] [Norme
     [TopologicalSpace N] [ChartedSpace HN N] (f : S3 → N)
     (hf : ∀ x y, rpGroup.projection x = rpGroup.projection y → f x = f y) (x : S3)
     (hx : ContMDiffAt (𝓡 3) J ∞ f x) :
-    ContMDiffAt (𝓡 3) J ∞ (fun y => orbitLift rpGroup f hf (rpDown.{u} y))
+    ContMDiffAt (𝓡 3) J ∞ (fun y => SphericalSpaceFormGroup.orbitLift rpGroup f hf (rpDown.{u} y))
       (rpUp (rpGroup.projection x)) := by
-  have h := contMDiffAt_orbitLift rpGroup f hf x hx
+  have h := SphericalSpaceFormGroup.contMDiffAt_orbitLift rpGroup f hf x hx
   rw [← rpDown_rpUp.{u} (rpGroup.projection x)] at h
   exact h.comp _ (contMDiff_rpDown _)
 
@@ -173,7 +173,7 @@ theorem bandSphere_invariant (x y : S3) (h : rpGroup.projection x = rpGroup.proj
   · simp [bandSphere]
 
 def bandFn (y : projectiveThreeSpaceLift.{u}.Carrier) : ℝ :=
-  orbitLift rpGroup bandSphere bandSphere_invariant (rpDown y)
+  SphericalSpaceFormGroup.orbitLift rpGroup bandSphere bandSphere_invariant (rpDown y)
 
 theorem bandFn_rpUp (x : S3) : bandFn.{u} (rpUp (rpGroup.projection x)) = (x : E4) 3 ^ 2 := by
   rw [bandFn, rpDown_rpUp]
@@ -254,7 +254,7 @@ theorem mfderiv_bandFn_ne_zero {E' : Type*} [NormedAddCommGroup E'] [NormedSpace
       ((Real.hasDerivAt_sin 0).const_mul ‖h‖)).pow 2
     convert h1 using 1
     simp
-  apply DifferentialGeometry.Geometry.Collapse.mfderiv_ne_zero_of_curve
+  apply Manifold.mfderiv_ne_zero_of_curve
     ((e.contMDiff_transContinuousLinearEquiv_left.mpr contMDiff_bandFn).mdifferentiableAt
       (by simp)) hγ0
     ((e.contMDiff_transContinuousLinearEquiv_right.mpr hγ).mdifferentiable (by simp) 0) hD
@@ -393,7 +393,7 @@ theorem projSphereMap_invariant (ν : S2 → TotalSpace F V)
 
 def projInvMap (ν : S2 → TotalSpace F V) (hνneg : ∀ x, ν (-x) = ⟨(ν x).proj, -(ν x).2⟩)
     (y : projectiveThreeSpaceLift.{u}.Carrier) : TotalSpace F V :=
-  orbitLift rpGroup (projSphereMap ν) (projSphereMap_invariant ν hνneg) (rpDown y)
+  SphericalSpaceFormGroup.orbitLift rpGroup (projSphereMap ν) (projSphereMap_invariant ν hνneg) (rpDown y)
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace B]
   [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V] in

@@ -38,7 +38,7 @@ theorem EdgeBundle.edge_interval_product (P : EdgeBundle W) (β : Icc (0 : ℝ) 
       (∀ t, range (fun w => H.map (w, t)) = P.disk (β t)) ∧
       (∀ t, (fun w => H.map (w, t)) '' diskRim = P.rim (β t)) := by
   obtain ⟨V, φ, ε, hV, hε, hrange, hφ, hφβ, hφinj, hφs, hφV, hK⟩ :=
-    exists_axialCoordinate β hβ.contMDiff hβ.isEmbedding.injective
+    Manifold.OneManifold.exists_axialCoordinate β hβ.contMDiff hβ.isEmbedding.injective
       (fun t => hβ.isImmersion.mfderiv_injective (by simp) t)
   let _ := DifferentialGeometry.Manifold.interiorChartedSpace W.model ∞
     (M := W.pieceInterior (edgeSlab P V hV))
@@ -62,7 +62,7 @@ theorem EdgeBundle.edge_interval_product (P : EdgeBundle W) (β : Icc (0 : ℝ) 
     rw [← hx]
     exact ⟨⟨x.2, by rw [hxc]; exact hβV _⟩, P.source_interior x.2⟩
   obtain ⟨D, hDφ, hDemb⟩ :=
-    exists_interiorLift_isSmoothEmbedding W (edgeSlab P V hV) hφ₀ hφ₀Y
+    CompactCarrier.exists_interiorLift_isSmoothEmbedding W (edgeSlab P V hV) hφ₀ hφ₀Y
   have hDsm := hDemb.contMDiff
   have hDinj := hDemb.isEmbedding.injective
   have hDimm := fun w => hDemb.isImmersion.mfderiv_injective (by simp) w

@@ -71,7 +71,7 @@ theorem H_envelope_eventually :
         (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier),
         (∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δ₀ n)) →
         (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δ₀ n)) →
-        ∀ {Λ w : ℝ}, 0 < Λ → 0 < w → w < euclideanThreeUnitBallVolume / 4 →
+        ∀ {Λ w : ℝ}, 0 < Λ → 0 < w → w < Riemannian.euclideanThreeUnitBallVolume / 4 →
           ∀ᶠ n : ℕ in atTop, ∀ p q : (W n).Carrier,
             firstVolumeScale (g n) p w - Λ / 2 * (riemannianEDistOf (g n) p q).toReal ≤
               firstVolumeScale (g n) q (w / (2 * (1 + 2 / Λ) ^ 3)) := by

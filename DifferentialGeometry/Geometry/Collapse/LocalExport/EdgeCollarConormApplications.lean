@@ -48,9 +48,9 @@ theorem EdgeFamily.collar_conorm
       ∀ y ∈ ball x (100 * (ρ x / ρ j)), ∀ ξ : EuclideanSpace ℝ (Fin 2), ‖ξ‖ = 1 →
         ∃ W : TangentSpace 𝓘(ℝ, E3) y, gR.inner y W W = 1 ∧
           (1 - (γc + βc)) / (ρ x / ρ j) < inner ℝ (mvfderiv (I := 𝓘(ℝ, E3))
-            (edgeReferenceCoordinates ![c.coord, fun z => Fs z / ρ j / (ρ z / ρ j)]) y W) ξ ∧
+            (Comparison.Toponogov.edgeReferenceCoordinates ![c.coord, fun z => Fs z / ρ j / (ρ z / ρ j)]) y W) ξ ∧
           9 / 10 < inner ℝ (mvfderiv (I := 𝓘(ℝ, E3))
-            (edgeReferenceCoordinates ![c.coord, fun z => Fs z / ρ j / (ρ z / ρ j)]) y W) ξ := by
+            (Comparison.Toponogov.edgeReferenceCoordinates ![c.coord, fun z => Fs z / ρ j / (ρ z / ρ j)]) y W) ξ := by
   have hcc0 := Fe.chart_center j hj
   intro c Fs hMc gR x hx hη hF1 hF2
   let _ := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -89,11 +89,11 @@ theorem collar_conorm
     ∀ x ∈ ball j (100 * Δ), |c.coord x| < 5 * Δ →
       39 / 10 * Δ < Fs x / ρ j / (ρ x / ρ j) → Fs x / ρ j / (ρ x / ρ j) < 41 / 10 * Δ →
       Function.Surjective (mvfderiv (I := 𝓘(ℝ, E3))
-        (edgeReferenceCoordinates ![c.coord, fun z => Fs z / ρ j / (ρ z / ρ j)]) x) ∧
+        (Comparison.Toponogov.edgeReferenceCoordinates ![c.coord, fun z => Fs z / ρ j / (ρ z / ρ j)]) x) ∧
       ∀ ξ : EuclideanSpace ℝ (Fin 2), ‖ξ‖ = 1 →
         ∃ W : TangentSpace 𝓘(ℝ, E3) x, gR.inner x W W = 1 ∧
           9 / 10 < inner ℝ (mvfderiv (I := 𝓘(ℝ, E3))
-            (edgeReferenceCoordinates ![c.coord, fun z => Fs z / ρ j / (ρ z / ρ j)]) x W) ξ := by
+            (Comparison.Toponogov.edgeReferenceCoordinates ![c.coord, fun z => Fs z / ρ j / (ρ z / ρ j)]) x W) ξ := by
   intro c Fs hMc gR x hx hη ht1 ht2
   obtain ⟨hη', hF1, hF2⟩ := collar_mem_band hΔ hη ht1 ht2
   obtain ⟨-, h⟩ := L.edge.collar_conorm hγc hγc1 hβc1 hj x hx hη' hF1 hF2
@@ -109,18 +109,18 @@ theorem collar_conorm
   have hco : ∀ ξ : EuclideanSpace ℝ (Fin 2), ‖ξ‖ = 1 →
       ∃ W : TangentSpace 𝓘(ℝ, E3) x, gR.inner x W W = 1 ∧
         9 / 10 < inner ℝ (mvfderiv (I := 𝓘(ℝ, E3))
-          (edgeReferenceCoordinates ![c.coord, fun z => Fs z / ρ j / (ρ z / ρ j)]) x W) ξ :=
+          (Comparison.Toponogov.edgeReferenceCoordinates ![c.coord, fun z => Fs z / ρ j / (ρ z / ρ j)]) x W) ξ :=
     fun ξ hξ => by
       obtain ⟨W, hW, -, h9⟩ := h x hxx ξ hξ
       exact ⟨W, hW, h9⟩
   refine ⟨?_, hco⟩
   refine surjective_of_conorm_pos (mvfderiv (I := 𝓘(ℝ, E3))
-    (edgeReferenceCoordinates ![c.coord, fun z => Fs z / ρ j / (ρ z / ρ j)]) x).toLinearMap
+    (Comparison.Toponogov.edgeReferenceCoordinates ![c.coord, fun z => Fs z / ρ j / (ρ z / ρ j)]) x).toLinearMap
     (fun ξ hξ => ?_)
   obtain ⟨W, -, h9⟩ := hco ξ hξ
   exact ⟨W, by
     change 0 < inner ℝ (mvfderiv (I := 𝓘(ℝ, E3))
-      (edgeReferenceCoordinates ![c.coord, fun z => Fs z / ρ j / (ρ z / ρ j)]) x W) ξ
+      (Comparison.Toponogov.edgeReferenceCoordinates ![c.coord, fun z => Fs z / ρ j / (ρ z / ρ j)]) x W) ξ
     linarith⟩
 
 end DifferentialGeometry.Geometry.Collapse

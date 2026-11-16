@@ -84,7 +84,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.rmNormSq_roundCylinder (y : Ne
     congr 1
     exact mul_comm _ _
   rw [hprod, normSq0S_metricRm04At_productReal,
-    DifferentialGeometry.Geometry.normSq0S_metricRm04At_eq_sq_of_finrank_two (by simp), metricScalarAt_scaleMetric,
+    Geometry.Curvature.metricRm_normSq_eq_scalar_sq_of_finrank_two (by simp), metricScalarAt_scaleMetric,
     metricScalarAt_roundMetric_eq (by norm_num)]
   norm_num
 

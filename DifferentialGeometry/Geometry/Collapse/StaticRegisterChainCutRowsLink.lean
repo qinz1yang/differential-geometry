@@ -28,7 +28,7 @@ namespace ClosedChainOrientedRowsSource
 
 variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-  {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+  {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
   (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
 
 abbrev ZeroCentreIndex : Type :=
@@ -58,7 +58,7 @@ end ClosedChainOrientedRowsSource
 
 structure ClosedRowsLinkAtChoice {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
     (D : ClosedCutChoice S B) (Rw : Rows W (BoundaryTori.empty W)) : Prop where
   zero : ZeroLink M.ψ.toEquiv Rw.zero S.zeroDomain S.zeroInnerBall S.zeroOuterBall S.zero
@@ -72,7 +72,7 @@ structure ClosedRowsLinkAtChoice {K : ℕ} {T : ClosedStaticThresholds (earlyDat
 
 def ClosedRowsLink {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
     (Rw : Rows W (BoundaryTori.empty W)) : Prop :=
   ∃ D : ClosedCutChoice S B, ClosedRowsLinkAtChoice S B D Rw
@@ -81,7 +81,7 @@ namespace ClosedRowsLinkAtChoice
 
 variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-  {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+  {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
   {S : ClosedChainOrientedRowsSource K R M δ εr Λz} {B : ClosedStageBases S}
   {D : ClosedCutChoice S B} {Rw : Rows W (BoundaryTori.empty W)}
 

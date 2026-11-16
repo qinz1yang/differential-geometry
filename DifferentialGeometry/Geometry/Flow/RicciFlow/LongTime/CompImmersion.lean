@@ -23,11 +23,11 @@ universe u
 theorem ckErr0_no_degenerate (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (g' : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (f : H.Carrier → N) (q : H.Carrier)
-    (hq : metricPullbackError H g' c f 0 q < 1) (v : TangentSpace (𝓡 3) q) (hv : v ≠ 0)
+    (hq : Geometry.Hyperbolic.ckErr H g' c f 0 q < 1) (v : TangentSpace (𝓡 3) q) (hv : v ≠ 0)
     (hle : c * g'.inner (f q) (mfderiv (𝓡 3) (𝓡 3) f q v) (mfderiv (𝓡 3) (𝓡 3) f q v) ≤ 0) :
     False := by
   have hpos : 0 < H.metric.inner q v v := H.metric.pos q v hv
-  unfold metricPullbackError at hq
+  unfold Geometry.Hyperbolic.ckErr at hq
   have hCS := abs_tensor02_apply_le_norm_mul (E := EuclideanSpace ℝ (Fin 3))
     (I := 𝓡 3) (M := H.Carrier) H.metric
     (iteratedMetricCovariantDerivative H.metric 2
@@ -58,7 +58,7 @@ theorem ckErr0_no_degenerate (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
 theorem ckErr0_immersion (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (g' : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (f : H.Carrier → N) (q : H.Carrier)
-    (hq : metricPullbackError H g' c f 0 q < 1) :
+    (hq : Geometry.Hyperbolic.ckErr H g' c f 0 q < 1) :
     0 < c ∧ Function.Injective (mfderiv (𝓡 3) (𝓡 3) f q) := by
   refine ⟨?_, ?_⟩
   · by_contra hc

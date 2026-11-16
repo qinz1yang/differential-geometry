@@ -24,7 +24,7 @@ theorem closed_static_thresholds_of_rows (K : ℕ) (hK : 10 ≤ K) (A : ℝ → 
     (hA : ∀ x, 0 < x → 0 < A x)
     (hrows : ∀ (T : ClosedStaticThresholds (earlyDataShared K))
       (R : ClosedStaticRegister (earlyDataShared K) T) (V : CompactCarrier.{u})
-      (gV : SmoothRiemannianMetric V.model V.Carrier) (M : ClosedModel V gV) (δ εr Λz : ℝ),
+      (gV : SmoothRiemannianMetric V.model V.Carrier) (M : Boundary.ClosedModel V gV) (δ εr Λz : ℝ),
       (∀ x₀ : M.X, ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀) →
         Nonempty (Rows V (BoundaryTori.empty V)))
     (hbseq : ∃ δStar : ℝ, 0 < δStar ∧

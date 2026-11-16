@@ -50,24 +50,24 @@ theorem exists_partialDiffeomorph_projection_translate_of_diagonalModel
     ∃ Phi : PartialDiffeomorph CI I Cylinder F.M ∞,
       Phi.toPartialEquiv.source = Set.univ ×ˢ Set.Ioi (-R) ∧
       Phi.toPartialEquiv.target =
-        (C.projection ∘ cylinderLineTranslation R) '' (Set.univ ×ˢ Set.Ioi (-R)) ∧
-      Phi.toFun = C.projection ∘ cylinderLineTranslation R := by
+        (C.projection ∘ Metric.Cylinder.cylinderLineTranslation R) '' (Set.univ ×ˢ Set.Ioi (-R)) ∧
+      Phi.toFun = C.projection ∘ Metric.Cylinder.cylinderLineTranslation R := by
   obtain ⟨d, hd⟩ := hmodel.1
   have hlocal : IsLocalDiffeomorph CI I ∞
-      (C.projection ∘ cylinderLineTranslation R) :=
+      (C.projection ∘ Metric.Cylinder.cylinderLineTranslation R) :=
     isLocalDiffeomorph_comp C.projection_local
-      (cylinderLineTranslation R).isLocalDiffeomorph
-  have hinj : Set.InjOn (C.projection ∘ cylinderLineTranslation R)
+      (Metric.Cylinder.cylinderLineTranslation R).isLocalDiffeomorph
+  have hinj : Set.InjOn (C.projection ∘ Metric.Cylinder.cylinderLineTranslation R)
       (Set.univ ×ˢ Set.Ioi (-R)) := by
     intro p hp q hq heq
     have hquot :
-        CylinderDiagonalQuotient.proj (cylinderLineTranslation R p) =
-          CylinderDiagonalQuotient.proj (cylinderLineTranslation R q) := by
+        CylinderDiagonalQuotient.proj (Metric.Cylinder.cylinderLineTranslation R p) =
+          CylinderDiagonalQuotient.proj (Metric.Cylinder.cylinderLineTranslation R q) := by
       apply d.injective
       exact (hd _).trans (heq.trans (hd _).symm)
     rcases (CylinderDiagonalQuotient.proj_eq_iff
-      (cylinderLineTranslation R p) (cylinderLineTranslation R q)).mp hquot with h | h
-    · exact (cylinderLineTranslation R).injective h.symm
+      (Metric.Cylinder.cylinderLineTranslation R p) (Metric.Cylinder.cylinderLineTranslation R q)).mp hquot with h | h
+    · exact (Metric.Cylinder.cylinderLineTranslation R).injective h.symm
     · have hps : -R < p.2 := hp.2
       have hqs : -R < q.2 := hq.2
       have hs := congrArg Prod.snd h
@@ -81,21 +81,21 @@ theorem exists_partialDiffeomorph_projection_translate_of_diagonalModel
 
 theorem mfderiv_projection_comp_lineTranslation
     (R : ℝ) (y : S) (s : ℝ) (v : TangentSpace (𝓡 2) y) (a : ℝ) :
-    mfderiv CI I (C.projection ∘ cylinderLineTranslation R) (y, s) (v, a) =
+    mfderiv CI I (C.projection ∘ Metric.Cylinder.cylinderLineTranslation R) (y, s) (v, a) =
       mfderiv CI I C.projection (y, s + R) (v, a) := by
   rw [mfderiv_comp_apply (y, s)
     (C.projection_local.contMDiff.mdifferentiable (by decide)
-      (cylinderLineTranslation R (y, s)))
-    ((cylinderLineTranslation R).mdifferentiable (by decide) (y, s)) (v, a),
-    mfderiv_cylinderLineTranslation, cylinderLineTranslation_apply]
+      (Metric.Cylinder.cylinderLineTranslation R (y, s)))
+    ((Metric.Cylinder.cylinderLineTranslation R).mdifferentiable (by decide) (y, s)) (v, a),
+    Metric.Cylinder.mfderiv_cylinderLineTranslation, Metric.Cylinder.cylinderLineTranslation_apply]
   rfl
 
 theorem projection_translate_metric
     (R t : ℝ) (ht : t ≤ 0) (y : S) (s : ℝ)
     (v w : TangentSpace (𝓡 2) y) (a b : ℝ) :
-    (F.S.family.metric t).inner ((C.projection ∘ cylinderLineTranslation R) (y, s))
-        (mfderiv CI I (C.projection ∘ cylinderLineTranslation R) (y, s) (v, a))
-        (mfderiv CI I (C.projection ∘ cylinderLineTranslation R) (y, s) (w, b)) =
+    (F.S.family.metric t).inner ((C.projection ∘ Metric.Cylinder.cylinderLineTranslation R) (y, s))
+        (mfderiv CI I (C.projection ∘ Metric.Cylinder.cylinderLineTranslation R) (y, s) (v, a))
+        (mfderiv CI I (C.projection ∘ Metric.Cylinder.cylinderLineTranslation R) (y, s) (w, b)) =
       (2 * (C.extinctionTime - t)) * (gS).inner y v w + a * b := by
   rw [C.mfderiv_projection_comp_lineTranslation, C.mfderiv_projection_comp_lineTranslation]
   exact C.projection_metric t ht y (s + R) v w a b

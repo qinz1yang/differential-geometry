@@ -33,7 +33,7 @@ theorem lRegularizedLagrangian_forwardTime
           (lVelocity gamma (T - u ^ 2)) (lVelocity gamma (T - u ^ 2))) := by
   have hclock : HasDerivAt (fun r : ℝ => T - r ^ 2) (-2 * u) u := by
     simpa [neg_mul] using (hasDerivAt_pow 2 u).const_sub T
-  have hvel := lVelocity_comp_of_hasDerivAt (r := fun r : ℝ => T - r ^ 2) (u := u) hgamma hclock
+  have hvel := Geometry.Metric.lVelocity_comp_of_hasDerivAt (r := fun r : ℝ => T - r ^ 2) (u := u) hgamma hclock
   unfold lRegularizedLagrangian
   simp only [Function.comp_def] at hvel
   rw [hvel]

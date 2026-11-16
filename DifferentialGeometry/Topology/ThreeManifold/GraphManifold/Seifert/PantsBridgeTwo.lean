@@ -118,50 +118,50 @@ theorem bridgeTwo_mirror (z : ℂ) :
     simp [bridgeTwo_im]
 
 theorem bridgeTwo_wallReflection (z : ℍ) :
-    bridgeTwo ((wallReflection 2 • z : ℍ) : ℂ) = (starRingEnd ℂ) (bridgeTwo z) := by
-  have hw := (wallReflection 2 • z).im_pos
+    bridgeTwo ((Geometry.Hyperbolic.wallReflection 2 • z : ℍ) : ℂ) = (starRingEnd ℂ) (bridgeTwo z) := by
+  have hw := (Geometry.Hyperbolic.wallReflection 2 • z).im_pos
   have hz := z.im_pos
-  have h1 : heightOne (wallReflection 2 • z).re (wallReflection 2 • z).im =
+  have h1 : heightOne (Geometry.Hyperbolic.wallReflection 2 • z).re (Geometry.Hyperbolic.wallReflection 2 • z).im =
       heightOne z.re z.im := by
     have h := cuspHeight_wallReflection (i := 2) (j := 1) (by decide) z
     rw [cuspHeight_one_eq, cuspHeight_one_eq] at h
     exact h
-  have h0 : heightOne (1 / 2 - (wallReflection 2 • z).re) (wallReflection 2 • z).im =
+  have h0 : heightOne (1 / 2 - (Geometry.Hyperbolic.wallReflection 2 • z).re) (Geometry.Hyperbolic.wallReflection 2 • z).im =
       heightOne (1 / 2 - z.re) z.im := by
     have h := cuspHeight_wallReflection (i := 2) (j := 0) (by decide) z
     rw [cuspHeight_zero_eq, cuspHeight_zero_eq] at h
     unfold heightOne
     convert h using 3 <;> simp only [coe_re, coe_im] <;> ring
-  have hRe : bridgeRe2 (wallReflection 2 • z).re (wallReflection 2 • z).im =
+  have hRe : bridgeRe2 (Geometry.Hyperbolic.wallReflection 2 • z).re (Geometry.Hyperbolic.wallReflection 2 • z).im =
       bridgeRe2 z.re z.im := by
     unfold bridgeRe2
     rw [h0, h1]
-  have hsq : bridgeIm2 (wallReflection 2 • z).re (wallReflection 2 • z).im ^ 2 =
+  have hsq : bridgeIm2 (Geometry.Hyperbolic.wallReflection 2 • z).re (Geometry.Hyperbolic.wallReflection 2 • z).im ^ 2 =
       bridgeIm2 z.re z.im ^ 2 := by
-    have a := bridgeRe2_sub_sq_add_bridgeIm2_sq (x := (wallReflection 2 • z).re) hw
+    have a := bridgeRe2_sub_sq_add_bridgeIm2_sq (x := (Geometry.Hyperbolic.wallReflection 2 • z).re) hw
     have b := bridgeRe2_sub_sq_add_bridgeIm2_sq (x := z.re) hz
     rw [hRe, h1] at a
     linarith
-  obtain ⟨c, hc, hW⟩ := wallSide_wallReflection_smul 2 z
-  rw [wallSide_two, wallSide_two] at hW
-  have hWw : wallTwo (wallReflection 2 • z).re (wallReflection 2 • z).im =
+  obtain ⟨c, hc, hW⟩ := Geometry.Hyperbolic.wallSide_wallReflection_smul 2 z
+  rw [Geometry.Hyperbolic.wallSide_two, Geometry.Hyperbolic.wallSide_two] at hW
+  have hWw : wallTwo (Geometry.Hyperbolic.wallReflection 2 • z).re (Geometry.Hyperbolic.wallReflection 2 • z).im =
       -(c * wallTwo z.re z.im) := hW
-  have hIm : bridgeIm2 (wallReflection 2 • z).re (wallReflection 2 • z).im =
+  have hIm : bridgeIm2 (Geometry.Hyperbolic.wallReflection 2 • z).re (Geometry.Hyperbolic.wallReflection 2 • z).im =
       -bridgeIm2 z.re z.im := by
-    have qw := Real.sqrt_pos.2 (bridgeTwoImagSq_pos (x := (wallReflection 2 • z).re) hw)
+    have qw := Real.sqrt_pos.2 (bridgeTwoImagSq_pos (x := (Geometry.Hyperbolic.wallReflection 2 • z).re) hw)
     have qz := Real.sqrt_pos.2 (bridgeTwoImagSq_pos (x := z.re) hz)
     unfold bridgeIm2 at hsq ⊢
     rw [hWw] at hsq ⊢
     rcases eq_or_ne (wallTwo z.re z.im) 0 with ha | ha
     · simp [ha]
-    · have hm : (c * Real.sqrt (bridgeTwoImagSq (wallReflection 2 • z).re (wallReflection 2 • z).im) -
+    · have hm : (c * Real.sqrt (bridgeTwoImagSq (Geometry.Hyperbolic.wallReflection 2 • z).re (Geometry.Hyperbolic.wallReflection 2 • z).im) -
           Real.sqrt (bridgeTwoImagSq z.re z.im)) *
-          (c * Real.sqrt (bridgeTwoImagSq (wallReflection 2 • z).re (wallReflection 2 • z).im) +
+          (c * Real.sqrt (bridgeTwoImagSq (Geometry.Hyperbolic.wallReflection 2 • z).re (Geometry.Hyperbolic.wallReflection 2 • z).im) +
           Real.sqrt (bridgeTwoImagSq z.re z.im)) = 0 := by
         have h2 : wallTwo z.re z.im ^ 2 *
-            ((c * Real.sqrt (bridgeTwoImagSq (wallReflection 2 • z).re (wallReflection 2 • z).im) -
+            ((c * Real.sqrt (bridgeTwoImagSq (Geometry.Hyperbolic.wallReflection 2 • z).re (Geometry.Hyperbolic.wallReflection 2 • z).im) -
               Real.sqrt (bridgeTwoImagSq z.re z.im)) *
-            (c * Real.sqrt (bridgeTwoImagSq (wallReflection 2 • z).re (wallReflection 2 • z).im) +
+            (c * Real.sqrt (bridgeTwoImagSq (Geometry.Hyperbolic.wallReflection 2 • z).re (Geometry.Hyperbolic.wallReflection 2 • z).im) +
               Real.sqrt (bridgeTwoImagSq z.re z.im))) = 0 := by
           linear_combination hsq
         exact (mul_eq_zero.1 h2).resolve_left (pow_ne_zero 2 ha)
@@ -174,7 +174,7 @@ theorem bridgeTwo_wallReflection (z : ℍ) :
     exact hIm
 
 theorem angleTwoHole_wallReflection (z : ℍ) :
-    angleTwoHole (wallReflection 2 • z).re (wallReflection 2 • z).im =
+    angleTwoHole (Geometry.Hyperbolic.wallReflection 2 • z).re (Geometry.Hyperbolic.wallReflection 2 • z).im =
       2 * Real.pi - angleTwoHole z.re z.im := by
   have h := bridgeTwo_wallReflection z
   have hre := congrArg Complex.re h

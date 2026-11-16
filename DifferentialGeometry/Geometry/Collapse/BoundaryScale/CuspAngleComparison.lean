@@ -25,14 +25,14 @@ local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 universe u
 
 def cuspAngleParam (v : E₃) : CuspHalfSpace :=
-  (torusAngleParam (cuspCoordEquiv v).1, halfSpaceOneLift (v 2))
+  (Measure.torusAngleParam (cuspCoordEquiv v).1, halfSpaceOneLift (v 2))
 
 theorem cuspAngleParam_height (v : E₃) : (cuspAngleParam v).2.val 0 = max (v 2) 0 := rfl
 
 theorem contMDiffOn_cuspAngleParam :
     ContMDiffOn 𝓘(ℝ, E₃) halfCollarModel ∞ cuspAngleParam {v | 0 ≤ v 2} := by
-  have h1 : ContMDiff 𝓘(ℝ, E₃) torusModel ∞ (fun v : E₃ => torusAngleParam (cuspCoordEquiv v).1) :=
-    contMDiff_torusAngleParam.comp
+  have h1 : ContMDiff 𝓘(ℝ, E₃) torusModel ∞ (fun v : E₃ => Measure.torusAngleParam (cuspCoordEquiv v).1) :=
+    Measure.contMDiff_torusAngleParam.comp
       ((ContinuousLinearMap.fst ℝ E₂ ℝ).comp cuspCoordEquiv.toContinuousLinearMap).contDiff.contMDiff
   have h2 : ContMDiff 𝓘(ℝ, E₃) 𝓘(ℝ, ℝ) ∞ (fun v : E₃ => v 2) :=
     (by fun_prop : ContDiff ℝ ∞ (fun v : E₃ => v 2)).contMDiff
@@ -53,16 +53,16 @@ theorem hasMFDerivAt_halfSpaceOneLift_of_pos {t : ℝ} (ht : 0 < t) :
 
 theorem hasMFDerivAt_cuspAngleParam {v : E₃} (hv : 0 < v 2) :
     HasMFDerivAt 𝓘(ℝ, E₃) halfCollarModel cuspAngleParam v
-      (((mfderiv 𝓘(ℝ, E₂) torusModel torusAngleParam (cuspCoordEquiv v).1).comp
+      (((mfderiv 𝓘(ℝ, E₂) torusModel Measure.torusAngleParam (cuspCoordEquiv v).1).comp
           ((ContinuousLinearMap.fst ℝ E₂ ℝ).comp cuspCoordEquiv.toContinuousLinearMap)).prod
         ((ContinuousLinearMap.toSpanSingleton ℝ (WithLp.toLp 2 (fun _ : Fin 1 => (1 : ℝ)))).comp
           (EuclideanSpace.proj (2 : Fin 3)))) := by
   have hL1 : HasMFDerivAt 𝓘(ℝ, E₃) 𝓘(ℝ, E₂) (fun v : E₃ => (cuspCoordEquiv v).1) v
       ((ContinuousLinearMap.fst ℝ E₂ ℝ).comp cuspCoordEquiv.toContinuousLinearMap) :=
     ((ContinuousLinearMap.fst ℝ E₂ ℝ).comp cuspCoordEquiv.toContinuousLinearMap).hasFDerivAt.hasMFDerivAt
-  have hφ : HasMFDerivAt 𝓘(ℝ, E₂) torusModel torusAngleParam (cuspCoordEquiv v).1
-      (mfderiv 𝓘(ℝ, E₂) torusModel torusAngleParam (cuspCoordEquiv v).1) :=
-    (contMDiff_torusAngleParam.mdifferentiableAt (by simp)).hasMFDerivAt
+  have hφ : HasMFDerivAt 𝓘(ℝ, E₂) torusModel Measure.torusAngleParam (cuspCoordEquiv v).1
+      (mfderiv 𝓘(ℝ, E₂) torusModel Measure.torusAngleParam (cuspCoordEquiv v).1) :=
+    (Measure.contMDiff_torusAngleParam.mdifferentiableAt (by simp)).hasMFDerivAt
   have hL2 : HasMFDerivAt 𝓘(ℝ, E₃) 𝓘(ℝ, ℝ) (EuclideanSpace.proj (2 : Fin 3) : E₃ → ℝ) v
       (EuclideanSpace.proj (2 : Fin 3)) :=
     HasFDerivAt.hasMFDerivAt (ContinuousLinearMap.hasFDerivAt (EuclideanSpace.proj (2 : Fin 3) : E₃ →L[ℝ] ℝ))
@@ -70,7 +70,7 @@ theorem hasMFDerivAt_cuspAngleParam {v : E₃} (hv : 0 < v 2) :
 
 theorem mfderiv_cuspAngleParam_fst {v : E₃} (hv : 0 < v 2) (x : E₃) :
     (mfderiv 𝓘(ℝ, E₃) halfCollarModel cuspAngleParam v x).1 =
-      mfderiv 𝓘(ℝ, E₂) torusModel torusAngleParam (cuspCoordEquiv v).1 (cuspCoordEquiv x).1 := by
+      mfderiv 𝓘(ℝ, E₂) torusModel Measure.torusAngleParam (cuspCoordEquiv v).1 (cuspCoordEquiv x).1 := by
   rw [(hasMFDerivAt_cuspAngleParam hv).mfderiv]
   rfl
 
@@ -111,11 +111,11 @@ theorem cuspAngleParam_mem_cuspDomain {v : E₃} (hv : v 2 < cuspDepth) :
 theorem CuspEmbedding.paramDensity_cuspAngle_bounds (e : CuspEmbedding W g K δ X) (hδ0 : 0 ≤ δ)
     (hδ : δ < 1) {v : E₃} (hv0 : 0 < v 2) (hv : v 2 < cuspDepth) :
     (1 - δ) ^ ((3 : ℝ) / 2) * (cuspAngleConstant * (Real.exp (-v 2) *
-        paramDensity e.cusp.torusMetric torusAngleParam (cuspCoordEquiv v).1)) ≤
+        paramDensity e.cusp.torusMetric Measure.torusAngleParam (cuspCoordEquiv v).1)) ≤
         paramDensity g (e.toFun ∘ cuspAngleParam) v ∧
       paramDensity g (e.toFun ∘ cuspAngleParam) v ≤ (1 + δ) ^ ((3 : ℝ) / 2) *
         (cuspAngleConstant * (Real.exp (-v 2) *
-          paramDensity e.cusp.torusMetric torusAngleParam (cuspCoordEquiv v).1)) := by
+          paramDensity e.cusp.torusMetric Measure.torusAngleParam (cuspCoordEquiv v).1)) := by
   set gT := e.cusp.torusMetric
   set u := (cuspCoordEquiv v).1
   set B : LinearMap.BilinForm ℝ E₃ :=
@@ -125,7 +125,7 @@ theorem CuspEmbedding.paramDensity_cuspAngle_bounds (e : CuspEmbedding W g K δ 
     fun x y => rfl
   have hsqrt : Real.sqrt (LinearMap.BilinForm.toMatrix
       (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E₃) B).det =
-      cuspAngleConstant * (Real.exp (-v 2) * paramDensity gT torusAngleParam u) :=
+      cuspAngleConstant * (Real.exp (-v 2) * paramDensity gT Measure.torusAngleParam u) :=
     sqrt_det_toMatrix_cuspModelForm_comp gT u (v 2)
   have hsymm : ∀ x y, B x y = B y x := by
     intro x y
@@ -134,8 +134,8 @@ theorem CuspEmbedding.paramDensity_cuspAngle_bounds (e : CuspEmbedding W g K δ 
   have hpos : ∀ x, 0 ≤ B x x := by
     intro x
     rw [hBapp, cuspModelForm_apply]
-    have := metric_inner_self_nonneg gT (torusAngleParam u)
-      (mfderiv 𝓘(ℝ, E₂) torusModel torusAngleParam u (cuspCoordEquiv x).1)
+    have := metric_inner_self_nonneg gT (Measure.torusAngleParam u)
+      (mfderiv 𝓘(ℝ, E₂) torusModel Measure.torusAngleParam u (cuspCoordEquiv x).1)
     exact add_nonneg (mul_nonneg (Real.exp_pos _).le this) (mul_self_nonneg _)
   have hp := cuspAngleParam_mem_cuspDomain hv
   have hparam : MDifferentiableAt 𝓘(ℝ, E₃) halfCollarModel cuspAngleParam v :=

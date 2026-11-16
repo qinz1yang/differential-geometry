@@ -95,7 +95,7 @@ theorem localFaces_single (c : rows.circle.Base) (f : Lab)
     rw [hgf]
     exact ⟨(contMDiff_phiL f).contMDiffOn, hz, zeroSet_phiL_STR f U⟩
   · intro v
-    obtain ⟨w, hw⟩ := surjective_of_ne_zero hreg (v ⟨f, Finset.mem_singleton_self f⟩)
+    obtain ⟨w, hw⟩ := Manifold.MFDeriv.surjective_of_ne_zero hreg (v ⟨f, Finset.mem_singleton_self f⟩)
     refine ⟨w, funext fun k => ?_⟩
     have hk : k = ⟨f, Finset.mem_singleton_self f⟩ := Subtype.ext (Finset.mem_singleton.mp k.2)
     rw [hk]

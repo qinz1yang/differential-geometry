@@ -381,7 +381,7 @@ theorem not_isInteriorPoint_of_mem_component {y : W.Carrier}
   obtain ⟨t, rfl⟩ := (Set.ext_iff.mp (P.cusp.collar b).boundary_image y).mpr hy
   intro hint
   have hb : (P.cusp.collar b).toFun (t, halfZero) ∈ W.model.boundary W.Carrier :=
-    ((P.cusp.collar b).boundary_preimage (mem_cuspDomain_halfZero t)).mpr Seifert.halfZero_coord
+    ((P.cusp.collar b).boundary_preimage (mem_cuspDomain_halfZero t)).mpr Topology.ThreeManifold.halfZero_coord
   exact (W.model.isInteriorPoint_iff_not_isBoundaryPoint _).mp hint hb
 
 variable (P b) in

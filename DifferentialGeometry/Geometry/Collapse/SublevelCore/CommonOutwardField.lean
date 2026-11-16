@@ -52,7 +52,7 @@ theorem exists_smooth_outward_field_two_targets
             minimizingDirectionsTo (I := I) g hEnorm S q,
           g.inner q (X q) v ≤ -(1 / 4) := by
   classical
-  obtain ⟨A, hA, hout⟩ := exists_common_outward_direction (I := I) g hEnorm hsec p hS
+  obtain ⟨A, hA, hout⟩ := Comparison.Soul.exists_common_outward_direction (I := I) g hEnorm hsec p hS
   obtain ⟨D, hD⟩ := hS.isBounded.subset_closedBall p
   set A₀ : ℝ := max A (D + 1) with hA₀def
   set A₁ : ℝ := A₀ + 1 with hA₁def

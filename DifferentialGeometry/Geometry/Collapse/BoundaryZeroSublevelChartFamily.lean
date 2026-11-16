@@ -79,7 +79,7 @@ private theorem boundaryPacketsBFRZ_carrier_of_sublevel_types
       ∃ Ψ : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) M Nc ∞,
         A ⊆ Ψ.source ∧ IsClosed (Ψ '' A) ∧ Ψ '' frontier A = frontier (Ψ '' A) :=
     ⟨Ψ, hΨs, hcl,
-      partialDiffeomorph_image_frontier_of_subset_source Ψ hA hΨs hcl⟩
+      Operator.partialDiffeomorph_image_frontier_of_subset_source Ψ hA hΨs hcl⟩
   rcases h with ⟨hu, -⟩ |
       ⟨F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, -, T₀, -, Ψ, hΨs, hΨi, -⟩ |
       ⟨F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, -, T₀, -, Ψ, hΨs, hΨi, -⟩ |

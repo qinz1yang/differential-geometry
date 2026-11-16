@@ -62,7 +62,7 @@ variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H) (i :
 theorem paramDensity_cuspMap_cuspAngle_le {v : E₃} (hv0 : 0 < v 2) :
     paramDensity H.metric (T.cuspMap i ∘ cuspAngleParam) v ≤
       cuspAngleConstant * (Real.exp (-v 2) *
-        paramDensity (T.cusp i).torusMetric torusAngleParam (cuspCoordEquiv v).1) := by
+        paramDensity (T.cusp i).torusMetric Measure.torusAngleParam (cuspCoordEquiv v).1) := by
   set gT := (T.cusp i).torusMetric
   set u := (cuspCoordEquiv v).1
   set B : LinearMap.BilinForm ℝ E₃ :=
@@ -72,7 +72,7 @@ theorem paramDensity_cuspMap_cuspAngle_le {v : E₃} (hv0 : 0 < v 2) :
     fun x y => rfl
   have hsqrt : Real.sqrt (LinearMap.BilinForm.toMatrix
       (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E₃) B).det =
-      cuspAngleConstant * (Real.exp (-v 2) * paramDensity gT torusAngleParam u) :=
+      cuspAngleConstant * (Real.exp (-v 2) * paramDensity gT Measure.torusAngleParam u) :=
     sqrt_det_toMatrix_cuspModelForm_comp gT u (v 2)
   have hsymm : ∀ x y, B x y = B y x := by
     intro x y

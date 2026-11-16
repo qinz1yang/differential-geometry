@@ -167,48 +167,48 @@ theorem refl_zero_eq (z : ℂ) : σ.refl 0 z = 2 * (σ.vertexTwo.re : ℂ) - con
   simp [ConeShape.refl, vertexTwo_re]
 
 theorem coneDisc_vertexOne_refl_one (z : ℂ) :
-    coneDisc σ.vertexOne (σ.refl 1 z) = conj (coneDisc σ.vertexOne z) := by
-  rw [refl_one_eq, coneDisc_vertical]
+    Geometry.Hyperbolic.coneDisc σ.vertexOne (σ.refl 1 z) = conj (Geometry.Hyperbolic.coneDisc σ.vertexOne z) := by
+  rw [refl_one_eq, Geometry.Hyperbolic.coneDisc_vertical]
 
 theorem coneDisc_vertexTwo_refl_zero (z : ℂ) :
-    coneDisc σ.vertexTwo (σ.refl 0 z) = conj (coneDisc σ.vertexTwo z) := by
-  rw [refl_zero_eq, coneDisc_vertical]
+    Geometry.Hyperbolic.coneDisc σ.vertexTwo (σ.refl 0 z) = conj (Geometry.Hyperbolic.coneDisc σ.vertexTwo z) := by
+  rw [refl_zero_eq, Geometry.Hyperbolic.coneDisc_vertical]
 
 theorem coneDisc_vertexOne_refl_two {z : ℂ} (hz : z ≠ σ.centre) :
-    coneDisc σ.vertexOne (σ.refl 2 z) =
-      exp (2 * σ.θ₁ * I) * conj (coneDisc σ.vertexOne z) := by
+    Geometry.Hyperbolic.coneDisc σ.vertexOne (σ.refl 2 z) =
+      exp (2 * σ.θ₁ * I) * conj (Geometry.Hyperbolic.coneDisc σ.vertexOne z) := by
   rw [vertexOne_eq]
-  exact coneDisc_circle hz
+  exact Geometry.Hyperbolic.coneDisc_circle hz
 
 theorem coneDisc_vertexTwo_refl_two {z : ℂ} (hz : z ≠ σ.centre) :
-    coneDisc σ.vertexTwo (σ.refl 2 z) =
-      exp (2 * ((Real.pi - σ.θ₂ : ℝ) : ℂ) * I) * conj (coneDisc σ.vertexTwo z) := by
+    Geometry.Hyperbolic.coneDisc σ.vertexTwo (σ.refl 2 z) =
+      exp (2 * ((Real.pi - σ.θ₂ : ℝ) : ℂ) * I) * conj (Geometry.Hyperbolic.coneDisc σ.vertexTwo z) := by
   rw [vertexTwo_eq]
-  exact coneDisc_circle hz
+  exact Geometry.Hyperbolic.coneDisc_circle hz
 
 theorem im_coneDisc_vertexOne_mul (z : ℂ) :
-    (coneDisc σ.vertexOne z).im * normSq (z - conj σ.vertexOne) =
+    (Geometry.Hyperbolic.coneDisc σ.vertexOne z).im * normSq (z - conj σ.vertexOne) =
       2 * σ.vertexOne.im * σ.wallSide 1 z := by
-  rw [im_coneDisc_mul]
+  rw [Geometry.Hyperbolic.im_coneDisc_mul]
   rfl
 
 theorem im_coneDisc_vertexTwo_mul (z : ℂ) :
-    (coneDisc σ.vertexTwo z).im * normSq (z - conj σ.vertexTwo) =
+    (Geometry.Hyperbolic.coneDisc σ.vertexTwo z).im * normSq (z - conj σ.vertexTwo) =
       -(2 * σ.vertexTwo.im * σ.wallSide 0 z) := by
-  rw [im_coneDisc_mul, vertexTwo_re]
+  rw [Geometry.Hyperbolic.im_coneDisc_mul, vertexTwo_re]
   simp [wallSide]
 
 theorem im_rot_coneDisc_vertexOne_mul (z : ℂ) :
-    (exp (-(σ.θ₁ * I)) * coneDisc σ.vertexOne z).im * normSq (z - conj σ.vertexOne) =
+    (exp (-(σ.θ₁ * I)) * Geometry.Hyperbolic.coneDisc σ.vertexOne z).im * normSq (z - conj σ.vertexOne) =
       -(Real.sin σ.θ₁ * σ.wallSide 2 z) := by
-  rw [vertexOne_eq, im_rot_coneDisc_mul]
+  rw [vertexOne_eq, Geometry.Hyperbolic.im_rot_coneDisc_mul]
   simp [wallSide]
 
 theorem im_rot_coneDisc_vertexTwo_mul (z : ℂ) :
-    (exp (-(((Real.pi - σ.θ₂ : ℝ) : ℂ) * I)) * coneDisc σ.vertexTwo z).im *
+    (exp (-(((Real.pi - σ.θ₂ : ℝ) : ℂ) * I)) * Geometry.Hyperbolic.coneDisc σ.vertexTwo z).im *
         normSq (z - conj σ.vertexTwo) =
       -(Real.sin σ.θ₂ * σ.wallSide 2 z) := by
-  rw [vertexTwo_eq, im_rot_coneDisc_mul, Real.sin_pi_sub]
+  rw [vertexTwo_eq, Geometry.Hyperbolic.im_rot_coneDisc_mul, Real.sin_pi_sub]
   simp [wallSide]
 
 theorem centre_ne {z : ℂ} (hz : 0 < z.im) : z - σ.centre ≠ 0 := by
@@ -351,7 +351,7 @@ theorem ofReal_cos_eq_exp (x : ℝ) :
   ring
 
 theorem coneDisc_vertexOne_vertexTwo (h : 0 < σ.θ₂) :
-    coneDisc σ.vertexOne σ.vertexTwo =
+    Geometry.Hyperbolic.coneDisc σ.vertexOne σ.vertexTwo =
       ((Real.cos ((σ.θ₁ + σ.θ₂) / 2) / Real.cos ((σ.θ₁ - σ.θ₂) / 2) : ℝ) : ℂ) *
         exp (σ.θ₁ * I) := by
   set E := exp (((σ.θ₁ / 2 : ℝ) : ℂ) * I) with hE
@@ -389,11 +389,11 @@ theorem coneDisc_vertexOne_vertexTwo (h : 0 < σ.θ₂) :
     rw [← hm]
     exact Complex.ofReal_ne_zero.2 σ.cos_half_diff_pos.ne'
   have hd : σ.vertexTwo - conj σ.vertexOne ≠ 0 :=
-    sub_conj_ne_zero σ.vertexOne_im_pos (by
+    Geometry.Hyperbolic.sub_conj_ne_zero σ.vertexOne_im_pos (by
       rw [vertexTwo_im]
       have := Real.sin_pos_of_pos_of_lt_pi h (by linarith [σ.θ₂_le, Real.pi_pos])
       positivity)
-  rw [coneDisc, div_eq_iff hd, Complex.ofReal_div]
+  rw [Geometry.Hyperbolic.coneDisc, div_eq_iff hd, Complex.ofReal_div]
   rw [vertexTwo_eq, vertexOne_eq, map_add, Complex.conj_ofReal, map_div₀, map_ofNat, h3, h2, h1]
   rw [hp, hm, div_mul_eq_mul_div, div_mul_eq_mul_div, eq_div_iff hm0]
   field_simp

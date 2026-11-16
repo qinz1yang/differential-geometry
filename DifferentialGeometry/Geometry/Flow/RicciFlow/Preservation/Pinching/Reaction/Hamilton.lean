@@ -104,7 +104,7 @@ theorem pinch_quotient_evolution_of_heat_equations
           (fun w : M => scalar (t : Real) w ^ (-(2 - epsilon))) z) y) :
     PinchEvolutionOn (I := I) (D := D) G
       scalar ricciNormSq nablaRicNormSq gradScalarNormSq Q epsilon := by
-  refine quotHeat1_of_nonneg (I := I) (D := D) G
+  refine Analysis.Parabolic.quotHeat1_of_nonneg (I := I) (D := D) G
     (traceFreeRicciNormSq scalar ricciNormSq) scalar
     tfNormLap scalarLap
     (traceFreeRicciNormSqHeatTerm scalar ricciNormSq nablaRicNormSq gradScalarNormSq Q)
@@ -686,7 +686,7 @@ theorem quotient_heat_rhs_eq_pinch_evolution_rhs_of_parts
       pinchEvolutionRHS (I := I) G scalar ricciNormSq gradScalarNormSq
         coupleSq Q epsilon t x := by
   have hdiv :=
-    quotHeatRHSDiv_eq (I := I) G
+    Analysis.Parabolic.quotHeatRHSDiv_eq (I := I) G
       (traceFreeRicciNormSq scalar ricciNormSq) scalar
       (traceFreeRicciNormSqHeatTerm scalar ricciNormSq nablaRicNormSq gradScalarNormSq Q)
       (scalarHeatTerm ricciNormSq) (1 : Real) (2 - epsilon)
@@ -720,7 +720,7 @@ theorem quotient_heat_rhs_eq_pinch_evolution_rhs_of_parts
         (scalar t x)⁻¹ * (scalar t x ^ (3 - epsilon))⁻¹ := by
     rw [hpow43]
     simp [mul_inv_rev, mul_comm]
-  unfold quotHeatRHSDiv pinchEvolutionRHS pinchSquareTerm pinchGradTerm
+  unfold Analysis.Parabolic.quotHeatRHSDiv pinchEvolutionRHS pinchSquareTerm pinchGradTerm
     pinchReactTerm traceFreeRicciNormSqHeatTerm scalarHeatTerm
   rw [hdrift, hcouple]
   rw [hgradScalarSq]

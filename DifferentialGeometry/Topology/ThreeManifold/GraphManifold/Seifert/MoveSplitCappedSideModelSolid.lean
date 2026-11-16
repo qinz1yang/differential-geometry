@@ -68,7 +68,7 @@ structure SideCap (t : Bool) where
     ∃ z : S2, Φ x = coreMap K ((E.splitCharts h hlin).tubeMap (z, sgnR t * ‖x‖))
   shell' : ∀ x : E3, 1 + r / 2 ≤ ‖x‖ → ‖x‖ < 5 / 2 →
     Φ x = coreMap K ((E.splitCharts h hlin).tubeMap
-      (Manifold.sphereDirection poleS2 x, sgnR t * ‖x‖))
+      (Manifold.sphereDirection SphericalCapping.poleS2 x, sgnR t * ‖x‖))
   G : E3 ≃ₘ[ℝ] E3
   G_ball : ∀ q : ℂ × Circle, ‖q.1‖ < 3 → sgnR t * E.sideLevel h t q ≤ 2 →
     ‖G.symm (torusPD q)‖ ≤ 1
@@ -172,9 +172,9 @@ theorem fake_eq_real {q : ℂ × Circle} (h3 : ‖q.1‖ < 3) (hV : S.G.symm (to
   rw [S.shell' _ (by rw [hn]; linarith [hxs.1]) (by rw [hn]; linarith [hxs.2])]
   congr 2
   refine Prod.ext ?_ ?_
-  · change Manifold.sphereDirection poleS2 ((2 : ℝ) • x) = Manifold.sphereDirection poleS2 x
-    conv_lhs => rw [← Manifold.norm_smul_sphereDirection poleS2 hx0, smul_smul]
-    exact Manifold.sphereDirection_pos_smul poleS2 _ (by positivity)
+  · change Manifold.sphereDirection SphericalCapping.poleS2 ((2 : ℝ) • x) = Manifold.sphereDirection SphericalCapping.poleS2 x
+    conv_lhs => rw [← Manifold.norm_smul_sphereDirection SphericalCapping.poleS2 hx0, smul_smul]
+    exact Manifold.sphereDirection_pos_smul SphericalCapping.poleS2 _ (by positivity)
   · change sgnR t * ‖(2 : ℝ) • x‖ = 2 * sgnR t * ‖x‖
     rw [hn]
     ring

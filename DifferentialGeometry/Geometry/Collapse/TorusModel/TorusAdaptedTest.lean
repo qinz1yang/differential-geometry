@@ -41,7 +41,7 @@ theorem torWrap_lift {x j : DifferentialGeometry.FlatTorus.Tor Λ}
   exact ⟨xt, hxt, by rwa [norm_sub_rev] at hxt'⟩
 
 variable {β : ℕ → ℝ} (hβ2 : 0 < β 2) (hβ2s : β 2 ≤ 1 / 10 ^ 7)
-  (hLp : 8 * R / β 2 ≤ planePeriod Λ)
+  (hLp : 8 * R / β 2 ≤ FlatTorus.planePeriod Λ)
 
 include hR hβ2 hβ2s hLp in
 theorem torTest (j : DifferentialGeometry.FlatTorus.Tor Λ) {γ : ℝ} (hγ : 0 < γ) :
@@ -163,7 +163,7 @@ theorem torTest (j : DifferentialGeometry.FlatTorus.Tor Λ) {γ : ℝ} (hγ : 0 
   rw [hwv] at hmf
   rw [← hgeo', key]
   have hmv : mvfderiv (I := 𝓘(ℝ, E3)) (torEta Λ R j) (DifferentialGeometry.FlatTorus.torPi Λ xt) w =
-      R⁻¹ • planeL v := hmf
+      R⁻¹ • FlatTorus.planeL v := hmf
   rw [hmv, smul_smul,
     inv_mul_cancel₀ (ne_of_gt (lt_trans (by norm_num : (0 : ℝ) < 201) hxz)),
     one_smul, sub_self, norm_zero]

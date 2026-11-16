@@ -62,10 +62,10 @@ theorem standardFibre_of_chart (dec : BoundaryDecompositionSourceBufferedFive C.
     have h : φ p ∈ range φ := mem_range_self p
     rw [hrφ] at h
     exact C.source_two_subset_pieceInterior dec h.1
-  have hφ' := isSmoothEmbedding_toInterior W φ hφ hint
+  have hφ' := Boundary.isSmoothEmbedding_toInterior W φ hφ hint
   have hemb : IsSmoothEmbedding IF (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 3))) ∞
       (fun z : F => (⟨φ (0, z), hint (0, z)⟩ : W.pieceInterior ⊤)) :=
-    DifferentialGeometry.Geometry.Fibration.isSmoothEmbedding_slice_of_productChart
+    Manifold.isSmoothEmbedding_slice_of_productChart
       (IF := IF) (IM := modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 3))) hφ'
   refine ⟨{ emb := fun z => (⟨φ (0, z), hint (0, z)⟩ : W.pieceInterior ⊤)
             isSmoothEmbedding := hemb

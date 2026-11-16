@@ -314,35 +314,35 @@ theorem height_chart_aux {r y a Np Nm : ℝ} (hr : r < 1) (h1 : r ^ 2 * Np = Nm)
   linear_combination (a * (1 + r ^ 2)) * h2
 
 theorem coneHeight_chart {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) :
-    coneHeight v z * (normSq (z - v) + normSq (z - conj v)) =
-      2 * z.im * (coneHeight v z ^ 2 + v.im ^ 2) := by
-  have hr1 := norm_coneDisc_lt_one hv hz
-  have hNp := normSq_sub_conj_pos hv hz
-  have h1 : ‖coneDisc v z‖ ^ 2 * normSq (z - conj v) = normSq (z - v) := by
-    rw [Complex.sq_norm, normSq_coneDisc]
+    Geometry.Hyperbolic.coneHeight v z * (normSq (z - v) + normSq (z - conj v)) =
+      2 * z.im * (Geometry.Hyperbolic.coneHeight v z ^ 2 + v.im ^ 2) := by
+  have hr1 := Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz
+  have hNp := Geometry.Hyperbolic.normSq_sub_conj_pos hv hz
+  have h1 : ‖Geometry.Hyperbolic.coneDisc v z‖ ^ 2 * normSq (z - conj v) = normSq (z - v) := by
+    rw [Complex.sq_norm, Geometry.Hyperbolic.normSq_coneDisc]
     field_simp
-  have h2 := normSq_sub_conj_eq v z
+  have h2 := Geometry.Hyperbolic.normSq_sub_conj_eq v z
   exact height_chart_aux hr1 h1 h2
 
-theorem coneHeight_ge {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) : v.im ≤ coneHeight v z := by
-  have hr1 := norm_coneDisc_lt_one hv hz
-  have hr0 := norm_nonneg (coneDisc v z)
-  rw [coneHeight, le_div_iff₀ (by linarith)]
+theorem coneHeight_ge {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) : v.im ≤ Geometry.Hyperbolic.coneHeight v z := by
+  have hr1 := Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz
+  have hr0 := norm_nonneg (Geometry.Hyperbolic.coneDisc v z)
+  rw [Geometry.Hyperbolic.coneHeight, le_div_iff₀ (by linarith)]
   nlinarith
 
 theorem sqrt_constK_mul_coneHeight_one {z : ℂ} (hz : 0 < z.im) :
-    Real.sqrt σ.constK * coneHeight σ.vertexOne z * (1 + σ.tOne * normSq (σ.fermiChart z)) =
-      (σ.fermiChart z).im * (coneHeight σ.vertexOne z ^ 2 + σ.vertexOne.im ^ 2) := by
+    Real.sqrt σ.constK * Geometry.Hyperbolic.coneHeight σ.vertexOne z * (1 + σ.tOne * normSq (σ.fermiChart z)) =
+      (σ.fermiChart z).im * (Geometry.Hyperbolic.coneHeight σ.vertexOne z ^ 2 + σ.vertexOne.im ^ 2) := by
   have hA := σ.chart_identity_one hz
   have hB := coneHeight_chart σ.vertexOne_im_pos hz
   have hy := hz
   have h2 : 2 * z.im ≠ 0 := by positivity
   apply mul_left_cancel₀ h2
-  linear_combination coneHeight σ.vertexOne z * hA + (σ.fermiChart z).im * hB
+  linear_combination Geometry.Hyperbolic.coneHeight σ.vertexOne z * hA + (σ.fermiChart z).im * hB
 
 theorem sqrt_constK_mul_coneHeight_two (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im) :
-    Real.sqrt σ.constK * coneHeight σ.vertexTwo z * (normSq (σ.fermiChart z) + σ.tTwo) =
-      (σ.fermiChart z).im * (coneHeight σ.vertexTwo z ^ 2 + σ.vertexTwo.im ^ 2) := by
+    Real.sqrt σ.constK * Geometry.Hyperbolic.coneHeight σ.vertexTwo z * (normSq (σ.fermiChart z) + σ.tTwo) =
+      (σ.fermiChart z).im * (Geometry.Hyperbolic.coneHeight σ.vertexTwo z ^ 2 + σ.vertexTwo.im ^ 2) := by
   have hv : 0 < σ.vertexTwo.im := by
     rw [vertexTwo_im]
     have := Real.sin_pos_of_pos_of_lt_pi hθ (by linarith [σ.θ₂_le, Real.pi_pos])
@@ -351,15 +351,15 @@ theorem sqrt_constK_mul_coneHeight_two (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < 
   have hB := coneHeight_chart hv hz
   have h2 : 2 * z.im ≠ 0 := by positivity
   apply mul_left_cancel₀ h2
-  linear_combination coneHeight σ.vertexTwo z * hA + (σ.fermiChart z).im * hB
+  linear_combination Geometry.Hyperbolic.coneHeight σ.vertexTwo z * hA + (σ.fermiChart z).im * hB
 
 theorem sqrt_constK_mul_normSq_fermiChart (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im) :
-    Real.sqrt σ.constK * normSq (σ.fermiChart z) = (σ.fermiChart z).im * cuspZeroHeight z := by
+    Real.sqrt σ.constK * normSq (σ.fermiChart z) = (σ.fermiChart z).im * Geometry.Hyperbolic.cuspZeroHeight z := by
   have hA := σ.chart_identity_two hz
   have ht : σ.tTwo = 0 := by simp [tTwo, hθ]
   have hv : σ.vertexTwo = 0 := σ.cusp_vertexTwo hθ
   rw [ht, hv, add_zero, map_zero, sub_zero, ← two_mul] at hA
-  rw [cuspZeroHeight]
+  rw [Geometry.Hyperbolic.cuspZeroHeight]
   field_simp
   linear_combination hA / 2
 
@@ -412,26 +412,26 @@ theorem lt_iff_of_height_identity {K η y Y t lam N : ℝ} (hK : 0 < K) (hη : 0
 
 theorem coneHeight_one_lt_iff {lam : ℝ} (hlam : 0 < lam) (hlamt : lam ^ 2 * σ.tOne < 1) {z : ℂ}
     (hz : 0 < z.im) :
-    coneHeight σ.vertexOne z < Real.sqrt σ.constK / lam ↔
+    Geometry.Hyperbolic.coneHeight σ.vertexOne z < Real.sqrt σ.constK / lam ↔
       1 + σ.tOne * normSq (σ.fermiChart z) < (1 / lam + lam * σ.tOne) * (σ.fermiChart z).im :=
-  lt_iff_of_height_identity σ.constK_pos (coneHeight_pos σ.vertexOne_im_pos hz)
+  lt_iff_of_height_identity σ.constK_pos (Geometry.Hyperbolic.coneHeight_pos σ.vertexOne_im_pos hz)
     (σ.fermiChart_im_pos hz) hlam σ.vertexOne_im_sq σ.vertexOne_im_pos
     (coneHeight_ge σ.vertexOne_im_pos hz) σ.tOne_pos.le hlamt (σ.sqrt_constK_mul_coneHeight_one hz)
 
 theorem coneHeight_two_lt_iff (hθ : 0 < σ.θ₂) {lam : ℝ} (hlam : 0 < lam)
     (hlamt : lam ^ 2 * σ.tTwo < 1) {z : ℂ} (hz : 0 < z.im) :
-    coneHeight σ.vertexTwo z < Real.sqrt σ.constK / lam ↔
+    Geometry.Hyperbolic.coneHeight σ.vertexTwo z < Real.sqrt σ.constK / lam ↔
       normSq (σ.fermiChart z) + σ.tTwo < (1 / lam + lam * σ.tTwo) * (σ.fermiChart z).im := by
   have hv : 0 < σ.vertexTwo.im := by
     rw [vertexTwo_im]
     have := Real.sin_pos_of_pos_of_lt_pi hθ (by linarith [σ.θ₂_le, Real.pi_pos])
     positivity
-  exact lt_iff_of_height_identity σ.constK_pos (coneHeight_pos hv hz)
+  exact lt_iff_of_height_identity σ.constK_pos (Geometry.Hyperbolic.coneHeight_pos hv hz)
     (σ.fermiChart_im_pos hz) hlam σ.vertexTwo_im_sq hv (coneHeight_ge hv hz) σ.tTwo_nonneg hlamt
     (σ.sqrt_constK_mul_coneHeight_two hθ hz)
 
 theorem cuspZeroHeight_lt_iff (hθ : σ.θ₂ = 0) {lam : ℝ} (hlam : 0 < lam) {z : ℂ} (hz : 0 < z.im) :
-    cuspZeroHeight z < Real.sqrt σ.constK / lam ↔
+    Geometry.Hyperbolic.cuspZeroHeight z < Real.sqrt σ.constK / lam ↔
       normSq (σ.fermiChart z) < 1 / lam * (σ.fermiChart z).im := by
   have hid := σ.sqrt_constK_mul_normSq_fermiChart hθ hz
   have hs := σ.sqrt_constK_pos
@@ -441,13 +441,13 @@ theorem cuspZeroHeight_lt_iff (hθ : σ.θ₂ = 0) {lam : ℝ} (hlam : 0 < lam) 
   · intro h
     have h' : √σ.constK * (normSq (σ.fermiChart z) * lam) < √σ.constK * (σ.fermiChart z).im :=
       calc √σ.constK * (normSq (σ.fermiChart z) * lam)
-          = (σ.fermiChart z).im * (cuspZeroHeight z * lam) := by rw [← mul_assoc, hid]; ring
+          = (σ.fermiChart z).im * (Geometry.Hyperbolic.cuspZeroHeight z * lam) := by rw [← mul_assoc, hid]; ring
         _ < (σ.fermiChart z).im * √σ.constK := mul_lt_mul_of_pos_left h hY
         _ = √σ.constK * (σ.fermiChart z).im := mul_comm _ _
     exact lt_of_mul_lt_mul_left h' hs.le
   · intro h
-    have h' : (σ.fermiChart z).im * (cuspZeroHeight z * lam) < (σ.fermiChart z).im * √σ.constK :=
-      calc (σ.fermiChart z).im * (cuspZeroHeight z * lam)
+    have h' : (σ.fermiChart z).im * (Geometry.Hyperbolic.cuspZeroHeight z * lam) < (σ.fermiChart z).im * √σ.constK :=
+      calc (σ.fermiChart z).im * (Geometry.Hyperbolic.cuspZeroHeight z * lam)
           = √σ.constK * (normSq (σ.fermiChart z) * lam) := by rw [← mul_assoc, ← hid, mul_assoc]
         _ < √σ.constK * (σ.fermiChart z).im := mul_lt_mul_of_pos_left h hs
         _ = (σ.fermiChart z).im * √σ.constK := mul_comm _ _

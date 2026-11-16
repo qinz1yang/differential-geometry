@@ -171,12 +171,12 @@ theorem exists_stage_escape_scalar_ray
     change γ n v ∈ riemannianClosedBallOf
       (scaleMetric (Q (σ n)) (hQ (σ n)) (metric (σ n)))
       (anchor (σ n)) (rho + 1) at hphysical
-    rw [scaled_seed_closedBall_eq] at hphysical
+    rw [Geometry.Metric.scaled_seed_closedBall_eq] at hphysical
     have hQeq : Q (σ n) = Hbase * (r (σ n) ^ 2)⁻¹ := by
       rw [← div_eq_mul_inv, eq_div_iff (pow_ne_zero 2 (hsmall (σ n)).1.ne')]
       exact hscale (σ n)
     rw [hQeq] at hphysical
-    have hb := seed_closedBall_distance (metric (σ n)) hHbase (hsmall (σ n)).1
+    have hb := Geometry.Metric.seed_closedBall_distance (metric (σ n)) hHbase (hsmall (σ n)).1
       (by linarith : 0 ≤ rho + 1) hdAnchor le_rfl (hanchor (σ n)) _ hphysical
     exact hb.trans_lt ((ENNReal.ofReal_lt_ofReal_iff
       (mul_pos hA (hsmall (σ n)).1)).mpr (mul_lt_mul_of_pos_right hfit (hsmall (σ n)).1))

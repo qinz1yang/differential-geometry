@@ -86,11 +86,11 @@ def betaOne (z : ℂ) : ℝ := -n.k₂ * phaseArg (-(3 / 2)) (D.f z) / (2 * Real
 def betaTwo (z : ℂ) : ℝ := -n.k₁ * phaseArg (3 / 2) (D.f z) / (2 * Real.pi)
 
 def tubeOne (p : ModelCoordinates) : ℂ × Circle :=
-  (coneDisc σ.vertexOne (zOf p) * (eC (n.a₁ * (p 2 + betaOne D n (zOf p))) : ℂ),
+  (Hyperbolic.coneDisc σ.vertexOne (zOf p) * (eC (n.a₁ * (p 2 + betaOne D n (zOf p))) : ℂ),
     eC (n.p₁ * (p 2 + betaOne D n (zOf p))))
 
 def tubeTwo (p : ModelCoordinates) : ℂ × Circle :=
-  (exp (σ.θ₂ * I) * coneDisc σ.vertexTwo (zOf p) * (eC (n.a₂ * (p 2 + betaTwo D n (zOf p))) : ℂ),
+  (exp (σ.θ₂ * I) * Hyperbolic.coneDisc σ.vertexTwo (zOf p) * (eC (n.a₂ * (p 2 + betaTwo D n (zOf p))) : ℂ),
     eC (n.p₂ * (p 2 + betaTwo D n (zOf p))))
 
 def tubeOneS (p : ModelCoordinates) : ℂ × Circle := conjPair (tubeOne D n (flipMap n.c₀ p))
@@ -120,7 +120,7 @@ theorem liftT_eq_seamFwd_tubeOne (hb₁ : (n.p₁ : ℤ) * n.b₁ - n.a₁ * n.q
     liftT D n p = seamFwd ((3 / 2 : ℝ) : ℂ) n.p₁ n.p₁ n.q₁ n.a₁ n.b₁ (tubeOne D n p) := by
   obtain ⟨hne, h1, h2⟩ := sector_one D hθ₁ hθ₂ hm hd
   have hf := (radiusOne_spec D hθ₁ hd.1 hd.2).2.1
-  set η := coneDisc σ.vertexOne (zOf p) with hη
+  set η := Hyperbolic.coneDisc σ.vertexOne (zOf p) with hη
   have hap := seamFwd_apex (c := ((3 / 2 : ℝ) : ℂ)) (P := n.p₁) (p := n.p₁) (q := n.q₁)
     (a := n.a₁) (b := n.b₁) hb₁ rfl η hne (p 2 + betaOne D n (zOf p))
   have hfz : D.f (zOf p) = ((3 / 2 : ℝ) : ℂ) + η ^ n.p₁ / 2 := by
@@ -150,7 +150,7 @@ theorem liftT_eq_seamFwd_tubeOne (hb₁ : (n.p₁ : ℤ) * n.b₁ - n.a₁ * n.q
 
 include hθ₂ in
 theorem f_eq_apexTwo_xi {z : ℂ} (hd : z ∈ discTwo D hθ₂) :
-    D.f z = ((-(3 / 2) : ℝ) : ℂ) + (exp (σ.θ₂ * I) * coneDisc σ.vertexTwo z) ^ n.p₂ / 2 := by
+    D.f z = ((-(3 / 2) : ℝ) : ℂ) + (exp (σ.θ₂ * I) * Hyperbolic.coneDisc σ.vertexTwo z) ^ n.p₂ / 2 := by
   rw [(radiusTwo_spec D hθ₂ hd.1 hd.2).2.1, coneApexTwo, mul_pow, ← exp_nat_mul]
   have : (n.p₂ : ℂ) * ((σ.θ₂ : ℂ) * I) = ((σ.θ₂ * n.p₂ : ℝ) : ℂ) * I := by push_cast; ring
   rw [this, hθ₂, exp_pi_mul_I]
@@ -162,7 +162,7 @@ theorem liftT_eq_seamFwd_tubeTwo (hb₂ : (n.p₂ : ℤ) * n.b₂ - n.a₂ * n.q
     {p : ModelCoordinates} (hm : zOf p ∈ mainSet D hθ₁ hθ₂) (hd : zOf p ∈ discTwo D hθ₂) :
     liftT D n p = seamFwd ((-(3 / 2) : ℝ) : ℂ) n.p₂ n.p₂ n.q₂ n.a₂ n.b₂ (tubeTwo D n p) := by
   obtain ⟨hne, h1, h2⟩ := sector_two D hθ₁ hθ₂ hm hd
-  set η := exp (σ.θ₂ * I) * coneDisc σ.vertexTwo (zOf p) with hη
+  set η := exp (σ.θ₂ * I) * Hyperbolic.coneDisc σ.vertexTwo (zOf p) with hη
   have hap := seamFwd_apex (c := ((-(3 / 2) : ℝ) : ℂ)) (P := n.p₂) (p := n.p₂) (q := n.q₂)
     (a := n.a₂) (b := n.b₂) hb₂ rfl η hne (p 2 + betaTwo D n (zOf p))
   have hfz : D.f (zOf p) = ((-(3 / 2) : ℝ) : ℂ) + η ^ n.p₂ / 2 := f_eq_apexTwo_xi D hθ₂ hd
@@ -208,16 +208,16 @@ theorem conjPair_tubeTwo_flip (hb₂ : (n.p₂ : ℤ) * n.b₂ - n.a₂ * n.q₂
   have hV := hspec.2.2.2.1
   set z := zOf p with hz
   have hzf : zOf (flipMap n.c₀ p) = σ.refl 0 z := refl_zero_zOf_flip n.c₀ p
-  have hω : coneDisc σ.vertexTwo (σ.refl 0 z) = conj (coneDisc σ.vertexTwo z) :=
+  have hω : Hyperbolic.coneDisc σ.vertexTwo (σ.refl 0 z) = conj (Hyperbolic.coneDisc σ.vertexTwo z) :=
     σ.coneDisc_vertexTwo_refl_zero z
   have hre : (D.f z).re < 3 / 2 := by
     rw [f_eq_apexTwo_xi D hθ₂ hd]
-    have hlt : ‖coneDisc σ.vertexTwo z‖ < 1 := lt_of_lt_of_le hd.2 (radiusTwo_le D hθ₂)
-    have hb : ‖(exp (σ.θ₂ * I) * coneDisc σ.vertexTwo z) ^ n.p₂ / 2‖ < 1 := by
+    have hlt : ‖Hyperbolic.coneDisc σ.vertexTwo z‖ < 1 := lt_of_lt_of_le hd.2 (radiusTwo_le D hθ₂)
+    have hb : ‖(exp (σ.θ₂ * I) * Hyperbolic.coneDisc σ.vertexTwo z) ^ n.p₂ / 2‖ < 1 := by
       rw [norm_div, norm_pow, norm_mul, norm_exp_ofReal_mul_I, one_mul, Complex.norm_ofNat]
       have := pow_le_one₀ (norm_nonneg _) hlt.le (n := n.p₂)
       linarith
-    have := Complex.re_le_norm ((exp (σ.θ₂ * I) * coneDisc σ.vertexTwo z) ^ n.p₂ / 2)
+    have := Complex.re_le_norm ((exp (σ.θ₂ * I) * Hyperbolic.coneDisc σ.vertexTwo z) ^ n.p₂ / 2)
     simp only [add_re, ofReal_re]
     linarith
   have hβ : betaTwo D n (σ.refl 0 z) = -n.k₁ - betaTwo D n z := by
@@ -233,7 +233,7 @@ theorem conjPair_tubeTwo_flip (hb₂ : (n.p₂ : ℤ) * n.b₂ - n.a₂ * n.q₂
   · have e1 : exp (σ.θ₂ * I) = (Circle.exp σ.θ₂ : ℂ) := (Circle.coe_exp _).symm
     have e2 : conj (exp (σ.θ₂ * I)) = (Circle.exp (-σ.θ₂) : ℂ) := by
       rw [e1, ← Circle.coe_inv_eq_conj, Circle.exp_neg]
-    change conj (exp (σ.θ₂ * I) * conj (coneDisc σ.vertexTwo z) *
+    change conj (exp (σ.θ₂ * I) * conj (Hyperbolic.coneDisc σ.vertexTwo z) *
       (eC (n.a₂ * (n.c₀ - p 2 + (-n.k₁ - betaTwo D n z))) : ℂ)) = _
     rw [map_mul, map_mul, Complex.conj_conj, e2, ← Circle.coe_inv_eq_conj, ← eC_neg, e1]
     have key : Circle.exp (-σ.θ₂) * eC (-(n.a₂ * (n.c₀ - p 2 + (-n.k₁ - betaTwo D n z)))) =
@@ -250,7 +250,7 @@ theorem conjPair_tubeTwo_flip (hb₂ : (n.p₂ : ℤ) * n.b₂ - n.a₂ * n.q₂
         linear_combination (-2 : ℝ) * hb'
       rw [this, Circle.exp_add _ ((n.b₂ : ℝ) * (2 * Real.pi)), Circle.exp_int_mul_two_pi,
         mul_one]
-    have := congrArg (fun w : Circle => (w : ℂ) * coneDisc σ.vertexTwo z) key
+    have := congrArg (fun w : Circle => (w : ℂ) * Hyperbolic.coneDisc σ.vertexTwo z) key
     simp only [Circle.coe_mul] at this
     linear_combination this
   · rw [← eC_neg]
@@ -276,29 +276,29 @@ def conjPairDiffeo : (ℂ × Circle) ≃ₘ⟮PlaneCircleModel, PlaneCircleModel
 include hθ₁ in
 theorem re_f_of_mem_discOne {z : ℂ} (hd : z ∈ discOne D hθ₁) : 1 < (D.f z).re := by
   rw [(radiusOne_spec D hθ₁ hd.1 hd.2).2.1, coneApexOne]
-  have hlt : ‖coneDisc σ.vertexOne z‖ < 1 := lt_of_lt_of_le hd.2 (radiusOne_le D hθ₁)
-  have hb : ‖coneDisc σ.vertexOne z ^ n.p₁ / 2‖ < 1 / 2 := by
+  have hlt : ‖Hyperbolic.coneDisc σ.vertexOne z‖ < 1 := lt_of_lt_of_le hd.2 (radiusOne_le D hθ₁)
+  have hb : ‖Hyperbolic.coneDisc σ.vertexOne z ^ n.p₁ / 2‖ < 1 / 2 := by
     rw [norm_div, norm_pow, Complex.norm_ofNat]
     have := pow_lt_one₀ (norm_nonneg _) hlt (p₁_ne_zero hθ₁)
     linarith
-  have := Complex.abs_re_le_norm (coneDisc σ.vertexOne z ^ n.p₁ / 2)
+  have := Complex.abs_re_le_norm (Hyperbolic.coneDisc σ.vertexOne z ^ n.p₁ / 2)
   rw [abs_le] at this
-  rw [show ((3 : ℂ) / 2 + coneDisc σ.vertexOne z ^ n.p₁ / 2).re =
-    3 / 2 + (coneDisc σ.vertexOne z ^ n.p₁ / 2).re by norm_num]
+  rw [show ((3 : ℂ) / 2 + Hyperbolic.coneDisc σ.vertexOne z ^ n.p₁ / 2).re =
+    3 / 2 + (Hyperbolic.coneDisc σ.vertexOne z ^ n.p₁ / 2).re by norm_num]
   linarith [this.1]
 
 include hθ₂ in
 theorem re_f_of_mem_discTwo {z : ℂ} (hd : z ∈ discTwo D hθ₂) : (D.f z).re < -1 := by
   rw [(radiusTwo_spec D hθ₂ hd.1 hd.2).2.1, coneApexTwo]
-  have hlt : ‖coneDisc σ.vertexTwo z‖ < 1 := lt_of_lt_of_le hd.2 (radiusTwo_le D hθ₂)
-  have hb : ‖coneDisc σ.vertexTwo z ^ n.p₂ / 2‖ < 1 / 2 := by
+  have hlt : ‖Hyperbolic.coneDisc σ.vertexTwo z‖ < 1 := lt_of_lt_of_le hd.2 (radiusTwo_le D hθ₂)
+  have hb : ‖Hyperbolic.coneDisc σ.vertexTwo z ^ n.p₂ / 2‖ < 1 / 2 := by
     rw [norm_div, norm_pow, Complex.norm_ofNat]
     have := pow_lt_one₀ (norm_nonneg _) hlt (p₂_ne_zero hθ₂)
     linarith
-  have := Complex.abs_re_le_norm (coneDisc σ.vertexTwo z ^ n.p₂ / 2)
+  have := Complex.abs_re_le_norm (Hyperbolic.coneDisc σ.vertexTwo z ^ n.p₂ / 2)
   rw [abs_le] at this
-  rw [show (-((3 : ℂ) / 2) - coneDisc σ.vertexTwo z ^ n.p₂ / 2).re =
-    -(3 / 2) - (coneDisc σ.vertexTwo z ^ n.p₂ / 2).re by norm_num]
+  rw [show (-((3 : ℂ) / 2) - Hyperbolic.coneDisc σ.vertexTwo z ^ n.p₂ / 2).re =
+    -(3 / 2) - (Hyperbolic.coneDisc σ.vertexTwo z ^ n.p₂ / 2).re by norm_num]
   linarith [this.1]
 
 include hθ₁ hθ₂ in

@@ -123,7 +123,7 @@ theorem radial_distance_crossing_height (g : SmoothRiemannianMetric I M)
   obtain ⟨Φ, hΦc, hΦadd, -, hval, hslope, -⟩ :=
     radial_flow_data g hEnorm (by linarith) he hclose hlip hW hCW hηW hgrad
   refine ⟨Φ, hval, ?_⟩
-  exact exists_distance_crossing_height (a := 1 / 8) (b := 3)
+  exact Topology.exists_distance_crossing_height (a := 1 / 8) (b := 3)
     (c := (1 - 2 * (ε : ℝ)) / (1 - ε)) (ρ := ρ) hη (continuous_const.dist continuous_id) hΦc
     hΦadd hval (div_pos (by linarith) (by linarith)) hslope hclose (by linarith [hρ.1])
     (by linarith [hρ.2])
@@ -153,7 +153,7 @@ theorem radial_distance_sublevel_isotopy (g : SmoothRiemannianMetric I M)
   obtain ⟨Φ, hΦc, hΦadd, hΦ0, hval, hslope, hlipΦ⟩ :=
     radial_flow_data g hEnorm (by linarith) he hclose hlip hW hCW hηW hgrad
   obtain ⟨Hs, hHc, hHsc, hH0, hHfix, htrack, h1, h2, h3⟩ :=
-    exists_distance_sublevel_isotopy (a := 1 / 8) (b := 3) (c := (1 - 2 * (ε : ℝ)) / (1 - ε))
+    Topology.exists_distance_sublevel_isotopy (a := 1 / 8) (b := 3) (c := (1 - 2 * (ε : ℝ)) / (1 - ε))
       (ρ := ρ) (d := fun x => dist p x) (Φ := fun t x => Φ t x) hη
       (continuous_const.dist continuous_id) hΦc hΦadd hΦ0
       hval (div_pos (by linarith) (by linarith)) hslope hclose

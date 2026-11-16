@@ -33,7 +33,7 @@ theorem hmetric_pt {P : OrientedThreeStage.{u}} {g : P.Metric}
     (w : H.Carrier → (postStage F.observation t).Carrier)
     (hraw : ∀ p ∈ A, HEq ((F.tower.history n).toHistory.backwardSurvivorMap first last ordered
         ((F.tower.history n).toHistory.activeStage t) st.1 st.2 (φ p)) (w p))
-    (hck : ∀ p ∈ A, metricPullbackError H (postMetric F.observation t) (t : ℝ)⁻¹ w 0 p < 1) :
+    (hck : ∀ p ∈ A, Geometry.Hyperbolic.ckErr H (postMetric F.observation t) (t : ℝ)⁻¹ w 0 p < 1) :
     ∀ p ∈ A, ∀ v : TangentSpace (𝓡 3) p,
         let history := (F.tower.history n).toHistory;
         let ψ := history.backwardSurvivorMap first last ordered (history.activeStage t)

@@ -238,9 +238,9 @@ theorem exists_field_band_product_of_contMDiffOn {η : M → ℝ} (hη : Continu
         (∀ p, η (e p) = p.2) ∧
         ∀ x : {x : M // η x = c}, (e (x, ⟨c, hc⟩) : M) = x := by
   obtain ⟨f, hf, ⟨O, hOo, hKO, hOW, hEq⟩, hlo, hhi⟩ :=
-    exists_contMDiff_eqOn_band hη hW hηW hab hK hKW
+    Topology.Manifold.exists_contMDiff_eqOn_band hη hW hηW hab hK hKW
   have hband : ∀ {x : M}, f x ∈ Icc a b ↔ η x ∈ Icc a b :=
-    band_mem_Icc_iff hEq hKO hlo hhi
+    Topology.Manifold.band_mem_Icc_iff hEq hKO hlo hhi
   have hfK : f ⁻¹' Icc a b = η ⁻¹' Icc a b := by
     ext x
     exact hband
@@ -254,7 +254,7 @@ theorem exists_field_band_product_of_contMDiffOn {η : M → ℝ} (hη : Continu
         rw [hdf x hx']
         exact hpos x hx')
   have hlev : ∀ x : M, η x = c ↔ f x = c := fun x =>
-    (band_eq_iff hEq hKO hlo hhi hc).symm
+    (Topology.Manifold.band_eq_iff hEq hKO hlo hhi hc).symm
   have hmem : ∀ x : M, η x ∈ Icc a b ↔ f x ∈ Icc a b := fun x => hband.symm
   let L : {x : M // η x = c} ≃ₜ {x : M // f x = c} := (Homeomorph.refl M).subtype hlev
   let L' : {x : M // η x ∈ Icc a b} ≃ₜ {x : M // f x ∈ Icc a b} :=

@@ -64,7 +64,7 @@ theorem exists_localFaces_single_of_phiL_eq_zero_and_mfderiv_ne_zero (c : rows.c
     · rintro ⟨hU, hcb', hs⟩
       exact ⟨hU, hcb', (fibre_subset_circleFaceSet_iff_phiL_eq_zero hcb').1 hs⟩
   · intro v
-    obtain ⟨w, hw⟩ := surjective_of_ne_zero hreg (v ⟨f, Finset.mem_singleton_self f⟩)
+    obtain ⟨w, hw⟩ := Manifold.MFDeriv.surjective_of_ne_zero hreg (v ⟨f, Finset.mem_singleton_self f⟩)
     refine ⟨w, funext fun k => ?_⟩
     have hk : k = ⟨f, Finset.mem_singleton_self f⟩ := Subtype.ext (Finset.mem_singleton.mp k.2)
     rw [hk]

@@ -174,7 +174,7 @@ theorem exists_prescribed_annular_adapted_parameters {β ζ : ℝ}
   obtain ⟨γ, hγ, hγthird, hγquarter, hγζ, hcal⟩ := small_calibration_parameter hζ hζone
   have hγone : γ < 1 := by linarith only [hγquarter]
   obtain ⟨ν₀, hν₀, hν₀bound, hadapt⟩ :=
-    exists_rankOne_adapted_coordinate_parameters hγ hγone
+    Comparison.exists_rankOne_adapted_coordinate_parameters hγ hγone
   let ν := min ν₀ (β / 4) / 2
   have hν : 0 < ν := by dsimp [ν]; positivity
   have hνν₀ : ν ≤ ν₀ := by
@@ -271,7 +271,7 @@ theorem exists_prescribed_annular_adapted_parameters {β ζ : ℝ}
       intro x hx y hy hd w hw he
       simpa only [hreal, MetricSpace.rescale_dist, mul_sub] using htest x hx y hy hd w hw he
     obtain ⟨hψlip, hψimage1, hψimage2, hψtest⟩ :=
-      radial_smoothing_adapted_clauses h hEnorm hγ hγthird hγ.le hpq hcal
+      Comparison.radial_smoothing_adapted_clauses h hEnorm hγ hγthird hγ.le hpq hcal
         hφ hψ hφq hψq hφlip himage1 himage2 htest' hdiff
     obtain ⟨α, hα⟩ := enlarge_radial_splitting Freal hβ (hβζ.trans hζone) hνβ
     have hcoord : ∀ x, (α.toFun x).fst =

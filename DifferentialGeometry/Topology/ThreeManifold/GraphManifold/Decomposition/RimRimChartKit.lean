@@ -98,7 +98,7 @@ theorem exists_rimChart_of_param (ι : PartialDiffeomorph 𝓘(ℝ, EuclideanSpa
   have hd : Module.finrank ℝ (EuclideanSpace ℝ (Fin 1) × (ℝ × ℝ)) =
       Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) := by
     simp
-  obtain ⟨χY, hs, -, hχY⟩ := exists_partialDiffeomorph_of_injOn_immersion G hΩ hG hGinj
+  obtain ⟨χY, hs, -, hχY⟩ := Manifold.exists_partialDiffeomorph_of_injOn_immersion G hΩ hG hGinj
     (fun p hp => hGimm p hp) hd
   refine ⟨χY.trans ι, fun p => ?_, fun p _ => ?_⟩
   · change p ∈ χY.source ∩ χY ⁻¹' ι.source ↔ _
@@ -158,7 +158,7 @@ theorem exists_endProfile_of_curve {N : Type*} [TopologicalSpace N]
     Filter.eventually_of_mem (isOpen_Ioo.mem_nhds h0) fun s hs => hφγ s hs
   have hne := deriv_comp_ne_zero_of_coordinate hγd hφd hdd ha hφγe hd0
   have hposd := deriv_pos_of_nonneg_right hqd hdγ0 hne hpos
-  obtain ⟨l₀, hl₀, hτ⟩ := exists_endProfile hδq0 hq hdγ0 hposd (by norm_num : (0 : ℝ) < 3)
+  obtain ⟨l₀, hl₀, hτ⟩ := Analysis.exists_endProfile hδq0 hq hdγ0 hposd (by norm_num : (0 : ℝ) < 3)
   refine ⟨l₀, hl₀, fun l hl hll => ?_⟩
   obtain ⟨τ, hτc, hτ0, hτy⟩ := hτ l hl hll
   exact ⟨τ, hτc, hτ0, fun y hy => ⟨(hτy y hy).1, (hτy y hy).2.1, (hsub _ (hτy y hy).2.2).2.2⟩⟩

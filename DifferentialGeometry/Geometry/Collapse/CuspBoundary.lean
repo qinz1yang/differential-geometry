@@ -64,7 +64,7 @@ def distanceToBoundary (W : CompactCarrier.{u})
 
 def boundaryVolumeCollapsed (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) (w : ℝ) : Prop :=
-  ∀ p, ENNReal.ofReal boundaryBufferDistance < distanceToBoundary W g p → volumeCollapsedAtCurvatureScale g w p
+  ∀ p, ENNReal.ofReal boundaryBufferDistance < distanceToBoundary W g p → Riemannian.volumeCollapsedAtCurvatureScale g w p
 
 def CuspEmbedding.weaken {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ₁ δ₂ : ℝ}

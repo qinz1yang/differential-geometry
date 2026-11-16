@@ -55,7 +55,7 @@ theorem radialSlimProj_submersion (x : radialCircleDomain) :
       Surjective (mfderiv (𝓡∂ 3) 𝓘(ℝ, ℝ) (fun y : radialCircleDomain => height y.1) x) := by
     rw [DifferentialGeometry.mfderiv_restrict_open (I := 𝓡∂ 3) (J := 𝓘(ℝ, ℝ)) height
       radialCircleDomain x]
-    exact surjective_of_ne_zero hreg
+    exact Manifold.MFDeriv.surjective_of_ne_zero hreg
   have hmf : mfderiv (𝓡∂ 3) (𝓡 1) radialSlimProj x =
       (radialSlimCoordinateLinearEquiv : ℝ →L[ℝ] EuclideanSpace ℝ (Fin 1)).comp
         (mfderiv (𝓡∂ 3) 𝓘(ℝ, ℝ) (fun y : radialCircleDomain => height y.1) x) := by

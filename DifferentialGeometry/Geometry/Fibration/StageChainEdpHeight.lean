@@ -219,10 +219,10 @@ theorem mvfderiv_homotopyPair {f₁ f₂ h₁ h₂ : M → ℝ} {x : M} (τ : �
     (hf₁ : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f₁ x) (hf₂ : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f₂ x)
     (hh₁ : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ h₁ x) (hh₂ : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ h₂ x)
     (W : TangentSpace I x) :
-    mvfderiv I (edgeReferenceCoordinates ![fun z => (1 - τ) * f₁ z + τ * h₁ z,
+    mvfderiv I (Comparison.Toponogov.edgeReferenceCoordinates ![fun z => (1 - τ) * f₁ z + τ * h₁ z,
         fun z => (1 - τ) * f₂ z + τ * h₂ z]) x W =
-      (1 - τ) • mvfderiv I (edgeReferenceCoordinates ![f₁, f₂]) x W +
-        τ • mvfderiv I (edgeReferenceCoordinates ![h₁, h₂]) x W := by
+      (1 - τ) • mvfderiv I (Comparison.Toponogov.edgeReferenceCoordinates ![f₁, f₂]) x W +
+        τ • mvfderiv I (Comparison.Toponogov.edgeReferenceCoordinates ![h₁, h₂]) x W := by
   have hc : ∀ (f h : M → ℝ), ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x → ContMDiffAt I 𝓘(ℝ, ℝ) ∞ h x →
       ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (fun z => (1 - τ) * f z + τ * h z) x := fun f h hf hh =>
     (contMDiffAt_const.mul hf).add (contMDiffAt_const.mul hh)
@@ -252,9 +252,9 @@ theorem mvfderiv_homotopyPair {f₁ f₂ h₁ h₂ : M → ℝ} {x : M} (τ : �
     · exact hh₁
     · exact hh₂
   ext k
-  rw [edgeReferenceCoordinates_derivative hA W k, PiLp.add_apply, PiLp.smul_apply,
-    PiLp.smul_apply, edgeReferenceCoordinates_derivative hF W k,
-    edgeReferenceCoordinates_derivative hH W k]
+  rw [Comparison.Toponogov.edgeReferenceCoordinates_derivative hA W k, PiLp.add_apply, PiLp.smul_apply,
+    PiLp.smul_apply, Comparison.Toponogov.edgeReferenceCoordinates_derivative hF W k,
+    Comparison.Toponogov.edgeReferenceCoordinates_derivative hH W k]
   fin_cases k
   · exact hd f₁ h₁ hf₁ hh₁
   · exact hd f₂ h₂ hf₂ hh₂
@@ -284,7 +284,7 @@ theorem StageChain.edge_homotopy_conorm
       ∀ θ ∈ Icc (0 : ℝ) 1, ∀ ξ : EuclideanSpace ℝ (Fin 2), ‖ξ‖ = 1 →
         ∃ W : TangentSpace 𝓘(ℝ, E3) p, g.inner p W W = ρ j ^ 2 ∧
           9 / 10 - (c 2 + 50 * (c 2 + κ * Δ)) < inner ℝ (mvfderiv 𝓘(ℝ, E3)
-            (edgeReferenceCoordinates ![fun z => (1 - θ) * η z + θ * gq z,
+            (Comparison.Toponogov.edgeReferenceCoordinates ![fun z => (1 - θ) * η z + θ * gq z,
               fun z => (1 - θ) * H₀ z + θ * Tq z]) p W) ξ := by
   intro κ jF η t H₀ A Tq gq
   obtain ⟨hΛ, hΔ, -⟩ := C.std
@@ -305,13 +305,13 @@ theorem StageChain.edge_homotopy_conorm
   have hgc : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ gq p := hg jF p
   have hTc : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ Tq p := hT p
   have hpair : ∀ W : TangentSpace 𝓘(ℝ, E3) p,
-      mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![fun z => (1 - θ) * η z + θ * gq z,
+      mvfderiv 𝓘(ℝ, E3) (Comparison.Toponogov.edgeReferenceCoordinates ![fun z => (1 - θ) * η z + θ * gq z,
         fun z => (1 - θ) * H₀ z + θ * Tq z]) p W =
-      (1 - θ) • mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![η, t]) p W +
-        θ • mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![gq, Tq]) p W := fun W => by
+      (1 - θ) • mvfderiv 𝓘(ℝ, E3) (Comparison.Toponogov.edgeReferenceCoordinates ![η, t]) p W +
+        θ • mvfderiv 𝓘(ℝ, E3) (Comparison.Toponogov.edgeReferenceCoordinates ![gq, Tq]) p W := fun W => by
     rw [mvfderiv_homotopyPair θ hηc hHc hgc hTc W]
     change _ = (1 - θ) • mvfderiv 𝓘(ℝ, E3)
-      (edgeReferenceCoordinates ![L.edge.coord j, fun z => L.edge.smoothing z / ρ z]) p W + _
+      (Comparison.Toponogov.edgeReferenceCoordinates ![L.edge.coord j, fun z => L.edge.smoothing z / ρ z]) p W + _
     rw [← hD]
   have hFc : ∀ k, ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (![η, t] k) p := fun k => by
     fin_cases k
@@ -322,8 +322,8 @@ theorem StageChain.edge_homotopy_conorm
     · exact hgc
     · exact hTc
   have hab : ∀ W ∈ {W : TangentSpace 𝓘(ℝ, E3) p | g.inner p W W = ρ j ^ 2},
-      ‖mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![gq, Tq]) p W -
-        mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![η, t]) p W‖ ≤
+      ‖mvfderiv 𝓘(ℝ, E3) (Comparison.Toponogov.edgeReferenceCoordinates ![gq, Tq]) p W -
+        mvfderiv 𝓘(ℝ, E3) (Comparison.Toponogov.edgeReferenceCoordinates ![η, t]) p W‖ ≤
         c 2 + 50 * (c 2 + κ * Δ) := by
     intro W hW
     have hW' : g.inner p W W = ρ j ^ 2 := hW
@@ -331,9 +331,9 @@ theorem StageChain.edge_homotopy_conorm
       rw [hW']
       field_simp
     refine (norm_le_abs_add_abs _).trans ?_
-    rw [PiLp.sub_apply, PiLp.sub_apply, edgeReferenceCoordinates_derivative hGc W 0,
-      edgeReferenceCoordinates_derivative hFc W 0, edgeReferenceCoordinates_derivative hGc W 1,
-      edgeReferenceCoordinates_derivative hFc W 1]
+    rw [PiLp.sub_apply, PiLp.sub_apply, Comparison.Toponogov.edgeReferenceCoordinates_derivative hGc W 0,
+      Comparison.Toponogov.edgeReferenceCoordinates_derivative hFc W 0, Comparison.Toponogov.edgeReferenceCoordinates_derivative hGc W 1,
+      Comparison.Toponogov.edgeReferenceCoordinates_derivative hFc W 1]
     have h0 := hedge jF p hp (by linarith) (by linarith) W
     rw [hunit, Real.sqrt_one, mul_one] at h0
     have h1 := hEHd p hp hη (by linarith) (by linarith) W hunit
@@ -342,7 +342,7 @@ theorem StageChain.edge_homotopy_conorm
     linarith
   have ha : ∀ ξ' : EuclideanSpace ℝ (Fin 2), ‖ξ'‖ = 1 →
       ∃ W ∈ {W : TangentSpace 𝓘(ℝ, E3) p | g.inner p W W = ρ j ^ 2},
-        9 / 10 < inner ℝ (mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![η, t]) p W) ξ' :=
+        9 / 10 < inner ℝ (mvfderiv 𝓘(ℝ, E3) (Comparison.Toponogov.edgeReferenceCoordinates ![η, t]) p W) ξ' :=
     fun ξ' hξ' => by
       obtain ⟨W, hW, -, h9⟩ := hco ξ' hξ'
       exact ⟨W, hW, h9⟩
@@ -479,7 +479,7 @@ theorem StageChain.edge_vertical_rank
       Tq p = 4 * Δ →
       |η p| < 401 / 100 * Δ ∧ |t p - 4 * Δ| < 50 * (c 2 + κ * Δ) ∧
         50 * (c 2 + κ * Δ) < 1 / 1000 ∧
-        Function.Surjective (mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![gq, Tq]) p) ∧
+        Function.Surjective (mvfderiv 𝓘(ℝ, E3) (Comparison.Toponogov.edgeReferenceCoordinates ![gq, Tq]) p) ∧
         ∀ (bf : ℝ → ℝ) (bd : ℝ), HasDerivAt bf bd (gq p) → bd ≠ 0 →
           Function.Surjective (fun W : TangentSpace 𝓘(ℝ, E3) p =>
             (mvfderiv 𝓘(ℝ, E3) (fun z => bf (gq z)) p W, mvfderiv 𝓘(ℝ, E3) Tq p W)) := by
@@ -491,19 +491,19 @@ theorem StageChain.edge_vertical_rank
   obtain ⟨hhs, -, -⟩ := C.edge_height hcw hSΞ hc hϑ hε0 hε hj
   obtain ⟨hsmall, hco⟩ := C.edge_homotopy_conorm hcw hSΞ hc hϑ hε0 hε hγc hγc1 hβc1 hj
   have hco1 := hco p hp hη ht1 ht2 1 ⟨zero_le_one, le_rfl⟩
-  have hfun : edgeReferenceCoordinates ![fun z => (1 - 1) * η z + 1 * gq z,
+  have hfun : Comparison.Toponogov.edgeReferenceCoordinates ![fun z => (1 - 1) * η z + 1 * gq z,
       fun z => (1 - 1) * edgeRowHeight Δ L.edge.smoothing ρ z + 1 * Tq z] =
-      edgeReferenceCoordinates ![gq, Tq] := by
+      Comparison.Toponogov.edgeReferenceCoordinates ![gq, Tq] := by
     congr 1
     funext k
     fin_cases k <;> funext z <;> simp
   rw [hfun] at hco1
-  have hsurj : Function.Surjective (mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![gq, Tq]) p) := by
+  have hsurj : Function.Surjective (mvfderiv 𝓘(ℝ, E3) (Comparison.Toponogov.edgeReferenceCoordinates ![gq, Tq]) p) := by
     refine surjective_of_conorm_pos
-      (mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![gq, Tq]) p).toLinearMap (fun ξ hξ => ?_)
+      (mvfderiv 𝓘(ℝ, E3) (Comparison.Toponogov.edgeReferenceCoordinates ![gq, Tq]) p).toLinearMap (fun ξ hξ => ?_)
     obtain ⟨W, -, hW⟩ := hco1 ξ hξ
     refine ⟨W, ?_⟩
-    change 0 < inner ℝ (mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![gq, Tq]) p W) ξ
+    change 0 < inner ℝ (mvfderiv 𝓘(ℝ, E3) (Comparison.Toponogov.edgeReferenceCoordinates ![gq, Tq]) p W) ξ
     linarith only [hW, hsmall]
   obtain ⟨-, -, -, hT, hg⟩ := C.contMDiff_height_scale_and_normalized_coordinates
   have hGc : ∀ k, ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (![gq, Tq] k) p := fun k => by
@@ -518,13 +518,13 @@ theorem StageChain.edge_vertical_rank
     have h0 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 0) hW
     have h1 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 1) hW
     simp only at h0 h1
-    rw [edgeReferenceCoordinates_derivative hGc W 0] at h0
-    rw [edgeReferenceCoordinates_derivative hGc W 1] at h1
+    rw [Comparison.Toponogov.edgeReferenceCoordinates_derivative hGc W 0] at h0
+    rw [Comparison.Toponogov.edgeReferenceCoordinates_derivative hGc W 1] at h1
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at h0 h1
     exact Prod.ext h0 h1
   refine ⟨hη401, hband, hhs, hsurj, fun bf bd hbf hbd => ?_⟩
   have hgd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) gq p := (hg jF p).mdifferentiableAt (by simp)
-  have hs := EdgeDisk.pair_surjective_smul_left (mvfderiv 𝓘(ℝ, E3) gq p).toLinearMap
+  have hs := LinearAlgebra.pair_surjective_smul_left (mvfderiv 𝓘(ℝ, E3) gq p).toLinearMap
     (mvfderiv 𝓘(ℝ, E3) Tq p).toLinearMap hbd hpair
   intro y
   obtain ⟨W, hW⟩ := hs y

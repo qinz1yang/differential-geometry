@@ -62,7 +62,7 @@ theorem exists_uniform_local_window_inverse_on_closed_core :
         (S : E.PresentedStaticCap fixed D m ε b),
         S.hasCanonicalWindow → ε ≤ 1 / 2 → Neck.StandardCap.standardCapL + 1 ≤ D →
         ∀ x₀ : standardCapWindow D, ‖x₀.val‖ ≤ Neck.StandardCap.standardCapL →
-        ∀ r : ℝ, 0 < r → r ≤ capSeamWidth →
+        ∀ r : ℝ, 0 < r → r ≤ Neck.capSeamWidth →
         ∃ (U : TopologicalSpace.Opens Q.Carrier) (χ : Q.Carrier → ThreeSpace),
           S.window x₀ ∈ U ∧
           (∀ y ∈ U, ∃ x : standardCapWindow D,
@@ -81,20 +81,20 @@ theorem exists_uniform_local_window_inverse_on_closed_core :
   have hx₀V : x₀.val ∈ V := Metric.mem_ball_self hr
   have hVwindow : V ⊆ (standardCapWindow D : Set ThreeSpace) := by
     intro x hx
-    have hxnorm : ‖x‖ < Neck.StandardCap.standardCapL + capSeamWidth := by
+    have hxnorm : ‖x‖ < Neck.StandardCap.standardCapL + Neck.capSeamWidth := by
       have hd := Metric.mem_ball.mp hx
       have hn := norm_le_norm_add_norm_sub' x x₀.val
       rw [← dist_eq_norm] at hn
       linarith
     change ‖x‖ < D + 1
-    have ha := capSeamWidth_le_one
+    have ha := Neck.capSeamWidth_le_one
     linarith
   have hVR : ∀ x ∈ V, ‖x‖ ≤ Neck.StandardCap.standardCapL + 1 / 2 := by
     intro x hx
     have hd := Metric.mem_ball.mp hx
     have hn := norm_le_norm_add_norm_sub' x x₀.val
     rw [← dist_eq_norm] at hn
-    have ha := capSeamWidth_le_one
+    have ha := Neck.capSeamWidth_le_one
     linarith
   let F₀ : ThreeSpace → Q.Carrier := Function.extend
     (Subtype.val : standardCapWindow D → ThreeSpace) S.window (fun _ => S.window x₀)
@@ -223,7 +223,7 @@ theorem exists_uniform_local_window_inverse :
           S.window x₀ ∈ U ∧
           (∀ y ∈ U, ∃ x : standardCapWindow D,
             x.val = χ y ∧ S.window x = y ∧
-              x.val ∈ Metric.ball x₀.val capSeamWidth) ∧
+              x.val ∈ Metric.ball x₀.val Neck.capSeamWidth) ∧
           (∀ x : standardCapWindow D, S.window x ∈ U → χ (S.window x) = x.val) ∧
           ∀ y ∈ U, ∀ z ∈ U,
             edist (χ y) (χ z) ≤ ENNReal.ofReal (Λ * Real.sqrt S.neck.scale) *
@@ -232,6 +232,6 @@ theorem exists_uniform_local_window_inverse :
   refine ⟨Λ, hΛ, ?_⟩
   intro P Q a s E fixed D ε m b S hcanonical hε hD x₀ hx₀
   exact hinverse S hcanonical hε hD x₀ hx₀.le
-    capSeamWidth capSeamWidth_pos le_rfl
+    Neck.capSeamWidth Neck.capSeamWidth_pos le_rfl
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

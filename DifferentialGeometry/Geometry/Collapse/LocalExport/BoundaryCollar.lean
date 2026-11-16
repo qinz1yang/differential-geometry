@@ -53,7 +53,7 @@ theorem CuspEmbedding.exists_height_mem_of_edist_lt_one (e : CuspEmbedding W g K
     (le_of_lt hq93)
   refine ⟨q, hq, rfl, ?_, hq93⟩
   have hbd : e.toFun (q.1, halfZero) ∈ W.model.boundary W.Carrier :=
-    (e.boundary_preimage (mem_cuspDomain_halfZero q.1)).mpr Seifert.halfZero_coord
+    (e.boundary_preimage (mem_cuspDomain_halfZero q.1)).mpr Topology.ThreeManifold.halfZero_coord
   have hle : distanceToBoundary W g (e.toFun q) ≤
       riemannianEDistOf g (e.toFun q) (e.toFun (q.1, halfZero)) :=
     iInf_le (fun b : W.model.boundary W.Carrier => riemannianEDistOf g (e.toFun q) b) ⟨_, hbd⟩
@@ -62,7 +62,7 @@ theorem CuspEmbedding.exists_height_mem_of_edist_lt_one (e : CuspEmbedding W g K
   have hz0 : 0 ≤ q.2.val 0 := q.2.2
   have hsq : Real.sqrt ((q.2.val 0 - (halfZero : EuclideanHalfSpace 1).val 0) ^ 2 + 0 ^ 2) =
       q.2.val 0 := by
-    rw [Seifert.halfZero_coord, sub_zero, zero_pow two_ne_zero, add_zero, Real.sqrt_sq hz0]
+    rw [Topology.ThreeManifold.halfZero_coord, sub_zero, zero_pow two_ne_zero, add_zero, Real.sqrt_sq hz0]
   change riemannianEDistOf g (e.toFun q) (e.toFun (q.1, halfZero)) ≤ ENNReal.ofReal
     (Real.sqrt (1 + δ) * Real.sqrt ((q.2.val 0 - (halfZero : EuclideanHalfSpace 1).val 0) ^ 2
       + 0 ^ 2)) at hup

@@ -56,40 +56,40 @@ theorem quaternionEightHopfS3Action (q : QuaternionGroup 2) (x : E4) :
   exact hopfS3_s3Act (quaternionEightHom q, 1) x
 
 theorem quaternionEightHopfFibresPreserved (q : QuaternionGroup 2)
-    (x y : SphereCarrier.{0}) (hxy : hopfMap x = hopfMap y) :
+    (x y : ThreeManifold.SphereCarrier.{0}) (hxy : hopfMap x = hopfMap y) :
     hopfMap (standardThreeSphereLiftDiffeomorph.{0}
       (DifferentialGeometry.Geometry.sphereDiffeo (n := 3)
-        (quaternionEightSpaceFormEquiv q).val (sphereDownPoint x))) =
+        (quaternionEightSpaceFormEquiv q).val (ThreeManifold.sphereDownPoint x))) =
     hopfMap (standardThreeSphereLiftDiffeomorph.{0}
       (DifferentialGeometry.Geometry.sphereDiffeo (n := 3)
-        (quaternionEightSpaceFormEquiv q).val (sphereDownPoint y))) := by
+        (quaternionEightSpaceFormEquiv q).val (ThreeManifold.sphereDownPoint y))) := by
   have hdown := congrArg (fun v : SphereTwoLift.{0} => (v.down : E3)) hxy
   rw [hopfMap_ambient x, hopfMap_ambient y] at hdown
-  have hS3 : hopfS3 (sphereDownPoint x) = hopfS3 (sphereDownPoint y) := by
+  have hS3 : hopfS3 (ThreeManifold.sphereDownPoint x) = hopfS3 (ThreeManifold.sphereDownPoint y) := by
     apply ambientHopfToHopfS3Reflection_injective
     calc
-      ambientHopfToHopfS3Reflection (hopfS3 (sphereDownPoint x)) =
-          ambientHopf (sphereDownPoint x) :=
+      ambientHopfToHopfS3Reflection (hopfS3 (ThreeManifold.sphereDownPoint x)) =
+          ambientHopf (ThreeManifold.sphereDownPoint x) :=
         (ambientHopf_hopfS3_reflection _).symm
-      _ = ambientHopf (sphereDownPoint y) := hdown
-      _ = ambientHopfToHopfS3Reflection (hopfS3 (sphereDownPoint y)) :=
+      _ = ambientHopf (ThreeManifold.sphereDownPoint y) := hdown
+      _ = ambientHopfToHopfS3Reflection (hopfS3 (ThreeManifold.sphereDownPoint y)) :=
         ambientHopf_hopfS3_reflection _
-  have hactx := quaternionEightHopfS3Action q (sphereDownPoint x)
-  have hacty := quaternionEightHopfS3Action q (sphereDownPoint y)
+  have hactx := quaternionEightHopfS3Action q (ThreeManifold.sphereDownPoint x)
+  have hacty := quaternionEightHopfS3Action q (ThreeManifold.sphereDownPoint y)
   have hAmbient :
-      ambientHopf ((quaternionEightSpaceFormEquiv q).val (sphereDownPoint x)) =
-        ambientHopf ((quaternionEightSpaceFormEquiv q).val (sphereDownPoint y)) := by
+      ambientHopf ((quaternionEightSpaceFormEquiv q).val (ThreeManifold.sphereDownPoint x)) =
+        ambientHopf ((quaternionEightSpaceFormEquiv q).val (ThreeManifold.sphereDownPoint y)) := by
     calc
-      ambientHopf ((quaternionEightSpaceFormEquiv q).val (sphereDownPoint x)) =
+      ambientHopf ((quaternionEightSpaceFormEquiv q).val (ThreeManifold.sphereDownPoint x)) =
           ambientHopfToHopfS3Reflection
-            (quatRotate (quaternionEightHom q) (hopfS3 (sphereDownPoint x))) := by
+            (quatRotate (quaternionEightHom q) (hopfS3 (ThreeManifold.sphereDownPoint x))) := by
               rw [ambientHopf_hopfS3_reflection, hactx]
       _ = ambientHopfToHopfS3Reflection
-            (quatRotate (quaternionEightHom q) (hopfS3 (sphereDownPoint y))) :=
+            (quatRotate (quaternionEightHom q) (hopfS3 (ThreeManifold.sphereDownPoint y))) :=
               congrArg (fun z => ambientHopfToHopfS3Reflection
                 (quatRotate (quaternionEightHom q) z)) hS3
       _ = ambientHopf
-            ((quaternionEightSpaceFormEquiv q).val (sphereDownPoint y)) := by
+            ((quaternionEightSpaceFormEquiv q).val (ThreeManifold.sphereDownPoint y)) := by
               rw [ambientHopf_hopfS3_reflection, hacty]
   apply ULift.ext
   apply Subtype.ext
@@ -97,12 +97,12 @@ theorem quaternionEightHopfFibresPreserved (q : QuaternionGroup 2)
   exact hAmbient
 
 theorem quaternionEightSpaceForm_hopfFibrePreserving :
-    ∀ (γ : quaternionEightSpaceForm.group) (x y : SphereCarrier.{0}),
+    ∀ (γ : quaternionEightSpaceForm.group) (x y : ThreeManifold.SphereCarrier.{0}),
       hopfMap x = hopfMap y →
       hopfMap (standardThreeSphereLiftDiffeomorph.{0}
-        (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) γ.val (sphereDownPoint x))) =
+        (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) γ.val (ThreeManifold.sphereDownPoint x))) =
       hopfMap (standardThreeSphereLiftDiffeomorph.{0}
-        (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) γ.val (sphereDownPoint y))) := by
+        (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) γ.val (ThreeManifold.sphereDownPoint y))) := by
   intro γ x y hxy
   obtain ⟨q, hq⟩ := quaternionEightSpaceFormEquiv.surjective γ
   rw [← hq]

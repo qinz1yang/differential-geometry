@@ -63,8 +63,8 @@ theorem exists_two_piece_lift {g₁ g₂ : ℝ → ℝ} {J₁ J₂ : Set ℝ} {p
     (hpos₂ : ∀ t ∈ J₂, 0 < deriv g₂ t) (hgap : g₁ p₁ < g₂ q₀) :
     ∃ G : ℝ → ℝ, ∃ δ > 0, ContDiff ℝ ∞ G ∧ (∀ t ∈ Ioo (p₀ - δ) (q₁ + δ), 0 < deriv G t) ∧
       EqOn G g₁ (Icc p₀ p₁) ∧ EqOn G g₂ (Icc q₀ q₁) := by
-  obtain ⟨ρ₁, hρ₁, hJρ₁⟩ := exists_Icc_margin hJ₁ hJp hp
-  obtain ⟨ρ₂, hρ₂, hJρ₂⟩ := exists_Icc_margin hJ₂ hJq hq
+  obtain ⟨ρ₁, hρ₁, hJρ₁⟩ := Manifold.AddCircle.exists_Icc_margin hJ₁ hJp hp
+  obtain ⟨ρ₂, hρ₂, hJρ₂⟩ := Manifold.AddCircle.exists_Icc_margin hJ₂ hJq hq
   have hp₁J : p₁ ∈ J₁ := hJp ⟨hp, le_rfl⟩
   have hq₀J : q₀ ∈ J₂ := hJq ⟨le_rfl, hq⟩
   set η := (g₂ q₀ - g₁ p₁) / 3 with hη
@@ -92,9 +92,9 @@ theorem exists_two_piece_lift {g₁ g₂ : ℝ → ℝ} {J₁ J₂ : Set ℝ} {p
     have := (min_le_right (min ρ₁ ρ₂) (min δ₁ δ₂)).trans (min_le_right δ₁ δ₂)
     linarith
   have hδgap : 8 * δ < q₀ - p₁ := by linarith
-  obtain ⟨l₁, hl₁, hl₁01, hl₁1, hl₁supp⟩ := exists_bump (u₀ := p₀ - δ) (u₁ := p₁) (by linarith)
+  obtain ⟨l₁, hl₁, hl₁01, hl₁1, hl₁supp⟩ := Manifold.AddCircle.exists_bump (u₀ := p₀ - δ) (u₁ := p₁) (by linarith)
     (show 0 < 2 * δ by linarith)
-  obtain ⟨l₂, hl₂, hl₂01, hl₂1, hl₂supp⟩ := exists_bump (u₀ := q₀) (u₁ := q₁ + δ) (by linarith)
+  obtain ⟨l₂, hl₂, hl₂01, hl₂1, hl₂supp⟩ := Manifold.AddCircle.exists_bump (u₀ := q₀) (u₁ := q₁ + δ) (by linarith)
     (show 0 < 2 * δ by linarith)
   have hl₁J : tsupport l₁ ⊆ J₁ := hl₁supp.trans fun x hx =>
     hJρ₁ ⟨by linarith [hx.1], by linarith [hx.2]⟩

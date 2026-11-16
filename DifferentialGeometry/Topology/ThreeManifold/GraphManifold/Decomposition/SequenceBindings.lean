@@ -25,7 +25,7 @@ theorem boundary_graph_threshold_of_sequence_binding_of_certificate (K : ℕ) (A
       (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)
       (B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δStar (n + 1))),
       (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δStar (n + 1)) ∧
-        curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δStar (n + 1))) →
+        Geometry.Riemannian.curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δStar (n + 1))) →
       ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∃ E : BoundaryTori (W n) (B n).count,
         Nonempty (DecompositionCertificate (W n) E) ∧
         ∀ i, Set.range (E.torusMap i) = (B n).component i)
@@ -34,11 +34,11 @@ theorem boundary_graph_threshold_of_sequence_binding_of_certificate (K : ℕ) (A
         Nonempty (RawGraphPresentation W) ∨
           (W.model.boundary W.Carrier = ∅ ∧ ∃ g' : SmoothRiemannianMetric W.model W.Carrier,
             DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow g' 0)) :
-    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
+    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Geometry.Riemannian.euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier)
         (B : NearlyCuspidalBoundary W g K w₀),
-        boundaryVolumeCollapsed W g w₀ → curvatureDerivativesControlled g K A w₀ →
+        boundaryVolumeCollapsed W g w₀ → Geometry.Riemannian.curvatureDerivativesControlled g K A w₀ →
         ∃ G : RawGraphPresentation W,
           ∃ e : Fin B.count ≃ Fin G.externalCount,
             ∀ i, Set.range (G.external.torusMap (e i)) = B.component i := by
@@ -58,7 +58,7 @@ theorem boundary_graph_threshold_of_sequence_binding_rimProduct (K : ℕ) (A : �
       (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)
       (B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δStar (n + 1))),
       (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δStar (n + 1)) ∧
-        curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δStar (n + 1))) →
+        Geometry.Riemannian.curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δStar (n + 1))) →
       ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∃ E : BoundaryTori (W n) (B n).count,
         (∃ Dc : DecompositionCertificate (W n) E, Dc.RimProduct) ∧
         ∀ i, Set.range (E.torusMap i) = (B n).component i)
@@ -67,11 +67,11 @@ theorem boundary_graph_threshold_of_sequence_binding_rimProduct (K : ℕ) (A : �
         Nonempty (RawGraphPresentation W) ∨
           (W.model.boundary W.Carrier = ∅ ∧ ∃ g' : SmoothRiemannianMetric W.model W.Carrier,
             DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow g' 0)) :
-    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
+    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Geometry.Riemannian.euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier)
         (B : NearlyCuspidalBoundary W g K w₀),
-        boundaryVolumeCollapsed W g w₀ → curvatureDerivativesControlled g K A w₀ →
+        boundaryVolumeCollapsed W g w₀ → Geometry.Riemannian.curvatureDerivativesControlled g K A w₀ →
         ∃ G : RawGraphPresentation W,
           ∃ e : Fin B.count ≃ Fin G.externalCount,
             ∀ i, Set.range (G.external.torusMap (e i)) = B.component i := by
@@ -96,7 +96,7 @@ theorem closed_graph_threshold_of_sequence_binding_rimProduct (K : ℕ) (A : ℝ
         Nonempty (RawGraphPresentation W) ∨
           (W.model.boundary W.Carrier = ∅ ∧ ∃ g' : SmoothRiemannianMetric W.model W.Carrier,
             DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow g' 0)) :
-    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
+    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Geometry.Riemannian.euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier),
         (∀ p, curvatureRadius g p ≠ ⊤) → closedCollapseHypotheses W g K A w₀ →
@@ -120,7 +120,7 @@ theorem boundary_sequence_binding_of_boundary_binding (K : ℕ) (A : ℝ → ℝ
           (g : SmoothRiemannianMetric W.model W.Carrier)
           (B : NearlyCuspidalBoundary W g K (boundaryCounterexampleRatio D.δStar n)),
           boundaryVolumeCollapsed W g (boundaryCounterexampleRatio D.δStar n) →
-          curvatureDerivativesControlled g K A (boundaryCounterexampleRatio D.δStar n) →
+          Geometry.Riemannian.curvatureDerivativesControlled g K A (boundaryCounterexampleRatio D.δStar n) →
           ∃ E : BoundaryTori W B.count,
             (∃ Dc : DecompositionCertificate W E, Dc.RimProduct) ∧
             ∀ i, Set.range (E.torusMap i) = B.component i) :
@@ -129,7 +129,7 @@ theorem boundary_sequence_binding_of_boundary_binding (K : ℕ) (A : ℝ → ℝ
         (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)
         (B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δStar (n + 1))),
         (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δStar (n + 1)) ∧
-          curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δStar (n + 1))) →
+          Geometry.Riemannian.curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δStar (n + 1))) →
         ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∃ E : BoundaryTori (W n) (B n).count,
           (∃ Dc : DecompositionCertificate (W n) E, Dc.RimProduct) ∧
           ∀ i, Set.range (E.torusMap i) = (B n).component i := by

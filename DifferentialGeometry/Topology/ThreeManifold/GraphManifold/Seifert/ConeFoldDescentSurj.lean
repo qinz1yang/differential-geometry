@@ -44,7 +44,7 @@ theorem exists_totalMap_eq (hθ : σ.θ₁ * c.p = Real.pi) {x : PlaneLift.{u} �
     refine ⟨p, by rw [hlp]; exact hzT, ?_⟩
     rw [totalMap, ite_eq_left (hlp.trans hv)]
     refine Prod.ext (ULift.ext ?_) ?_
-    · rw [tubeMap_fst, hlp, hv, coneDisc_self, mul_zero, zero_mul, hdown]
+    · rw [tubeMap_fst, hlp, hv, Hyperbolic.coneDisc_self, mul_zero, zero_mul, hdown]
     · rw [tubeMap_snd, ← ht]
       congr 1
       simp only [p, logCoords_two]

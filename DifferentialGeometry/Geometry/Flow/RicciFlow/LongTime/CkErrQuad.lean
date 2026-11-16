@@ -68,7 +68,7 @@ theorem ckErr_zero_le_of_quad (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     (hq : ∀ w : TangentSpace (𝓡 3) p,
       |c * g'.inner (f p) (mfderiv (𝓡 3) (𝓡 3) f p w) (mfderiv (𝓡 3) (𝓡 3) f p w) -
           H.metric.inner p w w| ≤ e * H.metric.inner p w w) :
-    metricPullbackError H g' c f 0 p ≤ 3 * e := by
+    Geometry.Hyperbolic.ckErr H g' c f 0 p ≤ 3 * e := by
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := 𝓡 3) H.metric p
   have hdim : Module.finrank ℝ (TangentSpace (𝓡 3) p) = 3 := finrank_euclideanSpace_fin
   have hinv : MetricInverseInBasis (I := 𝓡 3) H.metric p basis

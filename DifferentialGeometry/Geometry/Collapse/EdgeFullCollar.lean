@@ -201,7 +201,7 @@ theorem edgeCollar_scaled_operator_bound (g : SmoothRiemannianMetric I M)
     (hχ1 : Real.sqrt (g.inner y (q • gradFun g (fun z => χ z 1) y - v₁)
       (q • gradFun g (fun z => χ z 1) y - v₁)) < ι)
     (w : TangentSpace I y) :
-    ‖q • mvfderiv I (edgeReferenceCoordinates ![f, η]) y w - q • mvfderiv I χ y w‖ ≤
+    ‖q • mvfderiv I (Toponogov.edgeReferenceCoordinates ![f, η]) y w - q • mvfderiv I χ y w‖ ≤
       10 * ι * Real.sqrt (g.inner y w w) := by
   have hsw := Real.sqrt_nonneg (g.inner y w w)
   have hf0 := abs_scaled_mvfderiv_sub_inner_le g hEnorm hq hv₀ hpin w
@@ -238,11 +238,11 @@ theorem edgeCollar_scaled_operator_bound (g : SmoothRiemannianMetric I M)
     rw [h4]
     linarith
   have hpair := rankTwo_norm_le (v := q • mvfderiv I
-    (edgeReferenceCoordinates ![f, η]) y w - q • mvfderiv I χ y w)
+    (Toponogov.edgeReferenceCoordinates ![f, η]) y w - q • mvfderiv I χ y w)
     (a := 4 * ι * Real.sqrt (g.inner y w w)) (by positivity) (by
       intro j
       rw [PiLp.sub_apply, PiLp.smul_apply, PiLp.smul_apply, smul_eq_mul, smul_eq_mul,
-        edgeReferenceCoordinates_derivative hcomp, ← mvfderiv_component_apply χ hχ]
+        Toponogov.edgeReferenceCoordinates_derivative hcomp, ← mvfderiv_component_apply χ hχ]
       fin_cases j
       · exact hc0
       · exact hc1)
@@ -311,7 +311,7 @@ theorem exists_edge_full_collar_parameters {β γ : ℝ} (hβ : 0 < β) (hβγ :
         (letI := mM.rescale (ρ x)⁻¹ (inv_pos.mpr (lt_of_lt_of_le (by norm_num) hq.1));
           ∃ Φ : KleinerLottApprox x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β,
             ∀ y, Φ.toFun y = @planeComparisonMap M mM Q p x Δ (ρ x) y) ∧
-        let J := edgeReferenceCoordinates ![f, fun z => F z / ρ z]
+        let J := Toponogov.edgeReferenceCoordinates ![f, fun z => F z / ρ z]
         ContMDiffOn I 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) ∞ J (ball x (300 * ρ x)) ∧
         (∀ y ∈ ball x (100 * ρ x), Function.Surjective (mvfderiv (I := I) J y)) ∧
         (∀ y ∈ ball x (100 * ρ x), ∀ z ∈ ball x (100 * ρ x),
@@ -433,9 +433,9 @@ theorem exists_edge_full_collar_parameters {β γ : ℝ} (hβ : 0 < β) (hβγ :
     fin_cases j
     · exact hfAt y (hbuf y hy).2.1
     · exact hηAt y hy
-  set J := edgeReferenceCoordinates ![f, fun z => F z / ρ z] with hJdef
+  set J := Toponogov.edgeReferenceCoordinates ![f, fun z => F z / ρ z] with hJdef
   have hJs : ContMDiffOn I 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) ∞ J (ball x (300 * ρ x)) := by
-    refine edgeReferenceCoordinates_smooth fun j => ?_
+    refine Toponogov.edgeReferenceCoordinates_smooth fun j => ?_
     intro y hy
     exact (hcomp y hy j).contMDiffWithinAt
   have hι10 : 10 * (γ / 1000) = γ / 100 := by ring

@@ -87,7 +87,7 @@ theorem row_blocks {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {ι : 
       fun y => WithLp.toLp 2 (fun j => scaledCutoffBlock (s j) (φ j) (V₀ j y))
     max ‖F x - G x‖ ‖fderiv ℝ F x - fderiv ℝ G x‖ ≤
       Real.sqrt N * ((1 + (C + 1) * L₁ + (2 * L₁ + (C + 1) * L₂) / s₀ * L) * ε) := by
-  have h := Geometry.Fibration.finite_scaled_cutoff_c1 φ s hs₀ hs hC hL₁ hL₂ hε hL hφ hvalue
+  have h := Analysis.finite_scaled_cutoff_c1 φ s hs₀ hs hC hL₁ hL₂ hε hL hφ hvalue
     hsupport hfirst hsecond U V₀ x hU hV hclose hDclose hDV
   refine h.trans (mul_le_mul_of_nonneg_right ?_ (by positivity))
   exact Real.sqrt_le_sqrt (by exact_mod_cast hN)

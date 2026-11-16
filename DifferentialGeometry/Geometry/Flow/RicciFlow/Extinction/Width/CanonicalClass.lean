@@ -67,7 +67,7 @@ theorem rfs_canonical_short_loop_fillings (g : SmoothRiemannianMetric ThreeModel
       (∀ Γ : RegularRepresentative (I := ThreeModel) (Topology.positiveFreeContractibleClass o),
         ∃ k : Sphere 2, σ ≤ loopLength g (Γ.1 k).1.toContinuousLoop) := by
   classical
-  obtain ⟨σ, K₀, hσ, hK₀, hfill, hcontract, hnull⟩ := rfs_short_loop_fillings.{uK} g
+  obtain ⟨σ, K₀, hσ, hK₀, hfill, hcontract, hnull⟩ := Area.FreeLoop.rfs_short_loop_fillings.{uK} g
   refine ⟨σ, K₀, hσ, hK₀, hfill, hcontract, ?_⟩
   intro Γ
   by_contra h

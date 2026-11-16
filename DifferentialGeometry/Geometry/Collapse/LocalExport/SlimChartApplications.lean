@@ -111,7 +111,7 @@ theorem exists_slimChart {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ : 0 < σ) (hσ1 : �
         (∀ y ∈ Metric.ball p β⁻¹, SectionalBoundedBelowAt g y (-β ^ 2)) →
         Nonempty (SlimChart g hEnorm Δ σ α) := by
   have hΔ0 : 0 < Δ := by linarith
-  obtain ⟨β₁, hβ₁, h19⟩ := exists_rankOne_coordinate_value_tolerance
+  obtain ⟨β₁, hβ₁, h19⟩ := Comparison.exists_rankOne_coordinate_value_tolerance
     (L := 10 ^ 6 * Δ) (T := 10 ^ 6 * Δ / σ) (e := Δ / 100) (σ := σ) (by positivity)
     (by rw [lt_div_iff₀ hσ]; nlinarith) (by positivity) hσ (by linarith)
   refine ⟨min β₁ (1 / (10 ^ 8 * Δ)), lt_min hβ₁ (by positivity), ?_⟩

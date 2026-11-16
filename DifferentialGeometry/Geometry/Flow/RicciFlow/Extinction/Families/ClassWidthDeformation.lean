@@ -42,13 +42,13 @@ abbrev RampFamilyDeformation (a b : ℝ) (hab : a < b)
           (∀ t : Icc a b, HasContinuousSmoothLoopJets e (deformed t) ∧
             FreeHomotopyClass.mk (contractibleRegularLoopInclusion.comp (deformed t)) =
               FreeHomotopyClass.mk (contractibleRegularLoopInclusion.comp Γ)) ∧
-          (∀ p, |regularLeastArea (G.metric a) ((deformed ⟨a, le_rfl, hab.le⟩) p) -
-            regularLeastArea (G.metric a) (Γ p)| < epsilon) ∧
+          (∀ p, |Geometry.Measure.Area.FreeLoop.regularLeastArea (G.metric a) ((deformed ⟨a, le_rfl, hab.le⟩) p) -
+            Geometry.Measure.Area.FreeLoop.regularLeastArea (G.metric a) (Γ p)| < epsilon) ∧
           ∀ p,
             loopLength (G.metric b)
               (((deformed ⟨b, hab.le, le_rfl⟩) p).1.toContinuousLoop) < ell ∨
-            regularLeastArea (G.metric b) ((deformed ⟨b, hab.le, le_rfl⟩) p) ≤
-              affineComparison G a b (regularLeastArea (G.metric a) (Γ p)) + epsilon
+            Geometry.Measure.Area.FreeLoop.regularLeastArea (G.metric b) ((deformed ⟨b, hab.le, le_rfl⟩) p) ≤
+              affineComparison G a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (G.metric a) (Γ p)) + epsilon
 
 theorem rfs_rampFamilyDeformation_of_family_deformation {a b : ℝ}
     (B : RicciBackground (I := I) (M := Q) D a b)
@@ -95,7 +95,7 @@ private theorem classWidth_le_affine_familyMaximum_add_of_deformation {a b : ℝ
   let Γb : Width.RegularRepresentative (I := I) ξ :=
     ⟨deformed tb, (hclass tb).2.trans Γ.2⟩
   have hmono (p : Sphere 2) :
-      affineComparison G a b (Width.regularLeastArea (G.metric a) (Γ.1 p)) ≤
+      affineComparison G a b (Geometry.Measure.Area.FreeLoop.regularLeastArea (G.metric a) (Γ.1 p)) ≤
         affineComparison G a b (Width.familyMaximum (G.metric a) Γ.1) :=
     (affineComparison_strictMono G a b).monotone
       (Width.regularLeastArea_le_familyMaximum (G.metric a) Γ.1 p)
@@ -103,7 +103,7 @@ private theorem classWidth_le_affine_familyMaximum_add_of_deformation {a b : ℝ
   have hnonneg : 0 ≤ affineComparison G a b (Width.familyMaximum (G.metric a) Γ.1) + epsilon := by
     rcases halt p with hshortp | hlongp
     · exact False.elim ((not_lt_of_ge hp) hshortp)
-    · have harea := Width.regularLeastArea_nonneg (G.metric b) (Γb.1 p)
+    · have harea := Geometry.Measure.Area.FreeLoop.regularLeastArea_nonneg (G.metric b) (Γb.1 p)
       have hm := hmono p
       dsimp only [Γb, tb] at harea
       linarith
@@ -116,7 +116,7 @@ private theorem classWidth_le_affine_familyMaximum_add_of_deformation {a b : ℝ
     · have harea := (hshort (Γb.1 q) ell hell hellsigma hshortq).trans hsmall
       linarith
     · have hm := hmono q
-      change Width.regularLeastArea (G.metric b) ((deformed ⟨b, hab.le, le_rfl⟩) q) ≤ _
+      change Geometry.Measure.Area.FreeLoop.regularLeastArea (G.metric b) ((deformed ⟨b, hab.le, le_rfl⟩) q) ≤ _
       linarith
   exact (Width.classWidth_le_familyMaximum (G.metric b) ξ Γb).trans hmax
 

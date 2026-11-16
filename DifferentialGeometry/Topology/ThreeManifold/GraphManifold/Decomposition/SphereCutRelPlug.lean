@@ -124,7 +124,7 @@ theorem exists_placedPiece [ConnectedSpace P.Carrier] (hPk : P.kind = .withBound
       rw [mul_div_assoc', div_le_iff₀ (by linarith)]
       nlinarith [hs₀ 0, hs₀ 1]
     linarith
-  obtain ⟨h, hmono, h₀', h₁'⟩ := exists_neckProfile ha (half_pos (hμ 0)) (half_pos (hμ 1)) hgap
+  obtain ⟨h, hmono, h₀', h₁'⟩ := Analysis.exists_neckProfile ha (half_pos (hμ 0)) (half_pos (hμ 1)) hgap
   have h₀ : ∀ σ, a ≤ σ → h σ = s₀ 0 + μ 0 / 2 * σ := h₀'
   have h₁ : ∀ σ, σ ≤ -a → h σ = -s₀ 1 + μ 1 / 2 * σ := h₁'
   have hsm := fun y => Y.contMDiffAt_placedPlugMap hFs hF h3 hφd hs₀ hμ hshell hball hmatch h hsμ

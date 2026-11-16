@@ -198,7 +198,7 @@ theorem exists_annularCutoff_of_kleinerLottApprox (g : SmoothRiemannianMetric I 
     (fun _ ht => cutoffProfile_eq_zero ht) g p hε.le hLip.continuous hO hFO
     (fun x hx => hCO (hsub (hband hx))) hclose' (fun q hq => (hgrad q (hsub (hband hq))).2) hLΦ
   exact ⟨F, hLip, ⟨O, hO, hCO, hFO⟩, hclose, hout, hlip, hnn, hp0, hgrad, hsub, h1,
-    hasCompactSupport_annularCutoff_comp_radial (fun _ ht => cutoffProfile_eq_zero ht) p hclose',
+    Topology.MetricSpace.hasCompactSupport_annularCutoff_comp_radial (fun _ ht => cutoffProfile_eq_zero ht) p hclose',
     h2, h3, h4, h5⟩
 
 end DifferentialGeometry.Geometry.Collapse

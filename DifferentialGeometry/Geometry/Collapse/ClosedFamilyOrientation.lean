@@ -22,15 +22,15 @@ universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-def ClosedModel.orientation {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} (M : ClosedModel W g) :
+def _root_.DifferentialGeometry.Geometry.Boundary.ClosedModel.orientation {W : CompactCarrier.{u}}
+    {g : SmoothRiemannianMetric W.model W.Carrier} (M : Boundary.ClosedModel W g) :
     ManifoldOrientation (𝓡 3) M.X 3 :=
   DifferentialGeometry.Topology.Manifold.manifoldOrientationPullback (𝓡 3) W.model
     finrank_euclideanSpace_fin M.ψ M.ψ.contMDiff
     (fun x => by exact (M.ψ.mfderivToContinuousLinearEquiv (by simp) x).bijective) W.orientation
 
-theorem ClosedModel.orientation_map_eq {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} (M : ClosedModel W g) (x : M.X) :
+theorem _root_.DifferentialGeometry.Geometry.Boundary.ClosedModel.orientation_map_eq {W : CompactCarrier.{u}}
+    {g : SmoothRiemannianMetric W.model W.Carrier} (M : Boundary.ClosedModel W g) (x : M.X) :
     Orientation.map (Fin 3) (DifferentialGeometry.Topology.Manifold.differentialEquivOfBijective
       (𝓡 3) W.model M.ψ (fun x => by exact (M.ψ.mfderivToContinuousLinearEquiv (by simp) x).bijective)
         x).toLinearEquiv (M.orientation.orientation x) = W.orientation.orientation (M.ψ x) :=
@@ -40,7 +40,7 @@ theorem ClosedModel.orientation_map_eq {W : CompactCarrier.{u}}
 
 structure ClosedFamilyInstanceOriented (K : ℕ) {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
     (R : ClosedStaticRegister D T) {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} (M : ClosedModel W g) (δ εr Λz : ℝ) where
+    {g : SmoothRiemannianMetric W.model W.Carrier} (M : Boundary.ClosedModel W g) (δ εr Λz : ℝ) where
   ρ : M.X → ℝ
   ρ_pos : ∀ p, 0 < ρ p
   ρ_bounds : ∀ p, firstVolumeScale M.gX p R.later.scale.w / 2 < ρ p ∧
@@ -58,13 +58,13 @@ structure ClosedFamilyInstanceOriented (K : ℕ) {D : ClosedEarlyData} {T : Clos
 
 def ClosedFamilyInstanceOriented.toDensityInstance {K : ℕ} {D : ClosedEarlyData}
     {T : ClosedStaticThresholds D} {R : ClosedStaticRegister D T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (F : ClosedFamilyInstanceOriented K R M δ εr Λz) : ClosedFamilyInstanceDensity K R M δ εr Λz :=
   ⟨F.ρ, F.ρ_pos, F.ρ_bounds, F.family.toLocalChartFamilyWithWeakEdgeDensity, F.witness, F.selected⟩
 
 theorem nonempty_closed_family_instance_oriented {K : ℕ} {D : ClosedEarlyData}
     {T : ClosedStaticThresholds D} (R : ClosedStaticRegister D T) {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} (M : ClosedModel W g) {δ εr Λz V : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} (M : Boundary.ClosedModel W g) {δ εr Λz V : ℝ}
     (hV : R.later.split.V = V) (ρ : M.X → ℝ) (ρ_pos : ∀ p, 0 < ρ p)
     (hwin : ∀ p, firstVolumeScale M.gX p R.later.scale.w / 2 < ρ p ∧
       ρ p < 2 * firstVolumeScale M.gX p (closedWPrime R.later.scale))
@@ -89,7 +89,7 @@ def ClosedFamilyOnTailOriented (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
   0 < εr ∧ εr < 1 / 4 ∧ εr < R.later.err.co.ε₀ ∧ 0 < δ' ∧ 0 < Λz ∧
     20 * Λz ≤ T.T₀Low R.stage R.later.circle R.later.excl R.later.err R.later.scale
       R.later.split.b R.later.split.β₁ ∧
-    ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ m, R.later.tail ≤ m → ∃ M : ClosedModel (Wseq m) (gseq m),
+    ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ m, R.later.tail ≤ m → ∃ M : Boundary.ClosedModel (Wseq m) (gseq m),
       Nonempty (ClosedFamilyInstanceOriented K R M δ εr Λz) ∧
         hasTwoDimensionalLimitModel R.later.err.σcol R.later.scale.Λ R.later.scale.w M ∧ noThreeSplittingOnScaleWindow R M
 

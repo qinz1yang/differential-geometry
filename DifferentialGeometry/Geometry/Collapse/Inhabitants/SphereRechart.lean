@@ -17,11 +17,11 @@ namespace DifferentialGeometry.Geometry.Collapse
 abbrev sphereCylinder := sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ
 
 abbrev sphereCylinderRechart :=
-  CarrierRechart (Homeomorph.refl sphereCylinder) (productModelEquiv 2)
+  Metric.CarrierRechart (Homeomorph.refl sphereCylinder) (productModelEquiv 2)
 
 def sphereCylinderRechartDiffeomorph :
     sphereCylinder ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), 𝓡 3⟯ sphereCylinderRechart :=
-  CarrierRechart.diffeomorph (Homeomorph.refl sphereCylinder) (productModelEquiv 2)
+  Metric.CarrierRechart.diffeomorph (Homeomorph.refl sphereCylinder) (productModelEquiv 2)
 
 theorem sphereCylinderRechartDiffeomorph_point (x : sphereCylinder) :
     (sphereCylinderRechartDiffeomorph x).point = x := rfl

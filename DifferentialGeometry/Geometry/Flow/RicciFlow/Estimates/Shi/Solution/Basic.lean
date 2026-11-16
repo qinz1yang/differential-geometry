@@ -73,7 +73,7 @@ theorem bernsteinShi_solution_estimate
         DifferentialGeometry.Geometry.Operator.gradientFun (I := I) (G.metric t) (w k t) y) x)
     (m : ℕ) {t : Real} (htmem : t ∈ Set.Icc 0 T) (htpos : 0 < t) (x : M) :
     w m t x <=
-      (towerConst (2 * (Fintype.card Idx : Real) ^ (6 + m)) α m) ^ 2 * K ^ 2 / t ^ m := by
+      (Analysis.Parabolic.BernsteinTower.towerConst (2 * (Fintype.card Idx : Real) ^ (6 + m)) α m) ^ 2 * K ^ 2 / t ^ m := by
   classical
   let c : Real := 2 * (Fintype.card Idx : Real) ^ (6 + m)
   have hc_nonneg : 0 ≤ c := by

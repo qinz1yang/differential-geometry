@@ -166,14 +166,14 @@ theorem foldMap_of_vertexOne {x : ModelCoordinates} (hx : zOf x = σ.vertexOne) 
       (x 2 + betaOne D (chartNumbers C m₁ m₂) σ.vertexOne))) := by
   rw [foldMap_of_discOne C m₁ m₂ hk D hθ₁ hθ₂ (by rw [hx]; exact vertexOne_mem_discOne D hθ₁)]
   unfold tubeOne
-  rw [hx, coneDisc_self, zero_mul]
+  rw [hx, Hyperbolic.coneDisc_self, zero_mul]
 
 theorem foldMap_of_vertexTwo {x : ModelCoordinates} (hx : zOf x = σ.vertexTwo) :
     foldMap C m₁ m₂ hk D hθ₁ hθ₂ x = C.tubeMap m₂ (0, eC ((chartNumbers C m₁ m₂).p₂ *
       (x 2 + betaTwo D (chartNumbers C m₁ m₂) σ.vertexTwo))) := by
   rw [foldMap_of_discTwo C m₁ m₂ hk D hθ₁ hθ₂ (by rw [hx]; exact vertexTwo_mem_discTwo D hθ₂)]
   unfold tubeTwo
-  rw [hx, coneDisc_self, mul_zero, zero_mul]
+  rw [hx, Hyperbolic.coneDisc_self, mul_zero, zero_mul]
 
 end Values
 

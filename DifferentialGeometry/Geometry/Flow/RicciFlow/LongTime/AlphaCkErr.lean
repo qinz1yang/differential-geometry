@@ -41,16 +41,16 @@ theorem smoothed_ckErr_threshold {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hsupp : ∀ j μ p, p ∉ riemannianBallOf H.metric H.basepoint (4 * ρ j) → E j (μ, p) = p)
     (hEclose : ∀ j, ∀ μ ∈ Icc (0 : ℝ) 1, ∀ k : ℕ, k ≤ ν j →
       ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-        metricPullbackError H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j)
+        Geometry.Hyperbolic.ckErr H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j)
     (hacc : ∀ j t (ht : t ∈ Icc (dyadicTime T j) (dyadicTime T (j + 1))),
       ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
       ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-        metricPullbackError H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j)
+        Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j)
     (m : ℕ) (hm : 1 ≤ m) :
     ∃ J : ℕ, ∀ j, J ≤ j → ∀ μ ∈ Icc (0 : ℝ) 1,
       ∀ t (ht : t ∈ Icc (dyadicTime T j) (dyadicTime T (j + 1))),
       ∀ k : ℕ, k ≤ max K m → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * m),
-        metricPullbackError H (postMetric F.observation t) t⁻¹ (fun x => f j t ht (E j (μ, x))) k p <
+        Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (fun x => f j t ht (E j (μ, x))) k p <
           1 / (m : ℝ) := by
   have hmpos : (0 : ℝ) < 1 / (m : ℝ) := by
     have : (0 : ℝ) < m := by exact_mod_cast hm
@@ -58,7 +58,7 @@ theorem smoothed_ckErr_threshold {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hQ : ∀ k : ℕ, ∀ᶠ j in atTop, ∀ μ ∈ Icc (0 : ℝ) 1,
       ∀ t (ht : t ∈ Icc (dyadicTime T j) (dyadicTime T (j + 1))),
       ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * m),
-        metricPullbackError H (postMetric F.observation t) t⁻¹ (fun x => f j t ht (E j (μ, x))) k p <
+        Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (fun x => f j t ht (E j (μ, x))) k p <
           1 / (m : ℝ) := by
     intro k
     obtain ⟨δ, hδ, hδc⟩ := hcomp H k hmpos
@@ -100,11 +100,11 @@ theorem exists_alpha_ckErr {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hsupp : ∀ j μ p, p ∉ riemannianBallOf H.metric H.basepoint (4 * ρ j) → E j (μ, p) = p)
     (hEclose : ∀ j, ∀ μ ∈ Icc (0 : ℝ) 1, ∀ k : ℕ, k ≤ ν j →
       ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-        metricPullbackError H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j)
+        Geometry.Hyperbolic.ckErr H H.metric 1 (fun x => E j (μ, x)) k p ≤ η j)
     (hacc : ∀ j t (ht : t ∈ Icc (dyadicTime T j) (dyadicTime T (j + 1))),
       ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f j t ht) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) ∧
       ∀ k : ℕ, k ≤ ν j → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
-        metricPullbackError H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j)
+        Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (f j t ht) k p < η j)
     :
     ∃ (start : ℝ) (α : ℝ → ℝ), T ≤ start ∧ (∀ t, 0 < α t) ∧ AntitoneOn α (Ici start) ∧
       (∀ ε : ℝ, 0 < ε → ∃ T' : ℝ, ∀ t, T' ≤ t → α t < ε) ∧
@@ -114,7 +114,7 @@ theorem exists_alpha_ckErr {P : OrientedThreeStage.{u}} {g : P.Metric}
           (dyadicTime T (dyadicIndex T t + 1)),
         ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
           ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹),
-            metricPullbackError H (postMetric F.observation t) t⁻¹
+            Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹
               (fun x => f (dyadicIndex T t) t ht (E (dyadicIndex T t) (μ, x))) k p < α t := by
   classical
   have hth := smoothed_ckErr_threshold F H K f E η ρ ν hηt hρ hν hEb hsupp hEclose hacc
@@ -122,7 +122,7 @@ theorem exists_alpha_ckErr {P : OrientedThreeStage.{u}} {g : P.Metric}
     (fun m j => 1 ≤ m → (4 * B * η j < 1 / (m : ℝ) ∧
       ∀ μ ∈ Icc (0 : ℝ) 1, ∀ t (ht : t ∈ Icc (dyadicTime T j) (dyadicTime T (j + 1))),
         ∀ k : ℕ, k ≤ max K m → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * m),
-          metricPullbackError H (postMetric F.observation t) t⁻¹ (fun x => f j t ht (E j (μ, x))) k p <
+          Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (fun x => f j t ht (E j (μ, x))) k p <
             1 / (m : ℝ)))
     (fun m => by
       by_cases hm : 1 ≤ m

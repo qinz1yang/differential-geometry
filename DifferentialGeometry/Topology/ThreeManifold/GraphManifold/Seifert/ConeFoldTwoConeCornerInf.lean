@@ -102,8 +102,8 @@ theorem exists_hasDerivAt_angleZeroInfC {z : ℂ} (hz : z ∈ σ.domZeroC) :
 theorem wallZeroC_nonneg {z : ℂ} (hz : 0 < z.im) (hx : 0 ≤ z.re) : 0 ≤ σ.wallZeroC z := by
   have hv2 := σ.vertexTwo_im_pos hθ
   have h1 := σ.im_coneDisc_vertexTwo_mul z
-  have hN := normSq_sub_conj_pos hv2 hz
-  have : 0 ≤ -(coneDisc σ.vertexTwo z).im * normSq (z - conj σ.vertexTwo) := by
+  have hN := Geometry.Hyperbolic.normSq_sub_conj_pos hv2 hz
+  have : 0 ≤ -(Geometry.Hyperbolic.coneDisc σ.vertexTwo z).im * normSq (z - conj σ.vertexTwo) := by
     rw [neg_mul, h1, neg_neg]
     simp only [wallSide]
     positivity
@@ -282,11 +282,11 @@ theorem continuousAt_blendFnC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im) :
     ContinuousAt σ.blendFn z := by
   have hv2 := σ.vertexTwo_im_pos hθ
   have h0 : ContinuousAt σ.etaTwoC z := by
-    have hd : ContinuousAt (coneDisc σ.vertexTwo) z := (contDiffAt_coneDisc hv2 hz).continuousAt
-    have hn : ContinuousAt (fun u => ‖coneDisc σ.vertexTwo u‖) z := hd.norm
-    have h1 : 1 - ‖coneDisc σ.vertexTwo z‖ ≠ 0 := (sub_pos.2 (norm_coneDisc_lt_one hv2 hz)).ne'
-    change ContinuousAt (fun u => σ.vertexTwo.im * (1 + ‖coneDisc σ.vertexTwo u‖) /
-      (1 - ‖coneDisc σ.vertexTwo u‖)) z
+    have hd : ContinuousAt (Geometry.Hyperbolic.coneDisc σ.vertexTwo) z := (contDiffAt_coneDisc hv2 hz).continuousAt
+    have hn : ContinuousAt (fun u => ‖Geometry.Hyperbolic.coneDisc σ.vertexTwo u‖) z := hd.norm
+    have h1 : 1 - ‖Geometry.Hyperbolic.coneDisc σ.vertexTwo z‖ ≠ 0 := (sub_pos.2 (Geometry.Hyperbolic.norm_coneDisc_lt_one hv2 hz)).ne'
+    change ContinuousAt (fun u => σ.vertexTwo.im * (1 + ‖Geometry.Hyperbolic.coneDisc σ.vertexTwo u‖) /
+      (1 - ‖Geometry.Hyperbolic.coneDisc σ.vertexTwo u‖)) z
     exact (continuousAt_const.mul (continuousAt_const.add hn)).div (continuousAt_const.sub hn) h1
   have h1 := σ.continuousAt_etaOne hz
   have hne : σ.etaTwoC z + σ.etaOne z ≠ 0 :=
@@ -307,11 +307,11 @@ theorem contDiffAt_blendWeightC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im)
 theorem continuousAt_etaTwoC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im) :
     ContinuousAt σ.etaTwoC z := by
   have hv2 := σ.vertexTwo_im_pos hθ
-  have hd : ContinuousAt (coneDisc σ.vertexTwo) z := (contDiffAt_coneDisc hv2 hz).continuousAt
-  have hn : ContinuousAt (fun u => ‖coneDisc σ.vertexTwo u‖) z := hd.norm
-  have h1 : 1 - ‖coneDisc σ.vertexTwo z‖ ≠ 0 := (sub_pos.2 (norm_coneDisc_lt_one hv2 hz)).ne'
-  change ContinuousAt (fun u => σ.vertexTwo.im * (1 + ‖coneDisc σ.vertexTwo u‖) /
-    (1 - ‖coneDisc σ.vertexTwo u‖)) z
+  have hd : ContinuousAt (Geometry.Hyperbolic.coneDisc σ.vertexTwo) z := (contDiffAt_coneDisc hv2 hz).continuousAt
+  have hn : ContinuousAt (fun u => ‖Geometry.Hyperbolic.coneDisc σ.vertexTwo u‖) z := hd.norm
+  have h1 : 1 - ‖Geometry.Hyperbolic.coneDisc σ.vertexTwo z‖ ≠ 0 := (sub_pos.2 (Geometry.Hyperbolic.norm_coneDisc_lt_one hv2 hz)).ne'
+  change ContinuousAt (fun u => σ.vertexTwo.im * (1 + ‖Geometry.Hyperbolic.coneDisc σ.vertexTwo u‖) /
+    (1 - ‖Geometry.Hyperbolic.coneDisc σ.vertexTwo u‖)) z
   exact (continuousAt_const.mul (continuousAt_const.add hn)).div (continuousAt_const.sub hn) h1
 
 end ConeShape

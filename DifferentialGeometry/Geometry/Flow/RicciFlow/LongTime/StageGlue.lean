@@ -27,8 +27,8 @@ theorem ckErr_congr_open (H : FiniteVolumeHyperbolicModel.{u}) {M' : Type u}
     [TopologicalSpace M'] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M'] [IsManifold (𝓡 3) ∞ M']
     (m : SmoothRiemannianMetric (𝓡 3) M') (f f' : H.Carrier → M') (W : Opens H.Carrier)
     (hff : ∀ q ∈ W, f q = f' q) (c : ℝ) (j : ℕ) (p : H.Carrier) (hp : p ∈ W) :
-    metricPullbackError H m c f j p = metricPullbackError H m c f' j p := by
-  unfold LongTime.metricPullbackError
+    Geometry.Hyperbolic.ckErr H m c f j p = Geometry.Hyperbolic.ckErr H m c f' j p := by
+  unfold Geometry.Hyperbolic.ckErr
   congr 1
   refine iteratedMetricCovariantDerivative_congr_open H.metric _ _ W.isOpen ?_ j p hp
   intro q hq
@@ -144,8 +144,8 @@ theorem ckErr_gStage (H : FiniteVolumeHyperbolicModel.{u})
     {s : ℝ} (hs : s ∈ Ico a b) (hs0 : s ∈ Icc (0 : ℝ) K.horizon)
     (φ : H.Carrier → K.backwardSurvivorDomain first last ordered) (W : Opens H.Carrier)
     (hφ : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ W) (c : ℝ) (j : ℕ) (p : H.Carrier) (hp : p ∈ W) :
-    metricPullbackError H (gStage K first last ordered a b stages g0 s) c φ j p =
-      metricPullbackError H (K.stageMetric (K.activeStage ⟨s, hs0⟩) s) c
+    Geometry.Hyperbolic.ckErr H (gStage K first last ordered a b stages g0 s) c φ j p =
+      Geometry.Hyperbolic.ckErr H (K.stageMetric (K.activeStage ⟨s, hs0⟩) s) c
         (fun q => K.backwardSurvivorMap first last ordered (K.activeStage ⟨s, hs0⟩)
           (stages ⟨s, hs0⟩ hs).1 (stages ⟨s, hs0⟩ hs).2 (φ q)) j p := by
   rw [gStage_apply K first last ordered a b stages g0 hs hs0]
@@ -173,8 +173,8 @@ theorem ckErr_gStage_eq_post (H : FiniteVolumeHyperbolicModel.{u}) (n : ℕ)
         ((F.tower.history n).toHistory.activeStage ⟨t, ht0, hth⟩)
         (stages ⟨t, ht0, hth⟩ ⟨hat, htb⟩).1 (stages ⟨t, ht0, hth⟩ ⟨hat, htb⟩).2 (φ p)) (f p))
     (j : ℕ) (p : H.Carrier) (hp : p ∈ W) :
-    metricPullbackError H (gStage (F.tower.history n).toHistory first last ordered a b stages g0 t)
-        t⁻¹ φ j p = metricPullbackError H (postMetric F.observation t) t⁻¹ f j p := by
+    Geometry.Hyperbolic.ckErr H (gStage (F.tower.history n).toHistory first last ordered a b stages g0 t)
+        t⁻¹ φ j p = Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ f j p := by
   have hs : t ∈ Ico a b := ⟨hat, htb⟩
   have hs0 : t ∈ Icc (0 : ℝ) (F.tower.history n).toHistory.horizon := ⟨ht0, hth⟩
   rw [ckErr_gStage _ first last ordered a b stages H g0 hs hs0 φ W hφ _ j p hp]

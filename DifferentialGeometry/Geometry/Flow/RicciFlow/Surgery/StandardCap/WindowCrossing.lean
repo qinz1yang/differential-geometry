@@ -152,7 +152,7 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_of_standard_m
   have hdiam : ∀ x ∈ K, ∀ y ∈ K,
       riemannianEDistOf (scaleMetric q hq g) x y ≤ ENNReal.ofReal (2 * L * b) := by
     rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩
-    have hh := StandardCap.window_edist_map_le_of_metric_upper
+    have hh := Geometry.Neck.StandardCap.window_edist_map_le_of_metric_upper
       (scaleMetric q hq g) hL Ψ hΨ hinj hupper x y
       ((show ‖x.val‖ ≤ b from hx).trans_lt hbD) ((show ‖y.val‖ ≤ b from hy).trans_lt hbD)
     have hn : ‖x.val‖ + ‖y.val‖ ≤ 2 * b := by

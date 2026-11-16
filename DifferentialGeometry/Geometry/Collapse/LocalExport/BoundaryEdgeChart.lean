@@ -312,7 +312,7 @@ theorem edge_chart (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (C.baseSource_eq_preimage (by decide)) C.baseSource_one_eq_preimage
     (C.baseSource_eq_preimage (by decide)) 1
   exact smoothDiskChartAt_of_localRecord (by simp) Subtype.val
-    Topology.IsEmbedding.subtypeVal (isSmoothEmbedding_val_comp_diskChart W)
+    Topology.IsEmbedding.subtypeVal (Boundary.isSmoothEmbedding_val_comp_diskChart W)
     (C.toChain.stageMap 1) C.toChain.heightRatio (4 * Δ) C.edgeParentSet_near_four_delta
     (C.baseSource 1) (C.baseSet 1) (S.edgeKappa1 j) σ₀ (C.baseSet 1) Mk univ
     (ratioPiece (S.edgeKappa j) (S.edgeMarker j) (S.rho j.1) Δ)

@@ -51,7 +51,7 @@ def lowRegularityStateL2
     timeL2 (DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g) T :=
   (orderOneH2Iso (I := I) (M := M) g).toLinearIsometry.toContinuousLinearMap.compLpL
     2 (timeMeasure T)
-      (duhamelReprL2 (I := I) (M := M)
+      (Analysis.Parabolic.duhamelReprL2 (I := I) (M := M)
         g 0 2 (1 : ℝ) hT 0 f hR hball)
 
 omit [BoundarylessManifold I M] in
@@ -79,11 +79,11 @@ theorem lowRegularityState_ae
   have hmap :=
     (orderOneH2Iso (I := I) (M := M) g).toLinearIsometry.toContinuousLinearMap.coeFn_compLpL
       (p := 2) (μ := timeMeasure T)
-      (duhamelReprL2 (I := I) (M := M)
+      (Analysis.Parabolic.duhamelReprL2 (I := I) (M := M)
         g 0 2 (1 : ℝ) hT 0 f hR hball)
-  have hcoe := duhamelReprL2_ae (I := I) (M := M)
+  have hcoe := Analysis.Parabolic.duhamelReprL2_ae (I := I) (M := M)
     g 0 2 (1 : ℝ) hT 0 f hR hball
-  have hfield := duhamelRepr_field_ae (I := I) (M := M)
+  have hfield := Analysis.Parabolic.duhamelRepr_field_ae (I := I) (M := M)
     g 0 2 (1 : ℝ) hT 0 f
   filter_upwards [hmap, hcoe, hfield] with t hm hc hf
   simpa only [lowRegularityStateL2] using

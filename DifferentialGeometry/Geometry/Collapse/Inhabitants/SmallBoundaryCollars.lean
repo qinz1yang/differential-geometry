@@ -80,7 +80,7 @@ private theorem smallBoundary_volume (a : ℝ) (ha : 0 < a) :
     (Real.contDiff_exp.comp doubleCuspLogProfile_smooth).contMDiff
   have hp (r : ℝ) : 0 < w r := Real.exp_pos _
   have he : (DifferentialGeometry.euclideanMetric (E := ℝ)).warpedProduct
-      standardCuspTorusMetric w hw hp =
+      Hyperbolic.standardCuspTorusMetric w hw hp =
       doubleCuspRealMetric 1 zero_lt_one := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v z
@@ -93,7 +93,7 @@ private theorem smallBoundary_volume (a : ℝ) (ha : 0 < a) :
     (by simp : Module.finrank ℝ
       (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) = 2)
     (by simp : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3)
-    standardCuspTorusMetric w hw hp
+    Hyperbolic.standardCuspTorusMetric w hw hp
     doubleCuspCoordinate.{u} doubleCuspCoordinate_smooth.{u}
     doubleCuspCoordinate_immersion.{u} a ha
   change Integral.Measure.riemannianVolumeMeasure (𝓡∂ 3) (productSet.{u} 2)

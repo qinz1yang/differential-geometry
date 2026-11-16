@@ -35,27 +35,27 @@ universe u
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-namespace ClosedModel
+namespace Boundary.ClosedModel
 
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
-  (M : ClosedModel W g)
+  (M : Boundary.ClosedModel W g)
 
-theorem psi_bij (x : M.X) :
+theorem _root_.DifferentialGeometry.Geometry.Boundary.ClosedModel.psi_bij (x : M.X) :
     Function.Bijective (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) W.model M.ψ x) :=
   (M.ψ.mfderivToContinuousLinearEquiv (by simp) x).bijective
 
-def orientation_UL : ManifoldOrientation (𝓡 3) M.X 3 :=
+def _root_.DifferentialGeometry.Geometry.Boundary.ClosedModel.orientation_UL : ManifoldOrientation (𝓡 3) M.X 3 :=
   Topology.Manifold.manifoldOrientationPullback (𝓡 3) W.model finrank_euclideanSpace_fin M.ψ
     M.ψ.contMDiff M.psi_bij W.orientation
 
-abbrev carrier : CompactCarrier.{0} where
+abbrev _root_.DifferentialGeometry.Geometry.Boundary.ClosedModel.carrier : CompactCarrier.{0} where
   kind := .closed
   Carrier := M.X
   orientation := M.orientation_UL
 
-def psi : M.carrier.Carrier ≃ₘ⟮M.carrier.model, W.model⟯ W.Carrier := M.ψ
+def _root_.DifferentialGeometry.Geometry.Boundary.ClosedModel.psi : M.carrier.Carrier ≃ₘ⟮M.carrier.model, W.model⟯ W.Carrier := M.ψ
 
-theorem psi_UL_preservesOrientation :
+theorem _root_.DifferentialGeometry.Geometry.Boundary.ClosedModel.psi_UL_preservesOrientation :
     M.psi.preservesOrientation M.carrier.orientation W.orientation := by
   rintro (x : M.X)
   refine Eq.trans ?_ (Topology.Manifold.orientation_map_manifoldOrientationPullback (𝓡 3)
@@ -64,12 +64,12 @@ theorem psi_UL_preservesOrientation :
       TangentSpace W.model (M.ψ x) => Orientation.map (Fin 3) L (M.orientation_UL.orientation x))
     (LinearEquiv.ext fun v => rfl)
 
-theorem curvatureRadius_ne_top (hfin : ∀ p, curvatureRadius g p ≠ ⊤) (p : M.X) :
+theorem _root_.DifferentialGeometry.Geometry.Boundary.ClosedModel.curvatureRadius_ne_top (hfin : ∀ p, curvatureRadius g p ≠ ⊤) (p : M.X) :
     curvatureRadius M.gX p ≠ ⊤ := by
   rw [M.curvatureRadius_eq]
   exact hfin _
 
-theorem closedCollapseHypotheses {K : ℕ} {A : ℝ → ℝ} {w₀ : ℝ}
+theorem _root_.DifferentialGeometry.Geometry.Boundary.ClosedModel.closedCollapseHypotheses {K : ℕ} {A : ℝ → ℝ} {w₀ : ℝ}
     (h : Collapse.closedCollapseHypotheses W g K A w₀) :
     Collapse.closedCollapseHypotheses M.carrier M.gX K A w₀ := by
   refine ⟨?_, ?_, ?_⟩
@@ -108,7 +108,7 @@ theorem closed_aux_univ {K : ℕ} {A : ℝ → ℝ} {w₀ : ℝ}
     Nonempty (RawGraphPresentation W) ∨
       (W.model.boundary W.Carrier = ∅ ∧ ∃ g' : SmoothRiemannianMetric W.model W.Carrier,
         Riemannian.SectionalBoundedBelow g' 0) := by
-  obtain ⟨M⟩ := nonempty_closedModel W g ⟨hcol.1, inferInstance⟩
+  obtain ⟨M⟩ := Boundary.nonempty_closedModel W g ⟨hcol.1, inferInstance⟩
   have : ConnectedSpace M.carrier.Carrier :=
     M.ψ.toHomeomorph.connectedSpace_iff.mpr inferInstance
   rcases hDI M.carrier M.gX (M.curvatureRadius_ne_top hfin)

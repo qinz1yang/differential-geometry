@@ -14,15 +14,15 @@ open scoped Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-def boundaryVolumeCap : ℝ := euclideanThreeUnitBallVolume / 4
+def boundaryVolumeCap : ℝ := Riemannian.euclideanThreeUnitBallVolume / 4
 
 theorem boundaryVolumeCap_pos : 0 < boundaryVolumeCap := by
-  unfold boundaryVolumeCap euclideanThreeUnitBallVolume
+  unfold boundaryVolumeCap Riemannian.euclideanThreeUnitBallVolume
   positivity
 
-theorem boundaryVolumeCap_lt : boundaryVolumeCap < euclideanThreeUnitBallVolume := by
-  have : 0 < euclideanThreeUnitBallVolume := by
-    unfold euclideanThreeUnitBallVolume
+theorem boundaryVolumeCap_lt : boundaryVolumeCap < Riemannian.euclideanThreeUnitBallVolume := by
+  have : 0 < Riemannian.euclideanThreeUnitBallVolume := by
+    unfold Riemannian.euclideanThreeUnitBallVolume
     positivity
   unfold boundaryVolumeCap
   linarith

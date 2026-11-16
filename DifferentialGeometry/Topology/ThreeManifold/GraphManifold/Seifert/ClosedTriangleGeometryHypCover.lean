@@ -151,7 +151,7 @@ theorem rotOne_ray {t : ℝ} (ht : t < 1) :
     · nlinarith
   have hd' : (1 : ℂ) - (σ.sideTanOne : ℂ) * t ≠ 0 := by exact_mod_cast hd
   rw [HypFold.rotOne_eq_mul_mob hσ, Complex.diskMoebius, σ.vertexOne_eq_ray, map_mul, conj_ofReal,
-    EuclidShape.conj_exp_mul_I]
+    Geometry.Euclidean.EuclidShape.conj_exp_mul_I]
   have hEE := exp_neg_mul_exp σ.θ₃
   have e2 : 1 - (σ.sideTanOne : ℂ) * exp (-((σ.θ₃ : ℂ) * I)) * ((t : ℂ) *
       exp ((σ.θ₃ : ℂ) * I)) = 1 - (σ.sideTanOne : ℂ) * t := by

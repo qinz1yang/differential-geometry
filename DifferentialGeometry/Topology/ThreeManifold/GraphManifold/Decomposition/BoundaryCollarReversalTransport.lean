@@ -42,9 +42,9 @@ private theorem reversalPullback_trans {C D : CompactCarrier.{u}}
         Orientation.map (Fin 3) A (C.orientation.orientation (r p0.val)) =
           D.orientation.orientation (τ (r p0.val))) :
     ∀ p (hp : p ∈ halfCollarSource),
-      Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv r (hr.symm ▸ hp)).symm
+      Orientation.map (Fin 3) (Manifold.carrierSurgeryPatchTangentEquiv r (hr.symm ▸ hp)).symm
         (C.orientation.orientation (r p)) =
-      Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv (r.trans τ)
+      Orientation.map (Fin 3) (Manifold.carrierSurgeryPatchTangentEquiv (r.trans τ)
         ((reversalTrans_source r τ hr ht).symm ▸ hp)).symm
         (D.orientation.orientation ((r.trans τ) p)) :=
   DifferentialGeometry.Topology.Manifold.boundary_orientation_eq_of_orientation_preserving_comp
@@ -80,23 +80,23 @@ private theorem reversal_iff {C : CompactCarrier.{u}}
     {hl : l.source = halfCollarSource} {hr : r.source = halfCollarSource} :
     ReversesBoundaryOrientation C l r ↔ ∀ t : Torus,
       Orientation.map (Fin 3)
-        (carrierSurgeryPatchTangentEquiv l (hl.symm ▸ zero_mem_halfCollarSource t)).symm
+        (Manifold.carrierSurgeryPatchTangentEquiv l (hl.symm ▸ zero_mem_halfCollarSource t)).symm
         (C.orientation.orientation (l (t, halfZero))) =
       -Orientation.map (Fin 3)
-        (carrierSurgeryPatchTangentEquiv r (hr.symm ▸ zero_mem_halfCollarSource t)).symm
+        (Manifold.carrierSurgeryPatchTangentEquiv r (hr.symm ▸ zero_mem_halfCollarSource t)).symm
         (C.orientation.orientation (r (t, halfZero))) := by
   constructor
   · intro h t
     obtain ⟨L, R, hL, hR, hO⟩ := h t
-    have heL : L = carrierSurgeryPatchTangentEquiv l
+    have heL : L = Manifold.carrierSurgeryPatchTangentEquiv l
         (hl.symm ▸ zero_mem_halfCollarSource t) := LinearEquiv.ext hL
-    have heR : R = carrierSurgeryPatchTangentEquiv r
+    have heR : R = Manifold.carrierSurgeryPatchTangentEquiv r
         (hr.symm ▸ zero_mem_halfCollarSource t) := LinearEquiv.ext hR
     rw [heL, heR] at hO
     exact hO
   · intro h t
-    exact ⟨carrierSurgeryPatchTangentEquiv l (hl.symm ▸ zero_mem_halfCollarSource t),
-      carrierSurgeryPatchTangentEquiv r (hr.symm ▸ zero_mem_halfCollarSource t),
+    exact ⟨Manifold.carrierSurgeryPatchTangentEquiv l (hl.symm ▸ zero_mem_halfCollarSource t),
+      Manifold.carrierSurgeryPatchTangentEquiv r (hr.symm ▸ zero_mem_halfCollarSource t),
       fun v => rfl, fun v => rfl, h t⟩
 
 theorem boundaryCollarReversalTransport
@@ -171,9 +171,9 @@ theorem boundaryCollarReversalTransport
     ReversesBoundaryOrientation (withBoundarySum C1 D hC1 hD) L1 R1
   rw [reversal_iff (hl := hL0) (hr := hR0), reversal_iff (hl := hL1) (hr := hR1)]
   have heL : ∀ p (hp : p ∈ halfCollarSource),
-      Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv L0 (hL0.symm ▸ hp)).symm
+      Orientation.map (Fin 3) (Manifold.carrierSurgeryPatchTangentEquiv L0 (hL0.symm ▸ hp)).symm
         ((withBoundarySum C1 C2 hC1 hC2).orientation.orientation (L0 p)) =
-      Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv L1 (hL1.symm ▸ hp)).symm
+      Orientation.map (Fin 3) (Manifold.carrierSurgeryPatchTangentEquiv L1 (hL1.symm ▸ hp)).symm
         ((withBoundarySum C1 D hC1 hD).orientation.orientation (L1 p)) := by
     intro p hp
     exact (reversalPullback_trans l (withBoundarySumLeft C1 C2 hC1 hC2) hl
@@ -183,9 +183,9 @@ theorem boundaryCollarReversalTransport
         (by rw [withBoundarySumLeft_source]; exact subset_univ _) (reversalPoint torusBase)
         (withBoundarySumLeft_positive C1 D hC1 hD _) p hp)
   have heR : ∀ p (hp : p ∈ halfCollarSource),
-      Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv R0 (hR0.symm ▸ hp)).symm
+      Orientation.map (Fin 3) (Manifold.carrierSurgeryPatchTangentEquiv R0 (hR0.symm ▸ hp)).symm
         ((withBoundarySum C1 C2 hC1 hC2).orientation.orientation (R0 p)) =
-      Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv R1 (hR1.symm ▸ hp)).symm
+      Orientation.map (Fin 3) (Manifold.carrierSurgeryPatchTangentEquiv R1 (hR1.symm ▸ hp)).symm
         ((withBoundarySum C1 D hC1 hD).orientation.orientation (R1 p)) := by
     intro p hp
     exact (reversalPullback_trans R (withBoundarySumRight C1 C2 hC1 hC2) hR

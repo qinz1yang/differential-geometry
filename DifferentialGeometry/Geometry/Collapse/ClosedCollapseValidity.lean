@@ -220,7 +220,7 @@ theorem witness
 
 def noThreeSplittingOnCollapseScaleWindow {D : ClosedEarlyData} {T : ClosedCollapseThresholds D} (R : ClosedCollapseRegister D T)
     {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
-    (M : ClosedModel W g) : Prop :=
+    (M : Boundary.ClosedModel W g) : Prop :=
   ∀ (p : M.X) (ρ : ℝ) (hρ : 0 < ρ), firstVolumeScale M.gX p R.later.scale.w / 2 ≤ ρ →
     ρ ≤ 2 * firstVolumeScale M.gX p (closedWPrime R.later.scale) →
     ¬ @HasEuclideanSplitting.{0, 0} M.X (M.mX.rescale ρ⁻¹ (inv_pos.mpr hρ)) p 3
@@ -228,7 +228,7 @@ def noThreeSplittingOnCollapseScaleWindow {D : ClosedEarlyData} {T : ClosedColla
 
 theorem noThreeSplittingOnCollapseScaleWindow_of_metric_model {D : ClosedEarlyData} {T : ClosedCollapseThresholds D}
     (R : ClosedCollapseRegister D T) {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} (M : ClosedModel W g)
+    {g : SmoothRiemannianMetric W.model W.Carrier} (M : Boundary.ClosedModel W g)
     (hσ : R.later.err.σcol ≤ threeSplittingExclusionThreshold.{0, 0})
     (hβ : R.later.excl.β₃ ≤ threeSplittingExclusionThreshold.{0, 0})
     (h : hasTwoDimensionalLimitModel R.later.err.σcol R.later.scale.Λ R.later.scale.w M) :
@@ -265,7 +265,7 @@ end ZeroInstances
 
 structure WitnessedClosedFamilyInstance (K : ℕ) {D : ClosedEarlyData} {T : ClosedCollapseThresholds D}
     (R : ClosedCollapseRegister D T) {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} (M : ClosedModel W g) (δ εr Λz : ℝ) where
+    {g : SmoothRiemannianMetric W.model W.Carrier} (M : Boundary.ClosedModel W g) (δ εr Λz : ℝ) where
   ρ : M.X → ℝ
   ρ_pos : ∀ p, 0 < ρ p
   ρ_bounds : ∀ p, firstVolumeScale M.gX p R.later.scale.w / 2 < ρ p ∧
@@ -287,7 +287,7 @@ def witnessedClosedFamilyOnTail (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
   0 < εr ∧ εr < 1 / 4 ∧ εr < R.later.err.co.ε₀ ∧ 0 < δ' ∧ 0 < Λz ∧
     20 * Λz ≤ T.T₀Low R.stage R.later.circle R.later.excl R.later.err R.later.scale
       R.later.split.b R.later.split.β₁ ∧
-    ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ m, R.later.tail ≤ m → ∃ M : ClosedModel (Wseq m) (gseq m),
+    ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ m, R.later.tail ≤ m → ∃ M : Boundary.ClosedModel (Wseq m) (gseq m),
       Nonempty (WitnessedClosedFamilyInstance K R M δ εr Λz) ∧
         hasTwoDimensionalLimitModel R.later.err.σcol R.later.scale.Λ R.later.scale.w M ∧ noThreeSplittingOnCollapseScaleWindow R M
 
@@ -323,7 +323,7 @@ structure PartialClosedThresholdValidity (K : ℕ) (A : ℝ → ℝ) (Wseq : ℕ
       ∀ y ∈ riemannianBallOf (gseq m) p (C * firstVolumeScale (gseq m) p v),
         curvatureDerivativeNorm (gseq m) k y ≤
           boundaryDerivativeConstant A K C v * (firstVolumeScale (gseq m) p v ^ (k + 2))⁻¹
-  family : (∀ m, ClosedMemberFacts (Wseq m)) → witnessedClosedFamilyAt K Wseq gseq T
+  family : (∀ m, Boundary.ClosedMemberFacts (Wseq m)) → witnessedClosedFamilyAt K Wseq gseq T
 
 namespace PartialClosedThresholdValidity
 
@@ -332,16 +332,16 @@ variable {K : ℕ} {A : ℝ → ℝ} {Wseq : ℕ → CompactCarrier.{u}}
   {D : ClosedEarlyData} {T : ClosedCollapseThresholds D}
 
 theorem exists_family_on_tail (hv : PartialClosedThresholdValidity K A Wseq gseq D T)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m)) (R : ClosedCollapseRegister D T) :
+    (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m)) (R : ClosedCollapseRegister D T) :
     ∃ N : ℕ, R.later.tail ≤ N ∧ ∃ δ εr Λz : ℝ, 20 * Λz ≤ R.later.split.T₀ ∧ ∀ m, N ≤ m →
-      ∃ M : ClosedModel (Wseq m) (gseq m), Nonempty (WitnessedClosedFamilyInstance K R M δ εr Λz) := by
+      ∃ M : Boundary.ClosedModel (Wseq m) (gseq m), Nonempty (WitnessedClosedFamilyInstance K R M δ εr Λz) := by
   obtain ⟨εrF, δ'F, ΛzF, h⟩ := hv.family hf
   obtain ⟨-, -, -, -, -, hT, δ, -, -, ht⟩ := h R
   refine ⟨R.later.tail, le_rfl, δ, _, _, hT.trans ((le_max_right _ _).trans R.later.T₀_ge),
     fun m hm => (ht m hm).imp fun _ hM => hM.1⟩
 
 theorem standing_on_model (hv : PartialClosedThresholdValidity K A Wseq gseq D T)
-    (m : ℕ) (M : ClosedModel (Wseq m) (gseq m)) (p : M.X) :
+    (m : ℕ) (M : Boundary.ClosedModel (Wseq m) (gseq m)) (p : M.X) :
     ENNReal.ofReal (T.H m * firstVolumeScale M.gX p (T.H m)⁻¹) ≤ curvatureRadius M.gX p ∧
     ∀ v, 0 < v → v < 4 * Real.pi / 3 → (T.H m)⁻¹ ≤ v → ∀ C, 0 < C → C < T.H m → ∀ k ≤ K,
       ∀ y ∈ riemannianBallOf M.gX p (C * firstVolumeScale M.gX p v),

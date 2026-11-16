@@ -36,7 +36,7 @@ theorem hico {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeomet
       ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
       IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
       (∀ j : ℕ, j ≤ 2 → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-        metricPullbackError H (postMetric F.observation t) t⁻¹ f j p < δ') →
+        Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ f j p < δ') →
       ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
         (ordered : first ≤ last) (a b : ℝ) (_ : a ≤ t) (_ : 2 * t < b)
         (_ : b ≤ (F.tower.history n).horizon)
@@ -54,7 +54,7 @@ theorem hico {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeomet
         (∀ (r : Icc (0 : ℝ) (F.tower.history n).horizon) (hr : (r : ℝ) ∈ Ico a b),
           (r : ℝ) ∈ Icc t (2 * t) →
           ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-            metricPullbackError H ((F.tower.history n).toHistory.stageMetric
+            Geometry.Hyperbolic.ckErr H ((F.tower.history n).toHistory.stageMetric
               ((F.tower.history n).toHistory.activeStage r) r) r⁻¹
               (fun q => (F.tower.history n).toHistory.backwardSurvivorMap first last ordered
                 ((F.tower.history n).toHistory.activeStage r) (stages r hr).1 (stages r hr).2
@@ -130,7 +130,7 @@ theorem hico {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeomet
   set J : H.Carrier → (K.stage j0).Carrier :=
     fun p => cast (congrArg OrientedThreeStage.Carrier hP) (f p) with hJdef
   have hck0 : ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-      metricPullbackError H (K.stageMetric j0 t) t⁻¹ J 0 p < δ' := by
+      Geometry.Hyperbolic.ckErr H (K.stageMetric j0 t) t⁻¹ J 0 p < δ' := by
     intro p hp
     have e := metricPullbackError_cast_stage H hP (postMetric F.observation t) (K.stageMetric j0 t) hm t⁻¹ f 0 p
     rw [e]

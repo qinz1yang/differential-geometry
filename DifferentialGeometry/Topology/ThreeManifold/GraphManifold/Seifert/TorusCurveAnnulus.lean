@@ -315,18 +315,18 @@ theorem exists_vertical_shear {C : ℝ → ℝ} (hC : ContDiff ℝ ∞ C)
 theorem contDiffOn_sqShift_prod (b : ℝ) :
     ContDiffOn ℝ ∞ (fun q : ℝ × ℝ => sqShift b q.1 q.2)
       {q | q.1 ∈ Ioo b (b + 1) ∧ q.2 ∈ Ioo 0 1} := by
-  refine contDiffOn_const.add (contDiff_sqCoordInv.comp_contDiffOn (ContDiffOn.add ?_ ?_))
-  · exact contDiffOn_sqCoord.comp contDiff_snd.contDiffOn (fun q hq => hq.2)
-  · exact contDiffOn_sqCoord.comp (contDiff_fst.sub contDiff_const).contDiffOn
+  refine contDiffOn_const.add (Planar.contDiff_sqCoordInv.comp_contDiffOn (ContDiffOn.add ?_ ?_))
+  · exact Planar.contDiffOn_sqCoord.comp contDiff_snd.contDiffOn (fun q hq => hq.2)
+  · exact Planar.contDiffOn_sqCoord.comp (contDiff_fst.sub contDiff_const).contDiffOn
       (fun q hq => sub_mem_Ioo_of_mem hq.1)
 
 theorem contDiffOn_sqShiftInv_prod (b : ℝ) :
     ContDiffOn ℝ ∞ (fun q : ℝ × ℝ => sqShiftInv b q.1 q.2)
       {q | q.1 ∈ Ioo b (b + 1) ∧ q.2 ∈ Ioo b (b + 1)} := by
-  refine contDiff_sqCoordInv.comp_contDiffOn (ContDiffOn.sub ?_ ?_)
-  · exact contDiffOn_sqCoord.comp (contDiff_snd.sub contDiff_const).contDiffOn
+  refine Planar.contDiff_sqCoordInv.comp_contDiffOn (ContDiffOn.sub ?_ ?_)
+  · exact Planar.contDiffOn_sqCoord.comp (contDiff_snd.sub contDiff_const).contDiffOn
       (fun q hq => sub_mem_Ioo_of_mem hq.2)
-  · exact contDiffOn_sqCoord.comp (contDiff_fst.sub contDiff_const).contDiffOn
+  · exact Planar.contDiffOn_sqCoord.comp (contDiff_fst.sub contDiff_const).contDiffOn
       (fun q hq => sub_mem_Ioo_of_mem hq.1)
 
 theorem sqShiftInv_injOn {b c : ℝ} {y y' : ℝ} (hy : y ∈ Ioo b (b + 1)) (hy' : y' ∈ Ioo b (b + 1))
@@ -349,17 +349,17 @@ theorem crossChartInv_im (Y c : ℝ → ℝ) (b : ℝ) (p : ℝ × ℝ) :
 
 theorem contDiffOn_crossChart {X c : ℝ → ℝ} {b : ℝ} (hX : ContDiff ℝ ∞ X)
     (hc : ContDiff ℝ ∞ c) (hcb : ∀ v, c v ∈ Ioo b (b + 1)) :
-    ContDiffOn ℝ ∞ (crossChart X c b) openSquare := by
+    ContDiffOn ℝ ∞ (crossChart X c b) Planar.openSquare := by
   have him : ContDiff ℝ ∞ (fun z : ℂ => z.im) := Complex.imCLM.contDiff
   have hre : ContDiff ℝ ∞ (fun z : ℂ => z.re) := Complex.reCLM.contDiff
   have h3 : ContDiff ℝ ∞ (fun z : ℂ => (c z.im, z.re)) := (hc.comp him).prodMk hre
-  have hm : MapsTo (fun z : ℂ => (c z.im, z.re)) openSquare
+  have hm : MapsTo (fun z : ℂ => (c z.im, z.re)) Planar.openSquare
       {q : ℝ × ℝ | q.1 ∈ Ioo b (b + 1) ∧ q.2 ∈ Ioo 0 1} :=
-    fun z hz => ⟨hcb _, (mem_openSquare.mp hz).1⟩
+    fun z hz => ⟨hcb _, (Planar.mem_openSquare.mp hz).1⟩
   have h4 : ContDiffOn ℝ ∞
-      ((fun q : ℝ × ℝ => sqShift b q.1 q.2) ∘ (fun z : ℂ => (c z.im, z.re))) openSquare :=
+      ((fun q : ℝ × ℝ => sqShift b q.1 q.2) ∘ (fun z : ℂ => (c z.im, z.re))) Planar.openSquare :=
     ContDiffOn.comp (contDiffOn_sqShift_prod b) h3.contDiffOn hm
-  have h5 : ContDiffOn ℝ ∞ (fun z : ℂ => (X z.im, sqShift b (c z.im) z.re)) openSquare := by
+  have h5 : ContDiffOn ℝ ∞ (fun z : ℂ => (X z.im, sqShift b (c z.im) z.re)) Planar.openSquare := by
     have h6 := (hX.comp him).contDiffOn.prodMk h4
     simpa only [Function.comp_def] using h6
   exact h5
@@ -454,20 +454,20 @@ theorem exists_isotopic_height_one_of_cross_data (φ : TDiff)
     intro p; rw [hNdef]; exact crossChartInv_im Y c b p
   have hBo : IsOpen B := isOpen_Ioo.prod isOpen_Ioo
   have hBinj : InjOn torusCover B := injOn_torusCover_box θ' b
-  have hMd : ContDiffOn ℝ ∞ M openSquare := hMdef ▸ contDiffOn_crossChart hX hc hcb
+  have hMd : ContDiffOn ℝ ∞ M Planar.openSquare := hMdef ▸ contDiffOn_crossChart hX hc hcb
   have hNd : ContDiffOn ℝ ∞ N B := hNdef ▸ contDiffOn_crossChartInv hY hc hcb θ'
-  have hMB : MapsTo M openSquare B := fun z hz => by
+  have hMB : MapsTo M Planar.openSquare B := fun z hz => by
     rw [hMapp]
-    exact ⟨hXmem _ (mem_openSquare.mp hz).2, sqShift_mem _⟩
-  have hNB : MapsTo N B openSquare := fun p hp => by
-    rw [mem_openSquare, hNre, hNim]
+    exact ⟨hXmem _ (Planar.mem_openSquare.mp hz).2, sqShift_mem _⟩
+  have hNB : MapsTo N B Planar.openSquare := fun p hp => by
+    rw [Planar.mem_openSquare, hNre, hNim]
     exact ⟨sqShiftInv_mem _, hYmem _ hp.1⟩
-  have hNM : ∀ z ∈ openSquare, N (M z) = z := by
+  have hNM : ∀ z ∈ Planar.openSquare, N (M z) = z := by
     intro z hz
     apply Complex.ext
     · rw [hNre, hMapp]
       simp only [hYX]
-      exact sqShiftInv_sqShift (mem_openSquare.mp hz).1
+      exact sqShiftInv_sqShift (Planar.mem_openSquare.mp hz).1
     · rw [hNim, hMapp]
       exact hYX _
   have hMN : ∀ p ∈ B, M (N p) = p := by
@@ -584,7 +584,7 @@ theorem exists_isotopic_height_one_of_cross_data (φ : TDiff)
       rw [hLder.deriv]
       exact Complex.I_ne_zero
     · intro h0
-      have hγt : γ t ∈ openSquare := by
+      have hγt : γ t ∈ Planar.openSquare := by
         rw [hγc t (Ioo_subset_Icc_self ht)]
         exact hNB (hcurveB t ht)
       have hMt : DifferentiableAt ℝ M (γ t) :=
@@ -616,7 +616,7 @@ theorem exists_isotopic_height_one_of_cross_data (φ : TDiff)
     rcases ht with ht | ht
     · exact Or.inl (by change t < ε'; linarith)
     · exact Or.inr (by change 1 - ε' < t; linarith)
-  have hin : ∀ t ∈ Ioo (0 : ℝ) 1, γ t ∈ openSquare := by
+  have hin : ∀ t ∈ Ioo (0 : ℝ) 1, γ t ∈ Planar.openSquare := by
     intro t ht
     rw [hγc t (Ioo_subset_Icc_self ht)]
     exact hNB (hcurveB t ht)

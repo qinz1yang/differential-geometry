@@ -36,7 +36,7 @@ theorem exists_neckRecenteringFields :
         (g : SmoothRiemannianMetric ThreeModel M) (k : ℕ), 2 ≤ k →
         ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ → ∀ N : NormalizedNeck g δ k, ∀ side : Bool,
           Nonempty (NeckRecenteringFields g k δ c N side) := by
-  obtain ⟨c, hc, δ₀, hδ₀, H⟩ := exists_universal_neck_recenter_constants
+  obtain ⟨c, hc, δ₀, hδ₀, H⟩ := Geometry.Neck.exists_universal_neck_recenter_constants
   refine ⟨c, hc, δ₀, hδ₀, ?_⟩
   intro M _ _ _ _ _ g k hk δ hδ hδle N side
   obtain ⟨hbuffer, N', hmark, hchart, hcenter, hscale⟩ := H M g k hk δ hδ hδle N side

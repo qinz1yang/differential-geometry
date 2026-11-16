@@ -27,9 +27,9 @@ def RawGraphPresentation.liftAlong {W₀ : CompactCarrier.{0}} {W : CompactCarri
     (G : RawGraphPresentation.{0} W₀) (ψ : W₀.Carrier ≃ₘ⟮W₀.model, W.model⟯ W.Carrier)
     (hψ : ψ.preservesOrientation W₀.orientation W.orientation) :
     RawGraphPresentation.{u} W :=
-  let ψ' : (RawUniverseLift.carrier.{u} W₀).Carrier ≃ₘ⟮W₀.model, W.model⟯ W.Carrier :=
-    (RawUniverseLift.up.{u} W₀).symm.trans ψ
-  have hψ' : ψ'.preservesOrientation (RawUniverseLift.carrier.{u} W₀).orientation
+  let ψ' : (CompactCarrier.carrier.{u} W₀).Carrier ≃ₘ⟮W₀.model, W.model⟯ W.Carrier :=
+    (CompactCarrier.up.{u} W₀).symm.trans ψ
+  have hψ' : ψ'.preservesOrientation (CompactCarrier.carrier.{u} W₀).orientation
       W.orientation :=
     Diffeomorph.preservesOrientation_trans
       (Diffeomorph.preservesOrientation_symm

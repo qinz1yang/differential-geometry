@@ -128,7 +128,7 @@ private theorem equation_closed (g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E)
   intro t ht x v w
   have hg : ContinuousOn (fun s => (g s).inner x v w) (Icc α β) := by
     exact (tensor0SEvalCLM (I := 𝓘(ℝ, E)) (vec2 v w)).continuous.comp_continuousOn
-      (metricCovDeriv_contDiffOn_time g (Icc α β) hgram (g α) 0 x).continuousOn
+      (Geometry.Metric.metricCovDeriv_contDiffOn_time g (Icc α β) hgram (g α) 0 x).continuousOn
   have hRic : ContinuousOn (fun s => ricciTensor (g s) x v w) (Icc α β) := by
     rw [continuousOn_iff_continuous_domRestrict]
     change Continuous (fun s : Icc α β => ricciTensor (g s.val) x v w)

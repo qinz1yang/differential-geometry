@@ -182,7 +182,7 @@ theorem eventually_open_ball_core_type_of_pulled_core {m : ℕ}
       have hann1 : 1 / 20 ≤ dist n q := by linarith [hρ.1]
       have hann2 : dist n q ≤ 3 := by linarith [hρ.2]
       obtain ⟨hZB, hdir⟩ := hpairi q hqs hann1 hann2
-      have h := sub_mul_le_mvfderiv_of_lipschitz_sub_dist (I := I) (gSeq i) (hSeqNorm i) hpq
+      have h := Comparison.Soul.sub_mul_le_mvfderiv_of_lipschitz_sub_dist (I := I) (gSeq i) (hSeqNorm i) hpq
         hηd hlipη hZB hdir
       linarith
   obtain ⟨K, -, -, -, -, hK1⟩ := exists_isotopy_of_common_outward_field hu hWu huW
@@ -190,7 +190,7 @@ theorem eventually_open_ball_core_type_of_pulled_core {m : ℕ}
   have hA : (Diffeomorph.refl I (M i) ∞) '' ((j i : N → M i) '' D) = {y | η i y ≤ ρ} := by
     rw [hjD]
     exact image_id _
-  obtain ⟨Ψ, hΨs, hΨt, -⟩ := exists_partialDiffeomorph_interior_of_core_isotopies (j i) hDsrc
+  obtain ⟨Ψ, hΨs, hΨt, -⟩ := Topology.Manifold.exists_partialDiffeomorph_interior_of_core_isotopies (j i) hDsrc
     (Diffeomorph.refl I (M i) ∞) hA J hJs hJt (K 1) hK1
   exact ⟨Ψ.symm, by rw [PartialDiffeomorph.symm_source, hΨt],
     by rw [PartialDiffeomorph.symm_target, hΨs]⟩

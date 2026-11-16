@@ -128,7 +128,7 @@ theorem norm_coordinate_value_sub_le_of_long_tests_riemannian (g : SmoothRiemann
     exact mem_ball.mpr (by linarith [ht.2])
   have hslope (t : ℝ) (ht : t ∈ Icc 0 (dist p x)) := axis_lift_slope_lower_bound u z a hδ hs
     hup hzp hdist hpH hqH (hRH (hγball t ht)) (hγball t ht) hq
-  have hkernel := abs_sub_le_of_minimizingDirection_test g hEnorm (q := q)
+  have hkernel := Comparison.DistanceSmoothing.abs_sub_le_of_minimizingDirection_test g hEnorm (q := q)
     (η := fun y => η y a) (c := γ) (K := K) dist_nonneg
     (fun t _ => hγsmooth.contMDiffAt.mdifferentiableAt (by simp))
     (fun t ht => hη a (γ t) (hγball t ht))

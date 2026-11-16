@@ -141,7 +141,7 @@ theorem exists_tubeRadialProfile {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) :
   have hgap : |δ - 1| * (1 / 8) ≤ (1 - 5 * δ / 8) - 3 / 8 := by
     rw [abs_of_nonpos (by linarith)]
     linarith
-  obtain ⟨h, hmono, h0, h1⟩ := exists_neckProfile (a := 1 / 8) (m₀ := δ) (m₁ := 1)
+  obtain ⟨h, hmono, h0, h1⟩ := Analysis.exists_neckProfile (a := 1 / 8) (m₀ := δ) (m₁ := 1)
     (c₀ := 1 - 5 * δ / 8) (c₁ := 3 / 8) (by norm_num) hδ one_pos hgap
   have hf : ∀ ρ, ρ ≤ 1 / 4 → h (ρ - 3 / 8) = ρ := by
     intro ρ hρ

@@ -62,7 +62,7 @@ theorem secondary_unit_ball_distance
     rw [one_div]
     exact (inv_le_inv₀ hsR hsQ).mpr (Real.sqrt_le_sqrt hQR)
   intro z hz
-  apply seed_closedBall_distance g hH hr (by norm_num : (0 : ℝ) ≤ 1)
+  apply Geometry.Metric.seed_closedBall_distance g hH hr (by norm_num : (0 : ℝ) ≤ 1)
     hdCenter hfit hcenter z
   exact hz.le.trans (ENNReal.ofReal_le_ofReal hradius)
 

@@ -51,7 +51,7 @@ theorem exists_solidTorusCarrier_diffeomorph_regularSublevel_of_orientable
         DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCarrier.{u}.Carrier
         ({z | fiberRadiusSquared z ≤ 1 ^ 2} : Set (TotalSpace F V)) ∞,
       ∀ x : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCarrier.{u}.Carrier,
-        DifferentialGeometry.Topology.ThreeManifold.GraphManifold.cliffordHeight (x : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusSet.{u}).val = 0 ↔
+        ThreeManifold.cliffordHeight (x : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusSet.{u}).val = 0 ↔
           ‖(Φ x).val.2‖ = 1 := by
   have hd := finrank_real_prod_eq_three hF
   let csNorm_LFR54P1 := normClosedDiscBundleChartedSpace (IB := 𝓘(ℝ, ℝ)) (V := V) hd 1 one_pos

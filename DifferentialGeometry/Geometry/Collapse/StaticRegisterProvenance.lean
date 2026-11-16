@@ -130,8 +130,8 @@ theorem closedEarlyData_stage_ranges {K : ℕ} (st : ClosedStage (closedEarlyDat
   ⟨st.stage_zero_range (fun _ => le_rfl), st.range (fun _ => le_rfl),
     st.stage_two_range (fun _ => le_rfl)⟩
 
-theorem ClosedModel.nonempty_orientation {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} (M : ClosedModel W g) :
+theorem _root_.DifferentialGeometry.Geometry.Boundary.ClosedModel.nonempty_orientation {W : CompactCarrier.{u}}
+    {g : SmoothRiemannianMetric W.model W.Carrier} (M : Boundary.ClosedModel W g) :
     Nonempty (ManifoldOrientation (𝓡 3) M.X 3) := by
   have hdim : Module.finrank ℝ E3 = 3 := by simp
   let o₁ : ManifoldOrientation W.model W.Carrier (Module.finrank ℝ E3) :=
@@ -147,9 +147,9 @@ theorem ClosedModel.nonempty_orientation {W : CompactCarrier.{u}}
 
 theorem exists_closedModel_sequence (K : ℕ) (A : ℝ → ℝ) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m))
+    (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
-    ∃ M : ∀ m, ClosedModel (Wseq m) (gseq m),
+    ∃ M : ∀ m, Boundary.ClosedModel (Wseq m) (gseq m),
       (∀ m (p : (M m).X), ENNReal.ofReal (((m : ℝ) + 2) *
           firstVolumeScale (M m).gX p ((m : ℝ) + 2)⁻¹) ≤ curvatureRadius (M m).gX p) ∧
       (∀ m (p : (M m).X) v, 0 < v → v < 4 * Real.pi / 3 → ((m : ℝ) + 2)⁻¹ ≤ v →
@@ -158,8 +158,8 @@ theorem exists_closedModel_sequence (K : ℕ) (A : ℝ → ℝ) (Wseq : ℕ → 
           curvatureDerivativeNorm (M m).gX k y ≤
             boundaryDerivativeConstant A K C v * (firstVolumeScale (M m).gX p v ^ (k + 2))⁻¹) ∧
       ∀ m, Nonempty (ManifoldOrientation (𝓡 3) (M m).X 3) := by
-  let M : ∀ m, ClosedModel (Wseq m) (gseq m) := fun m =>
-    Classical.choice (nonempty_closedModel (Wseq m) (gseq m) (hf m))
+  let M : ∀ m, Boundary.ClosedModel (Wseq m) (gseq m) := fun m =>
+    Classical.choice (Boundary.nonempty_closedModel (Wseq m) (gseq m) (hf m))
   refine ⟨M, fun m p => ?_, fun m p v hv hvc hvH C hC hCH k hk y hy => ?_,
     fun m => (M m).nonempty_orientation⟩
   · have h := (closed_standing_clauses K A Wseq gseq hg m ((M m).ψ p)).1

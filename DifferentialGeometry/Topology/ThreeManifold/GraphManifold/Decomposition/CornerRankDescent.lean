@@ -89,7 +89,7 @@ theorem cornerRank_surjective {A : SmoothDecompositionGeometry W E} {D : CutChoi
   have e2 : mfderiv W.model 𝓘(ℝ, ℝ) T (x₀ : W.Carrier) =
       mfderiv W.model 𝓘(ℝ, ℝ) R.edge.height x₀ := by
     have := mfderiv_restrict_open (I := W.model) (J := 𝓘(ℝ, ℝ)) T R.edge.source x₀
-    rw [hTfun, mfderiv_sub_const] at this
+    rw [hTfun, Manifold.MFDeriv.mfderiv_sub_const] at this
     exact this.symm
   have hrank : Surjective fun v : TangentSpace W.model (x₀ : W.Carrier) =>
       (mfderiv W.model (𝓡 1) q (x₀ : W.Carrier) v,
@@ -99,7 +99,7 @@ theorem cornerRank_surjective {A : SmoothDecompositionGeometry W E} {D : CutChoi
     refine ⟨v, ?_⟩
     rw [← hv]
     exact Prod.ext (congrArg (fun L => L v) e1) (congrArg (fun L => L v) e2)
-  have hsurj := surjective_mfderiv_pair (I := W.model) (IB := 𝓡 1) hqd hTd hbd hbne hr hrank
+  have hsurj := Manifold.MFDeriv.surjective_mfderiv_pair (I := W.model) (IB := 𝓡 1) hqd hTd hbd hbne hr hrank
   have hrest := mfderiv_restrict_open (I := W.model) (J := 𝓘(ℝ, ℝ × ℝ))
     (fun z : W.Carrier => (T z, R.slimPieces.residualFn (F.horizontal e) z))
     R.circle.domain p

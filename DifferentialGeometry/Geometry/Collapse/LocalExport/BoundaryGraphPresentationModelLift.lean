@@ -49,16 +49,16 @@ theorem nonempty_boundaryModel_oriented (W : CompactCarrier.{u}) [ConnectedSpace
   exact h'
 
 theorem a01_boundary_lift (K : ℕ) (A : ℝ → ℝ)
-    (h0 : ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
+    (h0 : ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Riemannian.euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier) (B : NearlyCuspidalBoundary W g K w₀),
-        boundaryVolumeCollapsed W g w₀ → curvatureDerivativesControlled g K A w₀ →
+        boundaryVolumeCollapsed W g w₀ → Riemannian.curvatureDerivativesControlled g K A w₀ →
         ∃ G : RawGraphPresentation W, ∃ e : Fin B.count ≃ Fin G.externalCount,
           ∀ i, Set.range (G.external.torusMap (e i)) = B.component i) :
-    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
+    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Riemannian.euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier) (B : NearlyCuspidalBoundary W g K w₀),
-        boundaryVolumeCollapsed W g w₀ → curvatureDerivativesControlled g K A w₀ →
+        boundaryVolumeCollapsed W g w₀ → Riemannian.curvatureDerivativesControlled g K A w₀ →
         ∃ G : RawGraphPresentation W, ∃ e : Fin B.count ≃ Fin G.externalCount,
           ∀ i, Set.range (G.external.torusMap (e i)) = B.component i := by
   obtain ⟨w₀, hw₀, hwu, H⟩ := h0

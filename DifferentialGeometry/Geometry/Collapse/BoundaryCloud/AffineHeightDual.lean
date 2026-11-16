@@ -56,7 +56,7 @@ theorem exists_lt_abs_sub_le_of_slopes (g : SmoothRiemannianMetric I M) (x : M)
     rw [Real.norm_eq_abs, hnorm]
     exact hh u
   have hv1 : ‖v‖ = 1 := by rw [hnorm, hv, Real.sqrt_one]
-  have hlt := norm_sub_lt_of_slopes f h hθ hθ1 h0 h1 h2 h3 hbud hfn hhn v hv1 hfs hhs hs₁ hs₂
+  have hlt := ContinuousLinearMap.norm_sub_lt_of_slopes f h hθ hθ1 h0 h1 h2 h3 hbud hfn hhn v hv1 hfs hhs hs₁ hs₂
   refine ⟨‖f - h‖, hlt, fun u => ?_⟩
   have hle := (f - h).le_opNorm u
   rw [Real.norm_eq_abs, hnorm, sub_apply] at hle

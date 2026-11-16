@@ -118,8 +118,8 @@ theorem edgeSourceSlab_disk_bundle_threshold_smallSources {Δ σ ε μ τ : ℝ}
         (O : Set S.Carrier) ⊆ ball pS (20 * Δ) ∧
         (∀ y ∈ ball pS (100 * Δ), |fS y| ≤ 4 * Δ → edgeRowHeight Δ FS ρS y ≤ 4 * Δ → y ∈ O) ∧
         ∀ (a₀ b₀ : ℝ), -(4 * Δ) < a₀ → ∀ (h0 : (0 : ℝ) ∈ Ioo a₀ b₀), b₀ < 4 * Δ →
-        letI := chartedSpaceTransHomeomorph (M := O) euclideanThreeProdHomeomorph
-        letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ O := edgeSource_isManifold
+        letI := chartedSpaceTransHomeomorph (M := O) Manifold.euclideanThreeProdHomeomorph
+        letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ O := Manifold.edgeSource_isManifold
         ∃ (hΨ : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ) ∞ (fun y : O => fS y))
           (hB : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ) ∞
             (fun y : O => 4 * Δ - edgeRowHeight Δ FS ρS y))

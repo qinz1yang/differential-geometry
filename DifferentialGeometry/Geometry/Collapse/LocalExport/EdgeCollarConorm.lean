@@ -90,20 +90,20 @@ theorem EdgeChart.collar_conorm_anchor {g : SmoothRiemannianMetric I M}
     (ξ : EuclideanSpace ℝ (Fin 2)) (hξ : ‖ξ‖ = 1) :
     ∃ W : TangentSpace I y, g.inner y W W = 1 ∧
       (1 - (γ + β)) / ρ x < inner ℝ (mvfderiv (I := I)
-        (edgeReferenceCoordinates ![c.coord, fun z => F z / ρ z]) y W) ξ ∧
+        (Comparison.Toponogov.edgeReferenceCoordinates ![c.coord, fun z => F z / ρ z]) y W) ξ ∧
       9 / 10 < inner ℝ (mvfderiv (I := I)
-        (edgeReferenceCoordinates ![c.coord, fun z => F z / ρ z]) y W) ξ := by
+        (Comparison.Toponogov.edgeReferenceCoordinates ![c.coord, fun z => F z / ρ z]) y W) ξ := by
   have hq := c.collar_ratio hx hη hF1 hF2
   obtain ⟨W, hW, hlow, -⟩ := c.collar_singular_margin hγ hγ1 hβ1 hx hη hF1 hF2 hy ξ hξ
   have hρx : 0 < ρ x := by linarith [hq.1]
   have hsc : inner ℝ (ρ x • mvfderiv (I := I)
-      (edgeReferenceCoordinates ![c.coord, fun z => F z / ρ z]) y W) ξ =
+      (Comparison.Toponogov.edgeReferenceCoordinates ![c.coord, fun z => F z / ρ z]) y W) ξ =
       ρ x * inner ℝ (mvfderiv (I := I)
-        (edgeReferenceCoordinates ![c.coord, fun z => F z / ρ z]) y W) ξ :=
+        (Comparison.Toponogov.edgeReferenceCoordinates ![c.coord, fun z => F z / ρ z]) y W) ξ :=
     real_inner_smul_left _ ξ (ρ x)
   rw [hsc] at hlow
   have h1 : (1 - (γ + β)) / ρ x < inner ℝ (mvfderiv (I := I)
-      (edgeReferenceCoordinates ![c.coord, fun z => F z / ρ z]) y W) ξ := by
+      (Comparison.Toponogov.edgeReferenceCoordinates ![c.coord, fun z => F z / ρ z]) y W) ξ := by
     rw [div_lt_iff₀ hρx]
     linarith
   have h2 : 9 / 10 ≤ (1 - (γ + β)) / ρ x := by

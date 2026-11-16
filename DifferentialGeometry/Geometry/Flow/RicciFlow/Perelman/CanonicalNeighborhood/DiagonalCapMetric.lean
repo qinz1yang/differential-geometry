@@ -54,16 +54,16 @@ theorem scalar_eq_one_of_diagonal_shrinking_model
     S.scalar 0 x = 1 := by
   obtain ⟨z, rfl⟩ := d.surjective x
   obtain ⟨p, rfl⟩ := cylinderDiagonalQuotientMap_surjective z
-  let j : Neck.Cylinder → M := (d ∘ cylinderDiagonalQuotientMap) ∘ cylinderLineTranslation 0
+  let j : Neck.Cylinder → M := (d ∘ cylinderDiagonalQuotientMap) ∘ Metric.Cylinder.cylinderLineTranslation 0
   let hj := isLocalDiffeomorph_comp
     (isLocalDiffeomorph_comp d.isLocalDiffeomorph cylinderDiagonalQuotientMap_isLocalDiffeomorph)
-    (cylinderLineTranslation 0).isLocalDiffeomorph
+    (Metric.Cylinder.cylinderLineTranslation 0).isLocalDiffeomorph
   have hlocal : localPullMetric (S.base.metric 0) j hj = Metric.Cylinder.scalarOneShrinkingCylinderMetric 0 (by norm_num) :=
     Neck.localPullMetric_diagonal_projection_translate (S.base.metric 0) d 0 0 _ (hmetric 0 le_rfl)
   have hh := metricScalarAt_localPull (S.base.metric 0) j hj p
   rw [hlocal, Metric.Cylinder.scalarOneShrinkingCylinderMetric_zero, doubleSphereCylinderMetric_scalar_native] at hh
   change metricScalarAt (S.base.metric 0) (d (cylinderDiagonalQuotientMap p)) = 1
-  simpa only [j, Function.comp_apply, cylinderLineTranslation_apply, add_zero, Prod.mk.eta] using hh.symm
+  simpa only [j, Function.comp_apply, Metric.Cylinder.cylinderLineTranslation_apply, add_zero, Prod.mk.eta] using hh.symm
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

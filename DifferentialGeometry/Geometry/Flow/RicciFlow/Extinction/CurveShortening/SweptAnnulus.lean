@@ -402,7 +402,7 @@ theorem loopFamilyLeastArea_eq_zero_of_not_isContractibleLoop
     (g : ℝ → SmoothRiemannianMetric I M) (γ : ℝ → Surgery.Topology.ContinuousFreeLoop M)
     (t : ℝ) (hγ : ¬ Surgery.Topology.IsContractibleLoop (γ t)) :
     loopFamilyLeastArea g γ t = 0 := by
-  rw [loopFamilyLeastArea, Width.competitorAreas_eq_empty_of_not_isContractibleLoop _ _ hγ,
+  rw [loopFamilyLeastArea, Geometry.Measure.Area.FreeLoop.competitorAreas_eq_empty_of_not_isContractibleLoop _ _ hγ,
     Real.sInf_empty]
 
 variable [FiniteDimensional ℝ E] [T2Space M] [CompactSpace M]
@@ -421,7 +421,7 @@ theorem loopFamilyLeastArea_le_add_annulusArea
       obtain ⟨q, hq⟩ := hctr
       exact ⟨q, (loopFamily_homotopic_of_smoothOn γ hγ hs ht).symm.trans hq⟩
     let A := (curveOfLoopFamily γ).sweptAnnulus g hγ hs ht
-    refine Width.leastArea_le_add_of_disk_attachment g (γ s) (γ t) hctr hctr'
+    refine Geometry.Measure.Area.FreeLoop.leastArea_le_add_of_disk_attachment g (γ s) (γ t) hctr hctr'
       ((regularLoopSlice γ hγ s hs).isLipschitz g)
       ((regularLoopSlice γ hγ t htt).isLipschitz g) A ?_
     intro u

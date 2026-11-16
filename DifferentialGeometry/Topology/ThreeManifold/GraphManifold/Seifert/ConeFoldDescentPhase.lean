@@ -55,7 +55,7 @@ def foldSplit (z : ℂ) : ℝ := z.re * (1 + 1 / normSq z)
 def foldChi (z : ℂ) : ℝ := 1 - Analysis.Parabolic.Energy.timeCutoff (σ.width / 3) (2 * σ.width / 3) (foldSplit z)
 
 def foldPhase (q : ℤ) (z : ℂ) : Circle :=
-  Circle.exp (q * ((1 - σ.foldChi z) * arg (coneDisc σ.vertexOne z)))
+  Circle.exp (q * ((1 - σ.foldChi z) * arg (Geometry.Hyperbolic.coneDisc σ.vertexOne z)))
 
 def foldFar : Set ℂ := {z | 0 < z.im ∧ 2 * σ.width / 3 < foldSplit z}
 
@@ -168,7 +168,7 @@ theorem re_lt_width_of_foldSplit_lt {z : ℂ} (hz : 0 < z.im) (h : foldSplit z <
   exact absurd (σ.le_foldSplit_of_le_re hz (not_lt.mp hx)) (not_le.mpr h)
 
 theorem coneDisc_mem_slitPlane {z : ℂ} (hx : z.re ≠ σ.width) :
-    coneDisc σ.vertexOne z ∈ slitPlane := by
+    Geometry.Hyperbolic.coneDisc σ.vertexOne z ∈ slitPlane := by
   rw [mem_slitPlane_iff]
   right
   intro him
@@ -182,12 +182,12 @@ theorem coneDisc_mem_slitPlane {z : ℂ} (hx : z.re ≠ σ.width) :
 
 theorem foldPhase_eq_unitOf (q : ℤ) {z : ℂ} (hz : 0 < z.im) (hv : z ≠ σ.vertexOne)
     (hfar : z ∈ σ.foldFar) :
-    σ.foldPhase q z = unitOf (coneDisc σ.vertexOne z) ^ q := by
-  have hω : coneDisc σ.vertexOne z ≠ 0 := by
+    σ.foldPhase q z = unitOf (Geometry.Hyperbolic.coneDisc σ.vertexOne z) ^ q := by
+  have hω : Geometry.Hyperbolic.coneDisc σ.vertexOne z ≠ 0 := by
     intro h
     apply hv
-    have hne := sub_conj_ne_zero σ.vertexOne_im_pos hz
-    rw [coneDisc, div_eq_zero_iff] at h
+    have hne := Geometry.Hyperbolic.sub_conj_ne_zero σ.vertexOne_im_pos hz
+    rw [Geometry.Hyperbolic.coneDisc, div_eq_zero_iff] at h
     rcases h with h | h
     · exact sub_eq_zero.mp h
     · exact absurd h hne
@@ -205,32 +205,32 @@ theorem contMDiffAt_foldChi {z : ℂ} (hz : 0 < z.im) :
   exact h.contMDiffAt
 
 theorem contMDiffAt_arg_coneDisc {z : ℂ} (hz : 0 < z.im) (hx : z.re ≠ σ.width) :
-    ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) ∞ (fun w => arg (coneDisc σ.vertexOne w)) z := by
+    ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) ∞ (fun w => arg (Geometry.Hyperbolic.coneDisc σ.vertexOne w)) z := by
   have hslit := σ.coneDisc_mem_slitPlane hx
-  have hlog : ContDiffAt ℝ ∞ (fun w => Complex.log (coneDisc σ.vertexOne w)) z :=
+  have hlog : ContDiffAt ℝ ∞ (fun w => Complex.log (Geometry.Hyperbolic.coneDisc σ.vertexOne w)) z :=
     ((Complex.contDiffAt_log hslit).comp z
       (contDiffAt_coneDisc σ.vertexOne_im_pos hz)).restrict_scalars ℝ
-  have him : ContDiffAt ℝ ∞ (fun w => (Complex.log (coneDisc σ.vertexOne w)).im) z :=
+  have him : ContDiffAt ℝ ∞ (fun w => (Complex.log (Geometry.Hyperbolic.coneDisc σ.vertexOne w)).im) z :=
     Complex.imCLM.contDiff.contDiffAt.comp z hlog
-  have heq : (fun w => (Complex.log (coneDisc σ.vertexOne w)).im) =
-      fun w => arg (coneDisc σ.vertexOne w) := funext fun w => Complex.log_im _
+  have heq : (fun w => (Complex.log (Geometry.Hyperbolic.coneDisc σ.vertexOne w)).im) =
+      fun w => arg (Geometry.Hyperbolic.coneDisc σ.vertexOne w) := funext fun w => Complex.log_im _
   rw [heq] at him
   exact him.contMDiffAt
 
 theorem contMDiffAt_unitOf_coneDisc_zpow (q : ℤ) {z : ℂ} (hz : 0 < z.im)
     (hv : z ≠ σ.vertexOne) :
-    ContMDiffAt 𝓘(ℝ, ℂ) (𝓡 1) ∞ (fun w => unitOf (coneDisc σ.vertexOne w) ^ q) z := by
-  have hω : coneDisc σ.vertexOne z ≠ 0 := by
+    ContMDiffAt 𝓘(ℝ, ℂ) (𝓡 1) ∞ (fun w => unitOf (Geometry.Hyperbolic.coneDisc σ.vertexOne w) ^ q) z := by
+  have hω : Geometry.Hyperbolic.coneDisc σ.vertexOne z ≠ 0 := by
     intro h
     apply hv
-    have hne := sub_conj_ne_zero σ.vertexOne_im_pos hz
-    rw [coneDisc, div_eq_zero_iff] at h
+    have hne := Geometry.Hyperbolic.sub_conj_ne_zero σ.vertexOne_im_pos hz
+    rw [Geometry.Hyperbolic.coneDisc, div_eq_zero_iff] at h
     rcases h with h | h
     · exact sub_eq_zero.mp h
     · exact absurd h hne
-  have hd : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (coneDisc σ.vertexOne) z :=
+  have hd : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (Geometry.Hyperbolic.coneDisc σ.vertexOne) z :=
     ((contDiffAt_coneDisc σ.vertexOne_im_pos hz).restrict_scalars ℝ).contMDiffAt
-  have hu : ContMDiffAt 𝓘(ℝ, ℂ) (𝓡 1) ∞ (fun w => unitOf (coneDisc σ.vertexOne w)) z :=
+  have hu : ContMDiffAt 𝓘(ℝ, ℂ) (𝓡 1) ∞ (fun w => unitOf (Geometry.Hyperbolic.coneDisc σ.vertexOne w)) z :=
     (contMDiffOn_unitOf.contMDiffAt (isOpen_ne.mem_nhds hω)).comp z hd
   exact (contMDiff_circle_zpow q).contMDiffAt.comp z hu
 
@@ -247,7 +247,7 @@ theorem contMDiffAt_foldPhase (q : ℤ) {z : ℂ} (hz : 0 < z.im) (hv : z ≠ σ
     have harg := σ.contMDiffAt_arg_coneDisc hz hx
     have hchi := σ.contMDiffAt_foldChi hz
     have h : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) ∞
-        (fun w => (q : ℝ) * ((1 - σ.foldChi w) * arg (coneDisc σ.vertexOne w))) z :=
+        (fun w => (q : ℝ) * ((1 - σ.foldChi w) * arg (Geometry.Hyperbolic.coneDisc σ.vertexOne w))) z :=
       contMDiffAt_const.mul ((contMDiffAt_const.sub hchi).mul harg)
     exact _root_.contMDiff_circleExp.contMDiffAt.comp z h
 
@@ -268,11 +268,11 @@ theorem foldPhase_refl_one (q : ℤ) {z : ℂ} (hz : 0 < z.im) (hv : z ≠ σ.ve
     rw [this]
     have hw : σ.wallSide 1 σ.vertexOne = 0 := by simp [wallSide, vertexOne_re]
     exact σ.refl_of_wallSide_eq_zero σ.vertexOne_im_pos hw
-  have hω : coneDisc σ.vertexOne z ≠ 0 := by
+  have hω : Geometry.Hyperbolic.coneDisc σ.vertexOne z ≠ 0 := by
     intro h
     apply hv
-    have hne := sub_conj_ne_zero σ.vertexOne_im_pos hz
-    rw [coneDisc, div_eq_zero_iff] at h
+    have hne := Geometry.Hyperbolic.sub_conj_ne_zero σ.vertexOne_im_pos hz
+    rw [Geometry.Hyperbolic.coneDisc, div_eq_zero_iff] at h
     rcases h with h | h
     · exact sub_eq_zero.mp h
     · exact absurd h hne
@@ -299,11 +299,11 @@ theorem foldPhase_refl_two (q : ℤ) {z : ℂ} (hz : 0 < z.im) (hv : z ≠ σ.ve
       rw [hre, him]
       nlinarith [Real.sin_sq_add_cos_sq σ.θ₁]
     exact σ.refl_of_wallSide_eq_zero σ.vertexOne_im_pos hw
-  have hω : coneDisc σ.vertexOne z ≠ 0 := by
+  have hω : Geometry.Hyperbolic.coneDisc σ.vertexOne z ≠ 0 := by
     intro h
     apply hv
-    have hne := sub_conj_ne_zero σ.vertexOne_im_pos hz
-    rw [coneDisc, div_eq_zero_iff] at h
+    have hne := Geometry.Hyperbolic.sub_conj_ne_zero σ.vertexOne_im_pos hz
+    rw [Geometry.Hyperbolic.coneDisc, div_eq_zero_iff] at h
     rcases h with h | h
     · exact sub_eq_zero.mp h
     · exact absurd h hne

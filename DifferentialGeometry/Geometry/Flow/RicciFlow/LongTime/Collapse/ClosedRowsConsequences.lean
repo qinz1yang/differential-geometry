@@ -26,11 +26,11 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem closed_register_with_eventual_decomposition_certificate_of_rows (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m))
+    (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2)))
     (hrowsAt : ∀ (T : ClosedStaticThresholds (earlyDataShared K))
       (R : ClosedStaticRegister (earlyDataShared K) T) (W : CompactCarrier.{u})
-      (g : SmoothRiemannianMetric W.model W.Carrier) (M : ClosedModel W g) (δ εr Λz : ℝ)
+      (g : SmoothRiemannianMetric W.model W.Carrier) (M : Boundary.ClosedModel W g) (δ εr Λz : ℝ)
       (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (N : ClosedRowsNumerics S)
       (B : ClosedStageBases S),
       ClosedCutDecompositionFacts (S.goodCut B N.strategy_below N.eps_lt) →
@@ -43,7 +43,7 @@ theorem closed_register_with_eventual_decomposition_certificate_of_rows (K : ℕ
       Nonempty (ClosedStaticRegister (earlyDataShared K) T) ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, 0 < εr ∧ εr < 1 / 4 ∧
         ∃ n : ℕ, R.later.tail ≤ n ∧ ∀ m, n ≤ m →
-          ∃ M : ClosedModel (Wseq m) (gseq m),
+          ∃ M : Boundary.ClosedModel (Wseq m) (gseq m),
             M.gX = Diffeomorph.pullbackMetricCross (gseq m) M.ψ ∧ Nonempty M.X ∧
             (∀ x₀ : M.X, ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀) ∧
             ∃ Dc : ClosedDecompositionCertificate (Wseq m), Dc.cert.RimProduct ∧
@@ -68,7 +68,7 @@ theorem eventually_closed_decomposition_certificate (K : ℕ) (hK : 10 ≤ K) (A
     (hA : ∀ x, 0 < x → 0 < A x)
     (hrowsAt : ∀ (T : ClosedStaticThresholds (earlyDataShared K))
       (R : ClosedStaticRegister (earlyDataShared K) T) (W : CompactCarrier.{u})
-      (g : SmoothRiemannianMetric W.model W.Carrier) (M : ClosedModel W g) (δ εr Λz : ℝ)
+      (g : SmoothRiemannianMetric W.model W.Carrier) (M : Boundary.ClosedModel W g) (δ εr Λz : ℝ)
       (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (N : ClosedRowsNumerics S)
       (B : ClosedStageBases S),
       ClosedCutDecompositionFacts (S.goodCut B N.strategy_below N.eps_lt) →
@@ -90,7 +90,7 @@ theorem closed_graph_threshold_of_rows (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
     (hA : ∀ x, 0 < x → 0 < A x)
     (hrowsAt : ∀ (T : ClosedStaticThresholds (earlyDataShared K))
       (R : ClosedStaticRegister (earlyDataShared K) T) (W : CompactCarrier.{u})
-      (g : SmoothRiemannianMetric W.model W.Carrier) (M : ClosedModel W g) (δ εr Λz : ℝ)
+      (g : SmoothRiemannianMetric W.model W.Carrier) (M : Boundary.ClosedModel W g) (δ εr Λz : ℝ)
       (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (N : ClosedRowsNumerics S)
       (B : ClosedStageBases S),
       ClosedCutDecompositionFacts (S.goodCut B N.strategy_below N.eps_lt) →
@@ -111,11 +111,11 @@ theorem closed_graph_threshold_of_rows (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
 theorem closed_static_binding_of_rows (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m))
+    (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2)))
     (hrowsAt : ∀ (T : ClosedStaticThresholds (earlyDataShared K))
       (R : ClosedStaticRegister (earlyDataShared K) T) (W : CompactCarrier.{u})
-      (g : SmoothRiemannianMetric W.model W.Carrier) (M : ClosedModel W g) (δ εr Λz : ℝ)
+      (g : SmoothRiemannianMetric W.model W.Carrier) (M : Boundary.ClosedModel W g) (δ εr Λz : ℝ)
       (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (N : ClosedRowsNumerics S)
       (B : ClosedStageBases S),
       ClosedCutDecompositionFacts (S.goodCut B N.strategy_below N.eps_lt) →
@@ -161,7 +161,7 @@ theorem closed_static_binding_of_rows (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
         closedStaticScaleConstant (earlyDataShared K) T R.stage * R.later.excl.Δ *
           R.later.scale.Λ < 1 / 10 ^ 6 ∧
         ∃ εr δ Λz : ℝ, 0 < εr ∧ εr < 1 / 4 ∧
-          ∃ n : ℕ, R.later.tail ≤ n ∧ ∀ m, n ≤ m → ∃ M : ClosedModel (Wseq m) (gseq m),
+          ∃ n : ℕ, R.later.tail ≤ n ∧ ∀ m, n ≤ m → ∃ M : Boundary.ClosedModel (Wseq m) (gseq m),
             M.gX = Diffeomorph.pullbackMetricCross (gseq m) M.ψ ∧ Nonempty M.X ∧
             ∀ x₀ : M.X, ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
               ∃ N : ClosedRowsNumerics S, ∃ B : ClosedStageBases S,

@@ -252,7 +252,7 @@ structure ClosedLater (D : ClosedEarlyData) (T : ClosedThresholds D) (st : Close
   regScale_two : 100 * (2 * 10 ^ 6) * excl.Δ * scale.Λ < 1
   scale_lt_errorBound_div_exclusionScale_sq : scale.Λ < err.s' / (10 ^ 8 * excl.Δ ^ 2)
   w_pos : 0 < scale.w
-  w_lt : scale.w < min (T.wUp st circle excl err scale.Λ) euclideanThreeUnitBallVolume
+  w_lt : scale.w < min (T.wUp st circle excl err scale.Λ) Riemannian.euclideanThreeUnitBallVolume
   b_pos : 0 < split.b
   b_lt : split.b < min (T.splitUp st circle excl err scale) (1 / 10 ^ 6)
   β₁_pos : 0 < split.β₁
@@ -393,7 +393,7 @@ theorem exists_closedLater (D : ClosedEarlyData) (T : ClosedThresholds D) (st : 
   simp only [lt_min_iff] at hΛl
   obtain ⟨hΛ1, hΛ2, hΛ3, hΛ4, hΛ5, hΛ6, hΛ7⟩ := hΛl
   obtain ⟨w, hw, hwl⟩ := exists_pos_lt (lt_min (T.wUp_pos st ci ex er Λ)
-    (show 0 < euclideanThreeUnitBallVolume by unfold euclideanThreeUnitBallVolume; positivity))
+    (show 0 < Riemannian.euclideanThreeUnitBallVolume by unfold Riemannian.euclideanThreeUnitBallVolume; positivity))
   let sc : ClosedScales := ⟨Λ, w⟩
   obtain ⟨b, hb, hbl⟩ := exists_pos_lt
     (lt_min (T.splitUp_pos st ci ex er sc) (show (0 : ℝ) < 1 / 10 ^ 6 by norm_num))
@@ -510,7 +510,7 @@ theorem T₀_le_V (la : ClosedLater D T st) : la.split.T₀ ≤ la.split.V := by
   rw [la.V_eq]
   exact T.T₀_le_lpa02V _ _ _ _ _ _ _ _
 
-theorem w_lt_volume (la : ClosedLater D T st) : la.scale.w < euclideanThreeUnitBallVolume :=
+theorem w_lt_volume (la : ClosedLater D T st) : la.scale.w < Riemannian.euclideanThreeUnitBallVolume :=
   la.w_lt.trans_le (min_le_right _ _)
 
 theorem wPrime_pos (la : ClosedLater D T st) : 0 < closedWPrime la.scale := by

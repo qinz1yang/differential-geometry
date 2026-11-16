@@ -32,7 +32,7 @@ theorem mem_image_ball_of_lower_metric_bound {P : OrientedThreeStage.{u}} {g : P
       riemannianBallOf Hold.metric Hold.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t)
     (hck : ∀ t (ht : start ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
       ∀ p ∈ riemannianBallOf Hold.metric Hold.basepoint (2 * (α t)⁻¹),
-        metricPullbackError Hold (postMetric F.observation t) t⁻¹ (mold t ht) k p < α t)
+        Geometry.Hyperbolic.ckErr Hold (postMetric F.observation t) t⁻¹ (mold t ht) k p < α t)
     (Rold L : ℝ) (hL : 0 < L) :
     ∃ T0 : ℝ, ∀ r (hr : start ≤ r), T0 ≤ r → ∀ y : (postStage F.observation r).Carrier,
       (∃ q ∈ riemannianBallOf Hold.metric Hold.basepoint (Rold - L),

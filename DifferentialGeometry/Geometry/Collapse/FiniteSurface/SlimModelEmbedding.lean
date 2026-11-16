@@ -225,8 +225,8 @@ theorem eventually_slimChart_model_embedding [CompactSpace W]
       rw [abs_sub_comm (((α i).toFun (j i x)).fst)] at this
       linarith only [h1, h2, this]
     have hd := hst x hx
-    refine ⟨(hbi x hx).1, hfv, hd, fun u hu => ⟨three_quarters_lt_interpolation_deriv hd hu, ?_⟩⟩
-    have h := (interpolation_enclosure (t := (Φ x).fst) (f := (c i).coord (j i x))
+    refine ⟨(hbi x hx).1, hfv, hd, fun u hu => ⟨Analysis.three_quarters_lt_interpolation_deriv hd hu, ?_⟩⟩
+    have h := (Analysis.interpolation_enclosure (t := (Φ x).fst) (f := (c i).coord (j i x))
       (c := 2 * (Δ / 100)) (a := 9 / 10 * L) hfv hu).2
     exact h
   · have hyd := (c i).enclosure y hy (by linarith only [hya, hL])

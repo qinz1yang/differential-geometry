@@ -68,7 +68,7 @@ structure EdgeChart (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
       (letI := mM.rescale (ρ x)⁻¹ (inv_pos.mpr (lt_of_lt_of_le (by norm_num) hq.1));
         ∃ Φ : KleinerLottApprox x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β,
           ∀ y, Φ.toFun y = @planeComparisonMap M mM Qn center x Δ (ρ x) y) ∧
-      let J := edgeReferenceCoordinates ![coord, fun z => F z / ρ z]
+      let J := Comparison.Toponogov.edgeReferenceCoordinates ![coord, fun z => F z / ρ z]
       ContMDiffOn I 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) ∞ J (ball x (300 * ρ x)) ∧
       (∀ y ∈ ball x (100 * ρ x), Function.Surjective (mvfderiv (I := I) J y)) ∧
       (∀ y ∈ ball x (100 * ρ x), ∀ z ∈ ball x (100 * ρ x),

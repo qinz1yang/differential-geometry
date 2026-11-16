@@ -38,7 +38,7 @@ theorem EdgeChart.collar_lower {g : SmoothRiemannianMetric I M} {hEnorm : IsMetr
     (hF1 : Δ / 10 ≤ F x / ρ x) (hF2 : F x / ρ x ≤ 10 * Δ) {y : M} (hy : y ∈ ball x (100 * ρ x))
     (ξ : EuclideanSpace ℝ (Fin 2)) (hξ : ‖ξ‖ = 1) :
     ∃ W : TangentSpace I y, g.inner y W W = 1 ∧
-      ‖ρ x • mvfderiv (I := I) (edgeReferenceCoordinates ![c.coord, fun z => F z / ρ z]) y W -
+      ‖ρ x • mvfderiv (I := I) (Comparison.Toponogov.edgeReferenceCoordinates ![c.coord, fun z => F z / ρ z]) y W -
         ξ‖ < γ + β := by
   obtain ⟨hq, ⟨Φ, hΦ⟩, -, -, -, -, -, htest⟩ := c.collar x hx hη hF1 hF2
   have hρx : 0 < ρ x := lt_of_lt_of_le (by norm_num) hq.1
@@ -145,7 +145,7 @@ theorem EdgeChart.collar_lower {g : SmoothRiemannianMetric I M} {hEnorm : IsMetr
       rw [smul_smul, mul_inv_cancel₀ hdpos.ne', one_smul]
     rw [hdw]
     exact hv
-  have hT : ‖ρ x • mvfderiv (I := I) (edgeReferenceCoordinates ![c.coord, fun z => F z / ρ z]) y W -
+  have hT : ‖ρ x • mvfderiv (I := I) (Comparison.Toponogov.edgeReferenceCoordinates ![c.coord, fun z => F z / ρ z]) y W -
       D⁻¹ • (planeReferenceIsometry (f z) - planeReferenceIsometry (f y))‖ < γ := by
     have h := htest y hy z hzx hyz W hW hgeo
     rwa [← hΦ z, ← hΦ y] at h
@@ -184,9 +184,9 @@ theorem EdgeChart.collar_lower {g : SmoothRiemannianMetric I M} {hEnorm : IsMetr
     rw [div_le_iff₀ (by linarith only [hDpos])]
     have := mul_le_mul_of_nonneg_left hDpos.le hβ.le
     linarith only [this]
-  calc ‖ρ x • mvfderiv (I := I) (edgeReferenceCoordinates ![c.coord, fun z => F z / ρ z]) y W -
+  calc ‖ρ x • mvfderiv (I := I) (Comparison.Toponogov.edgeReferenceCoordinates ![c.coord, fun z => F z / ρ z]) y W -
         ξ‖
-      ≤ ‖ρ x • mvfderiv (I := I) (edgeReferenceCoordinates ![c.coord, fun z => F z / ρ z]) y W -
+      ≤ ‖ρ x • mvfderiv (I := I) (Comparison.Toponogov.edgeReferenceCoordinates ![c.coord, fun z => F z / ρ z]) y W -
           D⁻¹ • (planeReferenceIsometry (f z) - planeReferenceIsometry (f y))‖ +
           ‖D⁻¹ • (planeReferenceIsometry (f z) - planeReferenceIsometry (f y)) -
             ξ‖ := norm_sub_le_norm_sub_add_norm_sub _ _ _
@@ -200,11 +200,11 @@ theorem EdgeChart.collar_singular_margin {g : SmoothRiemannianMetric I M}
     (ξ : EuclideanSpace ℝ (Fin 2)) (hξ : ‖ξ‖ = 1) :
     ∃ W : TangentSpace I y, g.inner y W W = 1 ∧
       1 - (γ + β) < inner ℝ (ρ x • mvfderiv (I := I)
-        (edgeReferenceCoordinates ![c.coord, fun z => F z / ρ z]) y W) ξ ∧
+        (Comparison.Toponogov.edgeReferenceCoordinates ![c.coord, fun z => F z / ρ z]) y W) ξ ∧
       9 / 10 < inner ℝ (ρ x • mvfderiv (I := I)
-        (edgeReferenceCoordinates ![c.coord, fun z => F z / ρ z]) y W) ξ := by
+        (Comparison.Toponogov.edgeReferenceCoordinates ![c.coord, fun z => F z / ρ z]) y W) ξ := by
   obtain ⟨W, hW, hlt⟩ := c.collar_lower hγ hγ1 hβ1 hx hη hF1 hF2 hy ξ hξ
-  set uJ := ρ x • mvfderiv (I := I) (edgeReferenceCoordinates ![c.coord, fun z => F z / ρ z]) y W
+  set uJ := ρ x • mvfderiv (I := I) (Comparison.Toponogov.edgeReferenceCoordinates ![c.coord, fun z => F z / ρ z]) y W
     with huJ
   have h1 : inner ℝ uJ ξ = inner ℝ (uJ - ξ) ξ + inner ℝ ξ ξ := by
     rw [inner_sub_left]

@@ -119,7 +119,7 @@ theorem ricciDeTurckRemainderDifference_h1_tame_bound
                   ‖ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T'‖) *
               ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) (T - T')‖ := by
   obtain ⟨ρ, Ctop, Clow, Ccoef, hρ, hCtop, hClow, hCcoef, hrem⟩ :=
-    DifferentialGeometry.RicciFlow.rem_h1_of_jets
+    Analysis.Spectral.rem_h1_of_jets
       (I := I) (M := M) hDim g₀ g_bg
   obtain ⟨Z0, Z1, hZ0, hZ1, hzero⟩ :=
     ricciDeTurckRemainderZeroOrderPathIntegral_h1_tame_bound (I := I) (M := M) hDim g₀ g_bg hδ₀_nonneg hδ₀_lt

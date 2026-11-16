@@ -55,15 +55,15 @@ theorem mvfderiv_pair_apply {f h : M → ℝ} {x : M}
     · exact hf
     · exact hh
   have hχ : MDifferentiableAt I 𝓘(ℝ, EuclideanSpace ℝ (Fin 2))
-      (edgeReferenceCoordinates ![f, h]) x :=
+      (Comparison.Toponogov.edgeReferenceCoordinates ![f, h]) x :=
     ((PiLp.continuousLinearEquiv 2 ℝ (fun _i : Fin 2 => ℝ)).symm.differentiableAt.mdifferentiableAt
       |>.comp x (((contMDiffAt_pi_space).2 hGc).mdifferentiableAt (by simp)))
-  have hfun : (fun z => (f z, h z)) = fun z => ℓ (edgeReferenceCoordinates ![f, h] z) := by
+  have hfun : (fun z => (f z, h z)) = fun z => ℓ (Comparison.Toponogov.edgeReferenceCoordinates ![f, h] z) := by
     funext z
     rfl
   rw [hfun, mvfderiv_clm_comp_apply_of_mdifferentiableAt ℓ hχ W]
-  have h0 := edgeReferenceCoordinates_derivative hGc W 0
-  have h1 := edgeReferenceCoordinates_derivative hGc W 1
+  have h0 := Comparison.Toponogov.edgeReferenceCoordinates_derivative hGc W 0
+  have h1 := Comparison.Toponogov.edgeReferenceCoordinates_derivative hGc W 1
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at h0 h1
   exact Prod.ext h0 h1
 
@@ -82,7 +82,7 @@ theorem surjective_mfderiv_pair {f h : M → ℝ} {x : M}
 
 theorem pair_form_of_surjective_edgeReference {f h : M → ℝ} {x : M}
     (hf : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x) (hh : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ h x)
-    (hs : Surjective (mvfderiv (I := I) (edgeReferenceCoordinates ![f, h]) x)) (y : ℝ × ℝ) :
+    (hs : Surjective (mvfderiv (I := I) (Comparison.Toponogov.edgeReferenceCoordinates ![f, h]) x)) (y : ℝ × ℝ) :
     ∃ W : TangentSpace I x, mvfderiv (I := I) f x W = y.1 ∧ mvfderiv (I := I) h x W = y.2 := by
   have hGc : ∀ k, ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (![f, h] k) x := fun k => by
     fin_cases k
@@ -92,11 +92,11 @@ theorem pair_form_of_surjective_edgeReference {f h : M → ℝ} {x : M}
   refine ⟨W, ?_, ?_⟩
   · have h0 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 0) hW
     simp only at h0
-    rw [edgeReferenceCoordinates_derivative hGc W 0] at h0
+    rw [Comparison.Toponogov.edgeReferenceCoordinates_derivative hGc W 0] at h0
     simpa using h0
   · have h1 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 1) hW
     simp only at h1
-    rw [edgeReferenceCoordinates_derivative hGc W 1] at h1
+    rw [Comparison.Toponogov.edgeReferenceCoordinates_derivative hGc W 1] at h1
     simpa using h1
 
 theorem mvfderiv_sub_const {f : M → ℝ} {x : M} (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f x)

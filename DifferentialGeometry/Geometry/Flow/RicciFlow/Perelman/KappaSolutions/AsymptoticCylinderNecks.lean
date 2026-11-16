@@ -163,7 +163,7 @@ theorem cylindricalAsymptoticLimit_eventually_strongNecks
     ∃ yStar : SpatialNeckSphere, ∀ epsilon : ℝ, 0 < epsilon → epsilon < 1 →
       ∀ᶠ i in atTop, IsStrongNeckCenter F.S yStar (q (phi i)) (-tau (phi i)) epsilon := by
   let pStar := d.symm L.basepoint
-  let e := (cylinderLineTranslation pStar.2).trans d
+  let e := (Geometry.Metric.Cylinder.cylinderLineTranslation pStar.2).trans d
   have hmarked : e (pStar.1, 0) = L.basepoint := by
     change d (pStar.1, (0 : ℝ) + pStar.2) = L.basepoint
     rw [zero_add]
@@ -172,11 +172,11 @@ theorem cylindricalAsymptoticLimit_eventually_strongNecks
       mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel e (y, z) (v, a) =
         mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel d (y, z + pStar.2) (v, a) := by
     change mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel
-      ((d : SpatialNeckCylinder → L.M) ∘ cylinderLineTranslation pStar.2) (y, z) (v, a) = _
+      ((d : SpatialNeckCylinder → L.M) ∘ Geometry.Metric.Cylinder.cylinderLineTranslation pStar.2) (y, z) (v, a) = _
     have hcomp := mfderiv_comp_apply (y, z)
-      (d.mdifferentiable (by decide) (cylinderLineTranslation pStar.2 (y, z)))
-      ((cylinderLineTranslation pStar.2).mdifferentiable (by decide) (y, z)) (v, a)
-    rw [mfderiv_cylinderLineTranslation, cylinderLineTranslation_apply] at hcomp
+      (d.mdifferentiable (by decide) (Geometry.Metric.Cylinder.cylinderLineTranslation pStar.2 (y, z)))
+      ((Geometry.Metric.Cylinder.cylinderLineTranslation pStar.2).mdifferentiable (by decide) (y, z)) (v, a)
+    rw [Geometry.Metric.Cylinder.mfderiv_cylinderLineTranslation, Geometry.Metric.Cylinder.cylinderLineTranslation_apply] at hcomp
     exact hcomp
   have hmetric_e (theta : ℝ) (htheta : theta ∈ Icc (1 : ℝ) 3) :
       DifferentialGeometry.Diffeomorph.pullbackMetricCross (h theta) e =

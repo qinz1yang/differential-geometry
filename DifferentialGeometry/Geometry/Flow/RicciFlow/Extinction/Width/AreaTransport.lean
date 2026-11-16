@@ -50,7 +50,7 @@ def toLipschitzContractible (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
 omit [FiniteDimensional ℝ E] in
 theorem competitorAreas_eq_spanningDiskAreas (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
     (γ : ContinuousFreeLoop Q) (hctr : IsContractibleLoop γ) (hlip : IsLipschitzLoop g γ) :
-    competitorAreas g γ = Geometry.spanningDiskAreas g (toLipschitzContractible g γ hctr hlip) := by
+    Area.FreeLoop.competitorAreas g γ = Geometry.spanningDiskAreas g (toLipschitzContractible g γ hctr hlip) := by
   ext a
   constructor
   · rintro ⟨u, rfl⟩
@@ -64,9 +64,9 @@ theorem competitorAreas_eq_spanningDiskAreas (g : SmoothRiemannianMetric 𝓘(�
 omit [FiniteDimensional ℝ E] in
 theorem leastArea_eq_leastSpanningArea (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
     (γ : ContinuousFreeLoop Q) (hctr : IsContractibleLoop γ) (hlip : IsLipschitzLoop g γ) :
-    leastArea g γ hctr hlip =
+    Area.FreeLoop.leastArea g γ hctr hlip =
       Geometry.leastSpanningArea g (toLipschitzContractible g γ hctr hlip) := by
-  rw [leastArea, Geometry.leastSpanningArea,
+  rw [Area.FreeLoop.leastArea, Geometry.leastSpanningArea,
     competitorAreas_eq_spanningDiskAreas g γ hctr hlip]
 
 section Transport
@@ -75,36 +75,36 @@ variable [CompactSpace Q] [T3Space Q] [ConnectedSpace Q]
 
 theorem rfs_weak_boundary_trace_riemannian (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
     (γ : ContinuousFreeLoop Q) (ψ : C(Surgery.Topology.Circle, Surgery.Topology.Circle))
-    (hψ : IsWeaklyMonotoneCircleMap ψ)
+    (hψ : Area.FreeLoop.IsWeaklyMonotoneCircleMap ψ)
     (hctr : IsContractibleLoop γ) (hlip : IsLipschitzLoop g γ)
     (hctr' : IsContractibleLoop (γ.comp ψ)) (hlip' : IsLipschitzLoop g (γ.comp ψ)) :
-    leastArea g (γ.comp ψ) hctr' hlip' = leastArea g γ hctr hlip := by
+    Area.FreeLoop.leastArea g (γ.comp ψ) hctr' hlip' = Area.FreeLoop.leastArea g γ hctr hlip := by
   obtain ⟨φ, hc, hm, hp, hlift⟩ := hψ
   have hmain := Geometry.leastSpanningArea_comp_weak_boundary g
     (toLipschitzContractible g γ hctr hlip)
     (toLipschitzContractible g (γ.comp ψ) hctr' hlip')
     ψ (f := φ) hc hm hp hlift rfl
-  calc leastArea g (γ.comp ψ) hctr' hlip'
+  calc Area.FreeLoop.leastArea g (γ.comp ψ) hctr' hlip'
       = Geometry.leastSpanningArea g (toLipschitzContractible g (γ.comp ψ) hctr' hlip') :=
         leastArea_eq_leastSpanningArea g (γ.comp ψ) hctr' hlip'
     _ = Geometry.leastSpanningArea g (toLipschitzContractible g γ hctr hlip) := hmain
-    _ = leastArea g γ hctr hlip := (leastArea_eq_leastSpanningArea g γ hctr hlip).symm
+    _ = Area.FreeLoop.leastArea g γ hctr hlip := (leastArea_eq_leastSpanningArea g γ hctr hlip).symm
 
 theorem leastArea_circle_homeomorph_riemannian (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
     (γ : ContinuousFreeLoop Q) (ψ : Surgery.Topology.Circle ≃ₜ Surgery.Topology.Circle)
     (hctr : IsContractibleLoop γ) (hlip : IsLipschitzLoop g γ)
     (hctr' : IsContractibleLoop (γ.comp ⟨ψ, ψ.continuous⟩))
     (hlip' : IsLipschitzLoop g (γ.comp ⟨ψ, ψ.continuous⟩)) :
-    leastArea g (γ.comp ⟨ψ, ψ.continuous⟩) hctr' hlip' = leastArea g γ hctr hlip := by
+    Area.FreeLoop.leastArea g (γ.comp ⟨ψ, ψ.continuous⟩) hctr' hlip' = Area.FreeLoop.leastArea g γ hctr hlip := by
   have hmain := Geometry.leastSpanningArea_comp_homeomorphism g
     (toLipschitzContractible g γ hctr hlip)
     (toLipschitzContractible g (γ.comp ⟨ψ, ψ.continuous⟩) hctr' hlip') ψ rfl
-  calc leastArea g (γ.comp ⟨ψ, ψ.continuous⟩) hctr' hlip'
+  calc Area.FreeLoop.leastArea g (γ.comp ⟨ψ, ψ.continuous⟩) hctr' hlip'
       = Geometry.leastSpanningArea g
           (toLipschitzContractible g (γ.comp ⟨ψ, ψ.continuous⟩) hctr' hlip') :=
         leastArea_eq_leastSpanningArea g (γ.comp ⟨ψ, ψ.continuous⟩) hctr' hlip'
     _ = Geometry.leastSpanningArea g (toLipschitzContractible g γ hctr hlip) := hmain
-    _ = leastArea g γ hctr hlip := (leastArea_eq_leastSpanningArea g γ hctr hlip).symm
+    _ = Area.FreeLoop.leastArea g γ hctr hlip := (leastArea_eq_leastSpanningArea g γ hctr hlip).symm
 
 omit [T3Space Q] in
 theorem smoothTubularRetraction_exists_riemannian {N : ℕ}
@@ -169,9 +169,9 @@ theorem toLipschitzContractible_regularLoop (g : SmoothRiemannianMetric 𝓘(ℝ
 
 theorem regularLeastArea_eq_geometry (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
     (γ : ContractibleRegularLoop (I := 𝓘(ℝ, E)) (Q := Q)) :
-    regularLeastArea g γ =
+    Area.FreeLoop.regularLeastArea g γ =
       DifferentialGeometry.Geometry.regularLeastArea g (contractibleRegularLoopEquiv γ) := by
-  rw [regularLeastArea, DifferentialGeometry.Geometry.regularLeastArea,
+  rw [Area.FreeLoop.regularLeastArea, DifferentialGeometry.Geometry.regularLeastArea,
     leastArea_eq_leastSpanningArea, toLipschitzContractible_regularLoop]
 
 theorem continuous_regularLeastArea_of_topology (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
@@ -182,7 +182,7 @@ theorem continuous_regularLeastArea_of_topology (g : SmoothRiemannianMetric 𝓘
       TopologicalSpace.induced contractibleRegularLoopEquiv
         (DifferentialGeometry.Topology.regularContractibleLoopTopology e
           (he.of_le (by exact_mod_cast le_top)))) :
-    Continuous (regularLeastArea g) := by
+    Continuous (Area.FreeLoop.regularLeastArea g) := by
   have hgeo := DifferentialGeometry.Geometry.continuous_regularLeastArea g e he hemb hi
   have hcd : @Continuous (ContractibleRegularLoop (I := 𝓘(ℝ, E)) (Q := Q))
       (DifferentialGeometry.Topology.regularContractibleLoop E Q)
@@ -210,7 +210,7 @@ theorem continuous_regularLeastArea_of_topology (g : SmoothRiemannianMetric 𝓘
         (he.of_le (by exact_mod_cast le_top))) inferInstance
       (⇑contractibleRegularLoopEquiv) (DifferentialGeometry.Geometry.regularLeastArea g)
       hgeo hcd
-  have heq : regularLeastArea g =
+  have heq : Area.FreeLoop.regularLeastArea g =
       fun γ : ContractibleRegularLoop (I := 𝓘(ℝ, E)) (Q := Q) =>
         DifferentialGeometry.Geometry.regularLeastArea g (contractibleRegularLoopEquiv γ) :=
     funext (regularLeastArea_eq_geometry g)
@@ -334,7 +334,7 @@ theorem continuous_regularLeastArea_stdModel
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q]
     [CompactSpace Q] [T3Space Q] [Nonempty Q]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) :
-    Continuous (regularLeastArea g) := by
+    Continuous (Area.FreeLoop.regularLeastArea g) := by
   obtain ⟨N, e, he, hs, hd⟩ :=
     _root_.exists_embedding_euclidean_of_compact (I := 𝓘(ℝ, E)) (M := Q)
   exact continuous_regularLeastArea_of_topology g e he hs.isEmbedding hd
@@ -346,8 +346,8 @@ theorem competitorAreas_pullbackDiffeo
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
     {A : Type*} [TopologicalSpace A] [ChartedSpace E A] [IsManifold 𝓘(ℝ, E) ∞ A] [T2Space A]
     (g : SmoothRiemannianMetric I Q) (Ψ : A ≃ₘ⟮𝓘(ℝ, E), I⟯ Q) (γ : ContinuousFreeLoop A) :
-    competitorAreas (Diffeomorph.pullbackMetricCross g Ψ) γ =
-      competitorAreas g ((⟨Ψ, Ψ.continuous⟩ : C(A, Q)).comp γ) := by
+    Area.FreeLoop.competitorAreas (Diffeomorph.pullbackMetricCross g Ψ) γ =
+      Area.FreeLoop.competitorAreas g ((⟨Ψ, Ψ.continuous⟩ : C(A, Q)).comp γ) := by
   classical
   ext a
   constructor
@@ -363,7 +363,7 @@ theorem competitorAreas_pullbackDiffeo
       have h := u.2 θ
       simp only [ContinuousMap.comp_apply, ContinuousMap.coe_mk] at h ⊢
       rw [h]
-    · exact (diskArea_pullbackDiffeo g Ψ u.1.map).symm
+    · exact (Area.FreeLoop.diskArea_pullbackDiffeo g Ψ u.1.map).symm
   · rintro ⟨v, rfl⟩
     refine ⟨⟨⟨⟨fun z => Ψ.symm (v.1.map z), Ψ.symm.continuous.comp v.1.map.continuous⟩,
       v.1.isLipschitz.choose, ?_⟩, ?_⟩, ?_⟩
@@ -377,7 +377,7 @@ theorem competitorAreas_pullbackDiffeo
       simp only [ContinuousMap.comp_apply, ContinuousMap.coe_mk] at h ⊢
       rw [h, Ψ.symm_apply_apply]
     · simp only [ContinuousMap.coe_mk]
-      rw [diskArea_pullbackDiffeo]
+      rw [Area.FreeLoop.diskArea_pullbackDiffeo]
       exact congrArg (diskArea g) (funext fun z => Ψ.apply_symm_apply (v.1.map z))
 
 theorem continuous_regularLeastArea
@@ -385,7 +385,7 @@ theorem continuous_regularLeastArea
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
     [I.Boundaryless] [T2Space Q] [CompactSpace Q] [Nonempty Q]
-    (g : SmoothRiemannianMetric I Q) : Continuous (regularLeastArea g) := by
+    (g : SmoothRiemannianMetric I Q) : Continuous (Area.FreeLoop.regularLeastArea g) := by
   classical
   let c : Geometry.Topology.StandardModelCopy I Q E :=
     Geometry.Topology.standardModelCopy (I := I) (M := Q)
@@ -397,7 +397,7 @@ theorem continuous_regularLeastArea
   let Φc : C(Q, c.Q) := ⟨c.equiv, c.equiv.continuous⟩
   let Ψc : C(c.Q, Q) := ⟨fun x => Ψ x, Ψ.continuous⟩
   let g' : SmoothRiemannianMetric 𝓘(ℝ, E) c.Q := Diffeomorph.pullbackMetricCross g Ψ
-  have hcont' : Continuous (regularLeastArea g') := continuous_regularLeastArea_stdModel g'
+  have hcont' : Continuous (Area.FreeLoop.regularLeastArea g') := continuous_regularLeastArea_stdModel g'
   let T : ContractibleRegularLoop (I := I) (Q := Q) →
       ContractibleRegularLoop (I := 𝓘(ℝ, E)) (Q := c.Q) :=
     fun γ => ⟨RegularLoop.postcompose Φc c.equiv.contMDiff γ.1,
@@ -408,12 +408,12 @@ theorem continuous_regularLeastArea
   have hcomp : ∀ γ' : ContinuousFreeLoop Q, Ψc.comp (Φc.comp γ') = γ' := by
     intro γ'
     exact ContinuousMap.ext fun θ => Ψ.apply_symm_apply (γ' θ)
-  have hfun : regularLeastArea g = fun γ => regularLeastArea g' (T γ) := by
+  have hfun : Area.FreeLoop.regularLeastArea g = fun γ => Area.FreeLoop.regularLeastArea g' (T γ) := by
     funext γ
-    simp only [regularLeastArea, leastArea]
+    simp only [Area.FreeLoop.regularLeastArea, Area.FreeLoop.leastArea]
     refine congrArg sInf ?_
-    have h1 : competitorAreas g γ.1.toContinuousLoop =
-        competitorAreas g' (Φc.comp γ.1.toContinuousLoop) := by
+    have h1 : Area.FreeLoop.competitorAreas g γ.1.toContinuousLoop =
+        Area.FreeLoop.competitorAreas g' (Φc.comp γ.1.toContinuousLoop) := by
       rw [← hcomp γ.1.toContinuousLoop]
       exact (competitorAreas_pullbackDiffeo g Ψ (Φc.comp γ.1.toContinuousLoop)).symm
     exact h1

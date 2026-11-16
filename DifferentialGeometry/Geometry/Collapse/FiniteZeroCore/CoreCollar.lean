@@ -116,7 +116,7 @@ theorem core_radial_collar (D : Diffeomorph (IB.prod 𝓘(ℝ, F)) I (TotalSpace
       rw [D.apply_symm_apply]
       exact Ψ.toPartialEquiv.left_inv (hAs hx)
   · intro t ht z hz
-    have himg := partialDiffeomorph_image_frontier_of_subset_source Ψ hAc hAs (hΨA ▸ hcl)
+    have himg := Operator.partialDiffeomorph_image_frontier_of_subset_source Ψ hAc hAs (hΨA ▸ hcl)
     rw [hΨA, hfr] at himg
     constructor
     · intro hfrA

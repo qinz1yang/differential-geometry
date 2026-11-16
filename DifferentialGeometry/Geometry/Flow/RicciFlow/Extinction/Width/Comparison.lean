@@ -143,14 +143,14 @@ theorem leastArea_postcompose_le (g : SmoothRiemannianMetric I P)
       (L : ℝ≥0∞) * riemannianEDistOf g x y)
     (γ : ContinuousFreeLoop P) (hctr : IsContractibleLoop γ)
     (hlip : IsLipschitzLoop g γ) :
-    leastArea h (f.comp γ) (hctr.postcompose f)
+    Area.FreeLoop.leastArea h (f.comp γ) (hctr.postcompose f)
       (IsLipschitzLoop.postcompose g h f L hf γ hlip) ≤
-        (L : ℝ) ^ 2 * leastArea g γ hctr hlip := by
+        (L : ℝ) ^ 2 * Area.FreeLoop.leastArea g γ hctr hlip := by
   have hcomp (u : DiskCompetitor g γ) :
-      leastArea h (f.comp γ) (hctr.postcompose f)
+      Area.FreeLoop.leastArea h (f.comp γ) (hctr.postcompose f)
         (IsLipschitzLoop.postcompose g h f L hf γ hlip) ≤
           (L : ℝ) ^ 2 * diskArea g u.1.map := by
-    exact (leastArea_le_competitor h (f.comp γ) (hctr.postcompose f)
+    exact (Area.FreeLoop.leastArea_le_competitor h (f.comp γ) (hctr.postcompose f)
       (IsLipschitzLoop.postcompose g h f L hf γ hlip)
       (DifferentialGeometry.Geometry.Measure.DiskCompetitor.postcompose g h f L hf γ u)).trans
         (diskArea_lipschitz_comp g h f L hf u.1)
@@ -158,10 +158,10 @@ theorem leastArea_postcompose_le (g : SmoothRiemannianMetric I P)
   · obtain ⟨u⟩ := rfs_disk_competitor_exists g γ hctr hlip
     simpa only [hzero, zero_pow (by norm_num : (2 : ℕ) ≠ 0), zero_mul] using hcomp u
   · have hpos : 0 < (L : ℝ) ^ 2 := sq_pos_of_ne_zero hzero
-    have hdiv : leastArea h (f.comp γ) (hctr.postcompose f)
+    have hdiv : Area.FreeLoop.leastArea h (f.comp γ) (hctr.postcompose f)
         (IsLipschitzLoop.postcompose g h f L hf γ hlip) / (L : ℝ) ^ 2 ≤
-          leastArea g γ hctr hlip := by
-      apply le_csInf (competitorAreas_nonempty g γ hctr hlip)
+          Area.FreeLoop.leastArea g γ hctr hlip := by
+      apply le_csInf (Area.FreeLoop.competitorAreas_nonempty g γ hctr hlip)
       rintro _ ⟨u, rfl⟩
       apply (div_le_iff₀ hpos).mpr
       simpa only [mul_comm] using hcomp u
@@ -178,8 +178,8 @@ theorem rfs_composed_family_regularization (g : SmoothRiemannianMetric I P)
     {N : ℕ} (e : SmoothLoopEmbedding (I := J) (Q := Q) N) {η : ℝ} (hη : 0 < η) :
     ∃ Γ' : RegularRepresentative (I := J)
         (FreeHomotopyClass.map (contractibleLoopPostcompose f) ξ),
-      (∀ k : Sphere 2, regularLeastArea h (Γ'.1 k) ≤
-        (L : ℝ) ^ 2 * regularLeastArea g (Γ.1 k) + η) ∧
+      (∀ k : Sphere 2, Area.FreeLoop.regularLeastArea h (Γ'.1 k) ≤
+        (L : ℝ) ^ 2 * Area.FreeLoop.regularLeastArea g (Γ.1 k) + η) ∧
       HasContinuousSmoothLoopJets e Γ'.1 := by
   classical
   let Γc : C(Sphere 2, ContractibleContinuousLoop Q) :=
@@ -198,7 +198,7 @@ theorem rfs_composed_family_regularization (g : SmoothRiemannianMetric I P)
         mul_le_mul' (le_refl (L : ℝ≥0∞)) (hV₀ k x y))
   obtain ⟨Cq, _, hsmooth⟩ := rfs_loop_smoothing h e
   obtain ⟨ε₀, hε₀, S, hjets, hS, hhom, _, hSLip⟩ := hsmooth (Sphere 2) Γ₀
-  obtain ⟨ρ, C, hρ, hC, hnearby⟩ := leastArea_nearby_upper_bound h
+  obtain ⟨ρ, C, hρ, hC, hnearby⟩ := Area.FreeLoop.leastArea_nearby_upper_bound h
   let B : ℝ := (V : ℝ) + (Cq * V : ℝ≥0) + 1
   have hB : 0 < B := by dsimp [B]; positivity
   let δ := min ρ (η / (C * B))

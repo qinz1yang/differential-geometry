@@ -141,7 +141,7 @@ theorem exists_hasDerivAt_angleZeroInf {z : ℂ} (hz : 0 < z.im) :
   have hK := σ.constK_pos
   set A₀ := 3 / 2 + coneProfile K z.im with hA₀
   have hA₀pos : 0 < A₀ := σ.outerModulus_pos z
-  set η : ℝ → ℝ := fun t => cuspZeroHeight (z + t) with hη
+  set η : ℝ → ℝ := fun t => Geometry.Hyperbolic.cuspZeroHeight (z + t) with hη
   have hη' : HasDerivAt η (2 * z.re / z.im) 0 := hasDerivAt_cuspZeroHeight_horizontal z
   have hηpos : ∀ t : ℝ, 0 < η t := fun t => cuspZeroHeight_pos (by simpa using hz)
   set κ := 4 * K * η 0 / (η 0 ^ 2 + K) ^ 2 * (2 / z.im) with hκ
@@ -153,14 +153,14 @@ theorem exists_hasDerivAt_angleZeroInf {z : ℂ} (hz : 0 < z.im) :
     simpa using (hasDerivAt_id' (0 : ℝ)).const_add z.re
   have hPd : DifferentiableAt ℝ (fun t : ℝ => outerCofactor K (3 / 2) z.im (η t) (1 / z.im))
       0 := by
-    have hc : ContDiffAt ℝ ∞ (fun u : ℂ => outerCofactor K (3 / 2) u.im (cuspZeroHeight u)
+    have hc : ContDiffAt ℝ ∞ (fun u : ℂ => outerCofactor K (3 / 2) u.im (Geometry.Hyperbolic.cuspZeroHeight u)
         (1 / u.im)) z := by
       have h1 := contDiffAt_cuspZeroHeight hz
       have hi : ContDiffAt ℝ ∞ (fun u : ℂ => u.im) z := imCLM.contDiff.contDiffAt
       unfold outerCofactor
-      have hd : (cuspZeroHeight z ^ 2 + K) * (z.im ^ 2 + K) ≠ 0 := by positivity
+      have hd : (Geometry.Hyperbolic.cuspZeroHeight z ^ 2 + K) * (z.im ^ 2 + K) ≠ 0 := by positivity
       have hG' := (contDiff_coneProfile hK).contDiffAt (x := z.im)
-      have hG'' := (contDiff_coneProfile hK).contDiffAt (x := cuspZeroHeight z)
+      have hG'' := (contDiff_coneProfile hK).contDiffAt (x := Geometry.Hyperbolic.cuspZeroHeight z)
       exact ((((contDiffAt_const.add (hG'.comp z hi)).add (hG''.comp z h1)).pow 2).sub
         contDiffAt_const).mul (((contDiffAt_const.add (hG'.comp z hi)).sub
           (hG''.comp z h1))) |>.mul
@@ -218,7 +218,7 @@ theorem exists_hasDerivAt_angleZeroInf {z : ℂ} (hz : 0 < z.im) :
 theorem vertexOne_ne_of_domOne {z : ℂ} (hz : z ∈ σ.domOne) : z ≠ σ.vertexOne := by
   intro h
   have := σ.discOne_ne_zero hz
-  rw [discOne, h, coneDisc_self] at this
+  rw [discOne, h, Geometry.Hyperbolic.coneDisc_self] at this
   exact this rfl
 
 theorem hasDerivAt_wallOne_horizontal {z : ℂ} (hz : 0 < z.im) :
@@ -265,7 +265,7 @@ theorem hasDerivAt_wallOne_horizontal {z : ℂ} (hz : 0 < z.im) :
   rw [hw0', zero_mul, add_zero] at huniq
   have hDpos : 0 < D 0 := by
     simp only [D, ofReal_zero, add_zero]
-    exact normSq_sub_conj_pos σ.vertexOne_im_pos hz
+    exact Geometry.Hyperbolic.normSq_sub_conj_pos σ.vertexOne_im_pos hz
   have := σ.vertexOne_im_pos
   nlinarith
 
@@ -282,7 +282,7 @@ theorem exists_hasDerivAt_angleOneInf {z : ℂ} (hz : z ∈ σ.domOne) :
       (by simpa using hz))
     exact this
   set η : ℝ → ℝ := fun t => σ.etaOne (z + t) with hη
-  set ϖ := ‖coneDisc σ.vertexOne z‖ with hϖ
+  set ϖ := ‖Geometry.Hyperbolic.coneDisc σ.vertexOne z‖ with hϖ
   set κ₁ := -(4 * z.im * σ.vertexOne.im) /
     ((1 - ϖ) ^ 2 * ϖ * normSq (z - conj σ.vertexOne)) with hκ₁
   have hη' : HasDerivAt η (σ.wallOne z * κ₁) 0 := by
@@ -291,7 +291,7 @@ theorem exists_hasDerivAt_angleOneInf {z : ℂ} (hz : z ∈ σ.domOne) :
   have hϖpos : 0 < ϖ := norm_pos_iff.2 (σ.discOne_ne_zero hz)
   have hϖ1 : ϖ < 1 := σ.norm_discOne_lt_one hz.1
   have hκ₁neg : κ₁ < 0 := by
-    have : 0 < normSq (z - conj σ.vertexOne) := normSq_sub_conj_pos σ.vertexOne_im_pos hz.1
+    have : 0 < normSq (z - conj σ.vertexOne) := Geometry.Hyperbolic.normSq_sub_conj_pos σ.vertexOne_im_pos hz.1
     have h1 : 0 < 1 - ϖ := by linarith
     have := σ.vertexOne_im_pos
     have := hz.1

@@ -198,11 +198,11 @@ theorem boundedPlugSideFake_eq_real {t : Bool} {q : ℂ × Circle} (h3 : ‖q.1�
     ((2 : ℝ) • x) = _
   rw [boundedPlugSideBallMap_outer d hs hI A hA hav E h hlin _ _
     (by rw [hn]; linarith [hxs.1]), boundedPlugSideSolidIndex_sign]
-  have hraw : (sphereDirection poleS2 ((2 : ℝ) • x), sgnR t * ‖(2 : ℝ) • x‖) =
+  have hraw : (sphereDirection SphericalCapping.poleS2 ((2 : ℝ) • x), sgnR t * ‖(2 : ℝ) • x‖) =
       shellDir t x := by
     refine Prod.ext ?_ ?_
-    · conv_lhs => rw [← norm_smul_sphereDirection poleS2 hx0, smul_smul]
-      exact sphereDirection_pos_smul poleS2 _ (by positivity)
+    · conv_lhs => rw [← norm_smul_sphereDirection SphericalCapping.poleS2 hx0, smul_smul]
+      exact sphereDirection_pos_smul SphericalCapping.poleS2 _ (by positivity)
     · change sgnR t * ‖(2 : ℝ) • x‖ = 2 * sgnR t * ‖x‖
       rw [hn]
       ring
@@ -240,8 +240,8 @@ theorem boundedPlugSideFillGerm_of_level {t : Bool} {q : ℂ × Circle} (h3 : �
   have hpn : ‖(p : E3)‖ = 1 := norm_eq_of_mem_sphere p
   have hdir : shellDir t (p : E3) = (p, E.boundedPlugSideLevel h t q) := by
     refine Prod.ext ?_ ?_
-    · change sphereDirection poleS2 (p : E3) = p
-      have hh := sphereDirection_pos_smul poleS2 p one_pos
+    · change sphereDirection SphericalCapping.poleS2 (p : E3) = p
+      have hh := sphereDirection_pos_smul SphericalCapping.poleS2 p one_pos
       rwa [one_smul] at hh
     · change 2 * sgnR t * ‖(p : E3)‖ = _
       rw [hpn, hL]
@@ -390,7 +390,7 @@ theorem boundedPlugSideFakeMap_ne_real {t : Bool} {q q' : ℂ × Circle} (h3 : �
     have hsh := boundedPlugSideBallMap_shell d hs hI A hA hav E h hlin
       (boundedPlugSideSolidIndex t) x hx1
     have hcore : B.sphereCapCore (boundedPlugCapShellLift d hs E h hlin
-        (boundedPlugSideSolidIndex t) (ULift.up (sphereDirection poleS2 x), ‖x‖)) =
+        (boundedPlugSideSolidIndex t) (ULift.up (sphereDirection SphericalCapping.poleS2 x), ‖x‖)) =
         B.sphereCapCore (E.boundedPlugSideRealLift h hlin d hs t q') := hsh.symm.trans he
     have hl := B.sphereCapCore_injective hcore
     have hf := congrArg (sphereCutFold (boundedPlugCutCollars d)) hl

@@ -57,7 +57,7 @@ theorem redLen_cover_bound
                     (2 * b) := by
   classical
   obtain ⟨s, Rloc, v, hsne, hvpos, hchart, hcover⟩ :=
-    finite_chart_balls (I := I) (M := M) (S.base.metric tEarly) x₀
+    Geometry.Measure.finite_chart_balls (I := I) (M := M) (S.base.metric tEarly) x₀
   have hattach : s.attach.Nonempty := hsne.attach
   have hlocal : ∀ p : {q : M // q ∈ s},
       ∃ Cg Cs : Real, 0 ≤ Cg ∧ 0 ≤ Cs ∧

@@ -32,12 +32,12 @@ private theorem height_gt_six (P : BoundaryCollarWithProductOrSeparation W g K A
     (h9 : ENNReal.ofReal 9 < distanceToBoundary W g ((P.cusp.collar i).toFun q)) :
     6 < q.2.val 0 := by
   have hbd := ((P.cusp.collar i).boundary_preimage
-    (mem_cuspDomain_halfZero q.1)).mpr Seifert.halfZero_coord
+    (mem_cuspDomain_halfZero q.1)).mpr Topology.ThreeManifold.halfZero_coord
   have hle := distanceToBoundary_le_riemannianEDistOf W g
     (p := (P.cusp.collar i).toFun q) hbd
   have hup := (P.cusp.collar i).riemannianEDistOf_le_flat hq
     (mem_cuspDomain_halfZero q.1)
-  rw [riemannianEDistOf_self, ENNReal.toReal_zero, Seifert.halfZero_coord, sub_zero,
+  rw [riemannianEDistOf_self, ENNReal.toReal_zero, Topology.ThreeManifold.halfZero_coord, sub_zero,
     zero_pow two_ne_zero, add_zero, Real.sqrt_sq q.2.2] at hup
   have h9r : 9 < Real.sqrt (1 + w₀) * q.2.val 0 :=
     (ENNReal.ofReal_lt_ofReal_iff_of_nonneg (by norm_num)).mp (h9.trans_le (hle.trans hup))

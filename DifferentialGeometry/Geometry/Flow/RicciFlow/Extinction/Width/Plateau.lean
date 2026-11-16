@@ -310,7 +310,7 @@ structure SmoothWeaklyMonotoneCircleMap where
   lift_eq : ∀ t : ℝ, map (t : Surgery.Topology.Circle) = (lift t : Surgery.Topology.Circle)
 
 theorem SmoothWeaklyMonotoneCircleMap.isWeaklyMonotone
-    (σ : SmoothWeaklyMonotoneCircleMap) : IsWeaklyMonotoneCircleMap σ.map :=
+    (σ : SmoothWeaklyMonotoneCircleMap) : Area.FreeLoop.IsWeaklyMonotoneCircleMap σ.map :=
   ⟨σ.lift, σ.smooth_lift.continuous, σ.monotone_lift, σ.increment, σ.lift_eq⟩
 
 private theorem rectangle_uniqueMDiff : UniqueMDiffOn 𝓘(ℝ, ℂ) Analysis.unitSquare := by
@@ -594,7 +594,7 @@ theorem smooth_exact_disk_density (g : SmoothRiemannianMetric I Q)
           (diskExtension_coe (fun z : Disk => c.equiv.symm (vj j z)) ⟨y, hy.2⟩).symm }
   have harea (u : C(Disk, c.Q)) :
       diskArea g (fun z => c.equiv.symm (u z)) = Geometry.riemannianDiskArea g' u := by
-    rw [← diskArea_pullbackDiffeo g c.equiv.symm u, diskArea_eq_riemannianDiskArea]
+    rw [← Area.FreeLoop.diskArea_pullbackDiffeo g c.equiv.symm u, diskArea_eq_riemannianDiskArea]
   have hlim : Geometry.riemannianDiskArea g' v' = diskArea g v.1.map := by
     rw [← harea]
     congr 1
@@ -1170,9 +1170,9 @@ theorem conformal_disk_attains_exact_area (g : SmoothRiemannianMetric I Q)
     (htrace : ∀ θ, u.map (diskBoundary θ) = γ (σ.map θ))
     (hmin : ∀ v : SmoothDisk (I := I) (Q := Q),
       (∀ θ, v.map (diskBoundary θ) = γ θ) → diskArea g u.map ≤ diskArea g v.map) :
-    diskArea g u.map = leastArea g γ.toContinuousLoop hctr (γ.isLipschitz g) := by
+    diskArea g u.map = Area.FreeLoop.leastArea g γ.toContinuousLoop hctr (γ.isLipschitz g) := by
   apply le_antisymm
-  · apply le_csInf (competitorAreas_nonempty g γ.toContinuousLoop hctr (γ.isLipschitz g))
+  · apply le_csInf (Area.FreeLoop.competitorAreas_nonempty g γ.toContinuousLoop hctr (γ.isLipschitz g))
     rintro _ ⟨v, rfl⟩
     obtain ⟨w, htracew, hlim⟩ := smooth_exact_disk_density g γ hγ v
     exact ge_of_tendsto' hlim (fun j => hmin (w j) (htracew j))
@@ -1180,7 +1180,7 @@ theorem conformal_disk_attains_exact_area (g : SmoothRiemannianMetric I Q)
     have htracelip : ∀ θ, ulip.map (diskBoundary θ) = γ (σ.map θ) := by
       simpa only [hulip] using htrace
     obtain ⟨v, hv⟩ := zero_area_trace_annulus g γ hγ σ ulip htracelip
-    have hle := leastArea_le_competitor g γ.toContinuousLoop hctr (γ.isLipschitz g) v
+    have hle := Area.FreeLoop.leastArea_le_competitor g γ.toContinuousLoop hctr (γ.isLipschitz g) v
     simpa only [hv, hulip] using hle
 
 end DifferentialGeometry.RicciFlow.Extinction.Width

@@ -28,17 +28,17 @@ theorem exists_metricPullbackError_comp_lt (H : FiniteVolumeHyperbolicModel.{u})
         (f : H.Carrier → N) (e : H.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ H.Carrier) (R : ℝ),
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ f (e '' riemannianBallOf H.metric H.basepoint R) →
         (∀ i : ℕ, i ≤ k → ∀ p ∈ riemannianBallOf H.metric H.basepoint R,
-          metricPullbackError H H.metric 1 e i p ≤ δ) →
+          Geometry.Hyperbolic.ckErr H H.metric 1 e i p ≤ δ) →
         (∀ i : ℕ, i ≤ k → ∀ q ∈ e '' riemannianBallOf H.metric H.basepoint R,
-          metricPullbackError H g' c f i q ≤ δ) →
-        ∀ p ∈ riemannianBallOf H.metric H.basepoint R, metricPullbackError H g' c (f ∘ e) k p < ε := by
+          Geometry.Hyperbolic.ckErr H g' c f i q ≤ δ) →
+        ∀ p ∈ riemannianBallOf H.metric H.basepoint R, Geometry.Hyperbolic.ckErr H g' c (f ∘ e) k p < ε := by
   obtain ⟨δa, hδa, habs⟩ := Geometry.Metric.Convergence.ckComp_abstract (E := EuclideanSpace ℝ (Fin 3)) (I := 𝓡 3) k
     (half_pos hε)
   refine ⟨min δa (1 / 2), lt_min hδa (by norm_num), ?_⟩
   intro N _ _ _ g' c f e R hf hE hF p hp
   let U : TopologicalSpace.Opens H.Carrier :=
     ⟨riemannianBallOf H.metric H.basepoint R, Geometry.Metric.isOpen_riemannianBallOf H.metric H.basepoint R⟩
-  have hlt : ∀ y ∈ e '' (U : Set H.Carrier), metricPullbackError H g' c f 0 y < 1 := by
+  have hlt : ∀ y ∈ e '' (U : Set H.Carrier), Geometry.Hyperbolic.ckErr H g' c f 0 y < 1 := by
     intro y hy
     exact lt_of_le_of_lt ((hF 0 (Nat.zero_le k) y hy).trans (min_le_right _ _))
       (by norm_num)

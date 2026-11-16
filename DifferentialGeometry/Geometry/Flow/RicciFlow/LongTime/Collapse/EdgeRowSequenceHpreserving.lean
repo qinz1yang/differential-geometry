@@ -120,8 +120,8 @@ theorem eventually_edgeSourceSlab_disk_bundle_Hpreserving
       (O : Set (M i)) ⊆ ball (j i q) (20 * Δ) ∧
       (∀ y ∈ ball (j i q) (100 * Δ), |f i y| ≤ 4 * Δ → edgeRowHeight Δ (F i) (ρ i) y ≤ 4 * Δ → y ∈ O) ∧
       ∀ (a₀ b₀ : ℝ), -(4 * Δ) < a₀ → ∀ (h0 : (0 : ℝ) ∈ Ioo a₀ b₀), b₀ < 4 * Δ →
-      letI := chartedSpaceTransHomeomorph (M := O) euclideanThreeProdHomeomorph
-      letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ O := edgeSource_isManifold
+      letI := chartedSpaceTransHomeomorph (M := O) Manifold.euclideanThreeProdHomeomorph
+      letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ O := Manifold.edgeSource_isManifold
       ∃ (hΨ : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ) ∞ (fun y : O => f i y))
         (hB : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ) ∞
           (fun y : O => 4 * Δ - edgeRowHeight Δ (F i) (ρ i) y))

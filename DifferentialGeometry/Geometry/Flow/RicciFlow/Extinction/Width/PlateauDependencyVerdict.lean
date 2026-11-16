@@ -54,7 +54,7 @@ theorem conformal_disk_attains_exact_area_of_smoothDiskAreaDensity
     (htrace : ∀ θ, u.map (diskBoundary θ) = γ (σ.map θ))
     (hmin : ∀ v : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q),
       (∀ θ, v.map (diskBoundary θ) = γ θ) → diskArea g u.map ≤ diskArea g v.map) :
-    diskArea g u.map = leastArea g γ.toContinuousLoop hctr (γ.isLipschitz g) := by
+    diskArea g u.map = Area.FreeLoop.leastArea g γ.toContinuousLoop hctr (γ.isLipschitz g) := by
   let _ := hdensity
   exact conformal_disk_attains_exact_area g γ hγ hctr u σ htrace hmin
 

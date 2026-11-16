@@ -40,7 +40,7 @@ private theorem le_dite_self_C14D_VAL4 {p : Prop} [Decidable p] (x : ℝ)
 theorem exists_closed_realization (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m))
+    (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2)))
     {D : ClosedEarlyData} (U : ClosedCollapseThresholds D) :
     ∃ T : ClosedCollapseThresholds D, ClosedStrategyRefines T U ∧ (∀ m, T.H m = (m : ℝ) + 2) ∧
@@ -543,12 +543,12 @@ theorem exists_closed_realization (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
 theorem exists_realized_closedRegister (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m))
+    (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2)))
     {D : ClosedEarlyData} (U : ClosedCollapseThresholds D) :
     ∃ T : ClosedCollapseThresholds D, ClosedStrategyRefines T U ∧ ∃ R : ClosedCollapseRegister D T,
       ∃ δ εr Λz : ℝ, 20 * Λz ≤ R.later.split.T₀ ∧ εr < R.later.err.co.ε₀ ∧
-        ∀ m, R.later.tail ≤ m → ∃ M : ClosedModel (Wseq m) (gseq m),
+        ∀ m, R.later.tail ≤ m → ∃ M : Boundary.ClosedModel (Wseq m) (gseq m),
           Nonempty (PartialClosedFamilyInstance K R M δ εr Λz) := by
   obtain ⟨T, hTU, -, -, εrF, δ'F, ΛzF, h⟩ :=
     exists_closed_realization K hK A hA Wseq gseq hf hg U

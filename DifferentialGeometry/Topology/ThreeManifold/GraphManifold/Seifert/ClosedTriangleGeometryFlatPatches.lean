@@ -129,7 +129,7 @@ namespace ClosedTriangle
 
 open TwoConeFold
 
-variable {σ : EuclidShape} (D : σ.toCompactShape.FoldData)
+variable {σ : Geometry.Euclidean.EuclidShape} (D : σ.toCompactShape.FoldData)
 
 variable (σ) in
 def intT : Set ℂ := {z | ∀ i, 0 < σ.wallSide i z}
@@ -167,7 +167,7 @@ theorem continuous_wallSide (i : Fin 3) : Continuous (σ.wallSide i) := by
   · change Continuous fun z : ℂ => (exp ((σ.θ₃ : ℂ) * I) * conj z).im
     fun_prop
   · change Continuous fun z : ℂ => (σ.rotTwo z).im
-    unfold EuclidShape.rotTwo
+    unfold Geometry.Euclidean.EuclidShape.rotTwo
     fun_prop
 
 omit D in
@@ -182,7 +182,7 @@ theorem continuous_refl (i : Fin 3) : Continuous (σ.refl i) := by
 
 omit D in
 theorem continuous_rotOne : Continuous σ.rotOne := by
-  unfold EuclidShape.rotOne
+  unfold Geometry.Euclidean.EuclidShape.rotOne
   fun_prop
 
 
@@ -227,8 +227,8 @@ theorem isOpen_patchZero : IsOpen (patchZero D) := by
     isOpen_lt continuous_const ((continuous_wallSide i).comp (continuous_refl 0))
   have hd2 : IsOpen {z : ℂ | radTwo D < ‖σ.rotTwo z‖ ∨
       exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z ∈ wedgeSet (σ.θ₂ / 2)} :=
-    isOpen_disjWedge (EuclidShape.continuous_rotTwo (σ := σ)) _ _ (θ_div_two_le_pi _ σ.θ₂_pos σ.θ₂_le)
-      (continuous_const.mul (EuclidShape.continuous_rotTwo (σ := σ)))
+    isOpen_disjWedge (Geometry.Euclidean.EuclidShape.continuous_rotTwo (σ := σ)) _ _ (θ_div_two_le_pi _ σ.θ₂_pos σ.θ₂_le)
+      (continuous_const.mul (Geometry.Euclidean.EuclidShape.continuous_rotTwo (σ := σ)))
   have hd3 : IsOpen {z : ℂ | radThree D < ‖id z‖ ∨ id z ∈ wedgeSet (σ.θ₃ / 2)} :=
     isOpen_disjWedge continuous_id _ _ (θ_div_two_le_pi _ σ.θ₃_pos σ.θ₃_le) continuous_id
   have e : patchZero D = {z | z ∈ D.V 0 ∧ D.f z ∈ {u : ℂ | u.re < -(3 / 2)}} ∩
@@ -282,8 +282,8 @@ theorem isOpen_patchTwo : IsOpen (patchTwo D) := by
     isOpen_disjWedge (continuous_rotOne (σ := σ)) _ _ (θ_div_two_le_pi _ σ.θ₁_pos σ.θ₁_le)
       (continuous_const.mul (continuous_rotOne (σ := σ)))
   have hd2 : IsOpen {z : ℂ | radTwo D < ‖σ.rotTwo z‖ ∨ σ.rotTwo z ∈ wedgeSet (σ.θ₂ / 2)} :=
-    isOpen_disjWedge (EuclidShape.continuous_rotTwo (σ := σ)) _ _ (θ_div_two_le_pi _ σ.θ₂_pos σ.θ₂_le)
-      (EuclidShape.continuous_rotTwo (σ := σ))
+    isOpen_disjWedge (Geometry.Euclidean.EuclidShape.continuous_rotTwo (σ := σ)) _ _ (θ_div_two_le_pi _ σ.θ₂_pos σ.θ₂_le)
+      (Geometry.Euclidean.EuclidShape.continuous_rotTwo (σ := σ))
   have e : patchTwo D = {z | z ∈ D.V 2 ∧ D.f z ∈
       {u : ℂ | -(3 / 2) < u.re ∧ u.re < 3 / 2 ∧ normSq u < 25 / 4}} ∩
       {z | kap D < σ.wallSide 0 z} ∩ {z | kap D < σ.wallSide 1 z} ∩
@@ -311,7 +311,7 @@ omit D in
 theorem ne_zero_of_mem_intT {z : ℂ} (hz : z ∈ intT σ) : z ≠ 0 := by
   rintro rfl
   have := hz 0
-  rw [EuclidShape.wallSide_zero_zero] at this
+  rw [Geometry.Euclidean.EuclidShape.wallSide_zero_zero] at this
   exact lt_irrefl _ this
 
 theorem intT_subset_U : intT σ ⊆ D.U := fun _ hz =>

@@ -100,10 +100,10 @@ private theorem contMDiff_jacobiFieldOf (B : ThreeSpace) {k : ℕ} (hk : k < ch.
   obtain ⟨δ, -, hρ, -, hzero, -⟩ := ch.bump_spec hk
   intro t
   by_cases ht : t ∈ ch.K k
-  · exact contMDiffAt_totalSpace_smul (V := fun t => (ch.familyDeriv k B t :
+  · exact Geometry.Bundle.contMDiffAt_totalSpace_smul (V := fun t => (ch.familyDeriv k B t :
       TangentSpace ThreeModel (ch.γ k t))) hρ.contMDiff.contMDiffAt
       (ch.contMDiffAt_familyDeriv _ ht)
-  · refine (contMDiffAt_totalSpace_zero (ch.contMDiff k).contMDiffAt).congr_of_eventuallyEq ?_
+  · refine (Geometry.Bundle.contMDiffAt_totalSpace_zero (ch.contMDiff k).contMDiffAt).congr_of_eventuallyEq ?_
     filter_upwards [hzero t ht] with r hr
     simp only [jacobiFieldOf, hr, zero_smul]
     rfl
@@ -176,7 +176,7 @@ private theorem covDerivField_jacobiFieldOf_sum (a : Fin (Module.finrank ℝ Thr
     (ch.jacobiFieldOf (∑ i, a i • chartModelBasis ThreeSpace i) k) s : ThreeSpace) = _
   have hsm : ∀ i, ContMDiff 𝓘(ℝ, ℝ) ThreeModel.tangent ∞ fun t => (TotalSpace.mk' ThreeSpace
       (ch.γ k t) (a i • ch.jacobiField i k t) : TangentBundle ThreeModel (ch.W k).X) :=
-    fun i t => contMDiffAt_totalSpace_smul (ρ := fun _ => a i) contMDiffAt_const
+    fun i t => Geometry.Bundle.contMDiffAt_totalSpace_smul (ρ := fun _ => a i) contMDiffAt_const
       (ch.contMDiff_jacobiField i hk t)
   rw [hfun, covDerivAlong_sum (I := ThreeModel) _ _ Finset.univ
     (fun i u => a i • ch.jacobiField i k u) s (fun i _ =>

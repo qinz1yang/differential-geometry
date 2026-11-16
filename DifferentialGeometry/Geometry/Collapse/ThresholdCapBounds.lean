@@ -37,7 +37,7 @@ theorem ClosedStaticRegister.side {D : ClosedEarlyData} {T : ClosedStaticThresho
 
 theorem ClosedFamilyInstanceAtRegister.no_three {K : ℕ} {D : ClosedEarlyData}
     {T : ClosedStaticThresholds D} {R : ClosedStaticRegister D T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (F : ClosedFamilyInstanceAtRegister K R M δ εr Λz) (hex : noThreeSplittingOnScaleWindow R M) (x : M.X) :
     ¬ @HasEuclideanSplitting.{0, 0} M.X (M.mX.rescale (F.ρ x)⁻¹ (inv_pos.mpr (F.ρ_pos x))) x 3
       (R.β 3) := by
@@ -46,7 +46,7 @@ theorem ClosedFamilyInstanceAtRegister.no_three {K : ℕ} {D : ClosedEarlyData}
 
 theorem ClosedFamilyInstanceAtRegister.collar_circle {K : ℕ} {D : ClosedEarlyData}
     {T : ClosedStaticThresholds D} {R : ClosedStaticRegister D T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (F : ClosedFamilyInstanceAtRegister K R M δ εr Λz) (hex : noThreeSplittingOnScaleWindow R M) {h : ℝ}
     (hh : h ≤ 1 / 1000) {j : M.X} (hj : j ∈ F.family.edge.centres) {x : M.X}
     (hx : dist x j < 100 * R.later.excl.Δ * F.ρ j)
@@ -77,8 +77,8 @@ variable {K : ℕ} {A : ℝ → ℝ} {Wseq : ℕ → CompactCarrier.{u}}
   {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
 
 theorem on_tail (hv : PartialClosedStaticThresholdValidity K A Wseq gseq D T)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m)) (R : ClosedStaticRegister D T) :
-    ∃ δ εr Λz : ℝ, ∀ m, R.later.tail ≤ m → ∃ M : ClosedModel (Wseq m) (gseq m),
+    (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m)) (R : ClosedStaticRegister D T) :
+    ∃ δ εr Λz : ℝ, ∀ m, R.later.tail ≤ m → ∃ M : Boundary.ClosedModel (Wseq m) (gseq m),
       ∃ F : ClosedFamilyInstanceAtRegister K R M δ εr Λz,
       ∀ h : ℝ, h ≤ 1 / 1000 → ∀ j (hj : j ∈ F.family.edge.centres) (x : M.X),
         dist x j < 100 * R.later.excl.Δ * F.ρ j →

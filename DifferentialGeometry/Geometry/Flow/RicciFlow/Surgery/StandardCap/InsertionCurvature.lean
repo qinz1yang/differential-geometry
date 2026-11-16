@@ -31,11 +31,11 @@ theorem exists_insertedMetric_core_sectionalCurvature_pos (A : ℝ) (hA : 0 < A)
             (DifferentialGeometry.Geometry.Neck.openCylinder B))
           ((roundCylinderMetric (E := InsertionCurvature.E3) (n := 2)).restrictOpen
             (DifferentialGeometry.Geometry.Neck.openCylinder B)) + ENNReal.ofReal |η - 1| < ENNReal.ofReal δ →
-      ∀ x : insertionBall B, ‖(x : InsertionCurvature.E3)‖ ≤ conformalRadius (-A) →
+      ∀ x : Geometry.Neck.insertionBall B, ‖(x : InsertionCurvature.E3)‖ ≤ conformalRadius (-A) →
         ∀ u v : TangentSpace (𝓡 3) x,
-        (insertedMetric hA hAB hη h).inner x u u * (insertedMetric hA hAB hη h).inner x v v -
-          (insertedMetric hA hAB hη h).inner x u v ^ 2 ≠ 0 →
-        0 < sectionalCurvature (insertedMetric hA hAB hη h) x u v := by
+        (Geometry.Neck.insertedMetric hA hAB hη h).inner x u u * (Geometry.Neck.insertedMetric hA hAB hη h).inner x v v -
+          (Geometry.Neck.insertedMetric hA hAB hη h).inner x u v ^ 2 ≠ 0 →
+        0 < sectionalCurvature (Geometry.Neck.insertedMetric hA hAB hη h) x u v := by
   have hK : IsCompact {x : InsertionCurvature.E3 | ‖x‖ ≤ conformalRadius (-A)} := by
     simpa only [Metric.closedBall, dist_zero_right] using isCompact_closedBall (0 : InsertionCurvature.E3) (conformalRadius (-A))
   have hpos : ∀ x ∈ {x : InsertionCurvature.E3 | ‖x‖ ≤ conformalRadius (-A)},
@@ -50,7 +50,7 @@ theorem exists_insertedMetric_core_sectionalCurvature_pos (A : ℝ) (hA : 0 < A)
   obtain ⟨C, hC, hnorm⟩ := exists_insertedMetric_core_error_bound A hA 2
   refine ⟨ε / C, div_pos hε hC, ?_⟩
   intro B hAB η hη h hsmall x hx u v hplane
-  apply hstable (insertionBall B) (insertedMetric hA hAB hη h) ?_ x hx u v hplane
+  apply hstable (Geometry.Neck.insertionBall B) (Geometry.Neck.insertedMetric hA hAB hη h) ?_ x hx u v hplane
   apply (hnorm B hAB η hη h).trans_lt
   have hs := ENNReal.mul_lt_mul_right (ne_of_gt (ENNReal.ofReal_pos.mpr hC))
     ENNReal.ofReal_ne_top hsmall

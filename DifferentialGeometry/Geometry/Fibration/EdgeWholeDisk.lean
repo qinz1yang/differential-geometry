@@ -126,17 +126,17 @@ theorem StageChain.whole_disk
     have hh' : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ) ∞
         (fun z => (1 - θ) * edgeRowHeight Δ L.edge.smoothing ρ z + θ * Tq z) y :=
       (contMDiffAt_const.mul (hHY y hy)).add (contMDiffAt_const.mul hTq.contMDiffAt)
-    have hsurj : Surjective (mvfderiv (I := 𝓘(ℝ, E3)) (edgeReferenceCoordinates
+    have hsurj : Surjective (mvfderiv (I := 𝓘(ℝ, E3)) (Comparison.Toponogov.edgeReferenceCoordinates
         ![fun z => (1 - θ) * L.edge.coord j z + θ * gq z,
           fun z => (1 - θ) * edgeRowHeight Δ L.edge.smoothing ρ z + θ * Tq z]) y) := by
-      refine surjective_of_conorm_pos (mvfderiv (I := 𝓘(ℝ, E3)) (edgeReferenceCoordinates
+      refine surjective_of_conorm_pos (mvfderiv (I := 𝓘(ℝ, E3)) (Comparison.Toponogov.edgeReferenceCoordinates
         ![fun z => (1 - θ) * L.edge.coord j z + θ * gq z,
           fun z => (1 - θ) * edgeRowHeight Δ L.edge.smoothing ρ z + θ * Tq z]) y).toLinearMap
         (fun ξ hξ => ?_)
       have hcoW := hco y hy.1 hy.2.1 ht1 ht2 θ hθ ξ hξ
       obtain ⟨W, -, hW⟩ := hcoW
       exact ⟨W, by
-        change 0 < inner ℝ (mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates
+        change 0 < inner ℝ (mvfderiv 𝓘(ℝ, E3) (Comparison.Toponogov.edgeReferenceCoordinates
           ![fun z => (1 - θ) * L.edge.coord j z + θ * gq z,
             fun z => (1 - θ) * edgeRowHeight Δ L.edge.smoothing ρ z + θ * Tq z]) y W) ξ
         exact lt_trans (sub_pos.mpr (lt_trans hcn (by norm_num))) hW⟩

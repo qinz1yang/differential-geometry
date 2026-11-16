@@ -169,7 +169,7 @@ theorem seam_seamModel_of_neg {q : S2 × ℝ} (s : Bool) (hr : -C.δ < seamHeigh
   congr 1
   refine Prod.ext ?_ rfl
   simp only
-  have hu := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.norm_smul_unitOf (planeOf q.1)
+  have hu := ThreeManifold.norm_smul_unitOf (planeOf q.1)
   have e : (3 + 3 * seamHeight (heightOf q.1) / 2 : ℝ) = 6 * ‖planeOf q.1‖ := by
     rw [seamHeight, latRadius_heightOf]
     ring
@@ -300,7 +300,7 @@ theorem tubeMap_of_zero {q : S2 × ℝ} (h : seamHeight (heightOf q.1) = 0) :
   simp only [tubeMap, h1, h2, ↓reduceIte]
 
 theorem seamModel_of_zero {e : ℤ} {s : Bool} {q : S2 × ℝ} (h : seamHeight (heightOf q.1) = 0) :
-    seamModel e s q = ((DifferentialGeometry.Topology.ThreeManifold.GraphManifold.unitOf (planeOf q.1), tubeFibre e s q.2), 0) := by
+    seamModel e s q = ((ThreeManifold.unitOf (planeOf q.1), tubeFibre e s q.2), 0) := by
   simp only [seamModel, h]
 
 theorem heightOf_eq_of_abs {q q' : S2 × ℝ} (habs : |heightOf q.1| = |heightOf q'.1|)
@@ -322,10 +322,10 @@ theorem abs_heightOf_eq_of_norm {p p' : S2} (h : ‖planeOf p‖ = ‖planeOf p'
   exact (sq_eq_sq₀ (abs_nonneg _) (abs_nonneg _)).mp this
 
 theorem planeOf_eq_of_unitOf {p p' : S2}
-    (hu : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.unitOf (planeOf p) = DifferentialGeometry.Topology.ThreeManifold.GraphManifold.unitOf (planeOf p'))
+    (hu : ThreeManifold.unitOf (planeOf p) = ThreeManifold.unitOf (planeOf p'))
     (hn : ‖planeOf p‖ = ‖planeOf p'‖) : planeOf p = planeOf p' := by
-  rw [← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.norm_smul_unitOf (planeOf p),
-    ← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.norm_smul_unitOf (planeOf p'), hu, hn]
+  rw [← ThreeManifold.norm_smul_unitOf (planeOf p),
+    ← ThreeManifold.norm_smul_unitOf (planeOf p'), hu, hn]
 
 theorem tubeMap_injOn {q q' : S2 × ℝ} (hh : |q.2| < 3) (hh' : |q'.2| < 3)
     (heq : C.tubeMap q = C.tubeMap q') : q = q' := by
@@ -398,8 +398,8 @@ theorem tubeMap_injOn {q q' : S2 × ℝ} (hh : |q.2| < 3) (hh' : |q'.2| < 3)
       (strictMonoOn_bandHeight C.host.val).injOn (abs_lt.mp hx1) (abs_lt.mp hx2) hb
     rw [hx, hhh] at e
     have hu := mul_right_cancel e.2
-    have hu' : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.unitOf (planeOf q.1) = DifferentialGeometry.Topology.ThreeManifold.GraphManifold.unitOf (planeOf q'.1) := by
-      rw [← DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign C.he₁ (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.unitOf (planeOf q.1)), hu,
+    have hu' : ThreeManifold.unitOf (planeOf q.1) = ThreeManifold.unitOf (planeOf q'.1) := by
+      rw [← DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign C.he₁ (ThreeManifold.unitOf (planeOf q.1)), hu,
         DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign C.he₁]
     have hn : ‖planeOf q.1‖ = ‖planeOf q'.1‖ := by
       rw [← latRadius_heightOf, ← latRadius_heightOf, hx]

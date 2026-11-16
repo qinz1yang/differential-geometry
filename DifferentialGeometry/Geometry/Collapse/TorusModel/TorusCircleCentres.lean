@@ -52,7 +52,7 @@ def torCentres (R : ℝ) (N : ℕ) : Set (DifferentialGeometry.FlatTorus.Tor Λ)
   (fun m : ℤ × ℤ => DifferentialGeometry.FlatTorus.torPi Λ (DifferentialGeometry.FlatTorus.torNode R m.1 m.2)) '' (Ico (0 : ℤ) N ×ˢ Ico (0 : ℤ) N)
 
 
-theorem flatTorus_planeL_eq : DifferentialGeometry.FlatTorus.planeL = planeL := by
+theorem flatTorus_planeL_eq : DifferentialGeometry.FlatTorus.planeL = FlatTorus.planeL := by
   ext x i
   rfl
 
@@ -79,7 +79,7 @@ def toFlatTorusPeriods (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) :
   dist_le := by
     intro x y
     simpa only [DifferentialGeometry.FlatTorus.TorusPeriods.dist, flatTorus_planeL_eq] using
-      dist_torPi_le Λ x y
+      FlatTorus.dist_torPi_le Λ x y
   dist_ge := by
     intro x y r _ h
     refine DifferentialGeometry.FlatTorus.le_dist_of_ofReal_le Λ _ _ r (DifferentialGeometry.FlatTorus.le_edist_torPi Λ x y r ?_)

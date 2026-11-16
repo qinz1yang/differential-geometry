@@ -186,7 +186,7 @@ theorem disc_vertexOne_vertexTwo :
 theorem rotTwo_vertexOne : σ.rotTwo σ.vertexOne = (σ.sphTOneTwo : ℂ) := by
   rw [CompactShape.rotTwo, disc_vertexTwo_vertexOne h]
   simp only [mul_neg, neg_neg]
-  rw [mul_left_comm, EuclidShape.exp_mul_I_mul_exp_neg, mul_one]
+  rw [mul_left_comm, Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg, mul_one]
 
 theorem rotOne_vertexTwo : σ.rotOne σ.vertexTwo = (σ.sphTOneTwo : ℂ) * exp ((σ.θ₁ : ℂ) * I) := by
   rw [CompactShape.rotOne, disc_vertexOne_vertexTwo h]
@@ -200,7 +200,7 @@ omit h in
 theorem rotOne_zero_eq : σ.rotOne 0 = (σ.sideTanOne : ℂ) := by
   rw [CompactShape.rotOne, CompactShape.disc, vertexOne_eq]
   simp only [zero_sub, mul_zero, sub_zero, div_one, mul_neg, neg_neg]
-  rw [mul_left_comm, mul_comm (exp _), EuclidShape.exp_mul_I_mul_exp_neg, mul_one]
+  rw [mul_left_comm, mul_comm (exp _), Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg, mul_one]
 
 omit h in
 theorem rotTwo_zero_eq : σ.rotTwo 0 = (σ.sideTanTwo : ℂ) * exp ((σ.θ₂ : ℂ) * I) := by
@@ -226,7 +226,7 @@ theorem one_sub_mul_vertex_eq :
     ring
   rw [e]
   linear_combination exp ((σ.θ₂ : ℂ) * I) * hs -
-    (1 - σ.vertexTwo * σ.vertexOne) * EuclidShape.exp_mul_I_mul_exp_neg σ.θ₂
+    (1 - σ.vertexTwo * σ.vertexOne) * Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg σ.θ₂
 
 theorem rotTwo_eq_mul_mob (z : ℂ) : σ.rotTwo z = -exp ((σ.θ₂ : ℂ) * I) * diskMoebius σ.vertexTwo z := by
   rw [CompactShape.rotTwo, CompactShape.disc_eq_mob h, neg_mul]
@@ -274,7 +274,7 @@ theorem rotOne_eq_mob_rotTwo {z : ℂ} (hz : ‖z‖ < 1) :
     push_cast
     ring
   rw [e] at hk
-  have e3 := EuclidShape.exp_mul_I_mul_exp_neg σ.θ₃
+  have e3 := Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg σ.θ₃
   rw [show -exp ((σ.θ₁ : ℂ) * I) * (-exp ((σ.θ₂ : ℂ) * I) * (diskMoebius σ.vertexOne z *
       ((1 - σ.vertexTwo * conj σ.vertexOne) / (1 - σ.vertexTwo * σ.vertexOne)))) =
       exp ((σ.θ₁ : ℂ) * I) * exp ((σ.θ₂ : ℂ) * I) * (1 - σ.vertexTwo * conj σ.vertexOne) *
@@ -335,13 +335,13 @@ theorem rotOne_im_mul_normSq {z : ℂ} (hz : ‖z‖ < 1) :
 
 theorem exp_neg_mul_rotTwo (z : ℂ) :
     exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z = -diskMoebius σ.vertexTwo z := by
-  rw [rotTwo_eq_mul_mob h, neg_mul, mul_neg, ← mul_assoc, mul_comm (exp _), EuclidShape.exp_mul_I_mul_exp_neg,
+  rw [rotTwo_eq_mul_mob h, neg_mul, mul_neg, ← mul_assoc, mul_comm (exp _), Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg,
     one_mul]
 
 theorem exp_neg_mul_rotOne {z : ℂ} (hz : ‖z‖ < 1) :
     exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z = -diskMoebius σ.sphTOneTwo (σ.rotTwo z) := by
   rw [rotOne_eq_mob_rotTwo h hz, neg_mul, mul_neg, ← mul_assoc, mul_comm (exp _),
-    EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
+    Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
 
 theorem rotTwo_rot_im_mul_normSq (z : ℂ) :
     (exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z).im * normSq (1 - σ.vertexTwo * z) =
@@ -392,8 +392,8 @@ theorem re_nonneg_of_sector {θ : ℝ} (hθ : 0 < θ) (hθ' : θ ≤ Real.pi / 2
     (h1 : 0 ≤ W.im) (h2 : (exp (-((θ : ℂ) * I)) * W).im ≤ 0) : 0 ≤ W.re := by
   rw [exp_neg_ofReal_mul_I_eq] at h2
   simp only [mul_im, sub_re, sub_im, ofReal_re, ofReal_im, mul_re, I_re, I_im] at h2
-  have hs := EuclidShape.sin_pos_aux hθ hθ'
-  have hc := EuclidShape.cos_nonneg_aux hθ hθ'
+  have hs := Geometry.Euclidean.EuclidShape.sin_pos_aux hθ hθ'
+  have hc := Geometry.Euclidean.EuclidShape.cos_nonneg_aux hθ hθ'
   nlinarith
 
 omit h in
