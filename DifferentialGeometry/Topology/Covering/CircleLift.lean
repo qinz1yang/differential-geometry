@@ -15,12 +15,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology
 
-theorem surjective_circleExp : Function.Surjective Circle.exp := by
-  intro z
-  obtain ⟨a, ha⟩ := AddCircle.diffeomorphCircle.surjective z
-  obtain ⟨t, rfl⟩ := QuotientAddGroup.mk_surjective a
-  exact ⟨2 * Real.pi * t, by rw [← AddCircle.diffeomorphCircle_apply_coe]; exact ha⟩
-
 theorem exists_contMDiff_lift_circle {E H X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] [TopologicalSpace X] [ChartedSpace H X] {I : ModelWithCorners ℝ E H}
     [SimplyConnectedSpace X] {f : X → Circle} (hf : ContMDiff I (𝓡 1) ∞ f) :
@@ -48,7 +42,7 @@ theorem exists_real_lift_of_nullhomotopic {X : Type*} [TopologicalSpace X]
     (g : C(X, Circle)) (hg : g.Nullhomotopic) :
     ∃ l : C(X, ℝ), ∀ x, Circle.exp (l x) = g x := by
   obtain ⟨y, ⟨H⟩⟩ := hg
-  obtain ⟨a, ha⟩ := DifferentialGeometry.Topology.surjective_circleExp y
+  obtain ⟨a, ha⟩ := Circle.exp_surjective y
   have hcov : IsCoveringMap Circle.exp := Circle.isCoveringMap_exp
   have hzero : ∀ x, H.symm (0, x) = Circle.exp a := fun x =>
     (H.symm.apply_zero x).trans ha.symm

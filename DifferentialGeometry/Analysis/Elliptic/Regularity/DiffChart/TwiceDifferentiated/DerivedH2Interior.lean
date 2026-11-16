@@ -98,7 +98,7 @@ theorem twiceDerivedChartBilinear_memWkp_two_two_interior
   have hΩ''_open : IsOpen Ω'' := Metric.isOpen_thickening
   have h_two_ε_pos : 0 < 2 * ε := by positivity
   have hK_α_in_Ω'' : K_α ⊆ Ω'' :=
-    self_subset_thickening_of_pos h_two_ε_pos K_α
+    Metric.self_subset_thickening h_two_ε_pos K_α
   have h_closureΩ''_sub : closure Ω'' ⊆ Metric.cthickening (2 * ε) K_α := by
     refine closure_minimal (Metric.thickening_subset_cthickening _ _)
       Metric.isClosed_cthickening

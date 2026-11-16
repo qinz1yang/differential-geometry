@@ -33,11 +33,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval}
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.tendsto_add_const_atTop_nat (N : ℕ) :
-    Filter.Tendsto (fun n : ℕ => n + N) Filter.atTop Filter.atTop := by
-  refine Filter.tendsto_atTop_atTop.mpr (fun b => ⟨b, fun x hx => ?_⟩)
-  exact le_trans (Nat.le_add_right b N) (Nat.add_le_add_right hx N)
-
 def MaximalPointSlabCompactness {T : ℝ} (hT : 0 < T)
     (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (o : TangentOrientationSection M) : Prop :=
@@ -97,7 +92,7 @@ theorem maximal_point_singularity_model_of_maximalPointSlabCompactness
   have hposN : ∀ i : ℕ, 0 < S.scalar (t (i + N)) (x (i + N)) :=
     fun i => hN (i + N) (Nat.le_add_left N i)
   have hscalarN : Filter.Tendsto (fun i => S.scalar (t (i + N)) (x (i + N)))
-      Filter.atTop Filter.atTop := hscalar.comp (tendsto_add_const_atTop_nat N)
+      Filter.atTop Filter.atTop := hscalar.comp (Filter.tendsto_add_atTop_nat N)
   obtain ⟨L', hL'⟩ := hmain' theta htheta (fun i => x (i + N)) (fun i => t (i + N))
     (fun i => htmem (i + N)) (fun i => hmax (i + N)) hposN hscalarN
   exact ⟨{ model := L'.model
@@ -165,7 +160,7 @@ theorem arbitrary_high_curvature_blowup_of_maximalPointSlabCompactness
   have hposN : ∀ i : ℕ, 0 < S.scalar (t (i + N)) (x (i + N)) :=
     fun i => hN2 (i + N) (le_trans hN2le (Nat.le_add_left N i))
   have hscalarN : Filter.Tendsto (fun i => S.scalar (t (i + N)) (x (i + N)))
-      Filter.atTop Filter.atTop := hscalar.comp (tendsto_add_const_atTop_nat N)
+      Filter.atTop Filter.atTop := hscalar.comp (Filter.tendsto_add_atTop_nat N)
   obtain ⟨L, phi, F, hphi, hanc, hnorm, _hconvT, hcmp, hcap, ori, hor⟩ :=
     hmain (T / 2) hT2 (fun i => x (i + N)) (fun i => t (i + N)) htposN
       (fun i => htmem (i + N)) hposN

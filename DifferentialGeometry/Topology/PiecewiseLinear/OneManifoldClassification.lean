@@ -130,21 +130,6 @@ theorem exists_cycleGraphIsoOfConnectedDegreeTwo [Fintype V]
     (G := cycleGraph (Fintype.card V)) (H := G) hcontained hbij hcycleDegree hdegree⟩
 
 open Classical in
-theorem exists_longest_path [Nonempty V] [Finite G.edgeSet] :
-    ∃ (u v : V) (p : G.Walk u v) (_ : p.IsPath),
-      ∀ (u' v' : V) (p' : G.Walk u' v') (_ : p'.IsPath), p'.length ≤ p.length := by
-  let _ := Fintype.ofFinite G.edgeSet
-  let s := {n | ∃ (u v : V) (p : G.Walk u v), p.IsPath ∧ p.length = n}
-  have hs : s.Finite := Set.Finite.subset (Set.finite_le_nat G.edgeFinset.card)
-    fun n ⟨_, _, _, hp, hn⟩ => hn ▸ hp.isTrail.length_le_card_edgeFinset
-  obtain ⟨x⟩ := (inferInstance : Nonempty V)
-  obtain ⟨_, ⟨⟨u, v, p, hp, _⟩, hn⟩⟩ :=
-    hs.exists_maximal ⟨0, ⟨x, x, Walk.nil, by simp⟩⟩
-  refine ⟨u, v, p, hp, fun u' v' p' hp' => ?_⟩
-  have h := hn ⟨u', v', p', hp', Eq.refl p'.length⟩
-  omega
-
-open Classical in
 theorem exists_spanning_path_of_connected_degree_one_or_two [Finite V]
     (hconn : G.Connected)
     (hdegree : ∀ v, (G.neighborSet v).ncard = 1 ∨ (G.neighborSet v).ncard = 2)
@@ -153,7 +138,7 @@ theorem exists_spanning_path_of_connected_degree_one_or_two [Finite V]
   let _ : Fintype V := Fintype.ofFinite V
   let _ : G.LocallyFinite := fun _ => Fintype.ofFinite _
   let _ : Nonempty V := hconn.nonempty
-  obtain ⟨u, v, p, hp, hmax⟩ := G.exists_longest_path
+  obtain ⟨u, v, p, hp, hmax⟩ := SimpleGraph.Walk.exists_isPath_forall_isPath_length_le_length G
   obtain ⟨b, hb⟩ := hleaf
   have hbne : (G.neighborSet b).Nonempty :=
     Set.nonempty_of_ncard_ne_zero (by rw [hb]; decide)

@@ -94,7 +94,7 @@ private theorem simplyConnected_coverMembers_aux {X : Type u} [TopologicalSpace 
     have hWint : ∀ i, SimplyConnectedSpace ↥(U ∩ W i) := fun i => hinter i.castSucc
     have hYint : SimplyConnectedSpace ↥(U ∩ Y) := hinter (Fin.last n)
     have hdisjY : ∀ i : Fin n, Disjoint (W i) Y := fun i =>
-      hdisj (fin_castSucc_ne_last i)
+      hdisj (Fin.castSucc_ne_last i)
     have hunion' : SimplyConnectedSpace ↥((U ∪ ⋃ i : Fin n, W i) ∪ Y) := by
       have h : U ∪ ⋃ i : Fin (n + 1), V i = (U ∪ ⋃ i : Fin n, W i) ∪ Y := by
         rw [Set.iUnion_fin_add_one_eq_iUnion_castSucc]

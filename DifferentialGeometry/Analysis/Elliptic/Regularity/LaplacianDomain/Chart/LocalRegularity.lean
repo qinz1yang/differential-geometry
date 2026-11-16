@@ -55,12 +55,6 @@ lemma thickening_mono_of_lt
   exact lt_of_lt_of_le h
     (ENNReal.ofReal_le_ofReal hr_lt.le)
 
-lemma self_subset_thickening_of_pos
-    {α : Type*} [PseudoEMetricSpace α]
-    {r : ℝ} (hr_pos : 0 < r) (K : Set α) :
-    K ⊆ Metric.thickening r K :=
-  Metric.self_subset_thickening hr_pos K
-
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma chartPushed_pou_zero_off_KApha
     [T2Space M] [SigmaCompactSpace M]
@@ -106,7 +100,7 @@ theorem chartPushed_memWkp_two_of_laplacianDomain
   have hΩ''_open : IsOpen Ω'' := Metric.isOpen_thickening
   have h_two_ε_pos : 0 < 2 * ε := by positivity
   have hK_α_in_Ω'' : K_α ⊆ Ω'' :=
-    self_subset_thickening_of_pos h_two_ε_pos K_α
+    Metric.self_subset_thickening h_two_ε_pos K_α
   have h_closureΩ''_sub : closure Ω'' ⊆ Metric.cthickening (2 * ε) K_α := by
     refine closure_minimal (Metric.thickening_subset_cthickening _ _)
       Metric.isClosed_cthickening
@@ -139,7 +133,7 @@ theorem chartPushed_memWkp_two_of_laplacianDomain
   have hΩ'_open : IsOpen Ω' := Metric.isOpen_thickening
   have h_eight_ε_pos : 0 < 8 * ε := by positivity
   have hK_α_in_Ω' : K_α ⊆ Ω' :=
-    self_subset_thickening_of_pos h_eight_ε_pos K_α
+    Metric.self_subset_thickening h_eight_ε_pos K_α
   have h_closureΩ'_sub : closure Ω' ⊆ Metric.cthickening (8 * ε) K_α := by
     refine closure_minimal (Metric.thickening_subset_cthickening _ _)
       Metric.isClosed_cthickening
