@@ -178,7 +178,7 @@ private theorem palatiniCA_gridWindow (g₀ : SmoothRiemannianMetric I M)
         (j : ℕ) (x : M),
         riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + j) x
             ((iteratedCovGrad (I := I) g₀ 1 2 j
-              (palatiniConnectionDifferenceRaised (I := I) (M := M) g₀ g₁)).toSection x) ≤
+              (RicciFlow.connectionDifferenceRaisedSwapSlot0 (I := I) (M := M) g₀ g₁)).toSection x) ≤
           C j * Combinatorics.antidiagonalTupleGridWindow
             (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
               ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) (j + 2) := by
@@ -191,12 +191,12 @@ private theorem palatiniCA_gridWindow (g₀ : SmoothRiemannianMetric I M)
     ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x) with hb_def
   have h1 : riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + j) x
       ((iteratedCovGrad (I := I) g₀ 1 2 j
-        (palatiniConnectionDifferenceRaised (I := I) (M := M) g₀ g₁)).toSection x) =
+        (RicciFlow.connectionDifferenceRaisedSwapSlot0 (I := I) (M := M) g₀ g₁)).toSection x) =
       riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + j) x
         ((iteratedCovGrad (I := I) g₀ 0 3 j
           (domDomCongrSection (I := I) g₀ (Equiv.swap (1 : Fin 3) 2)
             (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁))).toSection x) := by
-    rw [palatiniConnectionDifferenceRaised]
+    rw [RicciFlow.connectionDifferenceRaisedSwapSlot0]
     exact riemannianFiberNormSq_iteratedCovGrad_cometricRaiseSlot0Field_eq (I := I) (M := M) g₀ 1
       (domDomCongrSection (I := I) g₀ (Equiv.swap (1 : Fin 3) 2)
         (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)) j x
@@ -365,12 +365,12 @@ private theorem palatiniAlphaB_gridWindow (g₀ g_bg : SmoothRiemannianMetric I 
   refine le_trans
     (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
     (I := I) (M := M) g₀ i 0 1 2
-    (palatiniConnectionDifferenceRaised (I := I) (M := M) g₀ g₁)
+    (RicciFlow.connectionDifferenceRaisedSwapSlot0 (I := I) (M := M) g₀ g₁)
     (palatiniOmega (I := I) (M := M) g₀ g₁ g_bg) x) ?_
   have hcell : ∀ i' ∈ Finset.range (i + 1),
       riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + i') x
           ((iteratedCovGrad (I := I) g₀ 1 2 i'
-            (palatiniConnectionDifferenceRaised (I := I) (M := M) g₀ g₁)).toSection x) *
+            (RicciFlow.connectionDifferenceRaisedSwapSlot0 (I := I) (M := M) g₀ g₁)).toSection x) *
         ∑ l' ∈ Finset.range (i + 1 - i'),
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (1 + l') x
             ((iteratedCovGrad (I := I) g₀ 0 1 l'
@@ -382,7 +382,7 @@ private theorem palatiniAlphaB_gridWindow (g₀ g_bg : SmoothRiemannianMetric I 
     rw [Finset.mem_range] at hi'
     have hA1 : riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + i') x
         ((iteratedCovGrad (I := I) g₀ 1 2 i'
-          (palatiniConnectionDifferenceRaised (I := I) (M := M) g₀ g₁)).toSection x) ≤
+          (RicciFlow.connectionDifferenceRaisedSwapSlot0 (I := I) (M := M) g₀ g₁)).toSection x) ≤
         CA i' * Combinatorics.antidiagonalTupleGridWindow b (i' + 2) :=
       hCA g₁ P htie hδ_le hδ0 hbound i' x
     have hA2 : (∑ l' ∈ Finset.range (i + 1 - i'),
