@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 public import DifferentialGeometry.Geometry.Operator.RoughLaplacian.CovariantStep
-public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.TracelessHessian
+public import DifferentialGeometry.Geometry.Operator.TracelessHessian
 
 @[expose] public section
 

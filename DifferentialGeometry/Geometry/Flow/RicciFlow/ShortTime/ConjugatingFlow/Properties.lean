@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.PullbackEvaluationChainRule
-public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.RicciTimeContinuity
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RicciTimeContinuity
 public import DifferentialGeometry.Geometry.Metric.LieDerivative.Flow
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.FlowRegularity
 public import Mathlib.Geometry.Manifold.Sheaf.Basic

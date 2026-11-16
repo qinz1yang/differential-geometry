@@ -10259,7 +10259,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntrop
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyContinuity
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRicciAlgebra
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRmAlgebra
-public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.TracelessHessian
+public import DifferentialGeometry.Geometry.Operator.TracelessHessian
 public import DifferentialGeometry.Geometry.Curvature.DiskBoundary
 public import DifferentialGeometry.Geometry.Curvature.DiskCurvatureDensity
 public import DifferentialGeometry.Geometry.Curvature.DiskCurvatureInequality
@@ -20288,7 +20288,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.JointSm
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.ManifoldComponents
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.ManifoldSmoothness
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
-public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.RicciTimeContinuity
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RicciTimeContinuity
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.Scalar
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.WithinSmoothness
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.WithinSmoothnessScalar
@@ -20687,7 +20687,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.ProductReal
 public import DifferentialGeometry.Geometry.Metric.Pullback.PullbackModel
 public import DifferentialGeometry.Geometry.Metric.Pullback.Regularization
 public import DifferentialGeometry.Geometry.Metric.Pullback.Retraction
-public import DifferentialGeometry.Geometry.Metric.Pullback.ThetaModel
+public import DifferentialGeometry.Geometry.Coordinates.ThetaModel
 public import DifferentialGeometry.Geometry.Metric.Pullback.TransportedCarrier
 public import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 public import DifferentialGeometry.Geometry.Metric.PullbackScaling

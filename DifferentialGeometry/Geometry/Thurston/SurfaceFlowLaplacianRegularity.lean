@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.TensorFormula
 public import DifferentialGeometry.Geometry.Metric.Family.ChartHeatRegularity
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.TensorForm
-public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.TracelessHessian
+public import DifferentialGeometry.Geometry.Operator.TracelessHessian
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
 
 @[expose] public section

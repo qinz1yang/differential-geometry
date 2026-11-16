@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Conjugating
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Gradient
 public import DifferentialGeometry.Geometry.Operator.LieDerivative.Gradient
-public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.TracelessHessian
+public import DifferentialGeometry.Geometry.Operator.TracelessHessian
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
 
 @[expose] public section
