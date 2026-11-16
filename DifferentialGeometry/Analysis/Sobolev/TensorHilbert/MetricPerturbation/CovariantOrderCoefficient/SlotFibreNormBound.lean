@@ -118,7 +118,7 @@ private lemma curry_symm_add (s : ℕ) (x : M)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-@[simp] lemma termCurryCLM_apply (s : ℕ) (x : M)
+lemma termCurryCLM_apply (s : ℕ) (x : M)
     (Term : TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] TangentSpace I x))
     (D : Tensor0SSpace (s + 1) I x) (v0 : TangentSpace I x) :
     DifferentialGeometry.TensorMetric.slotInsertBilinearCurriedCLM (I := I) (M := M) s x Term D v0 =
