@@ -26,6 +26,7 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
+omit [BoundarylessManifold I M] in
 theorem lowerScaleForceBackground_eq
     (g gB : SmoothRiemannianMetric I M) :
     lowerScaleForceBackground (I := I) (M := M) g gB =

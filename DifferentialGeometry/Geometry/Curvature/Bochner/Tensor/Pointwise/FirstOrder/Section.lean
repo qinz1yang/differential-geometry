@@ -92,6 +92,7 @@ noncomputable def curvatureCommutatorRemainderSection
   pointwiseTensorCurv (I := I) (M := M) g s S -
     curvatureGradContractionSection (I := I) (M := M) g s (covGrad (I := I) (M := M) g 0 s S)
 
+omit [I.Boundaryless] in
 lemma curvatureCommutatorRemainderSection_slice_eq
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M)
     (a : Fin (Module.finrank ℝ E)) :

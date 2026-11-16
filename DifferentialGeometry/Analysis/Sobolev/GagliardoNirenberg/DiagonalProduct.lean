@@ -78,6 +78,7 @@ private lemma tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
   rw [hfun]
   exact tensorL2Norm_sq_eq_integral_riemannianFiberNormSq (I := I) (M := M) g r s _
 
+omit [BoundarylessManifold I M] in
 theorem exists_integral_diagonalProductGrid_riemannianFiberNormSq_le
     (g : SmoothRiemannianMetric I M) (r s a : ℕ)
     (ha : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R) :

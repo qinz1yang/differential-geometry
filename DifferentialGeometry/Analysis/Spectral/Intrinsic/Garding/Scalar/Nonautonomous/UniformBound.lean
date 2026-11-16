@@ -83,7 +83,7 @@ private theorem appRS_jet_bdd
     (hBPhi i)
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private theorem fixed_jet_bdd
     (q : SmoothRiemannianMetric I M) {r s : ℕ} (Phi : SmoothCcTensor q r s) :
     ∃ B : ℕ → ℝ, (∀ i, 0 ≤ B i) ∧ ∀ i x,
@@ -105,7 +105,7 @@ private theorem fixed_jet_bdd
   refine ⟨B, hB, fun i x => ?_⟩
   simpa only [P] using hjet i 0 (Set.mem_singleton 0) x
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem flux_jet_of_bdd
     (q : SmoothRiemannianMetric I M) {alpha : Type*}
     (h : alpha → SmoothRiemannianMetric I M)

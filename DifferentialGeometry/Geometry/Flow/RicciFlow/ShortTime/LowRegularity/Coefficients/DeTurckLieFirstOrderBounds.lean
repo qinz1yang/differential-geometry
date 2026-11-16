@@ -165,7 +165,7 @@ private theorem jet_sub_mul
     (a * L) (b * L) (mul_nonneg ha hL) (mul_nonneg hb hL) hA hB
   convert h using 1 ; ring
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 private theorem conn_norm_eq
     (g₀ g₁ : SmoothRiemannianMetric I M) (i : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 1 2 i

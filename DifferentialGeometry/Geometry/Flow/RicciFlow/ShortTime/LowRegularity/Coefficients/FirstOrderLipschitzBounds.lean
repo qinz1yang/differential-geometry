@@ -144,8 +144,7 @@ private noncomputable def kappaOp
     (permCoeff (I := I) (M := M) g (finRotate 3).symm)
     (koszulOp (I := I) (M := M) g)
 
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] in
 private theorem kappaOp_app
     (g gm : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     (hT : ∀ (x : M) (u v : TangentSpace I x),
@@ -168,8 +167,7 @@ private theorem kappaOp_app
   rw [← operatorFieldComposition_zero_eq_operatorFieldApply, ccOperatorFieldComp_permCoeff_eq_domDomCongrSection]
   exact (kappa_self (I := I) (M := M) g gm T htie).symm
 
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] in
 private theorem kappa_pair
     (g gT gU : SmoothRiemannianMetric I M)
     (T U : SmoothCcTensor g 0 2)
@@ -819,7 +817,7 @@ private theorem connSec_sub_eq
     ← raise_sub (I := I) (M := M) g,
     ← domDomCongrSection_sub (I := I) (M := M) g]
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 private theorem raisePerm_h2
     (g : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g 0 3) :
@@ -842,7 +840,7 @@ private theorem raisePerm_h2
     _ = covariantJetNormSq (I := I) (M := M) g 2 S :=
       covariantJetNormSq_two_domDomCongrSection (I := I) (M := M) g (finRotate 3) S
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 private theorem connSec_h2_eq
     (g gT gU : SmoothRiemannianMetric I M) :
     covariantJetNormSq (I := I) (M := M) g 2
@@ -854,7 +852,7 @@ private theorem connSec_h2_eq
   rw [connSec_sub_eq (I := I) (M := M) g gT gU]
   exact raisePerm_h2 (I := I) (M := M) g _
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 private theorem raisePerm_h1
     (g : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g 0 3) :
@@ -877,7 +875,7 @@ private theorem raisePerm_h1
     _ = covariantJetNormSq (I := I) (M := M) g 1 S :=
       covariantJetNormSq_one_domDomCongrSection (I := I) (M := M) g (finRotate 3) S
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 private theorem connSec_h1_eq
     (g gT gU : SmoothRiemannianMetric I M) :
     covariantJetNormSq (I := I) (M := M) g 1
@@ -3598,7 +3596,7 @@ private theorem psi_sub_eq
     ccOperatorFieldComp_sub_right, operatorFieldComposition_sub_left]
   module
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 private theorem perturb_h2_eq
     (g : SmoothRiemannianMetric I M) (D : SmoothCcTensor g 0 2)
     (hD : ccTensor02Symm (I := I) (M := M) g D = D) :
@@ -4138,6 +4136,7 @@ theorem fullRev_sub
     ← symmRaiseEndo_eq_metricComparisonDifferenceEndomorphismField (I := I) (M := M) g gU U hUtie, hsub]
   module
 
+omit [I.Boundaryless] in
 theorem revSlot_pair_h2
     (g gT gU : SmoothRiemannianMetric I M)
     (T U : SmoothCcTensor g 0 2)
@@ -4184,6 +4183,7 @@ theorem revSlot_pair_h2
           perturb0 (I := I) (M := M) g (T - U) from rfl,
         perturb_h2_eq (I := I) (M := M) g (T - U) hsymm]
 
+omit [I.Boundaryless] in
 theorem reverse_slot_sobolev_two_bound
     (g : SmoothRiemannianMetric I M) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -5025,7 +5025,7 @@ theorem fullSlot_pair_h1
 
 end RicciDeTurckLowOrder
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 theorem covariantJetNormSq_two_cometricRaiseSlot0Field_domDomCongrSection
     (g : SmoothRiemannianMetric I M)
     (ρ : Equiv.Perm (Fin 3)) (S : SmoothCcTensor g 0 3) :
@@ -5048,7 +5048,7 @@ theorem covariantJetNormSq_two_cometricRaiseSlot0Field_domDomCongrSection
     _ = covariantJetNormSq (I := I) (M := M) g 2 S :=
       covariantJetNormSq_two_domDomCongrSection (I := I) (M := M) g ρ S
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 private theorem psiLeft_h2
     (g gm : SmoothRiemannianMetric I M) :
     covariantJetNormSq (I := I) (M := M) g 2
@@ -5057,7 +5057,7 @@ private theorem psiLeft_h2
         (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g gm g) := by
   exact covariantJetNormSq_two_cometricRaiseSlot0Field_domDomCongrSection (I := I) (M := M) g Geometry.Connection.connectionDifferenceLowOrderPermutation _
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 private theorem psiLeft_sub_h2
     (g gT gU : SmoothRiemannianMetric I M) :
     covariantJetNormSq (I := I) (M := M) g 2
@@ -5570,7 +5570,7 @@ private theorem jet14
       simpa using twice_scaled_sq_add_scaled_sq_le
         33 1 47 Q (by norm_num)
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 theorem connSec_self_h2
     (g gm : SmoothRiemannianMetric I M) :
     covariantJetNormSq (I := I) (M := M) g 2

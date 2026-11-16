@@ -36,6 +36,7 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M]
 
+omit [BoundarylessManifold I M] in
 private theorem smoothHs_eq_ccHs
     (g₀ : SmoothRiemannianMetric I M) (sigma : ℝ)
     (T : SmoothCcTensor g₀ 0 2) :

@@ -160,6 +160,7 @@ private theorem convex_hs_norm_le
       gcongr
     _ = R := by ring
 
+omit [BoundarylessManifold I M] in
 theorem convex_h23_of_act
     (gBase : SmoothRiemannianMetric I M) (Λ : ℝ) (K : CurvatureActionParameters)
     (hK : HasUniformCurvatureActionBounds (I := I) (M := M) gBase Λ K) :
@@ -207,6 +208,7 @@ theorem convex_h23_of_act
           (iteratedCovGrad (I := I) g 0 2 j
             (convexPerturbation (I := I) g T T' s))) hsum' 2)
 
+omit [BoundarylessManifold I M] in
 theorem convex_jets_of_act
     (gBase : SmoothRiemannianMetric I M) (Λ : ℝ) (K : CurvatureActionParameters)
     (hK : HasUniformCurvatureActionBounds (I := I) (M := M) gBase Λ K) :

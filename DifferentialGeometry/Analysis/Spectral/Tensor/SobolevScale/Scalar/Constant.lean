@@ -57,6 +57,7 @@ theorem rawTensorConnLapSmooth_scalarCc_const (g : SmoothRiemannianMetric I M) (
     ← TensorRSField.lift_scalar0 (0 : SmoothCcTensor g 0 0).toSection]
   simp only [h]
 
+omit [BoundarylessManifold I M] in
 theorem tensorScaleLaplacian_ccTensorToHs_scalarCc_const
     (g : SmoothRiemannianMetric I M) (m c : ℝ) :
     tensorScaleLaplacian (g := g) (r := 0) (s := 0) m

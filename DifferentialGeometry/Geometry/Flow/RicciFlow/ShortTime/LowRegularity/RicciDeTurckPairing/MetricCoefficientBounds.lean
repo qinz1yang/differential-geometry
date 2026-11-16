@@ -88,6 +88,7 @@ private theorem iteratedCovGrad_slotInsertEndoCc_norm_sq_le
   rw [MeasureTheory.integral_const_mul, hint] at hsq
   exact hsq
 
+omit [I.Boundaryless] in
 theorem covariantJetNormSq_slotInsert_symmRaiseEndo_le
     (g : SmoothRiemannianMetric I M) (m : ℕ)
     (D : SmoothCcTensor g 0 2)

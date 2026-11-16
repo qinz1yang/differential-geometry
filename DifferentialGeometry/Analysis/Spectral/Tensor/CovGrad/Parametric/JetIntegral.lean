@@ -194,7 +194,7 @@ theorem pathIntegralCoeffField_congr
   intro x
   rfl
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem iteratedCovGrad_riemannianFiberNormSq_cont
     (g₀ : SmoothRiemannianMetric I M) (r s i : ℕ)
@@ -213,7 +213,7 @@ private theorem iteratedCovGrad_riemannianFiberNormSq_cont
     (by rw [Set.uIcc_of_le (zero_le_one (α := ℝ))] at hSI; exact hSI)
     (covGrad_iter_joint (I := I) g₀ r s i Φ S hjoint)
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private theorem iteratedCovGrad_norm_sq_int
     (g₀ : SmoothRiemannianMetric I M) (r s i : ℕ)
     (Φ : ℝ → SmoothCcTensor g₀ r s) (S : Set ℝ)

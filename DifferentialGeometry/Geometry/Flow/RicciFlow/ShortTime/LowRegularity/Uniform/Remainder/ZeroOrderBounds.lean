@@ -58,6 +58,7 @@ theorem volReal_cross_le (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}
   rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.sqrt_nonneg _)] at htoReal
   exact htoReal
 
+omit [BoundarylessManifold I M] in
 theorem zero_mem_smoothCore (g₀ : SmoothRiemannianMetric I M) {R : ℝ} (hR : 0 ≤ R) :
     (⟨0, zero_mem_lowerState (I := I) (M := M) g₀ 1 hR⟩ :
         lowerState (I := I) (M := M) g₀ 1 R) ∈

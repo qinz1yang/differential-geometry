@@ -106,6 +106,7 @@ private theorem normSqSmul (g₀ : SmoothRiemannianMetric I M) {r s : ℕ} (c : 
   rw [SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul, Pi.smul_apply,
     DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g₀ r s x c _]
 
+omit [BoundarylessManifold I M] in
 theorem gridIntUnit (g₀ : SmoothRiemannianMetric I M) (rb sb : ℕ) :
     ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧
       ∀ (P : SmoothCcTensor g₀ rb sb) {Λ₀ : ℝ}, 0 ≤ Λ₀ → Λ₀ ≤ 1 →
@@ -150,6 +151,7 @@ theorem gridIntUnit (g₀ : SmoothRiemannianMetric I M) (rb sb : ℕ) :
       max_eq_right (le_trans hΛ₀1 (le_max_right _ _))
     rw [hmax]
 
+omit [BoundarylessManifold I M] in
 theorem gridIntTwo (g₀ : SmoothRiemannianMetric I M) (rb sb : ℕ) :
     ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧
       ∀ (P : SmoothCcTensor g₀ rb sb) {Λ₀ : ℝ}, 0 ≤ Λ₀ → Λ₀ ≤ 1 →
@@ -243,6 +245,7 @@ private lemma gridIntGrad_low
       (iteratedCovGrad (I := I) g₀ 0 2 1 P)
       (iteratedCovGrad (I := I) g₀ 0 2 (1 + m) P) hcap) hfin
 
+omit [BoundarylessManifold I M] in
 theorem gridIntGrad (g₀ : SmoothRiemannianMetric I M) :
     ∃ K : ℕ → ℝ, (∀ k, 0 ≤ K k) ∧
       ∀ (P : SmoothCcTensor g₀ 0 2) {Λ₁ : ℝ}, 0 ≤ Λ₁ →
@@ -351,6 +354,7 @@ theorem gridIntGrad (g₀ : SmoothRiemannianMetric I M) :
     have hdsum : d₁ + d₂ = m := by omega
     exact gridIntGrad_low (I := I) (M := M) g₀ K2 P hcap m d₁ d₂ hm2 hdsum
 
+omit [BoundarylessManifold I M] in
 theorem gridIntPull (g₀ : SmoothRiemannianMetric I M) :
     ∃ K : ℕ → ℝ, (∀ k, 0 ≤ K k) ∧
       ∀ (P : SmoothCcTensor g₀ 0 2) {Λ₀ Λ₁ : ℝ}, 0 ≤ Λ₀ → Λ₀ ≤ 1 →

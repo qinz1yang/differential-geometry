@@ -662,6 +662,7 @@ theorem metricLoweredConnectionDifference_lowOrder_iteratedCovGrad_norm_sq_le
         nlinarith only [hg1, hbg_nn, hone, mul_nonneg hbg_nn hS'_nn]
     _ = (2 * Flow_cd i + 2 * ∑ q ∈ Finset.range (i + 1), FBackground q) * (1 + S') := by ring
 
+omit [I.Boundaryless] in
 lemma riemannianFiberNormSq_iteratedCovGrad_cometricDoubleTraceCast_le_antidiagonalTupleGridWindow
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Kcg : ℕ → ℝ, (∀ l, 0 ≤ Kcg l) ∧
@@ -803,7 +804,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_cometricDoubleTraceCast_le_antidiago
       _ = (2 * SΦ l + 2 * (operatorFieldApplicationGdiag (E := E) l * (∑ i' ∈ Finset.range (l + 1), SΦ i') *
             (fr ^ 2 * ∑ q ∈ Finset.range (l + 1), C_base q))) * antidiagonalTupleGridWindow := by ring
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 lemma riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceSection_antidiagonalTupleGridWindow_rf
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Ccd : ℕ → ℝ, (∀ l, 0 ≤ Ccd l) ∧
@@ -877,6 +878,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceSection_antidiag
   refine mul_le_mul_of_nonneg_left hgrid_grid ?_
   have := hKt0_nn; have := hKc0_nn l; positivity
 
+omit [I.Boundaryless] in
 lemma metricLoweredConnectionDifference_iteratedCovGrad_fiber_norm_sq_bound
     (g₀ g_bg : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Kwx : ℕ → ℝ, (∀ l, 0 ≤ Kwx l) ∧
@@ -1143,7 +1145,7 @@ theorem deTurckVectorFieldCovector_lowOrder_iteratedCovGrad_norm_sq_le
     _ = (∑ q ∈ Finset.range (i + 1), Komega q * ∑ k ∈ Finset.range (q + 2), K_rf k) * (1 + S') := by
         rw [Finset.sum_mul]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 lemma exists_riemannianFiberNormSq_connectionDifferenceSection_le_iteratedCovGrad_add_antidiagonalTupleGridWindow
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Ktop : ℝ, 0 ≤ Ktop ∧ ∃ Kc : ℕ → ℝ, (∀ l, 0 ≤ Kc l) ∧
@@ -1383,6 +1385,7 @@ theorem metricLoweredConnectionDifference_iteratedCovGrad_norm_sq_topOrderSepara
       ‖iteratedCovGrad (I := I) g₀ 0 3 n (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g_bg)‖),
     hFcd_nn n, hS'_nn, mul_nonneg (hFcd_nn n) hS'_nn]
 
+omit [I.Boundaryless] in
 private lemma cometricCastG0_wXi_twoTerm_radiusFree
     (g₀ g_bg : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Klower : ℕ → ℝ, (∀ n, 0 ≤ Klower n) ∧
@@ -1755,6 +1758,7 @@ theorem deTurckVectorFieldCovector_iteratedCovGrad_norm_sq_topOrderSeparated
             Kwin n *
               ∑ k ∈ Finset.range (n + 2), K_rf k) * (1 + S') := by ring
 
+omit [I.Boundaryless] in
 lemma exists_riemannianFiberNormSq_iteratedCovGrad_deTurckVectorFieldCovector_le_antidiagonalTupleGridWindow
     (g₀ g_bg : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Kwo : ℕ → ℝ, (∀ n, 0 ≤ Kwo n) ∧
@@ -1780,6 +1784,7 @@ lemma exists_riemannianFiberNormSq_iteratedCovGrad_deTurckVectorFieldCovector_le
   rw [mul_assoc]
   exact mul_le_mul_of_nonneg_left (hfold g₁ P htie hδ_le hδ0 hδ n x) (operatorFieldApplicationGdiag_nonneg (E := E) n)
 
+omit [I.Boundaryless] in
 private lemma wCA_wOmega_twoTerm_radiusFree
     (g₀ g_bg : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ KB : ℕ → ℝ, (∀ i, 0 ≤ KB i) ∧

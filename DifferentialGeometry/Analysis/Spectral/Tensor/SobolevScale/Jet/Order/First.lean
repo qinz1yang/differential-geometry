@@ -52,6 +52,7 @@ private theorem cc_toHs_eq_smooth
   funext i
   simp only [ccTensorToHs_coeff, smoothCcToTensorHs_coeff]
 
+omit [BoundarylessManifold I M] in
 theorem cc_h1_jet_sq
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2) :
     ‖ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ) T‖ ^ 2 =

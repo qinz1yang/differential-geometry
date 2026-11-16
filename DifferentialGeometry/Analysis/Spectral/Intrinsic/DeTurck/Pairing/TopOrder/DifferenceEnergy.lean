@@ -42,6 +42,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
+omit [I.Boundaryless] in
 theorem topOrderDifferenceCoefficient_riemannianFiberNormSq (g₀ : SmoothRiemannianMetric I M) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
@@ -251,6 +252,7 @@ private theorem edgePair_point_le
   · simpa only [sq_abs] using hsq
   · exact hrhs0
 
+omit [I.Boundaryless] in
 theorem topOrderDifference_remainder_bound (g₀ : SmoothRiemannianMetric I M) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)

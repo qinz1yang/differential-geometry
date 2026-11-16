@@ -58,6 +58,7 @@ open CurvatureCoefficientDifferenceJetTower
 
 section TopOrderSeparatedResidualIntegrator
 
+omit [BoundarylessManifold I M] in
 theorem atgGridIntRs
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ) {Λ₀ : ℝ} (hΛ₀0 : 0 ≤ Λ₀) :
     ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧
@@ -234,6 +235,7 @@ theorem atgGridIntRs
             (by linarith [sq_nonneg (‖iteratedCovGrad (I := I) g₀ r s i P‖)])
           linarith
 
+omit [BoundarylessManifold I M] in
 theorem antidiagonalTupleGrid_integral_radiusFree
     (g₀ : SmoothRiemannianMetric I M) {Λ₀ : ℝ} (hΛ₀0 : 0 ≤ Λ₀) :
     ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧
@@ -256,6 +258,7 @@ theorem antidiagonalTupleGrid_integral_radiusFree
               K i * (1 + ‖iteratedCovGrad (I := I) g₀ 0 2 i P‖ ^ 2) :=
   atgGridIntRs (I := I) (M := M) g₀ 0 2 hΛ₀0
 
+omit [BoundarylessManifold I M] in
 theorem bfGridWinIntRs
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ) {Λ₀ : ℝ} (hΛ₀0 : 0 ≤ Λ₀) :
     ∃ Klow : ℕ → ℝ, (∀ i, 0 ≤ Klow i) ∧ ∃ Ktop : ℕ → ℝ, (∀ i, 0 ≤ Ktop i) ∧
@@ -399,6 +402,7 @@ theorem bfGridWinIntRs
     ring
   linarith [hlow, hexp]
 
+omit [BoundarylessManifold I M] in
 theorem boundedFactorGridWindow_integral_radiusFree_topOrderSeparated
     (g₀ : SmoothRiemannianMetric I M) {Λ₀ : ℝ} (hΛ₀0 : 0 ≤ Λ₀) :
     ∃ Klow : ℕ → ℝ, (∀ i, 0 ≤ Klow i) ∧ ∃ Ktop : ℕ → ℝ, (∀ i, 0 ≤ Ktop i) ∧

@@ -91,6 +91,7 @@ def eigenBilinScalar (g : SmoothRiemannianMetric I M)
     (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) : ℝ :=
   ccTensorBilinSymm (I := I) g (eigenSmooth (I := I) (M := M) g i) x v w
 
+omit [BoundarylessManifold I M] in
 theorem norm_smoothCcToTensorHs_eigenSmooth (g : SmoothRiemannianMetric I M) (σ : ℝ)
     (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
     ‖smoothCcToTensorHs (I := I) (M := M) g σ (eigenSmooth (I := I) (M := M) g i)‖ =

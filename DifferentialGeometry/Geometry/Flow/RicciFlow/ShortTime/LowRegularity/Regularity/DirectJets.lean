@@ -976,6 +976,7 @@ private theorem direct_force_coeff
   rw [← hψ_coeff t (Set.Ico_subset_Icc_self ht) i]
   rfl
 
+omit [BoundarylessManifold I M] in
 private theorem direct_radius
     (g : SmoothRiemannianMetric I M) {T : ℝ} (hT : 0 < T)
     (uHi : MaximalRegularitySolutionSpace (I := I) (M := M)

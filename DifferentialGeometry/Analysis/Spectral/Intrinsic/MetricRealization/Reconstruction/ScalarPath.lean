@@ -121,6 +121,7 @@ noncomputable def scalarSpecSum
       c i t * TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
         (eigenvectorSmooth (I := I) (M := M) g 0 0 i).toSection x
 
+omit [BoundarylessManifold I M] in
 theorem scalarSpec_cc
     (g : SmoothRiemannianMetric I M) (S : SmoothCcTensor g 0 0) :
     scalarSpecSum (I := I) (M := M) g

@@ -58,6 +58,7 @@ noncomputable abbrev incl34
   tensorHsInclusion (I := I) (M := M) (g := g)
     (r := 0) (s := 2) (by norm_num)
 
+omit [BoundarylessManifold I M] in
 private theorem denseExtensionHi_norm_le {g : SmoothRiemannianMetric I M} {c : ℝ}
     (T : DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g → a2HiOp (I := I) (M := M) g)
     (hT : Continuous T)
@@ -77,6 +78,7 @@ private theorem denseExtensionHi_norm_le {g : SmoothRiemannianMetric I M} {c : �
     (A := T) (hA := hT) (core := core) (hcore := hcore)
     (normValue := norm) (hnormValue := continuous_norm) (C := c) (hC := hbd) v
 
+omit [BoundarylessManifold I M] in
 private theorem denseExtensionLo_norm_le {g : SmoothRiemannianMetric I M} {c : ℝ}
     (T : DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g → SecondOrderAffineRegularity.a2LoOp (I := I) (M := M) g)
     (hT : Continuous T)

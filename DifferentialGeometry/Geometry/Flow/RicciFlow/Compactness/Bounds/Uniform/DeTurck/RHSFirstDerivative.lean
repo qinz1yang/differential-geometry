@@ -518,7 +518,7 @@ noncomputable def connectionDifferenceZeroSqC (Λ : ℝ) : ℝ :=
   let C := 3 / 2 * Λ ^ 3 * C₁
   (Module.finrank ℝ E : ℝ) ^ 3 * C ^ 2
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem uniformConnectionDifferenceZero
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}
     (hΛ : 1 ≤ Λ)

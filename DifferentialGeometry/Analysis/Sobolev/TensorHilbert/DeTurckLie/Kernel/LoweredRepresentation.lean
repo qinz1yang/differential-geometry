@@ -711,6 +711,7 @@ lemma sharpFlatEndoCc_eq_slotInsert_fullRaised_deTurckLieConnectionDifferenceDer
     ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))]
   rw [metricComparisonEndomorphismField_apply]
 
+omit [I.Boundaryless] in
 theorem sharpFlatEndoCc_covariant_antidiagonal_bound
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ S : ℕ → ℝ, (∀ l, 0 ≤ S l) ∧
@@ -801,6 +802,7 @@ theorem sharpFlatEndoCc_covariant_antidiagonal_bound
         linarith
     _ = (2 * CD l + 2 * cid) * Combinatorics.compositionGrid b l := by ring
 
+omit [I.Boundaryless] in
 theorem connectionDifferenceSection_covariant_antidiagonal_sum_bound
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ CA : ℕ → ℝ, (∀ j, 0 ≤ CA j) ∧

@@ -118,7 +118,7 @@ private theorem edge_cov_full_eq
     slotInsertEndoCc_add_local (I := I) (M := M) g s, covGrad_add,
     edge_cov_insert_id (I := I) (M := M) g s, add_zero]
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem fullMetricComparisonCoefficient_covariantDerivative_bound (g : SmoothRiemannianMetric I M) :
     ∃ A : Real, 0 ≤ A ∧
       ∀ (gm : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
@@ -281,7 +281,7 @@ theorem slotInsertionCoefficient_norm_bound
         (riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 2 x _)
     _ = _ := by rw [hp']
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem slotInsertionCoefficient_covariantDerivative_bound (g : SmoothRiemannianMetric I M) :
     ∃ K : Real, 0 ≤ K ∧
       ∀ (gm : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
@@ -413,6 +413,7 @@ theorem slotInsertionCoefficient_covariantDerivative_bound (g : SmoothRiemannian
     _ = _ := by rfl
 
 omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 theorem metricComparisonRaiseCoefficient_iteratedCovGrad_bound (g : SmoothRiemannianMetric I M) :
     ∃ Z D : Real, 0 ≤ Z ∧ 0 ≤ D ∧
       ∀ (gm : SmoothRiemannianMetric I M)
@@ -563,6 +564,7 @@ theorem metricComparisonRaiseCoefficient_iteratedCovGrad_bound (g : SmoothRieman
   exact ⟨hR0', by simpa only [T1] using hR1'⟩
 
 omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 theorem metricComparisonRaiseCoefficient_bounds (g : SmoothRiemannianMetric I M) :
     ∃ Z D : Real, 0 ≤ Z ∧ 0 ≤ D ∧
       ∀ (gm : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
@@ -609,6 +611,7 @@ lemma riemannianFiberNormSq_covGrad_slotExtendIter_scale (g : SmoothRiemannianMe
   ring
 
 omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 theorem topOrderPairingAdjoint_iteratedCovGrad_bound (g : SmoothRiemannianMetric I M) :
     ∃ C : Real, 0 ≤ C ∧
       ∀ (gm : SmoothRiemannianMetric I M)
@@ -742,6 +745,7 @@ theorem topOrderPairingAdjoint_iteratedCovGrad_bound (g : SmoothRiemannianMetric
     _ = _ := by rfl
 
 omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 theorem topOrderPairingAdjoint_norm_bound (g : SmoothRiemannianMetric I M) :
     ∃ C : Real, 0 ≤ C ∧
       ∀ (gm : SmoothRiemannianMetric I M)
@@ -817,6 +821,7 @@ theorem topOrderPairingAdjoint_norm_bound (g : SmoothRiemannianMetric I M) :
           (T.toSection x) := by simp only [C]; ring
 
 omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 theorem topOrderPairingAdjoint_covariantDerivative_bound (g : SmoothRiemannianMetric I M) :
     ∃ C : Real, 0 ≤ C ∧
       ∀ (gm : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
@@ -856,6 +861,7 @@ private lemma edge_bound_mono (g : SmoothRiemannianMetric I M)
     (Real.sqrt_nonneg _))
 
 omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 theorem ricciDeTurckTopOrderPairingAdjoint_norm_bound (g : SmoothRiemannianMetric I M) :
     ∃ C : Real, 0 ≤ C ∧
       ∀ (T : SmoothCcTensor g 0 2)
@@ -1048,6 +1054,7 @@ theorem ricciDeTurckTopOrderPairingAdjoint_norm_bound (g : SmoothRiemannianMetri
   simpa only [N, B, C, T0, mul_assoc] using htop
 
 omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 theorem ricciDeTurckTopOrderPairingAdjoint_covariantDerivative_bound (g : SmoothRiemannianMetric I M) :
     ∃ C : Real, 0 ≤ C ∧
       ∀ (T : SmoothCcTensor g 0 2)

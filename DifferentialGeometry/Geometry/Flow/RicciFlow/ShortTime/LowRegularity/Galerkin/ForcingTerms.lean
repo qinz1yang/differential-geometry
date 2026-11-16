@@ -48,6 +48,7 @@ def galerkinCoreRep (g₀ : SmoothRiemannianMetric I M) (R : ℝ)
       (finiteEigenComboHs (I := I) (M := M) g₀ S c (((1 : ℕ) : ℝ) + 2))‖)) •
     finiteEigenCombo (I := I) (M := M) g₀ S c
 
+omit [BoundarylessManifold I M] in
 theorem galerkinCoreRep_eq (g₀ : SmoothRiemannianMetric I M) (R : ℝ)
     (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
     (c : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) :
@@ -127,6 +128,7 @@ theorem galerkinRepHs_le (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
       mul_le_mul_of_nonneg_right hθ1 (norm_nonneg _)
     _ = _ := by rw [one_mul, hnorm]
 
+omit [BoundarylessManifold I M] in
 theorem galerkinCoreRep_ball (g₀ : SmoothRiemannianMetric I M) {R : ℝ} (hR : 0 ≤ R)
     (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
     (c : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) :
@@ -137,6 +139,7 @@ theorem galerkinCoreRep_ball (g₀ : SmoothRiemannianMetric I M) {R : ℝ} (hR :
   rw [galerkinCoreRep_eq]
   exact galerkinTameStateC_mem (I := I) (M := M) g₀ 1 hR S c
 
+omit [BoundarylessManifold I M] in
 theorem galerkinState_mem_smoothCore (g₀ : SmoothRiemannianMetric I M) {R : ℝ} (hR : 0 ≤ R)
     (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
     (c : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) :
@@ -163,6 +166,7 @@ theorem galerkinRepFib (g₀ : SmoothRiemannianMetric I M) {R δ : ℝ} (hR : 0 
     (galerkinCoreRep (I := I) (M := M) g₀ R S c)
     (galerkinCoreRep_ball (I := I) (M := M) g₀ hR S c))
 
+omit [BoundarylessManifold I M] in
 theorem zeroMetricPerturbation_fibre_bound (g₀ : SmoothRiemannianMetric I M) {R δ : ℝ} (hR : 0 ≤ R)
     (hreal : ∀ T : SmoothCcTensor g₀ 0 2,
       ‖smoothCcToTensorHs (I := I) (M := M) g₀

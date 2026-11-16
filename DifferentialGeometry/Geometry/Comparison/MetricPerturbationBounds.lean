@@ -83,6 +83,7 @@ private lemma sieSplit (g₀ g₁ : SmoothRiemannianMetric I M) (s : ℕ) :
   rw [hsub, slotInsertEndoCc_sub]
   abel
 
+omit [I.Boundaryless] in
 theorem metricComparisonEndomorphismField_covariantJetWindow_bound (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (s : ℕ) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -175,6 +176,7 @@ theorem metricComparisonEndomorphismField_covariantJetWindow_bound (g₀ : Smoot
     le_trans (hSid i x) (le_mul_of_one_le_right (hSid_nn i) hone)
   exact lieCovJet_two_term_window_bound hA hB
 
+omit [I.Boundaryless] in
 private theorem connectionDifferenceLowOrderOperator_covariantJetOperator_bound
     (g₀ : SmoothRiemannianMetric I M) (A Z : SmoothCcTensor g₀ 3 3) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -279,6 +281,7 @@ private lemma connectionDifferenceLowOrderOperator_eq_permComposition
               permCoeff (I := I) (M := M) g₀ (finRotate 3) -
               permCoeff (I := I) (M := M) g₀ (Equiv.swap (1 : Fin 3) 2)))) := rfl
 
+omit [I.Boundaryless] in
 theorem connectionDifferenceLowOrderOperator_covariantJet_bound
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -361,7 +364,7 @@ private lemma sieZero (g₀ : SmoothRiemannianMetric I M) (s : ℕ) :
       slotInsertEndoFib_smul_left, zero_smul]]
   simp [SmoothCcTensor.toSection_zero]
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem connectionDifferenceLowOrderOperator_covariantJetGridOperator_bound
     (g₀ : SmoothRiemannianMetric I M) (ρ : Equiv.Perm (Fin 3)) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -503,7 +506,7 @@ private theorem connectionDifferenceLowOrderOperator_covariantJetGridOperator_bo
       simp only [mul_assoc]
 
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem connectionDifferenceLowOrderOperator_covariantJetGrid_bound
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧

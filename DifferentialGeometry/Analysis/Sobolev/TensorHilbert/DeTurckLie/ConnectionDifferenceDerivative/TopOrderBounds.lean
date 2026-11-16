@@ -87,7 +87,7 @@ private lemma engineRem_le_deTurckLieConnectionDifferenceDerivativeGridWin (b : 
           (mul_nonneg (Combinatorics.antidiagonalTupleGridCount_nonneg _)
             (Combinatorics.antidiagonalTupleGridCount_nonneg _))
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem connectionDifferenceSection_covariant_pointwise_tame_bound
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Ktop : ℝ, 0 ≤ Ktop ∧ ∃ Kc : ℕ → ℝ, (∀ j, 0 ≤ Kc j) ∧
@@ -177,6 +177,7 @@ private theorem connectionDifferenceSection_covariant_pointwise_tame_bound
             (j - k) * Combinatorics.compositionGridCount
             (k + 1))) * antidiagonalTupleGridPartialSum b (j + 2) := by ring
 
+omit [I.Boundaryless] in
 private theorem exists_riemannianFiberNormSq_deTurckLieConnectionDifferenceDerivativeKernelRaised_topsep (g₀ g_bg : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Ktop : ℝ, 0 ≤ Ktop ∧ ∃ Kc : ℕ → ℝ, (∀ i, 0 ≤ Kc i) ∧
@@ -445,6 +446,7 @@ private lemma operatorFieldApplicationGrid_le_deTurckLieConnectionDifferenceDeri
           antidiagonalTupleGridPartialSum b (i + 3) := by
         rw [← Finset.sum_mul, ← mul_assoc]
 
+omit [I.Boundaryless] in
 private theorem exists_riemannianFiberNormSq_deTurckLieConnectionDifferenceDerivativeLowered_topsep (g₀ g_bg : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Ktop : ℝ, 0 ≤ Ktop ∧ ∃ Kc : ℕ → ℝ, (∀ i, 0 ≤ Kc i) ∧

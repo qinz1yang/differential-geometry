@@ -209,7 +209,7 @@ private theorem deTurckLieFirstOrderBackgroundCoefficientDifference_difference_d
   rw [hR, hL]
   module
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem covariantJetNormSq_two_neg_lieCorrectionZeroKappa_base_eq
     (g gB : SmoothRiemannianMetric I M) :
     covariantJetNormSq (I := I) (M := M) g 2

@@ -47,6 +47,7 @@ private def secondOrderJetProductGrid
       riemannianFiberNormSq (I := I) (M := M) g 0 (2 + e m) x
         ((iteratedCovGrad (I := I) g 0 2 (e m) T).toSection x)
 
+omit [BoundarylessManifold I M] in
 private theorem exists_secondOrderJetProductGrid_integral_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :

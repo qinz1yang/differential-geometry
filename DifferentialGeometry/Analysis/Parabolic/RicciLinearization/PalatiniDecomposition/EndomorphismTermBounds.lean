@@ -51,6 +51,7 @@ lemma palatiniRiemannianFiberNormSq_zero_toSection (g₀ : SmoothRiemannianMetri
     rw [SmoothCcTensor.toSection_zero]; rfl]
   exact riemannianFiberNormSq_zero (I := I) (M := M) g₀ r s x
 
+omit [I.Boundaryless] in
 private theorem palatiniCometricCastG0_gridWindow (g₀ : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ j, 0 ≤ C j) ∧
@@ -164,7 +165,7 @@ private theorem palatiniCometricCastG0_gridWindow (g₀ : SmoothRiemannianMetric
     (mul_le_mul_of_nonneg_left hB (by norm_num))) ?_
   rw [add_mul, ← mul_assoc, ← mul_assoc]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem palatiniCA_gridWindow (g₀ : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ j, 0 ≤ C j) ∧
@@ -213,6 +214,7 @@ private theorem palatiniCA_gridWindow (g₀ : SmoothRiemannianMetric I M)
   rw [show Combinatorics.antidiagonalTupleGridWindow b (j + 2) =
       ∑ k ∈ Finset.range (j + 2), Combinatorics.compositionGrid b k from rfl]
 
+omit [I.Boundaryless] in
 private theorem palatiniOmega_gridWindow (g₀ g_bg : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ j, 0 ≤ C j) ∧
@@ -298,6 +300,7 @@ private theorem palatiniOmega_gridWindow (g₀ g_bg : SmoothRiemannianMetric I M
     (operatorFieldApplicationGdiag_nonneg (E := E) l)) ?_
   rw [← Finset.sum_mul, ← mul_assoc]
 
+omit [I.Boundaryless] in
 private theorem palatiniAlphaA_gridWindow (g₀ g_bg : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -326,6 +329,7 @@ private theorem palatiniAlphaA_gridWindow (g₀ g_bg : SmoothRiemannianMetric I 
     (palatiniOmega (I := I) (M := M) g₀ g₁ g_bg) x]
   exact hCω g₁ P htie hδ_le hδ0 hbound (i + 1) x
 
+omit [I.Boundaryless] in
 private theorem palatiniAlphaB_gridWindow (g₀ g_bg : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -437,6 +441,7 @@ private theorem palatiniAlphaB_gridWindow (g₀ g_bg : SmoothRiemannianMetric I 
     (operatorFieldApplicationGdiag_nonneg (E := E) i)) ?_
   rw [← Finset.sum_mul, ← mul_assoc]
 
+omit [I.Boundaryless] in
 private theorem palatiniWEndoInsertDiff_gridWindow (g₀ g_bg : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -588,6 +593,7 @@ private lemma palatiniSlotInsertZero_bdWEndoSecDiff (g₀ g₁ g_bg : SmoothRiem
     (deTurckVectorFieldCovariantDerivativeEndomorphismSection (I := I) (M := M) g₁ g₀)]
   rfl
 
+omit [I.Boundaryless] in
 theorem palatiniEndoTermDiff_pointwise_gridWindow (g₀ g_bg : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧

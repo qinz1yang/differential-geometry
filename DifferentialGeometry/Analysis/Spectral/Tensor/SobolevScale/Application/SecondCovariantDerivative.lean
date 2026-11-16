@@ -54,6 +54,7 @@ noncomputable def secondCovariantDerivativeApplication
       (secondCovariantDerivativeApplicationLinearMap (I := I) (M := M) g s c Φ)).extendOfNorm
     (ccToHsLin (I := I) (M := M) g s (4 : ℝ))
 
+omit [BoundarylessManifold I M] in
 theorem secondCovariantDerivativeApplication_norm
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (s c : ℕ) :
@@ -80,6 +81,7 @@ theorem secondCovariantDerivativeApplication_norm
         ‖ccTensorToHs (I := I) (M := M) g s (4 : ℝ) U‖
   simpa only [mul_assoc] using happ Φ U A hA hΦ
 
+omit [BoundarylessManifold I M] in
 theorem secondCovariantDerivativeApplication_ccTensorToHs
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (s c : ℕ)

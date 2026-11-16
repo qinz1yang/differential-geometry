@@ -345,6 +345,7 @@ private theorem integral_diagonalProductGrid_cell_le
               exact add_le_add harm1 harm2
 
 open DifferentialGeometry.Analysis.Sobolev.Tensor in
+omit [BoundarylessManifold I M] in
 theorem integral_iteratedCovGrad_fiberNormSq_prod_le
     (g : SmoothRiemannianMetric I M) (r s₁ s₂ k : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧

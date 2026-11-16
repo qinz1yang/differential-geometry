@@ -192,6 +192,7 @@ noncomputable def strongSpectralSolutionOfSmoothPath
       simpa only [force] using hft
     rw [hdt, haddt, Pi.add_apply, hLapt, hhit, hforce_t, hhit, hpde t ht]
 
+omit [BoundarylessManifold I M] in
 theorem smooth_paths_eq_of_strong_spectral_solutions
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {L : ℝ≥0}
     {Nfun : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) →

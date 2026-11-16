@@ -484,6 +484,7 @@ theorem lowRadial_norm
   rw [lowRadial_embed (I := I) (M := M)]
   exact ballRetraction_mem_closedBall hρ _
 
+omit [BoundarylessManifold I M] in
 theorem lowRadial_eq_self
     (g : SmoothRiemannianMetric I M) {ρ : ℝ}
     (T : SmoothCcTensor g 0 2)

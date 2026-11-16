@@ -70,7 +70,7 @@ lemma antidiagonalTupleGrid_mono {a b : ℕ → ℝ}
   exact Finset.prod_le_prod₀ (fun m _ => ha (e m)) (fun m _ => hab (e m))
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem metricDifference_small
     {D : RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
@@ -264,7 +264,7 @@ theorem connTrace_rev_on
     (Set.prod_mono (Set.Subset.rfl) hS)
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem scalarTrace_small
     {D : RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
@@ -368,7 +368,7 @@ theorem scalarFlux_eq_slot (q h : SmoothRiemannianMetric I M) :
   rw [hL, DifferentialGeometry.Geometry.Connection.cotangent_slot_apply (I := I) (M := M)]
   rfl
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem scalarFlux_jet_grid
     (q : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -395,7 +395,7 @@ theorem scalarFlux_jet_grid
     hjet h T htie hδ_le hδ0 hbound i x
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem metricDifference_slab
     {D : RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)

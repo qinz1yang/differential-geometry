@@ -43,7 +43,7 @@ variable
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem exists_uniform_riemannianFiberNormSq_ricciConnectionPrincipalCoefficient_le :
     ∃ K : ℝ, 0 ≤ K ∧
       ∀ (g gm : SmoothRiemannianMetric I M)
@@ -62,7 +62,7 @@ theorem exists_uniform_riemannianFiberNormSq_ricciConnectionPrincipalCoefficient
   exact DifferentialGeometry.Geometry.Connection.ricciConnectionPrincipalCoefficient_fiberNormSq_le
     (I := I) (M := M) g gm hδ0 hδ_le hP htie x
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem exists_ricciConnectionDifferenceTopOrderCoefficient_path_riemannianFiberNormSq_le :
     ∃ K : ℝ, 0 ≤ K ∧
       ∀ (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
@@ -128,7 +128,7 @@ theorem exists_ricciConnectionDifferenceTopOrderCoefficient_path_riemannianFiber
       simp only [K]
       ring
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem exists_topOrderKernel_path_riemannianFiberNormSq_le :
     ∃ K : ℝ, 0 ≤ K ∧
       ∀ (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)

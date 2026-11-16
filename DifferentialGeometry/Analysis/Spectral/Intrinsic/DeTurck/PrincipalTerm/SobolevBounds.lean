@@ -622,6 +622,7 @@ lemma term_covGrad_slotExtend_l2_le (g₀ g₁ : SmoothRiemannianMetric I M)
   rw [hexp, sq_de_turck_term_fibre_const]
   exact hsq
 
+omit [BoundarylessManifold I M] in
 lemma hs_norm_family_shift (g₀ : SmoothRiemannianMetric I M)
     (T₀ : SmoothCcTensor g₀ 0 2) :
     ∀ (p σ : ℕ),
@@ -676,6 +677,7 @@ lemma hs_extreme_interp {f : ℕ → ℝ} (hf_nn : ∀ k, 0 ≤ f k)
   · exact hkey α β hab hαγ hβγ hsum
   · rw [mul_comm]; exact hkey β α hab hβγ hαγ (by omega)
 
+omit [BoundarylessManifold I M] in
 lemma hs_logConvex (g₀ : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g₀ 0 2) (k : ℕ) :
     ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 1 : ℕ) : ℝ) T₀‖ ^ 2 ≤
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 2 : ℕ) : ℝ) T₀‖ *

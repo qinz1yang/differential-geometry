@@ -158,6 +158,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
+omit [BoundarylessManifold I M] in
 theorem lowRegularityMetricRealization (g₀ : SmoothRiemannianMetric I M) {δ Ctop B1 ρ P : ℝ}
     (hP : 0 ≤ P)
     (hreal : ∀ T : SmoothCcTensor g₀ 0 2,
@@ -171,6 +172,7 @@ theorem lowRegularityMetricRealization (g₀ : SmoothRiemannianMetric I M) {δ C
           (ccTensorBilinSymm (I := I) g₀ T) δ :=
   realizeOfLE (I := I) (M := M) g₀ (lowRegularityStateRadius_le_P hP) hreal
 
+omit [BoundarylessManifold I M] in
 theorem realize_h2_bound (g₀ : SmoothRiemannianMetric I M) {δ P : ℝ}
     (hP : 0 < P) (hδ : δ ≤ 1)
     (hreal : ∀ T : SmoothCcTensor g₀ 0 2,

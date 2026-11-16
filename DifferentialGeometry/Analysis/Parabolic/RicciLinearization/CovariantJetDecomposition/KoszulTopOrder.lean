@@ -38,6 +38,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
+omit [I.Boundaryless] in
 private lemma riemannianFiberNormSq_iteratedCovGrad_cometricCastG0_gridWindow_le
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Kw : ℕ → ℝ, (∀ l, 0 ≤ Kw l) ∧

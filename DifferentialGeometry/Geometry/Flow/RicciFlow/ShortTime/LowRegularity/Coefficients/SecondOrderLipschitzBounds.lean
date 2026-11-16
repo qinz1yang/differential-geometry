@@ -857,6 +857,7 @@ private theorem insert1_iteratedCovGrad_le
         ‖iteratedCovGrad (I := I) g 1 1 i
           (endoSlotZeroCcTensor (I := I) (M := M) g 0 Λ)‖]
 
+omit [I.Boundaryless] in
 private theorem perturbSlot2_iteratedCovGrad_le
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2) (i : ℕ) :

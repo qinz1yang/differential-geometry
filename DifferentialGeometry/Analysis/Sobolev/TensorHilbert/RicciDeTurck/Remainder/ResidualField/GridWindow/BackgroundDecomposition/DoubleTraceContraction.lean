@@ -218,6 +218,7 @@ lemma bgRTermWeight_toModel (x : M) (D : Tensor0SSpace 2 I x)
       (m 2 : E), (m 3 : E)]]
   rfl
 
+omit [I.Boundaryless] in
 lemma exists_riemannianFiberNormSq_iteratedCovGrad_movingMetricDoubleTraceField_window (s : ℕ) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ u, 0 ≤ C u) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -409,6 +410,7 @@ lemma exists_riemannianFiberNormSq_iteratedCovGrad_movingMetricDoubleTraceField_
             ∑ u₂ ∈ Finset.range (u + 1 - u₁),
               (Module.finrank ℝ E : ℝ) ^ (s + 1) * CΛ u₂) + 2 * KD u) * W := by ring
 
+omit [I.Boundaryless] in
 lemma exists_riemannianFiberNormSq_iteratedCovGrad_movingMetricPairTraceOperator_window {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ u, 0 ≤ C u) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)

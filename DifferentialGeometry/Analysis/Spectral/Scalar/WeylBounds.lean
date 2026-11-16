@@ -76,6 +76,7 @@ private noncomputable def scalarCombo
     SmoothCcTensor g 0 0 :=
   ∑ i ∈ F, c i • eigenvectorSmooth (I := I) (M := M) g 0 0 i
 
+omit [BoundarylessManifold I M] in
 private lemma combo_hs
     (g : SmoothRiemannianMetric I M)
     (F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0))
@@ -133,6 +134,7 @@ private lemma basis_sum_coeff
         simp [hj]
       · simp [hij, ih]
 
+omit [BoundarylessManifold I M] in
 private lemma combo_norm_sq
     (g : SmoothRiemannianMetric I M)
     (F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0))
@@ -158,6 +160,7 @@ private lemma combo_norm_sq
     rw [basis_sum_coeff (I := I) (M := M), ite_eq_right hi]
     ring
 
+omit [BoundarylessManifold I M] in
 theorem scalar_diag_le
     (g : SmoothRiemannianMetric I M) :
     ∃ (q : ℕ) (B : ℝ), 0 ≤ B ∧
@@ -286,6 +289,7 @@ theorem scalar_diag_le
       simpa only [diagonalKernel, Finset.sum_empty] using
         (mul_nonneg (sq_nonneg C) hpow)
 
+omit [BoundarylessManifold I M] in
 theorem scalar_eigen_tail
     (g : SmoothRiemannianMetric I M) :
     EigenvalueTailSummable (I := I) (M := M) g 0 0 := by

@@ -623,6 +623,7 @@ private lemma sum_diagonal_prefix_products_le_triangle (a C D : ℕ → ℝ)
 
 end helpers
 
+omit [I.Boundaryless] in
 theorem gInvDiffQuadResidualField_jet_norm_sq_le_connectionDifferenceSection
     (g₀ : SmoothRiemannianMetric I M) :
     ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧
@@ -817,6 +818,7 @@ theorem gInvDiffQuadResidualField_jet_norm_sq_le_connectionDifferenceSection
   exact mul_le_mul (hTerm k) (Finset.sum_le_sum fun l _ => hW l)
     (Finset.sum_nonneg fun l _ => hweight_nn l) (mul_nonneg (hC1_nn k) (hT_nn k))
 
+omit [I.Boundaryless] in
 theorem riemannianFiberNormSq_iteratedCovGrad_gInvDiffQuadResidualInputSymm_gridWindow_le
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧

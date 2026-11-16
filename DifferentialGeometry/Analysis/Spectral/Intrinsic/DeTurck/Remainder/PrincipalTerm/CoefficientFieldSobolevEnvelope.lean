@@ -97,6 +97,7 @@ private lemma sqrt_norm_covGrad_sum_le (g₀ : SmoothRiemannianMetric I M) (n : 
     refine le_trans hm (le_trans hp2 ?_)
     exact add_le_add ih (le_refl _)
 
+omit [BoundarylessManifold I M] in
 lemma tensorHs_norm_mul_le_ball_mul_tensorHs (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R₀ : ℝ}
     (hR₀ : 0 ≤ R₀)
     (T₀ : SmoothCcTensor g₀ 0 2)
@@ -237,6 +238,7 @@ lemma tensorL2NormSq_le_of_pointwise_fiberNormSq_le_two_sum (g : SmoothRiemannia
       tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g
         (rw2 i) (sw2 i)]
 
+omit [BoundarylessManifold I M] in
 lemma smoothCcToTensorHs_norm_mono_of_le (g₀ : SmoothRiemannianMetric I M)
     (T₀ : SmoothCcTensor g₀ 0 2)
     {j k : ℕ} (hjk : j ≤ k) :

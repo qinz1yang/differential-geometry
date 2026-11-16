@@ -265,6 +265,7 @@ theorem rhsBase_eq_lap_rem (g₀ g_bg : SmoothRiemannianMetric I M)
   unfold deTurckRHSTerm deTurckSmoothRemainder
   abel
 
+omit [BoundarylessManifold I M] in
 theorem smoothLap_coeff (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
     (T : SmoothCcTensor g₀ 0 2)
     (i : Parabolic.TensorSpectral.TensorEigenIdx
@@ -294,6 +295,7 @@ theorem smoothLap_coeff (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
   rw [pow_one] at hdiag
   linear_combination -hdiag
 
+omit [BoundarylessManifold I M] in
 theorem smoothLap_eq_scale (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
     (T : SmoothCcTensor g₀ 0 2) :
     tensorScaleLaplacian (I := I) (M := M) σ

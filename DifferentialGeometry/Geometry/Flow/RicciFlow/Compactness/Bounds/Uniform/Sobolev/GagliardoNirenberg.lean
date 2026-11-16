@@ -254,6 +254,7 @@ theorem gnClassC_spec
   have hmul := mul_le_mul hLogPow hMaxPow (sq_nonneg _) (pow_nonneg hClassLog0 _)
   simpa only [n, V, B, gnRsConst, gnClassC] using hmul
 
+omit [BoundarylessManifold I M] in
 theorem gn_rs_uniform
     (gBase : SmoothRiemannianMetric I M) (Λ : ℝ) (k : ℕ) (hk : 1 ≤ k) :
     0 ≤ gnClassC (E := E) (I := I) (M := M) gBase Λ k ∧

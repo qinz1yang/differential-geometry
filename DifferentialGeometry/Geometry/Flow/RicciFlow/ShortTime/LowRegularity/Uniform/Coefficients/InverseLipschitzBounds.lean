@@ -79,6 +79,7 @@ private theorem permICG (g : SmoothRiemannianMetric I M) {s : ℕ}
           (I := I) (M := M) g σ T k x))
   exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hsq
 
+omit [I.Boundaryless] in
 private theorem perturbICG
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2) (i : ℕ) :
@@ -113,6 +114,7 @@ private theorem perturbICG
       _ ≤ _ := symm_iteratedCovGrad_norm (I := I) (M := M) g T i
   exact hslot.trans (mul_le_mul_of_nonneg_left hbase (by norm_num))
 
+omit [I.Boundaryless] in
 private theorem idSlotJet
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :

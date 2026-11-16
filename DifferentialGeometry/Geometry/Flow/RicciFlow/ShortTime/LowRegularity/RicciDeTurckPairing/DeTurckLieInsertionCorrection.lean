@@ -51,6 +51,7 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
+omit [I.Boundaryless] in
 private theorem covariantJetNormSq_symmetrizedSlotInsertion_le
     (g : SmoothRiemannianMetric I M)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
@@ -426,7 +427,7 @@ private theorem exists_deTurckVectorFieldCovariantDerivativeLoweredBase_backgrou
       hδT_le hδT0 hδT hδU_le hδU0 hδU
       R A D2 D3 hR hA hD2 hD3 hT2 hU2 hT3 hU3 hTU2 hTU3)
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem covariantJetNormSq_two_cometricRaiseSlot0Field
     (g : SmoothRiemannianMetric I M) (W : SmoothCcTensor g 0 2) :
     covariantJetNormSq (I := I) (M := M) g 2

@@ -128,6 +128,7 @@ private theorem diagonalProductTerm_integral_le
       ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x))
     hi1 hΛ_nn hR hC_nn hnn hint hint_rpow hΛsup hintFi hGNP hn_le e he hint_prod
 
+omit [BoundarylessManifold I M] in
 private theorem diagonalProductGrid_riemannianFiberNormSq_integral_ballUniform_succ
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R) :

@@ -636,6 +636,7 @@ private lemma integral_finset_sum_card_le
       Finset.sum_le_sum (hB i hi)
     _ = ((t i).card : ℝ) * B := by rw [Finset.sum_const, nsmul_eq_mul]
 
+omit [BoundarylessManifold I M] in
 theorem antidiagonalTupleGrid_integral_ballUniform_tameWindow
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R) :
@@ -841,7 +842,7 @@ lemma tame_sq_le_two_add (t u v c1 c2 : ℝ) (ht : 0 ≤ t) (hu : 0 ≤ u) (hv :
 
 end CurvatureCoefficientDifferenceJetTower
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem raisedKoszul_perOrder_l2_le_iteratedCovGrad_succ
     (g₀ g₁ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     (htie : ∀ (y : M) (v w : TangentSpace I y),

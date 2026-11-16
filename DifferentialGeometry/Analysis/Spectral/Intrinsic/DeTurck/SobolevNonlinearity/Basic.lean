@@ -67,6 +67,7 @@ omit [BoundarylessManifold I M] in
         (SmoothCcTensor.toL2 (deTurckSmoothRemainder (I := I) g₀ g_bg T hδ_lt hδ)) i :=
   rfl
 
+omit [BoundarylessManifold I M] in
 theorem smoothCcToTensorHs_denseRange (g₀ : SmoothRiemannianMetric I M) (σ : ℝ) :
     DenseRange (smoothCcToTensorHs (I := I) (M := M) g₀ σ) := by
   classical
@@ -134,6 +135,7 @@ theorem smoothCcToTensorHs_sub (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
         smoothCcToTensorHs (I := I) (M := M) g₀ σ T := by
   rw [sub_eq_add_neg, sub_eq_add_neg, smoothCcToTensorHs_add, smoothCcToTensorHs_neg]
 
+omit [BoundarylessManifold I M] in
 theorem deTurckSmoothN_sub_eq_smoothCcToTensorHs_remainderSub
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (T T' : SmoothCcTensor g₀ 0 2)
@@ -509,6 +511,7 @@ theorem smoothRemainderDiff_ballLipschitz_sobolev_dataWeighted_of_symm
         mul_le_mul_of_nonneg_left hDsum_le hCa_nn
     _ = Ca * (((a : ℝ) + 1) * Ccol) * rhs := by ring
 
+omit [BoundarylessManifold I M] in
 theorem tensorHsInclusion_smoothCcToTensorHs (g₀ : SmoothRiemannianMetric I M)
     {τ σ : ℝ} (hτσ : τ ≤ σ) (T : SmoothCcTensor g₀ 0 2) :
     tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2) hτσ

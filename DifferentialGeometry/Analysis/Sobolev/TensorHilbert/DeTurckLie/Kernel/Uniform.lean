@@ -40,7 +40,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem kernel_grid_of_conn
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (F : ℕ → ℝ) (hF : ∀ j, 0 ≤ F j) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -230,7 +230,7 @@ private theorem kernel_grid_of_conn
   have h6 := t6.trans (hpair h5 hP3_le)
   exact t7.trans (hpair h6 hP4_le)
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem lowered_grid_of_conn
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (F : ℕ → ℝ) (hF : ∀ j, 0 ≤ F j) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -305,7 +305,7 @@ private theorem grid_convolution_le
     _ = (C j * (D l * antidiagonalTuplePairCount (j + p) (l + q))) *
         antidiagonalTupleGridPartialSum b w := by simp only [mul_assoc]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem sym_grid_of_conn
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (F : ℕ → ℝ) (hF : ∀ j, 0 ≤ F j) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧

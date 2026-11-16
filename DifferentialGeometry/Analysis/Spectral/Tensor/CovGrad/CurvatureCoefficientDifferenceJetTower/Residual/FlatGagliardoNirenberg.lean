@@ -58,6 +58,7 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 namespace CurvatureCoefficientDifferenceJetTower
 
+omit [BoundarylessManifold I M] in
 theorem iteratedCovGrad_gagliardoNirenberg_interpolation (g₀ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
     {Cgn : ℕ → ℝ}
     (hCgn_ch : ∀ (k : ℕ) (hk : 1 ≤ k),

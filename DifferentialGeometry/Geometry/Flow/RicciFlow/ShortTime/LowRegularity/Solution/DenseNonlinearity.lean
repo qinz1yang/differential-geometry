@@ -33,6 +33,7 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M]
 
+omit [BoundarylessManifold I M] in
 theorem smoothHs_inj (g : SmoothRiemannianMetric I M) (σ : ℝ) :
     Function.Injective (smoothCcToTensorHs (I := I) (M := M) g σ) := by
   intro S T hST
@@ -42,6 +43,7 @@ theorem smoothHs_inj (g : SmoothRiemannianMetric I M) (σ : ℝ) :
   have hi := congrArg (fun u => u.coeff i) hST
   simpa only [ccTensorToHs_coeff, smoothCcToTensorHs_coeff] using hi
 
+omit [BoundarylessManifold I M] in
 theorem deTurckSmoothRemainderTensorHs_eq_of_smoothCcToTensorHs_eq
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (T T' : SmoothCcTensor g₀ 0 2)

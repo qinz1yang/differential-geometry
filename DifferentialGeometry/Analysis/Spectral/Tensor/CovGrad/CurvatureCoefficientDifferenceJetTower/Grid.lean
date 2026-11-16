@@ -601,6 +601,7 @@ theorem curvDiffGrid_productTerm_integral_le
     i hi1 hR hΛ_nn hC_nn hΛsup hintFi hnn (hint i) hint_rpow hGNP
     n hn_le e he hint_prod
 
+omit [BoundarylessManifold I M] in
 theorem curvDiffGrid_integral_ballUniform_window
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R) :

@@ -111,7 +111,7 @@ private theorem ric_perm_norm_le
         (ric_perm_riemannianFiberNormSq (I := I) (M := M) g Q sigma j x).le)
   simpa only [one_mul] using h
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem ricciPart_bds (g : SmoothRiemannianMetric I M) :
     ∃ C0 C1 : Real, 0 ≤ C0 ∧ 0 ≤ C1 ∧
       ∀ (gm : SmoothRiemannianMetric I M)
@@ -375,6 +375,7 @@ theorem ricciPart_bds (g : SmoothRiemannianMetric I M) :
 omit [NeZero (Module.finrank ℝ E)] in
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
+omit [I.Boundaryless] in
 theorem ricciBase_l2 (g : SmoothRiemannianMetric I M) :
     ∃ C : Real, 0 ≤ C ∧
       ∀ (gm : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2)

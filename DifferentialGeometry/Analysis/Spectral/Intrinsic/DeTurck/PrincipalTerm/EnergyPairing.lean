@@ -48,6 +48,7 @@ private local instance tensorRSModelSMul_local (r s : ℕ) :
     SMul ℝ (Tensor0SBundle.TensorRSModel r s ℝ E) :=
   ContinuousLinearMap.mulAction.toSMul
 
+omit [BoundarylessManifold I M] in
 private theorem spectralPairing_tsum_eq_oneMinusConnLapIter_l2Inner
     (g₀ : SmoothRiemannianMetric I M) (n : ℕ)
     (u₀ : SmoothCcTensor g₀ 0 2) (A : SmoothCcTensor g₀ 0 2) :

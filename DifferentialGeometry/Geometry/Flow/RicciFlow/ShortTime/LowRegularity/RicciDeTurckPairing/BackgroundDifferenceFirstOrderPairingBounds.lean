@@ -171,6 +171,7 @@ private theorem deTurckLieCovariantDerivativeSecondOrderCoefficient_difference_c
             connectionDifferenceSection (I := I) gU g)‖ ^ 2 := by
       rw [Finset.mul_sum]
 
+omit [I.Boundaryless] in
 private theorem iteratedCovGrad_slotInsertEndoCc_norm_sq_le
     (g : SmoothRiemannianMetric I M) (s i : ℕ)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
@@ -211,6 +212,7 @@ private theorem iteratedCovGrad_slotInsertEndoCc_norm_sq_le
   rw [MeasureTheory.integral_const_mul, hint] at hsq
   exact hsq
 
+omit [I.Boundaryless] in
 private theorem covariantJetNormSq_two_slotInsertEndoCc_le
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
@@ -236,7 +238,7 @@ private theorem covariantJetNormSq_two_slotInsertEndoCc_le
             (slotInsertEndoCc (I := I) (M := M) g 0 Λ)‖ ^ 2 := by
       rw [Finset.mul_sum]
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem covariantJetNormSq_two_slotInsert_symmRaiseEndo_eq
     (g : SmoothRiemannianMetric I M) (D : SmoothCcTensor g 0 2)
     (hD : ccTensor02Symm (I := I) (M := M) g D = D) :
@@ -270,6 +272,7 @@ private theorem covariantJetNormSq_two_slotInsert_symmRaiseEndo_eq
         (ccTensor02Symm (I := I) (M := M) g D)
     _ = covariantJetNormSq (I := I) (M := M) g 2 D := by rw [hD]
 
+omit [I.Boundaryless] in
 theorem metricComparisonEndomorphism_third_slot_difference_covariantJetNormSq_two_le
     (g gT gU : SmoothRiemannianMetric I M)
     (T U : SmoothCcTensor g 0 2)
@@ -316,6 +319,7 @@ theorem metricComparisonEndomorphism_third_slot_difference_covariantJetNormSq_tw
         covariantJetNormSq (I := I) (M := M) g 2 (T - U) := by
       rw [covariantJetNormSq_two_slotInsert_symmRaiseEndo_eq (I := I) (M := M) g (T - U) hsymm]
 
+omit [I.Boundaryless] in
 private theorem exists_metricComparisonEndomorphism_third_slot_covariantJetNormSq_two_bound
     (g : SmoothRiemannianMetric I M) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -1493,6 +1497,7 @@ theorem exists_deTurckLieConnectionDifferenceDerivCoeffField_background_differen
     _ ≤ (B0 R A * D2 + B1 A * N) ^ 2 := by
       exact sq_add_sq_le_sum_sq _ _ hZ0 hZ1
 
+omit [I.Boundaryless] in
 private theorem covariantJetNormSq_one_slotInsertEndoCc_le
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
@@ -1529,6 +1534,7 @@ private noncomputable def endomorphismInsertionPair
       (Equiv.swap (0 : Fin 2) 1) X)
     (Equiv.swap (0 : Fin 2) 1)
 
+omit [I.Boundaryless] in
 private theorem covariantJetNormSq_one_endomorphismInsertionPair_le
     (g : SmoothRiemannianMetric I M)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
@@ -1966,7 +1972,7 @@ private theorem deTurckVectorFieldCovariantDerivativeLoweredBase_background_diff
         deTurckVectorFieldCovector (I := I) (M := M) g gU g))).trans
     (hω T U gT gU hTtie hUtie hTHs hUHs)
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem covariantJetNormSq_one_cometricRaiseSlot0Field_eq
     (g : SmoothRiemannianMetric I M) (W : SmoothCcTensor g 0 2) :
     covariantJetNormSq (I := I) (M := M) g 1
@@ -2214,6 +2220,7 @@ private theorem koszulCovecCc_sub
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 private theorem lieCorrectionZeroKappa_self_sub
     (g gT gU : SmoothRiemannianMetric I M)
     (T U : SmoothCcTensor g 0 2)
@@ -2268,7 +2275,7 @@ private theorem covariantJetNormSq_one_lieCorrectionZeroKappa_self_le
     sq_nonneg ‖iteratedCovGrad (I := I) g 0 2 1 P‖,
     sq_nonneg ‖iteratedCovGrad (I := I) g 0 2 2 P‖]
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem lieCorrectionZeroKappa_self_difference_covariantJetNormSq_one_le
     (g gT gU : SmoothRiemannianMetric I M)
     (T U : SmoothCcTensor g 0 2)
@@ -2285,7 +2292,7 @@ private theorem lieCorrectionZeroKappa_self_difference_covariantJetNormSq_one_le
   rw [lieCorrectionZeroKappa_self_sub (I := I) (M := M) g gT gU T U hTtie hUtie]
   exact covariantJetNormSq_one_lieCorrectionZeroKappa_self_le (I := I) (M := M) g (T - U)
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem lieCorrectionZeroKappa_self_covariantJetNormSq_one_le
     (g gm : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2)
     (htie : ∀ (x : M) (u v : TangentSpace I x),

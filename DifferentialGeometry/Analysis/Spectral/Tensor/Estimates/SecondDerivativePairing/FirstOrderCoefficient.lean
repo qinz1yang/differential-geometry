@@ -35,6 +35,7 @@ variable
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
+omit [BoundarylessManifold I M] in
 theorem one_minus_connection_laplacian_squared_pairing_h3_h1_bound
     (g : SmoothRiemannianMetric I M) (W A : SmoothCcTensor g 0 2) :
     |tensorL2Inner (I := I) (M := M) g 0 2
@@ -45,6 +46,7 @@ theorem one_minus_connection_laplacian_squared_pairing_h3_h1_bound
   simpa [Function.iterate_succ, Function.iterate_zero] using
     abs_inner_oneMinusConnLap_pow_le (I := I) (M := M) g 2 2 (by norm_num) W A
 
+omit [BoundarylessManifold I M] in
 theorem operator_field_application_second_covariant_derivative_pairing_h3_bound
     (g : SmoothRiemannianMetric I M) {K₀ K₁ B₀ B₁ : ℝ}
     (hact₀ : IsCurvAction0 (I := I) (M := M) g 2 K₀)

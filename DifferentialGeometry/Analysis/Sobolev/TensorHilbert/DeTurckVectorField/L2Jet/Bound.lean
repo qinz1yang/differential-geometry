@@ -754,7 +754,7 @@ private theorem connectionDifferenceSection_lowOrder_jetL2_succ
       linarith [e1, e2]
     exact Finset.sum_le_sum hterm
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma norm_iteratedCovGrad_connectionDifferenceLoweredCc_eq_connectionDifferenceSection
     (g₀ g₁ : SmoothRiemannianMetric I M) (n : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 0 3 n (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)‖ =
@@ -1165,8 +1165,7 @@ private theorem connectionDifferenceVariationTrace_lowOrder_jetL2_succ
       linarith [e1, e2]
     exact Finset.sum_le_sum hterm
 
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceRaisedSlot0_eq_connectionDifferenceSection
     (g₀ g₁ : SmoothRiemannianMetric I M)
     (n : ℕ) (x : M) :
@@ -1195,7 +1194,7 @@ private lemma riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceRaisedSl
           ((iteratedCovGrad (I := I) g₀ 1 2 n (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) :=
         metricLoweredConnectionDifferenceCoefficient_fiber_norm_sq_eq (I := I) (M := M) g₀ g₁ n x
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma norm_iteratedCovGrad_connectionDifferenceRaisedEndomorphism_eq_connectionDifferenceSection (g₀ g₁ : SmoothRiemannianMetric I M) (n : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 1 2 n (connectionDifferenceRaisedSwapSlot0 (I := I) (M := M) g₀ g₁)‖ =
       ‖iteratedCovGrad (I := I) g₀ 1 2 n (connectionDifferenceSection (I := I) g₁ g₀)‖ := by
@@ -1811,7 +1810,7 @@ lemma sum_mul_antidiagonalTupleGrid_le_count_product_sum_mul_window (b : ℕ →
           (mul_nonneg (Combinatorics.antidiagonalTupleGridCount_nonneg _)
             (Combinatorics.antidiagonalTupleGridCount_nonneg _))
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem exists_riemannianFiberNormSq_connectionDifference_topsep
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Ktop : ℝ, 0 ≤ Ktop ∧ ∃ Kc : ℕ → ℝ, (∀ j, 0 ≤ Kc j) ∧

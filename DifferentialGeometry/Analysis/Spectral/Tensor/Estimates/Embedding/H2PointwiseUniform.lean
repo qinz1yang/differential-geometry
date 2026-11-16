@@ -72,12 +72,14 @@ variable
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
+omit [BoundarylessManifold I M] in
 theorem norm_ccHs_eq_smoothHs (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
     (T : SmoothCcTensor g₀ 0 2) :
     ‖ccTensorToHs (I := I) (M := M) g₀ 2 σ T‖ =
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ σ T‖ := by
   rw [ccHs_eq_smoothHs]
 
+omit [BoundarylessManifold I M] in
 theorem hsCovsum_smoothCc
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
@@ -93,6 +95,7 @@ theorem hsCovsum_smoothCc
   rw [← norm_ccHs_eq_smoothHs]
   exact hsCovsum_uniform_const (I := I) (M := M) g₀ Fc hFc hcurv 2 n T
 
+omit [BoundarylessManifold I M] in
 theorem covsumHs_smoothCc
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
@@ -108,6 +111,7 @@ theorem covsumHs_smoothCc
   rw [← norm_ccHs_eq_smoothHs]
   exact covsum_hs_uniform_const (I := I) (M := M) g₀ Fc hFc hcurv 2 n T
 
+omit [BoundarylessManifold I M] in
 theorem covsumHs2_smoothCc
     (g₀ : SmoothRiemannianMetric I M) {K : ℝ}
     (hact : IsCurvAction0 (I := I) (M := M) g₀ 2 K)
@@ -150,6 +154,7 @@ theorem hs2OpActionC_pos {Cpt : ℝ} (hCpt : 0 ≤ Cpt) (K : ℝ) :
   unfold hs2OpActionC
   linarith
 
+omit [BoundarylessManifold I M] in
 theorem hs2_fiber_sq_uniform
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (s : ℕ)
@@ -201,6 +206,7 @@ theorem hs2_fiber_sq_uniform
       unfold hs2FibreC
       ring
 
+omit [BoundarylessManifold I M] in
 theorem hs2_fiber_sq_action
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) {K : ℝ}
@@ -300,6 +306,7 @@ theorem gFibreOp_of_fiberSq
       mul_le_mul_of_nonneg_left (add_le_add hvw hwv) (by norm_num)
     _ = K * Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) := by ring
 
+omit [BoundarylessManifold I M] in
 theorem hs2_op_bound_uniform
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M)
@@ -338,6 +345,7 @@ theorem hs2_op_bound_uniform
     _ = (hs2OpC Cpt Fc (Module.finrank ℝ E) *
           ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖) ^ 2 := by ring
 
+omit [BoundarylessManifold I M] in
 theorem hs2_op_bound_action
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) {K : ℝ}
@@ -370,6 +378,7 @@ theorem hs2_op_bound_action
     _ = (hs2OpActionC Cpt K *
           ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖) ^ 2 := by ring
 
+omit [BoundarylessManifold I M] in
 theorem hs2_op_smoothCc_uniform
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M)
@@ -405,6 +414,7 @@ theorem actionRealizationRadius_pos {Cpt : ℝ} (hCpt : 0 ≤ Cpt) (K : ℝ) (d 
     0 < actionRealizationRadius Cpt K d :=
   div_pos (de_turck_remainder_contraction_threshold_pos d) (hs2OpActionC_pos hCpt K)
 
+omit [BoundarylessManifold I M] in
 theorem realize_at_action
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) {K : ℝ}
@@ -449,6 +459,7 @@ theorem realize_at_action
     (mul_le_mul_of_nonneg_right hdelta (Real.sqrt_nonneg _))
     (Real.sqrt_nonneg _)
 
+omit [BoundarylessManifold I M] in
 theorem realize_at_uniform
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M)
