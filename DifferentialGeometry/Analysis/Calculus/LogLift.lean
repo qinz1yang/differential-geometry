@@ -75,7 +75,7 @@ theorem isLocalDiffeomorphAt_logLift {f : ℂ → ℂ} {θ : ℂ → ℝ} {O : S
       ((fderiv ℝ f (L p₀) ∘L logPointDeriv p₀).prod
         (DifferentialGeometry.Geometry.CoordinateMetrics.coord 2 - fderiv ℝ θ (L p₀) ∘L logPointDeriv p₀)) p₀ := h1.prodMk h2
   rw [hK'.hasMFDerivAt.mfderiv]
-  apply isInvertible_of_injective_of_finrank_eq
+  apply ContinuousLinearMap.isInvertible_of_injective_of_finrank_eq
     (finrank_euclideanSpace_fin.trans finrank_complex_prod_real.symm)
   refine (injective_iff_map_eq_zero _).2 fun v hv => ?_
   have hv1 : fderiv ℝ f (L p₀) (logPointDeriv p₀ v) = 0 := congrArg Prod.fst hv

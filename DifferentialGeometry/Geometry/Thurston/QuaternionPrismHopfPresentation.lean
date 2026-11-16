@@ -53,18 +53,18 @@ theorem order_twelve_raw :
 theorem prismRaw_one_component (n : ℕ) [NeZero n] :
     (prismHopfRawPresentation n).components.count = 1 :=
   RawGraphPresentation.ofClosedCircleFibration_components_count
-    (spaceForm n).manifold (prismHopfCircleFibration n)
+    (spaceForm n).manifold (QuaternionSpaceForm.prismHopfCircleFibration n)
 
 theorem prismRaw_no_pairing (n : ℕ) [NeZero n] :
     (prismHopfRawPresentation n).pairing.count = 0 :=
   RawGraphPresentation.ofClosedCircleFibration_pairing_count
-    (spaceForm n).manifold (prismHopfCircleFibration n)
+    (spaceForm n).manifold (QuaternionSpaceForm.prismHopfCircleFibration n)
 
 theorem prismProjectedHopf_proper_submersion (n : ℕ) [NeZero n]
     (x : (spaceForm n).Orbit) :
-    IsProperMap (prismProjectedHopf n) ∧
-      Function.Surjective (mfderiv (𝓡 3) (𝓡 2) (prismProjectedHopf n) x) :=
-  ⟨prismProjectedHopf_isProper n, prismProjectedHopf_mfderiv_surjective n x⟩
+    IsProperMap (QuaternionSpaceForm.prismProjectedHopf n) ∧
+      Function.Surjective (mfderiv (𝓡 3) (𝓡 2) (QuaternionSpaceForm.prismProjectedHopf n) x) :=
+  ⟨QuaternionSpaceForm.prismProjectedHopf_isProper n, QuaternionSpaceForm.prismProjectedHopf_mfderiv_surjective n x⟩
 
 theorem prismRaw_identity_conjugate (n : ℕ) [NeZero n] :
     Nonempty (RawGraphPresentation (NoCuts.carrier
