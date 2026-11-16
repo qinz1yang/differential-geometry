@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SphereInvolutionApplications
+public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.UnitSphereCover
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.SphereInvolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.UnitSphereMetric
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph

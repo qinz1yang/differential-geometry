@@ -20,12 +20,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 variable {X : Type*} [MetricSpace X]
 
-theorem simultaneous_mixed_prefix_excess_le (q p z v : X)
-    (hv : dist q v + dist v z = dist q z) :
-    0 ≤ dist q p + dist q v - dist p v ∧
-      dist q p + dist q v - dist p v ≤ dist q p + dist q z - dist p z := by
-  exact DifferentialGeometry.Topology.MetricSpace.prefix_excess_le q p z p v (by simp) hv
-
 theorem simultaneous_annular_prefix_model_angle (p q z u v : X)
     {κ a δ τ : ℝ} (hκ : 0 ≤ κ) (ha : 0 < a) (har : a ≤ dist q p)
     (hκr : κ * dist q p ≤ 1 / 3) (hqp : dist q z = dist q p)

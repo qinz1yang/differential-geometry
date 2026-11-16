@@ -23,4 +23,10 @@ theorem prefix_excess_le (q a b u v : X)
   rw [dist_comm a u] at h1
   constructor <;> linarith
 
+theorem prefix_excess_le_right (q a b v : X)
+    (hv : dist q v + dist v b = dist q b) :
+    0 ≤ dist q a + dist q v - dist a v ∧
+      dist q a + dist q v - dist a v ≤ dist q a + dist q b - dist a b :=
+  prefix_excess_le q a b a v (by simp) hv
+
 end DifferentialGeometry.Topology.MetricSpace

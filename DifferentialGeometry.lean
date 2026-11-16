@@ -6956,7 +6956,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalCh
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithRankBoundConsequences
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithZeroCurvature
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithZeroCurvatureConsequences
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalSheetTopology
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalization
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMarkerContribution
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMarkerRow
@@ -7642,11 +7641,8 @@ public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ProjectiveBand
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.PuncturedRP3ZeroModel
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.PuncturedRP3ZeroModelApplications
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SolidTorusZeroModel
-public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SpaceFormDescend
-public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SphereInvolutionApplications
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.TwistedZeroModels
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRow
-public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowEnds
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowSurface
 public import DifferentialGeometry.Geometry.Collapse.ZeroShellAlignment
 public import DifferentialGeometry.Geometry.Collapse.ZeroShellSplitting
@@ -13223,7 +13219,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Derivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DerivativeBoundRescale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DerivativeW1
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DextDriver
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DiagonalSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DiagonalSupplyTruncation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DisjointCapPush
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DisjointFamilySelection
@@ -29796,7 +29791,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SphereTwoHandle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.TorusSeam
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ModelsApplications
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MonodromyOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MonodromyOrientationApplications
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NeckCompression
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NestedBoundarySphereTransport

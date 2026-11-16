@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinZeroModelApplications
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.PuncturedRP3ZeroModelApplications
-public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowEnds
+public import DifferentialGeometry.Topology.VectorBundle.SphereBundleEnds
 
 @[expose] public section
 

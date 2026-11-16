@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Complex.OperatorNorm
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskRimApplications
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MonodromyOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.Monodromy
 public import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskBoundaryDiffeomorphism
 public import DifferentialGeometry.Topology.Manifold.AddCircle.CircleDiffeomorphism
 public import DifferentialGeometry.Topology.Manifold.AddCircle.DiffeomorphLift

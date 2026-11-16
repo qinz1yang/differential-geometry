@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelFlow
 public import DifferentialGeometry.Geometry.Bundle.TotalSpaceOpenDisk
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalOpenDiskBundle
 public import DifferentialGeometry.Geometry.Bundle.TotalSpaceSmul
-public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SpaceFormDescend
+public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
 public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
 public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
 public import DifferentialGeometry.Analysis.InnerProductSpace.RadialProjection

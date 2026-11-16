@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
 public import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
 public import DifferentialGeometry.Topology.Manifold.AddCircle.DiffeomorphLift
 public import DifferentialGeometry.Topology.Manifold.Diffeomorph.InverseFamily
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MonodromyOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.Monodromy
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Int.Defs
 import all Mathlib.Algebra.Group.Semigroup

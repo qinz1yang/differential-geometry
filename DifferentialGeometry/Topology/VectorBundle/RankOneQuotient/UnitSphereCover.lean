@@ -274,4 +274,33 @@ theorem contMDiff_unitSphere_val (h1 : finrank ℝ F = 1) :
 
 end Smooth
 
+section Package
+
+variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+  {B : Type*} [TopologicalSpace B] [ChartedSpace EB B] [IsManifold 𝓘(ℝ, EB) ∞ B]
+  {V : B → Type*} [TopologicalSpace (TotalSpace F V)]
+  [∀ b, NormedAddCommGroup (V b)] [∀ b, InnerProductSpace ℝ (V b)]
+  [FiberBundle F V] [VectorBundle ℝ F V]
+  [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, EB)] [IsContMDiffRiemannianBundle 𝓘(ℝ, EB) ∞ F V]
+
+theorem unitMap_package_of_diffeomorph {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM]
+    {HM : Type*} [TopologicalSpace HM] {IM : ModelWithCorners ℝ EM HM}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace HM M] (h1 : finrank ℝ F = 1)
+    (hp : IsLocalHomeomorph (fun z : {z : TotalSpace F V // ‖z.2‖ = 1} => z.val.proj))
+    (Φ : letI := coveringChartedSpace (H := EB) hp
+      M ≃ₘ⟮IM, 𝓘(ℝ, EB)⟯ {z : TotalSpace F V // ‖z.2‖ = 1}) :
+    ContMDiff IM (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) ∞ (fun x => (Φ x).val) ∧
+      (∀ x, ‖(Φ x).val.2‖ = 1) ∧ Function.Injective (fun x => (Φ x).val) ∧
+      (∀ z : TotalSpace F V, ‖z.2‖ = 1 → ∃ x, (Φ x).val = z) ∧
+      IsLocalDiffeomorph IM 𝓘(ℝ, EB) ∞ (fun x => (Φ x).val.proj) := by
+  let _ := coveringChartedSpace (H := EB) hp
+  let _ : IsManifold 𝓘(ℝ, EB) ∞ {z : TotalSpace F V // ‖z.2‖ = 1} := unitSphere_isManifold hp
+  refine ⟨(contMDiff_unitSphere_val (EB := EB) hp h1).comp Φ.contMDiff, fun x => (Φ x).property,
+    Subtype.val_injective.comp Φ.injective, fun z hz => ⟨Φ.symm ⟨z, hz⟩, by simp⟩,
+    fun x => IsLocalDiffeomorphAt.comp (P := B) 𝓘(ℝ, EB) (Φ.isLocalDiffeomorph x)
+      (isLocalDiffeomorph_unitSphere_proj (EB := EB) hp (Φ x))⟩
+
+end Package
+
 end DifferentialGeometry.Topology.VectorBundle.RankOneQuotient

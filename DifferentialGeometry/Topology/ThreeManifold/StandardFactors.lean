@@ -589,6 +589,38 @@ theorem projection_positive (x : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :
         G.manifold.orientation.orientation (G.projection x) :=
   G.smoothQuotient.positive x
 
+section OrbitLift
+
+variable {EN : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN]
+  {HN : Type*} [TopologicalSpace HN] {J : ModelWithCorners ℝ EN HN}
+  {N : Type*} [TopologicalSpace N] [ChartedSpace HN N]
+
+def orbitLift (f : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 → N)
+    (hf : ∀ x y, G.projection x = G.projection y → f x = f y) : G.Orbit → N :=
+  Quotient.lift f fun a b hab => hf a b (Quotient.sound hab)
+
+omit [TopologicalSpace N] in
+theorem orbitLift_projection (f : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 → N)
+    (hf : ∀ x y, G.projection x = G.projection y → f x = f y)
+    (x : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :
+    G.orbitLift f hf (G.projection x) = f x := rfl
+
+theorem contMDiffAt_orbitLift (f : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 → N)
+    (hf : ∀ x y, G.projection x = G.projection y → f x = f y)
+    (x : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) (hx : ContMDiffAt (𝓡 3) J ∞ f x) :
+    ContMDiffAt (𝓡 3) J ∞ (G.orbitLift f hf) (G.projection x) := by
+  have hl := G.projection_isLocalDiffeomorph x
+  have hc : ContMDiffAt (𝓡 3) J ∞ f (hl.localInverse (G.projection x)) := by
+    rw [hl.localInverse_left_inv hl.localInverse_mem_target]
+    exact hx
+  have h := hc.comp (G.projection x) hl.contMDiffAt_localInverse
+  apply h.congr_of_eventuallyEq
+  filter_upwards [hl.localInverse_eventuallyEq_right] with q hq
+  change G.orbitLift f hf q = G.orbitLift f hf (G.projection (hl.localInverse q))
+  rw [show G.projection (hl.localInverse q) = q from hq]
+
+end OrbitLift
+
 end SphericalSpaceFormGroup
 
 abbrev SphereTwoTimesCircle :=

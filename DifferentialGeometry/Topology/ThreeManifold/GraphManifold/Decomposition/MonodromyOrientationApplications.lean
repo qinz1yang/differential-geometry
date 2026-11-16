@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MonodromyOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.Monodromy
 
 @[expose] public section
 

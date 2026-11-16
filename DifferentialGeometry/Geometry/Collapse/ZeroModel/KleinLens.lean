@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.NormalOpenDiskBundle
 public import DifferentialGeometry.Geometry.Bundle.TotalSpaceSmul
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinParam
 public import DifferentialGeometry.Analysis.Complex.Argument
-public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SpaceFormDescend
+public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
 public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay

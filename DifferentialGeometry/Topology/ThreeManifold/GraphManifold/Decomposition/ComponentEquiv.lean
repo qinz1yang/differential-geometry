@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Edges
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MonodromyOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.Monodromy
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBundle
 
 @[expose] public section

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.CircleLiftField
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MonodromyOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.Monodromy
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeSublevelManifold
 public import DifferentialGeometry.Topology.Embedding.Diffeomorph
 public import DifferentialGeometry.Topology.Attachment.Defs

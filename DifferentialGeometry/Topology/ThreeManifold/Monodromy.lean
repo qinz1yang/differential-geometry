@@ -306,4 +306,19 @@ theorem monodromyDiffeomorph_preservesOrientation [ConnectedSpace M]
   change 0 < LinearMap.det A.toLinearMap
   rw [← hdet]
   exact hdetΦ
+
+theorem exists_monodromy_preservesOrientation [ConnectedSpace M]
+    (oM : ManifoldOrientation (𝓡∂ 3) M 3)
+    (p : M → Circle) (hp : ContMDiff (𝓡∂ 3) (𝓡 1) ∞ p)
+    (Φ : ℝ → (M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ M))
+    (hΦ : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 3)) (𝓡∂ 3) ∞ (fun x : ℝ × M => Φ x.1 x.2))
+    (hΦ0 : ∀ q, Φ 0 q = q) (hΦadd : ∀ s t q, Φ (s + t) q = Φ s (Φ t q))
+    (hΦp : ∀ t q, p (Φ t q) = Circle.exp t * p q)
+    (fibre : ClosedCell 2 → M) (hfibre : IsSmoothEmbedding (𝓡∂ 2) (𝓡∂ 3) ∞ fibre)
+    (hrange : range fibre = p ⁻¹' {1}) (o : ManifoldOrientation (𝓡∂ 2) (ClosedCell 2) 2) :
+    ∃ μ : ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ ClosedCell 2,
+      (∀ x, fibre (μ x) = Φ (2 * Real.pi) (fibre x)) ∧ μ.preservesOrientation o o :=
+  ⟨monodromyDiffeomorph hΦ hΦadd hΦp hfibre hrange,
+    fibre_monodromyDiffeomorph hΦ hΦadd hΦp hfibre hrange,
+    monodromyDiffeomorph_preservesOrientation oM hp hΦ hΦ0 hΦadd hΦp hfibre hrange o⟩
 end DifferentialGeometry.Topology.ThreeManifold

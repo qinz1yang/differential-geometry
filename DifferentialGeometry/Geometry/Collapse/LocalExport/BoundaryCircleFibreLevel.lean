@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCoreData
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleLevelChain
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalSheetTopology
+public import DifferentialGeometry.Topology.Proper.Embedding
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageLocalSheet
 public import DifferentialGeometry.Topology.Connected.LocallyConstant
 
