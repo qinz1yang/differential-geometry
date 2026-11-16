@@ -15,7 +15,7 @@ noncomputable section
 open Module Set
 open scoped InnerProductSpace
 
-namespace DifferentialGeometry.Geometry.Collapse.ZeroModel
+namespace DifferentialGeometry.Analysis
 
 theorem exists_pos_mem_iff_of_isolated_zero (P : AddSubgroup ℝ) {ε : ℝ} (hε : 0 < ε)
     (hdisc : ∀ t ∈ P, |t| < ε → t = 0) {t₀ : ℝ} (ht₀ : t₀ ∈ P) (ht₀0 : t₀ ≠ 0) :
@@ -317,4 +317,4 @@ theorem glide_free_plane_not_free_quotient :
     rw [he]
     exact hh1
 
-end DifferentialGeometry.Geometry.Collapse.ZeroModel
+end DifferentialGeometry.Analysis

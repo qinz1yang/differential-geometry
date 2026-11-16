@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.AdjustedScale
+public import DifferentialGeometry.Analysis.Calculus.WeightedBlendBounds
 public import DifferentialGeometry.Geometry.Collapse.ScaleComparisonBounds
 public import DifferentialGeometry.Geometry.Fibration.AdjustmentChoiceApplications
 public import DifferentialGeometry.Geometry.Fibration.FullMarkerContributors

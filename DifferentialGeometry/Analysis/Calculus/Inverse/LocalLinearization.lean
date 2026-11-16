@@ -15,7 +15,7 @@ noncomputable section
 open Set Function Filter
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+namespace DifferentialGeometry.Analysis
 
 theorem exists_endProfile {q : ℝ → ℝ} {δ : ℝ} (hδ : 0 < δ)
     (hq : ContDiffOn ℝ ∞ q (Ioo (-δ) δ)) (hq0 : q 0 = 0) (hd : 0 < deriv q 0) {a : ℝ}
@@ -138,4 +138,4 @@ theorem exists_endProfile_rim {q : ℝ → ℝ} {δ : ℝ} (hδ : 0 < δ) (hδ1 
   have := hmono ⟨le_rfl, ha.le⟩ hy hy.1
   rwa [hτ0] at this
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+end DifferentialGeometry.Analysis

@@ -14,7 +14,7 @@ noncomputable section
 open Set Function Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+namespace DifferentialGeometry.Analysis
 
 def neckProfile (a m₀ m₁ c₀ c₁ s : ℝ) : ℝ :=
   (c₁ + m₁ * s) + Real.smoothTransition ((s + a) / (2 * a)) * ((c₀ - c₁) + (m₀ - m₁) * s)
@@ -151,4 +151,4 @@ theorem exists_neckProfile (ha : 0 < a) (hm₀ : 0 < m₀) (hm₁ : 0 < m₁)
   · intro s hs
     exact neckProfile_of_le_neg ha hs
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+end DifferentialGeometry.Analysis

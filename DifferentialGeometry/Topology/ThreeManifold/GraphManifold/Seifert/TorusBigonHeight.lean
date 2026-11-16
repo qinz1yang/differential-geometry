@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigon
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonInnermost
+public import DifferentialGeometry.Analysis.Calculus.PeriodicLevelArc
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonLift
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonMinimal
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonTorus

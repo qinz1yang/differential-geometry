@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1HandleProductMap
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1HandleProductProfile
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.MonotoneGluing
 
 @[expose] public section
 

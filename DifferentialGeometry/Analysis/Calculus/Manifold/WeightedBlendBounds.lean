@@ -13,7 +13,7 @@ noncomputable section
 open Set Filter
 open scoped Topology Manifold
 
-namespace DifferentialGeometry.Geometry.Collapse.EdgeDisk
+namespace DifferentialGeometry.Analysis.Calculus
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {Hm : Type*} [TopologicalSpace Hm]
   {I : ModelWithCorners ℝ E Hm} {M : Type*} [TopologicalSpace M] [ChartedSpace Hm M]
@@ -96,4 +96,4 @@ theorem adjustedScale_slow_mfd (n : ∀ x : M, TangentSpace I x → ℝ) {ρ z �
       calc |mvfderiv I ρ x v| ≤ Λ * n x v := hρ' x v
         _ ≤ (1 + K₂ + K₁ * K₃) * Λ * n x v := by nlinarith
 
-end DifferentialGeometry.Geometry.Collapse.EdgeDisk
+end DifferentialGeometry.Analysis.Calculus

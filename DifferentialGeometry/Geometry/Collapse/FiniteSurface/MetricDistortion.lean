@@ -5,6 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 public import DifferentialGeometry.Geometry.Comparison.Distortion
 public import Mathlib.Algebra.Order.Star.Real
+public import DifferentialGeometry.Analysis.InnerProductSpace.OneAddInner
 
 @[expose] public section
 
@@ -82,43 +83,16 @@ theorem one_add_cos_metricComparisonAngle_lt {z₀ x x' : Z} {q : Z → ℝ} {δ
 
 end Metric
 
-theorem half_le_three_mul_of_equilateral {X : Type*} [PseudoMetricSpace X] {y₁ y₂ y₃ : X}
-    {q : X → ℝ} {δ : ℝ} (h₁₂ : dist y₁ y₂ = 1 / 2) (h₁₃ : dist y₁ y₃ = 1 / 2)
-    (h₂₃ : dist y₂ y₃ = 1 / 2) (d₁₂ : |dist (q y₁) (q y₂) - dist y₁ y₂| ≤ δ)
-    (d₁₃ : |dist (q y₁) (q y₃) - dist y₁ y₃| ≤ δ) (d₂₃ : |dist (q y₂) (q y₃) - dist y₂ y₃| ≤ δ) :
-    1 / 2 ≤ 3 * δ := by
-  rw [h₁₂] at d₁₂
-  rw [h₁₃] at d₁₃
-  rw [h₂₃] at d₂₃
-  exact DifferentialGeometry.Geometry.half_le_three_mul_of_equilateral
-    h₁₂ h₁₃ h₂₃ d₁₂ d₁₃ d₂₃
-
 section Directions
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-theorem norm_add_sq_lt_of_one_add_inner_lt {v w : V} {c : ℝ} (hv : ‖v‖ = 1) (hw : ‖w‖ = 1)
-    (h : 1 + inner ℝ v w < c) : ‖v + w‖ ^ 2 < 2 * c := by
-  rw [norm_add_sq_real, hv, hw]
-  linarith
-
-theorem norm_sub_lt_of_one_add_inner_lt {v v' w : V} {c : ℝ} (hv : ‖v‖ = 1) (hv' : ‖v'‖ = 1)
-    (hw : ‖w‖ = 1) (h : 1 + inner ℝ v w < c) (h' : 1 + inner ℝ v' w < c) :
-    ‖v - v'‖ < 2 * Real.sqrt (2 * c) := by
-  have h₁ : ‖v + w‖ < Real.sqrt (2 * c) :=
-    Real.lt_sqrt_of_sq_lt (norm_add_sq_lt_of_one_add_inner_lt hv hw h)
-  have h₂ : ‖v' + w‖ < Real.sqrt (2 * c) :=
-    Real.lt_sqrt_of_sq_lt (norm_add_sq_lt_of_one_add_inner_lt hv' hw h')
-  have hsub : v - v' = (v + w) - (v' + w) := by abel
-  rw [hsub]
-  linarith [norm_sub_le (v + w) (v' + w)]
-
 theorem inner_neg_lt_of_one_add_inner_lt {v v' w : V} {c : ℝ} (hc : c ≤ 1 / 32) (hv : ‖v‖ = 1)
     (hv' : ‖v'‖ = 1) (hw : ‖w‖ = 1) (h : 1 + inner ℝ v w < c) (h' : 1 + inner ℝ v' w < c) :
     inner ℝ (-v) v' < -(7 / 8) := by
-  have hlt := norm_sub_lt_of_one_add_inner_lt hv hv' hw h h'
+  have hlt := DifferentialGeometry.Analysis.norm_sub_lt_of_one_add_inner_lt hv hv' hw h h'
   have hc0 : 0 ≤ 2 * c := by
-    have := norm_add_sq_lt_of_one_add_inner_lt hv hw h
+    have := DifferentialGeometry.Analysis.norm_add_sq_lt_of_one_add_inner_lt hv hw h
     nlinarith [sq_nonneg ‖v + w‖]
   have hsq : ‖v - v'‖ ^ 2 < 8 * c := by
     have h0 : 0 ≤ ‖v - v'‖ := norm_nonneg _

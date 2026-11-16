@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
+public import DifferentialGeometry.Analysis.Calculus.Derivative.QuotientDifference
 public import DifferentialGeometry.Analysis.LinearAlgebra.Conorm
 
 @[expose] public section

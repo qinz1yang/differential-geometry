@@ -16,7 +16,7 @@ noncomputable section
 open Set Metric
 open scoped ContDiff Topology InnerProductSpace
 
-namespace DifferentialGeometry.Geometry.Fibration
+namespace DifferentialGeometry.Analysis
 
 open DifferentialGeometry.Analysis
 
@@ -117,9 +117,9 @@ theorem freeze_scale_bounds (ρ : V → ℝ) {Λ : NNReal}
   · exact freeze_scale_product_c1_le hρd hF hclose hd hvalue hDF
   · exact freeze_scale_quotient_c1_le hρd hu hsmall hclose hd huvalue hDu
 
-end DifferentialGeometry.Geometry.Fibration
+end DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.Geometry.Fibration
+namespace DifferentialGeometry.Analysis
 
 open DifferentialGeometry.Analysis
 open scoped _root_.Topology
@@ -147,4 +147,4 @@ theorem orthogonalBlocks_sparse_modulus {f : ∀ i, E → F i}
     simpa using h
   exact orthogonalBlocks_active_derivative_modulus hf D hD active hcard hA hB hfirst hsecond hz₁ hz₂
 
-end DifferentialGeometry.Geometry.Fibration
+end DifferentialGeometry.Analysis

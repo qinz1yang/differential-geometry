@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimCornerScale
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimEndProfile
+public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalLinearization
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimPartialOfImm
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimChart
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimParam

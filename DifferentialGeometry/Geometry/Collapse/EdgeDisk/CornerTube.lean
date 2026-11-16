@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.FaceIndependence
+public import DifferentialGeometry.Analysis.LinearAlgebra.RankTwoSurjective
 public import DifferentialGeometry.Topology.Manifold.InverseFunction
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Module.Prod

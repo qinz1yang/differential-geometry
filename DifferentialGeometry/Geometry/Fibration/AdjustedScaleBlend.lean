@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.AdjustedScaleManifold
+public import DifferentialGeometry.Analysis.Calculus.Manifold.WeightedBlendBounds
 public import DifferentialGeometry.Geometry.Fibration.AdjustedScaleInputs
 
 @[expose] public section

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.FlatTorusDescent
-public import DifferentialGeometry.Geometry.Collapse.ZeroModel.FlatTorusInvolutionLattice
+public import DifferentialGeometry.Analysis.InnerProductSpace.GlideLattice
 public import DifferentialGeometry.Geometry.Exponential.Flat.FlatTorusSmooth
 
 @[expose] public section

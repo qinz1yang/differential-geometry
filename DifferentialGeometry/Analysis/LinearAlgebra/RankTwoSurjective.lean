@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Collapse.EdgeDisk
+namespace DifferentialGeometry.Analysis.LinearAlgebra
 
 variable {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
 
@@ -64,4 +64,4 @@ theorem corner_base_pair_bijective [FiniteDimensional ℝ W] (hW : Module.finran
   rw [hfun]
   exact hbij
 
-end DifferentialGeometry.Geometry.Collapse.EdgeDisk
+end DifferentialGeometry.Analysis.LinearAlgebra

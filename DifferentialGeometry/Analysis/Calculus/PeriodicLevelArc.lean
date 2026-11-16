@@ -45,7 +45,7 @@ noncomputable section
 open Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Analysis
 
 def crossSet (g : ℝ → ℝ) : Set ℝ := {t | ∃ k : ℤ, g t = k}
 
@@ -265,4 +265,4 @@ theorem exists_minimal_upperArc (hg : Continuous g) (hper : ∀ t, g (t + 1) = g
 
 end Periodic
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Analysis

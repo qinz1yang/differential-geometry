@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimEndProfile
+public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalLinearization
 
 @[expose] public section
 

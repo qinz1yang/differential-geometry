@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.CutoffAdjustment
 public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentFactorization
-public import DifferentialGeometry.Geometry.Fibration.JointCutoffCalculus
+public import DifferentialGeometry.Analysis.Calculus.JointCutoffCalculus
 
 @[expose] public section
 

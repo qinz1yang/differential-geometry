@@ -1,8 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Fibration.JointCutoffCalculus
+public import DifferentialGeometry.Analysis.Calculus.JointCutoffCalculus
 public import DifferentialGeometry.Geometry.Fibration.GraphImageCoverage
-public import DifferentialGeometry.Geometry.Fibration.GraphRankAdjustment
+public import DifferentialGeometry.Analysis.Calculus.GraphRankAdjustment
 public import DifferentialGeometry.Analysis.ParameterSelection.AcyclicBounds
 
 @[expose] public section

@@ -13,7 +13,7 @@ noncomputable section
 open Set Function Filter
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+namespace DifferentialGeometry.Analysis
 
 def handleStep (c d t : ℝ) : ℝ := Real.smoothTransition ((t - c) / (d - c))
 
@@ -244,4 +244,4 @@ theorem exists_handleHeight {a : ℝ} (ha : 0 < a) (ha' : a < 1 / 2) {T₀ T₁ 
     rw [hb1, hb2]
     ring
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+end DifferentialGeometry.Analysis

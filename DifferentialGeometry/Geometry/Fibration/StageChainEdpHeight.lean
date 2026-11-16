@@ -1,7 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.FaceIndependence
+public import DifferentialGeometry.Analysis.LinearAlgebra.RankTwoSurjective
 public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
+public import DifferentialGeometry.Analysis.Calculus.Derivative.QuotientDifference
 public import DifferentialGeometry.Geometry.Fibration.EdgeBufferCollar
 public import DifferentialGeometry.Geometry.Fibration.EdgeScaleBounds
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks

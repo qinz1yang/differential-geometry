@@ -15,7 +15,7 @@ noncomputable section
 open Set Metric
 open scoped ContDiff Topology InnerProductSpace BigOperators
 
-namespace DifferentialGeometry.Geometry.Fibration
+namespace DifferentialGeometry.Analysis
 
 variable {V E H : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -114,9 +114,9 @@ theorem retained_projection_cutoff_adjustment_invariants {Z : Type*}
   · apply DifferentialGeometry.Analysis.ker_fderiv_le_ker_postcomp hf
     exact differentiableAt_id.add (hψ.smul (J.differentiableAt.comp (f x) hv))
 
-end DifferentialGeometry.Geometry.Fibration
+end DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.Geometry.Fibration
+namespace DifferentialGeometry.Analysis
 
 open DifferentialGeometry.Analysis
 
@@ -172,4 +172,4 @@ theorem nested_orthogonal_cutoff_factor (Q₂ Q₃ : Submodule ℝ H)
     (Submodule.starProjection_comp_starProjection_of_le hle).symm
     (φ ∘ Q₂.starProjection) φ rfl P
 
-end DifferentialGeometry.Geometry.Fibration
+end DifferentialGeometry.Analysis

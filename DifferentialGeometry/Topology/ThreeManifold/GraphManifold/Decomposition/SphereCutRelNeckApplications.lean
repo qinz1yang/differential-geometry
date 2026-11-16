@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Seams
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelNeck
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.AffineNeck
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup

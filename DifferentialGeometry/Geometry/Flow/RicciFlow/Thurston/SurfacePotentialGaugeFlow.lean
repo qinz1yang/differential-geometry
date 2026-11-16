@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.EquivariantRoundMetricNormalization
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowTimeShift
+public import DifferentialGeometry.Analysis.Calculus.TimeShift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceGradientFlowGauge
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
