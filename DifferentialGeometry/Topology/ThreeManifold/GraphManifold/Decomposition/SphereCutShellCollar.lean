@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereCut.CapCollar
+public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarCap
 
 @[expose] public section
 

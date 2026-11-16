@@ -14,7 +14,7 @@ open Bundle Manifold Set Function Module
 open scoped ContDiff Topology Manifold
 open DifferentialGeometry.Topology.Morse
 
-namespace DifferentialGeometry.Geometry.Collapse.ZeroModel
+namespace DifferentialGeometry.Topology.VectorBundle
 
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.VectorBundle
 
@@ -187,4 +187,4 @@ theorem exists_closedCell_diffeomorph_discCore_of_subsingleton [Subsingleton B] 
   · rw [hD x]
     exact hbd₀ (D.symm x)
 
-end DifferentialGeometry.Geometry.Collapse.ZeroModel
+end DifferentialGeometry.Topology.VectorBundle

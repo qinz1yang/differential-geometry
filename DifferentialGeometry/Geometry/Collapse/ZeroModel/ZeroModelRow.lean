@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SolidTorusZeroModel
-public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowPoint
+public import DifferentialGeometry.Topology.VectorBundle.DiscCoreClosedCell
 public import DifferentialGeometry.Topology.VectorBundle.CircleBase.OrthonormalFrameApplications
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowSurface
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph

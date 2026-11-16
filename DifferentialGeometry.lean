@@ -7673,7 +7673,6 @@ public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SphereInvolutionA
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.TwistedZeroModels
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRow
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowEnds
-public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowPoint
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowSurface
 public import DifferentialGeometry.Geometry.Collapse.ZeroShellAlignment
 public import DifferentialGeometry.Geometry.Collapse.ZeroShellSplitting
@@ -30829,7 +30828,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonMinimal
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonPush
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonTorus
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCollarStraightening
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveAnnulus
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveCrossing
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveRelative
@@ -30851,7 +30849,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.VertexGroupInjectiveClosed
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereCut.CapCollar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereInstances
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSummandConditional
@@ -31176,6 +31173,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.PieceLift
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.SeamExamples
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Sides
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Taming
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCollarStraightening
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
 public import DifferentialGeometry.Topology.ThreeManifold.TorusPresentation
 public import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
@@ -31290,6 +31288,7 @@ public import DifferentialGeometry.Topology.VanKampen.SurgeryKernelThin
 public import DifferentialGeometry.Topology.VanKampen.TorsionFreeCover
 public import DifferentialGeometry.Topology.VanKampen.TwoBoundaryCollars
 public import DifferentialGeometry.Topology.VanKampen.TwoCoverChain
+public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarCap
 public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarCover
 public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarRescale
 public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarRestriction
@@ -31310,6 +31309,7 @@ public import DifferentialGeometry.Topology.VectorBundle.ClosedDiscCompact
 public import DifferentialGeometry.Topology.VectorBundle.Compactness
 public import DifferentialGeometry.Topology.VectorBundle.DiscBundle
 public import DifferentialGeometry.Topology.VectorBundle.DiscBundle.Scaling
+public import DifferentialGeometry.Topology.VectorBundle.DiscCoreClosedCell
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreConnectedness
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
 public import DifferentialGeometry.Topology.VectorBundle.DiscRadiusDiffeomorph

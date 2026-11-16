@@ -21,7 +21,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 section Analysis
 
@@ -674,4 +674,4 @@ theorem exists_torusCollar_straightening {C : CompactCarrier.{u}}
     obtain ⟨z, hz, rfl⟩ := hmem
     exact (hεO z.1 z.2 ((hKXle z hz).trans_lt (half_lt_self hε))).2
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.ZeroLinkOneCore
-public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowPoint
+public import DifferentialGeometry.Topology.VectorBundle.DiscCoreClosedCell
 
 @[expose] public section
 

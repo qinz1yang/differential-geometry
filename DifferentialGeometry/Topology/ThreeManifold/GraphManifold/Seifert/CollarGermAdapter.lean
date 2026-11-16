@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorb
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplit
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCollarStraightening
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCollarStraightening
 public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Shrinking
 public import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
