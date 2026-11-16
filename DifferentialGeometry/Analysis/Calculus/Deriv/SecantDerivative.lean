@@ -71,4 +71,11 @@ theorem norm_deriv_sub_secant_le {F : Type*} [NormedAddCommGroup F] [NormedSpace
       _ = l * (K * l / 2) := by ring
   exact (mul_le_mul_iff_of_pos_left hl).mp h1
 
+theorem abs_deriv_sub_secant_le {f f' f'' : ℝ → ℝ} {K l : ℝ} (hl : 0 < l)
+    (hf : ∀ t ∈ Icc 0 l, HasDerivAt f (f' t) t) (hf' : ∀ t ∈ Icc 0 l, HasDerivAt f' (f'' t) t)
+    (hK : ∀ t ∈ Icc 0 l, |f'' t| ≤ K) : |f' 0 - (f l - f 0) / l| ≤ K * l / 2 := by
+  have h := norm_deriv_sub_secant_le (F := ℝ) hl hf hf'
+    (fun t ht => by simpa [Real.norm_eq_abs] using hK t ht)
+  simpa [Real.norm_eq_abs, div_eq_inv_mul, smul_eq_mul, mul_comm] using h
+
 end DifferentialGeometry.Analysis

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartDistanceContinuity
+public import DifferentialGeometry.Analysis.Calculus.ApproximatesLinearOn
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartJetsL1
 public import DifferentialGeometry.Analysis.Calculus.Inverse.InverseJets
 import all Mathlib.Algebra.Group.Basic

@@ -6136,12 +6136,10 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.ZeroDomainIn
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.ZeroLocalModel
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.ZeroLocalModelReduction
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCirclePlaneModelExistence
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.AffineHeight
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.AffineHeightDifferential
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.AffineHeightDual
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.BlockIsolation
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.ExactMarker
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.ModelBlock
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.RegisterBinding
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.RowConsequences
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportLists
@@ -7602,8 +7600,6 @@ public import DifferentialGeometry.Geometry.Collapse.SublevelCore.SoulDiscSublev
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.SoulSublevelType
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.SoulSublevelTypeApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.TransverseCore
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScale
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScaleApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScaleConeRadial
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScaleConeRadialApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScaleModel
@@ -12593,7 +12589,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterNormal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterScalarControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterSelectionCompatibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CentreTrace
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartDistanceContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartJetsL1
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartPullbackError
@@ -13584,7 +13579,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEvtLate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HFrontSlice
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLift
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLiftAux
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLiftMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLowAux
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLowMain
@@ -13714,7 +13708,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorStay
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InverseInvFunOn
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IooBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IteratedConditionalJointPrefixExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointCanonicalLateCore

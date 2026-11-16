@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.BlockIsolatio
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.Decomposition
 public import DifferentialGeometry.Topology.CompactIntervalPartition
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.ExactMarker
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.ModelBlock
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockModel
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportLists
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.TorusCollar
 

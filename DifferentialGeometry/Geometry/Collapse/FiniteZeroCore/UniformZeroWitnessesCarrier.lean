@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedR
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteModelBallsWithCarrier
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.NormalizedSequence
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScaleConeRadial
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScale
+public import DifferentialGeometry.Analysis.Calculus.UniformParameter
 
 @[expose] public section
 

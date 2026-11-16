@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLiftAux
+public import DifferentialGeometry.Analysis.Calculus.Real.Sqrt
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLift
 public import DifferentialGeometry.Geometry.Metric.Pullback.EmbeddingPullback
 public import DifferentialGeometry.Topology.Manifold.OpenEmbedding

@@ -2,7 +2,6 @@ module
 
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Topology.MetricSpace.ProperSpace
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeSublevelProfile
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.EnclosedSublevel
@@ -23,8 +22,6 @@ open DifferentialGeometry.Analysis
 section Algebra
 
 variable {Z : Type*}
-
-def edgeModelCore (F : Z → ℝ) : Z → ℝ := fun x => edgeSublevelProfile (F x)
 
 def edgeCoreSublevel (r F : Z → ℝ) (s : ℝ) : Set Z := {x | r x < 9 ∧ edgeModelCore F x ≤ s}
 
@@ -49,22 +46,6 @@ theorem abs_edgeModelCore_sub_lt (hμ : μ ≤ 1 / 100) (hFr : ∀ x, |F x - r x
     (hx : 21 / 10 ≤ r x) : |edgeModelCore F x - r x| < μ := by
   have h2 := two_lt_of_le_twentyOne hμ hFr hx
   simpa only [edgeModelCore, edgeSublevelProfile_eq_self (le_of_lt h2)] using hFr x
-
-theorem edgeModelCore_le_iff {s : ℝ} (hs : 2 ≤ s) {x : Z} :
-    edgeModelCore F x ≤ s ↔ F x ≤ s := by
-  have h := Set.ext_iff.mp
-    (sublevel_comp_of_monotone (Z := Z) (ψ := edgeSublevelProfile) monotone_edgeSublevelProfile
-      (fun t ht => edgeSublevelProfile_le_two ht)
-      (fun t ht => edgeSublevelProfile_eq_self ht) F hs) x
-  simpa only [edgeModelCore, Set.mem_ofPred_eq] using h
-
-theorem edgeModelCore_eq_iff {s : ℝ} (hs : 2 < s) {x : Z} :
-    edgeModelCore F x = s ↔ F x = s := by
-  have h := Set.ext_iff.mp
-    (level_comp_of_monotone (Z := Z) (ψ := edgeSublevelProfile) monotone_edgeSublevelProfile
-      (fun t ht => edgeSublevelProfile_le_two ht)
-      (fun t ht => edgeSublevelProfile_eq_self ht) F hs) x
-  simpa only [edgeModelCore, Set.mem_ofPred_eq] using h
 
 theorem edgeCoreSublevel_eq (hμ : μ ≤ 1 / 100) (hFr : ∀ x, |F x - r x| < μ) {s : ℝ}
     (hs : s ∈ Icc (3 : ℝ) 6) : edgeCoreSublevel r F s = {x | F x ≤ s} := by
@@ -107,16 +88,6 @@ end Algebra
 section Topology
 
 variable {Z : Type*} [TopologicalSpace Z] {r F : Z → ℝ} {μ : ℝ}
-
-theorem edgeModelCore_eventuallyEq_zero (hF : Continuous F) {x : Z} (hx : F x < 1) :
-    edgeModelCore F =ᶠ[𝓝 x] fun _ => (0 : ℝ) := by
-  filter_upwards [(isOpen_lt hF continuous_const).mem_nhds hx] with y hy
-  exact edgeSublevelProfile_eq_zero (le_of_lt hy)
-
-theorem edgeModelCore_eventuallyEq_self (hF : Continuous F) {x : Z} (hx : 2 < F x) :
-    edgeModelCore F =ᶠ[𝓝 x] F := by
-  filter_upwards [(isOpen_lt continuous_const hF).mem_nhds hx] with y hy
-  exact edgeSublevelProfile_eq_self (le_of_lt hy)
 
 theorem edgeModelCore_eqOn_zero (hF : Continuous F) (hμ : μ ≤ 1 / 100)
     (hFr : ∀ x, |F x - r x| < μ) :
@@ -220,19 +191,6 @@ theorem mvfderiv_edgeModelCore_ne_zero (hF : Continuous F) (hμ : μ ≤ 1 / 100
   linarith
 
 end Manifold
-
-theorem three_quarters_sub_two_mul_lt_inner {F' : Type*} [NormedAddCommGroup F']
-    [InnerProductSpace ℝ F'] {G v V : F'} {ε : ℝ} (hG : ‖G + v‖ < ε) (hV : ‖V‖ < 2)
-    (hvV : inner ℝ V v < -(3 / 4)) : 3 / 4 - 2 * ε < inner ℝ G V := by
-  have hsplit : inner ℝ G V = inner ℝ (G + v) V - inner ℝ v V := by
-    rw [inner_add_left]
-    ring
-  have hcs : -(‖G + v‖ * ‖V‖) ≤ inner ℝ (G + v) V :=
-    neg_le_of_abs_le (abs_real_inner_le_norm _ _)
-  have hprod : ‖G + v‖ * ‖V‖ ≤ ‖G + v‖ * 2 :=
-    mul_le_mul_of_nonneg_left (le_of_lt hV) (norm_nonneg _)
-  rw [hsplit, real_inner_comm V v]
-  linarith
 
 section Metric
 

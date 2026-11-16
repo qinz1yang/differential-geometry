@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Basic.ENNReal.Real
 public import Mathlib.Tactic
 
 @[expose] public section
@@ -19,5 +20,20 @@ theorem le_div_sqrt_two_of_sq_le {k r : ℝ} (hr : 0 < r)
   · have hnonneg : 0 ≤ r / Real.sqrt 2 :=
       div_nonneg hr.le (Real.sqrt_nonneg 2)
     linarith
+
+theorem ofReal_sqrt_le_two_mul (a b : ℝ) (h : a ≤ 2 * b) :
+    ENNReal.ofReal (Real.sqrt a) ≤ ((2 : NNReal) : ENNReal) * ENNReal.ofReal (Real.sqrt b) := by
+  have h1 : Real.sqrt a ≤ 2 * Real.sqrt b := by
+    calc Real.sqrt a ≤ Real.sqrt (2 * b) := Real.sqrt_le_sqrt h
+      _ = Real.sqrt 2 * Real.sqrt b := Real.sqrt_mul (by norm_num) b
+      _ ≤ 2 * Real.sqrt b := by
+        gcongr
+        rw [Real.sqrt_le_left (by norm_num)]
+        norm_num
+  calc ENNReal.ofReal (Real.sqrt a) ≤ ENNReal.ofReal (2 * Real.sqrt b) :=
+        ENNReal.ofReal_le_ofReal h1
+    _ = ((2 : NNReal) : ENNReal) * ENNReal.ofReal (Real.sqrt b) := by
+        rw [ENNReal.ofReal_mul (by norm_num)]
+        simp
 
 end DifferentialGeometry

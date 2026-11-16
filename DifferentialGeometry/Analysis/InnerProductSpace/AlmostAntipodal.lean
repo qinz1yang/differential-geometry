@@ -60,4 +60,16 @@ theorem angle_le_of_common_almost_antipode {u u' v : E} {ε : ℝ}
     ⟨angle_nonneg _ _, angle_le_pi _ _⟩ ⟨le_refl 0, Real.pi_pos.le⟩ hbound
   simpa only [sub_zero, abs_of_nonneg (angle_nonneg _ _)] using h
 
+theorem three_quarters_sub_two_mul_lt_inner {G v V : E} {ε : ℝ} (hG : ‖G + v‖ < ε)
+    (hV : ‖V‖ < 2) (hvV : ⟪V, v⟫_ℝ < -(3 / 4)) : 3 / 4 - 2 * ε < ⟪G, V⟫_ℝ := by
+  have hsplit : ⟪G, V⟫_ℝ = ⟪G + v, V⟫_ℝ - ⟪v, V⟫_ℝ := by
+    rw [inner_add_left]
+    ring
+  have hcs : -(‖G + v‖ * ‖V‖) ≤ ⟪G + v, V⟫_ℝ :=
+    neg_le_of_abs_le (abs_real_inner_le_norm _ _)
+  have hprod : ‖G + v‖ * ‖V‖ ≤ ‖G + v‖ * 2 :=
+    mul_le_mul_of_nonneg_left (le_of_lt hV) (norm_nonneg _)
+  rw [hsplit, real_inner_comm V v]
+  linarith
+
 end InnerProductGeometry

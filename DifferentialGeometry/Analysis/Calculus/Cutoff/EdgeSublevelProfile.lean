@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Real
+open Set Real Filter
 open scoped ContDiff NNReal
 
 namespace DifferentialGeometry.Analysis
@@ -154,6 +154,15 @@ theorem edgeSublevelProfile_le_iff {q s : ℝ} (hs : 2 ≤ s) : edgeSublevelProf
   · rw [edgeSublevelProfile_eq_self hq]
   · exact ⟨fun _ => hq.trans hs, fun _ => (edgeSublevelProfile_le_two hq).trans hs⟩
 
+theorem edgeSublevelProfile_eq_iff {q s : ℝ} (hs : 2 < s) : edgeSublevelProfile q = s ↔ q = s := by
+  rcases le_total 2 q with hq | hq
+  · rw [edgeSublevelProfile_eq_self hq]
+  · constructor
+    · intro h
+      linarith [edgeSublevelProfile_le_two hq]
+    · intro h
+      linarith
+
 theorem edgeSublevelProfile_eventuallyEq_self {q : ℝ} (hq : 2 < q) :
     edgeSublevelProfile =ᶠ[nhds q] id := by
   filter_upwards [Ioi_mem_nhds hq] with t ht using edgeSublevelProfile_eq_self (le_of_lt ht)
@@ -169,5 +178,27 @@ theorem exists_edgeSublevelProfile :
     fun _ hq => edgeSublevelProfile_eq_zero hq, fun _ hq => edgeSublevelProfile_eq_self hq,
     fun _ hq => ⟨edgeSublevelProfile_nonneg _, edgeSublevelProfile_le_two hq.2⟩,
     lipschitzWith_edgeSublevelProfile⟩
+
+def edgeModelCore {Z : Type*} (F : Z → ℝ) : Z → ℝ := fun x => edgeSublevelProfile (F x)
+
+theorem edgeModelCore_le_iff {Z : Type*} {F : Z → ℝ} {s : ℝ} (hs : 2 ≤ s) {x : Z} :
+    edgeModelCore F x ≤ s ↔ F x ≤ s :=
+  edgeSublevelProfile_le_iff hs
+
+theorem edgeModelCore_eq_iff {Z : Type*} {F : Z → ℝ} {s : ℝ} (hs : 2 < s) {x : Z} :
+    edgeModelCore F x = s ↔ F x = s :=
+  edgeSublevelProfile_eq_iff hs
+
+theorem edgeModelCore_eventuallyEq_zero {Z : Type*} [TopologicalSpace Z] {F : Z → ℝ}
+    (hF : Continuous F) {x : Z} (hx : F x < 1) :
+    edgeModelCore F =ᶠ[nhds x] fun _ => (0 : ℝ) := by
+  filter_upwards [(isOpen_lt hF continuous_const).mem_nhds hx] with y hy
+  exact edgeSublevelProfile_eq_zero (le_of_lt hy)
+
+theorem edgeModelCore_eventuallyEq_self {Z : Type*} [TopologicalSpace Z] {F : Z → ℝ}
+    (hF : Continuous F) {x : Z} (hx : 2 < F x) :
+    edgeModelCore F =ᶠ[nhds x] F := by
+  filter_upwards [(isOpen_lt continuous_const hF).mem_nhds hx] with y hy
+  exact edgeSublevelProfile_eq_self (le_of_lt hy)
 
 end DifferentialGeometry.Analysis

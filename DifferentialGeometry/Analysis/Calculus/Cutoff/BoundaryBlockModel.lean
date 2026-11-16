@@ -8,7 +8,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Function
+open Set Function Filter
+open scoped ContDiff Topology
 
 namespace DifferentialGeometry.Analysis
 
@@ -29,6 +30,16 @@ theorem hasFDerivAt_boundaryModelHeight (c R : ℝ) (A : E →L[ℝ] ℝ) (z₀ 
     ring
   rw [he]
   exact (R • A).hasFDerivAt.add_const _
+
+theorem continuous_boundaryModelHeight (c R : ℝ) (A : E →L[ℝ] ℝ) (z₀ : E) :
+    Continuous (boundaryModelHeight c R A z₀) :=
+  continuous_const.add (continuous_const.mul (A.continuous.comp (continuous_id.sub continuous_const)))
+
+theorem contDiff_boundaryModel (c R : ℝ) (A : E →L[ℝ] ℝ) (z₀ : E) :
+    ContDiff ℝ ∞ (boundaryModel c R A z₀) := by
+  have hh : ContDiff ℝ ∞ (boundaryModelHeight c R A z₀) :=
+    contDiff_const.add (contDiff_const.mul (A.contDiff.comp (contDiff_id.sub contDiff_const)))
+  exact (contDiff_boundaryBlock.comp hh).const_smul R⁻¹
 
 theorem differentiable_boundaryBlock : Differentiable ℝ boundaryBlock :=
   contDiff_boundaryBlock.differentiable (by simp)
@@ -142,6 +153,31 @@ theorem boundaryModel_value_error {P : ℝ} (hP : ∀ t, ‖fderiv ℝ boundaryB
     ‖R⁻¹ • boundaryBlock t - boundaryModel c R A z₀ z‖ ≤ P * ϑ :=
   (norm_smul_boundaryBlock_sub_model_le hP c hR A z₀ z t).trans
     (mul_le_mul_of_nonneg_left hval.le (nonneg_of_boundaryBlock_bound hP))
+
+theorem norm_inv_smul_boundaryBlock_sub_lt {R P θ : ℝ} (hR : 0 < R) (hP0 : 0 < P)
+    (hP : ∀ t, ‖fderiv ℝ boundaryBlock t‖ ≤ P) {s s' : ℝ} (hss : |s - s'| < R * θ) :
+    ‖R⁻¹ • boundaryBlock s - R⁻¹ • boundaryBlock s'‖ < P * θ := by
+  rw [← smul_sub, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hR)]
+  have h := norm_boundaryBlock_sub_le hP s s'
+  have h2 : P * |s - s'| < P * (R * θ) := mul_lt_mul_of_pos_left hss hP0
+  calc R⁻¹ * ‖boundaryBlock s - boundaryBlock s'‖ ≤ R⁻¹ * (P * |s - s'|) :=
+        mul_le_mul_of_nonneg_left h (inv_nonneg.mpr hR.le)
+    _ < R⁻¹ * (P * (R * θ)) := mul_lt_mul_of_pos_left h2 (inv_pos.mpr hR)
+    _ = P * θ := by field_simp
+
+theorem boundaryModel_snd_eventuallyEq (c R : ℝ) (A : E →L[ℝ] ℝ) (z₀ z : E)
+    (hz : boundaryModelHeight c R A z₀ z ∈ Ioo (30 : ℝ) 80) :
+    (fun y => (boundaryModel c R A z₀ y).2) =ᶠ[𝓝 z] fun _ => R⁻¹ := by
+  have hev := (continuous_boundaryModelHeight c R A z₀).continuousAt.preimage_mem_nhds
+    (Ioo_mem_nhds hz.1 hz.2)
+  filter_upwards [hev] with y hy
+  simp only [boundaryModel, Prod.smul_snd, boundaryBlock_snd, smul_eq_mul,
+    boundaryProfile_eq_one (Ioo_subset_Icc_self hy), mul_one]
+
+theorem hasFDerivAt_boundaryModel_snd_zero (c R : ℝ) (A : E →L[ℝ] ℝ) (z₀ z : E)
+    (hz : boundaryModelHeight c R A z₀ z ∈ Ioo (30 : ℝ) 80) :
+    HasFDerivAt (fun y => (boundaryModel c R A z₀ y).2) (0 : E →L[ℝ] ℝ) z :=
+  (hasFDerivAt_const R⁻¹ z).congr_of_eventuallyEq (boundaryModel_snd_eventuallyEq c R A z₀ z hz)
 
 theorem norm_fderiv_boundaryBlock_sub_le {P : ℝ}
     (hP2 : ∀ t, ‖fderiv ℝ (fderiv ℝ boundaryBlock) t‖ ≤ P) (s t : ℝ) :
