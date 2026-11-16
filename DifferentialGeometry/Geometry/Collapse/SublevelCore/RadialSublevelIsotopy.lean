@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.InnerProductSpace.BilinearConormalStability
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DirectionMargin
+public import DifferentialGeometry.Geometry.Comparison.Soul.DirectionMargin
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.GradientBand
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.RadialGraphIsotopy
 public import DifferentialGeometry.Geometry.Metric.Comparison.BufferedEmbedding

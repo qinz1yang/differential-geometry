@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Init
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryExtendAt
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefixTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTimeWindowContinuity
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.ScalarBoundPropagation
+public import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarBoundPropagation
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

@@ -18,7 +18,7 @@ noncomputable section
 
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open Bundle Set MeasureTheory
 open DifferentialGeometry.Geometry
@@ -175,6 +175,6 @@ theorem cylinderDeck_translation_total_volume_le
         (univ ×ˢ Ioo (-|c|) |c|) = _
       rw [Measure.prod_prod, Real.volume_Ioo, sub_neg_eq_add, ← two_mul, mul_comm]
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end

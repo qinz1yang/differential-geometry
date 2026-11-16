@@ -17,7 +17,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Riemannian
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -120,4 +120,4 @@ theorem exists_soul_strict_outward_tube [NoncompactSpace M]
       obtain ⟨V, -, -, hV⟩ := hfields r hr hrr₀
       exact ⟨fun x => V x, hV⟩)
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Riemannian

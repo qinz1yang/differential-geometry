@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.CurvatureScale
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.LocalBallRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
 public import DifferentialGeometry.Topology.ThreeManifold.EventData

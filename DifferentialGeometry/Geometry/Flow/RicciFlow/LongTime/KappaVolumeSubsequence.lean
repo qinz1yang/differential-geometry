@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.CurvatureScale
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Analysis.Calculus.SecondDifference
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.TracedRegion

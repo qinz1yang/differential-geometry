@@ -57,7 +57,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open Bundle _root_.Manifold Filter Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -241,6 +241,6 @@ theorem pointed_ball_volume_lower_of_expanding_radii
 
 end Pointed
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end

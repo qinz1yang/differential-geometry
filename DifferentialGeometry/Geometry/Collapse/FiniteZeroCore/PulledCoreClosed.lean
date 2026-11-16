@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Topology.Homotopy.Equiv
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCore
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DirectionMargin
+public import DifferentialGeometry.Geometry.Comparison.Soul.DirectionMargin
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs

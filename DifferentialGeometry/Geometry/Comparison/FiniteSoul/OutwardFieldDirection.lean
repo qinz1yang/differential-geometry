@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonOutwardDirection
+public import DifferentialGeometry.Geometry.Comparison.Soul.CommonOutwardDirection
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTube
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveHinge
 public import Mathlib.Order.CompletePartialOrder

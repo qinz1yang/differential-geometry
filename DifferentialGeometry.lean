@@ -6393,7 +6393,6 @@ public import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusConvergenceP
 public import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusNormBound
 public import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusPullback
 public import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusScaling
-public import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBallsApplications
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleCover
@@ -6482,7 +6481,6 @@ public import DifferentialGeometry.Geometry.Collapse.EdgePointRigidity
 public import DifferentialGeometry.Geometry.Collapse.EdgePrescribedGradientPinning
 public import DifferentialGeometry.Geometry.Collapse.EdgePrescribedGradientPinningApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgeQuotientModelDerivatives
-public import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChart
 public import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartRows
 public import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartUniform
@@ -6625,7 +6623,6 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SelectedCore
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SelectedCoreCompact
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SoulCarrierRechart
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SoulNormalFlowMap
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SoulStrictOutward
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SoulTubeBundleDataApplications
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelFaceTypes
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypeCompactness
@@ -7580,14 +7577,12 @@ public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CollarFieldTra
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CollarFieldTransferApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCore
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCoreApplications
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonOutwardDirection
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonOutwardField
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonOutwardFieldApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactSublevelType
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreSublevelIsotopy
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreTransfer
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DirectionMargin
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DiscCoreRow
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DiscCoreRowApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DiskCoreFlow
@@ -7650,7 +7645,6 @@ public import DifferentialGeometry.Geometry.Collapse.SublevelCore.SoulDiscSublev
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.SoulSublevelType
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.SoulSublevelTypeApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.TransverseCore
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformCollarApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScale
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScaleApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScaleConeRadial
@@ -8854,8 +8848,10 @@ public import DifferentialGeometry.Geometry.Comparison.SmallModelGeometry
 public import DifferentialGeometry.Geometry.Comparison.Soul.BoundarySupport
 public import DifferentialGeometry.Geometry.Comparison.Soul.BusemannLevels
 public import DifferentialGeometry.Geometry.Comparison.Soul.CheegerGromoll
+public import DifferentialGeometry.Geometry.Comparison.Soul.CommonOutwardDirection
 public import DifferentialGeometry.Geometry.Comparison.Soul.ConeSlice
 public import DifferentialGeometry.Geometry.Comparison.Soul.Defs
+public import DifferentialGeometry.Geometry.Comparison.Soul.DirectionMargin
 public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceEscape
 public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceField
 public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceGradient
@@ -8884,6 +8880,7 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.NormalOpenDiskBundle
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalTube
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalTubeInjectivity
+public import DifferentialGeometry.Geometry.Comparison.Soul.OutwardFieldCollar
 public import DifferentialGeometry.Geometry.Comparison.Soul.Point
 public import DifferentialGeometry.Geometry.Comparison.Soul.PointNormalBundle
 public import DifferentialGeometry.Geometry.Comparison.Soul.PositiveEuclidean
@@ -8944,6 +8941,7 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.SoulIsometricEmbeddi
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulRadialField
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulRetraction
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulShaving
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulStrictOutward
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulSubmanifold
 public import DifferentialGeometry.Geometry.Comparison.Soul.SpatialNeckAmbientTopology
 public import DifferentialGeometry.Geometry.Comparison.Soul.TubeDistance
@@ -9057,6 +9055,7 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.SequentialTrian
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.SharpDistanceSupport
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.SharpRadialHessian
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.SmallAngle
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.SmoothRankTwoReference
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceConvexity
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceDefectConvexity
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceSupport
@@ -9317,8 +9316,10 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.CompactSmallBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.CompleteSupportMeetingMultiplicitySol
 public import DifferentialGeometry.Geometry.Comparison.Volume.ConvexBoundaryPolarComparison
 public import DifferentialGeometry.Geometry.Comparison.Volume.ConvexBoundaryPolarComparisonApplications
+public import DifferentialGeometry.Geometry.Comparison.Volume.CrossModelNoncollapse
 public import DifferentialGeometry.Geometry.Comparison.Volume.CutTime
 public import DifferentialGeometry.Geometry.Comparison.Volume.Cylinder
+public import DifferentialGeometry.Geometry.Comparison.Volume.CylinderTranslationSlab
 public import DifferentialGeometry.Geometry.Comparison.Volume.DiffeomorphVolume
 public import DifferentialGeometry.Geometry.Comparison.Volume.DyadicBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.EnlargedBallPackingRow
@@ -9368,7 +9369,10 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.NormalJacobianLapl
 public import DifferentialGeometry.Geometry.Comparison.Volume.NormalJacobianTransport
 public import DifferentialGeometry.Geometry.Comparison.Volume.Packing
 public import DifferentialGeometry.Geometry.Comparison.Volume.PointedAVR
+public import DifferentialGeometry.Geometry.Comparison.Volume.PointedBallVolumeLower
+public import DifferentialGeometry.Geometry.Comparison.Volume.PointedBallVolumeUpper
 public import DifferentialGeometry.Geometry.Comparison.Volume.PointedConvergence
+public import DifferentialGeometry.Geometry.Comparison.Volume.PointedHalfEuclideanScale
 public import DifferentialGeometry.Geometry.Comparison.Volume.PointedLimitAVR
 public import DifferentialGeometry.Geometry.Comparison.Volume.PointedRicci
 public import DifferentialGeometry.Geometry.Comparison.Volume.PolarCoordinates
@@ -9703,6 +9707,7 @@ public import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantFour
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantTwoTensor
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.Higher
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.Iterated
+public import DifferentialGeometry.Geometry.Connection.MetricTrace.IteratedCovariantCalculus
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.LineSplit
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.Naturality
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.NormBound
@@ -10043,6 +10048,8 @@ public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciQuadraticForm
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciRiemannNorm
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciUpper
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
+public import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarBoundPropagation
+public import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarDecayCompactControl
 public import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarGradient
 public import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNonnegative
 public import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
@@ -10142,6 +10149,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.U
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.Curvature
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.DifferentiatedPalatini
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.FirstDerivativeDecomposition
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.PalatiniDifference
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.RicciPalatini
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.RicciTelescope
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.CurvatureNullity
@@ -10212,6 +10220,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Basic
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Convergence
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Restriction
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Stability
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRicciContraction
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRounding
 public import DifferentialGeometry.Geometry.Curvature.Curve
@@ -11419,7 +11428,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Un
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Curvature.UniformActionBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.DeTurck.RHSFirstDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Grid.Regularity
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.JetComparison.PalatiniDifference
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.JetComparison.PalatiniFirstDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.JetComparison.ReverseSecondDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.JetComparison.ThirdCovariantDerivative
@@ -11578,7 +11586,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Ti
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TimeJetConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.PositiveTimeSlice
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.PositiveTimeSliceApplications
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.ScalarBoundPropagation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.CurvatureDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Estimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Local
@@ -16170,7 +16177,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CompactnessFrontierReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ComparisonTimeJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ConstantRank
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CrossModelNoncollapse
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CrossModelTimeJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureNormalization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureRank
@@ -16191,7 +16197,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderScalarNormalization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderTimeErrorJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderTimeJetStability
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderTranslationSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylindricalComparisonRestriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.DiagonalCoverModel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.DiagonalCylinderDistance
@@ -16206,7 +16211,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.FlowLayerAncientLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ForwardFlatness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.GaussianShrinkerMass
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HalfEuclideanScale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HalfLinePoleEndpointAffineSupport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HalfLinePoleEndpointSemiconcavity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HarnackLimit
@@ -16279,8 +16283,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OrdinaryMetricJetFormula
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PhysicalSpeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedBallVolumeConvergence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedBallVolumeLower
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedBallVolumeUpper
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedBufferedCurvatureJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedChartJetBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedCurveEnergyBound
@@ -16446,7 +16448,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SameManifoldWindowCompactness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SameManifoldWindowLimitGlue
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ScalarBoundAdditiveDistance
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ScalarDecayCompactControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ScalarPositive
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ScalarProfile
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ScalarScaleComparison
@@ -22214,7 +22215,6 @@ public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowDecayEstimates
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtensionProduct
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtensionSlice
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowHessianLinearity
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowIteratedCovariantCalculus
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowIteratedCovariantEvolution
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowIteratedCovariantRegularity
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowLaplacianCommutator

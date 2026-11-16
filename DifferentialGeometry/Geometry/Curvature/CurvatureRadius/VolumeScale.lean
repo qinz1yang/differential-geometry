@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Basic
 public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNorm
 public import DifferentialGeometry.Geometry.Measure.RiemannianBallVolume
 public import DifferentialGeometry.Geometry.Metric.Distance.Neighborhood
-public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 public import DifferentialGeometry.Geometry.Metric.SectionalFromCurvatureBound
 
 @[expose] public section
@@ -16,8 +15,9 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.TensorLieDeriv Bundle
 open Filter Set
+open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff ENNReal Topology
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Riemannian
 universe u
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -102,13 +102,14 @@ theorem curvatureDerivativesControlled_mono_threshold
   intro p w r hw₂ hwc hr hrR hv k hk q hq
   exact h p w r (hw.trans hw₂) hwc hr hrR hv k hk q hq
 
-theorem volumeCollapsedAtCurvatureScale_of_curvatureRadius_eq_top {W : DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.{u}} (g : SmoothRiemannianMetric W.model W.Carrier)
-    (w : ℝ) (p : W.Carrier) (h : curvatureRadius g p = ⊤) :
+omit [CompleteSpace E] in
+theorem volumeCollapsedAtCurvatureScale_of_curvatureRadius_eq_top (g : SmoothRiemannianMetric I M)
+    (w : ℝ) (p : M) (h : curvatureRadius g p = ⊤) :
     volumeCollapsedAtCurvatureScale g w p := by
   intro r _ hr
   exact False.elim (ENNReal.ofReal_ne_top (h.symm.trans hr).symm)
 
-theorem curvatureDerivativesControlled_mono_control {W : DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
+theorem curvatureDerivativesControlled_mono_control {g : SmoothRiemannianMetric I M}
     {K : ℕ} {A A' : ℝ → ℝ} {w₀ : ℝ}
     (hAA' : ∀ w, A w ≤ A' w) (h : curvatureDerivativesControlled g K A w₀) :
     curvatureDerivativesControlled g K A' w₀ := by
@@ -116,15 +117,15 @@ theorem curvatureDerivativesControlled_mono_control {W : DifferentialGeometry.To
   exact (h p w r hw hwupper hr hR hvol k hk q hq).trans
     (mul_le_mul_of_nonneg_right (hAA' w) (inv_nonneg.mpr (pow_nonneg hr.le _)))
 
-theorem curvatureDerivativesControlled_anti_order {W : DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
+theorem curvatureDerivativesControlled_anti_order {g : SmoothRiemannianMetric I M}
     {K K' : ℕ} {A : ℝ → ℝ} {w₀ : ℝ}
     (hKK' : K' ≤ K) (h : curvatureDerivativesControlled g K A w₀) :
     curvatureDerivativesControlled g K' A w₀ := by
   intro p w r hw hwupper hr hR hvol k hk q hq
   exact h p w r hw hwupper hr hR hvol k (hk.trans hKK') q hq
 
-theorem volumeCollapsedAtCurvatureScale_iff_toReal {W : DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
-    {w : ℝ} {p : W.Carrier} (hfinite : curvatureRadius g p ≠ ⊤) :
+theorem volumeCollapsedAtCurvatureScale_iff_toReal {g : SmoothRiemannianMetric I M}
+    {w : ℝ} {p : M} (hfinite : curvatureRadius g p ≠ ⊤) :
     volumeCollapsedAtCurvatureScale g w p ↔
       ballVolume g p (curvatureRadius g p).toReal ≤
         ENNReal.ofReal (w * (curvatureRadius g p).toReal ^ 3) := by
@@ -138,4 +139,4 @@ theorem volumeCollapsedAtCurvatureScale_iff_toReal {W : DifferentialGeometry.Top
       positivity
     rwa [hreal] at h
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Riemannian

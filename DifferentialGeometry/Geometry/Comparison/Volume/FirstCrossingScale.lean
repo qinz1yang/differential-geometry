@@ -5,7 +5,7 @@ public import Mathlib.Topology.Order.AtTopBotIxx
 public import DifferentialGeometry.Analysis.Calculus.FirstPositiveCrossing
 public import DifferentialGeometry.Analysis.Integration.Measure.NormalizedHausdorffMeasure
 public import DifferentialGeometry.Analysis.Integration.Measure.OpenSubtypeBall
-public import DifferentialGeometry.Geometry.Collapse.CurvatureScale
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 public import DifferentialGeometry.Geometry.Comparison.Volume.SmallBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.SmallRadius
 

@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
@@ -62,6 +62,6 @@ theorem tensor_noncollapsed_pullbackMetricCross
   obtain ⟨z, hz, rfl⟩ := hy
   simpa only [DifferentialGeometry.Geometry.Curvature.metricRmNormSq_pullbackCross] using hcurvature z hz
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end

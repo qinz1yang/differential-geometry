@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciUpper
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ScalarDecayCompactControl
+public import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarDecayCompactControl
 public import DifferentialGeometry.Geometry.Neck.ModelWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Topology.Order.LeftRightNhds
-public import DifferentialGeometry.Geometry.Collapse.CurvatureScale
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 
 @[expose] public section
 

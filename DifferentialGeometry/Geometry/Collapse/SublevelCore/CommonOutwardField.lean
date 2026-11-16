@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonOutwardDirection
+public import DifferentialGeometry.Geometry.Comparison.Soul.CommonOutwardDirection
 
 @[expose] public section
 

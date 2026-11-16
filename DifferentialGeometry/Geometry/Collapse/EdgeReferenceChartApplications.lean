@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
-public import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChart
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.SmoothRankTwoReference
 public import DifferentialGeometry.Geometry.Collapse.LocalGradientLipschitz
 public import DifferentialGeometry.Geometry.Metric.TangentNorm
 public import DifferentialGeometry.Geometry.Metric.Approximation.PlaneReferenceRadius

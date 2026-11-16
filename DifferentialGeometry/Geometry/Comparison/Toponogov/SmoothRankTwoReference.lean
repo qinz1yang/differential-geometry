@@ -20,7 +20,7 @@ open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.MetricGeometry
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -313,4 +313,4 @@ theorem edgeReferenceCoordinates_covector_gradient
 
 end Covector
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison.Toponogov

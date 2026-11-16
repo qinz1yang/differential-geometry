@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciUpper
 public import DifferentialGeometry.Geometry.Comparison.Volume.AsymptoticVolumeRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AdditiveDistance
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedBallVolumeLower
+public import DifferentialGeometry.Geometry.Comparison.Volume.PointedBallVolumeLower
 public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 
 @[expose] public section

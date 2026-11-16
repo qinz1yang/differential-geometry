@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoti
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open Bundle _root_.Manifold Filter Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -98,6 +98,6 @@ theorem exists_halfEuclideanScales_tendsto_zero
 
 end VaryingPointed
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end

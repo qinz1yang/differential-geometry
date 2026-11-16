@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.CrossModelCurvatureTransport
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderTranslationSlab
+public import DifferentialGeometry.Geometry.Comparison.Volume.CylinderTranslationSlab
 public import DifferentialGeometry.Geometry.Curvature.ProductCurvature
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBasic

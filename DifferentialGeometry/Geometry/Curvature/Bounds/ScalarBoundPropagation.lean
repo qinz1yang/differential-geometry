@@ -19,7 +19,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.Geometry.Curvature
 
 theorem scalar_le_of_forward_ball_bound
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -223,4 +223,4 @@ theorem scalar_le_of_capWindow_dichotomy
       (mul_le_mul_of_nonneg_left hcoef hA0.le) hRn.le
     linarith only [h, hQL, hupper]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.Geometry.Curvature

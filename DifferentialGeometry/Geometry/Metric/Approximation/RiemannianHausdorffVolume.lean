@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Matrix.Order
 public import DifferentialGeometry.Analysis.Integration.Measure.LocalRestriction
 public import DifferentialGeometry.Analysis.Integration.Measure.NormalizedHausdorffMeasure
-public import DifferentialGeometry.Geometry.Collapse.CurvatureScale
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 public import DifferentialGeometry.Geometry.Metric.ChartDistanceComparison
 
 @[expose] public section

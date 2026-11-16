@@ -34,7 +34,7 @@ open DifferentialGeometry.Geometry.Curvature
    smoothExtensionTangent_eq vec5)
 
 namespace DifferentialGeometry
-namespace RicciFlow
+namespace Geometry.Curvature
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -281,5 +281,5 @@ theorem curvCovDerivOf_sub_base (gB g₀ : SmoothRiemannianMetric I M)
   simp only [palSec]
   abel
 
-end RicciFlow
+end Geometry.Curvature
 end DifferentialGeometry

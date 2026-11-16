@@ -15,7 +15,8 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Operator
 
-namespace DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -89,4 +90,4 @@ theorem inner_gradientFun_pos_of_lipschitz_sub_dist (g : SmoothRiemannianMetric 
   have h := sub_mul_le_mvfderiv_of_lipschitz_sub_dist (I := I) g hEnorm hpq hF hlip hZB hdir
   linarith
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison.Soul

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Metric.Measure.PartialDiffeomorph
 public import DifferentialGeometry.Geometry.Metric.Gluing
 public import DifferentialGeometry.Geometry.Comparison.Volume.PointedAVR
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedBallVolumeUpper
+public import DifferentialGeometry.Geometry.Comparison.Volume.PointedBallVolumeUpper
 public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 import DifferentialGeometry.Geometry.Comparison.Volume.PointedAVR
 import all Mathlib.Algebra.Algebra.Rat

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowIteratedCovariantCalculus
+public import DifferentialGeometry.Geometry.Connection.MetricTrace.IteratedCovariantCalculus
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDerivative
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Rough

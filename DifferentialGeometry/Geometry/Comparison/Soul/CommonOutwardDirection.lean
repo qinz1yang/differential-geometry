@@ -16,7 +16,8 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 theorem lt_neg_half_of_remote_two_hinge {D r R a β c κ z : ℝ} (hD : 0 ≤ D)
     (hr : 10 * (D + 1) ≤ r) (hR : 7 * r ≤ R) (har : |a - r| ≤ D) (ha : 0 < a) (hβ : 0 < β)
@@ -160,4 +161,4 @@ theorem exists_common_outward_direction
   rw [g.symm] at hvw
   linarith
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison.Soul

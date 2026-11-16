@@ -15,7 +15,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -67,4 +68,4 @@ theorem outwardField_uniform_collar_on_annulus
       (fun q hq v hv => (hX q hq.1 v hv.1 hv.2).trans_lt (by norm_num))
   exact ⟨R₁, hR₁, X, α, B, hα, hB, U, hU, hC₀U, hUc, fun q hq => (hUsub hq).1, hbounds⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison.Soul

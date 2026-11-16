@@ -15,7 +15,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Curvature
 
 open Bundle _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
@@ -132,6 +132,6 @@ theorem metricScalar_sSup_bounds_of_decay
     le_csSup hbounded ⟨x, rfl⟩
   exact ⟨(hscalar p).trans (hupper p), hupper⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Curvature
 
 end

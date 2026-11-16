@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SoulStrictOutward
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulStrictOutward
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointOutwardNormalFlow
 
 @[expose] public section
