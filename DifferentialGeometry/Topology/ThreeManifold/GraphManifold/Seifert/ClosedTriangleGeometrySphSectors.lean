@@ -60,7 +60,7 @@ theorem mem_apexDisc_one {z : ℂ} (hz : z ∈ discOneR K (radOne K)) :
   · rw [K.σ.eps_of_sph K.hσ]
     have := hz.1
     simpa using this
-  · rw [disc_of_sph K.hσ, ← norm_rotOne_eq]
+  · rw [disc_of_sph K.hσ, ← SphLayout.norm_rotOne]
     exact lt_of_lt_of_le hz.2 (radOne_le_apex K)
 
 theorem mem_apexDisc_two {z : ℂ} (hz : z ∈ discTwoR K (radTwo K)) :
@@ -69,7 +69,7 @@ theorem mem_apexDisc_two {z : ℂ} (hz : z ∈ discTwoR K (radTwo K)) :
   · rw [K.σ.eps_of_sph K.hσ]
     have := hz.1
     simpa using this
-  · rw [disc_of_sph K.hσ, ← norm_rotTwo_eq]
+  · rw [disc_of_sph K.hσ, ← SphLayout.norm_rotTwo]
     exact lt_of_lt_of_le hz.2 (radTwo_le_apex K)
 
 theorem re_f_of_mem_discOne {z : ℂ} (hz : z ∈ discOneR K (radOne K)) : 1 ≤ (K.D.f z).re := by

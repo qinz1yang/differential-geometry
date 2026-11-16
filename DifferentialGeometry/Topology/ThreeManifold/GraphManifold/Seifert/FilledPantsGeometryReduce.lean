@@ -350,7 +350,7 @@ theorem exists_foldRel_of_discTwo {y : ModelCoordinates} (hy : zOf y ∈ discTwo
     ∃ y₀, zOf y₀ ∈ σ.domain ∧
       FoldRel (coordinateModelMetric .hyperbolicProduct) (foldDomain C m₁ m₂ D hθ₁ hθ₂)
         (foldMap C m₁ m₂ hk D hθ₁ hθ₂) y y₀ := by
-  have hθpos : 0 < σ.θ₂ := θ₂_pos hθ₂
+  have hθpos : 0 < σ.θ₂ := σ.θ₂_pos_of_mul_eq_pi hθ₂
   obtain ⟨j, j₀, hj₀, hexp⟩ := exp_round hθ₂ (p₂_ne_zero hθ₂)
     (arg (exp (σ.θ₂ * I) * coneDisc σ.vertexTwo (zOf y))) 0
   obtain ⟨hd₁, hη₁⟩ := screwTwo_iter C m₁ m₂ D hθ₂ hy j

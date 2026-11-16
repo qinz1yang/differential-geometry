@@ -21,7 +21,7 @@ theorem exists_finite_fundamentalGroup_of_closed_three_cones (hclosed : d.ports 
     (hcones : d.cones.length = 3) (hchi : 0 < d.orbChi) :
     ∃ p : B.presentation.components.piece (B.piece none),
       Finite (FundamentalGroup W.Carrier (B.productToCarrier p)) := by
-  let hk := d.closedThreeCones_kind hclosed hcones
+  let hk := d.k_eq_three_of_closedTriangle hclosed hcones
   obtain ⟨b, β, hgen, hboundary⟩ :=
     B.product.base.exists_closedTriangleBoundaryGeneratorsOfKind hk
   let a := fun j => DifferentialGeometry.Topology.markedMap

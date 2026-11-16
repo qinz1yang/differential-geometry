@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphTube
 public import DifferentialGeometry.Analysis.Calculus.Complex.TubeLift
 public import DifferentialGeometry.Analysis.Calculus.Complex.ProductLift
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphApex
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphPolar
 import all Mathlib.Algebra.Algebra.Rat
 import all Mathlib.Algebra.CharZero.Defs
@@ -90,12 +91,6 @@ theorem rotTwo_conj_sph {σ : CompactShape} (hσ : σ.curv = .spherical) (z : �
   rw [rotTwo_eq_of_sph hσ, rotTwo_eq_of_sph hσ, discV_conj_of_real (CompactShape.conj_vertexTwo_sph σ),
     map_mul, map_neg, hc]
   linear_combination (conj (discV σ.vertexTwo z)) * e
-
-theorem apexOneS_refl_one {σ : CompactShape} (hσ : σ.curv = .spherical) (z : ℂ) :
-    CompactShape.sphApexOne σ (σ.refl 1 z) = conj (CompactShape.sphApexOne σ z) := by
-  unfold CompactShape.sphApexOne
-  rw [CompactShape.rotOne_refl_one_sph hσ]
-  simp only [map_add, map_div₀, map_pow, map_ofNat]
 
 theorem apexTwoS_conj {σ : CompactShape} (hσ : σ.curv = .spherical) (z : ℂ) :
     CompactShape.sphApexTwo σ (conj z) = conj (CompactShape.sphApexTwo σ z) := by
@@ -382,7 +377,7 @@ theorem betaTwo_conj {z : ℂ} (hre : (CompactShape.sphApexTwo K.σ z).re < 3 / 
 theorem betaOne_refl_one {z : ℂ} (hre : -(3 / 2) < (CompactShape.sphApexOne K.σ z).re)
     (hz : 1 + conj K.σ.vertexOne * z ∈ slitPlane) :
     K.betaOne (K.σ.refl 1 z) = -K.betaOne z + K.phase.e := by
-  have ha : CompactShape.sphApexOne K.σ (K.σ.refl 1 z) = conj (CompactShape.sphApexOne K.σ z) := apexOneS_refl_one K.hσ z
+  have ha : CompactShape.sphApexOne K.σ (K.σ.refl 1 z) = conj (CompactShape.sphApexOne K.σ z) := CompactShape.sphApexOne_refl_one K.hσ z
   simp only [betaOne, betaHatOne, ha, phaseArg_conj_of_lt hre, K.psi_vertexOne_refl_one hz]
   have hℓ := K.ℓ_ne
   field_simp

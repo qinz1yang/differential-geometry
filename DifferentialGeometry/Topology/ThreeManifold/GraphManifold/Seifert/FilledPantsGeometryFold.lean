@@ -405,7 +405,7 @@ theorem surjective_foldMap (hall : ∀ m, m = m₁ ∨ m = m₂) (x : W.pieceInt
   have hv2 := f_vertexTwo D hθ₂
   rcases C.exists_puncturedChart_eq hk hj hp x with ⟨y, hy, rfl⟩ | ⟨m, w, rfl⟩
   · obtain ⟨h3, h1, h2⟩ := norm_lt_three_of_puncturedDomain C m₁ m₂ hk hc₁ hc₂ hall hy
-    have hbase : y.1 ∈ σ.base := ⟨h3, fun h => absurd h (θ₂_pos hθ₂).ne'⟩
+    have hbase : y.1 ∈ σ.base := ⟨h3, fun h => absurd h (σ.θ₂_pos_of_mul_eq_pi hθ₂).ne'⟩
     obtain ⟨z, hz, hzf⟩ := foldExt_surjOn hreal D.bijOn_f hbase
     rcases σ.mem_domain_iff.1 hz with hT | hT
     · rw [σ.foldExt_of_mem_triangle D.f hT] at hzf

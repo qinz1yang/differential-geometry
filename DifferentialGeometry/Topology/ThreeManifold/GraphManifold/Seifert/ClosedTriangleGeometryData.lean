@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Thurston.Models.ConeModel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleData
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
@@ -42,17 +43,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 namespace SeifertData
 
 variable (d : SeifertData)
-
-theorem normals_eq_nil_of_closedTriangle (hc : d.ports = 0) (h3 : d.cones.length = 3) :
-    d.normals = [] := by
-  have h := d.ports_add_length_add_length
-  have hk := d.k_le_three
-  exact List.eq_nil_of_length_eq_zero (by omega)
-
-theorem k_eq_three_of_closedTriangle (hc : d.ports = 0) (h3 : d.cones.length = 3) : d.k = 3 := by
-  have h := d.ports_add_length_add_length
-  have hk := d.k_le_three
-  omega
 
 theorem fillingCount_eq_cones_of_closedTriangle (hc : d.ports = 0) (h3 : d.cones.length = 3) :
     d.fillingCount = d.cones.length := by

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldBijective
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShapeAngles
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Algebra.AddConstMap.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Biproducts
@@ -248,13 +249,6 @@ theorem p₂_ne_zero : p₂ ≠ 0 := by
   simp only [Nat.cast_zero, mul_zero] at hθ₂
   exact Real.pi_ne_zero hθ₂.symm
 
-include hθ₂ in
-theorem θ₂_pos : 0 < σ.θ₂ := by
-  rcases σ.θ₂_nonneg.lt_or_eq with h | h
-  · exact h
-  · rw [← h, zero_mul] at hθ₂
-    exact absurd hθ₂.symm Real.pi_ne_zero
-
 include hθ₁ in
 theorem f_vertexOne : D.f σ.vertexOne = 3 / 2 := by
   rw [(D.f_apexOne p₁ hθ₁).self_of_nhds, σ.coneApexOne_vertexOne (p₁_ne_zero hθ₁)]
@@ -396,7 +390,7 @@ def wallZeroSet : Set ℂ := (fun y : ℝ => (y : ℂ) * I) '' Ioi σ.vertexTwo.
 
 include hθ₂ in
 theorem wallZeroSet_eq : wallZeroSet (σ := σ) = σ.foldWall 0 \ {σ.vertexTwo} := by
-  have hs := Real.sin_pos_of_pos_of_lt_pi (θ₂_pos hθ₂) (by linarith [σ.θ₂_le, Real.pi_pos])
+  have hs := Real.sin_pos_of_pos_of_lt_pi (σ.θ₂_pos_of_mul_eq_pi hθ₂) (by linarith [σ.θ₂_le, Real.pi_pos])
   ext z
   constructor
   · rintro ⟨y, hy, rfl⟩
@@ -444,7 +438,7 @@ theorem isPreconnected_wallZeroSet : IsPreconnected (wallZeroSet (σ := σ)) :=
 include hθ₂ in
 theorem re_f_of_mem_foldWall_zero {z : ℂ} (hz : z ∈ σ.foldWall 0) (hne : z ≠ σ.vertexTwo) :
     -3 < (D.f z).re ∧ (D.f z).re < -(3 / 2) := by
-  have hs := Real.sin_pos_of_pos_of_lt_pi (θ₂_pos hθ₂) (by linarith [σ.θ₂_le, Real.pi_pos])
+  have hs := Real.sin_pos_of_pos_of_lt_pi (σ.θ₂_pos_of_mul_eq_pi hθ₂) (by linarith [σ.θ₂_le, Real.pi_pos])
   have hv2im : 0 < σ.vertexTwo.im := by rw [vertexTwo_im]; positivity
   have hv2 : (D.f σ.vertexTwo).im = 0 := by rw [f_vertexTwo D hθ₂]; simp
   have hS := isPreconnected_wallZeroSet (σ := σ)
@@ -490,7 +484,7 @@ theorem re_f_of_mem_foldWall_zero {z : ℂ} (hz : z ∈ σ.foldWall 0) (hne : z 
       norm_num at this)
     (fun w hw => by
       obtain ⟨hw1, hw2⟩ := hmem w hw
-      have := re_f_ne_of_ne D hw1 (vertexTwo_mem_triangle' σ (θ₂_pos hθ₂)) hv2 hw2
+      have := re_f_ne_of_ne D hw1 (vertexTwo_mem_triangle' σ (σ.θ₂_pos_of_mul_eq_pi hθ₂)) hv2 hw2
       rwa [f_vertexTwo D hθ₂, show (-(3 / 2 : ℂ)).re = -(3 / 2) by norm_num] at this)
     hw₀ hval
   exact hres z (by rw [wallZeroSet_eq hθ₂]; exact ⟨hz, hne⟩)
@@ -501,7 +495,7 @@ def wallTwoSet : Set ℂ :=
 include hθ₂ in
 theorem wallTwoSet_eq :
     wallTwoSet (σ := σ) = σ.foldWall 2 \ {σ.vertexOne, σ.vertexTwo} := by
-  have hθ₂0 := θ₂_pos hθ₂
+  have hθ₂0 := σ.θ₂_pos_of_mul_eq_pi hθ₂
   have hcosI : ∀ φ : ℝ, ((σ.centre : ℂ) + exp ((φ : ℂ) * I) / 4).re =
       σ.centre + Real.cos φ / 4 := fun φ => by
     simp [exp_ofReal_mul_I_re]
@@ -703,7 +697,7 @@ theorem re_f_of_mem_foldWall_two {z : ℂ} (hz : z ∈ σ.foldWall 2) (hne1 : z 
     (a := -(3 / 2)) (b := 3 / 2)
     (fun w hw => by
       obtain ⟨hw1, -, hw3⟩ := hmem w hw
-      have := re_f_ne_of_ne D hw1 (vertexTwo_mem_triangle' σ (θ₂_pos hθ₂)) hv2 hw3
+      have := re_f_ne_of_ne D hw1 (vertexTwo_mem_triangle' σ (σ.θ₂_pos_of_mul_eq_pi hθ₂)) hv2 hw3
       rwa [f_vertexTwo D hθ₂, show (-(3 / 2 : ℂ)).re = -(3 / 2) by norm_num] at this)
     (fun w hw => by
       obtain ⟨hw1, hw2, -⟩ := hmem w hw

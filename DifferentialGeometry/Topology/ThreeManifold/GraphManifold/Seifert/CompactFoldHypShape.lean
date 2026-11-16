@@ -309,7 +309,7 @@ theorem wallSide_two_apply (z : ℂ) : σ.wallSide 2 z =
       (1 - σ.sideTanTwo ^ 2) * Real.cos σ.θ₂ * z.im := by
   change (-(exp ((σ.θ₂ : ℂ) * I) * ((z - σ.vertexTwo) *
     conj (1 - σ.eps * conj σ.vertexTwo * z)))).im = _
-  rw [CompactShape.eps_hyp h, exp_ofReal_mul_I, vertexTwo_eq]
+  rw [CompactShape.eps_of_hyp _ h, exp_ofReal_mul_I, vertexTwo_eq]
   simp only [neg_im, mul_im, mul_re, add_re, add_im, sub_re, sub_im, ofReal_re, ofReal_im,
     I_re, I_im, conj_re, conj_im, one_re, one_im, map_sub, map_one, map_mul,
     Complex.conj_ofReal, normSq_apply]
@@ -357,7 +357,7 @@ theorem rotTwo_rot_im_mul_normSq (z : ℂ) :
 
 theorem wallSide_two_eq_rotTwo (z : ℂ) :
     σ.wallSide 2 z = (σ.rotTwo z).im * normSq (1 - σ.vertexTwo * z) := by
-  rw [σ.wallSide_two_eq, CompactShape.eps_hyp h, (show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _), Complex.ofReal_one, one_mul]
+  rw [σ.wallSide_two_eq, CompactShape.eps_of_hyp _ h, (show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _), Complex.ofReal_one, one_mul]
 
 theorem rotOne_rot_im_mul_normSq {z : ℂ} (hz : ‖z‖ < 1) :
     (exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).im *

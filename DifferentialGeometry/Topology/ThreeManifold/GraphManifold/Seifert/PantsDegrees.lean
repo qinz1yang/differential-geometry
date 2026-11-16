@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.FundamentalGroup.Basic
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClassicalInputs
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledGoodness
 
 @[expose] public section
@@ -75,19 +76,9 @@ end TopologicalGroup
 
 section TorusMaps
 
-theorem torusAut_eq_of_homotopy' {f g : C(Torus, Torus)} (H : f.Homotopy g) :
-    torusAut f = torusAut g := by
-  rw [torusAut_eq f (PathConnectedSpace.somePath torusBase (f torusBase)),
-    torusAut_eq g ((PathConnectedSpace.somePath torusBase (f torusBase)).trans
-      (H.evalAt torusBase))]
-  ext a
-  have h := congrArg (fun φ => φ a) (DifferentialGeometry.Topology.homotopy_track f g H torusBase)
-  simp only [DifferentialGeometry.Topology.markedMap, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom] at h ⊢
-  rw [← h, changeBasepoint_trans]
-
 theorem torusMapMatrix_eq_of_homotopy {f g : C(Torus, Torus)} (H : f.Homotopy g) :
     torusMapMatrix f = torusMapMatrix g := by
-  rw [torusMapMatrix, torusMapMatrix, torusAut_eq_of_homotopy' H]
+  rw [torusMapMatrix, torusMapMatrix, torusAut_eq_of_homotopy H]
 
 def mulRightHomotopy (b : Torus) : (mulRightMap b).Homotopy (ContinuousMap.id Torus) where
   toFun p := p.2 * (PathConnectedSpace.somePath b 1) p.1
@@ -105,10 +96,10 @@ theorem torusAut_mul_apply (F G : C(Torus, Torus)) (a : FundamentalGroup Torus t
     torusAut (F * G) a = torusAut F a * torusAut G a := by
   let β := PathConnectedSpace.somePath torusBase ((F * G) torusBase)
   have hF : torusAut F = torusAut ((mulRightMap (G torusBase)).comp F) := by
-    rw [torusAut_comp, torusAut_eq_of_homotopy' (mulRightHomotopy _), torusAut_id,
+    rw [torusAut_comp, torusAut_eq_of_homotopy (mulRightHomotopy _), torusAut_id,
       MonoidHom.id_comp]
   have hG : torusAut G = torusAut ((mulLeftMap (F torusBase)).comp G) := by
-    rw [torusAut_comp, torusAut_eq_of_homotopy' (mulLeftHomotopy _), torusAut_id,
+    rw [torusAut_comp, torusAut_eq_of_homotopy (mulLeftHomotopy _), torusAut_id,
       MonoidHom.id_comp]
   rw [hF, hG, torusAut_eq (F * G) β, torusAut_eq ((mulRightMap _).comp F) β,
     torusAut_eq ((mulLeftMap _).comp G) β]

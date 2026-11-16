@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphLayout
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphLayoutFacts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldWallSide
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Distance
 import all Mathlib.Algebra.Algebra.Rat
 import all Mathlib.Algebra.Group.Basic
@@ -137,13 +139,6 @@ theorem re_mul_ge (c z u : ℂ) : (c * u).re - ‖c‖ * ‖z - u‖ ≤ (c * z)
   have h3 := (abs_le.mp h2).1
   linarith only [h, h3]
 
-theorem abs_wallSide_one_sub_le (σ : CompactShape) (z w : ℂ) :
-    |σ.wallSide 1 z - σ.wallSide 1 w| ≤ ‖z - w‖ := by
-  change |(exp ((σ.θ₃ : ℂ) * I) * conj z).im - (exp ((σ.θ₃ : ℂ) * I) * conj w).im| ≤ _
-  rw [← sub_im, ← mul_sub, ← map_sub]
-  refine (abs_im_le_norm _).trans ?_
-  rw [norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, one_mul, Complex.norm_conj]
-
 theorem sides_of_arg {w : ℂ} {θ : ℝ} (hθ : θ ≤ Real.pi) (h0 : 0 ≤ arg w) (h1 : arg w ≤ θ) :
     0 ≤ w.im ∧ 0 ≤ (exp ((θ : ℂ) * I) * conj w).im := by
   refine ⟨arg_nonneg_iff.mp h0, ?_⟩
@@ -181,14 +176,6 @@ variable (K : SphDatum)
 
 section Norms
 
-theorem norm_rotOne_eq (z : ℂ) : ‖K.σ.rotOne z‖ = ‖discV K.σ.vertexOne z‖ := by
-  have h : ‖exp (-((K.σ.θ₃ : ℂ) * I))‖ = 1 := by
-    rw [← neg_mul, ← ofReal_neg, _root_.Complex.norm_exp_ofReal_mul_I]
-  rw [rotOne_eq_of_sph K.hσ, norm_mul, norm_neg, h, one_mul]
-
-theorem norm_rotTwo_eq (z : ℂ) : ‖K.σ.rotTwo z‖ = ‖discV K.σ.vertexTwo z‖ := by
-  rw [rotTwo_eq_of_sph K.hσ, norm_mul, norm_neg, _root_.Complex.norm_exp_ofReal_mul_I, one_mul]
-
 theorem norm_vertexOne : ‖K.σ.vertexOne‖ = K.σ.sideTanOne :=
   CompactShape.norm_vertexOne_sph K.hσ
 
@@ -200,7 +187,7 @@ theorem vertexOne_im : K.σ.vertexOne.im = K.σ.sideTanOne * Real.sin K.σ.θ₃
 
 theorem norm_sub_vertexOne_lt {z : ℂ} (hz : z ∈ discOneR K (radOne K)) :
     ‖z - K.σ.vertexOne‖ < sphMu K / 4 := by
-  have hn : ‖discV K.σ.vertexOne z‖ < radOne K := by rw [← norm_rotOne_eq]; exact hz.2
+  have hn : ‖discV K.σ.vertexOne z‖ < radOne K := by rw [← SphLayout.norm_rotOne]; exact hz.2
   simp only [discV] at hn
   have h := DifferentialGeometry.Analysis.norm_sub_le_four_of_disc
     (by rw [norm_vertexOne]; exact tOne_le K) hz.1 (hn.le.trans (radOne_le_half K))
@@ -210,7 +197,7 @@ theorem norm_sub_vertexOne_lt {z : ℂ} (hz : z ∈ discOneR K (radOne K)) :
 
 theorem norm_sub_vertexTwo_lt {z : ℂ} (hz : z ∈ discTwoR K (radTwo K)) :
     ‖z - K.σ.vertexTwo‖ < sphMu K / 4 := by
-  have hn : ‖discV K.σ.vertexTwo z‖ < radTwo K := by rw [← norm_rotTwo_eq]; exact hz.2
+  have hn : ‖discV K.σ.vertexTwo z‖ < radTwo K := by rw [← SphLayout.norm_rotTwo]; exact hz.2
   simp only [discV] at hn
   have h := DifferentialGeometry.Analysis.norm_sub_le_four_of_disc
     (by rw [norm_vertexTwo]; exact tTwo_le K) hz.1 (hn.le.trans (radTwo_le_half K))
@@ -237,7 +224,7 @@ theorem im_gt_of_mem_discOne {z : ℂ} (hz : z ∈ discOneR K (radOne K)) :
 
 theorem wallSide_one_gt_of_mem_discTwo {z : ℂ} (hz : z ∈ discTwoR K (radTwo K)) :
     3 * sphMu K / 4 < K.σ.wallSide 1 z := by
-  have h := abs_wallSide_one_sub_le K.σ z K.σ.vertexTwo
+  have h := K.σ.abs_wallSide_one_sub_le z K.σ.vertexTwo
   have hv : K.σ.wallSide 1 K.σ.vertexTwo = K.σ.sideTanTwo * Real.sin K.σ.θ₃ := by
     rw [K.σ.wallSide_one_eq, K.σ.vertexTwo_eq_real, ofReal_re, ofReal_im]
     ring1
@@ -347,12 +334,12 @@ theorem den_ne {v z : ℂ} {r : ℝ} (hv : ‖v‖ ≤ 1) (hr : r ≤ 1 / 2) (hz
 theorem discOne_den : ∀ z ∈ discOneR K (radOne K), ∀ θ : ℝ,
     1 - conj K.σ.vertexOne * (exp (θ * I) * discV K.σ.vertexOne z) ≠ 0 :=
   fun _ hz θ => den_ne (by rw [norm_vertexOne]; exact tOne_le K) (radOne_le_half K)
-    (by rw [← norm_rotOne_eq]; exact hz.2) θ
+    (by rw [← SphLayout.norm_rotOne]; exact hz.2) θ
 
 theorem discTwo_den : ∀ z ∈ discTwoR K (radTwo K), ∀ θ : ℝ,
     1 - conj K.σ.vertexTwo * (exp (θ * I) * discV K.σ.vertexTwo z) ≠ 0 :=
   fun _ hz θ => den_ne (by rw [norm_vertexTwo]; exact tTwo_le K) (radTwo_le_half K)
-    (by rw [← norm_rotTwo_eq]; exact hz.2) θ
+    (by rw [← SphLayout.norm_rotTwo]; exact hz.2) θ
 
 theorem discOne_im_pos : ∀ z ∈ discOneR K (radOne K), 0 < z.im := fun _ hz => by
   have h := im_gt_of_mem_discOne K hz

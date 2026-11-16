@@ -514,7 +514,7 @@ include hθ₂ in
 theorem exists_radiusTwo : ∃ r : ℝ, 0 < r ∧ r ≤ 1 ∧ ∀ z : ℂ, 0 < z.im →
     ‖coneDisc σ.vertexTwo z‖ < r → z ∈ D.U ∧ D.f z = σ.coneApexTwo p₂ z ∧
       |z.re| < σ.width / 2 ∧ z ∈ D.V 0 ∧ z ∈ D.V 2 := by
-  have hθ := θ₂_pos hθ₂
+  have hθ := σ.θ₂_pos_of_mul_eq_pi hθ₂
   have hT := vertexTwo_mem_triangle' σ hθ
   have hw0 : σ.vertexTwo ∈ σ.foldWall 0 := ⟨hT, by
     change σ.vertexTwo.re = 0
@@ -623,7 +623,7 @@ theorem isOpen_discOne : IsOpen (discOne D hθ₁) := by
 theorem isOpen_discTwo : IsOpen (discTwo D hθ₂) := by
   have hv : 0 < σ.vertexTwo.im := by
     rw [vertexTwo_im]
-    have := Real.sin_pos_of_pos_of_lt_pi (θ₂_pos hθ₂) (by linarith [σ.θ₂_le, Real.pi_pos])
+    have := Real.sin_pos_of_pos_of_lt_pi (σ.θ₂_pos_of_mul_eq_pi hθ₂) (by linarith [σ.θ₂_le, Real.pi_pos])
     positivity
   have := isOpen_coneDisc_preimage hv (Metric.isOpen_ball (x := (0 : ℂ))
     (ε := radiusTwo D hθ₂))
@@ -635,7 +635,7 @@ theorem continuousAt_f {z : ℂ} (hz : z ∈ D.U) : ContinuousAt D.f z :=
 theorem isOpen_patchZero : IsOpen (patchZero D hθ₂) := by
   have hv : 0 < σ.vertexTwo.im := by
     rw [vertexTwo_im]
-    have := Real.sin_pos_of_pos_of_lt_pi (θ₂_pos hθ₂) (by linarith [σ.θ₂_le, Real.pi_pos])
+    have := Real.sin_pos_of_pos_of_lt_pi (σ.θ₂_pos_of_mul_eq_pi hθ₂) (by linarith [σ.θ₂_le, Real.pi_pos])
     positivity
   rw [isOpen_iff_mem_nhds]
   rintro z ⟨h0, h1, h2, h3, h4, h5, h6⟩
@@ -668,7 +668,7 @@ theorem isOpen_patchOne : IsOpen (patchOne D hθ₁) := by
 theorem isOpen_patchTwo : IsOpen (patchTwo D hθ₁ hθ₂) := by
   have hv : 0 < σ.vertexTwo.im := by
     rw [vertexTwo_im]
-    have := Real.sin_pos_of_pos_of_lt_pi (θ₂_pos hθ₂) (by linarith [σ.θ₂_le, Real.pi_pos])
+    have := Real.sin_pos_of_pos_of_lt_pi (σ.θ₂_pos_of_mul_eq_pi hθ₂) (by linarith [σ.θ₂_le, Real.pi_pos])
     positivity
   rw [isOpen_iff_mem_nhds]
   rintro z ⟨h0, h1, h2, h2', h3, h3', h4, h4', h5, h6⟩
@@ -709,7 +709,7 @@ section Cover
 include hθ₂ in
 theorem vertexTwo_im_pos' : 0 < σ.vertexTwo.im := by
   rw [vertexTwo_im]
-  have := Real.sin_pos_of_pos_of_lt_pi (θ₂_pos hθ₂) (by linarith [σ.θ₂_le, Real.pi_pos])
+  have := Real.sin_pos_of_pos_of_lt_pi (σ.θ₂_pos_of_mul_eq_pi hθ₂) (by linarith [σ.θ₂_le, Real.pi_pos])
   positivity
 
 theorem re_of_mem_discOne {z : ℂ} (hz : z ∈ discOne D hθ₁) : σ.width / 2 < z.re :=
@@ -745,7 +745,7 @@ theorem triangle_subset :
   obtain rfl | rfl | rfl : i = 0 ∨ i = 1 ∨ i = 2 := by fin_cases i <;> simp
   · left; left; right
     have hx : z.re = 0 := hi0
-    obtain ⟨hω0, hωa⟩ := coneDisc_vertexTwo_wallZero σ hwall hne2 (θ₂_pos hθ₂)
+    obtain ⟨hω0, hωa⟩ := coneDisc_vertexTwo_wallZero σ hwall hne2 (σ.θ₂_pos_of_mul_eq_pi hθ₂)
     refine ⟨hz.1, D.foldWall_subset_V 0 hwall, by rw [hx, abs_zero]; linarith [σ.width_pos],
       wallSide_two_pos_of_wallZero σ hwall hne2, ?_,
       (re_f_of_mem_foldWall_zero D hθ₂ hwall hne2).2, Or.inr ⟨hω0, ?_⟩⟩
@@ -786,7 +786,7 @@ theorem triangle_subset :
         change σ.wallSide 2 z = 0 at hi0
         linarith
     obtain ⟨t₁, ht₁, he₁⟩ := rot_coneDisc_one_of_wallTwo σ hwall hx1
-    obtain ⟨t₂, ht₂, he₂⟩ := xi_of_wallTwo σ hwall hx0 (θ₂_pos hθ₂)
+    obtain ⟨t₂, ht₂, he₂⟩ := xi_of_wallTwo σ hwall hx0 (σ.θ₂_pos_of_mul_eq_pi hθ₂)
     have hp₁ : (0 : ℝ) < p₁ := by exact_mod_cast Nat.pos_of_ne_zero (p₁_ne_zero hθ₁)
     have hp₂ : (0 : ℝ) < p₂ := by exact_mod_cast Nat.pos_of_ne_zero (p₂_ne_zero hθ₂)
     have hre := re_f_of_mem_foldWall_two D hθ₁ hθ₂ hwall hne1 hne2
@@ -855,7 +855,7 @@ theorem sector_two {z : ℂ} (hm : z ∈ mainSet D hθ₁ hθ₂) (hd : z ∈ di
     nlinarith [Real.pi_pos]
   rcases hm with ((hm | hm) | hm) | hm
   · obtain ⟨h0, hw⟩ := hm
-    obtain ⟨ha, hb⟩ := arg_xi_of_sides σ h0 (θ₂_pos hθ₂) (hw 0) (hw 2)
+    obtain ⟨ha, hb⟩ := arg_xi_of_sides σ h0 (σ.θ₂_pos_of_mul_eq_pi hθ₂) (hw 0) (hw 2)
     refine ⟨fun h => by rw [h, arg_zero] at ha; exact lt_irrefl _ ha, by nlinarith, ?_⟩
     nlinarith [Real.pi_pos]
   · rcases hm.2.2.2.2.2.2 with h | ⟨hne, ha⟩

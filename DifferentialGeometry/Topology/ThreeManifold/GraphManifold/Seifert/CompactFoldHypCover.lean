@@ -49,7 +49,7 @@ theorem wallSide_two_pos_of_lens {z : ℂ} (hz1 : ‖z‖ < 1) (hl : 0 < lensCoo
     have : 2 * (σ.rotTwo z).im / (1 - normSq (σ.rotTwo z)) ≤ 0 :=
       div_nonpos_of_nonpos_of_nonneg (by linarith) (by linarith)
     linarith
-  rw [CompactShape.wallSide_two_eq, CompactShape.eps_hyp h]
+  rw [CompactShape.wallSide_two_eq, CompactShape.eps_of_hyp _ h]
   apply mul_pos hi
   apply normSq_pos.2
   simpa using one_sub_conj_mul_ne_zero (norm_vertexTwo_lt_one h) hz1

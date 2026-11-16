@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCover
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphApex
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphPieces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypWalls
 
@@ -37,9 +38,6 @@ section Spherical
 
 variable (hs : σ.curv = .spherical)
 include hs
-
-theorem sphApexOne_refl_one (z : ℂ) : σ.sphApexOne (σ.refl 1 z) = conj (σ.sphApexOne z) := by
-  simp only [sphApexOne, rotOne_refl_one_sph hs, map_add, map_div₀, map_pow, map_ofNat]
 
 theorem sphApexOne_refl_two {z : ℂ} (hz : z ∈ σ.reflChart 2)
     (hv1 : 1 + conj σ.vertexOne * z ≠ 0) :

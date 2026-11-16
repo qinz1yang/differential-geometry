@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HalfSpaceLiftPoint
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapBallCollar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapQuotient
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeam
@@ -430,7 +431,7 @@ theorem sphereCapSignedSeam_positive (i : Fin B.sphereCount) (z : ClosureSphere.
     B.sphereCapSignedSeam i (z, s) =
       B.sphereCapCore (B.sphere i (z, halfSpacePoint s hs)) := by
   rw [B.sphereCapSignedSeam_apply i (z, s) ⟨trivial, by linarith, hs1⟩]
-  simp only [sphereCapSeamMap, hs, ↓reduceIte, TorusPairing.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg s hs]
+  simp only [sphereCapSeamMap, hs, ↓reduceIte, halfSpaceOneLift_eq_halfSpacePoint_of_nonneg s hs]
 
 theorem sphereCapSignedSeam_negative (i : Fin B.sphereCount) (z : ClosureSphere.{u})
     (s : ℝ) (hs : s ≤ 0) (hs1 : -1 < s) :
@@ -444,6 +445,6 @@ theorem sphereCapSignedSeam_negative (i : Fin B.sphereCount) (z : ClosureSphere.
     simpa only [neg_zero, halfZero] using (sphereCapBallCollar_zero z).symm
   · rw [B.sphereCapSignedSeam_apply i (z, s) ⟨trivial, hs1, hs.trans_lt zero_lt_one⟩]
     simp only [sphereCapSeamMap, hn, ↓reduceIte,
-      TorusPairing.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg (-s) (neg_nonneg.mpr hs)]
+      halfSpaceOneLift_eq_halfSpacePoint_of_nonneg (-s) (neg_nonneg.mpr hs)]
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate

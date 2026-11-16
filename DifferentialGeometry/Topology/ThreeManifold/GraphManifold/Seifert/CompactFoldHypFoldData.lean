@@ -94,7 +94,7 @@ theorem norm_lt_one_of_mob_lt {a z : ℂ} (ha : ‖a‖ < 1) (hne : 1 - conj a *
 theorem mem_disc_of_apexDisc {v z : ℂ} (hv : ‖v‖ < 1) {r : ℝ} (hr : r < 1)
     (hz : z ∈ σ.apexDisc v r) : ‖z‖ < 1 ∧ ‖Complex.diskMoebius v z‖ < r := by
   obtain ⟨hne, hm⟩ := hz
-  rw [CompactShape.eps_hyp h] at hne
+  rw [CompactShape.eps_of_hyp _ h] at hne
   rw [CompactShape.disc_eq_mob h] at hm
   have hne' : 1 - conj v * z ≠ 0 := by simpa using hne
   exact ⟨norm_lt_one_of_mob_lt hv hne' (lt_trans hm hr), hm⟩

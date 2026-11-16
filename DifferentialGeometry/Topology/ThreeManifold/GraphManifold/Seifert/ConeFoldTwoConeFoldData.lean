@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeFoldData
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeCore
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeWalls
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShapeAngles
 public import DifferentialGeometry.Analysis.Complex.ConformalJacobian
 
 @[expose] public section
@@ -447,12 +448,6 @@ theorem nonempty_foldData₂ : Nonempty σ.FoldData := by
     norm_f_cuspZero := fun h => absurd h hθ.ne' }⟩
 
 end Data
-
-theorem θ₂_pos_of_mul_eq_pi {q : ℕ} (hqθ : σ.θ₂ * q = Real.pi) : 0 < σ.θ₂ := by
-  rcases σ.θ₂_nonneg.lt_or_eq with h | h
-  · exact h
-  · rw [← h, zero_mul] at hqθ
-    exact absurd hqθ Real.pi_pos.ne
 
 noncomputable def twoConeFoldData {p₁ p₂ : ℕ} (hθ₁ : σ.θ₁ * p₁ = Real.pi)
     (hθ₂ : σ.θ₂ * p₂ = Real.pi) : σ.FoldData :=

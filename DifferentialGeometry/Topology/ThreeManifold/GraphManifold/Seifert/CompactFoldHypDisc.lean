@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSpec
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericShape
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldApex
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 public import Mathlib.Algebra.Ring.IsFormallyReal
@@ -238,23 +239,18 @@ namespace CompactShape
 
 variable {σ : CompactShape}
 
-theorem eps_hyp (h : σ.curv = .hyperbolic) : σ.eps = 1 := by
-  unfold eps
-  rw [h]
-  rfl
-
 theorem disc_eq_mob (h : σ.curv = .hyperbolic) (v z : ℂ) : σ.disc v z = diskMoebius v z := by
-  rw [disc, eps_hyp h, diskMoebius]
+  rw [disc, eps_of_hyp _ h, diskMoebius]
   simp
 
 theorem discInv_eq_mobInv (h : σ.curv = .hyperbolic) (v w : ℂ) :
     σ.discInv v w = HypFold.mobInv v w := by
-  rw [discInv, eps_hyp h, HypFold.mobInv]
+  rw [discInv, eps_of_hyp _ h, HypFold.mobInv]
   simp
 
 theorem plane_hyp (h : σ.curv = .hyperbolic) : σ.plane = Metric.ball 0 1 := by
   ext z
-  simp only [plane, eps_hyp h, one_mul, Set.mem_ofPred_eq, Metric.mem_ball, dist_zero_right]
+  simp only [plane, eps_of_hyp _ h, one_mul, Set.mem_ofPred_eq, Metric.mem_ball, dist_zero_right]
   constructor
   · intro hz
     nlinarith [norm_nonneg z]

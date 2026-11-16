@@ -97,7 +97,7 @@ theorem ccBase_conds {b : D.circ.Base} {A : Set W.Carrier}
     b ∈ D.seamAvoidingBase c ∧
       ∃ y : D.circ.domain, D.circ.proj y = b ∧ X.transport y.val ∈ DQ.piece i := by
   refine ⟨fun x hx => hAS (hA ⟨x, hx, rfl⟩), ?_⟩
-  obtain ⟨y, hy⟩ := D.circ.surjective_proj b
+  obtain ⟨y, hy⟩ := D.circ.proj_surjective b
   exact ⟨y, hy, hAi ⟨_, hA ⟨y, hy, rfl⟩, rfl⟩⟩
 
 theorem ccCirc_defining_apply (l : Fin (D.ccCirc c X DQ i).definingCount)

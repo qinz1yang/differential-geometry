@@ -1025,7 +1025,7 @@ theorem wallSide_two_pos_of_chart {z : ℂ} (hz : ‖z‖ < 1) (hY : 0 < (pChart
     have := mul_nonpos_of_nonpos_of_nonneg hn hN.le
     linarith
   have hN2 : 0 < normSq (1 - σ.eps * conj σ.vertexTwo * z) := by
-    rw [CompactShape.eps_hyp h]
+    rw [CompactShape.eps_of_hyp _ h]
     apply normSq_pos.2
     simpa using one_sub_conj_mul_ne_zero (norm_vertexTwo_lt_one h) hz
   exact mul_pos him hN2

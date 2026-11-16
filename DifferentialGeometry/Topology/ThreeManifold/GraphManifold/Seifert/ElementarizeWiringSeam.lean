@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HalfSpaceLiftPoint
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
@@ -50,10 +51,6 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
 
-theorem halfSpaceOneLift_eq_halfPoint {r : ℝ} (hr : 0 ≤ r) :
-    DifferentialGeometry.Topology.Manifold.halfSpaceOneLift r = halfSpacePoint r hr :=
-  (halfPoint_eq_self _ hr (max_eq_left hr).symm).symm
-
 def torusRealSwap : (Torus × ℝ) ≃ₘ⟮signedCollarModel, ((𝓡 1).prod 𝓘(ℝ, ℝ)).prod (𝓡 1)⟯
     ((Circle × ℝ) × Circle) where
   toFun y := ((y.1.1, y.2), y.1.2)
@@ -94,7 +91,7 @@ theorem isLocalDiffeomorphAt_collarDepthMap {k : ℕ} (Q : PlanarBase.{u} k) (l 
   have hsrc : (t.1, lift r) ∈ (Q.collar l).source := by
     rw [Q.source_eq l]
     change (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift r).val 0 < 1
-    rw [halfSpaceOneLift_eq_halfPoint hr0.le]
+    rw [halfSpaceOneLift_eq_halfSpacePoint_of_nonneg _ hr0.le]
     exact hr1
   have h3 : IsLocalDiffeomorphAt (circleCollarModel.prod (𝓡 1))
       ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) ∞ (Prod.map (Q.collar l) id)
@@ -153,7 +150,7 @@ omit [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X] in
 theorem collarDepthMap_eq {k : ℕ} (Q : PlanarBase.{u} k) (l : Fin k)
     (Φ : Q.surface.Carrier × Circle → X) (z : Torus × ℝ) (hz : 0 ≤ z.2) :
     collarDepthMap Q l Φ z = Φ (Q.collar l (z.1.1, halfSpacePoint z.2 hz), z.1.2) := by
-  rw [collarDepthMap, halfSpaceOneLift_eq_halfPoint hz]
+  rw [collarDepthMap, halfSpaceOneLift_eq_halfSpacePoint_of_nonneg _ hz]
 
 omit [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X] in
 theorem injOn_collarDepthMap {k : ℕ} (Q : PlanarBase.{u} k) (l : Fin k)

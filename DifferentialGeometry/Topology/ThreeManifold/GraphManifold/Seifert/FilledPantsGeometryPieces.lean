@@ -148,7 +148,7 @@ theorem triangle_diff_subset_mainSet {z : ℂ} (hz : z ∈ σ.triangle) (hne1 : 
   obtain rfl | rfl | rfl : i = 0 ∨ i = 1 ∨ i = 2 := by fin_cases i <;> simp
   · left; left; right
     have hx : z.re = 0 := hi0
-    obtain ⟨hω0, hωa⟩ := coneDisc_vertexTwo_wallZero σ hwall hne2 (θ₂_pos hθ₂)
+    obtain ⟨hω0, hωa⟩ := coneDisc_vertexTwo_wallZero σ hwall hne2 (σ.θ₂_pos_of_mul_eq_pi hθ₂)
     refine ⟨hz.1, D.foldWall_subset_V 0 hwall, by rw [hx, abs_zero]; linarith [σ.width_pos],
       wallSide_two_pos_of_wallZero σ hwall hne2, ?_,
       (re_f_of_mem_foldWall_zero D hθ₂ hwall hne2).2, Or.inr ⟨hω0, ?_⟩⟩
@@ -182,7 +182,7 @@ theorem triangle_diff_subset_mainSet {z : ℂ} (hz : z ∈ σ.triangle) (hne1 : 
         change σ.wallSide 2 z = 0 at hi0
         linarith
     obtain ⟨t₁, ht₁, he₁⟩ := rot_coneDisc_one_of_wallTwo σ hwall hx1
-    obtain ⟨t₂, ht₂, he₂⟩ := xi_of_wallTwo σ hwall hx0 (θ₂_pos hθ₂)
+    obtain ⟨t₂, ht₂, he₂⟩ := xi_of_wallTwo σ hwall hx0 (σ.θ₂_pos_of_mul_eq_pi hθ₂)
     have hre := re_f_of_mem_foldWall_two D hθ₁ hθ₂ hwall hne1 hne2
     refine ⟨hz.1, D.foldWall_subset_V 2 hwall, hx0, hx1, by rw [hfix]; exact hx0,
       by rw [hfix]; exact hx1, hre.1, hre.2, Or.inr ⟨?_, ?_⟩, Or.inr ⟨?_, ?_⟩⟩

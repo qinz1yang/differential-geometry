@@ -195,7 +195,7 @@ theorem exists_bound_fderiv_exhaustFn :
   set N := foldDomain C m₁ m₂ D hθ₁ hθ₂
   set Yt := D.topHeight
   have hYt : 0 < Yt := lt_trans one_pos (one_lt_topHeight D)
-  have hθ : 0 < σ.θ₂ := θ₂_pos hθ₂
+  have hθ : 0 < σ.θ₂ := σ.θ₂_pos_of_mul_eq_pi hθ₂
   have hKc := isCompact_midSet hθ (Real.log Yt)
   have hKsub := midSet_subset_foldDomain C m₁ m₂ D hθ₁ hθ₂ (Real.log Yt)
   have hsmooth := contDiffOn_exhaustFn C m₁ m₂ hk hj hp D hθ₁ hθ₂ hc₁ hc₂
@@ -296,7 +296,7 @@ theorem isProperMap_twoConeExhaust : IsProperMap (twoConeExhaust C hk D) := by
   refine ⟨hcont, fun K hK => ?_⟩
   obtain ⟨R, hR⟩ := hK.bddAbove
   set Y := max R (Real.log D.topHeight)
-  have hθ : 0 < σ.θ₂ := θ₂_pos hθ₂
+  have hθ : 0 < σ.θ₂ := σ.θ₂_pos_of_mul_eq_pi hθ₂
   have himg : IsCompact (foldMap C m₁ m₂ hk D hθ₁ hθ₂ '' midSet σ Y) :=
     (isCompact_midSet hθ Y).image_of_continuousOn
       ((continuousOn_foldMap C m₁ m₂ hk hj hp D hθ₁ hθ₂ hc₁ hc₂).mono

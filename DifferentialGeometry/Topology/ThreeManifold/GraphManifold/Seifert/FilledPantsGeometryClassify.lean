@@ -241,7 +241,7 @@ theorem foldRel_triangle_mirror {x x' : ModelCoordinates} (hx : zOf x ∈ σ.tri
     (h : foldMap C m₁ m₂ hk D hθ₁ hθ₂ x = foldMap C m₁ m₂ hk D hθ₁ hθ₂ x') :
     FoldRel (coordinateModelMetric .hyperbolicProduct) (foldDomain C m₁ m₂ D hθ₁ hθ₂)
       (foldMap C m₁ m₂ hk D hθ₁ hθ₂) x x' := by
-  have hx2' := refl_zero_ne_vertexTwo (θ₂_pos hθ₂) hxT'
+  have hx2' := refl_zero_ne_vertexTwo (σ.θ₂_pos_of_mul_eq_pi hθ₂) hxT'
   have hreal : ∀ i : Fin 3, ∀ z ∈ σ.triangle, σ.wallSide i z = 0 → (D.f z).im = 0 :=
     fun i z hz h => D.f_real_of_mem_foldWall ⟨hz, h⟩
   obtain ⟨hu, hF⟩ := foldMap_of_triangle C m₁ m₂ hk hj hp D hθ₁ hθ₂ hc₁ hc₂ hx hx1 hx2
@@ -301,8 +301,8 @@ theorem screwTwo_iter_vertex {x : ModelCoordinates} (hx : zOf x = σ.vertexTwo) 
   induction j with
   | zero => simp [hx]
   | succ j ih =>
-    rw [Function.iterate_succ_apply', zOf_screwTwo, ih.1, refl_zero_vertexTwo (θ₂_pos hθ₂),
-      refl_two_vertexTwo (θ₂_pos hθ₂), screwTwo_two, ih.2]
+    rw [Function.iterate_succ_apply', zOf_screwTwo, ih.1, refl_zero_vertexTwo (σ.θ₂_pos_of_mul_eq_pi hθ₂),
+      refl_two_vertexTwo (σ.θ₂_pos_of_mul_eq_pi hθ₂), screwTwo_two, ih.2]
     refine ⟨rfl, ?_⟩
     push_cast
     ring
@@ -409,7 +409,7 @@ theorem foldMap_nonvertex {x : ModelCoordinates}
   · obtain ⟨hu, hF⟩ := foldMap_of_triangle C m₁ m₂ hk hj hp D hθ₁ hθ₂ hc₁ hc₂ hA hA1 hA2
     exact ⟨_, hu, hF⟩
   · obtain ⟨hu, hF⟩ := foldMap_of_mirror C m₁ m₂ hk hj hp D hθ₁ hθ₂ hc₁ hc₂ hB hB1
-      (refl_zero_ne_vertexTwo (θ₂_pos hθ₂) hBT)
+      (refl_zero_ne_vertexTwo (σ.θ₂_pos_of_mul_eq_pi hθ₂) hBT)
     exact ⟨_, hu, hF⟩
 
 theorem foldMap_vertex {x : ModelCoordinates} (hx : zOf x = σ.vertexOne ∨ zOf x = σ.vertexTwo) :
@@ -454,7 +454,7 @@ theorem foldRel_of_normal {x x' : ModelCoordinates} (hxN : x ∈ foldDomain C m�
     (h : foldMap C m₁ m₂ hk D hθ₁ hθ₂ x = foldMap C m₁ m₂ hk D hθ₁ hθ₂ x') :
     FoldRel (coordinateModelMetric .hyperbolicProduct) (foldDomain C m₁ m₂ D hθ₁ hθ₂)
       (foldMap C m₁ m₂ hk D hθ₁ hθ₂) x x' := by
-  have hθ := θ₂_pos hθ₂
+  have hθ := σ.θ₂_pos_of_mul_eq_pi hθ₂
   rcases hx with hA | hB | hV1 | hV2 <;> rcases hx' with hA' | hB' | hV1' | hV2'
   · obtain ⟨k, rfl⟩ := eq_moveTrans_of_triangle C m₁ m₂ hk hj hp D hθ₁ hθ₂ hc₁ hc₂ hA.1 hA.2.1
       hA.2.2 hA'.1 hA'.2.1 hA'.2.2 h

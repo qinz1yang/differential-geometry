@@ -64,9 +64,9 @@ theorem mem_reflChart (i : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) : z ∈ σ.reflCh
   · exact Set.mem_univ z
   · exact Set.mem_univ z
   · refine ⟨?_, ?_⟩
-    · rw [CompactShape.eps_hyp h, Complex.ofReal_one, one_mul]
+    · rw [CompactShape.eps_of_hyp _ h, Complex.ofReal_one, one_mul]
       exact one_sub_conj_mul_ne_zero (norm_vertexTwo_lt_one h) hz
-    · rw [CompactShape.eps_hyp h, Complex.ofReal_one, one_mul]
+    · rw [CompactShape.eps_of_hyp _ h, Complex.ofReal_one, one_mul]
       apply one_add_conj_mul_ne_zero (norm_vertexTwo_lt_one h)
       rw [norm_reflTwoAux h]
       exact norm_mob_lt_one (norm_vertexTwo_lt_one h) hz

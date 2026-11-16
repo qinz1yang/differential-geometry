@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateSphereFaces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedBaseBundle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCertRestrict
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCircle
 
@@ -28,14 +29,6 @@ theorem isPreconnected_rimBox (r : ℝ) : IsPreconnected (rimBox r) := by
 namespace CircleRegion
 
 variable {W : CompactCarrier.{u}} (R : CircleRegion W)
-
-theorem surjective_proj : Surjective R.proj := by
-  intro b
-  let x := (R.trivialization b).symm (⟨b, R.mem_neighborhood b⟩, 1)
-  refine ⟨x.val, ?_⟩
-  have h := R.projection_trivialization b x
-  rw [Diffeomorph.apply_symm_apply] at h
-  exact h.symm
 
 theorem isPreconnected_cornerChart_target (k : Fin R.cornerCount) :
     IsPreconnected (R.cornerChart k).target := by
@@ -265,7 +258,7 @@ theorem mem_compBase_iff {x : R.domain} : R.proj x ∈ R.compBase DQ i ↔ x.val
 theorem isClosed_compBase : IsClosed (R.compBase DQ i : Set R.Base) := by
   have h : (R.compBase DQ i : Set R.Base)ᶜ = R.proj '' {x | x.val ∉ DQ.piece i} := by
     ext b
-    obtain ⟨x, rfl⟩ := R.surjective_proj b
+    obtain ⟨x, rfl⟩ := R.proj_surjective b
     constructor
     · intro hb
       exact ⟨x, fun hx => hb ((mem_compBase_iff (x := x)).mpr hx), rfl⟩

@@ -535,7 +535,7 @@ theorem cc_vertical_fibre (h' : Fin (Nat.card {h // D.ccH c X DQ i h})) (t : Icc
   have hb1 : b ∈ D.seamAvoidingBase c := by
     intro x hx
     exact D.handle_subset_compl h (hsub ⟨x, hx, rfl⟩)
-  obtain ⟨y, rfl⟩ := D.circ.surjective_proj b
+  obtain ⟨y, rfl⟩ := D.circ.proj_surjective b
   have hyH : y.val ∈ range (D.handle h).map := hsub ⟨y, rfl, rfl⟩
   obtain ⟨p, hp⟩ := hyH
   have hpi : X.transport y.val ∈ DQ.piece i := by

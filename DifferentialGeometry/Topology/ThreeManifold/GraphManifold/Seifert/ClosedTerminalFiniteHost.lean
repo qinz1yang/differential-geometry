@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.FundamentalGroup.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteGeneration
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteRelations
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleData
 public import DifferentialGeometry.Topology.Algebra.Group.Generation
 
 @[expose] public section
@@ -155,22 +156,6 @@ theorem closure_baseSlice_turnLoop (b : P.base.surface.Carrier)
 
 end ProductFibredPiece
 
-namespace SeifertData
-
-theorem closedThreeCones_kind (d : SeifertData) (hclosed : d.ports = 0)
-    (hcones : d.cones.length = 3) : d.k = 3 := by
-  have hc := d.ports_add_length_add_length
-  have hk := d.k_le_three
-  omega
-
-theorem closedThreeCones_normals (d : SeifertData) (hclosed : d.ports = 0)
-    (hcones : d.cones.length = 3) : d.normals = [] := by
-  have hc := d.ports_add_length_add_length
-  have hk := d.k_le_three
-  exact List.eq_nil_of_length_eq_zero (by omega)
-
-end SeifertData
-
 namespace SeifertBlock
 variable {W : CompactCarrier.{u}} {d : SeifertData} (B : SeifertBlock W d)
 
@@ -230,7 +215,7 @@ theorem closedFillingPortEquiv_apply (hclosed : d.ports = 0) (m : Fin d.fillingC
 def closedConeFillingEquiv (hclosed : d.ports = 0) (hcones : d.cones.length = 3) :
     Fin d.cones.length ≃ Fin d.fillingCount :=
   finCongr (by simp only [SeifertData.fillingCount,
-    d.closedThreeCones_normals hclosed hcones, List.length_nil, add_zero])
+    d.normals_eq_nil_of_closedTriangle hclosed hcones, List.length_nil, add_zero])
 
 theorem closedConeFillingEquiv_slope (hclosed : d.ports = 0)
     (hcones : d.cones.length = 3) (c : Fin d.cones.length) :
@@ -242,18 +227,18 @@ theorem closedConeFillingEquiv_slope (hclosed : d.ports = 0)
 
 def closedTriangleNativeConeEquiv (hclosed : d.ports = 0) (hcones : d.cones.length = 3) :
     Fin 3 ≃ Fin d.cones.length :=
-  (finCongr (d.closedThreeCones_kind hclosed hcones)).symm.trans
+  (finCongr (d.k_eq_three_of_closedTriangle hclosed hcones)).symm.trans
     ((closedConeFillingEquiv (d := d) hclosed hcones).trans (B.closedFillingPortEquiv hclosed)).symm
 
 theorem closedTriangleNativeConeEquiv_port (hclosed : d.ports = 0)
     (hcones : d.cones.length = 3) (j : Fin 3) :
     B.port (.inr (closedConeFillingEquiv (d := d) hclosed hcones
       (B.closedTriangleNativeConeEquiv hclosed hcones j))) =
-        Fin.cast (d.closedThreeCones_kind hclosed hcones).symm j := by
+        Fin.cast (d.k_eq_three_of_closedTriangle hclosed hcones).symm j := by
   change ((closedConeFillingEquiv (d := d) hclosed hcones).trans (B.closedFillingPortEquiv hclosed))
     (((closedConeFillingEquiv (d := d) hclosed hcones).trans
       (B.closedFillingPortEquiv hclosed)).symm
-        ((finCongr (d.closedThreeCones_kind hclosed hcones)).symm j)) = _
+        ((finCongr (d.k_eq_three_of_closedTriangle hclosed hcones)).symm j)) = _
   rw [Equiv.apply_symm_apply]
   rfl
 

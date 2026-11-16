@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HalfSpaceLiftPoint
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryCollars
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryTopology
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapVertical
@@ -550,10 +551,6 @@ theorem surgerySignedSeam_disjoint (P : TorusPairing C)
   · rcases hxj with hxj | hxj
     · exact (hd (Sum.inr_ne_inl : Sum.inr i ≠ Sum.inl j)).le_bot ⟨hx, hxj⟩
     · exact (hd (fun h => hij (Sum.inr.inj h))).le_bot ⟨hx, hxj⟩
-
-theorem halfSpaceOneLift_eq_halfSpacePoint_of_nonneg (s : ℝ) (hs : 0 ≤ s) :
-    halfSpaceOneLift s = halfSpacePoint s hs :=
-  (halfPoint_eq_self (halfSpaceOneLift s) hs (max_eq_left hs).symm).symm
 
 theorem surgerySignedSeam_zero (P : TorusPairing C)
     (hd : Pairwise fun i j => Disjoint (P.surgerySideCollar i).target

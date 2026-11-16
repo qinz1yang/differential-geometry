@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericWalls
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypShape
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldWallSide
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatDiscs
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Order.CompletePartialOrder
@@ -247,13 +248,6 @@ theorem abs_wallSide_zero_sub_le (z w : ℂ) : |σ.wallSide 0 z - σ.wallSide 0 
   rw [← sub_im]
   exact abs_im_le_norm _
 
-omit hσ in
-theorem abs_wallSide_one_sub_le (z w : ℂ) : |σ.wallSide 1 z - σ.wallSide 1 w| ≤ ‖z - w‖ := by
-  change |(exp ((σ.θ₃ : ℂ) * I) * conj z).im - (exp ((σ.θ₃ : ℂ) * I) * conj w).im| ≤ _
-  rw [← sub_im, ← mul_sub, ← map_sub]
-  refine (abs_im_le_norm _).trans ?_
-  rw [norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, one_mul, Complex.norm_conj]
-
 theorem abs_wallSide_two_sub_le {z w : ℂ} (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) :
     |σ.wallSide 2 z - σ.wallSide 2 w| ≤ 5 * ‖z - w‖ := by
   rw [σ.wallSide_two_eq_poly, σ.wallSide_two_eq_poly, CompactShape.eps_of_hyp σ hσ]
@@ -388,7 +382,7 @@ theorem im_neg_of_mem_discOneMirror {z : ℂ} (hz : z ∈ discOneMirror D) :
 
 theorem wallSide_one_of_mem_discTwo {z : ℂ} (hz : z ∈ discTwo D) :
     3 * rhoZero σ < σ.wallSide 1 z := by
-  have h := abs_wallSide_one_sub_le (σ := σ) z σ.vertexTwo
+  have h := σ.abs_wallSide_one_sub_le z σ.vertexTwo
   have hv : σ.wallSide 1 σ.vertexTwo = σ.sideTanTwo * Real.sin σ.θ₃ := by
     rw [σ.wallSide_one_eq, σ.vertexTwo_eq_real, ofReal_re, ofReal_im]
     ring
