@@ -146,8 +146,7 @@ theorem unitModel_metricLoweredConnectionDifferenceCoefficient
     (fun i => (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v i))
   simpa only [ContinuousLinearEquiv.apply_symm_apply] using h
 
-omit sigmaCompactSpace in
-omit [NeZero (Module.finrank ℝ E)] in
+omit sigmaCompactSpace [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem connLowerK
     (g gm : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     (htie : ∀ (x : M) (u v : TangentSpace I x),
@@ -231,8 +230,7 @@ private theorem connLowerK
     unitModel (I := I) (M := M) g 3
       (metricLoweredConnectionDifferenceCoefficient (I := I) g gm) x v
   rw [unitModel_metricLoweredConnectionDifferenceCoefficient (I := I) (M := M) g gm x v]
-omit sigmaCompactSpace in
-omit [NeZero (Module.finrank ℝ E)] in
+omit sigmaCompactSpace [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem connLowOp_app
     (g gm : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     (hT : ∀ (x : M) (u v : TangentSpace I x),
@@ -372,8 +370,7 @@ def ricciConnectionPrincipalCoefficient
     (permCoeff (I := I) (M := M) g ricciConnectionDifferenceDerivativeCyclicPermutation)
     (slotExtend (I := I) (M := M) g 3 3
       (connectionDifferenceLowOrderOperator (I := I) (M := M) g gm))
-omit sigmaCompactSpace in
-omit [NeZero (Module.finrank ℝ E)] in
+omit sigmaCompactSpace [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem ricciConnectionDifferenceCovariantDerivativeTensor_split
     (g gm : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     (hT : ∀ (x : M) (u v : TangentSpace I x),
@@ -1011,7 +1008,7 @@ def ricciCovariantDerivativeConnectionDifferenceTopOrder
     (ricciConnectionDifferenceDerivativeTransposedCoefficient (I := I) (M := M) g gm T)
     (ricciConnectionPrincipalCoefficient (I := I) (M := M) g gm)
 
-omit sigmaCompactSpace in
+omit sigmaCompactSpace [I.Boundaryless] in
 private theorem ricciCovariantDerivativeConnectionDifference_decomposition
     (g gm : SmoothRiemannianMetric I M) (P W : SmoothCcTensor g 0 2)
     (hP : ∀ (x : M) (u v : TangentSpace I x),
@@ -1201,7 +1198,7 @@ private theorem ccInputSlotSymm_app
   rw [operatorFieldApplication_smul_left, operatorFieldApplication_add_left, ← operatorFieldApply_assoc, hswap]
   module
 
-omit sigmaCompactSpace in
+omit sigmaCompactSpace [I.Boundaryless] in
 private theorem ricciConnectionDifference_decomposition
     (g gm : SmoothRiemannianMetric I M) (P W : SmoothCcTensor g 0 2)
     (hP : ∀ (x : M) (u v : TangentSpace I x),
@@ -1226,7 +1223,7 @@ private theorem ricciConnectionDifference_decomposition
   simp only [ricciConnectionDifferenceLowOrderCoefficient, ricciConnectionDifferenceTopOrderCoefficient, operatorFieldApplication_add_left]
   module
 
-omit sigmaCompactSpace in
+omit sigmaCompactSpace [I.Boundaryless] in
 private theorem safeLow_action
     (g gm : SmoothRiemannianMetric I M) (P W : SmoothCcTensor g 0 2)
     (hP : ∀ (x : M) (u v : TangentSpace I x),
@@ -1347,7 +1344,7 @@ private def symmetrizedRicciConnectionDifferenceLowOrderCoefficient
   ccInputSlotSymm (I := I) (M := M) g
     (ricciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gm P)
 
-omit sigmaCompactSpace in
+omit sigmaCompactSpace [I.Boundaryless] in
 private theorem ricciGood_eq_safe
     (g gm : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2)
     (hP : ∀ (x : M) (u v : TangentSpace I x),
@@ -2236,7 +2233,7 @@ def pathIntegrand
     deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδ hδZ
       lieDecompositionQ lieDecompositionEps s
 
-omit sigmaCompactSpace in
+omit sigmaCompactSpace [I.Boundaryless] in
 private theorem rhsSelf_good
     (g g_bg : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     (hT : ∀ (x : M) (u v : TangentSpace I x),
@@ -3375,8 +3372,7 @@ noncomputable def connectionDifferenceLowOrderOperator
         (metricComparisonEndomorphismField (I := I) (M := M) g gm))
       (koszulOp (I := I) (M := M) g))
 
-omit sigmaCompactSpace in
-omit [NeZero (Module.finrank ℝ E)] in
+omit sigmaCompactSpace [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem connectionDifferenceLowOrderOperator_apply
     (g gm : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     (hT : ∀ (x : M) (u v : TangentSpace I x),
@@ -3682,7 +3678,7 @@ theorem self_remainder_decomposition
   exact IntrinsicSpectral.rhs_self_decomposition
     (I := I) (M := M) g g_bg T hT hδ_lt hδ hδZ hs
 
-omit sigmaCompactSpace in
+omit sigmaCompactSpace [I.Boundaryless] in
 theorem selfLow_good
     (g g_bg : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     (hT : ∀ (x : M) (u v : TangentSpace I x),
@@ -7675,6 +7671,7 @@ private theorem wOmega_h2_tame
       rw [mul_pow, show (B R) ^ 2 = Z R by
         simpa only [B] using Real.sq_sqrt (hZ R hR)]
 
+omit [I.Boundaryless] in
 private theorem ip_h2
     (g : SmoothRiemannianMetric I M) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -7716,6 +7713,7 @@ private theorem ip_h2
           ‖iteratedCovGrad (I := I) g 0 1 m om‖ ^ 2 := by
       rw [← Finset.sum_mul]
 
+omit [I.Boundaryless] in
 private theorem vbMcd_h2
     (g : SmoothRiemannianMetric I M) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -10842,7 +10840,7 @@ private theorem lieCov_act_tame
       simp only [D]
       ring
 
-omit sigmaCompactSpace in
+omit sigmaCompactSpace [I.Boundaryless] in
 private theorem selfBase_decomp
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     (hT : ∀ (x : M) (u v : TangentSpace I x),
