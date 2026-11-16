@@ -68,7 +68,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 variable {ι : Type*} [Fintype ι]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℝ M]
   [IsManifold 𝓘(ℝ, ℝ) ∞ M] [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
-  [BoundarylessManifold 𝓘(ℝ, ℝ) M]
 
 theorem exists_scalarH1_time_composition_on_ball
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M)
@@ -123,7 +122,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 variable {ι : Type*} [Fintype ι]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℝ M]
   [IsManifold 𝓘(ℝ, ℝ) ∞ M] [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
-  [BoundarylessManifold 𝓘(ℝ, ℝ) M]
 
 theorem exists_scalarH1_time_composition_on_symmetric_time_interval
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M)

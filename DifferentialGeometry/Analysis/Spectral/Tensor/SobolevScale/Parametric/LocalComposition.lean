@@ -192,7 +192,6 @@ private theorem exists_norm_ccTensorToHs_scalarCompOn_sub_le_on_ball_of_range
     _ = (C * (n + L * (n * R))) * d := by ring
 
 theorem exists_scalarH1_composition_on_ball
-    [BoundarylessManifold 𝓘(ℝ, ℝ) M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M)
     (F : (ι → ℝ) → ℝ) {U : Set (ι → ℝ)}
     (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U)
