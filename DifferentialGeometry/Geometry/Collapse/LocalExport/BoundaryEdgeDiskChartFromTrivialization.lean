@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBaseChartKernel
+public import DifferentialGeometry.Topology.Manifold.BaseChart
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelSlice

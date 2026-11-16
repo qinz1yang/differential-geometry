@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionFaced
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCapBall
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCapProjectiveShell
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.PuncturedShellLift
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecShellChart
 import all DifferentialGeometry.Topology.Attachment.CappingComponents
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph

@@ -11,7 +11,7 @@ noncomputable section
 open Set Function Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+namespace DifferentialGeometry.Topology.Manifold.MFDeriv
 
 section Kernel
 
@@ -94,4 +94,4 @@ theorem surjective_mfderiv_pair {q : M → B} {T r : M → ℝ} {b : B → ℝ} 
 
 end Kernel
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+end DifferentialGeometry.Topology.Manifold.MFDeriv

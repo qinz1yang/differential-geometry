@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProdLeft
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverDiscGlobal
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryAtlas
+public import DifferentialGeometry.Topology.Manifold.Gluing.OpenCoverAtlas
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Topology.Embedding.Lift
 public import Mathlib.Geometry.Manifold.Sheaf.Basic

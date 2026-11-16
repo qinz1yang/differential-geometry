@@ -14,7 +14,7 @@ open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+namespace DifferentialGeometry.Topology.Manifold.OneManifold
 
 local instance cellOneCharts_GRIM : ChartedSpace (EuclideanHalfSpace 1) (ClosedCell 1) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 0
@@ -245,4 +245,4 @@ theorem exists_axialCoordinate {N : Type*} [TopologicalSpace N]
     exact hAc.image_of_continuousOn (j.contMDiffOn.continuousOn.mono
       (fun x hx => hballsrc x (hAball hx)))
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+end DifferentialGeometry.Topology.Manifold.OneManifold

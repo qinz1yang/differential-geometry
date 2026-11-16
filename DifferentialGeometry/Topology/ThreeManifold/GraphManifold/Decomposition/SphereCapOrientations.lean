@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.ClosedCellOrientation
 public import DifferentialGeometry.Topology.Manifold.Orientation.TopForm
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedBoundary
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapTransitions
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryOrientation
+public import DifferentialGeometry.Topology.Manifold.Orientation.OpenCoverGluing
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.OrientationSign
 public import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation

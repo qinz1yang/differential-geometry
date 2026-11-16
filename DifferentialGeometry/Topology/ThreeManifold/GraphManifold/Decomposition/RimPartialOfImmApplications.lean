@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimPartialOfImm
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ImmersionOpen
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimParam
 public import Mathlib.RingTheory.TotallySplit
 

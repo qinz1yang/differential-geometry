@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormPushShell
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormSplitTools
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCapProjectiveShell
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.PuncturedShellLift
 import all DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Calculus.Resolvent
 public import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
 public import DifferentialGeometry.Geometry.TensorField.Defs
 public import DifferentialGeometry.Topology.Order.Interval
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBaseAdaptedChart
+public import DifferentialGeometry.Topology.Manifold.OneManifold.AdaptedChart
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldPolar
 public import DifferentialGeometry.Topology.UniformSpace.Periodic

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeInterpolationTransversality
+public import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.AffineFibreInterpolation
 public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.IntervalBundleTrivialization
 public import DifferentialGeometry.Geometry.Manifold.Submersion.Criteria
 

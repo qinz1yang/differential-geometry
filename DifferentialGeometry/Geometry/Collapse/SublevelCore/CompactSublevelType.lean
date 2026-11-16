@@ -9,6 +9,7 @@ public import Mathlib.LinearAlgebra.QuadraticForm.Signature
 public import Mathlib.Topology.Homotopy.Equiv
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphCompactTarget
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 import all Mathlib.Analysis.Normed.Group.Defs

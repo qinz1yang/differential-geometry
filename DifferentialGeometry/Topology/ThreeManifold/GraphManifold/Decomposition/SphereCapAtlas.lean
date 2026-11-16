@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapCompatibility
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapPatchCoordinates
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryAtlas
+public import DifferentialGeometry.Topology.Manifold.Gluing.OpenCoverAtlas
 
 @[expose] public section
 

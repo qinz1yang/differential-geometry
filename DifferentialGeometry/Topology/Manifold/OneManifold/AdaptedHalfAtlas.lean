@@ -14,7 +14,7 @@ open Set Function
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology.Manifold.OneManifold
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+namespace DifferentialGeometry.Topology.Manifold.OneManifold
 
 section Chart
 
@@ -293,4 +293,4 @@ theorem isBoundaryPoint_iff_frontier :
 
 end Cover
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+end DifferentialGeometry.Topology.Manifold.OneManifold

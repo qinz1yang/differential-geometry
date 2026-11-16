@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Norm
 import DifferentialGeometry.Analysis.Complex.UnitCircle
 public import Mathlib.Topology.Order.IntermediateValue
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanCharts
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.AtlasGluing
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanUnfilled
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProduct
 public import DifferentialGeometry.Analysis.Calculus.RadialScale

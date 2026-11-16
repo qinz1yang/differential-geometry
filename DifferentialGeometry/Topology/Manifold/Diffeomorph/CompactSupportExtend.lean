@@ -51,7 +51,7 @@ noncomputable section
 open Set Function Manifold Metric Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+namespace DifferentialGeometry.Topology.Manifold.Diffeomorph
 
 section Extend
 
@@ -138,28 +138,4 @@ theorem exists_extend_of_isCompact (U : TopologicalSpace.Opens M) (Ψ : U ≃ₘ
 
 end Extend
 
-
-section Complement
-
-local notation "E3" => EuclideanSpace ℝ (Fin 3)
-
-variable {H M : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E3 H}
-  [TopologicalSpace M] [ChartedSpace H M]
-
-theorem exists_ball_subset_source (c : PartialDiffeomorph (𝓡 3) I E3 M ∞)
-    (hc : closedBall 0 2 ⊆ c.source) : ∃ ε > (0 : ℝ), ball (0 : E3) (2 + ε) ⊆ c.source := by
-  obtain ⟨δ, hδ, hδs⟩ := (isCompact_closedBall (0 : E3) 2).exists_cthickening_subset_open
-    c.open_source hc
-  refine ⟨δ, hδ, fun x hx => hδs ?_⟩
-  rw [cthickening_closedBall hδ.le (by norm_num), add_comm]
-  exact ball_subset_closedBall hx
-
-theorem connectedSpace_compl_ballImage [ConnectedSpace M] [T2Space M]
-    (c : PartialDiffeomorph (𝓡 3) I E3 M ∞) (hc : closedBall 0 2 ⊆ c.source) :
-    ConnectedSpace ((c '' closedBall 0 2)ᶜ : Set M) := by
-  exact DifferentialGeometry.Topology.Manifold.connectedSpace_compl_closedBall_image
-    (n := 3) (by norm_num) c hc
-
-end Complement
-
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+end DifferentialGeometry.Topology.Manifold.Diffeomorph

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphCompactTarget
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeAtScale
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup

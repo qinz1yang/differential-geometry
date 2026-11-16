@@ -12,7 +12,7 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+namespace DifferentialGeometry.Topology.Manifold
 
 variable {E F H H' M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -82,4 +82,4 @@ theorem exists_partialDiffeomorph_of_injOn_immersion [Nonempty M] (f : M → N) 
                 exact hg z z.2
               exact (contMDiffAt_subtype_iff.mp hsub).contMDiffWithinAt }, rfl, hVeq, fun _ => rfl⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+end DifferentialGeometry.Topology.Manifold

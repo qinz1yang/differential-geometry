@@ -14,7 +14,7 @@ noncomputable section
 open Set Function Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+namespace DifferentialGeometry.Topology.Manifold
 
 section Push
 
@@ -119,4 +119,4 @@ theorem image_val_comp_boundary {T : Set U}
 
 end Embedding
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+end DifferentialGeometry.Topology.Manifold

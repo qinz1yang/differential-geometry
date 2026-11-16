@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimAxialCoordinate
+public import DifferentialGeometry.Topology.Manifold.OneManifold.AxialCoordinate
 
 @[expose] public section
 

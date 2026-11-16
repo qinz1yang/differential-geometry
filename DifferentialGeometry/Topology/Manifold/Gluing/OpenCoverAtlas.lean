@@ -9,7 +9,7 @@ noncomputable section
 open Set Filter Topology Manifold
 open scoped ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.Manifold
 
 variable {ι E H Q : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] [TopologicalSpace Q]
@@ -106,4 +106,4 @@ theorem exists_carrierSurgeryAtlas_of_openCover (J : ModelWithCorners ℝ E H)
     change (e i).symm y = (p v).symm (p v ((e i).symm y))
     exact ((p v).left_inv hy.2).symm
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.Manifold

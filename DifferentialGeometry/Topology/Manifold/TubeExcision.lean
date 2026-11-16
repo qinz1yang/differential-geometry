@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Manifold.Immersion
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreCollarAvoidance
 public import DifferentialGeometry.Topology.Manifold.HalfSpaceCenteredChart
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapCoordinates
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryAtlas
+public import DifferentialGeometry.Topology.Manifold.Gluing.OpenCoverAtlas
 import all Mathlib.Geometry.Manifold.Immersion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 

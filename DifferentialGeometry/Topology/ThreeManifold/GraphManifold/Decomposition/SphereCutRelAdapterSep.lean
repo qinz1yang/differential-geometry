@@ -2,9 +2,9 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutOrientCharts
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelAdapterDrill
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelAdapterOpens
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.OpenPush
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelPlace
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelPlaceExtend
+public import DifferentialGeometry.Topology.Manifold.Diffeomorph.CompactSupportExtend
 
 @[expose] public section
 

@@ -9,7 +9,7 @@ noncomputable section
 open Set Filter Topology
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.Manifold
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -187,4 +187,4 @@ def gluePartialDiffeomorphsOnOpens (e : ι → PartialDiffeomorph I J M N ∞)
       ((htgt j y).mp hj)]
     exact hbackward i j y ((htgt i y).mp hi) ((htgt j y).mp hj)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.Manifold

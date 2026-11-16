@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapAtlas
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapHalfFold
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryOrientation
+public import DifferentialGeometry.Topology.Manifold.Orientation.OpenCoverGluing
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Calculus
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 

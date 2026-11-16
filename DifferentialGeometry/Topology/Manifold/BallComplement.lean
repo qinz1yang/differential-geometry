@@ -121,7 +121,7 @@ public import Mathlib.Topology.UniformSpace.OfCompactT2
 public import DifferentialGeometry.Geometry.Manifold.Immersion
 public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProdLeft
 public import DifferentialGeometry.Topology.Manifold.ModelLinearHomeomorphDiffeomorph
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryAtlas
+public import DifferentialGeometry.Topology.Manifold.Gluing.OpenCoverAtlas
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 public import DifferentialGeometry.Topology.Manifold.HalfSpaceInteriorChart
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph

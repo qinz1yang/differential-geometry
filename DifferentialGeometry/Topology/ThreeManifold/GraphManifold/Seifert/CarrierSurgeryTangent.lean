@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryOrientation
+public import DifferentialGeometry.Topology.Manifold.Orientation.OpenCoverGluing
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeam
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibres
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBaseChartKernel
+public import DifferentialGeometry.Topology.Manifold.BaseChart
 public import DifferentialGeometry.Geometry.Fibration.CircleSlimLocalTriviality
 public import DifferentialGeometry.Topology.Manifold.ProductChart
 

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.Globalization
+public import DifferentialGeometry.Topology.Manifold.BandGlobalization
 public import DifferentialGeometry.Topology.Diffeomorph.GraphLevelIsotopy
 
 @[expose] public section

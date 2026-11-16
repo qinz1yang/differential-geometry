@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.Globalization
+public import DifferentialGeometry.Topology.Manifold.BandGlobalization
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
 public import DifferentialGeometry.Topology.Manifold.RegularDomain
 

@@ -12,7 +12,7 @@ noncomputable section
 open Set Function Metric Topology
 open scoped ContDiff
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Topology.Manifold
 
 theorem univBall_data {k : ℕ} (c : EuclideanSpace ℝ (Fin k)) {ε : ℝ} (hε : 0 < ε) :
     ContDiff ℝ ∞ (OpenPartialHomeomorph.univBall c ε) ∧
@@ -119,4 +119,4 @@ theorem baseChart_of_record {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ 
       change σ₀ (e x) = w
       rw [hx, hw]
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Topology.Manifold

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.Cutoff.UniformAxisCutoff
 public import DifferentialGeometry.Analysis.Calculus.Resolvent
 public import DifferentialGeometry.Geometry.Collapse.ClosedStaticRegisterConstruction
 public import DifferentialGeometry.Topology.Order.Interval
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBaseAdaptedChart
+public import DifferentialGeometry.Topology.Manifold.OneManifold.AdaptedChart
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
 

@@ -49,7 +49,7 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+namespace DifferentialGeometry.Topology.Manifold.OneManifold
 
 def coordCLE : EuclideanSpace ℝ (Fin 1) ≃L[ℝ] ℝ :=
   (LinearEquiv.mk
@@ -223,4 +223,4 @@ theorem exists_adaptedChart {C : Set Base}
       rw [← heq] at this
       exact this.1
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+end DifferentialGeometry.Topology.Manifold.OneManifold

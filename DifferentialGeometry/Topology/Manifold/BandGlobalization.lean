@@ -12,7 +12,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Topology.Manifold
 
 section Sets
 
@@ -132,4 +132,4 @@ theorem exists_contMDiff_eqOn_band {η : M → ℝ} (hη : Continuous η) {W : S
       linarith
     · nlinarith [mul_lt_mul_of_pos_left hx h]
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Topology.Manifold

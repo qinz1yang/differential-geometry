@@ -53,7 +53,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+namespace DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
 def shellRadial (p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × Icc (0 : ℝ) 1) :
     EuclideanSpace ℝ (Fin 3) :=
@@ -151,58 +151,8 @@ variable {Y : ConnectedClosedOrientedManifold.{u} 3}
   (c : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (𝓡 3) (EuclideanSpace ℝ (Fin 3))
     Y.Carrier ∞)
   {f : M → Y.Carrier}
-
-omit [IsManifold (𝓡∂ 3) ∞ M] [CompactSpace M] in
-theorem mfderiv_bijective_of_isSmoothEmbedding (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f) (q : M) :
-    Bijective (mfderiv (𝓡∂ 3) (𝓡 3) f q) :=
-  bijective_mfderiv_of_isImmersionAt (𝓡∂ 3) (𝓡 3) f q (hf.isImmersion.isImmersionAt q) (by simp)
-
-omit [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M]
-  [CompactSpace M] in
-theorem interior_range_eq_compl_image_closedBall
-    (hc : Metric.closedBall 0 1 ⊆ c.source)
-    (hrange : range f = {x | x ∉ c '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1}) :
-    interior (range f) = (c '' Metric.closedBall 0 1)ᶜ := by
-  exact DifferentialGeometry.Topology.Manifold.interior_range_eq_compl_image_closedBall
-    (c := c) hc hrange
-
-omit [IsManifold (𝓡∂ 3) ∞ M] in
-theorem mem_image_sphere_of_isBoundaryPoint (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
-    (hc : Metric.closedBall 0 1 ⊆ c.source)
-    (hrange : range f = {x | x ∉ c '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1})
-    {q : M} (hq : (𝓡∂ 3).IsBoundaryPoint q) :
-    f q ∈ c '' Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 := by
-  exact DifferentialGeometry.Topology.Manifold.mem_image_sphere_of_isBoundaryPoint
-    (c := c) hf hc hrange hq
-
-omit [CompactSpace M] in
-theorem notMem_image_closedBall_of_isInteriorPoint (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
-    (hc : Metric.closedBall 0 1 ⊆ c.source)
-    (hrange : range f = {x | x ∉ c '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1})
-    {q : M} (hq : (𝓡∂ 3).IsInteriorPoint q) :
-    f q ∉ c '' Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1 := by
-  exact DifferentialGeometry.Topology.Manifold.notMem_image_closedBall_of_isInteriorPoint
-    (c := c) hf hc hrange hq
-
-theorem isBoundaryPoint_iff_mem_image_sphere (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
-    (hc : Metric.closedBall 0 1 ⊆ c.source)
-    (hrange : range f = {x | x ∉ c '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1}) {q : M} :
-    (𝓡∂ 3).IsBoundaryPoint q ↔ f q ∈ c '' Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 := by
-  exact DifferentialGeometry.Topology.Manifold.isBoundaryPoint_iff_mem_image_sphere
-    (c := c) hf hc hrange
-
 variable {T : Type*} [TopologicalSpace T] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) T]
   [IsManifold (𝓡 3) ∞ T]
-
-theorem exists_partialDiffeomorph_comp_inv [Nonempty M] (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
-    (hc : Metric.closedBall 0 1 ⊆ c.source)
-    (hrange : range f = {x | x ∉ c '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1})
-    (g : M → T) (hg : ContMDiff (𝓡∂ 3) (𝓡 3) ∞ g) (hginj : Injective g)
-    (hgb : ∀ q, Bijective (mfderiv (𝓡∂ 3) (𝓡 3) g q)) :
-    ∃ Φ : PartialDiffeomorph (𝓡 3) (𝓡 3) Y.Carrier T ∞,
-      Φ.source = (c '' Metric.closedBall 0 1)ᶜ ∧ ∀ q, f q ∈ Φ.source → Φ (f q) = g q := by
-  exact DifferentialGeometry.Topology.Manifold.exists_partialDiffeomorph_comp_inv
-    (n := 3) c hc hf hrange g hg hginj hgb
 
 omit [IsManifold (𝓡∂ 3) ∞ M] [CompactSpace M] [IsManifold (𝓡 3) ∞ T] in
 theorem exists_shellLift (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
@@ -271,4 +221,4 @@ theorem exists_shellLift (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
 
 end Punctured
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+end DifferentialGeometry.Topology.Manifold.PartialDiffeomorph

@@ -163,6 +163,34 @@ theorem edistOf_map_le_of_metric_upper_on_buffered_ball
   exact edistOf_map_le_of_metric_upper_on_ball h g F x y hmargin hL
     (hball.trans hsource) (fun z hz => hupper z (hball hz)) hxy
 
+theorem riemannianEDistOf_map_le_two_mul
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {N M : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
+    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    (h : SmoothRiemannianMetric I N) (g : SmoothRiemannianMetric I M)
+    (j : PartialDiffeomorph I I N M ∞) (hsrc : j.source = univ)
+    (hupper : ∀ z (v : TangentSpace I z),
+      g.inner (j z) (mfderiv I I (j : N → M) z v) (mfderiv I I (j : N → M) z v) ≤
+        4 * h.inner z v v)
+    (n x : N) :
+    riemannianEDistOf g (j n) (j x) ≤ 2 * riemannianEDistOf h n x := by
+  by_cases htop : riemannianEDistOf h n x = ⊤
+  · rw [htop, ENNReal.mul_top two_ne_zero]
+    exact le_top
+  · set R := (riemannianEDistOf h n x).toReal + 1 with hR
+    have hR0 : 0 < R := by rw [hR]; positivity
+    have hlt : riemannianEDistOf h n x < ENNReal.ofReal R := by
+      rw [← ENNReal.ofReal_toReal htop]
+      exact (ENNReal.ofReal_lt_ofReal_iff hR0).mpr (by rw [hR]; linarith)
+    have hmain := edistOf_map_le_of_metric_upper_on_ball
+      h g j n x hR0 (by norm_num : (0 : ℝ) < 2) (by rw [hsrc]; exact subset_univ _)
+      (fun z _ v => by
+        have := hupper z v
+        norm_num
+        linarith) hlt
+    rwa [show ENNReal.ofReal 2 = 2 by norm_num] at hmain
+
 end DifferentialGeometry.Geometry.Metric.Comparison
 
 namespace DifferentialGeometry.Geometry.Metric

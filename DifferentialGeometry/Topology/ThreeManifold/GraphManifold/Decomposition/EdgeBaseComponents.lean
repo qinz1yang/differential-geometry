@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBaseAdaptedChart
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBaseAtlas
+public import DifferentialGeometry.Topology.Manifold.OneManifold.AdaptedChart
+public import DifferentialGeometry.Topology.Manifold.OneManifold.AdaptedHalfAtlas
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
 public import DifferentialGeometry.Topology.Manifold.OneManifold.EmbeddedComponents
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
