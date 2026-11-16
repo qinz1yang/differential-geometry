@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedLengthHamiltonJacobi
-public import DifferentialGeometry.Geometry.Operator.GradientPullback
+public import DifferentialGeometry.Geometry.Operator.Gradient.PullbackAt
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.EuclideanDomain.Basic
 import all Mathlib.Algebra.EuclideanDomain.Field
@@ -101,11 +101,10 @@ private theorem hamiltonian_rescaled_pullback
     simpa only [hleft x hx] using hspace
   have hsurj : Function.Surjective (mfderiv J I Φ x) :=
     ((Φ.isLocalDiffeomorphAt J I ∞ hx).mfderivToContinuousLinearEquiv (by simp)).surjective
-  have hnorm := normGradSqFun_eq_of_pullback_inner g
-    (scaleMetric c⁻¹ (inv_pos.mpr hc) (F.S.base.metric (-(c * theta)))) Φ x
+  have hnorm := normGradSqFun_comp_of_pullback_inner g
+    (scaleMetric c⁻¹ (inv_pos.mpr hc) (F.S.base.metric (-(c * theta))))
     (Φ.mdifferentiableAt (by simp) hx)
-    (by intro v w; rw [scaleMetric_inner]; exact hg v w) hsurj
-    (fun y => phi theta (Φ.symm y)) hfun
+    (by intro v w; rw [scaleMetric_inner]; exact hg v w) hsurj hfun
   have heq : (fun y => phi theta (Φ.symm (Φ y))) =ᶠ[𝓝 x] phi theta := by
     filter_upwards [Φ.open_source.mem_nhds hx] with y hy
     rw [hleft y hy]

@@ -3052,6 +3052,7 @@ public import DifferentialGeometry.Analysis.Order.ENNRealTruncatedSup
 public import DifferentialGeometry.Analysis.Order.ENatSummation
 public import DifferentialGeometry.Analysis.Order.EventualBound
 public import DifferentialGeometry.Analysis.Order.FiniteDescent
+public import DifferentialGeometry.Analysis.Order.FinitePositive
 public import DifferentialGeometry.Analysis.Order.FirstExit
 public import DifferentialGeometry.Analysis.Order.FirstExitWindow
 public import DifferentialGeometry.Analysis.Order.FirstFailure
@@ -5196,6 +5197,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.Eigen
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.ChartComponentTerm
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.ChartComponentTransport
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.Defs
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.EigenIdxPos
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity.Basic
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity.ChartTestDecoupling
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity.LeibnizCommutator
@@ -9879,6 +9881,7 @@ public import DifferentialGeometry.Geometry.Coordinates.Connection.ChristoffelFo
 public import DifferentialGeometry.Geometry.Coordinates.Connection.ChristoffelTensor
 public import DifferentialGeometry.Geometry.Coordinates.Connection.Coefficients
 public import DifferentialGeometry.Geometry.Coordinates.EmbeddedCurve
+public import DifferentialGeometry.Geometry.Coordinates.EuclidPartial
 public import DifferentialGeometry.Geometry.Coordinates.Fields.LocalScalarRegularity
 public import DifferentialGeometry.Geometry.Coordinates.Fields.Scalar
 public import DifferentialGeometry.Geometry.Coordinates.Fields.ScalarDifferentiability

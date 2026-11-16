@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Order.FinitePositive
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.NeckBandPost
 
 @[expose] public section
@@ -68,7 +69,7 @@ theorem retained_band_data (N : ℕ) (i : Fin (F.observation.history N).eventCou
     fun b => slice_band_estimates_center_post F N (R.backward b.1.1)
       (R.two_le_order b.1.1) (hδ b)
   choose d hd hband using hex
-  obtain ⟨d₀, hd₀, hle⟩ := DifferentialGeometry.Topology.PiecewiseLinear.exists_pos_forall_le_of_finite d hd
+  obtain ⟨d₀, hd₀, hle⟩ := DifferentialGeometry.Analysis.Order.exists_pos_forall_le_of_finite d hd
   refine ⟨d₀, hd₀, fun s hs0 hsh hact hs1 hs2 b => ?_⟩
   have h0 : (F.observation.history N).time i.castSucc ≤ s := by
     have := (F.observation.history N).activeStage_time_le ⟨s, hs0, hsh⟩

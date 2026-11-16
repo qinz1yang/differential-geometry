@@ -3,6 +3,7 @@ module
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import DifferentialGeometry.Analysis.Integration.LpNorm
 public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.UniformDifferenceQuotient
 
 @[expose] public section
@@ -23,7 +24,7 @@ theorem eLpNorm_two_le_sqrt_mul_of_sq_le_mul
     rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2, sq_abs]
     exact ENNReal.ofReal_le_ofReal (hpt x)
   have hsq : (eLpNorm f 2 μ) ^ 2 ≤ ENNReal.ofReal (C * N ^ 2) := by
-    rw [DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean.sq_eLpNorm_two_eq_lintegral_enorm_sq μ f hf]
+    rw [DifferentialGeometry.Analysis.Integration.eLpNorm_two_sq_eq_lintegral_enorm_sq f hf]
     calc
       ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ 2 ∂μ
           ≤ ∫⁻ x, ENNReal.ofReal (C * q x) ∂μ := lintegral_mono hpt_enn

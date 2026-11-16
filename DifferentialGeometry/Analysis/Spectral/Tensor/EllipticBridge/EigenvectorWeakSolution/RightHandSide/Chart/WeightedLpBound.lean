@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.Eigen
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.LowerOrder.WeightedL2Bounds
 public import DifferentialGeometry.Analysis.Integration.Lp.FiniteSum
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.PartitionOfUnitySobolev.WeakPartials
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.EigenIdxPos
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -1038,7 +1039,7 @@ theorem eigenvectorChartRHS_eLpNorm_le_uniform
   set μw : Measure EuclN :=
     (chartPulledWeightedMeasure (I := I) g α).restrict
       (chartTargetEuclid (I := I) (M := M) α) with hμw_def
-  have hμ_pos : 0 < i.fst.val := eigenIdx_val_pos (I := I) (M := M) g r s i
+  have hμ_pos : 0 < i.fst.val := tensorEigenIdx_val_pos (I := I) (M := M) i
   have hμ_inv_nn : 0 ≤ (i.fst.val)⁻¹ := le_of_lt (inv_pos.mpr hμ_pos)
   have hC_bd_i := hC_bd i
   have h_smul_eq :

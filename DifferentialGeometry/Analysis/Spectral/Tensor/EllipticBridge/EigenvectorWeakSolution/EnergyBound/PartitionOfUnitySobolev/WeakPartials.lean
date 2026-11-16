@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.WeakPartials
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.PartitionOfUnitySobolev.ComponentNormComparison
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.EigenIdxPos
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.GroupWithZero.Nat
@@ -61,18 +62,6 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
-
-omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] in
-lemma eigenIdx_val_pos
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    0 < i.fst.val := by
-  obtain ⟨u, hu_mem, hu_ne⟩ := i.fst.hasEigenvalue.exists_hasEigenvector
-  have hu_in : u ∈ tensorResolventEigenspace
-      (I := I) (M := M) g r s i.fst.val := hu_mem
-  exact (tensorResolvent_eigenvalue_mem_unit_interval
-    (I := I) (M := M) g r s hu_in hu_ne).1
 
 omit [CompleteSpace E] in
 lemma eigenvectorChartWeakPartial_memWkp_and_wkpNorm_le
@@ -233,7 +222,7 @@ lemma eigenvectorChartWeakPartial_wkpNorm_le_uniform
   refine ⟨1, zero_le_one, fun i => ?_⟩
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) β with hΩ_def
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) β
-  have hμ_pos : 0 < i.fst.val := eigenIdx_val_pos (I := I) (M := M) g r s i
+  have hμ_pos : 0 < i.fst.val := tensorEigenIdx_val_pos (I := I) (M := M) i
   have hμ_inv_nn : 0 ≤ (i.fst.val)⁻¹ := le_of_lt (inv_pos.mpr hμ_pos)
   have hμ_norm : ‖(i.fst.val)⁻¹‖ = (i.fst.val)⁻¹ := Real.norm_of_nonneg hμ_inv_nn
   obtain ⟨hu, hu_norm⟩ := eigenvectorVec_pou_memWkp_and_wkpNorm_le

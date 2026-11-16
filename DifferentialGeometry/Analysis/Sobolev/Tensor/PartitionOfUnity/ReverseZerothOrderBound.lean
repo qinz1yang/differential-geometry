@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Integration.LpNorm
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.Measure.UniformChartComparison
 public import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.WeightedSobolevNorm
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentL2BoundUniform
@@ -312,7 +313,7 @@ private lemma sq_eLpNorm_tensorChartComponentSqrtPou_le_const_mul_tensorL2Inner
     intro b
     exact mul_nonneg hC_nn
       (tensorInnerPointwise_nonneg (I := I) (M := M) g r s b _)
-  rw [NirenbergEuclidean.sq_eLpNorm_two_eq_lintegral_enorm_sq μ f
+  rw [DifferentialGeometry.Analysis.Integration.eLpNorm_two_sq_eq_lintegral_enorm_sq f
     (measurable_tensorChartComponentSqrtPou (I := I) (M := M) g r s S α Idx Jdx).aestronglyMeasurable]
   have h_lint_le :
       ∫⁻ b, (‖f b‖ₑ : ℝ≥0∞) ^ 2 ∂μ ≤
@@ -413,9 +414,7 @@ lemma lintegral_zero_iteratedFDeriv_integrand_eq_sq_eLpNorm_chartPushedRaw
               Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).restrict
             (chartTargetEuclid (I := I) (M := M) α))) ^ 2 := by
   classical
-  rw [NirenbergEuclidean.sq_eLpNorm_two_eq_lintegral_enorm_sq
-    ((volume : Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).restrict
-      (chartTargetEuclid (I := I) (M := M) α))
+  rw [DifferentialGeometry.Analysis.Integration.eLpNorm_two_sq_eq_lintegral_enorm_sq
     (chartPushedRaw I α
       (tensorChartComponentSqrtPou (I := I) (M := M) g r s S α Idx Jdx))
     (chartPushedRaw_measurable (I := I) (M := M) α

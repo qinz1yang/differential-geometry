@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothFChartResidual.BilinearBoundChartPushedPartialDeriv
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChartPullCutoff
+public import DifferentialGeometry.Geometry.Coordinates.EuclidPartial
 
 @[expose] public section
 
@@ -36,21 +37,6 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-lemma euclidPartial_contDiff_of_contDiff
-    {u : EuclN → ℝ} (hu : ContDiff ℝ ∞ u) (k : Fin (Module.finrank ℝ E)) :
-    ContDiff ℝ ∞ (euclidPartial (E := E) k u) := by
-  have hfd : ContDiff ℝ ∞ (fun z => fderiv ℝ u z) :=
-    hu.fderiv_right (m := (∞ : WithTop ℕ∞))
-      (by rw [show (∞ : WithTop ℕ∞) + 1 = (∞ : WithTop ℕ∞) from rfl])
-  have hcomp : euclidPartial (E := E) k u =
-      (fun L : EuclN →L[ℝ] ℝ => L (EuclideanSpace.single k 1)) ∘
-        (fun z => fderiv ℝ u z) := by
-    funext z; rw [euclidPartial_def]; rfl
-  rw [hcomp]
-  exact (ContinuousLinearMap.apply ℝ ℝ
-    (EuclideanSpace.single k 1)).contDiff.comp hfd
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in

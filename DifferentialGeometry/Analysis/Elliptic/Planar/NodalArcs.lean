@@ -4,6 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Order.Filter.Finite
 public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Analysis.Order.FinitePositive
 public import DifferentialGeometry.Analysis.Elliptic.Planar.GradientFactor
 public import DifferentialGeometry.Analysis.Elliptic.Planar.GradientFactorPolar
 public import DifferentialGeometry.Analysis.Elliptic.Planar.HarmonicAngularMonomial
@@ -35,19 +36,6 @@ theorem exists_polar_angle_in_Icc (z : ℂ) :
           using Complex.exp_mul_I_periodic (z.arg : ℂ)
       rw [hp]
       exact Complex.norm_mul_exp_arg_mul_I z
-
-theorem exists_common_positive_radius
-    {ι : Type*} [Finite ι] {ε : ι → ℝ} (hε : ∀ i, 0 < ε i) :
-    ∃ ρ : ℝ, 0 < ρ ∧ ∀ i, ρ ≤ ε i := by
-  have hevent : ∀ᶠ r : ℝ in 𝓝 0, ∀ i, r < ε i :=
-    Filter.eventually_all.mpr (fun i => gt_mem_nhds (hε i))
-  obtain ⟨r, hr, hsub⟩ := Metric.mem_nhds_iff.mp hevent
-  refine ⟨r / 2, half_pos hr, ?_⟩
-  intro i
-  have hmem : r / 2 ∈ Metric.ball (0 : ℝ) r := by
-    rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos (half_pos hr)]
-    exact half_lt_self hr
-  exact (hsub hmem i).le
 
 private theorem exists_finite_polar_arcs
     {ε : ℝ} (hε : 0 < ε) {W A R : ℝ × ℝ → ℝ}
@@ -83,7 +71,7 @@ private theorem exists_finite_polar_arcs
     exact mem_iUnion.mpr ⟨(⟨t, ht, hz⟩ : Z), mem_ball_self (hδ _)⟩
   obtain ⟨κ, hκ, hκε, hlocal⟩ :=
     exists_pos_radius_zero_mem_open_of_isCompact hε hWc hJ hOo hOzero
-  obtain ⟨σ, hσ, hσrad⟩ := exists_common_positive_radius hrad
+  obtain ⟨σ, hσ, hσrad⟩ := Order.exists_pos_forall_le_of_finite _ hrad
   let ρ := min κ σ
   have hρ : 0 < ρ := lt_min hκ hσ
   have hρrad (s : Z) : ρ ≤ rad s := (min_le_right _ _).trans (hσrad s)

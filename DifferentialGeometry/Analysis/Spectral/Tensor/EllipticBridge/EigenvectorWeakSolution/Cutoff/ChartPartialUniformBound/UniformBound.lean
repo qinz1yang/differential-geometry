@@ -4,6 +4,7 @@ public import Mathlib.Topology.Algebra.Support
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cutoff.ChartPartialUniformBound.LeibnizDecomposition
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cutoff.ChartPartialUniformBound.PrincipalCovariantComponent
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cutoff.ChartPartialUniformBound.Regularity
+public import DifferentialGeometry.Geometry.Coordinates.EuclidPartial
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cutoff.ChartPartialUniformBound.ScalarBounds
 public import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent.GradientL2Atoms.Basic
 
@@ -188,7 +189,7 @@ private lemma euclidPartial_chartPushedRaw_cutoff_continuousOn
         (chartPushedRaw (I := I) (M := M) α
           (⇑(chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯))))
       (chartTargetEuclid (I := I) (M := M) α) :=
-  (euclidPartial_contDiff_of_contDiff (E := E)
+  (euclidPartial_contDiff (E := E)
     (chartPushedRaw_cutoff_contDiff (I := I) (M := M) α) k).continuous.continuousOn
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
@@ -605,7 +606,7 @@ private lemma exists_const_euclidPartial_chartPushedRaw_cutoff_le
         (⇑(chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯))) with hχ_def
   have hχ_cont : Continuous χ := by
     rw [hχ_def]
-    exact (euclidPartial_contDiff_of_contDiff (E := E)
+    exact (euclidPartial_contDiff (E := E)
       (chartPushedRaw_cutoff_contDiff (I := I) (M := M) α) k).continuous
   have hχ_compact : HasCompactSupport χ := by
     refine HasCompactSupport.of_support_subset_isCompact

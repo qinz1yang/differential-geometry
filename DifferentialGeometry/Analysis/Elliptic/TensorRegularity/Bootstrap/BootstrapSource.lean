@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.
 public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.BootstrapStep
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.GlobalMultiplier
 public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.ChartIntegrationByParts
+public import DifferentialGeometry.Geometry.Coordinates.EuclidPartial
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.Module.Defs
@@ -207,15 +208,6 @@ private lemma exists_wkpNorm_chartCoeff_mul_le (α : M) {K : Set EuclN}
     exact (hK₀ hΩ''_open hv_mem).1
   · rw [h_eq]
     exact (hK₀ hΩ''_open hv_mem).2
-
-omit [FiniteDimensional ℝ E] [NeZero dimE] in
-lemma euclidPartial_contDiff {v : EuclN → ℝ} (hv : ContDiff ℝ ∞ v)
-    (l : Fin dimE) :
-    ContDiff ℝ ∞ (euclidPartial (E := E) l v) := by
-  have h := contDiff_partial_eta (d := dimE) (by simpa using hv) l
-  change ContDiff ℝ ∞
-    (fun x => fderiv ℝ v x (EuclideanSpace.single l (1 : ℝ)))
-  exact h
 
 omit [FiniteDimensional ℝ E] [NeZero dimE] in
 lemma euclidPartial_tsupport_subset {v : EuclN → ℝ}

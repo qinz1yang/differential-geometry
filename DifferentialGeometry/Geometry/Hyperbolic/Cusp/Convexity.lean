@@ -6,7 +6,7 @@ Authors: Bennett Chow, OpenAI
 module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
-public import DifferentialGeometry.Geometry.Operator.GradientPullback
+public import DifferentialGeometry.Geometry.Operator.Gradient.PullbackAt
 public import DifferentialGeometry.Geometry.Operator.Hessian.Collar
 public import DifferentialGeometry.Geometry.Operator.Hessian.MetricClosure
 public import DifferentialGeometry.Geometry.Operator.Hessian.WarpedProduct
@@ -391,13 +391,13 @@ private theorem actual_barrier_data_pullback
         (congrArg₂ (fun x y : ℝ => Real.exp (-p.val.2) / 2 * (x + y)) hi
           (congrArg₂ (fun x y : ℝ => x * y) hda.symm hdb.symm))
     exact hn.symm.trans hdata
-  · have hn := normGradSqFun_eq_of_pullback_inner h g Φ p
+  · have hn := normGradSqFun_comp_of_pullback_inner h g
       (Φ.contMDiff.mdifferentiableAt (by simp))
       (Diffeomorph.pullbackMetricCross_inner g Φ p)
       (by
         rw [← Φ.mfderivToContinuousLinearEquiv_coe (by simp)]
         exact (Φ.mfderivToContinuousLinearEquiv (by simp) p).surjective)
-      ρ (ρ.contMDiff.mdifferentiableAt (by simp))
+      (ρ.contMDiff.mdifferentiableAt (by simp))
     exact hn.symm.trans hnorm
 
 theorem cusp_barrier_data

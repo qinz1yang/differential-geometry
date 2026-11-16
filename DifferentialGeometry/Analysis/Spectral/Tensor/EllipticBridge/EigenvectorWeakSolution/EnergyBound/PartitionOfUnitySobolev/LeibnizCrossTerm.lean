@@ -4,6 +4,8 @@ public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.CovariantDerivative.PartitionOfUnityChartComponent
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.PouComponentBound.CutoffChartComponentMemWkp
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.PartitionOfUnitySobolev.WeakPartials
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.EigenIdxPos
+public import DifferentialGeometry.Geometry.Coordinates.EuclidPartial
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -414,7 +416,7 @@ lemma covGradPouLeibnizCrossLimit_wkpNorm_le_uniform
       (((transportChartCenters (I := I) (M := M) β).card : ℝ) *
         (Fintype.card (TensorCompIdx (E := E) r s) : ℝ))),
     by positivity, fun i => ?_⟩
-  have hμ_pos : 0 < i.fst.val := eigenIdx_val_pos (I := I) (M := M) g r s i
+  have hμ_pos : 0 < i.fst.val := tensorEigenIdx_val_pos (I := I) (M := M) i
   have hμ_inv_nn : 0 ≤ (i.fst.val)⁻¹ := le_of_lt (inv_pos.mpr hμ_pos)
   have hμ_norm : ‖(i.fst.val)⁻¹‖ = (i.fst.val)⁻¹ := Real.norm_of_nonneg hμ_inv_nn
   set Saggr : ℝ≥0∞ := covGradAggregate (I := I) (M := M) g r s i K β

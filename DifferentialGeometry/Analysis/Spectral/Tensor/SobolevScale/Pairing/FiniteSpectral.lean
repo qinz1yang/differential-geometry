@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.LinearM
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.SlotSwapEquivariance
 public import DifferentialGeometry.Analysis.InnerProductSpace.HilbertBasisFunctionalCalculus
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bochner.DirichletGap
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.EigenIdxPos
 
 @[expose] public section
 

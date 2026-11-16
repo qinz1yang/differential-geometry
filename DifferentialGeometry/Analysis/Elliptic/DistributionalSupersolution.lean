@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.CrossTermIBP
 public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.BootstrapSource
+public import DifferentialGeometry.Geometry.Coordinates.EuclidPartial
 public import DifferentialGeometry.Analysis.Elliptic.WeakLaplacian
 public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.PositiveTestDensity
 

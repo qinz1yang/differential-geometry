@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.PartitionOfUnitySobolev.ChristoffelTerm
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.PartitionOfUnitySobolev.LeibnizCrossTerm
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.EigenIdxPos
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -161,7 +162,7 @@ theorem eigenvectorVec_pou_wkpNorm_le_uniform
               (chartTargetEuclid (I := I) (M := M) β) := by
   classical
   refine ⟨1, zero_le_one, fun i => ?_⟩
-  have hμ_pos : 0 < i.fst.val := eigenIdx_val_pos (I := I) (M := M) g r s i
+  have hμ_pos : 0 < i.fst.val := tensorEigenIdx_val_pos (I := I) (M := M) i
   have hμ_inv_nn : 0 ≤ (i.fst.val)⁻¹ := le_of_lt (inv_pos.mpr hμ_pos)
   have hμ_norm : ‖(i.fst.val)⁻¹‖ = (i.fst.val)⁻¹ := Real.norm_of_nonneg hμ_inv_nn
   have h_le := (eigenvectorVec_pou_memWkp_and_wkpNorm_le (I := I)
@@ -461,7 +462,7 @@ theorem eigenvectorCovGrad_pou_wkpNorm_le_uniform
   refine ⟨D1 + D2 + D3, by positivity, fun i => ?_⟩
   set Saggr : ℝ≥0∞ := covGradAggregate (I := I) (M := M) g r s i K β
     with hSaggr_def
-  have hμ_pos : 0 < i.fst.val := eigenIdx_val_pos (I := I) (M := M) g r s i
+  have hμ_pos : 0 < i.fst.val := tensorEigenIdx_val_pos (I := I) (M := M) i
   have hμ_ne : i.fst.val ≠ 0 := ne_of_gt hμ_pos
   have hμ_inv_nn : 0 ≤ (i.fst.val)⁻¹ := le_of_lt (inv_pos.mpr hμ_pos)
   have h1_mem : MemWkp (d := Module.finrank ℝ E) K 2

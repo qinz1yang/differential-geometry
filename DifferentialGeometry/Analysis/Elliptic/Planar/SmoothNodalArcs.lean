@@ -5,6 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Analysis.Complex.RealDeriv
 public import Mathlib.Order.Filter.Finite
 public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Analysis.Order.FinitePositive
 public import DifferentialGeometry.Analysis.Elliptic.Planar.GradientFactorJets
 public import DifferentialGeometry.Analysis.Elliptic.Planar.PolarBlowup
 public import DifferentialGeometry.Analysis.Elliptic.Planar.NodalArcs
@@ -158,7 +159,7 @@ private theorem exists_finite_smooth_polar_arcs
       simpa only [mem_ofPred_eq, abs_of_nonneg hp.1.1] using hp.1.2)
   obtain ⟨κ, hκ, hκε, hlocal⟩ :=
     exists_pos_radius_zero_mem_open_of_isCompact hε hWc hJ hOo hOzero
-  obtain ⟨σ, hσ, hσrad⟩ := exists_common_positive_radius hrad
+  obtain ⟨σ, hσ, hσrad⟩ := Order.exists_pos_forall_le_of_finite _ hrad
   let ρ := min κ σ
   have hρ : 0 < ρ := lt_min hκ hσ
   have hρrad (s : Z) : ρ ≤ rad s := (min_le_right _ _).trans (hσrad s)

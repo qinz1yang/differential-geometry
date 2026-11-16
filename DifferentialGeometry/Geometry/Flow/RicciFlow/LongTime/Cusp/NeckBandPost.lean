@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Order.FinitePositive
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.NeckBandShift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgerySepWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.TransportedNonneg
@@ -138,7 +139,7 @@ theorem scalar_lower_on_neckSlab_flow (R : GeometricCutoffRecord H i p)
               2 * ((R.backward b.1.1).sliceMetric s).inner x v v) :=
     fun b => (R.backward b.1.1).slice_band_estimates_center (R.two_le_order b.1.1) (hδ b)
   choose d hd hband using hex
-  obtain ⟨d₀, hd₀, hle⟩ := DifferentialGeometry.Topology.PiecewiseLinear.exists_pos_forall_le_of_finite d hd
+  obtain ⟨d₀, hd₀, hle⟩ := DifferentialGeometry.Analysis.Order.exists_pos_forall_le_of_finite d hd
   refine ⟨d₀, hd₀, fun s hs1 hs2 b x hx => ?_⟩
   have hsb : H.time i.succ - d b ≤ s := by linarith [hle b]
   have hδb : (40000 : ℝ) ≤ (R.delta b.1.1)⁻¹ := by

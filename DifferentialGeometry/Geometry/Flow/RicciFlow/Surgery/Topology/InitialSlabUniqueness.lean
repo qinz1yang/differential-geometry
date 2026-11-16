@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Clos
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Noncollapsing.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedSlabExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabJointSmoothness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabUniqueness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Compact
 
 @[expose] public section
@@ -50,26 +51,13 @@ theorem hasDerivWithinAt_inner_Ici {s : ℝ} (G : P.IncomingSlab a s) {t : ℝ} 
   simpa only [SolutionOn.ricciAt, SolutionFamily.ricciAt,
     metricRicciAt_apply_eq_ricciTensor] using h.mono_of_mem_nhdsWithin hmem
 
-theorem metric_eq_of_initial_eq {s₁ s₂ : ℝ} (G₁ : P.IncomingSlab a s₁)
-    (G₂ : P.IncomingSlab a s₂) (h : G₁.flow.base.metric a = G₂.flow.base.metric a) :
-    ∀ t ∈ Ico a (min s₁ s₂), G₁.flow.base.metric t = G₂.flow.base.metric t :=
-  ricci_flow_forward_unique_of_joint_contMDiffOn G₁.flow.base.metric G₂.flow.base.metric
-    (lt_min G₁.lt G₂.lt)
-    (G₁.smoothUpTo.jointContMDiffOn.mono
-      (prod_mono (Ico_subset_Ico_right (min_le_left _ _)) subset_rfl))
-    (G₂.smoothUpTo.jointContMDiffOn.mono
-      (prod_mono (Ico_subset_Ico_right (min_le_right _ _)) subset_rfl))
-    (fun _ ht => G₁.hasDerivWithinAt_inner_Ici ⟨ht.1, ht.2.trans_le (min_le_left _ _)⟩)
-    (fun _ ht => G₂.hasDerivWithinAt_inner_Ici ⟨ht.1, ht.2.trans_le (min_le_right _ _)⟩)
-    h
-
 theorem scalar_eq_of_initial_eq {s₁ s₂ : ℝ} (G₁ : P.IncomingSlab a s₁)
     (G₂ : P.IncomingSlab a s₂) (h : G₁.flow.base.metric a = G₂.flow.base.metric a)
     {t : ℝ} (ht : t ∈ Ico a (min s₁ s₂)) :
     G₁.flow.scalar t = G₂.flow.scalar t := by
   rw [SolutionOn.scalar_eq, SolutionOn.scalar_eq]
   unfold SolutionFamily.scalar
-  rw [metric_eq_of_initial_eq G₁ G₂ h t ht]
+  rw [metric_eq_on_Ico_of_initial G₁ G₂ h t ht]
 
 theorem riemannNorm_eq_of_initial_eq {s₁ s₂ : ℝ} (G₁ : P.IncomingSlab a s₁)
     (G₂ : P.IncomingSlab a s₂) (h : G₁.flow.base.metric a = G₂.flow.base.metric a)
@@ -77,7 +65,7 @@ theorem riemannNorm_eq_of_initial_eq {s₁ s₂ : ℝ} (G₁ : P.IncomingSlab a 
     G₁.riemannNorm t = G₂.riemannNorm t := by
   funext x
   unfold riemannNorm SolutionFamily.rm04
-  rw [metric_eq_of_initial_eq G₁ G₂ h t ht]
+  rw [metric_eq_on_Ico_of_initial G₁ G₂ h t ht]
 
 theorem rmNormSq_eq_of_initial_eq {s₁ s₂ : ℝ} (G₁ : P.IncomingSlab a s₁)
     (G₂ : P.IncomingSlab a s₂) (h : G₁.flow.base.metric a = G₂.flow.base.metric a)
@@ -85,7 +73,7 @@ theorem rmNormSq_eq_of_initial_eq {s₁ s₂ : ℝ} (G₁ : P.IncomingSlab a s�
     FlowMetricBall.rmNormSq G₁.flow t = FlowMetricBall.rmNormSq G₂.flow t := by
   funext x
   unfold FlowMetricBall.rmNormSq SolutionFamily.rm04
-  rw [metric_eq_of_initial_eq G₁ G₂ h t ht]
+  rw [metric_eq_on_Ico_of_initial G₁ G₂ h t ht]
 
 theorem isRmControlled_of_initial_eq {s₁ s₂ : ℝ} (G₁ : P.IncomingSlab a s₁)
     (G₂ : P.IncomingSlab a s₂) (h : G₁.flow.base.metric a = G₂.flow.base.metric a)
@@ -104,7 +92,7 @@ theorem isRmControlled_of_initial_eq {s₁ s₂ : ℝ} (G₁ : P.IncomingSlab a 
   refine ⟨fun t ht => ?_, fun t ht x hx => ?_⟩
   · have ht' := hmem t ht
     exact ⟨ht'.1, ht'.2.trans_le (min_le_right _ _)⟩
-  · have hm := metric_eq_of_initial_eq G₁ G₂ h t (hmem t ht)
+  · have hm := metric_eq_on_Ico_of_initial G₁ G₂ h t (hmem t ht)
     have ht' : t ∈ Icc ((τ₁ : ℝ) - B₁.radius ^ 2) τ₁ := by rwa [hr, ← hτ] at ht
     have hx' : x ∈ B₁.setAt t := by
       simpa only [FlowMetricBall.setAt, mem_ofPred_eq, hc, hr, hm] using hx
@@ -120,7 +108,7 @@ theorem isKappaNoncollapsed_of_initial_eq {s₁ s₂ : ℝ} (G₁ : P.IncomingSl
     (hB : B₁.IsKappaNoncollapsed κ) : B₂.IsKappaNoncollapsed κ := by
   have hτ₁ : (τ₁ : ℝ) ∈ Ico a s₁ := τ₁.2
   have hτ₂ : (τ₂ : ℝ) ∈ Ico a s₂ := τ₂.2
-  have hm := metric_eq_of_initial_eq G₁ G₂ h τ₁ ⟨hτ₁.1, lt_min hτ₁.2 (hτ ▸ hτ₂.2)⟩
+  have hm := metric_eq_on_Ico_of_initial G₁ G₂ h τ₁ ⟨hτ₁.1, lt_min hτ₁.2 (hτ ▸ hτ₂.2)⟩
   have hvol : B₂.volume = B₁.volume := by
     simp only [FlowMetricBall.volume, FlowMetricBall.set,
       FlowMetricBall.setAt, Integral.Measure.volumeMeasureOn_eq_metric,

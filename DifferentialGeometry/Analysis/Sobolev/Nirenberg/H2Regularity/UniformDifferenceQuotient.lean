@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Integration.LpNorm
 public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.MasterInequalityNonSmooth
 
 @[expose] public section
@@ -22,26 +23,6 @@ private lemma sq_le_finset_sum_sq
     (f i x)^2 ≤ ∑ l : Fin n, (f l x)^2 :=
   Finset.single_le_sum (f := fun l => (f l x)^2)
     (fun _ _ => sq_nonneg _) (Finset.mem_univ i)
-
-lemma sq_eLpNorm_two_eq_lintegral_enorm_sq
-    {α : Type*} [MeasurableSpace α] (μ : Measure α) (f : α → ℝ)
-    (hf : AEStronglyMeasurable f μ) :
-    (eLpNorm f 2 μ) ^ 2 = ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ 2 ∂μ := by
-  classical
-  have h2_ne_zero : (2 : ℝ≥0∞) ≠ 0 := by norm_num
-  have h2_ne_top : (2 : ℝ≥0∞) ≠ (⊤ : ℝ≥0∞) := by norm_num
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (μ := μ) h2_ne_zero h2_ne_top hf]
-  have h2_toReal : ((2 : ℝ≥0∞)).toReal = 2 := by show ENNReal.toReal 2 = 2; rfl
-  rw [h2_toReal]
-  have h_inner_eq : ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ (2 : ℝ) ∂μ =
-      ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ 2 ∂μ := by
-    refine lintegral_congr_ae ?_
-    filter_upwards with x
-    rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) from by norm_num, ENNReal.rpow_natCast]
-  rw [h_inner_eq]
-  rw [← ENNReal.rpow_natCast _ 2]
-  rw [← ENNReal.rpow_mul]
-  norm_num
 
 private lemma lintegral_ofReal_eq_ofReal_integral
     {α : Type*} [MeasurableSpace α] {μ : Measure α}
@@ -81,7 +62,7 @@ private lemma sq_eLpNorm_two_le_of_integral_sum_sq_le
       ∫⁻ x, ENNReal.ofReal (∑ l : Fin n, (f l x)^2) ∂μ =
         ENNReal.ofReal (∫ x, ∑ l : Fin n, (f l x)^2 ∂μ) :=
     lintegral_ofReal_eq_ofReal_integral h_sum_int h_sum_nn
-  rw [sq_eLpNorm_two_eq_lintegral_enorm_sq μ (f i) hfi]
+  rw [DifferentialGeometry.Analysis.Integration.eLpNorm_two_sq_eq_lintegral_enorm_sq (f i) hfi]
   refine h_lint_le.trans ?_
   rw [h_sum_int_eq]
   exact ENNReal.ofReal_le_ofReal h_sum_le

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.LowerOrder.ChartSobolevBounds.PerEigenvector
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Chart.Sobolev.UniformBound
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.EigenIdxPos
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -853,7 +854,7 @@ theorem eigenvectorChartRHS_wkpNorm_le
   classical
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
-  have hμ_pos : 0 < i.fst.val := eigenIdx_val_pos (I := I) (M := M) g r s i
+  have hμ_pos : 0 < i.fst.val := tensorEigenIdx_val_pos (I := I) (M := M) i
   have hμ_inv_nn : 0 ≤ (i.fst.val)⁻¹ := le_of_lt (inv_pos.mpr hμ_pos)
   have h_bracket_memWkp : MemWkp (d := Module.finrank ℝ E) K 2
       (eigenvectorChartRHSNumerator (I := I) (M := M) g r s i α P₀) Ω := by
@@ -1036,7 +1037,7 @@ theorem eigenvectorChartRHS_wkpNorm_le_uniform
       Real.enorm_of_nonneg ha]
     exact mul_le_mul' le_rfl hB
   refine ⟨C, hC_nn, fun i => ?_⟩
-  have hμ_pos : 0 < i.fst.val := eigenIdx_val_pos (I := I) (M := M) g r s i
+  have hμ_pos : 0 < i.fst.val := tensorEigenIdx_val_pos (I := I) (M := M) i
   have hμ_inv_nn : 0 ≤ (i.fst.val)⁻¹ := le_of_lt (inv_pos.mpr hμ_pos)
   have h_bracket_memWkp : MemWkp (d := Module.finrank ℝ E) K 2
       (eigenvectorChartRHSNumerator (I := I) (M := M) g r s i α P₀) Ω := by
