@@ -52,7 +52,7 @@ theorem piercing_source_sides
     exact inter_subset_left.trans (hCp _).boundary_subset
   have hinside : (CpBd (ends e).2 ∩ interior (Cp (ends e).1)).Nonempty := by
     rw [(hCp _).boundary_eq_frontier]
-    obtain ⟨ha, hb⟩ := (hAa e).2.boundaries_nonempty
+    obtain ⟨ha, hb⟩ := (hAa e).2.ends_nonempty
     obtain ⟨a, ha⟩ := ha
     obtain ⟨b, hb⟩ := hb
     apply (hCp _).frontier_inter_interior_nonempty (hCp _).isCompact.isClosed

@@ -39,7 +39,7 @@ theorem IsAnnulusOn.isConnected (hann : IsAnnulusOn A A₀ A₁) : IsConnected A
   rw [← hrange]
   exact isConnected_range (continuous_subtype_val.comp φ.continuous)
 
-theorem IsAnnulusOn.boundaries_nonempty (hann : IsAnnulusOn A A₀ A₁) :
+theorem IsAnnulusOn.ends_nonempty (hann : IsAnnulusOn A A₀ A₁) :
     A₀.Nonempty ∧ A₁.Nonempty := by
   obtain ⟨φ, h₀, h₁⟩ := hann
   obtain ⟨p, hp⟩ := NormedSpace.sphere_nonempty
@@ -53,8 +53,8 @@ theorem IsAnnulusOn.image_inter_frontier_nonempty (hann : IsAnnulusOn A A₀ A�
     {f : X → Y} (hf : ContinuousOn f A) {C : Set Y}
     (hinside : f '' A₀ ⊆ interior C) (houtside : Disjoint (f '' A₁) C) :
     (f '' A ∩ frontier C).Nonempty := by
-  obtain ⟨x₀, hx₀⟩ := hann.boundaries_nonempty.1
-  obtain ⟨x₁, hx₁⟩ := hann.boundaries_nonempty.2
+  obtain ⟨x₀, hx₀⟩ := hann.ends_nonempty.1
+  obtain ⟨x₁, hx₁⟩ := hann.ends_nonempty.2
   have hconn := hann.isConnected.isPreconnected.image f hf
   by_contra hne
   have havoid : Disjoint (f '' A) (frontier C) :=

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.IsAnnulusOnCompact
 public import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonCarrier
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingNonempty
 
 @[expose] public section
 
@@ -73,15 +74,6 @@ theorem IsTopologicalSolidTorus.not_carriesFundamentalGroupOnto_of_subset_isPLCe
   have hcomp := DFunLike.congr_fun (fundamentalGroup_map_comp iKD iDS ⟨b, hb⟩) a
   rw [MonoidHom.comp_apply, Subsingleton.elim (FundamentalGroup.map iKD _ a) 1, map_one] at hcomp
   exact hcomp
-
-theorem IsAnnulusOn.ends_nonempty {M : Type*} [TopologicalSpace M] {A A₀ A₁ : Set M}
-    (hA : IsAnnulusOn A A₀ A₁) : A₀.Nonempty ∧ A₁.Nonempty := by
-  obtain ⟨φ, rfl, rfl⟩ := hA
-  obtain ⟨x, hx⟩ : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1).Nonempty :=
-    NormedSpace.sphere_nonempty.mpr zero_le_one
-  constructor
-  · exact ⟨φ (⟨x, hx⟩, ⟨0, by norm_num⟩), ⟨_, ⟨_, rfl, rfl⟩, rfl⟩⟩
-  · exact ⟨φ (⟨x, hx⟩, ⟨1, by norm_num⟩), ⟨_, ⟨_, rfl, rfl⟩, rfl⟩⟩
 
 theorem IsAnnulusOn.image_of_continuousOn_injOn {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] [T2Space Y] {A A₀ A₁ : Set X} {f : X → Y}
