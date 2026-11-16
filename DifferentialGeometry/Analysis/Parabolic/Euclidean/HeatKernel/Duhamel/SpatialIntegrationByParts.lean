@@ -26,7 +26,7 @@ omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V]
   [BorelSpace V] [Nontrivial V] in
 theorem slice_compact (f : ℝ × V → ℝ) (hfc : HasCompactSupport f) (s : ℝ) :
     HasCompactSupport (fun y : V ↦ f (s, y)) :=
-  HasCompactSupport.slice hfc s
+  HasCompactSupport.comp_prodMk_right hfc s
 
 omit [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
 omit [FiniteDimensional ℝ V] in

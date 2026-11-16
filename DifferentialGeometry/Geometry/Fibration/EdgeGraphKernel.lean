@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.AffineCompositionStability
 public import DifferentialGeometry.Geometry.Fibration.EdgeGraphModel
 
 @[expose] public section
@@ -160,7 +161,7 @@ theorem block_compare (Lf : WithLp 2 (ℝ × ℝ) →L[ℝ] F) (hLf : ∀ m, ‖
     rw [abs_mul]
     calc |σ| * |da| ≤ 1 * 2 := mul_le_mul hσ hda (abs_nonneg _) zero_le_one
       _ = 2 := one_mul 2
-  obtain ⟨hv, hd⟩ := modelBlock_pointwise_c1_sub_le hW hB h1 h2 hθ1 hu hdu hdv
+  obtain ⟨hv, hd⟩ := c1_pointwise_sub_le_of_derivative_bounds hW hB h1 h2 hθ1 hu hdu hdv
   rw [hb, hdb, inv_smul_smul₀ hr, inv_smul_smul₀ hr, ← map_sub, ← map_sub, hLf, hLf]
   exact ⟨hv, hd⟩
 

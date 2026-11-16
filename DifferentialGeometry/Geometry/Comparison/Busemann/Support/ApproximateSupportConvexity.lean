@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Tactic.LinearCombination
+public import DifferentialGeometry.Analysis.Calculus.LocalExtrema
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerSupportConvexity
 
 @[expose] public section
@@ -108,7 +109,7 @@ theorem convexOn_of_approximate_lower_support {D : Set ℝ} {f : ℝ → ℝ}
   have hφ_second : deriv (deriv φ) m = deriv (deriv ψ) m + 2 * δ := by
     rw [hφ_deriv.deriv_eq]
     exact (hψSecond.hasDerivAt.add hPsecond).deriv
-  have hnonpos := second_deriv_nonpos_of_isLocalMax hφmax
+  have hnonpos := IsLocalMax.deriv_deriv_nonpos hφmax
     (hψC.continuousAt.add hPcont.continuousAt)
   rw [hφ_second] at hnonpos
   linarith

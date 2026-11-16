@@ -735,7 +735,6 @@ public import DifferentialGeometry.Analysis.Calculus.PerturbedIdentity
 public import DifferentialGeometry.Analysis.Calculus.PerturbedProjection
 public import DifferentialGeometry.Analysis.Calculus.PinchingEnvelope
 public import DifferentialGeometry.Analysis.Calculus.PinchingRadius
-public import DifferentialGeometry.Analysis.Calculus.PointSelection
 public import DifferentialGeometry.Analysis.Calculus.PolarJacobian
 public import DifferentialGeometry.Analysis.Calculus.PolarNormalForm
 public import DifferentialGeometry.Analysis.Calculus.PolygonalRounding

@@ -8,7 +8,7 @@ open Set
 
 namespace HasCompactSupport
 
-theorem slice {X Y Z : Type*} [TopologicalSpace X]
+theorem comp_prodMk_right {X Y Z : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] [Zero Z] {f : X × Y → Z}
     (hf : HasCompactSupport f) (x : X) :
     HasCompactSupport (fun y : Y => f (x, y)) := by

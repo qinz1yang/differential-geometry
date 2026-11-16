@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Analysis.Convex.DirectionalSecondDerivativeProduct
 public import DifferentialGeometry.Analysis.Integration.Integral.ProductComparison
+public import DifferentialGeometry.Topology.Compactness.Product
 public import Mathlib.RingTheory.Finiteness.Prod
 
 @[expose] public section

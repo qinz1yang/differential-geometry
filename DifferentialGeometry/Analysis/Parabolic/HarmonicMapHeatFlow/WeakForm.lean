@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.MetricPerturbation.MetricDifference
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.Continuity
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.CompactVolumeEquivalence
@@ -1474,7 +1475,7 @@ theorem harmonicMapFlowEdge_coercive
       (metricDifferenceCcTensor (I := I) (M := M) q (g t))
     let htie : ∀ (y : M) (v w : TangentSpace I y),
         (g t).inner y v w = q.inner y v w + k y v w := fun y v w => by
-      rw [DifferentialGeometry.Analysis.Spectral.metricDifference_symVal]
+      rw [DifferentialGeometry.Geometry.Metric.metricDifference_ccBilinSymm]
       ring
     (1 - (1 / 4 : ℝ) / (1 - (1 / 4 : ℝ))) * ‖u‖ ^ 2 ≤
       C.toReal *
@@ -1487,7 +1488,7 @@ theorem harmonicMapFlowEdge_coercive
     q (g t) C hC0 hCtop (hvol t ht)
     (ccTensorBilinSymm (I := I) q
       (metricDifferenceCcTensor (I := I) (M := M) q (g t)))
-    (fun y v w => by rw [DifferentialGeometry.Analysis.Spectral.metricDifference_symVal]; ring)
+    (fun y v w => by rw [DifferentialGeometry.Geometry.Metric.metricDifference_ccBilinSymm]; ring)
     (δ := (1 / 4 : ℝ)) (by norm_num) (by norm_num) (hop t ht) u
 
 end DifferentialGeometry.Analysis.Parabolic

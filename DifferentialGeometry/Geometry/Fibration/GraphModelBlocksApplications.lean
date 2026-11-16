@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.AffineCompositionStability
 public import DifferentialGeometry.Geometry.Fibration.GraphModelBlocks
 
 @[expose] public section
@@ -37,7 +38,7 @@ theorem sgpModelBlock_pointwise_c1_sub_le {ℓ s θ u v du dv : ℝ} (hℓ : 1 �
       ‖fderiv ℝ (sgpModelBlock ℓ s) u du - fderiv ℝ (sgpModelBlock ℓ s) v dv‖ ≤
         200 * (sgpProfileBound + 1) * θ := by
   have hP := sgpProfileBound_spec.1
-  have h := modelBlock_pointwise_c1_sub_le ((contDiff_sgpModelBlock ℓ s).of_le (by simp))
+  have h := c1_pointwise_sub_le_of_derivative_bounds ((contDiff_sgpModelBlock ℓ s).of_le (by simp))
     (by linarith : (0 : ℝ) ≤ 50 * (sgpProfileBound + 1))
     (fun y => (sgpModelBlock_derivative_bounds hℓ hs y).1)
     (fun y => (sgpModelBlock_derivative_bounds hℓ hs y).2) hθ1 huv hd hdv

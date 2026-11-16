@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteOrder
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.UniformConvergence
 public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
 
@@ -16,15 +17,6 @@ namespace DifferentialGeometry.Analysis
 
 open DifferentialGeometry.CheegerGromovCompactness (MapCPConvergenceOn mapDerivNorm)
 
-theorem mapCPConvergenceOn_const {V F : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] (K : Set V) (p : ℕ) (c : V → F) :
-    MapCPConvergenceOn K p (fun _ => c) c := by
-  intro ε hε
-  refine ⟨0, fun k _ r _ x _ => ?_⟩
-  have h0 : (fun y => c y - c y) = fun _ => (0 : F) := funext fun y => sub_self (c y)
-  simp only [mapDerivNorm, h0, iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
-  exact hε.le
-
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
 theorem exists_abs_coefficientSectional_le {U L : Set E} {c : E → E →L[ℝ] E →L[ℝ] ℝ}
@@ -32,7 +24,7 @@ theorem exists_abs_coefficientSectional_le {U L : Set E} {c : E → E →L[ℝ] 
     (hsymm : ∀ y ∈ U, ∀ u v, c y u v = c y v u) (hpos : ∀ y ∈ U, ∀ v, v ≠ 0 → 0 < c y v v) :
     ∃ Λ : ℝ, 0 ≤ Λ ∧ ∀ y ∈ L, ∀ v w : E, |coefficientSectional c y v w| ≤ Λ := by
   obtain ⟨C, hC0, hCev⟩ := exists_eventually_abs_coefficientRm04_le hU hL hLU (fun _ => hc) hc
-    hpos (mapCPConvergenceOn_const L 2 c)
+    hpos (MapCPConvergenceOn.const_seq c)
   obtain ⟨k, hC⟩ := hCev.exists
   obtain ⟨lam, hlam, hco⟩ := Analytic.exists_pos_lower_bound hL (hc.continuousOn.mono hLU)
     (fun y hy => hpos y (hLU hy))

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.MetricPerturbation.MetricDifference
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.FluxJetBound
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Pairing.FiniteSpectral
 public import DifferentialGeometry.Analysis.Elliptic.LaplacianDifference.TameBound
@@ -402,7 +403,7 @@ theorem lapCoeff_slab
         ccTensorBilinSymm (I := I) q (P s) y v w := by
     intro s hs y v w
     simp only [P]
-    rw [DifferentialGeometry.Analysis.Spectral.metricDifference_symVal (I := I) (M := M)]
+    rw [DifferentialGeometry.Geometry.Metric.metricDifference_ccBilinSymm (I := I) (M := M)]
     ring
   have hsmall : ∀ s, s ∈ A →
       metricCauchySchwarzBound (I := I) q
@@ -574,7 +575,7 @@ theorem cc_lap_uniform
   have htie : ∀ y v w, h.inner y v w = q.inner y v w + k y v w := by
     intro y v w
     simp only [k, K]
-    rw [DifferentialGeometry.Analysis.Spectral.metricDifference_symVal (I := I) (M := M)]
+    rw [DifferentialGeometry.Geometry.Metric.metricDifference_ccBilinSymm (I := I) (M := M)]
     ring
   have hsmall : metricCauchySchwarzBound (I := I) q k (1 / 4 : ℝ) := by
     simpa only [q, h, K, k] using (hm s hsm).2.1

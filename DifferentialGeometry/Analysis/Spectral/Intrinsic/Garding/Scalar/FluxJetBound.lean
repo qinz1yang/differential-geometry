@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.MetricPerturbation.MetricDifference
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.ConnectionDifference
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.MetricLaplacianDifference.TimeDependence
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.Nonautonomous.TameBound
@@ -446,7 +447,7 @@ theorem metricDifference_slab
   have hbound : metricCauchySchwarzBound (I := I) q
       (ccTensorBilinSymm (I := I) q (P ((T : ℝ) - s))) (1 / 4 : ℝ) := by
     intro y v w
-    rw [DifferentialGeometry.Analysis.Spectral.metricDifference_symVal (I := I) (M := M)]
+    rw [DifferentialGeometry.Geometry.Metric.metricDifference_ccBilinSymm (I := I) (M := M)]
     exact (hshort s hs).2 y v w
   refine ⟨(hshort s hs).1, hbound, ?_⟩
   intro i x
@@ -485,7 +486,7 @@ theorem scalarFlux_slab
       (g_fam ((T : ℝ) - s)).inner y v w =
         q.inner y v w + ccTensorBilinSymm (I := I) q (P ((T : ℝ) - s)) y v w := by
     intro y v w
-    rw [DifferentialGeometry.Analysis.Spectral.metricDifference_symVal (I := I) (M := M), add_comm, sub_add_cancel]
+    rw [DifferentialGeometry.Geometry.Metric.metricDifference_ccBilinSymm (I := I) (M := M), add_comm, sub_add_cancel]
   have hbound : metricCauchySchwarzBound (I := I) q
       (ccTensorBilinSymm (I := I) q (P ((T : ℝ) - s))) (1 / 4 : ℝ) := by
     exact hsdata.2.1

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.LocalExtrema
 public import DifferentialGeometry.Geometry.Comparison.Hessian.AlongGeodesic
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerSupportConvexity
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
@@ -129,7 +130,7 @@ theorem hessFun_le_of_smooth_upper_support
       (intrinsicGeodesic_contMDiff (I := I) g hEnorm p v).continuous.continuousAt
     exact hm.comp_continuous he
   have hc := support_comp_intrinsic_contDiffAt_two (I := I) g hEnorm hU (hf.sub hh) hp v
-  have hnonpos := second_deriv_nonpos_of_isLocalMax hmaxEta hc.continuousAt
+  have hnonpos := IsLocalMax.deriv_deriv_nonpos hmaxEta hc.continuousAt
   rw [second_deriv_intrinsic_zero (I := I) g hEnorm hU (hf.sub hh) hp v,
     hessFun_sub_diagonal_on (I := I) g hEnorm hU hf hh hp v] at hnonpos
   exact sub_nonpos.mp hnonpos

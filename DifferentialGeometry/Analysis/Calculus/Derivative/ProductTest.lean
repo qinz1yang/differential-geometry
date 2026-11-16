@@ -6,15 +6,6 @@ public import Mathlib.Tactic.NormNum
 
 @[expose] public section
 
-theorem HasCompactSupport.comp_prodMk_right
-    {T E A : Type*} [TopologicalSpace T] [TopologicalSpace E] [Zero A]
-    {φ : T × E → A} (hφ : HasCompactSupport φ) (t : T) :
-    HasCompactSupport (fun x => φ (t, x)) := by
-  apply (hφ.isCompact.image continuous_snd).of_isClosed_subset (isClosed_tsupport _)
-  intro x hx
-  exact ⟨(t, x), tsupport_comp_subset_preimage φ
-    (continuous_const.prodMk continuous_id) hx, rfl⟩
-
 theorem DifferentiableAt.fderiv_prodMk_right_apply
     {𝕜 T E F : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup T] [NormedSpace 𝕜 T]

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.MetricPerturbation.MetricDifference
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.Difference
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Positivity.UnitVectorBound
 public import DifferentialGeometry.Geometry.Metric.Family.Continuity
@@ -151,7 +152,7 @@ theorem metricDifference_smallC0
     intro x u hu
     let p : X := ⟨(⟨x, u⟩ : TangentBundle I M), hu⟩
     have hs := (hball htsBall) p
-    rw [metricDifference_symVal]
+    rw [DifferentialGeometry.Geometry.Metric.metricDifference_ccBilinSymm]
     dsimp only [f, ts, p, MetricUnitTangent.base, MetricUnitTangent.vec] at hs
     exact @le_of_lt ℝ Real.partialOrder.toPreorder _ _ hs
   apply metricCauchySchwarzBound_of_unit_self_bound q
@@ -191,7 +192,7 @@ theorem metricCauchySchwarzBound_between_of_reference_bounds
     rw [← Real.sqrt_mul hqu_nonneg, Real.sqrt_mul_self hqu_nonneg]
   have h0u := h₀ x u u
   have h1u := h₁ x u u
-  rw [metricDifference_symVal (I := I) (M := M)] at h0u h1u
+  rw [DifferentialGeometry.Geometry.Metric.metricDifference_ccBilinSymm (I := I) (M := M)] at h0u h1u
   have h0u' : |g₀.inner x u u - q.inner x u u| ≤ ε * qu := by
     calc
       |g₀.inner x u u - q.inner x u u| ≤
@@ -212,7 +213,7 @@ theorem metricCauchySchwarzBound_between_of_reference_bounds
     have hsqrtv : Real.sqrt qv * Real.sqrt qv = qv := by
       rw [← Real.sqrt_mul hqv_nonneg, Real.sqrt_mul_self hqv_nonneg]
     have hv := h₀ x v v
-    rw [metricDifference_symVal (I := I) (M := M)] at hv
+    rw [DifferentialGeometry.Geometry.Metric.metricDifference_ccBilinSymm (I := I) (M := M)] at hv
     calc
       |g₀.inner x v v - q.inner x v v| ≤
           ε * Real.sqrt qv * Real.sqrt qv := by simpa [qv] using hv
@@ -227,7 +228,7 @@ theorem metricCauchySchwarzBound_between_of_reference_bounds
     have hsqrtv : Real.sqrt qv * Real.sqrt qv = qv := by
       rw [← Real.sqrt_mul hqv_nonneg, Real.sqrt_mul_self hqv_nonneg]
     have hv := h₁ x v v
-    rw [metricDifference_symVal (I := I) (M := M)] at hv
+    rw [DifferentialGeometry.Geometry.Metric.metricDifference_ccBilinSymm (I := I) (M := M)] at hv
     calc
       |g₁.inner x v v - q.inner x v v| ≤
           ε * Real.sqrt qv * Real.sqrt qv := by simpa [qv] using hv
@@ -242,7 +243,7 @@ theorem metricCauchySchwarzBound_between_of_reference_bounds
   have hclose :=
     DifferentialGeometry.Analysis.InnerProductSpace.quadraticForm_sub_le_of_close_mul
       (q.inner x) (g₀.inner x) (g₁.inner x) h0fun h1fun
-  rw [metricDifference_symVal (I := I) (M := M)]
+  rw [DifferentialGeometry.Geometry.Metric.metricDifference_ccBilinSymm (I := I) (M := M)]
   calc
     |g₁.inner x u u - g₀.inner x u u| ≤ 2 * ε * qu := hclose u
     _ ≤ 2 * ε * (1 / (1 - ε)) := by

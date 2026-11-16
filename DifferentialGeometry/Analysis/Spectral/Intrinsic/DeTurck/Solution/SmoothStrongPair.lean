@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.MetricPerturbation.MetricDifference
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Existence.Quasilinear
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.StrongUniqueness
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.Difference
@@ -801,7 +802,8 @@ theorem ricciDeTurckFlow_unique
       smoothCcTensorBilinForm (I := I) q T x v w)
     (hPhiEq t ht)
   dsimp only [Phi₁, Phi₂] at h
-  rw [smoothCcTensorBilinForm_metricDifferenceCcTensor, smoothCcTensorBilinForm_metricDifferenceCcTensor] at h
+  rw [DifferentialGeometry.Geometry.Metric.metricDifference_ccBilin,
+    DifferentialGeometry.Geometry.Metric.metricDifference_ccBilin] at h
   linarith
 theorem ricciDeTurckFlow_local_unique
     {D : RealTimeInterval}

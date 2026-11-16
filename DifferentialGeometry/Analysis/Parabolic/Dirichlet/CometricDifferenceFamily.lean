@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.MetricPerturbation.MetricDifference
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSeparability
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CometricDifference
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.SmallC0
@@ -258,7 +259,7 @@ theorem exists_dirichletCometricDifferenceLaplacianOnIcc
       metricCauchySchwarzBound (I := CometricDifferenceFamily.I_half n) q
         (fun x => (G.metric t).inner x - q.inner x) delta := by
     intro t ht x v w
-    simpa only [metricDifference_symVal, sub_apply] using
+    simpa only [DifferentialGeometry.Geometry.Metric.metricDifference_ccBilinSymm, sub_apply] using
       hsmall t (by simpa only [zero_add] using ht) x v w
   let A : ℝ → DirichletHs q 1 →L[ℝ] DirichletHs q (-1) :=
     dirichletCometricDifferenceLaplacianOnIcc q G.metric

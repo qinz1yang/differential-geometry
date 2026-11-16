@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+public import DifferentialGeometry.Analysis.Calculus.LocalExtrema
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerSupportConvexity
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.SharpDistanceSupport
 
@@ -111,7 +112,7 @@ theorem convexOn_of_approx_lower_support {D : Set ℝ} {f : ℝ → ℝ}
   have hphi_second : deriv (deriv phi) m = deriv (deriv psi) m + 2 * eta := by
     rw [hphi_deriv.deriv_eq]
     exact (hpsiSecond.hasDerivAt.add hPsecond).deriv
-  have hnonpos := second_deriv_nonpos_of_isLocalMax hphimax
+  have hnonpos := IsLocalMax.deriv_deriv_nonpos hphimax
     (hpsiC.continuousAt.add hPcont.continuousAt)
   rw [hphi_second] at hnonpos
   linarith
