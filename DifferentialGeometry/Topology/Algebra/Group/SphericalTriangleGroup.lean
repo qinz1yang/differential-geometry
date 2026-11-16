@@ -42,7 +42,7 @@ noncomputable section
 
 open Set Function
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.Algebra.Group
 
 def sphericalTriangleRelators (p q r : ℕ) : Set (FreeGroup (Fin 2)) :=
   {FreeGroup.of 0 ^ p, FreeGroup.of 1 ^ q, (FreeGroup.of 1 * FreeGroup.of 0) ^ r}
@@ -1977,4 +1977,4 @@ theorem finite_sphericalTriangleGroup (p q r : ℕ)
     exact Finite.of_equiv _ ((sphericalTriangleSwapFirst 2 p q).trans
       (sphericalTriangleSwapLast p 2 q)).toEquiv
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.Algebra.Group

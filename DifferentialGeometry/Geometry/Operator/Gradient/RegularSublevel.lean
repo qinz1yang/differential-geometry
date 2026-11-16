@@ -54,7 +54,7 @@ noncomputable section
 open Set Filter Function Bundle Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Operator
 
 section Regular
 
@@ -195,4 +195,4 @@ theorem partialDiffeomorph_image_frontier_of_subset_source (Ψ : PartialDiffeomo
 
 end Transport
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Operator

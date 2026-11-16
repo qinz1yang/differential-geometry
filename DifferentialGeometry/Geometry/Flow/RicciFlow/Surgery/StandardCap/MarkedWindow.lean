@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowScalarBounds
+public import DifferentialGeometry.Geometry.Neck.StandardCapWindowScalarBounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.ScalingLimit
 
 @[expose] public section

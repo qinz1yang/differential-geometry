@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowRadius
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowScalarBounds
+public import DifferentialGeometry.Geometry.Neck.StandardCapWindowRadius
+public import DifferentialGeometry.Geometry.Neck.StandardCapWindowScalarBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowSpatialCap
 public import DifferentialGeometry.Geometry.Neck.SpatialIsometry
 import all DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf

@@ -10,7 +10,7 @@ open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.RicciFlow.Entropy
+namespace DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
@@ -460,4 +460,4 @@ theorem fFunctionalFirstVariationFormula_of_integration_by_parts [MeasurableSpac
 
 end
 
-end DifferentialGeometry.RicciFlow.Entropy
+end DifferentialGeometry.Geometry.Operator

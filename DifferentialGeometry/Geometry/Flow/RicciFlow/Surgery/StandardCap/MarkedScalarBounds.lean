@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.ScalarGradientTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.ScalarDerivativeTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InitialWindowBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowScalarBounds
+public import DifferentialGeometry.Geometry.Neck.StandardCapWindowScalarBounds
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

@@ -12,7 +12,9 @@ noncomputable section
 open scoped Manifold ContDiff
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Neck.SpatialNeck
+
+open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -25,7 +27,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
   {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps δ : ℝ} {x : M}
 
-theorem SpatialNeck.scalar_upper_bound_neckBuffer (nk : SpatialNeck g eps x)
+theorem scalar_upper_bound_neckBuffer (nk : SpatialNeck g eps x)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹) (z : neckBuffer δ) :
     metricScalarAt g (nk.map z.val) ≤ (1 + 4323 * eps) * metricScalarAt g x := by
   obtain ⟨V, Φ, hmap, hbound⟩ := nk.exists_neckBuffer_pullback_bound hfit
@@ -58,4 +60,4 @@ theorem SpatialNeck.scalar_upper_bound_neckBuffer (nk : SpatialNeck g eps x)
   apply (div_le_iff₀ nk.Q_pos).mp
   linarith
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Neck.SpatialNeck

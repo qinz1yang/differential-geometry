@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.Terms
+public import DifferentialGeometry.Geometry.Operator.Scalar.WeightedVariationTerms
 
 @[expose] public section
 

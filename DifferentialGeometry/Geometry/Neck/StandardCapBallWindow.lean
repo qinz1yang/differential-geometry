@@ -57,7 +57,7 @@ open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
 universe u
 
@@ -191,4 +191,4 @@ theorem ball_subset_image_window {N : Type u} [TopologicalSpace N] [ChartedSpace
     linarith only [hnorm, hda]
   · exact Φ.right_inv' hyt
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Neck.StandardCap

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.IteratedCovariantCalculus
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowCovariantCommutator
+public import DifferentialGeometry.Geometry.Operator.RoughLaplacian.CovariantStep
 public import DifferentialGeometry.Geometry.Operator.RoughLaplacian.Commutator
 
 @[expose] public section

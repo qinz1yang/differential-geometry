@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CoreBoundary
+public import DifferentialGeometry.Geometry.Operator.Gradient.RegularSublevel
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypes
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWeakEdgeDensity
 

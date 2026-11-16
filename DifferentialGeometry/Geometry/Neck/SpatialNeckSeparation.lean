@@ -10,7 +10,9 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Neck.SpatialNeck
+
+open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -33,7 +35,7 @@ private theorem central_sphere_mem_region (nk : SpatialNeck g eps x)
 
 variable [T2Space M]
 
-theorem SpatialNeck.disjoint_central_spheres_of_edist_gt
+theorem disjoint_central_spheres_of_edist_gt
     (nk₀ : SpatialNeck g eps x) (nk₁ : SpatialNeck g eps y)
     (hsmall : eps < 1 / 1000000)
     (hfar : ENNReal.ofReal (21 / Real.sqrt (metricScalarAt g x)) < riemannianEDistOf g x y) :
@@ -67,4 +69,4 @@ theorem SpatialNeck.disjoint_central_spheres_of_edist_gt
   norm_num only at hh
   exact (not_lt_of_ge hh) hfar
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Neck.SpatialNeck

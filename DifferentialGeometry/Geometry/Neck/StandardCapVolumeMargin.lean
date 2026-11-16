@@ -12,7 +12,9 @@ noncomputable section
 open MeasureTheory Set
 open DifferentialGeometry DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.RicciFlow.StandardCap
+open DifferentialGeometry.RicciFlow.StandardCap
+
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
 abbrev VolumeMargin.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev Cap := {x : VolumeMargin.E3 // ‖x‖ ≤ transitionEnd}
@@ -50,4 +52,4 @@ theorem cap_volume_margin_of_precision_le (δ Q : ℝ) (hδ : 0 < δ) (hQ : 0 < 
       (8 * V.toReal + 1) * Q ^ (-3 / 2 : ℝ) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_right hbound hqn
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck.StandardCap

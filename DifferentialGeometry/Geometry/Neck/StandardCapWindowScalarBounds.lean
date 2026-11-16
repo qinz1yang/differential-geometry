@@ -16,7 +16,9 @@ open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvatur
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.RicciFlow.StandardCap
+open DifferentialGeometry.RicciFlow.StandardCap
+
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
 theorem exists_uniform_window_scalar_bounds_of_metric_close
     (D R : ℝ) (hRD : R < D + 1) :
@@ -185,4 +187,4 @@ theorem exists_uniform_scalar_bound_on_core_of_metric_cp_convergence :
   have herr := (abs_lt.mp he).1
   linarith
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck.StandardCap

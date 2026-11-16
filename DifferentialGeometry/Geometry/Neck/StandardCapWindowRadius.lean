@@ -15,7 +15,7 @@ open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvatur
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
 theorem isCompact_window_norm_le {D r : ℝ} (hfit : r < D + 1) :
     IsCompact {x : standardCapWindow D | ‖x.val‖ ≤ r} := by
@@ -317,7 +317,7 @@ theorem window_ball_subset_image_ball_of_metric_bounds
     (fun x hx => hupper x (hx.trans_lt hSR)) u huS y hnear hmarginS
   exact hball.trans (image_mono (fun x hx => hx.trans_lt hSR))
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck.StandardCap
 
 end
 
@@ -330,7 +330,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
 universe u
 
@@ -381,7 +381,7 @@ theorem eventually_window_scaled_metric_bounds_of_metric_cp_convergence
   have hnonneg := metric_inner_self_nonneg Geometry.Neck.StandardCap.metric x.val v
   constructor <;> nlinarith
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck.StandardCap
 
 end
 end

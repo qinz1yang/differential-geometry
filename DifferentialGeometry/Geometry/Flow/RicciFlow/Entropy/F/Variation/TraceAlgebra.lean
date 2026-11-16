@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.Connection
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.Terms
+public import DifferentialGeometry.Geometry.Operator.Scalar.WeightedVariationTerms
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.Components
 
 @[expose] public section

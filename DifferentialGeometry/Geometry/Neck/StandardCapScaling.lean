@@ -60,7 +60,9 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Tensor
 open scoped Manifold ContDiff InnerProductSpace ENNReal
 
-namespace DifferentialGeometry.RicciFlow.StandardCap
+open DifferentialGeometry.RicciFlow.StandardCap
+
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
 abbrev Scaling.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev Scaling.Sphere2 := Metric.sphere (0 : Scaling.E3) 1
@@ -157,4 +159,4 @@ theorem norm_iterCov_metricRm04_scale (h : ℝ) (hh : 0 < h) (k : ℕ) (x : Scal
         (normSq0S Neck.StandardCap.metric x (4 + k) (iterCov Neck.StandardCap.metric 4 (metricRm04 Neck.StandardCap.metric) k x)) :=
   sqrt_normSq0S_iterCov_metricRm04_scaleMetric_sq Neck.StandardCap.metric h hh k x
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck.StandardCap

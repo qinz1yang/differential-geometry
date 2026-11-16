@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBallInWindow
+public import DifferentialGeometry.Geometry.Neck.StandardCapBallWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapInitScalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapRecordsCompat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapScalarJet0
