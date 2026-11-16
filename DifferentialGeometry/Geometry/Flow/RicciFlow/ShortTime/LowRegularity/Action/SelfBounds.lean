@@ -946,6 +946,7 @@ theorem curvMark (g₀ : SmoothRiemannianMetric I M) :
   rw [hF1_def, hF2_def]
   exact hasMarkedGridWindow_add (I := I) (M := M) g₀ P h1 h2
 
+omit [I.Boundaryless] in
 theorem omegaMark (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -982,6 +983,7 @@ theorem omegaMark (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ
     hCe_nn hKcd_nn hEndo
     (hasMarkedGridWindow_covariantDomainReindex (I := I) (M := M) g₀ P (finRotate 3) hCL)
 
+omit [I.Boundaryless] in
 theorem lrQuadMark (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)

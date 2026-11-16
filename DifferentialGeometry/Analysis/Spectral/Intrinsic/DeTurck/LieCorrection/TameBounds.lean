@@ -112,6 +112,7 @@ theorem lieCorrectionZero_covGrad_zero (g : SmoothRiemannianMetric I M) (r s : �
   rw [zero_smul, zero_smul] at h
   exact h
 
+omit [BoundarylessManifold I M] in
 theorem lieCorrectionZero_twoTerm_fn (g₀ : SmoothRiemannianMetric I M) (r₁ r₂ s₁ s₂ : ℕ) :
     ∃ C2 : ℕ → ℝ, (∀ k, 0 ≤ C2 k) ∧ ∀ k : ℕ,
       ∀ (S : SmoothCcTensor g₀ r₁ s₁) (T : SmoothCcTensor g₀ r₂ s₂)

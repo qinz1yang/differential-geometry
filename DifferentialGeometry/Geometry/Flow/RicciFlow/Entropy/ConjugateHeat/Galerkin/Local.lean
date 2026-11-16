@@ -1167,6 +1167,7 @@ theorem gallim_on
     change s ∈ Ioo (0 : Real) tau at hs
     simpa only [laplacianAt, reverseFamily] using hpde s hs x
 
+omit [BoundarylessManifold I M] in
 theorem gallim_pos_on
     {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)

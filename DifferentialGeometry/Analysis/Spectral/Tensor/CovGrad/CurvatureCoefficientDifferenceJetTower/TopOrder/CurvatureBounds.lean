@@ -1648,6 +1648,7 @@ lemma riemannianFiberNormSq_toSection_add_le (g₀ : SmoothRiemannianMetric I M)
     rw [SmoothCcTensor.toSection_add]; rfl]
   exact riemannianFiberNormSq_add_le (I := I) (M := M) g₀ r s x _ _
 
+omit [I.Boundaryless] in
 theorem exists_ricciOrderZeroRiemannCoeff_sub_top_order_split
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Ktop : ℝ, 0 ≤ Ktop ∧ ∃ Kc : ℕ → ℝ, (∀ i, 0 ≤ Kc i) ∧

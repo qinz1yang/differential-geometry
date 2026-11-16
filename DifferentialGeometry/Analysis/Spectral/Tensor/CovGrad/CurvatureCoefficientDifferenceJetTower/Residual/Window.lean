@@ -55,6 +55,7 @@ open CurvatureCoefficientDifferenceJetTower
 
 section TopOrderSeparatedResidualIntegrator
 
+omit [BoundarylessManifold I M] in
 theorem boundedFactorGridWindow_integral_ballUniform_flat_allOrders
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R) :
@@ -186,6 +187,7 @@ theorem boundedFactorGridWindow_integral_ballUniform_flat_allOrders
           ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) := by
         rw [← Finset.sum_mul, ← add_mul]
 
+omit [BoundarylessManifold I M] in
 theorem boundedFactorGridWindow_integral_ballUniform_tameWindow_allOrders
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R) :

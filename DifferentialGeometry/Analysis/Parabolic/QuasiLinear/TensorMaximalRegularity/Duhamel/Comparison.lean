@@ -196,6 +196,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
   {g : SmoothRiemannianMetric I M} {T : ℝ}
 
+omit [BoundarylessManifold I M] in
 theorem exists_heat_comparison_sub_constant_source (hT : 0 < T)
     (u : timeH1 (TensorHs g 0 0 0) T)
     (U : timeL2 (TensorHs g 0 0 ((0 : ℝ) + 2)) T)

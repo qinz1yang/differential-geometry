@@ -441,6 +441,7 @@ private theorem duhamel_congr (g : SmoothRiemannianMetric I M) {a b : ℝ}
   cases h
   rw [congrLp_self, congrLp_self]
 
+omit [BoundarylessManifold I M] in
 private theorem a2Lo_congr (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) {A B : LowerScaleActionCoefficients g}
     (h : A.secondOrderCoefficient = B.secondOrderCoefficient) :

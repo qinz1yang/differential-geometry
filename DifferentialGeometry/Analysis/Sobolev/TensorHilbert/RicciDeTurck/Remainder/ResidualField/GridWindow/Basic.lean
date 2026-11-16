@@ -398,6 +398,7 @@ private lemma sharpGradKoszul_four_weight_norm_bound
         exact sharpGradKoszul_double_pair_bound hA1 hA2 hA3 hA4 hx12 hx34
     _ = fr ^ 2 * (4 * c1 + 4 * c2 + 4 * c3 + 4 * c4) * W := by ring
 
+omit [I.Boundaryless] in
 theorem ricciCovariantTermSharpGradKoszulResidualField_metric_difference_jet_norm_sq_le_gridWindow
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -818,6 +819,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     exact congrArg m (Equiv.swap_apply_self (0 : Fin 2) 1 i)]
   exact Tensor0SSpace.ofModel_toModel D
 
+omit [I.Boundaryless] in
 theorem backgroundRicciCommutatorDiffDecompositionRemainderField_input_symm_jet_norm_sq_le_gridWindow
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -1372,6 +1374,7 @@ private lemma ricciOrderZeroAACommCoeffField_eq_decomposition (P : SmoothCcTenso
   with_unfolding_all
     exact hmul.symm
 
+omit [I.Boundaryless] in
 lemma exists_ricciOrderZeroCommutatorCoefficientField_fiberNormSq_jet_le_gridWindow
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -1596,6 +1599,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
+omit [I.Boundaryless] in
 theorem ricciOrderZeroCommutatorCoefficientField_inputSlotSymm_fiberNormSq_jet_le_gridWindow
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧

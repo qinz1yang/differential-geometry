@@ -921,6 +921,7 @@ theorem lieFirstOrder_piece_normSq_le (g₀ g₁ : SmoothRiemannianMetric I M)
   have e2 := mul_le_mul_of_nonneg_left hFT (sq_nonneg ΛS)
   linarith [e1, e2]
 
+omit [BoundarylessManifold I M] in
 theorem lieFirstOrder_twoTerm_top_fn (g₀ : SmoothRiemannianMetric I M) (a : ℕ) :
     ∃ C2 : ℕ → ℝ, (∀ k, 0 ≤ C2 k) ∧ ∀ k, k ≤ a →
       ∀ (S : SmoothCcTensor g₀ 4 2) (T : SmoothCcTensor g₀ 3 4)

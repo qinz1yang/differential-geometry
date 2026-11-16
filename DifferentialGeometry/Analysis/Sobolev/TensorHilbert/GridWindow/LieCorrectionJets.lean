@@ -38,7 +38,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem exists_metricLoweredConnectionDifference_markWindow (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ K : ℕ → ℝ, (∀ j, 0 ≤ K j) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -175,6 +175,7 @@ theorem mcdBackgroundAntidiagonalTupleGridWindow (g₀ gB : SmoothRiemannianMetr
   intro n x
   simpa only [Combinatorics.markGrid_zero] using hmark n x
 
+omit [I.Boundaryless] in
 theorem mcdMark (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ K : ℕ → ℝ, (∀ j, 0 ≤ K j) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -239,6 +240,7 @@ theorem mcdMark (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ�
           (mul_le_mul_of_nonneg_right (hsingle _ n)
             (Combinatorics.antidiagonalTupleGridWindow_nonneg _ (hbnn y) _))))))
 
+omit [I.Boundaryless] in
 theorem exists_deTurckVectorFieldCovector_markWindow (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ K : ℕ → ℝ, (∀ j, 0 ≤ K j) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -296,6 +298,7 @@ theorem ipLowMark (g₀ : SmoothRiemannianMetric I M) :
           Combinatorics.markGrid (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) u l := by
         rw [Finset.sum_mul]
 
+omit [I.Boundaryless] in
 theorem exists_lieCorrectionZeroVectorBundle_markWindow (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -446,6 +449,7 @@ private lemma mark_one_antidiagonalTupleGridWindow (b : ℕ → ℝ) (hb : ∀ j
     _ = markOneConst n * Combinatorics.antidiagonalTupleGridWindow b (n + 2) := by
       rw [markOneConst, Finset.sum_mul]
 
+omit [I.Boundaryless] in
 theorem lieCorrectionZeroMixedConnectionMark (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -545,6 +549,7 @@ theorem lieCorrectionZeroMixedConnectionMark (g₀ : SmoothRiemannianMetric I M)
     (hasMarkedGridWindow_add (I := I) (M := M) g₀ P (hhalf lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)
       (hhalf (lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)))
 
+omit [I.Boundaryless] in
 theorem amixBackgroundAntidiagonalTupleGridWindow (g₀ gB : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧

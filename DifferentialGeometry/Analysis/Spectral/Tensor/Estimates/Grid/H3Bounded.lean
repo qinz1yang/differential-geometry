@@ -273,6 +273,7 @@ private theorem bfg_four_le
   rw [bfg_four_eq]
   linarith only [t13, t22, t013, t022, t112, t0013, t0022, t0112, t1111]
 
+omit [BoundarylessManifold I M] in
 private theorem h3_bfg_four_int
     (hDim : Module.finrank Real E = 3)
     (g : SmoothRiemannianMetric I M) :
@@ -462,6 +463,7 @@ private theorem h3_bfg_four_int
         (mul_nonneg (by norm_num) (sq_nonneg (Q A)))
     _ = K A := by rfl
 
+omit [BoundarylessManifold I M] in
 theorem h3_bfg5_int
     (hDim : Module.finrank Real E = 3)
     (g : SmoothRiemannianMetric I M) :
@@ -573,6 +575,7 @@ theorem h3_bfg5_int
             hfour'.2
         _ = K A := by rfl
 
+omit [BoundarylessManifold I M] in
 theorem h2_of_bfg5
     (hDim : Module.finrank Real E = 3)
     (g : SmoothRiemannianMetric I M) {r s : Nat} (C : Nat -> Real)
@@ -648,6 +651,7 @@ theorem h2_of_bfg5
       rw [Finset.sum_mul]
     _ = Q A := by rfl
 
+omit [BoundarylessManifold I M] in
 theorem h2_of_bfg5_top
     (hDim : Module.finrank Real E = 3)
     (g : SmoothRiemannianMetric I M) {r s : Nat}

@@ -475,7 +475,7 @@ private theorem sym_grid_of_conn
   rw [hperm]
   linarith only [hLG1]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem pair_trace_grid_uniform
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ j, 0 ≤ C j) ∧
@@ -548,7 +548,7 @@ private theorem pair_trace_grid_uniform
   simpa only [mul_assoc] using
     mul_le_mul_of_nonneg_left hconv (operatorFieldApplicationGdiag_nonneg (E := E) j)
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem exists_deTurckLieConnectionDifferenceDerivativeKernel_gridBound_of_connectionDifference
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (F : ℕ → ℝ) (hF : ∀ j, 0 ≤ F j) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧

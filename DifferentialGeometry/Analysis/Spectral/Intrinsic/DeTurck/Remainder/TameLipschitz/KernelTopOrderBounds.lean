@@ -2120,6 +2120,7 @@ theorem riemannianFiberNormSq_operatorFieldComposition_ricciCometricFourTraceCoe
     hA
     (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace (4 + i) I x from U.toSection x)
 
+omit [I.Boundaryless] in
 theorem linearizedRicciConnectionDifferenceOrder0CoeffField_fiberNormSq_le (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ}
     (hδ₀ : δ₀ < 1) (_hδ₀half : δ₀ ≤ 1 / 2) :
     ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧
@@ -2806,6 +2807,7 @@ private lemma one_remainder_young_bound {T e btop c K w : ℝ}
         rw [hu2, hv2]
         ring
 
+omit [I.Boundaryless] in
 theorem decompositionKernelContractionMonomialField_top_order_bounds
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧
@@ -2931,6 +2933,7 @@ theorem decompositionKernelContractionMonomialField_eq_of_finrank_one (h1 : Modu
               (I := I) (M := M) g₀ G x)) ρ]
   rw [hperm σ, hperm σ']
 
+omit [I.Boundaryless] in
 theorem riemannianFiberNormSq_iteratedCovGrad_decompositionKernelContractionField_le (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ}
     (hδ₀ : δ₀ < 1) (_hδ₀half : δ₀ ≤ 1 / 2) :
     ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧

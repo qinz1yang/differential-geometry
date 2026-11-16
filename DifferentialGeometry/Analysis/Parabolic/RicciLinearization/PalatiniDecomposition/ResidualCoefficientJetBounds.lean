@@ -497,6 +497,7 @@ private lemma sharpGradKoszulRaw_gridWindow (g₀ : SmoothRiemannianMetric I M) 
   rw [h1]
   exact le_of_eq (by ring)
 
+omit [I.Boundaryless] in
 private lemma sharpGradKoszulMvWeight_gridWindow (g₀ : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ CW : ℕ → ℝ, (∀ l, 0 ≤ CW l) ∧
@@ -648,6 +649,7 @@ private lemma sharpGradKoszulMvWeight_gridWindow (g₀ : SmoothRiemannianMetric 
   rw [hrw]
   exact le_of_eq (by ring)
 
+omit [I.Boundaryless] in
 private lemma sharpGradKoszulComposite_pointwise_boundedWindow (g₀ : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -1114,6 +1116,7 @@ private lemma palatiniTwoTermFiberNormSq_le {A B S C W : ℝ}
     S ≤ (4 * C) * W := by
   linarith only [hS, hA, hB]
 
+omit [I.Boundaryless] in
 private theorem ricciContractionWeightComposite_pointwise_gridWindow (g₀ : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (Λ0 : ℝ) (hΛ0 : 0 ≤ Λ0) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧

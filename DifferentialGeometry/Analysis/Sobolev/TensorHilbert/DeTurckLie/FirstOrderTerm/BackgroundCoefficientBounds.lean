@@ -507,6 +507,7 @@ private lemma lieFirstOrder_riemannianFiberNormSq_iteratedCovGrad_pbLow_eq (g₀
                 (ccTensor02Symm (I := I) (M := M) g₀ P)))).toSection x) := by
         rw [lieFirstOrder_pbLow_raise_eq (I := I) (M := M) g₀ P gA gB Ψc hΨc]
 
+omit [BoundarylessManifold I M] in
 private theorem lieFirstOrder_twoFactor_product_bound (g₀ : SmoothRiemannianMetric I M) (a : ℕ) :
     ∃ C2 : ℕ → ℝ, (∀ k, 0 ≤ C2 k) ∧ ∀ k, k ≤ a →
       ∀ (S : SmoothCcTensor g₀ 1 2) (T : SmoothCcTensor g₀ 1 1)

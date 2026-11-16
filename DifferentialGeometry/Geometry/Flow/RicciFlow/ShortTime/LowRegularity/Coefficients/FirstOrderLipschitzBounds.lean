@@ -709,7 +709,7 @@ theorem exists_covariantJetNormSq_one_ccOperatorFieldComp_le
       rw [mul_pow, mul_pow, hAsq, hBsq]
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covariantJetNormSq_one_covGrad_le_two
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (S : SmoothCcTensor g r s) :

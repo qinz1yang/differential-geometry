@@ -522,6 +522,7 @@ private lemma deTurckLieConnectionDifferenceDerivativeSym_symm_bound
     _ = (8 * Ktop * (1 + cPer)) * G * τ +
         (8 * Kc + 8 * G * cPer * Kc + 8 * CLT) * W := by ring
 
+omit [I.Boundaryless] in
 private theorem exists_riemannianFiberNormSq_deTurckLieConnectionDifferenceDerivativeSym_topsep (g₀ g_bg : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Ktop : ℝ, 0 ≤ Ktop ∧ ∃ Kc : ℕ → ℝ, (∀ i, 0 ≤ Kc i) ∧
@@ -755,6 +756,7 @@ private lemma deTurckLieConnectionDifferenceDerivCoeff_grid_reassoc
       C * fr ^ 2 * Ktop * G * G * τ + (G * C * fr ^ 2 * Kc + Cf) * W := by
   ring
 
+omit [I.Boundaryless] in
 theorem deTurckLieConnectionDifferenceDerivCoeffField_covariant_pointwise_tame_bound (g₀ g_bg : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Ktop : ℝ, 0 ≤ Ktop ∧ ∃ Kc : ℕ → ℝ, (∀ i, 0 ≤ Kc i) ∧

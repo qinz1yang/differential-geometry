@@ -451,6 +451,7 @@ theorem hasMarkedGridWindow_slotExtendIter (g₀ : SmoothRiemannianMetric I M) (
       ring_nf
       exact le_of_eq rfl
 
+omit [BoundarylessManifold I M] in
 theorem exists_markedGridWindow_highOrder_integral_bound (g₀ : SmoothRiemannianMetric I M) :
     ∃ K : ℕ → ℝ, (∀ m, 0 ≤ K m) ∧
       ∀ (P : SmoothCcTensor g₀ 0 2) {Λ₀ Λ₁ : ℝ}, 0 ≤ Λ₀ → Λ₀ ≤ 1 → 0 ≤ Λ₁ →
@@ -532,6 +533,7 @@ private lemma leTame {c R K L J : ℝ} (hcKL : c ≤ K * L) (hKL0 : 0 ≤ K * L)
   calc c * R ≤ K * L * R := mul_le_mul_of_nonneg_right hcKL hR0
     _ ≤ K * L * J := mul_le_mul_of_nonneg_left hRJ hKL0
 
+omit [BoundarylessManifold I M] in
 theorem markedGridWindow_monomial_bound (g₀ : SmoothRiemannianMetric I M) :
     ∃ K : ℕ → ℝ, (∀ m, 0 ≤ K m) ∧
       ∀ (P : SmoothCcTensor g₀ 0 2) {Λ₀ Λ₁ : ℝ}, 0 ≤ Λ₀ → Λ₀ ≤ 1 → 0 ≤ Λ₁ →
@@ -797,6 +799,7 @@ private lemma contMk (g₀ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g�
       exact continuous_finsetSum _ (fun c _ =>
         (contGB (I := I) (M := M) g₀ P (c + 1)).mul (ih (w - c)))
 
+omit [BoundarylessManifold I M] in
 theorem markedGridWindow_zeroOrder_jet_bound (g₀ : SmoothRiemannianMetric I M) :
     ∃ K0 : ℕ → ℝ, (∀ n, 0 ≤ K0 n) ∧
       ∀ (P : SmoothCcTensor g₀ 0 2),
@@ -832,6 +835,7 @@ theorem markedGridWindow_zeroOrder_jet_bound (g₀ : SmoothRiemannianMetric I M)
       (fun j _ _ => sq_nonneg _)
   linarith
 
+omit [BoundarylessManifold I M] in
 theorem markedGridWindow_jet_bound (g₀ : SmoothRiemannianMetric I M) :
     ∃ K0 : ℕ → ℝ, (∀ n, 0 ≤ K0 n) ∧
       ∀ (P : SmoothCcTensor g₀ 0 2) {Λ₀ Λ₁ : ℝ}, 0 ≤ Λ₀ → Λ₀ ≤ 1 → 0 ≤ Λ₁ →

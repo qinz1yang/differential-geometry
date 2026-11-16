@@ -239,6 +239,7 @@ theorem linearizedRicciConnectionDifferenceOrderOneKernel_fiberNormSq_le
 
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
+omit [I.Boundaryless] in
 theorem linearizedRicciConnectionDifferenceOrderOneCoefficient_fiberNormSq_le (g : SmoothRiemannianMetric I M) :
     ∃ C : Real, 0 ≤ C ∧
       ∀ (gm : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2)
@@ -423,6 +424,7 @@ private theorem onePair_point
     simpa only [abs_abs] using sq_le_sq.mp hsqabs
   simpa only [abs_of_nonneg hrhs0] using hle
 
+omit [I.Boundaryless] in
 theorem linearizedRicciConnectionDifferenceOrderOne_path_pairing_le (g : SmoothRiemannianMetric I M) :
     ∃ delta0 : Real, 0 < delta0 ∧ delta0 < 1 / 2 ∧
       ∀ (W : SmoothCcTensor g 0 2)

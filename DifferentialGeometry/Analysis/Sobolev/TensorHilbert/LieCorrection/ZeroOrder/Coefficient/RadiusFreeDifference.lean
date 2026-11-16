@@ -2432,6 +2432,7 @@ private lemma lieCorrectionZeroVB_perOrder_rf (g₀ : SmoothRiemannianMetric I M
          mul_le_mul_of_nonneg_left hinner (hKvb_nn i)
     _ = (Kvb i * ∑ k ∈ Finset.range (i + 3), K_rf k) * (1 + S') := by ring
 
+omit [I.Boundaryless] in
 private lemma b4_amix_antidiagonalTupleGridWindow (g₀ g_bg : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) {Λ₀ : ℝ} :
     ∃ Kam : ℕ → ℝ, (∀ n, 0 ≤ Kam n) ∧

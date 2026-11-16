@@ -230,7 +230,7 @@ theorem dltcAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) {δ�
       (cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁) σ l x]
   exact hp g₁ P htie hδ_le hδ0 hδ l x
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem exists_linearizedRicciConnectionDifferenceOrderOneCoefficient_antidiagonalTupleGridWindow_bound (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Kr : ℕ → ℝ, (∀ n, 0 ≤ Kr n) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -306,6 +306,7 @@ theorem sfEndoAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) {�
   exact Combinatorics.antidiagonalTupleGrid_le_window _
     (covariantJetFiberNormSqGrid_nonneg (I := I) (M := M) g₀ P x) (by omega)
 
+omit [I.Boundaryless] in
 theorem kappaAntidiagonalTupleGridWindow (g₀ g_bg : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1)
     {Λ₀ : ℝ} :
     ∃ Kκ : ℕ → ℝ, (∀ l, 0 ≤ Kκ l) ∧
@@ -352,6 +353,7 @@ theorem kappaAntidiagonalTupleGridWindow (g₀ g_bg : SmoothRiemannianMetric I M
       covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x := rfl
   rwa [hbase] at h
 
+omit [I.Boundaryless] in
 theorem psiBAntidiagonalTupleGridWindow (g₀ g_bg : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1)
     {Λ₀ : ℝ} :
     ∃ Kψ : ℕ → ℝ, (∀ n, 0 ≤ Kψ n) ∧
@@ -440,6 +442,7 @@ theorem fixCdAntidiagonalTupleGridWindow (g₀ g_bg : SmoothRiemannianMetric I M
     have := hKfx_nn n
     nlinarith)
 
+omit [I.Boundaryless] in
 theorem bgCcAntidiagonalTupleGridWindow (g₀ g_bg : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Kbg : ℕ → ℝ, (∀ n, 0 ≤ Kbg n) ∧
@@ -615,6 +618,7 @@ private lemma l1FourGroupBound {α : Type*} [Add α]
   have h := hadd (A + B + C) D
   linarith only [h, hABC, hD]
 
+omit [I.Boundaryless] in
 theorem deTurckLieFirstOrderCoeff_fiberNormSq_jet_le_gridWindow_of_backgroundMetric (g₀ g_bg : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1)
     {Λ₀ : ℝ} :
@@ -804,6 +808,7 @@ theorem deTurckLieFirstOrderCoeff_fiberNormSq_jet_le_gridWindow_of_backgroundMet
   rw [hbW_def]
   exact le_of_eq (by ring)
 
+omit [I.Boundaryless] in
 theorem deTurckLieFirstOrderCoeff_fiberNormSq_jet_le_gridWindow (g₀ : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) {Λ₀ : ℝ} :
     ∃ Kl : ℕ → ℝ, (∀ n, 0 ≤ Kl n) ∧
@@ -822,6 +827,7 @@ theorem deTurckLieFirstOrderCoeff_fiberNormSq_jet_le_gridWindow (g₀ : SmoothRi
             (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (n + 2) :=
   deTurckLieFirstOrderCoeff_fiberNormSq_jet_le_gridWindow_of_backgroundMetric (I := I) (M := M) g₀ g₀ hδ₀
 
+omit [I.Boundaryless] in
 theorem low1AntidiagonalTupleGridWindowBackground (g₀ g_bg : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1)
     {Λ₀ : ℝ} :
@@ -876,6 +882,7 @@ theorem low1AntidiagonalTupleGridWindowBackground (g₀ g_bg : SmoothRiemannianM
       ≤ 2 * (4 * (Kr n * W)) + 2 * (Kl n * W) := by linarith [hRb, hLb]
     _ = (8 * Kr n + 2 * Kl n) * W := by ring
 
+omit [I.Boundaryless] in
 theorem low1AntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) {Λ₀ : ℝ} :
     ∃ K : ℕ → ℝ, (∀ n, 0 ≤ K n) ∧

@@ -444,6 +444,7 @@ theorem ricciConnectionDifferenceQuadraticKernel_fiberNormSq_le
 
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
+omit [I.Boundaryless] in
 theorem ricciConnectionDifferenceQuadraticCoefficient_fiberNormSq_le (g : SmoothRiemannianMetric I M) :
     ∃ C : Real, 0 ≤ C ∧
       ∀ (gm : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2)
@@ -642,6 +643,7 @@ private lemma aa_pairing_budget {a b eta q : Real}
     _ = (2 * b) * q := (mul_assoc 2 b q).symm
     _ ≤ eta * q := mul_le_mul_of_nonneg_right hsmall hq
 
+omit [I.Boundaryless] in
 theorem ricciConnectionDifferenceQuadratic_path_pairing_le (g : SmoothRiemannianMetric I M)
     {eta : Real} (heta : 0 < eta) :
     ∃ delta0 : Real, 0 < delta0 ∧ delta0 < 1 / 2 ∧

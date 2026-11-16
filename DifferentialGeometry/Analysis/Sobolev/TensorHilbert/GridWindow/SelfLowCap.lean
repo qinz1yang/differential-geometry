@@ -83,6 +83,7 @@ theorem lieCorrectionZeroRiemCap (g₀ : SmoothRiemannianMetric I M)
   exact capNeg (I := I) (M := M) g₀ P
     (capApp (I := I) (M := M) g₀ P _ _ hKLive_nn hSPass_nn hLive hPass)
 
+omit [I.Boundaryless] in
 theorem lieCorrectionZeroMixedConnectionCap (g₀ g_bg : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) {Λ : ℝ} (hΛ1 : 1 ≤ Λ) :
     ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧
@@ -264,6 +265,7 @@ theorem ricciConnectionDifferenceQuadraticKernel_eq_sum (g₀ g₁ : SmoothRiema
     · rfl
   · rfl
 
+omit [I.Boundaryless] in
 theorem exists_ricciConnectionDifferenceQuadraticTerm_capWindow (g₀ : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) {Λ : ℝ} (hΛ1 : 1 ≤ Λ) :
     ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧

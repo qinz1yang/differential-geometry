@@ -124,6 +124,7 @@ theorem antidiagonalTupleGridWindowShift {b : ℕ → ℝ} (hb : ∀ j, 0 ≤ b 
     Combinatorics.antidiagonalTupleGridWindowShiftConstant] using
     Combinatorics.antidiagonalTupleGridWindowShift (b := b) hb hΛ1 h0 h1 hk
 
+omit [BoundarylessManifold I M] in
 theorem antidiagonalTupleGridWindow_bound_to_jet_bound (g₀ : SmoothRiemannianMetric I M) {Λ₁ : ℝ} (hΛ₁0 : 0 ≤ Λ₁) :
     ∃ Kint : ℕ → ℝ, (∀ k, 0 ≤ Kint k) ∧
       ∀ (P : SmoothCcTensor g₀ 0 2),
