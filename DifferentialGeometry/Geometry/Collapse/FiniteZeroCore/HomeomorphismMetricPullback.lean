@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.IsometryTransport
+public import DifferentialGeometry.Geometry.Metric.Approximation.IsometryTransport
 public import DifferentialGeometry.Geometry.Comparison.FactorGeometry
 
 @[expose] public section

@@ -13,7 +13,7 @@ noncomputable section
 open Set Metric
 open scoped ContDiff Topology InnerProductSpace BigOperators
 
-namespace DifferentialGeometry.Geometry.Fibration
+namespace DifferentialGeometry.MetricGeometry
 
 variable {M E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup H] [NormedSpace ℝ H] [CompleteSpace H]
@@ -45,9 +45,9 @@ theorem hausdorffDist_image_graph_le (F : M → H) (η : M → E) (D : Set M)
     hebudget hcurv
   exact h.trans ((div_le_iff₀ hr).mp hb)
 
-end DifferentialGeometry.Geometry.Fibration
+end DifferentialGeometry.MetricGeometry
 
-namespace DifferentialGeometry.Geometry.Fibration
+namespace DifferentialGeometry.MetricGeometry
 
 theorem exists_controlled_marker_radius {P X ι : Type*} [PseudoMetricSpace P] [PseudoMetricSpace X]
     (f : P → X) (ρ : P → ℝ) {Λ : NNReal} (hρ : LipschitzWith Λ ρ)
@@ -75,4 +75,4 @@ theorem exists_controlled_marker_radius {P X ι : Type*} [PseudoMetricSpace P] [
   simpa only [hchosen] using DifferentialGeometry.MetricGeometry.radius_control_of_retained_markers f ρ marker R
     hpositive hmarker hfull hs hσ.le hσhalf (chosen x) (chosen y)
 
-end DifferentialGeometry.Geometry.Fibration
+end DifferentialGeometry.MetricGeometry

@@ -23,7 +23,7 @@ open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Manifold
 open Bundle Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 universe u
 
@@ -52,4 +52,4 @@ theorem errModel_eq (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
   rw [hu, ← h]
   simp only [one_smul]
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

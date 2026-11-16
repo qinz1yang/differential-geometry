@@ -27,7 +27,7 @@ noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open Manifold
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 universe u
 
 theorem eseg_path (H : FiniteVolumeHyperbolicModel.{u}) (E : ℝ × H.Carrier → H.Carrier)
@@ -101,4 +101,4 @@ theorem eseg_path_ball (H : FiniteVolumeHyperbolicModel.{u}) (E : ℝ × H.Carri
   obtain ⟨γ, hγ, h0, h1, hform, hspeed⟩ := eseg_path H E hE p hspd h₁ h₂
   exact ⟨γ, hγ, h0, h1, fun s hs => (hform s hs) ▸ E_mem_ball H E hbij hsupp _ hp, hspeed⟩
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

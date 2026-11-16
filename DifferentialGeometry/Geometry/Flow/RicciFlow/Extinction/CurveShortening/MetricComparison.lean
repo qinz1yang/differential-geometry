@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.LeastArea
+public import DifferentialGeometry.Geometry.Measure.Area.FreeLoopLeastArea
 
 @[expose] public section
 

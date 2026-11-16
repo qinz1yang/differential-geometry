@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.SharedInteriorAssignment
 public import DifferentialGeometry.Geometry.Collapse.ZeroStratumCutoffFamily
-public import DifferentialGeometry.Geometry.Collapse.AnnularCutoffs
+public import DifferentialGeometry.Geometry.Metric.AnnularCutoffs
 
 @[expose] public section
 

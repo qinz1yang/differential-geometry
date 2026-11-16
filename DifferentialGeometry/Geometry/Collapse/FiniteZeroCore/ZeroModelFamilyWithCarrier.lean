@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.UniformZeroW
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.HomeomorphismMetricPullback
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
 public import DifferentialGeometry.Geometry.Collapse.ZeroStratumCutoffFamily
-public import DifferentialGeometry.Geometry.Collapse.AnnularCutoffs
+public import DifferentialGeometry.Geometry.Metric.AnnularCutoffs
 
 @[expose] public section
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.BundleDiscCore
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteCompactModelType
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteConePackage
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteConeAtInfinity
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteOpenBallModelType
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.SmoothComparisonMaps
 public import DifferentialGeometry.Topology.Manifold.TransportedCarrier

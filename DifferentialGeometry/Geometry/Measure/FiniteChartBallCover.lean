@@ -14,7 +14,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman
+namespace DifferentialGeometry.Geometry.Measure
 
 open Bundle MeasureTheory Set
 open scoped ContDiff ENNReal _root_.Manifold _root_.Topology
@@ -120,6 +120,6 @@ theorem finite_chart_balls
     · rw [← hzx, (extChartAt I p).right_inv hzTarget]
       exact hz
 
-end DifferentialGeometry.RicciFlow.Perelman
+end DifferentialGeometry.Geometry.Measure
 
 end

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Normed.LinearMap
-public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.BufferedEmbedding
+public import DifferentialGeometry.Geometry.Metric.Approximation.BufferedPartialDiffeomorph
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
 public import DifferentialGeometry.Topology.Order.Interval

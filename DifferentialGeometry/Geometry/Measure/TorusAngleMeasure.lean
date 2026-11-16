@@ -13,7 +13,7 @@ open Set MeasureTheory Function
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff ENNReal Real
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Measure
 
 local notation "E₂" => EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)
 
@@ -105,4 +105,4 @@ theorem riemannianVolumeMeasure_torus_eq_map (gT : SmoothRiemannianMetric torusM
     Measure.restrict_restrict (measurable_torusAngleParam hB)]
   exact riemannianVolumeMeasure_torus_eq_setLIntegral gT hB
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Measure

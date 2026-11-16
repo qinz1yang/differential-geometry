@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
-public import DifferentialGeometry.Geometry.Collapse.AnnularCutoffs
+public import DifferentialGeometry.Geometry.Metric.AnnularCutoffs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteZeroCore.SublevelTypeClassification
 
 @[expose] public section

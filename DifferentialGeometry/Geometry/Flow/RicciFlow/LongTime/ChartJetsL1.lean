@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.JetBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrDef
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ErrModel
+public import DifferentialGeometry.Geometry.Hyperbolic.PullbackErrorModel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartPullbackError
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.InterpolationIter
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Metric.TensorInner.FiberMetric.ChartNormEquivalence

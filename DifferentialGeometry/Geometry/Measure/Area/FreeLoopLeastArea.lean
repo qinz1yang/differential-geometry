@@ -14,13 +14,15 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaMet
 noncomputable section
 
 open DifferentialGeometry.Geometry.Measure
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Extinction.Width
 
 universe uK
 
 open Bundle Manifold Set MeasureTheory Topology
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.Measure.Area.FreeLoop
 
 open Surgery.Topology
 
@@ -639,4 +641,4 @@ theorem short_loop_disk (g : SmoothRiemannianMetric I Q) :
   obtain ⟨σ, K, hσ, hK, hfill⟩ := short_loop_disk_bridge g
   exact ⟨σ, hσ, K, hK, hfill⟩
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.Measure.Area.FreeLoop

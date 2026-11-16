@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.ComparisonImageContainment
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.BasepointInjectivity
-public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.BufferedEmbedding
+public import DifferentialGeometry.Geometry.Metric.Approximation.BufferedPartialDiffeomorph
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Analysis.Calculus.Taylor

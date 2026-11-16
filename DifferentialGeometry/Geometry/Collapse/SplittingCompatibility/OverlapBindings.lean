@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.InnerProductSpace.OverlapComparisonChain
-public import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.CoisometryAlignment
+public import DifferentialGeometry.Geometry.Metric.Approximation.CoisometryAlignment
 public import DifferentialGeometry.Geometry.Metric.Approximation.CommonLongChordEstimates
 
 @[expose] public section

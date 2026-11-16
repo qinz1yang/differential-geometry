@@ -12,7 +12,7 @@ noncomputable section
 open UpperHalfPlane Matrix
 open scoped MatrixGroups ComplexConjugate
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 def idealTriangle : Set ℍ :=
   {z | 0 ≤ z.re ∧ z.re ≤ 1 / 2 ∧ 1 / 4 ≤ ‖(z : ℂ) - 1 / 4‖}
@@ -625,4 +625,4 @@ theorem exists_mem_closure_smul_eq_of_det_eq_one {w : GL (Fin 2) ℝ}
     refine ⟨γ⁻¹, inv_mem hγ, fun z ↦ ?_⟩
     rw [inv_smul_eq_iff, hxγ, smul_inv_smul]
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Geometry.Hyperbolic

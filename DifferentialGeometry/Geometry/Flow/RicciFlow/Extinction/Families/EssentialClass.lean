@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.LeastArea
+public import DifferentialGeometry.Geometry.Measure.Area.FreeLoopLeastArea
 public import DifferentialGeometry.Topology.LoopSpace.FreeLoopClass
 public import DifferentialGeometry.Geometry.Metric.ShortLoopFilling
 

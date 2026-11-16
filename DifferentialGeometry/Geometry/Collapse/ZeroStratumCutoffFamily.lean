@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.RadialAnnularCutoff
-public import DifferentialGeometry.Geometry.Collapse.AnnularCutoffs
+public import DifferentialGeometry.Geometry.Metric.AnnularCutoffs
 public import DifferentialGeometry.Geometry.Collapse.SelectedZeroStratumCover
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.AnnularCutoffComp
 public import Mathlib.Order.CompletePartialOrder

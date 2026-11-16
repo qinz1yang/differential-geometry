@@ -13,7 +13,7 @@ noncomputable section
 
 open Set Metric
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.MetricGeometry
 
 open DifferentialGeometry.MetricGeometry
 
@@ -99,4 +99,4 @@ theorem hcone_of_isometryEquiv {N N' C : Type*} [mN : MetricSpace N] [mN' : Metr
       rw [himg]
       exact φ.coverage y hy)⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.MetricGeometry

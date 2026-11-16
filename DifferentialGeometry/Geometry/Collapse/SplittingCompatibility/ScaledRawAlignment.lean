@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.CoisometryAlignment
+public import DifferentialGeometry.Geometry.Metric.Approximation.CoisometryAlignment
 public import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.RawReferenceScale
 public import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.RiemannianUniformCompatibility
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom

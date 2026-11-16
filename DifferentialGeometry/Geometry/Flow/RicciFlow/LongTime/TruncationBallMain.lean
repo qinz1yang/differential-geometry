@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.Distance
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncationBallGeom
+public import DifferentialGeometry.Geometry.Hyperbolic.TruncationHeight
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncationLevel
 
 @[expose] public section

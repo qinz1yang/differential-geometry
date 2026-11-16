@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
-public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.BufferedEmbedding
+public import DifferentialGeometry.Geometry.Metric.Approximation.BufferedPartialDiffeomorph
 
 @[expose] public section
 

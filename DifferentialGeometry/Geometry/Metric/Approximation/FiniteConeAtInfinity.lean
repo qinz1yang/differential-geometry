@@ -27,7 +27,7 @@ noncomputable section
 open Set Filter Bundle
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.MetricGeometry
 
 open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Comparison.Toponogov
@@ -63,4 +63,4 @@ theorem exists_finite_cone_package {N : Type u} [MetricSpace N] [ProperSpace N] 
     exists_cone_at_infinity_package_of_fourPointComparison_zero hcomp hseg q
   exact ⟨C, mC, o, hH, hp, hc, hcompC, hK⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.MetricGeometry

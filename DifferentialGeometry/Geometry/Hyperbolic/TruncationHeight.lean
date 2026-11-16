@@ -15,11 +15,13 @@ open Set Function Manifold DifferentialGeometry DifferentialGeometry.Geometry
   DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
 
 def levelOf (A n : ℝ) : ℝ := n / 2 + A + 1
+
+namespace HyperbolicTruncation
 
 theorem exists_basepoint_height (x : H.Carrier) :
     ∃ a : ℝ, 0 ≤ a ∧ ∀ i, x ∉ T.cuspMap i '' {q : CuspHalfSpace | a < q.2.val 0} := by
@@ -44,4 +46,6 @@ theorem exists_basepoint_height (x : H.Carrier) :
     · have hd := T.cusp_disjoint hi
       exact (Set.disjoint_left.mp hd) ⟨q, hqx⟩ ⟨q0, hq0⟩ |>.elim
 
-end DifferentialGeometry.RicciFlow.LongTime
+end HyperbolicTruncation
+
+end DifferentialGeometry.Geometry.Hyperbolic

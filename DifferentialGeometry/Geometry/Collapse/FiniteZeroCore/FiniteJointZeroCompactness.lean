@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierPackage
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.IsometryTransport
+public import DifferentialGeometry.Geometry.Metric.Approximation.IsometryTransport
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroCompactModel
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.NoncompactCarrierData
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulTubeBundle

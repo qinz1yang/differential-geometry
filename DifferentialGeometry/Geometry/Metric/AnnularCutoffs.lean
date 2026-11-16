@@ -16,7 +16,7 @@ open DifferentialGeometry
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Metric
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -99,4 +99,4 @@ theorem exists_pairwise_disjoint_annular_cutoffs {M : Type u} [MetricSpace M] [C
   refine ⟨L, hL0, key, ?_⟩
   exact hdisj.mono_on fun i hi => (key i hi).2.2.2.2.1
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Metric

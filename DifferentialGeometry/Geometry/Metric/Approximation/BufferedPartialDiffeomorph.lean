@@ -14,7 +14,7 @@ noncomputable section
 open Set Filter Function Metric Bundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Collapse.FiniteCategory
+namespace DifferentialGeometry.Geometry.Metric
 
 open DifferentialGeometry.CheegerGromovCompactness (MapCPConvergenceOn
   tendstoUniformlyOn_of_cPConvergence)
@@ -258,4 +258,4 @@ theorem eventually_exists_partialDiffeomorph_ball
   exact DifferentialGeometry.Topology.Manifold.exists_partialDiffeomorph_of_injOn isOpen_ball hloc
     hinjOn
 
-end DifferentialGeometry.Geometry.Collapse.FiniteCategory
+end DifferentialGeometry.Geometry.Metric

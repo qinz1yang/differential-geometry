@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeFullCollar
 public import DifferentialGeometry.Geometry.Metric.Scaling.RadialNormalization
-public import DifferentialGeometry.Geometry.Collapse.EdgeSharedLowCollar
+public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeSharedCollarSmoothing
 public import DifferentialGeometry.Geometry.Collapse.StrongEdgeDiskCover
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
 public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale

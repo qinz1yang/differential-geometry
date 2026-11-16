@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.ApproxRankWiring
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottRelaxation
 public import DifferentialGeometry.Geometry.Metric.Approximation.ThinProductSplitting
-public import DifferentialGeometry.Geometry.Collapse.MetricRank.HalfPlaneNested
+public import DifferentialGeometry.Geometry.Metric.Approximation.HalfPlaneNested
 
 @[expose] public section
 

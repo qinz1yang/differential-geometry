@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Matrix.Order
 public import DifferentialGeometry.Analysis.Integration.Measure.Chart.HaarBasis
-public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.TorusAngleArea
+public import DifferentialGeometry.Geometry.Measure.TorusAngleMeasure
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.SimpleRing.Principal

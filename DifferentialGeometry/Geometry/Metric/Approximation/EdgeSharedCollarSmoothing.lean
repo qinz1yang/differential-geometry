@@ -13,8 +13,9 @@ open scoped Topology ContDiff Manifold NNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Collapse (coarseBorder_nearest_directions_low edgeProfile_core_clauses)
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -190,4 +191,4 @@ theorem exists_shared_low_collar_smoothing (g : SmoothRiemannianMetric I M)
     rw [hprofile, hratio] at hy
     exact (mul_left_cancel₀ hr.ne' hy)
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Metric
