@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementInterface
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementOriginal
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCompactSlimFaces
 
 @[expose] public section
 
@@ -99,27 +100,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 
 namespace BoundaryCompactSlimChoice
 
-theorem isClosed_M₂_BCF2K (Kc : BoundaryCompactSlimChoice Bs ZC) : IsClosed Kc.M₂ := by
-  have hM₁ : IsClosed ZC.M₁ := isOpen_interior.isClosed_compl
-  obtain ⟨O, hO, hOeq⟩ := isOpen_induced_iff.mp
-    (isOpen_interior : IsOpen (interior (Subtype.val ⁻¹' Kc.piece : Set ZC.M₁)))
-  have heq : Kc.M₂ = ZC.M₁ ∩ Oᶜ := by
-    ext x
-    constructor
-    · rintro ⟨hx1, hx2⟩
-      refine ⟨hx1, fun hxO => hx2 ⟨⟨x, hx1⟩, ?_, rfl⟩⟩
-      rw [← hOeq]
-      exact hxO
-    · rintro ⟨hx1, hx2⟩
-      refine ⟨hx1, ?_⟩
-      rintro ⟨y, hy, hyx⟩
-      rw [← hOeq] at hy
-      apply hx2
-      rw [← hyx]
-      exact hy
-  rw [heq]
-  exact hM₁.inter hO.isClosed_compl
-
 theorem zero_exclusion_of_mem_M₂ (Kc : BoundaryCompactSlimChoice Bs ZC) :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
@@ -160,7 +140,7 @@ theorem isCompact_edgePiece (Kc : BoundaryCompactSlimChoice Bs ZC) (hΔ : 2 ≤ 
   have hht : ∀ p : W.pieceInterior ⊤,
       S.edgeHeightRaw p = S.family.edgeB.smoothing p / S.rho p := fun p => rfl
   have hM : IsClosed (Subtype.val ⁻¹' Kc.M₂ : Set (W.pieceInterior ⊤)) :=
-    Kc.isClosed_M₂_BCF2K.preimage continuous_subtype_val
+    Kc.isClosed_M₂.preimage continuous_subtype_val
   have hV : IsClosed (Subtype.val ⁻¹' {p | C.heightRatio p ≤ 4 * Δ} :
       Set (W.pieceInterior ⊤)) :=
     (isClosed_le Bs.heightRatio_continuous continuous_const).preimage continuous_subtype_val
@@ -230,7 +210,7 @@ theorem isCompact_pieces (Kc : BoundaryCompactSlimChoice Bs ZC) (hΔ : 2 ≤ Δ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hμΔ : μ * Δ < 1 / 10000) :
     IsCompact Kc.M₂ ∧ IsCompact Kc.edgePiece ∧ IsCompact Kc.remainder ∧
       IsCompact (Kc.edgePiece ∩ Kc.remainder) := by
-  have hM₂ : IsCompact Kc.M₂ := Kc.isClosed_M₂_BCF2K.isCompact
+  have hM₂ : IsCompact Kc.M₂ := Kc.isClosed_M₂.isCompact
   have hP := Kc.isCompact_edgePiece hΔ hΛ hμ hτ hσc hn hT hσs hσs1 hb hs hβ2 hσL hbη h3b
     hbH hLΛ hμΔ
   have hRc : IsClosed Kc.remainder := by
@@ -251,7 +231,7 @@ theorem isCompact_pieces (Kc : BoundaryCompactSlimChoice Bs ZC) (hΔ : 2 ≤ Δ)
         rw [← hyx]
         exact hy
     rw [heq]
-    exact Kc.isClosed_M₂_BCF2K.inter hO.isClosed_compl
+    exact Kc.isClosed_M₂.inter hO.isClosed_compl
   exact ⟨hM₂, hP, hRc.isCompact, hP.inter_right hRc⟩
 
 end BoundaryCompactSlimChoice

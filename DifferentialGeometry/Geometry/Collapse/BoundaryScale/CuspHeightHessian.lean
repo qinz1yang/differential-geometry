@@ -788,7 +788,7 @@ theorem CuspEmbedding.three_eighths_inner_le_neg_hessian_height (e : CuspEmbeddi
     (mul_assoc _ _ _).trans (congrArg (fun t => 2 * δ * t)
       (Real.mul_self_sqrt (DifferentialGeometry.metric_inner_self_nonneg e.cusp.metric p a)))
   have hest' := (e1.trans_le hest).trans_eq e2
-  have hG := e.pullback_inner_le_one_add_mul hp a
+  have hG := e.inner_mfderiv_self_le p hp a
   rw [hva] at hG
   exact cuspHess_core_alg hδ (DifferentialGeometry.metric_inner_self_nonneg _ _ _) hG hest'
 

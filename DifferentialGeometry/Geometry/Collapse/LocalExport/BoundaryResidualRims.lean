@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCornerC
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryResidualFaceDefiningFunction
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRimCore
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimsOfPrimitives
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeLabelFun
 
 @[expose] public section
 
@@ -46,11 +47,6 @@ namespace BoundaryStageChainWithBounds
 variable (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
   {dec : BoundaryDecompositionSourceBufferedFive C.toChain} {zc : BoundaryZeroCuspExitOfBufferedDecomposition C.toChain dec}
   (P : BoundaryStageGeometryOfBufferedDecomposition zc) (R : CutRows P.stageGeometry P.cut)
-
-theorem stageMap_two_eq_stageProj_two_comp_stageMap_one (x : W.Carrier) :
-    C.toChain.stageMap 2 x =
-      (actualSlots S).stageProj 2 (C.toChain.stageMap 1 x) :=
-  ((stageProj_one_two S (C.toChain.E x)).1).symm
 
 include C in
 theorem residual_localConst_newEnd (en : R.slimPieces.NewEnd)
@@ -99,7 +95,7 @@ theorem hprim_newEnd (geom : BoundaryGeometricExportsSourceBufferedFive C.toChai
     have h1 : ι' (R.edge.proj ⟨x, hx⟩) = C.toChain.stageMap 1 x :=
       P.edge_ident.proj_eq ⟨x, hxe⟩
     rw [h1]
-    exact C.stageMap_two_eq_stageProj_two_comp_stageMap_one x
+    exact C.stageMap_two_eq_proj x
   have hb : ContMDiff (𝓡 1) 𝓘(ℝ, ℝ) ∞
       (fun c => a ((actualSlots S).stageProj 2 (ι' c))) :=
     (ha.comp ((actualSlots S).stageProj 2).contDiff).contMDiff.comp hι'

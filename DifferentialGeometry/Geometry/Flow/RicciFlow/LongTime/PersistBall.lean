@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 public import DifferentialGeometry.Geometry.Curvature.Bounds.PersistGeom
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Balls
 
 @[expose] public section
 
@@ -35,12 +36,6 @@ theorem sb_mono (g : SmoothRiemannianMetric I M) (x : M) {K1 K2 : ℝ} (h : K1 �
   nlinarith [hs v w, mul_le_mul_of_nonneg_right h hg]
 
 omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M] in
-theorem cr_lower (g : SmoothRiemannianMetric I M) (p : M) {R : ℝ} (hR : 0 < R)
-    (h : ∀ q ∈ riemannianBallOf (I := I) g p R, SectionalBoundedBelowAt g q (-(R ^ 2)⁻¹)) :
-    ENNReal.ofReal R ≤ curvatureRadius g p :=
-  le_iSup_of_le R (le_iSup_of_le hR (le_iSup_of_le h le_rfl))
-
-omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem cr_upper (g : SmoothRiemannianMetric I M) (p : M) {B : ℝ}
     (h : ∀ R : ℝ, 0 < R → (∀ q ∈ riemannianBallOf (I := I) g p R,
       SectionalBoundedBelowAt g q (-(R ^ 2)⁻¹)) → R ≤ B) :
@@ -68,7 +63,7 @@ theorem cr_not_prop (g : SmoothRiemannianMetric I M) (p : M) {r : ℝ} (hr : 0 <
     ∃ q ∈ riemannianBallOf (I := I) g p r2, ¬ SectionalBoundedBelowAt g q (-(r2 ^ 2)⁻¹) := by
   by_contra hne
   push Not at hne
-  have := cr_lower g p (hr.trans h) hne
+  have := ofReal_le_curvatureRadius g (hr.trans h) hne
   rw [hcr, ENNReal.ofReal_le_ofReal_iff hr.le] at this
   linarith
 

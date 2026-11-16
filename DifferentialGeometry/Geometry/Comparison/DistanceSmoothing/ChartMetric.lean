@@ -3,6 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.Riemannian.PathELength
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalToGlobal
 public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+public import DifferentialGeometry.Geometry.Metric.BundleInnerContinuity
 
 @[expose] public section
 
@@ -105,26 +106,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-section Continuity
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [SigmaCompactSpace M] [RiemannianBundle (fun x : M => TangentSpace I x)]
-  [IsRiemannianManifold I M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-
-theorem continuousOn_gInner_of_bundle {g : SmoothRiemannianMetric I M}
-    {P : Type*} [TopologicalSpace P] {s : Set P} {b : P → M}
-    {v w : (x : P) → TangentSpace I (b x)}
-    (hv : ContinuousOn (fun x => (⟨b x, v x⟩ : TangentBundle I M)) s)
-    (hw : ContinuousOn (fun x => (⟨b x, w x⟩ : TangentBundle I M)) s) :
-    ContinuousOn (fun x => g.inner (b x) (v x) (w x)) s := by
-  let : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle E (TangentSpace I : M → Type _) :=
-    ⟨⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩⟩
-  exact hv.inner_bundle hw
-
-end Continuity
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] [I.Boundaryless] in
@@ -160,7 +141,7 @@ theorem eventually_chart_metric_comparison (g : SmoothRiemannianMetric I M) (b :
     ((trivializationAt E (TangentSpace I) b).symmL ℝ p.1 p.2)
     ((trivializationAt E (TangentSpace I) b).symmL ℝ p.1 p.2)
   have hΦ : ContinuousOn Φ ((chartAt H b).source ×ˢ univ) :=
-    continuousOn_gInner_of_bundle (b := fun p : M × E => p.1)
+    Metric.continuousOn_metric_inner g (b := fun p : M × E => p.1)
       (continuousOn_trivializationAt_symm b) (continuousOn_trivializationAt_symm b)
   let K : Set E := {w : E | metricFormAt g b w w = 1}
   have hK : IsCompact K := gUnitSphere_isCompact g b

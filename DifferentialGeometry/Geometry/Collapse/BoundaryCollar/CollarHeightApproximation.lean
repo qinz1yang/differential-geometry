@@ -120,7 +120,7 @@ theorem CuspEmbedding.exists_smooth_height_C2 (e : CuspEmbedding W g K δ X) (hK
         c * Real.sqrt (e.cusp.metric.inner p v v) := by
     intro v
     rw [hc, ← Real.sqrt_mul (by positivity)]
-    refine Real.sqrt_le_sqrt ((e.pullback_inner_le_one_add_mul hp v).trans ?_)
+    refine Real.sqrt_le_sqrt ((e.inner_mfderiv_self_le p hp v).trans ?_)
     exact mul_le_mul_of_nonneg_right (by linarith [le_abs_self δ])
       (metric_inner_self_nonneg _ _ _)
   refine ⟨?_, fun v => ?_, fun v w => ?_⟩
@@ -131,7 +131,7 @@ theorem CuspEmbedding.exists_smooth_height_C2 (e : CuspEmbedding W g K δ X) (hK
     have hηd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) η (e.toFun p) :=
       (hη _).mdifferentiableAt (by simp)
     have hζd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) ζ (e.toFun p) :=
-      (e.contMDiffOn_height_invFunOn.contMDiffAt
+      (e.contMDiffOn_height.contMDiffAt
         (e.isOpen_image_openness.mem_nhds (mem_image_of_mem _ hp))).mdifferentiableAt
           one_ne_zero
     have hchain : mfderiv halfCollarModel 𝓘(ℝ, ℝ) (η ∘ e.toFun) p v =

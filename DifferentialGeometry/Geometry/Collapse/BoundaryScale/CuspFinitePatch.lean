@@ -48,16 +48,6 @@ theorem CuspEmbedding.exists_finiteInteriorPatch {W : CompactCarrier.{u}}
     isOpen_cuspDomain e.contMDiffOn hp (cusp_isInteriorPoint_of_height_pos hz) heI
     (by simp) (e.immersion p hp)
 
-theorem cusp_isInteriorPoint_iff_height_pos {p : CuspHalfSpace} :
-    halfCollarModel.IsInteriorPoint p ↔ 0 < p.2.val 0 := by
-  refine ⟨fun hp => ?_, cusp_isInteriorPoint_of_height_pos⟩
-  change p ∈ halfCollarModel.interior CuspHalfSpace at hp
-  rw [ModelWithCorners.interior_prod] at hp
-  have hhalf := hp.2
-  change extChartAt (𝓡∂ 1) p.2 p.2 ∈ interior (Set.range (𝓡∂ 1)) at hhalf
-  rw [interior_range_modelWithCornersEuclideanHalfSpace] at hhalf
-  simpa using hhalf
-
 theorem CuspEmbedding.isOpen_image_positive_cuspDomain {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
     {X : Set W.Carrier} (e : CuspEmbedding W g K δ X) :

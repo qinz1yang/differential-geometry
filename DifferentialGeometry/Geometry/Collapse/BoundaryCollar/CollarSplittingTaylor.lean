@@ -133,7 +133,7 @@ theorem cusp_norm_hessian (P : BoundaryCollar W g K A w₀ ε) (hK : 1 ≤ K)
       ((P.contMDiff_height i) _).mdifferentiableAt (by simp)
     have hζd : MDifferentiableAt W.model 𝓘(ℝ, ℝ)
         (fun y => (invFunOn e.toFun cuspDomain y).2.val 0) (e.toFun p) :=
-      (e.contMDiffOn_height_invFunOn.contMDiffAt
+      (e.contMDiffOn_height.contMDiffAt
         (e.isOpen_image_openness.mem_nhds (mem_image_of_mem _ hp))).mdifferentiableAt
           one_ne_zero
     have hsplit : mvfderiv W.model (P.height i) (e.toFun p) u =

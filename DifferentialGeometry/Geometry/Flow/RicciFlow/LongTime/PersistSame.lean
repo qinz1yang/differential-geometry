@@ -114,7 +114,7 @@ theorem hpersist_same : ∀ (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) 
       (by linarith only [he0, he1]) (a := ((r1 * r) ^ 2)⁻¹)
       (K := K0) (by positivity) hK0 (fun k hk => hs q' k hk) hsb0 (hRm q')
     exact sb_mono gt q' (neg_le_neg C1.le) hsb
-  have hlow := cr_lower gt p hR2 hprop2
+  have hlow := ofReal_le_curvatureRadius gt hR2 hprop2
   have hupper : curvatureRadius gt p ≤ ENNReal.ofReal (Real.sqrt (1 + e) * (21 / 20 * r)) := by
     refine cr_upper gt p fun R hR hpR => ?_
     by_contra hlt

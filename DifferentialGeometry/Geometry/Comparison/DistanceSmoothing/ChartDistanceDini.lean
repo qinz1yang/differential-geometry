@@ -61,7 +61,7 @@ theorem eventually_minimizingDirectionsTo_chart_close (g : SmoothRiemannianMetri
       metricFormAt g b u₀ x.2
   have hF : ContinuousOn F D := by
     refine ContinuousOn.sub ?_ ((metricFormAt g b u₀).continuous.comp continuous_snd).continuousOn
-    refine continuousOn_gInner_of_bundle (b := fun x : MetricUnitTangent (I := I) g × E => base x.1)
+    refine Metric.continuousOn_metric_inner g (b := fun x : MetricUnitTangent (I := I) g × E => base x.1)
       (hvec.comp continuous_fst).continuousOn ?_
     refine (continuousOn_trivializationAt_symm b).comp
       ((hbase.comp continuous_fst).prodMk continuous_snd).continuousOn ?_

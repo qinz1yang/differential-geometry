@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedOriginalMap
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.TorusCollar
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.FoundationBoundaryCollarBlock
 
 @[expose] public section
 
@@ -34,13 +35,6 @@ def cuspCore (u v : Fin P.cusp.count → W.Carrier → ℝ) : Set W.Carrier :=
 def cuspFront (u v : Fin P.cusp.count → W.Carrier → ℝ) : Set W.Carrier :=
   {x | (9 / 10 : ℝ) ≤ v b x ∧ u b x = 40 * v b x}
 
-theorem block_fst_eq_mul (x : W.Carrier) :
-    (P.block b x).1 = P.height b x * (P.block b x).2 := by
-  by_cases hx : x ∈ P.collarBand b
-  · rw [P.block_eq_of_mem_collarBand b hx, boundaryBlock_fst, boundaryBlock_snd]
-  · rw [P.block_eq_zero_of_notMem_collarBand b hx]
-    simp
-
 theorem mem_collarBand_of_marker {v : W.Carrier → ℝ} {εd : ℝ} {x : W.Carrier}
     (hεd : εd < 9 / 10) (hv : |v x - (P.block b x).2| < εd) (h9 : (9 / 10 : ℝ) ≤ v x) :
     9 / 10 - εd < (P.block b x).2 ∧ x ∈ P.collarBand b ∧
@@ -62,7 +56,7 @@ theorem height_lt_of_marked {u v : W.Carrier → ℝ} {εd : ℝ} {x : W.Carrier
   obtain ⟨hζ, -, -, -⟩ := P.mem_collarBand_of_marker b hεd hv h9
   have hpos : 0 < 9 / 10 - εd := by linarith
   have hε0 : 0 ≤ εd := (abs_nonneg _).trans hu.le
-  have hfst := P.block_fst_eq_mul b x
+  have hfst := P.block_fst_eq b x
   have h1 := abs_lt.mp hu
   have h2 := abs_lt.mp hv
   have hkey : (P.height b x - 40) * (P.block b x).2 < 41 * εd := by nlinarith
@@ -78,7 +72,7 @@ theorem abs_height_sub_forty_lt {u v : W.Carrier → ℝ} {εd : ℝ} {x : W.Car
   obtain ⟨hζ, -, -, -⟩ := P.mem_collarBand_of_marker b hεd hv h9
   have hpos : 0 < 9 / 10 - εd := by linarith
   have hε0 : 0 ≤ εd := (abs_nonneg _).trans hu.le
-  have hfst := P.block_fst_eq_mul b x
+  have hfst := P.block_fst_eq b x
   have h1 := abs_lt.mp hu
   have h2 := abs_lt.mp hv
   have hkey1 : (P.height b x - 40) * (P.block b x).2 < 41 * εd := by nlinarith

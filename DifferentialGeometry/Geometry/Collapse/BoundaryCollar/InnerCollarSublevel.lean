@@ -255,7 +255,7 @@ theorem CuspEmbedding.height_bounds_of_inner_bounds (e : CuspEmbedding W g K δ 
         c * Real.sqrt (e.cusp.metric.inner p v v) := by
     intro v
     rw [hc, ← Real.sqrt_mul (by positivity)]
-    refine Real.sqrt_le_sqrt ((e.pullback_inner_le_one_add_mul hp v).trans ?_)
+    refine Real.sqrt_le_sqrt ((e.inner_mfderiv_self_le p hp v).trans ?_)
     exact mul_le_mul_of_nonneg_right (by linarith [le_abs_self δ])
       (metric_inner_self_nonneg _ _ _)
   have hζp : ζ (e.toFun p) = p.2.val 0 := e.height_apply hp
@@ -549,7 +549,7 @@ theorem CuspEmbedding.exists_innerCollar_data (e : CuspEmbedding W g K δ X) (hK
         (mfderiv halfCollarModel W.model e.toFun p v₀)) ≤ 1 + |δ| := by
       have h1 : g.inner (e.toFun p) (mfderiv halfCollarModel W.model e.toFun p v₀)
           (mfderiv halfCollarModel W.model e.toFun p v₀) ≤ 1 + |δ| := by
-        have h := e.pullback_inner_le_one_add_mul hpd v₀
+        have h := e.inner_mfderiv_self_le p hpd v₀
         rw [hH, mul_one] at h
         linarith only [h, le_abs_self δ]
       exact (Real.sqrt_le_sqrt h1).trans (Real.sqrt_le_iff.mpr ⟨by linarith only [hδ1], by nlinarith only [hδ1]⟩)

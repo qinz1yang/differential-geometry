@@ -41,18 +41,6 @@ theorem NearlyCuspidalBoundary.boundary_subset_iUnion_collar {W : CompactCarrier
   change (0 : ℝ) < 100
   norm_num
 
-theorem CuspEmbedding.contMDiffOn_height_invFunOn {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
-    (e : CuspEmbedding W g K δ X) :
-    ContMDiffOn W.model 𝓘(ℝ, ℝ) 1 (fun y => (invFunOn e.toFun cuspDomain y).2.val 0)
-      (e.toFun '' cuspDomain) := by
-  have hz : ContMDiff halfCollarModel 𝓘(ℝ, ℝ) 1
-      ((EuclideanSpace.proj (0 : Fin 1) : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ) ∘ (𝓡∂ 1) ∘
-        Prod.snd) :=
-    (ContinuousLinearMap.contMDiff _).comp ((𝓡∂ 1).contMDiff.comp
-      (contMDiff_snd (M := Topology.Torus) (N := EuclideanHalfSpace 1)))
-  exact hz.comp_contMDiffOn e.contMDiffOn_invFunOn
-
 section Interface
 
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}

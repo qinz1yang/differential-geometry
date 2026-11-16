@@ -19797,6 +19797,7 @@ public import DifferentialGeometry.Geometry.Metric.Bundle.Smoothness
 public import DifferentialGeometry.Geometry.Metric.BundleAlternating
 public import DifferentialGeometry.Geometry.Metric.BundleContinuity
 public import DifferentialGeometry.Geometry.Metric.BundleHom
+public import DifferentialGeometry.Geometry.Metric.BundleInnerContinuity
 public import DifferentialGeometry.Geometry.Metric.BundleInnerSelf
 public import DifferentialGeometry.Geometry.Metric.BundleLipschitz
 public import DifferentialGeometry.Geometry.Metric.BundleMixed

@@ -24,12 +24,6 @@ universe u
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
   {X : Set W.Carrier}
 
-theorem CuspEmbedding.contMDiffOn_height (e : CuspEmbedding W g K δ X) :
-    ContMDiffOn W.model 𝓘(ℝ, ℝ) 1 (fun y => (invFunOn e.toFun cuspDomain y).2.val 0)
-      (e.toFun '' cuspDomain) :=
-  ((contMDiff_halfSpaceOneCoordinate.comp contMDiff_snd).of_le
-    (by exact_mod_cast le_top)).comp_contMDiffOn e.contMDiffOn_invFunOn
-
 theorem CuspEmbedding.height_apply (e : CuspEmbedding W g K δ X) {p : CuspHalfSpace}
     (hp : p ∈ cuspDomain) : (invFunOn e.toFun cuspDomain (e.toFun p)).2.val 0 = p.2.val 0 := by
   rw [e.injOn_cuspDomain.leftInvOn_invFunOn hp]

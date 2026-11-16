@@ -19,8 +19,8 @@ variable {W : CompactCarrier.{u}}
   {g : SmoothRiemannianMetric W.model W.Carrier}
   {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
 
-theorem CuspEmbedding.isInvertible_mfderiv_at
-    (e : CuspEmbedding W g K δ X) (p : CuspHalfSpace) (hp : p ∈ cuspDomain) :
+theorem CuspEmbedding.isInvertible_mfderiv
+    (e : CuspEmbedding W g K δ X) {p : CuspHalfSpace} (hp : p ∈ cuspDomain) :
     (mfderiv halfCollarModel W.model e.toFun p).IsInvertible := by
   let A := mfderiv halfCollarModel W.model e.toFun p
   have hdim : Module.finrank ℝ (TangentSpace halfCollarModel p) =
@@ -48,7 +48,7 @@ def CuspEmbedding.toPartialDiffeomorph
     (hinj.toPartialEquiv e.toFun cuspDomain) e.contMDiffOn.continuousOn
     hopen.isOpenMap hdomain
   exact DifferentialGeometry.Topology.OpenPartialHomeomorph.toPartialDiffeomorphOfIsInvertibleMFDeriv
-    (K + 1) (by omega) d e.contMDiffOn (fun p hp => e.isInvertible_mfderiv_at p hp)
+    (K + 1) (by omega) d e.contMDiffOn (fun _ hp => e.isInvertible_mfderiv hp)
 
 @[simp] theorem CuspEmbedding.toPartialDiffeomorph_source
     (e : CuspEmbedding W g K δ X) : e.toPartialDiffeomorph.source = cuspDomain := rfl

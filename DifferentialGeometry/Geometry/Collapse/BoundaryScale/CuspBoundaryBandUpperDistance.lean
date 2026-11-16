@@ -154,7 +154,7 @@ theorem CuspEmbedding.riemannianEDistOf_le_of_min_height {W : CompactCarrier.{u}
       have hs2 : 0 ≤ s ^ 2 := sq_nonneg s
       simpa only [pow_two] using
         add_le_add (le_refl (m * m)) (mul_le_mul_of_nonneg_right hexp hs2)
-    have hg := e.pullback_inner_le_one_add_mul (hσdom r hrI) w
+    have hg := e.inner_mfderiv_self_le (σ r) (hσdom r hrI) w
     rw [hchain]
     change Real.sqrt (g.inner (e.toFun (σ r)) (mfderiv halfCollarModel W.model e.toFun (σ r) w)
       (mfderiv halfCollarModel W.model e.toFun (σ r) w)) ≤ C

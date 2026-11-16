@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryOpenness
 public import DifferentialGeometry.Topology.Manifold.Diffeomorph.InvFunOnSmooth
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingOpenImage
+public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingDiffeomorph
 
 @[expose] public section
 
@@ -26,23 +27,22 @@ theorem CuspEmbedding.injOn_cuspDomain (e : CuspEmbedding W g K δ X) :
   have h := e.isEmbedding.injective (a₁ := ⟨x, hx⟩) (a₂ := ⟨y, hy⟩) hxy
   exact congrArg Subtype.val h
 
-theorem CuspEmbedding.isInvertible_mfderiv (e : CuspEmbedding W g K δ X) {p : CuspHalfSpace}
-    (hp : p ∈ cuspDomain) : (mfderiv halfCollarModel W.model e.toFun p).IsInvertible := by
-  have hdim : Module.finrank ℝ
-      ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1)) =
-      Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) := by
-    simp [Module.finrank_prod]
-  let L : (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1) →L[ℝ]
-      EuclideanSpace ℝ (Fin 3) := mfderiv halfCollarModel W.model e.toFun p
-  exact ⟨(L.toLinearMap.linearEquivOfInjective (e.immersion p hp) hdim).toContinuousLinearEquiv,
-    ContinuousLinearMap.ext fun v => rfl⟩
-
 theorem CuspEmbedding.contMDiffOn_invFunOn (e : CuspEmbedding W g K δ X) :
     ContMDiffOn W.model halfCollarModel 1 (invFunOn e.toFun cuspDomain)
       (e.toFun '' cuspDomain) :=
   Topology.Manifold.contMDiffOn_invFunOn_of_isInvertible_mfderiv isOpen_cuspDomain
     (e.contMDiffOn.of_le (by exact_mod_cast Nat.le_add_left 1 K)) e.injOn_cuspDomain
     (fun _ hV hVo => e.isOpen_image hVo hV) fun _ hp => e.isInvertible_mfderiv hp
+
+theorem CuspEmbedding.contMDiffOn_height (e : CuspEmbedding W g K δ X) :
+    ContMDiffOn W.model 𝓘(ℝ, ℝ) 1 (fun y => (invFunOn e.toFun cuspDomain y).2.val 0)
+      (e.toFun '' cuspDomain) := by
+  have hz : ContMDiff halfCollarModel 𝓘(ℝ, ℝ) 1
+      ((EuclideanSpace.proj (0 : Fin 1) : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ) ∘ (𝓡∂ 1) ∘
+        Prod.snd) :=
+    (ContinuousLinearMap.contMDiff _).comp ((𝓡∂ 1).contMDiff.comp
+      (contMDiff_snd (M := Topology.Torus) (N := EuclideanHalfSpace 1)))
+  exact hz.comp_contMDiffOn e.contMDiffOn_invFunOn
 
 theorem CuspEmbedding.exists_partialDiffeomorph_cuspDomain (e : CuspEmbedding W g K δ X) :
     ∃ Φ : PartialDiffeomorph halfCollarModel W.model CuspHalfSpace W.Carrier 1,

@@ -379,7 +379,7 @@ theorem NearlyCuspidalBoundary.vertical_transversal (B : NearlyCuspidalBoundary 
       hσ0 hσ100 (by norm_num) hdf
     have hσd : ((t, halfSpaceOneLift σ) : CuspHalfSpace) ∈ cuspDomain :=
       cusp_lift_mem_cuspDomain t hσ0.le hσ100
-    have hv := ei.pullback_inner_le_one_add_mul hσd cuspUnitVertical
+    have hv := ei.inner_mfderiv_self_le (t, halfSpaceOneLift σ) hσd cuspUnitVertical
     have hH1 : ei.cusp.metric.inner (t, halfSpaceOneLift σ) cuspUnitVertical cuspUnitVertical = 1 :=
       cusp_inner_unitVertical ei.cusp (t, halfSpaceOneLift σ)
     rw [hH1, mul_one] at hv

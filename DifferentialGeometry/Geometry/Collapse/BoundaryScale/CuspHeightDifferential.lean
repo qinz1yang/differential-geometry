@@ -36,7 +36,7 @@ theorem CuspEmbedding.mfderiv_height_invFunOn_mfderiv (e : CuspEmbedding W g K �
   set ζ : W.Carrier → ℝ := fun y => (invFunOn e.toFun cuspDomain y).2.val 0 with hζ
   have hep : e.toFun p ∈ e.toFun '' cuspDomain := mem_image_of_mem _ hp
   have hζd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) ζ (e.toFun p) :=
-    (e.contMDiffOn_height_invFunOn.contMDiffAt
+    (e.contMDiffOn_height.contMDiffAt
       (e.isOpen_image_openness.mem_nhds hep)).mdifferentiableAt one_ne_zero
   have hed : MDifferentiableAt halfCollarModel W.model e.toFun p :=
     (e.contMDiffOn.contMDiffAt (isOpen_cuspDomain.mem_nhds hp)).mdifferentiableAt (by simp)

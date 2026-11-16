@@ -171,7 +171,7 @@ theorem CuspEmbedding.riemannianEDistOf_le_of_torus_path {W : CompactCarrier.{u}
       exact hspeed r hr
     have hH := (HyperbolicCusp.inner_le_exp_frozen e.cusp (hσz r hrI) w).2
     rw [hq, hw2] at hH
-    have hg := e.pullback_inner_le_one_add_mul (hσdom r hrI) w
+    have hg := e.inner_mfderiv_self_le (σ r) (hσdom r hrI) w
     rw [hchain]
     change Real.sqrt (g.inner (e.toFun (σ r)) (mfderiv halfCollarModel W.model e.toFun (σ r) w)
       (mfderiv halfCollarModel W.model e.toFun (σ r) w)) ≤ C

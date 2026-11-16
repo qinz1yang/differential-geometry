@@ -275,7 +275,7 @@ private theorem vert_acceleration_norm_le (e : CuspEmbedding W g K δ X)
     (vert_model_inner_vertical e.cusp q cuspUnitVertical).trans (by simp [cuspUnitVertical])
   rw [sub_zero, hH1, Real.sqrt_one, mul_one, mul_one] at hbound
   have hw : Real.sqrt (g.inner (e.toFun q) w w) ≤ 3 * δ := by
-    have h1 := e.pullback_inner_le_one_add_mul hq γ
+    have h1 := e.inner_mfderiv_self_le q hq γ
     rw [hγ] at h1
     have h2 : Real.sqrt (g.inner (e.toFun q) w w) ≤
         Real.sqrt (1 + δ) * Real.sqrt (e.cusp.metric.inner q γ γ) := by

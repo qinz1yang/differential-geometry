@@ -29,9 +29,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 attribute [local instance] DifferentialGeometry.FlatTorus.torusMetricSpace
 
 
-theorem norm_torusFirstAxisUnitVector : ‖DifferentialGeometry.Geometry.kleinAxis‖ = 1 := by
-  simp [DifferentialGeometry.Geometry.kleinAxis]
-
 theorem norm_planeL_torusFirstAxisUnitVector : ‖planeL DifferentialGeometry.Geometry.kleinAxis‖ = 1 := by
   have h : planeL DifferentialGeometry.Geometry.kleinAxis = EuclideanSpace.single 0 1 := by
     ext i
@@ -49,7 +46,7 @@ theorem torPi_line_dist (xt : E3) {D : ℝ} (hD : 0 ≤ D)
     dist (DifferentialGeometry.FlatTorus.torPi Λ xt) (DifferentialGeometry.FlatTorus.torPi Λ (xt + D • (R • DifferentialGeometry.Geometry.kleinAxis))) = D * R := by
   have hDR : 0 ≤ D * R := mul_nonneg hD hR.le
   have hn : ‖xt - (xt + D • (R • DifferentialGeometry.Geometry.kleinAxis))‖ = D * R := by
-    rw [sub_add_cancel_left, norm_neg, norm_smul, norm_smul, norm_torusFirstAxisUnitVector, Real.norm_of_nonneg hD,
+    rw [sub_add_cancel_left, norm_neg, norm_smul, norm_smul, DifferentialGeometry.Geometry.norm_kleinAxis, Real.norm_of_nonneg hD,
       Real.norm_of_nonneg hR.le, mul_one]
   have hp : ‖planeL (xt - (xt + D • (R • DifferentialGeometry.Geometry.kleinAxis)))‖ = D * R := by
     rw [sub_add_cancel_left, map_neg, norm_neg, map_smul, map_smul, norm_smul, norm_smul,
@@ -155,7 +152,7 @@ theorem torTest_witness (j : DifferentialGeometry.FlatTorus.Tor Λ) (hLp : 404 *
   have hgeo := torIntrinsic_line Λ hR xt (R • DifferentialGeometry.Geometry.kleinAxis)
   have hd := torPi_line_dist Λ hR xt (D := 202) (by norm_num) (by linarith only [hLp])
   have hv : ‖R • DifferentialGeometry.Geometry.kleinAxis‖ = R := by
-    rw [norm_smul, norm_torusFirstAxisUnitVector, Real.norm_of_nonneg hR.le, mul_one]
+    rw [norm_smul, DifferentialGeometry.Geometry.norm_kleinAxis, Real.norm_of_nonneg hR.le, mul_one]
   have hinner : gR.inner (DifferentialGeometry.FlatTorus.torPi Λ xt)
       (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.torPi Λ) xt (R • DifferentialGeometry.Geometry.kleinAxis))
       (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.torPi Λ) xt (R • DifferentialGeometry.Geometry.kleinAxis)) = 1 := by

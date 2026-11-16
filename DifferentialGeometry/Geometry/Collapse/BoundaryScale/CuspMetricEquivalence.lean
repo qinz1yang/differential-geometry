@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.CuspBoundary
+public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingMetric
 public import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticFormComparison
 
 @[expose] public section
@@ -87,32 +88,6 @@ theorem CuspEmbedding.one_sub_mul_le_pullback_inner {W : CompactCarrier.{u}}
   dsimp [H, B] at hmain
   exact hmain.1
 
-theorem CuspEmbedding.pullback_inner_le_one_add_mul {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
-    (e : CuspEmbedding W g K δ X) {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
-    (v : TangentSpace halfCollarModel p) :
-    g.inner (e.toFun p) (mfderiv halfCollarModel W.model e.toFun p v)
-        (mfderiv halfCollarModel W.model e.toFun p v) ≤
-      (1 + δ) * e.cusp.metric.inner p v v := by
-  let H : LinearMap.BilinForm ℝ (TangentSpace halfCollarModel p) :=
-    (e.cusp.metric.inner p).toBilinForm
-  let B : LinearMap.BilinForm ℝ (TangentSpace halfCollarModel p) :=
-    ((g.inner (e.toFun p)).toBilinForm).comp
-      (mfderiv halfCollarModel W.model e.toFun p).toLinearMap
-      (mfderiv halfCollarModel W.model e.toFun p).toLinearMap
-  have hmain := DifferentialGeometry.Analysis.smul_le_of_abs_sub_le
-    (H := H) (B := B)
-    (fun x hx => by
-      dsimp [H]
-      exact e.cusp.metric.pos p x hx)
-    (by
-      intro x y
-      dsimp [H, B]
-      exact e.abs_pullback_inner_sub_le hp x y)
-    v
-  dsimp [H, B] at hmain
-  exact hmain.2
-
 theorem CuspEmbedding.abs_height_deriv_le {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) (hδ : δ < 1) {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
@@ -140,7 +115,7 @@ theorem CuspEmbedding.pullback_inner_vertical_le {W : CompactCarrier.{u}}
     (v : TangentSpace halfCollarModel p) (hv : v.1 = 0) :
     g.inner (e.toFun p) (mfderiv halfCollarModel W.model e.toFun p v)
         (mfderiv halfCollarModel W.model e.toFun p v) ≤ (1 + δ) * (v.2 0) ^ 2 := by
-  have h := e.pullback_inner_le_one_add_mul hp v
+  have h := e.inner_mfderiv_self_le p hp v
   rwa [cusp_inner_vertical e.cusp p v hv] at h
 
 theorem CuspEmbedding.abs_height_deriv_le_of_le_hundredth {W : CompactCarrier.{u}}
