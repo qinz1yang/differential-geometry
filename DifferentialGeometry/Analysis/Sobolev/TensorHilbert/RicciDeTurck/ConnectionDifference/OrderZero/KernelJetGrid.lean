@@ -743,7 +743,7 @@ private lemma riemannianFiberNormSq_eightTerm_cascade (g : SmoothRiemannianMetri
     (v1 + v2 + v3 + v4 + v5 + v6 - v7) v8
   linarith [c12, c123, c1234, c12345, c123456, cm7, cm8, h1, h2, h3, h4, h5, h6, h7, h8]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem linearizedRicciConnectionDifferenceOrder0KernelField_jet_norm_sq_le_antidiagonalTupleGrid
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ l, 0 ≤ C l) ∧
@@ -1103,6 +1103,7 @@ theorem linearizedRicciConnectionDifferenceOrder0KernelField_jet_norm_sq_le_anti
   exact riemannianFiberNormSq_eightTerm_cascade (I := I) (M := M) g₀ 2 (4 + l) x
     _ _ _ _ _ _ _ _ hB1 hB2 hB3 hB4 hB5 hB6 hB7 hB8
 
+omit [I.Boundaryless] in
 theorem ricciCometricFourTraceCoefficient_fiberNormSq_jet_le_antidiagonalTupleGridSum
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ n, 0 ≤ C n) ∧
@@ -1357,7 +1358,7 @@ theorem ricciCometricFourTraceCoefficient_fiberNormSq_jet_le_antidiagonalTupleGr
       (cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁)).toSection x)
   nlinarith only [c12, c3, c4, hpure, hpn]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem ricci0_ker_grid_uniform {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ l, 0 ≤ C l) ∧
       ∀ (g₀ g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)

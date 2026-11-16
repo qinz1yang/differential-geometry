@@ -1395,6 +1395,7 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 variable (g₀ : SmoothRiemannianMetric I M)
 
+omit [I.Boundaryless] in
 lemma koszulConnectionDifferenceContractionWeight_jet_norm_sq_le_gridWindow
     (σ : Equiv.Perm (Fin 6))
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :

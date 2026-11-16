@@ -345,6 +345,7 @@ private theorem diagonalProductTerm_scalar_integral_le
             _ = Mbar ^ (7 * i) := e3
             _ ≤ (i : ℝ) * Mbar ^ (7 * i) := e5
 
+omit [BoundarylessManifold I M] in
 theorem diagonalProductGrid_riemannianFiberNormSq_integral_ballUniform
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R) :
@@ -708,6 +709,7 @@ theorem gridRsConst_nonneg
       mul_nonneg (gnGridCoeff_nonneg (I := I) (M := M) g m)
         (gnGridCoeff_nonneg (I := I) (M := M) g m)))
 
+omit [BoundarylessManifold I M] in
 theorem grid_rs_bound
     (g : SmoothRiemannianMetric I M) (r₁ r₂ s₁ s₂ k : ℕ) :
     0 ≤ gridRsConst (I := I) (M := M) g k ∧
@@ -1083,6 +1085,7 @@ theorem grid_rs_bound
     rw [hc]
     ring
 
+omit [BoundarylessManifold I M] in
 theorem exists_integrated_iteratedCovGrad_diagonalProductGrid_twoTerm_rs_le
     (g : SmoothRiemannianMetric I M) (r₁ r₂ s₁ s₂ k : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧

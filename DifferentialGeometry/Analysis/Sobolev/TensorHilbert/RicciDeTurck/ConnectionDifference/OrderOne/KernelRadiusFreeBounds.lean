@@ -48,6 +48,7 @@ private lemma l1IteratedCovGradSmul (g : SmoothRiemannianMetric I M) (r s j : �
   | zero => simp only [iteratedCovGrad_zero]
   | succ j ih => rw [iteratedCovGrad_succ, iteratedCovGrad_succ, ih, covGrad_smul]
 
+omit [I.Boundaryless] in
 theorem pureAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Kp : ℕ → ℝ, (∀ l, 0 ≤ Kp l) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -163,6 +164,7 @@ theorem pureAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) {δ�
     exact hB
   nlinarith only [hA, hAw, hBw]
 
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem fourTrAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Kft : ℕ → ℝ, (∀ n, 0 ≤ Kft n) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -205,6 +207,7 @@ theorem dltcEqPure (g₀ g₁ : SmoothRiemannianMetric I M) (σ : Equiv.Perm (Fi
   rw [reindexCoefficientInputSlots_toSection, reindexCoefficientInputSlotsFiber_apply]
   rfl
 
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem dltcAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Kp : ℕ → ℝ, (∀ l, 0 ≤ Kp l) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -227,6 +230,7 @@ theorem dltcAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) {δ�
       (cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁) σ l x]
   exact hp g₁ P htie hδ_le hδ0 hδ l x
 
+omit [SigmaCompactSpace M] in
 theorem exists_linearizedRicciConnectionDifferenceOrderOneCoefficient_antidiagonalTupleGridWindow_bound (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Kr : ℕ → ℝ, (∀ n, 0 ≤ Kr n) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -277,7 +281,7 @@ theorem exists_linearizedRicciConnectionDifferenceOrderOneCoefficient_antidiagon
   rw [hidx] at hfold
   exact hfold
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem sfEndoAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Ksf : ℕ → ℝ, (∀ l, 0 ≤ Ksf l) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -498,6 +502,7 @@ theorem bgCcEqConn (g₀ g₁ : SmoothRiemannianMetric I M) :
   intro x
   rfl
 
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem pieceAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1)
     (Kψ : ℕ → ℝ) (hKψ_nn : ∀ l, 0 ≤ Kψ l) :
     ∃ Kpc : ℕ → ℝ, (∀ n, 0 ≤ Kpc n) ∧

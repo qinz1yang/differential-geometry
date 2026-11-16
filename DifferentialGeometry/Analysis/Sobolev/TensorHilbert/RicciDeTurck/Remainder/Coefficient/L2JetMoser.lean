@@ -716,7 +716,7 @@ open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (covGrad)
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem ricciFirstOrderKoszulCoeff_topTerm_pointwise_le
     (g₀ g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
     (htie : ∀ (y : M) (v w : TangentSpace I y),
@@ -773,7 +773,7 @@ private theorem ricciFirstOrderKoszulCoeff_topTerm_pointwise_le
           ((iteratedCovGrad (I := I) g₀ 0 2 (i + 1) P).toSection x) := by
       exact mul_right_comm _ _ _
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem ricciFirstOrderKoszulCoeff_topTerm_normSq_le
     (g₀ g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
     (htie : ∀ (y : M) (v w : TangentSpace I y),

@@ -66,6 +66,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
+omit [BoundarylessManifold I M] in
 private theorem gnFam (g₀ : SmoothRiemannianMetric I M) (r s : ℕ) :
     ∃ A : ℕ → ℝ, (∀ k, 0 ≤ A k) ∧
       ∀ (u : SmoothCcTensor g₀ r s) (Λ : ℝ), 0 ≤ Λ →
@@ -149,6 +150,7 @@ private lemma gagliardoNirenbergTwoAnchor_EB
       show (2 : ℝ) * (1 - tB) * pB = 2 * (pB - 1) by
         nlinarith only [htBpB]]
 
+omit [BoundarylessManifold I M] in
 theorem gagliardoNirenbergTwoAnchor (g₀ : SmoothRiemannianMetric I M) (r s : ℕ) :
     ∃ C : ℕ → ℝ, (∀ m, 0 ≤ C m) ∧
       ∀ (Ψ : SmoothCcTensor g₀ r s) {Λ₀ Λ₁ : ℝ}, 0 ≤ Λ₀ → Λ₀ ≤ 1 → 0 ≤ Λ₁ →
@@ -324,6 +326,7 @@ private lemma gnFreeWt {ι : Type*} (s : Finset ι) (cf : ι → ℝ) (mR : ℝ)
     refine ⟨by nlinarith only [mul_nonneg htt0 (sub_nonneg.mpr hab)], ?_⟩
     nlinarith only [mul_nonneg (by linarith : (0 : ℝ) ≤ 1 - tt) (sub_nonneg.mpr hab)]
 
+omit [BoundarylessManifold I M] in
 theorem gnProdJet (g₀ : SmoothRiemannianMetric I M) (r s : ℕ) :
     ∃ K : ℕ → ℝ, (∀ m, 0 ≤ K m) ∧
       ∀ (Ψ : SmoothCcTensor g₀ r s) {Λ₀ Λ₁ : ℝ}, 0 ≤ Λ₀ → Λ₀ ≤ 1 → 0 ≤ Λ₁ →

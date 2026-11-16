@@ -38,7 +38,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem connectionDifferenceMark (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Kcd : ℕ → ℝ, (∀ j, 0 ≤ Kcd j) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -82,6 +82,7 @@ theorem connectionDifferenceMark (g₀ : SmoothRiemannianMetric I M) {δ₀ : �
             (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (k + 1) := h2
   linarith [h1', h2']
 
+omit [I.Boundaryless] in
 theorem exists_ricciConnectionDifferenceQuadraticTerm_markWindow (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)

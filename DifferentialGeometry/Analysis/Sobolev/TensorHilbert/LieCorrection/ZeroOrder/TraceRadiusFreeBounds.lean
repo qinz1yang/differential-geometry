@@ -185,7 +185,7 @@ private theorem trace_grid_of
   have hfixed' := mul_le_mul_of_nonneg_left hfixed (by norm_num : (0 : ℝ) ≤ 2)
   linarith
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem trace_grid_uniform
     (p : ℕ) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -250,7 +250,7 @@ theorem trace_grid_uniform
     trace_grid_of (I := I) (M := M) p g₀ CD S hCD_nn (hCD g₀) hS_nn hS
       g₁ P htie hδ_le hδ_nonneg hbound σ i x
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem trace2_grid_uniform
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -270,6 +270,7 @@ theorem trace2_grid_uniform
                 ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) k := by
   simpa only [Nat.reduceAdd] using trace_grid_uniform (I := I) (M := M) 2 hδ₀
 
+omit [I.Boundaryless] in
 theorem trace_grid_rf
     (p : ℕ) (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧

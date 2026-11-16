@@ -397,7 +397,7 @@ theorem pbLow_raise (g₀ gB : SmoothRiemannianMetric I M)
   exact hLHS.trans (hLHSval.trans hRHS.symm)
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem pbLow_riemannianFiberNormSq (g₀ gB : SmoothRiemannianMetric I M)
     (P : SmoothCcTensor g₀ 0 2) (n : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + n) x
