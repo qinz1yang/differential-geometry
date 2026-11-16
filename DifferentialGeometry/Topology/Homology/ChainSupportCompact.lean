@@ -3,6 +3,7 @@ module
 public import Mathlib.Topology.Compactness.Compact
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CarrierRestriction
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyMaps
+public import DifferentialGeometry.Topology.Homology.CompactChainSupport
 
 @[expose] public section
 
@@ -16,21 +17,6 @@ namespace DifferentialGeometry.Topology
 
 variable {X : Type u} [TopologicalSpace X]
 
-theorem exists_isCompact_subset_integralSingularChainsIn (n : ℕ) (A : Set X)
-    {c : (integralSingularChains X).X n} (hc : c ∈ integralSingularChainsIn n A) :
-    ∃ K : Set X, IsCompact K ∧ K ⊆ A ∧ c ∈ integralSingularChainsIn n K := by
-  refine ⟨⋃ σ ∈ (integralSingularChainRepr n X c).support,
-    range (integralSingularSimplexEquiv n X σ), ?_, ?_, ?_⟩
-  · exact (integralSingularChainRepr n X c).support.finite_toSet.isCompact_biUnion
-      (fun σ _ => isCompact_range (integralSingularSimplexEquiv n X σ).continuous)
-  · rintro x hx
-    rw [Set.mem_iUnion₂] at hx
-    obtain ⟨σ, hσ, hx⟩ := hx
-    exact (integralSingularChainsIn_mem_iff n A c).mp hc σ (Finsupp.mem_support_iff.mp hσ) hx
-  · rw [integralSingularChainsIn_mem_iff]
-    intro σ hσ x hx
-    exact Set.mem_iUnion₂.mpr ⟨σ, Finsupp.mem_support_iff.mpr hσ, hx⟩
-
 theorem exists_isCompact_integralSingularChainsIn (n : ℕ)
     (c : (integralSingularChains X).X n) :
     ∃ K : Set X, IsCompact K ∧ c ∈ integralSingularChainsIn n K := by
@@ -38,7 +24,7 @@ theorem exists_isCompact_integralSingularChainsIn (n : ℕ)
     rw [integralSingularChainsIn_univ]
     exact Submodule.mem_top
   obtain ⟨K, hK, -, hcK⟩ :=
-    exists_isCompact_subset_integralSingularChainsIn n (univ : Set X) hc
+    exists_isCompact_support_of_mem_integralSingularChainsIn n hc
   exact ⟨K, hK, hcK⟩
 
 theorem exists_isCompact_integralSingularHomologyMap_eq (n : ℕ)

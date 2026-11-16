@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatSectors
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatWalls
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
 public import DifferentialGeometry.Geometry.Thurston.Models.ConeModelSolidTorus
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryLift
 public import DifferentialGeometry.Analysis.Calculus.Complex.TubeLift
@@ -318,11 +319,11 @@ theorem phase_closing : -K.phase.c * planeCrossC K.phase.v₁ K.phase.v₂ = K.p
   K.closing
 
 theorem norm_rotOne_pow_le {z : ℂ} (hd : z ∈ discOne K.D) : ‖K.σ.rotOne z‖ ^ K.σ.p₁ ≤ 1 := by
-  rw [norm_rotOne]
+  rw [EuclidShape.norm_rotOne]
   exact pow_le_one₀ (norm_nonneg _) ((le_of_lt hd).trans (by linarith [radOne_le_half K.D]))
 
 theorem norm_rotTwo_pow_le {z : ℂ} (hd : z ∈ discTwo K.D) : ‖K.σ.rotTwo z‖ ^ K.σ.p₂ ≤ 1 := by
-  rw [norm_rotTwo]
+  rw [EuclidShape.norm_rotTwo]
   exact pow_le_one₀ (norm_nonneg _) ((le_of_lt hd).trans (by linarith [radTwo_le_half K.D]))
 
 theorem mul_arg_bounds {θ : ℝ} {p : ℕ} (hθ : θ * p = Real.pi) {w : ℂ}

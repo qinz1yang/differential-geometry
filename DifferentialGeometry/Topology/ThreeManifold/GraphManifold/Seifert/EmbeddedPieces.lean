@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.Collar.CarrierInteriorPush
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
 public import DifferentialGeometry.Topology.Manifold.Sigma
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
@@ -156,10 +157,6 @@ theorem isOpen_image_of_isLocalDiffeomorphAt {f : M → N} {U : Set M} (hU : IsO
     inter_subset_left).mem_nhds ⟨x, ⟨hxΦ, hx⟩, rfl⟩
 
 end InteriorInverse
-
-theorem continuous_clampHalf : Continuous DifferentialGeometry.Topology.Manifold.collarHalfPoint :=
-  Continuous.subtype_mk ((PiLp.continuous_toLp 2 _).comp
-    (continuous_pi fun _ => continuous_id.max continuous_const)) _
 
 theorem clampHalf_of_nonneg {s : ℝ} (hs : 0 ≤ s) : DifferentialGeometry.Topology.Manifold.collarHalfPoint s = halfSpacePoint s hs :=
   (halfPoint_eq_self (DifferentialGeometry.Topology.Manifold.collarHalfPoint s) hs (max_eq_left hs).symm).symm
@@ -412,7 +409,7 @@ def rightSweep (c : Fin S.seamCount) (p : Torus × ℝ) : S.Cut :=
 theorem continuousAt_leftSweep (c : Fin S.seamCount) (t : Torus) :
     ContinuousAt (S.leftSweep c) (t, 0) := by
   have hin : Continuous fun p : Torus × ℝ => (p.1, DifferentialGeometry.Topology.Manifold.collarHalfPoint (-p.2)) :=
-    continuous_fst.prodMk (continuous_clampHalf.comp continuous_snd.neg)
+    continuous_fst.prodMk (Manifold.continuous_halfSpacePosPart.comp continuous_snd.neg)
   have hpt : (fun p : Torus × ℝ => (p.1, DifferentialGeometry.Topology.Manifold.collarHalfPoint (-p.2))) (t, 0) = (t, halfZero) := by
     simp only [neg_zero, clampHalf_zero]
   refine ContinuousAt.comp_of_eq ?_ hin.continuousAt hpt
@@ -424,7 +421,7 @@ theorem continuousAt_rightSweep (c : Fin S.seamCount) (t : Torus) :
     ContinuousAt (S.rightSweep c) (t, 0) := by
   have hin : Continuous fun p : Torus × ℝ => (S.matching c p.1, DifferentialGeometry.Topology.Manifold.collarHalfPoint p.2) :=
     ((S.matching c).continuous.comp continuous_fst).prodMk
-      (continuous_clampHalf.comp continuous_snd)
+      (Manifold.continuous_halfSpacePosPart.comp continuous_snd)
   have hpt : (fun p : Torus × ℝ => (S.matching c p.1, DifferentialGeometry.Topology.Manifold.collarHalfPoint p.2)) (t, 0) =
       (S.matching c t, halfZero) := by
     simp only [clampHalf_zero]

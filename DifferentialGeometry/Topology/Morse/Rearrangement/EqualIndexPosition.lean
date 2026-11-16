@@ -3,6 +3,7 @@ module
 public import Mathlib.Topology.Algebra.Module.Cardinality
 public import DifferentialGeometry.Topology.Morse.Rearrangement.Transversality
 public import DifferentialGeometry.Topology.Morse.Strip.Terminal
+public import DifferentialGeometry.Topology.Order.FinsetBounds
 
 @[expose] public section
 
@@ -1067,18 +1068,6 @@ private theorem stageInv.step (hS : StageSetup D₀ crit₁ ε) {S' : Finset M} 
 
 end GradientLikeStrip
 
-theorem exists_pos_le_forall_finset {α : Type*} (T : Finset α) (g : α → ℝ)
-    (hg : ∀ x ∈ T, 0 < g x) : ∃ ρ, 0 < ρ ∧ ∀ x ∈ T, ρ ≤ g x := by
-  classical
-  induction T using Finset.induction_on with
-  | empty => exact ⟨1, one_pos, fun x hx => absurd hx (Finset.notMem_empty x)⟩
-  | insert y T _ ih =>
-    obtain ⟨ρ, hρ, hρT⟩ := ih fun x hx => hg x (Finset.mem_insert_of_mem hx)
-    refine ⟨min ρ (g y), lt_min hρ (hg y (Finset.mem_insert_self y T)), fun x hx => ?_⟩
-    rcases Finset.mem_insert.1 hx with rfl | hx
-    · exact min_le_right _ _
-    · exact (min_le_left _ _).trans (hρT x hx)
-
 theorem exists_pos_forall_small_finset {α : Type*} (T : Finset α) (P : α → ℝ → Prop)
     (h : ∀ x ∈ T, ∃ δ₀, 0 < δ₀ ∧ ∀ δ, 0 < δ → δ ≤ δ₀ → P x δ) :
     ∃ δ₀, 0 < δ₀ ∧ ∀ x ∈ T, ∀ δ, 0 < δ → δ ≤ δ₀ → P x δ := by
@@ -1336,7 +1325,7 @@ theorem exists_gradientLikeStrip_disjoint_tubes (hS : StageSetup D₀ crit₁ ε
         D.flow s ((D.chart q' hq').χ y) ∉ D.halfBalls :=
     fun q hq q' hq' hq₁ hq'₁ hlt =>
       hδ₁P (q, q') (Finset.mem_product.2 ⟨hq₁, hq'₁⟩) δ₀ hδ₀ hδ₀₁ hq hq' hlt
-  obtain ⟨ρ₁, hρ₁, hρ₁le⟩ := exists_pos_le_forall_finset crit.attach
+  obtain ⟨ρ₁, hρ₁, hρ₁le⟩ := Finset.exists_pos_forall_le_of_pos crit.attach
     (fun m => (D.chart m.1 m.2).r₀) fun m _ => (D.chart m.1 m.2).hr₀
   obtain ⟨ρ, hρ, hρA, -, hρε, hρδ⟩ := exists_small_radius hρ₁ hρ₁ (show 0 < ε / 4 by positivity)
     (show 0 < 2 * ε * δ₀ / 16 by positivity)
@@ -1582,12 +1571,12 @@ theorem exists_gradientLike_allPairs [SigmaCompactSpace M] (hf : MorseStrip I f 
   obtain ⟨D, hR, hrm, -⟩ :=
     exists_gradientLikeStrip hf le_rfl hf.lt le_rfl hf.regular crit hcrit hR₀
   have hfs := hf.smooth
-  obtain ⟨ρa, hρa, hρaT⟩ := exists_pos_le_forall_finset crit (fun p => min (f p - a) (b - f p))
+  obtain ⟨ρa, hρa, hρaT⟩ := Finset.exists_pos_forall_le_of_pos crit (fun p => min (f p - a) (b - f p))
     fun p hp => lt_min (sub_pos.2 ((hcrit p).1 hp).1.1) (sub_pos.2 ((hcrit p).1 hp).1.2)
-  obtain ⟨ρg, hρg, hρgT⟩ := exists_pos_le_forall_finset
+  obtain ⟨ρg, hρg, hρgT⟩ := Finset.exists_pos_forall_le_of_pos
     ((crit ×ˢ crit).filter fun x => f x.1 < f x.2) (fun x => f x.2 - f x.1)
     fun x hx => sub_pos.2 (Finset.mem_filter.1 hx).2
-  obtain ⟨ρR, hρR, hρRT⟩ := exists_pos_le_forall_finset crit.attach
+  obtain ⟨ρR, hρR, hρRT⟩ := Finset.exists_pos_forall_le_of_pos crit.attach
     (fun p => (D.chart p.1 p.2).R ^ 2) fun p _ => pow_pos (D.chart p.1 p.2).R_pos 2
   obtain ⟨ε, hεdef⟩ : ∃ ε : ℝ, ε = min (min ρa ρg) ρR / 80 := ⟨_, rfl⟩
   have hε : 0 < ε := by rw [hεdef]; positivity
@@ -1607,7 +1596,7 @@ theorem exists_gradientLike_allPairs [SigmaCompactSpace M] (hf : MorseStrip I f 
     constructor <;> linarith [min_le_left (f p - a) (b - f p), min_le_right (f p - a) (b - f p)]
   have hRsq : ∀ p hp, 80 * ε ≤ (D.chart p hp).R ^ 2 := fun p hp =>
     hεR.trans (hρRT ⟨p, hp⟩ (Finset.mem_attach _ _))
-  obtain ⟨ρ₀, hρ₀, hρ₀T⟩ := exists_pos_le_forall_finset crit.attach
+  obtain ⟨ρ₀, hρ₀, hρ₀T⟩ := Finset.exists_pos_forall_le_of_pos crit.attach
     (fun p => (D.chart p.1 p.2).r₀) fun p _ => (D.chart p.1 p.2).hr₀
   obtain ⟨ρi, hρi, hρiA, -, hρiε, -⟩ := exists_small_radius hρ₀ hρ₀ hε one_pos
   obtain ⟨D₀, hD₀1, hD₀2, hD₀3, -⟩ := exists_shrinkAll hfs D hρi fun p hp =>

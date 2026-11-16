@@ -6,6 +6,7 @@ public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelTransverse
 public import DifferentialGeometry.Topology.Morse.Rearrangement.DistinctSelfIndexing
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteTranslation
+public import DifferentialGeometry.Topology.Order.FinsetBounds
 
 @[expose] public section
 
@@ -370,7 +371,7 @@ theorem exists_move [SigmaCompactSpace M] (hf : MorseStrip I f a b)
     have hr'0 : 0 < r' := (D.chart r hr).hr₀.trans (hD r hr).2.2
     apply lt_of_pow_lt_pow_left₀ 2 (D.rm_pos r hr).le
     linarith only [hr'ε, (hD r hr).2.1, hε]
-  obtain ⟨τ, hτ, hτle⟩ := exists_pos_le_forall_finset crit.attach
+  obtain ⟨τ, hτ, hτle⟩ := Finset.exists_pos_forall_le_of_pos crit.attach
     (fun r => (D.chart r.1 r.2).r₀) (fun r _ => (D.chart r.1 r.2).hr₀)
   have hs2σ : 0 < Real.sqrt (2 * σ) := Real.sqrt_pos.2 (by linarith only [hσ])
   set ρ₀ : ℝ := min (min (τ / 8) (Real.sqrt (2 * σ) / 16)) (Real.sqrt ε) with hρ₀def

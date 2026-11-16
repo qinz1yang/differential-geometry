@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatInput
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
 public import Mathlib.Analysis.Complex.Trigonometric
 public import Mathlib.Order.CompletePartialOrder
 
@@ -206,41 +207,13 @@ theorem isOpen_discThree : IsOpen (discThree D) :=
 theorem isOpen_discOneMirror : IsOpen (discOneMirror D) :=
   isOpen_lt (continuous_norm.comp (continuous_id.sub continuous_const)) continuous_const
 
-omit D in
-theorem vertexOne_re : σ.vertexOne.re = Real.sin σ.θ₂ * Real.cos σ.θ₃ := by
-  simp only [EuclidShape.vertexOne, mul_re, ofReal_re, ofReal_im, Complex.exp_ofReal_mul_I_re,
-    Complex.exp_ofReal_mul_I_im, zero_mul, sub_zero]
-
-omit D in
-theorem vertexOne_im : σ.vertexOne.im = Real.sin σ.θ₂ * Real.sin σ.θ₃ := by
-  simp only [EuclidShape.vertexOne, mul_im, ofReal_re, ofReal_im, Complex.exp_ofReal_mul_I_re,
-    Complex.exp_ofReal_mul_I_im, zero_mul, add_zero]
-
-omit D in
-theorem abs_wallSide_sub_le (i : Fin 3) (z w : ℂ) :
-    |σ.wallSide i z - σ.wallSide i w| ≤ ‖z - w‖ := by
-  fin_cases i
-  · change |z.im - w.im| ≤ _
-    rw [← sub_im]
-    exact abs_im_le_norm _
-  · change |(exp ((σ.θ₃ : ℂ) * I) * conj z).im - (exp ((σ.θ₃ : ℂ) * I) * conj w).im| ≤ _
-    rw [← sub_im, ← mul_sub, ← map_sub]
-    refine (abs_im_le_norm _).trans ?_
-    rw [norm_mul, Complex.norm_exp_ofReal_mul_I, one_mul, Complex.norm_conj]
-  · change |(σ.rotTwo z).im - (σ.rotTwo w).im| ≤ _
-    rw [← sub_im]
-    refine (abs_im_le_norm _).trans ?_
-    have : σ.rotTwo z - σ.rotTwo w = -(exp ((σ.θ₂ : ℂ) * I) * (z - w)) := by
-      simp only [EuclidShape.rotTwo]; ring
-    rw [this, norm_neg, norm_mul, Complex.norm_exp_ofReal_mul_I, one_mul]
-
 theorem mem_discOneMirror_iff {z : ℂ} : z ∈ discOneMirror D ↔ conj z ∈ discOne D := by
   simp only [discOneMirror, discOne, mem_ofPred_eq]
   rw [← Complex.norm_conj, map_sub, Complex.conj_conj]
 
 theorem im_pos_of_mem_discOne {z : ℂ} (hz : z ∈ discOne D) : 3 * rhoZero σ < z.im := by
   have h := abs_im_le_norm (z - σ.vertexOne)
-  rw [sub_im, vertexOne_im] at h
+  rw [sub_im, EuclidShape.vertexOne_im] at h
   have hs := sProd_le_sin_thetaTwo_mul_sin_thetaThree (σ := σ)
   have hr := radOne_le_rhoZero D
   have := abs_lt.mp (h.trans_lt hz)
@@ -255,7 +228,7 @@ theorem im_neg_of_mem_discOneMirror {z : ℂ} (hz : z ∈ discOneMirror D) :
 
 theorem wallSide_one_of_mem_discTwo {z : ℂ} (hz : z ∈ discTwo D) :
     3 * rhoZero σ < σ.wallSide 1 z := by
-  have h := abs_wallSide_sub_le (σ := σ) 1 z σ.vertexTwo
+  have h := σ.abs_wallSide_sub_le 1 z σ.vertexTwo
   have hv : σ.wallSide 1 σ.vertexTwo = Real.sin σ.θ₃ * Real.sin σ.θ₁ := by
     rw [EuclidShape.wallSide_one_apply, EuclidShape.vertexTwo, ofReal_re, ofReal_im]
     ring
@@ -268,7 +241,7 @@ theorem wallSide_one_of_mem_discTwo {z : ℂ} (hz : z ∈ discTwo D) :
 
 theorem wallSide_two_of_mem_discThree {z : ℂ} (hz : z ∈ discThree D) :
     3 * rhoZero σ < σ.wallSide 2 z := by
-  have h := abs_wallSide_sub_le (σ := σ) 2 z 0
+  have h := σ.abs_wallSide_sub_le 2 z 0
   have hv : σ.wallSide 2 0 = Real.sin σ.θ₁ * Real.sin σ.θ₂ := by
     rw [EuclidShape.wallSide_two_apply]
     simp
@@ -359,14 +332,6 @@ theorem f_of_mem_discTwo {z : ℂ} (hz : z ∈ discTwo D) : z ∈ D.U ∧ D.f z 
 theorem f_of_mem_discThree {z : ℂ} (hz : z ∈ discThree D) (h0 : z ≠ 0) :
     z ∈ D.U ∧ D.f z = compactOuterGerm σ.p₃ z :=
   f_outer' D (norm_pos_iff.mpr h0) (lt_of_lt_of_le hz (radThree_le_apex D))
-
-theorem norm_rotOne (z : ℂ) : ‖σ.rotOne z‖ = ‖z - σ.vertexOne‖ := by
-  rw [EuclidShape.rotOne, norm_neg, norm_mul]
-  rw [show -((σ.θ₃ : ℂ) * I) = ((-σ.θ₃ : ℝ) : ℂ) * I by push_cast; ring,
-    Complex.norm_exp_ofReal_mul_I, one_mul]
-
-theorem norm_rotTwo (z : ℂ) : ‖σ.rotTwo z‖ = ‖z - σ.vertexTwo‖ := by
-  rw [EuclidShape.rotTwo, norm_neg, norm_mul, Complex.norm_exp_ofReal_mul_I, one_mul]
 
 end Discs
 

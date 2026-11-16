@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCover
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeInjective
 public import DifferentialGeometry.Analysis.Calculus.CircularArc
 public import DifferentialGeometry.Analysis.Calculus.RadialProfile
@@ -644,7 +645,7 @@ theorem arcOne_mem {d φ : ℝ} (hd0 : 0 < d) (hd : d ≤ σ.radOne) (hφ0 : 0 �
   refine ⟨fun i => ?_, ?_, ?_, ?_⟩
   · fin_cases i
     · have hi := Complex.abs_im_le_norm (σ.arcOne d φ - σ.vertexOne)
-      rw [hn, sub_im, vertexOne_im'] at hi
+      rw [hn, sub_im, vertexOne_im] at hi
       have := σ.radOne_lt_altitude
       change 0 ≤ (σ.arcOne d φ).im
       linarith [(abs_le.1 hi).1]

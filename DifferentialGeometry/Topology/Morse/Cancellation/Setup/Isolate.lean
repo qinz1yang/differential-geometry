@@ -3,6 +3,8 @@ module
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.Bridge
 public import DifferentialGeometry.Topology.Morse.Rearrangement.Rearrange
+public import DifferentialGeometry.Topology.Morse.Strip.StripConnected
+public import DifferentialGeometry.Topology.Order.FinsetBounds
 public import DifferentialGeometry.Analysis.ODE.Flow.TimeChange
 public import DifferentialGeometry.Analysis.ODE.Flow.InvariantCutoff
 public import DifferentialGeometry.Topology.Morse.Rearrangement.LevelSeparation
@@ -846,7 +848,7 @@ theorem mem_bottomAt_or_exists_basin (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {a�
     have hunit : dfV I f D.V (D.flow (f x - a₁) x) = -1 := by
       refine D.unit _ (by rw [mem_preimage, hfy]; exact hcI) fun p hp hmem => ?_
       exact π_notMem_closedSmallBall hΩ p hp (D.smallBall_subset_closedSmallBall p hp hmem)
-    obtain ⟨t, ht, ht0⟩ := ((eventually_f_flow_lt hf hunit).and self_mem_nhdsWithin).exists
+    obtain ⟨t, ht, ht0⟩ := ((eventually_f_flow_lt_of_dfV_eq_neg_one hf hunit).and self_mem_nhdsWithin).exists
     have ht0' : (0 : ℝ) < t := ht0
     refine ⟨f x - a₁ + t, by linarith [hx.1], ?_⟩
     rw [← flow_flow]
@@ -1429,7 +1431,7 @@ theorem exists_lower_q [SigmaCompactSpace M] (hf : MorseStrip I f a b)
     (hρrm r hr).le.trans (D.rm_lt_R' r hr).le
   obtain ⟨ε', hε'0, hε'ε, hε'p', hε'q'⟩ :=
     exists_small_cancellation_scale n hε (D.rm_pos p hp) (hρpos q hq)
-  obtain ⟨ρ₁, hρ₁, hρ₁le⟩ := exists_pos_le_forall_finset crit.attach
+  obtain ⟨ρ₁, hρ₁, hρ₁le⟩ := Finset.exists_pos_forall_le_of_pos crit.attach
     (fun r => min (D.chart r.1 r.2).r₀ (min (ρ r.1 r.2 / (64 * (n + 1)))
       (D.rm r.1 r.2 / (64 * (n + 1))))) (fun r _ => lt_min (D.chart r.1 r.2).hr₀
       (lt_min (by have := hρpos r.1 r.2; positivity) (by have := D.rm_pos r.1 r.2; positivity)))

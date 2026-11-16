@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidPieces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
 public import Mathlib.Analysis.Complex.Trigonometric
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 
@@ -230,7 +231,7 @@ theorem im_pos_of_cornerOne {z : ℂ} (hz : z ∈ σ.triangle)
   · exact h0
   · exfalso
     have hi := Complex.abs_im_le_norm (z - σ.vertexOne)
-    rw [sub_im, vertexOne_im', ← wallSide_zero_apply, ← h0, zero_sub, abs_neg,
+    rw [sub_im, vertexOne_im, ← wallSide_zero_apply, ← h0, zero_sub, abs_neg,
       abs_of_pos (mul_pos σ.sin_θ₂_pos σ.sin_θ₃_pos)] at hi
     linarith [σ.radOne_lt_altitude]
 
@@ -314,7 +315,7 @@ theorem foldBlend_lt_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 
     ring
   have h1 : ‖z - σ.vertexOne‖ ^ 2 - (Real.sin σ.θ₂ - z.re) ^ 2 =
       2 * z.re * Real.sin σ.θ₂ * (1 - Real.cos σ.θ₃) := by
-    rw [Geometry.sq_norm_complex, sub_re, sub_im, vertexOne_re', vertexOne_im', hy]
+    rw [Geometry.sq_norm_complex, sub_re, sub_im, vertexOne_re, vertexOne_im, hy]
     linear_combination Real.sin σ.θ₂ ^ 2 * hcs
   have hpos : 0 < 2 * z.re * Real.sin σ.θ₂ * (1 - Real.cos σ.θ₃) := by
     have : 0 < 1 - Real.cos σ.θ₃ := by linarith
@@ -365,7 +366,7 @@ theorem foldBlend_gt_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0
   have hs1 := σ.sin_θ₁_pos
   have h1 : ‖z - σ.vertexOne‖ = Real.sin σ.θ₂ - t := by
     rw [← pow_left_inj₀ (norm_nonneg _) (by linarith) two_ne_zero,
-      Geometry.sq_norm_complex, sub_re, sub_im, vertexOne_re', vertexOne_im', hxr, hyr]
+      Geometry.sq_norm_complex, sub_re, sub_im, vertexOne_re, vertexOne_im, hxr, hyr]
     linear_combination (t - Real.sin σ.θ₂) ^ 2 * hcs
   have h2 : ‖z - σ.vertexTwo‖ ^ 2 - (Real.sin σ.θ₁ - t) ^ 2 =
       2 * t * Real.sin σ.θ₁ * (1 - Real.cos σ.θ₃) := by

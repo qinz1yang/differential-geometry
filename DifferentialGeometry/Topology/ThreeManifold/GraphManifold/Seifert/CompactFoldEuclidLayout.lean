@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCorners
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
 public import Mathlib.Analysis.Complex.Trigonometric
 
 @[expose] public section
@@ -227,12 +228,12 @@ theorem inradius_lt_half : σ.inradius < 1 / 2 := by
 
 theorem incenter_re : σ.incenter.re = (Real.sin σ.θ₁ * (Real.sin σ.θ₂ * Real.cos σ.θ₃) +
     Real.sin σ.θ₂ * Real.sin σ.θ₁) / σ.sinSum := by
-  simp only [incenter, add_re, re_ofReal_mul, σ.vertexOne_re', show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _]
+  simp only [incenter, add_re, re_ofReal_mul, σ.vertexOne_re, show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _]
   ring
 
 theorem incenter_im : σ.incenter.im =
     Real.sin σ.θ₁ * (Real.sin σ.θ₂ * Real.sin σ.θ₃) / σ.sinSum := by
-  simp only [incenter, add_im, im_ofReal_mul, σ.vertexOne_im', σ.vertexTwo_im', mul_zero,
+  simp only [incenter, add_im, im_ofReal_mul, σ.vertexOne_im, σ.vertexTwo_im', mul_zero,
     add_zero]
   ring
 

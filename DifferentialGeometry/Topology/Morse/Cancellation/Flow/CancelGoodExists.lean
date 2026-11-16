@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancelGood
+public import DifferentialGeometry.Topology.Morse.Strip.StripConnected
 
 @[expose] public section
 
@@ -166,7 +167,7 @@ theorem exists_T₂ (k : c.CancelConsts) (hSb : k.closedFlowTube ⊆ c.D.basin p
     rw [hfT₁] at this
     linarith [this.1, c.η₀_pos]
   obtain ⟨s₀, hlt, hs₀⟩ :=
-    ((eventually_f_flow_lt (D := c.D) c.hfs hunit).and self_mem_nhdsWithin).exists
+    ((eventually_f_flow_lt_of_dfV_eq_neg_one (D := c.D) c.hfs hunit).and self_mem_nhdsWithin).exists
   have hs₀' : (0 : ℝ) < s₀ := hs₀
   rw [flow_flow, hfT₁] at hlt
   exact ⟨T₁ + s₀, by linarith, fun s hs => havoid s hs.1, hlt⟩

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Morse.Cancellation.CancellingPair
 public import DifferentialGeometry.Topology.Morse.Cancellation.Crossing.CrossFieldDynamics
+public import DifferentialGeometry.Topology.Morse.Strip.StripConnected
 
 @[expose] public section
 
@@ -645,7 +646,7 @@ theorem mem_arc_of_unstable {x : M} (hcap : x ∈ c.D.captured p (mem_pair_left 
         ⟨by rw [h1]; exact ⟨by linarith only [hpI.1, hε], by linarith only [hqI.2, hc₁, hc₂, hε]⟩,
           fun p' hp' => c.hlev _ (by rw [h1]; exact ⟨le_rfl, by linarith only [hc₁, hc₂]⟩) p' hp'⟩
     obtain ⟨t, ht, ht0⟩ :=
-      ((GradientLikeStrip.eventually_f_flow_lt hfs hunit).and
+      ((GradientLikeStrip.eventually_f_flow_lt_of_dfV_eq_neg_one hfs hunit).and
         (Ioo_mem_nhdsGT (sub_pos.2 h12))).exists
     have hanti := GradientLikeStrip.f_flow_antitone (D := c.D) hfs z
       (show s₁ + t ≤ s₂ by linarith only [ht0.2])

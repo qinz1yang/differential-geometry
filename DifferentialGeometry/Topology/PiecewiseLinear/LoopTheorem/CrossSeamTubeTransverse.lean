@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
+public import DifferentialGeometry.Topology.Connected.Order
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTubePages
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.InteriorTwoSided
 
@@ -18,14 +19,6 @@ theorem crossOpenSheetOf_subset_sdiff (i : Fin 4) :
     crossOpenSheetOf i ⊆ crossingFigure \ spliceCore := fun _ hw =>
   ⟨crossSheetOf_subset_crossingFigure i (crossOpenSheetOf_subset_crossSheetOf i hw),
     disjoint_left.mp (disjoint_crossOpenSheetOf_spliceCore i) hw⟩
-
-theorem pos_of_isPreconnected_of_ne_zero {X : Type*} [TopologicalSpace X] {s : Set X}
-    (hs : IsPreconnected s) {g : X → ℝ} (hg : ContinuousOn g s) (hne : ∀ x ∈ s, g x ≠ 0)
-    {x₀ : X} (hx₀ : x₀ ∈ s) (hpos : 0 < g x₀) : ∀ x ∈ s, 0 < g x := by
-  intro x hx
-  by_contra hle
-  obtain ⟨y, hy, hy0⟩ := hs.intermediate_value hx hx₀ hg ⟨not_lt.mp hle, hpos.le⟩
-  exact hne y hy hy0
 
 theorem neg_of_isPreconnected_of_ne_zero {X : Type*} [TopologicalSpace X] {s : Set X}
     (hs : IsPreconnected s) {g : X → ℝ} (hg : ContinuousOn g s) (hne : ∀ x ∈ s, g x ≠ 0)
@@ -398,7 +391,7 @@ theorem exists_two_sides_of_crossSeamSheet (hchart : ContinuousOn chart spliceCy
     hproduce (-(ε₀ / 2)) (neg_ne_zero.mpr (half_pos hε₀).ne') (hε₀P hhalf')
   have hconn : ∀ i, IsPreconnected (crossOpenSheetOf i ∩ Metric.ball p r₁) := fun i =>
     ((convex_crossOpenSheetOf i).inter (convex_ball p r₁)).isPreconnected
-  have hposall := pos_of_isPreconnected_of_ne_zero (hconn iP) (hβc.mono (hsub₀ iP))
+  have hposall := _root_.IsPreconnected.pos_of_ne_zero (hconn iP) (hβc.mono (hsub₀ iP))
     (hne iP haP) hwP (by rw [hβP]; exact half_pos hε₀)
   have hnegall := neg_of_isPreconnected_of_ne_zero (hconn iM) (hβc.mono (hsub₀ iM))
     (hne iM haM) hwM (by rw [hβM]; linarith)

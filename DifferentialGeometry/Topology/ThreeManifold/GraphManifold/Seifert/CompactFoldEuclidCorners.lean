@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidAngles
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
 public import Mathlib.Analysis.Complex.Trigonometric
 
 @[expose] public section
@@ -136,13 +137,6 @@ def cornerOne (a b β β' : ℝ) (z : ℂ) : ℂ :=
 
 theorem modOne_eq (z : ℂ) : σ.modOne z = 3 / 2 + profileSlope * (‖z - σ.vertexOne‖ - σ.radOne) :=
   rfl
-
-theorem norm_rotOne (z : ℂ) : ‖σ.rotOne z‖ = ‖z - σ.vertexOne‖ := by
-  rw [rotOne, norm_neg, norm_mul, show -((σ.θ₃ : ℂ) * I) = ((-σ.θ₃ : ℝ) : ℂ) * I by
-    push_cast; ring, norm_exp_ofReal_mul_I, one_mul]
-
-theorem norm_rotTwo (z : ℂ) : ‖σ.rotTwo z‖ = ‖z - σ.vertexTwo‖ := by
-  rw [rotTwo, norm_neg, norm_mul, norm_exp_ofReal_mul_I, one_mul]
 
 theorem contDiffAt_lensSwitch (β β' : ℝ) (z : ℂ) : ContDiffAt ℝ ∞ (σ.lensSwitch β β') z :=
   (contDiff_coneStep β β').contDiffAt.comp z (σ.contDiff_wallSide 2).contDiffAt

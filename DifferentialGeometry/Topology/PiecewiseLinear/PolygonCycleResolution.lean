@@ -8,6 +8,7 @@ module
 public import DifferentialGeometry.Topology.Homology.CompactChainSupport
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactSubsurfaceNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonHomologySummand
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereHomology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusSeparatingSubsurface
 public import DifferentialGeometry.Topology.PiecewiseLinear.TorusSubsurfaceHomologyRange
 
@@ -60,7 +61,7 @@ private theorem exists_oriented_cycle_multiple {G : Set E3} (hG : IsPLSphere 1 G
     ∃ c : integralSingularCycles 0 G,
       AddSubgroup.zmultiples (integralOneCycleClass c) = ⊤ ∧
         ∃ m : ℤ, a = m • integralOneCycleClass c := by
-  obtain ⟨e⟩ := hG.nonempty_integralSingularHomologyOne_equiv_int
+  obtain ⟨e⟩ := hG.nonempty_integralSingularHomology_one_equiv_int
   obtain ⟨c, hc⟩ := integralOneCycleClass_surjective (e.symm 1)
   have hmul (b : integralSingularHomology 1 G) : b = e b • integralOneCycleClass c := by
     apply e.injective

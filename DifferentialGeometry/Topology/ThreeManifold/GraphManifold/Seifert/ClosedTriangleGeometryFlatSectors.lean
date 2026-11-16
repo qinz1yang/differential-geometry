@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatPatches
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Algebra.AddConstMap.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Biproducts
@@ -174,7 +175,7 @@ theorem arg_of_wedge {w : ℂ} {a : ℝ} (h : w ∈ wedgeSet a) :
 theorem re_f_of_mem_discOne {z : ℂ} (hd : z ∈ discOne D) : 1 ≤ (D.f z).re := by
   rw [(f_of_mem_discOne D hd).2, EuclidShape.apexOne]
   have hn : ‖σ.rotOne z‖ ≤ 1 / 2 := by
-    rw [norm_rotOne]; exact (le_of_lt hd).trans (radOne_le_half D)
+    rw [EuclidShape.norm_rotOne]; exact (le_of_lt hd).trans (radOne_le_half D)
   have hp : ‖σ.rotOne z ^ σ.p₁ / 2‖ ≤ 1 / 2 := by
     rw [norm_div, norm_pow, Complex.norm_two]
     have : ‖σ.rotOne z‖ ^ σ.p₁ ≤ 1 := pow_le_one₀ (norm_nonneg _) (by linarith only [hn])
@@ -188,7 +189,7 @@ theorem re_f_of_mem_discOne {z : ℂ} (hd : z ∈ discOne D) : 1 ≤ (D.f z).re 
 theorem re_f_of_mem_discTwo {z : ℂ} (hd : z ∈ discTwo D) : (D.f z).re ≤ -1 := by
   rw [(f_of_mem_discTwo D hd).2, EuclidShape.apexTwo]
   have hn : ‖σ.rotTwo z‖ ≤ 1 / 2 := by
-    rw [norm_rotTwo]; exact (le_of_lt hd).trans (radTwo_le_half D)
+    rw [EuclidShape.norm_rotTwo]; exact (le_of_lt hd).trans (radTwo_le_half D)
   have hp : ‖σ.rotTwo z ^ σ.p₂ / 2‖ ≤ 1 / 2 := by
     rw [norm_div, norm_pow, Complex.norm_two]
     have : ‖σ.rotTwo z‖ ^ σ.p₂ ≤ 1 := pow_le_one₀ (norm_nonneg _) (by linarith only [hn])
@@ -211,7 +212,7 @@ theorem norm_f_of_mem_discThree {z : ℂ} (hd : z ∈ discThree D) (h0 : z ≠ 0
 
 theorem sector_one {z : ℂ} (hm : z ∈ mainSet D) (hd : z ∈ discOne D) :
     σ.rotOne z ≠ 0 ∧ -(σ.θ₁ / 2) < arg (σ.rotOne z) ∧ arg (σ.rotOne z) < 3 * σ.θ₁ / 2 := by
-  have hnd : ¬ radOne D < ‖σ.rotOne z‖ := by rw [norm_rotOne]; exact not_lt.mpr (le_of_lt hd)
+  have hnd : ¬ radOne D < ‖σ.rotOne z‖ := by rw [EuclidShape.norm_rotOne]; exact not_lt.mpr (le_of_lt hd)
   have hθ := σ.θ₁_pos
   rcases hm with ((h | h) | h) | h
   · have h1 : 0 < (σ.rotOne z).im := by rw [← σ.wallSide_one_eq_im_rotOne]; exact h 1
@@ -235,7 +236,7 @@ theorem sector_one {z : ℂ} (hm : z ∈ mainSet D) (hd : z ∈ discOne D) :
 
 theorem sector_two {z : ℂ} (hm : z ∈ mainSet D) (hd : z ∈ discTwo D) :
     σ.rotTwo z ≠ 0 ∧ -(σ.θ₂ / 2) < arg (σ.rotTwo z) ∧ arg (σ.rotTwo z) < 3 * σ.θ₂ / 2 := by
-  have hnd : ¬ radTwo D < ‖σ.rotTwo z‖ := by rw [norm_rotTwo]; exact not_lt.mpr (le_of_lt hd)
+  have hnd : ¬ radTwo D < ‖σ.rotTwo z‖ := by rw [EuclidShape.norm_rotTwo]; exact not_lt.mpr (le_of_lt hd)
   have hθ := σ.θ₂_pos
   rcases hm with ((h | h) | h) | h
   · have h1 : 0 < (σ.rotTwo z).im := h 2

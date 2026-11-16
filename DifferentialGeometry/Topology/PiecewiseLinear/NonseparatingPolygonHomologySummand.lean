@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.Homology.FirstHomologyProduct
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereHomology
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCurve
 
 @[expose] public section
@@ -16,24 +17,6 @@ open scoped ContinuousMap
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
-
-theorem IsPLSphere.nonempty_integralSingularHomologyOne_equiv_int
-    {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {G : Set E} (hG : IsPLSphere 1 G) :
-    Nonempty (integralSingularHomology 1 G ≃ₗ[ℤ] ℤ) := by
-  obtain ⟨f, hf⟩ := hG
-  let β : stdSimplexBoundary 2 ≃ₜ DifferentialGeometry.Simplex.boundary (Fin 3) :=
-    { toFun := fun z => ⟨⟨z.1, z.2.1⟩, z.2.2⟩
-      invFun := fun z => ⟨z.1.1, z.1.2, z.2⟩
-      left_inv := fun _ => rfl
-      right_inv := fun _ => rfl
-      continuous_toFun := (continuous_subtype_val.subtype_mk fun z => z.2.1).subtype_mk _
-      continuous_invFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _ }
-  let e := (hf.homeomorph.symm.trans β).trans
-    (DifferentialGeometry.Simplex.stdSimplexNormedBoundarySphereHomeomorph
-      (EuclideanSpace.equiv (Fin 2) ℝ).symm)
-  exact ⟨(integralSingularHomologyHomotopyEquiv 1 e.toHomotopyEquiv).trans
-    (integralSphereTopHomologyEquiv 0 (EuclideanSpace ℝ (Fin 2)) (by simp))⟩
 
 private theorem exists_homeomorph_pinned_product {T G J Q : Set E3}
     {f : E3 × E3 → E3} (hf : IsPLHomeomorphOn f (J ×ˢ Q) T)
@@ -85,7 +68,7 @@ theorem IsPLTorus.exists_firstHomology_equiv_prod_of_nonseparating {T G : Set E3
   obtain ⟨J, Q, f, q, -, hQ, hf, hq, hfib⟩ :=
     exists_product_chart_nonseparating hT hG hGT hnonsep
   obtain ⟨e, he⟩ := exists_homeomorph_pinned_product hf hq hfib hGT
-  obtain ⟨eQ⟩ := hQ.nonempty_integralSingularHomologyOne_equiv_int
+  obtain ⟨eQ⟩ := hQ.nonempty_integralSingularHomology_one_equiv_int
   let _ : PathConnectedSpace G := isPathConnected_iff_pathConnectedSpace.mp hG.isPathConnected_one
   let _ : PathConnectedSpace Q := isPathConnected_iff_pathConnectedSpace.mp hQ.isPathConnected_one
   let i : C(G, T) := ⟨inclusion hGT, continuous_inclusion hGT⟩

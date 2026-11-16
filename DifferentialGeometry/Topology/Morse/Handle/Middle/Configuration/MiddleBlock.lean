@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.Morse.Cancellation.CancellingPair
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Configuration.MiddleTransport
 public import DifferentialGeometry.Topology.Morse.Rearrangement.DistinctValues
 public import DifferentialGeometry.Topology.Morse.Rearrangement.Swap
+public import DifferentialGeometry.Topology.Order.FinsetBounds
 
 @[expose] public section
 
@@ -658,12 +659,12 @@ theorem exists_gradientLike_sameIndexPairs {f : M → ℝ} {a b : ℝ} (hf : Mor
   obtain ⟨D, hR, hrm, -⟩ :=
     exists_gradientLikeStrip hf le_rfl hf.lt le_rfl hf.regular crit hcrit hR₀
   have hfs := hf.smooth
-  obtain ⟨ρa, hρa, hρaT⟩ := exists_pos_le_forall_finset crit (fun p => min (f p - a) (b - f p))
+  obtain ⟨ρa, hρa, hρaT⟩ := Finset.exists_pos_forall_le_of_pos crit (fun p => min (f p - a) (b - f p))
     fun p hp => lt_min (sub_pos.2 ((hcrit p).1 hp).1.1) (sub_pos.2 ((hcrit p).1 hp).1.2)
-  obtain ⟨ρg, hρg, hρgT⟩ := exists_pos_le_forall_finset
+  obtain ⟨ρg, hρg, hρgT⟩ := Finset.exists_pos_forall_le_of_pos
     ((crit ×ˢ crit).filter fun x => f x.1 < f x.2) (fun x => f x.2 - f x.1)
     fun x hx => sub_pos.2 (Finset.mem_filter.1 hx).2
-  obtain ⟨ρR, hρR, hρRT⟩ := exists_pos_le_forall_finset crit.attach
+  obtain ⟨ρR, hρR, hρRT⟩ := Finset.exists_pos_forall_le_of_pos crit.attach
     (fun p => (D.chart p.1 p.2).R ^ 2) fun p _ => pow_pos (D.chart p.1 p.2).R_pos 2
   obtain ⟨ε, hεdef⟩ : ∃ ε : ℝ, ε = min (min ρa ρg) ρR / 80 := ⟨_, rfl⟩
   have hε : 0 < ε := by rw [hεdef]; positivity
@@ -706,7 +707,7 @@ theorem exists_gradientLike_sameIndexPairs {f : M → ℝ} {a b : ℝ} (hf : Mor
     · have := hsi q' m ((hcrit q').1 hq').1 ((hcrit m).1 hm).1 ((hcrit q').1 hq').2
         ((hcrit m).1 hm).2 (by rw [← hqq']; exact h)
       exact (not_lt_of_gt this) h2
-  obtain ⟨ρ₀, hρ₀, hρ₀T⟩ := exists_pos_le_forall_finset crit.attach
+  obtain ⟨ρ₀, hρ₀, hρ₀T⟩ := Finset.exists_pos_forall_le_of_pos crit.attach
     (fun p => (D.chart p.1 p.2).r₀) fun p _ => (D.chart p.1 p.2).hr₀
   obtain ⟨ρi, hρi, hρiA, -, hρiε, -⟩ := GradientLikeStrip.exists_small_radius hρ₀ hρ₀ hε one_pos
   obtain ⟨D₀, hD₀1, hD₀2, hD₀3, -⟩ := GradientLikeStrip.exists_shrinkAll hfs D hρi fun p hp =>
@@ -838,7 +839,7 @@ theorem exists_gradientLike_sameIndexPairs {f : M → ℝ} {a b : ℝ} (hf : Mor
         D₁.flow s ((D₁.chart q' hq').χ y) ∉ D₁.halfBalls :=
     fun q hq q' hq' hq1 hqq' hlt =>
       hδ₁P (q, q') (Finset.mem_product.2 ⟨hq, hq'⟩) δ₀ hδ₀ hδ₀₁ hq hq' hq1 hqq' hlt
-  obtain ⟨ρ₁, hρ₁, hρ₁le⟩ := exists_pos_le_forall_finset crit.attach
+  obtain ⟨ρ₁, hρ₁, hρ₁le⟩ := Finset.exists_pos_forall_le_of_pos crit.attach
     (fun m => (D₁.chart m.1 m.2).r₀) fun m _ => (D₁.chart m.1 m.2).hr₀
   obtain ⟨ρ, hρ, hρA, -, hρε, hρδ⟩ := GradientLikeStrip.exists_small_radius hρ₁ hρ₁
     (show 0 < ε / 4 by positivity) (show 0 < 2 * ε * δ₀ / 16 by positivity)

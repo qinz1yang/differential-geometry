@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryChart
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatLifts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
 import all Mathlib.Algebra.Algebra.Rat
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
@@ -172,7 +173,7 @@ open TwoConeFold
 
 theorem planeCrossC_vertexOne_vertexTwo (σ : EuclidShape) :
     planeCrossC σ.vertexOne σ.vertexTwo = -sProd σ := by
-  simp only [planeCrossC, vertexOne_re, vertexOne_im, EuclidShape.vertexTwo, ofReal_re, ofReal_im,
+  simp only [planeCrossC, EuclidShape.vertexOne_re, EuclidShape.vertexOne_im, EuclidShape.vertexTwo, ofReal_re, ofReal_im,
     sProd]
   ring
 
@@ -404,13 +405,13 @@ theorem flatMap_of_conjMain_off (K : FlatDatum) {x : ModelCoordinates}
 theorem norm_tubeOne_fst (K : FlatDatum) {x : ModelCoordinates} (hd : planeOf x ∈ discOne K.D) :
     ‖(K.tubeOne x).1‖ < 1 := by
   change ‖K.σ.rotOne (planeOf x) * _‖ < 1
-  rw [norm_mul, Circle.norm_coe, mul_one, norm_rotOne]
+  rw [norm_mul, Circle.norm_coe, mul_one, EuclidShape.norm_rotOne]
   exact lt_of_lt_of_le hd ((radOne_le_half K.D).trans (by norm_num))
 
 theorem norm_tubeTwo_fst (K : FlatDatum) {x : ModelCoordinates} (hd : planeOf x ∈ discTwo K.D) :
     ‖(K.tubeTwo x).1‖ < 1 := by
   change ‖K.σ.rotTwo (planeOf x) * _‖ < 1
-  rw [norm_mul, Circle.norm_coe, mul_one, norm_rotTwo]
+  rw [norm_mul, Circle.norm_coe, mul_one, EuclidShape.norm_rotTwo]
   exact lt_of_lt_of_le hd ((radTwo_le_half K.D).trans (by norm_num))
 
 theorem norm_tubeThree_fst (K : FlatDatum) {x : ModelCoordinates}
@@ -423,7 +424,7 @@ theorem norm_tubeOne_rotThreeInv_fst (K : FlatDatum) {x : ModelCoordinates}
     (hd : conj (planeOf x) ∈ discOne K.D) : ‖(K.tubeOne (K.rotThreeInv x)).1‖ < 1 := by
   change ‖K.σ.rotOne (planeOf (K.rotThreeInv x)) * _‖ < 1
   rw [norm_mul, Circle.norm_coe, mul_one, FlatDatum.rotThreeInv, planeOf_ofPlane,
-    K.σ.rotOne_refl_one, Complex.norm_conj, norm_rotOne]
+    K.σ.rotOne_refl_one, Complex.norm_conj, EuclidShape.norm_rotOne]
   exact lt_of_lt_of_le hd ((radOne_le_half K.D).trans (by norm_num))
 
 theorem tubeOne_fst_ne_zero (K : FlatDatum) {x : ModelCoordinates}

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Morse.Strip.StripConnected
 public import DifferentialGeometry.Topology.Morse.Strip.TrajectoryCutoff
 public import DifferentialGeometry.Analysis.ODE.Comparison
 
@@ -238,22 +239,6 @@ theorem disjoint_basin_basin {p q : M} {hp : p ∈ crit} {hq : q ∈ crit}
   exact Set.disjoint_left.1 (D.disjoint p hp q hq hpq) (D.modelBall_subset_image_ball p hp hmemp)
     (D.modelBall_subset_image_ball q hq hmemq)
 
-theorem eventually_f_flow_lt (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {x : M}
-    (hx : dfV I f D.V x = -1) : ∀ᶠ t in 𝓝[>] (0 : ℝ), f (D.flow t x) < f x := by
-  have hd : HasDerivAt (fun s => f (D.flow s x)) (-1) 0 := by
-    have := hasDerivAt_f_flow (D := D) hf x 0
-    rwa [flow_zero, hx] at this
-  rw [hasDerivAt_iff_tendsto_slope] at hd
-  have h1 : ∀ᶠ t in 𝓝[≠] (0 : ℝ), slope (fun s => f (D.flow s x)) 0 t < 0 :=
-    (tendsto_order.1 hd).2 0 (by norm_num)
-  have h2 : ∀ᶠ t in 𝓝[>] (0 : ℝ), slope (fun s => f (D.flow s x)) 0 t < 0 :=
-    h1.filter_mono (nhdsWithin_mono _ fun t (ht : 0 < t) => ht.ne')
-  filter_upwards [h2, self_mem_nhdsWithin] with t ht ht0
-  have ht0' : (0 : ℝ) < t := ht0
-  rw [slope_def_field, sub_zero, flow_zero] at ht
-  have := (div_lt_iff₀ ht0').1 ht
-  linarith
-
 theorem mem_bottom_of_le (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hab : a ≤ b) {x : M} (hx : f x ≤ a) :
     x ∈ D.bottom := by
   rcases hx.lt_or_eq with h | h
@@ -261,7 +246,7 @@ theorem mem_bottom_of_le (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hab : a ≤ b)
   have hunit : dfV I f D.V x = -1 :=
     D.unit x ⟨h.ge, h.le.trans hab⟩ fun p hp hmem =>
       (D.inStrip p hp (D.smallBall_subset_image_ball p hp hmem)).1.ne' h
-  obtain ⟨t, ht, ht0⟩ := ((eventually_f_flow_lt hf hunit).and self_mem_nhdsWithin).exists
+  obtain ⟨t, ht, ht0⟩ := ((eventually_f_flow_lt_of_dfV_eq_neg_one hf hunit).and self_mem_nhdsWithin).exists
   exact ⟨t, le_of_lt ht0, ht.trans_eq h⟩
 
 theorem exists_exit_mem_leftTube (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {q : M} (hq : q ∈ crit)
@@ -406,7 +391,7 @@ theorem trichotomy (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {ε : ℝ} (hε : 0 <
         D.unit x hx fun p hp hmem =>
           (D.inStrip p hp (D.smallBall_subset_image_ball p hp hmem)).2.ne heq'
       obtain ⟨t, ht, ht0⟩ :=
-        ((eventually_f_flow_lt hf hunit).and (Ioo_mem_nhdsGT (sub_pos.2 hlt))).exists
+        ((eventually_f_flow_lt_of_dfV_eq_neg_one hf hunit).and (Ioo_mem_nhdsGT (sub_pos.2 hlt))).exists
       have hx' : f (D.flow t x) ∈ Ioo a b :=
         ⟨by linarith [sub_le_f_flow (D := D) hf x ht0.1.le, ht0.2], ht.trans_eq heq'⟩
       rcases key _ _ hx' rfl with hb | ⟨r, hr, hc⟩

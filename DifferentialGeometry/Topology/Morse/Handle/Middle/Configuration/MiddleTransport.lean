@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Morse.Cancellation.Crossing.CrossFieldDynamics
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Configuration.MiddleSard
+public import DifferentialGeometry.Topology.Order.FinsetBounds
 
 @[expose] public section
 
@@ -1645,7 +1646,7 @@ theorem exists_move_core {f : M → ℝ} {a b : ℝ} (hf : MorseStrip I f a b) {
     (hρrm x hx).le.trans (D.rm_lt_R' x hx).le
   have hρsq : ∀ x hx, ρ x hx ≤ Real.sqrt (2 * ε) := fun x hx =>
     Real.le_sqrt_of_sq_le (hρ x hx).2.2
-  obtain ⟨ρm, hρm, hρmle⟩ := exists_pos_le_forall_finset crit.attach (fun x => ρ x.1 x.2)
+  obtain ⟨ρm, hρm, hρmle⟩ := Finset.exists_pos_forall_le_of_pos crit.attach (fun x => ρ x.1 x.2)
     (fun x _ => hρpos x.1 x.2)
   have hρmle' : ∀ x hx, ρm ≤ ρ x hx := fun x hx => hρmle ⟨x, hx⟩ (Finset.mem_attach _ _)
   set ε₁ : ℝ := min (ρm ^ 2 / 128) (ε / 8) with hε₁def

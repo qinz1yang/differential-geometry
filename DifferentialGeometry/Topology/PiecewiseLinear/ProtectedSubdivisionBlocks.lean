@@ -18,6 +18,7 @@ public import Mathlib.Data.Nat.Nth
 public import Mathlib.Topology.Instances.ENat
 public import Mathlib.Topology.LocalAtTarget
 public import Mathlib.Topology.Separation.Connected
+public import DifferentialGeometry.Topology.Order.FinsetBounds
 public import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedSubdivisionTools
 public import DifferentialGeometry.Topology.PiecewiseLinear.StableCrossingBlockPerturbation
 public import DifferentialGeometry.Topology.PiecewiseLinear.WallSystemBlocks
@@ -330,18 +331,6 @@ theorem IsStableCrossingBlock.exists_regional_perturbation [T2Space M]
   exact ⟨_, _, a', b', La', Lb', hblk⟩
 
 end Ambient
-
-theorem Finset.exists_pos_forall_le_of_pos {ι : Type*} (t : Finset ι) (f : ι → ℝ)
-    (hf : ∀ i ∈ t, 0 < f i) : ∃ e : ℝ, 0 < e ∧ ∀ i ∈ t, e ≤ f i := by
-  classical
-  induction t using Finset.induction_on with
-  | empty => exact ⟨1, one_pos, fun i hi => absurd hi (Finset.notMem_empty i)⟩
-  | @insert j t hj ih =>
-    obtain ⟨e, he, hle⟩ := ih fun i hi => hf i (Finset.mem_insert_of_mem hi)
-    refine ⟨min e (f j), lt_min he (hf j (Finset.mem_insert_self j t)), fun i hi => ?_⟩
-    rcases Finset.mem_insert.mp hi with rfl | hi
-    · exact min_le_right _ _
-    · exact (min_le_left _ _).trans (hle i hi)
 
 section Ambient
 

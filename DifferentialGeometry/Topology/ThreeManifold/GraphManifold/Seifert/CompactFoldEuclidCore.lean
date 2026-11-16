@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidWalls
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldCore
 public import DifferentialGeometry.Topology.Order.LiminfSum
@@ -74,15 +75,6 @@ theorem norm_compactOuterGerm {p : ℕ} {z : ℂ} (hz : z ≠ 0) (hm : ‖z‖ ^
 namespace EuclidShape
 
 variable (σ : EuclidShape)
-
-theorem abs_wallSide_sub_le (i : Fin 3) (z w : ℂ) :
-    |σ.wallSide i z - σ.wallSide i w| ≤ ‖z - w‖ := by
-  fin_cases i
-  · change |z.im - w.im| ≤ _
-    rw [← sub_im]
-    exact Complex.abs_im_le_norm _
-  · exact σ.abs_wallSide_one_sub_le z w
-  · exact σ.abs_wallSide_two_sub_le z w
 
 theorem wallSide_incenter (i : Fin 3) : σ.wallSide i σ.incenter = σ.inradius := by
   fin_cases i

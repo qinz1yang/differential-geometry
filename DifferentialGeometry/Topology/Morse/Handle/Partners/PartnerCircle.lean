@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerSard
 public import DifferentialGeometry.Topology.Morse.Rearrangement.DistinctSelfIndexing
 public import DifferentialGeometry.Analysis.NormedSpace.OpenImageDimension
 public import DifferentialGeometry.Topology.Morse.LevelLoop
+public import DifferentialGeometry.Topology.Order.FinsetBounds
 
 @[expose] public section
 
@@ -99,10 +100,10 @@ theorem exists_good_gradientLike [SigmaCompactSpace M] (hf : MorseStrip I f a b)
   set rmn : ∀ x ∈ crit, ℝ := fun x hx => min (Rn x hx) (D.rm x hx) with hrmndef
   have hrmnpos : ∀ x hx, 0 < rmn x hx := fun x hx =>
     lt_min (lt_min (by linarith [hηpos x hx]) (D.chart x hx).R_pos) (D.rm_pos x hx)
-  obtain ⟨m, hm, hmT⟩ := exists_pos_le_forall_finset crit.attach
+  obtain ⟨m, hm, hmT⟩ := Finset.exists_pos_forall_le_of_pos crit.attach
     (fun x => rmn x.1 x.2) fun x _ => hrmnpos x.1 x.2
   have hmle : ∀ x hx, m ≤ rmn x hx := fun x hx => hmT ⟨x, hx⟩ (Finset.mem_attach _ _)
-  obtain ⟨ρ₀, hρ₀, hρ₀T⟩ := exists_pos_le_forall_finset crit.attach
+  obtain ⟨ρ₀, hρ₀, hρ₀T⟩ := Finset.exists_pos_forall_le_of_pos crit.attach
     (fun x => (D.chart x.1 x.2).r₀) fun x _ => (D.chart x.1 x.2).hr₀
   set ε' : ℝ := min (min ε (δ / 2)) (m ^ 2 / 16) with hε'def
   have hε'pos : 0 < ε' := lt_min (lt_min hε (by linarith)) (by positivity)
@@ -1225,7 +1226,7 @@ theorem exists_loop_config [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : MorseStrip
     have hx₁' := (hcrit x₁).1 hx₁c
     have := hgap x₁ x hx₁'.1 hx'.1 hx₁'.2 hx'.2 (by omega)
     linarith
-  obtain ⟨ρ, hρ, hρle⟩ := exists_pos_le_forall_finset (crit.erase p) (fun x => |f x - f p|)
+  obtain ⟨ρ, hρ, hρle⟩ := Finset.exists_pos_forall_le_of_pos (crit.erase p) (fun x => |f x - f p|)
     (fun x hx => by
       obtain ⟨hxp, hx⟩ := Finset.mem_erase.1 hx
       refine abs_pos.2 (sub_ne_zero.2 fun h => hxp ?_)

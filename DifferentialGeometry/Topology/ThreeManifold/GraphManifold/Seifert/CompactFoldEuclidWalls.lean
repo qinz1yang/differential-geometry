@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidInjective
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
 
 @[expose] public section
 
@@ -268,7 +269,7 @@ theorem wallSide_two_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wall
 theorem dist_one_of_strip_zero {z : ℂ} (h : |z.im| < σ.cornerShrink) :
     σ.radOne - σ.cornerShrink < ‖z - σ.vertexOne‖ := by
   have hi := Complex.abs_im_le_norm (z - σ.vertexOne)
-  rw [sub_im, vertexOne_im'] at hi
+  rw [sub_im, vertexOne_im] at hi
   have := σ.radOne_lt_altitude
   rw [abs_lt] at h
   have := (abs_le.1 hi).1
@@ -426,7 +427,7 @@ theorem wall_mem_wallSetZero {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
   have him : z.im = 0 := hw
   have h1 : z ≠ σ.vertexOne := by
     rintro rfl
-    rw [wallSide_zero_apply, vertexOne_im'] at hw
+    rw [wallSide_zero_apply, vertexOne_im] at hw
     exact (mul_pos σ.sin_θ₂_pos σ.sin_θ₃_pos).ne' hw
   have hc : σ.coreRadius - σ.coreMargin ≤ ‖z - σ.incenter‖ := by
     have := σ.core_lt_of_strip_zero (by rw [hw, abs_zero]; exact hδ)

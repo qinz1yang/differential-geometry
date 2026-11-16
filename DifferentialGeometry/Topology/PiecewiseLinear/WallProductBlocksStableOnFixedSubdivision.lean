@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
+public import DifferentialGeometry.Topology.Order.FinsetBounds
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularSetOfCrossing
 public import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedSubdivisionClauses
 public import DifferentialGeometry.Topology.PiecewiseLinear.WallProductBlockPerturbation
@@ -336,9 +337,9 @@ theorem wallProductBlocks_stable_on_fixedSubdivision [CompactSpace M] (D : Singu
   obtain ⟨m₀, hm₀, hΦ⟩ :=
     exists_pos_doublePointSet_inter_subset hS D.continuousOn hκ isClosed_closure hOu ht
   obtain ⟨e₁, he₁, he₁le⟩ :=
-    Finset.exists_pos_forall_le_of_pos t (fun p => ε₀ p p.2) fun p _ => hε₀ p p.2
+    _root_.Finset.exists_pos_forall_le_of_pos t (fun p => ε₀ p p.2) fun p _ => hε₀ p p.2
   obtain ⟨e₂, he₂, he₂le⟩ :=
-    Finset.exists_pos_forall_le_of_pos t (fun p => lam₀ p p.2) fun p _ => hlam₀ p p.2
+    _root_.Finset.exists_pos_forall_le_of_pos t (fun p => lam₀ p p.2) fun p _ => hlam₀ p p.2
   obtain ⟨Vs, Λ, hΛ, -, hdisp⟩ := exists_vertex_displacement_lipschitz R hRsfin
   have hK₁ : IsCompact (⇑(ecf i₀) '' (⇑D '' Rc.space)) :=
     (hRcomp.image_of_continuousOn (D.continuousOn.mono hRdom)).image_of_continuousOn

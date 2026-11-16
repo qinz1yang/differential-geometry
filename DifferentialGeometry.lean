@@ -25644,6 +25644,7 @@ public import DifferentialGeometry.Topology.Order.FiniteMonotonePartition
 public import DifferentialGeometry.Topology.Order.FiniteRangeMonotone
 public import DifferentialGeometry.Topology.Order.FiniteSeparation
 public import DifferentialGeometry.Topology.Order.FiniteStage
+public import DifferentialGeometry.Topology.Order.FinsetBounds
 public import DifferentialGeometry.Topology.Order.FirstExit
 public import DifferentialGeometry.Topology.Order.FirstZero
 public import DifferentialGeometry.Topology.Order.InfimumAddition
@@ -27641,6 +27642,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceWithBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSchoenflies
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSmoothingCompact
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphere
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereHomology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereLocallyPlanar
 public import DifferentialGeometry.Topology.PiecewiseLinear.PageCellGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.PairedChartSubdivision
@@ -30389,6 +30391,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidInjective
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidLayout
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidPieces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidWalls
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericShape
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericWalls

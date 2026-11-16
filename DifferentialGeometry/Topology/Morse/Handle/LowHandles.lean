@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.Morse.Cancellation.CancelPair
 public import DifferentialGeometry.Topology.Morse.Handle.IndexOne
 public import DifferentialGeometry.Topology.Morse.Rearrangement.NegDual
+public import DifferentialGeometry.Topology.Order.FinsetBounds
 
 @[expose] public section
 
@@ -34,10 +35,10 @@ theorem exists_cancel_index_zero_step (I : ModelWithCorners ℝ (Fin n → ℝ) 
   have hcrit : ∀ x, x ∈ crit ↔ g₁ x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I g₁ x := fun x => by
     rw [hcritdef, Set.Finite.mem_toFinset]
     exact Iff.rfl
-  obtain ⟨ρ₁, hρ₁, hρ₁T⟩ := exists_pos_le_forall_finset
+  obtain ⟨ρ₁, hρ₁, hρ₁T⟩ := Finset.exists_pos_forall_le_of_pos
     ((crit ×ˢ crit).filter fun x => g₁ x.1 < g₁ x.2) (fun x => g₁ x.2 - g₁ x.1)
     fun x hx => sub_pos.2 (Finset.mem_filter.1 hx).2
-  obtain ⟨ρ₂, hρ₂, hρ₂T⟩ := exists_pos_le_forall_finset crit
+  obtain ⟨ρ₂, hρ₂, hρ₂T⟩ := Finset.exists_pos_forall_le_of_pos crit
     (fun r => min (g₁ r - a) (b - g₁ r))
     fun r hr => lt_min (sub_pos.2 ((hcrit r).1 hr).1.1) (sub_pos.2 ((hcrit r).1 hr).1.2)
   have hmin : 0 < min ρ₁ ρ₂ := lt_min hρ₁ hρ₂

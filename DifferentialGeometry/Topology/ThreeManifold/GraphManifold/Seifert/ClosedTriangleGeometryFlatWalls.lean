@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatPatches
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
 public import Mathlib.Analysis.Complex.Trigonometric
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
@@ -212,12 +213,12 @@ theorem wallSide_smul_vertexOne (t : ℝ) :
   have he := σ.sin_θ₁_eq
   refine ⟨?_, ?_, ?_⟩
   · rw [EuclidShape.wallSide_zero_apply, mul_im, ofReal_re, ofReal_im, zero_mul, add_zero,
-      vertexOne_im]
-  · rw [EuclidShape.wallSide_one_apply, mul_re, mul_im, ofReal_re, ofReal_im, vertexOne_re,
-      vertexOne_im]
+      EuclidShape.vertexOne_im]
+  · rw [EuclidShape.wallSide_one_apply, mul_re, mul_im, ofReal_re, ofReal_im, EuclidShape.vertexOne_re,
+      EuclidShape.vertexOne_im]
     ring
-  · rw [EuclidShape.wallSide_two_apply, mul_re, mul_im, ofReal_re, ofReal_im, vertexOne_re,
-      vertexOne_im, he]
+  · rw [EuclidShape.wallSide_two_apply, mul_re, mul_im, ofReal_re, ofReal_im, EuclidShape.vertexOne_re,
+      EuclidShape.vertexOne_im, he]
     ring
 
 omit D in
@@ -244,16 +245,16 @@ theorem wallSide_segTwo (t : ℝ) :
   have he := σ.sin_θ₁_eq
   refine ⟨?_, ?_, ?_⟩
   · rw [EuclidShape.wallSide_zero_apply]
-    simp only [add_im, mul_im, sub_im, sub_re, ofReal_re, ofReal_im, vertexOne_im, vertexOne_re,
+    simp only [add_im, mul_im, sub_im, sub_re, ofReal_re, ofReal_im, EuclidShape.vertexOne_im, EuclidShape.vertexOne_re,
       EuclidShape.vertexTwo]
     ring
   · rw [EuclidShape.wallSide_one_apply]
-    simp only [add_im, add_re, mul_im, mul_re, sub_im, sub_re, ofReal_re, ofReal_im, vertexOne_im,
-      vertexOne_re, EuclidShape.vertexTwo]
+    simp only [add_im, add_re, mul_im, mul_re, sub_im, sub_re, ofReal_re, ofReal_im, EuclidShape.vertexOne_im,
+      EuclidShape.vertexOne_re, EuclidShape.vertexTwo]
     ring
   · rw [EuclidShape.wallSide_two_apply]
-    simp only [add_im, add_re, mul_im, mul_re, sub_im, sub_re, ofReal_re, ofReal_im, vertexOne_im,
-      vertexOne_re, EuclidShape.vertexTwo]
+    simp only [add_im, add_re, mul_im, mul_re, sub_im, sub_re, ofReal_re, ofReal_im, EuclidShape.vertexOne_im,
+      EuclidShape.vertexOne_re, EuclidShape.vertexTwo]
     rw [he]
     ring
 

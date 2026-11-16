@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
 public import DifferentialGeometry.Analysis.Complex.PolarJacobian
 public import DifferentialGeometry.Geometry.Euclidean.CircleAngle
 
@@ -153,14 +154,6 @@ theorem hasDerivAt_wallSide_two_curve {γ : ℝ → ℂ} {V : ℂ} (hγ : HasDer
   refine ((hasDerivAt_const _ _).sub (hre.const_mul _)).sub (him.const_mul _) |>.congr_deriv ?_
   ring
 
-theorem vertexOne_re' : σ.vertexOne.re = Real.sin σ.θ₂ * Real.cos σ.θ₃ := by
-  simp only [vertexOne, mul_re, ofReal_re, ofReal_im, Complex.exp_ofReal_mul_I_re,
-    Complex.exp_ofReal_mul_I_im, zero_mul, sub_zero]
-
-theorem vertexOne_im' : σ.vertexOne.im = Real.sin σ.θ₂ * Real.sin σ.θ₃ := by
-  simp only [vertexOne, mul_im, ofReal_re, ofReal_im, Complex.exp_ofReal_mul_I_re,
-    Complex.exp_ofReal_mul_I_im, zero_mul, add_zero]
-
 theorem vertexTwo_im' : σ.vertexTwo.im = 0 := by
   simp only [vertexTwo, ofReal_im]
 
@@ -168,7 +161,7 @@ theorem inner_circOne_zero (z : ℂ) :
     z.re * ((z - σ.vertexOne) * I).re + z.im * ((z - σ.vertexOne) * I).im =
       Real.sin σ.θ₂ * σ.wallSide 1 z := by
   rw [wallSide_one_apply]
-  simp only [mul_re, mul_im, sub_re, sub_im, I_re, I_im, σ.vertexOne_re', σ.vertexOne_im']
+  simp only [mul_re, mul_im, sub_re, sub_im, I_re, I_im, σ.vertexOne_re, σ.vertexOne_im]
   ring
 
 theorem inner_circOne_two (z : ℂ) :
@@ -176,7 +169,7 @@ theorem inner_circOne_two (z : ℂ) :
       (z - σ.vertexTwo).im * ((z - σ.vertexOne) * I).im = -(Real.sin σ.θ₃ * σ.wallSide 2 z) := by
   have he := σ.sin_θ₁_eq
   rw [wallSide_two_apply]
-  simp only [mul_re, mul_im, sub_re, sub_im, I_re, I_im, σ.vertexOne_re', σ.vertexOne_im',
+  simp only [mul_re, mul_im, sub_re, sub_im, I_re, I_im, σ.vertexOne_re, σ.vertexOne_im,
     show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _, σ.vertexTwo_im']
   linear_combination z.im * he
 
@@ -192,7 +185,7 @@ theorem inner_circTwo_one (z : ℂ) :
       (z - σ.vertexOne).im * ((z - σ.vertexTwo) * I).im = Real.sin σ.θ₃ * σ.wallSide 2 z := by
   have he := σ.sin_θ₁_eq
   rw [wallSide_two_apply]
-  simp only [mul_re, mul_im, sub_re, sub_im, I_re, I_im, σ.vertexOne_re', σ.vertexOne_im',
+  simp only [mul_re, mul_im, sub_re, sub_im, I_re, I_im, σ.vertexOne_re, σ.vertexOne_im,
     show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _, σ.vertexTwo_im']
   linear_combination (-(z.im)) * he
 
@@ -207,7 +200,7 @@ theorem inner_circThree_one (z : ℂ) :
     (z - σ.vertexOne).re * (z * I).re + (z - σ.vertexOne).im * (z * I).im =
       -(Real.sin σ.θ₂ * σ.wallSide 1 z) := by
   rw [wallSide_one_apply]
-  simp only [mul_re, mul_im, sub_re, sub_im, I_re, I_im, σ.vertexOne_re', σ.vertexOne_im']
+  simp only [mul_re, mul_im, sub_re, sub_im, I_re, I_im, σ.vertexOne_re, σ.vertexOne_im]
   ring
 
 theorem hasDerivAt_norm_circ_sub (c z q : ℂ) (h : z ≠ q) :
@@ -262,7 +255,7 @@ theorem wall_deriv_one_one (z : ℂ) :
     Real.sin σ.θ₃ * ((z - σ.vertexOne) * I).re - Real.cos σ.θ₃ * ((z - σ.vertexOne) * I).im =
       (σ.rotOne z).re := by
   simp only [rotOne, neg_re, mul_re, mul_im, sub_re, sub_im, I_re, I_im,
-    σ.vertexOne_re', σ.vertexOne_im']
+    σ.vertexOne_re, σ.vertexOne_im]
   rw [show -((σ.θ₃ : ℂ) * I) = ((-σ.θ₃ : ℝ) : ℂ) * I by push_cast; ring,
     Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, Real.cos_neg, Real.sin_neg]
   ring

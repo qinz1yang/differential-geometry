@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.Collar.CarrierInteriorPush
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Seams
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeProof
@@ -222,7 +223,7 @@ theorem portPoint_not_mem_portTarget_flip (c : Fin D.seamCount) {b b' : Bool} (h
   let γ : ℝ → Torus × EuclideanHalfSpace 1 := fun ε => (p.1, Manifold.collarHalfPoint (p.2.val 0 + ε))
   have hγ : Continuous γ := by
     change Continuous fun ε : ℝ => (p.1, Manifold.collarHalfPoint (p.2.val 0 + ε))
-    exact continuous_const.prodMk (continuous_clampHalf.comp (by fun_prop : Continuous fun ε : ℝ => p.2.val 0 + ε))
+    exact continuous_const.prodMk (Manifold.continuous_halfSpacePosPart.comp (by fun_prop : Continuous fun ε : ℝ => p.2.val 0 + ε))
   have hγ0 : γ 0 = p := by
     refine Prod.ext rfl ?_
     change Manifold.collarHalfPoint (p.2.val 0 + 0) = p.2
