@@ -197,7 +197,7 @@ theorem chartTensor0SCovariantDerivative_eq_abstract_succ_of_mdifferentiableAt
         Tensor0SSpace.eval
           (chartTensor0SSlotCorrection (I := I) (0 + 1) g α T X b 0)
           (Fin.cons v m₀) from by simp]
-    rw [chartTensor0SSlotCorrection_apply_localSlotCLM (I := I) (0 + 1) g α
+    rw [chartTensor0SSlotCorrection_apply (I := I) (0 + 1) g α
         T X b 0 (Fin.cons v m₀)]
     have hSlot0_tuple :
         (fun i : Fin (0 + 1) =>
@@ -360,7 +360,7 @@ theorem chartTensor0SCovariantDerivative_eq_abstract_succ_of_mdifferentiableAt
               (chartTensor0SSlotCorrection (I := I) (s + 1 + 1) g α T X b
                 k.succ) (Fin.cons v mt) from
       Fin.sum_univ_succ _]
-    rw [chartTensor0SSlotCorrection_apply_localSlotCLM (I := I) (s + 1 + 1) g α
+    rw [chartTensor0SSlotCorrection_apply (I := I) (s + 1 + 1) g α
         T X b 0 (Fin.cons v mt)]
     have hSlot0_tuple :
         (fun i : Fin (s + 1 + 1) =>

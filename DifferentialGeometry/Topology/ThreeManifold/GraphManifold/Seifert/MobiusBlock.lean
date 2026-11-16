@@ -277,7 +277,7 @@ theorem pantsFibrePoint_pantsPair {ζ : ℂ} (h1 : ζ ≠ 3 / 2) (h2 : ζ ≠ -(
 
 theorem pantsRootTarget_root (y : PlaneLift.{u} × Circle) :
     Circle.circleRootOf 4 (pantsRootTarget y) ^ 4 = y.2 ^ 2 * (unitOf (pantsXi y.1.down))⁻¹ :=
-  circleRootOf_pow 4 _
+  DifferentialGeometry.Circle.circleRootOf_pow 4 _
 
 def pantsSectionLift (y : PlaneLift.{u} × Circle) : LensSphere :=
   pantsSectionPoint y (Circle.circleRootOf 4 (pantsRootTarget y))
@@ -760,13 +760,13 @@ theorem bundleBasePoint_solidSectionLift {y : PlaneLift.{u} × Circle} (hy : con
     bundleBasePoint (lensPair (sphereDownPoint (solidSectionLift y) :
       EuclideanSpace ℝ (Fin 4))) = 3 / 2 + y.1.down ^ 2 * ((y.2⁻¹ : Circle) : ℂ) / 18 := by
   rw [lensPair_solidSectionLift]
-  exact bundleBasePoint_solidPair hy y.2 _ rfl (circleRootOf_pow 4 _)
+  exact bundleBasePoint_solidPair hy y.2 _ rfl (DifferentialGeometry.Circle.circleRootOf_pow 4 _)
 
 theorem solidSectionLift_sq_sub_ne_zero {y : PlaneLift.{u} × Circle} (hy : coneGood y) :
     (lensPair (sphereDownPoint (solidSectionLift y) : EuclideanSpace ℝ (Fin 4))).1 ^ 2 -
       (lensPair (sphereDownPoint (solidSectionLift y) : EuclideanSpace ℝ (Fin 4))).2 ^ 2 ≠ 0 := by
   rw [lensPair_solidSectionLift]
-  exact solidPair_sub_ne_zero hy y.2 _ rfl (circleRootOf_pow 4 _)
+  exact solidPair_sub_ne_zero hy y.2 _ rfl (DifferentialGeometry.Circle.circleRootOf_pow 4 _)
 
 theorem norm_cone_base_sub_le (x : solidSet.{u}) :
     ‖x.val.1.down ^ 2 * ((x.val.2⁻¹ : Circle) : ℂ) / 18‖ ≤ 1 / 2 := by
@@ -1077,7 +1077,7 @@ theorem coneNegGood_of_mem_solidSet (x : solidSet.{u}) : coneNegGood x.val := by
 theorem solidNegRootTarget_root (y : PlaneLift.{u} × Circle) :
     (Circle.circleRootOf 4 (solidNegRootTarget y))⁻¹ ^ 4 =
       (circleI ^ 2 * y.2) * unitOf (coneSumP (conePairNeg y)) := by
-  rw [inv_pow, circleRootOf_pow, solidNegRootTarget, inv_inv]
+  rw [inv_pow, DifferentialGeometry.Circle.circleRootOf_pow, solidNegRootTarget, inv_inv]
 
 theorem conePairNeg_snd (y : PlaneLift.{u} × Circle) :
     (((circleI ^ 2 * y.2)⁻¹ : Circle) : ℂ) = (conePairNeg y).2 := by

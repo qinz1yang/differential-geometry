@@ -111,7 +111,7 @@ theorem wallSystemCell_sdiff_subset_iUnion_wall {Q : Geometry.SimplicialComplex 
     wallSystemCell ρ c \ wallSystemCellInt ρ c ⊆
       ⋃ w ∈ wallSystemWalls Q, wallSystemCell ρ w := by
   rintro x ⟨hx, hxi⟩
-  obtain ⟨t, htc, htne, hxt⟩ := exists_openSimplex_of_mem_convexHull hx
+  obtain ⟨t, htc, htne, hxt⟩ := DifferentialGeometry.Analysis.Convex.exists_openSimplex_of_mem_convexHull hx
   have hc4 : c.card = 4 := hc.2
   have hle : t.card ≤ c.card := Finset.card_le_card htc
   have hcard : t.card ≤ 3 := by
@@ -128,7 +128,7 @@ theorem wallSystemCell_sdiff_subset_wallSystemSkeleton {Q : Geometry.SimplicialC
     {ρ : M → Ea} {w : Finset Ea} (hw : w ∈ wallSystemWalls Q) :
     wallSystemCell ρ w \ wallSystemCellInt ρ w ⊆ wallSystemSkeleton Q ρ := by
   rintro x ⟨hx, hxi⟩
-  obtain ⟨t, htw, htne, hxt⟩ := exists_openSimplex_of_mem_convexHull hx
+  obtain ⟨t, htw, htne, hxt⟩ := DifferentialGeometry.Analysis.Convex.exists_openSimplex_of_mem_convexHull hx
   have hw3 : w.card = 3 := hw.2
   have hle : t.card ≤ w.card := Finset.card_le_card htw
   have hcard : t.card ≤ 2 := by

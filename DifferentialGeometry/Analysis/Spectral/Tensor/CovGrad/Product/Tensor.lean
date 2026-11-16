@@ -557,7 +557,7 @@ private lemma toModel_chartTensor0SSlotCorrection_prodUnitEval_apply
             (chartLeviCivitaParallelCLM (I := I) g x x X) i
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m i)))) := by
   classical
-  have h2 := chartTensor0SSlotCorrection_apply_localSlotCLM (I := I) (p + q) g x
+  have h2 := chartTensor0SSlotCorrection_apply (I := I) (p + q) g x
     (prodUnitEval (I := I) g S T) X x k
       (fun i => (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m i))
   calc Tensor0SSpace.toModel
@@ -593,7 +593,7 @@ private lemma toModel_chartTensor0SSlotCorrection_factorUnitEval_apply
             (chartLeviCivitaParallelCLM (I := I) g x x X) i
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m i)))) := by
   classical
-  have h2 := chartTensor0SSlotCorrection_apply_localSlotCLM (I := I) p g x
+  have h2 := chartTensor0SSlotCorrection_apply (I := I) p g x
     (factorUnitEval (I := I) g S) X x k
       (fun i => (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m i))
   calc Tensor0SSpace.toModel

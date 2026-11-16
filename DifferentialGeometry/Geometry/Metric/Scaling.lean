@@ -145,9 +145,7 @@ theorem scaleMetric_mul
       (scaleMetric (I := I) (a * b) (mul_pos ha hb) g).inner := by
   rw [scaleMetric_scaleMetric]
 
-namespace Geometry.Metric
-
-protected theorem scaleMetric_prod
+theorem scaleMetric_prod
     [FiniteDimensional Real E]
     {F : Type*} [NormedAddCommGroup F] [NormedSpace Real F] [FiniteDimensional Real F]
     {G : Type*} [TopologicalSpace G] {J : ModelWithCorners Real F G}
@@ -162,19 +160,6 @@ protected theorem scaleMetric_prod
   simp only [SmoothRiemannianMetric.prod_inner_mfderiv]
   simp only [scaleMetric_inner]
   ring
-
-end Geometry.Metric
-
-theorem scaleMetric_prod
-    [FiniteDimensional Real E]
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace Real F] [FiniteDimensional Real F]
-    {G : Type*} [TopologicalSpace G] {J : ModelWithCorners Real F G}
-    {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
-    [T2Space M] [T2Space N]
-    (c : Real) (hc : 0 < c)
-    (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N) :
-    scaleMetric c hc (g.prod h) = (scaleMetric c hc g).prod (scaleMetric c hc h) :=
-  DifferentialGeometry.Geometry.Metric.scaleMetric_prod c hc g h
 
 theorem scaleMetric_inv_mul
     (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M) :

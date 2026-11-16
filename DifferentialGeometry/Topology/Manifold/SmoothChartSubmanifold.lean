@@ -83,11 +83,6 @@ end Chart
 
 variable {ι : Type*}
 
-omit [NormedAddCommGroup H] [NormedSpace ℝ H] in
-theorem mem_linearChartIdx (W : Set H) (O : ι → Set H) (hcov : W ⊆ ⋃ i, O i) (y : W) :
-    y.1 ∈ O (continuousLinearChartIndex W O hcov y) :=
-  Classical.choose_spec (mem_iUnion.mp (hcov y.2))
-
 def linearChartAt (W : Set H) (κ : ι → H → E) (hκs : ∀ i, ContDiff ℝ ∞ (κ i))
     (φ : ι → E → H) (O : ι → Set H)
     (r : ℝ) (hO : ∀ i, IsOpen (O i)) (hφs : ∀ i, ContDiffOn ℝ ∞ (φ i) (ball 0 r))
@@ -117,7 +112,7 @@ def linearChartedSpace (W : Set H) (κ : ι → H → E) (hκs : ∀ i, ContDiff
     (hcov : W ⊆ ⋃ i, O i) : ChartedSpace E W where
   atlas := range (linearChartAt W κ hκs φ O r hO hφs hφ hκ hcov)
   chartAt := linearChartAt W κ hκs φ O r hO hφs hφ hκ hcov
-  mem_chart_source y := mem_linearChartIdx W O hcov y
+  mem_chart_source y := mem_continuousLinearChartIndex W O hcov y
   chart_mem_atlas y := ⟨y, rfl⟩
 
 theorem linearIsManifold (W : Set H) (κ : ι → H → E) (hκs : ∀ i, ContDiff ℝ ∞ (κ i))

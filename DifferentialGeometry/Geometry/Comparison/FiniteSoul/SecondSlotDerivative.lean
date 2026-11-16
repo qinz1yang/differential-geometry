@@ -57,14 +57,4 @@ theorem hasDerivAt_comp_secondSlot {Q : E × E → ℝ} {a : E} {Z : ℝ → E �
   rw [hZ1] at h
   simpa only [secondSlotFDeriv] using h
 
-theorem hasDerivAt_secondSlotDeriv_comp {Q : E × E → ℝ} {a : E} {Z : ℝ → E × E} {Z' : E × E}
-    {t : ℝ} (hQ : ContDiffAt ℝ 2 Q (a, (Z t).1)) (hZ : HasDerivAt Z Z' t)
-    (hZ1 : Z'.1 = (Z t).2) :
-    HasDerivAt (fun s => secondSlotFDeriv Q (a, (Z s).1) (Z s).2)
-      (DifferentialGeometry.Analysis.Calculus.secondSlotFDerivFDeriv Q (a, (Z t).1) (Z t).2 (Z t).2 +
-        secondSlotFDeriv Q (a, (Z t).1) Z'.2) t := by
-  have h := DifferentialGeometry.Analysis.Calculus.hasDerivAt_secondSlotFDeriv_comp
-    (Q := Q) (a := a) (Z := Z) (Z' := Z') (t := t) hQ hZ hZ1
-  simpa only [DifferentialGeometry.Analysis.Calculus.secondSlotFDerivFDeriv, secondSlotFDeriv] using h
-
 end DifferentialGeometry.Geometry.FiniteSoul

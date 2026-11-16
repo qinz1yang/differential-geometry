@@ -231,7 +231,7 @@ theorem tg_scalar_tag {W : ℝ → WithLp 2 (ℝ × ℝ)} (hW : ContDiff ℝ 2 W
       ∀ w, ‖R⁻¹ • mvfderiv 𝓘(ℝ, E3) f x w -
         fderiv ℝ (fun a => blockLift (W (A₁ a + c))) (ηi x)
           (mvfderiv 𝓘(ℝ, E3) ηi x w)‖ ≤ (B + B * 2) * ε₀ * ν w := by
-  have hb := clm_comp_derivative_bounds blockLift norm_blockLift_le hW h1 h2
+  have hb := clm_comp_bounds blockLift norm_blockLift_le hW h1 h2
   have hV : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => sj * ηs y) x :=
     (mdifferentiableAt_const (c := sj)).mul hηd
   have hdV : ∀ w : TangentSpace 𝓘(ℝ, E3) x,

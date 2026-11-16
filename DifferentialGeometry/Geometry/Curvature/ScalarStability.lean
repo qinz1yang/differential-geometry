@@ -13,16 +13,6 @@ namespace DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.CheegerGromovCompactness
 
-theorem abs_trace_le_of_sqrt_inner_bound
-    {E H N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
-    (g : SmoothRiemannianMetric I N) (x : N)
-    (A : TangentSpace I x →ₗ[ℝ] TangentSpace I x) (c : ℝ)
-    (hA : ∀ v, Real.sqrt (g.inner x (A v) (A v)) ≤ c * Real.sqrt (g.inner x v v)) :
-    |LinearMap.trace ℝ (TangentSpace I x) A| ≤ (Module.finrank ℝ E : ℝ) * c := by
-  exact SmoothRiemannianMetric.abs_trace_le_of_sqrt_metric_bound g x A c hA
-
 theorem abs_metricScalar_sub_le_of_small_metric_derivatives
     {E H N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -56,7 +46,7 @@ theorem abs_metricScalar_sub_le_of_small_metric_derivatives
       mul_le_mul_of_nonneg_right heps1.le (mul_nonneg heps0.le hs0)
     have h3 : 0 ≤ eps * Real.sqrt (gRef.inner y v v) := mul_nonneg heps0.le hs0
     linarith only [hb', h2, h3]
-  have htrace := abs_trace_le_of_sqrt_inner_bound gRef y
+  have htrace := SmoothRiemannianMetric.abs_trace_le_of_sqrt_metric_bound gRef y
     ((ricciSharp G y).toLinearMap - (ricciSharp gRef y).toLinearMap) (800 * eps)
     (fun v => by simpa only [LinearMap.sub_apply, ContinuousLinearMap.coe_coe] using hbound v)
   rw [map_sub, ← metricScalar_eq_trace_ricciSharp, ← metricScalar_eq_trace_ricciSharp] at htrace

@@ -66,14 +66,6 @@ noncomputable local instance tensorialityTangentBilinearNormedSpace (x : M) :
       (tensorialityTangentDualNormedSpace (I := I) x)
         (inferInstance : SMulCommClass ℝ ℝ (TangentSpace I x →L[ℝ] ℝ))
 
-local instance tensorialityTangentBilinearSMulCommClass (x : M) :
-    SMulCommClass ℝ ℝ
-      (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) where
-  smul_comm a b f := by
-    ext v w
-    change a * (b * f v w) = b * (a * f v w)
-    ring
-
 noncomputable local instance tensorialityTangentTrilinearNormedAddCommGroup (x : M) :
     NormedAddCommGroup
       (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :=
@@ -90,7 +82,7 @@ noncomputable local instance tensorialityTangentTrilinearNormedSpace (x : M) :
       _ (tensorialityTangentBilinearNormedAddCommGroup (I := I) x).toSeminormedAddCommGroup
         _ _ _ (tensorialityTangentBilinearNormedSpace (I := I) x) (RingHom.id ℝ) _ ℝ _
           (tensorialityTangentBilinearNormedSpace (I := I) x)
-            (tensorialityTangentBilinearSMulCommClass (I := I) x)
+            (tangentBilinearSMulCommClass (I := I) x)
 
 variable {cov : CovariantDerivative I E (TangentSpace I : M → Type _)}
 

@@ -101,10 +101,10 @@ private theorem chartGramOnE_eq_sum_chartTransition' [I.Boundaryless]
   congr 1
   · rw [transitionMatrix_apply]
     rw [tangentCoordChange_eq_chartTransitionAt' (I := I) α β p]
-    simp only [chartTransitionJacobianEntry_def, hx_eq]
+    simp only [chartTransitionAtEntry_def, hx_eq]
   · rw [transitionMatrix_apply]
     rw [tangentCoordChange_eq_chartTransitionAt' (I := I) α β p]
-    simp only [chartTransitionJacobianEntry_def, hx_eq]
+    simp only [chartTransitionAtEntry_def, hx_eq]
 
 private def invGramPullback
     (g : SmoothRiemannianMetric I M) (α β : M) (p : M) :
@@ -308,7 +308,7 @@ lemma chartTransitionJacobianEntry_contDiffOn [I.Boundaryless]
   have hfun : (fun y => Geodesic.chartTransitionAtEntry (I := I) α β y a i) =
       evalCoord ∘ (fun y => (chartTransitionAt (I := I) α β y : E →L[ℝ] E)) := by
     funext y
-    rw [chartTransitionJacobianEntry_def, hevalCoord, hcoordCLM]
+    rw [chartTransitionAtEntry_def, hevalCoord, hcoordCLM]
     simp only [Function.comp_apply, ContinuousLinearMap.comp_apply,
       ContinuousLinearMap.apply_apply,
       LinearMap.coe_toContinuousLinearMap', Module.Basis.coord_apply]
@@ -648,7 +648,7 @@ lemma partialDeriv_chartTransitionJacobianEntry_swap [I.Boundaryless]
     have hcomp_eq : (fun z : E =>
           Geodesic.chartTransitionAtEntry (I := I) α β z a q) = L ∘ (fderiv ℝ T) := by
       funext z
-      rw [chartTransitionJacobianEntry_def, hL, hcoordCLM]
+      rw [chartTransitionAtEntry_def, hL, hcoordCLM]
       simp only [Function.comp_apply, ContinuousLinearMap.comp_apply,
         ContinuousLinearMap.apply_apply, LinearMap.coe_toContinuousLinearMap',
         Module.Basis.coord_apply, chartTransitionAt_def, hT_def]

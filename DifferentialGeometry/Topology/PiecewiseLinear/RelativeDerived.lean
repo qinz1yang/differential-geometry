@@ -651,7 +651,7 @@ theorem exists_relFace_of_mem_openSimplex_aux :
       have hw'v₀ : w' v₀ = 0 := by
         simp only [w', hrdef]
         rw [div_mul_cancel₀ _ (hμ v₀ hv₀).ne', sub_self, zero_div]
-      obtain ⟨t, htu, htne, hyt⟩ := exists_openSimplex_of_mem_convexHull hy
+      obtain ⟨t, htu, htne, hyt⟩ := DifferentialGeometry.Analysis.Convex.exists_openSimplex_of_mem_convexHull hy
       have htne' : t ≠ u := by
         intro htu'
         subst htu'
@@ -756,8 +756,8 @@ noncomputable def relDerived : Geometry.SimplicialComplex ℝ E where
     exact h.affineIndependent hL hL' hc
   inter_subset_convexHull := by
     rintro f g ⟨τ, d, h, rfl⟩ ⟨τ', d', h', rfl⟩ x ⟨hxf, hxg⟩
-    obtain ⟨T, hTf, hTne, hxT⟩ := exists_openSimplex_of_mem_convexHull hxf
-    obtain ⟨T', hTg, hTne', hxT'⟩ := exists_openSimplex_of_mem_convexHull hxg
+    obtain ⟨T, hTf, hTne, hxT⟩ := DifferentialGeometry.Analysis.Convex.exists_openSimplex_of_mem_convexHull hxf
+    obtain ⟨T', hTg, hTne', hxT'⟩ := DifferentialGeometry.Analysis.Convex.exists_openSimplex_of_mem_convexHull hxg
     obtain ⟨τ₁, d₁, h₁, -, -, rfl⟩ := h.exists_sub hTf hTne
     obtain ⟨τ₂, d₂, h₂, -, -, rfl⟩ := h'.exists_sub hTg hTne'
     obtain ⟨hτ, hd⟩ := h₁.eq_of_mem_openSimplex hL hL' hc h₂ hxT hxT'

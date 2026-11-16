@@ -61,7 +61,7 @@ theorem closure_simplexBoundary_sdiff_face (T : Finset E) (hT : T.Nonempty)
     refine ⟨?_, fun hyT => ?_⟩
     · rw [hbd]
       exact Or.inr (mem_iUnion₂.mpr ⟨v, hv, openSimplex_subset_convexHull _ hy⟩)
-    · have hsub := subset_of_mem_openSimplex_of_mem_convexHull hind
+    · have hsub := DifferentialGeometry.Analysis.Convex.subset_of_mem_openSimplex_of_mem_convexHull hind
         (Finset.insert_subset_insert a (Finset.erase_subset v T))
         (Finset.subset_insert a T) hy hyT
       exact ha (hsub (Finset.mem_insert_self a _))

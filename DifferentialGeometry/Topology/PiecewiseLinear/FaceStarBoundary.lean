@@ -150,7 +150,7 @@ theorem openSimplex_subset_interior_of_frontier_inter_eq
     have hxunion : x ∈ frontier P ∩ convexHull ℝ (t : Set E) := ⟨hxfront, hxt⟩
     rw [frontier_faceStarComplex_inter_convexHull K ht hst htrace] at hxunion
     obtain ⟨v, hvs, hxv⟩ := mem_iUnion₂.mp (show x ∈ A from hxunion)
-    have hsub : s ⊆ t.erase v := subset_of_mem_openSimplex_of_mem_convexHull
+    have hsub : s ⊆ t.erase v := DifferentialGeometry.Analysis.Convex.subset_of_mem_openSimplex_of_mem_convexHull
       (K.indep ht) hst (Finset.erase_subset v t) hx hxv
     exact Finset.notMem_erase v t (hsub hvs)
   have hxint : x ∈ interior P := by

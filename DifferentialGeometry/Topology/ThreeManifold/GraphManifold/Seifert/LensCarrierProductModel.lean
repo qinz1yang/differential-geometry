@@ -358,19 +358,11 @@ theorem productCarrierSide_bijective :
     · exact ⟨.inl (0, true), rfl⟩
     · exact ⟨.inl (0, false), rfl⟩
 
-theorem productEquatorRadius_sq (s : ℝ) :
-    sphereEquatorRadius s ^ 2 = 1 - seamClamp s ^ 2 :=
-  DifferentialGeometry.Geometry.sphereEquatorRadius_sq s
-
-theorem productEquatorRadius_pos {s : ℝ} (hs : s ∈ Ioo (-1) 1) :
-    0 < sphereEquatorRadius s :=
-  DifferentialGeometry.Geometry.sphereEquatorRadius_pos hs
-
 def productEquatorMap (y : Circle × ℝ) : ProductSphere :=
   productSphereOfCoordinates (sphereEquatorRadius y.2 • (y.1 : ℂ)) (seamClamp y.2) (by
     have hr : 0 ≤ sphereEquatorRadius y.2 := Real.sqrt_nonneg _
     rw [norm_smul, Real.norm_of_nonneg hr, Circle.norm_coe, mul_one,
-      productEquatorRadius_sq]
+      DifferentialGeometry.Geometry.sphereEquatorRadius_sq]
     ring)
 
 def productEquatorInv (x : ProductSphere) : Circle × ℝ :=
@@ -413,10 +405,6 @@ theorem productEquatorRadius_height (x : ProductSphere) :
     DifferentialGeometry.Geometry.spherePlane,
     DifferentialGeometry.Geometry.sphereHeight] using
     DifferentialGeometry.Geometry.sphereEquatorRadius_height x
-
-theorem productEquatorRadius_smooth :
-    ContDiffOn ℝ ∞ sphereEquatorRadius (Ioo (-1) 1) :=
-  DifferentialGeometry.Geometry.sphereEquatorRadius_smooth
 
 def productEquator :
     PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (𝓡 2) (Circle × ℝ) ProductSphere ∞ :=

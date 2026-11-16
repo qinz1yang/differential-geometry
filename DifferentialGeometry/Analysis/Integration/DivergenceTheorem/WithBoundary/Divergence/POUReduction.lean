@@ -118,7 +118,7 @@ private lemma localDivergenceWithin_at_self_smoothSmul
           chartDensityOnE (I := I) g x y =
         u y * v i y := by
     intro y hy i
-    rw [chartCoeffOnE_smoothSmul
+    rw [DifferentialGeometry.Geometry.Connection.chartCoeffOnE_sectionSmul
       (I := I) x φ hφ X i hy]
     change scalarOnE (I := I) x φ y * chartCoeffOnE (I := I) x X i y *
         chartDensityOnE (I := I) g x y =

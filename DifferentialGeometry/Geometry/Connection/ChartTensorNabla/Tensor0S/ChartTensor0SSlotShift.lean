@@ -56,20 +56,6 @@ lemma chartTensor0SSlotCorrection_eq_localSlotCLM_compose (s : ℕ)
           (chartLeviCivitaParallelCLM (I := I) g α b X)) := by
   rfl
 
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-lemma chartTensor0SSlotCorrection_apply_localSlotCLM (s : ℕ)
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (T : Π b' : M, Tensor0SSpace s I b')
-    (X : Π b' : M, TangentSpace I b') (b : M) (k : Fin s)
-    (m : Fin s → TangentSpace I b) :
-    Tensor0SSpace.eval (chartTensor0SSlotCorrection (I := I) s g α T X b k) m =
-      Tensor0SSpace.eval (T b) (fun i : Fin s =>
-        slotCLM (I := I) s k
-            (chartLeviCivitaParallelCLM (I := I) g α b X) i (m i)) := by
-  rw [chartTensor0SSlotCorrection_eq_localSlotCLM_compose
-    (I := I) s g α T X b k]
-  rfl
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 lemma tensor0SPartialEval_apply_tangent (s : ℕ)
     (T : Π b' : M, Tensor0SSpace (s + 1) I b')
@@ -154,9 +140,9 @@ theorem chartTensor0SSlotCorrection_succ_eq_partialEval
   set Φ : TangentSpace I b →L[ℝ] TangentSpace I b :=
     chartLeviCivitaParallelCLM (I := I) g α b X with hΦ_def
   set w : TangentSpace I b := chartParallelExtend (I := I) α b v b with hw_def
-  rw [chartTensor0SSlotCorrection_apply_localSlotCLM (I := I) (s + 1) g α
+  rw [chartTensor0SSlotCorrection_apply (I := I) (s + 1) g α
     T X b k.succ (Fin.cons w m)]
-  rw [chartTensor0SSlotCorrection_apply_localSlotCLM (I := I) s g α
+  rw [chartTensor0SSlotCorrection_apply (I := I) s g α
     (tensor0SPartialEval I M T (chartParallelExtend (I := I) α b v)) X b k m]
   rw [tensor0SPartialEval_apply_tangent (s := s) (T := T)
     (Y := chartParallelExtend (I := I) α b v) (b := b)

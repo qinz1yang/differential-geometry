@@ -77,9 +77,9 @@ theorem openSimplex_eq_sdiff_simplexBoundary (T : Finset E)
     intro hxB
     obtain ⟨s, hs, hxs⟩ := (simplexBoundary T hT).mem_space_iff.mp hxB
     exact hs.2.2 (Finset.Subset.antisymm hs.1
-      (subset_of_mem_openSimplex_of_mem_convexHull hT subset_rfl hs.1 hx hxs))
+      (DifferentialGeometry.Analysis.Convex.subset_of_mem_openSimplex_of_mem_convexHull hT subset_rfl hs.1 hx hxs))
   · rintro ⟨hx, hxB⟩
-    obtain ⟨s, hsT, hsne, hxs⟩ := exists_openSimplex_of_mem_convexHull hx
+    obtain ⟨s, hsT, hsne, hxs⟩ := DifferentialGeometry.Analysis.Convex.exists_openSimplex_of_mem_convexHull hx
     by_cases hs : s = T
     · rwa [hs] at hxs
     · exact (hxB ((simplexBoundary T hT).convexHull_subset_space ⟨hsT, hsne, hs⟩
@@ -154,14 +154,14 @@ theorem frontier_convexHull_eq_simplexBoundary [FiniteDimensional ℝ E] {T : Fi
     interior_convexHull_eq_openSimplex hT hcard]
   refine Subset.antisymm ?_ ?_
   · rintro x ⟨hx, hxnot⟩
-    obtain ⟨s, hsT, hsne, hxs⟩ := exists_openSimplex_of_mem_convexHull hx
+    obtain ⟨s, hsT, hsne, hxs⟩ := DifferentialGeometry.Analysis.Convex.exists_openSimplex_of_mem_convexHull hx
     exact (simplexBoundary T hT).convexHull_subset_space
       ⟨hsT, hsne, fun hs => hxnot (hs ▸ hxs)⟩ (openSimplex_subset_convexHull s hxs)
   · intro x hx
     obtain ⟨s, hs, hxs⟩ := (simplexBoundary T hT).mem_space_iff.mp hx
     refine ⟨convexHull_mono (Finset.coe_subset.mpr hs.1) hxs, fun hxopen => ?_⟩
     exact hs.2.2 (Finset.Subset.antisymm hs.1
-      (subset_of_mem_openSimplex_of_mem_convexHull hT (Finset.Subset.refl T) hs.1 hxopen hxs))
+      (DifferentialGeometry.Analysis.Convex.subset_of_mem_openSimplex_of_mem_convexHull hT (Finset.Subset.refl T) hs.1 hxopen hxs))
 
 variable [DecidableEq E]
 

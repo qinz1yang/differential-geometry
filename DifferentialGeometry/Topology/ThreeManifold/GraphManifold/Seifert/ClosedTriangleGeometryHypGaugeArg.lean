@@ -210,8 +210,8 @@ theorem screwAt_universalSL2_two_centre
     (v : ModelCoordinates) (hv : v 2 = 0) (p : ℕ+) (q : ℤ) (ℓ : ℝ) (x : ModelCoordinates) :
     screwAt .universalSL2 hm v p q ℓ x 2 = x 2 - ℓ * q / p +
       hypGauge (hb v) (hb (screwAt .universalSL2 hm v p q ℓ x)) - hypGauge (hb v) (hb x) := by
-  have h1 : ‖hb (screwAt .universalSL2 hm v p q ℓ x)‖ < 1 := norm_hypDisc_lt_one _
-  have h2 : ‖hb x‖ < 1 := norm_hypDisc_lt_one _
+  have h1 : ‖hb (screwAt .universalSL2 hm v p q ℓ x)‖ < 1 := Complex.norm_poincareDisk_lt_one _
+  have h2 : ‖hb x‖ < 1 := Complex.norm_poincareDisk_lt_one _
   rw [screwAt_universalSL2_two_gauge hm v p q ℓ x, gauge_eq_hypGauge v hv h1,
     gauge_eq_hypGauge v hv h2]
 

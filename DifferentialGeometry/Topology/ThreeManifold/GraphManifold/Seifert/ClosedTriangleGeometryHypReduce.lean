@@ -418,7 +418,7 @@ theorem hb_screwTwo_eq (K : HypDatum) (x : ModelCoordinates) :
   have h := K.hb_screwTwo_symm (K.screwTwo x)
   rw [Diffeomorph.symm_apply_apply] at h
   rw [h, Complex.conj_conj]
-  exact (HypFold.refl_refl K.hσ 2 (norm_hypDisc_lt_one _)).symm
+  exact (HypFold.refl_refl K.hσ 2 (Complex.norm_poincareDisk_lt_one _)).symm
 
 theorem exists_foldRel_reduced {y : ModelCoordinates} (hy : y ∈ hypDomain (𝒦)) :
     ∃ y₀, FoldRel (𝒦).m.coneProfile.metric (hypDomain (𝒦)) (hypMap C hc h3 (𝒦)) y y₀ ∧

@@ -89,8 +89,9 @@ theorem exists_flow_infDist_band_product [CompleteSpace M]
       linarith⟩
   have hrate := infDist_add_mul_le_flow g hr hnorm hS hSne hΦ.continuous hΦ0 V hder hUS
     (fun x hx u hu => hout x hx.1 u hu)
-  obtain ⟨hcont, hspec, e, he1, he2, he3, he4, he5⟩ := exists_hittingTime_band_product
-    hΦ.continuous hΦ0 hΦadd (continuous_infDist_pt S) (hU.inter hS.isOpen_compl) hκ hc hband' hrate
+  obtain ⟨hcont, hspec, e, he1, he2, he3, he4, he5⟩ :=
+    DifferentialGeometry.Topology.Flow.FlowBand.exists_hittingTime_product
+      hΦ.continuous hΦ0 hΦadd (continuous_infDist_pt S) (hU.inter hS.isOpen_compl) hκ hc hband' hrate
   exact ⟨Φ, hΦ, hΦ0, hΦadd, hder, hcont, hspec, e, he1, he2, he3, he4, he5⟩
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I ∞ M]

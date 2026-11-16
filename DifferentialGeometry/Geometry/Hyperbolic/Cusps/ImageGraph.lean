@@ -587,9 +587,7 @@ local notation "hP" => axialStabilizer_preserves_pair m Γ ξ η
 
 local instance instMulActionImageGraph : MulAction Γ (HUpper (m + 1)) := EquivariantMap.subAction hn Γ
 local instance instMulActionImageGraph2 : MulAction P (HUpper (m + 1)) := EquivariantMap.subAction hn P
-local instance instDiscreteTopologyImageGraph : DiscreteTopology P := isDiscrete_iff_discreteTopology.mp
-  ((isDiscrete_iff_discreteTopology.mpr (inferInstance : DiscreteTopology Γ)).mono
-    (show P ≤ Γ from inf_le_left))
+attribute [local instance] DifferentialGeometry.OrbifoldThinRegions.instDiscreteTopologySubtypePOSuccOfNatNatMemSubgroupEndStabilizerInsertBoundaryHSingleton
 local instance instContinuousConstSMulImageGraph : ContinuousConstSMul Γ (HUpper (m + 1)) :=
   ⟨fun γ => (HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)).continuous⟩
 local instance instContinuousConstSMulImageGraph2 : ContinuousConstSMul P (HUpper (m + 1)) :=

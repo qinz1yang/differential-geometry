@@ -102,7 +102,7 @@ theorem exists_finite_order_subseq_on
     intro r
     by_cases hr : r ≤ p
     · have := cmm_finiteDimensional (E := E) (F := F) r
-      refine arzelaAscoli_isCompact_closure (Fb r) ?_ (fun x => ?_)
+      refine DifferentialGeometry.Analysis.arzela_ascoli_isCompact_closure (Fb r) ?_ (fun x => ?_)
       · simpa only [Fb, dite_eq_left hr] using!
           equicontOn_finite_iteratedFDerivWithin hU p Φ hΦ hbddW r hr
       · obtain ⟨M, hM⟩ := hbddW r (hr.trans (Nat.le_succ p)) {(x : E)}

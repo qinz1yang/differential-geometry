@@ -171,8 +171,9 @@ theorem exists_outward_band_field [NeZero (Module.finrank ℝ E)] [SigmaCompactS
   have hκ : (0 : ℝ) < 3 / 4 := by norm_num
   have hrate := infDist_add_mul_le_flow g hr hnorm hS hSne hΦ.continuous hΦ0 V hder
     (U := O ∩ Sᶜ) (fun x hx => hx.2) (κ := 3 / 4) (fun x hx u hu => (hOout x hx.1 u hu).le)
-  obtain ⟨hcont, hspec, e, he1, he2, he3, he4, he5⟩ := exists_hittingTime_band_product
-    hΦ.continuous hΦ0 hΦadd (continuous_infDist_pt S) hUo hκ hc hbandU hrate
+  obtain ⟨hcont, hspec, e, he1, he2, he3, he4, he5⟩ :=
+    DifferentialGeometry.Topology.Flow.FlowBand.exists_hittingTime_product
+      hΦ.continuous hΦ0 hΦadd (continuous_infDist_pt S) hUo hκ hc hbandU hrate
   refine ⟨V, hV, hVR, O, hO, hAO, hOout, Φ, hΦ, hΦ0, hΦadd, hder, hrate, hcont,
     fun x hx s hs => ⟨(hspec x hx s hs).1, (hspec x hx s hs).2.1, (hspec x hx s hs).2.2,
       fun t htU hts => hittingTime_eq_of_forall_mem hΦ.continuous hΦ0 hΦadd

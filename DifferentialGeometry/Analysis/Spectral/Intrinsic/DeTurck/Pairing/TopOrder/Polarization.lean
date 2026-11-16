@@ -234,7 +234,7 @@ theorem topOrderBilinearPairingAdjointCoefficient_apply (g gm : SmoothRiemannian
         unitModel (I := I) (M := M) g 2 V x
           ![v (σ.symm 2), v (σ.symm 3)] := by
   rw [topOrderBilinearPairingAdjointCoefficient, domDomCongrSection_unitModel,
-    ContinuousMultilinearMap.domDomCongr_apply, fourTensorProductCoefficient_apply,
+    ContinuousMultilinearMap.domDomCongr_apply, pairProd4_eval,
     secondSlotMetricComparisonCoefficient_apply]
   congr 2
   all_goals

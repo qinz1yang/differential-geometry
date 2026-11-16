@@ -174,7 +174,7 @@ theorem subsequenceCurvatureEscape_of_positiveDistanceCurvatureEscape
     SubsequenceCurvatureEscape X := by
   obtain ⟨R, hR, hinner, houter⟩ := h
   obtain ⟨I, hI, pts, hdist, hcurv⟩ :=
-    DifferentialGeometry.Analysis.exists_subsequence_tendsto_distance_curvature_atTop
+    DifferentialGeometry.Analysis.exists_subsequence_escape_points
       (fun i (y : (X.term i).M) =>
         Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y)
       (fun i (y : (X.term i).M) => (X.term i).S.scalar 0 y)

@@ -445,63 +445,12 @@ lemma inner_perturbationSharpEndoFib (g₀ : SmoothRiemannianMetric I M)
   exact inner_metricSharp (I := I) g₀ x
     (ccTensorBilinSymm (I := I) g₀ T x v).toLinearMap w
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] in
-omit [I.Boundaryless] [SigmaCompactSpace M] in
-theorem perturbationSharpEndoFib_contMDiff (g₀ : SmoothRiemannianMetric I M)
-    (T : SmoothCcTensor g₀ 0 2) :
-    ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
-      (fun x : M => TotalSpace.mk' (E →L[ℝ] E)
-        (E := fun y : M => TangentSpace I y →L[ℝ] TangentSpace I y) x
-        (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoFib (I := I) (M := M) g₀ T x)) := by
-  apply contMDiff_continuousLinearMap_section_of_apply (I := I) (M := M)
-    (F₂ := E) (V₂ := fun y : M => TangentSpace I y)
-    (φ := fun x : M => deTurckLieConnectionDifferenceDerivativePerturbSharpEndoFib (I := I) (M := M) g₀ T x)
-  intro Y
-  have hcv : ∀ (α : M) (j : Fin (Module.finrank ℝ E)),
-      ContMDiffOn I 𝓘(ℝ) ∞
-        (fun b : M => (ccTensorBilinSymm (I := I) g₀ T b (Y b)).toLinearMap
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b))
-        (chartAt H α).source := by
-    intro α j
-    have hB : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
-        (fun b : M => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
-          (E := fun y => TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ) b
-          (ccTensorBilinSymm (I := I) g₀ T b)) :=
-      ccTensorBilinSymm_contMDiff (I := I) g₀ T
-    have hBasis : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVec (I := I) α j)
-        (trivializationAt E (TangentSpace I) α).baseSet :=
-      DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) α j
-    have happ : ContMDiffOn I (I.prod 𝓘(ℝ, ℝ)) ∞
-        (fun b : M => (⟨b,
-            ccTensorBilinSymm (I := I) g₀ T b (Y b) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b)⟩ :
-            TotalSpace ℝ (Bundle.Trivial M ℝ)))
-        (trivializationAt E (TangentSpace I) α).baseSet :=
-      ContMDiffOn.clm_bundle_apply₂ (F₁ := E) (F₂ := E) (F₃ := ℝ)
-        (b := id) hB.contMDiffOn Y.contMDiff.contMDiffOn hBasis
-    have hbase_eq :
-        (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source :=
-      trivializationAt_baseSet_eq_chartAt_source (I := I) α
-    rw [hbase_eq] at happ
-    intro b hb
-    have hpb := happ b hb
-    rw [Bundle.contMDiffWithinAt_totalSpace] at hpb
-    exact hpb.2
-  have hsmooth := metricSharp_contMDiff_total (I := I) g₀
-    (cv := fun b : M => (ccTensorBilinSymm (I := I) g₀ T b (Y b)).toLinearMap) hcv
-  refine hsmooth.congr ?_
-  intro x
-  change TotalSpace.mk' E x
-      (metricSharp (I := I) g₀ x (ccTensorBilinSymm (I := I) g₀ T x (Y x)).toLinearMap) =
-    TotalSpace.mk' E x (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoFib (I := I) (M := M) g₀ T x (Y x))
-  rw [perturbationSharpEndoFib_apply]
-
 def perturbationSharpEndoField (g₀ : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2) :
     ContMDiffSection I (E →L[ℝ] E) ∞
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x) where
   toFun := fun x : M => deTurckLieConnectionDifferenceDerivativePerturbSharpEndoFib (I := I) (M := M) g₀ T x
-  contMDiff_toFun := perturbationSharpEndoFib_contMDiff (I := I) (M := M) g₀ T
+  contMDiff_toFun := deTurckLieConnectionDifferenceDerivativePerturbSharpEndoFib_contMDiff (I := I) (M := M) g₀ T
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 lemma unitModel_eq_ccTensorBilin_pt (g₀ : SmoothRiemannianMetric I M)
@@ -1897,29 +1846,6 @@ theorem riemannMixedBiContrFibFixedFrame_toModel (g₀ g₁ : SmoothRiemannianMe
   rw [Tensor0SSpace.toModelL_apply, riemannMixedSummandFib_toModel]
   ring
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
-theorem mixedKernelScalar_global (g₀ g₁ : SmoothRiemannianMetric I M)
-    {Y W p q : Π b : M, TangentSpace I b}
-    (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y))
-    (hW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% W))
-    (hp : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% p))
-    (hq : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% q)) :
-    ContMDiff I 𝓘(ℝ, ℝ) ∞
-      (fun x : M => g₀.inner x
-        (riemannOp (leviCivitaConnection (I := I) g₁) x (Y x) (p x) (q x)) (W x)) := by
-  classical
-  have hRsec : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (fun b : M => riemannSec (leviCivitaConnection (I := I) g₁) Y p q b)) :=
-    riemannSec_contMDiff (cov := leviCivitaConnection (I := I) g₁) hY hp hq
-  have hcongr : (fun x : M => g₀.inner x
-        (riemannOp (leviCivitaConnection (I := I) g₁) x (Y x) (p x) (q x)) (W x)) =
-      (fun x : M => g₀.inner x (riemannSec (leviCivitaConnection (I := I) g₁) Y p q x) (W x)) := by
-    funext x
-    rw [riemannOp_apply_smooth (cov := leviCivitaConnection (I := I) g₁) hY hp hq]
-  rw [hcongr]
-  exact contMDiff_g_inner_of_smooth_sections (I := I) g₀
-    ⟨fun b => riemannSec (leviCivitaConnection (I := I) g₁) Y p q b, hRsec⟩ ⟨fun b => W b, hW⟩
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem riemannMixedKernelBilin_homSection_contMDiff (g₀ g₁ : SmoothRiemannianMetric I M)
@@ -1939,7 +1865,7 @@ theorem riemannMixedKernelBilin_homSection_contMDiff (g₀ g₁ : SmoothRiemanni
     (V₂ := fun _ : M => ℝ)
     (φ := fun x : M => riemannMixedKernelBilin (I := I) g₀ g₁ x (p x) (q x) (Y x))
   intro W
-  have h_scalar := mixedKernelScalar_global (I := I) g₀ g₁ Y.contMDiff W.contMDiff hp hq
+  have h_scalar := CurvatureCoefficientDifferenceJetTower.riemannLoweredScalar_global (I := I) g₀ g₁ Y.contMDiff W.contMDiff hp hq
   intro x
   rw [contMDiffAt_section]
   refine (h_scalar.contMDiffAt).congr_of_eventuallyEq ?_

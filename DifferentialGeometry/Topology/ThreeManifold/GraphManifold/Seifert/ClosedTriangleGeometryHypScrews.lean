@@ -154,15 +154,10 @@ theorem mob_hb_recentre (m : ConnectionModel) (hm : m.baseCurvature ≤ 0)
   rw [hb_recentre m hm hmm, hb_eq_cay_uhp 0 v, hb_eq_cay_uhp 0 x, uhp_eq_shift v]
   exact mob_cay_affine _ (Real.exp_pos _) (uhp_im_pos x)
 
-theorem hypDisc_mul_circle (θ : ℝ) (p : ℂ) :
-    Complex.poincareDisk ((Circle.exp θ : ℂ) * p) =
-      (Circle.exp θ : ℂ) * Complex.poincareDisk p := by
-  exact Complex.poincareDisk_mul_circle θ p
-
 theorem hb_screwDiffeomorph (θ s : ℝ) (y : ModelCoordinates) :
     hb (screwDiffeomorph θ s y) = (Circle.exp θ : ℂ) * hb y := by
   rw [hb, screwDiffeomorph_apply, planeOf_add_fibreShift, planeOf_planeRotation,
-    hypDisc_mul_circle]
+    Complex.poincareDisk_mul_circle]
   rfl
 
 theorem mob_hb_screwAt (m : ConnectionModel) (hm : m.baseCurvature ≤ 0)
@@ -187,35 +182,16 @@ theorem screwAt_hyperbolicProduct_two (hm : ConnectionModel.hyperbolicProduct.ba
   simp [hyperboloidMap, hyperboloidInv, coordinateShift, coordinateShiftLinear, fibreShift]
   ring
 
-theorem hypDisc_hypDiscInv {w : ℂ} (hw : ‖w‖ < 1) :
-    Complex.poincareDisk (Complex.poincareDiskInv w) = w := by
-  simpa [Complex.poincareDiskInv] using Complex.poincareDisk_poincareDiskInv hw
-
 def hypVertex (w : ℂ) : ModelCoordinates := ofPlane (Complex.poincareDiskInv w) 0
 
 theorem hb_hypVertex {w : ℂ} (hw : ‖w‖ < 1) : hb (hypVertex w) = w := by
-  rw [hb, hypVertex, planeOf_ofPlane, hypDisc_hypDiscInv hw]
+  rw [hb, hypVertex, planeOf_ofPlane, Complex.poincareDisk_poincareDiskInv hw]
 
 theorem one_add_sqrt_pos (p : ℂ) : 0 < 1 + Real.sqrt (1 + normSq p) := by positivity
 
 theorem hypDisc_eq_smul (p : ℂ) :
     Complex.poincareDisk p = (1 + Real.sqrt (1 + normSq p))⁻¹ • p := by
   exact Complex.poincareDisk_eq_smul p
-
-theorem norm_hypDisc_lt_one (p : ℂ) : ‖Complex.poincareDisk p‖ < 1 := by
-  exact Complex.norm_poincareDisk_lt_one p
-
-theorem hypDisc_conj (p : ℂ) :
-    Complex.poincareDisk (conj p) = conj (Complex.poincareDisk p) := by
-  exact Complex.poincareDisk_conj p
-
-theorem normSq_hypDisc (p : ℂ) :
-    normSq (Complex.poincareDisk p) =
-      normSq p / (1 + Real.sqrt (1 + normSq p)) ^ 2 := by
-  exact Complex.normSq_poincareDisk p
-
-theorem hypDiscInv_hypDisc (p : ℂ) : Complex.poincareDiskInv (Complex.poincareDisk p) = p := by
-  simpa [Complex.poincareDiskInv] using Complex.poincareDiskInv_poincareDisk p
 
 theorem contDiff_normSq : ContDiff ℝ ∞ (fun u : ℂ => normSq u) := by
   have : (fun u : ℂ => normSq u) = fun u => u.re * u.re + u.im * u.im := by
@@ -236,9 +212,6 @@ theorem contDiffAt_hypDiscInv {w : ℂ} (hw : normSq w ≠ 1) :
   rw [this]
   exact (contDiffAt_const.div (contDiffAt_const.sub contDiff_normSq.contDiffAt)
     (sub_ne_zero.mpr (Ne.symm hw))).smul contDiffAt_id
-
-theorem normSq_hypDisc_lt_one (p : ℂ) : normSq (Complex.poincareDisk p) < 1 := by
-  exact Complex.normSq_poincareDisk_lt_one p
 
 theorem fderiv_hypDisc_injective (p : ℂ) :
     Function.Injective (fderiv ℝ Complex.poincareDisk p) := by

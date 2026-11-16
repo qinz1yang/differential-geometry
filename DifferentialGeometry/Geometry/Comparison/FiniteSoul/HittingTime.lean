@@ -223,46 +223,6 @@ theorem continuousOn_hittingTime (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p
 
 end Band
 
-theorem exists_homeomorph_of_hittingTime {Φ : ℝ → X → X}
-    (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p.2))
-    (hΦ0 : ∀ x, Φ 0 x = x) (hΦadd : ∀ s t x, Φ (s + t) x = Φ s (Φ t x)) {η : X → ℝ}
-    (hη : Continuous η) {P : Set ℝ} {c : ℝ} (hc : c ∈ P)
-    (hcont : ContinuousOn (fun p : X × ℝ => hittingTime Φ η p.1 p.2) ((η ⁻¹' P) ×ˢ P))
-    (hspec : ∀ x, η x ∈ P → ∀ s ∈ P, η (Φ (hittingTime Φ η x s) x) = s)
-    (hback : ∀ x, η x ∈ P → ∀ s ∈ P,
-      hittingTime Φ η (Φ (hittingTime Φ η x s) x) (η x) = -hittingTime Φ η x s)
-    (hself : ∀ x, η x ∈ P → hittingTime Φ η x (η x) = 0) :
-    ∃ e : ({x : X // η x = c} × P) ≃ₜ {x : X // η x ∈ P},
-      (∀ p, (e p : X) = Φ (hittingTime Φ η p.1 p.2) p.1) ∧
-      (∀ y, ((e.symm y).1 : X) = Φ (hittingTime Φ η y c) y) ∧
-      (∀ y, ((e.symm y).2 : ℝ) = η y) ∧
-      (∀ p, η (e p) = p.2) ∧
-      ∀ x : {x : X // η x = c}, (e (x, ⟨c, hc⟩) : X) = x := by
-  exact
-    (DifferentialGeometry.Topology.Flow.FlowBand.exists_homeomorph_of_hittingTime
-      hΦ hΦ0 hΦadd hη hc hcont hspec hback hself)
-
-theorem exists_hittingTime_band_product {Φ : ℝ → X → X}
-    (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p.2))
-    (hΦ0 : ∀ x, Φ 0 x = x) (hΦadd : ∀ s t x, Φ (s + t) x = Φ s (Φ t x)) {η : X → ℝ}
-    (hη : Continuous η) {U : Set X} (hU : IsOpen U) {a b c κ : ℝ} (hκ : 0 < κ)
-    (hc : c ∈ Icc a b) (hbandU : η ⁻¹' Icc a b ⊆ U)
-    (hrate : ∀ x t, 0 ≤ t → (∀ s ∈ Icc 0 t, Φ s x ∈ U) → η x + κ * t ≤ η (Φ t x)) :
-    ContinuousOn (fun p : X × ℝ => hittingTime Φ η p.1 p.2) ((η ⁻¹' Icc a b) ×ˢ Icc a b) ∧
-      (∀ x, η x ∈ Icc a b → ∀ s ∈ Icc a b,
-        η (Φ (hittingTime Φ η x s) x) = s ∧
-          (∀ u ∈ uIcc 0 (hittingTime Φ η x s), η (Φ u x) ∈ uIcc (η x) s) ∧
-          κ * |hittingTime Φ η x s| ≤ |s - η x|) ∧
-      ∃ e : ({x : X // η x = c} × Icc a b) ≃ₜ {x : X // η x ∈ Icc a b},
-        (∀ p, (e p : X) = Φ (hittingTime Φ η p.1 p.2) p.1) ∧
-        (∀ y, ((e.symm y).1 : X) = Φ (hittingTime Φ η y c) y) ∧
-        (∀ y, ((e.symm y).2 : ℝ) = η y) ∧
-        (∀ p, η (e p) = p.2) ∧
-        ∀ x : {x : X // η x = c}, (e (x, ⟨c, hc⟩) : X) = x := by
-  exact
-    (DifferentialGeometry.Topology.Flow.FlowBand.exists_hittingTime_product
-      (a := a) (b := b) (c := c) hΦ hΦ0 hΦadd hη hU hκ hc hbandU hrate)
-
 theorem exists_hittingTime_halfBand_product {Φ : ℝ → X → X}
     (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p.2))
     (hΦ0 : ∀ x, Φ 0 x = x) (hΦadd : ∀ s t x, Φ (s + t) x = Φ s (Φ t x)) {η : X → ℝ}
@@ -302,7 +262,9 @@ theorem exists_hittingTime_halfBand_product {Φ : ℝ → X → X}
         by change s₀ < b₀; linarith [le_max_right (η x₀) s₀]⟩
     · exact ⟨hmem hp.2.1 hp.1.1.le, hmem hp.2.2 hp.1.2.le⟩
   refine ⟨hcont, hspec, ?_⟩
-  exact exists_homeomorph_of_hittingTime hΦ hΦ0 hΦadd hη hc hcont
+  exact
+    DifferentialGeometry.Topology.Flow.FlowBand.exists_homeomorph_of_hittingTime hΦ hΦ0 hΦadd hη hc
+      hcont
     (fun x hx s hs => (hspec x hx s hs).1)
     (fun x hx s hs => hittingTime_flow_hittingTime hΦ hΦ0 hΦadd hη (hUo (max (η x) s)) (hκ _)
       (hUband _) (hrateU _) (hmem hx (le_max_left _ _)) (hmem hs (le_max_right _ _)))
@@ -337,8 +299,9 @@ theorem rate_of_eventually {Φ : ℝ → X → X} (hΦ : Continuous (fun p : ℝ
 theorem exists_translation_band_product :
     ∃ e : ({x : ℝ // id x = 0} × Icc (0 : ℝ) 1) ≃ₜ {x : ℝ // id x ∈ Icc (0 : ℝ) 1},
       ∀ p, (e p : ℝ) = p.2 := by
-  obtain ⟨-, -, e, -, -, -, heη, -⟩ := exists_hittingTime_band_product (X := ℝ)
-    (Φ := fun t x => t + x) (continuous_fst.add continuous_snd) (fun x => zero_add x)
+  obtain ⟨-, -, e, -, -, -, heη, -⟩ :=
+    DifferentialGeometry.Topology.Flow.FlowBand.exists_hittingTime_product (X := ℝ)
+      (Φ := fun t x => t + x) (continuous_fst.add continuous_snd) (fun x => zero_add x)
     (fun s t x => add_assoc s t x) (η := id) continuous_id isOpen_univ (a := 0) (b := 1) (c := 0)
     (κ := 1) one_pos ⟨le_rfl, zero_le_one⟩ (subset_univ _)
     (fun x t _ _ => by simp only [id, one_mul]; linarith)

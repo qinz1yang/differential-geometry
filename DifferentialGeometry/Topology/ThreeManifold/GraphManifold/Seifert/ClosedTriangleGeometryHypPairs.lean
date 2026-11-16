@@ -74,7 +74,7 @@ variable (K : HypDatum)
 theorem eq_deck_of {y y' : ModelCoordinates} (hp : hb y' = hb y) {n : ℤ}
     (h2 : y' 2 / K.ℓ = y 2 / K.ℓ + n) : y' = K.deck n y := by
   apply modelCoordinates_ext
-  · rw [K.planeOf_deck, ← hypDiscInv_hypDisc (planeOf y'), ← hypDiscInv_hypDisc (planeOf y)]
+  · rw [K.planeOf_deck, ← Complex.poincareDiskInv_poincareDisk (planeOf y'), ← Complex.poincareDiskInv_poincareDisk (planeOf y)]
     exact congrArg Complex.poincareDiskInv hp
   · rw [K.two_deck]
     have hℓ := K.ℓ_ne
@@ -85,7 +85,7 @@ theorem screwOne_vertex {y : ModelCoordinates} (hy : hb y = K.σ.vertexOne) :
     hb (K.screwOne y) = K.σ.vertexOne ∧ K.screwOne y 2 = y 2 - K.ℓ * K.q₁ / K.σ.p₁ := by
   have h1 : hb (K.screwOne y) = K.σ.vertexOne := by
     by_contra hne
-    apply DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.rotOne_ne_zero K.hσ (norm_hypDisc_lt_one _) hne
+    apply DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.rotOne_ne_zero K.hσ (Complex.norm_poincareDisk_lt_one _) hne
     change K.σ.rotOne (hb (K.screwOne y)) = 0
     rw [K.rotOne_screwOne, hy, rotOne_vertexOne K.hσ, mul_zero]
   refine ⟨h1, ?_⟩
@@ -96,7 +96,7 @@ theorem screwTwo_vertex {y : ModelCoordinates} (hy : hb y = K.σ.vertexTwo) :
     hb (K.screwTwo y) = K.σ.vertexTwo ∧ K.screwTwo y 2 = y 2 - K.ℓ * K.q₂ / K.σ.p₂ := by
   have h1 : hb (K.screwTwo y) = K.σ.vertexTwo := by
     by_contra hne
-    apply HypFold.rotTwo_ne_zero_of_ne K.hσ (norm_hypDisc_lt_one _) hne
+    apply HypFold.rotTwo_ne_zero_of_ne K.hσ (Complex.norm_poincareDisk_lt_one _) hne
     change K.σ.rotTwo (hb (K.screwTwo y)) = 0
     rw [K.rotTwo_screwTwo, hy, HypFold.rotTwo_vertexTwo K.hσ, mul_zero]
   refine ⟨h1, ?_⟩
@@ -358,8 +358,8 @@ theorem rotOne_injOn {a b : ℂ} (ha : ‖a‖ < 1) (hb' : ‖b‖ < 1) (h : K.�
 
 theorem hb_screwOne_of_wallTwo {x : ModelCoordinates} (hw : K.σ.wallSide 2 (hb x) = 0) :
     hb (K.screwOne x) = K.σ.refl 1 (hb x) := by
-  have hz : ‖hb x‖ < 1 := norm_hypDisc_lt_one _
-  apply rotOne_injOn K (norm_hypDisc_lt_one _) (HypFold.norm_refl_lt_one K.hσ 1 hz)
+  have hz : ‖hb x‖ < 1 := Complex.norm_poincareDisk_lt_one _
+  apply rotOne_injOn K (Complex.norm_poincareDisk_lt_one _) (HypFold.norm_refl_lt_one K.hσ 1 hz)
   change K.σ.rotOne (hb (K.screwOne x)) = _
   rw [K.rotOne_screwOne, HypFold.rotOne_refl_one K.hσ]
   set w := K.σ.rotOne (hb x)

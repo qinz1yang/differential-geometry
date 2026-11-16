@@ -74,7 +74,7 @@ theorem micro_slice_scalar_bound_thetaL (Hp : DifferentialGeometry.RicciFlow.Lon
   obtain ⟨p, hpd, hpn, hpf, hpc, hRp', hζp, hmp, recs, hlink⟩ := hT₅ (sliceIndex F s)
   have hRp : Rrad ≤ p.modelRadius := (le_max_left _ _).trans hRp'
   have hcan : ∀ i hi b, ((recs i hi).static b).hasCanonicalWindow := fun i hi b =>
-    linkedCanonicalWindow_hasCanonicalWindow_O2 _ (hlink i hi b)
+    linkedCanonicalWindow_hasCanonicalWindow _ (hlink i hi b)
   let H₀ := F.tower.history (sliceIndex F s)
   let k := sliceStage F s
   let records : ∀ i : Fin (sliceHistory F s).eventCount,

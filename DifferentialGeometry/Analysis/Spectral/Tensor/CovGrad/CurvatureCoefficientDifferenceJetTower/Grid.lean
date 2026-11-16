@@ -828,7 +828,7 @@ lemma antidiagonalTupleGrid_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (j 
     have hnn' : n + n' < j + k + 1 := by
       rw [Finset.mem_range] at hn hn'
       omega
-    exact Combinatorics.prodTerm_le_antidiagonalTupleGrid b hb (j + k) (n + n') hnn' _ hmem
+    exact Combinatorics.prodTerm_le_compositionGrid b hb (j + k) (n + n') hnn' _ hmem
   calc Combinatorics.compositionGrid b j * Combinatorics.compositionGrid b k
       = ∑ n ∈ Finset.range (j + 1), ∑ e ∈ Finset.Nat.antidiagonalTuple n j,
           ((∏ m : Fin n, b (e m)) * Combinatorics.compositionGrid b k) := by

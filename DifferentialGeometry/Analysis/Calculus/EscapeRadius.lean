@@ -38,7 +38,55 @@ theorem abs_sub_lt_div_of_escape_radius_bounds {R d : ℝ} {k : ℕ} (hR : 0 < R
   rw [abs_lt]
   constructor <;> linarith
 
-theorem exists_subsequence_tendsto_distance_curvature_atTop {M : ℕ → Type u}
+private theorem nonneg_of_unbounded_beyond {M : ℕ → Type u}
+    (distance curvature : ∀ i, M i → ℝ) (hdist_nonneg : ∀ i y, 0 ≤ distance i y)
+    {radius : ℝ}
+    (h : ∀ r : ℝ, radius < r → ∀ C : ℝ, ∃ i : ℕ, ∃ y : M i,
+      distance i y < r ∧ C < curvature i y) : 0 ≤ radius := by
+  by_contra hcon
+  have hlt : radius < 0 := lt_of_not_ge hcon
+  obtain ⟨i, y, hy, _⟩ := h (radius / 2) (by linarith) 0
+  have h0 : 0 ≤ distance i y := hdist_nonneg i y
+  linarith
+
+theorem exists_escapeRadius_of_unbounded_at_distance
+    {M : ℕ → Type u} (distance curvature : ∀ i, M i → ℝ)
+    (hdist_nonneg : ∀ i y, 0 ≤ distance i y) {rho : ℝ}
+    (hnot : ∀ C : ℝ, ∃ i : ℕ, ∃ y : M i, distance i y ≤ rho ∧ C < curvature i y) :
+    ∃ R : ℝ, 0 ≤ R ∧
+      (∀ r, 0 < r → r < R → ∃ C, ∀ i y, distance i y < r → curvature i y ≤ C) ∧
+      (∀ r, R < r → ∀ C, ∃ i y, distance i y < r ∧ C < curvature i y) := by
+  classical
+  let S : Set ℝ := {r : ℝ | ∃ C : ℝ, ∀ i : ℕ, ∀ y : M i,
+    distance i y < r → curvature i y ≤ C}
+  have hS0 : (0 : ℝ) ∈ S := by
+    refine ⟨0, fun i y hy => ?_⟩
+    have h0 : 0 ≤ distance i y := hdist_nonneg i y
+    linarith
+  have hSne : S.Nonempty := ⟨0, hS0⟩
+  have hSbdd : BddAbove S := by
+    refine ⟨rho, fun r hr => le_of_not_gt fun hlt => ?_⟩
+    obtain ⟨C, hC⟩ := hr
+    obtain ⟨i, y, hd, hcs⟩ := hnot C
+    exact absurd (hC i y (lt_of_le_of_lt hd hlt)) (not_le.mpr hcs)
+  let R : ℝ := sSup S
+  have hinner : ∀ r, 0 < r → r < R → ∃ C, ∀ i y, distance i y < r → curvature i y ≤ C := by
+    intro r _ hlt
+    obtain ⟨s, hs, hrs⟩ := (lt_csSup_iff hSbdd hSne).mp hlt
+    obtain ⟨C, hC⟩ := hs
+    exact ⟨C, fun i y hy => hC i y (lt_trans hy hrs)⟩
+  have houter : ∀ r, R < r → ∀ C, ∃ i y, distance i y < r ∧ C < curvature i y := by
+    intro r hlt C
+    by_contra hcon
+    have hmem : r ∈ S := by
+      refine ⟨C, fun i y hy => ?_⟩
+      by_contra hgt
+      exact hcon ⟨i, y, hy, lt_of_not_ge hgt⟩
+    exact absurd (le_csSup hSbdd hmem) (not_le.mpr hlt)
+  exact ⟨R, nonneg_of_unbounded_beyond distance curvature hdist_nonneg houter,
+    hinner, houter⟩
+
+theorem exists_subsequence_escape_points {M : ℕ → Type u}
     (distance curvature : ∀ i : ℕ, M i → ℝ) {R : ℝ} (hR : 0 < R)
     (hinner : ∀ r : ℝ, 0 < r → r < R → ∃ C : ℝ, ∀ i : ℕ, ∀ y : M i,
       distance i y < r → curvature i y ≤ C)
@@ -157,68 +205,5 @@ theorem exists_subsequence_tendsto_distance_curvature_atTop {M : ℕ → Type u}
     rwa [Real.dist_eq]
   · refine tendsto_atTop_atTop.mpr (fun b => ⟨Nat.ceil b, fun k hk => ?_⟩)
     exact le_trans (Nat.le_ceil b) (le_trans (by exact_mod_cast hk) (le_of_lt (hpts k).2.2))
-
-private theorem nonneg_of_unbounded_beyond {M : ℕ → Type u}
-    (distance curvature : ∀ i, M i → ℝ) (hdist_nonneg : ∀ i y, 0 ≤ distance i y)
-    {radius : ℝ}
-    (h : ∀ r : ℝ, radius < r → ∀ C : ℝ, ∃ i : ℕ, ∃ y : M i,
-      distance i y < r ∧ C < curvature i y) : 0 ≤ radius := by
-  by_contra hcon
-  have hlt : radius < 0 := lt_of_not_ge hcon
-  obtain ⟨i, y, hy, _⟩ := h (radius / 2) (by linarith) 0
-  have h0 : 0 ≤ distance i y := hdist_nonneg i y
-  linarith
-
-theorem exists_escapeRadius_of_unbounded_at_distance
-    {M : ℕ → Type u} (distance curvature : ∀ i, M i → ℝ)
-    (hdist_nonneg : ∀ i y, 0 ≤ distance i y) {rho : ℝ}
-    (hnot : ∀ C : ℝ, ∃ i : ℕ, ∃ y : M i, distance i y ≤ rho ∧ C < curvature i y) :
-    ∃ R : ℝ, 0 ≤ R ∧
-      (∀ r, 0 < r → r < R → ∃ C, ∀ i y, distance i y < r → curvature i y ≤ C) ∧
-      (∀ r, R < r → ∀ C, ∃ i y, distance i y < r ∧ C < curvature i y) := by
-  classical
-  let S : Set ℝ := {r : ℝ | ∃ C : ℝ, ∀ i : ℕ, ∀ y : M i,
-    distance i y < r → curvature i y ≤ C}
-  have hS0 : (0 : ℝ) ∈ S := by
-    refine ⟨0, fun i y hy => ?_⟩
-    have h0 : 0 ≤ distance i y := hdist_nonneg i y
-    linarith
-  have hSne : S.Nonempty := ⟨0, hS0⟩
-  have hSbdd : BddAbove S := by
-    refine ⟨rho, fun r hr => le_of_not_gt fun hlt => ?_⟩
-    obtain ⟨C, hC⟩ := hr
-    obtain ⟨i, y, hd, hcs⟩ := hnot C
-    exact absurd (hC i y (lt_of_le_of_lt hd hlt)) (not_le.mpr hcs)
-  let R : ℝ := sSup S
-  have hinner : ∀ r, 0 < r → r < R → ∃ C, ∀ i y, distance i y < r → curvature i y ≤ C := by
-    intro r _ hlt
-    obtain ⟨s, hs, hrs⟩ := (lt_csSup_iff hSbdd hSne).mp hlt
-    obtain ⟨C, hC⟩ := hs
-    exact ⟨C, fun i y hy => hC i y (lt_trans hy hrs)⟩
-  have houter : ∀ r, R < r → ∀ C, ∃ i y, distance i y < r ∧ C < curvature i y := by
-    intro r hlt C
-    by_contra hcon
-    have hmem : r ∈ S := by
-      refine ⟨C, fun i y hy => ?_⟩
-      by_contra hgt
-      exact hcon ⟨i, y, hy, lt_of_not_ge hgt⟩
-    exact absurd (le_csSup hSbdd hmem) (not_le.mpr hlt)
-  exact ⟨R, nonneg_of_unbounded_beyond distance curvature hdist_nonneg houter,
-    hinner, houter⟩
-
-theorem exists_subsequence_escape_points {M : ℕ → Type u}
-    (distance curvature : ∀ i : ℕ, M i → ℝ) {R : ℝ} (hR : 0 < R)
-    (hinner : ∀ r : ℝ, 0 < r → r < R → ∃ C : ℝ, ∀ i : ℕ, ∀ y : M i,
-      distance i y < r → curvature i y ≤ C)
-    (houter : ∀ r : ℝ, R < r → ∀ C : ℝ, ∃ i : ℕ, ∃ y : M i,
-      distance i y < r ∧ C < curvature i y)
-    (hprefix : ∀ N : ℕ, ∃ C : ℝ, ∀ i : ℕ, i < N → ∀ y : M i,
-      curvature i y ≤ C) :
-    ∃ (subseq : ℕ → ℕ), StrictMono subseq ∧ ∃ points : ∀ k : ℕ, M (subseq k),
-      Tendsto (fun k : ℕ => distance (subseq k) (points k))
-        atTop (nhds R) ∧
-      Tendsto (fun k : ℕ => curvature (subseq k) (points k))
-        atTop atTop :=
-  exists_subsequence_tendsto_distance_curvature_atTop distance curvature hR hinner houter hprefix
 
 end DifferentialGeometry.Analysis

@@ -183,11 +183,11 @@ theorem tubeThree_screwThree (x : ModelCoordinates) :
 
 theorem screwOne_mem_discOne {x : ModelCoordinates} (hd : hb x ∈ discOne K.D) :
     hb (K.screwOne x) ∈ discOne K.D :=
-  ⟨norm_hypDisc_lt_one _, by rw [K.rotOne_screwOne, norm_circle_mul]; exact hd.2⟩
+  ⟨Complex.norm_poincareDisk_lt_one _, by rw [K.rotOne_screwOne, norm_circle_mul]; exact hd.2⟩
 
 theorem screwTwo_mem_discTwo {x : ModelCoordinates} (hd : hb x ∈ discTwo K.D) :
     hb (K.screwTwo x) ∈ discTwo K.D :=
-  ⟨norm_hypDisc_lt_one _, by rw [K.rotTwo_screwTwo, norm_circle_mul]; exact hd.2⟩
+  ⟨Complex.norm_poincareDisk_lt_one _, by rw [K.rotTwo_screwTwo, norm_circle_mul]; exact hd.2⟩
 
 theorem screwThree_mem_discThree {x : ModelCoordinates} (hd : hb x ∈ discThree K.D) :
     hb (K.screwThree x) ∈ discThree K.D := by
@@ -262,10 +262,10 @@ theorem rotTwo_conj_refl_two {z : ℂ} (hz : ‖z‖ < 1) :
 
 theorem hb_screwTwo_symm (y : ModelCoordinates) :
     hb (K.screwTwo.symm y) = conj (K.σ.refl 2 (hb y)) := by
-  have hy1 : ‖hb y‖ < 1 := norm_hypDisc_lt_one _
+  have hy1 : ‖hb y‖ < 1 := Complex.norm_poincareDisk_lt_one _
   have h := K.rotTwo_screwTwo (K.screwTwo.symm y)
   rw [Diffeomorph.apply_symm_apply] at h
-  apply K.rotTwo_injOn (norm_hypDisc_lt_one _)
+  apply K.rotTwo_injOn (Complex.norm_poincareDisk_lt_one _)
     (by rw [Complex.norm_conj]; exact HypFold.norm_refl_lt_one K.hσ 2 hy1)
   rw [K.rotTwo_conj_refl_two hy1, h, ← mul_assoc, ← Circle.coe_mul, ← Circle.exp_add,
     show 2 * Real.pi / K.σ.p₂ + -2 * Real.pi / K.σ.p₂ = 0 by ring, Circle.exp_zero,

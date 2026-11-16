@@ -90,18 +90,6 @@ section VectorTarget
 
 variable {V : Type*} [NormedAddCommGroup V] [ProperSpace V]
 
-omit [SigmaCompactSpace X] [T2Space X] in
-theorem arzelaAscoli_isCompact_closure
-    (f : Nat -> C(X, V))
-    (hequi : Equicontinuous (fun k => (f k : X -> V)))
-    (hbdd : forall x : X, exists M : Real, forall k : Nat, ‖f k x‖ <= M) :
-    IsCompact (closure (Set.range f : Set C(X, V))) := by
-  apply DifferentialGeometry.Analysis.arzela_ascoli_isCompact_closure_of_pointwise_compact f hequi
-  intro x
-  obtain ⟨B, hB⟩ := hbdd x
-  exact ⟨Metric.closedBall 0 B, isCompact_closedBall 0 B,
-    fun k => mem_closedBall_zero_iff.mpr (hB k)⟩
-
 omit [T2Space X] in
 theorem arzelaAscoli_subseq_vec
     (f : Nat -> C(X, V))
@@ -148,8 +136,18 @@ theorem arzela_subseq_compact
       ((ContinuousMap.tendsto_iff_forall_isCompact_tendstoUniformlyOn.mp hconv)
         univ isCompact_univ)⟩
 
-alias arzela_ascoli_isCompact_closure :=
-  CheegerGromovCompactness.arzelaAscoli_isCompact_closure
+theorem arzela_ascoli_isCompact_closure
+    {X : Type*} [TopologicalSpace X] [LocallyCompactSpace X]
+    {V : Type*} [NormedAddCommGroup V] [ProperSpace V]
+    (f : Nat -> C(X, V))
+    (hequi : Equicontinuous (fun k => (f k : X -> V)))
+    (hbdd : forall x : X, exists M : Real, forall k : Nat, ‖f k x‖ <= M) :
+    IsCompact (closure (Set.range f : Set C(X, V))) := by
+  apply DifferentialGeometry.Analysis.arzela_ascoli_isCompact_closure_of_pointwise_compact f hequi
+  intro x
+  obtain ⟨B, hB⟩ := hbdd x
+  exact ⟨Metric.closedBall 0 B, isCompact_closedBall 0 B,
+    fun k => mem_closedBall_zero_iff.mpr (hB k)⟩
 
 end DifferentialGeometry.Analysis
 

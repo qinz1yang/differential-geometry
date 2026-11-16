@@ -54,13 +54,6 @@ section Cylinders
 
 variable {V : Type*} [NormedAddCommGroup V]
 
-theorem earlyFluxCylinder_subset {t : ℝ} (ht : 0 ≤ t) (x : V) :
-    earlyCylinder t x ⊆ Euclidean.kochLammCylinder x (heatScale t) := by
-  rintro z ⟨hzs, hzx⟩
-  refine ⟨⟨hzs.1, ?_⟩, hzx⟩
-  have hhalf : t / 2 ≤ t := by linarith
-  simpa [heatScale, Real.sq_sqrt ht] using hzs.2.trans hhalf
-
 variable [MeasurableSpace V] [BorelSpace V]
 
 theorem earlyFluxCylinder_measurable (t : ℝ) (x : V) :
@@ -157,7 +150,7 @@ theorem earlyFlux_l1 {T t : ℝ} {C : ℝ≥0∞}
     calc
       (∫⁻ z, ENNReal.ofReal (‖f z‖ ^ 2) ∂μ) ≤
           gradientCarlesonMass f x (heatScale t) := by
-        exact lintegral_mono_set (earlyFluxCylinder_subset ht.le x)
+        exact lintegral_mono_set (earlyCylinder_subset ht.le x)
       _ ≤ C * ENNReal.ofReal
           ((heatScale t) ^ Module.finrank ℝ V) :=
         hsrc.bound x (heatScale t) (heatScale_pos ht) hscaleT

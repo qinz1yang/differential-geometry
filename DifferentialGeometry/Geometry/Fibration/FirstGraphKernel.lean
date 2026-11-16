@@ -121,29 +121,6 @@ theorem affine_comp_bounds {W : F' → G} (hW : ContDiff ℝ 2 W) {B c : ℝ} (h
           mul_le_mul (h2 _) hA2 (sq_nonneg _) hB
       _ = c ^ 2 * B := mul_comm _ _
 
-theorem clm_comp_derivative_bounds {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
-    (L : G →L[ℝ] H) (hL : ‖L‖ ≤ 1) {h : E → G} (hh : ContDiff ℝ 2 h) {B : ℝ}
-    (h1 : ∀ y, ‖fderiv ℝ h y‖ ≤ B) (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ h) y‖ ≤ B) (a : E) :
-    ‖fderiv ℝ (L ∘ h) a‖ ≤ B ∧ ‖fderiv ℝ (fderiv ℝ (L ∘ h)) a‖ ≤ B := by
-  have hhd : Differentiable ℝ h := hh.differentiable (by norm_num)
-  have hDh : Differentiable ℝ (fderiv ℝ h) :=
-    ((contDiff_succ_iff_fderiv (n := 1)).mp hh).2.2.differentiable (by norm_num)
-  have hDL : fderiv ℝ L = fun _ => L := funext fun y => L.fderiv
-  have hDDL : fderiv ℝ (fderiv ℝ L) (h a) = 0 := by
-    rw [hDL]
-    exact fderiv_const_apply L
-  have hB : 0 ≤ B := (norm_nonneg _).trans (h1 a)
-  constructor
-  · rw [fderiv_comp a L.differentiableAt (hhd a), L.fderiv]
-    exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
-      ((mul_le_mul hL (h1 a) (norm_nonneg _) zero_le_one).trans (by linarith))
-  · have hDLd : DifferentiableAt ℝ (fderiv ℝ L) (h a) := by
-      rw [hDL]
-      exact differentiableAt_const L
-    refine (norm_second_fderiv_comp_le L.differentiable hhd hDLd (hDh a)).trans ?_
-    rw [hDDL, norm_zero, zero_mul, zero_add, L.fderiv]
-    exact (mul_le_mul hL (h2 a) (norm_nonneg _) zero_le_one).trans (by linarith)
-
 theorem comp_c1_pointwise {W : F' → G} (hW : ContDiff ℝ 2 W) {A₁ A₂ ε L ν : ℝ}
     (h1 : ∀ y, ‖fderiv ℝ W y‖ ≤ A₁) (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ W) y‖ ≤ A₂)
     (y₁ y₂ d₁ d₂ : F') (hy : ‖y₁ - y₂‖ ≤ ε) (hd : ‖d₁ - d₂‖ ≤ ε * ν) (hd₂ : ‖d₂‖ ≤ L * ν) :

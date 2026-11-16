@@ -310,7 +310,7 @@ def pieceDiffeo : T.pieceSet ≃ₘ⟮𝓡∂ 3, (𝓡∂ 2).prod (𝓡 1)⟯ Un
       rw [T.discValue_cover hne, twistDiscValue, h2, h1, discRotate_val, ← mul_assoc,
         circle_zpow_neg_mul_cancel, one_mul]
     · change T.fiberValue (T.cover (sectionPoint e d (Circle.circleRootOf p t))) = t
-      rw [T.fiberValue_cover hne, twistFiberValue, h2, circleRootOf_pow]
+      rw [T.fiberValue_cover hne, twistFiberValue, h2, DifferentialGeometry.Circle.circleRootOf_pow]
   contMDiff_toFun := by
     refine ContMDiff.prodMk ?_ ?_
     · have h : ContMDiff (𝓡∂ 3) (𝓡∂ 2) ∞ (fun w : T.pieceSet => (T.toDiscCircle w).1.down) := by

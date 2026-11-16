@@ -58,8 +58,6 @@ variable {m : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local notation "V" => EuclideanSpace ℝ (Fin (m + 1))
 local notation "W" => EuclideanSpace ℝ (Fin (Module.finrank ℝ V))
 
-local instance WeakEquation.instT2SpaceEuclideanSpaceRealFinHAddNatOfNat_differentialGeometry : T2Space V := inferInstance
-
 theorem exists_closedCell_lp_weighted_weak_equation
     (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
     (Φ : PartialDiffeomorph (𝓡 (m + 1)) I V M ∞)

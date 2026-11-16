@@ -413,7 +413,7 @@ theorem liftP_eq_outerFwd_tubeThree {x : ModelCoordinates} (hd : hb x ∈ discTh
   linear_combination (-(Real.pi * K.ℓ) - K.σ.p₃ * K.ℓ * arg z) * hk
 
 theorem hb_reflectMap (c : ℝ) (x : ModelCoordinates) : hb (reflectMap c x) = conj (hb x) := by
-  rw [hb, planeOf_reflectMap, hypDisc_conj]
+  rw [hb, planeOf_reflectMap, Complex.poincareDisk_conj]
   rfl
 
 theorem liftM_eq_liftP {x : ModelCoordinates} (hV : hb x ∈ K.D.V 0)
@@ -563,7 +563,7 @@ def rotThreeInv (x : ModelCoordinates) : ModelCoordinates :=
 
 theorem hb_rotThreeInv (x : ModelCoordinates) :
     hb (K.rotThreeInv x) = K.σ.refl 1 (conj (hb x)) := by
-  rw [rotThreeInv, hb, planeOf_ofPlane, hypDisc_mul_circle]
+  rw [rotThreeInv, hb, planeOf_ofPlane, Complex.poincareDisk_mul_circle]
   change (Circle.exp (2 * K.σ.θ₃) : ℂ) * hb x = exp (2 * (K.σ.θ₃ : ℂ) * I) * conj (conj (hb x))
   rw [Complex.conj_conj, Circle.coe_exp]
   push_cast

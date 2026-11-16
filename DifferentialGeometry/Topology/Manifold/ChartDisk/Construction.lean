@@ -171,111 +171,16 @@ theorem smoothTransition_deriv_pos {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
     positivity
   positivity
 
-theorem diskProfile_contDiff (R : ℝ) : ContDiff ℝ ∞ (DifferentialGeometry.Analysis.twoCenterProfile R) :=
-  (Real.smoothTransition.contDiff (n := ⊤)).comp ((contDiff_const.sub contDiff_id).div_const R)
-
-theorem diskProfile_nonneg (R t : ℝ) : 0 ≤ DifferentialGeometry.Analysis.twoCenterProfile R t := Real.smoothTransition.nonneg _
-
-theorem diskProfile_le_one (R t : ℝ) : DifferentialGeometry.Analysis.twoCenterProfile R t ≤ 1 := Real.smoothTransition.le_one _
-
-theorem diskProfile_eq_one {R t : ℝ} (hR : 0 < R) (ht : t ≤ R / 2) : DifferentialGeometry.Analysis.twoCenterProfile R t = 1 := by
-  apply Real.smoothTransition.one_of_one_le
-  rw [le_div_iff₀ hR]
-  linarith
-
-theorem diskProfile_eq_zero {R t : ℝ} (hR : 0 < R) (ht : 3 / 2 * R ≤ t) : DifferentialGeometry.Analysis.twoCenterProfile R t = 0 := by
-  apply Real.smoothTransition.zero_of_nonpos
-  exact div_nonpos_of_nonpos_of_nonneg (by linarith) hR.le
-
-theorem diskProfile_lt_half_iff {R t : ℝ} (hR : 0 < R) : DifferentialGeometry.Analysis.twoCenterProfile R t < 1 / 2 ↔ R < t := by
-  by_cases h1 : t ≤ R / 2
-  · rw [diskProfile_eq_one hR h1]
-    constructor
-    · intro h; norm_num at h
-    · intro h; linarith
-  by_cases h2 : 3 / 2 * R ≤ t
-  · rw [diskProfile_eq_zero hR h2]
-    constructor
-    · intro _; linarith
-    · intro _; norm_num
-  rw [not_le] at h1 h2
-  have hu0 : 0 ≤ (3 / 2 * R - t) / R := div_nonneg (by linarith) hR.le
-  have hu1 : (3 / 2 * R - t) / R ≤ 1 := by rw [div_le_iff₀ hR]; linarith
-  have key : DifferentialGeometry.Analysis.twoCenterProfile R t < 1 / 2 ↔ (3 / 2 * R - t) / R < 1 / 2 := by
-    conv_lhs => rw [← DifferentialGeometry.Analysis.smoothTransition_half]
-    exact Analysis.smoothTransition_strictMonoOn.lt_iff_lt ⟨hu0, hu1⟩ (by norm_num)
-  rw [key, div_lt_iff₀ hR]
-  constructor <;> intro h <;> linarith
-
-theorem half_lt_diskProfile_iff {R t : ℝ} (hR : 0 < R) : 1 / 2 < DifferentialGeometry.Analysis.twoCenterProfile R t ↔ t < R := by
-  by_cases h1 : t ≤ R / 2
-  · rw [diskProfile_eq_one hR h1]
-    constructor
-    · intro _; linarith
-    · intro _; norm_num
-  by_cases h2 : 3 / 2 * R ≤ t
-  · rw [diskProfile_eq_zero hR h2]
-    constructor
-    · intro h; norm_num at h
-    · intro h; linarith
-  rw [not_le] at h1 h2
-  have hu0 : 0 ≤ (3 / 2 * R - t) / R := div_nonneg (by linarith) hR.le
-  have hu1 : (3 / 2 * R - t) / R ≤ 1 := by rw [div_le_iff₀ hR]; linarith
-  have key : 1 / 2 < DifferentialGeometry.Analysis.twoCenterProfile R t ↔ 1 / 2 < (3 / 2 * R - t) / R := by
-    conv_lhs => rw [← DifferentialGeometry.Analysis.smoothTransition_half]
-    exact Analysis.smoothTransition_strictMonoOn.lt_iff_lt (by norm_num) ⟨hu0, hu1⟩
-  rw [key, lt_div_iff₀ hR]
-  constructor <;> intro h <;> linarith
-
-theorem diskProfile_eq_half_iff {R t : ℝ} (hR : 0 < R) : DifferentialGeometry.Analysis.twoCenterProfile R t = 1 / 2 ↔ t = R := by
-  constructor
-  · intro h
-    have h1 : ¬ R < t := by rw [← diskProfile_lt_half_iff hR, h]; exact lt_irrefl _
-    have h2 : ¬ t < R := by rw [← half_lt_diskProfile_iff hR, h]; exact lt_irrefl _
-    exact le_antisymm (not_lt.1 h1) (not_lt.1 h2)
-  · intro h
-    have h1 : ¬ DifferentialGeometry.Analysis.twoCenterProfile R t < 1 / 2 := by rw [diskProfile_lt_half_iff hR, h]; exact lt_irrefl _
-    have h2 : ¬ 1 / 2 < DifferentialGeometry.Analysis.twoCenterProfile R t := by
-      rw [half_lt_diskProfile_iff hR, h]; exact lt_irrefl _
-    exact le_antisymm (not_lt.1 h2) (not_lt.1 h1)
-
-theorem half_le_diskProfile_iff {R t : ℝ} (hR : 0 < R) : 1 / 2 ≤ DifferentialGeometry.Analysis.twoCenterProfile R t ↔ t ≤ R := by
-  rw [← not_lt, diskProfile_lt_half_iff hR, not_lt]
-
-theorem diskProfile_le_half_iff {R t : ℝ} (hR : 0 < R) : DifferentialGeometry.Analysis.twoCenterProfile R t ≤ 1 / 2 ↔ R ≤ t := by
-  rw [← not_lt, half_lt_diskProfile_iff hR, not_lt]
-
-theorem diskProfile_hasDerivAt_neg {R : ℝ} (hR : 0 < R) :
-    ∃ d : ℝ, d < 0 ∧ HasDerivAt (DifferentialGeometry.Analysis.twoCenterProfile R) d R := by
-  have hlin : HasDerivAt (fun t : ℝ => (3 / 2 * R - t) / R) ((-1) / R) R :=
-    ((hasDerivAt_id R).const_sub (3 / 2 * R)).div_const R
-  have hpt : (3 / 2 * R - R) / R = 1 / 2 := by field_simp; ring
-  have hD := smoothTransition_hasDerivAt (1 / 2 : ℝ)
-  have hDpos : 0 < deriv Real.smoothTransition (1 / 2) :=
-    smoothTransition_deriv_pos (by norm_num) (by norm_num)
-  rw [hD.deriv] at hDpos
-  have hD' : HasDerivAt Real.smoothTransition
-      ((expNegInvGlue (1 / 2) * expNegInvGlue (1 - 1 / 2) *
-        ((1 / 2 : ℝ)⁻¹ ^ 2 + (1 - 1 / 2)⁻¹ ^ 2)) /
-        (expNegInvGlue (1 / 2) + expNegInvGlue (1 - 1 / 2)) ^ 2)
-      ((fun t : ℝ => (3 / 2 * R - t) / R) R) := by
-    simp only [hpt]
-    exact hD
-  refine ⟨_, ?_, HasDerivAt.comp (h := fun t : ℝ => (3 / 2 * R - t) / R) R hD' hlin⟩
-  have : (-1 : ℝ) / R < 0 := by
-    rw [div_neg_iff]; right; exact ⟨by norm_num, hR⟩
-  exact mul_neg_of_pos_of_neg hDpos this
-
 noncomputable def radialBump (c : EuclideanSpace ℝ (Fin n)) (R : ℝ)
     (y : EuclideanSpace ℝ (Fin n)) : ℝ :=
   DifferentialGeometry.Analysis.twoCenterProfile R ‖y - c‖
 
 theorem radialBump_nonneg (c : EuclideanSpace ℝ (Fin n)) (R : ℝ) (y : EuclideanSpace ℝ (Fin n)) :
-    0 ≤ radialBump c R y := diskProfile_nonneg _ _
+    0 ≤ radialBump c R y := Analysis.twoCenterProfile_nonneg _ _
 
 theorem radialBump_eq_zero {c : EuclideanSpace ℝ (Fin n)} {R : ℝ} (hR : 0 < R)
     {y : EuclideanSpace ℝ (Fin n)} (hy : 3 / 2 * R ≤ ‖y - c‖) : radialBump c R y = 0 :=
-  diskProfile_eq_zero hR hy
+  Analysis.twoCenterProfile_eq_zero hR hy
 
 theorem radialBump_contDiff (c : EuclideanSpace ℝ (Fin n)) {R : ℝ} (hR : 0 < R) :
     ContDiff ℝ ∞ (radialBump c R) := by
@@ -286,10 +191,10 @@ theorem radialBump_contDiff (c : EuclideanSpace ℝ (Fin n)) {R : ℝ} (hR : 0 <
       have hmem : ball c (R / 2) ∈ 𝓝 y := by
         rw [hy]; exact ball_mem_nhds c (by linarith)
       filter_upwards [hmem] with z hz
-      exact diskProfile_eq_one hR (mem_ball_iff_norm.1 hz).le
+      exact Analysis.twoCenterProfile_eq_one hR (mem_ball_iff_norm.1 hz).le
     exact contDiffAt_const.congr_of_eventuallyEq hev
   · have hne : y - c ≠ 0 := sub_ne_zero.2 hy
-    exact (diskProfile_contDiff R).contDiffAt.comp y
+    exact (Analysis.twoCenterProfile_contDiff R).contDiffAt.comp y
       ((contDiffAt_norm ℝ hne).comp y (contDiffAt_id.sub contDiffAt_const))
 
 noncomputable def twoBump (c₀ c₁ : EuclideanSpace ℝ (Fin n)) (R : ℝ)
@@ -334,7 +239,7 @@ theorem twoBump_lt_neg_half_iff {c₀ c₁ : EuclideanSpace ℝ (Fin n)} {R : �
     (hsep : 3 * R ≤ ‖c₀ - c₁‖) (y : EuclideanSpace ℝ (Fin n)) :
     twoBump c₀ c₁ R y < -1/2 ↔ ‖y - c₀‖ < R := by
   rcases twoBump_cases hR hsep y with ⟨_, h⟩ | ⟨h, h'⟩
-  · rw [h, ← half_lt_diskProfile_iff hR]
+  · rw [h, ← Analysis.twoCenterProfile_half_lt_iff hR]
     constructor <;> intro h <;> linarith
   · constructor
     · intro h''; linarith
@@ -344,7 +249,7 @@ theorem twoBump_eq_neg_half_iff {c₀ c₁ : EuclideanSpace ℝ (Fin n)} {R : �
     (hsep : 3 * R ≤ ‖c₀ - c₁‖) (y : EuclideanSpace ℝ (Fin n)) :
     twoBump c₀ c₁ R y = -1/2 ↔ ‖y - c₀‖ = R := by
   rcases twoBump_cases hR hsep y with ⟨_, h⟩ | ⟨h, h'⟩
-  · rw [h, ← diskProfile_eq_half_iff hR]
+  · rw [h, ← Analysis.twoCenterProfile_eq_half_iff hR]
     constructor <;> intro h <;> linarith
   · constructor
     · intro h''; linarith

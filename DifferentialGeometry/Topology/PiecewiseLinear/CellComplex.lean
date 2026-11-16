@@ -492,8 +492,8 @@ theorem derivedFaces_inter {f g : Finset E} (hf : f ∈ derivedFaces l P c)
   obtain ⟨d, hd, hne, rfl⟩ := hf
   obtain ⟨d', hd', hne', rfl⟩ := hg
   rintro x ⟨hxf, hxg⟩
-  obtain ⟨T, hTf, hTne, hxT⟩ := exists_openSimplex_of_mem_convexHull hxf
-  obtain ⟨T', hTg, hTne', hxT'⟩ := exists_openSimplex_of_mem_convexHull hxg
+  obtain ⟨T, hTf, hTne, hxT⟩ := DifferentialGeometry.Analysis.Convex.exists_openSimplex_of_mem_convexHull hxf
+  obtain ⟨T', hTg, hTne', hxT'⟩ := DifferentialGeometry.Analysis.Convex.exists_openSimplex_of_mem_convexHull hxg
   rw [← image_filter_mem_eq hTf] at hxT
   rw [← image_filter_mem_eq hTg] at hxT'
   have heT : (d.filter fun σ => c.point σ ∈ T).Nonempty := by

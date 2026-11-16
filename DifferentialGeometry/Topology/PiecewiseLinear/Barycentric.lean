@@ -71,10 +71,6 @@ theorem openSimplex_subset_convexHull (s : Finset E) :
   rintro x ⟨w, hw₀, hw₁, hwx⟩
   exact mem_convexHull_iff_exists_weights.mpr ⟨w, fun v hv => (hw₀ v hv).le, hw₁, hwx⟩
 
-theorem exists_openSimplex_of_mem_convexHull {s : Finset E} {x : E}
-    (hx : x ∈ convexHull ℝ (s : Set E)) : ∃ t ⊆ s, t.Nonempty ∧ x ∈ openSimplex t := by
-  exact DifferentialGeometry.Analysis.Convex.exists_openSimplex_of_mem_convexHull hx
-
 theorem subset_convexHull_of_mem_openSimplex {s t u : Finset E}
     (ht : AffineIndependent ℝ ((↑) : t → E)) (hu : u ⊆ t)
     (hs : (s : Set E) ⊆ convexHull ℝ (t : Set E)) {x : E} (hx : x ∈ openSimplex s)
@@ -130,14 +126,6 @@ theorem subset_convexHull_of_mem_openSimplex {s t u : Finset E}
   · exact (Finset.sum_subset hu fun q hq hqu => by
       rw [hμzero v hv q hq hqu, zero_smul]).trans (hμv v hv)
 
-theorem subset_of_mem_openSimplex_of_mem_convexHull {s t₁ t₂ : Finset E}
-    (hs : AffineIndependent ℝ ((↑) : s → E)) (ht₁ : t₁ ⊆ s) (ht₂ : t₂ ⊆ s) {x : E}
-    (hx₁ : x ∈ openSimplex t₁) (hx₂ : x ∈ convexHull ℝ (t₂ : Set E)) : t₁ ⊆ t₂ := by
-  have h := subset_convexHull_of_mem_openSimplex hs ht₂
-    ((subset_convexHull ℝ _).trans (convexHull_mono (Finset.coe_subset.mpr ht₁))) hx₁ hx₂
-  intro v hv
-  exact mem_of_mem_convexHull_of_affineIndependent hs ht₂ (ht₁ hv) (h (Finset.mem_coe.mpr hv))
-
 theorem eq_of_mem_openSimplex_of_mem_openSimplex {s t₁ t₂ : Finset E}
     (hs : AffineIndependent ℝ ((↑) : s → E)) (ht₁ : t₁ ⊆ s) (ht₂ : t₂ ⊆ s) {x : E}
     (hx₁ : x ∈ openSimplex t₁) (hx₂ : x ∈ openSimplex t₂) : t₁ = t₂ := by
@@ -155,7 +143,7 @@ hx₂⟩).symm
 theorem exists_face_mem_openSimplex (K : Geometry.SimplicialComplex ℝ E) {x : E}
     (hx : x ∈ K.space) : ∃ t ∈ K.faces, x ∈ openSimplex t := by
   obtain ⟨s, hs, hxs⟩ := K.mem_space_iff.mp hx
-  obtain ⟨t, hts, htne, hxt⟩ := exists_openSimplex_of_mem_convexHull hxs
+  obtain ⟨t, hts, htne, hxt⟩ := DifferentialGeometry.Analysis.Convex.exists_openSimplex_of_mem_convexHull hxs
   exact ⟨t, K.down_closed hs hts htne, hxt⟩
 
 theorem face_subset_of_mem_openSimplex_of_mem_convexHull (K : Geometry.SimplicialComplex ℝ E)
@@ -165,7 +153,7 @@ theorem face_subset_of_mem_openSimplex_of_mem_convexHull (K : Geometry.Simplicia
   have hx' : x ∈ convexHull ℝ ((t ∩ s : Finset E) : Set E) := by
     rw [Finset.coe_inter]
     exact K.inter_subset_convexHull ht hs ⟨openSimplex_subset_convexHull t hx, hxs⟩
-  exact (subset_of_mem_openSimplex_of_mem_convexHull (K.indep ht) (Finset.Subset.refl t)
+  exact (DifferentialGeometry.Analysis.Convex.subset_of_mem_openSimplex_of_mem_convexHull (K.indep ht) (Finset.Subset.refl t)
     Finset.inter_subset_left hx hx').trans Finset.inter_subset_right
 
 theorem face_eq_of_mem_openSimplex (K : Geometry.SimplicialComplex ℝ E) {t₁ t₂ : Finset E}

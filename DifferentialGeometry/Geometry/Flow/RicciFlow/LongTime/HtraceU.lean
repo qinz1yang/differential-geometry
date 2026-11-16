@@ -303,7 +303,7 @@ theorem htrace_U (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryPr
         have h' : T5 (mn n) ≤ (sliceHistory F (s n)).time i.succ := by linarith
         exact h'))
   have hcan : ∀ i hi b, ((records i hi).static b).hasCanonicalWindow := fun i hi b =>
-    linkedCanonicalWindow_hasCanonicalWindow_O2 _ (hlink _ _ b)
+    linkedCanonicalWindow_hasCanonicalWindow _ (hlink _ _ b)
   have hm0 : (0 : ℝ) ≤ (mn n : ℝ) := Nat.cast_nonneg _
   have hmodel : StandardCap.transitionEnd + 1 ≤ p.modelRadius := by linarith
   refine ⟨p, records, hcan, fun i hi b z => hsc _ hmodel (hζp.trans (min_le_right _ _)) hmp _

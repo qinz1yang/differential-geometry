@@ -98,8 +98,7 @@ theorem riemannianArea_comp_le
     (ae_restrict_of_ae (ae_riemannianAreaDensity_comp_le g h hu hf))
   simpa only [integral_const_mul, riemannianArea] using hi
 
-local instance : IsFiniteMeasure (volume.restrict (Metric.closedBall (0 : ℂ) 1)) :=
-  isFiniteMeasure_restrict.mpr (isCompact_closedBall (0 : ℂ) 1).measure_lt_top.ne
+attribute [local instance] DifferentialGeometry.Geometry.instIsFiniteMeasureComplexRestrictVolumeClosedBallOfNatReal_differentialGeometry
 
 theorem riemannianDiskArea_comp_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (h : SmoothRiemannianMetric 𝓘(ℝ, F) N)

@@ -67,7 +67,7 @@ lemma gradInner_leibniz_pointwise
             (Sobolev.H1.smoothMulH1Fun (I := I) (M := M) g ρα v).toFun x) -
         (gradRhoSqSmooth (I := I) (M := M) g ρα : M → ℝ) x * v.toFun x := by
   classical
-  have h_grad := gradFun_smoothScalarMulFun (I := I) (M := M) g ρα v x
+  have h_grad := DifferentialGeometry.Analysis.Sobolev.H1.gradFun_smoothMulH1Fun (I := I) (M := M) g ρα v x
   rw [h_grad]
   rw [ContinuousLinearMap.map_add, ContinuousLinearMap.map_smul,
     ContinuousLinearMap.map_smul]

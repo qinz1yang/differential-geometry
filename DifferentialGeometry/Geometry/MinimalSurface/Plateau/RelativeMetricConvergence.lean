@@ -72,14 +72,6 @@ theorem bilinear_bound : ∃ K : ℝ, 0 ≤ K ∧ ∀ (Φ : E →ₗ[ℝ] E →�
   exact bilinearForm_bound
 
 
-omit [FiniteDimensional ℝ E] in
-theorem chartMetricDiff_apply (H H' : SmoothRiemannianMetric 𝓘(ℝ, E) M)
-    (e : OpenPartialHomeomorph M E) (y ξ η : E) :
-    chartMetricDiffAt H H' e y ξ η =
-      H.inner (e.symm y) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ)
-        (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y η) -
-      H'.inner (e.symm y) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ)
-        (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y η) := rfl
 
 
 

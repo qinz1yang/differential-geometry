@@ -43,7 +43,7 @@ theorem exists_subseq_tendstoLocallyUniformly_of_eventually_equicontinuous
     ⟨fun x => f (N n + k) x, (hN n).continuous k⟩
   let Q : ∀ n, Set C(K n, ℝ) := fun n => closure (range (F n))
   have hQ (n : ℕ) : IsCompact (Q n) := by
-    apply CheegerGromovCompactness.arzelaAscoli_isCompact_closure (F n) (hN n)
+    apply arzela_ascoli_isCompact_closure (F n) (hN n)
     intro x
     refine ⟨C n, fun k => ?_⟩
     change ‖f (N n + k) x‖ ≤ C n

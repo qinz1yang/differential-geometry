@@ -480,7 +480,7 @@ theorem lieCorrectionZeroRiemLoweredFib_section_contMDiff
           exact (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₀)) x
           ((Y (σ 0)) x) ((Y (σ 1)) x) ((Y (σ 2)) x)) ((Y (σ 3)) x)) := by
     exact
-      (DifferentialGeometry.Analysis.Spectral.mixedKernelScalar_global (I := I) g₀ g₀
+      (DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.riemannLoweredScalar_global (I := I) g₀ g₀
         (Y (σ 0)).contMDiff (Y (σ 3)).contMDiff (Y (σ 1)).contMDiff (Y (σ 2)).contMDiff)
   refine hscalar.contMDiffAt.congr_of_eventuallyEq ?_
   have h_base₁ : ∀ᶠ x in nhds x₀, x ∈ e₁.baseSet := e₁.open_baseSet.mem_nhds he₁

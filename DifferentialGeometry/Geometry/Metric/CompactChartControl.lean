@@ -36,45 +36,6 @@ private theorem pointed_chart_edist_ne_top [ConnectedSpace M]
     ⟨⟨g.inner, g.contMDiff.continuous, by intro y v w; rfl⟩⟩
   exact riemannianEDist_ne_top (I := I) p x
 
-omit [CompleteSpace E] in
-theorem exists_precompact_bounded_open_of_isCompact
-    [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)] [ConnectedSpace M]
-    (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete (I := I) g)
-    (p : M) {K : Set M} (hK : IsCompact K) :
-    ∃ V : TopologicalSpace.Opens M, K ⊆ V ∧ IsCompact (closure (V : Set M)) ∧
-      ∃ A : ℝ, 0 < A ∧ (V : Set M) ⊆ riemannianClosedBallOf (I := I) g p A := by
-  classical
-  have hd : Continuous (fun x : M => riemannianEDistOf (I := I) g p x) :=
-    DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist (I := I) g p
-  let U (n : ℕ) : Set M := {x | riemannianEDistOf (I := I) g p x < (n : ℝ≥0∞)}
-  have hU (n : ℕ) : IsOpen (U n) := isOpen_lt hd continuous_const
-  have hcover : K ⊆ ⋃ n, U n := by
-    intro x _hx
-    obtain ⟨n, hn⟩ := ENNReal.exists_nat_gt (pointed_chart_edist_ne_top g p x)
-    exact mem_iUnion.mpr ⟨n, hn⟩
-  obtain ⟨s, hs⟩ := hK.elim_finite_subcover U hU hcover
-  let A : ℝ := ((s.sup id : ℕ) : ℝ) + 1
-  have hA : 0 < A := by dsimp only [A]; positivity
-  let V : TopologicalSpace.Opens M :=
-    ⟨{x | riemannianEDistOf (I := I) g p x < ENNReal.ofReal A}, isOpen_lt hd continuous_const⟩
-  have hVB : (V : Set M) ⊆ riemannianClosedBallOf (I := I) g p A := by
-    intro x hx
-    change riemannianEDistOf (I := I) g p x ≤ ENNReal.ofReal A
-    exact (hx : riemannianEDistOf (I := I) g p x < ENNReal.ofReal A).le
-  refine ⟨V, ?_, (hg.closedEBall_isCompact p A).of_isClosed_subset isClosed_closure
-    (closure_minimal hVB (isClosed_le hd continuous_const)), A, hA, hVB⟩
-  intro x hx
-  obtain ⟨n, hn, hxn⟩ := mem_iUnion₂.mp (hs hx)
-  change riemannianEDistOf (I := I) g p x < (n : ℝ≥0∞) at hxn
-  change riemannianEDistOf (I := I) g p x < ENNReal.ofReal A
-  apply hxn.trans_le
-  rw [← ENNReal.ofReal_natCast]
-  apply ENNReal.ofReal_le_ofReal
-  have hn' : (n : ℝ) ≤ ((s.sup id : ℕ) : ℝ) := by
-    exact_mod_cast (Finset.le_sup (f := id) hn : n ≤ s.sup id)
-  dsimp only [A]
-  linarith
-
 omit [CompleteSpace E] [IsManifold I ∞ M] in
 theorem uniform_on_compact_of_restricted_chart_bounds
     (V : TopologicalSpace.Opens M) {K : Set M} (hK : IsCompact K) (hKV : K ⊆ V)
@@ -136,7 +97,36 @@ theorem exists_precompact_bounded_comparison_open
     (p : M) {K : Set M} (hK : IsCompact K) :
     ∃ V : TopologicalSpace.Opens M, K ⊆ V ∧ IsCompact (closure (V : Set M)) ∧
       ∃ A : ℝ, 0 < A ∧ (V : Set M) ⊆ riemannianClosedBallOf (I := I) g p A := by
-  exact DifferentialGeometry.Geometry.Metric.exists_precompact_bounded_open_of_isCompact
-    (I := I) g hg p hK
+  classical
+  have hd : Continuous (fun x : M => riemannianEDistOf (I := I) g p x) :=
+    DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist (I := I) g p
+  let U (n : ℕ) : Set M := {x | riemannianEDistOf (I := I) g p x < (n : ℝ≥0∞)}
+  have hU (n : ℕ) : IsOpen (U n) := isOpen_lt hd continuous_const
+  have hcover : K ⊆ ⋃ n, U n := by
+    intro x _hx
+    obtain ⟨n, hn⟩ := ENNReal.exists_nat_gt (pointed_chart_edist_ne_top g p x)
+    exact mem_iUnion.mpr ⟨n, hn⟩
+  obtain ⟨s, hs⟩ := hK.elim_finite_subcover U hU hcover
+  let A : ℝ := ((s.sup id : ℕ) : ℝ) + 1
+  have hA : 0 < A := by dsimp only [A]; positivity
+  let V : TopologicalSpace.Opens M :=
+    ⟨{x | riemannianEDistOf (I := I) g p x < ENNReal.ofReal A}, isOpen_lt hd continuous_const⟩
+  have hVB : (V : Set M) ⊆ riemannianClosedBallOf (I := I) g p A := by
+    intro x hx
+    change riemannianEDistOf (I := I) g p x ≤ ENNReal.ofReal A
+    exact (hx : riemannianEDistOf (I := I) g p x < ENNReal.ofReal A).le
+  refine ⟨V, ?_, (hg.closedEBall_isCompact p A).of_isClosed_subset isClosed_closure
+    (closure_minimal hVB (isClosed_le hd continuous_const)), A, hA, hVB⟩
+  intro x hx
+  obtain ⟨n, hn, hxn⟩ := mem_iUnion₂.mp (hs hx)
+  change riemannianEDistOf (I := I) g p x < (n : ℝ≥0∞) at hxn
+  change riemannianEDistOf (I := I) g p x < ENNReal.ofReal A
+  apply hxn.trans_le
+  rw [← ENNReal.ofReal_natCast]
+  apply ENNReal.ofReal_le_ofReal
+  have hn' : (n : ℝ) ≤ ((s.sup id : ℕ) : ℝ) := by
+    exact_mod_cast (Finset.le_sup (f := id) hn : n ≤ s.sup id)
+  dsimp only [A]
+  linarith
 
 end DifferentialGeometry.Geometry.Metric

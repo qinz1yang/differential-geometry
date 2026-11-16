@@ -368,33 +368,24 @@ theorem contDiff_ballCutSq : ContDiff ℝ ∞ ballCutSq := by
       linarith [not_lt.mp hx]
     exact contDiff_ballCut.contDiffAt.comp x (Real.contDiffAt_sqrt hpos.ne')
 
-theorem zoneBlend_of_le {t : ℝ} (ht : t ≤ 1 / 3) : DifferentialGeometry.VectorField.collarTransition t = 0 :=
-  Real.smoothTransition.zero_of_nonpos (by linarith)
-
-theorem zoneBlend_of_ge {t : ℝ} (ht : 2 / 3 ≤ t) : DifferentialGeometry.VectorField.collarTransition t = 1 :=
-  Real.smoothTransition.one_of_one_le (by linarith)
-
-theorem zoneBlend_mono : Monotone DifferentialGeometry.VectorField.collarTransition := fun _ _ h =>
-  Real.smoothTransition.monotone (by linarith)
-
 theorem contDiff_zoneBlend : ContDiff ℝ ∞ DifferentialGeometry.VectorField.collarTransition :=
   (Real.smoothTransition.contDiff (n := ⊤)).comp ((contDiff_const.mul contDiff_id).sub contDiff_const)
 
 def zoneHeight (s t : ℝ) : ℝ := (1 + t) * capCos s + DifferentialGeometry.VectorField.collarTransition t * (4 - 3 * capCos s)
 
 theorem zoneHeight_of_le {s t : ℝ} (ht : t ≤ 1 / 3) : zoneHeight s t = (1 + t) * capCos s := by
-  rw [zoneHeight, zoneBlend_of_le ht, zero_mul, add_zero]
+  rw [zoneHeight, DifferentialGeometry.VectorField.collarTransition_eq_zero ht, zero_mul, add_zero]
 
 theorem zoneHeight_of_ge {s t : ℝ} (ht : 2 / 3 ≤ t) :
     zoneHeight s t = 4 - (1 + (1 - t)) * capCos s := by
-  rw [zoneHeight, zoneBlend_of_ge ht]
+  rw [zoneHeight, DifferentialGeometry.VectorField.collarTransition_eq_one ht]
   ring
 
 theorem zoneHeight_lt {s t t' : ℝ} (hs : |s| < 2) (htt' : t < t') :
     zoneHeight s t < zoneHeight s t' := by
   have hq := capCos_pos hs
   have hq1 := capCos_le_one s
-  have hb := zoneBlend_mono htt'.le
+  have hb := DifferentialGeometry.VectorField.monotone_collarTransition htt'.le
   rw [zoneHeight, zoneHeight]
   nlinarith
 
@@ -430,7 +421,7 @@ theorem hasDerivAt_zoneHeight (s t : ℝ) :
   exact h.congr_deriv (by simp)
 
 theorem deriv_zoneBlend_nonneg (t : ℝ) : 0 ≤ deriv DifferentialGeometry.VectorField.collarTransition t :=
-  zoneBlend_mono.deriv_nonneg
+  (DifferentialGeometry.VectorField.monotone_collarTransition).deriv_nonneg
 
 theorem deriv_zoneHeight_pos {s t : ℝ} (hs : |s| < 2) :
     0 < capCos s + deriv DifferentialGeometry.VectorField.collarTransition t * (4 - 3 * capCos s) := by

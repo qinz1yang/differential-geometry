@@ -22,21 +22,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def foldStretch (a s₀ μ t : ℝ) : ℝ := a * t + DifferentialGeometry.Analysis.smoothStep t * (s₀ + (μ - a) * t)
 
-theorem foldStep_of_le {t : ℝ} (ht : t ≤ 1 / 4) : DifferentialGeometry.Analysis.smoothStep t = 0 := by
-  exact DifferentialGeometry.Analysis.smoothStep_of_le ht
-
-theorem foldStep_of_ge {t : ℝ} (ht : 1 / 2 ≤ t) : DifferentialGeometry.Analysis.smoothStep t = 1 := by
-  exact DifferentialGeometry.Analysis.smoothStep_of_ge ht
-
-theorem foldStep_nonneg (t : ℝ) : 0 ≤ DifferentialGeometry.Analysis.smoothStep t := by
-  exact DifferentialGeometry.Analysis.smoothStep_nonneg t
-
-theorem monotone_foldStep : Monotone DifferentialGeometry.Analysis.smoothStep := by
-  exact DifferentialGeometry.Analysis.monotone_smoothStep
-
-theorem contDiff_foldStep : ContDiff ℝ ∞ DifferentialGeometry.Analysis.smoothStep := by
-  exact DifferentialGeometry.Analysis.contDiff_smoothStep
-
 theorem foldStretch_of_le (a s₀ μ : ℝ) {t : ℝ} (ht : t ≤ 1 / 4) :
     foldStretch a s₀ μ t = a * t := by
   change DifferentialGeometry.Analysis.smoothStretch a s₀ μ t = a * t

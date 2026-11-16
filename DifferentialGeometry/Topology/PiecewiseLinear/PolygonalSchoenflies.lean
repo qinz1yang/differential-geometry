@@ -802,7 +802,7 @@ theorem segment_sdiff_pair_subset_inside_of_mem_faces
   rintro x ⟨hx, hxpq⟩
   have hxconv : x ∈ convexHull ℝ (({p, q} : Finset (EuclideanSpace ℝ (Fin 2))) : Set _) := by
     simpa only [Finset.coe_pair, convexHull_pair] using hx
-  obtain ⟨s, hspq, hsne, hxs⟩ := exists_openSimplex_of_mem_convexHull hxconv
+  obtain ⟨s, hspq, hsne, hxs⟩ := DifferentialGeometry.Analysis.Convex.exists_openSimplex_of_mem_convexHull hxconv
   have hs : s = {p, q} := by
     by_contra hsne'
     have hcard := Finset.card_lt_card (Finset.ssubset_iff_subset_ne.mpr ⟨hspq, hsne'⟩)

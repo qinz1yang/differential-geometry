@@ -47,8 +47,7 @@ theorem riemannianArea_metric_bounds
       (riemannianAreaDensity_metric_upper g h (sq_pos_of_pos hb) hhi u)
     simpa only [integral_const_mul, riemannianArea] using hi
 
-local instance instIsFiniteMeasureMetricComparison : IsFiniteMeasure (volume.restrict (Metric.closedBall (0 : ℂ) 1)) :=
-  isFiniteMeasure_restrict.mpr (isCompact_closedBall (0 : ℂ) 1).measure_lt_top.ne
+attribute [local instance] DifferentialGeometry.Geometry.instIsFiniteMeasureComplexRestrictVolumeClosedBallOfNatReal_differentialGeometry
 
 theorem riemannianDiskArea_metric_bounds
     (g h : SmoothRiemannianMetric 𝓘(ℝ, E) M) {u : closedDisk → M} {C : ℝ≥0}

@@ -123,7 +123,7 @@ theorem seamInv_seamMap {y : Torus × ℝ} (hy : y ∈ signedCollarSource) :
   rw [hpt, seamInv_cover T hx.1 hx.2, twistSeamInv]
   simp only [cliffordSeamInv, Prod.mk.injEq] at hl
   obtain ⟨⟨h1, h2⟩, h3⟩ := hl
-  rw [h1, h2, h3, mul_assoc, ← zpow_add, add_neg_cancel, zpow_zero, mul_one, circleRootOf_pow]
+  rw [h1, h2, h3, mul_assoc, ← zpow_add, add_neg_cancel, zpow_zero, mul_one, DifferentialGeometry.Circle.circleRootOf_pow]
 
 theorem seamMap_seamInv {w : W} (hw : w ∈ T.seamTarget) : T.seamMap (T.seamInv w) = w := by
   have hx : T.lift w ∈ cliffordSeamTarget.{0} := mem_cliffordSeamTarget_of_height hw
@@ -326,7 +326,7 @@ theorem pieceDiffeo_torusPoint (t : Torus) :
     rw [hval, T.discValue_cover hne, twistDiscValue, h2, sphereFirst_cliffordSeamMap, smul_smul,
       hsf, one_smul, Circle.coe_mul, mul_left_comm, circle_zpow_neg_mul_cancel, mul_one]
   · change T.fiberValue (T.torusPoint t).val = t.2
-    rw [hval, T.fiberValue_cover hne, twistFiberValue, h2, circleRootOf_pow]
+    rw [hval, T.fiberValue_cover hne, twistFiberValue, h2, DifferentialGeometry.Circle.circleRootOf_pow]
 
 omit [IsManifold (𝓡 3) ∞ W] in
 theorem norm_toDiscCircle_sq (w : T.pieceSet) :

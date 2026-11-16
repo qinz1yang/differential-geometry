@@ -206,11 +206,6 @@ private local instance {P : OrientedThreeStage.{u}} {t₀ s : ℝ}
   borel G.terminalRegularOpen
 private local instance {P : OrientedThreeStage.{u}} {t₀ s : ℝ}
     (G : P.IncomingSlab t₀ s) : BorelSpace G.terminalRegularOpen := ⟨rfl⟩
-local instance {P : OrientedThreeStage.{u}} {t₀ s : ℝ}
-    (G : P.IncomingSlab t₀ s) : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      G.terminalRegularOpen.isOpen)
 
 theorem TerminalLimitMetric.normalized_volume_ball_ge_of_eventually_volume_ball_ge
     {P : OrientedThreeStage.{u}} {t₀ s : ℝ} {G : P.IncomingSlab t₀ s}

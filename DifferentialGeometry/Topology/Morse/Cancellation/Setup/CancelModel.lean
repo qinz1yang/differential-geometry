@@ -32,11 +32,7 @@ theorem decreasingTransition_nonneg (t : ℝ) : 0 ≤ cutoffProfile t := Real.sm
 
 theorem decreasingTransition_le_one (t : ℝ) : cutoffProfile t ≤ 1 := Real.smoothTransition.le_one _
 
-theorem decreasingTransition_eq_one {t : ℝ} (ht : t ≤ 0) : cutoffProfile t = 1 :=
-  Real.smoothTransition.one_of_one_le (by linarith)
 
-theorem decreasingTransition_eq_zero {t : ℝ} (ht : 1 ≤ t) : cutoffProfile t = 0 :=
-  Real.smoothTransition.zero_of_nonpos (by linarith)
 
 theorem decreasingTransition_eq_one_iff {t : ℝ} : cutoffProfile t = 1 ↔ t ≤ 0 := by
   rw [cutoffProfile, Real.smoothTransition.eq_one_iff_one_le]; constructor <;> intro h <;> linarith
@@ -50,8 +46,6 @@ theorem decreasingTransition_pos_of_lt_one {t : ℝ} (ht : t < 1) : 0 < cutoffPr
 theorem decreasingTransition_lt_one_of_pos {t : ℝ} (ht : 0 < t) : cutoffProfile t < 1 :=
   Real.smoothTransition.lt_one_of_lt_one (by linarith)
 
-theorem decreasingTransition_antitone : Antitone cutoffProfile := fun s t hst =>
-  Real.smoothTransition.monotone (by linarith)
 
 theorem smoothTransition_add_one_sub (x : ℝ) :
     Real.smoothTransition x + Real.smoothTransition (1 - x) = 1 := by
@@ -81,10 +75,10 @@ theorem cut_nonneg (lo hi t : ℝ) : 0 ≤ cut lo hi t := decreasingTransition_n
 theorem cut_le_one (lo hi t : ℝ) : cut lo hi t ≤ 1 := decreasingTransition_le_one _
 
 theorem cut_eq_one {lo hi t : ℝ} (h : lo < hi) (ht : t ≤ lo) : cut lo hi t = 1 :=
-  decreasingTransition_eq_one (div_nonpos_of_nonpos_of_nonneg (by linarith) (by linarith))
+  DifferentialGeometry.Analysis.Calculus.cutoffProfile_eq_one (div_nonpos_of_nonpos_of_nonneg (by linarith) (by linarith))
 
 theorem cut_eq_zero {lo hi t : ℝ} (h : lo < hi) (ht : hi ≤ t) : cut lo hi t = 0 :=
-  decreasingTransition_eq_zero (by rw [le_div_iff₀ (by linarith)]; linarith)
+  DifferentialGeometry.Analysis.Calculus.cutoffProfile_eq_zero (by rw [le_div_iff₀ (by linarith)]; linarith)
 
 theorem cut_eq_one_iff {lo hi t : ℝ} (h : lo < hi) : cut lo hi t = 1 ↔ t ≤ lo := by
   rw [cut, decreasingTransition_eq_one_iff, div_nonpos_iff]
@@ -104,7 +98,7 @@ theorem lt_of_cut_ne_zero {lo hi t : ℝ} (h : lo < hi) (ht : cut lo hi t ≠ 0)
   exact ht (cut_eq_zero h (not_lt.1 h'))
 
 theorem cut_antitone {lo hi : ℝ} (h : lo < hi) : Antitone (cut lo hi) := fun s t hst =>
-  decreasingTransition_antitone (div_le_div_of_nonneg_right (by linarith) (by linarith))
+  DifferentialGeometry.Analysis.Calculus.cutoffProfile_antitone (div_le_div_of_nonneg_right (by linarith) (by linarith))
 
 theorem one_sub_cut {lo hi : ℝ} (h : lo ≠ hi) (t : ℝ) : 1 - cut lo hi t = cut hi lo t := by
   have hne : hi - lo ≠ 0 := sub_ne_zero.2 (Ne.symm h)
@@ -438,16 +432,16 @@ theorem βp_le_one (y : Fin n → ℝ) : βp δ τ e₁ y ≤ 1 :=
 theorem βp_eq_one (hδ : 0 < δ) {y : Fin n → ℝ}
     (h1 : perpSq e₁ y ≤ τ ^ 2 * axial e₁ y ^ 2 + δ ^ 2) (h2 : -(δ / 2) ≤ axial e₁ y) :
     βp δ τ e₁ y = 1 := by
-  rw [βp, decreasingTransition_eq_one (div_nonpos_of_nonpos_of_nonneg (by linarith) (by positivity)),
-    decreasingTransition_eq_one (div_nonpos_of_nonpos_of_nonneg (by linarith) (by positivity)), mul_one]
+  rw [βp, DifferentialGeometry.Analysis.Calculus.cutoffProfile_eq_one (div_nonpos_of_nonpos_of_nonneg (by linarith) (by positivity)),
+    DifferentialGeometry.Analysis.Calculus.cutoffProfile_eq_one (div_nonpos_of_nonpos_of_nonneg (by linarith) (by positivity)), mul_one]
 
 theorem βp_eq_zero_of_perpSq (hδ : 0 < δ) {y : Fin n → ℝ}
     (h : τ ^ 2 * axial e₁ y ^ 2 + 2 * δ ^ 2 ≤ perpSq e₁ y) : βp δ τ e₁ y = 0 := by
-  rw [βp, decreasingTransition_eq_zero (by rw [le_div_iff₀ (by positivity)]; linarith), zero_mul]
+  rw [βp, DifferentialGeometry.Analysis.Calculus.cutoffProfile_eq_zero (by rw [le_div_iff₀ (by positivity)]; linarith), zero_mul]
 
 theorem βp_eq_zero_of_axial (hδ : 0 < δ) {y : Fin n → ℝ} (h : axial e₁ y ≤ -δ) :
     βp δ τ e₁ y = 0 := by
-  rw [βp, decreasingTransition_eq_zero (t := (-axial e₁ y - δ / 2) / (δ / 2))
+  rw [βp, DifferentialGeometry.Analysis.Calculus.cutoffProfile_eq_zero (t := (-axial e₁ y - δ / 2) / (δ / 2))
     (by rw [le_div_iff₀ (by positivity)]; linarith), mul_zero]
 
 theorem lt_of_βp_ne_zero (hδ : 0 < δ) {y : Fin n → ℝ} (h : βp δ τ e₁ y ≠ 0) :
@@ -711,16 +705,16 @@ theorem βq_le_one (y : Fin n → ℝ) : βq hk hk1 δ τ σ y ≤ 1 :=
 theorem βq_eq_one (hδ : 0 < δ) {y : Fin n → ℝ}
     (h1 : ‖posPart hk y‖ ^ 2 ≤ τ ^ 2 * uq hk hk1 y ^ 2 + δ ^ 2)
     (h2 : -(δ / 2) ≤ σ * uq hk hk1 y) : βq hk hk1 δ τ σ y = 1 := by
-  rw [βq, decreasingTransition_eq_one (div_nonpos_of_nonpos_of_nonneg (by linarith) (by positivity)),
-    decreasingTransition_eq_one (div_nonpos_of_nonpos_of_nonneg (by linarith) (by positivity)), mul_one]
+  rw [βq, DifferentialGeometry.Analysis.Calculus.cutoffProfile_eq_one (div_nonpos_of_nonpos_of_nonneg (by linarith) (by positivity)),
+    DifferentialGeometry.Analysis.Calculus.cutoffProfile_eq_one (div_nonpos_of_nonpos_of_nonneg (by linarith) (by positivity)), mul_one]
 
 theorem βq_eq_zero_of_posPart (hδ : 0 < δ) {y : Fin n → ℝ}
     (h : τ ^ 2 * uq hk hk1 y ^ 2 + 2 * δ ^ 2 ≤ ‖posPart hk y‖ ^ 2) : βq hk hk1 δ τ σ y = 0 := by
-  rw [βq, decreasingTransition_eq_zero (by rw [le_div_iff₀ (by positivity)]; linarith), zero_mul]
+  rw [βq, DifferentialGeometry.Analysis.Calculus.cutoffProfile_eq_zero (by rw [le_div_iff₀ (by positivity)]; linarith), zero_mul]
 
 theorem βq_eq_zero_of_uq (hδ : 0 < δ) {y : Fin n → ℝ} (h : σ * uq hk hk1 y ≤ -δ) :
     βq hk hk1 δ τ σ y = 0 := by
-  rw [βq, decreasingTransition_eq_zero (t := (-(σ * uq hk hk1 y) - δ / 2) / (δ / 2))
+  rw [βq, DifferentialGeometry.Analysis.Calculus.cutoffProfile_eq_zero (t := (-(σ * uq hk hk1 y) - δ / 2) / (δ / 2))
     (by rw [le_div_iff₀ (by positivity)]; linarith), mul_zero]
 
 theorem lt_of_βq_ne_zero (hδ : 0 < δ) {y : Fin n → ℝ} (h : βq hk hk1 δ τ σ y ≠ 0) :
@@ -915,7 +909,7 @@ theorem cut_le_cut_of_le {lo lo' w : ℝ} (hw : 0 < w) (h : lo ≤ lo') (t : ℝ
     cut lo (lo + w) t ≤ cut lo' (lo' + w) t := by
   unfold cut
   simp only [add_sub_cancel_left]
-  exact decreasingTransition_antitone (div_le_div_of_nonneg_right (by linarith) hw.le)
+  exact DifferentialGeometry.Analysis.Calculus.cutoffProfile_antitone (div_le_div_of_nonneg_right (by linarith) hw.le)
 
 def plateau (lo₁ lo₂ hi₁ hi₂ t : ℝ) : ℝ := cut lo₂ lo₁ t * cut hi₁ hi₂ t
 

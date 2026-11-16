@@ -952,56 +952,13 @@ theorem correctionField_raisedKoszulFib_metricPerturbationPath_jointContMDiffOn 
   intro om
   exact correctionField_raisedKoszulFibAppOm_metricPerturbationPath_jointContMDiffOn (I := I) g₀ T T' hδ hδ' om
 
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-omit [T2Space M] [SigmaCompactSpace M] in
-theorem correctionFieldChristoffelCoeff1Fib_apply (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
-    (D : Tensor0SBundle.Tensor0SSpace 3 I x) :
-    linearizedRicciFirstOrderFib (I := I) g₀ g₁ x D =
-      (show Tensor0SBundle.Tensor0SSpace 1 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I x from
-          raisedKoszulFib (I := I) g₀ g₁ x)
-        (cometricDoubleTraceFib (I := I) g₁ 1 x D) := by
-  rw [linearizedRicciFirstOrderFib, ContinuousLinearMap.comp_apply]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-omit [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-theorem correctionFieldChristoffelCoeff1Fib_contMDiff (g₀ g₁ : SmoothRiemannianMetric I M) :
-    ContMDiff I (I.prod 𝓘(ℝ, Tensor0SBundle.TensorRSModel 3 2 ℝ E)) ∞
-      (fun x : M => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 3 2 ℝ E)
-        (E := fun z : M => Tensor0SBundle.TensorRSSpace 3 2 I z) x
-        (linearizedRicciFirstOrderFib (I := I) g₀ g₁ x)) := by
-  classical
-  apply contMDiff_clm_section_of_pointwise (I := I) (M := M)
-    (F₁ := Tensor0SBundle.Tensor0SModel 3 ℝ E)
-      (V₁ := fun x : M => Tensor0SBundle.Tensor0SSpace 3 I x)
-    (F₂ := Tensor0SBundle.Tensor0SModel 2 ℝ E)
-      (V₂ := fun x : M => Tensor0SBundle.Tensor0SSpace 2 I x)
-    (φ := fun x : M => linearizedRicciFirstOrderFib (I := I) g₀ g₁ x)
-  intro Y
-  have hdt : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel 1 ℝ E)) ∞
-      (fun x : M => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 1 ℝ E)
-        (E := fun z : M => Tensor0SBundle.Tensor0SSpace 1 I z) x
-        (cometricDoubleTraceFib (I := I) g₁ 1 x (Y x))) :=
-    ContMDiff.clm_bundle_apply (b := id)
-      (cometricDoubleTraceFib_contMDiff (I := I) g₁ 1) Y.contMDiff
-  have hkos : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel 2 ℝ E)) ∞
-      (fun x : M => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 2 ℝ E)
-        (E := fun z : M => Tensor0SBundle.Tensor0SSpace 2 I z) x
-        ((show Tensor0SBundle.Tensor0SSpace 1 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I x from
-            raisedKoszulFib (I := I) g₀ g₁ x)
-          (cometricDoubleTraceFib (I := I) g₁ 1 x (Y x)))) :=
-    ContMDiff.clm_bundle_apply (b := id)
-      (raisedKoszulFib_contMDiff (I := I) g₀ g₁) hdt
-  exact hkos
-
 noncomputable def correctionFieldChristoffelCoeff1 (g₀ g₁ : SmoothRiemannianMetric I M) :
     SmoothCcTensor g₀ 3 2 where
   toSection :=
     { toFun := fun x : M =>
         (show Tensor0SBundle.TensorRSSpace 3 2 I x from linearizedRicciFirstOrderFib (I := I) g₀ g₁
           x)
-      contMDiff_toFun := correctionFieldChristoffelCoeff1Fib_contMDiff (I := I) g₀ g₁ }
+      contMDiff_toFun := linearizedRicciFirstOrderFib_contMDiff (I := I) g₀ g₁ }
   hasCompactSupport := HasCompactSupport.of_compactSpace _
 
 omit [NeZero (Module.finrank ℝ E)] in

@@ -35,6 +35,6 @@ theorem hasEventuallyLinkedCanonicalWindows.to_hasLateLargeCapWindows {Hp : Diff
   refine ⟨T, fun n => ?_⟩
   obtain ⟨p, h1, h2, h3, -, h5, h6, h7, records, hlink⟩ := hT n
   exact ⟨p, h1, h2, h3, h5, h6, h7, records,
-    fun i hi b => linkedCanonicalWindow_hasCanonicalWindow_O2 _ (hlink i hi b)⟩
+    fun i hi b => linkedCanonicalWindow_hasCanonicalWindow _ (hlink i hi b)⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -140,7 +140,7 @@ theorem sampleEnhancedParameters_supplies :
   have hT := DifferentialGeometry.RicciFlow.StandardCap.transitionEnd_pos
   refine ⟨sampleParameters_accuracyDecay, sampleParameters_radiusAntitone,
     ⟨(exists_collarLength.{u}).choose_spec.choose_spec.2, le_rfl⟩,
-    ⟨le_rfl, le_rfl, ?_⟩, ⟨profile_cone_tolerance_pos, profile_cone_tolerance_lt_one_hundredth, le_rfl, le_rfl⟩, le_rfl⟩
+    ⟨le_rfl, le_rfl, ?_⟩, ⟨coneAccuracy_pos, profile_cone_tolerance_lt_one_hundredth, le_rfl, le_rfl⟩, le_rfl⟩
   change DifferentialGeometry.RicciFlow.StandardCap.transitionEnd + 1 ≤
     capWindowRadius + 1
   unfold capWindowRadius

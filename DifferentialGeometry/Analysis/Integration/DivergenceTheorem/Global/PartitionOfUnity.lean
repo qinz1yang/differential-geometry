@@ -32,45 +32,6 @@ omit [Module.Finite ℝ E] in
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
     (DifferentialGeometry.Geometry.Connection.sectionSmul (I := I) φ hφ X) x = φ x • X x := rfl
 
-lemma chartCoeff_smoothSmul (α : M)
-    (φ : M → ℝ) (hφ : ContMDiff I 𝓘(ℝ) ∞ φ)
-    (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (i : Fin (Module.finrank ℝ E))
-    {x : M} (hx : x ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
-    chartCoeff (I := I) α (DifferentialGeometry.Geometry.Connection.sectionSmul (I := I) φ hφ X) i x =
-      φ x * chartCoeff (I := I) α X i x := by
-  classical
-  set T : Bundle.Trivialization E (π E (TangentSpace I : M → Type _)) :=
-    trivializationAt E (TangentSpace I) α
-  have hlin : (T ⟨x, (DifferentialGeometry.Geometry.Connection.sectionSmul (I := I) φ hφ X) x⟩).2 =
-      φ x • (T ⟨x, X x⟩).2 := by
-    have h := (T.linear ℝ hx).map_smul (φ x) (X x)
-    change (T ⟨x, φ x • X x⟩).2 = φ x • (T ⟨x, X x⟩).2
-    exact h
-  unfold chartCoeff
-  rw [hlin]
-  rw [LinearEquiv.map_smul]
-  rw [Finsupp.smul_apply, smul_eq_mul]
-
-lemma chartCoeffOnE_smoothSmul (α : M)
-    (φ : M → ℝ) (hφ : ContMDiff I 𝓘(ℝ) ∞ φ)
-    (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (i : Fin (Module.finrank ℝ E))
-    {y : E} (hy : y ∈ (extChartAt I α).target) :
-    chartCoeffOnE (I := I) α (DifferentialGeometry.Geometry.Connection.sectionSmul (I := I) φ hφ X) i y =
-      scalarOnE (I := I) α φ y * chartCoeffOnE (I := I) α X i y := by
-  have hsymm_source : (extChartAt I α).symm y ∈ (extChartAt I α).source :=
-    (extChartAt I α).map_target hy
-  have hsymm_chart : (extChartAt I α).symm y ∈ (chartAt H α).source := by
-    rw [extChartAt_source_eq_chartAt_source (I := I)] at hsymm_source
-    exact hsymm_source
-  have hsymm_base : (extChartAt I α).symm y ∈
-      (trivializationAt E (TangentSpace I) α).baseSet := by
-    rw [trivializationAt_baseSet_eq_chartAt_source]
-    exact hsymm_chart
-  unfold chartCoeffOnE scalarOnE
-  exact chartCoeff_smoothSmul (I := I) α φ hφ X i hsymm_base
-
 theorem divergence_g_smoothSmul [I.Boundaryless]
     (g : SmoothRiemannianMetric I M)
     (φ : M → ℝ) (hφ : ContMDiff I 𝓘(ℝ) ∞ φ)

@@ -150,19 +150,6 @@ private theorem Psi_smul_right
   rw [smul_sub]
   abel
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
-    [FiniteDimensional ℝ E_U] [CompleteSpace E_U] [VectorBundle ℝ E_U U]
-    [ContMDiffVectorBundle ∞ E_U U I] [FiniteDimensional ℝ F] [CompleteSpace F] [VectorBundle ℝ F V]
-    [ContMDiffVectorBundle ∞ F V I] in
-theorem Psi_tensorialAt_left
-    (cov_U : CovariantDerivative I E_U U)
-    (cov_V : CovariantDerivative I F V)
-    (τ : Π x : M, (U x →L[ℝ] V x))
-    {x : M} (Y : Π x : M, U x) :
-    TensorialAt I E (fun V_field => Psi I M E_U U F V cov_U cov_V τ V_field Y x) x where
-  smul := fun _ _ => Psi_smul_left I M E_U U F V cov_U cov_V τ
-  add := fun _ _ => Psi_add_left I M E_U U F V cov_U cov_V τ
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
     [FiniteDimensional ℝ E_U] [CompleteSpace E_U] [ContMDiffVectorBundle ∞ E_U U I]
     [FiniteDimensional ℝ F] [CompleteSpace F] [ContMDiffVectorBundle ∞ F V I] in
@@ -211,7 +198,7 @@ noncomputable def homBundleCovariantDerivativeFun
       (V := (TangentSpace I : M → Type _)) (V' := U)
       (A := V x)
       (fun V_field Y => Psi I M E_U U F V cov_U cov_V τ V_field Y x) x
-      (fun Y _ => Psi_tensorialAt_left I M E_U U F V cov_U cov_V τ Y)
+      (fun Y _ => DifferentialGeometry.HomConnectionGen.Psi_tensorialAt_left I M E_U U F V cov_U cov_V τ Y)
       (fun V_field _ => Psi_tensorialAt_right I M E_U U F V cov_U cov_V τ hτ V_field)
   · exact 0
 
@@ -234,7 +221,7 @@ private theorem homBundleCovariantDerivativeFun_apply
   rw [dite_eq_left hτ]
   exact TensorialAt.mkHom₂_apply
     (Φ := fun V_field Y => Psi I M E_U U F V cov_U cov_V τ V_field Y x)
-    (fun Y _ => Psi_tensorialAt_left I M E_U U F V cov_U cov_V τ Y)
+    (fun Y _ => DifferentialGeometry.HomConnectionGen.Psi_tensorialAt_left I M E_U U F V cov_U cov_V τ Y)
     (fun V_field _ => Psi_tensorialAt_right I M E_U U F V cov_U cov_V τ hτ V_field) hV hY
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [CompleteSpace E_U] [FiniteDimensional ℝ F]

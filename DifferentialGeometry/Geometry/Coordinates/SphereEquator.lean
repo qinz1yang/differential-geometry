@@ -20,19 +20,12 @@ open scoped Manifold ContDiff Topology BigOperators EuclideanSpace
 namespace DifferentialGeometry.Geometry
 
 
-theorem spherePlaneHeightCoordinates_norm_sq (x : EuclideanSpace ℝ (Fin 3)) :
-    ‖x‖ ^ 2 = ‖(DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.splitCoords x).1‖ ^ 2 + (DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.splitCoords x).2 ^ 2 := by
-  rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_three, Complex.sq_norm]
-  have he : DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.splitCoords x = (⟨x 0, x 1⟩, x 2) := rfl
-  rw [he, Complex.normSq_apply]
-  simp only [Real.norm_eq_abs, sq_abs]
-  ring
-
 def sphereOfPlaneHeight (z : ℂ) (h : ℝ) (he : ‖z‖ ^ 2 + h ^ 2 = 1) : SphereTwo :=
   ⟨DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.splitCoords.symm (z, h), by
     rw [mem_sphere_zero_iff_norm]
     have hs : ‖DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.splitCoords.symm (z, h)‖ ^ 2 = 1 := by
-      rw [spherePlaneHeightCoordinates_norm_sq, ContinuousLinearEquiv.apply_symm_apply]
+      rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.norm_sq_eq_splitCoords,
+        ContinuousLinearEquiv.apply_symm_apply]
       exact he
     exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).mp hs⟩
 
@@ -42,7 +35,8 @@ def sphereHeight (x : SphereTwo) : ℝ := (DifferentialGeometry.Topology.ThreeMa
 
 theorem sphere_coordinates (x : SphereTwo) :
     ‖spherePlane x‖ ^ 2 + sphereHeight x ^ 2 = 1 := by
-  rw [spherePlane, sphereHeight, ← spherePlaneHeightCoordinates_norm_sq,
+  rw [spherePlane, sphereHeight,
+    ← DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.norm_sq_eq_splitCoords,
     mem_sphere_zero_iff_norm.mp x.property, one_pow]
 
 theorem sphere_ext {x y : SphereTwo} (hz : spherePlane x = spherePlane y)

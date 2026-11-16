@@ -1690,7 +1690,7 @@ private theorem continuous_toLp_ccTensorToHs_ambientCoordinate {N : ℕ}
     (SmoothImmersion (I := I) (M := M)) (fun d y => e.map (d.map y))) inferInstance
       (fun d => WithLp.toLp 2
         (fun i => ccTensorToHs g 0 3 (scalarCc g (ambientCoordinate d e.map e.smooth i))))
-  exact DifferentialGeometry.Analysis.Sobolev.continuous_ambientSobolev
+  exact DifferentialGeometry.Analysis.Sobolev.continuous_sobolevClass_of_smoothImmersion
     (D := SmoothImmersion (I := I) (M := M)) e g 3 (fun d => d.map)
     (fun i d => ambientCoordinate d e.map e.smooth i)
     (fun d => d.smooth) (fun i d y => rfl)

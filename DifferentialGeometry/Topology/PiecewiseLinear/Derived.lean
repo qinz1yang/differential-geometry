@@ -383,8 +383,8 @@ noncomputable def derived [DecidableEq E] : Geometry.SimplicialComplex ℝ E whe
     exact affineIndependent_image K hc hd hne
   inter_subset_convexHull := by
     rintro f g ⟨d, hd, hne, rfl⟩ ⟨d', hd', hne', rfl⟩ x ⟨hxf, hxg⟩
-    obtain ⟨T, hTf, hTne, hxT⟩ := exists_openSimplex_of_mem_convexHull hxf
-    obtain ⟨T', hTg, hTne', hxT'⟩ := exists_openSimplex_of_mem_convexHull hxg
+    obtain ⟨T, hTf, hTne, hxT⟩ := DifferentialGeometry.Analysis.Convex.exists_openSimplex_of_mem_convexHull hxf
+    obtain ⟨T', hTg, hTne', hxT'⟩ := DifferentialGeometry.Analysis.Convex.exists_openSimplex_of_mem_convexHull hxg
     rw [← image_filter_mem_eq hTf] at hxT
     rw [← image_filter_mem_eq hTg] at hxT'
     have heT : (d.filter fun s => c s ∈ T).Nonempty := by
@@ -470,7 +470,7 @@ theorem exists_flag_of_mem_openSimplex_aux [DecidableEq E] :
       have hw'v₀ : w' v₀ = 0 := by
         simp only [w', hrdef]
         rw [div_mul_cancel₀ _ (hμ v₀ hv₀).ne', sub_self, zero_div]
-      obtain ⟨t, htu, htne, hyt⟩ := exists_openSimplex_of_mem_convexHull hy
+      obtain ⟨t, htu, htne, hyt⟩ := DifferentialGeometry.Analysis.Convex.exists_openSimplex_of_mem_convexHull hy
       have htne' : t ≠ u := by
         intro htu'
         subst htu'

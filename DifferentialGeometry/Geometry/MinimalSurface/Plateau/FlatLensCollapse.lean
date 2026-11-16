@@ -73,9 +73,6 @@ theorem norm_planarProjection_lt_one_of_lensProj_mem_image_ball {q : Euclidean3}
   rw [← flatCLM_injective hwq]
   rwa [mem_ball, dist_zero_right] at hw
 
-theorem bsgn_mul_self (b : Bool) : boolSign b * boolSign b = 1 := by
-  cases b <;> norm_num [boolSign]
-
 theorem abs_bsgn_mul (b : Bool) (x : ℝ) : |boolSign b * x| = |x| := by
   cases b <;> simp [boolSign]
 
@@ -105,7 +102,7 @@ theorem lensSec_mem {O : Set Euclidean3} (hOD : O ⊆ flatCLM '' ball (0 : ℂ) 
   · rw [frontier_W, mem_ofPred_eq, lensGauge, hp, hz, abs_bsgn_mul,
       abs_of_pos (by linarith)]
     ring
-  · rw [hz, ← mul_assoc, bsgn_mul_self, one_mul]
+  · rw [hz, ← mul_assoc, boolSign_sq, one_mul]
     linarith
 
 theorem eq_lensSec {O : Set Euclidean3} (hOD : O ⊆ flatCLM '' ball (0 : ℂ) 1) {b : Bool}
@@ -117,7 +114,7 @@ theorem eq_lensSec {O : Set Euclidean3} (hOD : O ⊆ flatCLM '' ball (0 : ℂ) 1
     rw [← abs_bsgn_mul b, abs_of_pos hpos]
   have hz : pzCLM q = boolSign b * (1 - ‖planarProjection q‖) := by
     have h1 : boolSign b * pzCLM q = 1 - ‖planarProjection q‖ := by linarith
-    rw [← h1, ← mul_assoc, bsgn_mul_self, one_mul]
+    rw [← h1, ← mul_assoc, boolSign_sq, one_mul]
   rw [lensSec, lensProj, flat, ← hz, decomp]
 
 theorem lens_isTwoSided {O : Set Euclidean3} (hO : IsPreconnected O)

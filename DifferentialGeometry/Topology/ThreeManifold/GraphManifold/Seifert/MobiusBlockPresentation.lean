@@ -377,7 +377,7 @@ theorem holeChartPoint_solidSectionLift {y : PlaneLift.{u} × Circle} (hy : cone
       (y.1.down, ((coneSecondScaleP (conePair y) ^ 4 / ‖coneSumP (conePair y)‖ : ℝ) : ℂ) *
         (y.2 : ℂ)) := by
   rw [lensPair_solidSectionLift]
-  exact holeChartPoint_solidPair hy y.2 _ rfl (circleRootOf_pow 4 _)
+  exact holeChartPoint_solidPair hy y.2 _ rfl (DifferentialGeometry.Circle.circleRootOf_pow 4 _)
 
 theorem solidChart_solidSection {y : PlaneLift.{u} × Circle} (hy : coneGood y) :
     solidChart (lensUp (solidSection y)) = y := by
@@ -492,7 +492,7 @@ theorem solidSection_solidChart {y : mobiusLens.{u}.Carrier}
   have hPS : holeSum (lensPair (sphereDownPoint (solidSectionLift (solidChart y)) :
       EuclideanSpace ℝ (Fin 4))) = holeSum (lensPair x) := by
     rw [lensPair_solidSectionLift, holeSum_solidPair hg (solidChart y).2
-      (Circle.circleRootOf 4 (solidRootTarget (solidChart y))) rfl (circleRootOf_pow 4 _), hq]
+      (Circle.circleRootOf 4 (solidRootTarget (solidChart y))) rfl (DifferentialGeometry.Circle.circleRootOf_pow 4 _), hq]
   refine exists_lensUnit_of_holeChartPoint (norm_sq_lensPair_sphere _) (norm_sq_lensPair_sphere x)
     hP2 h2 (hPS ▸ hS) hPS ?_ ?_
   · rw [hP, hY]
@@ -722,7 +722,7 @@ theorem mfderiv_solidSection_bijective {y : PlaneLift.{u} × Circle} (hy : coneG
   have hS : holeSum (lensPair (sphereDownPoint (solidSectionLift y) :
       EuclideanSpace ℝ (Fin 4))) ≠ 0 := by
     rw [lensPair_solidSectionLift, holeSum_solidPair hy y.2 (Circle.circleRootOf 4 (solidRootTarget y))
-      rfl (circleRootOf_pow 4 _)]
+      rfl (DifferentialGeometry.Circle.circleRootOf_pow 4 _)]
     exact hy
   have hg : MDifferentiableAt (𝓡 3) PlaneCircleModel solidChart.{u} (lensUp (solidSection y)) :=
     (contMDiffAt_solidChart (x := sphereDownPoint (solidSectionLift y)) rfl h2

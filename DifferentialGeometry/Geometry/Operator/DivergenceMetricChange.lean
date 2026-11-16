@@ -57,7 +57,7 @@ theorem divergence_riemannianVolumeDensity_smul
         have hyt := interior_subset hy
         have hys : (extChartAt I z).symm y ∈ (chartAt H z).source := by
           simpa only [extChartAt_source_eq_chartAt_source] using (extChartAt I z).map_target hyt
-        rw [chartCoeffOnE_smoothSmul z (riemannianVolumeDensity q h)
+        rw [DifferentialGeometry.Geometry.Connection.chartCoeffOnE_sectionSmul z (riemannianVolumeDensity q h)
           (riemannianVolumeDensity_contMDiff q h) X i hyt]
         change (riemannianVolumeDensity q h ((extChartAt I z).symm y) * _) *
           chartDensity q z ((extChartAt I z).symm y) =

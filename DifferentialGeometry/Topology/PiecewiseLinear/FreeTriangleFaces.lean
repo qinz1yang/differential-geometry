@@ -79,7 +79,7 @@ theorem mem_boundaryComplex_erase_iff_of_boundary_trace
       htrace ▸ ⟨(boundaryComplex 2 K).convexHull_subset_space he
         (openSimplex_subset_convexHull _ hx), hxt⟩
     obtain ⟨w, hw, hxw⟩ := mem_iUnion₂.mp hmem
-    have hsub := subset_of_mem_openSimplex_of_mem_convexHull (K.indep ht)
+    have hsub := DifferentialGeometry.Analysis.Convex.subset_of_mem_openSimplex_of_mem_convexHull (K.indep ht)
       (Finset.erase_subset v t) (Finset.erase_subset w t) hx hxw
     have hwv : w = v := by
       by_contra hn

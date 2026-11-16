@@ -39,13 +39,6 @@ variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [CompactSpace M] in
-@[simp] lemma smoothScalarMulFun_toFun
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
-    (DifferentialGeometry.Analysis.Sobolev.H1.smoothMulH1Fun (I := I) (M := M) g φ v).toFun =
-      fun x : M => (φ : M → ℝ) x * v.toFun x := rfl
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
-    [CompactSpace M] in
 lemma smoothScalarMulFun_add
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v w : SmoothScalar g) :
     DifferentialGeometry.Analysis.Sobolev.H1.smoothMulH1Fun (I := I) (M := M) g φ (v + w) =
@@ -58,7 +51,7 @@ lemma smoothScalarMulFun_add
       DifferentialGeometry.Analysis.Sobolev.H1.smoothMulH1Fun (I := I) (M := M) g φ w).toFun x
   rw [SmoothScalar.toFun_add_apply,
     SmoothScalar.toFun_add_apply,
-    smoothScalarMulFun_toFun, smoothScalarMulFun_toFun]
+    DifferentialGeometry.Analysis.Sobolev.H1.smoothMulH1Fun_toFun, DifferentialGeometry.Analysis.Sobolev.H1.smoothMulH1Fun_toFun]
   ring
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
@@ -73,7 +66,7 @@ lemma smoothScalarMulFun_smul
   change (φ : M → ℝ) x * (c • v).toFun x =
     (c • DifferentialGeometry.Analysis.Sobolev.H1.smoothMulH1Fun (I := I) (M := M) g φ v).toFun x
   rw [SmoothScalar.toFun_smul_apply, SmoothScalar.toFun_smul_apply,
-    smoothScalarMulFun_toFun]
+    DifferentialGeometry.Analysis.Sobolev.H1.smoothMulH1Fun_toFun]
   ring
 
 noncomputable def smoothScalarMulLin
@@ -90,20 +83,6 @@ omit [FiniteDimensional ℝ E] in
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
     smoothScalarMulLin (I := I) (M := M) g φ v =
       DifferentialGeometry.Analysis.Sobolev.H1.smoothMulH1Fun (I := I) (M := M) g φ v := rfl
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
-    [CompactSpace M] in
-lemma gradFun_smoothScalarMulFun
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g)
-    (x : M) :
-    gradFun (I := I) g (DifferentialGeometry.Analysis.Sobolev.H1.smoothMulH1Fun (I := I) (M := M) g φ v).toFun x =
-      (φ : M → ℝ) x • gradFun (I := I) g v.toFun x +
-        v.toFun x • gradFun (I := I) g (φ : M → ℝ) x := by
-  change gradFun (I := I) g (fun y : M => (φ : M → ℝ) y * v.toFun y) x =
-    (φ : M → ℝ) x • gradFun (I := I) g v.toFun x +
-      v.toFun x • gradFun (I := I) g (φ : M → ℝ) x
-  exact LaplacianDomainVariationalLimitGeneral.gradFun_smul_smooth_eq_pointwise
-    (I := I) (M := M) g φ.contMDiff v.smooth x
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] in
 private lemma phi_sq_le_phiSupBound_sq
@@ -459,7 +438,7 @@ private lemma smoothScalarMulFun_oneSubLapClassical_pointwise_leibniz
       2 * g.inner x (gradFun (I := I) g (φ : M → ℝ) x)
         (gradFun (I := I) g uT.toFun x) -
       uT.toFun x * ΔG (I := I) g φ x
-  rw [h_leibniz, smoothScalarMulFun_toFun,
+  rw [h_leibniz, DifferentialGeometry.Analysis.Sobolev.H1.smoothMulH1Fun_toFun,
     SmoothScalar.oneSubLapClassical_toFun]
   change ((fun y : M => (φ : M → ℝ) y * uT.toFun y) x) -
       ((φ : M → ℝ) x * ΔG (I := I) g ⟨uT.toFun, uT.smooth⟩ x +

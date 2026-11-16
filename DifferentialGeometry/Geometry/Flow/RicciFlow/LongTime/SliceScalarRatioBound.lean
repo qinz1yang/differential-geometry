@@ -178,7 +178,7 @@ theorem sliceBound_U (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurge
           by linarith only [hT5le, hj, hθ]
         exact h'))
   have hcan : ∀ j hj b, ((records j hj).static b).hasCanonicalWindow := fun j hj b =>
-    linkedCanonicalWindow_hasCanonicalWindow_O2 _ (hlink _ _ b)
+    linkedCanonicalWindow_hasCanonicalWindow _ (hlink _ _ b)
   have hm0 : (0 : ℝ) ≤ (mn i : ℝ) := Nat.cast_nonneg _
   have hmodel : StandardCap.transitionEnd + 1 ≤ p.modelRadius :=
     by linarith only [hRp, hm0, hA, hTE]

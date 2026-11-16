@@ -152,7 +152,7 @@ theorem exists_isPLHomeomorphOn_upperLink_of_faces_finite [FiniteDimensional ℝ
   · intro x hx
     obtain ⟨r, hr, hxr⟩ := (SimplicialComplex.geometricLink K e).mem_space_iff.mp hx
     obtain ⟨hrne, hdisj, hunion⟩ := (mem_geometricLink_faces_iff K).mp hr
-    obtain ⟨r₀, hr₀r, hr₀ne, hxr₀⟩ := exists_openSimplex_of_mem_convexHull hxr
+    obtain ⟨r₀, hr₀r, hr₀ne, hxr₀⟩ := DifferentialGeometry.Analysis.Convex.exists_openSimplex_of_mem_convexHull hxr
     have hrK : r ∈ K.faces := K.down_closed hunion Finset.subset_union_right hrne
     have hr₀K : r₀ ∈ K.faces := K.down_closed hrK hr₀r hr₀ne
     obtain ⟨d₀, hd₀, hd₀ne, hd₀sub, hxd₀⟩ :=

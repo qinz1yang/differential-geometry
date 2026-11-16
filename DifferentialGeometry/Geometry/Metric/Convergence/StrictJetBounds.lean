@@ -69,92 +69,6 @@ theorem mem_riemannianClosedBallOf_scaleMetric_of_tendsto (g : SmoothRiemannianM
   rw [scaled_closedBall_eq]
   exact hle
 
-theorem eventually_strict_weighted_error_norm_on_scaled_ball_of_tensor_convergence
-    (g : ℝ → SmoothRiemannianMetric I M)
-    (A B : ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2)
-    (p : M) (R : ℝ) {K : Set M} (hK : IsCompact K)
-    {J L : Set ℝ}
-    (hregular : ∀ y ∈ K, ∃ V : Set E, IsOpen V ∧ extChartAt I y y ∈ V ∧
-      V ⊆ (extChartAt I y).target ∧
-      (∀ i j : Fin (Module.finrank ℝ E), ContDiffOn ℝ ∞
-        (fun z : ℝ × E => chartGramOnE (I := I) (g z.1) y i j z.2) (L ×ˢ V)) ∧
-      (∀ slots : Fin 2 → Fin (Module.finrank ℝ E), ContDiffOn ℝ ∞
-        (fun z : ℝ × E => A z.1 ((extChartAt I y).symm z.2)
-          (fun j => chartBasisVecFiber (I := I) y (slots j) ((extChartAt I y).symm z.2))) (J ×ˢ V)) ∧
-      (∀ slots : Fin 2 → Fin (Module.finrank ℝ E), ContDiffOn ℝ ∞
-        (fun z : ℝ × E => B z.1 ((extChartAt I y).symm z.2)
-          (fun j => chartBasisVecFiber (I := I) y (slots j) ((extChartAt I y).symm z.2))) (L ×ˢ V)))
-    (center : ℕ → M) (hcenter : Tendsto center atTop (𝓝 p))
-    (t Q c alpha beta : ℕ → ℝ) {t₀ Q₀ c₀ alpha₀ beta₀ : ℝ}
-    (hQ₀ : 0 < Q₀) (hc : ∀ n, 0 < c n) (hc₀ : 0 < c₀)
-    (htlim : Tendsto t atTop (𝓝 t₀)) (hQlim : Tendsto Q atTop (𝓝 Q₀))
-    (hclim : Tendsto c atTop (𝓝 c₀)) (halim : Tendsto alpha atTop (𝓝 alpha₀))
-    (hblim : Tendsto beta atTop (𝓝 beta₀))
-    {lo hi eps : ℝ} (order : ℕ)
-    (hcontain : ∀ n, riemannianClosedBallOf (scaleMetric (c n) (hc n) (g 0)) (center n) R ⊆ K)
-    (hsource : ∀ n s, s ∈ Icc lo hi → t n + s / Q n ∈ J)
-    (hmodel : ∀ n s, s ∈ Icc lo hi → s / c n ∈ L)
-    (hsource₀ : ∀ s ∈ Icc lo hi, t₀ + s / Q₀ ∈ J)
-    (hmodel₀ : ∀ s ∈ Icc lo hi, s / c₀ ∈ L)
-    (hstrict : ∀ s ∈ Icc lo hi,
-      ∀ y ∈ riemannianClosedBallOf (scaleMetric c₀ hc₀ (g 0)) p R,
-        tensor02CovDerivNormWith (I := I) order
-          (alpha₀ • A (t₀ + s / Q₀) - beta₀ • B (s / c₀))
-          (scaleMetric c₀ hc₀ (g (s / c₀))) (scaleMetric c₀ hc₀ (g (s / c₀))) y < eps) :
-    ∀ᶠ n in atTop, ∀ s ∈ Icc lo hi,
-      ∀ y ∈ riemannianClosedBallOf (scaleMetric (c n) (hc n) (g 0)) (center n) R,
-        tensor02CovDerivNormWith (I := I) order
-          (alpha n • A (t n + s / Q n) - beta n • B (s / c n))
-          (scaleMetric (c n) (hc n) (g (s / c n)))
-          (scaleMetric (c n) (hc n) (g (s / c n))) y < eps := by
-  classical
-  let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
-  let f (n : ℕ) (s : ℝ) (y : M) := tensor02CovDerivNormWith (I := I) order
-    (alpha n • A (t n + s / Q n) - beta n • B (s / c n))
-    (scaleMetric (c n) (hc n) (g (s / c n))) (scaleMetric (c n) (hc n) (g (s / c n))) y
-  change ∀ᶠ n in atTop, ∀ s ∈ Icc lo hi,
-    ∀ y ∈ riemannianClosedBallOf (scaleMetric (c n) (hc n) (g 0)) (center n) R, f n s y < eps
-  by_contra hnot
-  have hfreq : ∃ᶠ n in atTop, ¬ (∀ s ∈ Icc lo hi,
-      ∀ y ∈ riemannianClosedBallOf (scaleMetric (c n) (hc n) (g 0)) (center n) R,
-        f n s y < eps) := by
-    simpa only [Filter.Frequently, not_not] using hnot
-  obtain ⟨ns, hns, hbad⟩ := Filter.exists_seq_forall_of_frequently hfreq
-  have hbad' (n : ℕ) : ∃ s ∈ Icc lo hi,
-      ∃ y ∈ riemannianClosedBallOf (scaleMetric (c (ns n)) (hc (ns n)) (g 0)) (center (ns n)) R,
-        eps ≤ f (ns n) s y := by
-    have hh := hbad n
-    push Not at hh
-    exact hh
-  choose s hs y hy hbadnorm using hbad'
-  obtain ⟨w, hw, phi, hphi, hwlim⟩ := (isCompact_Icc.prod hK).tendsto_subseq
-    (x := fun n => (s n, y n)) (fun n => ⟨hs n, hcontain (ns n) (hy n)⟩)
-  let pick := ns ∘ phi
-  have hpick : Tendsto pick atTop atTop := hns.comp hphi.tendsto_atTop
-  have hslim : Tendsto (fun n => s (phi n)) atTop (𝓝 w.1) :=
-    (continuous_fst.tendsto w).comp hwlim
-  have hylim : Tendsto (fun n => y (phi n)) atTop (𝓝 w.2) :=
-    (continuous_snd.tendsto w).comp hwlim
-  have hwball := mem_riemannianClosedBallOf_scaleMetric_of_tendsto (g 0) (fun n => center (pick n))
-    (fun n => y (phi n)) (hcenter.comp hpick) hylim (fun n => c (pick n))
-    (fun n => hc (pick n)) hc₀ (hclim.comp hpick) R (fun n => hy (phi n))
-  obtain ⟨V, hV, hwV, hVt, hgram, hA, hB⟩ := hregular w.2 hw.2
-  have hsourcelim : Tendsto (fun n => t (pick n) + s (phi n) / Q (pick n)) atTop
-      (𝓝 (t₀ + w.1 / Q₀)) := (htlim.comp hpick).add (hslim.div (hQlim.comp hpick) hQ₀.ne')
-  have hmodellim : Tendsto (fun n => s (phi n) / c (pick n)) atTop (𝓝 (w.1 / c₀)) :=
-    hslim.div (hclim.comp hpick) hc₀.ne'
-  have hnorm := Convergence.weighted_error_covariant_norm_tendsto_at_point g A B w.2 hV hwV hVt
-    hgram hA hB (fun n => t (pick n) + s (phi n) / Q (pick n))
-    (fun n => s (phi n) / c (pick n))
-    (fun n => hsource (pick n) (s (phi n)) (hs (phi n)))
-    (fun n => hmodel (pick n) (s (phi n)) (hs (phi n)))
-    (hsource₀ w.1 hw.1) (hmodel₀ w.1 hw.1) hsourcelim hmodellim
-    (fun n => c (pick n)) (fun n => alpha (pick n)) (fun n => beta (pick n))
-    (fun n => hc (pick n)) hc₀ (hclim.comp hpick) (halim.comp hpick) (hblim.comp hpick)
-    (fun n => y (phi n)) hylim order
-  have hge := ge_of_tendsto hnorm (Filter.Eventually.of_forall (fun n => hbadnorm (phi n)))
-  exact (not_le_of_gt (hstrict w.1 hw.1 w.2 hwball)) hge
-
 omit [SigmaCompactSpace M] in
 theorem weighted_error_covariant_norm_tendsto_of_uniform_perturbation
     (g : ℝ → SmoothRiemannianMetric I M)
@@ -319,14 +233,54 @@ theorem eventually_strict_weighted_error_norm_on_scaled_ball
         tensor02CovDerivNormWith (I := I) order
           (alpha n • A (t n + s / Q n) - beta n • B (s / c n))
           (scaleMetric (c n) (hc n) (g (s / c n)))
-          (scaleMetric (c n) (hc n) (g (s / c n))) y < eps  :=
-  DifferentialGeometry.Geometry.Metric.eventually_strict_weighted_error_norm_on_scaled_ball_of_tensor_convergence
-    (g := g) (A := A) (B := B) (p := p) (R := R) (hK := hK) (hregular := hregular)
-    (center := center) (hcenter := hcenter) (t := t) (Q := Q) (c := c)
-    (alpha := alpha) (beta := beta) (hQ₀ := hQ₀) (hc := hc) (hc₀ := hc₀)
-    (htlim := htlim) (hQlim := hQlim) (hclim := hclim) (halim := halim)
-    (hblim := hblim) (order := order) (hcontain := hcontain) (hsource := hsource)
-    (hmodel := hmodel) (hsource₀ := hsource₀) (hmodel₀ := hmodel₀) (hstrict := hstrict)
+          (scaleMetric (c n) (hc n) (g (s / c n))) y < eps  := by
+  classical
+  let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
+  let f (n : ℕ) (s : ℝ) (y : M) := tensor02CovDerivNormWith (I := I) order
+    (alpha n • A (t n + s / Q n) - beta n • B (s / c n))
+    (scaleMetric (c n) (hc n) (g (s / c n))) (scaleMetric (c n) (hc n) (g (s / c n))) y
+  change ∀ᶠ n in atTop, ∀ s ∈ Icc lo hi,
+    ∀ y ∈ riemannianClosedBallOf (scaleMetric (c n) (hc n) (g 0)) (center n) R, f n s y < eps
+  by_contra hnot
+  have hfreq : ∃ᶠ n in atTop, ¬ (∀ s ∈ Icc lo hi,
+      ∀ y ∈ riemannianClosedBallOf (scaleMetric (c n) (hc n) (g 0)) (center n) R,
+        f n s y < eps) := by
+    simpa only [Filter.Frequently, not_not] using hnot
+  obtain ⟨ns, hns, hbad⟩ := Filter.exists_seq_forall_of_frequently hfreq
+  have hbad' (n : ℕ) : ∃ s ∈ Icc lo hi,
+      ∃ y ∈ riemannianClosedBallOf (scaleMetric (c (ns n)) (hc (ns n)) (g 0)) (center (ns n)) R,
+        eps ≤ f (ns n) s y := by
+    have hh := hbad n
+    push Not at hh
+    exact hh
+  choose s hs y hy hbadnorm using hbad'
+  obtain ⟨w, hw, phi, hphi, hwlim⟩ := (isCompact_Icc.prod hK).tendsto_subseq
+    (x := fun n => (s n, y n)) (fun n => ⟨hs n, hcontain (ns n) (hy n)⟩)
+  let pick := ns ∘ phi
+  have hpick : Tendsto pick atTop atTop := hns.comp hphi.tendsto_atTop
+  have hslim : Tendsto (fun n => s (phi n)) atTop (𝓝 w.1) :=
+    (continuous_fst.tendsto w).comp hwlim
+  have hylim : Tendsto (fun n => y (phi n)) atTop (𝓝 w.2) :=
+    (continuous_snd.tendsto w).comp hwlim
+  have hwball := mem_riemannianClosedBallOf_scaleMetric_of_tendsto (g 0) (fun n => center (pick n))
+    (fun n => y (phi n)) (hcenter.comp hpick) hylim (fun n => c (pick n))
+    (fun n => hc (pick n)) hc₀ (hclim.comp hpick) R (fun n => hy (phi n))
+  obtain ⟨V, hV, hwV, hVt, hgram, hA, hB⟩ := hregular w.2 hw.2
+  have hsourcelim : Tendsto (fun n => t (pick n) + s (phi n) / Q (pick n)) atTop
+      (𝓝 (t₀ + w.1 / Q₀)) := (htlim.comp hpick).add (hslim.div (hQlim.comp hpick) hQ₀.ne')
+  have hmodellim : Tendsto (fun n => s (phi n) / c (pick n)) atTop (𝓝 (w.1 / c₀)) :=
+    hslim.div (hclim.comp hpick) hc₀.ne'
+  have hnorm := Convergence.weighted_error_covariant_norm_tendsto_at_point g A B w.2 hV hwV hVt
+    hgram hA hB (fun n => t (pick n) + s (phi n) / Q (pick n))
+    (fun n => s (phi n) / c (pick n))
+    (fun n => hsource (pick n) (s (phi n)) (hs (phi n)))
+    (fun n => hmodel (pick n) (s (phi n)) (hs (phi n)))
+    (hsource₀ w.1 hw.1) (hmodel₀ w.1 hw.1) hsourcelim hmodellim
+    (fun n => c (pick n)) (fun n => alpha (pick n)) (fun n => beta (pick n))
+    (fun n => hc (pick n)) hc₀ (hclim.comp hpick) (halim.comp hpick) (hblim.comp hpick)
+    (fun n => y (phi n)) hylim order
+  have hge := ge_of_tendsto hnorm (Filter.Eventually.of_forall (fun n => hbadnorm (phi n)))
+  exact (not_le_of_gt (hstrict w.1 hw.1 w.2 hwball)) hge
 
 end DifferentialGeometry.Geometry.Metric
 end

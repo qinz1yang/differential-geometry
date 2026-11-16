@@ -124,7 +124,7 @@ theorem tcp_networkBlock_bounds {Δ : ℝ} (hΔ : 1 ≤ Δ) (s : ι → ℝ)
       norm_nonneg (PiLp.proj 2 (fun _ : Option ι => WithLp 2 (ℝ × ℝ)) o :
         PiLp 2 (fun _ : Option ι => WithLp 2 (ℝ × ℝ)) →L[ℝ] WithLp 2 (ℝ × ℝ))]
   rw [hcomp]
-  exact clm_comp_derivative_bounds _ hLn ((contDiff_tcpNetwork Δ s).of_le (by simp))
+  exact clm_comp_bounds _ hLn ((contDiff_tcpNetwork Δ s).of_le (by simp))
     (fun y => (hW1 y).trans hBWle) (fun y => (hW2 y).trans hBWle) y
 
 theorem contDiff_tcpNetworkBlock (Δ : ℝ) (s : ι → ℝ) (o : Option ι) :

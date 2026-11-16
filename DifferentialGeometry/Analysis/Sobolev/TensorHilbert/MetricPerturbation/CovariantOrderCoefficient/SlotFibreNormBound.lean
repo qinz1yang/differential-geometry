@@ -118,34 +118,13 @@ private lemma curry_symm_add (s : ℕ) (x : M)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-lemma termCurryCLM_apply (s : ℕ) (x : M)
-    (Term : TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] TangentSpace I x))
-    (D : Tensor0SSpace (s + 1) I x) (v0 : TangentSpace I x) :
-    DifferentialGeometry.TensorMetric.slotInsertBilinearCurriedCLM (I := I) (M := M) s x Term D v0 =
-      slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x (Term v0) D := by
-  unfold DifferentialGeometry.TensorMetric.slotInsertBilinearCurriedCLM
-  rfl
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-lemma termCurryCLM_add (s : ℕ) (x : M)
-    (Term : TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] TangentSpace I x))
-    (D D' : Tensor0SSpace (s + 1) I x) :
-    DifferentialGeometry.TensorMetric.slotInsertBilinearCurriedCLM (I := I) (M := M) s x Term (D + D') =
-      DifferentialGeometry.TensorMetric.slotInsertBilinearCurriedCLM (I := I) (M := M) s x Term D + DifferentialGeometry.TensorMetric.slotInsertBilinearCurriedCLM
-        (I := I) (M := M) s x Term D' := by
-  apply ContinuousLinearMap.ext; intro v0
-  simp only [add_apply, termCurryCLM_apply, map_add]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
 lemma termCurryCLM_smul (s : ℕ) (x : M) (c : ℝ)
     (Term : TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] TangentSpace I x))
     (D : Tensor0SSpace (s + 1) I x) :
     DifferentialGeometry.TensorMetric.slotInsertBilinearCurriedCLM (I := I) (M := M) s x Term (c • D) =
       c • DifferentialGeometry.TensorMetric.slotInsertBilinearCurriedCLM (I := I) (M := M) s x Term D := by
   apply ContinuousLinearMap.ext; intro v0
-  simp only [smul_apply, termCurryCLM_apply, map_smul]
+  simp only [smul_apply, DifferentialGeometry.TensorMetric.slotInsertBilinearCurryCLM_apply, map_smul]
 
 def bilinearSlotInsertCLM (s : ℕ) (x : M)
     (Term : TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] TangentSpace I x)) :
@@ -155,7 +134,7 @@ def bilinearSlotInsertCLM (s : ℕ) (x : M)
     { toFun := fun D => (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) (s + 1) x).symm
         (DifferentialGeometry.TensorMetric.slotInsertBilinearCurriedCLM (I := I) (M := M) s x Term D)
       map_add' := fun D D' => by
-        rw [termCurryCLM_add, curry_symm_add]
+        rw [DifferentialGeometry.TensorMetric.slotInsertBilinearCurryCLM_add, curry_symm_add]
       map_smul' := fun c D => by
         rw [termCurryCLM_smul, curry_symm_smul]; rfl }
 
@@ -186,7 +165,7 @@ lemma termSlotFib_apply_eval (s : ℕ) (x : M)
     (T := (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) (s + 1) x).symm
       (DifferentialGeometry.TensorMetric.slotInsertBilinearCurriedCLM (I := I) (M := M) s x Term D)) (v0 := v 0)
         (vs := Matrix.vecTail v)
-  rw [ContinuousLinearEquiv.apply_symm_apply, termCurryCLM_apply] at hkey
+  rw [ContinuousLinearEquiv.apply_symm_apply, DifferentialGeometry.TensorMetric.slotInsertBilinearCurryCLM_apply] at hkey
   conv_lhs => rw [show v = Fin.cons (v 0) (Matrix.vecTail v) from (Fin.cons_self_tail v).symm]
   exact hkey.symm
 

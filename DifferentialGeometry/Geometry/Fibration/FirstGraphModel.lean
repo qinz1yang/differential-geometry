@@ -264,7 +264,7 @@ theorem tcp_lifted_block_bounds {W : ℝ → WithLp 2 (ℝ × ℝ)} (hW : ContDi
       ‖fderiv ℝ (fderiv ℝ (fun a => blockLift (W (A a + c)))) a‖ ≤ B := by
   have haff := affine_comp_bounds hW hB h1 h2 A hA c
   have hWc : ContDiff ℝ 2 (fun a => W (A a + c)) := hW.comp (A.contDiff.add contDiff_const)
-  have h := clm_comp_derivative_bounds blockLift norm_blockLift_le hWc
+  have h := clm_comp_bounds blockLift norm_blockLift_le hWc
     (fun y => (haff y).1.trans (by rw [one_mul])) (fun y => (haff y).2.trans (by norm_num)) a
   exact h
 
@@ -362,7 +362,7 @@ theorem tcp_network_block_bounds {ι : Type*} [Fintype ι] {Δ : ℝ} (hΔ : 1 �
   have hWc : ContDiff ℝ 2 (fun a => tcpNetwork Δ s (tcpEdgeRows A a + u₀)) :=
     ((contDiff_tcpNetwork Δ s).of_le (by simp)).comp ((tcpEdgeRows A).contDiff.add contDiff_const)
   rw [hcomp]
-  have h := clm_comp_derivative_bounds _ hLn hWc (B := tcpBlockBound)
+  have h := clm_comp_bounds _ hLn hWc (B := tcpBlockBound)
     (fun y => (haff y).1.trans (hcB.trans hge))
     (fun y => (haff y).2.trans (by rw [hc2B]; exact hge)) a
   exact h

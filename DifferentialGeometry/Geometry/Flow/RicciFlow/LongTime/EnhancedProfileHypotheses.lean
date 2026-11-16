@@ -23,23 +23,11 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 
-theorem cone_tolerance_pos : 0 < DifferentialGeometry.RicciFlow.Surgery.Topology.coneAccuracy := by
-  have hmin : 0 < min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) :=
-    lt_min (neckModelTolerance_pos (by norm_num)) (by norm_num)
-  unfold DifferentialGeometry.RicciFlow.Surgery.Topology.coneAccuracy
-  positivity
-
-
 section LinkedWindow
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
   {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
 
-
-theorem linkedCanonicalWindow_hasCanonicalWindow_O2 (S : E.PresentedStaticCap fixed D m ε b)
-    (h : linkedCanonicalWindow S) : S.hasCanonicalWindow := by
-  obtain ⟨x₀, δ', k, d, w, h1, h2, h3, -, -⟩ := h
-  exact ⟨x₀, δ', k, d, w, h1, h2, h3⟩
 
 end LinkedWindow
 
@@ -82,17 +70,7 @@ theorem hasCanonicalWindow_of_linkedCanonicalWindow (Hp : DifferentialGeometry.R
     (hP1 : hasLinkedCanonicalWindows Hp) (n : ℕ) (i : Fin (F.tower.history n).eventCount)
     (b : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex) :
     ((Hp.records n i).static b).hasCanonicalWindow :=
-  linkedCanonicalWindow_hasCanonicalWindow_O2 _ (hP1 n i b)
-
-theorem exists_collarLength_P3_O2 :
-    ∃ (A : ℝ) (hA : 0 < A), 2 * A < 1 / 2 ∧ collarAdmitsAllOrders.{u} A hA := by
-  obtain ⟨A, hA, hsmall, h⟩ :=
-    DifferentialGeometry.RicciFlow.StandardCap.exists_canonicalStaticInsertionWitness.{0, 0, u}
-  refine ⟨A, hA, hsmall, ?_⟩
-  intro D hD m ε hε
-  obtain ⟨δ₀, hδ₀, -, hb⟩ := h D hD m ε hε
-  refine ⟨δ₀, hδ₀, fun δ' hδ' hle M _ _ _ _ hm x₀ d => ?_⟩
-  exact hb δ' hδ' hle hm x₀ d
+  linkedCanonicalWindow_hasCanonicalWindow _ (hP1 n i b)
 
 theorem late_window_datum (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)

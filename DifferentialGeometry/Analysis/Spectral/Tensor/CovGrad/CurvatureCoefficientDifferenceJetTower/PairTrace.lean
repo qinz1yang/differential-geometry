@@ -883,7 +883,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweringDifference_diagonal
                 Finset.Nat.antidiagonalTuple 1 (i'' + 1) := by
               rw [Finset.Nat.mem_antidiagonalTuple]
               rw [Fin.sum_univ_one]
-            have := Combinatorics.prodTerm_le_antidiagonalTupleGrid b hb (i'' + 1) 1
+            have := Combinatorics.prodTerm_le_compositionGrid b hb (i'' + 1) 1
               (show (1 : ℕ) < (i'' + 1) + 1 by omega) (fun _ => (i'' + 1)) hmem
             simpa using this
           have hgrid_le_gsum : Combinatorics.compositionGrid b (i'' + 1) ≤

@@ -82,7 +82,7 @@ theorem CuspEmbedding.abs_sub_le_mul_of_mvfderiv_le [ConnectedSpace W.Carrier]
     hlen.trans_le (ENNReal.ofReal_le_ofReal (by linarith))
   have hq8 : |q.2.val 0 - q₀.2.val 0| ≤ 16 * ρ₁ / 2 := by linarith
   obtain ⟨c, -, hcd, hce⟩ := e.exists_slab_lift_of_pathELength_lt hγ hup hq8 hγ0 hlen'
-  have hcurve := DifferentialGeometry.Analysis.abs_sub_le_mul_pathELength g hγ (f := f)
+  have hcurve := DifferentialGeometry.Geometry.Comparison.ofReal_abs_sub_le_mul_pathELength g hγ (f := f)
     (fun t ht => by rw [← hce t ht]; exact (hf (c t) (hcd t ht).1 (hcd t ht).2).1) hL
     (fun t ht v => by
       have htI : t ∈ Icc (0 : ℝ) 1 := Ioo_subset_Icc_self ht

@@ -84,9 +84,10 @@ theorem chart_image_tsupport_pou_mul_uv_subset
           : C^∞⟮I_hs, M; ℝ⟯) : M → ℝ) x * u x)) :=
   Set.image_mono (tsupport_pou_mul_uv_subset_pou_mul_u (n := n) (M := M) α u v)
 
-theorem AllChartsInteriorSupport.mul_left
-    {u : M → ℝ} (v : M → ℝ)
-    (hu : AllChartsInteriorSupport (n := n) (M := M) u) :
+theorem AllChartsInteriorSupport.mul
+    {u v : M → ℝ}
+    (hu : AllChartsInteriorSupport (n := n) (M := M) u)
+    :
     AllChartsInteriorSupport (n := n) (M := M) (fun x => u x * v x) := by
   classical
   intro α
@@ -102,14 +103,7 @@ theorem AllChartsInteriorSupport.mul_right
   have h_comm : (fun x : M => u x * v x) = (fun x : M => v x * u x) := by
     funext x; ring
   rw [h_comm]
-  exact AllChartsInteriorSupport.mul_left (n := n) (M := M) u hv
-
-theorem AllChartsInteriorSupport.mul
-    {u v : M → ℝ}
-    (hu : AllChartsInteriorSupport (n := n) (M := M) u)
-    :
-    AllChartsInteriorSupport (n := n) (M := M) (fun x => u x * v x) :=
-  AllChartsInteriorSupport.mul_left (n := n) (M := M) v hu
+  exact AllChartsInteriorSupport.mul (n := n) (M := M) (v := u) hv
 
 theorem chartPushed_mul_norm_le_uMax_chartPushed
     (α : M) {u v : M → ℝ} {uMax : ℝ}

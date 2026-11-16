@@ -33,13 +33,6 @@ theorem unitOf_circle_mul (u : Circle) {z : ℂ} (hz : z ≠ 0) :
     norm_circle_mul, Complex.real_smul, Complex.real_smul]
   ring
 
-theorem circleRootOf_pow (p : ℕ) [NeZero p] (t : Circle) : circleRootOf p t ^ p = t :=
-  DifferentialGeometry.Circle.circleRootOf_pow p t
-
-theorem contMDiffAt_circleRootOf (p : ℕ) {t : Circle} (ht : (t : ℂ) ∈ Complex.slitPlane) :
-    ContMDiffAt (𝓡 1) (𝓡 1) ∞ (circleRootOf p) t :=
-  DifferentialGeometry.Circle.contMDiffAt_circleRootOf p ht
-
 def localRoot (p : ℕ) (t₀ t : Circle) : Circle := circleRootOf p t₀ * circleRootOf p (t * t₀⁻¹)
 
 private theorem localRoot_eq_general (p : ℕ) (t₀ t : Circle) :
@@ -131,7 +124,7 @@ theorem cover_root_eq {Ψ : Circle → LensSphere}
 theorem cover_root_eq_of_pow {Ψ : Circle → LensSphere}
     (hΨ : ∀ v j, Ψ (ZMod.toCircle j * v) = lensTwist p e j (Ψ v)) {v : Circle} {t : Circle}
     (h : v ^ p = t) : T.cover (Ψ (circleRootOf p t)) = T.cover (Ψ v) :=
-  T.cover_root_eq hΨ (h.trans (circleRootOf_pow p t).symm)
+  T.cover_root_eq hΨ (h.trans (DifferentialGeometry.Circle.circleRootOf_pow p t).symm)
 
 theorem contMDiffAt_cover_root {F G X : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [TopologicalSpace G] {J : ModelWithCorners ℝ F G} [TopologicalSpace X] [ChartedSpace G X]

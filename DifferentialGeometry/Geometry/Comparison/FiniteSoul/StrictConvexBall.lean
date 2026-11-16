@@ -200,8 +200,9 @@ theorem exists_ball_deriv2_sq_dist_pos
     have hsc0 : (g.geodesicFlow P 0).proj ∈ (chartAt H x₀).source := by
       rw [hγ0]; exact mem_chart_source H x₀
     have hU0 : ((a₀, (Z 0).1) : E × E) ∈ U := hev2.self_of_nhds
-    have hd2 := hasDerivAt_secondSlotDeriv_comp (hQ.contDiffAt (hUo.mem_nhds hU0)) (hZ P 0 hsc0)
-      (hV1 _)
+    have hd2 :=
+      DifferentialGeometry.Analysis.Calculus.hasDerivAt_secondSlotFDeriv_comp
+        (hQ.contDiffAt (hUo.mem_nhds hU0)) (hZ P 0 hsc0) (hV1 _)
     have hd2' : HasDerivAt h (2 * c) 0 := by
       have h3 : HasDerivAt (fun s : ℝ => 2 * c * s) (2 * c) 0 := by
         simpa using (hasDerivAt_id (0 : ℝ)).const_mul (2 * c)
@@ -284,8 +285,9 @@ theorem exists_ball_deriv2_sq_dist_pos
       filter_upwards [hnear] with s hs
       exact (hderiv s hs).deriv
     obtain ⟨hU', -, -, hsc⟩ := hgood t ht
-    have h2 := hasDerivAt_secondSlotDeriv_comp (hQ.contDiffAt (hUo.mem_nhds hU')) (hZ P t hsc)
-      (hV1 _)
+    have h2 :=
+      DifferentialGeometry.Analysis.Calculus.hasDerivAt_secondSlotFDeriv_comp
+        (hQ.contDiffAt (hUo.mem_nhds hU')) (hZ P t hsc) (hV1 _)
     change deriv (deriv (fun s => dist x (γ s) ^ 2)) t = _
     rw [hev.deriv_eq]
     exact h2.deriv

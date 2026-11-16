@@ -151,7 +151,7 @@ theorem exists_cInf_subseq_on
   have hcpt : ∀ r : ℕ, IsCompact (closure (Set.range (Fb r))) := by
     intro r
     have := cmm_finiteDimensional (E := E) (F := F) r
-    refine arzelaAscoli_isCompact_closure (Fb r)
+    refine DifferentialGeometry.Analysis.arzela_ascoli_isCompact_closure (Fb r)
       (equicontOn_iteratedFDerivWithin hU Φ hΦ hbddW r) (fun x => ?_)
     obtain ⟨M, hM⟩ := hbddW r {(x : E)} isCompact_singleton
       (Set.singleton_subset_iff.mpr x.2)

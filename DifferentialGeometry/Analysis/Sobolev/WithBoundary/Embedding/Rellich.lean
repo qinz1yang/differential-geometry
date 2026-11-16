@@ -119,8 +119,8 @@ private lemma exists_chart_rellich_subseq
           (volume.restrict (Metric.ball (0 : EuN) R))) ≤
         ENNReal.ofReal C := fun k =>
     (hv_control k).2.2.2.2.trans (hu_bdd (ψ k))
-  rcases DifferentialGeometry.Analysis.Sobolev.Euclidean.rellich_kondrachov_W01p_seq_smooth
-    (d := n) Metric.isOpen_ball Metric.isBounded_ball hv_smooth hv_supp hv_sub hv_fun hv_grad
+  rcases DifferentialGeometry.Analysis.Sobolev.Euclidean.smooth_extract_of_sequence
+    (d := n) Metric.isOpen_ball Metric.isBounded_ball v hv_smooth hv_supp hv_sub hv_fun hv_grad
     with ⟨σ, hσ, w, hw, hconv⟩
   exact ⟨σ, hσ, R, hR, fun k => hv_sub (σ k), w, hw, hconv⟩
 

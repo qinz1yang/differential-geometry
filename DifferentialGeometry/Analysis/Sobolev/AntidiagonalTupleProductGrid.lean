@@ -180,21 +180,6 @@ theorem antidiagonalTupleGrid_convolution_closure
 lemma antidiagonalTupleGridCount_nonneg (i : ℕ) : 0 ≤ compositionGridCount i :=
   Finset.sum_nonneg (fun _ _ => Nat.cast_nonneg _)
 
-lemma prodTerm_le_antidiagonalTupleGrid (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j)
-    (k n : ℕ) (hn : n < k + 1) (e : Fin n → ℕ)
-    (he : e ∈ Finset.Nat.antidiagonalTuple n k) :
-    (∏ m : Fin n, b (e m)) ≤ compositionGrid b k := by
-  rw [compositionGrid]
-  have h1 : (∏ m : Fin n, b (e m)) ≤
-      ∑ e' ∈ Finset.Nat.antidiagonalTuple n k, ∏ m : Fin n, b (e' m) :=
-    Finset.single_le_sum (f := fun e' : Fin n → ℕ => ∏ m : Fin n, b (e' m))
-      (fun e' _ => Finset.prod_nonneg (fun m _ => hb _)) he
-  refine le_trans h1 ?_
-  exact Finset.single_le_sum
-    (f := fun n' : ℕ => ∑ e' ∈ Finset.Nat.antidiagonalTuple n' k, ∏ m : Fin n', b (e' m))
-    (fun n' _ => Finset.sum_nonneg (fun e' _ => Finset.prod_nonneg (fun m _ => hb _)))
-    (Finset.mem_range.mpr hn)
-
 theorem antidiagonalTupleGrid_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (j k : ℕ) :
     compositionGrid b j * compositionGrid b k ≤
       (compositionGridCount j * compositionGridCount k) *
@@ -225,7 +210,7 @@ theorem antidiagonalTupleGrid_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (
     have hnn' : n + n' < j + k + 1 := by
       rw [Finset.mem_range] at hn hn'
       omega
-    exact prodTerm_le_antidiagonalTupleGrid b hb (j + k) (n + n') hnn' _ hmem
+    exact prodTerm_le_compositionGrid b hb (j + k) (n + n') hnn' _ hmem
   calc compositionGrid b j * compositionGrid b k
       = ∑ n ∈ Finset.range (j + 1), ∑ e ∈ Finset.Nat.antidiagonalTuple n j,
           ((∏ m : Fin n, b (e m)) * compositionGrid b k) := by
@@ -382,7 +367,7 @@ private lemma prodShift {b : ℕ → ℝ} (hb : ∀ j, 0 ≤ b j) {Λ : ℝ} (h�
   have hbig : (∏ q ∈ S, b (e q)) ≤ W := by
     rw [← hprod_f, hWdef]
     refine le_trans
-      (prodTerm_le_antidiagonalTupleGrid b' hb'nn mT S.card (by omega) f hmem) ?_
+      (prodTerm_le_compositionGrid b' hb'nn mT S.card (by omega) f hmem) ?_
     exact antidiagonalTupleGrid_le_window b' hb'nn hmT_lt
   have hsmall : (∏ q ∈ Sc, b (e q)) ≤ Λ ^ Sc.card := by
     calc (∏ q ∈ Sc, b (e q))

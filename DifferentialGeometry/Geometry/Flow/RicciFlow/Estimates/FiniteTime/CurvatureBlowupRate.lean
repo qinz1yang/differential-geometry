@@ -20,55 +20,6 @@ open scoped Manifold ContDiff BigOperators
 
 section Barrier
 
-
-theorem curvatureCubicReaction_monotone
-    {c0 : Real} (hc0 : 0 ≤ c0) {a b : Real} (hba : b ≤ a) :
-    cubicReaction c0 b ≤ cubicReaction c0 a := by
-  exact cubicReaction_monotone hc0 hba
-
-theorem lipschitzOnWith_curvatureCubicReaction
-    {c0 R : Real} (hc0 : 0 ≤ c0) :
-    LipschitzOnWith (Real.toNNReal (3 * c0 * Real.sqrt R))
-      (fun a : Real => cubicReaction c0 a) (Set.Iic R) := by
-  exact lipschitzOnWith_cubicReaction hc0
-
-theorem curvatureNormSqBarrier_zero (c0 Q0 : Real) :
-    DifferentialGeometry.Analysis.Parabolic.cubicBarrier c0 Q0 0 = Q0 ^ 2 := by
-  exact cubicBarrier_zero c0 Q0
-
-theorem curvatureDoublingSpan_mul_le_one
-    {c0 Q0 t : Real} (hc0 : 0 < c0) (hQ0 : 0 < Q0)
-    (ht : t ≤ cubicDoublingTime c0 Q0) :
-    c0 * Q0 * t ≤ 1 := by
-  have ht' : t ≤ cubicDoublingTime c0 Q0 := ht
-  exact cubicDoublingTime_mul_le_one hc0 hQ0 ht'
-
-theorem curvatureNormSqBarrier_denominator_pos
-    {c0 Q0 t : Real} (hc0 : 0 < c0) (hQ0 : 0 < Q0)
-    (ht : t ≤ cubicDoublingTime c0 Q0) :
-    (1 : Real) / 2 ≤ 1 - c0 * Q0 * t / 2 := by
-  have ht' : t ≤ cubicDoublingTime c0 Q0 := ht
-  exact cubicBarrier_denominator_pos hc0 hQ0 ht'
-
-theorem curvatureNormSqBarrier_hasDerivWithinAt
-    (s : Set Real) {c0 Q0 t : Real} (hc0 : 0 < c0) (hQ0 : 0 < Q0)
-    (ht : t ≤ cubicDoublingTime c0 Q0) :
-    HasDerivWithinAt (DifferentialGeometry.Analysis.Parabolic.cubicBarrier c0 Q0)
-      (cubicReaction c0 (DifferentialGeometry.Analysis.Parabolic.cubicBarrier c0 Q0 t)) s t := by
-  exact cubicBarrier_hasDerivWithinAt s hc0 hQ0 ht
-
-theorem curvatureNormSqBarrier_continuousOn
-    {c0 Q0 T : Real} (hc0 : 0 < c0) (hQ0 : 0 < Q0)
-    (hT : T ≤ cubicDoublingTime c0 Q0) :
-    ContinuousOn (DifferentialGeometry.Analysis.Parabolic.cubicBarrier c0 Q0) (Set.Icc 0 T) := by
-  exact cubicBarrier_continuousOn hc0 hQ0 hT
-
-theorem curvatureNormSqBarrier_le_four_mul_sq
-    {c0 Q0 t : Real} (hc0 : 0 < c0) (hQ0 : 0 < Q0)
-    (ht : t ≤ cubicDoublingTime c0 Q0) :
-    DifferentialGeometry.Analysis.Parabolic.cubicBarrier c0 Q0 t ≤ 4 * Q0 ^ 2 := by
-  exact cubicBarrier_le_four_mul_sq hc0 hQ0 ht
-
 end Barrier
 
 section Geometry
@@ -138,7 +89,7 @@ theorem curvature_norm_sq_doubling
   have hs' : s - t0 ∈ Set.Icc (0 : Real) T :=
     ⟨by linarith [hs.1], by linarith [hs.2]⟩
   have hbound := hle (s - t0) hs' x
-  have hbar := curvatureNormSqBarrier_le_four_mul_sq (c0 := c0) (Q0 := Q0)
+  have hbar := cubicBarrier_le_four_mul_sq (c0 := c0) (Q0 := Q0)
     (t := s - t0) hc0 hQ0 (le_trans hs'.2 hTspan)
   have heq : s - t0 + t0 = s := by ring
   rw [heq] at hbound

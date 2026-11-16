@@ -99,23 +99,6 @@ lemma not_isFramePairPartner_self (q : Fin 4 → Equiv.Perm (Fin 4)) :
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-@[simp] theorem deTurckLieCovariantDerivativeTermField_toSection
-    (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x : M) :
-    (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀ g₁ g_bg).toSection x =
-      (show TensorRSSpace 2 2 I x from
-        TensorRSSpace.ofCLM (connectionDifferenceCovDerivBiContrFib (I := I) g₁ g_bg x)) := rfl
-
-omit [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
-@[simp] theorem deTurckLieEndoTermField_toSection
-    (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x : M) :
-    (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g_bg).toSection x =
-      (show TensorRSSpace 2 2 I x from
-        TensorRSSpace.ofCLM (deTurckLieCovariantDerivativeInsertionFib (I := I) g₁ g_bg x)) := rfl
-
-omit [I.Boundaryless] in
-omit [SigmaCompactSpace M] in
 theorem deTurckLieCoeffField_eq_covDerivTerm_add_endoTerm
     (g₀ g₁ g_bg : SmoothRiemannianMetric I M) :
     deTurckLieCoeffField (I := I) (M := M) g₀ g₁ g_bg =
@@ -124,8 +107,9 @@ theorem deTurckLieCoeffField_eq_covDerivTerm_add_endoTerm
   refine SmoothCcTensor.ext ?_
   refine ContMDiffSection.ext (fun x => ?_)
   rw [SmoothCcTensor.toSection_add, ContMDiffSection.coe_add, Pi.add_apply,
-    deTurckLieCoeffField_toSection, deTurckLieCovariantDerivativeTermField_toSection,
-    deTurckLieEndoTermField_toSection]
+    deTurckLieCoeffField_toSection,
+    DifferentialGeometry.Analysis.Sobolev.deTurckLieConnectionDifferenceDerivCoeffField_toSection,
+    DifferentialGeometry.Analysis.Sobolev.deTurckLieCovariantDerivativeInsertionField_toSection]
   rfl
 
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup

@@ -26,14 +26,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-omit [IsManifold I ∞ M] in
-@[simp] lemma chartTransitionJacobianEntry_def (α β : M) (x : E)
-    (i a : Fin (Module.finrank ℝ E)) :
-    chartTransitionAtEntry (I := I) α β x i a =
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
-        (chartTransitionAt (I := I) α β x
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a)) i := rfl
-
 theorem chartTransitionJacobianEntry_mul_sum [I.Boundaryless]
     (α β : M) {y : E} (hy : y ∈ chartTransitionSource (I := I) α β)
     (c i : Fin (Module.finrank ℝ E)) :
@@ -75,7 +67,7 @@ theorem chartTransitionJacobianEntry_mul_sum [I.Boundaryless]
     refine Finset.sum_congr rfl ?_
     intro a _
     rw [map_smul, map_smul]
-    simp only [Finsupp.smul_apply, smul_eq_mul, chartTransitionJacobianEntry_def]
+    simp only [Finsupp.smul_apply, smul_eq_mul, chartTransitionAtEntry_def]
   rw [hlhs] at hcoord
   rw [hcoord]
   have hrepr : (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) c =
@@ -132,7 +124,7 @@ theorem chartTransitionJacobianEntry_reverse_mul_sum [I.Boundaryless]
     refine Finset.sum_congr rfl ?_
     intro m _
     rw [map_smul, map_smul]
-    simp only [Finsupp.smul_apply, smul_eq_mul, chartTransitionJacobianEntry_def]
+    simp only [Finsupp.smul_apply, smul_eq_mul, chartTransitionAtEntry_def]
     ring
   rw [hlhs] at hcoord
   rw [hcoord]

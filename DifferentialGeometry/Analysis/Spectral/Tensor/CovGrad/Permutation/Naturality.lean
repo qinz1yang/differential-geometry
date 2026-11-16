@@ -311,8 +311,8 @@ private lemma chartTensor0SSlotCorrection_sum_domDomCongr
     Tensor0SSpace.eval
       (DifferentialGeometry.Geometry.Connection.chartTensor0SSlotCorrection (I := I)
         s g α T X b (σ.symm k)) (fun i => m (σ i))
-  rw [DifferentialGeometry.Geometry.Connection.chartTensor0SSlotCorrection_apply_localSlotCLM,
-    DifferentialGeometry.Geometry.Connection.chartTensor0SSlotCorrection_apply_localSlotCLM]
+  rw [DifferentialGeometry.Geometry.Connection.chartTensor0SSlotCorrection_apply,
+    DifferentialGeometry.Geometry.Connection.chartTensor0SSlotCorrection_apply]
   rw [show Tσ b = permuteTensor0S (I := I) (M := M) σ (T b) from rfl]
   rw [permuteTensor0S_eval]
   refine congrArg _ ?_

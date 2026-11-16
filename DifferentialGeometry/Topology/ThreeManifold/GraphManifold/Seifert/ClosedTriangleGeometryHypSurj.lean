@@ -89,7 +89,7 @@ end Sectors
 
 theorem hb_ofPlane_hypDiscInv {z : ℂ} (hz : ‖z‖ < 1) (t : ℝ) :
     hb (ofPlane (Complex.poincareDiskInv z) t) = z := by
-  rw [hb, planeOf_ofPlane, hypDisc_hypDiscInv hz]
+  rw [hb, planeOf_ofPlane, Complex.poincareDisk_poincareDiskInv hz]
 
 section Surj
 

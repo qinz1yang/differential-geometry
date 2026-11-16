@@ -454,18 +454,6 @@ private lemma edge_extend2_eval (g : SmoothRiemannianMetric I M)
     smul_eq_mul]
   rfl
 
-omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
-  [BoundarylessManifold I M] [SigmaCompactSpace M] in
-theorem fourTensorProductCoefficient_apply (g : SmoothRiemannianMetric I M)
-    (A B : SmoothCcTensor g 0 2) (x : M) (v : Fin 4 → E) :
-    unitModel (I := I) (M := M) g 4
-        (pairProd4 (I := I) (M := M) g A B) x v =
-      unitModel (I := I) (M := M) g 2 A x ![v 0, v 1] *
-        unitModel (I := I) (M := M) g 2 B x ![v 2, v 3] := by
-  rw [unitModel, pairProd4, operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply]
-  rw [edge_extend2_eval (I := I) (M := M) g B x]
-  rfl
-
 omit [NeZero (Module.finrank Real E)] [BoundarylessManifold I M]
   [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
@@ -482,7 +470,7 @@ theorem topOrderPairingAdjointCoefficient_apply (g gm : SmoothRiemannianMetric I
         unitModel (I := I) (M := M) g 2 S x
           ![v (σ.symm 2), v (σ.symm 3)] := by
   rw [topOrderPairingAdjointCoefficient, domDomCongrSection_unitModel,
-    ContinuousMultilinearMap.domDomCongr_apply, fourTensorProductCoefficient_apply,
+    ContinuousMultilinearMap.domDomCongr_apply, pairProd4_eval,
     secondSlotMetricComparisonCoefficient_apply]
   congr 2 ; funext k ; fin_cases k <;> rfl
 

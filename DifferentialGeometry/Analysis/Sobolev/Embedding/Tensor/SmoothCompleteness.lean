@@ -1619,7 +1619,7 @@ lemma transportSum_eq_zero_ae_of_notMem_transportChartCenters
   rw [Finset.sum_const_zero]
 
 omit [BoundarylessManifold I M] in
-theorem globalLimitSection_toL2_eq_of_allOrder_sobolev_cauchy
+theorem globalLimitSection_toL2_eq
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (u : TensorL2 r s g)
     (F : ℕ → SmoothCcTensor g r s)
     (hF_cauchy : ∀ k : ℕ,
@@ -1780,7 +1780,7 @@ theorem exists_smooth_limit_of_allOrder_sobolev_cauchy
     (hF_L2 : Tendsto (fun n => (F n : TensorL2 r s g)) atTop (𝓝 u)) :
     ∃ T : SmoothCcTensor g r s, (T : TensorL2 r s g) = u :=
   ⟨globalLimitSection (I := I) (M := M) g r s F hF_cauchy,
-    globalLimitSection_toL2_eq_of_allOrder_sobolev_cauchy (I := I) (M := M) g r s u F hF_cauchy hF_L2⟩
+    globalLimitSection_toL2_eq (I := I) (M := M) g r s u F hF_cauchy hF_L2⟩
 
 end Sobolev
 
@@ -1797,16 +1797,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
   [SigmaCompactSpace M]
-
-omit [BoundarylessManifold I M] in
-theorem globalLimitSection_toL2_eq
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (u : TensorL2 r s g)
-    (F : ℕ → SmoothCcTensor g r s)
-    (hF_cauchy : ∀ k : ℕ,
-      CauchySeq (fun n => SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
-    (hF_L2 : Tendsto (fun n => (F n : TensorL2 r s g)) atTop (𝓝 u)) :
-    (globalLimitSection (I := I) (M := M) g r s F hF_cauchy : TensorL2 r s g) = u :=
-  globalLimitSection_toL2_eq_of_allOrder_sobolev_cauchy (I := I) (M := M) g r s u F hF_cauchy hF_L2
 
 end TensorSpectral
 end Parabolic

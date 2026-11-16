@@ -247,12 +247,12 @@ theorem lensRight_seamMap_lensMatching (t : Torus) {s : ℝ} (h₁ : -1 ≤ s) (
       (lensLeftCover p q hpq).seamMap (t, s) := by
   have hu : (t.1 * Circle.circleRootOf p t.2 ^ lensCoeffQ p q hpq) ^ p =
       (lensMatching p q hpq t).2 := by
-    rw [lensMatching_apply, lensMatching_pow_alg, circleRootOf_pow]
+    rw [lensMatching_apply, lensMatching_pow_alg, DifferentialGeometry.Circle.circleRootOf_pow]
   rw [TwistedCover.seamMap_eq_cover _ (y := (lensMatching p q hpq t, -s)) hu]
   have hv : (lensMatching p q hpq t).1 * (t.1 * Circle.circleRootOf p t.2 ^ lensCoeffQ p q hpq) ^ q =
       Circle.circleRootOf p t.2 := by
     have h := lensMatching_first_alg p q t.1 (Circle.circleRootOf p t.2) (lensCoeff_spec p q hpq)
-    rw [circleRootOf_pow] at h
+    rw [DifferentialGeometry.Circle.circleRootOf_pow] at h
     exact h
   change lensCover p q hpq (sphereSwap (cliffordSeamMap (((lensMatching p q hpq t).1 *
     (t.1 * Circle.circleRootOf p t.2 ^ lensCoeffQ p q hpq) ^ q,
