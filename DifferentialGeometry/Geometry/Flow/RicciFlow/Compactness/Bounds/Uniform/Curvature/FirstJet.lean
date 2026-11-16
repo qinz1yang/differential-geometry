@@ -49,7 +49,7 @@ private local instance :
 
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-@[simp] private theorem extSec1_apply (x : M) (v : TangentSpace I x) :
+private theorem extSec1_apply (x : M) (v : TangentSpace I x) :
     extSec (I := I) x v x = v :=
   smoothExtensionTangent_eq (I := I) x v
 
