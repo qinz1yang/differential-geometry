@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCylinderDeckClassification
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderDeckRecentering
+public import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderDeckRecentering
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.CylinderDescent
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Descent
 public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotientSmoothModels

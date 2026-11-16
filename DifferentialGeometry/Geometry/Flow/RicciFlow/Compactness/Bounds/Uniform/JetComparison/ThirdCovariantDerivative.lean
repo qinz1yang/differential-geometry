@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Connection.SecondDerivative
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.SecondConnectionChange
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.CovariantSumCross
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Connection.SecondDerivative
 

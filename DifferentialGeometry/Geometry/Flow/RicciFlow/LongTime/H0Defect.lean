@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HopenOpen
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmbeddingMetricPullback
+public import DifferentialGeometry.Geometry.Metric.Pullback.EmbeddingPullback
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PullbackMetricCurvatureComparison
 public import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlasBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricPullbackErrorCore

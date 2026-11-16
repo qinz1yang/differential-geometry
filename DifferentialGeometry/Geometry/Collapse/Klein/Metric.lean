@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
-public import DifferentialGeometry.Geometry.Collapse.Klein.Defs
+public import DifferentialGeometry.Geometry.Metric.Klein.Defs
 
 @[expose] public section
 

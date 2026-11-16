@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedBallFootprint
+public import DifferentialGeometry.Geometry.Metric.Distance.ScaledBallFootprint
 public import DifferentialGeometry.Geometry.Geodesic.SeedSegment
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageScalarRay
 

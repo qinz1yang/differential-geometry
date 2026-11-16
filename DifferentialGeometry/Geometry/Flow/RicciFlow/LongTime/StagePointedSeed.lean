@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Distance
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scalar
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedBallFootprint
+public import DifferentialGeometry.Geometry.Metric.Distance.ScaledBallFootprint
 public import DifferentialGeometry.Analysis.Calculus.SeedScaleAlignment
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricPullbackErrorCore

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import DifferentialGeometry.Geometry.Curvature.Family.Regularity
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.RicciContinuityInMetricTime
+public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.RicciTimeContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 public import DifferentialGeometry.Geometry.Metric.Family.ChartGramSmoothness
 public import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity

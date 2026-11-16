@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLiftAux
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLift
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmbeddingMetricPullback
+public import DifferentialGeometry.Geometry.Metric.Pullback.EmbeddingPullback
 public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
 public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas

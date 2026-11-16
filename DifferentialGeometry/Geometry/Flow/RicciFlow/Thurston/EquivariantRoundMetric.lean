@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Isometry
-public import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetric
+public import DifferentialGeometry.Geometry.Metric.Pullback.IsometryLimit
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Module.Pi
 import all Mathlib.Algebra.Ring.Defs

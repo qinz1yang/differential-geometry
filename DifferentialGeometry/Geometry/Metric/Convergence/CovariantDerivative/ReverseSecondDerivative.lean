@@ -45,9 +45,10 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow
 
 namespace DifferentialGeometry
-namespace RicciFlow
+namespace CheegerGromovCompactness
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -238,5 +239,5 @@ theorem reverseJetPack
   · intro x hx
     exact (hrev1 x hx).trans (le_max_left _ _)
 
-end RicciFlow
+end CheegerGromovCompactness
 end DifferentialGeometry

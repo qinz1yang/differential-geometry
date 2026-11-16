@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderDeckRecentering
+public import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderDeckRecentering
 public import DifferentialGeometry.Geometry.Metric.Cylinder.ShrinkingCylinderMetric
 
 @[expose] public section

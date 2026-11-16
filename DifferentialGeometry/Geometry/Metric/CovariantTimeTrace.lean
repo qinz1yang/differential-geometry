@@ -17,7 +17,7 @@ open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Evolution
+namespace DifferentialGeometry.Geometry.Metric
 
 private theorem trace_ricStar {ι : Type*} [Fintype ι] {s : ℕ}
     (R : ι → ι → ℝ) (hR : ∀ i j, R i j = R j i)
@@ -127,6 +127,6 @@ protected theorem covariantTimeDerivWithin_metricTrace {ι : Type*} [Fintype ι]
   exact trace_ricStar (fun i j => ricciTensor g x (basis i) (basis j))
     (fun i j => ricciTensor_symm g x (basis i) (basis j)) (component0S basis T) m
 
-end DifferentialGeometry.PDE.RicciFlow.Evolution
+end DifferentialGeometry.Geometry.Metric
 
 end

@@ -28,7 +28,7 @@ noncomputable section
 open Set Function Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Klein
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -239,8 +239,22 @@ instance (P : KleinPeriods) : ProperlyDiscontinuousSMul (KleinGroup P) E3 where
       rw [add_sub_cancel_left] at this
       linarith
 
+end DifferentialGeometry.Klein
+
+namespace DifferentialGeometry
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+open DifferentialGeometry.Klein
+
 abbrev Klein (P : KleinPeriods) : Type :=
   MulAction.orbitRel.Quotient (KleinGroup P) E3
+
+end DifferentialGeometry
+
+namespace DifferentialGeometry.Klein
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 def kleinPi (P : KleinPeriods) : E3 → Klein P := Quotient.mk''
 
@@ -319,4 +333,4 @@ instance (P : KleinPeriods) : CompactSpace (Klein P) := by
   rw [h]
   exact (isCompact_closedBall _ _).image (contMDiff_kleinPi P).continuous
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Klein

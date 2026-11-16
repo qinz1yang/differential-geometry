@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Family.Regularity
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Pi
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.ClosedJetEvolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ClosedMetricLipschitz
+public import DifferentialGeometry.Geometry.Metric.Family.ClosedIntervalLipschitz
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 
 @[expose] public section

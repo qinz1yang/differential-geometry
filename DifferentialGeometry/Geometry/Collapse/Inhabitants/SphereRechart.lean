@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierRechart
+public import DifferentialGeometry.Geometry.Metric.Pullback.CarrierRechart
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1Standard
 
 @[expose] public section

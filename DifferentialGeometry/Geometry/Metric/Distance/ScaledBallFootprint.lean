@@ -16,7 +16,7 @@ open Set DifferentialGeometry
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped ENNReal
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Metric
 
 universe u
 
@@ -57,4 +57,4 @@ theorem seed_closedBall_distance
     _ ≤ ENNReal.ofReal (d0 * r) :=
       ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right hfit hr.le)
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Metric

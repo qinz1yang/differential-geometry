@@ -13,7 +13,7 @@ noncomputable section
 
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric.Cylinder
 
 open Bundle Manifold Set Filter
 open DifferentialGeometry.Geometry
@@ -26,6 +26,7 @@ open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.Tensor0SRiemannian
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff _root_.Topology BigOperators
 
 abbrev CylinderChartMetric.SphereModel := EuclideanSpace ℝ (Fin 2)
@@ -170,4 +171,4 @@ theorem shrinkingCylinder_chartGramBilin_fderiv (s : ℝ) (hs : s < 1)
           ((extChartAt (𝓡 2) p.1).symm u)) y.1) (2 * (1 - s)) :=
   (shrinkingCylinder_chartGramBilin_hasFDerivAt s hs p y hy).fderiv
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric.Cylinder

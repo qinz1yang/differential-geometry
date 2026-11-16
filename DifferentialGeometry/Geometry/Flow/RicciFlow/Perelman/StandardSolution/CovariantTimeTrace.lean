@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.CovariantTimeNorm
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.Components
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.TensorTrace
+public import DifferentialGeometry.Geometry.Metric.CovariantTimeTrace
 
 @[expose] public section
 

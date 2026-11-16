@@ -14,7 +14,7 @@ noncomputable section
 
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric.Cylinder
 
 open Bundle
 open DifferentialGeometry.Geometry
@@ -153,6 +153,6 @@ theorem cylinderDeck_recenter_surjective
 
 end FixedCover
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric.Cylinder
 
 end

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TimeContinuity.CovariantContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.CurvatureDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.CurvatureMetricComparison
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ClosedMetricLipschitz
+public import DifferentialGeometry.Geometry.Metric.Family.ClosedIntervalLipschitz
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricCovariantBounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ManifoldUniformComparison
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self

@@ -25,7 +25,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open TopologicalSpace Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Metric.Pullback
 
 universe u
 
@@ -116,4 +116,4 @@ theorem pullbackOfImmersion_eq_cross {P Q N : Type u}
   rw [hleft, hcross]
   exact hcomp.symm
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Metric.Pullback

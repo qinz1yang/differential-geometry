@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfNarrowTupl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPinching
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateTimeCoreConsequences
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedScalarAnchor
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedBallFootprint
+public import DifferentialGeometry.Geometry.Metric.Distance.ScaledBallFootprint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceLeftWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceRiemannCurvatureFromScalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceScalarControl.TimeLocal

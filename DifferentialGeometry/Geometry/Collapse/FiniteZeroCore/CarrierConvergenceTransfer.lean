@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierRechart
+public import DifferentialGeometry.Geometry.Metric.Pullback.CarrierRechart
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartPullback
 public import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Overlap
 public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing

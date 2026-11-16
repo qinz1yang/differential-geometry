@@ -14,7 +14,7 @@ noncomputable section
 open Set Filter Bundle Metric Function
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Metric
 
 open DifferentialGeometry.Topology (TransportedCarrier linearRechart linearRechartDiffeomorph)
 
@@ -374,4 +374,4 @@ theorem mvfderiv_pushField {k : ℕ∞ω} (hk : k ≠ 0) (Ψ : P ≃ₘ^k⟮IP, 
 
 end PushField
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Metric

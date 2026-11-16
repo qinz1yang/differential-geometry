@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedTimeTraceWindow
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedBallFootprint
+public import DifferentialGeometry.Geometry.Metric.Distance.ScaledBallFootprint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceRiemannCurvatureFromScalar
 
 @[expose] public section

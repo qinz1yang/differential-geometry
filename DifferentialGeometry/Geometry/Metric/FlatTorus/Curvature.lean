@@ -13,10 +13,11 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
+open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.FlatTorus
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -51,4 +52,4 @@ theorem torMetric_sectional (Λ : DifferentialGeometry.FlatTorus.LatticePeriods)
     rw [zero_mul, torMetric_rm04 Λ y v w]
   exact h0.mono hK
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.FlatTorus

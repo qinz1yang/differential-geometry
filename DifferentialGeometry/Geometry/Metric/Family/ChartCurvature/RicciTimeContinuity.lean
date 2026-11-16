@@ -18,7 +18,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
 open DifferentialGeometry.Geometry.Connection
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Curvature
 
 open Bundle
 open scoped _root_.Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
@@ -1050,8 +1050,8 @@ theorem gfam_inner_continuous_on
             (mfderiv I I (Φ_fam s : M → M) x w))) j *
         DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g_DT s) α i j
           (extChartAt I α ((Φ_fam s : M → M) x))) (Set.Ico 0 T) s₀ := by
-    refine RicciFlow.MovingPushforwardContinuity.continuousWithinAt_finset_sum _ (fun i _ => ?_)
-    refine RicciFlow.MovingPushforwardContinuity.continuousWithinAt_finset_sum _ (fun j _ => ?_)
+    refine MovingPushforwardContinuity.continuousWithinAt_finset_sum _ (fun i _ => ?_)
+    refine MovingPushforwardContinuity.continuousWithinAt_finset_sum _ (fun j _ => ?_)
     exact ((hcoordV i).mul (hcoordW j)).mul (hgram i j)
   refine hsumcont.congr_of_eventuallyEq ?_ ?_
   · have hbnhds : e.baseSet ∈ nhds ((Φ_fam s₀ : M → M) x) := e.open_baseSet.mem_nhds hbase0
@@ -1176,8 +1176,8 @@ theorem ricci_gfam_continuous_on
             (mfderiv I I (Φ_fam s : M → M) x w))) q *
         chartRicciTensor (I := I) (g_DT s) α p q
           (extChartAt I α ((Φ_fam s : M → M) x))) (Set.Ico 0 T) s₀ := by
-    refine RicciFlow.MovingPushforwardContinuity.continuousWithinAt_finset_sum _ (fun p _ => ?_)
-    refine RicciFlow.MovingPushforwardContinuity.continuousWithinAt_finset_sum _ (fun q _ => ?_)
+    refine MovingPushforwardContinuity.continuousWithinAt_finset_sum _ (fun p _ => ?_)
+    refine MovingPushforwardContinuity.continuousWithinAt_finset_sum _ (fun q _ => ?_)
     exact ((hcoordV p).mul (hcoordW q)).mul (hric p q)
   refine hsumcont.congr_of_eventuallyEq ?_ ?_
   · have hgnhds : chartLeviCivitaGoodSet (I := I) α ∈ nhds ((Φ_fam s₀ : M → M) x) :=
@@ -1328,4 +1328,4 @@ theorem lieDeriv_deTurckVF_continuous_in_metric_time
   exact chartLieDeTurckComp_continuous_of_hC2 (I := I) g_DT g_bg x i j hx_int (Set.Icc 0 T)
     hx_base h0 h1 h2
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Curvature

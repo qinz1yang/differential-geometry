@@ -16,7 +16,7 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Integral
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Manifold ContDiff BigOperators Topology
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric
 private theorem sqrt_sum_sq_sub_le_closed {ι : Type*} [Fintype ι] {β ψ L : ℝ}
     (c c' : ι → ℝ → ℝ) (hL : 0 ≤ L)
     (hc : ∀ i, ContinuousOn (c i) (Icc β ψ))
@@ -136,4 +136,4 @@ theorem metricDerivNorm_le_of_closed_evolution
       normSq0S_identity_eq_sum_sq gRef x (a + 2) basis hinv]
     congr 1
   rwa [he]
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Metric

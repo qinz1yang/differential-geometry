@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierRechart
+public import DifferentialGeometry.Geometry.Metric.Pullback.CarrierRechart
 
 @[expose] public section
 
