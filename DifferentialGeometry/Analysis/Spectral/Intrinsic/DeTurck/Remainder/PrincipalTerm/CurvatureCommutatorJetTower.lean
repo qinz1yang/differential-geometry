@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.PrincipalTerm.CometricDoubleTraceTransport
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Commutator.JetTower
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.IteratedConnLapLinearity
 
 @[expose] public section
 

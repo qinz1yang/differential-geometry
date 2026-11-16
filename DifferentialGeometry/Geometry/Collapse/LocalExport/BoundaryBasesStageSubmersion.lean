@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainED
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBaseSplitting
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamilyBindings
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleGram
+public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentMapBounds
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection
 
 @[expose] public section
 
@@ -457,16 +459,6 @@ theorem kappa_error_gen {H F : Type*} [NormedAddCommGroup H] [InnerProductSpace 
       refine (norm_sub_le _ _).trans (add_le_add ?_ le_rfl)
       exact (norm_add_le _ _).trans (add_le_add h1 h2)
 
-theorem starProjection_adjustmentMap_of_apply_eq_one {H : Type*} [NormedAddCommGroup H]
-    [InnerProductSpace ℝ H] (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (a : H → H)
-    (ψ : H → ℝ) (y : H) (hψ : ψ y = 1) :
-    Q.starProjection (adjustmentMap Q (fun z => Q.starProjection (a z)) ψ y) =
-      Q.starProjection (a (Q.starProjection y)) := by
-  have hid : ∀ z, Q.starProjection (Q.starProjection z) = Q.starProjection z := fun z =>
-    Submodule.starProjection_eq_self_iff.mpr (Submodule.starProjection_apply_mem _ _)
-  rw [adjustmentMap_apply, hψ, one_smul, map_add, map_sub, hid, hid]
-  abel
-
 theorem surjective_of_apply_ne_zero {V : Type*} [AddCommGroup V] [Module ℝ V]
     (A : V →ₗ[ℝ] ℝ) {v : V} (hv : A v ≠ 0) : Surjective A := fun y =>
   ⟨(y / A v) • v, by rw [map_smul, smul_eq_mul, div_mul_cancel₀ _ hv]⟩
@@ -487,7 +479,7 @@ theorem stageQ_zero_starProjection (S : BoundarySupply K A β βd εN Λ w Δ σ
     γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM)
     (y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     ((actualSlots S).stageQ 0).starProjection y = y :=
-  (DFunLike.congr_fun (stageQ_starProjection (Φ := actualSlots S) 0) y).trans
+  (DFunLike.congr_fun (BoundaryInteriorSlots.starProjection_stageQ (Φ := actualSlots S) 0) y).trans
     (DifferentialGeometry.Geometry.Collapse.stageProj_zero S y)
 
 theorem adjustmentMap_of_one_of_top {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
@@ -740,14 +732,14 @@ theorem native_eventuallyEq (st : Fin 3) {q : W.pieceInterior ⊤}
   filter_upwards [hU] with q' hq'
   have hπ : ∀ y, ((actualSlots S).stageQ st).starProjection y =
       (actualSlots S).stageProj st y := fun y =>
-    DFunLike.congr_fun (stageQ_starProjection (Φ := actualSlots S) st) y
+    DFunLike.congr_fun (BoundaryInteriorSlots.starProjection_stageQ (Φ := actualSlots S) st) y
   have e1 : C.toChain.nativeStageMap st q'.val = (actualSlots S).stageProj st
       ((actualSlots S).adjust st (C.toChain.slot st).map
         (C.toChain.stage st.castSucc q'.val)) :=
     congrArg ((actualSlots S).stageProj st) (C.toChain.stage_succ_eq st q'.val)
   have e2 := starProjection_adjustmentMap_of_apply_eq_one ((actualSlots S).stageQ st)
     (C.toChain.slot st).map ((actualSlots S).cutoff st)
-    (C.toChain.stage st.castSucc q'.val) (hψ q' hq')
+    (hψ q' hq')
   exact e1.trans ((hπ _).symm.trans (e2.trans ((hπ _).trans
     (congrArg (fun y => (actualSlots S).stageProj st ((C.toChain.slot st).map y))
       (hπ _)))))
@@ -823,7 +815,7 @@ theorem stage_tube (st : Fin 3) {q : W.pieceInterior ⊤}
   have hπ : ((actualSlots S).stageQ st).starProjection
       (C.toChain.stage st.castSucc q.val) =
       (actualSlots S).stageProj st (C.toChain.stage st.castSucc q.val) :=
-    DFunLike.congr_fun (stageQ_starProjection (Φ := actualSlots S) st) _
+    DFunLike.congr_fun (BoundaryInteriorSlots.starProjection_stageQ (Φ := actualSlots S) st) _
   exact mem_ball.mpr ((congrArg (fun z => dist z ((actualSlots S).stageProj st
     (S.boundaryOriginalMap q.val))) hπ).symm.trans_lt (mem_ball.mp hball))
 

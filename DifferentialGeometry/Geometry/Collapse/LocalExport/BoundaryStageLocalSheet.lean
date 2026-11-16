@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageRank
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSetLocalInverse
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection
 
 @[expose] public section
 
@@ -64,7 +65,7 @@ theorem native_eq_ambient (st : Fin 3)
   have e2 := Submodule.starProjection_eq_self_iff.mpr (hZQ hZ)
   have e3 : ((actualSlots S).stageQ st).starProjection (C.toChain.stage st.castSucc p) =
       (actualSlots S).stageProj st (C.toChain.stage st.castSucc p) :=
-    DFunLike.congr_fun (stageQ_starProjection (Φ := actualSlots S) st) _
+    DFunLike.congr_fun (BoundaryInteriorSlots.starProjection_stageQ (Φ := actualSlots S) st) _
   exact (e.trans e2).trans (congrArg O.ambient e3)
 
 theorem native_localInverse (st : Fin 3) {F : Type*} [NormedAddCommGroup F]
@@ -95,7 +96,7 @@ theorem native_localInverse (st : Fin 3) {F : Type*} [NormedAddCommGroup F]
   have e3 : ((actualSlots S).stageQ st).starProjection
       (C.toChain.stage st.castSucc q.val) =
       (actualSlots S).stageProj st (C.toChain.stage st.castSucc q.val) :=
-    DFunLike.congr_fun (stageQ_starProjection (Φ := actualSlots S) st) _
+    DFunLike.congr_fun (BoundaryInteriorSlots.starProjection_stageQ (Φ := actualSlots S) st) _
   have hzΩ := C.toChain.input_mem_omega st q.val hz
   obtain ⟨x, hx, hzx⟩ := mem_cloudDomain.mp hzΩ
   have hzx' : (actualSlots S).stageProj st (C.toChain.stage st.castSucc q.val) ∈

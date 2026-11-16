@@ -11,6 +11,7 @@ public import DifferentialGeometry.Analysis.Calculus.Interpolation.LipschitzSele
 public import DifferentialGeometry.Topology.PiecewiseLinear.Pasting
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LipschitzPerturbationHomeomorph
 public import DifferentialGeometry.Analysis.Convex.AffineIntersection
+public import DifferentialGeometry.Analysis.Normed.Affine.AffineSubspace
 
 @[expose] public section
 
@@ -316,24 +317,6 @@ theorem isPLHomeomorphOn_id_add_of_lipschitz [FiniteDimensional ℝ E] {f : E �
   apply hbij.1
   exact (hbijSet.invOn_invFunOn.2 hy).trans (by rw [← he]; exact (e.apply_symm_apply y).symm)
 
-theorem interior_eq_empty_of_affineSubspace_ne_top (s : AffineSubspace ℝ E) (hs : s ≠ ⊤) :
-    interior (s : Set E) = ∅ := by
-  by_contra hne
-  obtain ⟨x, hx⟩ := Set.nonempty_iff_ne_empty.mpr hne
-  have hxs : x ∈ s := interior_subset hx
-  have hcont : ContinuousAt (fun v : E => v + x) (0 : E) := by fun_prop
-  have hpre : (fun v : E => v + x) ⁻¹' (s : Set E) ∈ 𝓝 (0 : E) :=
-    hcont.preimage_mem_nhds
-      (by simpa only [zero_add] using mem_interior_iff_mem_nhds.mp hx)
-  have hdir : (s.direction : Set E) ∈ 𝓝 (0 : E) := by
-    apply Filter.mem_of_superset hpre
-    intro v hv
-    change v ∈ s.direction
-    have hmem := AffineSubspace.vsub_mem_direction hv hxs
-    simpa only [vsub_eq_sub, add_sub_cancel_right] using hmem
-  exact hs ((AffineSubspace.direction_eq_top_iff_of_nonempty ⟨x, hxs⟩).mp
-    (s.direction.eq_top_of_nonempty_interior' ⟨0, mem_interior_iff_mem_nhds.mpr hdir⟩))
-
 theorem exists_mem_ball_notMem_affineSubspaces [FiniteDimensional ℝ E] {ι : Type*} [Finite ι]
     (s : ι → AffineSubspace ℝ E) (hs : ∀ i, s i ≠ ⊤) {x : E} {ε : ℝ} (hε : 0 < ε) :
     ∃ y : E, dist y x < ε ∧ ∀ i, y ∉ s i := by
@@ -342,7 +325,7 @@ theorem exists_mem_ball_notMem_affineSubspaces [FiniteDimensional ℝ E] {ι : T
     ((s i).isClosed_direction_iff).mp ((s i).direction.closed_of_finiteDimensional)
   have hint : interior (⋃ i, (s i : Set E)) = ∅ :=
     interior_iUnion_eq_empty_of_finite hclosed fun i =>
-      interior_eq_empty_of_affineSubspace_ne_top (s i) (hs i)
+      AffineSubspace.interior_eq_empty (hs i)
   by_contra h
   have hsub : ball x ε ⊆ ⋃ i, (s i : Set E) := by
     intro y hy

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.ConnectionLaplacian
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.IteratedCovGradJetBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.BalancedPairingBounds
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.GroupWithZero.Nat
@@ -91,23 +92,6 @@ private theorem iterL_norm_le (g : SmoothRiemannianMetric I M) (s a : ℕ) :
   obtain ⟨C, hC_nn, hC⟩ := DifferentialGeometry.Analysis.Spectral.termJet_iteratedCovGrad_iterL_le (I := I) (M := M) g s a
   refine ⟨C 0, hC_nn 0, fun v => ?_⟩
   simpa only [Nat.zero_add, iteratedCovGrad_zero] using hC 0 v
-
-omit [CompactSpace M] [BoundarylessManifold I M] in
-theorem iterL_pair_le (g : SmoothRiemannianMetric I M)
-    (s a r : ℕ) (hr : r ≤ a) (A B : SmoothCcTensor g 0 s) :
-    |tensorL2Inner (I := I) (M := M) g 0 s
-        (oneMinusConnLapSmoothIter (I := I) g 0 s a A).toFun B.toFun| ≤
-      ‖oneMinusConnLapSmoothIter (I := I) g 0 s (a - r) A‖ *
-        ‖oneMinusConnLapSmoothIter (I := I) g 0 s r B‖ := by
-  have hsplit : oneMinusConnLapSmoothIter (I := I) g 0 s a A =
-      oneMinusConnLapSmoothIter (I := I) g 0 s r
-        (oneMinusConnLapSmoothIter (I := I) g 0 s (a - r) A) := by
-    rw [← oneMinusConnLapSmoothIter_add (I := I) (M := M) g 0 s r (a - r) A]
-    congr 1
-    omega
-  rw [hsplit, oneMinusConnLapSmoothIter_l2Inner_selfAdjoint
-    (I := I) (M := M) g 0 s r]
-  exact termJet_abs_pairing_le (I := I) (M := M) g s _ _
 
 theorem iterL_window_pair (g : SmoothRiemannianMetric I M)
     (s₀ σ a r dX dY NA NB : ℕ) (hr : r ≤ a)

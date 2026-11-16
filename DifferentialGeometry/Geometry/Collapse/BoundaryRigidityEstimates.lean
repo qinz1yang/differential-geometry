@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCor
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpec
 public import DifferentialGeometry.Geometry.Fibration.StageTargets
 public import DifferentialGeometry.Geometry.Metric.CloudManifoldAdjustment
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection
 
 @[expose] public section
 
@@ -300,10 +301,6 @@ theorem scaleMarker_stageProj {st : Fin 3} (h : S.scaleTag ∈ Φ.stageTags st)
   change (blockRestrict (Φ.stageTagsAug st) v (Sum.inl S.scaleTag)).snd =
     (v (Sum.inl S.scaleTag)).snd
   rw [stageTagsAug, blockRestrict_disjSum_inl h]
-
-theorem starProjection_stageQ (st : Fin 3) :
-    (Φ.stageQ st).starProjection = Φ.stageProj st :=
-  blockRestrict_eq_starProjection _
 
 theorem boundarySubmodule_le_stageQ (st : Fin 3) :
     augmentedBoundarySubmodule ≤ Φ.stageQ st :=

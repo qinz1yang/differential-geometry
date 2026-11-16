@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.StageChain
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarBallExterior
+public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentMapBounds
 
 @[expose] public section
 
@@ -144,16 +145,6 @@ theorem plane_le_stageQ (C : StageChain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
   · exact (C.test1.1 x hx).2
   · exact (C.test2.1 x hx).2
 
-theorem starProjection_adjust_of_one {H : Type*} [NormedAddCommGroup H]
-    [InnerProductSpace ℝ H] (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (a : H → H)
-    (ψ : H → ℝ) {y : H} (hψ : ψ y = 1) :
-    Q.starProjection (adjustmentMap Q (fun z => Q.starProjection (a z)) ψ y) =
-      Q.starProjection (a (Q.starProjection y)) := by
-  rw [adjustmentMap_apply, hψ, one_smul, map_add, map_sub,
-    Submodule.starProjection_eq_self_iff.mpr (Submodule.starProjection_apply_mem Q _),
-    Submodule.starProjection_eq_self_iff.mpr (Submodule.starProjection_apply_mem Q _)]
-  abel
-
 theorem plat (C : StageChain P Kj Ξ Γ S eg c cw) {st : Fin 3}
     {O : CloudManifold (gafStageDim st) Kj (Ξ st) (cw st) (gafCloud P.toLocalChartFamily P.zero st)
       (gafCloudEnlarged P.toLocalChartFamily P.zero st) (fun x => S st * ρ (C.sel st x))
@@ -169,7 +160,7 @@ theorem plat (C : StageChain P Kj Ξ Γ S eg c cw) {st : Fin 3}
   have hval : C.stageMap st p = (O.p ⟨_, hz⟩ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily
       P.zero => ℝ²)) := by
     rw [stageMap, C.stageOut_eq_adjust st p,
-      starProjection_adjust_of_one _ (C.slot st).map _ h1, hO]
+      starProjection_adjustmentMap_of_apply_eq_one _ (C.slot st).map _ h1, hO]
     exact O.projected_nearest_eq_native _ (cloud_subset_stageQ st) (C.plane_le_stageQ st)
       _ hz
   refine ⟨hval, ?_⟩

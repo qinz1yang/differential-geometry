@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainWithBounds
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceCorollaries
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection
 
 @[expose] public section
 
@@ -44,7 +45,7 @@ theorem adjust_keeps_block (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ
   have h0 : ∀ y, ((actualSlots S).stageProj st y) (Sum.inl t) = 0 := by
     intro y
     simp only [BoundaryInteriorSlots.stageProj, blockRestrict_apply, hnot, ite_false]
-  have hP := stageQ_starProjection (Φ := actualSlots S) st
+  have hP := BoundaryInteriorSlots.starProjection_stageQ (Φ := actualSlots S) st
   simp only [BoundaryInteriorSlots.adjust, adjustmentMap_apply, hP, PiLp.add_apply,
     PiLp.smul_apply, PiLp.sub_apply, h0, sub_self, smul_zero, add_zero]
 

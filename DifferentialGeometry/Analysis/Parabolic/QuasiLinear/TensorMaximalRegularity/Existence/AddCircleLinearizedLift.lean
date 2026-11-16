@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleLinearizedBaseline
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleLinearizedOperators
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleDriftMemLp
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.LinearTimeDependentInclusion
 import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.LinearTimeDependent
 import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.LinearTimeDependentInclusion
@@ -22,13 +23,6 @@ open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
 variable {ι : Type*} [Fintype ι]
-
-theorem memLp_parameterDrift_high
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ}
-    (a₂ : timeL2 (TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T) :
-    MemLp (fun t => AddCircle.parameterDriftOperatorHsPi (ι := ι) g (a₂ t))
-      2 (timeMeasure T) :=
-  AddCircle.memLp_parameterDriftOperatorHsPi (ι := ι) g (Lp.memLp a₂)
 
 theorem memLp_parameterDrift_low
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ}
@@ -373,14 +367,14 @@ private abbrev affineHeatLiftOfHighCoefficients
     (hC2h : ∀ᵐ t ∂timeMeasure T, ‖principalOperatorHigh (ι := ι) g a₂ t‖ ≤ C2h)
     (fhigh : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ))) T)
     (hsmallh : coefficientContractionBound (driftOperatorHigh (ι := ι) g a₂)
-      (memLp_parameterDrift_high (ι := ι) g a₂) C2h) :=
+      (AddCircle.drift_high_memLp (ι := ι) g a₂) C2h) :=
   exists_unique_heat_vector_forcing_lift_of_l2_coefficients
     (ι := ι) (E := ℝ) (H := ℝ) (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ))
     (g := g) (r := 0) (s := 0) (a := ((0 : ℕ) : ℝ)) (b := ((1 : ℕ) : ℝ))
     (by norm_num) hT 0 0 (map_zero _).symm
     (principalOperatorHigh g a₂)
     (memLp_parameterPrincipal_high (ι := ι) g a₂ (lowerCoefficient g)).aestronglyMeasurable
-    C2h hC2h (driftOperatorHigh g a₂) (memLp_parameterDrift_high (ι := ι) g a₂) fhigh hsmallh
+    C2h hC2h (driftOperatorHigh g a₂) (AddCircle.drift_high_memLp (ι := ι) g a₂) fhigh hsmallh
 
 private abbrev affineHeatLiftOfCoefficients
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ} (hT : 0 < T)
@@ -390,7 +384,7 @@ private abbrev affineHeatLiftOfCoefficients
     (hC2l : ∀ᵐ t ∂timeMeasure T, ‖principalOperatorLow (ι := ι) g a₂ t‖ ≤ C2l)
     (fhigh : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ))) T)
     (hsmallh : coefficientContractionBound (driftOperatorHigh (ι := ι) g a₂)
-      (memLp_parameterDrift_high (ι := ι) g a₂) C2h)
+      (AddCircle.drift_high_memLp (ι := ι) g a₂) C2h)
     (hsmalll : coefficientContractionBound (driftOperatorLow (ι := ι) g a₂)
       (memLp_parameterDrift_low (ι := ι) g a₂ (normalizeZeroPi g)) C2l) :=
   affineHeatLiftOfHighCoefficients (ι := ι) g hT a₂ C2h hC2h fhigh hsmallh
@@ -413,7 +407,7 @@ private theorem exists_unique_affineHeatLift
     (hC2l : ∀ᵐ t ∂timeMeasure T, ‖principalOperatorLow (ι := ι) g a₂ t‖ ≤ C2l)
     (fhigh : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ))) T)
     (hsmallh : coefficientContractionBound (driftOperatorHigh (ι := ι) g a₂)
-      (memLp_parameterDrift_high (ι := ι) g a₂) C2h)
+      (AddCircle.drift_high_memLp (ι := ι) g a₂) C2h)
     (hsmalll : coefficientContractionBound (driftOperatorLow (ι := ι) g a₂)
       (memLp_parameterDrift_low (ι := ι) g a₂ (normalizeZeroPi g)) C2l)
     (G : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((0 : ℕ) : ℝ))) T)
@@ -436,7 +430,7 @@ theorem exists_unique_parameterDerivativeDuhamelForcing_lift
     let A2l := principalOperatorLow (ι := ι) g a₂
     let A1h := driftOperatorHigh (ι := ι) g a₂
     let A1l := driftOperatorLow (ι := ι) g a₂
-    let hA1h : MemLp A1h 2 (timeMeasure T) := memLp_parameterDrift_high (ι := ι) g a₂
+    let hA1h : MemLp A1h 2 (timeMeasure T) := AddCircle.drift_high_memLp (ι := ι) g a₂
     let hA1l : MemLp A1l 2 (timeMeasure T) :=
       memLp_parameterDrift_low (ι := ι) g a₂ (normalizeZeroPi g)
     let fhigh := AddCircle.parameterDerivativeBaselineForcingLp (ι := ι) g f₀ a₂ b₂
@@ -501,7 +495,7 @@ private theorem parameterDerivativeBaseline_affineHeatEquation_norm_le
     (C2h : ℝ≥0) (q : ℝ) (hq : q < 1)
     (hC2h : ∀ᵐ t ∂timeMeasure T, ‖principalOperatorHigh (ι := ι) g a₂ t‖ ≤ C2h)
     (hmargin : (C2h : ℝ) * (1 + T) + Real.sqrt (1 + T) *
-      ‖(memLp_parameterDrift_high (ι := ι) g a₂).toLp (driftOperatorHigh g a₂)‖ ≤ q)
+      ‖(AddCircle.drift_high_memLp (ι := ι) g a₂).toLp (driftOperatorHigh g a₂)‖ ≤ q)
     (FH : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ))) T)
     (hf : affineHeatEquation g ((1 : ℕ) : ℝ) hT
       (principalOperatorHigh g a₂) (driftOperatorHigh g a₂)
@@ -511,7 +505,7 @@ private theorem parameterDerivativeBaseline_affineHeatEquation_norm_le
   have hnorm : ‖FH‖ ≤ ‖AddCircle.parameterDerivativeBaselineForcingLp g f₀ a₂ b₂‖ / (1 - q) := by
     apply affineHeatEquation_norm_le g ((1 : ℕ) : ℝ) hT (principalOperatorHigh g a₂)
       (memLp_parameterPrincipal_high (ι := ι) g a₂ (lowerCoefficient g)).aestronglyMeasurable
-      C2h hC2h (driftOperatorHigh g a₂) (memLp_parameterDrift_high g a₂)
+      C2h hC2h (driftOperatorHigh g a₂) (AddCircle.drift_high_memLp g a₂)
       (AddCircle.parameterDerivativeBaselineForcingLp g f₀ a₂ b₂) FH q hq hmargin
     exact hf
   apply hnorm.trans
@@ -530,7 +524,7 @@ variable (C2h C2l : ℝ≥0) (q : ℝ) (hq : q < 1)
 variable (hC2h : ∀ᵐ t ∂timeMeasure T, ‖principalOperatorHigh (ι := ι) g a₂ t‖ ≤ C2h)
 variable (hC2l : ∀ᵐ t ∂timeMeasure T, ‖principalOperatorLow (ι := ι) g a₂ t‖ ≤ C2l)
 variable (hmargin : (C2h : ℝ) * (1 + T) + Real.sqrt (1 + T) *
-  ‖(memLp_parameterDrift_high (ι := ι) g a₂).toLp (driftOperatorHigh g a₂)‖ ≤ q)
+  ‖(AddCircle.drift_high_memLp (ι := ι) g a₂).toLp (driftOperatorHigh g a₂)‖ ≤ q)
 variable (hsmalll : coefficientContractionBound (driftOperatorLow (ι := ι) g a₂)
   (memLp_parameterDrift_low (ι := ι) g a₂ (normalizeZeroPi g)) C2l)
 

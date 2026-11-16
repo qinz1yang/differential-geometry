@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.CloudManifoldTangent
 public import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateOrthogonalGraph
 public import DifferentialGeometry.Analysis.InnerProductSpace.Projection.Basic
 public import DifferentialGeometry.Geometry.Fibration.StageChainPlateau
+public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentMapBounds
 
 @[expose] public section
 
@@ -23,29 +24,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-
-theorem surjective_of_rank_le {V H E : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup H]
-    [Module ℝ H] [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] (Bm : V →ₗ[ℝ] H)
-    (Q : H →ₗ[ℝ] H) (Tm : Submodule ℝ H) [FiniteDimensional ℝ Tm] (hQ : LinearMap.range Q ≤ Tm)
-    (κ : H →ₗ[ℝ] E) (hκ : Set.InjOn κ Tm) (hdim : Module.finrank ℝ Tm = Module.finrank ℝ E)
-    (hrank : Module.finrank ℝ E ≤ Module.finrank ℝ (LinearMap.range (Q ∘ₗ Bm))) :
-    Surjective (κ ∘ₗ Q ∘ₗ Bm) := by
-  have hle : LinearMap.range (Q ∘ₗ Bm) ≤ Tm := (LinearMap.range_comp_le_range _ _).trans hQ
-  have heq : LinearMap.range (Q ∘ₗ Bm) = Tm :=
-    Submodule.eq_of_le_of_finrank_le hle (hdim.le.trans hrank)
-  have hinj : Injective (κ.domRestrict Tm) := fun a b hab =>
-    Subtype.ext (hκ a.2 b.2 hab)
-  have hsurj : Surjective (κ.domRestrict Tm) :=
-    (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim).mp hinj
-  intro y
-  obtain ⟨t, ht⟩ := hsurj y
-  have htm : (t : H) ∈ LinearMap.range (Q ∘ₗ Bm) := by
-    rw [heq]
-    exact t.2
-  obtain ⟨v, hv⟩ := htm
-  refine ⟨v, ?_⟩
-  rw [LinearMap.comp_apply, hv]
-  exact ht
 
 variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -128,7 +106,7 @@ theorem stageMap_eventuallyEq (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg 
   filter_upwards [(isOpen_gafStagePlateau P.toLocalChartAtlas st).mem_nhds hp] with q hq
   have h1 := C.cutoff_eq_one_of_plateau hq
   rw [stageMap, C.stageOut_eq_adjust st q,
-    starProjection_adjust_of_one _ (C.slot st).map _ h1, hO]
+    starProjection_adjustmentMap_of_apply_eq_one _ (C.slot st).map _ h1, hO]
   rfl
 
 end StageChain

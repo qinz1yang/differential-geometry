@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentFactorization
+public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentMapBounds
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlot
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageNativeOutput
 public import DifferentialGeometry.Geometry.Fibration.StageStepPoint
@@ -43,34 +45,6 @@ theorem adjustmentMap_contDiffAt (Q : Submodule ℝ H) (a : H → H) (ψ : H →
       Q.starProjection.contDiff.contDiffAt.comp z (ha.comp z hP)
     exact contDiffAt_id.add (hψ.smul (h1.sub hP))
 
-theorem norm_starProjection_adjust_sub_le (Q P : Submodule ℝ H) (a : H → H) {x w : H}
-    (hw : w ∈ Q) {E : ℝ} (ha : ‖a w - (x + P.starProjection (w - x))‖ ≤ E) :
-    ‖Q.starProjection (a w) - w‖ ≤ E + ‖w - x‖ := by
-  have h1 : Q.starProjection (a w) - w = Q.starProjection (a w - w) := by
-    rw [map_sub, Submodule.starProjection_eq_self_iff.mpr hw]
-  have h2 : ‖x + P.starProjection (w - x) - w‖ ≤ ‖w - x‖ := by
-    have hs := P.starProjection_add_starProjection_orthogonal (w - x)
-    have h3 : x + P.starProjection (w - x) - w = -(Pᗮ.starProjection (w - x)) := by
-      rw [eq_neg_iff_add_eq_zero]
-      calc x + P.starProjection (w - x) - w + Pᗮ.starProjection (w - x)
-          = x - w + (P.starProjection (w - x) + Pᗮ.starProjection (w - x)) := by abel
-        _ = 0 := by rw [hs]; abel
-    rw [h3, norm_neg]
-    exact Pᗮ.norm_starProjection_apply_le _
-  calc ‖Q.starProjection (a w) - w‖ = ‖Q.starProjection (a w - w)‖ := by rw [h1]
-    _ ≤ ‖a w - w‖ := Q.norm_starProjection_apply_le _
-    _ = ‖(a w - (x + P.starProjection (w - x))) + (x + P.starProjection (w - x) - w)‖ := by
-        congr 1; abel
-    _ ≤ E + ‖w - x‖ := (norm_add_le _ _).trans (add_le_add ha h2)
-
-theorem norm_adjustmentMap_sub_le_of_affine (Q P : Submodule ℝ H) (a : H → H) (ψ : H → ℝ)
-    {x z w : H} (hw : Q.starProjection z = w) (hψ : ψ z ∈ Icc (0 : ℝ) 1) {E : ℝ}
-    (ha : ‖a w - (x + P.starProjection (w - x))‖ ≤ E) :
-    ‖adjustmentMap Q (fun y => Q.starProjection (a y)) ψ z - z‖ ≤ E + ‖w - x‖ := by
-  subst hw
-  exact (norm_adjustmentMap_sub_le Q a ψ z hψ).trans
-    (norm_starProjection_adjust_sub_le Q P a (Q.starProjection_apply_mem z) ha)
-
 private theorem projected_tube_lt_BAUGD {d e c sg ρ : ℝ}
     (hd : d ≤ e) (he : e < c * ρ) (hc : c ≤ 3 * sg / 10)
     (hsg : 0 < sg) (hρ : 0 < ρ) : d < sg * ρ := by
@@ -111,10 +85,6 @@ section SlotLevel
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots S}
-
-theorem stageQ_starProjection (st : Fin 3) :
-    (Φ.stageQ st).starProjection = Φ.stageProj st :=
-  blockRestrict_eq_starProjection _
 
 theorem stageSel_spec (D : BoundaryAugmentedData S Φ) (st : Fin 3) :
     ∀ x ∈ Φ.stageCloudEnlarged st,
@@ -171,7 +141,7 @@ theorem stageProj_mem_stageQ (st : Fin 3) (z : BoundaryAmbient S.IntTag
 
 theorem norm_stageProj_sub_le (st : Fin 3) (z z' : BoundaryAmbient S.IntTag
     (Fin S.boundaryCollar.cusp.count)) : ‖Φ.stageProj st z - Φ.stageProj st z'‖ ≤ ‖z - z'‖ := by
-  rw [← map_sub, ← stageQ_starProjection]
+  rw [← map_sub, ← BoundaryInteriorSlots.starProjection_stageQ]
   exact Submodule.norm_starProjection_apply_le _ _
 
 theorem adjust_sub_le {D : BoundaryAugmentedData S Φ} {st : Fin 3} {Kj : ℕ} {Ξ sg cw : ℝ}
@@ -181,7 +151,7 @@ theorem adjust_sub_le {D : BoundaryAugmentedData S Φ} {st : Fin 3} {Kj : ℕ} {
     (hψ : Φ.cutoff st z ∈ Icc (0 : ℝ) 1) :
     ‖Φ.adjust st σ.map z - z‖ ≤ Ξ * r + ‖Φ.stageProj st z - x‖ := by
   have hw : (Φ.stageQ st).starProjection z = Φ.stageProj st z := by
-    rw [stageQ_starProjection]
+    rw [BoundaryInteriorSlots.starProjection_stageQ]
   have hball : Φ.stageProj st z ∈ ball x (D.stageRadius st sg x) := by
     rw [hr, mem_ball, dist_eq_norm]; exact hz
   have hval := σ.map_value hx hball
@@ -206,7 +176,7 @@ theorem adjust_contDiffAt {D : BoundaryAugmentedData S Φ} {st : Fin 3} {Kj : �
   have hball : Φ.stageProj st z ∈ ball x (D.stageRadius st sg x) := by
     rw [hr, mem_ball, dist_eq_norm]; exact hz
   refine adjustmentMap_contDiffAt _ _ _ (Or.inr ⟨hψ, ?_⟩)
-  rw [stageQ_starProjection]
+  rw [BoundaryInteriorSlots.starProjection_stageQ]
   exact σ.map_contDiffAt hx hball
 
 theorem adjust_contDiffAt_of_notMem (st : Fin 3)

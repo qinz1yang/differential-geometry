@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedData
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainMarkers
 public import DifferentialGeometry.Geometry.Metric.StageMarkersUnrolled
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection
 
 @[expose] public section
 
@@ -166,7 +167,7 @@ theorem stage_marker_near (DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ
     have h1 : (actualSlots S).stageProj st (S.boundaryOriginalMap q'.val) =
         (actualSlots S).stageProj st (S.boundaryOriginalMap q) :=
       congrArg (fun p => (actualSlots S).stageProj st (S.boundaryOriginalMap p)) hq'
-    exact h1.trans ((DFunLike.congr_fun (stageQ_starProjection
+    exact h1.trans ((DFunLike.congr_fun (BoundaryInteriorSlots.starProjection_stageQ
       (Φ := actualSlots S) st) _).symm.trans hq)
   clear hm hq hqx hq'
   cases σ with
@@ -218,7 +219,7 @@ theorem stage_marker_near (DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ
       · rfl
     have hker := (O.linear_kernel_of_cloud hx (S.markerCLM m) hcontrib).2.2.1 z hz
     change S.markerCLM m (((actualSlots S).stageQ st).starProjection (O.ambient z)) = 0
-    rw [stageQ_starProjection, markerCLM_stageProj]
+    rw [BoundaryInteriorSlots.starProjection_stageQ, markerCLM_stageProj]
     split_ifs
     · exact hker
     · rfl
@@ -232,7 +233,7 @@ theorem stage_marker_sel (DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ 
   obtain ⟨q₀, hq₀, hx₀⟩ := hx
   have hxE : x ∈ (actualSlots S).stageCloudEnlarged st :=
     ⟨q₀, DP.cloud_subset st hq₀, hx₀⟩
-  rw [stageQ_starProjection]
+  rw [BoundaryInteriorSlots.starProjection_stageQ]
   exact stageSel_spec DP.toBoundaryAugmentedData st x hxE
 
 theorem stage_marker_loc (st : Fin 3)
@@ -248,7 +249,7 @@ theorem stage_marker_loc (st : Fin 3)
       (actualSlots S).stageProj st (S.boundaryOriginalMap q) :=
     congrArg (fun p => (actualSlots S).stageProj st (S.boundaryOriginalMap p)) hq'
   refine ⟨q', hcore, h1.trans ?_⟩
-  exact (DFunLike.congr_fun (stageQ_starProjection (Φ := actualSlots S) st) _).symm
+  exact (DFunLike.congr_fun (BoundaryInteriorSlots.starProjection_stageQ (Φ := actualSlots S) st) _).symm
 
 theorem markers_stage_one (DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg)
     (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1)

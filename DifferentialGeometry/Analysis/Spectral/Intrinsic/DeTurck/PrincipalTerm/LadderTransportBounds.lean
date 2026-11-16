@@ -5,6 +5,8 @@ public import DifferentialGeometry.Analysis.Estimates.WindowSums
 public import DifferentialGeometry.Analysis.InnerProductSpace.SelfAdjoint
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.LinearMap
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.EnergyPairing
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.IteratedConnLapLinearity
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.BalancedPairingBounds
 
 @[expose] public section
 
@@ -172,18 +174,6 @@ theorem termLadder_pairing_transport (g : SmoothRiemannianMetric I M) (σ a r : 
       L hLsa hr X Y
   rw [hiter a X, hiter (a - r) X, hiter r Y] at h
   simpa only [SmoothCcTensor.inner_def] using h
-
-omit [CompactSpace M] [BoundarylessManifold I M] in
-theorem termLadder_pairing_abs_le_transport (g : SmoothRiemannianMetric I M)
-    (σ a r : ℕ) (hr : r ≤ a) (X Y : SmoothCcTensor g 0 σ) :
-    |tensorL2Inner (I := I) (M := M) g 0 σ
-        (oneMinusConnLapSmoothIter (I := I) g 0 σ a X).toFun Y.toFun| ≤
-      ‖oneMinusConnLapSmoothIter (I := I) g 0 σ (a - r) X‖ *
-        ‖oneMinusConnLapSmoothIter (I := I) g 0 σ r Y‖ := by
-  rw [termLadder_pairing_transport (I := I) (M := M) g σ a r hr X Y]
-  exact termJet_abs_pairing_le (I := I) (M := M) g σ
-    (oneMinusConnLapSmoothIter (I := I) g 0 σ (a - r) X)
-    (oneMinusConnLapSmoothIter (I := I) g 0 σ r Y)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem termAsm_l2Inner_zero_left (g : SmoothRiemannianMetric I M) (σ : ℕ)
@@ -446,7 +436,7 @@ theorem termAsm_transport_pairing_jet_le (g₀ : SmoothRiemannianMetric I M)
       (mul_nonneg hCR_nn (Finset.sum_nonneg fun p _ => hcY_nn p))
     exact termJet_jetSum_mono (I := I) (M := M) g₀ 2 (by omega) u₀
   refine le_trans
-    (termLadder_pairing_abs_le_transport (I := I) (M := M) g₀ σ a r hr X Y) ?_
+    (iterL_pair_le (I := I) (M := M) g₀ σ a r hr X Y) ?_
   calc ‖oneMinusConnLapSmoothIter (I := I) g₀ 0 σ (a - r) X‖ *
         ‖oneMinusConnLapSmoothIter (I := I) g₀ 0 σ r Y‖
       ≤ ((CL * ∑ p ∈ Finset.range (2 * (a - r) + 1), cX p) *
@@ -506,30 +496,6 @@ theorem termSwap_iterL_comm (g : SmoothRiemannianMetric I M) (t : ℕ)
       termSwap_oneMinusConnLapSmooth_comm (I := I) (M := M) g t F hF
         (oneMinusConnLapSmoothIter (I := I) g 0 (t + 2) d U),
       oneMinusConnLapSmoothIter_succ]
-
-omit [SigmaCompactSpace M] in
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
-private theorem termLadder_oneMinusConnLapSmooth_sub (g : SmoothRiemannianMetric I M)
-    (r s : ℕ) (A B : SmoothCcTensor g r s) :
-    oneMinusConnLapSmooth (I := I) g r s (A - B) =
-      oneMinusConnLapSmooth (I := I) g r s A - oneMinusConnLapSmooth (I := I) g r s B := by
-  unfold oneMinusConnLapSmooth
-  rw [rawTensorConnLapSmooth_sub (I := I) (M := M) g r s A B]
-  abel
-
-omit [SigmaCompactSpace M] in
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
-theorem termLadder_iterL_sub (g : SmoothRiemannianMetric I M) (r s : ℕ) (j : ℕ)
-    (A B : SmoothCcTensor g r s) :
-    oneMinusConnLapSmoothIter (I := I) g r s j (A - B) =
-      oneMinusConnLapSmoothIter (I := I) g r s j A -
-        oneMinusConnLapSmoothIter (I := I) g r s j B := by
-  induction j with
-  | zero => simp only [oneMinusConnLapSmoothIter_zero]
-  | succ d ih =>
-    rw [oneMinusConnLapSmoothIter_succ, ih,
-      termLadder_oneMinusConnLapSmooth_sub (I := I) (M := M) g r s,
-      oneMinusConnLapSmoothIter_succ, oneMinusConnLapSmoothIter_succ]
 
 end Spectral
 end Analysis

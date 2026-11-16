@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleDriftBounds
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleDriftMemLp
 
 @[expose] public section
 
@@ -45,12 +46,6 @@ private theorem exists_pos_contraction_radius
   gcongr
 
 variable {ι : Type*} [Fintype ι]
-
-theorem drift_high_memLp
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    {T : ℝ} (a : timeL2 (TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T) :
-    MemLp (fun t => parameterDriftOperatorHsPi (ι := ι) g (a t)) 2 (timeMeasure T) :=
-  memLp_parameterDriftOperatorHsPi (ι := ι) g (Lp.memLp a)
 
 theorem drift_low_memLp
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))

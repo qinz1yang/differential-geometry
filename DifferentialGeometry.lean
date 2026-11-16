@@ -1835,6 +1835,7 @@ public import DifferentialGeometry.Analysis.HoleFilling
 public import DifferentialGeometry.Analysis.InnerProductSpace.ActiveWeightedSpectralRegularity
 public import DifferentialGeometry.Analysis.InnerProductSpace.AdjointRankMargin
 public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentFactorization
+public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentMapBounds
 public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentMapLocality
 public import DifferentialGeometry.Analysis.InnerProductSpace.AffineMarkerSpectralSection
 public import DifferentialGeometry.Analysis.InnerProductSpace.AffineProjectionDistance
@@ -3608,6 +3609,7 @@ public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalR
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleBaselineDependence
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleDifferentiation
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleDriftBounds
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleDriftMemLp
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleForcing
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleForcingContinuity
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleIteratedDerivativeSource
@@ -4874,6 +4876,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.MetricLap
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.MetricLaplacianDifference.Pairing
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.MetricLaplacianDifference.TimeDependence
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.Balanced
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.BalancedPairingBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.ConnectionLaplacian
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.CrossMetricEnergy
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.FaithfulH1Embedding
@@ -4898,6 +4901,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.Po
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.RankZeroRealization
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.EigenCombination
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.GardingReduction
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.IteratedConnLapLinearity
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.SobolevScaleSummability
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.TailSummability
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Basic
@@ -6952,6 +6956,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterio
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorOrientation
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorRanks
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSection
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorTargetEmbedding
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorTransfer
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryJointAffineHeightApproximation

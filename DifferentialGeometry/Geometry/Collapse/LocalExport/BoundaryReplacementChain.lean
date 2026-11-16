@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesLo
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgePieceCompact
 public import DifferentialGeometry.Geometry.Collapse.BoundaryReplacementClosedApplications
 public import DifferentialGeometry.Geometry.Fibration.MarkerTubeExactness
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection
 
 @[expose] public section
 
@@ -60,7 +61,7 @@ theorem adjust_marker_eq (Φ : BoundaryInteriorSlots S) (st : Fin 3)
     (hy : ℓ (Φ.stageProj st (a (Φ.stageProj st y))) = c) (hψ : Φ.cutoff st y = 1) :
     ℓ (Φ.adjust st a y) = c :=
   adjustmentMap_marker (Φ.stageQ st) (Φ.stageProj st)
-    (fun z => by rw [stageQ_starProjection]) a (Φ.cutoff st) ℓ hJQ hy hψ
+    (fun z => by rw [BoundaryInteriorSlots.starProjection_stageQ]) a (Φ.cutoff st) ℓ hJQ hy hψ
 
 end Adjust
 
@@ -224,7 +225,7 @@ theorem E_edge_marker {j : W.pieceInterior ⊤} (hj : j ∈ S.stageCentres 1)
   have hP : ∀ u : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count),
       ((actualSlots S).stageQ 2).starProjection u =
         (actualSlots S).stageProj 2 u := fun u =>
-    DFunLike.congr_fun (stageQ_starProjection (Φ := actualSlots S) 2) u
+    DFunLike.congr_fun (BoundaryInteriorSlots.starProjection_stageQ (Φ := actualSlots S) 2) u
   rw [C.toChain.e_apply_of_augmented_plane_model p]
   rw [edgeBlockV_eq_markerCLM hj', edgeBlockV_eq_markerCLM hj']
   unfold BoundaryInteriorSlots.adjust

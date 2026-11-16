@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.CloudManifoldTangent
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesSubmersion
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersionSlim
 public import DifferentialGeometry.Geometry.Fibration.StageChainSubmersionInputs
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection
 
 @[expose] public section
 
@@ -60,7 +61,7 @@ theorem stageProj_idem (st : Fin 3)
     (actualSlots S).stageProj st ((actualSlots S).stageProj st y) =
       (actualSlots S).stageProj st y := by
   have h := fun z => DFunLike.congr_fun
-    (stageQ_starProjection (Φ := actualSlots S) st) z
+    (BoundaryInteriorSlots.starProjection_stageQ (Φ := actualSlots S) st) z
   rw [← h ((actualSlots S).stageProj st y), ← h y]
   exact Submodule.starProjection_eq_self_iff.mpr (Submodule.starProjection_apply_mem _ _)
 

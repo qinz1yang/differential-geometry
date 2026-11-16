@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Commutation.OperatorFieldApplication
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.IteratedConnLapLinearity
 
 @[expose] public section
 
@@ -169,22 +170,6 @@ theorem rawTensorConnLapSmooth_eq_operatorFieldComposition_cometricDoubleTrace_r
   apply ContMDiffSection.ext
   intro x
   exact rawTensorConnLap_toSection_eq_cometricDoubleTrace (I := I) g r s Φ x
-
-omit [SigmaCompactSpace M] in
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
-lemma oneMinusConnLapSmoothIter_sub (g : SmoothRiemannianMetric I M) (r s : ℕ) (q : ℕ)
-    (A B : SmoothCcTensor g r s) :
-    oneMinusConnLapSmoothIter (I := I) g r s q (A - B) =
-      oneMinusConnLapSmoothIter (I := I) g r s q A -
-        oneMinusConnLapSmoothIter (I := I) g r s q B := by
-  induction q with
-  | zero => simp only [oneMinusConnLapSmoothIter_zero]
-  | succ k ih =>
-    rw [oneMinusConnLapSmoothIter_succ, oneMinusConnLapSmoothIter_succ,
-      oneMinusConnLapSmoothIter_succ, ih]
-    unfold oneMinusConnLapSmooth
-    rw [rawTensorConnLapSmooth_sub]
-    abel
 
 omit [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 private lemma operatorFieldApplication_connLap_commutator (Φ : SmoothCcTensor g₀ 2 2) (W : SmoothCcTensor g₀ 0 2) :

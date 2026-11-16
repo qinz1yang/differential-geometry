@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedData
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainSmooth
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection
 
 @[expose] public section
 
@@ -115,7 +116,7 @@ theorem scaleMarker_adjust {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ
     simp only [BoundarySupplyCore.scaleMarker, blockMarkerCLM_apply,
       BoundaryInteriorSlots.stageProj, blockRestrict_apply, hnot, ite_false]
     rfl
-  have hP := stageQ_starProjection (Φ := actualSlots S) st
+  have hP := BoundaryInteriorSlots.starProjection_stageQ (Φ := actualSlots S) st
   simp only [BoundaryInteriorSlots.adjust, adjustmentMap_apply, hP, ContinuousLinearMap.map_add,
     ContinuousLinearMap.map_smul, ContinuousLinearMap.map_sub, h0, sub_self, smul_zero, add_zero]
 

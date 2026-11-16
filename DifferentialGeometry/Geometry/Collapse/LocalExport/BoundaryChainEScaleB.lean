@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersion
 public import DifferentialGeometry.Analysis.Calculus.LinearBlend
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainDerivativeBounds
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection
 
 @[expose] public section
 
@@ -85,7 +86,7 @@ theorem scaleMarker_adjust_zero {S : BoundarySupply K A β βd εN Λ w Δ σs �
       S.scaleMarker z + (actualSlots S).cutoff 0 z *
         (S.scaleMarker (a z) - S.scaleMarker z) := by
   have hP : ∀ u, ((actualSlots S).stageQ 0).starProjection u = u := fun u =>
-    (DFunLike.congr_fun (stageQ_starProjection (Φ := actualSlots S) 0) u).trans
+    (DFunLike.congr_fun (BoundaryInteriorSlots.starProjection_stageQ (Φ := actualSlots S) 0) u).trans
       (stageProj_zero S u)
   simp only [BoundaryInteriorSlots.adjust, adjustmentMap_apply, hP, map_add, map_smul,
     map_sub, smul_eq_mul]

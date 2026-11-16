@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersion
 public import DifferentialGeometry.Geometry.Fibration.StageChainPlateau
 public import DifferentialGeometry.Topology.Support.Invariant
+public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentMapBounds
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection
 
 @[expose] public section
 
@@ -98,7 +100,7 @@ theorem Ψ_two_apply (z : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.co
       ((actualSlots S).stageProj 2 ((C.slot 2).map ((actualSlots S).stageProj 2 z)) -
         (actualSlots S).stageProj 2 z) := by
   simp only [BoundaryStageChain.Ψ, BoundaryInteriorSlots.adjust, adjustmentMap_apply,
-    stageQ_starProjection]
+    BoundaryInteriorSlots.starProjection_stageQ]
 
 theorem stageProj_one_Ψ_two
     (y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
@@ -329,7 +331,7 @@ theorem native_eq (st : Fin 3) (p : W.Carrier) :
     C.nativeStageMap st p = ((actualSlots S).stageQ st).starProjection
       ((actualSlots S).adjust st (C.slot st).map (C.stage st.castSucc p)) :=
   (congrArg ((actualSlots S).stageProj st) (C.stage_succ_eq st p)).trans
-    (DFunLike.congr_fun (stageQ_starProjection (Φ := actualSlots S) st) _).symm
+    (DFunLike.congr_fun (BoundaryInteriorSlots.starProjection_stageQ (Φ := actualSlots S) st) _).symm
 
 theorem native_plateau (st : Fin 3) (p : W.Carrier)
     (hψ : (actualSlots S).cutoff st (C.stage st.castSucc p) = 1) :
@@ -337,7 +339,7 @@ theorem native_plateau (st : Fin 3) (p : W.Carrier)
       ((C.slot st).map (((actualSlots S).stageQ st).starProjection
         (C.stage st.castSucc p))) :=
   (C.native_eq st p).trans
-    (_root_.DifferentialGeometry.Geometry.Collapse.StageChain.starProjection_adjust_of_one _ (C.slot st).map _ hψ)
+    (_root_.DifferentialGeometry.Analysis.starProjection_adjustmentMap_of_apply_eq_one _ (C.slot st).map _ hψ)
 
 theorem input_mem_omega (st : Fin 3) (p : W.Carrier)
     (hz : C.stage st.castSucc p ∈ tsupport ((actualSlots S).cutoff st)) :
@@ -356,7 +358,7 @@ theorem input_mem_omega (st : Fin 3) (p : W.Carrier)
         (mul_pos (hN.1 st).2.1 (S.rho_pos q.val))) hr1
   have hπy : ((actualSlots S).stageQ st).starProjection (C.stage st.castSucc p) =
       (actualSlots S).stageProj st (C.stage st.castSucc p) :=
-    DFunLike.congr_fun (stageQ_starProjection (Φ := actualSlots S) st) _
+    DFunLike.congr_fun (BoundaryInteriorSlots.starProjection_stageQ (Φ := actualSlots S) st) _
   refine mem_cloudDomain_of_mem hx ?_
   rw [hπy, mem_ball, dist_eq_norm]
   exact lt_of_le_of_lt htube (half_lt_self hrpos)

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainSm
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffTwo
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamilyBindings
 public import DifferentialGeometry.Geometry.Fibration.StageSmallMarkers
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection
 
 @[expose] public section
 
@@ -184,7 +185,7 @@ theorem stage_marker_support (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ)
       (S.boundaryOriginalMap q))) :
     3 * S.rho (S.markerCentre m) / 4 ≤ S.rho q ∧
       S.rho q ≤ 5 * S.rho (S.markerCentre m) / 4 := by
-  rw [stageQ_starProjection, markerCLM_stageProj] at hq
+  rw [BoundaryInteriorSlots.starProjection_stageQ, markerCLM_stageProj] at hq
   split_ifs at hq with h
   · rw [S.markerCLM_boundaryOriginalMap] at hq
     have hR := S.rho_pos (S.markerCentre m)
@@ -202,7 +203,7 @@ theorem stage_marker_full (hΔ : 0 < Δ) (st : Fin 3) (q : W.Carrier)
       (actualSlots S).stageCloud st) :
     ∃ m : S.MarkerIdx, S.markerCLM m (((actualSlots S).stageQ st).starProjection
       (S.boundaryOriginalMap q)) = S.rho (S.markerCentre m) := by
-  rw [stageQ_starProjection] at hq ⊢
+  rw [BoundaryInteriorSlots.starProjection_stageQ] at hq ⊢
   obtain ⟨q', hq', hx⟩ := hq
   rw [actualSlots_stageCore, Set.mem_iUnion₂] at hq'
   obtain ⟨m, hm, hqm⟩ := hq'
@@ -217,7 +218,7 @@ theorem interior_of_stageCloud (hΔ : 0 < Δ) (st : Fin 3) (q : W.Carrier)
     (hq : ((actualSlots S).stageQ st).starProjection (S.boundaryOriginalMap q) ∈
       (actualSlots S).stageCloud st) : ∃ q' : W.pieceInterior ⊤, q'.val = q := by
   obtain ⟨m, hm⟩ := stage_marker_full hΔ st q hq
-  rw [stageQ_starProjection, markerCLM_stageProj] at hm
+  rw [BoundaryInteriorSlots.starProjection_stageQ, markerCLM_stageProj] at hm
   have hR := S.rho_pos (S.markerCentre m)
   split_ifs at hm with h
   · rw [S.markerCLM_boundaryOriginalMap] at hm

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEExits
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection
 
 @[expose] public section
 
@@ -159,7 +160,7 @@ theorem deriv_step_tube (DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ S
   have hρ := S.rho_pos q.val
   have hπy : ((actualSlots S).stageQ st).starProjection y =
       (actualSlots S).stageProj st y :=
-    DFunLike.congr_fun (stageQ_starProjection (Φ := actualSlots S) st) y
+    DFunLike.congr_fun (BoundaryInteriorSlots.starProjection_stageQ (Φ := actualSlots S) st) y
   have hwx : ‖((actualSlots S).stageQ st).starProjection y -
       (actualSlots S).stageProj st (S.boundaryOriginalMap q.val)‖ ≤ E * S.rho q.val :=
     (congrArg (fun u => ‖u - (actualSlots S).stageProj st
@@ -191,7 +192,7 @@ theorem deriv_step_normal (DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ
   have e1 : ((actualSlots S).stageQ st).starProjection
       (mvfderiv W.model S.boundaryOriginalMap q.val v) =
       (actualSlots S).stageProj st (mvfderiv W.model S.boundaryOriginalMap q.val v) :=
-    DFunLike.congr_fun (stageQ_starProjection (Φ := actualSlots S) st) _
+    DFunLike.congr_fun (BoundaryInteriorSlots.starProjection_stageQ (Φ := actualSlots S) st) _
   exact (congrArg (fun u => ‖(DP.stagePlane st ((actualSlots S).stageProj st
     (S.boundaryOriginalMap q.val)))ᗮ.starProjection u‖) e1).trans_le
     (DP.normal st _ ⟨q, hcore, rfl⟩ q rfl v)

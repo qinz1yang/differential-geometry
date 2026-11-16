@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedData
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRigidityChain
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.ContributorSlot
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection
 
 @[expose] public section
 
