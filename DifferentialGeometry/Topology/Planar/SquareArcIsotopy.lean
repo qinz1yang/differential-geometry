@@ -94,7 +94,7 @@ noncomputable section
 open Set Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.Planar
 
 def openSquare : Set ℂ := Complex.reProdIm (Ioo 0 1) (Ioo 0 1)
 
@@ -1982,4 +1982,4 @@ theorem exists_isotopy_square_arc {γ : ℝ → ℂ} (hγ : ContDiff ℝ ∞ γ)
       · exact (hend 0 (Or.inl hδ.le)).symm
       · exact (hend 1 (Or.inr (by linarith))).symm
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.Planar

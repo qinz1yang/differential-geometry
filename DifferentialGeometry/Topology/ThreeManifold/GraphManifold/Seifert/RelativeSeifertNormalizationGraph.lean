@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitSphere
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationEngine
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Expansion
 public import DifferentialGeometry.Topology.Combinatorics.IncidenceGraph
 
 @[expose] public section

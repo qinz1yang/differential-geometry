@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationRaw
+public import DifferentialGeometry.Topology.ThreeManifold.PairedBallQuotientDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallDistinctRadial
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallDistinctSmooth
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallEmptySmooth

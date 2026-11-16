@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesCorners
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimCornerSection
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeTopology
+public import DifferentialGeometry.Topology.Separation.NormalClosureSeparation
 
 @[expose] public section
 

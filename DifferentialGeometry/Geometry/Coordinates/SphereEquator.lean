@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Complex.Circle
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
+public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordCoordinates
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts
 

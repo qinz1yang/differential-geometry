@@ -21,7 +21,7 @@ open Set Function Metric
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold
 universe u
 
 theorem contMDiffOn_sphere_of_val {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -457,4 +457,4 @@ theorem cliffordHeight_regular (p : SphereCarrier.{u}) (hp : cliffordHeight p = 
   have h2 : (1 : ℝ) = 0 := h1
   norm_num at h2
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold

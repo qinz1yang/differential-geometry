@@ -27,10 +27,9 @@ open scoped Manifold ContDiff
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.SphericalCutCapTransition
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
-abbrev IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
 
 private def seamCoordinates :
     Diffeomorph IC IC SelfAttachment.directSeamDomain ConnectedSumQuotient.CollarDomain ∞ where
@@ -147,4 +146,4 @@ theorem exists_pairedBallQuotient_diffeomorph_core
   rw [h2]
   exact E.capping.uncappingInteriorMap_core U hUcore y
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.SphericalCutCapTransition

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Attachment.BoundaryGluing
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PresentationUniverseLift
+public import DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.UniverseLift
 
 @[expose] public section
 

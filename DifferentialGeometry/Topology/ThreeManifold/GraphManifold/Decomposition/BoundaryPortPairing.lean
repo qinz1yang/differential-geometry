@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierSum
+public import DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.Sum
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Constructions

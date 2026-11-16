@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.LocalizedDistanceSmoothing
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.DistanceLevelGeometry
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.RegularLevelCircle
+public import DifferentialGeometry.Topology.Surface.Recognition.RegularLevelCircle
 public import DifferentialGeometry.Analysis.ODE.Flow.Growth
 public import DifferentialGeometry.Topology.LevelSet.BandProduct
 public import DifferentialGeometry.Topology.LevelSet.FlowBand

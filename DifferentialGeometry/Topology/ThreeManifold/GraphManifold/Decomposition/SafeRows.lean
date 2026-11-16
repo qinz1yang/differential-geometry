@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleHalfSpace
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeCircleTube
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeTopology
+public import DifferentialGeometry.Topology.Separation.NormalClosureSeparation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Faces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FixInterior
 public import DifferentialGeometry.Topology.RelativeInterior

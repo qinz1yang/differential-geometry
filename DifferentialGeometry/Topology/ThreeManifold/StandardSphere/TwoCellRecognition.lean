@@ -57,7 +57,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 local instance closedCellBallChartedSpace : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
@@ -372,4 +372,4 @@ theorem nonempty_sphereDiffeomorph_of_closedCell_cover (U : TopologicalSpace.Ope
 
 end Interior
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold

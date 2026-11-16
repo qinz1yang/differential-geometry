@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Components
+public import DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.Components
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
 
 @[expose] public section

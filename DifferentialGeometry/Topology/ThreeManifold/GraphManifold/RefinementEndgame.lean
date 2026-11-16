@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.NormalizeTerminalSplit
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBranch
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationEngine
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Expansion
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClassApplications
 
 @[expose] public section

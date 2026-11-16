@@ -17,7 +17,7 @@ open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
+namespace DifferentialGeometry.Topology.SphericalCapping
 
 universe u
 
@@ -366,11 +366,9 @@ theorem shellTwist_injective : Injective (shellTwist A J r) := by
       ← Manifold.norm_smul_sphereDirection poleS2 hy,
       hd', hn]
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
+end DifferentialGeometry.Topology.SphericalCapping
 
 namespace DifferentialGeometry.Topology.SphericalCapping
-
-open DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
 universe u
 

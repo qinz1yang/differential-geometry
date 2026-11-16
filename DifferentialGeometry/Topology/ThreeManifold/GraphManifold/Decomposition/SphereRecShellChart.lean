@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.Instances.Icc
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCellChart
+public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.TwoCellRecognition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecLift
 public import DifferentialGeometry.Topology.ThreeManifold.NestedBallRecapping
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph

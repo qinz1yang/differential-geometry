@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Module.Connected
 public import DifferentialGeometry.Topology.PlanarJordan.ParabolicLens
 public import DifferentialGeometry.Topology.Planar.BigonFlow
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonGerm
+public import DifferentialGeometry.Topology.Planar.BigonGerm
 public import DifferentialGeometry.Topology.MetricSpace.Annulus
 
 @[expose] public section

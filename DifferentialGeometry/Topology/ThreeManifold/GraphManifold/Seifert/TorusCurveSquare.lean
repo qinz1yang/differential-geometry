@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.IsotopyExtension
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SquareArc
+public import DifferentialGeometry.Topology.Planar.SquareArcIsotopy
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClass
 
 @[expose] public section

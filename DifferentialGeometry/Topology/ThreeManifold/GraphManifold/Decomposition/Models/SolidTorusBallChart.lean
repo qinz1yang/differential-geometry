@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
+public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordCoordinates
 public import DifferentialGeometry.Topology.Surface.Recognition.SolidTorusSphereFacePartition
 
 @[expose] public section

@@ -118,7 +118,7 @@ public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.UniformSpace.Dini
 public import Mathlib.Topology.UniformSpace.OfCompactT2
 public import DifferentialGeometry.Topology.Connected.TubeComplement
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Components
+public import DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.Components
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic

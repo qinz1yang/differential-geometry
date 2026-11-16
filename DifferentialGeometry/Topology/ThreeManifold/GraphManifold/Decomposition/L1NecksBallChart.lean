@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCellChart
+public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.TwoCellRecognition
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Order.ZeroLEOne
 import all Mathlib.Algebra.Ring.Defs

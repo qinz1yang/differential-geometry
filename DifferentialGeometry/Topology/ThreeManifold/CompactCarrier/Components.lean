@@ -15,7 +15,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.CompactCarrier
 
 theorem connectedSpace_pieceInterior_of_connectedSpace (Q : CompactCarrier.{u})
     (U : TopologicalSpace.Opens Q.Carrier) (hc : ConnectedSpace U) :
@@ -83,4 +83,4 @@ theorem Components.connectedComponent_subset_piece {Q : CompactCarrier.{u}} (D :
     connectedComponent x ⊆ D.piece i :=
   (IsClopen.connectedComponent_subset ⟨D.closed i, (D.piece i).isOpen⟩ hx)
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.CompactCarrier

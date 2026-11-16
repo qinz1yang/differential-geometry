@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.InteriorEmbeddingLift
+public import DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.InteriorEmbeddingLift
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RegularSublevelEmbedding
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimFlowEdgeHandle
 

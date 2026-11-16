@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutPresentationInterior
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Components
+public import DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.Components
 
 @[expose] public section
 

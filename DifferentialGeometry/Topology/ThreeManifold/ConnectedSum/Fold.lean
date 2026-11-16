@@ -28,7 +28,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 variable (M N Q : ConnectedClosedOrientedManifold.{u} 3)
   (c : OrientedBallChart M.toClosedOrientedManifold)
@@ -157,4 +157,4 @@ theorem connectedSumFoldDiffeomorph_right (x : d.toBallChart.Punctured) :
     (ConnectedSumQuotient.inr c.toBallChart d.toBallChart a.1.toHomeomorph x) = fR x
   exact connectedSumFold_right M N Q c d a fL fR hcross x
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold

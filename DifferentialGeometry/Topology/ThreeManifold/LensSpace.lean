@@ -14,7 +14,7 @@ open DifferentialGeometry DifferentialGeometry.Topology Metric
 open scoped Manifold ContDiff
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 def lensCoordinates : EuclideanSpace ℝ (Fin 4) ≃ₗᵢ[ℝ] WithLp 2 (ℂ × ℂ) :=
   (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (finSumFinEquiv (m := 2) (n := 2)).symm).trans
@@ -230,4 +230,4 @@ theorem isStandardFactor_lensSpaceFormGroup (p : ℕ) [NeZero p] (q : ℤ)
     (hpq : IsCoprime (p : ℤ) q) : isStandardFactor (lensSpaceFormGroup p q hpq).manifold :=
   isStandardFactor_spherical _
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold

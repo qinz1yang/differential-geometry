@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ConnectedSumFold
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Fold
 
 @[expose] public section
 

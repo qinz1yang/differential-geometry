@@ -2,7 +2,7 @@ module
 
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensGroup
+public import DifferentialGeometry.Topology.ThreeManifold.LensSpace
 
 @[expose] public section
 

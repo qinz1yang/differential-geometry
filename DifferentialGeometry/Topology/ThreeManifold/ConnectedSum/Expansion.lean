@@ -15,7 +15,7 @@ open DifferentialGeometry DifferentialGeometry.Topology
 
 universe u v w
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 local macro "OIso " A:term:max ppSpace B:term:max : term =>
   `(Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
@@ -160,4 +160,4 @@ theorem exists_terminalExpansion (μ : S → ℕ) (Terminal : S → Prop)
     obtain ⟨E⟩ := step s hs
     exact ⟨E.bind fun i => Classical.choice (ih _ (hn ▸ E.good i) _ rfl)⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold

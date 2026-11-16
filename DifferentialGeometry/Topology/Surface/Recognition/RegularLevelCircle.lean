@@ -9,7 +9,7 @@ set_option autoImplicit false
 open Set Function
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Topology.Surface
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -60,4 +60,4 @@ theorem exists_circle_of_regular_level [T2Space Z] (hE : Module.finrank ℝ E = 
       refine ⟨z, ?_⟩
       exact congrArg (fun w : {x : W // fW x = s} => ((w : W) : Z)) hz
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Topology.Surface

@@ -18,7 +18,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+namespace DifferentialGeometry.Topology.ThreeManifold.CompactCarrier
 
 theorem isSmoothEmbedding_interiorChart (k : CarrierModel) {N : Type*} [TopologicalSpace N]
     [cN : ChartedSpace k.Space N] [IsManifold k.model ∞ N] [BoundarylessManifold k.model N]
@@ -53,4 +53,4 @@ theorem exists_interiorLift_isSmoothEmbedding (W : CompactCarrier.{u})
   intro _
   exact ⟨fun x => ⟨φ x, hO x⟩, fun x => rfl, hD2⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+end DifferentialGeometry.Topology.ThreeManifold.CompactCarrier

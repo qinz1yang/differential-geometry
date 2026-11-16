@@ -14,7 +14,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.Planar
 
 def lensRad (p : ℝ × ℝ) : ℝ × ℝ := ((1 - p.2) * (1 - p.1 ^ 2), (1 - p.2) * p.1)
 
@@ -806,4 +806,4 @@ theorem exists_bigon_germ {γ : ℝ → ℝ × ℝ} (hγ : ContDiff ℝ ∞ γ) 
     unfold bigonGerm
     rw [lensCutoff_eq_one h2 h1, sub_self, zero_smul, zero_add, one_smul]
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.Planar

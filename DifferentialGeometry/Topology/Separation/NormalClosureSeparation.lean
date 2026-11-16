@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 open Set Function
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+namespace DifferentialGeometry.Topology
 
 theorem exists_closure_separation_pair {X : Type*} [TopologicalSpace X] [NormalSpace X]
     {s t : Set X} (hs : IsClosed s) (ht : IsClosed t) (hst : Disjoint s t) :
@@ -91,4 +91,4 @@ theorem isPreconnected_range_closedBall {V X : Type*} [NormedAddCommGroup V]
   have : PreconnectedSpace {x : V // ‖x‖ ≤ 1} := Subtype.preconnectedSpace hball
   exact isPreconnected_range hφ
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+end DifferentialGeometry.Topology

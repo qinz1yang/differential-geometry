@@ -15,7 +15,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawUniverseLift
+namespace DifferentialGeometry.Topology.ThreeManifold.CompactCarrier
 
 attribute [local instance] uliftChartedSpace isManifold_ulift
 
@@ -104,4 +104,4 @@ def components (C : CompactCarrier.{0}) (D : C.Components) : (carrier.{u} C).Com
   interior_connected i :=
     (pieceInteriorDown C (D.piece i)).connectedSpace_iff.mpr (D.interior_connected i)
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawUniverseLift
+end DifferentialGeometry.Topology.ThreeManifold.CompactCarrier

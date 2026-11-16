@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensGroup
+public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordCoordinates
+public import DifferentialGeometry.Topology.ThreeManifold.LensSpace
 public import DifferentialGeometry.Analysis.SpecialFunctions.CircleCovering
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
