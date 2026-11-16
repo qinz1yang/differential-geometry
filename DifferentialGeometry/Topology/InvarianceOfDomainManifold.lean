@@ -55,7 +55,7 @@ theorem invariance_of_domain_isOpen_image_of_finrank_eq {E F : Type*}
   have hpre := hopen.preimage d.continuous
   simpa only [d.injective.preimage_image] using hpre
 
-private theorem hasInvarianceOfDomain_of_continuousLinearEquiv {E F : Type*}
+theorem hasInvarianceOfDomain_of_continuousLinearEquiv {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     [HasInvarianceOfDomain E] (L : E ≃L[ℝ] F) : HasInvarianceOfDomain F := by
@@ -95,6 +95,12 @@ private theorem hasInvarianceOfDomain_of_continuousLinearEquiv {E F : Type*}
     simp
   have h4 : L (L.symm (f x)) = f x := by simp
   simpa [h3, h4] using h2
+
+theorem hasInvarianceOfDomain_of_continuousLinearEquiv_symm {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [HasInvarianceOfDomain F] (L : E ≃L[ℝ] F) : HasInvarianceOfDomain E :=
+  hasInvarianceOfDomain_of_continuousLinearEquiv L.symm
 
 theorem isOpen_image_interior_of_injective_continuous {E F H M N : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -166,6 +172,41 @@ theorem isOpen_image_interior_of_injective_continuous {E F H M N : Type*}
     simp only [ContinuousLinearEquiv.symm_apply_apply, ρ]
     rw [I.left_inv, φ.left_inv hxφ]
   exact Filter.mem_of_superset (hopen.mem_nhds hxmem) hrange
+
+theorem image_interior_mem_nhds_of_injective_continuous {E F H M N : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
+    [TopologicalSpace N] [ChartedSpace F N]
+    [HasInvarianceOfDomain E] (I : ModelWithCorners ℝ E H)
+    (hE : Module.finrank ℝ E = Module.finrank ℝ F) {e : M → N}
+    (he : Continuous e) (hinj : Function.Injective e)
+    {x : M} (hx : I.IsInteriorPoint x) :
+    e '' I.interior M ∈ 𝓝 (e x) :=
+  (isOpen_image_interior_of_injective_continuous I hE he hinj).mem_nhds ⟨x, hx, rfl⟩
+
+theorem isOpen_image_interior_of_finrank_three {E H M N : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [HasInvarianceOfDomain E]
+    [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
+    [TopologicalSpace M] [ChartedSpace H M]
+    [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
+    (hE : Module.finrank ℝ E = 3) {e : M → N}
+    (he : Continuous e) (hinj : Function.Injective e) : IsOpen (e '' (I.interior M)) :=
+  isOpen_image_interior_of_injective_continuous
+    (F := EuclideanSpace ℝ (Fin 3)) I (by simp [hE]) he hinj
+
+theorem image_interior_mem_nhds_of_finrank_three {E H M N : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [HasInvarianceOfDomain E]
+    [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
+    [TopologicalSpace M] [ChartedSpace H M]
+    [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
+    (hE : Module.finrank ℝ E = 3) {e : M → N}
+    (he : Continuous e) (hinj : Function.Injective e) {x : M} (hx : I.IsInteriorPoint x) :
+    e '' (I.interior M) ∈ 𝓝 (e x) :=
+  image_interior_mem_nhds_of_injective_continuous
+    (F := EuclideanSpace ℝ (Fin 3)) I (by simp [hE]) he hinj hx
 
 theorem isOpen_image_of_continuousOn_injOn {E : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]

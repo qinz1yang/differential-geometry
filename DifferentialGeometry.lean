@@ -6350,7 +6350,6 @@ public import DifferentialGeometry.Geometry.Collapse.CircleFiberBundleTwoStratum
 public import DifferentialGeometry.Geometry.Collapse.CircleFiberBundleTwoStratumApplications
 public import DifferentialGeometry.Geometry.Collapse.CircleFiberBundleTwoStratumCover
 public import DifferentialGeometry.Geometry.Collapse.CircleFiberCircle
-public import DifferentialGeometry.Geometry.Collapse.CircleFiberKernel
 public import DifferentialGeometry.Geometry.Collapse.CircleFiberLocalModel
 public import DifferentialGeometry.Geometry.Collapse.CircleStageGeometry
 public import DifferentialGeometry.Geometry.Collapse.CircleStageProjection
@@ -6652,7 +6651,6 @@ public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapSplittin
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapSurface
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapTrivial
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgePlaneCircle
-public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EuclideanProductCoordinates
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphereProductModel
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SmallBoundaryCollars
@@ -13074,7 +13072,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGe
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicDeep
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicDeepExterior
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicDeepMain
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicDeepOpen
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicDeepTruncation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortMeridianKernel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortMeridianMain
@@ -16854,7 +16851,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierActionContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierActionDilation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierActionJoin
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierGramContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierJoinCost
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierKineticAction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ClosedGluing
@@ -17948,7 +17944,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Cros
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingTimeZeroBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingTracedRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingWindowAnchorBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CubeSphereGenerator
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutBandCapSide
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutBandCylinder
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapCoreComponent
@@ -22136,7 +22131,6 @@ public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowIteratedCovarian
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowLaplacianCommutator
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowLaplacianRegularity
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowScalarCurvatureCommutator
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowTensorNormLaplacian
 public import DifferentialGeometry.Geometry.Thurston.SurfaceScalarRate
 public import DifferentialGeometry.Geometry.Thurston.Transport
 public import DifferentialGeometry.Geometry.Thurston.ZeroCutHyperbolic
@@ -30266,8 +30260,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalCoverEulerGlue
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFibre
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFinite
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteAbelianization
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteAlgebra
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteBase
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteCentral
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteGeneration

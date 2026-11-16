@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicDeepOpen
+public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepFun
 public import DifferentialGeometry.Topology.Manifold.Boundary.Collar
 public import DifferentialGeometry.Topology.Manifold.CollarStretch

@@ -268,5 +268,47 @@ theorem exists_trivialization_of_proper_submersion {E H M : Type*}
   obtain ⟨u, hu⟩ := (hfib z).1
   exact ⟨u, hu⟩
 
+section PlaneBall
+
+def planeDiskPreimageMap (W : Set M) (hW : IsOpen W) (η : M → ℝ²) (hη : ContinuousOn η W)
+    (r : ℝ) : diskPreimageOpens W hW η hη r → planeBallOpens r :=
+  diskPreimageMap W hW η hη r
+
+theorem planeDiskPreimageMap_coe (W : Set M) (hW : IsOpen W) (η : M → ℝ²) (hη : ContinuousOn η W)
+    (r : ℝ) (x : diskPreimageOpens W hW η hη r) :
+    (planeDiskPreimageMap W hW η hη r x : ℝ²) = η x :=
+  diskPreimageMap_coe W hW η hη r x
+
+theorem continuous_planeDiskPreimageMap {W : Set M} (hW : IsOpen W) {η : M → ℝ²}
+    (hη : ContinuousOn η W) (r : ℝ) :
+    Continuous (planeDiskPreimageMap W hW η hη r) :=
+  continuous_diskPreimageMap W hW hη r
+
+theorem isProperMap_planeDiskPreimageMap [T2Space M] {W : Set M} (hW : IsOpen W) {η : M → ℝ²}
+    (hη : ContinuousOn η W) {r : ℝ} {K : Set M} (hK : IsCompact K) (hKW : K ⊆ W)
+    (hencl : ∀ x ∈ W, ‖η x‖ < r → x ∈ K) : IsProperMap (planeDiskPreimageMap W hW η hη r) :=
+  isProperMap_diskPreimageMap hW hη hK hKW hencl
+
+theorem contMDiff_planeDiskPreimageMap [ChartedSpace H M] {W : Set M} (hW : IsOpen W)
+    {η : M → ℝ²} (hη : ContMDiffOn I 𝓘(ℝ, ℝ²) ∞ η W) (r : ℝ) :
+    ContMDiff I 𝓘(ℝ, ℝ²) ∞ (planeDiskPreimageMap W hW η hη.continuousOn r) :=
+  contMDiff_diskPreimageMap hW hη r
+
+theorem mfderiv_planeDiskPreimageMap {W : Set M} [ChartedSpace H M]
+    (hW : IsOpen W) {η : M → ℝ²} (hη : ContMDiffOn I 𝓘(ℝ, ℝ²) ∞ η W) (r : ℝ)
+    (x : diskPreimageOpens W hW η hη.continuousOn r) :
+    mfderiv I 𝓘(ℝ, ℝ²) (planeDiskPreimageMap W hW η hη.continuousOn r) x =
+      mfderiv I 𝓘(ℝ, ℝ²) η x.1 :=
+  mfderiv_diskPreimageMap hW hη r x
+
+theorem surjective_mfderiv_planeDiskPreimageMap {W : Set M} [ChartedSpace H M]
+    (hW : IsOpen W) {η : M → ℝ²} (hη : ContMDiffOn I 𝓘(ℝ, ℝ²) ∞ η W)
+    (hreg : ∀ x ∈ W, Surjective (mfderiv I 𝓘(ℝ, ℝ²) η x)) (r : ℝ)
+    (x : diskPreimageOpens W hW η hη.continuousOn r) :
+    Surjective (mfderiv I 𝓘(ℝ, ℝ²) (planeDiskPreimageMap W hW η hη.continuousOn r) x) :=
+  surjective_mfderiv_diskPreimageMap hW hη hreg r x
+
+end PlaneBall
+
 end DifferentialGeometry.Topology.Ehresmann
 

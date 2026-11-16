@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapDistance
-public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EuclideanProductCoordinates
+public import DifferentialGeometry.Geometry.Operator.Product
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SmallFlatCircle
 public import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelInputs
 public import DifferentialGeometry.Geometry.Operator.Pullback

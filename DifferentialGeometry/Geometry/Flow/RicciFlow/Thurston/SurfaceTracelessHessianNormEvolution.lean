@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.CovariantTimeNorm
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowTensorNormLaplacian
+public import DifferentialGeometry.Geometry.Operator.WeightedLaplacianTensorNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceTracelessHessianEvolution
 import all DifferentialGeometry.Geometry.Metric.CovariantTimeDerivative
 import all Mathlib.Algebra.Group.Basic

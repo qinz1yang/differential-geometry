@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Euclidean
 public import DifferentialGeometry.Geometry.Connection.Product
 public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 public import DifferentialGeometry.Geometry.Operator.WithBoundary.GradientGlobalSection
@@ -278,5 +279,60 @@ theorem Operator.laplacian_prod
           ((Connection.leviCivitaConnection (I := J) h).toFun W x.2).toLinearMap
     exact LinearMap.trace_prodMap' _ _
   exact hlap
+
+section EuclideanProductCoordinate
+
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Tensor.Coordinates
+
+private theorem euclidean_coordinate_hessian
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E] [FiniteDimensional Real E]
+    (ℓ : E →L[Real] Real) (x : E) :
+    Operator.hessFun (I := 𝓘(Real, E)) (euclideanMetric (E := E)) ℓ x = 0 := by
+  apply Module.Basis.ext (centeredChartTangentBasis (I := 𝓘(Real, E)) x)
+  intro i
+  apply Module.Basis.ext (centeredChartTangentBasis (I := 𝓘(Real, E)) x)
+  intro j
+  rw [Operator.hessFun_basis_apply, Operator.chartHessianTensor_def,
+    Operator.chartIteratedPartialDeriv_def]
+  have heq : scalarOnE (I := 𝓘(Real, E)) x ℓ = ℓ := by
+    funext y
+    rw [scalarOnE_def, extChartAt_model_space_eq_id]
+    rfl
+  rw [heq]
+  simp_rw [chartChristoffel_euclideanMetric]
+  have hfirst : partialDeriv (E := E) j ℓ = fun _ : E => ℓ (chartModelBasis E j) := by
+    funext y
+    unfold partialDeriv
+    rw [ℓ.fderiv]
+  rw [hfirst]
+  simp [partialDeriv]
+
+theorem Operator.hessFun_euclideanProduct_coordinate
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E] [FiniteDimensional Real E]
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace Real F] [FiniteDimensional Real F]
+    {H : Type*} [TopologicalSpace H] {J : ModelWithCorners Real F H} [J.Boundaryless]
+    {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold J ∞ N] [T2Space N]
+    (h : SmoothRiemannianMetric J N) (ℓ : E →L[Real] Real) (x : E × N) :
+    Operator.hessFun (I := (𝓘(Real, E)).prod J) ((euclideanMetric (E := E)).prod h)
+      (fun p : E × N => ℓ p.1) x = 0 := by
+  let f : C^∞⟮𝓘(Real, E), E; Real⟯ := ⟨ℓ, ℓ.contDiff.contMDiff⟩
+  let k : C^∞⟮J, N; Real⟯ := ⟨fun _ : N => 0, contMDiff_const⟩
+  have hzero : Operator.hessFun (I := J) h (fun _ : N => (0 : Real)) x.2 = 0 := by
+    change Operator.hessFun (I := J) h (0 : N → Real) x.2 = 0
+    have hh := congrFun (Operator.hessFun_smul h 0 (fun _ : N => (1 : Real))) x.2
+    simpa using hh
+  ext u v
+  have hh := Operator.hessFun_prod (euclideanMetric (E := E)) h f k x u v
+  change Operator.hessFun ((euclideanMetric (E := E)).prod h)
+      (fun p : E × N => ℓ p.1 + 0) x u v =
+    Operator.hessFun (euclideanMetric (E := E)) ℓ x.1 u.1 v.1 +
+      Operator.hessFun h (fun _ : N => (0 : Real)) x.2 u.2 v.2 at hh
+  simp only [add_zero] at hh
+  rw [hh, euclidean_coordinate_hessian, hzero]
+  change (0 : Real) + 0 = 0
+  exact zero_add 0
+
+end EuclideanProductCoordinate
 
 end DifferentialGeometry.Geometry

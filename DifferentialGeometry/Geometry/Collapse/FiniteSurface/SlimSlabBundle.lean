@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.CircleFiberKernel
+public import DifferentialGeometry.Topology.Ehresmann.DiskFibration
 public import DifferentialGeometry.Topology.Ehresmann.LineBallTrivialization
 public import DifferentialGeometry.Topology.ProperMap.Slab
 public import DifferentialGeometry.Topology.ProperMap.SigmaCompact

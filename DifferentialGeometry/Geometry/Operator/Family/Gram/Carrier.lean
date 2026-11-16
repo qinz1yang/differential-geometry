@@ -48,6 +48,14 @@ theorem chartGramOp_continuousOn_of_carrier {D : RealTimeInterval}
     ContinuousOn (chartGramOp (I := I) G alpha) (J ×ˢ K) :=
   (chartGramOp_continuousOn_carrier hG alpha hK).mono (prod_mono_left hJ)
 
+theorem chartGramOp_continuousOn_of_carrier_interior {D : RealTimeInterval}
+    {G : MetricConnectionFamilyOn (I := I) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {J : Set ℝ} (hJ : J ⊆ D.carrier) (alpha : M) {K : Set E}
+    (hK : K ⊆ interior (extChartAt I alpha).target) :
+    ContinuousOn (chartGramOp (I := I) G alpha) (J ×ˢ K) :=
+  chartGramOp_continuousOn_of_carrier hG hJ alpha (hK.trans interior_subset)
+
 end DifferentialGeometry.Geometry.Curvature
 
 end

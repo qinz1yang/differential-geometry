@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.Connection
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Norm.Product
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 public import DifferentialGeometry.Geometry.Operator.WeightedLaplacian
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
@@ -136,5 +137,35 @@ theorem weightedLaplacian_normSq0S
         2 * normSq0S (I := I) g x (s + 1) (nablaA x)
   rw [inner0S_sub_left]
   ring
+
+omit [SigmaCompactSpace M] in
+theorem laplacian_normSq0S_eq (g : SmoothRiemannianMetric I M) {s : ℕ}
+    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) s) (x : M) :
+    ΔG g (⟨fun y => normSq0S g y s (A y), normSq0S_smooth g A⟩ : C^∞⟮I, M; Real⟯) x =
+      2 * inner0S g x s (roughLap0STensor g (CheegerGromovCompactness.iterCov g s A 2 x)) (A x) +
+        2 * normSq0S g x (s + 1) (CheegerGromovCompactness.iterCov g s A 1 x) := by
+  have h : weightedLaplacian g (0 : C^∞⟮I, M; Real⟯)
+      (⟨fun y => normSq0S g y s (A y), normSq0S_smooth g A⟩ : C^∞⟮I, M; Real⟯) x =
+      2 * inner0S g x s (weightedRoughLaplacian0S g 0 A x) (A x) +
+        2 * normSq0S g x (s + 1) (CheegerGromovCompactness.iterCov g s A 1 x) :=
+    weightedLaplacian_normSq0S g (0 : C^∞⟮I, M; Real⟯) A x
+  have hgrad0 : gradFun g ((0 : C^∞⟮I, M; Real⟯) : M → Real) x = 0 := by
+    apply SmoothRiemannianMetric.eq_of_inner_eq g
+    intro u
+    rw [inner_gradFun]
+    have h0 : ((0 : C^∞⟮I, M; Real⟯) : M → Real) = fun _ => 0 := rfl
+    rw [h0, mfderiv_const]
+    simp only [zero_apply, map_zero]
+    rfl
+  have h2 : ΔG g (⟨fun y => normSq0S g y s (A y), normSq0S_smooth g A⟩ : C^∞⟮I, M; Real⟯) x -
+      g.inner x (gradFun g ((0 : C^∞⟮I, M; Real⟯) : M → Real) x)
+        (gradFun g (fun y => normSq0S g y s (A y)) x) =
+      2 * inner0S g x s (roughLap0STensor g (CheegerGromovCompactness.iterCov g s A 2 x) -
+        tensor0SCurry s x (CheegerGromovCompactness.iterCov g s A 1 x)
+          (gradFun g ((0 : C^∞⟮I, M; Real⟯) : M → Real) x))
+          (A x) + 2 * normSq0S g x (s + 1) (CheegerGromovCompactness.iterCov g s A 1 x) := h
+  rw [hgrad0, map_zero, zero_apply, sub_zero, map_zero, sub_zero] at h2
+  exact h2
 
 end DifferentialGeometry.Geometry.Operator

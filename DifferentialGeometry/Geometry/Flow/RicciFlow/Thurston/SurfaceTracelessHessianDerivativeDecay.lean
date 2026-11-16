@@ -4,7 +4,7 @@ public import Mathlib.Topology.Order.IsLUB
 public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 public import DifferentialGeometry.Geometry.Thurston.HeatSubsolutionTowerDecay
 public import DifferentialGeometry.Analysis.Parabolic.TowerDecay
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowTensorNormLaplacian
+public import DifferentialGeometry.Geometry.Operator.WeightedLaplacianTensorNorm
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciTimeCorrection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceIteratedCovariantDerivativeEvolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceTracelessHessianRegularity
