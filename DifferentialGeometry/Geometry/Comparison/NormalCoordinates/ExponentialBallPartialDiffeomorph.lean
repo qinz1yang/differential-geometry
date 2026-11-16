@@ -106,7 +106,8 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]
     [T2Space (TangentBundle I M)] in
 theorem exists_exponential_ball_partial_diffeomorph
     (g : SmoothRiemannianMetric I M) (p : M) {r : ℝ}
-    (hr : ENNReal.ofReal r < injRadius (I := I) g p)
+    (hr : ENNReal.ofReal (Real.sqrt (metricUpperConst (I := I) g p) * r) <
+      injRadius (I := I) g p)
     (hloc : IsLocalDiffeomorphOn 𝓘(ℝ, E) I 1
       (fun v : E => (expMap (I := I) g p (show TangentSpace I p from v) : M))
       (Metric.ball (0 : E) r)) :
@@ -118,7 +119,7 @@ theorem exists_exponential_ball_partial_diffeomorph
       EqOn Φ (fun v : E => (expMap (I := I) g p (show TangentSpace I p from v) : M))
         (Metric.ball (0 : E) r) :=
   exists_partial_diffeomorph_of_is_local_diffeomorph_on_inj_on hloc Metric.isOpen_ball
-    (injOn_expMap_ball_of_ofReal_lt_injRadius (I := I) g p hr)
+    (injOn_expMap_modelBall_of_ofReal_lt_injRadius (I := I) g p hr)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exponential_map_is_local_diffeomorph_on_ball
@@ -142,7 +143,8 @@ theorem exponential_map_is_local_diffeomorph_on_ball
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_exponential_ball_partial_diffeomorph_of_lt
     (g : SmoothRiemannianMetric I M) (p : M) {r : ℝ}
-    (hrinj : ENNReal.ofReal r < injRadius (I := I) g p)
+    (hrinj : ENNReal.ofReal (Real.sqrt (metricUpperConst (I := I) g p) * r) <
+      injRadius (I := I) g p)
     (hrC2 : r ≤ expMapC2Radius (I := I) g p) :
     ∃ Φ : PartialDiffeomorph 𝓘(ℝ, E) I E M 1,
       Φ.source = Metric.ball (0 : E) r ∧

@@ -39,7 +39,8 @@ theorem PointedRiemannianManifold.exists_exponential_ball_partial_diffeomorph
     letI := Y.sigmaCompact
     letI := Y.t2
     letI := Y.t2TangentBundle
-    ENNReal.ofReal ρ < injRadius (I := I) Y.metric c →
+    ENNReal.ofReal (Real.sqrt (metricUpperConst (I := I) Y.metric c) * ρ) <
+      injRadius (I := I) Y.metric c →
     ρ ≤ expMapC2Radius (I := I) Y.metric c →
       ∃ Φ : PartialDiffeomorph 𝓘(ℝ, E) I E Y.M 1,
         Φ.source = Metric.ball (0 : E) ρ ∧
@@ -77,7 +78,8 @@ def ExponentialBallRadiusBounds (hd : InjectivityRadiusDecay (I := I) X) (D : Re
     letI := (X.obj k).sigmaCompact
     letI := (X.obj k).t2
     letI := (X.obj k).t2TangentBundle
-    ENNReal.ofReal (ρ k α) < injRadius (I := I) (X.obj k).metric c ∧
+    ENNReal.ofReal (Real.sqrt (metricUpperConst (I := I) (X.obj k).metric c) * ρ k α) <
+        injRadius (I := I) (X.obj k).metric c ∧
       ρ k α ≤ expMapC2Radius (I := I) (X.obj k).metric c
 
 def ExponentialBallRadiusAt (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
@@ -165,7 +167,9 @@ theorem exists_exponential_ball_partial_diffeomorph
     letI := (X.obj (L.φ n)).sigmaCompact
     letI := (X.obj (L.φ n)).t2
     letI := (X.obj (L.φ n)).t2TangentBundle
-    ENNReal.ofReal (a * L.lamInf (γ : Nat)) <
+    ENNReal.ofReal
+        (Real.sqrt (metricUpperConst (I := I) (X.obj (L.φ n)).metric c) *
+          (a * L.lamInf (γ : Nat))) <
       injRadius (I := I) (X.obj (L.φ n)).metric c →
     ∃ Φ : PartialDiffeomorph 𝓘(ℝ, E) I E (X.obj (L.φ n)).M 1,
       Φ.source = Metric.ball (0 : E) (a * L.lamInf (γ : Nat)) ∧

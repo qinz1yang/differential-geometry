@@ -305,7 +305,7 @@ theorem localBall_cross
           localBallVolume (I := I) g p r *
             ENNReal.ofReal (hyperbolicRadialVolume q (Module.finrank Real E - 1) R) := by
   obtain ⟨ri, hri, hiinj⟩ :=
-    exists_pos_injOn_metric_ball (I := I) g p
+    exists_pos_injOn_tangent_ball (I := I) g p
   let re : Real := expDiffeoRadius (I := I) g hEnorm p
   let a : Real := min re ri
   let ρ : Real := a / 2
@@ -322,8 +322,7 @@ theorem localBall_cross
   have hρri : ρ < ri := hρa.trans_le (min_le_right _ _)
   have hriMem : ENNReal.ofReal ri ∈ injRadiusSet (I := I) g p := by
     rw [mem_injRadiusSet_iff]
-    rw [Metric.eball_ofReal]
-    exact hiinj
+    simpa only [ENNReal.ofReal_lt_ofReal_iff_of_nonneg (Real.sqrt_nonneg _)] using hiinj
   have hρinj : ENNReal.ofReal ρ < injRadius (I := I) g p := by
     exact ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg hρ.le).2 hρri).trans_le
       (le_injRadius_of_mem (I := I) g p hriMem)
