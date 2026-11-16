@@ -47,6 +47,7 @@ public import Mathlib.Tactic
 public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.Subpath
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
+public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 
 @[expose] public section
 

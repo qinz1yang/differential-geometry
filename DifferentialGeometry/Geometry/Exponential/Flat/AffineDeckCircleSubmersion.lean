@@ -13,7 +13,7 @@ noncomputable section
 open Function DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus
+namespace DifferentialGeometry.Geometry.FlatSurface
 
 universe u
 
@@ -83,4 +83,4 @@ theorem exists_circleSubmersion_of_affineDeckCoordinate (W : CompactCarrier.{u})
       (hp.contMDiff.mdifferentiableAt (by simp))] at h
     exact Surjective.of_comp h
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus
+end DifferentialGeometry.Geometry.FlatSurface

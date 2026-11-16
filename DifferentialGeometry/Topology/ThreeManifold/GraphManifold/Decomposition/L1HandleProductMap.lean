@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Geometry.Manifold.Instances.Icc
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1HandleProductRotation
+public import DifferentialGeometry.Geometry.Euclidean.PlaneRotation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksProfilesApplications
 public import DifferentialGeometry.Analysis.Calculus.RadialProfileCylinder
 public import Mathlib.RingTheory.TotallySplit

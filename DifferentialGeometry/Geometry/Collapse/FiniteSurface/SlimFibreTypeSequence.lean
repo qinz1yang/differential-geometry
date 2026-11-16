@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Splitting.Distance
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreType
 public import DifferentialGeometry.Geometry.Metric.Splitting.CompactCylinder
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDerivativeBridgeApplications
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDirectionLimit
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.VerticalDirectionLimit
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChart
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.ImplicitContDiff

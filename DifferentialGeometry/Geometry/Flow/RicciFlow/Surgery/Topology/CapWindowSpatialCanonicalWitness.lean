@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessUniverseTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardWindowSpatialCanonical
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowContinuation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LocalPullScalarGradient
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalScalarGradient
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

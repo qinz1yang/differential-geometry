@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Thurston.Models.ConeModel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleData
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
+public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs

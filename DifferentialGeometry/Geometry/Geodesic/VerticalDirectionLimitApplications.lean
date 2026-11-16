@@ -14,7 +14,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.MetricSpace.HausdorffDimension
 public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDirectionLimit
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.VerticalDirectionLimit
 
 @[expose] public section
 

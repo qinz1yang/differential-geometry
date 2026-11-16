@@ -3,7 +3,7 @@ module
 public import Mathlib.Algebra.Module.ZLattice.Basic
 public import Mathlib.Topology.Connected.TotallyDisconnected
 public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
-public import DifferentialGeometry.Geometry.Thurston.FlatTorusCoords
+public import DifferentialGeometry.Geometry.Exponential.Flat.FlatTorusCoords
 
 @[expose] public section
 

@@ -7,7 +7,7 @@ public import Mathlib.Dynamics.Flow
 public import Mathlib.LinearAlgebra.QuadraticForm.Real
 public import Mathlib.LinearAlgebra.QuadraticForm.Signature
 public import Mathlib.Topology.Separation.CompletelyRegular
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PushedCollarMargin
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.PushedCollarMargin
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section

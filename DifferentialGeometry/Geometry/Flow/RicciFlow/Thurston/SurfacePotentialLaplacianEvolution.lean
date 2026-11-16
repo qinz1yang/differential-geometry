@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 public import DifferentialGeometry.Geometry.Operator.Laplacian.TimeDerivative
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowLaplacianIdentity
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciHessianLaplacian
 
 @[expose] public section
 

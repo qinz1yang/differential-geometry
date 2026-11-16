@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Tim
 public import DifferentialGeometry.Geometry.Metric.ModelChange
 public import DifferentialGeometry.Geometry.Thurston.SurfaceCurvatureAlgebra
 public import DifferentialGeometry.Topology.Manifold.ModelWithCorners
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtensionProduct
+public import DifferentialGeometry.Geometry.Curvature.DimensionOne.CircleProduct
 public import DifferentialGeometry.Geometry.Metric.ProductLine
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Product
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Stationary

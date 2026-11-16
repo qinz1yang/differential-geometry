@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-public import DifferentialGeometry.Geometry.Thurston.FlatTorusCoords
+public import DifferentialGeometry.Geometry.Exponential.Flat.FlatTorusCoords
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusBundleRaw
 public import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
 import all Mathlib.Geometry.Manifold.Immersion

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceFlowEstimates
-public import DifferentialGeometry.Geometry.Thurston.SurfaceEntropyBallBound
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBallBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceScalarOdeBound
 
 @[expose] public section

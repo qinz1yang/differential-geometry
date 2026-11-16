@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
-public import DifferentialGeometry.Geometry.Thurston.FlatCircleDesc
+public import DifferentialGeometry.Geometry.Exponential.Flat.AffineDeckCircleSubmersion
 public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts

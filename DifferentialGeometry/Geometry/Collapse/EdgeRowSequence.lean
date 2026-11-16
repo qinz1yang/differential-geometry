@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabEnclosure
 public import DifferentialGeometry.Topology.Compactness.Sublevel
 public import DifferentialGeometry.Geometry.Collapse.EdgeValueComparison
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDerivativeBridgeApplications
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDirectionLimit
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.VerticalDirectionLimit
 public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointModel
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 

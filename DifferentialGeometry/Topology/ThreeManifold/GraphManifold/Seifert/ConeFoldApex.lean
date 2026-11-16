@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.Complex.ConformalJacobian
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTriangle
 public import Mathlib.Analysis.InnerProductSpace.NormDet
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
+public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
 @[expose] public section

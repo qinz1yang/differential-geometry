@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ModelCoreTransfer
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PushedCollarMargin
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.PushedCollarMargin
 public import DifferentialGeometry.Topology.VectorField.OpenSubtypePullback
 public import DifferentialGeometry.Topology.VectorField.Transport
 

@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-public import DifferentialGeometry.Geometry.Thurston.FlatCircleDesc
+public import DifferentialGeometry.Geometry.Exponential.Flat.AffineDeckCircleSubmersion
 public import DifferentialGeometry.Topology.Covering.LatticeCovector
 
 @[expose] public section

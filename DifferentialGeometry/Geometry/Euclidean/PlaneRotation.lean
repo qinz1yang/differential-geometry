@@ -15,7 +15,7 @@ noncomputable section
 open Set Function
 open scoped ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+namespace DifferentialGeometry.Geometry.Euclidean
 
 def handlePlaneRot (s : ℝ) : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2) :=
   (Complex.orthonormalBasisOneI.repr.symm.trans (rotation (Circle.exp s))).trans
@@ -82,4 +82,4 @@ theorem exists_handlePlaneRot_eq (B : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] 
     rw [ha, det_conjLIE_trans_rotation] at hdet
     norm_num at hdet
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+end DifferentialGeometry.Geometry.Euclidean

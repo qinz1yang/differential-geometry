@@ -12,9 +12,10 @@ noncomputable section
 open Set Filter Bundle
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -168,4 +169,4 @@ theorem eventually_pushed_field_collar_margin
   filter_upwards [hnorm, hmargin] with i hi hi' q hq
   exact ⟨hi q hq, hi' q hq⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.CheegerGromovCompactness

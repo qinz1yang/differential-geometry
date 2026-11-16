@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowCovariantCommutator
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowTracelessHessian
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.TracelessHessian
 
 @[expose] public section
 

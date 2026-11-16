@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
-public import DifferentialGeometry.Geometry.Collapse.EdgeModelDirectionTransfer
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.CoarseBorderDirectionTransfer
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.ImplicitContDiff
 public import Mathlib.Analysis.Calculus.Taylor

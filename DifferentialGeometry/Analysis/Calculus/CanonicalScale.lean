@@ -58,4 +58,24 @@ theorem inv_rpow_le_mul_inv_rpow_of_antitone {ρ : ℝ → ℝ}
     div_le_div_iff₀ hρtp hrp]
   simpa using hfin
 
+theorem canonicalScale_of_small_radius {ρ : ℝ → ℝ} (hanti : AntitoneOn ρ (Ici 0))
+    (hpos : ∀ t, 0 ≤ t → 0 < ρ t) {K₁ T t r : ℝ} (hK₁ : 0 < K₁) (hT : 0 < T)
+    (ht0 : 0 ≤ t) (htT : t ≤ T) (hr : 0 < r)
+    (hrt : r ≤ (Real.sqrt (K₁ / T) * ρ T) * Real.sqrt t) :
+    (ρ t ^ 2)⁻¹ ≤ K₁ * (r ^ 2)⁻¹ := by
+  have hrt' : r ≤ (K₁ / T) ^ (1 / 2 : ℝ) * ρ T * t ^ (1 / 2 : ℝ) := by
+    simpa only [Real.sqrt_eq_rpow, mul_assoc] using hrt
+  have hgen := DifferentialGeometry.Analysis.inv_rpow_le_mul_inv_rpow_of_antitone
+    (ρ := ρ) hanti hpos (p := 2) (K := K₁) (T := T) (t := t) (r := r)
+    (by norm_num) hK₁ hT ht0 htT hr hrt'
+  have hρt : 0 < ρ t := hpos t ht0
+  have hρpow : Real.rpow (ρ t) (-2) = (ρ t ^ 2)⁻¹ := by
+    simpa only [Real.rpow_eq_pow, Real.rpow_two] using
+      (Real.rpow_neg (x := ρ t) (y := 2) hρt.le)
+  have hrpow : Real.rpow r (-2) = (r ^ 2)⁻¹ := by
+    simpa only [Real.rpow_eq_pow, Real.rpow_two] using
+      (Real.rpow_neg (x := r) (y := 2) hr.le)
+  rw [hρpow, hrpow] at hgen
+  exact hgen
+
 end DifferentialGeometry.Analysis

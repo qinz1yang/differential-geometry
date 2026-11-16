@@ -16,7 +16,7 @@ open DifferentialGeometry.Integral.Measure
 open MeasureTheory Filter Topology Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Geometry.Curvature
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -54,4 +54,4 @@ theorem surfaceEntropy_ge_of_ball (g : SmoothRiemannianMetric I M)
     (by simpa only [surfaceArea] using hcA)
   simpa only [surfaceEntropy, surfaceArea] using h
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Geometry.Curvature

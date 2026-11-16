@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.EdgeModelDirectionTransfer
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.CoarseBorderDirectionTransfer
 public import DifferentialGeometry.Geometry.Metric.Approximation.HeightConvergence
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.ImplicitContDiff

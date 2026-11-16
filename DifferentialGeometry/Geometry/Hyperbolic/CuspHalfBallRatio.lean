@@ -14,9 +14,10 @@ noncomputable section
 
 open Set MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 theorem torus_halfBall_div_cube_antitone_of_area_ratio (Hc : HyperbolicCusp) (x : Topology.Torus)
     (hratio : ∀ s b : ℝ, 0 < s → s ≤ b →
@@ -36,4 +37,4 @@ theorem torus_halfBall_div_cube_antitone_of_area_ratio (Hc : HyperbolicCusp) (x 
   exact DifferentialGeometry.Analysis.halfBall_slice_integral_div_cube_antitone
     (fun _ => ENNReal.toReal_nonneg) hmono hratio hz₁ hs hsb
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Hyperbolic

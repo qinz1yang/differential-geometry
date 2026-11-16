@@ -12,10 +12,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Function DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open Set Function DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology (Torus)
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus
+namespace DifferentialGeometry.Geometry.FlatSurface
 
 universe u
 
@@ -143,4 +144,4 @@ theorem exists_diffeomorph_torus_of_periodicCover (W : CompactCarrier.{u})
   rw [he x]
   rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus
+end DifferentialGeometry.Geometry.FlatSurface

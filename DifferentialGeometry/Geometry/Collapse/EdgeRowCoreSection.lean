@@ -1,10 +1,10 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.EdgeModelDirectionTransfer
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.CoarseBorderDirectionTransfer
 public import DifferentialGeometry.Geometry.Metric.Approximation.HeightConvergence
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreGraphApplications
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDerivativeBridgeApplications
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDirectionLimit
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.VerticalDirectionLimit
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating

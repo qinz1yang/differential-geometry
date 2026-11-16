@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.HalfProductRatio
+public import DifferentialGeometry.Geometry.Hyperbolic.CuspHalfBallRatio
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovModelChange
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspAngleDensity
 

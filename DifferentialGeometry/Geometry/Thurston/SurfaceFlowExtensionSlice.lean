@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtensionProduct
+public import DifferentialGeometry.Geometry.Curvature.DimensionOne.CircleProduct
 public import DifferentialGeometry.Geometry.Metric.Family.Pullback
 
 @[expose] public section
