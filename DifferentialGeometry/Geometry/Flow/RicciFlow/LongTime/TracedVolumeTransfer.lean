@@ -239,7 +239,7 @@ theorem window_volume_R (C₀ B₀ : ℝ) (hC₀ : 0 ≤ C₀) (hB₀ : 0 ≤ B�
     obtain ⟨A⟩ := trace_start_R H hat X (C := C') (ρ := r0) (R0 := 3 * r0 / 8) hC'pos hr0
       hdr0 (by linarith only [hdlt, hδr, hεr, hr0])
       (by linarith only [hdlt, hδr, hεr, hr0]) hEvt hRic
-    refine ⟨A, isRmBoundedBy_of_stage H A ?_⟩
+    refine ⟨A, A.isRmBoundedBy_of_active_time ?_⟩
     intro s has hst
     have hb := dist_trace_boot_R H hat X A (C := C') (ρ := r0) (R0 := 3 * r0 / 8) hC'pos
       hr0 hdr0 (by linarith only [hdlt, hδr, hεr, hr0])

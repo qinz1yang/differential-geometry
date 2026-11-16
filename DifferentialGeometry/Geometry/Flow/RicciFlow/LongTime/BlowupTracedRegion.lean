@@ -132,7 +132,7 @@ theorem blowup_traced (H : ObservedHistory.{u}) {top a : Icc (0 : ℝ) H.horizon
           (Real.sqrt_nonneg ((ts : ℝ) - as))]
     obtain ⟨A, -⟩ := hSF ts (has.trans hast) hts q hqr0
     refine ⟨traceRestrict A (H.activeStage_mono has) (H.activeStage_mono hast), ?_⟩
-    apply isRmBoundedBy_of_stage
+    apply BackwardPointTrace.isRmBoundedBy_of_active_time
     intro s has' hst'
     have hd := hbuf q hq (traceRestrict A (H.activeStage_mono has)
       (H.activeStage_mono hast)) s has' hst'

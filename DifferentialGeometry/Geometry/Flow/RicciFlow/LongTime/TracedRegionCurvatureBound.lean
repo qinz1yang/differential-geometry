@@ -176,7 +176,7 @@ theorem traced_region (H : ObservedHistory.{u}) {a top : Icc (0 : ℝ) H.horizon
         Real.sqrt (3 * ((w : ℝ) - a'') / C) < r0 := by
     rw [hwa]; linarith
   have hboot := dist_trace_boot H haw'' Xw A'' hC hr0 hqr0 hroom hR0 hSFb hRic
-  refine ⟨A'', isRmBoundedBy_of_stage H A'' ?_⟩
+  refine ⟨A'', A''.isRmBoundedBy_of_active_time ?_⟩
   intro v hav hvw
   have hv_ge : (top : ℝ) - c * r0 ^ 2 ≤ v := by
     have : (a'' : ℝ) ≤ v := hav

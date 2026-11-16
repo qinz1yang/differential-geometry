@@ -41,7 +41,7 @@ theorem eligibility_of_quarterLag {δ : ℝ → ℝ} (hpos : ∀ t, 0 ≤ t → 
     hpos hanti hlag hs (by simpa only [diagonalAccuracy] using hsmall)
 
 
-theorem clock3_lt (n : ℕ) : DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon n < DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon (n + 1) := by
+theorem preparedSpatialHorizon_lt_succ (n : ℕ) : DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon n < DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon (n + 1) := by
   cases n with
   | zero => norm_num [DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon]
   | succ k =>
@@ -79,10 +79,10 @@ theorem chain_quarter_lag (L : ℕ → CutoffParameters)
     (hdrop : ∀ n : ℕ, a (n + 1) ≤ a n / 4) (s : ℝ) (hs : 0 ≤ s) :
     (CutoffParameters.diagonal fun k => L (k + 1)).delta (3 * max 1 s) ≤
       (CutoffParameters.diagonal fun k => L (k + 1)).delta s / 4 := by
-  have hD := chain_diagonal_delta_antitone DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon clock3_lt clock3_ge L
+  have hD := chain_diagonal_delta_antitone DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon preparedSpatialHorizon_lt_succ clock3_ge L
     hpast hanti
   have hblock := fun (n : ℕ) (s : ℝ) (h1 : DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon n < s) (h2 : s ≤ DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon (n + 1)) =>
-    chain_diagonal_delta_block DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon clock3_lt clock3_ge L hpast a
+    chain_diagonal_delta_block DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon preparedSpatialHorizon_lt_succ clock3_ge L hpast a
       hafter n h1 h2
   by_cases hs1 : s ≤ 1
   · have hmax : max 1 s = 1 := max_eq_left hs1
@@ -131,7 +131,7 @@ theorem chain_eligibility (L : ℕ → CutoffParameters)
     (hq : ∀ n : ℕ, ∀ t ∈ Icc (0 : ℝ) (n : ℝ), q.delta t = (L (n + 1)).delta t)
     (A s : ℝ) (hs : 0 ≤ s) (hsmall : q.delta s < diagonalAccuracy q.delta A s) :
     A < 12 * max 1 s := by
-  have hD := chain_diagonal_delta_antitone DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon clock3_lt clock3_ge L
+  have hD := chain_diagonal_delta_antitone DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon preparedSpatialHorizon_lt_succ clock3_ge L
     hpast hanti
   have hqeq := fun (t : ℝ) (ht : 0 ≤ t) => chain_q_eq_diagonal L q hq ht
   have hqanti : AntitoneOn q.delta (Ici 0) := by

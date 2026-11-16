@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Exponential.Flat.ExpCovering
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.FlatUniversalCover
 public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 public import Mathlib.RingTheory.Flat.TorsionFree
@@ -25,20 +26,6 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 private instance finrankTorusModelNeZero : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))) :=
   ⟨by simp⟩
-
-theorem torus_riemannOp_eq_zero (C : HyperbolicCusp) (x : Topology.Torus)
-    (X Y Z : TangentSpace torusModel x) :
-    riemannOp (leviCivitaConnection (I := torusModel) C.torusMetric) x X Y Z = 0 := by
-  have hsec : DifferentialGeometry.Geometry.HasConstantSectionalCurvature C.torusMetric (0 : ℝ) := by
-    intro p v w _
-    exact sectionalCurvature_eq_zero_of_metricRm04StandardAt_eq_zero C.torusMetric p v w
-      (C.torus_flat p v w)
-  have hEq :
-      riemannOp (leviCivitaConnection (I := torusModel) C.torusMetric) x X Y Z =
-        (0 : ℝ) • (C.torusMetric.inner x Y Z • X - C.torusMetric.inner x X Z • Y) :=
-    DifferentialGeometry.Geometry.riemannOp_eq_smul_of_hasConstantSectionalCurvature
-      hsec x X Y Z
-  rw [hEq, zero_smul]
 
 def TorusSyn : Type := Topology.Torus
 
@@ -73,6 +60,6 @@ theorem exists_flat_cover_torus (C : HyperbolicCusp) :
     tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := torusModel) h z v
   exact DifferentialGeometry.Geometry.Riemannian.Exponential.exists_flat_cover_metric
     (I := torusModel) (M := TorusSyn) (n := 2)
-    (by simp) h hEg (torus_riemannOp_eq_zero C)
+    (by simp) h hEg (HyperbolicCusp.torus_riemannOp_eq_zero C)
 
 end DifferentialGeometry.Geometry.FlatSurface

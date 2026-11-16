@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.FiniteDimensional.CompleteSpace
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.Potential.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarUniform
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
@@ -69,7 +70,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-local instance Basic.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete Real E
+attribute [local instance] DifferentialGeometry.Analysis.completeSpace_of_finiteDimensional
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M

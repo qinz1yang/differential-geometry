@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Projection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampDifferenceEquation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampFamilySatisfiability
 
@@ -21,31 +22,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
 
-theorem productCurve_angle_eq_mul_deriv (c : ProductCurve Q)
-    (g : ℝ → SmoothRiemannianMetric I Q) (lambda x t : ℝ) :
-    c.angle g lambda x t = lambda * (c.speed g lambda x t)⁻¹ * deriv (fun z => c.y z t) x := by
-  rw [ProductCurve.angle, ProductCurve.inner, ProductCurve.unitTangent, ProductCurve.verticalUnit]
-  simp only [ProductCurve.X, Prod.smul_fst, Prod.smul_snd, map_zero, smul_eq_mul]
-  rcases eq_or_ne lambda 0 with h | h
-  · rw [h]; simp
-  · field_simp
-    ring
-
-theorem productCurve_inner_X_self (c : ProductCurve Q)
-    (g : ℝ → SmoothRiemannianMetric I Q) (lambda x t : ℝ) :
-    c.inner g lambda x t (c.X (I := I) x t) (c.X (I := I) x t) =
-      (g t).inner (c.projection.lift x t) (c.projection.X (I := I) x t)
-          (c.projection.X (I := I) x t) +
-        lambda ^ 2 * (deriv (fun z => c.y z t) x) ^ 2 := by
-  rw [ProductCurve.inner]
-  simp only [ProductCurve.X]
-  ring
-
 theorem productCurve_inner_X_self_pos_iff (c : ProductCurve Q)
     (g : ℝ → SmoothRiemannianMetric I Q) (lambda x t : ℝ) (hlambda : lambda ≠ 0) :
     0 < c.inner g lambda x t (c.X (I := I) x t) (c.X (I := I) x t) ↔
       c.X (I := I) x t ≠ 0 := by
-  rw [productCurve_inner_X_self]
+  rw [ProductCurve.inner_X_self]
   constructor
   · intro h hzero
     have h1 : c.projection.X (I := I) x t = 0 := congrArg Prod.fst hzero
@@ -86,7 +67,7 @@ theorem productCurve_isRampOn_iff_pos_deriv (c : ProductCurve Q)
     have hang := h.2 x t ht
     have hsp : 0 < c.speed g lambda x t :=
       (productCurve_speed_pos_iff c g lambda x t hlambda.ne').mpr (h.1 x t ht)
-    rw [productCurve_angle_eq_mul_deriv c g lambda x t] at hang
+    rw [ProductCurve.angle_eq c g lambda x t] at hang
     by_contra hle
     have hneg : lambda * (c.speed g lambda x t)⁻¹ * deriv (fun z => c.y z t) x ≤ 0 :=
       mul_nonpos_of_nonneg_of_nonpos (mul_pos hlambda (inv_pos.mpr hsp)).le (le_of_not_gt hle)
@@ -101,7 +82,7 @@ theorem productCurve_isRampOn_iff_pos_deriv (c : ProductCurve Q)
         intro hzero
         have hd : deriv (fun z => c.y z t) x = 0 := congrArg Prod.snd hzero
         linarith [h x t ht]
-      rw [productCurve_angle_eq_mul_deriv]
+      rw [ProductCurve.angle_eq]
       exact mul_pos (mul_pos hlambda (inv_pos.mpr hsp)) (h x t ht)
 
 theorem productCurve_isRampOn_congr_of_pos (c : ProductCurve Q)

@@ -70,27 +70,33 @@ theorem terminal_rmNormSq_le {P : OrientedThreeStage.{u}} {a s : ℝ}
   rw [Geometry.Neck.rmNormSq_restrictOpen]
   exact hb _ (hτ k)
 
-theorem isRmBoundedBy_of_stage (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon}
-    {hat : a ≤ t} {p : (H.stageAt t).Carrier}
-    (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
-    {K : ℝ}
-    (hstage : ∀ (s : Icc (0 : ℝ) H.horizon) (has : a ≤ s) (hst : s ≤ t),
-      normSq0S (H.stageMetric (H.activeStage s) s)
-        (A.point (H.activeStage s) (H.activeStage_mono has) (H.activeStage_mono hst)) 4
-        (metricRm04At (H.stageMetric (H.activeStage s) s)
-          (A.point (H.activeStage s) (H.activeStage_mono has) (H.activeStage_mono hst))) ≤
-        K ^ 2) :
-    A.isRmBoundedBy (hat := hat) K := by
-  refine ⟨hstage, ?_⟩
+end DifferentialGeometry.RicciFlow.LongTime
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
+
+universe u
+
+theorem isRmBoundedBy_of_active_time {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon}
+    {hat : a ≤ t} {x : (H.stageAt t).Carrier}
+    (B : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
+      (H.activeStage_mono hat) x) {K : ℝ}
+    (hbound : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
+      normSq0S (H.stageMetric (H.activeStage v) v)
+        (B.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) 4
+        (metricRm04At (H.stageMetric (H.activeStage v) v)
+          (B.point (H.activeStage v) (H.activeStage_mono hav)
+            (H.activeStage_mono hvt))) ≤ K ^ 2) :
+    B.isRmBoundedBy (hat := hat) K := by
+  refine ⟨hbound, ?_⟩
   intro i hf hl
   have key : ∀ (s : Icc (0 : ℝ) H.horizon) (has : a ≤ s) (hst : s ≤ t)
       (j : Fin (H.eventCount + 1)) (hj : H.activeStage s = j)
       (hf' : H.activeStage a ≤ j) (hl' : j ≤ H.activeStage t),
-      normSq0S (H.stageMetric j s) (A.point j hf' hl') 4
-        (metricRm04At (H.stageMetric j s) (A.point j hf' hl')) ≤ K ^ 2 := by
+      normSq0S (H.stageMetric j s) (B.point j hf' hl') 4
+        (metricRm04At (H.stageMetric j s) (B.point j hf' hl')) ≤ K ^ 2 := by
     intro s has hst j hj hf' hl'
     subst hj
-    exact hstage s has hst
+    exact hbound s has hst
   have hmono := H.time_strictMono.monotone
   have hat_lt : (a : ℝ) < H.time i.succ := by
     by_contra hn
@@ -101,7 +107,7 @@ theorem isRmBoundedBy_of_stage (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.
     (hmono hl).trans (H.activeStage_time_le t)
   have hd : max (a : ℝ) (H.time i.castSucc) < H.time i.succ :=
     max_lt hat_lt (H.time_strictMono (i.castSucc_lt_succ))
-  apply terminal_rmNormSq_le (H.event i).incoming (H.event i).terminal _ hd
+  apply DifferentialGeometry.RicciFlow.LongTime.terminal_rmNormSq_le (H.event i).incoming (H.event i).terminal _ hd
   intro v hv
   have hav : (a : ℝ) ≤ v := (le_max_left _ _).trans hv.1.le
   have hiv : H.time i.castSucc ≤ v := (le_max_right _ _).trans hv.1.le
@@ -118,4 +124,4 @@ theorem isRmBoundedBy_of_stage (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.
   have h := key vv hav hvt i.castSucc hact hf (i.castSucc_lt_succ.le.trans hl)
   simpa [ObservedHistory.stageMetric] using h
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace

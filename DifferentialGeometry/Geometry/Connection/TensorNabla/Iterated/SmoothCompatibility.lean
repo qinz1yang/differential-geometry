@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.FiniteDimensional.CompleteSpace
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 
 @[expose] public section
@@ -20,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
 
-local instance SmoothCompatibility.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
+attribute [local instance] DifferentialGeometry.Analysis.completeSpace_of_finiteDimensional
 
 theorem iteratedMetricCovariantDerivative_eq_iterCov
     (g : SmoothRiemannianMetric I M) (s : ℕ)

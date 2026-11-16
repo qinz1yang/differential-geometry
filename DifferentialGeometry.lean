@@ -1745,6 +1745,7 @@ public import DifferentialGeometry.Analysis.Estimation.Accuracy
 public import DifferentialGeometry.Analysis.FiniteDimensional.BilinearPositivity
 public import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
 public import DifferentialGeometry.Analysis.FiniteDimensional.CompactNeighborhood
+public import DifferentialGeometry.Analysis.FiniteDimensional.CompleteSpace
 public import DifferentialGeometry.Analysis.FiniteDimensional.LinearFunctional
 public import DifferentialGeometry.Analysis.FiniteDimensional.MeasurableCoefficient
 public import DifferentialGeometry.Analysis.FiniteDimensional.OfFactFinrank
@@ -11896,7 +11897,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.J
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.JetPolynomials
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.JointRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.MixedCurvatureConvergence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.MixedCurvatureFields
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.MixedCurvatureTerminal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.MixedJetCovariantDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.MixedJetPolynomials

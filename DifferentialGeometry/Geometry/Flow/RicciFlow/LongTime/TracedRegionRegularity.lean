@@ -282,7 +282,7 @@ theorem blowup_traced_R (H : ObservedHistory.{u}) {top a : Icc (0 : ℝ) H.horiz
     obtain ⟨A⟩ := trace_start_R H hast Xb (C := 3 * T) (ρ := r0) (R0 := R0) hT3 hr0 hqr0
       (by linarith) (by linarith) hEvtb hRicb
     refine ⟨A, ?_⟩
-    apply isRmBoundedBy_of_stage
+    apply BackwardPointTrace.isRmBoundedBy_of_active_time
     intro s has' hst'
     have hd := hbuf q hq A s has' hst'
     have hR := hscal s has' hst' _ hd

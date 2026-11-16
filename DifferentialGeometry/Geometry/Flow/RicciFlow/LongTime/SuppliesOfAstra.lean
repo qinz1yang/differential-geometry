@@ -33,11 +33,6 @@ theorem supply3_of_astra {P : OrientedThreeStage.{u}} {g : P.Metric}
     CanonicalWindowsSupply records :=
   hwin
 
-theorem supply4_of_astra {ε C1s C2s Cbirth : ℝ} (Cgrad : ℝ)
-    (hε : 0 < ε) (hεsmall : ε < 1 / 100) (hC1s : 1 ≤ C1s) (hC2s : 1 ≤ C2s) :
-    CanonicalConstantsSupply ε (max C1s Cbirth) (max C2s (max Cbirth Cgrad)) :=
-  ⟨hε, hεsmall, hC1s.trans (le_max_left _ _), hC2s.trans (le_max_left _ _)⟩
-
 theorem supply5_of_astra {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (ε C1 C2 : ℝ)
     (hcan : HistoryCanonicalSupply F q.neckRadius ε C1 C2) :

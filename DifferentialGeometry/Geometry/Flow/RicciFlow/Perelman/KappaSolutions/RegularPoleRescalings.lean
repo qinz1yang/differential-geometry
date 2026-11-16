@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.FiniteDimensional.CompleteSpace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientNegativeScalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureNormalization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleCenters
@@ -125,8 +126,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-local instance tailRescalingComplete : CompleteSpace E :=
-  FiniteDimensional.complete ℝ E
+attribute [local instance] DifferentialGeometry.Analysis.completeSpace_of_finiteDimensional
 
 local instance tailRescalingTopology : TopologicalSpace F.M := F.topology
 local instance tailRescalingCharted : ChartedSpace H F.M := F.charted
@@ -269,8 +269,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-local instance endpointRescalingComplete : CompleteSpace E :=
-  FiniteDimensional.complete ℝ E
+attribute [local instance] DifferentialGeometry.Analysis.completeSpace_of_finiteDimensional
 
 local instance endpointRescalingTopology : TopologicalSpace F.M := F.topology
 local instance endpointRescalingCharted : ChartedSpace H F.M := F.charted

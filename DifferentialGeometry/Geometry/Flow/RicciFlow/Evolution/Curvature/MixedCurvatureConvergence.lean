@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.CurvaturePolynomialConvergence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.MixedCurvatureFields
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.TimeJetFields
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs
 import all Mathlib.Algebra.Group.Semigroup
@@ -158,7 +158,7 @@ theorem closedWindow_mixed_curvature_components_contDiffOn {D : RealTimeInterval
     (slots : Fin (4 + p) → CoordinateIdx (𝕜 := ℝ) E) :
     ContDiffOn ℝ ∞ (fun y => mixedCurvatureTensor S p q t ((extChartAt I x₀).symm y)
       (fun j => chartBasisVecFiber (I := I) x₀ (slots j) ((extChartAt I x₀).symm y))) W := by
-  obtain ⟨A, hA⟩ := exists_closedWindow_mixed_curvature_fields S hS hac hcb hcarrier hregular p
+  obtain ⟨A, hA⟩ := exists_mixed_curvature_fields_on_closed_interval S hS hac hcb hcarrier hregular p
   apply (tensor_field_chart_components_contDiffOn (A q t) x₀ hWt slots).congr
   intro y _hy
   rw [(hA q t ht ((extChartAt I x₀).symm y)).1]

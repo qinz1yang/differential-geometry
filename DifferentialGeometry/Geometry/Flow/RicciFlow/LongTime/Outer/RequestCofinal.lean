@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargerBallAccuracy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfNarrowTuple
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.BlockStepDefs
 
@@ -110,14 +111,6 @@ theorem state_delta_lower_bound {j : ℕ} (X : BlockState pBase C P g j) {T : �
     (hT : 0 ≤ T) :
     0 < X.parameters.delta T ∧ ∀ t ∈ Icc (0 : ℝ) T, X.parameters.delta T ≤ X.parameters.delta t :=
   delta_lower_bound_of_antitone X.parameters X.delta_antitone hT
-
-theorem preparedSpatialHorizon_lt_succ (j : ℕ) :
-    preparedSpatialHorizon j < preparedSpatialHorizon (j + 1) := by
-  cases j with
-  | zero => norm_num [preparedSpatialHorizon]
-  | succ n =>
-    change (3 : ℝ) ^ n < (3 : ℝ) ^ (n + 1)
-    exact pow_lt_pow_right₀ (by norm_num) (Nat.lt_succ_self n)
 
 theorem accuracy_le_delta_on_block
     (T : BlockTower pBase C P g Cdist cMax Dstar εReserve) (j : ℕ) :
