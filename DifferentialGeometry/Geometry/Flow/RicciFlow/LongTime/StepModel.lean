@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ForwardWindowDef
+public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeamImage
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitBasic
 public import DifferentialGeometry.Analysis.Calculus.DyadicSmoothing

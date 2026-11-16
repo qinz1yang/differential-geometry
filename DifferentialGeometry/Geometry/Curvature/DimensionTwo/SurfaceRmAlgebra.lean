@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorCone
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRicciAlgebra
 
 @[expose] public section
@@ -126,6 +128,54 @@ theorem sqrt_metricRm_normSq_eq_abs_scalar_of_finrank_two
     Real.sqrt (normSq0S (I := I) g x 4 (metricRm04At (I := I) g x)) =
       |metricScalarAt (I := I) g x| := by
   rw [metricRm_normSq_eq_scalar_sq_of_finrank_two g hdim x, Real.sqrt_sq_eq_abs]
+
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M] [T2Space M] in
+theorem inner_eq_sum_repr_of_orthonormal (g : SmoothRiemannianMetric I M) {x : M}
+    (basis : Module.Basis (Fin 2) ℝ (TangentSpace I x))
+    (horth : ∀ i j : Fin 2, g.inner x (basis i) (basis j) = if i = j then 1 else 0)
+    (u u' : TangentSpace I x) :
+    g.inner x u u' = basis.repr u 0 * basis.repr u' 0 + basis.repr u 1 * basis.repr u' 1 := by
+  have h00 := horth 0 0
+  have h01 := horth 0 1
+  have h10 := horth 1 0
+  have h11 := horth 1 1
+  simp only [Fin.isValue, ite_true, show (0 : Fin 2) ≠ 1 by decide,
+    show (1 : Fin 2) ≠ 0 by decide, ite_false] at h00 h01 h10 h11
+  conv_lhs => rw [← basis.sum_repr u, ← basis.sum_repr u']
+  simp only [Fin.sum_univ_two, map_add, map_smul, add_apply, smul_apply, smul_eq_mul]
+  rw [h00, h01, h10, h11]
+  ring
+
+theorem mem_curvatureOperatorNonnegativeCone_of_finrank_two [I.Boundaryless]
+    (hdim : Module.finrank ℝ E = 2) (g : SmoothRiemannianMetric I M) (x : M)
+    (hR : 0 ≤ metricScalarAt g x) :
+    metricAlgebraicCurvatureTensorAt g x ∈ algebraicCurvatureOperatorNonnegativeCone (I := I) := by
+  obtain ⟨basis, horth⟩ := exists_orthonormalBasis_of_finrank_two g x hdim
+  apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
+  intro n c v w
+  let d : Fin n → ℝ := fun i => basis.repr (v i) 0 * basis.repr (w i) 1 -
+    basis.repr (v i) 1 * basis.repr (w i) 0
+  have hterm : ∀ i j, tensor04StandardAt
+      (metricAlgebraicCurvatureTensorAt g x : Tensor04At (I := I) (M := M) x)
+      (v i) (w i) (w j) (v j) = metricScalarAt g x / 2 * (d i * d j) := by
+    intro i j
+    have h := metricRm04StdAt_eq_scalar_div_two_of_finrank_eq_two g hdim x (v i) (w i) (w j) (v j)
+    simp only [metricRm04StandardAt_apply] at h
+    change metricRm04At g x (vec4 (v i) (w i) (w j) (v j)) = _
+    rw [h]
+    simp only [inner_eq_sum_repr_of_orthonormal g basis horth, d]
+    ring
+  have hsum : algebraicCurvatureOperatorQuadraticEval (metricAlgebraicCurvatureTensorAt g x) c v w
+      = metricScalarAt g x / 2 * (∑ i, c i * d i) ^ 2 := by
+    unfold algebraicCurvatureOperatorQuadraticEval
+    simp only [hterm, sq, Finset.sum_mul, Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    apply Finset.sum_congr rfl
+    intro j _
+    ring
+  rw [hsum]
+  positivity
 
 end
 

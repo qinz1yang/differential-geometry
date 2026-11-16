@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchMono
 public import DifferentialGeometry.Analysis.Calculus.DyadicSmoothing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicDeepExterior
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ForwardWindowDef
+public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
 
 @[expose] public section
 

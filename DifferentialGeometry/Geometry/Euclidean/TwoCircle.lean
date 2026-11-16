@@ -1,7 +1,9 @@
 module
 
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
@@ -11,6 +13,7 @@ public import Mathlib.Tactic.Ring
 noncomputable section
 
 open Complex
+open scoped ComplexConjugate ContDiff
 
 namespace DifferentialGeometry.Geometry.Euclidean
 
@@ -77,6 +80,83 @@ theorem twoCircle_mem_circles {a b A B w P : ℝ} (hab : a ≠ b) (hP : 0 ≤ P)
       have : 0 < |b - a| := abs_pos.2 (sub_ne_zero.2 hab.symm)
       positivity
     exact div_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonpos_of_nonneg hw (Real.sqrt_nonneg P)) hd.le
+
+theorem heron_identity (A B d : ℝ) :
+    4 * d ^ 2 * A ^ 2 - (A ^ 2 - B ^ 2 + d ^ 2) ^ 2 =
+      ((A + B) ^ 2 - d ^ 2) * (d ^ 2 - (A - B) ^ 2) := by
+  ring
+
+section
+
+variable {a b A B w P : ℝ}
+
+theorem twoCircle_normSq_sub_right (hab : a ≠ b) (hP : 0 ≤ P)
+    (hH : ((A + B) ^ 2 - (b - a) ^ 2) * ((b - a) ^ 2 - (A - B) ^ 2) = w ^ 2 * P) :
+    normSq (twoCircle a b A B w P - b) = B ^ 2 :=
+  (twoCircle_mem_circles hab hP hH).2.1
+
+theorem norm_twoCircle_sub_left (hab : a ≠ b) (hP : 0 ≤ P) (hA : 0 ≤ A)
+    (hH : ((A + B) ^ 2 - (b - a) ^ 2) * ((b - a) ^ 2 - (A - B) ^ 2) = w ^ 2 * P) :
+    ‖twoCircle a b A B w P - a‖ = A := by
+  conv_rhs => rw [← Real.sqrt_sq hA,
+    ← (twoCircle_mem_circles hab hP hH).1,
+    ← Complex.sq_norm, Real.sqrt_sq (norm_nonneg _)]
+
+theorem norm_twoCircle_sub_right (hab : a ≠ b) (hP : 0 ≤ P) (hB : 0 ≤ B)
+    (hH : ((A + B) ^ 2 - (b - a) ^ 2) * ((b - a) ^ 2 - (A - B) ^ 2) = w ^ 2 * P) :
+    ‖twoCircle a b A B w P - b‖ = B := by
+  conv_rhs => rw [← Real.sqrt_sq hB, ← twoCircle_normSq_sub_right hab hP hH, ← Complex.sq_norm,
+    Real.sqrt_sq (norm_nonneg _)]
+
+theorem twoCircle_neg (a b A B w P : ℝ) :
+    twoCircle a b A B (-w) P = conj (twoCircle a b A B w P) := by
+  apply Complex.ext <;> simp [neg_div]
+
+theorem twoCircle_im_pos (hab : a ≠ b) (hw : 0 < w) (hP : 0 < P) :
+    0 < (twoCircle a b A B w P).im := by
+  rw [twoCircle_im]
+  have : 0 < |b - a| := abs_pos.2 (sub_ne_zero.2 hab.symm)
+  have := Real.sqrt_pos.2 hP
+  positivity
+
+theorem twoCircle_im_eq_zero (a b A B P : ℝ) : (twoCircle a b A B 0 P).im = 0 := by
+  simp
+
+theorem twoCircle_im_neg (hab : a ≠ b) (hw : w < 0) (hP : 0 < P) :
+    (twoCircle a b A B w P).im < 0 := by
+  have h := twoCircle_im_pos (A := A) (B := B) hab (neg_pos.2 hw) hP
+  rw [twoCircle_neg, conj_im] at h
+  linarith
+
+theorem contDiffAt_twoCircle {fA fB fw fP : ℂ → ℝ} {z : ℂ}
+    (hA : ContDiffAt ℝ ∞ fA z) (hB : ContDiffAt ℝ ∞ fB z) (hw : ContDiffAt ℝ ∞ fw z)
+    (hP : ContDiffAt ℝ ∞ fP z) (hP0 : 0 < fP z) (hab : a ≠ b) :
+    ContDiffAt ℝ ∞ (fun u => twoCircle a b (fA u) (fB u) (fw u) (fP u)) z := by
+  have hd : 2 * (b - a) ≠ 0 := mul_ne_zero two_ne_zero (sub_ne_zero.2 hab.symm)
+  have hre : ContDiffAt ℝ ∞
+      (fun u => a + ((fA u) ^ 2 - (fB u) ^ 2 + (b - a) ^ 2) / (2 * (b - a))) z :=
+    contDiffAt_const.add (((hA.pow 2).sub (hB.pow 2)).add contDiffAt_const |>.div_const _)
+  have hs : ContDiffAt ℝ ∞ (fun u => Real.sqrt (fP u)) z := hP.sqrt hP0.ne'
+  have him : ContDiffAt ℝ ∞ (fun u => fw u * Real.sqrt (fP u) / (2 * |b - a|)) z :=
+    (hw.mul hs).div_const _
+  have hc : ContDiff ℝ ∞ (fun t : ℝ => (t : ℂ)) := Complex.ofRealCLM.contDiff
+  exact ((hc.contDiffAt.comp z hre).add ((hc.contDiffAt.comp z him).mul contDiffAt_const))
+
+theorem twoCircle_eq_left (hab : a ≠ b) (hP : 0 ≤ P) (hA : 0 ≤ A)
+    (hH : ((A + B) ^ 2 - (b - a) ^ 2) * ((b - a) ^ 2 - (A - B) ^ 2) = w ^ 2 * P)
+    {A' B' w' P' : ℝ} (hP' : 0 ≤ P') (hA' : 0 ≤ A')
+    (hH' : ((A' + B') ^ 2 - (b - a) ^ 2) * ((b - a) ^ 2 - (A' - B') ^ 2) = w' ^ 2 * P')
+    (h : twoCircle a b A B w P = twoCircle a b A' B' w' P') : A = A' := by
+  rw [← norm_twoCircle_sub_left hab hP hA hH, h, norm_twoCircle_sub_left hab hP' hA' hH']
+
+theorem twoCircle_eq_right (hab : a ≠ b) (hP : 0 ≤ P) (hB : 0 ≤ B)
+    (hH : ((A + B) ^ 2 - (b - a) ^ 2) * ((b - a) ^ 2 - (A - B) ^ 2) = w ^ 2 * P)
+    {A' B' w' P' : ℝ} (hP' : 0 ≤ P') (hB' : 0 ≤ B')
+    (hH' : ((A' + B') ^ 2 - (b - a) ^ 2) * ((b - a) ^ 2 - (A' - B') ^ 2) = w' ^ 2 * P')
+    (h : twoCircle a b A B w P = twoCircle a b A' B' w' P') : B = B' := by
+  rw [← norm_twoCircle_sub_right hab hP hB hH, h, norm_twoCircle_sub_right hab hP' hB' hH']
+
+end
 
 end DifferentialGeometry.Geometry.Euclidean
 

@@ -5,7 +5,7 @@ public import Mathlib.RingTheory.RegularLocalRing.Defs
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ForwardWindowDef
+public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
 
 @[expose] public section
 

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrNaturality
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ForwardWindowDef
+public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
 public import DifferentialGeometry.Geometry.Metric.Gluing
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Module.Pi

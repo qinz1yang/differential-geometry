@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.BallVolumeDiameterBound
-public import DifferentialGeometry.Geometry.Thurston.TotalScalarCurvatureBound
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceNormalizedScalarUpperBound
 
 @[expose] public section

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.HighCurvatureModelWitnesses
-public import DifferentialGeometry.Geometry.Thurston.SurfaceCurvatureAlgebra
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRmAlgebra
 public import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
 public import DifferentialGeometry.Geometry.Neck.RecenteringBounds
 

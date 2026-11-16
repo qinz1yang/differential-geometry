@@ -5,7 +5,7 @@ public import Mathlib.Topology.Order.IsLUB
 public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Time
 public import DifferentialGeometry.Geometry.Metric.ModelChange
-public import DifferentialGeometry.Geometry.Thurston.SurfaceCurvatureAlgebra
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRmAlgebra
 public import DifferentialGeometry.Topology.Manifold.ModelWithCorners
 public import DifferentialGeometry.Geometry.Curvature.DimensionOne.CircleProduct
 public import DifferentialGeometry.Geometry.Metric.ProductLine

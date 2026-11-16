@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
 public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldBridge
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 
 @[expose] public section

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalProfiles
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusMonodromy
-public import DifferentialGeometry.Geometry.Collapse.Inhabitants.CuspMetric
+public import DifferentialGeometry.Geometry.Hyperbolic.CuspMetric
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.SimpleRing.Principal
 public import Mathlib.Algebra.AddConstMap.Basic

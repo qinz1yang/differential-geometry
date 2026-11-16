@@ -45,7 +45,7 @@ public import Mathlib.RingTheory.Derivation.Lie
 public import Mathlib.Tactic
 public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.Subpath
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDisc
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 
 @[expose] public section
 

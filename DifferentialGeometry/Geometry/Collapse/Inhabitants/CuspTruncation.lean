@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusMonodromy
-public import DifferentialGeometry.Geometry.Collapse.Inhabitants.CuspMetric
+public import DifferentialGeometry.Geometry.Hyperbolic.CuspMetric
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.Algebra.AddConstMap.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Biproducts

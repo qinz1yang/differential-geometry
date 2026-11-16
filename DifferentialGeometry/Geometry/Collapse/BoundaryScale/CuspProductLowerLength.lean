@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.Riemannian.PathELength
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
-public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFrozenProduct
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
 public import DifferentialGeometry.Analysis.Integration.IntegralMinkowski
 
 @[expose] public section

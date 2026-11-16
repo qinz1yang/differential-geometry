@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Trace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceEntropyFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ScalarPositivity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.CurvatureBounds
-public import DifferentialGeometry.Geometry.Thurston.SurfaceCurvatureAlgebra
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRmAlgebra
 public import DifferentialGeometry.Topology.Order.Interval
 
 @[expose] public section

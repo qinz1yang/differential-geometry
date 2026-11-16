@@ -36,6 +36,24 @@ def surfaceEntropy (g : SmoothRiemannianMetric I M) : ℝ :=
     Real.log (metricScalarAt (I := I) g x * surfaceArea g)
       ∂(riemannianVolumeMeasure (I := I) (M := M) g)
 
+theorem exists_totalScalarCurvature_le_scalar_mul_area (g : SmoothRiemannianMetric I M)
+    [Nonempty M] : ∃ x, totalScalarCurvature g ≤ metricScalarAt g x * surfaceArea g := by
+  obtain ⟨x, -, hx⟩ := isCompact_univ.exists_isMaxOn (Set.univ_nonempty (α := M))
+    (metricScalar_smooth g).continuous.continuousOn
+  refine ⟨x, ?_⟩
+  let μ := riemannianVolumeMeasure I M g
+  let _ : IsFiniteMeasure μ :=
+    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
+  have hint : Integrable (metricScalarAt g) μ :=
+    (metricScalar_smooth g).continuous.integrable_of_hasCompactSupport
+      (HasCompactSupport.of_compactSpace _)
+  calc totalScalarCurvature g = ∫ y, metricScalarAt g y ∂μ := rfl
+    _ ≤ ∫ _y, metricScalarAt g x ∂μ :=
+        integral_mono hint (integrable_const _) fun y => hx (Set.mem_univ y)
+    _ = metricScalarAt g x * surfaceArea g := by
+        rw [integral_const, smul_eq_mul, mul_comm]
+        rfl
+
 end DifferentialGeometry.Geometry.Curvature
 
 end

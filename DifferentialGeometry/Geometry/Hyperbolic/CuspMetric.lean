@@ -7,6 +7,8 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.Product
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+public import DifferentialGeometry.Geometry.Metric.AddCircle
+public import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
 
 @[expose] public section
 
@@ -14,6 +16,7 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.ThreeManifold
+open Manifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
@@ -65,5 +68,24 @@ def standardCusp : HyperbolicCusp :=
   HyperbolicCusp.ofCircleMetrics
     (DifferentialGeometry.Geometry.roundMetric (E := ℂ) (n := 1))
     (DifferentialGeometry.Geometry.roundMetric (E := ℂ) (n := 1))
+
+def standardCuspCircleMetric : SmoothRiemannianMetric (𝓡 1) Circle :=
+  Diffeomorph.pullbackMetricCross AddCircle.flatMetric AddCircle.diffeomorphCircle.symm
+
+def standardCuspTorusMetric : SmoothRiemannianMetric torusModel Topology.Torus :=
+  standardCuspCircleMetric.prod standardCuspCircleMetric
+
+theorem standardCuspTorusMetric_flat (p : Topology.Torus) (v w : TangentSpace torusModel p) :
+    metricRm04StandardAt standardCuspTorusMetric p v w w v = 0 :=
+  circle_product_flat standardCuspCircleMetric standardCuspCircleMetric p v w
+
+def standardHyperbolicCusp : HyperbolicCusp :=
+  HyperbolicCusp.ofCircleMetrics standardCuspCircleMetric standardCuspCircleMetric
+
+theorem standardHyperbolicCusp_inner (p : CuspHalfSpace)
+    (v w : TangentSpace halfCollarModel p) :
+    standardHyperbolicCusp.metric.inner p v w = v.2 0 * w.2 0 +
+      Real.exp (-p.2.val 0) * standardCuspTorusMetric.inner p.1 v.1 w.1 :=
+  standardHyperbolicCusp.metric_formula p v w
 
 end DifferentialGeometry.Geometry.Hyperbolic

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Coordinates.LowerAllUpperIndi
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 public import DifferentialGeometry.Geometry.Metric.Path.Composition
 public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderMetric
-public import DifferentialGeometry.Geometry.Thurston.SurfaceCurvatureAlgebra
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRmAlgebra
 public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 

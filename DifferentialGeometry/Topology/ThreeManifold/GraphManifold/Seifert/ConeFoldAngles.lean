@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldBridge
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldPolar
 public import DifferentialGeometry.Analysis.Calculus.TwoCircleAngle
 
