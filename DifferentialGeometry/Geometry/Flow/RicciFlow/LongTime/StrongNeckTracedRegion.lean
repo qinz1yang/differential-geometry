@@ -264,7 +264,7 @@ theorem native_strong_branch_traced
     have hav : a ≤ v := hi.1.le
     have hvt : v ≤ ⟨H.horizon, H.horizon_nonneg, le_rfl⟩ := hi.2
     have hb := hall v hav hvt
-    rw [RetainedCoreHistory.trace_normSq_eq_of_stage_eq B hv (H.activeStage_mono hav)
+    rw [BackwardPointTrace.rmNormSq_eq_of_stage_eq B hv (H.activeStage_mono hav)
       (Fin.le_last _) (hf.trans i.castSucc_lt_succ.le) hl] at hb
     rw [MetricCutCapEvent.RegularCrossing.rmNormSq_eq (H.event i) (p := x)
       (B.crossing i hf hl), H.event_output i, ← H.stageMetric_initial]

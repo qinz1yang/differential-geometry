@@ -167,7 +167,7 @@ theorem exists_isParabolicallyRmControlledBall_earlier_volume_le
     have hbT : b ≤ vT := hIoc.1.le
     have hTv : vT ≤ t' := hIoc.2
     have hb := hslabA vT hbT hTv
-    rw [RetainedCoreHistory.trace_normSq_eq_of_stage_eq A havT (H.activeStage_mono hbT) (H.activeStage_mono hTv)
+    rw [BackwardPointTrace.rmNormSq_eq_of_stage_eq A havT (H.activeStage_mono hbT) (H.activeStage_mono hTv)
       (hf'.trans (Fin.castSucc_lt_succ (i := i)).le) hl] at hb
     have hx := MetricCutCapEvent.RegularCrossing.rmNormSq_eq (H.event i)
       (p := ⟨A.point i.castSucc hf' (i.castSucc_lt_succ.le.trans hl),

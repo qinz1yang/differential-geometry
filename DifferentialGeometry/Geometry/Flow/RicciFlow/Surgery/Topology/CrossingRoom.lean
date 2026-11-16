@@ -125,17 +125,6 @@ theorem sqrt_rmNormSq_stageMetric_le_of_pinched {phi : ℝ → ℝ}
     rw [ObservedHistory.stageMetric_castSucc_apply]
     exact hb
 
-theorem trace_normSq_eq_of_stage_eq {K : ObservedHistory.{u}}
-    {first last : Fin (K.eventCount + 1)} {hle : first ≤ last} {x : (K.stage last).Carrier}
-    (A : BackwardPointTrace K first last hle x) {j k : Fin (K.eventCount + 1)} (hjk : j = k)
-    (hj : first ≤ j) (hjl : j ≤ last) (hk : first ≤ k) (hkl : k ≤ last) (v : ℝ) :
-    normSq0S (K.stageMetric j v) (A.point j hj hjl) 4
-      (metricRm04At (K.stageMetric j v) (A.point j hj hjl)) =
-    normSq0S (K.stageMetric k v) (A.point k hk hkl) 4
-      (metricRm04At (K.stageMetric k v) (A.point k hk hkl)) := by
-  subst hjk
-  rfl
-
 private theorem isRmControlled_of_pointwise_normSq_le
     {u t : Icc (0 : ℝ) H.toHistory.horizon} (hut : u ≤ t)
     {p : (H.toHistory.stage (H.toHistory.activeStage t)).Carrier}
@@ -159,7 +148,7 @@ private theorem isRmControlled_of_pointwise_normSq_le
   have huv : u ≤ v := hIoc.1.le
   have hvt : v ≤ t := hIoc.2
   have hb := hall v huv hvt
-  rw [trace_normSq_eq_of_stage_eq A hav (H.toHistory.activeStage_mono huv)
+  rw [BackwardPointTrace.rmNormSq_eq_of_stage_eq A hav (H.toHistory.activeStage_mono huv)
     (H.toHistory.activeStage_mono hvt) (hf.trans (Fin.castSucc_lt_succ (i := i)).le) hl] at hb
   have hx := MetricCutCapEvent.RegularCrossing.rmNormSq_eq (H.toHistory.event i) (p := x)
     (A.crossing i hf hl)

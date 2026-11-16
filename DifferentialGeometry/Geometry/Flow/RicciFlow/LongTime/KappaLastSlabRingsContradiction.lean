@@ -28,14 +28,6 @@ open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-theorem edist_congr_idx (H : ObservedHistory.{u}) {m m' : Fin (H.eventCount + 1)}
-    (h : m = m') (v : ℝ) {a b : (H.stage m).Carrier} {a' b' : (H.stage m').Carrier}
-    (ha : HEq a a') (hb : HEq b b') :
-    riemannianEDistOf (H.stageMetric m v) a b = riemannianEDistOf (H.stageMetric m' v) a' b' := by
-  let : ∀ m : Fin (H.eventCount + 1), EDist ((H.stage m).Carrier) :=
-    fun m => ⟨fun x y => riemannianEDistOf (H.stageMetric m v) x y⟩
-  exact DifferentialGeometry.edist_eq_of_heq (β := fun m => (H.stage m).Carrier) h ha hb
-
 theorem hcloseF_rings_no :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →

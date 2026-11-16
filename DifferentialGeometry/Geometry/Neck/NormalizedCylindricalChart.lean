@@ -76,6 +76,15 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 variable {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ}
 
 omit [T2Space M] [SigmaCompactSpace M] in
+theorem NormalizedNeck.isLocalDiffeomorph_chart (N : NormalizedNeck h δ k) :
+    IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ (N.chart : neckBuffer δ → M) :=
+  isLocalDiffeomorph_of_injective_mfderiv (N.chart : neckBuffer δ → M)
+    N.chart_smooth.contMDiff
+    (fun y => injective_mfderiv_of_isImmersionAt NeckCylinderModel ThreeModel
+      (N.chart : neckBuffer δ → M) y (N.chart_smooth.isImmersion.isImmersionAt y))
+    (by simp [ThreeSpace])
+
+omit [T2Space M] [SigmaCompactSpace M] in
 theorem NormalizedNeck.exists_cylindricalChart (N : NormalizedNeck h δ k) :
     ∃ (V : TopologicalSpace.Opens M)
       (Φ : neckBuffer δ ≃ₘ⟮NeckCylinderModel, ThreeModel⟯ V),

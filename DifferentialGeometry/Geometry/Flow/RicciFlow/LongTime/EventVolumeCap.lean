@@ -147,7 +147,7 @@ theorem retained_mem_collapse_image (S : E.PresentedStaticCap fixed D m η b)
     have := x.2.1
     change S.witness.tipCoordinate ≤ x.1.2
     linarith [S.witness.tipCoordinate_upper, S.witness.radius_pos, fixed.collar_pos,
-      standardCapL_pos], hx⟩
+      Geometry.Neck.StandardCap.standardCapL_pos], hx⟩
   refine ⟨y, hy, ?_⟩
   rw [S.witness.collapse_retained y x.2.1]
   rfl
@@ -156,7 +156,7 @@ theorem range_cap_subset_collapse_image (S : E.PresentedStaticCap fixed D m η b
     range S.witness.cap ⊆ S.witness.collapse '' capBandDom S := by
   have hδ := S.neck.delta_pos
   have hpos := inv_pos.mpr hδ
-  have hL := standardCapL_pos
+  have hL := Geometry.Neck.StandardCap.standardCapL_pos
   have htip0 : S.witness.tipCoordinate ≤ 0 := by
     have := S.witness.tipCoordinate_upper
     have := fixed.collar_pos

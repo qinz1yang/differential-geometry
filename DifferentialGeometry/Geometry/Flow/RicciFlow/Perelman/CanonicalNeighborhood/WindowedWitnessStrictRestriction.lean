@@ -84,15 +84,6 @@ theorem WindowedModelWitness.window_subset_regular_of_lt
     ring
   rwa [hpt] at hmem
 
-theorem orientedWitness_mono_of_regular
-    (hS : IsSolutionOn S) (o : TangentOrientationSection M)
-    {delta eps kappa : ℝ} (hde : delta ≤ eps) (he : eps < 1) {x : M} {t : ℝ}
-    (hreg : ∀ s ∈ Ioo (-modelDepth delta) 0, parabolicTime t (S.scalar t x) s ∈ D.regular)
-    (hw : OrientedWitness S o delta kappa x t) :
-    OrientedWitness S o eps kappa x t := by
-  obtain ⟨W, oN, hO⟩ := hw
-  exact ⟨W.monoOfRegular hS hde he hreg, oN, hO⟩
-
 theorem orientedWitness_exists_strict_of_lt
     (hS : IsSolutionOn S) (o : TangentOrientationSection M)
     {delta eps kappa : ℝ} (hde : delta < eps) (he : eps < 1) {x : M} {t : ℝ}

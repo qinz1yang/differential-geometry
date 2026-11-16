@@ -148,19 +148,6 @@ theorem smooth_distance_distortion_of_rmNorm_le (H : ObservedHistory.{u})
       calc 3 * K ≤ 3 * (1 / ℓ ^ 2) := by linarith
         _ = 3 / ℓ ^ 2 := by ring
 
-theorem lt_time_succ_of_activeStage_eq (H : ObservedHistory.{u})
-    (s : Icc (0 : ℝ) H.horizon) :
-    ∀ e : Fin H.eventCount, H.activeStage s = e.castSucc → (s : ℝ) < H.time e.succ := by
-  intro e he
-  have hlt : (H.activeStage s : ℕ) < H.eventCount := by
-    rw [he]
-    exact e.isLt
-  have h := H.activeStage_before_next s hlt
-  have heq : (⟨(H.activeStage s : ℕ) + 1, by omega⟩ : Fin (H.eventCount + 1)) = e.succ := by
-    apply Fin.ext
-    simp only [he, Fin.val_castSucc, Fin.val_succ]
-  rwa [heq] at h
-
 theorem hsmooth_of_rmNorm_le (H : ObservedHistory.{u})
     {T aSeed s : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T) (hsT : s ≤ T) (has : aSeed ≤ s)
     {p : (H.stageAt T).Carrier}

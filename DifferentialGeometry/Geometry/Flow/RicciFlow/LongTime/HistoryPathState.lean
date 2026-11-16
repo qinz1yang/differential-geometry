@@ -85,7 +85,7 @@ theorem pathState_finish (hr : 0 < r) (hB : 0 ≤ B)
       change Real.sqrt (normSq0S (S.slab.flow.base.metric v) (S.curve 1).val 4
         (metricRm04At (S.slab.flow.base.metric v) (S.curve 1).val)) ≤ B at hcurv
       rw [← S.metric v ⟨hvj, hvtop⟩, S.endpoint] at hcurv
-      have heq := trace_rmNormSq_at_stage H S.trace hi
+      have heq := BackwardPointTrace.rmNormSq_eq_of_stage_eq S.trace hi
         (H.activeStage_mono hav) (H.activeStage_mono hvt) le_rfl S.upper v
       exact heq.trans_le (Real.sqrt_le_iff.mp hcurv).2
   · exact S.seams

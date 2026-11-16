@@ -50,18 +50,6 @@ def StrictWitness (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M :=
           tensor02CovDerivNormWith (I := Topology.Manifold.ThreeSpaceModel) a (W.comparison.jet b s)
             (W.model.S.base.metric s) (W.model.S.base.metric s) y < eps
 
-omit [SigmaCompactSpace M] in
-theorem oriented_witness_mono (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
-    (hS : IsSolutionOn S) (o : TangentOrientationSection M)
-    {delta eps kappa : ℝ} (hde : delta ≤ eps) (he : eps < 1)
-    {x : M} {t : ℝ}
-    (hreg : ∀ s ∈ Set.Ioo (-modelDepth delta) 0,
-      parabolicTime t (S.scalar t x) s ∈ D.regular)
-    (hw : OrientedWitness S o delta kappa x t) :
-    OrientedWitness S o eps kappa x t := by
-  obtain ⟨W, oN, hO⟩ := hw
-  exact ⟨W.monoOfRegular hS hde he hreg, oN, hO⟩
-
 theorem strict_model_witness_open (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
     (hS : IsSolutionOn S) {eps kappa : ℝ}
     (U : Set (M × ℝ)) (hU : IsOpen U)

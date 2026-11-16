@@ -120,7 +120,7 @@ theorem pathState_prepend {H : ObservedHistory.{u}}
       change Real.sqrt (normSq0S (S.slab.flow.base.metric v) (S.curve 1).val 4
         (metricRm04At (S.slab.flow.base.metric v) (S.curve 1).val)) ≤ B at hc
       rw [← S.metric v ⟨htop, hvtop'⟩, S.endpoint] at hc
-      exact (trace_rmNormSq_at_stage H S.trace (S.active v htop hvtop')
+      exact (BackwardPointTrace.rmNormSq_eq_of_stage_eq S.trace (S.active v htop hvtop')
         hjv (H.activeStage_mono hvt) le_rfl S.upper v).trans_le (Real.sqrt_le_iff.mp hc).2
   · intro k hf hl
     by_cases hki : k = i

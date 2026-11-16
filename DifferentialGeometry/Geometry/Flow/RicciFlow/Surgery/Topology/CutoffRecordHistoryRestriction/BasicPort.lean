@@ -17,7 +17,7 @@ open scoped Manifold ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory (volume_ball_ge_of_noncollapsedBefore trace_normSq_eq_of_stage_eq)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory (volume_ball_ge_of_noncollapsedBefore)
 
 namespace RetainedCoreHistory
 variable (H : RetainedCoreHistory.{u})
@@ -107,7 +107,7 @@ theorem noncollapsedBefore_restrict (a : Icc (0 : ℝ) H.horizon) {κ ρ t₀ : 
     have hvt' : vL ≤ τ := show (v : ℝ) ≤ τ from hvt
     have h := hA1 vL hbv' hvt'
     rw [hmetric] at h
-    rw [← RetainedCoreHistory.trace_normSq_eq_of_stage_eq
+    rw [← BackwardPointTrace.rmNormSq_eq_of_stage_eq
       (H.backwardPointTraceOfPrefix (H.toHistory.activeStage a)
         ⟨A.point, A.endpoint_eq, A.crossing⟩)
       (j := cast (L.toHistory.activeStage vL))

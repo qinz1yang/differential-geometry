@@ -22,20 +22,11 @@ open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 universe u
 
-theorem NormalizedNeck.chart_isLocalDiffeomorph {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ} (N : NormalizedNeck h δ k) :
-    IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ N.chart :=
-  DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv N.chart
-    N.chart_smooth.contMDiff
-    (fun x => Metric.immersionAt_mfderiv_injective (N.chart_smooth.isImmersion.isImmersionAt x))
-    (by simp [Module.finrank_prod, ThreeSpace])
-
 theorem NormalizedNeck.normalizedMetric_eq {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ} (N : NormalizedNeck h δ k) :
     N.normalizedMetric = localPullMetric (scaleMetric N.scale N.scale_pos h) N.chart
-      N.chart_isLocalDiffeomorph := by
+      N.isLocalDiffeomorph_chart := by
   apply SmoothRiemannianMetric.ext_inner
   intro x V W
   rw [N.normalized_inner, localPullMetric_inner, scaleMetric_inner]

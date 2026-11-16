@@ -30,6 +30,10 @@ def standardCapL : ℝ := standardCapA0 + 1
 theorem standardCapL_eq_transitionEnd :
     standardCapL = DifferentialGeometry.RicciFlow.StandardCap.transitionEnd := rfl
 
+theorem standardCapL_pos : 0 < standardCapL := by
+  rw [standardCapL_eq_transitionEnd]
+  exact DifferentialGeometry.RicciFlow.StandardCap.transitionEnd_pos
+
 theorem standardCapRho_eq_expNegInvGlue (r : ℝ) : standardCapRho r = expNegInvGlue r := by
   by_cases hr : r ≤ 0
   · simp [standardCapRho, expNegInvGlue, hr]

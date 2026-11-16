@@ -83,12 +83,6 @@ theorem NormalizedNeck.dz_sq_le (N : NormalizedNeck h δ k) (hk : 2 ≤ k) (hδ 
   nlinarith [mul_nonneg (sub_nonneg.mpr hδ) hA]
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem NormalizedNeck.isLocalDiffeomorph_chart (N : NormalizedNeck h δ k) :
-    IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ (N.chart : neckBuffer δ → M) := fun y =>
-  DifferentialGeometry.Geometry.isLocalDiffeomorphAt_of_isImmersionAt_of_finrank_eq
-    (by simp [ThreeSpace, Module.finrank_prod]) (N.chart_smooth.isImmersion.isImmersionAt y)
-
-omit [T2Space M] [SigmaCompactSpace M] in
 theorem NormalizedNeck.normalizedMetric_eq_localPull (N : NormalizedNeck h δ k) :
     N.normalizedMetric = localPullMetric (scaleMetric N.scale N.scale_pos h)
       (N.chart : neckBuffer δ → M) N.isLocalDiffeomorph_chart := by

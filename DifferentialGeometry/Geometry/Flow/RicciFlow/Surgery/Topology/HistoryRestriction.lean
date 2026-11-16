@@ -66,6 +66,19 @@ theorem activeStage_before_next (t : Icc (0 : ℝ) H.horizon)
   change (H.activeStage t).val + 1 ≤ (H.activeStage t).val at hle
   omega
 
+theorem lt_time_succ_of_activeStage_eq
+    (s : Icc (0 : ℝ) H.horizon) :
+    ∀ e : Fin H.eventCount, H.activeStage s = e.castSucc → (s : ℝ) < H.time e.succ := by
+  intro e he
+  have hlt : (H.activeStage s : ℕ) < H.eventCount := by
+    rw [he]
+    exact e.isLt
+  have h := H.activeStage_before_next s hlt
+  have heq : (⟨(H.activeStage s : ℕ) + 1, by omega⟩ : Fin (H.eventCount + 1)) = e.succ := by
+    apply Fin.ext
+    simp only [he, Fin.val_castSucc, Fin.val_succ]
+  rwa [heq] at h
+
 abbrev stageAt (t : Icc (0 : ℝ) H.horizon) : OrientedThreeStage.{u} :=
   H.stage (H.activeStage t)
 
@@ -298,6 +311,16 @@ theorem restrict_eventTimes (t : Icc (0 : ℝ) H.horizon) :
     · exact (H.event_reached_iff t j).mpr i.isLt
   · rintro ⟨⟨i, rfl⟩, ht⟩
     exact ⟨⟨i.val, (H.event_reached_iff t i).mp ht.2⟩, rfl⟩
+
+theorem edist_congr_idx {m m' : Fin (H.eventCount + 1)}
+    (h : m = m') (v : ℝ) {a b : (H.stage m).Carrier} {a' b' : (H.stage m').Carrier}
+    (ha : HEq a a') (hb : HEq b b') :
+    DifferentialGeometry.riemannianEDistOf (H.stageMetric m v) a b =
+      DifferentialGeometry.riemannianEDistOf (H.stageMetric m' v) a' b' := by
+  subst h
+  cases ha
+  cases hb
+  rfl
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 

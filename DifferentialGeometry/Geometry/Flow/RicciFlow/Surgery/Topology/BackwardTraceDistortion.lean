@@ -55,20 +55,6 @@ private theorem activeStage_eq_of_time_mem (v : Icc (0 : ℝ) K.horizon)
   have hle := (K.time_strictMono.monotone hs).trans (K.activeStage_time_le v)
   exact absurd (hnext i rfl) (not_lt.mpr hle)
 
-theorem time_lt_succ_of_activeStage_eq_castSucc (v : Icc (0 : ℝ) K.horizon)
-    (i : Fin K.eventCount) (hi : K.activeStage v = i.castSucc) :
-    (v : ℝ) < K.time i.succ := by
-  have hval : (K.activeStage v).val < K.eventCount := by
-    rw [hi]
-    exact i.isLt
-  have h := K.activeStage_before_next v hval
-  have he : (⟨(K.activeStage v).val + 1, Nat.succ_lt_succ hval⟩ :
-      Fin (K.eventCount + 1)) = i.succ := by
-    ext
-    simp [hi]
-  rw [he] at h
-  exact h
-
 private theorem exists_slab_of_mem_Icc {first last : Fin (K.eventCount + 1)} (hlt : first < last)
     {r : ℝ} (hr : r ∈ Icc (K.time first) (K.time last)) :
     ∃ i : Fin K.eventCount, first ≤ i.castSucc ∧ i.succ ≤ last ∧
@@ -81,7 +67,7 @@ private theorem exists_slab_of_mem_Icc {first last : Fin (K.eventCount + 1)} (hl
   · have hne : K.activeStage v ≠ Fin.last K.eventCount :=
       ne_of_lt (hal.trans_le (Fin.le_last _))
     obtain ⟨i, hi⟩ := Fin.exists_castSucc_eq.mpr hne
-    have hn := K.time_lt_succ_of_activeStage_eq_castSucc v i hi.symm
+    have hn := K.lt_time_succ_of_activeStage_eq v i hi.symm
     refine ⟨i, hi ▸ hfa, Fin.castSucc_lt_iff_succ_le.mp (hi ▸ hal), hi ▸ hta, hn.le⟩
   · have hrl : r = K.time last :=
       le_antisymm hr.2 ((K.time_strictMono.monotone hla).trans hta)
@@ -502,7 +488,7 @@ theorem exists_cap_capture_of_ball_point_without_trace {p : CutoffParameters}
         ⟨s, (H.toHistory.time_nonneg _).trans hs.1, hs.2.trans t.2.2⟩
       have hav : H.toHistory.activeStage v = H.toHistory.activeStage t :=
         H.toHistory.activeStage_eq_of_time_mem v _ hs.1 (fun i' h =>
-          hs.2.trans_lt (H.toHistory.time_lt_succ_of_activeStage_eq_castSucc t i' h))
+          hs.2.trans_lt (H.toHistory.lt_time_succ_of_activeStage_eq t i' h))
       have huv : u' ≤ v := by
         change H.toHistory.time j.succ ≤ s
         exact (H.toHistory.time_strictMono.monotone hlj).trans hs.1
@@ -518,7 +504,7 @@ theorem exists_cap_capture_of_ball_point_without_trace {p : CutoffParameters}
     have h1 := H.toHistory.backwardSurvivorInitialMetric_inner_le_exp hlj q hb1 v
     have h2 := H.toHistory.initialMetric_inner_le_exp_of_normSq_le hi q.val
       (H.toHistory.activeStage_time_le t)
-      (H.toHistory.time_lt_succ_of_activeStage_eq_castSucc t i hi) hb2 v
+      (H.toHistory.lt_time_succ_of_activeStage_eq t i hi) hb2 v
     rw [Real.sqrt_sq hΛ0] at h1 h2
     rw [SmoothRiemannianMetric.restrictOpen_inner]
     calc _ ≤ _ := h1

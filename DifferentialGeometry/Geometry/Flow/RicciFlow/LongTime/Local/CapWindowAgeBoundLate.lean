@@ -20,7 +20,7 @@ open scoped Manifold ContDiff Topology NNReal ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (ObservedHistory.activeStage_eq_of_time_mem ObservedHistory.backwardSurvivorInitialMetric_inner_le_exp BackwardPointTrace.apply_point_eq_of_stage_eq RetainedCoreHistory.exists_window_point_of_edist_le)
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (time_lt_succ_of_activeStage_eq_castSucc)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (lt_time_succ_of_activeStage_eq)
 
 namespace RetainedCoreHistory
 
@@ -269,7 +269,7 @@ theorem exists_capWindow_age_bound_of_scalar_le_along_trace_late :
       rfl
     · obtain ⟨i, hi⟩ := Fin.exists_castSucc_eq.mpr hk
       have hti : t' < H.time i.succ :=
-        ObservedHistory.time_lt_succ_of_activeStage_eq_castSucc H.toHistory v i hi.symm
+        ObservedHistory.lt_time_succ_of_activeStage_eq H.toHistory v i hi.symm
       have hit : i.castSucc ≤ H.toHistory.activeStage t := hi ▸ hkt
       have hder : H.EventSlabsDerivative C qcan i.castSucc :=
         fun j' hj' => hslabs j' (hj'.trans_le hit)

@@ -22,7 +22,7 @@ open scoped Manifold ContDiff Topology NNReal ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (ObservedHistory.activeStage_eq_of_time_mem ObservedHistory.backwardSurvivorInitialMetric_inner_le_exp BackwardPointTrace.apply_point_eq_of_stage_eq)
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (time_lt_succ_of_activeStage_eq_castSucc)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (lt_time_succ_of_activeStage_eq)
 
 namespace RetainedCoreHistory
 
@@ -99,7 +99,7 @@ theorem normSq_rm_le_of_backwardPointTrace_of_scalar_le_two_mul_window
   have hav : a ≤ v := hIoc.1.le
   have hvt : v ≤ t := hIoc.2
   have hb := hall v hav hvt
-  rw [trace_normSq_eq_of_stage_eq A hav' (H.toHistory.activeStage_mono hav)
+  rw [BackwardPointTrace.rmNormSq_eq_of_stage_eq A hav' (H.toHistory.activeStage_mono hav)
     (H.toHistory.activeStage_mono hvt) (hf.trans (Fin.castSucc_lt_succ (i := i)).le) hl] at hb
   have hx := MetricCutCapEvent.RegularCrossing.rmNormSq_eq (H.toHistory.event i) (p := x)
     (A.crossing i hf hl)
@@ -137,7 +137,7 @@ private theorem backwardSurvivorInitialMetric_inner_le_exp_of_trace_normSq_le_P6
       ⟨s, (K.time_nonneg _).trans hs.1, hs.2.trans t.2.2⟩
     have hav : K.activeStage v = K.activeStage t :=
       ObservedHistory.activeStage_eq_of_time_mem K v _ hs.1 (fun i h =>
-        hs.2.trans_lt (ObservedHistory.time_lt_succ_of_activeStage_eq_castSucc K t i h))
+        hs.2.trans_lt (ObservedHistory.lt_time_succ_of_activeStage_eq K t i h))
     have huv : K.time first ≤ (v : ℝ) :=
       (K.time_strictMono.monotone hle).trans hs.1
     have hf : first ≤ K.activeStage v := K.le_activeStage v first huv

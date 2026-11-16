@@ -21,7 +21,7 @@ private def scaffoldDeepRadius : ℝ :=
   min (min (Geometry.Neck.StandardCap.standardCapL / 2) (Geometry.Neck.StandardCap.standardCapRadiusOfZ (-2) / 2)) (1 / 2)
 
 private theorem scaffoldDeepRadius_pos : 0 < scaffoldDeepRadius :=
-  lt_min (lt_min (half_pos standardCapL_pos) (half_pos (Function.invFun
+  lt_min (lt_min (half_pos Geometry.Neck.StandardCap.standardCapL_pos) (half_pos (Function.invFun
     Geometry.Neck.StandardCap.standardCapConformalCoordinate (-2 : ℝ)).2)) (by norm_num)
 
 private def standardCapScaffoldWitness : StaticCapScaffold where
@@ -33,7 +33,7 @@ private def standardCapScaffoldWitness : StaticCapScaffold where
   positive_lt_deep := half_lt_self scaffoldDeepRadius_pos
   deep_lt_one := (min_le_right _ _).trans_lt (by norm_num)
   deep_lt_cap := ((min_le_left _ _).trans (min_le_left _ _)).trans_lt
-    (half_lt_self standardCapL_pos)
+    (half_lt_self Geometry.Neck.StandardCap.standardCapL_pos)
   deep_tip_side := by
     rw [mul_one]
     exact ((min_le_left _ _).trans (min_le_right _ _)).trans_lt

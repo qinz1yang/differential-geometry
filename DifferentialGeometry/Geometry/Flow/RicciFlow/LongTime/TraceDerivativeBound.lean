@@ -156,7 +156,7 @@ theorem timeFootprint_of_eventSlabsDerivative (K : RetainedCoreHistory.{u}) {Cca
   have hne : K.toHistory.activeStage v ≠ Fin.last K.eventCount :=
     ne_of_lt (hvk.trans_le (Fin.le_last k))
   obtain ⟨i, hi⟩ := Fin.exists_castSucc_eq.mpr hne
-  have hvs := ObservedHistory.time_lt_succ_of_activeStage_eq_castSucc K.toHistory v i hi.symm
+  have hvs := ObservedHistory.lt_time_succ_of_activeStage_eq K.toHistory v i hi.symm
   have key : ∀ (m : Fin (K.eventCount + 1)) (hm : i.castSucc = m)
       (hfm : K.toHistory.activeStage a ≤ m) (hml : m ≤ K.toHistory.activeStage t),
       K.toHistory.time m < v →

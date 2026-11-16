@@ -22,7 +22,7 @@ open scoped Manifold ContDiff Topology NNReal ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (ObservedHistory.activeStage_eq_of_time_mem ObservedHistory.backwardSurvivorInitialMetric_inner_le_exp BackwardPointTrace.apply_point_eq_of_stage_eq RetainedCoreHistory.exists_window_point_of_edist_le)
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (time_lt_succ_of_activeStage_eq_castSucc)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (lt_time_succ_of_activeStage_eq)
 
 namespace RetainedCoreHistory
 
@@ -222,7 +222,7 @@ theorem exists_capWindow_age_bound_of_scalar_le_along_trace :
       exact hb
     · obtain ⟨i, hi⟩ := Fin.exists_castSucc_eq.mpr hk
       have hti : t' < H.time i.succ :=
-        ObservedHistory.time_lt_succ_of_activeStage_eq_castSucc H.toHistory v i hi.symm
+        ObservedHistory.lt_time_succ_of_activeStage_eq H.toHistory v i hi.symm
       have hji : j.succ ≤ i.castSucc := hi ▸ hjv
       have hit : i.castSucc ≤ H.toHistory.activeStage t := hi ▸ hkt
       have hder : H.EventSlabsDerivative C qcan i.castSucc :=
@@ -279,7 +279,7 @@ theorem initialMetric_inner_le_exp_of_normSq_le (K : ObservedHistory.{u})
         (K.stageMetric (K.activeStage t) t).inner x w w := by
   have hta := K.activeStage_time_le t
   have h := K.stageMetric_inner_le_exp_of_normSq_le (K.activeStage t) x le_rfl
-    (fun i hi => ObservedHistory.time_lt_succ_of_activeStage_eq_castSucc K t i hi) t.2.2 hbound
+    (fun i hi => ObservedHistory.lt_time_succ_of_activeStage_eq K t i hi) t.2.2 hbound
     ⟨le_rfl, hta⟩ ⟨hta, le_rfl⟩ w
   rwa [K.stageMetric_initial, abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr hta)] at h
 
@@ -335,7 +335,7 @@ private theorem backwardSurvivorInitialMetric_inner_le_exp_at (K : ObservedHisto
     have hav : K.activeStage v = K.activeStage t :=
       ObservedHistory.activeStage_eq_of_time_mem K v _ hs.1 (fun i' h =>
         hs.2.trans_lt
-          (ObservedHistory.time_lt_succ_of_activeStage_eq_castSucc K t i' h))
+          (ObservedHistory.lt_time_succ_of_activeStage_eq K t i' h))
     have huv : a ≤ v := by
       change (a : ℝ) ≤ s
       rw [ha]

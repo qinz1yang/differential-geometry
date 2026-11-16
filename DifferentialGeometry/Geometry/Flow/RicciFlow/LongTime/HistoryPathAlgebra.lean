@@ -51,17 +51,6 @@ theorem time_lt_of_activeStage_lt (H : ObservedHistory.{u})
   by_contra h
   exact (not_le_of_gt hj) (H.le_activeStage v j (le_of_not_gt h))
 
-theorem trace_rmNormSq_at_stage (H : ObservedHistory.{u})
-    {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {x : (H.stage last).Carrier}
-    (A : BackwardPointTrace H first last hle x) {j k : Fin (H.eventCount + 1)}
-    (hjk : j = k) (hf : first ≤ j) (hl : j ≤ last) (hf' : first ≤ k) (hl' : k ≤ last)
-    (v : ℝ) :
-    normSq0S (H.stageMetric j v) (A.point j hf hl) 4 (metricRm04At (H.stageMetric j v) (A.point j hf hl)) =
-      normSq0S (H.stageMetric k v) (A.point k hf' hl') 4
-        (metricRm04At (H.stageMetric k v) (A.point k hf' hl')) := by
-  subst k
-  rfl
-
 theorem prepend_point_tail (H : ObservedHistory.{u}) {i : Fin H.eventCount}
     {last : Fin (H.eventCount + 1)} {hle : i.succ ≤ last} {x : (H.stage last).Carrier}
     (A : BackwardPointTrace H i.succ last hle x) (p : (H.stage i.castSucc).Carrier)

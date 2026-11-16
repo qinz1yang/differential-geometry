@@ -27,7 +27,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 theorem tipCoordinate_neg : w.tipCoordinate < 0 := by
   have htip := w.tipCoordinate_upper
   have hcollar := fixed.collar_pos
-  have hL := standardCapL_pos
+  have hL := Geometry.Neck.StandardCap.standardCapL_pos
   linarith
 
 abbrev CollapseBandDomain := Sphere 2 × Icc w.tipCoordinate 0

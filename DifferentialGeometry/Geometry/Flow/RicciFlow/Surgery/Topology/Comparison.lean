@@ -73,7 +73,7 @@ theorem tipCoordinate_negative (b : G.ChildBoundary c) :
     (G.static b.1).witness.tipCoordinate < 0 := by
   have h2 := (G.static b.1).witness.tipCoordinate_upper
   have h3 := parameters.fixed.collar_pos
-  have h4 : 0 < Geometry.Neck.StandardCap.standardCapL := standardCapL_pos
+  have h4 : 0 < Geometry.Neck.StandardCap.standardCapL := Geometry.Neck.StandardCap.standardCapL_pos
   linarith
 
 theorem radialZero_mem_closedCore (b : G.ChildBoundary c) (y : Sphere 2) :
@@ -897,7 +897,7 @@ theorem exists_collarParameter_collapse_eq_cap (b : G.ChildBoundary c) (x : Topo
     have htip_le : (G.static b.1).witness.tipCoordinate ≤ 0 := by
       have h1 := (G.static b.1).witness.tipCoordinate_upper
       have h2 := parameters.fixed.collar_pos
-      have h3 := standardCapL_pos
+      have h3 := Geometry.Neck.StandardCap.standardCapL_pos
       linarith
     obtain ⟨zz, hzz, hzzr⟩ : ∃ zz ∈ Set.Icc (G.static b.1).witness.tipCoordinate 0,
         (G.static b.1).witness.radial zz = ‖x₀.1‖ := by

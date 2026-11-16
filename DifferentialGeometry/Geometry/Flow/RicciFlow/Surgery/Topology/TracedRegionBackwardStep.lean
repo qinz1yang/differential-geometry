@@ -248,7 +248,7 @@ theorem normSq_rm_le_of_backwardPointTrace_of_scalar_le_two_mul
   have hav : a ≤ v := hIoc.1.le
   have hvt : v ≤ t := hIoc.2
   have hb := hall v hav hvt
-  rw [trace_normSq_eq_of_stage_eq A hav' (H.toHistory.activeStage_mono hav)
+  rw [BackwardPointTrace.rmNormSq_eq_of_stage_eq A hav' (H.toHistory.activeStage_mono hav)
     (H.toHistory.activeStage_mono hvt) (hf.trans (Fin.castSucc_lt_succ (i := i)).le) hl] at hb
   have hx := MetricCutCapEvent.RegularCrossing.rmNormSq_eq (H.toHistory.event i) (p := x)
     (A.crossing i hf hl)
@@ -497,7 +497,7 @@ theorem exists_backwardPointTrace_scalar_le_two_mul_of_backward_step_of_no_event
       le_antisymm (H.toHistory.activeStage_mono hvu)
         (hstage.symm.le.trans (H.toHistory.activeStage_mono huv))
     have hb := hall v huv hvt
-    rw [trace_normSq_eq_of_stage_eq A hav (H.toHistory.activeStage_mono huv)
+    rw [BackwardPointTrace.rmNormSq_eq_of_stage_eq A hav (H.toHistory.activeStage_mono huv)
       (H.toHistory.activeStage_mono hvt) (H.toHistory.activeStage_mono hu'u)
       (H.toHistory.activeStage_mono hut)] at hb
     exact hb

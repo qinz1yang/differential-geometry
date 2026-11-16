@@ -148,6 +148,17 @@ def WindowedModelWitness.monoOfRegular {D : RealTimeInterval}
   · exact (DifferentialGeometry.riemannianBallOf_mono _ _
       (sub_le_sub_right (modelRadius_anti W.eps_pos hde) 1)).trans W.source_capture
 
+theorem orientedWitness_mono_of_regular {D : RealTimeInterval}
+    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+    (hS : IsSolutionOn S) (o : TangentOrientationSection M)
+    {delta eps kappa : ℝ} (hde : delta ≤ eps) (he : eps < 1) {x : M} {t : ℝ}
+    (hreg : ∀ s ∈ Set.Ioo (-modelDepth delta) 0,
+      parabolicTime t (S.scalar t x) s ∈ D.regular)
+    (hw : OrientedWitness S o delta kappa x t) :
+    OrientedWitness S o eps kappa x t := by
+  obtain ⟨W, oN, hO⟩ := hw
+  exact ⟨W.monoOfRegular hS hde he hreg, oN, hO⟩
+
 theorem orientedWitness_mono_closed {T : ℝ} {hT : 0 ≤ T}
     (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closed 0 T hT))
     (hS : IsSolutionOn S) (o : TangentOrientationSection M)

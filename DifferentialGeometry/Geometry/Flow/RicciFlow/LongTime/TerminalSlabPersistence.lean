@@ -19,15 +19,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem edist_stage_heq (H : ObservedHistory.{u}) {k k' : Fin (H.eventCount + 1)} (h : k = k')
-    (t : ℝ) (a b : (H.stage k).Carrier) (a' b' : (H.stage k').Carrier) (ha : HEq a a')
-    (hb : HEq b b') :
-    riemannianEDistOf (H.stageMetric k t) a b = riemannianEDistOf (H.stageMetric k' t) a' b' := by
-  subst h
-  cases ha
-  cases hb
-  rfl
-
 theorem seed_closure_of_survival (H : ObservedHistory.{u})
     {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
@@ -90,7 +81,7 @@ theorem seed_closure_of_survival (H : ObservedHistory.{u})
   have hpt : HEq (A'.point (H.activeStage τI) le_rfl (H.activeStage_mono hvs)) x :=
     hA'.trans (heq_of_eq hA)
   have h := hdist x' hx' τI hav hvs hτθ A'
-  rw [edist_stage_heq H hact τ _ _ _ x hs hpt] at h
+  rw [ObservedHistory.edist_congr_idx H hact τ hs hpt] at h
   exact h
 
 theorem ObservedHistory.backward_distance_bound_in_terminal_slab_of_distance_control_and_depth_extendable (Kh : ℕ → ObservedHistory.{u})

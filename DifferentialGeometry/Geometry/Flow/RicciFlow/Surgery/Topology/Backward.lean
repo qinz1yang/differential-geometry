@@ -102,6 +102,17 @@ theorem exists_restrict {a T tau : Icc (0 : ℝ) H.horizon} (haT : a ≤ T) (hat
   intro v hav hvtau
   exact HEq.rfl
 
+theorem rmNormSq_eq_of_stage_eq
+    (A : BackwardPointTrace H first last hle endpoint) {j k : Fin (H.eventCount + 1)}
+    (hjk : j = k) (hf : first ≤ j) (hl : j ≤ last) (hf' : first ≤ k) (hl' : k ≤ last)
+    (v : ℝ) :
+    Tensor0SBundle.normSq0S (H.stageMetric j v) (A.point j hf hl) 4
+      (Geometry.Curvature.metricRm04At (H.stageMetric j v) (A.point j hf hl)) =
+    Tensor0SBundle.normSq0S (H.stageMetric k v) (A.point k hf' hl') 4
+      (Geometry.Curvature.metricRm04At (H.stageMetric k v) (A.point k hf' hl')) := by
+  subst hjk
+  rfl
+
 end BackwardPointTrace
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
