@@ -12508,7 +12508,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalWin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalWindowsDecayingAccuracy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalWindowsSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalWitnessStability
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBallNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthBudget
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthBudgetCutoffRecords
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthBudgetKernel
@@ -12972,7 +12971,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureTai
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureThresholdDriverResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ClosedDiskRadiusBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ClosedRank
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CollarMorreyDisk
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CollarScalarNegativity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CollarScalarNegativityEventually
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CompactPatchDatum
@@ -13015,7 +13013,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.Exterio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.FamilyIsotopyCores
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.FoldCompetitor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.FoldCompetitorSeam
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ForwardPhaseImageGermPair
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.GluingInjectionTheorem
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.HconfCutSphere
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.HgammaScalar
@@ -16382,7 +16379,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceRoundScaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceScalarPositive
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TensorNormFinrankNeZero
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalAttainment
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalBaseTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalConstantRankProduct
@@ -16784,13 +16780,11 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.Disjoin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.FiniteDisjointBarriers
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.FiniteFrontierEnd
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.InjectivityRadius
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.LineNeckSimplyConnected
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.NeckClosedness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.NeckProductFactor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.NormalizedFootprint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.NormalizedSpatial
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.PointedRay
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.ProductCapExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.ProperSlabEnd
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.QuarterBandPacking
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.RelativeNeckPath
@@ -17744,7 +17738,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Q
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.RecenteredStaticFamily
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.RecenteredStaticPreparation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.ScalarLowerBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StandardCapMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticCapWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticCollarAdmits
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticFamilyVolumePreparation
@@ -22144,7 +22137,6 @@ public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowLaplacianCommuta
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowLaplacianRegularity
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowScalarCurvatureCommutator
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowTensorNormLaplacian
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowTensorNormNonnegativity
 public import DifferentialGeometry.Geometry.Thurston.SurfaceScalarRate
 public import DifferentialGeometry.Geometry.Thurston.Transport
 public import DifferentialGeometry.Geometry.Thurston.ZeroCutHyperbolic

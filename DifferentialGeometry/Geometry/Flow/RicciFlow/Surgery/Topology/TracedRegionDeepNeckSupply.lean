@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ScaledPointedLimitLine
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionWindowLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionWindowProductNeck
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.LineNeckSimplyConnected
+public import DifferentialGeometry.Geometry.Neck.LineNeckSimplyConnected
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

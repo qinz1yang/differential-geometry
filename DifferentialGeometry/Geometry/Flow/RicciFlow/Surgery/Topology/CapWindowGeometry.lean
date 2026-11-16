@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowSurvival
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.ProductCapExclusion
+public import DifferentialGeometry.Geometry.Neck.ProductCapExclusion
 public import DifferentialGeometry.Geometry.Submanifold.EqualDimensionImmersion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 

@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Topology.Constructions
 public import DifferentialGeometry.Geometry.Metric.Distance
+public import DifferentialGeometry.Geometry.Metric.Comparison.RadialLipschitz
 public import DifferentialGeometry.Geometry.Neck.CapCoordinates
 public import DifferentialGeometry.Topology.Manifold.ClosedThreeBall
 public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
@@ -337,3 +338,32 @@ def ofCollarLength (A : ℝ) (hA : 0 < A) : StaticCapScaffold := by
 
 end StaticCapScaffold
 end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
+
+open DifferentialGeometry.Geometry.Riemannian
+
+theorem norm_le_add_of_quad_edist
+    (g : SmoothRiemannianMetric (𝓡 3) (EuclideanSpace ℝ (Fin 3)))
+    {c : ℝ} (hc : 0 < c)
+    (hu : ∀ (x : EuclideanSpace ℝ (Fin 3)) (v : TangentSpace (𝓡 3) x),
+      metric.inner x v v ≤ c * g.inner x v v)
+    {z y : EuclideanSpace ℝ (Fin 3)} {a : ℝ} (ha : 0 ≤ a)
+    (hzy : riemannianEDistOf (I := 𝓡 3) g z y ≤ ENNReal.ofReal a) :
+    ‖y‖ ≤ ‖z‖ + Real.sqrt c * a := by
+  have hf : ∀ y z : EuclideanSpace ℝ (Fin 3),
+      ‖y‖ ≤ ‖z‖ +
+        (riemannianEDistOf (I := 𝓡 3) metric y z).toReal := by
+    intro y z
+    have hfin : riemannianEDistOf (I := 𝓡 3) metric z y ≠ ⊤ :=
+      riemannianEDistOf_ne_top (I := 𝓡 3) metric z y
+    have hrad := ENNReal.toReal_mono hfin (radial_difference_le_edist z y)
+    rw [ENNReal.toReal_ofReal (abs_nonneg _)] at hrad
+    have h1 : ‖y‖ - ‖z‖ ≤ |‖y‖ - ‖z‖| := le_abs_self _
+    rw [riemannianEDistOf_comm]
+    linarith
+  exact DifferentialGeometry.Geometry.Metric.le_add_of_quad_le_of_edist_le
+    (I := 𝓡 3) (M := EuclideanSpace ℝ (Fin 3))
+    metric g hc hu hf ha hzy
+
+end DifferentialGeometry.Geometry.Neck.StandardCap

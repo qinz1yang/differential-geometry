@@ -293,6 +293,20 @@ theorem normSq0S_nonneg
     0 <= normSq0S (I := I) g x s A := by
   exact (tensor0SMetricData (I := I) g x s).nonneg A
 
+theorem finrank_ne_zero_of_normSq0S_ne_zero
+    (g : SmoothRiemannianMetric I M) (x : M) {s : ℕ} (hs : 0 < s)
+    (A : Tensor0SSpace s I x) (hA : normSq0S (I := I) g x s A ≠ 0) :
+    Module.finrank ℝ E ≠ 0 := by
+  intro h0
+  refine hA ?_
+  rw [normSq0S_eq_zero_iff]
+  let : Subsingleton E := Module.finrank_zero_iff.mp h0
+  apply Tensor0SSpace.toModel_injective
+  change Tensor0SSpace.toModel A = Tensor0SSpace.toModel (0 : Tensor0SSpace s I x)
+  rw [Tensor0SSpace.toModel_zero]
+  ext v
+  exact (Tensor0SSpace.toModel A).map_coord_zero ⟨0, hs⟩ (Subsingleton.elim _ _)
+
 theorem inner0S_one_eq_cotangent
     (g : SmoothRiemannianMetric I M) (x : M)
     (α β : Tensor0SSpace 1 I x) :
