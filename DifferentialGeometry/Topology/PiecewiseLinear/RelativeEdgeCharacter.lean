@@ -10,6 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CellPairRelativeOrie
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleOrientationParity
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDiskFamilies
 public import DifferentialGeometry.Topology.PiecewiseLinear.EdgeCommonChart
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeVertexSigns
 
 @[expose] public section

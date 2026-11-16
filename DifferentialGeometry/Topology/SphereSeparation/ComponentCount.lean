@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Topology.Connected.LocallyConnected
+public import DifferentialGeometry.Topology.Combinatorics.FinTwo
 public import DifferentialGeometry.Topology.SphereSeparation.ComplementPair
 import all Mathlib.Basic.Nontrivial.Defs
 import all Mathlib.Data.FunLike.Basic
@@ -19,10 +20,6 @@ set_option autoImplicit false
 open Function Set
 
 namespace DifferentialGeometry.Topology.SphereSeparation
-
-theorem finTwo_eq_zero_or_one (i : Fin 2) : i = 0 ∨ i = 1 := by
-  refine Fin.cases (Or.inl rfl) (fun j => ?_) i
-  exact Fin.cases (Or.inr rfl) (fun k => Fin.elim0 k) j
 
 noncomputable def complementPairOfComponentCount
     {X : Type*} [TopologicalSpace X] [LocallyConnectedSpace X]
@@ -149,12 +146,12 @@ noncomputable def connectedComponentsComplEquivFinTwo
   apply ConnectedComponents.equivOfIsClopenOfIsConnected
     (U := U)
   · intro i
-    rcases finTwo_eq_zero_or_one i with rfl | rfl
+    rcases Fin.eq_zero_or_eq_one i with rfl | rfl
     · exact hBclopen
     · exact hEclopen
   · intro i j hij
-    rcases finTwo_eq_zero_or_one i with rfl | rfl <;>
-      rcases finTwo_eq_zero_or_one j with rfl | rfl
+    rcases Fin.eq_zero_or_eq_one i with rfl | rfl <;>
+      rcases Fin.eq_zero_or_eq_one j with rfl | rfl
     · exact False.elim (hij rfl)
     · exact d.disjoint.preimage Subtype.val
     · exact (d.disjoint.preimage Subtype.val).symm
@@ -171,7 +168,7 @@ noncomputable def connectedComponentsComplEquivFinTwo
       · exact Set.mem_iUnion.2 ⟨0, hxB⟩
       · exact Set.mem_iUnion.2 ⟨1, hxE⟩
   · intro i
-    rcases finTwo_eq_zero_or_one i with rfl | rfl
+    rcases Fin.eq_zero_or_eq_one i with rfl | rfl
     · exact hBconnected
     · exact hEconnected
 

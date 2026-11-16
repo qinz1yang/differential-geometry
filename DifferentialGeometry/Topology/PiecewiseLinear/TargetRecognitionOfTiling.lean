@@ -7,6 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CellFaceRecognition
 public import DifferentialGeometry.Topology.PiecewiseLinear.IncidentEdges
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.TargetCells
 import all DifferentialGeometry.Topology.PiecewiseLinear.SourceCutOrder
 
@@ -32,13 +33,6 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {tgtR tgtRBd : SimplexIndex 𝒦 4 → Set M₂}
   {tgtX tgtXBd : PatchIndex 𝒦 𝒦' → Set M₂}
   {tgtI tgtIBd : EdgeArcIndex 𝒦 𝒦' → Set M₂}
-
-theorem IsPLCellOn.interior_eq_empty_of_lt {M : Type*} [TopologicalSpace M]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] {d : ℕ} {S B : Set M} (h : IsPLCellOn d S B)
-    (hd : d < 3) : interior S = ∅ := by
-  obtain ⟨P, r, u, hr, hu, rfl, -⟩ := h
-  rw [← hu.image_interior, IsPLBall.interior_eq_empty_of_lt_finrank ⟨r, hr⟩ (by simpa using hd),
-    image_empty]
 
 theorem CutStep.dim_lt {m l : CutLabelOf 𝒦 𝒦'} (h : CutStep m l) :
     dim m < dim l := by

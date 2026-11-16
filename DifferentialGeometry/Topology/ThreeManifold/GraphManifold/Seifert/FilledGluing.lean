@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Combinatorics.FinTwo
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordReversal
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledCarrier
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
@@ -764,13 +765,10 @@ theorem externalCollar_apply_val (i : Fin 2) {p : Torus × EuclideanHalfSpace 1}
   c.outerLift_apply_val _ (c.mem_outerAmbient_source_of
     (lt_trans (by norm_num) (productCollar_far i hp)))
 
-theorem fin_two_cases (i : Fin 2) : i = 0 ∨ i = 1 := by
-  fin_cases i <;> simp
-
 theorem filledFunction_planarCircleMap (i : Fin 2) (t : Circle) :
     filledFunction (planarCircleMap 3 (externalPort i) t) = 0 := by
   unfold filledFunction
-  rcases fin_two_cases i with rfl | rfl
+  rcases Fin.eq_zero_or_eq_one i with rfl | rfl
   · refine mul_eq_zero_of_left ?_ _
     rw [sqDist_eq_zero_iff 0 (by norm_num), sub_zero, show externalPort 0 = 0 from rfl]
     simp [planarCircleMap, planarCenter, planarRadius]

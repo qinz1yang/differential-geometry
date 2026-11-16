@@ -13,6 +13,7 @@ public import Mathlib.Topology.Instances.ENat
 public import Mathlib.Topology.NatEmbedding
 public import Mathlib.Topology.Subpath
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnClosure
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellRelativeOrientation
 

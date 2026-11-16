@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Biproducts
+public import DifferentialGeometry.Topology.Combinatorics.FinTwo
 public import DifferentialGeometry.Topology.SphereSeparation.BicollarOrientation
 public import DifferentialGeometry.Topology.SphereSeparation.ContractibleAmbient
 import all Mathlib.Algebra.Group.Basic
@@ -52,11 +53,6 @@ open CategoryTheory.Limits
 open Set
 
 namespace DifferentialGeometry.Topology.SphereSeparation
-
-theorem bicollar_finTwo_eq_zero_or_one (i : Fin 2) :
-    i = 0 ∨ i = 1 := by
-  refine Fin.cases (Or.inl rfl) (fun j ↦ ?_) i
-  exact Fin.cases (Or.inr rfl) (fun k ↦ Fin.elim0 k) j
 
 def centralSliceComplementLower {a : ℝ} (ha : 0 < a) :
     Set ((zeroSliceDomain ha)ᶜ : Set (SphereTwo × AxialInterval a)) :=
@@ -166,12 +162,12 @@ noncomputable def centralSliceComplementComponentsEquivFinTwo
       (fun _ ↦ centralSliceComplementUpper ha)
   apply ConnectedComponents.equivOfIsClopenOfIsConnected (U := U)
   · intro i
-    rcases bicollar_finTwo_eq_zero_or_one i with rfl | rfl
+    rcases Fin.eq_zero_or_eq_one i with rfl | rfl
     · exact centralSliceComplementLower_isClopen ha
     · exact centralSliceComplementUpper_isClopen ha
   · intro i j hij
-    rcases bicollar_finTwo_eq_zero_or_one i with rfl | rfl <;>
-      rcases bicollar_finTwo_eq_zero_or_one j with rfl | rfl
+    rcases Fin.eq_zero_or_eq_one i with rfl | rfl <;>
+      rcases Fin.eq_zero_or_eq_one j with rfl | rfl
     · exact False.elim (hij rfl)
     · apply Set.disjoint_left.2
       intro x h₁ h₂
@@ -194,7 +190,7 @@ noncomputable def centralSliceComplementComponentsEquivFinTwo
     · exact Set.mem_iUnion.2 ⟨0, h⟩
     · exact Set.mem_iUnion.2 ⟨1, h⟩
   · intro i
-    rcases bicollar_finTwo_eq_zero_or_one i with rfl | rfl
+    rcases Fin.eq_zero_or_eq_one i with rfl | rfl
     · exact centralSliceComplementLower_isConnected ha
     · exact centralSliceComplementUpper_isConnected ha
 

@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.LocalDegree.ChartComparison
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellMapInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPairComparison
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellRelativeOrientation

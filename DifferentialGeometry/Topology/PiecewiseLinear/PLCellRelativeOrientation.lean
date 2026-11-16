@@ -7,6 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.LocalDegree.ChartParityTransport
 public import DifferentialGeometry.Topology.Manifold.EmbeddingLocalHomeomorph
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
 
 @[expose] public section
@@ -22,13 +23,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {M N : Type*} [TopologicalSpace M] [ChartedSpace E3 M]
   [TopologicalSpace N] [ChartedSpace E3 N]
-
-theorem IsPLCellOn.isConnected_interior {C B : Set M} (hC : IsPLCellOn 3 C B) :
-    IsConnected (interior C) := by
-  obtain ⟨P, r, u, hr, hu, rfl, -⟩ := hC
-  rw [← hu.image_interior]
-  exact ((show IsPLBall 3 P from ⟨r, hr⟩).isConnected_interior_of_finrank
-    (by simp)).image u (hu.continuousOn.mono interior_subset)
 
 theorem exists_relative_orientation_sign_of_cell
     {C B : Set M} (hC : IsPLCellOn 3 C B)

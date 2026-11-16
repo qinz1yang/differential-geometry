@@ -22389,6 +22389,7 @@ public import DifferentialGeometry.Topology.Combinatorics.EvenDegree
 public import DifferentialGeometry.Topology.Combinatorics.FairEnumeration
 public import DifferentialGeometry.Topology.Combinatorics.FairProcess
 public import DifferentialGeometry.Topology.Combinatorics.FiberEnumeration
+public import DifferentialGeometry.Topology.Combinatorics.FinTwo
 public import DifferentialGeometry.Topology.Combinatorics.FiniteInterleaving
 public import DifferentialGeometry.Topology.Combinatorics.FiniteInterval
 public import DifferentialGeometry.Topology.Combinatorics.FiniteIntervalPartition
@@ -27569,6 +27570,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellChartGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellChartLocalSide
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellDiskExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellEnlargement
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellInteriorImage
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellIntersectionBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellLocallyFiniteCover

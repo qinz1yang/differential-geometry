@@ -38,18 +38,6 @@ theorem forall_cutIndices_ne_empty_iff_forall_exists_tube_mem_componentSet :
             E.tubes.tube a z ∈ ClosedOrientedManifold.componentSet M C :=
   forall_congr' fun C => E.cutIndices_ne_empty_iff_exists_tube_mem_componentSet C
 
-theorem forall_cutIndices_ne_empty_of_nonempty_index [PreconnectedSpace M.Carrier]
-    (h : Nonempty E.tubes.Index) :
-    ∀ C : ConnectedComponents M.Carrier, E.cutIndices C ≠ ∅ := by
-  obtain ⟨a⟩ := h
-  intro C
-  have hmem : E.tubes.tube a (sphereBasePoint, ⟨0, by norm_num⟩) ∈
-      ClosedOrientedManifold.componentSet M C := by
-    rw [ClosedOrientedManifold.mem_componentSet]
-    exact Subsingleton.elim _ _
-  refine fun hcut => Finset.notMem_empty a ?_
-  exact hcut ▸ (E.mem_cutIndices_iff_exists_tube_mem_componentSet C a).mpr ⟨_, hmem⟩
-
 theorem not_isEmpty_index_of_forall_cutIndices_ne_empty
     (h : ∀ C : ConnectedComponents M.Carrier, E.cutIndices C ≠ ∅) :
     Nonempty E.tubes.Index := by

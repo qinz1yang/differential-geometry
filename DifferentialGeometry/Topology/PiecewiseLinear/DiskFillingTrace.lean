@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnClosure
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellRelativeOrientation
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingDiskPair
@@ -11,37 +13,12 @@ open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-theorem IsPLCellOn.isConnected_boundary_sdiff_disk {M : Type*}
-    [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
-    {S B D J : Set M} (hS : IsPLCellOn 3 S B) (hD : IsPLCellOn 2 D J) (hDB : D ⊆ B) :
-    IsConnected (B \ D) := by
-  obtain ⟨P, r, u, hr, hu, -, hB⟩ := hS
-  have hP : IsPLBall 3 P := ⟨r, hr⟩
-  have hfront : frontier P ⊆ P := hP.isPolyhedron.isClosed.frontier_subset
-  rw [hr.image_stdSimplexBoundary_eq_frontier] at hB
-  have hDP : D ⊆ u '' P := hDB.trans (hB ▸ image_mono hfront)
-  let δ := Function.invFunOn u P '' D
-  obtain ⟨q, hq, -⟩ := hD.exists_isPLHomeomorphOn_invFunOn hu hDP
-  have hδS : δ ⊆ frontier P := by
-    rintro _ ⟨x, hx, rfl⟩
-    obtain ⟨z, hz, rfl⟩ : x ∈ u '' frontier P := hB ▸ hDB hx
-    rw [hu.injOn.leftInvOn_invFunOn (hfront hz)]
-    exact hz
-  have hback : u '' δ = D := by
-    rw [image_image]
-    exact (image_congr fun x hx => hu.injOn.bijOn_image.invOn_invFunOn.2 (hDP hx)).trans
-      (image_id' D)
-  have hconn := (hP.isPLSphere_frontier.isConnected_sdiff_of_isPLBall_two ⟨q, hq⟩ hδS).image u
-    (hu.continuousOn.mono (sdiff_subset.trans hfront))
-  rw [(hu.injOn.mono hfront).image_sdiff_subset hδS, hback, ← hB] at hconn
-  exact hconn
-
 theorem IsPLCellOn.inter_eq_disk_of_frontier_inter_subset {M : Type*}
     [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     {S B C F J : Set M} (hS : IsPLCellOn 3 S B) (hF : IsPLCellOn 2 F J)
     (hFB : F ⊆ B) (hFC : F ⊆ C) (hfront : frontier C ∩ B ⊆ F)
     (houtside : (B \ C).Nonempty) : B ∩ C = F := by
-  have hconn := (hS.isConnected_boundary_sdiff_disk hF hFB).isPreconnected
+  have hconn := (hS.isConnected_boundary_sdiff_of_isPLCellOn hF hFB).isPreconnected
   have havoid : Disjoint (B \ F) (frontier Cᶜ) := by
     rw [frontier_compl]
     exact disjoint_left.mpr fun _ hx hxC => hx.2 (hfront ⟨hxC, hx.1⟩)

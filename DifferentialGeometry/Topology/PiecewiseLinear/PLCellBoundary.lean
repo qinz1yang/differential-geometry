@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellIntersectionBoundary
 
 @[expose] public section
@@ -24,7 +25,7 @@ private theorem IsPLCellOn.threeCell_subset_closure_interior {S B : Set M}
 theorem IsPLCellOn.inter_subset_boundaries_of_lt [T2Space M]
     {A AB B BB D : Set M} {d : ℕ} (hA : IsPLCellOn 3 A AB) (hB : IsPLCellOn 3 B BB)
     (hI : IsPLCellOn d (A ∩ B) D) (hd : d < 3) : A ∩ B ⊆ AB ∩ BB := by
-  have hIempty := hI.interior_eq_empty_of_lt_three hd
+  have hIempty := hI.interior_eq_empty_of_lt hd
   intro x hx
   rw [hA.boundary_eq_frontier, hB.boundary_eq_frontier,
     hA.isCompact.isClosed.frontier_eq, hB.isCompact.isClosed.frontier_eq]

@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellCapDeletion
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellInterior
 
 @[expose] public section
 
@@ -15,19 +16,12 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
 
-theorem IsPLCellOn.interior_eq_empty_of_lt_three {d : ℕ} {C B : Set M}
-    (hC : IsPLCellOn d C B) (hd : d < 3) : interior C = ∅ := by
-  obtain ⟨P, r, u, hr, hu, rfl, -⟩ := hC
-  rw [← hu.image_interior]
-  have hP : IsPLBall d P := ⟨r, hr⟩
-  rw [hP.interior_eq_empty_of_lt_finrank (by simpa using hd), image_empty]
-
 theorem IsPLCellOn.inter_subset_boundary_of_isPLCellOn
     {C CB D DB I : Set M} (hC : IsPLCellOn 3 C CB) (hD : IsPLCellOn 3 D DB)
     (hI : IsPLCellOn 2 (C ∩ D) I) : C ∩ D ⊆ CB := by
   have hdis : interior C ∩ interior D = ∅ := by
     rw [← interior_inter]
-    exact hI.interior_eq_empty_of_lt_three (by decide)
+    exact hI.interior_eq_empty_of_lt (by decide)
   intro x hx
   by_contra hxB
   have hxint : x ∈ interior C := hC.sdiff_boundary_eq_interior.subset ⟨hx.1, hxB⟩

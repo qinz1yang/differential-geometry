@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Combinatorics.FinTwo
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryOrientedQuotient
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryPresentation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryShrink
@@ -277,7 +278,7 @@ def plugHostPort : Fin 3 ≃ ((plugTorus OC hOC hδ hδ1 hs hex hpatch O ho)).Ow
     · change Fin 1 at m
       obtain rfl : m = 0 := Subsingleton.elim m 0
       rfl
-    · rcases ConeFilling.fin_two_cases e with rfl | rfl <;> rfl
+    · rcases Fin.eq_zero_or_eq_one e with rfl | rfl <;> rfl
 
 def plugSolidPort : Fin 1 ≃ ((plugTorus OC hOC hδ hδ1 hs hex hpatch O ho)).OwnedSide ⟨1,
   by change 1 < 2; decide⟩ where

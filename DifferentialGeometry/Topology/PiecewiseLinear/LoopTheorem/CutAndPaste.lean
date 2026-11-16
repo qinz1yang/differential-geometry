@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Tactic.Group
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryBranchCrosscut
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryWordElimination
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CellGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
 
@@ -3252,13 +3253,6 @@ theorem four_path_mul_conj_inv_mul_factorization
         (u⁻¹ * t * u)⁻¹) := by
   group
 
-theorem not_mem_or_not_mem_of_four_path_factorization
-    {G : Type*} [Group G] (N : Subgroup G) [N.Normal]
-    {s t u p : G} (hN : s * t * u * p ∉ N) :
-    s * u ∉ N ∨ s * t⁻¹ * u * p⁻¹ ∉ N := by
-  apply not_mem_or_not_mem_of_eq_mul_conj_inv_mul N
-    (four_path_mul_conj_inv_mul_factorization s t u p) hN
-
 open Classical in
 theorem not_loopClassMeets_or_not_loopClassMeets_of_four_path_factorization
     {X : Type u} [TopologicalSpace X] [PathConnectedSpace X]
@@ -3282,7 +3276,7 @@ theorem not_loopClassMeets_or_not_loopClassMeets_of_four_path_factorization
   have hproduct : s * t * u * p ∉ N := by
     rw [← hword]
     exact hrep
-  have hsplit := not_mem_or_not_mem_of_four_path_factorization N hproduct
+  have hsplit := BoundaryWordElimination.notMem_or_notMem_of_caseFour hproduct
   exact hsplit.imp
     (fun h => (not_loopClassMeets_iff_loopRepresentativeAlong_not_mem
       L₁ x N q₁).mpr (by rw [hword₁]; exact h))

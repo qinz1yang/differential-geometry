@@ -9,6 +9,7 @@ public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.NatEmbedding
 public import DifferentialGeometry.Topology.Connected.BicollarComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellCapDeletion
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchNestedDescent
 
 @[expose] public section
@@ -16,14 +17,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBr
 open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
-
-theorem IsPLCellOn.isConnected_interior_three {M : Type*} [TopologicalSpace M]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] {S B : Set M} (h : IsPLCellOn 3 S B) :
-    IsConnected (interior S) := by
-  obtain ⟨P, r, u, hr, hu, rfl, -⟩ := h
-  rw [← hu.image_interior]
-  exact (isConnected_interior_of_isPLBall (show IsPLBall 3 P from ⟨r, hr⟩)).image u
-    (hu.continuousOn.mono interior_subset)
 
 theorem IsPLCellOn.frontier_inter_interior_nonempty {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] {S B C : Set M}
@@ -43,7 +36,7 @@ theorem IsPLCellOn.frontier_inter_interior_nonempty {M : Type*} [TopologicalSpac
       by_contra hzi
       exact hne ⟨z, by rw [hC.frontier_eq]; exact ⟨hzC, hzi⟩, hzS⟩
     · exact Or.inr hzC
-  have hsub := h.isConnected_interior_three.isPreconnected.subset_left_of_subset_union
+  have hsub := h.isConnected_interior.isPreconnected.subset_left_of_subset_union
     isOpen_interior hC.isOpen_compl
     (disjoint_compl_right.mono_left interior_subset) hcover ⟨a, haS, haC⟩
   exact hbC (interior_subset (hsub hbS))

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Combinatorics.FinTwo
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledGluing
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
@@ -590,7 +591,7 @@ def productPort : Fin 3 ≃ c.filledPresentation.{u}.OwnedSide 0 where
       exact absurd h (by decide)
     · obtain rfl : m = 0 := Subsingleton.elim m 0
       rfl
-    · rcases fin_two_cases e with rfl | rfl <;> rfl
+    · rcases Fin.eq_zero_or_eq_one e with rfl | rfl <;> rfl
 
 def productTrivialization :
     (planarSet.{u} 3 × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1), 𝓡∂ 3⟯
@@ -681,7 +682,7 @@ def pieceEquiv (hp : 2 ≤ c.p) :
       subst hm
       rfl
   right_inv i := by
-    rcases fin_two_cases i with rfl | rfl <;> rfl
+    rcases Fin.eq_zero_or_eq_one i with rfl | rfl <;> rfl
 
 def portEquiv (hp : 2 ≤ c.p) :
     Fin (oneConeData c.p c.q hp c.gcd_eq_one).ports ⊕
@@ -691,7 +692,7 @@ def portEquiv (hp : 2 ≤ c.p) :
   invFun j := if j = 1 then .inr ⟨0, Nat.one_pos⟩ else if j = 0 then .inl 0 else .inl 1
   left_inv o := by
     rcases o with r | m
-    · rcases fin_two_cases r with rfl | rfl <;> rfl
+    · rcases Fin.eq_zero_or_eq_one r with rfl | rfl <;> rfl
     · have hm : m = ⟨0, Nat.one_pos⟩ := Fin.ext (c.eq_zero_of_fillingCount hp m)
       subst hm
       rfl
@@ -715,7 +716,7 @@ def filledBlock (hp : 2 ≤ c.p) :
   seam := Equiv.refl _
   free := Equiv.refl _
   free_port r := by
-    rcases fin_two_cases r with rfl | rfl <;> rfl
+    rcases Fin.eq_zero_or_eq_one r with rfl | rfl <;> rfl
   filled_port m := congrArg (fun k => Sum.inr (Sum.inl k))
     (Fin.ext (c.eq_zero_of_fillingCount hp m).symm)
   solid_port m := congrArg Sum.inl (Fin.ext (c.eq_zero_of_fillingCount hp m).symm)
