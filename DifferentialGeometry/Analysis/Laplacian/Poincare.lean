@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Elliptic.Poisson
+import DifferentialGeometry.Geometry.Operator.MetricComparison
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
@@ -200,40 +201,6 @@ private theorem gradFun_sub_const (g : SmoothRiemannianMetric I M) {f : M → �
   have h3 : mfderiv I 𝓘(ℝ, ℝ) (fun y => f y - c) x = mfderiv I 𝓘(ℝ, ℝ) f x :=
     h2.trans (sub_zero _)
   simp only [gradFun_def, h3]
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [CompactSpace M] in
-theorem gradFun_inner_le_mul_of_metric_le (g g₀ : SmoothRiemannianMetric I M) {Q : ℝ} (hQ : 0 ≤ Q)
-    (f : M → ℝ) (x : M) (hcomp : ∀ v : TangentSpace I x, g.inner x v v ≤ Q * g₀.inner x v v) :
-    g₀.inner x (gradFun (I := I) g₀ f x) (gradFun (I := I) g₀ f x) ≤
-      Q * g.inner x (gradFun (I := I) g f x) (gradFun (I := I) g f x) := by
-  set X := gradFun (I := I) g₀ f x
-  set Y := gradFun (I := I) g f x
-  have hXX : g₀.inner x X X = g.inner x Y X := by
-    rw [inner_gradFun (I := I) g₀ f x X, inner_gradFun (I := I) g f x X]
-  have hnn : ∀ (q : SmoothRiemannianMetric I M) (v : TangentSpace I x), 0 ≤ q.inner x v v := by
-    intro q v
-    by_cases hv : v = 0
-    · subst hv; simp
-    · exact (q.pos x v hv).le
-  have hcs := DifferentialGeometry.Geometry.Riemannian.abs_inner_le_sqrt_mul_sqrt (I := I) g x Y X
-  set A := g₀.inner x X X
-  set B := g.inner x Y Y
-  have hA := hnn g₀ X
-  have hB := hnn g Y
-  have hXg : g.inner x X X ≤ Q * A := hcomp X
-  have h1 : A ≤ Real.sqrt B * Real.sqrt (Q * A) := by
-    calc A = g.inner x Y X := hXX
-      _ ≤ |g.inner x Y X| := le_abs_self _
-      _ ≤ Real.sqrt B * Real.sqrt (g.inner x X X) := hcs
-      _ ≤ Real.sqrt B * Real.sqrt (Q * A) :=
-          mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hXg) (Real.sqrt_nonneg _)
-  have h2 : A ^ 2 ≤ B * (Q * A) := by
-    have := mul_self_le_mul_self hA h1
-    rwa [mul_mul_mul_comm, Real.mul_self_sqrt hB, Real.mul_self_sqrt (mul_nonneg hQ hA),
-      ← sq] at this
-  by_cases hA0 : A = 0
-  · rw [hA0]; exact mul_nonneg hQ hB
-  · have hApos : 0 < A := lt_of_le_of_ne hA (Ne.symm hA0)
-    nlinarith
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem integral_le_of_volumeDensity (g₀ g : SmoothRiemannianMetric I M) {Q : ℝ}
     (hQ : 0 < Q) (hcomp : ∀ x : M, ∀ v : TangentSpace I x, g.inner x v v ≤ Q * g₀.inner x v v)
@@ -373,7 +340,8 @@ theorem exists_poincare_const_of_uniformly_equivalent [ConnectedSpace M]
     refine integral_mono (hint g₀ (hgcont g₀)) (hint g₀ (continuous_const.mul hcont'))
       fun x => ?_
     simp only [energy, grad_g_apply]
-    exact gradFun_inner_le_mul_of_metric_le (I := I) g g₀ hΛ'0.le u x (hup x)
+    exact DifferentialGeometry.Geometry.Operator.inner_gradFun_le_of_metric_lower_bound
+      g g₀ u x Λ' (hup x)
   have hstep5 : (∫ x, energy g x ∂μ₀) ≤
       D * ∫ x, energy g x ∂μ :=
     integral_le_of_volumeDensity (I := I) g g₀ hΛ'0 hdown hcont' (hgnn g)

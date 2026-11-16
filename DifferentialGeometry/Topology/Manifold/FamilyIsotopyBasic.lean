@@ -23,12 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem isInvertible_of_injective {A : (ℝ × E) →L[ℝ] (ℝ × E)} (h : Function.Injective A) :
-    A.IsInvertible := by
-  have hs : Function.Surjective A := LinearMap.injective_iff_surjective.mp h
-  exact ⟨ContinuousLinearEquiv.ofBijective A (LinearMap.ker_eq_bot.mpr h)
-    (LinearMap.range_eq_top.mpr hs), rfl⟩
-
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ N] [IsManifold I ∞ M] in
 theorem mfderiv_slice {F : ℝ × N → M} {t : ℝ} {x : N}
     (hF : MDifferentiableAt (𝓘(ℝ, ℝ).prod I) I F (t, x)) :

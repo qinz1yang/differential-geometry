@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Normed.LinearMap
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.BufferedEmbedding
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
@@ -177,6 +178,6 @@ theorem isLocalDiffeomorphOn_of_injective_fderiv {E : Type*} [NormedAddCommGroup
   apply hf.contMDiffOn.isLocalDiffeomorphOn_of_isInvertible_mfderiv hS (by simp)
   intro x hx
   rw [mfderiv_eq_fderiv]
-  exact DifferentialGeometry.Geometry.Collapse.FiniteCategory.isInvertible_of_injective_endo (hd x hx)
+  exact ContinuousLinearMap.isInvertible_of_injective (hd x hx)
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

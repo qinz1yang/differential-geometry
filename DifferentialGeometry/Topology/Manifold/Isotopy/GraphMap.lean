@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Analysis.Normed.LinearMap
 public import DifferentialGeometry.Topology.Manifold.InverseFunction
 
 @[expose] public section
@@ -20,12 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-private theorem isInvertible_of_injective {A : (ℝ × E) →L[ℝ] (ℝ × E)} (h : Function.Injective A) :
-    A.IsInvertible := by
-  have hs : Function.Surjective A := LinearMap.injective_iff_surjective.mp h
-  exact ⟨ContinuousLinearEquiv.ofBijective A (LinearMap.ker_eq_bot.mpr h)
-    (LinearMap.range_eq_top.mpr hs), rfl⟩
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ N] [IsManifold I ∞ M] in
 private theorem mfderiv_slice {F : ℝ × N → M} {t : ℝ} {x : N}
@@ -59,7 +54,7 @@ theorem isLocalDiffeomorphAt_graphMap {F : ℝ × N → M} {J : Set ℝ} {U : Se
     rw [mfderiv_fst] at this
     exact this
   rw [hder]
-  apply isInvertible_of_injective
+  refine ContinuousLinearMap.isInvertible_of_injective (E := ℝ × E) ?_
   intro v w hvw
   have hvw' : (v.1, mfderiv (𝓘(ℝ, ℝ).prod I) I F p v) = (w.1, mfderiv (𝓘(ℝ, ℝ).prod I) I F p w) :=
     hvw

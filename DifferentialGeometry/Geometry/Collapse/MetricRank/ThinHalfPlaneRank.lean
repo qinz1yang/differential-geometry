@@ -23,9 +23,11 @@ variable {X : Type u} [MetricSpace X] {p : X} {δ β : ℝ} {Z : Type w} [Metric
 theorem exists_splitting_of_thin_halfplane {a : HP}
     (f : KleinerLottApprox p (WithLp.toLp 2 (a, z)) δ) (hβ : 2 * δ ≤ β) (hβ1 : β < 1) :
     HasEuclideanSplitting.{u, w} p 1 β := by
-  refine HasEuclideanSplitting.relax ?_ hβ hβ1
-  exact ⟨WithLp 2 (HR × Z), inferInstance, WithLp.toLp 2 ((⟨a.1 1, a.2⟩ : HR), z),
-    ⟨f.transportTo (halfPlaneNestedIso a) (halfPlaneNestedIso_apply_base a z)⟩⟩
+  let e : HP ≃ᵢ WithLp 2 (EuclideanSpace ℝ (Fin 1) × HR) :=
+    halfPlaneSplitIso.trans
+      (prodCongrLeft (IsometryEquiv.subRight (halfPlaneSplitIso a).fst))
+  have hea : (e a).fst = 0 := sub_self (halfPlaneSplitIso a).fst
+  exact exists_splitting_of_product_factor 1 e hea f hβ hβ1
 
 end Splitting
 

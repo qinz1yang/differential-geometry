@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Normed.LinearMap
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelBall
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelSphere
 public import DifferentialGeometry.Topology.ThreeManifold.SolidTorus.CliffordModel
@@ -21,15 +22,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable {ε : ℝ}
 
-theorem isInvertible_of_injective_of_finrank_eq {E F : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [FiniteDimensional ℝ F] (hEF : Module.finrank ℝ E = Module.finrank ℝ F) {A : E →L[ℝ] F}
-    (hA : Injective A) : A.IsInvertible :=
-  ⟨ContinuousLinearEquiv.ofBijective A (LinearMap.ker_eq_bot.mpr hA)
-    (LinearMap.range_eq_top.mpr
-      ((LinearMap.injective_iff_surjective_of_finrank_eq_finrank hEF
-        (f := (A : E →ₗ[ℝ] F))).mp hA)), rfl⟩
-
 theorem isLocalDiffeomorphOn_of_injective_fderiv' {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     [FiniteDimensional ℝ F] (hEF : Module.finrank ℝ E = Module.finrank ℝ F) {f : E → F}
@@ -39,7 +31,7 @@ theorem isLocalDiffeomorphOn_of_injective_fderiv' {E F : Type*} [NormedAddCommGr
   apply hf.contMDiffOn.isLocalDiffeomorphOn_of_isInvertible_mfderiv hS (by simp)
   intro x hx
   rw [mfderiv_eq_fderiv]
-  exact isInvertible_of_injective_of_finrank_eq hEF (hd x hx)
+  exact ContinuousLinearMap.isInvertible_of_injective_of_finrank_eq hEF (hd x hx)
 
 theorem modelSphere_injOn_slab {len : ℕ} (hlen : 0 < len) (a : ℝ) :
     InjOn (cliffordParametrization.{u} len) (modelSlab len a) := by

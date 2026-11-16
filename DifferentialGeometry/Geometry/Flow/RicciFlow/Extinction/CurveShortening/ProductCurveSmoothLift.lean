@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Normed.LinearMap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductCoveringMap
 public import DifferentialGeometry.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Algebra.CharZero.Defs
@@ -48,30 +49,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem isInvertible_of_injective_real (f : ℝ →L[ℝ] ℝ)
-    (hf : Function.Injective f) : f.IsInvertible := by
-  have hf1 : f 1 ≠ 0 := by
-    intro h
-    refine one_ne_zero (hf ?_)
-    rw [h, map_zero]
-  refine ContinuousLinearMap.IsInvertible.of_inverse
-    (g := (f 1)⁻¹ • ContinuousLinearMap.id ℝ ℝ) ?_ ?_
-  · refine ContinuousLinearMap.ext fun x => ?_
-    have hx : ∀ y : ℝ, f y = y * f 1 := fun y => by
-      simpa [smul_eq_mul] using f.map_smul y (1 : ℝ)
-    have hgy : ∀ y : ℝ, ((f 1)⁻¹ • ContinuousLinearMap.id ℝ ℝ) y = (f 1)⁻¹ * y :=
-      fun y => rfl
-    rw [ContinuousLinearMap.comp_apply, hgy, hx ((f 1)⁻¹ * x),
-      ContinuousLinearMap.id_apply]
-    field_simp
-  · refine ContinuousLinearMap.ext fun x => ?_
-    have hx : ∀ y : ℝ, f y = y * f 1 := fun y => by
-      simpa [smul_eq_mul] using f.map_smul y (1 : ℝ)
-    have hgy : ∀ y : ℝ, ((f 1)⁻¹ • ContinuousLinearMap.id ℝ ℝ) y = (f 1)⁻¹ * y :=
-      fun y => rfl
-    rw [ContinuousLinearMap.comp_apply, hx x, hgy, ContinuousLinearMap.id_apply]
-    field_simp
-
 theorem isLocalDiffeomorphAt_addCircle_coe (t : ℝ) :
     IsLocalDiffeomorphAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞
       (fun s : ℝ => (s : AddCircle (1 : ℝ))) t := by
@@ -91,7 +68,7 @@ theorem isLocalDiffeomorphAt_addCircle_coe (t : ℝ) :
         mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s : ℝ => (s : AddCircle (1 : ℝ))) y := by
       rw [hmd.mfderiv_abuse, ModelWithCorners.Boundaryless.range_eq_univ, fderivWithin_univ]
     rw [hderiv]
-    exact isInvertible_of_injective_real _
+    exact ContinuousLinearMap.isInvertible_of_injective
       (AddCircle.bijective_mfderiv_coe y).1
   obtain ⟨Φ, htΦ, -, hEq⟩ :=
     DifferentialGeometry.Coordinates.exists_partialDiffeomorph_of_contMDiffOn_infty

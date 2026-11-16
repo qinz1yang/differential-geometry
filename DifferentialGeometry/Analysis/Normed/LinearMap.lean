@@ -1,6 +1,8 @@
 module
 
 public import Mathlib.Analysis.Normed.Field.Basic
+public import Mathlib.Analysis.Normed.Module.ContinuousInverse
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.Normed.Operator.Basic
 
 @[expose] public section
@@ -29,5 +31,21 @@ theorem eq_zero_or_injective_of_norm_le_mul_norm (A : E →L[K] F) (H : ℝ)
   have h := hcomp z (c • (u - v)) hc'
   rw [map_smul, hwA, smul_zero, norm_zero, mul_zero] at h
   exact norm_eq_zero.mp (le_antisymm h (norm_nonneg _))
+
+theorem isInvertible_of_injective_of_finrank_eq
+    {K E F : Type*} [NontriviallyNormedField K] [CompleteSpace K]
+    [NormedAddCommGroup E] [NormedSpace K E] [FiniteDimensional K E]
+    [NormedAddCommGroup F] [NormedSpace K F] [FiniteDimensional K F]
+    (hEF : Module.finrank K E = Module.finrank K F)
+    {A : E →L[K] F} (hA : Function.Injective A) : A.IsInvertible :=
+  ⟨(LinearEquiv.ofBijective (A : E →ₗ[K] F)
+    ⟨hA, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hEF
+      (f := (A : E →ₗ[K] F))).mp hA⟩).toContinuousLinearEquiv, by ext x; rfl⟩
+
+theorem isInvertible_of_injective
+    {K E : Type*} [NontriviallyNormedField K] [CompleteSpace K]
+    [NormedAddCommGroup E] [NormedSpace K E] [FiniteDimensional K E]
+    {A : E →L[K] E} (hA : Function.Injective A) : A.IsInvertible :=
+  isInvertible_of_injective_of_finrank_eq rfl hA
 
 end ContinuousLinearMap

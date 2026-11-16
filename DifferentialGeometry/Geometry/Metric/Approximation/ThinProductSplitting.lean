@@ -52,6 +52,19 @@ theorem exists_splitting_of_product (k : ℕ) (e : A ≃ᵢ EuclideanSpace ℝ (
       (by rw [prodCongrLeft_apply, hea])⟩⟩
   exact h.relax hβ hβ1
 
+theorem exists_splitting_of_product_factor {B : Type w} [MetricSpace B]
+    (k : ℕ) (e : A ≃ᵢ WithLp 2 (EuclideanSpace ℝ (Fin k) × B)) (hea : (e a).fst = 0)
+    (f : KleinerLottApprox p (WithLp.toLp 2 (a, z)) δ) (hβ : 2 * δ ≤ β) (hβ1 : β < 1) :
+    HasEuclideanSplitting.{u, max w v} p k β := by
+  have h : HasEuclideanSplitting.{u, max w v} p k δ :=
+    ⟨WithLp 2 (B × Z), inferInstance, WithLp.toLp 2 ((e a).snd, z),
+      ⟨f.transportTo ((prodCongrLeft e).trans prodAssocIso)
+        (by
+          rw [IsometryEquiv.trans_apply, prodCongrLeft_apply]
+          change WithLp.toLp 2 ((e a).fst, WithLp.toLp 2 ((e a).snd, z)) = _
+          rw [hea])⟩⟩
+  exact h.relax hβ hβ1
+
 end Splitting
 
 end DifferentialGeometry.MetricGeometry
