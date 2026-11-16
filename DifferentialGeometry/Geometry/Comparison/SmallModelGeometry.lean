@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivati
 public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormRestriction
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Sectional
 public import DifferentialGeometry.Topology.Manifold.SmallTransport
+public import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
 
 @[expose] public section
 

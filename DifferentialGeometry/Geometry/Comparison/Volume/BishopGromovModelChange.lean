@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectio
 public import DifferentialGeometry.Geometry.Curvature.RicciPullback
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 public import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
+public import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
 
 @[expose] public section
 

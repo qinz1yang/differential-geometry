@@ -10,6 +10,7 @@ public import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
 public import Mathlib.Topology.Algebra.ProperAction.Basic
 public import DifferentialGeometry.Geometry.Curvature.Product
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Geometry.Metric.Product.Completeness
 import all DifferentialGeometry.Geometry.Comparison.LineSplitting
 
 @[expose] public section

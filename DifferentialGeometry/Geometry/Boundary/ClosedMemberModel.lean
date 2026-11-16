@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormRestr
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Sectional
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 public import DifferentialGeometry.Topology.Manifold.SmallTransport
+public import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
+public import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 
 @[expose] public section
 

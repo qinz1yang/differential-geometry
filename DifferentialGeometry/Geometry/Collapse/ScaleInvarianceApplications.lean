@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
 public import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
 @[expose] public section
 

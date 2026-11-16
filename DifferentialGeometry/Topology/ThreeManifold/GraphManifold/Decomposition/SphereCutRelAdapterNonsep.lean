@@ -383,7 +383,7 @@ theorem exists_nonseparatingPlacement (W : CompactCarrier.{u})
   have hB₀c : IsCompact (c₀' '' closedBall 0 2) :=
     (isCompact_closedBall 0 2).image_of_continuousOn (c₀'.contMDiffOn_toFun.continuousOn.mono hc₀')
   let V : TopologicalSpace.Opens X.Q.Carrier := ⟨(c₀' '' closedBall 0 2)ᶜ, hB₀c.isClosed.isOpen_compl⟩
-  have hVconn : ConnectedSpace V := Manifold.connectedSpace_compl_closedBall_image c₀' hc₀'
+  have hVconn : ConnectedSpace V := Manifold.connectedSpace_compl_closedBall_image (n := 3) (by norm_num) c₀' hc₀'
   have hB₀tube : c₀' '' closedBall 0 2 ⊆ φ₀ '' {p | ‖p.1.down‖ ≤ 1} := by
     rintro _ ⟨x, hx, rfl⟩
     rw [← hle₀]

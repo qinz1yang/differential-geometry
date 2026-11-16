@@ -24,10 +24,10 @@ theorem exists_modelBlock_derivative_bounds (E : Type*) [NormedAddCommGroup E] [
     ∃ P : ℝ, 1 ≤ P ∧ ∀ (s₀ R : ℝ) (A : E →L[ℝ] ℝ) (z₀ z : E), 0 < R → ‖A‖ ≤ 1 →
       ‖fderiv ℝ (Analysis.boundaryModel s₀ R A z₀) z‖ ≤ P ∧
         ‖fderiv ℝ (fderiv ℝ (Analysis.boundaryModel s₀ R A z₀)) z‖ ≤ R * P := by
-  obtain ⟨P, hP1, hP, hP'⟩ := exists_boundaryBlock_deriv_bounds
+  obtain ⟨P, hP1, hP, hP'⟩ := exists_boundaryBlock_derivative_bounds
   exact ⟨P, hP1, fun s₀ R A z₀ z hR hA =>
-    ⟨norm_fderiv_modelBlock_le s₀ hR.ne' hA hP z₀ z,
-      norm_fderiv_fderiv_modelBlock_le s₀ hR hA hP' z₀ z⟩⟩
+    ⟨norm_fderiv_boundaryModel_le hP s₀ hR.ne' hA z₀ z,
+      norm_fderiv_fderiv_boundaryModel_le hP' s₀ hR hA z₀ z⟩⟩
 
 theorem subsingleton_supports_meeting_reference_ball {X ι : Type*} [PseudoMetricSpace X]
     (S : ι → Set X) (hsep : ∀ i j, i ≠ j → ∀ x ∈ S i, ∀ y ∈ S j, 1 ≤ dist x y)

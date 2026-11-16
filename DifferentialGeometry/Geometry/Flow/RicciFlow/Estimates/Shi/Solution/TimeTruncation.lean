@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Parabolic.Bernstein.Truncation
+public import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 @[expose] public section
 

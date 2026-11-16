@@ -32,7 +32,7 @@ variable [VectorBundle Real E (TangentSpace I : M → Type _)]
 
 def TowerNormGradUpTo
     {G : MetricConnectionFamily (I := I) (M := M) Real}
-    (B : BernsteinTower.Tower.Tower (I := I) G) (m : Nat) : Prop :=
+    (B : BernsteinTower.Tower (I := I) G) (m : Nat) : Prop :=
   ∀ k : Nat, k ≤ m → ∀ t : Real, t ∈ Set.Icc 0 B.T → 0 < t → ∀ x : M,
     (G.metric t).inner x
         (gradientFun (I := I) (G.metric t) (B.w k t) x)
@@ -41,7 +41,7 @@ def TowerNormGradUpTo
 
 def TowerNormGradOn
     {G : MetricConnectionFamily (I := I) (M := M) Real}
-    (B : BernsteinTower.Tower.Tower (I := I) G) : Prop :=
+    (B : BernsteinTower.Tower (I := I) G) : Prop :=
   ∀ m : Nat, TowerNormGradUpTo (I := I) B m
 
 namespace TowerNormGradOn
@@ -50,7 +50,7 @@ omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M]
   [T2Space M] in
 theorem upTo
     {G : MetricConnectionFamily (I := I) (M := M) Real}
-    {B : BernsteinTower.Tower.Tower (I := I) G}
+    {B : BernsteinTower.Tower (I := I) G}
     (h : TowerNormGradOn (I := I) B) (m : Nat) :
     TowerNormGradUpTo (I := I) B m :=
   h m
@@ -63,7 +63,7 @@ omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M]
   [T2Space M] in
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.ParabolicCutoffSequence.cross_le
     {G : MetricConnectionFamily (I := I) (M := M) Real}
-    (B : BernsteinTower.Tower.Tower (I := I) G)
+    (B : BernsteinTower.Tower (I := I) G)
     (cut : ParabolicCutoffSequence (I := I) G B.T)
     {m n k : Nat} (hgrad : TowerNormGradUpTo (I := I) B m) (hk : k ≤ m)
     {t : Real} (ht : t ∈ Set.Icc 0 B.T) (htpos : 0 < t) (x : M) :
@@ -115,7 +115,7 @@ omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M]
   [T2Space M] in
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.ParabolicCutoffSequence.pow_cross_le
     {G : MetricConnectionFamily (I := I) (M := M) Real}
-    (B : BernsteinTower.Tower.Tower (I := I) G)
+    (B : BernsteinTower.Tower (I := I) G)
     (cut : ParabolicCutoffSequence (I := I) G B.T)
     {m n k p : Nat} (hgrad : TowerNormGradUpTo (I := I) B m) (hk : k ≤ m)
     {t : Real} (ht : t ∈ Set.Icc 0 B.T) (htpos : 0 < t) (x : M) :
@@ -187,7 +187,7 @@ omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M]
   [T2Space M] in
 private theorem support_pow_cross
     {G : MetricConnectionFamily (I := I) (M := M) Real}
-    (B : BernsteinTower.Tower.Tower (I := I) G)
+    (B : BernsteinTower.Tower (I := I) G)
     {m k p : Nat} (hgrad : TowerNormGradUpTo (I := I) B m) (hk : k ≤ m)
     {eps t : Real} {chi : Real → M → Real} {x : M}
     (support : ParabolicCutoffLowerSupportAt (I := I) G B.T eps chi t x)
@@ -214,7 +214,7 @@ private theorem support_pow_cross
 
 private noncomputable def GfunLocal
     {G : MetricConnectionFamily (I := I) (M := M) Real}
-    (B : BernsteinTower.Tower.Tower (I := I) G)
+    (B : BernsteinTower.Tower (I := I) G)
     (q : Real → M → Real) (m : Nat) (t : Real) (x : M) : Real :=
   ∑ i ∈ Finset.range (m + 1),
     BernsteinTower.Tower.Gcoef (I := I) B m i * t ^ i *
@@ -222,7 +222,7 @@ private noncomputable def GfunLocal
 
 noncomputable def GfunCut
     {G : MetricConnectionFamily (I := I) (M := M) Real}
-    (B : BernsteinTower.Tower.Tower (I := I) G)
+    (B : BernsteinTower.Tower (I := I) G)
     (cut : ParabolicCutoffSequence (I := I) G B.T)
     (m n : Nat) (t : Real) (x : M) : Real :=
   ∑ i ∈ Finset.range (m + 1),
@@ -233,7 +233,7 @@ omit [SigmaCompactSpace M]
   [T2Space M] in
 theorem GfunCut_nonneg
     {G : MetricConnectionFamily (I := I) (M := M) Real}
-    (B : BernsteinTower.Tower.Tower (I := I) G)
+    (B : BernsteinTower.Tower (I := I) G)
     (cut : ParabolicCutoffSequence (I := I) G B.T)
     (m n : Nat) {t : Real} (ht : t ∈ Set.Icc 0 B.T) (x : M) :
     0 ≤ GfunCut (I := I) B cut m n t x := by
@@ -252,7 +252,7 @@ omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M]
   [T2Space M] in
 @[simp] theorem GfunCut_zero
     {G : MetricConnectionFamily (I := I) (M := M) Real}
-    (B : BernsteinTower.Tower.Tower (I := I) G)
+    (B : BernsteinTower.Tower (I := I) G)
     (cut : ParabolicCutoffSequence (I := I) G B.T)
     {m n : Nat} {t : Real} {x : M}
     (hchi : cut.chi n t x = 0) :
@@ -263,7 +263,7 @@ omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M]
   [T2Space M] in
 theorem GfunCut_off
     {G : MetricConnectionFamily (I := I) (M := M) Real}
-    (B : BernsteinTower.Tower.Tower (I := I) G)
+    (B : BernsteinTower.Tower (I := I) G)
     (cut : ParabolicCutoffSequence (I := I) G B.T)
     (m n : Nat) {t : Real} (ht : t ∈ Set.Icc 0 B.T)
     {x : M} (hx : x ∉ cut.support n) :
@@ -274,7 +274,7 @@ omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M]
   [T2Space M] in
 theorem GfunCut_cont
     {G : MetricConnectionFamily (I := I) (M := M) Real}
-    (B : BernsteinTower.Tower.Tower (I := I) G)
+    (B : BernsteinTower.Tower (I := I) G)
     (cut : ParabolicCutoffSequence (I := I) G B.T)
     (m n : Nat) :
     ContinuousOn (fun p : Real × M => GfunCut (I := I) B cut m n p.1 p.2)
@@ -294,7 +294,7 @@ omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M]
   [T2Space M] in
 theorem GfunCut_one
     {G : MetricConnectionFamily (I := I) (M := M) Real}
-    (B : BernsteinTower.Tower.Tower (I := I) G)
+    (B : BernsteinTower.Tower (I := I) G)
     (cut : ParabolicCutoffSequence (I := I) G B.T)
     {m n : Nat} {t : Real} {x : M}
     (hchi : cut.chi n t x = 1) :
@@ -303,7 +303,7 @@ theorem GfunCut_one
 omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem cutWterms_nonpos
     {G : MetricConnectionFamily (I := I) (M := M) Real}
-    (B : BernsteinTower.Tower.Tower (I := I) G)
+    (B : BernsteinTower.Tower (I := I) G)
     {m : Nat} (hm : 1 ≤ m) {t q eps : Real}
     (ht : t ∈ Set.Icc 0 B.T) (x : M)
     (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (he0 : 0 ≤ eps)
@@ -539,7 +539,7 @@ omit [NeZero (Module.finrank Real E)] [CompleteSpace E]
   [SigmaCompactSpace M] [T2Space M] in
 private theorem cutWsum_nonpos
     {G : MetricConnectionFamily (I := I) (M := M) Real}
-    (B : BernsteinTower.Tower.Tower (I := I) G)
+    (B : BernsteinTower.Tower (I := I) G)
     {m : Nat} (hm : 1 ≤ m) {t q eps : Real}
     (ht : t ∈ Set.Icc 0 B.T) (x : M)
     (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (he0 : 0 ≤ eps)
@@ -633,7 +633,7 @@ private theorem cutWsum_nonpos
 omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem supportLevel_le
     {G : MetricConnectionFamily (I := I) (M := M) Real}
-    (B : BernsteinTower.Tower.Tower (I := I) G)
+    (B : BernsteinTower.Tower (I := I) G)
     {m i : Nat} (hgrad : TowerNormGradUpTo (I := I) B m) (hi : i ≤ m)
     {eps t : Real} {chi : Real → M → Real} {x : M}
     (support : ParabolicCutoffLowerSupportAt (I := I) G B.T eps chi t x)
@@ -912,7 +912,7 @@ omit [NeZero (Module.finrank Real E)] [CompleteSpace E]
   [SigmaCompactSpace M] [T2Space M] in
 private theorem cutLevel_le
     {G : MetricConnectionFamily (I := I) (M := M) Real}
-    (B : BernsteinTower.Tower.Tower (I := I) G)
+    (B : BernsteinTower.Tower (I := I) G)
     (cut : ParabolicCutoffSequence (I := I) G B.T)
     {m n i : Nat} (hgrad : TowerNormGradUpTo (I := I) B m) (hi : i ≤ m)
     {t : Real} (ht : t ∈ Set.Icc 0 B.T) (htpos : 0 < t) (x : M)
@@ -952,7 +952,7 @@ omit [NeZero (Module.finrank Real E)] [CompleteSpace E]
   [SigmaCompactSpace M] [T2Space M] in
 private theorem GfunSupport_parabolic_le
     {G : MetricConnectionFamily (I := I) (M := M) Real}
-    (B : BernsteinTower.Tower.Tower (I := I) G)
+    (B : BernsteinTower.Tower (I := I) G)
     {m : Nat} (hm : 1 ≤ m)
     (hgrad : TowerNormGradUpTo (I := I) B m)
     {eps t : Real} {chi : Real → M → Real} {x : M}
@@ -1304,7 +1304,7 @@ omit [NeZero (Module.finrank Real E)] [CompleteSpace E]
   [SigmaCompactSpace M] [T2Space M] in
 theorem GfunCut_parabolic_le
     {G : MetricConnectionFamily (I := I) (M := M) Real}
-    (B : BernsteinTower.Tower.Tower (I := I) G)
+    (B : BernsteinTower.Tower (I := I) G)
     (cut : ParabolicCutoffSequence (I := I) G B.T)
     {m n : Nat} (hm : 1 ≤ m)
     (hgrad : TowerNormGradUpTo (I := I) B m)
@@ -1345,7 +1345,7 @@ omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M]
   [T2Space M] in
 private theorem GfunCut_time_diff
     {G : MetricConnectionFamily (I := I) (M := M) Real}
-    (B : BernsteinTower.Tower.Tower (I := I) G)
+    (B : BernsteinTower.Tower (I := I) G)
     (cut : ParabolicCutoffSequence (I := I) G B.T)
     (m n : Nat) {t : Real} (ht : t ∈ Set.Icc 0 B.T) (htpos : 0 < t)
     (x : M) :
@@ -1386,7 +1386,7 @@ private theorem GfunCut_time_diff
 omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem GfunCut_space_diff
     {G : MetricConnectionFamily (I := I) (M := M) Real}
-    (B : BernsteinTower.Tower.Tower (I := I) G)
+    (B : BernsteinTower.Tower (I := I) G)
     (cut : ParabolicCutoffSequence (I := I) G B.T)
     (m n : Nat) {t : Real} (ht : t ∈ Set.Icc 0 B.T) (htpos : 0 < t)
     (x : M) :
@@ -1419,7 +1419,7 @@ omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M] [T
 omit [NeZero (Module.finrank Real E)] in
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.BernsteinTower.Tower.estimate_cutoff_at
     {G : MetricConnectionFamily (I := I) (M := M) Real}
-    (B : BernsteinTower.Tower.Tower (I := I) G)
+    (B : BernsteinTower.Tower (I := I) G)
     (cut : ParabolicCutoffSequence (I := I) G B.T)
     (m : Nat)
     (hgrad : TowerNormGradUpTo (I := I) B m) :
@@ -1735,7 +1735,7 @@ omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M] [T
 omit [NeZero (Module.finrank Real E)] in
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.BernsteinTower.Tower.estimate_barrier_at
     {G : MetricConnectionFamily (I := I) (M := M) Real}
-    (B : BernsteinTower.Tower.Tower (I := I) G)
+    (B : BernsteinTower.Tower (I := I) G)
     (hcut : ∀ O : M,
       Nonempty (ParabolicBarrierCutoffSequence (I := I) G B.T O))
     (m : Nat)
@@ -2067,7 +2067,7 @@ omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M] [T
 omit [NeZero (Module.finrank Real E)] in
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.BernsteinTower.Tower.estimate_of_cutoff
     {G : MetricConnectionFamily (I := I) (M := M) Real}
-    (B : BernsteinTower.Tower.Tower (I := I) G)
+    (B : BernsteinTower.Tower (I := I) G)
     (cut : ParabolicCutoffSequence (I := I) G B.T)
     (hgrad : TowerNormGradOn (I := I) B) :
     ∀ m : Nat, ∀ t : Real, t ∈ Set.Icc 0 B.T → 0 < t → ∀ x : M,

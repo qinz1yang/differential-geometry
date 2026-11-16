@@ -130,7 +130,7 @@ theorem surfaceFlow_area_bound_main (hdim : Module.finrank ℝ E = 2)
       r ^ 4 * normSq0S (S.family.metric u) y 4 (metricRm04At (S.family.metric u) y) ≤ 1 := by
     intro u hu y
     rw [hwin] at hu
-    rw [Curvature.metricRm_normSq_eq_scalar_sq_of_finrank_two hdim]
+    rw [Curvature.metricRm_normSq_eq_scalar_sq_of_finrank_two _ hdim]
     obtain ⟨h0, h2⟩ := hback u hu y
     have hR2 : metricScalarAt (S.family.metric u) y ^ 2 ≤ (2 * Q) ^ 2 :=
       pow_le_pow_left₀ h0 h2 2

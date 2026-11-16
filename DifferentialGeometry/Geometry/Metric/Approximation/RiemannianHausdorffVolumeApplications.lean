@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 public import DifferentialGeometry.Geometry.Metric.Approximation.LimitVolumeLowerBound
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 
 @[expose] public section
 

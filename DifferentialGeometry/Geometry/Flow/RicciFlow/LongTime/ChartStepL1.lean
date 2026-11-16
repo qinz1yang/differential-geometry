@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.ApproximatesLinearOn
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartJetsL1
 public import DifferentialGeometry.Analysis.Calculus.Inverse.InverseJets
+public import DifferentialGeometry.Geometry.Coordinates.ChartContinuity
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -99,7 +100,7 @@ theorem chart_step (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
   have hKs : (extChartAt (𝓡 3) c).symm '' cthickening τ₀ Kc ⊆ (extChartAt (𝓡 3) c).source := by
     rintro _ ⟨y, hy, rfl⟩
     exact (extChartAt (𝓡 3) c).map_target (hKzW hy).1
-  obtain ⟨θ, hθ, hC0⟩ := chart_C0_of_dist H c hKimg hKs hθ₀'
+  obtain ⟨θ, hθ, hC0⟩ := DifferentialGeometry.Geometry.exists_dist_lt_of_chart_sub_lt H.metric c hKimg hKs hθ₀'
   refine ⟨δ, hδ, θ, hθ, thickening (2 * τ) Kc, isOpen_thickening,
     self_subset_thickening (by positivity) _, fun y hy => (hKzW (hthK _ (by linarith) hy)).1, ?_⟩
   intro U Ψ hWU hΨ hinj herr hdist

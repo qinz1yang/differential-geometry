@@ -264,4 +264,3 @@ theorem ancientKappaThree_reducedCost_two_point
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end
-

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.CovariantTimeNorm
 public import DifferentialGeometry.Geometry.Operator.WeightedLaplacianTensorNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceTracelessHessianEvolution
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciTimeCorrection
 import all DifferentialGeometry.Geometry.Metric.CovariantTimeDerivative
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -91,7 +92,10 @@ theorem surfaceFlow_tracelessHess_normSq_evolution
     have hh : derivWithin (fun r => Mf r x) univ t = Mdot :=
       (hasDerivWithinAt_tensor0S_of_eval (fun r => Mf r x) Mdot univ t hT').derivWithin
         uniqueDiffWithinAt_univ
-    rw [covariantTimeDerivWithin, hh, ricciTimeCorrection_of_finrank_eq_two hdim]
+    rw [covariantTimeDerivWithin, hh, ricciTimeCorrection_eq_smul_of_finrank_two hdim]
+    congr 2
+    rw [Nat.cast_ofNat]
+    ring
   rw [he, hasDerivWithinAt_univ] at hd
   refine hd.congr_deriv ?_
   have hlap : laplacianAt (flowG S) t (fun y => normSq0S g y 2 (Mf t y)) x =

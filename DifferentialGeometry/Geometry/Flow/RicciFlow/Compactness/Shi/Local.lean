@@ -236,7 +236,7 @@ private theorem exists_trunc_tower
         (T% fun y : M ↦ gradientFun (I := I) (G.metric t) (w k t) y) x)
     (top : Nat) (c : Real) (hc : 0 ≤ c)
     (hlevelC : ∀ k : Nat, k ≤ top → levelC k ≤ c) :
-    ∃ B : BernsteinTower.Tower.Tower (I := I) G,
+    ∃ B : BernsteinTower.Tower (I := I) G,
       B.c = c ∧ B.K = K ∧ B.α = aScale ∧ B.T = T ∧
         ∀ k : Nat, k ≤ top → ∀ s : Real, ∀ y : M, B.w k s y = w k s y := by
   classical
@@ -308,7 +308,7 @@ private theorem exists_trunc_tower
             Real.sqrt (w k s y)) := mul_le_mul_of_nonneg_right hc01 hprod
       _ = c₁ * Real.sqrt (w j s y) * Real.sqrt (w (k - j) s y) *
             Real.sqrt (w k s y) := by ring
-  let B : BernsteinTower.Tower.Tower (I := I) G :=
+  let B : BernsteinTower.Tower (I := I) G :=
     { D := D
       w := w'
       wLap := wLap'

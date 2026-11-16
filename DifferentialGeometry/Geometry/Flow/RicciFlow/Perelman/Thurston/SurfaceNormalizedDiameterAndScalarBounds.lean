@@ -113,7 +113,7 @@ theorem surfaceFlow_normalized_diam_le (hdim : Module.finrank ℝ E = 2)
   have hcurv : ∀ u ∈ Icc (t - r ^ 2) t, ∀ z,
       r ^ 4 * normSq0S (S.family.metric u) z 4 (metricRm04At (S.family.metric u) z) ≤ 1 := by
     intro u hu z
-    rw [Curvature.metricRm_normSq_eq_scalar_sq_of_finrank_two hdim]
+    rw [Curvature.metricRm_normSq_eq_scalar_sq_of_finrank_two _ hdim]
     have hu0 : u ∈ Ico 0 T := ⟨by linarith [hu.1], lt_of_le_of_lt hu.2 ht.2⟩
     have hRpos : 0 < S.scalar u z := surfaceFlow_scalar_pos S hS hscal hu0 z
     have hRu := (hC u hu0 z).trans (le_max_left C 1)

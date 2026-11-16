@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveSquare
 public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonLift
-import all DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SquareArc
+import all DifferentialGeometry.Topology.Planar.SquareArcIsotopy
 
 @[expose] public section
 
