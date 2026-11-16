@@ -6136,7 +6136,6 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.ZeroDomainIn
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.ZeroLocalModel
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.ZeroLocalModelReduction
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCirclePlaneModelExistence
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.AffineHeightDifferential
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.AffineHeightDual
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.BlockIsolation
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.ExactMarker
@@ -6228,7 +6227,6 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.AnalyticData
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.Applications
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryBallVolume
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryChartDistance
-public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryHalfBallMeasure
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleEnvelope
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleEnvelopeApplications
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleSmooth
@@ -11734,7 +11732,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.First
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.HalfWindowTerminalBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.HalfWindowTerminalBallApplications
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.Higher
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.Local
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.LocalCompact
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.LocalPullTerminalBall
@@ -12204,7 +12201,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.R
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ShortExponential
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.SlabScalarLowerBarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.SliceRegularityFrontier
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.TowerExtinctionHorizon
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.UniformRampFrontier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Width
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.WidthDeformation
@@ -12267,7 +12263,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Plat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauUpperComparisonVariation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.SmoothExactDiskDensityWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.SurgeryWidthEvolution
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.WidthEvolutionReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Gauge.HarmonicMap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Gauge.InverseFamily
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Gauge.ScaledHarmonicMap
@@ -17147,13 +17142,11 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.ScalarDerivativeTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Compact
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.CutoffExtension
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.InteriorLocalFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Properties
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Construction.DuhamelTimeDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Construction.InteriorScaleContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.Existence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.InitialData
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.VectorFieldFamily
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Existence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.ConjugatingDiffeoFamily
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.EvalFormChainRule

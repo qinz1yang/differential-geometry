@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.AffineHeightDifferential
+public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalSaturation
 public import DifferentialGeometry.Geometry.Fibration.RiemannianDerivativeTools
 public import Mathlib.Topology.Order.IsLUB
 public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated

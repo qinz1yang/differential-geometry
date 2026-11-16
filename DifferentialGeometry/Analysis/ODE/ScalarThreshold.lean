@@ -105,4 +105,15 @@ theorem extinctionThreshold_div {c A factor : ℝ} (hc : 0 < c) (hfactor : 0 < f
   simpa only [div_eq_mul_inv, mul_comm] using
     (extinctionThreshold_mul (A := A) hc (inv_pos.mpr hfactor))
 
+theorem exists_pos_nat_gt_extinctionThreshold {c A : ℝ} :
+    ∃ n : ℕ, 0 < n ∧ extinctionThreshold c A < (n : ℝ) := by
+  refine ⟨Nat.ceil (extinctionThreshold c A) + 1, Nat.succ_pos _, ?_⟩
+  have h1 : extinctionThreshold c A ≤ ((Nat.ceil (extinctionThreshold c A) : ℕ) : ℝ) :=
+    Nat.le_ceil _
+  have h2 : ((Nat.ceil (extinctionThreshold c A) : ℕ) : ℝ) <
+      ((Nat.ceil (extinctionThreshold c A) + 1 : ℕ) : ℝ) := by
+    push_cast
+    linarith
+  linarith
+
 end DifferentialGeometry.Analysis.ODE

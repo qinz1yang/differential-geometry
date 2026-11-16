@@ -55,17 +55,17 @@ noncomputable def towerConstSq (c α : Real) (m : ℕ) : Real :=
 noncomputable def towerConst (c α : Real) (m : ℕ) : Real :=
   Real.sqrt (towerConstSq c α m)
 
-@[simp] private theorem towerConstSq_zero (c α : Real) : towerConstSq c α 0 = 1 := by
+@[simp] theorem towerConstSq_zero (c α : Real) : towerConstSq c α 0 = 1 := by
   rw [towerConstSq, Nat.strongRec_eq]
   simp
 
-@[simp] private theorem towerConst_zero (c α : Real) : towerConst c α 0 = 1 := by
+@[simp] theorem towerConst_zero (c α : Real) : towerConst c α 0 = 1 := by
   rw [towerConst, towerConstSq_zero, Real.sqrt_one]
 
-private theorem towerConst_nonneg (c α : Real) (m : ℕ) : 0 <= towerConst c α m :=
+theorem towerConst_nonneg (c α : Real) (m : ℕ) : 0 <= towerConst c α m :=
   Real.sqrt_nonneg _
 
-private theorem towerBarGood_congr (c : Real) {C C' : ℕ -> Real} {k : ℕ}
+theorem towerBarGood_congr (c : Real) {C C' : ℕ -> Real} {k : ℕ}
     (h : ∀ j ∈ Finset.range (k + 1), C j = C' j) :
     towerBarGood c C k = towerBarGood c C' k := by
   unfold towerBarGood
@@ -77,7 +77,7 @@ private theorem towerBarGood_congr (c : Real) {C C' : ℕ -> Real} {k : ℕ}
   rw [h j hj, h (k - j) (by
     simp only [Finset.mem_range] at hj ⊢; omega)]
 
-private theorem towerBarTop_congr (c : Real) {C C' : ℕ -> Real} {m : ℕ}
+theorem towerBarTop_congr (c : Real) {C C' : ℕ -> Real} {m : ℕ}
     (h : ∀ j ∈ Finset.range m, C j = C' j) :
     towerBarTop c C m = towerBarTop c C' m := by
   unfold towerBarTop
@@ -90,13 +90,13 @@ private theorem towerBarTop_congr (c : Real) {C C' : ℕ -> Real} {m : ℕ}
       h (m - j) (by simp only [Finset.mem_range]; omega)]
   rw [hsum]
 
-private theorem towerBeta_congr (c α : Real) {C C' : ℕ -> Real} {m : ℕ}
+theorem towerBeta_congr (c α : Real) {C C' : ℕ -> Real} {m : ℕ}
     (h : ∀ j ∈ Finset.range m, C j = C' j) :
     towerBeta c α C m = towerBeta c α C' m := by
   unfold towerBeta
   rw [towerBarTop_congr c h]
 
-private theorem towerConstSq_pos (c α : Real) {n : ℕ} (hn : 0 < n) :
+theorem towerConstSq_pos (c α : Real) {n : ℕ} (hn : 0 < n) :
     towerConstSq c α n =
       towerBeta c α (towerConst c α) n * (Nat.factorial (n - 1) : Real) +
         (towerBarTop c (towerConst c α) n +
@@ -127,10 +127,10 @@ private theorem towerConstSq_pos (c α : Real) {n : ℕ} (hn : 0 < n) :
         simp only [Finset.mem_range] at hi hj ⊢; omega))]
   rw [hLHS, towerBeta_congr c α hCeq, towerBarTop_congr c hCeq, hgoodsum]
 
-private theorem towerFactCoeff_nonneg (m i : ℕ) : 0 <= towerFactCoeff m i := by
+theorem towerFactCoeff_nonneg (m i : ℕ) : 0 <= towerFactCoeff m i := by
   rw [towerFactCoeff]; positivity
 
-private theorem nat_mul_towerFactCoeff (m : ℕ) {k : ℕ} (hk : 1 <= k) :
+theorem nat_mul_towerFactCoeff (m : ℕ) {k : ℕ} (hk : 1 <= k) :
     (k : Real) * towerFactCoeff m k = towerFactCoeff m (k - 1) := by
   rw [towerFactCoeff, towerFactCoeff]
   obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
@@ -140,7 +140,7 @@ private theorem nat_mul_towerFactCoeff (m : ℕ) {k : ℕ} (hk : 1 <= k) :
   have hjsucc : ((j : Real) + 1) ≠ 0 := by positivity
   field_simp
 
-private theorem towerBarGood_nonneg {c : Real} (hc : 0 <= c) (α : Real) (k : ℕ) :
+theorem towerBarGood_nonneg {c : Real} (hc : 0 <= c) (α : Real) (k : ℕ) :
     0 <= towerBarGood c (towerConst c α) k := by
   rw [towerBarGood]
   apply mul_nonneg (mul_nonneg hc (towerConst_nonneg _ _ _))
@@ -148,7 +148,7 @@ private theorem towerBarGood_nonneg {c : Real} (hc : 0 <= c) (α : Real) (k : �
   intro j _
   exact mul_nonneg (towerConst_nonneg _ _ _) (towerConst_nonneg _ _ _)
 
-private theorem towerBarTop_nonneg {c : Real} (hc : 0 <= c) (α : Real) (m : ℕ) :
+theorem towerBarTop_nonneg {c : Real} (hc : 0 <= c) (α : Real) (m : ℕ) :
     0 <= towerBarTop c (towerConst c α) m := by
   rw [towerBarTop]
   have h1 : (0 : Real) <= 2 * c := by linarith
@@ -160,13 +160,13 @@ private theorem towerBarTop_nonneg {c : Real} (hc : 0 <= c) (α : Real) (m : ℕ
     exact mul_nonneg (towerConst_nonneg _ _ _) (towerConst_nonneg _ _ _)
   linarith
 
-private theorem towerBeta_nonneg {c α : Real} (hc : 0 <= c) (hα : 0 <= α) (m : ℕ) :
+theorem towerBeta_nonneg {c α : Real} (hc : 0 <= c) (hα : 0 <= α) (m : ℕ) :
     0 <= towerBeta c α (towerConst c α) m := by
   rw [towerBeta]
   have := towerBarTop_nonneg hc α m
   positivity
 
-private theorem towerConstSq_nonneg {c α : Real} (hc : 0 <= c) (hα : 0 <= α) (m : ℕ) :
+theorem towerConstSq_nonneg {c α : Real} (hc : 0 <= c) (hα : 0 <= α) (m : ℕ) :
     0 <= towerConstSq c α m := by
   rcases Nat.eq_zero_or_pos m with hm | hm
   · subst hm; rw [towerConstSq_zero]; norm_num
@@ -186,7 +186,7 @@ private theorem towerConstSq_nonneg {c α : Real} (hc : 0 <= c) (hα : 0 <= α) 
       apply mul_nonneg _ hα; positivity
     linarith
 
-private theorem towerConst_sq {c α : Real} (hc : 0 <= c) (hα : 0 <= α) (m : ℕ) :
+theorem towerConst_sq {c α : Real} (hc : 0 <= c) (hα : 0 <= α) (m : ℕ) :
     (towerConst c α m) ^ 2 = towerConstSq c α m := by
   rw [towerConst, Real.sq_sqrt (towerConstSq_nonneg hc hα m)]
 
@@ -204,7 +204,7 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [CompleteSpace E] [T2Space M]
 
-private structure Tower
+structure Tower
     [I.Boundaryless]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I)
@@ -245,7 +245,7 @@ variable [I.Boundaryless]
 variable [VectorBundle Real E (TangentSpace I : M -> Type _)]
 variable {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real}
 omit [CompleteSpace E] [T2Space M] in
-private theorem sqrt_pow_mul_w_le (B : Tower (I := I) G) (j : ℕ)
+theorem sqrt_pow_mul_w_le (B : Tower (I := I) G) (j : ℕ)
     {t : Real} {x : M}
     (hbound : t ^ j * B.w j t x <= (towerConst B.c B.α j) ^ 2 * B.K ^ 2) :
     Real.sqrt (t ^ j * B.w j t x) <= towerConst B.c B.α j * B.K := by
@@ -258,7 +258,7 @@ private theorem sqrt_pow_mul_w_le (B : Tower (I := I) G) (j : ℕ)
         rw [hsq]; exact hbound
     _ = towerConst B.c B.α j * B.K := Real.sqrt_sq hrhs_nonneg
 
-private theorem tpow_mul_sqrt_triple {t : Real} (ht : 0 <= t) (k j : ℕ) (hj : j <= k)
+theorem tpow_mul_sqrt_triple {t : Real} (ht : 0 <= t) (k j : ℕ) (hj : j <= k)
     (a b d : Real) :
     t ^ k * (Real.sqrt a * Real.sqrt b * Real.sqrt d) =
       Real.sqrt (t ^ j * a) * Real.sqrt (t ^ (k - j) * b) * Real.sqrt (t ^ k * d) := by
@@ -276,7 +276,7 @@ private theorem tpow_mul_sqrt_triple {t : Real} (ht : 0 <= t) (k j : ℕ) (hj : 
     _ = Real.sqrt (t ^ j) * Real.sqrt a * (Real.sqrt (t ^ (k - j)) * Real.sqrt b) *
           (Real.sqrt (t ^ k) * Real.sqrt d) := by ring
 omit [CompleteSpace E] [T2Space M] in
-private theorem tpow_mul_reactionSum_le (B : Tower (I := I) G) (k : ℕ)
+theorem tpow_mul_reactionSum_le (B : Tower (I := I) G) (k : ℕ)
     {t : Real} (htpos : 0 < t) {x : M}
     (hIH : ∀ j, j <= k -> t ^ j * B.w j t x <= (towerConst B.c B.α j) ^ 2 * B.K ^ 2) :
     t ^ k * towerReactionSum (M := M) B.w B.c k t x <=
@@ -330,14 +330,14 @@ private theorem tpow_mul_reactionSum_le (B : Tower (I := I) G) (k : ℕ)
         mul_le_mul_of_nonneg_left hprod_le B.reactionConstant_nonneg
     _ = B.c * (C j * C (k - j)) * C k * B.K ^ 3 := by ring
 
-private theorem sum_range_succ_split {α : Type*} [AddCommMonoid α] (f : ℕ -> α) {m : ℕ} (hm : 1 <= m) :
+theorem sum_range_succ_split {α : Type*} [AddCommMonoid α] (f : ℕ -> α) {m : ℕ} (hm : 1 <= m) :
     ∑ j ∈ Finset.range (m + 1), f j =
       f 0 + (∑ j ∈ Finset.Ico 1 m, f j) + f m := by
   rw [Finset.sum_range_succ]
   congr 1
   rw [Finset.range_eq_Ico, Finset.sum_eq_sum_Ico_succ_bot (by omega : 0 < m)]
 omit [CompleteSpace E] [T2Space M] in
-private theorem reactionSum_top_le (B : Tower (I := I) G) {m : ℕ} (hm : 1 <= m)
+theorem reactionSum_top_le (B : Tower (I := I) G) {m : ℕ} (hm : 1 <= m)
     {t : Real} (htpos : 0 < t) {x : M}
     (hmem : t ∈ Set.Icc 0 B.T)
     (hIH : ∀ j, j < m -> t ^ j * B.w j t x <= (towerConst B.c B.α j) ^ 2 * B.K ^ 2) :
@@ -461,21 +461,21 @@ private theorem reactionSum_top_le (B : Tower (I := I) G) {m : ℕ} (hm : 1 <= m
   nlinarith [hbdry0, hbdrym, hmidsum, mul_nonneg (mul_nonneg B.reactionConstant_nonneg (le_of_lt B.curvatureBound_pos)) hKtm_nonneg,
     hwm_nonneg, hKtm_nonneg, B.reactionConstant_nonneg, le_of_lt B.curvatureBound_pos]
 
-private def Gcoef (B : Tower (I := I) G) (m i : ℕ) : Real :=
+def Gcoef (B : Tower (I := I) G) (m i : ℕ) : Real :=
   if i = m then 1 else towerBeta B.c B.α (towerConst B.c B.α) m * towerFactCoeff m i
 omit [CompleteSpace E] [T2Space M] in
-private theorem Gcoef_nonneg (B : Tower (I := I) G) (m i : ℕ) :
+theorem Gcoef_nonneg (B : Tower (I := I) G) (m i : ℕ) :
     0 ≤ Gcoef (I := I) B m i := by
   rw [Gcoef]
   split_ifs
   · norm_num
   · exact mul_nonneg (towerBeta_nonneg B.reactionConstant_nonneg B.scale_nonneg m) (towerFactCoeff_nonneg m i)
 
-private def Gfun (B : Tower (I := I) G) (m : ℕ) (s : Real) (y : M) : Real :=
+def Gfun (B : Tower (I := I) G) (m : ℕ) (s : Real) (y : M) : Real :=
   ∑ i ∈ Finset.range (m + 1), Gcoef (I := I) B m i * s ^ i * B.w i s y
 omit [CompleteSpace E]
   [T2Space M] in
-private theorem Gfun_heatOp (B : Tower (I := I) G) (m : ℕ)
+theorem Gfun_heatOp (B : Tower (I := I) G) (m : ℕ)
     {t : Real} (hmem : t ∈ Set.Icc 0 B.T) (htpos : 0 < t) (x : M) :
     DifferentialGeometry.Geometry.Curvature.heatOperatorWithDrift (I := I) G t
         (fun _y : M => (0 : TangentSpace I _y)) (Gfun (I := I) B m t) x =
@@ -507,7 +507,7 @@ private theorem Gfun_heatOp (B : Tower (I := I) G) (m : ℕ)
     (Filter.Eventually.of_forall (fun y => B.spatial_differentiable i t hmem htpos y))
     (B.gradient_differentiable i t hmem htpos x)
 omit [CompleteSpace E] [T2Space M] in
-private theorem Gfun_hasDerivWithin (B : Tower (I := I) G) (m : ℕ)
+theorem Gfun_hasDerivWithin (B : Tower (I := I) G) (m : ℕ)
     {t : Real} (x : M)
     (dvec : ℕ -> Real)
     (hd : ∀ i ∈ Finset.range (m + 1),
@@ -541,7 +541,7 @@ private theorem Gfun_hasDerivWithin (B : Tower (I := I) G) (m : ℕ)
   · simp [mul_assoc]
 omit [CompleteSpace E]
   [T2Space M] in
-private theorem Gfun_parabolic_eq (B : Tower (I := I) G) (m : ℕ)
+theorem Gfun_parabolic_eq (B : Tower (I := I) G) (m : ℕ)
     {t : Real} (htmem : t ∈ Set.Icc 0 B.T) (htpos : 0 < t) (x : M)
     (dvec : ℕ -> Real)
     (hd : ∀ i ∈ Finset.range (m + 1),
@@ -567,7 +567,7 @@ private theorem Gfun_parabolic_eq (B : Tower (I := I) G) (m : ℕ)
   rw [B.heatOperator_eq i t htmem htpos x]
   ring
 omit [CompleteSpace E] [T2Space M] in
-private theorem Wterms_nonpos (B : Tower (I := I) G) {m : ℕ} (hm : 1 <= m)
+theorem Wterms_nonpos (B : Tower (I := I) G) {m : ℕ} (hm : 1 <= m)
     {t : Real} (htmem : t ∈ Set.Icc 0 B.T) (htpos : 0 < t) (htK : t * B.K <= B.α) (x : M) :
     (∑ i ∈ Finset.range (m + 1),
         Gcoef (I := I) B m i * ((i : Real) * t ^ (i - 1) * B.w i t x)) +
@@ -680,7 +680,7 @@ private theorem Wterms_nonpos (B : Tower (I := I) G) {m : ℕ} (hm : 1 <= m)
 
 omit [CompleteSpace E]
   [T2Space M] in
-private theorem Gfun_dissipative (B : Tower (I := I) G)
+theorem Gfun_dissipative (B : Tower (I := I) G)
     {m : ℕ} (hm : 1 ≤ m) {t : Real}
     (htmem : t ∈ Set.Icc 0 B.T) (htpos : 0 < t) (x : M)
     (hIH : ∀ j, j < m →
@@ -843,7 +843,7 @@ private theorem Gfun_dissipative (B : Tower (I := I) G)
   linarith [hmid_le, htop_le, hWnonpos]
 
 omit [CompleteSpace E] [T2Space M] in
-private theorem estimate [CompactSpace M] (B : Tower (I := I) G) :
+theorem estimate [CompactSpace M] (B : Tower (I := I) G) :
     ∀ m : ℕ, ∀ t : Real, t ∈ Set.Icc 0 B.T -> 0 < t -> ∀ x : M,
       t ^ m * B.w m t x <= (towerConst B.c B.α m) ^ 2 * B.K ^ 2 := by
   intro m
@@ -1017,7 +1017,7 @@ private theorem estimate [CompactSpace M] (B : Tower (I := I) G) :
       rw [towerConst_sq B.reactionConstant_nonneg B.scale_nonneg]
       linarith [hwm_le_G, hGle, hfinal]
 omit [CompleteSpace E] [T2Space M] in
-private theorem estimate_div [CompactSpace M] (B : Tower (I := I) G)
+theorem estimate_div [CompactSpace M] (B : Tower (I := I) G)
     (m : ℕ) {t : Real} (htmem : t ∈ Set.Icc 0 B.T) (htpos : 0 < t) (x : M) :
     B.w m t x <= (towerConst B.c B.α m) ^ 2 * B.K ^ 2 / t ^ m := by
   rw [le_div_iff₀ (pow_pos htpos m)]

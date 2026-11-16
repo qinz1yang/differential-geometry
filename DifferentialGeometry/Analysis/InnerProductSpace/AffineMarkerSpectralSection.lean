@@ -9,6 +9,36 @@ noncomputable section
 open scoped BigOperators
 open Metric
 
+namespace ContinuousLinearMap
+
+theorem blend_apply_eq_of_projection_eq
+    {H V : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (J : H →L[ℝ] V) {x y : H} {ψ : ℝ} {c : V} (hy : J y = c) (hψ : ψ = 1 ∨ J x = c) :
+    J (x + ψ • (y - x)) = c := by
+  rcases hψ with h | h
+  · rw [h, one_smul, add_sub_cancel, hy]
+  · rw [map_add, map_smul, map_sub, hy, h, sub_self, smul_zero, add_zero]
+
+theorem block_eq_of_stages
+    {H K : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup K] [NormedSpace ℝ K]
+    (J : H →L[ℝ] K) (c : K) (f g : ℕ → H) (t : ℕ → ℝ) (n : ℕ)
+    (hstep : ∀ j < n, f (j + 1) = f j + t j • (g j - f j))
+    (hout : ∀ j < n, t j ≠ 0 → J (f j) = c → J (g j) = c)
+    (h0 : J (f 0) = c) : ∀ j ≤ n, J (f j) = c := by
+  intro j
+  induction j with
+  | zero => exact fun _ => h0
+  | succ j ih =>
+    intro hj
+    have hjn : j < n := Nat.lt_of_succ_le hj
+    have hfj := ih hjn.le
+    rw [hstep j hjn]
+    by_cases ht : t j = 0
+    · rw [ht, zero_smul, add_zero, hfj]
+    · exact blend_apply_eq_of_projection_eq J (hout j hjn ht hfj) (Or.inr hfj)
+
+end ContinuousLinearMap
+
 namespace Submodule
 
 open Classical in
@@ -129,16 +159,21 @@ theorem starProjection_eq_of_weighted_normal_section_eq_zero
   rw [hzero, map_zero] at h
   exact sub_eq_zero.mp h.symm
 
+theorem starProjection_stages_eq_of_contributors
+    {H A : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+    (V : Submodule ℝ H) (c : H) (f g : ℕ → H) (t : ℕ → ℝ) (n : ℕ) (s : Set ℝ) (hs : (1 : ℝ) ∈ s)
+    (hstep : ∀ j < n, f (j + 1) = f j + t j • (g j - f j))
+    (hcontrib : ∀ j < n, t j ≠ 0 → V.starProjection (f j) = c →
+      ∃ (S : Finset A) (L : A → Submodule ℝ H) (x : A → H) (w : A → ℝ),
+        ∑ i ∈ S, w i = 1 ∧ (∀ i ∈ S, w i ≠ 0 → L i ≤ Vᗮ) ∧
+        (∀ i ∈ S, w i ≠ 0 → V.starProjection (x i) = c) ∧
+        ∑ i ∈ S, w i • (⨆ a ∈ s, Module.End.eigenspace
+          (∑ k ∈ S, w k • (L k)ᗮ.starProjection).toLinearMap a).starProjection (g j - x i) = 0)
+    (h0 : V.starProjection (f 0) = c) : ∀ j ≤ n, V.starProjection (f j) = c := by
+  refine ContinuousLinearMap.block_eq_of_stages V.starProjection c f g t n hstep ?_ h0
+  intro j hj ht hfj
+  obtain ⟨S, L, x, w, hw, hL, hx, hzero⟩ := hcontrib j hj ht hfj
+  exact starProjection_eq_of_weighted_normal_section_eq_zero V c S L x w hw hL hx s hs
+    (g j) hzero
+
 end Submodule
-
-namespace ContinuousLinearMap
-
-theorem blend_apply_eq_of_projection_eq
-    {H V : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup V] [NormedSpace ℝ V]
-    (J : H →L[ℝ] V) {x y : H} {ψ : ℝ} {c : V} (hy : J y = c) (hψ : ψ = 1 ∨ J x = c) :
-    J (x + ψ • (y - x)) = c := by
-  rcases hψ with h | h
-  · rw [h, one_smul, add_sub_cancel, hy]
-  · rw [map_add, map_smul, map_sub, hy, h, sub_self, smul_zero, add_zero]
-
-end ContinuousLinearMap

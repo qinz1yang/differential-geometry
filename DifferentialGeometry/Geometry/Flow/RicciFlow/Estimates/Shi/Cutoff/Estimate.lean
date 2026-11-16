@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import DifferentialGeometry.Analysis.Parabolic.Bernstein.Cutoff
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.Higher
+public import DifferentialGeometry.Analysis.Parabolic.Bernstein.Truncation
 public import DifferentialGeometry.Geometry.Operator.Gradient.PowerBounds
 
 @[expose] public section

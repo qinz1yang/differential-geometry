@@ -13,17 +13,22 @@ open scoped ENNReal
 
 namespace MeasureTheory.Measure
 
-private theorem measure_ball_inter_halfspace_zero {E : Type*} [NormedAddCommGroup E]
+private theorem measure_ker_eq_zero {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+    (μ : Measure E) [μ.IsAddHaarMeasure] (ell : E →L[ℝ] ℝ) (hell : ell ≠ 0) :
+    μ {x | ell x = 0} = 0 := by
+  apply Measure.addHaar_submodule μ (LinearMap.ker ell.toLinearMap)
+  intro ht
+  apply hell
+  ext x
+  have hx : x ∈ LinearMap.ker ell.toLinearMap := ht.symm ▸ Submodule.mem_top
+  exact hx
+
+theorem measure_ball_inter_positive_halfspace {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     (μ : Measure E) [μ.IsAddHaarMeasure] (ell : E →L[ℝ] ℝ) (hell : ell ≠ 0) (r : ℝ) :
     μ (ball (0 : E) r ∩ {x | 0 < ell x}) = μ (ball (0 : E) r) / 2 := by
-  have hker : μ {x | ell x = 0} = 0 := by
-    apply Measure.addHaar_submodule μ (LinearMap.ker ell.toLinearMap)
-    intro ht
-    apply hell
-    ext x
-    have hx : x ∈ LinearMap.ker ell.toLinearMap := ht.symm ▸ Submodule.mem_top
-    exact hx
+  have hker := measure_ker_eq_zero μ ell hell
   let A := ball (0 : E) r ∩ {x | 0 < ell x}
   let B := ball (0 : E) r ∩ {x | ell x < 0}
   have hB : MeasurableSet B := measurableSet_ball.inter
@@ -90,7 +95,24 @@ theorem measure_ball_inter_halfspace {E : Type*} [NormedAddCommGroup E] [NormedS
   calc
     μ A = μ ((fun z : E => x + z) ⁻¹' A) := (measure_preimage_add μ x A).symm
     _ = μ A₀ := by rw [hpre]
-    _ = μ (ball (0 : E) r) / 2 := measure_ball_inter_halfspace_zero μ ell hell r
+    _ = μ (ball (0 : E) r) / 2 := measure_ball_inter_positive_halfspace μ ell hell r
     _ = μ (ball x r) / 2 := by rw [Measure.addHaar_ball_center μ x r]
+
+theorem measure_ball_inter_nonnegative_halfspace {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+    (μ : Measure E) [Measure.IsAddHaarMeasure μ] (ell : E →L[ℝ] ℝ) (hell : ell ≠ 0) (r : ℝ) :
+    μ (ball (0 : E) r ∩ {x | 0 ≤ ell x}) = μ (ball (0 : E) r) / 2 := by
+  have hker := measure_ker_eq_zero μ ell hell
+  have hd : (ball (0 : E) r ∩ {x | 0 ≤ ell x}) \ {x | ell x = 0} =
+      ball (0 : E) r ∩ {x | 0 < ell x} := by
+    ext x
+    simp only [mem_sdiff, mem_inter_iff, mem_ofPred_eq]
+    constructor
+    · rintro ⟨⟨hx, hh⟩, hn⟩
+      exact ⟨hx, lt_of_le_of_ne hh (Ne.symm hn)⟩
+    · rintro ⟨hx, hh⟩
+      exact ⟨⟨hx, hh.le⟩, hh.ne'⟩
+  rw [← measure_sdiff_null (s := ball (0 : E) r ∩ {x | 0 ≤ ell x}) hker, hd]
+  exact measure_ball_inter_positive_halfspace μ ell hell r
 
 end MeasureTheory.Measure

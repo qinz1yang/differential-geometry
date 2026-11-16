@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryChartDistance
 public import DifferentialGeometry.Geometry.Metric.ChartDensity
 public import DifferentialGeometry.Geometry.Metric.ChartDistance
-public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryHalfBallMeasure
+public import DifferentialGeometry.Analysis.Integration.Measure.HalfSpaceBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest

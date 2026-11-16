@@ -1,6 +1,5 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.Higher
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Components
 public import DifferentialGeometry.Analysis.Parabolic.Bernstein.Truncation
 
