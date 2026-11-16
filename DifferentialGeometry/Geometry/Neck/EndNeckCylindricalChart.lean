@@ -18,7 +18,8 @@ open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff Topology ENNReal
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -51,4 +52,4 @@ theorem endNeckNormalizedNeck_cylindricalChart_metricCloseOn_zero
     rfl
   rw [hK, metricDerivNorm_self]
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Geometry.Neck

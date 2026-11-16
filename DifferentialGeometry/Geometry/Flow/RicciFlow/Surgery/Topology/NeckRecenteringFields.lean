@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Recenter
+public import DifferentialGeometry.Geometry.Neck.NeckRecenter
 
 @[expose] public section
 

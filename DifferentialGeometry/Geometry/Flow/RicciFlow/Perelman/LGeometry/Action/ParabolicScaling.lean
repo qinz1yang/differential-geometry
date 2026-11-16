@@ -2,7 +2,7 @@ module
 
 public import Mathlib.MeasureTheory.Function.Jacobian
 public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.VelocityComposition
+public import DifferentialGeometry.Geometry.Metric.VelocityComposition
 public import DifferentialGeometry.Topology.Metric.CompactUniformity
 
 @[expose] public section

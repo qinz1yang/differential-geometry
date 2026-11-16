@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
 public import DifferentialGeometry.Geometry.Metric.Convergence.MetricBallSandwich
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CompactDomainTransport
+public import DifferentialGeometry.Geometry.Neck.CompactDomainTransport
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.BoundedGeometry
 
 @[expose] public section

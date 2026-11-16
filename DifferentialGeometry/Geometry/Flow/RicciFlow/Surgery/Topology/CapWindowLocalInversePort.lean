@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapAnnulusCoordinatesPort
+public import DifferentialGeometry.Geometry.Neck.CapAnnulusCoordinates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowEllipticity
 import all DifferentialGeometry.Geometry.Comparison.Soul.NormalBundle
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph

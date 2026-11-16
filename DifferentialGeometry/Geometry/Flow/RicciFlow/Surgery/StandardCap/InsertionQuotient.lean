@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionMetric
+public import DifferentialGeometry.Geometry.Neck.InsertionMetric
 public import DifferentialGeometry.Topology.Manifold.Attachment.RadialManifold
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic

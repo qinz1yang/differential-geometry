@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionMetric
+public import DifferentialGeometry.Geometry.Neck.InsertionMetric
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
 public import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm

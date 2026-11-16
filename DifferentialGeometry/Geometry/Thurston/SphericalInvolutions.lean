@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.GroupTheory.Perm.Cycle.Type
-public import DifferentialGeometry.Geometry.Thurston.OrthogonalCyclicPlane
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.OrthogonalCyclicPlane
 
 @[expose] public section
 

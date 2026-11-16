@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyApplications
-public import DifferentialGeometry.Geometry.Fibration.SupportScaleEstimates
+public import DifferentialGeometry.Geometry.Metric.SupportScaleEstimates
 
 @[expose] public section
 

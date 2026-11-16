@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Compact
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Isometry
-public import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricModel
+public import DifferentialGeometry.Geometry.Metric.SurfaceModelChange
 
 @[expose] public section
 

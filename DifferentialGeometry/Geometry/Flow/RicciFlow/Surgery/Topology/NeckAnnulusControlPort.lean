@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapAnnulusCoordinatesPort
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckBoundaryChord
+public import DifferentialGeometry.Geometry.Neck.CapAnnulusCoordinates
+public import DifferentialGeometry.Geometry.Neck.NeckBoundaryChord
 public import DifferentialGeometry.Geometry.Metric.ConvexSourceLipschitz
 public import DifferentialGeometry.Topology.Manifold.OpenFunctionExtension
 

@@ -9,7 +9,8 @@ public import DifferentialGeometry.Geometry.Metric.Path.Composition
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman
+namespace DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.RicciFlow.Perelman (lVelocity)
 
 open Set Filter MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -82,4 +83,4 @@ theorem lVelocity_comp_affine_time
     change (0 : E) = q⁻¹ • (0 : E)
     simp
 
-end DifferentialGeometry.RicciFlow.Perelman
+end DifferentialGeometry.Geometry.Metric

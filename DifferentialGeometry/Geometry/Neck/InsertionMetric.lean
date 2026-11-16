@@ -56,7 +56,8 @@ noncomputable section
 open Set Bundle TopologicalSpace Manifold DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.RicciFlow.StandardCap (transitionEnd transitionEnd_pos)
 
 abbrev InsertionMetric.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev InsertionMetric.S2 := Metric.sphere (0 : InsertionMetric.E3) 1
@@ -453,4 +454,4 @@ theorem insertedMetric_smooth_at_tip {A B η : ℝ}
       ⟨0, zero_mem_insertionBall (by linarith)⟩ :=
   (insertedMetric hA hAB hη h).contMDiff.contMDiffAt
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck

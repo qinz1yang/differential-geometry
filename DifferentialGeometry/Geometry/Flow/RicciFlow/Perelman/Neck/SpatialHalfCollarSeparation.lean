@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.DisjointSphereAnnulus
+public import DifferentialGeometry.Geometry.Neck.DisjointSphereAnnulus
 public import DifferentialGeometry.Geometry.Neck.SpatialLevelOverlap
 
 @[expose] public section

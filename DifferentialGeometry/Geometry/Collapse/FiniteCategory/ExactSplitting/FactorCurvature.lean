@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.ProductRegularity
+public import DifferentialGeometry.Geometry.Metric.Splitting.ProductRegularity
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ProductCurvature
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.Order.CompletePartialOrder

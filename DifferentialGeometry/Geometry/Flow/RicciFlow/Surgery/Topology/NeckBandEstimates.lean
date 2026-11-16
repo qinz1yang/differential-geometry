@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullbackScaling
 public import DifferentialGeometry.Geometry.Submanifold.EqualDimensionImmersion
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckCylindricalChartBridge
+public import DifferentialGeometry.Geometry.Neck.EndNeckCylindricalChart
 
 @[expose] public section
 

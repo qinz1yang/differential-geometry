@@ -17,7 +17,7 @@ noncomputable section
 open Set Metric
 open scoped Topology
 
-namespace DifferentialGeometry.Geometry.Fibration
+namespace DifferentialGeometry.Geometry.MetricGeometry
 
 variable {X : Type*} [PseudoMetricSpace X]
 
@@ -66,9 +66,9 @@ theorem support_shell_subsingleton_of_disjoint_balls {ι : Type*} {ρ : X → �
   exact DifferentialGeometry.MetricGeometry.radial_support_test_ball_buffer hρ (hpos p) (hpos (z j)) hL
     hΛ hT (hR j) he (hlocal j p) (herror j) (hvalue j) hj
 
-end DifferentialGeometry.Geometry.Fibration
+end DifferentialGeometry.Geometry.MetricGeometry
 open Set Metric
-namespace DifferentialGeometry.Geometry.Fibration
+namespace DifferentialGeometry.Geometry.MetricGeometry
 variable {X : Type*} [PseudoMetricSpace X]
 theorem weak_bottom_point_height_lt :
     ∃ τ : ℝ, τ ∈ Ioo 0 (1 / 100) ∧
@@ -119,4 +119,4 @@ theorem weak_edge_profile_alternative {E ι : Type*}
       s u v (by rw [hheight x hx]; exact hlow x hx)
   · exact Or.inr hhigh
 
-end DifferentialGeometry.Geometry.Fibration
+end DifferentialGeometry.Geometry.MetricGeometry

@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-public import DifferentialGeometry.Geometry.Thurston.OrthogonalCyclicPlane
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.OrthogonalCyclicPlane
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensCover
 
 @[expose] public section

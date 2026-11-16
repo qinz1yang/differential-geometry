@@ -57,7 +57,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open Set Metric Filter
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Metric.Pullback
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -133,4 +133,4 @@ theorem exists_jet_bound {Z W : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
   exact Finset.single_le_sum (f := fun j => |B j|) (fun _ _ => abs_nonneg _)
     (Finset.mem_range.2 (by omega))
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Metric.Pullback

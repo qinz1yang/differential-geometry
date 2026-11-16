@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionMetric
+public import DifferentialGeometry.Geometry.Neck.InsertionMetric
 public import DifferentialGeometry.Geometry.Metric.RoundingJets
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Continuity
 public import DifferentialGeometry.Topology.SigmaCompactOpen

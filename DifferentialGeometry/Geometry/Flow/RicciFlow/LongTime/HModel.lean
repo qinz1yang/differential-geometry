@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.PullbackErrorModel
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThetaModel
+public import DifferentialGeometry.Geometry.Metric.Pullback.ThetaModel
 public import DifferentialGeometry.Geometry.Exponential.TransferField
 public import DifferentialGeometry.Analysis.Calculus.JetComposition
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic

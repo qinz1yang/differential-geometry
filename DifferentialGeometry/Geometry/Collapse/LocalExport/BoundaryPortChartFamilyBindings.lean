@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInteriorKernels
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithEdgeFamily
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutoffOn
-public import DifferentialGeometry.Geometry.Fibration.SupportScaleEstimates
+public import DifferentialGeometry.Geometry.Metric.SupportScaleEstimates
 
 @[expose] public section
 

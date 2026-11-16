@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckBoundaryChord
+public import DifferentialGeometry.Geometry.Neck.NeckBoundaryChord
 public import DifferentialGeometry.Topology.MetricSpace.TruncatedDistanceLevel
 
 @[expose] public section

@@ -58,7 +58,8 @@ open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff NNReal
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance : ChartedSpace (EuclideanSpace ℝ (Fin 2) × ℝ) NeckCylinder :=
   inferInstanceAs (ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) NeckCylinder)
@@ -76,7 +77,7 @@ theorem capSeamWidth_pos : 0 < capSeamWidth := by
   apply lt_min
   · exact div_pos (by
       rw [Neck.StandardCap.standardCapL_eq_transitionEnd]
-      exact StandardCap.transitionEnd_pos) (by norm_num)
+      exact DifferentialGeometry.RicciFlow.StandardCap.transitionEnd_pos) (by norm_num)
   · norm_num
 
 theorem capSeamWidth_le_radius : capSeamWidth ≤ Neck.StandardCap.standardCapL / 8 := min_le_left _ _
@@ -99,7 +100,7 @@ theorem capRadialCoordinates_pos_smul (y : Sphere 2) {r : ℝ} (hr : 0 < r) :
 theorem capSeamAnnulus_ne_zero {x : ThreeSpace} (hx : x ∈ capSeamAnnulus) : x ≠ 0 := by
   have hL : 0 < Neck.StandardCap.standardCapL := by
     rw [Neck.StandardCap.standardCapL_eq_transitionEnd]
-    exact StandardCap.transitionEnd_pos
+    exact DifferentialGeometry.RicciFlow.StandardCap.transitionEnd_pos
   apply norm_pos_iff.mp
   have ha := capSeamWidth_le_radius
   have hlo := hx.1
@@ -151,4 +152,4 @@ theorem exists_capRadialCoordinates_bound :
   refine ⟨max B 1, le_max_right _ _, fun x hx v => (hB x hx v).trans ?_⟩
   exact mul_le_mul_of_nonneg_right (by exact_mod_cast le_max_left B 1) (norm_nonneg v)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Geometry.Neck

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.VelocityComposition
+public import DifferentialGeometry.Geometry.Metric.VelocityComposition
 public import DifferentialGeometry.Geometry.Metric.Scaling.Parabolic
 
 @[expose] public section
