@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.DiffeomorphOrientationDichotomy
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryPortPairing
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeamOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CliffordBlocks
@@ -153,7 +154,8 @@ private theorem boundaryPortHalfConjugate_negative
       R.preservesOrientation O O.opposite)
     (O : ManifoldOrientation halfCollarModel surgeryHalfDomain 3) :
     ((a.symm.trans R).trans a).preservesOrientation O O.opposite := by
-  rcases preservesOrientation_or_opposite a O O with ha | ha
+  rcases Diffeomorph.preservesOrientation_or_preservesOrientation_opposite_of_preconnected_source
+      a O O with ha | ha
   · exact Diffeomorph.preservesOrientation_trans
       (Diffeomorph.preservesOrientation_trans (Diffeomorph.preservesOrientation_symm ha) (hR O))
       (Diffeomorph.preservesOrientation_opposite ha)

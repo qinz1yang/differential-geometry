@@ -48,6 +48,66 @@ theorem eq_of_cutMap_eq_of_interior {y x : T.cutCarrier.Carrier}
     exact Or.inl (Set.mem_iUnion.mpr ⟨i, hi⟩)
   exact (T.cutCarrier.model.isInteriorPoint_iff_not_isBoundaryPoint y).mp hy hb
 
+private theorem piece_eq_of_mem_aux {x : T.cutCarrier.Carrier} {i i' : Fin T.components.count}
+    (hi : x ∈ T.components.piece i) (hi' : x ∈ T.components.piece i') : i = i' := by
+  by_contra h
+  exact (T.components.disjoint h).le_bot ⟨hi, hi'⟩
+
+private theorem cutMap_eq_cases_aux {x y : T.cutCarrier.Carrier} (h : T.cutMap x = T.cutMap y) :
+    x = y ∨ ∃ k, (x ∈ T.pairing.gluing.left k ∧ y ∈ T.pairing.gluing.right k) ∨
+      (x ∈ T.pairing.gluing.right k ∧ y ∈ T.pairing.gluing.left k) := by
+  have hrel : T.pairing.gluing.rel x y := Quotient.exact (T.reconstruction.injective h)
+  rcases hrel with rfl | ⟨k, hx, rfl⟩
+  · exact Or.inl rfl
+  · right
+    refine ⟨k, ?_⟩
+    rcases hx with hx | hx
+    · left
+      rw [T.pairing.gluing.flip_of_mem_left hx]
+      exact ⟨hx, (T.pairing.gluing.attaching k ⟨x, hx⟩).2⟩
+    · right
+      rw [T.pairing.gluing.flip_of_mem_right hx]
+      exact ⟨hx, ((T.pairing.gluing.attaching k).symm ⟨x, hx⟩).2⟩
+
+theorem exists_seam_of_mem_left {k : Fin T.pairing.count} {x : T.cutCarrier.Carrier}
+    (hx : x ∈ T.pairing.gluing.left k) : ∃ τ, T.cutMap x = T.seam k (τ, 0) :=
+  ⟨(T.pairing.leftParam k).symm ⟨x, hx⟩, by
+    rw [T.seam_zero, Homeomorph.apply_symm_apply]
+    rfl⟩
+
+theorem exists_seam_of_mem_right {k : Fin T.pairing.count} {x : T.cutCarrier.Carrier}
+    (hx : x ∈ T.pairing.gluing.right k) : ∃ τ, T.cutMap x = T.seam k (τ, 0) :=
+  ⟨(T.pairing.matching k).symm ((T.pairing.rightParam k).symm ⟨x, hx⟩), by
+    rw [T.seam_zero]
+    change T.cutMap x = T.cutMap ↑(T.pairing.leftParam k _)
+    rw [← seamTorus_eq_cutMap, seamTorus_eq_cutMap_right, Diffeomorph.apply_symm_apply,
+      Homeomorph.apply_symm_apply]⟩
+
+theorem exists_seam_of_cutMap_eq {x y : T.cutCarrier.Carrier} {k k' : Fin T.components.count}
+    (hx : x ∈ T.components.piece k) (hy : y ∈ T.components.piece k') (hkk : k ≠ k')
+    (h : T.cutMap x = T.cutMap y) :
+    ∃ d τ, T.cutMap x = T.seam d (τ, 0) ∧
+      ((T.leftPiece d = k ∧ T.rightPiece d = k') ∨ (T.leftPiece d = k' ∧ T.rightPiece d = k)) := by
+  rcases T.cutMap_eq_cases_aux h with rfl | ⟨d, ⟨h1, h2⟩ | ⟨h1, h2⟩⟩
+  · exact absurd (T.piece_eq_of_mem_aux hx hy) hkk
+  · obtain ⟨τ, hτ⟩ := T.exists_seam_of_mem_left h1
+    exact ⟨d, τ, hτ, Or.inl ⟨T.piece_eq_of_mem_aux (T.left_owned d h1) hx,
+      T.piece_eq_of_mem_aux (T.right_owned d h2) hy⟩⟩
+  · obtain ⟨τ, hτ⟩ := T.exists_seam_of_mem_right h1
+    exact ⟨d, τ, hτ, Or.inr ⟨T.piece_eq_of_mem_aux (T.left_owned d h2) hy,
+      T.piece_eq_of_mem_aux (T.right_owned d h1) hx⟩⟩
+
+theorem exists_seam_of_cutMap_eq_of_ne {x y : T.cutCarrier.Carrier} (hxy : x ≠ y)
+    (h : T.cutMap x = T.cutMap y) :
+    ∃ d τ, T.cutMap x = T.seam d (τ, 0) ∧
+      (x ∈ T.pairing.gluing.left d ∨ x ∈ T.pairing.gluing.right d) := by
+  rcases T.cutMap_eq_cases_aux h with he | ⟨d, ⟨h1, -⟩ | ⟨h1, -⟩⟩
+  · exact absurd he hxy
+  · obtain ⟨τ, hτ⟩ := T.exists_seam_of_mem_left h1
+    exact ⟨d, τ, hτ, Or.inl h1⟩
+  · obtain ⟨τ, hτ⟩ := T.exists_seam_of_mem_right h1
+    exact ⟨d, τ, hτ, Or.inr h1⟩
+
 theorem cutMap_sideCollar_pairSide (j : Fin T.pairing.count) (b : Bool)
     {p : Torus × EuclideanHalfSpace 1} (hp : p ∈ halfCollarSource) :
     ∃ t, T.cutMap (T.sideCollar (T.pairSide j b) p) =

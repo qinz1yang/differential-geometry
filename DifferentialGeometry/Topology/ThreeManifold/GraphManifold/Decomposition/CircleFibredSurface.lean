@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.DiffeomorphOrientationDichotomy
 public import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransport
 public import DifferentialGeometry.Topology.Manifold.OneManifold.CircleConsequences
 public import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
@@ -428,7 +429,8 @@ theorem false_of_neg_monodromy_lift {S : Type u} [TopologicalSpace S]
   obtain ⟨t₀, hfix, hdφ⟩ := exists_fixed_mfderiv_neg φ F hF1 hneg
   let oA := addCircleOrientation
   have hrev : φ.preservesOrientation oA oA.opposite := by
-    rcases DifferentialGeometry.Topology.ThreeManifold.Seifert.preservesOrientation_or_opposite φ oA oA with h | h
+    rcases Diffeomorph.preservesOrientation_or_preservesOrientation_opposite_of_preconnected_source
+        φ oA oA with h | h
     · exfalso
       let L : ℝ ≃ₗ[ℝ] ℝ :=
         (φ.mfderivToContinuousLinearEquiv (by simp) (t₀ : AddCircle (1 : ℝ))).toLinearEquiv

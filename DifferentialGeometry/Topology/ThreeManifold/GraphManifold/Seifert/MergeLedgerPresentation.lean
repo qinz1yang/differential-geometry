@@ -181,4 +181,21 @@ theorem exists_mixedProduct : Nonempty (MixedProduct D) := by
   exact htheta i j p hp (lt_of_lt_of_le hlt (hdeltae i))
 
 end MixedProductModels
+
+theorem exists_mixed_stage_of_product_charts {Q : ConnectedClosedOrientedManifold.{u} 3}
+    (D : MixedProductModels Q) :
+    ∃ (σ : MixedStage Q)
+      (hpair : σ.toTorus.pairing.count = D.T.pairing.count)
+      (hcomp : σ.toTorus.components.count = D.T.components.count),
+      σ.prot.image (Fin.cast hpair) = D.prot ∧
+      σ.frozen.image (Fin.cast hcomp) = D.frozen ∧
+      (∀ i, i ∉ D.frozen → σ.kind (Fin.cast hcomp.symm i) = D.kind i) ∧
+      σ.innerCount = D.protᶜ.card := by
+  obtain ⟨A⟩ := D.exists_mixedProduct
+  refine ⟨A.stage, rfl, rfl, ?_, ?_, fun i _ => congrFun A.stage_kind i, A.stage_innerCount⟩
+  · change D.prot.image id = D.prot
+    exact Finset.image_id
+  · change D.frozen.image id = D.frozen
+    exact Finset.image_id
+
 end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization

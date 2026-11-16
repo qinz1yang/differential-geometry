@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSide
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitSphere
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSeam
+public import DifferentialGeometry.Topology.ThreeManifold.TorusPresentation
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -47,50 +48,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 universe u
-
-namespace TorusPresentation
-
-variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
-
-theorem exists_seam_of_mem_left {k : Fin T.pairing.count} {x : T.cutCarrier.Carrier}
-    (hx : x ∈ T.pairing.gluing.left k) : ∃ τ, T.cutMap x = T.seam k (τ, 0) :=
-  ⟨(T.pairing.leftParam k).symm ⟨x, hx⟩, by
-    rw [T.seam_zero, Homeomorph.apply_symm_apply]
-    rfl⟩
-
-theorem exists_seam_of_mem_right {k : Fin T.pairing.count} {x : T.cutCarrier.Carrier}
-    (hx : x ∈ T.pairing.gluing.right k) : ∃ τ, T.cutMap x = T.seam k (τ, 0) :=
-  ⟨(T.pairing.matching k).symm ((T.pairing.rightParam k).symm ⟨x, hx⟩), by
-    rw [T.seam_zero, T.quotientMap_leftParam_eq_rightParam_matching, Diffeomorph.apply_symm_apply,
-      Homeomorph.apply_symm_apply]
-    rfl⟩
-
-theorem exists_seam_of_cutMap_eq {x y : T.cutCarrier.Carrier} {k k' : Fin T.components.count}
-    (hx : x ∈ T.components.piece k) (hy : y ∈ T.components.piece k') (hkk : k ≠ k')
-    (h : T.cutMap x = T.cutMap y) :
-    ∃ d τ, T.cutMap x = T.seam d (τ, 0) ∧
-      ((T.leftPiece d = k ∧ T.rightPiece d = k') ∨ (T.leftPiece d = k' ∧ T.rightPiece d = k)) := by
-  rcases T.cutMap_eq_cases h with rfl | ⟨d, ⟨h1, h2⟩ | ⟨h1, h2⟩⟩
-  · exact absurd (T.piece_eq_of_mem hx hy) hkk
-  · obtain ⟨τ, hτ⟩ := T.exists_seam_of_mem_left h1
-    exact ⟨d, τ, hτ, Or.inl ⟨T.piece_eq_of_mem (T.left_owned d h1) hx,
-      T.piece_eq_of_mem (T.right_owned d h2) hy⟩⟩
-  · obtain ⟨τ, hτ⟩ := T.exists_seam_of_mem_right h1
-    exact ⟨d, τ, hτ, Or.inr ⟨T.piece_eq_of_mem (T.left_owned d h2) hy,
-      T.piece_eq_of_mem (T.right_owned d h1) hx⟩⟩
-
-theorem exists_seam_of_cutMap_eq_of_ne {x y : T.cutCarrier.Carrier} (hxy : x ≠ y)
-    (h : T.cutMap x = T.cutMap y) :
-    ∃ d τ, T.cutMap x = T.seam d (τ, 0) ∧
-      (x ∈ T.pairing.gluing.left d ∨ x ∈ T.pairing.gluing.right d) := by
-  rcases T.cutMap_eq_cases h with he | ⟨d, ⟨h1, -⟩ | ⟨h1, -⟩⟩
-  · exact absurd he hxy
-  · obtain ⟨τ, hτ⟩ := T.exists_seam_of_mem_left h1
-    exact ⟨d, τ, hτ, Or.inl h1⟩
-  · obtain ⟨τ, hτ⟩ := T.exists_seam_of_mem_right h1
-    exact ⟨d, τ, hτ, Or.inr h1⟩
-
-end TorusPresentation
 
 namespace ElementaryPresentation
 

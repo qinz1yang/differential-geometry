@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.DiffeomorphOrientationDichotomy
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverDiscGlobal
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Decomposition
@@ -480,40 +481,6 @@ theorem circleInvDiffeo_preservesOrientation :
     exact Module.Ray.ne_neg_self (circleOrientation.orientation 1) (hpos.symm.trans hneg)
   · exact h
 
-theorem preservesOrientation_or_opposite {E E' H H' M N : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E]
-    [FiniteDimensional ℝ E'] [TopologicalSpace H] [TopologicalSpace H']
-    {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ E' H'} [TopologicalSpace M]
-    [ChartedSpace H M] [IsManifold I ∞ M] [TopologicalSpace N] [ChartedSpace H' N]
-    [IsManifold J ∞ N] [PreconnectedSpace M] {n : ℕ} (f : M ≃ₘ⟮I, J⟯ N)
-    (oM : ManifoldOrientation I M n) (oN : ManifoldOrientation J N n) :
-    f.preservesOrientation oM oN ∨ f.preservesOrientation oM.opposite oN := by
-  have hbij : ∀ x, Function.Bijective (mfderiv I J f x) := fun x =>
-    (f.mfderivToContinuousLinearEquiv (by simp) x).bijective
-  obtain ⟨O, hO⟩ := Manifold.exists_manifoldOrientation_pullback I J oM.dimension_eq f
-    f.contMDiff hbij oN
-  have hpres : f.preservesOrientation O oN := fun x => by
-    have he : (Manifold.differentialEquivOfBijective I J f hbij x).toLinearEquiv =
-        (f.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv :=
-      LinearEquiv.ext fun v => rfl
-    rw [← he]
-    exact hO x
-  rcases isEmpty_or_nonempty M with hM | ⟨⟨x₀⟩⟩
-  · exact Or.inl fun x => (hM.false x).elim
-  have hcard : Fintype.card (Fin n) = Module.finrank ℝ (TangentSpace I x₀) := by
-    rw [Fintype.card_fin]
-    exact oM.dimension_eq.symm
-  rcases Orientation.eq_or_eq_neg (oM.orientation x₀) (O.orientation x₀) hcard with h | h
-  · left
-    rw [ManifoldOrientation.eq_of_eq_at oM O x₀ h]
-    exact hpres
-  · right
-    have h' : oM.opposite.orientation x₀ = O.orientation x₀ := by
-      rw [ManifoldOrientation.opposite_orientation, h]
-      exact neg_neg (O.orientation x₀)
-    rw [ManifoldOrientation.eq_of_eq_at oM.opposite O x₀ h']
-    exact hpres
-
 end Orientation
 
 namespace FibreCoordinate
@@ -540,8 +507,9 @@ theorem exists_isPositive [ConnectedSpace V] (τ : FibreCoordinate F V)
     (o : ManifoldOrientation (SurfaceModel.model F.base.kind) V 2) :
     ∃ τ' : FibreCoordinate F V, τ'.IsPositive o ∧ (τ' = τ ∨ τ' = τ.conj) := by
   have : ConnectedSpace (TopologicalSpace.Opens.comap F.projection V) := τ.connectedSpace_comap
-  rcases preservesOrientation_or_opposite τ.toDiffeo (CircleFibration.totalOrientation F V)
-    (CircleFibration.productOrientation F V o) with h | h
+  rcases Diffeomorph.preservesOrientation_or_preservesOrientation_opposite_of_preconnected_source
+      τ.toDiffeo (CircleFibration.totalOrientation F V)
+      (CircleFibration.productOrientation F V o) with h | h
   · exact ⟨τ, h, Or.inl rfl⟩
   · refine ⟨τ.conj, ?_, Or.inr rfl⟩
     have h1 := Diffeomorph.preservesOrientation_opposite h

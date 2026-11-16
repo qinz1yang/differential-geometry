@@ -37,8 +37,9 @@ theorem loopDegreeClass_one_mem_ker (τ : C(S, Y)) (γ : freeLoop S)
 
 end Loops
 
+open Classical in
 theorem exists_essential_embedded_null_of_cut {E : Type} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [FiniteDimensional ℝ E] [hdec : DecidableEq E] {W : Type v} [TopologicalSpace W]
+    [NormedSpace ℝ E] [FiniteDimensional ℝ E] {W : Type v} [TopologicalSpace W]
     {τ : C(Torus, W)} (hτ : Function.Injective τ)
     (K : Geometry.SimplicialComplex ℝ E) [hKfin : Finite K.faces] (h : K.space ≃ₜ W)
     (hK : IsCombinatorialManifoldWithBoundary 3 K) (hKo : IsOrientable 3 K)
@@ -48,7 +49,6 @@ theorem exists_essential_embedded_null_of_cut {E : Type} [NormedAddCommGroup E]
     {x : Torus} (hx : ¬ Function.Injective (FundamentalGroup.map τ x)) :
     ∃ γ : freeLoop Torus, Topology.IsEmbedding γ ∧ ¬ γ.Nullhomotopic ∧
       loopDegreeClass γ 1 ∈ (FundamentalGroup.map τ (γ 0)).ker := by
-  obtain rfl : hdec = fun a b => Classical.propDecidable (a = b) := Subsingleton.elim _ _
   classical
   set B := connectedComponentComplex (boundaryComplex 3 K) c with hBdef
   have hBK : B.space ⊆ K.space := by

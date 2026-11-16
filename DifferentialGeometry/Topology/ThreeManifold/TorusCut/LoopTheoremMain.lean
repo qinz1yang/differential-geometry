@@ -46,7 +46,8 @@ theorem exists_essential_embedded_null_of_bicollared_boundary
   obtain ⟨N₀, K₀, hf₀, h₀, hK₀, hKo₀, L, hLf, hL, hLY⟩ := hasPLPresentation_surface_of_openPartialHomeomorph_family σ hσ
       (fun x : ι × Torus => σ (x, 0)) (fun _ => rfl) hO
   obtain ⟨K, hf, h, hK, hKo, hc⟩ :=
-    cut_data_of_triangulation σ hσ W hWc hside hfront K₀ h₀ hK₀ hKo₀ L hL hLY
+    cut_data_of_triangulation (hdec := fun a b => Classical.propDecidable (a = b))
+      σ hσ W hWc hside hfront K₀ h₀ hK₀ hKo₀ L hL hLY
   obtain ⟨c, hc'⟩ := hc j
   have hφinj : Function.Injective φ := by
     intro a b hab

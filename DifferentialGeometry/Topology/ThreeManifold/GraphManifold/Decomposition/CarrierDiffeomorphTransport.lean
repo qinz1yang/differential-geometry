@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.DiffeomorphOrientationDichotomy
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BasicModels
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MobiusOnePiece
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate
@@ -34,7 +35,8 @@ theorem exists_rawGraphPresentation_of_carrierDiffeomorph {W W' : CompactCarrier
     ∃ G' : RawGraphPresentation W', ∃ h : G'.externalCount = G.externalCount,
       G'.components.count = G.components.count ∧ G'.pairing.count = G.pairing.count ∧
       ∀ i t, G'.external.torusMap i t = e (G.external.torusMap (Fin.cast h i) t) := by
-  rcases DifferentialGeometry.Topology.ThreeManifold.Seifert.preservesOrientation_or_opposite e W.orientation W'.orientation with he | he
+  rcases Diffeomorph.preservesOrientation_or_preservesOrientation_opposite_of_preconnected_source
+      e W.orientation W'.orientation with he | he
   · exact ⟨G.transport e he, rfl, rfl, rfl, fun _ _ => rfl⟩
   · exact ⟨G.opposite.transport (W := W.opposite) e he, rfl, rfl, rfl, fun _ _ => rfl⟩
 

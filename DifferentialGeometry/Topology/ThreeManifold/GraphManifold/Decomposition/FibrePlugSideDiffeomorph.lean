@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.DiffeomorphOrientationDichotomy
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugSideCover
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -253,7 +254,7 @@ theorem boundedPlugSideSolidDiffeomorph_orientation_dichotomy (t : Bool) :
     let f := E.boundedPlugSideSolidDiffeomorph h hlin d hs hI heq hc hn hρ hρ1 havρ t
     f.preservesOrientation (solidAtlas.orientation planeCircleOrientation) O ∨
       f.preservesOrientation (solidAtlas.orientation planeCircleOrientation).opposite O := by
-  exact DifferentialGeometry.Topology.ThreeManifold.Seifert.preservesOrientation_or_opposite
+  exact Diffeomorph.preservesOrientation_or_preservesOrientation_opposite_of_preconnected_source
     (E.boundedPlugSideSolidDiffeomorph h hlin d hs hI heq hc hn hρ hρ1 havρ t) _ _
 def boundedPlugSolidReflection : solidSet.{u} ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ solidSet.{u} :=
   (solidDiffeomorph.symm.trans
@@ -288,7 +289,8 @@ theorem boundedPlugSolidReflection_negative :
     rw [← DifferentialGeometry.productOrientation_right_opposite] at hh
     exact hh
   have : ConnectedSpace discSet.{u} := discSurface.{u}.connected
-  rcases DifferentialGeometry.Topology.ThreeManifold.Seifert.preservesOrientation_or_opposite solidDiffeomorph.{u} P O with hS | hS
+  rcases Diffeomorph.preservesOrientation_or_preservesOrientation_opposite_of_preconnected_source
+      solidDiffeomorph.{u} P O with hS | hS
   · exact Diffeomorph.preservesOrientation_trans
       (Diffeomorph.preservesOrientation_trans (Diffeomorph.preservesOrientation_symm hS) hR)
         (Diffeomorph.preservesOrientation_opposite hS)
