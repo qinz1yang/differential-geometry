@@ -65,24 +65,6 @@ namespace CircleBundle
 
 variable (R : CircleBundle W)
 
-theorem isOpenMap_proj_GTR : IsOpenMap R.proj := by
-  intro U hU
-  rw [isOpen_iff_forall_mem_open]
-  rintro _ ⟨x, hxU, rfl⟩
-  let N := TopologicalSpace.Opens.comap R.proj (R.neighborhood (R.proj x))
-  let T := R.trivialization (R.proj x)
-  have hxN : x ∈ N := R.mem_neighborhood (R.proj x)
-  let V : Set N := Subtype.val ⁻¹' U
-  have hV : IsOpen V := hU.preimage continuous_subtype_val
-  have h1 : IsOpen (T '' V) := T.toHomeomorph.isOpenMap V hV
-  have h2 : IsOpen (Prod.fst '' (T '' V)) := isOpenMap_fst _ h1
-  have h3 : IsOpen ((Subtype.val : R.neighborhood (R.proj x) → R.Base) '' (Prod.fst '' (T '' V))) :=
-    (R.neighborhood (R.proj x)).isOpen.isOpenMap_subtype_val _ h2
-  refine ⟨_, ?_, h3, ?_⟩
-  · rintro _ ⟨_, ⟨_, ⟨y, hyV, rfl⟩, rfl⟩, rfl⟩
-    exact ⟨y.1, hyV, (R.projection_trivialization (R.proj x) y).symm⟩
-  · exact ⟨_, ⟨_, ⟨⟨x, hxN⟩, hxU, rfl⟩, rfl⟩, R.projection_trivialization (R.proj x) ⟨x, hxN⟩⟩
-
 theorem isClosed_setOf_fibre_subset {S : Set W.Carrier} (hS : IsClosed S) :
     IsClosed {c : R.Base | R.fibre c ⊆ S} := by
   have heq : {c : R.Base | R.fibre c ⊆ S}ᶜ =
@@ -95,13 +77,10 @@ theorem isClosed_setOf_fibre_subset {S : Set W.Carrier} (hS : IsClosed S) :
     · rintro ⟨y, hyS, rfl⟩ hsub
       exact hyS (hsub ⟨y, rfl, rfl⟩)
   rw [← isOpen_compl_iff, heq]
-  exact R.isOpenMap_proj_GTR _ (hS.isOpen_compl.preimage continuous_subtype_val)
+  exact R.isOpenMap_proj _ (hS.isOpen_compl.preimage continuous_subtype_val)
 
 theorem isCompact_fibre (c : R.Base) : IsCompact (R.fibre c) :=
   R.isCompact_tube isCompact_singleton
-
-theorem isOpen_tube_GTR {V : Set R.Base} (hV : IsOpen V) : IsOpen (R.tube V) :=
-  R.domain.isOpen.isOpenMap_subtype_val _ (hV.preimage R.proj.continuous)
 
 theorem fibre_disjoint {c c' : R.Base} (h : c ≠ c') : Disjoint (R.fibre c) (R.fibre c') :=
   R.tube_disjoint_GSAFE (disjoint_singleton.2 h)
@@ -242,7 +221,7 @@ theorem baseTrace_vertical_eq (C : Rw.edge.EdgeBaseComponent) :
   ext c
   constructor
   · rintro ⟨-, hsub⟩
-    obtain ⟨x, hx⟩ := Rw.circle.fibre_nonempty_GSAFE c
+    obtain ⟨x, hx⟩ := Rw.circle.fibre_nonempty c
     obtain ⟨y, ⟨hyC, hyl⟩, rfl⟩ := hsub hx
     refine ⟨Rw.edge.proj y, hyC, ?_⟩
     have hyr : (y : W.Carrier) ∈ Rw.edge.rim (Rw.edge.proj y) := ⟨y, ⟨rfl, hyl⟩, rfl⟩
@@ -306,7 +285,7 @@ theorem baseTrace_vertical_inter_horizontal (C : Rw.edge.EdgeBaseComponent)
 theorem baseTrace_vertical_disjoint {C C' : Rw.edge.EdgeBaseComponent} (h : C ≠ C') :
     Disjoint (Rw.baseTrace (.vertical C)) (Rw.baseTrace (.vertical C')) := by
   refine Set.disjoint_left.2 fun c hc hc' => h ?_
-  obtain ⟨x, hx⟩ := Rw.circle.fibre_nonempty_GSAFE c
+  obtain ⟨x, hx⟩ := Rw.circle.fibre_nonempty c
   obtain ⟨y, ⟨hyC, -⟩, rfl⟩ := hc.2 hx
   obtain ⟨y', ⟨hyC', -⟩, hyy⟩ := hc'.2 hx
   have : y' = y := Subtype.ext hyy
@@ -320,7 +299,7 @@ theorem notMem_interior_cbase {c : Rw.circle.Base} {x : W.Carrier}
   have hsub : Rw.circle.tube (interior Rw.circle.cbase) ⊆ slimExcisedRegion Rw.slim :=
     (Rw.circle.tube_mono_GSAFE interior_subset).trans Rw.region_subset_regionM2
   have hxi : x ∈ interior (slimExcisedRegion Rw.slim) :=
-    interior_maximal hsub (Rw.circle.isOpen_tube_GTR isOpen_interior)
+    interior_maximal hsub (Rw.circle.isOpen_tube isOpen_interior)
       (Rw.circle.fibre_subset_tube hint hx)
   rw [← Rw.junctions.frontier_slimExcisedRegion_eq_residualBoundary] at hxb
   exact hxb.2 hxi
@@ -333,7 +312,7 @@ theorem mem_frontier_cbase_of_fibre {c : Rw.circle.Base} (hc : c ∈ Rw.circle.c
 theorem baseTrace_horizontal_subset_frontier (F : Rw.slim.ResidualFace) :
     Rw.baseTrace (.horizontal F) ⊆ frontier Rw.circle.cbase := by
   rintro c ⟨hc, hsub⟩
-  obtain ⟨x, hx⟩ := Rw.circle.fibre_nonempty_GSAFE c
+  obtain ⟨x, hx⟩ := Rw.circle.fibre_nonempty c
   exact Rw.mem_frontier_cbase_of_fibre hc hx (mem_iUnion.2 ⟨F, hsub hx⟩)
 
 theorem baseTrace_vertical_subset_frontier (C : Rw.edge.EdgeBaseComponent) :
@@ -345,7 +324,7 @@ theorem baseTrace_vertical_subset_frontier (C : Rw.edge.EdgeBaseComponent) :
   have hc₂' : c₂ ∈ Rw.edge.cbase := C.subset hc₂
   refine ⟨subset_closure hcc, fun hint => ?_⟩
   have hVo : IsOpen (Rw.circle.tube (interior Rw.circle.cbase)) :=
-    Rw.circle.isOpen_tube_GTR isOpen_interior
+    Rw.circle.isOpen_tube isOpen_interior
   have hrimV : Rw.edge.rim c₂ ⊆ Rw.circle.tube (interior Rw.circle.cbase) := by
     rw [Rw.junctions.rim_fibre _ hc₂']
     exact Rw.circle.fibre_subset_tube hint

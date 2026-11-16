@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Edges
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MonodromyOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBundle
 
 @[expose] public section
 
@@ -26,11 +27,6 @@ variable {W : CompactCarrier.{u}}
 namespace EdgeBundle
 
 variable (P : EdgeBundle W)
-
-theorem wholeComponent_subset_edgePiece_G1 (C : P.EdgeBaseComponent) :
-    P.wholeComponent C ⊆ P.edgePiece := by
-  rintro _ ⟨y, ⟨hy, hy'⟩, rfl⟩
-  exact ⟨y, ⟨C.subset hy, hy'⟩, rfl⟩
 
 theorem mem_wholeComponent_of_mem_cbase_and_height_le {y : P.source} (hy : P.proj y ∈ P.cbase)
     (hl : P.height y ≤ P.level) :
@@ -80,7 +76,7 @@ theorem connectedComponentIn_edgePiece_eq {C : P.EdgeBaseComponent} {x : W.Carri
     (hx : x ∈ P.wholeComponent C) (hC : IsPreconnected (P.wholeComponent C)) :
     connectedComponentIn P.edgePiece x = P.wholeComponent C :=
   Subset.antisymm (P.connectedComponentIn_edgePiece_subset hx)
-    (hC.subset_connectedComponentIn hx (P.wholeComponent_subset_edgePiece_G1 C))
+    (hC.subset_connectedComponentIn hx (P.wholeComponent_subset_edgePiece C))
 
 end EdgeBundle
 
@@ -110,7 +106,7 @@ theorem wholeComponent_nonempty (s : Fin M.intervalCount ⊕ Fin M.circleCount) 
 
 def actualComponent (s : Fin M.intervalCount ⊕ Fin M.circleCount) : P.EdgeComponent :=
   ⟨P.wholeComponent (M.componentEquiv s), (M.wholeComponent_nonempty s).some,
-    P.wholeComponent_subset_edgePiece_G1 _ (M.wholeComponent_nonempty s).some_mem,
+    P.wholeComponent_subset_edgePiece _ (M.wholeComponent_nonempty s).some_mem,
     (P.connectedComponentIn_edgePiece_eq (M.wholeComponent_nonempty s).some_mem
       (M.wholeComponent_isPreconnected s)).symm⟩
 

@@ -73,7 +73,7 @@ theorem AdaptedEdgeRimWithLocalCorners.residualSet_inter_region (A : AdaptedEdge
     have hcb : c' ∈ Pr.rows.circle.cbase := hc'.1
     have hreg : Pr.rows.circle.fibre c' ⊆ Pr.rows.circle.region :=
       Pr.rows.circle.fibre_subset_region hcb
-    obtain ⟨x, hx⟩ := Pr.rows.circle.fibre_nonempty_GSAFE c'
+    obtain ⟨x, hx⟩ := Pr.rows.circle.fibre_nonempty c'
     have hxr := hreg hx
     rw [← Lk.region_eq] at hxr
     obtain ⟨z, hz, hzx⟩ := hxr

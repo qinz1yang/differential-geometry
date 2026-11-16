@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Faces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.VertexPortLayers
 public import DifferentialGeometry.Topology.ClosedUnion
 public import DifferentialGeometry.Topology.Planar.PolygonRounding
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Gluing
@@ -250,11 +251,6 @@ theorem SeamLayer.sphereSeam_mem_interior_side {V : VertexLayer W} {circ : Circl
   rintro _ ⟨⟨z', s'⟩, ⟨-, hs'⟩, rfl⟩
   exact S.sphereSeam_mem_side c b z' (seamOpenSideInterval_subset b hs')
 
-theorem VertexModelLink.image_eq_rowSet {Rw : Rows W E} {V : VertexLayer W}
-    (VL : VertexModelLink Rw V) (k : Fin V.vertexCount) :
-    (V.vertex k).image = Rw.slim.rowSet (VL.index k) := by
-  rw [VL.vertex_eq k, Rw.rowVertex_image]
-
 theorem Rows.rowSet_neighbourIndex_subset (Rw : Rows W E)
     (G : NeighbourFace Rw.zero Rw.cusp) :
     Rw.slim.rowSet (Rw.neighbourIndex G) ⊆
@@ -286,12 +282,12 @@ theorem SeamFacesLink.sphereSeam_target_disjoint (L : SeamFacesLink Rw V VL O S 
   rcases lt_trichotomy s 0 with hs | rfl | hs
   · have hI := S.sphereSeam_mem_interior_side c true z
       (show s ∈ seamOpenSideInterval true from ⟨hs1, hs⟩)
-    rw [VL.image_eq_rowSet] at hI
+    rw [VL.image_eq] at hI
     exact Set.disjoint_left.1 (interior_rowSet_disjoint_slimExcisedRegion Rw.slim _) hI hxM
   · exact hxM.2 (L.sphereSlice_mem_relInt c z)
   · have hI := S.sphereSeam_mem_interior_side c false z
       (show s ∈ seamOpenSideInterval false from ⟨hs, hs2⟩)
-    rw [VL.image_eq_rowSet] at hI
+    rw [VL.image_eq] at hI
     exact Set.disjoint_left.1 (interior_rowSet_disjoint_slimExcisedRegion Rw.slim _) hI hxM
 
 theorem SeamFacesLink.sphere_slimSide_removed (L : SeamFacesLink Rw V VL O S F N)
@@ -303,7 +299,7 @@ theorem SeamFacesLink.sphere_slimSide_removed (L : SeamFacesLink Rw V VL O S F N
   · subst h0
     exact L.sphereSlice_mem_relInt c z
   · have hI := S.sphereSeam_mem_interior_side c b z (mem_seamOpenSideInterval_of_ne hs h0)
-    rw [VL.image_eq_rowSet, hb] at hI
+    rw [VL.image_eq, hb] at hI
     exact Rw.junctions.slim_interior_subset_relInt (L.sphereEquiv c).1.1.1.1 hI
 
 theorem SeamFacesLink.exists_sphere_slimSide_removed (L : SeamFacesLink Rw V VL O S F N)
@@ -321,7 +317,7 @@ theorem SeamFacesLink.sphere_neighbourSide_not_mem (L : SeamFacesLink Rw V VL O 
     (z : ClosureSphere.{u}) {s : ℝ} (hs : s ∈ seamOpenSideInterval b) :
     (S.sphereSeam c).collar (z, s) ∉ zeroCuspComplement Rw.zero Rw.cusp := by
   have hI := S.sphereSeam_mem_interior_side c b z hs
-  rw [VL.image_eq_rowSet, hb] at hI
+  rw [VL.image_eq, hb] at hI
   exact fun hM => hM (interior_mono (Rw.rowSet_neighbourIndex_subset _) hI)
 
 end Seams
@@ -371,12 +367,12 @@ theorem SeamFacesLink.torusSeam_target_disjoint (L : SeamFacesLink Rw V VL O S F
   rcases lt_trichotomy s 0 with hs | rfl | hs
   · have hI := L.torusSeam_mem_interior_side c true t
       (show s ∈ seamOpenSideInterval true from ⟨hs1, hs⟩)
-    rw [VL.image_eq_rowSet] at hI
+    rw [VL.image_eq] at hI
     exact Set.disjoint_left.1 (interior_rowSet_disjoint_slimExcisedRegion Rw.slim _) hI hxM
   · exact hxM.2 (L.torusSlice_mem_relInt c t)
   · have hI := L.torusSeam_mem_interior_side c false t
       (show s ∈ seamOpenSideInterval false from ⟨hs, hs2⟩)
-    rw [VL.image_eq_rowSet] at hI
+    rw [VL.image_eq] at hI
     exact Set.disjoint_left.1 (interior_rowSet_disjoint_slimExcisedRegion Rw.slim _) hI hxM
 
 theorem SeamFacesLink.torus_slimSide_removed (L : SeamFacesLink Rw V VL O S F N)
@@ -388,7 +384,7 @@ theorem SeamFacesLink.torus_slimSide_removed (L : SeamFacesLink Rw V VL O S F N)
   · subst h0
     exact L.torusSlice_mem_relInt c t
   · have hI := L.torusSeam_mem_interior_side c b t (mem_seamOpenSideInterval_of_ne hs h0)
-    rw [VL.image_eq_rowSet, hb] at hI
+    rw [VL.image_eq, hb] at hI
     exact Rw.junctions.slim_interior_subset_relInt (L.torusEquiv c).1.1.1.1 hI
 
 theorem SeamFacesLink.exists_torus_slimSide_removed (L : SeamFacesLink Rw V VL O S F N)
@@ -406,7 +402,7 @@ theorem SeamFacesLink.torus_neighbourSide_not_mem (L : SeamFacesLink Rw V VL O S
     (t : Torus) {s : ℝ} (hs : s ∈ seamOpenSideInterval b) :
     (S.torusSeam c).collar (t, s) ∉ zeroCuspComplement Rw.zero Rw.cusp := by
   have hI := L.torusSeam_mem_interior_side c b t hs
-  rw [VL.image_eq_rowSet, hb] at hI
+  rw [VL.image_eq, hb] at hI
   exact fun hM => hM (interior_mono (Rw.rowSet_neighbourIndex_subset _) hI)
 
 end TorusSeams

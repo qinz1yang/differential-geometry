@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimQuadrant
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Adapted
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FixSeamRemoval
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeCircleTube
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBundle
 
 @[expose] public section
 
@@ -21,17 +23,8 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-theorem CircleBundle.isOpen_tube (R : CircleBundle W) {B : Set R.Base} (hB : IsOpen B) :
-    IsOpen (R.tube B) :=
-  R.domain.isOpen.isOpenMap_subtype_val _ (hB.preimage R.proj.continuous)
-
 theorem EdgeBundle.isClosed_edgePiece (P : EdgeBundle W) : IsClosed P.edgePiece :=
   (P.proper P.cbase P.cbase_compact).isClosed
-
-theorem EdgeBundle.wholeComponent_subset_edgePiece (P : EdgeBundle W) (C : P.EdgeBaseComponent) :
-    P.wholeComponent C ⊆ P.edgePiece := by
-  rintro _ ⟨x, ⟨hx, hx'⟩, rfl⟩
-  exact ⟨x, ⟨Component.subset _ hx, hx'⟩, rfl⟩
 
 theorem SlimPieces.isClosed_rowSet {Z : ZeroDomains W} {C : CuspCores W E}
     (S : SlimPieces W Z C) (a : S.RowIndex) : IsClosed (S.rowSet a) := by
@@ -71,7 +64,7 @@ theorem LabelledCornerCompatibility.handleEnd_index_eq {Pr : Prepared W E} {H : 
     (V.vertex (HE.handleEnd h b)).piece.smooth (V.vertex (HE.handleEnd h b)).piece.mfderiv_bijective
     hTopen (x := m) (by rw [hm]; exact hyT)
   have hzI' : z ∈ interior (Pr.rows.slim.rowSet (vlink.index (HE.handleEnd h b))) := by
-    rw [← vlink.image_eq_rowSet, Vertex.image_eq_range_piece]
+    rw [← vlink.image_eq, Vertex.image_eq_range_piece]
     exact hzI
   by_contra hne
   have hne' : (Sum.inl (vlink.index (HE.handleEnd h b)) : Pr.rows.slim.RowIndex ⊕ Bool) ≠

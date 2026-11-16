@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleSeamSides
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleThirdPieceApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateRim
 
 @[expose] public section
 
@@ -28,10 +29,6 @@ namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
 
-theorem rimChart_zero_mem_source (h : Fin D.handleCount) (b : Bool) (c : Circle) :
-    ((c, ((0 : ℝ), (0 : ℝ))) : Circle × (ℝ × ℝ)) ∈ (D.rimChart h b).source :=
-  (D.rim_source h b).mpr (by simp [rimBox])
-
 theorem exists_rimChart_eq_handle_rim (h : Fin D.handleCount) (b : Bool) {x : ClosedCell 2}
     (hx : x ∈ diskRim) :
     ∃ c : Circle, D.rimChart h b (c, ((0 : ℝ), (0 : ℝ))) = (D.handle h).map (x, iccEnd b) := by
@@ -48,13 +45,13 @@ theorem handle_rim_mem_target (h : Fin D.handleCount) (b : Bool) {x : ClosedCell
     (hx : x ∈ diskRim) : (D.handle h).map (x, iccEnd b) ∈ (D.rimChart h b).target := by
   obtain ⟨c, hc⟩ := D.exists_rimChart_eq_handle_rim h b hx
   rw [← hc]
-  exact (D.rimChart h b).map_source (D.rimChart_zero_mem_source h b c)
+  exact (D.rimChart h b).map_source (D.rimCenter_mem_source h b c)
 
 theorem handle_rim_mem_region (h : Fin D.handleCount) (b : Bool) {x : ClosedCell 2}
     (hx : x ∈ diskRim) : (D.handle h).map (x, iccEnd b) ∈ D.circ.region := by
   obtain ⟨c, hc⟩ := D.exists_rimChart_eq_handle_rim h b hx
   rw [← hc]
-  exact (D.rim_region h b (D.rimChart_zero_mem_source h b c)).mpr ⟨le_rfl, le_rfl⟩
+  exact (D.rim_region h b (D.rimCenter_mem_source h b c)).mpr ⟨le_rfl, le_rfl⟩
 
 theorem handle_vertical_mem_domain (h : Fin D.handleCount) {x : ClosedCell 2} (hx : x ∈ diskRim)
     (t : Icc (0 : ℝ) 1) : (D.handle h).map (x, t) ∈ D.circ.domain := by
@@ -146,7 +143,7 @@ theorem rimChart_mem_face (h : Fin D.handleCount) (b : Bool) {p : Circle × (ℝ
       exact Set.disjoint_left.mp hd hδU.2 hHint
     · exact ⟨m, ((𝓡∂ 3).isBoundaryPoint_iff_not_isInteriorPoint m).mpr hmint, hm⟩
   have hz₀Q : ((p.1, ((0 : ℝ), (0 : ℝ))) : Circle × (ℝ × ℝ)) ∈ Q :=
-    ⟨D.rimChart_zero_mem_source h b p.1, rfl, le_rfl⟩
+    ⟨D.rimCenter_mem_source h b p.1, rfl, le_rfl⟩
   have hz₀f : D.rimChart h b (p.1, ((0 : ℝ), (0 : ℝ))) ∈ D.face f₀ := by
     have hmem : D.rimChart h b (p.1, ((0 : ℝ), (0 : ℝ))) ∈
         (fun z : ClosedCell 2 => (D.handle h).map (z, iccEnd b)) '' diskRim := by

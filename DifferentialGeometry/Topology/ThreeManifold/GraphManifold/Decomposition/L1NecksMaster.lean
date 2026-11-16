@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleBallVertex
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksCharts
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksCollar
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1EndCoord
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -178,12 +179,6 @@ theorem strictMonoOn_Ico_master {σ : ℝ → ℝ} {a : ℝ} (hσ : ContDiff ℝ
   strictMonoOn_of_deriv_pos (convex_Ico 0 a) hσ.continuous.continuousOn
     (fun x hx => hσd x (interior_subset hx))
 
-theorem endCoord_mem_Icc_master (b : Bool) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
-    endCoord b t ∈ Icc (0 : ℝ) 1 := by
-  cases b
-  · exact ⟨ht0, ht1⟩
-  · exact ⟨show (0 : ℝ) ≤ 1 - t by linarith, show 1 - t ≤ (1 : ℝ) by linarith⟩
-
 theorem endCoord_mem_Ioo_master (b : Bool) {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) :
     endCoord b t ∈ Ioo (0 : ℝ) 1 := by
   cases b
@@ -297,7 +292,7 @@ theorem BallHandleCycle.masterMap_eq_handle {W : CompactCarrier.{u}} (C : BallHa
       refine Prod.ext (Subtype.ext ?_) (Subtype.ext ?_)
       · rw [diskClamp_val (norm_handleDiskMap_le_one A hP hP1 hPpos hPmono hq1), hw]
       · exact (congrArg Subtype.val (projIcc_of_mem zero_le_one
-          (endCoord_mem_Icc_master b hσs.1 hσs.2.le))).trans ht.symm
+          (endCoord_mem_Icc b hσs.1 hσs.2.le))).trans ht.symm
     · rw [masterMap_of_nonpos _ _ _ _ _ _ _ _ _ hz' hs.symm.le]
       refine hGH q ⟨by linarith, ?_⟩ hq0 w t hw ht
       rw [← hs, abs_zero]
@@ -332,7 +327,7 @@ theorem BallHandleCycle.masterMap_eq_ballForm {W : CompactCarrier.{u}} (C : Ball
       refine (hGH q hq hs.le _ _ ?_ ?_).symm
       · exact diskClamp_val (norm_handleDiskMap_le_one A hP hP1 hPpos hPmono (by linarith))
       · exact congrArg Subtype.val (projIcc_of_mem zero_le_one
-          (endCoord_mem_Icc_master b hσs.1 hσs.2.le))
+          (endCoord_mem_Icc b hσs.1 hσs.2.le))
     · rw [masterMap_of_nonpos _ _ _ _ _ _ _ _ _ hz' (not_lt.mp hs)]
 
 theorem BallHandleCycle.isLocalDiffeomorphAt_masterMap {W : CompactCarrier.{u}}
@@ -401,7 +396,7 @@ theorem BallHandleCycle.isLocalDiffeomorphAt_masterMap {W : CompactCarrier.{u}}
         G hGH hq'.2.1.le hq'.2.2 hq'.1.le _ _ ?_ ?_
       · exact diskClamp_val (norm_handleDiskMap_le_one A hP hP1 hPpos hPmono hq'.1.le)
       · exact congrArg Subtype.val (projIcc_of_mem zero_le_one
-          (endCoord_mem_Icc_master b hσs'.1 hσs'.2.le))
+          (endCoord_mem_Icc b hσs'.1 hσs'.2.le))
     · have hq : q ∈ collarDomain η :=
         ⟨by linarith, abs_lt.mpr ⟨hqη, by linarith [not_lt.mp hs]⟩⟩
       refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_
@@ -582,7 +577,7 @@ theorem BallHandleCycle.exists_masterDomain {W : CompactCarrier.{u}} (C : BallHa
       ⟨nonneg_of_deriv_pos_Ico hσ hσ0 hσd ⟨h0, hqa⟩, hσ1 q.2 ⟨h0, hqa⟩⟩
     let w : ClosedCell 2 :=
       ⟨handleDiskMap A P q.1, norm_handleDiskMap_le_one A hP hP1 hPpos hPmono h1⟩
-    let t : Icc (0 : ℝ) 1 := ⟨endCoord b (σ q.2), endCoord_mem_Icc_master b hσs.1 hσs.2.le⟩
+    let t : Icc (0 : ℝ) 1 := ⟨endCoord b (σ q.2), endCoord_mem_Icc b hσs.1 hσs.2.le⟩
     exact ⟨w, t, rfl, rfl, hMH q h0 hqa h1 w t rfl rfl⟩
   have hMend : ∀ q : EuclideanSpace ℝ (Fin 2) × ℝ, q.2 = 0 → ‖q.1‖ ≤ 1 →
       M q ∈ (C.handle k).endDisk b := by

@@ -122,7 +122,7 @@ theorem mem_interior_cbase_of_neg {U : Set Rw.circle.Base} (hU : IsOpen U)
 theorem tube_interior_subset_interior_region :
     Rw.circle.tube (interior Rw.circle.cbase) ⊆ interior Rw.circle.region :=
   interior_maximal (Rw.circle.tube_mono_GSAFE interior_subset)
-    (Rw.circle.isOpen_tube_GTR isOpen_interior)
+    (Rw.circle.isOpen_tube isOpen_interior)
 
 theorem residualFn_neg_subset_interior (F : Rw.slim.ResidualFace) {x : W.Carrier}
     (hx : x ∈ Rw.slim.residualNear F) (hneg : Rw.slim.residualFn F x < 0) :
@@ -229,7 +229,7 @@ theorem residualFace_eq_of_mem_region {x : W.Carrier} (hx : x ∈ Rw.circle.regi
 theorem baseTrace_horizontal_disjoint {F F' : Rw.slim.ResidualFace} (h : F ≠ F') :
     Disjoint (Rw.baseTrace (.horizontal F)) (Rw.baseTrace (.horizontal F')) := by
   refine Set.disjoint_left.2 fun c hc hc' => h ?_
-  obtain ⟨x, hx⟩ := Rw.circle.fibre_nonempty_GSAFE c
+  obtain ⟨x, hx⟩ := Rw.circle.fibre_nonempty c
   exact Rw.residualFace_eq_of_mem_region (Rw.circle.fibre_subset_region hc.1 hx)
     (hc.2 hx) (hc'.2 hx)
 

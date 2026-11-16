@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimQuadrant
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.VertexPortLayers
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Adapted
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeCircleTube
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeRows
 
 @[expose] public section
 
@@ -38,19 +40,6 @@ theorem EdgeComponentsLink.range_edgeCircle_subset_edgePiece {P : EdgeBundle W}
     (j : Fin H.edgeCircleCount) : range (H.edgeCircle j).piece.map ⊆ P.edgePiece := by
   rw [← L.iUnion_ranges_eq_edgePiece]
   exact fun x hx => Or.inr (mem_iUnion.2 ⟨j, hx⟩)
-
-theorem CircleBundle.fibre_nonempty (R : CircleBundle W) (c : R.Base) :
-    (R.fibre c).Nonempty := by
-  let x := (R.trivialization c).symm (⟨c, R.mem_neighborhood c⟩, (1 : Circle))
-  have h := R.projection_trivialization c x
-  rw [show R.trivialization c x = (⟨c, R.mem_neighborhood c⟩, (1 : Circle)) from
-    (R.trivialization c).apply_symm_apply _] at h
-  exact ⟨x.1.1, x.1, h.symm, rfl⟩
-
-theorem EdgeBundle.rim_subset_vertical (P : EdgeBundle W) {c : P.Base} (hc : c ∈ P.cbase) :
-    P.rim c ⊆ P.vertical := by
-  rintro _ ⟨x, ⟨hx, hx'⟩, rfl⟩
-  exact ⟨x, ⟨hx ▸ hc, hx'⟩, rfl⟩
 
 theorem Rows.vertical_subset_region (Rw : Rows W E) :
     Rw.edge.vertical ⊆ Rw.circle.region := by

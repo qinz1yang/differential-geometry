@@ -66,7 +66,7 @@ theorem exists_cornerRank_descended_of_local {A : SmoothDecompositionGeometry W 
     (R.circle.proj_smooth p₀).mdifferentiableAt (by simp)
   obtain ⟨U₀, hU₀, hc₀U, hres⟩ := relInterior_of_wholeCornerTube (I := W.model)
     (IB := 𝓡 2) hEB R.circle.proj.continuous (isClosedMap_circleBundle_proj R.circleFacts)
-    R.circle.isOpenMap_proj_JN74 d.rim_mem d.Tb_smooth d.hb_smooth d.desc d.center hp₀ hf hrank
+    R.circle.isOpenMap_proj d.rim_mem d.Tb_smooth d.hb_smooth d.desc d.center hp₀ hf hrank
     hN hNfib (M₂ := Subtype.val ⁻¹' D.M₂) (Medge := Subtype.val ⁻¹' D.edgeSet)
     (fun y hy => ⟨hM2 y hy, hE y hy⟩)
   have hside : ∀ x ∈ N ∩ R.circle.proj ⁻¹' U₀,

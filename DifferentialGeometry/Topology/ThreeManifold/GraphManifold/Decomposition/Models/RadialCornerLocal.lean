@@ -18,7 +18,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 
 theorem radialCircleProj_isOpenMap : IsOpenMap radialCircleBundle.proj :=
-  radialCircleBundle.isOpenMap_proj_JN74
+  radialCircleBundle.isOpenMap_proj
 
 theorem radialRowSet_iff_residualFn_nonpos_of_mem_residualNear {x : carrier.Carrier}
     (hx : x ∈ radialSlims.residualNear radialResidualFace) :

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleNormalFormOfNecks
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProduct
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksSlices
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1EndCoord
 public import Mathlib.RingTheory.Etale.Weakly
 
 @[expose] public section
@@ -25,13 +26,6 @@ local instance diskCharts_ASML1bP : ChartedSpace (EuclideanHalfSpace 2) (ClosedC
 
 local instance ballCharts_ASML1bP : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
-
-
-theorem endCoord_mem_Icc {b : Bool} {s : ℝ} (hs : 0 ≤ s) (hs' : s ≤ 1) :
-    endCoord b s ∈ Icc (0 : ℝ) 1 := by
-  cases b
-  · exact ⟨hs, hs'⟩
-  · exact ⟨by simp [endCoord]; linarith, by simp [endCoord]; linarith⟩
 
 namespace RimProductAt
 

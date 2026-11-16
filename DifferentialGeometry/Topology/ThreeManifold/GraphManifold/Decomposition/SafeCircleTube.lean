@@ -74,8 +74,29 @@ theorem tube_eq_image (c : R.Base) {K : Set R.Base} (hK : K ⊆ R.neighborhood c
     rw [hy]
     exact hp
 
-theorem fibre_nonempty_GSAFE (c : R.Base) : (R.fibre c).Nonempty :=
+theorem fibre_nonempty (c : R.Base) : (R.fibre c).Nonempty :=
   ⟨_, R.trivInv_mem_fibre c (⟨c, R.mem_neighborhood c⟩, 1)⟩
+
+theorem isOpen_tube {B : Set R.Base} (hB : IsOpen B) : IsOpen (R.tube B) :=
+  R.domain.isOpen.isOpenMap_subtype_val _ (hB.preimage R.proj.continuous)
+
+theorem isOpenMap_proj : IsOpenMap R.proj := by
+  intro V hV
+  rw [isOpen_iff_forall_mem_open]
+  rintro _ ⟨x, hxV, rfl⟩
+  let τ := (R.trivialization (R.proj x)).toHomeomorph
+  let V' : Set (TopologicalSpace.Opens.comap R.proj (R.neighborhood (R.proj x))) :=
+    Subtype.val ⁻¹' V
+  have hV' : IsOpen V' := hV.preimage continuous_subtype_val
+  have hfst : IsOpen (Prod.fst '' (τ '' V')) := isOpenMap_fst _ (τ.isOpenMap V' hV')
+  have hxS : x ∈ TopologicalSpace.Opens.comap R.proj (R.neighborhood (R.proj x)) :=
+    R.mem_neighborhood (R.proj x)
+  refine ⟨Subtype.val '' (Prod.fst '' (τ '' V')), ?_,
+    (R.neighborhood (R.proj x)).isOpen.isOpenMap_subtype_val _ hfst, ?_⟩
+  · rintro _ ⟨_, ⟨_, ⟨y, hy, rfl⟩, rfl⟩, rfl⟩
+    exact ⟨y.val, hy, (R.projection_trivialization (R.proj x) y).symm⟩
+  · exact ⟨(τ ⟨x, hxS⟩).1, ⟨τ ⟨x, hxS⟩, ⟨⟨x, hxS⟩, hxV, rfl⟩, rfl⟩,
+      R.projection_trivialization (R.proj x) ⟨x, hxS⟩⟩
 
 private theorem isCompact_preimage_proj {K : Set R.Base} (hK : IsCompact K) :
     IsCompact (R.proj ⁻¹' K) := by

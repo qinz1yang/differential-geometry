@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProduct
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCertFields2
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateRim
 
 @[expose] public section
 
@@ -44,15 +45,11 @@ theorem isPreconnected_rimTarget (h : Fin D.handleCount) (b : Bool) :
   exact (isPreconnected_univ.prod (isPreconnected_rimBox 2)).image _
     ((D.rimChart h b).contMDiffOn.continuousOn.mono (rimSource_eq h b).ge)
 
-theorem rimCenter_mem_source (h : Fin D.handleCount) (b : Bool) (θ : Circle) :
-    (θ, ((0 : ℝ), (0 : ℝ))) ∈ (D.rimChart h b).source :=
-  (D.rim_source h b).mpr (by simp [rimBox])
-
 theorem exists_rimCenter (h : Fin D.handleCount) (b : Bool) :
     ∃ y : D.circ.domain, D.circ.proj y = D.circ.cornerChart (D.handleCorner h b) (0, 0) ∧
       y.val ∈ (D.rimChart h b).target ∧ y.val ∈ range (D.handle h).map := by
-  obtain ⟨hx, hp⟩ := D.rim_proj h b _ (rimCenter_mem_source h b 1)
-  refine ⟨⟨_, hx⟩, hp, (D.rimChart h b).map_source (rimCenter_mem_source h b 1), ?_⟩
+  obtain ⟨hx, hp⟩ := D.rim_proj h b _ (D.rimCenter_mem_source h b 1)
+  refine ⟨⟨_, hx⟩, hp, (D.rimChart h b).map_source (D.rimCenter_mem_source h b 1), ?_⟩
   have hl : D.rimChart h b (1, ((0 : ℝ), (0 : ℝ))) ∈ D.rimChart h b '' {p | p.2 = (0, 0)} :=
     ⟨_, rfl, rfl⟩
   rw [D.rim_label] at hl

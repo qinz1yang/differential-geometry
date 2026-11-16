@@ -26,7 +26,7 @@ variable (R : CircleBundle W)
 
 theorem fibre_subset_iff {c : R.Base} {S : Set W.Carrier} {P : Prop}
     (h : ∀ y : R.domain, R.proj y = c → ((y : W.Carrier) ∈ S ↔ P)) : R.fibre c ⊆ S ↔ P := by
-  obtain ⟨_, ⟨y, hy, rfl⟩⟩ := R.fibre_nonempty_GSAFE c
+  obtain ⟨_, ⟨y, hy, rfl⟩⟩ := R.fibre_nonempty c
   constructor
   · intro hsub
     exact (h y hy).1 (hsub ⟨y, hy, rfl⟩)
@@ -37,7 +37,7 @@ variable {R} in
 theorem mem_cbase_iff_fibre_subset_region {c : R.Base} :
     c ∈ R.cbase ↔ R.fibre c ⊆ R.region := by
   refine ⟨R.fibre_subset_region, fun h => ?_⟩
-  obtain ⟨x, hx⟩ := R.fibre_nonempty_GSAFE c
+  obtain ⟨x, hx⟩ := R.fibre_nonempty c
   exact R.mem_cbase_of_mem_fibre_region hx (h hx)
 
 end CircleBundle
@@ -103,7 +103,7 @@ theorem snd_eq_zero_of_mem_baseTrace_horizontal {e : Rw.edge.EdgeEnd} {c : Rw.ci
     (hc : c ∈ Rw.labelledTubes.base e)
     (hcH : c ∈ Rw.baseTrace (.horizontal (Rw.junctions.horizontal e))) :
     (Rw.labelledTubes.chart e c).2 = 0 := by
-  obtain ⟨_, ⟨y, hy, rfl⟩⟩ := Rw.circle.fibre_nonempty_GSAFE c
+  obtain ⟨_, ⟨y, hy, rfl⟩⟩ := Rw.circle.fibre_nonempty c
   have hyc : Rw.circle.proj y = c := hy
   have hyF := hcH.2 ⟨y, hy, rfl⟩
   have h0 := (Rw.residualSet_subset _ hyF).2

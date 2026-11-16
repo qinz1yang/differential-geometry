@@ -51,7 +51,7 @@ theorem CornerCompatibility.handleEnd_index_eq {Pr : PreparedGraphManifoldRows W
     (V.vertex (HE.handleEnd h b)).piece.smooth (V.vertex (HE.handleEnd h b)).piece.mfderiv_bijective
     hTopen (x := m) (by rw [hm]; exact hyT)
   have hzI' : z ∈ interior (Pr.rows.slim.rowSet (vlink.index (HE.handleEnd h b))) := by
-    rw [← vlink.image_eq_rowSet, Vertex.image_eq_range_piece]
+    rw [← vlink.image_eq, Vertex.image_eq_range_piece]
     exact hzI
   by_contra hne
   have hne' : (Sum.inl (vlink.index (HE.handleEnd h b)) : Pr.rows.slim.RowIndex ⊕ Bool) ≠

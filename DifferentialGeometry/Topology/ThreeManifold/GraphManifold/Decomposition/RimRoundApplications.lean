@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRound
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Adapted
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFaceFunctionsWithCorners
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeCircleTube
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleRegionCorners
 
 @[expose] public section
 
@@ -20,24 +22,6 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
-
-theorem CircleBundle.isOpenMap_proj (R : CircleBundle W) : IsOpenMap R.proj := by
-  intro V hV
-  rw [isOpen_iff_forall_mem_open]
-  rintro _ ⟨x, hxV, rfl⟩
-  let τ := (R.trivialization (R.proj x)).toHomeomorph
-  let V' : Set (TopologicalSpace.Opens.comap R.proj (R.neighborhood (R.proj x))) :=
-    Subtype.val ⁻¹' V
-  have hV' : IsOpen V' := hV.preimage continuous_subtype_val
-  have hfst : IsOpen (Prod.fst '' (τ '' V')) := isOpenMap_fst _ (τ.isOpenMap V' hV')
-  have hxS : x ∈ TopologicalSpace.Opens.comap R.proj (R.neighborhood (R.proj x)) :=
-    R.mem_neighborhood (R.proj x)
-  refine ⟨Subtype.val '' (Prod.fst '' (τ '' V')), ?_,
-    (R.neighborhood (R.proj x)).isOpen.isOpenMap_subtype_val _ hfst, ?_⟩
-  · rintro _ ⟨_, ⟨_, ⟨y, hy, rfl⟩, rfl⟩, rfl⟩
-    exact ⟨y.val, hy, (R.projection_trivialization (R.proj x) y).symm⟩
-  · exact ⟨(τ ⟨x, hxS⟩).1, ⟨τ ⟨x, hxS⟩, ⟨⟨x, hxS⟩, hxV, rfl⟩, rfl⟩,
-      R.projection_trivialization (R.proj x) ⟨x, hxS⟩⟩
 
 theorem CircleBundle.secondCountableTopology_base (R : CircleBundle W) :
     SecondCountableTopology R.Base :=
@@ -108,35 +92,13 @@ theorem CornerCompatibility.rounding_in_safe {Pr : PreparedGraphManifoldRows W E
     exact (circ.cornerChart k).toPartialEquiv.map_source hvs
   exact mem_iUnion.2 ⟨_, hsafe h b (subset_closure htarget)⟩
 
-theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleRegion.cornerChart_mem_cornerBase_iff_GRND (circ : CircleRegion W)
-    (k : Fin circ.cornerCount) {v : ℝ × ℝ} (hv : v ∈ rimBox 2) :
-    circ.cornerChart k v ∈ circ.cornerBase ↔ (0 ≤ v.1 ∧ 0 ≤ v.2) := by
-  rw [circ.cornerBase_eq, mem_ofPred_eq]
-  have hl := circ.cornerScale_pos k
-  constructor
-  · intro h
-    have h1 := h (circ.cornerFirst k)
-    have h2 := h (circ.cornerSecond k)
-    rw [circ.chart_first k v hv, neg_nonpos] at h1
-    rw [circ.chart_second k v hv, neg_nonpos] at h2
-    exact ⟨nonneg_of_mul_nonneg_right (by linarith) hl,
-      nonneg_of_mul_nonneg_right (by linarith) hl⟩
-  · rintro ⟨h1, h2⟩ l
-    by_cases hl1 : l = circ.cornerFirst k
-    · rw [hl1, circ.chart_first k v hv, neg_nonpos]
-      exact mul_nonneg hl.le h1
-    by_cases hl2 : l = circ.cornerSecond k
-    · rw [hl2, circ.chart_second k v hv, neg_nonpos]
-      exact mul_nonneg hl.le h2
-    exact (circ.chart_other k l v hl1 hl2 hv).le
-
 theorem RimChartLayer.rimChart_mem_region_iff {H : EdgeLayer W} {circ : CircleRegion W}
     (K : RimChartLayer W H circ) (h : Fin H.handleCount) (b : Bool) {p : Circle × (ℝ × ℝ)}
     (hp : p ∈ (K.rimChart h b).source) :
     K.rimChart h b p ∈ circ.region ↔ (0 ≤ p.2.1 ∧ 0 ≤ p.2.2) := by
   obtain ⟨hx, hproj⟩ := K.rim_proj h b p hp
   have hv : p.2 ∈ rimBox 2 := (K.rim_source h b).1 hp
-  rw [← circ.cornerChart_mem_cornerBase_iff_GRND (K.handleCorner h b) hv, ← hproj]
+  rw [← circ.cornerChart_mem_cornerBase_iff (k := K.handleCorner h b) hv, ← hproj]
   constructor
   · rintro ⟨y, hy, hyx⟩
     have hy' : y = ⟨K.rimChart h b p, hx⟩ := Subtype.ext hyx

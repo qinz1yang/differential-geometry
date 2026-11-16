@@ -269,7 +269,7 @@ theorem PreparedGraphManifoldRows.exists_endRimChart (Pr : PreparedGraphManifold
   have hFcont : ContinuousOn (fun q => (j (F q) : W.Carrier)) ΩF :=
     (continuous_subtype_val.comp hj.continuous).comp_continuousOn hFsm.continuousOn
   have hTo : IsOpen (Pr.rows.circle.tube (Pr.rows.labelledTubes.base e)) :=
-    Pr.rows.circle.isOpen_tube_GTR (Pr.rows.labelledTubes.base e).isOpen
+    Pr.rows.circle.isOpen_tube (Pr.rows.labelledTubes.base e).isOpen
   have hz₀ : ∀ θ : Circle, (θ, ((0 : ℝ), endCoord b 0)) ∈ ΩF ∧
       (fun q => (j (F q) : W.Carrier)) (θ, ((0 : ℝ), endCoord b 0)) ∈
         Pr.rows.circle.tube (Pr.rows.labelledTubes.base e) := by

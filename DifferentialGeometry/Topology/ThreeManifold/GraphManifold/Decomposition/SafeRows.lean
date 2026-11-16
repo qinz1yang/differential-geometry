@@ -193,7 +193,7 @@ theorem rim_subset_disk (c : P.Base) : P.rim c ⊆ P.disk c := by
   rintro _ ⟨x, ⟨hx, hxl⟩, rfl⟩
   exact ⟨x, ⟨hx, hxl.le⟩, rfl⟩
 
-theorem rim_subset_vertical_GSAFE {c : P.Base} (hc : c ∈ P.cbase) : P.rim c ⊆ P.vertical := by
+theorem rim_subset_vertical {c : P.Base} (hc : c ∈ P.cbase) : P.rim c ⊆ P.vertical := by
   rintro _ ⟨x, ⟨hx, hxl⟩, rfl⟩
   exact ⟨x, ⟨hx ▸ hc, hxl⟩, rfl⟩
 
@@ -213,14 +213,14 @@ variable (Rw : Rows W E)
 theorem rim_subset_region {c : Rw.edge.Base} (hc : c ∈ Rw.edge.cbase) :
     Rw.edge.rim c ⊆ Rw.circle.region := by
   intro x hx
-  have hv := Rw.edge.rim_subset_vertical_GSAFE hc hx
+  have hv := Rw.edge.rim_subset_vertical hc hx
   rw [← Rw.junctions.edge_region] at hv
   exact hv.2
 
 theorem rim_nonempty {c : Rw.edge.Base} (hc : c ∈ Rw.edge.cbase) :
     (Rw.edge.rim c).Nonempty := by
   rw [Rw.junctions.rim_fibre c hc]
-  exact Rw.circle.fibre_nonempty_GSAFE _
+  exact Rw.circle.fibre_nonempty _
 
 theorem sharedSet_disjoint_edgePiece (σ : Rw.SharedFace) :
     Disjoint (Rw.sharedSet σ) Rw.edge.edgePiece := by
