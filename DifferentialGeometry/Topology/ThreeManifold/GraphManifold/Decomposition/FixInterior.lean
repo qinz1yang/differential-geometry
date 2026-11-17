@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Junctions
+public import DifferentialGeometry.Topology.Manifold.Boundary.Interior
 
 @[expose] public section
 
@@ -18,12 +19,6 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
-
-theorem mem_interior_of_not_mem_boundary {x : W.Carrier}
-    (hx : x ∉ W.model.boundary W.Carrier) : x ∈ (W.interior : Set W.Carrier) := by
-  change W.model.IsInteriorPoint x
-  rw [ModelWithCorners.isInteriorPoint_iff_not_isBoundaryPoint]
-  exact hx
 
 theorem torusMap_mem_interior_zeroCusp (Z : ZeroDomains W) (C : CuspCores W E) (b : Fin n)
     (t : Torus) :
@@ -44,7 +39,7 @@ theorem zeroCuspComplement_subset_interior (Z : ZeroDomains W) (C : CuspCores W 
   by_contra hxi
   have hb : x ∈ W.model.boundary W.Carrier := by
     by_contra hb
-    exact hxi (mem_interior_of_not_mem_boundary hb)
+    exact hxi (mem_interior_of_not_mem_boundary W.model hb)
   rw [C.ports] at hb
   obtain ⟨b, t, rfl⟩ := mem_iUnion.1 hb
   exact hx (torusMap_mem_interior_zeroCusp Z C b t)

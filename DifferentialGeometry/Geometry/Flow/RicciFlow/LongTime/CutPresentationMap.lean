@@ -174,18 +174,6 @@ theorem isOpen_collarImage (i : Fin F.count) {a b : ℝ} (ha : -1 ≤ a) (hb : b
   change _ ⊆ (F.collar i).source
   rw [F.source_eq]; exact Seifert.TorusPresentation.prod_univ_Ioo_subset_signedCollarSource ha hb
 
-theorem rho_gt_neg_one {s : ℝ} (hs : 0 ≤ s) : -1 < collarStretchSymm s := by
-  have := strictMono_rho.monotone hs
-  rw [rho_zero] at this; linarith
-
-theorem neg_rho_neg_lt_one {s : ℝ} (hs : s ≤ 0) : -collarStretchSymm (-s) < 1 := by
-  have := rho_gt_neg_one (show 0 ≤ -s by linarith)
-  linarith
-
-theorem neg_rho_neg_gt {s : ℝ} (hs : -1 < s) : -1 < -collarStretchSymm (-s) := by
-  have := rho_lt_one (show -s < 1 by linarith)
-  linarith
-
 variable (F)
 
 theorem half_le_abs_of_mem_cut {x : ↥(cutSet F)} (i : Fin F.count) {q : Torus × ℝ}
@@ -224,7 +212,7 @@ theorem contMDiff_rmapK :
           have hq' : q' ∈ signedCollarSource := ⟨h1, by linarith⟩
           change cutIncl F y ∈ (gMinus F i).source
           rw [← hyq]
-          exact mem_source_gMinus i hq' (neg_rho_neg_gt h1) (neg_rho_neg_lt_one h2.le)
+          exact mem_source_gMinus i hq' (neg_one_lt_neg_collarStretchSymm_neg h1) (neg_collarStretchSymm_neg_lt_one h2.le)
         · rintro y ⟨q', ⟨-, h1, h2⟩, hyq⟩
           have hq' : q' ∈ signedCollarSource := ⟨h1, by linarith⟩
           exact rmap_eq_gMinus (x := y) i hq' h2 hyq.symm
@@ -238,7 +226,7 @@ theorem contMDiff_rmapK :
           have hq' : q' ∈ signedCollarSource := ⟨by linarith, h2⟩
           change cutIncl F y ∈ (gPlus F i).source
           rw [← hyq]
-          exact mem_source_gPlus i hq' (rho_gt_neg_one h1.le) (rho_lt_one h2)
+          exact mem_source_gPlus i hq' (neg_one_lt_collarStretchSymm h1.le) (rho_lt_one h2)
         · rintro y ⟨q', ⟨-, h1, h2⟩, hyq⟩
           have hq' : q' ∈ signedCollarSource := ⟨by linarith, h2⟩
           exact rmap_eq_gPlus (x := y) i hq' h1 hyq.symm

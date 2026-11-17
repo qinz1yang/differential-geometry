@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryCuspLift
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingCollar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortMeridianRetractH
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 
@@ -32,7 +33,7 @@ theorem stageCusp_ne_collar (x y : SliceIdx D) {p : CuspHalfSpace} (hp : p ∈ c
   obtain ⟨c, q⟩ := x
   obtain ⟨c', q'⟩ := y
   have hpd := stageCusp_mem_domain D ⟨c, q⟩ hp
-  have hsrc : (t'', s) ∈ signedCollarSource := mem_signedSource t'' (by linarith) (by linarith)
+  have hsrc : (t'', s) ∈ signedCollarSource := mem_signedCollarSource t'' (by linarith) (by linarith)
   rcases le_total 0 s with hs0 | hs0
   · rw [stageCollar_pos D ht ⟨c', q'⟩ t'' s hs0 (by linarith)] at h
     have hpd' := stageCusp_mem_domain D ⟨c', q'⟩ (p := (t'', halfSpacePoint s hs0))
@@ -74,7 +75,7 @@ theorem phi_out
   intro p hp hp1 k hk
   obtain ⟨⟨t'', s⟩, ⟨-, hs1, hs2⟩, hcol⟩ := hk
   have hsrc : (t'', s) ∈ (stageCollar D ht ((cidxEquiv D ht C).symm k).1).source := by
-    rw [stageCollar_source]; exact mem_signedSource t'' (by linarith) (by linarith)
+    rw [stageCollar_source]; exact mem_signedCollarSource t'' (by linarith) (by linarith)
   have hval : ((φ p).val : (postStage F.observation t).Carrier) =
       stageCollar D ht ((cidxEquiv D ht C).symm k).1 (t'', s) := by
     have h1 : (((componentFamily D ht C).collar k (t'', s)).val :

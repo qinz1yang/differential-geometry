@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.SpatialForceIntegrability
 public import DifferentialGeometry.Geometry.Operator.Family.Gram.Carrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.FirstVariation
+public import DifferentialGeometry.Analysis.Calculus.Variations.EulerLagrange
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.Force
 
 @[expose] public section
@@ -17,6 +18,7 @@ open Filter MeasureTheory Set
 open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
+open DifferentialGeometry.Analysis.Calculus.Variations
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Tensor.Coordinates (chartCoordCLM chartGramBilin)
 open DifferentialGeometry.Geometry.Curvature

@@ -58,3 +58,36 @@ theorem exists_local_defining_of_frontier_subtype {B : Type u} [TopologicalSpace
     exact Set.ext_iff.1 hφeq c'.1
 
 end DifferentialGeometry.Topology.Manifold
+
+namespace DifferentialGeometry.Topology
+
+theorem mem_interior_of_isLocalDiffeomorphAt
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ V H)
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    [BoundarylessManifold I M]
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E H'}
+    {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
+    {f : M → N} {x : M}
+    (hf : IsLocalDiffeomorphAt I J ∞ f x) : f x ∈ J.interior N :=
+  (hf.isInteriorPoint_iff (by simp)).mp BoundarylessManifold.isInteriorPoint
+
+theorem mem_interior_of_not_mem_boundary
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {x : M}
+    (hx : x ∉ I.boundary M) : x ∈ I.interior M := by
+  change I.IsInteriorPoint x
+  rw [ModelWithCorners.isInteriorPoint_iff_not_isBoundaryPoint]
+  exact hx
+
+theorem mem_interior_of_boundary_eq_empty
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    (h : I.boundary M = ∅) (x : M) : x ∈ I.interior M := by
+  rw [← ModelWithCorners.compl_boundary, h]
+  exact Set.notMem_empty x
+
+end DifferentialGeometry.Topology

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RealCutDecomposition
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingCollar
 
 @[expose] public section
 
@@ -23,16 +24,12 @@ section Generic
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3} (F : CollaredTorusFamily M.Carrier)
 
-theorem mem_signedSource {s : ℝ} (p : Torus) (h1 : -1 < s) (h2 : s < 1) :
-    (p, s) ∈ signedCollarSource := by
-  simp only [signedCollarSource, Set.mem_ofPred_eq]; exact ⟨h1, h2⟩
-
 theorem collar_eq_zero {k i : Fin F.count} {p t' : Torus} {s : ℝ} (h1 : -1 < s) (h2 : s < 1)
     (h : F.collar k (p, 0) = F.collar i (t', s)) : k = i ∧ s = 0 := by
   have hs0 : (p, (0 : ℝ)) ∈ (F.collar k).source := by
-    rw [F.source_eq]; exact mem_signedSource p (by norm_num) (by norm_num)
+    rw [F.source_eq]; exact mem_signedCollarSource p (by norm_num) (by norm_num)
   have hs1 : (t', s) ∈ (F.collar i).source := by
-    rw [F.source_eq]; exact mem_signedSource t' h1 h2
+    rw [F.source_eq]; exact mem_signedCollarSource t' h1 h2
   by_cases hki : k = i
   · subst hki
     have := (F.collar k).toPartialEquiv.injOn hs0 hs1 h
@@ -84,11 +81,11 @@ theorem exists_left_interior_pt (i : Fin F.count) (t : Torus)
       have hs1 : (t'', s) ∈ (F.collar k).source := by
         rw [F.source_eq]
         have := abs_eq (by norm_num : (0 : ℝ) ≤ 1 / 2) |>.mp hs
-        exact mem_signedSource t'' (by rcases this with h | h <;> rw [h] <;> norm_num)
+        exact mem_signedCollarSource t'' (by rcases this with h | h <;> rw [h] <;> norm_num)
           (by rcases this with h | h <;> rw [h] <;> norm_num)
       have hs2 : (t, -1 * Analysis.Calculus.collarStretch y) ∈ (F.collar i).source := by
         rw [F.source_eq]
-        exact mem_signedSource t (by linarith) (by linarith)
+        exact mem_signedCollarSource t (by linarith) (by linarith)
       by_cases hki : k = i
       · subst hki
         have this := (F.collar k).toPartialEquiv.injOn hs1 hs2 heq
@@ -147,7 +144,7 @@ theorem noleft_of_noncore
     ⟨z, ⟨hzU, hzint⟩, rfl⟩
   set idx := (cidxEquiv D ht C).symm i with hidx
   have hsrc : (t', -y) ∈ (stageCollar D ht idx.1).source := by
-    rw [stageCollar_source]; exact mem_signedSource t' (by linarith) (by linarith)
+    rw [stageCollar_source]; exact mem_signedCollarSource t' (by linarith) (by linarith)
   have hcol : (((componentFamily D ht C).collar i (t', -y)).val :
       (postStage F.observation t).Carrier) = stageCollar D ht idx.1 (t', -y) :=
     restrictCollar_apply _ _ _ (cidx_target_subset D ht _) (t', -y) hsrc

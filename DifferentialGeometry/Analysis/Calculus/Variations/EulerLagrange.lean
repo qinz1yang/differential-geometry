@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.Basic
 
@@ -103,6 +104,84 @@ def coeffLineDeriv
         (u.deriv t + c • v.deriv t))
       (v.deriv t)
 
+section CoeffLineIntegrability
+
+variable {Y : Type*} [NormedAddCommGroup Y] [InnerProductSpace Real Y]
+  [FiniteDimensional Real Y]
+
+theorem intervalIntegrable_coeffLineLag
+    {L : Real} (hL : 0 ≤ L) (B : Real → Y → Y →L[Real] Y)
+    (u v : timeH1 Y L) (C : NNReal)
+    (hcont : ContinuousOn
+      (fun q : Real × Real ↦ B q.2 (u.toFun q.2 + q.1 • v.toFun q.2))
+      (Icc (-1 : Real) 1 ×ˢ Icc (0 : Real) L))
+    (hbound : ∀ q ∈ Icc (-1 : Real) 1 ×ˢ Icc (0 : Real) L,
+      ‖B q.2 (u.toFun q.2 + q.1 • v.toFun q.2)‖ ≤ (C : Real)) :
+    ∀ c ∈ Icc (-1 : Real) 1,
+      IntervalIntegrable
+        (fun r ↦ inner Real
+          (B r ((u + c • v).toFun r) ((u + c • v).deriv r))
+          ((u + c • v).deriv r)) volume 0 L := by
+  intro c hc
+  let wc : timeH1 Y L := u + c • v
+  have hAc : ContinuousOn
+      (fun r ↦ B r (u.toFun r + c • v.toFun r)) (Icc (0 : Real) L) :=
+    hcont.comp (continuousOn_const.prodMk continuousOn_id)
+      (fun r hr ↦ ⟨hc, hr⟩)
+  have hAcMeas : AEStronglyMeasurable (fun r ↦ B r (wc.toFun r))
+      (timeMeasure L) := by
+    have heq : EqOn (fun r ↦ B r (u.toFun r + c • v.toFun r))
+        (fun r ↦ B r (wc.toFun r)) (Icc (0 : Real) L) := by
+      intro r hr
+      simp only [wc, timeH1.toFun_add u (c • v) hr,
+        timeH1.toFun_smul c v hr]
+    simpa only [timeMeasure] using
+      (hAc.congr heq.symm).aestronglyMeasurable measurableSet_Icc
+  have hAcb : ∀ᵐ r ∂timeMeasure L, ‖B r (wc.toFun r)‖ ≤ (C : Real) := by
+    filter_upwards [ae_restrict_mem measurableSet_Icc] with r hr
+    simp only [wc, timeH1.toFun_add u (c • v) hr,
+      timeH1.toFun_smul c v hr]
+    exact hbound (c, r) ⟨hc, hr⟩
+  exact timeQuad_int (fun r ↦ B r (wc.toFun r))
+    hAcMeas C hAcb hL wc.deriv
+
+theorem eventually_aestronglyMeasurable_coeffLineLag
+    {L : Real} (hL : 0 ≤ L) (B : Real → Y → Y →L[Real] Y)
+    (u v : timeH1 Y L)
+    (hcont : ContinuousOn
+      (fun q : Real × Real ↦ B q.2 (u.toFun q.2 + q.1 • v.toFun q.2))
+      (Icc (-1 : Real) 1 ×ˢ Icc (0 : Real) L)) :
+    ∀ᶠ c in nhds (0 : Real), AEStronglyMeasurable
+      (coeffLineLag B u v c) (volume.restrict (uIoc (0 : Real) L)) := by
+  filter_upwards [Icc_mem_nhds (by norm_num : (-1 : Real) < 0)
+    (by norm_num : (0 : Real) < 1)] with c hc
+  have hAc : ContinuousOn
+      (fun r ↦ B r (u.toFun r + c • v.toFun r)) (Icc (0 : Real) L) :=
+    hcont.comp (continuousOn_const.prodMk continuousOn_id)
+      (fun r hr ↦ ⟨hc, hr⟩)
+  have hAcMeas : AEStronglyMeasurable
+      (fun r ↦ B r (u.toFun r + c • v.toFun r)) (timeMeasure L) := by
+    simpa only [timeMeasure] using
+      hAc.aestronglyMeasurable measurableSet_Icc
+  have hpMeas : AEStronglyMeasurable
+      (fun r ↦ u.deriv r + c • v.deriv r) (timeMeasure L) :=
+    (Lp.aestronglyMeasurable u.deriv).add
+      ((Lp.aestronglyMeasurable v.deriv).const_smul c)
+  have heval : Continuous (fun q : (Y →L[Real] Y) × Y ↦ q.1 q.2) := by
+    fun_prop
+  have hinner : Continuous (fun q : Y × Y ↦ inner Real q.1 q.2) := by
+    fun_prop
+  have hm := hinner.comp_aestronglyMeasurable
+    (AEStronglyMeasurable.prodMk
+      (heval.comp_aestronglyMeasurable
+        (AEStronglyMeasurable.prodMk hAcMeas hpMeas)) hpMeas)
+  simp only [timeMeasure] at hm
+  rw [uIoc_of_le hL, restrict_Ioc_eq_restrict_Icc]
+  refine hm.congr (Eventually.of_forall fun r ↦ ?_)
+  rfl
+
+end CoeffLineIntegrability
+
 end DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 namespace DifferentialGeometry.Analysis.Calculus.Variations
@@ -112,6 +191,72 @@ open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 variable {X : Type*}
 variable [NormedAddCommGroup X] [InnerProductSpace Real X] [CompleteSpace X]
 variable {T : Real}
+
+theorem hasDerivAt_integral_of_continuousOn
+    {L : Real} (hL : 0 ≤ L) (lag dLag : Real → Real → Real)
+    (hlagJoint : ContinuousOn (fun q : Real × Real ↦ lag q.1 q.2)
+      (Icc (-1 : Real) 1 ×ˢ Icc (0 : Real) L))
+    (hdJoint : ContinuousOn (fun q : Real × Real ↦ dLag q.1 q.2)
+      (Icc (-1 : Real) 1 ×ˢ Icc (0 : Real) L))
+    (hslice : ∀ c r, c ∈ Icc (-1 : Real) 1 → r ∈ Icc (0 : Real) L →
+      HasDerivAt (fun z : Real ↦ lag z r) (dLag c r) c) :
+    (∀ c ∈ Icc (-1 : Real) 1,
+      IntervalIntegrable (lag c) volume 0 L) ∧
+      IntervalIntegrable (dLag 0) volume 0 L ∧
+        HasDerivAt (fun c : Real ↦ ∫ r in (0 : Real)..L, lag c r)
+          (∫ r in (0 : Real)..L, dLag 0 r) 0 := by
+  let K : Set (Real × Real) :=
+    Icc (-1 : Real) 1 ×ˢ Icc (0 : Real) L
+  have hlagInt : ∀ c ∈ Icc (-1 : Real) 1,
+      IntervalIntegrable (lag c) volume 0 L := by
+    intro c hc
+    have hs : ContinuousOn (lag c) (Icc (0 : Real) L) := by
+      with_unfolding_all
+        exact hlagJoint.comp (continuousOn_const.prodMk continuousOn_id)
+          (fun r hr ↦ ⟨hc, hr⟩)
+    exact ContinuousOn.intervalIntegrable_of_Icc hL hs
+  have hKcompact : IsCompact K := isCompact_Icc.prod isCompact_Icc
+  obtain ⟨C₀, hC₀⟩ := hKcompact.bddAbove_image hdJoint.norm
+  let C : Real := max C₀ 0
+  have hC : ∀ q ∈ K, ‖dLag q.1 q.2‖ ≤ C := by
+    intro q hq
+    exact (hC₀ ⟨q, hq, rfl⟩).trans (le_max_left C₀ 0)
+  refine ⟨hlagInt, ?_⟩
+  exact intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le
+      (F := lag) (F' := dLag) (x₀ := (0 : Real)) (μ := volume)
+      (s := Icc (-1 : Real) 1) (a := (0 : Real)) (b := L)
+      (bound := fun _ : Real ↦ C)
+      (Icc_mem_nhds (by norm_num) (by norm_num))
+      (by
+        filter_upwards [Icc_mem_nhds (by norm_num : (-1 : Real) < 0)
+          (by norm_num : (0 : Real) < 1)] with c hc
+        exact (hlagInt c hc).def'.aestronglyMeasurable)
+      (hlagInt 0 (by norm_num))
+      (by
+        have hs : ContinuousOn (dLag 0) (Icc (0 : Real) L) := by
+          with_unfolding_all
+            exact hdJoint.comp (continuousOn_const.prodMk continuousOn_id)
+              (fun r hr ↦ ⟨by norm_num, hr⟩)
+        exact (hs.mono (by
+          simpa only [uIcc_of_le hL] using
+            (uIoc_subset_uIcc : uIoc (0 : Real) L ⊆ uIcc (0 : Real) L)))
+          |>.aestronglyMeasurable measurableSet_uIoc)
+      (Eventually.of_forall fun r hr c hc ↦
+        hC (c, r) ⟨hc, by
+          simpa only [uIcc_of_le hL] using uIoc_subset_uIcc hr⟩)
+      continuousOn_const.intervalIntegrable
+      (Eventually.of_forall fun r hr c hc ↦
+        hslice c r hc (by
+          simpa only [uIcc_of_le hL] using uIoc_subset_uIcc hr))
+
+theorem continuousOn_zero_slice
+    {Y : Type*} [TopologicalSpace Y] {L : Real}
+    {f : Real × Real → Y}
+    (hf : ContinuousOn f
+      (Icc (-1 : Real) 1 ×ˢ Icc (0 : Real) L)) :
+    ContinuousOn (fun r : Real ↦ f (0, r)) (Icc (0 : Real) L) := by
+  exact hf.comp' (continuousOn_const.prodMk continuousOn_id)
+    (fun _ hr ↦ ⟨by norm_num, hr⟩)
 
 theorem weak_eulerLagrange_of_isLocalMin_of_hasDerivAt
     (hT : 0 ≤ T)

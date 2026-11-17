@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSphere
 public import DifferentialGeometry.Topology.LoopSpace.FamilySphere
 public import DifferentialGeometry.Topology.Manifold.InteriorAtlas
+public import DifferentialGeometry.Topology.Manifold.Boundary.Interior
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -215,16 +216,8 @@ theorem plugInteriorClamp_eq_of_mem (a : W.interior) {x y : W.Carrier}
   have he := congrArg (boundedSplitInteriorVal W) heq
   rwa [plugInteriorClamp_val a hx, plugInteriorClamp_val a hy] at he
 
-theorem plugInterior_mem_of_local
-    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ V H)
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    [BoundarylessManifold I M] {f : M → W.Carrier} {x : M}
-    (hf : IsLocalDiffeomorphAt I W.model ∞ f x) : f x ∈ W.interior :=
-  (hf.isInteriorPoint_iff (by simp)).mp BoundarylessManifold.isInteriorPoint
-
 def plugFallback (h : E.IsSplitSeam j b) : W.interior :=
-  ⟨E.plugSolid h (0, 1), plugInterior_mem_of_local _
+  ⟨E.plugSolid h (0, 1), mem_interior_of_isLocalDiffeomorphAt _
     (E.plugSolid_local h (q := (0, 1)) (by simp))⟩
 
 def boundedSplitCharts (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j) :
@@ -247,8 +240,8 @@ def boundedSplitCharts (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j) :
     (lt_of_lt_of_le hq ((min_le_right _ _).trans (by norm_num))))
   solid_inj q q' hq hq' heq := by
     have he := plugInteriorClamp_eq_of_mem (E.plugFallback h)
-      (plugInterior_mem_of_local _ (E.plugSolid_local h hq))
-      (plugInterior_mem_of_local _ (E.plugSolid_local h hq')) heq
+      (mem_interior_of_isLocalDiffeomorphAt _ (E.plugSolid_local h hq))
+      (mem_interior_of_isLocalDiffeomorphAt _ (E.plugSolid_local h hq')) heq
     refine E.toTorus.pieceChart_injOn _ _ _ _ (isLocalDiffeomorphAt_clampDisc hq) ?_ he
     intro he
     have h1 := clampDisc_val.{u} hq.le
@@ -261,8 +254,8 @@ def boundedSplitCharts (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j) :
     exact congrArg ULift.down he'
   host_inj q q' hq hq' heq := by
     have he := plugInteriorClamp_eq_of_mem (E.plugFallback h)
-      (plugInterior_mem_of_local _ (E.plugHost_local h hq))
-      (plugInterior_mem_of_local _ (E.plugHost_local h hq')) heq
+      (mem_interior_of_isLocalDiffeomorphAt _ (E.plugHost_local h hq))
+      (mem_interior_of_isLocalDiffeomorphAt _ (E.plugHost_local h hq')) heq
     refine E.toTorus.pieceChart_injOn _ _ _ _ (isLocalDiffeomorphAt_clampPants hq) ?_ he
     intro he
     have h1 := clampPants_val.{u} (SplitTube.pantsInterior_subset hq)
@@ -275,25 +268,25 @@ def boundedSplitCharts (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j) :
     exact congrArg ULift.down he'
   seam_inj t t' heq := E.plugSeam_inj j b
     (plugInteriorClamp_eq_of_mem (E.plugFallback h)
-      (plugInterior_mem_of_local _ (E.plugSeam_local j b (q := (t, 0)) (by simp)))
-      (plugInterior_mem_of_local _ (E.plugSeam_local j b (q := (t', 0)) (by simp))) heq)
+      (mem_interior_of_isLocalDiffeomorphAt _ (E.plugSeam_local j b (q := (t, 0)) (by simp)))
+      (mem_interior_of_isLocalDiffeomorphAt _ (E.plugSeam_local j b (q := (t', 0)) (by simp))) heq)
   solid_ne_host q q' hq hq' heq := by
     have he := plugInteriorClamp_eq_of_mem (E.plugFallback h)
-      (plugInterior_mem_of_local _ (E.plugSolid_local h hq))
-      (plugInterior_mem_of_local _ (E.plugHost_local h hq')) heq
+      (mem_interior_of_isLocalDiffeomorphAt _ (E.plugSolid_local h hq))
+      (mem_interior_of_isLocalDiffeomorphAt _ (E.plugHost_local h hq')) heq
     exact E.toTorus.pieceChart_ne _ _ _ _ (E.seamPiece_ne_hostPiece h) _ _ _
       (isLocalDiffeomorphAt_clampDisc hq) he
   seam_ne_solid t q hq heq := by
     have he := plugInteriorClamp_eq_of_mem (E.plugFallback h)
-      (plugInterior_mem_of_local _ (E.plugSeam_local j b (q := (t, 0)) (by simp)))
-      (plugInterior_mem_of_local _ (E.plugSolid_local h hq)) heq
+      (mem_interior_of_isLocalDiffeomorphAt _ (E.plugSeam_local j b (q := (t, 0)) (by simp)))
+      (mem_interior_of_isLocalDiffeomorphAt _ (E.plugSolid_local h hq)) heq
     rw [E.plugSeam_zero] at he
     exact E.toTorus.cutMap_ne_pieceChart _ _ _ _
       (E.toTorus.sideCollar_zero_mem _ t).1 (isLocalDiffeomorphAt_clampDisc hq) he
   seam_ne_host t q hq heq := by
     have he := plugInteriorClamp_eq_of_mem (E.plugFallback h)
-      (plugInterior_mem_of_local _ (E.plugSeam_local j b (q := (t, 0)) (by simp)))
-      (plugInterior_mem_of_local _ (E.plugHost_local h hq)) heq
+      (mem_interior_of_isLocalDiffeomorphAt _ (E.plugSeam_local j b (q := (t, 0)) (by simp)))
+      (mem_interior_of_isLocalDiffeomorphAt _ (E.plugHost_local h hq)) heq
     rw [E.plugSeam_zero] at he
     exact E.toTorus.cutMap_ne_pieceChart _ _ _ _
       (E.toTorus.sideCollar_zero_mem _ t).1 (isLocalDiffeomorphAt_clampPants hq) he
@@ -308,21 +301,21 @@ theorem boundedSplitCharts_solid_val (h : E.IsSplitSeam j b) (hlin : E.IsLinearS
       E.toTorus.pieceChart (E.seamPiece j b) (discPlanarBase 1) (E.splitData h).ΘV
         clampDisc q :=
   plugInteriorClamp_val (E.plugFallback h)
-    (plugInterior_mem_of_local _ (E.plugSolid_local h hq))
+    (mem_interior_of_isLocalDiffeomorphAt _ (E.plugSolid_local h hq))
 
 theorem boundedSplitCharts_host_val (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j)
     (q : ℂ × Circle) (hq : q.1 ∈ SplitTube.pantsInterior) :
     boundedSplitInteriorVal W ((E.boundedSplitCharts h hlin).hostMap q) =
       E.toTorus.pieceChart (E.hostPiece j b) pantsPlanarBase (E.splitData h).ΘH clampPants q :=
   plugInteriorClamp_val (E.plugFallback h)
-    (plugInterior_mem_of_local _ (E.plugHost_local h hq))
+    (mem_interior_of_isLocalDiffeomorphAt _ (E.plugHost_local h hq))
 
 theorem boundedSplitCharts_seam_val (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j)
     (q : Torus × ℝ) (hq : |q.2| < 1) :
     boundedSplitInteriorVal W ((E.boundedSplitCharts h hlin).seam q) =
       E.toTorus.seam j (E.seamCoord j b q) :=
   plugInteriorClamp_val (E.plugFallback h)
-    (plugInterior_mem_of_local _ (E.plugSeam_local j b hq))
+    (mem_interior_of_isLocalDiffeomorphAt _ (E.plugSeam_local j b hq))
 
 def boundedSplitTubeMap (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j) :
     SphereTwo × ℝ → W.Carrier :=

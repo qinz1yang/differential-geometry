@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoLeftNonCore
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingCollar
 public import DifferentialGeometry.Geometry.Collapse.CuspNaturality
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 public import DifferentialGeometry.Topology.Manifold.ComponentLift
@@ -70,7 +71,7 @@ theorem phi_col
     φ p = (componentFamily D ht C).collar i (p.1, p.2.val 0) := by
   have hp0 : 0 ≤ p.2.val 0 := p.2.2
   have hsrc : (p.1, p.2.val 0) ∈ (stageCollar D ht ((cidxEquiv D ht C).symm i).1).source := by
-    rw [stageCollar_source]; exact mem_signedSource p.1 (by linarith) hp
+    rw [stageCollar_source]; exact mem_signedCollarSource p.1 (by linarith) hp
   apply Subtype.ext
   rw [hφ p (by change p.2.val 0 < 100; linarith)]
   have h1 : (((componentFamily D ht C).collar i (p.1, p.2.val 0)).val :

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeam
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CarrierComponents
 
 @[expose] public section
 
@@ -104,16 +105,10 @@ theorem surgeryExternalCollar_apply (P : TorusPairing C) {n : ℕ} (E : Boundary
     P.surgeryExternalCollar E he i p = P.quotientMap (E.collar i p) :=
   P.surgeryExternalPatch_apply E he i ((E.collar i).map_source' ((E.source_eq i).symm ▸ hp))
 
-theorem surgeryInterior_nonempty (D : C.Components) : Nonempty C.interior := by
-  let i : Fin D.count := ⟨0, D.count_pos⟩
-  let := D.interior_connected i
-  let x : C.pieceInterior (D.piece i) := Classical.choice inferInstance
-  exact ⟨⟨x.val, x.property.2⟩⟩
-
 def surgeryInteriorPatch (P : TorusPairing C) (D : C.Components)
     (hb : (⋃ j, P.gluing.block j) ⊆ C.model.boundary C.Carrier) :
     OpenPartialHomeomorph C.Carrier P.QuotientSpace := by
-  have hu := surgeryInterior_nonempty D
+  have hu := D.interior_nonempty
   let q : C.interior → P.QuotientSpace := fun x => P.quotientMap x.val
   letI := hu
   exact (C.interior.openPartialHomeomorphSubtypeCoe hu).symm.trans
@@ -131,7 +126,7 @@ theorem surgeryInteriorPatch_apply (P : TorusPairing C) (D : C.Components)
     (hb : (⋃ j, P.gluing.block j) ⊆ C.model.boundary C.Carrier)
     {x : C.Carrier} (hx : x ∈ C.interior) :
     P.surgeryInteriorPatch D hb x = P.quotientMap x := by
-  let a := C.interior.openPartialHomeomorphSubtypeCoe (surgeryInterior_nonempty D)
+  let a := C.interior.openPartialHomeomorphSubtypeCoe (D.interior_nonempty)
   have hxa : x ∈ a.target := by
     rw [Opens.openPartialHomeomorphSubtypeCoe_target]
     exact hx

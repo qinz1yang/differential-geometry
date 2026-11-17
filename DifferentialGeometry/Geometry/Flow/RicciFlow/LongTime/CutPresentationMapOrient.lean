@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutPresentationMap
+public import DifferentialGeometry.Analysis.Calculus.SmoothTransitionStretch
 public import DifferentialGeometry.Topology.Manifold.Orientation.PartialDiffeomorphism
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -154,15 +155,15 @@ theorem rmapK_local (x : (cutCarrier F).Carrier) :
     · refine ⟨cutIncl F ⁻¹' (F.collar i '' (univ ×ˢ Ioo (-1 : ℝ) 0)),
         (isOpen_collarImage i le_rfl (by norm_num)).preimage hval.continuous,
         ⟨q, ⟨trivial, hqs.1, hneg⟩, hxq⟩, Or.inr ⟨gMinus F i, ?_, fun y hy => gMinus_orientation i hy, ?_⟩⟩
-      · rw [← hxq]; exact mem_source_gMinus i hqs (neg_rho_neg_gt hqs.1)
-          (neg_rho_neg_lt_one hneg.le)
+      · rw [← hxq]; exact mem_source_gMinus i hqs (neg_one_lt_neg_collarStretchSymm_neg hqs.1)
+          (neg_collarStretchSymm_neg_lt_one hneg.le)
       · rintro y ⟨q', ⟨-, h1, h2⟩, hyq⟩
         have hq' : q' ∈ signedCollarSource := ⟨h1, by linarith⟩
         exact rmap_eq_gMinus (x := y) i hq' h2 hyq.symm
     · refine ⟨cutIncl F ⁻¹' (F.collar i '' (univ ×ˢ Ioo (0 : ℝ) 1)),
         (isOpen_collarImage i (by norm_num) le_rfl).preimage hval.continuous,
         ⟨q, ⟨trivial, hpos, hqs.2⟩, hxq⟩, Or.inr ⟨gPlus F i, ?_, fun y hy => gPlus_orientation i hy, ?_⟩⟩
-      · rw [← hxq]; exact mem_source_gPlus i hqs (rho_gt_neg_one hpos.le)
+      · rw [← hxq]; exact mem_source_gPlus i hqs (neg_one_lt_collarStretchSymm hpos.le)
           (rho_lt_one hqs.2)
       · rintro y ⟨q', ⟨-, h1, h2⟩, hyq⟩
         have hq' : q' ∈ signedCollarSource := ⟨by linarith, h2⟩

@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutPresentationPairing
+public import DifferentialGeometry.Analysis.Calculus.SmoothTransitionStretch
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingCollar
 
 @[expose] public section
 
@@ -52,7 +54,7 @@ theorem rhoHat_mem_Ioo {s : ℝ} (hs : 1 / 2 ≤ |s|) (hs1 : |s| < 1) :
   rcases le_or_gt 0 s with h1 | h1
   · rw [rhoHat_of_nonneg h1]
     have : s < 1 := by rwa [abs_of_nonneg h1] at hs1
-    exact ⟨rho_gt_neg_one h1, rho_lt_one this⟩
+    exact ⟨neg_one_lt_collarStretchSymm h1, rho_lt_one this⟩
   · rw [rhoHat_of_neg h1]
     have : -s < 1 := by rwa [abs_of_neg h1] at hs1
     have a1 : 1/2 ≤ -s := by rw [abs_of_neg h1] at hs; exact hs
@@ -205,7 +207,7 @@ theorem rmapK_surjective : Surjective (rmapK F) := by
       intro h
       obtain ⟨i, hi⟩ := mem_iUnion.mp h
       obtain ⟨q, ⟨-, hq⟩, rfl⟩ := hi
-      exact hy i ((F.collar i).map_source (by rw [F.source_eq]; exact Ioo_subset_collar ⟨trivial, hq⟩))
+      exact hy i ((F.collar i).map_source (by rw [F.source_eq]; exact univ_prod_Ioo_half_subset_signedCollarSource ⟨trivial, hq⟩))
     refine ⟨⟨y, hK⟩, ?_⟩
     exact rmap_of_not_mem (x := ⟨y, hK⟩) hy
 

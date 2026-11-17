@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CarrierComponents
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
 public import DifferentialGeometry.Topology.Connected.OpenPartition
 
@@ -19,12 +20,6 @@ universe u v
 namespace DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.Components
 
 variable {C : CompactCarrier.{u}} (D : C.Components)
-
-theorem exists_unique_owner {M : Type v} [TopologicalSpace M] [ConnectedSpace M]
-    (f : M → C.Carrier) (hf : Continuous f) :
-    ∃! i : Fin D.count, range f ⊆ D.piece i :=
-  exists_unique_component_of_continuous (fun i : Fin D.count => (D.piece i : Set C.Carrier))
-    (fun i => (D.piece i).isOpen) D.disjoint D.covers f hf
 
 theorem exists_owner {M : Type v} [TopologicalSpace M] [ConnectedSpace M]
     (f : M → C.Carrier) (hf : Continuous f) :

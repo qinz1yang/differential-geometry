@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutAlongTori
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingCollar
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -63,11 +64,6 @@ def cutInt : Set N := (⋃ i, tubeClosed F i)ᶜ
 
 variable {F}
 
-theorem Ioo_subset_collar : (univ ×ˢ Ioo (-1/2 : ℝ) (1/2) : Set (Torus × ℝ)) ⊆
-    signedCollarSource := by
-  rintro ⟨t, s⟩ ⟨-, h1, h2⟩
-  exact ⟨by linarith, by linarith⟩
-
 theorem Icc_subset_collar : (univ ×ˢ Icc (-1/2 : ℝ) (1/2) : Set (Torus × ℝ)) ⊆
     signedCollarSource := by
   rintro ⟨t, s⟩ ⟨-, h1, h2⟩
@@ -77,7 +73,7 @@ theorem isOpen_tubeOpen (i : Fin F.count) : IsOpen (tubeOpen F i) := by
   refine (F.collar i).toOpenPartialHomeomorph.isOpen_image_of_subset_source ?_ ?_
   · exact isOpen_univ.prod isOpen_Ioo
   · change _ ⊆ (F.collar i).source
-    rw [F.source_eq]; exact Ioo_subset_collar
+    rw [F.source_eq]; exact univ_prod_Ioo_half_subset_signedCollarSource
 
 theorem isClosed_tubeClosed [T2Space N] (i : Fin F.count) : IsClosed (tubeClosed F i) := by
   have hc : IsCompact (univ ×ˢ Icc (-1/2 : ℝ) (1/2) : Set (Torus × ℝ)) :=
@@ -108,7 +104,7 @@ theorem collar_mem_tubeOpen_iff (i : Fin F.count) {p : Torus × ℝ} (hp : p ∈
   constructor
   · rintro ⟨q, ⟨-, hq⟩, hqp⟩
     have hqs : q ∈ (F.collar i).source := by
-      rw [F.source_eq]; exact Ioo_subset_collar ⟨trivial, hq⟩
+      rw [F.source_eq]; exact univ_prod_Ioo_half_subset_signedCollarSource ⟨trivial, hq⟩
     have hps : p ∈ (F.collar i).source := by rw [F.source_eq]; exact hp
     have : q = p := (F.collar i).toOpenPartialHomeomorph.injOn hqs hps hqp
     subst this; exact hq
@@ -120,7 +116,7 @@ theorem collar_not_mem_tube_other {i j : Fin F.count} (hij : j ≠ i) {y : N}
   intro h
   have : y ∈ (F.collar j).target := by
     obtain ⟨q, hq, rfl⟩ := h
-    exact (F.collar j).map_source (by rw [F.source_eq]; exact Ioo_subset_collar hq)
+    exact (F.collar j).map_source (by rw [F.source_eq]; exact univ_prod_Ioo_half_subset_signedCollarSource hq)
   exact (Set.disjoint_left.mp (F.disjoint hij.symm)) hy this
 
 theorem exists_boundary_param {x : N} (hx : x ∈ cutSet F) (hx' : x ∉ cutInt F) :

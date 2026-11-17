@@ -173,4 +173,17 @@ theorem rho_zero : collarStretchSymm 0 = -1/2 := by
   rw [show (1:ℝ) - 0 = 1 by norm_num, show stretchH 1 = 3/2 by
     rw [stretchH_of_ge (by norm_num)]; norm_num]; norm_num
 
+theorem neg_one_lt_collarStretchSymm {s : ℝ} (hs : 0 ≤ s) : -1 < collarStretchSymm s := by
+  have := strictMono_rho.monotone hs
+  rw [rho_zero] at this; linarith
+
+theorem neg_collarStretchSymm_neg_lt_one {s : ℝ} (hs : s ≤ 0) : -collarStretchSymm (-s) < 1 := by
+  have := neg_one_lt_collarStretchSymm (show 0 ≤ -s by linarith)
+  linarith
+
+theorem neg_one_lt_neg_collarStretchSymm_neg {s : ℝ} (hs : -1 < s) :
+    -1 < -collarStretchSymm (-s) := by
+  have := rho_lt_one (show -s < 1 by linarith)
+  linarith
+
 end DifferentialGeometry.Analysis.Calculus

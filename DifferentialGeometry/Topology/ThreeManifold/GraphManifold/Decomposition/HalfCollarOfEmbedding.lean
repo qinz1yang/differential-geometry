@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Ehresmann.Interval
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CarrierModelRange
 public import DifferentialGeometry.Topology.Manifold.BoundaryImmersionOpenMap
 public import DifferentialGeometry.Topology.Manifold.OpenImmersionPartialDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
@@ -71,20 +72,6 @@ def iccLeftPartialDiffeomorph (a b : ℝ) [Fact (a < b)] :
     (IsManifold.subset_maximalAtlas (Set.mem_insert _ _))
   contMDiffOn_invFun := contMDiffOn_symm_of_mem_maximalAtlas
     (IsManifold.subset_maximalAtlas (Set.mem_insert _ _))
-
-theorem range_carrierModel (k : CarrierModel) :
-    range k.model = univ ∨ ∃ ℓ : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ, ℓ ≠ 0 ∧
-      range k.model = {w | 0 ≤ ℓ w} := by
-  cases k with
-  | closed => exact Or.inl (ModelWithCorners.Boundaryless.range_eq_univ (I := 𝓡 3))
-  | withBoundary =>
-    refine Or.inr ⟨EuclideanSpace.proj 0, fun h => ?_, ?_⟩
-    · have := congrArg (fun L : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ =>
-        L (EuclideanSpace.single 0 1)) h
-      simp at this
-    · change range (𝓡∂ 3) = _
-      rw [range_modelWithCornersEuclideanHalfSpace]
-      rfl
 
 theorem range_halfCollarModel :
     range (torusModel.prod (𝓡∂ 1)) =
@@ -235,6 +222,6 @@ theorem halfCollar_of_boundary_embedding (W : CompactCarrier.{u})
       ∀ (t : Torus) (s : EuclideanHalfSpace 1) (z : Icc (0 : ℝ) 1),
         s.val 0 < 1 → (z : ℝ) = s.val 0 / 2 → d (t, s) = Φ (t, z) :=
   halfCollar_of_boundary_embedding_general (J := W.model) (by simp [Module.finrank_prod])
-    (range_carrierModel W.kind) Φ hΦ h0
+    (CarrierModel.range_model W.kind) Φ hΦ h0
 
 end DifferentialGeometry.Topology.HalfCollar
