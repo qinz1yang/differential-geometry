@@ -6,7 +6,12 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingDisc
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniquenessProof
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
+public import DifferentialGeometry.Topology.Connected.Component
+public import DifferentialGeometry.Topology.Connected.TwoValued
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Immersion
 public import DifferentialGeometry.Topology.Morse.CriticalExtrema
+public import DifferentialGeometry.Topology.Morse.CriticalPoint
+public import DifferentialGeometry.Topology.Morse.Hessian
 public import Mathlib.Algebra.CharZero.Defs
 public import Mathlib.Algebra.Group.Action.Pi
 public import Mathlib.Algebra.Group.Basic
@@ -238,34 +243,6 @@ theorem mfderiv_opens_ne_zero {f : B.Carrier → ℝ}
   rwa [hx] at hres
 
 end Opens
-
-theorem image_connectedComponentIn_of_isEmbedding {X Y : Type*} [TopologicalSpace X]
-    [TopologicalSpace Y] {e : X → Y} (he : IsEmbedding e) (S : Set X) (x : X) :
-    e '' connectedComponentIn S x = connectedComponentIn (e '' S) (e x) := by
-  by_cases hx : x ∈ S
-  · apply Subset.antisymm
-    · refine (isPreconnected_connectedComponentIn.image e he.continuous.continuousOn)
-        |>.subset_connectedComponentIn (mem_image_of_mem e (mem_connectedComponentIn hx))
-        (image_mono (connectedComponentIn_subset S x))
-    · have hsub : connectedComponentIn (e '' S) (e x) ⊆ range e :=
-        (connectedComponentIn_subset _ _).trans (image_subset_range e S)
-      have hpre : IsPreconnected (e ⁻¹' connectedComponentIn (e '' S) (e x)) := by
-        rw [← he.isInducing.isPreconnected_image, image_preimage_eq_of_subset hsub]
-        exact isPreconnected_connectedComponentIn
-      have hS : e ⁻¹' connectedComponentIn (e '' S) (e x) ⊆ S := by
-        intro z hz
-        obtain ⟨w, hw, hwz⟩ := connectedComponentIn_subset _ _ hz
-        rwa [← he.injective hwz]
-      have hxmem : x ∈ e ⁻¹' connectedComponentIn (e '' S) (e x) :=
-        mem_connectedComponentIn (mem_image_of_mem e hx)
-      have h := hpre.subset_connectedComponentIn hxmem hS
-      calc connectedComponentIn (e '' S) (e x)
-          = e '' (e ⁻¹' connectedComponentIn (e '' S) (e x)) :=
-            (image_preimage_eq_of_subset hsub).symm
-        _ ⊆ e '' connectedComponentIn S x := image_mono h
-  · rw [connectedComponentIn_eq_empty hx, image_empty, connectedComponentIn_eq_empty]
-    rintro ⟨w, hw, hwx⟩
-    exact hx (he.injective hwx ▸ hw)
 
 section Shift
 
@@ -560,79 +537,6 @@ theorem exists_annulus_pieceSlab_shift {f : B.Carrier → ℝ}
 
 end Slab
 
-section Immersion
-
-theorem contMDiffOn_trans_partialHomeomorph {E₁ E₂ E₃ H₁ H₂ H₃ M₁ M₂ M₃ : Type*}
-    [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] [NormedAddCommGroup E₂] [NormedSpace ℝ E₂]
-    [NormedAddCommGroup E₃] [NormedSpace ℝ E₃] [TopologicalSpace H₁] [TopologicalSpace H₂]
-    [TopologicalSpace H₃] {I₁ : ModelWithCorners ℝ E₁ H₁} {I₂ : ModelWithCorners ℝ E₂ H₂}
-    {I₃ : ModelWithCorners ℝ E₃ H₃} [TopologicalSpace M₁] [ChartedSpace H₁ M₁]
-    [TopologicalSpace M₂] [ChartedSpace H₂ M₂] [TopologicalSpace M₃] [ChartedSpace H₃ M₃]
-    {e : OpenPartialHomeomorph M₁ M₂} {e' : OpenPartialHomeomorph M₂ M₃}
-    (he : ContMDiffOn I₁ I₂ ∞ e e.source) (he' : ContMDiffOn I₂ I₃ ∞ e' e'.source) :
-    ContMDiffOn I₁ I₃ ∞ (e.trans e') (e.trans e').source :=
-  he'.comp (he.mono inter_subset_left) (by intro y hy; exact hy.2)
-
-theorem contMDiffOn_trans_symm_partialHomeomorph {E₁ E₂ E₃ H₁ H₂ H₃ M₁ M₂ M₃ : Type*}
-    [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] [NormedAddCommGroup E₂] [NormedSpace ℝ E₂]
-    [NormedAddCommGroup E₃] [NormedSpace ℝ E₃] [TopologicalSpace H₁] [TopologicalSpace H₂]
-    [TopologicalSpace H₃] {I₁ : ModelWithCorners ℝ E₁ H₁} {I₂ : ModelWithCorners ℝ E₂ H₂}
-    {I₃ : ModelWithCorners ℝ E₃ H₃} [TopologicalSpace M₁] [ChartedSpace H₁ M₁]
-    [TopologicalSpace M₂] [ChartedSpace H₂ M₂] [TopologicalSpace M₃] [ChartedSpace H₃ M₃]
-    {e : OpenPartialHomeomorph M₁ M₂} {e' : OpenPartialHomeomorph M₂ M₃}
-    (he : ContMDiffOn I₂ I₁ ∞ e.symm e.target) (he' : ContMDiffOn I₃ I₂ ∞ e'.symm e'.target) :
-    ContMDiffOn I₃ I₁ ∞ (e.trans e').symm (e.trans e').target :=
-  he.comp (he'.mono inter_subset_left) (by intro y hy; exact hy.2)
-
-variable {X Y : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace 2) X]
-  [IsManifold (𝓡∂ 2) ∞ X] [TopologicalSpace Y] [ChartedSpace (EuclideanHalfSpace 2) Y]
-  [IsManifold (𝓡∂ 2) ∞ Y]
-
-def localInverseHomeomorph (ι : X → Y) (hι : Continuous ι) (hinj : Injective ι) {U : Set Y}
-    (hU : IsOpen U) {g : Y → X} (hg : ContinuousOn g U) (hιg : ∀ y ∈ U, ι (g y) = y) :
-    OpenPartialHomeomorph X Y where
-  toFun := ι
-  invFun := g
-  source := ι ⁻¹' U
-  target := U
-  map_source' _ hz := hz
-  map_target' y hy := by
-    change ι (g y) ∈ U
-    rw [hιg y hy]
-    exact hy
-  left_inv' z hz := hinj (hιg (ι z) hz)
-  right_inv' y hy := hιg y hy
-  open_source := hU.preimage hι
-  open_target := hU
-  continuousOn_toFun := hι.continuousOn
-  continuousOn_invFun := hg
-
-theorem isImmersionAtOfComplement_of_localInverse (ι : X → Y)
-    (hι : ContMDiff (𝓡∂ 2) (𝓡∂ 2) ∞ ι) (hinj : Injective ι) (x : X) {U : Set Y}
-    (hU : IsOpen U) (hxU : ι x ∈ U) {g : Y → X} (hg : ContMDiffOn (𝓡∂ 2) (𝓡∂ 2) ∞ g U)
-    (hιg : ∀ y ∈ U, ι (g y) = y) :
-    Manifold.IsImmersionAtOfComplement PUnit.{1} (𝓡∂ 2) (𝓡∂ 2) ∞ ι x := by
-  let R := localInverseHomeomorph ι hι.continuous hinj hU hg.continuousOn hιg
-  let ψ := chartAt (EuclideanHalfSpace 2) (ι x)
-  let φ := R.trans ψ
-  have hφ : φ ∈ IsManifold.maximalAtlas (𝓡∂ 2) ∞ X := by
-    refine DifferentialGeometry.OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn φ ?_ ?_
-    · exact contMDiffOn_trans_partialHomeomorph (e := R) (e' := ψ) hι.contMDiffOn
-        contMDiffOn_chart
-    · exact contMDiffOn_trans_symm_partialHomeomorph (e := R) (e' := ψ) hg contMDiffOn_chart_symm
-  refine Manifold.IsImmersionAtOfComplement.mk_of_continuousAt hι.continuous.continuousAt
-    (ContinuousLinearEquiv.prodUnique ℝ E2 PUnit.{1}) φ ψ ⟨hxU, mem_chart_source _ _⟩
-    (mem_chart_source _ _) hφ (IsManifold.chart_mem_maximalAtlas _) ?_
-  intro u hu
-  rw [OpenPartialHomeomorph.extend_target] at hu
-  obtain ⟨hφt, hrange⟩ := hu
-  have hψt : (𝓡∂ 2).symm u ∈ ψ.target := hφt.1
-  have hU' : ψ.symm ((𝓡∂ 2).symm u) ∈ U := hφt.2
-  change (𝓡∂ 2) (ψ (ι (g (ψ.symm ((𝓡∂ 2).symm u))))) = u
-  rw [hιg _ hU', ψ.right_inv hψt, (𝓡∂ 2).right_inv hrange]
-
-end Immersion
-
 section Core
 
 variable (D : BaseMorseData B) {a b : ℝ}
@@ -751,7 +655,7 @@ theorem isImmersionAt_pieceToCore_of_mem (hab : a < b)
       (pieceToCore D hab hreg x₀ ha) x := by
   let := (pieceAtlas D.smooth hab hreg x₀).toChartedSpace
   have := (pieceAtlas D.smooth hab hreg x₀).isManifold
-  exact isImmersionAtOfComplement_of_localInverse _ (contMDiff_pieceToCore D hab hreg x₀ ha)
+  exact PartialDiffeomorph.isImmersionAtOfComplement_of_localInverse _ (contMDiff_pieceToCore D hab hreg x₀ ha)
     (injective_pieceToCore D hab hreg x₀ ha) x (isOpen_coreLocalSet D hab hreg x₀) hx
     (contMDiffOn_coreToPiece D hab hreg x₀ x)
     (fun y hy => pieceToCore_coreToPiece D hab hreg x₀ ha x hy)
@@ -978,7 +882,7 @@ theorem isImmersionAt_pieceToCore_of_mem_shift (hab : a < b)
       (pieceToCore D hab hreg x₀ ha) x := by
   let := (shiftAtlas (pieceAtlas D.smooth hab hreg x₀)).toChartedSpace
   have := (shiftAtlas (pieceAtlas D.smooth hab hreg x₀)).isManifold
-  exact isImmersionAtOfComplement_of_localInverse _ (contMDiff_pieceToCore_shift D hab hreg x₀ ha)
+  exact PartialDiffeomorph.isImmersionAtOfComplement_of_localInverse _ (contMDiff_pieceToCore_shift D hab hreg x₀ ha)
     (injective_pieceToCore D hab hreg x₀ ha) x (isOpen_coreLocalSet D hab hreg x₀) hx
     (contMDiffOn_coreToPiece_shift D hab hreg x₀ x)
     (fun y hy => pieceToCore_coreToPiece D hab hreg x₀ ha x hy)
@@ -1377,19 +1281,6 @@ theorem slab_interior (i : Fin D.m) :
 abbrev slabOpens (i : Fin D.m) (x₀ : Ambient B) : Opens (Ambient B) :=
   componentOpens D.smooth (level_castSucc_lt_succ D i) (slab_regular D i) x₀
 
-theorem eq_or_eq_of_two_valued {X : Type*} [TopologicalSpace X] [PreconnectedSpace X]
-    {g : X → ℝ} (hg : Continuous g) {a b : ℝ} (hab : a < b) (h : ∀ x, g x = a ∨ g x = b) :
-    (∀ x, g x = a) ∨ ∀ x, g x = b := by
-  by_contra hne
-  push Not at hne
-  obtain ⟨⟨x₁, hx₁⟩, ⟨x₂, hx₂⟩⟩ := hne
-  have h₁ : g x₁ = b := (h x₁).resolve_left hx₁
-  have h₂ : g x₂ = a := (h x₂).resolve_right hx₂
-  have hm : (a + b) / 2 ∈ range g :=
-    (isPreconnected_range hg).Icc_subset ⟨x₂, h₂⟩ ⟨x₁, h₁⟩ ⟨by linarith, by linarith⟩
-  obtain ⟨x, hx⟩ := hm
-  rcases h x with h' | h' <;> rw [h'] at hx <;> linarith
-
 theorem exists_disc_planarBase {p : B.Carrier} (hp : p ∈ D.crit)
     (hidx : sigNeg (chartHessianAt
       (fun y => D.f ((extChartAt (SurfaceModel.model B.kind) p).symm y))
@@ -1430,7 +1321,7 @@ theorem exists_disc_planarBase {p : B.Carrier} (hp : p ∈ D.crit)
       rw [Q.source_eq 0]
       exact halfZero_mem_circleCollarSource t
     exact (contMDiff_pieceFun D.smooth _).continuous.comp (continuous_subtype_val.comp hcol)
-  refine eq_or_eq_of_two_valued hcont hab fun t => ?_
+  refine eq_const_or_eq_const_of_two_valued hcont hab fun t => ?_
   have hbd := Q.boundary_zero 0 t
   exact (pieceSlab_boundary_iff D.smooth hab hreg x₀ (Q.collar 0 (t, halfZero))).mp hbd
 
@@ -2160,7 +2051,7 @@ theorem nonempty_slabPiece_of_extremum (i : Fin D.m) {x₀ : Ambient B}
       exact halfZero_mem_circleCollarSource t
     exact D.smooth.continuous.comp ((isOpenEmbedding_opensVal _).continuous.comp
       (continuous_subtype_val.comp (E.continuous.comp hcol)))
-  have h2 := eq_or_eq_of_two_valued hcont hab hbd
+  have h2 := eq_const_or_eq_const_of_two_valued hcont hab hbd
   refine ⟨⟨1, by decide, P, rfl, E, Function.const (Fin 1) (decide (∀ t, D.f (opensVal _
     (E (P.collar 0 (t, halfZero))).val) = D.level i.succ)), ?_⟩⟩
   intro l t
@@ -2174,43 +2065,6 @@ theorem nonempty_slabPiece_of_extremum (i : Fin D.m) {x₀ : Ambient B}
 
 end SlabPiece
 
-section Transfer
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  {H M : Type*} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
-  (I : ModelWithCorners ℝ E H)
-
-theorem isCriticalPointAt_opens_iff {U : TopologicalSpace.Opens M} {f : M → ℝ}
-    (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (x : U) (hx : I.IsInteriorPoint (x : M)) :
-    IsCriticalPointAt I (fun y : U => f y) x ↔ IsCriticalPointAt I f (x : M) := by
-  change (show E →L[ℝ] ℝ from mfderiv I 𝓘(ℝ, ℝ) (fun y : U => f y) x) = 0 ↔
-    (show E →L[ℝ] ℝ from mfderiv I 𝓘(ℝ, ℝ) f (x : M)) = 0
-  erw [DifferentialGeometry.Manifold.mfderiv_openRestriction I hf x hx]
-
-theorem chartHessianAt_opens_eq (U : TopologicalSpace.Opens M) (f : M → ℝ) (x : U) :
-    chartHessianAt (fun y => f (((extChartAt I x).symm y : U) : M)) (extChartAt I x x) =
-      chartHessianAt (fun y => f ((extChartAt I (x : M)).symm y)) (extChartAt I (x : M) x) := by
-  have h : fderiv ℝ (fderiv ℝ (fun y => f ((extChartAt I (x : M)).symm y)))
-      (extChartAt I (x : M) x) =
-      fderiv ℝ (fderiv ℝ (fun y => f (((extChartAt I x).symm y : U) : M)))
-        (extChartAt I (x : M) x) :=
-    ((DifferentialGeometry.Manifold.extChartAt_subtype_val_symm_eventuallyEq I U x).fun_comp
-      f).fderiv.fderiv_eq
-  ext v
-  change (fderiv ℝ (fderiv ℝ (fun y => f (((extChartAt I x).symm y : U) : M)))
-    (extChartAt I (x : M) x)) v v = _
-  rw [← h]
-  rfl
-
-theorem isNondegenerateCriticalPointAt_opens_iff {U : TopologicalSpace.Opens M} {f : M → ℝ}
-    (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (x : U) (hx : I.IsInteriorPoint (x : M)) :
-    IsNondegenerateCriticalPointAt I (fun y : U => f y) x ↔
-      IsNondegenerateCriticalPointAt I f (x : M) := by
-  unfold IsNondegenerateCriticalPointAt
-  rw [isCriticalPointAt_opens_iff I hf x hx, chartHessianAt_opens_eq I U f x]
-
-end Transfer
-
 section AmbientTransfer
 
 variable {f : B.Carrier → ℝ}
@@ -2223,8 +2077,8 @@ theorem isCriticalPointAt_ambient_iff (hf : ContMDiff (SurfaceModel.model B.kind
       (fun y : interiorOpens B => f y) := hf.comp contMDiff_subtype_val
   have h2 := DifferentialGeometry.Manifold.mfderiv_interiorAtlas (SurfaceModel.model B.kind) h1
     (show interiorOpens B from x)
-  have h3 := isCriticalPointAt_opens_iff (SurfaceModel.model B.kind) hf
-    (show interiorOpens B from x) (show interiorOpens B from x).2
+  have h3 := Morse.isCriticalPointAt_subtype_iff (interiorOpens B) (I := SurfaceModel.model B.kind)
+    (f := f) (x := (show interiorOpens B from x))
   refine Iff.trans ?_ h3
   change (show E2 →L[ℝ] ℝ from mfderiv 𝓘(ℝ, E2) 𝓘(ℝ, ℝ) (ambientFun f) x) = 0 ↔
     (show E2 →L[ℝ] ℝ from mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ)
@@ -2236,15 +2090,14 @@ theorem chartHessianAt_ambient_eq (x : Ambient B) :
         (extChartAt 𝓘(ℝ, E2) x x) =
       chartHessianAt (fun y => f ((extChartAt (SurfaceModel.model B.kind) (ambientVal x)).symm y))
         (extChartAt (SurfaceModel.model B.kind) (ambientVal x) (ambientVal x)) :=
-  chartHessianAt_opens_eq (SurfaceModel.model B.kind) (interiorOpens B) f
+  Morse.chartHessianAt_subtype (I := SurfaceModel.model B.kind) (interiorOpens B) f
     (show interiorOpens B from x)
 
 theorem isCriticalPointAt_piece_iff (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
     (N' : Opens (Ambient B)) (z : N') :
     IsCriticalPointAt 𝓘(ℝ, E2) (pieceFun f N') z ↔
       IsCriticalPointAt (SurfaceModel.model B.kind) f (opensVal N' z) := by
-  have h := isCriticalPointAt_opens_iff 𝓘(ℝ, E2) (contMDiff_ambientFun hf) z
-    BoundarylessManifold.isInteriorPoint
+  have h := Morse.isCriticalPointAt_subtype_iff N' (I := 𝓘(ℝ, E2)) (f := ambientFun f) (x := z)
   exact h.trans (isCriticalPointAt_ambient_iff hf z.val)
 
 theorem chartHessianAt_piece_eq (N' : Opens (Ambient B)) (z : N') :
@@ -2253,7 +2106,8 @@ theorem chartHessianAt_piece_eq (N' : Opens (Ambient B)) (z : N') :
       chartHessianAt (fun y => f ((extChartAt (SurfaceModel.model B.kind)
         (opensVal N' z)).symm y)) (extChartAt (SurfaceModel.model B.kind) (opensVal N' z)
           (opensVal N' z)) :=
-  (chartHessianAt_opens_eq 𝓘(ℝ, E2) N' (ambientFun f) z).trans (chartHessianAt_ambient_eq z.val)
+  (Morse.chartHessianAt_subtype (I := 𝓘(ℝ, E2)) N' (ambientFun f) z).trans
+    (chartHessianAt_ambient_eq z.val)
 
 theorem isNondegenerateCriticalPointAt_piece_iff
     (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) (N' : Opens (Ambient B)) (z : N') :

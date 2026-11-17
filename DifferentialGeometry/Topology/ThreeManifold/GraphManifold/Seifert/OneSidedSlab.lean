@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CoreDecomposition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBaseModel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.OneSidedPants
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Immersion
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Shift
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi
@@ -975,7 +976,7 @@ theorem isSmoothEmbedding_ospPantsMap :
       rw [mem_mobiusSlab_iff, mobiusHeight_eq_ospU]
       constructor <;> linarith only [h.1, h.2]
     · linarith only [(mem_ospSlab_of_mem x).2.2]
-  · refine CoreDecomposition.isImmersionAtOfComplement_of_localInverse ospPantsMap
+  · refine PartialDiffeomorph.isImmersionAtOfComplement_of_localInverse ospPantsMap
       contMDiff_ospPantsMap injective_ospPantsMap x (U := {y | 0 < ospF (mobiusBlowDown y.val)})
       (isOpen_lt continuous_const (contDiff_ospF.continuous.comp
         (contMDiff_mobiusBlowDown.continuous.comp continuous_subtype_val))) ?_

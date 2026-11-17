@@ -6,6 +6,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
 public import Mathlib.Order.Interval.Set.IsoIoo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCoreCapCoverFrontier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PuncturedCoreComponent
+public import DifferentialGeometry.Topology.Connected.LocallyPathConnected
 
 @[expose] public section
 

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Manifold.Immersion
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CoreDecompositionOrientable
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.OneSidedSlab
 import all Mathlib.Algebra.CharZero.Defs
@@ -403,45 +404,6 @@ end SplitCircles
 
 section PreComp
 
-variable {X Y : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace 2) X]
-  [IsManifold (𝓡∂ 2) ∞ X] [TopologicalSpace Y] [ChartedSpace (EuclideanHalfSpace 2) Y]
-  [IsManifold (𝓡∂ 2) ∞ Y]
-  {F E' H' Z : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup E']
-  [NormedSpace ℝ E'] [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [TopologicalSpace Z]
-  [ChartedSpace H' Z]
-
-omit [IsManifold (𝓡∂ 2) ∞ Y] in
-theorem isImmersionAt_comp_of_localInverse (φ : X → Y) (hφ : ContMDiff (𝓡∂ 2) (𝓡∂ 2) ∞ φ)
-    (hinj : Injective φ) (x : X) {U : Set Y} (hU : IsOpen U) (hxU : φ x ∈ U) {ψ : Y → X}
-    (hψ : ContMDiffOn (𝓡∂ 2) (𝓡∂ 2) ∞ ψ U) (hφψ : ∀ y ∈ U, φ (ψ y) = y) (g : Y → Z)
-    (hg : Manifold.IsImmersionAtOfComplement F (𝓡∂ 2) J ∞ g (φ x)) :
-    Manifold.IsImmersionAtOfComplement F (𝓡∂ 2) J ∞ (g ∘ φ) x := by
-  let R := localInverseHomeomorph φ hφ.continuous hinj hU hψ.continuousOn hφψ
-  let A := hg.domChart
-  have hA := hg.domChart_mem_maximalAtlas
-  let φA := R.trans A
-  have hφA : φA ∈ IsManifold.maximalAtlas (𝓡∂ 2) ∞ X := by
-    refine DifferentialGeometry.OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn φA ?_ ?_
-    · exact contMDiffOn_trans_partialHomeomorph (e := R) (e' := A) hφ.contMDiffOn
-        (contMDiffOn_of_mem_maximalAtlas hA)
-    · exact contMDiffOn_trans_symm_partialHomeomorph (e := R) (e' := A) hψ
-        (contMDiffOn_symm_of_mem_maximalAtlas hA)
-  refine Manifold.IsImmersionAtOfComplement.mk_of_charts hg.equiv φA hg.codChart
-    ⟨hxU, hg.mem_domChart_source⟩ hg.mem_codChart_source hφA hg.codChart_mem_maximalAtlas
-    (fun y hy => hg.source_subset_preimage_source hy.2) ?_
-  intro u hu
-  rw [OpenPartialHomeomorph.extend_target] at hu
-  obtain ⟨hut, hrange⟩ := hu
-  have hAt : (𝓡∂ 2).symm u ∈ A.target := hut.1
-  have hU' : A.symm ((𝓡∂ 2).symm u) ∈ U := hut.2
-  have hmem : u ∈ (A.extend (𝓡∂ 2)).target := by
-    rw [OpenPartialHomeomorph.extend_target]
-    exact ⟨hAt, hrange⟩
-  have h := hg.writtenInCharts hmem
-  change (hg.codChart.extend J) (g (φ (ψ (A.symm ((𝓡∂ 2).symm u))))) = _
-  rw [hφψ _ hU']
-  exact h
-
 end PreComp
 
 section CompMaps
@@ -596,86 +558,6 @@ theorem halfCollar_hyps (i : Fin D.m) (x₀ : Ambient B)
 
 end HalfHyps
 
-section PostComp
-
-variable {EX HX X EY H Y Z : Type*} [NormedAddCommGroup EX] [NormedSpace ℝ EX]
-  [TopologicalSpace HX] {IX : ModelWithCorners ℝ EX HX} [TopologicalSpace X]
-  [ChartedSpace HX X] [NormedAddCommGroup EY] [NormedSpace ℝ EY] [TopologicalSpace H]
-  {I : ModelWithCorners ℝ EY H} [TopologicalSpace Y] [ChartedSpace H Y] [IsManifold I ∞ Y]
-  [TopologicalSpace Z] [ChartedSpace H Z] [IsManifold I ∞ Z]
-  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-
-def localDiffeoHomeomorph (G : Y → Z) {U : Set Y} (hU : IsOpen U) {V : Set Z} (hV : IsOpen V)
-    (hGc : ContinuousOn G U) (hGU : MapsTo G U V) (ψ : Z → Y) (hψc : ContinuousOn ψ V)
-    (hψV : MapsTo ψ V U) (hψG : ∀ y ∈ U, ψ (G y) = y) (hGψ : ∀ z ∈ V, G (ψ z) = z) :
-    OpenPartialHomeomorph Z Y where
-  toFun := ψ
-  invFun := G
-  source := V
-  target := U
-  map_source' := hψV
-  map_target' := hGU
-  left_inv' := hGψ
-  right_inv' := hψG
-  open_source := hV
-  open_target := hU
-  continuousOn_toFun := hψc
-  continuousOn_invFun := hGc
-
-omit [IsManifold I ∞ Y] in
-theorem isImmersionAt_localDiffeo_comp (f : X → Y) (x : X)
-    (hf : Manifold.IsImmersionAtOfComplement F IX I ∞ f x) (hfc : ContinuousAt f x)
-    (G : Y → Z) {U : Set Y} (hU : IsOpen U) (hfxU : f x ∈ U) {V : Set Z} (hV : IsOpen V)
-    (hGs : ContMDiffOn I I ∞ G U) (hGU : MapsTo G U V) (ψ : Z → Y)
-    (hψs : ContMDiffOn I I ∞ ψ V) (hψV : MapsTo ψ V U) (hψG : ∀ y ∈ U, ψ (G y) = y)
-    (hGψ : ∀ z ∈ V, G (ψ z) = z) :
-    Manifold.IsImmersionAtOfComplement F IX I ∞ (G ∘ f) x := by
-  let L := localDiffeoHomeomorph G hU hV hGs.continuousOn hGU ψ hψs.continuousOn hψV hψG hGψ
-  let Bc := hf.codChart
-  have hB := hf.codChart_mem_maximalAtlas
-  let Bc' := L.trans Bc
-  have hB' : Bc' ∈ IsManifold.maximalAtlas I ∞ Z := by
-    refine DifferentialGeometry.OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn Bc' ?_ ?_
-    · exact contMDiffOn_trans_partialHomeomorph (e := L) (e' := Bc) hψs
-        (contMDiffOn_of_mem_maximalAtlas hB)
-    · exact contMDiffOn_trans_symm_partialHomeomorph (e := L) (e' := Bc) hGs
-        (contMDiffOn_symm_of_mem_maximalAtlas hB)
-  let A := hf.domChart
-  have hA := hf.domChart_mem_maximalAtlas
-  have hfU : f ⁻¹' U ∈ 𝓝 x := hfc.preimage_mem_nhds (hU.mem_nhds hfxU)
-  obtain ⟨O, hOsub, hO, hxO⟩ := mem_nhds_iff.mp hfU
-  let A' := A.restr O
-  have hA'src : A'.source = A.source ∩ O := by
-    rw [OpenPartialHomeomorph.restr_source, hO.interior_eq]
-  have hA' : A' ∈ IsManifold.maximalAtlas IX ∞ X :=
-    restr_mem_maximalAtlas (contDiffGroupoid ∞ IX) hA hO
-  refine Manifold.IsImmersionAtOfComplement.mk_of_charts hf.equiv A' Bc'
-    (by rw [hA'src]; exact ⟨hf.mem_domChart_source, hxO⟩) ?_ hA' hB' ?_ ?_
-  · refine ⟨hGU hfxU, ?_⟩
-    change ψ (G (f x)) ∈ Bc.source
-    rw [hψG _ hfxU]
-    exact hf.mem_codChart_source
-  · intro y hy
-    rw [hA'src] at hy
-    refine ⟨hGU (hOsub hy.2), ?_⟩
-    change ψ (G (f y)) ∈ Bc.source
-    rw [hψG _ (hOsub hy.2)]
-    exact hf.source_subset_preimage_source hy.1
-  · intro u hu
-    have hu' : u ∈ (A.extend IX).target := by
-      rw [OpenPartialHomeomorph.extend_target] at hu ⊢
-      exact ⟨hu.1.1, hu.2⟩
-    have hy : (A'.extend IX).symm u ∈ A'.source := by
-      simpa only [OpenPartialHomeomorph.extend_source] using (A'.extend IX).map_target hu
-    rw [hA'src] at hy
-    have he : (A'.extend IX).symm u = (A.extend IX).symm u := rfl
-    have h := hf.writtenInCharts hu'
-    change (Bc.extend I) (ψ (G (f ((A'.extend IX).symm u)))) = _
-    rw [hψG _ (hOsub hy.2), he]
-    exact h
-
-end PostComp
-
 section EmbComp
 
 variable {Y Z : Type*} [TopologicalSpace Y] [ChartedSpace (EuclideanHalfSpace 2) Y]
@@ -702,11 +584,11 @@ theorem isSmoothEmbedding_comp_of_localDiffeo {S' : CompactSurface.{u}}
   have hsm : ContMDiff (𝓡∂ 2) (𝓡∂ 2) ∞ ι₀ := hι₀.isImmersion.contMDiff
   rcases hcov x with hx | hx
   · have hf := (hι₀.isImmersion.isImmersionAt x).isImmersionAtOfComplement_complement
-    exact (isImmersionAt_localDiffeo_comp ι₀ x hf hsm.continuous.continuousAt G hU hx hV hGs hGU
-      ψG hψGs hψV hψG hGψ).isImmersionAt
+    exact (Manifold.IsImmersionAtOfComplement.comp_local_diffeomorph ι₀ x hf
+      hsm.continuous.continuousAt G hU hx hV hGs hGU ψG hψGs hψV hψG hGψ).isImmersionAt
   · have hg := (hG.isImmersion.isImmersionAt (ι₀ x)).isImmersionAtOfComplement_complement
-    exact (isImmersionAt_comp_of_localInverse ι₀ hsm hι₀.isEmbedding.injective x hW hx hψ hψι G
-      hg).isImmersionAt
+    exact (Manifold.IsImmersionAtOfComplement.comp_of_local_inverse ι₀ hsm
+      hι₀.isEmbedding.injective x hW hx hψ hψι G hg).isImmersionAt
 
 end EmbComp
 

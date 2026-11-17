@@ -67,6 +67,31 @@ theorem isCriticalPointAt_transContinuousLinearEquiv_iff (I : ModelWithCorners �
       mfderiv_zero_of_not_mdifferentiableAt hf]
     simp
 
+variable {I : ModelWithCorners ℝ E H}
+
+theorem isCriticalPointAt_subtype_iff
+    (U : TopologicalSpace.Opens M) {f : M → ℝ} {x : U} :
+    IsCriticalPointAt I (fun y : U => f y) x ↔ IsCriticalPointAt I f (x : M) := by
+  by_cases hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f (x : M)
+  · change mfderiv I 𝓘(ℝ, ℝ) (f ∘ Subtype.val) x = 0 ↔
+      mfderiv I 𝓘(ℝ, ℝ) f (x : M) = 0
+    rw [mfderiv_comp x hf (hasMFDerivAt_subtype_val (I := I) U x).mdifferentiableAt]
+    have hval : (mfderiv I 𝓘(ℝ, ℝ) f (x : M)).comp
+        (mfderiv I I (Subtype.val : U → M) x) = mfderiv I 𝓘(ℝ, ℝ) f (x : M) := by
+      apply ContinuousLinearMap.ext
+      intro v
+      exact congrArg (mfderiv I 𝓘(ℝ, ℝ) f (x : M))
+        (mfderiv_subtype_val_apply (I := I) U x v)
+    rw [hval]
+    exact Iff.rfl
+  · have hsub : ¬MDifferentiableAt I 𝓘(ℝ, ℝ) (fun y : U => f y) x := by
+      intro h
+      apply hf
+      exact (differentiableWithinAt_localInvariantProp.liftPropAt_iff_comp_subtype_val
+        f x).mpr h
+    simp only [IsCriticalPointAt, mfderiv_zero_of_not_mdifferentiableAt hf,
+      mfderiv_zero_of_not_mdifferentiableAt hsub]
+
 end
 
 variable {E E' : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -101,26 +126,4 @@ theorem isCriticalPointAt_comp_diffeomorph_iff
     simp only [IsCriticalPointAt, mfderiv_zero_of_not_mdifferentiableAt hf,
       mfderiv_zero_of_not_mdifferentiableAt hfc]
 
-theorem isCriticalPointAt_subtype_iff
-    (U : TopologicalSpace.Opens M) {f : M → ℝ} {x : U} :
-    IsCriticalPointAt I (fun y : U => f y) x ↔ IsCriticalPointAt I f (x : M) := by
-  by_cases hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f (x : M)
-  · change mfderiv I 𝓘(ℝ, ℝ) (f ∘ Subtype.val) x = 0 ↔
-      mfderiv I 𝓘(ℝ, ℝ) f (x : M) = 0
-    rw [mfderiv_comp x hf (hasMFDerivAt_subtype_val (I := I) U x).mdifferentiableAt]
-    have hval : (mfderiv I 𝓘(ℝ, ℝ) f (x : M)).comp
-        (mfderiv I I (Subtype.val : U → M) x) = mfderiv I 𝓘(ℝ, ℝ) f (x : M) := by
-      apply ContinuousLinearMap.ext
-      intro v
-      exact congrArg (mfderiv I 𝓘(ℝ, ℝ) f (x : M))
-        (mfderiv_subtype_val_apply (I := I) U x v)
-    rw [hval]
-    exact Iff.rfl
-  · have hsub : ¬MDifferentiableAt I 𝓘(ℝ, ℝ) (fun y : U => f y) x := by
-      intro h
-      apply hf
-      exact (differentiableWithinAt_localInvariantProp.liftPropAt_iff_comp_subtype_val
-        f x).mpr h
-    simp only [IsCriticalPointAt, mfderiv_zero_of_not_mdifferentiableAt hf,
-      mfderiv_zero_of_not_mdifferentiableAt hsub]
 end DifferentialGeometry.Topology.Morse

@@ -5,6 +5,7 @@ public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.Topology.Connected.TotallyDisconnected
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCoreDeformationRetract
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapTransitionSkeleton
+public import DifferentialGeometry.Topology.Connected.LocallyPathConnected
 public import DifferentialGeometry.Topology.VanKampen.HomotopyRetract
 
 @[expose] public section
@@ -128,19 +129,6 @@ theorem not_simplyConnectedSpace_puncturedCore_of_not_pathConnected [IsEmpty T.I
 end EmptyIndex
 
 end TubeSystem
-
-theorem subsingleton_of_pathConnectedSpace_of_totallyDisconnectedSpace {X : Type*}
-    [TopologicalSpace X] [PathConnectedSpace X] [TotallyDisconnectedSpace X] :
-    Subsingleton X :=
-  subsingleton_of_preconnected_totallyDisconnected
-
-theorem not_pathConnectedSpace_of_totallyDisconnectedSpace_of_nontrivial {X : Type*}
-    [TopologicalSpace X] [TotallyDisconnectedSpace X] [Nontrivial X] :
-    ¬ PathConnectedSpace X := by
-  intro h
-  obtain ⟨x, y, hxy⟩ := exists_pair_ne X
-  have hsub : Subsingleton X := subsingleton_of_pathConnectedSpace_of_totallyDisconnectedSpace
-  exact hxy (hsub.elim x y)
 
 theorem exists_tubeSystem_not_simplyConnectedSpace_puncturedCore :
     ∃ (M : Type) (_ : TopologicalSpace M) (T : TubeSystem M),

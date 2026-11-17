@@ -1,6 +1,8 @@
 module
 
 public import Mathlib.Geometry.Manifold.Immersion
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenPartialHomeomorph
 
 @[expose] public section
 
@@ -84,5 +86,38 @@ theorem isImmersionAt_of_comp
     h.equiv (L.symm v, 0) at hw
   rw [hinv, hright] at hw
   exact hw
+
+section LocalInverse
+
+variable {X Y : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace 2) X]
+  [IsManifold (𝓡∂ 2) ∞ X] [TopologicalSpace Y] [ChartedSpace (EuclideanHalfSpace 2) Y]
+  [IsManifold (𝓡∂ 2) ∞ Y]
+
+theorem isImmersionAtOfComplement_of_localInverse (ι : X → Y)
+    (hι : ContMDiff (𝓡∂ 2) (𝓡∂ 2) ∞ ι) (hinj : Injective ι) (x : X) {U : Set Y}
+    (hU : IsOpen U) (hxU : ι x ∈ U) {g : Y → X} (hg : ContMDiffOn (𝓡∂ 2) (𝓡∂ 2) ∞ g U)
+    (hιg : ∀ y ∈ U, ι (g y) = y) :
+    Manifold.IsImmersionAtOfComplement PUnit.{1} (𝓡∂ 2) (𝓡∂ 2) ∞ ι x := by
+  let R := OpenPartialHomeomorph.localInverse ι hι.continuous hinj hU hg.continuousOn hιg
+  let ψ := chartAt (EuclideanHalfSpace 2) (ι x)
+  let φ := R.trans ψ
+  have hφ : φ ∈ IsManifold.maximalAtlas (𝓡∂ 2) ∞ X := by
+    refine φ.mem_maximalAtlas_of_contMDiffOn ?_ ?_
+    · exact OpenPartialHomeomorph.contMDiffOn_trans (e := R) (e' := ψ) hι.contMDiffOn
+        contMDiffOn_chart
+    · exact OpenPartialHomeomorph.contMDiffOn_trans_symm (e := R) (e' := ψ) hg
+        contMDiffOn_chart_symm
+  refine Manifold.IsImmersionAtOfComplement.mk_of_continuousAt hι.continuous.continuousAt
+    (ContinuousLinearEquiv.prodUnique ℝ (EuclideanSpace ℝ (Fin 2)) PUnit.{1}) φ ψ
+    ⟨hxU, mem_chart_source _ _⟩ (mem_chart_source _ _) hφ (IsManifold.chart_mem_maximalAtlas _) ?_
+  intro u hu
+  rw [OpenPartialHomeomorph.extend_target] at hu
+  obtain ⟨hφt, hrange⟩ := hu
+  have hψt : (𝓡∂ 2).symm u ∈ ψ.target := hφt.1
+  have hU' : ψ.symm ((𝓡∂ 2).symm u) ∈ U := hφt.2
+  change (𝓡∂ 2) (ψ (ι (g (ψ.symm ((𝓡∂ 2).symm u))))) = u
+  rw [hιg _ hU', ψ.right_inv hψt, (𝓡∂ 2).right_inv hrange]
+
+end LocalInverse
 
 end DifferentialGeometry.PartialDiffeomorph

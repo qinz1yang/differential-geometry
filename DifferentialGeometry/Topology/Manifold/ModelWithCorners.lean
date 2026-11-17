@@ -5,6 +5,7 @@ public import Mathlib.Geometry.Manifold.Instances.Real
 
 @[expose] public section
 
+open scoped Topology
 
 namespace ModelWithCorners
 
@@ -33,5 +34,17 @@ instance boundaryless_transContinuousLinearEquiv
   range_eq_univ := by
     rw [I.transContinuousLinearEquiv_range, I.range_eq_univ, Set.image_univ]
     exact e.surjective.range_eq
+
+theorem exists_mem_interior_range_ne_zero {F H : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [Nontrivial F] [TopologicalSpace H] (J : ModelWithCorners ℝ F H) :
+    ∃ w ∈ interior (Set.range J), w ≠ 0 := by
+  obtain ⟨p, hp⟩ := J.nonempty_interior
+  by_cases hp0 : p = 0
+  · have h1 : ∀ᶠ y in 𝓝[≠] p, y ∈ interior (Set.range J) :=
+      nhdsWithin_le_nhds (isOpen_interior.mem_nhds hp)
+    have h2 : ∀ᶠ y in 𝓝[≠] p, y ≠ p := self_mem_nhdsWithin
+    obtain ⟨y, hy1, hy2⟩ := (h1.and h2).exists
+    exact ⟨y, hy1, hp0 ▸ hy2⟩
+  · exact ⟨p, hp, hp0⟩
 
 end ModelWithCorners

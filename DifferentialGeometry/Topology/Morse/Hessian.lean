@@ -151,20 +151,32 @@ theorem sigNeg_chartHessianAt_comp_diffeomorph
 
 end Boundaryless
 
+section Subtype
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H M : Type*} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
+  {I : ModelWithCorners ℝ E H}
+
 theorem chartHessianAt_subtype
     (U : TopologicalSpace.Opens M) (f : M → ℝ) (x : U) :
     chartHessianAt (fun z => f (((extChartAt I x).symm z : U) : M)) (extChartAt I x x) =
       chartHessianAt (fun z => f ((extChartAt I (x : M)).symm z))
         (extChartAt I (x : M) (x : M)) := by
   have hp : extChartAt I x x = extChartAt I (x : M) (x : M) := rfl
-  rw [← hp]
-  apply chartHessianAt_congr_eventuallyEq
   let e := (chartAt H (x : M)).subtypeRestr (s := U) (⟨x⟩ : Nonempty U)
   have ht : I.symm (extChartAt I x x) ∈ e.target :=
     ((extChartAt I x).map_source (mem_extChartAt_source x)).2
   have hn := I.continuous_symm.continuousAt.preimage_mem_nhds (e.open_target.mem_nhds ht)
-  filter_upwards [hn] with z hz
-  exact congrArg f ((chartAt H (x : M)).subtypeRestr_symm_apply (⟨x⟩ : Nonempty U) hz)
+  have heq : (fun z => f (((extChartAt I x).symm z : U) : M)) =ᶠ[𝓝 (extChartAt I x x)]
+      (fun z => f ((extChartAt I (x : M)).symm z)) := by
+    filter_upwards [hn] with z hz
+    exact congrArg f ((chartAt H (x : M)).subtypeRestr_symm_apply (⟨x⟩ : Nonempty U) hz)
+  ext v
+  change (fderiv ℝ (fderiv ℝ (fun z => f (((extChartAt I x).symm z : U) : M)))
+    (extChartAt I x x)) v v =
+    (fderiv ℝ (fderiv ℝ (fun z => f ((extChartAt I (x : M)).symm z)))
+      (extChartAt I (x : M) (x : M))) v v
+  rw [← hp, heq.fderiv.fderiv_eq]
 
 theorem isNondegenerateCriticalPointAt_subtype_iff
     (U : TopologicalSpace.Opens M) {f : M → ℝ} {x : U} :
@@ -172,6 +184,8 @@ theorem isNondegenerateCriticalPointAt_subtype_iff
       IsNondegenerateCriticalPointAt I f (x : M) := by
   simp only [IsNondegenerateCriticalPointAt, isCriticalPointAt_subtype_iff,
     chartHessianAt_subtype]
+
+end Subtype
 
 theorem isNondegenerateCriticalPointAt_congr_eventuallyEq {f g : M → ℝ} {x : M}
     (h : f =ᶠ[𝓝 x] g) :

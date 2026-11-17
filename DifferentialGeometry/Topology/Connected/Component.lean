@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.Topology.Connected.TotallyDisconnected
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import DifferentialGeometry.Topology.Homotopy.LoopModel
 public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
@@ -51,5 +52,38 @@ theorem exists_component_of_contractibleLoop {X : Type*} [TopologicalSpace X]
     · intro θ
       rfl
     · exact loopInComponent_nullhomotopic γ hγnull
+
+theorem subsingleton_of_pathConnectedSpace_of_totallyDisconnectedSpace {X : Type*}
+    [TopologicalSpace X] [PathConnectedSpace X] [TotallyDisconnectedSpace X] :
+    Subsingleton X :=
+  subsingleton_of_preconnected_totallyDisconnected
+
+theorem image_connectedComponentIn_of_isEmbedding {X Y : Type*} [TopologicalSpace X]
+    [TopologicalSpace Y] {e : X → Y} (he : Topology.IsEmbedding e) (S : Set X) (x : X) :
+    e '' connectedComponentIn S x = connectedComponentIn (e '' S) (e x) := by
+  by_cases hx : x ∈ S
+  · apply Subset.antisymm
+    · refine (isPreconnected_connectedComponentIn.image e he.continuous.continuousOn)
+        |>.subset_connectedComponentIn (mem_image_of_mem e (mem_connectedComponentIn hx))
+        (image_mono (connectedComponentIn_subset S x))
+    · have hsub : connectedComponentIn (e '' S) (e x) ⊆ range e :=
+        (connectedComponentIn_subset _ _).trans (image_subset_range e S)
+      have hpre : IsPreconnected (e ⁻¹' connectedComponentIn (e '' S) (e x)) := by
+        rw [← he.isInducing.isPreconnected_image, image_preimage_eq_of_subset hsub]
+        exact isPreconnected_connectedComponentIn
+      have hS : e ⁻¹' connectedComponentIn (e '' S) (e x) ⊆ S := by
+        intro z hz
+        obtain ⟨w, hw, hwz⟩ := connectedComponentIn_subset _ _ hz
+        rwa [← he.injective hwz]
+      have hxmem : x ∈ e ⁻¹' connectedComponentIn (e '' S) (e x) :=
+        mem_connectedComponentIn (mem_image_of_mem e hx)
+      have h := hpre.subset_connectedComponentIn hxmem hS
+      calc connectedComponentIn (e '' S) (e x)
+          = e '' (e ⁻¹' connectedComponentIn (e '' S) (e x)) :=
+            (image_preimage_eq_of_subset hsub).symm
+        _ ⊆ e '' connectedComponentIn S x := image_mono h
+  · rw [connectedComponentIn_eq_empty hx, image_empty, connectedComponentIn_eq_empty]
+    rintro ⟨w, hw, hwx⟩
+    exact hx (he.injective hwx ▸ hw)
 
 end DifferentialGeometry.Topology

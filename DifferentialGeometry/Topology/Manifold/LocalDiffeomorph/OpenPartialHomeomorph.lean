@@ -58,4 +58,51 @@ def toPartialDiffeomorph (e : OpenPartialHomeomorph M N)
     (he : IsLocalDiffeomorphOn I J r e e.source) (y : N) :
     (e.toPartialDiffeomorph he).symm y = e.symm y := rfl
 
+section TransSmooth
+
+variable {E₁ E₂ E₃ H₁ H₂ H₃ M₁ M₂ M₃ : Type*}
+  [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
+  [NormedAddCommGroup E₂] [NormedSpace ℝ E₂]
+  [NormedAddCommGroup E₃] [NormedSpace ℝ E₃]
+  [TopologicalSpace H₁] [TopologicalSpace H₂] [TopologicalSpace H₃]
+  {I₁ : ModelWithCorners ℝ E₁ H₁} {I₂ : ModelWithCorners ℝ E₂ H₂}
+  {I₃ : ModelWithCorners ℝ E₃ H₃}
+  [TopologicalSpace M₁] [ChartedSpace H₁ M₁]
+  [TopologicalSpace M₂] [ChartedSpace H₂ M₂]
+  [TopologicalSpace M₃] [ChartedSpace H₃ M₃]
+
+theorem contMDiffOn_trans
+    {e : OpenPartialHomeomorph M₁ M₂} {e' : OpenPartialHomeomorph M₂ M₃}
+    (he : ContMDiffOn I₁ I₂ ∞ e e.source) (he' : ContMDiffOn I₂ I₃ ∞ e' e'.source) :
+    ContMDiffOn I₁ I₃ ∞ (e.trans e') (e.trans e').source :=
+  he'.comp (he.mono Set.inter_subset_left) (fun _ hy => hy.2)
+
+theorem contMDiffOn_trans_symm
+    {e : OpenPartialHomeomorph M₁ M₂} {e' : OpenPartialHomeomorph M₂ M₃}
+    (he : ContMDiffOn I₂ I₁ ∞ e.symm e.target) (he' : ContMDiffOn I₃ I₂ ∞ e'.symm e'.target) :
+    ContMDiffOn I₃ I₁ ∞ (e.trans e').symm (e.trans e').target :=
+  he.comp (he'.mono Set.inter_subset_left) (fun _ hy => hy.2)
+
+end TransSmooth
+
+def localInverse {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    (ι : X → Y) (hι : Continuous ι) (hinj : Function.Injective ι) {U : Set Y}
+    (hU : IsOpen U) {g : Y → X} (hg : ContinuousOn g U) (hιg : ∀ y ∈ U, ι (g y) = y) :
+    OpenPartialHomeomorph X Y where
+  toFun := ι
+  invFun := g
+  source := ι ⁻¹' U
+  target := U
+  map_source' _ hz := hz
+  map_target' y hy := by
+    change ι (g y) ∈ U
+    rw [hιg y hy]
+    exact hy
+  left_inv' z hz := hinj (hιg (ι z) hz)
+  right_inv' y hy := hιg y hy
+  open_source := hU.preimage hι
+  open_target := hU
+  continuousOn_toFun := hι.continuousOn
+  continuousOn_invFun := hg
+
 end OpenPartialHomeomorph

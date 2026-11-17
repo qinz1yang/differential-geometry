@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Topology.Connected.LocallyPathConnected
+public import Mathlib.Topology.Connected.TotallyDisconnected
 public import Mathlib.Topology.Homotopy.Path
 public import Mathlib.Topology.UniformSpace.Compact
 
@@ -32,3 +33,11 @@ theorem LocallyPathConnectedSpace.exists_uniform_path_diameter {α : Type*} [Uni
   have hxW : (x, z) ∈ W := SetRel.symm W (hNW z hxN)
   have htW : (z, γ t) ∈ W := hNW z (hγ t)
   exact hWU ⟨z, hxW, htW⟩
+
+theorem not_pathConnectedSpace_of_totallyDisconnectedSpace_of_nontrivial {X : Type*}
+    [TopologicalSpace X] [TotallyDisconnectedSpace X] [Nontrivial X] :
+    ¬ PathConnectedSpace X := by
+  intro h
+  obtain ⟨x, y, hxy⟩ := exists_pair_ne X
+  have hsub : Subsingleton X := subsingleton_of_preconnected_totallyDisconnected
+  exact hxy (hsub.elim x y)
