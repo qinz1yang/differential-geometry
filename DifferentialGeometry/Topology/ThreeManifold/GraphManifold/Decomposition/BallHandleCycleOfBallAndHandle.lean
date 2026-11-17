@@ -18,14 +18,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace BallHandleCycle
 
-local instance ballCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
-  DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
-
-local instance ballSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
-  DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
-
-local instance diskCharts : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
-  DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
+attribute [local instance] ballCharts ballSmooth diskCharts
 
 variable {W : CompactCarrier.{u}}
 
