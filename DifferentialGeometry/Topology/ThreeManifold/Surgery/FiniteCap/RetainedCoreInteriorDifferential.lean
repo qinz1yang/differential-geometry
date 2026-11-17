@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
+public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreSmoothEmbedding
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreDomainSmooth
 
@@ -15,8 +17,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev RetainedCoreEuclideanThreeSpace := EuclideanSpace ℝ (Fin 3)
 abbrev RetainedCoreEuclideanTwoSpace := EuclideanSpace ℝ (Fin 2)
 abbrev retainedCoreInteriorHalfSpaceProdModel := (𝓡 2).prod (𝓡∂ 1)
-abbrev RetInteriorDIC := (𝓡 2).prod 𝓘(ℝ)
-abbrev RetInteriorDIH := ModelProd RetainedCoreEuclideanTwoSpace (EuclideanHalfSpace 1)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -25,7 +25,7 @@ variable (hdim : Module.finrank ℝ E = 3) (hL : 0 < L) (hδ : ∀ i, 0 < precis
 variable (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph RetInteriorDIC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph SphereCylinderModel I ∞ (f i))
 local notation "RetInteriorDQ" => FiniteCapQuotient hL hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 
 include hs in
@@ -34,14 +34,14 @@ theorem finiteRetainedCoreInclusion_mfderiv_interior
     (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R) U)
     (p : retainedCore f R) (hp : p.val.val ∈ interior (cutCore f)) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-    let : ChartedSpace RetInteriorDIH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
+    let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
     let : ChartedSpace RetainedCoreEuclideanThreeSpace RetInteriorDQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     mfderiv retainedCoreInteriorHalfSpaceProdModel (𝓡 3) (finiteRetainedCoreInclusion hL hδ f hf hdisj R) p =
       (mfderiv I (𝓡 3) (finiteCoreInteriorMap hL hδ f (fun i => (hf i).injective) hdisj)
         (⟨p.val.val, hp⟩ : coreInteriorDomain f)).comp
         (mfderiv retainedCoreInteriorHalfSpaceProdModel I (retainedCoreDomainMap f R U hRet) p) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-  let : ChartedSpace RetInteriorDIH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
+  let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
   let : ChartedSpace RetainedCoreEuclideanThreeSpace RetInteriorDQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let V : Opens (retainedCore f R) :=
     ⟨{q | q.val.val ∈ interior (cutCore f)}, isOpen_interior.preimage (continuous_subtype_val.comp continuous_subtype_val)⟩

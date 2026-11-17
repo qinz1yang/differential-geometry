@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersAdapted
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HandleEndRim
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointLinks
 
 @[expose] public section
@@ -37,10 +38,6 @@ def sphereSeamFacesLinkW :
   sphereSeamFacesLink (sphereLabelledTubesW sphereJunctions)
 
 theorem sphereVertexLayer_image_W (k : Fin sphereVertexLayer.vertexCount) :
-    (sphereVertexLayer.vertex k).image = sphereSlimPieces.rowSet (sphereRowIndex k) :=
-  sphereVertexLayer_image (sphereLabelledTubesW sphereJunctions) k
-
-theorem sphereVertexLayer_image_W3 (k : Fin 3) :
     (sphereVertexLayer.vertex k).image = sphereSlimPieces.rowSet (sphereRowIndex k) :=
   sphereVertexLayer_image (sphereLabelledTubesW sphereJunctions) k
 
@@ -128,22 +125,12 @@ theorem sphereHandleEndLayer_handleFace (h : Fin 2) (b : Bool) :
     sphereHandleEndLayer.handleFace h b = sphereLabelFace (edgeEndLabel (h, b)) :=
   rfl
 
-theorem EdgeComponentsLink.component_endOfHandle_JOINT2 {W : CompactCarrier.{0}} {P : EdgeBundle W}
-    {M : EdgeComponentModels P} {H : EdgeLayer W} (L : EdgeComponentsLink P M H)
-    (h : Fin H.handleCount) (b : Bool) :
-    (L.endOfHandle h b).component = L.componentOfHandle h := by
-  refine Component.eq_of_mem (z := (L.endOfHandle h b).1)
-    (mem_connectedComponentIn (P.frontier_cbase_subset (L.endOfHandle h b).2)) ?_
-  change (M.endpointEquiv (L.handleEquiv h, b)).1 ∈ (M.componentEquiv (.inl (L.handleEquiv h))).1
-  rw [M.endpointEquiv_apply, ← M.intervalBase_range]
-  exact ⟨_, rfl⟩
-
 theorem range_sphereHandle_eq_wholeComponent (h : Fin 2) (b : Bool) :
     range (sphereEdgeLayer.handle h).map =
       sphereEdgeBundle.wholeComponent (sphereEdgeEndEquiv (h, b)).component := by
   rw [sphereEdgeLink.handle_whole h]
   exact congrArg sphereEdgeBundle.wholeComponent
-    (EdgeComponentsLink.component_endOfHandle_JOINT2 sphereEdgeLink h b).symm
+    (EdgeComponentsLink.component_endOfHandle sphereEdgeLink h b).symm
 
 theorem circRim_handle_iff (h : Fin 2) (b : Bool) {p : Circle × (ℝ × ℝ)} (hp : p.2 ∈ rimBox 2) :
     circRim (finTwoEquiv h) b p ∈ range (cycleS3Handle (finTwoEquiv h)).map ↔
@@ -179,7 +166,9 @@ theorem circRim_vertex_iff (h : Fin 2) (b : Bool) {p : Circle × (ℝ × ℝ)}
     (hp : p ∈ (sphereRimLayer.rimChart h b).source) :
     sphereRimLayer.rimChart h b p ∈ (sphereVertexLayer.vertex (sphereHandleEnd h b)).image ↔
       p.2.2 ≤ 0 := by
-  rw [sphereVertexLayer_image_W3,
+  rw [show (sphereVertexLayer.vertex (sphereHandleEnd h b)).image =
+      sphereSlimPieces.rowSet (sphereRowIndex (sphereHandleEnd h b)) from
+    sphereVertexLayer_image_W (k := (sphereHandleEnd h b : Fin sphereVertexLayer.vertexCount)),
     show sphereRowIndex (sphereHandleEnd h b) =
         sphereJointLabelledCompatibility.handleEndOwner h b from
       Equiv.apply_symm_apply _ _]
@@ -207,7 +196,10 @@ theorem sphereCoverLayer :
     obtain ⟨a, ha⟩ := mem_iUnion.1 hx
     rcases a with i | (_ | _)
     · refine Or.inl (Or.inl (Or.inl (mem_iUnion.2 ⟨sphereRowIndex.symm i, ?_⟩)))
-      rw [sphereVertexLayer_image_W3, Equiv.apply_symm_apply]
+      rw [show (sphereVertexLayer.vertex (sphereRowIndex.symm i)).image =
+          sphereSlimPieces.rowSet (sphereRowIndex (sphereRowIndex.symm i)) from
+        sphereVertexLayer_image_W (k := (sphereRowIndex.symm i : Fin sphereVertexLayer.vertexCount)),
+        Equiv.apply_symm_apply]
       exact ha
     · exact Or.inr ha
     · have he := sphereEdgeLink.iUnion_ranges_eq_edgePiece

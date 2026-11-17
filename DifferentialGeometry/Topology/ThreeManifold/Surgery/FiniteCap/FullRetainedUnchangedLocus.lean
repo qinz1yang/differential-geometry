@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapComponentIncidence
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
+public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreSmoothEmbedding
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.OriginalTubularEmbedding
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreDomainSmooth
@@ -16,9 +18,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev FullRetainedUnchangedLocus.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev FullRetainedUnchangedLocus.E2 := EuclideanSpace ℝ (Fin 2)
 abbrev FullRetainedUnchangedLocus.S2 := Metric.sphere (0 : FullRetainedUnchangedLocus.E3) 1
-abbrev FullRetainedUnchangedLocus.IC := (𝓡 2).prod 𝓘(ℝ)
 abbrev FullRetainedUnchangedLocus.halfSpaceProdModel := (𝓡 2).prod (𝓡∂ 1)
-abbrev FullRetainedUnchangedLocus.IH := ModelProd FullRetainedUnchangedLocus.E2 (EuclideanHalfSpace 1)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -27,14 +27,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   (f : ∀ i : ι, bufferedCylinder (precision i) → M)
   (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
   (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-  (hs : ∀ i, IsLocalDiffeomorph FullRetainedUnchangedLocus.IC I ∞ (f i))
+  (hs : ∀ i, IsLocalDiffeomorph SphereCylinderModel I ∞ (f i))
   (hδ1 : ∀ i, precision i < 1) (R : Set (ConnectedComponents (cutCore f))) (U : Opens M)
   (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R) U)
 local notation "Q" => FiniteCapQuotient hL hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 
 def FullRetainedUnchangedLocusGeometry : Prop :=
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-  let : ChartedSpace FullRetainedUnchangedLocus.IH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
+  let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
   let : IsManifold FullRetainedUnchangedLocus.halfSpaceProdModel ∞ (retainedCore f R) := retainedCore_isManifold I hdim hδ f hf hdisj R hs
   let : ChartedSpace FullRetainedUnchangedLocus.E3 Q := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ Q := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
@@ -54,7 +54,7 @@ def FullRetainedUnchangedLocusGeometry : Prop :=
 theorem fullRetainedUnchangedLocusGeometry [CompactSpace M] :
     FullRetainedUnchangedLocusGeometry I hdim hL hδ f hf hdisj hs hδ1 R U hRet := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-  let : ChartedSpace FullRetainedUnchangedLocus.IH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
+  let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
   let : IsManifold FullRetainedUnchangedLocus.halfSpaceProdModel ∞ (retainedCore f R) := retainedCore_isManifold I hdim hδ f hf hdisj R hs
   let : ChartedSpace FullRetainedUnchangedLocus.E3 Q := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ Q := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs

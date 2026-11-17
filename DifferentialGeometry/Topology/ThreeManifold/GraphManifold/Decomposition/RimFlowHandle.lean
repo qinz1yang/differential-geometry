@@ -16,11 +16,8 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-local instance diskCharts_GRIM : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
-  DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
-
-local instance diskSmooth_GRIM : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
-  DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
+attribute [local instance] DifferentialGeometry.Topology.ThreeManifold.GraphManifold.diskCharts
+attribute [local instance] DifferentialGeometry.Topology.ThreeManifold.GraphManifold.diskSmooth
 
 variable {E H Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]

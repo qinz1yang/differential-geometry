@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreCappedCollar
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
+public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreCappedInterior
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreMaps
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SelectedCoreSmoothManifolds
@@ -16,8 +18,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev FiniteEmbeddedE3 := EuclideanSpace ℝ (Fin 3)
 abbrev FiniteEmbeddedE2 := EuclideanSpace ℝ (Fin 2)
 abbrev finiteEmbeddedHalfSpaceProdModel := (𝓡 2).prod (𝓡∂ 1)
-abbrev FiniteEmbeddedIC := (𝓡 2).prod 𝓘(ℝ)
-abbrev FiniteEmbeddedIH := ModelProd FiniteEmbeddedE2 (EuclideanHalfSpace 1)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -26,16 +26,16 @@ variable (hdim : Module.finrank ℝ E = 3) (hL : 0 < L) (hδ : ∀ i, 0 < precis
 variable (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph FiniteEmbeddedIC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph SphereCylinderModel I ∞ (f i))
 local notation "FiniteEmbeddedQ" => FiniteCapQuotient hL hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 
 include hs in
 theorem finiteCoreInclusion_isSmoothEmbedding :
-    let : ChartedSpace FiniteEmbeddedIH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+    let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
     let : ChartedSpace FiniteEmbeddedE3 FiniteEmbeddedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     IsSmoothEmbedding finiteEmbeddedHalfSpaceProdModel (𝓡 3) ∞
       (finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj) := by
-  let : ChartedSpace FiniteEmbeddedIH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+  let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
   let : ChartedSpace FiniteEmbeddedE3 FiniteEmbeddedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   refine ⟨?_, (isClosedEmbedding_finiteCoreInclusion hL hδ f hf hdisj).isEmbedding⟩
   suffices h : IsImmersionOfComplement Unit finiteEmbeddedHalfSpaceProdModel (𝓡 3) ∞
@@ -60,13 +60,13 @@ theorem finiteCoreInclusion_isSmoothEmbedding :
 include hs in
 theorem finiteRetainedCoreInclusion_isSmoothEmbedding (R : Set (ConnectedComponents (cutCore f))) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-    let : ChartedSpace FiniteEmbeddedIH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
+    let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
     let : ChartedSpace FiniteEmbeddedE3 FiniteEmbeddedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     IsSmoothEmbedding finiteEmbeddedHalfSpaceProdModel (𝓡 3) ∞ (finiteRetainedCoreInclusion hL hδ f hf hdisj R) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-  let : ChartedSpace FiniteEmbeddedIH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+  let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
   let : IsManifold finiteEmbeddedHalfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
-  let : ChartedSpace FiniteEmbeddedIH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
+  let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
   let : ChartedSpace FiniteEmbeddedE3 FiniteEmbeddedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ FiniteEmbeddedQ := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
   have h : IsSmoothEmbedding finiteEmbeddedHalfSpaceProdModel (𝓡 3) ∞
@@ -80,7 +80,7 @@ theorem finiteRetainedCoreInclusion_isSmoothEmbedding (R : Set (ConnectedCompone
 include hs in
 theorem finiteDiscardedCoreInclusion_isSmoothEmbedding (R : Set (ConnectedComponents (cutCore f))) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-    let : ChartedSpace FiniteEmbeddedIH (discardedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj Rᶜ
+    let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (discardedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj Rᶜ
     let : ChartedSpace FiniteEmbeddedE3 FiniteEmbeddedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     IsSmoothEmbedding finiteEmbeddedHalfSpaceProdModel (𝓡 3) ∞
       (fun p : discardedCore f R => (finiteRetainedCoreInclusion hL hδ f hf hdisj Rᶜ p : finiteCapDiscarded hL hδ f hf hdisj R)) :=

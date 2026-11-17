@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.Attachment.RadialEmbedding
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
+public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
 public import DifferentialGeometry.Topology.Manifold.ImmersionEqualDimension
 public import DifferentialGeometry.Topology.Manifold.ImmersionLiftSource
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
@@ -20,8 +22,6 @@ abbrev CappedCollarE3 := EuclideanSpace ℝ (Fin 3)
 abbrev CappedCollarE2 := EuclideanSpace ℝ (Fin 2)
 abbrev CappedCollarS2 := Metric.sphere (0 : CappedCollarE3) 1
 abbrev cappedCollarHalfSpaceProdModel := (𝓡 2).prod (𝓡∂ 1)
-abbrev CappedCollarIC := (𝓡 2).prod 𝓘(ℝ)
-abbrev CappedCollarIH := ModelProd CappedCollarE2 (EuclideanHalfSpace 1)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -30,7 +30,7 @@ variable (hdim : Module.finrank ℝ E = 3) (hL : 0 < L) (hδ : ∀ i, 0 < precis
 variable (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph CappedCollarIC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph SphereCylinderModel I ∞ (f i))
 local notation "CoreCappedQ" => FiniteCapQuotient hL hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 
 include hs in
@@ -70,14 +70,14 @@ theorem finiteCoreInclusion_collar_isSmoothEmbedding (b : ι × Bool) :
 include hs in
 theorem finiteCoreInclusion_isImmersionAt_collar (b : ι × Bool)
     (q : CappedCollarS2 × Ico (0 : ℝ) (cuttingCollarWidth (precision b.1))) :
-    let : ChartedSpace CappedCollarIH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+    let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
     let : ChartedSpace CappedCollarE3 CoreCappedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     IsImmersionAtOfComplement Unit cappedCollarHalfSpaceProdModel (𝓡 3) ∞
       (finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj)
       (cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b q) := by
   let : ChartedSpace (EuclideanHalfSpace 1) (Ico (0 : ℝ) (cuttingCollarWidth (precision b.1))) :=
     halfClosedIntervalChartedSpace (cuttingCollarWidth_pos (hδ b.1))
-  let : ChartedSpace CappedCollarIH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+  let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
   let : IsManifold cappedCollarHalfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   let : ChartedSpace CappedCollarE3 CoreCappedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   have h := (finiteCoreInclusion_collar_isSmoothEmbedding I hdim hL hδ f hf hdisj hs b).isImmersion.isImmersionAt q

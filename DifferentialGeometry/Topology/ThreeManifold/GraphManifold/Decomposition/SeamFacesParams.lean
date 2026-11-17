@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Boundary.Model.NonemptyBoundaryH
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereSlimFaces
 public import DifferentialGeometry.Topology.Manifold.BoundaryFaceEmbedding
 public import DifferentialGeometry.Topology.Manifold.SmoothModelTransportSource
 
@@ -19,15 +20,8 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-local instance boundaryCharts_GSF {M : Type*} [TopologicalSpace M]
-    [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M] :
-    ChartedSpace (EuclideanSpace ℝ (Fin 2)) (BoundaryManifold (𝓡∂ 3) M) :=
-  BoundaryManifold.chartedSpace (I := 𝓡∂ 3)
-
-local instance boundarySmooth_GSF {M : Type*} [TopologicalSpace M]
-    [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M] :
-    IsManifold (𝓡 2) ∞ (BoundaryManifold (𝓡∂ 3) M) :=
-  BoundaryManifold.isManifold (I := 𝓡∂ 3)
+attribute [local instance] DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.boundaryCharts
+attribute [local instance] DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.boundarySmooth
 
 theorem isSmoothEmbedding_of_interior (W : CompactCarrier.{u}) {ES HS : Type*}
     [NormedAddCommGroup ES] [NormedSpace ℝ ES] [FiniteDimensional ℝ ES] [Nontrivial ES]

@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.Attachment.RadialCollarOrientation
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
+public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
 public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapLocalOrientations
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreSmoothEmbedding
@@ -32,8 +34,6 @@ abbrev FiniteCoreOrientationCoordinates.E2 := EuclideanSpace ℝ (Fin 2)
 private abbrev ER := FiniteCoreOrientationCoordinates.E2 × EuclideanSpace ℝ (Fin 1)
 abbrev FiniteCoreOrientationCoordinates.S2 := Metric.sphere (0 : FiniteCoreOrientationCoordinates.E3) 1
 abbrev FiniteCoreOrientationCoordinates.halfSpaceProdModel := (𝓡 2).prod (𝓡∂ 1)
-abbrev FiniteCoreOrientationCoordinates.IH := ModelProd FiniteCoreOrientationCoordinates.E2 (EuclideanHalfSpace 1)
-abbrev FiniteCoreOrientationCoordinates.IC := (𝓡 2).prod 𝓘(ℝ)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
@@ -42,7 +42,7 @@ variable (hdim : Module.finrank ℝ E = 3) (hL : 0 < L) (hδ : ∀ i, 0 < precis
 variable (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph FiniteCoreOrientationCoordinates.IC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph SphereCylinderModel I ∞ (f i))
 local notation "CoreCoordinateQ" => FiniteCapQuotient hL hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 
 def finiteCoreOldDomainOpens : Opens (cutCore f) :=
@@ -55,10 +55,10 @@ def finiteCoreOldLift : finiteCoreOldDomainOpens f → finiteCoreInteriorOpens h
 
 include hs in
 theorem finiteCoreOldLift_contMDiff :
-    let : ChartedSpace FiniteCoreOrientationCoordinates.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+    let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
     let : ChartedSpace FiniteCoreOrientationCoordinates.E3 CoreCoordinateQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     ContMDiff FiniteCoreOrientationCoordinates.halfSpaceProdModel (𝓡 3) ∞ (finiteCoreOldLift hL hδ f hf hdisj) := by
-  let : ChartedSpace FiniteCoreOrientationCoordinates.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+  let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
   let : ChartedSpace FiniteCoreOrientationCoordinates.E3 CoreCoordinateQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   apply (ContMDiff.subtypeVal_comp_iff (finiteCoreInteriorOpens hL hδ f hf hdisj)
     (finiteCoreOldLift hL hδ f hf hdisj)).mp
@@ -79,13 +79,13 @@ theorem finiteCoreOldLift_ambient_coordinate :
   exact congrArg Subtype.val hx
 
 theorem finiteCoreOldLift_ambient_mfderiv (p : finiteCoreOldDomainOpens f) :
-    let : ChartedSpace FiniteCoreOrientationCoordinates.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+    let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
     let : ChartedSpace FiniteCoreOrientationCoordinates.E3 CoreCoordinateQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     mfderiv FiniteCoreOrientationCoordinates.halfSpaceProdModel I (Subtype.val : cutCore f → M) p.val =
       (mfderiv (𝓡 3) I (finiteOldAmbientCoordinateMap I hdim hL hδ f hf hdisj hs)
         (finiteCoreOldLift hL hδ f hf hdisj p)).comp
       (mfderiv FiniteCoreOrientationCoordinates.halfSpaceProdModel (𝓡 3) (finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj) p.val) := by
-  let : ChartedSpace FiniteCoreOrientationCoordinates.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+  let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
   let : ChartedSpace FiniteCoreOrientationCoordinates.E3 CoreCoordinateQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let K := finiteCoreOldDomainOpens f
   let O := finiteCoreInteriorOpens hL hδ f hf hdisj
@@ -126,7 +126,7 @@ theorem finiteCoreCollarLift_contMDiff (b : ι × Bool) :
     let : ChartedSpace FiniteCoreOrientationCoordinates.E3 CoreCoordinateQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     ContMDiff FiniteCoreOrientationCoordinates.halfSpaceProdModel (𝓡 3) ∞ (finiteCoreCollarLift hL hδ f hf hdisj b) := by
   let := halfClosedIntervalChartedSpace (cuttingCollarWidth_pos (hδ b.1))
-  let : ChartedSpace FiniteCoreOrientationCoordinates.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+  let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
   let : ChartedSpace FiniteCoreOrientationCoordinates.E3 CoreCoordinateQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   apply (ContMDiff.subtypeVal_comp_iff (finiteCapNeighborhoodOpens hL hδ f hf hdisj b)
     (finiteCoreCollarLift hL hδ f hf hdisj b)).mp
@@ -144,7 +144,7 @@ theorem finiteCoreCollarLift_radial_coordinate (b : ι × Bool) :
 theorem finiteCoreCollarLift_radial_mfderiv (b : ι × Bool)
     (q : FiniteCoreOrientationCoordinates.S2 × Ico (0 : ℝ) (cuttingCollarWidth (precision b.1))) :
     letI := halfClosedIntervalChartedSpace (cuttingCollarWidth_pos (hδ b.1))
-    let : ChartedSpace FiniteCoreOrientationCoordinates.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+    let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
     let : ChartedSpace FiniteCoreOrientationCoordinates.E3 CoreCoordinateQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     mfderiv FiniteCoreOrientationCoordinates.halfSpaceProdModel (𝓡 3) (radialCollarOrientationMap L (cuttingCollarWidth (precision b.1))) q =
       (mfderiv (𝓡 3) (𝓡 3) (finiteCapRadialCoordinateMap I hdim hL hδ f hf hdisj hs b)
@@ -153,7 +153,7 @@ theorem finiteCoreCollarLift_radial_mfderiv (b : ι × Bool)
         (cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b q)).comp
        (mfderiv FiniteCoreOrientationCoordinates.halfSpaceProdModel FiniteCoreOrientationCoordinates.halfSpaceProdModel (cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b) q)) := by
   let := halfClosedIntervalChartedSpace (cuttingCollarWidth_pos (hδ b.1))
-  let : ChartedSpace FiniteCoreOrientationCoordinates.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+  let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
   let : ChartedSpace FiniteCoreOrientationCoordinates.E3 CoreCoordinateQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let N := finiteCapNeighborhoodOpens hL hδ f hf hdisj b
   let j := finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj

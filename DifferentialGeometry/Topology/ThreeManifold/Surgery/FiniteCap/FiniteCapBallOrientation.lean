@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.ClosedBallOrientation
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
+public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreOrientation
 import all DifferentialGeometry.Topology.Manifold.Attachment.RadialCollarOrientation
 import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingCollarOrientation
@@ -20,9 +22,7 @@ abbrev FiniteCapBallOrientation.Ball (L : ℝ) := {x : FiniteCapBallOrientation.
 abbrev FiniteCapBallOrientation.E2 := EuclideanSpace ℝ (Fin 2)
 private abbrev ER := FiniteCapBallOrientation.E2 × EuclideanSpace ℝ (Fin 1)
 abbrev FiniteCapBallOrientation.halfSpaceProdModel := (𝓡 2).prod (𝓡∂ 1)
-abbrev FiniteCapBallOrientation.IH := ModelProd FiniteCapBallOrientation.E2 (EuclideanHalfSpace 1)
 abbrev FiniteCapBallOrientation.S2 := Metric.sphere (0 : FiniteCapBallOrientation.E3) 1
-abbrev FiniteCapBallOrientation.IC := (𝓡 2).prod 𝓘(ℝ)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
@@ -31,7 +31,7 @@ variable (hdim : Module.finrank ℝ E = 3) (hL : 0 < L) (hδ : ∀ i, 0 < precis
 variable (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph FiniteCapBallOrientation.IC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph SphereCylinderModel I ∞ (f i))
 local notation "OrientedQ" => FiniteCapQuotient hL hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 
 private theorem cap_radial_mfderiv (b : ι × Bool) (x : FiniteCapBallOrientation.Ball L) :
@@ -70,7 +70,7 @@ private theorem cap_radial_mfderiv (b : ι × Bool) (x : FiniteCapBallOrientatio
 theorem exists_finiteCapSmoothOrientation_preserving_core_and_caps (o : SmoothOrientation I M) :
     letI := closedBallChartedSpace hL
     letI := closedBall_isManifold hL
-    let : ChartedSpace FiniteCapBallOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+    let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
     let : IsManifold FiniteCapBallOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     let : ChartedSpace FiniteCapBallOrientation.E3 OrientedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ OrientedQ := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
@@ -101,7 +101,7 @@ theorem exists_finiteCapSmoothOrientation_preserving_core_and_caps (o : SmoothOr
                 oQ.val (finiteCapInclusion hL hδ f (fun i => (hf i).injective) hdisj ⟨b, x⟩) := by
   let := closedBallChartedSpace hL
   let := closedBall_isManifold hL
-  let : ChartedSpace FiniteCapBallOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+  let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
   let : IsManifold FiniteCapBallOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   let : ChartedSpace FiniteCapBallOrientation.E3 OrientedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ OrientedQ := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs

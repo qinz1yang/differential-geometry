@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.HalfClosedIntervalInclusion
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
+public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreCollarLocalDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreMaps
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SelectedCoreSmoothManifolds
@@ -32,8 +34,6 @@ abbrev RetCollarE3 := EuclideanSpace ℝ (Fin 3)
 abbrev RetCollarE2 := EuclideanSpace ℝ (Fin 2)
 abbrev RetCollarS2 := Metric.sphere (0 : RetCollarE3) 1
 abbrev retainedCoreCollarHalfSpaceProdModel := (𝓡 2).prod (𝓡∂ 1)
-abbrev RetCollarIC := (𝓡 2).prod 𝓘(ℝ)
-abbrev RetCollarIH := ModelProd RetCollarE2 (EuclideanHalfSpace 1)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -42,7 +42,7 @@ variable (hdim : Module.finrank ℝ E = 3) (hL : 0 < L) (hδ : ∀ i, 0 < precis
 variable (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph RetCollarIC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph SphereCylinderModel I ∞ (f i))
 variable (R : Set (ConnectedComponents (cutCore f)))
 variable (b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R})
 variable (hB : 0 < B) (hfit : B ≤ cuttingCollarWidth (precision b.val.1))
@@ -51,13 +51,13 @@ include hs in
 theorem finiteRetainedCollarCoreMap_contMDiff :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
     let : ChartedSpace (EuclideanHalfSpace 1) (Ico (0 : ℝ) B) := halfClosedIntervalChartedSpace hB
-    let : ChartedSpace RetCollarIH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
+    let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
     ContMDiff retainedCoreCollarHalfSpaceProdModel retainedCoreCollarHalfSpaceProdModel ∞ (finiteRetainedCollarCoreMap hL hδ f hf hdisj R b hfit) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
   let : ChartedSpace (EuclideanHalfSpace 1) (Ico (0 : ℝ) B) := halfClosedIntervalChartedSpace hB
   let : ChartedSpace (EuclideanHalfSpace 1) (Ico (0 : ℝ) (cuttingCollarWidth (precision b.val.1))) :=
     halfClosedIntervalChartedSpace (cuttingCollarWidth_pos (hδ b.val.1))
-  let : ChartedSpace RetCollarIH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+  let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
   let : IsManifold retainedCoreCollarHalfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   let j : Ico (0 : ℝ) B → Ico (0 : ℝ) (cuttingCollarWidth (precision b.val.1)) :=
     fun q => ⟨q.val, q.property.1, q.property.2.trans_le hfit⟩
@@ -76,7 +76,7 @@ theorem finiteRetainedCollarCoreMap_mfderiv_bijective
     (q : RetCollarS2 × Ico (0 : ℝ) B) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
     let : ChartedSpace (EuclideanHalfSpace 1) (Ico (0 : ℝ) B) := halfClosedIntervalChartedSpace hB
-    let : ChartedSpace RetCollarIH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
+    let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
     Bijective (mfderiv retainedCoreCollarHalfSpaceProdModel retainedCoreCollarHalfSpaceProdModel (finiteRetainedCollarCoreMap hL hδ f hf hdisj R b hfit) q) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
   let : ChartedSpace (EuclideanHalfSpace 1) (Ico (0 : ℝ) B) := halfClosedIntervalChartedSpace hB
@@ -84,9 +84,9 @@ theorem finiteRetainedCollarCoreMap_mfderiv_bijective
   let hW := cuttingCollarWidth_pos (hδ b.val.1)
   let : ChartedSpace (EuclideanHalfSpace 1) (Ico (0 : ℝ) (cuttingCollarWidth (precision b.val.1))) := halfClosedIntervalChartedSpace hW
   let : IsManifold (𝓡∂ 1) ∞ (Ico (0 : ℝ) (cuttingCollarWidth (precision b.val.1))) := halfClosedInterval_isManifold hW
-  let : ChartedSpace RetCollarIH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+  let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
   let : IsManifold retainedCoreCollarHalfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
-  let : ChartedSpace RetCollarIH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
+  let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
   let j : Ico (0 : ℝ) B → Ico (0 : ℝ) (cuttingCollarWidth (precision b.val.1)) :=
     fun p => ⟨p.val, p.property.1, p.property.2.trans_le hfit⟩
   let J := Prod.map (id : RetCollarS2 → RetCollarS2) j

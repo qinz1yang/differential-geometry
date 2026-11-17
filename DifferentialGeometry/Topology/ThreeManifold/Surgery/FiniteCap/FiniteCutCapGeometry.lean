@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Boundary.Model.NonemptyBoundaryH
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
+public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapBallSmooth
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapDecomposition
@@ -42,14 +44,12 @@ abbrev FiniteCutCapGeometry.Ball (L : ℝ) := {x : FiniteCutCapGeometry.E3 // �
 abbrev FiniteCutCapGeometry.E2 := EuclideanSpace ℝ (Fin 2)
 private abbrev ER := FiniteCutCapGeometry.E2 × EuclideanSpace ℝ (Fin 1)
 abbrev FiniteCutCapGeometry.halfSpaceProdModel := (𝓡 2).prod (𝓡∂ 1)
-abbrev FiniteCutCapGeometry.IH := ModelProd FiniteCutCapGeometry.E2 (EuclideanHalfSpace 1)
 abbrev FiniteCutCapGeometry.S2 := Metric.sphere (0 : FiniteCutCapGeometry.E3) 1
-abbrev FiniteCutCapGeometry.IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : HasSmoothBoundary ER FiniteCutCapGeometry.IH FiniteCutCapGeometry.halfSpaceProdModel := productHalfSpaceBoundaryModel
+private local instance : HasSmoothBoundary ER DifferentialGeometry.Manifold.ProdModel FiniteCutCapGeometry.halfSpaceProdModel := productHalfSpaceBoundaryModel
 private local instance : Nonempty (HasSmoothBoundary.boundaryH FiniteCutCapGeometry.halfSpaceProdModel) := show Nonempty FiniteCutCapGeometry.E2 from inferInstance
-private local instance {X : Type*} [TopologicalSpace X] [ChartedSpace FiniteCutCapGeometry.IH X] [IsManifold FiniteCutCapGeometry.halfSpaceProdModel ∞ X] :
+private local instance {X : Type*} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Manifold.ProdModel X] [IsManifold FiniteCutCapGeometry.halfSpaceProdModel ∞ X] :
     ChartedSpace FiniteCutCapGeometry.E2 (BoundaryManifold FiniteCutCapGeometry.halfSpaceProdModel X) := BoundaryManifold.chartedSpace (I := FiniteCutCapGeometry.halfSpaceProdModel)
-private local instance {X : Type*} [TopologicalSpace X] [ChartedSpace FiniteCutCapGeometry.IH X] [IsManifold FiniteCutCapGeometry.halfSpaceProdModel ∞ X] :
+private local instance {X : Type*} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Manifold.ProdModel X] [IsManifold FiniteCutCapGeometry.halfSpaceProdModel ∞ X] :
     IsManifold (𝓡 2) ∞ (BoundaryManifold FiniteCutCapGeometry.halfSpaceProdModel X) := BoundaryManifold.isManifold (I := FiniteCutCapGeometry.halfSpaceProdModel)
 local instance FiniteCutCapGeometry.instChartedSpaceE2BoundaryManifoldEuclideanSpaceRealFinOfNatNatEuclideanHalfSpaceModelWithCornersEuclideanHalfSpaceOfIsManifoldSomeENatTop {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace 3) X] [IsManifold (𝓡∂ 3) ∞ X] :
     ChartedSpace FiniteCutCapGeometry.E2 (BoundaryManifold (𝓡∂ 3) X) := BoundaryManifold.chartedSpace (I := 𝓡∂ 3)
@@ -64,7 +64,7 @@ variable (hdim : Module.finrank ℝ E = 3) (hL : 0 < L) (hδ : ∀ i, 0 < precis
 variable (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph FiniteCutCapGeometry.IC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph SphereCylinderModel I ∞ (f i))
 local notation "Q" => FiniteCapQuotient hL hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 
 def FiniteCutCapGeometry (hδ1 : ∀ i, precision i < 1)
@@ -72,11 +72,11 @@ def FiniteCutCapGeometry (hδ1 : ∀ i, precision i < 1)
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
     letI := closedBallChartedSpace hL
     letI := closedBall_isManifold hL
-    let : ChartedSpace FiniteCutCapGeometry.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+    let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
     let : IsManifold FiniteCutCapGeometry.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
-    let : ChartedSpace FiniteCutCapGeometry.IH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
+    let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
     let : IsManifold FiniteCutCapGeometry.halfSpaceProdModel ∞ (retainedCore f R) := retainedCore_isManifold I hdim hδ f hf hdisj R hs
-    let : ChartedSpace FiniteCutCapGeometry.IH (retainedCore f Rᶜ) := retainedCoreChartedSpace I hdim hδ f hf hdisj Rᶜ
+    let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (retainedCore f Rᶜ) := retainedCoreChartedSpace I hdim hδ f hf hdisj Rᶜ
     let : IsManifold FiniteCutCapGeometry.halfSpaceProdModel ∞ (retainedCore f Rᶜ) := retainedCore_isManifold I hdim hδ f hf hdisj Rᶜ hs
     let : ChartedSpace FiniteCutCapGeometry.E3 Q := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ Q := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
@@ -124,11 +124,11 @@ theorem finiteCutCapGeometry [CompactSpace M] [Nonempty M]
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
   let := closedBallChartedSpace hL
   let := closedBall_isManifold hL
-  let : ChartedSpace FiniteCutCapGeometry.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+  let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
   let : IsManifold FiniteCutCapGeometry.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
-  let : ChartedSpace FiniteCutCapGeometry.IH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
+  let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
   let : IsManifold FiniteCutCapGeometry.halfSpaceProdModel ∞ (retainedCore f R) := retainedCore_isManifold I hdim hδ f hf hdisj R hs
-  let : ChartedSpace FiniteCutCapGeometry.IH (retainedCore f Rᶜ) := retainedCoreChartedSpace I hdim hδ f hf hdisj Rᶜ
+  let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (retainedCore f Rᶜ) := retainedCoreChartedSpace I hdim hδ f hf hdisj Rᶜ
   let : IsManifold FiniteCutCapGeometry.halfSpaceProdModel ∞ (retainedCore f Rᶜ) := retainedCore_isManifold I hdim hδ f hf hdisj Rᶜ hs
   let : ChartedSpace FiniteCutCapGeometry.E3 Q := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ Q := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
