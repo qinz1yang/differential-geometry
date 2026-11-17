@@ -10,6 +10,7 @@ public import DifferentialGeometry.Geometry.Metric.Collar.TransverseShortcuts
 public import DifferentialGeometry.Analysis.Pinching.Admissible
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornIntrinsic
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornRadial
+public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornBarrier
 
 @[expose] public section
 
@@ -1324,7 +1325,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finite_horn_two_sca
     ∃ c C : ℝ, 0 < c ∧ c ≤ C ∧ ∀ᶠ i in Filter.atTop,
       c ≤ metricScalarAt g (ray.point (d i)) * d i ^ 2 ∧
       metricScalarAt g (ray.point (d i)) * d i ^ 2 ≤ C :=
-  finite_horn_two_scale_comparison_of_upper_bound H ray d hd hzero hupper.upper
+  twoScale_comparison_of_upper_bound H ray d hd hzero hupper.upper
 
 structure ConeFlowLimit (X : FlowSequence.{u}) where
   delta : ℝ

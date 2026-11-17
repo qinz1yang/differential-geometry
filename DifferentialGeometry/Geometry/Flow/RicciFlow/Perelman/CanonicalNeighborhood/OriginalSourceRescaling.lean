@@ -4,6 +4,8 @@ public import Mathlib.Order.Filter.Finite
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.LocalInverseCapture
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornRescaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornScalar
+public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
+public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornBarrier
 
 @[expose] public section
 
@@ -46,7 +48,7 @@ theorem RealizedFiniteHorn.exists_original_source_rescaled_ball_capture
                 (scaleMetric (metricScalarAt H.metric (ray.point (d i))) hQ
                   ((X.term (H.subseq j)).S.base.metric 0))
                 (H.maps j (ray.point (d i))) (R / 4)) := by
-  obtain ⟨c, hc, hlower⟩ := Geometry.Neck.FiniteHorn.finite_horn_two_scale_lower_bound H.horn ray d hd hzero
+  obtain ⟨c, hc, hlower⟩ := Geometry.Neck.FiniteHorn.twoScale_lower_bound H.horn ray d hd hzero
   let R := Real.sqrt c / 4
   have hR : 0 < R := div_pos (Real.sqrt_pos.mpr hc) (by norm_num)
   have hscalar := ray.metricScalarAt_tendsto_atTop H.horn (Eventually.of_forall hd) hzero

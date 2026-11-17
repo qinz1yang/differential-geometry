@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornAnnulusCompactness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornRayUniqueness
+public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornBarrier
 
 @[expose] public section
 
@@ -51,7 +52,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_completi
         (∀ s, f s ∈ closure ((fun y : W => (y : UniformSpace.Completion W)) '' H.subend i)) →
         (∀ s t, dist (f s) (f t) = r * dist s t) →
         ∀ s : Icc (0 : ℝ) 1, 0 < (s : ℝ) → f s = (a.point (r * s) : UniformSpace.Completion W) := by
-  obtain ⟨d, hd, hunique⟩ := Geometry.Neck.FiniteHorn.finiteHorn_endRay_unique_inward g H
+  obtain ⟨d, hd, hunique⟩ := Geometry.Neck.FiniteHorn.endRay_unique_inward g H
   refine ⟨d, hd, ?_⟩
   intro a r hr hrd i f hf0 hf1 hfK hfDist
   obtain ⟨b, hbLength, hbEnd, hbPoint⟩ :=

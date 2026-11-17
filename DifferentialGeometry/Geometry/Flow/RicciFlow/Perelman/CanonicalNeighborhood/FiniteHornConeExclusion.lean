@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.LocalConeHomeomorphism
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.OriginalSourceNormalizedLimit
 public import DifferentialGeometry.Analysis.Pinching.Admissible
+public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornBarrier
 
 @[expose] public section
 

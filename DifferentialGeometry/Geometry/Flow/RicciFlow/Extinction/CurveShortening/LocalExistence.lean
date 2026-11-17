@@ -299,12 +299,6 @@ def geometricSolutionGaugeNormalization
       CurveMap.IsSolutionOn (I := I) (fun z t => c (φ.map t z) t) B.family.metric
         (Icc s (s + τ))
 
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
-  [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [SigmaCompactSpace M] t2M compactM nonemptyM hBoundary in
-theorem exists_mem_Ico_of_lt {c d : ℝ} (h : c < d) : ∃ t₀, t₀ ∈ Ico c d :=
-  ⟨c, le_rfl, h⟩
-
 omit [CompleteSpace E] [SigmaCompactSpace M] t2M compactM nonemptyM hBoundary in
 theorem curveShorteningLocalExistence_of_isEmpty [IsEmpty M]
     (B : SmoothMetricWindow (I := I) (M := M) D a b) :

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EscapeFiniteHornLimitRealization
 public import DifferentialGeometry.Geometry.Curvature.HighCurvatureModelWitnesses
+public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornBarrier
 
 @[expose] public section
 
@@ -155,7 +156,7 @@ theorem exists_twoScaleComparison_of_hornOnLimit {X : FlowSequence.{u}} {L : Che
     ∃ c C : ℝ, 0 < c ∧ c ≤ C ∧ ∀ᶠ i in Filter.atTop,
       c ≤ metricScalarAt L.metric (K.horn.axial.point (K.radii i)) * K.radii i ^ 2 ∧
       metricScalarAt L.metric (K.horn.axial.point (K.radii i)) * K.radii i ^ 2 ≤ C :=
-  finite_horn_two_scale_comparison_of_upper_bound K.horn K.horn.axial K.radii
+  twoScale_comparison_of_upper_bound K.horn K.horn.axial K.radii
     K.radii_mem K.radii_zero K.curvatureUpper.upper
 
 theorem exists_hornBarriers_of_hornOnLimit {X : FlowSequence.{u}} {L : CheegerGromovLimit X}

@@ -289,6 +289,72 @@ theorem exists_finiteHorn_collar_depth_eq_of_le {g : SmoothRiemannianMetric Topo
   exact ⟨cyl, F, p, hcenter, hcross, Set.Subset.trans hsource hsource', hQ,
     ⟨Metric.Comparison.MetricComparisonOn.mono cmp hsource le_rfl le_rfl⟩⟩
 
+omit [SigmaCompactSpace W] in
+theorem rescaled_distance_eq_radial_scale_mul
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : FiniteHorn g) {Q r : ℝ}
+    (hQ : 0 < Q) (hr : 0 < r) (x y : W) :
+    Metric.metricDistance (scaleMetric Q hQ g) x y =
+      Real.sqrt (Q * r ^ 2) * (dist x y / r) := by
+  rw [Metric.metricDistance, edistOf_scale, ENNReal.toReal_mul,
+    ENNReal.toReal_ofReal (Real.sqrt_nonneg Q)]
+  change Real.sqrt Q * Metric.metricDistance g x y = _
+  rw [← H.intrinsic, Real.sqrt_mul hQ.le, Real.sqrt_sq hr.le]
+  field_simp
+
+omit [SigmaCompactSpace W] in
+theorem rescaled_distance_to_ray_le_of_radial_le
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
+    {Q r b : ℝ} (hQ : 0 < Q) (hr : r ∈ Ioc 0 ray.length) (w : W)
+    (hw : dist (w : UniformSpace.Completion W) H.endpoint / r ≤ b) :
+    Metric.metricDistance (scaleMetric Q hQ g) (ray.point r) w ≤
+      (1 + b) * Real.sqrt (Q * r ^ 2) := by
+  have hrad : dist (w : UniformSpace.Completion W) H.endpoint ≤ b * r :=
+    (div_le_iff₀ hr.1).mp hw
+  have ht := dist_triangle (ray.point r : UniformSpace.Completion W) H.endpoint
+    (w : UniformSpace.Completion W)
+  rw [UniformSpace.Completion.dist_eq, ray.radial r hr,
+    dist_comm H.endpoint (w : UniformSpace.Completion W)] at ht
+  have hbound : dist (ray.point r) w / r ≤ 1 + b := by
+    rw [div_le_iff₀ hr.1]
+    nlinarith
+  rw [rescaled_distance_eq_radial_scale_mul H hQ hr.1]
+  simpa only [mul_comm] using
+    mul_le_mul_of_nonneg_left hbound (Real.sqrt_nonneg (Q * r ^ 2))
+
+omit [SigmaCompactSpace W] in
+theorem radial_ratio_sub_one_le_rescaled_distance
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
+    {Q r : ℝ} (hQ : 0 < Q) (hr : r ∈ Ioc 0 ray.length) (w : W) :
+    |dist (w : UniformSpace.Completion W) H.endpoint / r - 1| ≤
+      Metric.metricDistance (scaleMetric Q hQ g) (ray.point r) w / Real.sqrt (Q * r ^ 2) := by
+  have hroot : 0 < Real.sqrt (Q * r ^ 2) := Real.sqrt_pos.mpr (mul_pos hQ (sq_pos_of_pos hr.1))
+  have ht := abs_dist_sub_le (w : UniformSpace.Completion W)
+    (ray.point r : UniformSpace.Completion W) H.endpoint
+  rw [UniformSpace.Completion.dist_eq, ray.radial r hr, dist_comm w (ray.point r)] at ht
+  rw [rescaled_distance_eq_radial_scale_mul H hQ hr.1,
+    mul_div_cancel_left₀ _ hroot.ne']
+  rw [show dist (w : UniformSpace.Completion W) H.endpoint / r - 1 =
+    (dist (w : UniformSpace.Completion W) H.endpoint - r) / r by
+      field_simp [hr.1.ne'],
+    abs_div, abs_of_pos hr.1]
+  exact div_le_div_of_nonneg_right ht hr.1.le
+
+omit [SigmaCompactSpace W] in
+theorem radial_ratio_mem_Ioo_of_rescaled_distance_lt
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
+    {Q r c η : ℝ} (hQ : 0 < Q) (hr : r ∈ Ioc 0 ray.length)
+    (hη : 0 < η) (hlower : c ≤ Q * r ^ 2) (w : W)
+    (hw : Metric.metricDistance (scaleMetric Q hQ g) (ray.point r) w < η * Real.sqrt c) :
+    dist (w : UniformSpace.Completion W) H.endpoint / r ∈ Ioo (1 - η) (1 + η) := by
+  have hroot : 0 < Real.sqrt (Q * r ^ 2) := Real.sqrt_pos.mpr (mul_pos hQ (sq_pos_of_pos hr.1))
+  have hsmall : Metric.metricDistance (scaleMetric Q hQ g) (ray.point r) w /
+      Real.sqrt (Q * r ^ 2) < η := by
+    rw [div_lt_iff₀ hroot]
+    exact hw.trans_le (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hlower) hη.le)
+  have h := (radial_ratio_sub_one_le_rescaled_distance H ray hQ hr w).trans_lt hsmall
+  obtain ⟨hlo, hhi⟩ := abs_lt.mp h
+  exact ⟨by linarith, by linarith⟩
+
 end FiniteHorn
 
 omit [SigmaCompactSpace W] in

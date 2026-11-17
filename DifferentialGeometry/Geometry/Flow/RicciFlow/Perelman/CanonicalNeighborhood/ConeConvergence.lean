@@ -111,7 +111,7 @@ theorem EndAngles.classOf_eq_of_common_point {g : SmoothRiemannianMetric Topolog
     (angles : EndAngles H) :
     ∃ d : ℝ, 0 < d ∧ ∀ a b : EndRay H.endpoint, ∀ t : ℝ, 0 < t → t < min a.length d →
       t ≤ b.length → a.point t = b.point t → angles.classOf a = angles.classOf b := by
-  obtain ⟨d, hd, hunique⟩ := finiteHorn_endRay_unique_inward g H
+  obtain ⟨d, hd, hunique⟩ := endRay_unique_inward g H
   refine ⟨d, hd, ?_⟩
   intro a b t ht htd htb hcontact
   refine (EndAngles.classOf_eq_iff_eventuallyEqual angles a b).mpr ⟨t, ht, ?_, ?_⟩
