@@ -18,6 +18,7 @@ open scoped EuclideanSpace
 namespace DifferentialGeometry.Geometry.Metric
 
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Collapse
 
 universe u v
 
@@ -121,5 +122,20 @@ theorem lengthMetric_normalizedHausdorffMeasure_firstVolumeScale
       ENNReal.ofReal (w * DifferentialGeometry.Geometry.Collapse.firstVolumeScale g p w ^ 3) := by
   rw [lengthMetric_normalizedHausdorffMeasure_three_eq_riemannianVolumeMeasure g hdim]
   exact DifferentialGeometry.Geometry.Collapse.ballVolume_firstVolumeScale g hdim p hw hwc
+
+
+theorem ofReal_mul_firstVolumeScale_le_of_curvatureRadius_bound {E : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
+    (g : SmoothRiemannianMetric I M) (p : M) {n w' : ℝ} (hn : 0 < n)
+    (hstand : ENNReal.ofReal (2 * n * firstVolumeScale g p n⁻¹) < curvatureRadius g p)
+    (hwn : n⁻¹ ≤ w') :
+    ENNReal.ofReal (n * firstVolumeScale g p w') < curvatureRadius g p := by
+  have hle := firstVolumeScale_anti_of_le g p (inv_pos.mpr hn) hwn
+  have h0 := firstVolumeScale_nonneg g p w'
+  refine (ENNReal.ofReal_le_ofReal ?_).trans_lt hstand
+  nlinarith
 
 end DifferentialGeometry.Geometry.Metric

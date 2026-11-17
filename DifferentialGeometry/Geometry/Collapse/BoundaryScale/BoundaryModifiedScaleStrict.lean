@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBindings
+public import DifferentialGeometry.Topology.MetricSpace.LipschitzEnvelope
 
 @[expose] public section
 
@@ -30,10 +31,12 @@ theorem exists_smooth_scale_of_envelope_strict (W : CompactCarrier.{u})
         ENNReal.ofReal (Λ / 2) * riemannianEDistOf g x y) ∧
       ∀ p, l p ≤ f p ∧ f p ≤ u p := by
     let := inducedMetricSpace g
-    obtain ⟨f, hflip, hlf⟩ :=
-      exists_lipschitz_between_of_envelope
-        (div_nonneg hΛ.le (by norm_num : (0 : ℝ) ≤ 2)) henv
-    refine ⟨f, hflip.continuous, fun x y => ?_, hlf⟩
+    obtain ⟨f, hflip, hlf, huf⟩ :=
+      (Metric.exists_lipschitzWith_between_iff (Real.toNNReal (Λ / 2)) l u).mpr (by
+        intro p q
+        simpa only [Real.coe_toNNReal (Λ / 2) (by positivity : (0 : ℝ) ≤ Λ / 2),
+          inducedMetricSpace_dist g] using henv p q)
+    refine ⟨f, hflip.continuous, fun x y => ?_, fun p => ⟨hlf p, huf p⟩⟩
     have h := hflip.edist_le_mul x y
     rw [edist_dist, Real.dist_eq] at h
     exact h

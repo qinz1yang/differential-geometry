@@ -102,4 +102,10 @@ theorem curvatureRadius_eq_top_iff [ConnectedSpace M]
     · rw [← ENNReal.ofReal_coe_nnreal]
       exact ENNReal.ofReal_le_ofReal (by linarith)
 
+omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
+theorem curvatureRadius_ne_top_of_not_sectionalBoundedBelow [ConnectedSpace M]
+    {g : SmoothRiemannianMetric I M} (hneg : ¬ SectionalBoundedBelow g 0) (p : M) :
+    curvatureRadius g p ≠ ⊤ :=
+  fun htop => hneg ((curvatureRadius_eq_top_iff p).mp htop)
+
 end DifferentialGeometry.Geometry.Riemannian

@@ -9266,6 +9266,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.ExponentialDensity
 public import DifferentialGeometry.Geometry.Comparison.Volume.Family.EarlySlabVolume
 public import DifferentialGeometry.Geometry.Comparison.Volume.Family.ParameterControl
 public import DifferentialGeometry.Geometry.Comparison.Volume.Family.SmallBall
+public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingAttainment
 public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 public import DifferentialGeometry.Geometry.Comparison.Volume.FirstScaleStrictAnti
 public import DifferentialGeometry.Geometry.Comparison.Volume.FlatNoncollapsed
@@ -10159,6 +10160,8 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureProfiles
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Balls
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Basic
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Convergence
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Covering
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.NegativePlane
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Restriction
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Stability
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale

@@ -3,6 +3,9 @@ module
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarBalls
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarLocalization
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightOnePoint
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Balls
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.NegativePlane
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
 
 @[expose] public section
 
@@ -78,17 +81,6 @@ theorem NearlyCuspidalBoundary.one_le_curvatureRadius_of_distanceToBoundary_le_t
   change (halfSpaceOneLift z).val 0 ≤ 96
   rw [halfSpaceOneLift_val_zero, max_eq_left hz0]
   linarith
-
-theorem halfSpaceOneLift_one_mem_cuspDomain (x : Topology.Torus) :
-    ((x, halfSpaceOneLift 1) : CuspHalfSpace) ∈ cuspDomain ∧
-      ((x, halfSpaceOneLift 1) : CuspHalfSpace).2.val 0 ≤ 98 := by
-  have h1 : ((x, halfSpaceOneLift 1) : CuspHalfSpace).2.val 0 = 1 := by
-    change (halfSpaceOneLift 1).val 0 = 1
-    rw [halfSpaceOneLift_val_zero, max_eq_left zero_le_one]
-  refine ⟨?_, by rw [h1]; norm_num⟩
-  change ((x, halfSpaceOneLift 1) : CuspHalfSpace).2.val 0 < cuspDepth
-  rw [h1]
-  norm_num [cuspDepth]
 
 theorem NearlyCuspidalBoundary.curvatureRadius_le_distanceToBoundary_add_three_of_pinching
     (B : NearlyCuspidalBoundary W g K δ) (hδ : δ ≤ 1 / 100)

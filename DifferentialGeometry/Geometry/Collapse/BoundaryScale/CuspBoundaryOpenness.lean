@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.Inverse.HalfSpaceLocalOnto
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
 
 @[expose] public section
 
@@ -16,17 +17,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-theorem isInteriorPoint_iff_extChartAt_mem_interior_range {E H M : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
-    [ChartedSpace H M] [IsManifold I ∞ M] {b w : M} (hw : w ∈ (extChartAt I b).source) :
-    I.IsInteriorPoint w ↔ extChartAt I b w ∈ interior (range I) := by
-  have hw' : w ∈ (chartAt H b).source := by rwa [extChartAt_source] at hw
-  rw [ModelWithCorners.isInteriorPoint_iff_of_mem_atlas (n := ∞) (by simp) (chart_mem_atlas H b)
-    hw']
-  constructor
-  · exact fun h => interior_mono (extChartAt_target_subset_range b) h
-  · exact fun h => (chartAt H b).mem_interior_extend_target ((chartAt H b).map_source hw') h
-
 theorem CompactCarrier.range_model_eq_of_isBoundaryPoint (W : CompactCarrier.{u}) {y : W.Carrier}
     (hy : W.model.IsBoundaryPoint y) :
     range W.model = {v : EuclideanSpace ℝ (Fin 3) | 0 ≤ v 0} := by
@@ -39,17 +29,6 @@ theorem CompactCarrier.range_model_eq_of_isBoundaryPoint (W : CompactCarrier.{u}
     rw [ModelWithCorners.range_eq_univ, frontier_univ] at hy
     exact hy
   | withBoundary => exact range_modelWithCornersEuclideanHalfSpace 3
-
-theorem range_halfCollarModel : range halfCollarModel =
-    {x : (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1) |
-      0 ≤ x.2 0} := by
-  rw [ModelWithCorners.range_prod, ModelWithCorners.range_eq_univ,
-    range_modelWithCornersEuclideanHalfSpace]
-  ext x
-  simp
-
-theorem extChartAt_halfCollarModel_height (p q : CuspHalfSpace) :
-    (extChartAt halfCollarModel p q).2 0 = q.2.val 0 := rfl
 
 theorem CuspEmbedding.image_mem_nhds_of_height_zero {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
@@ -149,7 +128,17 @@ theorem CuspEmbedding.image_mem_nhds_of_height_zero {W : CompactCarrier.{u}}
     have hb := (e.boundary_preimage (hSd hxS)).mpr hzq
     have hni : ¬ W.model.IsInteriorPoint (e.toFun (φ.symm x)) :=
       (W.model.isBoundaryPoint_iff_not_isInteriorPoint _).mp hb
-    rw [isInteriorPoint_iff_extChartAt_mem_interior_range hxψ, hrangeT,
+    have hiff : W.model.IsInteriorPoint (e.toFun (φ.symm x)) ↔
+        extChartAt W.model (e.toFun p) (e.toFun (φ.symm x)) ∈ interior (range W.model) := by
+      have hw' : e.toFun (φ.symm x) ∈ (chartAt W.kind.Space (e.toFun p)).source := by
+        rwa [extChartAt_source] at hxψ
+      rw [ModelWithCorners.isInteriorPoint_iff_of_mem_atlas (n := ∞) (by simp)
+        (chart_mem_atlas W.kind.Space (e.toFun p)) hw']
+      constructor
+      · exact fun h => interior_mono (extChartAt_target_subset_range (e.toFun p)) h
+      · exact fun h => (chartAt W.kind.Space (e.toFun p)).mem_interior_extend_target
+          ((chartAt W.kind.Space (e.toFun p)).map_source hw') h
+    rw [hiff, hrangeT,
       ← range_modelWithCornersEuclideanHalfSpace 3,
       interior_range_modelWithCornersEuclideanHalfSpace] at hni
     have h0 := hpos x hxO hx.ge

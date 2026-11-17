@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Convergenc
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.StandingSequence
 public import DifferentialGeometry.Geometry.Collapse.NormalizedCenterData
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBuffer
+public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingAttainment
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolumeApplications
 public import DifferentialGeometry.Topology.MetricSpace.LipschitzEnvelope
 
 @[expose] public section
@@ -21,15 +23,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-theorem exists_lipschitz_between_of_envelope {X : Type*} [PseudoMetricSpace X]
-    {l v : X → ℝ} {K : ℝ} (hK : 0 ≤ K) (henv : ∀ p q, l p - K * dist p q ≤ v q) :
-    ∃ f : X → ℝ, LipschitzWith (Real.toNNReal K) f ∧ ∀ p, l p ≤ f p ∧ f p ≤ v p := by
-  obtain ⟨f, hf, hlf, huf⟩ :=
-    (Metric.exists_lipschitzWith_between_iff (Real.toNNReal K) l v).mpr (by
-      intro p q
-      simpa only [Real.coe_toNNReal K hK] using henv p q)
-  exact ⟨f, hf, fun p => ⟨hlf p, huf p⟩⟩
-
 section General
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -37,39 +30,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
-
-omit [CompleteSpace E] in
-theorem ballVolume_firstVolumeScale_eq_of_pos (g : SmoothRiemannianMetric I M) (p : M)
-    {w : ℝ} (hw : 0 < w) (hpos : 0 < firstVolumeScale g p w) :
-    ballVolume g p (firstVolumeScale g p w) =
-      ENNReal.ofReal (w * firstVolumeScale g p w ^ 3) := by
-  set S : Set ℝ := {r | 0 < r ∧ (ballVolume g p r).toReal ≤ w * r ^ 3} with hSdef
-  have hS : S.Nonempty := exists_ballVolume_toReal_le_cube g p hw
-  have hB : BddBelow S := ⟨0, fun _ hr => hr.1.le⟩
-  have hu : firstVolumeScale g p w = sInf S := rfl
-  have hle : (ballVolume g p (firstVolumeScale g p w)).toReal ≤
-      w * firstVolumeScale g p w ^ 3 := by
-    have : NeBot (𝓝[S] (firstVolumeScale g p w)) :=
-      mem_closure_iff_nhdsWithin_neBot.mp (hu ▸ csInf_mem_closure hS hB)
-    have hF : ContinuousWithinAt (fun r : ℝ => w * r ^ 3) S (firstVolumeScale g p w) :=
-      (by fun_prop : Continuous fun r : ℝ => w * r ^ 3).continuousAt.continuousWithinAt
-    apply ge_of_tendsto hF
-    filter_upwards [self_mem_nhdsWithin] with r hr
-    exact (ballVolume_toReal_monotone g p (hu ▸ csInf_le hB hr)).trans hr.2
-  have hge := le_ballVolume_toReal_firstVolumeScale_of_pos g p hpos
-  rw [← ENNReal.ofReal_toReal (ballVolume_ne_top g p (firstVolumeScale g p w)),
-    le_antisymm hle hge]
-
-omit [CompactSpace M] [CompleteSpace E] in
-theorem ofReal_mul_firstVolumeScale_le_of_standing [CompactSpace M]
-    (g : SmoothRiemannianMetric I M) (p : M) {n w' : ℝ} (hn : 0 < n)
-    (hstand : ENNReal.ofReal (2 * n * firstVolumeScale g p n⁻¹) < curvatureRadius g p)
-    (hwn : n⁻¹ ≤ w') :
-    ENNReal.ofReal (n * firstVolumeScale g p w') < curvatureRadius g p := by
-  have hle := firstVolumeScale_anti_of_le g p (inv_pos.mpr hn) hwn
-  have h0 := firstVolumeScale_nonneg g p w'
-  refine (ENNReal.ofReal_le_ofReal ?_).trans_lt hstand
-  nlinarith
 
 theorem normalizedCenterMetric_sectional_of_standing (g : SmoothRiemannianMetric I M) (p : M)
     {n w' ρ : ℝ} (hn : 0 < n)
@@ -79,7 +39,7 @@ theorem normalizedCenterMetric_sectional_of_standing (g : SmoothRiemannianMetric
       SectionalBoundedBelowAt (normalizedCenterMetric g ρ hρ) y (-((n / 4) ^ 2)⁻¹) := by
   have hu : 0 < firstVolumeScale g p w' := by linarith
   exact normalizedCenterMetric_sectional_buffer g p hn hu hρ hρu
-    (ofReal_mul_firstVolumeScale_le_of_standing g p hn hstand hwn).le
+    (DifferentialGeometry.Geometry.Metric.ofReal_mul_firstVolumeScale_le_of_curvatureRadius_bound g p hn hstand hwn).le
 
 theorem normalizedCenterMetric_derivative_bounds_of_standing
     (g : SmoothRiemannianMetric I M) (p : M) {K : ℕ} {A : ℝ → ℝ} {δ n w' ρ : ℝ}
@@ -131,7 +91,7 @@ theorem volume_lower_at_modified_scale_of_standing (p : W.Carrier) {n w' ρ : �
   have hu : 0 < firstVolumeScale g p w' := by linarith
   have hscale : ENNReal.ofReal (firstVolumeScale g p w') < curvatureRadius g p := by
     refine (ENNReal.ofReal_le_ofReal ?_).trans_lt
-      (ofReal_mul_firstVolumeScale_le_of_standing g p hnpos hstand hwn)
+      (DifferentialGeometry.Geometry.Metric.ofReal_mul_firstVolumeScale_le_of_curvatureRadius_bound g p hnpos hstand hwn)
     nlinarith
   exact volume_lower_at_modified_scale_of_distanceToBoundary W g p hw' hu hρ hρu hdepth
     (ballVolume_firstVolumeScale_eq_of_pos g p hw' hu)

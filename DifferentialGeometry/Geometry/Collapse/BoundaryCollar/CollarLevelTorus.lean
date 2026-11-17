@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
 public import DifferentialGeometry.Topology.Collar.InteriorLevelChart
 public import DifferentialGeometry.Topology.Manifold.HalfLine
 
@@ -35,35 +36,6 @@ theorem contMDiffOn_cuspVertical :
   contMDiff_fst.contMDiffOn.prodMk
     (contMDiffOn_halfSpaceOneLift.comp contMDiff_snd.contMDiffOn fun _ hp => hp.2)
 
-theorem injective_mfderiv_cuspVertical {p : Topology.Torus × ℝ} (hp : 0 < p.2) :
-    Injective (mfderiv (torusModel.prod 𝓘(ℝ, ℝ)) halfCollarModel
-      (fun p : Topology.Torus × ℝ => (p.1, halfSpaceOneLift p.2)) p) := by
-  let P : Topology.Torus × ℝ → CuspHalfSpace := fun p => (p.1, halfSpaceOneLift p.2)
-  let Q : CuspHalfSpace → Topology.Torus × ℝ := fun q => (q.1, q.2.1 0)
-  have hQ : ContMDiff halfCollarModel (torusModel.prod 𝓘(ℝ, ℝ)) ∞ Q :=
-    contMDiff_fst.prodMk (contMDiff_halfSpaceOneCoordinate.comp contMDiff_snd)
-  have hO : IsOpen ((univ : Set Topology.Torus) ×ˢ Ioi (0 : ℝ)) := isOpen_univ.prod isOpen_Ioi
-  have hpO : p ∈ (univ : Set Topology.Torus) ×ˢ Ioi (0 : ℝ) := ⟨mem_univ _, hp⟩
-  have hP : MDifferentiableAt (torusModel.prod 𝓘(ℝ, ℝ)) halfCollarModel P p :=
-    ((contMDiffOn_cuspVertical.mono (prod_mono subset_rfl Ioi_subset_Ici_self)).contMDiffAt
-      (hO.mem_nhds hpO)).mdifferentiableAt (by simp)
-  have hQd : MDifferentiableAt halfCollarModel (torusModel.prod 𝓘(ℝ, ℝ)) Q (P p) :=
-    (hQ (P p)).mdifferentiableAt (by simp)
-  have hev : Q ∘ P =ᶠ[𝓝 p] id := Filter.eventuallyEq_of_mem (hO.mem_nhds hpO) fun q hq => by
-    change (q.1, (halfSpaceOneLift q.2).1 0) = q
-    rw [halfSpaceOneLift_val_zero, max_eq_left (le_of_lt hq.2)]
-  have hid : mfderiv (torusModel.prod 𝓘(ℝ, ℝ)) (torusModel.prod 𝓘(ℝ, ℝ)) (Q ∘ P) p =
-      ContinuousLinearMap.id ℝ _ :=
-    ((hasMFDerivAt_id p).congr_of_eventuallyEq_abuse hev).mfderiv
-  rw [mfderiv_comp p hQd hP] at hid
-  intro v w hvw
-  have h := congrArg (fun T => T v) hid
-  have h' := congrArg (fun T => T w) hid
-  simp only [ContinuousLinearMap.comp_apply] at h h'
-  change mfderiv _ _ P p v = mfderiv _ _ P p w at hvw
-  exact h.symm.trans ((congrArg (mfderiv halfCollarModel (torusModel.prod 𝓘(ℝ, ℝ)) Q (P p))
-    hvw).trans h')
-
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
   {X : Set W.Carrier}
 
@@ -78,26 +50,12 @@ theorem CuspEmbedding.contMDiffOn_vertical (e : CuspEmbedding W g K δ X) {a b :
   rw [halfSpaceOneLift_val_zero, max_eq_left (ha.trans hp.2.1.le)]
   exact hp.2.2.trans_le hb
 
-theorem CuspEmbedding.vertical_mem_cuspDomain {a b : ℝ} (ha : 0 ≤ a) (hb : b ≤ cuspDepth)
-    {p : Topology.Torus × ℝ} (hp : p ∈ (univ : Set Topology.Torus) ×ˢ Ioo a b) :
-    ((p.1, halfSpaceOneLift p.2) : CuspHalfSpace) ∈ cuspDomain ∧
-      0 < ((p.1, halfSpaceOneLift p.2) : CuspHalfSpace).2.val 0 := by
-  have h0 : ((p.1, halfSpaceOneLift p.2) : CuspHalfSpace).2.val 0 = p.2 := by
-    change (halfSpaceOneLift p.2).1 0 = p.2
-    rw [halfSpaceOneLift_val_zero, max_eq_left (ha.trans hp.2.1.le)]
-  refine ⟨?_, ?_⟩
-  · change ((p.1, halfSpaceOneLift p.2) : CuspHalfSpace).2.val 0 < cuspDepth
-    rw [h0]
-    exact hp.2.2.trans_le hb
-  · rw [h0]
-    exact ha.trans_lt hp.2.1
-
 theorem CuspEmbedding.injOn_vertical (e : CuspEmbedding W g K δ X) {a b : ℝ} (ha : 0 ≤ a)
     (hb : b ≤ cuspDepth) :
     InjOn (fun p : Topology.Torus × ℝ => e.toFun (p.1, halfSpaceOneLift p.2)) (univ ×ˢ Ioo a b) := by
   intro p hp q hq hpq
-  have hP := (CuspEmbedding.vertical_mem_cuspDomain ha hb hp).1
-  have hQ := (CuspEmbedding.vertical_mem_cuspDomain ha hb hq).1
+  have hP := (vertical_mem_cuspDomain ha hb hp).1
+  have hQ := (vertical_mem_cuspDomain ha hb hq).1
   have h := congrArg Subtype.val (e.isEmbedding.injective
     (a₁ := ⟨_, hP⟩) (a₂ := ⟨_, hQ⟩) hpq)
   simp only [Prod.mk.injEq] at h
@@ -111,7 +69,7 @@ theorem CuspEmbedding.injective_mfderiv_vertical (e : CuspEmbedding W g K δ X) 
     (hp : p ∈ (univ : Set Topology.Torus) ×ˢ Ioo a b) :
     Injective (mfderiv (torusModel.prod 𝓘(ℝ, ℝ)) W.model
       (fun p : Topology.Torus × ℝ => e.toFun (p.1, halfSpaceOneLift p.2)) p) := by
-  have hPd := CuspEmbedding.vertical_mem_cuspDomain ha hb hp
+  have hPd := vertical_mem_cuspDomain ha hb hp
   have hO : IsOpen ((univ : Set Topology.Torus) ×ˢ Ioi (0 : ℝ)) := isOpen_univ.prod isOpen_Ioi
   have hpO : p ∈ (univ : Set Topology.Torus) ×ˢ Ioi (0 : ℝ) := ⟨mem_univ _, ha.trans_lt hp.2.1⟩
   have hP : MDifferentiableAt (torusModel.prod 𝓘(ℝ, ℝ)) halfCollarModel
@@ -131,7 +89,7 @@ theorem CuspEmbedding.isInteriorPoint_vertical (e : CuspEmbedding W g K δ X) {a
     (ha : 0 ≤ a) (hb : b ≤ cuspDepth) {p : Topology.Torus × ℝ}
     (hp : p ∈ (univ : Set Topology.Torus) ×ˢ Ioo a b) :
     W.model.IsInteriorPoint (e.toFun (p.1, halfSpaceOneLift p.2)) := by
-  obtain ⟨hd, hz⟩ := CuspEmbedding.vertical_mem_cuspDomain ha hb hp
+  obtain ⟨hd, hz⟩ := vertical_mem_cuspDomain ha hb hp
   obtain ⟨Φ, hpΦ, -, heq, -, hΦT⟩ := e.exists_finiteInteriorPatch hd hz
   have hmem : e.toFun (p.1, halfSpaceOneLift p.2) ∈ Φ.target := by
     rw [heq hpΦ]

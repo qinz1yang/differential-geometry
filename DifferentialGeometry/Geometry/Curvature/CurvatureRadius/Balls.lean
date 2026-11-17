@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
+public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 public import DifferentialGeometry.Geometry.Metric.Distance.Neighborhood
 public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
 public import DifferentialGeometry.Geometry.Metric.SectionalFromCurvatureBound
@@ -22,7 +23,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open Filter Set
-open scoped Manifold ContDiff ENNReal Topology
+open scoped Manifold ContDiff ENNReal NNReal Topology
 namespace DifferentialGeometry.Geometry.Collapse
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -113,6 +114,15 @@ theorem curvatureRadius_le_add_riemannianEDistOf (g : SmoothRiemannianMetric I M
       _ ≤ curvatureRadius g q + riemannianEDistOf (I := I) g p q := by
           rw [← hdeq]
           exact add_le_add hq le_rfl
+
+omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
+theorem one_le_curvatureRadius_of_sectional_ball (g : SmoothRiemannianMetric I M) (p : M)
+    (hsec : ∀ q ∈ riemannianBallOf g p 1, SectionalBoundedBelowAt g q (-1)) :
+    1 ≤ curvatureRadius g p := by
+  have h := ofReal_le_curvatureRadius g (p := p) (r := 1) one_pos (by
+    intro q hq
+    simpa only [one_pow, inv_one] using hsec q hq)
+  rwa [_root_.ENNReal.ofReal_one] at h
 
 end DifferentialGeometry.Geometry.Riemannian
 
@@ -251,6 +261,10 @@ private theorem curvatureRadius_pos (g : SmoothRiemannianMetric I M) (p : M) :
       unfold curvatureRadius
       exact le_iSup_of_le r (le_iSup_of_le hrpos (le_iSup_of_le hP le_rfl))
 
+theorem toReal_curvatureRadius_pos (g : SmoothRiemannianMetric I M) {p : M}
+    (hfin : curvatureRadius g p ≠ ⊤) : 0 < (curvatureRadius g p).toReal :=
+  ENNReal.toReal_pos (curvatureRadius_pos g p).ne' hfin
+
 theorem exists_pos_le_curvatureRadius [CompactSpace M] (g : SmoothRiemannianMetric I M) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ p : M, ENNReal.ofReal ρ ≤ curvatureRadius g p := by
   have hloc : ∀ p : M, ∃ r : ℝ, 0 < r ∧ ENNReal.ofReal (2 * r) < curvatureRadius g p := by
@@ -289,5 +303,51 @@ theorem exists_pos_le_curvatureRadius [CompactSpace M] (g : SmoothRiemannianMetr
     refine ⟨r p₀, hr0 p₀, fun q => ?_⟩
     obtain ⟨p, hp, hq⟩ := mem_iUnion₂.mp (ht (mem_univ q))
     exact (ENNReal.ofReal_le_ofReal (hmin p hp)).trans (hball p q hq)
+
+variable [T3Space M] [ConnectedSpace M]
+
+omit [CompleteSpace E] [T2Space M] in
+theorem lipschitzWith_curvatureScale
+    (g : SmoothRiemannianMetric I M) (hfin : ∀ p, curvatureRadius g p ≠ ⊤) (c : ℝ≥0) :
+    letI := inducedMetricSpace g
+    LipschitzWith c (fun p => (c : ℝ) * (curvatureRadius g p).toReal) :=
+  inducedMetricSpace_lipschitzWith_iff.2 fun p q => by
+    have hc : 0 ≤ (c : ℝ) := c.coe_nonneg
+    have key : ∀ a b : M, (curvatureRadius g a).toReal ≤
+        (curvatureRadius g b).toReal + (riemannianEDistOf (I := I) g a b).toReal := by
+      intro a b
+      have hd : riemannianEDistOf (I := I) g a b ≠ ⊤ := riemannianEDistOf_ne_top g a b
+      rw [← ENNReal.toReal_add (hfin b) hd]
+      exact ENNReal.toReal_mono (ENNReal.add_ne_top.mpr ⟨hfin b, hd⟩)
+        (curvatureRadius_le_add_riemannianEDistOf g a b)
+    have habs : |(curvatureRadius g p).toReal - (curvatureRadius g q).toReal| ≤
+        (riemannianEDistOf (I := I) g p q).toReal := by
+      rw [abs_sub_le_iff]
+      constructor
+      · linarith [key p q]
+      · have h := key q p
+        rw [riemannianEDistOf_comm] at h
+        linarith
+    calc
+      |(c : ℝ) * (curvatureRadius g p).toReal - (c : ℝ) * (curvatureRadius g q).toReal|
+          = (c : ℝ) * |(curvatureRadius g p).toReal - (curvatureRadius g q).toReal| := by
+            rw [← mul_sub, abs_mul, abs_of_nonneg hc]
+      _ ≤ (c : ℝ) * (riemannianEDistOf (I := I) g p q).toReal :=
+            mul_le_mul_of_nonneg_left habs hc
+
+omit [T2Space M] in
+theorem exists_toReal_curvatureRadius_bounds [CompactSpace M]
+    (g : SmoothRiemannianMetric I M) (hfin : ∀ p, curvatureRadius g p ≠ ⊤) :
+    ∃ a b : ℝ, 0 < a ∧ ∀ p : M,
+      a ≤ (curvatureRadius g p).toReal ∧ (curvatureRadius g p).toReal ≤ b := by
+  obtain ⟨a, ha, hfloor⟩ := exists_pos_le_curvatureRadius g
+  let := inducedMetricSpace g
+  have hLip := lipschitzWith_curvatureScale g hfin 1
+  obtain ⟨b, hb⟩ := isCompact_univ.bddAbove_image hLip.continuous.continuousOn
+  refine ⟨a, b, ha, fun p => ⟨?_, ?_⟩⟩
+  · have h := ENNReal.toReal_mono (hfin p) (hfloor p)
+    rwa [ENNReal.toReal_ofReal ha.le] at h
+  · have h := hb (mem_image_of_mem _ (mem_univ p))
+    simpa using h
 
 end DifferentialGeometry.Geometry.Riemannian
