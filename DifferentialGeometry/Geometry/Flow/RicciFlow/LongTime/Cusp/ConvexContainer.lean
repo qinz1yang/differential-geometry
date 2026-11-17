@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.TrimCollar
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConvexContainer
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
 
 @[expose] public section
 
@@ -19,30 +20,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
-
-theorem range_affineSubdisk {M : Type*} [TopologicalSpace M] {ρ : M → ℝ}
-    {q : C(closedDisk, M)} (hneg : ∀ z : closedDisk, ‖(z : ℂ)‖ < 1 → ρ (q z) < 0)
-    {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
-    IsCompact (range (affineSubdisk q 0 r)) ∧ IsPreconnected (range (affineSubdisk q 0 r)) ∧
-      ∀ x ∈ range (affineSubdisk q 0 r), ρ x < 0 := by
-  refine ⟨isCompact_range (affineSubdisk q 0 r).continuous,
-    isPreconnected_range (affineSubdisk q 0 r).continuous, ?_⟩
-  rintro _ ⟨z, rfl⟩
-  rw [affineSubdisk_zero_eq hr0 hr1.le]
-  refine hneg _ ?_
-  have hz : ‖(z : ℂ)‖ ≤ 1 := by
-    simpa only [Metric.mem_closedBall, dist_zero_right] using z.property
-  change ‖r • (z : ℂ)‖ < 1
-  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hr0]
-  nlinarith
-
-theorem affineSubdisk_comp {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
-    (f : C(M, N)) (q : C(closedDisk, M)) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r ≤ 1) :
-    affineSubdisk (f.comp q) 0 r = f.comp (affineSubdisk q 0 r) := by
-  ext z
-  rw [ContinuousMap.comp_apply, affineSubdisk_zero_eq hr0 hr1,
-    affineSubdisk_zero_eq hr0 hr1]
-  rfl
 
 theorem convex_container_of_strictly_convex_barrier
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)

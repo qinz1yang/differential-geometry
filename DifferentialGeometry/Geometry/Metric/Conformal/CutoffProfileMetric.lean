@@ -50,6 +50,13 @@ theorem cutoff_eq_one_of_le_half {a r : ℝ} (ha : 0 < a) (hr : r ≤ a / 2) :
     linarith
   simp only [smoothCutoff, Real.smoothTransition.zero_of_nonpos h, sub_zero]
 
+theorem cutoff_eq_one_of_nonpos {a r : ℝ} (ha : 0 < a) (hr : r ≤ 0) :
+    smoothCutoff a r = 1 := by
+  have h : 2 * r / a - 1 ≤ 0 := by
+    have : 2 * r / a ≤ 0 := div_nonpos_of_nonpos_of_nonneg (by linarith) ha.le
+    linarith
+  simp only [smoothCutoff, Real.smoothTransition.zero_of_nonpos h, sub_zero]
+
 theorem logWeight_smoothOn {a : ℝ} (ha : 0 < a) :
     ContDiffOn ℝ ∞ (logWeight a) (Iio a) :=
   ((cutoff_smooth a).contDiffOn.log

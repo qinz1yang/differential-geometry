@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.PreSquareEvolution
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
@@ -24,23 +25,6 @@ variable [FiniteDimensional Real E]
 variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
-
-theorem sum_fin_three_eq_nested_sum {A : Type*} [Fintype A]
-    {B : Type*} [AddCommMonoid B] (F : (Fin 3 -> A) -> B) :
-    (∑ slots : Fin 3 -> A, F slots) =
-      ∑ a, ∑ b, ∑ c, F ![a, b, c] := by
-  rw [Tensor0SBundle.sum_fin_succ_fun 2]
-  apply Finset.sum_congr rfl
-  intro a _
-  rw [Tensor0SBundle.sum_fin_succ_fun 1]
-  apply Finset.sum_congr rfl
-  intro b _
-  rw [Tensor0SBundle.sum_fin_one_fun]
-  apply Finset.sum_congr rfl
-  intro c _
-  congr 1
-  funext i
-  fin_cases i <;> rfl
 
 private theorem sum_fin_two_fun {A : Type*} [Fintype A]
     {B : Type*} [AddCommMonoid B] (F : (Fin 2 -> A) -> B) :

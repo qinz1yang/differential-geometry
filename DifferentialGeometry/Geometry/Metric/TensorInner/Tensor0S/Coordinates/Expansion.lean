@@ -62,6 +62,23 @@ theorem sum_fin_one_fun {Idx : Type*} [Fintype Idx]
   funext a
   simpa [Equiv.funUnique] using congrArg I0 (Subsingleton.elim a (0 : Fin 1))
 
+theorem sum_fin_three_eq_nested_sum {A : Type*} [Fintype A]
+    {B : Type*} [AddCommMonoid B] (F : (Fin 3 -> A) -> B) :
+    (∑ slots : Fin 3 -> A, F slots) =
+      ∑ a, ∑ b, ∑ c, F ![a, b, c] := by
+  rw [Tensor0SBundle.sum_fin_succ_fun 2]
+  apply Finset.sum_congr rfl
+  intro a _
+  rw [Tensor0SBundle.sum_fin_succ_fun 1]
+  apply Finset.sum_congr rfl
+  intro b _
+  rw [Tensor0SBundle.sum_fin_one_fun]
+  apply Finset.sum_congr rfl
+  intro c _
+  congr 1
+  funext i
+  fin_cases i <;> rfl
+
 omit [FiniteDimensional ℝ E] in
 theorem basis_repr_eq_sum_inv_inner
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]

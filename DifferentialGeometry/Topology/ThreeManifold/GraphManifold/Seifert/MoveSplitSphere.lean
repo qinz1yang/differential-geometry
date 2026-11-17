@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.CutCapExistence
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallDistinctRadial
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallDistinctSmooth
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphereSurgery
 
 @[expose] public section
 
@@ -12,7 +13,6 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-
 universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold
@@ -146,15 +146,6 @@ private theorem cutCapVertex_eq_aux
   by_contra hK'
   exact Option.some_ne_none _ (hall (some ⟨K', hK'⟩))
 
-theorem nonempty_diffeomorph_connectedSum_of_cutCapVertex_ne
-    {M : ConnectedClosedOrientedManifold.{u} 3} {Q : ClosedOrientedManifold.{u} 3}
-    (E : SphericalCutCapTransition M.toClosedOrientedManifold Q) (a : E.tubes.Index)
-    [Subsingleton E.tubes.Index] (hsep : E.cutCapVertex a false ≠ E.cutCapVertex a true) :
-    Nonempty (M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
-      (connectedSum (E.capped.component (E.cutCapVertex a false))
-        (E.capped.component (E.cutCapVertex a true))).Carrier) :=
-  (cutCapVertex_ne_aux E a hsep).2
-
 theorem eq_cutCapVertex_of_subsingleton
     {M : ConnectedClosedOrientedManifold.{u} 3} {Q : ClosedOrientedManifold.{u} 3}
     (E : SphericalCutCapTransition M.toClosedOrientedManifold Q) (a : E.tubes.Index)
@@ -163,25 +154,6 @@ theorem eq_cutCapVertex_of_subsingleton
   by_cases h : E.cutCapVertex a false = E.cutCapVertex a true
   · exact Or.inl (cutCapVertex_eq_aux E a h K)
   · exact (cutCapVertex_ne_aux E a h).1 K
-
-theorem nonempty_diffeomorph_connectedSum_sphereTwoTimesCircle_ulift_of_cutCapVertex_eq
-    {M : ConnectedClosedOrientedManifold.{u} 3} {Q : ClosedOrientedManifold.{u} 3}
-    (E : SphericalCutCapTransition M.toClosedOrientedManifold Q) (a : E.tubes.Index)
-    [Subsingleton E.tubes.Index] (hloop : E.cutCapVertex a false = E.cutCapVertex a true) :
-    Nonempty (M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
-      (connectedSum (E.capped.component (E.cutCapVertex a false))
-        sphereTwoTimesCircleLift.ulift.{0, u}).Carrier) := by
-  obtain ⟨d⟩ := nonempty_diffeomorph_connectedSum_sphereTwoTimesCircle_of_cutCapVertex_eq E a
-    hloop
-  obtain ⟨g⟩ := nonempty_orientedDiffeomorph_connectedSum_of_orientedDiffeomorph
-    (M := E.capped.component (E.cutCapVertex a false))
-    (M' := E.capped.component (E.cutCapVertex a false))
-    (N := sphereTwoTimesCircleLift) (N' := sphereTwoTimesCircleLift.ulift.{0, u})
-    (ClosedOrientedManifold.OrientedDiffeomorph.refl
-      (E.capped.component (E.cutCapVertex a false)).toClosedOrientedManifold)
-    (ClosedOrientedManifold.uliftOrientedDiffeomorph.{0, u}
-      sphereTwoTimesCircleLift.toClosedOrientedManifold)
-  exact ⟨d.trans g.1⟩
 
 theorem singleSphereSurgery {M : ConnectedClosedOrientedManifold.{u} 3}
     {Q : ClosedOrientedManifold.{u} 3}
@@ -199,24 +171,6 @@ theorem singleSphereSurgery {M : ConnectedClosedOrientedManifold.{u} 3}
   · exact Or.inr ⟨h,
       nonempty_diffeomorph_connectedSum_sphereTwoTimesCircle_ulift_of_cutCapVertex_eq X a h⟩
   · exact Or.inl ⟨h, nonempty_diffeomorph_connectedSum_of_cutCapVertex_ne X a h⟩
-
-theorem exists_sphereSurgery (M : ConnectedClosedOrientedManifold.{u} 3)
-    (e : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 → M.Carrier)
-    (he : Manifold.IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e) :
-    ∃ (Q : ClosedOrientedManifold.{u} 3)
-      (X : SphericalCutCapTransition M.toClosedOrientedManifold Q) (a : X.tubes.Index),
-      Subsingleton X.tubes.Index ∧ tubeMiddleSphere X.tubes a = e ∧
-        ((X.cutCapVertex a false ≠ X.cutCapVertex a true ∧
-          Nonempty (M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
-            (connectedSum (X.capped.component (X.cutCapVertex a false))
-              (X.capped.component (X.cutCapVertex a true))).Carrier)) ∨
-        (X.cutCapVertex a false = X.cutCapVertex a true ∧
-          Nonempty (M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
-            (connectedSum (X.capped.component (X.cutCapVertex a false))
-              sphereTwoTimesCircleLift.ulift.{0, u}).Carrier))) := by
-  obtain ⟨T, hT, a, rfl⟩ := sphereTubeExtension M e he
-  obtain ⟨Q, X, rfl⟩ := sphereSystemCapping M T ⟨a⟩
-  exact ⟨Q, X, a, hT, rfl, singleSphereSurgery X a⟩
 
 end DifferentialGeometry.Topology.ThreeManifold
 

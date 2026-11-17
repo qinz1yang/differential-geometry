@@ -59,6 +59,38 @@ def affineSubdisk {M : Type*} [TopologicalSpace M]
       (continuous_const.add
         ((continuous_const : Continuous (fun _ : closedDisk => r)).smul continuous_subtype_val))⟩
 
+theorem range_affineSubdisk {M : Type*} [TopologicalSpace M] {ρ : M → ℝ}
+    {q : C(closedDisk, M)} (hneg : ∀ z : closedDisk, ‖(z : ℂ)‖ < 1 → ρ (q z) < 0)
+    {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
+    IsCompact (range (affineSubdisk q 0 r)) ∧ IsPreconnected (range (affineSubdisk q 0 r)) ∧
+      ∀ x ∈ range (affineSubdisk q 0 r), ρ x < 0 := by
+  refine ⟨isCompact_range (affineSubdisk q 0 r).continuous,
+    isPreconnected_range (affineSubdisk q 0 r).continuous, ?_⟩
+  rintro _ ⟨z, rfl⟩
+  change ρ (diskExtension q (0 + r • (z : ℂ))) < 0
+  rw [zero_add]
+  let w : closedDisk := ⟨r • (z : ℂ), by
+    rw [Metric.mem_closedBall, dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_nonneg hr0]
+    have hz : ‖(z : ℂ)‖ ≤ 1 := by
+      simpa only [Metric.mem_closedBall, dist_zero_right] using z.property
+    exact (mul_le_of_le_one_right hr0 hz).trans hr1.le⟩
+  have hw : (w : ℂ) = r • (z : ℂ) := rfl
+  rw [← hw, diskExtension_coe]
+  refine hneg w ?_
+  change ‖r • (z : ℂ)‖ < 1
+  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hr0]
+  have hz : ‖(z : ℂ)‖ ≤ 1 := by
+    simpa only [Metric.mem_closedBall, dist_zero_right] using z.property
+  nlinarith
+
+theorem affineSubdisk_comp {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
+    (f : C(M, N)) (q : C(closedDisk, M)) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r ≤ 1) :
+    affineSubdisk (f.comp q) 0 r = f.comp (affineSubdisk q 0 r) := by
+  have _ : 0 ≤ r := hr0
+  have _ : r ≤ 1 := hr1
+  ext z
+  rfl
+
 private def affineSourceDiffeomorph (a : ℂ) (r : ℝ) (hr : r ≠ 0) :
     Diffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞ where
   toEquiv :=

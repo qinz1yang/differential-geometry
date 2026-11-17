@@ -19,33 +19,11 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem cutoff_eq_one_of_nonpos {a r : ℝ} (ha : 0 < a) (hr : r ≤ 0) :
-    smoothCutoff a r = 1 := by
-  have h : 2 * r / a - 1 ≤ 0 := by
-    have : 2 * r / a ≤ 0 := div_nonpos_of_nonpos_of_nonneg (by linarith) ha.le
-    linarith
-  simp only [smoothCutoff, Real.smoothTransition.zero_of_nonpos h, sub_zero]
-
 section Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
-
-theorem canonicalPositiveDomainMetric_inner_eq_of_nonpos
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {a : ℝ} (ha : 0 < a)
-    {ρ : M → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) :
-    let U : Opens M := ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
-    let δ : M → ℝ := fun x => smoothCutoff a (ρ x)
-    let hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ := (cutoff_smooth a).contMDiff.comp hρ
-    let hU : ∀ x : M, x ∈ U ↔ 0 < δ x := fun x => (smoothCutoff_pos_iff ha (ρ x)).symm
-    ∀ x : U, ρ (x : M) ≤ 0 →
-      (canonicalPositiveDomainMetric g hδ U hU).inner x = (g.restrictOpen U).inner x := by
-  intro U δ hδ hU x hx
-  have h1 : δ (x : M) = 1 := cutoff_eq_one_of_nonpos ha hx
-  ext v w
-  change Real.exp (2 * -Real.log (δ (x : M))) * (g.restrictOpen U).inner x v w = _
-  rw [h1, Real.log_one, neg_zero, mul_zero, Real.exp_zero, one_mul]
 
 end Metric
 

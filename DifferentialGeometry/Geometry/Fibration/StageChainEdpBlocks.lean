@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.FreezeScale
 public import DifferentialGeometry.Geometry.Fibration.StageChain
+public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimBlocks
 public import DifferentialGeometry.Analysis.Estimates.DivisionPerturbation
 
@@ -417,7 +418,16 @@ theorem derivative (C : StageChain P Kj Ξ Γ S eg c cw) :
           p).mdifferentiableAt (by simp)
     have h1 := hU j p W
     rw [hUfun j, mvfderiv_congr_of_eventuallyEq hev, DifferentialGeometry.mvfderiv_const_mul _ _ hηd] at h1
-    rw [mvfderiv_div_const hud, sqrt_inv_sq_mul (hρ j.1)]
+    have hdiv : mvfderiv 𝓘(ℝ, E3)
+        (fun y => EuclideanSpace.proj (0 : Fin 2)
+          (gafEdgeVector P.toLocalChartFamily P.zero j (C.E y)) / ρ j.1) p W =
+        (ρ j.1)⁻¹ * mvfderiv 𝓘(ℝ, E3)
+          (fun y => EuclideanSpace.proj (0 : Fin 2)
+            (gafEdgeVector P.toLocalChartFamily P.zero j (C.E y))) p W := by
+      simpa only [div_eq_inv_mul] using
+        DifferentialGeometry.Geometry.Operator.mvfderiv_const_mul_apply
+          (I := 𝓘(ℝ, E3)) (ρ j.1)⁻¹ W hud
+    rw [hdiv, sqrt_inv_sq_mul (hρ j.1)]
     exact abs_inv_mul_sub_le_EDPE (hρ j.1) (by
       simpa only [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul] using h1)
 

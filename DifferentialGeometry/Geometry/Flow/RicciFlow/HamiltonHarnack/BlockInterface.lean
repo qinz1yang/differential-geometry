@@ -9,6 +9,8 @@ public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import DifferentialGeometry.Analysis.Calculus.AncientLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.ExactBlockEvolution
 public import DifferentialGeometry.Analysis.Spectral.TraceHarnackAlgebra
+public import DifferentialGeometry.Analysis.Spectral.BlockReaction
+public import DifferentialGeometry.Analysis.Spectral.HamiltonTraceQuadratic
 
 @[expose] public section
 
@@ -116,33 +118,6 @@ theorem hamiltonBlockPosSemidef_iff_exists_gram_factorization
     rw [hamiltonBlockQuadratic_eq_hamiltonQuadraticForm]
     exact DifferentialGeometry.Tensor.QuadraticForm.blockQuadraticForm_gram_nonneg Y X U W
 
-theorem hamilton_trace_from_quadratic_nonneg
-    {ι : Type*} [Fintype ι]
-    (R : ι → ι → ι → ι → Real)
-    (P : ι → ι → ι → Real)
-    (M : ι → ι → Real)
-    (v dR : ι → Real)
-    (hQ : ∀ (U : ι → ι → Real) (W : ι → Real),
-      0 ≤ hamiltonQuadraticForm (fun a b c d => R a b d c) P M U W)
-    (hPFirst : ∀ a, (∑ c, P c a c) = -(1 / 2 : Real) * dR a)
-    (hPSecond : ∀ a, (∑ c, P a c c) = (1 / 2 : Real) * dR a)
-    (hRFirst : ∀ a b c d, R a b c d = -R b a c d)
-    (hRLast : ∀ a b c d, R a b c d = -R a b d c)
-    (hRPair : ∀ a b c d, R a b c d = R c d a b) :
-    0 ≤ (∑ a, M a a) + ∑ a, dR a * v a +
-      ∑ a, ∑ b, Tensor.Contraction.ricciContraction R a b * v a * v b := by
-  classical
-  apply hamilton_trace_from_block_nonneg R P M v dR
-  · intro r
-    rw [hamiltonBlockPolarized_diag]
-    exact hQ (fun a b => hamiltonTraceWedge v r a b)
-      (hamiltonTraceWeight r)
-  · exact hPFirst
-  · exact hPSecond
-  · exact hRFirst
-  · exact hRLast
-  · exact hRPair
-
 def hamiltonBlockExactEvolution
     (K : Idx -> Idx -> Idx -> Idx -> Real)
     (P : Idx -> Idx -> Idx -> Real)
@@ -162,21 +137,6 @@ theorem hamiltonBlockPosSemidef_reaction_nonneg_of_gram
       (DifferentialGeometry.Analysis.Spectral.hamiltonGramM X) U W := by
   unfold hamiltonBlockExactEvolution
   exact hamiltonBlock_pre_square_nonneg_of_gram Y X U W hY hU
-
-theorem hamiltonBlockJ_eq_gram_reaction
-    {ι κ : Type*} [Fintype ι] [Fintype κ]
-    (Y : κ -> ι -> ι -> Real) (X : κ -> ι -> Real)
-    (U : ι -> ι -> Real) (W : ι -> Real)
-    (hY : ∀ r a b, Y r a b = -Y r b a)
-    (hU : ∀ a b, U a b = -U b a) :
-    hamiltonBlockJ
-        (DifferentialGeometry.Analysis.Spectral.hamiltonGramK Y)
-        (DifferentialGeometry.Analysis.Spectral.hamiltonGramP Y X)
-        (DifferentialGeometry.Analysis.Spectral.hamiltonGramM X) U W =
-      DifferentialGeometry.Analysis.Spectral.hamiltonGramReaction Y X U W := by
-  rw [hamiltonBlockJ_eq_reaction_polynomial_of_gram]
-  exact (DifferentialGeometry.Analysis.Spectral.hamiltonGram_reaction_eq_hamiltonReactionPolynomial
-    Y X U W hY hU).symm
 
 theorem hamiltonBlockJ_nonneg_of_gram_quadratic_eq_zero
     {ι κ : Type*} [Fintype ι] [Fintype κ]

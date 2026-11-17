@@ -4819,6 +4819,7 @@ public import DifferentialGeometry.Analysis.Spectral.HamiltonBlockCoercivity
 public import DifferentialGeometry.Analysis.Spectral.HamiltonGram
 public import DifferentialGeometry.Analysis.Spectral.HamiltonGramReaction
 public import DifferentialGeometry.Analysis.Spectral.HamiltonTraceContractions
+public import DifferentialGeometry.Analysis.Spectral.HamiltonTraceQuadratic
 public import DifferentialGeometry.Analysis.Spectral.HeatTrace
 public import DifferentialGeometry.Analysis.Spectral.HilbertBasisCoefficientBound
 public import DifferentialGeometry.Analysis.Spectral.HilbertScale.Coefficients
@@ -8564,6 +8565,7 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSubgroupFixedPoint
 public import DifferentialGeometry.Geometry.Comparison.FourPoint
 public import DifferentialGeometry.Geometry.Comparison.FourPointClosure
 public import DifferentialGeometry.Geometry.Comparison.FourPointMonotone
+public import DifferentialGeometry.Geometry.Comparison.FreezeScale
 public import DifferentialGeometry.Geometry.Comparison.Geodesic.DistanceBound
 public import DifferentialGeometry.Geometry.Comparison.GeodesicAngle
 public import DifferentialGeometry.Geometry.Comparison.GeodesicDirectionCurvature
@@ -31238,6 +31240,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.NeckRotationCu
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.PoincareStandardDiscardReduction
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphereSurgery
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphericalCappingCompletion
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphericalTransitionBridge
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.ThreeBallInterior

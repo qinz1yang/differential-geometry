@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
 public import DifferentialGeometry.Geometry.Fibration.RiemannianDerivativeTools
+public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+public import DifferentialGeometry.Geometry.Comparison.FreezeScale
 
 @[expose] public section
 
@@ -12,6 +14,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -29,50 +32,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 theorem sqrt_inv_sq_mul {R : ℝ} (hR : 0 < R) (a : ℝ) :
     Real.sqrt (R⁻¹ ^ 2 * a) = R⁻¹ * Real.sqrt a := by
   rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (inv_pos.mpr hR).le]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I ∞ M]
-  [CompleteSpace M] [SigmaCompactSpace M] in
-theorem mvfderiv_div_const {ρ : M → ℝ} {x : M} (hρ : MDifferentiableAt I 𝓘(ℝ, ℝ) ρ x)
-    (R : ℝ) (v : TangentSpace I x) :
-    mvfderiv I (fun y => ρ y / R) x v = R⁻¹ * mvfderiv I ρ x v := by
-  have h := mvfderiv_comp_hasDerivAt hρ ((hasDerivAt_id' (ρ x)).div_const R) v
-  exact h.trans (by ring)
-
-theorem abs_div_scale_sub_one_le (g : SmoothRiemannianMetric I M)
-    (hmetric : ∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
-    {ρ : M → ℝ} (hρ : ∀ q, 0 < ρ q) (hsm : ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ) {Λ : ℝ} (hΛ : 0 ≤ Λ)
-    (hlip : LipschitzWith (Real.toNNReal Λ) ρ) {p x : M} {L : ℝ} (hx : x ∈ ball p (L * ρ p)) :
-    |ρ x / ρ p - 1| ≤ L * Λ ∧
-      (∀ v : TangentSpace I x, |mvfderiv I (fun y => ρ y / ρ p) x v| ≤
-        Λ * Real.sqrt ((ρ p)⁻¹ ^ 2 * g.inner x v v)) ∧
-      (L * Λ ≤ 1 / 2 → ρ x / ρ p ∈ Icc (1 / 2) (3 / 2)) := by
-  have hrp := hρ p
-  have hd : dist x p < L * ρ p := mem_ball.mp hx
-  have hc : ((Real.toNNReal Λ : NNReal) : ℝ) = Λ := Real.coe_toNNReal _ hΛ
-  have hlipd : |ρ x - ρ p| ≤ Λ * dist x p := by
-    have h := hlip.dist_le_mul x p
-    rw [hc, Real.dist_eq] at h
-    exact h
-  have hclose : |ρ x / ρ p - 1| ≤ L * Λ := by
-    have heq : ρ x / ρ p - 1 = (ρ x - ρ p) / ρ p := by field_simp
-    rw [heq, abs_div, abs_of_pos hrp, div_le_iff₀ hrp]
-    calc |ρ x - ρ p| ≤ Λ * dist x p := hlipd
-      _ ≤ Λ * (L * ρ p) := mul_le_mul_of_nonneg_left hd.le hΛ
-      _ = L * Λ * ρ p := by ring
-  refine ⟨hclose, fun v => ?_, fun hsmall => ?_⟩
-  · have hρx : MDifferentiableAt I 𝓘(ℝ, ℝ) ρ x := (hsm x).mdifferentiableAt (by simp)
-    rw [mvfderiv_div_const hρx (ρ p) v, sqrt_inv_sq_mul hrp, abs_mul,
-      abs_of_pos (inv_pos.mpr hrp)]
-    have hb := abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_univ (mem_univ x) hρx
-      (L := Λ) (fun y _ z _ => by
-        have h := hlip.dist_le_mul y z
-        rw [hc, Real.dist_eq] at h
-        exact h) v
-    calc (ρ p)⁻¹ * |mvfderiv I ρ x v| ≤ (ρ p)⁻¹ * (Λ * Real.sqrt (g.inner x v v)) :=
-          mul_le_mul_of_nonneg_left hb (inv_pos.mpr hrp).le
-      _ = Λ * ((ρ p)⁻¹ * Real.sqrt (g.inner x v v)) := by ring
-  · have h := abs_le.mp hclose
-    constructor <;> linarith [h.1, h.2]
 
 theorem freeze_scale_product_c1_le (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
