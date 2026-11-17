@@ -411,7 +411,7 @@ theorem sphPsiOne_refl_two {z : ℂ} (hz : z ∈ σ.reflChart 2) (hv1 : 1 + conj
     (hψ : 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re)
     (h1 : -Real.pi < 2 * σ.θ₁ - σ.sphPsiOne z) (h2 : 2 * σ.θ₁ - σ.sphPsiOne z < Real.pi) :
     σ.sphPsiOne (σ.refl 2 z) = 2 * σ.θ₁ - σ.sphPsiOne z := by
-  rw [sphPsiOne, rotOne_refl_two_sph hs hz hv1, Geometry.Euclidean.EuclidShape.two_mul_ofReal_mul_I]
+  rw [sphPsiOne, rotOne_refl_two_sph hs hz hv1, Complex.two_mul_ofReal_mul_I]
   exact _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.discAngle_exp_mul_conj hψ h1 h2
 
 theorem sphCornerOne_refl_two (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.reflChart 2)

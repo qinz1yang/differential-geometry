@@ -89,7 +89,7 @@ theorem psiOne_refl_one (z : ℂ) : psiOne σ (σ.refl 1 z) = -psiOne σ z := by
 theorem psiOne_refl_two {z : ℂ} (hz : ‖z‖ < 1) (hψ : 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re)
     (h1 : -Real.pi < 2 * σ.θ₁ - psiOne σ z) (h2 : 2 * σ.θ₁ - psiOne σ z < Real.pi) :
     psiOne σ (σ.refl 2 z) = 2 * σ.θ₁ - psiOne σ z := by
-  rw [psiOne, rotOne_refl_two h hz, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.two_mul_ofReal_mul_I]
+  rw [psiOne, rotOne_refl_two h hz, Complex.two_mul_ofReal_mul_I]
   exact Geometry.Euclidean.EuclidShape.discAngle_exp_mul_conj hψ h1 h2
 
 theorem psiTwo_refl_two {z : ℂ} (hz : ‖z‖ < 1) : psiTwo σ (σ.refl 2 z) = -psiTwo σ z := by
@@ -98,7 +98,7 @@ theorem psiTwo_refl_two {z : ℂ} (hz : ‖z‖ < 1) : psiTwo σ (σ.refl 2 z) =
 theorem psiTwo_refl_zero {z : ℂ} (hψ : 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re)
     (h1 : -Real.pi < 2 * σ.θ₂ - psiTwo σ z) (h2 : 2 * σ.θ₂ - psiTwo σ z < Real.pi) :
     psiTwo σ (σ.refl 0 z) = 2 * σ.θ₂ - psiTwo σ z := by
-  rw [psiTwo, rotTwo_refl_zero h, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.two_mul_ofReal_mul_I]
+  rw [psiTwo, rotTwo_refl_zero h, Complex.two_mul_ofReal_mul_I]
   exact Geometry.Euclidean.EuclidShape.discAngle_exp_mul_conj hψ h1 h2
 
 theorem modOne_refl_one (z : ℂ) : modOne σ (σ.refl 1 z) = modOne σ z := by
@@ -286,7 +286,7 @@ theorem angleOneAtOne_le_angleTwoAtOne {z : ℂ} (hz1 : z ∈ domOneThree σ)
     rw [show ((3 / 2 : ℝ) : ℂ) = 3 / 2 by push_cast; ring]; exact (norm_bridgeTwo h hz2).1
   have hr1 := three_halves_lt_re_bridgeOne h hz
   have hr2 := abs_lt.1 (abs_re_bridgeTwo_lt h hz2)
-  exact Geometry.Euclidean.EuclidShape.halfArg_le_negHalfArg (by linarith [(modOne_mem h hz).1]) hpos1 hpos2
+  exact Geometry.Euclidean.halfArg_le_negHalfArg (by linarith [(modOne_mem h hz).1]) hpos1 hpos2
     (sq_of_norm_sub hn1) (sq_of_norm_sub hn2) (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hw1)
     (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hw2) (by linarith)
 
@@ -304,7 +304,7 @@ theorem angleTwoAtTwo_le_angleZeroAtTwo {z : ℂ} (hz2 : z ∈ domOneTwo σ)
     exact (norm_bridgeZero h hz0).2
   have hr0 := re_bridgeZero_lt h hz
   have hr2 := abs_lt.1 (abs_re_bridgeTwo_lt h hz2)
-  have := Geometry.Euclidean.EuclidShape.halfArg_le_negHalfArg (by linarith [(modTwo_mem h hz).1])
+  have := Geometry.Euclidean.halfArg_le_negHalfArg (by linarith [(modTwo_mem h hz).1])
     (by rw [sub_neg_eq_add]; exact hpos2) (by rw [sub_neg_eq_add]; exact hpos0)
     (sq_of_norm_sub hn2) (sq_of_norm_sub hn0) (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hw2)
     (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hw0) (by linarith)
@@ -323,7 +323,7 @@ theorem angleOneAtThree_le_angleZeroAtThree {z : ℂ} (hz1 : z ∈ domOneThree �
     rw [ofReal_zero, sub_zero]; exact (norm_bridgeZero h hz0).1
   have hr1 := re_bridgeOne_pos h hz
   have hr0 := re_bridgeZero_neg h hz
-  have := Geometry.Euclidean.EuclidShape.halfArg_le_negHalfArg (by linarith [(modThree_mem h hz).1])
+  have := Geometry.Euclidean.halfArg_le_negHalfArg (by linarith [(modThree_mem h hz).1])
     (by rw [sub_zero]; exact hpos1) (by rw [sub_zero]; exact hpos0)
     (sq_of_norm_sub hn1) (sq_of_norm_sub hn0) (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hw1)
     (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hw0) (by linarith)

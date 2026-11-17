@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatFold
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryRelation
 public import DifferentialGeometry.Geometry.Metric.Pullback.Basic
@@ -360,44 +361,6 @@ theorem liftM_screwThree {y : ModelCoordinates} (hp : planeOf y ∈ patchOne K.D
   rw [phase_e] at hθ
   linear_combination hθ
 
-theorem midpoint_refl_two (σ : Euclidean.EuclidShape) (z : ℂ) : ∃ τ : ℝ,
-    (z + σ.refl 2 z) / 2 = σ.vertexOne + τ * (σ.vertexTwo - σ.vertexOne) := by
-  set w := σ.rotTwo z with hw
-  set E := exp (-((σ.θ₂ : ℂ) * I)) with hE
-  have hs := σ.sin_θ₃_pos
-  have hEE : E * exp ((σ.θ₂ : ℂ) * I) = 1 := by
-    rw [hE, ← Complex.exp_add, neg_add_cancel, Complex.exp_zero]
-  have h1 : z - σ.vertexTwo = -(E * w) := by
-    rw [hw, Euclidean.EuclidShape.rotTwo]
-    linear_combination (-(z - σ.vertexTwo)) * hEE
-  have hcE : conj E = exp ((σ.θ₂ : ℂ) * I) := by
-    rw [hE, show -((σ.θ₂ : ℂ) * I) = ((-σ.θ₂ : ℝ) : ℂ) * I by push_cast; ring,
-      Euclidean.EuclidShape.conj_exp_mul_I]
-    congr 1
-    push_cast
-    ring
-  have h2 : σ.refl 2 z - σ.vertexTwo = -(E * conj w) := by
-    change σ.vertexTwo + exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (z - σ.vertexTwo) - σ.vertexTwo = _
-    rw [h1, map_neg, map_mul, hcE]
-    have : exp (-(2 * (σ.θ₂ : ℂ) * I)) * exp ((σ.θ₂ : ℂ) * I) = E := by
-      rw [hE, ← Complex.exp_add]
-      congr 1
-      ring
-    linear_combination (-conj w) * this
-  have h3 : σ.vertexTwo - σ.vertexOne = (Real.sin σ.θ₃ : ℂ) * E := σ.vertexTwo_sub_vertexOne
-  have h4 : w + conj w = 2 * (w.re : ℂ) := by
-    rw [Complex.add_conj]
-    push_cast
-    ring
-  refine ⟨1 - w.re / Real.sin σ.θ₃, ?_⟩
-  have hτ : (((1 - w.re / Real.sin σ.θ₃ : ℝ)) : ℂ) * (Real.sin σ.θ₃ : ℂ) =
-      (Real.sin σ.θ₃ : ℂ) - (w.re : ℂ) := by
-    rw [← ofReal_mul, ← ofReal_sub]
-    congr 1
-    field_simp
-  linear_combination (1 / 2 : ℂ) * h1 + (1 / 2 : ℂ) * h2 + (-E / 2) * h4 +
-    (1 - (((1 - w.re / Real.sin σ.θ₃ : ℝ)) : ℂ)) * h3 - E * hτ
-
 def rotTwoInv (y : ModelCoordinates) : ModelCoordinates :=
   ofPlane (conj (K.σ.refl 2 (planeOf y)))
     (y 2 + K.ℓ * K.q₂ / K.σ.p₂ +
@@ -444,7 +407,7 @@ theorem liftM_rotTwoInv {y : ModelCoordinates} (hp : planeOf y ∈ patchTwo K.D)
   have hre2 : (K.D.f z).re < 3 / 2 := hp.2.2.2.2.2.2.1
   have hn : normSq (K.D.f z) ≤ 25 / 4 := le_of_lt hp.2.2.2.2.2.2.2.1
   have hfl : K.D.f (K.σ.refl 2 z) = conj (K.D.f z) := f_refl' K.D 2 hV
-  obtain ⟨τ, hM⟩ := midpoint_refl_two K.σ z
+  obtain ⟨τ, hM⟩ := K.σ.midpoint_refl_two z
   have hθ := K.phase.theta_wallTwo (z := z) (z' := K.σ.refl 2 z) hre1 hre2 hn K.ℓ_ne τ hM
     K.phase_closing
   have hX : planeCrossC K.σ.vertexTwo (z - conj (K.σ.refl 2 z)) =

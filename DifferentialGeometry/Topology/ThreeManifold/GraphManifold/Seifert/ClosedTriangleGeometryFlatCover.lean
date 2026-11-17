@@ -145,9 +145,9 @@ theorem mem_cover_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
   · left; left; right
     change ‖z - σ.vertexOne‖ < radOne D
     rw [h1, sub_self, norm_zero]; exact radOne_pos D
-  obtain ⟨hzb, n0, n1⟩ := eq_smul_vertexOne_of_wallOne hz hw
+  obtain ⟨hzb, n0, n1⟩ := σ.eq_smul_vertexOne_of_wallOne hz hw
   set t := σ.baryOne z with ht
-  obtain ⟨e0, e1, e2⟩ := wallSide_smul_vertexOne (σ := σ) t
+  obtain ⟨e0, e1, e2⟩ := Geometry.Euclidean.EuclidShape.wallSide_smul_vertexOne (σ := σ) t
   rw [← hzb] at e0 e1 e2
   have s1 := σ.sin_θ₁_pos
   have s2 := σ.sin_θ₂_pos
@@ -186,9 +186,9 @@ theorem mem_cover_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSi
   · left; right
     change ‖z - σ.vertexTwo‖ < radTwo D
     rw [h2, sub_self, norm_zero]; exact radTwo_pos D
-  obtain ⟨hzb, n0, n1⟩ := eq_smul_vertexTwo_of_wallZero hz hw
+  obtain ⟨hzb, n0, n1⟩ := σ.eq_smul_vertexTwo_of_wallZero hz hw
   set t := σ.baryTwo z with ht
-  obtain ⟨e0, e1, e2⟩ := wallSide_smul_vertexTwo (σ := σ) t
+  obtain ⟨e0, e1, e2⟩ := Geometry.Euclidean.EuclidShape.wallSide_smul_vertexTwo (σ := σ) t
   rw [← hzb] at e0 e1 e2
   have s1 := σ.sin_θ₁_pos
   have s2 := σ.sin_θ₂_pos
@@ -231,9 +231,9 @@ theorem mem_cover_of_wallTwo {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
   · left; right
     change ‖z - σ.vertexTwo‖ < radTwo D
     rw [h2, sub_self, norm_zero]; exact radTwo_pos D
-  obtain ⟨hzb, n0, n1⟩ := eq_seg_of_wallTwo hz hw
+  obtain ⟨hzb, n0, n1⟩ := σ.eq_seg_of_wallTwo hz hw
   set t := σ.baryOne z with ht
-  obtain ⟨e0, e1, e2⟩ := wallSide_segTwo (σ := σ) t
+  obtain ⟨e0, e1, e2⟩ := Geometry.Euclidean.EuclidShape.wallSide_segTwo (σ := σ) t
   rw [← hzb] at e0 e1 e2
   have s1 := σ.sin_θ₁_pos
   have s2 := σ.sin_θ₂_pos

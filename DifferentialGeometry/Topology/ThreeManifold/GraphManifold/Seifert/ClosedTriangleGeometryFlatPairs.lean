@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeVertices
+public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatReduce
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatSurj
 public import DifferentialGeometry.Topology.Algebra.Group.BezoutShift
@@ -342,17 +343,10 @@ theorem foldRel_of_liftM_eq {x x' : ModelCoordinates} (hx : x ∈ flatDomain K)
   rw [K.eq_deck_of hz' hn']
   exact foldRel_deck C hc h3 K _ hx
 
-theorem rotOne_injective (σ : Euclidean.EuclidShape) : Function.Injective σ.rotOne := by
-  intro a b h
-  unfold Euclidean.EuclidShape.rotOne at h
-  have hne := Complex.exp_ne_zero (-((σ.θ₃ : ℂ) * I))
-  have : exp (-((σ.θ₃ : ℂ) * I)) * (a - b) = 0 := by linear_combination -h
-  exact sub_eq_zero.mp ((mul_eq_zero.mp this).resolve_left hne)
-
 theorem planeOf_screwOne_of_wallTwo {x : ModelCoordinates}
     (hw : K.σ.wallSide 2 (planeOf x) = 0) :
     planeOf (K.screwOne x) = K.σ.refl 1 (planeOf x) := by
-  apply rotOne_injective K.σ
+  apply Euclidean.EuclidShape.rotOne_injective K.σ
   rw [K.rotOne_screwOne, K.σ.rotOne_refl_one]
   set w := K.σ.rotOne (planeOf x)
   set u := exp (-((K.σ.θ₁ : ℂ) * I)) * w with hu

@@ -1048,6 +1048,208 @@ theorem contDiff_rotOne : ContDiff ℝ ∞ σ.rotOne := by
   rw [h]
   exact ((Complex.contDiff_const_mul _).comp (contDiff_id.sub contDiff_const)).neg
 
+theorem vertexOne_ne_zero : σ.vertexOne ≠ 0 := by
+  intro h
+  have := congrArg norm h
+  rw [σ.norm_vertexOne, norm_zero] at this
+  exact σ.sin_θ₂_pos.ne' this
+
+theorem vertexTwo_ne_zero : σ.vertexTwo ≠ 0 := by
+  intro h
+  have := congrArg norm h
+  rw [σ.norm_vertexTwo, norm_zero] at this
+  exact σ.sin_θ₁_pos.ne' this
+
+theorem rotOne_injective : Function.Injective σ.rotOne := by
+  intro a b h
+  unfold rotOne at h
+  have hne := Complex.exp_ne_zero (-((σ.θ₃ : ℂ) * I))
+  have : exp (-((σ.θ₃ : ℂ) * I)) * (a - b) = 0 := by linear_combination -h
+  exact sub_eq_zero.mp ((mul_eq_zero.mp this).resolve_left hne)
+
+theorem midpoint_refl_two (z : ℂ) : ∃ τ : ℝ,
+    (z + σ.refl 2 z) / 2 = σ.vertexOne + τ * (σ.vertexTwo - σ.vertexOne) := by
+  set w := σ.rotTwo z with hw
+  set E := exp (-((σ.θ₂ : ℂ) * I)) with hE
+  have hs := σ.sin_θ₃_pos
+  have hEE : E * exp ((σ.θ₂ : ℂ) * I) = 1 := by
+    rw [hE, ← Complex.exp_add, neg_add_cancel, Complex.exp_zero]
+  have h1 : z - σ.vertexTwo = -(E * w) := by
+    rw [hw, rotTwo]
+    linear_combination (-(z - σ.vertexTwo)) * hEE
+  have hcE : conj E = exp ((σ.θ₂ : ℂ) * I) := by
+    rw [hE, show -((σ.θ₂ : ℂ) * I) = ((-σ.θ₂ : ℝ) : ℂ) * I by push_cast; ring,
+      conj_exp_mul_I]
+    congr 1
+    push_cast
+    ring
+  have h2 : σ.refl 2 z - σ.vertexTwo = -(E * conj w) := by
+    change σ.vertexTwo + exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (z - σ.vertexTwo) - σ.vertexTwo = _
+    rw [h1, map_neg, map_mul, hcE]
+    have : exp (-(2 * (σ.θ₂ : ℂ) * I)) * exp ((σ.θ₂ : ℂ) * I) = E := by
+      rw [hE, ← Complex.exp_add]
+      congr 1
+      ring
+    linear_combination (-conj w) * this
+  have h3 : σ.vertexTwo - σ.vertexOne = (Real.sin σ.θ₃ : ℂ) * E := σ.vertexTwo_sub_vertexOne
+  have h4 : w + conj w = 2 * (w.re : ℂ) := by
+    rw [Complex.add_conj]
+    push_cast
+    ring
+  refine ⟨1 - w.re / Real.sin σ.θ₃, ?_⟩
+  have hτ : (((1 - w.re / Real.sin σ.θ₃ : ℝ)) : ℂ) * (Real.sin σ.θ₃ : ℂ) =
+      (Real.sin σ.θ₃ : ℂ) - (w.re : ℂ) := by
+    rw [← ofReal_mul, ← ofReal_sub]
+    congr 1
+    field_simp
+  linear_combination (1 / 2 : ℂ) * h1 + (1 / 2 : ℂ) * h2 + (-E / 2) * h4 +
+    (1 - (((1 - w.re / Real.sin σ.θ₃ : ℝ)) : ℂ)) * h3 - E * hτ
+
+theorem vertexOne_ne_vertexTwo {σ : EuclidShape} : σ.vertexOne ≠ σ.vertexTwo := by
+  intro h
+  have := σ.norm_vertexOne_sub_vertexTwo
+  rw [h, sub_self, norm_zero] at this
+  exact σ.sin_θ₃_pos.ne' this.symm
+
+theorem wallSide_smul_vertexOne {σ : EuclidShape} (t : ℝ) :
+    σ.wallSide 0 ((t : ℂ) * σ.vertexOne) = t * (Real.sin σ.θ₂ * Real.sin σ.θ₃) ∧
+      σ.wallSide 1 ((t : ℂ) * σ.vertexOne) = 0 ∧
+      σ.wallSide 2 ((t : ℂ) * σ.vertexOne) = (1 - t) * (Real.sin σ.θ₁ * Real.sin σ.θ₂) := by
+  have he := σ.sin_θ₁_eq
+  refine ⟨?_, ?_, ?_⟩
+  · rw [wallSide_zero_apply, mul_im, ofReal_re, ofReal_im, zero_mul, add_zero, σ.vertexOne_im_aux]
+  · rw [wallSide_one_apply, mul_re, mul_im, ofReal_re, ofReal_im, σ.vertexOne_re_aux,
+      σ.vertexOne_im_aux]
+    ring
+  · rw [wallSide_two_apply, mul_re, mul_im, ofReal_re, ofReal_im, σ.vertexOne_re_aux,
+      σ.vertexOne_im_aux, he]
+    ring
+
+theorem wallSide_smul_vertexTwo {σ : EuclidShape} (t : ℝ) :
+    σ.wallSide 0 ((t : ℂ) * σ.vertexTwo) = 0 ∧
+      σ.wallSide 1 ((t : ℂ) * σ.vertexTwo) = t * (Real.sin σ.θ₁ * Real.sin σ.θ₃) ∧
+      σ.wallSide 2 ((t : ℂ) * σ.vertexTwo) = (1 - t) * (Real.sin σ.θ₁ * Real.sin σ.θ₂) := by
+  refine ⟨?_, ?_, ?_⟩
+  · rw [wallSide_zero_apply, vertexTwo, ← ofReal_mul, ofReal_im]
+  · rw [wallSide_one_apply, vertexTwo, ← ofReal_mul, ofReal_re, ofReal_im]
+    ring
+  · rw [wallSide_two_apply, vertexTwo, ← ofReal_mul, ofReal_re, ofReal_im]
+    ring
+
+theorem wallSide_segTwo {σ : EuclidShape} (t : ℝ) :
+    σ.wallSide 0 (σ.vertexTwo + (t : ℂ) * (σ.vertexOne - σ.vertexTwo)) =
+        t * (Real.sin σ.θ₂ * Real.sin σ.θ₃) ∧
+      σ.wallSide 1 (σ.vertexTwo + (t : ℂ) * (σ.vertexOne - σ.vertexTwo)) =
+        (1 - t) * (Real.sin σ.θ₁ * Real.sin σ.θ₃) ∧
+      σ.wallSide 2 (σ.vertexTwo + (t : ℂ) * (σ.vertexOne - σ.vertexTwo)) = 0 := by
+  have he := σ.sin_θ₁_eq
+  refine ⟨?_, ?_, ?_⟩
+  · rw [wallSide_zero_apply]
+    simp only [add_im, mul_im, sub_im, sub_re, ofReal_re, ofReal_im, σ.vertexOne_im_aux,
+      σ.vertexOne_re_aux, vertexTwo]
+    ring
+  · rw [wallSide_one_apply]
+    simp only [add_im, add_re, mul_im, mul_re, sub_im, sub_re, ofReal_re, ofReal_im,
+      σ.vertexOne_im_aux, σ.vertexOne_re_aux, vertexTwo]
+    ring
+  · rw [wallSide_two_apply]
+    simp only [add_im, add_re, mul_im, mul_re, sub_im, sub_re, ofReal_re, ofReal_im,
+      σ.vertexOne_im_aux, σ.vertexOne_re_aux, vertexTwo]
+    rw [he]
+    ring
+
+theorem mem_triangle_of_sides {σ : EuclidShape} {z : ℂ} (h0 : 0 ≤ σ.wallSide 0 z)
+    (h1 : 0 ≤ σ.wallSide 1 z) (h2 : 0 ≤ σ.wallSide 2 z) : z ∈ σ.triangle := by
+  intro i
+  fin_cases i
+  exacts [h0, h1, h2]
+
+theorem eq_smul_vertexOne_of_wallOne {σ : EuclidShape} {z : ℂ} (hz : z ∈ σ.triangle)
+    (hw : σ.wallSide 1 z = 0) :
+    z = ((σ.baryOne z : ℝ) : ℂ) * σ.vertexOne ∧ 0 ≤ σ.baryOne z ∧ σ.baryOne z ≤ 1 := by
+  have hb := σ.eq_bary z
+  have h2 : σ.baryTwo z = 0 := by rw [baryTwo, hw, zero_div]
+  rw [h2, ofReal_zero, zero_mul, zero_add] at hb
+  obtain ⟨n1, -, n3⟩ := σ.bary_nonneg hz
+  have hs := σ.bary_sum z
+  exact ⟨hb, n1, by linarith⟩
+
+theorem eq_smul_vertexTwo_of_wallZero {σ : EuclidShape} {z : ℂ} (hz : z ∈ σ.triangle)
+    (hw : σ.wallSide 0 z = 0) :
+    z = ((σ.baryTwo z : ℝ) : ℂ) * σ.vertexTwo ∧ 0 ≤ σ.baryTwo z ∧ σ.baryTwo z ≤ 1 := by
+  have hb := σ.eq_bary z
+  have h1 : σ.baryOne z = 0 := by rw [baryOne, hw, zero_div]
+  rw [h1, ofReal_zero, zero_mul, add_zero] at hb
+  obtain ⟨-, n2, n3⟩ := σ.bary_nonneg hz
+  have hs := σ.bary_sum z
+  exact ⟨hb, n2, by linarith⟩
+
+theorem eq_seg_of_wallTwo {σ : EuclidShape} {z : ℂ} (hz : z ∈ σ.triangle)
+    (hw : σ.wallSide 2 z = 0) :
+    z = σ.vertexTwo + ((σ.baryOne z : ℝ) : ℂ) * (σ.vertexOne - σ.vertexTwo) ∧
+      0 ≤ σ.baryOne z ∧ σ.baryOne z ≤ 1 := by
+  have hb := σ.eq_bary z
+  have h3 : σ.baryThree z = 0 := by rw [baryThree, hw, zero_div]
+  have hs := σ.bary_sum z
+  obtain ⟨n1, n2, -⟩ := σ.bary_nonneg hz
+  have h2 : σ.baryTwo z = 1 - σ.baryOne z := by linarith
+  refine ⟨?_, n1, by linarith⟩
+  calc z = ((σ.baryTwo z : ℝ) : ℂ) * σ.vertexTwo + ((σ.baryOne z : ℝ) : ℂ) * σ.vertexOne := hb
+    _ = _ := by rw [h2]; push_cast; ring
+
+theorem rotOne_segOne {σ : EuclidShape} (τ : ℝ) :
+    σ.rotOne (σ.vertexOne + (τ : ℂ) * (σ.vertexTwo - σ.vertexOne)) =
+      ((τ * Real.sin σ.θ₃ : ℝ) : ℂ) * exp ((σ.θ₁ : ℂ) * I) := by
+  rw [rotOne, add_sub_cancel_left, σ.vertexTwo_sub_vertexOne]
+  have hs := σ.θ_sum
+  have e : exp (-((σ.θ₃ : ℂ) * I)) * exp (-((σ.θ₂ : ℂ) * I)) = -exp ((σ.θ₁ : ℂ) * I) := by
+    rw [← Complex.exp_add, show -((σ.θ₃ : ℂ) * I) + -((σ.θ₂ : ℂ) * I) =
+      (σ.θ₁ : ℂ) * I + -(Real.pi * I) by
+        rw [show σ.θ₁ = Real.pi - σ.θ₂ - σ.θ₃ by linarith]; push_cast; ring,
+      Complex.exp_add, Complex.exp_neg, Complex.exp_pi_mul_I]
+    ring
+  rw [ofReal_mul]
+  linear_combination (-((τ : ℂ) * ((Real.sin σ.θ₃ : ℝ) : ℂ))) * e
+
+theorem isClosed_triangle : IsClosed σ.triangle := by
+  have e : σ.triangle = ⋂ i, {z | 0 ≤ σ.wallSide i z} := by
+    ext z
+    simp [triangle]
+  rw [e]
+  refine isClosed_iInter fun i => isClosed_le continuous_const ?_
+  fin_cases i
+  · exact Complex.continuous_im
+  · have h1 : (fun z => σ.wallSide 1 z) =
+        fun z => Real.sin σ.θ₃ * z.re - Real.cos σ.θ₃ * z.im :=
+      funext σ.wallSide_one_apply
+    change Continuous (fun z => σ.wallSide 1 z)
+    rw [h1]
+    exact (continuous_const.mul Complex.continuous_re).sub
+      (continuous_const.mul Complex.continuous_im)
+  · have h2 : (fun z => σ.wallSide 2 z) =
+        fun z => Real.sin σ.θ₁ * Real.sin σ.θ₂ - Real.sin σ.θ₂ * z.re - Real.cos σ.θ₂ * z.im :=
+      funext σ.wallSide_two_apply
+    change Continuous (fun z => σ.wallSide 2 z)
+    rw [h2]
+    exact (continuous_const.sub (continuous_const.mul Complex.continuous_re)).sub
+      (continuous_const.mul Complex.continuous_im)
+
+theorem isCompact_triangle_cut (δ : ℝ) : IsCompact {z | z ∈ σ.triangle ∧ δ ≤ ‖z‖} := by
+  refine Metric.isCompact_of_isClosed_isBounded
+    (σ.isClosed_triangle.inter (isClosed_le continuous_const continuous_norm)) ?_
+  refine (Metric.isBounded_closedBall (x := (0 : ℂ)) (r := 1)).subset fun z hz => ?_
+  rw [Metric.mem_closedBall, dist_zero_right]
+  exact σ.norm_le_one_of_mem hz.1
+
+theorem half_le_sin_θ₃ : 1 / 2 ≤ Real.sin σ.θ₃ := by
+  have hp6 : σ.p₃ ≤ 6 :=
+    order_le_six σ.two_le_p₁ σ.two_le_p₂ (by linarith [σ.orders_nat_eq])
+  have hp : (0 : ℝ) < σ.p₃ := by have := p_pos_aux σ.two_le_p₃; linarith
+  have h1 : Real.pi / 6 ≤ σ.θ₃ :=
+    div_le_div_of_nonneg_left Real.pi_pos.le hp (by exact_mod_cast hp6)
+  rw [← Real.sin_pi_div_six]
+  exact Real.sin_le_sin_of_le_of_le_pi_div_two (by linarith [Real.pi_pos]) σ.θ₃_le h1
+
 end EuclidShape
 
 end DifferentialGeometry.Geometry.Euclidean

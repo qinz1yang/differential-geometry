@@ -47,11 +47,11 @@ theorem bridgeTwo_im_nonneg {z : ℂ} (hw : 0 ≤ σ.wallTwo z) : 0 ≤ (σ.brid
 
 theorem angleZeroHole_mem {z : ℂ} (hz : 0 < z.im) (hx : 0 ≤ z.re) :
     0 ≤ σ.angleZeroHole z ∧ σ.angleZeroHole z < Real.pi :=
-  halfArg_mem_Ico (σ.bridgeZero_im_nonneg hx) (σ.three_halves_hole_pos hz)
+  Analysis.halfArg_mem_Ico (σ.bridgeZero_im_nonneg hx) (σ.three_halves_hole_pos hz)
 
 theorem angleTwoHole_mem (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈ σ.domTwo) (hw : 0 ≤ σ.wallTwo z) :
     0 < σ.angleTwoHole z ∧ σ.angleTwoHole z ≤ Real.pi :=
-  negHalfArg_mem_Ioc (σ.bridgeTwo_im_nonneg hw) (σ.bridgeTwo_hole_pos hθ hz)
+  Analysis.negHalfArg_mem_Ioc (σ.bridgeTwo_im_nonneg hw) (σ.bridgeTwo_hole_pos hθ hz)
 
 theorem angleHole_mem (hθ : σ.θ₂ = 0) (a b : ℝ) {z : ℂ} (hz : z ∈ σ.domTwo) (hx : 0 ≤ z.re)
     (hw : 0 ≤ σ.wallTwo z) : 0 ≤ σ.angleHole a b z ∧ σ.angleHole a b z ≤ Real.pi := by
@@ -66,13 +66,13 @@ theorem angleOneCone_mem {z : ℂ} (hz : z ∈ σ.domOne) (hw : 0 ≤ σ.wallOne
     0 < σ.angleOneCone z ∧ σ.angleOneCone z ≤ Real.pi := by
   have hp := σ.bridgeOne_cone_pos hz
   rw [sub_neg_eq_add] at hp
-  exact negHalfArg_mem_Ioc (σ.bridgeOne_im_nonneg hw) hp
+  exact Analysis.negHalfArg_mem_Ioc (σ.bridgeOne_im_nonneg hw) hp
 
 theorem angleTwoCone_mem (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈ σ.domTwo) (hw : 0 ≤ σ.wallTwo z) :
     0 ≤ σ.angleTwoCone z ∧ σ.angleTwoCone z < Real.pi := by
   have hp := σ.bridgeTwo_cone_pos hθ hz
   rw [sub_neg_eq_add] at hp
-  exact halfArg_mem_Ico (σ.bridgeTwo_im_nonneg hw) hp
+  exact Analysis.halfArg_mem_Ico (σ.bridgeTwo_im_nonneg hw) hp
 
 theorem angleCone_mem (hθ : σ.θ₂ = 0) {p : ℕ} (hp : σ.θ₁ * p = Real.pi) (a b φa φb : ℝ) {z : ℂ}
     (hz1 : z ∈ σ.domOne) (hz2 : z ∈ σ.domTwo) (hw1 : 0 ≤ σ.wallOne z) (hw2 : 0 ≤ σ.wallTwo z)

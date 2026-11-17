@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeVertices
+public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCore
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatPatches
 public import Mathlib.RingTheory.Etale.Weakly
@@ -35,22 +36,6 @@ open DifferentialGeometry.Geometry.Euclidean
 open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable (σ : Geometry.Euclidean.EuclidShape)
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.isClosed_triangle : IsClosed σ.triangle := by
-  have e : σ.triangle = ⋂ i, {z | 0 ≤ σ.wallSide i z} := by
-    ext z
-    simp [Geometry.Euclidean.EuclidShape.triangle]
-  rw [e]
-  exact isClosed_iInter fun i => isClosed_le continuous_const (σ.contDiff_wallSide i).continuous
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.isCompact_triangle_cut (δ : ℝ) : IsCompact {z | z ∈ σ.triangle ∧ δ ≤ ‖z‖} := by
-  refine Metric.isCompact_of_isClosed_isBounded
-    (σ.isClosed_triangle.inter (isClosed_le continuous_const continuous_norm)) ?_
-  refine (Metric.isBounded_closedBall (x := (0 : ℂ)) (r := 1)).subset fun z hz => ?_
-  rw [mem_closedBall, dist_zero_right]
-  exact σ.norm_le_one_of_mem hz.1
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.half_le_sin_θ₃ : 1 / 2 ≤ Real.sin σ.θ₃ := Geometry.Euclidean.EuclidShape.half_le_sin_aux σ.two_le_p₃ σ.p_le_six.2.2
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.germ_wallZero {a : ℝ} (ha : 0 < a) :
     compactOuterGerm σ.p₃ (a : ℂ) = ((-(7 / 2 - a ^ σ.p₃ / 2) : ℝ) : ℂ) := by

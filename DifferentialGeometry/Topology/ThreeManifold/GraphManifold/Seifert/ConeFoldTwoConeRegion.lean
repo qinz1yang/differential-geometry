@@ -170,7 +170,7 @@ theorem angleTwoConeC_mem (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z ∈ σ.domTwoC)
     (hw : 0 ≤ σ.wallTwo z) : 0 ≤ σ.angleTwoConeC z ∧ σ.angleTwoConeC z < Real.pi := by
   have hp := σ.bridgeTwoC_cone_pos hθ hz
   rw [sub_neg_eq_add] at hp
-  exact halfArg_mem_Ico (σ.bridgeTwoC_im_nonneg hθ hz hw) hp
+  exact Analysis.halfArg_mem_Ico (σ.bridgeTwoC_im_nonneg hθ hz hw) hp
 
 theorem angleConeC_mem (hθ : 0 < σ.θ₂) {p : ℕ} (hp : σ.θ₁ * p = Real.pi) (a b φa φb : ℝ)
     {z : ℂ} (hz1 : z ∈ σ.domOne) (hz2 : z ∈ σ.domTwoC) (hw1 : 0 ≤ σ.wallOne z)

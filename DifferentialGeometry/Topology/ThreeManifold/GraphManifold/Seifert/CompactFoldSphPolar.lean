@@ -207,7 +207,7 @@ theorem sphAngleOneAtOne_le_sphAngleTwoAtOne {z : ℂ} (hz1 : z ∈ σ.sphDomOne
     rw [sphBridgeTwo, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]
     have := Real.sqrt_nonneg (σ.sphCofBridgeTwo z)
     positivity
-  exact Geometry.Euclidean.EuclidShape.halfArg_le_negHalfArg (sphModOne_pos hs z) hpos1 hpos2 hn1 hn2 hI1 hI2
+  exact Geometry.Euclidean.halfArg_le_negHalfArg (sphModOne_pos hs z) hpos1 hpos2 hn1 hn2 hI1 hI2
     (by linarith)
 
 theorem sphAngleTwoAtTwo_le_sphAngleZeroAtTwo {z : ℂ} (hz2 : z ∈ σ.sphDomTwo)
@@ -231,7 +231,7 @@ theorem sphAngleTwoAtTwo_le_sphAngleZeroAtTwo {z : ℂ} (hz2 : z ∈ σ.sphDomTw
     rw [sphBridgeZero, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]
     have := Real.sqrt_nonneg (σ.sphCofBridgeZero z)
     positivity
-  exact Geometry.Euclidean.EuclidShape.halfArg_le_negHalfArg (sphModTwo_pos hs z) hpos2 hpos0 hn2 hn0 hI2 hI0
+  exact Geometry.Euclidean.halfArg_le_negHalfArg (sphModTwo_pos hs z) hpos2 hpos0 hn2 hn0 hI2 hI0
     (by linarith)
 
 theorem sphAngleOneAtThree_le_sphAngleZeroAtThree {z : ℂ} (hz1 : z ∈ σ.sphDomOne)
@@ -255,7 +255,7 @@ theorem sphAngleOneAtThree_le_sphAngleZeroAtThree {z : ℂ} (hz1 : z ∈ σ.sphD
     rw [sphBridgeZero, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]
     have := Real.sqrt_nonneg (σ.sphCofBridgeZero z)
     positivity
-  exact Geometry.Euclidean.EuclidShape.halfArg_le_negHalfArg (sphModThree_pos (sphCanon_bounds_one hs hz1).2)
+  exact Geometry.Euclidean.halfArg_le_negHalfArg (sphModThree_pos (sphCanon_bounds_one hs hz1).2)
     hpos1 hpos0 hn1 hn0 hI1 hI0 hre
 
 theorem contDiffAt_rotOne_sph {z : ℂ} (h : 1 + conj σ.vertexOne * z ≠ 0) :
@@ -320,7 +320,7 @@ theorem sphPsiTwo_refl_two {z : ℂ} (hz : z ∈ σ.reflChart 2) :
 theorem sphPsiTwo_refl_zero {z : ℂ} (h : 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re)
     (h1 : -Real.pi < 2 * σ.θ₂ - σ.sphPsiTwo z) (h2 : 2 * σ.θ₂ - σ.sphPsiTwo z < Real.pi) :
     σ.sphPsiTwo (σ.refl 0 z) = 2 * σ.θ₂ - σ.sphPsiTwo z := by
-  rw [sphPsiTwo, rotTwo_refl_zero_sph hs, Geometry.Euclidean.EuclidShape.two_mul_ofReal_mul_I]
+  rw [sphPsiTwo, rotTwo_refl_zero_sph hs, Complex.two_mul_ofReal_mul_I]
   exact Geometry.Euclidean.EuclidShape.discAngle_exp_mul_conj h h1 h2
 
 omit hs in
@@ -332,7 +332,7 @@ theorem sphPsiThree_refl_one {z : ℂ} (h : 0 < ‖z‖ + z.re)
     (h1 : -Real.pi < 2 * σ.θ₃ - discAngle z) (h2 : 2 * σ.θ₃ - discAngle z < Real.pi) :
     discAngle (σ.refl 1 z) = 2 * σ.θ₃ - discAngle z := by
   change discAngle (exp (2 * (σ.θ₃ : ℂ) * I) * conj z) = _
-  rw [Geometry.Euclidean.EuclidShape.two_mul_ofReal_mul_I]
+  rw [Complex.two_mul_ofReal_mul_I]
   exact Geometry.Euclidean.EuclidShape.discAngle_exp_mul_conj h h1 h2
 
 theorem sphAngleOneAtOne_refl_one (z : ℂ) :

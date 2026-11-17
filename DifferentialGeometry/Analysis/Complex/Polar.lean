@@ -51,4 +51,8 @@ theorem eq_of_polar_zero {u : ℂ} {S θ : ℝ}
   rw [← h]
   apply Complex.ext <;> simp
 
+theorem two_mul_ofReal_mul_I (θ : ℝ) : 2 * (θ : ℂ) * I = ((2 * θ : ℝ) : ℂ) * I := by
+  push_cast
+  ring
+
 end Complex

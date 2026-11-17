@@ -48,22 +48,6 @@ theorem negHalfArg_mem {S R J : ℝ} : negHalfArg S R J ∈ Set.Ioo 0 (2 * Real.
   have h2 := Real.arctan_lt_pi_div_two (J / (S - R))
   constructor <;> unfold negHalfArg <;> linarith
 
-theorem halfArg_mem_Ico {S R J : ℝ} (hJ : 0 ≤ J) (hSR : 0 < S + R) :
-    0 ≤ halfArg S R J ∧ halfArg S R J < Real.pi := by
-  unfold halfArg
-  have h1 : 0 ≤ J / (S + R) := div_nonneg hJ hSR.le
-  have h2 := Real.arctan_lt_pi_div_two (J / (S + R))
-  have h3 : 0 ≤ Real.arctan (J / (S + R)) := Real.arctan_nonneg.2 h1
-  constructor <;> linarith
-
-theorem negHalfArg_mem_Ioc {S R J : ℝ} (hJ : 0 ≤ J) (hSR : 0 < S - R) :
-    0 < negHalfArg S R J ∧ negHalfArg S R J ≤ Real.pi := by
-  unfold negHalfArg
-  have h1 : 0 ≤ J / (S - R) := div_nonneg hJ hSR.le
-  have h2 := Real.arctan_lt_pi_div_two (J / (S - R))
-  have h3 : 0 ≤ Real.arctan (J / (S - R)) := Real.arctan_nonneg.2 h1
-  constructor <;> linarith
-
 theorem halfArg_neg (S R J : ℝ) : halfArg S R (-J) = -halfArg S R J := by
   simp [halfArg, neg_div, Real.arctan_neg]
 
@@ -137,3 +121,44 @@ theorem negHalfArg_deriv_on {S R J R' I' : ℝ} (hS : 0 < S) (hI : J = 0) (hR : 
   ring
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+namespace DifferentialGeometry.Analysis
+
+open DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+theorem halfArg_mem_Ico {S R J : ℝ} (hJ : 0 ≤ J) (hSR : 0 < S + R) :
+    0 ≤ halfArg S R J ∧ halfArg S R J < Real.pi := by
+  unfold halfArg
+  have h1 : 0 ≤ J / (S + R) := div_nonneg hJ hSR.le
+  have h2 := Real.arctan_lt_pi_div_two (J / (S + R))
+  have h3 : 0 ≤ Real.arctan (J / (S + R)) := Real.arctan_nonneg.2 h1
+  constructor <;> linarith
+
+theorem negHalfArg_mem_Ioc {S R J : ℝ} (hJ : 0 ≤ J) (hSR : 0 < S - R) :
+    0 < negHalfArg S R J ∧ negHalfArg S R J ≤ Real.pi := by
+  unfold negHalfArg
+  have h1 : 0 ≤ J / (S - R) := div_nonneg hJ hSR.le
+  have h2 := Real.arctan_lt_pi_div_two (J / (S - R))
+  have h3 : 0 ≤ Real.arctan (J / (S - R)) := Real.arctan_nonneg.2 h1
+  constructor <;> linarith
+
+end DifferentialGeometry.Analysis
+
+namespace DifferentialGeometry.Geometry.Euclidean
+
+open DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Analysis
+
+theorem halfArg_le_negHalfArg {S R J R' J' : ℝ} (hS : 0 < S) (hSR : 0 < S + R)
+    (hSR' : 0 < S - R') (h : R ^ 2 + J ^ 2 = S ^ 2) (h' : R' ^ 2 + J' ^ 2 = S ^ 2)
+    (hJ : 0 ≤ J) (hJ' : 0 ≤ J') (hRR : R' ≤ R) : halfArg S R J ≤ negHalfArg S R' J' := by
+  obtain ⟨a0, a1⟩ := halfArg_mem_Ico hJ hSR
+  obtain ⟨b0, b1⟩ := negHalfArg_mem_Ioc hJ' hSR'
+  by_contra hc
+  have hlt : negHalfArg S R' J' < halfArg S R J := not_le.1 hc
+  have := Real.cos_lt_cos_of_nonneg_of_le_pi b0.le a1.le hlt
+  rw [halfArg_cos hS hSR h, negHalfArg_cos hS hSR' h'] at this
+  rw [div_lt_div_iff_of_pos_right hS] at this
+  linarith
+
+end DifferentialGeometry.Geometry.Euclidean

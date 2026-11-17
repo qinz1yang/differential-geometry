@@ -696,18 +696,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.negHalfArg_me
   have h2 : 0 ≤ Real.arctan (J / (S - R)) := Real.arctan_nonneg.2 (div_nonneg hJ hSR.le)
   constructor <;> linarith
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.halfArg_le_negHalfArg {S R J R' J' : ℝ} (hS : 0 < S) (hSR : 0 < S + R)
-    (hSR' : 0 < S - R') (h : R ^ 2 + J ^ 2 = S ^ 2) (h' : R' ^ 2 + J' ^ 2 = S ^ 2)
-    (hJ : 0 ≤ J) (hJ' : 0 ≤ J') (hRR : R' ≤ R) : halfArg S R J ≤ negHalfArg S R' J' := by
-  obtain ⟨a0, a1⟩ := Geometry.Euclidean.EuclidShape.halfArg_mem_Ico hSR hJ
-  obtain ⟨b0, b1⟩ := Geometry.Euclidean.EuclidShape.negHalfArg_mem_Ioc hSR' hJ'
-  by_contra hc
-  have hlt : negHalfArg S R' J' < halfArg S R J := not_le.1 hc
-  have := Real.cos_lt_cos_of_nonneg_of_le_pi b0.le a1.le hlt
-  rw [halfArg_cos hS hSR h, negHalfArg_cos hS hSR' h'] at this
-  rw [div_lt_div_iff_of_pos_right hS] at this
-  linarith
-
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.im_nonneg_of_bridge {u : ℂ} {w P : ℝ} (hw : 0 ≤ w) (hu : u.im = w * Real.sqrt P / 3) :
     0 ≤ u.im := by
   rw [hu]
@@ -731,7 +719,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleOneAtOne
     rw [bridgeTwo, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]
     have := Real.sqrt_nonneg (σ.cofBridgeTwo z)
     positivity
-  exact Geometry.Euclidean.EuclidShape.halfArg_le_negHalfArg (σ.modOne_pos z) hpos1 hpos2 hn1 hn2 hI1 hI2 (by linarith)
+  exact Geometry.Euclidean.halfArg_le_negHalfArg (σ.modOne_pos z) hpos1 hpos2 hn1 hn2 hI1 hI2 (by linarith)
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleTwoAtTwo_le_angleZeroAtTwo {z : ℂ} (hz2 : z ∈ σ.domTwo) (hz0 : z ∈ σ.domZero)
     (hpos2 : 0 < σ.modTwo z + ((σ.bridgeTwo z).re + 3 / 2))
@@ -754,7 +742,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleTwoAtTwo
     rw [bridgeZero, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]
     have := Real.sqrt_nonneg (σ.cofBridgeZero z)
     positivity
-  exact Geometry.Euclidean.EuclidShape.halfArg_le_negHalfArg (σ.modTwo_pos z) hpos2 hpos0 hn2 hn0 hI2 hI0 (by linarith)
+  exact Geometry.Euclidean.halfArg_le_negHalfArg (σ.modTwo_pos z) hpos2 hpos0 hn2 hn0 hI2 hI0 (by linarith)
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleOneAtThree_le_angleZeroAtThree {z : ℂ} (hz1 : z ∈ σ.domOne) (hz0 : z ∈ σ.domZero)
     (hpos1 : 0 < σ.modThree z + (σ.bridgeOne z).re)
@@ -777,7 +765,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleOneAtThr
     rw [bridgeZero, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]
     have := Real.sqrt_nonneg (σ.cofBridgeZero z)
     positivity
-  exact Geometry.Euclidean.EuclidShape.halfArg_le_negHalfArg (σ.modThree_pos hz1.2.2) hpos1 hpos0 hn1 hn0 hI1 hI0 hre
+  exact Geometry.Euclidean.halfArg_le_negHalfArg (σ.modThree_pos hz1.2.2) hpos1 hpos0 hn1 hn0 hI1 hI0 hre
 
 def _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.psiOne (z : ℂ) : ℝ := discAngle (σ.rotOne z)
 
@@ -867,17 +855,13 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.discAngle_exp
     (by rw [_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.discAngle_conj]; linarith) (by rw [_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.discAngle_conj]; linarith), _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.discAngle_conj]
   ring
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.two_mul_ofReal_mul_I (θ : ℝ) : 2 * (θ : ℂ) * I = ((2 * θ : ℝ) : ℂ) * I := by
-  push_cast
-  ring
-
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.psiOne_refl_one (z : ℂ) : σ.psiOne (σ.refl 1 z) = -σ.psiOne z := by
   rw [Geometry.Euclidean.EuclidShape.psiOne, Geometry.Euclidean.EuclidShape.rotOne_refl_one, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.discAngle_conj, Geometry.Euclidean.EuclidShape.psiOne]
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.psiOne_refl_two {z : ℂ} (h : 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re)
     (h1 : -Real.pi < 2 * σ.θ₁ - σ.psiOne z) (h2 : 2 * σ.θ₁ - σ.psiOne z < Real.pi) :
     σ.psiOne (σ.refl 2 z) = 2 * σ.θ₁ - σ.psiOne z := by
-  rw [Geometry.Euclidean.EuclidShape.psiOne, Geometry.Euclidean.EuclidShape.rotOne_refl_two, Geometry.Euclidean.EuclidShape.two_mul_ofReal_mul_I]
+  rw [Geometry.Euclidean.EuclidShape.psiOne, Geometry.Euclidean.EuclidShape.rotOne_refl_two, Complex.two_mul_ofReal_mul_I]
   exact _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.discAngle_exp_mul_conj h h1 h2
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.psiTwo_refl_two (z : ℂ) : σ.psiTwo (σ.refl 2 z) = -σ.psiTwo z := by
@@ -886,7 +870,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.psiTwo_refl_t
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.psiTwo_refl_zero {z : ℂ} (h : 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re)
     (h1 : -Real.pi < 2 * σ.θ₂ - σ.psiTwo z) (h2 : 2 * σ.θ₂ - σ.psiTwo z < Real.pi) :
     σ.psiTwo (σ.refl 0 z) = 2 * σ.θ₂ - σ.psiTwo z := by
-  rw [Geometry.Euclidean.EuclidShape.psiTwo, Geometry.Euclidean.EuclidShape.rotTwo_refl_zero, Geometry.Euclidean.EuclidShape.two_mul_ofReal_mul_I]
+  rw [Geometry.Euclidean.EuclidShape.psiTwo, Geometry.Euclidean.EuclidShape.rotTwo_refl_zero, Complex.two_mul_ofReal_mul_I]
   exact _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.discAngle_exp_mul_conj h h1 h2
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.psiThree_refl_zero (z : ℂ) : discAngle (σ.refl 0 z) = -discAngle z :=
@@ -896,7 +880,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.psiThree_refl
     (h1 : -Real.pi < 2 * σ.θ₃ - discAngle z) (h2 : 2 * σ.θ₃ - discAngle z < Real.pi) :
     discAngle (σ.refl 1 z) = 2 * σ.θ₃ - discAngle z := by
   change discAngle (exp (2 * (σ.θ₃ : ℂ) * I) * conj z) = _
-  rw [Geometry.Euclidean.EuclidShape.two_mul_ofReal_mul_I]
+  rw [Complex.two_mul_ofReal_mul_I]
   exact _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.discAngle_exp_mul_conj h h1 h2
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleOneAtOne_refl_one (z : ℂ) :
