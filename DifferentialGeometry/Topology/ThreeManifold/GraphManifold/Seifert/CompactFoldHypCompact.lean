@@ -132,11 +132,11 @@ theorem norm_le_of_mem {z : ℂ} (hz : z ∈ σ.triangle) :
   have hv := wallSide_two_vertexOne h
   rw [wallSide_two_klein h] at hv
   have hv1re : σ.vertexOne.re = CompactShape.sideTanOne σ * Real.cos σ.θ₃ := by
-    rw [vertexOne_eq, exp_ofReal_mul_I]
+    rw [σ.vertexOne_eq_ray, exp_ofReal_mul_I]
     simp only [mul_re, mul_im, add_re, add_im, ofReal_re, ofReal_im, I_re, I_im]
     ring
   have hv1im : σ.vertexOne.im = CompactShape.sideTanOne σ * Real.sin σ.θ₃ := by
-    rw [vertexOne_eq, exp_ofReal_mul_I]
+    rw [σ.vertexOne_eq_ray, exp_ofReal_mul_I]
     simp only [mul_re, mul_im, add_re, add_im, ofReal_re, ofReal_im, I_re, I_im]
     ring
   have hnv1 : normSq σ.vertexOne = CompactShape.sideTanOne σ ^ 2 := by
@@ -154,7 +154,7 @@ theorem norm_le_of_mem {z : ℂ} (hz : z ∈ σ.triangle) :
     exact mul_nonneg hk hzi
   have hw1 : 0 ≤ Real.sin σ.θ₃ * (klein z).re - Real.cos σ.θ₃ * (klein z).im := by
     have := hz.2 1
-    rw [CompactShape.wallSide_one_apply_sph] at this
+    rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.wallSide_one_eq] at this
     rw [klein_re, klein_im]
     convert mul_nonneg hk this using 1
     ring

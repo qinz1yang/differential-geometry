@@ -468,9 +468,6 @@ theorem relInt_edge :
       exact ⟨x.2.1, le_of_lt hx⟩
     · exact isOpen_lt (RadialBand.height_continuous.comp continuous_subtype_val) continuous_const
 
-theorem relInt_empty {X : Type*} [TopologicalSpace X] (A : Set X) : Topology.relInterior A ∅ = ∅ := by
-  simp [Topology.relInterior]
-
 theorem slimSet_eq : (cutChoice ballZeroDomainsL).slimSet = ∅ :=
   eq_empty_of_forall_notMem fun x ⟨h, _⟩ =>
     (CircleRegion.false_of_bot Wc ⟨x, h⟩).elim
@@ -479,7 +476,7 @@ theorem regionTwo_eq_regionOneSet : (cutChoice ballZeroDomainsL).M₂ = regionOn
   change zeroCuspComplement ballZeroDomainsL RadialBand.radialCuspCores \
     Topology.relInterior (zeroCuspComplement ballZeroDomainsL RadialBand.radialCuspCores)
       (cutChoice ballZeroDomainsL).slimSet = regionOneSet
-  rw [slimSet_eq, relInt_empty, sdiff_empty]
+  rw [slimSet_eq, relInterior_empty, sdiff_empty]
   exact regionM1_eq
 
 theorem regionThree_eq_sphereSecondRe_le_and_height_mem_Icc : (cutChoice ballZeroDomainsL).M₃ =

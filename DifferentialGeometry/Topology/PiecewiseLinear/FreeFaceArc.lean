@@ -185,7 +185,7 @@ theorem IsTube.exists_dualCell_model (ht : IsTube K N C D Dbd h N') {a : E3}
   have hCN := ht.dualCell_subset ha
   have hCc : IsCompact (C a) := (ht.dualBall a ha).isPolyhedron.isCompact
   have hbd : f '' stdSimplexBoundary 3 = frontier (C a) :=
-    IsPLHomeomorphOn.image_stdSimplexBoundary_eq_frontier (n := 2) hf
+    IsPLHomeomorphOn.image_stdSimplexBoundary (n := 2) hf
   have hopen : f '' Analysis.Convex.openSimplex (stdVertices 2) = interior (C a) := by
     have h1 : f '' Analysis.Convex.openSimplex (stdVertices 2) = C a \ f '' stdSimplexBoundary 3 :=
       IsPLHomeomorphOn.image_openSimplex_stdVertices (n := 2) hf

@@ -62,7 +62,7 @@ theorem contDiffAt_sphAngleCornerTwo (a b β β' : ℝ) {z : ℂ} (hz2 : z ∈ �
     ContDiffAt ℝ ∞ (σ.sphAngleCornerTwo a b β β') z := by
   have hv2 : 1 + σ.vertexTwo * z ≠ 0 := hz2.1
   have hτ : ContDiffAt ℝ ∞ (fun u => Analysis.Parabolic.Energy.timeCutoff a b ‖σ.rotTwo u‖) z :=
-    (contDiff_coneStep a b).contDiffAt.comp z
+    (Analysis.Parabolic.Energy.contDiff_timeCutoff a b).contDiffAt.comp z
       (contDiffAt_norm_rotTwo hs hv2 (rotTwo_ne_zero_of_domTwo hz2))
   have hsw := contDiffAt_sphLensSwitch hs β β' hv2
   exact ((contDiffAt_const.sub hτ).mul (contDiffAt_const.mul

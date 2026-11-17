@@ -82,22 +82,7 @@ theorem rho_lt_of_mem_tsupport_block {rd : ℝ} (hrd : 0 < rd)
 
 end BoundarySupplyCore
 
-theorem baseConstant_le_augmentedConstant (hΔ : 0 < Δ) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) :
-    2010000 + 2000000 * Δ ≤ 2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹ := by
-  have h1 := inv_pos.mpr hβ1
-  have h2 := inv_pos.mpr hb
-  have := hΔ.le
-  nlinarith
-
 namespace BoundarySupply
-
-theorem abs_sub_proj_le_norm (U : ℝ) (v : EuclideanSpace ℝ (Fin 1)) :
-    |U - (EuclideanSpace.proj (0 : Fin 1) : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ) v| ≤
-      ‖EuclideanSpace.single 0 U - v‖ := by
-  have h := PiLp.norm_apply_le (EuclideanSpace.single 0 U - v) 0
-  rw [Real.norm_eq_abs] at h
-  convert h using 2
-  simp
 
 theorem riemannianEDistOf_le_ofReal_dist (q a : W.pieceInterior ⊤) :
     riemannianEDistOf g q.val a.val ≤

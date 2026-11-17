@@ -122,15 +122,6 @@ open ConeShape
 
 variable (σ : ConeShape)
 
-theorem glOfDet'_det_pos (A : Matrix (Fin 2) (Fin 2) ℝ) (hA : 0 < A.det) :
-    0 < (glOfDet A hA).det.val := by
-  simpa [glOfDet, Matrix.GeneralLinearGroup.mkOfDetNeZero] using hA
-
-theorem coe_glOfDet'_smul (A : Matrix (Fin 2) (Fin 2) ℝ) (hA : 0 < A.det) (z : ℍ) :
-    ((glOfDet A hA • z : ℍ) : ℂ) = (A 0 0 * (z : ℂ) + A 0 1) / (A 1 0 * z + A 1 1) := by
-  rw [UpperHalfPlane.coe_smul_of_det_pos (glOfDet'_det_pos A hA)]
-  rfl
-
 def transMatrix (t : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![1, t; 0, 1]
 
 theorem transMatrix_det (t : ℝ) : 0 < (transMatrix t).det := by
@@ -144,17 +135,17 @@ theorem circleMatrix_det : 0 < (circleMatrix σ).det := by
 
 def moveTrans (t : ℝ) : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates :=
   pairingDiffeo (glOfDet (transMatrix 0) (transMatrix_det 0))
-    (glOfDet'_det_pos _ (transMatrix_det 0)) t
+    (glOfDet_det_pos _ (transMatrix_det 0)) t
 
 def rhoZero (c : ℝ) : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates := foldFlip c
 
 def rhoOne : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates :=
   (foldFlip 0).trans (pairingDiffeo (glOfDet (transMatrix (2 * σ.width))
-    (transMatrix_det _)) (glOfDet'_det_pos _ (transMatrix_det _)) 0)
+    (transMatrix_det _)) (glOfDet_det_pos _ (transMatrix_det _)) 0)
 
 def rhoTwo (c : ℝ) : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates :=
   (foldFlip c).trans (pairingDiffeo (glOfDet (circleMatrix σ) (circleMatrix_det σ))
-    (glOfDet'_det_pos _ (circleMatrix_det σ)) 0)
+    (glOfDet_det_pos _ (circleMatrix_det σ)) 0)
 
 theorem zOf_mobiusLogMap (g' : GL (Fin 2) ℝ) (t : ℝ) (p : ModelCoordinates) :
     zOf (mobiusLogMap g' t p) = ((g' • logPoint p : ℍ) : ℂ) := by
@@ -162,7 +153,7 @@ theorem zOf_mobiusLogMap (g' : GL (Fin 2) ℝ) (t : ℝ) (p : ModelCoordinates) 
 
 theorem zOf_moveTrans (t : ℝ) (p : ModelCoordinates) : zOf (moveTrans t p) = zOf p := by
   change zOf (mobiusLogMap _ t p) = _
-  rw [zOf_mobiusLogMap, coe_glOfDet'_smul]
+  rw [zOf_mobiusLogMap, coe_glOfDet_smul]
   simp [transMatrix, zOf]
 
 theorem moveTrans_two (t : ℝ) (p : ModelCoordinates) : moveTrans t p 2 = p 2 + t :=
@@ -177,7 +168,7 @@ theorem rhoZero_two (c : ℝ) (p : ModelCoordinates) : rhoZero c p 2 = c - p 2 :
 
 theorem zOf_rhoOne (p : ModelCoordinates) : zOf (rhoOne σ p) = σ.refl 1 (zOf p) := by
   change zOf (mobiusLogMap _ 0 (flipMap 0 p)) = _
-  rw [zOf_mobiusLogMap, coe_glOfDet'_smul]
+  rw [zOf_mobiusLogMap, coe_glOfDet_smul]
   change _ = 2 * (σ.width : ℂ) - conj (zOf p)
   have h := coe_logPoint_flipMap 0 p
   rw [zOf] at h
@@ -195,7 +186,7 @@ theorem rhoOne_two (p : ModelCoordinates) : rhoOne σ p 2 = -p 2 := by
 theorem zOf_rhoTwo (c : ℝ) (p : ModelCoordinates) (hp : 0 < (zOf p).im) :
     zOf (rhoTwo σ c p) = σ.refl 2 (zOf p) := by
   change zOf (mobiusLogMap _ 0 (flipMap c p)) = _
-  rw [zOf_mobiusLogMap, coe_glOfDet'_smul]
+  rw [zOf_mobiusLogMap, coe_glOfDet_smul]
   have h := coe_logPoint_flipMap c p
   rw [zOf] at h
   simp only [circleMatrix, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,

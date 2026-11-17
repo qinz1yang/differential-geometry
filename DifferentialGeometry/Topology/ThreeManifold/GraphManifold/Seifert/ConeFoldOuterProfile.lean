@@ -34,12 +34,9 @@ theorem coneStep_le_one (a b t : ℝ) : timeCutoff a b t ≤ 1 := Real.smoothTra
 theorem monotone_coneStep (hab : a < b) : Monotone (timeCutoff a b) := fun s t hst =>
   Real.smoothTransition.monotone (div_le_div_of_nonneg_right (by linarith) (by linarith))
 
-theorem contDiff_coneStep (a b : ℝ) : ContDiff ℝ ∞ (timeCutoff a b) :=
-  Real.smoothTransition.contDiff.comp (by fun_prop)
-
 theorem hasDerivAt_coneStep (a b t : ℝ) :
     HasDerivAt (timeCutoff a b) (deriv (timeCutoff a b) t) t :=
-  ((contDiff_coneStep a b).differentiable (by simp) t).hasDerivAt
+  ((Analysis.Parabolic.Energy.contDiff_timeCutoff a b).differentiable (by simp) t).hasDerivAt
 
 theorem deriv_coneStep_nonneg (hab : a < b) (t : ℝ) : 0 ≤ deriv (timeCutoff a b) t :=
   (monotone_coneStep hab).deriv_nonneg
@@ -167,7 +164,7 @@ theorem exists_hasDerivAt_outerReparam (hK : Real.sqrt K ≤ 1 / 2) (hY₁ : 0 �
 
 theorem contDiff_outerReparam (K Y₁ Y₂ : ℝ) :
     ContDiffOn ℝ ∞ (outerReparam K Y₁ Y₂) (Set.Ioi (-1)) := by
-  have h1 := (contDiff_coneStep Y₁ Y₂).contDiffOn (s := Set.Ioi (-1))
+  have h1 := (Analysis.Parabolic.Energy.contDiff_timeCutoff Y₁ Y₂).contDiffOn (s := Set.Ioi (-1))
   have h2 : ContDiffOn ℝ ∞ (outerTarget K Y₂) (Set.Ioi (-1)) := by
     unfold outerTarget
     exact contDiffOn_const.sub (contDiffOn_const.div (contDiffOn_const.add contDiffOn_id)

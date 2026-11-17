@@ -354,13 +354,13 @@ def lensSpaceRawGraphPresentation :
   external := BoundaryTori.empty _
   cutExternal := BoundaryTori.empty _
   external_exhausted := by
-    rw [emptyBoundaryTori_image]
+    rw [BoundaryTori.empty_image]
     exact ModelWithCorners.Boundaryless.boundary_eq_empty
   cut_boundary_exhausted := by
-    rw [emptyBoundaryTori_image, union_empty, lensPairing_blocks]
+    rw [BoundaryTori.empty_image, union_empty, lensPairing_blocks]
     exact lensCut_boundary p q hpq
   external_disjoint := by
-    rw [emptyBoundaryTori_image]
+    rw [BoundaryTori.empty_image]
     exact disjoint_empty _
   reconstruction := lensReconstruction p q hpq
   quotient_smooth := contMDiff_lensFold p q hpq

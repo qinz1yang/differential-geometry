@@ -172,7 +172,7 @@ theorem strictMonoOn_coneRadial {p : ℕ} (hp : 1 ≤ p) {a b y₁ K : ℝ} (hab
   refine strictMonoOn_of_deriv_pos (convex_Ici y₁) (fun η hη => ?_) (fun η hη => ?_)
   · have hη0 : 0 < η := lt_of_lt_of_le hy₁ hη
     have hd : η + y₁ ≠ 0 := by linarith
-    have hτ := (contDiff_coneStep a b).continuous.continuousAt (x := η)
+    have hτ := (Analysis.Parabolic.Energy.contDiff_timeCutoff a b).continuous.continuousAt (x := η)
     have hG := (contDiff_coneProfile hK).continuous.continuousAt (x := η)
     have hq : ContinuousAt (fun s : ℝ => (s - y₁) / (s + y₁)) η :=
       (continuousAt_id.sub continuousAt_const).div (continuousAt_id.add continuousAt_const) hd

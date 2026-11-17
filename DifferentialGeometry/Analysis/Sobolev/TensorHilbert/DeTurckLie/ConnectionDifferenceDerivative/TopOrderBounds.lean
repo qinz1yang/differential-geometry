@@ -69,7 +69,7 @@ private lemma engineRem_le_deTurckLieConnectionDifferenceDerivativeGridWin (b : 
       (Combinatorics.compositionGridCount
         (j - k) * Combinatorics.compositionGridCount (k + 1)) *
         Combinatorics.compositionGrid b ((j - k) + (k + 1)) :=
-    Combinatorics.antidiagonalTupleGrid_mul_le b hb (j - k) (k + 1)
+    Combinatorics.compositionGrid_mul_le b hb (j - k) (k + 1)
   have h3 : Combinatorics.compositionGrid b ((j - k) +
     (k + 1)) ≤ antidiagonalTupleGridPartialSum b (j + 2) :=
     antidiagonalTupleGrid_le_partialSum b hb (by omega)

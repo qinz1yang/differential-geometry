@@ -37,7 +37,7 @@ theorem IsPLCellOn.exists_closed_boundary_disk_complement {M : Type*}
   obtain ⟨P, r, u, hr, hu, -, hB⟩ := hS
   have hP : IsPLBall 3 P := ⟨r, hr⟩
   have hfront : frontier P ⊆ P := hP.isPolyhedron.isClosed.frontier_subset
-  rw [hr.image_stdSimplexBoundary_eq_frontier] at hB
+  rw [hr.image_stdSimplexBoundary] at hB
   have hDP : D ⊆ u '' P := hDB.trans (hB ▸ image_mono hfront)
   let δ := Function.invFunOn u P '' D
   obtain ⟨q, hq, hqb⟩ := hD.exists_isPLHomeomorphOn_invFunOn hu hDP

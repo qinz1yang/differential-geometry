@@ -267,8 +267,7 @@ private lemma chart_bilinear_identity_h1Compl_restrict_of_tsupport_subset
       chartTargetEuclid (I := I) (M := M) α :=
     hψ_support.trans hK_0_in
   have h_id_chart :=
-    chart_bilinear_identity_h1Compl (I := I) (M := M) D
-      hψ_smooth hψ_cs hψ_support_chart
+    D.variational_identity ψ hψ_smooth hψ_cs hψ_support_chart
   have hChart_meas : MeasurableSet
       (chartTargetEuclid (I := I) (M := M) α) :=
     (chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet

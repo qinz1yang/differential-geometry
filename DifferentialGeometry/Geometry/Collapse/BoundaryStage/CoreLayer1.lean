@@ -401,11 +401,6 @@ def map (σ : StageSlot D st Kj Ξ sg cw) : BA → BA :=
   | StageSlot.active O => fun y => O.ambient y
   | StageSlot.inactive _ _ => fun y => y
 
-theorem stageCloud_eq_empty_of_inactive (hc : Φ.stageCore st = ∅)
-    (he : Φ.stageEnlargement st = ∅) :
-    Φ.stageCloud st = ∅ ∧ Φ.stageCloudEnlarged st = ∅ :=
-  ⟨Set.image_eq_empty.mpr hc, Set.image_eq_empty.mpr he⟩
-
 end BoundaryStageSlot
 
 theorem adjust_contDiffAt {D : AugmentedData P M Bscale F Φ} {st : Fin 3} {Kj : ℕ}
@@ -577,7 +572,7 @@ theorem abs_rho_sub_le_of_dist_lt (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hV : 0 ≤
   let _ := M.complete
   have hΔ : 0 < Δ := by linarith
   have htr := htransport j hj
-  have hK0 := baseConstant_le_augmentedConstant hΔ hV hβ1 hb
+  have hK0 := DifferentialGeometry.Geometry.Collapse.BoundarySupplyCore.baseConstant_le_augmentedConstant hΔ hV hβ1 hb
   have hrj := Bscale.rho_pos j
   have hqK : q ∈ ball j ((2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹) * Bscale.rho j) := by
     rw [mem_ball]
@@ -1093,7 +1088,7 @@ theorem circleRow_value_bound {j : W.pieceInterior ⊤}
     rfl
   intro y hy
   rw [hrow, heta]
-  exact lt_of_le_of_lt (BoundarySupply.abs_sub_proj_le_norm _ _)
+  exact lt_of_le_of_lt (DifferentialGeometry.Geometry.Collapse.BoundarySupply.abs_sub_proj_le_norm _ _)
     ((Classical.choose_spec (hcircle j hj' i hmeet)).2.1 y hy)
 
 theorem edgeRow_value_and_deriv_bounds {j : W.pieceInterior ⊤}
@@ -1514,7 +1509,7 @@ theorem contMDiff_interiorMapW (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 /
   let _ := F.instMetricN
   let _ := F.instChartedN
   let _ := F.instMetricC
-  have hK0 := baseConstant_le_augmentedConstant hΔ hV hβ1 hb
+  have hK0 := DifferentialGeometry.Geometry.Collapse.BoundarySupplyCore.baseConstant_le_augmentedConstant hΔ hV hβ1 hb
   have hplane : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ²) ∞ planeAxis := planeAxis.contMDiff
   refine ((PiLp.continuousLinearEquiv 2 ℝ fun _ : BI => WithLp 2 (ℝ² × ℝ)).symm :
     (∀ _ : BI, WithLp 2 (ℝ² × ℝ)) →L[ℝ]

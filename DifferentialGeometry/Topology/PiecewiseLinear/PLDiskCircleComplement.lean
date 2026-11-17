@@ -84,7 +84,7 @@ theorem IsPLHomeomorphOn.exists_disk_complement_of_circle {Δ J : Set E}
       (hρinj.mono hRPl), hq.trans (hρ.restrict hQp.isPolyhedron hQPl), ?_, ?_, ?_, ?_⟩
   · rw [← image_union, hcover, hρ.image_eq]
   · rw [← hρinj.image_inter hRPl hQPl, hRQ, hρJ]
-  · rw [image_comp, hq.image_stdSimplexBoundary_eq_frontier (n := 1), hfrQ, hρJ]
+  · rw [image_comp, hq.image_stdSimplexBoundary (n := 1), hfrQ, hρJ]
   · rw [← hρb]
     exact image_mono hfrR
 

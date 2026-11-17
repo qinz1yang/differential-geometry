@@ -341,7 +341,7 @@ theorem exists_polyhedralDisk_of_embeddedDisk
   have hpre := A.preimage_boundaryComplex_eq K hK hSK hBK
   obtain ⟨p, hp⟩ := A.isPLBall_domain
   have hfront : (A.map ∘ p) '' stdSimplexBoundary 2 = A.map '' frontier A.domain := by
-    rw [image_comp, hp.image_stdSimplexBoundary_eq_frontier]
+    rw [image_comp, hp.image_stdSimplexBoundary]
   have hinter : A.map '' A.domain ∩ (boundaryComplex 3 K).space = A.map '' frontier A.domain := by
     rw [← image_inter_preimage, hpre]
   have hbsub : (A.map ∘ p) '' stdSimplexBoundary 2 ⊆ V := by

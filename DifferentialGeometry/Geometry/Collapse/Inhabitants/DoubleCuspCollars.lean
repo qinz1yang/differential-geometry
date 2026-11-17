@@ -380,8 +380,4 @@ theorem doubleCuspBoundary_disjoint : Pairwise
     norm_num at hh'
   · exact hij rfl
 
-theorem doubleCuspBoundary_cover :
-    ⋃ i, cuspTruncationBoundaryComponent.{u} i = (𝓡∂ 3).boundary (productSet.{u} 2) :=
-  cuspTruncationBoundaryComponent_cover.{u}
-
 end DifferentialGeometry.Geometry.Collapse

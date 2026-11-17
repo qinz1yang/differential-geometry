@@ -52,9 +52,6 @@ namespace TorusPresentation
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
 
-theorem cutMap_continuous : Continuous T.cutMap :=
-  T.reconstruction.continuous.comp T.pairing.quotientMap.continuous
-
 theorem piece_eq_of_mem {x : T.cutCarrier.Carrier} {i i' : Fin T.components.count}
     (hi : x ∈ T.components.piece i) (hi' : x ∈ T.components.piece i') : i = i' := by
   by_contra h
@@ -135,7 +132,7 @@ theorem regionMap_val {i : Fin T.components.count} (hi : i ∈ S) (x : T.compone
 
 theorem continuous_regionMap {i : Fin T.components.count} (hi : i ∈ S) :
     Continuous (T.regionMap S hext hk hi) :=
-  (T.cutMap_continuous.comp continuous_subtype_val).subtype_mk _
+  (T.continuous_cutMap.comp continuous_subtype_val).subtype_mk _
 
 theorem isLocalDiffeomorphAt_val_region (r : (T.contractRegion S hext hk).Carrier)
     (hr : r.val ∉ T.crossingSurface S) :

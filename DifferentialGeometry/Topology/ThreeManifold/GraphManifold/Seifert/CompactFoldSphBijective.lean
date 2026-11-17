@@ -20,13 +20,13 @@ variable {σ : CompactShape}
 
 theorem wallSide_zero_segment_sph (a b : ℂ) (s : ℝ) :
     σ.wallSide 0 (a + (s : ℂ) * (b - a)) = (1 - s) * σ.wallSide 0 a + s * σ.wallSide 0 b := by
-  simp only [wallSide_zero_apply_sph, add_im, mul_im, ofReal_re, ofReal_im, sub_re, sub_im,
+  simp only [σ.wallSide_zero_eq, add_im, mul_im, ofReal_re, ofReal_im, sub_re, sub_im,
     zero_mul, add_zero]
   ring
 
 theorem wallSide_one_segment_sph (a b : ℂ) (s : ℝ) :
     σ.wallSide 1 (a + (s : ℂ) * (b - a)) = (1 - s) * σ.wallSide 1 a + s * σ.wallSide 1 b := by
-  simp only [wallSide_one_apply_sph, add_re, add_im, mul_re, mul_im, ofReal_re, ofReal_im, sub_re,
+  simp only [σ.wallSide_one_eq, add_re, add_im, mul_re, mul_im, ofReal_re, ofReal_im, sub_re,
     sub_im, zero_mul, sub_zero, add_zero]
   ring
 
@@ -54,7 +54,7 @@ theorem segment_mem_triangle_sph {a b : ℂ} (ha : a ∈ σ.triangle) (hb : b �
   · rw [wallSide_two_segment_sph hs]
     have := segment_nonneg_sph h0 h1 a2 b2
     have hk : 0 ≤ Real.sin σ.θ₂ * σ.sideTanTwo * (s * (1 - s)) * ‖b - a‖ ^ 2 :=
-      mul_nonneg (mul_nonneg (mul_nonneg σ.sin_θ₂_pos_sph.le (tTwoThree_pos_sph hs).le)
+      mul_nonneg (mul_nonneg (mul_nonneg σ.sin_θ₂_pos.le (tTwoThree_pos_sph hs).le)
         (mul_nonneg h0 (sub_nonneg.2 h1))) (sq_nonneg _)
     linarith
 
@@ -76,7 +76,7 @@ theorem interior_point_sph : ∀ i, 0 < σ.wallSide i ((σ.vertexOne + σ.vertex
   rw [wallSide_two_vertexTwo_sph hs, wallSide_two_vertexOne_sph hs] at hm
   have hm0 : 0 ≤ σ.wallSide 2 (σ.vertexTwo + ((1 / 2 : ℝ) : ℂ) * (σ.vertexOne - σ.vertexTwo)) := by
     rw [hm]
-    have := mul_nonneg (mul_nonneg σ.sin_θ₂_pos_sph.le (tTwoThree_pos_sph hs).le)
+    have := mul_nonneg (mul_nonneg σ.sin_θ₂_pos.le (tTwoThree_pos_sph hs).le)
       (sq_nonneg ‖σ.vertexOne - σ.vertexTwo‖)
     nlinarith
   intro i
@@ -92,7 +92,7 @@ theorem interior_point_sph : ∀ i, 0 < σ.wallSide i ((σ.vertexOne + σ.vertex
     linarith
   · change 0 < σ.wallSide 2 _
     rw [wallSide_two_segment_sph hs]
-    have := mul_nonneg (mul_nonneg σ.sin_θ₂_pos_sph.le (tTwoThree_pos_sph hs).le)
+    have := mul_nonneg (mul_nonneg σ.sin_θ₂_pos.le (tTwoThree_pos_sph hs).le)
       (sq_nonneg ‖(σ.vertexTwo + ((1 / 2 : ℝ) : ℂ) * (σ.vertexOne - σ.vertexTwo)) - 0‖)
     nlinarith
 
@@ -199,7 +199,7 @@ private theorem sphRealPreimage_of_local {F : ℂ → ℂ}
         ring
     have hgt : g t = ((a : ℝ) : ℂ) * exp ((σ.θ₃ : ℂ) * I) := by
       simp only [hg]
-      rw [vertexOne_eq_sph, ← mul_assoc, ← ofReal_mul, ht, div_mul_cancel₀ _ hT1.ne']
+      rw [σ.vertexOne_eq_ray, ← mul_assoc, ← ofReal_mul, ht, div_mul_cancel₀ _ hT1.ne']
     have hnt : ‖g t‖ = a := by
       rw [hgt, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos ha0,
         _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
@@ -243,10 +243,10 @@ private theorem sphRealPreimage_of_local {F : ℂ → ℂ}
           norm_vertexTwo_sph hs, norm_zero] at hnorm
         exact (mul_pos hs0 hT2).ne' hnorm
       · change σ.wallSide 0 ((s : ℂ) * σ.vertexTwo) = 0
-        rw [wallSide_zero_apply_sph, vertexTwo_eq_sph, ← ofReal_mul, ofReal_im]
+        rw [σ.wallSide_zero_eq, σ.vertexTwo_eq_real, ← ofReal_mul, ofReal_im]
     have hgt : g t = ((a : ℝ) : ℂ) := by
       simp only [hg]
-      rw [vertexTwo_eq_sph, ← ofReal_mul, ht, div_mul_cancel₀ _ hT2.ne']
+      rw [σ.vertexTwo_eq_real, ← ofReal_mul, ht, div_mul_cancel₀ _ hT2.ne']
     have hnt : ‖g t‖ = a := by
       rw [hgt, Complex.norm_real, Real.norm_eq_abs, abs_of_pos ha0]
     have hFt : (F (g t)).re = -(7 / 2 - a ^ σ.p₃ / 2) := by

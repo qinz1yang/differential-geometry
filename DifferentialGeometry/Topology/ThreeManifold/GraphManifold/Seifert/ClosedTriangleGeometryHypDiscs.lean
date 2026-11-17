@@ -221,24 +221,19 @@ theorem mem_discOneMirror_iff {z : ℂ} : z ∈ discOneMirror D ↔ conj z ∈ d
 theorem norm_lt_one_of_mem_discThree {z : ℂ} (hz : z ∈ discThree D) : ‖z‖ < 1 :=
   hz.trans_le ((radThree_le_half D).trans (by norm_num))
 
-theorem norm_sub_le_two_mul_mob {v z : ℂ} (hv : ‖v‖ < 1) (hz : ‖z‖ < 1) :
-    ‖z - v‖ ≤ 2 * ‖Complex.diskMoebius v z‖ := by
-  simpa only [Complex.diskMoebius, Complex.diskMoebius] using
-    Complex.norm_sub_le_two_mul_diskMoebius hv hz
-
 variable {D}
 variable (hσ : σ.curv = .hyperbolic)
 include hσ
 
 theorem norm_sub_vertexOne_lt {z : ℂ} (hz : z ∈ discOne D) :
     ‖z - σ.vertexOne‖ < 2 * radOne D := by
-  have h := norm_sub_le_two_mul_mob (HypFold.norm_vertexOne_lt_one hσ) hz.1
+  have h := Complex.norm_sub_le_two_mul_diskMoebius (HypFold.norm_vertexOne_lt_one hσ) hz.1
   rw [← HypFold.norm_rotOne hσ] at h
   linarith [hz.2]
 
 theorem norm_sub_vertexTwo_lt {z : ℂ} (hz : z ∈ discTwo D) :
     ‖z - σ.vertexTwo‖ < 2 * radTwo D := by
-  have h := norm_sub_le_two_mul_mob (HypFold.norm_vertexTwo_lt_one hσ) hz.1
+  have h := Complex.norm_sub_le_two_mul_diskMoebius (HypFold.norm_vertexTwo_lt_one hσ) hz.1
   rw [← HypFold.norm_rotTwo hσ] at h
   linarith [hz.2]
 
@@ -464,7 +459,7 @@ theorem disjoint_discOne_discOneMirror : Disjoint (discOne D) (discOneMirror D) 
 theorem norm_rotTwo_conj (z : ℂ) : ‖σ.rotTwo (conj z)‖ = ‖σ.rotTwo z‖ := by
   rw [HypFold.norm_rotTwo hσ, HypFold.norm_rotTwo hσ]
   conv_lhs => rw [← (show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _)]
-  rw [HypFold.mob_conj_conj, Complex.norm_conj]
+  rw [Complex.diskMoebius_conj_conj, Complex.norm_conj]
 
 theorem conj_mem_discTwo {z : ℂ} (hz : z ∈ discTwo D) : conj z ∈ discTwo D :=
   ⟨by rw [Complex.norm_conj]; exact hz.1, by rw [norm_rotTwo_conj hσ]; exact hz.2⟩

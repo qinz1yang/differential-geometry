@@ -204,7 +204,7 @@ theorem circle_scale_comparable (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ)
   have hj1 : ENNReal.ofReal 10 < distanceToBoundary W g j.1 :=
     (F.circle.centres_subset hj).1
   have htr' := (htr j.1 hj1).2
-  have hK0 := baseConstant_le_augmentedConstant hΔ hV hβ1 hb
+  have hK0 := DifferentialGeometry.Geometry.Collapse.BoundarySupplyCore.baseConstant_le_augmentedConstant hΔ hV hβ1 hb
   have hrj := Bscale.rho_pos j.1
   have hqK : q ∈ ball j.1 ((2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹) * Bscale.rho j.1) :=
     _root_.Metric.ball_subset_ball (by nlinarith) hqb
@@ -776,37 +776,6 @@ theorem stage_radius_bounds_V3_BGR {st : Fin 3} (hsg : 0 < Sg st) {p : W.Carrier
     (by rw [hq])
   rw [hq] at hc
   exact hc
-
-theorem stage_step_value_V3_BGR {st : Fin 3} {Ξs cws : ℝ}
-    (sl : StageSlot DP.toAugmentedData st Kj Ξs (Sg st) cws)
-    (hΞ : 0 < Ξs) (hsg : 0 < Sg st)
-    (hψ : ∀ z, Φ.cutoff st z ∈ Icc (0 : ℝ) 1)
-    (p : W.Carrier) (z : BA)
-    (hloc : z ∈ tsupport (Φ.cutoff st) → ∃ q : W.pieceInterior ⊤, q.val = p ∧
-      Φ.stageProj st (Φ.stageMap p) ∈ Φ.stageCloud st)
-    (hz : ‖z - Φ.stageMap p‖ < 3 / 5 * (Sg st * Bscale.rho p)) :
-    ‖Φ.adjust st sl.map z - z‖ ≤
-      ‖z - Φ.stageMap p‖ + Ξs * (5 / 3 * (Sg st * Bscale.rho p)) := by
-  have hC : 0 ≤ ‖z - Φ.stageMap p‖ + Ξs * (5 / 3 * (Sg st * Bscale.rho p)) :=
-    add_nonneg (norm_nonneg (z - Φ.stageMap p))
-      (mul_nonneg hΞ.le (mul_nonneg (by norm_num : (0 : ℝ) ≤ 5 / 3)
-        (mul_nonneg hsg.le (Bscale.rho_pos p).le)))
-  by_cases hz0 : z ∈ tsupport (Φ.cutoff st)
-  · have hx : Φ.stageProj st (Φ.stageMap p) ∈ Φ.stageCloud st :=
-      (hloc hz0).choose_spec.2
-    have hb := stage_radius_bounds_V3_BGR (DP := DP) hsg hloc hz0
-    have hd : ‖Φ.stageProj st z - Φ.stageProj st (Φ.stageMap p)‖ ≤ ‖z - Φ.stageMap p‖ :=
-      norm_stageProj_sub_le st z (Φ.stageMap p)
-    have hlt : ‖Φ.stageProj st z - Φ.stageProj st (Φ.stageMap p)‖ <
-        DP.stageRadius st (Sg st) (Φ.stageProj st (Φ.stageMap p)) :=
-      lt_of_le_of_lt hd (lt_of_lt_of_le hz hb.1)
-    have h := adjust_sub_le sl hx rfl hlt (hψ z)
-    have h2 : Ξs * DP.stageRadius st (Sg st) (Φ.stageProj st (Φ.stageMap p)) ≤
-        Ξs * (5 / 3 * (Sg st * Bscale.rho p)) :=
-      mul_le_mul_of_nonneg_left hb.2 hΞ.le
-    linarith only [h, h2, hd]
-  · rw [adjust_eq_of_notMem st sl.map hz0, sub_self, norm_zero]
-    exact hC
 
 theorem stage_value_V3_BAUGD_active {st : Fin 3} {Ξs cws : ℝ}
     (hΞ : 0 < Ξs) (hsg : 0 < Sg st) (hψ : ∀ z, Φ.cutoff st z ∈ Icc (0 : ℝ) 1)

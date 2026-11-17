@@ -159,7 +159,7 @@ theorem tensor_chart_bilinear_identity_h1Compl
     ∫ y in chartTargetEuclid (I := I) (M := M) α,
       densityOnEuclid (I := I) g α y * D.fChart y * ψ y
       ∂(volume : Measure EuclN) :=
-  chart_bilinear_identity_h1Compl (I := I) (M := M) D.toChartData (ψ := ψ) hψ hψ_cs hψ_support
+  D.toChartData.variational_identity ψ hψ hψ_cs hψ_support
 
 end TensorSpectral
 end Parabolic

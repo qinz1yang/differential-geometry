@@ -224,44 +224,6 @@ structure DiffChartBilinearH1ComplData
           base.fChart y * ψ y
         ∂(volume : Measure EuclN))
 
-omit [NeZero (Module.finrank ℝ E)] in
-theorem differentiated_chart_bilinear_identity
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
-    {g : SmoothRiemannianMetric I M} {α : M}
-    (D : DiffChartBilinearH1ComplData (I := I) (M := M) g α)
-    {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
-    (hψ_cs : HasCompactSupport ψ)
-    (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
-      (∑ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E),
-          weightedInvGramOnEuclid (I := I) g α i j y *
-            D.weakPartialDeriv i y *
-            (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
-      ∂(volume : Measure EuclN)) +
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
-      densityOnEuclid (I := I) g α y * D.uChartDeriv y * ψ y
-      ∂(volume : Measure EuclN)) =
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
-      densityOnEuclid (I := I) g α y * D.fChartDeriv y * ψ y
-      ∂(volume : Measure EuclN)) -
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
-      (∑ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E),
-          weightedInvGramDerivOnEuclid (I := I) g α i j D.direction y *
-            D.base.weakPartial i y *
-            (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
-      ∂(volume : Measure EuclN)) -
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
-      densityDerivOnEuclid (I := I) g α D.direction y *
-        D.base.uChart y * ψ y
-      ∂(volume : Measure EuclN)) +
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
-      densityDerivOnEuclid (I := I) g α D.direction y *
-        D.base.fChart y * ψ y
-      ∂(volume : Measure EuclN)) :=
-  D.differentiated_variational_identity ψ hψ hψ_cs hψ_support
-
 abbrev base
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     {g : SmoothRiemannianMetric I M} {α : M}

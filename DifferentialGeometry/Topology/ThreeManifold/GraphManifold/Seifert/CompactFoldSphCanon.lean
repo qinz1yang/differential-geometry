@@ -284,7 +284,7 @@ theorem rotOne_eq_neg_sphMoeb (z : ℂ) :
   have hu : conj (exp ((σ.θ₃ : ℂ) * I)) * exp ((σ.θ₃ : ℂ) * I) = 1 := conj_exp_mul_exp_sph σ.θ₃
   have hz : z = exp ((σ.θ₃ : ℂ) * I) * w := by
     rw [hw, ← mul_assoc, Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
-  rw [rotOne_eq_mul_sph hs, vertexOne_eq_sph]
+  rw [rotOne_eq_mul_sph hs, σ.vertexOne_eq_ray]
   conv_lhs => rw [hz, mul_comm (σ.sideTanOne : ℂ), sphMoeb_mul_unit hu]
   have := Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg σ.θ₃
   linear_combination (-sphMoeb (σ.sideTanOne : ℂ) w) * this
@@ -318,7 +318,7 @@ theorem tri_three_sph :
     (tOneTwo_le_one_sph hs) fun h => ?_
   have hre : (conj σ.vertexTwo * σ.vertexOne).re =
       σ.sideTanTwo * σ.sideTanOne * Real.cos σ.θ₃ := by
-    rw [conj_vertexTwo_sph, vertexTwo_eq_sph, vertexOne_eq_sph]
+    rw [conj_vertexTwo_sph, σ.vertexTwo_eq_real, σ.vertexOne_eq_ray]
     simp only [mul_re, ofReal_re, ofReal_im, Complex.exp_ofReal_mul_I_re,
       Complex.exp_ofReal_mul_I_im, zero_mul, sub_zero, mul_im, add_zero]
     ring
@@ -327,7 +327,7 @@ theorem tri_three_sph :
     (by
       rw [norm_vertexTwo_sph hs, norm_vertexOne_sph hs, hre]
       have := mul_pos (tTwoThree_pos_sph hs) (tOneThree_pos_sph hs)
-      have := mul_nonneg this.le σ.cos_θ₃_nonneg_sph
+      have := mul_nonneg this.le σ.cos_θ₃_nonneg
       linarith)
   rwa [norm_vertexTwo_sph hs, norm_vertexOne_sph hs, ← tOneTwo_eq_norm_sph hs] at this
 
@@ -354,7 +354,7 @@ theorem tri_two_sph :
     (by
       rw [ha, hb, hre]
       have := mul_pos (tTwoThree_pos_sph hs) (tOneTwo_pos_sph hs)
-      have := mul_nonneg this.le σ.cos_θ₂_nonneg_sph
+      have := mul_nonneg this.le σ.cos_θ₂_nonneg
       linarith)
   rwa [ha, hb, ← tOneThree_eq_norm_sph hs] at this
 
@@ -379,7 +379,7 @@ theorem tri_one_sph :
     (by
       rw [ha, hb, hre]
       have := mul_pos (tOneThree_pos_sph hs) (tOneTwo_pos_sph hs)
-      have := mul_nonneg this.le σ.cos_θ₁_nonneg_sph
+      have := mul_nonneg this.le σ.cos_θ₁_nonneg
       linarith)
   rwa [ha, hb, ← tTwoThree_eq_norm_sph hs] at this
 
@@ -462,12 +462,12 @@ theorem sphCanon_add_zero {z : ℂ} (h1 : 0 < ‖z‖ + z.re) (h2 : 0 < 1 + σ.s
         ((1 + σ.sphDist 2 z * σ.sphTau 2) * (1 + σ.sphDist 1 z * σ.sphTau 1)) := by
   have hd1 : σ.sphDist 1 z = ‖sphMoeb σ.sideTanTwo z‖ := by
     change ‖σ.rotTwo z‖ = _
-    rw [norm_rotTwo_sph hs, vertexTwo_eq_sph]
+    rw [norm_rotTwo_sph hs, σ.vertexTwo_eq_real]
   have hd2 : σ.sphDist 2 z = ‖z‖ := rfl
   rw [sphCanon, sphCanon, canon_add_aux_sph (t := σ.sideTanTwo)
     (by linear_combination sphTau_oplus_twothree hs)
     (one_add_sphDist_mul_pos hs 2 z).ne' (one_add_sphDist_mul_pos hs 1 z).ne', hd1, hd2,
-    pair_identity_sph h1 h2 h3, wallSide_zero_apply_sph]
+    pair_identity_sph h1 h2 h3, σ.wallSide_zero_eq]
 
 theorem sphCanon_add_one {z : ℂ} (h1 : 0 < ‖z‖ + (exp (-((σ.θ₃ : ℂ) * I)) * z).re)
     (h2 : 0 < 1 + σ.sideTanOne * (exp (-((σ.θ₃ : ℂ) * I)) * z).re)
@@ -510,7 +510,7 @@ theorem sphCanon_add_two {z : ℂ} (h1 : 1 + conj σ.vertexOne * z ≠ 0)
 theorem re_le_of_wall_zero_sph {z : ℂ} (hz : z ∈ σ.triangle) (hY : z.im = 0) :
     z.re ≤ σ.sideTanTwo := by
   have hs2 := (sector_two_sph hs hz).1
-  rw [rotTwo_apply_sph hs, vertexTwo_eq_sph, DifferentialGeometry.Topology.ThreeManifold.Seifert.eq_ofReal_re_of_im_sph hY] at hs2
+  rw [rotTwo_apply_sph hs, σ.vertexTwo_eq_real, DifferentialGeometry.Topology.ThreeManifold.Seifert.eq_ofReal_re_of_im_sph hY] at hs2
   have e : -(exp ((σ.θ₂ : ℂ) * I) * ((z.re : ℂ) - σ.sideTanTwo) / (1 + σ.sideTanTwo * z.re)) =
       -(exp ((σ.θ₂ : ℂ) * I) * (((z.re - σ.sideTanTwo) / (1 + σ.sideTanTwo * z.re) : ℝ) : ℂ)) :=
           by
@@ -521,7 +521,7 @@ theorem re_le_of_wall_zero_sph {z : ℂ} (hz : z ∈ σ.triangle) (hY : z.im = 0
   have hpos : 0 < 1 + σ.sideTanTwo * z.re := by
     have := mul_nonneg (tTwoThree_pos_sph hs).le (re_nonneg_of_mem_sph hs hz)
     linarith
-  have hsin := σ.sin_θ₂_pos_sph
+  have hsin := σ.sin_θ₂_pos
   have : (z.re - σ.sideTanTwo) / (1 + σ.sideTanTwo * z.re) ≤ 0 := by
     by_contra h
     push Not at h
@@ -536,7 +536,7 @@ theorem conditions_zero_sph {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h
       0 < sphPairQ σ.sideTanTwo z := by
   refine pair_conditions_sph (tTwoThree_pos_sph hs) (tTwoThree_le_one_sph hs) (re_nonneg_of_mem_sph
       hs hz) h0
-    (by rwa [← vertexTwo_eq_sph]) fun hY => re_le_of_wall_zero_sph hs hz hY
+    (by rwa [← σ.vertexTwo_eq_real]) fun hY => re_le_of_wall_zero_sph hs hz hY
 
 theorem re_exp_neg_mul_nonneg_sph {z : ℂ} (hz : z ∈ σ.triangle) :
     0 ≤ (exp (-((σ.θ₃ : ℂ) * I)) * z).re := by
@@ -545,8 +545,8 @@ theorem re_exp_neg_mul_nonneg_sph {z : ℂ} (hz : z ∈ σ.triangle) :
     Real.sin_neg]
   have := re_nonneg_of_mem_sph hs hz
   have := im_nonneg_of_mem_sph hs hz
-  have := σ.cos_θ₃_nonneg_sph
-  have := σ.sin_θ₃_pos_sph
+  have := σ.cos_θ₃_nonneg
+  have := σ.sin_θ₃_pos
   nlinarith
 
 theorem re_le_of_wall_one_sph {z : ℂ} (hz : z ∈ σ.triangle)
@@ -573,7 +573,7 @@ theorem conditions_one_sph {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h1
   have hnet : exp (-((σ.θ₃ : ℂ) * I)) * z ≠ σ.sideTanOne := by
     intro h
     apply h1
-    rw [vertexOne_eq_sph, ← h]
+    rw [σ.vertexOne_eq_ray, ← h]
     have := Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg σ.θ₃
     linear_combination (-z) * this
   rw [← norm_exp_neg_mul_sph z]
@@ -610,7 +610,7 @@ theorem re_le_of_wall_two_sph {z : ℂ} (hz : z ∈ σ.triangle) (hY : (σ.rotTw
   have hpos : 0 < 1 + σ.sphTOneTwo * (σ.rotTwo z).re := by
     have := mul_nonneg (tOneTwo_pos_sph hs).le (re_rotTwo_nonneg_sph hs hz)
     linarith
-  have hsin := σ.sin_θ₁_pos_sph
+  have hsin := σ.sin_θ₁_pos
   have : ((σ.rotTwo z).re - σ.sphTOneTwo) / (1 + σ.sphTOneTwo * (σ.rotTwo z).re) ≤ 0 := by
     by_contra h
     push Not at h
@@ -634,7 +634,7 @@ theorem sphCanon_add_zero_wall {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallS
     σ.sphCanon 2 z + σ.sphCanon 1 z = 0 := by
   have hd1 : σ.sphDist 1 z = ‖sphMoeb σ.sideTanTwo z‖ := by
     change ‖σ.rotTwo z‖ = _
-    rw [norm_rotTwo_sph hs, vertexTwo_eq_sph]
+    rw [norm_rotTwo_sph hs, σ.vertexTwo_eq_real]
   have hd2 : σ.sphDist 2 z = ‖z‖ := rfl
   rw [sphCanon, sphCanon, canon_add_aux_sph (t := σ.sideTanTwo)
     (by linear_combination sphTau_oplus_twothree hs)

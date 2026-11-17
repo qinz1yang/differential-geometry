@@ -148,7 +148,7 @@ theorem map_deriv (σ : StageSlot D st Kj Ξs (Sg st) cws) {x : BA}
   cases σ with
   | active O => exact (O.ambient_value_deriv hx hz).2.2
   | inactive hc he =>
-    rw [(BoundaryStageSlot.stageCloud_eq_empty_of_inactive hc he).1] at hx
+    rw [(StageSlot.stageCloud_eq_empty_of_inactive hc he).1] at hx
     exact absurd hx (Set.notMem_empty x)
 
 theorem stage_value_V3_BAUGD_active_eq (O : CloudManifold (gafStageDim st) Kj Ξs cws (Φ.stageCloud st)

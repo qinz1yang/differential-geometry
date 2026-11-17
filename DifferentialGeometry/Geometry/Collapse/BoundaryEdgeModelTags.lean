@@ -65,18 +65,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ} {U₁ U₂ : Set X}
 
 
-theorem ncard_zeroMeetingList_le_one_BPE
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) {Λ : NNReal}
-    (hρL : LipschitzWith Λ ρ) (he : e < 1 / 40) (hT : 0 < T) (p : X) {ℓ : ℝ} (hℓ : 0 < ℓ)
-    (hsmall : 2 * (ℓ / T) + 2 * (ℓ * Λ) ≤ 1 / 40) :
-    (zeroMeetingListOn Z p ℓ).ncard ≤ 1 := by
-  have huniq := (subsingleton_annular_supports_meeting_ball Z hρL he hT p hℓ hsmall).1
-  have hfin : (zeroMeetingListOn Z p ℓ).Finite :=
-    Z.finite_centres.subset fun k hk => hk.choose
-  refine (Set.ncard_le_one hfin).mpr ?_
-  rintro k₁ ⟨hk₁, h₁⟩ k₂ ⟨hk₂, h₂⟩
-  exact huniq k₁ hk₁ k₂ hk₂ h₁ h₂
-
 end ZeroList
 
 end DifferentialGeometry.Geometry.Collapse

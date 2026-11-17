@@ -23,7 +23,7 @@ theorem IsPLCellOn.exists_disk_in_annulus_or_separating_ends {M : Type*}
   obtain ⟨P, r, u, hr, hu, -, hB⟩ := hS
   have hP : IsPLBall 3 P := ⟨r, hr⟩
   have hfront : frontier P ⊆ P := hP.isPolyhedron.isClosed.frontier_subset
-  rw [hr.image_stdSimplexBoundary_eq_frontier] at hB
+  rw [hr.image_stdSimplexBoundary] at hB
   have hAP : A ⊆ u '' P := hAB.trans (hB ▸ image_mono hfront)
   have hJP : J ⊆ u '' P := hJA.trans hAP
   let τ := Function.invFunOn u P

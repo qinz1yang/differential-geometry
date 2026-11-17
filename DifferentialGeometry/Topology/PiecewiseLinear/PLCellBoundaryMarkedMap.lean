@@ -40,9 +40,9 @@ theorem exists_isPLHomeomorphInto_boundary_disk_family
   have hA : IsPLBall 3 A := ⟨r, hr⟩
   have hB : IsPLBall 3 B := ⟨s, hs⟩
   have hAfr : r '' stdSimplexBoundary 3 = frontier A :=
-    hr.image_stdSimplexBoundary_eq_frontier
+    hr.image_stdSimplexBoundary
   have hBfr : s '' stdSimplexBoundary 3 = frontier B :=
-    hs.image_stdSimplexBoundary_eq_frontier
+    hs.image_stdSimplexBoundary
   have hAfrA : frontier A ⊆ A := hA.isPolyhedron.isClosed.frontier_subset
   have hBfrB : frontier B ⊆ B := hB.isPolyhedron.isClosed.frontier_subset
   let DA : ι → Set E3 := fun i => Function.invFunOn u A '' D i

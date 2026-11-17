@@ -228,7 +228,7 @@ theorem IsPLCellOn.image_lateral_eq_of_same_ends {M : Type*}
   obtain ⟨P, r, u, hr, hu, -, hB⟩ := hS
   have hP : IsPLBall 3 P := ⟨r, hr⟩
   have hfront : frontier P ⊆ P := hP.isPolyhedron.isClosed.frontier_subset
-  rw [hr.image_stdSimplexBoundary_eq_frontier] at hB
+  rw [hr.image_stdSimplexBoundary] at hB
   have hAP : A ⊆ u '' P := hAB.trans (hB ▸ image_mono hfront)
   let τ := Function.invFunOn u P
   have hleft : LeftInvOn τ u P := hu.injOn.leftInvOn_invFunOn

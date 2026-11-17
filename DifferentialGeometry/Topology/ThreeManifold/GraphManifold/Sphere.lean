@@ -230,9 +230,6 @@ abbrev cliffordPairing : TorusPairing cliffordCutCarrier.{u} where
   right_zero _ _ := rfl
   reversing _ := cliffordReversing
 
-theorem emptyBoundaryTori_image (C : CompactCarrier.{u}) : (BoundaryTori.empty C).image = ∅ := by
-  simp [BoundaryTori.image]
-
 theorem cliffordPairing_blocks :
     (⋃ i, cliffordPairing.{u}.gluing.block i) =
       range cliffordLeftTorus ∪ range cliffordRightTorus :=
@@ -369,13 +366,13 @@ def standardThreeSphereLiftRawGraphPresentation :
   external := BoundaryTori.empty _
   cutExternal := BoundaryTori.empty _
   external_exhausted := by
-    rw [emptyBoundaryTori_image]
+    rw [BoundaryTori.empty_image]
     exact ModelWithCorners.Boundaryless.boundary_eq_empty
   cut_boundary_exhausted := by
-    rw [emptyBoundaryTori_image, union_empty, cliffordPairing_blocks]
+    rw [BoundaryTori.empty_image, union_empty, cliffordPairing_blocks]
     exact cliffordCut_boundary
   external_disjoint := by
-    rw [emptyBoundaryTori_image]
+    rw [BoundaryTori.empty_image]
     exact disjoint_empty _
   reconstruction := cliffordReconstruction
   quotient_smooth := contMDiff_cliffordFold

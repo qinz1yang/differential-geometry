@@ -119,7 +119,7 @@ theorem contDiffAt_blendFn (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im) (hzv :
 
 theorem contDiffAt_blendWeight (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im)
     (hzv : z ≠ σ.vertexOne) : ContDiffAt ℝ ∞ σ.blendWeight z :=
-  (contDiff_coneStep _ _).contDiffAt.comp z (σ.contDiffAt_blendFn hθ hz hzv)
+  (Analysis.Parabolic.Energy.contDiff_timeCutoff _ _).contDiffAt.comp z (σ.contDiffAt_blendFn hθ hz hzv)
 
 theorem contDiffAt_cornerZero (hθ : σ.θ₂ = 0) (a b : ℝ) {z : ℂ} (hz : z ∈ σ.domTwo) :
     ContDiffAt ℝ ∞ (σ.cornerZero a b) z := by
@@ -134,7 +134,7 @@ theorem contDiffAt_cornerZero (hθ : σ.θ₂ = 0) (a b : ℝ) {z : ℂ} (hz : z
 theorem contDiffAt_coneRadial (p : ℕ) (a b : ℝ) {η : ℝ} (hη : 0 < η) :
     ContDiffAt ℝ ∞ (coneRadial p a b σ.vertexOne.im σ.constK) η := by
   have hd : η + σ.vertexOne.im ≠ 0 := by linarith [σ.vertexOne_im_pos]
-  have hτ := (contDiff_coneStep a b).contDiffAt (x := η)
+  have hτ := (Analysis.Parabolic.Energy.contDiff_timeCutoff a b).contDiffAt (x := η)
   have hG := (contDiff_coneProfile σ.constK_pos).contDiffAt (x := η)
   have hq : ContDiffAt ℝ ∞ (fun s : ℝ => (s - σ.vertexOne.im) / (s + σ.vertexOne.im)) η :=
     (contDiffAt_id.sub contDiffAt_const).div (contDiffAt_id.add contDiffAt_const) hd

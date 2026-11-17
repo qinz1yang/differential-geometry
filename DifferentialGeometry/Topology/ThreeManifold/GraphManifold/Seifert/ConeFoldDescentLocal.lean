@@ -101,7 +101,7 @@ theorem contDiffAt_foldLift (q : ℤ) {z : ℂ} (hz : 0 < z.im)
       fun w => arg (Hyperbolic.coneDisc σ.vertexOne w) := funext fun w => Complex.log_im _
   rw [heq] at him
   have hchi : ContDiffAt ℝ ∞ σ.foldChi z :=
-    contDiffAt_const.sub ((contDiff_coneStep _ _).contDiffAt.comp z
+    contDiffAt_const.sub ((Analysis.Parabolic.Energy.contDiff_timeCutoff _ _).contDiffAt.comp z
       (contDiffAt_foldSplit (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.ne_zero_of_im_pos hz)))
   exact (contDiffAt_const.mul ((contDiffAt_const.sub hchi).mul him)).div_const _
 

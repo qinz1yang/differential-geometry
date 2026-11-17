@@ -149,18 +149,6 @@ theorem sideTan_comm_sph (a b c : ℝ) : σ.sideTan a b c = σ.sideTan b a c := 
 
 theorem rot_sideTan_sph (a b c : ℝ) : σ.sphRot.sideTan a b c = σ.sideTan a b c := rfl
 
-theorem θ₁_pos_sph : 0 < σ.θ₁ := Geometry.Euclidean.EuclidShape.θ_pos_aux σ.two_le_p₁
-
-theorem θ₂_pos_sph : 0 < σ.θ₂ := Geometry.Euclidean.EuclidShape.θ_pos_aux σ.two_le_p₂
-
-theorem θ₃_pos_sph : 0 < σ.θ₃ := Geometry.Euclidean.EuclidShape.θ_pos_aux σ.two_le_p₃
-
-theorem θ₁_le_sph : σ.θ₁ ≤ Real.pi / 2 := Geometry.Euclidean.EuclidShape.θ_le_aux σ.two_le_p₁
-
-theorem θ₂_le_sph : σ.θ₂ ≤ Real.pi / 2 := Geometry.Euclidean.EuclidShape.θ_le_aux σ.two_le_p₂
-
-theorem θ₃_le_sph : σ.θ₃ ≤ Real.pi / 2 := Geometry.Euclidean.EuclidShape.θ_le_aux σ.two_le_p₃
-
 theorem θ₁_mul_sph : σ.θ₁ * σ.p₁ = Real.pi := by
   have := Geometry.Euclidean.EuclidShape.p_pos_aux σ.two_le_p₁
   unfold θ₁
@@ -170,18 +158,6 @@ theorem θ₂_mul_sph : σ.θ₂ * σ.p₂ = Real.pi := by
   have := Geometry.Euclidean.EuclidShape.p_pos_aux σ.two_le_p₂
   unfold θ₂
   field_simp
-
-theorem sin_θ₁_pos_sph : 0 < Real.sin σ.θ₁ := Geometry.Euclidean.EuclidShape.sin_pos_aux σ.θ₁_pos_sph σ.θ₁_le_sph
-
-theorem sin_θ₂_pos_sph : 0 < Real.sin σ.θ₂ := Geometry.Euclidean.EuclidShape.sin_pos_aux σ.θ₂_pos_sph σ.θ₂_le_sph
-
-theorem sin_θ₃_pos_sph : 0 < Real.sin σ.θ₃ := Geometry.Euclidean.EuclidShape.sin_pos_aux σ.θ₃_pos_sph σ.θ₃_le_sph
-
-theorem cos_θ₁_nonneg_sph : 0 ≤ Real.cos σ.θ₁ := Geometry.Euclidean.EuclidShape.cos_nonneg_aux σ.θ₁_pos_sph σ.θ₁_le_sph
-
-theorem cos_θ₂_nonneg_sph : 0 ≤ Real.cos σ.θ₂ := Geometry.Euclidean.EuclidShape.cos_nonneg_aux σ.θ₂_pos_sph σ.θ₂_le_sph
-
-theorem cos_θ₃_nonneg_sph : 0 ≤ Real.cos σ.θ₃ := Geometry.Euclidean.EuclidShape.cos_nonneg_aux σ.θ₃_pos_sph σ.θ₃_le_sph
 
 def sphDelta : ℝ := 1 - Real.cos σ.θ₁ ^ 2 - Real.cos σ.θ₂ ^ 2 - Real.cos σ.θ₃ ^ 2 -
   2 * Real.cos σ.θ₁ * Real.cos σ.θ₂ * Real.cos σ.θ₃
@@ -200,34 +176,30 @@ def sphF₃ : ℝ := Real.sin σ.θ₁ * Real.sin σ.θ₂ - Real.cos σ.θ₁ *
 
 def sphTOneTwo : ℝ := σ.sideTan σ.θ₁ σ.θ₂ σ.θ₃
 
-theorem vertexOne_eq_sph : σ.vertexOne = (σ.sideTanOne : ℂ) * exp (σ.θ₃ * I) := rfl
-
-theorem vertexTwo_eq_sph : σ.vertexTwo = (σ.sideTanTwo : ℂ) := rfl
-
 theorem sphE₁_pos : 0 < σ.sphE₁ := by
-  have := σ.cos_θ₁_nonneg_sph
-  have := σ.cos_θ₂_nonneg_sph
-  have := σ.cos_θ₃_nonneg_sph
-  have := σ.sin_θ₂_pos_sph
-  have := σ.sin_θ₃_pos_sph
+  have := σ.cos_θ₁_nonneg
+  have := σ.cos_θ₂_nonneg
+  have := σ.cos_θ₃_nonneg
+  have := σ.sin_θ₂_pos
+  have := σ.sin_θ₃_pos
   unfold sphE₁
   positivity
 
 theorem sphE₂_pos : 0 < σ.sphE₂ := by
-  have := σ.cos_θ₁_nonneg_sph
-  have := σ.cos_θ₂_nonneg_sph
-  have := σ.cos_θ₃_nonneg_sph
-  have := σ.sin_θ₁_pos_sph
-  have := σ.sin_θ₃_pos_sph
+  have := σ.cos_θ₁_nonneg
+  have := σ.cos_θ₂_nonneg
+  have := σ.cos_θ₃_nonneg
+  have := σ.sin_θ₁_pos
+  have := σ.sin_θ₃_pos
   unfold sphE₂
   positivity
 
 theorem sphE₃_pos : 0 < σ.sphE₃ := by
-  have := σ.cos_θ₁_nonneg_sph
-  have := σ.cos_θ₂_nonneg_sph
-  have := σ.cos_θ₃_nonneg_sph
-  have := σ.sin_θ₁_pos_sph
-  have := σ.sin_θ₂_pos_sph
+  have := σ.cos_θ₁_nonneg
+  have := σ.cos_θ₂_nonneg
+  have := σ.cos_θ₃_nonneg
+  have := σ.sin_θ₁_pos
+  have := σ.sin_θ₂_pos
   unfold sphE₃
   positivity
 
@@ -511,21 +483,16 @@ theorem exp_neg_ofReal_mul_I_sph (θ : ℝ) : exp (-((θ : ℂ) * I)) = exp (((-
   ring_nf
 
 theorem conj_vertexOne_sph : conj σ.vertexOne = (σ.sideTanOne : ℂ) * exp (-((σ.θ₃ : ℂ) * I)) := by
-  rw [vertexOne_eq_sph, map_mul, Complex.conj_ofReal, Geometry.Euclidean.EuclidShape.conj_exp_mul_I]
+  rw [σ.vertexOne_eq_ray, map_mul, Complex.conj_ofReal, Geometry.Euclidean.EuclidShape.conj_exp_mul_I]
 
 theorem conj_vertexTwo_sph : conj σ.vertexTwo = σ.vertexTwo := by
-  rw [vertexTwo_eq_sph, Complex.conj_ofReal]
+  rw [σ.vertexTwo_eq_real, Complex.conj_ofReal]
 
 section Spherical
 
 variable {σ}
 variable (hs : σ.curv = .spherical)
 include hs
-
-theorem eps_sph : σ.eps = -1 := by
-  unfold eps
-  rw [hs]
-  rfl
 
 theorem rot_spherical : σ.sphRot.curv = .spherical := hs
 
@@ -536,15 +503,6 @@ theorem sum_inv_sph : 1 < (1 / σ.p₁ + 1 / σ.p₂ + 1 / σ.p₃ : ℝ) := by
   · rw [hs] at h'
     exact absurd h' (by decide)
   · exact h
-
-theorem θ_sum_gt_sph : Real.pi < σ.θ₁ + σ.θ₂ + σ.θ₃ := by
-  have h := sum_inv_sph hs
-  unfold θ₁ θ₂ θ₃
-  have : Real.pi / σ.p₁ + Real.pi / σ.p₂ + Real.pi / σ.p₃ =
-      Real.pi * (1 / σ.p₁ + 1 / σ.p₂ + 1 / σ.p₃) := by ring
-  rw [this]
-  have := Real.pi_pos
-  nlinarith
 
 theorem exists_p_eq_two_sph : σ.p₁ = 2 ∨ σ.p₂ = 2 ∨ σ.p₃ = 2 := by
   by_contra h
@@ -559,15 +517,15 @@ theorem exists_p_eq_two_sph : σ.p₁ = 2 ∨ σ.p₂ = 2 ∨ σ.p₃ = 2 := by
   linarith
 
 theorem sphF₁_pos : 0 < σ.sphF₁ :=
-  cos_add_lt_aux_sph σ.θ₁_pos_sph σ.θ₁_le_sph σ.θ₂_le_sph σ.θ₃_le_sph (θ_sum_gt_sph hs)
+  cos_add_lt_aux_sph σ.θ₁_pos σ.θ₁_le σ.θ₂_le σ.θ₃_le (σ.θ_sum_of_sph hs)
 
 theorem sphF₂_pos : 0 < σ.sphF₂ :=
-  cos_add_lt_aux_sph σ.θ₂_pos_sph σ.θ₂_le_sph σ.θ₁_le_sph σ.θ₃_le_sph
-    (by linarith [θ_sum_gt_sph hs])
+  cos_add_lt_aux_sph σ.θ₂_pos σ.θ₂_le σ.θ₁_le σ.θ₃_le
+    (by linarith [σ.θ_sum_of_sph hs])
 
 theorem sphF₃_pos : 0 < σ.sphF₃ :=
-  cos_add_lt_aux_sph σ.θ₃_pos_sph σ.θ₃_le_sph σ.θ₁_le_sph σ.θ₂_le_sph
-    (by linarith [θ_sum_gt_sph hs])
+  cos_add_lt_aux_sph σ.θ₃_pos σ.θ₃_le σ.θ₁_le σ.θ₂_le
+    (by linarith [σ.θ_sum_of_sph hs])
 
 theorem sphDelta_pos : 0 < σ.sphDelta := by
   rw [sphDelta_eq_one]
@@ -599,15 +557,15 @@ theorem sideTan_sph_aux {a b c F E : ℝ} (hE : 0 < E) (hsa : 0 < Real.sin a)
 
 theorem tTwoThree_eq_sph : σ.sideTanTwo = Real.sqrt σ.sphDelta / σ.sphE₁ := by
   rw [sphDelta_eq_one]
-  exact sideTan_sph_aux hs σ.sphE₁_pos σ.sin_θ₂_pos_sph σ.sin_θ₃_pos_sph rfl rfl
+  exact sideTan_sph_aux hs σ.sphE₁_pos σ.sin_θ₂_pos σ.sin_θ₃_pos rfl rfl
 
 theorem tOneThree_eq_sph : σ.sideTanOne = Real.sqrt σ.sphDelta / σ.sphE₂ := by
   rw [sphDelta_eq_two]
-  exact sideTan_sph_aux hs σ.sphE₂_pos σ.sin_θ₁_pos_sph σ.sin_θ₃_pos_sph rfl rfl
+  exact sideTan_sph_aux hs σ.sphE₂_pos σ.sin_θ₁_pos σ.sin_θ₃_pos rfl rfl
 
 theorem tOneTwo_eq_sph : σ.sphTOneTwo = Real.sqrt σ.sphDelta / σ.sphE₃ := by
   rw [sphDelta_eq_three]
-  exact sideTan_sph_aux hs σ.sphE₃_pos σ.sin_θ₁_pos_sph σ.sin_θ₂_pos_sph rfl rfl
+  exact sideTan_sph_aux hs σ.sphE₃_pos σ.sin_θ₁_pos σ.sin_θ₂_pos rfl rfl
 
 theorem tTwoThree_pos_sph : 0 < σ.sideTanTwo := by
   rw [tTwoThree_eq_sph hs]
@@ -635,44 +593,44 @@ theorem tOneTwo_sq_sph : σ.sphTOneTwo ^ 2 = σ.sphF₃ / σ.sphE₃ := by
 
 theorem tTwoThree_le_one_sph : σ.sideTanTwo ≤ 1 := by
   refine t_le_one_aux_sph (tTwoThree_pos_sph hs) σ.sphE₁_pos (tTwoThree_sq_sph hs) ?_
-  have := σ.cos_θ₁_nonneg_sph
-  have := mul_nonneg σ.cos_θ₂_nonneg_sph σ.cos_θ₃_nonneg_sph
+  have := σ.cos_θ₁_nonneg
+  have := mul_nonneg σ.cos_θ₂_nonneg σ.cos_θ₃_nonneg
   unfold sphF₁ sphE₁
   linarith
 
 theorem tOneThree_le_one_sph : σ.sideTanOne ≤ 1 := by
   refine t_le_one_aux_sph (tOneThree_pos_sph hs) σ.sphE₂_pos (tOneThree_sq_sph hs) ?_
-  have := σ.cos_θ₂_nonneg_sph
-  have := mul_nonneg σ.cos_θ₁_nonneg_sph σ.cos_θ₃_nonneg_sph
+  have := σ.cos_θ₂_nonneg
+  have := mul_nonneg σ.cos_θ₁_nonneg σ.cos_θ₃_nonneg
   unfold sphF₂ sphE₂
   linarith
 
 theorem tOneTwo_le_one_sph : σ.sphTOneTwo ≤ 1 := by
   refine t_le_one_aux_sph (tOneTwo_pos_sph hs) σ.sphE₃_pos (tOneTwo_sq_sph hs) ?_
-  have := σ.cos_θ₃_nonneg_sph
-  have := mul_nonneg σ.cos_θ₁_nonneg_sph σ.cos_θ₂_nonneg_sph
+  have := σ.cos_θ₃_nonneg
+  have := mul_nonneg σ.cos_θ₁_nonneg σ.cos_θ₂_nonneg
   unfold sphF₃ sphE₃
   linarith
 
 theorem lawOfCosines_twoThree_sph :
     (1 - σ.sideTanTwo ^ 2) / (1 + σ.sideTanTwo ^ 2) = sideCos σ.θ₂ σ.θ₃ σ.θ₁ :=
-  lawOfCosines_aux_sph σ.sphE₁_pos σ.sin_θ₂_pos_sph σ.sin_θ₃_pos_sph (tTwoThree_sq_sph hs) rfl rfl
+  lawOfCosines_aux_sph σ.sphE₁_pos σ.sin_θ₂_pos σ.sin_θ₃_pos (tTwoThree_sq_sph hs) rfl rfl
 
 theorem lawOfCosines_oneThree_sph :
     (1 - σ.sideTanOne ^ 2) / (1 + σ.sideTanOne ^ 2) = sideCos σ.θ₁ σ.θ₃ σ.θ₂ :=
-  lawOfCosines_aux_sph σ.sphE₂_pos σ.sin_θ₁_pos_sph σ.sin_θ₃_pos_sph (tOneThree_sq_sph hs) rfl rfl
+  lawOfCosines_aux_sph σ.sphE₂_pos σ.sin_θ₁_pos σ.sin_θ₃_pos (tOneThree_sq_sph hs) rfl rfl
 
 theorem lawOfCosines_oneTwo_sph :
     (1 - σ.sphTOneTwo ^ 2) / (1 + σ.sphTOneTwo ^ 2) = sideCos σ.θ₁ σ.θ₂ σ.θ₃ :=
-  lawOfCosines_aux_sph σ.sphE₃_pos σ.sin_θ₁_pos_sph σ.sin_θ₂_pos_sph (tOneTwo_sq_sph hs) rfl rfl
+  lawOfCosines_aux_sph σ.sphE₃_pos σ.sin_θ₁_pos σ.sin_θ₂_pos (tOneTwo_sq_sph hs) rfl rfl
 
 theorem disc_sph (v z : ℂ) : σ.disc v z = sphMoeb v z := by
-  rw [disc, eps_sph hs, sphMoeb]
+  rw [disc, σ.eps_of_sph hs, sphMoeb]
   push_cast
   ring
 
 theorem discInv_sph (v w : ℂ) : σ.discInv v w = sphMoebInv v w := by
-  rw [discInv, eps_sph hs, sphMoebInv]
+  rw [discInv, σ.eps_of_sph hs, sphMoebInv]
   push_cast
   ring
 
@@ -690,7 +648,7 @@ theorem vertexOne_sub_vertexTwo_sph : σ.vertexOne - σ.vertexTwo =
   have h1 := σ.sphE₁_pos.ne'
   have h2 := σ.sphE₂_pos.ne'
   have h3 := σ.sphE₃_pos.ne'
-  rw [vertexOne_eq_sph, vertexTwo_eq_sph, tOneThree_eq_sph hs, tTwoThree_eq_sph hs, tOneTwo_eq_sph
+  rw [σ.vertexOne_eq_ray, σ.vertexTwo_eq_real, tOneThree_eq_sph hs, tTwoThree_eq_sph hs, tOneTwo_eq_sph
       hs,
     exp_neg_ofReal_mul_I_sph]
   unfold sphE₁ sphE₂ sphE₃ at *
@@ -711,7 +669,7 @@ theorem vertexOne_sub_vertexTwo_sph' : σ.vertexOne - σ.vertexTwo =
   have h1 := σ.sphE₁_pos.ne'
   have h2 := σ.sphE₂_pos.ne'
   have h3 := σ.sphE₃_pos.ne'
-  rw [vertexOne_eq_sph, vertexTwo_eq_sph, tOneThree_eq_sph hs, tTwoThree_eq_sph hs, tOneTwo_eq_sph
+  rw [σ.vertexOne_eq_ray, σ.vertexTwo_eq_real, tOneThree_eq_sph hs, tTwoThree_eq_sph hs, tOneTwo_eq_sph
       hs]
   unfold sphE₁ sphE₂ sphE₃ at *
   apply Complex.ext
@@ -741,32 +699,32 @@ theorem rotTwo_vertexTwo_sph : σ.rotTwo σ.vertexTwo = 0 := by
   simp
 
 theorem rotOne_zero_sph : σ.rotOne 0 = σ.sideTanOne := by
-  rw [rotOne_apply_sph hs, vertexOne_eq_sph]
+  rw [rotOne_apply_sph hs, σ.vertexOne_eq_ray]
   simp only [mul_zero, add_zero, div_one, zero_sub]
   rw [mul_neg, neg_neg, mul_left_comm, mul_comm (exp _), Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg, mul_one]
 
 theorem rotTwo_zero_sph : σ.rotTwo 0 = (σ.sideTanTwo : ℂ) * exp ((σ.θ₂ : ℂ) * I) := by
-  rw [rotTwo_apply_sph hs, vertexTwo_eq_sph]
+  rw [rotTwo_apply_sph hs, σ.vertexTwo_eq_real]
   simp only [mul_zero, add_zero, div_one, zero_sub]
   ring
 
 theorem one_add_vertexTwo_mul_vertexOne_ne_sph : 1 + σ.vertexTwo * σ.vertexOne ≠ 0 := by
   intro h
   have h' := congrArg Complex.re h
-  rw [vertexOne_eq_sph, vertexTwo_eq_sph] at h'
+  rw [σ.vertexOne_eq_ray, σ.vertexTwo_eq_real] at h'
   simp only [add_re, one_re, mul_re, ofReal_re, ofReal_im, Complex.exp_ofReal_mul_I_re,
     Complex.exp_ofReal_mul_I_im, zero_re, zero_mul, sub_zero] at h'
   have := mul_nonneg (mul_nonneg (tTwoThree_pos_sph hs).le (tOneThree_pos_sph hs).le)
-      σ.cos_θ₃_nonneg_sph
+      σ.cos_θ₃_nonneg
   nlinarith
 
 theorem one_add_conj_vertexOne_mul_vertexTwo_ne_sph : 1 + conj σ.vertexOne * σ.vertexTwo ≠ 0 := by
   intro h
   have h' := congrArg Complex.re h
-  rw [conj_vertexOne_sph, vertexTwo_eq_sph, exp_neg_ofReal_mul_I_sph] at h'
+  rw [conj_vertexOne_sph, σ.vertexTwo_eq_real, exp_neg_ofReal_mul_I_sph] at h'
   simp only [add_re, one_re, mul_re, ofReal_re, ofReal_im, Complex.exp_ofReal_mul_I_re,
     Complex.exp_ofReal_mul_I_im, zero_re, zero_mul, sub_zero, mul_zero, Real.cos_neg] at h'
-  have := mul_nonneg (mul_nonneg (tOneThree_pos_sph hs).le σ.cos_θ₃_nonneg_sph) (tTwoThree_pos_sph
+  have := mul_nonneg (mul_nonneg (tOneThree_pos_sph hs).le σ.cos_θ₃_nonneg) (tTwoThree_pos_sph
       hs).le
   nlinarith
 
@@ -781,7 +739,7 @@ theorem rotOne_vertexTwo_sph : σ.rotOne σ.vertexTwo = σ.sphTOneTwo * exp ((σ
   have hne := one_add_conj_vertexOne_mul_vertexTwo_ne_sph hs
   have e : σ.vertexTwo - σ.vertexOne = -(σ.sphTOneTwo * exp ((σ.θ₁ : ℂ) * I) *
       exp ((σ.θ₃ : ℂ) * I) * (1 + conj σ.vertexOne * σ.vertexTwo)) := by
-    rw [← neg_sub, vertexOne_sub_vertexTwo_sph' hs, conj_vertexOne_sph, vertexTwo_eq_sph]
+    rw [← neg_sub, vertexOne_sub_vertexTwo_sph' hs, conj_vertexOne_sph, σ.vertexTwo_eq_real]
     push_cast
     rw [add_mul, Complex.exp_add]
     have := Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg σ.θ₃
@@ -797,7 +755,7 @@ theorem excess_identity_sph : 1 + σ.vertexTwo * σ.vertexOne =
   obtain ⟨ha, hb, hc, hD⟩ := trig_hyps_sph hs
   have h1 := σ.sphE₁_pos.ne'
   have h2 := σ.sphE₂_pos.ne'
-  rw [conj_vertexOne_sph, vertexOne_eq_sph, vertexTwo_eq_sph, tOneThree_eq_sph hs, tTwoThree_eq_sph
+  rw [conj_vertexOne_sph, σ.vertexOne_eq_ray, σ.vertexTwo_eq_real, tOneThree_eq_sph hs, tTwoThree_eq_sph
       hs,
     exp_neg_ofReal_mul_I_sph]
   unfold sphE₁ sphE₂ at *

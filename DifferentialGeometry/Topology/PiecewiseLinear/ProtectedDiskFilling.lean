@@ -69,7 +69,7 @@ theorem IsPLHomeomorphInto.exists_filling_of_disk_pair_in_torus {M : Type*}
       hB.isPolyhedron.isCompact (hu.injOn.mono (hBT.trans hKP))
   obtain ⟨r, hr⟩ := hB
   have hcell := (isPLCellOn_id_of_isPLBall hr).image huB
-  rw [hr.image_stdSimplexBoundary_eq_frontier, hfront, image_union,
+  rw [hr.image_stdSimplexBoundary, hfront, image_union,
     hback D hDP, hback F hFP] at hcell
   exact ⟨u '' B, hcell, image_mono hBT⟩
 

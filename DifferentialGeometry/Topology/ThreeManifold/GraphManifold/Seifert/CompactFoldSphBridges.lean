@@ -246,7 +246,7 @@ theorem isOpen_sphDomTwo : IsOpen σ.sphDomTwo := by
 
 theorem sphDist_one_eq (z : ℂ) : σ.sphDist 1 z = ‖sphMoeb σ.sideTanTwo z‖ := by
   change ‖σ.rotTwo z‖ = _
-  rw [norm_rotTwo_sph hs, vertexTwo_eq_sph]
+  rw [norm_rotTwo_sph hs, σ.vertexTwo_eq_real]
 
 theorem sphDist_zero_eq (z : ℂ) :
     σ.sphDist 0 z = ‖sphMoeb σ.sideTanOne (exp (-((σ.θ₃ : ℂ) * I)) * z)‖ := by
@@ -506,7 +506,7 @@ theorem contDiffAt_wallSide_zero_sph (z : ℂ) : ContDiffAt ℝ ∞ (σ.wallSide
 
 theorem contDiffAt_wallSide_one_sph (z : ℂ) : ContDiffAt ℝ ∞ (σ.wallSide 1) z := by
   have h : σ.wallSide 1 = fun w => Real.sin σ.θ₃ * w.re - Real.cos σ.θ₃ * w.im :=
-    funext wallSide_one_apply_sph
+    funext σ.wallSide_one_eq
   rw [h]
   exact (contDiffAt_const.mul EuclidShape.contDiff_re_aux.contDiffAt).sub
     (contDiffAt_const.mul _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiff_im_aux.contDiffAt)

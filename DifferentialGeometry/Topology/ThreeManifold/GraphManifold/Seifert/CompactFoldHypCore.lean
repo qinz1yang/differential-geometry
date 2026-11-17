@@ -45,7 +45,7 @@ theorem wallSide_eq_hpForm (i : Fin 3) : ∃ α : ℝ, ∃ u : ℂ, ∀ z, σ.wa
     simp [hpForm]
   · refine ⟨0, (Real.sin σ.θ₃ : ℂ) + (Real.cos σ.θ₃ : ℂ) * I, fun z => ?_⟩
     change σ.wallSide 1 z = _
-    rw [CompactShape.wallSide_one_apply_sph, hpForm]
+    rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.wallSide_one_eq, hpForm]
     simp only [mul_re, add_re, add_im, ofReal_re, ofReal_im, I_re, I_im, mul_im]
     ring
   · refine ⟨CompactShape.sideTanTwo σ * Real.sin σ.θ₂, (-((1 + CompactShape.sideTanTwo σ ^ 2) * Real.sin σ.θ₂) : ℝ) +
@@ -61,7 +61,7 @@ theorem wallSide_mobInv_smul (i : Fin 3) {p z : ℂ} (hp : ‖p‖ < 1) (hpi : 0
       (s < 1 → 0 < σ.wallSide i (mobInv p ((s : ℂ) * Complex.diskMoebius p z))) := by
   obtain ⟨α, u, hw⟩ := wallSide_eq_hpForm h i
   set Z := Complex.diskMoebius p z with hZ
-  have hZ1 : ‖Z‖ < 1 := norm_mob_lt_one hp hz
+  have hZ1 : ‖Z‖ < 1 := Complex.norm_diskMoebius_lt_one hp hz
   have hsZ : ‖(s : ℂ) * Z‖ < 1 := by
     rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hs0]
     exact lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg Z) hs1) hZ1
@@ -109,7 +109,7 @@ theorem mobInv_smul_mem_triangle {p z : ℂ} (hp : ‖p‖ < 1) (hpi : ∀ i, 0 
     mobInv p ((s : ℂ) * Complex.diskMoebius p z) ∈ σ.triangle ∧
       (s < 1 → ∀ i, 0 < σ.wallSide i (mobInv p ((s : ℂ) * Complex.diskMoebius p z))) := by
   have hz1 := norm_lt_one_of_mem h hz
-  have hZ1 : ‖Complex.diskMoebius p z‖ < 1 := norm_mob_lt_one hp hz1
+  have hZ1 : ‖Complex.diskMoebius p z‖ < 1 := Complex.norm_diskMoebius_lt_one hp hz1
   have hsZ : ‖(s : ℂ) * Complex.diskMoebius p z‖ < 1 := by
     rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hs0]
     exact lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg (Complex.diskMoebius p z)) hs1) hZ1
@@ -187,7 +187,7 @@ theorem isPreconnected_hypCoreOut {p : ℂ} {t m : ℝ} (hp : ‖p‖ < 1) (hm :
   set d := ‖Z‖ with hd
   have htd : t < d := hzr
   have hd0 : 0 < d := ht.trans htd
-  have hd1 : d < 1 := norm_mob_lt_one hp hz1
+  have hd1 : d < 1 := Complex.norm_diskMoebius_lt_one hp hz1
   set g : ℝ → ℂ := fun s => mobInv p ((s : ℂ) * Z) with hg
   have hk : ρ₂ / d * d = ρ₂ := div_mul_cancel₀ _ hd0.ne'
   have hnorm : ∀ s : ℝ, 0 ≤ s → ‖(s : ℂ) * Z‖ = s * d := fun s hs => by

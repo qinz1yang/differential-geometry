@@ -305,7 +305,7 @@ theorem sphPsiOne_mem_sphInj {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.v
   have hψ := HypFold.norm_add_re_pos_of_re (rotOne_ne_zero_sph hs hv1 h1) (re_rotOne_nonneg_sph hs hz)
   obtain ⟨a, b⟩ := sector_one_sph hs hz
   rw [im_exp_mul_conj_eq_neg_sph] at b
-  obtain ⟨c, d, -⟩ := discAngle_sector σ.θ₁_pos_sph σ.θ₁_le_sph hψ a b
+  obtain ⟨c, d, -⟩ := discAngle_sector σ.θ₁_pos σ.θ₁_le hψ a b
   exact ⟨hψ, c, d⟩
 
 theorem sphPsiTwo_mem_sphInj {z : ℂ} (hz : z ∈ σ.triangle) (h2 : z ≠ σ.vertexTwo) :
@@ -314,7 +314,7 @@ theorem sphPsiTwo_mem_sphInj {z : ℂ} (hz : z ∈ σ.triangle) (h2 : z ≠ σ.v
   have hψ := HypFold.norm_add_re_pos_of_re (rotTwo_ne_zero_sph hs hv2 h2) (re_rotTwo_nonneg_sph hs hz)
   obtain ⟨a, b⟩ := sector_two_sph hs hz
   rw [im_exp_mul_conj_eq_neg_sph] at b
-  obtain ⟨c, d, -⟩ := discAngle_sector σ.θ₂_pos_sph σ.θ₂_le_sph hψ a b
+  obtain ⟨c, d, -⟩ := discAngle_sector σ.θ₂_pos σ.θ₂_le hψ a b
   exact ⟨hψ, c, d⟩
 
 theorem discAngle_mem_sphInj {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) :
@@ -322,7 +322,7 @@ theorem discAngle_mem_sphInj {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) :
   have hψ := HypFold.norm_add_re_pos_of_re h0 (re_nonneg_of_mem_sph hs hz)
   obtain ⟨a, b, -⟩ := (mem_triangle_iff_sph hs).1 hz
   rw [HypFold.wallSide_one_eq_neg_im] at b
-  obtain ⟨c, d, -⟩ := discAngle_sector σ.θ₃_pos_sph σ.θ₃_le_sph hψ a b
+  obtain ⟨c, d, -⟩ := discAngle_sector σ.θ₃_pos σ.θ₃_le hψ a b
   exact ⟨hψ, c, d⟩
 
 theorem sphInjArcOne_ne {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) (φ : ℝ) :
@@ -392,7 +392,7 @@ theorem sphInjArcOne_walls {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) {φ : �
     0 ≤ σ.wallSide 1 (σ.sphInjArcOne ρ φ) ∧ 0 ≤ σ.wallSide 2 (σ.sphInjArcOne ρ φ) := by
   have hr := rotOne_sphInjArcOne hs hρ0 hρ1 φ
   have hv1 := one_add_sphInjArcOne_ne hs hρ0 hρ1 φ
-  obtain ⟨s1, s2⟩ := sin_nonneg_sphInj hφ0 hφ1 σ.θ₁_le_sph
+  obtain ⟨s1, s2⟩ := sin_nonneg_sphInj hφ0 hφ1 σ.θ₁_le
   constructor
   · have e := wallSide_one_eq_rotOne_sph hs (σ.sphInjArcOne ρ φ)
     rw [hr, HypFold.hyp_im_polar] at e
@@ -416,7 +416,7 @@ theorem sphInjArcTwo_walls {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) {φ : �
     (hφ1 : φ ≤ σ.θ₂) :
     0 ≤ σ.wallSide 0 (σ.sphInjArcTwo ρ φ) ∧ 0 ≤ σ.wallSide 2 (σ.sphInjArcTwo ρ φ) := by
   have hr := rotTwo_sphInjArcTwo hs hρ0 hρ1 φ
-  obtain ⟨s1, s2⟩ := sin_nonneg_sphInj hφ0 hφ1 σ.θ₂_le_sph
+  obtain ⟨s1, s2⟩ := sin_nonneg_sphInj hφ0 hφ1 σ.θ₂_le
   constructor
   · have e := wallSide_zero_eq_rotTwo_sph hs (σ.sphInjArcTwo ρ φ)
     rw [hr, im_exp_conj_ofReal_mul_exp_sphInj] at e
@@ -1203,8 +1203,8 @@ theorem sphValidSector_sphInj {z : ℂ} (hn : ‖z‖ ≤ 1) (hw0 : 0 < σ.wallS
       0 < σ.sphModThree z + (σ.sphBridgeOne z).re ∧
       0 < σ.sphModThree z - (σ.sphBridgeZero z).re ∧
       σ.sphAngleOneAtThree z ≤ σ.sphAngleZeroAtThree z := by
-  have hθ0 := σ.θ₃_pos_sph
-  have hθ1 := σ.θ₃_le_sph
+  have hθ0 := σ.θ₃_pos
+  have hθ1 := σ.θ₃_le
   have hY : 0 < z.im := hw0
   have hX : 0 ≤ z.re := re_nonneg_of_sector_sph hθ0 hθ1 hY.le hw1.le
   have hY1 : (exp (-((σ.θ₃ : ℂ) * I)) * z).im < 0 := by
@@ -1264,7 +1264,7 @@ theorem sphArcThree_facts_sphInj {r φ : ℝ} (hr0 : 0 < r) (hr1 : r ≤ 1) (hφ
     ‖sphInjArc 0 1 r φ‖ ≤ 1 ∧ 0 < σ.wallSide 0 (sphInjArc 0 1 r φ) ∧
       0 < σ.wallSide 1 (sphInjArc 0 1 r φ) := by
   have hpi := Real.pi_pos
-  have hθ := σ.θ₃_le_sph
+  have hθ := σ.θ₃_le
   rw [sphInjArc_zero_one]
   refine ⟨by rw [norm_ofReal_mul_exp_sphInj hr0.le]; exact hr1, ?_, ?_⟩
   · change 0 < ((r : ℂ) * exp ((φ : ℂ) * I)).im

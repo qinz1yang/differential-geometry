@@ -32,17 +32,6 @@ section GenericAxis
 variable {τ : Type*} [Fintype τ]
 
 
-theorem blockAxisCLM_apply (t : τ) (z : BlockSpace (fun _ : τ => ℝ²)) :
-    DifferentialGeometry.Geometry.Collapse.blockAxisCLM_BPS t z = (z t).fst 0 :=
-  rfl
-
-theorem norm_blockAxisCLM_apply_le (t : τ) (z : BlockSpace (fun _ : τ => ℝ²)) :
-    ‖DifferentialGeometry.Geometry.Collapse.blockAxisCLM_BPS t z‖ ≤ ‖z‖ := by
-  rw [blockAxisCLM_apply]
-  calc ‖(z t).fst 0‖ ≤ ‖(z t).fst‖ := PiLp.norm_apply_le _ 0
-    _ ≤ ‖z t‖ := WithLp.norm_fst_le _ _
-    _ ≤ ‖z‖ := PiLp.norm_apply_le _ _
-
 end GenericAxis
 
 private theorem edgeTable_scalar_seven_le_eight_BPE (d : ℝ) (hd : 0 < d) :
@@ -158,12 +147,12 @@ theorem edgeStageOwn_norm_le_one_and_left_inverse (hΔ : 0 < Δ) :
       letI := S.completion.complete
       S.family.edgeB.centres) := ha
   rw [S.edgeStageOwn_of_mem ha', S.edgeStageModel_comp sgnf cf ha']
-  refine ⟨fun z => norm_blockAxisCLM_apply_le _ z, fun u => ?_, fun x hx => ?_⟩
-  · rw [blockAxisCLM_apply, S.edgeModelOf_own]
+  refine ⟨fun z => norm_block_axis_clm_apply_le _ z, fun u => ?_, fun x hx => ?_⟩
+  · rw [block_axis_clm_apply, S.edgeModelOf_own]
     simp [planeAxis_apply]
   · have hc := S.edge_cutoff_eq_one hΔ ⟨a, (Set.Finite.mem_toFinset _).mpr ha'⟩ hx.1 hx.2.1
       hx.2.2
-    rw [blockAxisCLM_apply, PiLp.smul_apply, S.interiorMapOn_edge_block _ hc]
+    rw [block_axis_clm_apply, PiLp.smul_apply, S.interiorMapOn_edge_block _ hc]
     have hra := S.rho_pos a
     have hk : (S.rho a)⁻¹ * (S.rho a * S.edgeEta a x) = S.edgeEta a x := by
       rw [← mul_assoc, inv_mul_cancel₀ hra.ne', one_mul]

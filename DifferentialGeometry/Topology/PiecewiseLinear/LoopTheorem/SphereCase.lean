@@ -257,7 +257,7 @@ theorem nonempty_embeddedDisk_of_isPLSphere_boundaryComponent
   let f := g ∘ Function.invFunOn p (Convexity.StdSimplex.coordinateSet ℝ (Fin 3))
   have hf : IsPLHomeomorphOn f P (g '' Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) := hp.symm.trans hg
   have hfront : p '' stdSimplexBoundary 2 = frontier P :=
-    hp.image_stdSimplexBoundary_eq_frontier
+    hp.image_stdSimplexBoundary
   have hboundary : f '' frontier P = g '' stdSimplexBoundary 2 := by
     rw [← hfront, image_image]
     apply EqOn.image_eq

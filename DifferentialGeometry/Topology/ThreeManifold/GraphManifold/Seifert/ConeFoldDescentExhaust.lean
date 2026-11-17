@@ -234,7 +234,7 @@ theorem outerProfile_self {Y₁ Y₂ : ℝ} (hY : Y₁ < Y₂) (hY₂0 : 0 < Y�
 end Inverses
 
 theorem contDiff_rampFn (a : ℝ) : ContDiff ℝ ∞ (rampFn a) :=
-  contDiff_id.mul (contDiff_coneStep _ _)
+  contDiff_id.mul (Analysis.Parabolic.Energy.contDiff_timeCutoff _ _)
 
 theorem rampFn_of_le {a t : ℝ} (h : t ≤ a) : rampFn a t = 0 := by
   rw [rampFn, coneStep_eq_zero (by linarith) h, mul_zero]

@@ -459,7 +459,7 @@ theorem contDiff_wallSide_zero : ContDiff ℝ ∞ (σ.wallSide 0) := imCLM.contD
 omit h in
 theorem contDiff_wallSide_one : ContDiff ℝ ∞ (σ.wallSide 1) := by
   have e : σ.wallSide 1 = fun z => Real.sin σ.θ₃ * z.re - Real.cos σ.θ₃ * z.im :=
-    funext CompactShape.wallSide_one_apply_sph
+    funext (σ.wallSide_one_eq)
   rw [e]
   exact (contDiff_const.mul reCLM.contDiff).sub (contDiff_const.mul imCLM.contDiff)
 

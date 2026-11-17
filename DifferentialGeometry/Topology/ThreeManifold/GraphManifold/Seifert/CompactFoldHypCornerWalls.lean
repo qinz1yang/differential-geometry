@@ -41,7 +41,7 @@ theorem rotTwo_refl_zero (z : ℂ) :
     σ.rotTwo (σ.refl 0 z) = exp (2 * (σ.θ₂ : ℂ) * I) * conj (σ.rotTwo z) := by
   change σ.rotTwo (conj z) = _
   have e : Complex.diskMoebius σ.vertexTwo (conj z) = conj (Complex.diskMoebius σ.vertexTwo z) := by
-    rw [vertexTwo_eq, ← mob_conj_conj, Complex.conj_ofReal]
+    rw [σ.vertexTwo_eq_real, ← Complex.diskMoebius_conj_conj, Complex.conj_ofReal]
   rw [rotTwo_eq_mul_mob h, rotTwo_eq_mul_mob h, e, map_mul, map_neg, ← Complex.exp_conj,
     map_mul, Complex.conj_ofReal, Complex.conj_I]
   rw [show -exp ((σ.θ₂ : ℂ) * I) * conj (Complex.diskMoebius σ.vertexTwo z) =
@@ -53,7 +53,7 @@ theorem rotOne_refl_one (z : ℂ) : σ.rotOne (σ.refl 1 z) = conj (σ.rotOne z)
   change σ.rotOne (exp (2 * (σ.θ₃ : ℂ) * I) * conj z) = _
   set u := exp ((σ.θ₃ : ℂ) * I) with hu
   have hu1 : ‖u‖ = 1 := _root_.Complex.norm_exp_ofReal_mul_I _
-  have hv : σ.vertexOne = u * (CompactShape.sideTanOne σ : ℂ) := by rw [vertexOne_eq, mul_comm]
+  have hv : σ.vertexOne = u * (CompactShape.sideTanOne σ : ℂ) := by rw [σ.vertexOne_eq_ray, mul_comm]
   have hcu : conj u = exp (-((σ.θ₃ : ℂ) * I)) := by
     rw [hu, ← Complex.exp_conj, map_mul, Complex.conj_ofReal, Complex.conj_I, mul_neg]
   have e1 : exp (2 * (σ.θ₃ : ℂ) * I) * conj z = u * conj (exp (-((σ.θ₃ : ℂ) * I)) * z) := by
@@ -63,9 +63,9 @@ theorem rotOne_refl_one (z : ℂ) : σ.rotOne (σ.refl 1 z) = conj (σ.rotOne z)
     rw [← mul_assoc, hu, Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
   have hc : Complex.diskMoebius (CompactShape.sideTanOne σ : ℂ) (conj (exp (-((σ.θ₃ : ℂ) * I)) * z)) =
       conj (Complex.diskMoebius (CompactShape.sideTanOne σ : ℂ) (exp (-((σ.θ₃ : ℂ) * I)) * z)) := by
-    rw [← mob_conj_conj, Complex.conj_ofReal]
-  rw [rotOne_eq_mul_mob h, rotOne_eq_mul_mob h, hv, e1, mob_mul_mul hu1, hc]
-  conv_rhs => rw [e2, mob_mul_mul hu1]
+    rw [← Complex.diskMoebius_conj_conj, Complex.conj_ofReal]
+  rw [rotOne_eq_mul_mob h, rotOne_eq_mul_mob h, hv, e1, Complex.diskMoebius_mul_mul hu1, hc]
+  conv_rhs => rw [e2, Complex.diskMoebius_mul_mul hu1]
   rw [map_mul, map_mul, ← hcu, map_neg, Complex.conj_conj]
   ring
 
@@ -75,7 +75,7 @@ theorem rotOne_refl_two {z : ℂ} (hz : ‖z‖ < 1) :
     rotOne_eq_mob_rotTwo h hz]
   have hc : Complex.diskMoebius (CompactShape.sphTOneTwo σ : ℂ) (conj (σ.rotTwo z)) =
       conj (Complex.diskMoebius (CompactShape.sphTOneTwo σ : ℂ) (σ.rotTwo z)) := by
-    rw [← mob_conj_conj, Complex.conj_ofReal]
+    rw [← Complex.diskMoebius_conj_conj, Complex.conj_ofReal]
   rw [hc, map_mul, map_neg, ← Complex.exp_conj, map_mul, Complex.conj_ofReal, Complex.conj_I]
   rw [show exp (2 * (σ.θ₁ : ℂ) * I) * (-exp ((σ.θ₁ : ℂ) * -I) *
       conj (Complex.diskMoebius (CompactShape.sphTOneTwo σ : ℂ) (σ.rotTwo z))) =

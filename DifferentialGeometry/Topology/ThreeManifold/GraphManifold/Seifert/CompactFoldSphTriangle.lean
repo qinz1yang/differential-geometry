@@ -17,26 +17,17 @@ namespace CompactShape
 
 variable {σ : CompactShape}
 
-theorem wallSide_zero_apply_sph (z : ℂ) : σ.wallSide 0 z = z.im := rfl
-
-theorem wallSide_one_apply_sph (z : ℂ) :
-    σ.wallSide 1 z = Real.sin σ.θ₃ * z.re - Real.cos σ.θ₃ * z.im := by
-  change (exp ((σ.θ₃ : ℂ) * I) * conj z).im = _
-  rw [Complex.mul_im, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im,
-    Complex.conj_re, Complex.conj_im]
-  ring
-
 theorem wallSide_zero_zero_sph : σ.wallSide 0 0 = 0 := by
-  simp [wallSide_zero_apply_sph]
+  simp [σ.wallSide_zero_eq]
 
 theorem wallSide_one_zero_sph : σ.wallSide 1 0 = 0 := by
-  simp [wallSide_one_apply_sph]
+  simp [σ.wallSide_one_eq]
 
 theorem wallSide_zero_vertexTwo_sph : σ.wallSide 0 σ.vertexTwo = 0 := by
-  simp [wallSide_zero_apply_sph, vertexTwo_eq_sph]
+  simp [σ.wallSide_zero_eq, σ.vertexTwo_eq_real]
 
 theorem wallSide_one_vertexOne_sph : σ.wallSide 1 σ.vertexOne = 0 := by
-  rw [wallSide_one_apply_sph, vertexOne_eq_sph]
+  rw [σ.wallSide_one_eq, σ.vertexOne_eq_ray]
   simp only [mul_re, mul_im, ofReal_re, ofReal_im, Complex.exp_ofReal_mul_I_re,
     Complex.exp_ofReal_mul_I_im, zero_mul, sub_zero, add_zero]
   ring
@@ -115,7 +106,7 @@ theorem conj_mul_exp_two_sph (θ : ℝ) :
 
 theorem vertexOne_eq_exp_two_mul_conj_sph :
     σ.vertexOne = exp (2 * (σ.θ₃ : ℂ) * I) * conj σ.vertexOne := by
-  rw [conj_vertexOne_sph, vertexOne_eq_sph, exp_two_mul_eq_sph]
+  rw [conj_vertexOne_sph, σ.vertexOne_eq_ray, exp_two_mul_eq_sph]
   have := Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg σ.θ₃
   linear_combination (-(σ.sideTanOne : ℂ) * exp ((σ.θ₃ : ℂ) * I)) * this
 
@@ -232,7 +223,7 @@ include hs
 
 theorem plane_sph : σ.plane = univ := by
   ext z
-  simp only [plane, eps_sph hs, mem_ofPred_eq, mem_univ, iff_true]
+  simp only [plane, σ.eps_of_sph hs, mem_ofPred_eq, mem_univ, iff_true]
   have := norm_nonneg z
   nlinarith
 
@@ -241,7 +232,7 @@ theorem wallSide_two_apply_sph (z : ℂ) : σ.wallSide 2 z =
       Real.cos σ.θ₂ * (1 + σ.sideTanTwo ^ 2) * z.im := by
   change (-(exp ((σ.θ₂ : ℂ) * I) * ((z - σ.vertexTwo) *
     conj (1 - σ.eps * conj σ.vertexTwo * z)))).im = _
-  rw [eps_sph hs, conj_vertexTwo_sph, vertexTwo_eq_sph, _root_.DifferentialGeometry.Geometry.sq_norm_complex]
+  rw [σ.eps_of_sph hs, conj_vertexTwo_sph, σ.vertexTwo_eq_real, _root_.DifferentialGeometry.Geometry.sq_norm_complex]
   simp only [neg_im, mul_im, mul_re, sub_re, sub_im, ofReal_re, ofReal_im, conj_re, conj_im,
     one_re, one_im, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, neg_re,
     ofReal_neg, ofReal_one]
@@ -259,10 +250,10 @@ theorem im_nonneg_of_mem_sph {z : ℂ} (hz : z ∈ σ.triangle) : 0 ≤ z.im :=
 
 theorem re_nonneg_of_mem_sph {z : ℂ} (hz : z ∈ σ.triangle) : 0 ≤ z.re := by
   have h1 := ((mem_triangle_iff_sph hs).1 hz).2.1
-  rw [wallSide_one_apply_sph] at h1
+  rw [σ.wallSide_one_eq] at h1
   have := im_nonneg_of_mem_sph hs hz
-  have := mul_nonneg σ.cos_θ₃_nonneg_sph this
-  have hs3 := σ.sin_θ₃_pos_sph
+  have := mul_nonneg σ.cos_θ₃_nonneg this
+  have hs3 := σ.sin_θ₃_pos
   by_contra h
   push Not at h
   nlinarith [mul_neg_of_pos_of_neg hs3 h]
@@ -274,8 +265,8 @@ theorem norm_le_one_of_mem_sph {z : ℂ} (hz : z ∈ σ.triangle) : ‖z‖ ≤ 
   have hy := im_nonneg_of_mem_sph hs hz
   have ht := tTwoThree_pos_sph hs
   have ht1 := tTwoThree_le_one_sph hs
-  have hs2 := σ.sin_θ₂_pos_sph
-  have hc2 := σ.cos_θ₂_nonneg_sph
+  have hs2 := σ.sin_θ₂_pos
+  have hc2 := σ.cos_θ₂_nonneg
   have e1 : 0 ≤ Real.sin σ.θ₂ * ((1 - σ.sideTanTwo ^ 2) * z.re) :=
     mul_nonneg hs2.le (mul_nonneg (by nlinarith) hx)
   have e2 : 0 ≤ Real.cos σ.θ₂ * (1 + σ.sideTanTwo ^ 2) * z.im :=
@@ -292,7 +283,7 @@ theorem continuous_wallSide_sph (i : Fin 3) : Continuous (σ.wallSide i) := by
   fin_cases i
   · exact Complex.continuous_im
   · change Continuous (σ.wallSide 1)
-    simp only [funext wallSide_one_apply_sph]
+    simp only [funext σ.wallSide_one_eq]
     fun_prop
   · change Continuous (σ.wallSide 2)
     simp only [funext (wallSide_two_apply_sph hs)]
@@ -315,7 +306,7 @@ theorem isCompact_triangle_sph : IsCompact σ.triangle := by
 
 theorem wallSide_two_eq_sph (z : ℂ) :
     σ.wallSide 2 z = (σ.rotTwo z).im * Complex.normSq (1 + σ.vertexTwo * z) := by
-  rw [wallSide_two_eq, eps_sph hs, conj_vertexTwo_sph]
+  rw [wallSide_two_eq, σ.eps_of_sph hs, conj_vertexTwo_sph]
   congr 2
   push_cast
   ring
@@ -329,21 +320,21 @@ theorem wallSide_two_vertexOne_sph : σ.wallSide 2 σ.vertexOne = 0 := by
   simp
 
 theorem wallSide_zero_vertexOne_pos_sph : 0 < σ.wallSide 0 σ.vertexOne := by
-  rw [wallSide_zero_apply_sph, vertexOne_eq_sph]
+  rw [σ.wallSide_zero_eq, σ.vertexOne_eq_ray]
   simp only [mul_im, ofReal_re, ofReal_im, Complex.exp_ofReal_mul_I_re,
     Complex.exp_ofReal_mul_I_im, zero_mul, add_zero]
-  exact mul_pos (tOneThree_pos_sph hs) σ.sin_θ₃_pos_sph
+  exact mul_pos (tOneThree_pos_sph hs) σ.sin_θ₃_pos
 
 theorem wallSide_one_vertexTwo_pos_sph : 0 < σ.wallSide 1 σ.vertexTwo := by
-  rw [wallSide_one_apply_sph, vertexTwo_eq_sph]
+  rw [σ.wallSide_one_eq, σ.vertexTwo_eq_real]
   simp only [ofReal_re, ofReal_im, mul_zero, sub_zero]
-  exact mul_pos σ.sin_θ₃_pos_sph (tTwoThree_pos_sph hs)
+  exact mul_pos σ.sin_θ₃_pos (tTwoThree_pos_sph hs)
 
 theorem wallSide_two_zero_pos_sph : 0 < σ.wallSide 2 0 := by
   rw [wallSide_two_apply_sph hs]
   simp only [norm_zero, zero_re, zero_im, mul_zero, sub_zero]
   norm_num
-  exact mul_pos σ.sin_θ₂_pos_sph (tTwoThree_pos_sph hs)
+  exact mul_pos σ.sin_θ₂_pos (tTwoThree_pos_sph hs)
 
 theorem zero_mem_triangle_sph : (0 : ℂ) ∈ σ.triangle :=
   (mem_triangle_iff_sph hs).2 ⟨wallSide_zero_zero_sph.ge, wallSide_one_zero_sph.ge,
@@ -365,13 +356,13 @@ theorem conj_vertexOne_mul_re_nonneg_sph {z : ℂ} (hz : z ∈ σ.triangle) :
   have := re_nonneg_of_mem_sph hs hz
   have := im_nonneg_of_mem_sph hs hz
   have := tOneThree_pos_sph hs
-  have := σ.cos_θ₃_nonneg_sph
-  have := σ.sin_θ₃_pos_sph
+  have := σ.cos_θ₃_nonneg
+  have := σ.sin_θ₃_pos
   positivity
 
 theorem vertexTwo_mul_re_nonneg_sph {z : ℂ} (hz : z ∈ σ.triangle) :
     0 ≤ (conj σ.vertexTwo * z).re := by
-  rw [conj_vertexTwo_sph, vertexTwo_eq_sph]
+  rw [conj_vertexTwo_sph, σ.vertexTwo_eq_real]
   simp only [mul_re, ofReal_re, ofReal_im, zero_mul, sub_zero]
   exact mul_nonneg (tTwoThree_pos_sph hs).le (re_nonneg_of_mem_sph hs hz)
 
@@ -385,11 +376,11 @@ theorem one_add_vertexTwo_ne_sph {z : ℂ} (hz : z ∈ σ.triangle) : 1 + σ.ver
   exact one_add_ne_of_re_nonneg_sph this
 
 theorem norm_vertexOne_sph : ‖σ.vertexOne‖ = σ.sideTanOne := by
-  rw [vertexOne_eq_sph, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real, Real.norm_eq_abs,
+  rw [σ.vertexOne_eq_ray, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real, Real.norm_eq_abs,
     abs_of_pos (tOneThree_pos_sph hs)]
 
 theorem norm_vertexTwo_sph : ‖σ.vertexTwo‖ = σ.sideTanTwo := by
-  rw [vertexTwo_eq_sph, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (tTwoThree_pos_sph hs)]
+  rw [σ.vertexTwo_eq_real, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (tTwoThree_pos_sph hs)]
 
 theorem norm_rotTwo_sph (z : ℂ) : ‖σ.rotTwo z‖ = ‖sphMoeb σ.vertexTwo z‖ := by
   rw [rotTwo_eq_mul_sph hs, norm_mul, norm_neg, _root_.Complex.norm_exp_ofReal_mul_I, one_mul]
@@ -411,11 +402,11 @@ theorem norm_rotOne_le_one_sph {z : ℂ} (hz : z ∈ σ.triangle) : ‖σ.rotOne
 theorem wallSide_zero_eq_rotTwo_sph (z : ℂ) : σ.wallSide 0 z * (1 + σ.sideTanTwo ^ 2) =
     (exp ((σ.θ₂ : ℂ) * I) * conj (σ.rotTwo z)).im * Complex.normSq (1 + σ.vertexTwo * z) := by
   have e : exp ((σ.θ₂ : ℂ) * I) * conj (σ.rotTwo z) = -conj (sphMoeb σ.sideTanTwo z) := by
-    rw [rotTwo_eq_mul_sph hs, vertexTwo_eq_sph, map_mul, map_neg, Geometry.Euclidean.EuclidShape.conj_exp_mul_I]
+    rw [rotTwo_eq_mul_sph hs, σ.vertexTwo_eq_real, map_mul, map_neg, Geometry.Euclidean.EuclidShape.conj_exp_mul_I]
     have := Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg σ.θ₂
     linear_combination (-conj (sphMoeb (σ.sideTanTwo : ℂ) z)) * this
-  rw [e, neg_im, Complex.conj_im, neg_neg, vertexTwo_eq_sph, im_sphMoeb_real,
-      wallSide_zero_apply_sph]
+  rw [e, neg_im, Complex.conj_im, neg_neg, σ.vertexTwo_eq_real, im_sphMoeb_real,
+      σ.wallSide_zero_eq]
   ring
 
 theorem wallSide_one_eq_rotOne_sph (z : ℂ) : σ.wallSide 1 z * (1 + σ.sideTanOne ^ 2) =
@@ -425,7 +416,7 @@ theorem wallSide_one_eq_rotOne_sph (z : ℂ) : σ.wallSide 1 z * (1 + σ.sideTan
   have hz : z = exp ((σ.θ₃ : ℂ) * I) * w := by
     rw [hw, ← mul_assoc, Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
   have e1 : σ.rotOne z = -sphMoeb σ.sideTanOne w := by
-    rw [rotOne_eq_mul_sph hs, vertexOne_eq_sph]
+    rw [rotOne_eq_mul_sph hs, σ.vertexOne_eq_ray]
     conv_lhs => rw [hz, mul_comm (σ.sideTanOne : ℂ), sphMoeb_mul_unit hu]
     have := Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg σ.θ₃
     linear_combination (-sphMoeb (σ.sideTanOne : ℂ) w) * this
@@ -464,7 +455,7 @@ theorem sector_two_sph {z : ℂ} (hz : z ∈ σ.triangle) :
     exact nonneg_of_mul_nonneg_left this hN
 
 theorem re_rotTwo_nonneg_sph {z : ℂ} (hz : z ∈ σ.triangle) : 0 ≤ (σ.rotTwo z).re :=
-  re_nonneg_of_sector_sph σ.θ₂_pos_sph σ.θ₂_le_sph (sector_two_sph hs hz).1 (sector_two_sph hs hz).2
+  re_nonneg_of_sector_sph σ.θ₂_pos σ.θ₂_le (sector_two_sph hs hz).1 (sector_two_sph hs hz).2
 
 theorem sector_one_sph {z : ℂ} (hz : z ∈ σ.triangle) :
     0 ≤ (σ.rotOne z).im ∧ 0 ≤ (exp ((σ.θ₁ : ℂ) * I) * conj (σ.rotOne z)).im := by
@@ -490,7 +481,7 @@ theorem sector_one_sph {z : ℂ} (hz : z ∈ σ.triangle) :
     exact nonneg_of_mul_nonneg_left this hN
 
 theorem re_rotOne_nonneg_sph {z : ℂ} (hz : z ∈ σ.triangle) : 0 ≤ (σ.rotOne z).re :=
-  re_nonneg_of_sector_sph σ.θ₁_pos_sph σ.θ₁_le_sph (sector_one_sph hs hz).1 (sector_one_sph hs hz).2
+  re_nonneg_of_sector_sph σ.θ₁_pos σ.θ₁_le (sector_one_sph hs hz).1 (sector_one_sph hs hz).2
 
 theorem reflTwoAux_sph (z : ℂ) :
     σ.reflTwoAux z = exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (sphMoeb σ.vertexTwo z) := by
@@ -511,7 +502,7 @@ theorem mem_reflChart_two_iff_sph {z : ℂ} : z ∈ σ.reflChart 2 ↔
       1 - σ.vertexTwo * σ.reflTwoAux z := by
     push_cast
     ring
-  rw [eps_sph hs, conj_vertexTwo_sph, e1, e2]
+  rw [σ.eps_of_sph hs, conj_vertexTwo_sph, e1, e2]
 
 theorem sphMoeb_refl_two {z : ℂ} (hz : z ∈ σ.reflChart 2) :
     sphMoeb σ.vertexTwo (σ.refl 2 z) = σ.reflTwoAux z := by

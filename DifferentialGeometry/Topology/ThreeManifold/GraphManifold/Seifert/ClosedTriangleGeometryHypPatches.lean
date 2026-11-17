@@ -149,29 +149,15 @@ variable (hσ : σ.curv = .hyperbolic)
 include hσ
 
 omit D in
-theorem sideTanOne_lt_one : σ.sideTanOne < 1 := by
-  have h := σ.eps_sideTanOne_sq_lt
-  rw [CompactShape.eps_of_hyp σ hσ, one_mul] at h
-  have hsq : σ.sideTanOne ^ 2 < (1 : ℝ) ^ 2 := by simpa using h
-  exact (abs_lt_of_sq_lt_sq' hsq (zero_le_one : (0 : ℝ) ≤ 1)).2
-
-omit D in
-theorem sideTanTwo_lt_one : σ.sideTanTwo < 1 := by
-  have h := σ.eps_sideTanTwo_sq_lt
-  rw [CompactShape.eps_of_hyp σ hσ, one_mul] at h
-  have hsq : σ.sideTanTwo ^ 2 < (1 : ℝ) ^ 2 := by simpa using h
-  exact (abs_lt_of_sq_lt_sq' hsq (zero_le_one : (0 : ℝ) ≤ 1)).2
-
-omit D in
 theorem cOne_pos : 0 < cOne σ := by
   have h1 : 0 < σ.sideTanTwo * Real.sin σ.θ₂ := mul_pos σ.sideTanTwo_pos σ.sin_θ₂_pos
-  have h2 : 0 < (1 - σ.sideTanOne) ^ 2 := pow_pos (sub_pos.mpr (sideTanOne_lt_one hσ)) 2
+  have h2 : 0 < (1 - σ.sideTanOne) ^ 2 := pow_pos (sub_pos.mpr (HypFold.sideOneThree_lt_one hσ)) 2
   unfold cOne
   exact mul_pos (lt_min h1 σ.sin_θ₁_pos) h2
 
 omit D in
 theorem cTwo_pos : 0 < cTwo σ := by
-  have h2 : 0 < (1 - σ.sideTanTwo) ^ 2 := pow_pos (sub_pos.mpr (sideTanTwo_lt_one hσ)) 2
+  have h2 : 0 < (1 - σ.sideTanTwo) ^ 2 := pow_pos (sub_pos.mpr (HypFold.sideTwoThree_lt_one hσ)) 2
   unfold cTwo
   exact mul_pos σ.sin_θ₂_pos h2
 
@@ -308,7 +294,7 @@ theorem continuousOn_refl (i : Fin 3) : ContinuousOn (σ.refl i) (Metric.ball 0 
     have hm := (HypFold.contDiffAt_mob hne).continuousAt
     have hw : ‖exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (Complex.diskMoebius σ.vertexTwo z)‖ < 1 := by
       rw [norm_mul, CompactShape.norm_exp_neg_two_mul_sph, one_mul, Complex.norm_conj]
-      exact HypFold.norm_mob_lt_one (HypFold.norm_vertexTwo_lt_one hσ) hz
+      exact Complex.norm_diskMoebius_lt_one (HypFold.norm_vertexTwo_lt_one hσ) hz
     have hd := HypFold.one_add_conj_mul_ne_zero (HypFold.norm_vertexTwo_lt_one hσ) hw
     have hg : ContinuousAt (fun z => exp (-(2 * (σ.θ₂ : ℂ) * I)) *
         conj (Complex.diskMoebius σ.vertexTwo z)) z :=

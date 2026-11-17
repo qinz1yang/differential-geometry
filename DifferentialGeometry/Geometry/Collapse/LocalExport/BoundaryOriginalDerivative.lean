@@ -31,13 +31,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 def boundaryDerivBound : ℝ :=
   1000 * ((supportCountBound : ℝ) + 2) * cgpProfileBound ^ 2 + 2 * DifferentialGeometry.Geometry.Collapse.bmConst
 
-theorem one_le_boundaryProfileBound : 1 ≤ DifferentialGeometry.Geometry.Collapse.bmConst :=
-  (Classical.choose_spec exists_boundaryBlock_derivative_bounds).1
-
-theorem norm_fderiv_boundaryBlock_le (t : ℝ) :
-    ‖fderiv ℝ boundaryBlock t‖ ≤ DifferentialGeometry.Geometry.Collapse.bmConst :=
-  (Classical.choose_spec exists_boundaryBlock_derivative_bounds).2.1 t
-
 section Generic
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
@@ -236,7 +229,7 @@ theorem four_lt_distanceToBoundary_of_mem_tsupport_slot (hΛ : 0 ≤ Λ) (hΔ : 
   let _ := S.family.instMetricN
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
-  have hK0 := baseConstant_le_augmentedConstant hΔ hV hβ1 hb
+  have hK0 := DifferentialGeometry.Geometry.Collapse.BoundarySupplyCore.baseConstant_le_augmentedConstant hΔ hV hβ1 hb
   rcases t with j | j | j | i | bb
   · have hj := (Set.Finite.mem_toFinset _).mp j.2
     have hj1 : ENNReal.ofReal 10 < distanceToBoundary W g j.1 :=
@@ -453,7 +446,7 @@ theorem norm_mvfderiv_boundaryOriginalMap_le
       boundaryDerivBound * Real.sqrt (g.inner p v v) := by
   have hν := Real.sqrt_nonneg (g.inner p v v)
   have hP0 : 0 ≤ DifferentialGeometry.Geometry.Collapse.bmConst := by
-    linarith only [one_le_boundaryProfileBound]
+    linarith only [one_le_bmConst]
   have hint := S.norm_mvfderiv_interiorMapW_le hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he hΔ1 hLΛ hLmax
     he40 hT hσs hσc hγc hεr p v
   have hdisj : ∀ i j : Fin S.boundaryCollar.cusp.count, i ≠ j →
@@ -461,7 +454,7 @@ theorem norm_mvfderiv_boundaryOriginalMap_le
         ((S.boundaryCollar.cusp.collar j).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92}) := fun i j hij =>
     (hsep.1 i j hij).1
   have hbd := S.boundaryCollar.toBoundaryCollar.sum_norm_mvfderiv_block_le
-    (cuspTolerance_le_thousandth _ _ _) hdisj norm_fderiv_boundaryBlock_le p v
+    (cuspTolerance_le_thousandth _ _ _) hdisj norm_fderiv_boundaryBlock_le_bmConst p v
   have hF := S.contMDiff_interiorMapW hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he p
   have hB : ∀ bb, ContMDiffAt W.model 𝓘(ℝ, ℝ × ℝ) ∞ (S.boundaryCollar.toBoundaryCollar.block bb) p :=
     fun bb => S.boundaryCollar.toBoundaryCollar.contMDiff_block bb p

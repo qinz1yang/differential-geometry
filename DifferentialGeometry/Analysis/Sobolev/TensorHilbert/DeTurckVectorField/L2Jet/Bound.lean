@@ -1791,7 +1791,7 @@ lemma sum_mul_antidiagonalTupleGrid_le_count_product_sum_mul_window (b : ℕ →
       (Combinatorics.compositionGridCount (j - k) *
         Combinatorics.compositionGridCount (k + 1)) *
         Combinatorics.compositionGrid b ((j - k) + (k + 1)) :=
-    Combinatorics.antidiagonalTupleGrid_mul_le b hb (j - k) (k + 1)
+    Combinatorics.compositionGrid_mul_le b hb (j - k) (k + 1)
   have h3 : Combinatorics.compositionGrid b ((j - k) + (k + 1)) ≤
       Combinatorics.antidiagonalTupleGridWindow b (j + 2) := by
     rw [show (j - k) + (k + 1) = j + 1 from by omega]

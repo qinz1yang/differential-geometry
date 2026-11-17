@@ -50,7 +50,7 @@ theorem wallSide_mobInv_smul_nonneg (i : Fin 3) {p z : ℂ} (hp : ‖p‖ < 1)
     (hs1 : s ≤ 1) : 0 ≤ σ.wallSide i (mobInv p ((s : ℂ) * Complex.diskMoebius p z)) := by
   obtain ⟨α, u, hw⟩ := wallSide_eq_hpForm h i
   set Z := Complex.diskMoebius p z with hZ
-  have hZ1 : ‖Z‖ < 1 := norm_mob_lt_one hp hz
+  have hZ1 : ‖Z‖ < 1 := Complex.norm_diskMoebius_lt_one hp hz
   have hsZ : ‖(s : ℂ) * Z‖ < 1 := by
     rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hs0]
     nlinarith [norm_nonneg Z]
@@ -87,7 +87,7 @@ def wallTwoPath (σ : CompactShape) (s : ℝ) : ℂ :=
 
 theorem norm_smul_mob_lt_one {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) :
     ‖(s : ℂ) * Complex.diskMoebius σ.vertexTwo σ.vertexOne‖ < 1 := by
-  have := norm_mob_lt_one (norm_vertexTwo_lt_one h) (norm_vertexOne_lt_one h)
+  have := Complex.norm_diskMoebius_lt_one (norm_vertexTwo_lt_one h) (norm_vertexOne_lt_one h)
   rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hs0]
   nlinarith [norm_nonneg (Complex.diskMoebius σ.vertexTwo σ.vertexOne)]
 

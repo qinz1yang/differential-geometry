@@ -92,11 +92,11 @@ theorem abs_lensCoord_refl_two {z : ℂ} (hz : ‖z‖ < 1) :
 
 theorem wallSide_zero_vertexOne_pos : 0 < σ.wallSide 0 σ.vertexOne := by
   change 0 < σ.vertexOne.im
-  rw [vertexOne_eq, im_ofReal_mul, Complex.exp_ofReal_mul_I_im]
+  rw [σ.vertexOne_eq_ray, im_ofReal_mul, Complex.exp_ofReal_mul_I_im]
   exact mul_pos (sideOneThree_pos h) σ.sin_θ₃_pos
 
 theorem wallSide_one_vertexTwo_pos : 0 < σ.wallSide 1 σ.vertexTwo := by
-  rw [CompactShape.wallSide_one_apply_sph, vertexTwo_eq, ofReal_re, ofReal_im, mul_zero, sub_zero]
+  rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.wallSide_one_eq, σ.vertexTwo_eq_real, ofReal_re, ofReal_im, mul_zero, sub_zero]
   exact mul_pos σ.sin_θ₃_pos (sideTwoThree_pos h)
 
 theorem ne_vertexOne_of_wallZero {z : ℂ} (hw : σ.wallSide 0 z = 0) : z ≠ σ.vertexOne := by
@@ -112,7 +112,7 @@ theorem wallSide_one_ne_zero_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (h0 
     (hw : σ.wallSide 0 z = 0) : σ.wallSide 1 z ≠ 0 := by
   intro h1
   obtain ⟨x, -, -, rfl⟩ := σ.eq_real_of_wallZero hz hw
-  rw [CompactShape.wallSide_one_apply_sph, ofReal_re, ofReal_im, mul_zero, sub_zero] at h1
+  rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.wallSide_one_eq, ofReal_re, ofReal_im, mul_zero, sub_zero] at h1
   have hx : x = 0 := (mul_eq_zero.1 h1).resolve_left σ.sin_θ₃_pos.ne'
   exact h0 (by rw [hx, ofReal_zero])
 
@@ -359,7 +359,7 @@ theorem continuousAt_refl (i : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) : ContinuousA
       rw [map_neg, neg_mul, sub_neg_eq_add]
       apply one_add_conj_mul_ne_zero hv
       rw [norm_mul, CompactShape.norm_exp_neg_two_mul_sph, one_mul, Complex.norm_conj]
-      exact norm_mob_lt_one hv hz
+      exact Complex.norm_diskMoebius_lt_one hv hz
     have hm : ContinuousAt (Complex.diskMoebius σ.vertexTwo) z :=
       (contDiffAt_mob (one_sub_conj_mul_ne_zero hv hz)).continuousAt
     exact ContinuousAt.comp (g := Complex.diskMoebius (-σ.vertexTwo)) (contDiffAt_mob h1).continuousAt

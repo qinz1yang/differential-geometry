@@ -588,7 +588,7 @@ theorem contDiffAt_horoX {z : ℂ} (hz : 0 < z.im) : ContDiffAt ℝ ∞ horoX z 
 theorem contDiffAt_angleHole (hθ : σ.θ₂ = 0) (a b : ℝ) {z : ℂ} (hz : z ∈ σ.domTwo) :
     ContDiffAt ℝ ∞ (σ.angleHole a b) z := by
   have hν : ContDiffAt ℝ ∞ (fun u => Analysis.Parabolic.Energy.timeCutoff a b (horoX u)) z :=
-    (contDiff_coneStep a b).contDiffAt.comp z (contDiffAt_horoX hz.1)
+    (Analysis.Parabolic.Energy.contDiff_timeCutoff a b).contDiffAt.comp z (contDiffAt_horoX hz.1)
   exact (hν.mul (σ.contDiffAt_angleZeroHole hz.1)).add
     ((contDiffAt_const.sub hν).mul (σ.contDiffAt_angleTwoHole hθ hz))
 

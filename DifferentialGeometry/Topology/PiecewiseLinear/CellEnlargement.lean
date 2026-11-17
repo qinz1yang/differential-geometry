@@ -23,10 +23,10 @@ theorem isPLCell_iff_isPLCellOn {X : Type*} [TopologicalSpace X]
   constructor
   · rintro ⟨P, u, ⟨r, hr⟩, hu, hC, hB⟩
     refine ⟨P, r, u, hr, hu, hC, ?_⟩
-    rw [hB, hr.image_stdSimplexBoundary_eq_frontier]
+    rw [hB, hr.image_stdSimplexBoundary]
   · rintro ⟨P, r, u, hr, hu, hC, hB⟩
     refine ⟨P, u, ⟨r, hr⟩, hu, hC, ?_⟩
-    rw [hB, hr.image_stdSimplexBoundary_eq_frontier]
+    rw [hB, hr.image_stdSimplexBoundary]
 
 theorem subset_interior_image_of_bicollar_shift {X : Type*} [TopologicalSpace X]
     {C W : Set X} {ρ : X × ℝ → X} {β : ℝ → ℝ} (f : X ≃ₜ X)

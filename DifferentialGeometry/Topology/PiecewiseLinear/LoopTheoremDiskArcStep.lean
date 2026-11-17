@@ -316,7 +316,7 @@ theorem IsPolyhedralTubeNeighborhood.exists_isLoopTheoremDisk_arcStep
   have hrW' : IsPLHomeomorphOn (ρ ∘ qW') (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) (ρ '' W') :=
     hqW'.trans (hρ.restrict hW'.isPolyhedron hW'Pl)
   have hrW'b : (ρ ∘ qW') '' stdSimplexBoundary 2 = ρ '' AW' ∪ B := by
-    rw [image_comp, hqW'.image_stdSimplexBoundary_eq_frontier (n := 1), hfrW', image_union,
+    rw [image_comp, hqW'.image_stdSimplexBoundary (n := 1), hfrW', image_union,
       hρσimg B hBCs]
   have hH₀' : IsPLHomeomorphOn H₀ ((ρ ∘ qW') '' stdSimplexBoundary 2)
       (rB '' stdSimplexBoundary 2) := by

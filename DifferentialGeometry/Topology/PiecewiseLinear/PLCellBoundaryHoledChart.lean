@@ -44,7 +44,7 @@ theorem IsPLCellOn.exists_planar_chart_boundary_complement
   obtain ⟨P, r, u, hr, hu, hSdef, hBdef⟩ := hS
   have hP : IsPLBall 3 P := ⟨r, hr⟩
   have hB : B = u '' frontier P := by
-    rw [hBdef, hr.image_stdSimplexBoundary_eq_frontier]
+    rw [hBdef, hr.image_stdSimplexBoundary]
   have hfrontP : frontier P ⊆ P := hP.isPolyhedron.isClosed.frontier_subset
   have hDQ (i : ι) : D i ⊆ u '' P :=
     (hDB i).trans (hB ▸ image_mono hfrontP)

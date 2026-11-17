@@ -20,7 +20,7 @@ theorem IsPLHomeomorphOn.image_stdSimplexBoundary_eq_frontier_real_prod
     isPLHomeomorphOn_of_isPiecewiseAffineOn_of_bijOn hP
       ((isPiecewiseAffineOn_of_affine e.toLinearMap.toAffineMap isOpen_univ).mono_of_isPolyhedron
         hP (subset_univ _)) e.injective.injOn.bijOn_image
-  have h := (hr.trans he).image_stdSimplexBoundary_eq_frontier
+  have h := (hr.trans he).image_stdSimplexBoundary
   rw [image_comp] at h
   have hefront : e '' frontier P = frontier (e '' P) := e.toHomeomorph.image_frontier P
   rw [← hefront] at h

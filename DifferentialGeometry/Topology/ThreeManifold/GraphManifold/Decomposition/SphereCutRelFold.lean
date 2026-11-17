@@ -26,20 +26,16 @@ namespace SphereCutCapped
 variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
   (X : SphereCutCapped W S E)
 
-theorem cutCarrier_nonempty : Nonempty X.C.Carrier :=
-  ⟨X.B.sphere (Fin.cast X.h2.symm 0)
-    (ULift.up ⟨EuclideanSpace.single 0 1, by simp⟩, halfZero)⟩
-
 theorem cappedCarrier_nonempty : Nonempty X.Q.Carrier :=
-  let := X.cutCarrier_nonempty
+  let := X.nonempty_C
   ⟨X.capping.core (Classical.arbitrary _)⟩
 
 def capFold (x : X.Q.Carrier) : W.Carrier :=
-  let := X.cutCarrier_nonempty
+  let := X.nonempty_C
   X.fold (Function.invFun X.capping.core x)
 
 theorem capFold_core (y : X.C.Carrier) : X.capFold (X.capping.core y) = X.fold y := by
-  let := X.cutCarrier_nonempty
+  let := X.nonempty_C
   change X.fold (Function.invFun X.capping.core (X.capping.core y)) = X.fold y
   rw [Function.leftInverse_invFun X.core_injective y]
 

@@ -35,7 +35,7 @@ theorem exists_productEndEquiv {W : CompactCarrier.{u}}
     calc (⋃ j, e '' Geometry.Collapse.cuspTruncationBoundaryComponent.{u} j) = e '' (⋃ j, Geometry.Collapse.cuspTruncationBoundaryComponent.{u} j) :=
           image_iUnion.symm
       _ = e '' annulusCircleCarrier.{u}.model.boundary annulusCircleCarrier.{u}.Carrier :=
-          congrArg (e '' ·) doubleCuspBoundary_cover
+          congrArg (e '' ·) cuspTruncationBoundaryComponent_cover
   rw [h1, Diffeomorph.image_boundary (by simp) e]
   exact B.covers
 

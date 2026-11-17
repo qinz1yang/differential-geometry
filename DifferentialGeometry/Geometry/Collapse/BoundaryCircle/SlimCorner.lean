@@ -385,40 +385,6 @@ theorem not_isBoundaryPoint_of_mem_source {Bs : Bases C.toChain}
   exact ENNReal.not_lt_zero (h5.trans_le hle)
 
 
-theorem mvfderiv_heightRatio_ne_zero {Bs : Bases C.toChain} {p : W.Carrier}
-    (hp : p ∈ Bs.edgeParent) (hT : C.toChain.heightRatio p = 4 * Δ) :
-    mvfderiv W.model C.toChain.heightRatio p ≠ 0 := by
-  intro h0
-  have hrk2 := Bs.parent.edgeParent_rank_two p hp hT
-  have hrk1 := Bs.parent.edgeParent_rank p hp
-  have hf : MDifferentiableAt W.model
-      𝓘(ℝ, BoundaryAmbient (BoundaryIntTag (M := M) (Bscale := Bscale) (F := F))
-        (Fin P.cusp.count)) (C.toChain.stageMap 1) p :=
-    (Bs.parent.edgeParent_smooth p hp).1.mdifferentiableAt (by simp)
-  have hTd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) C.toChain.heightRatio p :=
-    (Bs.parent.edgeParent_smooth p hp).2.mdifferentiableAt (by simp)
-  have hpair : (mvfderiv W.model
-      (fun q => (C.toChain.stageMap 1 q, C.toChain.heightRatio q)) p :
-        TangentSpace W.model p →L[ℝ]
-          BoundaryAmbient (BoundaryIntTag (M := M) (Bscale := Bscale) (F := F))
-            (Fin P.cusp.count) × ℝ) =
-      (mvfderiv W.model (C.toChain.stageMap 1) p).prod 0 := by
-    refine ContinuousLinearMap.ext fun v => ?_
-    simpa only [h0, ContinuousLinearMap.prod_apply] using
-      DifferentialGeometry.Geometry.Collapse.mvfderiv_pair hf hTd v
-  have hc := congrArg (fun L : TangentSpace W.model p →L[ℝ]
-      BoundaryAmbient (BoundaryIntTag (M := M) (Bscale := Bscale) (F := F))
-        (Fin P.cusp.count) × ℝ =>
-    Module.finrank ℝ (LinearMap.range (L : TangentSpace W.model p →ₗ[ℝ]
-      BoundaryAmbient (BoundaryIntTag (M := M) (Bscale := Bscale) (F := F))
-        (Fin P.cusp.count) × ℝ))) hpair
-  have h2 := hrk2
-  have h1 := hrk1
-  have := h2.symm.trans (hc.trans
-    ((DifferentialGeometry.Geometry.Collapse.finrank_range_prod_zero
-      (mvfderiv W.model (C.toChain.stageMap 1) p)).trans h1))
-  norm_num at this
-
 theorem remainder_inter_eq_corner_M₂ {Bs : Bases C.toChain}
     (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) (Kc : CompactSlimChoice Bs)
     {g : W.Carrier → ℝ} (hgs : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ g) {U : Set W.Carrier}
@@ -476,7 +442,7 @@ theorem remainder_inter_eq_corner_M₂ {Bs : Bases C.toChain}
         exact (hPe q (hNsub ⟨hq.1, hqM⟩)).trans_eq hTeq.symm
       have hreg : mfderiv W.model 𝓘(ℝ, ℝ) C.toChain.heightRatio p ≠ 0 := by
         intro h0'
-        apply mvfderiv_heightRatio_ne_zero (Bs := Bs) (C := C) (hUP hpU) hTeq
+        apply BoundaryStageChainWithBounds.mvfderiv_heightRatio_ne_zero (Bs := Bs) (C := C) (hUP hpU) hTeq
         ext v
         change mfderiv W.model 𝓘(ℝ, ℝ) C.toChain.heightRatio p v = 0
         rw [h0']

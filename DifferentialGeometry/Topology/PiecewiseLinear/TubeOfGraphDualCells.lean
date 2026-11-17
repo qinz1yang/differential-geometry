@@ -198,7 +198,7 @@ theorem isTube_graphDualCell {A K : Geometry.SimplicialComplex ℝ E3} (hAfin : 
   · intro v hv
     have hS : IsPLSphere 2 (frontier (graphDualCell A K v).space) := by
       obtain ⟨f, hf⟩ := hball v hv
-      rw [← IsPLHomeomorphOn.image_stdSimplexBoundary_eq_frontier (n := 2) hf]
+      rw [← IsPLHomeomorphOn.image_stdSimplexBoundary (n := 2) hf]
       exact hf.isPLSphere_image_stdSimplexBoundary
     have hsub : ∀ e ∈ K.faces, e.card = 2 → v ∈ e →
         (if he : e ∈ A.faces then (splittingDisk A e he).space else ∅) ⊆

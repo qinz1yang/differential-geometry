@@ -295,17 +295,6 @@ variable (σ : ConeShape)
 
 def openTarget : Set ℂ := {u | ‖u‖ < 3 ∧ 0 < u.im ∧ (σ.θ₂ = 0 → 1 / 2 < ‖u + 3 / 2‖)}
 
-theorem isOpen_triangleInterior : IsOpen σ.patchInt := by
-  have : σ.patchInt = {z | 0 < z.im} ∩ ⋂ i, {z | 0 < σ.wallSide i z} := by
-    ext z
-    simp [patchInt]
-  rw [this]
-  exact (isOpen_lt continuous_const Complex.continuous_im).inter
-    (isOpen_iInter_of_finite fun i => isOpen_lt continuous_const (σ.continuous_wallSide i))
-
-theorem triangleInterior_subset : σ.patchInt ⊆ σ.triangle :=
-  fun _ hz => ⟨hz.1, fun i => (hz.2 i).le⟩
-
 theorem exists_wall_of_not_mem_interior {z : ℂ} (hz : z ∈ σ.triangle)
     (hz' : z ∉ σ.patchInt) : ∃ i, σ.wallSide i z = 0 := by
   by_contra hc
@@ -493,8 +482,8 @@ theorem isOpen_image_triangleInterior (hU : IsOpen U) (hTU : σ.triangle ⊆ U)
     IsOpen (f '' σ.patchInt) := by
   rw [isOpen_iff_mem_nhds]
   rintro _ ⟨z, hz, rfl⟩
-  have hzU := hTU (σ.triangleInterior_subset hz)
-  exact image_mem_nhds_of_det_ne_zero (σ.isOpen_triangleInterior.mem_nhds hz)
+  have hzU := hTU (σ.patchInt_subset_triangle hz)
+  exact image_mem_nhds_of_det_ne_zero (σ.isOpen_patchInt.mem_nhds hz)
     (hf.contDiffAt (hU.mem_nhds hzU))
     (hdet z hzU (fun h => σ.vertexOne_not_mem_triangleInterior (h ▸ hz))
       (fun h => σ.vertexTwo_not_mem_triangleInterior (h ▸ hz)))
@@ -503,7 +492,7 @@ theorem mapsTo_triangleInterior_openTarget (hopen : IsOpen (f '' σ.patchInt))
     (hmaps : Set.MapsTo f σ.triangle σ.basePlus) :
     Set.MapsTo f σ.patchInt σ.openTarget := by
   intro z hz
-  have hfz := hmaps (σ.triangleInterior_subset hz)
+  have hfz := hmaps (σ.patchInt_subset_triangle hz)
   refine ⟨hfz.1, lt_of_le_of_ne hfz.2.1 fun h0 => ?_, hfz.2.2⟩
   obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.1 hopen (f z) ⟨z, hz, rfl⟩
   have hmem : f z - ((r / 2 : ℝ) : ℂ) * I ∈ Metric.ball (f z) r := by
@@ -511,7 +500,7 @@ theorem mapsTo_triangleInterior_openTarget (hopen : IsOpen (f '' σ.patchInt))
       mul_one, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (by positivity)]
     linarith
   obtain ⟨w, hw, hfw⟩ := hball hmem
-  have := (hmaps (σ.triangleInterior_subset hw)).2.1
+  have := (hmaps (σ.patchInt_subset_triangle hw)).2.1
   rw [hfw] at this
   simp only [Complex.sub_im, Complex.mul_im, Complex.ofReal_re, Complex.I_im, mul_one,
     Complex.ofReal_im, Complex.I_re, mul_zero, add_zero] at this
@@ -570,7 +559,7 @@ theorem closure_image_inter_subset (hTU : σ.triangle ⊆ U) (hf : ContDiffOn �
   have hv2 : v ∈ f '' K := by
     refine hcomp.isClosed.closure_subset (closure_mono ?_ hv1)
     rintro _ ⟨hwN, z, hz, rfl⟩
-    exact ⟨z, hKmem z (σ.triangleInterior_subset hz) hwN, rfl⟩
+    exact ⟨z, hKmem z (σ.patchInt_subset_triangle hz) hwN, rfl⟩
   obtain ⟨z, hzK, rfl⟩ := hv2
   by_cases hzI : z ∈ σ.patchInt
   · exact ⟨z, hzI, rfl⟩
@@ -904,7 +893,7 @@ theorem bijOn_of_local {U : Set ℂ} {f : ℂ → ℂ} (hU : IsOpen U) (hTU : σ
   rcases hu.2.1.lt_or_eq with him | him
   · obtain ⟨z, hz, hzu⟩ := openTarget_subset_image hU hTU hf hdet hreal hmaps hinf hzero
       ⟨hu.1, him, hu.2.2⟩
-    exact ⟨z, σ.triangleInterior_subset hz, hzu⟩
+    exact ⟨z, σ.patchInt_subset_triangle hz, hzu⟩
   · have him' : u.im = 0 := him.symm
     have hu3 := re_lt_three_of_mem_basePlus hu him'
     have hue : u = (u.re : ℂ) := Complex.ext (by simp) (by simp [him'])

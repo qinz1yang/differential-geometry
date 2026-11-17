@@ -43,7 +43,7 @@ theorem IsPLHomeomorphOn.exists_disk_subset_of_circle_subset {D₀ J : Set E}
     exact (image_congr fun y hy => hρ.bijOn.invOn_invFunOn.2 (hJD₀ hy)).trans (image_id' J)
   refine ⟨ρ '' Q, ρ ∘ r, hr.trans (hρ.restrict hQpoly hQPl),
     (image_mono hQPl).trans hρ.image_eq.subset, ?_⟩
-  rw [image_comp, hr.image_stdSimplexBoundary_eq_frontier (n := 1),
+  rw [image_comp, hr.image_stdSimplexBoundary (n := 1),
     frontier_closure_inside_of_isPLSphere_one hJp, hρJ]
 
 theorem IsPLHomeomorphOn.disk_inter_boundary_subset_boundary {D D₀ : Set E}
@@ -65,7 +65,7 @@ theorem IsPLHomeomorphOn.disk_inter_boundary_subset_boundary {D D₀ : Set E}
     exact hz
   have hxDp : σ x ∈ frontier (σ '' D) :=
     ⟨subset_closure (mem_image_of_mem σ hxD), fun hxint => hxPl.2 (interior_mono hDpPl hxint)⟩
-  rw [← hq'.image_stdSimplexBoundary_eq_frontier (n := 1)] at hxDp
+  rw [← hq'.image_stdSimplexBoundary (n := 1)] at hxDp
   obtain ⟨a, ha, hax⟩ := hxDp
   have hax' : q a = x := hσ.bijOn.injOn (hDD₀ (hq.bijOn.mapsTo ha.1)) (hDD₀ hxD) hax
   exact ⟨a, ha, hax'⟩

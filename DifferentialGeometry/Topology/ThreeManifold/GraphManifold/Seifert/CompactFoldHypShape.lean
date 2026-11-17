@@ -105,18 +105,12 @@ theorem oplus_two : σ.sideTanOne < oplus σ.sphTOneTwo σ.sideTanTwo := by
   exact hTan_lt_oplus (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ) (CompactShape.θ₃_pos σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_le σ) (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ)
     (by linarith [σ.θ_sum_of_hyp h])
 
-omit h in
-theorem vertexOne_eq : σ.vertexOne = (σ.sideTanOne : ℂ) * exp ((σ.θ₃ : ℂ) * I) := rfl
-
-omit h in
-theorem vertexTwo_eq : σ.vertexTwo = (σ.sideTanTwo : ℂ) := rfl
-
 theorem norm_vertexOne : ‖σ.vertexOne‖ = σ.sideTanOne := by
-  rw [vertexOne_eq, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
+  rw [σ.vertexOne_eq_ray, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
     Real.norm_eq_abs, abs_of_pos (sideOneThree_pos h)]
 
 theorem norm_vertexTwo : ‖σ.vertexTwo‖ = σ.sideTanTwo := by
-  rw [vertexTwo_eq, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (sideTwoThree_pos h)]
+  rw [σ.vertexTwo_eq_real, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (sideTwoThree_pos h)]
 
 theorem norm_vertexOne_lt_one : ‖σ.vertexOne‖ < 1 := by
   rw [norm_vertexOne h]
@@ -132,7 +126,7 @@ theorem placement_two :
   have hp := hTan_placement (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ) (CompactShape.θ₃_pos σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_le σ)
     (by linarith [σ.θ_sum_of_hyp h])
   rw [hTan_swap σ.θ₁ σ.θ₂, ← sideOneThree_eq h, ← sideTwoThree_eq h, ← sideOneTwo_eq h] at hp
-  rw [vertexOne_eq, vertexTwo_eq]
+  rw [σ.vertexOne_eq_ray, σ.vertexTwo_eq_real]
   exact hp
 
 theorem placement_one :
@@ -144,7 +138,7 @@ theorem placement_one :
   have hc := congrArg (fun w => exp ((σ.θ₃ : ℂ) * I) * conj w) hp
   simp only [map_sub, map_mul, map_neg, map_one, Complex.conj_ofReal, ← Complex.exp_conj,
     Complex.conj_I, map_neg] at hc
-  rw [vertexOne_eq, vertexTwo_eq, map_mul, Complex.conj_ofReal, ← Complex.exp_conj, map_mul,
+  rw [σ.vertexOne_eq_ray, σ.vertexTwo_eq_real, map_mul, Complex.conj_ofReal, ← Complex.exp_conj, map_mul,
     Complex.conj_ofReal, Complex.conj_I]
   have e1 : exp ((σ.θ₃ : ℂ) * I) * exp ((σ.θ₃ : ℂ) * -I) = 1 := by
     rw [← Complex.exp_add]
@@ -198,13 +192,13 @@ theorem rotOne_vertexTwo : σ.rotOne σ.vertexTwo = (σ.sphTOneTwo : ℂ) * exp 
 
 omit h in
 theorem rotOne_zero_eq : σ.rotOne 0 = (σ.sideTanOne : ℂ) := by
-  rw [CompactShape.rotOne, CompactShape.disc, vertexOne_eq]
+  rw [CompactShape.rotOne, CompactShape.disc, σ.vertexOne_eq_ray]
   simp only [zero_sub, mul_zero, sub_zero, div_one, mul_neg, neg_neg]
   rw [mul_left_comm, mul_comm (exp _), Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg, mul_one]
 
 omit h in
 theorem rotTwo_zero_eq : σ.rotTwo 0 = (σ.sideTanTwo : ℂ) * exp ((σ.θ₂ : ℂ) * I) := by
-  rw [CompactShape.rotTwo, CompactShape.disc, vertexTwo_eq]
+  rw [CompactShape.rotTwo, CompactShape.disc, σ.vertexTwo_eq_real]
   simp only [zero_sub, mul_zero, sub_zero, div_one, mul_neg, neg_neg]
   ring
 
@@ -263,7 +257,7 @@ theorem rotOne_eq_mob_rotTwo {z : ℂ} (hz : ‖z‖ < 1) :
       diskMoebius σ.vertexOne z *
         ((1 - σ.vertexTwo * conj σ.vertexOne) / (1 - conj σ.vertexTwo * σ.vertexOne)) := by
     exact Complex.diskMoebius_cocycle (normSq_vertexTwo_ne_one h) h1 h2 h3
-  rw [rotTwo_eq_mul_mob h, ← ht, mob_mul_mul (norm_neg_exp σ.θ₂), hm, rotOne_eq_mul_mob h,
+  rw [rotTwo_eq_mul_mob h, ← ht, Complex.diskMoebius_mul_mul (norm_neg_exp σ.θ₂), hm, rotOne_eq_mul_mob h,
     (show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _)]
   have hk := one_sub_mul_vertex_eq h
   have h1' : 1 - σ.vertexTwo * σ.vertexOne ≠ 0 := by rwa [(show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _)] at h1
@@ -309,7 +303,7 @@ theorem wallSide_two_apply (z : ℂ) : σ.wallSide 2 z =
       (1 - σ.sideTanTwo ^ 2) * Real.cos σ.θ₂ * z.im := by
   change (-(exp ((σ.θ₂ : ℂ) * I) * ((z - σ.vertexTwo) *
     conj (1 - σ.eps * conj σ.vertexTwo * z)))).im = _
-  rw [CompactShape.eps_of_hyp _ h, exp_ofReal_mul_I, vertexTwo_eq]
+  rw [CompactShape.eps_of_hyp _ h, exp_ofReal_mul_I, σ.vertexTwo_eq_real]
   simp only [neg_im, mul_im, mul_re, add_re, add_im, sub_re, sub_im, ofReal_re, ofReal_im,
     I_re, I_im, conj_re, conj_im, one_re, one_im, map_sub, map_one, map_mul,
     Complex.conj_ofReal, normSq_apply]
@@ -325,7 +319,7 @@ theorem rotOne_im_mul_normSq {z : ℂ} (hz : ‖z‖ < 1) :
     ring
   have him := congrArg Complex.im e
   rw [Complex.mul_im, ofReal_re, ofReal_im, mul_zero, zero_add] at him
-  rw [him, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.wallSide_one_apply_sph, vertexOne_eq, exp_neg_ofReal_mul_I_eq, exp_ofReal_mul_I]
+  rw [him, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.wallSide_one_eq, σ.vertexOne_eq_ray, exp_neg_ofReal_mul_I_eq, exp_ofReal_mul_I]
   simp only [neg_im, mul_im, mul_re, sub_re, sub_im, ofReal_re, ofReal_im, I_re, I_im, add_re,
     add_im, conj_re, conj_im, map_sub, map_one, map_mul, Complex.conj_ofReal, one_re, one_im,
     map_add, Complex.conj_I, neg_re, neg_im]
@@ -348,7 +342,7 @@ theorem rotTwo_rot_im_mul_normSq (z : ℂ) :
       -((1 - σ.sideTanTwo ^ 2) * σ.wallSide 0 z) := by
   have e := im_mob_mul_normSq σ.vertexTwo z
   rw [(show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _)] at e
-  rw [exp_neg_mul_rotTwo h, neg_im, neg_mul, e, vertexTwo_eq]
+  rw [exp_neg_mul_rotTwo h, neg_im, neg_mul, e, σ.vertexTwo_eq_real]
   change -((z - (σ.sideTanTwo : ℂ)) * conj (1 - (σ.sideTanTwo : ℂ) * z)).im =
     -((1 - σ.sideTanTwo ^ 2) * z.im)
   simp only [mul_im, mul_re, sub_re, sub_im, ofReal_re, ofReal_im, conj_re, conj_im, one_re,
@@ -375,11 +369,11 @@ theorem norm_lt_one_of_mem {z : ℂ} (hz : z ∈ σ.triangle) : ‖z‖ < 1 := b
 
 theorem norm_rotTwo_lt_one {z : ℂ} (hz : ‖z‖ < 1) : ‖σ.rotTwo z‖ < 1 := by
   rw [rotTwo_eq_mul_mob h, norm_mul, norm_neg_exp, one_mul]
-  exact norm_mob_lt_one (norm_vertexTwo_lt_one h) hz
+  exact Complex.norm_diskMoebius_lt_one (norm_vertexTwo_lt_one h) hz
 
 theorem norm_rotOne_lt_one {z : ℂ} (hz : ‖z‖ < 1) : ‖σ.rotOne z‖ < 1 := by
   rw [rotOne_eq_mul_mob h, norm_mul, norm_neg_exp_neg, one_mul]
-  exact norm_mob_lt_one (norm_vertexOne_lt_one h) hz
+  exact Complex.norm_diskMoebius_lt_one (norm_vertexOne_lt_one h) hz
 
 theorem norm_rotTwo (z : ℂ) : ‖σ.rotTwo z‖ = ‖diskMoebius σ.vertexTwo z‖ := by
   rw [rotTwo_eq_mul_mob h, norm_mul, norm_neg_exp, one_mul]

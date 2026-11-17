@@ -187,7 +187,7 @@ theorem hasDerivAt_wallSide_one_curve_sph {γ : ℝ → ℂ} {V : ℂ} (hγ : Ha
   have e : (fun t => σ.wallSide 1 (γ t)) =
       fun t => Real.sin σ.θ₃ * (γ t).re - Real.cos σ.θ₃ * (γ t).im := by
     funext t
-    rw [wallSide_one_apply_sph]
+    rw [σ.wallSide_one_eq]
   rw [e]
   exact ((hasDerivAt_re_curve_sph hγ).const_mul _).sub ((hasDerivAt_im_curve_sph hγ).const_mul _)
 
@@ -266,12 +266,12 @@ omit hs in
 theorem sphMoeb_vertexTwo_ne_of_domZero {z : ℂ} (hz : z ∈ σ.sphDomZero) :
     sphMoeb σ.vertexTwo z ≠ 0 := by
   have hne := sphMoeb_ne_zero_of_pairNum hz.2.1 hz.2.2.1
-  rwa [vertexTwo_eq_sph]
+  rwa [σ.vertexTwo_eq_real]
 
 omit hs in
 theorem one_add_vertexTwo_ne_of_domZero {z : ℂ} (hz : z ∈ σ.sphDomZero) :
     1 + conj σ.vertexTwo * z ≠ 0 := by
-  rw [conj_vertexTwo_sph, vertexTwo_eq_sph]
+  rw [conj_vertexTwo_sph, σ.vertexTwo_eq_real]
   exact one_add_real_mul_ne_sph hz.2.1
 
 omit hs in
@@ -283,7 +283,7 @@ theorem im_conj_vertexOne_mul (z : ℂ) :
 omit hs in
 theorem im_conj_vertexTwo_mul (z : ℂ) :
     (conj σ.vertexTwo * z).im = σ.sideTanTwo * σ.wallSide 0 z := by
-  rw [conj_vertexTwo_sph, vertexTwo_eq_sph, Complex.im_ofReal_mul, wallSide_zero_apply_sph]
+  rw [conj_vertexTwo_sph, σ.vertexTwo_eq_real, Complex.im_ofReal_mul, σ.wallSide_zero_eq]
 
 theorem exists_hasDerivAt_sphAngleOneAtThree {z : ℂ} (hz : z ∈ σ.sphDomOne)
     (hpos : 0 < σ.sphModThree z + (σ.sphBridgeOne z).re) :
@@ -520,9 +520,9 @@ theorem im_conj_sphMoeb_vertexTwo_zero_mul (z : ℂ) :
         Complex.normSq (1 + σ.sideTanTwo * z) =
       -(σ.sideTanTwo * (1 + σ.sideTanTwo ^ 2) * σ.wallSide 0 z) := by
   have e : conj (sphMoeb σ.vertexTwo 0) = -σ.sideTanTwo := by
-    simp [sphMoeb, vertexTwo_eq_sph]
-  rw [e, vertexTwo_eq_sph, neg_mul, neg_im, Complex.im_ofReal_mul, neg_mul, mul_assoc,
-    im_sphMoeb_real, wallSide_zero_apply_sph]
+    simp [sphMoeb, σ.vertexTwo_eq_real]
+  rw [e, σ.vertexTwo_eq_real, neg_mul, neg_im, Complex.im_ofReal_mul, neg_mul, mul_assoc,
+    im_sphMoeb_real, σ.wallSide_zero_eq]
   ring
 
 theorem exists_hasDerivAt_sphAngleZeroAtTwo {z : ℂ} (hz : z ∈ σ.sphDomZero)
@@ -586,7 +586,7 @@ theorem exists_hasDerivAt_sphAngleZeroAtTwo {z : ℂ} (hz : z ∈ σ.sphDomZero)
     set t := σ.sideTanTwo
     have h2 : 0 < 1 + t * x := hz.2.1
     have hω : sphMoeb σ.vertexTwo z = (((x - t) / (1 + t * x) : ℝ) : ℂ) := by
-      rw [vertexTwo_eq_sph, hzr, sphMoeb_ofReal]
+      rw [σ.vertexTwo_eq_real, hzr, sphMoeb_ofReal]
     have hρ : (x - t) / (1 + t * x) < 0 := div_neg_of_neg_of_pos (by linarith) h2
     set ρ := (x - t) / (1 + t * x)
     have hden : 1 - t * ρ ≠ 0 := by
@@ -598,7 +598,7 @@ theorem exists_hasDerivAt_sphAngleZeroAtTwo {z : ℂ} (hz : z ∈ σ.sphDomZero)
     have hV : ((1 + conj σ.vertexTwo * σ.vertexTwo) /
         (1 - conj σ.vertexTwo * sphMoeb σ.vertexTwo z) ^ 2 * (sphMoeb σ.vertexTwo z * I)).im =
         (1 + t ^ 2) / (1 - t * ρ) ^ 2 * ρ := by
-      rw [hω, conj_vertexTwo_sph, vertexTwo_eq_sph]
+      rw [hω, conj_vertexTwo_sph, σ.vertexTwo_eq_real]
       have e2 : ((1 : ℂ) + (t : ℂ) * t) / (1 - (t : ℂ) * (ρ : ℂ)) ^ 2 * ((ρ : ℂ) * I) =
           (((1 + t ^ 2) / (1 - t * ρ) ^ 2 * ρ : ℝ) : ℂ) * I := by
         push_cast

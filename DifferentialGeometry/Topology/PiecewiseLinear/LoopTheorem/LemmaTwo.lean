@@ -85,7 +85,7 @@ theorem exists_nonsingular_two_cell_of_disk_in_double_boundary_eqOn
     intro y hy
     exact hι.bijOn.invOn_invFunOn.2 (hDcopy hy)
   have hpboundary : p '' stdSimplexBoundary 2 = frontier R :=
-    hp.image_stdSimplexBoundary_eq_frontier
+    hp.image_stdSimplexBoundary
   have hq'r : q' '' stdSimplexBoundary 2 = r '' frontier R := by
     calc
       q' '' stdSimplexBoundary 2 = ι '' (q '' stdSimplexBoundary 2) := image_comp _ _ _

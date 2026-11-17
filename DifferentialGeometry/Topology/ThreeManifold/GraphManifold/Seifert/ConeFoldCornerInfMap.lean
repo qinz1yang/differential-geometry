@@ -29,7 +29,7 @@ theorem domOne_im_pos {z : ℂ} (hz : z ∈ σ.domOne) : 0 < z.im := hz.1
 theorem contDiffAt_angleInf (x₁ x₂ : ℝ) {z : ℂ} (hz : z ∈ σ.domOne) :
     ContDiffAt ℝ ∞ (σ.angleInf x₁ x₂) z := by
   have h1 : ContDiffAt ℝ ∞ (fun u : ℂ => Analysis.Parabolic.Energy.timeCutoff x₁ x₂ u.re) z :=
-    (contDiff_coneStep x₁ x₂).contDiffAt.comp z reCLM.contDiff.contDiffAt
+    (Analysis.Parabolic.Energy.contDiff_timeCutoff x₁ x₂).contDiffAt.comp z reCLM.contDiff.contDiffAt
   exact ((contDiffAt_const.sub h1).mul (σ.contDiffAt_angleZeroInf hz.1)).add
     (h1.mul (σ.contDiffAt_angleOneInf hz))
 

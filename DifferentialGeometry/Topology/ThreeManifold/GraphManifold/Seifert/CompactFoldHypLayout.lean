@@ -883,13 +883,13 @@ theorem norm_mob_pChart {p z : ℂ} (hp : ‖p‖ < 1) (hz : ‖z‖ < 1) :
     ‖Complex.diskMoebius (pChart σ p) (pChart σ z)‖ = ‖Complex.diskMoebius p z‖ := by
   have hp' := norm_rotTwo_lt_one h hp
   have hz' := norm_rotTwo_lt_one h hz
-  rw [pChart, pChart, norm_mob_mob_mob (normSq_tauTwo_ne_one h)
+  rw [pChart, pChart, Complex.norm_diskMoebius_cocycle (normSq_tauTwo_ne_one h)
     (one_sub_conj_mul_ne_zero (tauTwo_norm_lt_one h) hp')
     (one_sub_conj_mul_ne_zero (tauTwo_norm_lt_one h) hz')
     (one_sub_conj_mul_ne_zero hp' hz'), rotTwo_eq_mul_mob h, rotTwo_eq_mul_mob h,
-    mob_mul_mul (norm_neg_exp _), norm_mul, norm_neg_exp, one_mul]
+    Complex.diskMoebius_mul_mul (norm_neg_exp _), norm_mul, norm_neg_exp, one_mul]
   have hv := norm_vertexTwo_lt_one h
-  exact norm_mob_mob_mob (normSq_vertexTwo_ne_one h) (one_sub_conj_mul_ne_zero hv hp)
+  exact Complex.norm_diskMoebius_cocycle (normSq_vertexTwo_ne_one h) (one_sub_conj_mul_ne_zero hv hp)
     (one_sub_conj_mul_ne_zero hv hz) (one_sub_conj_mul_ne_zero hp hz)
 
 theorem norm_hypCoreChartCenter : ‖hypCoreChartCenter σ‖ = 12 * coreUnit σ := by

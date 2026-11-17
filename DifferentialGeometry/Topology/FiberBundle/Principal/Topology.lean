@@ -31,6 +31,6 @@ theorem continuous_totalSpace_smul :
   have hm := continuous_fst.continuousAt.mul hc
   apply hm.congr_of_eventuallyEq
   filter_upwards [hb.continuousAt.preimage_mem_nhds (e.open_baseSet.mem_nhds he)] with q hq
-  exact e.apply_smul hq q.1 q.2.snd
+  exact IsPrincipalBundle.trivialization_smul' e inferInstance q.2.proj hq q.1 q.2.snd
 
 end Bundle.IsPrincipalBundle

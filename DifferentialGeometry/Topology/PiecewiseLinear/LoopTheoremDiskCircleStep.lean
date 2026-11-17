@@ -49,7 +49,7 @@ theorem IsPLHomeomorphOn.exists_planarModel {F : Type*} [NormedAddCommGroup F]
   refine ⟨convexHull ℝ (T : Set (EuclideanSpace ℝ (Fin 2))),
     r ∘ Function.invFunOn u (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)),
     ⟨u, hu⟩, hu.symm.trans hr, ?_⟩
-  rw [← hu.image_stdSimplexBoundary_eq_frontier (n := 1)]
+  rw [← hu.image_stdSimplexBoundary (n := 1)]
   ext y
   constructor
   · rintro ⟨_, ⟨x, hx, rfl⟩, rfl⟩
@@ -225,7 +225,7 @@ theorem IsPolyhedralTubeNeighborhood.exists_isLoopTheoremDisk_circleStep
   have hr₀ : IsPLHomeomorphOn (ρ ∘ q₀) (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) (ρ '' Q) :=
     hq₀.trans (hρ.restrict hQpoly hQPl)
   have hr₀b : (ρ ∘ q₀) '' stdSimplexBoundary 2 = J₀ := by
-    rw [image_comp, hq₀.image_stdSimplexBoundary_eq_frontier (n := 1), hfrQ, hρσimg J₀ hJ₀Cs]
+    rw [image_comp, hq₀.image_stdSimplexBoundary (n := 1), hfrQ, hρσimg J₀ hJ₀Cs]
   have hΔ₀A : ρ '' Q ∩ A = J₀ := by
     apply Subset.antisymm
     · rintro _ ⟨⟨x, hxQ, rfl⟩, hxA⟩
@@ -344,7 +344,7 @@ theorem IsPolyhedralTubeNeighborhood.exists_isLoopTheoremDisk_circleStep
   have hrΔc : IsPLHomeomorphOn (ρ ∘ qc) (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) (ρ '' Qc) :=
     hqc.trans (hρ.restrict hQc.isPolyhedron hQcPl)
   have hrΔcb : (ρ ∘ qc) '' stdSimplexBoundary 2 = c := by
-    rw [image_comp, hqc.image_stdSimplexBoundary_eq_frontier (n := 1), hfrQc, hρσimg c hcCs]
+    rw [image_comp, hqc.image_stdSimplexBoundary (n := 1), hfrQc, hρσimg c hcCs]
   have hcPc : c ⊆ ρ '' Pc' := by
     rw [← hρσimg c hcCs]
     exact image_mono (hPc'Qc ▸ inter_subset_left)

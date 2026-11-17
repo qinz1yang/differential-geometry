@@ -23,7 +23,7 @@ theorem NearlyCuspidalBoundary.annulusComponentEquiv
   exact DifferentialGeometry.Topology.finite_connected_partitions_equiv
     B.component Collapse.cuspTruncationBoundaryComponent B.connected doubleCuspBoundary_connected
     B.closed doubleCuspBoundary_closed B.disjoint doubleCuspBoundary_disjoint
-    (B.covers.trans doubleCuspBoundary_cover.symm)
+    (B.covers.trans cuspTruncationBoundaryComponent_cover.symm)
 
 theorem NearlyCuspidalBoundary.count_eq_two_of_annulus
     {g : SmoothRiemannianMetric annulusCircleCarrier.{u}.model annulusCircleCarrier.{u}.Carrier}

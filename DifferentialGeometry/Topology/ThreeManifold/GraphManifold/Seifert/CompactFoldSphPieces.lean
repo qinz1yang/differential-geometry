@@ -84,9 +84,9 @@ theorem sphScale_pos : 0 < σ.sphScale := by
   have := sphTau_pos hs 0
   have := sphTau_pos hs 1
   have := sphTau_pos hs 2
-  have := σ.sin_θ₁_pos_sph
-  have := σ.sin_θ₂_pos_sph
-  have := σ.sin_θ₃_pos_sph
+  have := σ.sin_θ₁_pos
+  have := σ.sin_θ₂_pos
+  have := σ.sin_θ₃_pos
   unfold sphScale
   positivity
 
@@ -97,9 +97,9 @@ theorem sphScale_le_tau (j : Fin 3) : σ.sphScale ≤ σ.sphTau j / 16 := by
   have u0 := sphTau_lt_one hs 0
   have u1 := sphTau_lt_one hs 1
   have u2 := sphTau_lt_one hs 2
-  have s1 := σ.sin_θ₁_pos_sph
-  have s2 := σ.sin_θ₂_pos_sph
-  have s3 := σ.sin_θ₃_pos_sph
+  have s1 := σ.sin_θ₁_pos
+  have s2 := σ.sin_θ₂_pos
+  have s3 := σ.sin_θ₃_pos
   have hk : Real.sin σ.θ₁ * Real.sin σ.θ₂ * Real.sin σ.θ₃ ≤ 1 := by
     have := _root_.Real.sin_le_one σ.θ₁
     have := _root_.Real.sin_le_one σ.θ₂
@@ -174,9 +174,9 @@ theorem sphSwitchTop_lt :
   have u0 := sphTau_lt_one hs 0
   have u1 := sphTau_lt_one hs 1
   have u2 := sphTau_lt_one hs 2
-  have s1 := σ.sin_θ₁_pos_sph
-  have s2 := σ.sin_θ₂_pos_sph
-  have s3 := σ.sin_θ₃_pos_sph
+  have s1 := σ.sin_θ₁_pos
+  have s2 := σ.sin_θ₂_pos
+  have s3 := σ.sin_θ₃_pos
   have l1 := _root_.Real.sin_le_one σ.θ₁
   have l2 := _root_.Real.sin_le_one σ.θ₂
   have l3 := _root_.Real.sin_le_one σ.θ₃

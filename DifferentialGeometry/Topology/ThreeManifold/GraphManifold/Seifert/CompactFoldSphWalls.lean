@@ -300,8 +300,8 @@ theorem wallSide_one_pos_of_wallZero_sph {z : ℂ} (hz : z ∈ σ.triangle) (h0 
   have him : z.im = 0 := hw
   have hre := re_nonneg_of_mem_sph hs hz
   have hre' : z.re ≠ 0 := fun h => h0 (Complex.ext h him)
-  rw [wallSide_one_apply_sph, him, mul_zero, sub_zero]
-  exact mul_pos σ.sin_θ₃_pos_sph (lt_of_le_of_ne hre (Ne.symm hre'))
+  rw [σ.wallSide_one_eq, him, mul_zero, sub_zero]
+  exact mul_pos σ.sin_θ₃_pos (lt_of_le_of_ne hre (Ne.symm hre'))
 
 theorem wallSide_zero_pos_of_wallOne_sph {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
     (hw : σ.wallSide 1 z = 0) : 0 < σ.wallSide 0 z := by
@@ -309,8 +309,8 @@ theorem wallSide_zero_pos_of_wallOne_sph {z : ℂ} (hz : z ∈ σ.triangle) (h0 
   rcases lt_or_eq_of_le him with h | h
   · exact h
   · exfalso
-    rw [wallSide_one_apply_sph, ← h, mul_zero, sub_zero] at hw
-    have hre : z.re = 0 := (mul_eq_zero.1 hw).resolve_left σ.sin_θ₃_pos_sph.ne'
+    rw [σ.wallSide_one_eq, ← h, mul_zero, sub_zero] at hw
+    have hre : z.re = 0 := (mul_eq_zero.1 hw).resolve_left σ.sin_θ₃_pos.ne'
     exact h0 (Complex.ext hre h.symm)
 
 theorem sphCanon_one_lt_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
@@ -345,7 +345,7 @@ theorem discAngle_of_wallOne_sph {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 
   have h2 : 0 ≤ -(exp (-((σ.θ₃ : ℂ) * I)) * z).im := by
     rw [← HypFold.wallSide_one_eq_neg_im]
     exact ((mem_triangle_iff_sph hs).1 hz).2.1
-  exact (discAngle_sector σ.θ₃_pos_sph σ.θ₃_le_sph hpos (im_nonneg_of_mem_sph hs hz) h2).2.2.2.2.2
+  exact (discAngle_sector σ.θ₃_pos σ.θ₃_le hpos (im_nonneg_of_mem_sph hs hz) h2).2.2.2.2.2
     (by rw [← HypFold.wallSide_one_eq_neg_im]; exact hw)
 
 theorem im_rot_rotTwo_of_wallZero_sph {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSide 0 z = 0) :
@@ -362,7 +362,7 @@ theorem sphPsiTwo_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (h2 : z ≠ σ.
   have hpos := HypFold.norm_add_re_pos_of_re hne (re_rotTwo_nonneg_sph hs hz)
   obtain ⟨s1, s2⟩ := sector_two_sph hs hz
   rw [im_exp_mul_conj_eq_neg_sph] at s2
-  exact (discAngle_sector σ.θ₂_pos_sph σ.θ₂_le_sph hpos s1 s2).2.2.2.2.2
+  exact (discAngle_sector σ.θ₂_pos σ.θ₂_le hpos s1 s2).2.2.2.2.2
     (by rw [im_rot_rotTwo_of_wallZero_sph hs hz hw, neg_zero])
 
 theorem sphSideTwo_of_wallTwo {z : ℂ} (h1 : 1 + σ.vertexTwo * z ≠ 0)
@@ -393,7 +393,7 @@ theorem sphPsiOne_of_wallTwo {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.v
   have hN := lt_of_lt_of_le one_pos (one_le_normSq_rotTwo_sph hs hz)
   have hX := (mul_eq_zero.1 e).resolve_right hN.ne'
   rw [im_exp_mul_conj_eq_neg_sph] at s2 hX
-  exact (discAngle_sector σ.θ₁_pos_sph σ.θ₁_le_sph hpos s1 s2).2.2.2.2.2 hX
+  exact (discAngle_sector σ.θ₁_pos σ.θ₁_le hpos s1 s2).2.2.2.2.2 hX
 
 theorem sphBlendThree_lt_of_wallZero {w δ : ℝ} (hw : 0 < w) (hδ : 0 < δ) {z : ℂ}
     (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (hw0 : σ.wallSide 0 z = 0) :
@@ -408,7 +408,7 @@ theorem sphBlendThree_gt_of_wallOne {w δ : ℝ} (hw : 0 < w) (hδ : 0 < δ) {z 
     w < σ.sphBlendThree w δ z := by
   have hc := sphCanon_zero_lt_of_wallOne hs hz h0 hw1
   rw [sphBlendThree, discAngle_of_wallOne_sph hs hz h0 hw1, mul_div_assoc,
-    div_self σ.θ₃_pos_sph.ne']
+    div_self σ.θ₃_pos.ne']
   have := mul_pos (div_pos hw hδ) (sub_pos.2 hc)
   linarith
 
@@ -424,7 +424,7 @@ theorem sphSideTwo_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallS
   have hre : 0 ≤ u.re := by
     have s1 := (sector_two_sph hs hz).1
     have : 0 ≤ Real.sin σ.θ₂ * u.re := by rw [← hY]; exact s1
-    exact (mul_nonneg_iff_of_pos_left σ.sin_θ₂_pos_sph).1 this
+    exact (mul_nonneg_iff_of_pos_left σ.sin_θ₂_pos).1 this
   have hn : ‖σ.rotTwo z‖ = u.re := by
     rw [hW, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, one_mul]
     conv_lhs => rw [eq_ofReal_re_of_im_sph him]
@@ -451,7 +451,7 @@ theorem sphSideTwo_ge_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wal
   have ht := tOneTwo_le_one_sph hs
   have ht0 := tOneTwo_pos_sph hs
   have hY := (sector_two_sph hs hz).1
-  have hx : 0 ≤ Real.sin σ.θ₁ * (σ.rotOne z).re := mul_nonneg σ.sin_θ₁_pos_sph.le hre
+  have hx : 0 ≤ Real.sin σ.θ₁ * (σ.rotOne z).re := mul_nonneg σ.sin_θ₁_pos.le hre
   have h1 := mul_le_mul_of_nonneg_left hN hx
   have h2 : 0 ≤ (1 - σ.sphTOneTwo ^ 2) * (σ.rotTwo z).im := mul_nonneg (by nlinarith) hY
   rw [hn]
@@ -721,7 +721,7 @@ theorem wall_mem_sphWallSetZero {G : Set ℂ} {P : SphFoldParams}
     · exact Or.inl h
     · right
       rw [sphSideTwo_of_wallZero hs hz hw0]
-      exact hsw.trans_le (mul_le_mul_of_nonneg_left h σ.sin_θ₂_pos_sph.le)
+      exact hsw.trans_le (mul_le_mul_of_nonneg_left h σ.sin_θ₂_pos.le)
   · by_cases h2 : z = σ.vertexTwo
     · left
       rw [h2, rotTwo_vertexTwo_sph hs, norm_zero]
@@ -730,7 +730,7 @@ theorem wall_mem_sphWallSetZero {G : Set ℂ} {P : SphFoldParams}
       have hne := rotTwo_ne_zero_sph hs (one_add_vertexTwo_ne_sph hs hz) h2
       have e := sphPsiTwo_of_wallZero hs hz h2 hw0
       refine ⟨HypFold.norm_add_re_pos_of_re hne (re_rotTwo_nonneg_sph hs hz), ?_, ?_⟩ <;> rw [e] <;>
-        linarith [σ.θ₂_pos_sph, σ.θ₂_le_sph, Real.pi_pos]
+        linarith [σ.θ₂_pos, σ.θ₂_le, Real.pi_pos]
 
 theorem wall_mem_sphWallSetOne {G : Set ℂ} {P : SphFoldParams}
     (hc2 : P.cornerTwo < σ.sphTau 1)
@@ -746,12 +746,12 @@ theorem wall_mem_sphWallSetOne {G : Set ℂ} {P : SphFoldParams}
     · exact Or.inl h
     · right
       have h1 := sphSideTwo_ge_of_wallOne hs hz hw1
-      have h2 := mul_le_mul_of_nonneg_left h σ.sin_θ₁_pos_sph.le
+      have h2 := mul_le_mul_of_nonneg_left h σ.sin_θ₁_pos.le
       linarith
   · rw [ht]
-    linarith [σ.θ₃_pos_sph, Real.pi_pos]
+    linarith [σ.θ₃_pos, Real.pi_pos]
   · rw [ht]
-    linarith [σ.θ₃_le_sph, Real.pi_pos]
+    linarith [σ.θ₃_le, Real.pi_pos]
 
 theorem wall_mem_sphWallSetTwo {G : Set ℂ} {P : SphFoldParams} (hg1 : 0 < P.germOne)
     (hL : 0 < P.lens) (hg3 : P.germOuter < σ.sphTau 2) {z : ℂ} (hz : z ∈ σ.triangle)
@@ -768,7 +768,7 @@ theorem wall_mem_sphWallSetTwo {G : Set ℂ} {P : SphFoldParams} (hg1 : 0 < P.ge
   · right
     have e := sphPsiOne_of_wallTwo hs hz h1 hw2
     refine ⟨HypFold.norm_add_re_pos_of_re (rotOne_ne_zero_sph hs hv1 h1) (re_rotOne_nonneg_sph hs hz), ?_,
-      ?_⟩ <;> rw [e] <;> linarith [σ.θ₁_pos_sph, σ.θ₁_le_sph, Real.pi_pos]
+      ?_⟩ <;> rw [e] <;> linarith [σ.θ₁_pos, σ.θ₁_le, Real.pi_pos]
 
 theorem sphFoldChain_refl_zero {P : SphFoldParams} (hg1 : P.germOne ≤ P.cornerOne)
     (ha2 : P.blendTwoStart ≤ P.cornerTwo) (hab2 : P.blendTwoStart < P.blendTwoEnd)

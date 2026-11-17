@@ -67,7 +67,7 @@ theorem stage_projection_eq_block_map :
   have hq : ∀ t, inSlimOrZeroBlock L Z t = true → Collapse.projectedGlobalMap L Z (slimOrZeroTags L Z) p t =
       globalBlockMap L Z p t := by
     intro t ht
-    exact blockProjection_apply_of_mem L Z (Finset.mem_filter.mpr ⟨Finset.mem_univ _, ht⟩) p
+    exact projectedGlobalMap_apply_of_mem L Z (Finset.mem_filter.mpr ⟨Finset.mem_univ _, ht⟩) p
   rcases t with j | j | j | k | bb
   · exact hz _ rfl
   · rw [hq _ rfl]

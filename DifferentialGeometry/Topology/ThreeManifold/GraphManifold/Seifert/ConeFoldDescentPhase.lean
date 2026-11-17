@@ -200,7 +200,7 @@ theorem foldPhase_eq_one (q : ℤ) {z : ℂ} (hnear : z ∈ σ.foldNear) : σ.fo
 theorem contMDiffAt_foldChi {z : ℂ} (hz : 0 < z.im) :
     ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) ∞ σ.foldChi z := by
   have h : ContDiffAt ℝ ∞ σ.foldChi z :=
-    contDiffAt_const.sub ((contDiff_coneStep _ _).contDiffAt.comp z
+    contDiffAt_const.sub ((Analysis.Parabolic.Energy.contDiff_timeCutoff _ _).contDiffAt.comp z
       (contDiffAt_foldSplit (ne_zero_of_im_pos hz)))
   exact h.contMDiffAt
 

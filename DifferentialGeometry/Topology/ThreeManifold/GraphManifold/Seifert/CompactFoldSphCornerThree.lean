@@ -47,8 +47,8 @@ theorem sphCornerThree_eq_outerGerm {a b w δ : ℝ} (hab : a < b) {z : ℂ} (hd
 theorem contDiff_sphOuterRadial_at (p : ℕ) (a b : ℝ) {τ x : ℝ} (h : 1 + x * τ ≠ 0) :
     ContDiffAt ℝ ∞ (sphOuterRadial p a b τ) x := by
   unfold sphOuterRadial
-  exact ((contDiffAt_const.sub (contDiff_coneStep a b).contDiffAt).mul (contDiffAt_const.sub
-    ((contDiffAt_id.pow p).div_const _))).add ((contDiff_coneStep a b).contDiffAt.mul
+  exact ((contDiffAt_const.sub (Analysis.Parabolic.Energy.contDiff_timeCutoff a b).contDiffAt).mul (contDiffAt_const.sub
+    ((contDiffAt_id.pow p).div_const _))).add ((Analysis.Parabolic.Energy.contDiff_timeCutoff a b).contDiffAt.mul
       (contDiffAt_const.sub (contDiffAt_const.mul (contDiffAt_sphCanonF h))))
 
 section Spherical
@@ -97,7 +97,7 @@ theorem exists_hasDerivAt_sphNuThree {w δ : ℝ} (hw : 0 < w) (hδ : 0 < δ) {z
   have hwlt : -w < w := by linarith
   rcases hside with ⟨h0', h1'⟩ | h | h
   · apply mul_nonneg (deriv_coneStep_nonneg hwlt _)
-    have := σ.θ₃_pos_sph
+    have := σ.θ₃_pos
     have := tTwoThree_pos_sph hs
     have := tOneThree_pos_sph hs
     positivity
@@ -110,9 +110,9 @@ theorem contDiffAt_sphAngleCornerThree (a b w δ : ℝ) {z : ℂ} (hz1 : z ∈ �
     (hpos0 : 0 < σ.sphModThree z - (σ.sphBridgeZero z).re) :
     ContDiffAt ℝ ∞ (σ.sphAngleCornerThree a b w δ) z := by
   have hτ : ContDiffAt ℝ ∞ (fun u : ℂ => Analysis.Parabolic.Energy.timeCutoff a b ‖u‖) z :=
-    (contDiff_coneStep a b).contDiffAt.comp z (contDiffAt_norm ℝ (ne_zero_of_domOne hz1))
+    (Analysis.Parabolic.Energy.contDiff_timeCutoff a b).contDiffAt.comp z (contDiffAt_norm ℝ (ne_zero_of_domOne hz1))
   have hν : ContDiffAt ℝ ∞ (σ.sphNuThree w δ) z :=
-    (contDiff_coneStep (-w) w).contDiffAt.comp z (contDiffAt_sphBlendThree hs w δ hψ
+    (Analysis.Parabolic.Energy.contDiff_timeCutoff (-w) w).contDiffAt.comp z (contDiffAt_sphBlendThree hs w δ hψ
       (one_add_conj_vertexOne_ne_of_domOne hz1) (sphMoeb_vertexOne_ne_of_domOne hs hz1)
       (one_add_vertexTwo_ne_of_domZero hz0) (sphMoeb_vertexTwo_ne_of_domZero hz0))
   exact ((contDiffAt_const.sub hτ).mul (contDiffAt_const.sub (contDiffAt_const.mul

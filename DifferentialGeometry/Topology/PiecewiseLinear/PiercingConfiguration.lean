@@ -22,7 +22,7 @@ theorem IsPLCellOn.exists_innermost_boundary_disk {M : Type*} [TopologicalSpace 
   obtain ⟨P, r, u, hr, hu, -, hB⟩ := hS
   have hP : IsPLBall 3 P := ⟨r, hr⟩
   have hfront : frontier P ⊆ P := hP.isPolyhedron.isClosed.frontier_subset
-  rw [hr.image_stdSimplexBoundary_eq_frontier] at hB
+  rw [hr.image_stdSimplexBoundary] at hB
   have hJP : ∀ i, J i ⊆ u '' P :=
     fun i => (hJB i).trans (hB ▸ image_mono hfront)
   let J' : ι → Set (EuclideanSpace ℝ (Fin 3)) := fun i => Function.invFunOn u P '' J i

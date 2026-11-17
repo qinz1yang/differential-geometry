@@ -28,7 +28,7 @@ theorem IsPLCellOn.exists_lateral_annulus_eq_inter_of_disk_caps {M : Type*}
   obtain ⟨P, r, u, hr, hu, hS, hB⟩ := hS
   have hP : IsPLBall 3 P := ⟨r, hr⟩
   have hfront : frontier P ⊆ P := hP.isPolyhedron.isClosed.frontier_subset
-  rw [hr.image_stdSimplexBoundary_eq_frontier] at hB
+  rw [hr.image_stdSimplexBoundary] at hB
   have hBP : B ⊆ u '' P := hB ▸ image_mono hfront
   have hD₀B : D₀ ⊆ B := hDU ▸ subset_union_left
   have hD₁B : D₁ ⊆ B := hDU ▸ subset_union_right

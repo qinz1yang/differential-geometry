@@ -142,7 +142,7 @@ theorem exp_neg_mul_exp (x : ℝ) : exp (-((x : ℂ) * I)) * exp ((x : ℂ) * I)
 theorem rotOne_ray {t : ℝ} (ht : t < 1) :
     σ.rotOne ((t : ℂ) * exp ((σ.θ₃ : ℂ) * I)) =
       (((σ.sideTanOne - t) / (1 - σ.sideTanOne * t) : ℝ) : ℂ) := by
-  have h1 := sideTanOne_lt_one hσ
+  have h1 := HypFold.sideOneThree_lt_one hσ
   have h0 := σ.sideTanOne_pos
   have hd : (1 : ℝ) - σ.sideTanOne * t ≠ 0 := by
     intro h
@@ -165,7 +165,7 @@ theorem rotOne_ray {t : ℝ} (ht : t < 1) :
 theorem exp_neg_mul_rotTwo_real {x : ℝ} (hx : x < 1) :
     exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo (x : ℂ) =
       (((σ.sideTanTwo - x) / (1 - σ.sideTanTwo * x) : ℝ) : ℂ) := by
-  have h1 := sideTanTwo_lt_one hσ
+  have h1 := HypFold.sideTwoThree_lt_one hσ
   have h0 := σ.sideTanTwo_pos
   have hd : (1 : ℝ) - σ.sideTanTwo * x ≠ 0 := by
     intro h
@@ -210,7 +210,7 @@ theorem mem_cover_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
   obtain ⟨t, ht0, ht1, rfl⟩ := σ.eq_ray_of_wallOne hz hw
   have htp : 0 < t := lt_of_le_of_ne ht0 fun h => h0 (by rw [← h, ofReal_zero, zero_mul])
   have htl : t < σ.sideTanOne := lt_of_le_of_ne ht1 fun h => h1 (by rw [h, σ.vertexOne_eq_ray])
-  have hs1 := sideTanOne_lt_one hσ
+  have hs1 := HypFold.sideOneThree_lt_one hσ
   have hs0 := σ.sideTanOne_pos
   have hs2 := σ.sideTanTwo_pos
   have s1 := σ.sin_θ₁_pos
@@ -298,7 +298,7 @@ theorem mem_cover_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSi
   obtain ⟨x, hx0, hx1, rfl⟩ := σ.eq_real_of_wallZero hz hw
   have hxp : 0 < x := lt_of_le_of_ne hx0 fun h => h0 (by rw [← h, ofReal_zero])
   have hxl : x < σ.sideTanTwo := lt_of_le_of_ne hx1 fun h => h2 (by rw [h, σ.vertexTwo_eq_real])
-  have hs1 := sideTanTwo_lt_one hσ
+  have hs1 := HypFold.sideTwoThree_lt_one hσ
   have hs2 := σ.sideTanTwo_pos
   have s2 := σ.sin_θ₂_pos
   have s3 := σ.sin_θ₃_pos
@@ -358,8 +358,8 @@ theorem mem_cover_of_wallTwo {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
   have hd1 := HypFold.one_sub_conj_vertexOne_mul_ne_zero hσ hz1
   have hp2 := HypFold.normSq_pos_of_ne hd2
   have hk := kap_pos D hσ
-  have ht1 := sideTanOne_lt_one hσ
-  have ht2 := sideTanTwo_lt_one hσ
+  have ht1 := HypFold.sideOneThree_lt_one hσ
+  have ht2 := HypFold.sideTwoThree_lt_one hσ
   have ht10 := σ.sideTanOne_pos
   have ht20 := σ.sideTanTwo_pos
   have s1 := σ.sin_θ₁_pos

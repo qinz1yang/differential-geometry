@@ -703,7 +703,7 @@ theorem adjustment_step (hmap : Φ.stageMap = boundaryOriginalMap P M Bscale F)
         ‖z - Φ.stageMap p‖ + Ξs * (5 / 3 * (Sg st * Bscale.rho p)) ∧
       (20 * rd < Bscale.rho p → boundaryBlockCLM (M := M) (Bscale := Bscale) (F := F) i z = 0 →
         boundaryBlockCLM (M := M) (Bscale := Bscale) (F := F) i (Φ.adjust st sl.map z) = 0) :=
-  ⟨stage_step_value_V3_BGR (DP := DP) sl hΞ hsg hψ p z hloc hz,
+  ⟨stage_value (DP := DP) sl hΞ hsg hψ p z hloc hz,
     stage_step_iso_V3_BGR (DP := DP) hmap hcusp sl hΞ hsg hSgΞ hψ hrd hprem hΛ hΔ hΛΔ i p z
       hloc hz⟩
 

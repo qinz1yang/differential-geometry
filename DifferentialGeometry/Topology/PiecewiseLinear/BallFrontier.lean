@@ -44,13 +44,6 @@ theorem IsPLBall.isPLSphere_frontier {n : ℕ}
     (IsPLBall.isCombinatorialManifoldWithBoundary (n := n) (K := K) hP)]
   exact isPLSphere_boundaryComplex_space_of_isPLBall (n := n) K hP
 
-theorem IsPLHomeomorphOn.image_stdSimplexBoundary_eq_frontier {n : ℕ}
-    {P : Set (EuclideanSpace ℝ (Fin (n + 1)))}
-    {f : (Fin (n + 2) → ℝ) → EuclideanSpace ℝ (Fin (n + 1))}
-    (hf : IsPLHomeomorphOn f (Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2))) P) :
-    f '' stdSimplexBoundary (n + 1) = frontier P := by
-  exact hf.image_stdSimplexBoundary
-
 theorem IsPLBall.interior_nonempty {n : ℕ}
     {P : Set (EuclideanSpace ℝ (Fin (n + 1)))} (hP : IsPLBall (n + 1) P) :
     (interior P).Nonempty := by

@@ -46,10 +46,6 @@ def slimOrZeroTags : Finset (BlockTag L Z) :=
   Finset.univ.filter fun t => inSlimOrZeroBlock L Z t = true
 
 
-theorem blockProjection_apply_of_mem {t : Finset (BlockTag L Z)} {a : BlockTag L Z}
-    (ha : a ∈ t) (p : X) : DifferentialGeometry.Geometry.Collapse.projectedGlobalMap L Z t p a = globalBlockMap L Z p a := by
-  simp only [DifferentialGeometry.Geometry.Collapse.projectedGlobalMap, blockRestrict_apply, ha, ite_true]
-
 theorem cgpProjMap_apply_of_notMem {t : Finset (BlockTag L Z)} {a : BlockTag L Z}
     (ha : a ∉ t) (p : X) : DifferentialGeometry.Geometry.Collapse.projectedGlobalMap L Z t p a = 0 := by
   simp only [DifferentialGeometry.Geometry.Collapse.projectedGlobalMap, blockRestrict_apply, ha, ite_false]

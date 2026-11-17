@@ -39,8 +39,8 @@ theorem re_sphMoeb_nonpos_of_mem {z : ℂ} (hz : z ∈ σ.triangle) :
   simp only [mul_re, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, Real.cos_neg,
     Real.sin_neg]
   rw [im_exp_mul_conj_sph] at b
-  have hc := σ.cos_θ₁_nonneg_sph
-  have hsn := σ.sin_θ₁_pos_sph
+  have hc := σ.cos_θ₁_nonneg
+  have hsn := σ.sin_θ₁_pos
   nlinarith [mul_nonneg hc (re_rotOne_nonneg_sph hs hz), mul_nonneg hsn.le a]
 
 theorem re_rotTwo_lt_of_mem {z : ℂ} (hz : z ∈ σ.triangle) (hy : 0 < (σ.rotTwo z).im) :
@@ -239,9 +239,9 @@ theorem sphScale_le_tau_sin :
   have u0 := sphTau_lt_one hs 0
   have u1 := sphTau_lt_one hs 1
   have u2 := sphTau_lt_one hs 2
-  have s1 := σ.sin_θ₁_pos_sph
-  have s2 := σ.sin_θ₂_pos_sph
-  have s3 := σ.sin_θ₃_pos_sph
+  have s1 := σ.sin_θ₁_pos
+  have s2 := σ.sin_θ₂_pos
+  have s3 := σ.sin_θ₃_pos
   have l1 := _root_.Real.sin_le_one σ.θ₁
   have l2 := _root_.Real.sin_le_one σ.θ₂
   have l3 := _root_.Real.sin_le_one σ.θ₃
@@ -304,9 +304,9 @@ theorem sphCore_ineqs {ζ : ℂ}
   have t0 := sphTau_pos hs 0
   have t1 := sphTau_pos hs 1
   have u0 := sphTau_lt_one hs 0
-  have sn1 := σ.sin_θ₁_pos_sph
-  have sn2 := σ.sin_θ₂_pos_sph
-  have cs1 := σ.cos_θ₁_nonneg_sph
+  have sn1 := σ.sin_θ₁_pos
+  have sn2 := σ.sin_θ₂_pos
+  have cs1 := σ.cos_θ₁_nonneg
   have cl1 := Real.cos_le_one σ.θ₁
   have cl2 := Real.cos_le_one σ.θ₂
   have sl1 := _root_.Real.sin_le_one σ.θ₁

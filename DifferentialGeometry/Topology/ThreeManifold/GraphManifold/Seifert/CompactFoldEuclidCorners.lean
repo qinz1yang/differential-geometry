@@ -144,7 +144,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.modOne_eq (z 
   rfl
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_lensSwitch (β β' : ℝ) (z : ℂ) : ContDiffAt ℝ ∞ (σ.lensSwitch β β') z :=
-  (contDiff_coneStep β β').contDiffAt.comp z (σ.contDiff_wallSide 2).contDiffAt
+  (Analysis.Parabolic.Energy.contDiff_timeCutoff β β').contDiffAt.comp z (σ.contDiff_wallSide 2).contDiffAt
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_dist_vertexOne {z : ℂ} (h : z ≠ σ.vertexOne) :
     ContDiffAt ℝ ∞ (fun u => ‖u - σ.vertexOne‖) z :=
@@ -156,7 +156,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_an
     (hpos2 : 0 < σ.modOne z - ((σ.bridgeTwo z).re - 3 / 2)) :
     ContDiffAt ℝ ∞ (σ.angleCornerOne a b β β') z := by
   have hτ : ContDiffAt ℝ ∞ (fun u => timeCutoff a b ‖u - σ.vertexOne‖) z :=
-    (contDiff_coneStep a b).contDiffAt.comp z
+    (Analysis.Parabolic.Energy.contDiff_timeCutoff a b).contDiffAt.comp z
       (σ.contDiffAt_dist_vertexOne (σ.ne_vertexOne_of_mem_domOne hz1))
   have hs := σ.contDiffAt_lensSwitch β β' z
   exact ((contDiffAt_const.sub hτ).mul (contDiffAt_const.mul (σ.contDiffAt_psiOne hψ))).add
@@ -172,8 +172,8 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_co
   have hS : ContDiffAt ℝ ∞ (fun u => innerRadial σ.p₁ a b σ.radOne ‖u - σ.vertexOne‖) z := by
     have hc : ContDiff ℝ ∞ (innerRadial σ.p₁ a b σ.radOne) := by
       unfold innerRadial
-      exact (((contDiff_const.sub (contDiff_coneStep a b)).mul (contDiff_id.pow _)).div_const
-        _).add ((contDiff_coneStep a b).mul (contDiff_const.add (contDiff_const.mul
+      exact (((contDiff_const.sub (Analysis.Parabolic.Energy.contDiff_timeCutoff a b)).mul (contDiff_id.pow _)).div_const
+        _).add ((Analysis.Parabolic.Energy.contDiff_timeCutoff a b).mul (contDiff_const.add (contDiff_const.mul
           (contDiff_id.sub contDiff_const))))
     exact hc.contDiffAt.comp z hd
   have hΘ := σ.contDiffAt_angleCornerOne a b β β' hz1 hz2 hψ hpos1 hpos2
@@ -424,8 +424,8 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_di
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiff_innerRadial (p : ℕ) (a b r₀ : ℝ) : ContDiff ℝ ∞ (innerRadial p a b r₀) := by
   unfold innerRadial
-  exact (((contDiff_const.sub (contDiff_coneStep a b)).mul (contDiff_id.pow _)).div_const
-    _).add ((contDiff_coneStep a b).mul (contDiff_const.add (contDiff_const.mul
+  exact (((contDiff_const.sub (Analysis.Parabolic.Energy.contDiff_timeCutoff a b)).mul (contDiff_id.pow _)).div_const
+    _).add ((Analysis.Parabolic.Energy.contDiff_timeCutoff a b).mul (contDiff_const.add (contDiff_const.mul
       (contDiff_id.sub contDiff_const))))
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_angleCornerTwo (a b β β' : ℝ) {z : ℂ} (hz2 : z ∈ σ.domTwo)
@@ -434,7 +434,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_an
     (hpos0 : 0 < σ.modTwo z - ((σ.bridgeZero z).re + 3 / 2)) :
     ContDiffAt ℝ ∞ (σ.angleCornerTwo a b β β') z := by
   have hτ : ContDiffAt ℝ ∞ (fun u => timeCutoff a b ‖u - σ.vertexTwo‖) z :=
-    (contDiff_coneStep a b).contDiffAt.comp z
+    (Analysis.Parabolic.Energy.contDiff_timeCutoff a b).contDiffAt.comp z
       (σ.contDiffAt_dist_vertexTwo (σ.ne_vertexTwo_of_mem_domTwo hz2))
   have hs := σ.contDiffAt_lensSwitch β β' z
   exact ((contDiffAt_const.sub hτ).mul (contDiffAt_const.mul (σ.contDiffAt_psiTwo hψ))).add
@@ -634,7 +634,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_bl
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_nuThree (w δ : ℝ) {z : ℂ} (hψ : 0 < ‖z‖ + z.re) (h1 : z ≠ σ.vertexOne)
     (h2 : z ≠ σ.vertexTwo) : ContDiffAt ℝ ∞ (σ.nuThree w δ) z :=
-  (contDiff_coneStep (-w) w).contDiffAt.comp z (σ.contDiffAt_blendThree w δ hψ h1 h2)
+  (Analysis.Parabolic.Energy.contDiff_timeCutoff (-w) w).contDiffAt.comp z (σ.contDiffAt_blendThree w δ hψ h1 h2)
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_angleCornerThree (a b w δ : ℝ) {z : ℂ} (hz1 : z ∈ σ.domOne)
     (hz0 : z ∈ σ.domZero) (hψ : 0 < ‖z‖ + z.re)
@@ -642,7 +642,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_an
     (hpos0 : 0 < σ.modThree z - (σ.bridgeZero z).re) :
     ContDiffAt ℝ ∞ (σ.angleCornerThree a b w δ) z := by
   have hτ : ContDiffAt ℝ ∞ (fun u : ℂ => timeCutoff a b ‖u‖) z :=
-    (contDiff_coneStep a b).contDiffAt.comp z
+    (Analysis.Parabolic.Energy.contDiff_timeCutoff a b).contDiffAt.comp z
       (contDiffAt_norm ℝ (σ.ne_zero_of_mem_domOne hz1))
   have hν := σ.contDiffAt_nuThree w δ hψ (σ.ne_vertexOne_of_mem_domOne hz1)
     (σ.ne_vertexTwo_of_mem_domZero hz0)
@@ -653,8 +653,8 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_an
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiff_outerRadial (p : ℕ) (a b r₀ : ℝ) : ContDiff ℝ ∞ (outerRadial p a b r₀) := by
   unfold outerRadial
-  exact ((contDiff_const.sub (contDiff_coneStep a b)).mul (contDiff_const.sub
-    ((contDiff_id.pow _).div_const _))).add ((contDiff_coneStep a b).mul (contDiff_const.sub
+  exact ((contDiff_const.sub (Analysis.Parabolic.Energy.contDiff_timeCutoff a b)).mul (contDiff_const.sub
+    ((contDiff_id.pow _).div_const _))).add ((Analysis.Parabolic.Energy.contDiff_timeCutoff a b).mul (contDiff_const.sub
       (contDiff_const.mul (contDiff_id.sub contDiff_const))))
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_cornerThree (a b w δ : ℝ) {z : ℂ} (hz1 : z ∈ σ.domOne)

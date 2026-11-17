@@ -35,7 +35,7 @@ def closedPantsOuter : C(Circle, ClosedPants) :=
 theorem coe_closedPantsOuter (t : Circle) :
     ((closedPantsOuter t : ClosedPants) : ℂ) = 3 * Complex.I * t := by
   change planarCircleMap 3 0 (Seifert.circleI * t) = _
-  simp [planarCircleMap, planarCenter, planarRadius, coe_pantsQuarter]
+  simp [planarCircleMap, planarCenter, planarRadius, coe_circleI]
   ring
 
 theorem re_closedPantsOuter_one : ((closedPantsOuter 1 : ClosedPants) : ℂ).re = 0 := by

@@ -368,7 +368,7 @@ theorem edgeModelListed_card_le
       linarith only [hT, hΔ0]
     have h2 : 20 * Δ * Λ ≤ 1 / 5000000 := by linarith only [hLΛ]
     linarith only [h1, h2]
-  have hZ1 := ncard_zeroMeetingList_le_one_BPE P.zero P.lipschitz_scale he hT0 i
+  have hZ1 := ncard_zeroMeetingListOn_le_one P.zero P.lipschitz_scale he hT0 i
     (by positivity : (0 : ℝ) < 20 * Δ) hsmall
   have hfinZ : (Collapse.zeroMeetingListOn P.zero i (20 * Δ)).Finite :=
     P.zero.finite_centres.subset fun _ hy => hy.1

@@ -56,7 +56,7 @@ def doubleCuspNearlyCuspidalBoundary (a : ℝ) (ha : 0 < a) (D : ℝ) (hD : 0 �
   connected := doubleCuspBoundary_connected
   closed := doubleCuspBoundary_closed
   disjoint := doubleCuspBoundary_disjoint
-  covers := doubleCuspBoundary_cover
+  covers := cuspTruncationBoundaryComponent_cover
   diameter i x hx y hy := doubleCuspBoundary_distance a ha D hD hbound K i hx hy
   collar i := (doubleCuspEmbedding a ha K i).weaken (mul_nonneg ha.le hD)
 

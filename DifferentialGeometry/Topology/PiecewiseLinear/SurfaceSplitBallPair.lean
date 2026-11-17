@@ -63,10 +63,10 @@ theorem IsPLBall.exists_pair_union_eq_inter_eq_of_boundary_trace
       rw [hp.bijOn.invOn_invFunOn.1 hx.1]
     calc
       u '' frontier P = u '' (p '' stdSimplexBoundary 3) :=
-        congrArg (fun S => u '' S) hp.image_stdSimplexBoundary_eq_frontier.symm
+        congrArg (fun S => u '' S) hp.image_stdSimplexBoundary.symm
       _ = (u ∘ p) '' stdSimplexBoundary 3 := image_image u p _
       _ = q '' stdSimplexBoundary 3 := hup.image_eq
-      _ = frontier T := hq.image_stdSimplexBoundary_eq_frontier
+      _ = frontier T := hq.image_stdSimplexBoundary
   have htrace' : D' ∩ frontier T = g' '' stdSimplexBoundary 2 := by
     calc
       D' ∩ frontier T = (u '' D) ∩ (u '' frontier P) := by
@@ -244,22 +244,22 @@ theorem IsPLBall.exists_pair_union_eq_inter_eq_of_boundary_trace
   have hc₀ : IsPLHomeomorphOn (v ∘ b₀) (Convexity.StdSimplex.coordinateSet ℝ (Fin 4)) C₀ := hb₀.trans hv₀
   have hc₁ : IsPLHomeomorphOn (v ∘ b₁) (Convexity.StdSimplex.coordinateSet ℝ (Fin 4)) C₁ := hb₁.trans hv₁
   have hDC₀ : D ⊆ frontier C₀ := by
-    rw [← hc₀.image_stdSimplexBoundary_eq_frontier]
+    rw [← hc₀.image_stdSimplexBoundary]
     calc
       D = v '' D' := hbackD.symm
       _ ⊆ v '' frontier B₀ :=
         image_mono (fun _ hx => hB₀front.symm.subset (Or.inr hx))
       _ = v '' (b₀ '' stdSimplexBoundary 3) :=
-        congrArg (fun S => v '' S) hb₀.image_stdSimplexBoundary_eq_frontier.symm
+        congrArg (fun S => v '' S) hb₀.image_stdSimplexBoundary.symm
       _ = (v ∘ b₀) '' stdSimplexBoundary 3 := image_image v b₀ _
   have hDC₁ : D ⊆ frontier C₁ := by
-    rw [← hc₁.image_stdSimplexBoundary_eq_frontier]
+    rw [← hc₁.image_stdSimplexBoundary]
     calc
       D = v '' D' := hbackD.symm
       _ ⊆ v '' frontier B₁ :=
         image_mono (fun _ hx => hB₁front.symm.subset (Or.inr hx))
       _ = v '' (b₁ '' stdSimplexBoundary 3) :=
-        congrArg (fun S => v '' S) hb₁.image_stdSimplexBoundary_eq_frontier.symm
+        congrArg (fun S => v '' S) hb₁.image_stdSimplexBoundary.symm
       _ = (v ∘ b₁) '' stdSimplexBoundary 3 := image_image v b₁ _
   exact ⟨C₀, C₁, hC₀, hC₁, hCcover, hCinter, hDC₀, hDC₁⟩
 
@@ -378,7 +378,7 @@ theorem IsPLBall.exists_complex_pair_union_eq_inter_eq_with_boundary_of_boundary
         congrArg (fun S => u '' S) (hp.image_stdSimplexBoundary_eq_boundaryComplex K rfl).symm
       _ = (u ∘ p) '' stdSimplexBoundary 3 := image_image u p _
       _ = q '' stdSimplexBoundary 3 := hup.image_eq
-      _ = frontier T := hq.image_stdSimplexBoundary_eq_frontier
+      _ = frontier T := hq.image_stdSimplexBoundary
   have htrace' : D' ∩ frontier T = g' '' stdSimplexBoundary 2 := by
     calc
       D' ∩ frontier T = (u '' D) ∩ (u '' (boundaryComplex 3 K).space) := by
@@ -433,7 +433,7 @@ theorem IsPLBall.exists_complex_pair_union_eq_inter_eq_with_boundary_of_boundary
       D = v '' D' := hbackD.symm
       _ ⊆ v '' frontier B₀ := image_mono hDB₀
       _ = v '' (b₀ '' stdSimplexBoundary 3) :=
-        congrArg (fun S => v '' S) hb₀.image_stdSimplexBoundary_eq_frontier.symm
+        congrArg (fun S => v '' S) hb₀.image_stdSimplexBoundary.symm
       _ = (v ∘ b₀) '' stdSimplexBoundary 3 := image_image v b₀ _
   have hDbd₁ : D ⊆ (boundaryComplex 3 K₁).space := by
     rw [← hp₁.image_stdSimplexBoundary_eq_boundaryComplex K₁ hK₁space]
@@ -441,7 +441,7 @@ theorem IsPLBall.exists_complex_pair_union_eq_inter_eq_with_boundary_of_boundary
       D = v '' D' := hbackD.symm
       _ ⊆ v '' frontier B₁ := image_mono hDB₁
       _ = v '' (b₁ '' stdSimplexBoundary 3) :=
-        congrArg (fun S => v '' S) hb₁.image_stdSimplexBoundary_eq_frontier.symm
+        congrArg (fun S => v '' S) hb₁.image_stdSimplexBoundary.symm
       _ = (v ∘ b₁) '' stdSimplexBoundary 3 := image_image v b₁ _
   have hbackBoundary : v '' frontier T = (boundaryComplex 3 K).space := by
     calc
@@ -456,14 +456,14 @@ theorem IsPLBall.exists_complex_pair_union_eq_inter_eq_with_boundary_of_boundary
   have hbackBoundary₀ : v '' frontier B₀ = (boundaryComplex 3 K₀).space := by
     calc
       v '' frontier B₀ = v '' (b₀ '' stdSimplexBoundary 3) :=
-        congrArg (fun S => v '' S) hb₀.image_stdSimplexBoundary_eq_frontier.symm
+        congrArg (fun S => v '' S) hb₀.image_stdSimplexBoundary.symm
       _ = (v ∘ b₀) '' stdSimplexBoundary 3 := image_image v b₀ _
       _ = (boundaryComplex 3 K₀).space :=
         hp₀.image_stdSimplexBoundary_eq_boundaryComplex K₀ hK₀space
   have hbackBoundary₁ : v '' frontier B₁ = (boundaryComplex 3 K₁).space := by
     calc
       v '' frontier B₁ = v '' (b₁ '' stdSimplexBoundary 3) :=
-        congrArg (fun S => v '' S) hb₁.image_stdSimplexBoundary_eq_frontier.symm
+        congrArg (fun S => v '' S) hb₁.image_stdSimplexBoundary.symm
       _ = (v ∘ b₁) '' stdSimplexBoundary 3 := image_image v b₁ _
       _ = (boundaryComplex 3 K₁).space :=
         hp₁.image_stdSimplexBoundary_eq_boundaryComplex K₁ hK₁space

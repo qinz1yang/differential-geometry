@@ -37,7 +37,7 @@ theorem exists_nonsingular_two_cell_of_isPLBall
         hf.isPiecewiseAffineOn x hx⟩ }
   refine ⟨A, hf.bijOn.injOn, hf.image_eq, ?_⟩
   have hfront : p '' stdSimplexBoundary 2 = frontier P :=
-    IsPLHomeomorphOn.image_stdSimplexBoundary_eq_frontier (n := 1) hp
+    IsPLHomeomorphOn.image_stdSimplexBoundary (n := 1) hp
   have hbound : Set.range A.boundary = f '' frontier P := by
     change Set.range (f ∘ (Subtype.val : frontier P → _)) = _
     rw [Set.range_comp, Subtype.range_coe]

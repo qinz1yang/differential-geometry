@@ -22,7 +22,7 @@ theorem IsPLHomeomorphOn.image_openSimplex_eq_interior {n : ℕ}
     (hf : IsPLHomeomorphOn f (Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2))) P) :
     f '' Analysis.Convex.openSimplex (stdVertices n) = interior P := by
   have hP : IsPLBall (n + 1) P := ⟨f, hf⟩
-  rw [hf.image_openSimplex_stdVertices, hf.image_stdSimplexBoundary_eq_frontier,
+  rw [hf.image_openSimplex_stdVertices, hf.image_stdSimplexBoundary,
     hP.isPolyhedron.isCompact.isClosed.frontier_eq, sdiff_sdiff_cancel_left interior_subset]
 
 theorem isConnected_interior_of_isPLBall {n : ℕ} {P : Set (EuclideanSpace ℝ (Fin (n + 1)))}

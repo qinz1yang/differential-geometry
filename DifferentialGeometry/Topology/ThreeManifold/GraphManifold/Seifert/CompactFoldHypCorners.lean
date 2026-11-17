@@ -154,16 +154,16 @@ theorem exists_hasDerivAt_hypOuterRadial {p : ℕ} (hp : 1 ≤ p) {a b τ ϖ : �
 theorem contDiffAt_hypInnerRadial (p : ℕ) (a b : ℝ) {τ ϖ : ℝ} (hD : 1 - ϖ * τ ≠ 0) :
     ContDiffAt ℝ ∞ (hypInnerRadial p a b τ) ϖ := by
   unfold hypInnerRadial
-  exact (((contDiffAt_const.sub (contDiff_coneStep a b).contDiffAt).mul
-    (contDiffAt_id.pow _)).div_const _).add ((contDiff_coneStep a b).contDiffAt.mul
+  exact (((contDiffAt_const.sub (Analysis.Parabolic.Energy.contDiff_timeCutoff a b).contDiffAt).mul
+    (contDiffAt_id.pow _)).div_const _).add ((Analysis.Parabolic.Energy.contDiff_timeCutoff a b).contDiffAt.mul
       (contDiffAt_const.add (contDiffAt_const.mul (contDiffAt_canonForm hD))))
 
 theorem contDiffAt_hypOuterRadial (p : ℕ) (a b : ℝ) {τ ϖ : ℝ} (hD : 1 - ϖ * τ ≠ 0) :
     ContDiffAt ℝ ∞ (hypOuterRadial p a b τ) ϖ := by
   unfold hypOuterRadial
-  exact ((contDiffAt_const.sub (contDiff_coneStep a b).contDiffAt).mul
+  exact ((contDiffAt_const.sub (Analysis.Parabolic.Energy.contDiff_timeCutoff a b).contDiffAt).mul
     (contDiffAt_const.sub ((contDiffAt_id.pow _).div_const _))).add
-      ((contDiff_coneStep a b).contDiffAt.mul
+      ((Analysis.Parabolic.Energy.contDiff_timeCutoff a b).contDiffAt.mul
         (contDiffAt_const.sub (contDiffAt_const.mul (contDiffAt_canonForm hD))))
 
 theorem hasDerivAt_norm_comp {f : ℝ → ℂ} {V : ℂ} (hf : HasDerivAt f V 0) (h0 : f 0 ≠ 0) :
@@ -448,10 +448,10 @@ theorem contDiffAt_angleCornerOne (a b β β' : ℝ) {z : ℂ} (hz1 : z ∈ domO
     ContDiffAt ℝ ∞ (angleCornerOne σ a b β β') z := by
   have hz := norm_lt_one_of_domOneThree hz1
   have hτ : ContDiffAt ℝ ∞ (fun u => timeCutoff a b (hd σ 0 u)) z :=
-    (contDiff_coneStep a b).contDiffAt.comp z
+    (Analysis.Parabolic.Energy.contDiff_timeCutoff a b).contDiffAt.comp z
       (contDiffAt_hd h 0 hz (hd_ne_zero_of_domOneThree h hz1).2)
   have hs : ContDiffAt ℝ ∞ (lensSwitch σ β β') z :=
-    (contDiff_coneStep β β').contDiffAt.comp z (contDiffAt_lensCoord h hz)
+    (Analysis.Parabolic.Energy.contDiff_timeCutoff β β').contDiffAt.comp z (contDiffAt_lensCoord h hz)
   exact ((contDiffAt_const.sub hτ).mul (contDiffAt_const.mul (contDiffAt_psiOne h hz hψ))).add
     (hτ.mul ((hs.mul (contDiffAt_angleOneAtOne h hz1 hpos1)).add
       ((contDiffAt_const.sub hs).mul (contDiffAt_angleTwoAtOne h hz2 hpos2))))
@@ -679,10 +679,10 @@ theorem contDiffAt_angleCornerTwo (a b β β' : ℝ) {z : ℂ} (hz2 : z ∈ domO
     ContDiffAt ℝ ∞ (angleCornerTwo σ a b β β') z := by
   have hz := norm_lt_one_of_domOneTwo hz2
   have hτ : ContDiffAt ℝ ∞ (fun u => timeCutoff a b (hd σ 1 u)) z :=
-    (contDiff_coneStep a b).contDiffAt.comp z
+    (Analysis.Parabolic.Energy.contDiff_timeCutoff a b).contDiffAt.comp z
       (contDiffAt_hd h 1 hz (hd_ne_zero_of_domOneTwo h hz2).1)
   have hs : ContDiffAt ℝ ∞ (lensSwitch σ β β') z :=
-    (contDiff_coneStep β β').contDiffAt.comp z (contDiffAt_lensCoord h hz)
+    (Analysis.Parabolic.Energy.contDiff_timeCutoff β β').contDiffAt.comp z (contDiffAt_lensCoord h hz)
   exact ((contDiffAt_const.sub hτ).mul (contDiffAt_const.mul
     (contDiffAt_psiTwo h hz hz2.2.2.1))).add
     (hτ.mul (((contDiffAt_const.sub hs).mul (contDiffAt_angleTwoAtTwo h hz2 hpos2)).add
@@ -887,7 +887,7 @@ theorem contDiffAt_nuThree (w δ : ℝ) {z : ℂ} (hz : ‖z‖ < 1) (hψ : 0 < 
     (contDiffAt_const.mul (((contDiffAt_const.mul (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_discAngle_comp
       contDiffAt_id hψ)).div_const _).sub contDiffAt_const)).add (contDiffAt_const.mul
         ((contDiffAt_canon h 1 hz h2).sub (contDiffAt_canon h 0 hz h1)))
-  exact (contDiff_coneStep (-w) w).contDiffAt.comp z hB
+  exact (Analysis.Parabolic.Energy.contDiff_timeCutoff (-w) w).contDiffAt.comp z hB
 
 theorem contDiffAt_angleCornerThree (a b w δ : ℝ) {z : ℂ} (hz1 : z ∈ domOneThree σ)
     (hz0 : z ∈ domZeroThree σ) (hψ : 0 < ‖z‖ + z.re)
@@ -898,7 +898,7 @@ theorem contDiffAt_angleCornerThree (a b w δ : ℝ) {z : ℂ} (hz1 : z ∈ domO
   have hv1 := hd_ne_zero_of_domOneThree h hz1
   have hv0 := hd_ne_zero_of_domZeroThree h hz0
   have hτ : ContDiffAt ℝ ∞ (fun u : ℂ => timeCutoff a b ‖u‖) z :=
-    (contDiff_coneStep a b).contDiffAt.comp z (contDiffAt_norm ℝ (norm_ne_zero_iff.1 hv1.1))
+    (Analysis.Parabolic.Energy.contDiff_timeCutoff a b).contDiffAt.comp z (contDiffAt_norm ℝ (norm_ne_zero_iff.1 hv1.1))
   have hν := contDiffAt_nuThree h w δ hz hψ hv1.2 hv0.2
   exact ((contDiffAt_const.sub hτ).mul (contDiffAt_const.sub (contDiffAt_const.mul
     (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_discAngle_comp contDiffAt_id hψ)))).add

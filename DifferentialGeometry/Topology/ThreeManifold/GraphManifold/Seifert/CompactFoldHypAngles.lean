@@ -140,7 +140,7 @@ theorem exists_hasDerivAt_canon_hcirc (j : Fin 3) {v z u : ℂ} (hu : ‖u‖ = 
       rw [norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
         Real.norm_eq_abs, abs_of_pos hs0]
     rw [← h1, ← hφ, norm_mul, hu, one_mul]
-    exact norm_mob_lt_one hv ha
+    exact Complex.norm_diskMoebius_lt_one hv ha
   obtain ⟨t0, t1⟩ := tau_mem h j
   have hd0 : ‖Complex.diskMoebius (vtx σ j) (hcirc v z 0)‖ = hd σ j z := by
     rw [hcirc_zero hv hz, hd_eq]
@@ -150,12 +150,12 @@ theorem exists_hasDerivAt_canon_hcirc (j : Fin 3) {v z u : ℂ} (hu : ‖u‖ = 
     rw [hd0]
     nlinarith
   have hc := hasDerivAt_canonForm hdd hden
-  have hm := norm_mob_lt_one hv hz
+  have hm := Complex.norm_diskMoebius_lt_one hv hz
   have hm2 : 0 < 1 - normSq (Complex.diskMoebius v z) := by
     have := normSq_lt_one_of_norm_lt hm
     linarith
   have hq : 1 - conj (Complex.diskMoebius v (vtx σ j)) * Complex.diskMoebius v z ≠ 0 :=
-    one_sub_conj_mul_ne_zero (norm_mob_lt_one hv ha) hm
+    one_sub_conj_mul_ne_zero (Complex.norm_diskMoebius_lt_one hv ha) hm
   have hN : 0 < normSq (1 - conj (Complex.diskMoebius v (vtx σ j)) * Complex.diskMoebius v z) := normSq_pos.2 hq
   have hmz : 0 < ‖Complex.diskMoebius (vtx σ j) z‖ := norm_pos_iff.2 hne'
   refine ⟨(1 - tau σ j ^ 2) / (1 - hd σ j z * tau σ j) ^ 2 * s *

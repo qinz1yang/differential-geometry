@@ -97,8 +97,7 @@ theorem euclideanArea_le_liminf {u : ℂ → E} {v : ℕ → ℂ → E} {s : Set
 
 section Disk
 
-local instance : IsFiniteMeasure (volume.restrict (Metric.closedBall (0 : ℂ) 1)) :=
-  isFiniteMeasure_restrict.mpr (isCompact_closedBall (0 : ℂ) 1).measure_lt_top.ne
+attribute [local instance] DifferentialGeometry.Geometry.instIsFiniteMeasureComplexRestrictVolumeClosedBallOfNatReal_differentialGeometry
 
 theorem euclideanDiskArea_le_of_tendsto_fderiv {u : closedDisk → E} {v : ℕ → closedDisk → E}
     {a : ℝ}

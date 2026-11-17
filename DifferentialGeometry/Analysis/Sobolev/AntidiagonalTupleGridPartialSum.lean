@@ -81,7 +81,7 @@ lemma antidiagonalTupleGridPartialSum_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 �
     _ ≤ ∑ k2 ∈ Finset.range m2, (Combinatorics.compositionGridCount k1 * Combinatorics.compositionGridCount k2) *
           antidiagonalTupleGridPartialSum b m3 := by
         refine Finset.sum_le_sum fun k2 hk2 => ?_
-        refine le_trans (antidiagonalTupleGrid_mul_le b hb k1 k2) ?_
+        refine le_trans (compositionGrid_mul_le b hb k1 k2) ?_
         refine mul_le_mul_of_nonneg_left ?_
           (mul_nonneg (antidiagonalTupleGridCount_nonneg k1) (antidiagonalTupleGridCount_nonneg k2))
         refine antidiagonalTupleGrid_le_partialSum b hb ?_

@@ -1735,19 +1735,6 @@ def contractKeptDiffeomorph (j : Fin Sᶜ.card) :
               T.ContractCut S hext hk → T.cutCarrier.Carrier) y) := h
     exact h2.comp contMDiff_subtype_val
 
-theorem contractKeptLift_injective :
-    Function.Injective (T.contractLiftSide S hext hk hconn) := by
-  rintro (k | k | e) (k' | k' | e') h <;>
-    simp only [contractLiftSide, reduceCtorEq, Sum.inl.injEq, Sum.inr.injEq] at h
-  · obtain rfl : k = k' :=
-      (Fintype.equivFin (T.NonInternal S)).symm.injective (Subtype.ext h)
-    rfl
-  · obtain rfl : k = k' :=
-      (Fintype.equivFin (T.NonInternal S)).symm.injective (Subtype.ext h)
-    rfl
-  · obtain rfl : e = e' := Sum.inr_injective h
-    rfl
-
 theorem castSucc_subIndexOf_eq_iff {j : Fin Sᶜ.card} {i : Fin T.components.count} (hi : i ∉ S) :
     (T.subIndexOf Sᶜ (Finset.mem_compl.mpr hi)).castSucc = j.castSucc ↔ i = T.subIndex Sᶜ j := by
   constructor
@@ -1783,7 +1770,7 @@ theorem card_contract_ownedSide_kept (j : Fin Sᶜ.card) :
   refine Fintype.card_congr (Equiv.ofBijective (fun s => ⟨T.contractLiftSide S hext hk hconn s.val,
     (T.contract_sidePiece_eq_keptIndex_iff S hext hk hconn j s.val).mp s.property⟩) ⟨?_, ?_⟩)
   · intro a b h
-    exact Subtype.ext (T.contractKeptLift_injective S hext hk hconn (congrArg Subtype.val h))
+    exact Subtype.ext (T.contractLiftSide_injective S hext hk hconn (congrArg Subtype.val h))
   · rintro ⟨s, hs⟩
     rcases s with k | k | e
     · have hk' : ¬(T.leftPiece k ∈ S ∧ T.rightPiece k ∈ S) := fun h => hjS (hs ▸ h.1)

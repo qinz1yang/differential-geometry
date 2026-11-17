@@ -320,8 +320,8 @@ theorem tau_mem (j : Fin 3) : 0 < tau σ j ∧ tau σ j < 1 := by
 
 theorem hd_lt_one (j : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) : hd σ j z < 1 := by
   fin_cases j
-  · exact norm_mob_lt_one (norm_vertexOne_lt_one h) hz
-  · exact norm_mob_lt_one (norm_vertexTwo_lt_one h) hz
+  · exact Complex.norm_diskMoebius_lt_one (norm_vertexOne_lt_one h) hz
+  · exact Complex.norm_diskMoebius_lt_one (norm_vertexTwo_lt_one h) hz
   · exact hz
 
 omit h in
@@ -349,7 +349,7 @@ theorem norm_mob_vertexOne_eq (z : ℂ) :
   have hu : ‖exp ((σ.θ₃ : ℂ) * I)‖ = 1 := _root_.Complex.norm_exp_ofReal_mul_I _
   have ez : z = exp ((σ.θ₃ : ℂ) * I) * (exp (-((σ.θ₃ : ℂ) * I)) * z) := by
     rw [← mul_assoc, Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
-  conv_lhs => rw [vertexOne_eq, mul_comm, ez, mob_mul_mul hu, norm_mul, hu, one_mul]
+  conv_lhs => rw [σ.vertexOne_eq_ray, mul_comm, ez, Complex.diskMoebius_mul_mul hu, norm_mul, hu, one_mul]
 
 theorem canon_add_canon_zero_three {z : ℂ} (hz : z ∈ domZeroThree σ) :
     canon σ 1 z + canon σ 2 z = σ.wallSide 0 z ^ 2 * cofZeroThree σ z := by
@@ -431,7 +431,7 @@ theorem mem_domZeroThree {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h2 :
         have := mul_pos (mul_pos (Geometry.Euclidean.EuclidShape.sin_pos_aux (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ))
           (show 0 < z.re - CompactShape.sideTanTwo σ by linarith)) this
         nlinarith
-      · exact h2 (by rw [hx, vertexTwo_eq, hc])
+      · exact h2 (by rw [hx, σ.vertexTwo_eq_real, hc])
     · exact Or.inl hi
 
 theorem mem_domOneThree {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h1 : z ≠ σ.vertexOne) :
@@ -482,7 +482,7 @@ theorem mem_domOneThree {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h1 : 
         have a2 := mul_pos (mul_pos (mul_pos (sideTwoThree_pos h)
           (Geometry.Euclidean.EuclidShape.sin_pos_aux (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ))) (show 0 < W.re - CompactShape.sideTanOne σ by linarith)) a1
         nlinarith
-      · exact h1 (by rw [ez, hx, vertexOne_eq, hc, mul_comm])
+      · exact h1 (by rw [ez, hx, σ.vertexOne_eq_ray, hc, mul_comm])
     · exact Or.inl hi
 
 theorem rotTwo_injOn {z w : ℂ} (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) (e : σ.rotTwo z = σ.rotTwo w) :

@@ -140,7 +140,7 @@ theorem mob_hypArc (φ : ℝ) : Complex.diskMoebius v (hypArc v u ϖ φ) = u * (
     (one_add_conj_mul_ne_zero hv (norm_hypArc_arg hu hϖ0 hϖ1 φ))
 
 theorem norm_hypArc_lt_one (φ : ℝ) : ‖hypArc v u ϖ φ‖ < 1 := by
-  have h := norm_mob_lt_one (a := -v) (by rwa [norm_neg]) (norm_hypArc_arg hu hϖ0 hϖ1 φ)
+  have h := Complex.norm_diskMoebius_lt_one (a := -v) (by rwa [norm_neg]) (norm_hypArc_arg hu hϖ0 hϖ1 φ)
   unfold hypArc mobInv
   rw [Complex.diskMoebius] at h
   simpa [sub_neg_eq_add] using h

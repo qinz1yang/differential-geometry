@@ -533,17 +533,11 @@ theorem circleHom_pantsRetractionLeft_right (y : pantsRight) (a : FundamentalGro
   rw [hp] at hn ⊢
   exact div_pos (by linarith) hn
 
-theorem coe_pantsQuarter : (circleI : ℂ) = Complex.I := by
-  unfold circleI
-  rw [Circle.coe_exp]
-  push_cast
-  exact Complex.exp_pi_div_two_mul_I
-
 def pantsOuter : C(Circle, PantsPlane) := (pantsCircle 0).comp (circleRotate circleI)
 
 theorem coe_pantsOuter (t : Circle) : ((pantsOuter t : PantsPlane) : ℂ) = 3 * Complex.I * t := by
   change planarCircleMap 3 0 (circleI * t) = _
-  simp [planarCircleMap, planarCenter, planarRadius, coe_pantsQuarter]
+  simp [planarCircleMap, planarCenter, planarRadius, coe_circleI]
   ring
 
 theorem re_pantsOuter_one : ((pantsOuter 1 : PantsPlane) : ℂ).re = 0 := by

@@ -48,7 +48,7 @@ structure BoundaryStageChainWithBounds {S : BoundarySupply K A β βd εN Λ w �
     ‖mvfderiv W.model S.boundaryOriginalMap p v‖ ≤ bder * Real.sqrt (g.inner p v v)
 
 theorem boundaryDerivBound_nonneg : 0 ≤ boundaryDerivBound := by
-  have := one_le_boundaryProfileBound
+  have := one_le_bmConst
   unfold boundaryDerivBound
   positivity
 

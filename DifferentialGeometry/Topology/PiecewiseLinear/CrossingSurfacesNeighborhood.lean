@@ -31,7 +31,7 @@ theorem IsPLCellOn.exists_boundary_annular_neighborhood {M : Type*}
   obtain ⟨Q, r, v, hr, hv, hSimage, hB⟩ := hS
   have hQ : IsPLBall 3 Q := ⟨r, hr⟩
   have hfront : frontier Q ⊆ Q := hQ.isPolyhedron.isClosed.frontier_subset
-  rw [hr.image_stdSimplexBoundary_eq_frontier] at hB
+  rw [hr.image_stdSimplexBoundary] at hB
   have hJP : J ⊆ v '' Q := hJB.trans (hB ▸ image_mono hfront)
   let C := Function.invFunOn v Q '' J
   have hC : IsPLSphere 1 C := hv.isPLSphere_invFunOn_image hJ hJP

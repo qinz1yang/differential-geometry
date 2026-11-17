@@ -26,7 +26,7 @@ theorem IsPLHomeomorphOn.subset_convex_of_boundary_subset_of_subset_affineSubspa
   obtain ⟨A, B, hA, hBA⟩ := exists_isPLHomeomorphOn_affine_of_subset_affineSubspace
     (F := EuclideanSpace ℝ (Fin (n + 1))) hD.isPolyhedron s (hD.nonempty.mono hDs)
     (by simpa only [finrank_euclideanSpace, Fintype.card_fin] using hs) hDs
-  have hfront := (hq.trans hA).image_stdSimplexBoundary_eq_frontier
+  have hfront := (hq.trans hA).image_stdSimplexBoundary
   have htarget : frontier (A '' D) ⊆ B ⁻¹' W := by
     rw [← hfront]
     rintro y ⟨x, hx, rfl⟩

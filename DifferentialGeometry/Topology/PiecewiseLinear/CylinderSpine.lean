@@ -24,7 +24,7 @@ theorem IsCylindricalDiagram.isSpine_of_eq_ends
     IsSpine S (f '' ({a} ×ˢ Icc (0 : ℝ) 1)) := by
   obtain ⟨r, hr⟩ := hP
   have hcell := hr.isTopologicalCellWithInterior
-  rw [hr.image_stdSimplexBoundary_eq_frontier, self_sdiff_frontier] at hcell
+  rw [hr.image_stdSimplexBoundary, self_sdiff_frontier] at hcell
   obtain ⟨d, hd⟩ := hcell
   rw [hd] at ha
   obtain ⟨b, ⟨u, hu, hdu⟩, hba⟩ := ha

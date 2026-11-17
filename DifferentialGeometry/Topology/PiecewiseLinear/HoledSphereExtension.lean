@@ -79,7 +79,7 @@ theorem IsPLSphere.exists_holed_chart {ι : Type*} {S : Set E} (hS : IsPLSphere 
   have hfront : (v ∘ Function.invFunOn u (Convexity.StdSimplex.coordinateSet ℝ (Fin 3))) ''
       (q i₀ '' stdSimplexBoundary 2) = frontier Δ := by
     rw [← hubd, image_comp, hu.bijOn.injOn.invFunOn_image hbd]
-    exact hv.image_stdSimplexBoundary_eq_frontier (n := 1)
+    exact hv.image_stdSimplexBoundary (n := 1)
   have hc₀C : q i₀ '' stdSimplexBoundary 2 ⊆ C := by
     rintro _ ⟨y, hy, rfl⟩
     exact ⟨hDS i₀ ((hq i₀).bijOn.mapsTo hy.1), fun h => h.2 ⟨y, hy, rfl⟩⟩
@@ -100,7 +100,7 @@ theorem IsPLSphere.exists_holed_chart {ι : Type*} {S : Set E} (hS : IsPLSphere 
     have hyx' := hχ.bijOn.injOn (hc₀C hy) (hDiC hx) hyx
     obtain ⟨z, hz, rfl⟩ := hy
     exact disjoint_left.mp (hdis hi) hx (hyx' ▸ (hq i₀).bijOn.mapsTo hz.1)
-  · have h := ((hq i).trans hχi).image_stdSimplexBoundary_eq_frontier (n := 1)
+  · have h := ((hq i).trans hχi).image_stdSimplexBoundary (n := 1)
     rwa [image_comp] at h
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] in

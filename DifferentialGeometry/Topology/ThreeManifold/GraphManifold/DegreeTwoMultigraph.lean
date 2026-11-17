@@ -33,9 +33,6 @@ open DifferentialGeometry.Topology.Combinatorics.DegreeTwoMultigraph (dartFlip_d
 private theorem dartFlip_dartFlip_gen (d : Ed × Bool) : dartFlip (dartFlip d) = d :=
   dartFlip_dartFlip d
 
-theorem dartFlip_dartFlip (d : Ed × Bool) : dartFlip (dartFlip d) = d :=
-  dartFlip_dartFlip_gen d
-
 private theorem dartFlip_ne_gen (d : Ed × Bool) : dartFlip d ≠ d :=
   dartFlip_ne d
 
@@ -67,11 +64,6 @@ private theorem exists_dartOther_gen (d : Ed × Bool) :
   exists_dartOther src tgt hdeg d
 
 include hdeg in
-theorem exists_dartOther (d : Ed × Bool) :
-    ∃ d', d' ≠ d ∧ dartHead src tgt d' = dartHead src tgt d :=
-  exists_dartOther_gen src tgt hdeg d
-
-include hdeg in
 private theorem eq_of_ne_of_dartHead_eq_gen {d a b : Ed × Bool} (ha : a ≠ d) (hb : b ≠ d)
     (ha' : dartHead src tgt a = dartHead src tgt d) (hb' : dartHead src tgt b = dartHead src tgt d) :
     a = b :=
@@ -85,7 +77,7 @@ theorem eq_of_ne_of_dartHead_eq {d a b : Ed × Bool} (ha : a ≠ d) (hb : b ≠ 
 
 end
 
-def dartOther (d : Ed × Bool) : Ed × Bool := Classical.choose (exists_dartOther src tgt hdeg d)
+def dartOther (d : Ed × Bool) : Ed × Bool := Classical.choose (DifferentialGeometry.Topology.Combinatorics.DegreeTwoMultigraph.exists_dartOther src tgt hdeg d)
 
 section
 

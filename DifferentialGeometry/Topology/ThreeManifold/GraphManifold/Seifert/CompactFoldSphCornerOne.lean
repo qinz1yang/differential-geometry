@@ -167,7 +167,7 @@ theorem rotOne_refl_two_sph {z : ℂ} (hz : z ∈ σ.reflChart 2)
 
 theorem contDiffAt_sphLensSwitch (β β' : ℝ) {z : ℂ} (hv2 : 1 + σ.vertexTwo * z ≠ 0) :
     ContDiffAt ℝ ∞ (σ.sphLensSwitch β β') z :=
-  (contDiff_coneStep β β').contDiffAt.comp z (contDiffAt_sphSideTwo hs hv2)
+  (Analysis.Parabolic.Energy.contDiff_timeCutoff β β').contDiffAt.comp z (contDiffAt_sphSideTwo hs hv2)
 
 theorem contDiffAt_norm_rotOne {z : ℂ} (hv1 : 1 + conj σ.vertexOne * z ≠ 0)
     (hne : σ.rotOne z ≠ 0) : ContDiffAt ℝ ∞ (fun u => ‖σ.rotOne u‖) z :=
@@ -184,7 +184,7 @@ theorem contDiffAt_sphAngleCornerOne (a b β β' : ℝ) {z : ℂ} (hz1 : z ∈ �
     ContDiffAt ℝ ∞ (σ.sphAngleCornerOne a b β β') z := by
   have hv1 : 1 + conj σ.vertexOne * z ≠ 0 := hz2.2.1
   have hτ : ContDiffAt ℝ ∞ (fun u => Analysis.Parabolic.Energy.timeCutoff a b ‖σ.rotOne u‖) z :=
-    (contDiff_coneStep a b).contDiffAt.comp z
+    (Analysis.Parabolic.Energy.contDiff_timeCutoff a b).contDiffAt.comp z
       (contDiffAt_norm_rotOne hs hv1 (rotOne_ne_zero_of_domOne hs hz1))
   have hsw := contDiffAt_sphLensSwitch hs β β' hz2.1
   exact ((contDiffAt_const.sub hτ).mul (contDiffAt_const.mul
@@ -196,8 +196,8 @@ omit hs in
 theorem contDiff_sphInnerRadial_at (p : ℕ) (a b : ℝ) {τ x : ℝ} (h : 1 + x * τ ≠ 0) :
     ContDiffAt ℝ ∞ (sphInnerRadial p a b τ) x := by
   unfold sphInnerRadial
-  exact (((contDiffAt_const.sub (contDiff_coneStep a b).contDiffAt).mul
-    (contDiffAt_id.pow p)).div_const _).add ((contDiff_coneStep a b).contDiffAt.mul
+  exact (((contDiffAt_const.sub (Analysis.Parabolic.Energy.contDiff_timeCutoff a b).contDiffAt).mul
+    (contDiffAt_id.pow p)).div_const _).add ((Analysis.Parabolic.Energy.contDiff_timeCutoff a b).contDiffAt.mul
       (contDiffAt_const.add (contDiffAt_const.mul (contDiffAt_sphCanonF h))))
 
 theorem contDiffAt_sphCornerOne (a b β β' : ℝ) {z : ℂ} (hz1 : z ∈ σ.sphDomOne)

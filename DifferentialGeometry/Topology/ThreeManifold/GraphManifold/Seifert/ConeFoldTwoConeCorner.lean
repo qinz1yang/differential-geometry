@@ -166,10 +166,10 @@ theorem contDiffAt_angleConeC (hθ : 0 < σ.θ₂) (p : ℕ) (a b φa φb : ℝ)
     (hz1 : z ∈ σ.domOne) (hz2 : z ∈ σ.domTwoC) :
     ContDiffAt ℝ ∞ (σ.angleConeC p a b φa φb) z := by
   have hτ : ContDiffAt ℝ ∞ (fun u => Analysis.Parabolic.Energy.timeCutoff a b (σ.etaOne u)) z :=
-    (contDiff_coneStep a b).contDiffAt.comp z (σ.contDiffAt_etaOne hz1)
+    (Analysis.Parabolic.Energy.contDiff_timeCutoff a b).contDiffAt.comp z (σ.contDiffAt_etaOne hz1)
   have hφ := σ.contDiffAt_discAngle hz1
   have hl : ContDiffAt ℝ ∞ (σ.coneLambda φa φb) z :=
-    (contDiff_coneStep φa φb).contDiffAt.comp z hφ
+    (Analysis.Parabolic.Energy.contDiff_timeCutoff φa φb).contDiffAt.comp z hφ
   have hB : ContDiffAt ℝ ∞ (σ.angleConeBlendC φa φb) z :=
     ((contDiffAt_const.sub hl).mul (σ.contDiffAt_angleOneCone hz1)).add
       (hl.mul (σ.contDiffAt_angleTwoConeC hθ hz2))

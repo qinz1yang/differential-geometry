@@ -39,14 +39,14 @@ theorem sphMoebInv_near {a : ℂ} {ε : ℝ} (hε : 0 < ε) :
 theorem chartOne_of_apexDisc {z : ℂ} {ρ : ℝ} (hz : z ∈ σ.apexDisc σ.vertexOne ρ) :
     1 + conj σ.vertexOne * z ≠ 0 ∧ ‖σ.rotOne z‖ < ρ := by
   obtain ⟨h1, h2⟩ := hz
-  rw [eps_sph hs] at h1
+  rw [σ.eps_of_sph hs] at h1
   refine ⟨by convert h1 using 1; push_cast; ring, ?_⟩
   rwa [norm_rotOne_sph hs, ← disc_sph hs]
 
 theorem chartTwo_of_apexDisc {z : ℂ} {ρ : ℝ} (hz : z ∈ σ.apexDisc σ.vertexTwo ρ) :
     1 + conj σ.vertexTwo * z ≠ 0 ∧ ‖σ.rotTwo z‖ < ρ := by
   obtain ⟨h1, h2⟩ := hz
-  rw [eps_sph hs] at h1
+  rw [σ.eps_of_sph hs] at h1
   refine ⟨by convert h1 using 1; push_cast; ring, ?_⟩
   rwa [norm_rotTwo_sph hs, ← disc_sph hs]
 

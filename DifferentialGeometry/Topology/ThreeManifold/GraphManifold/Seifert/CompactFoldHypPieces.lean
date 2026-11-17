@@ -224,10 +224,10 @@ theorem g_lt_hd_of_outer {z : ℂ} (hz : ‖z‖ < (hypLayout σ).g₃) :
   have m2 := tauMin_le_two (σ := σ)
   have e1 : hd σ 0 z = ‖Complex.diskMoebius (CompactShape.sideTanOne σ : ℂ) (exp (-((σ.θ₃ : ℂ) * I)) * z)‖ := by
     have hu : ‖exp ((σ.θ₃ : ℂ) * I)‖ = 1 := _root_.Complex.norm_exp_ofReal_mul_I _
-    have := mob_mul_mul hu (CompactShape.sideTanOne σ : ℂ) (exp (-((σ.θ₃ : ℂ) * I)) * z)
+    have := Complex.diskMoebius_mul_mul hu (CompactShape.sideTanOne σ : ℂ) (exp (-((σ.θ₃ : ℂ) * I)) * z)
     rw [← mul_assoc, Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg, one_mul, mul_comm (exp _)] at this
     change ‖Complex.diskMoebius σ.vertexOne z‖ = _
-    rw [vertexOne_eq, this, norm_mul, hu, one_mul]
+    rw [σ.vertexOne_eq_ray, this, norm_mul, hu, one_mul]
   have e0 : hd σ 1 z = ‖Complex.diskMoebius (CompactShape.sideTanTwo σ : ℂ) z‖ := rfl
   have n1 : ‖exp (-((σ.θ₃ : ℂ) * I)) * z‖ = ‖z‖ := by
     rw [norm_mul, norm_exp_neg_mul_I, one_mul]

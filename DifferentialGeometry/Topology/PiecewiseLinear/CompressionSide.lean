@@ -211,7 +211,7 @@ theorem exists_compressionSide {P V D E E' F O : Set E3} {q : (Fin 3 → ℝ) �
       (by rw [hqBC, hq'J])
   obtain ⟨f, hf⟩ := hEpl
   have hffr : f '' stdSimplexBoundary 2 = frontier Epl :=
-    hf.image_stdSimplexBoundary_eq_frontier (n := 1)
+    hf.image_stdSimplexBoundary (n := 1)
   have hqhC : qh '' stdSimplexBoundary 2 = C := hqhJ
   have hβfr : β '' frontier Epl = C := by
     rw [← hffr, image_image, ← hqhC]

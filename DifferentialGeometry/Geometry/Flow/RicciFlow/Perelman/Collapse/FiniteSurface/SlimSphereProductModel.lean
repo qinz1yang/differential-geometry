@@ -42,8 +42,7 @@ local instance threeRiemannianApp : IsRiemannianManifold (𝓡 3) C :=
 local instance threeContinuousApp : IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 3))
     (fun x : C => TangentSpace (𝓡 3) x) :=
   Bundle.instIsContinuousRiemannianBundle (slimSphereThreeMetric.toContinuousRiemannianMetric)
-local instance : SigmaCompactSpace C :=
-  sphereCylinderRechartDiffeomorph.symm.toHomeomorph.isClosedEmbedding.sigmaCompactSpace
+attribute [local instance] DifferentialGeometry.Geometry.Collapse.instSigmaCompactSpaceSphereCylinderRechart
 local instance threeCompleteApp : CompleteSpace C :=
   (RiemannianMetricComplete.pullbackCross slimSphereMetric
     sphereCylinderRechartDiffeomorph.symm

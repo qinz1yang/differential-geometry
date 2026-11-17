@@ -64,7 +64,7 @@ theorem IsPLHomeomorphInto.invFunOn_disk_filling_data {M : Type*}
   obtain ⟨d, hd, hdB⟩ := hD.exists_isPLHomeomorphOn_invFunOn hu hDP
   obtain ⟨f, hf, -⟩ := hF.exists_isPLHomeomorphOn_invFunOn hu hFP
   have hCfront : frontier (τ '' C) = (τ '' D) ∪ (τ '' F) := by
-    rw [← hc.image_stdSimplexBoundary_eq_frontier, ← hcB, image_union]
+    rw [← hc.image_stdSimplexBoundary, ← hcB, image_union]
   have hmeet' : (τ '' Ab) ∩ (τ '' C) = τ '' F := by
     rw [← hτi.image_inter hAbP hCP, hmeet]
   have htrace' : (τ '' D) ∩ (τ '' Ab) = τ '' J := by

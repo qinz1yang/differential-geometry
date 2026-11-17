@@ -62,7 +62,7 @@ theorem hypGauge_vertexTwo_conj {w : ℂ} (hw : ‖w‖ < 1) :
 omit h in
 theorem conj_vertexOne_mul_exp :
     conj σ.vertexOne * exp (2 * (σ.θ₃ : ℂ) * I) = σ.vertexOne := by
-  rw [HypFold.vertexOne_eq, map_mul, Complex.conj_ofReal, ← Complex.exp_conj, mul_assoc,
+  rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.vertexOne_eq_ray, map_mul, Complex.conj_ofReal, ← Complex.exp_conj, mul_assoc,
     ← Complex.exp_add]
   congr 2
   simp only [map_mul, Complex.conj_ofReal, conj_I]
@@ -76,7 +76,7 @@ theorem hypGauge_vertexOne_refl_one {w : ℂ} (hw : ‖w‖ < 1) :
 
 omit h in
 theorem vertexTwo_real : ((σ.vertexTwo.re : ℝ) : ℂ) = σ.vertexTwo := by
-  rw [HypFold.vertexTwo_eq, ofReal_re]
+  rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.vertexTwo_eq_real, ofReal_re]
 
 theorem one_sub_mul_eq_mob {z : ℂ} (hz : ‖z‖ < 1) :
     (1 - conj σ.vertexOne * z) * (1 - σ.vertexTwo ^ 2) =
@@ -210,7 +210,7 @@ theorem continuousAt_refl_two {z : ℂ} (hz : ‖z‖ < 1) : ContinuousAt (σ.re
   have hw : ‖exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (Complex.diskMoebius σ.vertexTwo z)‖ < 1 := by
     rw [norm_mul, Complex.norm_conj, show -(2 * (σ.θ₂ : ℂ) * I) = ((-(2 * σ.θ₂) : ℝ) : ℂ) * I by
       push_cast; ring, _root_.Complex.norm_exp_ofReal_mul_I, one_mul]
-    exact HypFold.norm_mob_lt_one hξ hz
+    exact Complex.norm_diskMoebius_lt_one hξ hz
   have h3 : ContinuousAt (Complex.diskMoebius (-σ.vertexTwo))
       (exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (Complex.diskMoebius σ.vertexTwo z)) :=
     (HypFold.contDiffAt_mob (HypFold.one_sub_conj_mul_ne_zero (by rwa [norm_neg]) hw)).continuousAt

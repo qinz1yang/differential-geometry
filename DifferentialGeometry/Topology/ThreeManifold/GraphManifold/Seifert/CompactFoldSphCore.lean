@@ -182,7 +182,7 @@ theorem segment_mem_sphChartRegion (ht : 0 ≤ σ.sphTOneTwo) {a b : ℂ}
   · rw [sphChartSideOne_segment]
     have hseg := segment_nonneg_sph h0 h1 ha.2.2 hb.2.2
     have hk : 0 ≤ Real.sin σ.θ₁ * σ.sphTOneTwo * (s * (1 - s)) * ‖b - a‖ ^ 2 :=
-      mul_nonneg (mul_nonneg (mul_nonneg σ.sin_θ₁_pos_sph.le ht)
+      mul_nonneg (mul_nonneg (mul_nonneg σ.sin_θ₁_pos.le ht)
         (mul_nonneg h0 (sub_nonneg.2 h1))) (sq_nonneg _)
     linarith only [hseg, hk]
 
@@ -319,7 +319,7 @@ theorem sphApexOne_bounds {z : ℂ} (hz : z ∈ σ.triangle) :
   by_cases h0 : σ.rotOne z = 0
   · rw [sphApexOne, h0, zero_pow (by have := σ.two_le_p₁; omega)]
     simp
-  obtain ⟨hψ, d0, d1⟩ := discAngle_mem_Icc_sph σ.θ₁_pos_sph σ.θ₁_le_sph h0
+  obtain ⟨hψ, d0, d1⟩ := discAngle_mem_Icc_sph σ.θ₁_pos σ.θ₁_le h0
     (sector_rotOne_sph hs hz)
   rw [sphApexOne, show (3 / 2 : ℂ) = ((3 / 2 : ℝ) : ℂ) by push_cast; ring,
     im_apex_eq_sph _ hψ]
@@ -329,7 +329,7 @@ theorem sphApexOne_bounds {z : ℂ} (hz : z ∈ σ.triangle) :
 
 theorem im_sphApexOne_pos {z : ℂ} (hz : z ∈ σ.triangle) (hpos : ∀ i, 0 < σ.wallSide i z) :
     0 < (σ.sphApexOne z).im := by
-  obtain ⟨hψ, d0, d1⟩ := discAngle_mem_Ioo_sph σ.θ₁_pos_sph σ.θ₁_le_sph
+  obtain ⟨hψ, d0, d1⟩ := discAngle_mem_Ioo_sph σ.θ₁_pos σ.θ₁_le
     (sector_rotOne_pos_sph hs hz hpos)
   have hne : σ.rotOne z ≠ 0 := Seifert.ne_zero_of_pos_norm_add_re_sph hψ
   rw [sphApexOne, show (3 / 2 : ℂ) = ((3 / 2 : ℝ) : ℂ) by push_cast; ring,
@@ -346,7 +346,7 @@ theorem sphApexTwo_bounds {z : ℂ} (hz : z ∈ σ.triangle) :
   by_cases h0 : σ.rotTwo z = 0
   · rw [sphApexTwo, h0, zero_pow (by have := σ.two_le_p₂; omega)]
     simp
-  obtain ⟨hψ, d0, d1⟩ := discAngle_mem_Icc_sph σ.θ₂_pos_sph σ.θ₂_le_sph h0
+  obtain ⟨hψ, d0, d1⟩ := discAngle_mem_Icc_sph σ.θ₂_pos σ.θ₂_le h0
     (sector_rotTwo_sph hs hz)
   rw [sphApexTwo, show (-(3 / 2) : ℂ) = ((-(3 / 2) : ℝ) : ℂ) by push_cast; ring,
     im_apex_eq_sph _ hψ]
@@ -356,7 +356,7 @@ theorem sphApexTwo_bounds {z : ℂ} (hz : z ∈ σ.triangle) :
 
 theorem im_sphApexTwo_pos {z : ℂ} (hz : z ∈ σ.triangle) (hpos : ∀ i, 0 < σ.wallSide i z) :
     0 < (σ.sphApexTwo z).im := by
-  obtain ⟨hψ, d0, d1⟩ := discAngle_mem_Ioo_sph σ.θ₂_pos_sph σ.θ₂_le_sph
+  obtain ⟨hψ, d0, d1⟩ := discAngle_mem_Ioo_sph σ.θ₂_pos σ.θ₂_le
     (sector_rotTwo_pos_sph hs hz hpos)
   have hne : σ.rotTwo z ≠ 0 := Seifert.ne_zero_of_pos_norm_add_re_sph hψ
   rw [sphApexTwo, show (-(3 / 2) : ℂ) = ((-(3 / 2) : ℝ) : ℂ) by push_cast; ring,
@@ -371,7 +371,7 @@ theorem outerGerm_bounds_sph {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) :
   have hn := norm_le_one_of_mem_sph hs hz
   have hp1 : ‖z‖ ^ σ.p₃ ≤ 1 := pow_le_one₀ (norm_nonneg z) hn
   have hp0 : 0 < ‖z‖ ^ σ.p₃ := pow_pos (norm_pos_iff.2 h0) _
-  obtain ⟨hψ, d0, d1⟩ := discAngle_mem_Icc_sph σ.θ₃_pos_sph σ.θ₃_le_sph h0
+  obtain ⟨hψ, d0, d1⟩ := discAngle_mem_Icc_sph σ.θ₃_pos σ.θ₃_le h0
     (sector_three_sph hs hz)
   have hb := DifferentialGeometry.Topology.ThreeManifold.Seifert.mul_mem_angle_sphInj σ.θ₃_mul d0 d1
   refine ⟨?_, ?_⟩
@@ -383,7 +383,7 @@ theorem outerGerm_bounds_sph {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) :
 theorem im_outerGerm_pos_sph {z : ℂ} (hz : z ∈ σ.triangle) (hpos : ∀ i, 0 < σ.wallSide i z) :
     0 < (compactOuterGerm σ.p₃ z).im := by
   have hn := norm_le_one_of_mem_sph hs hz
-  obtain ⟨hψ, d0, d1⟩ := discAngle_mem_Ioo_sph σ.θ₃_pos_sph σ.θ₃_le_sph
+  obtain ⟨hψ, d0, d1⟩ := discAngle_mem_Ioo_sph σ.θ₃_pos σ.θ₃_le
     (sector_three_pos_sph hpos)
   have hp1 : ‖z‖ ^ σ.p₃ ≤ 1 := pow_le_one₀ (norm_nonneg z) hn
   have hb := mul_mem_Ioo_sph (by have := σ.two_le_p₃; omega) σ.θ₃_mul d0 d1
@@ -394,7 +394,7 @@ theorem sphAngleCornerOne_mem_Icc (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.tr
     (h1 : z ≠ σ.vertexOne) (h2 : z ≠ σ.vertexTwo) :
     0 ≤ σ.sphAngleCornerOne a b β β' z ∧ σ.sphAngleCornerOne a b β β' z ≤ Real.pi := by
   have hv1 := one_add_conj_vertexOne_ne_sph hs hz
-  obtain ⟨-, d0, d1⟩ := discAngle_mem_Icc_sph σ.θ₁_pos_sph σ.θ₁_le_sph
+  obtain ⟨-, d0, d1⟩ := discAngle_mem_Icc_sph σ.θ₁_pos σ.θ₁_le
     (rotOne_ne_zero_sph hs hv1 h1) (sector_rotOne_sph hs hz)
   have hb := DifferentialGeometry.Topology.ThreeManifold.Seifert.mul_mem_angle_sphInj σ.θ₁_mul_sph d0 d1
   have r1 := re_add_nonneg_sph (norm_sphBridgeOne hs (mem_sphDomOne hs hz h0 h1)).2
@@ -410,7 +410,7 @@ theorem sphAngleCornerOne_mem_Ioo (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.tr
     (hpos : ∀ i, 0 < σ.wallSide i z) :
     0 < σ.sphAngleCornerOne a b β β' z ∧ σ.sphAngleCornerOne a b β β' z < Real.pi := by
   obtain ⟨h0, h1, h2⟩ := ne_vertices_of_pos_sph hs hpos
-  obtain ⟨-, d0, d1⟩ := discAngle_mem_Ioo_sph σ.θ₁_pos_sph σ.θ₁_le_sph
+  obtain ⟨-, d0, d1⟩ := discAngle_mem_Ioo_sph σ.θ₁_pos σ.θ₁_le
     (sector_rotOne_pos_sph hs hz hpos)
   have hb := mul_mem_Ioo_sph (by have := σ.two_le_p₁; omega) σ.θ₁_mul_sph d0 d1
   have hd1 := mem_sphDomOne hs hz h0 h1
@@ -432,7 +432,7 @@ theorem sphAngleCornerTwo_mem_Icc (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.tr
     (h1 : z ≠ σ.vertexOne) (h2 : z ≠ σ.vertexTwo) :
     0 ≤ σ.sphAngleCornerTwo a b β β' z ∧ σ.sphAngleCornerTwo a b β β' z ≤ Real.pi := by
   have hv2 := one_add_vertexTwo_ne_sph hs hz
-  obtain ⟨-, d0, d1⟩ := discAngle_mem_Icc_sph σ.θ₂_pos_sph σ.θ₂_le_sph
+  obtain ⟨-, d0, d1⟩ := discAngle_mem_Icc_sph σ.θ₂_pos σ.θ₂_le
     (rotTwo_ne_zero_sph hs hv2 h2) (sector_rotTwo_sph hs hz)
   have hb := DifferentialGeometry.Topology.ThreeManifold.Seifert.mul_mem_angle_sphInj σ.θ₂_mul_sph d0 d1
   have r2 := re_add_nonneg_sph (norm_sphBridgeTwo hs (mem_sphDomTwo hs hz h1 h2)).2
@@ -448,7 +448,7 @@ theorem sphAngleCornerTwo_mem_Ioo (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.tr
     (hpos : ∀ i, 0 < σ.wallSide i z) :
     0 < σ.sphAngleCornerTwo a b β β' z ∧ σ.sphAngleCornerTwo a b β β' z < Real.pi := by
   obtain ⟨h0, h1, h2⟩ := ne_vertices_of_pos_sph hs hpos
-  obtain ⟨-, d0, d1⟩ := discAngle_mem_Ioo_sph σ.θ₂_pos_sph σ.θ₂_le_sph
+  obtain ⟨-, d0, d1⟩ := discAngle_mem_Ioo_sph σ.θ₂_pos σ.θ₂_le
     (sector_rotTwo_pos_sph hs hz hpos)
   have hb := mul_mem_Ioo_sph (by have := σ.two_le_p₂; omega) σ.θ₂_mul_sph d0 d1
   have hd2 := mem_sphDomTwo hs hz h1 h2
@@ -469,7 +469,7 @@ theorem sphAngleCornerTwo_mem_Ioo (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.tr
 theorem sphAngleCornerThree_mem_Icc (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
     (h1 : z ≠ σ.vertexOne) (h2 : z ≠ σ.vertexTwo) :
     0 ≤ σ.sphAngleCornerThree a b w δ z ∧ σ.sphAngleCornerThree a b w δ z ≤ Real.pi := by
-  obtain ⟨-, d0, d1⟩ := discAngle_mem_Icc_sph σ.θ₃_pos_sph σ.θ₃_le_sph h0
+  obtain ⟨-, d0, d1⟩ := discAngle_mem_Icc_sph σ.θ₃_pos σ.θ₃_le h0
     (sector_three_sph hs hz)
   have hb := DifferentialGeometry.Topology.ThreeManifold.Seifert.mul_mem_angle_sphInj σ.θ₃_mul d0 d1
   have hb' : 0 ≤ Real.pi - σ.p₃ * discAngle z ∧ Real.pi - σ.p₃ * discAngle z ≤ Real.pi :=
@@ -486,7 +486,7 @@ theorem sphAngleCornerThree_mem_Ioo (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.tr
     (hpos : ∀ i, 0 < σ.wallSide i z) :
     0 < σ.sphAngleCornerThree a b w δ z ∧ σ.sphAngleCornerThree a b w δ z < Real.pi := by
   obtain ⟨h0, h1, h2⟩ := ne_vertices_of_pos_sph hs hpos
-  obtain ⟨-, d0, d1⟩ := discAngle_mem_Ioo_sph σ.θ₃_pos_sph σ.θ₃_le_sph
+  obtain ⟨-, d0, d1⟩ := discAngle_mem_Ioo_sph σ.θ₃_pos σ.θ₃_le
     (sector_three_pos_sph hpos)
   have hb := mul_mem_Ioo_sph (by have := σ.two_le_p₃; omega) σ.θ₃_mul d0 d1
   have hb' : 0 < Real.pi - σ.p₃ * discAngle z ∧ Real.pi - σ.p₃ * discAngle z < Real.pi :=
@@ -702,14 +702,14 @@ theorem sphChartTwo_dom_of_re {ζ : ℂ} (h1 : 0 ≤ ζ.re) (h2 : 0 ≤ ζ.im) :
     1 - conj σ.vertexTwo * (-exp (-((σ.θ₂ : ℂ) * I)) * ζ) ≠ 0 := by
   have e : 1 - conj σ.vertexTwo * (-exp (-((σ.θ₂ : ℂ) * I)) * ζ) =
       1 + (σ.sideTanTwo : ℂ) * (exp (((-σ.θ₂ : ℝ) : ℂ) * I) * ζ) := by
-    rw [conj_vertexTwo_sph, vertexTwo_eq_sph, exp_neg_ofReal_mul_I_sph]
+    rw [conj_vertexTwo_sph, σ.vertexTwo_eq_real, exp_neg_ofReal_mul_I_sph]
     ring
   rw [e]
   apply one_add_ne_of_re_nonneg_sph
   rw [mul_re, ofReal_re, ofReal_im, zero_mul, sub_zero, mul_re, Complex.exp_ofReal_mul_I_re,
     Complex.exp_ofReal_mul_I_im, Real.cos_neg, Real.sin_neg]
-  have hcos : 0 ≤ Real.cos σ.θ₂ := σ.cos_θ₂_nonneg_sph
-  have hsin : 0 < Real.sin σ.θ₂ := σ.sin_θ₂_pos_sph
+  have hcos : 0 ≤ Real.cos σ.θ₂ := σ.cos_θ₂_nonneg
+  have hsin : 0 < Real.sin σ.θ₂ := σ.sin_θ₂_pos
   have ht23 : 0 < σ.sideTanTwo := tTwoThree_pos_sph hs
   have hre : 0 ≤ Real.cos σ.θ₂ * ζ.re - -Real.sin σ.θ₂ * ζ.im := by
     nlinarith only [hcos, hsin, h1, h2]
@@ -791,7 +791,7 @@ theorem wallSide_zero_chart_sph (z : ℂ) :
 
 omit hs in
 theorem re_nonneg_of_chartRegion_sph {ζ : ℂ} (h : ζ ∈ σ.sphChartRegion) : 0 ≤ ζ.re :=
-  re_nonneg_of_sector_sph σ.θ₂_pos_sph σ.θ₂_le_sph h.1 h.2.1
+  re_nonneg_of_sector_sph σ.θ₂_pos σ.θ₂_le h.1 h.2.1
 
 theorem chartRegion_of_mem_triangle_sph {z : ℂ} (hz : z ∈ σ.triangle) :
     σ.rotTwo z ∈ σ.sphChartRegion := by

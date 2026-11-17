@@ -52,7 +52,7 @@ theorem PLPieceIn.exists_nonsingular_two_cell_of_isPLBall
   · change (T.map ∘ f) '' P = T.map '' D
     rw [image_comp, hf.image_eq]
   · have hfront : p '' stdSimplexBoundary 2 = frontier P :=
-      IsPLHomeomorphOn.image_stdSimplexBoundary_eq_frontier (n := 1) hp
+      IsPLHomeomorphOn.image_stdSimplexBoundary (n := 1) hp
     change Set.range ((T.map ∘ f) ∘ (Subtype.val : frontier P → _)) = _
     rw [range_comp, Subtype.range_coe, ← hfront, image_image, image_image]
     apply Set.EqOn.image_eq

@@ -302,7 +302,7 @@ theorem continuousAt_blendFnC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im) :
 
 theorem contDiffAt_blendWeightC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im)
     (hzv : z ≠ σ.vertexOne) (hzv2 : z ≠ σ.vertexTwo) : ContDiffAt ℝ ∞ σ.blendWeight z :=
-  (contDiff_coneStep _ _).contDiffAt.comp z (σ.contDiffAt_blendFnC hθ hz hzv hzv2)
+  (Analysis.Parabolic.Energy.contDiff_timeCutoff _ _).contDiffAt.comp z (σ.contDiffAt_blendFnC hθ hz hzv hzv2)
 
 theorem continuousAt_etaTwoC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im) :
     ContinuousAt σ.etaTwoC z := by
