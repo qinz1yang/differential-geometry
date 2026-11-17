@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalRegularityFrontier
+public import DifferentialGeometry.Analysis.SpecialFunctions.Pow.ZPow
 
 @[expose] public section
 
@@ -135,31 +136,6 @@ def CurveShorteningRegularityData.unit : CurveShorteningRegularityData where
   radius_pos := zero_lt_one
   radius_le_one := le_refl 1
 
-theorem curveShorteningRegularityData_not_radius_zero :
-    ¬ (∃ r : ℝ, 0 < r ∧ r ≤ (0 : ℝ)) := by
-  exact fun ⟨r, hr, hr0⟩ => absurd hr0 (not_le.mpr hr)
-
-theorem curveShorteningRegularityEstimateStatement_zpow_nonneg {t tstar : ℝ}
-    (h : tstar ≤ t) (m : ℕ) :
-    0 ≤ (t - tstar) ^ (-((m : ℤ) + 1)) :=
-  zpow_nonneg (sub_nonneg.mpr h) _
-
-theorem curveShorteningRegularityEstimateStatement_bound_pos {t tstar : ℝ}
-    {coefficient : ℕ → ℝ} {m : ℕ} (hcoef : 0 < coefficient m) (h : tstar < t) :
-    0 < coefficient m * (t - tstar) ^ (-((m : ℤ) + 1)) := by
-  refine mul_pos hcoef ?_
-  rw [zpow_neg]
-  exact inv_pos.mpr (zpow_pos (sub_pos.mpr h) _)
-
-theorem curveShorteningRegularityEstimateStatement_one_lt_zpow {t tstar : ℝ}
-    (h0 : 0 < t - tstar) (h1 : t - tstar < 1) :
-    1 < (t - tstar) ^ (-(1 : ℤ)) := by
-  rw [zpow_neg_one]
-  have hpos : 0 < (t - tstar)⁻¹ := inv_pos.mpr h0
-  have hmul : (t - tstar) * (t - tstar)⁻¹ < 1 * (t - tstar)⁻¹ :=
-    mul_lt_mul_of_pos_right h1 hpos
-  rwa [mul_inv_cancel₀ (ne_of_gt h0), one_mul] at hmul
-
 def curveShorteningRegularityInputOfEstimate
     (B : RicciBackground (I := I) (M := M) D a b) (L₀ Θ₀ : ℝ)
     (data : CurveShorteningRegularityData)
@@ -176,13 +152,13 @@ def curveShorteningRegularityInputOfEstimate
   curve := fun T hT hTb J hJ c hc hlen hcurv tstar ht r hr hrR hlenr harc m x t htJ hlt hle =>
     le_trans (h.curve T hT hTb J hJ c hc hlen hcurv tstar ht r hr hrR hlenr harc m x t htJ hlt hle)
       (mul_le_mul_of_nonneg_right (le_max_left (data.coefficient m) 1)
-        (curveShorteningRegularityEstimateStatement_zpow_nonneg hlt.le m))
+        (DifferentialGeometry.Analysis.zpow_neg_succ_nonneg hlt.le m))
   product := fun lambda hlambda hlambda_one T hT hTb J hJ c hc hlen hcurv tstar ht r hr hrR hlenr
       harc m x t htJ hlt hle =>
     le_trans (h.product lambda hlambda hlambda_one T hT hTb J hJ c hc hlen hcurv tstar ht r hr hrR
       hlenr harc m x t htJ hlt hle)
       (mul_le_mul_of_nonneg_right (le_max_left (data.coefficient m) 1)
-        (curveShorteningRegularityEstimateStatement_zpow_nonneg hlt.le m))
+        (DifferentialGeometry.Analysis.zpow_neg_succ_nonneg hlt.le m))
 
 theorem curveShorteningRegularityEstimate_of_input
     (B : RicciBackground (I := I) (M := M) D a b) (L₀ Θ₀ : ℝ)

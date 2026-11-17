@@ -572,4 +572,89 @@ theorem q_sub_nonneg {l1 l2 l3 delta epsilon : Real}
 
 end PinchEigen3Unordered
 
+theorem curvatureReactionSumSquares3_eq_zero_iff_of_const_or_two_zero
+    (lambda mu nu : ℝ) :
+    curvatureReactionSumSquares3 lambda mu nu = 0 ↔
+      (lambda = mu ∧ mu = nu) ∨
+        (lambda = 0 ∧ mu = 0) ∨ (lambda = 0 ∧ nu = 0) ∨ (mu = 0 ∧ nu = 0) := by
+  unfold curvatureReactionSumSquares3
+  constructor
+  · intro h
+    have hsum : lambda ^ 2 * (mu - nu) ^ 2 + mu ^ 2 * (lambda - nu) ^ 2 +
+        nu ^ 2 * (lambda - mu) ^ 2 = 0 := by linarith
+    have h12 : lambda * (mu - nu) = 0 := by
+      have hterm : lambda ^ 2 * (mu - nu) ^ 2 = 0 := by
+        nlinarith [sq_nonneg (mu * (lambda - nu)), sq_nonneg (nu * (lambda - mu))]
+      have hself : (lambda * (mu - nu)) * (lambda * (mu - nu)) = 0 := by nlinarith
+      exact mul_self_eq_zero.mp hself
+    have h23 : mu * (lambda - nu) = 0 := by
+      have hterm : mu ^ 2 * (lambda - nu) ^ 2 = 0 := by
+        nlinarith [sq_nonneg (lambda * (mu - nu)), sq_nonneg (nu * (lambda - mu))]
+      have hself : (mu * (lambda - nu)) * (mu * (lambda - nu)) = 0 := by nlinarith
+      exact mul_self_eq_zero.mp hself
+    have h31 : nu * (lambda - mu) = 0 := by
+      have hterm : nu ^ 2 * (lambda - mu) ^ 2 = 0 := by
+        nlinarith [sq_nonneg (lambda * (mu - nu)), sq_nonneg (mu * (lambda - nu))]
+      have hself : (nu * (lambda - mu)) * (nu * (lambda - mu)) = 0 := by nlinarith
+      exact mul_self_eq_zero.mp hself
+    have h1 : lambda = 0 ∨ mu = nu := by
+      rcases mul_eq_zero.mp h12 with h | h
+      · exact Or.inl h
+      · exact Or.inr (sub_eq_zero.mp h)
+    have h2 : mu = 0 ∨ lambda = nu := by
+      rcases mul_eq_zero.mp h23 with h | h
+      · exact Or.inl h
+      · exact Or.inr (sub_eq_zero.mp h)
+    have h3 : nu = 0 ∨ lambda = mu := by
+      rcases mul_eq_zero.mp h31 with h | h
+      · exact Or.inl h
+      · exact Or.inr (sub_eq_zero.mp h)
+    rcases h1 with hlam | hmunu
+    · rcases h3 with hnu | hlamu
+      · exact Or.inr (Or.inr (Or.inl ⟨hlam, hnu⟩))
+      · exact Or.inr (Or.inl ⟨hlam, by linarith⟩)
+    · rcases h2 with hmu | hlamnu
+      · rcases h3 with hnu | hlamu
+        · exact Or.inr (Or.inr (Or.inr ⟨hmu, hnu⟩))
+        · exact Or.inr (Or.inr (Or.inr ⟨hmu, by linarith⟩))
+      · exact Or.inl ⟨by linarith, hmunu⟩
+  · rintro (⟨hlm, hmn⟩ | ⟨hl, hm⟩ | ⟨hl, hn⟩ | ⟨hm, hn⟩)
+    · subst hlm
+      subst hmn
+      ring
+    · subst hl
+      subst hm
+      ring
+    · subst hl
+      subst hn
+      ring
+    · subst hm
+      subst hn
+      ring
+
+theorem curvatureReactionSumSquares3_one_zero_zero :
+    curvatureReactionSumSquares3 1 0 0 = 0 := by
+  norm_num [curvatureReactionSumSquares3]
+
+theorem curvatureReactionSumSquares3_one_one_zero :
+    curvatureReactionSumSquares3 1 1 0 = 1 / 4 := by
+  norm_num [curvatureReactionSumSquares3]
+
+theorem curvatureReactionSumSquares3_three_two_one :
+    curvatureReactionSumSquares3 3 2 1 = 13 / 4 := by
+  norm_num [curvatureReactionSumSquares3]
+
+theorem exists_nonnegative_curvatureEigenvalues_defect_zero_not_einstein :
+    ∃ lambda mu nu : ℝ, 0 ≤ lambda ∧ 0 ≤ mu ∧ 0 ≤ nu ∧
+      curvatureReactionSumSquares3 lambda mu nu = 0 ∧ ¬ (lambda = mu ∧ mu = nu) :=
+  ⟨1, 0, 0, by norm_num, by norm_num, by norm_num,
+    curvatureReactionSumSquares3_one_zero_zero, by norm_num⟩
+
+theorem exists_nonnegative_curvatureEigenvalues_defect_ne_zero :
+    ∃ lambda mu nu : ℝ, 0 ≤ lambda ∧ 0 ≤ mu ∧ 0 ≤ nu ∧
+      curvatureReactionSumSquares3 lambda mu nu ≠ 0 :=
+  ⟨1, 1, 0, by norm_num, by norm_num, by norm_num, by
+    rw [curvatureReactionSumSquares3_one_one_zero]
+    norm_num⟩
+
 end DifferentialGeometry.Geometry.Curvature

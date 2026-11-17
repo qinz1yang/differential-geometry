@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.LowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Basic
+public import DifferentialGeometry.Analysis.Calculus.ExpBounds
 
 @[expose] public section
 
@@ -67,20 +68,6 @@ theorem lRegularizedAction_lExp_ge_of_scalar_lower
   rw [← hlen, hvec.2]
   nlinarith
 
-theorem exp_neg_div_two_mul_le_exp_of_lower_bound
-    {A v C : ℝ} (hv : 0 < v)
-    (hA : -(2 * C / 3) * v ^ 3 ≤ A) :
-    ENNReal.ofReal (Real.exp (-A / (2 * v) - (3 / 2 : ℝ) * Real.log (v ^ 2) -
-        (3 / 2 : ℝ) * Real.log (4 * Real.pi))) ≤
-      ENNReal.ofReal (Real.exp (C * v ^ 2 / 3 - (3 / 2 : ℝ) * Real.log (v ^ 2) -
-        (3 / 2 : ℝ) * Real.log (4 * Real.pi))) := by
-  apply ENNReal.ofReal_le_ofReal
-  apply Real.exp_le_exp.mpr
-  have hdiv : -A / (2 * v) ≤ C * v ^ 2 / 3 := by
-    rw [div_le_iff₀ (by positivity : 0 < 2 * v)]
-    nlinarith
-  linarith
-
 theorem iSup₂_exp_neg_div_two_mul_le_exp_of_lower_bound
     {ι : Type*} {p : ι → Prop} (A : ι → ℝ) {v C : ℝ} (hv : 0 < v)
     (h : ∀ i, p i → -(2 * C / 3) * v ^ 3 ≤ A i) :
@@ -89,6 +76,6 @@ theorem iSup₂_exp_neg_div_two_mul_le_exp_of_lower_bound
       ENNReal.ofReal (Real.exp (C * v ^ 2 / 3 - (3 / 2 : ℝ) * Real.log (v ^ 2) -
         (3 / 2 : ℝ) * Real.log (4 * Real.pi))) := by
   refine iSup_le fun i => iSup_le fun hi => ?_
-  exact exp_neg_div_two_mul_le_exp_of_lower_bound hv (h i hi)
+  exact DifferentialGeometry.Analysis.Calculus.exp_neg_div_two_mul_le_exp_of_lower_bound hv (h i hi)
 
 end DifferentialGeometry.RicciFlow.Perelman

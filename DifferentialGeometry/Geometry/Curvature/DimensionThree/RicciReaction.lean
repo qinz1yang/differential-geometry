@@ -547,6 +547,20 @@ theorem metricRm04StdAt_eq_scalar_div_six_of_finrank_eq_three_of_einstein
   intro X Y
   exact rm04Standard_ein3_at (I := I) horth hcurv hRic hScalar hEinComp X Y
 
+theorem ricciReactionDefectAt_eq_curvatureReactionSumSquares3
+    (g : SmoothRiemannianMetric I M) (x : M)
+    (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
+    (horth : OrthonormalBasisAt (I := I) g x basis)
+    (lambda mu nu : Real)
+    (hdiag : RicciDiagAt (I := I)
+      (metricRicciAt (I := I) (M := M) g x)
+      (metricScalarAt (I := I) (M := M) g x)
+      ((mu + nu) / 2) ((lambda + nu) / 2) ((lambda + mu) / 2) basis) :
+    ricciReactionDefectAt (I := I) g x =
+      curvatureReactionSumSquares3 lambda mu nu := by
+  rw [ricciReactionDefectAt_eq_curvatureReactionPolynomial3 (I := I) (M := M) g x basis horth
+    lambda mu nu hdiag, curvatureReactionPolynomial3_eq_sum_squares]
+
 end DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree

@@ -3064,6 +3064,7 @@ public import DifferentialGeometry.Analysis.ODE.Wronskian
 public import DifferentialGeometry.Analysis.Order.AntitoneLimit
 public import DifferentialGeometry.Analysis.Order.Approximation
 public import DifferentialGeometry.Analysis.Order.Archimedean
+public import DifferentialGeometry.Analysis.Order.Basic
 public import DifferentialGeometry.Analysis.Order.CommonProfile
 public import DifferentialGeometry.Analysis.Order.CommonProfileComparison
 public import DifferentialGeometry.Analysis.Order.CommonProfileDecay
@@ -4715,6 +4716,7 @@ public import DifferentialGeometry.Analysis.SpecialFunctions.ExponentialBlocks
 public import DifferentialGeometry.Analysis.SpecialFunctions.Gaussian.Lp
 public import DifferentialGeometry.Analysis.SpecialFunctions.Hyperbolic.Asymptotics
 public import DifferentialGeometry.Analysis.SpecialFunctions.Pow.PolynomialDecay
+public import DifferentialGeometry.Analysis.SpecialFunctions.Pow.ZPow
 public import DifferentialGeometry.Analysis.SpecialFunctions.Sqrt.GramDeterminant
 public import DifferentialGeometry.Analysis.SpecialFunctions.SqrtTailBounds
 public import DifferentialGeometry.Analysis.SpecialFunctions.TanHalfAngle
@@ -10234,6 +10236,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruct
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciNormBound
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciNotDeterminedByScalarAndRmNormBounds
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciNullity
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciPinching
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RiemannRicciNorm
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ScalarCurvature
@@ -31081,6 +31084,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphericalTrans
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.WorldBridges
 public import DifferentialGeometry.Topology.ThreeManifold.TopHomologyCriterion
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCurve
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.ComponentInterior
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Compression
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.CompressionTransport
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Coverage
@@ -31098,6 +31102,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Sides
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Taming
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCollarStraightening
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.ZeroCut
 public import DifferentialGeometry.Topology.ThreeManifold.TorusPresentation
 public import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
 public import DifferentialGeometry.Topology.ThreeManifold.TransverseCrossing

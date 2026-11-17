@@ -86,15 +86,6 @@ theorem exists_pointed_normalizedShrinkerMass_exp_neg_one :
   refine ⟨L₀, fun x : RealProjectivePlane × ℝ => 1 + x.2 ^ 2 / 4, ?_⟩
   simpa only [L₀] using normalizedShrinkerMass_realProjectivePlaneProduct
 
-theorem normalizedShrinkerMass_alternative_values_ne :
-    ENNReal.ofReal (Real.exp (-1)) ≠ ENNReal.ofReal (2 * Real.exp (-1)) := by
-  intro h
-  have hreal := congrArg ENNReal.toReal h
-  rw [ENNReal.toReal_ofReal (Real.exp_pos (-1)).le,
-    ENNReal.toReal_ofReal (by positivity : (0 : ℝ) ≤ 2 * Real.exp (-1))] at hreal
-  have hpos : (0 : ℝ) < Real.exp (-1) := Real.exp_pos _
-  linarith
-
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

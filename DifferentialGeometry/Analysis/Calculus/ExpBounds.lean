@@ -3,6 +3,11 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Basic.ENNReal.Real
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
 
 @[expose] public section
 
@@ -63,5 +68,68 @@ theorem abs_exp_neg_mul_le_and_lipschitzOn {a τ : ℝ} (ha : 0 ≤ a) (hτ : 0 
   have hmvt := hconv.norm_image_sub_le_of_norm_deriv_le hdiff hbound
     (mem_Ici.mpr hu) (mem_Ici.mpr hw)
   rwa [Real.norm_eq_abs, Real.norm_eq_abs] at hmvt
+
+theorem le_zero_of_forall_exp_mul_le {u c B : ℝ} (hc : 0 < c)
+    (h : ∀ a : ℝ, a < 0 → u ≤ Real.exp (c * a) * B) : u ≤ 0 := by
+  refine le_of_forall_pos_le_add fun ε hε => ?_
+  by_cases hBε : B ≤ ε
+  · have h1 := h (-1) (by norm_num)
+    have hexp : Real.exp (c * (-1)) ≤ 1 := by
+      rw [Real.exp_le_one_iff]
+      linarith
+    have h2 : Real.exp (c * (-1)) * B ≤ ε := by
+      by_cases hB0 : B ≤ 0
+      · have h : Real.exp (c * (-1)) * B ≤ 0 :=
+          mul_nonpos_of_nonneg_of_nonpos (Real.exp_pos (c * (-1))).le hB0
+        linarith
+      · have hB0' : 0 < B := lt_of_not_ge hB0
+        have h : Real.exp (c * (-1)) * B ≤ B :=
+          mul_le_of_le_one_left hB0'.le hexp
+        linarith
+    linarith
+  · have hεB : ε < B := lt_of_not_ge hBε
+    have hBpos : 0 < B := lt_trans hε hεB
+    have hratio : 0 < ε / B := div_pos hε hBpos
+    have hratio1 : ε / B < 1 := (div_lt_one hBpos).mpr hεB
+    have hlog : Real.log (ε / B) < 0 := Real.log_neg hratio hratio1
+    have haneq : Real.log (ε / B) / c - 1 < 0 := by
+      have hquot : Real.log (ε / B) / c < 0 := div_neg_of_neg_of_pos hlog hc
+      linarith
+    have hbound := h (Real.log (ε / B) / c - 1) haneq
+    have hval : Real.exp (c * (Real.log (ε / B) / c - 1)) * B = ε * Real.exp (-c) := by
+      have harg : c * (Real.log (ε / B) / c - 1) = Real.log (ε / B) - c := by
+        rw [mul_sub, mul_one, ← mul_div_assoc, mul_div_cancel_left₀ _ (ne_of_gt hc)]
+      rw [harg, Real.exp_sub, Real.exp_log hratio, Real.exp_neg]
+      field_simp
+    rw [hval] at hbound
+    have hlt : ε * Real.exp (-c) < ε := by
+      have hone : Real.exp (-c) < 1 := by
+        rw [Real.exp_lt_one_iff]
+        linarith
+      nlinarith
+    linarith
+
+theorem ennreal_ofReal_exp_neg_ne_two_mul_exp_neg :
+    ENNReal.ofReal (Real.exp (-1)) ≠ ENNReal.ofReal (2 * Real.exp (-1)) := by
+  intro h
+  have hreal := congrArg ENNReal.toReal h
+  rw [ENNReal.toReal_ofReal (Real.exp_pos (-1)).le,
+    ENNReal.toReal_ofReal (by positivity : (0 : ℝ) ≤ 2 * Real.exp (-1))] at hreal
+  have hpos : (0 : ℝ) < Real.exp (-1) := Real.exp_pos _
+  linarith
+
+theorem exp_neg_div_two_mul_le_exp_of_lower_bound
+    {A v C : ℝ} (hv : 0 < v)
+    (hA : -(2 * C / 3) * v ^ 3 ≤ A) :
+    ENNReal.ofReal (Real.exp (-A / (2 * v) - (3 / 2 : ℝ) * Real.log (v ^ 2) -
+        (3 / 2 : ℝ) * Real.log (4 * Real.pi))) ≤
+      ENNReal.ofReal (Real.exp (C * v ^ 2 / 3 - (3 / 2 : ℝ) * Real.log (v ^ 2) -
+        (3 / 2 : ℝ) * Real.log (4 * Real.pi))) := by
+  apply ENNReal.ofReal_le_ofReal
+  apply Real.exp_le_exp.mpr
+  have hdiv : -A / (2 * v) ≤ C * v ^ 2 / 3 := by
+    rw [div_le_iff₀ (by positivity : 0 < 2 * v)]
+    nlinarith
+  linarith
 
 end DifferentialGeometry.Analysis.Calculus

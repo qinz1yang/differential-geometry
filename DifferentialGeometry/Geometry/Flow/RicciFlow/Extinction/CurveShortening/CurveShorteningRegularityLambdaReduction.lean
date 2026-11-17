@@ -103,33 +103,6 @@ theorem curveShorteningRegularityLambda_zero_field_bound (c : ProductCurve M)
   rw [hz]
   exact le_of_lt (mul_pos hA (zpow_pos (by linarith only [ht] : (0 : ℝ) < t - tstar) _))
 
-theorem curveShorteningRegularityLambda_boundOn_window {tstar d : ℝ} (hd : 0 < d) {P : ℝ → Prop}
-    (h : ∀ t, tstar < t → t ≤ tstar + d → P t) :
-    ∀ t ∈ Icc (tstar + d / 2) (tstar + d), P t := by
-  intro t ht
-  exact h t (by linarith [ht.1, hd]) (by linarith [ht.2])
-
-theorem curveShorteningRegularityLambda_bound_of_window {tstar d : ℝ} {P : ℝ → Prop}
-    (h : ∀ t ∈ Icc (tstar + d / 2) (tstar + d), P t) :
-    ∀ t, tstar + d / 2 ≤ t → t ≤ tstar + d → P t :=
-  fun t h₁ h₂ => h t ⟨h₁, h₂⟩
-
-theorem curveShorteningRegularityLambda_zpow_bound_of_window_of_mono {f : ℝ → ℝ} {A d tstar : ℝ}
-    {m : ℕ} (hA : 0 ≤ A) (hd : 0 < d)
-    (hwin : ∀ t ∈ Icc (tstar + d / 2) (tstar + d),
-      f t ≤ A * (t - tstar) ^ (-((m : ℤ) + 1)))
-    (hmono : ∀ s t, tstar < s → s ≤ t → t ≤ tstar + d → f s ≤ f t) :
-    ∀ t, tstar < t → t ≤ tstar + d → f t ≤ A * (t - tstar) ^ (-((m : ℤ) + 1)) := by
-  exact DifferentialGeometry.Analysis.le_mul_zpow_of_le_on_right_half_Icc_of_mono hA hd hwin hmono
-
-theorem curveShorteningRegularityLambda_coefficient_mono {f : ℝ → ℝ} {A A' : ℕ → ℝ} {m : ℕ}
-    {tstar : ℝ} (hA : A m ≤ A' m)
-    (h : ∀ t, tstar < t → f t ≤ A m * (t - tstar) ^ (-((m : ℤ) + 1))) :
-    ∀ t, tstar < t → f t ≤ A' m * (t - tstar) ^ (-((m : ℤ) + 1)) := by
-  intro t ht
-  exact (h t ht).trans (mul_le_mul_of_nonneg_right hA
-    (zpow_nonneg (by linarith only [ht] : (0 : ℝ) ≤ t - tstar) _))
-
 variable [FiniteDimensional ℝ E] [CompleteSpace E] [t2M : T2Space M]
 variable {D : RealTimeInterval} {a b : ℝ}
 variable {B : RicciBackground (I := I) (M := M) D a b}

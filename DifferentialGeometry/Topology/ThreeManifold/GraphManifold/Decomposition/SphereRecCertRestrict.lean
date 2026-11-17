@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleBallVertex
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimQuadrant
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.ComponentInterior
 
 @[expose] public section
 
@@ -179,11 +180,6 @@ end Smooth
 theorem mem_componentInterior_iff {x : (DifferentialGeometry.Topology.componentCarrier Q DQ i).Carrier} :
     x ∈ (DifferentialGeometry.Topology.componentCarrier Q DQ i).interior ↔ x.val ∈ Q.interior :=
   ModelWithCorners.isInteriorPoint_iff_isInteriorPoint_val (I := Q.model) (u := DQ.piece i)
-
-theorem preimage_val_subset_componentInterior {A : Set Q.Carrier} (hA : A ⊆ Q.interior) :
-    (Subtype.val ⁻¹' A : Set (DifferentialGeometry.Topology.componentCarrier Q DQ i).Carrier) ⊆
-      (DifferentialGeometry.Topology.componentCarrier Q DQ i).interior :=
-  fun _ hx => mem_componentInterior_iff.mpr (hA hx)
 
 theorem interior_preimage_val (A : Set Q.Carrier) :
     interior (Subtype.val ⁻¹' A : Set (DifferentialGeometry.Topology.componentCarrier Q DQ i).Carrier) =

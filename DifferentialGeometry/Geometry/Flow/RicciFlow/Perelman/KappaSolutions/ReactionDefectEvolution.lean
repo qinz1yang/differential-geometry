@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.ODE.HamiltonIvey
+public import DifferentialGeometry.Analysis.Calculus.ExpBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReactionDefectVanishing
 import all Mathlib.Algebra.EuclideanDomain.Basic
 import all Mathlib.Algebra.EuclideanDomain.Field
@@ -58,20 +59,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
-
-theorem ricciReactionDefectAt_eq_curvatureReactionSumSquares3
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
-    (horth : OrthonormalBasisAt (I := I) g x basis)
-    (lambda mu nu : Real)
-    (hdiag : RicciDiagAt (I := I)
-      (metricRicciAt (I := I) (M := M) g x)
-      (metricScalarAt (I := I) (M := M) g x)
-      ((mu + nu) / 2) ((lambda + nu) / 2) ((lambda + mu) / 2) basis) :
-    ricciReactionDefectAt (I := I) g x =
-      curvatureReactionSumSquares3 lambda mu nu := by
-  rw [ricciReactionDefectAt_eq_curvatureReactionPolynomial3 (I := I) (M := M) g x basis horth
-    lambda mu nu hdiag, curvatureReactionPolynomial3_eq_sum_squares]
 
 noncomputable def curvatureReactionDefectDirectional3
     (lambda mu nu dlambda dmu dnu : Real) : Real :=
@@ -257,46 +244,6 @@ open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Operator
 open _root_.Bundle
 
-theorem le_zero_of_forall_exp_mul_le {u c B : ℝ} (hc : 0 < c)
-    (h : ∀ a : ℝ, a < 0 → u ≤ Real.exp (c * a) * B) : u ≤ 0 := by
-  refine le_of_forall_pos_le_add fun ε hε => ?_
-  by_cases hBε : B ≤ ε
-  · have h1 := h (-1) (by norm_num)
-    have hexp : Real.exp (c * (-1)) ≤ 1 := by
-      rw [Real.exp_le_one_iff]
-      linarith
-    have h2 : Real.exp (c * (-1)) * B ≤ ε := by
-      by_cases hB0 : B ≤ 0
-      · have h : Real.exp (c * (-1)) * B ≤ 0 :=
-          mul_nonpos_of_nonneg_of_nonpos (Real.exp_pos (c * (-1))).le hB0
-        linarith
-      · have hB0' : 0 < B := lt_of_not_ge hB0
-        have h : Real.exp (c * (-1)) * B ≤ B :=
-          mul_le_of_le_one_left hB0'.le hexp
-        linarith
-    linarith
-  · have hεB : ε < B := lt_of_not_ge hBε
-    have hBpos : 0 < B := lt_trans hε hεB
-    have hratio : 0 < ε / B := div_pos hε hBpos
-    have hratio1 : ε / B < 1 := (div_lt_one hBpos).mpr hεB
-    have hlog : Real.log (ε / B) < 0 := Real.log_neg hratio hratio1
-    have haneq : Real.log (ε / B) / c - 1 < 0 := by
-      have hquot : Real.log (ε / B) / c < 0 := div_neg_of_neg_of_pos hlog hc
-      linarith
-    have hbound := h (Real.log (ε / B) / c - 1) haneq
-    have hval : Real.exp (c * (Real.log (ε / B) / c - 1)) * B = ε * Real.exp (-c) := by
-      have harg : c * (Real.log (ε / B) / c - 1) = Real.log (ε / B) - c := by
-        rw [mul_sub, mul_one, ← mul_div_assoc, mul_div_cancel_left₀ _ (ne_of_gt hc)]
-      rw [harg, Real.exp_sub, Real.exp_log hratio, Real.exp_neg]
-      field_simp
-    rw [hval] at hbound
-    have hlt : ε * Real.exp (-c) < ε := by
-      have hone : Real.exp (-c) < 1 := by
-        rw [Real.exp_lt_one_iff]
-        linarith
-      nlinarith
-    linarith
-
 section ReactionDefectEvolution
 
 universe u₁ uE₁ uH₁
@@ -377,7 +324,7 @@ theorem reactionDefectAtTime_terminal_eq_zero_of_farPastComparison
     ∀ x : F.M, reactionDefectAtTime F 0 x = 0 := by
   intro x
   refine le_antisymm ?_ (hnonneg x)
-  refine le_zero_of_forall_exp_mul_le (B := B) hc fun a ha => ?_
+  refine DifferentialGeometry.Analysis.Calculus.le_zero_of_forall_exp_mul_le (B := B) hc fun a ha => ?_
   have h := hcmp (a := a) (b := 0) (le_of_lt ha) le_rfl (hreg a ha) x
   simpa using h
 

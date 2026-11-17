@@ -53,4 +53,25 @@ theorem signed_interval_parameter_eq_iff {rho : ℝ → ℝ}
     · rw [hr, hr', hzero]
       simp only [neg_zero, ite_self]
 
+theorem forall_on_Icc_of_forall_Ioc {tstar d : ℝ} (hd : 0 < d) {P : ℝ → Prop}
+    (h : ∀ t, tstar < t → t ≤ tstar + d → P t) :
+    ∀ t ∈ Icc (tstar + d / 2) (tstar + d), P t := by
+  intro t ht
+  exact h t (by linarith [ht.1, hd]) (by linarith [ht.2])
+
+theorem forall_of_forall_on_Icc {tstar d : ℝ} {P : ℝ → Prop}
+    (h : ∀ t ∈ Icc (tstar + d / 2) (tstar + d), P t) :
+    ∀ t, tstar + d / 2 ≤ t → t ≤ tstar + d → P t :=
+  fun t h₁ h₂ => h t ⟨h₁, h₂⟩
+
+theorem not_le_zero_and_zero_mem_Ioo {a b : ℝ} :
+    ¬ (b ≤ 0 ∧ (0 : ℝ) ∈ Ioo a b) := by
+  rintro ⟨hb, h0⟩
+  exact absurd h0.2 (not_lt.mpr hb)
+
+theorem not_exists_pastWindow_containing_zero :
+    ¬ ∃ a b : ℝ, b ≤ 0 ∧ (0 : ℝ) ∈ Ioo a b := by
+  rintro ⟨a, b, hb, h0⟩
+  exact absurd h0.2 (not_lt.mpr hb)
+
 end DifferentialGeometry.Analysis
