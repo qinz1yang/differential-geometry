@@ -148,7 +148,8 @@ theorem SpatialCanonicalWitness.pushforwardOfInjectiveULift_domain_carrier {f : 
   rw [key]
   exact congrArg (fun F : N → P => F '' W.domain.carrier)
     (Classical.choose_spec
-      (p := fun e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N P ∞ => e.source = univ ∧ (e : N → P) = f) _).2
+      (p := fun e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N P ∞ =>
+        e.source = univ ∧ e.target = f '' univ ∧ (e : N → P) = f) _).2.2
 
 omit [IsManifold ThreeSpaceModel ∞ P] [SigmaCompactSpace P] [IsManifold ThreeSpaceModel ∞ N] [SigmaCompactSpace N] in
 theorem isPreconnected_frontier_image_of_injective {f : N → P}
