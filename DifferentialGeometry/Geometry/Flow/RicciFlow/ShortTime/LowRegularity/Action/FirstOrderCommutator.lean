@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.LowerScaleSobolevExtensions
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
 
 @[expose] public section
 
@@ -36,16 +37,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [I.Boundaryless] in
-theorem covariantJetNormSq_nonneg
-    (g : SmoothRiemannianMetric I M) {r s m : ℕ}
-    (S : SmoothCcTensor g r s) :
-    0 ≤ covariantJetNormSq (I := I) (M := M) g m S :=
-  Finset.sum_nonneg fun _ _ => sq_nonneg _
 
 omit [BoundarylessManifold I M] in
 private theorem firstOrderAction_jet_bound

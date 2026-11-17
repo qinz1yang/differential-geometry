@@ -4,6 +4,13 @@ public import DifferentialGeometry.Analysis.Estimates.QuarticInterpolation
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.JetDifference
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.Lipschitz
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder
+public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Naturality
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.JetProduct
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.VectorField.L2JetBound
+public import DifferentialGeometry.Geometry.Operator.Tensor.SlotPassZero
+public import Mathlib.Algebra.Order.GroupWithZero.Basic
 import all DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.LinearizedCoreIdentity
 
 @[expose] public section
@@ -252,7 +259,7 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
   have hsabs : ‖s‖ ≤ (1 : ℝ) := by
     rw [Real.norm_eq_abs, abs_of_nonneg hs.1]
     exact hs.2
-  have hs2 : s ^ 2 ≤ (1 : ℝ) := unit_interval_sq_le_one hs.1 hs.2
+  have hs2 : s ^ 2 ≤ (1 : ℝ) := (sq_le_one_iff₀ hs.1).mpr hs.2
   have hPsymm : ∀ (x : M) (u v : TangentSpace I x),
       ccTensorBilin (I := I) g P x u v =
         ccTensorBilin (I := I) g P x v u := by
@@ -1151,7 +1158,7 @@ theorem exists_deTurckLieCovariantDerivativeRemainderTensor_covariantJetNormSq_b
   set P : SmoothCcTensor g 0 2 := s • T with hcP
   have hs_mem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ) :=
     Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt hs
-  have hs2 : s ^ 2 ≤ (1 : ℝ) := unit_interval_sq_le_one hs.1 hs.2
+  have hs2 : s ^ 2 ≤ (1 : ℝ) := (sq_le_one_iff₀ hs.1).mpr hs.2
   have hPsymm : ∀ (x : M) (u v : TangentSpace I x),
       ccTensorBilin (I := I) g P x u v =
         ccTensorBilin (I := I) g P x v u := by
@@ -1345,7 +1352,7 @@ theorem exists_deTurckLieCovariantDerivativeRemainderTensor_covariantJetNormSq_d
   set Q : SmoothCcTensor g 0 2 := s • U with hcQ
   have hs_mem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ) :=
     Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt hs
-  have hs2 : s ^ 2 ≤ (1 : ℝ) := unit_interval_sq_le_one hs.1 hs.2
+  have hs2 : s ^ 2 ≤ (1 : ℝ) := (sq_le_one_iff₀ hs.1).mpr hs.2
   have hPsymm : ∀ (x : M) (u v : TangentSpace I x),
       ccTensorBilin (I := I) g P x u v =
         ccTensorBilin (I := I) g P x v u := by
@@ -2075,7 +2082,7 @@ open DifferentialGeometry.Analysis.Sobolev
    iteratedCovGrad iteratedCovGrad_succ iteratedCovGrad_zero metricConnectionDifferenceLoweredCoefficient
    rsDomDomCongrSection rsDomDomCongrSection_toSection)
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.Analysis.Spectral (operatorFieldApply operatorFieldApplication_add_left operatorFieldApplication_add_right operatorFieldApply_assoc operatorFieldApplication_smul_left operatorFieldApplication_smul_right operatorFieldApplication_sub_left operatorFieldApplication_toSection ccOperatorFieldComp operatorFieldComposition_toSection operatorFieldComposition_zero_eq_operatorFieldApply ccInputSlotSymm ccInputSlotSymm ccOperatorFieldComp ccSlotSwapField ccSlotSwapField_toSection deTurckLieTopOrderPairingFamily lieCorrectionZeroMixedConnection lieCorrectionZeroKappa lieCorrectionZeroRiemann lieCorrectionZeroVectorBundle lieCorrectionZeroField operatorFieldApply permCoeff ricciConnectionDifferenceQuadraticTerm ricciConnectionDifferenceQuadraticKernel rsDomDomCongr slotExtend slotSwapFib slotSwapFib_apply slotExtendFib_apply slotExtend_toSection slotExtendIter ccTensor02Symm_eq_self tail_base_split toModel_rsDomDomCongr_apply)
+open DifferentialGeometry.Analysis.Spectral (operatorFieldApply operatorFieldApplication_add_left operatorFieldApplication_add_right operatorFieldApply_assoc operatorFieldApplication_smul_left operatorFieldApplication_smul_right operatorFieldApplication_sub_left operatorFieldApplication_toSection ccOperatorFieldComp operatorFieldComposition_slotExtend_apply operatorFieldComposition_toSection operatorFieldComposition_zero_eq_operatorFieldApply ccInputSlotSymm ccInputSlotSymm ccOperatorFieldComp ccSlotSwapField ccSlotSwapField_toSection deTurckLieTopOrderPairingFamily lieCorrectionZeroMixedConnection lieCorrectionZeroKappa lieCorrectionZeroRiemann lieCorrectionZeroVectorBundle lieCorrectionZeroField operatorFieldApply permCoeff ricciConnectionDifferenceQuadraticTerm ricciConnectionDifferenceQuadraticKernel rsDomDomCongr slotExtend slotSwapFib slotSwapFib_apply slotExtendFib_apply slotExtend_toSection slotExtendIter ccTensor02Symm_eq_self tail_base_split toModel_rsDomDomCongr_apply)
 
 open DifferentialGeometry.Geometry.Connection (slotInsertEndoCc slotInsertEndoCc_toSection)
 open DifferentialGeometry.Geometry.Curvature (slotInsertEndoFib_apply_eval)
@@ -2356,29 +2363,6 @@ private lemma slotExtendIter_three_zero_two_apply (g : SmoothRiemannianMetric I 
     first
       | rfl
       | (congr 1; funext k; fin_cases k <;> rfl)
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-theorem operatorFieldComposition_slotExtend_apply
-    (g : SmoothRiemannianMetric I M) (a b c : ℕ)
-    (A : SmoothCcTensor g b c) (B : SmoothCcTensor g a b) :
-    ccOperatorFieldComp (I := I) (M := M) g (a + 1) (b + 1) (c + 1)
-        (slotExtend (I := I) (M := M) g b c A)
-        (slotExtend (I := I) (M := M) g a b B) =
-      slotExtend (I := I) (M := M) g a c
-        (ccOperatorFieldComp (I := I) (M := M) g a b c A B) := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  rw [operatorFieldComposition_toSection, slotExtend_toSection, slotExtend_toSection,
-    slotExtend_toSection, operatorFieldComposition_toSection]
-  apply ContinuousLinearMap.ext
-  intro D
-  rw [ContinuousLinearMap.comp_apply]
-  rw [DifferentialGeometry.Analysis.Spectral.slotExtendFib_apply,
-    DifferentialGeometry.Analysis.Spectral.slotExtendFib_apply,
-    DifferentialGeometry.Analysis.Spectral.slotExtendFib_apply]
-  rw [ContinuousLinearEquiv.apply_symm_apply]
-  rw [ContinuousLinearMap.comp_assoc]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem operatorFieldComposition_slotExtendIter_two_apply
@@ -2769,7 +2753,11 @@ theorem connectionDifferenceInsertionInnerDerivativeCoefficient_apply
           tangentLinearMapToModel (symmRaiseEndo (I := I) (M := M) g W x) (m 0)] by
     funext j
     fin_cases j <;> rfl]
-  rw [unitModel_metricLoweredConnectionDifferenceCoefficient]
+  have hlow := connectionDifferenceLoweredCc_unitModel_apply (I := I) (M := M) g gm x
+    (fun i => (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
+      (![m 1, m 2, tangentLinearMapToModel (symmRaiseEndo (I := I) (M := M) g W x) (m 0)] i))
+  simp only [ContinuousLinearEquiv.apply_symm_apply] at hlow
+  rw [hlow]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
     Matrix.head_cons, Matrix.tail_cons, tangentLinearMapToModel_apply,
     ContinuousLinearEquiv.symm_apply_apply]

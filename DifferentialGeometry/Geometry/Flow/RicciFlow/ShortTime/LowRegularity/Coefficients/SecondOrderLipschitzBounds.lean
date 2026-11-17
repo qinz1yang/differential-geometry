@@ -4,6 +4,10 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Principal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.SecondOrder
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Lifting.LowerScaleCoefficientBounds
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Coefficient.DimensionBound
+public import DifferentialGeometry.Geometry.Operator.Tensor.SlotPassZero
+public import Mathlib.Algebra.Order.GroupWithZero.Basic
+public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
+public import DifferentialGeometry.Geometry.Connection.OperatorField.Calculus.Covariant
 import all DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.H2
 import all DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.MetricPerturbation.H2
 import all DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.MetricPerturbation.InverseH2
@@ -58,10 +62,6 @@ private lemma two_sum_le_four {a b z : ℝ} (ha : a ≤ z) (hb : b ≤ z) :
 private lemma two_sum_le_ten {a b z : ℝ} (ha : a ≤ 4 * z) (hb : b ≤ z) :
     2 * (a + b) ≤ 10 * z := by
   linarith
-
-lemma unit_interval_sq_le_one {s : ℝ} (h0 : 0 ≤ s) (h1 : s ≤ 1) :
-    s ^ 2 ≤ 1 := by
-  nlinarith
 
 private lemma ten_mul_sq_le_four_mul_sq (K N : ℝ) :
     10 * (K * N) ^ 2 ≤ (4 * K * N) ^ 2 := by
@@ -447,60 +447,6 @@ private theorem rsperm_jet_c2
   exact rspermSq (I := I) (M := M) g σ A i
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-theorem rsDomDomCongrSection_sub
-    (g : SmoothRiemannianMetric I M) {r s : ℕ}
-    (σ : Equiv.Perm (Fin s)) (A B : SmoothCcTensor g r s) :
-    rsDomDomCongrSection (I := I) (M := M) g r s σ (A - B) =
-      rsDomDomCongrSection (I := I) (M := M) g r s σ A -
-        rsDomDomCongrSection (I := I) (M := M) g r s σ B := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  have hsub : (A - B).toSection x = A.toSection x - B.toSection x := by
-    rw [SmoothCcTensor.toSection_sub]
-    rfl
-  have hsub₂ :
-      ((rsDomDomCongrSection (I := I) (M := M) g r s σ A -
-          rsDomDomCongrSection (I := I) (M := M) g r s σ B).toSection x) =
-        (rsDomDomCongrSection (I := I) (M := M) g r s σ A).toSection x -
-          (rsDomDomCongrSection (I := I) (M := M) g r s σ B).toSection x := by
-    rw [SmoothCcTensor.toSection_sub]
-    rfl
-  rw [rsDomDomCongrSection_toSection, hsub, hsub₂,
-    rsDomDomCongrSection_toSection, rsDomDomCongrSection_toSection]
-  change tensorRSDomDomCongr σ (A.toSection x - B.toSection x) =
-    tensorRSDomDomCongr σ (A.toSection x) - tensorRSDomDomCongr σ (B.toSection x)
-  apply ContinuousLinearMap.ext
-  intro D
-  apply tensor0SSpace_ext (𝕜 := ℝ) s x
-  intro m
-  change Tensor0SSpace.eval
-      ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
-        tensorRSDomDomCongr σ (A.toSection x - B.toSection x)) D) m =
-    Tensor0SSpace.eval
-      ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
-        tensorRSDomDomCongr σ (A.toSection x) -
-          tensorRSDomDomCongr σ (B.toSection x)) D) m
-  rw [rsDomDomCongr_apply_eval (I := I) (M := M) σ
-    (A.toSection x - B.toSection x) D m]
-  rw [show ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
-      rsDomDomCongr σ (A.toSection x) -
-        rsDomDomCongr σ (B.toSection x)) D) =
-      (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
-        rsDomDomCongr σ (A.toSection x)) D -
-      (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
-        rsDomDomCongr σ (B.toSection x)) D from rfl]
-  rw [show ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
-      (A.toSection x - B.toSection x : TensorRSSpace r s I x)) D) =
-      (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
-        A.toSection x) D -
-      (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
-        B.toSection x) D from rfl]
-  rw [Tensor0SSpace.eval_sub, Tensor0SSpace.eval_sub]
-  rw [rsDomDomCongr_apply_eval (I := I) (M := M) σ (A.toSection x) D m]
-  rw [rsDomDomCongr_apply_eval (I := I) (M := M) σ (B.toSection x) D m]
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private theorem slot4_sub_c2
     (g : SmoothRiemannianMetric I M)
     (A B : SmoothCcTensor g 0 2) :
@@ -536,7 +482,7 @@ private theorem monoExt_sub_c2
     monoExtC2 (I := I) (M := M) g σ (S - R) =
       monoExtC2 (I := I) (M := M) g σ S -
         monoExtC2 (I := I) (M := M) g σ R := by
-  rw [monoExtC2, slot4_sub_c2, rsDomDomCongrSection_sub]
+  rw [monoExtC2, slot4_sub_c2, rsDomDomCongr_sub]
   rfl
 
 omit [I.Boundaryless] in
@@ -2231,7 +2177,7 @@ private theorem lieSecondOrderExpansion_pairing_lipschitz_bound
       _ ≤ 10 * (K * N) ^ 2 := by
         exact two_sum_le_ten h01 (hW 2)
   rw [hdecomposition, jet3_smul_c2]
-  have hs2 : s ^ 2 ≤ (1 : ℝ) := unit_interval_sq_le_one hs.1 hs.2
+  have hs2 : s ^ 2 ≤ (1 : ℝ) := (sq_le_one_iff₀ hs.1).mpr hs.2
   calc
     s ^ 2 * secondOrderCoefficientJetNormSq (I := I) (M := M) g (W 0 + W 1 + W 2) ≤
         secondOrderCoefficientJetNormSq (I := I) (M := M) g (W 0 + W 1 + W 2) :=
@@ -3723,7 +3669,7 @@ private theorem metricPrincipalDefect_diff_eq
     rw [pair_base_alg RT RU R0,
       hRT0, hRU0]
     dsimp only [ricci2Diff, D, pccDiff]
-    rw [reindex_sub_c2, rsDomDomCongrSection_sub, reindex_sub_c2]
+    rw [reindex_sub_c2, rsDomDomCongr_sub, reindex_sub_c2]
     exact tri_sub_alg _ _ _ _ _ _
   calc
     deTurckMetricPrincipalDefectTotal (I := I) (M := M) g gT -

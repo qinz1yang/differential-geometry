@@ -289,6 +289,49 @@ theorem operatorFieldComposition_sub_left (g : SmoothRiemannianMetric I M) (a b 
         b c Φ₂ W := by
   rw [sub_eq_add_neg, operatorFieldComposition_add_left, operatorFieldComposition_neg_left, sub_eq_add_neg]
 
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
+    [SigmaCompactSpace M] [CompleteSpace E] in
+theorem ccOperatorFieldComp_smul_left
+    (g : SmoothRiemannianMetric I M) (a b c : ℕ) (k : ℝ)
+    (Φ : SmoothCcTensor g b c) (W : SmoothCcTensor g a b) :
+    ccOperatorFieldComp (I := I) (M := M) g a b c (k • Φ) W =
+      k • ccOperatorFieldComp (I := I) (M := M) g a b c Φ W := by
+  apply SmoothCcTensor.ext
+  apply ContMDiffSection.ext
+  intro x
+  rw [operatorFieldComposition_toSection]
+  rw [show (k • ccOperatorFieldComp (I := I) (M := M) g a b c Φ W).toSection x =
+      k • (ccOperatorFieldComp (I := I) (M := M) g a b c Φ W).toSection x from rfl]
+  rw [operatorFieldComposition_toSection, SmoothCcTensor.toSection_smul,
+    ContMDiffSection.coe_smul, Pi.smul_apply]
+  exact ContinuousLinearMap.smul_comp k
+    (show Tensor0SSpace b I x →L[ℝ] Tensor0SSpace c I x from Φ.toSection x)
+    (show Tensor0SSpace a I x →L[ℝ] Tensor0SSpace b I x from W.toSection x)
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
+    [SigmaCompactSpace M] [CompleteSpace E] in
+theorem operatorFieldComposition_slotExtend_apply
+    (g : SmoothRiemannianMetric I M) (a b c : ℕ)
+    (A : SmoothCcTensor g b c) (B : SmoothCcTensor g a b) :
+    ccOperatorFieldComp (I := I) (M := M) g (a + 1) (b + 1) (c + 1)
+        (slotExtend (I := I) (M := M) g b c A)
+        (slotExtend (I := I) (M := M) g a b B) =
+      slotExtend (I := I) (M := M) g a c
+        (ccOperatorFieldComp (I := I) (M := M) g a b c A B) := by
+  apply SmoothCcTensor.ext
+  apply ContMDiffSection.ext
+  intro x
+  rw [operatorFieldComposition_toSection, slotExtend_toSection, slotExtend_toSection,
+    slotExtend_toSection, operatorFieldComposition_toSection]
+  apply ContinuousLinearMap.ext
+  intro D
+  rw [ContinuousLinearMap.comp_apply]
+  rw [DifferentialGeometry.Analysis.Spectral.slotExtendFib_apply,
+    DifferentialGeometry.Analysis.Spectral.slotExtendFib_apply,
+    DifferentialGeometry.Analysis.Spectral.slotExtendFib_apply]
+  rw [ContinuousLinearEquiv.apply_symm_apply]
+  rw [ContinuousLinearMap.comp_assoc]
+
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
