@@ -60,6 +60,20 @@ theorem exists_contDiffWithinAt_addCircle_lift {E : Type*} [NormedAddCommGroup E
       hΦ (Φ.toPartialEquiv.map_target hfp)
     exact h2.trans h1
 
+
+theorem contMDiffWithinAt_of_exists_addCircle_lift {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] {U : Set E} {q : E} {f : E → AddCircle (1 : ℝ)} (hq : q ∈ U)
+    (h : ∃ φ : E → ℝ, ContDiffWithinAt ℝ ∞ φ U q ∧
+      (fun p => (φ p : AddCircle (1 : ℝ))) =ᶠ[𝓝[U] q] f) :
+    ContMDiffWithinAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ f U q := by
+  obtain ⟨φ, hφ, hφf⟩ := h
+  have hφ' : ContMDiffWithinAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ φ U q :=
+    contMDiffWithinAt_iff_contDiffWithinAt.mpr hφ
+  have hcoe : ContMDiffWithinAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞
+      (fun p => (φ p : AddCircle (1 : ℝ))) U q :=
+    (AddCircle.contMDiff_coe.contMDiffAt).comp_contMDiffWithinAt q hφ'
+  exact hcoe.congr_of_eventuallyEq hφf.symm (hφf.symm.eq_of_nhdsWithin hq)
+
 end DifferentialGeometry.Topology
 
 end

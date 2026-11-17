@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.InnerProductSpace.RankOneSaturation
 public import DifferentialGeometry.Geometry.Fibration.SlimGraphApprox
 public import DifferentialGeometry.Geometry.Fibration.SlimRankTiers
+public import DifferentialGeometry.Geometry.Metric.Rank.Derivative
 
 @[expose] public section
 
@@ -101,67 +102,6 @@ local instance instMetricCRVZ_SGP5 {X : Type} [MetricSpace X] [ChartedSpace E3 X
     (P : LocalChartAtlasWithSlimValueAndZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
-
-theorem scaled_form {X : Type} [MetricSpace X] [ChartedSpace E3 X]
-    [IsManifold 𝓘(ℝ, E3) ∞ X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X) (q : X) (c : ℝ) :
-    (∀ v w : TangentSpace 𝓘(ℝ, E3) q, (c ^ 2 • g.inner q) v w = c ^ 2 * g.inner q v w) ∧
-    (∀ v w : TangentSpace 𝓘(ℝ, E3) q, (c ^ 2 • g.inner q) v w = (c ^ 2 • g.inner q) w v) ∧
-    ∀ v : TangentSpace 𝓘(ℝ, E3) q, 0 ≤ (c ^ 2 • g.inner q) v v := by
-  have happ : ∀ v w : TangentSpace 𝓘(ℝ, E3) q,
-      (c ^ 2 • g.inner q) v w = c ^ 2 * g.inner q v w := by
-    intro v w
-    rw [smul_apply, smul_apply, smul_eq_mul]
-  refine ⟨happ, fun v w => by rw [happ, happ, g.symm q v w], fun v => ?_⟩
-  rw [happ]
-  refine mul_nonneg (sq_nonneg c) ?_
-  by_cases hv : v = 0
-  · rw [hv, map_zero]
-  · exact (g.pos q v hv).le
-
-theorem rank_metric {X : Type} [MetricSpace X] [ChartedSpace E3 X]
-    [IsManifold 𝓘(ℝ, E3) ∞ X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X) (q : X) (c : ℝ)
-    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] (f : X → ℝ) (F : X → H)
-    (T : ℝ →L[ℝ] H) (hT : ∀ z, ‖z‖ ≤ ‖T z‖) {C e : ℝ} (hTC : ‖T‖ ≤ C)
-    (hlow : ∃ w : TangentSpace 𝓘(ℝ, E3) q,
-      c ^ 2 * g.inner q w w = 1 ∧ 9 / 10 < mvfderiv 𝓘(ℝ, E3) f q w)
-    (hup : ∀ v : TangentSpace 𝓘(ℝ, E3) q,
-      |mvfderiv 𝓘(ℝ, E3) f q v| ≤ 2 * Real.sqrt (c ^ 2 * g.inner q v v))
-    (hD : ∀ v : TangentSpace 𝓘(ℝ, E3) q,
-      ‖c • mvfderiv 𝓘(ℝ, E3) F q v - T (mvfderiv 𝓘(ℝ, E3) f q v)‖ ≤
-        e * Real.sqrt (c ^ 2 * g.inner q v v))
-    (he : e < 2 / 5) (heC : e ≤ C) :
-    let P := T.range.orthogonalProjectionOnto.comp (c • mvfderiv 𝓘(ℝ, E3) F q)
-    Function.Surjective P ∧
-      (∀ v, ‖c • mvfderiv 𝓘(ℝ, E3) F q v - (P v : H)‖ ≤ e * Real.sqrt (c ^ 2 * g.inner q v v)) ∧
-      (∀ v, (∀ k, P k = 0 → g.inner q v k = 0) →
-        1 / 2 * Real.sqrt (c ^ 2 * g.inner q v v) ≤ ‖P v‖) ∧
-      ∀ v, ‖P v‖ ≤ 3 * C * Real.sqrt (c ^ 2 * g.inner q v v) := by
-  intro P
-  obtain ⟨hBapp, hBs, hBp⟩ := scaled_form g q c
-  have hlow' : ∃ w, (c ^ 2 • g.inner q) w w = 1 ∧ 9 / 10 < mvfderiv 𝓘(ℝ, E3) f q w := by
-    obtain ⟨w, hw1, hw⟩ := hlow
-    exact ⟨w, by rw [hBapp]; exact hw1, hw⟩
-  have hup' : ∀ v, |mvfderiv 𝓘(ℝ, E3) f q v| ≤ 2 * Real.sqrt ((c ^ 2 • g.inner q) v v) := by
-    intro v
-    rw [hBapp]
-    exact hup v
-  have hD' : ∀ v, ‖(c • mvfderiv 𝓘(ℝ, E3) F q) v - T (mvfderiv 𝓘(ℝ, E3) f q v)‖ ≤
-      e * Real.sqrt ((c ^ 2 • g.inner q) v v) := by
-    intro v
-    rw [hBapp, smul_apply]
-    exact hD v
-  obtain ⟨k1, k2, k3, k4⟩ := surjective_orthogonalProjection_comp_of_close (c ^ 2 • g.inner q) hBs hBp T hT hTC
-    (mvfderiv 𝓘(ℝ, E3) f q) hlow' hup' (c • mvfderiv 𝓘(ℝ, E3) F q) hD' he heC
-  refine ⟨k1, fun v => ?_, fun v hv => ?_, fun v => ?_⟩
-  · have h := k2 v
-    rw [hBapp, smul_apply] at h
-    exact h
-  · have h := k3 v (fun k hk => by rw [hBapp, hv k hk, mul_zero])
-    rw [hBapp] at h
-    exact h
-  · have h := k4 v
-    rw [hBapp] at h
-    exact h
 
 private theorem sgp05_row_radius_eq (Δ r : ℝ) :
     95 / 100 * (1000000 * Δ) * r = 950000 * Δ * r := by
@@ -266,7 +206,7 @@ private theorem sgp05_rank_at_preimage_SGP5 {Δ eg : ℝ} (hΔ : 1 ≤ Δ)
     intro v
     rw [← hηq]
     exact hSGq v
-  have hrk := rank_metric g q (ρ i.1)⁻¹
+  have hrk := DifferentialGeometry.Geometry.Metric.rank_metric g q (ρ i.1)⁻¹
     (P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord
     (cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero))
     Tx hTlow hTC hlow hup hD he25 heC

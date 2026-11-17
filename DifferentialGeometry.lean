@@ -2460,6 +2460,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.In
 public import DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.MeasurableDescent
 public import DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.ThickPartCompactness
 public import DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.Unimodularity
+public import DifferentialGeometry.Analysis.Integration.Measure.Haar
 public import DifferentialGeometry.Analysis.Integration.Measure.HaarQuasiMeasurePreserving
 public import DifferentialGeometry.Analysis.Integration.Measure.HalfBallRatio
 public import DifferentialGeometry.Analysis.Integration.Measure.HalfSpaceBall
@@ -20737,6 +20738,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.CurveNaturality
 public import DifferentialGeometry.Geometry.Metric.Pullback.CutPiece
 public import DifferentialGeometry.Geometry.Metric.Pullback.DerivativeNorm
 public import DifferentialGeometry.Geometry.Metric.Pullback.DerivativeOrder
+public import DifferentialGeometry.Geometry.Metric.Pullback.Descent
 public import DifferentialGeometry.Geometry.Metric.Pullback.EmbeddingPullback
 public import DifferentialGeometry.Geometry.Metric.Pullback.Euclidean
 public import DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.ChainRule
@@ -20804,6 +20806,7 @@ public import DifferentialGeometry.Geometry.Metric.RadialField
 public import DifferentialGeometry.Geometry.Metric.RadialFrame
 public import DifferentialGeometry.Geometry.Metric.RadialSupportBuffer
 public import DifferentialGeometry.Geometry.Metric.RadialTranslation
+public import DifferentialGeometry.Geometry.Metric.Rank.Derivative
 public import DifferentialGeometry.Geometry.Metric.Rank.LineExclusion
 public import DifferentialGeometry.Geometry.Metric.Rank.LineThreePoints
 public import DifferentialGeometry.Geometry.Metric.Rank.PlanarCone
@@ -24054,6 +24057,7 @@ public import DifferentialGeometry.Topology.Manifold.AddCircle.RegularLiftExtens
 public import DifferentialGeometry.Topology.Manifold.AddCircle.SmoothEmbedding
 public import DifferentialGeometry.Topology.Manifold.AddCircle.VectorField
 public import DifferentialGeometry.Topology.Manifold.AddCirclePeriodicCover
+public import DifferentialGeometry.Topology.Manifold.AffineAction
 public import DifferentialGeometry.Topology.Manifold.AffineBallIsotopy
 public import DifferentialGeometry.Topology.Manifold.AffineBallTransport
 public import DifferentialGeometry.Topology.Manifold.AffineCharts

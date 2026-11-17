@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterAgeObject
+public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -37,30 +38,6 @@ namespace DifferentialGeometry.Geometry.Curvature
 
 universe u
 
-theorem weighted_rm_sq_scale_inv
-    {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
-    [IsManifold ThreeModel ∞ X] [T2Space X]
-    (g : SmoothRiemannianMetric ThreeModel X) (c : ℝ) (hc : 0 < c) (r : ℝ) (x : X) :
-    (r / Real.sqrt c) ^ 4 * normSq0S (scaleMetric c⁻¹ (inv_pos.mpr hc) g) x 4
-        (metricRm04At (scaleMetric c⁻¹ (inv_pos.mpr hc) g) x) =
-      r ^ 4 * normSq0S g x 4 (metricRm04At g x) := by
-  let : IsManifold ThreeModel 1 X := IsManifold.of_le (n := ∞) (by decide)
-  have hnorm : normSq0S (scaleMetric c⁻¹ (inv_pos.mpr hc) g) x 4
-      (metricRm04At (scaleMetric c⁻¹ (inv_pos.mpr hc) g) x) =
-      c ^ 2 * normSq0S g x 4 (metricRm04At g x) := by
-    simp only [← metricRm04_apply]
-    rw [metricRm_scale, normSq0S_smul, normSq0S_scale, inv_inv]
-    have hcancel : (c⁻¹) ^ 2 * c ^ 4 = c ^ 2 := by
-      calc
-        _ = (c⁻¹ * c) ^ 2 * c ^ 2 := by ring
-        _ = _ := by rw [inv_mul_cancel₀ hc.ne', one_pow, one_mul]
-    rw [← mul_assoc, hcancel]
-  have hsqrt : (Real.sqrt c) ^ 4 = c ^ 2 := by
-    calc
-      _ = ((Real.sqrt c) ^ 2) ^ 2 := by ring
-      _ = _ := by rw [Real.sq_sqrt hc.le]
-  rw [hnorm, div_pow, hsqrt, ← mul_assoc, div_mul_cancel₀ _ (pow_ne_zero 2 hc.ne')]
-
 end DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
@@ -92,6 +69,6 @@ theorem TerminalLimitMetric.weighted_rm_sq_rescale
     (L.rescale c hc).metric (scaleMetric c⁻¹ (inv_pos.mpr hc) L.metric)
     (L.rescale_metric_heq c hc) xScaled x hx
   rw [hnorm]
-  exact weighted_rm_sq_scale_inv L.metric c hc r x
+  exact weighted_normSq0S_rm04_scaleMetric L.metric c hc r x
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

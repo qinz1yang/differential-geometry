@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.SlimRank
+public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectedRank
 
 @[expose] public section
@@ -43,7 +44,7 @@ theorem firstCloud_rank_metric {X : Type} [MetricSpace X] [ChartedSpace E3 X]
         1 / 2 * Real.sqrt (c ^ 2 * g.inner q v v) ≤ ‖P v‖) ∧
       ∀ v, ‖P v‖ ≤ 3 * C * Real.sqrt (c ^ 2 * g.inner q v v) := by
   intro P
-  obtain ⟨hBapp, hBs, hBp⟩ := scaled_form g q c
+  obtain ⟨hBapp, hBs, hBp⟩ := DifferentialGeometry.Geometry.Curvature.scaled_inner_eq_and_symm_and_nonneg g q c
   have hlow' : ∀ ξ : ℝ², ‖ξ‖ = 1 → ∃ w, (c ^ 2 • g.inner q) w w = 1 ∧
       ‖mvfderiv 𝓘(ℝ, E3) f q w - ξ‖ ≤ d := by
     intro ξ hξ

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedNormalization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeightedCurvatureNormRescaling
+public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 
 @[expose] public section
 
@@ -57,7 +58,7 @@ theorem weighted_stage_rescale (j : Fin (K.eventCount + 1)) (t ρ : ℝ)
       ρ ^ 4 * normSq0S (K.toHistory.stageMetric j (c * t)) z 4
         (metricRm04At (K.toHistory.stageMetric j (c * t)) z) := by
   rw [K.rescale_stage_metric c hc j t]
-  exact DifferentialGeometry.Geometry.Curvature.weighted_rm_sq_scale_inv _ c hc ρ z
+  exact DifferentialGeometry.Geometry.Curvature.weighted_normSq0S_rm04_scaleMetric _ c hc ρ z
 
 theorem isRmControlled_rescale {a t : Icc (0 : ℝ) K.toHistory.horizon} (hat : a ≤ t)
     {x : (K.toHistory.stageAt t).Carrier}

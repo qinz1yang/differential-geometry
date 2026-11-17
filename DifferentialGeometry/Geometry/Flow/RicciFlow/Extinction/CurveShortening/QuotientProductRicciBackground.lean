@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ProductLine
+public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 public import DifferentialGeometry.Topology.Manifold.AddCircle.LocalLift
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
@@ -15,36 +16,6 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
-
-namespace DifferentialGeometry.Topology
-
-theorem contMDiffWithinAt_of_exists_addCircle_lift {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] {U : Set E} {q : E} {f : E → AddCircle (1 : ℝ)} (hq : q ∈ U)
-    (h : ∃ φ : E → ℝ, ContDiffWithinAt ℝ ∞ φ U q ∧
-      (fun p => (φ p : AddCircle (1 : ℝ))) =ᶠ[𝓝[U] q] f) :
-    ContMDiffWithinAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ f U q := by
-  obtain ⟨φ, hφ, hφf⟩ := h
-  have hφ' : ContMDiffWithinAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ φ U q :=
-    contMDiffWithinAt_iff_contDiffWithinAt.mpr hφ
-  have hcoe : ContMDiffWithinAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞
-      (fun p => (φ p : AddCircle (1 : ℝ))) U q :=
-    (AddCircle.contMDiff_coe.contMDiffAt).comp_contMDiffWithinAt q hφ'
-  exact hcoe.congr_of_eventuallyEq hφf.symm (hφf.symm.eq_of_nhdsWithin hq)
-
-theorem exists_contDiffOn_addCircle_lift_of_contMDiffOn {s : Set ℝ} (hs : Convex ℝ s)
-    (hne : s.Nonempty) (f : ℝ × ℝ → AddCircle (1 : ℝ))
-    (hper : ∀ p : ℝ × ℝ, f (p.1 + 1, p.2) = f p)
-    (hf : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ) ∞ f ((univ : Set ℝ) ×ˢ s)) :
-    ∃ (g : ℝ × ℝ → ℝ) (d : ℤ), ContDiffOn ℝ ∞ g ((univ : Set ℝ) ×ˢ s) ∧
-      (∀ q ∈ (univ : Set ℝ) ×ˢ s, (g q : AddCircle (1 : ℝ)) = f q) ∧
-      (∀ q ∈ (univ : Set ℝ) ×ˢ s, g (q.1 + 1, q.2) = g q + d) := by
-  have hloc : ∀ q ∈ (univ : Set ℝ) ×ˢ s, ∃ φ : ℝ × ℝ → ℝ,
-      ContDiffWithinAt ℝ ∞ φ ((univ : Set ℝ) ×ˢ s) q ∧
-      (fun p => (φ p : AddCircle (1 : ℝ))) =ᶠ[𝓝[(univ : Set ℝ) ×ˢ s] q] f :=
-    fun q hq => exists_contDiffWithinAt_addCircle_lift (hf q hq)
-  exact exists_contDiffOn_addCircle_lift_of_periodic hs hne f hper hloc
-
-end DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
@@ -140,7 +111,7 @@ private theorem ricciTensor_scaleEuclideanReal_eq_zero (lambda : ℝ) (hlambda :
   rw [← DifferentialGeometry.metricRicciAt_apply_eq_ricciTensor
     (g := DifferentialGeometry.scaleMetric (I := 𝓘(ℝ, ℝ)) (lambda ^ 2) (pow_pos hlambda 2)
       (DifferentialGeometry.euclideanMetric (E := ℝ))) (x := y) v w]
-  exact DifferentialGeometry.RicciFlow.metricRicciAt_scaleMetric_euclideanMetric (lambda ^ 2)
+  exact DifferentialGeometry.Geometry.Curvature.metricRicciAt_scaleMetric_euclideanMetric (lambda ^ 2)
     (pow_pos hlambda 2) y (vec2 (I := 𝓘(ℝ, ℝ)) (x := y) v w)
 
 omit [CompleteSpace E] in

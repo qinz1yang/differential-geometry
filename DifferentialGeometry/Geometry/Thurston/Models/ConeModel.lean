@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Thurston.Descent
+public import DifferentialGeometry.Topology.Manifold.AffineAction
 public import DifferentialGeometry.Geometry.Thurston.Models.ConnectionMetrics
 public import DifferentialGeometry.Geometry.Thurston.Models.HomogeneousCompleteness
 public import DifferentialGeometry.Geometry.ModelGeometry.RadialProfile
@@ -250,14 +251,14 @@ theorem finite_norm_translationPart_le [Fact (ℓ ≠ 0)] (R : ℝ) :
   · exact_mod_cast h2
 
 instance [Fact (ℓ ≠ 0)] : ProperlyDiscontinuousSMul (ScrewGroup θ ℓ) ModelCoordinates :=
-  properlyDiscontinuousSMul_of_affine linearPart translationPart smul_def
+  DifferentialGeometry.Topology.Manifold.properlyDiscontinuousSMul_of_affine linearPart translationPart smul_def
     finite_norm_translationPart_le
 
 instance : ContinuousConstSMul (ScrewGroup θ ℓ) ModelCoordinates :=
-  continuousConstSMul_of_affine linearPart translationPart smul_def
+  DifferentialGeometry.Topology.Manifold.continuousConstSMul_of_affine linearPart translationPart smul_def
 
 instance : ContMDiffConstSMul (𝓡 3) ∞ (ScrewGroup θ ℓ) ModelCoordinates :=
-  contMDiffConstSMul_of_affine linearPart translationPart smul_def
+  DifferentialGeometry.Topology.Manifold.contMDiffConstSMul_of_affine linearPart translationPart smul_def
 
 instance [Fact (ℓ ≠ 0)] : IsCancelSMul (ScrewGroup θ ℓ) ModelCoordinates :=
   isCancelSMul_iff_eq_one_of_smul_eq.mpr eq_one_of_smul_eq

@@ -2,6 +2,7 @@ module
 
 public import Mathlib.GroupTheory.Torsion
 public import Mathlib.Topology.Covering.Quotient
+public import Mathlib.Geometry.Manifold.Algebra.SMul
 
 @[expose] public section
 
@@ -25,3 +26,19 @@ theorem isCoveringMap_quotientMk_of_torsion_free [ProperlyDiscontinuousSMul G X]
   exact (isQuotientCoveringMap_quotientMk_of_properlyDiscontinuousSMul (G := G)).isCoveringMap
 
 end MulAction
+
+namespace DifferentialGeometry.Topology
+
+open scoped Manifold ContDiff
+
+variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable (Γ M : Type*) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [Group Γ] [MulAction Γ M] [ProperlyDiscontinuousSMul Γ M] [ContinuousConstSMul Γ M]
+  [IsCancelSMul Γ M] [T2Space M] [LocallyCompactSpace M] [ContMDiffConstSMul I ∞ Γ M]
+
+theorem isCoveringMap_quotient_mk :
+    IsCoveringMap (Quotient.mk'' : M → MulAction.orbitRel.Quotient Γ M) :=
+  isQuotientCoveringMap_quotientMk_of_properlyDiscontinuousSMul.isCoveringMap
+
+end DifferentialGeometry.Topology

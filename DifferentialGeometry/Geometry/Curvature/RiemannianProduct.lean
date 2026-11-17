@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.Product
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Product
 
 @[expose] public section
 
@@ -50,6 +51,31 @@ theorem metricRm04At_product_real_of_inner_eq
   simp
 
 end Curvature
+
+
+section Product
+
+open DifferentialGeometry.Tensor0SBundle
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+
+variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    {K : Type*} [TopologicalSpace K] {J : ModelWithCorners ℝ F K} {N : Type*} [TopologicalSpace N]
+    [ChartedSpace K N] [IsManifold J ∞ N] [T2Space N]
+
+theorem normSq0S_iterCov_ricci_prod_of_ricciFlat [BoundarylessManifold I M]
+    [BoundarylessManifold J N]
+    (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
+    (hflat : ∀ (y : N) (w : Fin 2 → TangentSpace J y), metricRicciAt h y w = 0)
+    (m : ℕ) (p : M × N) :
+    normSq0S (g.prod h) p (2 + m) (DifferentialGeometry.CheegerGromovCompactness.iterCov (g.prod h) 2 (metricRicci (g.prod h)) m p) =
+      normSq0S g p.1 (2 + m) (DifferentialGeometry.CheegerGromovCompactness.iterCov g 2 (metricRicci g) m p.1) :=
+  DifferentialGeometry.CheegerGromovCompactness.normSq0S_prod_of_forall_fst (I := I) (J := J) g h p (2 + m) _ _
+    (fun slots => DifferentialGeometry.CheegerGromovCompactness.iterCov_ricci_prod_flat_apply (I := I) (J := J) g h hflat m p slots)
+
+end Product
 
 end DifferentialGeometry.Geometry.Curvature
 

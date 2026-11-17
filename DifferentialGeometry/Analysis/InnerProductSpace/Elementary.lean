@@ -53,4 +53,11 @@ theorem abs_inner_add_sub_le (g : SmoothRiemannianMetric I M) (x : M) (X Y : Tan
     have h1 : 1 / ε * g.inner x X X = a ^ 2 / ε := by rw [ha2]; ring
     nlinarith only [hcsu, h1, hyoung, ha2, hb2, ha0, hb0, hXX, hε]
 
+
+theorem norm_cos_smul_add_sin_smul (a b : ℝ) :
+    ‖a • (EuclideanSpace.single 0 1 : EuclideanSpace ℝ (Fin 4)) +
+      b • EuclideanSpace.single 1 1‖ ^ 2 = a ^ 2 + b ^ 2 := by
+  rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_four]
+  simp
+
 end DifferentialGeometry.Analysis

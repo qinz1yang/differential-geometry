@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallCurvatureNormalization
+public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
 
 @[expose] public section
@@ -159,7 +160,7 @@ theorem rescaleTrace_stage_weight {a t : Icc (0 : ℝ) H.toHistory.horizon}
     _ = r ^ 4 * normSq0S (H.toHistory.stageMetric (H'.activeStage s') s) x' 4
         (metricRm04At (H.toHistory.stageMetric (H'.activeStage s') s) x') := by
       rw [hmetric]
-      exact weighted_rm_sq_scale_inv _ c hc r x'
+      exact weighted_normSq0S_rm04_scaleMetric _ c hc r x'
     _ = _ := carrier_congr (S := H.stage)
       (fun j z _ => r ^ 4 * normSq0S (H.toHistory.stageMetric j s) z 4
         (metricRm04At (H.toHistory.stageMetric j s) z))

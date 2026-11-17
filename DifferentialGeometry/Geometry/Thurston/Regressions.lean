@@ -11,6 +11,8 @@ public import DifferentialGeometry.Geometry.Metric.ModelAtlas.LocalPullback
 public import DifferentialGeometry.Geometry.Metric.Completeness.OpenSubset
 public import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
 public import DifferentialGeometry.Analysis.Integration.Measure.AddHaar.HalfSpace
+public import DifferentialGeometry.Analysis.InnerProductSpace.Elementary
+public import DifferentialGeometry.Topology.Manifold.AffineAction
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.SimpleRing.Principal
@@ -104,16 +106,16 @@ theorem finite_norm_translationPart_le (R : ℝ) :
 end TorusLattice
 
 instance : ProperlyDiscontinuousSMul TorusLattice E3 :=
-  properlyDiscontinuousSMul_of_affine (fun _ => LinearIsometryEquiv.refl ℝ E3)
+  DifferentialGeometry.Topology.Manifold.properlyDiscontinuousSMul_of_affine (fun _ => LinearIsometryEquiv.refl ℝ E3)
     TorusLattice.translationPart TorusLattice.smul_def
     TorusLattice.finite_norm_translationPart_le
 
 instance : ContinuousConstSMul TorusLattice E3 :=
-  continuousConstSMul_of_affine (fun _ => LinearIsometryEquiv.refl ℝ E3)
+  DifferentialGeometry.Topology.Manifold.continuousConstSMul_of_affine (fun _ => LinearIsometryEquiv.refl ℝ E3)
     TorusLattice.translationPart TorusLattice.smul_def
 
 instance : ContMDiffConstSMul (𝓡 3) ∞ TorusLattice E3 :=
-  contMDiffConstSMul_of_affine (fun _ => LinearIsometryEquiv.refl ℝ E3)
+  DifferentialGeometry.Topology.Manifold.contMDiffConstSMul_of_affine (fun _ => LinearIsometryEquiv.refl ℝ E3)
     TorusLattice.translationPart TorusLattice.smul_def
 
 instance : IsCancelSMul TorusLattice E3 :=
@@ -446,14 +448,8 @@ def sphereCurve (t : ℝ) : E4 :=
   Real.cos (sphereAngle t) • EuclideanSpace.single 0 1 +
     Real.sin (sphereAngle t) • EuclideanSpace.single 1 1
 
-theorem norm_cos_smul_add_sin_smul (a b : ℝ) :
-    ‖a • (EuclideanSpace.single 0 1 : E4) + b • EuclideanSpace.single 1 1‖ ^ 2 =
-      a ^ 2 + b ^ 2 := by
-  rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_four]
-  simp
-
 theorem sphereCurve_mem (t : ℝ) : sphereCurve t ∈ Metric.sphere (0 : E4) 1 := by
-  have h := norm_cos_smul_add_sin_smul (Real.cos (sphereAngle t)) (Real.sin (sphereAngle t))
+  have h := DifferentialGeometry.Analysis.norm_cos_smul_add_sin_smul (Real.cos (sphereAngle t)) (Real.sin (sphereAngle t))
   rw [Real.cos_sq_add_sin_sq] at h
   rw [mem_sphere_zero_iff_norm, ← sq_eq_sq₀ (norm_nonneg _) zero_le_one, one_pow]
   exact h
@@ -541,7 +537,7 @@ theorem sphericalModel_puncture_rejected :
         (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) sphereRay t 1))
       (Geometry.dIncl (n := 3) (sphereRay t : RoundThree)
         (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) sphereRay t 1)) ≤ _
-    rw [dIncl_mfderiv_sphereRay, real_inner_self_eq_norm_sq, norm_cos_smul_add_sin_smul]
+    rw [dIncl_mfderiv_sphereRay, real_inner_self_eq_norm_sq, DifferentialGeometry.Analysis.norm_cos_smul_add_sin_smul]
     set d := 1 / (1 + Real.exp t ^ 2) * Real.exp t
     have hd : 0 ≤ d := by positivity
     have hle : d ≤ Real.exp t := by
@@ -570,12 +566,6 @@ private theorem euclideanSpace_proj_two_ne_zero :
   intro h
   have hz := congrArg (fun f : E3 →L[ℝ] ℝ => f modelZAxis) h
   simp [modelZAxis, EuclideanSpace.proj] at hz
-
-theorem addHaar_lowerHalfSpace_eq_top [MeasurableSpace E3] [BorelSpace E3]
-    (μ : MeasureTheory.Measure E3) [μ.IsAddHaarMeasure] : μ {p : E3 | p 2 ≤ 0} = ⊤ := by
-  simpa using
-    Measure.addHaar_halfSpace_eq_top μ (EuclideanSpace.proj (2 : Fin 3))
-      euclideanSpace_proj_two_ne_zero 0
 
 theorem coordinateHyperbolic_volume_eq_top :
     Integral.Measure.riemannianVolumeMeasure (𝓡 3) E3 (coordinateModelMetric .hyperbolic)

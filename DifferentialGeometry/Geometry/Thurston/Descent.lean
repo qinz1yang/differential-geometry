@@ -5,6 +5,9 @@ public import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 public import Mathlib.Algebra.Group.MinimalAxioms
 public import DifferentialGeometry.Geometry.Metric.Quotient
 public import DifferentialGeometry.Geometry.Thurston.Atlas
+public import DifferentialGeometry.Geometry.Metric.Pullback.Descent
+public import DifferentialGeometry.Topology.Covering.Quotient
+public import DifferentialGeometry.Topology.Manifold.AffineAction
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
@@ -76,40 +79,6 @@ variable {E F G H H' H'' M N P : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
   [TopologicalSpace P] [ChartedSpace H'' P] [IsManifold K ∞ P]
-
-omit [FiniteDimensional ℝ F] [IsManifold K ∞ P] in
-theorem exists_descended_chart [T2Space M] {g : SmoothRiemannianMetric I M}
-    {gQ : SmoothRiemannianMetric J N} {π : M → N} (hπ : IsLocalDiffeomorph I J ∞ π)
-    (hpull : localPullMetric gQ π hπ = g) (e : PartialDiffeomorph K I P M ∞) {y : M}
-    (hy : y ∈ e.target) :
-    ∃ d : PartialDiffeomorph K J P N ∞, π y ∈ d.target ∧ d.source ⊆ e.source ∧
-      ∀ p ∈ d.source, ∀ v w : TangentSpace K p,
-        gQ.inner (d p) (mfderiv K J d p v) (mfderiv K J d p w) =
-          g.inner (e p) (mfderiv K I e p v) (mfderiv K I e p w) := by
-  obtain ⟨Φ, hyΦ, hΦ⟩ := hπ y
-  let d := e.trans Φ
-  refine ⟨d, ?_, fun p hp => hp.1, ?_⟩
-  · change π y ∈ Φ.target ∩ Φ.symm ⁻¹' e.target
-    rw [hΦ hyΦ]
-    refine ⟨Φ.map_source hyΦ, ?_⟩
-    rw [Set.mem_preimage, PartialDiffeomorph.symm_toPartialEquiv,
-      Φ.toPartialEquiv.left_inv hyΦ]
-    exact hy
-  · intro p hp v w
-    have hpe : p ∈ e.source := hp.1
-    have hpΦ : e p ∈ Φ.source := hp.2
-    have hdp : d p = π (e p) := (hΦ hpΦ).symm
-    have hloc : (d : P → N) =ᶠ[𝓝 p] π ∘ e := by
-      filter_upwards [d.open_source.mem_nhds hp] with z hz
-      exact (hΦ hz.2).symm
-    have he : MDifferentiableAt K I e p := e.mdifferentiableAt (by decide) hpe
-    have hπd : MDifferentiableAt I J π (e p) :=
-      (hπ.contMDiff.mdifferentiableAt (by decide))
-    have hder (u : TangentSpace K p) :
-        mfderiv K J d p u = mfderiv I J π (e p) (mfderiv K I e p u) := by
-      rw [hloc.mfderiv_eq]
-      exact mfderiv_comp_apply p hπd he u
-    rw [hder, hder, hdp, ← hpull, localPullMetric_inner]
 
 omit [FiniteDimensional ℝ F] in
 theorem ModelAtlas.descendAlong [T2Space M] {g : SmoothRiemannianMetric I M}
@@ -226,11 +195,6 @@ theorem isLocalDiffeomorph_orbitMk :
     IsLocalDiffeomorph I I ∞ (Quotient.mk'' : M → MulAction.orbitRel.Quotient Γ M) :=
   MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (n := ∞) I
 
-variable (Γ M) in
-theorem isCoveringMap_orbitMk :
-    IsCoveringMap (Quotient.mk'' : M → MulAction.orbitRel.Quotient Γ M) :=
-  isQuotientCoveringMap_quotientMk_of_properlyDiscontinuousSMul.isCoveringMap
-
 variable (Γ) in
 def quotientMetric (g : SmoothRiemannianMetric I M)
     (hinv : ∀ γ : Γ,
@@ -260,7 +224,7 @@ theorem RiemannianMetricComplete.quotient [SigmaCompactSpace M]
       Diffeomorph.pullbackMetric g (MulAction.smulDiffeomorph (n := ∞) I γ) = g) :
     RiemannianMetricComplete (quotientMetric Γ g hinv) :=
   RiemannianMetricComplete.of_coveringMap_localPullMetric g _ (isLocalDiffeomorph_orbitMk I Γ M)
-    (isCoveringMap_orbitMk Γ M) Quotient.mk''_surjective (localPullMetric_quotientMetric g hinv)
+    (DifferentialGeometry.Topology.isCoveringMap_quotient_mk Γ M) Quotient.mk''_surjective (localPullMetric_quotientMetric g hinv)
     hg
 
 variable [SigmaCompactSpace M]
@@ -272,7 +236,7 @@ def GeometricStructure.quotient (G : GeometricStructure I M)
     (hvol : G.model = .hyperbolic → Integral.Measure.riemannianVolumeMeasure I
       (MulAction.orbitRel.Quotient Γ M) (quotientMetric Γ G.metric hinv) Set.univ < ⊤) :
     GeometricStructure I (MulAction.orbitRel.Quotient Γ M) :=
-  G.descend (isLocalDiffeomorph_orbitMk I Γ M) (isCoveringMap_orbitMk Γ M)
+  G.descend (isLocalDiffeomorph_orbitMk I Γ M) (DifferentialGeometry.Topology.isCoveringMap_quotient_mk Γ M)
     Quotient.mk''_surjective (quotientMetric Γ G.metric hinv)
     (localPullMetric_quotientMetric G.metric hinv) hvol
 
@@ -299,7 +263,7 @@ def GeometricStructure.quotientOfCompact [CompactSpace (MulAction.orbitRel.Quoti
       Diffeomorph.pullbackMetric G.metric (MulAction.smulDiffeomorph (n := ∞) I γ) =
         G.metric) :
     GeometricStructure I (MulAction.orbitRel.Quotient Γ M) :=
-  G.descendOfCompact (isLocalDiffeomorph_orbitMk I Γ M) (isCoveringMap_orbitMk Γ M)
+  G.descendOfCompact (isLocalDiffeomorph_orbitMk I Γ M) (DifferentialGeometry.Topology.isCoveringMap_quotient_mk Γ M)
     Quotient.mk''_surjective (quotientMetric Γ G.metric hinv)
     (localPullMetric_quotientMetric G.metric hinv)
 
@@ -331,34 +295,6 @@ theorem euclideanModelMetric_pullback_affine (Φ : E3 ≃ₘ⟮𝓡 3, 𝓡 3⟯
 section Affine
 
 variable {Γ : Type*} [Group Γ] [MulAction Γ E3]
-
-theorem properlyDiscontinuousSMul_of_affine (A : Γ → E3 ≃ₗᵢ[ℝ] E3) (c : Γ → E3)
-    (hact : ∀ γ x, γ • x = A γ x + c γ) (hfin : ∀ R : ℝ, {γ : Γ | ‖c γ‖ ≤ R}.Finite) :
-    ProperlyDiscontinuousSMul Γ E3 := by
-  refine ⟨fun {K L} hK hL => ?_⟩
-  obtain ⟨R, hR⟩ := (hK.isBounded.union hL.isBounded).subset_closedBall (0 : E3)
-  refine (hfin (R + R)).subset ?_
-  rintro γ ⟨_, ⟨k, hk, rfl⟩, hl⟩
-  have hk' : ‖k‖ ≤ R := mem_closedBall_zero_iff.mp (hR (Or.inl hk))
-  have hl' : ‖A γ k + c γ‖ ≤ R := by
-    rw [← hact]
-    exact mem_closedBall_zero_iff.mp (hR (Or.inr hl))
-  change ‖c γ‖ ≤ R + R
-  calc ‖c γ‖ = ‖(A γ k + c γ) - A γ k‖ := by rw [add_sub_cancel_left]
-    _ ≤ ‖A γ k + c γ‖ + ‖A γ k‖ := norm_sub_le _ _
-    _ ≤ R + R := by rw [LinearIsometryEquiv.norm_map]; linarith
-
-theorem continuousConstSMul_of_affine (A : Γ → E3 ≃ₗᵢ[ℝ] E3) (c : Γ → E3)
-    (hact : ∀ γ x, γ • x = A γ x + c γ) : ContinuousConstSMul Γ E3 := by
-  refine ⟨fun γ => ?_⟩
-  rw [show (fun x : E3 => γ • x) = fun x => A γ x + c γ from funext (hact γ)]
-  exact (A γ).continuous.add continuous_const
-
-theorem contMDiffConstSMul_of_affine (A : Γ → E3 ≃ₗᵢ[ℝ] E3) (c : Γ → E3)
-    (hact : ∀ γ x, γ • x = A γ x + c γ) : ContMDiffConstSMul (𝓡 3) ∞ Γ E3 := by
-  refine ⟨fun γ => ?_⟩
-  rw [show (fun x : E3 => γ • x) = fun x => A γ x + c γ from funext (hact γ)]
-  exact contMDiff_iff_contDiff.mpr ((A γ).contDiff.add contDiff_const)
 
 theorem euclideanModelMetric_invariant_of_affine [ContMDiffConstSMul (𝓡 3) ∞ Γ E3]
     (A : Γ → E3 ≃ₗᵢ[ℝ] E3) (c : Γ → E3) (hact : ∀ γ x, γ • x = A γ x + c γ) (γ : Γ) :
@@ -559,16 +495,16 @@ theorem finite_norm_translationPart_le (R : ℝ) :
 end KleinBottleGroup
 
 instance : ProperlyDiscontinuousSMul KleinBottleGroup E3 :=
-  properlyDiscontinuousSMul_of_affine KleinBottleGroup.linearPart
+  DifferentialGeometry.Topology.Manifold.properlyDiscontinuousSMul_of_affine KleinBottleGroup.linearPart
     KleinBottleGroup.translationPart KleinBottleGroup.smul_def
     KleinBottleGroup.finite_norm_translationPart_le
 
 instance : ContinuousConstSMul KleinBottleGroup E3 :=
-  continuousConstSMul_of_affine KleinBottleGroup.linearPart
+  DifferentialGeometry.Topology.Manifold.continuousConstSMul_of_affine KleinBottleGroup.linearPart
     KleinBottleGroup.translationPart KleinBottleGroup.smul_def
 
 instance : ContMDiffConstSMul (𝓡 3) ∞ KleinBottleGroup E3 :=
-  contMDiffConstSMul_of_affine KleinBottleGroup.linearPart
+  DifferentialGeometry.Topology.Manifold.contMDiffConstSMul_of_affine KleinBottleGroup.linearPart
     KleinBottleGroup.translationPart KleinBottleGroup.smul_def
 
 instance : IsCancelSMul KleinBottleGroup E3 :=
@@ -592,17 +528,17 @@ theorem torusTranslations_smul (γ : torusTranslations) (x : E3) :
     id]
 
 instance : ProperlyDiscontinuousSMul torusTranslations E3 :=
-  properlyDiscontinuousSMul_of_affine (fun γ => (γ : KleinBottleGroup).linearPart)
+  DifferentialGeometry.Topology.Manifold.properlyDiscontinuousSMul_of_affine (fun γ => (γ : KleinBottleGroup).linearPart)
     (fun γ => (γ : KleinBottleGroup).translationPart) (fun γ x => KleinBottleGroup.smul_def γ x)
     (fun R => (KleinBottleGroup.finite_norm_translationPart_le R).preimage
       Subtype.val_injective.injOn)
 
 instance : ContinuousConstSMul torusTranslations E3 :=
-  continuousConstSMul_of_affine (fun γ => (γ : KleinBottleGroup).linearPart)
+  DifferentialGeometry.Topology.Manifold.continuousConstSMul_of_affine (fun γ => (γ : KleinBottleGroup).linearPart)
     (fun γ => (γ : KleinBottleGroup).translationPart) (fun γ x => KleinBottleGroup.smul_def γ x)
 
 instance : ContMDiffConstSMul (𝓡 3) ∞ torusTranslations E3 :=
-  contMDiffConstSMul_of_affine (fun γ => (γ : KleinBottleGroup).linearPart)
+  DifferentialGeometry.Topology.Manifold.contMDiffConstSMul_of_affine (fun γ => (γ : KleinBottleGroup).linearPart)
     (fun γ => (γ : KleinBottleGroup).translationPart) (fun γ x => KleinBottleGroup.smul_def γ x)
 
 instance : IsCancelSMul torusTranslations E3 :=
