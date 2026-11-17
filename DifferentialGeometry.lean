@@ -8383,6 +8383,7 @@ public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.Localiz
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LongTestValues
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialAdaptedCoordinates
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RankOneAdaptedCoordinates
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RankOneTests
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RankOneValueCoordinates
 public import DifferentialGeometry.Geometry.Comparison.Distortion
 public import DifferentialGeometry.Geometry.Comparison.EightChartCovering

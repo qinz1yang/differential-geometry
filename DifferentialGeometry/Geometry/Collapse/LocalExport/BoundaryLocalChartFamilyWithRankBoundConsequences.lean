@@ -19,16 +19,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem not_hasEuclideanSplitting_three_of_rank_le_two {X : Type} [mX : MetricSpace X]
-    {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {x : X}
-    (h : scaledSplittingRank.{0, 0} ρ hρ β x ≤ 2) :
-    ¬ @HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) x 3 (β 3) :=
-  fun h3 => by
-    have h' := @le_splittingRank.{0, 0} X (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) x β 3 3 le_rfl
-      h3
-    change @splittingRank.{0, 0} X (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) x β 3 ≤ 2 at h
-    omega
-
 section Final
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]

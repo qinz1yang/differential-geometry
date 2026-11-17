@@ -55,6 +55,11 @@ theorem splittingRank_zero_iff (p : X) (β : ℕ → ℝ) (N : ℕ) :
   classical
   exact Nat.findGreatest_eq_zero_iff (P := fun j => HasEuclideanSplitting.{u, v} p j (β j))
 
+theorem hasEuclideanSplitting_of_splittingRank_eq {p : X}
+    {β : ℕ → ℝ} {N k : ℕ} (hk : k ≠ 0) (h : splittingRank.{u, v} p β N = k) :
+    HasEuclideanSplitting.{u, v} p k (β k) :=
+  ((splittingRank_eq_iff p β N k).mp h).2.1 hk
+
 theorem hasSplitting_real_scaled {r : ℝ} (hr : 0 < r) {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) :
     @HasEuclideanSplitting.{0, 0} ℝ ((inferInstance : MetricSpace ℝ).rescale r⁻¹ (inv_pos.mpr hr))
       0 1 δ := by

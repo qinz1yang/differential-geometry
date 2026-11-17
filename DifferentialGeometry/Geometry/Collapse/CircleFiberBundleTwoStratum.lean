@@ -26,21 +26,9 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 universe uE uH u v
 
-theorem hasEuclideanSplitting_of_splittingRank_eq {X : Type u} [MetricSpace X] {p : X}
-    {β : ℕ → ℝ} {N k : ℕ} (hk : k ≠ 0) (h : splittingRank.{u, v} p β N = k) :
-    HasEuclideanSplitting.{u, v} p k (β k) :=
-  ((splittingRank_eq_iff p β N k).mp h).2.1 hk
-
 theorem hasEuclideanSplitting_two_of_splittingRank_eq_two {X : Type u} [MetricSpace X] {p : X}
     {β : ℕ → ℝ} (h : splittingRank.{u, 0} p β 3 = 2) : HasEuclideanSplitting.{u, 0} p 2 (β 2) :=
   hasEuclideanSplitting_of_splittingRank_eq (by norm_num) h
-
-theorem hasEuclideanSplitting_of_mem_scaledSplittingStratum_two {M : Type u}
-    [m : MetricSpace M] {ρ : M → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {p : M}
-    (hp : p ∈ scaledSplittingStratum.{u, v} ρ hρ β 2) :
-    @HasEuclideanSplitting.{u, v} M (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) p 2 (β 2) :=
-  @hasEuclideanSplitting_of_splittingRank_eq M (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) p β 3 2
-    (by norm_num) hp
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace

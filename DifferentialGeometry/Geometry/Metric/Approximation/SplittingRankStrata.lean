@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
+public import DifferentialGeometry.Geometry.Metric.Approximation.RealSplitting
 public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 
 @[expose] public section
@@ -137,5 +138,46 @@ theorem scaledSplittingRank_eq_one_of_exclusions {M : Type u} [m : MetricSpace M
   · exact absurd hspl h3
 
 end RankAdapters
+
+theorem hasEuclideanSplitting_of_mem_scaledSplittingStratum_two {M : Type u}
+    [m : MetricSpace M] {ρ : M → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {p : M}
+    (hp : p ∈ scaledSplittingStratum.{u, v} ρ hρ β 2) :
+    @HasEuclideanSplitting.{u, v} M (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) p 2 (β 2) :=
+  @hasEuclideanSplitting_of_splittingRank_eq M (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) p β 3 2
+    (by norm_num) hp
+
+theorem mem_scaledSplittingStratum_two_of_plane_approx {M : Type u} [m : MetricSpace M]
+    {ρ : M → ℝ} (hρ : ∀ y, 0 < ρ y) {β : ℕ → ℝ} {x : M}
+    (hΦ : Nonempty (@KleinerLottApprox M (WithLp 2 (ℝ × ℝ))
+      (m.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) _ x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) (β 2)))
+    (h3 : ¬ @HasEuclideanSplitting.{u, v} M (m.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) x 3
+      (β 3)) :
+    x ∈ scaledSplittingStratum.{u, v} ρ hρ β 2 := by
+  obtain ⟨Φ⟩ := hΦ
+  change scaledSplittingRank.{u, v} ρ hρ β x = 2
+  refine scaledSplittingRank_eq_iff.{u, v}.mpr ⟨by norm_num, fun _ =>
+    @hasEuclideanSplitting_two_of_plane_approximation.{u, v} M
+      (m.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) x (β 2) Φ, fun j hj hj3 => ?_⟩
+  obtain rfl : j = 3 := by omega
+  exact h3
+
+theorem hasEuclideanSplitting_two_and_not_mem_of_mem_two {M : Type u} [m : MetricSpace M]
+    {ρ : M → ℝ} {hρ : ∀ y, 0 < ρ y} {β : ℕ → ℝ} {x : M}
+    (hx : x ∈ scaledSplittingStratum.{u, v} ρ hρ β 2) :
+    @HasEuclideanSplitting.{u, v} M (m.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) x 2 (β 2) ∧
+      ∀ k : Fin 4, k ≠ 2 → x ∉ scaledSplittingStratum.{u, v} ρ hρ β k := by
+  have hrank : scaledSplittingRank.{u, v} ρ hρ β x = 2 := hx
+  exact ⟨(scaledSplittingRank_eq_iff.{u, v}.mp hrank).2.1 (by norm_num),
+    fun k hk hk' => disjoint_left.mp (scaledSplittingStrata_disjoint.{u, v} ρ hρ β hk) hk' hx⟩
+
+theorem not_hasEuclideanSplitting_three_of_rank_le_two {X : Type} [mX : MetricSpace X]
+    {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {x : X}
+    (h : scaledSplittingRank.{0, 0} ρ hρ β x ≤ 2) :
+    ¬ @HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) x 3 (β 3) :=
+  fun h3 => by
+    have h' := @le_splittingRank.{0, 0} X (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) x β 3 3 le_rfl
+      h3
+    change @splittingRank.{0, 0} X (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) x β 3 ≤ 2 at h
+    omega
 
 end DifferentialGeometry.MetricGeometry

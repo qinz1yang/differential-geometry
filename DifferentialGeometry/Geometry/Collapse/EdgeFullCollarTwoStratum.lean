@@ -48,21 +48,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 universe uE uH uM uY uS
 
-theorem mem_scaledSplittingStratum_two_of_plane_approx {M : Type uM} [m : MetricSpace M]
-    {ρ : M → ℝ} (hρ : ∀ y, 0 < ρ y) {β : ℕ → ℝ} {x : M}
-    (hΦ : Nonempty (@KleinerLottApprox M (WithLp 2 (ℝ × ℝ))
-      (m.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) _ x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) (β 2)))
-    (h3 : ¬ @HasEuclideanSplitting.{uM, uS} M (m.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) x 3
-      (β 3)) :
-    x ∈ scaledSplittingStratum.{uM, uS} ρ hρ β 2 := by
-  obtain ⟨Φ⟩ := hΦ
-  change scaledSplittingRank.{uM, uS} ρ hρ β x = 2
-  refine scaledSplittingRank_eq_iff.{uM, uS}.mpr ⟨by norm_num, fun _ =>
-    @hasEuclideanSplitting_two_of_plane_approximation.{uM, uS} M
-      (m.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) x (β 2) Φ, fun j hj hj3 => ?_⟩
-  obtain rfl : j = 3 := by omega
-  exact h3
-
 section LC20
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]

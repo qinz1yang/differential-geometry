@@ -9,6 +9,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalExistence
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.ChainRule
 public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Affine
 
 @[expose] public section
 
@@ -290,35 +291,6 @@ theorem disk_curvature_inequality_of_standardModelCopy
     exact hineq
 
 omit [FiniteDimensional ℝ E] in
-theorem mfderiv_straightLine_apply_one (z v : ℂ) (s : ℝ) :
-    mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) (fun t : ℝ => z + t • v) s (1 : ℝ) = v := by
-  have h : HasFDerivAt (fun t : ℝ => z + t • v) ((1 : ℝ →L[ℝ] ℝ).smulRight v) s :=
-    ((hasFDerivAt_id (x := s)).smul_const v).const_add z
-  rw [mfderiv_eq_fderiv, h.fderiv]
-  change ((1 : ℝ →L[ℝ] ℝ) (1 : ℝ)) • v = v
-  simp
-
-omit [FiniteDimensional ℝ E] in
-theorem contMDiffAt_straightLine (z v : ℂ) (s : ℝ) :
-    ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) ∞ (fun t : ℝ => z + t • v) s :=
-  (by fun_prop : ContDiffAt ℝ ∞ (fun t : ℝ => z + t • v) s).contMDiffAt
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] in
-theorem mfderiv_comp_straightLine {F : ℂ → Q} {z v : ℂ} {s : ℝ}
-    (hF : MDifferentiableAt 𝓘(ℝ, ℂ) I F (z + s • v)) :
-    mfderiv 𝓘(ℝ, ℝ) I (fun t : ℝ => F (z + t • v)) s (1 : ℝ) =
-      mfderiv 𝓘(ℝ, ℂ) I F (z + s • v) v := by
-  have h1 := mfderiv_comp_apply (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, ℂ)) (I'' := I)
-    (f := fun t : ℝ => z + t • v) (g := F) (x := s) hF
-    ((contMDiffAt_straightLine z v s).mdifferentiableAt (by decide))
-    (1 : TangentSpace 𝓘(ℝ, ℝ) s)
-  have hlin : (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) (fun t : ℝ => z + t • v) s)
-      (1 : TangentSpace 𝓘(ℝ, ℝ) s) = v :=
-    mfderiv_straightLine_apply_one z v s
-  rw [hlin, Function.comp_def] at h1
-  exact h1
-
-omit [FiniteDimensional ℝ E] in
 theorem chartRepAt_straightLine_differentiableAt {F : ℂ → Q} {z v : ℂ}
     (hF : ContMDiffAt 𝓘(ℝ, ℂ) I ∞ F z) :
     DifferentiableAt ℝ (chartRepAt (I := I) (fun t : ℝ => F (z + t • v))
@@ -329,13 +301,13 @@ theorem chartRepAt_straightLine_differentiableAt {F : ℂ → Q} {z v : ℂ}
       (fun y hy => hy.mdifferentiableAt (by decide))
   have hγ : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ (fun t : ℝ => F (z + t • v)) 0 :=
     (show ContMDiffAt 𝓘(ℝ, ℝ) I ∞ (F ∘ fun t : ℝ => z + t • v) 0 from
-      hF.comp_of_eq (contMDiffAt_straightLine z v 0) (by simp))
+      hF.comp_of_eq (DifferentialGeometry.Manifold.contMDiffAt_add_smul_real z v 0) (by simp))
   refine (Variation.velocity_rep_diffAt (I := I) _ _ hγ).congr_of_eventuallyEq ?_
   have hline : Tendsto (fun t : ℝ => z + t • v) (𝓝 (0 : ℝ)) (𝓝 z) := by
     have hc : Continuous fun t : ℝ => z + t • v := by fun_prop
     simpa only [zero_smul, add_zero] using hc.tendsto (0 : ℝ)
   filter_upwards [hline.eventually hnear] with s hs
-  simp only [chartRepAt_apply, mfderiv_comp_straightLine (I := I) hs]
+  simp only [chartRepAt_apply, DifferentialGeometry.Manifold.mfderiv_comp_add_smul_real (I := I) hs]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] [IsManifold 𝓘(ℝ, E) ∞ A] in
 theorem mfderiv_compDiffeomorph_straightLine
@@ -367,7 +339,7 @@ theorem covDerivAlong_straightLine_natCross [I.Boundaryless] [T2Space Q] [T2Spac
     have hc : Continuous fun t : ℝ => z + t • v := by fun_prop
     simpa only [zero_smul, add_zero] using hc.tendsto (0 : ℝ)
   have hγ : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ (fun t : ℝ => F (z + t • v)) 0 := by
-    have h := hF.comp_of_eq (contMDiffAt_straightLine z v 0) (by simp)
+    have h := hF.comp_of_eq (DifferentialGeometry.Manifold.contMDiffAt_add_smul_real z v 0) (by simp)
     simpa only [Function.comp_def] using h
   have hV : DifferentiableAt ℝ (chartRepAt (I := I) (fun t : ℝ => F (z + t • v))
       (fun t : ℝ => mfderiv 𝓘(ℝ, ℂ) I F (z + t • v) v) 0) 0 :=

@@ -44,15 +44,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 universe uE uH uM uY uS
 
-theorem hasEuclideanSplitting_two_and_not_mem_of_mem_two {M : Type uM} [m : MetricSpace M]
-    {ρ : M → ℝ} {hρ : ∀ y, 0 < ρ y} {β : ℕ → ℝ} {x : M}
-    (hx : x ∈ scaledSplittingStratum.{uM, uS} ρ hρ β 2) :
-    @HasEuclideanSplitting.{uM, uS} M (m.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) x 2 (β 2) ∧
-      ∀ k : Fin 4, k ≠ 2 → x ∉ scaledSplittingStratum.{uM, uS} ρ hρ β k := by
-  have hrank : scaledSplittingRank.{uM, uS} ρ hρ β x = 2 := hx
-  exact ⟨(scaledSplittingRank_eq_iff.{uM, uS}.mp hrank).2.1 (by norm_num),
-    fun k hk hk' => disjoint_left.mp (scaledSplittingStrata_disjoint.{uM, uS} ρ hρ β hk) hk' hx⟩
-
 section LC20
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
