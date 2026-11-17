@@ -659,7 +659,7 @@ theorem exists_deTurckMetricPrincipalDefectTotal_background_curvatureContraction
     exact deTurckMetricPrincipalDefectTotal_background_apply_eq_cometricDoubleTraceCoefficient_apply_of_slotZeroOneSymm
       (I := I) (M := M) g₀ W hW
   obtain ⟨K, hK⟩ :=
-    exists_curvatureContraction_of_annihilates_slot01Symm (I := I) (M := M) g₀ Φd hA
+    exists_curvatureContractionCoefficient_of_annihilates_symmetric_slots (I := I) (M := M) g₀ Φd hA
   refine ⟨K, ?_⟩
   intro S hSsymm
   simpa [iteratedCovGrad_zero] using hK S

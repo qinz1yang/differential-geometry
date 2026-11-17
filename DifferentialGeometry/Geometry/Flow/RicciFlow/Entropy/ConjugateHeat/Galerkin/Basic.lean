@@ -170,7 +170,7 @@ theorem scalarGalerkinRepr_eq
   rfl
 
 open Classical in
-noncomputable def scalarGalerkinEmbedLM
+noncomputable def scalarGalerkinEmbedLinearMap
     (q : SmoothRiemannianMetric I M)
     (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0)) :
     EuclideanSpace Real {i // i ∈ F} →ₗ[Real]
@@ -198,7 +198,7 @@ noncomputable def scalarGalerkinEmbed
     (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0)) :
     EuclideanSpace Real {i // i ∈ F} →L[Real]
       TensorHs (I := I) (M := M) q 0 0 2 :=
-  (scalarGalerkinEmbedLM (I := I) (M := M) q F).toContinuousLinearMap
+  (scalarGalerkinEmbedLinearMap (I := I) (M := M) q F).toContinuousLinearMap
 
 open Classical in
 omit [BoundarylessManifold I M] in
@@ -266,7 +266,7 @@ omit [NeZero (Module.finrank ℝ E)] in
     scalarGalerkinRestrict (I := I) (M := M) q F v j = v.coeff j.1 :=
   rfl
 
-noncomputable def scalarGalerkinDiagLM
+noncomputable def scalarGalerkinDiagLinearMap
     (q : SmoothRiemannianMetric I M)
     (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0)) :
     EuclideanSpace Real {i // i ∈ F} →ₗ[Real]
@@ -289,7 +289,7 @@ noncomputable def scalarGalerkinDiag
     (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0)) :
     EuclideanSpace Real {i // i ∈ F} →L[Real]
       EuclideanSpace Real {i // i ∈ F} :=
-  (scalarGalerkinDiagLM (I := I) (M := M) q F).toContinuousLinearMap
+  (scalarGalerkinDiagLinearMap (I := I) (M := M) q F).toContinuousLinearMap
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in

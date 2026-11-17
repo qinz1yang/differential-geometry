@@ -28,7 +28,7 @@ theorem scalar_ge_of_initial_scalar_ge_on_slab
     -3 / (2 * c) ≤ metricScalarAt (S.base.metric t) x := by
   have hfr : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by
     simp [ThreeSpace]
-  have hb := DifferentialGeometry.PDE.RicciFlow.scalar_ge_of_initial_scalar_ge_on_Ico
+  have hb := DifferentialGeometry.RicciFlow.scalar_ge_of_initial_scalar_ge_on_Ico
     (I := ThreeModel) (M := P.Carrier) (D := D.timeShift a)
     (S := S.timeShift a) (isSolutionOn_timeShift hS a) (T := s - a) (c := c) hc
     (by
@@ -65,7 +65,7 @@ theorem scalar_ge_of_initial_scalar_ge_on_closed_slab
     -3 / (2 * c) ≤ metricScalarAt (S.base.metric t) x := by
   have hfr : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by
     simp [ThreeSpace]
-  have hb := DifferentialGeometry.PDE.RicciFlow.scalar_ge_of_initial_scalar_ge
+  have hb := DifferentialGeometry.RicciFlow.scalar_ge_of_initial_scalar_ge
     (I := ThreeModel) (M := P.Carrier) (D := D.timeShift a)
     (S := S.timeShift a) (isSolutionOn_timeShift hS a)
     (T := s - a) (c := c) (by linarith) hc

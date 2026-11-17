@@ -36,7 +36,7 @@ private local instance measurableModelSpaceBQ3 : MeasurableSpace E := borel E
 private local instance borelModelSpaceBQ3 : BorelSpace E := ⟨rfl⟩
 private local instance measurableSourceBQ3 : MeasurableSpace M₀ := borel M₀
 private local instance borelSourceBQ3 : BorelSpace M₀ := ⟨rfl⟩
-local instance measurableTargetBQ3 : MeasurableSpace M := borel M
+local instance measurableTarget : MeasurableSpace M := borel M
 private local instance borelTargetBQ3 : BorelSpace M := ⟨rfl⟩
 
 theorem riemannianVolumeMeasure_preimage_patch (g : SmoothRiemannianMetric I M)
@@ -156,7 +156,7 @@ section CarrierVolume
 
 private local instance measurableCarrierBQ3 : MeasurableSpace W.Carrier := borel W.Carrier
 private local instance borelCarrierBQ3 : BorelSpace W.Carrier := ⟨rfl⟩
-local instance measurableSmallCarrierBQ3 : MeasurableSpace W₀.Carrier :=
+local instance measurableSmallCarrier : MeasurableSpace W₀.Carrier :=
   borel W₀.Carrier
 private local instance borelSmallCarrierBQ3 : BorelSpace W₀.Carrier := ⟨rfl⟩
 

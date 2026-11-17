@@ -159,10 +159,10 @@ section Mobius
 
 open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-local instance mobiusBundleSet_connected_FXR : ConnectedSpace mobiusBundleSet.{0} :=
+local instance mobiusBundleSet_connected : ConnectedSpace mobiusBundleSet.{0} :=
   mobiusBundleCarrier_connectedSpace.{0}
 
-local instance mobiusBundleSet_compact_FXR : CompactSpace mobiusBundleSet.{0} :=
+local instance mobiusBundleSet_compact : CompactSpace mobiusBundleSet.{0} :=
   isCompact_iff_compactSpace.mp
     (isClosed_le contMDiff_mobiusBundleFunction.continuous continuous_const).isCompact
 

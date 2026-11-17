@@ -217,7 +217,7 @@ theorem metricPrincipalDefect_curvature_contraction
     intro W hW
     exact metricPrincipalDefect_symm_zero (I := I) (M := M) g₀ g W hW
   have h :=
-    operatorFieldApply_iteratedCovGrad_two_eq_curvatureContractionCoefficient_of_annihilates_slot01Symm
+    operatorFieldApply_iteratedCovGrad_eq_curvatureContractionCoefficient_of_annihilates_symmetric_slots
       (I := I) (M := M) g₀ Φd hA S
   simpa [iteratedCovGrad_zero, metricPrincipalDefectCurvCoeff, gradSwapCurvCoeff,
     curvatureContractionCoefficient] using h

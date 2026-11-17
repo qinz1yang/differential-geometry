@@ -41,7 +41,7 @@ theorem riemannianBallOf_subset_exp_one_mul_of_normSq_le {t₀ τ b K : ℝ} (ha
   have h := Geometry.Metric.riemannianBallOf_subset_of_inner_le_mul (G.flow.base.metric t₀)
     (G.flow.base.metric τ) p (r := ρ) (Real.exp_pos 2)
     (fun q _ v =>
-      DifferentialGeometry.PDE.RicciFlow.Estimates.IncomingSlab.inner_le_exp_two_mul_inner_of_normSq_le
+      DifferentialGeometry.RicciFlow.Estimates.IncomingSlab.inner_le_exp_two_mul_inner_of_normSq_le
         G.flow G.equation hdim hK hcar hreg hτ hτb hRm hKτ q v)
   rwa [h2] at h
 
@@ -63,12 +63,12 @@ theorem volume_riemannianBallOf_le_exp_three_mul_of_normSq_le {t₀ τ b K : ℝ
   have hlow (x : P.Carrier) (v : TangentSpace ThreeModel x) :
       (G.flow.base.metric t₀).inner x v v ≤
         Real.exp 2 * (G.flow.base.metric τ).inner x v v :=
-    DifferentialGeometry.PDE.RicciFlow.Estimates.IncomingSlab.inner_le_exp_two_mul_inner_of_normSq_le_reverse
+    DifferentialGeometry.RicciFlow.Estimates.IncomingSlab.inner_le_exp_two_mul_inner_of_normSq_le_reverse
       G.flow G.equation hdim hK hcar hreg hτ hτb hRm hKτ x v
   have hupp (x : P.Carrier) (v : TangentSpace ThreeModel x) :
       (G.flow.base.metric τ).inner x v v ≤
         Real.exp 2 * (G.flow.base.metric t₀).inner x v v :=
-    DifferentialGeometry.PDE.RicciFlow.Estimates.IncomingSlab.inner_le_exp_two_mul_inner_of_normSq_le
+    DifferentialGeometry.RicciFlow.Estimates.IncomingSlab.inner_le_exp_two_mul_inner_of_normSq_le
       G.flow G.equation hdim hK hcar hreg hτ hτb hRm hKτ x v
   have h := Geometry.Measure.riemannianVolumeMeasure_ball_le_of_inner_bounds
     (G.flow.base.metric t₀) (G.flow.base.metric τ) (Real.exp_pos 2) (Real.exp_pos 2)

@@ -56,7 +56,7 @@ private theorem scalar_le_of_rebase_capWindow_dichotomy {M : Type*} [Topological
     metricScalarAt g x ≤ A * (QB + 2 * Cup + 1) * Rn := by
   let U : TopologicalSpace.Opens ThreeSpace := standardCapWindow D₂
   have hr0 : 0 < r := lt_of_le_of_lt (by positivity) hr
-  refine Geometry.Curvature.scalar_le_of_capWindow_dichotomy
+  refine DifferentialGeometry.RicciFlow.scalar_le_of_capWindow_dichotomy
     g CWP U Geometry.Neck.StandardCap.metric (Rn := Rn) (A := A) (D := D) (QB := QB) (AB := AB)
     (D1 := D₁) (r := r) (eta3 := η₃) (Cup := Cup) (Lc := Lc)
     hRn hA hD hQB hCup hLc hAB hr ?_ ?_ z x hz hzx
@@ -299,7 +299,7 @@ private theorem scalar_le_of_right_shift {P : OrientedThreeStage.{u}} {a b : ℝ
   have hsmall : ∀ t ∈ Icc v (v + e'), t ∈ Icc (max a (v - δ)) (v + δ) := by
     intro t ht
     exact ⟨max_le (hv.1.trans ht.1) (by linarith [ht.1]), by linarith [ht.2, he'δ]⟩
-  refine Geometry.Curvature.scalar_le_of_forward_ball_bound
+  refine DifferentialGeometry.RicciFlow.scalar_le_of_forward_ball_bound
     (S.flow.base.metric) (S.flow.scalar) (v := v) (b := b) (e := e') (Rn := Rn)
     (A := A) (A' := A') (Dd := Dd) (D' := D') (C1 := C₁) (Q := 1 + ζ) (η := ζ)
     hRn hA hQ (hDq.trans hD') he' (by linarith) ?_ (le_trans (min_le_left _ _) hRn) ?_ ?_ z x hz hzx

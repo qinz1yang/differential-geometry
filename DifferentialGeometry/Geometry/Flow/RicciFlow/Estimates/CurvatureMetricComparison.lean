@@ -85,7 +85,7 @@ theorem metric_inner_le_reference_of_curvature_bound
 
 end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow.Estimates.IncomingSlab
+namespace DifferentialGeometry.RicciFlow.Estimates.IncomingSlab
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
@@ -133,4 +133,4 @@ theorem inner_le_exp_two_mul_inner_of_normSq_le_reverse
   push_cast
   nlinarith
 
-end DifferentialGeometry.PDE.RicciFlow.Estimates.IncomingSlab
+end DifferentialGeometry.RicciFlow.Estimates.IncomingSlab

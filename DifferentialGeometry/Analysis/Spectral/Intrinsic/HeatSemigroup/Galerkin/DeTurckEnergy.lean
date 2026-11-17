@@ -81,7 +81,7 @@ omit [BoundarylessManifold I M] in
       else 0) := rfl
 
 open scoped Classical in
-noncomputable def galerkinCoordEmbedLM
+noncomputable def galerkinCoordEmbedLinearMap
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (S : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
     EuclideanSpace ℝ {i // i ∈ S} →ₗ[ℝ] TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) where
@@ -110,7 +110,7 @@ noncomputable def galerkinCoordEmbed
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (S : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
     EuclideanSpace ℝ {i // i ∈ S} →L[ℝ] TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) :=
-  (galerkinCoordEmbedLM (I := I) (M := M) g₀ a S).toContinuousLinearMap
+  (galerkinCoordEmbedLinearMap (I := I) (M := M) g₀ a S).toContinuousLinearMap
 
 open scoped Classical in
 omit [BoundarylessManifold I M] in
@@ -146,7 +146,7 @@ omit [NeZero (Module.finrank ℝ E)] in
     (v : TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) (j : {i // i ∈ S}) :
     (galerkinCoordRestrict (I := I) (M := M) g₀ a S v) j = v.coeff j.1 := rfl
 
-noncomputable def galerkinCoordDiagLM
+noncomputable def galerkinCoordDiagLinearMap
     (g₀ : SmoothRiemannianMetric I M)
     (S : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
     EuclideanSpace ℝ {i // i ∈ S} →ₗ[ℝ] EuclideanSpace ℝ {i // i ∈ S} where
@@ -167,7 +167,7 @@ noncomputable def galerkinCoordDiag
     (g₀ : SmoothRiemannianMetric I M)
     (S : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
     EuclideanSpace ℝ {i // i ∈ S} →L[ℝ] EuclideanSpace ℝ {i // i ∈ S} :=
-  (galerkinCoordDiagLM (I := I) (M := M) g₀ S).toContinuousLinearMap
+  (galerkinCoordDiagLinearMap (I := I) (M := M) g₀ S).toContinuousLinearMap
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in

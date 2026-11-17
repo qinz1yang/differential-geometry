@@ -12,11 +12,11 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-abbrev RetInteriorDE3 := EuclideanSpace ℝ (Fin 3)
-abbrev RetInteriorDE2 := EuclideanSpace ℝ (Fin 2)
-abbrev RetInteriorDIR := (𝓡 2).prod (𝓡∂ 1)
+abbrev RetainedCoreEuclideanThreeSpace := EuclideanSpace ℝ (Fin 3)
+abbrev RetainedCoreEuclideanTwoSpace := EuclideanSpace ℝ (Fin 2)
+abbrev retainedCoreInteriorHalfSpaceProdModel := (𝓡 2).prod (𝓡∂ 1)
 abbrev RetInteriorDIC := (𝓡 2).prod 𝓘(ℝ)
-abbrev RetInteriorDIH := ModelProd RetInteriorDE2 (EuclideanHalfSpace 1)
+abbrev RetInteriorDIH := ModelProd RetainedCoreEuclideanTwoSpace (EuclideanHalfSpace 1)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -35,14 +35,14 @@ theorem finiteRetainedCoreInclusion_mfderiv_interior
     (p : retainedCore f R) (hp : p.val.val ∈ interior (cutCore f)) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
     let : ChartedSpace RetInteriorDIH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
-    let : ChartedSpace RetInteriorDE3 RetInteriorDQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
-    mfderiv RetInteriorDIR (𝓡 3) (finiteRetainedCoreInclusion hL hδ f hf hdisj R) p =
+    let : ChartedSpace RetainedCoreEuclideanThreeSpace RetInteriorDQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    mfderiv retainedCoreInteriorHalfSpaceProdModel (𝓡 3) (finiteRetainedCoreInclusion hL hδ f hf hdisj R) p =
       (mfderiv I (𝓡 3) (finiteCoreInteriorMap hL hδ f (fun i => (hf i).injective) hdisj)
         (⟨p.val.val, hp⟩ : coreInteriorDomain f)).comp
-        (mfderiv RetInteriorDIR I (retainedCoreDomainMap f R U hRet) p) := by
+        (mfderiv retainedCoreInteriorHalfSpaceProdModel I (retainedCoreDomainMap f R U hRet) p) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
   let : ChartedSpace RetInteriorDIH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
-  let : ChartedSpace RetInteriorDE3 RetInteriorDQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace RetainedCoreEuclideanThreeSpace RetInteriorDQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let V : Opens (retainedCore f R) :=
     ⟨{q | q.val.val ∈ interior (cutCore f)}, isOpen_interior.preimage (continuous_subtype_val.comp continuous_subtype_val)⟩
   let q : V := ⟨p, hp⟩
@@ -52,26 +52,26 @@ theorem finiteRetainedCoreInclusion_mfderiv_interior
   let Ξ := (Subtype.val : finiteCapRetained hL hδ f hf hdisj R → RetInteriorDQ) ∘ Φ
   let old := finiteCoreInteriorMap hL hδ f (fun i => (hf i).injective) hdisj
   let ambient : retainedCore f R → M := fun r => r.val.val
-  have hAmb : ContMDiff RetInteriorDIR I ∞ ambient :=
+  have hAmb : ContMDiff retainedCoreInteriorHalfSpaceProdModel I ∞ ambient :=
     (retainedCore_ambientInclusion_isSmoothEmbedding I hdim hδ f hf hdisj R hs).contMDiff
-  have hF : ContMDiff RetInteriorDIR I ∞ F :=
+  have hF : ContMDiff retainedCoreInteriorHalfSpaceProdModel I ∞ F :=
     (ContMDiff.subtypeVal_comp_iff (coreInteriorDomain f) F).mp
-      (hAmb.comp (contMDiff_subtype_val (I := RetInteriorDIR) (U := V)))
-  have hΦ : ContMDiff RetInteriorDIR (𝓡 3) ∞ Φ :=
+      (hAmb.comp (contMDiff_subtype_val (I := retainedCoreInteriorHalfSpaceProdModel) (U := V)))
+  have hΦ : ContMDiff retainedCoreInteriorHalfSpaceProdModel (𝓡 3) ∞ Φ :=
     (finiteRetainedCoreInclusion_isSmoothEmbedding I hdim hL hδ f hf hdisj hs R).contMDiff
-  have hΞ : ContMDiff RetInteriorDIR (𝓡 3) ∞ Ξ :=
+  have hΞ : ContMDiff retainedCoreInteriorHalfSpaceProdModel (𝓡 3) ∞ Ξ :=
     (contMDiff_subtype_val (I := 𝓡 3) (U := finiteCapRetained hL hδ f hf hdisj R)).comp hΦ
   have hOld : ContMDiff I (𝓡 3) ∞ old := contMDiff_finiteCoreInteriorMap I hdim hL hδ f hf hdisj hs
-  have hFder : mfderiv RetInteriorDIR I F q = mfderiv RetInteriorDIR I Ψ p :=
-    (mfderiv_comp_open_val RetInteriorDIR I (coreInteriorDomain f) F hF q).symm.trans
+  have hFder : mfderiv retainedCoreInteriorHalfSpaceProdModel I F q = mfderiv retainedCoreInteriorHalfSpaceProdModel I Ψ p :=
+    (mfderiv_comp_open_val retainedCoreInteriorHalfSpaceProdModel I (coreInteriorDomain f) F hF q).symm.trans
       ((DifferentialGeometry.mfderiv_restrict_open
-          (I := RetInteriorDIR) (J := I) ambient V q).trans
+          (I := retainedCoreInteriorHalfSpaceProdModel) (J := I) ambient V q).trans
         (retainedCoreDomainMap_mfderiv I hdim hδ f hf hdisj hs R U hRet p).symm)
-  have hcomp : mfderiv RetInteriorDIR (𝓡 3) (Ξ ∘ (Subtype.val : V → retainedCore f R)) q =
-      (mfderiv I (𝓡 3) old (F q)).comp (mfderiv RetInteriorDIR I F q) :=
+  have hcomp : mfderiv retainedCoreInteriorHalfSpaceProdModel (𝓡 3) (Ξ ∘ (Subtype.val : V → retainedCore f R)) q =
+      (mfderiv I (𝓡 3) old (F q)).comp (mfderiv retainedCoreInteriorHalfSpaceProdModel I F q) :=
     mfderiv_comp q (hOld.mdifferentiableAt (by simp)) (hF.mdifferentiableAt (by simp))
-  exact (mfderiv_comp_open_val RetInteriorDIR (𝓡 3) (finiteCapRetained hL hδ f hf hdisj R) Φ hΦ p).symm.trans
+  exact (mfderiv_comp_open_val retainedCoreInteriorHalfSpaceProdModel (𝓡 3) (finiteCapRetained hL hδ f hf hdisj R) Φ hΦ p).symm.trans
     (((DifferentialGeometry.mfderiv_restrict_open
-        (I := RetInteriorDIR) (J := 𝓡 3) Ξ V q).symm.trans hcomp).trans
+        (I := retainedCoreInteriorHalfSpaceProdModel) (J := 𝓡 3) Ξ V q).symm.trans hcomp).trans
       (congrArg ((mfderiv I (𝓡 3) old (F q)).comp) hFder))
 end DifferentialGeometry.Topology.ThreeManifold.Surgery

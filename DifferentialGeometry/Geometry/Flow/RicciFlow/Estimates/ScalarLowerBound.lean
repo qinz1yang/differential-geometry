@@ -330,7 +330,7 @@ theorem scalar_curvature_ge_neg_dim_div_two_time_of_complete
 
 end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -534,6 +534,6 @@ theorem scalar_ge_of_initial_scalar_ge
       ⟨ht.1, htT⟩ x
     simpa only [n] using hb
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

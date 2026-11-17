@@ -29,7 +29,7 @@ noncomputable def curvatureContractionCoefficient
   (1 / 2 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g 2 4 2 A
     (gradSlotCurvCoeff (I := I) (M := M) g)
 
-theorem operatorFieldApply_iteratedCovGrad_two_eq_curvatureContractionCoefficient_of_annihilates_slot01Symm
+theorem operatorFieldApply_iteratedCovGrad_eq_curvatureContractionCoefficient_of_annihilates_symmetric_slots
     (g : SmoothRiemannianMetric I M) (A : SmoothCcTensor g 4 2)
     (hA : ∀ W : SmoothCcTensor g 0 4,
       (∀ (x : M) (u₀ u₁ u₂ u₃ : E),
@@ -103,7 +103,7 @@ theorem operatorFieldApply_iteratedCovGrad_two_eq_curvatureContractionCoefficien
         (curvatureContractionCoefficient (I := I) (M := M) g A) S := by
       rw [curvatureContractionCoefficient]
 
-theorem exists_curvatureContraction_of_annihilates_slot01Symm
+theorem exists_curvatureContractionCoefficient_of_annihilates_symmetric_slots
     (g : SmoothRiemannianMetric I M) (A : SmoothCcTensor g 4 2)
     (hA : ∀ W : SmoothCcTensor g 0 4,
       (∀ (x : M) (u₀ u₁ u₂ u₃ : E),
@@ -116,7 +116,7 @@ theorem exists_curvatureContraction_of_annihilates_slot01Symm
             (iteratedCovGrad (I := I) g 0 2 2 S) =
           operatorFieldApply (I := I) (M := M) g 2 2 K S :=
   ⟨curvatureContractionCoefficient (I := I) (M := M) g A,
-    operatorFieldApply_iteratedCovGrad_two_eq_curvatureContractionCoefficient_of_annihilates_slot01Symm
+    operatorFieldApply_iteratedCovGrad_eq_curvatureContractionCoefficient_of_annihilates_symmetric_slots
       (I := I) (M := M) g A hA⟩
 
 end DifferentialGeometry.Geometry.Curvature

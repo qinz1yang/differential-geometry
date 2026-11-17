@@ -336,7 +336,7 @@ private theorem connectionRiemannCurvatureField_tangentConst_smul_third
   simp
   module
 
-noncomputable def riemannCurvatureZCLM
+noncomputable def riemannCurvatureCotangent
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞) (x : M)
     (α : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
@@ -381,18 +381,18 @@ noncomputable def riemannCurvatureZCLM
         exact map_smul (cotangentToDual α) a _ }
 
 omit [CompleteSpace E] in
-@[simp] private theorem riemannCurvatureZCLM_apply
+@[simp] private theorem riemannCurvatureCotangent_apply
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞) (x : M)
     (α : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     (X Y Z : TangentSpace I x) :
-    riemannCurvatureZCLM cov hcov x α X Y Z =
+    riemannCurvatureCotangent cov hcov x α X Y Z =
       cotangentToDual α
         (connectionRiemannCurvatureField cov
           (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
           (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x) := rfl
 
-noncomputable def riemannCurvatureYZModel
+noncomputable def riemannCurvatureCotangentForm
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞) (x : M)
     (α : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
@@ -403,7 +403,7 @@ noncomputable def riemannCurvatureYZModel
     (LinearMap.toContinuousLinearMap
       { toFun := fun Y =>
           (continuousMultilinearCurryFin1 Real (TangentSpace I x) Real).symm
-            (riemannCurvatureZCLM cov hcov x α X Y)
+            (riemannCurvatureCotangent cov hcov x α X Y)
         map_add' := by
           intro Y₁ Y₂
           apply (continuousMultilinearCurryFin1 Real (TangentSpace I x) Real).injective
@@ -439,21 +439,21 @@ noncomputable def riemannCurvatureYZModel
           rw [connectionRiemannCurvatureField_tangentConst_smul_second cov hcov x a X Y Z]
           exact map_smul (cotangentToDual α) a _ })
 
-@[simp] private theorem riemannCurvatureYZModel_apply_vec2
+@[simp] private theorem riemannCurvatureCotangentForm_apply_vec2
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞) (x : M)
     (α : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     (X Y Z : TangentSpace I x) :
-  riemannCurvatureYZModel cov hcov x α X (vec2 Y Z) =
+  riemannCurvatureCotangentForm cov hcov x α X (vec2 Y Z) =
       cotangentToDual α
         (connectionRiemannCurvatureField cov
           (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
           (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x) := by
-  unfold riemannCurvatureYZModel
+  unfold riemannCurvatureCotangentForm
   rw [ContinuousLinearMap.uncurryLeft_apply]
   change
     ((continuousMultilinearCurryFin1 Real (TangentSpace I x) Real).symm
-      (riemannCurvatureZCLM cov hcov x α X Y))
+      (riemannCurvatureCotangent cov hcov x α X Y))
       (fun i : Fin 1 => vec2 Y Z i.succ) =
     cotangentToDual α
       (connectionRiemannCurvatureField cov
@@ -473,7 +473,7 @@ noncomputable def riemannCurvatureModel
   ContinuousLinearMap.uncurryLeft
     (𝕜 := Real) (n := 2) (Ei := fun _ : Fin 3 => TangentSpace I x) (G := Real)
     (LinearMap.toContinuousLinearMap
-      { toFun := fun X => riemannCurvatureYZModel cov hcov x α X
+      { toFun := fun X => riemannCurvatureCotangentForm cov hcov x α X
         map_add' := by
           intro X₁ X₂
           apply ContinuousMultilinearMap.ext
@@ -482,7 +482,7 @@ noncomputable def riemannCurvatureModel
             funext i
             fin_cases i <;> simp [vec2]
           rw [hv]
-          simp only [riemannCurvatureYZModel_apply_vec2]
+          simp only [riemannCurvatureCotangentForm_apply_vec2]
           rw [connectionRiemannCurvatureField_tangentConst_add_first cov hcov x X₁ X₂ (v 0) (v 1)]
           exact map_add (cotangentToDual α) _ _
         map_smul' := by
@@ -493,7 +493,7 @@ noncomputable def riemannCurvatureModel
             funext i
             fin_cases i <;> simp [vec2]
           rw [hv]
-          simp only [riemannCurvatureYZModel_apply_vec2]
+          simp only [riemannCurvatureCotangentForm_apply_vec2]
           rw [connectionRiemannCurvatureField_tangentConst_smul_first cov hcov x a X (v 0) (v 1)]
           exact map_smul (cotangentToDual α) a _ })
 
