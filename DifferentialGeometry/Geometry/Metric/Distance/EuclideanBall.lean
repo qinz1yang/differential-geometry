@@ -17,7 +17,7 @@ namespace DifferentialGeometry
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-theorem riemannianEDistOf_euclideanMetric [FiniteDimensional ℝ F] (x y : F) :
+theorem riemannianEDistOf_euclideanMetric (x y : F) :
     riemannianEDistOf (I := 𝓘(ℝ, F)) (euclideanMetric (E := F)) x y = edist x y := by
   have hmetric : euclideanMetric (E := F) = Geometry.standardEuclideanMetric F := rfl
   rw [hmetric]

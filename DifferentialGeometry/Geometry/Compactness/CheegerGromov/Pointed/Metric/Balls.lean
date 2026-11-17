@@ -57,7 +57,7 @@ theorem ProperMetricOn.riemannianBallOf_eq_ball
   rw [ENNReal.ofReal_lt_ofReal_iff_of_nonneg dist_nonneg, dist_comm]
 
 theorem exists_strictMono_edist_map_le
-    [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [I.Boundaryless]
+    [CompleteSpace E]
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {Pl : PointedRiemannianManifold.{u, uE, uH} (I := I)} {f : ℕ → ℕ}
     (F : PointedRiemannianConvergenceMaps (I := I) X Pl f)

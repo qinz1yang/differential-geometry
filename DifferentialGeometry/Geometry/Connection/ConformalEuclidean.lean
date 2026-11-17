@@ -26,7 +26,7 @@ private local instance conformalBilinearNormedAddCommGroup :
 private local instance conformalBilinearNormedSpace :
     NormedSpace ℝ (V →L[ℝ] V →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
 
-def conformalEuclideanMetric [FiniteDimensional ℝ V] (f : V → ℝ) (hf : ContDiff ℝ ∞ f) :
+def conformalEuclideanMetric (f : V → ℝ) (hf : ContDiff ℝ ∞ f) :
     SmoothRiemannianMetric 𝓘(ℝ, V) V :=
   conformalMetric (DifferentialGeometry.euclideanMetric (E := V)) f hf.contMDiff
 

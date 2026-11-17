@@ -127,7 +127,7 @@ theorem exists_sectionalBoundedBelow_pos_of_scalar_pos_dim_two
     [CompleteSpace E] {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [CompactSpace M] [T2Space M] [BoundarylessManifold I M] [Nonempty M]
+    [CompactSpace M] [T2Space M] [Nonempty M]
     (hdim : Module.finrank ℝ E = 2) (h : SmoothRiemannianMetric I M)
     (hpos : ∀ x, 0 < metricScalarAt (I := I) h x) :
     ∃ κ : ℝ, 0 < κ ∧ SectionalBoundedBelow h κ := by
