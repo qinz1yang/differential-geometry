@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Morse.Naturality
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabModels
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniquenessProof
 public import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE

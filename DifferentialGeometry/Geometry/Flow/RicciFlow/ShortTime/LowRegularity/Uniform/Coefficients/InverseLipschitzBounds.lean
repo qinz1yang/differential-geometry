@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.MetricComparisonEndomorphismFieldJetBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.SecondOrderLipschitzBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.AlgebraicThirdOrderBounds
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.UniformRS

@@ -1,7 +1,10 @@
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Dual
+public import DifferentialGeometry.Analysis.LinearAlgebra.EuclideanDeck
+public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTorusAction
 public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
+public import DifferentialGeometry.Geometry.Exponential.Flat.Bieberbach
 
 @[expose] public section
 
@@ -84,4 +87,36 @@ theorem exists_centralDeck_of_invariantAxis (G : Subgroup (V ≃ᵃⁱ[ℝ] V))
     change γ.val * g.val = g.val * γ.val
     simpa only [mul_assoc, inv_mul_cancel, mul_one] using hm
 
+variable [instFD : FiniteDimensional ℝ V]
+
+open Function Submodule
+open DifferentialGeometry.Geometry.FlatEuclidean
+
+theorem exists_cyclicDeck_planeLattice (hdim : finrank ℝ V = 3)
+    (G : Subgroup (V ≃ᵃⁱ[ℝ] V)) {R : ℝ}
+    (hdisc : ∀ B : ℝ, Set.Finite {a : G | ‖(a : V ≃ᵃⁱ[ℝ] V) 0‖ ≤ B})
+    (hcov : ∀ x : V, ∃ k : G, ‖x - (k : V ≃ᵃⁱ[ℝ] V) 0‖ ≤ R)
+    (hfree : ∀ γ : G, γ ≠ 1 → ∀ x : V, γ.val x ≠ x)
+    (hdet : ∀ γ : G, 0 < LinearMap.det γ.val.linearIsometryEquiv.toLinearEquiv.toLinearMap)
+    (hcyclic : IsCyclic (affineLinearHom.comp G.subtype).range) :
+    ∃ (ell : V →L[ℝ] ℝ) (c : Basis (Fin 2) ℝ ell.toLinearMap.ker),
+      Surjective ell ∧
+      (∀ γ : G, ∀ v, ell (γ.val.linearIsometryEquiv v) = ell v) ∧
+      (∀ γ : G, ∃ m : ℤ, ell (γ.val 0) = m) ∧
+      (∀ γ : G, ell (γ.val 0) = 0 → ∀ x, γ.val x = x + γ.val 0) ∧
+      span ℤ (Set.range c) = ZLattice.comap ℝ (affineTranslationModule G)
+        ell.toLinearMap.ker.subtype := by
+  obtain ⟨ell, hel, hlin, hint, hkernel⟩ :=
+    exists_cyclicDeck_planeCoordinate hdim G hdisc hcov hfree hdet hcyclic
+  obtain ⟨b, hb, _hf⟩ := exists_bieberbach_lattice G hdisc hcov hfree
+  have hintb (i : Fin (finrank ℝ V)) : ∃ m : ℤ, ell (b i) = m := by
+    have hbi : b i ∈ affineTranslationModule G := by
+      rw [← hb]
+      exact subset_span ⟨i, rfl⟩
+    obtain ⟨m, hm⟩ := hint ⟨AffineIsometryEquiv.constVAdd ℝ V (b i), hbi⟩
+    exact ⟨m, by simpa using hm⟩
+  obtain ⟨c, hc⟩ := exists_integerHyperplane_basis hdim b ell hel hintb
+  refine ⟨ell, c, hel, hlin, hint, hkernel, ?_⟩
+  rw [hb] at hc
+  exact hc
 end DifferentialGeometry.Geometry.FlatSurface

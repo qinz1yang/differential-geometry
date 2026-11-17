@@ -1,8 +1,10 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.Signature
 public import DifferentialGeometry.Topology.Ehresmann.BoundaryInterval
 public import DifferentialGeometry.Topology.Ehresmann.Interval
 public import DifferentialGeometry.Topology.Morse.Rearrangement.NegDual
+public import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlab
 public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
@@ -395,14 +397,6 @@ def slabAtlas (hdim : Module.finrank ℝ E = 2) {f : N → ℝ} (hf : ContMDiff 
     fun x hx => mfderiv_slabQuadratic_comp_ne_zero hf hab hx
       (hreg x (slabQuadratic_eq_zero_iff.mp hx))
 
-omit [IsManifold I ∞ N] [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space N] in
-theorem regular_endpoints {f : N → ℝ} {a b : ℝ} (hab : a ≤ b)
-    (hreg : ∀ x, f x ∈ Icc a b → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) :
-    ∀ x, f x = a ∨ f x = b → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0 := by
-  intro x hx
-  refine hreg x ?_
-  rcases hx with h | h <;> rw [h] <;> exact ⟨by linarith, by linarith⟩
-
 omit [T2Space N] in
 theorem slab_isBoundaryPoint {hdim : Module.finrank ℝ E = 2} {f : N → ℝ}
     {hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f} {a b : ℝ} {hab : a < b}
@@ -418,12 +412,12 @@ theorem exists_annulus_of_surfaceSlab (hcirc : CircleClassification.{0, 0, uN})
     (hab : a < b) (hreg : ∀ x, f x ∈ Icc a b → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0)
     (hcpt : IsCompact (f ⁻¹' Icc a b)) (hconn : IsConnected (f ⁻¹' Icc a b))
     (ha : ∃ x, f x = a) (hb : ∃ x, f x = b) :
-    letI := (slabAtlas hdim hf hab (regular_endpoints hab.le hreg)).toChartedSpace
+    letI := (slabAtlas hdim hf hab (mfderiv_ne_zero_of_eq_endpoint hab.le hreg)).toChartedSpace
     ∃ e : planarSet.{w} 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ slabSet f a b,
       (∀ x, f (e x) = a + (b - a) * annulusLevel x) ∧
       (∀ t, f (e (annulusPlanarBase.{w}.collar 1 (t, halfZero))) = a) ∧
       ∀ t, f (e (annulusPlanarBase.{w}.collar 0 (t, halfZero))) = b := by
-  let C := slabAtlas hdim hf hab (regular_endpoints hab.le hreg)
+  let C := slabAtlas hdim hf hab (mfderiv_ne_zero_of_eq_endpoint hab.le hreg)
   let := C.toChartedSpace
   have := C.isManifold
   have hK := slabSet_eq (f := f) hab.le
@@ -584,17 +578,6 @@ theorem exists_planarBase_of_saddleSlab (hU : OneSaddleSlabUniqueness.{uN, 0})
   · simp only [hj, ↓reduceIte] at hH ⊢
     exact hA.mpr hH
 
-theorem sigPos_add_sigNeg_eq_finrank {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] (Q : QuadraticForm ℝ E)
-    (hQ : (QuadraticMap.associated (R := ℝ) Q).SeparatingLeft) :
-    sigPos Q + sigNeg Q = Module.finrank ℝ E := by
-  have h := QuadraticForm.sigPos_add_sigNeg_add_radical (𝕜 := ℝ) (Q := Q)
-  have hrad : Q.radical = ⊥ := by
-    rw [QuadraticMap.radical_eq_ker_associated, ← LinearMap.separatingLeft_iff_ker_eq_bot]
-    exact hQ
-  rw [hrad, finrank_bot, add_zero] at h
-  exact h
-
 theorem exists_planarBase_of_saddleSlab_upper (hU : OneSaddleSlabUniqueness.{uN, 0})
     {E H : Type} {N : Type uN} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace H] [TopologicalSpace N] [ChartedSpace H N] [T2Space N]
@@ -626,7 +609,7 @@ theorem exists_planarBase_of_saddleSlab_upper (hU : OneSaddleSlabUniqueness.{uN,
   have hidx' : sigNeg (chartHessianAt (fun y => -f ((extChartAt I p).symm y))
       (extChartAt I p p)) = 1 := by
     rw [NegDual.chartHessianAt_neg, sigNeg_neg]
-    have h := sigPos_add_sigNeg_eq_finrank _ hnd.2
+    have h := DifferentialGeometry.QuadraticForm.sigPos_add_sigNeg_eq_finrank _ hnd.2
     omega
   have huniq' : ∀ x, -f x ∈ Icc (-b) (-a) →
       IsCriticalPointAt I (fun x => -f x) x → x = p := fun x hx hc =>
@@ -665,23 +648,5 @@ theorem exists_planarBase_of_saddleSlab_upper (hU : OneSaddleSlabUniqueness.{uN,
     linarith
   · simp only [hj, ↓reduceIte] at h ⊢
     linarith
-
-theorem exists_saddleChart_two {H M : Type*} [TopologicalSpace H] [TopologicalSpace M]
-    [ChartedSpace H M] (I : ModelWithCorners ℝ (MorseModel 2) H) [I.Boundaryless]
-    [IsManifold I ∞ M] {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {p : M}
-    (hnd : IsNondegenerateCriticalPointAt I f p)
-    (hindex : sigNeg (chartHessianAt (fun y => f ((extChartAt I p).symm y))
-      (extChartAt I p p)) = 1) :
-    ∃ R : ℝ, 0 < R ∧ ∃ Φ : OpenPartialHomeomorph (MorseModel 2) M, Φ 0 = p ∧
-      (∀ y : MorseModel 2, morseNorm 2 y ≤ R →
-        y ∈ Φ.source ∧ f (Φ y) = f p + (y 1 ^ 2 - y 0 ^ 2) / 2) ∧
-      ∃ R' : ℝ, 0 < R' ∧ ContMDiffOn 𝓘(ℝ, MorseModel 2) I ∞ Φ (ball 0 R') ∧
-        ContMDiffOn I 𝓘(ℝ, MorseModel 2) ∞ Φ.symm (Φ '' ball 0 R') := by
-  obtain ⟨R, hR, Φ, -, -, hΦ0, hsrc, hform, -, -, R', hR', hon, hsymm⟩ :=
-    morse_lemma I f hf p 1 (by norm_num) hnd hindex
-  refine ⟨R, hR, Φ, hΦ0, fun y hy => ⟨hsrc y hy, ?_⟩, R', hR', hon, hsymm⟩
-  rw [hform y hy]
-  simp [morseNormalForm, negIdx, posIdx]
-  ring
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert

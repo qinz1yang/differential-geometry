@@ -1,7 +1,10 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.Signature
+public import DifferentialGeometry.Topology.Compactness.Basic
 public import DifferentialGeometry.Topology.Manifold.Orientation.SurfaceFrame
 public import DifferentialGeometry.Topology.Morse.Hessian
+public import DifferentialGeometry.Topology.Morse.Naturality
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniqueness
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
 public import DifferentialGeometry.Topology.Manifold.OrientationMap
@@ -286,16 +289,9 @@ instance : IsCancelSMul mobiusDeckGroup (ℝ × ℝ) := by
   change mobiusTwistPerm ^ (0 : ℤ) = 1
   simp
 
-theorem exists_bound_of_isCompact {K : Set (ℝ × ℝ)} (hK : IsCompact K) :
-    ∃ R : ℝ, ∀ p ∈ K, |p.1| ≤ R := by
-  obtain ⟨R, hR⟩ := (hK.image continuous_fst).isBounded.subset_closedBall 0
-  refine ⟨R, fun p hp => ?_⟩
-  have h := hR (mem_image_of_mem Prod.fst hp)
-  rwa [Metric.mem_closedBall, Real.dist_eq, sub_zero] at h
-
 instance : ProperlyDiscontinuousSMul mobiusDeckGroup (ℝ × ℝ) where
   finite_disjoint_inter_image {K L} hK hL := by
-    obtain ⟨R, hR⟩ := exists_bound_of_isCompact (hK.union hL)
+    obtain ⟨R, hR⟩ := exists_coordinate_bound_of_isCompact (hK.union hL)
     obtain ⟨N, hN⟩ := exists_nat_gt (2 * R / Real.pi)
     refine ((Finset.Icc (-(N : ℤ)) N).finite_toSet.image mobiusZ).subset ?_
     intro g hg
@@ -424,50 +420,6 @@ theorem isCriticalPointAt_comp_localDiffeomorph_iff {φ : M → N} {f : N → �
   · intro h
     rw [h]
     rfl
-
-theorem chartHessianAt_comp_localDiffeomorph {φ : M → N} {f : N → ℝ} {x : M}
-    (hφ : IsLocalDiffeomorphAt I J ∞ φ x) (hf : ContMDiffAt J 𝓘(ℝ, ℝ) 2 f (φ x))
-    (hcrit : IsCriticalPointAt J f (φ x)) :
-    chartHessianAt (fun z => f (φ ((extChartAt I x).symm z))) (extChartAt I x x) =
-      (chartHessianAt (fun z => f ((extChartAt J (φ x)).symm z))
-        (extChartAt J (φ x) (φ x))).comp (mfderiv I J φ x).toLinearMap :=
-  chartHessianAt_comp_mfderiv (hφ.contMDiffAt.of_le (by norm_cast)) hf hcrit
-
-theorem isNondegenerateCriticalPointAt_comp_localDiffeomorph_iff {φ : M → N} {f : N → ℝ}
-    {x : M} (hφ : IsLocalDiffeomorphAt I J ∞ φ x) (hf : ContMDiffAt J 𝓘(ℝ, ℝ) 2 f (φ x)) :
-    IsNondegenerateCriticalPointAt I (f ∘ φ) x ↔ IsNondegenerateCriticalPointAt J f (φ x) := by
-  have hc := isCriticalPointAt_comp_localDiffeomorph_iff hφ (hf.mdifferentiableAt (by norm_num))
-  by_cases hcrit : IsCriticalPointAt J f (φ x)
-  · simp only [IsNondegenerateCriticalPointAt, hc, hcrit, true_and]
-    simp only [Function.comp_apply]
-    rw [chartHessianAt_comp_localDiffeomorph hφ hf hcrit]
-    let L : E ≃ₗ[ℝ] F := (hφ.mfderivToContinuousLinearEquiv (by simp)).toLinearEquiv
-    let Q := chartHessianAt (fun y => f ((extChartAt J (φ x)).symm y))
-      (extChartAt J (φ x) (φ x))
-    change (QuadraticMap.associated (Q.comp L.toLinearMap)).SeparatingLeft ↔
-      (QuadraticMap.associated Q).SeparatingLeft
-    have hB : QuadraticMap.associated (Q.comp L.toLinearMap) =
-        (L.symm.arrowCongr (L.symm.arrowCongr (LinearEquiv.refl ℝ ℝ)))
-          (QuadraticMap.associated Q) := by
-      ext u v
-      simp [QuadraticMap.associated_apply]
-    rw [hB]
-    exact LinearMap.separatingLeft_congr_iff L.symm L.symm
-  · simp only [IsNondegenerateCriticalPointAt, hc, hcrit, false_and]
-
-theorem sigNeg_chartHessianAt_comp_localDiffeomorph {φ : M → N} {f : N → ℝ} {x : M}
-    (hφ : IsLocalDiffeomorphAt I J ∞ φ x) (hf : ContMDiffAt J 𝓘(ℝ, ℝ) 2 f (φ x))
-    (hcrit : IsCriticalPointAt J f (φ x)) :
-    _root_.sigNeg (chartHessianAt (fun z => f (φ ((extChartAt I x).symm z)))
-      (extChartAt I x x)) =
-      _root_.sigNeg (chartHessianAt (fun z => f ((extChartAt J (φ x)).symm z))
-        (extChartAt J (φ x) (φ x))) := by
-  apply QuadraticMap.Equivalent.sigNeg_eq
-  refine ⟨{ (hφ.mfderivToContinuousLinearEquiv (by simp)).toLinearEquiv with
-    map_app' := ?_ }⟩
-  intro v
-  rw [chartHessianAt_comp_localDiffeomorph hφ hf hcrit]
-  rfl
 
 end LocalTransfer
 
@@ -956,7 +908,7 @@ theorem sigNeg_chartHessianAt_negPantsHeight_zero :
     sigNeg (chartHessianAt (fun y => negPantsHeight ((extChartAt 𝓘(ℝ, ℂ) (0 : ℂ)).symm y))
       (extChartAt 𝓘(ℝ, ℂ) (0 : ℂ) 0)) = 1 := by
   have h := sigNeg_chartHessianAt_pantsHeight_zero
-  have hs := sigPos_add_sigNeg_eq_finrank _ isNondegenerateCriticalPointAt_pantsHeight_zero.2
+  have hs := DifferentialGeometry.QuadraticForm.sigPos_add_sigNeg_eq_finrank _ isNondegenerateCriticalPointAt_pantsHeight_zero.2
   rw [Complex.finrank_real_complex] at hs
   change sigNeg (chartHessianAt (fun y => -pantsHeight ((extChartAt 𝓘(ℝ, ℂ) (0 : ℂ)).symm y))
     (extChartAt 𝓘(ℝ, ℂ) (0 : ℂ) 0)) = 1

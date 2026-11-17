@@ -710,6 +710,20 @@ noncomputable def levelSetCollarHomeomorph {E : Type*} [NormedAddCommGroup E]
             simp [hmain'])
         exact hsrc.prodMk htime }
 
+section Endpoint
+
+variable {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
+
+omit [FiniteDimensional ℝ E] in
+theorem mfderiv_ne_zero_of_eq_endpoint {f : N → ℝ} {a b : ℝ} (hab : a ≤ b)
+    (hreg : ∀ x, f x ∈ Icc a b → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) :
+    ∀ x, f x = a ∨ f x = b → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0 := by
+  intro x hx
+  refine hreg x ?_
+  rcases hx with h | h <;> rw [h] <;> exact ⟨by linarith, by linarith⟩
+
+end Endpoint
+
 end
 
 end DifferentialGeometry.Topology.Morse

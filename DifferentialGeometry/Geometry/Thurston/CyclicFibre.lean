@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.EuclideanDeck
 public import DifferentialGeometry.Geometry.Exponential.Flat.PlaneFibre
 public import DifferentialGeometry.Geometry.Thurston.PlaneLattice
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
@@ -21,6 +22,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
+open DifferentialGeometry.Geometry.FlatEuclidean
 open DifferentialGeometry.Geometry.FlatSurface
 
 theorem exists_torusFibre_of_cyclicDeck (Q : ConnectedClosedOrientedManifold 3)

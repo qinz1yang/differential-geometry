@@ -2657,6 +2657,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.Determinant
 public import DifferentialGeometry.Analysis.LinearAlgebra.Dimension.FiniteSup
 public import DifferentialGeometry.Analysis.LinearAlgebra.EigenpairTransport
 public import DifferentialGeometry.Analysis.LinearAlgebra.Eigenspace.FixedSubspace
+public import DifferentialGeometry.Analysis.LinearAlgebra.EuclideanDeck
 public import DifferentialGeometry.Analysis.LinearAlgebra.FiniteDimensional.RankContinuity
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankOne
@@ -4693,6 +4694,7 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturba
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.H1Coercivity
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseCometricMultiplier
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseMetricFibreBound
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.MetricComparisonEndomorphismFieldJetBounds
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.MetricComparisonGradient
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.PathIntegralWeightedFibreBound
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.PrincipalCometricStability
@@ -22537,6 +22539,7 @@ public import DifferentialGeometry.Topology.CompactIntervalPartition
 public import DifferentialGeometry.Topology.CompactOpen.Conjugation
 public import DifferentialGeometry.Topology.CompactSetConnectedNeighborhood
 public import DifferentialGeometry.Topology.Compactness.AsymptoticLipschitz
+public import DifferentialGeometry.Topology.Compactness.Basic
 public import DifferentialGeometry.Topology.Compactness.BoundaryCollar
 public import DifferentialGeometry.Topology.Compactness.Cocompact
 public import DifferentialGeometry.Topology.Compactness.CompactSections

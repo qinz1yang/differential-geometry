@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Topology.Instances.Shrink
+public import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.Signature
 public import DifferentialGeometry.Topology.Manifold.OneManifold.CircleClassification
 public import DifferentialGeometry.Topology.Morse.BoundaryExcellent
 public import DifferentialGeometry.Topology.Morse.Existence
@@ -157,7 +158,7 @@ private theorem exists_quadratic_chart_of_isInteriorPoint {H : Type} [Topologica
       (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) q q) =
       chartHessianAt (fun y => f ((extChartAt I p).symm y)) (extChartAt I p p) :=
     DifferentialGeometry.Morse.chartHessianAt_openRestriction I U f q
-  have hsum := sigPos_add_sigNeg_eq_finrank _ hndU.2
+  have hsum := DifferentialGeometry.QuadraticForm.sigPos_add_sigNeg_eq_finrank _ hndU.2
   rw [hhess, finrank_euclideanSpace_fin] at hsum
   have hU : Nonempty U := ⟨q⟩
   let ι : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) I U M ∞ :=
