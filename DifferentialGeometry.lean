@@ -616,6 +616,7 @@ public import DifferentialGeometry.Analysis.Calculus.Manifold.GramUpperBound
 public import DifferentialGeometry.Analysis.Calculus.Manifold.InverseGramBounds
 public import DifferentialGeometry.Analysis.Calculus.Manifold.LinearEquiv
 public import DifferentialGeometry.Analysis.Calculus.Manifold.LipschitzApproximation
+public import DifferentialGeometry.Analysis.Calculus.Manifold.MFDeriv
 public import DifferentialGeometry.Analysis.Calculus.Manifold.MixedPartial
 public import DifferentialGeometry.Analysis.Calculus.Manifold.ProductCurve
 public import DifferentialGeometry.Analysis.Calculus.Manifold.Rademacher
@@ -792,6 +793,7 @@ public import DifferentialGeometry.Analysis.Calculus.RadialSmooth
 public import DifferentialGeometry.Analysis.Calculus.RadialStretch
 public import DifferentialGeometry.Analysis.Calculus.RadialVectorField
 public import DifferentialGeometry.Analysis.Calculus.RatioMonotonicity
+public import DifferentialGeometry.Analysis.Calculus.Real.Elementary
 public import DifferentialGeometry.Analysis.Calculus.Real.InverseOnePlusSquare
 public import DifferentialGeometry.Analysis.Calculus.Real.Sqrt
 public import DifferentialGeometry.Analysis.Calculus.Real.SumSquares
@@ -1914,6 +1916,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalSaturat
 public import DifferentialGeometry.Analysis.InnerProductSpace.DualMetric
 public import DifferentialGeometry.Analysis.InnerProductSpace.DualNormComparison
 public import DifferentialGeometry.Analysis.InnerProductSpace.EigenvectorAxisEstimate
+public import DifferentialGeometry.Analysis.InnerProductSpace.Elementary
 public import DifferentialGeometry.Analysis.InnerProductSpace.EllipsoidNeighborhood
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProductCoordinates
@@ -2581,6 +2584,7 @@ public import DifferentialGeometry.Analysis.Integration.RadialIntegral
 public import DifferentialGeometry.Analysis.Integration.RadialIntegralCongruence
 public import DifferentialGeometry.Analysis.Integration.RadialIntegralParameter
 public import DifferentialGeometry.Analysis.Integration.RadialIntegralSmoothness
+public import DifferentialGeometry.Analysis.Integration.Riemannian.Energy
 public import DifferentialGeometry.Analysis.Integration.SqrtIntegrability
 public import DifferentialGeometry.Analysis.Integration.UniformConvergence
 public import DifferentialGeometry.Analysis.Integration.WeightedActionPartition
@@ -7895,6 +7899,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Orie
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.OrientedCurvatureSmoothCarrier
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.PointedNormalCharts
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.MetricFamilyGaugeLimit
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.MetricPinchingLimit
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalChartTransitionLimits
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.BufferedChartCover
@@ -20406,6 +20411,7 @@ public import DifferentialGeometry.Geometry.Metric.FamilyCurveDerivative
 public import DifferentialGeometry.Geometry.Metric.FamilyGluing
 public import DifferentialGeometry.Geometry.Metric.FamilyQuadraticDerivative
 public import DifferentialGeometry.Geometry.Metric.FamilySectionPairing
+public import DifferentialGeometry.Geometry.Metric.FamilySmoothness
 public import DifferentialGeometry.Geometry.Metric.FamilySourceDerivative
 public import DifferentialGeometry.Geometry.Metric.FamilyTimeBound
 public import DifferentialGeometry.Geometry.Metric.FibrationAbstractRowsApplications
@@ -21902,6 +21908,7 @@ public import DifferentialGeometry.Geometry.Operator.HessianExtrema
 public import DifferentialGeometry.Geometry.Operator.HessianPullback
 public import DifferentialGeometry.Geometry.Operator.HessianScaling
 public import DifferentialGeometry.Geometry.Operator.JetComparison
+public import DifferentialGeometry.Geometry.Operator.Laplacian
 public import DifferentialGeometry.Geometry.Operator.Laplacian.AddCircle
 public import DifferentialGeometry.Geometry.Operator.Laplacian.AddCircleScaling
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Barrier

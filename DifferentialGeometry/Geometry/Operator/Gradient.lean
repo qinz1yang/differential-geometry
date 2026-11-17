@@ -4,6 +4,7 @@ public import Mathlib.Topology.MetricSpace.Thickening
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Scalar
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.OneJet
 public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+public import DifferentialGeometry.Geometry.Operator.MetricComparison
 public import DifferentialGeometry.Geometry.Metric.UnitTangentBundle
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
@@ -98,5 +99,32 @@ theorem exists_pos_normGradSq_on_band
           · rw [max_eq_left h']; linarith
         · rw [min_eq_right h, max_eq_right hlohi]; linarith
     exact hsub hmem ⟨x, hxC, rfl⟩
+
+theorem normGradSq_close_of_metric_close (g g₀ : SmoothRiemannianMetric I M) {δ : ℝ} (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 2)
+    (hclose : ∀ x (v : TangentSpace I x), |g.inner x v v - g₀.inner x v v| ≤ δ * g₀.inner x v v)
+    (u : M → ℝ) (x : M) :
+    |normGradSqFun (I := I) g u x - normGradSqFun (I := I) g₀ u x| ≤
+      2 * δ * normGradSqFun (I := I) g₀ u x := by
+  have hnn : ∀ (q : SmoothRiemannianMetric I M) (v : TangentSpace I x), 0 ≤ q.inner x v v := by
+    intro q v
+    by_cases hv : v = 0
+    · subst hv; simp
+    · exact (q.pos x v hv).le
+  have hup : ∀ v : TangentSpace I x, g.inner x v v ≤ (1 + δ) * g₀.inner x v v := by
+    intro v; have := (abs_le.1 (hclose x v)).2; linarith
+  have hdown : ∀ v : TangentSpace I x, g₀.inner x v v ≤ (1 + 2 * δ) * g.inner x v v := by
+    intro v
+    have := (abs_le.1 (hclose x v)).1
+    have h0 := hnn g₀ v
+    nlinarith only [this, h0, hδ0, hδ,
+      mul_nonneg (mul_nonneg hδ0 (by linarith : (0 : ℝ) ≤ 1 / 2 - δ)) h0]
+  have h1 := inner_gradFun_le_of_metric_lower_bound (I := I) g g₀ u x (1 + δ) hup
+  have h2 := inner_gradFun_le_of_metric_lower_bound (I := I) g₀ g u x (1 + 2 * δ) hdown
+  simp only [normGradSqFun_def]
+  have hG0 := hnn g₀ (gradFun (I := I) g₀ u x)
+  have hG := hnn g (gradFun (I := I) g u x)
+  rw [abs_le]
+  constructor <;> nlinarith
+
 
 end DifferentialGeometry.Geometry

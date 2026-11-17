@@ -11,6 +11,14 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossT
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Pullback
 public import DifferentialGeometry.Geometry.Operator.MetricComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceNormalizedMetricScalarRate
+public import DifferentialGeometry.Analysis.Calculus.Real.Elementary
+public import DifferentialGeometry.Analysis.InnerProductSpace.Elementary
+public import DifferentialGeometry.Analysis.Integration.Riemannian.Energy
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.MetricFamilyGaugeLimit
+public import DifferentialGeometry.Geometry.Metric.FamilySmoothness
+public import DifferentialGeometry.Geometry.Operator.Gradient
+public import DifferentialGeometry.Geometry.Operator.Hessian
+public import DifferentialGeometry.Geometry.Operator.Laplacian
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Field.Basic
 import all Mathlib.Algebra.Group.Action.Pi
@@ -98,6 +106,7 @@ open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Analysis
 open DifferentialGeometry.Integral.DivergenceTheorem
 open Bundle MeasureTheory Filter Topology Set
 open scoped Manifold ContDiff ENNReal
@@ -144,47 +153,11 @@ theorem tracelessHess_normSq_eq (hdim : Module.finrank ℝ E = 2) (g : SmoothRie
   surfaceEntropy_traceFree_hessian_norm g hdim f x
 
 omit [CompactSpace M] [ConnectedSpace M] in
-private theorem hessian_normSq_pointwise (hdim : Module.finrank ℝ E = 2)
-    (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯) (x : M) :
-    normSq0S (I := I) g x 2 (hessTensorAt (I := I) g f x) =
-      (1 / 2 : ℝ) * ΔG (I := I) g
-        ⟨normGradSqFun (I := I) g f, normGradSqFun_contMDiff g f.contMDiff⟩ x -
-      (1 / 2 : ℝ) * (metricScalarAt (I := I) g x * normGradSqFun (I := I) g f x) -
-      g.inner x (gradFun (I := I) g f x)
-        (gradFun (I := I) g (ΔG (I := I) g f) x) := by
-  have hb := bochner_pointwise_half_grad_normSq_of_boundaryless (I := I) g f.contMDiff x
-  rw [← surfaceEntropy_hessian_norm_eq_chart g f x,
-    ricciTensor_apply_of_finrank_two g hdim] at hb
-  change (1 / 2 : ℝ) * ΔG (I := I) g
-      ⟨normGradSqFun (I := I) g f, normGradSqFun_contMDiff g f.contMDiff⟩ x =
-    normSq0S (I := I) g x 2 (hessTensorAt (I := I) g f x) +
-      (metricScalarAt (I := I) g x / 2) * normGradSqFun (I := I) g f x +
-      g.inner x (gradFun (I := I) g f x)
-        (gradFun (I := I) g (ΔG (I := I) g f) x) at hb
-  linarith only [hb]
-
-omit [CompactSpace M] [ConnectedSpace M] in
-theorem hessian_normSq_continuous (hdim : Module.finrank ℝ E = 2)
-    (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯) :
-    Continuous (fun x : M => normSq0S (I := I) g x 2 (hessTensorAt (I := I) g f x)) := by
-  let n : C^∞⟮I, M; ℝ⟯ :=
-    ⟨normGradSqFun (I := I) g f, normGradSqFun_contMDiff g f.contMDiff⟩
-  let d : C^∞⟮I, M; ℝ⟯ := ⟨ΔG (I := I) g f, Δ_g_contMDiff g f⟩
-  have hgp : Continuous (fun x : M => g.inner x (gradFun (I := I) g f x)
-      (gradFun (I := I) g d x)) :=
-    (contMDiff_g_inner_of_smooth_sections (I := I) g
-      (gradG (I := I) g f) (gradG (I := I) g d)).continuous
-  have hc := (((Δ_g_contMDiff g n).continuous.const_mul (1 / 2 : ℝ)).sub
-    (((metricScalar_smooth g).continuous.mul
-      (normGradSqFun_continuous g f.contMDiff)).const_mul (1 / 2 : ℝ))).sub hgp
-  exact hc.congr (fun x => (hessian_normSq_pointwise hdim g f x).symm)
-
-omit [CompactSpace M] [ConnectedSpace M] in
 theorem tracelessHess_normSq_continuous (hdim : Module.finrank ℝ E = 2)
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯) :
     Continuous (fun x : M => normSq0S (I := I) g x 2 (tracelessHessAt g f x)) := by
   have hΔ : Continuous (fun x : M => ΔG (I := I) g f x) := (Δ_g_contMDiff g f).continuous
-  exact ((hessian_normSq_continuous hdim g f).sub ((hΔ.pow 2).div_const 2)).congr
+  exact ((continuous_normSq_hessTensor hdim g f).sub ((hΔ.pow 2).div_const 2)).congr
     fun x => (tracelessHess_normSq_eq hdim g f x).symm
 
 omit [ConnectedSpace M] in
@@ -203,319 +176,11 @@ theorem integral_tracelessHess_normSq (hdim : Module.finrank ℝ E = 2)
   have hΔ : Continuous (fun x : M => ΔG (I := I) g f x) := (Δ_g_contMDiff g f).continuous
   simp_rw [tracelessHess_normSq_eq hdim g f]
   have hI1 : Integrable (fun x => normSq0S (I := I) g x 2 (hessTensorAt (I := I) g f x))
-      (riemannianVolumeMeasure I M g) := hint (hessian_normSq_continuous hdim g f)
+      (riemannianVolumeMeasure I M g) := hint (continuous_normSq_hessTensor hdim g f)
   have hI2 : Integrable (fun x => ΔG (I := I) g f x ^ 2 / 2) (riemannianVolumeMeasure I M g) :=
     hint ((hΔ.pow 2).div_const 2)
   rw [integral_sub hI1 hI2, integral_div]
   linarith
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompactSpace M] [ConnectedSpace M] in
-omit [T2Space M] in
-theorem gradSq_close (g g₀ : SmoothRiemannianMetric I M) {δ : ℝ} (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 2)
-    (hclose : ∀ x (v : TangentSpace I x), |g.inner x v v - g₀.inner x v v| ≤ δ * g₀.inner x v v)
-    (u : M → ℝ) (x : M) :
-    |normGradSqFun (I := I) g u x - normGradSqFun (I := I) g₀ u x| ≤
-      2 * δ * normGradSqFun (I := I) g₀ u x := by
-  have hnn : ∀ (q : SmoothRiemannianMetric I M) (v : TangentSpace I x), 0 ≤ q.inner x v v := by
-    intro q v
-    by_cases hv : v = 0
-    · subst hv; simp
-    · exact (q.pos x v hv).le
-  have hup : ∀ v : TangentSpace I x, g.inner x v v ≤ (1 + δ) * g₀.inner x v v := by
-    intro v; have := (abs_le.1 (hclose x v)).2; linarith
-  have hdown : ∀ v : TangentSpace I x, g₀.inner x v v ≤ (1 + 2 * δ) * g.inner x v v := by
-    intro v
-    have := (abs_le.1 (hclose x v)).1
-    have h0 := hnn g₀ v
-    nlinarith only [this, h0, hδ0, hδ,
-      mul_nonneg (mul_nonneg hδ0 (by linarith : (0 : ℝ) ≤ 1 / 2 - δ)) h0]
-  have h1 := inner_gradFun_le_of_metric_lower_bound (I := I) g g₀ u x (1 + δ) hup
-  have h2 := inner_gradFun_le_of_metric_lower_bound (I := I) g₀ g u x (1 + 2 * δ) hdown
-  simp only [normGradSqFun_def]
-  have hG0 := hnn g₀ (gradFun (I := I) g₀ u x)
-  have hG := hnn g (gradFun (I := I) g u x)
-  rw [abs_le]
-  constructor <;> nlinarith
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [CompactSpace M]
-  [ConnectedSpace M] in
-theorem abs_inner_add_sub_le (g : SmoothRiemannianMetric I M) (x : M) (X Y : TangentSpace I x)
-    {ε : ℝ} (hε : 0 < ε) :
-    |g.inner x (X + Y) (X + Y) - g.inner x Y Y| ≤
-      (1 + 1 / ε) * g.inner x X X + ε * g.inner x Y Y := by
-  have hnn : ∀ v : TangentSpace I x, 0 ≤ g.inner x v v := by
-    intro v
-    by_cases hv : v = 0
-    · subst hv; simp
-    · exact (g.pos x v hv).le
-  have hexp : g.inner x (X + Y) (X + Y) - g.inner x Y Y = g.inner x X X + 2 * g.inner x X Y := by
-    simp only [map_add, add_apply]
-    rw [g.symm x Y X]; ring
-  rw [hexp]
-  have hcs := DifferentialGeometry.Geometry.Riemannian.abs_inner_le_sqrt_mul_sqrt (I := I) g x X Y
-  set a := Real.sqrt (g.inner x X X)
-  set b := Real.sqrt (g.inner x Y Y)
-  have ha2 : a ^ 2 = g.inner x X X := Real.sq_sqrt (hnn X)
-  have hb2 : b ^ 2 = g.inner x Y Y := Real.sq_sqrt (hnn Y)
-  have ha0 : 0 ≤ a := Real.sqrt_nonneg _
-  have hb0 : 0 ≤ b := Real.sqrt_nonneg _
-  have hyoung : 2 * (a * b) ≤ a ^ 2 / ε + ε * b ^ 2 := by
-    rw [div_add' _ _ _ hε.ne', le_div_iff₀ hε]
-    nlinarith only [sq_nonneg (a - ε * b)]
-  have hXX := hnn X
-  rw [abs_le]
-  constructor
-  · have hcsl := (abs_le.1 hcs).1
-    have h1 : 1 / ε * g.inner x X X = a ^ 2 / ε := by rw [ha2]; ring
-    nlinarith only [hcsl, h1, hyoung, ha2, hb2, ha0, hb0, hXX, hε]
-  · have hcsu := (abs_le.1 hcs).2
-    have h1 : 1 / ε * g.inner x X X = a ^ 2 / ε := by rw [ha2]; ring
-    nlinarith only [hcsu, h1, hyoung, ha2, hb2, ha0, hb0, hXX, hε]
-
-omit [NeZero (Module.finrank ℝ E)] [ConnectedSpace M] in
-theorem tendsto_integral_scalar_gradSq_sub (k : ℕ → SmoothRiemannianMetric I M)
-    (f : ℕ → C^∞⟮I, M; ℝ⟯) (fInf : C^∞⟮I, M; ℝ⟯) {K P : ℝ} (hK : 0 ≤ K) (hP : 0 ≤ P)
-    (hRb : ∃ j₀ : ℕ, ∀ j, j₀ ≤ j → ∀ x, |metricScalarAt (k j) x| ≤ K)
-    (hPb : ∃ j₀ : ℕ, ∀ j, j₀ ≤ j →
-      (∫ x, normGradSqFun (I := I) (k j) fInf x ∂riemannianVolumeMeasure I M (k j)) ≤ P)
-    (hE : Tendsto (fun j => ∫ x, (k j).inner x
-        ((gradG (I := I) (k j) (f j - fInf) : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-        ((gradG (I := I) (k j) (f j - fInf) : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-        ∂riemannianVolumeMeasure I M (k j)) atTop (𝓝 0)) :
-    Tendsto (fun j => (∫ x, metricScalarAt (k j) x * normGradSqFun (I := I) (k j) (f j) x
-      ∂riemannianVolumeMeasure I M (k j)) - ∫ x, metricScalarAt (k j) x *
-        normGradSqFun (I := I) (k j) fInf x ∂riemannianVolumeMeasure I M (k j)) atTop (𝓝 0) := by
-  classical
-  have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-  have : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
-  have hfmc : ∀ r : SmoothRiemannianMetric I M,
-      IsFiniteMeasureOnCompacts (riemannianVolumeMeasure I M r) :=
-    fun r => riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := I) (M := M) r
-  have hint : ∀ (r : SmoothRiemannianMetric I M) {G : M → ℝ}, Continuous G →
-      Integrable G (riemannianVolumeMeasure I M r) :=
-    fun r G hG => hG.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  have hRc : ∀ r : SmoothRiemannianMetric I M, Continuous fun x => metricScalarAt r x :=
-    fun r => (metricScalar_smooth r).continuous
-  have hGc : ∀ (r : SmoothRiemannianMetric I M) (u : C^∞⟮I, M; ℝ⟯),
-      Continuous fun x => normGradSqFun (I := I) r u x :=
-    fun r u => normGradSqFun_continuous r u.contMDiff
-  have hGnn : ∀ (r : SmoothRiemannianMetric I M) (u : M → ℝ) x, 0 ≤ normGradSqFun (I := I) r u x :=
-    fun r u x => by
-      simp only [normGradSqFun_def]
-      by_cases hv : gradFun (I := I) r u x = 0
-      · rw [hv]; simp
-      · exact (r.pos x _ hv).le
-  obtain ⟨j₁, hj₁⟩ := hRb
-  obtain ⟨j₂, hj₂⟩ := hPb
-  refine Metric.tendsto_atTop.2 fun η hη => ?_
-  set c : ℝ := η / (4 * (K + 1) * (P + 1)) with hc
-  have hc0 : 0 < c := by positivity
-  obtain ⟨j₃, hj₃⟩ := Metric.tendsto_atTop.1 hE (η / (2 * (K + 1) * (1 + 1 / c)))
-    (by positivity)
-  refine ⟨max j₁ (max j₂ j₃), fun j hj => ?_⟩
-  have hj1 : j₁ ≤ j := (le_max_left _ _).trans hj
-  have hj2 : j₂ ≤ j := (le_max_left _ _).trans ((le_max_right _ _).trans hj)
-  have hj3 : j₃ ≤ j := (le_max_right _ _).trans ((le_max_right _ _).trans hj)
-  set μj := riemannianVolumeMeasure I M (k j) with hμj
-  set Fj := fun x => (k j).inner x
-      ((gradG (I := I) (k j) (f j - fInf) : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-      ((gradG (I := I) (k j) (f j - fInf) : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-    with hFj
-  set Gj := fun x => normGradSqFun (I := I) (k j) fInf x with hGj
-  have hFnn : ∀ x, 0 ≤ Fj x := fun x => by
-    simp only [hFj]
-    by_cases hv : (gradG (I := I) (k j) (f j - fInf) :
-        Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x = 0
-    · rw [hv]; simp
-    · exact ((k j).pos x _ hv).le
-  have hEj0 : 0 ≤ ∫ x, Fj x ∂μj := integral_nonneg hFnn
-  have hEjlt : (∫ x, Fj x ∂μj) < η / (2 * (K + 1) * (1 + 1 / c)) := by
-    have := hj₃ j hj3
-    rw [Real.dist_eq, sub_zero, abs_of_nonneg hEj0] at this
-    exact this
-  have hPj : (∫ x, Gj x ∂μj) ≤ P := hj₂ j hj2
-  have hgrad : ∀ x, gradFun (I := I) (k j) (⇑(f j)) x =
-      gradFun (I := I) (k j) (⇑(f j - fInf)) x + gradFun (I := I) (k j) (⇑fInf) x := by
-    intro x
-    have hfun : (⇑(f j) : M → ℝ) = ⇑(f j - fInf) + ⇑fInf := by
-      funext y; simp
-    rw [hfun]
-    exact DifferentialGeometry.Geometry.Operator.gradFun_add (I := I) (k j)
-      ((f j - fInf).contMDiff.mdifferentiableAt (by simp))
-      (fInf.contMDiff.mdifferentiableAt (by simp))
-  have hpt : ∀ x, |metricScalarAt (k j) x * normGradSqFun (I := I) (k j) (f j) x -
-      metricScalarAt (k j) x * normGradSqFun (I := I) (k j) fInf x| ≤
-      (K + 1) * ((1 + 1 / c) * Fj x + c * Gj x) := by
-    intro x
-    rw [← mul_sub, abs_mul]
-    refine mul_le_mul ((hj₁ j hj1 x).trans (by linarith)) ?_ (abs_nonneg _) (by positivity)
-    simp only [hFj, hGj, normGradSqFun_def, grad_g_apply]
-    rw [hgrad x]
-    exact abs_inner_add_sub_le (I := I) (k j) x _ _ hc0
-  have hc1 : Continuous Fj := (contMDiff_g_inner_of_smooth_sections (I := I) (k j) _ _).continuous
-  have hI1 : Integrable (fun x => metricScalarAt (k j) x *
-      normGradSqFun (I := I) (k j) (f j) x) μj := hint (k j) ((hRc (k j)).mul (hGc (k j) (f j)))
-  have hI2 : Integrable (fun x => metricScalarAt (k j) x *
-      normGradSqFun (I := I) (k j) fInf x) μj := hint (k j) ((hRc (k j)).mul (hGc (k j) fInf))
-  have hIF : Integrable (fun x => (1 + 1 / c) * Fj x) μj := hint (k j) (continuous_const.mul hc1)
-  have hIG : Integrable (fun x => c * Gj x) μj :=
-    hint (k j) (continuous_const.mul (hGc (k j) fInf))
-  have hmono : (∫ x, |metricScalarAt (k j) x * normGradSqFun (I := I) (k j) (f j) x -
-      metricScalarAt (k j) x * normGradSqFun (I := I) (k j) fInf x| ∂μj) ≤
-      ∫ x, (K + 1) * ((1 + 1 / c) * Fj x + c * Gj x) ∂μj :=
-    integral_mono (hI1.sub hI2).abs ((hIF.add hIG).const_mul _) hpt
-  have hval : (∫ x, (K + 1) * ((1 + 1 / c) * Fj x + c * Gj x) ∂μj) =
-      (K + 1) * ((1 + 1 / c) * (∫ x, Fj x ∂μj) + c * ∫ x, Gj x ∂μj) := by
-    rw [integral_const_mul, integral_add hIF hIG, integral_const_mul, integral_const_mul]
-  rw [Real.dist_eq, sub_zero, ← integral_sub hI1 hI2]
-  refine (abs_integral_le_integral_abs).trans_lt (hmono.trans_lt ?_)
-  rw [hval]
-  have hG0 : 0 ≤ ∫ x, Gj x ∂μj := integral_nonneg fun x => hGnn _ _ x
-  have h1 : (K + 1) * ((1 + 1 / c) * ∫ x, Fj x ∂μj) < η / 2 := by
-    have hpos : 0 < (K + 1) * (1 + 1 / c) := by positivity
-    calc (K + 1) * ((1 + 1 / c) * ∫ x, Fj x ∂μj) = ((K + 1) * (1 + 1 / c)) * ∫ x, Fj x ∂μj := by
-          ring
-      _ < ((K + 1) * (1 + 1 / c)) * (η / (2 * (K + 1) * (1 + 1 / c))) :=
-          mul_lt_mul_of_pos_left hEjlt hpos
-      _ = η / 2 := by field_simp
-  have h2 : (K + 1) * (c * ∫ x, Gj x ∂μj) ≤ η / 4 := by
-    calc (K + 1) * (c * ∫ x, Gj x ∂μj) ≤ (K + 1) * (c * (P + 1)) := by
-          gcongr; linarith only [hPj, hc0.le, hc0, hK, hP]
-      _ = η / 4 := by rw [hc]; field_simp
-  nlinarith only [h1, h2, hη, hG0, hc0, hK, hP]
-
-omit [NeZero (Module.finrank ℝ E)] [ConnectedSpace M] in
-theorem tendsto_integral_scalar_gradSq_fixed (k : ℕ → SmoothRiemannianMetric I M)
-    (kInf : SmoothRiemannianMetric I M)
-    (hclose : ∀ δ : ℝ, 0 < δ → ∃ j₀ : ℕ, ∀ j, j₀ ≤ j → ∀ x (v : TangentSpace I x),
-      |(k j).inner x v v - kInf.inner x v v| ≤ δ * kInf.inner x v v)
-    (hR : ∀ ε : ℝ, 0 < ε → ∃ j₀ : ℕ, ∀ j, j₀ ≤ j → ∀ x,
-      |metricScalarAt (k j) x - metricScalarAt kInf x| ≤ ε)
-    (fInf : C^∞⟮I, M; ℝ⟯) (w : ℝ) :
-    Tendsto (fun j => ∫ x, (metricScalarAt (k j) x + w) * normGradSqFun (I := I) (k j) fInf x
-        ∂riemannianVolumeMeasure I M (k j)) atTop
-      (𝓝 (∫ x, (metricScalarAt kInf x + w) * normGradSqFun (I := I) kInf fInf x
-        ∂riemannianVolumeMeasure I M kInf)) := by
-  classical
-  have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-  have : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
-  rcases isEmpty_or_nonempty M with hM | hM
-  · have h0 : ∀ r : SmoothRiemannianMetric I M, riemannianVolumeMeasure I M r = 0 :=
-      fun r => Measure.eq_zero_of_isEmpty _
-    simp only [h0, integral_zero_measure]
-    exact tendsto_const_nhds
-  have hRc : ∀ r : SmoothRiemannianMetric I M, Continuous fun x => metricScalarAt r x :=
-    fun r => (metricScalar_smooth r).continuous
-  have hGc : ∀ (r : SmoothRiemannianMetric I M) (u : C^∞⟮I, M; ℝ⟯),
-      Continuous fun x => normGradSqFun (I := I) r u x :=
-    fun r u => normGradSqFun_continuous r u.contMDiff
-  have hGnn : ∀ (r : SmoothRiemannianMetric I M) (u : M → ℝ) x, 0 ≤ normGradSqFun (I := I) r u x :=
-    fun r u x => by
-      simp only [normGradSqFun_def]
-      by_cases hv : gradFun (I := I) r u x = 0
-      · rw [hv]; simp
-      · exact (r.pos x _ hv).le
-  obtain ⟨KG, hKG⟩ := isCompact_univ.exists_bound_of_continuousOn (hGc kInf fInf).continuousOn
-  obtain ⟨KR, hKR⟩ := isCompact_univ.exists_bound_of_continuousOn
-    ((hRc kInf).add (continuous_const : Continuous fun _ : M => w)).continuousOn
-  have hKG0 : 0 ≤ KG := (norm_nonneg _).trans (hKG (Classical.arbitrary M) (Set.mem_univ _))
-  have hKR0 : 0 ≤ KR := (norm_nonneg _).trans (hKR (Classical.arbitrary M) (Set.mem_univ _))
-  refine DifferentialGeometry.Analysis.Integration.Measure.tendsto_integral_of_quadratic_close (I := I) k kInf hclose _ _
-    (fun j => ((hRc (k j)).add continuous_const).mul (hGc (k j) fInf))
-    (((hRc kInf).add continuous_const).mul (hGc kInf fInf)) fun ε hε => ?_
-  obtain ⟨j₁, hj₁⟩ := hR (ε / (4 * KG + 1)) (by positivity)
-  obtain ⟨j₂, hj₂⟩ := hclose (min (1 / 2) (ε / (4 * (KR + 1) * (KG + 1))))
-    (lt_min (by norm_num) (by positivity))
-  refine ⟨max j₁ j₂, fun j hj x => ?_⟩
-  have h1 := hj₁ j ((le_max_left _ _).trans hj) x
-  set δ := min (1 / 2 : ℝ) (ε / (4 * (KR + 1) * (KG + 1))) with hδ
-  have hδ0 : 0 ≤ δ := (lt_min (by norm_num) (by positivity)).le
-  have hδ12 : δ ≤ 1 / 2 := min_le_left _ _
-  have hδε : δ ≤ ε / (4 * (KR + 1) * (KG + 1)) := min_le_right _ _
-  have h2 := gradSq_close (I := I) (k j) kInf hδ0 hδ12
-    (hj₂ j ((le_max_right _ _).trans hj)) fInf x
-  have hG : normGradSqFun (I := I) kInf fInf x ≤ KG :=
-    (le_abs_self _).trans ((Real.norm_eq_abs _) ▸ hKG x (Set.mem_univ x))
-  have hR' : |metricScalarAt kInf x + w| ≤ KR := (Real.norm_eq_abs _) ▸ hKR x (Set.mem_univ x)
-  have hG0 := hGnn kInf fInf x
-  have hGj0 := hGnn (k j) fInf x
-  have hGj : normGradSqFun (I := I) (k j) fInf x ≤ 2 * KG := by
-    have h2' := (abs_le.1 h2).2
-    nlinarith only [h2', hG, hG0, hδ12]
-  have hd2 : |normGradSqFun (I := I) (k j) fInf x - normGradSqFun (I := I) kInf fInf x| ≤
-      ε / (2 * (KR + 1)) := by
-    refine h2.trans ?_
-    calc 2 * δ * normGradSqFun (I := I) kInf fInf x ≤
-        2 * (ε / (4 * (KR + 1) * (KG + 1))) * (KG + 1) := by
-          refine mul_le_mul (mul_le_mul_of_nonneg_left hδε (by norm_num)) ?_ hG0
-            (by positivity)
-          linarith only [hG]
-      _ = ε / (2 * (KR + 1)) := by field_simp; ring
-  have heq : (metricScalarAt (k j) x + w) * normGradSqFun (I := I) (k j) fInf x -
-      (metricScalarAt kInf x + w) * normGradSqFun (I := I) kInf fInf x =
-      (metricScalarAt (k j) x - metricScalarAt kInf x) * normGradSqFun (I := I) (k j) fInf x +
-      (metricScalarAt kInf x + w) * (normGradSqFun (I := I) (k j) fInf x -
-        normGradSqFun (I := I) kInf fInf x) := by ring
-  rw [heq]
-  refine (abs_add_le _ _).trans ?_
-  rw [abs_mul, abs_mul, abs_of_nonneg hGj0]
-  have e1 : |metricScalarAt (k j) x - metricScalarAt kInf x| *
-      normGradSqFun (I := I) (k j) fInf x ≤ ε / (4 * KG + 1) * (2 * KG) :=
-    mul_le_mul h1 hGj hGj0 (by positivity)
-  have e2 : |metricScalarAt kInf x + w| * |normGradSqFun (I := I) (k j) fInf x -
-      normGradSqFun (I := I) kInf fInf x| ≤ KR * (ε / (2 * (KR + 1))) :=
-    mul_le_mul hR' hd2 (abs_nonneg _) hKR0
-  have e3 : ε / (4 * KG + 1) * (2 * KG) ≤ ε / 2 := by
-    rw [div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) (by norm_num)]
-    nlinarith only [hε.le]
-  have e4 : KR * (ε / (2 * (KR + 1))) ≤ ε / 2 := by
-    rw [mul_div_assoc', div_le_div_iff₀ (by positivity) (by norm_num)]
-    nlinarith only [hε.le]
-  linarith only [e1, e2, e3, e4]
-
-omit [NeZero (Module.finrank ℝ E)] [ConnectedSpace M] in
-theorem tendsto_integral_gradSq (k : ℕ → SmoothRiemannianMetric I M)
-    (kInf : SmoothRiemannianMetric I M)
-    (hclose : ∀ δ : ℝ, 0 < δ → ∃ j₀ : ℕ, ∀ j, j₀ ≤ j → ∀ x (v : TangentSpace I x),
-      |(k j).inner x v v - kInf.inner x v v| ≤ δ * kInf.inner x v v)
-    (fInf : C^∞⟮I, M; ℝ⟯) :
-    Tendsto (fun j => ∫ x, normGradSqFun (I := I) (k j) fInf x
-        ∂riemannianVolumeMeasure I M (k j)) atTop
-      (𝓝 (∫ x, normGradSqFun (I := I) kInf fInf x ∂riemannianVolumeMeasure I M kInf)) := by
-  classical
-  have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-  have : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
-  rcases isEmpty_or_nonempty M with hM | hM
-  · have h0 : ∀ r : SmoothRiemannianMetric I M, riemannianVolumeMeasure I M r = 0 :=
-      fun r => Measure.eq_zero_of_isEmpty _
-    simp only [h0, integral_zero_measure]
-    exact tendsto_const_nhds
-  have hGc : ∀ (r : SmoothRiemannianMetric I M) (u : C^∞⟮I, M; ℝ⟯),
-      Continuous fun x => normGradSqFun (I := I) r u x :=
-    fun r u => normGradSqFun_continuous r u.contMDiff
-  obtain ⟨KG, hKG⟩ := isCompact_univ.exists_bound_of_continuousOn (hGc kInf fInf).continuousOn
-  have hKG0 : 0 ≤ KG := (norm_nonneg _).trans (hKG (Classical.arbitrary M) (Set.mem_univ _))
-  refine DifferentialGeometry.Analysis.Integration.Measure.tendsto_integral_of_quadratic_close (I := I) k kInf hclose _ _ (fun j => hGc (k j) fInf)
-    (hGc kInf fInf) fun ε hε => ?_
-  obtain ⟨j₀, hj₀⟩ := hclose (min (1 / 2) (ε / (2 * KG + 1))) (lt_min (by norm_num)
-    (by positivity))
-  refine ⟨j₀, fun j hj x => ?_⟩
-  have hδ0 : 0 ≤ min (1 / 2 : ℝ) (ε / (2 * KG + 1)) := (lt_min (by norm_num) (by positivity)).le
-  have h1 := gradSq_close (I := I) (k j) kInf hδ0 (min_le_left _ _) (hj₀ j hj) fInf x
-  have hG : normGradSqFun (I := I) kInf fInf x ≤ KG :=
-    (le_abs_self _).trans ((Real.norm_eq_abs _) ▸ hKG x (Set.mem_univ x))
-  have hG0 : 0 ≤ normGradSqFun (I := I) kInf fInf x := by
-    simp only [normGradSqFun_def]
-    by_cases hv : gradFun (I := I) kInf fInf x = 0
-    · rw [hv]; simp
-    · exact (kInf.pos x _ hv).le
-  refine h1.trans ?_
-  have : min (1 / 2 : ℝ) (ε / (2 * KG + 1)) ≤ ε / (2 * KG + 1) := min_le_right _ _
-  calc 2 * min (1 / 2) (ε / (2 * KG + 1)) * normGradSqFun (I := I) kInf fInf x
-      ≤ 2 * (ε / (2 * KG + 1)) * KG := by gcongr
-    _ ≤ ε := by
-        rw [mul_comm 2, mul_assoc, div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
-        nlinarith only [hε, hKG0]
 
 theorem tracelessHess_eq_zero_of_limit (hdim : Module.finrank ℝ E = 2)
     (h : SmoothRiemannianMetric I M) (k : ℕ → SmoothRiemannianMetric I M)
@@ -620,9 +285,9 @@ theorem tracelessHess_eq_zero_of_limit (hdim : Module.finrank ℝ E = 2)
         ≤ ε / (2 * KR + 5) * (2 * KR + 5) :=
           mul_le_mul (h1.trans hm2) h2 (abs_nonneg _) (by positivity)
       _ = ε := by field_simp
-  have hfix := tendsto_integral_scalar_gradSq_fixed (I := I) k kInf hclose hR fInf 0
+  have hfix := tendsto_integral_scalar_mul_normGradSq (I := I) k kInf hclose hR fInf 0
   simp only [add_zero] at hfix
-  have hGI := tendsto_integral_gradSq (I := I) k kInf hclose fInf
+  have hGI := tendsto_integral_normGradSq (I := I) k kInf hclose fInf
   set GI := ∫ x, normGradSqFun (I := I) kInf fInf x ∂riemannianVolumeMeasure I M kInf with hGIdef
   have hRb : ∃ j₀ : ℕ, ∀ j, j₀ ≤ j → ∀ x, |metricScalarAt (k j) x| ≤ KR + 1 := by
     obtain ⟨j₀, hj₀⟩ := hR 1 one_pos
@@ -642,7 +307,7 @@ theorem tracelessHess_eq_zero_of_limit (hdim : Module.finrank ℝ E = 2)
     have := hj₀ j hj
     rw [Real.dist_eq] at this
     linarith [le_abs_self GI, (abs_lt.1 this).2]
-  have hsub := tendsto_integral_scalar_gradSq_sub (I := I) k f fInf (by linarith)
+  have hsub := tendsto_integral_scalar_mul_normGradSq_sub (I := I) k f fInf (by linarith)
     (by positivity) hRb hPb hE
   have hB := hfix.add hsub
   simp only [add_sub_cancel, add_zero] at hB
@@ -667,46 +332,6 @@ theorem tracelessHess_eq_zero_of_limit (hdim : Module.finrank ℝ E = 2)
   intro x
   exact (normSq0S_eq_zero_iff (I := I) kInf x 2 _).1 (congrFun heq x)
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [T2Space M] [CompactSpace M] [ConnectedSpace M] in
-theorem pullbackFamily_inner_contMDiffAt (g : ℝ → SmoothRiemannianMetric I M) {U : Set ℝ}
-    (hU : IsOpen U)
-    (hg : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
-      (fun p : ℝ × M => (⟨p.2, (g p.1).inner p.2⟩ :
-        TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
-          (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ))) (U ×ˢ univ))
-    (ψ : ℝ → (M ≃ₘ⟮I, I⟯ M))
-    (hψ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × M => ψ q.1 q.2) (U ×ˢ univ))
-    (W0 W1 : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
-    {t : ℝ} (ht : t ∈ U) (x : M) :
-    ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun q : ℝ × M => (g q.1).inner (ψ q.1 q.2) (mfderiv I I (ψ q.1) q.2 (W0 q.2))
-        (mfderiv I I (ψ q.1) q.2 (W1 q.2))) (t, x) := by
-  have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-  have hnhds : U ×ˢ (univ : Set M) ∈ 𝓝 (t, x) := (hU.prod isOpen_univ).mem_nhds ⟨ht, trivial⟩
-  have hψa : ContMDiffAt (𝓘(ℝ, ℝ).prod I) I ∞
-      (Function.uncurry fun (s : ℝ) (y : M) => ψ s y) (t, x) := hψ.contMDiffAt hnhds
-  have hmap : ContMDiffAt (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞
-      (fun p : ℝ × M => (p.1, ψ p.1 p.2)) (t, x) := contMDiffAt_fst.prodMk hψa
-  have hnhds' : U ×ˢ (univ : Set M) ∈ 𝓝 (t, ψ t x) :=
-    (hU.prod isOpen_univ).mem_nhds ⟨ht, trivial⟩
-  have hmetric := (hg.contMDiffAt hnhds').comp (t, x) hmap
-  have hvec : ∀ W : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _),
-      ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
-        (fun p : ℝ × M => (⟨ψ p.1 p.2, mfderiv I I (ψ p.1) p.2 (W p.2)⟩ :
-          TangentBundle I M)) (t, x) := by
-    intro W
-    have hw : ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
-        (fun p : ℝ × M => (⟨p.2, W p.2⟩ : TangentBundle I M)) (t, x) :=
-      (W.contMDiff.contMDiffAt).comp (t, x) contMDiffAt_snd
-    exact hψa.partial_mfderiv_apply hw le_rfl
-  have happ := ContMDiffAt.clm_bundle_apply₂ (F₁ := E) (F₂ := E) (F₃ := ℝ)
-    (E₁ := TangentSpace I (M := M)) (E₂ := TangentSpace I (M := M))
-    (E₃ := Bundle.Trivial M ℝ) (b := fun p : ℝ × M => ψ p.1 p.2)
-    hmetric (hvec W0) (hvec W1)
-  rw [Bundle.contMDiffAt_totalSpace] at happ
-  exact happ.2
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [ConnectedSpace M] in
 theorem tensor02CovDerivNormWith_pullback_scale (g : SmoothRiemannianMetric I M) (c : ℝ)
     (hc : 0 < c) (ψ : M ≃ₘ⟮I, I⟯ M)
@@ -726,49 +351,6 @@ theorem tensor02CovDerivNormWith_pullback_scale (g : SmoothRiemannianMetric I M)
   rw [tensor02CovDerivNormWith_eq_iterCov (I := I) A g q basis
     (Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hON)]
 
-omit [NeZero (Module.finrank ℝ E)] [ConnectedSpace M] in
-theorem exists_metric_limit_of_reparam (h : SmoothRiemannianMetric I M)
-    (K : ℝ → SmoothRiemannianMetric I M)
-    (W : ℝ → Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) 2) {U : Set ℝ}
-    (hKjoint : ∀ t ∈ U, ∀ x : M,
-      ∀ W0 W1 : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _),
-        ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) (∞ : WithTop ℕ∞)
-          (fun q : ℝ × M => (K q.1).inner q.2 (W0 q.2) (W1 q.2)) (t, x))
-    (hKderiv : ∀ t ∈ U, ∀ x : M, ∀ v : Fin 2 → TangentSpace I x,
-      HasDerivAt (fun r => (K r).inner x (v 0) (v 1)) (W t x v) t)
-    (θ θ' : ℝ → ℝ) (σ₀ : ℝ) (hθ : ContDiff ℝ ∞ θ) (hθ' : ∀ σ, HasDerivAt θ (θ' σ) σ)
-    (hθU : ∀ σ, σ₀ ≤ σ → θ σ ∈ U)
-    (hbd : ∀ q : ℕ, ∃ C γ : ℝ, 0 < γ ∧ ∀ σ, σ₀ ≤ σ → ∀ x : M,
-      |θ' σ| * tensor02CovDerivNormWith (I := I) q (W (θ σ)) (K (θ σ)) (K (θ σ)) x ≤
-        C * Real.exp (-(γ * σ))) :
-    ∃ lam : ℝ, 0 < lam ∧ ∃ kInf : SmoothRiemannianMetric I M,
-      (∀ σ, σ₀ ≤ σ → ∀ x : M, ∀ v : TangentSpace I x,
-        lam * h.inner x v v ≤ (K (θ σ)).inner x v v) ∧
-      (∀ x : M, ∀ v : TangentSpace I x, lam * h.inner x v v ≤ kInf.inner x v v) ∧
-      (∀ q : ℕ, ∃ B : ℝ, ∀ x : M, metricCovDerivNorm (I := I) q kInf h x ≤ B ∧
-        ∀ σ, σ₀ ≤ σ → metricCovDerivNorm (I := I) q (K (θ σ)) h x ≤ B) ∧
-      (∀ N : ℕ, ∃ B β : ℝ, 0 < β ∧ ∀ σ, σ₀ ≤ σ → ∀ q : ℕ, q ≤ N → ∀ x : M,
-        metricDerivNorm (I := I) q (K (θ σ)) kInf h x ≤ B * Real.exp (-(β * σ))) := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
-  have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-  have : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
-  choose C γ hγ hC using hbd
-  refine exists_metric_limit_of_exp_decay_velocity (I := I) h (fun σ => K (θ σ))
-    (fun σ => θ' σ • W (θ σ)) σ₀ C γ hγ ?_ ?_ ?_
-  · intro σ hσ x Wv
-    have hmap : ContMDiffAt (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞
-        (fun q : ℝ × M => (θ q.1, q.2)) (σ, x) :=
-      ((hθ.contMDiff.contMDiffAt).comp (σ, x) contMDiffAt_fst).prodMk contMDiffAt_snd
-    exact (hKjoint (θ σ) (hθU σ hσ) x (Wv 0) (Wv 1)).comp (σ, x) hmap
-  · intro σ hσ x v
-    have h1 := (hKderiv (θ σ) (hθU σ hσ) x v).comp σ (hθ' σ)
-    refine HasDerivAt.congr_deriv h1 ?_
-    simp [mul_comm]
-  · intro q σ hσ x
-    rw [tensor02CovDerivNormWith_smul]
-    exact hC q σ hσ x
-
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M] in
 theorem sqrt_pow_eq {a : ℝ} (ha : 0 ≤ a) (n : ℕ) : Real.sqrt a ^ n = Real.sqrt (a ^ n) := by
@@ -784,30 +366,6 @@ theorem normalizedFlowMetric_eq
   unfold normalizedFlowMetric
   simp only [ht, ↓reduceDIte]
   rfl
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [ConnectedSpace M] in
-theorem ΔG_pullback_scale (g : SmoothRiemannianMetric I M) (c : ℝ) (hc : 0 < c)
-    (ψ : M ≃ₘ⟮I, I⟯ M) (u : C^∞⟮I, M; ℝ⟯) (x : M) :
-    ΔG (Diffeomorph.pullbackMetric (scaleMetric c hc g) ψ) (u.comp ψ.toContMDiffMap) x =
-      c⁻¹ * ΔG g u (ψ x) := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
-  have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-  have h1 := laplacian_levi_eq (I := I) (Diffeomorph.pullbackMetric (scaleMetric c hc g) ψ)
-    (u.comp ψ.toContMDiffMap).contMDiff x
-  have h2 := laplacian_levi_eq (I := I) g u.contMDiff (ψ x)
-  change ΔG (Diffeomorph.pullbackMetric (scaleMetric c hc g) ψ)
-      ⟨_, (u.comp ψ.toContMDiffMap).contMDiff⟩ x = c⁻¹ * ΔG g ⟨_, u.contMDiff⟩ (ψ x)
-  rw [← h1, ← h2, ← Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
-  have h3 := laplacian_pullbackCross (scaleMetric c hc g) ψ (f := ⇑u) (x := x)
-    (u.contMDiff.contMDiffAt.of_le (by decide))
-  change laplacian (leviCivitaConnection (Diffeomorph.pullbackMetricCross (scaleMetric c hc g) ψ))
-      (Diffeomorph.pullbackMetricCross (scaleMetric c hc g) ψ) (⇑u ∘ ⇑ψ) x = _
-  rw [h3]
-  have he : leviCivitaConnection (I := I) (scaleMetric c hc g) = leviCivitaConnection (I := I) g :=
-    lcConn_scaleMetric c hc g
-  rw [he]
-  exact laplacian_scaleMetric c hc (leviCivitaConnection (I := I) g) g
-    ((gradFun_contMDiff_total (I := I) g u.contMDiff).mdifferentiableAt (by simp))
 
 omit [NeZero (Module.finrank ℝ E)] [ConnectedSpace M] in
 theorem gauge_potential_poisson
@@ -834,7 +392,7 @@ theorem gauge_potential_poisson
       simp
     rw [heq, integral_smul_measure, hfeq.1, smul_zero]
   · intro x
-    rw [ΔG_pullback_scale, metricScalarAt_pullback, Curvature.metricScalarAt_scaleMetric, hfeq.2]
+    rw [laplacian_pullback_scale, metricScalarAt_pullback, Curvature.metricScalarAt_scaleMetric, hfeq.2]
     change (1 / (2 * τ))⁻¹ * (S.scalar t (ψ x) - 1 / τ) =
       (1 / (2 * τ))⁻¹ * S.scalar t (ψ x) - 2
     field_simp
@@ -848,7 +406,7 @@ theorem tracelessHessAt_pullback_scale (g : SmoothRiemannianMetric I M) (c : ℝ
   have hw : (fun j => mfderiv I I ψ x (v j)) =
       vec2 (mfderiv I I ψ x (v 0)) (mfderiv I I ψ x (v 1)) := by
     funext j; fin_cases j <;> rfl
-  rw [hw, hv, tracelessHessAt_vec2, tracelessHessAt_vec2, ΔG_pullback_scale,
+  rw [hw, hv, tracelessHessAt_vec2, tracelessHessAt_vec2, laplacian_pullback_scale,
     ← Diffeomorph.pullbackMetricCross_eq_pullbackMetric, hessFun_pullbackCross,
     Diffeomorph.pullbackMetricCross_inner, scaleMetric_inner, hessFun_scaleMetric]
   simp only [vec2, ↓reduceIte, show ¬((1 : Fin 2) = 0) from by decide]
@@ -927,18 +485,6 @@ theorem metricDerivNorm_le_covNorm_add (q : ℕ) (A B h : SmoothRiemannianMetric
     rw [neg_one_smul, ← sub_eq_add_neg]
   rw [heq] at htri
   exact htri
-
-theorem tendsto_rpow_sub_seq {T t₀ γ : ℝ} (hγ : 0 < γ) :
-    Tendsto (fun j : ℕ => (T - (T - (T - t₀) / (j + 2))) ^ γ) atTop (𝓝 0) := by
-  have h1 : Tendsto (fun j : ℕ => (T - t₀) / ((j : ℝ) + 2)) atTop (𝓝 0) := by
-    have := tendsto_natCast_atTop_atTop (R := ℝ)
-    exact (tendsto_const_nhds.div_atTop (tendsto_atTop_add_const_right _ 2 this))
-  have h2 : ContinuousAt (fun r : ℝ => r ^ γ) 0 := Real.continuousAt_rpow_const 0 γ (Or.inr hγ.le)
-  have h3 := h2.tendsto.comp h1
-  rw [Real.zero_rpow hγ.ne'] at h3
-  refine h3.congr fun j => ?_
-  simp only [Function.comp]
-  ring_nf
 
 theorem gauge_limit_round_scalar (hdim : Module.finrank ℝ E = 2)
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)

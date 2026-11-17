@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.SmoothSolutions
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.BilinearFormBounds
 
 @[expose] public section
 
@@ -70,10 +71,10 @@ theorem forward_uniqueness_cutoff_flux_le
     fluxSlabLe (I := I) g₁ g₂ (forwardUniquenessTf (I := I) g₂)
       (fun z => forwardUniquenessTf (I := I) g₁ z - forwardUniquenessSfield (I := I) g₁ g₂ z)
       t x hB₂0 hBP0 hBackground0 hB₂ hBP' hBackground
-  have hmain := neg_two_inner0S_le_eps (I := I) (g₁ t) x 5
+  have hmain := neg_two_mul_inner0S_le (I := I) (g₁ t) x 5
     (χ x • A) (χ x • U) hε
   rw [_root_.DifferentialGeometry.Tensor0SBundle.inner0S_smul_left, _root_.DifferentialGeometry.Tensor0SBundle.inner0S_smul_right, normSq0S_smul, normSq0S_smul] at hmain
-  have hboundary := neg_two_inner0S_le_eps (I := I) (g₁ t) x 5 B (χ x • U)
+  have hboundary := neg_two_mul_inner0S_le (I := I) (g₁ t) x 5 B (χ x • U)
     (ε := 1) (by norm_num)
   rw [_root_.DifferentialGeometry.Tensor0SBundle.inner0S_smul_right, normSq0S_smul] at hboundary
   norm_num only [inv_one, one_mul] at hboundary

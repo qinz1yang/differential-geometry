@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowGaugeLimit
+public import DifferentialGeometry.Geometry.Metric.FamilySmoothness
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.MetricFamilyGaugeLimit
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs

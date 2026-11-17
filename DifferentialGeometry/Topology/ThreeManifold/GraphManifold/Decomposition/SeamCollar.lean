@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.Isolated
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.Isolation
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
+public import DifferentialGeometry.Analysis.Calculus.Manifold.MFDeriv
 
 @[expose] public section
 
@@ -15,6 +16,7 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
   DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Analysis
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -89,25 +91,6 @@ section MFDeriv
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H M : Type*} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
-
-theorem mfderiv_interiorAtlas_of_mdifferentiableAt (I : ModelWithCorners ℝ E H)
-    [IsManifold I ∞ M] [BoundarylessManifold I M] {f : M → ℝ} {x : M}
-    (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f x) :
-    let _ := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := M)
-    (show E →L[ℝ] ℝ from mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) f x) =
-      (show E →L[ℝ] ℝ from mfderiv I 𝓘(ℝ, ℝ) f x) := by
-  let _ := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := M)
-  change (show E →L[ℝ] ℝ from mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) f x) =
-    (show E →L[ℝ] ℝ from mfderiv I 𝓘(ℝ, ℝ) f x)
-  have hf' : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) f x :=
-    MDifferentiableAt.comp (g := f) (f := id) x hf
-      (((DifferentialGeometry.Manifold.contMDiff_interiorAtlas_id I ∞) x).mdifferentiableAt
-      (by simp))
-  erw [DifferentialGeometry.Manifold.mfderiv_eq_fderiv_extChartAt_of_isInteriorPoint 𝓘(ℝ, E)
-    hf' BoundarylessManifold.isInteriorPoint,
-    DifferentialGeometry.Manifold.mfderiv_eq_fderiv_extChartAt_of_isInteriorPoint I
-      hf BoundarylessManifold.isInteriorPoint]
-  rfl
 
 end MFDeriv
 

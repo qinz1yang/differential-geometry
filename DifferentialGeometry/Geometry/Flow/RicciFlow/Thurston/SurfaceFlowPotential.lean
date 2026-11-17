@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowParametricIntegral
+public import DifferentialGeometry.Analysis.Calculus.ParametricIntegral
+public import DifferentialGeometry.Geometry.Operator.Laplacian
 public import DifferentialGeometry.Analysis.ODE.LinearUniqueness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfacePotentialGaugeFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfacePotentialLaplacianEvolution
@@ -57,6 +59,7 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open MeasureTheory Filter Topology Set
 open scoped Manifold ContDiff
@@ -72,34 +75,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 private local instance potentialFamilyMeasurable : MeasurableSpace M := borel M
 private local instance potentialFamilyBorel : BorelSpace M := ⟨rfl⟩
-
-omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [ConnectedSpace M] in
-theorem ΔG_add_const_mul (g : SmoothRiemannianMetric I M) (u v : C^∞⟮I, M; ℝ⟯) (c : ℝ)
-    (huv : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun y => u y + c * v y)) (x : M) :
-    ΔG g ⟨fun y => u y + c * v y, huv⟩ x = ΔG g u x + c * ΔG g v x := by
-  let w : C^∞⟮I, M; ℝ⟯ := ⟨(fun _ => c) * (v : M → ℝ), contMDiff_const.mul v.contMDiff⟩
-  have h1 : (⟨fun y => u y + c * v y, huv⟩ : C^∞⟮I, M; ℝ⟯) = u + w := by
-    ext y
-    rfl
-  have hgc : gradFun g (fun _ : M => c) x = 0 := gradFun_const g c x
-  have hΔc : ΔG g ⟨fun _ : M => c, contMDiff_const⟩ x = 0 := Δ_g_const g c x
-  have h2 : ΔG g w x = c * ΔG g v x := by
-    have h := Analysis.Laplacian.LaplacianDomainVariationalLimitGeneral.Δ_g_smul_eq g
-      (φ := fun _ : M => c) contMDiff_const v.contMDiff x
-    rw [hgc, hΔc] at h
-    simp only [map_zero, zero_apply, mul_zero, add_zero] at h
-    exact h
-  rw [h1, Δ_g_add, h2]
-
-omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [ConnectedSpace M] in
-theorem ΔG_sub_const_eq (g : SmoothRiemannianMetric I M) (u : C^∞⟮I, M; ℝ⟯) (c : ℝ)
-    (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun y => u y - c)) (x : M) :
-    ΔG g ⟨fun y => u y - c, hu⟩ x = ΔG g u x := by
-  have h := Analysis.Laplacian.BochnerPolarised.Δ_g_sub g (f := u) (h := fun _ : M => c)
-    u.contMDiff contMDiff_const hu x
-  have hc : ΔG g ⟨fun _ : M => c, contMDiff_const⟩ x = 0 := Δ_g_const g c x
-  rw [h, hc, sub_zero]
-  rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem surfaceFlow_extinction_sub_pos (hdim : Module.finrank ℝ E = 2)
@@ -166,7 +141,7 @@ theorem surfaceFlow_poisson_defect_hasDerivAt (hdim : Module.finrank ℝ E = 2)
   have hΔ := surfaceFlow_ΔG_hasDerivAt hdim S hS u hu ut ht hd x
   have hΔut : ΔG (S.family.metric t) ut x =
       ΔG (S.family.metric t) R x + 1 / (Tst - t) * ΔG (S.family.metric t) (u t) x :=
-    ΔG_add_const_mul (S.family.metric t) R (u t) (1 / (Tst - t)) hut x
+    laplacian_add_const_mul (S.family.metric t) R (u t) (1 / (Tst - t)) hut x
   have hRd := surfaceScalar_hasDerivAt S hS hdim (D := RealTimeInterval.closedOpen 0 T hT)
     (t := t) ht x
   have hne : Tst - t ≠ 0 := hpos.ne'
@@ -393,7 +368,7 @@ theorem surfaceFlow_exists_potential_family (hdim : Module.finrank ℝ E = 2)
       exact ⟨hu₀m, hu₀Δ⟩
     have ht' : t ∈ Ioo 0 T := ⟨hpos, ht.2⟩
     rw [hf t ht']
-    refine ⟨?_, fun x => (ΔG_sub_const_eq _ (F t) (m t) _ x).trans (hFΔ t ht' x)⟩
+    refine ⟨?_, fun x => (laplacian_sub_const _ (F t) (m t) _ x).trans (hFΔ t ht' x)⟩
     let μ := riemannianVolumeMeasure I M (S.family.metric t)
     let _ : IsFiniteMeasure μ :=
       riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) _

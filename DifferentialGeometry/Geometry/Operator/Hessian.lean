@@ -1,6 +1,11 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
+public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Surface
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRicciAlgebra
 public import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
 
 @[expose] public section
@@ -11,6 +16,8 @@ noncomputable section
 open Bundle Manifold Set Filter
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry
@@ -72,5 +79,50 @@ theorem lieDerivMetric_gradField_eq_two_hess
   change φ x * hessFun G ρ x w w + mvfderiv I φ x w * 0 +
     (φ x * hessFun G ρ x w w + mvfderiv I φ x w * 0) = _
   ring
+
+section HessianNormSq
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [NeZero (Module.finrank ℝ E)]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
+
+private theorem hessian_normSq_pointwise (hdim : Module.finrank ℝ E = 2)
+    (g : SmoothRiemannianMetric I N) (f : C^∞⟮I, N; ℝ⟯) (x : N) :
+    normSq0S (I := I) g x 2 (hessTensorAt (I := I) g f x) =
+      (1 / 2 : ℝ) * ΔG (I := I) g
+        ⟨normGradSqFun (I := I) g f, normGradSqFun_contMDiff g f.contMDiff⟩ x -
+      (1 / 2 : ℝ) * (metricScalarAt (I := I) g x * normGradSqFun (I := I) g f x) -
+      g.inner x (gradFun (I := I) g f x)
+        (gradFun (I := I) g (ΔG (I := I) g f) x) := by
+  have hb := bochner_pointwise_half_grad_normSq_of_boundaryless (I := I) g f.contMDiff x
+  rw [← surfaceEntropy_hessian_norm_eq_chart g f x,
+    ricciTensor_apply_of_finrank_two g hdim] at hb
+  change (1 / 2 : ℝ) * ΔG (I := I) g
+      ⟨normGradSqFun (I := I) g f, normGradSqFun_contMDiff g f.contMDiff⟩ x =
+    normSq0S (I := I) g x 2 (hessTensorAt (I := I) g f x) +
+      (metricScalarAt (I := I) g x / 2) * normGradSqFun (I := I) g f x +
+      g.inner x (gradFun (I := I) g f x)
+        (gradFun (I := I) g (ΔG (I := I) g f) x) at hb
+  linarith only [hb]
+
+
+theorem continuous_normSq_hessTensor (hdim : Module.finrank ℝ E = 2)
+    (g : SmoothRiemannianMetric I N) (f : C^∞⟮I, N; ℝ⟯) :
+    Continuous (fun x : N => normSq0S (I := I) g x 2 (hessTensorAt (I := I) g f x)) := by
+  let n : C^∞⟮I, N; ℝ⟯ :=
+    ⟨normGradSqFun (I := I) g f, normGradSqFun_contMDiff g f.contMDiff⟩
+  let d : C^∞⟮I, N; ℝ⟯ := ⟨ΔG (I := I) g f, Δ_g_contMDiff g f⟩
+  have hgp : Continuous (fun x : N => g.inner x (gradFun (I := I) g f x)
+      (gradFun (I := I) g d x)) :=
+    (contMDiff_g_inner_of_smooth_sections (I := I) g
+      (gradG (I := I) g f) (gradG (I := I) g d)).continuous
+  have hc := (((Δ_g_contMDiff g n).continuous.const_mul (1 / 2 : ℝ)).sub
+    (((metricScalar_smooth g).continuous.mul
+      (normGradSqFun_continuous g f.contMDiff)).const_mul (1 / 2 : ℝ))).sub hgp
+  exact hc.congr (fun x => (hessian_normSq_pointwise hdim g f x).symm)
+
+
+end HessianNormSq
 
 end DifferentialGeometry.Geometry

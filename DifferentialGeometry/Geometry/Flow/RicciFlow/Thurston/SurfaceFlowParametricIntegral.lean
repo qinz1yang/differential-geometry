@@ -34,41 +34,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 local instance potentialMeasurable : MeasurableSpace M := borel M
 private local instance potentialBorel : BorelSpace M := ⟨rfl⟩
 
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
-  [CompactSpace M] in
-theorem contMDiffAt_prod_of_chart {F : ℝ → M → ℝ} {t₀ : ℝ} {x₀ : M}
-    (h : ContDiffAt ℝ ∞ (fun p : ℝ × E => F p.1 ((extChartAt I x₀).symm p.2))
-      (t₀, extChartAt I x₀ x₀)) :
-    ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun p : ℝ × M => F p.1 p.2) (t₀, x₀) := by
-  have hmap : ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ × E) ∞
-      (fun p : ℝ × M => (p.1, extChartAt I x₀ p.2)) (t₀, x₀) :=
-    contMDiffAt_fst.prodMk_space
-      ((contMDiffAt_extChartAt (I := I) (x := x₀)).comp (t₀, x₀) contMDiffAt_snd)
-  have hc := ContDiffAt.comp_contMDiffAt
-    (g := fun p : ℝ × E => F p.1 ((extChartAt I x₀).symm p.2))
-    (f := fun p : ℝ × M => (p.1, extChartAt I x₀ p.2)) (x := (t₀, x₀)) h hmap
-  refine hc.congr_of_eventuallyEq ?_
-  have hsrc : {p : ℝ × M | p.2 ∈ (extChartAt I x₀).source} ∈ 𝓝 (t₀, x₀) :=
-    continuousAt_snd.preimage_mem_nhds
-      ((isOpen_extChartAt_source x₀).mem_nhds (mem_extChartAt_source x₀))
-  filter_upwards [hsrc] with p hp
-  simp only [Function.comp_apply, (extChartAt I x₀).left_inv hp]
-
-omit [FiniteDimensional ℝ E] [T2Space M] [CompactSpace M] in
-theorem contMDiffOn_intervalIntegral_time {a b t₀ : ℝ} (h0 : t₀ ∈ Ioo a b) (G : ℝ → M → ℝ)
-    (hG : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => G q.1 q.2)
-      (Ioo a b ×ˢ univ)) :
-    ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => ∫ s in t₀..q.1, G s q.2)
-      (Ioo a b ×ˢ univ) := by
-  rintro ⟨t, x⟩ ⟨ht, -⟩
-  refine ContMDiffAt.contMDiffWithinAt ?_
-  apply contMDiffAt_prod_of_chart (F := fun t x => ∫ s in t₀..t, G s x)
-  have hc := scalarOnE_contDiffOn_prod (I := I) x hG
-  have hi := DifferentialGeometry.Analysis.Calculus.contDiffOn_intervalIntegral_param h0
-    (isOpen_extChartAt_target (I := I) x) hc
-  exact hi.contDiffAt ((isOpen_Ioo.prod (isOpen_extChartAt_target (I := I) x)).mem_nhds
-    ⟨ht, mem_extChartAt_target (I := I) x⟩)
-
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
 theorem contDiffOn_integral_of_contMDiffOn_Ioo (μ : Measure M) [IsFiniteMeasure μ] {a b : ℝ}
     (G : ℝ → M → ℝ)

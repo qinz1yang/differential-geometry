@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PartialDiffeomorph
 public import DifferentialGeometry.Geometry.Curvature.RicciSharpSmooth
+public import DifferentialGeometry.Analysis.Calculus.Manifold.MFDeriv
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
@@ -70,6 +71,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geo
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Analysis
 open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
 
@@ -133,34 +135,6 @@ section CurveSection
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-theorem chartRepAt_section_differentiableAt (γ : ℝ → M) {t : ℝ}
-    (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ t) (s : ∀ y : M, TangentSpace I y)
-    (hs : MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% s) (γ t)) :
-    DifferentiableAt ℝ (chartRepAt (I := I) γ (fun r => s (γ r)) t) t := by
-  classical
-  let α : M := γ t
-  let f : E → E := chartESectionRepr (I := I) α (fun x => s x) ∘ (extChartAt I α).symm
-  let u : ℝ → E := DifferentialGeometry.Geometry.Riemannian.AlongCurve.chartCurve (I := I) α γ
-  have hgood : α ∈ chartLeviCivitaGoodSet (I := I) α :=
-    self_mem_chartLeviCivitaGoodSet (I := I) α
-  have hf : DifferentiableAt ℝ f (extChartAt I α (γ t)) :=
-    differentiableAt_chartE_pullback_of_MDiff (I := I) α hgood hs
-  have hu : DifferentiableAt ℝ u t := by
-    have hchart : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun r => extChartAt I α (γ r)) t :=
-      (mdifferentiableAt_extChartAt (I := I) (mem_chart_source H (γ t))).comp t hγ
-    exact mdifferentiableAt_iff_differentiableAt.mp hchart
-  have hsrc : γ ⁻¹' (extChartAt I α).source ∈ 𝓝 t := by
-    apply hγ.continuousAt.preimage_mem_nhds
-    apply (isOpen_extChartAt_source (I := I) α).mem_nhds
-    exact mem_extChartAt_source (I := I) α
-  have heq : (f ∘ u) =ᶠ[𝓝 t] chartRepAt (I := I) γ (fun r => s (γ r)) t := by
-    filter_upwards [hsrc] with r hr
-    simp only [Function.comp_apply, f, u,
-      DifferentialGeometry.Geometry.Riemannian.AlongCurve.chartCurve, chartRepAt_apply]
-    rw [(extChartAt I α).left_inv hr]
-    rfl
-  exact (hf.comp t hu).congr_of_eventuallyEq heq.symm
 
 end CurveSection
 

@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Basic
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.IntegrationByParts
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.TraceBound
+public import DifferentialGeometry.Analysis.Integration.Riemannian.Energy
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.BilinearFormBounds
 
 @[expose] public section
 
@@ -24,6 +26,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Analysis
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.RSTensor
@@ -57,28 +60,6 @@ theorem two_inner0S_le_eps (g : SmoothRiemannianMetric I M) (x : M) (s : Nat)
     Real.sq_sqrt (normSq0S_nonneg (I := I) g x s B)
   have hcs : inner0S (I := I) g x s A B ≤ p * q :=
     le_trans (le_abs_self _) (abs_inner0S_le (I := I) g x s A B)
-  have hkey : 0 ≤ ε⁻¹ * (ε * p - q) ^ 2 := by positivity
-  have hexp : ε * p ^ 2 + ε⁻¹ * q ^ 2 - 2 * (p * q) = ε⁻¹ * (ε * p - q) ^ 2 := by
-    field_simp
-    ring
-  rw [← hp2, ← hq2]
-  linarith [hcs, hkey, hexp]
-
-omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
-theorem neg_two_inner0S_le_eps (g : SmoothRiemannianMetric I M) (x : M) (s : Nat)
-    (A B : Tensor0SSpace s I x) {ε : Real} (hε : 0 < ε) :
-    -(2 * inner0S (I := I) g x s A B) ≤
-      ε * normSq0S (I := I) g x s A + ε⁻¹ * normSq0S (I := I) g x s B := by
-  set p := Real.sqrt (normSq0S (I := I) g x s A) with hp
-  set q := Real.sqrt (normSq0S (I := I) g x s B) with hq
-  have hpnn : 0 ≤ p := Real.sqrt_nonneg _
-  have hqnn : 0 ≤ q := Real.sqrt_nonneg _
-  have hp2 : p ^ 2 = normSq0S (I := I) g x s A :=
-    Real.sq_sqrt (normSq0S_nonneg (I := I) g x s A)
-  have hq2 : q ^ 2 = normSq0S (I := I) g x s B :=
-    Real.sq_sqrt (normSq0S_nonneg (I := I) g x s B)
-  have hcs : -inner0S (I := I) g x s A B ≤ p * q :=
-    le_trans (neg_le_abs _) (abs_inner0S_le (I := I) g x s A B)
   have hkey : 0 ≤ ε⁻¹ * (ε * p - q) ^ 2 := by positivity
   have hexp : ε * p ^ 2 + ε⁻¹ * q ^ 2 - 2 * (p * q) = ε⁻¹ * (ε * p - q) ^ 2 := by
     field_simp
@@ -164,25 +145,6 @@ section Pairing
 
 variable {s : Nat}
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem l2Inner_eq_integral (g : SmoothRiemannianMetric I M)
-    (T T' : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) s) :
-    tensorL2Inner (I := I) (M := M) g 0 s
-        (ccLift0S (I := I) g T).toFun (ccLift0S (I := I) g T').toFun =
-      ∫ x, inner0S (I := I) g x s (T x) (T' x)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  rw [tensorL2Inner]
-  refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-  change tensorInnerPointwise (I := I) (M := M) g 0 s x
-      ((ccLift0S (I := I) g T).toFun x) ((ccLift0S (I := I) g T').toFun x) =
-    inner0S (I := I) g x s (T x) (T' x)
-  rw [show (ccLift0S (I := I) g T).toFun x =
-      TensorRSSpace.toModel ((ccLift0S (I := I) g T).toSection x) from rfl,
-    show (ccLift0S (I := I) g T').toFun x =
-      TensorRSSpace.toModel ((ccLift0S (I := I) g T').toSection x) from rfl,
-    tensorInnerPointwise_eq_inner0S (I := I) g s x, ccLift0S_unit, ccLift0S_unit]
-
 end Pairing
 
 section RicciDiff
@@ -260,50 +222,6 @@ end RateSplit
 section IBPCurrency
 
 variable {s : Nat}
-
-theorem intInner_lap_eq_neg (g : SmoothRiemannianMetric I M)
-    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) s) :
-    (∫ x, inner0S (I := I) g x s (roughLap0SField (I := I) g T x) (T x)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g)) =
-      -∫ x, normSq0S (I := I) g x (s + 1) (metricNabla0S (I := I) g T x)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  have h := l2Inner_nabla_self_eq_neg_lap (I := I) g T
-  rw [l2Inner_eq_integral (I := I) g (metricNabla0S (I := I) g T)
-      (metricNabla0S (I := I) g T),
-    l2Inner_eq_integral (I := I) g T (roughLap0SField (I := I) g T)] at h
-  rw [show (∫ x, inner0S (I := I) g x s (roughLap0SField (I := I) g T x) (T x)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g)) =
-      ∫ x, inner0S (I := I) g x s (T x) (roughLap0SField (I := I) g T x)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) from
-    integral_congr_ae (Filter.Eventually.of_forall fun x =>
-      inner0S_comm (I := I) g x s _ _)]
-  rw [show (∫ x, normSq0S (I := I) g x (s + 1) (metricNabla0S (I := I) g T x)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g)) =
-      ∫ x, inner0S (I := I) g x (s + 1) (metricNabla0S (I := I) g T x)
-        (metricNabla0S (I := I) g T x)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) from rfl]
-  linarith [h]
-
-theorem intInner_div_eq_neg (g : SmoothRiemannianMetric I M)
-    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) s)
-    (V : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) (s + 1)) :
-    (∫ x, inner0S (I := I) g x s (covDiv0SField (I := I) g V x) (T x)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g)) =
-      -∫ x, inner0S (I := I) g x (s + 1) (metricNabla0S (I := I) g T x) (V x)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  have h := l2Inner_nabla_eq_neg_div (I := I) g T V
-  rw [l2Inner_eq_integral (I := I) g (metricNabla0S (I := I) g T) V,
-    l2Inner_eq_integral (I := I) g T (covDiv0SField (I := I) g V)] at h
-  rw [show (∫ x, inner0S (I := I) g x s (covDiv0SField (I := I) g V x) (T x)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g)) =
-      ∫ x, inner0S (I := I) g x s (T x) (covDiv0SField (I := I) g V x)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) from
-    integral_congr_ae (Filter.Eventually.of_forall fun x =>
-      inner0S_comm (I := I) g x s _ _)]
-  linarith [h]
 
 end IBPCurrency
 
@@ -388,7 +306,7 @@ theorem sPart_le
           (roughLap0SField (I := I) (g₁ t) Sfield x) (Sfield x) ∂μ) =
         -2 * ∫ x, normSq0S (I := I) (g₁ t) x 5
             (metricNabla0S (I := I) (g₁ t) Sfield x) ∂μ := by
-    rw [integral_const_mul, intInner_lap_eq_neg (I := I) (g₁ t) Sfield]
+    rw [integral_const_mul, integral_inner_roughLap_eq_neg (I := I) (g₁ t) Sfield]
     ring
   have hflux :
       (∫ x, 2 * inner0S (I := I) (g₁ t) x 4
@@ -401,7 +319,7 @@ theorem sPart_le
             (covDiv0SField (I := I) (g₁ t) U x) (Sfield x) ∂μ) =
           ∫ x, -(2 * inner0S (I := I) (g₁ t) x 5
               (metricNabla0S (I := I) (g₁ t) Sfield x) (U x)) ∂μ := by
-      rw [integral_const_mul, intInner_div_eq_neg (I := I) (g₁ t) Sfield U,
+      rw [integral_const_mul, integral_inner_covDiv_eq_neg (I := I) (g₁ t) Sfield U,
         show (∫ x, -(2 * inner0S (I := I) (g₁ t) x 5
               (metricNabla0S (I := I) (g₁ t) Sfield x) (U x)) ∂μ) =
             -∫ x, 2 * inner0S (I := I) (g₁ t) x 5
@@ -414,7 +332,7 @@ theorem sPart_le
         ε * normSq0S (I := I) (g₁ t) x 5 (metricNabla0S (I := I) (g₁ t) Sfield x) +
           ε⁻¹ * C_U * forwardUniqueDensity (I := I) g₁ g₂ t x := by
       intro x
-      refine le_trans (neg_two_inner0S_le_eps (I := I) (g₁ t) x 5 _ _ hε) ?_
+      refine le_trans (neg_two_mul_inner0S_le (I := I) (g₁ t) x 5 _ _ hε) ?_
       have hmul : ε⁻¹ * normSq0S (I := I) (g₁ t) x 5 (U x) ≤
           ε⁻¹ * (C_U * forwardUniqueDensity (I := I) g₁ g₂ t x) :=
         mul_le_mul_of_nonneg_left (hU x) (by positivity)

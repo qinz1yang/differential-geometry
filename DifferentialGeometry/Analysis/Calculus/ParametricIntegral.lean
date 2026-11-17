@@ -6,6 +6,8 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
+public import DifferentialGeometry.Analysis.Calculus.Manifold.MFDeriv
+public import DifferentialGeometry.Geometry.Coordinates.Fields.Scalar
 
 @[expose] public section
 
@@ -14,7 +16,9 @@ universe u v w
 noncomputable section
 
 open Filter MeasureTheory Set
-open scoped Topology ContDiff
+open DifferentialGeometry DifferentialGeometry.Geometry
+open DifferentialGeometry.Tensor.Coordinates
+open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Analysis
 
@@ -206,5 +210,31 @@ theorem contDiffOn_intervalIntegral_param {V : Type*} [NormedAddCommGroup V] [No
   rw [← hsub', intervalIntegral.integral_of_le zero_le_one, ← integral_Icc_eq_integral_Ioc]
 
 end Calculus
+
+
+section ManifoldIntervalIntegral
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+  [CompactSpace M]
+
+omit [FiniteDimensional ℝ E] [T2Space M] [CompactSpace M] in
+theorem contMDiffOn_intervalIntegral_time {a b t₀ : ℝ} (h0 : t₀ ∈ Ioo a b) (G : ℝ → M → ℝ)
+    (hG : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => G q.1 q.2)
+      (Ioo a b ×ˢ univ)) :
+    ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => ∫ s in t₀..q.1, G s q.2)
+      (Ioo a b ×ˢ univ) := by
+  rintro ⟨t, x⟩ ⟨ht, -⟩
+  refine ContMDiffAt.contMDiffWithinAt ?_
+  apply contMDiffAt_prod_of_chart (F := fun t x => ∫ s in t₀..t, G s x)
+  have hc := scalarOnE_contDiffOn_prod (I := I) x hG
+  have hi := DifferentialGeometry.Analysis.Calculus.contDiffOn_intervalIntegral_param h0
+    (isOpen_extChartAt_target (I := I) x) hc
+  exact hi.contDiffAt ((isOpen_Ioo.prod (isOpen_extChartAt_target (I := I) x)).mem_nhds
+    ⟨ht, mem_extChartAt_target (I := I) x⟩)
+
+
+end ManifoldIntervalIntegral
 
 end DifferentialGeometry.Analysis

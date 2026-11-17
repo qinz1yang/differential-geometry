@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
 
 @[expose] public section
 
@@ -38,5 +39,27 @@ theorem bilinear_apply_bounds_of_tensor0SFiberNorm_sub_le
   have habs : |B v v - g.inner x v v| ≤ ε * g.inner x v v :=
     heval.trans (mul_le_mul_of_nonneg_right herror hnn)
   constructor <;> nlinarith [(abs_le.mp habs).1, (abs_le.mp habs).2]
+
+theorem neg_two_mul_inner0S_le (g : SmoothRiemannianMetric I M) (x : M) (s : Nat)
+    (A B : Tensor0SSpace s I x) {ε : Real} (hε : 0 < ε) :
+    -(2 * inner0S (I := I) g x s A B) ≤
+      ε * normSq0S (I := I) g x s A + ε⁻¹ * normSq0S (I := I) g x s B := by
+  set p := Real.sqrt (normSq0S (I := I) g x s A) with hp
+  set q := Real.sqrt (normSq0S (I := I) g x s B) with hq
+  have hpnn : 0 ≤ p := Real.sqrt_nonneg _
+  have hqnn : 0 ≤ q := Real.sqrt_nonneg _
+  have hp2 : p ^ 2 = normSq0S (I := I) g x s A :=
+    Real.sq_sqrt (normSq0S_nonneg (I := I) g x s A)
+  have hq2 : q ^ 2 = normSq0S (I := I) g x s B :=
+    Real.sq_sqrt (normSq0S_nonneg (I := I) g x s B)
+  have hcs : -inner0S (I := I) g x s A B ≤ p * q :=
+    le_trans (neg_le_abs _) (abs_inner0S_le (I := I) g x s A B)
+  have hkey : 0 ≤ ε⁻¹ * (ε * p - q) ^ 2 := by positivity
+  have hexp : ε * p ^ 2 + ε⁻¹ * q ^ 2 - 2 * (p * q) = ε⁻¹ * (ε * p - q) ^ 2 := by
+    field_simp
+    ring
+  rw [← hp2, ← hq2]
+  linarith [hcs, hkey, hexp]
+
 
 end DifferentialGeometry.Tensor0SBundle

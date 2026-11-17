@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelCycle
 public import DifferentialGeometry.Topology.ThreeManifold.SolidTorus.CliffordModel
+public import DifferentialGeometry.Analysis.Calculus.Real.Elementary
 
 @[expose] public section
 
@@ -12,6 +13,7 @@ noncomputable section
 open Set Function Metric
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open DifferentialGeometry.Topology.ThreeManifold.SolidTorus
+open DifferentialGeometry.Analysis
 open scoped ContDiff Topology Manifold
 
 universe u
@@ -22,20 +24,6 @@ local instance diskChartsModelCycle : ChartedSpace (EuclideanHalfSpace 2) (Close
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
 variable {len : ℕ} {ε : ℝ}
-
-theorem eq_zero_of_shift {len : ℕ} (hlen : 0 < len) {x y : ℝ} {m : ℤ}
-    (h : y = x + 4 * len * m) (hxy : |y - x| < 4) : m = 0 := by
-  have hL : (1 : ℝ) ≤ len := Nat.one_le_cast.mpr hlen
-  have h1 : |(4 * len : ℝ) * m| < 4 := by
-    have : y - x = 4 * len * m := by linarith
-    rw [← this]
-    exact hxy
-  have h2 : |(m : ℝ)| < 1 := by
-    rw [abs_mul, abs_of_pos (by positivity)] at h1
-    by_contra hc
-    have := mul_le_mul (le_refl (4 * (len : ℝ))) (not_lt.mp hc) zero_le_one (by positivity)
-    nlinarith
-  exact Int.abs_lt_one_iff.mp (by exact_mod_cast h2)
 
 theorem modelBall_finRotate {len : ℕ} (hlen : 0 < len)
     (k : Fin len) (x : ClosedCell 3) :
@@ -101,7 +89,7 @@ theorem modelNeck_mem_range_ball_iff (hlen : 0 < len) (hε : 0 < ε) (hε' : ε 
         simp only [Bool.false_eq_true, ↓reduceIte] at hPv
         rw [hPv, hBv] at hm
         simp only at hm
-        have hm0 := eq_zero_of_shift hlen hm (by
+        have hm0 := eq_zero_of_abs_add_mul_lt hlen hm (by
           rw [show modelBase k + (1 + q.2) * capCos ‖q.1‖ - (modelBase k - h + 0) =
             (1 + q.2) * capCos ‖q.1‖ + h by ring, abs_lt]
           constructor <;> linarith)
@@ -113,7 +101,7 @@ theorem modelNeck_mem_range_ball_iff (hlen : 0 < len) (hε : 0 < ε) (hε' : ε 
         simp only [↓reduceIte] at hPv
         rw [hPv, hBv] at hm
         simp only at hm
-        have hm0 := eq_zero_of_shift hlen hm (by
+        have hm0 := eq_zero_of_abs_add_mul_lt hlen hm (by
           rw [show modelBase k + (4 - (1 + q.2) * capCos ‖q.1‖) - (modelBase k - h + 4) =
             h - (1 + q.2) * capCos ‖q.1‖ by ring, abs_lt]
           constructor <;> linarith)
