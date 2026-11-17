@@ -14,7 +14,7 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev SelectedCoreE2 := EuclideanSpace ℝ (Fin 2)
-abbrev SelectedCoreIR := (𝓡 2).prod (𝓡∂ 1)
+abbrev selectedCoreHalfSpaceProdModel := (𝓡 2).prod (𝓡∂ 1)
 abbrev SelectedCoreIC := (𝓡 2).prod 𝓘(ℝ)
 abbrev SelectedCoreIH := ModelProd SelectedCoreE2 (EuclideanHalfSpace 1)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -40,42 +40,42 @@ variable (hs : ∀ i, IsLocalDiffeomorph SelectedCoreIC I ∞ (f i))
 include hs in
 theorem retainedCore_isManifold :
     let : ChartedSpace SelectedCoreIH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
-    IsManifold SelectedCoreIR ∞ (retainedCore f R) := by
+    IsManifold selectedCoreHalfSpaceProdModel ∞ (retainedCore f R) := by
   let : ChartedSpace SelectedCoreIH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold SelectedCoreIR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
-  exact inferInstanceAs (IsManifold SelectedCoreIR ∞ (retainedCoreOpen I hdim hδ f hf hdisj R))
+  let : IsManifold selectedCoreHalfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  exact inferInstanceAs (IsManifold selectedCoreHalfSpaceProdModel ∞ (retainedCoreOpen I hdim hδ f hf hdisj R))
 
 include hs in
 theorem retainedCore_ambientInclusion_isSmoothEmbedding :
     let : ChartedSpace SelectedCoreIH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
-    IsSmoothEmbedding SelectedCoreIR I ∞ (fun p : retainedCore f R => p.val.val) := by
+    IsSmoothEmbedding selectedCoreHalfSpaceProdModel I ∞ (fun p : retainedCore f R => p.val.val) := by
   let : ChartedSpace SelectedCoreIH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold SelectedCoreIR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
-  exact isSmoothEmbedding_restrictOpen SelectedCoreIR I (Subtype.val : cutCore f → M)
+  let : IsManifold selectedCoreHalfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  exact isSmoothEmbedding_restrictOpen selectedCoreHalfSpaceProdModel I (Subtype.val : cutCore f → M)
     (cutCore_ambientInclusion_isSmoothEmbedding I hdim hδ f hf hdisj hs)
     (retainedCoreOpen I hdim hδ f hf hdisj R)
 
 include hs in
 theorem retainedCore_boundary_eq_cuttingSpheres :
     let : ChartedSpace SelectedCoreIH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
-    SelectedCoreIR.boundary (retainedCore f R) = (Subtype.val : retainedCore f R → cutCore f) ⁻¹'
+    selectedCoreHalfSpaceProdModel.boundary (retainedCore f R) = (Subtype.val : retainedCore f R → cutCore f) ⁻¹'
       range (cuttingSphereAttachment hδ f (fun i => (hf i).injective) hdisj) := by
   let : ChartedSpace SelectedCoreIH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
   let : ChartedSpace SelectedCoreIH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
-  have hb : SelectedCoreIR.boundary (cutCore f) =
+  have hb : selectedCoreHalfSpaceProdModel.boundary (cutCore f) =
       range (cuttingSphereAttachment hδ f (fun i => (hf i).injective) hdisj) :=
     cutCore_boundary_eq_cuttingSpheres I hdim hδ f hf hdisj hs
-  have hu := SelectedCoreIR.boundary_open (u := retainedCoreOpen I hdim hδ f hf hdisj R)
+  have hu := selectedCoreHalfSpaceProdModel.boundary_open (u := retainedCoreOpen I hdim hδ f hf hdisj R)
   exact hu.trans (congrArg ((Subtype.val : retainedCore f R → cutCore f) ⁻¹' ·) hb)
 
 include hs in
 theorem retained_discardedCore_smooth_embeddings :
     let : ChartedSpace SelectedCoreIH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
     let : ChartedSpace SelectedCoreIH (discardedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj Rᶜ
-    IsManifold SelectedCoreIR ∞ (retainedCore f R) ∧
-    IsManifold SelectedCoreIR ∞ (discardedCore f R) ∧
-    IsSmoothEmbedding SelectedCoreIR I ∞ (fun p : retainedCore f R => p.val.val) ∧
-    IsSmoothEmbedding SelectedCoreIR I ∞ (fun p : discardedCore f R => p.val.val) := by
+    IsManifold selectedCoreHalfSpaceProdModel ∞ (retainedCore f R) ∧
+    IsManifold selectedCoreHalfSpaceProdModel ∞ (discardedCore f R) ∧
+    IsSmoothEmbedding selectedCoreHalfSpaceProdModel I ∞ (fun p : retainedCore f R => p.val.val) ∧
+    IsSmoothEmbedding selectedCoreHalfSpaceProdModel I ∞ (fun p : discardedCore f R => p.val.val) := by
   exact ⟨retainedCore_isManifold I hdim hδ f hf hdisj R hs,
     retainedCore_isManifold I hdim hδ f hf hdisj Rᶜ hs,
     retainedCore_ambientInclusion_isSmoothEmbedding I hdim hδ f hf hdisj R hs,

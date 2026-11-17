@@ -34,16 +34,16 @@ abbrev NativeCoreBoundaryOrientation.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev NativeCoreBoundaryOrientation.E2 := EuclideanSpace ℝ (Fin 2)
 abbrev NativeCoreBoundaryOrientation.ER := NativeCoreBoundaryOrientation.E2 × EuclideanSpace ℝ (Fin 1)
 abbrev NativeCoreBoundaryOrientation.IH := ModelProd NativeCoreBoundaryOrientation.E2 (EuclideanHalfSpace 1)
-abbrev NativeCoreBoundaryOrientation.IR := (𝓡 2).prod (𝓡∂ 1)
+abbrev NativeCoreBoundaryOrientation.halfSpaceProdModel := (𝓡 2).prod (𝓡∂ 1)
 abbrev NativeCoreBoundaryOrientation.IC := (𝓡 2).prod 𝓘(ℝ)
 abbrev NativeCoreBoundaryOrientation.S2 := Metric.sphere (0 : NativeCoreBoundaryOrientation.E3) 1
 private abbrev Collar (B : ℝ) := NativeCoreBoundaryOrientation.S2 × Ico (0 : ℝ) B
-local instance NativeCoreBoundaryOrientation.instHasSmoothBoundaryERIHIR : HasSmoothBoundary NativeCoreBoundaryOrientation.ER IH IR := productHalfSpaceBoundaryModel
-private local instance : Nonempty (HasSmoothBoundary.boundaryH NativeCoreBoundaryOrientation.IR) := show Nonempty NativeCoreBoundaryOrientation.E2 from inferInstance
-local instance NativeCoreBoundaryOrientation.instChartedSpaceE2BoundaryManifoldProdEuclideanSpaceRealFinOfNatNatModelProdEuclideanHalfSpaceIROfIsManifoldSomeENatTop {X : Type*} [TopologicalSpace X] [ChartedSpace NativeCoreBoundaryOrientation.IH X] [IsManifold IR ∞ X] :
-    ChartedSpace NativeCoreBoundaryOrientation.E2 (BoundaryManifold IR X) := BoundaryManifold.chartedSpace (I := IR)
-local instance NativeCoreBoundaryOrientation.instIsManifoldRealEuclideanSpaceFinOfNatNatModelWithCornersSelfSomeENatTopBoundaryManifoldProdModelProdEuclideanHalfSpaceIR {X : Type*} [TopologicalSpace X] [ChartedSpace NativeCoreBoundaryOrientation.IH X] [IsManifold IR ∞ X] :
-    IsManifold (𝓡 2) ∞ (BoundaryManifold NativeCoreBoundaryOrientation.IR X) := BoundaryManifold.isManifold (I := NativeCoreBoundaryOrientation.IR)
+local instance NativeCoreBoundaryOrientation.instHasSmoothBoundaryERIHIR : HasSmoothBoundary NativeCoreBoundaryOrientation.ER IH halfSpaceProdModel := productHalfSpaceBoundaryModel
+private local instance : Nonempty (HasSmoothBoundary.boundaryH NativeCoreBoundaryOrientation.halfSpaceProdModel) := show Nonempty NativeCoreBoundaryOrientation.E2 from inferInstance
+local instance NativeCoreBoundaryOrientation.instChartedSpaceE2BoundaryManifoldProdEuclideanSpaceRealFinOfNatNatModelProdEuclideanHalfSpaceIROfIsManifoldSomeENatTop {X : Type*} [TopologicalSpace X] [ChartedSpace NativeCoreBoundaryOrientation.IH X] [IsManifold halfSpaceProdModel ∞ X] :
+    ChartedSpace NativeCoreBoundaryOrientation.E2 (BoundaryManifold halfSpaceProdModel X) := BoundaryManifold.chartedSpace (I := halfSpaceProdModel)
+local instance NativeCoreBoundaryOrientation.instIsManifoldRealEuclideanSpaceFinOfNatNatModelWithCornersSelfSomeENatTopBoundaryManifoldProdModelProdEuclideanHalfSpaceIR {X : Type*} [TopologicalSpace X] [ChartedSpace NativeCoreBoundaryOrientation.IH X] [IsManifold halfSpaceProdModel ∞ X] :
+    IsManifold (𝓡 2) ∞ (BoundaryManifold NativeCoreBoundaryOrientation.halfSpaceProdModel X) := BoundaryManifold.isManifold (I := NativeCoreBoundaryOrientation.halfSpaceProdModel)
 abbrev NativeCoreBoundaryOrientation.Ball (L : ℝ) := {x : NativeCoreBoundaryOrientation.E3 // ‖x‖ ≤ L}
 local instance NativeCoreBoundaryOrientation.instChartedSpaceE2BoundaryManifoldEuclideanSpaceRealFinOfNatNatEuclideanHalfSpaceModelWithCornersEuclideanHalfSpaceOfIsManifoldSomeENatTop {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace 3) X] [IsManifold (𝓡∂ 3) ∞ X] :
     ChartedSpace NativeCoreBoundaryOrientation.E2 (BoundaryManifold (𝓡∂ 3) X) := BoundaryManifold.chartedSpace (I := 𝓡∂ 3)
@@ -93,36 +93,36 @@ variable (hs : ∀ i, IsLocalDiffeomorph NativeCoreBoundaryOrientation.IC I ∞ 
 
 def nativeCuttingSphereOpens (b : ι × Bool) :
     let : ChartedSpace NativeCoreBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold NativeCoreBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
-    Opens (BoundaryManifold NativeCoreBoundaryOrientation.IR (cutCore f)) := by
+    let : IsManifold NativeCoreBoundaryOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    Opens (BoundaryManifold NativeCoreBoundaryOrientation.halfSpaceProdModel (cutCore f)) := by
   let : ChartedSpace NativeCoreBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold NativeCoreBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  let : IsManifold NativeCoreBoundaryOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   exact (nativeCuttingSphereMap_isLocalDiffeomorph I hdim hδ f hf hdisj hs b).image
 
 def nativeCuttingSphereDiffeomorph (b : ι × Bool) :
     let : ChartedSpace NativeCoreBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold NativeCoreBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    let : IsManifold NativeCoreBoundaryOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     NativeCoreBoundaryOrientation.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ nativeCuttingSphereOpens I hdim hδ f hf hdisj hs b := by
   let : ChartedSpace NativeCoreBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold NativeCoreBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  let : IsManifold NativeCoreBoundaryOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   exact diffeomorphOntoImage (nativeCuttingSphereMap I hdim hδ f hf hdisj hs b)
     (nativeCuttingSphereMap_isLocalDiffeomorph I hdim hδ f hf hdisj hs b) (nativeCuttingSphereMap_injective I hdim hδ f hf hdisj hs b)
 
 theorem nativeCuttingSphereDiffeomorph_apply (b : ι × Bool) (y : NativeCoreBoundaryOrientation.S2) :
     let : ChartedSpace NativeCoreBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold NativeCoreBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    let : IsManifold NativeCoreBoundaryOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     (nativeCuttingSphereDiffeomorph I hdim hδ f hf hdisj hs b y).val.val =
       cuttingSphereAttachment hδ f (fun i => (hf i).injective) hdisj ⟨b, y⟩ := by
   let : ChartedSpace NativeCoreBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold NativeCoreBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  let : IsManifold NativeCoreBoundaryOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   exact nativeCuttingSphereMap_apply I hdim hδ f hf hdisj hs b y
 
 theorem sphereOpens_cover :
     let : ChartedSpace NativeCoreBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold NativeCoreBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
-    ∀ p : BoundaryManifold NativeCoreBoundaryOrientation.IR (cutCore f), ∃ b, p ∈ nativeCuttingSphereOpens I hdim hδ f hf hdisj hs b := by
+    let : IsManifold NativeCoreBoundaryOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    ∀ p : BoundaryManifold NativeCoreBoundaryOrientation.halfSpaceProdModel (cutCore f), ∃ b, p ∈ nativeCuttingSphereOpens I hdim hδ f hf hdisj hs b := by
   let : ChartedSpace NativeCoreBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold NativeCoreBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  let : IsManifold NativeCoreBoundaryOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   dsimp only
   intro p
   obtain ⟨b, y, h⟩ := nativeCuttingSphereMap_cover I hdim hδ f hf hdisj hs p
@@ -131,21 +131,21 @@ theorem sphereOpens_cover :
 variable {L : ℝ} (hL : 0 < L) (oE : (ι × Bool) → Orientation ℝ NativeCoreBoundaryOrientation.E3 (Fin 3))
 def sphereComponentOrientation (b : ι × Bool) :
     let : ChartedSpace NativeCoreBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold NativeCoreBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    let : IsManifold NativeCoreBoundaryOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     SmoothOrientation (𝓡 2) (nativeCuttingSphereOpens I hdim hδ f hf hdisj hs b) := by
   let : ChartedSpace NativeCoreBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold NativeCoreBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  let : IsManifold NativeCoreBoundaryOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   exact pushThroughDiffeo (nativeCuttingSphereDiffeomorph I hdim hδ f hf hdisj hs b)
     (negSmoothOrientation (𝓡 2) (radialSphereSmoothOrientation hL (oE b)))
 theorem sphereComponentOrientation_compatible :
     let : ChartedSpace NativeCoreBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold NativeCoreBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
-    ∀ (b c : ι × Bool) (p : BoundaryManifold NativeCoreBoundaryOrientation.IR (cutCore f))
+    let : IsManifold NativeCoreBoundaryOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    ∀ (b c : ι × Bool) (p : BoundaryManifold NativeCoreBoundaryOrientation.halfSpaceProdModel (cutCore f))
       (hb : p ∈ nativeCuttingSphereOpens I hdim hδ f hf hdisj hs b) (hc : p ∈ nativeCuttingSphereOpens I hdim hδ f hf hdisj hs c),
       (sphereComponentOrientation I hdim hδ f hf hdisj hs hL oE b).val ⟨p, hb⟩ =
         (sphereComponentOrientation I hdim hδ f hf hdisj hs hL oE c).val ⟨p, hc⟩ := by
   let : ChartedSpace NativeCoreBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold NativeCoreBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  let : IsManifold NativeCoreBoundaryOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   dsimp only
   intro b c p hb hc
   by_cases h : b = c
@@ -155,23 +155,23 @@ theorem sphereComponentOrientation_compatible :
 
 def nativeCoreBoundarySmoothOrientation :
     let : ChartedSpace NativeCoreBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold NativeCoreBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
-    SmoothOrientation (𝓡 2) (BoundaryManifold NativeCoreBoundaryOrientation.IR (cutCore f)) := by
+    let : IsManifold NativeCoreBoundaryOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    SmoothOrientation (𝓡 2) (BoundaryManifold NativeCoreBoundaryOrientation.halfSpaceProdModel (cutCore f)) := by
   let : ChartedSpace NativeCoreBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold NativeCoreBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  let : IsManifold NativeCoreBoundaryOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   exact glueSmoothOrientations (𝓡 2) (nativeCuttingSphereOpens I hdim hδ f hf hdisj hs)
     (sphereComponentOrientation I hdim hδ f hf hdisj hs hL oE) (sphereOpens_cover I hdim hδ f hf hdisj hs)
     (sphereComponentOrientation_compatible I hdim hδ f hf hdisj hs hL oE)
 
 theorem nativeCoreBoundarySmoothOrientation_apply (b : ι × Bool) (y : NativeCoreBoundaryOrientation.S2) :
     let : ChartedSpace NativeCoreBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold NativeCoreBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    let : IsManifold NativeCoreBoundaryOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     (nativeCoreBoundarySmoothOrientation I hdim hδ f hf hdisj hs hL oE).val
       (nativeCuttingSphereDiffeomorph I hdim hδ f hf hdisj hs b y).val =
         tangentOrientationEquiv ((nativeCuttingSphereDiffeomorph I hdim hδ f hf hdisj hs b).mfderivToContinuousLinearEquiv (by simp) y).toLinearEquiv
           (-(radialSphereSmoothOrientation hL (oE b)).val y) := by
   let : ChartedSpace NativeCoreBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold NativeCoreBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  let : IsManifold NativeCoreBoundaryOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   exact (glueSmoothOrientations_apply (𝓡 2) (nativeCuttingSphereOpens I hdim hδ f hf hdisj hs)
     (sphereComponentOrientation I hdim hδ f hf hdisj hs hL oE) (sphereOpens_cover I hdim hδ f hf hdisj hs)
     (sphereComponentOrientation_compatible I hdim hδ f hf hdisj hs hL oE) b (nativeCuttingSphereDiffeomorph I hdim hδ f hf hdisj hs b y)).trans
@@ -182,19 +182,19 @@ def nativeCoreBoundaryAttachingDiffeomorph (b : ι × Bool) :
     letI := closedBallChartedSpace hL
     letI := closedBall_isManifold hL
     let : ChartedSpace NativeCoreBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold NativeCoreBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    let : IsManifold NativeCoreBoundaryOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     BoundaryManifold (𝓡∂ 3) (NativeCoreBoundaryOrientation.Ball L) ≃ₘ⟮𝓡 2, 𝓡 2⟯ nativeCuttingSphereOpens I hdim hδ f hf hdisj hs b := by
   let := closedBallChartedSpace hL
   let := closedBall_isManifold hL
   let : ChartedSpace NativeCoreBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold NativeCoreBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  let : IsManifold NativeCoreBoundaryOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   exact (closedBallBoundaryDiffeomorph hL).trans (nativeCuttingSphereDiffeomorph I hdim hδ f hf hdisj hs b)
 
 theorem nativeCoreBoundaryAttachingDiffeomorph_apply (b : ι × Bool) :
     letI := closedBallChartedSpace hL
     letI := closedBall_isManifold hL
     let : ChartedSpace NativeCoreBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold NativeCoreBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    let : IsManifold NativeCoreBoundaryOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     ∀ x : BoundaryManifold (𝓡∂ 3) (NativeCoreBoundaryOrientation.Ball L),
       (nativeCoreBoundaryAttachingDiffeomorph I hdim hδ f hf hdisj hs hL b x).val.val =
         cuttingSphereAttachment hδ f (fun i => (hf i).injective) hdisj
@@ -202,7 +202,7 @@ theorem nativeCoreBoundaryAttachingDiffeomorph_apply (b : ι × Bool) :
   let := closedBallChartedSpace hL
   let := closedBall_isManifold hL
   let : ChartedSpace NativeCoreBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold NativeCoreBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  let : IsManifold NativeCoreBoundaryOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   dsimp only
   intro x
   exact nativeCuttingSphereDiffeomorph_apply I hdim hδ f hf hdisj hs b (closedBallBoundaryDiffeomorph hL x)
@@ -211,7 +211,7 @@ theorem nativeCoreBoundaryAttachingDiffeomorph_coherence (b : ι × Bool) :
     letI := closedBallChartedSpace hL
     letI := closedBall_isManifold hL
     let : ChartedSpace NativeCoreBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold NativeCoreBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    let : IsManifold NativeCoreBoundaryOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     ∀ x : BoundaryManifold (𝓡∂ 3) (NativeCoreBoundaryOrientation.Ball L),
       finiteCapInclusion hL hδ f (fun i => (hf i).injective) hdisj ⟨b, x.val⟩ =
         finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj
@@ -219,7 +219,7 @@ theorem nativeCoreBoundaryAttachingDiffeomorph_coherence (b : ι × Bool) :
   let := closedBallChartedSpace hL
   let := closedBall_isManifold hL
   let : ChartedSpace NativeCoreBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold NativeCoreBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  let : IsManifold NativeCoreBoundaryOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   dsimp only
   intro x
   have hx : radialCapBoundary hL (closedBallBoundaryDiffeomorph hL x) = x.val := by
@@ -238,7 +238,7 @@ theorem nativeCoreBoundaryAttachingDiffeomorph_reverses_orientation (b : ι × B
     letI := closedBallChartedSpace hL
     letI := closedBall_isManifold hL
     let : ChartedSpace NativeCoreBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold NativeCoreBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    let : IsManifold NativeCoreBoundaryOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     ∀ x : BoundaryManifold (𝓡∂ 3) (NativeCoreBoundaryOrientation.Ball L),
       tangentOrientationEquiv ((nativeCoreBoundaryAttachingDiffeomorph I hdim hδ f hf hdisj hs hL b).mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv
         ((closedBallBoundarySmoothOrientation hL (oE b)).val x) =
@@ -247,7 +247,7 @@ theorem nativeCoreBoundaryAttachingDiffeomorph_reverses_orientation (b : ι × B
   let := closedBallChartedSpace hL
   let := closedBall_isManifold hL
   let : ChartedSpace NativeCoreBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold NativeCoreBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  let : IsManifold NativeCoreBoundaryOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   dsimp only
   intro x
   let d := closedBallBoundaryDiffeomorph hL

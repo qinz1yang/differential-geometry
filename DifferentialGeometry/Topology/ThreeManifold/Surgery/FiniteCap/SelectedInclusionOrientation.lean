@@ -38,7 +38,7 @@ abbrev SelectedInclusionOrientation.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev SelectedInclusionOrientation.Ball (L : ℝ) := {x : SelectedInclusionOrientation.E3 // ‖x‖ ≤ L}
 abbrev SelectedInclusionOrientation.E2 := EuclideanSpace ℝ (Fin 2)
 private abbrev ER := SelectedInclusionOrientation.E2 × EuclideanSpace ℝ (Fin 1)
-abbrev SelectedInclusionOrientation.IR := (𝓡 2).prod (𝓡∂ 1)
+abbrev SelectedInclusionOrientation.halfSpaceProdModel := (𝓡 2).prod (𝓡∂ 1)
 abbrev SelectedInclusionOrientation.IH := ModelProd SelectedInclusionOrientation.E2 (EuclideanHalfSpace 1)
 abbrev SelectedInclusionOrientation.S2 := Metric.sphere (0 : SelectedInclusionOrientation.E3) 1
 abbrev SelectedInclusionOrientation.IC := (𝓡 2).prod 𝓘(ℝ)
@@ -59,11 +59,11 @@ theorem exists_finiteCapSelectedSmoothOrientations_preserving_inclusions
     letI := closedBallChartedSpace hL
     letI := closedBall_isManifold hL
     let : ChartedSpace SelectedInclusionOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold SelectedInclusionOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    let : IsManifold SelectedInclusionOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     let : ChartedSpace SelectedInclusionOrientation.IH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
-    let : IsManifold SelectedInclusionOrientation.IR ∞ (retainedCore f R) := retainedCore_isManifold I hdim hδ f hf hdisj R hs
+    let : IsManifold SelectedInclusionOrientation.halfSpaceProdModel ∞ (retainedCore f R) := retainedCore_isManifold I hdim hδ f hf hdisj R hs
     let : ChartedSpace SelectedInclusionOrientation.IH (retainedCore f Rᶜ) := retainedCoreChartedSpace I hdim hδ f hf hdisj Rᶜ
-    let : IsManifold SelectedInclusionOrientation.IR ∞ (retainedCore f Rᶜ) := retainedCore_isManifold I hdim hδ f hf hdisj Rᶜ hs
+    let : IsManifold SelectedInclusionOrientation.halfSpaceProdModel ∞ (retainedCore f Rᶜ) := retainedCore_isManifold I hdim hδ f hf hdisj Rᶜ hs
     let : ChartedSpace SelectedInclusionOrientation.E3 OrientedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ OrientedQ := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
     let F := finiteCapSelectedDiffeomorph I hdim hL hδ f hf hdisj R
@@ -85,7 +85,7 @@ theorem exists_finiteCapSelectedSmoothOrientations_preserving_inclusions
         (∀ (b : ι × Bool) (p : finiteCapNeighborhoodOpens hL hδ f hf hdisj b),
           oQ.val p.val = (finiteCapNeighborhoodSmoothOrientation I hdim hL hδ f hf hdisj hs b (oE b)).val p) ∧
         (∀ p : cutCore f,
-          tangentOrientationEquiv (differentialEquivOfBijective SelectedInclusionOrientation.IR (𝓡 3)
+          tangentOrientationEquiv (differentialEquivOfBijective SelectedInclusionOrientation.halfSpaceProdModel (𝓡 3)
             (finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj)
             (finiteCoreInclusion_mfderiv_bijective I hdim hL hδ f hf hdisj hs) p).toLinearEquiv
               ((cutCoreSmoothOrientation I hdim hδ f hf hdisj hs o).val p) =
@@ -113,11 +113,11 @@ theorem exists_finiteCapSelectedSmoothOrientations_preserving_inclusions
               exact (F.symm.mfderivToContinuousLinearEquiv (by simp) x).bijective) p).toLinearEquiv
               (oQ.val p) = oSum.val (F.symm p)) ∧
         (∀ p : retainedCore f R,
-          tangentOrientationEquiv (differentialEquivOfBijective SelectedInclusionOrientation.IR (𝓡 3) (finiteRetainedCoreInclusion hL hδ f hf hdisj R) (finiteRetainedCoreInclusion_mfderiv_bijective I hdim hL hδ f hf hdisj hs R) p).toLinearEquiv
+          tangentOrientationEquiv (differentialEquivOfBijective SelectedInclusionOrientation.halfSpaceProdModel (𝓡 3) (finiteRetainedCoreInclusion hL hδ f hf hdisj R) (finiteRetainedCoreInclusion_mfderiv_bijective I hdim hL hδ f hf hdisj hs R) p).toLinearEquiv
             ((retainedCoreSmoothOrientation I hdim hδ f hf hdisj hs R o).val p) =
               oRet.val (finiteRetainedCoreInclusion hL hδ f hf hdisj R p)) ∧
         (∀ p : retainedCore f Rᶜ,
-          tangentOrientationEquiv (differentialEquivOfBijective SelectedInclusionOrientation.IR (𝓡 3) (finiteRetainedCoreInclusion hL hδ f hf hdisj Rᶜ) (finiteRetainedCoreInclusion_mfderiv_bijective I hdim hL hδ f hf hdisj hs Rᶜ) p).toLinearEquiv
+          tangentOrientationEquiv (differentialEquivOfBijective SelectedInclusionOrientation.halfSpaceProdModel (𝓡 3) (finiteRetainedCoreInclusion hL hδ f hf hdisj Rᶜ) (finiteRetainedCoreInclusion_mfderiv_bijective I hdim hL hδ f hf hdisj hs Rᶜ) p).toLinearEquiv
             ((retainedCoreSmoothOrientation I hdim hδ f hf hdisj hs Rᶜ o).val p) =
               oDisc.val (finiteRetainedCoreInclusion hL hδ f hf hdisj Rᶜ p)) ∧
         (∀ (b : ι × Bool) (hb : cuttingSphereComponent hδ f hf hdisj b ∈ R) (x : SelectedInclusionOrientation.Ball L),
@@ -130,11 +130,11 @@ theorem exists_finiteCapSelectedSmoothOrientations_preserving_inclusions
   let := closedBallChartedSpace hL
   let := closedBall_isManifold hL
   let : ChartedSpace SelectedInclusionOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold SelectedInclusionOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  let : IsManifold SelectedInclusionOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   let : ChartedSpace SelectedInclusionOrientation.IH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
-  let : IsManifold SelectedInclusionOrientation.IR ∞ (retainedCore f R) := retainedCore_isManifold I hdim hδ f hf hdisj R hs
+  let : IsManifold SelectedInclusionOrientation.halfSpaceProdModel ∞ (retainedCore f R) := retainedCore_isManifold I hdim hδ f hf hdisj R hs
   let : ChartedSpace SelectedInclusionOrientation.IH (retainedCore f Rᶜ) := retainedCoreChartedSpace I hdim hδ f hf hdisj Rᶜ
-  let : IsManifold SelectedInclusionOrientation.IR ∞ (retainedCore f Rᶜ) := retainedCore_isManifold I hdim hδ f hf hdisj Rᶜ hs
+  let : IsManifold SelectedInclusionOrientation.halfSpaceProdModel ∞ (retainedCore f Rᶜ) := retainedCore_isManifold I hdim hδ f hf hdisj Rᶜ hs
   let : ChartedSpace SelectedInclusionOrientation.E3 OrientedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ OrientedQ := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
   let F := finiteCapSelectedDiffeomorph I hdim hL hδ f hf hdisj R
@@ -160,7 +160,7 @@ theorem exists_finiteCapSelectedSmoothOrientations_preserving_inclusions
     hData.2.2.2.2.2.2.2.2.2.2.1,
     hData.2.2.2.2.2.2.2.2.2.2.2, ?_, ?_, ?_, ?_⟩
   · intro p
-    have he : differentialEquivOfBijective SelectedInclusionOrientation.IR (𝓡 3) (finiteRetainedCoreInclusion hL hδ f hf hdisj R) (finiteRetainedCoreInclusion_mfderiv_bijective I hdim hL hδ f hf hdisj hs R) p = differentialEquivOfBijective SelectedInclusionOrientation.IR (𝓡 3) (finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj) (finiteCoreInclusion_mfderiv_bijective I hdim hL hδ f hf hdisj hs) p.val := by
+    have he : differentialEquivOfBijective SelectedInclusionOrientation.halfSpaceProdModel (𝓡 3) (finiteRetainedCoreInclusion hL hδ f hf hdisj R) (finiteRetainedCoreInclusion_mfderiv_bijective I hdim hL hδ f hf hdisj hs R) p = differentialEquivOfBijective SelectedInclusionOrientation.halfSpaceProdModel (𝓡 3) (finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj) (finiteCoreInclusion_mfderiv_bijective I hdim hL hδ f hf hdisj hs) p.val := by
       apply ContinuousLinearEquiv.ext
       funext v
       exact congrArg (fun d : ER →L[ℝ] SelectedInclusionOrientation.E3 => d v)
@@ -168,7 +168,7 @@ theorem exists_finiteCapSelectedSmoothOrientations_preserving_inclusions
     rw [he, retainedCoreSmoothOrientation_apply I hdim hδ f hf hdisj hs R o p]
     exact (hCore p.val).trans (hRet (finiteRetainedCoreInclusion hL hδ f hf hdisj R p)).symm
   · intro p
-    have he : differentialEquivOfBijective SelectedInclusionOrientation.IR (𝓡 3) (finiteRetainedCoreInclusion hL hδ f hf hdisj Rᶜ) (finiteRetainedCoreInclusion_mfderiv_bijective I hdim hL hδ f hf hdisj hs Rᶜ) p = differentialEquivOfBijective SelectedInclusionOrientation.IR (𝓡 3) (finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj) (finiteCoreInclusion_mfderiv_bijective I hdim hL hδ f hf hdisj hs) p.val := by
+    have he : differentialEquivOfBijective SelectedInclusionOrientation.halfSpaceProdModel (𝓡 3) (finiteRetainedCoreInclusion hL hδ f hf hdisj Rᶜ) (finiteRetainedCoreInclusion_mfderiv_bijective I hdim hL hδ f hf hdisj hs Rᶜ) p = differentialEquivOfBijective SelectedInclusionOrientation.halfSpaceProdModel (𝓡 3) (finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj) (finiteCoreInclusion_mfderiv_bijective I hdim hL hδ f hf hdisj hs) p.val := by
       apply ContinuousLinearEquiv.ext
       funext v
       exact congrArg (fun d : ER →L[ℝ] SelectedInclusionOrientation.E3 => d v)

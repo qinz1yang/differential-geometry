@@ -12,7 +12,7 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev DomainCoreE2 := EuclideanSpace ℝ (Fin 2)
-abbrev DomainCoreIR := (𝓡 2).prod (𝓡∂ 1)
+abbrev domainCoreHalfSpaceProdModel := (𝓡 2).prod (𝓡∂ 1)
 abbrev DomainCoreIC := (𝓡 2).prod 𝓘(ℝ)
 abbrev DomainCoreIH := ModelProd DomainCoreE2 (EuclideanHalfSpace 1)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -31,21 +31,21 @@ include hs in
 theorem retainedCoreDomainMap_isSmoothEmbedding :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
     let : ChartedSpace DomainCoreIH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
-    IsSmoothEmbedding DomainCoreIR I ∞ (retainedCoreDomainMap f R U hRet) := by
+    IsSmoothEmbedding domainCoreHalfSpaceProdModel I ∞ (retainedCoreDomainMap f R U hRet) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
   let : ChartedSpace DomainCoreIH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
-  exact isSmoothEmbedding_intoOpen DomainCoreIR I U (retainedCoreDomainMap f R U hRet)
+  exact isSmoothEmbedding_intoOpen domainCoreHalfSpaceProdModel I U (retainedCoreDomainMap f R U hRet)
     (retainedCore_ambientInclusion_isSmoothEmbedding I hdim hδ f hf hdisj R hs)
 
 include hs in
 theorem retainedCoreDomainMap_mfderiv (p : retainedCore f R) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
     let : ChartedSpace DomainCoreIH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
-    mfderiv DomainCoreIR I (retainedCoreDomainMap f R U hRet) p =
-      mfderiv DomainCoreIR I (fun q : retainedCore f R => q.val.val) p := by
+    mfderiv domainCoreHalfSpaceProdModel I (retainedCoreDomainMap f R U hRet) p =
+      mfderiv domainCoreHalfSpaceProdModel I (fun q : retainedCore f R => q.val.val) p := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
   let : ChartedSpace DomainCoreIH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
-  have hF : ContMDiff DomainCoreIR I ∞ (retainedCoreDomainMap f R U hRet) :=
+  have hF : ContMDiff domainCoreHalfSpaceProdModel I ∞ (retainedCoreDomainMap f R U hRet) :=
     (retainedCoreDomainMap_isSmoothEmbedding I hdim hδ f hf hdisj hs R U hRet).contMDiff
   have hd := mfderiv_comp p
     ((contMDiff_subtype_val (I := I) (U := U) (n := ∞)).mdifferentiableAt (by simp))

@@ -45,16 +45,16 @@ abbrev OrientedFiniteCutCapGeometry.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev OrientedFiniteCutCapGeometry.Ball (L : ℝ) := {x : OrientedFiniteCutCapGeometry.E3 // ‖x‖ ≤ L}
 abbrev OrientedFiniteCutCapGeometry.E2 := EuclideanSpace ℝ (Fin 2)
 abbrev OrientedFiniteCutCapGeometry.ER := OrientedFiniteCutCapGeometry.E2 × EuclideanSpace ℝ (Fin 1)
-abbrev OrientedFiniteCutCapGeometry.IR := (𝓡 2).prod (𝓡∂ 1)
+abbrev OrientedFiniteCutCapGeometry.halfSpaceProdModel := (𝓡 2).prod (𝓡∂ 1)
 abbrev OrientedFiniteCutCapGeometry.IH := ModelProd OrientedFiniteCutCapGeometry.E2 (EuclideanHalfSpace 1)
 abbrev OrientedFiniteCutCapGeometry.S2 := Metric.sphere (0 : OrientedFiniteCutCapGeometry.E3) 1
 abbrev OrientedFiniteCutCapGeometry.IC := (𝓡 2).prod 𝓘(ℝ)
-local instance OrientedFiniteCutCapGeometry.instHasSmoothBoundaryERIHIR : HasSmoothBoundary OrientedFiniteCutCapGeometry.ER OrientedFiniteCutCapGeometry.IH OrientedFiniteCutCapGeometry.IR := productHalfSpaceBoundaryModel
-private local instance : Nonempty (HasSmoothBoundary.boundaryH OrientedFiniteCutCapGeometry.IR) := show Nonempty OrientedFiniteCutCapGeometry.E2 from inferInstance
-local instance OrientedFiniteCutCapGeometry.instChartedSpaceE2BoundaryManifoldProdEuclideanSpaceRealFinOfNatNatModelProdEuclideanHalfSpaceIROfIsManifoldSomeENatTop {X : Type*} [TopologicalSpace X] [ChartedSpace OrientedFiniteCutCapGeometry.IH X] [IsManifold OrientedFiniteCutCapGeometry.IR ∞ X] :
-    ChartedSpace OrientedFiniteCutCapGeometry.E2 (BoundaryManifold OrientedFiniteCutCapGeometry.IR X) := BoundaryManifold.chartedSpace (I := OrientedFiniteCutCapGeometry.IR)
-local instance OrientedFiniteCutCapGeometry.instIsManifoldBoundaryManifoldIR {X : Type*} [TopologicalSpace X] [ChartedSpace OrientedFiniteCutCapGeometry.IH X] [IsManifold OrientedFiniteCutCapGeometry.IR ∞ X] :
-    IsManifold (𝓡 2) ∞ (BoundaryManifold OrientedFiniteCutCapGeometry.IR X) := BoundaryManifold.isManifold (I := OrientedFiniteCutCapGeometry.IR)
+local instance OrientedFiniteCutCapGeometry.instHasSmoothBoundaryERIHIR : HasSmoothBoundary OrientedFiniteCutCapGeometry.ER OrientedFiniteCutCapGeometry.IH OrientedFiniteCutCapGeometry.halfSpaceProdModel := productHalfSpaceBoundaryModel
+private local instance : Nonempty (HasSmoothBoundary.boundaryH OrientedFiniteCutCapGeometry.halfSpaceProdModel) := show Nonempty OrientedFiniteCutCapGeometry.E2 from inferInstance
+local instance OrientedFiniteCutCapGeometry.instChartedSpaceE2BoundaryManifoldProdEuclideanSpaceRealFinOfNatNatModelProdEuclideanHalfSpaceIROfIsManifoldSomeENatTop {X : Type*} [TopologicalSpace X] [ChartedSpace OrientedFiniteCutCapGeometry.IH X] [IsManifold OrientedFiniteCutCapGeometry.halfSpaceProdModel ∞ X] :
+    ChartedSpace OrientedFiniteCutCapGeometry.E2 (BoundaryManifold OrientedFiniteCutCapGeometry.halfSpaceProdModel X) := BoundaryManifold.chartedSpace (I := OrientedFiniteCutCapGeometry.halfSpaceProdModel)
+local instance OrientedFiniteCutCapGeometry.instIsManifoldBoundaryManifoldIR {X : Type*} [TopologicalSpace X] [ChartedSpace OrientedFiniteCutCapGeometry.IH X] [IsManifold OrientedFiniteCutCapGeometry.halfSpaceProdModel ∞ X] :
+    IsManifold (𝓡 2) ∞ (BoundaryManifold OrientedFiniteCutCapGeometry.halfSpaceProdModel X) := BoundaryManifold.isManifold (I := OrientedFiniteCutCapGeometry.halfSpaceProdModel)
 local instance OrientedFiniteCutCapGeometry.instChartedSpaceE2BoundaryManifoldEuclideanSpaceRealFinOfNatNatEuclideanHalfSpaceModelWithCornersEuclideanHalfSpaceOfIsManifoldSomeENatTop {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace 3) X] [IsManifold (𝓡∂ 3) ∞ X] :
     ChartedSpace OrientedFiniteCutCapGeometry.E2 (BoundaryManifold (𝓡∂ 3) X) := BoundaryManifold.chartedSpace (I := 𝓡∂ 3)
 private local instance {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace 3) X] [IsManifold (𝓡∂ 3) ∞ X] :
@@ -80,11 +80,11 @@ def OrientedFiniteCutCapGeometry (hδ1 : ∀ i, precision i < 1)
     letI := closedBallChartedSpace hL
     letI := closedBall_isManifold hL
     let : ChartedSpace OrientedFiniteCutCapGeometry.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold OrientedFiniteCutCapGeometry.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    let : IsManifold OrientedFiniteCutCapGeometry.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     let : ChartedSpace OrientedFiniteCutCapGeometry.IH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
-    let : IsManifold OrientedFiniteCutCapGeometry.IR ∞ (retainedCore f R) := retainedCore_isManifold I hdim hδ f hf hdisj R hs
+    let : IsManifold OrientedFiniteCutCapGeometry.halfSpaceProdModel ∞ (retainedCore f R) := retainedCore_isManifold I hdim hδ f hf hdisj R hs
     let : ChartedSpace OrientedFiniteCutCapGeometry.IH (retainedCore f Rᶜ) := retainedCoreChartedSpace I hdim hδ f hf hdisj Rᶜ
-    let : IsManifold OrientedFiniteCutCapGeometry.IR ∞ (retainedCore f Rᶜ) := retainedCore_isManifold I hdim hδ f hf hdisj Rᶜ hs
+    let : IsManifold OrientedFiniteCutCapGeometry.halfSpaceProdModel ∞ (retainedCore f Rᶜ) := retainedCore_isManifold I hdim hδ f hf hdisj Rᶜ hs
     let : ChartedSpace OrientedFiniteCutCapGeometry.E3 OrientedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ OrientedQ := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
     let F := finiteCapSelectedDiffeomorph I hdim hL hδ f hf hdisj R
@@ -94,7 +94,7 @@ def OrientedFiniteCutCapGeometry (hδ1 : ∀ i, precision i < 1)
       ∃ oDisc : SmoothOrientation (𝓡 3) (finiteCapDiscarded hL hδ f hf hdisj R),
       ∃ oSum : SmoothOrientation (𝓡 3)
         (finiteCapRetained hL hδ f hf hdisj R ⊕ finiteCapDiscarded hL hδ f hf hdisj R),
-      ∃ oN : SmoothOrientation (𝓡 2) (BoundaryManifold OrientedFiniteCutCapGeometry.IR (cutCore f)),
+      ∃ oN : SmoothOrientation (𝓡 2) (BoundaryManifold OrientedFiniteCutCapGeometry.halfSpaceProdModel (cutCore f)),
         FiniteCutCapGeometry I hdim hL hδ f hf hdisj hs hδ1 R ∧
         (
         (∀ b, oE b = (Module.finBasis ℝ OrientedFiniteCutCapGeometry.E3).orientation ∨ oE b = -(Module.finBasis ℝ OrientedFiniteCutCapGeometry.E3).orientation) ∧
@@ -109,7 +109,7 @@ def OrientedFiniteCutCapGeometry (hδ1 : ∀ i, precision i < 1)
         (∀ (b : ι × Bool) (p : finiteCapNeighborhoodOpens hL hδ f hf hdisj b),
           oQ.val p.val = (finiteCapNeighborhoodSmoothOrientation I hdim hL hδ f hf hdisj hs b (oE b)).val p) ∧
         (∀ p : cutCore f,
-          tangentOrientationEquiv (differentialEquivOfBijective OrientedFiniteCutCapGeometry.IR (𝓡 3)
+          tangentOrientationEquiv (differentialEquivOfBijective OrientedFiniteCutCapGeometry.halfSpaceProdModel (𝓡 3)
             (finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj)
             (finiteCoreInclusion_mfderiv_bijective I hdim hL hδ f hf hdisj hs) p).toLinearEquiv
               ((cutCoreSmoothOrientation I hdim hδ f hf hdisj hs o).val p) =
@@ -137,11 +137,11 @@ def OrientedFiniteCutCapGeometry (hδ1 : ∀ i, precision i < 1)
               exact (F.symm.mfderivToContinuousLinearEquiv (by simp) x).bijective) p).toLinearEquiv
               (oQ.val p) = oSum.val (F.symm p)) ∧
         (∀ p : retainedCore f R,
-          tangentOrientationEquiv (differentialEquivOfBijective OrientedFiniteCutCapGeometry.IR (𝓡 3) (finiteRetainedCoreInclusion hL hδ f hf hdisj R) (finiteRetainedCoreInclusion_mfderiv_bijective I hdim hL hδ f hf hdisj hs R) p).toLinearEquiv
+          tangentOrientationEquiv (differentialEquivOfBijective OrientedFiniteCutCapGeometry.halfSpaceProdModel (𝓡 3) (finiteRetainedCoreInclusion hL hδ f hf hdisj R) (finiteRetainedCoreInclusion_mfderiv_bijective I hdim hL hδ f hf hdisj hs R) p).toLinearEquiv
             ((retainedCoreSmoothOrientation I hdim hδ f hf hdisj hs R o).val p) =
               oRet.val (finiteRetainedCoreInclusion hL hδ f hf hdisj R p)) ∧
         (∀ p : retainedCore f Rᶜ,
-          tangentOrientationEquiv (differentialEquivOfBijective OrientedFiniteCutCapGeometry.IR (𝓡 3) (finiteRetainedCoreInclusion hL hδ f hf hdisj Rᶜ) (finiteRetainedCoreInclusion_mfderiv_bijective I hdim hL hδ f hf hdisj hs Rᶜ) p).toLinearEquiv
+          tangentOrientationEquiv (differentialEquivOfBijective OrientedFiniteCutCapGeometry.halfSpaceProdModel (𝓡 3) (finiteRetainedCoreInclusion hL hδ f hf hdisj Rᶜ) (finiteRetainedCoreInclusion_mfderiv_bijective I hdim hL hδ f hf hdisj hs Rᶜ) p).toLinearEquiv
             ((retainedCoreSmoothOrientation I hdim hδ f hf hdisj hs Rᶜ o).val p) =
               oDisc.val (finiteRetainedCoreInclusion hL hδ f hf hdisj Rᶜ p)) ∧
         (∀ (b : ι × Bool) (hb : cuttingSphereComponent hδ f hf hdisj b ∈ R) (x : OrientedFiniteCutCapGeometry.Ball L),
@@ -176,10 +176,10 @@ def OrientedFiniteCutCapGeometry (hδ1 : ∀ i, precision i < 1)
           letI := retainedFaceChartedSpace hB
           letI := retainedFace_isManifold hB
           ∀ q : retainedFace (cuttingCollarWidth (precision b.1)), ∀ t : ℝ, ∀ v : OrientedFiniteCutCapGeometry.E2,
-            let D : OrientedFiniteCutCapGeometry.E2 →L[ℝ] OrientedFiniteCutCapGeometry.ER := mfderiv (𝓡 2) OrientedFiniteCutCapGeometry.IR (boundaryInclusion OrientedFiniteCutCapGeometry.IR (cutCore f)) (nativeCoreFaceDiffeomorph I hdim hδ f hf hdisj hs b q).val
-            let K := differentialEquivOfBijective OrientedFiniteCutCapGeometry.IR OrientedFiniteCutCapGeometry.IR (cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b)
+            let D : OrientedFiniteCutCapGeometry.E2 →L[ℝ] OrientedFiniteCutCapGeometry.ER := mfderiv (𝓡 2) OrientedFiniteCutCapGeometry.halfSpaceProdModel (boundaryInclusion OrientedFiniteCutCapGeometry.halfSpaceProdModel (cutCore f)) (nativeCoreFaceDiffeomorph I hdim hδ f hf hdisj hs b q).val
+            let K := differentialEquivOfBijective OrientedFiniteCutCapGeometry.halfSpaceProdModel OrientedFiniteCutCapGeometry.halfSpaceProdModel (cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b)
               (cuttingCollarMap_mfderiv_bijective I hdim hδ f hf hdisj hs b) q.val
-            let T := differentialEquivOfBijective OrientedFiniteCutCapGeometry.IR (𝓡 3) (radialCollarOrientationMap L (cuttingCollarWidth (precision b.1)))
+            let T := differentialEquivOfBijective OrientedFiniteCutCapGeometry.halfSpaceProdModel (𝓡 3) (radialCollarOrientationMap L (cuttingCollarWidth (precision b.1)))
               (radialCollarOrientationMap_mfderiv_bijective hL hB) q.val
             nativeCoreBoundaryIntrinsicFrame I hdim hδ f hf hdisj hs hL b q (t, v) =
               t • K (T.symm (retainedFaceOutwardNormal (cuttingCollarWidth (precision b.1)) q)) + D v) ∧
@@ -199,11 +199,11 @@ theorem orientedFiniteCutCapGeometry [CompactSpace M] [Nonempty M]
   let := closedBallChartedSpace hL
   let := closedBall_isManifold hL
   let : ChartedSpace OrientedFiniteCutCapGeometry.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold OrientedFiniteCutCapGeometry.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  let : IsManifold OrientedFiniteCutCapGeometry.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   let : ChartedSpace OrientedFiniteCutCapGeometry.IH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
-  let : IsManifold OrientedFiniteCutCapGeometry.IR ∞ (retainedCore f R) := retainedCore_isManifold I hdim hδ f hf hdisj R hs
+  let : IsManifold OrientedFiniteCutCapGeometry.halfSpaceProdModel ∞ (retainedCore f R) := retainedCore_isManifold I hdim hδ f hf hdisj R hs
   let : ChartedSpace OrientedFiniteCutCapGeometry.IH (retainedCore f Rᶜ) := retainedCoreChartedSpace I hdim hδ f hf hdisj Rᶜ
-  let : IsManifold OrientedFiniteCutCapGeometry.IR ∞ (retainedCore f Rᶜ) := retainedCore_isManifold I hdim hδ f hf hdisj Rᶜ hs
+  let : IsManifold OrientedFiniteCutCapGeometry.halfSpaceProdModel ∞ (retainedCore f Rᶜ) := retainedCore_isManifold I hdim hδ f hf hdisj Rᶜ hs
   let : ChartedSpace OrientedFiniteCutCapGeometry.E3 OrientedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ OrientedQ := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
   let F := finiteCapSelectedDiffeomorph I hdim hL hδ f hf hdisj R

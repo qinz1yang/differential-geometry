@@ -14,7 +14,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev SelectedInclusionDifferential.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev SelectedInclusionDifferential.E2 := EuclideanSpace ℝ (Fin 2)
-abbrev SelectedInclusionDifferential.IR := (𝓡 2).prod (𝓡∂ 1)
+abbrev SelectedInclusionDifferential.halfSpaceProdModel := (𝓡 2).prod (𝓡∂ 1)
 abbrev SelectedInclusionDifferential.IH := ModelProd SelectedInclusionDifferential.E2 (EuclideanHalfSpace 1)
 abbrev SelectedInclusionDifferential.IC := (𝓡 2).prod 𝓘(ℝ)
 abbrev SelectedInclusionDifferential.Ball (L : ℝ) := {x : SelectedInclusionDifferential.E3 // ‖x‖ ≤ L}
@@ -36,16 +36,16 @@ theorem finiteRetainedCoreInclusion_mfderiv_eq_original
     let : ChartedSpace SelectedInclusionDifferential.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
     let : ChartedSpace SelectedInclusionDifferential.IH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
     let : ChartedSpace SelectedInclusionDifferential.E3 SelectedDerivativeQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
-    mfderiv SelectedInclusionDifferential.IR (𝓡 3) (finiteRetainedCoreInclusion hL hδ f hf hdisj R) p =
-      mfderiv SelectedInclusionDifferential.IR (𝓡 3) (finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj) p.val := by
+    mfderiv SelectedInclusionDifferential.halfSpaceProdModel (𝓡 3) (finiteRetainedCoreInclusion hL hδ f hf hdisj R) p =
+      mfderiv SelectedInclusionDifferential.halfSpaceProdModel (𝓡 3) (finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj) p.val := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
   let : ChartedSpace SelectedInclusionDifferential.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
   let : ChartedSpace SelectedInclusionDifferential.IH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
   let : ChartedSpace SelectedInclusionDifferential.E3 SelectedDerivativeQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
-  have ht := mfderiv_comp_open_val SelectedInclusionDifferential.IR (𝓡 3) (finiteCapRetained hL hδ f hf hdisj R)
+  have ht := mfderiv_comp_open_val SelectedInclusionDifferential.halfSpaceProdModel (𝓡 3) (finiteCapRetained hL hδ f hf hdisj R)
     (finiteRetainedCoreInclusion hL hδ f hf hdisj R)
     (finiteRetainedCoreInclusion_isSmoothEmbedding I hdim hL hδ f hf hdisj hs R).contMDiff p
-  have hs' := DifferentialGeometry.mfderiv_restrict_open (I := SelectedInclusionDifferential.IR) (J := 𝓡 3)
+  have hs' := DifferentialGeometry.mfderiv_restrict_open (I := SelectedInclusionDifferential.halfSpaceProdModel) (J := 𝓡 3)
     (finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj)
     (retainedCoreOpen I hdim hδ f hf hdisj R) p
   exact ht.symm.trans hs'
@@ -56,7 +56,7 @@ theorem finiteRetainedCoreInclusion_mfderiv_bijective
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
     let : ChartedSpace SelectedInclusionDifferential.IH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
     let : ChartedSpace SelectedInclusionDifferential.E3 SelectedDerivativeQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
-    Bijective (mfderiv SelectedInclusionDifferential.IR (𝓡 3) (finiteRetainedCoreInclusion hL hδ f hf hdisj R) p) := by
+    Bijective (mfderiv SelectedInclusionDifferential.halfSpaceProdModel (𝓡 3) (finiteRetainedCoreInclusion hL hδ f hf hdisj R) p) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
   let : ChartedSpace SelectedInclusionDifferential.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
   let : ChartedSpace SelectedInclusionDifferential.IH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
@@ -67,21 +67,21 @@ theorem finiteRetainedCoreInclusion_mfderiv_bijective
 
 def retainedCoreSmoothOrientation (R : Set (ConnectedComponents (cutCore f))) (o : SmoothOrientation I M) :
     let : ChartedSpace SelectedInclusionDifferential.IH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
-    let : IsManifold SelectedInclusionDifferential.IR ∞ (retainedCore f R) := retainedCore_isManifold I hdim hδ f hf hdisj R hs
-    SmoothOrientation SelectedInclusionDifferential.IR (retainedCore f R) := by
+    let : IsManifold SelectedInclusionDifferential.halfSpaceProdModel ∞ (retainedCore f R) := retainedCore_isManifold I hdim hδ f hf hdisj R hs
+    SmoothOrientation SelectedInclusionDifferential.halfSpaceProdModel (retainedCore f R) := by
   let : ChartedSpace SelectedInclusionDifferential.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold SelectedInclusionDifferential.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  let : IsManifold SelectedInclusionDifferential.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   let : ChartedSpace SelectedInclusionDifferential.IH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
-  let : IsManifold SelectedInclusionDifferential.IR ∞ (retainedCore f R) := retainedCore_isManifold I hdim hδ f hf hdisj R hs
-  exact restrictSmoothOrientation SelectedInclusionDifferential.IR (retainedCoreOpen I hdim hδ f hf hdisj R)
+  let : IsManifold SelectedInclusionDifferential.halfSpaceProdModel ∞ (retainedCore f R) := retainedCore_isManifold I hdim hδ f hf hdisj R hs
+  exact restrictSmoothOrientation SelectedInclusionDifferential.halfSpaceProdModel (retainedCoreOpen I hdim hδ f hf hdisj R)
     (cutCoreSmoothOrientation I hdim hδ f hf hdisj hs o)
 
 theorem retainedCoreSmoothOrientation_apply (R : Set (ConnectedComponents (cutCore f))) (o : SmoothOrientation I M)
     (p : retainedCore f R) :
     let : ChartedSpace SelectedInclusionDifferential.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold SelectedInclusionDifferential.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    let : IsManifold SelectedInclusionDifferential.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     let : ChartedSpace SelectedInclusionDifferential.IH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
-    let : IsManifold SelectedInclusionDifferential.IR ∞ (retainedCore f R) := retainedCore_isManifold I hdim hδ f hf hdisj R hs
+    let : IsManifold SelectedInclusionDifferential.halfSpaceProdModel ∞ (retainedCore f R) := retainedCore_isManifold I hdim hδ f hf hdisj R hs
     (retainedCoreSmoothOrientation I hdim hδ f hf hdisj hs R o).val p =
       (cutCoreSmoothOrientation I hdim hδ f hf hdisj hs o).val p.val := rfl
 

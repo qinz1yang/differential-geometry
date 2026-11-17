@@ -18,7 +18,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev TubeE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev TubeE2 := EuclideanSpace ℝ (Fin 2)
 abbrev TubeS2 := Metric.sphere (0 : TubeE3) 1
-abbrev TubeIR := (𝓡 2).prod (𝓡∂ 1)
+abbrev tubeHalfSpaceProdModel := (𝓡 2).prod (𝓡∂ 1)
 abbrev TubeIC := (𝓡 2).prod 𝓘(ℝ)
 variable {M : Type*} [TopologicalSpace M] {δ : ℝ}
 
@@ -58,11 +58,11 @@ variable [ChartedSpace H M] [IsManifold I ∞ M]
 theorem originalTubularMap_isSmoothEmbedding (hdim : Module.finrank ℝ E = 3)
     (hδ : 0 < δ) (hδ1 : δ < 1) (f : bufferedCylinder δ → M)
     (hf : _root_.Topology.IsOpenEmbedding f) (hs : IsLocalDiffeomorph TubeIC I ∞ f) :
-    IsSmoothEmbedding TubeIR I ∞ (originalTubularMap hδ hδ1 f) := by
+    IsSmoothEmbedding tubeHalfSpaceProdModel I ∞ (originalTubularMap hδ hδ1 f) := by
   let : Nonempty H := ⟨I.toHomeomorph.symm 0⟩
   let j := originalTubularDomainMap hδ hδ1
-  have hj : IsSmoothEmbedding TubeIR TubeIC ∞ j :=
-    isSmoothEmbedding_intoOpen TubeIR TubeIC (bufferedCylinder δ) j
+  have hj : IsSmoothEmbedding tubeHalfSpaceProdModel TubeIC ∞ j :=
+    isSmoothEmbedding_intoOpen tubeHalfSpaceProdModel TubeIC (bufferedCylinder δ) j
       ((IsSmoothEmbedding.id : IsSmoothEmbedding (𝓡 2) (𝓡 2) ∞ (id : TubeS2 → TubeS2)).prodMap
         (isSmoothEmbedding_subtypeVal_Icc (x := (-2 : ℝ)) (y := 2)))
   let ψ := coreAmbientNormalizingHomeomorph I hdim 0 1 (by norm_num)
@@ -75,7 +75,7 @@ theorem originalTubularMap_isSmoothEmbedding (hdim : Module.finrank ℝ E = 3)
     change I (ψ y) = (coreAmbientLinearEquiv hdim).symm (y.1, y.2)
     have h := coreAmbientNormalizingHomeomorph_extend I hdim 0 1 (by norm_num) y
     simpa only [zero_add, one_mul] using h
-  exact isSmoothEmbedding_openLocalDiffeomorph_comp TubeIR TubeIC I j hj f hf hs B A hA
+  exact isSmoothEmbedding_openLocalDiffeomorph_comp tubeHalfSpaceProdModel TubeIC I j hj f hf hs B A hA
 end Smooth
 
 variable {ι : Type*} {precision : ι → ℝ}
