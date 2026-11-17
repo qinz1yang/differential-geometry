@@ -311,4 +311,3 @@ theorem riemannianVolumeMeasure_image_eq_of_isometryOn_lift (e : PartialDiffeomo
   rw [← heB, ← h2, h1, hvalB]
 
 end DifferentialGeometry.Geometry.Measure
-

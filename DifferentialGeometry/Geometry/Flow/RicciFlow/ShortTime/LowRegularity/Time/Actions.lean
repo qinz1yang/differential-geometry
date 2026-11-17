@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegulari
 import all DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.H2
 import all DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.Pairing
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.LowOrderOperators
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.PrincipalAction
+import all DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.PrincipalAction
 
 @[expose] public section
 

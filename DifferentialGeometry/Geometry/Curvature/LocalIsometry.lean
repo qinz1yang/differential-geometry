@@ -210,4 +210,3 @@ theorem secLower_image_of_isometryOn_lift (e : PartialDiffeomorph ThreeModel Thr
   exact hsec y hy v w
 
 end DifferentialGeometry.Geometry.Riemannian
-

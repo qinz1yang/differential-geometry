@@ -233,4 +233,3 @@ theorem MetricComparisonOn.jet_zero_eq
     rw [C.jet_zero, Tensor0SSpace.sub_apply, metricTensorField_apply])
 
 end DifferentialGeometry.Geometry.Metric.Comparison
-
