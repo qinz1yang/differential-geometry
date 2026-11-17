@@ -808,6 +808,7 @@ public import DifferentialGeometry.Analysis.Calculus.Radial
 public import DifferentialGeometry.Analysis.Calculus.RadialMapDerivative
 public import DifferentialGeometry.Analysis.Calculus.RadialProfile
 public import DifferentialGeometry.Analysis.Calculus.RadialProfileCylinder
+public import DifferentialGeometry.Analysis.Calculus.RadialProfileDeriv
 public import DifferentialGeometry.Analysis.Calculus.RadialProjection
 public import DifferentialGeometry.Analysis.Calculus.RadialReparametrization
 public import DifferentialGeometry.Analysis.Calculus.RadialReparametrization.SmoothZeroArc
@@ -4713,6 +4714,7 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.SlotInsertion
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.SymmetrizedSlotInsertion
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.UniformProduct
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorFieldApplicationCap
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Coefficient.DimensionBound
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Coefficient.PerOrderJetTower
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.ConnectionDifference.ContravariantInsertion.JetL2Summed

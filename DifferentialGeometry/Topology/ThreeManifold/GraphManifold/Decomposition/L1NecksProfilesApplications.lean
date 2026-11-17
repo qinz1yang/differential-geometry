@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksProfiles
 public import DifferentialGeometry.Analysis.Calculus.SmoothMonotoneInterpolation
+public import DifferentialGeometry.Analysis.Calculus.RadialProfileDeriv
 
 @[expose] public section
 
@@ -14,28 +15,6 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-
-theorem exists_rimCompression :
-    ∃ f : ℝ → ℝ, ContDiff ℝ ∞ f ∧ StrictMono f ∧ (∀ x, 0 < deriv f x) ∧
-      (∀ x ∈ Icc (-3 / 4 : ℝ) (3 / 4), f x = x) ∧ ∀ x, -1 < f x ∧ f x < 1 := by
-  obtain ⟨f, hf, hfd, hfid, hfb⟩ :=
-    Analysis.exists_compression_profile (c₁ := -3 / 4) (c₂ := 3 / 4) (κ := 1 / 4) (by norm_num)
-      (by norm_num)
-  refine ⟨f, hf, strictMono_of_deriv_pos hfd, hfd, hfid, fun x => ?_⟩
-  obtain ⟨h1, h2⟩ := hfb x
-  constructor <;> linarith
-
-theorem exists_heightCompression {η Y : ℝ} (hη : 0 < η) (hY : 3 / 4 < Y) :
-    ∃ g : ℝ → ℝ, ContDiff ℝ ∞ g ∧ StrictMono g ∧ (∀ y, 0 < deriv g y) ∧
-      (∀ y ∈ Icc (0 : ℝ) (3 / 4), g y = y) ∧ ∀ y, -η < g y ∧ g y < Y := by
-  obtain ⟨g, hg, hgd, hgid, hgb⟩ :=
-    Analysis.exists_compression_profile (c₁ := 0) (c₂ := 3 / 4) (κ := min η (Y - 3 / 4)) (by norm_num)
-      (lt_min hη (by linarith))
-  refine ⟨g, hg, strictMono_of_deriv_pos hgd, hgd, hgid, fun y => ?_⟩
-  obtain ⟨h1, h2⟩ := hgb y
-  have := min_le_left η (Y - 3 / 4)
-  have := min_le_right η (Y - 3 / 4)
-  constructor <;> linarith
 
 def handleDiskMap (A : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2)) (P : ℝ → ℝ)
     (z : EuclideanSpace ℝ (Fin 2)) : EuclideanSpace ℝ (Fin 2) :=
@@ -97,7 +76,7 @@ theorem bijective_fderiv_handleDiskMap {z : EuclideanSpace ℝ (Fin 2)} (hz : �
     (hPpos _ (by positivity) (by nlinarith [norm_nonneg z])).ne'
     (by
       have := hPmono ‖z‖ (norm_nonneg z) hz
-      rw [deriv_mul_comp_sq hP] at this
+      rw [DifferentialGeometry.Analysis.deriv_mul_comp_sq hP] at this
       exact this.ne')
   have hcomp : handleDiskMap A P = A.toContinuousLinearEquiv ∘ radialMap P := rfl
   rw [hcomp, fderiv_comp z A.toContinuousLinearEquiv.differentiableAt

@@ -25,4 +25,19 @@ theorem integral_Ioc_comp_sub_left_rpow {a t : ℝ} (ha : -1 < a) (ht : 0 ≤ t)
   rw [← intervalIntegral.integral_of_le (by linarith : t / 2 ≤ t)]
   exact integral_interval_comp_sub_left_rpow ha
 
+theorem integral_rpow_neg_three_quarters :
+    (∫ s in (0 : ℝ)..1, s ^ (-(3 / 4) : ℝ)) = 4 := by
+  rw [integral_rpow (Or.inl (by norm_num : (-1 : ℝ) < -(3 / 4)))]
+  norm_num
+
+theorem integral_rpow_neg_one_quarter :
+    (∫ s in (0 : ℝ)..1, s ^ (-(1 / 4) : ℝ)) = 4 / 3 := by
+  rw [integral_rpow (Or.inl (by norm_num : (-1 : ℝ) < -(1 / 4)))]
+  norm_num
+
+theorem integral_rpow_one_quarter :
+    (∫ s in (0 : ℝ)..1, s ^ ((1 / 4) : ℝ)) = 4 / 5 := by
+  rw [integral_rpow (Or.inl (by norm_num : (-1 : ℝ) < (1 / 4)))]
+  norm_num
+
 end DifferentialGeometry.Analysis.Calculus

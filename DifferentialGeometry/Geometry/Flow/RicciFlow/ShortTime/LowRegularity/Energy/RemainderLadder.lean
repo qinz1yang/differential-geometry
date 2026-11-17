@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.LowOrderJetBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.SecondOrderJetBounds
 public import DifferentialGeometry.Analysis.Parabolic.TensorSpectral.TameLadder
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.ConvexPath
 
 @[expose] public section
 
@@ -39,35 +40,6 @@ variable
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
-
-theorem operatorFieldApplication_cap_hs_le
-    (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
-    (ha : max 2 (Module.finrank ℝ E / 2 * 2 + 1) ≤ a) {R₀ : ℝ} (hR₀ : 0 ≤ R₀)
-    (εC : ℝ) (hεC_nn : 0 ≤ εC) (Kc : ℕ → ℝ) (hKc_nn : ∀ i, 0 ≤ Kc i) :
-    ∃ Cop : ℕ → ℝ, (∀ m, 0 ≤ Cop m) ∧
-      ∀ (C₂ : SmoothCcTensor g₀ (2 + 2) 2) (T₀ : SmoothCcTensor g₀ 0 2),
-        ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) T₀‖ ≤ R₀ →
-        (∀ x : M,
-          riemannianFiberNormSq (I := I) (M := M) g₀ (2 + 2) 2 x
-            (C₂.toSection x) ≤ εC ^ 2) →
-        (∀ i : ℕ,
-          ‖iteratedCovGrad (I := I) g₀ (2 + 2) 2 i C₂‖ ^ 2 ≤
-            Kc i * (1 + ∑ j ∈ Finset.range (i + 2),
-              ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖ ^ 2)) →
-        ∀ m : ℕ,
-          ‖smoothCcToTensorHs (I := I) (M := M) g₀ (m : ℝ)
-              (operatorFieldApply (I := I) (M := M) g₀ (2 + 2) 2 C₂
-                (iteratedCovGrad (I := I) g₀ 0 2 2 T₀))‖ ≤
-            εC * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((m : ℝ) + 2) T₀‖ +
-              Cop m *
-                ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((m : ℝ) + 1) T₀‖ := by
-  obtain ⟨Cop, hCop_nn, hmain⟩ :=
-    exists_operatorFieldApplication_tame_bound (I := I) (M := M)
-      g₀ a ha εC hεC_nn Kc hKc_nn
-  refine ⟨fun m => Cop m * (1 + R₀), fun m => ?_, ?_⟩
-  · exact mul_nonneg (hCop_nn m) (by linarith)
-  · intro C₂ T₀ hball hsup hjets m
-    simpa only [mul_assoc] using hmain hR₀ C₂ T₀ hball hsup hjets m
 
 omit [BoundarylessManifold I M] in
 private lemma hsMono (g₀ : SmoothRiemannianMetric I M)
@@ -126,7 +98,8 @@ theorem secondOrderCoefficient_jet_tower_sharp
     ⟨rhsDecompositionTopInt (I := I) (M := M) g T hδ_lt hδg hδZ +
         RicciDeTurckLowOrder.selfTopInt (I := I) (M := M) g T hδ_lt hδg hδZ -
         deTurckMetricPrincipalDefectTotal (I := I) (M := M) g g, rfl,
-      path_add_sub_jet (I := I) (M := M) g 4 i hSI
+      DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.covariantJetNormSq_pathIntegralCoeffField_add_sub_le
+        (I' := I) (M' := M) g 4 i hSI
         (rhsDecompositionTop (I := I) (M := M) g T hδg hδZ)
         (RicciDeTurckLowOrder.ricciDeTurckSelfTopOrderCoefficient (I := I) (M := M) g T hδg hδZ)
         (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g g)

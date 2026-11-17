@@ -472,6 +472,28 @@ theorem exists_compression_profile {c₁ c₂ κ : ℝ} (hc : c₁ < c₂) (hκ 
         change c₁ + ∫ t in c₁..y, h t < c₂ + κ
         linarith
 
+theorem exists_rimCompression :
+    ∃ f : ℝ → ℝ, ContDiff ℝ ∞ f ∧ StrictMono f ∧ (∀ x, 0 < deriv f x) ∧
+      (∀ x ∈ Icc (-3 / 4 : ℝ) (3 / 4), f x = x) ∧ ∀ x, -1 < f x ∧ f x < 1 := by
+  obtain ⟨f, hf, hfd, hfid, hfb⟩ :=
+    exists_compression_profile (c₁ := -3 / 4) (c₂ := 3 / 4) (κ := 1 / 4) (by norm_num)
+      (by norm_num)
+  refine ⟨f, hf, strictMono_of_deriv_pos hfd, hfd, hfid, fun x => ?_⟩
+  obtain ⟨h1, h2⟩ := hfb x
+  constructor <;> linarith
+
+theorem exists_heightCompression {η Y : ℝ} (hη : 0 < η) (hY : 3 / 4 < Y) :
+    ∃ g : ℝ → ℝ, ContDiff ℝ ∞ g ∧ StrictMono g ∧ (∀ y, 0 < deriv g y) ∧
+      (∀ y ∈ Icc (0 : ℝ) (3 / 4), g y = y) ∧ ∀ y, -η < g y ∧ g y < Y := by
+  obtain ⟨g, hg, hgd, hgid, hgb⟩ :=
+    exists_compression_profile (c₁ := 0) (c₂ := 3 / 4) (κ := min η (Y - 3 / 4)) (by norm_num)
+      (lt_min hη (by linarith))
+  refine ⟨g, hg, strictMono_of_deriv_pos hgd, hgd, hgid, fun y => ?_⟩
+  obtain ⟨h1, h2⟩ := hgb y
+  have := min_le_left η (Y - 3 / 4)
+  have := min_le_right η (Y - 3 / 4)
+  constructor <;> linarith
+
 theorem exists_contDiff_strictMono_eqOn_Icc_bounded {φ : ℝ → ℝ}
     (hφ : ContDiff ℝ ∞ φ) (hmono : StrictMono φ) {a b : ℝ} (hab : a < b)
     (hderiv : ∀ x ∈ Set.Icc a b, 0 < deriv φ x) :

@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Minimizer.Domain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.Defs
 public import DifferentialGeometry.Analysis.Calculus.WeightedDerivativeBound
+public import DifferentialGeometry.Analysis.Calculus.IntervalIntegral
 
 @[expose] public section
 
@@ -31,21 +32,6 @@ def reducedCostGrowthIntegrand (Lm LM s : ℝ) : ℝ :=
   ((8 + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) + 4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) +
       3 * s ^ ((1 / 4) : ℝ)) * Real.sqrt (Lm + 1) +
     Real.sqrt 3 * s ^ (-(3 / 4) : ℝ) * Real.sqrt (LM + 1)
-
-theorem integral_rpow_neg_three_quarters :
-    (∫ s in (0 : ℝ)..1, s ^ (-(3 / 4) : ℝ)) = 4 := by
-  rw [integral_rpow (Or.inl (by norm_num : (-1 : ℝ) < -(3 / 4)))]
-  norm_num
-
-theorem integral_rpow_neg_one_quarter :
-    (∫ s in (0 : ℝ)..1, s ^ (-(1 / 4) : ℝ)) = 4 / 3 := by
-  rw [integral_rpow (Or.inl (by norm_num : (-1 : ℝ) < -(1 / 4)))]
-  norm_num
-
-theorem integral_rpow_one_quarter :
-    (∫ s in (0 : ℝ)..1, s ^ ((1 / 4) : ℝ)) = 4 / 5 := by
-  rw [integral_rpow (Or.inl (by norm_num : (-1 : ℝ) < (1 / 4)))]
-  norm_num
 
 private theorem intervalIntegrable_rpow_neg_three_quarters :
     IntervalIntegrable (fun s : ℝ => s ^ (-(3 / 4) : ℝ)) volume 0 1 :=
@@ -71,14 +57,16 @@ theorem integral_reducedCostGrowth_sum :
     intervalIntegrable_rpow_one_quarter.const_mul _
   rw [intervalIntegral.integral_add (h1.add h2) h3, intervalIntegral.integral_add h1 h2,
     intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul,
-    intervalIntegral.integral_const_mul, integral_rpow_neg_three_quarters,
-    integral_rpow_neg_one_quarter, integral_rpow_one_quarter]
+    intervalIntegral.integral_const_mul,
+    DifferentialGeometry.Analysis.Calculus.integral_rpow_neg_three_quarters,
+    DifferentialGeometry.Analysis.Calculus.integral_rpow_neg_one_quarter,
+    DifferentialGeometry.Analysis.Calculus.integral_rpow_one_quarter]
 
 theorem integral_reducedCostGrowth_tail {LM : ℝ} :
     (∫ s in (0 : ℝ)..1, Real.sqrt 3 * s ^ (-(3 / 4) : ℝ) * Real.sqrt (LM + 1)) =
       Real.sqrt 3 * 4 * Real.sqrt (LM + 1) := by
   rw [intervalIntegral.integral_mul_const, intervalIntegral.integral_const_mul,
-    integral_rpow_neg_three_quarters]
+    DifferentialGeometry.Analysis.Calculus.integral_rpow_neg_three_quarters]
 
 private theorem sq_le_of_growthIntegrand {snd speed : ℝ → ℝ} {Lm LM : ℝ}
     (hLm : 0 ≤ Lm) (hLM : 0 ≤ LM)

@@ -4,6 +4,7 @@ public import Mathlib.Geometry.Manifold.Instances.Icc
 public import DifferentialGeometry.Geometry.Euclidean.PlaneRotation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksProfilesApplications
 public import DifferentialGeometry.Analysis.Calculus.RadialProfileCylinder
+public import DifferentialGeometry.Analysis.Calculus.RadialProfileDeriv
 public import Mathlib.RingTheory.TotallySplit
 
 @[expose] public section
@@ -56,9 +57,9 @@ theorem handleProfileMix_mono (hP₀ : ContDiff ℝ ∞ P₀) (hP₁ : ContDiff 
     simp only [handleProfileMix]
     ring
   have hd0 : HasDerivAt (fun r : ℝ => r * P₀ (r ^ 2)) (deriv (fun r : ℝ => r * P₀ (r ^ 2)) r) r :=
-    (hasDerivAt_mul_comp_sq hP₀ r).differentiableAt.hasDerivAt
+    (DifferentialGeometry.Analysis.hasDerivAt_mul_comp_sq hP₀ r).differentiableAt.hasDerivAt
   have hd1 : HasDerivAt (fun r : ℝ => r * P₁ (r ^ 2)) (deriv (fun r : ℝ => r * P₁ (r ^ 2)) r) r :=
-    (hasDerivAt_mul_comp_sq hP₁ r).differentiableAt.hasDerivAt
+    (DifferentialGeometry.Analysis.hasDerivAt_mul_comp_sq hP₁ r).differentiableAt.hasDerivAt
   have hsum : HasDerivAt (fun r : ℝ => (1 - b) * (r * P₀ (r ^ 2)) + b * (r * P₁ (r ^ 2)))
       ((1 - b) * deriv (fun r : ℝ => r * P₀ (r ^ 2)) r +
         b * deriv (fun r : ℝ => r * P₁ (r ^ 2)) r) r :=

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksBallChartApplications
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksMaster
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalDiffeomorph
+public import DifferentialGeometry.Analysis.Calculus.SmoothMonotoneInterpolation
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -128,14 +129,14 @@ theorem BallHandleCycle.exists_rimNeck {W : CompactCarrier.{u}} (C : BallHandleC
       (C.endDisk_subset_ballChart_image k b _ hBhball)
       (C.eq_zero_or_eq_one_of_mem_ballChart_image k b _ hBhball) ha A hσ hσ0 hσd heq hP hP1
       hPpos hPmono hPρ
-  obtain ⟨f, hf, hfmono, hfd, hfid, hfb⟩ := exists_rimCompression
+  obtain ⟨f, hf, hfmono, hfd, hfid, hfb⟩ := DifferentialGeometry.Analysis.exists_rimCompression
   have hY : 3 / 4 < (3 / 4 + a) / 2 := by linarith
   have hYa : (3 / 4 + a) / 2 < a := by linarith
   obtain ⟨η', hη', -, hLD, hinj, hball, hhandle, hOm, hnotball, hquad, hprodM⟩ :=
     C.exists_masterDomain k b ha ha' A hσ hσ0 hσd hσ1 heq hP hP1 hPpos hPmono hPρ hf hfd hfid
       hfb (φ (rimBall C.len k b)) hBhsrc hBhball hη G hG hGsrc hGd hGH hGχ hGball hO hslice hY
       hYa
-  obtain ⟨g, hg, hgmono, hgd, hgid, hgb⟩ := exists_heightCompression hη' hY
+  obtain ⟨g, hg, hgmono, hgd, hgid, hgb⟩ := DifferentialGeometry.Analysis.exists_heightCompression hη' hY
   have hg0 : g 0 = 0 := hgid 0 ⟨le_rfl, by norm_num⟩
   have hgle : ∀ y, g y ≤ 0 ↔ y ≤ 0 := fun y => by
     have h := hgmono.le_iff_le (a := y) (b := 0)

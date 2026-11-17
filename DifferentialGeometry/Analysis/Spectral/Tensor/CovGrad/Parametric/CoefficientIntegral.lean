@@ -9,6 +9,9 @@ public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tenso
 public import DifferentialGeometry.Analysis.Integration.ParametricIntegral
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.Basic
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CoefficientFields
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.ParametricSmoothness
 
 @[expose] public section
 
@@ -271,6 +274,147 @@ lemma pathIntegralCoeffField_toModel (g₀ : SmoothRiemannianMetric I M) (r s : 
         ((pathIntegralCoeffField (I := I) (M := M) g₀ r s Φ S hS hSI hjoint).toSection x) =
       ∫ t in (0 : ℝ)..1, (TensorRSSpace.toModel ((Φ t).toSection x)) := by
   rw [pathIntegralCoeffField_toSection, pathIntegralFib_toModel]
+
+section PathIntegralCoeffFieldAlgebra
+
+variable {E' : Type*} [NormedAddCommGroup E'] [InnerProductSpace ℝ E']
+  [FiniteDimensional ℝ E'] [NeZero (Module.finrank ℝ E')]
+variable {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'}
+variable {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M'] [IsManifold I' ∞ M']
+  [CompactSpace M'] [I'.Boundaryless] [BoundarylessManifold I' M'] [T2Space M']
+  [SigmaCompactSpace M']
+
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization in
+omit [NeZero (Module.finrank ℝ E')] [BoundarylessManifold I' M'] [T2Space M']
+    [SigmaCompactSpace M'] in
+theorem path_sub_eq
+    (g : SmoothRiemannianMetric I' M') (r : ℕ)
+    {δ δ' : ℝ}
+    (hSI : Set.uIcc (0 : ℝ) 1 ⊆ metricPerturbationPathDomain (δ := δ) (δ' := δ'))
+    (Φ Ψ : ℝ → SmoothCcTensor g r 2)
+    (hΦ : linearizedRicciCovariantJetJointSmoothness (I := I') (M := M') g r Φ
+      (δ := δ) (δ' := δ'))
+    (hΨ : linearizedRicciCovariantJetJointSmoothness (I := I') (M := M') g r Ψ
+      (δ := δ) (δ' := δ'))
+    (hD : linearizedRicciCovariantJetJointSmoothness (I := I') (M := M') g r
+      (fun t => Φ t - Ψ t) (δ := δ) (δ' := δ')) :
+    pathIntegralCoeffField (I := I') (M := M') g r 2 Φ
+          (metricPerturbationPathDomain (δ := δ) (δ' := δ'))
+          metricPerturbationPathDomain_isOpen hSI hΦ -
+        pathIntegralCoeffField (I := I') (M := M') g r 2 Ψ
+          (metricPerturbationPathDomain (δ := δ) (δ' := δ'))
+          metricPerturbationPathDomain_isOpen hSI hΨ =
+      pathIntegralCoeffField (I := I') (M := M') g r 2
+        (fun t => Φ t - Ψ t)
+        (metricPerturbationPathDomain (δ := δ) (δ' := δ'))
+        metricPerturbationPathDomain_isOpen hSI hD := by
+  rw [linearizedRicciCovariantJetJointSmoothness] at hΦ hΨ hD
+  apply SmoothCcTensor.ext
+  apply ContMDiffSection.ext
+  intro y
+  have hsub : ∀ a b : TensorRSSpace r 2 I' y,
+      TensorRSSpace.toModel (a - b) =
+        TensorRSSpace.toModel a - TensorRSSpace.toModel b :=
+    fun a b => (tensorRSSpaceContinuousLinearEquiv (I := I') r 2 y).map_sub a b
+  apply (show Function.Injective (fun T : TensorRSSpace _ _ I' _ => TensorRSSpace.toModel T) from
+    (tensorRSSpaceContinuousLinearEquiv (I := I') _ _ _).injective)
+  have hcΦ := jointContMDiff_toModel_continuous_slice
+    (I := I') g r 2 Φ (metricPerturbationPathDomain (δ := δ) (δ' := δ')) hΦ y
+  have hcΨ := jointContMDiff_toModel_continuous_slice
+    (I := I') g r 2 Ψ (metricPerturbationPathDomain (δ := δ) (δ' := δ')) hΨ y
+  have hIΦ : IntervalIntegrable (fun t : ℝ =>
+      TensorRSSpace.toModel ((Φ t).toSection y))
+      MeasureTheory.volume 0 1 :=
+    (hcΦ.mono hSI).intervalIntegrable
+  have hIΨ : IntervalIntegrable (fun t : ℝ =>
+      TensorRSSpace.toModel ((Ψ t).toSection y))
+      MeasureTheory.volume 0 1 :=
+    (hcΨ.mono hSI).intervalIntegrable
+  have hΦmodel := pathIntegralCoeffField_toModel (I := I') (M := M') g r 2 Φ
+    (metricPerturbationPathDomain (δ := δ) (δ' := δ'))
+    metricPerturbationPathDomain_isOpen hSI hΦ y
+  have hΨmodel := pathIntegralCoeffField_toModel (I := I') (M := M') g r 2 Ψ
+    (metricPerturbationPathDomain (δ := δ) (δ' := δ'))
+    metricPerturbationPathDomain_isOpen hSI hΨ y
+  have hDmodel := pathIntegralCoeffField_toModel (I := I') (M := M') g r 2
+    (fun t => Φ t - Ψ t) (metricPerturbationPathDomain (δ := δ) (δ' := δ'))
+    metricPerturbationPathDomain_isOpen hSI hD y
+  simp only [SmoothCcTensor.toSection_sub,
+    ContMDiffSection.coe_sub, Pi.sub_apply, hsub]
+  rw [hΦmodel, hΨmodel, hDmodel]
+  simp only [SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub,
+    Pi.sub_apply, hsub]
+  rw [intervalIntegral.integral_sub hIΦ hIΨ]
+
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization in
+omit [NeZero (Module.finrank ℝ E')] [BoundarylessManifold I' M'] [T2Space M']
+    [SigmaCompactSpace M'] in
+theorem path_add_sub_eq
+    (g : SmoothRiemannianMetric I' M') (r : ℕ)
+    {δ δ' : ℝ}
+    (hSI : Set.uIcc (0 : ℝ) 1 ⊆ metricPerturbationPathDomain (δ := δ) (δ' := δ'))
+    (Φ Ψ : ℝ → SmoothCcTensor g r 2) (C : SmoothCcTensor g r 2)
+    (hΦ : linearizedRicciCovariantJetJointSmoothness (I := I') (M := M') g r Φ
+      (δ := δ) (δ' := δ'))
+    (hΨ : linearizedRicciCovariantJetJointSmoothness (I := I') (M := M') g r Ψ
+      (δ := δ) (δ' := δ'))
+    (hK : linearizedRicciCovariantJetJointSmoothness (I := I') (M := M') g r
+      (fun t => Φ t + Ψ t - C) (δ := δ) (δ' := δ')) :
+    pathIntegralCoeffField (I := I') (M := M') g r 2 Φ
+          (metricPerturbationPathDomain (δ := δ) (δ' := δ'))
+          metricPerturbationPathDomain_isOpen hSI hΦ +
+        pathIntegralCoeffField (I := I') (M := M') g r 2 Ψ
+          (metricPerturbationPathDomain (δ := δ) (δ' := δ'))
+          metricPerturbationPathDomain_isOpen hSI hΨ -
+        C =
+      pathIntegralCoeffField (I := I') (M := M') g r 2
+        (fun t => Φ t + Ψ t - C)
+        (metricPerturbationPathDomain (δ := δ) (δ' := δ'))
+        metricPerturbationPathDomain_isOpen hSI hK := by
+  rw [linearizedRicciCovariantJetJointSmoothness] at hΦ hΨ hK
+  apply SmoothCcTensor.ext
+  apply ContMDiffSection.ext
+  intro y
+  have hsub : ∀ a b : TensorRSSpace r 2 I' y,
+      TensorRSSpace.toModel (a - b) =
+        TensorRSSpace.toModel a - TensorRSSpace.toModel b :=
+    fun a b => (tensorRSSpaceContinuousLinearEquiv (I := I') r 2 y).map_sub a b
+  apply (show Function.Injective (fun T : TensorRSSpace _ _ I' _ => TensorRSSpace.toModel T) from
+    (tensorRSSpaceContinuousLinearEquiv (I := I') _ _ _).injective)
+  have hcΦ := jointContMDiff_toModel_continuous_slice
+    (I := I') g r 2 Φ (metricPerturbationPathDomain (δ := δ) (δ' := δ')) hΦ y
+  have hcΨ := jointContMDiff_toModel_continuous_slice
+    (I := I') g r 2 Ψ (metricPerturbationPathDomain (δ := δ) (δ' := δ')) hΨ y
+  have hIΦ : IntervalIntegrable (fun t : ℝ =>
+      TensorRSSpace.toModel ((Φ t).toSection y))
+      MeasureTheory.volume 0 1 :=
+    (hcΦ.mono hSI).intervalIntegrable
+  have hIΨ : IntervalIntegrable (fun t : ℝ =>
+      TensorRSSpace.toModel ((Ψ t).toSection y))
+      MeasureTheory.volume 0 1 :=
+    (hcΨ.mono hSI).intervalIntegrable
+  have hΦmodel := pathIntegralCoeffField_toModel (I := I') (M := M') g r 2 Φ
+    (metricPerturbationPathDomain (δ := δ) (δ' := δ'))
+    metricPerturbationPathDomain_isOpen hSI hΦ y
+  have hΨmodel := pathIntegralCoeffField_toModel (I := I') (M := M') g r 2 Ψ
+    (metricPerturbationPathDomain (δ := δ) (δ' := δ'))
+    metricPerturbationPathDomain_isOpen hSI hΨ y
+  have hKmodel := pathIntegralCoeffField_toModel (I := I') (M := M') g r 2
+    (fun t => Φ t + Ψ t - C) (metricPerturbationPathDomain (δ := δ) (δ' := δ'))
+    metricPerturbationPathDomain_isOpen hSI hK y
+  simp only [SmoothCcTensor.toSection_add,
+    SmoothCcTensor.toSection_sub, ContMDiffSection.coe_add,
+    ContMDiffSection.coe_sub, Pi.add_apply, Pi.sub_apply,
+    TensorRSSpace.toModel_add, hsub]
+  rw [hΦmodel, hΨmodel, hKmodel]
+  simp only [SmoothCcTensor.toSection_add, SmoothCcTensor.toSection_sub,
+    ContMDiffSection.coe_add, ContMDiffSection.coe_sub, Pi.add_apply,
+    Pi.sub_apply, TensorRSSpace.toModel_add, hsub]
+  rw [intervalIntegral.integral_sub (hIΦ.add hIΨ) intervalIntegrable_const,
+    intervalIntegral.integral_add hIΦ hIΨ, intervalIntegral.integral_const]
+  norm_num
+
+end PathIntegralCoeffFieldAlgebra
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem pathIntegralCoeffField_operatorFieldApplication_eq (g₀ : SmoothRiemannianMetric I M) (r s' : ℕ)

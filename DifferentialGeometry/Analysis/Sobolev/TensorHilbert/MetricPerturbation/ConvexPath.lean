@@ -1,6 +1,9 @@
 module
 
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.Basic
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.CoefficientIntegral
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JetIntegral
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.JointAlgebra
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -40,6 +43,60 @@ namespace Analysis
 namespace Sobolev
 namespace TensorHilbert
 namespace MetricPerturbation
+
+section PathAddSubJet
+
+variable {E' : Type*} [NormedAddCommGroup E'] [InnerProductSpace ℝ E']
+  [FiniteDimensional ℝ E'] [NeZero (Module.finrank ℝ E')]
+variable {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'}
+variable {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M'] [IsManifold I' ∞ M']
+  [CompactSpace M'] [I'.Boundaryless] [BoundarylessManifold I' M'] [T2Space M']
+  [SigmaCompactSpace M']
+
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral in
+omit [NeZero (Module.finrank ℝ E')] in
+theorem covariantJetNormSq_pathIntegralCoeffField_add_sub_le
+    (g : SmoothRiemannianMetric I' M') (r n : ℕ)
+    {δ δ' : ℝ}
+    (hSI : Set.uIcc (0 : ℝ) 1 ⊆ metricPerturbationPathDomain (δ := δ) (δ' := δ'))
+    (Φ Ψ : ℝ → SmoothCcTensor g r 2) (C : SmoothCcTensor g r 2)
+    (hΦ : linearizedRicciCovariantJetJointSmoothness (I := I') (M := M') g r Φ
+      (δ := δ) (δ' := δ'))
+    (hΨ : linearizedRicciCovariantJetJointSmoothness (I := I') (M := M') g r Ψ
+      (δ := δ) (δ' := δ'))
+    {Λ : ℝ} (hΛ : 0 ≤ Λ)
+    (hcap : ∀ t ∈ Set.Icc (0 : ℝ) 1,
+      covariantJetNormSq (I := I') (M := M') g n (Φ t + Ψ t - C) ≤ Λ) :
+    covariantJetNormSq (I := I') (M := M') g n
+        (pathIntegralCoeffField (I := I') (M := M') g r 2 Φ
+              (metricPerturbationPathDomain (δ := δ) (δ' := δ'))
+              metricPerturbationPathDomain_isOpen hSI hΦ +
+          pathIntegralCoeffField (I := I') (M := M') g r 2 Ψ
+              (metricPerturbationPathDomain (δ := δ) (δ' := δ'))
+              metricPerturbationPathDomain_isOpen hSI hΨ -
+          C) ≤ Λ := by
+  classical
+  have hK : linearizedRicciCovariantJetJointSmoothness (I := I') (M := M') g r
+      (fun t => Φ t + Ψ t - C) (δ := δ) (δ' := δ') :=
+    covariantJetJoint_sub (I := I') (M := M') g _ _
+      (covariantJetJoint_add (I := I') (M := M') g _ _ hΦ hΨ)
+      (covariantJetJoint_const (I := I') (M := M') g C)
+  have heq := path_add_sub_eq (I' := I') (M' := M') g r hSI Φ Ψ C hΦ hΨ hK
+  have hsq : Real.sqrt Λ ^ 2 = Λ := Real.sq_sqrt hΛ
+  have hcap' : ∀ t ∈ Set.Icc (0 : ℝ) 1,
+      (∑ q ∈ Finset.range (n + 1),
+        ‖iteratedCovGrad (I := I') g r 2 q (Φ t + Ψ t - C)‖ ^ 2) ≤
+        Real.sqrt Λ ^ 2 := by
+    intro t ht
+    rw [hsq]
+    exact hcap t ht
+  have hmain := path_jetL2_le (I := I') (M := M') g r 2 n
+    (fun t => Φ t + Ψ t - C) (metricPerturbationPathDomain (δ := δ) (δ' := δ'))
+    metricPerturbationPathDomain_isOpen hSI hK hcap'
+  rw [heq]
+  exact le_of_le_of_eq hmain hsq
+
+end PathAddSubJet
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
