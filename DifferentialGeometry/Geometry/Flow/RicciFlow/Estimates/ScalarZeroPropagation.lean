@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Differentia
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set Filter
 open DifferentialGeometry.Analysis.Parabolic
@@ -30,10 +30,10 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-local instance scalarZeroTopology : TopologicalSpace F.M := F.topology
-local instance scalarZeroCharted : ChartedSpace H F.M := F.charted
-local instance scalarZeroSmooth : IsManifold I ∞ F.M := F.smooth
-local instance scalarZeroT2 : T2Space F.M := F.t2
+local instance instTopologicalSpaceScalarZero : TopologicalSpace F.M := F.topology
+local instance instChartedSpaceScalarZero : ChartedSpace H F.M := F.charted
+local instance instIsManifoldScalarZero : IsManifold I ∞ F.M := F.smooth
+local instance instT2SpaceScalarZero : T2Space F.M := F.t2
 
 theorem scalar_slice_zero_of_nonnegative_slab
     (hconnected : ConnectedSpace F.M) {a b t : ℝ}
@@ -367,6 +367,6 @@ theorem scalar_slice_zero_of_nonnegative_slab
   rw [← huT y]
   exact hmain y
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

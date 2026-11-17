@@ -200,7 +200,7 @@ theorem TopAnchorInputs.toGuarded {β : ℝ} {s t : ℕ → ℝ}
   intro T hT hTs hTt haT _ _ z hz _
   exact hkap T hT hTs hTt haT z hz
 
-theorem horizon_scalar_comparison_of_guarded_short_scalar_window {β : ℝ} (hX : ShortSLTGuarded.{u} β)
+theorem horizon_scalar_comparison_of_guarded_short_scalar_window {β : ℝ} (hX : GuardedShortTimeScalarBound.{u} β)
     {s t : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}
     {G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n)}
@@ -251,7 +251,7 @@ theorem hanchor0_of_topInputsGuarded {β : ℝ} (hβ : 0 < β)
             ((htl n).trans (htK n)) le_rfl).flow.scalar (t n) z ≤
           Q * (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
             ((htl n).trans (htK n)) le_rfl).flow.scalar (t n) (yG n) :=
-  horizon_scalar_comparison_of_guarded_short_scalar_window (shortSLT_guarded hβ)
+  horizon_scalar_comparison_of_guarded_short_scalar_window (guardedShortTimeScalarBound_of_pos hβ)
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl)
@@ -272,7 +272,7 @@ theorem hanchor0_event_of_topInputsGuarded {β : ℝ} (hβ : 0 < β)
           (A / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
         ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤
           Q * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) :=
-  horizon_scalar_comparison_of_guarded_short_scalar_window (shortSLT_guarded hβ)
+  horizon_scalar_comparison_of_guarded_short_scalar_window (guardedShortTimeScalarBound_of_pos hβ)
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
     (y := yG) (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj

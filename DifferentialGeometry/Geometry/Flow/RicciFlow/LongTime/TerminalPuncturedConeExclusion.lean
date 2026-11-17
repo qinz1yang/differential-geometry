@@ -47,13 +47,13 @@ private local instance opensLocallyCompact {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : LocallyCompactSpace ↥U :=
   ChartedSpace.locallyCompactSpace ThreeSpace U
 
-local instance opensTopologyPM {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
+local instance opensPointedManifoldTopology {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
     (U : TopologicalSpace.Opens P.M) : TopologicalSpace ↥U := inferInstance
 
-local instance opensChartedPM {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
+local instance opensPointedManifoldChartedSpace {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
     (U : TopologicalSpace.Opens P.M) : ChartedSpace ThreeSpace ↥U := inferInstance
 
-local instance opensManifoldPM {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
+local instance opensPointedManifoldIsManifold {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
     (U : TopologicalSpace.Opens P.M) : IsManifold ThreeModel ∞ ↥U := inferInstance
 
 private local instance opensLocallyCompactPM {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
@@ -68,18 +68,18 @@ private local instance opensManifoldThree {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : IsManifold ThreeModel 3 ↥U :=
   IsManifold.of_le (n := ∞) (by decide)
 
-local instance opensManifoldTwoPM {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
+local instance opensPointedManifoldIsManifoldTwo {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
     (U : TopologicalSpace.Opens P.M) : IsManifold ThreeModel 2 ↥U :=
   IsManifold.of_le (n := ∞) (by decide)
 
-local instance opensManifoldThreePM {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
+local instance opensPointedManifoldIsManifoldThree {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
     (U : TopologicalSpace.Opens P.M) : IsManifold ThreeModel 3 ↥U :=
   IsManifold.of_le (n := ∞) (by decide)
 
 local instance opensT2 {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : T2Space ↥U := inferInstance
 
-local instance opensT2PM {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
+local instance opensPointedManifoldT2 {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
     (U : TopologicalSpace.Opens P.M) : T2Space ↥U := inferInstance
 
 def GuardedCone3Leaf : Prop :=
@@ -1003,7 +1003,7 @@ theorem guarded_terminal_pointed_compactness_of_puncturedConeEndExclusion (hC3 :
     hC3
 
 theorem guarded_short_window_scalar_lower_of_puncturedConeEndExclusion (hC3 : GuardedCone3Leaf.{u, u}) {θ : ℝ}
-    (hθ : 0 < θ) : ShortSLTGuarded.{u} θ :=
-  shortSLT_guarded_of_tc (guarded_terminal_pointed_compactness_of_puncturedConeEndExclusion hC3) hθ
+    (hθ : 0 < θ) : GuardedShortTimeScalarBound.{u} θ :=
+  guardedShortTimeScalarBound_of_terminalConeExclusion (guarded_terminal_pointed_compactness_of_puncturedConeEndExclusion hC3) hθ
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

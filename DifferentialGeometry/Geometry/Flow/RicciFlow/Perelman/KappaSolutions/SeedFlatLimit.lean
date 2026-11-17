@@ -116,7 +116,7 @@ theorem flat_noncollapsed_of_pointed_klim_limit_base_tendsto_zero
     have htcar : t ∈ X.D.carrier := by simpa only [hcarrier, Set.mem_Iic] using ht.le
     obtain ⟨Ct, hct⟩ := hconv t htcar
     have hz := pointed_klim_limit_base_scalar_zero X L Phi hsource hphi hbase htcar Ct hct
-    apply DifferentialGeometry.PDE.RicciFlow.scalar_slice_zero_of_nonnegative_slab L hconnected
+    apply DifferentialGeometry.RicciFlow.scalar_slice_zero_of_nonnegative_slab L hconnected
       (a := t - 1) (b := t / 2) (by linarith) (by linarith) _ _ L.basepoint hz
     · intro s hs
       rw [hregular]

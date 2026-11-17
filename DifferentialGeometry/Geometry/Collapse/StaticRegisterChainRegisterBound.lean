@@ -173,9 +173,9 @@ def withRegisterBound {K : ℕ} (st : ClosedStage (earlyDataShared K)) {X : Type
       (stageCwAt st)) :
     StageChainWithAdjustmentBound P K (fun j => (earlyDataShared K).Ξ j (st.Γ j)) st.Γ st.Sig st.e st.c
       (stageCwAt st) (registerCadj K) :=
-  C.withJA (st.roughData_withRegisterBound C.toChain C.rough)
+  C.toStageChainWithAdjustmentBound (st.roughData_withRegisterBound C.toChain C.rough)
 
-theorem withRegisterJA_toGaf02ChainE {K : ℕ} (st : ClosedStage (earlyDataShared K))
+theorem withRegisterBound_toStageChainWithPlanes {K : ℕ} (st : ClosedStage (earlyDataShared K))
     {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}

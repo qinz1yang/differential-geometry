@@ -32,13 +32,13 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
       PointedRiemannianManifold.sigmaCompact
 
-local instance opensTopology_C11KX {P : OrientedThreeStage.{u}}
+local instance opensTopology {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : TopologicalSpace ↥U := inferInstance
 
-local instance opensCharted_C11KX {P : OrientedThreeStage.{u}}
+local instance opensCharted {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : ChartedSpace ThreeSpace ↥U := inferInstance
 
-local instance opensManifold_C11KX {P : OrientedThreeStage.{u}}
+local instance opensIsManifold {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : IsManifold ThreeModel ∞ ↥U := inferInstance
 
 private local instance opensLocallyCompact_C11KX {P : OrientedThreeStage.{u}}
@@ -309,13 +309,13 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-local instance opensTopology_C11KX {P : OrientedThreeStage.{u}}
+local instance opensTopology {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : TopologicalSpace ↥U := inferInstance
 
-local instance opensCharted_C11KX {P : OrientedThreeStage.{u}}
+local instance opensCharted {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : ChartedSpace ThreeSpace ↥U := inferInstance
 
-local instance opensManifold_C11KX {P : OrientedThreeStage.{u}}
+local instance opensIsManifold {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : IsManifold ThreeModel ∞ ↥U := inferInstance
 
 private local instance opensLocallyCompact_C11KX {P : OrientedThreeStage.{u}}
@@ -616,7 +616,7 @@ theorem guardedCone3Leaf : GuardedCone3Leaf.{u, v} := by
   exact ⟨fun j => f₂ (j + N), hf₂.comp hsh, P₂, V, hp, hpath, θ / 2, half_pos hθ, g, hgb,
     hbase₂, hsol, hnonneg, _, hcenter, r, hr, hcpt, hcap, hdist⟩
 
-theorem shortSLT_guarded {θ : ℝ} (hθ : 0 < θ) : ShortSLTGuarded.{u} θ :=
+theorem guardedShortTimeScalarBound_of_pos {θ : ℝ} (hθ : 0 < θ) : GuardedShortTimeScalarBound.{u} θ :=
   guarded_short_window_scalar_lower_of_puncturedConeEndExclusion guardedCone3Leaf hθ
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

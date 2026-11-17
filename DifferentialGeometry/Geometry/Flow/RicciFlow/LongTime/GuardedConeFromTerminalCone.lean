@@ -176,8 +176,8 @@ theorem guardedConeLeaf : GuardedConeLeaf.{u} := by
       intro _ _ z hz
       exact htested n t ht hts (hwn.trans hct) z hz.1 (hgd z hz t hts.le hct))
 
-theorem shortSLT_guarded_of_tc (hT4 : TerminalConeExclusion.{u}) {θ : ℝ} (hθ : 0 < θ) :
-    ShortSLTGuarded.{u} θ :=
-  shortSLT_guarded_of_cone_tc guardedConeLeaf hT4 hθ
+theorem guardedShortTimeScalarBound_of_terminalConeExclusion (hT4 : TerminalConeExclusion.{u}) {θ : ℝ} (hθ : 0 < θ) :
+    GuardedShortTimeScalarBound.{u} θ :=
+  guardedShortTimeScalarBound_of_guardedCone_terminalConeExclusion guardedConeLeaf hT4 hθ
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

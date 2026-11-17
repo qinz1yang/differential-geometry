@@ -429,8 +429,8 @@ theorem guardedScalarBoundLeaf_of_traceLocalLimit_traceChain (hT1 : PointedTermi
     hcover hcone (fun n => xW (n + m₀)) (hxW.comp (tendsto_add_atTop_nat m₀))
     (hQW'.comp (tendsto_add_atTop_nat m₀)) θ₂ hθ₂ htr₂ _ (by norm_num) hlower' hupper'
 
-theorem shortSLTGuarded_of_traceLocalLimit_traceChain (hT1 : PointedTerminalCompactness.{u})
-    (hT4 : TerminalConeExclusion.{u}) {θ : ℝ} (hθ : 0 < θ) : ShortSLTGuarded.{u} θ :=
-  guarded_shortSLT_of_normalizedScalarBound (guardedScalarBoundLeaf_of_traceLocalLimit_traceChain hT1 hT4) hθ
+theorem guardedShortTimeScalarBound_of_pointedTerminalCompactness_terminalConeExclusion (hT1 : PointedTerminalCompactness.{u})
+    (hT4 : TerminalConeExclusion.{u}) {θ : ℝ} (hθ : 0 < θ) : GuardedShortTimeScalarBound.{u} θ :=
+  guardedShortTimeScalarBound_of_normalizedTerminalScalarBound (guardedScalarBoundLeaf_of_traceLocalLimit_traceChain hT1 hT4) hθ
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -264,8 +264,8 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem shortSLT_guarded_of_cone_tc (hS1 : GuardedConeLeaf.{u})
-    (hT4 : TerminalConeExclusion.{u}) {θ : ℝ} (hθ : 0 < θ) : ShortSLTGuarded.{u} θ :=
-  shortSLT_guarded_of_cone_ttc_tc hS1 ObservedHistory.terminalTraceCompactness hT4 hθ
+theorem guardedShortTimeScalarBound_of_guardedCone_terminalConeExclusion (hS1 : GuardedConeLeaf.{u})
+    (hT4 : TerminalConeExclusion.{u}) {θ : ℝ} (hθ : 0 < θ) : GuardedShortTimeScalarBound.{u} θ :=
+  guardedShortTimeScalarBound_of_guardedCone_terminalTraceCompactness_terminalConeExclusion hS1 ObservedHistory.terminalTraceCompactness hT4 hθ
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

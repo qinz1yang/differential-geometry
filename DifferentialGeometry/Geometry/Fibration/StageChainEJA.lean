@@ -66,16 +66,16 @@ namespace StageChainWithAdjustmentBound
 variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
 
-theorem roughJA (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj) :
+theorem roughChartOutputWithAdjustmentBound (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj) :
     RoughChartOutputWithAdjustmentBound C.toChain cadj :=
   { C.rough with c_lt_adj := C.c_lt_adj, c_two_lt := C.c_two_lt }
 
 theorem c_two_lt_five_hundred_twelfth (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj) : c 2 < 1 / 512 :=
-  C.roughJA.c_two_lt_five_hundred_twelfth
+  C.roughChartOutputWithAdjustmentBound.c_two_lt_five_hundred_twelfth
 
 theorem sigma_le_and_c_two_lt_min (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj) :
     (∀ j, S j ≤ Ξ j / 10000) ∧ c 2 < min cadj (min (1 / 1000) (1 / 512)) :=
-  C.roughJA.sigma_le_and_c_two_lt_min
+  C.roughChartOutputWithAdjustmentBound.sigma_le_and_c_two_lt_min
 
 theorem toChainWithPlanes_map_eq_and_scale_eq (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj) :
     C.toStageChainWithPlanes.E = C.toChain.E ∧ C.toStageChainWithPlanes.scale = C.toChain.scale :=
@@ -88,12 +88,12 @@ namespace StageChainWithPlanes
 variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
 
-def withJA (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) (R : RoughChartOutputWithAdjustmentBound C.toChain cadj) :
+def toStageChainWithAdjustmentBound (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) (R : RoughChartOutputWithAdjustmentBound C.toChain cadj) :
     StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj :=
   { C with c_lt_adj := R.c_lt_adj, c_two_lt := R.c_two_lt }
 
-theorem withJA_toGaf02ChainE (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
-    (R : RoughChartOutputWithAdjustmentBound C.toChain cadj) : (C.withJA R).toStageChainWithPlanes = C :=
+theorem toStageChainWithPlanes_toStageChainWithAdjustmentBound (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
+    (R : RoughChartOutputWithAdjustmentBound C.toChain cadj) : (C.toStageChainWithAdjustmentBound R).toStageChainWithPlanes = C :=
   rfl
 
 end StageChainWithPlanes

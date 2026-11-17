@@ -464,9 +464,9 @@ theorem pointedTerminalCompactness_of_cone_terminalTraceCompactness (hS1 : Guard
     hcapture, hmetric, fun n => hfinite (f n), hdist.comp hf.tendsto_atTop,
     hscalarEscape.comp hf.tendsto_atTop⟩
 
-theorem shortSLT_guarded_of_cone_ttc_tc (hS1 : GuardedConeLeaf.{u})
+theorem guardedShortTimeScalarBound_of_guardedCone_terminalTraceCompactness_terminalConeExclusion (hS1 : GuardedConeLeaf.{u})
     (hS2 : TerminalTraceCompactness.{u}) (hT4 : TerminalConeExclusion.{u}) {θ : ℝ} (hθ : 0 < θ) :
-    ShortSLTGuarded.{u} θ :=
-  shortSLTGuarded_of_traceLocalLimit_traceChain.{u} (pointedTerminalCompactness_of_cone_terminalTraceCompactness.{u} hS1 hS2) hT4 hθ
+    GuardedShortTimeScalarBound.{u} θ :=
+  guardedShortTimeScalarBound_of_pointedTerminalCompactness_terminalConeExclusion.{u} (pointedTerminalCompactness_of_cone_terminalTraceCompactness.{u} hS1 hS2) hT4 hθ
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

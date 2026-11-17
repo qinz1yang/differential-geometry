@@ -86,8 +86,8 @@ theorem guardedRebaseLeaf : GuardedRebaseLeaf.{u} := by
   exact hgradient y' hy' t' ht' ((le_max_left _ _).trans hct') hq'
     (scalarBackwardTimeGuard_of_scalar_ceiling Ct.coe_nonneg hR hqM ht'.2.le ((le_max_right _ _).trans hct') hb) v
 
-theorem guarded_shortSLT_of_normalizedScalarBound (hL3 : NormalizedTerminalScalarBound.{u}) {θ : ℝ} (hθ : 0 < θ) :
-    ShortSLTGuarded.{u} θ :=
-  shortSLT_guarded_of_leaves guardedRebaseLeaf guardedChainTracesLeaf hL3 hθ
+theorem guardedShortTimeScalarBound_of_normalizedTerminalScalarBound (hL3 : NormalizedTerminalScalarBound.{u}) {θ : ℝ} (hθ : 0 < θ) :
+    GuardedShortTimeScalarBound.{u} θ :=
+  guardedShortTimeScalarBound_of_guardedRebase_guardedChainTraces_normalizedTerminalScalarBound guardedRebaseLeaf guardedChainTracesLeaf hL3 hθ
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

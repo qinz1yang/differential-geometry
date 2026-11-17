@@ -23,7 +23,7 @@ universe u
 open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
 theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_guarded
-    {θ : ℝ} (hS : ShortSLTGuarded.{u} θ)
+    {θ : ℝ} (hS : GuardedShortTimeScalarBound.{u} θ)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
     (Cq : ℝ) :
@@ -203,7 +203,7 @@ def guardedKappaScalarWindow (θ₀ : ℝ) : Prop :=
                 (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)
 
 theorem guardedKappaScalarWindow_of_guarded_short_window_scalar_lower {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2)
-    (hS : ShortSLTGuarded.{u} θ₀) : guardedKappaScalarWindow.{u} θ₀ := by
+    (hS : GuardedShortTimeScalarBound.{u} θ₀) : guardedKappaScalarWindow.{u} θ₀ := by
   intro ε hεle κ C1 C2 hκ Ctime Cgrad Cg hCg phi hphi η₃ Lc hη₃ hLc
   obtain ⟨Cbirth, hCbirth, hCWP⟩ := RetainedCoreHistory.capWindow_branch_late.{u} Ctime
   refine ⟨Cbirth, hCbirth, fun A Dd hA hDd => ?_⟩
@@ -259,7 +259,7 @@ theorem guardedKappaScalarWindow_of_guarded_short_window_scalar_lower {θ₀ : �
           (inv_nonneg.mpr ((records i hT).static b).neck.scale_pos.le))⟩
 
 theorem kswGuarded {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2) : guardedKappaScalarWindow.{u} θ₀ :=
-  guardedKappaScalarWindow_of_guarded_short_window_scalar_lower hθ₀ hθ₀2 (shortSLT_guarded hθ₀)
+  guardedKappaScalarWindow_of_guarded_short_window_scalar_lower hθ₀ hθ₀2 (guardedShortTimeScalarBound_of_pos hθ₀)
 
 theorem ObservedHistory.slice_scalar_dichotomy_of_guardedKappaScalarWindow
     {θ₀ : ℝ} (hK : guardedKappaScalarWindow.{u} θ₀)

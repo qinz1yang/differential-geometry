@@ -58,7 +58,7 @@ theorem ScalarBackwardTimeGuard.mono {M : Type*} {Rt : M → ℝ} {q Ct t v v' :
   have h0 : 0 ≤ 2 * Ct * max (Rt z) q := by positivity
   nlinarith [mul_le_mul_of_nonneg_left (sub_le_sub_left hv t) h0]
 
-def ShortSLTGuarded (θ : ℝ) : Prop :=
+def GuardedShortTimeScalarBound (θ : ℝ) : Prop :=
   ∀ {ε : ℝ}, ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ},
     DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A → ∀ Cq : ℝ,
     ∃ Q Λ Dcap Rrad ζ₀ Rad : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ StandardCap.transitionEnd < Dcap ∧
@@ -130,7 +130,7 @@ def ShortSLTGuarded (θ : ℝ) : Prop :=
       ∀ z ∈ riemannianBallOf (G.flow.base.metric t) y (A / Real.sqrt (G.flow.scalar t y)),
         G.flow.scalar t z ≤ Q * G.flow.scalar t y
 
-theorem ShortSLTGuarded.toShortSLT {θ : ℝ} (h : ShortSLTGuarded.{u} θ) :
+theorem shortTimeScalarBound_of_guarded {θ : ℝ} (h : GuardedShortTimeScalarBound.{u} θ) :
     ShortTimeScalarBound.{u} θ := by
   intro ε hε κ C1 C2 hκ Ctime Cgrad phi hphi A hA Cq
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, hrest⟩ :=
@@ -700,9 +700,9 @@ theorem false_of_terminal_counterexamples_guarded
   exact terminal_scalar_contradiction_C11KX (hn0 n) hK1 (hRpos n) (hQy n) (hQK n)
     hceil hle (hbad n)
 
-theorem shortSLT_guarded_of_leaves (hL1 : GuardedRebaseLeaf.{u})
+theorem guardedShortTimeScalarBound_of_guardedRebase_guardedChainTraces_normalizedTerminalScalarBound (hL1 : GuardedRebaseLeaf.{u})
     (hL2 : GuardedChainTracesLeaf.{u}) (hL3 : NormalizedTerminalScalarBound.{u}) {θ : ℝ}
-    (hθ : 0 < θ) : ShortSLTGuarded.{u} θ := by
+    (hθ : 0 < θ) : GuardedShortTimeScalarBound.{u} θ := by
   intro ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi A hA Cq
   have heps : 13000 * (13000 * ε) ≤
       min (Geometry.Neck.neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) := by

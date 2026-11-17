@@ -107,7 +107,7 @@ theorem ancientKappa_past_flat_of_scalar_eq_zero
     rw [hx] at hmonotone_x
     exact le_antisymm hmonotone_x (ancientKappa_scalar_nonneg F hF hm.le x)
   have hzero_all : ∀ y : F.M, F.S.scalar m y = 0 := by
-    apply DifferentialGeometry.PDE.RicciFlow.scalar_slice_zero_of_nonnegative_slab F hF.connected
+    apply DifferentialGeometry.RicciFlow.scalar_slice_zero_of_nonnegative_slab F hF.connected
       (a := m - 1) (b := m / 2) (x := x)
     · linarith
     · linarith

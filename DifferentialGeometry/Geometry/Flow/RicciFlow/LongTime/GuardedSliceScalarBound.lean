@@ -92,7 +92,7 @@ theorem RetainedCoreHistory.slice_scalar_bound_localDeriv_guarded
           (A / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
         (K.toHistory.event j).incoming.flow.scalar v z ≤
           Q * (K.toHistory.event j).incoming.flow.scalar v w := by
-  have hS : ShortSLTGuarded.{u} (1 / 2) := shortSLT_guarded (by norm_num)
+  have hS : GuardedShortTimeScalarBound.{u} (1 / 2) := guardedShortTimeScalarBound_of_pos (by norm_num)
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, hQ, hΛ, hD, hDR, hζ₀, hmain⟩ :=
     hS hεle κ C1 C2 hκ Ctime Cgrad hphi A hA Cq
   refine ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, hQ, hΛ, hD, hDR, hζ₀, ?_⟩
