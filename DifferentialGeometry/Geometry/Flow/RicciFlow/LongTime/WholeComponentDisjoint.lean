@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckSideDistance
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckTopology
 
 @[expose] public section
 
@@ -23,38 +25,7 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
   {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
 
-theorem slab_subset_component {eps : ℝ} {x : M} (nk : SpatialNeck g eps x) {p w : M}
-    (hw : w ∈ nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹)) (hwp : w ∈ connectedComponent p) :
-    nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ⊆ connectedComponent p := by
-  let _ : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
-    (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
-      (0 : ThreeSpace) zero_le_one)
-  have hS : IsPreconnected ((univ : Set (Sphere 2)) ×ˢ Ioo (-eps⁻¹) eps⁻¹) :=
-    isPreconnected_univ.prod isPreconnected_Ioo
-  have hA : IsPreconnected (nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹)) :=
-    hS.image nk.map (nk.map.contMDiffOn_toFun.continuousOn.mono nk.domain)
-  rw [connectedComponent_eq hwp]
-  exact hA.subset_connectedComponent hw
-
 variable [T2Space M]
-
-theorem edist_far_lower {eps : ℝ} {x : M} (nk : SpatialNeck g eps x) :
-    ENNReal.ofReal (eps⁻¹ / 2 * Real.sqrt (1 - eps) / Real.sqrt (metricScalarAt g x)) ≤
-      riemannianEDistOf g x (nk.map (nk.center, 3 / 4 * eps⁻¹)) := by
-  have hi : 0 < eps⁻¹ := inv_pos.mpr nk.eps_pos
-  by_contra hlt
-  have hball : nk.map (nk.center, 3 / 4 * eps⁻¹) ∈
-      riemannianBallOf g x (eps⁻¹ / 2 * Real.sqrt (1 - eps) / Real.sqrt (metricScalarAt g x)) :=
-    lt_of_not_ge hlt
-  obtain ⟨z, hz, hzeq⟩ := nk.ball_subset_image_slab (half_pos hi) (half_lt_self hi) hball
-  have hzsrc : z ∈ nk.map.source :=
-    nk.domain ⟨mem_univ _, by constructor <;> linarith [hz.2.1, hz.2.2]⟩
-  have hysrc : (nk.center, 3 / 4 * eps⁻¹) ∈ nk.map.source :=
-    nk.domain ⟨mem_univ _, by constructor <;> linarith⟩
-  have he := nk.map.toPartialEquiv.injOn hzsrc hysrc hzeq
-  have h2 := congrArg Prod.snd he
-  change z.2 = 3 / 4 * eps⁻¹ at h2
-  linarith [hz.2.2]
 
 variable [SigmaCompactSpace M]
 

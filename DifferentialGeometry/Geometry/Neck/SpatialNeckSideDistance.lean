@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckAmbientDistance
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckOrderedSides
+public import DifferentialGeometry.Geometry.Neck.SpatialRegionBall
 
 @[expose] public section
 
@@ -100,3 +101,37 @@ theorem inward_center_distance_lower (hEnorm : IsMetricNorm (I := I) h)
 end SpatialNeckSideData
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+namespace DifferentialGeometry.Geometry.Neck
+
+open Set
+open DifferentialGeometry.Geometry.Curvature
+open _root_.DifferentialGeometry.Topology.Manifold
+open _root_.DifferentialGeometry.RicciFlow.Surgery.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
+
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+  [IsManifold ThreeSpaceModel ∞ M]
+  {g : SmoothRiemannianMetric ThreeSpaceModel M}
+
+variable [T2Space M]
+
+theorem edist_far_lower {eps : ℝ} {x : M} (nk : SpatialNeck g eps x) :
+    ENNReal.ofReal (eps⁻¹ / 2 * Real.sqrt (1 - eps) / Real.sqrt (metricScalarAt g x)) ≤
+      riemannianEDistOf g x (nk.map (nk.center, 3 / 4 * eps⁻¹)) := by
+  have hi : 0 < eps⁻¹ := inv_pos.mpr nk.eps_pos
+  by_contra hlt
+  have hball : nk.map (nk.center, 3 / 4 * eps⁻¹) ∈
+      riemannianBallOf g x (eps⁻¹ / 2 * Real.sqrt (1 - eps) / Real.sqrt (metricScalarAt g x)) :=
+    lt_of_not_ge hlt
+  obtain ⟨z, hz, hzeq⟩ := nk.ball_subset_image_slab (half_pos hi) (half_lt_self hi) hball
+  have hzsrc : z ∈ nk.map.source :=
+    nk.domain ⟨mem_univ _, by constructor <;> linarith [hz.2.1, hz.2.2]⟩
+  have hysrc : (nk.center, 3 / 4 * eps⁻¹) ∈ nk.map.source :=
+    nk.domain ⟨mem_univ _, by constructor <;> linarith⟩
+  have he := nk.map.toPartialEquiv.injOn hzsrc hysrc hzeq
+  have h2 := congrArg Prod.snd he
+  change z.2 = 3 / 4 * eps⁻¹ at h2
+  linarith [hz.2.2]
+
+end DifferentialGeometry.Geometry.Neck

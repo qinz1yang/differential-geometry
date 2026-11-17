@@ -3,6 +3,7 @@ module
 public import Mathlib.Topology.Constructions.SumProd
 public import Mathlib.Topology.Order.DenselyOrdered
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckLocalTransport
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckTopology
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 
 @[expose] public section
@@ -23,38 +24,6 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
   {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
-
-omit [T2Space M] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.isCompact_image_slab
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps a b : ℝ} {x : M}
-    (nk : SpatialNeck g eps x) (ha : -eps⁻¹ < a) (hb : b < eps⁻¹) :
-    IsCompact (nk.map '' (univ ×ˢ Icc a b)) := by
-  apply (isCompact_univ.prod isCompact_Icc).image_of_continuousOn
-  apply nk.map.contMDiffOn_toFun.continuousOn.mono
-  intro y hy
-  exact nk.domain ⟨hy.1, ha.trans_le hy.2.1, hy.2.2.trans_lt hb⟩
-
-omit [T2Space M] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.isOpen_image_openSlab
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps a b : ℝ} {x : M}
-    (nk : SpatialNeck g eps x) (ha : -eps⁻¹ ≤ a) (hb : b ≤ eps⁻¹) :
-    IsOpen (nk.map '' (univ ×ˢ Ioo a b)) := by
-  apply nk.map.toOpenPartialHomeomorph.isOpen_image_of_subset_source
-    (isOpen_univ.prod isOpen_Ioo)
-  intro y hy
-  exact nk.domain ⟨hy.1, ha.trans_lt hy.2.1, hy.2.2.trans_le hb⟩
-
-theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.frontier_image_slab
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps a b : ℝ} {x : M}
-    (nk : SpatialNeck g eps x) (ha : -eps⁻¹ < a) (hb : b < eps⁻¹) (hab : a ≤ b) :
-    frontier (nk.map '' (univ ×ˢ Icc a b)) = nk.map '' (univ ×ˢ ({a, b} : Set ℝ)) := by
-  have hsub : univ ×ˢ Icc a b ⊆ nk.map.source := by
-    intro y hy
-    exact nk.domain ⟨hy.1, ha.trans_le hy.2.1, hy.2.2.trans_lt hb⟩
-  have h := nk.map.toOpenPartialHomeomorph.image_frontier_of_subset_source hsub
-    (isClosed_univ.prod isClosed_Icc) ((DifferentialGeometry.Geometry.Neck.SpatialNeck.isCompact_image_slab nk) ha hb).isClosed
-  rw [frontier_univ_prod_eq, frontier_Icc hab] at h
-  exact h.symm
 
 def StrongNeck.region {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S eps x t) : Set M :=
   nk.map '' (Set.univ ×ˢ Set.Icc (-10) 10)

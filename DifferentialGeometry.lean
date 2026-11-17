@@ -21815,6 +21815,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialNeckCurvatureDistance
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckCurveLength
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckDetection
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckExitLength
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckLevelDistance
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckLocallyFinite
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckMetric
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckMetricControl
@@ -21829,6 +21830,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialNeckPositiveTopology
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckRays
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckReflection
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckRestriction
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckScalarDistance
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckScalarSubsequence
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckSeparation
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckSideDistance

@@ -92,3 +92,45 @@ def SpatialNeck.scaleMetric (nk : SpatialNeck g eps p) (c : ℝ) (hc : 0 < c) :
     (nk.scaleMetric c hc).cylinder = nk.cylinder := rfl
 
 end DifferentialGeometry.Geometry.Neck
+
+namespace DifferentialGeometry.Geometry.Neck
+
+open Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open scoped _root_.Manifold ContDiff ENNReal
+
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+  [IsManifold ThreeSpaceModel ∞ M]
+  {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps eta : ℝ} {x v : M}
+
+theorem SpatialNeck.strip_subset_source
+    (neck : SpatialNeck g eps x) :
+    Set.univ ×ˢ Set.Icc (-1 : ℝ) 1 ⊆ neck.map.source := by
+  refine (Set.prod_mono (subset_refl _) ?_).trans neck.domain
+  intro t ht
+  have hone : (1 : ℝ) < eps⁻¹ :=
+    (one_lt_inv₀ neck.eps_pos).mpr (lt_trans neck.eps_small (by norm_num))
+  exact ⟨lt_of_lt_of_le (neg_lt_neg hone) ht.1, lt_of_le_of_lt ht.2 hone⟩
+
+theorem SpatialNeck.centralSlice_eq_range
+    (neck : SpatialNeck g eps x) :
+    neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)) =
+      Set.range (fun c : Sphere 2 => neck.map (c, (0 : ℝ))) := by
+  ext w
+  constructor
+  · rintro ⟨q, hq, rfl⟩
+    have hq2 : q.2 = 0 := Set.mem_singleton_iff.mp hq.2
+    refine ⟨q.1, ?_⟩
+    rw [← hq2]
+  · rintro ⟨c, rfl⟩
+    exact ⟨(c, 0), ⟨trivial, rfl⟩, rfl⟩
+
+theorem SpatialNeck.mem_source (nk : SpatialNeck g eta v) (θ : Sphere 2) {t : ℝ}
+    (ht : |t| < eta⁻¹) : ((θ, t) : Cylinder) ∈ nk.map.source :=
+  nk.domain ⟨mem_univ _, abs_lt.mp ht⟩
+
+theorem SpatialNeck.map_inj (nk : SpatialNeck g eta v) {z w : Cylinder}
+    (hz : z ∈ nk.map.source) (hw : w ∈ nk.map.source) (h : nk.map z = nk.map w) : z = w :=
+  nk.map.toPartialEquiv.injOn hz hw h
+
+end DifferentialGeometry.Geometry.Neck
