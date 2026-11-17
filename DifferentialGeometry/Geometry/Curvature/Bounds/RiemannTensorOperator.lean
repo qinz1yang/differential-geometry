@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 public import DifferentialGeometry.Geometry.Comparison.Volume.Radial.Gronwall
+public import DifferentialGeometry.Analysis.Multilinear.Norm.HilbertSchmidt
 
 @[expose] public section
 
@@ -250,5 +251,80 @@ theorem riemannOp_normSq_le_of_rmNormSq_le (g : SmoothRiemannianMetric I M) (z :
     (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right h
       (DifferentialGeometry.metric_inner_self_nonneg g z a)) (DifferentialGeometry.metric_inner_self_nonneg g z b))
     (DifferentialGeometry.metric_inner_self_nonneg g z c))
+
+end DifferentialGeometry.Geometry.Curvature
+
+namespace DifferentialGeometry.Geometry.Curvature
+
+open scoped BigOperators _root_.Manifold ContDiff
+
+open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E]
+variable [CompleteSpace E]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [T2Space M] [IsManifold I 1 M]
+
+
+theorem normSq0S_metricRm04At_le_of_riemannOp_norm_le
+    (g : SmoothRiemannianMetric I M) (z : M) {C : ℝ} (hC : 0 ≤ C)
+    (h : ∀ a b c : TangentSpace I z,
+      Real.sqrt (g.inner z (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) z a b c)
+          (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) z a b c)) ≤
+        C * Real.sqrt (g.inner z a a) * Real.sqrt (g.inner z b b) *
+          Real.sqrt (g.inner z c c)) :
+    normSq0S (I := I) g z 4 (metricRm04At (I := I) g z) ≤
+      (Module.finrank ℝ E : ℝ) ^ 4 * C ^ 2 := by
+  let _ : CompleteSpace E := inferInstance
+  classical
+  have hC' : 0 ≤ C := hC
+  obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) g z
+  have hinv : MetricInverseInBasis (I := I) g z basis
+      (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I z)))) :=
+    metricInverseInBasis_of_orthonormal (I := I) g basis hON
+  have hbound : ∀ v : Fin 4 → TangentSpace I z,
+      |metricRm04At (I := I) g z v| ≤
+        C * ∏ k, Real.sqrt (g.inner z (v k) (v k)) := by
+    intro v
+    have heq : metricRm04At (I := I) g z v =
+        g.inner z (v 3)
+          (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) z (v 0) (v 1) (v 2)) := by
+      erw [← DifferentialGeometry.CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp (I := I) g z
+        (v 0) (v 1) (v 2) (v 3)]
+      change metricRm04At (I := I) g z v =
+        metricRm04At (I := I) g z (vec4 (v 0) (v 1) (v 2) (v 3))
+      congr 1
+      funext a
+      fin_cases a <;> rfl
+    calc
+      |metricRm04At (I := I) g z v|
+          = |g.inner z (v 3)
+              (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) z (v 0) (v 1) (v 2))| := by
+            rw [heq]
+      _ ≤ Real.sqrt (g.inner z (v 3) (v 3)) *
+            Real.sqrt (g.inner z
+              (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) z (v 0) (v 1) (v 2))
+              (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) z (v 0) (v 1) (v 2))) :=
+            Riemannian.abs_inner_le_sqrt_mul_sqrt (I := I) g z _ _
+      _ ≤ Real.sqrt (g.inner z (v 3) (v 3)) *
+            (C * Real.sqrt (g.inner z (v 0) (v 0)) *
+              Real.sqrt (g.inner z (v 1) (v 1)) *
+              Real.sqrt (g.inner z (v 2) (v 2))) :=
+            mul_le_mul_of_nonneg_left (h (v 0) (v 1) (v 2))
+              (Real.sqrt_nonneg _)
+      _ = C * ∏ k : Fin 4, Real.sqrt (g.inner z (v k) (v k)) := by
+            rw [Fin.prod_univ_four]
+            ring
+  have hsum := DifferentialGeometry.Tensor.sum_sq_basisEval_le_of_apply_le_of_orthonormal
+    (E := TangentSpace I z) (ι := Fin (Module.finrank ℝ (TangentSpace I z)))
+    basis (g.inner z) hON (metricRm04At (I := I) g z) hbound
+  rw [normSq0S_identity_eq_sum_sq (I := I) g z 4 basis hinv
+    (metricRm04At (I := I) g z)]
+  refine le_trans hsum ?_
+  have hfr : Module.finrank ℝ (TangentSpace I z) = Module.finrank ℝ E := rfl
+  simp [hfr]
 
 end DifferentialGeometry.Geometry.Curvature

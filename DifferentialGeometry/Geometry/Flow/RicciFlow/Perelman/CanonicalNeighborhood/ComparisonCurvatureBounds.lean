@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.GoodPointDerivatives
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedWitnessTransport
 
 @[expose] public section
@@ -83,7 +84,7 @@ theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonO
   have hCop0 : 0 ≤ Cop := mul_nonneg (sq_nonneg _)
     (add_nonneg (witnessRiemannC_nonneg heps heps1) (Real.sqrt_nonneg _))
   have hCople : Cop ≤ 10 + 2 * K := comparison_constant_le heps heps4 hK
-  have hpull := rmNormSq_le_of_riemannOp_norm_le (witnessPullbackMetric F g s) y' hCop0 hT2
+  have hpull := DifferentialGeometry.Geometry.Curvature.normSq0S_metricRm04At_le_of_riemannOp_norm_le (witnessPullbackMetric F g s) y' hCop0 hT2
   have hnat : normSq0S (witnessPullbackMetric F g s) y' 4
       (metricRm04At (witnessPullbackMetric F g s) y') =
       normSq0S (g s) (F y) 4 (metricRm04At (g s) (F y)) := by

@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightGeometry
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedOriginalMap
-public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Fermat
 
 @[expose] public section
 
@@ -19,22 +18,6 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialG
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
-
-section Fermat
-
-variable {W : CompactCarrier.{u}}
-
-theorem mfderiv_eq_zero_of_isLocalMax {f : W.Carrier → ℝ} {x : W.Carrier}
-    (hx : W.model.IsInteriorPoint x) (hf : IsLocalMax f x) :
-    mfderiv W.model 𝓘(ℝ, ℝ) f x = 0 := by
-  exact DifferentialGeometry.Geometry.Manifold.mfderiv_eq_zero_of_isLocalMax (I := W.model) hx hf
-
-theorem exists_gt_of_mfderiv_ne_zero {f : W.Carrier → ℝ} {x : W.Carrier}
-    (hx : W.model.IsInteriorPoint x) (hf : mfderiv W.model 𝓘(ℝ, ℝ) f x ≠ 0)
-    {U : Set W.Carrier} (hU : U ∈ 𝓝 x) : ∃ y ∈ U, f x < f y := by
-  exact DifferentialGeometry.Geometry.Manifold.exists_gt_of_mfderiv_ne_zero (I := W.model) hx hf hU
-
-end Fermat
 
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
   {A : ℝ → ℝ} {w₀ ε : ℝ}

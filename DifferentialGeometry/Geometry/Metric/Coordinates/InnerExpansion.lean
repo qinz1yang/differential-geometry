@@ -164,6 +164,18 @@ theorem inner_self_eq_sum_sq (g : SmoothRiemannianMetric I M) (x : M)
   conv_lhs => rw [expand_orthonormal g x hcard v hON u]
   exact inner_sum_orthonormal g x v hON _
 
+
+omit [FiniteDimensional ℝ E] in
+theorem inner_orthogonal_proj_add_smul_unit
+    (g : SmoothRiemannianMetric I M) (p : M)
+    (V T : TangentSpace I p) (alpha : ℝ) (hT : g.inner p T T = 1) :
+    (V + alpha • T) - g.inner p (V + alpha • T) T • T =
+      V - g.inner p V T • T := by
+  have hinner : g.inner p (V + alpha • T) T = g.inner p V T + alpha := by
+    simp [map_add, map_smul, hT]
+  rw [hinner, add_smul]
+  abel
+
 end Riemannian
 end Geometry
 end DifferentialGeometry

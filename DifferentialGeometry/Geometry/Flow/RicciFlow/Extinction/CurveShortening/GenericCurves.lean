@@ -6,6 +6,7 @@ public import DifferentialGeometry.Topology.LoopSpace.ContractibleLoopPerturbati
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LeastAreaConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LoopFamilyExtension
 public import DifferentialGeometry.Topology.LoopSpace.GenericApproximation
+public import DifferentialGeometry.Topology.Homotopy.LoopModel
 
 @[expose] public section
 
@@ -60,7 +61,7 @@ theorem loopFamily_spacetimeMap_injOn_of_embeddedOffFinset (γ : ℝ → Continu
       Set.InjOn (fun p : ℝ × Surgery.Topology.Circle => (p.1, γ p.1 p.2))
         ((J \ ↑exceptional) ×ˢ univ) :=
   let ⟨exceptional, hexc⟩ := hemb
-  ⟨exceptional, loopFamily_spacetimeMap_injective γ (J := J \ ↑exceptional)
+  ⟨exceptional, continuousFreeLoop_spacetimeMap_injOn γ (J := J \ ↑exceptional)
     (fun t ht => hexc t ht.1 ht.2)⟩
 
 variable [hBoundary : I.Boundaryless] [hT2 : T2Space M]

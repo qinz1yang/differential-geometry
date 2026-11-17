@@ -10,6 +10,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ClassWidth
 public import DifferentialGeometry.Analysis.Calculus.DiniComparison
 public import DifferentialGeometry.Analysis.ODE.Gronwall.ExponentialComparison
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.CompactIntegral
 
 @[expose] public section
 
@@ -444,28 +445,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem continuousOn_intervalIntegral_of_continuousOn_rectangle {f : ℝ → ℝ → ℝ} {a b : ℝ}
-    (hab : a ≤ b)
-    (h : ContinuousOn (fun p : ℝ × ℝ => f p.1 p.2) (Icc (0 : ℝ) 1 ×ˢ Icc a b)) :
-    ContinuousOn (fun t : ℝ => ∫ x in (0 : ℝ)..1, f x t) (Icc a b) := by
-  have hproj : Continuous (fun p : ℝ × ℝ =>
-      ((max 0 (min p.2 1), max a (min p.1 b)) : ℝ × ℝ)) := by fun_prop
-  have hmaps : ∀ p : ℝ × ℝ,
-      ((max 0 (min p.2 1), max a (min p.1 b)) : ℝ × ℝ) ∈ Icc (0 : ℝ) 1 ×ˢ Icc a b := by
-    rintro ⟨u, v⟩
-    exact ⟨⟨le_max_left _ _, max_le zero_le_one (min_le_right _ _)⟩,
-      ⟨le_max_left _ _, max_le hab (min_le_right _ _)⟩⟩
-  have hcont : Continuous
-      (Function.uncurry fun s u => f (max 0 (min u 1)) (max a (min s b))) :=
-    h.comp_continuous hproj hmaps
-  have hc := intervalIntegral.continuous_parametric_intervalIntegral_of_continuous'
-    (μ := volume) (f := fun s u => f (max 0 (min u 1)) (max a (min s b))) hcont 0 1
-  refine hc.continuousOn.congr fun t ht => intervalIntegral.integral_congr fun x hx => ?_
-  rw [uIcc_of_le zero_le_one] at hx
-  have hx1 : max 0 (min x 1) = x := by rw [min_eq_left hx.2, max_eq_right hx.1]
-  have ht1 : max a (min t b) = t := by rw [min_eq_left ht.2, max_eq_right ht.1]
-  simp only [hx1, ht1]
-
 namespace CurveMap
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
@@ -479,16 +458,6 @@ theorem unitTangent_inner_self (c : CurveMap M)
   simp only [unitTangent, map_smul, smul_apply, smul_eq_mul]
   rw [← hsquare]
   field_simp [ne_of_gt hs]
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-theorem normal_component_add_tangent (g : SmoothRiemannianMetric I M) (p : M)
-    (V T : TangentSpace I p) (alpha : ℝ) (hT : g.inner p T T = 1) :
-    (V + alpha • T) - g.inner p (V + alpha • T) T • T =
-      V - g.inner p V T • T := by
-  have hinner : g.inner p (V + alpha • T) T = g.inner p V T + alpha := by
-    simp [map_add, map_smul, hT]
-  rw [hinner, add_smul]
-  abel
 
 def normalVelocityError (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
     (J : Set ℝ) : c.Field (I := I) := fun x t =>
@@ -555,20 +524,6 @@ theorem loopFamilyLeastArea_eq_regularLeastAreaSlice
     (hctr : ∀ t ∈ J, IsContractibleLoop (γ t)) (t : ℝ) (ht : t ∈ J) :
     loopFamilyLeastArea g γ t =
       Geometry.Measure.Area.FreeLoop.regularLeastArea (g t) ⟨regularLoopSlice γ hγ t ht, hctr t ht⟩ := rfl
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] hBoundary hT2 hCompact hNonempty in
-theorem loopFamily_spacetimeMap_injective
-    (γ : ℝ → ContinuousFreeLoop M) {J : Set ℝ}
-    (hemb : ∀ t ∈ J, Topology.IsEmbedding (γ t)) :
-    Set.InjOn (fun p : ℝ × Surgery.Topology.Circle => (p.1, γ p.1 p.2))
-      (J ×ˢ univ) := by
-  intro p hp p' hp' h
-  obtain ⟨t, z⟩ := p
-  obtain ⟨t', z'⟩ := p'
-  have htt : t = t' := congrArg Prod.fst h
-  have hz : γ t z = γ t' z' := congrArg Prod.snd h
-  have hz' : γ t z = γ t z' := by rw [← htt] at hz; exact hz
-  exact Prod.ext htt ((hemb t (Set.mem_prod.mp hp).1).injective hz')
 
 variable [SigmaCompactSpace M]
 variable {D : RealTimeInterval} {a b : ℝ}
@@ -655,8 +610,27 @@ theorem rfs_csf_area_error (B : RicciBackground (I := I) (M := M) D a b)
         ∀ t ∈ Icc a b, c.areaError B.family.metric (Icc a b) t = 0 := by
   let _ := hc
   let _ := hi
-  refine ⟨continuousOn_intervalIntegral_of_continuousOn_rectangle B.lt.le ?_, ?_⟩
-  · simpa only [CurveMap.areaError, CurveMap.integral] using hintegrand
+  refine ⟨?_, ?_⟩
+  · refine (DifferentialGeometry.Integral.Measure.continuousOn_intervalIntegral_of_continuousOn_compact
+      (P := ℝ) (W := ℝ) (K := Icc a b) (a := 0) (b := 1)
+      (f := fun t x =>
+        Real.sqrt (c.normSq B.family.metric
+            (c.normalVelocityError B.family.metric (Icc a b)) x t) *
+          c.speed B.family.metric x t)
+      isCompact_Icc (by norm_num : (0 : ℝ) ≤ 1)
+      (ContinuousOn.comp
+        (g := fun p : ℝ × ℝ =>
+          Real.sqrt (c.normSq B.family.metric
+              (c.normalVelocityError B.family.metric (Icc a b)) p.1 p.2) *
+            c.speed B.family.metric p.1 p.2)
+        (t := Icc (0 : ℝ) 1 ×ˢ Icc a b)
+        (f := fun p : ℝ × ℝ => (p.2, p.1))
+        (s := Icc a b ×ˢ Icc 0 1)
+        hintegrand
+        (continuous_swap.continuousOn.mono (subset_univ _))
+        (fun p hp => ⟨hp.2, hp.1⟩))).congr ?_
+    intro t ht
+    simp only [CurveMap.areaError, CurveMap.integral]
   · intro α hg t ht
     have hW : ∀ x, c.normalVelocityError B.family.metric (Icc a b) x t = 0 := by
       intro x
@@ -678,6 +652,7 @@ theorem continuousOn_areaError_of_smoothOn_curvatureVector {D : RealTimeInterval
     (hκ : CurveMap.Field.SmoothOn (I := I) (c.curvatureVector g) J)
     (hab : a < b) (hJab : Icc a b ⊆ J) :
     ContinuousOn (fun t => c.areaError g J t) (Icc a b) := by
+  have _ : a < b := hab
   have hv : CurveMap.Field.SmoothOn (I := I) (c.velocity (I := I) J) J :=
     CurveMap.Field.smoothOn_velocity c hc hJuniq
   have hW : CurveMap.Field.SmoothOn (I := I)
@@ -716,8 +691,23 @@ theorem continuousOn_areaError_of_smoothOn_curvatureVector {D : RealTimeInterval
       Real.sqrt (c.normSq g (c.normalVelocityError g J) p.1 p.2) * c.speed g p.1 p.2)
       (Icc (0 : ℝ) 1 ×ˢ Icc a b) :=
     hint.mono (Set.prod_mono (subset_univ _) hJab)
-  simpa only [CurveMap.areaError, CurveMap.integral] using
-    continuousOn_intervalIntegral_of_continuousOn_rectangle hab.le hrect
+  refine (DifferentialGeometry.Integral.Measure.continuousOn_intervalIntegral_of_continuousOn_compact
+    (P := ℝ) (W := ℝ) (K := Icc a b) (a := 0) (b := 1)
+    (f := fun t x =>
+      Real.sqrt (c.normSq g (c.normalVelocityError g J) x t) * c.speed g x t)
+    isCompact_Icc (by norm_num : (0 : ℝ) ≤ 1)
+    (ContinuousOn.comp
+      (g := fun p : ℝ × ℝ =>
+        Real.sqrt (c.normSq g (c.normalVelocityError g J) p.1 p.2) * c.speed g p.1 p.2)
+      (t := Icc (0 : ℝ) 1 ×ˢ Icc a b)
+      (f := fun p : ℝ × ℝ => (p.2, p.1))
+      (s := Icc a b ×ˢ Icc 0 1)
+      hrect
+      (continuous_swap.continuousOn.mono (subset_univ _))
+      (fun p hp => ⟨hp.2, hp.1⟩))).congr ?_
+  intro t ht
+  simp only [CurveMap.areaError, CurveMap.integral]
+
 
 omit hBoundary hNonempty [SigmaCompactSpace M] in
 theorem rfs_csf_slope_le_of_window_comparison (B : RicciBackground (I := I) (M := M) D a b)

@@ -120,6 +120,19 @@ def sphereFamilyUncurry (Γ : SphereFamily Q) : C(Sphere 2 × Topology.Circle, Q
 @[simp] theorem sphereFamilyUncurry_apply (Γ : SphereFamily Q) (p : Sphere 2) (z : Topology.Circle) :
     sphereFamilyUncurry Γ (p, z) = Γ p z := rfl
 
+theorem continuousFreeLoop_spacetimeMap_injOn {Q : Type*} [TopologicalSpace Q]
+    (γ : ℝ → ContinuousFreeLoop Q) {J : Set ℝ}
+    (hemb : ∀ t ∈ J, _root_.Topology.IsEmbedding (γ t)) :
+    Set.InjOn (fun p : ℝ × _ => (p.1, γ p.1 p.2)) (J ×ˢ Set.univ) := by
+  intro p hp p' hp' h
+  obtain ⟨t, z⟩ := p
+  obtain ⟨t', z'⟩ := p'
+  have htt : t = t' := congrArg Prod.fst h
+  have hz : γ t z = γ t' z' := congrArg Prod.snd h
+  have hz' : γ t z = γ t z' := by rw [← htt] at hz; exact hz
+  exact Prod.ext htt ((hemb t (Set.mem_prod.mp hp).1).injective hz')
+
+
 end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology

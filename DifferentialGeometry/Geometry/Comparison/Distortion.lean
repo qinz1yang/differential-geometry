@@ -30,6 +30,20 @@ theorem half_le_three_mul_of_equilateral {X : Type*} [PseudoMetricSpace X]
       abs_of_nonneg (sub_nonneg.mpr c), abs_of_nonpos (sub_nonpos.mpr c)] at e₁₂ e₁₃ e₂₃ <;>
     linarith [e₁₂.1, e₁₂.2, e₁₃.1, e₁₃.2, e₂₃.1, e₂₃.2]
 
+theorem not_exists_small_distortion_of_equilateral {X : Type*} [PseudoMetricSpace X]
+    {y₁ y₂ y₃ : X} (h₁₂ : dist y₁ y₂ = 1 / 2) (h₁₃ : dist y₁ y₃ = 1 / 2)
+    (h₂₃ : dist y₂ y₃ = 1 / 2) :
+    ¬ ∃ (q : X → ℝ) (δ : ℝ), δ < 1 / 6 ∧ |dist (q y₁) (q y₂) - dist y₁ y₂| ≤ δ ∧
+      |dist (q y₁) (q y₃) - dist y₁ y₃| ≤ δ ∧ |dist (q y₂) (q y₃) - dist y₂ y₃| ≤ δ := by
+  rintro ⟨q, δ, hδ, d₁₂, d₁₃, d₂₃⟩
+  have hside : (1 / 2 : ℝ) ≤ 3 * δ := by
+    apply DifferentialGeometry.Geometry.half_le_three_mul_of_equilateral
+      (s := 1 / 2) h₁₂ h₁₃ h₂₃
+    · simpa only [h₁₂] using d₁₂
+    · simpa only [h₁₃] using d₁₃
+    · simpa only [h₂₃] using d₂₃
+  linarith
+
 variable {Z : Type*} [PseudoMetricSpace Z]
 
 theorem dist_le_three_mul_of_level {z₀ x y : Z} {q : Z → ℝ} {δ ρ : ℝ} (hq0 : q z₀ = 0)

@@ -216,4 +216,14 @@ theorem vertical_of_dist_add_dist_le {Z : Type*} [MetricSpace Z] {t ℓ : ℝ} {
     exact dist_eq_zero.mp (pow_eq_zero_iff two_ne_zero |>.mp hzero)
   exact ⟨hsnd, ⟨hx0, hy0⟩, hd1eq⟩
 
+
+theorem eq_vertical_midpoint {Z : Type*} [MetricSpace Z] {t ℓ : ℝ} {z : Z}
+    {m : WithLp 2 (ℝ × Z)} (h₁ : dist (WithLp.toLp 2 (t, z)) m = ℓ / 2)
+    (h₂ : dist m (WithLp.toLp 2 (t + ℓ, z)) = ℓ / 2) : m = WithLp.toLp 2 (t + ℓ / 2, z) := by
+  obtain ⟨hsnd, -, hdist⟩ := vertical_of_dist_add_dist_le (t := t) (ℓ := ℓ) (z := z) (m := m)
+    (by linarith)
+  rw [← WithLp.toLp_ofLp (p := 2) m]
+  congr 1
+  exact Prod.ext (show m.fst = t + ℓ / 2 by linarith) hsnd
+
 end DifferentialGeometry.Geometry

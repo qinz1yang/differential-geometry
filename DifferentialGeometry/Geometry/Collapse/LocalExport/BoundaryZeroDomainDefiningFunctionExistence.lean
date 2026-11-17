@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCuspFrontier
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainDefiningFunctionRegularity
+public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Fermat
 
 @[expose] public section
 
@@ -145,8 +146,8 @@ theorem frontier_actualZeroDomain (k : S.ZeroIdx) {F : W.Carrier → ℝ}
     have hx0 : F x = 0 := hx
     refine ⟨le_of_eq hx0, fun hint => ?_⟩
     have hxf : x ∈ C.toChain.actualZeroFace k := by rw [hface]; exact hx
-    obtain ⟨y, hy1, hy2⟩ := exists_gt_of_mfderiv_ne_zero
-      (C.isInteriorPoint_of_mem_actualZeroFace k hxf) (hreg x hx0)
+    obtain ⟨y, hy1, hy2⟩ := DifferentialGeometry.Geometry.Manifold.exists_gt_of_mfderiv_ne_zero
+      (I := W.model) (C.isInteriorPoint_of_mem_actualZeroFace k hxf) (hreg x hx0)
       (isOpen_interior.mem_nhds hint)
     have hyc : y ∈ {p | F p ≤ 0} := interior_subset hy1
     have hyc' : F y ≤ 0 := hyc

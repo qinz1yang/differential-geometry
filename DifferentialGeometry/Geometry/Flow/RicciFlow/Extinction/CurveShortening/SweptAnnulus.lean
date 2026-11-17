@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.MetricComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SlopeEstimateReduction
 public import DifferentialGeometry.Geometry.Metric.CompactConvexSourceLipschitz
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.CompactIntegral
 
 @[expose] public section
 
@@ -319,9 +320,17 @@ private theorem CurveMap.annulusArea_sweptAnnulus_le_of_lt
       ((volume.restrict (Icc (0 : ℝ) 1)).prod (volume.restrict (Icc (0 : ℝ) 1))) := by
     rw [Measure.prod_restrict]
     exact Analysis.integrable_unitSquare_coordinates hf
-  have hS : ContinuousOn (fun v => c.sweptDensity B.family.metric (Icc a b) v) (Icc a b) :=
-    continuousOn_intervalIntegral_of_continuousOn_rectangle B.lt.le
-      (hq.mono (Set.prod_mono (subset_univ _) Subset.rfl))
+  have hS : ContinuousOn (fun v => c.sweptDensity B.family.metric (Icc a b) v) (Icc a b) := by
+    refine (DifferentialGeometry.Integral.Measure.continuousOn_intervalIntegral_of_continuousOn_compact
+      (P := ℝ) (W := ℝ) (K := Icc a b) (a := 0) (b := 1)
+      (f := fun t x => q (x, t)) isCompact_Icc (by norm_num : (0 : ℝ) ≤ 1)
+      (ContinuousOn.comp (g := q) (t := univ ×ˢ Icc a b)
+        (f := fun p : ℝ × ℝ => (p.2, p.1)) (s := Icc a b ×ˢ Icc 0 1)
+        hq (continuous_swap.continuousOn.mono (subset_univ _))
+        (fun p hp => ⟨mem_univ _, hp.1⟩))).congr ?_
+    intro t ht
+    simp only [CurveMap.sweptDensity]
+    dsimp only [q]
   have hR : ContinuousOn (fun v => (C * (t - s)) *
       c.sweptDensity B.family.metric (Icc a b) (tau v)) (Icc (0 : ℝ) 1) :=
     continuousOn_const.mul (hS.comp (by fun_prop) htaumem)

@@ -24,6 +24,10 @@ theorem smoothTransition_half : Real.smoothTransition (1 / 2) = 1 / 2 := by
   field_simp
   ring
 
+theorem hasDerivAt_smoothTransition (x : ℝ) :
+    HasDerivAt Real.smoothTransition (deriv Real.smoothTransition x) x :=
+  ((Real.smoothTransition.contDiff (n := 1)).differentiable one_ne_zero).differentiableAt.hasDerivAt
+
 noncomputable def twoCenterProfile (R t : ℝ) : ℝ :=
   Real.smoothTransition ((3 / 2 * R - t) / R)
 

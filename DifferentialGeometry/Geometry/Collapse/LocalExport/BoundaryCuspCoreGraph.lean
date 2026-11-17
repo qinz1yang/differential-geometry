@@ -4,6 +4,9 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCor
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreLevel
 public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+public import DifferentialGeometry.Analysis.Calculus.BumpFunction.TwoCenter
+public import DifferentialGeometry.Analysis.Calculus.CutoffExtension
+public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Fermat
 
 @[expose] public section
 
@@ -53,23 +56,6 @@ theorem mvfderiv_ne_zero_iff {f : M → ℝ} {x : M} :
     ext v
     exact congrArg (fun L => L v) h0
 
-theorem contMDiff_indicator_of_eq_zero {O T : Set M} {f : M → ℝ} (hO : IsOpen O)
-    (hT : IsClosed T) (hTO : T ⊆ O) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
-    (hzero : ∀ x ∈ O, x ∉ T → f x = 0) : ContMDiff I 𝓘(ℝ, ℝ) ∞ (O.indicator f) := by
-  have hsupp : tsupport (O.indicator f) ⊆ T := by
-    apply closure_minimal _ hT
-    intro x hx
-    by_contra hxT
-    by_cases hxO : x ∈ O
-    · exact hx (by rw [indicator_of_mem hxO]; exact hzero x hxO hxT)
-    · exact hx (indicator_of_notMem hxO _)
-  apply contMDiff_of_tsupport
-  intro x hx
-  have hxO : x ∈ O := hTO (hsupp hx)
-  apply (hf x).congr_of_eventuallyEq
-  filter_upwards [hO.mem_nhds hxO] with y hy
-  exact indicator_of_mem hy _
-
 end Helpers
 
 section Cutoff
@@ -112,17 +98,13 @@ theorem coreCutoff_mem_strip {t : ℝ} (h : coreCutoff t ≠ 0) :
   · by_contra h'
     exact h (coreCutoff_eq_zero_of_ge (not_lt.mp h'))
 
-theorem hasDerivAt_smoothTransition (x : ℝ) :
-    HasDerivAt Real.smoothTransition (deriv Real.smoothTransition x) x :=
-  ((Real.smoothTransition.contDiff (n := 1)).differentiable one_ne_zero).differentiableAt.hasDerivAt
-
 theorem abs_deriv_coreCutoff_le (t : ℝ) : |deriv coreCutoff t| ≤ 80 := by
   have h1 : HasDerivAt (fun t => Real.smoothTransition (t - 77 / 2))
       (deriv Real.smoothTransition (t - 77 / 2)) t :=
-    HasDerivAt.comp_sub_const t (77 / 2) (hasDerivAt_smoothTransition (t - 77 / 2))
+    HasDerivAt.comp_sub_const t (77 / 2) (DifferentialGeometry.Analysis.hasDerivAt_smoothTransition (t - 77 / 2))
   have h2 : HasDerivAt (fun t => Real.smoothTransition (83 / 2 - t))
       (-deriv Real.smoothTransition (83 / 2 - t)) t :=
-    HasDerivAt.comp_const_sub (83 / 2) t (hasDerivAt_smoothTransition (83 / 2 - t))
+    HasDerivAt.comp_const_sub (83 / 2) t (DifferentialGeometry.Analysis.hasDerivAt_smoothTransition (83 / 2 - t))
   have hd : deriv coreCutoff t = deriv Real.smoothTransition (t - 77 / 2) *
       Real.smoothTransition (83 / 2 - t) + Real.smoothTransition (t - 77 / 2) *
         (-deriv Real.smoothTransition (83 / 2 - t)) := (h1.mul h2).deriv
@@ -643,8 +625,8 @@ theorem frontier_cuspCore (hε : ε ≤ 1 / 1000) {u v : Fin P.cusp.count → W.
     have hreg := P.mfderiv_coreLevel_ne_zero b hε hu hc₃ hR (fun y _ => (hBI y).1) hBD
       (le_of_eq hx40)
     refine ⟨subset_closure (le_of_eq hx40), fun hI => ?_⟩
-    obtain ⟨y, hy, hgt⟩ := exists_gt_of_mfderiv_ne_zero hint hreg
-      (mem_interior_iff_mem_nhds.mp hI)
+    obtain ⟨y, hy, hgt⟩ := DifferentialGeometry.Geometry.Manifold.exists_gt_of_mfderiv_ne_zero
+      (I := W.model) hint hreg (mem_interior_iff_mem_nhds.mp hI)
     change P.coreLevel b (u b) y ≤ 40 at hy
     linarith
 

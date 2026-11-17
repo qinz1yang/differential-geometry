@@ -3,6 +3,7 @@ module
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.Basic
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceSupport
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.CompactIntegral
 
 @[expose] public section
 
@@ -116,9 +117,26 @@ theorem continuousOn_sweptDensity (B : RicciBackground (I := I) (M := M) D a b)
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b)) :
     ContinuousOn (fun t => (curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) t)
       (Icc a b) := by
-  exact continuousOn_intervalIntegral_of_continuousOn_rectangle B.lt.le
-    (((curveOfLoopFamily γ).continuousOn_sweptIntegrand B hγ).mono
-      (Set.prod_mono (subset_univ _) subset_rfl))
+  refine (DifferentialGeometry.Integral.Measure.continuousOn_intervalIntegral_of_continuousOn_compact
+    (P := ℝ) (W := ℝ) (K := Icc a b) (a := 0) (b := 1)
+    (f := fun t x =>
+      Real.sqrt ((curveOfLoopFamily γ).normSq B.family.metric
+          ((curveOfLoopFamily γ).velocity (I := I) (Icc a b)) x t) *
+        (curveOfLoopFamily γ).speed B.family.metric x t)
+    isCompact_Icc (by norm_num : (0 : ℝ) ≤ 1)
+    (ContinuousOn.comp
+      (g := fun p : ℝ × ℝ =>
+        Real.sqrt ((curveOfLoopFamily γ).normSq B.family.metric
+            ((curveOfLoopFamily γ).velocity (I := I) (Icc a b)) p.1 p.2) *
+          (curveOfLoopFamily γ).speed B.family.metric p.1 p.2)
+      (t := univ ×ˢ Icc a b)
+      (f := fun p : ℝ × ℝ => (p.2, p.1))
+      (s := Icc a b ×ˢ Icc 0 1)
+      ((curveOfLoopFamily γ).continuousOn_sweptIntegrand B hγ)
+      (continuous_swap.continuousOn.mono (subset_univ _))
+      (fun p hp => ⟨mem_univ _, hp.1⟩))).congr ?_
+  intro t ht
+  simp only [CurveMap.sweptDensity]
 
 end
 

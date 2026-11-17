@@ -70,4 +70,28 @@ theorem exists_contMDiff_regularLevel_extension {E H M : Type*}
     rw [(hFK x hxU hfx).mfderiv_eq]
     exact hreg x hxU ((hFeqK x hxU hfx).symm.trans hx)
 
+section
+
+variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
+
+theorem contMDiff_indicator_of_eq_zero {O T : Set M} {f : M → ℝ} (hO : IsOpen O)
+    (hT : IsClosed T) (hTO : T ⊆ O) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
+    (hzero : ∀ x ∈ O, x ∉ T → f x = 0) : ContMDiff I 𝓘(ℝ, ℝ) ∞ (O.indicator f) := by
+  have hsupp : tsupport (O.indicator f) ⊆ T := by
+    apply closure_minimal _ hT
+    intro x hx
+    by_contra hxT
+    by_cases hxO : x ∈ O
+    · exact hx (by rw [indicator_of_mem hxO]; exact hzero x hxO hxT)
+    · exact hx (indicator_of_notMem hxO _)
+  apply contMDiff_of_tsupport
+  intro x hx
+  have hxO : x ∈ O := hTO (hsupp hx)
+  apply (hf x).congr_of_eventuallyEq
+  filter_upwards [hO.mem_nhds hxO] with y hy
+  exact indicator_of_mem hy _
+
+end
+
 end DifferentialGeometry.Analysis

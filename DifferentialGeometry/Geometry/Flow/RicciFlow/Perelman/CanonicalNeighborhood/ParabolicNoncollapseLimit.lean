@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.VolumeTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedWitnessTransport
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
 public import DifferentialGeometry.Geometry.Comparison.BallCapture
 
 @[expose] public section
@@ -95,7 +96,7 @@ theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonO
       (by norm_num : (0 : ℝ) ≤ 100 / 81)
     change witnessLambda eps ^ 2 * (witnessRiemannC eps + Real.sqrt (K ^ 2)) ≤ 2 * K
     nlinarith
-  have hpull := rmNormSq_le_of_riemannOp_norm_le (witnessPullbackMetric F g s) y' hCop0 hT2
+  have hpull := DifferentialGeometry.Geometry.Curvature.normSq0S_metricRm04At_le_of_riemannOp_norm_le (witnessPullbackMetric F g s) y' hCop0 hT2
   have hnat : normSq0S (witnessPullbackMetric F g s) y' 4
       (metricRm04At (witnessPullbackMetric F g s) y') =
       normSq0S (g s) (F y) 4 (metricRm04At (g s) (F y)) := by
