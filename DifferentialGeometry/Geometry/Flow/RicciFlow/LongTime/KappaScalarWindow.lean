@@ -339,24 +339,10 @@ theorem KappaScalarWindow.mono {θ₀ θ₁ : ℝ} (hθ : θ₀ ≤ θ₁) (h : 
   exact ⟨h1, fun x hx v' hv' hle => h2 x hx v' hv' (by linarith),
     fun τ hτ => h3 τ (by linarith)⟩
 
-theorem tendsto_coneScale_window {qk Qb d : ℕ → ℝ} {θa : ℝ} (hθa : 0 < θa)
-    (hqk : Tendsto qk atTop atTop) (hQd : ∀ m, θa ≤ Qb m * d m) :
-    Tendsto (fun m => qk m * Qb m * d m) atTop atTop := by
-  refine tendsto_atTop_mono' atTop ?_ (hqk.atTop_mul_const hθa)
-  filter_upwards [hqk.eventually_ge_atTop 0] with m hm
-  rw [mul_assoc]
-  exact mul_le_mul_of_nonneg_left (hQd m) hm
-
 theorem buffer_time_mono {tf s θ θ' Q : ℝ} (hQ : 0 < Q) (hθ' : θ' ≤ θ)
     (h : tf ≤ s - θ / Q) : tf ≤ s - θ' / Q := by
   have := div_le_div_of_nonneg_right hθ' hQ.le
   linarith
-
-theorem exists_buffer_le {P : ℝ → Prop} (hP : ∀ θ θ', 0 < θ' → θ' ≤ θ → P θ → P θ')
-    (h : ∃ θ, 0 < θ ∧ P θ) {θa : ℝ} (hθa : 0 < θa) : ∃ θ, 0 < θ ∧ θ ≤ θa ∧ P θ := by
-  obtain ⟨θ, hθ, hPθ⟩ := h
-  exact ⟨min θ θa, lt_min hθ hθa, min_le_right _ _,
-    hP θ _ (lt_min hθ hθa) (min_le_left _ _) hPθ⟩
 
 theorem window_depth_eq {R t θ : ℝ} (hR : 0 < R) : R * (t - (t - θ / R)) = θ := by
   rw [sub_sub_cancel]

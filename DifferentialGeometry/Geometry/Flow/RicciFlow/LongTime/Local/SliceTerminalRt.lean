@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
+public import DifferentialGeometry.Analysis.Asymptotics.WindowBounds
 
 @[expose] public section
 
@@ -9,19 +10,11 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
+open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
-theorem tendsto_mul_time_of_window {t R a : ℕ → ℝ} (ha : ∀ n, 0 ≤ a n) (hR : ∀ n, 0 < R n)
-    (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, a n ≤ t n - T / R n) :
-    Tendsto (fun n => R n * t n) atTop atTop := by
-  refine tendsto_atTop.mpr fun b => ?_
-  filter_upwards [hwin (max b 1) (lt_max_of_lt_right one_pos)] with n hn
-  have h1 : max b 1 / R n ≤ t n := by linarith [ha n]
-  have h2 : max b 1 ≤ t n * R n := (div_le_iff₀ (hR n)).mp h1
-  exact (le_max_left b 1).trans (by rw [mul_comm]; exact h2)
 
 theorem tendsto_scalar_mul_time_of_window {Kh : ℕ → ObservedHistory.{u}}
     {σ aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon} {t R X : ℕ → ℝ}

@@ -24,18 +24,6 @@ theorem eventually_window_of_margin {t s r Q : ℕ → ℝ} (hQ : ∀ᶠ n in at
   (DifferentialGeometry.Analysis.tendsto_mul_margin_atTop_iff_forall_window
     (l := atTop) (t := t) (s := s) (r := r) (Q := Q) hQ).mp hmargin
 
-theorem tendsto_margin_of_eventually_window {t s r Q : ℕ → ℝ}
-    (hQ : ∀ᶠ n in atTop, 0 < Q n)
-    (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, t n - r n ^ 2 / 2 ≤ s n - T / Q n) :
-    Tendsto (fun n => Q n * (s n - (t n - r n ^ 2 / 2))) atTop atTop :=
-  (DifferentialGeometry.Analysis.tendsto_mul_margin_atTop_iff_forall_window
-    (l := atTop) (t := t) (s := s) (r := r) (Q := Q) hQ).mpr hwin
-
-theorem tendsto_margin_iff_window {t s r Q : ℕ → ℝ} (hQ : ∀ᶠ n in atTop, 0 < Q n) :
-    Tendsto (fun n => Q n * (s n - (t n - r n ^ 2 / 2))) atTop atTop ↔
-      ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, t n - r n ^ 2 / 2 ≤ s n - T / Q n :=
-  ⟨eventually_window_of_margin hQ, tendsto_margin_of_eventually_window hQ⟩
-
 theorem tendsto_margin_of_eventually_selection {T s r Q L : ℕ → ℝ}
     (hQ : ∀ᶠ n in atTop, 0 < Q n)
     (hsel : ∀ᶠ n in atTop, T n - r n ^ 2 / 2 ≤ s n - L n ^ 2 / Q n)

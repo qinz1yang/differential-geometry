@@ -16,6 +16,8 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Estimates
 
+variable {Idx : Type*} [Fintype Idx]
+
 theorem sum_le_of_le_ofReal_mul
     {ι : Type*} (s : Finset ι) (f : ι → ℝ≥0∞) (C : ι → ℝ) (A : ℝ≥0∞)
     (hC : ∀ j ∈ s, 0 ≤ C j)
@@ -84,6 +86,20 @@ theorem finset_sum_le_of_le_ofReal_mul_pow_inv
         (fun i _ => hx i)
     _ ≤ ENNReal.ofReal ((∑ i, C i) * (μ⁻¹) ^ (Finset.univ.sup e)) * R :=
       mul_le_mul_left (ENNReal.ofReal_le_ofReal hsum_le) R
+
+theorem sum_four_rotate
+    (F : Idx -> Idx -> Idx -> Idx -> Real) :
+    (∑ a : Idx, ∑ b : Idx, ∑ c : Idx, ∑ d : Idx, F a b c d) =
+      ∑ b : Idx, ∑ c : Idx, ∑ d : Idx, ∑ a : Idx, F a b c d := by
+  calc
+    (∑ a : Idx, ∑ b : Idx, ∑ c : Idx, ∑ d : Idx, F a b c d) =
+        ∑ b : Idx, ∑ a : Idx, ∑ c : Idx, ∑ d : Idx, F a b c d :=
+      Finset.sum_comm
+    _ = ∑ b : Idx, ∑ c : Idx, ∑ a : Idx, ∑ d : Idx, F a b c d := by
+      refine Finset.sum_congr rfl fun b _ => Finset.sum_comm
+    _ = ∑ b : Idx, ∑ c : Idx, ∑ d : Idx, ∑ a : Idx, F a b c d := by
+      refine Finset.sum_congr rfl fun b _ => ?_
+      refine Finset.sum_congr rfl fun c _ => Finset.sum_comm
 
 theorem weight_sum_bound
     {A : Type*} [Fintype A] (K : A → ℝ) (hK : ∀ a, 0 ≤ K a)

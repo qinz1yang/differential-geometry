@@ -535,14 +535,6 @@ theorem hfin_of_hevF (Kh : ℕ → ObservedHistory.{u}) (σ : ∀ k, Icc (0 : �
     ∀ k, (Kh k).time (Fin.last (Kh k).eventCount) < (Kh k).horizon :=
   fun k => (hevF k).1.trans (hevF k).2
 
-theorem T₀K_eventually (T₀ c aSeed s R : ℕ → ℝ) (hc : ∀ k, 0 < c k)
-    (h8 : ∀ k, T₀ k ≤ c k * aSeed k)
-    (h16 : ∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, aSeed k ≤ s k - T / R k) :
-    ∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, T₀ k / c k ≤ s k - T / R k := fun T hT =>
-  (h16 T hT).mono fun k hk => (div_le_iff₀ (hc k)).2 <|
-    (h8 k).trans (by
-      simpa only [mul_comm] using mul_le_mul_of_nonneg_left hk (hc k).le)
-
 theorem guard_excludes_center {Cg R : ℝ} (hCg : 1 < Cg) (hR : 0 < R) : ¬ Cg * R ≤ R := by
   exact not_le.mpr (by simpa only [one_mul] using mul_lt_mul_of_pos_right hCg hR)
 
@@ -616,25 +608,5 @@ theorem recent_no_ceiling_gap :
   · exact conj1_concl_fail _ _ 1 zero_le_one
       (Filter.Eventually.frequently (Filter.Eventually.of_forall fun k => by simp))
 
-theorem conj1_of_recent_ceiling (R S ρ2 : ℕ → ℝ) (K₀ : ℝ) (hK₀ : 0 ≤ K₀)
-    (hρ1 : ∀ k, 1 ≤ ρ2 k) (hceil : ∀ k, R k ≤ K₀ * ρ2 k)
-    (hrec : ∀ N : ℝ, ∀ᶠ k in atTop, N * ρ2 k ≤ S k) :
-    ∀ C : ℝ, 0 ≤ C → ∀ᶠ k in atTop, 2 * max (3 / ((1 : ℝ) / 100) ^ 2) (C * R k) < S k := by
-  intro C hC
-  refine (hrec (2 * (3 / ((1 : ℝ) / 100) ^ 2 + C * K₀) + 1)).mono fun k hk => ?_
-  have hCR : C * R k ≤ C * K₀ * ρ2 k := by
-    simpa only [mul_assoc] using mul_le_mul_of_nonneg_left (hceil k) hC
-  have hρ0 : (0 : ℝ) ≤ C * K₀ := mul_nonneg hC hK₀
-  have h3 : (3 / ((1 : ℝ) / 100) ^ 2) ≤ (3 / ((1 : ℝ) / 100) ^ 2) * ρ2 k := by
-    simpa only [mul_one] using
-      mul_le_mul_of_nonneg_left (hρ1 k) (by norm_num : (0 : ℝ) ≤ 3 / ((1 : ℝ) / 100) ^ 2)
-  have hmax : max (3 / ((1 : ℝ) / 100) ^ 2) (C * R k) ≤
-      (3 / ((1 : ℝ) / 100) ^ 2 + C * K₀) * ρ2 k := by
-    have hρ : 0 ≤ ρ2 k := zero_le_one.trans (hρ1 k)
-    refine max_le ?_ ?_
-    · exact h3.trans (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right hρ0) hρ)
-    · exact hCR.trans (mul_le_mul_of_nonneg_right
-        (le_add_of_nonneg_left (by norm_num : (0 : ℝ) ≤ 3 / ((1 : ℝ) / 100) ^ 2)) hρ)
-  nlinarith only [hk, hmax, hρ1 k]
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

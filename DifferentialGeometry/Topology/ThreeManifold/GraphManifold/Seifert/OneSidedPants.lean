@@ -554,12 +554,6 @@ def ospSkeleton : Set ℂ :=
   Metric.sphere 0 1 ∪ Metric.sphere 0 (Real.sqrt 3) ∪
     (fun t : ℝ => (t : ℂ) * (-Complex.I)) '' Icc 1 (Real.sqrt 3)
 
-theorem sqrt_three_sq : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
-
-theorem one_le_sqrt_three : 1 ≤ Real.sqrt 3 := by
-  rw [show (1 : ℝ) = Real.sqrt 1 by simp]
-  exact Real.sqrt_le_sqrt (by norm_num)
-
 theorem isPreconnected_ospSkeleton : IsPreconnected ospSkeleton := by
   have hrank : 1 < Module.rank ℝ ℂ := by
     rw [Complex.rank_real_complex]
@@ -570,13 +564,13 @@ theorem isPreconnected_ospSkeleton : IsPreconnected ospSkeleton := by
     isPreconnected_Icc.image _ (by fun_prop)
   have hmem1 : -Complex.I ∈ Metric.sphere (0 : ℂ) 1 := by simp
   have hmem1' : -Complex.I ∈ (fun t : ℝ => (t : ℂ) * (-Complex.I)) '' Icc 1 (Real.sqrt 3) :=
-    ⟨1, ⟨le_rfl, one_le_sqrt_three⟩, by simp⟩
+    ⟨1, ⟨le_rfl, (Real.one_le_sqrt (x := 3)).2 (by norm_num : (1 : ℝ) ≤ 3)⟩, by simp⟩
   have h13 := h1.union (-Complex.I) hmem1 hmem1' h3
   have hmem2 : ((Real.sqrt 3 : ℝ) : ℂ) * (-Complex.I) ∈ Metric.sphere (0 : ℂ) (Real.sqrt 3) := by
     simp [abs_of_nonneg (Real.sqrt_nonneg 3)]
   have hmem2' : ((Real.sqrt 3 : ℝ) : ℂ) * (-Complex.I) ∈ Metric.sphere 0 1 ∪
       (fun t : ℝ => (t : ℂ) * (-Complex.I)) '' Icc 1 (Real.sqrt 3) :=
-    Or.inr ⟨Real.sqrt 3, ⟨one_le_sqrt_three, le_rfl⟩, rfl⟩
+    Or.inr ⟨Real.sqrt 3, ⟨(Real.one_le_sqrt (x := 3)).2 (by norm_num : (1 : ℝ) ≤ 3), le_rfl⟩, rfl⟩
   have h := h13.union _ hmem2' hmem2 h2
   have he : Metric.sphere 0 1 ∪ (fun t : ℝ => (t : ℂ) * (-Complex.I)) '' Icc 1 (Real.sqrt 3) ∪
       Metric.sphere 0 (Real.sqrt 3) = ospSkeleton := by
@@ -591,15 +585,15 @@ theorem ospSkeleton_subset : ospSkeleton ⊆ ospSlab := by
     have hU : ospU z = 0 := by rw [ospU_eq, hz]; norm_num
     refine ⟨hU.ge, by rw [hU]; norm_num, (ospF_pos_of_ospU_nonpos hU.le).le⟩
   · rw [mem_sphere_zero_iff_norm] at hz
-    have hU : ospU z = 2 := by rw [ospU_eq, hz, sqrt_three_sq]; norm_num
+    have hU : ospU z = 2 := by rw [ospU_eq, hz, Real.sq_sqrt (x := 3) (by norm_num : (0 : ℝ) ≤ 3)]; norm_num
     refine ⟨by rw [hU]; norm_num, hU.le, ?_⟩
-    have h2 : z.re ^ 2 + z.im ^ 2 = 3 := by rw [← DifferentialGeometry.Geometry.sq_norm_complex, hz, sqrt_three_sq]
+    have h2 : z.re ^ 2 + z.im ^ 2 = 3 := by rw [← DifferentialGeometry.Geometry.sq_norm_complex, hz, Real.sq_sqrt (x := 3) (by norm_num : (0 : ℝ) ≤ 3)]
     unfold ospF
     nlinarith [sq_nonneg z.re, sq_nonneg (z.im - 123 / 70)]
   · obtain ⟨h1, h2⟩ := ht
     have h3 : t ^ 2 ≤ 3 := by
       have := mul_le_mul h2 h2 (by linarith) (Real.sqrt_nonneg 3)
-      nlinarith [sqrt_three_sq]
+      nlinarith [Real.sq_sqrt (x := 3) (by norm_num : (0 : ℝ) ≤ 3)]
     refine ⟨?_, ?_, ?_⟩ <;>
       simp only [ospU, ospF, Complex.mul_re, Complex.mul_im, Complex.ofReal_re,
         Complex.ofReal_im, Complex.neg_re, Complex.neg_im, Complex.I_re, Complex.I_im] <;>
@@ -631,7 +625,7 @@ theorem exists_radial_subset {y : ℂ} (hy : y ∈ ospSlab) :
     refine ⟨?_, ?_, hFc c hc⟩ <;> rw [ospU_eq, hn]
     · nlinarith only [h1]
     · have hsq := mul_le_mul h2 h2 (le_trans zero_le_one h1) (Real.sqrt_nonneg 3)
-      nlinarith only [hsq, sqrt_three_sq]
+      nlinarith only [hsq, Real.sq_sqrt (x := 3) (by norm_num : (0 : ℝ) ≤ 3)]
   by_cases hd : 0 ≤ 2 * ‖y‖ ^ 2 - 14 / 5 * y.im
   · refine ⟨(fun c : ℝ => c • y) '' Icc 1 (Real.sqrt 3 / ‖y‖), ?_, ⟨1, ⟨le_rfl, ?_⟩, one_smul _ _⟩,
       ⟨(Real.sqrt 3 / ‖y‖) • y, ⟨_, ⟨?_, le_rfl⟩, rfl⟩, Or.inl (Or.inr ?_)⟩,

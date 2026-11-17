@@ -1768,6 +1768,7 @@ public import DifferentialGeometry.Analysis.FiniteDimensional.OfFactFinrank
 public import DifferentialGeometry.Analysis.FiniteDimensional.QuadraticNormBound
 public import DifferentialGeometry.Analysis.FiniteDimensional.Rank
 public import DifferentialGeometry.Analysis.FiniteSum.LipschitzBound
+public import DifferentialGeometry.Analysis.FiniteSum.Swaps
 public import DifferentialGeometry.Analysis.Fourier.LpCompatibility
 public import DifferentialGeometry.Analysis.Fourier.Multiplier
 public import DifferentialGeometry.Analysis.Fourier.PeriodicVariations
@@ -3080,6 +3081,7 @@ public import DifferentialGeometry.Analysis.Order.ENNRealMargin
 public import DifferentialGeometry.Analysis.Order.ENNRealTruncatedSup
 public import DifferentialGeometry.Analysis.Order.ENatSummation
 public import DifferentialGeometry.Analysis.Order.EventualBound
+public import DifferentialGeometry.Analysis.Order.Existence
 public import DifferentialGeometry.Analysis.Order.FiniteDescent
 public import DifferentialGeometry.Analysis.Order.FinitePositive
 public import DifferentialGeometry.Analysis.Order.FirstExit
@@ -10302,6 +10304,7 @@ public import DifferentialGeometry.Geometry.Curvature.GaussBonnetMorrey
 public import DifferentialGeometry.Geometry.Curvature.GaussBonnetMorreyInequality
 public import DifferentialGeometry.Geometry.Curvature.GaussStabilityInequality
 public import DifferentialGeometry.Geometry.Curvature.HamiltonIveyRegion
+public import DifferentialGeometry.Geometry.Curvature.HamiltonPIdentities
 public import DifferentialGeometry.Geometry.Curvature.HessianContraction
 public import DifferentialGeometry.Geometry.Curvature.HighCurvatureModelWitnesses
 public import DifferentialGeometry.Geometry.Curvature.IndexFormAlgebraGE
@@ -21817,6 +21820,7 @@ public import DifferentialGeometry.Geometry.Operator.Gradient.Comparison
 public import DifferentialGeometry.Geometry.Operator.Gradient.Composition
 public import DifferentialGeometry.Geometry.Operator.Gradient.Coordinates
 public import DifferentialGeometry.Geometry.Operator.Gradient.CotangentSharpSmoothness
+public import DifferentialGeometry.Geometry.Operator.Gradient.FamilyContinuity
 public import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
 public import DifferentialGeometry.Geometry.Operator.Gradient.Log
 public import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
@@ -22024,6 +22028,7 @@ public import DifferentialGeometry.Geometry.TensorField.Coordinates.FieldCompone
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.Norm
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.PolynomialPerturbation
 public import DifferentialGeometry.Geometry.TensorField.Defs
+public import DifferentialGeometry.Geometry.TensorField.Derivative
 public import DifferentialGeometry.Geometry.TensorField.Evaluation
 public import DifferentialGeometry.Geometry.TensorField.ExteriorPower.Basic
 public import DifferentialGeometry.Geometry.TensorField.Field

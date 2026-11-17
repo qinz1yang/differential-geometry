@@ -311,18 +311,5 @@ end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem exists_window_start (s Q : ℕ → ℝ) (hQ : ∀ n, 0 < Q n) :
-    ∃ a : ℕ → ℝ, (∀ n, a n < s n) ∧ Tendsto (fun n => Q n * (s n - a n)) atTop atTop := by
-  refine ⟨fun n => s n - ((n : ℝ) + 1) / Q n, fun n => ?_, ?_⟩
-  · have : 0 < ((n : ℝ) + 1) / Q n := div_pos (by positivity) (hQ n)
-    linarith
-  · have heq : (fun n : ℕ => Q n * (s n - (s n - ((n : ℝ) + 1) / Q n))) =
-        fun n : ℕ => (n : ℝ) + 1 := by
-      funext n
-      have := (hQ n).ne'
-      field_simp
-      ring
-    rw [heq]
-    exact tendsto_atTop_add_const_right atTop (1 : ℝ) (tendsto_natCast_atTop_atTop (R := ℝ))
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -4,10 +4,12 @@ public import DifferentialGeometry.Analysis.Spectral.BlockReaction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.MEvolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.TriangularJets
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.Pairing
+public import DifferentialGeometry.Analysis.FiniteSum.Swaps
+public import DifferentialGeometry.Analysis.Estimates.WeightedSums
 
 @[expose] public section
 
-open DifferentialGeometry.Analysis.Spectral DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Estimates DifferentialGeometry.Analysis.Spectral DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -77,12 +79,6 @@ private theorem sumFive_rotate_blocks
           refine Finset.sum_congr rfl fun a _ => Finset.sum_comm
         _ = ∑ c, ∑ a, ∑ b, F a b c d e := Finset.sum_comm
     _ = ∑ a, ∑ b, ∑ c, ∑ d, ∑ e, F d e c a b := by rfl
-
-theorem sum_four_swap_first_second
-    (F : Idx -> Idx -> Idx -> Idx -> Real) :
-    (∑ a, ∑ b, ∑ c, ∑ d, F a b c d) =
-      ∑ a, ∑ b, ∑ c, ∑ d, F b a c d := by
-  rw [Finset.sum_comm]
 
 private theorem sumFive_first_last
     (F : Idx -> Idx -> Idx -> Idx -> Idx -> Real) :
@@ -602,7 +598,7 @@ private theorem hamilton_w2_derivative_terms
     have hSecond :
         (∑ a, ∑ b, ∑ c, ∑ d,
           Ric c d * nablaP c d b a * W a * W b) = AR := by
-      rw [Mixed.sum_four_swap_first_second]
+      rw [sum_four_swap_first_second]
       calc
         (∑ a, ∑ b, ∑ c, ∑ d,
             Ric c d * nablaP c d a b * W b * W a) =

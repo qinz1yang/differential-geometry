@@ -118,13 +118,6 @@ theorem stageDerivative_of_timeDerivativeSupply {P : OrientedThreeStage.{u}}
   stageDerivative_aux (F.tower.history n) (h.1 n) (h.2 n) _ v
     (((F.tower.history n).toHistory.mem_stageDomain_iff v _).mpr rfl) hlo hhi z hR
 
-theorem seed_half_le_sigma {Tn σ r R : ℕ → ℝ} (hRpos : ∀ n, 0 < R n)
-    (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, Tn n - r n ^ 2 / 2 ≤ σ n - T / R n) :
-    ∀ᶠ n in atTop, Tn n - r n ^ 2 / 2 ≤ σ n := by
-  filter_upwards [hwin 1 one_pos] with n hn
-  have : 0 < 1 / R n := one_div_pos.mpr (hRpos n)
-  linarith
-
 theorem lateCoreAt_of_selected {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))

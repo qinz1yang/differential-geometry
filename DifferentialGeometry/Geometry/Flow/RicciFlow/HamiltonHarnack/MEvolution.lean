@@ -2,10 +2,12 @@ module
 
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.PEvolution
+public import DifferentialGeometry.Analysis.Estimates.WeightedSums
+public import DifferentialGeometry.Geometry.Curvature.HamiltonPIdentities
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Estimates
 
 set_option autoImplicit false
 
@@ -27,20 +29,6 @@ def hamiltonCurvatureCommutatorComponent
   ∑ p : Idx,
     (R c d p i * R p j k l + R c d p j * R i p k l +
       R c d p k * R i j p l + R c d p l * R i j k p)
-
-theorem sum_four_rotate
-    (F : Idx -> Idx -> Idx -> Idx -> Real) :
-    (∑ a : Idx, ∑ b : Idx, ∑ c : Idx, ∑ d : Idx, F a b c d) =
-      ∑ b : Idx, ∑ c : Idx, ∑ d : Idx, ∑ a : Idx, F a b c d := by
-  calc
-    (∑ a : Idx, ∑ b : Idx, ∑ c : Idx, ∑ d : Idx, F a b c d) =
-        ∑ b : Idx, ∑ a : Idx, ∑ c : Idx, ∑ d : Idx, F a b c d :=
-      Finset.sum_comm
-    _ = ∑ b : Idx, ∑ c : Idx, ∑ a : Idx, ∑ d : Idx, F a b c d := by
-      refine Finset.sum_congr rfl fun b _ => Finset.sum_comm
-    _ = ∑ b : Idx, ∑ c : Idx, ∑ d : Idx, ∑ a : Idx, F a b c d := by
-      refine Finset.sum_congr rfl fun b _ => ?_
-      refine Finset.sum_congr rfl fun c _ => Finset.sum_comm
 
 theorem hamiltonCurvatureCommutator_contraction
     (R : Idx -> Idx -> Idx -> Idx -> Real)
@@ -592,137 +580,6 @@ theorem hamilton_divP_gradient_reaction_regroup
         (fun c d e => nablaR c a d e b * nablaRic c d e)
   simp only [P] at hFirst hSecond hGradient
   linear_combination (norm := ring_nf) hFirst + hSecond + 2 * hGradient
-
-theorem hamilton_divP_nablaP_reaction_regroup
-    (R : Idx -> Idx -> Idx -> Idx -> Real)
-    (Ric divP : Idx -> Idx -> Real)
-    (nablaP : Idx -> Idx -> Idx -> Idx -> Real)
-    (hRm : Rm04Symm R)
-    (hTrace : forall a d, (∑ e : Idx, R e a d e) = Ric a d)
-    (hDivP : forall a b, (∑ c : Idx, nablaP c c a b) = divP a b)
-    (a b : Idx) :
-    2 * ((∑ c : Idx, ∑ d : Idx, ∑ e : Idx,
-        R c d e a * nablaP c d e b) +
-      (∑ c : Idx, ∑ d : Idx, ∑ e : Idx,
-        R c d e b * nablaP c d a e) +
-      ∑ c : Idx, ∑ d : Idx, ∑ e : Idx,
-        R a d e b * nablaP c c d e) +
-      (∑ c : Idx,
-        curvatureSlotActionContraction R
-          (fun e (slots : Fin 3 -> Idx) =>
-            nablaP e (slots 0) (slots 1) (slots 2)) c
-          (fun q : Fin 3 => if q = 0 then c else if q = 1 then a else b)) =
-      2 * ∑ c : Idx, ∑ d : Idx, R a c d b * divP c d +
-      2 * ∑ c : Idx, ∑ d : Idx, Ric c d * nablaP c d a b := by
-  classical
-  have hCancelA :
-      (∑ c : Idx, ∑ d : Idx, ∑ e : Idx,
-          R c d e a * nablaP c d e b) +
-        (∑ c : Idx, ∑ e : Idx, ∑ d : Idx,
-          R c e d a * nablaP e c d b) = 0 := by
-    have hswap :
-        (∑ c : Idx, ∑ e : Idx, ∑ d : Idx,
-            R c e d a * nablaP e c d b) =
-          -(∑ c : Idx, ∑ d : Idx, ∑ e : Idx,
-            R c d e a * nablaP c d e b) := by
-      calc
-        (∑ c : Idx, ∑ e : Idx, ∑ d : Idx,
-            R c e d a * nablaP e c d b) =
-          ∑ e : Idx, ∑ c : Idx, ∑ d : Idx,
-            R c e d a * nablaP e c d b := Finset.sum_comm
-        _ = ∑ e : Idx, ∑ c : Idx, ∑ d : Idx,
-            -(R e c d a * nablaP e c d b) := by
-          refine Finset.sum_congr rfl fun e _ => ?_
-          refine Finset.sum_congr rfl fun c _ => ?_
-          refine Finset.sum_congr rfl fun d _ => ?_
-          rw [hRm.antisymm12 e c d a]
-          ring_nf
-        _ = -(∑ c : Idx, ∑ d : Idx, ∑ e : Idx,
-            R c d e a * nablaP c d e b) := by
-          simp only [Finset.sum_neg_distrib]
-    rw [hswap]
-    ring_nf
-  have hCancelB :
-      (∑ c : Idx, ∑ d : Idx, ∑ e : Idx,
-          R c d e b * nablaP c d a e) +
-        (∑ c : Idx, ∑ e : Idx, ∑ d : Idx,
-          R c e d b * nablaP e c a d) = 0 := by
-    have hswap :
-        (∑ c : Idx, ∑ e : Idx, ∑ d : Idx,
-            R c e d b * nablaP e c a d) =
-          -(∑ c : Idx, ∑ d : Idx, ∑ e : Idx,
-            R c d e b * nablaP c d a e) := by
-      calc
-        (∑ c : Idx, ∑ e : Idx, ∑ d : Idx,
-            R c e d b * nablaP e c a d) =
-          ∑ e : Idx, ∑ c : Idx, ∑ d : Idx,
-            R c e d b * nablaP e c a d := Finset.sum_comm
-        _ = ∑ e : Idx, ∑ c : Idx, ∑ d : Idx,
-            -(R e c d b * nablaP e c a d) := by
-          refine Finset.sum_congr rfl fun e _ => ?_
-          refine Finset.sum_congr rfl fun c _ => ?_
-          refine Finset.sum_congr rfl fun d _ => ?_
-          rw [hRm.antisymm12 e c d b]
-          ring_nf
-        _ = -(∑ c : Idx, ∑ d : Idx, ∑ e : Idx,
-            R c d e b * nablaP c d a e) := by
-          simp only [Finset.sum_neg_distrib]
-    rw [hswap]
-    ring_nf
-  have hTraceTerm :
-      (∑ c : Idx, ∑ e : Idx, ∑ d : Idx,
-          R c e d c * nablaP e d a b) =
-        ∑ c : Idx, ∑ d : Idx, Ric c d * nablaP c d a b := by
-    calc
-      (∑ c : Idx, ∑ e : Idx, ∑ d : Idx,
-          R c e d c * nablaP e d a b) =
-        ∑ e : Idx, ∑ d : Idx,
-          (∑ c : Idx, R c e d c) * nablaP e d a b := by
-            rw [Finset.sum_comm]
-            refine Finset.sum_congr rfl fun e _ => ?_
-            rw [Finset.sum_comm]
-            refine Finset.sum_congr rfl fun d _ => ?_
-            rw [Finset.sum_mul]
-      _ = _ := by
-        refine Finset.sum_congr rfl fun e _ => ?_
-        refine Finset.sum_congr rfl fun d _ => ?_
-        rw [hTrace e d]
-  have hDivTerm :
-      (∑ c : Idx, ∑ d : Idx, ∑ e : Idx,
-          R a d e b * nablaP c c d e) =
-        ∑ c : Idx, ∑ d : Idx, R a c d b * divP c d := by
-    calc
-      (∑ c : Idx, ∑ d : Idx, ∑ e : Idx,
-          R a d e b * nablaP c c d e) =
-        ∑ d : Idx, ∑ e : Idx,
-          R a d e b * (∑ c : Idx, nablaP c c d e) := by
-            rw [Finset.sum_comm]
-            refine Finset.sum_congr rfl fun d _ => ?_
-            rw [Finset.sum_comm]
-            refine Finset.sum_congr rfl fun e _ => ?_
-            rw [Finset.mul_sum]
-      _ = _ := by
-        refine Finset.sum_congr rfl fun d _ => ?_
-        refine Finset.sum_congr rfl fun e _ => ?_
-        rw [hDivP d e]
-  have hSlots :
-      (∑ c : Idx,
-          curvatureSlotActionContraction R
-            (fun e (slots : Fin 3 -> Idx) =>
-              nablaP e (slots 0) (slots 1) (slots 2)) c
-            (fun q : Fin 3 => if q = 0 then c else if q = 1 then a else b)) =
-        2 * ((∑ c : Idx, ∑ e : Idx, ∑ d : Idx,
-            R c e d c * nablaP e d a b) +
-          (∑ c : Idx, ∑ e : Idx, ∑ d : Idx,
-            R c e d a * nablaP e c d b) +
-          ∑ c : Idx, ∑ e : Idx, ∑ d : Idx,
-            R c e d b * nablaP e c a d) := by
-    simp only [curvatureSlotActionContraction, Fin.sum_univ_three,
-      Function.update_apply]
-    simp
-    simp only [mul_add, Finset.sum_add_distrib, Finset.mul_sum]
-  rw [hSlots, hDivTerm, hTraceTerm]
-  linear_combination (norm := ring_nf) 2 * hCancelA + 2 * hCancelB
 
 def hamiltonNablaPEvolutionReactionComponent
     (R : Idx -> Idx -> Idx -> Idx -> Real)

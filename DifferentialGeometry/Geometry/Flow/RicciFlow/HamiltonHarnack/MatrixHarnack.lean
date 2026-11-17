@@ -13,6 +13,9 @@ public import DifferentialGeometry.Analysis.Calculus.Multilinear.AffineSlots
 public import Mathlib.Algebra.Module.Torsion.Prod
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Evolution
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
+public import DifferentialGeometry.Geometry.Curvature.HamiltonPIdentities
+public import DifferentialGeometry.Geometry.TensorField.Derivative
+public import DifferentialGeometry.Geometry.Operator.Gradient.FamilyContinuity
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Evolution
 
 @[expose] public section
@@ -68,38 +71,6 @@ theorem tensor0SFamily_chartBasis_eval_continuousOn
     (continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val))
     (fun p => p.1.1.2)
     (continuous_snd.comp continuous_subtype_val) hslot
-
-theorem chartInvGramMatrix_family_continuousOn
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
-    {K : Set Real} (hK : K ⊆ D.regular) (alpha : M)
-    (i j : Fin (Module.finrank Real E)) :
-    ContinuousOn
-      (fun q : {t : Real // t ∈ K} × M =>
-        chartInvGramMatrix (I := I) (G.metric q.1.1) alpha q.2 i j)
-      {q : {t : Real // t ∈ K} × M |
-        q.2 ∈ chartLeviCivitaGoodSet (I := I) alpha} := by
-  have hincl : ContinuousOn
-      (fun q : {t : Real // t ∈ K} × M =>
-        ((q.1 : Real), extChartAt I alpha q.2))
-      {q : {t : Real // t ∈ K} × M |
-        q.2 ∈ chartLeviCivitaGoodSet (I := I) alpha} :=
-    (continuous_subtype_val.comp continuous_fst).continuousOn.prodMk
-      ((continuousOn_extChartAt (I := I) alpha).comp
-        continuous_snd.continuousOn (fun q hq =>
-          chartLeviCivitaGoodSet_mem_extChartAt_source (I := I) hq))
-  have hraw := MetricFamilySmoothOn.chartInvGramOnE_continuousOn
-    (I := I) hG hK alpha i j
-  refine (hraw.comp hincl (fun q hq =>
-    ⟨q.1.2, chartLeviCivitaGoodSet_extChartAt_mem_interior (I := I) hq⟩)).congr ?_
-  intro q hq
-  change (chartInvGramMatrix (I := I) (G.metric q.1.1) alpha q.2) i j =
-    chartInvGramOnE (I := I) (G.metric q.1.1) alpha i j
-      (extChartAt I alpha q.2)
-  rw [chartInvGramOnE_def,
-    (extChartAt I alpha).left_inv
-      (chartLeviCivitaGoodSet_mem_extChartAt_source (I := I) hq)]
 
 theorem chartInvGramMatrix_family_comp_continuous
     {D : RealTimeInterval}
@@ -1021,39 +992,6 @@ theorem hamiltonTensor0SOfComponents_apply
   rw [← coordEquiv0S_apply]
   simp [hamiltonTensor0SOfComponents]
 
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem hamiltonTensor0S_hasDerivAt_of_components
-    {A : Type*} [Finite A]
-    {s : Nat} {x : M} {t : Real}
-    (basis : Module.Basis A Real (TangentSpace I x))
-    (T : Real → Tensor0SSpace s I x) (Tdot : Tensor0SSpace s I x)
-    (hT : ∀ slots : Fin s → A,
-      HasDerivAt
-        (fun r : Real => T r (fun i => basis (slots i)))
-        (Tdot (fun i => basis (slots i))) t) :
-    ∀ v : Fin s → TangentSpace I x,
-      HasDerivAt (fun r : Real => T r v) (Tdot v) t := by
-  classical
-  let _ := Fintype.ofFinite A
-  intro v
-  have hfun :
-      (fun r : Real => T r v) =
-        fun r : Real =>
-          ∑ slots : Fin s → A,
-            T r (fun i => basis (slots i)) *
-              ∏ i : Fin s, basis.coord (slots i) (v i) := by
-    funext r
-    rw [tensor0S_apply_eq_sum (I := I) basis (T r) v]
-    refine Finset.sum_congr rfl fun slots _ => ?_
-    rw [component0S_apply]
-  rw [hfun]
-  have hsum := HasDerivAt.fun_sum (u := Finset.univ) fun slots _ =>
-    (hT slots).mul_const (∏ i : Fin s, basis.coord (slots i) (v i))
-  refine hsum.congr_deriv ?_
-  rw [tensor0S_apply_eq_sum (I := I) basis Tdot v]
-  refine Finset.sum_congr rfl fun slots _ => ?_
-  rw [component0S_apply]
-
 omit [SigmaCompactSpace M] in
 private theorem hamiltonKField_hasDerivAt
     [I.Boundaryless]
@@ -1082,7 +1020,7 @@ private theorem hamiltonKField_hasDerivAt
         (fun r : Real => hamiltonKField (I := I) S r x v)
         (Kdot v) (t : Real) := by
   dsimp only
-  apply hamiltonTensor0S_hasDerivAt_of_components (I := I) basis
+  apply tensor0S_hasDerivAt_of_components (I := I) basis
   intro slots
   let rmSlots := fun q : Fin 4 => slots (curvatureSlotSwap q)
   have hbase := rm04Base_of_solution_any
@@ -1111,7 +1049,7 @@ private theorem hamiltonPField_hasDerivAt
         (fun r : Real => hamiltonPField (I := I) (S.base.metric r) x v)
         (Pdot v) (t : Real) := by
   dsimp only
-  apply hamiltonTensor0S_hasDerivAt_of_components (I := I) basis
+  apply tensor0S_hasDerivAt_of_components (I := I) basis
   intro slots
   have hwithin := hamiltonPAt_hasDerivWithinAt_of_ricci_flow
     (I := I) S hS t x (fun i => basis (slots i))
@@ -1203,7 +1141,7 @@ private theorem hamiltonMFamilyField_hasDerivAt
             (S.base.metric r) x v)
         (Mdot v) clock.time := by
   dsimp only
-  apply hamiltonTensor0S_hasDerivAt_of_components (I := I) basis
+  apply tensor0S_hasDerivAt_of_components (I := I) basis
   intro slots
   let Ric := metricRicci (I := I) (M := M)
     (S.base.metric clock.time) x
@@ -4193,26 +4131,6 @@ theorem hamiltonPerturbedCurvatureBlock_coordinates_symmetries
     dsimp only
     rw [hlast, hplast]
     ring
-
-omit [SigmaCompactSpace M] in
-theorem hamiltonP_coordinates_skew
-    (g : SmoothRiemannianMetric I M) (x : M)
-    {A : Type*}
-    (basis : Module.Basis A Real (TangentSpace I x)) :
-    forall a b c,
-      hamiltonPAt (I := I) g x ![basis a, basis b, basis c] =
-        -hamiltonPAt (I := I) g x ![basis b, basis a, basis c] := by
-  intro a b c
-  have habc : ![basis a, basis b, basis c] =
-      vec3 (I := I) (basis a) (basis b) (basis c) := by
-    funext i
-    fin_cases i <;> rfl
-  have hbac : ![basis b, basis a, basis c] =
-      vec3 (I := I) (basis b) (basis a) (basis c) := by
-    funext i
-    fin_cases i <;> rfl
-  rw [habc, hbac]
-  exact hamiltonPAt_skew (I := I) g x (basis a) (basis b) (basis c)
 
 omit [SigmaCompactSpace M] in
 theorem hamiltonPerturbedMBlock_coordinates_symm

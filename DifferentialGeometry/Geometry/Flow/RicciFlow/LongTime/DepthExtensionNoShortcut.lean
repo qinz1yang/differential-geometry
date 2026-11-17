@@ -80,13 +80,6 @@ theorem hgood_center_transport {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
           (ENNReal.ofReal (δ / Real.sqrt R) + ENNReal.ofReal (L / Real.sqrt R)) := add_assoc _ _ _
     _ ≤ _ := add_le_add le_rfl hsum
 
-theorem window_center_transport {f s t R : ℕ → ℝ}
-    (hclose : ∀ n, s n - t n ≤ 1 / R n)
-    (h : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, f n ≤ s n - T / R n) :
-    ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, f n ≤ t n - T / R n := by
-  exact DifferentialGeometry.Analysis.Calculus.eventually_le_sub_of_sub_le_inv
-    (l := atTop) (Filter.Eventually.of_forall hclose) h
-
 theorem hgood_center_transport_seq {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     (H : ℕ → ObservedHistory.{u}) (Tn aSeed s t : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, s n ≤ Tn n) (has : ∀ n, aSeed n ≤ s n)

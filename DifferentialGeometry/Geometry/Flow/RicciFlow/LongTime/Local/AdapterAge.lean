@@ -16,65 +16,6 @@ open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem tendsto_age_mul_of_tendsto_time_mul {a₀ : ℝ} (ha₀ : 0 ≤ a₀) {t Q : ℕ → ℝ}
-    (hQ : ∀ n, 0 < Q n) (h : Tendsto (fun n => t n * Q n) atTop atTop) :
-    Tendsto (fun n => (a₀ + t n) * Q n) atTop atTop := by
-  have hpos : ∀ᶠ n in atTop, 0 ≤ t n := by
-    filter_upwards [h.eventually_ge_atTop 0] with n hn
-    by_contra hneg
-    push Not at hneg
-    nlinarith [hQ n]
-  have ht : Tendsto (fun n => max (t n) 0 * Q n) atTop atTop :=
-    h.congr' (hpos.mono fun n hn => by
-      change t n * Q n = max (t n) 0 * Q n
-      rw [max_eq_left hn])
-  have hg := DifferentialGeometry.Analysis.tendsto_age_mul_of_selection (a₀ := a₀) ha₀
-    (t := fun n => max (t n) 0) (s := fun n => max (t n) 0) (r := fun _ => 0) (Q := Q)
-    hQ (fun n => by rw [show (0 : ℝ) ^ 2 = 0 by norm_num]; linarith)
-    (fun n => by rw [show (0 : ℝ) ^ 2 = 0 by norm_num]; exact le_max_right _ _) ht
-  exact hg.congr' (hpos.mono fun n hn => by
-    change (a₀ + max (t n) 0) * Q n = (a₀ + t n) * Q n
-    rw [max_eq_left hn])
-
-theorem tendsto_selection_time_margin {T s r Q L : ℕ → ℝ} (hQ : ∀ n, 0 < Q n)
-    (hsel : ∀ n, T n - r n ^ 2 / 2 ≤ s n - L n ^ 2 / Q n) (hL : Tendsto L atTop atTop) :
-    Tendsto (fun n => Q n * (s n - (T n - r n ^ 2 / 2))) atTop atTop := by
-  have hL2 : Tendsto (fun n => L n ^ 2) atTop atTop :=
-    (tendsto_pow_atTop two_ne_zero).comp hL
-  refine tendsto_atTop_mono (fun n => ?_) hL2
-  have hq := hQ n
-  have h : L n ^ 2 / Q n ≤ s n - (T n - r n ^ 2 / 2) := by linarith [hsel n]
-  calc L n ^ 2 = Q n * (L n ^ 2 / Q n) := by field_simp
-    _ ≤ _ := mul_le_mul_of_nonneg_left h hq.le
-
-theorem exists_selection_margin_scale {R0 r : ℕ → ℝ} (hR0 : ∀ n, 0 < R0 n)
-    (hr : ∀ n, 0 < r n) (hX : Tendsto (fun n => R0 n * r n ^ 2) atTop atTop) :
-    ∃ L : ℕ → ℝ, Tendsto L atTop atTop ∧ ∀ᶠ n in atTop,
-      2 * L n ^ 2 / R0 n ≤ r n ^ 2 / 2 ∧ 2 * L n / Real.sqrt (R0 n) ≤ r n / 2 := by
-  refine ⟨fun n => Real.sqrt (Real.sqrt (R0 n * r n ^ 2)),
-    Real.tendsto_sqrt_atTop.comp (Real.tendsto_sqrt_atTop.comp hX), ?_⟩
-  filter_upwards [hX.eventually_ge_atTop 256] with n hn
-  set X := R0 n * r n ^ 2 with hXdef
-  have hR := hR0 n
-  have hrn := hr n
-  have hX0 : 0 ≤ X := by positivity
-  have hsX : Real.sqrt X * Real.sqrt X = X := Real.mul_self_sqrt hX0
-  have hs16 : 16 ≤ Real.sqrt X := Real.le_sqrt_of_sq_le (by norm_num; linarith)
-  have ha0 : 0 ≤ Real.sqrt (Real.sqrt X) := Real.sqrt_nonneg _
-  have haa : Real.sqrt (Real.sqrt X) * Real.sqrt (Real.sqrt X) = Real.sqrt X :=
-    Real.mul_self_sqrt (Real.sqrt_nonneg _)
-  have ha4 : 4 ≤ Real.sqrt (Real.sqrt X) := Real.le_sqrt_of_sq_le (by norm_num; linarith)
-  have hsR : 0 < Real.sqrt (R0 n) := Real.sqrt_pos.mpr hR
-  have hsXr : Real.sqrt X = Real.sqrt (R0 n) * r n := by
-    rw [hXdef, Real.sqrt_mul hR.le, Real.sqrt_sq hrn.le]
-  constructor
-  · rw [div_le_iff₀ hR]
-    have h1 : 2 * Real.sqrt (Real.sqrt X) ^ 2 = 2 * Real.sqrt X := by rw [sq, haa]
-    rw [h1]
-    nlinarith
-  · rw [div_le_iff₀ hsR]
-    nlinarith
-
 theorem half_le_age_ratio {a₀ s t Q B : ℝ} (has : 0 < a₀ + s) (hQ : 0 < Q)
     (hB : 2 * B ≤ (a₀ + s) * Q) (ht : s - B / Q ≤ t) :
     1 / 2 ≤ (a₀ + t) / (a₀ + s) := by
