@@ -83,7 +83,7 @@ theorem isCompact_fibre (c : R.Base) : IsCompact (R.fibre c) :=
   R.isCompact_tube isCompact_singleton
 
 theorem fibre_disjoint {c c' : R.Base} (h : c ≠ c') : Disjoint (R.fibre c) (R.fibre c') :=
-  R.tube_disjoint_GSAFE (disjoint_singleton.2 h)
+  R.tube_disjoint (disjoint_singleton.2 h)
 
 theorem fibre_subset_tube {c : R.Base} {V : Set R.Base} (hc : c ∈ V) :
     R.fibre c ⊆ R.tube V :=
@@ -297,7 +297,7 @@ theorem notMem_interior_cbase {c : Rw.circle.Base} {x : W.Carrier}
     c ∉ interior Rw.circle.cbase := by
   intro hint
   have hsub : Rw.circle.tube (interior Rw.circle.cbase) ⊆ slimExcisedRegion Rw.slim :=
-    (Rw.circle.tube_mono_GSAFE interior_subset).trans Rw.region_subset_regionM2
+    (Rw.circle.tube_mono_GSAFE interior_subset).trans Rw.region_subset_slimExcisedRegion
   have hxi : x ∈ interior (slimExcisedRegion Rw.slim) :=
     interior_maximal hsub (Rw.circle.isOpen_tube isOpen_interior)
       (Rw.circle.fibre_subset_tube hint hx)

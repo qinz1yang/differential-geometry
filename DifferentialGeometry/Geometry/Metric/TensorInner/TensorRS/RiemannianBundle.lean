@@ -150,24 +150,24 @@ lemma tensorInnerModelContinuousLinearMap_smul_right
   rw [tensorInnerModelContinuousLinearMap_apply, tensorInnerModelContinuousLinearMap_apply]
   exact tensorInnerPointwise_smul_right (I := I) (M := M) g r s b c _ _
 
-def bundleCLERS (r s : ℕ) (b : M) :
+def bundleTensorRSSpaceContinuousLinearEquiv (r s : ℕ) (b : M) :
     TensorRSSpace r s I b ≃L[ℝ] TensorRSModel r s ℝ E :=
   Tensor0SBundle.tensorRSSpaceContinuousLinearEquiv
     (𝕜 := ℝ) (E := E) (I := I) (M := M) r s b
 
-def bundleToModelCLMRS (r s : ℕ) (b : M) :
+def bundleTensorRSSpaceToModelCLM (r s : ℕ) (b : M) :
     TensorRSSpace r s I b →L[ℝ] TensorRSModel r s ℝ E :=
-  (bundleCLERS (I := I) (M := M) (E := E) r s b).toContinuousLinearMap
+  (bundleTensorRSSpaceContinuousLinearEquiv (I := I) (M := M) (E := E) r s b).toContinuousLinearMap
 
-def precompBundleCLMRS (r s : ℕ) (b : M) :
+def precompBundleTensorRSSpaceCLM (r s : ℕ) (b : M) :
     (TensorRSModel r s ℝ E →L[ℝ] ℝ) →L[ℝ]
       (TensorRSSpace r s I b →L[ℝ] ℝ) :=
-  ((bundleCLERS (I := I) (M := M) (E := E) r s b).symm.arrowCongr
+  ((bundleTensorRSSpaceContinuousLinearEquiv (I := I) (M := M) (E := E) r s b).symm.arrowCongr
     (ContinuousLinearEquiv.refl ℝ ℝ)).toContinuousLinearMap
 
 @[simp] private lemma precompBundleCLMRS_apply (r s : ℕ) (b : M)
     (f : TensorRSModel r s ℝ E →L[ℝ] ℝ) (T : TensorRSSpace r s I b) :
-    precompBundleCLMRS (I := I) (M := M) (E := E) r s b f T =
+    precompBundleTensorRSSpaceCLM (I := I) (M := M) (E := E) r s b f T =
       f (Tensor0SBundle.TensorRSSpace.toModel
         (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := r) (s := s) (x := b) T) :=
   rfl
@@ -176,9 +176,9 @@ def tensorRSRiemannianInnerCLM
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M) :
     TensorRSSpace r s I b →L[ℝ] TensorRSSpace r s I b →L[ℝ] ℝ :=
   let modelPairing : TensorRSModel r s ℝ E →L[ℝ] (TensorRSSpace r s I b →L[ℝ] ℝ) :=
-    (precompBundleCLMRS (I := I) (M := M) (E := E) r s b).comp
+    (precompBundleTensorRSSpaceCLM (I := I) (M := M) (E := E) r s b).comp
       (tensorInnerModelContinuousLinearMap (I := I) (M := M) g r s b)
-  modelPairing.comp (bundleToModelCLMRS (I := I) (M := M) (E := E) r s b)
+  modelPairing.comp (bundleTensorRSSpaceToModelCLM (I := I) (M := M) (E := E) r s b)
 
 @[simp] lemma tensorRSRiemannianInnerCLM_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M)

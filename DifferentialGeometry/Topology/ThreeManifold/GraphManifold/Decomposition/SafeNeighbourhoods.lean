@@ -89,7 +89,7 @@ theorem exists_safeNeighbourhoods (Rw : Rows W E) :
     have hpt : pt e ≠ pt e' := fun h => hee (Rw.rimBase_injective h)
     have hDD : Disjoint (D (pt e)) (D (pt e')) :=
       hDdisj (mem_range_self e) (mem_range_self e') hpt
-    exact (Rw.circle.tube_disjoint_GSAFE hDD).mono
+    exact (Rw.circle.tube_disjoint hDD).mono
       ((hVcl e).trans (inter_subset_right.trans (Rw.circle.tube_mono_GSAFE inter_subset_left)))
       ((hVcl e').trans (inter_subset_right.trans (Rw.circle.tube_mono_GSAFE inter_subset_left)))
   · intro e i

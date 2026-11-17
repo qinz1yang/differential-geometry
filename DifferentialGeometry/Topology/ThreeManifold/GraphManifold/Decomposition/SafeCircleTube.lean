@@ -29,7 +29,7 @@ variable (R : CircleBundle W)
 theorem tube_mono_GSAFE {V V' : Set R.Base} (h : V ⊆ V') : R.tube V ⊆ R.tube V' :=
   image_mono (preimage_mono h)
 
-theorem tube_disjoint_GSAFE {V V' : Set R.Base} (h : Disjoint V V') :
+theorem tube_disjoint {V V' : Set R.Base} (h : Disjoint V V') :
     Disjoint (R.tube V) (R.tube V') := by
   refine Set.disjoint_left.2 ?_
   rintro _ ⟨x, hx, rfl⟩ ⟨y, hy, hyx⟩

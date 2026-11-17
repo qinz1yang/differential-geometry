@@ -13,9 +13,9 @@ open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev CoreBoundaryE2 := EuclideanSpace ℝ (Fin 2)
-abbrev CoreBoundaryIR := (𝓡 2).prod (𝓡∂ 1)
-abbrev CoreBoundaryIC := (𝓡 2).prod 𝓘(ℝ)
-abbrev CoreBoundaryIH := ModelProd CoreBoundaryE2 (EuclideanHalfSpace 1)
+abbrev CoreIntrinsicBoundaryModel := (𝓡 2).prod (𝓡∂ 1)
+abbrev CoreIntrinsicBoundaryCollarModel := (𝓡 2).prod 𝓘(ℝ)
+abbrev CoreIntrinsicBoundaryHalfSpace := ModelProd CoreBoundaryE2 (EuclideanHalfSpace 1)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -24,27 +24,27 @@ variable (hdim : Module.finrank ℝ E = 3) (hδ : ∀ i, 0 < precision i)
 variable (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph CoreBoundaryIC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph CoreIntrinsicBoundaryCollarModel I ∞ (f i))
 
-private theorem coreBoundary_model_interior (z : CoreBoundaryIH) :
-    CoreBoundaryIR z ∈ interior (range CoreBoundaryIR) ↔ 0 < z.2.val 0 := by
-  simp only [CoreBoundaryIR, ModelWithCorners.range_prod, interior_prod_eq,
+private theorem coreBoundary_model_interior (z : CoreIntrinsicBoundaryHalfSpace) :
+    CoreIntrinsicBoundaryModel z ∈ interior (range CoreIntrinsicBoundaryModel) ↔ 0 < z.2.val 0 := by
+  simp only [CoreIntrinsicBoundaryModel, ModelWithCorners.range_prod, interior_prod_eq,
     ModelWithCorners.Boundaryless.range_eq_univ, interior_univ,
     interior_range_modelWithCornersEuclideanHalfSpace, mem_prod, mem_univ, true_and]
   rfl
 
 include hs in
 private theorem coreBoundary_chart_interior
-    (e : OpenPartialHomeomorph (cutCore f) CoreBoundaryIH)
+    (e : OpenPartialHomeomorph (cutCore f) CoreIntrinsicBoundaryHalfSpace)
     (he : e ∈ cutCoreBoundaryAtlas I hdim hδ f hf hdisj)
     (p : cutCore f) (hp : p ∈ e.source) :
-    let : ChartedSpace CoreBoundaryIH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    CoreBoundaryIR.IsInteriorPoint p ↔ 0 < (e p).2.val 0 := by
-  let : ChartedSpace CoreBoundaryIH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold CoreBoundaryIR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    let : ChartedSpace CoreIntrinsicBoundaryHalfSpace (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+    CoreIntrinsicBoundaryModel.IsInteriorPoint p ↔ 0 < (e p).2.val 0 := by
+  let : ChartedSpace CoreIntrinsicBoundaryHalfSpace (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+  let : IsManifold CoreIntrinsicBoundaryModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   dsimp only
-  have ha : e ∈ atlas CoreBoundaryIH (cutCore f) := he
-  rw [CoreBoundaryIR.isInteriorPoint_iff_of_mem_atlas (n := ∞) (by simp) ha hp]
+  have ha : e ∈ atlas CoreIntrinsicBoundaryHalfSpace (cutCore f) := he
+  rw [CoreIntrinsicBoundaryModel.isInteriorPoint_iff_of_mem_atlas (n := ∞) (by simp) ha hp]
   constructor
   · intro h
     exact (coreBoundary_model_interior (e p)).mp
@@ -56,9 +56,9 @@ private theorem coreBoundary_chart_interior
 include hs
 
 theorem cutCore_isInteriorPoint_iff (p : cutCore f) :
-    let : ChartedSpace CoreBoundaryIH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    CoreBoundaryIR.IsInteriorPoint p ↔ p.val ∈ interior (cutCore f) := by
-  let : ChartedSpace CoreBoundaryIH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+    let : ChartedSpace CoreIntrinsicBoundaryHalfSpace (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+    CoreIntrinsicBoundaryModel.IsInteriorPoint p ↔ p.val ∈ interior (cutCore f) := by
+  let : ChartedSpace CoreIntrinsicBoundaryHalfSpace (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
   constructor
   · intro h
     by_contra hp
@@ -89,21 +89,21 @@ theorem cutCore_isInteriorPoint_iff (p : cutCore f) :
     norm_num
 
 theorem cutCore_boundary_eq_frontier :
-    let : ChartedSpace CoreBoundaryIH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    CoreBoundaryIR.boundary (cutCore f) = (Subtype.val : cutCore f → M) ⁻¹' frontier (cutCore f) := by
-  let : ChartedSpace CoreBoundaryIH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+    let : ChartedSpace CoreIntrinsicBoundaryHalfSpace (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+    CoreIntrinsicBoundaryModel.boundary (cutCore f) = (Subtype.val : cutCore f → M) ⁻¹' frontier (cutCore f) := by
+  let : ChartedSpace CoreIntrinsicBoundaryHalfSpace (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
   ext p
-  change CoreBoundaryIR.IsBoundaryPoint p ↔ p.val ∈ frontier (cutCore f)
-  have hInt : CoreBoundaryIR.IsInteriorPoint p ↔ p.val ∈ interior (cutCore f) :=
+  change CoreIntrinsicBoundaryModel.IsBoundaryPoint p ↔ p.val ∈ frontier (cutCore f)
+  have hInt : CoreIntrinsicBoundaryModel.IsInteriorPoint p ↔ p.val ∈ interior (cutCore f) :=
     cutCore_isInteriorPoint_iff I hdim hδ f hf hdisj hs p
-  rw [← not_iff_not, ← CoreBoundaryIR.isInteriorPoint_iff_not_isBoundaryPoint, hInt]
+  rw [← not_iff_not, ← CoreIntrinsicBoundaryModel.isInteriorPoint_iff_not_isBoundaryPoint, hInt]
   exact mem_interior_iff_notMem_frontier p.property
 
 theorem cutCore_boundary_eq_cuttingSpheres :
-    let : ChartedSpace CoreBoundaryIH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    CoreBoundaryIR.boundary (cutCore f) =
+    let : ChartedSpace CoreIntrinsicBoundaryHalfSpace (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+    CoreIntrinsicBoundaryModel.boundary (cutCore f) =
       range (cuttingSphereAttachment hδ f (fun i => (hf i).injective) hdisj) := by
-  let : ChartedSpace CoreBoundaryIH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+  let : ChartedSpace CoreIntrinsicBoundaryHalfSpace (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
   dsimp only
   exact (cutCore_boundary_eq_frontier I hdim hδ f hf hdisj hs).trans
     (range_cuttingSphereAttachment hδ f hf hdisj).symm

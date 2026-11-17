@@ -237,7 +237,7 @@ theorem circSafe_closure_disjoint : Pairwise fun e e' : sphereEdgeBundle.EdgeEnd
     Disjoint (closure (sphereCircleBundle.tube (circSafeBase e : Set sphereCircleBaseOpens)))
       (closure (sphereCircleBundle.tube (circSafeBase e' : Set sphereCircleBaseOpens))) := by
   intro e e' hne
-  exact ((sphereCircleBundle.tube_disjoint_GSAFE (circTubeBaseW_disjoint hne)).mono
+  exact ((sphereCircleBundle.tube_disjoint (circTubeBaseW_disjoint hne)).mono
     ((closure_tube_circSafeBase e).trans (circWideMap_square_subset_tubeW e))
     ((closure_tube_circSafeBase e').trans (circWideMap_square_subset_tubeW e')))
 

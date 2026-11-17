@@ -50,7 +50,7 @@ namespace Rows
 
 variable (Rw : Rows W E)
 
-theorem region_subset_regionM2 : Rw.circle.region ⊆ slimExcisedRegion Rw.slim := by
+theorem region_subset_slimExcisedRegion : Rw.circle.region ⊆ slimExcisedRegion Rw.slim := by
   rw [← Rw.junctions.region_eq]
   exact sdiff_subset
 
@@ -166,13 +166,13 @@ theorem sharedSet_pairwise_disjoint :
 theorem isCompact_sharedSet (σ : Rw.SharedFace) : IsCompact (Rw.sharedSet σ) :=
   Rw.slim.isCompact_endSet σ.1
 
-theorem sharedSet_disjoint_regionM2 (σ : Rw.SharedFace) :
+theorem sharedSet_disjoint_slimExcisedRegion (σ : Rw.SharedFace) :
     Disjoint (Rw.sharedSet σ) (slimExcisedRegion Rw.slim) :=
   Set.disjoint_left.2 fun _ hx hx2 => hx2.2 (Rw.junctions.shared_removed σ hx)
 
 theorem sharedSet_disjoint_region (σ : Rw.SharedFace) :
     Disjoint (Rw.sharedSet σ) Rw.circle.region :=
-  (Rw.sharedSet_disjoint_regionM2 σ).mono_right Rw.region_subset_regionM2
+  (Rw.sharedSet_disjoint_slimExcisedRegion σ).mono_right Rw.region_subset_slimExcisedRegion
 
 end Rows
 
@@ -230,9 +230,9 @@ theorem sharedSet_disjoint_edgePiece (σ : Rw.SharedFace) :
   have hxd : (y : W.Carrier) ∈ Rw.edge.disk c := ⟨y, ⟨rfl, hyl⟩, rfl⟩
   obtain ⟨r, hr⟩ := Rw.rim_nonempty hyc
   have hr2 : r ∈ slimExcisedRegion Rw.slim :=
-    Rw.region_subset_regionM2 (Rw.rim_subset_region hyc hr)
+    Rw.region_subset_slimExcisedRegion (Rw.rim_subset_region hyc hr)
   have hx2 : (y : W.Carrier) ∉ slimExcisedRegion Rw.slim := fun h =>
-    Set.disjoint_left.1 (Rw.sharedSet_disjoint_regionM2 σ) hxσ h
+    Set.disjoint_left.1 (Rw.sharedSet_disjoint_slimExcisedRegion σ) hxσ h
   obtain ⟨z, hzd, hzf⟩ := inter_frontier_nonempty_of_isPreconnected (Rw.edge.isPreconnected_disk c)
     ⟨r, Rw.edge.rim_subset_disk c hr, hr2⟩ ⟨_, hxd, hx2⟩
   rw [Rw.junctions.frontier_slimExcisedRegion_eq_residualBoundary] at hzf
@@ -303,7 +303,7 @@ theorem rim_disjoint_closure_collar {c : Rw.edge.Base} (hc : c ∈ Rw.edge.cbase
     exact ((W.model.isInteriorPoint_iff_not_isBoundaryPoint _).1 hint) h
   · have hM1 : (Rw.cusp.piece i).map q ∈ zeroCuspComplement Rw.zero Rw.cusp :=
       DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.slimExcisedRegion_subset_zeroCuspComplement Rw.slim
-        (Rw.region_subset_regionM2 (Rw.rim_subset_region hc hxr))
+        (Rw.region_subset_slimExcisedRegion (Rw.rim_subset_region hc hxr))
     exact hM1 (interior_mono (subset_union_right.trans' (subset_iUnion
       (fun b => range (Rw.cusp.piece b).map) i)) h)
 

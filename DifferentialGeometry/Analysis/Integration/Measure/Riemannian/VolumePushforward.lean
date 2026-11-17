@@ -72,7 +72,7 @@ private local instance measurableModelSpaceBQ3 : MeasurableSpace E := borel E
 private local instance borelModelSpaceBQ3 : BorelSpace E := ⟨rfl⟩
 private local instance measurableSourceBQ3 : MeasurableSpace M₀ := borel M₀
 private local instance borelSourceBQ3 : BorelSpace M₀ := ⟨rfl⟩
-local instance measurableTargetBQ3 : MeasurableSpace M := borel M
+local instance borelMeasurableSpace : MeasurableSpace M := borel M
 private local instance borelTargetBQ3 : BorelSpace M := ⟨rfl⟩
 
 private theorem riemannianVolumeMeasure_preimage_patch (g : SmoothRiemannianMetric I M)
