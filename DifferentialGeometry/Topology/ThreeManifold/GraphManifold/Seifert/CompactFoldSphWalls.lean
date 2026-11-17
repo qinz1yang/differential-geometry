@@ -133,9 +133,6 @@ theorem refl_eq_self_sph (i : Fin 3) {z : ℂ} (hz : z ∈ σ.reflChart i)
   · exact refl_one_eq_self_sph hw
   · exact refl_two_eq_self_sph hs hw ((mem_reflChart_two_iff_sph hs).1 hz).1
 
-omit hs in
-theorem sphReflNbhd_subset (i : Fin 3) (W : Set ℂ) : HypFold.reflNbhd σ i W ⊆ W := inter_subset_left
-
 theorem isOpen_sphReflNbhd (i : Fin 3) {W : Set ℂ} (hW : IsOpen W) (hWc : W ⊆ σ.reflChart i) :
     IsOpen (HypFold.reflNbhd σ i W) := by
   simpa [HypFold.reflNbhd] using

@@ -369,7 +369,8 @@ variable (σ) in
 def reflNbhd (i : Fin 3) (W : Set ℂ) : Set ℂ := W ∩ σ.refl i ⁻¹' W
 
 omit h in
-theorem reflNbhd_subset (i : Fin 3) (W : Set ℂ) : reflNbhd σ i W ⊆ W := inter_subset_left
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.reflNbhd_subset
+    (i : Fin 3) (W : Set ℂ) : reflNbhd σ i W ⊆ W := inter_subset_left
 
 theorem isOpen_reflNbhd (i : Fin 3) {W : Set ℂ} (hW : IsOpen W) (hWd : ∀ z ∈ W, ‖z‖ < 1) :
     IsOpen (reflNbhd σ i W) := by
