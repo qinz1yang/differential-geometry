@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Filter.AtTop
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabScalarDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSlabAnchorTransport
 public import DifferentialGeometry.Topology.Sequences.Subsequence
@@ -98,10 +99,6 @@ theorem selection_step (H : ObservedHistory.{u}) (q : CutoffParameters)
   obtain ⟨s, has, hsT, y, hbad', hQ, hRQ, hQρ, -, hwin, -, -, hgood⟩ := hsel
   exact ⟨s, has, hsT, y, hbad', hQ, hRQ, hQρ, hwin, hgood⟩
 
-theorem tendsto_sqrt_div {f : ℕ → ℝ} (hf : Tendsto f atTop atTop) {c : ℝ} (hc : 0 < c) :
-    Tendsto (fun n => Real.sqrt (f n) / c) atTop atTop :=
-  (Real.tendsto_sqrt_atTop.comp hf).atTop_div_const hc
-
 theorem window_of_large_L {Tn s L Q r T' : ℝ} (hQ : 0 < Q)
     (hw : Tn - r ^ 2 / 2 ≤ s - L ^ 2 / Q) (hL : max 1 T' ≤ L) :
     Tn - r ^ 2 / 2 ≤ s - T' / Q := by
@@ -176,7 +173,7 @@ theorem selection_of_bad_sequence {Kh : ℕ → ObservedHistory.{u}} (q : ℕ �
   set R0 : ℕ → ℝ := fun n =>
     metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (Tn n)) (Tn n)) (x n) with hR0def
   have hL : Tendsto (fun n => Real.sqrt (R0 n * r n ^ 2) / 4) atTop atTop :=
-    tendsto_sqrt_div hdiv (by norm_num)
+    tendsto_sqrt_div_atTop hdiv (by norm_num)
   have hwin' : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (Tn n : ℝ) - r n ^ 2 / 2 ≤ (σ n : ℝ) - T /
       metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n) := by
     intro T hT
@@ -193,7 +190,7 @@ theorem selection_of_bad_sequence {Kh : ℕ → ObservedHistory.{u}} (q : ℕ �
   · refine tendsto_atTop_mono (fun n => ?_) (hL.atTop_mul_atTop₀ hL)
     exact window_room (hQ n) (hwin n)
   · have h200 : Tendsto (fun n => Real.sqrt (R0 n * r n ^ 2) / 200) atTop atTop :=
-      tendsto_sqrt_div hdiv (by norm_num)
+      tendsto_sqrt_div_atTop hdiv (by norm_num)
     refine tendsto_atTop_mono (fun n => ?_) h200
     have hs : Real.sqrt (R0 n) ≤ Real.sqrt
         (metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)) :=

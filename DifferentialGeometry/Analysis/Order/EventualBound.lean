@@ -7,6 +7,7 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic
+public import DifferentialGeometry.Analysis.Estimates.WindowBounds
 
 @[expose] public section
 
@@ -101,5 +102,12 @@ theorem exists_const_eventually_of_subseq_mono {P : ℕ → ℝ → Prop} {G : �
   obtain ⟨i, hi, hiN⟩ := (hev.and (eventually_ge_atTop N)).exists
   have hψi : (N : ℝ) ≤ (ψ i : ℝ) := by exact_mod_cast hiN.trans (hψ.id_le i)
   exact hbad (ψ i) (hmono _ _ _ hC₀ (by linarith) hi)
+
+theorem late_of_window_seq {c Tno Tn σ R : ℕ → ℝ} (hc : ∀ k, 0 < c k)
+    (hTn : ∀ k, Tn k = Tno k / c k) (h2 : ∀ k, 2 * c k < Tno k)
+    (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, Tn k - 1 ^ 2 / 2 ≤ σ k - T / R k) :
+    ∀ B : ℝ, 0 < B → ∀ᶠ k in atTop, ∀ v : ℝ, σ k - B / R k ≤ v → 3 * Tno k / 4 < c k * v :=
+  fun B hB => (hwin B hB).mono fun k hk _ hv =>
+    DifferentialGeometry.Analysis.three_quarters_mul_lt_mul_of_window (hc k) (hTn k) (h2 k) hk hv
 
 end DifferentialGeometry.Analysis.Order

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Real.Inequalities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.ScalarDifferential
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Hamilton
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.Interfaces
@@ -458,12 +459,6 @@ end Definitions
 
 section CurvatureScaleDerivatives
 
-theorem inverse_root_gradient_bound_iff {R G C : Real} (hR : 0 < R) :
-    1 / 2 * G / (R * Real.sqrt R) ≤ C ↔ G ≤ 2 * C * (R * Real.sqrt R) := by
-  have hpos : 0 < R * Real.sqrt R := mul_pos hR (Real.sqrt_pos.2 hR)
-  rw [div_le_iff₀ hpos]
-  constructor <;> intro h <;> linarith
-
 end CurvatureScaleDerivatives
 
 section GoodPointDerivatives
@@ -504,7 +499,7 @@ theorem inverse_curvature_derivative_bounds
           CStar * Real.sqrt ((S.base.metric t).inner x v v)) ∧
       |deriv (fun tau : Real => S.scalar tau x) t| / S.scalar t x ^ 2 ≤ CStar := by
   refine ⟨fun v => ?_, (div_le_iff₀ (pow_pos hR 2)).2 htime⟩
-  rw [inverse_root_gradient_bound_iff hR]
+  rw [DifferentialGeometry.Analysis.Real.inverse_root_gradient_bound_iff hR]
   calc |scalarDifferential (I := I) S t x v|
       ≤ 2 * CStar * (S.scalar t x * Real.sqrt (S.scalar t x)) *
           Real.sqrt ((S.base.metric t).inner x v v) := hgrad v

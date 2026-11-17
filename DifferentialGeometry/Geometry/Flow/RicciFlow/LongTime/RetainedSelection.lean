@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Filter.AtTop
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalSelection
 
 @[expose] public section
@@ -148,7 +149,7 @@ theorem selection_of_bad_sequence_retained {Kh : ℕ → ObservedHistory.{u}}
   set R0 : ℕ → ℝ := fun n =>
     metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (Tn n)) (Tn n)) (x n) with hR0def
   have hL : Tendsto (fun n => Real.sqrt (R0 n * r n ^ 2) / 4) atTop atTop :=
-    tendsto_sqrt_div hdiv (by norm_num)
+    tendsto_sqrt_div_atTop hdiv (by norm_num)
   have hwin' : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (Tn n : ℝ) - r n ^ 2 / 2 ≤ (σ n : ℝ) - T /
       metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n) := by
     intro T hT
@@ -165,7 +166,7 @@ theorem selection_of_bad_sequence_retained {Kh : ℕ → ObservedHistory.{u}}
   · refine tendsto_atTop_mono (fun n => ?_) (hL.atTop_mul_atTop₀ hL)
     exact window_room (hQ n) (hwin n)
   · have h200 : Tendsto (fun n => Real.sqrt (R0 n * r n ^ 2) / 200) atTop atTop :=
-      tendsto_sqrt_div hdiv (by norm_num)
+      tendsto_sqrt_div_atTop hdiv (by norm_num)
     refine tendsto_atTop_mono (fun n => ?_) h200
     have hs : Real.sqrt (R0 n) ≤ Real.sqrt
         (metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)) :=

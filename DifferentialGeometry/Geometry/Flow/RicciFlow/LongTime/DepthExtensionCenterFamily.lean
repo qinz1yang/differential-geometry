@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.FilterBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Crossing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitStayEstimate
 public import DifferentialGeometry.Analysis.Calculus.FiniteMonotone
@@ -122,7 +123,7 @@ theorem exists_R4_center_family :
     have h1 := hR4 (K k) (i k) (rec k) (haT k) (seedTrace k) (hf k) (hl k) (hOld k) (hcan k)
       (hacc k) (hm k) (hDm k) (hcr k) (hseed k) (hysc k (wp k) (hwp k)) hδ (σ k) (hσ k) (hsT k)
       (has k) (y k) (hwp k)
-    have h2 := eventually_close (s := (σ k : ℝ)) (hR k)
+    have h2 := DifferentialGeometry.Analysis.eventually_sub_le_inv_nhdsLT (s := (σ k : ℝ)) (hR k)
     rw [hσ k] at h2
     have h3 : ∀ᶠ t' in 𝓝[<] (K k).time (i k).succ, (aSeed k : ℝ) < t' :=
       Filter.mem_of_superset (Ioo_mem_nhdsLT (show (aSeed k : ℝ) < (K k).time (i k).succ from
@@ -135,7 +136,7 @@ theorem exists_R4_center_family :
     refine ⟨a, ?_, c, d⟩
     rw [hσ k]
     exact b
-  obtain ⟨t', ht'⟩ := exists_pick_frequently_eventually hfreq hgoodset
+  obtain ⟨t', ht'⟩ := DifferentialGeometry.Analysis.exists_seq_of_frequently_of_eventually_nhdsLT hfreq hgoodset
   have hmem : ∀ k, t' k ∈ Ioo ((K k).time (i k).castSucc) ((K k).time (i k).succ) := fun k =>
     ⟨(ht' k).2.2.2.2, by rw [← hσ k]; exact (ht' k).2.2.1.2⟩
   let t : ∀ k, Icc (0 : ℝ) (K k).toHistory.horizon := fun k =>

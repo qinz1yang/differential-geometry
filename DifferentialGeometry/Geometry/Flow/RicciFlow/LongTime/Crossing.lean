@@ -72,18 +72,6 @@ theorem scalar_lt_half_scale_of_sep_seed {a C R scal S : ℝ}
   have := le_max_left a (C * R)
   linarith
 
-theorem exists_pick_frequently_eventually {s : ℕ → ℝ} {Bad Good : ℕ → ℝ → Prop}
-    (hB : ∀ m, ∃ᶠ t in 𝓝[<] s m, Bad m t) (hG : ∀ m, ∀ᶠ t in 𝓝[<] s m, Good m t) :
-    ∃ t : ℕ → ℝ, ∀ m, Bad m (t m) ∧ Good m (t m) := by
-  choose t ht using fun m => ((hB m).and_eventually (hG m)).exists
-  exact ⟨t, ht⟩
-
-theorem eventually_close {s R : ℝ} (hR : 0 < R) :
-    ∀ᶠ t in 𝓝[<] s, s - t ≤ 1 / R ∧ t < s := by
-  have hpos : 0 < 1 / R := by positivity
-  filter_upwards [Ioo_mem_nhdsLT (show s - 1 / R < s by linarith)] with t ht
-  exact ⟨by linarith [ht.1], ht.2⟩
-
 theorem hcomp_event_of_records :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (H : ObservedHistory.{u}) (e : Fin H.eventCount) {q : CutoffParameters}

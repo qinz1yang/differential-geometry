@@ -215,14 +215,6 @@ theorem ricciEigenScalar3_le_half_scalar_add_of_sectional_lower_bounds {l1 l2 l3
     ring
   refine ⟨?_, ?_, ?_⟩ <;> linarith
 
-theorem pairwise_nonneg_iff_two_smallest_sum_nonneg {a b c : ℝ} (hab : a ≤ b) (hbc : b ≤ c) :
-    (0 ≤ a + b ∧ 0 ≤ a + c ∧ 0 ≤ b + c) ↔ 0 ≤ a + b := by
-  constructor
-  · intro h
-    exact h.1
-  · intro h
-    exact ⟨h, by linarith, by linarith⟩
-
 end DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

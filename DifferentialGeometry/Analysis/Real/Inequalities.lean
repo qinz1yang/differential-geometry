@@ -83,4 +83,45 @@ theorem mul_pow_le_mul_pow_of_le {m n : ℕ} (h : m ≤ n) :
     (5 / 6 : ℝ) * 3 ^ m ≤ (5 / 6 : ℝ) * 3 ^ n :=
   mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by norm_num) h) (by norm_num)
 
+theorem mul_max_le_iff_mul_max_div_le {A B X S c : ℝ} (hc : 0 < c) :
+    A * max B (c * X) ≤ c * S ↔ A * max (B / c) X ≤ S := by
+  have hmax : max B (c * X) = c * max (B / c) X := by
+    rw [mul_max_of_nonneg _ _ hc.le, mul_div_cancel₀ B hc.ne']
+  rw [hmax, mul_left_comm, mul_le_mul_iff_of_pos_left hc]
+
+theorem two_mul_le_sq_half_add_one (x : ℝ) : 2 * x ≤ (x / 2 + 1) ^ 2 := by
+  nlinarith [sq_nonneg (x / 2 - 1)]
+
+theorem one_sub_inv_le_one_sub_inv_add (n N : ℕ) :
+    1 - 1 / ((n : ℝ) + 2) ≤ 1 - 1 / (((n + N : ℕ) : ℝ) + 2) := by
+  have : (n : ℝ) ≤ ((n + N : ℕ) : ℝ) := by exact_mod_cast Nat.le_add_right n N
+  have h := one_div_le_one_div_of_le (by positivity : (0 : ℝ) < (n : ℝ) + 2)
+    (by linarith : (n : ℝ) + 2 ≤ ((n + N : ℕ) : ℝ) + 2)
+  linarith
+
+theorem inverse_root_gradient_bound_iff {R G C : ℝ} (hR : 0 < R) :
+    1 / 2 * G / (R * Real.sqrt R) ≤ C ↔ G ≤ 2 * C * (R * Real.sqrt R) := by
+  have hpos : 0 < R * Real.sqrt R := mul_pos hR (Real.sqrt_pos.2 hR)
+  rw [div_le_iff₀ hpos]
+  constructor <;> intro h <;> linarith
+
+theorem recenterScale_bounds (A : ℝ) :
+    A < max (A + 1) 3 ∧ 2 < max (A + 1) 3 := by
+  constructor
+  · linarith [le_max_left (A + 1) (3 : ℝ)]
+  · linarith [le_max_right (A + 1) (3 : ℝ)]
+
+theorem recenteredDepth_ge_half {Hd s B : ℝ} (hB : 0 ≤ B)
+    (hs : -(Hd / 2) ≤ s) :
+    B * Hd / 2 ≤ B * (Hd + s) := by
+  nlinarith [mul_le_mul_of_nonneg_left hs hB]
+
+theorem pairwise_nonneg_iff_two_smallest_sum_nonneg {a b c : ℝ} (hab : a ≤ b) (hbc : b ≤ c) :
+    (0 ≤ a + b ∧ 0 ≤ a + c ∧ 0 ≤ b + c) ↔ 0 ≤ a + b := by
+  constructor
+  · intro h
+    exact h.1
+  · intro h
+    exact ⟨h, by linarith, by linarith⟩
+
 end DifferentialGeometry.Analysis.Real

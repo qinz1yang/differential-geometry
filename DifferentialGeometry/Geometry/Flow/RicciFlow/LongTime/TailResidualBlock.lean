@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Filter.AtTop
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TailShift
 
 @[expose] public section
@@ -388,14 +389,14 @@ theorem block_of_tail {K : ℕ → RetainedCoreHistory.{u}}
     (fun n => (hacc (n + (N₀ + N₁))).trans (shiftInv n (N₀ + N₁)))
     (fun n => (shiftLe n (N₀ + N₁)).trans (hrad (n + (N₀ + N₁))))
     (fun n => le_trans (by omega) (hord (n + (N₀ + N₁))))
-    (fun T hT => eventually_add (N₀ + N₁) (hT₀K T hT))
+    (fun T hT => (Filter.eventually_atTop_add_nat_iff (N₀ + N₁)).2 (hT₀K T hT))
     (pF := fun n => pF (n + (N₀ + N₁))) (fun n => recordsFK (n + (N₀ + N₁)))
     (fun n i hi => (hδFK (n + (N₀ + N₁)) i hi).trans (shiftInv n (N₀ + N₁)))
     hphi (Q := fun n => Q (n + (N₀ + N₁))) (a₀K := fun n => a₀K (n + (N₀ + N₁)))
     (fun n => hHIK (n + (N₀ + N₁)))
     (fun n i hi b => (shiftScale n (N₀ + N₁) (Q (n + (N₀ + N₁)))).trans
       (hscaleK (n + (N₀ + N₁)) i hi b))
-    (eventually_add (N₀ + N₁) hbirthAK) (fun n => hpinchK (n + (N₀ + N₁)))
+    ((Filter.eventually_atTop_add_nat_iff (N₀ + N₁)).2 hbirthAK) (fun n => hpinchK (n + (N₀ + N₁)))
     (fun n => Tn (n + (N₀ + N₁))) (fun n => aSeed (n + (N₀ + N₁))) (fun n => haT (n + (N₀ + N₁)))
     (fun n => hsT (n + (N₀ + N₁))) (fun n => has (n + (N₀ + N₁))) (fun n => pT (n + (N₀ + N₁)))
     (fun n => seedTrace (n + (N₀ + N₁))) (fun n => hslabT (n + (N₀ + N₁)))
@@ -408,7 +409,7 @@ theorem block_of_tail {K : ℕ → RetainedCoreHistory.{u}}
     (fun n => (hN₁ (n + (N₀ + N₁)) (by omega)).2.1)
     (fun n => hfinK (n + (N₀ + N₁))) hJ2
   exact j10Blk_of_shift (N₀ + N₁) (block_of_residual (fun n => recordsK (n + (N₀ + N₁)))
-    (fun T hT C hC => eventually_add (N₀ + N₁) (hsep T hT C hC))
+    (fun T hT C hC => (Filter.eventually_atTop_add_nat_iff (N₀ + N₁)).2 (hsep T hT C hC))
     (fun n => hcanK (n + (N₀ + N₁)))
     (fun n => (hacc (n + (N₀ + N₁))).trans (shiftInv n (N₀ + N₁)))
     (fun n => le_trans (by omega) (hord (n + (N₀ + N₁))))

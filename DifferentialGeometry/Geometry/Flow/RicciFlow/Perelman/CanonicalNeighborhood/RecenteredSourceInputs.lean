@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Real.Inequalities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessParabolicTransport
 public import DifferentialGeometry.Analysis.Pinching.Admissible
 
@@ -14,12 +15,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
 
-theorem recenterScale_bounds (A : ℝ) :
-    A < max (A + 1) 3 ∧ 2 < max (A + 1) 3 := by
-  constructor
-  · linarith [le_max_left (A + 1) (3 : ℝ)]
-  · linarith [le_max_right (A + 1) (3 : ℝ)]
-
 theorem parabolicTime_mem_recenteredWindow {Hd s B u : ℝ} (hB : 0 < B)
     (hs : s ≤ 0) (hu : u ∈ Set.Icc (-(B * (Hd + s))) 0) :
     parabolicTime s B u ∈ Set.Icc (-Hd) 0 := by
@@ -30,11 +25,6 @@ theorem parabolicTime_mem_recenteredWindow {Hd s B u : ℝ} (hB : 0 < B)
   change -Hd ≤ s + u / B ∧ s + u / B ≤ 0
   constructor <;> linarith
 
-theorem recenteredDepth_ge_half {Hd s B : ℝ} (hB : 0 ≤ B)
-    (hs : -(Hd / 2) ≤ s) :
-    B * Hd / 2 ≤ B * (Hd + s) := by
-  nlinarith [mul_le_mul_of_nonneg_left hs hB]
-
 theorem tendsto_recenteredDepth {iota : Type*} {l : Filter iota}
     {Hd s : iota → ℝ} {B : ℝ} (hB : 0 < B)
     (hHd : Filter.Tendsto Hd l Filter.atTop)
@@ -43,7 +33,7 @@ theorem tendsto_recenteredDepth {iota : Type*} {l : Filter iota}
   refine Filter.tendsto_atTop.2 fun b => ?_
   filter_upwards [hHd.eventually_ge_atTop (2 * b / B), hs] with i hi hsi
   have hmul := (div_le_iff₀ hB).1 hi
-  have hhalf := recenteredDepth_ge_half hB.le hsi
+  have hhalf := DifferentialGeometry.Analysis.Real.recenteredDepth_ge_half hB.le hsi
   nlinarith
 
 theorem rescalePinchingFunction_rescale (B Q : ℝ) (Phi : ℝ → ℝ) :

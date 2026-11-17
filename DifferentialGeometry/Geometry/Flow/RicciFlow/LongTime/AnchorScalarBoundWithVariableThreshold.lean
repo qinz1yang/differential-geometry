@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.FilterBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnchorScalarBound
 
 @[expose] public section
@@ -176,7 +177,7 @@ theorem eventually_metricScalarAt_le_mul_on_ball_of_globalCanonicalWindows {Cg :
     (hord := hord) (hpinchK0 := hpinchK0) (Kh := Kh) (hKh := rfl) (σ := σ)
     (hσ := fun _ => rfl) (y := y) (hyG := hyG) (R := R) (hRpos := hRpos) (hRn := hRn)
     (hRle := hRle)
-    (hT₀ := DifferentialGeometry.RicciFlow.Surgery.Topology.hT₀_seed (Tn := fun n => (Tn n : ℝ)) (σ := fun n => (σ n : ℝ)) hRpos hwinF)
+    (hT₀ := DifferentialGeometry.Analysis.eventually_sub_div_le_of_pos (Tn := fun n => (Tn n : ℝ)) (σ := fun n => (σ n : ℝ)) hRpos hwinF)
     (Tn := Tn) (aSeed := aSeed) (haT := haT) (hsT := hsT) (has := has) (pT := pT)
     (seedTrace := seedTrace) (L := L) (hL := hL) (hCg := hCg)
     (hgood := hgood) (hwin := hwin) (hr := one_pos)

@@ -1,8 +1,9 @@
 module
 
+public import DifferentialGeometry.Analysis.Real.Inequalities
+public import DifferentialGeometry.Analysis.Real.Reciprocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterAgeObject
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalizedCapWindowAbsence
-public import DifferentialGeometry.Analysis.Estimates.FilterBounds
 public import DifferentialGeometry.Analysis.Estimates.ProfileBounds
 public import DifferentialGeometry.Analysis.Estimates.WindowBounds
 
@@ -18,27 +19,6 @@ open scoped NNReal Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
-theorem two_mul_le_sq_half_add_one (x : ℝ) : 2 * x ≤ (x / 2 + 1) ^ 2 := by
-  nlinarith [sq_nonneg (x / 2 - 1)]
-
-theorem mul_inv_sq_le_inv {N a ρT : ℝ} (ha : 0 < a) (hρT : 0 < ρT)
-    (h : N * a ≤ ρT ^ 2) : N * (ρT ^ 2)⁻¹ ≤ a⁻¹ := by
-  rw [← div_eq_mul_inv, div_le_iff₀ (pow_pos hρT 2), inv_mul_eq_div, le_div_iff₀ ha]
-  exact h
-
-theorem sepK_iff_orig {A B X S c : ℝ} (hc : 0 < c) :
-    A * max B (c * X) ≤ c * S ↔ A * max (B / c) X ≤ S := by
-  have hmax : max B (c * X) = c * max (B / c) X := by
-    rw [mul_max_of_nonneg _ _ hc.le, mul_div_cancel₀ B hc.ne']
-  rw [hmax, mul_left_comm, mul_le_mul_iff_of_pos_left hc]
-
-theorem late_of_window_seq {c Tno Tn σ R : ℕ → ℝ} (hc : ∀ k, 0 < c k)
-    (hTn : ∀ k, Tn k = Tno k / c k) (h2 : ∀ k, 2 * c k < Tno k)
-    (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, Tn k - 1 ^ 2 / 2 ≤ σ k - T / R k) :
-    ∀ B : ℝ, 0 < B → ∀ᶠ k in atTop, ∀ v : ℝ, σ k - B / R k ≤ v → 3 * Tno k / 4 < c k * v :=
-  fun B hB => (hwin B hB).mono fun k hk _ hv =>
-    DifferentialGeometry.Analysis.three_quarters_mul_lt_mul_of_window (hc k) (hTn k) (h2 k) hk hv
 
 theorem late_of_Ldomain {c Tno Tn σ R L t : ℝ} (hc : 0 < c) (hTn : Tn = Tno / c)
     (h2 : 2 * c < Tno) (hR : 1 ≤ R) (hL : Tn - 1 ^ 2 / 2 ≤ σ - L ^ 2 / R)
@@ -99,7 +79,7 @@ theorem sepRhoPlus'_of_recent {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     · have : N * (2 * r ^ 2) ≤ 0 :=
         mul_nonpos_of_nonpos_of_nonneg hN.le (by positivity)
       linarith [sq_nonneg ρT]
-  have h2 := mul_inv_sq_le_inv (by positivity : (0 : ℝ) < 2 * r ^ 2) hρT h1
+  have h2 := DifferentialGeometry.Analysis.Real.mul_inv_sq_le_inv (by positivity : (0 : ℝ) < 2 * r ^ 2) hρT h1
   have h3 : (2 * r ^ 2)⁻¹ = (r ^ 2)⁻¹ / 2 := by
     rw [mul_inv, div_eq_mul_inv]
     ring
@@ -133,7 +113,7 @@ theorem sepRhoPlus'_of_accuracy {H : ObservedHistory.{u}} {i : Fin H.eventCount}
   have hsq : (c * T / 2 + 1) ^ 2 ≤ (c * ti + 1) ^ 2 :=
     pow_le_pow_left₀ (by positivity) (by linarith) 2
   have hd2 : 2 * N ≤ (c * ti + 1) ^ 2 := by
-    have := two_mul_le_sq_half_add_one (c * T)
+    have := DifferentialGeometry.Analysis.Real.two_mul_le_sq_half_add_one (c * T)
     linarith
   have hηN : 2 * ((c * ti + 1)⁻¹) ^ 2 * N ≤ 1 := by
     have hd2pos : 0 < (c * ti + 1) ^ 2 := by positivity
@@ -224,12 +204,6 @@ theorem sepRhoPlus_old_of_new {q : CutoffParameters}
     N * max N (q.neckRadius t ^ 2)⁻¹ ≤ S :=
   (mul_le_mul_of_nonneg_left
     (max_le_max le_rfl (inv_sq_neckRadius_le hanti ht htT)) hN).trans h
-
-theorem hT₀_seed {Tn σ R : ℕ → ℝ} (hR : ∀ n, 0 < R n)
-    (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, Tn n - 1 ^ 2 / 2 ≤ σ n - T / R n) :
-    ∀ B : ℝ, ∀ᶠ n in atTop, Tn n - 1 ^ 2 / 2 ≤ σ n - B / R n := by
-  intro B
-  exact DifferentialGeometry.Analysis.eventually_sub_div_le_of_pos (a := 1 ^ 2 / 2) hR hwin B
 
 theorem hscaleK_of_accuracy {K : ℕ → RetainedCoreHistory.{u}} {T₀ : ℕ → ℝ}
     {p : ℕ → CutoffParameters}

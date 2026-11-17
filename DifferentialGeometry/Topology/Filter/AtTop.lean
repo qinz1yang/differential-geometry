@@ -1,6 +1,9 @@
 module
 
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Order.Filter.AtTopBot.Basic
+public import Mathlib.Order.Filter.AtTopBot.Field
 
 @[expose] public section
 
@@ -19,5 +22,9 @@ theorem eventually_atTop_add_nat_iff {P : ℕ → Prop} (N : ℕ) :
     rwa [Nat.sub_add_cancel hle] at h'
   · intro h
     exact (tendsto_add_atTop_nat N).eventually h
+
+theorem tendsto_sqrt_div_atTop {f : ℕ → ℝ} (hf : Tendsto f atTop atTop) {c : ℝ} (hc : 0 < c) :
+    Tendsto (fun n => Real.sqrt (f n) / c) atTop atTop :=
+  (Real.tendsto_sqrt_atTop.comp hf).atTop_div_const hc
 
 end Filter

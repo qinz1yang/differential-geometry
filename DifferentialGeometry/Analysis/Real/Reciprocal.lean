@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Int.Star
 public import Mathlib.Data.Rat.Star
 public import Mathlib.Tactic.FieldSimp
@@ -51,3 +52,12 @@ theorem three_reciprocals_eq_one {a b c : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b) (hc
     first
       | norm_num at h; done
       | decide
+
+namespace DifferentialGeometry.Analysis.Real
+
+theorem mul_inv_sq_le_inv {N a ρT : ℝ} (ha : 0 < a) (hρT : 0 < ρT)
+    (h : N * a ≤ ρT ^ 2) : N * (ρT ^ 2)⁻¹ ≤ a⁻¹ := by
+  rw [← div_eq_mul_inv, div_le_iff₀ (pow_pos hρT 2), inv_mul_eq_div, le_div_iff₀ ha]
+  exact h
+
+end DifferentialGeometry.Analysis.Real
