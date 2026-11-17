@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Divergence.Leibniz
 
 @[expose] public section
 
@@ -268,7 +269,7 @@ theorem expNegLap
           Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) =
         Geometry.Connection.sectionSmul (I := I) phi hphi (gradG (I := I) g fMap) := by
     ext y
-    rw [grad_g_apply, smoothSmul_apply, grad_g_apply]
+    rw [grad_g_apply, Geometry.Connection.sectionSmul_apply, grad_g_apply]
     change gradFun (I := I) g (fun y : M => Real.exp (-(f y))) y =
       phi y • gradFun (I := I) g f y
     dsimp [phi, expNeg]
@@ -303,7 +304,7 @@ theorem expNegLap
       rw [hmf]
       rfl
     rw [hneg, hactExp]
-    rw [smoothSmul_apply, grad_g_apply]
+    rw [Geometry.Connection.sectionSmul_apply, grad_g_apply]
     dsimp [phi, expNeg]
     simp [smul_eq_mul]
   change divergenceG (I := I) g

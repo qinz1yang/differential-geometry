@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeVertices
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatReduce
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatSurj
 public import DifferentialGeometry.Topology.Algebra.Group.BezoutShift
@@ -274,9 +275,9 @@ theorem liftP_mem_closedDomain_of_T {x : ModelCoordinates} (hT : planeOf x ∈ K
     (h0 : planeOf x ≠ 0) (h1 : planeOf x ≠ K.σ.vertexOne) (h2 : planeOf x ≠ K.σ.vertexTwo) :
     K.liftP x ∈ closedDomain := by
   refine ⟨norm_f_lt K.D hT h0, fun h => h1 ?_, fun h => h2 ?_⟩
-  · exact eq_of_f_eq K.D hT h0 K.σ.vertexOne_mem_triangle vertexOne_ne_zero
+  · exact eq_of_f_eq K.D hT h0 K.σ.vertexOne_mem_triangle K.σ.vertexOne_ne_zero
       (h.trans (f_vertexOne K.D).symm)
-  · exact eq_of_f_eq K.D hT h0 K.σ.vertexTwo_mem_triangle vertexTwo_ne_zero
+  · exact eq_of_f_eq K.D hT h0 K.σ.vertexTwo_mem_triangle K.σ.vertexTwo_ne_zero
       (h.trans (f_vertexTwo K.D).symm)
 
 theorem liftM_fst (x : ModelCoordinates) :

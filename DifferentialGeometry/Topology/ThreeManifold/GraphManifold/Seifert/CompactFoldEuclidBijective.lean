@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeVertices
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCore
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatPatches
 public import Mathlib.RingTheory.Etale.Weakly
@@ -34,14 +35,6 @@ open DifferentialGeometry.Geometry.Euclidean
 open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable (σ : Geometry.Euclidean.EuclidShape)
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.isOpen_interiorSet : IsOpen (ClosedTriangle.intT σ) := by
-  have e : ClosedTriangle.intT σ = ⋂ i, {z | 0 < σ.wallSide i z} := by
-    ext z
-    simp [ClosedTriangle.intT]
-  rw [e]
-  exact isOpen_iInter_of_finite fun i =>
-    isOpen_lt continuous_const (σ.contDiff_wallSide i).continuous
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.isClosed_triangle : IsClosed σ.triangle := by
   have e : σ.triangle = ⋂ i, {z | 0 ≤ σ.wallSide i z} := by
@@ -85,18 +78,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.germ_wallOne 
     norm_num
   rw [compactOuterGerm, hn, hq, hp]
   ring
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.vertexOne_ne_zero : σ.vertexOne ≠ 0 := by
-  intro h
-  have := σ.norm_vertexOne
-  rw [h, norm_zero] at this
-  linarith [σ.sin_θ₂_pos]
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.vertexTwo_ne_zero : σ.vertexTwo ≠ 0 := by
-  intro h
-  have := σ.norm_vertexTwo
-  rw [h, norm_zero] at this
-  linarith [σ.sin_θ₁_pos]
 
 section Local
 

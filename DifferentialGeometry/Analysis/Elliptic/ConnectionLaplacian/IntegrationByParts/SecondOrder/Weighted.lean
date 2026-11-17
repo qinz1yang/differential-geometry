@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.SecondOrder.Basic
 public import DifferentialGeometry.Analysis.Integration.Measure.Chart.Localization
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Divergence.Leibniz
 
 @[expose] public section
 
@@ -87,7 +88,7 @@ lemma tangentSectionAction_smoothSmul
     tangentSectionAction (I := I) (Geometry.Connection.sectionSmul (I := I) ρ hρ B) f x =
       ρ x * tangentSectionAction (I := I) B f x := by
   rw [tangentSectionAction_def, tangentSectionAction_def]
-  rw [smoothSmul_apply]
+  rw [sectionSmul_apply]
   change tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, ℝ)) (f x)
       ((mfderiv I 𝓘(ℝ) f x) (ρ x • B x)) =
     ρ x * tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, ℝ)) (f x)

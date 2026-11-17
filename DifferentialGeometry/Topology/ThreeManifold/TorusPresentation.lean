@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Contract
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeamSurface
 
 @[expose] public section
 
@@ -29,15 +30,6 @@ theorem pairSide_ne_not (j : Fin T.pairing.count) (b : Bool) :
 theorem pairSide_ne_of_ne {j k : Fin T.pairing.count} (h : j ≠ k) (b c : Bool) :
     T.pairSide j b ≠ T.pairSide k c := by
   cases b <;> cases c <;> simp [pairSide, h]
-
-theorem cutMap_mem_seamSurface_block {k : Fin T.pairing.count}
-    {x : T.cutCarrier.Carrier} (hx : x ∈ T.pairing.gluing.block k) :
-    T.cutMap x ∈ T.seamSurface k := by
-  rcases hx with hx | hx
-  · refine ⟨(T.pairing.leftParam k).symm ⟨x, hx⟩, ?_⟩
-    rw [seamTorus_eq_cutMap, Homeomorph.apply_symm_apply]
-  · refine ⟨(T.pairing.matching k).symm ((T.pairing.rightParam k).symm ⟨x, hx⟩), ?_⟩
-    rw [seamTorus_eq_cutMap_right, Diffeomorph.apply_symm_apply, Homeomorph.apply_symm_apply]
 
 theorem eq_of_cutMap_eq_of_interior {y x : T.cutCarrier.Carrier}
     (hy : T.cutCarrier.model.IsInteriorPoint y) (h : T.cutMap y = T.cutMap x) : y = x := by

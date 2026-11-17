@@ -10627,6 +10627,7 @@ public import DifferentialGeometry.Geometry.DifferentialForm.Poincare
 public import DifferentialGeometry.Geometry.DifferentialForm.Pullback
 public import DifferentialGeometry.Geometry.DifferentialForm.ZeroForm
 public import DifferentialGeometry.Geometry.Euclidean.CircleAngle
+public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeVertices
 public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 public import DifferentialGeometry.Geometry.Euclidean.PlaneRotation
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
@@ -30800,6 +30801,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.TwoArcSlab
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniqueness
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniquenessProof
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeamSurface
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SplitMove
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SurfaceCoreDecomposition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SyncedMobiusPiece

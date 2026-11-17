@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Multiplication.LeibnizSource
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Variational.SmoothApproximation
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Divergence.Leibniz
 
 @[expose] public section
 
@@ -141,7 +142,7 @@ private lemma grad_g_smul_smooth_section_eq
       (Geometry.Connection.sectionSmul (I := I) v hv
         (gradG (I := I) g φMap :
           Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)) x
-  rw [smoothSmul_apply, smoothSmul_apply]
+  rw [Geometry.Connection.sectionSmul_apply, Geometry.Connection.sectionSmul_apply]
   simp only [grad_g_apply]
   exact gradFun_smul_smooth_eq_pointwise (I := I) (M := M) g hφ hv x
 

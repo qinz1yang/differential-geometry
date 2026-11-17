@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lipschitz.Basic
 public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Divergence.Leibniz
 public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceTent
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import DifferentialGeometry.Geometry.Operator.Laplacian.MaximumPrinciple
@@ -194,7 +195,7 @@ theorem hasWeakRiemannianGradLp_of_lipschitz_of_hasCompactSupport
       funext x
       by_cases hx : x ∈ tsupport u
       · have hχx : χ x = 1 := hχone.self_of_nhdsSet hx
-        simp only [tangentSectionAction, Yχ, smoothSmul_apply, hχx, one_smul]
+        simp only [tangentSectionAction, Yχ, Connection.sectionSmul_apply, hχx, one_smul]
         rfl
       · have hux : u =ᶠ[𝓝 x] (fun _ : M => (0 : ℝ)) :=
           notMem_tsupport_iff_eventuallyEq.mp hx

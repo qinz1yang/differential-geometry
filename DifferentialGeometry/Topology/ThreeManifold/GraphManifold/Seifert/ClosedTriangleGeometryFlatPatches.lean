@@ -203,7 +203,9 @@ theorem θ_div_two_le_pi (θ : ℝ) (h0 : 0 < θ) (h : θ ≤ Real.pi / 2) : θ 
   linarith [Real.pi_pos]
 
 omit D in
-theorem isOpen_intT : IsOpen (intT σ) := by
+variable (σ) in
+theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.isOpen_interiorSet :
+    IsOpen (intT σ) := by
   have : intT σ = ⋂ i, {z | 0 < σ.wallSide i z} := by ext z; simp [intT]
   rw [this]
   exact isOpen_iInter_of_finite fun i => isOpen_lt continuous_const (continuous_wallSide i)
@@ -298,7 +300,7 @@ theorem isOpen_patchTwo : IsOpen (patchTwo D) := by
   exact ((((((h1.inter (hw 0)).inter (hw 1)).inter (hwr 0)).inter (hwr 1)).inter hd1).inter hd2)
 
 theorem isOpen_mainSet : IsOpen (mainSet D) :=
-  ((isOpen_intT.union (isOpen_patchZero D)).union (isOpen_patchOne D)).union (isOpen_patchTwo D)
+  ((σ.isOpen_interiorSet.union (isOpen_patchZero D)).union (isOpen_patchOne D)).union (isOpen_patchTwo D)
 
 end Continuity
 

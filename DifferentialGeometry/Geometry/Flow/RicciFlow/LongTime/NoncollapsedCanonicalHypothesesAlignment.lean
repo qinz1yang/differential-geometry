@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapsedCanonicalHypothesesDefs
+public import DifferentialGeometry.Topology.Sequences.EventualDiagonal
 
 @[expose] public section
 
@@ -17,15 +18,6 @@ open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
-
-theorem exists_diagonal_nat (p : ℕ → ℕ → Prop) (h : ∀ k, ∀ᶠ n in atTop, p k n) :
-    ∃ L : ℕ → ℕ, Tendsto L atTop atTop ∧ ∀ᶠ n in atTop, p (L n) n := by
-  choose N hN using fun k => eventually_atTop.1 (h k)
-  refine ⟨fun n => Nat.findGreatest (fun k => N k ≤ n) n, ?_, ?_⟩
-  · refine tendsto_atTop.2 fun K => eventually_atTop.2 ⟨max K (N K), fun n hn => ?_⟩
-    exact Nat.le_findGreatest (le_of_max_le_left hn) (le_of_max_le_right hn)
-  · refine eventually_atTop.2 ⟨N 0, fun n hn => ?_⟩
-    exact hN _ n (Nat.findGreatest_spec (P := fun k => N k ≤ n) (m := 0) (Nat.zero_le n) hn)
 
 namespace NoncollapsedCanonicalHypotheses
 
@@ -46,7 +38,7 @@ theorem exists_tracedKappa (d : NoncollapsedCanonicalHypotheses H t y R hR) :
         ENNReal.ofReal (d.kappa * r'' ^ 3) ≤
           ballVolume ((H n).stageMetric ((H n).activeStage v) v)
             (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) r'' := by
-  obtain ⟨Ls, hLs, hev⟩ := exists_diagonal_nat _
+  obtain ⟨Ls, hLs, hev⟩ := Filter.exists_tendsto_atTop_eventually_diagonal
     (fun k : ℕ => d.volume_ge ((k : ℝ) + 1) ((k : ℝ) + 1) ((k : ℝ) + 1)
       (by positivity) (by positivity) (by positivity))
   have hsR : ∀ n, 0 < Real.sqrt (R n) := fun n => Real.sqrt_pos.mpr (hR n)

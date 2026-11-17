@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciLowerBound
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ReactionPreservation
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
@@ -153,19 +154,6 @@ private theorem quad_expansion
     rw [← hv, Fin.sum_univ_three] at h
     exact h
 
-theorem sectionalBoundedBelowAt_of_curvatureOperatorLowerBoundAt
-    {g : SmoothRiemannianMetric I M} {x : M} {K : ℝ}
-    (hK : curvatureOperatorLowerBoundAt g x (metricAlgebraicCurvatureTensorAt g x) K) :
-    SectionalBoundedBelowAt g x (-K) := by
-  intro v w
-  have hh := hK 1 (fun _ => 1) (fun _ => v) (fun _ => w)
-  simp only [algebraicCurvatureOperatorQuadraticEval, algebraicCurvatureIdentityQuadraticEval,
-    Fin.sum_univ_one, one_mul] at hh
-  change 0 ≤ metricRm04StandardAt g x v w w v +
-    K * (g.inner x v v * g.inner x w w - g.inner x v w * g.inner x w v) at hh
-  rw [g.symm x w v] at hh
-  nlinarith [hh]
-
 theorem metricRicciAt_le_of_sectionalBoundedBelowAt
     {g : SmoothRiemannianMetric I M} {x : M}
     (hdim : Module.finrank ℝ (TangentSpace I x) = 3) {K : ℝ}
@@ -250,7 +238,7 @@ theorem sectionalBoundedBelowAt_iff_metricRicciAt_le
       ∀ v : TangentSpace I x,
         metricRicciAt g x (vec2 (I := I) v v) ≤ (metricScalarAt g x / 2 + K) * g.inner x v v :=
   ⟨fun hsec v => metricRicciAt_le_of_sectionalBoundedBelowAt hdim hsec v,
-    fun hRic => sectionalBoundedBelowAt_of_curvatureOperatorLowerBoundAt
+    fun hRic => sectionalBoundedBelowAt_of_curvatureOperatorLowerBoundAt g x
       (curvatureOperatorLowerBoundAt_of_metricRicciAt_le hdim hRic)⟩
 
 theorem _root_.DifferentialGeometry.Geometry.Curvature.leastCurvatureOperatorEigenvalue_eq_least_shiftedRicci
@@ -304,7 +292,7 @@ theorem _root_.DifferentialGeometry.Geometry.Curvature.leastCurvatureOperatorEig
         -(metricScalarAt g x / 2 - r1) ≤ K := by
     constructor
     · intro hK
-      have hsec := sectionalBoundedBelowAt_of_curvatureOperatorLowerBoundAt hK
+      have hsec := sectionalBoundedBelowAt_of_curvatureOperatorLowerBoundAt g x hK
       have hRicB := metricRicciAt_le_of_sectionalBoundedBelowAt hdim hsec (B 0)
       have hRic0' : metricRicciAt g x (vec2 (I := I) (B 0) (B 0)) = r1 := by
         simpa [ricciDiag3] using hdiag 0 0
@@ -332,7 +320,7 @@ theorem sectionalBoundedBelowAt_iff_curvatureOperatorLowerBoundAt
       curvatureOperatorLowerBoundAt g x (metricAlgebraicCurvatureTensorAt g x) K :=
   ⟨fun hsec => curvatureOperatorLowerBoundAt_of_metricRicciAt_le hdim
       (fun v => metricRicciAt_le_of_sectionalBoundedBelowAt hdim hsec v),
-    sectionalBoundedBelowAt_of_curvatureOperatorLowerBoundAt⟩
+    sectionalBoundedBelowAt_of_curvatureOperatorLowerBoundAt g x⟩
 
 theorem metricRicciAt_le_three_mul_of_rm_bound
     {g : SmoothRiemannianMetric I M} {x : M}

@@ -147,20 +147,6 @@ theorem im_f_of_wall {i : Fin 3} {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wal
   exact CompactShape.FoldData.im_f_of_wall (σ := σ.toCompactShape) D hz' h0
 
 omit D in
-theorem vertexOne_ne_zero : σ.vertexOne ≠ 0 := by
-  intro h
-  have := congrArg norm h
-  rw [σ.norm_vertexOne, norm_zero] at this
-  exact σ.sin_θ₂_pos.ne' this
-
-omit D in
-theorem vertexTwo_ne_zero : σ.vertexTwo ≠ 0 := by
-  intro h
-  have := congrArg norm h
-  rw [σ.norm_vertexTwo, norm_zero] at this
-  exact σ.sin_θ₁_pos.ne' this
-
-omit D in
 theorem vertexOne_ne_vertexTwo : σ.vertexOne ≠ σ.vertexTwo := by
   intro h
   have := σ.norm_vertexOne_sub_vertexTwo

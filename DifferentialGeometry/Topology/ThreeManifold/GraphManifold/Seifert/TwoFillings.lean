@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsDegrees
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeamSurface
 
 @[expose] public section
 
@@ -236,14 +237,6 @@ namespace TorusPresentation
 
 variable {W : CompactCarrier.{u}} (G : TorusPresentation W) (j : Fin G.pairing.count)
 
-theorem cutMap_mem_seamSurface_of_mem_block' {x : G.cutCarrier.Carrier}
-    (hx : x ∈ G.pairing.gluing.block j) : G.cutMap x ∈ G.seamSurface j := by
-  rcases hx with hx | hx
-  · refine ⟨(G.pairing.leftParam j).symm ⟨x, hx⟩, ?_⟩
-    rw [seamTorus_eq_cutMap, Homeomorph.apply_symm_apply]
-  · refine ⟨(G.pairing.matching j).symm ((G.pairing.rightParam j).symm ⟨x, hx⟩), ?_⟩
-    rw [seamTorus_eq_cutMap_right, Diffeomorph.apply_symm_apply, Homeomorph.apply_symm_apply]
-
 theorem pieceImage_inter_pieceComplImage_subset_of_owned (i : Fin G.components.count)
     (hown : ∀ s : G.OwnedSide i, s.val = .inl j) :
     G.pieceImage i ∩ G.pieceComplImage i ⊆ G.seamSurface j := by
@@ -255,7 +248,7 @@ theorem pieceImage_inter_pieceComplImage_subset_of_owned (i : Fin G.components.c
       have hs := hown ⟨.inl k, hi⟩
       simp only [Sum.inl.injEq] at hs
       subst hs
-      exact G.cutMap_mem_seamSurface_of_mem_block' k (Or.inl hkl)
+      exact G.cutMap_mem_seamSurface_block (Or.inl hkl)
     · have hi : G.rightPiece k = i := G.eq_of_mem_piece (G.right_owned k hkr) hx
       exact absurd (hown ⟨.inr (.inl k), hi⟩) Sum.inr_ne_inl
 
