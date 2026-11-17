@@ -17,9 +17,10 @@ noncomputable section
 open Set Bundle TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
 abbrev InsertionNorm.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : InsertionNorm.E3) 1
@@ -306,4 +307,4 @@ theorem exists_insertedMetric_ball_error_bound (A : ℝ) (hA : 0 < A) (D : ℝ) 
   simpa only [conformalRadius_cylindrical hD] using
     exists_insertedMetric_error_bound_of_lt A hA D (D + 1) (by linarith) (by linarith) k
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck.StandardCap

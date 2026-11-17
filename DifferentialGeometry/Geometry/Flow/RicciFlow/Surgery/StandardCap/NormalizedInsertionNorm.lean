@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionNorm
+public import DifferentialGeometry.Geometry.Neck.StandardCap.InsertionNorm
 public import DifferentialGeometry.Geometry.Neck.InsertionInput
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -50,6 +50,7 @@ set_option autoImplicit false
 noncomputable section
 open Set TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Neck.StandardCap
 open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.StandardCap
 

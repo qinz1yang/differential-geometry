@@ -3,7 +3,7 @@ module
 public import Batteries.Tactic.OpenPrivate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoreCylinderAbsorption
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.FiniteFrontierEnd
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialFreshBand
+public import DifferentialGeometry.Geometry.Neck.SpatialFreshBand
 public import DifferentialGeometry.Topology.ThreeManifold.CapCoreAbsorption
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.FiniteFrontierEnd
 

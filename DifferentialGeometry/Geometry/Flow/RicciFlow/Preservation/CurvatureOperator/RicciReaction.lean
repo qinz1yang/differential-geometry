@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.CurvatureOperator.RicciUpperReaction
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Reaction.RicciUpperReaction
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Reaction.PositiveRicciReaction
 
 @[expose] public section
@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Geometry.Curvature
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Analysis.Parabolic
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

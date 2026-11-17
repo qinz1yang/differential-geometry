@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.PositiveStability
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionNorm
+public import DifferentialGeometry.Geometry.Neck.StandardCap.InsertionNorm
 public import DifferentialGeometry.Geometry.Neck.StandardCapCurvature
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
@@ -16,6 +16,7 @@ noncomputable section
 open Set TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Neck.StandardCap
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
 

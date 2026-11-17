@@ -16866,16 +16866,12 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.Relativ
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SelectedProperEnd
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SeparatingSphere
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SmoothSavedEnd
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialBandEscape
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialCapEnd
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialCapFilling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialClosedNeckTube
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialCollarRadius
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialDiameter
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialFreshBand
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialFrontierRecentering
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialFrontierStep
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialHalfCollarSeparation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialReturnComponent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialScalarEscape
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SphericalBarrier
@@ -17131,7 +17127,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.Sur
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceUniformization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.AlmostNonnegativeSectional
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.CurvatureOperator.RicciReaction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.CurvatureOperator.RicciUpperReaction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Cylinder
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.HarmonicGradient
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.NonnegativeCurvatureOperator
@@ -17167,7 +17162,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Constructio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.Existence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.InitialData
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Existence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.ConjugatingDiffeoFamily
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.EvalFormChainRule
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.FlatInteriorRicciFlowPde
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.RicciFlowPdeAtZero
@@ -17241,7 +17235,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegulari
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Regularity.AllOrders
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Regularity.DirectJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.FirstOrderBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.LowOrderBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.LowOrderTameBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.MoserTameBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.PrincipalResidual
@@ -17275,7 +17268,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegulari
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.Actions
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.FirstOrder
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.LowOrderOperators
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.PrincipalAction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.SecondOrder
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.ConnectionInsertionFirstOrderBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.CovariantDerivativeBounds
@@ -17771,10 +17763,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.I
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InitialTipCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InitialWindowBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionCurvature
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionOuterCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionQuotient
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionRoundingTie
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.LocalInitialFlowComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.LocalInitialSpatialCap
@@ -17782,7 +17772,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.L
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.LocalWindowCurvatureHorizon
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.MarkedScalarBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.MarkedStaticPreparation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.MarkedWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.MinimizingSegment
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.ModelWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedCollapse
@@ -18272,7 +18261,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Init
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialSpatialMinimum
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialWindowScalarBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InwardDatumChart
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinkedCanonicalWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinkedWindowTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LocalFlowLimitBaseScalar
@@ -31613,3 +31601,15 @@ public import DifferentialGeometry.Topology.VectorField.RiemannianGradientLinear
 public import DifferentialGeometry.Topology.VectorField.Spanning
 public import DifferentialGeometry.Topology.VectorField.Transport
 public import DifferentialGeometry.Topology.VectorField.VerticalLinearization
+public import DifferentialGeometry.Geometry.Neck.InwardDatumChart
+public import DifferentialGeometry.Geometry.Neck.SpatialBandEscape
+public import DifferentialGeometry.Geometry.Neck.SpatialFreshBand
+public import DifferentialGeometry.Geometry.Neck.SpatialFrontierStep
+public import DifferentialGeometry.Geometry.Neck.SpatialHalfCollarSeparation
+public import DifferentialGeometry.Geometry.Neck.StandardCap.InsertionNorm
+public import DifferentialGeometry.Geometry.Neck.StandardCap.InsertionRoundingTie
+public import DifferentialGeometry.Geometry.Neck.StandardCap.MarkedWindow
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.PrincipalAction
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.ZeroOrderBound
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Reaction.RicciUpperReaction
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DeTurckConjugatingFlow

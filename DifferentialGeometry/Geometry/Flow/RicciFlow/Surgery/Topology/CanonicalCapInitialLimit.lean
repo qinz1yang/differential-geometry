@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindowFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InitialTimeConvergence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.MarkedWindow
+public import DifferentialGeometry.Geometry.Neck.StandardCap.MarkedWindow
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

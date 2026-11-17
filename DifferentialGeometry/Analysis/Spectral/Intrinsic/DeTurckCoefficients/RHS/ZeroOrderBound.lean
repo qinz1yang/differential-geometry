@@ -17,8 +17,9 @@ set_option backward.isDefEq.respectTransparency false
 open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
 
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
 
@@ -156,6 +157,6 @@ theorem ricciDeTurckRemainderZeroOrderPathIntegral_h1_bound
     (hcoeff T T' hδ hδ' R hR hT hT')
   simpa only [ricciDeTurckRemainderZeroOrderPathIntegral] using hpath
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
 
 end

@@ -13,7 +13,7 @@ noncomputable section
 open Set Bundle Manifold TopologicalSpace DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
 private abbrev InsertionRoundingTie.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : InsertionRoundingTie.E3) 1
 abbrev InsertionRoundingTie.IC := (𝓡 2).prod 𝓘(ℝ)
@@ -94,4 +94,4 @@ theorem insertedPullbackMetric_metricCovDeriv_at_height_zero {A B η : ℝ}
   exact hjet.trans (Geometry.Neck.StandardCap.metricCovDeriv_conformalFactor_eq_at_height_zero
     (Geometry.Neck.insertionCylinder A B) h₀ gRef q hq m)
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck.StandardCap

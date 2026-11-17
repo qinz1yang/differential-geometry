@@ -11,7 +11,7 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis.ODE
 
 open Bundle
 open scoped _root_.Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
@@ -188,4 +188,4 @@ theorem conjugating_diffeo_family
     conjugating_diffeo_family_jointsmooth (I := I) g_DT g_bg T_DT hDT h_smooth0
   exact ⟨T, hT0, hT_le, Φ_fam, h0, hode, hcont0, hbundle0, horbit, hsection⟩
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.ODE

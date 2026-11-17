@@ -12,7 +12,7 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -22,7 +22,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p₀ p₁ : M}
 
 omit [T2Space M] in
-private theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.half_collar_disjoint_of_level_slab
+private theorem SpatialNeck.half_collar_disjoint_of_level_slab
     (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁)
     (a b ν₀ ν₁ : ℝ) (ha : |a| ≤ 3) (hb : |b| ≤ 3)
     (hν₀ : ν₀ = 1 ∨ ν₀ = -1) (hν₁ : ν₁ = 1 ∨ ν₁ = -1)
@@ -127,7 +127,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.half_colla
 
 universe u
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatial_neck_disjoint_half_collars_tolerance :
+theorem exists_spatial_neck_disjoint_half_collars_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -161,7 +161,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatial_neck_disjoint_h
   have hav₁ := havoid eps (heps.trans (min_le_left _ _)) M g p₁ p₀ nk₁ nk₀
     b a ν₁ A hb ha hν₁ hA₁ hdisjoint.symm V hV hlow
     (union_comm _ _ ▸ hVavoid) hgerm₁
-  have hsmall := (DifferentialGeometry.Geometry.Neck.SpatialNeck.half_collar_disjoint_of_level_slab nk₀) nk₁ a b ν₀ ν₁ ha hb hν₀ hν₁
+  have hsmall := (SpatialNeck.half_collar_disjoint_of_level_slab nk₀) nk₁ a b ν₀ ν₁ ha hb hν₀ hν₁
     hdisjoint hav₀ hav₁
     (hslab eps (heps.trans (min_le_right _ _)) M g p₀ p₁ nk₀ nk₁ · · a b · · ha hb)
   rw [disjoint_left]
@@ -185,4 +185,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatial_neck_disjoint_h
         ⟨z₀, ⟨lt_of_le_of_ne hz₀.1 (Ne.symm h₀), hz₀.2⟩, rfl⟩
         ⟨z₁, ⟨lt_of_le_of_ne hz₁.1 (Ne.symm h₁), hz₁.2⟩, hmeet⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.Geometry.Neck

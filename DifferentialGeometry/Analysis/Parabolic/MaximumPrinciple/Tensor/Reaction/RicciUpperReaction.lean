@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -35,4 +35,4 @@ noncomputable def ricciUpperBoundReactAt
   inner0S (I := I) g x 2 Ric Ric • metricTensorField (I := I) g x -
     sc • Ric - Analysis.Parabolic.ricciReaction3At (I := I) (M := M) g Ric
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.Parabolic

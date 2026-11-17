@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionNorm
+public import DifferentialGeometry.Geometry.Neck.StandardCap.InsertionNorm
 public import DifferentialGeometry.Geometry.Measure.MetricComparison
 public import DifferentialGeometry.Geometry.Measure.OpenRestriction
 public import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
@@ -16,6 +16,7 @@ noncomputable section
 open Set Bundle Manifold TopologicalSpace MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Measure
+open DifferentialGeometry.Geometry.Neck.StandardCap
 open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.StandardCap
 

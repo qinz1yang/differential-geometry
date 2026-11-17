@@ -1,8 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialFreshBand
+public import DifferentialGeometry.Geometry.Neck.SpatialFreshBand
 public import DifferentialGeometry.Geometry.Neck.SpatialFrontierOrientation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialFrontierStep
+public import DifferentialGeometry.Geometry.Neck.SpatialFrontierStep
 public import DifferentialGeometry.Topology.Manifold.CylinderCollar.SlabGluing
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 

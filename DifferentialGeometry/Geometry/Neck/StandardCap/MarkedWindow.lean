@@ -10,9 +10,10 @@ noncomputable section
 open Set Filter Function Manifold
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
 universe v
 
@@ -103,4 +104,4 @@ theorem exists_scalar_normalized_marked_window_limit
   · simpa only [hscalarEq, hlimAmbient] using hscalarlim'
   · simpa only [hnormalEq, hlimAmbient] using hnorm
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck.StandardCap
