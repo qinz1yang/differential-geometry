@@ -92,7 +92,7 @@ private lemma combinedTrace42Model_apply_symbolic
       · exact hp3
     rw [hperm]
     fin_cases j <;> rfl
-  rw [combinedTrace42Model_apply (E := E) L D m, hT03 m,
+  rw [ricciPrincipalCoefficientDoubleTraceModel_apply (E := E) L D m, hT03 m,
     hT03 (fun i => m (Equiv.swap (0 : Fin 2) 1 i)),
     modelDoubleTrace_apply (E := E) 2 L D m]
   rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]

@@ -639,25 +639,25 @@ private theorem order0KernelField_eq_term_combination (g₀ g₁ : SmoothRiemann
     DifferentialGeometry.Analysis.Parabolic.TensorSpectral.connectionDifferenceGradContrInsertionField_toSection]
   simp only [reindexCoefficientInputSlotsFiber_innerContractionSwapPerm_eq_comp]
   rw [show orderZeroKernelOutputPermutation3201 =
-      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.perm43201 from rfl,
+      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.permutationFinFourCycleZeroThreeOneTwo from rfl,
     show orderZeroKernelOutputPermutation2301 =
-      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.perm42301 from rfl,
+      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.permutationFinFourSwapBlocks from rfl,
     show orderZeroKernelOutputPermutation3102 =
-      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.perm43102 from rfl,
+      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.permutationFinFourCycleZeroThreeTwo from rfl,
     show orderZeroKernelOutputPermutation1302 =
-      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.perm41302 from rfl,
+      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.permutationFinFourCycleZeroOneThreeTwo from rfl,
     show orderZeroKernelOutputPermutation1203 =
-      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.perm41203 from rfl,
+      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.permutationFinFourCycleZeroOneTwo from rfl,
     show orderZeroKernelOutputPermutation2103 =
-      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.perm42103 from rfl,
+      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.permutationFinFourSwapZeroTwo from rfl,
     show orderZeroKernelOutputPermutation3012 =
-      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.perm43012 from rfl,
+      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.permutationFinFourCycleZeroThreeTwoOne from rfl,
     show orderZeroKernelOutputPermutation2013 =
-      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.perm42013 from rfl,
+      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.permutationFinFourCycleZeroTwoOne from rfl,
     show orderZeroKernelMiddlePermutation102 =
-      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.perm3102 from rfl,
+      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.permutationFinThreeSwapZeroOne from rfl,
     show orderZeroKernelMiddlePermutation120 =
-      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.perm3120 from rfl]
+      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.permutationFinThreeCycleZeroOneTwo from rfl]
   unfold DifferentialGeometry.Analysis.Parabolic.TensorSpectral.linearizedRicciConnectionDifferenceOrder0CLM
   simp only [slotPermutationCc0_toSection]
   simp only [ContinuousLinearMap.comp_assoc]

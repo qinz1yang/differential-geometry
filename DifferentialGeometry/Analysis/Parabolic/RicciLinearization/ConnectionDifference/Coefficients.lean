@@ -1006,7 +1006,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] 
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma slotPerm4_0312_toModel (x : M) (D : Tensor0SBundle.Tensor0SSpace 4 I x)
     (a b c d : TangentSpace I x) :
-    Tensor0SBundle.Tensor0SSpace.toModel (slotPermCLM (I := I) perm40312 x D) ![a, b, c, d] =
+    Tensor0SBundle.Tensor0SSpace.toModel (slotPermCLM (I := I) permutationFinFourCycleOneThreeTwo x D) ![a, b, c, d] =
       Tensor0SBundle.Tensor0SSpace.toModel D ![a, d, b, c] := by
   rw [slotPermCLM_apply, Tensor0SBundle.Tensor0SSpace.toModel_ofModel,
     ContinuousMultilinearMap.domDomCongr_apply]
@@ -1016,7 +1016,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] 
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma slotPerm4_0213_toModel (x : M) (D : Tensor0SBundle.Tensor0SSpace 4 I x)
     (a b c d : TangentSpace I x) :
-    Tensor0SBundle.Tensor0SSpace.toModel (slotPermCLM (I := I) perm40213 x D) ![a, b, c, d] =
+    Tensor0SBundle.Tensor0SSpace.toModel (slotPermCLM (I := I) permutationFinFourSwapOneTwo x D) ![a, b, c, d] =
       Tensor0SBundle.Tensor0SSpace.toModel D ![a, c, b, d] := by
   rw [slotPermCLM_apply, Tensor0SBundle.Tensor0SSpace.toModel_ofModel,
     ContinuousMultilinearMap.domDomCongr_apply]
@@ -1026,7 +1026,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] 
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma slotPerm4_2301_toModel (x : M) (D : Tensor0SBundle.Tensor0SSpace 4 I x)
     (a b c d : TangentSpace I x) :
-    Tensor0SBundle.Tensor0SSpace.toModel (slotPermCLM (I := I) perm42301 x D) ![a, b, c, d] =
+    Tensor0SBundle.Tensor0SSpace.toModel (slotPermCLM (I := I) permutationFinFourSwapBlocks x D) ![a, b, c, d] =
       Tensor0SBundle.Tensor0SSpace.toModel D ![c, d, a, b] := by
   rw [slotPermCLM_apply, Tensor0SBundle.Tensor0SSpace.toModel_ofModel,
     ContinuousMultilinearMap.domDomCongr_apply]
@@ -1036,7 +1036,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] 
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma slotPerm4_1302_toModel (x : M) (D : Tensor0SBundle.Tensor0SSpace 4 I x)
     (a b c d : TangentSpace I x) :
-    Tensor0SBundle.Tensor0SSpace.toModel (slotPermCLM (I := I) perm41302 x D) ![a, b, c, d] =
+    Tensor0SBundle.Tensor0SSpace.toModel (slotPermCLM (I := I) permutationFinFourCycleZeroOneThreeTwo x D) ![a, b, c, d] =
       Tensor0SBundle.Tensor0SSpace.toModel D ![b, d, a, c] := by
   rw [slotPermCLM_apply, Tensor0SBundle.Tensor0SSpace.toModel_ofModel,
     ContinuousMultilinearMap.domDomCongr_apply]
@@ -1046,7 +1046,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] 
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma slotPerm4_1203_toModel (x : M) (D : Tensor0SBundle.Tensor0SSpace 4 I x)
     (a b c d : TangentSpace I x) :
-    Tensor0SBundle.Tensor0SSpace.toModel (slotPermCLM (I := I) perm41203 x D) ![a, b, c, d] =
+    Tensor0SBundle.Tensor0SSpace.toModel (slotPermCLM (I := I) permutationFinFourCycleZeroOneTwo x D) ![a, b, c, d] =
       Tensor0SBundle.Tensor0SSpace.toModel D ![b, c, a, d] := by
   rw [slotPermCLM_apply, Tensor0SBundle.Tensor0SSpace.toModel_ofModel,
     ContinuousMultilinearMap.domDomCongr_apply]
@@ -1056,7 +1056,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] 
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma slotPerm4_3201_toModel (x : M) (D : Tensor0SBundle.Tensor0SSpace 4 I x)
     (a b c d : TangentSpace I x) :
-    Tensor0SBundle.Tensor0SSpace.toModel (slotPermCLM (I := I) perm43201 x D) ![a, b, c, d] =
+    Tensor0SBundle.Tensor0SSpace.toModel (slotPermCLM (I := I) permutationFinFourCycleZeroThreeOneTwo x D) ![a, b, c, d] =
       Tensor0SBundle.Tensor0SSpace.toModel D ![d, c, a, b] := by
   rw [slotPermCLM_apply, Tensor0SBundle.Tensor0SSpace.toModel_ofModel,
     ContinuousMultilinearMap.domDomCongr_apply]
@@ -1066,7 +1066,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] 
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma slotPerm4_3102_toModel (x : M) (D : Tensor0SBundle.Tensor0SSpace 4 I x)
     (a b c d : TangentSpace I x) :
-    Tensor0SBundle.Tensor0SSpace.toModel (slotPermCLM (I := I) perm43102 x D) ![a, b, c, d] =
+    Tensor0SBundle.Tensor0SSpace.toModel (slotPermCLM (I := I) permutationFinFourCycleZeroThreeTwo x D) ![a, b, c, d] =
       Tensor0SBundle.Tensor0SSpace.toModel D ![d, b, a, c] := by
   rw [slotPermCLM_apply, Tensor0SBundle.Tensor0SSpace.toModel_ofModel,
     ContinuousMultilinearMap.domDomCongr_apply]
@@ -1076,7 +1076,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] 
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma slotPerm4_2103_toModel (x : M) (D : Tensor0SBundle.Tensor0SSpace 4 I x)
     (a b c d : TangentSpace I x) :
-    Tensor0SBundle.Tensor0SSpace.toModel (slotPermCLM (I := I) perm42103 x D) ![a, b, c, d] =
+    Tensor0SBundle.Tensor0SSpace.toModel (slotPermCLM (I := I) permutationFinFourSwapZeroTwo x D) ![a, b, c, d] =
       Tensor0SBundle.Tensor0SSpace.toModel D ![c, b, a, d] := by
   rw [slotPermCLM_apply, Tensor0SBundle.Tensor0SSpace.toModel_ofModel,
     ContinuousMultilinearMap.domDomCongr_apply]
@@ -1086,7 +1086,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] 
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma slotPerm4_3012_toModel (x : M) (D : Tensor0SBundle.Tensor0SSpace 4 I x)
     (a b c d : TangentSpace I x) :
-    Tensor0SBundle.Tensor0SSpace.toModel (slotPermCLM (I := I) perm43012 x D) ![a, b, c, d] =
+    Tensor0SBundle.Tensor0SSpace.toModel (slotPermCLM (I := I) permutationFinFourCycleZeroThreeTwoOne x D) ![a, b, c, d] =
       Tensor0SBundle.Tensor0SSpace.toModel D ![d, a, b, c] := by
   rw [slotPermCLM_apply, Tensor0SBundle.Tensor0SSpace.toModel_ofModel,
     ContinuousMultilinearMap.domDomCongr_apply]
@@ -1096,7 +1096,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] 
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma slotPerm4_2013_toModel (x : M) (D : Tensor0SBundle.Tensor0SSpace 4 I x)
     (a b c d : TangentSpace I x) :
-    Tensor0SBundle.Tensor0SSpace.toModel (slotPermCLM (I := I) perm42013 x D) ![a, b, c, d] =
+    Tensor0SBundle.Tensor0SSpace.toModel (slotPermCLM (I := I) permutationFinFourCycleZeroTwoOne x D) ![a, b, c, d] =
       Tensor0SBundle.Tensor0SSpace.toModel D ![c, a, b, d] := by
   rw [slotPermCLM_apply, Tensor0SBundle.Tensor0SSpace.toModel_ofModel,
     ContinuousMultilinearMap.domDomCongr_apply]
@@ -1106,7 +1106,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] 
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma slotPerm4_0231_toModel (x : M) (D : Tensor0SBundle.Tensor0SSpace 4 I x)
     (a b c d : TangentSpace I x) :
-    Tensor0SBundle.Tensor0SSpace.toModel (slotPermCLM (I := I) perm40231 x D) ![a, b, c, d] =
+    Tensor0SBundle.Tensor0SSpace.toModel (slotPermCLM (I := I) permutationFinFourCycleOneTwoThree x D) ![a, b, c, d] =
       Tensor0SBundle.Tensor0SSpace.toModel D ![a, c, d, b] := by
   rw [slotPermCLM_apply, Tensor0SBundle.Tensor0SSpace.toModel_ofModel,
     ContinuousMultilinearMap.domDomCongr_apply]
@@ -1116,7 +1116,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] 
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma slotPerm4_0321_toModel (x : M) (D : Tensor0SBundle.Tensor0SSpace 4 I x)
     (a b c d : TangentSpace I x) :
-    Tensor0SBundle.Tensor0SSpace.toModel (slotPermCLM (I := I) perm40321 x D) ![a, b, c, d] =
+    Tensor0SBundle.Tensor0SSpace.toModel (slotPermCLM (I := I) permutationFinFourSwapOneThree x D) ![a, b, c, d] =
       Tensor0SBundle.Tensor0SSpace.toModel D ![a, d, c, b] := by
   rw [slotPermCLM_apply, Tensor0SBundle.Tensor0SSpace.toModel_ofModel,
     ContinuousMultilinearMap.domDomCongr_apply]
@@ -1126,7 +1126,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] 
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma slotPerm3_102_toModel (x : M) (D : Tensor0SBundle.Tensor0SSpace 3 I x)
     (a b c : TangentSpace I x) :
-    Tensor0SBundle.Tensor0SSpace.toModel (slotPermCLM (I := I) perm3102 x D) ![a, b, c] =
+    Tensor0SBundle.Tensor0SSpace.toModel (slotPermCLM (I := I) permutationFinThreeSwapZeroOne x D) ![a, b, c] =
       Tensor0SBundle.Tensor0SSpace.toModel D ![b, a, c] := by
   rw [slotPermCLM_apply, Tensor0SBundle.Tensor0SSpace.toModel_ofModel,
     ContinuousMultilinearMap.domDomCongr_apply]
@@ -1136,7 +1136,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] 
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma slotPerm3_120_toModel (x : M) (D : Tensor0SBundle.Tensor0SSpace 3 I x)
     (a b c : TangentSpace I x) :
-    Tensor0SBundle.Tensor0SSpace.toModel (slotPermCLM (I := I) perm3120 x D) ![a, b, c] =
+    Tensor0SBundle.Tensor0SSpace.toModel (slotPermCLM (I := I) permutationFinThreeCycleZeroOneTwo x D) ![a, b, c] =
       Tensor0SBundle.Tensor0SSpace.toModel D ![b, c, a] := by
   rw [slotPermCLM_apply, Tensor0SBundle.Tensor0SSpace.toModel_ofModel,
     ContinuousMultilinearMap.domDomCongr_apply]
@@ -1146,7 +1146,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] 
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma slotPerm2_10_toModel (x : M) (D : Tensor0SBundle.Tensor0SSpace 2 I x)
     (a b : TangentSpace I x) :
-    Tensor0SBundle.Tensor0SSpace.toModel (slotPermCLM (I := I) perm210 x D) ![a, b] =
+    Tensor0SBundle.Tensor0SSpace.toModel (slotPermCLM (I := I) permutationFinTwoSwapZeroOne x D) ![a, b] =
       Tensor0SBundle.Tensor0SSpace.toModel D ![b, a] := by
   rw [slotPermCLM_apply, Tensor0SBundle.Tensor0SSpace.toModel_ofModel,
     ContinuousMultilinearMap.domDomCongr_apply]
@@ -1977,7 +1977,7 @@ private lemma lichnerowiczFib_toModel_eq_fourTrace (g₀ : SmoothRiemannianMetri
       ricciDeTurckPrincipalCoefficientAtPoint (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x P from
         rfl]
   rw [ricciDeTurckPrincipalCoefficientFiber_toModel,
-    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.combinedTrace42Model_apply (E := E)
+    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciPrincipalCoefficientDoubleTraceModel_apply (E := E)
       (cometricLmodel (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x)]
   rw [show (show Tensor0SBundle.Tensor0SSpace 4 I x →L[ℝ]
         Tensor0SBundle.Tensor0SSpace 2 I x from
@@ -2004,7 +2004,7 @@ private lemma lichnerowiczFib_toModel_eq_fourTrace (g₀ : SmoothRiemannianMetri
   rw [modelDoubleTrace_apply, modelDoubleTrace_apply, modelDoubleTrace_apply,
     modelDoubleTrace_apply]
   have h0231 : ∀ k : Fin (Module.finrank ℝ E),
-      ContinuousMultilinearMap.domDomCongr perm40231
+      ContinuousMultilinearMap.domDomCongr permutationFinFourCycleOneTwoThree
         (Tensor0SBundle.Tensor0SSpace.toModel P)
         (Fin.cons (cometricLmodel (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x
             (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
@@ -2019,7 +2019,7 @@ private lemma lichnerowiczFib_toModel_eq_fourTrace (g₀ : SmoothRiemannianMetri
     rw [ContinuousMultilinearMap.domDomCongr_apply]
     exact congrArg _ (funext fun j => by fin_cases j <;> rfl)
   have h0321 : ∀ k : Fin (Module.finrank ℝ E),
-      ContinuousMultilinearMap.domDomCongr perm40321
+      ContinuousMultilinearMap.domDomCongr permutationFinFourSwapOneThree
         (Tensor0SBundle.Tensor0SSpace.toModel P)
         (Fin.cons (cometricLmodel (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x
             (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
@@ -2034,7 +2034,7 @@ private lemma lichnerowiczFib_toModel_eq_fourTrace (g₀ : SmoothRiemannianMetri
     rw [ContinuousMultilinearMap.domDomCongr_apply]
     exact congrArg _ (funext fun j => by fin_cases j <;> rfl)
   have h2301 : ∀ k : Fin (Module.finrank ℝ E),
-      ContinuousMultilinearMap.domDomCongr perm42301
+      ContinuousMultilinearMap.domDomCongr permutationFinFourSwapBlocks
         (Tensor0SBundle.Tensor0SSpace.toModel P)
         (Fin.cons (cometricLmodel (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x
             (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)

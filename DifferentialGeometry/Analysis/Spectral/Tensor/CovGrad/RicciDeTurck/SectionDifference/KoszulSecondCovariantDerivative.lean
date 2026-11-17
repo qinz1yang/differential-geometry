@@ -382,7 +382,7 @@ abbrev combinedTrace42Model
   ricciPrincipalCoefficientDoubleTraceModel L
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem combinedTrace42Model_apply
+theorem ricciPrincipalCoefficientDoubleTraceModel_apply
     (L : Tensor0SBundle.Tensor0SModel 1 ℝ E →L[ℝ] E)
     (D : Tensor0SBundle.Tensor0SModel 4 ℝ E) (m : Fin 2 → E) :
     ricciPrincipalCoefficientDoubleTraceModel (E := E) L D m =
@@ -612,7 +612,7 @@ theorem ricciDeTurckPrincipalCoefficient_operatorFieldApplication_eq_combinedTra
         ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 4 I x from
           W.toSection x) (unitTensor (I := I) (M := M) x)) from rfl]
   rw [ricciDeTurckPrincipalCoefficient_toSection, ricciDeTurckPrincipalCoefficientFiber_toModel,
-    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.combinedTrace42Model_apply (E := E) (cometricLmodel (I := I) g₁ x)]
+    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciPrincipalCoefficientDoubleTraceModel_apply (E := E) (cometricLmodel (I := I) g₁ x)]
   rfl
 
 noncomputable def cometricDoubleTraceCoefficient (g₀ g₁ : SmoothRiemannianMetric I M) :

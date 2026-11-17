@@ -35,7 +35,7 @@ private theorem traceEquiv_eq_backwardPointTrace_shiftEquiv
     {first last : Fin (K.eventCount + 1)} {hle : first ≤ last}
     {p : (K.stage last).Carrier} :
     A.traceEquiv first last hle p =
-      DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.backwardPointTrace_shiftEquiv
+      DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.backwardPointTrace_shiftEquiv
         A.count_eq A.time_eq A.stage_eq A.metric_heq (fun i => A.crossing_iff i)
         first last hle p := by
   apply Equiv.ext
@@ -46,7 +46,7 @@ private theorem timeTraceEquiv_eq_backwardPointTrace_shiftEquiv_time
     (hhor : J.horizon = K.horizon + c)
     (a t : Icc (0 : ℝ) K.horizon) (hat : a ≤ t) (p : (K.stageAt t).Carrier) :
     A.timeTraceEquiv hhor a t hat p =
-      DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.backwardPointTrace_shiftEquiv_time
+      DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.backwardPointTrace_shiftEquiv_time
         A.count_eq A.time_eq A.stage_eq A.metric_heq (fun i => A.crossing_iff i)
         hhor a t hat p := by
   apply Equiv.ext
@@ -61,7 +61,7 @@ private theorem traceEquiv_point_heq {first last : Fin (K.eventCount + 1)} {hle 
       (B.point j hf hl) := by
   rw [A.traceEquiv_eq_backwardPointTrace_shiftEquiv]
   exact
-    DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.backwardPointTrace_shiftEquiv_point_heq
+    DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.backwardPointTrace_shiftEquiv_point_heq
       A.count_eq A.time_eq A.stage_eq A.metric_heq (fun i => A.crossing_iff i) B j hf hl
 
 private theorem timeTraceEquiv_point_heq (hhor : J.horizon = K.horizon + c)
@@ -77,7 +77,7 @@ private theorem timeTraceEquiv_point_heq (hhor : J.horizon = K.horizon + c)
         (K.activeStage_mono has) (K.activeStage_mono hst)) := by
   rw [A.timeTraceEquiv_eq_backwardPointTrace_shiftEquiv_time]
   exact
-    DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.backwardPointTrace_shiftEquiv_time_point_heq
+    DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.backwardPointTrace_shiftEquiv_time_point_heq
       A.count_eq A.time_eq A.stage_eq A.metric_heq (fun i => A.crossing_iff i) hhor B s has hst
 
 private theorem timeTraceEquiv_controlled (hhor : J.horizon = K.horizon + c)
@@ -88,7 +88,7 @@ private theorem timeTraceEquiv_controlled (hhor : J.horizon = K.horizon + c)
       (hat := (A.shiftTime_le_iff hhor a t).mpr hat) r := by
   rw [A.timeTraceEquiv_eq_backwardPointTrace_shiftEquiv_time]
   exact
-    DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.backwardPointTrace_shiftEquiv_time_isRmControlled
+    DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.backwardPointTrace_shiftEquiv_time_isRmControlled
       A.count_eq A.time_eq A.stage_eq A.metric_heq (fun i => A.crossing_iff i) hhor B r hB
 
 private theorem transport_ball (hhor : J.horizon = K.horizon + c)
@@ -96,7 +96,7 @@ private theorem transport_ball (hhor : J.horizon = K.horizon + c)
     (hball : K.isParabolicallyRmControlledBall t p r) :
     J.isParabolicallyRmControlledBall (A.shiftTime hhor t)
       ((A.stageAt_shift_eq hhor t).symm ▸ p) r :=
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.isParabolicallyRmControlledBall_shift
+  DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.isParabolicallyRmControlledBall_shift
     A.count_eq A.time_eq A.stage_eq A.metric_heq (fun i => A.crossing_iff i) hhor t p r hball
 
 end ReserveShiftedTracePresentation

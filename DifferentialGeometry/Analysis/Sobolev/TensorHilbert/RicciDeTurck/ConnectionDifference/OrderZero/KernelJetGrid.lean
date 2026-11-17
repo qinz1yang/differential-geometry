@@ -499,7 +499,7 @@ theorem reindexCoefficientInputSlotsFiber_innerContractionSwapPerm_eq_comp
     {s : ℕ} (x : M)
     (A : Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace s I x) :
     reindexCoefficientInputSlotsFiber (I := I) 2 s innerContractionSwapPerm x A =
-      A.comp (slotPermCLM (I := I) perm210 x) := by
+      A.comp (slotPermCLM (I := I) permutationFinTwoSwapZeroOne x) := by
   apply ContinuousLinearMap.ext
   intro D
   rw [reindexCoefficientInputSlotsFiber_apply, ContinuousLinearMap.comp_apply, slotPermCLM_apply]
@@ -568,16 +568,16 @@ private theorem order0KernelField_eq_term_combination (g₀ g₁ : SmoothRiemann
     connectionDifferenceContrInsertionInnerField_toSection,
     connectionDifferenceGradContrInsertionField_toSection]
   simp only [reindexCoefficientInputSlotsFiber_innerContractionSwapPerm_eq_comp]
-  rw [show kOut0Perm3201 = perm43201 from rfl,
-    show kOut0Perm2301 = perm42301 from rfl,
-    show kOut0Perm3102 = perm43102 from rfl,
-    show kOut0Perm1302 = perm41302 from rfl,
-    show kOut0Perm1203 = perm41203 from rfl,
-    show kOut0Perm2103 = perm42103 from rfl,
-    show kOut0Perm3012 = perm43012 from rfl,
-    show kOut0Perm2013 = perm42013 from rfl,
-    show kMid0Perm102 = perm3102 from rfl,
-    show kMid0Perm120 = perm3120 from rfl]
+  rw [show kOut0Perm3201 = permutationFinFourCycleZeroThreeOneTwo from rfl,
+    show kOut0Perm2301 = permutationFinFourSwapBlocks from rfl,
+    show kOut0Perm3102 = permutationFinFourCycleZeroThreeTwo from rfl,
+    show kOut0Perm1302 = permutationFinFourCycleZeroOneThreeTwo from rfl,
+    show kOut0Perm1203 = permutationFinFourCycleZeroOneTwo from rfl,
+    show kOut0Perm2103 = permutationFinFourSwapZeroTwo from rfl,
+    show kOut0Perm3012 = permutationFinFourCycleZeroThreeTwoOne from rfl,
+    show kOut0Perm2013 = permutationFinFourCycleZeroTwoOne from rfl,
+    show kMid0Perm102 = permutationFinThreeSwapZeroOne from rfl,
+    show kMid0Perm120 = permutationFinThreeCycleZeroOneTwo from rfl]
   unfold linearizedRicciConnectionDifferenceOrder0CLM
   simp only [slotPermCc0_toSection]
   simp only [ContinuousLinearMap.comp_assoc]

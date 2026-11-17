@@ -409,7 +409,7 @@ theorem ricciDeTurckPrincipalCoefficientFiber_fiberComponent_Ksum_sq_le
           (fun k => tangentModel (I := I) x (e (J k))) := by
       unfold fiberNormSqComponent coframeS; rfl
     rw [hread, ricciDeTurckPrincipalCoefficientFiber_toModel,
-      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.combinedTrace42Model_apply (E := E) (cometricLmodel (I := I) g₁ x) _
+      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciPrincipalCoefficientDoubleTraceModel_apply (E := E) (cometricLmodel (I := I) g₁ x) _
         (fun k => tangentModel (I := I) x (e (J k)))]
     have hev : ∀ (v : Fin 4 → E),
         Tensor0SBundle.Tensor0SSpace.toModel (coframeS (I := I) (M := M) g₀ x 4 e K) v =

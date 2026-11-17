@@ -1345,7 +1345,7 @@ private def perm4_1032 : Equiv.Perm (Fin 4) :=
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma domDomCongr_0312_eval (D : Tensor0SBundle.Tensor0SModel 4 ℝ E) (a b c d : E) :
-    ContinuousMultilinearMap.domDomCongr perm40312
+    ContinuousMultilinearMap.domDomCongr permutationFinFourCycleOneThreeTwo
       (D : ContinuousMultilinearMap ℝ (fun _ : Fin 4 => E) ℝ) ![a, b, c, d] = D ![a, d, b, c] := by
   rw [ContinuousMultilinearMap.domDomCongr_apply]
   congr 1
@@ -1363,7 +1363,7 @@ private lemma domDomCongr_1032_eval (D : Tensor0SBundle.Tensor0SModel 4 ℝ E) (
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma domDomCongr_1203_eval (D : Tensor0SBundle.Tensor0SModel 4 ℝ E) (a b c d : E) :
-    ContinuousMultilinearMap.domDomCongr perm41203
+    ContinuousMultilinearMap.domDomCongr permutationFinFourCycleZeroOneTwo
       (D : ContinuousMultilinearMap ℝ (fun _ : Fin 4 => E) ℝ) ![a, b, c, d] = D ![b, c, a, d] := by
   rw [ContinuousMultilinearMap.domDomCongr_apply]
   congr 1
@@ -1375,7 +1375,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
 private lemma eval_domDomCongr_0312 (x : M) (D : Tensor0SBundle.Tensor0SSpace 4 I x)
     (a b c d : TangentSpace I x) :
     Tensor0SBundle.Tensor0SSpace.eval
-        (Tensor0SBundle.Tensor0SSpace.domDomCongr D perm40312) ![a, b, c, d] =
+        (Tensor0SBundle.Tensor0SSpace.domDomCongr D permutationFinFourCycleOneThreeTwo) ![a, b, c, d] =
       Tensor0SBundle.Tensor0SSpace.eval D ![a, d, b, c] := by
   rw [Tensor0SBundle.Tensor0SSpace.eval_domDomCongr]
   congr 1
@@ -1387,7 +1387,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
 private lemma eval_domDomCongr_1203 (x : M) (D : Tensor0SBundle.Tensor0SSpace 4 I x)
     (a b c d : TangentSpace I x) :
     Tensor0SBundle.Tensor0SSpace.eval
-        (Tensor0SBundle.Tensor0SSpace.domDomCongr D perm41203) ![a, b, c, d] =
+        (Tensor0SBundle.Tensor0SSpace.domDomCongr D permutationFinFourCycleZeroOneTwo) ![a, b, c, d] =
       Tensor0SBundle.Tensor0SSpace.eval D ![b, c, a, d] := by
   rw [Tensor0SBundle.Tensor0SSpace.eval_domDomCongr]
   congr 1
@@ -1904,14 +1904,14 @@ private theorem linearizedRicciAt_eq_lichnerowicz_velocitySecondCovGrad_aux
         Tensor0SBundle.Tensor0SSpace.eval D ![Tm k, Bm k, v 0, v 1] := by
     simpa only [Bc, Tc, Bm, Tm, eval_domDomCongr_0312] using
       slotPair_trace_swap_tangent (I := I) g₁ x
-        (Tensor0SBundle.Tensor0SSpace.domDomCongr D perm40312) (v 0) (v 1)
+        (Tensor0SBundle.Tensor0SSpace.domDomCongr D permutationFinFourCycleOneThreeTwo) (v 0) (v 1)
   have hTB2 : (∑ i : Fin (Module.finrank ℝ E),
       Tensor0SBundle.Tensor0SSpace.eval D ![v 0, v 1, Bc i, Tc i]) =
       ∑ k : Fin (Module.finrank ℝ E),
         Tensor0SBundle.Tensor0SSpace.eval D ![v 0, v 1, Tm k, Bm k] := by
     simpa only [Bc, Tc, Bm, Tm, eval_domDomCongr_1203] using
       slotPair_trace_swap_tangent (I := I) g₁ x
-        (Tensor0SBundle.Tensor0SSpace.domDomCongr D perm41203) (v 0) (v 1)
+        (Tensor0SBundle.Tensor0SSpace.domDomCongr D permutationFinFourCycleZeroOneTwo) (v 0) (v 1)
   have hmid : (∑ i : Fin (Module.finrank ℝ E),
       Tensor0SBundle.Tensor0SSpace.eval D ![v 0, Bc i, v 1, Tc i]) =
       ∑ i : Fin (Module.finrank ℝ E),

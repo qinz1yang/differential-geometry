@@ -201,16 +201,16 @@ theorem ricciKer_split (g gm : SmoothRiemannianMetric I M) :
       connectionDifferenceGradContrInsertionField_toSection, ricDer0, ricDer1,
       permCoeff_toSection]
     simp only [reindexCoefficientInputSlotsFiber_innerContractionSwapPerm_eq_comp]
-    rw [show ricciQuadraticPermutationCycleZeroThreeOneTwo = perm43201 from rfl,
-      show ricciQuadraticPermutationSwapBlocks = perm42301 from rfl,
-      show ricciQuadraticPermutationCycleZeroThreeTwo = perm43102 from rfl,
-      show ricciQuadraticPermutationCycleZeroOneThreeTwo = perm41302 from rfl,
-      show ricciQuadraticPermutationCycleZeroOneTwo = perm41203 from rfl,
-      show ricciQuadraticPermutationSwapZeroTwo = perm42103 from rfl,
-      show ricPerm3012 = perm43012 from rfl,
-      show LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne = perm42013 from rfl,
-      show ricciQuadraticPermutationSwapZeroOne = perm3102 from rfl,
-      show ricciQuadraticPermutationRotateInputs = perm3120 from rfl]
+    rw [show ricciQuadraticPermutationCycleZeroThreeOneTwo = permutationFinFourCycleZeroThreeOneTwo from rfl,
+      show ricciQuadraticPermutationSwapBlocks = permutationFinFourSwapBlocks from rfl,
+      show ricciQuadraticPermutationCycleZeroThreeTwo = permutationFinFourCycleZeroThreeTwo from rfl,
+      show ricciQuadraticPermutationCycleZeroOneThreeTwo = permutationFinFourCycleZeroOneThreeTwo from rfl,
+      show ricciQuadraticPermutationCycleZeroOneTwo = permutationFinFourCycleZeroOneTwo from rfl,
+      show ricciQuadraticPermutationSwapZeroTwo = permutationFinFourSwapZeroTwo from rfl,
+      show ricPerm3012 = permutationFinFourCycleZeroThreeTwoOne from rfl,
+      show LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne = permutationFinFourCycleZeroTwoOne from rfl,
+      show ricciQuadraticPermutationSwapZeroOne = permutationFinThreeSwapZeroOne from rfl,
+      show ricciQuadraticPermutationRotateInputs = permutationFinThreeCycleZeroOneTwo from rfl]
     unfold linearizedRicciConnectionDifferenceOrder0CLM
     simp only [ContinuousLinearMap.comp_assoc]
   rw [hraw, ricciCovariantDerivativeConnectionDifferenceKernel]

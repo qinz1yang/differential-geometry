@@ -48,49 +48,49 @@ def permOfImages {n : ℕ} (f g : Fin n → Fin n)
     (h₁ : Function.LeftInverse g f) (h₂ : Function.RightInverse g f) : Equiv.Perm (Fin n) :=
   ⟨f, g, h₁, h₂⟩
 
-def perm210 : Equiv.Perm (Fin 2) :=
+def permutationFinTwoSwapZeroOne : Equiv.Perm (Fin 2) :=
   permOfImages ![1, 0] ![1, 0] (by decide) (by decide)
 
-def perm3102 : Equiv.Perm (Fin 3) :=
+def permutationFinThreeSwapZeroOne : Equiv.Perm (Fin 3) :=
   permOfImages ![1, 0, 2] ![1, 0, 2] (by decide) (by decide)
 
-def perm3120 : Equiv.Perm (Fin 3) :=
+def permutationFinThreeCycleZeroOneTwo : Equiv.Perm (Fin 3) :=
   permOfImages ![1, 2, 0] ![2, 0, 1] (by decide) (by decide)
 
-def perm40312 : Equiv.Perm (Fin 4) :=
+def permutationFinFourCycleOneThreeTwo : Equiv.Perm (Fin 4) :=
   permOfImages ![0, 3, 1, 2] ![0, 2, 3, 1] (by decide) (by decide)
 
-def perm40213 : Equiv.Perm (Fin 4) :=
+def permutationFinFourSwapOneTwo : Equiv.Perm (Fin 4) :=
   permOfImages ![0, 2, 1, 3] ![0, 2, 1, 3] (by decide) (by decide)
 
-def perm42301 : Equiv.Perm (Fin 4) :=
+def permutationFinFourSwapBlocks : Equiv.Perm (Fin 4) :=
   permOfImages ![2, 3, 0, 1] ![2, 3, 0, 1] (by decide) (by decide)
 
-def perm41302 : Equiv.Perm (Fin 4) :=
+def permutationFinFourCycleZeroOneThreeTwo : Equiv.Perm (Fin 4) :=
   permOfImages ![1, 3, 0, 2] ![2, 0, 3, 1] (by decide) (by decide)
 
-def perm41203 : Equiv.Perm (Fin 4) :=
+def permutationFinFourCycleZeroOneTwo : Equiv.Perm (Fin 4) :=
   permOfImages ![1, 2, 0, 3] ![2, 0, 1, 3] (by decide) (by decide)
 
-def perm43012 : Equiv.Perm (Fin 4) :=
+def permutationFinFourCycleZeroThreeTwoOne : Equiv.Perm (Fin 4) :=
   permOfImages ![3, 0, 1, 2] ![1, 2, 3, 0] (by decide) (by decide)
 
-def perm42013 : Equiv.Perm (Fin 4) :=
+def permutationFinFourCycleZeroTwoOne : Equiv.Perm (Fin 4) :=
   permOfImages ![2, 0, 1, 3] ![1, 2, 0, 3] (by decide) (by decide)
 
-def perm43201 : Equiv.Perm (Fin 4) :=
+def permutationFinFourCycleZeroThreeOneTwo : Equiv.Perm (Fin 4) :=
   permOfImages ![3, 2, 0, 1] ![2, 3, 1, 0] (by decide) (by decide)
 
-def perm43102 : Equiv.Perm (Fin 4) :=
+def permutationFinFourCycleZeroThreeTwo : Equiv.Perm (Fin 4) :=
   permOfImages ![3, 1, 0, 2] ![2, 1, 3, 0] (by decide) (by decide)
 
-def perm42103 : Equiv.Perm (Fin 4) :=
+def permutationFinFourSwapZeroTwo : Equiv.Perm (Fin 4) :=
   permOfImages ![2, 1, 0, 3] ![2, 1, 0, 3] (by decide) (by decide)
 
-def perm40231 : Equiv.Perm (Fin 4) :=
+def permutationFinFourCycleOneTwoThree : Equiv.Perm (Fin 4) :=
   permOfImages ![0, 2, 3, 1] ![0, 3, 1, 2] (by decide) (by decide)
 
-def perm40321 : Equiv.Perm (Fin 4) :=
+def permutationFinFourSwapOneThree : Equiv.Perm (Fin 4) :=
   permOfImages ![0, 3, 2, 1] ![0, 3, 2, 1] (by decide) (by decide)
 
 noncomputable def slotPermCLM {d : ℕ} (ρ : Equiv.Perm (Fin d)) (x : M) :
@@ -214,50 +214,50 @@ noncomputable def connContrCLM (m k : ℕ) (x : M)
 noncomputable def linearizedRicciConnectionDifferenceOrder1CLM (x : M)
     (A : Tensor0SBundle.TensorRSSpace 1 2 I x) :
     Tensor0SBundle.Tensor0SSpace 3 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 4 I x :=
-  -((slotPermCLM (I := I) perm40312 x).comp
-        ((connContrCLM (I := I) 2 1 x A).comp (slotPermCLM (I := I) perm3102 x))
-      + (slotPermCLM (I := I) perm40213 x).comp
-        ((connContrCLM (I := I) 2 1 x A).comp (slotPermCLM (I := I) perm3120 x))
-      + (slotPermCLM (I := I) perm42301 x).comp (connContrCLM (I := I) 2 1 x A)
-      + (slotPermCLM (I := I) perm41302 x).comp
-        ((connContrCLM (I := I) 2 1 x A).comp (slotPermCLM (I := I) perm3102 x))
-      + (slotPermCLM (I := I) perm41203 x).comp
-        ((connContrCLM (I := I) 2 1 x A).comp (slotPermCLM (I := I) perm3120 x)))
+  -((slotPermCLM (I := I) permutationFinFourCycleOneThreeTwo x).comp
+        ((connContrCLM (I := I) 2 1 x A).comp (slotPermCLM (I := I) permutationFinThreeSwapZeroOne x))
+      + (slotPermCLM (I := I) permutationFinFourSwapOneTwo x).comp
+        ((connContrCLM (I := I) 2 1 x A).comp (slotPermCLM (I := I) permutationFinThreeCycleZeroOneTwo x))
+      + (slotPermCLM (I := I) permutationFinFourSwapBlocks x).comp (connContrCLM (I := I) 2 1 x A)
+      + (slotPermCLM (I := I) permutationFinFourCycleZeroOneThreeTwo x).comp
+        ((connContrCLM (I := I) 2 1 x A).comp (slotPermCLM (I := I) permutationFinThreeSwapZeroOne x))
+      + (slotPermCLM (I := I) permutationFinFourCycleZeroOneTwo x).comp
+        ((connContrCLM (I := I) 2 1 x A).comp (slotPermCLM (I := I) permutationFinThreeCycleZeroOneTwo x)))
 
 noncomputable def linearizedRicciConnectionDifferenceOrder0CLM (x : M)
     (A : Tensor0SBundle.TensorRSSpace 1 2 I x)
     (DA : Tensor0SBundle.TensorRSSpace 1 3 I x) :
     Tensor0SBundle.Tensor0SSpace 2 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 4 I x :=
-  ((slotPermCLM (I := I) perm43201 x).comp
+  ((slotPermCLM (I := I) permutationFinFourCycleZeroThreeOneTwo x).comp
         ((connContrCLM (I := I) 2 1 x A).comp
-          ((slotPermCLM (I := I) perm3102 x).comp (connContrCLM (I := I) 1 1 x A)))
-      + (slotPermCLM (I := I) perm42301 x).comp
+          ((slotPermCLM (I := I) permutationFinThreeSwapZeroOne x).comp (connContrCLM (I := I) 1 1 x A)))
+      + (slotPermCLM (I := I) permutationFinFourSwapBlocks x).comp
         ((connContrCLM (I := I) 2 1 x A).comp
-          ((slotPermCLM (I := I) perm3102 x).comp
-            ((connContrCLM (I := I) 1 1 x A).comp (slotPermCLM (I := I) perm210 x))))
-      + (slotPermCLM (I := I) perm43102 x).comp
+          ((slotPermCLM (I := I) permutationFinThreeSwapZeroOne x).comp
+            ((connContrCLM (I := I) 1 1 x A).comp (slotPermCLM (I := I) permutationFinTwoSwapZeroOne x))))
+      + (slotPermCLM (I := I) permutationFinFourCycleZeroThreeTwo x).comp
         ((connContrCLM (I := I) 2 1 x A).comp
-          ((slotPermCLM (I := I) perm3120 x).comp (connContrCLM (I := I) 1 1 x A)))
-      + (slotPermCLM (I := I) perm41302 x).comp
+          ((slotPermCLM (I := I) permutationFinThreeCycleZeroOneTwo x).comp (connContrCLM (I := I) 1 1 x A)))
+      + (slotPermCLM (I := I) permutationFinFourCycleZeroOneThreeTwo x).comp
         ((connContrCLM (I := I) 2 1 x A).comp
-          ((connContrCLM (I := I) 1 1 x A).comp (slotPermCLM (I := I) perm210 x)))
-      + (slotPermCLM (I := I) perm41203 x).comp
+          ((connContrCLM (I := I) 1 1 x A).comp (slotPermCLM (I := I) permutationFinTwoSwapZeroOne x)))
+      + (slotPermCLM (I := I) permutationFinFourCycleZeroOneTwo x).comp
         ((connContrCLM (I := I) 2 1 x A).comp (connContrCLM (I := I) 1 1 x A))
-      + (slotPermCLM (I := I) perm42103 x).comp
+      + (slotPermCLM (I := I) permutationFinFourSwapZeroTwo x).comp
         ((connContrCLM (I := I) 2 1 x A).comp
-          ((slotPermCLM (I := I) perm3120 x).comp
-            ((connContrCLM (I := I) 1 1 x A).comp (slotPermCLM (I := I) perm210 x)))))
-    - (slotPermCLM (I := I) perm43012 x).comp (connContrCLM (I := I) 1 2 x DA)
-    - (slotPermCLM (I := I) perm42013 x).comp
-      ((connContrCLM (I := I) 1 2 x DA).comp (slotPermCLM (I := I) perm210 x))
+          ((slotPermCLM (I := I) permutationFinThreeCycleZeroOneTwo x).comp
+            ((connContrCLM (I := I) 1 1 x A).comp (slotPermCLM (I := I) permutationFinTwoSwapZeroOne x)))))
+    - (slotPermCLM (I := I) permutationFinFourCycleZeroThreeTwoOne x).comp (connContrCLM (I := I) 1 2 x DA)
+    - (slotPermCLM (I := I) permutationFinFourCycleZeroTwoOne x).comp
+      ((connContrCLM (I := I) 1 2 x DA).comp (slotPermCLM (I := I) permutationFinTwoSwapZeroOne x))
 
 noncomputable def ricciCometricFourTraceCLM (g₁ : SmoothRiemannianMetric I M) (x : M) :
     Tensor0SBundle.Tensor0SSpace 4 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I x :=
   ((1 : ℝ) / 2) •
-    ((cometricDoubleTraceFib (I := I) g₁ 2 x).comp (slotPermCLM (I := I) perm40231 x)
-      + (cometricDoubleTraceFib (I := I) g₁ 2 x).comp (slotPermCLM (I := I) perm40321 x)
+    ((cometricDoubleTraceFib (I := I) g₁ 2 x).comp (slotPermCLM (I := I) permutationFinFourCycleOneTwoThree x)
+      + (cometricDoubleTraceFib (I := I) g₁ 2 x).comp (slotPermCLM (I := I) permutationFinFourSwapOneThree x)
       - cometricDoubleTraceFib (I := I) g₁ 2 x
-      - (cometricDoubleTraceFib (I := I) g₁ 2 x).comp (slotPermCLM (I := I) perm42301 x))
+      - (cometricDoubleTraceFib (I := I) g₁ 2 x).comp (slotPermCLM (I := I) permutationFinFourSwapBlocks x))
 
 end TensorSpectral
 end Parabolic
