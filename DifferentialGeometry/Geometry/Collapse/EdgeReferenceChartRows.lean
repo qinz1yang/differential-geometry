@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeBandGradient
 public import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartApplications
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.SmoothRankTwoReference
 public import DifferentialGeometry.Geometry.Metric.Approximation.ImageClauses
 public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
 public import DifferentialGeometry.Geometry.Collapse.RankTwoAdaptedCoordinates
@@ -35,17 +37,6 @@ theorem planeReferenceIsometry_planeComparisonMap_scale {X : Type*} [MetricSpace
       inv_one, one_smul, map_smul]
   · rw [planeComparisonMap_of_not_mem hy, planeComparisonMap_of_not_mem hy,
       map_zero, smul_zero]
-
-theorem mvfderiv_const_smul
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    {F : M → EuclideanSpace ℝ (Fin 2)} {x : M}
-    (hF : MDifferentiableAt I 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) F x) (c : ℝ) :
-    mvfderiv (I := I) (c • F) x = c • mvfderiv (I := I) F x := by
-  have hh := mvfderiv_smul (a := fun _z : M => c) mdifferentiableAt_const hF
-  rw [mvfderiv_const, ContinuousLinearMap.zero_smulRight, add_zero] at hh
-  exact hh
 
 universe uE uH uM
 
@@ -152,7 +143,7 @@ theorem exists_edge_reference_chart_parameters {β γ ι : ℝ}
     (hf j).contMDiffAt (Metric.isOpen_ball.mem_nhds hy)
   have hD (y : M) (hy : y ∈ ball x 305) :
       q • mvfderiv (I := I) χ y = mvfderiv (I := I) F y := by
-    rw [mvfderiv_const_smul ((hFAt y hy).mdifferentiableAt (by simp)),
+    rw [DifferentialGeometry.Analysis.mvfderiv_const_smul ((hFAt y hy).mdifferentiableAt (by simp)),
       smul_smul, mul_inv_cancel₀ hqpos.ne', one_smul]
   have hGram (y : M) (hy : y ∈ ball x 305) :
       ‖(mvfderiv (I := I) F y).comp (mvfderiv (I := I) F y).adjoint -
@@ -173,7 +164,7 @@ theorem exists_edge_reference_chart_parameters {β γ ι : ℝ}
   have hLip : ∀ y ∈ ball x (100 * q), ∀ z ∈ ball x (100 * q),
       ‖χ y - χ z‖ ≤ (1 + γ / 4) * (dist y z / q) := by
     intro y hy z hz
-    have hh := edgeReferenceCoordinates_lipschitz g hEnorm hc
+    have hh := DifferentialGeometry.Geometry.Comparison.Toponogov.edgeReferenceCoordinates_lipschitz g hEnorm hc
       (fun j => (hf j).mono (_root_.Metric.ball_subset_ball (by linarith only [h300, h100, hq'])))
       (fun y hy i j =>
         (hgram y (_root_.Metric.ball_subset_ball (by linarith only [h300, h100, hq']) hy) i j).le) hy hz

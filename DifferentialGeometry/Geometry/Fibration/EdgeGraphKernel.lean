@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.AffineCompositionStability
 public import DifferentialGeometry.Geometry.Fibration.EdgeGraphModel
+public import DifferentialGeometry.Analysis.Calculus.AffineComposition
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 @[expose] public section
 
@@ -78,16 +80,6 @@ theorem mvfderiv_split (Lf : G →L[ℝ] F) {B : M → F} {W W₀ : ℝ → G} {
   rw [step1, step2, DifferentialGeometry.Analysis.mvfderiv_apply, hV.mfderiv]
   rfl
 
-theorem mvfderiv_continuousLinearMap_comp_apply {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
-    (Lc : F →L[ℝ] F') {f : M → F} {x : M} (hf : MDifferentiableAt I 𝓘(ℝ, F) f x)
-    (w : TangentSpace I x) :
-    mvfderiv I (fun y => Lc (f y)) x w = Lc (mvfderiv I f x w) := by
-  have h := Lc.hasFDerivAt.hasMFDerivAt.comp x hf.hasMFDerivAt
-  have hfun : (Lc ∘ f) = fun y => Lc (f y) := rfl
-  rw [hfun] at h
-  rw [DifferentialGeometry.Analysis.mvfderiv_apply, DifferentialGeometry.Analysis.mvfderiv_apply, h.mfderiv]
-  rfl
-
 end ManifoldGeneric
 
 section Algebra
@@ -136,20 +128,6 @@ section Compare
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-theorem fderiv_lift_affine_apply (Lf : G →L[ℝ] F) {W : ℝ → G} (hW : Differentiable ℝ W)
-    (σ c a v : ℝ) :
-    fderiv ℝ (fun a => Lf (W (σ * a + c))) a v = Lf (fderiv ℝ W (σ * a + c) (σ * v)) := by
-  have h1 : HasFDerivAt (fun a : ℝ => σ * a + c) (σ • ContinuousLinearMap.id ℝ ℝ) a := by
-    have h := ((ContinuousLinearMap.id ℝ ℝ).hasFDerivAt (x := a)).const_smul σ
-    refine (h.add_const c).congr_of_eventuallyEq (Eventually.of_forall fun u => ?_)
-    simp [smul_eq_mul]
-  have h2 := (Lf.hasFDerivAt.comp a ((hW (σ * a + c)).hasFDerivAt.comp a h1))
-  have hfun : (Lf ∘ (W ∘ fun a : ℝ => σ * a + c)) = fun a => Lf (W (σ * a + c)) := rfl
-  rw [hfun] at h2
-  rw [h2.fderiv]
-  simp only [ContinuousLinearMap.comp_apply, smul_apply, ContinuousLinearMap.id_apply,
-    smul_eq_mul]
-
 theorem block_compare (Lf : WithLp 2 (ℝ × ℝ) →L[ℝ] F) (hLf : ∀ m, ‖Lf m‖ = ‖m‖)
     {W : ℝ → WithLp 2 (ℝ × ℝ)} (hW : ContDiff ℝ 2 W) {B θ r u du σ c a da : ℝ} (hB : 0 ≤ B)
     (h1 : ∀ y, ‖fderiv ℝ W y‖ ≤ B) (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ W) y‖ ≤ B) (hθ1 : θ ≤ 1)
@@ -174,7 +152,7 @@ theorem tag_compare (Lf : WithLp 2 (ℝ × ℝ) →L[ℝ] F) (hLf : ∀ m, ‖Lf
     ‖r⁻¹ • b - comp a‖ ≤ 4 * B * θ ∧ ‖r⁻¹ • db - fderiv ℝ comp a da‖ ≤ 4 * B * θ := by
   have hWd : Differentiable ℝ W := hW.differentiable (by norm_num)
   subst hcomp
-  rw [fderiv_lift_affine_apply Lf hWd]
+  rw [DifferentialGeometry.Analysis.Calculus.fderiv_clm_comp_affine Lf hWd]
   exact block_compare Lf hLf hW hB h1 h2 hθ1 hr hu.le hdu.le hσ hda hb hdb
 
 theorem norm_le_card_mul_of_blocks {κ : Type*} [Fintype κ] {V : κ → Type*}

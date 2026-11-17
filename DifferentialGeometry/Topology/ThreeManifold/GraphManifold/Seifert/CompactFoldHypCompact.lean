@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypTriangle
 public import Mathlib.Analysis.Complex.Trigonometric
+public import DifferentialGeometry.Analysis.Real.Monotone
 
 @[expose] public section
 
@@ -29,20 +30,6 @@ theorem norm_klein (z : ℂ) : ‖klein z‖ = 2 * ‖z‖ / (1 + ‖z‖ ^ 2) :
   rw [klein, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (by positivity),
     Complex.normSq_eq_norm_sq]
   ring
-
-theorem le_of_klein_le {r M : ℝ} (hr : 0 ≤ r) (hr1 : r < 1) (hM1 : M < 1)
-    (h : 2 * r / (1 + r ^ 2) ≤ 2 * M / (1 + M ^ 2)) : r ≤ M := by
-  rw [div_le_div_iff₀ (by positivity) (by positivity)] at h
-  by_contra hc
-  push Not at hc
-  have : 0 < (r - M) * (1 - r * M) := mul_pos (by linarith) (by nlinarith only [hr, hr1, hM1, hc])
-  nlinarith only [h, this]
-
-theorem frac_mono {t M : ℝ} (ht : 0 ≤ t) (htM : t ≤ M) (hM1 : M ≤ 1) :
-    2 * t / (1 + t ^ 2) ≤ 2 * M / (1 + M ^ 2) := by
-  rw [div_le_div_iff₀ (by positivity) (by positivity)]
-  have : 0 ≤ (M - t) * (1 - t * M) := mul_nonneg (by linarith) (by nlinarith only [ht, htM, hM1])
-  nlinarith only [this]
 
 theorem bary_bound_aux {X Y s c t₂ s₂ c₂ m₁ m₂ : ℝ} (hs : 0 < s) (hc1 : c ≤ 1)
     (hcs : s ^ 2 + c ^ 2 = 1) (hm₁ : 0 < m₁) (hm₂ : 0 < m₂) (ht₂ : 0 < t₂) (hs₂ : 0 < s₂)
@@ -176,8 +163,8 @@ theorem norm_le_of_mem {z : ℂ} (hz : z ∈ σ.triangle) :
         (1 + max (CompactShape.sideTanOne σ) (CompactShape.sideTanTwo σ) ^ 2) := by
     apply max_le
     · rw [div_mul_eq_mul_div]
-      exact frac_mono t10.le (le_max_left _ _) (max_le t11.le t21.le)
-    · exact frac_mono t20.le (le_max_right _ _) (max_le t11.le t21.le)
+      exact DifferentialGeometry.Analysis.two_mul_div_one_add_sq_mono t10.le (le_max_left _ _) (max_le t11.le t21.le)
+    · exact DifferentialGeometry.Analysis.two_mul_div_one_add_sq_mono t20.le (le_max_right _ _) (max_le t11.le t21.le)
   have hKn : ‖klein z‖ ≤ 2 * max (CompactShape.sideTanOne σ) (CompactShape.sideTanTwo σ) /
       (1 + max (CompactShape.sideTanOne σ) (CompactShape.sideTanTwo σ) ^ 2) := by
     have hm0 : 0 ≤ max (2 / (1 + CompactShape.sideTanOne σ ^ 2) * CompactShape.sideTanOne σ)
@@ -188,7 +175,7 @@ theorem norm_le_of_mem {z : ℂ} (hz : z ∈ σ.triangle) :
       exact hb
     exact le_trans this hM
   rw [norm_klein] at hKn
-  exact le_of_klein_le (norm_nonneg z) hz1 (max_lt t11 t21) hKn
+  exact DifferentialGeometry.Analysis.le_of_two_mul_div_one_add_sq_le (norm_nonneg z) hz1 (max_lt t11 t21) hKn
 
 theorem triangle_eq_closed : σ.triangle =
     Metric.closedBall 0 (max (CompactShape.sideTanOne σ) (CompactShape.sideTanTwo σ)) ∩

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeFullCollar
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 import all DifferentialGeometry.Geometry.Comparison.Soul.NormalBundle
 
 @[expose] public section
@@ -57,7 +58,7 @@ private theorem edgeCoordinateGradientLift_pairing (g : SmoothRiemannianMetric I
   refine Finset.sum_congr rfl fun j _hj => ?_
   have hg := inner_gradientFun g (fun z => χ z j) y w
   change g.inner y (gradFun g (fun z => χ z j) y) w = _ at hg
-  rw [hg, mvfderiv_component_apply χ hχ]
+  rw [hg, DifferentialGeometry.Analysis.mvfderiv_component_apply χ hχ]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
@@ -77,7 +78,7 @@ theorem edgeCoordinateGradientGram_entry (g : SmoothRiemannianMetric I M)
       (by simp)]
     rw [smulRight_apply, PiLp.proj_apply, PiLp.single_eq_same, one_smul]
   simp only [edgeCoordinateGradientGram, comp_apply, he]
-  rw [← mvfderiv_component_apply χ hχ]
+  rw [← DifferentialGeometry.Analysis.mvfderiv_component_apply χ hχ]
   exact (inner_gradientFun g (fun z => χ z i) y _).symm
 
 theorem rankTwo_adapted_of_buffered_perturbation (g : SmoothRiemannianMetric I M)

@@ -97,6 +97,26 @@ theorem fderiv_comp_spatial_affine_inverse_spatial (b : E) (r : ℝ)
   simpa using
     map_smul (fderiv ℝ φ (p.1, r⁻¹ • (p.2 - b))) r⁻¹ ((0 : ℝ), v)
 
+section ClmComp
+
+variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
+
+theorem fderiv_clm_comp_affine (Lf : G →L[ℝ] F) {W : ℝ → G} (hW : Differentiable ℝ W)
+    (σ c a v : ℝ) :
+    fderiv ℝ (fun a => Lf (W (σ * a + c))) a v = Lf (fderiv ℝ W (σ * a + c) (σ * v)) := by
+  have h1 : HasFDerivAt (fun a : ℝ => σ * a + c) (σ • ContinuousLinearMap.id ℝ ℝ) a := by
+    have h := ((ContinuousLinearMap.id ℝ ℝ).hasFDerivAt (x := a)).const_smul σ
+    refine (h.add_const c).congr_of_eventuallyEq (Filter.Eventually.of_forall fun u => ?_)
+    simp [smul_eq_mul]
+  have h2 := (Lf.hasFDerivAt.comp a ((hW (σ * a + c)).hasFDerivAt.comp a h1))
+  have hfun : (Lf ∘ (W ∘ fun a : ℝ => σ * a + c)) = fun a => Lf (W (σ * a + c)) := rfl
+  rw [hfun] at h2
+  rw [h2.fderiv]
+  simp only [ContinuousLinearMap.comp_apply, smul_apply, ContinuousLinearMap.id_apply,
+    smul_eq_mul]
+
+end ClmComp
+
 theorem fderiv_comp_affine_inverse_at_image (b : E) {r : ℝ} (hr : r ≠ 0)
     {φ : E → F} {y : E} (hφ : DifferentiableAt ℝ φ y) (v : E) :
     fderiv ℝ (fun x => φ (r⁻¹ • (x - b))) (b + r • y) v =

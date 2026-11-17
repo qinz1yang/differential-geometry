@@ -285,34 +285,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-theorem edgeReferenceCoordinates_lipschitz
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
-    {f : Fin 2 → M → ℝ} {x : M} {a c : ℝ} (hc : 0 ≤ c)
-    (hf : ∀ j, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (f j) (ball x (3 * a)))
-    (hgram : ∀ y ∈ ball x (3 * a), ∀ i j,
-      |g.inner y (gradFun g (f i) y) (gradFun g (f j) y) -
-        (if i = j then 1 else 0)| ≤ c)
-    {y z : M} (hy : y ∈ ball x a) (hz : z ∈ ball x a) :
-    ‖Comparison.Toponogov.edgeReferenceCoordinates f y - Comparison.Toponogov.edgeReferenceCoordinates f z‖ ≤
-      Real.sqrt (1 + 4 * c) * dist y z := by
-  have hχ := Comparison.Toponogov.edgeReferenceCoordinates_smooth hf
-  have hfAt (y : M) (hy : y ∈ ball x (3 * a)) (j : Fin 2) :=
-    ((hf j).contMDiffAt (Metric.isOpen_ball.mem_nhds hy))
-  apply DifferentialGeometry.Geometry.Metric.norm_sub_le_of_gradFun_inner_le_on_ball g hEnorm ?_ ?_ hy hz
-  · intro e he y hy
-    exact ((innerSL ℝ e).contDiff.contMDiff.comp_contMDiffOn hχ).contMDiffAt
-      (Metric.isOpen_ball.mem_nhds hy) |>.mdifferentiableAt (by simp)
-  · intro e he y hy
-    rw [← DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm,
-      Comparison.Toponogov.edgeReferenceCoordinates_covector_gradient g hEnorm (hfAt y hy)]
-    calc
-      _ ≤ ‖(mvfderiv (I := I) (Comparison.Toponogov.edgeReferenceCoordinates f) y).adjoint‖ * ‖e‖ :=
-        ContinuousLinearMap.le_opNorm _ _
-      _ = ‖mvfderiv (I := I) (Comparison.Toponogov.edgeReferenceCoordinates f) y‖ := by
-        rw [LinearIsometryEquiv.norm_map, he, mul_one]
-      _ ≤ Real.sqrt (1 + 4 * c) :=
-        Comparison.Toponogov.edgeReferenceCoordinates_operator_bound g hEnorm hc (hfAt y hy) (hgram y hy)
-
 end BufferedLipschitz
 
 end DifferentialGeometry.Geometry.Collapse

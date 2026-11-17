@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeFullCollar
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 @[expose] public section
 
@@ -97,13 +98,13 @@ theorem exists_edge_slab_boundary_rankTwo {β γ : ℝ} (hβ : 0 < β) (hβγ : 
   refine ⟨hs, ?_, ?_⟩
   · intro h0
     obtain ⟨w, hw⟩ := hs (EuclideanSpace.single 0 1)
-    have hc := mvfderiv_component_apply _ hJx w 0
+    have hc := DifferentialGeometry.Analysis.mvfderiv_component_apply _ hJx w 0
     have he : (fun z => Comparison.Toponogov.edgeReferenceCoordinates ![f, fun z => F z / ρ z] z 0) = f := rfl
     rw [he, hw, h0] at hc
     simp at hc
   · intro h0
     obtain ⟨w, hw⟩ := hs (EuclideanSpace.single 1 1)
-    have hc := mvfderiv_component_apply _ hJx w 1
+    have hc := DifferentialGeometry.Analysis.mvfderiv_component_apply _ hJx w 1
     have he : (fun z => Comparison.Toponogov.edgeReferenceCoordinates ![f, fun z => F z / ρ z] z 1) =
         fun z => F z / ρ z := rfl
     rw [he, hw, h0] at hc

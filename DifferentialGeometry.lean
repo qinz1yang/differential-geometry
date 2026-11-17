@@ -4029,6 +4029,7 @@ public import DifferentialGeometry.Analysis.Real.EscapeRadius
 public import DifferentialGeometry.Analysis.Real.HeightIdentities
 public import DifferentialGeometry.Analysis.Real.Inequalities
 public import DifferentialGeometry.Analysis.Real.InterpolationBounds
+public import DifferentialGeometry.Analysis.Real.Monotone
 public import DifferentialGeometry.Analysis.Real.NormalizedCostComparison
 public import DifferentialGeometry.Analysis.Real.PlatonicReciprocals
 public import DifferentialGeometry.Analysis.Real.PowBandIndex
@@ -21038,6 +21039,7 @@ public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingFactorDist
 public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingFrame
 public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingFrameLinear
 public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingFrameRegularity
+public import DifferentialGeometry.Geometry.Metric.Splitting.VerticalDerivativeBridge
 public import DifferentialGeometry.Geometry.Metric.SplittingCoordinate
 public import DifferentialGeometry.Geometry.Metric.StageMarkersUnrolled
 public import DifferentialGeometry.Geometry.Metric.StageSmallMarkerNear
@@ -28897,6 +28899,7 @@ public import DifferentialGeometry.Topology.Sequences.RatioRegime
 public import DifferentialGeometry.Topology.Sequences.RescalingFactor
 public import DifferentialGeometry.Topology.Sequences.SeedGuardRegime
 public import DifferentialGeometry.Topology.Sequences.Subsequence
+public import DifferentialGeometry.Topology.Sequences.UniformConvergence
 public import DifferentialGeometry.Topology.Sequences.UniformEventually
 public import DifferentialGeometry.Topology.Sets.Basic
 public import DifferentialGeometry.Topology.Sets.InteriorClosure

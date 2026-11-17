@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+public import DifferentialGeometry.Geometry.Metric.TangentNorm
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
 public import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
@@ -152,5 +153,28 @@ theorem abs_scaled_mvfderiv_sub_inner_le {M' : Type*} [MetricSpace M'] [ChartedS
     _ = (q * ι + |q - 1|) * Real.sqrt (g.inner y X X) := by ring
 
 end MetricNorm
+
+attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+theorem abs_mul_mvfderiv_sub_inner_le_of_gradFun
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [RiemannianBundle (fun x : M => TangentSpace I x)]
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g) {φ : M → ℝ} {y : M}
+    {v : TangentSpace I y} {q c : ℝ}
+    (h : Real.sqrt (g.inner y (q • gradFun g φ y - v) (q • gradFun g φ y - v)) ≤ c)
+    (X : TangentSpace I y) :
+    |q * mvfderiv I φ y X - g.inner y v X| ≤ c * Real.sqrt (g.inner y X X) := by
+  have hg := inner_gradFun g φ y X
+  change g.inner y (gradFun g φ y) X = mvfderiv I φ y X at hg
+  have he : q * mvfderiv I φ y X - g.inner y v X = inner ℝ (q • gradFun g φ y - v) X := by
+    rw [inner_sub_left, real_inner_smul_left, hEnorm.inner_eq, hEnorm.inner_eq, hg]
+  rw [he]
+  refine (abs_real_inner_le_norm _ _).trans ?_
+  rw [DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm,
+    DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm]
+  exact mul_le_mul_of_nonneg_right h (Real.sqrt_nonneg _)
 
 end DifferentialGeometry.Geometry.Operator

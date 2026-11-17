@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartUniform
 public import DifferentialGeometry.Geometry.Collapse.EdgeTangentialPinning
 public import DifferentialGeometry.Geometry.Metric.Approximation.RankTwoStability
 public import DifferentialGeometry.Geometry.Operator.Gradient.Comparison
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 @[expose] public section
 
@@ -154,36 +155,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [SigmaCompactSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-theorem abs_mul_mvfderiv_sub_inner_le_of_gradFun (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm g) {φ : M → ℝ} {y : M} {v : TangentSpace I y} {q c : ℝ}
-    (h : Real.sqrt (g.inner y (q • gradFun g φ y - v) (q • gradFun g φ y - v)) ≤ c)
-    (X : TangentSpace I y) :
-    |q * mvfderiv I φ y X - g.inner y v X| ≤ c * Real.sqrt (g.inner y X X) := by
-  have hg := inner_gradFun g φ y X
-  change g.inner y (gradFun g φ y) X = mvfderiv I φ y X at hg
-  have he : q * mvfderiv I φ y X - g.inner y v X = inner ℝ (q • gradFun g φ y - v) X := by
-    rw [inner_sub_left, real_inner_smul_left, hEnorm.inner_eq, hEnorm.inner_eq, hg]
-  rw [he]
-  refine (abs_real_inner_le_norm _ _).trans ?_
-  rw [DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm, DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm]
-  exact mul_le_mul_of_nonneg_right h (Real.sqrt_nonneg _)
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [SigmaCompactSpace M]
-  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
-  [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-theorem mvfderiv_component_apply (χ : M → EuclideanSpace ℝ (Fin 2)) {y : M}
-    (hχ : MDifferentiableAt I 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) χ y)
-    (w : TangentSpace I y) (j : Fin 2) :
-    mvfderiv I (fun z => χ z j) y w = mvfderiv I χ y w j := by
-  let P : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ := PiLp.proj 2 (fun _j : Fin 2 => ℝ) j
-  have h := _root_.mvfderiv_comp_apply y P.differentiableAt.mdifferentiableAt hχ w
-  rw [mvfderiv_eq_fderiv, P.fderiv] at h
-  exact h
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
@@ -243,7 +214,7 @@ theorem edgeCollar_scaled_operator_bound (g : SmoothRiemannianMetric I M)
     (a := 4 * ι * Real.sqrt (g.inner y w w)) (by positivity) (by
       intro j
       rw [PiLp.sub_apply, PiLp.smul_apply, PiLp.smul_apply, smul_eq_mul, smul_eq_mul,
-        Toponogov.edgeReferenceCoordinates_derivative hcomp, ← mvfderiv_component_apply χ hχ]
+        Toponogov.edgeReferenceCoordinates_derivative hcomp, ← DifferentialGeometry.Analysis.mvfderiv_component_apply χ hχ]
       fin_cases j
       · exact hc0
       · exact hc1)

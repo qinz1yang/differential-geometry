@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartRows
 public import DifferentialGeometry.Geometry.Metric.Approximation.ImageClauses
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.SmoothRankTwoReference
 
 @[expose] public section
 
@@ -277,7 +279,7 @@ theorem exists_edge_reference_chart_parameters_uniform {β γ ι : ℝ}
     (hf j).contMDiffAt (Metric.isOpen_ball.mem_nhds hy)
   have hD (y : M) (hy : y ∈ ball x 305) :
       q • mvfderiv (I := I) χ y = mvfderiv (I := I) F y := by
-    rw [mvfderiv_const_smul ((hFAt y hy).mdifferentiableAt (by simp)),
+    rw [DifferentialGeometry.Analysis.mvfderiv_const_smul ((hFAt y hy).mdifferentiableAt (by simp)),
       smul_smul, mul_inv_cancel₀ hqpos.ne', one_smul]
   have hGram (y : M) (hy : y ∈ ball x 305) :
       ‖(mvfderiv (I := I) F y).comp (mvfderiv (I := I) F y).adjoint -
@@ -298,7 +300,7 @@ theorem exists_edge_reference_chart_parameters_uniform {β γ ι : ℝ}
   have hLip : ∀ y ∈ ball x (100 * q), ∀ z ∈ ball x (100 * q),
       ‖χ y - χ z‖ ≤ (1 + γ / 4) * (dist y z / q) := by
     intro y hy z hz
-    have hh := edgeReferenceCoordinates_lipschitz g hEnorm hc
+    have hh := DifferentialGeometry.Geometry.Comparison.Toponogov.edgeReferenceCoordinates_lipschitz g hEnorm hc
       (fun j => (hf j).mono (_root_.Metric.ball_subset_ball (by linarith)))
       (fun y hy i j => (hgram y (_root_.Metric.ball_subset_ball (by linarith) hy) i j).le) hy hz
     change ‖q⁻¹ • F y - q⁻¹ • F z‖ ≤ _

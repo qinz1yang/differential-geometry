@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalSaturation
 public import DifferentialGeometry.Geometry.Fibration.RiemannianDerivativeTools
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 public import Mathlib.Topology.Order.IsLUB
 public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 
@@ -69,14 +70,6 @@ theorem sqrt_scaleMetric_inner (g : SmoothRiemannianMetric I M) {R : ℝ} (hR : 
       R⁻¹ * Real.sqrt (g.inner x u u) := by
   rw [scaleMetric_inner, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (inv_pos.mpr hR).le]
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-theorem mvfderiv_affineHeight {η : M → ℝ} {x : M}
-    (hη : MDifferentiableAt I 𝓘(ℝ, ℝ) η x) (a R : ℝ) (u : TangentSpace I x) :
-    mvfderiv I (fun y => (η y - a) / R) x u = R⁻¹ * mvfderiv I η x u := by
-  have hφ : HasDerivAt (fun t : ℝ => (t - a) / R) (1 / R) (η x) :=
-    ((hasDerivAt_id (η x)).sub_const a).div_const R
-  rw [mvfderiv_comp_hasDerivAt hη hφ u, one_div]
-
 omit [FiniteDimensional ℝ E] in
 theorem abs_mvfderiv_affineHeight_le (g : SmoothRiemannianMetric I M) {η : M → ℝ} {x : M}
     (hη : MDifferentiableAt I 𝓘(ℝ, ℝ) η x) (a : ℝ) {R C : ℝ} (hR : 0 < R)
@@ -84,7 +77,7 @@ theorem abs_mvfderiv_affineHeight_le (g : SmoothRiemannianMetric I M) {η : M �
     (u : TangentSpace I x) :
     |mvfderiv I (fun y => (η y - a) / R) x u| ≤
       C * Real.sqrt ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).inner x u u) := by
-  rw [mvfderiv_affineHeight hη a R u, sqrt_scaleMetric_inner g hR x u, abs_mul,
+  rw [DifferentialGeometry.Analysis.mvfderiv_affineHeight hη a R u, sqrt_scaleMetric_inner g hR x u, abs_mul,
     abs_of_pos (inv_pos.mpr hR)]
   have hRi : 0 < R⁻¹ := inv_pos.mpr hR
   calc R⁻¹ * |mvfderiv I η x u| ≤ R⁻¹ * (C * Real.sqrt (g.inner x u u)) :=

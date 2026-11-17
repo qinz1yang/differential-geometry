@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 public import DifferentialGeometry.Geometry.Fibration.EdgeSlimAffineComparison
 public import DifferentialGeometry.Geometry.Fibration.EdgeGraphBlocks
 
@@ -405,7 +406,7 @@ theorem edgeGraph_point
     have hfun : cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) =
         fun y => blockRestrict (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)
           (cgpGlobalMap P.toLocalChartFamily P.zero y) := rfl
-    have hD := mvfderiv_continuousLinearMap_comp_apply (I := 𝓘(ℝ, E3))
+    have hD := mvfderiv_clm_comp (Iint := 𝓘(ℝ, E3))
       (blockRestrict (cgpEdgeProjectionTags P.toLocalChartFamily P.zero))
       (f := cgpGlobalMap P.toLocalChartFamily P.zero) hF w
     rw [hfun]

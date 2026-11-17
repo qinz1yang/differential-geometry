@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeGraphBlocks
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeSlimComparison
 public import DifferentialGeometry.Geometry.Collapse.BoundarySlimOrZeroTags
@@ -427,7 +428,7 @@ theorem edge_model_comparison
         P.zero) =
         fun y => blockRestrict (edgeModelBlockTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero)
           (globalBlockMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero y) := rfl
-    have hD := mvfderiv_continuousLinearMap_comp_apply (I := 𝓘(ℝ, E3))
+    have hD := mvfderiv_clm_comp (Iint := 𝓘(ℝ, E3))
       (blockRestrict (edgeModelBlockTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero))
       (f := globalBlockMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero) hF w
     rw [hfun]

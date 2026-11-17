@@ -3,6 +3,9 @@ module
 public import DifferentialGeometry.Geometry.Metric.Basic
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Analysis.Normed.Lp.PiLp
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Inv
 
 @[expose] public section
 
@@ -117,6 +120,38 @@ theorem mvfderiv_comp_hasFDerivAt {f : M' → F'} {x : M'}
 
 end Composition
 
+omit [IsManifold I ∞ M] [IsManifold Iint ∞ Mint] in
+theorem mvfderiv_affineHeight {η : M → ℝ} {x : M}
+    (hη : MDifferentiableAt I 𝓘(ℝ, ℝ) η x) (a R : ℝ) (u : TangentSpace I x) :
+    mvfderiv I (fun y => (η y - a) / R) x u = R⁻¹ * mvfderiv I η x u := by
+  have h1 : HasDerivAt (fun t : ℝ => t - a) 1 (η x) := by
+    convert HasDerivAt.sub (hasDerivAt_id (η x)) (hasDerivAt_const (x := η x) a) using 1
+    · ext t
+      simp
+    · norm_num
+  have hφ : HasDerivAt (fun t : ℝ => (t - a) / R) (1 / R) (η x) :=
+    HasDerivAt.div_const h1 R
+  rw [mvfderiv_comp_hasFDerivAt hη hφ.hasFDerivAt u]
+  simp only [one_div, ContinuousLinearMap.toSpanSingleton_apply]
+  ring
+
+section ConstSmul
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+
+theorem mvfderiv_const_smul
+    {F : M → EuclideanSpace ℝ (Fin 2)} {x : M}
+    (hF : MDifferentiableAt I 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) F x) (c : ℝ) :
+    mvfderiv (I := I) (c • F) x = c • mvfderiv (I := I) F x := by
+  have hh := mvfderiv_smul (a := fun _z : M => c) mdifferentiableAt_const hF
+  rw [mvfderiv_const, ContinuousLinearMap.zero_smulRight, add_zero] at hh
+  exact hh
+
+end ConstSmul
+
+
 section PiLp
 
 variable {κ : Type*} [Fintype κ] {W : κ → Type*} [∀ t, NormedAddCommGroup (W t)]
@@ -132,5 +167,20 @@ theorem mvfderiv_piLp_apply {F : M' → PiLp 2 W} {x : M'}
     (PiLp.proj 2 W t).hasFDerivAt w).symm
 
 end PiLp
+
+section Component
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [MetricSpace M] [ChartedSpace H M]
+
+theorem mvfderiv_component_apply (χ : M → EuclideanSpace ℝ (Fin 2)) {y : M}
+    (hχ : MDifferentiableAt I 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) χ y)
+    (w : TangentSpace I y) (j : Fin 2) :
+    mvfderiv I (fun z => χ z j) y w = mvfderiv I χ y w j :=
+  (mvfderiv_piLp_apply hχ w j).symm
+
+end Component
+
 
 end DifferentialGeometry.Analysis
