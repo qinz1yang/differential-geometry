@@ -1,6 +1,10 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.DiffeomorphOrientationDichotomy
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpaceExtension
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Fiberwise
+public import DifferentialGeometry.Topology.Manifold.OrientationLinear
+public import DifferentialGeometry.Topology.Covering.SimplyConnectedProduct
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverDiscGlobal
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Decomposition
@@ -400,26 +404,6 @@ end FibreCoordinate
 
 section Orientation
 
-theorem productTangentBasis_orientation_neg_right {E E' H H' M N : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup E'] [NormedSpace ℝ E']
-    [TopologicalSpace H] [TopologicalSpace H'] {I : ModelWithCorners ℝ E H}
-    {J : ModelWithCorners ℝ E' H'} [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N]
-    [ChartedSpace H' N] {m n : ℕ} {x : M} {y : N}
-    (b : Module.Basis (Fin m) ℝ (TangentSpace I x)) (c : Module.Basis (Fin n) ℝ (TangentSpace J y))
-    (i : Fin n) :
-    (productTangentBasis I J b (c.unitsSMul (Function.update 1 i (-1)))).orientation
-      = -(productTangentBasis I J b c).orientation := by
-  have hbp : b.prod (c.unitsSMul (Function.update 1 i (-1)))
-      = (b.prod c).unitsSMul (Function.update 1 (Sum.inr i) (-1)) := by
-    ext j <;> cases j <;>
-      simp only [Module.Basis.unitsSMul_apply, Module.Basis.prod_apply, Function.update_apply,
-        Sum.elim_inl, Sum.elim_inr] <;>
-      (split_ifs <;> simp_all [Module.Basis.unitsSMul_apply, Units.smul_def])
-  rw [productTangentBasis_orientation_eq, productTangentBasis_orientation_eq, hbp,
-    Module.Basis.orientation_reindex, Module.Basis.orientation_reindex,
-    Module.Basis.orientation_neg_single, Orientation.reindex_neg]
-  rfl
-
 theorem mfderiv_circleInv_apply (v : EuclideanSpace ℝ (Fin 1)) :
     mfderiv (𝓡 1) (𝓡 1) (fun z : Circle => z⁻¹) 1 v = -v := by
   have hloc := AnnulusStraightening.isLocalDiffeomorph_cexp 0
@@ -638,13 +622,9 @@ def halfPlaneFlip (p : EuclideanSpace ℝ (Fin 2) × ℝ) : (ℝ × ℝ) × ℝ 
 def halfPlaneUnflip (q : (ℝ × ℝ) × ℝ) : EuclideanSpace ℝ (Fin 2) × ℝ :=
   (q.2 • EuclideanSpace.single 0 1 + q.1.1 • EuclideanSpace.single 1 1, q.1.2)
 
-theorem contDiff_euclidean_apply (i : Fin 2) :
-    ContDiff ℝ ∞ (fun y : EuclideanSpace ℝ (Fin 2) => y i) :=
-  (EuclideanSpace.proj (𝕜 := ℝ) i).contDiff
-
 theorem contDiff_halfPlaneFlip : ContDiff ℝ ∞ halfPlaneFlip :=
-  (((contDiff_euclidean_apply 1).comp contDiff_fst).prodMk contDiff_snd).prodMk
-    ((contDiff_euclidean_apply 0).comp contDiff_fst)
+  (((DifferentialGeometry.Analysis.contDiff_euclideanSpace_apply 1).comp contDiff_fst).prodMk contDiff_snd).prodMk
+    ((DifferentialGeometry.Analysis.contDiff_euclideanSpace_apply 0).comp contDiff_fst)
 
 theorem contDiff_halfPlaneUnflip : ContDiff ℝ ∞ halfPlaneUnflip :=
   ((contDiff_snd.smul contDiff_const).add
@@ -667,7 +647,7 @@ theorem exists_extension_halfPlane {f : EuclideanSpace ℝ (Fin 2) × ℝ → �
       ∃ g : EuclideanSpace ℝ (Fin 2) × ℝ → ℝ, ContDiffOn ℝ ∞ g N' ∧
         EqOn g f (N' ∩ {p | 0 ≤ p.1 0}) := by
   have hcont0 : Continuous fun p : EuclideanSpace ℝ (Fin 2) × ℝ => p.1 0 :=
-    (contDiff_euclidean_apply 0).continuous.comp continuous_fst
+    (DifferentialGeometry.Analysis.contDiff_euclideanSpace_apply 0).continuous.comp continuous_fst
   rcases eq_or_lt_of_le hp₀r with h0 | hpos
   · let U' := halfPlaneUnflip ⁻¹' N
     have hU' : IsOpen U' := hN.preimage contDiff_halfPlaneUnflip.continuous
@@ -773,13 +753,6 @@ section FibreOrientation
 
 open AnnulusStraightening
 
-theorem tangentChartEquiv_real_apply (p y : ℝ)
-    (h : y ∈ (trivializationAt ℝ (TangentSpace 𝓘(ℝ, ℝ)) p).baseSet)
-    (v : TangentSpace 𝓘(ℝ, ℝ) y) : tangentChartEquiv 𝓘(ℝ, ℝ) ℝ p y h v = v := by
-  rw [tangentChartEquiv, Bundle.Trivialization.linearEquivAt_apply]
-  simp
-  rfl
-
 def realLineOrientation : ManifoldOrientation 𝓘(ℝ, ℝ) ℝ 1 where
   dimension_eq := Module.finrank_self ℝ
   orientation _ := (Module.Basis.singleton (Fin 1) ℝ).orientation
@@ -791,7 +764,7 @@ def realLineOrientation : ManifoldOrientation 𝓘(ℝ, ℝ) ℝ 1 where
           (Module.Basis.singleton (Fin 1) ℝ).orientation := by
       intro z hz
       have he : tangentChartEquiv 𝓘(ℝ, ℝ) ℝ p z hz = LinearEquiv.refl ℝ ℝ :=
-        LinearEquiv.ext fun v => tangentChartEquiv_real_apply p z hz v
+        LinearEquiv.ext fun v => DifferentialGeometry.tangentChartEquiv_modelWithCornersSelf_apply p z hz v
       rw [he]
       erw [Orientation.map_refl]
       rfl
@@ -829,14 +802,6 @@ theorem exists_cexp_pullback (oc : ManifoldOrientation (𝓡 1) Circle 1) :
     rw [← hO t, ManifoldOrientation.eq_of_eq_at O realLineOrientation.opposite 0 h']
     rfl
 
-theorem orientation_map_smul_pos {s : Orientation ℝ ℝ (Fin 1)} {a : ℝ} (ha : 0 < a) :
-    Orientation.map (Fin 1) (LinearEquiv.smulOfNeZero ℝ ℝ a ha.ne') s = s := by
-  refine (Orientation.map_eq_iff_det_pos s _ (by simp)).mpr ?_
-  have h : ((LinearEquiv.smulOfNeZero ℝ ℝ a ha.ne' : ℝ ≃ₗ[ℝ] ℝ) : ℝ →ₗ[ℝ] ℝ) =
-      a • LinearMap.id := LinearMap.ext fun v => rfl
-  rw [h, LinearMap.det_smul, LinearMap.det_id, Module.finrank_self, pow_one, mul_one]
-  exact ha
-
 theorem cexp_lift_mfderiv {g : Circle → Circle} {G : ℝ → ℝ} {t₀ G' : ℝ}
     (hg : MDifferentiableAt (𝓡 1) (𝓡 1) g (cexp t₀)) (hG : HasDerivAt G G' t₀)
     (hlift : (fun t => g (cexp t)) =ᶠ[𝓝 t₀] fun t => cexp (G t)) (v : ℝ) :
@@ -870,15 +835,7 @@ theorem orientation_map_of_cexp_lift (oc : ManifoldOrientation (𝓡 1) Circle 1
       change A (cexpDeriv t₀ v) = cexpDeriv (G t₀) (G' • v)
       rw [hA, cexp_lift_mfderiv hg hG hlift, smul_eq_mul]
   rw [← hs t₀, ← orientation_map_trans_fin, heq, orientation_map_trans_fin,
-    orientation_map_smul_pos hpos, hs]
-
-theorem orientation_map_smul_neg {s : Orientation ℝ ℝ (Fin 1)} {a : ℝ} (ha : a < 0) :
-    Orientation.map (Fin 1) (LinearEquiv.smulOfNeZero ℝ ℝ a ha.ne) s = -s := by
-  refine (Orientation.map_eq_neg_iff_det_neg s _ (by simp)).mpr ?_
-  have h : ((LinearEquiv.smulOfNeZero ℝ ℝ a ha.ne : ℝ ≃ₗ[ℝ] ℝ) : ℝ →ₗ[ℝ] ℝ) =
-      a • LinearMap.id := LinearMap.ext fun v => rfl
-  rw [h, LinearMap.det_smul, LinearMap.det_id, Module.finrank_self, pow_one, mul_one]
-  exact ha
+    DifferentialGeometry.Topology.Manifold.Orientation.map_smul_of_pos hpos, hs]
 
 theorem orientation_map_of_cexp_lift_neg (oc : ManifoldOrientation (𝓡 1) Circle 1)
     {g : Circle → Circle} {G : ℝ → ℝ} {t₀ G' : ℝ}
@@ -895,25 +852,8 @@ theorem orientation_map_of_cexp_lift_neg (oc : ManifoldOrientation (𝓡 1) Circ
       change A (cexpDeriv t₀ v) = cexpDeriv (G t₀) (G' • v)
       rw [hA, cexp_lift_mfderiv hg hG hlift, smul_eq_mul]
   rw [ManifoldOrientation.opposite_orientation, ← hs t₀, ← orientation_map_trans_fin, heq,
-    orientation_map_trans_fin, orientation_map_smul_neg hneg, Orientation.map_neg, hs]
+    orientation_map_trans_fin, DifferentialGeometry.Topology.Manifold.Orientation.map_smul_of_neg hneg, Orientation.map_neg, hs]
   rfl
-
-theorem orientation_map_eq_of_shear {M : Type*} [AddCommGroup M] [Module ℝ M]
-    [FiniteDimensional ℝ M] {n : ℕ} (x : Orientation ℝ M (Fin n))
-    (hn : Fintype.card (Fin n) = Module.finrank ℝ M) (S : M ≃ₗ[ℝ] M)
-    (hS : ∀ v, S (S v - v) - (S v - v) = 0) : Orientation.map (Fin n) S x = x := by
-  refine (Orientation.map_eq_iff_det_pos x S hn).mpr ?_
-  let T : M →ₗ[ℝ] M := LinearMap.id + (1 / 2 : ℝ) • ((S : M →ₗ[ℝ] M) - LinearMap.id)
-  have hT : T ∘ₗ T = (S : M →ₗ[ℝ] M) := by
-    refine LinearMap.ext fun v => ?_
-    have h := sub_eq_zero.mp (hS v)
-    simp only [T, LinearMap.comp_apply, LinearMap.add_apply, LinearMap.id_apply,
-      LinearMap.smul_apply, LinearMap.sub_apply, LinearEquiv.coe_coe, map_add, map_smul,
-      map_sub] at h ⊢
-    linear_combination (norm := module) (1 / 4 : ℝ) • h
-  have hne : LinearMap.det (S : M →ₗ[ℝ] M) ≠ 0 := S.isUnit_det'.ne_zero
-  rw [← hT, LinearMap.det_comp] at hne ⊢
-  exact lt_of_le_of_ne (mul_self_nonneg _) (Ne.symm hne)
 
 theorem orientation_map_prodCongr_right {E H M : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H]
@@ -986,7 +926,7 @@ theorem orientation_map_fibrewise {E H M : Type*} [NormedAddCommGroup E]
     (b, z)
   rw [hLS]
   have e1 := orientation_map_trans_fin S L₀ Ω
-  have e2 := orientation_map_eq_of_shear Ω hcard S hS
+  have e2 := DifferentialGeometry.Topology.Manifold.Orientation.map_eq_self_of_nilpotent_sub_id Ω hcard S hS
   have e3 := orientation_map_prodCongr_right o oc oc' b z z' A hA
   exact e1.trans ((congrArg (Orientation.map (Fin (2 + 1)) L₀) e2).trans e3)
 
@@ -1345,39 +1285,7 @@ section Glue
 
 open AnnulusStraightening
 
-theorem simplyConnectedSpace_prod (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y]
-    [SimplyConnectedSpace X] [SimplyConnectedSpace Y] : SimplyConnectedSpace (X × Y) := by
-  rw [simply_connected_iff_paths_homotopic]
-  refine ⟨inferInstance, ?_⟩
-  rintro ⟨a₁, b₁⟩ ⟨a₂, b₂⟩
-  refine ⟨fun p q => ?_⟩
-  rw [← Path.Homotopic.prod_projLeft_projRight p, ← Path.Homotopic.prod_projLeft_projRight q]
-  congr 1 <;> exact Subsingleton.elim _ _
-
 variable {F : CircleFibration C U} {V V₁ V₂ : TopologicalSpace.Opens F.base.Carrier}
-
-theorem mfderiv_fibrewise_fst {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
-    {h : M × Circle → Circle} {p : M × Circle}
-    (hh : MDifferentiableAt (I.prod (𝓡 1)) (𝓡 1) h p) (v : E × EuclideanSpace ℝ (Fin 1)) :
-    (mfderiv (I.prod (𝓡 1)) (I.prod (𝓡 1)) (fun q => (q.1, h q)) p v).1 = v.1 := by
-  rw [mfderiv_prodMk mdifferentiableAt_fst hh, mfderiv_fst]
-  rfl
-
-theorem mfderiv_fibrewise_vert {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
-    {h : M × Circle → Circle} {p : M × Circle}
-    (hh : MDifferentiableAt (I.prod (𝓡 1)) (𝓡 1) h p) (w : EuclideanSpace ℝ (Fin 1)) :
-    mfderiv (I.prod (𝓡 1)) (I.prod (𝓡 1)) (fun q => (q.1, h q)) p ((0 : E), w) =
-      ((0 : E), mfderiv (𝓡 1) (𝓡 1) (fun z => h (p.1, z)) p.2 w) := by
-  rw [mfderiv_prodMk mdifferentiableAt_fst hh, mfderiv_fst]
-  refine Prod.ext rfl ?_
-  have hsum := mfderiv_prod_eq_add_apply (I := I) (I' := 𝓡 1) (I'' := 𝓡 1) (f := h) (p := p)
-    (v := ((0 : E), w)) hh
-  refine hsum.trans ?_
-  have h0 : mfderiv I (𝓡 1) (fun z => h (z, p.2)) p.1
-      (((0 : E), w) : E × EuclideanSpace ℝ (Fin 1)).1 = 0 := map_zero _
-  rw [h0, zero_add]
 
 namespace FibreCoordinate
 
@@ -1490,10 +1398,10 @@ theorem orientation_map_fibrewise_lift
       (congrArg (mfderiv ((SurfaceModel.model F.base.kind).prod (𝓡 1))
         ((SurfaceModel.model F.base.kind).prod (𝓡 1)) Ψ (b, τ.angle x)) hv)))
   have h1 : ∀ v, (M v).1 = v.1 := fun v =>
-    (congrArg Prod.fst (hΨ v)).trans (mfderiv_fibrewise_fst hh v)
+    (congrArg Prod.fst (hΨ v)).trans (DifferentialGeometry.Topology.Manifold.mfderiv_prodMk_fst hh v)
   have h2 : ∀ w : EuclideanSpace ℝ (Fin 1), M (0, w) =
       (0, mfderiv (𝓡 1) (𝓡 1) hb (τ.angle x) w) := fun w =>
-    (hΨ (0, w)).trans (mfderiv_fibrewise_vert hh w)
+    (hΨ (0, w)).trans (DifferentialGeometry.Topology.Manifold.mfderiv_prodMk_vert hh w)
   have hg : MDifferentiableAt (𝓡 1) (𝓡 1) hb (cexp t₀) := by
     have hg0 : MDifferentiableAt (𝓡 1) (𝓡 1) hb (τ.angle x) :=
       hh.comp (τ.angle x) (mdifferentiableAt_const.prodMk mdifferentiableAt_id)
@@ -1647,7 +1555,7 @@ theorem exists_transition_lift {O' : TopologicalSpace.Opens F.base.Carrier}
     ∃ K : O' × ℝ → ℝ, ContMDiff ((SurfaceModel.model F.base.kind).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞ K ∧
       ∀ q, cexp (K q) = transitionAngle τ₁ τ₂ q.1.val (cexp q.2) := by
   have : SimplyConnectedSpace O' := hsc.simplyConnectedSpace
-  have : SimplyConnectedSpace (O' × ℝ) := simplyConnectedSpace_prod O' ℝ
+  have : SimplyConnectedSpace (O' × ℝ) := SimplyConnectedSpace.prod O' ℝ
   have : LocallyPathConnectedSpace (SurfaceModel.Space F.base.kind) :=
     locallyPathConnectedSpace_surfaceModel F.base.kind
   have : LocallyPathConnectedSpace O' :=

@@ -47,4 +47,8 @@ theorem exists_contDiffOn_extension_across_halfSpace_boundary
   · intro z hz
     exact hext z.2 ⟨hz.2.2, hz.1.1.2.2.le⟩ z.1 (hWW₀ hz.1.1.1)
 
+theorem contDiff_euclideanSpace_apply (i : Fin 2) :
+    ContDiff ℝ ∞ (fun y : EuclideanSpace ℝ (Fin 2) => y i) :=
+  (EuclideanSpace.proj (𝕜 := ℝ) i).contDiff
+
 end DifferentialGeometry.Analysis

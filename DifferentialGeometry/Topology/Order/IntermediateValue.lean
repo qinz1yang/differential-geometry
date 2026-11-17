@@ -5,6 +5,7 @@ public import Mathlib.Topology.Order.Compact
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Topology.Order.Real
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import Mathlib.Analysis.Complex.Basic
 
 @[expose] public section
 
@@ -118,3 +119,21 @@ theorem ContinuousOn.exists_interval_between_levels
   · rcases lt_or_eq_of_le ht.2 with htb | rfl
     · exact (hbefore t ⟨ha.1.trans ht.1, htb⟩ ()).le
     · exact hfb'.le
+
+namespace Set
+
+theorem isPreconnected_Ioo_image_of_ne {S : Set ℂ} (hS : IsPreconnected S) {g : ℂ → ℝ}
+    (hg : ContinuousOn g S) {a b : ℝ} (ha : ∀ z ∈ S, g z ≠ a) (hb : ∀ z ∈ S, g z ≠ b)
+    {z₀ : ℂ} (hz₀ : z₀ ∈ S) (h₀ : a < g z₀ ∧ g z₀ < b) : ∀ z ∈ S, a < g z ∧ g z < b := by
+  intro z hz
+  constructor
+  · by_contra h
+    obtain ⟨w, hw, hwa⟩ := hS.intermediate_value hz hz₀ hg
+      (show a ∈ Icc (g z) (g z₀) from ⟨le_of_not_gt h, h₀.1.le⟩)
+    exact ha w hw hwa
+  · by_contra h
+    obtain ⟨w, hw, hwb⟩ := hS.intermediate_value hz₀ hz hg
+      (show b ∈ Icc (g z₀) (g z) from ⟨h₀.2.le, le_of_not_gt h⟩)
+    exact hb w hw hwb
+
+end Set

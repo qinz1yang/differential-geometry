@@ -24708,6 +24708,7 @@ public import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTrans
 public import DifferentialGeometry.Topology.Manifold.OrientationExhaustion
 public import DifferentialGeometry.Topology.Manifold.OrientationFrameDictionary
 public import DifferentialGeometry.Topology.Manifold.OrientationLimit
+public import DifferentialGeometry.Topology.Manifold.OrientationLinear
 public import DifferentialGeometry.Topology.Manifold.OrientationLinearVariation
 public import DifferentialGeometry.Topology.Manifold.OrientationMap
 public import DifferentialGeometry.Topology.Manifold.OrientationNormal

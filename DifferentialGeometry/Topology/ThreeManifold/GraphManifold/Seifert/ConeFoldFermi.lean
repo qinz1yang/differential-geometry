@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTriangle
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 
 @[expose] public section
 
@@ -304,26 +305,6 @@ theorem chart_identity_two {z : ℂ} (hz : 0 < z.im) :
   field_simp
   ring
 
-theorem height_chart_aux {r y a Np Nm : ℝ} (hr : r < 1) (h1 : r ^ 2 * Np = Nm)
-    (h2 : Np = Nm + 4 * y * a) :
-    a * (1 + r) / (1 - r) * (Nm + Np) =
-      2 * y * ((a * (1 + r) / (1 - r)) ^ 2 + a ^ 2) := by
-  have h0 : (1 - r) ≠ 0 := by linarith
-  subst h1
-  field_simp
-  linear_combination (a * (1 + r ^ 2)) * h2
-
-theorem coneHeight_chart {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) :
-    Geometry.Hyperbolic.coneHeight v z * (normSq (z - v) + normSq (z - conj v)) =
-      2 * z.im * (Geometry.Hyperbolic.coneHeight v z ^ 2 + v.im ^ 2) := by
-  have hr1 := Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz
-  have hNp := Geometry.Hyperbolic.normSq_sub_conj_pos hv hz
-  have h1 : ‖Geometry.Hyperbolic.coneDisc v z‖ ^ 2 * normSq (z - conj v) = normSq (z - v) := by
-    rw [Complex.sq_norm, Geometry.Hyperbolic.normSq_coneDisc]
-    field_simp
-  have h2 := Geometry.Hyperbolic.normSq_sub_conj_eq v z
-  exact height_chart_aux hr1 h1 h2
-
 theorem coneHeight_ge {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) : v.im ≤ Geometry.Hyperbolic.coneHeight v z := by
   have hr1 := Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz
   have hr0 := norm_nonneg (Geometry.Hyperbolic.coneDisc v z)
@@ -334,7 +315,7 @@ theorem sqrt_constK_mul_coneHeight_one {z : ℂ} (hz : 0 < z.im) :
     Real.sqrt σ.constK * Geometry.Hyperbolic.coneHeight σ.vertexOne z * (1 + σ.tOne * normSq (σ.fermiChart z)) =
       (σ.fermiChart z).im * (Geometry.Hyperbolic.coneHeight σ.vertexOne z ^ 2 + σ.vertexOne.im ^ 2) := by
   have hA := σ.chart_identity_one hz
-  have hB := coneHeight_chart σ.vertexOne_im_pos hz
+  have hB := Geometry.Hyperbolic.coneHeight_mul_normSq_add σ.vertexOne_im_pos hz
   have hy := hz
   have h2 : 2 * z.im ≠ 0 := by positivity
   apply mul_left_cancel₀ h2
@@ -348,7 +329,7 @@ theorem sqrt_constK_mul_coneHeight_two (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < 
     have := Real.sin_pos_of_pos_of_lt_pi hθ (by linarith [σ.θ₂_le, Real.pi_pos])
     positivity
   have hA := σ.chart_identity_two hz
-  have hB := coneHeight_chart hv hz
+  have hB := Geometry.Hyperbolic.coneHeight_mul_normSq_add hv hz
   have h2 : 2 * z.im ≠ 0 := by positivity
   apply mul_left_cancel₀ h2
   linear_combination Geometry.Hyperbolic.coneHeight σ.vertexTwo z * hA + (σ.fermiChart z).im * hB

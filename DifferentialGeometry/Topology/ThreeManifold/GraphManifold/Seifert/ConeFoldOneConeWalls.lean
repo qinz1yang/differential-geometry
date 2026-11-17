@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeCore
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 
 @[expose] public section
 
@@ -271,12 +272,6 @@ theorem etaOne_of_wallOne {z : ℂ} (hx : z.re = σ.width) (hy : σ.vertexOne.im
   field_simp
   ring
 
-theorem cuspZeroHeight_of_wallZero {z : ℂ} (hx : z.re = 0) (hz : 0 < z.im) :
-    Geometry.Hyperbolic.cuspZeroHeight z = z.im := by
-  rw [Geometry.Hyperbolic.cuspZeroHeight, normSq_apply, hx]
-  field_simp
-  ring
-
 theorem two_width_le_cuspZeroHeight_of_wallOne {z : ℂ} (hx : z.re = σ.width) (hz : 0 < z.im) :
     2 * σ.width ≤ Geometry.Hyperbolic.cuspZeroHeight z := by
   rw [Geometry.Hyperbolic.cuspZeroHeight, normSq_apply, hx, le_div_iff₀ hz]
@@ -350,7 +345,7 @@ theorem foldWall_subset_wallSet (i : Fin 3) : σ.foldWall i ⊆ σ.wallSet i := 
   · change z.re = 0 at hw
     change z ∈ σ.wallSetZero
     have hd : z ∈ σ.domOne := σ.mem_domOne_of_re_ne hz.1 (by rw [hw]; exact σ.width_pos.ne)
-    have h0 := cuspZeroHeight_of_wallZero hw hz.1
+    have h0 := Geometry.Hyperbolic.cuspZeroHeight_of_re_eq_zero hw hz.1
     have hle := σ.im_le_etaOne hd
     refine ⟨hz.1, ?_, ?_, ?_⟩
     · rw [horoX_eq, hw]
@@ -501,7 +496,7 @@ theorem foldE_wall_zero_re {p : ℕ} {z : ℂ} (hz : z ∈ σ.triangle) (hx : z.
     3 / 2 ≤ (σ.foldE p z).re := by
   have hK := σ.constK_pos
   have hH := σ.foldH_pos
-  have h0 := cuspZeroHeight_of_wallZero hx hz.1
+  have h0 := Geometry.Hyperbolic.cuspZeroHeight_of_re_eq_zero hx hz.1
   have hbz := σ.bridgeZero_im_of_wallZero hx
   have hd : z ∈ σ.domOne := σ.mem_domOne_of_re_ne hz.1 (by rw [hx]; exact σ.width_pos.ne)
   rcases lt_or_ge (Geometry.Hyperbolic.cuspZeroHeight z) σ.foldH with h | h

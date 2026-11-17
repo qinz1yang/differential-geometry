@@ -22,7 +22,7 @@ open scoped ComplexConjugate ContDiff Topology
 
 namespace DifferentialGeometry.Analysis
 
-private theorem sq_add_sq_of_twoCircle {a b A B w P : ℝ} (hab : a ≠ b) (hP : 0 ≤ P)
+theorem sq_add_sq_of_twoCircle {a b A B w P : ℝ} (hab : a ≠ b) (hP : 0 ≤ P)
     (hH : ((A + B) ^ 2 - (b - a) ^ 2) * ((b - a) ^ 2 - (A - B) ^ 2) = w ^ 2 * P) :
     ((twoCircle a b A B w P).re - a) ^ 2 + (twoCircle a b A B w P).im ^ 2 = A ^ 2 := by
   have h := (DifferentialGeometry.Geometry.Euclidean.twoCircle_mem_circles hab hP hH).1
@@ -30,7 +30,7 @@ private theorem sq_add_sq_of_twoCircle {a b A B w P : ℝ} (hab : a ≠ b) (hP :
   simp only [sub_re, sub_im, ofReal_re, ofReal_im, sub_zero] at h
   nlinarith [h]
 
-private theorem hasDerivAt_twoCircle_re {a b A₀ : ℝ} {B : ℝ → ℝ} {B' t₀ : ℝ} (w P : ℝ → ℝ)
+theorem hasDerivAt_twoCircle_re {a b A₀ : ℝ} {B : ℝ → ℝ} {B' t₀ : ℝ} (w P : ℝ → ℝ)
     (hB : HasDerivAt B B' t₀) :
     HasDerivAt (fun t => (twoCircle a b A₀ (B t) (w t) (P t)).re - a)
       (-(B t₀ * B') / (b - a)) t₀ := by
@@ -44,7 +44,7 @@ private theorem hasDerivAt_twoCircle_re {a b A₀ : ℝ} {B : ℝ → ℝ} {B' t
     push_cast
     ring
 
-private theorem hasDerivAt_twoCircle_im {a b A₀ : ℝ} {B w P : ℝ → ℝ} {w' t₀ : ℝ}
+theorem hasDerivAt_twoCircle_im {a b A₀ : ℝ} {B w P : ℝ → ℝ} {w' t₀ : ℝ}
     (hw : HasDerivAt w w' t₀) (hP : DifferentiableAt ℝ P t₀) (hP0 : 0 < P t₀) :
     HasDerivAt (fun t => (twoCircle a b A₀ (B t) (w t) (P t)).im)
       ((w' * Real.sqrt (P t₀) + w t₀ * deriv (fun t => Real.sqrt (P t)) t₀) / (2 * |b - a|))
@@ -53,7 +53,7 @@ private theorem hasDerivAt_twoCircle_im {a b A₀ : ℝ} {B w P : ℝ → ℝ} {
   have hs : DifferentiableAt ℝ (fun t => Real.sqrt (P t)) t₀ := hP.sqrt hP0.ne'
   exact (hw.mul hs.hasDerivAt).div_const _
 
-private theorem hasDerivAt_halfArg_of_sq {R J : ℝ → ℝ} {S R' J' t₀ : ℝ} (hR : HasDerivAt R R' t₀)
+theorem hasDerivAt_halfArg_of_sq {R J : ℝ → ℝ} {S R' J' t₀ : ℝ} (hR : HasDerivAt R R' t₀)
     (hJ : HasDerivAt J J' t₀) (hS : 0 < S) (hSR : 0 < S + R t₀)
     (hc : ∀ᶠ t in 𝓝 t₀, R t ^ 2 + J t ^ 2 = S ^ 2) :
     HasDerivAt (fun t => halfArg S (R t) (J t))
@@ -79,7 +79,7 @@ private theorem hasDerivAt_halfArg_of_sq {R J : ℝ → ℝ} {S R' J' t₀ : ℝ
     exact halfArg_deriv_on hS hJ0 hR0
   · exact halfArg_deriv_off hS hSR hc0 hd hJ0
 
-private theorem hasDerivAt_negHalfArg_of_sq {R J : ℝ → ℝ} {S R' J' t₀ : ℝ} (hR : HasDerivAt R R' t₀)
+theorem hasDerivAt_negHalfArg_of_sq {R J : ℝ → ℝ} {S R' J' t₀ : ℝ} (hR : HasDerivAt R R' t₀)
     (hJ : HasDerivAt J J' t₀) (hS : 0 < S) (hSR : 0 < S - R t₀)
     (hc : ∀ᶠ t in 𝓝 t₀, R t ^ 2 + J t ^ 2 = S ^ 2) :
     HasDerivAt (fun t => negHalfArg S (R t) (J t))

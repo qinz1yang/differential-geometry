@@ -21,3 +21,17 @@ theorem simplyConnectedSpace_of_simplyConnectedSpace_prod_of_contractible
   exact e.simplyConnectedSpace_iff.mp ‹SimplyConnectedSpace (X × Y)›
 
 end DifferentialGeometry.Topology
+
+namespace SimplyConnectedSpace
+
+theorem prod (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y]
+    [SimplyConnectedSpace X] [SimplyConnectedSpace Y] : SimplyConnectedSpace (X × Y) := by
+  rw [simply_connected_iff_paths_homotopic]
+  refine ⟨inferInstance, ?_⟩
+  rintro ⟨a₁, b₁⟩ ⟨a₂, b₂⟩
+  refine ⟨fun p q => ?_⟩
+  rw [← Path.Homotopic.prod_projLeft_projRight p, ← Path.Homotopic.prod_projLeft_projRight q]
+  congr 1 <;> exact Subsingleton.elim _ _
+
+
+end SimplyConnectedSpace

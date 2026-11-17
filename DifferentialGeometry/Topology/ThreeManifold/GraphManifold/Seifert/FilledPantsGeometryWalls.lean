@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldBijective
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
+public import DifferentialGeometry.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShapeAngles
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Algebra.AddConstMap.Basic
@@ -192,20 +194,6 @@ theorem wallSide_two_vertexOne' : σ.wallSide 2 σ.vertexOne = 0 := by
   unfold width centre
   nlinarith [Real.sin_sq_add_cos_sq σ.θ₁]
 
-theorem preconnected_real_avoid {S : Set ℂ} (hS : IsPreconnected S) {g : ℂ → ℝ}
-    (hg : ContinuousOn g S) {a b : ℝ} (ha : ∀ z ∈ S, g z ≠ a) (hb : ∀ z ∈ S, g z ≠ b)
-    {z₀ : ℂ} (hz₀ : z₀ ∈ S) (h₀ : a < g z₀ ∧ g z₀ < b) : ∀ z ∈ S, a < g z ∧ g z < b := by
-  intro z hz
-  constructor
-  · by_contra h
-    obtain ⟨w, hw, hwa⟩ := hS.intermediate_value hz hz₀ hg
-      (show a ∈ Icc (g z) (g z₀) from ⟨le_of_not_gt h, h₀.1.le⟩)
-    exact ha w hw hwa
-  · by_contra h
-    obtain ⟨w, hw, hwb⟩ := hS.intermediate_value hz₀ hz hg
-      (show b ∈ Icc (g z₀) (g z) from ⟨h₀.2.le, le_of_not_gt h⟩)
-    exact hb w hw hwb
-
 theorem vertexTwo_mem_triangle' (hθ : 0 < σ.θ₂) : σ.vertexTwo ∈ σ.triangle := by
   have hs : 0 < Real.sin σ.θ₂ :=
     Real.sin_pos_of_pos_of_lt_pi hθ (by linarith [σ.θ₂_le, Real.pi_pos])
@@ -220,17 +208,6 @@ theorem vertexTwo_mem_triangle' (hθ : 0 < σ.θ₂) : σ.vertexTwo ∈ σ.trian
     rw [vertexTwo_re, vertexTwo_im]
     unfold centre
     nlinarith [Real.sin_sq_add_cos_sq σ.θ₂]
-
-theorem coneDisc_vertical_point (v : ℂ) (y : ℝ) :
-    Geometry.Hyperbolic.coneDisc v ((v.re : ℂ) + y * I) = (((y - v.im) / (y + v.im) : ℝ) : ℂ) := by
-  unfold Geometry.Hyperbolic.coneDisc
-  have hden : (v.re : ℂ) + y * I - conj v = ((y + v.im : ℝ) : ℂ) * I := by
-    apply Complex.ext <;> simp
-  have hnum : (v.re : ℂ) + y * I - v = ((y - v.im : ℝ) : ℂ) * I := by
-    apply Complex.ext <;> simp
-  rw [hden, hnum, mul_div_mul_right _ _ I_ne_zero]
-  push_cast
-  ring
 
 namespace Fold
 
@@ -358,7 +335,7 @@ theorem re_f_of_mem_foldWall_one {z : ℂ} (hz : z ∈ σ.foldWall 1) (hne : z �
       (D.f ((σ.width : ℂ) + y₀ * I)).re < 3 := by
     rw [hfy₀, coneApexOne]
     have hy0 : 0 < y₀ := lt_trans σ.vertexOne_im_pos hy₀
-    have hd := coneDisc_vertical_point σ.vertexOne y₀
+    have hd := Geometry.Hyperbolic.coneDisc_of_re_eq σ.vertexOne y₀
     rw [vertexOne_re] at hd
     rw [hd]
     have hr0 : 0 < (y₀ - σ.vertexOne.im) / (y₀ + σ.vertexOne.im) := by
@@ -373,7 +350,7 @@ theorem re_f_of_mem_foldWall_one {z : ℂ} (hz : z ∈ σ.foldWall 1) (hne : z �
     simp only [add_re, div_ofNat_re, ofReal_re]
     norm_num
     constructor <;> linarith
-  have hres := TwoConeFold.preconnected_real_avoid hS (g := fun w => (D.f w).re) hcont
+  have hres := Set.isPreconnected_Ioo_image_of_ne hS (g := fun w => (D.f w).re) hcont
     (a := 3 / 2) (b := 3)
     (fun w hw => by
       obtain ⟨hw1, hw2⟩ := hmem w hw
@@ -461,7 +438,7 @@ theorem re_f_of_mem_foldWall_zero {z : ℂ} (hz : z ∈ σ.foldWall 0) (hne : z 
   have hw₀ : (y₀ : ℂ) * I ∈ wallZeroSet (σ := σ) := ⟨y₀, hy₀, rfl⟩
   have hval : -3 < (D.f ((y₀ : ℂ) * I)).re ∧ (D.f ((y₀ : ℂ) * I)).re < -(3 / 2) := by
     rw [hfy₀, coneApexTwo]
-    have hd := coneDisc_vertical_point σ.vertexTwo y₀
+    have hd := Geometry.Hyperbolic.coneDisc_of_re_eq σ.vertexTwo y₀
     rw [vertexTwo_re, ofReal_zero, zero_add] at hd
     rw [hd]
     have hr0 : 0 < (y₀ - σ.vertexTwo.im) / (y₀ + σ.vertexTwo.im) := by
@@ -476,7 +453,7 @@ theorem re_f_of_mem_foldWall_zero {z : ℂ} (hz : z ∈ σ.foldWall 0) (hne : z 
     simp only [sub_re, neg_re, div_ofNat_re, ofReal_re]
     norm_num
     constructor <;> linarith
-  have hres := TwoConeFold.preconnected_real_avoid hS (g := fun w => (D.f w).re) hcont
+  have hres := Set.isPreconnected_Ioo_image_of_ne hS (g := fun w => (D.f w).re) hcont
     (a := -3) (b := -(3 / 2))
     (fun w hw h => by
       have := re_f_lt_three D (hmem w hw).1.1
@@ -693,7 +670,7 @@ theorem re_f_of_mem_foldWall_two {z : ℂ} (hz : z ∈ σ.foldWall 2) (hne1 : z 
     simp only [add_re, div_ofNat_re, neg_re, ofReal_re]
     norm_num
     constructor <;> linarith
-  have hres := TwoConeFold.preconnected_real_avoid hS (g := fun w => (D.f w).re) hcont
+  have hres := Set.isPreconnected_Ioo_image_of_ne hS (g := fun w => (D.f w).re) hcont
     (a := -(3 / 2)) (b := 3 / 2)
     (fun w hw => by
       obtain ⟨hw1, -, hw3⟩ := hmem w hw

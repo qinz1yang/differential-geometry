@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryWalls
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Algebra.AddConstMap.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Biproducts
@@ -165,43 +166,6 @@ theorem arg_exp_mul_of_mem {θ : ℝ} {w : ℂ} (hw : w ≠ 0) (h1 : -Real.pi < 
     ring
   rw [e, arg_real_mul _ (norm_pos_iff.mpr hw), exp_mul_I, arg_cos_add_sin_mul_I ⟨h1, h2⟩]
 
-theorem exists_disc_subset {v : ℂ} (hv : 0 < v.im) {S : Set ℂ} (hS : S ∈ 𝓝 v) :
-    ∃ r : ℝ, 0 < r ∧ r ≤ 1 ∧ ∀ z : ℂ, 0 < z.im → ‖Geometry.Hyperbolic.coneDisc v z‖ < r → z ∈ S := by
-  set h : ℂ → ℂ := fun w => (v - conj v * w) / (1 - w)
-  have hcont : ContinuousAt h 0 := by
-    apply ContinuousAt.div (continuousAt_const.sub (continuousAt_const.mul continuousAt_id))
-      (continuousAt_const.sub continuousAt_id)
-    simp
-  have h0 : h 0 = v := by simp [h]
-  rw [← h0] at hS
-  obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1 (hcont.preimage_mem_nhds hS)
-  refine ⟨min ε 1, lt_min hε one_pos, min_le_right _ _, fun z hz hω => ?_⟩
-  have hω1 : ‖Geometry.Hyperbolic.coneDisc v z‖ < 1 := lt_of_lt_of_le hω (min_le_right _ _)
-  have hne : 1 - Geometry.Hyperbolic.coneDisc v z ≠ 0 := by
-    intro h1
-    have : Geometry.Hyperbolic.coneDisc v z = 1 := (sub_eq_zero.1 h1).symm
-    rw [this, norm_one] at hω1
-    exact lt_irrefl _ hω1
-  have hz' : h (Geometry.Hyperbolic.coneDisc v z) = z := by
-    simp only [h]
-    rw [div_eq_iff hne, Geometry.Hyperbolic.mul_one_sub_coneDisc hv hz]
-  have hmem : Geometry.Hyperbolic.coneDisc v z ∈ Metric.ball (0 : ℂ) ε := by
-    rw [Metric.mem_ball, dist_zero_right]
-    exact lt_of_lt_of_le hω (min_le_left _ _)
-  have := hball hmem
-  rw [mem_preimage, hz'] at this
-  exact this
-
-theorem continuousOn_coneDisc {v : ℂ} (hv : 0 < v.im) :
-    ContinuousOn (Geometry.Hyperbolic.coneDisc v) {z | 0 < z.im} := by
-  intro z hz
-  exact ((continuous_id.sub continuous_const).continuousAt.div
-    (continuous_id.sub continuous_const).continuousAt (Geometry.Hyperbolic.sub_conj_ne_zero hv hz)).continuousWithinAt
-
-theorem isOpen_coneDisc_preimage {v : ℂ} (hv : 0 < v.im) {S : Set ℂ} (hS : IsOpen S) :
-    IsOpen {z : ℂ | 0 < z.im ∧ Geometry.Hyperbolic.coneDisc v z ∈ S} := by
-  exact (continuousOn_coneDisc hv).isOpen_inter_preimage isOpen_upper hS
-
 section Rays
 
 variable (σ : ConeShape)
@@ -251,7 +215,7 @@ theorem coneDisc_vertexTwo_wallZero {z : ℂ} (hz : z ∈ σ.foldWall 0) (hne : 
     nlinarith [hz.1.1]
   have hz' : z = (σ.vertexTwo.re : ℂ) + (z.im : ℂ) * I :=
     Complex.ext (by simp [hx, vertexTwo_re]) (by simp)
-  rw [hz', coneDisc_vertical_point, vertexTwo_im]
+  rw [hz', Geometry.Hyperbolic.coneDisc_of_re_eq, vertexTwo_im]
   have hpos : 0 < (z.im - Real.sin σ.θ₂ / 4) / (z.im + Real.sin σ.θ₂ / 4) := by
     apply div_pos <;> linarith
   exact ⟨by exact_mod_cast hpos.ne', arg_ofReal_of_nonneg hpos.le⟩
@@ -269,7 +233,7 @@ theorem coneDisc_vertexOne_wallOne {z : ℂ} (hz : z ∈ σ.foldWall 1) (hne : z
     nlinarith [hz.1.1]
   have hz' : z = (σ.vertexOne.re : ℂ) + (z.im : ℂ) * I :=
     Complex.ext (by simp [hx, vertexOne_re]) (by simp)
-  rw [hz', coneDisc_vertical_point, vertexOne_im]
+  rw [hz', Geometry.Hyperbolic.coneDisc_of_re_eq, vertexOne_im]
   have hpos : 0 < (z.im - Real.sin σ.θ₁ / 4) / (z.im + Real.sin σ.θ₁ / 4) := by
     apply div_pos <;> linarith
   exact ⟨by exact_mod_cast hpos.ne', arg_ofReal_of_nonneg hpos.le⟩
@@ -466,10 +430,6 @@ theorem continuousAt_refl' (σ : ConeShape) {z : ℂ} (hz : 0 < z.im) (i : Fin 3
     exact continuousAt_const.add (continuousAt_const.div
       (continuous_conj.continuousAt.sub continuousAt_const) (σ.conj_centre_ne hz))
 
-theorem continuousAt_coneDisc {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) :
-    ContinuousAt (Geometry.Hyperbolic.coneDisc v) z :=
-  (continuousOn_coneDisc hv).continuousAt (isOpen_upper.mem_nhds hz)
-
 theorem eventually_wedge2 {g₁ g₂ : ℂ → ℂ} {z : ℂ} (hg₁ : ContinuousAt g₁ z)
     (hg₂ : ContinuousAt g₂ z) {r a : ℝ} (ha : a ≤ Real.pi) (h : r < ‖g₁ z‖ ∨ g₂ z ∈ wedgeSet a) :
     ∀ᶠ w in 𝓝 z, r < ‖g₁ w‖ ∨ g₂ w ∈ wedgeSet a := by
@@ -502,7 +462,7 @@ theorem exists_radiusOne : ∃ r : ℝ, 0 < r ∧ r ≤ 1 ∧ ∀ z : ℂ, 0 < z
     change σ.width - σ.vertexOne.re = 0
     rw [vertexOne_re, sub_self]⟩
   have hw2 : σ.vertexOne ∈ σ.foldWall 2 := ⟨hT, wallSide_two_vertexOne' σ⟩
-  apply exists_disc_subset σ.vertexOne_im_pos
+  apply Geometry.Hyperbolic.exists_ball_coneDisc_subset σ.vertexOne_im_pos
   filter_upwards [D.isOpen_U.mem_nhds (D.triangle_subset_U hT), D.f_apexOne p₁ hθ₁,
     (isOpen_lt continuous_const continuous_re).mem_nhds (show σ.width / 2 < σ.vertexOne.re by
       rw [vertexOne_re]; linarith [σ.width_pos]),
@@ -528,7 +488,7 @@ theorem exists_radiusTwo : ∃ r : ℝ, 0 < r ∧ r ≤ 1 ∧ ∀ z : ℂ, 0 < z
     rw [vertexTwo_im]
     have := Real.sin_pos_of_pos_of_lt_pi hθ (by linarith [σ.θ₂_le, Real.pi_pos])
     positivity
-  apply exists_disc_subset hv
+  apply Geometry.Hyperbolic.exists_ball_coneDisc_subset hv
   filter_upwards [D.isOpen_U.mem_nhds (D.triangle_subset_U hT), D.f_apexTwo p₂ hθ₂,
     (isOpen_lt (continuous_abs.comp continuous_re) continuous_const).mem_nhds
       (show |σ.vertexTwo.re| < σ.width / 2 by
@@ -616,7 +576,7 @@ theorem isOpen_intT (σ : ConeShape) : IsOpen (intT σ) := by
     isOpen_lt continuous_const (continuous_wallSide σ i))
 
 theorem isOpen_discOne : IsOpen (discOne D hθ₁) := by
-  have := isOpen_coneDisc_preimage σ.vertexOne_im_pos (Metric.isOpen_ball (x := (0 : ℂ))
+  have := Geometry.Hyperbolic.isOpen_preimage_coneDisc_inter_upper σ.vertexOne_im_pos (Metric.isOpen_ball (x := (0 : ℂ))
     (ε := radiusOne D hθ₁))
   simpa [discOne, Metric.mem_ball, dist_zero_right] using this
 
@@ -625,7 +585,7 @@ theorem isOpen_discTwo : IsOpen (discTwo D hθ₂) := by
     rw [vertexTwo_im]
     have := Real.sin_pos_of_pos_of_lt_pi (σ.θ₂_pos_of_mul_eq_pi hθ₂) (by linarith [σ.θ₂_le, Real.pi_pos])
     positivity
-  have := isOpen_coneDisc_preimage hv (Metric.isOpen_ball (x := (0 : ℂ))
+  have := Geometry.Hyperbolic.isOpen_preimage_coneDisc_inter_upper hv (Metric.isOpen_ball (x := (0 : ℂ))
     (ε := radiusTwo D hθ₂))
   simpa [discTwo, Metric.mem_ball, dist_zero_right] using this
 
@@ -646,7 +606,7 @@ theorem isOpen_patchZero : IsOpen (patchZero D hθ₂) := by
     ((continuous_wallSide σ 2).continuousAt.comp (continuousAt_refl' σ h0 0)).eventually
       (lt_mem_nhds h4),
     (continuous_re.continuousAt.comp hfz).eventually (gt_mem_nhds h5),
-    eventually_wedge (continuousAt_coneDisc hv h0) (pi_div_le_two hθ₂) h6] with
+    eventually_wedge (Geometry.Hyperbolic.continuousAt_coneDisc hv h0) (pi_div_le_two hθ₂) h6] with
     w w0 w1 w2 w3 w4 w5 w6
   exact ⟨w0, w1, w2, w3, w4, w5, w6⟩
 
@@ -661,7 +621,7 @@ theorem isOpen_patchOne : IsOpen (patchOne D hθ₁) := by
     ((continuous_wallSide σ 2).continuousAt.comp (continuousAt_refl' σ h0 1)).eventually
       (lt_mem_nhds h4),
     (continuous_re.continuousAt.comp hfz).eventually (lt_mem_nhds h5),
-    eventually_wedge (continuousAt_coneDisc σ.vertexOne_im_pos h0) (pi_div_le_one hθ₁) h6] with
+    eventually_wedge (Geometry.Hyperbolic.continuousAt_coneDisc σ.vertexOne_im_pos h0) (pi_div_le_one hθ₁) h6] with
     w w0 w1 w2 w2' w3 w4 w5 w6
   exact ⟨w0, w1, w2, w2', w3, w4, w5, w6⟩
 
@@ -681,11 +641,11 @@ theorem isOpen_patchTwo : IsOpen (patchTwo D hθ₁ hθ₂) := by
     (continuous_re.continuousAt.comp hr2).eventually (gt_mem_nhds h3'),
     (continuous_re.continuousAt.comp hfz).eventually (lt_mem_nhds h4),
     (continuous_re.continuousAt.comp hfz).eventually (gt_mem_nhds h4'),
-    eventually_wedge2 (continuousAt_coneDisc σ.vertexOne_im_pos h0)
-      (continuousAt_const.mul (continuousAt_coneDisc σ.vertexOne_im_pos h0))
+    eventually_wedge2 (Geometry.Hyperbolic.continuousAt_coneDisc σ.vertexOne_im_pos h0)
+      (continuousAt_const.mul (Geometry.Hyperbolic.continuousAt_coneDisc σ.vertexOne_im_pos h0))
       (pi_div_le_one hθ₁) h5,
-    eventually_wedge2 (continuousAt_coneDisc hv h0)
-      (continuousAt_const.mul (continuousAt_coneDisc hv h0)) (pi_div_le_two hθ₂) h6] with
+    eventually_wedge2 (Geometry.Hyperbolic.continuousAt_coneDisc hv h0)
+      (continuousAt_const.mul (Geometry.Hyperbolic.continuousAt_coneDisc hv h0)) (pi_div_le_two hθ₂) h6] with
     w w0 w1 w2 w2' w3 w3' w4 w4' w5 w6
   exact ⟨w0, w1, w2, w2', w3, w3', w4, w4', w5, w6⟩
 

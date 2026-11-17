@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentPairs
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypInjective
 
 @[expose] public section
@@ -312,7 +313,7 @@ theorem foldRel_of_mirrorMap_eq_false (hσ : σ.θ₂ = 0) {y y' : ModelCoordina
     apply eq_of_coe_logPoint_eq_of_two_eq
     · rw [hv']
       symm
-      apply eq_vertex_of_coneDisc_eq_zero σ.vertexOne_im_pos (logPoint_im_pos _)
+      apply Geometry.Hyperbolic.eq_of_coneDisc_eq_zero σ.vertexOne_im_pos (logPoint_im_pos _)
       rw [coneDisc_screw (σ := σ) c, hv, Hyperbolic.coneDisc_self, mul_zero]
     · rw [screwLift_two, hs]
       ring

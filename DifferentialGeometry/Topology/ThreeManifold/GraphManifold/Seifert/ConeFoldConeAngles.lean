@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphAngles
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 public import DifferentialGeometry.Analysis.Calculus.TwoCircleAngle
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 
 @[expose] public section
 
@@ -92,42 +93,6 @@ theorem hasDerivAt_circleCurve {v ω₀ : ℂ} (hω : ‖ω₀‖ < 1) :
   field_simp
   ring
 
-theorem circle_velocity {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) :
-    (v - conj v) * (Geometry.Hyperbolic.coneDisc v z * I) / (1 - Geometry.Hyperbolic.coneDisc v z) ^ 2 =
-      (z - v) * (z - conj v) / (2 * v.im) := by
-  have h1 := Geometry.Hyperbolic.sub_conj_ne_zero hv hz
-  have hb : (v - conj v) = 2 * v.im * I := by
-    rw [Complex.sub_conj]
-    push_cast
-    ring
-  have hb0 : (v.im : ℂ) ≠ 0 := by exact_mod_cast hv.ne'
-  have hI : (I : ℂ) ≠ 0 := I_ne_zero
-  rw [Geometry.Hyperbolic.one_sub_coneDisc hv hz, Geometry.Hyperbolic.coneDisc, hb]
-  field_simp
-
-theorem circle_velocity_im (v z : ℂ) (hv : 0 < v.im) :
-    ((z - v) * (z - conj v) / (2 * v.im)).im = z.im * (z.re - v.re) / v.im := by
-  have e : (z - v) * (z - conj v) / (2 * (v.im : ℂ)) =
-      ((1 / (2 * v.im) : ℝ) : ℂ) * ((z - v) * (z - conj v)) := by
-    push_cast
-    ring
-  rw [e, Complex.im_ofReal_mul]
-  simp only [mul_im, sub_re, sub_im, conj_re, conj_im]
-  field_simp
-  ring
-
-theorem circle_velocity_re (v z : ℂ) (hv : 0 < v.im) :
-    ((z - v) * (z - conj v) / (2 * v.im)).re =
-      ((z.re - v.re) ^ 2 - z.im ^ 2 + v.im ^ 2) / (2 * v.im) := by
-  have e : (z - v) * (z - conj v) / (2 * (v.im : ℂ)) =
-      ((1 / (2 * v.im) : ℝ) : ℂ) * ((z - v) * (z - conj v)) := by
-    push_cast
-    ring
-  rw [e, Complex.re_ofReal_mul]
-  simp only [mul_re, sub_re, sub_im, conj_re, conj_im]
-  field_simp
-  ring
-
 theorem continuous_circleCurve {v ω₀ : ℂ} (hω : ‖ω₀‖ < 1) : Continuous (circleCurve v ω₀) := by
   have hc : Continuous fun t : ℝ => ω₀ * exp ((t : ℂ) * I) :=
     continuous_const.mul (Complex.continuous_exp.comp
@@ -152,7 +117,7 @@ theorem circle_y_identity {z : ℂ} (hz : 0 < z.im) :
   have hv := σ.vertexOne_im_pos
   have hw := σ.im_coneDisc_vertexOne_mul z
   have hN := Geometry.Hyperbolic.normSq_sub_conj_pos hv hz
-  rw [circle_velocity_im _ _ hv]
+  rw [Geometry.Hyperbolic.im_sub_mul_sub_conj_div_two_im _ _ hv]
   have hw' : σ.wallOne z = 2 * σ.vertexOne.im * σ.wallSide 1 z /
       normSq (z - conj σ.vertexOne) := by
     rw [eq_div_iff hN.ne', wallOne, discOne]
@@ -186,7 +151,7 @@ theorem hasDerivAt_circle_velocity {z : ℂ} (hz : 0 < z.im) :
       ((z - σ.vertexOne) * (z - conj σ.vertexOne) / (2 * σ.vertexOne.im)) 0 := by
   have hv := σ.vertexOne_im_pos
   have h := hasDerivAt_circleCurve (v := σ.vertexOne) (Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz)
-  rwa [circle_velocity hv hz] at h
+  rwa [Geometry.Hyperbolic.mul_coneDisc_div_one_sub_coneDisc_sq hv hz] at h
 
 theorem bridgeOne_cone_pos {z : ℂ} (hz : z ∈ σ.domOne) :
     0 < coneProfile σ.constK (σ.etaOne z) - ((σ.bridgeOne z).re - -(3 / 2)) := by
@@ -344,7 +309,7 @@ theorem circle_eta_zero_identity (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im) 
       normSq (z - conj σ.vertexOne) := by
     rw [eq_div_iff hN.ne']
     exact hw
-  rw [circle_velocity_re _ _ hv, circle_velocity_im _ _ hv, hw', vertexOne_re, vertexOne_im,
+  rw [Geometry.Hyperbolic.re_sub_mul_sub_conj_div_two_im _ _ hv, Geometry.Hyperbolic.im_sub_mul_sub_conj_div_two_im _ _ hv, hw', vertexOne_re, vertexOne_im,
     width, hθ, Real.cos_zero, normSq_apply]
   field_simp
   linear_combination (64 * z.re) * hs

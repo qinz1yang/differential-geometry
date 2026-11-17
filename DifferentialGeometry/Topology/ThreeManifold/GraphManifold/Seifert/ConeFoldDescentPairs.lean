@@ -21,13 +21,6 @@ theorem eq_of_coe_logPoint_eq_of_two_eq {p p' : ModelCoordinates}
   rw [UpperHalfPlane.ext h1, h2, logCoords_logPoint] at h
   exact h.symm
 
-theorem eq_vertex_of_coneDisc_eq_zero {v w : ℂ} (hv : 0 < v.im) (hw : 0 < w.im)
-    (h : Hyperbolic.coneDisc v w = 0) : w = v := by
-  rw [Hyperbolic.coneDisc, div_eq_zero_iff] at h
-  rcases h with h | h
-  · exact sub_eq_zero.1 h
-  · exact absurd h (Hyperbolic.sub_conj_ne_zero hv hw)
-
 theorem tubeOf_conj (c : ConeFilling) (w : ℂ) (s : ℝ) :
     c.tubeOf.{u} (conj w) (-s) = ConeShape.FoldData.conjMap (c.tubeOf w s) := by
   refine Prod.ext (ULift.ext ?_) ?_

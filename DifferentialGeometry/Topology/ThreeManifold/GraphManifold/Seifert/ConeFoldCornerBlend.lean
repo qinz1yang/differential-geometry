@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCornerInfMap
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldSeparation
 public import DifferentialGeometry.Analysis.Calculus.PolarJacobian
 
@@ -26,20 +27,11 @@ theorem contDiffAt_coneHeight {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) (hzv :
   have h1 : 1 - ‖Geometry.Hyperbolic.coneDisc v z‖ ≠ 0 := (sub_pos.2 (Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz)).ne'
   exact (contDiffAt_const.mul (contDiffAt_const.add h)).div (contDiffAt_const.sub h) h1
 
-theorem coneHeight_deriv_factor_neg {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) (hzv : z ≠ v) :
-    -(4 * z.im * v.im) / ((1 - ‖Geometry.Hyperbolic.coneDisc v z‖) ^ 2 * ‖Geometry.Hyperbolic.coneDisc v z‖ * normSq (z - conj v)) < 0 := by
-  have hr1 := Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz
-  have hr0 : 0 < ‖Geometry.Hyperbolic.coneDisc v z‖ := norm_pos_iff.2 (coneDisc_ne_zero hv hz hzv)
-  have hN := Geometry.Hyperbolic.normSq_sub_conj_pos hv hz
-  have h1 : 0 < 1 - ‖Geometry.Hyperbolic.coneDisc v z‖ := by linarith
-  apply div_neg_of_neg_of_pos (by nlinarith)
-  positivity
-
 theorem exists_hasDerivAt_coneHeight_nonpos {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im)
     (hzv : z ≠ v) (hx : z.re ≤ v.re) :
     ∃ d : ℝ, d ≤ 0 ∧ HasDerivAt (fun t : ℝ => Geometry.Hyperbolic.coneHeight v (z + t)) d 0 := by
   refine ⟨_, ?_, hasDerivAt_coneHeight_horizontal hv hz hzv⟩
-  have hf := coneHeight_deriv_factor_neg hv hz hzv
+  have hf := Geometry.Hyperbolic.coneHeight_horizontal_deriv_factor_neg hv hz hzv
   have hN := Geometry.Hyperbolic.normSq_sub_conj_pos hv hz
   have hI : 0 ≤ (Geometry.Hyperbolic.coneDisc v z).im := by
     have e := Geometry.Hyperbolic.im_coneDisc_mul v z
@@ -53,7 +45,7 @@ theorem exists_hasDerivAt_coneHeight_nonneg {v z : ℂ} (hv : 0 < v.im) (hz : 0 
     (hzv : z ≠ v) (hx : v.re ≤ z.re) :
     ∃ d : ℝ, 0 ≤ d ∧ HasDerivAt (fun t : ℝ => Geometry.Hyperbolic.coneHeight v (z + t)) d 0 := by
   refine ⟨_, ?_, hasDerivAt_coneHeight_horizontal hv hz hzv⟩
-  have hf := coneHeight_deriv_factor_neg hv hz hzv
+  have hf := Geometry.Hyperbolic.coneHeight_horizontal_deriv_factor_neg hv hz hzv
   have hN := Geometry.Hyperbolic.normSq_sub_conj_pos hv hz
   have hI : (Geometry.Hyperbolic.coneDisc v z).im ≤ 0 := by
     have e := Geometry.Hyperbolic.im_coneDisc_mul v z

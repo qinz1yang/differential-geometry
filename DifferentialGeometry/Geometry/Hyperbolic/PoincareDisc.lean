@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Complex
-open scoped ComplexConjugate
+open scoped ComplexConjugate Topology
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
@@ -376,5 +376,138 @@ theorem bracket_identity (r μ t X Y : ℝ) (hr : r ^ 2 = X ^ 2 + Y ^ 2)
     linear_combination hμ₀'
   rw [key, e1, e2]
   field_simp
+
+theorem mul_coneDisc_div_one_sub_coneDisc_sq {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) :
+    (v - conj v) * (coneDisc v z * I) / (1 - coneDisc v z) ^ 2 =
+      (z - v) * (z - conj v) / (2 * v.im) := by
+  have h1 := sub_conj_ne_zero hv hz
+  have hb : (v - conj v) = 2 * v.im * I := by
+    rw [Complex.sub_conj]
+    push_cast
+    ring
+  have hb0 : (v.im : ℂ) ≠ 0 := by exact_mod_cast hv.ne'
+  have hI : (I : ℂ) ≠ 0 := I_ne_zero
+  rw [one_sub_coneDisc hv hz, coneDisc, hb]
+  field_simp
+
+theorem im_sub_mul_sub_conj_div_two_im (v z : ℂ) (hv : 0 < v.im) :
+    ((z - v) * (z - conj v) / (2 * v.im)).im = z.im * (z.re - v.re) / v.im := by
+  have e : (z - v) * (z - conj v) / (2 * (v.im : ℂ)) =
+      ((1 / (2 * v.im) : ℝ) : ℂ) * ((z - v) * (z - conj v)) := by
+    push_cast
+    ring
+  rw [e, Complex.im_ofReal_mul]
+  simp only [mul_im, sub_re, sub_im, conj_re, conj_im]
+  field_simp
+  ring
+
+theorem re_sub_mul_sub_conj_div_two_im (v z : ℂ) (hv : 0 < v.im) :
+    ((z - v) * (z - conj v) / (2 * v.im)).re =
+      ((z.re - v.re) ^ 2 - z.im ^ 2 + v.im ^ 2) / (2 * v.im) := by
+  have e : (z - v) * (z - conj v) / (2 * (v.im : ℂ)) =
+      ((1 / (2 * v.im) : ℝ) : ℂ) * ((z - v) * (z - conj v)) := by
+    push_cast
+    ring
+  rw [e, Complex.re_ofReal_mul]
+  simp only [mul_re, sub_re, sub_im, conj_re, conj_im]
+  field_simp
+  ring
+
+theorem eq_of_coneDisc_eq_zero {v w : ℂ} (hv : 0 < v.im) (hw : 0 < w.im)
+    (h : coneDisc v w = 0) : w = v := by
+  rw [coneDisc, div_eq_zero_iff] at h
+  rcases h with h | h
+  · exact sub_eq_zero.1 h
+  · exact absurd h (sub_conj_ne_zero hv hw)
+
+theorem coneHeight_horizontal_deriv_factor_neg {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) (hzv : z ≠ v) :
+    -(4 * z.im * v.im) / ((1 - ‖coneDisc v z‖) ^ 2 * ‖coneDisc v z‖ * normSq (z - conj v)) < 0 := by
+  have hr1 := norm_coneDisc_lt_one hv hz
+  have hr0 : 0 < ‖coneDisc v z‖ := by
+    rw [norm_pos_iff]
+    intro hzero
+    exact hzv (eq_of_coneDisc_eq_zero hv hz hzero)
+  have hN := normSq_sub_conj_pos hv hz
+  have h1 : 0 < 1 - ‖coneDisc v z‖ := by linarith
+  apply div_neg_of_neg_of_pos (by nlinarith)
+  positivity
+
+theorem cayley_fraction_chart_eq {r y a Np Nm : ℝ} (hr : r < 1) (h1 : r ^ 2 * Np = Nm)
+    (h2 : Np = Nm + 4 * y * a) :
+    a * (1 + r) / (1 - r) * (Nm + Np) =
+      2 * y * ((a * (1 + r) / (1 - r)) ^ 2 + a ^ 2) := by
+  have h0 : (1 - r) ≠ 0 := by linarith
+  subst h1
+  field_simp
+  linear_combination (a * (1 + r ^ 2)) * h2
+
+theorem coneHeight_mul_normSq_add {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) :
+    coneHeight v z * (normSq (z - v) + normSq (z - conj v)) =
+      2 * z.im * (coneHeight v z ^ 2 + v.im ^ 2) := by
+  have hr1 := norm_coneDisc_lt_one hv hz
+  have hNp := normSq_sub_conj_pos hv hz
+  have h1 : ‖coneDisc v z‖ ^ 2 * normSq (z - conj v) = normSq (z - v) := by
+    rw [Complex.sq_norm, normSq_coneDisc]
+    field_simp
+  have h2 := normSq_sub_conj_eq v z
+  exact cayley_fraction_chart_eq hr1 h1 h2
+
+theorem cuspZeroHeight_of_re_eq_zero {z : ℂ} (hx : z.re = 0) (hz : 0 < z.im) :
+    cuspZeroHeight z = z.im := by
+  rw [cuspZeroHeight, normSq_apply, hx]
+  field_simp
+  ring
+
+theorem continuousOn_coneDisc {v : ℂ} (hv : 0 < v.im) :
+    ContinuousOn (coneDisc v) {z | 0 < z.im} := by
+  intro z hz
+  exact ((continuous_id.sub continuous_const).continuousAt.div
+    (continuous_id.sub continuous_const).continuousAt (sub_conj_ne_zero hv hz)).continuousWithinAt
+
+theorem continuousAt_coneDisc {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) :
+    ContinuousAt (coneDisc v) z :=
+  (continuousOn_coneDisc hv).continuousAt ((isOpen_lt continuous_const continuous_im).mem_nhds hz)
+
+theorem exists_ball_coneDisc_subset {v : ℂ} (hv : 0 < v.im) {S : Set ℂ} (hS : S ∈ 𝓝 v) :
+    ∃ r : ℝ, 0 < r ∧ r ≤ 1 ∧ ∀ z : ℂ, 0 < z.im → ‖coneDisc v z‖ < r → z ∈ S := by
+  set h : ℂ → ℂ := fun w => (v - conj v * w) / (1 - w)
+  have hcont : ContinuousAt h 0 := by
+    apply ContinuousAt.div (continuousAt_const.sub (continuousAt_const.mul continuousAt_id))
+      (continuousAt_const.sub continuousAt_id)
+    simp
+  have h0 : h 0 = v := by simp [h]
+  rw [← h0] at hS
+  obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1 (hcont.preimage_mem_nhds hS)
+  refine ⟨min ε 1, lt_min hε one_pos, min_le_right _ _, fun z hz hω => ?_⟩
+  have hω1 : ‖coneDisc v z‖ < 1 := lt_of_lt_of_le hω (min_le_right _ _)
+  have hne : 1 - coneDisc v z ≠ 0 := by
+    intro h1
+    have : coneDisc v z = 1 := (sub_eq_zero.1 h1).symm
+    rw [this, norm_one] at hω1
+    exact lt_irrefl _ hω1
+  have hz' : h (coneDisc v z) = z := by
+    simp only [h]
+    rw [div_eq_iff hne, mul_one_sub_coneDisc hv hz]
+  have hmem : coneDisc v z ∈ Metric.ball (0 : ℂ) ε := by
+    rw [Metric.mem_ball, dist_zero_right]
+    exact lt_of_lt_of_le hω (min_le_left _ _)
+  have := hball hmem
+  rw [Set.mem_preimage, hz'] at this
+  exact this
+
+theorem isOpen_preimage_coneDisc_inter_upper {v : ℂ} (hv : 0 < v.im) {S : Set ℂ} (hS : IsOpen S) :
+    IsOpen {z : ℂ | 0 < z.im ∧ coneDisc v z ∈ S} := by
+  exact (continuousOn_coneDisc hv).isOpen_inter_preimage (isOpen_lt continuous_const continuous_im) hS
+
+theorem coneDisc_of_re_eq (v : ℂ) (y : ℝ) :
+    coneDisc v ((v.re : ℂ) + y * I) = (((y - v.im) / (y + v.im) : ℝ) : ℂ) := by
+  unfold coneDisc
+  have hden : (v.re : ℂ) + y * I - conj v = ((y + v.im : ℝ) : ℂ) * I := by
+    apply Complex.ext <;> simp
+  have hnum : (v.re : ℂ) + y * I - v = ((y - v.im : ℝ) : ℂ) * I := by
+    apply Complex.ext <;> simp
+  rw [hden, hnum, mul_div_mul_right _ _ I_ne_zero]
+  push_cast
+  ring
 
 end DifferentialGeometry.Geometry.Hyperbolic
