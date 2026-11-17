@@ -26,37 +26,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem iterated_norm_congr (H : HyperbolicCusp) {s : ℕ}
-    (A A' : (x : CuspHalfSpace) → Tensor0SSpace s halfCollarModel x)
-    (hAA : ∀ z ∈ cuspDomain, A z = A' z) (k : ℕ) {p : CuspHalfSpace} (hp : p ∈ cuspDomain) :
-    tensor0SFiberNorm H.metric p (s + k) (iteratedMetricCovariantDerivative H.metric s A k p) =
-      tensor0SFiberNorm H.metric p (s + k) (iteratedMetricCovariantDerivative H.metric s A' k p) := by
-  have h1 := tensor0SFiberNorm_iteratedMetricCovariantDerivative_restrictOpen H.metric
-    cuspDomainOpens A k ⟨p, hp⟩
-  have h2 := tensor0SFiberNorm_iteratedMetricCovariantDerivative_restrictOpen H.metric
-    cuspDomainOpens A' k ⟨p, hp⟩
-  have hfun : (fun z : cuspDomainOpens => Tensor0SSpace.ofModel (I := halfCollarModel)
-        (x := z) (Tensor0SSpace.toModel (A (z : CuspHalfSpace)))) =
-      (fun z : cuspDomainOpens => Tensor0SSpace.ofModel (I := halfCollarModel)
-        (x := z) (Tensor0SSpace.toModel (A' (z : CuspHalfSpace)))) := by
-    funext z
-    rw [hAA z z.2]
-  rw [← h1, ← h2, hfun]
-
-theorem localPullInner_transfer {W₀ P : CompactCarrier.{u}}
-    (g : SmoothRiemannianMetric W₀.model W₀.Carrier)
-    (c : P.Carrier → W₀.Carrier) (hc : ContMDiff P.model W₀.model ∞ c)
-    (h : SmoothRiemannianMetric P.model P.Carrier)
-    (hind : ∀ (x : P.Carrier) (v w : TangentSpace P.model x), h.inner x v w =
-      g.inner (c x) (mfderiv P.model W₀.model c x v) (mfderiv P.model W₀.model c x w))
-    (L : CuspHalfSpace → P.Carrier) (φ : CuspHalfSpace → W₀.Carrier)
-    (hL : ContMDiffOn halfCollarModel P.model ∞ L cuspDomain)
-    (hb : ∀ p ∈ cuspDomain, c (L p) = φ p) {p : CuspHalfSpace} (hp : p ∈ cuspDomain) :
-    localPullInner (I := halfCollarModel) (J := P.model) h L p =
-      localPullInner (I := halfCollarModel) (J := W₀.model) g φ p := by
-  exact DifferentialGeometry.Geometry.Metric.localPullInner_comp (I := halfCollarModel) (J := P.model) (IR := W₀.model)
-    g c hc h hind L φ cuspDomain hL isOpen_cuspDomain hb hp
-
 theorem cuspMetricErrorBound_transfer {W₀ P : CompactCarrier.{u}}
     (g : SmoothRiemannianMetric W₀.model W₀.Carrier)
     (c : P.Carrier → W₀.Carrier) (hc : ContMDiff P.model W₀.model ∞ c)

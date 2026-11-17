@@ -24,16 +24,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem localPullMetric_congr {M N : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [T2Space M] [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-    [IsManifold ThreeModel ∞ N]
-    (g : SmoothRiemannianMetric ThreeModel N) {f₁ f₂ : M → N} (h : f₁ = f₂)
-    (h₁ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f₁)
-    (h₂ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f₂) :
-    localPullMetric g f₁ h₁ = localPullMetric g f₂ h₂ := by
-  subst h
-  rfl
-
 theorem commonFlow_closedGram_traced (H : ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t) (hlt : (a : ℝ) < t)
     (U : TopologicalSpace.Opens (H.stageAt t).Carrier)
@@ -119,7 +109,7 @@ theorem commonFlow_closedGram_traced (H : ObservedHistory.{u})
         H.backwardSurvivorSlabMetric_before (H.activeStage a) (H.activeStage t) hle e hfirst
           hlast (by rw [hetime]; exact hvt)
       rw [hslab, localPullMetric_comp _ _ _ _ hΨ ((hmap jj) ▸ hf jj)]
-      exact localPullMetric_congr _ (hmap jj).symm _ _
+      exact localPullMetric_congr_fun _ _ _ (hmap jj).symm
     · let jj : H.StageInterval (H.activeStage a) (H.activeStage t) :=
         ⟨e.succ, hfirst.trans e.castSucc_lt_succ.le, hlast⟩
       have hdom : H.time e.succ ∈ H.stageDomain e.succ := by
@@ -136,7 +126,7 @@ theorem commonFlow_closedGram_traced (H : ObservedHistory.{u})
             (hfirst.trans e.castSucc_lt_succ.le) hlast) :=
         H.backwardSurvivorSlabMetric_terminal (H.activeStage a) (H.activeStage t) hle e hfirst hlast
       rw [hslab, localPullMetric_comp _ _ _ _ hΨ ((hmap jj) ▸ hf jj)]
-      exact localPullMetric_congr _ (hmap jj).symm _ _
+      exact localPullMetric_congr_fun _ _ _ (hmap jj).symm
   have hright : ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞
       (fun q : ℝ × U => Tensor.Coordinates.chartGramMatrix (S.base.metric q.1) x₀ q.2 i k)
       (Icc c t.val ×ˢ B) := by

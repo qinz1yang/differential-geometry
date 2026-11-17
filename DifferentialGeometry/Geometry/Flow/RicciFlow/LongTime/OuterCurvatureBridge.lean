@@ -115,13 +115,4 @@ theorem exists_metric_pullbackGerm_and_sectionalBoundedBelow_iff {P : OrientedTh
       (fun _ hx => hx.1) hiso hzO (κ := κ)
     rwa [hΦ z hz] at h
 
-theorem localPullInner_scaleMetric {M N : Type*} [TopologicalSpace M]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
-    [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
-    (c : ℝ) (hc : 0 < c) (G : SmoothRiemannianMetric (𝓡 3) N) (f : M → N) (x : M) :
-    localPullInner (I := 𝓡 3) (J := 𝓡 3) (scaleMetric c hc G) f x =
-      c • localPullInner (I := 𝓡 3) (J := 𝓡 3) G f x := by
-  ext a b
-  simp only [localPullInner_apply, scaleMetric_inner, smul_apply, smul_eq_mul]
-
 end DifferentialGeometry.RicciFlow.LongTime

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterCurvatureBridge
+public import DifferentialGeometry.Geometry.Metric.Pullback.Scaling
 public import DifferentialGeometry.Geometry.Collapse.ThinBoundary
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryMetricTransfer
 public import DifferentialGeometry.Geometry.Collapse.ThinBoundaryNaturalityFull
@@ -73,7 +74,7 @@ theorem phi_err (B : BufferedPersistentCores F K) {t : ℝ} (ht : B.start ≤ t)
     have hl : localPullInner (scaleMetric t⁻¹ (inv_pos.mpr (B.start_pos.trans_le ht))
         (postMetric F.observation t)) (B.toCores.map x.1.1 t ht) y =
         t⁻¹ • localPullInner (postMetric F.observation t) (B.toCores.map x.1.1 t ht) y :=
-      localPullInner_scaleMetric _ _ _ _ _
+      localPullInner_scaleMetric (I := 𝓡 3) _ _ _ _ _
     rw [hgs]
     erw [hl]
     rfl
@@ -125,7 +126,8 @@ theorem exists_torus_diam {n : ℕ} {H : Fin n → FiniteVolumeHyperbolicModel.{
   have hc : ∀ a : (Σ i : Fin n, Fin (base i).count), ∃ D : ℝ, 0 ≤ D ∧ ∀ x y : Torus,
       riemannianEDistOf ((base a.1).cusp a.2).torusMetric x y ≤ ENNReal.ofReal D := by
     intro a
-    obtain ⟨D, hD0, hD⟩ := exists_uniform_speed_path ((base a.1).cusp a.2)
+    obtain ⟨D, hD0, hD⟩ := DifferentialGeometry.Geometry.Metric.exists_uniform_speed_path
+      (I := torusModel) (M := Torus) ((base a.1).cusp a.2).torusMetric
     refine ⟨D, hD0, fun x y => ?_⟩
     obtain ⟨c, hc, h0, h1, hs⟩ := hD x y
     have h := riemannianEDistOf_le_of_curve_speed_bound ((base a.1).cusp a.2).torusMetric

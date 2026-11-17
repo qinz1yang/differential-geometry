@@ -1,14 +1,17 @@
 module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspCurvatureFields
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJetRestriction
+public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpace.Instances
 public import DifferentialGeometry.Topology.Manifold.HalfLine
 
 @[expose] public section
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Filter
+open Set Function Filter TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.ThreeManifold
+  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Connection
   DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Hyperbolic
@@ -139,5 +142,28 @@ theorem halfSpaceOneLift_one_mem_cuspDomain (x : Topology.Torus) :
   change ((x, halfSpaceOneLift 1) : CuspHalfSpace).2.val 0 < cuspDepth
   rw [h1]
   norm_num [cuspDepth]
+
+
+private theorem isOpen_cuspDomain_hyperbolic : IsOpen cuspDomain := by
+  change IsOpen ((fun p : CuspHalfSpace => p.2.val 0) ⁻¹' Iio cuspDepth)
+  exact isOpen_Iio.preimage (by fun_prop)
+
+theorem iterated_norm_congr (H : HyperbolicCusp) {s : ℕ}
+    (A A' : (x : CuspHalfSpace) → Tensor0SSpace s halfCollarModel x)
+    (hAA : ∀ z ∈ cuspDomain, A z = A' z) (k : ℕ) {p : CuspHalfSpace} (hp : p ∈ cuspDomain) :
+    tensor0SFiberNorm H.metric p (s + k) (iteratedMetricCovariantDerivative H.metric s A k p) =
+      tensor0SFiberNorm H.metric p (s + k) (iteratedMetricCovariantDerivative H.metric s A' k p) := by
+  let U : Opens CuspHalfSpace := ⟨cuspDomain, isOpen_cuspDomain_hyperbolic⟩
+  have h1 := tensor0SFiberNorm_iteratedMetricCovariantDerivative_restrictOpen H.metric
+    U A k ⟨p, hp⟩
+  have h2 := tensor0SFiberNorm_iteratedMetricCovariantDerivative_restrictOpen H.metric
+    U A' k ⟨p, hp⟩
+  have hfun : (fun z : U => Tensor0SSpace.ofModel (I := halfCollarModel)
+        (x := z) (Tensor0SSpace.toModel (A (z : CuspHalfSpace)))) =
+      (fun z : U => Tensor0SSpace.ofModel (I := halfCollarModel)
+        (x := z) (Tensor0SSpace.toModel (A' (z : CuspHalfSpace)))) := by
+    funext z
+    rw [hAA z z.2]
+  rw [← h1, ← h2, hfun]
 
 end DifferentialGeometry.Geometry.Hyperbolic

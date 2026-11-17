@@ -1193,6 +1193,7 @@ public import DifferentialGeometry.Analysis.Convex.PathConnected
 public import DifferentialGeometry.Analysis.Convex.ProperConeFace
 public import DifferentialGeometry.Analysis.Convex.Proximal
 public import DifferentialGeometry.Analysis.Convex.Quadratic
+public import DifferentialGeometry.Analysis.Convex.QuadraticBounds
 public import DifferentialGeometry.Analysis.Convex.QuadraticOptimization
 public import DifferentialGeometry.Analysis.Convex.SecondDerivative
 public import DifferentialGeometry.Analysis.Convex.SegmentGerm
@@ -20838,6 +20839,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.ProductReal
 public import DifferentialGeometry.Geometry.Metric.Pullback.PullbackModel
 public import DifferentialGeometry.Geometry.Metric.Pullback.Regularization
 public import DifferentialGeometry.Geometry.Metric.Pullback.Retraction
+public import DifferentialGeometry.Geometry.Metric.Pullback.Scaling
 public import DifferentialGeometry.Geometry.Metric.Pullback.TransportedCarrier
 public import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 public import DifferentialGeometry.Geometry.Metric.PullbackScaling

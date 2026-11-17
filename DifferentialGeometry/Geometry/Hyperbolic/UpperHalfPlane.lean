@@ -57,4 +57,13 @@ theorem cayleyTransformInv_im (a : ℂ) {w : ℂ} (hw : ‖w‖ < 1) :
   field_simp
   ring
 
+
+theorem normSq_eq_one_add_neg_re_div_im_sq_mul_im_sq {ζ : ℂ} (hY : 0 < ζ.im) :
+    -ζ.re = (-ζ.re / ζ.im) * ζ.im ∧ normSq ζ = (1 + (-ζ.re / ζ.im) ^ 2) * ζ.im ^ 2 := by
+  constructor
+  · field_simp
+  · rw [normSq_apply]
+    field_simp
+    ring
+
 end DifferentialGeometry.Geometry.Hyperbolic.UpperHalfPlane

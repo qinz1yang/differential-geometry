@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Analysis.Convex.QuadraticBounds
+public import DifferentialGeometry.Geometry.Hyperbolic.UpperHalfPlane
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldFermi
 
 @[expose] public section
@@ -9,6 +11,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Complex
+open DifferentialGeometry.Analysis
+open DifferentialGeometry.Geometry.Hyperbolic.UpperHalfPlane
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
@@ -27,54 +31,6 @@ def windowEnd : ℝ := 7 / 50
 def regionOne (t : ℝ) (ζ : ℂ) : ℝ := 1 + t * normSq ζ - (20 / 21 + 21 / 20 * t) * ζ.im
 
 def regionTwo (t : ℝ) (ζ : ℂ) : ℝ := normSq ζ + t - (20 / 21 + 21 / 20 * t) * ζ.im
-
-theorem quad_lt_of_endpoints {α β γ a b x M : ℝ} (hα : 0 ≤ α) (hax : a ≤ x) (hxb : x ≤ b)
-    (ha : α * a ^ 2 + β * a + γ < M) (hb : α * b ^ 2 + β * b + γ < M) :
-    α * x ^ 2 + β * x + γ < M := by
-  rcases eq_or_lt_of_le (hax.trans hxb) with h | h
-  · have : x = a := le_antisymm (h ▸ hxb) hax
-    rw [this]
-    exact ha
-  · have h1 : 0 ≤ x - a := sub_nonneg.2 hax
-    have h2 : 0 ≤ b - x := sub_nonneg.2 hxb
-    have key : (b - a) * (α * x ^ 2 + β * x + γ - M) =
-        (b - x) * (α * a ^ 2 + β * a + γ - M) + (x - a) * (α * b ^ 2 + β * b + γ - M) -
-          α * (b - a) * ((x - a) * (b - x)) := by ring
-    have h3 : (b - x) * (α * a ^ 2 + β * a + γ - M) +
-        (x - a) * (α * b ^ 2 + β * b + γ - M) < 0 := by
-      rcases eq_or_lt_of_le h1 with h4 | h4
-      · have : b - x > 0 := by linarith
-        nlinarith
-      · nlinarith
-    have h5 : 0 ≤ α * (b - a) * ((x - a) * (b - x)) := by
-      apply mul_nonneg (mul_nonneg hα (by linarith)) (mul_nonneg h1 h2)
-    have h6 : (b - a) * (α * x ^ 2 + β * x + γ - M) < 0 := by linarith
-    have h7 : α * x ^ 2 + β * x + γ - M < 0 := by
-      by_contra hc
-      have : 0 ≤ (b - a) * (α * x ^ 2 + β * x + γ - M) :=
-        mul_nonneg (by linarith) (not_lt.1 hc)
-      linarith
-    linarith
-
-theorem ray_quad_lt {m ξ₀ y₀ M a b Y : ℝ} (hab : a ≤ Y) (hb : Y ≤ b)
-    (ha : (m * a - ξ₀) ^ 2 + (a - y₀) ^ 2 < M) (hb' : (m * b - ξ₀) ^ 2 + (b - y₀) ^ 2 < M) :
-    (m * Y - ξ₀) ^ 2 + (Y - y₀) ^ 2 < M := by
-  have e : ∀ u : ℝ, (m * u - ξ₀) ^ 2 + (u - y₀) ^ 2 =
-      (1 + m ^ 2) * u ^ 2 + (-2 * (m * ξ₀ + y₀)) * u + (ξ₀ ^ 2 + y₀ ^ 2) := fun u => by ring
-  rw [e] at ha hb' ⊢
-  exact quad_lt_of_endpoints (by positivity) hab hb ha hb'
-
-theorem box_lt {m₀ m₁ Y₀ Y₁ ξ₀ y₀ M : ℝ}
-    (h00 : (m₀ * Y₀ - ξ₀) ^ 2 + (Y₀ - y₀) ^ 2 < M) (h01 : (m₀ * Y₁ - ξ₀) ^ 2 + (Y₁ - y₀) ^ 2 < M)
-    (h10 : (m₁ * Y₀ - ξ₀) ^ 2 + (Y₀ - y₀) ^ 2 < M) (h11 : (m₁ * Y₁ - ξ₀) ^ 2 + (Y₁ - y₀) ^ 2 < M)
-    {m Y : ℝ} (hm0 : m₀ ≤ m) (hm1 : m ≤ m₁) (hY0 : Y₀ ≤ Y) (hY1 : Y ≤ Y₁) :
-    (m * Y - ξ₀) ^ 2 + (Y - y₀) ^ 2 < M := by
-  have hA := ray_quad_lt hY0 hY1 h00 h01
-  have hB := ray_quad_lt hY0 hY1 h10 h11
-  have e : ∀ u : ℝ, (u * Y - ξ₀) ^ 2 + (Y - y₀) ^ 2 =
-      Y ^ 2 * u ^ 2 + (-2 * ξ₀ * Y) * u + (ξ₀ ^ 2 + (Y - y₀) ^ 2) := fun u => by ring
-  rw [e] at hA hB ⊢
-  exact quad_lt_of_endpoints (sq_nonneg Y) hm0 hm1 hA hB
 
 theorem regionOne_ray_le {t m m₁ Yh Y : ℝ} (ht0 : 0 ≤ t) (ht : t ≤ 2 / 3) (hYh : 21 / 20 ≤ Yh)
     (hneg : 1 + 2 / 3 * (1 + m₁ ^ 2) * Yh ^ 2 - 347 / 210 * Yh < 0) (hm0 : 0 ≤ m) (hm : m ≤ m₁)
@@ -158,14 +114,6 @@ theorem normSq_sub_coreCentre (ζ : ℂ) :
   simp [normSq_apply, coreCentre]
   ring
 
-theorem chart_coords {ζ : ℂ} (hY : 0 < ζ.im) :
-    -ζ.re = (-ζ.re / ζ.im) * ζ.im ∧ normSq ζ = (1 + (-ζ.re / ζ.im) ^ 2) * ζ.im ^ 2 := by
-  constructor
-  · field_simp
-  · rw [normSq_apply]
-    field_simp
-    ring
-
 theorem lens_mem_core {t₁ t₂ : ℝ} (ht₁0 : 0 ≤ t₁) (ht₁ : t₁ ≤ 2 / 3) (ht₂ : t₂ ≤ 2 / 3) {ζ : ℂ}
     (hY : 0 < ζ.im) (hL : -ζ.re = lensWidth * ζ.im)
     (h1 : t₁ * normSq ζ ≤ 1) (h2 : t₂ ≤ normSq ζ) (hR1 : 0 ≤ regionOne t₁ ζ)
@@ -185,13 +133,13 @@ theorem lens_mem_core {t₁ t₂ : ℝ} (ht₁0 : 0 ≤ t₁) (ht₁ : t₁ ≤ 
     regionTwo_ray_ge (m := 1 / 10) (m₁ := 1 / 10) ht₂ (by norm_num) (by norm_num)
       (by norm_num) (by norm_num) le_rfl hY (by linarith) (by linarith)
   rw [normSq_sub_coreCentre, hL, coreInner, lensWidth]
-  exact ray_quad_lt hlo hup (by norm_num) (by norm_num)
+  exact radial_quadratic_lt_of_endpoints hlo hup (by norm_num) (by norm_num)
 
 theorem windowOne_mem_core {t : ℝ} (ht0 : 0 ≤ t) (ht : t ≤ 2 / 3) {ζ : ℂ} (hY : 0 < ζ.im)
     (hm0 : lensWidth * ζ.im ≤ -ζ.re) (hm1 : -ζ.re ≤ windowEnd * ζ.im)
     (hR : regionOne t ζ = 0) (h1 : t * normSq ζ ≤ 1) :
     normSq (ζ - coreCentre) < coreInner ^ 2 := by
-  obtain ⟨hx, hn⟩ := chart_coords hY
+  obtain ⟨hx, hn⟩ := normSq_eq_one_add_neg_re_div_im_sq_mul_im_sq hY
   set m := -ζ.re / ζ.im with hm
   have hmlo : 1 / 10 ≤ m := by
     rw [hm, le_div_iff₀ hY]
@@ -210,28 +158,28 @@ theorem windowOne_mem_core {t : ℝ} (ht0 : 0 ≤ t) (ht : t ≤ 2 / 3) {ζ : �
   rcases le_total m (11 / 100) with h11 | h11
   · have hup : ζ.im ≤ 1094 / 1000 :=
       regionOne_ray_le ht0 ht (by norm_num) (by norm_num) (by linarith) h11 hY hR' (by linarith)
-    exact box_lt (m₀ := 1 / 10) (m₁ := 11 / 100) (Y₀ := 21 / 20) (Y₁ := 1094 / 1000)
+    exact bilinear_quadratic_lt_of_rectangle (m₀ := 1 / 10) (m₁ := 11 / 100) (Y₀ := 21 / 20) (Y₁ := 1094 / 1000)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) hmlo h11 hlow hup
   rcases le_total m (12 / 100) with h12 | h12
   · have hup : ζ.im ≤ 1105 / 1000 :=
       regionOne_ray_le ht0 ht (by norm_num) (by norm_num) (by linarith) h12 hY hR' (by linarith)
-    exact box_lt (m₀ := 11 / 100) (m₁ := 12 / 100) (Y₀ := 21 / 20) (Y₁ := 1105 / 1000)
+    exact bilinear_quadratic_lt_of_rectangle (m₀ := 11 / 100) (m₁ := 12 / 100) (Y₀ := 21 / 20) (Y₁ := 1105 / 1000)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) h11 h12 hlow hup
   rcases le_total m (13 / 100) with h13 | h13
   · have hup : ζ.im ≤ 1119 / 1000 :=
       regionOne_ray_le ht0 ht (by norm_num) (by norm_num) (by linarith) h13 hY hR' (by linarith)
-    exact box_lt (m₀ := 12 / 100) (m₁ := 13 / 100) (Y₀ := 21 / 20) (Y₁ := 1119 / 1000)
+    exact bilinear_quadratic_lt_of_rectangle (m₀ := 12 / 100) (m₁ := 13 / 100) (Y₀ := 21 / 20) (Y₁ := 1119 / 1000)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) h12 h13 hlow hup
   · have hup : ζ.im ≤ 1138 / 1000 :=
       regionOne_ray_le ht0 ht (by norm_num) (by norm_num) (by linarith) hmhi hY hR' (by linarith)
-    exact box_lt (m₀ := 13 / 100) (m₁ := 7 / 50) (Y₀ := 21 / 20) (Y₁ := 1138 / 1000)
+    exact bilinear_quadratic_lt_of_rectangle (m₀ := 13 / 100) (m₁ := 7 / 50) (Y₀ := 21 / 20) (Y₁ := 1138 / 1000)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) h13 hmhi hlow hup
 
 theorem windowTwo_mem_core {t : ℝ} (ht : t ≤ 2 / 3) {ζ : ℂ} (hY : 0 < ζ.im)
     (hm0 : lensWidth * ζ.im ≤ -ζ.re) (hm1 : -ζ.re ≤ windowEnd * ζ.im)
     (hR : regionTwo t ζ = 0) (h2 : t ≤ normSq ζ) :
     normSq (ζ - coreCentre) < coreInner ^ 2 := by
-  obtain ⟨hx, hn⟩ := chart_coords hY
+  obtain ⟨hx, hn⟩ := normSq_eq_one_add_neg_re_div_im_sq_mul_im_sq hY
   set m := -ζ.re / ζ.im with hm
   have hmlo : 1 / 10 ≤ m := by
     exact (le_div_iff₀ hY).2 hm0
@@ -246,11 +194,11 @@ theorem windowTwo_mem_core {t : ℝ} (ht : t ≤ 2 / 3) {ζ : ℂ} (hY : 0 < ζ.
   rcases le_total m (12 / 100) with h12 | h12
   · have hlo : 892 / 1000 ≤ ζ.im :=
       regionTwo_ray_ge ht (by norm_num) (by norm_num) (by norm_num) hmnonneg h12 hY hR' h2
-    exact box_lt (m₀ := 1 / 10) (m₁ := 12 / 100) (Y₀ := 892 / 1000) (Y₁ := 20 / 21)
+    exact bilinear_quadratic_lt_of_rectangle (m₀ := 1 / 10) (m₁ := 12 / 100) (Y₀ := 892 / 1000) (Y₁ := 20 / 21)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) hmlo h12 hlo hhigh
   · have hlo : 862 / 1000 ≤ ζ.im :=
       regionTwo_ray_ge ht (by norm_num) (by norm_num) (by norm_num) hmnonneg hmhi hY hR' h2
-    exact box_lt (m₀ := 12 / 100) (m₁ := 7 / 50) (Y₀ := 862 / 1000) (Y₁ := 20 / 21)
+    exact bilinear_quadratic_lt_of_rectangle (m₀ := 12 / 100) (m₁ := 7 / 50) (Y₀ := 862 / 1000) (Y₁ := 20 / 21)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) h12 hmhi hlo hhigh
 
 theorem core_band {ζ : ℂ} (h : normSq (ζ - coreCentre) ≤ coreOuter ^ 2) :
