@@ -272,29 +272,6 @@ theorem mfderiv_height_under (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g)
   DifferentialGeometry.mfderiv_restrict_open (I := W.model) (J := 𝓘(ℝ, ℝ)) P.height
     (underCircle hg) y
 
-theorem mfderiv_pair {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*}
-    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {X : Type*} [TopologicalSpace X]
-    [ChartedSpace H X] {θ κ : X → ℝ} {y : X} (h1 : MDifferentiableAt I 𝓘(ℝ, ℝ) θ y)
-    (h2 : MDifferentiableAt I 𝓘(ℝ, ℝ) κ y) (v : E) :
-    (mfderiv I 𝓘(ℝ, ℝ × ℝ) (fun q => (θ q, κ q)) y : E →L[ℝ] ℝ × ℝ) v =
-      ((mfderiv I 𝓘(ℝ, ℝ) θ y : E →L[ℝ] ℝ) v, (mfderiv I 𝓘(ℝ, ℝ) κ y : E →L[ℝ] ℝ) v) := by
-  have hQ : MDifferentiableAt I 𝓘(ℝ, ℝ × ℝ) (fun q => (θ q, κ q)) y :=
-    h1.prodMk_space h2
-  have hf : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ) (ContinuousLinearMap.fst ℝ ℝ ℝ)
-      (θ y, κ y) := ((ContinuousLinearMap.fst ℝ ℝ ℝ).contMDiff (n := ∞)).mdifferentiableAt
-        (by simp)
-  have hs : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ) (ContinuousLinearMap.snd ℝ ℝ ℝ)
-      (θ y, κ y) := ((ContinuousLinearMap.snd ℝ ℝ ℝ).contMDiff (n := ∞)).mdifferentiableAt
-        (by simp)
-  have hc1 := mfderiv_comp y hf hQ
-  have hc2 := mfderiv_comp y hs hQ
-  rw [mfderiv_eq_fderiv, ContinuousLinearMap.fderiv] at hc1 hc2
-  refine Prod.ext ?_ ?_
-  · have := congrArg (fun L => L v) hc1
-    exact this.symm
-  · have := congrArg (fun L => L v) hc2
-    exact this.symm
-
 theorem surjective_mfderiv_angleHeight (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g)
     (y : underCircle hg) {θ : underCircle hg → ℝ}
     (hθ : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ θ)
@@ -359,8 +336,9 @@ theorem surjective_mfderiv_angleHeight (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1)
   refine ⟨(a / Lθ v₂) • v₂ + b • v₁, ?_⟩
   have hv : (mfderiv W.model 𝓘(ℝ, ℝ × ℝ) (fun q => (θ q, P.height q.1)) y : E3 →L[ℝ] ℝ × ℝ)
       ((a / Lθ v₂) • v₂ + b • v₁) =
-      (Lθ ((a / Lθ v₂) • v₂ + b • v₁), LH ((a / Lθ v₂) • v₂ + b • v₁)) :=
-    mfderiv_pair hθd hHd _
+      (Lθ ((a / Lθ v₂) • v₂ + b • v₁), LH ((a / Lθ v₂) • v₂ + b • v₁)) := by
+    rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod, mfderiv_prodMk hθd hHd]
+    rfl
   refine hv.trans ?_
   rw [map_add, map_smul, map_smul, map_add, map_smul, map_smul, hLH, hθ1, h1b, h2b]
   refine Prod.ext ?_ ?_

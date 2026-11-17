@@ -8,6 +8,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 public import DifferentialGeometry.Analysis.TimeInterval
 public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.TimeSlab
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
 
 @[expose] public section
 
@@ -381,6 +382,19 @@ theorem eval_continuous
     b hb T hT v hv
   let h : Continuous (fun p : P => A (τ p) (b p) (fun i : Fin s => v i p)) := hEval
   exact h
+
+theorem continuousOn_eval_vec2
+    {K : Set Real}
+    {A : (t : Real) -> (x : M) ->
+      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x}
+    (hA : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 K A)
+    (x : M) (v w : TangentSpace I x) :
+    ContinuousOn (fun t : Real => A t x (vec2 (I := I) v w)) K := by
+  rw [continuousOn_iff_continuous_domRestrict]
+  exact hA.eval_continuous (P := {t : Real // t ∈ K}) (τ := Subtype.val)
+    (b := fun _ => x) (v := fun i _ => vec2 (I := I) v w i)
+    continuous_subtype_val (fun t => t.2) continuous_const
+    (fun _ => continuous_const)
 
 end tensor0SFamilyContinuousOnSet
 

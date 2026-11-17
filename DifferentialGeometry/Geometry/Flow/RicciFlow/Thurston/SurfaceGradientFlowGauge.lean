@@ -20,7 +20,8 @@ open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connec
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.DeTurck (lieDerivMetric lieDerivMetric_smul_vectorField)
 open DifferentialGeometry.RicciFlow.Pullback
-  (cartan_formula_for_lie_deriv_metric deTurck_evalForm_chain_hasDerivWithinAt)
+  (cartan_formula_for_lie_deriv_metric deTurck_evalForm_chain_hasDerivWithinAt
+    evalFormTwoVar_jointFDeriv)
 open DifferentialGeometry.Tensor0SBundle
 open Bundle Filter Topology Set
 open scoped Manifold ContDiff
@@ -181,7 +182,7 @@ theorem surfaceFlow_pullback_normalized_hasDerivAt
         (vec2 (mfderiv I I (Φ' u : M → M) x v) (mfderiv I I (Φ' u : M → M) x w)))
       (Ici (0 : ℝ)) u :=
     (hmd.comp_add_const u t₀).hasDerivWithinAt
-  obtain ⟨Q', hQ'⟩ := evalForm_joint g' T' Φ' hjoint' hgram' u hu x v w
+  obtain ⟨Q', hQ'⟩ := evalFormTwoVar_jointFDeriv g' T' Φ' hjoint' hgram' u hu x v w
   have htot := deTurck_evalForm_chain_hasDerivWithinAt g' Φ' u hu.1.le x v w _ _ hmetricd
     hpush hQ'
   have key : ∀ (F : ℝ → ℝ) (d : ℝ), HasDerivAt (fun s => F (s + t₀)) d u →

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCertFields1
+public import DifferentialGeometry.Topology.Manifold.Embedding
 public import DifferentialGeometry.Topology.Manifold.PartialAtlas
 public import DifferentialGeometry.Topology.Subtype
 import all Mathlib.Geometry.Manifold.Immersion
@@ -24,27 +25,6 @@ local instance closedCellDiskChartedSpaceArcLoop : ChartedSpace (EuclideanHalfSp
 
 local instance closedCellDiskIsManifoldArcLoop : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
-
-theorem isSmoothEmbedding_codRestrict_opens {E F H G M N : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H]
-    [TopologicalSpace G] [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N]
-    [ChartedSpace G N] {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F G}
-    [IsManifold J ∞ N] {f : M → N} (hf : IsSmoothEmbedding I J ∞ f)
-    (U : TopologicalSpace.Opens N) (hU : ∀ x, f x ∈ U) :
-    IsSmoothEmbedding I J ∞ (fun x => (⟨f x, hU x⟩ : U)) := by
-  refine ⟨?_, hf.isEmbedding.codRestrict _ hU⟩
-  obtain ⟨C, hC, hC', hImm⟩ := hf.isImmersion
-  refine ⟨C, hC, hC', fun x => ?_⟩
-  let h := hImm x
-  have hne : Nonempty U := ⟨⟨f x, hU x⟩⟩
-  refine IsImmersionAtOfComplement.mk_of_continuousAt
-    ((hf.isEmbedding.continuous.subtype_mk hU).continuousAt) h.equiv h.domChart
-    (h.codChart.subtypeRestr hne) h.mem_domChart_source ?_ h.domChart_mem_maximalAtlas ?_ ?_
-  · rw [OpenPartialHomeomorph.subtypeRestr_source]
-    exact h.mem_codChart_source
-  · exact DifferentialGeometry.Topology.Manifold.subtypeRestr_mem_maximalAtlas_of_mem_maximalAtlas h.codChart_mem_maximalAtlas hne
-  · intro z hz
-    exact h.writtenInCharts hz
 
 namespace DecompositionCertificate
 
@@ -267,8 +247,9 @@ theorem cc_arcOwner_kind (j : Fin (Nat.card {j // D.ccA c X DQ i j})) :
 
 theorem cc_arcBase_embedding (j : Fin (Nat.card {j // D.ccA c X DQ i j})) :
     IsSmoothEmbedding (𝓡∂ 1) (𝓡 2) ∞ (D.ccArcBase c X DQ i j) :=
-  isSmoothEmbedding_codRestrict_opens
-    (isSmoothEmbedding_codRestrict_opens (D.arcBase_embedding (ccEquiv _ j).1) (D.seamAvoidingBase c)
+  DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_codRestrict_opens
+    (DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_codRestrict_opens
+      (D.arcBase_embedding (ccEquiv _ j).1) (D.seamAvoidingBase c)
       fun t => (arc_conds (ccEquiv _ j).2 t).1)
     ((D.liftCircleRegion c X).compBase DQ i) fun t => (D.ccArcBase c X DQ i j t).2
 
@@ -331,8 +312,9 @@ theorem cc_loopOwner_kind (j : Fin (Nat.card {j // D.ccL c X DQ i j})) :
 
 theorem cc_loopBase_embedding (j : Fin (Nat.card {j // D.ccL c X DQ i j})) :
     IsSmoothEmbedding (𝓡 1) (𝓡 2) ∞ (D.ccLoopBase c X DQ i j) :=
-  isSmoothEmbedding_codRestrict_opens
-    (isSmoothEmbedding_codRestrict_opens (D.loopBase_embedding (ccEquiv _ j).1)
+  DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_codRestrict_opens
+    (DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_codRestrict_opens
+      (D.loopBase_embedding (ccEquiv _ j).1)
       (D.seamAvoidingBase c) fun z => (loop_conds (ccEquiv _ j).2 z).1)
     ((D.liftCircleRegion c X).compBase DQ i) fun z => (D.ccLoopBase c X DQ i j z).2
 

@@ -94,4 +94,14 @@ theorem mfderiv_transContinuousLinearEquiv_naturality
   rw [mfderiv_id_transContinuousLinearEquiv, mfderiv_transContinuousLinearEquiv I e hg] at h
   exact h.symm
 
+theorem mfderiv_pair_apply {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
+    {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} {M' : Type*}
+    [TopologicalSpace M'] [ChartedSpace H' M'] {f g : M' → ℝ} {x : M'}
+    (hf : MDifferentiableAt I' 𝓘(ℝ, ℝ) f x) (hg : MDifferentiableAt I' 𝓘(ℝ, ℝ) g x)
+    (w : TangentSpace I' x) :
+    mfderiv I' 𝓘(ℝ, ℝ × ℝ) (fun z => (f z, g z)) x w =
+      (mfderiv I' 𝓘(ℝ, ℝ) f x w, mfderiv I' 𝓘(ℝ, ℝ) g x w) := by
+  rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod, mfderiv_prodMk hf hg]
+  rfl
+
 end DifferentialGeometry.Manifold

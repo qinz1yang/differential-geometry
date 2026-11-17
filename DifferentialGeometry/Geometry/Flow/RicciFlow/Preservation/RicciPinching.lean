@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Weak
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Barrier.MetricGainControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.PositiveRicci
+public import DifferentialGeometry.Geometry.Metric.Family.Basic
 
 @[expose] public section
 
@@ -382,53 +383,6 @@ theorem pinchSec_tensorQuadCont
   tensorQuadCont (I := I) (M := M) (pinchSec (I := I) S delta) K
     (pinchSec_tangentBundle_cont (I := I) S hS delta hK)
 
-theorem tensorEval_contOn
-    {K : Set Real}
-    {A : (t : Real) -> (x : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x}
-    (hA : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 K A)
-    (x : M) (v w : TangentSpace I x) :
-    ContinuousOn (fun t : Real => A t x (vec2 (I := I) v w)) K := by
-  rw [continuousOn_iff_continuous_domRestrict]
-  let P := {t : Real // t ∈ K}
-  let b : P -> M := fun _ => x
-  let T : (p : P) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        2 (b p) :=
-    fun p => A p.1 x
-  let V : Fin 2 -> ∀ p : P, TangentSpace I (b p) :=
-    fun i _ => vec2 (I := I) v w i
-  have hb : Continuous b := by
-    exact continuous_const
-  have hT : Continuous (fun p : P =>
-      TotalSpace.mk' (Tensor0SModel 2 Real E)
-        (E := fun x : M => Tensor0SSpace 2 I x) (b p) (T p)) := by
-    have hincl : Continuous (fun p : P => (p, x)) :=
-      continuous_id.prodMk continuous_const
-    change Continuous (((fun q : Real × M =>
-      TotalSpace.mk' (Tensor0SModel 2 Real E)
-        (E := fun x : M => Tensor0SSpace 2 I x) q.2 (A q.1 q.2)) ∘
-          fun p : P => ((p : Real), x)))
-    exact hA.comp hincl
-  have hV : ∀ i : Fin 2, Continuous (fun p : P =>
-      TotalSpace.mk' E (E := fun x : M => TangentSpace I x)
-        (b p) (V i p)) := by
-    intro i
-    change Continuous (fun _ : P =>
-      (TotalSpace.mk' E (E := fun x : M => TangentSpace I x)
-        x (vec2 (I := I) v w i) : TangentBundle I M))
-    exact continuous_const
-  have hEval := TensorMultilinear.continuous_section_apply_base
-    (𝕜 := Real) (I := I) (M := M) (P := P) (n := 2)
-    b hb T hT V hV
-  have hfun : K.domRestrict (fun t : Real => A t x (vec2 (I := I) v w)) =
-      fun p : P => A p.1 x (vec2 (I := I) v w) := by
-    rfl
-  rw [hfun]
-  change Continuous (fun p : P =>
-    Tensor0SSpace.toModel (T p) (fun i : Fin 2 => V i p))
-  exact hEval
-
 theorem pinchEval_contOn
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [T2Space M]
@@ -442,7 +396,7 @@ theorem pinchEval_contOn
           (pinchSec (I := I) S delta) t x v w)
       (Set.Icc 0 T) := by
   have hcont :=
-    tensorEval_contOn (I := I) (M := M)
+    tensor0SFamilyContinuousOnSet.continuousOn_eval_vec2 (I := I) (M := M)
       (tensor0SFamilyContinuousOnSet.mono (I := I) (M := M)
         (pinchSecFamilyContinuousOnSet (I := I) S hS delta) hTsub)
       x v w

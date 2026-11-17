@@ -210,7 +210,7 @@ private theorem shiftSec_barrierRegularity
       (shiftReact f) T where
   tensor_eval_continuous := by
     intro x v w
-    have h := tensorEval_contOn (I := I) (M := M)
+    have h := tensor0SFamilyContinuousOnSet.continuousOn_eval_vec2 (I := I) (M := M)
       (shiftSec_familyCont (I := I) S hS hf hTsub) x v w
     simpa [twoTensorSecToFamily] using h
   metric_eval_continuous := by
@@ -223,7 +223,7 @@ private theorem shiftSec_barrierRegularity
         ContinuousOn
           (fun t : Real => twoTensorSecToFamily (I := I) (M := M) (shiftSec S f) t x v w)
           (Set.Icc t0 (t0 + d)) := by
-      have h := tensorEval_contOn (I := I) (M := M)
+      have h := tensor0SFamilyContinuousOnSet.continuousOn_eval_vec2 (I := I) (M := M)
         (shiftSec_familyCont (I := I) S hS hf hTsub) x v w
       exact (by simpa [twoTensorSecToFamily] using h :
         ContinuousOn

@@ -102,7 +102,7 @@ theorem ricci_pullback
     (mfderiv I I (Φ_fam t : M → M) x w)
   have h_push := Geometry.Riemannian.Variation.flow_metric_pairing_hasDerivWithinAt (I := I) (g_RF t) Y T Φ_fam hYode hjoint
     t ht x v w
-  obtain ⟨Q', hQ'⟩ := evalForm_joint (I := I) g_RF T Φ_fam hjoint hgram_RF
+  obtain ⟨Q', hQ'⟩ := evalFormTwoVar_jointFDeriv (I := I) g_RF T Φ_fam hjoint hgram_RF
     t ht x v w
   have h_total := deTurck_evalForm_chain_hasDerivWithinAt (I := I) g_RF Φ_fam
     t (le_of_lt ht.1) x v w _ _ h_metric h_push hQ'

@@ -56,10 +56,6 @@ theorem contMDiffAt_diskClamp_master {w : EuclideanSpace ℝ (Fin 2)} (hw : ‖w
       (continuousAt_id.congr hev.symm)
   · exact hev.contMDiffAt_iff.mpr contMDiffAt_id
 
-theorem contMDiffAt_projIcc_master {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) :
-    ContMDiffAt 𝓘(ℝ, ℝ) (𝓡∂ 1) ∞ (projIcc (0 : ℝ) 1 zero_le_one) t :=
-  contMDiffOn_projIcc.contMDiffAt (Icc_mem_nhds ht.1 ht.2)
-
 def handleRead_master (p : EuclideanSpace ℝ (Fin 2) × ℝ) : ClosedCell 2 × Icc (0 : ℝ) 1 :=
   (diskClamp p.1, projIcc (0 : ℝ) 1 zero_le_one p.2)
 
@@ -67,7 +63,8 @@ theorem contMDiffAt_handleRead_master {p : EuclideanSpace ℝ (Fin 2) × ℝ} (h
     (hp2 : p.2 ∈ Ioo (0 : ℝ) 1) :
     ContMDiffAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) ((𝓡∂ 2).prod (𝓡∂ 1)) ∞ handleRead_master p :=
   ((contMDiffAt_diskClamp_master hp1).comp p contDiff_fst.contMDiff.contMDiffAt).prodMk
-    ((contMDiffAt_projIcc_master hp2).comp p contDiff_snd.contMDiff.contMDiffAt)
+    ((contMDiffOn_projIcc.contMDiffAt (Icc_mem_nhds hp2.1 hp2.2)).comp p
+      contDiff_snd.contMDiff.contMDiffAt)
 
 theorem handleRead_master_eventuallyEq {p : EuclideanSpace ℝ (Fin 2) × ℝ} (hp1 : ‖p.1‖ < 1)
     (hp2 : p.2 ∈ Ioo (0 : ℝ) 1) :

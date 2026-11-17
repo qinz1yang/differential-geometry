@@ -172,7 +172,8 @@ def edgeModels_ofBundles (M : EdgeComponentModels P) :
   componentEquiv := M.componentEquiv.trans (baseComponentEquiv P.cbase)
   intervalBase i t := ⟨M.intervalBase i t, TopologicalSpace.Opens.mem_top _⟩
   intervalBase_embedding i :=
-    isSmoothEmbedding_codRestrict_opens (M.intervalBase_embedding i) ⊤
+    DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_codRestrict_opens
+      (M.intervalBase_embedding i) ⊤
       (fun t => TopologicalSpace.Opens.mem_top _)
   intervalBase_range i := by
     have hv : ((M.componentEquiv.trans (baseComponentEquiv P.cbase)) (.inl i)).1 =
@@ -192,7 +193,8 @@ def edgeModels_ofBundles (M : EdgeComponentModels P) :
       exact ⟨t, Subtype.ext ht⟩
   circleBase j z := ⟨M.circleBase j z, TopologicalSpace.Opens.mem_top _⟩
   circleBase_embedding j :=
-    isSmoothEmbedding_codRestrict_opens (M.circleBase_embedding j) ⊤
+    DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_codRestrict_opens
+      (M.circleBase_embedding j) ⊤
       (fun t => TopologicalSpace.Opens.mem_top _)
   circleBase_range j := by
     have hv : ((M.componentEquiv.trans (baseComponentEquiv P.cbase)) (.inr j)).1 =

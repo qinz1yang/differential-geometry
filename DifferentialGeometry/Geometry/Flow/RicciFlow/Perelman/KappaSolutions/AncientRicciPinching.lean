@@ -77,7 +77,8 @@ private theorem ancient_ricci_pinch_gap_continuous
     (hS : IsSolutionOn S) (c : ℝ) (x : M) (v : TangentSpace I x) :
     ContinuousOn (fun s => S.ricciAt s x (vec2 v v) -
       c * S.scalar s x * (S.family.metric s).inner x v v) (Iic 0) := by
-  have h := tensorEval_contOn (pinchSecFamilyContinuousOnSet S hS c) x v v
+  have h := tensor0SFamilyContinuousOnSet.continuousOn_eval_vec2
+    (pinchSecFamilyContinuousOnSet S hS c) x v v
   change ContinuousOn
     (fun s => twoTensorSecToFamily (pinchSec S c) s x v v) ancientTimeInterval.carrier at h
   rw [pinchSec_eq S c] at h
