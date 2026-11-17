@@ -50,14 +50,6 @@ def InverseMetricComponentsInFrameTime
       (∑ k : Idx, (G.metric t).inner x (frame i x) (frame k x) * gInv t x k j) =
         (if i = j then 1 else 0)
 
-noncomputable instance tangentSpace_addCommMonoid (x : M) :
-    AddCommMonoid (TangentSpace I x) :=
-  inferInstanceAs (AddCommMonoid E)
-
-noncomputable instance tangentSpace_module (x : M) :
-    Module Real (TangentSpace I x) :=
-  inferInstanceAs (Module Real E)
-
 def inner02
     (g : SmoothRiemannianMetric I M) (x : M)
     (A B : Tensor02At (I := I) x) : Real :=
