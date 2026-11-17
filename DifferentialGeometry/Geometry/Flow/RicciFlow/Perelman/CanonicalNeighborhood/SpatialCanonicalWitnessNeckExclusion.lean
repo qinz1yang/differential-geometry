@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.CapSeparation
+public import DifferentialGeometry.Geometry.Neck.CapSeparation
 
 @[expose] public section
 

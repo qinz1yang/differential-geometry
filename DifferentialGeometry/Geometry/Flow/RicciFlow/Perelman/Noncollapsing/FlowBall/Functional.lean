@@ -4,6 +4,9 @@ public import DifferentialGeometry.Geometry.Metric.PositiveApproximation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Curvature.ScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Cutoff.Functional
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Scale.Collapse
+public import DifferentialGeometry.Analysis.Sobolev.Energy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Estimate
+public import Mathlib.Algebra.Ring.IsFormallyReal
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs
@@ -181,7 +184,7 @@ theorem flowball_wform
     have hs := scalar_le_of_rm (I := I) (M := M) B hB htime hx
     simpa only [R, show Module.finrank ℝ (TangentSpace I x) =
       Module.finrank ℝ E from rfl] using hs
-  have hw := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.exists_cutoff_wform
+  have hw := DifferentialGeometry.Analysis.Sobolev.exists_cutoff_wform
     (I := I) (M := M) (S.base.metric time) B.center B.radius_pos
     (R := R) hRcont (tau := B.radius ^ 2)
     (K := (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt (1 / B.radius ^ 4))

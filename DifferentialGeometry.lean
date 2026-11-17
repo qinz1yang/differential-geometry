@@ -20371,6 +20371,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.Path
 public import DifferentialGeometry.Geometry.Metric.Distance.PathBound
 public import DifferentialGeometry.Geometry.Metric.Distance.PathLength
 public import DifferentialGeometry.Geometry.Metric.Distance.PointSelection
+public import DifferentialGeometry.Geometry.Metric.Distance.PointwiseComparison
 public import DifferentialGeometry.Geometry.Metric.Distance.ProperEscape
 public import DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff
 public import DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff.ChartLipschitz
@@ -21767,6 +21768,7 @@ public import DifferentialGeometry.Geometry.Neck.CrossSectionGraph
 public import DifferentialGeometry.Geometry.Neck.CrossSectionStrip
 public import DifferentialGeometry.Geometry.Neck.CurvatureExpression
 public import DifferentialGeometry.Geometry.Neck.CurveLength
+public import DifferentialGeometry.Geometry.Neck.CutCore
 public import DifferentialGeometry.Geometry.Neck.CylinderAffine
 public import DifferentialGeometry.Geometry.Neck.CylinderAxialDistance
 public import DifferentialGeometry.Geometry.Neck.CylinderBallCapture

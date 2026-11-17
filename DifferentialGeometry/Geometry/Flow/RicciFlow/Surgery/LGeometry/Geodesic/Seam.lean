@@ -143,36 +143,6 @@ theorem IsLRegularizedGeodesicOn.union_Ioo_of_continuousAt
 
 end Geodesic
 
-section OneSided
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-  {F G N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace G]
-  {J : ModelWithCorners ℝ F G} [TopologicalSpace N] [ChartedSpace G N]
-
-theorem mfderivWithin_Ici_eq_of_eqOn_comp {f : M → N} {γ : ℝ → M} {α : ℝ → N} {s c : ℝ}
-    (hsc : s < c) (hf : MDifferentiableAt I J f (γ s)) (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ s)
-    (heq : EqOn (f ∘ γ) α (Icc s c)) :
-    MDifferentiableWithinAt 𝓘(ℝ, ℝ) J α (Ici s) s ∧
-      mfderivWithin 𝓘(ℝ, ℝ) J α (Ici s) s 1 = mfderiv I J f (γ s) (lVelocity (I := I) γ s) := by
-  change MDifferentiableWithinAt 𝓘(ℝ, ℝ) J α (Ici s) s ∧
-    mfderivWithin 𝓘(ℝ, ℝ) J α (Ici s) s (1 : ℝ) =
-      mfderiv I J f (γ s) (mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ))
-  exact DifferentialGeometry.Geometry.mfderivWithin_Ici_eq_of_eqOn_comp hsc hf hγ heq
-
-theorem mfderivWithin_Iic_eq_of_eqOn_comp {f : M → N} {γ : ℝ → M} {α : ℝ → N} {s c : ℝ}
-    (hcs : c < s) (hf : MDifferentiableAt I J f (γ s)) (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ s)
-    (heq : EqOn (f ∘ γ) α (Icc c s)) :
-    MDifferentiableWithinAt 𝓘(ℝ, ℝ) J α (Iic s) s ∧
-      mfderivWithin 𝓘(ℝ, ℝ) J α (Iic s) s 1 = mfderiv I J f (γ s) (lVelocity (I := I) γ s) := by
-  change MDifferentiableWithinAt 𝓘(ℝ, ℝ) J α (Iic s) s ∧
-    mfderivWithin 𝓘(ℝ, ℝ) J α (Iic s) s (1 : ℝ) =
-      mfderiv I J f (γ s) (mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ))
-  exact DifferentialGeometry.Geometry.mfderivWithin_Iic_eq_of_eqOn_comp hcs hf hγ heq
-
-end OneSided
-
 end DifferentialGeometry.RicciFlow.Perelman
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
@@ -693,9 +663,9 @@ private theorem exists_seam_mfderivWithin_of_regularizedCost_eq
     dsimp only at h
     rwa [W.regularizedStageStart_succ_eq, W.regularizedStageEnd_succ_eq] at h
   exact ⟨W, γ, heqo ⟨le_rfl, hwb.le⟩,
-    mfderivWithin_Ici_eq_of_eqOn_comp hwb
+    DifferentialGeometry.Geometry.mfderivWithin_Ici_eq_of_eqOn_comp hwb
       ((W.localDiffeomorph _ _).mdifferentiableAt (by simp)) hmd heqo,
-    mfderivWithin_Iic_eq_of_eqOn_comp haw
+    DifferentialGeometry.Geometry.mfderivWithin_Iic_eq_of_eqOn_comp haw
       ((W.localDiffeomorph _ _).mdifferentiableAt (by simp)) hmd heqn⟩
 
 theorem mfderiv_mfderivWithin_Ici_eq_mfderivWithin_Iic_of_regularizedCost_eq

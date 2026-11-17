@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Predicates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FlowBall.Functional
+public import DifferentialGeometry.Analysis.Sobolev.Energy
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs
 import all Mathlib.Algebra.Group.Semigroup
@@ -299,7 +300,7 @@ theorem flowball_wform_of_scalar_controlled
     have hs := hB x hx
     change B.radius ^ 2 * R x ≤ 1 at hs
     exact (le_div_iff₀ (sq_pos_of_pos B.radius_pos)).2 (by nlinarith)
-  have hw := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.exists_cutoff_wform
+  have hw := DifferentialGeometry.Analysis.Sobolev.exists_cutoff_wform
     (I := I) (M := M) (S.base.metric time) B.center B.radius_pos
     (R := R) hRcont (tau := B.radius ^ 2)
     (K := 1 / B.radius ^ 2)
