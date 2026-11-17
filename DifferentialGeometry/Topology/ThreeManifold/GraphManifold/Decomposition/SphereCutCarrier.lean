@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryQuotientAtlas
+public import DifferentialGeometry.Topology.Manifold.PartialAtlas
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
 public import DifferentialGeometry.Topology.LoopSpace.FamilySphere
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -1205,7 +1206,7 @@ theorem sphereCutPatch_compatible (c : SphereCutSignedCollars W)
           intro p hp
           exact (sphereCutAmbientPatch c hs hd).left_inv hp.1
       | some a =>
-          have h := contMDiffOn_surgeryLiftedTransition
+          have h := contMDiffOn_trans_lift
             (Diffeomorph.refl W.model W.Carrier ∞)
             (uliftDiffeomorph.{u, u} sphereHalfCollarModel
               (ClosureSphere.{u} × EuclideanHalfSpace 1)).symm
@@ -1216,7 +1217,7 @@ theorem sphereCutPatch_compatible (c : SphereCutSignedCollars W)
   | some a =>
       cases j with
       | none =>
-          have h := contMDiffOn_surgeryLiftedTransition
+          have h := contMDiffOn_trans_lift
             (uliftDiffeomorph.{u, u} sphereHalfCollarModel
               (ClosureSphere.{u} × EuclideanHalfSpace 1)).symm
             (Diffeomorph.refl W.model W.Carrier ∞)
@@ -1225,7 +1226,7 @@ theorem sphereCutPatch_compatible (c : SphereCutSignedCollars W)
             (sphereCutAmbient_to_half_smooth c hs hd a.1 a.2)
           simpa [sphereCutPatch] using h
       | some a' =>
-          exact contMDiffOn_surgeryLiftedTransition
+          exact contMDiffOn_trans_lift
             (uliftDiffeomorph.{u, u} sphereHalfCollarModel
               (ClosureSphere.{u} × EuclideanHalfSpace 1)).symm
             (uliftDiffeomorph.{u, u} sphereHalfCollarModel

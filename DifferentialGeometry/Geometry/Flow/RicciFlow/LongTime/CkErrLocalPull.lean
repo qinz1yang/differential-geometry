@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrNaturality
 public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
 public import DifferentialGeometry.Geometry.Metric.Gluing
+public import DifferentialGeometry.Geometry.Hyperbolic.CkError
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Module.Pi
 import all Mathlib.Algebra.Ring.Defs
@@ -29,34 +30,5 @@ open Set Filter TopologicalSpace Manifold
 open scoped Manifold ContDiff Topology
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
-
-theorem ckErr_localPull (H : FiniteVolumeHyperbolicModel.{u}) {N M' : Type u}
-    [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
-    [T2Space N] [TopologicalSpace M'] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M']
-    [IsManifold (𝓡 3) ∞ M']
-    (m : SmoothRiemannianMetric (𝓡 3) M') (ψ : N → M') (hψ : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ ψ)
-    (hψs : ContMDiff (𝓡 3) (𝓡 3) ∞ ψ) (φ : H.Carrier → N) (W : Opens H.Carrier)
-    (hφ : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ W) (c : ℝ) (j : ℕ) (p : H.Carrier) (hp : p ∈ W) :
-    Geometry.Hyperbolic.ckErr H (localPullMetric (I := 𝓡 3) (J := 𝓡 3) m ψ hψ) c φ j p =
-      Geometry.Hyperbolic.ckErr H m c (fun z => ψ (φ z)) j p := by
-  have hinf : (∞ : WithTop ℕ∞) ≠ 0 := by decide
-  change Geometry.Hyperbolic.ckErr H _ c φ j p = Geometry.Hyperbolic.ckErr H m c _ j p
-  unfold Geometry.Hyperbolic.ckErr
-  congr 1
-  refine iteratedMetricCovariantDerivative_congr_open H.metric _ _ W.isOpen ?_ j p hp
-  intro q hq
-  have key : localPullInner (I := 𝓡 3) (localPullMetric (I := 𝓡 3) (J := 𝓡 3) m ψ hψ) φ q =
-      localPullInner (I := 𝓡 3) m (fun z => ψ (φ z)) q := by
-    ext v w
-    rw [localPullInner_apply, localPullInner_apply, localPullMetric_inner]
-    have hφq : MDifferentiableAt (𝓡 3) (𝓡 3) φ q :=
-      (hφ.contMDiffAt (W.isOpen.mem_nhds hq)).mdifferentiableAt hinf
-    have hcomp : ∀ a : TangentSpace (𝓡 3) q,
-        mfderiv (𝓡 3) (𝓡 3) (fun z => ψ (φ z)) q a =
-          mfderiv (𝓡 3) (𝓡 3) ψ (φ q) (mfderiv (𝓡 3) (𝓡 3) φ q a) := fun a =>
-      mfderiv_comp_apply (I := 𝓡 3) (I' := 𝓡 3) (I'' := 𝓡 3) q
-        ((hψs (φ q)).mdifferentiableAt hinf) hφq (v := a)
-    rw [hcomp v, hcomp w]
-  rw [key]
 
 end DifferentialGeometry.RicciFlow.LongTime

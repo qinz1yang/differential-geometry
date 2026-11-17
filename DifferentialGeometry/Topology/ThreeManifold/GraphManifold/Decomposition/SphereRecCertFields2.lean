@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCertFields1
+public import DifferentialGeometry.Topology.Manifold.PartialAtlas
+public import DifferentialGeometry.Topology.Subtype
 import all Mathlib.Geometry.Manifold.Immersion
 
 @[expose] public section
@@ -23,21 +25,6 @@ local instance closedCellDiskChartedSpaceArcLoop : ChartedSpace (EuclideanHalfSp
 local instance closedCellDiskIsManifoldArcLoop : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
-theorem subtypeRestr_mem_maximalAtlas_of_mem_maximalAtlas {H M : Type*} [TopologicalSpace H]
-    [TopologicalSpace M] [ChartedSpace H M] {G : StructureGroupoid H} [HasGroupoid M G]
-    [ClosedUnderRestriction G] {e : OpenPartialHomeomorph M H} (he : e ∈ G.maximalAtlas M)
-    {s : TopologicalSpace.Opens M} (hs : Nonempty s) : e.subtypeRestr hs ∈ G.maximalAtlas s := by
-  intro e' he'
-  obtain ⟨x, this⟩ := TopologicalSpace.Opens.chart_eq hs he'
-  rw [this]
-  exact ⟨G.mem_of_eqOnSource (closedUnderRestriction'
-      (G.compatible_of_mem_maximalAtlas he (G.chart_mem_maximalAtlas (x : M)))
-      (e.isOpen_inter_preimage_symm s.2)) (e.subtypeRestr_symm_trans_subtypeRestr hs _),
-    G.mem_of_eqOnSource (closedUnderRestriction'
-      (G.compatible_of_mem_maximalAtlas (G.chart_mem_maximalAtlas (x : M)) he)
-      ((chartAt H (x : M)).isOpen_inter_preimage_symm s.2))
-      ((chartAt H (x : M)).subtypeRestr_symm_trans_subtypeRestr hs e)⟩
-
 theorem isSmoothEmbedding_codRestrict_opens {E F H G M N : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H]
     [TopologicalSpace G] [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N]
@@ -55,7 +42,7 @@ theorem isSmoothEmbedding_codRestrict_opens {E F H G M N : Type*} [NormedAddComm
     (h.codChart.subtypeRestr hne) h.mem_domChart_source ?_ h.domChart_mem_maximalAtlas ?_ ?_
   · rw [OpenPartialHomeomorph.subtypeRestr_source]
     exact h.mem_codChart_source
-  · exact subtypeRestr_mem_maximalAtlas_of_mem_maximalAtlas h.codChart_mem_maximalAtlas hne
+  · exact DifferentialGeometry.Topology.Manifold.subtypeRestr_mem_maximalAtlas_of_mem_maximalAtlas h.codChart_mem_maximalAtlas hne
   · intro z hz
     exact h.writtenInCharts hz
 
@@ -317,7 +304,11 @@ theorem cc_arcAnnulus_injective (j : Fin (Nat.card {j // D.ccA c X DQ i j})) :
 
 theorem cc_arcAnnulus_range (j : Fin (Nat.card {j // D.ccA c X DQ i j})) :
     range (D.ccArcAnnulus c X DQ i j) = D.ccArcFace c X DQ i j := by
-  rw [range_eq_preimage_val (g₀ := X.transport ∘ D.arcAnnulus (ccEquiv _ j).1) fun q => rfl,
+  let g : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 × Icc (0 : ℝ) 1) →
+      {x : X.Q.Carrier // x ∈ DQ.piece i} := D.ccArcAnnulus c X DQ i j
+  change range g = D.ccArcFace c X DQ i j
+  rw [range_eq_preimage_val (g := g)
+      (g₀ := X.transport ∘ D.arcAnnulus (ccEquiv _ j).1) fun q => rfl,
     range_comp, D.arcAnnulus_range]
   rfl
 
@@ -557,7 +548,11 @@ theorem cc_endDisk_rim (h : Fin (Nat.card {h // D.ccH c X DQ i h})) (b : Bool) :
         X.transport '' D.arcFace (D.handleArc (ccEquiv _ h).1 b) := by
     rw [← X.transport_image_inter (D.endDisk_subset_compl _ _)
       (arcFace_subset_compl (ccA_handleArc (ccEquiv _ h).2 b)), ← D.endDisk_rim, image_image]
-  rw [image_eq_preimage_val (g₀ := fun x : ClosedCell 2 =>
+  let g : ClosedCell 2 → {x : X.Q.Carrier // x ∈ DQ.piece i} :=
+    fun x => (D.ccHandle c X DQ i h).map (x, iccEnd b)
+  change g '' diskRim =
+    (D.ccHandle c X DQ i h).endDisk b ∩ D.ccArcFace c X DQ i (D.ccHandleArc c X DQ i h b)
+  rw [image_eq_preimage_val (g := g) (g₀ := fun x : ClosedCell 2 =>
       X.transport ((D.handle (ccEquiv _ h).1).map (x, iccEnd b))) (fun x => rfl),
     endDisk_ccHandle, ccArcFace, ccEquiv_ccHandleArc, h2]
   rfl
@@ -595,8 +590,13 @@ theorem cc_arcAnnulus_end (j : Fin (Nat.card {j // D.ccA c X DQ i j})) (e : Bool
         (X.transport ∘ D.arcAnnulus (ccEquiv _ j).1) '' {q | q.2 = iccEnd e} := by
     rw [← X.transport_image_inter (D.endDisk_subset_compl _ _)
       (arcFace_subset_compl (ccEquiv _ j).2), D.arcAnnulus_end, image_comp]
+  let g : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 × Icc (0 : ℝ) 1) →
+      {x : X.Q.Carrier // x ∈ DQ.piece i} := D.ccArcAnnulus c X DQ i j
+  change (D.ccHandle c X DQ i (D.ccArcEnd c X DQ i j e).1).endDisk (D.ccArcEnd c X DQ i j e).2 ∩
+        D.ccArcFace c X DQ i j = g '' {q | q.2 = iccEnd e}
   rw [endDisk_ccHandle, ccEquiv_ccArcEnd_fst, ccArcFace,
-    image_eq_preimage_val (g₀ := X.transport ∘ D.arcAnnulus (ccEquiv _ j).1) (fun q => rfl), ← h2]
+    image_eq_preimage_val (g := g) (g₀ := X.transport ∘ D.arcAnnulus (ccEquiv _ j).1)
+      (fun q => rfl), ← h2]
   rfl
 
 end DecompositionCertificate

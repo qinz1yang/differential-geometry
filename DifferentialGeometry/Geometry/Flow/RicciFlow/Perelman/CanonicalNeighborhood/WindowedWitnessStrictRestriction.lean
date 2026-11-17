@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedWitnessRestriction
+public import DifferentialGeometry.Geometry.Neck.PartialDiffeomorphTransport
 
 @[expose] public section
 
@@ -106,27 +107,6 @@ theorem orientedWitness_exists_strict_of_lt
 section RestrictOpen
 
 omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.trans_subtypeVal_symm_source {N : Type*} [TopologicalSpace N]
-    [ChartedSpace ThreeSpace N] (U : TopologicalSpace.Opens M) (x : U)
-    (Φ : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞) :
-    (Φ.trans (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
-      (I := Topology.Manifold.ThreeSpaceModel) U ⟨x⟩).symm).source = Φ.source ∩ Φ ⁻¹' (U : Set M) := by
-  rw [PartialDiffeomorph.trans_source]
-  change Φ.source ∩ Φ ⁻¹' (U.openPartialHomeomorphSubtypeCoe ⟨x⟩).target = _
-  rw [U.openPartialHomeomorphSubtypeCoe_target]
-
-omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.trans_subtypeVal_symm_coe {N : Type*} [TopologicalSpace N]
-    [ChartedSpace ThreeSpace N] (U : TopologicalSpace.Opens M) (x : U)
-    (Φ : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞) {y : N} (hy : Φ y ∈ (U : Set M)) :
-    ((Φ.trans (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
-      (I := Topology.Manifold.ThreeSpaceModel) U ⟨x⟩).symm) y : M) = Φ y := by
-  rw [PartialDiffeomorph.trans_apply]
-  apply (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := Topology.Manifold.ThreeSpaceModel) U ⟨x⟩).right_inv'
-  change Φ y ∈ (U.openPartialHomeomorphSubtypeCoe ⟨x⟩).target
-  rwa [U.openPartialHomeomorphSubtypeCoe_target]
-
-omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] in
 private theorem _root_.DifferentialGeometry.Geometry.Neck.mfderiv_eq_of_coe_eqOn {N : Type*} [TopologicalSpace N]
     [ChartedSpace ThreeSpace N] {U : TopologicalSpace.Opens M}
     (F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N U ∞) (Φ : N → M)
@@ -136,20 +116,6 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.mfderiv_eq_of_coe_eqOn
     Filter.eventuallyEq_of_mem (F.open_source.mem_nhds hy) hF
   exact (DifferentialGeometry.mfderiv_subtypeVal_comp (I := Topology.Manifold.ThreeSpaceModel) (J := Topology.Manifold.ThreeSpaceModel) F y).symm.trans
     hlocal.mfderiv_eq
-
-omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.trans_subtypeVal_symm_mfderiv {N : Type*} [TopologicalSpace N]
-    [ChartedSpace ThreeSpace N] (U : TopologicalSpace.Opens M) (x : U)
-    (Φ : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞) {y : N}
-    (hy : y ∈ (Φ.trans (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
-      (I := Topology.Manifold.ThreeSpaceModel) U ⟨x⟩).symm).source) :
-    mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Φ.trans (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
-      (I := Topology.Manifold.ThreeSpaceModel) U ⟨x⟩).symm) y = mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y := by
-  exact mfderiv_eq_of_coe_eqOn
-    (Φ.trans (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
-      (I := Topology.Manifold.ThreeSpaceModel) U ⟨x⟩).symm) (Φ : N → M)
-    (fun z hz => trans_subtypeVal_symm_coe U x Φ (y := z)
-      ((trans_subtypeVal_symm_source U x Φ).le hz).2) hy
 
 omit [T2Space M] in
 private theorem _root_.DifferentialGeometry.Geometry.Neck.trans_subtypeVal_symm_preservesTangentOrientationAt

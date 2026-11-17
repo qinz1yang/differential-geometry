@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJet
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJetCongruence
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
@@ -474,5 +475,33 @@ theorem iteratedMetricCovariantDerivative_eq_of_chart_jet (G : SmoothRiemannianM
   · exact hk0
   · exact hk1
   · exact hk2
+
+omit [CompleteSpace E] [T2Space M] in
+theorem iteratedMetricCovariantDerivative_congr_open [I.Boundaryless]
+    (g : SmoothRiemannianMetric I M) {s : ℕ}
+    (A B : (x : M) → Tensor0SSpace s I x) {V : Set M} (hV : IsOpen V)
+    (hAB : ∀ x ∈ V, A x = B x) (k : ℕ) :
+    ∀ x ∈ V, iteratedMetricCovariantDerivative g s A k x =
+      iteratedMetricCovariantDerivative g s B k x := by
+  induction k with
+  | zero => exact hAB
+  | succ k ih =>
+    intro x hx
+    change metricCovariantDerivative g (s + k) (iteratedMetricCovariantDerivative g s A k) x =
+      metricCovariantDerivative g (s + k) (iteratedMetricCovariantDerivative g s B k) x
+    apply metricCovariantDerivative_eq_of_coordinate_one_jet
+    · rw [ModelWithCorners.range_eq_univ]; exact univ_mem
+    · intro j _
+      have hev : tensor0SModelInChart (s + k) x (iteratedMetricCovariantDerivative g s A k)
+          =ᶠ[𝓝 (extChartAt I x x)]
+          tensor0SModelInChart (s + k) x (iteratedMetricCovariantDerivative g s B k) := by
+        have hc : ContinuousAt (extChartAt I x).symm (extChartAt I x x) :=
+          continuousAt_extChartAt_symm x
+        have hmem : V ∈ 𝓝 ((extChartAt I x).symm (extChartAt I x x)) := by
+          rw [extChartAt_to_inv]; exact hV.mem_nhds hx
+        filter_upwards [hc hmem] with y hy
+        simp only [tensor0SModelInChart]
+        rw [ih _ hy]
+      exact hev.iteratedFDeriv ℝ j |>.eq_of_nhds
 
 end DifferentialGeometry.Geometry.Connection

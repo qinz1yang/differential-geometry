@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrNaturality
+public import DifferentialGeometry.Geometry.Hyperbolic.IsometrySmooth
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Comparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IdGerm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalFlowPkg

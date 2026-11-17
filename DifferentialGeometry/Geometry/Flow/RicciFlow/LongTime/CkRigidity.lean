@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrNaturality
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RiemannianEDistIsometry
+public import DifferentialGeometry.Geometry.Hyperbolic.CkError
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Inverse
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Defs
@@ -51,15 +53,6 @@ theorem CkCloseInAtlas_congr {M : Type u} [TopologicalSpace M]
     rw [hEq hy]
   rw [← (hev.iteratedFDeriv ℝ j).eq_of_nhds]
   exact h2 j hj
-
-theorem invFunOn_comp_isometry {X Y : Type u} [Nonempty X] (e : X ≃ Y) (U : Set X) (f : X → Y)
-    (hinj : InjOn f U) {p : X} (hp : p ∈ (fun q => e.symm (f q)) '' U) :
-    Function.invFunOn f U (e p) = Function.invFunOn (fun q => e.symm (f q)) U p := by
-  obtain ⟨hxU, hxeq⟩ := Function.invFunOn_pos hp
-  have hfx : f (Function.invFunOn (fun q => e.symm (f q)) U p) = e p :=
-    (Equiv.symm_apply_eq e).1 hxeq
-  have hy := Function.invFunOn_pos (b := e p) ⟨_, hxU, hfx⟩
-  exact hinj hy.1 hxU (hy.2.trans hfx.symm)
 
 theorem of_single
     (hSM : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier)
@@ -123,7 +116,7 @@ theorem of_single
     (fun p hp => (hd p).symm ▸ hclose p hp)
   have hinv : EqOn (fun p => Function.invFunOn f U (e p))
       (Function.invFunOn (fun q => e.symm (f q)) U) O := fun p hp =>
-    invFunOn_comp_isometry e U f hinj (h3 hp)
+    invFunOn_comp_equiv e U f hinj (h3 hp)
   refine ⟨h1, h2, ?_, h4.congr fun p hp => hinv hp, fun p hp => by
       have h := hinv hp
       dsimp only at h

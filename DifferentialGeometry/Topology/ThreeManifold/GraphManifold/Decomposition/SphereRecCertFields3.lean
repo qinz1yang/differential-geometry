@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProduct
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCertFields2
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateRim
+public import DifferentialGeometry.Topology.Subtype
 
 @[expose] public section
 
@@ -291,10 +292,14 @@ theorem cc_rim_label (h : Fin (Nat.card {h // D.ccH c X DQ i h})) (b : Bool) :
       (fun x : ClosedCell 2 => (D.ccHandle c X DQ i h).map (x, iccEnd b)) '' diskRim := by
   have hsrc : ∀ p ∈ {p : Circle × (ℝ × ℝ) | p.2 = (0, 0)}, p ∈ (D.rimChart (ccEquiv _ h).1 b).source :=
     fun p hp => (D.rim_source _ b).mpr (by rw [hp]; simp [rimBox])
+  let g : ClosedCell 2 → {x : X.Q.Carrier // x ∈ DQ.piece i} :=
+    fun x => (D.ccHandle c X DQ i h).map (x, iccEnd b)
   rw [image_eq_preimage_val_on (g₀ := fun p => X.transport (D.rimChart (ccEquiv _ h).1 b p))
-      fun p hp => ccRimChart_val h b (hsrc p hp),
-    image_eq_preimage_val (g₀ := fun x : ClosedCell 2 =>
-      X.transport ((D.handle (ccEquiv _ h).1).map (x, iccEnd b))) fun x => rfl]
+      fun p hp => ccRimChart_val h b (hsrc p hp)]
+  change Subtype.val ⁻¹' ((fun p => X.transport (D.rimChart (ccEquiv _ h).1 b p)) ''
+      {p | p.2 = (0, 0)}) = g '' diskRim
+  rw [image_eq_preimage_val (g := g) (g₀ := fun x : ClosedCell 2 =>
+      X.transport ((D.handle (ccEquiv _ h).1).map (x, iccEnd b))) (fun x => rfl)]
   have h2 := congrArg (X.transport '' ·) (D.rim_label (ccEquiv _ h).1 b)
   simp only [image_image] at h2
   rw [h2]

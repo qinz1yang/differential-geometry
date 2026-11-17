@@ -61,4 +61,14 @@ theorem invFunOn_eqOn_of_eqOn
     _ = Φ.symm (F x) := congrArg Φ.symm (hEq hx)
 
 end PartialDiffeomorph
+
+theorem invFunOn_comp_equiv {X Y : Type u} [Nonempty X] (e : X ≃ Y) (U : Set X) (f : X → Y)
+    (hinj : InjOn f U) {p : X} (hp : p ∈ (fun q => e.symm (f q)) '' U) :
+    Function.invFunOn f U (e p) = Function.invFunOn (fun q => e.symm (f q)) U p := by
+  obtain ⟨hxU, hxeq⟩ := Function.invFunOn_pos hp
+  have hfx : f (Function.invFunOn (fun q => e.symm (f q)) U p) = e p :=
+    (Equiv.symm_apply_eq e).1 hxeq
+  have hy := Function.invFunOn_pos (b := e p) ⟨_, hxU, hfx⟩
+  exact hinj hy.1 hxU (hy.2.trans hfx.symm)
+
 end DifferentialGeometry

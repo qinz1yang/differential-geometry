@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.Gluing.OpenCoverAtlas
+public import DifferentialGeometry.Topology.Manifold.PartialAtlas
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryTransitions
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -22,43 +23,7 @@ attribute [local instance] uliftChartedSpace isManifold_ulift
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-section LiftTransitions
 
-variable {E F H K M N M' N' Q : Type*}
-  [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
-  [TopologicalSpace H] [TopologicalSpace K]
-  [TopologicalSpace M] [TopologicalSpace N] [TopologicalSpace M']
-  [TopologicalSpace N'] [TopologicalSpace Q]
-  [ChartedSpace H M] [ChartedSpace K N] [ChartedSpace H M'] [ChartedSpace K N']
-  {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F K}
-
-theorem contMDiffOn_surgeryLiftedTransition
-    (a : M' ≃ₘ⟮I, I⟯ M) (b : N' ≃ₘ⟮J, J⟯ N)
-    (e : OpenPartialHomeomorph M Q) (f : OpenPartialHomeomorph N Q)
-    (hf : ContMDiffOn I J ∞ (e.trans f.symm) (e.trans f.symm).source)
-    (hb : ContMDiffOn J I ∞ (f.trans e.symm) (f.trans e.symm).source) :
-    ContMDiffOn I J ∞
-      ((a.toHomeomorph.toOpenPartialHomeomorph.trans e).trans
-        (b.toHomeomorph.toOpenPartialHomeomorph.trans f).symm)
-      ((a.toHomeomorph.toOpenPartialHomeomorph.trans e).trans
-        (b.toHomeomorph.toOpenPartialHomeomorph.trans f).symm).source := by
-  let t : PartialDiffeomorph I J M N ∞ :=
-    { toPartialEquiv := (e.trans f.symm).toPartialEquiv
-      open_source := (e.trans f.symm).open_source
-      open_target := (e.trans f.symm).open_target
-      contMDiffOn_toFun := hf
-      contMDiffOn_invFun := hb }
-  have h := ((a.toPartialDiffeomorph.trans t).trans b.symm.toPartialDiffeomorph).contMDiffOn
-  change ContMDiffOn I J ∞
-    ((a.toHomeomorph.toOpenPartialHomeomorph.trans (e.trans f.symm)).trans
-      b.symm.toHomeomorph.toOpenPartialHomeomorph)
-    ((a.toHomeomorph.toOpenPartialHomeomorph.trans (e.trans f.symm)).trans
-      b.symm.toHomeomorph.toOpenPartialHomeomorph).source at h
-  simpa only [OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm,
-    OpenPartialHomeomorph.trans_assoc, Diffeomorph.symm_toHomeomorph,
-    Homeomorph.symm_toOpenPartialHomeomorph] using h
-
-end LiftTransitions
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
@@ -161,14 +126,14 @@ theorem surgeryPatch_compatible (P : TorusPairing C) (D : C.Components) {n : ℕ
     · rcases j with hj | j
       · rcases hj with hj | j
         · exact contMDiffOn_surgerySelfTransition _
-        · have h := contMDiffOn_surgeryLiftedTransition
+        · have h := contMDiffOn_trans_lift
             (Diffeomorph.refl C.model C.Carrier ∞)
             (uliftDiffeomorph.{0, u} signedCollarModel (Torus × ℝ)).symm
             (P.surgeryInteriorPatch D hbound) (P.surgerySignedSeam hd j)
             (P.contMDiffOn_surgeryInteriorPatch_trans_seam_symm D hbound hd j)
             (P.contMDiffOn_surgerySeam_trans_interior_symm D hbound hd j)
           simpa [surgeryPatch] using h
-      · have h := contMDiffOn_surgeryLiftedTransition
+      · have h := contMDiffOn_trans_lift
           (Diffeomorph.refl C.model C.Carrier ∞)
           (uliftDiffeomorph.{0, u} halfCollarModel (Torus × EuclideanHalfSpace 1)).symm
           (P.surgeryInteriorPatch D hbound) (P.surgeryExternalCollar E he j)
@@ -177,7 +142,7 @@ theorem surgeryPatch_compatible (P : TorusPairing C) (D : C.Components) {n : ℕ
         simpa [surgeryPatch] using h
     · rcases j with hj | j
       · rcases hj with hj | j
-        · have h := contMDiffOn_surgeryLiftedTransition
+        · have h := contMDiffOn_trans_lift
             (uliftDiffeomorph.{0, u} signedCollarModel (Torus × ℝ)).symm
             (Diffeomorph.refl C.model C.Carrier ∞)
             (P.surgerySignedSeam hd i) (P.surgeryInteriorPatch D hbound)
@@ -187,7 +152,7 @@ theorem surgeryPatch_compatible (P : TorusPairing C) (D : C.Components) {n : ℕ
         · by_cases hij : i = j
           · subst j
             exact contMDiffOn_surgerySelfTransition _
-          · exact contMDiffOn_surgeryLiftedTransition
+          · exact contMDiffOn_trans_lift
               (uliftDiffeomorph.{0, u} signedCollarModel (Torus × ℝ)).symm
               (uliftDiffeomorph.{0, u} signedCollarModel (Torus × ℝ)).symm
               (P.surgerySignedSeam hd i) (P.surgerySignedSeam hd j)
@@ -195,7 +160,7 @@ theorem surgeryPatch_compatible (P : TorusPairing C) (D : C.Components) {n : ℕ
                 (P.surgerySignedSeam_disjoint hd hij))
               (contMDiffOn_surgeryDisjointTransition _ _
                 (P.surgerySignedSeam_disjoint hd (Ne.symm hij)))
-      · exact contMDiffOn_surgeryLiftedTransition
+      · exact contMDiffOn_trans_lift
           (uliftDiffeomorph.{0, u} signedCollarModel (Torus × ℝ)).symm
           (uliftDiffeomorph.{0, u} halfCollarModel (Torus × EuclideanHalfSpace 1)).symm
           (P.surgerySignedSeam hd i) (P.surgeryExternalCollar E he j)
@@ -205,14 +170,14 @@ theorem surgeryPatch_compatible (P : TorusPairing C) (D : C.Components) {n : ℕ
             (P.surgeryExternalCollar_seam_disjoint E he hd j i))
   · rcases j with hj | j
     · rcases hj with hj | j
-      · have h := contMDiffOn_surgeryLiftedTransition
+      · have h := contMDiffOn_trans_lift
           (uliftDiffeomorph.{0, u} halfCollarModel (Torus × EuclideanHalfSpace 1)).symm
           (Diffeomorph.refl C.model C.Carrier ∞)
           (P.surgeryExternalCollar E he i) (P.surgeryInteriorPatch D hbound)
           (P.contMDiffOn_surgeryExternal_trans_interior_symm D hbound E he i)
           (P.contMDiffOn_surgeryInteriorPatch_trans_external_symm D hbound E he i)
         simpa [surgeryPatch] using h
-      · exact contMDiffOn_surgeryLiftedTransition
+      · exact contMDiffOn_trans_lift
           (uliftDiffeomorph.{0, u} halfCollarModel (Torus × EuclideanHalfSpace 1)).symm
           (uliftDiffeomorph.{0, u} signedCollarModel (Torus × ℝ)).symm
           (P.surgeryExternalCollar E he i) (P.surgerySignedSeam hd j)
@@ -223,7 +188,7 @@ theorem surgeryPatch_compatible (P : TorusPairing C) (D : C.Components) {n : ℕ
     · by_cases hij : i = j
       · subst j
         exact contMDiffOn_surgerySelfTransition _
-      · exact contMDiffOn_surgeryLiftedTransition
+      · exact contMDiffOn_trans_lift
           (uliftDiffeomorph.{0, u} halfCollarModel (Torus × EuclideanHalfSpace 1)).symm
           (uliftDiffeomorph.{0, u} halfCollarModel (Torus × EuclideanHalfSpace 1)).symm
           (P.surgeryExternalCollar E he i) (P.surgeryExternalCollar E he j)

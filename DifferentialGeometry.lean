@@ -18860,6 +18860,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Boundary.Mobius
 public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalRadii
 public import DifferentialGeometry.Geometry.Hyperbolic.Circle
+public import DifferentialGeometry.Geometry.Hyperbolic.CkError
 public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
 public import DifferentialGeometry.Geometry.Hyperbolic.CoordinateIsometries
 public import DifferentialGeometry.Geometry.Hyperbolic.CoreInterior
@@ -21727,6 +21728,7 @@ public import DifferentialGeometry.Geometry.Neck.Orientation
 public import DifferentialGeometry.Geometry.Neck.Oscillation
 public import DifferentialGeometry.Geometry.Neck.OverlapBand
 public import DifferentialGeometry.Geometry.Neck.OverlapOrientation
+public import DifferentialGeometry.Geometry.Neck.PartialDiffeomorphTransport
 public import DifferentialGeometry.Geometry.Neck.PointedNormalizedDetection
 public import DifferentialGeometry.Geometry.Neck.PointwiseChart
 public import DifferentialGeometry.Geometry.Neck.PointwiseMetric

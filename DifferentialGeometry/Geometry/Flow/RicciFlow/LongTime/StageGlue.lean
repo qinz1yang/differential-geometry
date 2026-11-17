@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrLocalPull
+public import DifferentialGeometry.Geometry.Hyperbolic.CkError
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LiftBridge
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.Injectivity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowBasic
@@ -22,24 +23,6 @@ universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 section Generic
-
-theorem ckErr_congr_open (H : FiniteVolumeHyperbolicModel.{u}) {M' : Type u}
-    [TopologicalSpace M'] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M'] [IsManifold (𝓡 3) ∞ M']
-    (m : SmoothRiemannianMetric (𝓡 3) M') (f f' : H.Carrier → M') (W : Opens H.Carrier)
-    (hff : ∀ q ∈ W, f q = f' q) (c : ℝ) (j : ℕ) (p : H.Carrier) (hp : p ∈ W) :
-    Geometry.Hyperbolic.ckErr H m c f j p = Geometry.Hyperbolic.ckErr H m c f' j p := by
-  unfold Geometry.Hyperbolic.ckErr
-  congr 1
-  refine iteratedMetricCovariantDerivative_congr_open H.metric _ _ W.isOpen ?_ j p hp
-  intro q hq
-  have hev : f =ᶠ[𝓝 q] f' :=
-    Filter.eventually_of_mem (W.isOpen.mem_nhds hq) (fun z hz => hff z hz)
-  have hd : mfderiv (𝓡 3) (𝓡 3) f q = mfderiv (𝓡 3) (𝓡 3) f' q := hev.mfderiv_eq
-  have hq' := hff q hq
-  have key : localPullInner (I := 𝓡 3) m f q = localPullInner (I := 𝓡 3) m f' q := by
-    ext v w
-    rw [localPullInner_apply, localPullInner_apply, hd, hq']
-  rw [key]
 
 theorem injective_mfderiv_of_heq (H : FiniteVolumeHyperbolicModel.{u}) {A B : OrientedThreeStage.{u}}
     (e : A = B) (W : Opens H.Carrier) {N : Type u} [TopologicalSpace N]

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SharpEvent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageGlue
+public import DifferentialGeometry.Geometry.Hyperbolic.CkError
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeakBootstrap
 
 @[expose] public section

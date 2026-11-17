@@ -6,11 +6,13 @@ Authors: DifferentialGeometry contributors
 module
 
 public import Mathlib.Geometry.Manifold.HasGroupoid
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 
 open Set Topology
-open scoped Manifold
+open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.Manifold
 
@@ -156,5 +158,53 @@ def ofChartedSpace (G : StructureGroupoid H) [ChartedSpace H X] [HasGroupoid X G
   compatible _ he _ he' := HasGroupoid.compatible he he'
 
 end AtlasOn
+
+theorem subtypeRestr_mem_maximalAtlas_of_mem_maximalAtlas {H M : Type*} [TopologicalSpace H]
+    [TopologicalSpace M] [ChartedSpace H M] {G : StructureGroupoid H} [HasGroupoid M G]
+    [ClosedUnderRestriction G] {e : OpenPartialHomeomorph M H} (he : e ∈ G.maximalAtlas M)
+    {s : TopologicalSpace.Opens M} (hs : Nonempty s) : e.subtypeRestr hs ∈ G.maximalAtlas s := by
+  intro e' he'
+  obtain ⟨x, this⟩ := TopologicalSpace.Opens.chart_eq hs he'
+  rw [this]
+  exact ⟨G.mem_of_eqOnSource (closedUnderRestriction'
+      (G.compatible_of_mem_maximalAtlas he (G.chart_mem_maximalAtlas (x : M)))
+      (e.isOpen_inter_preimage_symm s.2)) (e.subtypeRestr_symm_trans_subtypeRestr hs _),
+    G.mem_of_eqOnSource (closedUnderRestriction'
+      (G.compatible_of_mem_maximalAtlas (G.chart_mem_maximalAtlas (x : M)) he)
+      ((chartAt H (x : M)).isOpen_inter_preimage_symm s.2))
+      ((chartAt H (x : M)).subtypeRestr_symm_trans_subtypeRestr hs e)⟩
+
+theorem contMDiffOn_trans_lift
+    {E F H K M N M' N' Q : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [TopologicalSpace H] [TopologicalSpace K]
+    [TopologicalSpace M] [TopologicalSpace N] [TopologicalSpace M']
+    [TopologicalSpace N'] [TopologicalSpace Q]
+    [ChartedSpace H M] [ChartedSpace K N] [ChartedSpace H M'] [ChartedSpace K N']
+    {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F K}
+    (a : M' ≃ₘ⟮I, I⟯ M) (b : N' ≃ₘ⟮J, J⟯ N)
+    (e : OpenPartialHomeomorph M Q) (f : OpenPartialHomeomorph N Q)
+    (hf : ContMDiffOn I J ∞ (e.trans f.symm) (e.trans f.symm).source)
+    (hb : ContMDiffOn J I ∞ (f.trans e.symm) (f.trans e.symm).source) :
+    ContMDiffOn I J ∞
+      ((a.toHomeomorph.toOpenPartialHomeomorph.trans e).trans
+        (b.toHomeomorph.toOpenPartialHomeomorph.trans f).symm)
+      ((a.toHomeomorph.toOpenPartialHomeomorph.trans e).trans
+        (b.toHomeomorph.toOpenPartialHomeomorph.trans f).symm).source := by
+  let t : _root_.PartialDiffeomorph I J M N ∞ :=
+    { toPartialEquiv := (e.trans f.symm).toPartialEquiv
+      open_source := (e.trans f.symm).open_source
+      open_target := (e.trans f.symm).open_target
+      contMDiffOn_toFun := hf
+      contMDiffOn_invFun := hb }
+  have h := ((a.toPartialDiffeomorph.trans t).trans b.symm.toPartialDiffeomorph).contMDiffOn
+  change ContMDiffOn I J ∞
+    ((a.toHomeomorph.toOpenPartialHomeomorph.trans (e.trans f.symm)).trans
+      b.symm.toHomeomorph.toOpenPartialHomeomorph)
+    ((a.toHomeomorph.toOpenPartialHomeomorph.trans (e.trans f.symm)).trans
+      b.symm.toHomeomorph.toOpenPartialHomeomorph).source at h
+  simpa only [OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm,
+    OpenPartialHomeomorph.trans_assoc, Diffeomorph.symm_toHomeomorph,
+    Homeomorph.symm_toOpenPartialHomeomorph] using h
 
 end DifferentialGeometry.Topology.Manifold

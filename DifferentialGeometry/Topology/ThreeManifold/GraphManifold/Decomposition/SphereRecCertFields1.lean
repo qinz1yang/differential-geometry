@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCertCircleApplications
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCertIndex
+public import DifferentialGeometry.Topology.Subtype
 
 @[expose] public section
 
@@ -23,28 +24,7 @@ local instance closedCellDiskChartedSpaceTrace : ChartedSpace (EuclideanHalfSpac
 local instance closedCellDiskIsManifoldTrace : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
-section Trace
 
-variable {Q : CompactCarrier.{u}} {DQ : Q.Components} {i : Fin DQ.count}
-
-theorem range_eq_preimage_val {α : Type*} {g : α → (DifferentialGeometry.Topology.componentCarrier Q DQ i).Carrier}
-    {g₀ : α → Q.Carrier} (h : ∀ a, (g a).val = g₀ a) :
-    range g = Subtype.val ⁻¹' range g₀ := by
-  ext x
-  constructor
-  · rintro ⟨a, rfl⟩
-    exact ⟨a, (h a).symm⟩
-  · rintro ⟨a, ha⟩
-    exact ⟨a, Subtype.ext ((h a).trans ha)⟩
-
-theorem disjoint_interior_preimage_val {P P' : Set Q.Carrier}
-    (h : Disjoint (interior P) (interior P')) :
-    Disjoint (interior (Subtype.val ⁻¹' P : Set (DifferentialGeometry.Topology.componentCarrier Q DQ i).Carrier))
-      (interior (Subtype.val ⁻¹' P' : Set (DifferentialGeometry.Topology.componentCarrier Q DQ i).Carrier)) := by
-  rw [interior_preimage_val, interior_preimage_val]
-  exact h.preimage _
-
-end Trace
 
 namespace DecompositionCertificate
 
@@ -427,7 +407,7 @@ theorem cc_vertex_disjoint : Pairwise fun k k' : Fin (Nat.card {k // D.ccV c X D
       (interior (D.ccVertex c X DQ i hcap k').image) := by
   intro k k' hkk
   rw [image_ccVertex, image_ccVertex]
-  exact disjoint_interior_preimage_val (X.disjoint_interior_lift (D.ccCapPart_subset_capSet c X _)
+  exact disjoint_interior_preimage_val (U := ⟨DQ.piece i, (DQ.piece i).isOpen⟩) (X.disjoint_interior_lift (D.ccCapPart_subset_capSet c X _)
     (D.ccCapPart_subset_capSet c X _) (D.disjoint_ccCapPart c X (ccEquiv_val_ne hkk))
     (D.vertex_disjoint (ccEquiv_val_ne hkk)))
 
@@ -436,7 +416,7 @@ theorem cc_handle_disjoint : Pairwise fun h h' : Fin (Nat.card {h // D.ccH c X D
       (interior (range (D.ccHandle c X DQ i h').map)) := by
   intro h h' hhh
   rw [ccShape_handle, ccShape_handle]
-  exact disjoint_interior_preimage_val (X.disjoint_interior_lift (empty_subset _) (empty_subset _)
+  exact disjoint_interior_preimage_val (U := ⟨DQ.piece i, (DQ.piece i).isOpen⟩) (X.disjoint_interior_lift (empty_subset _) (empty_subset _)
     (disjoint_empty _) (D.handle_disjoint (ccEquiv_val_ne hhh)))
 
 theorem cc_edgeCircle_disjoint : Pairwise fun e e' : Fin (Nat.card {e // D.ccE c X DQ i e}) =>
@@ -452,7 +432,7 @@ theorem cc_vertex_handle_disjoint (k : Fin (Nat.card {k // D.ccV c X DQ i k}))
     Disjoint (interior (D.ccVertex c X DQ i hcap k).image)
       (interior (range (D.ccHandle c X DQ i h).map)) := by
   rw [image_ccVertex, ccShape_handle]
-  exact disjoint_interior_preimage_val (X.disjoint_interior_lift (D.ccCapPart_subset_capSet c X _)
+  exact disjoint_interior_preimage_val (U := ⟨DQ.piece i, (DQ.piece i).isOpen⟩) (X.disjoint_interior_lift (D.ccCapPart_subset_capSet c X _)
     (empty_subset _) (disjoint_empty _) (D.vertex_handle_disjoint _ _))
 
 theorem cc_edgeCircle_vertex_disjoint (e : Fin (Nat.card {e // D.ccE c X DQ i e}))
@@ -460,7 +440,7 @@ theorem cc_edgeCircle_vertex_disjoint (e : Fin (Nat.card {e // D.ccE c X DQ i e}
     Disjoint (interior (range (D.ccEdgeCircle c X DQ i e).piece.map))
       (interior (D.ccVertex c X DQ i hcap k).image) := by
   rw [image_ccVertex, ccShape_edgeCircle]
-  exact disjoint_interior_preimage_val (X.disjoint_interior_lift (empty_subset _)
+  exact disjoint_interior_preimage_val (U := ⟨DQ.piece i, (DQ.piece i).isOpen⟩) (X.disjoint_interior_lift (empty_subset _)
     (D.ccCapPart_subset_capSet c X _) (empty_disjoint _) (D.edgeCircle_vertex_disjoint _ _))
 
 theorem cc_edgeCircle_handle_disjoint (e : Fin (Nat.card {e // D.ccE c X DQ i e}))
@@ -468,41 +448,31 @@ theorem cc_edgeCircle_handle_disjoint (e : Fin (Nat.card {e // D.ccE c X DQ i e}
     Disjoint (interior (range (D.ccEdgeCircle c X DQ i e).piece.map))
       (interior (range (D.ccHandle c X DQ i h).map)) := by
   rw [ccShape_handle, ccShape_edgeCircle]
-  exact disjoint_interior_preimage_val (X.disjoint_interior_lift (empty_subset _) (empty_subset _)
+  exact disjoint_interior_preimage_val (U := ⟨DQ.piece i, (DQ.piece i).isOpen⟩) (X.disjoint_interior_lift (empty_subset _) (empty_subset _)
     (empty_disjoint _) (D.edgeCircle_handle_disjoint _ _))
 
 theorem cc_circ_vertex_disjoint (k : Fin (Nat.card {k // D.ccV c X DQ i k})) :
     Disjoint (interior (D.ccCirc c X DQ i).region)
       (interior (D.ccVertex c X DQ i hcap k).image) := by
   rw [image_ccVertex, ccShape_region]
-  exact disjoint_interior_preimage_val (X.disjoint_interior_lift (empty_subset _)
+  exact disjoint_interior_preimage_val (U := ⟨DQ.piece i, (DQ.piece i).isOpen⟩) (X.disjoint_interior_lift (empty_subset _)
     (D.ccCapPart_subset_capSet c X _) (empty_disjoint _) (D.circ_vertex_disjoint _))
 
 theorem cc_circ_handle_disjoint (h : Fin (Nat.card {h // D.ccH c X DQ i h})) :
     Disjoint (interior (D.ccCirc c X DQ i).region)
       (interior (range (D.ccHandle c X DQ i h).map)) := by
   rw [ccShape_handle, ccShape_region]
-  exact disjoint_interior_preimage_val (X.disjoint_interior_lift (empty_subset _) (empty_subset _)
+  exact disjoint_interior_preimage_val (U := ⟨DQ.piece i, (DQ.piece i).isOpen⟩) (X.disjoint_interior_lift (empty_subset _) (empty_subset _)
     (empty_disjoint _) (D.circ_handle_disjoint _))
 
 theorem cc_circ_edgeCircle_disjoint (e : Fin (Nat.card {e // D.ccE c X DQ i e})) :
     Disjoint (interior (D.ccCirc c X DQ i).region)
       (interior (range (D.ccEdgeCircle c X DQ i e).piece.map)) := by
   rw [ccShape_edgeCircle, ccShape_region]
-  exact disjoint_interior_preimage_val (X.disjoint_interior_lift (empty_subset _) (empty_subset _)
+  exact disjoint_interior_preimage_val (U := ⟨DQ.piece i, (DQ.piece i).isOpen⟩) (X.disjoint_interior_lift (empty_subset _) (empty_subset _)
     (empty_disjoint _) (D.circ_edgeCircle_disjoint _))
 
 end DecompositionCertificate
-
-theorem image_eq_preimage_val {Q : CompactCarrier.{u}} {DQ : Q.Components} {i : Fin DQ.count}
-    {α : Type*} {g : α → (DifferentialGeometry.Topology.componentCarrier Q DQ i).Carrier} {g₀ : α → Q.Carrier}
-    (h : ∀ a, (g a).val = g₀ a) (A : Set α) : g '' A = Subtype.val ⁻¹' (g₀ '' A) := by
-  ext x
-  constructor
-  · rintro ⟨a, ha, rfl⟩
-    exact ⟨a, ha, (h a).symm⟩
-  · rintro ⟨a, ha, hax⟩
-    exact ⟨a, ha, Subtype.ext ((h a).trans hax)⟩
 
 namespace DecompositionCertificate
 
@@ -548,8 +518,13 @@ theorem cc_vertical_fibre (h' : Fin (Nat.card {h // D.ccH c X DQ i h})) (t : Icc
     (A := {D.circ.proj y}) (fun _ hb' => (mem_singleton_iff.mp hb') ▸ hb1)
   have e3 : (fun x : ClosedCell 2 => (D.ccHandle c X DQ i h').map (x, t)) '' diskRim =
       Subtype.val ⁻¹' (X.transport '' ((fun x : ClosedCell 2 => (D.handle h).map (x, t)) '' diskRim)) := by
-    rw [image_eq_preimage_val (g₀ := fun x : ClosedCell 2 => X.transport ((D.handle h).map (x, t)))
-      (fun x => rfl), image_image]
+    let g : ClosedCell 2 → {x : X.Q.Carrier // x ∈ DQ.piece i} :=
+      fun x => (D.ccHandle c X DQ i h').map (x, t)
+    change g '' diskRim =
+      (Subtype.val : {x : X.Q.Carrier // x ∈ DQ.piece i} → X.Q.Carrier) ⁻¹'
+        (X.transport '' ((fun x : ClosedCell 2 => (D.handle h).map (x, t)) '' diskRim))
+    rw [image_eq_preimage_val (g := g)
+      (g₀ := fun x : ClosedCell 2 => X.transport ((D.handle h).map (x, t))) (fun x => rfl), image_image]
   exact e3.trans ((congrArg (fun A => Subtype.val ⁻¹' (X.transport '' A)) hb).trans
     (e2.symm.trans (congrArg (fun B => Subtype.val '' ((D.ccCirc c X DQ i).proj ⁻¹' B)) e1.symm)))
 
