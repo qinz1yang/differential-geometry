@@ -31627,3 +31627,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
 public import DifferentialGeometry.Analysis.Complex.Derivative
 public import DifferentialGeometry.Analysis.Calculus.Determinant
+public import DifferentialGeometry.Analysis.Real.Periodic
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeComparison
+public import DifferentialGeometry.Topology.Circle.Height

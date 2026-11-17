@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleEverywhere
 public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
 @[expose] public section
 
@@ -28,10 +29,6 @@ theorem one_third_le_integral_sinh_sq : (1 / 3 : ℝ) ≤ ∫ t in (0 : ℝ)..1,
   · intro t ht
     exact pow_le_pow_left₀ ht.1 (Real.self_le_sinh_iff.mpr ht.1) 2
 
-theorem eight_le_twentyFour_mul_integral_sinh_sq :
-    (8 : ℝ) ≤ 24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2 := by
-  linarith [one_third_le_integral_sinh_sq]
-
 section General
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -44,7 +41,7 @@ theorem volume_lower_at_modified_scale_of_pos (g : SmoothRiemannianMetric I M) (
     {w' ρ : ℝ} (hw' : 0 < w') (hρ : 0 < ρ) (hρu : ρ ≤ 2 * firstVolumeScale g p w') :
     0 < w' / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) ∧
       w' / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) ≤ (ballVolume g p ρ).toReal / ρ ^ 3 := by
-  have h8 := eight_le_twentyFour_mul_integral_sinh_sq
+  have h8 := Analysis.Calculus.eight_le_twentyFour_mul_integral_sinh_sq
   have hI : 0 < 24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2 := by linarith
   refine ⟨div_pos hw' hI, ?_⟩
   exact (div_le_div_of_nonneg_left hw'.le (by norm_num) h8).trans

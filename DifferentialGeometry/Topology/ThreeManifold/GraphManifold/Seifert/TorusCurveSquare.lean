@@ -17,17 +17,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 open AnnulusStraightening
 
-theorem isOpen_openSquare : IsOpen Planar.openSquare :=
-  isOpen_Ioo.reProdIm isOpen_Ioo
-
-theorem half_add_mem_openSquare {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) :
-    (1 / 2 : ℂ) + (t : ℂ) * Complex.I ∈ Planar.openSquare := by
-  rw [Planar.mem_openSquare]
-  simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.ofReal_re,
-    Complex.ofReal_im, Complex.I_re, Complex.I_im]
-  norm_num
-  exact ht
-
 theorem exists_square_transport {M : ℂ → ℝ × ℝ} {N : ℝ × ℝ → ℂ} {B : Set (ℝ × ℝ)}
     (hB : IsOpen B) (hBinj : InjOn torusCover B)
     (hM : ContDiffOn ℝ ∞ M Planar.openSquare) (hN : ContDiffOn ℝ ∞ N B)
@@ -53,7 +42,7 @@ theorem exists_square_transport {M : ℂ → ℝ × ℝ} {N : ℝ × ℝ → ℂ
       map_target' := hNB
       left_inv' := hNM
       right_inv' := hMN
-      open_source := isOpen_openSquare
+      open_source := Planar.isOpen_openSquare
       open_target := hB
       continuousOn_toFun := hM.continuousOn
       continuousOn_invFun := hN.continuousOn }
@@ -68,9 +57,9 @@ theorem exists_square_transport {M : ℂ → ℝ × ℝ} {N : ℝ × ℝ → ℂ
     have h1 : M z = M w := hBinj (hMB hz) (hMB hw) hzw
     rw [← hNM z hz, ← hNM w hw, h1]
   have hne : Planar.openSquare.Nonempty :=
-    ⟨_, half_add_mem_openSquare (t := 1 / 2) ⟨by norm_num, by norm_num⟩⟩
+    ⟨_, Planar.half_add_mul_I_mem_openSquare (t := 1 / 2) ⟨by norm_num, by norm_num⟩⟩
   obtain ⟨P, hPs, -, hPf⟩ :=
-    IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn hloc isOpen_openSquare hne hinjE
+    IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn hloc Planar.isOpen_openSquare hne hinjE
   have hPapp (z : ℂ) : P.symm.symm z = E z := congrFun hPf z
   have hDm : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℂ)) 𝓘(ℝ, ℂ) ∞ (fun z : ℝ × ℂ => H z.1 z.2) :=
     hH.contMDiff.comp (contMDiff_fst.prodMk_space contMDiff_snd)
@@ -88,7 +77,7 @@ theorem exists_square_transport {M : ℂ → ℝ × ℝ} {N : ℝ × ℝ → ℂ
   · rintro _ ⟨k, hk, rfl⟩
     rw [hPapp]
     exact ⟨M k, hMB (hKsq hk), rfl⟩
-  · have hw := half_add_mem_openSquare ht
+  · have hw := Planar.half_add_mul_I_mem_openSquare ht
     have h := hΘf 1 _ (show (1 / 2 : ℂ) + (t : ℂ) * Complex.I ∈ P.symm.target by
       rw [show P.symm.target = Planar.openSquare from hPs]
       exact hw)

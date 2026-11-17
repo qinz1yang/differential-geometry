@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Boundary.InteriorCompletion
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalBinding
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryRegionalFamily
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
 @[expose] public section
 
@@ -118,7 +119,7 @@ theorem exists_interior_chartFamily_withCircleAdaptedCentres
   let Aprof : ℝ → ℝ := fun R => (2 : ℝ) ^ (K + 2) * boundaryDerivativeConstant A K (2 * R + 2)
     (w / (2 * (1 + 2 / Λ) ^ 3))
   have hv : 0 < v :=
-    div_pos hw' (lt_of_lt_of_le (by norm_num) eight_le_twentyFour_mul_integral_sinh_sq)
+    div_pos hw' (lt_of_lt_of_le (by norm_num) Analysis.Calculus.eight_le_twentyFour_mul_integral_sinh_sq)
   obtain ⟨b₀, hb₀, hBeta⟩ := hSmall σ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend v hv
     Aprof b hb hbs hbc hbb₁ hsource
   clear hSmall

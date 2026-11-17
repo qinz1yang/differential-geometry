@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.ClosedFamilyOrientation
+public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 
 @[expose] public section
 
@@ -14,75 +15,6 @@ open DifferentialGeometry.Geometry.Riemannian
 open scoped ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry.Collapse
-
-section Abstract
-
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-  [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
-
-theorem firstVolumeScale_lt_iff {g : SmoothRiemannianMetric I M}
-    (hdim : Module.finrank ℝ E = 3) {p : M} {w : ℝ} (hw : 0 < w) (hwc : w < 4 * Real.pi / 3)
-    {c : ℝ} :
-    firstVolumeScale g p w < c ↔
-      ∃ r, 0 < r ∧ r < c ∧ (ballVolume g p r).toReal ≤ w * r ^ 3 := by
-  obtain ⟨hpos, heq, hbefore⟩ := firstVolumeScale_spec g hdim p hw hwc
-  constructor
-  · intro h
-    exact ⟨_, hpos, h, heq.le⟩
-  · rintro ⟨r, hr, hrc, hV⟩
-    by_contra hcon
-    have hcs : c ≤ firstVolumeScale g p w := not_lt.mp hcon
-    exact absurd (hbefore r hr (hrc.trans_le hcs)) (not_lt.mpr hV)
-
-theorem lt_firstVolumeScale_iff {g : SmoothRiemannianMetric I M}
-    (hdim : Module.finrank ℝ E = 3) {p : M} {w : ℝ} (hw : 0 < w) (hwc : w < 4 * Real.pi / 3)
-    {c : ℝ} :
-    c < firstVolumeScale g p w ↔
-      ∀ r, 0 < r → r ≤ c → w * r ^ 3 < (ballVolume g p r).toReal := by
-  obtain ⟨hpos, heq, hbefore⟩ := firstVolumeScale_spec g hdim p hw hwc
-  constructor
-  · intro h r hr hrc
-    exact hbefore r hr (hrc.trans_lt h)
-  · intro h
-    by_contra hcon
-    have hsc : firstVolumeScale g p w ≤ c := not_lt.mp hcon
-    have h2 := h _ hpos hsc
-    rw [heq] at h2
-    exact lt_irrefl _ h2
-
-theorem firstVolumeScale_window_iff {g : SmoothRiemannianMetric I M} (hdim : Module.finrank ℝ E = 3)
-    {p : M} {w w' : ℝ} (hw : 0 < w) (hwc : w < 4 * Real.pi / 3) (hw' : 0 < w')
-    (hw'c : w' < 4 * Real.pi / 3) {ρ : ℝ} :
-    (firstVolumeScale g p w / 2 < ρ ∧ ρ < 2 * firstVolumeScale g p w') ↔
-      ((∃ r, 0 < r ∧ r < 2 * ρ ∧ (ballVolume g p r).toReal ≤ w * r ^ 3) ∧
-        ∀ r, 0 < r → r ≤ ρ / 2 → w' * r ^ 3 < (ballVolume g p r).toReal) := by
-  rw [← firstVolumeScale_lt_iff (g := g) (p := p) (c := 2 * ρ) hdim hw hwc,
-    ← lt_firstVolumeScale_iff (g := g) (p := p) (c := ρ / 2) hdim hw' hw'c]
-  constructor <;> rintro ⟨h1, h2⟩ <;> constructor <;> linarith
-
-theorem firstVolumeScale_window_one_iff {g : SmoothRiemannianMetric I M} (hdim : Module.finrank ℝ E = 3)
-    {p : M} {w w' : ℝ} (hw : 0 < w) (hwc : w < 4 * Real.pi / 3) (hw' : 0 < w')
-    (hw'c : w' < 4 * Real.pi / 3) :
-    (firstVolumeScale g p w / 2 < 1 ∧ 1 < 2 * firstVolumeScale g p w') ↔
-      ((∃ r, 0 < r ∧ r < 2 ∧ (ballVolume g p r).toReal ≤ w * r ^ 3) ∧
-        ∀ r, 0 < r → r ≤ 1 / 2 → w' * r ^ 3 < (ballVolume g p r).toReal) := by
-  have h := firstVolumeScale_window_iff (g := g) (p := p) (ρ := 1) hdim hw hwc hw' hw'c
-  rwa [mul_one] at h
-
-theorem firstVolumeScale_mem_window (g : SmoothRiemannianMetric I M)
-    (hdim : Module.finrank ℝ E = 3) (p : M) {w w' : ℝ} (hw' : 0 < w') (hw'w : w' < w)
-    (hwc : w < 4 * Real.pi / 3) :
-    firstVolumeScale g p w / 2 < firstVolumeScale g p w' ∧
-      firstVolumeScale g p w' < 2 * firstVolumeScale g p w' := by
-  have hw : 0 < w := hw'.trans hw'w
-  have hanti := firstVolumeScale_strictAntiOn g hdim p ⟨hw', hw'w.trans hwc⟩ ⟨hw, hwc⟩ hw'w
-  have hpos := (firstVolumeScale_spec g hdim p hw hwc).1
-  have hpos' := (firstVolumeScale_spec g hdim p hw' (hw'w.trans hwc)).1
-  exact ⟨by linarith, by linarith⟩
-
-end Abstract
 
 section Register
 

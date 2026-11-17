@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeImage
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
 @[expose] public section
 
@@ -31,35 +32,9 @@ theorem eq_of_exp_eq_of_mem {a b : ℝ} (h : exp ((a : ℂ) * I) = exp ((b : ℂ
   rw [hn0] at hre
   simpa using hre
 
-theorem strictAntiOn_Icc_of_hasDerivAt {g : ℝ → ℝ} {a b : ℝ}
-    (h : ∀ s ∈ Icc a b, ∃ D < 0, HasDerivAt g D s) : StrictAntiOn g (Icc a b) := by
-  refine strictAntiOn_of_deriv_neg (convex_Icc a b) (fun s hs => ?_) (fun s hs => ?_)
-  · obtain ⟨D, -, hD⟩ := h s hs
-    exact hD.continuousAt.continuousWithinAt
-  · obtain ⟨D, hDn, hD⟩ := h s (interior_subset hs)
-    rw [hD.deriv]
-    exact hDn
-
-theorem strictMonoOn_Icc_of_hasDerivAt {g : ℝ → ℝ} {a b : ℝ}
-    (h : ∀ s ∈ Icc a b, ∃ D, 0 < D ∧ HasDerivAt g D s) : StrictMonoOn g (Icc a b) := by
-  refine strictMonoOn_of_deriv_pos (convex_Icc a b) (fun s hs => ?_) (fun s hs => ?_)
-  · obtain ⟨D, -, hD⟩ := h s hs
-    exact hD.continuousAt.continuousWithinAt
-  · obtain ⟨D, hDn, hD⟩ := h s (interior_subset hs)
-    rw [hD.deriv]
-    exact hDn
-
 theorem eq_zero_of_strictAntiOn {g : ℝ → ℝ} {t : ℝ}
     (h : ∀ s ∈ Icc (min 0 t) (max 0 t), ∃ D < 0, HasDerivAt g D s) (he : g 0 = g t) : t = 0 := by
-  have hm := strictAntiOn_Icc_of_hasDerivAt h
-  have h0 : (0 : ℝ) ∈ Icc (min 0 t) (max 0 t) := ⟨min_le_left _ _, le_max_left _ _⟩
-  have ht : t ∈ Icc (min 0 t) (max 0 t) := ⟨min_le_right _ _, le_max_right _ _⟩
-  exact (hm.injOn h0 ht he).symm
-
-theorem eq_zero_of_strictMonoOn {g : ℝ → ℝ} {t : ℝ}
-    (h : ∀ s ∈ Icc (min 0 t) (max 0 t), ∃ D, 0 < D ∧ HasDerivAt g D s) (he : g 0 = g t) :
-    t = 0 := by
-  have hm := strictMonoOn_Icc_of_hasDerivAt h
+  have hm := Analysis.Calculus.strictAntiOn_Icc_of_exists_hasDerivAt_neg h
   have h0 : (0 : ℝ) ∈ Icc (min 0 t) (max 0 t) := ⟨min_le_left _ _, le_max_left _ _⟩
   have ht : t ∈ Icc (min 0 t) (max 0 t) := ⟨min_le_right _ _, le_max_right _ _⟩
   exact (hm.injOn h0 ht he).symm
@@ -112,7 +87,7 @@ theorem horoX_eq (z : ℂ) : horoX z = -z.re / (4 * normSq z) := by
   rw [normSq_apply] at hn
   field_simp
 
-theorem neg_inv_four_im {z : ℂ} (hz : 0 < z.im) :
+private theorem neg_inv_four_im {z : ℂ} (hz : 0 < z.im) :
     (-1 / (4 * z)).im = 1 / (4 * Geometry.Hyperbolic.cuspZeroHeight z) := by
   have hz0 : z ≠ 0 := fun h => by rw [h] at hz; simp at hz
   have hn : normSq z ≠ 0 := normSq_eq_zero.not.2 hz0
@@ -545,7 +520,7 @@ theorem cornerInfW_injective (hθ : σ.θ₂ = 0) {z z' : ℂ} (hz : z ∈ σ.tr
     push_cast
     ring_nf
   have ht0 : t = 0 := by
-    refine eq_zero_of_strictMonoOn hder ?_
+    refine Analysis.Calculus.eq_zero_of_hasDerivAt_pos hder ?_
     simp only [ofReal_zero, add_zero, ← hz't]
     exact hAA
   rw [hz't, ht0, ofReal_zero, add_zero]

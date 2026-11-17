@@ -5,6 +5,9 @@ public import Mathlib.Basic.NNReal.Defs
 public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Tactic
 
 @[expose] public section
@@ -66,6 +69,46 @@ theorem le_four_mul_of_inv_max_sub_le
   exact (le_max_right _ _).trans
     ((inv_le_inv₀ (by positivity : 0 < 4 * Q) (hq.trans_le (le_max_left q R))).mp hlower)
 
+theorem strictAntiOn_Icc_of_exists_hasDerivAt_neg {g : ℝ → ℝ} {a b : ℝ}
+    (h : ∀ s ∈ Set.Icc a b, ∃ D < 0, HasDerivAt g D s) : StrictAntiOn g (Set.Icc a b) := by
+  refine strictAntiOn_of_deriv_neg (convex_Icc a b) (fun s hs => ?_) (fun s hs => ?_)
+  · obtain ⟨D, -, hD⟩ := h s hs
+    exact hD.continuousAt.continuousWithinAt
+  · obtain ⟨D, hDn, hD⟩ := h s (interior_subset hs)
+    rw [hD.deriv]
+    exact hDn
+
+theorem strictMonoOn_Icc_of_exists_hasDerivAt_pos {g : ℝ → ℝ} {a b : ℝ}
+    (h : ∀ s ∈ Set.Icc a b, ∃ D, 0 < D ∧ HasDerivAt g D s) : StrictMonoOn g (Set.Icc a b) := by
+  refine strictMonoOn_of_deriv_pos (convex_Icc a b) (fun s hs => ?_) (fun s hs => ?_)
+  · obtain ⟨D, -, hD⟩ := h s hs
+    exact hD.continuousAt.continuousWithinAt
+  · obtain ⟨D, hDn, hD⟩ := h s (interior_subset hs)
+    rw [hD.deriv]
+    exact hDn
+
+theorem eq_zero_of_hasDerivAt_pos {g : ℝ → ℝ} {t : ℝ}
+    (h : ∀ s ∈ Set.Icc (min 0 t) (max 0 t), ∃ D, 0 < D ∧ HasDerivAt g D s) (he : g 0 = g t) :
+    t = 0 := by
+  have hm := strictMonoOn_Icc_of_exists_hasDerivAt_pos h
+  have h0 : (0 : ℝ) ∈ Set.Icc (min 0 t) (max 0 t) := ⟨min_le_left _ _, le_max_left _ _⟩
+  have ht : t ∈ Set.Icc (min 0 t) (max 0 t) := ⟨min_le_right _ _, le_max_right _ _⟩
+  exact (hm.injOn h0 ht he).symm
+
+theorem eight_le_twentyFour_mul_integral_sinh_sq :
+    (8 : ℝ) ≤ 24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2 := by
+  have hpow : (∫ t in (0 : ℝ)..1, t ^ 2) = 1 / 3 := by
+    rw [integral_pow]
+    norm_num
+  have h13 : (1 / 3 : ℝ) ≤ ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2 := by
+    rw [← hpow]
+    refine intervalIntegral.integral_mono_on zero_le_one ?_ ?_ ?_
+    · exact (continuous_pow 2).intervalIntegrable 0 1
+    · exact (Real.continuous_sinh.pow 2).intervalIntegrable 0 1
+    · intro t ht
+      exact pow_le_pow_left₀ ht.1 (Real.self_le_sinh_iff.mpr ht.1) 2
+  linarith [h13]
+
 end DifferentialGeometry.Analysis.Calculus
 
 namespace Real
@@ -90,3 +133,10 @@ namespace Real
 instance fact_neg_one_lt_one : Fact ((-1 : ℝ) < 1) := ⟨by norm_num⟩
 
 end Real
+
+namespace Set
+
+theorem sub_mem_Ioo_zero_one_of_mem {b y : ℝ} (hy : y ∈ Ioo b (b + 1)) : y - b ∈ Ioo (0 : ℝ) 1 :=
+  ⟨by linarith [hy.1], by linarith [hy.2]⟩
+
+end Set

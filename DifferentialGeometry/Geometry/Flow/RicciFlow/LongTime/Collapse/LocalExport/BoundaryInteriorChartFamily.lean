@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLevelMa
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalBinding
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryRegionalChartFamily
 public import DifferentialGeometry.Geometry.Boundary.InteriorCompletion
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
 @[expose] public section
 
@@ -205,7 +206,7 @@ theorem exists_interior_chartFamily_withCircleAdaptedCentresAndEdgeFamily_rank_l
     div_pos hw (mul_pos zero_lt_two (pow_pos (add_pos zero_lt_one
       (div_pos zero_lt_two hΛ)) 3))
   have hv : 0 < w / (2 * (1 + 2 / Λ) ^ 3) / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) :=
-    div_pos hw' (lt_of_lt_of_le (by norm_num) eight_le_twentyFour_mul_integral_sinh_sq)
+    div_pos hw' (lt_of_lt_of_le (by norm_num) Analysis.Calculus.eight_le_twentyFour_mul_integral_sinh_sq)
   obtain ⟨bd₀, hbd₀, h⟩ := h σ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8 _ hv
     (fun R => (2 : ℝ) ^ (K + 2) * boundaryDerivativeConstant A K (2 * R + 2)
       (w / (2 * (1 + 2 / Λ) ^ 3)))

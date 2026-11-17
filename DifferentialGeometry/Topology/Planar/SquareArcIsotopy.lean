@@ -98,6 +98,9 @@ namespace DifferentialGeometry.Topology.Planar
 
 def openSquare : Set ℂ := Complex.reProdIm (Ioo 0 1) (Ioo 0 1)
 
+theorem isOpen_openSquare : IsOpen openSquare :=
+  isOpen_Ioo.reProdIm isOpen_Ioo
+
 open Schoenflies (Plane IsJordanCurve inside outside)
 
 private theorem mem_outside_of_lt_norm {J : Set Plane} {R : ℝ} (hR : 0 ≤ R)
@@ -1641,6 +1644,9 @@ def sqCoord (X : ℝ) : ℝ := Real.tan (Real.pi * (X - 1 / 2))
 
 def sqCoordInv (y : ℝ) : ℝ := 1 / 2 + Real.arctan y / Real.pi
 
+theorem sqCoordInv_zero : sqCoordInv 0 = 1 / 2 := by
+  simp [sqCoordInv]
+
 theorem sqCoordInv_mem (y : ℝ) : sqCoordInv y ∈ Ioo (0 : ℝ) 1 := by
   have h1 := Real.arctan_lt_pi_div_two y
   have h2 := Real.neg_pi_div_two_lt_arctan y
@@ -1716,6 +1722,14 @@ private theorem sqCoordInv_neg (y : ℝ) : sqCoordInv (-y) = 1 - sqCoordInv y :=
 
 theorem mem_openSquare {z : ℂ} : z ∈ openSquare ↔ z.re ∈ Ioo (0 : ℝ) 1 ∧ z.im ∈ Ioo (0 : ℝ) 1 :=
   Iff.rfl
+
+theorem half_add_mul_I_mem_openSquare {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) :
+    (1 / 2 : ℂ) + (t : ℂ) * Complex.I ∈ openSquare := by
+  rw [mem_openSquare]
+  simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.ofReal_re,
+    Complex.ofReal_im, Complex.I_re, Complex.I_im]
+  norm_num
+  exact ht
 
 def squareChart : OpenPartialHomeomorph ℂ ℂ where
   toFun z := (sqCoord z.re : ℂ) + (sqCoord z.im : ℂ) * Complex.I

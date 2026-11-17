@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoCone
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
 @[expose] public section
 
@@ -318,7 +319,7 @@ theorem cornerInfC_injective {z z' : ℂ} (hz : z ∈ σ.triangle) (hz' : z' ∈
     push_cast
     ring_nf
   have ht0 : t = 0 := by
-    refine eq_zero_of_strictMonoOn hder ?_
+    refine Analysis.Calculus.eq_zero_of_hasDerivAt_pos hder ?_
     simp only [ofReal_zero, add_zero, ← hz't]
     exact hAA
   rw [hz't, ht0, ofReal_zero, add_zero]

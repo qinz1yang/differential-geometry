@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveRelative
 public import DifferentialGeometry.Analysis.Calculus.Crossing.IntegerLevel
 public import DifferentialGeometry.Analysis.Calculus.Inverse.ParameterizedInverse
+public import DifferentialGeometry.Topology.Manifold.AddCircle.ArcDiffeomorphism
 
 @[expose] public section
 
@@ -255,25 +256,6 @@ theorem exists_reparam_of_cross {ξ : ℝ → ℝ} (hξ : ContDiff ℝ ∞ ξ)
   exact deriv_crossReparam_pos_of_mem hξ hηpos hη8 hnear hfar
     ⟨by linarith [Int.floor_le v], by linarith [Int.lt_floor_add_one v]⟩
 
-theorem add_int_of_add_one {f : ℝ → ℝ} (h : ∀ x, f (x + 1) = f x + 1) (x : ℝ) (n : ℤ) :
-    f (x + n) = f x + n := by
-  induction n using Int.induction_on with
-  | zero => simp
-  | succ k ih =>
-    push_cast at ih ⊢
-    rw [← add_assoc, h, ih]
-    ring
-  | pred k ih =>
-    have := h (x + ((-(k : ℤ) - 1 : ℤ) : ℝ))
-    push_cast at this ih ⊢
-    rw [show x + (-(k : ℝ) - 1) + 1 = x + -(k : ℝ) by ring, ih] at this
-    linarith
-
-theorem periodic_int_of_add_one {f : ℝ → ℝ} (h : ∀ x, f (x + 1) = f x) (x : ℝ) (n : ℤ) :
-    f (x + n) = f x := by
-  have hp : Function.Periodic f 1 := h
-  simpa using hp.int_mul n x
-
 theorem exists_vertical_shear {C : ℝ → ℝ} (hC : ContDiff ℝ ∞ C)
     (hper : ∀ x (m : ℤ), C (x + m) = C x) :
     ∃ V : TDiff, IsotopicDiffeomorph torusRefl V ∧
@@ -320,16 +302,16 @@ theorem contDiffOn_sqShift_prod (b : ℝ) :
   refine contDiffOn_const.add (Planar.contDiff_sqCoordInv.comp_contDiffOn (ContDiffOn.add ?_ ?_))
   · exact Planar.contDiffOn_sqCoord.comp contDiff_snd.contDiffOn (fun q hq => hq.2)
   · exact Planar.contDiffOn_sqCoord.comp (contDiff_fst.sub contDiff_const).contDiffOn
-      (fun q hq => sub_mem_Ioo_of_mem hq.1)
+      (fun q hq => Set.sub_mem_Ioo_zero_one_of_mem hq.1)
 
 theorem contDiffOn_sqShiftInv_prod (b : ℝ) :
     ContDiffOn ℝ ∞ (fun q : ℝ × ℝ => sqShiftInv b q.1 q.2)
       {q | q.1 ∈ Ioo b (b + 1) ∧ q.2 ∈ Ioo b (b + 1)} := by
   refine Planar.contDiff_sqCoordInv.comp_contDiffOn (ContDiffOn.sub ?_ ?_)
   · exact Planar.contDiffOn_sqCoord.comp (contDiff_snd.sub contDiff_const).contDiffOn
-      (fun q hq => sub_mem_Ioo_of_mem hq.2)
+      (fun q hq => Set.sub_mem_Ioo_zero_one_of_mem hq.2)
   · exact Planar.contDiffOn_sqCoord.comp (contDiff_fst.sub contDiff_const).contDiffOn
-      (fun q hq => sub_mem_Ioo_of_mem hq.1)
+      (fun q hq => Set.sub_mem_Ioo_zero_one_of_mem hq.1)
 
 theorem sqShiftInv_injOn {b c : ℝ} {y y' : ℝ} (hy : y ∈ Ioo b (b + 1)) (hy' : y' ∈ Ioo b (b + 1))
     (h : sqShiftInv b c y = sqShiftInv b c y') : y = y' := by
@@ -413,7 +395,8 @@ theorem exists_isotopic_height_one_of_cross_data (φ : TDiff)
     have := congrArg Prod.snd (hshift t m)
     exact this
   obtain ⟨X, hX, hXpos, hX1, η, hη, hXη⟩ := exists_reparam_of_cross hξ hξper hd
-  have hXint : ∀ (v : ℝ) (m : ℤ), X (v + m) = X v + m := add_int_of_add_one hX1
+  have hXint : ∀ (v : ℝ) (m : ℤ), X (v + m) = X v + m :=
+    Topology.Manifold.AddCircle.add_int_of_add_one hX1
   obtain ⟨e, -, he, hval⟩ :=
     _root_.DifferentialGeometry.Analysis.exists_contDiff_equiv_prodMk_of_fiber_sign
       (E := ℝ) (h := fun q => X q.2) (h' := fun q => deriv X q.2)
@@ -609,7 +592,7 @@ theorem exists_isotopic_height_one_of_cross_data (φ : TDiff)
         rw [hγc t (Ioo_subset_Icc_self ht)]
         exact hNB (hcurveB t ht)
       have hMt : DifferentiableAt ℝ M (γ t) :=
-        (hMd.contDiffAt (isOpen_openSquare.mem_nhds hγt)).differentiableAt (by simp)
+        (hMd.contDiffAt (Planar.isOpen_openSquare.mem_nhds hγt)).differentiableAt (by simp)
       have hγt' : HasDerivAt γ 0 t := by
         rw [← h0]
         exact (hγd.differentiable (by simp) t).hasDerivAt

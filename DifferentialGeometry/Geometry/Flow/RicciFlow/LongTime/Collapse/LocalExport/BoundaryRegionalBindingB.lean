@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLevelMa
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalBinding
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryRegionalFamilyB
 public import DifferentialGeometry.Geometry.Boundary.InteriorCompletion
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
 @[expose] public section
 
@@ -42,7 +43,7 @@ private theorem bindingB_scaled_volume_pos {w Λ : ℝ} (hw : 0 < w) (hΛ : 0 < 
 private theorem bindingB_volume_pos {w Λ : ℝ}
     (hw' : 0 < w / (2 * (1 + 2 / Λ) ^ 3)) :
     0 < w / (2 * (1 + 2 / Λ) ^ 3) / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) :=
-  div_pos hw' (lt_of_lt_of_le (by norm_num) eight_le_twentyFour_mul_integral_sinh_sq)
+  div_pos hw' (lt_of_lt_of_le (by norm_num) Analysis.Calculus.eight_le_twentyFour_mul_integral_sinh_sq)
 
 private theorem bindingB_numerical_bounds {Lm Lbig Δ n : ℝ} (hLmb : Lm ≤ Lbig)
     (hn8 : 8 * Lbig ≤ n) (hn2300 : 2300 * Δ ≤ n) (hn16 : 16 ≤ n) (hΔpos : 0 < Δ) :

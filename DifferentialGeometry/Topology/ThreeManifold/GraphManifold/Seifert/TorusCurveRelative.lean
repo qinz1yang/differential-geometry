@@ -6,6 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.Crossing.IntegerLevel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveSquare
 public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonLift
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 import all DifferentialGeometry.Topology.Planar.SquareArcIsotopy
 
 @[expose] public section
@@ -23,9 +24,6 @@ open AnnulusStraightening
 
 section SquareShift
 
-theorem sqCoordInv_zero : Planar.sqCoordInv 0 = 1 / 2 := by
-  simp [Planar.sqCoordInv]
-
 def sqShift (b c u : ℝ) : ℝ := b + Planar.sqCoordInv (Planar.sqCoord u + Planar.sqCoord (c - b))
 
 def sqShiftInv (b c y : ℝ) : ℝ := Planar.sqCoordInv (Planar.sqCoord (y - b) - Planar.sqCoord (c - b))
@@ -39,17 +37,14 @@ theorem sqShift_mem (u : ℝ) : sqShift b c u ∈ Ioo b (b + 1) := by
 theorem sqShiftInv_mem (y : ℝ) : sqShiftInv b c y ∈ Ioo (0 : ℝ) 1 :=
   Planar.sqCoordInv_mem _
 
-theorem sub_mem_Ioo_of_mem {y : ℝ} (hy : y ∈ Ioo b (b + 1)) : y - b ∈ Ioo (0 : ℝ) 1 :=
-  ⟨by linarith [hy.1], by linarith [hy.2]⟩
-
 theorem sqShift_half (hc : c ∈ Ioo b (b + 1)) : sqShift b c (1 / 2) = c := by
   unfold sqShift
-  rw [Planar.sqCoord_half, zero_add, Planar.sqCoordInv_sqCoord (sub_mem_Ioo_of_mem hc)]
+  rw [Planar.sqCoord_half, zero_add, Planar.sqCoordInv_sqCoord (Set.sub_mem_Ioo_zero_one_of_mem hc)]
   ring
 
 theorem sqShiftInv_self : sqShiftInv b c c = 1 / 2 := by
   unfold sqShiftInv
-  rw [sub_self, sqCoordInv_zero]
+  rw [sub_self, Planar.sqCoordInv_zero]
 
 theorem sqShiftInv_sqShift {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1) :
     sqShiftInv b c (sqShift b c u) = u := by
@@ -59,7 +54,7 @@ theorem sqShiftInv_sqShift {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1) :
 theorem sqShift_sqShiftInv {y : ℝ} (hy : y ∈ Ioo b (b + 1)) :
     sqShift b c (sqShiftInv b c y) = y := by
   unfold sqShiftInv sqShift
-  rw [Planar.sqCoord_sqCoordInv, sub_add_cancel, Planar.sqCoordInv_sqCoord (sub_mem_Ioo_of_mem hy)]
+  rw [Planar.sqCoord_sqCoordInv, sub_add_cancel, Planar.sqCoordInv_sqCoord (Set.sub_mem_Ioo_zero_one_of_mem hy)]
   ring
 
 theorem contDiffOn_sqShift (b c : ℝ) : ContDiffOn ℝ ∞ (sqShift b c) (Ioo 0 1) :=
@@ -70,7 +65,7 @@ theorem contDiffOn_sqShiftInv (b c : ℝ) :
     ContDiffOn ℝ ∞ (sqShiftInv b c) (Ioo b (b + 1)) := by
   refine Planar.contDiff_sqCoordInv.comp_contDiffOn (ContDiffOn.sub ?_ contDiffOn_const)
   exact Planar.contDiffOn_sqCoord.comp (contDiff_id.sub contDiff_const).contDiffOn
-    (fun y hy => sub_mem_Ioo_of_mem hy)
+    (fun y hy => Set.sub_mem_Ioo_zero_one_of_mem hy)
 
 end SquareShift
 
@@ -330,7 +325,7 @@ theorem exists_isotopic_eqOn_nhds_axes_of_forall_ne (φ : TDiff) (h : torusMatri
         rw [hγc t (Ioo_subset_Icc_self ht)]
         exact hNB (hcB t ht)
       have hMt : DifferentiableAt ℝ M (γ t) :=
-        (hMd.contDiffAt (isOpen_openSquare.mem_nhds hγt)).differentiableAt (by simp)
+        (hMd.contDiffAt (Planar.isOpen_openSquare.mem_nhds hγt)).differentiableAt (by simp)
       have hγt' : HasDerivAt γ 0 t := by
         rw [← h0]
         exact (hγd.differentiable (by simp) t).hasDerivAt

@@ -25,8 +25,6 @@ open Set
 
 namespace DifferentialGeometry.Geometry.Collapse.EdgeDisk
 
-theorem continuous_circle_coe : Continuous (fun z : Circle => (z : ℂ)) := continuous_subtype_val
-
 theorem edgeHeight_value_of_adjustedScale {ρ s A P R c₃ κ Δ : ℝ} (hR : 0 < R)
     (hρR : 99 / 100 < ρ / R) (hs : |s - ρ| ≤ κ * ρ) (hA : |A - P| < c₃ * ρ) (ht0 : 0 ≤ P / ρ)
     (ht : P / ρ < 5 * Δ) (hΔ : 1 ≤ Δ) (hκ : 0 ≤ κ) (hϑ : κ * Δ < 1 / 1000000) :
@@ -65,43 +63,6 @@ theorem adjustedScale_slow_const {ε : ℝ} (hε : |ε| ≤ 1) (x : ℝ) :
       by first | (rw [fderiv_const_apply, norm_zero, zero_mul]),
       by first | (rw [fderiv_const_apply, norm_zero, zero_div])⟩) x
   exact ⟨h.2.1, h.2.2⟩
-
-theorem circleHeight_upper_isProperMap :
-    IsProperMap (fun x : ↥((fun z : Circle => (z : ℂ).re) ⁻¹' Ioo (-1 : ℝ) 1 ∩
-        {z : Circle | 0 ≤ (z : ℂ).im}) => (⟨(x.1 : ℂ).re, x.2.1⟩ : Ioo (-1 : ℝ) 1)) :=
-  Topology.isProperMap_restrictPreimage_inter_isClosed (M := Circle)
-    (f := fun z : Circle => (z : ℂ).re) (B := Ioo (-1 : ℝ) 1)
-    (V := {z : Circle | 0 ≤ (z : ℂ).im})
-    (Complex.continuous_re.comp continuous_circle_coe)
-    (isClosed_le continuous_const (Complex.continuous_im.comp continuous_circle_coe))
-
-theorem circle_surjective_of_injective {c : Circle → Circle} (hc : Continuous c)
-    (hinj : Function.Injective c) : Function.Surjective c := by
-  have hrange := DifferentialGeometry.Topology.Manifold.OneManifold.range_eq_of_range_subset_of_isEmbedding (F := EuclideanSpace ℝ (Fin 1))
-    (d := (id : Circle → Circle)) hc hinj Topology.IsEmbedding.id
-    (by first | (intro x _; exact ⟨x, rfl⟩))
-  rw [range_id] at hrange
-  exact range_eq_univ.mp hrange
-
-theorem circle_axis_points_isCompact :
-    IsCompact {z : Circle | (z : ℂ).re = 0 ∧ |(z : ℂ).im| < 2} := by
-  apply DifferentialGeometry.Topology.isCompact_of_finite_strict_witness (M := Circle) (ι := Unit) isClosed_univ (subset_univ _)
-    (fun _ (z : Circle) => (z : ℂ).re) (fun _ (z : Circle) => (z : ℂ).im)
-    (fun _ => Complex.continuous_re.comp continuous_circle_coe)
-    (fun _ => Complex.continuous_im.comp continuous_circle_coe) (fun _ => 0) (fun _ => 2)
-  · rintro z ⟨h1, h2⟩
-    exact ⟨(), h1, h2⟩
-  · intro z _ _ h1 _
-    refine ⟨h1, ?_⟩
-    have hz := Complex.abs_im_le_norm (z : ℂ)
-    rw [Circle.norm_coe] at hz
-    first | linarith only [hz]
-
-theorem corner_pair_plane_bijective :
-    Function.Bijective fun w : ℝ × ℝ => ((2 : ℝ) * w.1, w.2) :=
-  Analysis.LinearAlgebra.corner_base_pair_bijective (V := ℝ × ℝ) (W := ℝ × ℝ) (by simp)
-    (LinearMap.id : ℝ × ℝ →ₗ[ℝ] ℝ × ℝ) (LinearMap.id : ℝ × ℝ →ₗ[ℝ] ℝ × ℝ) (fun y => ⟨y, rfl⟩)
-    two_ne_zero
 
 end DifferentialGeometry.Geometry.Collapse.EdgeDisk
 
