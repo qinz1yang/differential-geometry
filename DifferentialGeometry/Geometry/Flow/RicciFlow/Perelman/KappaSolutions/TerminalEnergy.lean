@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Metric.Comparison.CurveCompactness
 
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-open Bundle Filter Function MeasureTheory Set
+open _root_.Bundle Filter Function MeasureTheory Set
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open scoped _root_.Manifold ContDiff _root_.Topology

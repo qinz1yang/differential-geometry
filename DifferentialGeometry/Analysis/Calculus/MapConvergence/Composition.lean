@@ -14,7 +14,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Analysis
-open Filter Topology
+open Filter _root_.Topology
 open scoped ContDiff
 
 variable {E F G : Type*}

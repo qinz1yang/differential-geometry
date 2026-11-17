@@ -10,7 +10,7 @@ set_option autoImplicit false
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open Filter Set Topology
+open Filter Set _root_.Topology
 open scoped ContDiff
 
 theorem contDiffOn_cutoffInterpolation

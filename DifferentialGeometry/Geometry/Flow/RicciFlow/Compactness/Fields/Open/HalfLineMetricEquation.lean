@@ -11,7 +11,7 @@ open DifferentialGeometry.RicciFlow
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
-open Bundle Filter Set
+open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator

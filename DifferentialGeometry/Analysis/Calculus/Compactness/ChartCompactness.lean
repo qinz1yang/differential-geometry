@@ -16,7 +16,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Filter Set
-open scoped ContDiff Topology
+open scoped ContDiff _root_.Topology
 
 theorem exists_chart_smooth_convergence
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

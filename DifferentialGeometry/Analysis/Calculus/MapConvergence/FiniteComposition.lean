@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
 
 set_option autoImplicit false
 namespace DifferentialGeometry.CheegerGromovCompactness
-open Analysis Filter Topology
+open Analysis Filter _root_.Topology
 open scoped ContDiff
 variable {E F G : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]

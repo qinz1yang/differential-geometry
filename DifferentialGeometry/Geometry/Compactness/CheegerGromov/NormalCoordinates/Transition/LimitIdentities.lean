@@ -33,7 +33,7 @@ section
 
 namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
 
-open Filter Topology
+open Filter _root_.Topology
 open scoped Manifold
 
 universe u uE uH

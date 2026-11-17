@@ -10,7 +10,7 @@ noncomputable section
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
-open Filter Set Topology
+open Filter Set _root_.Topology
 open scoped ContDiff
 
 variable {E F : Type*}

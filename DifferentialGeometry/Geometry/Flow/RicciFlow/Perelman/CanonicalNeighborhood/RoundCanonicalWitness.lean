@@ -71,7 +71,7 @@ open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open Bundle
+open _root_.Bundle
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor0SBundle
 
 abbrev _root_.DifferentialGeometry.Geometry.Neck.RoundSphereThree := Sphere 3

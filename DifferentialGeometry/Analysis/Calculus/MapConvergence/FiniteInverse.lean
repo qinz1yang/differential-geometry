@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
-open Filter Topology
+open Filter _root_.Topology
 
 variable {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

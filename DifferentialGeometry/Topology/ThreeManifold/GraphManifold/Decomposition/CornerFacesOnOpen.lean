@@ -272,7 +272,7 @@ theorem localFaces_corner_loc (F : JunctionFaceFacts A D R)
     have hv' : mfderiv (𝓡 2) 𝓘(ℝ, ℝ × ℝ) (fun b' => (Tb b', hbb b')) (R.circle.proj p)
         (mfderiv W.model (𝓡 2) R.circle.proj p v) = t := hv
     rw [← hv']
-    exact (mfderiv_pair_apply hTd hhd _).symm
+    exact (Manifold.mfderiv_pair_apply hTd hhd _).symm
   have hrankc : Surjective fun w : TangentSpace (𝓡 2) (rimBase e.1) =>
       (mfderiv (𝓡 2) 𝓘(ℝ, ℝ) Tb (rimBase e.1) w, mfderiv (𝓡 2) 𝓘(ℝ, ℝ) hbb (rimBase e.1) w) := by
     rwa [hpc] at hrank

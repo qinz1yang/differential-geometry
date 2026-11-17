@@ -34,7 +34,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Analysis.Calculus
 
-open Filter Set Topology
+open Filter Set _root_.Topology
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped ContDiff
 

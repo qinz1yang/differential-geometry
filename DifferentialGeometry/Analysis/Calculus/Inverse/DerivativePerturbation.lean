@@ -12,7 +12,7 @@ set_option autoImplicit false
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open scoped Topology
+open scoped _root_.Topology
 
 variable {E' P Q : Type*}
   [NormedAddCommGroup E'] [NormedSpace Real E']

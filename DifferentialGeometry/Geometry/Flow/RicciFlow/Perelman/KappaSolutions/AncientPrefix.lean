@@ -11,7 +11,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.CheegerGromovCompactness
-open CanonicalNeighborhood Set MeasureTheory Bundle Filter Function
+open CanonicalNeighborhood Set MeasureTheory _root_.Bundle Filter Function
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
 

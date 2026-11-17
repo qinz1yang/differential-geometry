@@ -9,7 +9,7 @@ set_option autoImplicit false
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open Filter Topology
+open Filter _root_.Topology
 
 variable {E F G P Q : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
