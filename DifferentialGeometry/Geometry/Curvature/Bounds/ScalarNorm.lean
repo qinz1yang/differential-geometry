@@ -15,6 +15,7 @@ open DifferentialGeometry.Geometry.Operator
 namespace DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -102,6 +103,20 @@ theorem scalar_abs_le_div_sq_of_rm_bound
     |metricScalarAt g x| ≤ (Module.finrank ℝ E : ℝ) ^ 2 / r ^ 2 := by
   apply (le_div_iff₀ (sq_pos_of_ne_zero hr)).mpr
   simpa only [mul_comm] using sq_mul_scalar_abs_le_of_rm_bound g x hbound
+
+omit [SigmaCompactSpace M] in
+theorem metricScalarAt_le_of_curvDerivNormSq_zero_le
+    (g : SmoothRiemannianMetric I M) (x : M) {K : ℝ}
+    (h : curvDerivNormSq 0 g x ≤ K ^ 2) :
+    metricScalarAt (I := I) (M := M) g x ≤ (Module.finrank ℝ E : ℝ) ^ 2 * |K| := by
+  have hsq : Real.sqrt (normSq0S (I := I) g x 4
+      (metricRm04At (I := I) (M := M) g x)) ≤ |K| := by
+    rw [← Real.sqrt_sq_eq_abs]
+    exact Real.sqrt_le_sqrt h
+  have hdim : Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E := rfl
+  have h1 := (le_abs_self _).trans ((scalar_abs_le_rm (I := I) (M := M) g x).trans
+    (mul_le_mul_of_nonneg_left hsq (by positivity)))
+  simpa [hdim] using h1
 
 end DifferentialGeometry.Geometry.Curvature
 

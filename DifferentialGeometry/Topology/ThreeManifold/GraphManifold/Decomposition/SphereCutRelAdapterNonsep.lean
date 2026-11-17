@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Sets.Image
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelAdapterImmersion
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelAdapterRadial
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelAdapterSep
@@ -98,17 +99,6 @@ def diffeomorphOfEqUniv {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ 
   right_inv _ := rfl
   contMDiff_toFun := contMDiff_subtype_val
   contMDiff_invFun := (ContMDiff.subtypeVal_comp_iff _ _).mp contMDiff_id
-
-theorem image_eq_self_of_mem_iff {α : Type*} {f g : α → α} (hfg : ∀ y, f (g y) = y) {A : Set α}
-    (h : ∀ p, f p ∈ A ↔ p ∈ A) : f '' A = A := by
-  ext y
-  constructor
-  · rintro ⟨p, hp, rfl⟩
-    exact (h p).mpr hp
-  · intro hy
-    refine ⟨g y, (h _).mp ?_, hfg y⟩
-    rw [hfg y]
-    exact hy
 
 namespace SphereCutCapped
 

@@ -881,6 +881,7 @@ public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.Relativ
 public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.SmoothingHomeomorph
 public import DifferentialGeometry.Analysis.Calculus.SmoothCorner
 public import DifferentialGeometry.Analysis.Calculus.SmoothCornerGraph
+public import DifferentialGeometry.Analysis.Calculus.SmoothCutoff
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Ball
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Basic
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Parametric
@@ -25755,6 +25756,7 @@ public import DifferentialGeometry.Topology.Morse.Strip.StripFlow
 public import DifferentialGeometry.Topology.Morse.Strip.Substrip
 public import DifferentialGeometry.Topology.Morse.Strip.Terminal
 public import DifferentialGeometry.Topology.Morse.Strip.TrajectoryCutoff
+public import DifferentialGeometry.Topology.Morse.Sublevel
 public import DifferentialGeometry.Topology.Morse.SublevelBoundaryDiffeomorph
 public import DifferentialGeometry.Topology.Morse.SublevelComponents
 public import DifferentialGeometry.Topology.Morse.SublevelDeformation
@@ -28912,6 +28914,7 @@ public import DifferentialGeometry.Topology.Sequences.Subsequence
 public import DifferentialGeometry.Topology.Sequences.UniformConvergence
 public import DifferentialGeometry.Topology.Sequences.UniformEventually
 public import DifferentialGeometry.Topology.Sets.Basic
+public import DifferentialGeometry.Topology.Sets.Image
 public import DifferentialGeometry.Topology.Sets.InteriorClosure
 public import DifferentialGeometry.Topology.Sets.RegularClosed
 public import DifferentialGeometry.Topology.SigmaCompactOpen

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.OpenImmersionPartialDiffeomorph
 public import Mathlib.Geometry.Manifold.Instances.Icc
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.TwoCellRecognition
@@ -102,86 +103,6 @@ theorem exists_collar_of_sphereIcc_zero
       zero_eq := fun z => (d.zero_eq z).trans (congrArg F₀ (hk0 z)) }
   exact ⟨d', hwidth, fun p hp => hd p hp⟩
 
-omit [T2Space N] in
-theorem exists_partialDiffeomorph_of_sphereIcc_middle
-    (F₀ : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × Icc (0 : ℝ) 1 → N)
-    (hF : ContMDiff ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) ∞ F₀) (hinj : Injective F₀)
-    (hbij : ∀ p, Bijective (mfderiv ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) F₀ p)) :
-    ∃ φ : PartialDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3)
-        (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) N ∞,
-      φ.source = {p | 0 < p.2 ∧ p.2 < 1} ∧
-      ∀ p (hp : p.2 ∈ Icc (0 : ℝ) 1), p ∈ φ.source → φ p = F₀ (p.1, ⟨p.2, hp⟩) := by
-  let V : Set (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) := {p | 0 < p.2 ∧ p.2 < 1}
-  have hV : IsOpen V := (isOpen_lt continuous_const continuous_snd).inter
-    (isOpen_lt continuous_snd continuous_const)
-  let ι : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ →
-      Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × Icc (0 : ℝ) 1 :=
-    Prod.map id (Set.projIcc (0 : ℝ) 1 zero_le_one)
-  let g := F₀ ∘ ι
-  have hpr : ∀ s : ℝ, 0 < s → s < 1 →
-      ContMDiffAt 𝓘(ℝ, ℝ) (𝓡∂ 1) ∞ (Set.projIcc (0 : ℝ) 1 zero_le_one) s := fun s h0 h1 =>
-    (contMDiffOn_projIcc (x := (0 : ℝ)) (y := 1)).contMDiffAt
-      (Icc_mem_nhds h0 h1)
-  have hι : ∀ p ∈ V, ContMDiffAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) ((𝓡 2).prod (𝓡∂ 1)) ∞ ι p := fun p hp =>
-    contMDiffAt_id.prodMap (hpr p.2 hp.1 hp.2)
-  have hg : ContMDiffOn ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞ g V := fun p hp =>
-    ((hF.contMDiffAt).comp p (hι p hp)).contMDiffWithinAt
-  have hprBij : ∀ s : ℝ, 0 < s → s < 1 →
-      Bijective (mfderiv 𝓘(ℝ, ℝ) (𝓡∂ 1) (Set.projIcc (0 : ℝ) 1 zero_le_one) s) := by
-    intro s h0 h1
-    have hev : (fun z : Icc (0 : ℝ) 1 => (z : ℝ)) ∘ Set.projIcc (0 : ℝ) 1 zero_le_one =ᶠ[𝓝 s] id := by
-      filter_upwards [Icc_mem_nhds h0 h1] with t ht
-      exact congrArg Subtype.val (Set.projIcc_of_mem zero_le_one ht)
-    have hcomp := mfderiv_comp s
-      ((contMDiff_subtypeVal_Icc (x := (0 : ℝ)) (y := 1) (n := ∞)).mdifferentiableAt (by simp))
-      ((hpr s h0 h1).mdifferentiableAt (by simp))
-    rw [hev.mfderiv_eq, mfderiv_id] at hcomp
-    have hinj' : Injective (mfderiv 𝓘(ℝ, ℝ) (𝓡∂ 1) (Set.projIcc (0 : ℝ) 1 zero_le_one) s) := by
-      intro v w hvw
-      have h := congrArg (mfderiv (𝓡∂ 1) 𝓘(ℝ, ℝ) (fun z : Icc (0 : ℝ) 1 => (z : ℝ))
-        (Set.projIcc (0 : ℝ) 1 zero_le_one s)) hvw
-      have hv := DFunLike.congr_fun hcomp v
-      have hw := DFunLike.congr_fun hcomp w
-      exact hv.trans (h.trans hw.symm)
-    let L : ℝ →L[ℝ] EuclideanSpace ℝ (Fin 1) :=
-      mfderiv 𝓘(ℝ, ℝ) (𝓡∂ 1) (Set.projIcc (0 : ℝ) 1 zero_le_one) s
-    have hL : Injective L := hinj'
-    have hd : Module.finrank ℝ ℝ = Module.finrank ℝ (EuclideanSpace ℝ (Fin 1)) := by simp
-    exact ⟨hinj', (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hd).mp hL⟩
-  have hgBij : ∀ p ∈ V, Bijective (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) g p) := by
-    intro p hp
-    rw [show g = F₀ ∘ ι from rfl, mfderiv_comp p (hF.mdifferentiableAt (by simp))
-      ((hι p hp).mdifferentiableAt (by simp))]
-    refine (hbij _).comp ?_
-    rw [mfderiv_prodMap mdifferentiableAt_id ((hpr p.2 hp.1 hp.2).mdifferentiableAt (by simp)),
-      mfderiv_id]
-    exact Function.bijective_id.prodMap (hprBij p.2 hp.1 hp.2)
-  have hlocal : IsLocalDiffeomorphOn ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞ g V := by
-    intro p
-    have hb := hgBij p.val p.property
-    have hd : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) =
-        Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) := by simp
-    let A : (EuclideanSpace ℝ (Fin 2) × ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin 3) :=
-      (LinearEquiv.ofBijective (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) g p.val).toLinearMap
-        hb).toContinuousLinearEquiv
-    exact isLocalDiffeomorphAt_of_contMDiffOn_of_hasMFDerivAt_equiv g hg hV p.val p.property A
-      ((hg.contMDiffAt (hV.mem_nhds p.property)).mdifferentiableAt (by simp)).hasMFDerivAt
-  have hinjOn : InjOn g V := by
-    intro p hp q hq h
-    have h' := hinj h
-    have h2 : ((Set.projIcc (0 : ℝ) 1 zero_le_one p.2 : Icc (0 : ℝ) 1) : ℝ) =
-        Set.projIcc (0 : ℝ) 1 zero_le_one q.2 := congrArg (fun r => (r.2 : ℝ)) h'
-    rw [Set.projIcc_of_mem _ ⟨hp.1.le, hp.2.le⟩, Set.projIcc_of_mem _ ⟨hq.1.le, hq.2.le⟩] at h2
-    have h1 := congrArg Prod.fst h'
-    exact Prod.ext h1 h2
-  have hne : Nonempty (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) :=
-    ⟨(⟨EuclideanSpace.single 0 1, by simp⟩, 0)⟩
-  obtain ⟨φ, hsrc, -, hφ⟩ := exists_partialDiffeomorph_of_injOn hV hlocal hinjOn
-  refine ⟨φ, hsrc, fun p hp _ => ?_⟩
-  rw [hφ]
-  change F₀ (p.1, Set.projIcc (0 : ℝ) 1 zero_le_one p.2) = _
-  rw [Set.projIcc_of_mem _ hp]
-
 theorem exists_partialDiffeomorph_of_sphereIcc
     (F₀ : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × Icc (0 : ℝ) 1 → N)
     (hF : ContMDiff ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) ∞ F₀) (hinj : Injective F₀)
@@ -206,7 +127,7 @@ theorem exists_partialDiffeomorph_of_sphereIcc
     rw [mfderiv_comp p (hF.mdifferentiableAt (by simp)) (RD.contMDiff.mdifferentiableAt (by simp))]
     exact (hbij _).comp (RD.mfderivToContinuousLinearEquiv (by simp) p).bijective
   obtain ⟨d₁, hw₁, hd₁⟩ := exists_collar_of_sphereIcc_zero F₁ hF₁ hinj₁ hbij₁
-  obtain ⟨φm, hφms, hφm⟩ := exists_partialDiffeomorph_of_sphereIcc_middle F₀ hF hinj hbij
+  obtain ⟨φm, hφms, hφm⟩ := PartialDiffeomorph.exists_partialDiffeomorph_of_sphere_prod_Icc F₀ hF hinj hbij
   let φ₀ := d₀.toPartialDiffeomorph
   let L : Diffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) ((𝓡 2).prod 𝓘(ℝ, ℝ))
       (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ)

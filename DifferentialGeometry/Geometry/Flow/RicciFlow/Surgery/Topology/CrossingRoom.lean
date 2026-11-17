@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Cano
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapCapture
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabGradientScalarControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabPointPicking
+public import DifferentialGeometry.Analysis.Real.SqrtBounds
 
 @[expose] public section
 
@@ -80,14 +81,6 @@ private theorem time_lt_succ_of_activeStage_eq (t : Icc (0 : ℝ) H.toHistory.ho
     simp [hi]
   rw [he] at h
   exact h
-
-theorem normSq_le_sq_of_sqrt_le {N C R M : ℝ} (hN : 0 ≤ N) (hC : 0 ≤ C)
-    (hsqrt : Real.sqrt N ≤ C * max R 1) (hR : R ≤ 2 * M) (hM : 1 ≤ M) :
-    N ≤ (2 * C * M) ^ 2 := by
-  have hmax : max R 1 ≤ 2 * M := max_le hR (by linarith)
-  have h1 : Real.sqrt N ≤ 2 * C * M := hsqrt.trans (by nlinarith)
-  calc N = Real.sqrt N ^ 2 := (Real.sq_sqrt hN).symm
-    _ ≤ (2 * C * M) ^ 2 := pow_le_pow_left₀ (Real.sqrt_nonneg _) h1 2
 
 theorem sqrt_rmNormSq_stageMetric_le_of_pinched {phi : ℝ → ℝ}
     (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
@@ -199,7 +192,7 @@ theorem isRmControlled_of_backwardPointTrace_of_derivative_bounds
     have hs := H.sqrt_rmNormSq_stageMetric_le_of_pinched hphi hpinch v hv
       (A.point (H.toHistory.activeStage v) (H.toHistory.activeStage_mono huv)
         (H.toHistory.activeStage_mono hvt))
-    have hN := normSq_le_sq_of_sqrt_le (normSq0S_nonneg _ _ _ _) hC hs (hscal v huv hvt) hM
+    have hN := DifferentialGeometry.Analysis.Real.le_sq_of_sqrt_le_mul_max (normSq0S_nonneg _ _ _ _) hC hs (hscal v huv hvt) hM
     calc _ ≤ r ^ 4 * (2 * (4 * Real.sqrt 3 * (1 + phi 1 + phi 0)) * M) ^ 2 :=
           mul_le_mul_of_nonneg_left hN (by positivity)
       _ = r ^ 4 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) ^ 2 := by ring

@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.ForwardTransfer
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
+public import DifferentialGeometry.Analysis.Real.SqrtBounds
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -208,7 +209,7 @@ private theorem normSq_stageMetric_le_of_backwardPointTrace
     (fun h => absurd (le_antisymm (Fin.le_last _) (h ▸ H.toHistory.activeStage_mono hvt)) hne)
     (A.point (H.toHistory.activeStage v) (H.toHistory.activeStage_mono huv)
       (H.toHistory.activeStage_mono hvt))
-  have hN := normSq_le_sq_of_sqrt_le (normSq0S_nonneg _ _ _ _) hC hs hscal hM
+  have hN := DifferentialGeometry.Analysis.Real.le_sq_of_sqrt_le_mul_max (normSq0S_nonneg _ _ _ _) hC hs hscal hM
   calc _ ≤ (2 * (4 * Real.sqrt 3 * (1 + phi 1 + phi 0)) * M) ^ 2 := hN
     _ = (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) ^ 2 := by ring
 

@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Trac
 public import DifferentialGeometry.Topology.SigmaCompactOpen
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -27,7 +28,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (isScaledSu
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (ObservedHistory.scaleMetric_restrictOpenOfSubset ObservedHistory.comp_inclusion_eq_of_backward_maps ObservedHistory.mem_Icc_of_mem_window ObservedHistory.riemannianBallOf_scaleMetric_eq)
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (metricScalarAt_le_of_curvDerivNormSq_zero_le)
+open DifferentialGeometry.Geometry.Curvature (metricScalarAt_le_of_curvDerivNormSq_zero_le)
 
 namespace ObservedHistory
 
@@ -319,7 +320,7 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule
       have hscal := hpw q hqθ x
       have hric := neg_two_mul_inner_le_metricRicciAt_of_curvatureOperatorLowerBoundAt
         (h k n q) x hscal u
-      have hle := hδ _ (ObservedHistory.metricScalarAt_le_of_curvDerivNormSq_zero_le (h k n q) x
+      have hle := hδ _ (metricScalarAt_le_of_curvDerivNormSq_zero_le (h k n q) x
         (hn.2.2.2.1 q hqθ x))
       have hn0 := metric_inner_self_nonneg (h k n q) x u
       have hδeq : 2 * (1 / (2 * c)) = 1 / c := by
@@ -435,7 +436,7 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule
     intro k
     refine ⟨(Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * |K k|, ?_⟩
     filter_upwards [hsurv k] with n hn s hs x
-    exact ObservedHistory.metricScalarAt_le_of_curvDerivNormSq_zero_le (h k n s) x
+    exact metricScalarAt_le_of_curvDerivNormSq_zero_le (h k n s) x
       (hn.2.2.2.1 s hs x)
   have hlimits := exists_pointed_local_flow_limits_of_local_solutions X hcompact hvolX τ
       (fun k => ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k) hc hcτ W h hball hsolτ hzero hjets

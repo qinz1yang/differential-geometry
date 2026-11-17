@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Data.Int.Basic
 public import Mathlib.Tactic.IntervalCases
 public import Mathlib.Tactic.Linarith
@@ -63,5 +64,16 @@ theorem spherical_triple_dvd {a b c : ℤ} (ha : 2 ≤ a) (hb : 2 ≤ b) (hc : 2
     rw [e]
     exact ⟨by rw [show 2 * b * 2 = 4 * b by ring]; exact h2,
       by rw [show 2 * a * 2 = 4 * a by ring]; exact h3, h1⟩
+
+theorem cos_add_lt_neg_cos_of_pi_lt_sum {a b c : ℝ} (ha0 : 0 < a) (ha : a ≤ Real.pi / 2)
+    (hb : b ≤ Real.pi / 2) (hc : c ≤ Real.pi / 2) (hsum : Real.pi < a + b + c) :
+    0 < Real.sin b * Real.sin c - Real.cos b * Real.cos c - Real.cos a := by
+  have e : Real.sin b * Real.sin c - Real.cos b * Real.cos c = -Real.cos (b + c) := by
+    rw [Real.cos_add]
+    ring
+  have h : Real.cos (b + c) < Real.cos (Real.pi - a) :=
+    Real.cos_lt_cos_of_nonneg_of_le_pi (by linarith) (by linarith) (by linarith)
+  rw [Real.cos_pi_sub] at h
+  linarith
 
 end DifferentialGeometry.Geometry

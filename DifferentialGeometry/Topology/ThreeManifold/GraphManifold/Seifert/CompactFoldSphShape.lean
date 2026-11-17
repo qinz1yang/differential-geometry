@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Spherical.TriangleArithmetic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSpec
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericShape
 public import DifferentialGeometry.Analysis.Complex.StereographicRotation
@@ -217,17 +218,6 @@ theorem sphDelta_eq_three : σ.sphDelta = σ.sphF₃ * σ.sphE₃ := by
   unfold sphDelta sphF₃ sphE₃
   linear_combination (-(Real.sin σ.θ₂ ^ 2)) * Real.cos_sq_add_sin_sq σ.θ₁ -
     (1 - Real.cos σ.θ₁ ^ 2) * Real.cos_sq_add_sin_sq σ.θ₂
-
-theorem cos_add_lt_aux_sph {a b c : ℝ} (ha0 : 0 < a) (ha : a ≤ Real.pi / 2) (hb : b ≤ Real.pi / 2)
-    (hc : c ≤ Real.pi / 2) (hsum : Real.pi < a + b + c) :
-    0 < Real.sin b * Real.sin c - Real.cos b * Real.cos c - Real.cos a := by
-  have e : Real.sin b * Real.sin c - Real.cos b * Real.cos c = -Real.cos (b + c) := by
-    rw [Real.cos_add]
-    ring
-  have h : Real.cos (b + c) < Real.cos (Real.pi - a) :=
-    Real.cos_lt_cos_of_nonneg_of_le_pi (by linarith) (by linarith) (by linarith)
-  rw [Real.cos_pi_sub] at h
-  linarith
 
 theorem t_sq_aux_sph {D E F : ℝ} (hE : 0 < E) (hD : D = F * E) (hF : 0 ≤ F) :
     (Real.sqrt D / E) ^ 2 = F / E := by
@@ -517,14 +507,14 @@ theorem exists_p_eq_two_sph : σ.p₁ = 2 ∨ σ.p₂ = 2 ∨ σ.p₃ = 2 := by
   linarith
 
 theorem sphF₁_pos : 0 < σ.sphF₁ :=
-  cos_add_lt_aux_sph σ.θ₁_pos σ.θ₁_le σ.θ₂_le σ.θ₃_le (σ.θ_sum_of_sph hs)
+  DifferentialGeometry.Geometry.cos_add_lt_neg_cos_of_pi_lt_sum σ.θ₁_pos σ.θ₁_le σ.θ₂_le σ.θ₃_le (σ.θ_sum_of_sph hs)
 
 theorem sphF₂_pos : 0 < σ.sphF₂ :=
-  cos_add_lt_aux_sph σ.θ₂_pos σ.θ₂_le σ.θ₁_le σ.θ₃_le
+  DifferentialGeometry.Geometry.cos_add_lt_neg_cos_of_pi_lt_sum σ.θ₂_pos σ.θ₂_le σ.θ₁_le σ.θ₃_le
     (by linarith [σ.θ_sum_of_sph hs])
 
 theorem sphF₃_pos : 0 < σ.sphF₃ :=
-  cos_add_lt_aux_sph σ.θ₃_pos σ.θ₃_le σ.θ₁_le σ.θ₂_le
+  DifferentialGeometry.Geometry.cos_add_lt_neg_cos_of_pi_lt_sum σ.θ₃_pos σ.θ₃_le σ.θ₁_le σ.θ₂_le
     (by linarith [σ.θ_sum_of_sph hs])
 
 theorem sphDelta_pos : 0 < σ.sphDelta := by

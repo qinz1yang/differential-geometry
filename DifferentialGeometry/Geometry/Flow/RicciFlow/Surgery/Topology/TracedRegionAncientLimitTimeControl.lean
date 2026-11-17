@@ -10,6 +10,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Trac
 public import DifferentialGeometry.Topology.SigmaCompactOpen
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -50,17 +51,6 @@ private local instance {M : Type u} [TopologicalSpace M] (U : Opens M) : BorelSp
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
-
-theorem metricScalarAt_le_of_curvDerivNormSq_zero_le {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
-    (g : SmoothRiemannianMetric ThreeModel M) (x : M) {K : ℝ}
-    (h : curvDerivNormSq 0 g x ≤ K ^ 2) :
-    metricScalarAt g x ≤ (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * |K| := by
-  have hsq : Real.sqrt (normSq0S g x 4 (metricRm04At g x)) ≤ |K| := by
-    rw [← Real.sqrt_sq_eq_abs]
-    exact Real.sqrt_le_sqrt h
-  exact (le_abs_self _).trans ((scalar_abs_le_rm g x).trans
-    (mul_le_mul_of_nonneg_left hsq (by positivity)))
 
 private theorem riemannianVolumeMeasure_restrictOpen_le {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
