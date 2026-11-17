@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Topology.Homology.Relative.PairVanishing
 public import DifferentialGeometry.Topology.Homology.Relative.SingularExcision
+public import DifferentialGeometry.Topology.Algebra.Module.PrimitiveClass
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
 
 @[expose] public section
 
@@ -15,6 +17,37 @@ universe u
 namespace DifferentialGeometry.Topology.SingularPair
 
 variable (R : ModuleCat.{u} ℤ)
+
+theorem exists_linearMap_eq_one_of_homotopySection
+    {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
+    (f : C(X, Y)) (s : C(Y, X)) (hs : (f.comp s).Homotopic (ContinuousMap.id Y))
+    {a : integralSingularHomology 3 X} {b : integralSingularHomology 3 Y} {k : ℤ}
+    (hmap : integralSingularHomologyMap 3 f a = k • b)
+    (ha : Function.Bijective (fun z : ℤ => z • a))
+    (hb : Function.Bijective (fun z : ℤ => z • b)) :
+    ∃ φ : integralSingularHomology 3 Y →ₗ[ℤ] ℤ,
+      φ (integralSingularHomologyMap 3 f a) = 1 := by
+  have hcomp : (integralSingularHomologyMap 3 f).comp (integralSingularHomologyMap 3 s) =
+      LinearMap.id := by
+    rw [← integralSingularHomologyMap_comp 3 s f, integralSingularHomologyMap_homotopic 3 hs,
+      integralSingularHomologyMap_id]
+  have hsurj : Function.Surjective (integralSingularHomologyMap 3 f) := fun w =>
+    ⟨integralSingularHomologyMap 3 s w, by
+      have h := LinearMap.congr_fun hcomp w
+      simpa only [LinearMap.comp_apply, LinearMap.id_apply] using h⟩
+  exact exists_linearMap_eq_one_of_surjective_of_bijective_zsmul _ hsurj hmap ha hb
+
+theorem not_exists_linearMap_eq_one_integralSingularHomologyMap_const
+    {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y] (y : Y)
+    (a : integralSingularHomology 3 X) :
+    ¬ ∃ φ : integralSingularHomology 3 Y →ₗ[ℤ] ℤ,
+      φ (integralSingularHomologyMap 3 (ContinuousMap.const X y) a) = 1 := by
+  rw [integralSingularHomologyMap_const 3 (by norm_num) y, LinearMap.zero_apply]
+  exact fun h => by
+    rcases h with ⟨φ, hφ⟩
+    rw [map_zero] at hφ
+    exact zero_ne_one hφ
+
 
 theorem isIso_relativeHomologyMap_of_isIso_singularHomologyMap {X Y : TopCat.{u}} {A : Set X} {B : Set Y} (f : X ⟶ Y)
     (hf : Set.MapsTo f A B) (h₁ : ∀ n, IsIso (singularHomologyMap R (restr f hf) n))

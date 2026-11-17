@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CollapseDegreeCoreReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CollapseDegreeInputs
 public import DifferentialGeometry.Topology.Algebra.Module.PrimitiveClass
+public import DifferentialGeometry.Topology.Homology.InfiniteCyclicDegree
 
 @[expose] public section
 
@@ -11,45 +12,6 @@ noncomputable section
 open Set Bundle Manifold
 open scoped Manifold ContDiff Topology
 universe u
-
-namespace DifferentialGeometry.Topology
-
-theorem surjective_of_bijective_zsmul
-    {A B : Type*} [AddCommGroup A] [Module ℤ A] [AddCommGroup B] [Module ℤ B]
-    (f : A →ₗ[ℤ] B) {a : A} (h : Function.Surjective (fun z : ℤ => z • f a)) :
-    Function.Surjective f := fun w => by
-  obtain ⟨z, hz⟩ := h w
-  exact ⟨z • a, by rw [map_zsmul]; simpa using hz⟩
-
-theorem exists_linearMap_eq_one_iff_surjective_of_bijective_zsmul
-    {A B : Type*} [AddCommGroup A] [Module ℤ A] [AddCommGroup B] [Module ℤ B]
-    (f : A →ₗ[ℤ] B) {a : A}
-    (ha : Function.Bijective (fun z : ℤ => z • a))
-    (hb : Function.Bijective (fun z : ℤ => z • f a)) :
-    (∃ φ : B →ₗ[ℤ] ℤ, φ (f a) = 1) ↔ Function.Surjective f :=
-  ⟨fun _ => surjective_of_bijective_zsmul f hb.2,
-   fun hsurj =>
-    exists_linearMap_eq_one_of_surjective_of_bijective_zsmul f hsurj
-      (by rw [one_smul]) ha hb⟩
-
-theorem not_exists_linearMap_eq_one_of_comp_eq_id_of_eq_zsmul :
-    ∃ (f s : ℤ →ₗ[ℤ] ℤ) (a b k : ℤ),
-      f.comp s = LinearMap.id ∧ f a = k • b ∧
-        Function.Bijective (fun z : ℤ => z • b) ∧ 0 < k ∧
-        ¬ ∃ φ : ℤ →ₗ[ℤ] ℤ, φ (f a) = 1 := by
-  refine ⟨LinearMap.id, LinearMap.id, 2, 1, 2, LinearMap.id_comp _, ?_, ?_, ?_, ?_⟩
-  · norm_num
-  · exact ⟨fun x y h => by simpa using h, fun y => ⟨y, by simp⟩⟩
-  · norm_num
-  · rintro ⟨φ, hφ⟩
-    have h : φ 2 = 2 * φ 1 := by
-      simpa using φ.map_smul (2 : ℤ) (1 : ℤ)
-    have hφ' : 2 * φ 1 = 1 := by
-      rw [← h]
-      simpa using hφ
-    omega
-
-end DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 

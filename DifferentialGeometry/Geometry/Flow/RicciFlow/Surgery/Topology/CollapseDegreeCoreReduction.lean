@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCoreCapCoverFrontier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CollapseDegree
 public import DifferentialGeometry.Topology.Algebra.Module.PrimitiveClass
+public import DifferentialGeometry.Topology.Homology.Relative.HomotopyInvariance
 
 @[expose] public section
 
@@ -11,36 +12,11 @@ noncomputable section
 open Set Bundle Manifold
 open scoped Manifold ContDiff Topology
 
+open DifferentialGeometry.Topology.SingularPair
+
 namespace DifferentialGeometry.Topology
 
 universe u
-
-theorem exists_linearMap_eq_one_of_homotopySection
-    {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
-    (f : C(X, Y)) (s : C(Y, X)) (hs : (f.comp s).Homotopic (ContinuousMap.id Y))
-    {a : integralSingularHomology 3 X} {b : integralSingularHomology 3 Y} {k : ℤ}
-    (hmap : integralSingularHomologyMap 3 f a = k • b)
-    (ha : Function.Bijective (fun z : ℤ => z • a))
-    (hb : Function.Bijective (fun z : ℤ => z • b)) :
-    ∃ φ : integralSingularHomology 3 Y →ₗ[ℤ] ℤ,
-      φ (integralSingularHomologyMap 3 f a) = 1 := by
-  have hcomp : (integralSingularHomologyMap 3 f).comp (integralSingularHomologyMap 3 s) =
-      LinearMap.id := by
-    rw [← integralSingularHomologyMap_comp 3 s f, integralSingularHomologyMap_homotopic 3 hs,
-      integralSingularHomologyMap_id]
-  have hsurj : Function.Surjective (integralSingularHomologyMap 3 f) := fun w =>
-    ⟨integralSingularHomologyMap 3 s w, by
-      have h := LinearMap.congr_fun hcomp w
-      simpa only [LinearMap.comp_apply, LinearMap.id_apply] using h⟩
-  exact exists_linearMap_eq_one_of_surjective_of_bijective_zsmul _ hsurj hmap ha hb
-
-theorem not_exists_linearMap_eq_one_integralSingularHomologyMap_const
-    {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y] (y : Y)
-    (a : integralSingularHomology 3 X) :
-    ¬ ∃ φ : integralSingularHomology 3 Y →ₗ[ℤ] ℤ,
-      φ (integralSingularHomologyMap 3 (ContinuousMap.const X y) a) = 1 := by
-  rw [integralSingularHomologyMap_const 3 (by norm_num) y, LinearMap.zero_apply]
-  exact fun h => not_exists_linearMap_eq_one_zero h
 
 theorem exists_linearMap_eq_one_homotopySection_id_liftedSphereGenerator :
     ∃ φ : integralSingularHomology 3 (liftedHomotopySphere.{u} 2) →ₗ[ℤ] ℤ,
@@ -115,7 +91,7 @@ theorem collapseClassGenerator_of_coreRetraction
       exact K.rfs_whole_parent_map_childCore (ρ y)
     rw [hEq]
     exact hρ
-  exact DifferentialGeometry.Topology.exists_linearMap_eq_one_of_homotopySection
+  exact DifferentialGeometry.Topology.SingularPair.exists_linearMap_eq_one_of_homotopySection
     K.canonicalWholeParentMap ((G.transition.childCoreIntoParent c).comp ρ) hsec hmap ha hb
 
 theorem rfs_collapse_degree_of_localDistanceControl_and_coreRetraction
@@ -148,8 +124,8 @@ open Lean in
 run_cmd do
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
   for n in [``DifferentialGeometry.Topology.exists_linearMap_eq_one_of_surjective_of_bijective_zsmul,
-      ``DifferentialGeometry.Topology.exists_linearMap_eq_one_of_homotopySection,
-      ``DifferentialGeometry.Topology.not_exists_linearMap_eq_one_integralSingularHomologyMap_const,
+      ``DifferentialGeometry.Topology.SingularPair.exists_linearMap_eq_one_of_homotopySection,
+      ``DifferentialGeometry.Topology.SingularPair.not_exists_linearMap_eq_one_integralSingularHomologyMap_const,
       ``DifferentialGeometry.Topology.exists_linearMap_eq_one_homotopySection_id_liftedSphereGenerator,
       ``DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.CollapseCoreRetraction,
       ``DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.collapseCoreRetraction_of_isEmpty_childCapBoundary,

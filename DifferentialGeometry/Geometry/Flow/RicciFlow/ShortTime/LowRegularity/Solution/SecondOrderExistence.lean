@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Forcing.HighRegularity
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CrossScaleCompatibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Lifting.LowerScaleAffine
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.MetricSmallness
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Lifting.LowerScaleAffine
@@ -348,7 +349,7 @@ theorem hasCompatibleSecondOrderSolution_of_bounds
               (show (1 : ℝ) + 2 = ((1 : ℕ) : ℝ) + 2 by norm_num)
               (maximalRegularityDuhamelSolutionField (I := I) (M := M)
                 (1 : ℝ) hT 0 f t))‖ :=
-          (norm_incl_congr (I := I) (M := M) g
+          (norm_tensorHsInclusion_tensorHsCongr (I := I) (M := M) g
             (show (2 : ℝ) = ((1 : ℕ) : ℝ) + 1 by norm_num)
             (show (1 : ℝ) + 2 = ((1 : ℕ) : ℝ) + 2 by norm_num)
             (show (2 : ℝ) ≤ (1 : ℝ) + 2 by norm_num)

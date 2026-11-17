@@ -2610,6 +2610,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.Finsupp.FiniteFibers
 public import DifferentialGeometry.Analysis.LinearAlgebra.Gram
 public import DifferentialGeometry.Analysis.LinearAlgebra.HyperplaneInterpolation
 public import DifferentialGeometry.Analysis.LinearAlgebra.Intertwining
+public import DifferentialGeometry.Analysis.LinearAlgebra.LinearFunctional
 public import DifferentialGeometry.Analysis.LinearAlgebra.Matrix.ScalarInverse
 public import DifferentialGeometry.Analysis.LinearAlgebra.MatrixInverseDerivative
 public import DifferentialGeometry.Analysis.LinearAlgebra.MatrixKernelLimit
@@ -3609,6 +3610,7 @@ public import DifferentialGeometry.Analysis.Parabolic.PowerDecay
 public import DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol.DeTurck
 public import DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol.Defs
 public import DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol.MetricOperatorChart
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CrossScaleCompatibility
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CrossScaleParabolicTrace
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CrossScaleParabolicTraceContinuity
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CrossScaleParabolicTraceEnergy

@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Chil
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PuncturedCoreTwoCover
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RfsTopologyFrontier
 public import Mathlib.Data.Int.Star
+public import DifferentialGeometry.Topology.Homology.InfiniteCyclicDegree
 
 @[expose] public section
 
@@ -13,14 +14,6 @@ set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold
 open scoped Manifold ContDiff Topology
-
-namespace DifferentialGeometry.Topology
-
-theorem exists_eq_zsmul_and_exists_linearMap_eq_one_not_pos :
-    ∃ (k : ℤ) (x y : ℤ), x = k • y ∧ ¬ 0 < k ∧ ∃ φ : ℤ →ₗ[ℤ] ℤ, φ x = 1 :=
-  ⟨-1, 1, -1, by norm_num [zsmul_eq_mul], by norm_num, ⟨LinearMap.id, rfl⟩⟩
-
-end DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -327,7 +320,7 @@ theorem rfs_whole_parent_map_class_eq_of_multiplierForm
       φ (Topology.integralHomologyMap 3 K.canonicalWholeParentMap a) = 1)
     (hk : 0 < k) :
     Topology.integralHomologyMap 3 K.canonicalWholeParentMap a = b :=
-  (DifferentialGeometry.Topology.eq_of_pos_zsmul_and_linearMap_eq_one
+  (DifferentialGeometry.Analysis.LinearAlgebra.eq_of_pos_zsmul_and_linearMap_eq_one
     (A := Topology.IntegralHomology (G.Child c).Carrier 3)
     ⟨k, hgen.choose, hmap, hk, hgen.choose_spec⟩).1
 

@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildComparisonFromInputs
+public import DifferentialGeometry.Topology.Homology.InfiniteCyclicDegree
+public import DifferentialGeometry.Analysis.LinearAlgebra.LinearFunctional
 
 @[expose] public section
 
@@ -11,50 +13,6 @@ open Set Bundle Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
-
-namespace DifferentialGeometry.Topology
-
-theorem eq_of_pos_zsmul_and_linearMap_eq_one {A : Type*} [AddCommGroup A] [Module ℤ A]
-    {x y : A}
-    (h : ∃ (k : ℤ) (φ : A →ₗ[ℤ] ℤ), x = k • y ∧ 0 < k ∧ φ x = 1) :
-    x = y ∧ ∃ φ : A →ₗ[ℤ] ℤ, φ y = 1 := by
-  obtain ⟨k, φ, hxy, hk, hφ⟩ := h
-  have hmul : k * φ y = 1 := by
-    have h2 : φ x = k * φ y := by
-      rw [hxy, map_zsmul]
-      rw [zsmul_eq_mul (φ y) k]
-      simp only [Int.cast_id]
-    rw [h2] at hφ
-    exact hφ
-  have hm : 1 ≤ φ y := by
-    by_contra hcon
-    have hle : φ y ≤ 0 := by omega
-    nlinarith [hmul, hk]
-  have hk1 : k = 1 := by nlinarith [hmul, hk, hm]
-  have hxy' : x = y := by rw [hxy, hk1, one_zsmul]
-  exact ⟨hxy', φ, by rw [← hxy']; exact hφ⟩
-
-theorem exists_pos_zsmul_and_linearMap_eq_one_of_eq {A : Type*} [AddCommGroup A] [Module ℤ A]
-    {x y : A} (hxy : x = y) (h : ∃ φ : A →ₗ[ℤ] ℤ, φ y = 1) :
-    ∃ (k : ℤ) (φ : A →ₗ[ℤ] ℤ), x = k • y ∧ 0 < k ∧ φ x = 1 := by
-  obtain ⟨φ, hφ⟩ := h
-  exact ⟨1, φ, by rw [hxy, one_zsmul], one_pos, by rw [hxy, hφ]⟩
-
-theorem exists_pos_zsmul_and_linearMap_eq_one_iff {A : Type*} [AddCommGroup A] [Module ℤ A]
-    (x y : A) :
-    (∃ (k : ℤ) (φ : A →ₗ[ℤ] ℤ), x = k • y ∧ 0 < k ∧ φ x = 1) ↔
-      x = y ∧ ∃ φ : A →ₗ[ℤ] ℤ, φ y = 1 :=
-  ⟨eq_of_pos_zsmul_and_linearMap_eq_one,
-    fun h => exists_pos_zsmul_and_linearMap_eq_one_of_eq h.1 h.2⟩
-
-theorem exists_not_exists_linearMap_eq_one :
-    ∃ (A : Type) (_ : AddCommGroup A) (_ : Module ℤ A) (y : A),
-      ¬ ∃ φ : A →ₗ[ℤ] ℤ, φ y = 1 :=
-  ⟨ℤ, inferInstance, inferInstance, 0, by
-    rintro ⟨φ, hφ⟩
-    exact absurd ((map_zero φ).symm.trans hφ) zero_ne_one⟩
-
-end DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -101,7 +59,7 @@ theorem classDegreeData_iff_multiplierForm {c : ConnectedComponents (H.stage i.s
     exact ⟨1, φ, by rw [hc, one_zsmul], one_pos, by rw [hc, hφ]⟩
   · rintro ⟨k, φ, hmul, hk, hφ⟩
     obtain ⟨hxy, φ', hφ'⟩ :=
-      DifferentialGeometry.Topology.eq_of_pos_zsmul_and_linearMap_eq_one
+      DifferentialGeometry.Analysis.LinearAlgebra.eq_of_pos_zsmul_and_linearMap_eq_one
         (A := Topology.IntegralHomology (G.Child c).Carrier 3) ⟨k, φ, hmul, hk, hφ⟩
     exact ⟨hxy, φ', hφ'⟩
 

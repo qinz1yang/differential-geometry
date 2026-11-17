@@ -11,19 +11,6 @@ open Set Bundle Manifold
 open scoped Manifold ContDiff Topology
 universe u
 
-namespace DifferentialGeometry.Topology
-
-theorem exists_eq_zsmul_pos_ne_zero_not_exists_linearMap_eq_one :
-    ∃ (k : ℤ) (x y : ℤ), x = k • y ∧ 0 < k ∧ x ≠ 0 ∧
-      ¬ ∃ φ : ℤ →ₗ[ℤ] ℤ, φ x = 1 := by
-  refine ⟨2, 2, 1, by norm_num, by norm_num, by norm_num, ?_⟩
-  rintro ⟨φ, hφ⟩
-  have h : φ 2 = 2 * φ 1 := by simpa using φ.map_smul (2 : ℤ) (1 : ℤ)
-  rw [h] at hφ
-  omega
-
-end DifferentialGeometry.Topology
-
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}

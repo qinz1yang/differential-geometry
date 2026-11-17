@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Comparison
 public import DifferentialGeometry.Topology.Homology.SquareBoundaryDegree
+public import DifferentialGeometry.Topology.Homology.InfiniteCyclicDegree
 
 @[expose] public section
 
@@ -13,27 +14,6 @@ open scoped Manifold ContDiff Topology
 universe u
 
 namespace DifferentialGeometry.Topology
-
-theorem eq_one_of_exists_linearMap_eq_one_of_eq_zsmul_of_pos
-    {M : Type u} [AddCommGroup M] [Module ℤ M] {x y : M} {k : ℤ}
-    (h : ∃ φ : M →ₗ[ℤ] ℤ, φ x = 1) (hxy : x = k • y) (hk : 0 < k) : k = 1 := by
-  rcases Int.isUnit_iff.mp (isUnit_of_exists_linearMap_eq_one x h hxy) with h1 | h1
-  · exact h1
-  · omega
-
-theorem not_exists_linearMap_eq_one_zero {M : Type u} [AddCommGroup M] [Module ℤ M] :
-    ¬ ∃ φ : M →ₗ[ℤ] ℤ, φ (0 : M) = 1 := by
-  rintro ⟨φ, hφ⟩
-  rw [map_zero] at hφ
-  exact zero_ne_one hφ
-
-theorem exists_eq_zsmul_not_isUnit :
-    ∃ (k : ℤ) (x y : ℤ), x = k • y ∧ ¬ IsUnit k :=
-  ⟨0, 0, 0, by simp, by rw [Int.isUnit_iff]; norm_num⟩
-
-theorem exists_eq_zsmul_of_exists_linearMap_eq_one_not_eq_one :
-    ∃ (k : ℤ) (x y : ℤ), x = k • y ∧ (∃ φ : ℤ →ₗ[ℤ] ℤ, φ x = 1) ∧ k ≠ 1 :=
-  ⟨-1, 1, -1, by norm_num, ⟨LinearMap.id, rfl⟩, by norm_num⟩
 
 theorem exists_linearMap_eq_one_integralLiftedSphereGenerator :
     ∃ φ : integralSingularHomology 3 (liftedHomotopySphere.{u} 2) →ₗ[ℤ] ℤ,

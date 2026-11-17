@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nonautonomous.L2.Realization
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinearity.Basic
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.ExponentCongruence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Lifting.SecondOrder
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.Symmetry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.Actions
@@ -40,43 +41,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
-
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem congrOp_aemeas {g : SmoothRiemannianMetric I M} {p q b T : ℝ}
-    (hpq : p = q)
-    (A : ℝ → TensorHs (I := I) (M := M) g 0 2 q →L[ℝ]
-      TensorHs (I := I) (M := M) g 0 2 b)
-    (hA : AEStronglyMeasurable A (timeMeasure T)) :
-    AEStronglyMeasurable
-      (fun t => (A t).comp (tensorHsCongrL (I := I) (M := M) g 0 2 hpq))
-      (timeMeasure T) := by
-  cases hpq
-  simpa only [tensorHsCongrL_refl, ContinuousLinearMap.comp_id] using hA
-
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem congrOp_memLp {g : SmoothRiemannianMetric I M} {p q b T : ℝ}
-    (hpq : p = q)
-    (A : ℝ → TensorHs (I := I) (M := M) g 0 2 q →L[ℝ]
-      TensorHs (I := I) (M := M) g 0 2 b)
-    (hA : MemLp A 2 (timeMeasure T)) :
-    MemLp (fun t => (A t).comp (tensorHsCongrL (I := I) (M := M) g 0 2 hpq)) 2
-      (timeMeasure T) := by
-  cases hpq
-  simpa only [tensorHsCongrL_refl, ContinuousLinearMap.comp_id] using hA
-
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem congrOp_norm_le {g : SmoothRiemannianMetric I M} {p q b T C : ℝ}
-    (hpq : p = q)
-    (A : ℝ → TensorHs (I := I) (M := M) g 0 2 q →L[ℝ]
-      TensorHs (I := I) (M := M) g 0 2 b)
-    (hC : ∀ᵐ t ∂timeMeasure T, ‖A t‖ ≤ C) :
-    ∀ᵐ t ∂timeMeasure T,
-      ‖(A t).comp (tensorHsCongrL (I := I) (M := M) g 0 2 hpq)‖ ≤ C := by
-  filter_upwards [hC] with t ht
-  exact (opNorm_comp_congr_le (I := I) (M := M) hpq (A t)).trans ht
 
 def liftSecondOrderActionToH2 (g : SmoothRiemannianMetric I M) {ρ δ : ℝ}
     (hρ : 0 ≤ ρ) (hδ0 : 0 ≤ δ) (hδ_le : δ ≤ 1 / 3)
@@ -178,112 +142,6 @@ theorem liftFirstOrderActionToH2_memLp
   exact ⟨congrOp_aemeas (I := I) (M := M) _ _ hmeas,
     congrOp_memLp (I := I) (M := M) _ _ hmem⟩
 
-omit [BoundarylessManifold I M] in
-theorem exists_compatible_cross_scale_field_realization
-    {g : SmoothRiemannianMetric I M} {T aLo aHi : ℝ}
-    (hlo : aLo = aHi - 1) (hOrd : aLo ≤ aHi)
-    (hOrdA1 : aLo + 1 ≤ aHi + 1) (hOrdSt : aLo + 2 ≤ aHi + 2)
-    (hOrdUp : aHi ≤ aHi + 1) (hOrdRp : aLo + 2 ≤ aHi + 1)
-    (hT : 0 < T) (hT1 : T ≤ 1)
-    (A2Hi : ℝ → TensorHs (I := I) (M := M) g 0 2 (aHi + 2) →L[ℝ]
-      TensorHs (I := I) (M := M) g 0 2 aHi)
-    (hA2Hi : AEStronglyMeasurable A2Hi (timeMeasure T))
-    (C2Hi : NNReal) (hC2Hi : ∀ᵐ t ∂timeMeasure T, ‖A2Hi t‖ ≤ (C2Hi : ℝ))
-    (A1Hi : ℝ → TensorHs (I := I) (M := M) g 0 2 (aHi + 1) →L[ℝ]
-      TensorHs (I := I) (M := M) g 0 2 aHi)
-    (hA1Hi : MemLp A1Hi 2 (timeMeasure T))
-    (f0Hi : timeL2 (TensorHs (I := I) (M := M) g 0 2 aHi) T)
-    (hsmallHi : (C2Hi : ℝ) * (1 + T) +
-      2 * Real.sqrt (1 + T) * ‖hA1Hi.toLp A1Hi‖ < 1)
-    (A2Lo : ℝ → TensorHs (I := I) (M := M) g 0 2 (aLo + 2) →L[ℝ]
-      TensorHs (I := I) (M := M) g 0 2 aLo)
-    (hA2Lo : AEStronglyMeasurable A2Lo (timeMeasure T))
-    (C2Lo : NNReal) (hC2Lo : ∀ᵐ t ∂timeMeasure T, ‖A2Lo t‖ ≤ (C2Lo : ℝ))
-    (A1Lo : ℝ → TensorHs (I := I) (M := M) g 0 2 (aLo + 1) →L[ℝ]
-      TensorHs (I := I) (M := M) g 0 2 aLo)
-    (hA1Lo : MemLp A1Lo 2 (timeMeasure T))
-    (f0Lo : timeL2 (TensorHs (I := I) (M := M) g 0 2 aLo) T)
-    (hsmallLo : (C2Lo : ℝ) * (1 + T) +
-      2 * Real.sqrt (1 + T) * ‖hA1Lo.toLp A1Lo‖ < 1)
-    (hA2compat : ∀ᵐ t ∂timeMeasure T,
-      (tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
-          hOrd).comp (A2Hi t) =
-        (A2Lo t).comp
-          (tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
-            hOrdSt))
-    (hA1compat : ∀ᵐ t ∂timeMeasure T,
-      (tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
-          hOrd).comp (A1Hi t) =
-        (A1Lo t).comp
-          (tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
-            hOrdA1))
-    (hf0 : timeL2Inclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
-        hOrd f0Hi = f0Lo)
-    (fLo : timeL2 (TensorHs (I := I) (M := M) g 0 2 aLo) T)
-    (hfLo : fLo =
-      nonautL2Map (I := I) (M := M) hT hT1
-          (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2)
-          A2Lo hA2Lo C2Lo hC2Lo A1Lo hA1Lo fLo + f0Lo) :
-    ∃ (uHi : MaximalRegularitySolutionSpace (I := I) (M := M)
-        (g := g) (r := 0) (s := 2) aHi T)
-      (fHi : timeL2 (TensorHs (I := I) (M := M) g 0 2 aHi) T)
-      (u : CrossScaleField (I := I) (M := M) g 0 2 aHi T),
-      u.lowRegularity = uHi ∧
-        u.highRegularity = maximalRegularityDuhamelSolutionField (I := I) (M := M) aHi hT 0 fHi ∧
-        fHi =
-          nonautL2Map (I := I) (M := M) hT hT1
-              (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2)
-              A2Hi hA2Hi C2Hi hC2Hi A1Hi hA1Hi fHi +
-            f0Hi ∧
-        timeH1.trace0 _ T u.lowRegularity =
-          (0 : TensorHs (I := I) (M := M) g 0 2 aHi) ∧
-        timeH1.timeDeriv _ T u.lowRegularity =
-          timeScaleLaplacian (I := I) (M := M) aHi u.highRegularity + fHi ∧
-        timeL2Inclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
-            hOrd fHi = fLo ∧
-        (∀ᵐ t ∂timeMeasure T,
-          tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
-              hOrd (fHi t) = fLo t) ∧
-        (∀ t ∈ Icc (0 : ℝ) T,
-          tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
-              hOrd (u.lowRegularity.toFun t) =
-            (maximalRegularityDuhamelMap (I := I) (M := M) aLo hT 0 fLo).toFun t) ∧
-        u.repr 0 = (0 : TensorHs (I := I) (M := M) g 0 2 (aHi + 1)) ∧
-        ContinuousOn (fun t => ‖u.repr t‖ ^ 2) (Icc (0 : ℝ) T) ∧
-        (∀ t ∈ Icc (0 : ℝ) T,
-          tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
-              hOrdUp (u.repr t) = u.lowRegularity.toFun t) ∧
-        (fun t => tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
-          hOrdRp (u.repr t)) =ᵐ[timeMeasure T]
-            fun t => maximalRegularityDuhamelSolutionField (I := I) (M := M)
-              aLo hT 0 fLo t := by
-  subst hlo
-  obtain ⟨uHi, fHi, huHi, hfHi, htrace, hderiv, hforce, hfield, hforce_ae, -⟩ :=
-    exists_compatible_cross_scale_solution (I := I) (M := M) (g := g)
-      rfl hOrd hOrdA1 hOrdSt hT hT1
-      A2Hi hA2Hi C2Hi hC2Hi A1Hi hA1Hi f0Hi hsmallHi
-      A2Lo hA2Lo C2Lo hC2Lo A1Lo hA1Lo f0Lo hsmallLo
-      hA2compat hA1compat hf0 fLo hfLo
-  obtain ⟨u, hulo, huhi, htrace', hpde', -, hcarrier, hzero, hcontsq,
-      hreprlo, hreprlow⟩ :=
-    nonautL2_realize (I := I) (M := M) hT hT1
-      (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2)
-      A2Hi hA2Hi C2Hi hC2Hi A1Hi hA1Hi f0Hi fLo uHi fHi huHi hfHi htrace
-      hderiv hforce hfield
-  exact ⟨uHi, fHi, u, hulo, huhi, hfHi, htrace', hpde', hforce, hforce_ae,
-    hcarrier, hzero, hcontsq, hreprlo, hreprlow⟩
-
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem norm_incl_congr (g : SmoothRiemannianMetric I M)
-    {a b c d : ℝ} (hac : a = c) (hbd : b = d) (hab : a ≤ b) (hcd : c ≤ d)
-    (u : TensorHs (I := I) (M := M) g 0 2 b) :
-    ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2) hcd
-        (tensorHsCongr (I := I) (M := M) g 0 2 hbd u)‖ =
-      ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2) hab u‖ := by
-  rw [← tensorHsCongr_incl (I := I) (M := M) hac hbd hab hcd u,
-    norm_tensorHsCongr]
-
 theorem low_radial_retractions_fix_maximal_regularity_solution
     (g₀ g_bg : SmoothRiemannianMetric I M) {R δ T ρ : ℝ}
     (hR : 0 < R) (hδ : δ < 1)
@@ -343,7 +201,7 @@ theorem low_radial_retractions_fix_maximal_regularity_solution
               (0 : TensorHs (I := I) (M := M) g₀ 0 2
                 (((1 : ℕ) : ℝ) + 2)) gforce t))‖ ≤ R := by
     filter_upwards [hball] with t ht
-    rw [norm_incl_congr (I := I) (M := M) g₀
+    rw [norm_tensorHsInclusion_tensorHsCongr (I := I) (M := M) g₀
       (show ((1 : ℕ) : ℝ) + 1 = (2 : ℝ) by norm_num)
       (show ((1 : ℕ) : ℝ) + 2 = (3 : ℝ) by norm_num)
       (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
@@ -374,19 +232,6 @@ theorem deTurckRemainderOnSmoothCoreAt_one (g₀ g_bg : SmoothRiemannianMetric I
       deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ g_bg hδ hreal :=
   rfl
 
-omit [BoundarylessManifold I M] in
-theorem deTurckSmoothN_incl (g₀ g_bg : SmoothRiemannianMetric I M)
-    {a b : ℕ} (hab : (a : ℝ) ≤ (b : ℝ)) (S : SmoothCcTensor g₀ 0 2)
-    {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : gFibreOpBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ S) δ) :
-    tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2) hab
-        (deTurckSmoothN (I := I) (M := M) g₀ g_bg b S hδ_lt hδ) =
-      deTurckSmoothN (I := I) (M := M) g₀ g_bg a S hδ_lt hδ := by
-  rw [smoothN_eq_embed (I := I) (M := M) g₀ g_bg b S hδ_lt hδ,
-    smoothN_eq_embed (I := I) (M := M) g₀ g_bg a S hδ_lt hδ,
-    tensorHsInclusion_smoothCcToTensorHs (I := I) (M := M) g₀ hab]
-
 theorem coreNAt_incl (g₀ g_bg : SmoothRiemannianMetric I M) {R δ : ℝ}
     {a b : ℕ} (hab : (a : ℝ) ≤ (b : ℝ)) (hδ : δ < 1)
     (hreal : ∀ S : SmoothCcTensor g₀ 0 2,
@@ -397,7 +242,7 @@ theorem coreNAt_incl (g₀ g_bg : SmoothRiemannianMetric I M) {R δ : ℝ}
     tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2) hab
         (deTurckRemainderOnSmoothCoreAt (I := I) (M := M) g₀ g_bg b hδ hreal x) =
       deTurckRemainderOnSmoothCoreAt (I := I) (M := M) g₀ g_bg a hδ hreal x :=
-  deTurckSmoothN_incl (I := I) (M := M) g₀ g_bg hab _ hδ _
+  tensorHsInclusion_deTurckSmoothN (I := I) (M := M) g₀ g_bg hab _ hδ _
 
 theorem included_high_order_forcing_eq_deTurck_remainder_ae
     (g₀ g_bg : SmoothRiemannianMetric I M) {R δ T σ : ℝ}

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.CrossScaleCompatibility
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinearity.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Lifting.Affine
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Lifting.StaticForcing
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Lift
@@ -26,7 +27,7 @@ open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Parabolic (lowerState zero_mem_lowerState)
 open DifferentialGeometry.Analysis.Spectral
-  (ccTensorToHs ccToHsLin deTurckSmoothN smoothCcToTensorHs)
+  (ccTensorToHs ccToHsLin deTurckSmoothN smoothCcToTensorHs tensorHsInclusion_deTurckSmoothN)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -86,7 +87,7 @@ theorem force_hi_smooth
         (deTurckSmoothN (I := I) (M := M) g₀ g_bg 2
           (ccTensor02Symm (I := I) (M := M) g₀ (F t)) hδ
           (hreal _ (symm_h2_of_state (I := I) (M := M) g₀ (F t) (hball t)))) :=
-      (deTurckSmoothN_incl (I := I) (M := M) g₀ g_bg
+      (tensorHsInclusion_deTurckSmoothN (I := I) (M := M) g₀ g_bg
         (a := 1) (b := 2) (by norm_num)
         (ccTensor02Symm (I := I) (M := M) g₀ (F t)) hδ
         (hreal _ (symm_h2_of_state (I := I) (M := M) g₀ (F t) (hball t)))).symm

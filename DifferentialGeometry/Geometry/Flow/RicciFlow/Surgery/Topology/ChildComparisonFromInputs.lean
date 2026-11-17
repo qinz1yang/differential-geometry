@@ -9,15 +9,6 @@ noncomputable section
 open Set Bundle Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology
-
-theorem exists_eq_zsmul_pos_generator_eq :
-    ∃ (k : ℤ) (x y : ℤ), x = k • y ∧ 0 < k ∧
-      (∃ φ : ℤ →ₗ[ℤ] ℤ, φ x = 1) ∧ x = y :=
-  ⟨1, 1, 1, by norm_num, by norm_num, ⟨LinearMap.id, rfl⟩, rfl⟩
-
-end DifferentialGeometry.Topology
-
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u

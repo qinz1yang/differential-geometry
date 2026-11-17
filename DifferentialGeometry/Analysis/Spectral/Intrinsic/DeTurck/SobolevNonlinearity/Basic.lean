@@ -521,6 +521,19 @@ theorem tensorHsInclusion_smoothCcToTensorHs (g₀ : SmoothRiemannianMetric I M)
   funext i
   rw [tensorHsInclusion_coeff_apply, smoothCcToTensorHs_coeff, smoothCcToTensorHs_coeff]
 
+omit [BoundarylessManifold I M] in
+theorem tensorHsInclusion_deTurckSmoothN (g₀ g_bg : SmoothRiemannianMetric I M)
+    {a b : ℕ} (hab : (a : ℝ) ≤ (b : ℝ)) (S : SmoothCcTensor g₀ 0 2)
+    {δ : ℝ} (hδ_lt : δ < 1)
+    (hδ : gFibreOpBound (I := I) (M := M) g₀
+      (ccTensorBilinSymm (I := I) g₀ S) δ) :
+    tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2) hab
+        (deTurckSmoothN (I := I) (M := M) g₀ g_bg b S hδ_lt hδ) =
+      deTurckSmoothN (I := I) (M := M) g₀ g_bg a S hδ_lt hδ := by
+  refine TensorHs.ext ?_
+  funext i
+  rw [tensorHsInclusion_coeff_apply, deTurckSmoothN_coeff, deTurckSmoothN_coeff]
+
 theorem deTurckSmoothRemainderTensorHs_ballLipschitz (g₀ g_bg : SmoothRiemannianMetric I M)
     (a : ℕ) (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a)
     {R : ℝ} (hR : 0 < R) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
