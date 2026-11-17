@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.PathLinearization
+public import DifferentialGeometry.Geometry.Curvature.OrthonormalFrameTrace
 public import DifferentialGeometry.Geometry.Metric.OrthonormalFrame
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.PairTrace
 import all DifferentialGeometry.Geometry.TensorField.Defs
@@ -870,7 +871,7 @@ theorem sharpGradKoszulBiContrFib_eq_fixedFrame_on_neighborhood
     rfl
   rw [hrewrite (fun a => smoothOrthoFrame (I := I) g₁ y a y),
     hrewrite (fun a => smoothOrthoFrame (I := I) g₁ x₀ a y)]
-  exact DifferentialGeometry.Riemannian.orthonormalFrame_bicontraction_independent
+  exact DifferentialGeometry.Geometry.Curvature.metric_doubleOrthonormalContraction_independent
     (I := I) (M := M) g₁ y
     (frameSharpGradKoszulKernel (I := I) g₀ g₁ S y (vt 0) (vt 1)) Dd
     (fun a => smoothOrthoFrame (I := I) g₁ y a y)

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompImmersion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.H0Defect
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarNegDefect
 public import DifferentialGeometry.Analysis.Calculus.TimeSmoothingTheta
@@ -38,38 +39,6 @@ theorem ckErr0_eval (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u} [Topologi
   exact DifferentialGeometry.Geometry.Metric.abs_pullback_inner_sub_le_tensor0SFiberNorm_mul
     (I := 𝓡 3) (I' := 𝓡 3) H.metric g' c f p V
 
-theorem pos_inj_of_ckErr0 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u} [TopologicalSpace N]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
-    (g' : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (f : H.Carrier → N) (p : H.Carrier)
-    (h : Geometry.Hyperbolic.ckErr H g' c f 0 p < 1) :
-    0 < c ∧ Function.Injective (mfderiv (𝓡 3) (𝓡 3) f p) := by
-  have hpos : ∀ V : TangentSpace (𝓡 3) p, V ≠ 0 → 0 < H.metric.inner p V V :=
-    fun V hV => H.metric.pos p V hV
-  constructor
-  · by_contra hc
-    replace hc := not_lt.mp hc
-    have hdim : Module.finrank ℝ (TangentSpace (𝓡 3) p) = 3 := by
-      change Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3
-      simp
-    obtain ⟨V, hV⟩ := Module.finrank_pos_iff_exists_ne_zero.mp (by rw [hdim]; norm_num)
-    have hVV := hpos V hV
-    have h1 := ckErr0_eval H g' c f p V
-    have hg : 0 ≤ g'.inner (f p) (mfderiv (𝓡 3) (𝓡 3) f p V) (mfderiv (𝓡 3) (𝓡 3) f p V) :=
-      metric_inner_self_nonneg g' _ _
-    have h2 : c * g'.inner (f p) (mfderiv (𝓡 3) (𝓡 3) f p V) (mfderiv (𝓡 3) (𝓡 3) f p V) ≤ 0 :=
-      mul_nonpos_of_nonpos_of_nonneg hc hg
-    have h3 := (abs_le.mp h1).1
-    nlinarith
-  · rw [injective_iff_map_eq_zero]
-    intro V hV0
-    by_contra hV
-    have hVV := hpos V hV
-    have h1 := ckErr0_eval H g' c f p V
-    rw [hV0] at h1
-    simp only [map_zero, mul_zero, zero_sub, abs_neg] at h1
-    rw [abs_of_pos hVV] at h1
-    nlinarith
-
 theorem hneg {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) :
     ∃ ε₁ : ℝ, 0 < ε₁ ∧ ∀ (H : FiniteVolumeHyperbolicModel.{u}) (T : ℝ) (ρ : ℕ → ℝ) (η : ℕ → ℝ)
       (ν : ℕ → ℕ)
@@ -93,12 +62,12 @@ theorem hneg {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeomet
   have hlt1 : ∀ q ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j),
       Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (f j t ht) 0 q < 1 :=
     fun q hq => lt_trans (hck q hq 0 (by norm_num)) (by norm_num)
-  obtain ⟨htinv, _⟩ := pos_inj_of_ckErr0 H (postMetric F.observation t) t⁻¹ (f j t ht) p (hlt1 p hp)
+  obtain ⟨htinv, _⟩ := ckErr0_immersion H (postMetric F.observation t) t⁻¹ (f j t ht) p (hlt1 p hp)
   have htpos : 0 < t := inv_pos.mp htinv
   let U : TopologicalSpace.Opens H.Carrier :=
     ⟨riemannianBallOf H.metric H.basepoint (4 * ρ j), _root_.DifferentialGeometry.Geometry.Metric.isOpen_riemannianBallOf H.metric H.basepoint _⟩
   have hinj : ∀ y ∈ U, Function.Injective (mfderiv (𝓡 3) (𝓡 3) (f j t ht) y) :=
-    fun y hy => (pos_inj_of_ckErr0 H (postMetric F.observation t) t⁻¹ (f j t ht) y (hlt1 y hy)).2
+    fun y hy => (ckErr0_immersion H (postMetric F.observation t) t⁻¹ (f j t ht) y (hlt1 y hy)).2
   have hdef := fun V : TangentSpace (𝓡 3) (f j t ht p) =>
     defect_of_ckErr H (postMetric F.observation t) htpos (f j t ht) U hC hinj
       (δ := 1 / 2882) (η := 1) (by norm_num) (by norm_num) hp (fun k hk => hck p hp k hk) V

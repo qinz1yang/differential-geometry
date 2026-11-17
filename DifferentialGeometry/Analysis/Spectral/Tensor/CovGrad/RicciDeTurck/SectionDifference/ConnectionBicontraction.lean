@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.RiemannFixedFrameBicontraction
+public import DifferentialGeometry.Geometry.Curvature.OrthonormalFrameTrace
 import all DifferentialGeometry.Geometry.TensorField.Defs
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
@@ -463,7 +464,7 @@ theorem connectionDifferenceBiContrFib_eq_fixedFrame_on_neighborhood (gj g₀ g�
     rfl
   rw [hrewrite (fun a => smoothOrthoFrame (I := I) g₀ y a y),
     hrewrite (fun a => smoothOrthoFrame (I := I) g₀ x₀ a y)]
-  exact double_frame_bilin_trace_indep (I := I) g₀ y
+  exact metric_doubleOrthonormalContraction_independent (I := I) g₀ y
     (frameConnectionDifferenceBiKernel (I := I) gj g₀ g₁ g₁' y (v 0) (v 1))
     ((frameBilinFormToModel (I := I) y).symm DFiber)
     (fun a => smoothOrthoFrame (I := I) g₀ y a y)

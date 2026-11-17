@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.RiemannFixedFrameBicontraction
+public import DifferentialGeometry.Geometry.Curvature.OrthonormalFrameTrace
 public import DifferentialGeometry.Geometry.Metric.DeTurck.VectorField
 import all DifferentialGeometry.Geometry.TensorField.Defs
 import all Mathlib.Algebra.Group.Action.Pi
@@ -856,7 +857,7 @@ theorem deTurckLieConnectionDifferenceDerivativeBiContrFib_eq_fixedFrame_on_neig
     rfl
   rw [hrewrite (fun a => smoothOrthoFrame (I := I) g₁ y a y),
     hrewrite (fun a => smoothOrthoFrame (I := I) g₁ x₀ a y)]
-  exact double_frame_bilin_trace_indep (I := I) g₁ y
+  exact metric_doubleOrthonormalContraction_independent (I := I) g₁ y
     (frameConnectionDifferenceCovDerivKernel (I := I) g₁ g_bg y
       ((tangentSpaceModelContinuousLinearEquiv (I := I) y).symm (v 0))
       ((tangentSpaceModelContinuousLinearEquiv (I := I) y).symm (v 1)))

@@ -1,11 +1,13 @@
 module
 
+public import DifferentialGeometry.Analysis.Real.SqrtPow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LocalAllOrders
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.IntervalTransport
 public import DifferentialGeometry.Geometry.Metric.LocalAllOrdersScaled
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Real
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -356,7 +358,7 @@ theorem shi_local_all_orders_curvature_scale_explicit_of_laplacianInput
   rw [le_div_iff₀ hspos]
   have hsplit : Real.sqrt (t ^ m * nablaKRm04NormSqIntrinsic (I := I) S m t x) =
       Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S m t x) * Real.sqrt t ^ m := by
-    rw [Real.sqrt_mul (pow_nonneg ht.1.le m), sqrt_pow_of_nonneg ht.1.le, mul_comm]
+    rw [Real.sqrt_mul (pow_nonneg ht.1.le m), sqrt_pow_eq_pow_sqrt t ht.1.le, mul_comm]
   rw [← hsplit]
   exact h1
 

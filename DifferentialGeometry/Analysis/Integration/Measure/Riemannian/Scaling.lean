@@ -1,10 +1,12 @@
 module
 
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+public import DifferentialGeometry.Analysis.Real.SqrtPow
 public import DifferentialGeometry.Geometry.Metric.Scaling
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Real
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -29,13 +31,6 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-theorem sqrt_pow_eq_pow_sqrt (c : Real) (hc : 0 ≤ c) (n : Nat) :
-    Real.sqrt (c ^ n) = Real.sqrt c ^ n := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-      rw [pow_succ, Real.sqrt_mul (pow_nonneg hc n), ih, pow_succ]
 
 theorem chartGram_scale (c : Real) (hc : 0 < c)
     (g : SmoothRiemannianMetric I M) (x₀ x : M) :

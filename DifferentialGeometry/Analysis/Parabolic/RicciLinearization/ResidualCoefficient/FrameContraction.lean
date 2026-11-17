@@ -345,19 +345,6 @@ private theorem kc_double_frame_bilin_trace_eq_fixed
   simpa only [DifferentialGeometry.Tensor.Coordinates.tangent_model_equiv_symm_chart_basis]
     using h
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private theorem kc_double_frame_bilin_trace_indep
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (K L : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
-    (B C : Fin (Module.finrank ℝ E) → TangentSpace I x)
-    (hB : ∀ i j, g.inner x (B i) (B j) = if i = j then (1 : ℝ) else 0)
-    (hC : ∀ i j, g.inner x (C i) (C j) = if i = j then (1 : ℝ) else 0) :
-    ∑ a, ∑ b, K (B a) (B b) * L (B a) (B b) =
-      ∑ a, ∑ b, K (C a) (C b) * L (C a) (C b) := by
-  exact metric_doubleOrthonormalContraction_independent
-    (I := I) (M := M) g x K L B C hB hC
-
 private def kcToModelEvalCLM (s : ℕ) (x : M) (v : Fin s → E) :
     Tensor0SSpace s I x →L[ℝ] ℝ :=
   haveI : FiniteDimensional ℝ (Tensor0SSpace s I x) := inferInstance
@@ -452,7 +439,7 @@ theorem decompositionKernelContractionMonomialBiContrFib_eq_fixedFrame_on_neighb
     rfl
   rw [hrewrite (fun a => smoothOrthoFrame (I := I) g₁ y a y),
     hrewrite (fun a => smoothOrthoFrame (I := I) g₁ x₀ a y)]
-  exact kc_double_frame_bilin_trace_indep (I := I) g₁ y
+  exact metric_doubleOrthonormalContraction_independent (I := I) g₁ y
     (kcPairEvaluationScalarCLM (I := I) (M := M) 0 y D ![])
     (kcPairEvaluationScalarCLM (I := I) (M := M) 2 y (tensorRank4PermuteCLM (I := I) (M := M) y σ (Gs y))
       v)

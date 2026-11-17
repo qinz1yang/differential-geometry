@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Bracke
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Grid
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Lowered
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.LoweredRepresentation
+public import DifferentialGeometry.Geometry.Curvature.OrthonormalFrameTrace
 import all DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 import all DifferentialGeometry.Geometry.TensorField.Defs
 import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
@@ -2050,7 +2051,7 @@ theorem riemannMixedBiContrFib_eq_fixedFrame_on_neighborhood (g₀ g₁ : Smooth
     rfl
   rw [hrewrite (fun a => smoothOrthoFrame (I := I) g₀ y a y),
     hrewrite (fun a => smoothOrthoFrame (I := I) g₀ x₀ a y)]
-  exact double_frame_bilin_trace_indep (I := I) g₀ y
+  exact metric_doubleOrthonormalContraction_independent (I := I) g₀ y
     (frameRiemannMixedKernel (I := I) g₀ g₁ y (vt 0) (vt 1))
     Dd
     (fun a => smoothOrthoFrame (I := I) g₀ y a y)

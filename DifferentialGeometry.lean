@@ -3997,6 +3997,7 @@ public import DifferentialGeometry.Analysis.Real.PowBandIndex
 public import DifferentialGeometry.Analysis.Real.Reciprocal
 public import DifferentialGeometry.Analysis.Real.SqrtBounds
 public import DifferentialGeometry.Analysis.Real.SqrtDifference
+public import DifferentialGeometry.Analysis.Real.SqrtPow
 public import DifferentialGeometry.Analysis.Real.SquareDensity
 public import DifferentialGeometry.Analysis.Real.StereographicHeight
 public import DifferentialGeometry.Analysis.Real.TimeRatio

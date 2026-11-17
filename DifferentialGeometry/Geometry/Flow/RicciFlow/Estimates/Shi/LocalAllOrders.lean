@@ -1,10 +1,12 @@
 module
 
+public import DifferentialGeometry.Analysis.Real.SqrtPow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.HigherDerivativeReaction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LocalTower
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Real
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -21,12 +23,6 @@ open DifferentialGeometry.Analysis.Parabolic
 open scoped _root_.Manifold ContDiff BigOperators _root_.Bundle _root_.Topology
 
 section Constants
-
-theorem sqrt_pow_of_nonneg {t : Real} (ht : 0 ≤ t) (m : ℕ) :
-    Real.sqrt (t ^ m) = Real.sqrt t ^ m := by
-  induction m with
-  | zero => simp
-  | succ m ih => rw [pow_succ, pow_succ, Real.sqrt_mul (pow_nonneg ht m), ih]
 
 theorem shiHigherStepBound_nonneg (d m : ℕ) (T Astar eps : Real) :
     0 ≤ shiHigherStepBound d m T Astar eps := by
@@ -304,7 +300,7 @@ theorem shi_local_all_orders_norm_explicit_of_laplacianInput
   rw [le_div_iff₀ hspos]
   have hsplit : Real.sqrt (t ^ m * nablaKRm04NormSqIntrinsic (I := I) S m t x) =
       Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S m t x) * Real.sqrt t ^ m := by
-    rw [Real.sqrt_mul (pow_nonneg ht.1.le m), sqrt_pow_of_nonneg ht.1.le, mul_comm]
+    rw [Real.sqrt_mul (pow_nonneg ht.1.le m), sqrt_pow_eq_pow_sqrt t ht.1.le, mul_comm]
   rw [← hsplit]
   exact hsqrtle
 

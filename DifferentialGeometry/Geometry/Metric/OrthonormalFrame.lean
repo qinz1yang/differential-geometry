@@ -61,17 +61,6 @@ theorem orthonormalFrame_bicontraction_contMDiff
   exact ContMDiff.sum fun i _ => ContMDiff.sum fun j _ =>
     (hK_eval i j).mul (hD_eval i j)
 
-theorem orthonormalFrame_bicontraction_independent
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (K L : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
-    (B C : Fin (Module.finrank ℝ E) → TangentSpace I x)
-    (hB : ∀ i j, g.inner x (B i) (B j) = if i = j then 1 else 0)
-    (hC : ∀ i j, g.inner x (C i) (C j) = if i = j then 1 else 0) :
-    (∑ i, ∑ j, K (B i) (B j) * L (B i) (B j)) =
-      ∑ i, ∑ j, K (C i) (C j) * L (C i) (C j) :=
-  DifferentialGeometry.Geometry.Curvature.metric_doubleOrthonormalContraction_independent
-    (I := I) (M := M) g x K L B C hB hC
-
 theorem sum_eval_update_mul_inner_eq_eval_ofCore
     {V : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
     [FiniteDimensional ℝ V]

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ReindexingTermDecomposition
+public import DifferentialGeometry.Geometry.Curvature.OrthonormalFrameTrace
 import all DifferentialGeometry.Geometry.TensorField.Defs
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
@@ -307,19 +308,6 @@ theorem double_frame_bilin_trace_eq_fixed
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-theorem double_frame_bilin_trace_indep
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (K Dd : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
-    (B C : Fin (Module.finrank ℝ E) → TangentSpace I x)
-    (hB : ∀ i j, g.inner x (B i) (B j) = if i = j then (1 : ℝ) else 0)
-    (hC : ∀ i j, g.inner x (C i) (C j) = if i = j then (1 : ℝ) else 0) :
-    ∑ a, ∑ b, K (B a) (B b) * Dd (B a) (B b) =
-      ∑ a, ∑ b, K (C a) (C b) * Dd (C a) (C b) := by
-  rw [double_frame_bilin_trace_eq_fixed (I := I) g x K Dd B hB,
-    double_frame_bilin_trace_eq_fixed (I := I) g x K Dd C hC]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
 theorem contMDiff_bilinSection_of_chartScalar
     (Hb : (x : M) → TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
     (hscalar : ∀ (x₀ : M) (σ : Fin 2 → Fin (Module.finrank ℝ E)),
@@ -616,7 +604,7 @@ private theorem riemannBiContrFibFixedFrame_eq_of_orthonormal
     rw [DifferentialGeometry.Tensor.Multilinear.biForm₂ToModel_symm_apply]
     rfl
   rw [hrewrite (fun a => B a y), hrewrite (fun a => C a y)]
-  exact double_frame_bilin_trace_indep (I := I) g₁ y
+  exact metric_doubleOrthonormalContraction_independent (I := I) g₁ y
     (frameRiemannKernel (I := I) g₁ y (v 0) (v 1))
     Dd
     (fun a => B a y) (fun a => C a y) hB hC
