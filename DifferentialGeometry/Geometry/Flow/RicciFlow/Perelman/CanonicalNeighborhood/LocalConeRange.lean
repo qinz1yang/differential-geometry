@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
+public import DifferentialGeometry.Geometry.Metric.Convergence.DistanceContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AnnularRepresentatives
 public import DifferentialGeometry.Geometry.Metric.Distance.ClosedBall
 public import DifferentialGeometry.Topology.Compactness.ExtremumNeighborhood
@@ -29,62 +30,6 @@ variable {W : Type*} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold Top
   {ray : EndRay H.endpoint} {d : ℕ → ℝ}
 
 attribute [local instance] EndAngles.metric
-
-theorem tendsto_source_distance_zero_of_rescaled_distance_zero
-    (H : FiniteHorn g) (ray : EndRay H.endpoint) {R : ℝ} (hR : 0 < R)
-    (hQ : ∀ i, 0 < metricScalarAt g (ray.point (d i)))
-    (target : ∀ i, SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (M i))
-    (F : ∀ i, PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W (M i) ∞)
-    (hcompare : ∀ᶠ i in atTop,
-      let scaled := scaleMetric (metricScalarAt g (ray.point (d i))) (hQ i) g
-      let ball := riemannianClosedBallOf scaled (ray.point (d i)) R
-      ball ⊆ (F i).source ∧
-      Nonempty (Metric.Comparison.MetricComparisonOn (fun _ => scaled) (fun _ => target i) (F i)
-        ball {0} 0 (1 / ((i : ℝ) + 2))))
-    {l : Filter ℕ} (hl : l ≤ atTop) (w v : ℕ → W)
-    (hpoints : ∀ᶠ i in l,
-      Metric.metricDistance (scaleMetric (metricScalarAt g (ray.point (d i))) (hQ i) g)
-        (ray.point (d i)) (w i) ≤ R / 16 ∧
-      Metric.metricDistance (scaleMetric (metricScalarAt g (ray.point (d i))) (hQ i) g)
-        (ray.point (d i)) (v i) ≤ R / 16)
-    (hzero : Tendsto (fun i => Metric.metricDistance
-      (scaleMetric (metricScalarAt g (ray.point (d i))) (hQ i) g) (w i) (v i)) l (𝓝 0)) :
-    Tendsto (fun i => Metric.metricDistance (target i) (F i (w i)) (F i (v i))) l (𝓝 0) := by
-  let scaled := fun i => scaleMetric (metricScalarAt g (ray.point (d i))) (hQ i) g
-  have hfinite (i : ℕ) (x y : W) : riemannianEDistOf (scaled i) x y ≠ ⊤ := by
-    dsimp only [scaled]
-    rw [edistOf_scale, H.edist_eq_ofReal_dist]
-    exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top
-  apply squeeze_zero' (Eventually.of_forall fun _ => ENNReal.toReal_nonneg) ?_
-    (show Tendsto (fun i => 2 * Metric.metricDistance (scaled i) (w i) (v i)) l (𝓝 0) by
-      simpa only [mul_zero] using tendsto_const_nhds.mul hzero)
-  filter_upwards [hl hcompare, hpoints] with i hc hp
-  obtain ⟨cmp⟩ := hc.2
-  have hupper : ∀ z ∈ riemannianClosedBallOf (scaled i) (ray.point (d i)) R,
-      ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel z, (target i).inner (F i z)
-        (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F i) z v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F i) z v) ≤
-        (2 : ℝ) ^ 2 * (scaled i).inner z v v := by
-    intro z hz v
-    have hu := (cmp.equivalence 0 (by simp) z hz v).2
-    rw [cmp.pullback_eq 0 z hz (fun _ => v)] at hu
-    have heps : 1 / ((i : ℝ) + 2) ≤ 1 / 2 := by
-      apply one_div_le_one_div_of_le (by norm_num : (0 : ℝ) < 2)
-      linarith [Nat.cast_nonneg (α := ℝ) i]
-    have hv := HasCurvDerivBound.inner_self_nonneg (scaled i) z v
-    change (target i).inner (F i z) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F i) z v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F i) z v) ≤
-      (1 + 1 / ((i : ℝ) + 2)) * (scaled i).inner z v v at hu
-    nlinarith
-  have hmem (z : W) (hz : Metric.metricDistance (scaled i) (ray.point (d i)) z ≤ R / 16) :
-      z ∈ riemannianClosedBallOf (scaled i) (ray.point (d i)) (R / 16) := by
-    apply (ENNReal.toReal_le_toReal (hfinite i _ _) ENNReal.ofReal_ne_top).mp
-    simpa only [Metric.metricDistance, ENNReal.toReal_ofReal (by positivity : 0 ≤ R / 16)] using hz
-  have hu := Geometry.Comparison.crossModel_edist_le_of_metric_upper (scaled i) (target i) (F i)
-    (ray.point (d i)) (L := 2) (by norm_num) (by positivity : 0 ≤ R / 16)
-    (by linarith : 3 * (R / 16) < R) hc.1 hupper (hmem _ hp.1) (hmem _ hp.2)
-  have hr := ENNReal.toReal_mono
-    (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (hfinite i (w i) (v i))) hu
-  simpa only [Metric.metricDistance, ENNReal.toReal_mul,
-    ENNReal.toReal_ofReal (by norm_num : (0 : ℝ) ≤ 2)] using hr
 
 end DifferentialGeometry.Geometry.Neck.FiniteHorn
 
@@ -224,7 +169,7 @@ theorem AnnularConvergence.exists_capture_radius_subset_range
       hd hQ hscale hl (y xD) c (w xD) zc v ((hy xD).mono_left hl) hcx
       (hl ((hw xD).mono fun _ hi => hi.1)) (hl hrel) (hnear.mono_left hl)
     rw [(Metric.coneDistance_eq_zero_iff hxpos hxpos).mpr rfl, mul_zero] at hzero
-    have hsource := tendsto_source_distance_zero_of_rescaled_distance_zero H ray hR hQ target F
+    have hsource := DifferentialGeometry.Geometry.Neck.tendsto_source_distance_zero_of_rescaled_distance_zero H ray hR hQ target F
       hcompare hl (w xD) v (by
         filter_upwards [hl (hw xD), hl hv] with i hi hvi
         exact ⟨hi.2.1, hvi.1.trans hdR⟩) hzero

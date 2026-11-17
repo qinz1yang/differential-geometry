@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.BallGeometry
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.BoundedGeometry
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.LocalMetricCompactnessSeed
 
 @[expose] public section
 
@@ -120,6 +121,22 @@ theorem hasSubsequencePairwiseApproximateIsometries_of_seqBoundedGeometry
     b.exists_pairwise_approximate_isometry_subsequence_of_bounded_geometry
       (Classical.choice hd) hcomplete hconnected
   exact ⟨psi, hpsi, hpair⟩
+
+theorem staircaseMetricCompactSeedFrontier_of_seqBoundedGeometry
+    (Y : PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hgeom : SeqBoundedGeometry (I := I) Y) :
+    StaircaseMetricCompactSeedFrontier (I := I) Y := by
+  intro hcomplete hconnected hinj _hball
+  exact exists_metricCompactSeed_of_seqBoundedGeometry (I := I) Y hcomplete hconnected
+    hgeom hinj
+
+theorem staircaseApproximateIsometryFrontier_of_seqBoundedGeometry
+    (Y : PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hgeom : SeqBoundedGeometry (I := I) Y) :
+    StaircaseApproximateIsometryFrontier (I := I) Y :=
+  fun hcomplete hconnected hinj _hball =>
+    hasSubsequencePairwiseApproximateIsometries_of_seqBoundedGeometry (I := I) Y
+      hcomplete hconnected hgeom hinj
 
 end DifferentialGeometry.CheegerGromovCompactness
 

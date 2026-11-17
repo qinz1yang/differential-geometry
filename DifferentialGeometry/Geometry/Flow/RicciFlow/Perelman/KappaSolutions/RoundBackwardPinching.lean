@@ -110,12 +110,12 @@ theorem exists_backward_ricci_pinching_of_round_limit
   refine ⟨rho, c, hrho, hrhoEscape, hc, hcUpper, ?_⟩
   intro i
   have hg := hkPinch i (j i) (le_max_left _ _)
-  have hpinch := (ricci_trace_pinching_pullback_iff
+  have hpinch := (DifferentialGeometry.Geometry.ricci_trace_pinching_pullback_iff
     ((backwardSliceSequence F tau htau q).obj (phi (k0 + j i))).metric (e (j i)) (c i)).mp
       (fun x v => (hg x).2 v)
   have hsource := (DifferentialGeometry.Geometry.ricci_trace_pinching_scaleMetric_pullback_iff (F.S.family.metric (-rho i))
     (rho i)⁻¹ (inv_pos.mpr (hrho i)) (c i)).mp hpinch
-  have hpositive := scalar_positive_of_pullback_scaleMetric (F.S.family.metric (-rho i))
+  have hpositive := DifferentialGeometry.Geometry.scalar_pos_of_pullback_scaleMetric (F.S.family.metric (-rho i))
     (e (j i)) (rho i)⁻¹ (inv_pos.mpr (hrho i)) (fun x => (hg x).1)
   intro x
   refine ⟨hpositive x, fun v => ?_⟩

@@ -126,51 +126,6 @@ end
 
 end
 
-section
-
-noncomputable section
-open Filter Set
-open scoped Topology Manifold ContDiff
-
-namespace DifferentialGeometry.Geometry.Neck
-
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-
-variable {W : Type*} [TopologicalSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [T2Space W]
-  {M : ℕ → Type*} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace ThreeSpace (M i)]
-  [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)]
-
-theorem tendsto_metricDistance_map_of_local_comparison
-    (g : ℕ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (h : ∀ i, SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (M i))
-    (F : ∀ i, PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W (M i) ∞) (p : ℕ → W)
-    {R r : ℝ} (hR : 0 < R) (hr : 0 ≤ r) (hsmall : r ≤ R / 16)
-    (eps : ℕ → ℝ) (heps : Tendsto eps atTop (𝓝 0))
-    (hnonneg : ∀ᶠ i in atTop, 0 ≤ eps i)
-    (hcmp : ∀ᶠ i in atTop,
-      IsCompact (riemannianClosedBallOf (g i) (p i) R) ∧
-      riemannianClosedBallOf (g i) (p i) R ⊆ (F i).source ∧
-      ∀ y ∈ riemannianClosedBallOf (g i) (p i) R, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
-        (1 - eps i) * (g i).inner y v v ≤
-            (h i).inner (F i y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F i) y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F i) y v) ∧
-        (h i).inner (F i y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F i) y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F i) y v) ≤
-            (1 + eps i) * (g i).inner y v v)
-    (w z : ℕ → W)
-    (hpoints : ∀ᶠ i in atTop, w i ∈ riemannianClosedBallOf (g i) (p i) r ∧
-      z i ∈ riemannianClosedBallOf (g i) (p i) r)
-    {D : ℝ} (hdist : Tendsto (fun i => Metric.metricDistance (g i) (w i) (z i)) atTop (𝓝 D)) :
-    Tendsto (fun i => Metric.metricDistance (h i) (F i (w i)) (F i (z i))) atTop (𝓝 D) := by
-  simpa only [Metric.metricDistance] using
-    DifferentialGeometry.tendsto_metricDistance_map_of_local_comparison
-      (g := g) (h := h) (F := F) p hR hr hsmall eps heps hnonneg hcmp w z hpoints hdist
-
-end DifferentialGeometry.Geometry.Neck
-
-end
-
-end
 
 section
 
@@ -222,7 +177,7 @@ theorem AnnularConvergence.tendsto_source_distance_of_marked_representatives
     Tendsto (fun i => Metric.metricDistance (target i) (F i (w i)) (F i (z i))) atTop
       (𝓝 (lambda * Metric.coneDistance x₀ y₀)) := by
   let scaled := fun i => scaleMetric (metricScalarAt g (ray.point (d i))) (hQ i) g
-  apply tendsto_metricDistance_map_of_local_comparison scaled target F (fun i => ray.point (d i))
+  apply DifferentialGeometry.tendsto_metricDistance_map_of_local_comparison scaled target F (fun i => ray.point (d i))
     hR hr hsmall eps heps hnonneg
   · filter_upwards [hcompare] with i hi
     obtain ⟨cmp⟩ := hi.2.2

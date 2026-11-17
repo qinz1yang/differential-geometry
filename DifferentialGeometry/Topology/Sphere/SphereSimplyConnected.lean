@@ -370,4 +370,27 @@ theorem simplyConnectedSpace_sphere_of_two_le {k : ℕ} (hk : 2 ≤ k) :
 
 end
 
+theorem exists_spherePath (p q : sphere (0 : EuclideanSpace ℝ (Fin (2 + 1))) 1) :
+    ∃ γ : ℝ → sphere (0 : EuclideanSpace ℝ (Fin (2 + 1))) 1, Continuous γ ∧ γ (1 / 3) = p ∧ γ (2 / 3) = q := by
+  have hrank : 1 < Module.rank ℝ (EuclideanSpace ℝ (Fin (2 + 1))) := by
+    rw [← Module.finrank_eq_rank, finrank_euclideanSpace_fin]
+    exact_mod_cast (by norm_num : (1 : ℕ) < 2 + 1)
+  have hpc : IsPathConnected (sphere (0 : EuclideanSpace ℝ (Fin (2 + 1))) 1) := isPathConnected_sphere hrank 0 zero_le_one
+  let : PathConnectedSpace (sphere (0 : EuclideanSpace ℝ (Fin (2 + 1))) 1) := isPathConnected_iff_pathConnectedSpace.mp hpc
+  obtain ⟨P⟩ := PathConnectedSpace.joined p q
+  have hzero : P.extend (3 * (1 / 3 : ℝ) - 1) = p := by
+    rw [(by norm_num : 3 * (1 / 3 : ℝ) - 1 = (0 : ℝ))]
+    exact P.extend_zero
+  have hone : P.extend (3 * (2 / 3 : ℝ) - 1) = q := by
+    rw [(by norm_num : 3 * (2 / 3 : ℝ) - 1 = (1 : ℝ))]
+    exact P.extend_one
+  exact ⟨fun τ => P.extend (3 * τ - 1), P.continuous_extend.comp (by fun_prop), hzero, hone⟩
+
+instance sphereThree_connectedSpace :
+    ConnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) := by
+  refine Subtype.connectedSpace
+    (isConnected_sphere (E := EuclideanSpace ℝ (Fin 4)) ?_ 0 zero_le_one)
+  rw [← Module.finrank_eq_rank]
+  simp
+
 end DifferentialGeometry.Topology

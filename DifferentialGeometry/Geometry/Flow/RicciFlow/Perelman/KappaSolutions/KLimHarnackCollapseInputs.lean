@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimInstance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KappaSeedFrontierConsolidation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RoundSphereShrinkFlow
+public import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
 public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 
 @[expose] public section
@@ -221,13 +222,6 @@ theorem kLimHarnackCollapseInput_of_euclideanUnitBallVolume_lt {kappa : ℝ}
     (hvol : DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E) < ENNReal.ofReal kappa) :
     KLimHarnackCollapseInput.{u, uE, uH} (I := I) kappa :=
   fun hrange => absurd hrange.2 (not_le.mpr hvol)
-
-instance roundSphereThreeConnected :
-    ConnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) := by
-  refine Subtype.connectedSpace
-    (isConnected_sphere (E := EuclideanSpace ℝ (Fin 4)) ?_ 0 zero_le_one)
-  rw [← Module.finrank_eq_rank]
-  simp
 
 abbrev roundShrinkingSphereFlow :
     PointedFlowData.{0, 0, 0} (I := 𝓡 3) ancientTimeInterval where

@@ -76,14 +76,6 @@ theorem ancientZeroBallJetBound_of_local_curvature_bound
   ⟨exists_eventually_curvDerivNorm_le_of_local_curvature_bound_atZero (I := I) X hD
     hcomplete hdim hlocal hlower⟩
 
-theorem staircaseMetricCompactSeedFrontier_of_seqBoundedGeometry
-    (Y : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hgeom : SeqBoundedGeometry (I := I) Y) :
-    StaircaseMetricCompactSeedFrontier (I := I) Y := by
-  intro hcomplete hconnected hinj _hball
-  exact exists_metricCompactSeed_of_seqBoundedGeometry (I := I) Y hcomplete hconnected
-    hgeom hinj
-
 theorem exists_metricCompactLimit_atZero_of_staircaseMetricCompactSeedFrontier
     (X : PointedFlowSeq.{u, uE, uH} (I := I))
     (hD : X.D = ancientTimeInterval)

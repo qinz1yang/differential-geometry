@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TransverseGeometry
 public import DifferentialGeometry.Geometry.Riemannian.MinimizingCurve
 public import DifferentialGeometry.Topology.ThreeManifold.TransverseGeometry
@@ -23,22 +24,6 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spherePath (p q : Sphere 2) :
-    ∃ γ : ℝ → Sphere 2, Continuous γ ∧ γ (1 / 3) = p ∧ γ (2 / 3) = q := by
-  have hrank : 1 < Module.rank ℝ (EuclideanSpace ℝ (Fin (2 + 1))) := by
-    rw [← Module.finrank_eq_rank, finrank_euclideanSpace_fin]
-    exact_mod_cast (by norm_num : (1 : ℕ) < 2 + 1)
-  have hpc : IsPathConnected (Sphere 2) := isPathConnected_sphere hrank 0 zero_le_one
-  let : PathConnectedSpace (Sphere 2) := isPathConnected_iff_pathConnectedSpace.mp hpc
-  obtain ⟨P⟩ := PathConnectedSpace.joined p q
-  have hzero : P.extend (3 * (1 / 3 : ℝ) - 1) = p := by
-    rw [(by norm_num : 3 * (1 / 3 : ℝ) - 1 = (0 : ℝ))]
-    exact P.extend_zero
-  have hone : P.extend (3 * (2 / 3 : ℝ) - 1) = q := by
-    rw [(by norm_num : 3 * (2 / 3 : ℝ) - 1 = (1 : ℝ))]
-    exact P.extend_one
-  exact ⟨fun τ => P.extend (3 * τ - 1), P.continuous_extend.comp (by fun_prop), hzero, hone⟩
-
 theorem exists_transversePath_of_opposite_arms [T2Space M] {J : RealTimeInterval}
     {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) J} {eps : ℝ} {x : M} {t : ℝ}
     (neck : StrongNeck S eps x t) (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s v : ℝ}
@@ -60,7 +45,7 @@ theorem exists_transversePath_of_opposite_arms [T2Space M] {J : RealTimeInterval
     exact lt_of_mul_lt_mul_left hlt hepspos.le
   obtain ⟨hk1, hk2⟩ := abs_lt.mp hk
   obtain ⟨hl1, hl2⟩ := abs_lt.mp hl
-  obtain ⟨γ, hγc, hγp, hγq⟩ := exists_spherePath p q
+  obtain ⟨γ, hγc, hγp, hγq⟩ := DifferentialGeometry.Topology.exists_spherePath p q
   have hLb : ∀ τ ∈ Icc (1 / 3 : ℝ) (2 / 3),
       k + (l - k) * (3 * τ - 1) ∈ Ioo (-eps⁻¹) eps⁻¹ := by
     intro τ hτ

@@ -100,6 +100,65 @@ theorem BilinForm.apply_eq_zero_of_nonneg_of_self_eq_zero
       hden_sq_pos
   exact not_le_of_gt (by simpa [hcalc] using hneg) hnonneg
 
+private def degenerateCurvatureOperatorFamily (t : ℝ) :
+    (Fin 3 → ℝ) →ₗ[ℝ] (Fin 3 → ℝ) where
+  toFun x := fun i => (if i = 0 then 1 else t) * x i
+  map_add' x y := by
+    funext i
+    simp only [Pi.add_apply]
+    ring
+  map_smul' c x := by
+    funext i
+    simp only [Pi.smul_apply, RingHom.id_apply]
+    ring
+
+private theorem degenerateCurvatureOperatorFamily_nonneg (t : ℝ) (ht : 0 ≤ t)
+    (x : Fin 3 → ℝ) :
+    0 ≤ ∑ i, x i * (degenerateCurvatureOperatorFamily t x) i := by
+  have h1 : (1 : Fin 3) ≠ 0 := by decide
+  have h2 : (2 : Fin 3) ≠ 0 := by decide
+  simp only [degenerateCurvatureOperatorFamily, LinearMap.coe_mk, AddHom.coe_mk,
+    Fin.sum_univ_three, h1, h2, ite_false, ite_true, one_mul]
+  nlinarith [sq_nonneg (x 0), sq_nonneg (x 1), sq_nonneg (x 2)]
+
+private theorem degenerateCurvatureOperatorFamily_ker_zero :
+    (degenerateCurvatureOperatorFamily 0).ker ≠ ⊥ := by
+  rw [Submodule.ne_bot_iff]
+  refine ⟨(fun i : Fin 3 => if i = 0 then (0 : ℝ) else 1), ?_, ?_⟩
+  · rw [LinearMap.mem_ker]
+    funext i
+    by_cases hi : i = 0 <;> simp [degenerateCurvatureOperatorFamily, hi]
+  · intro h
+    have h1 := congrFun h 1
+    simp at h1
+
+private theorem degenerateCurvatureOperatorFamily_ker_one :
+    (degenerateCurvatureOperatorFamily 1).ker = ⊥ := by
+  rw [Submodule.eq_bot_iff]
+  intro x hx
+  funext i
+  have h := congrFun (LinearMap.mem_ker.mp hx) i
+  simpa [degenerateCurvatureOperatorFamily] using h
+
+theorem exists_posSemidefinite_family_with_nonconstant_kernel :
+    ∃ A : ℝ → ((Fin 3 → ℝ) →ₗ[ℝ] (Fin 3 → ℝ)),
+      (∀ t ∈ Set.Icc (0 : ℝ) 1, ∀ x : Fin 3 → ℝ,
+        0 ≤ ∑ i, x i * (A t x) i) ∧
+      (A 0).ker ≠ ⊥ ∧ (A 1).ker = ⊥ :=
+  ⟨degenerateCurvatureOperatorFamily,
+    fun t ht x => degenerateCurvatureOperatorFamily_nonneg t ht.1 x,
+    degenerateCurvatureOperatorFamily_ker_zero,
+    degenerateCurvatureOperatorFamily_ker_one⟩
+
+theorem exists_posSemidefinite_family_with_constant_kernel :
+    ∃ A : ℝ → ((Fin 3 → ℝ) →ₗ[ℝ] (Fin 3 → ℝ)),
+      (∀ t ∈ Set.Icc (0 : ℝ) 1, ∀ x : Fin 3 → ℝ,
+        0 ≤ ∑ i, x i * (A t x) i) ∧
+      ∀ t ∈ Set.Icc (0 : ℝ) 1, (A t).ker = (A 0).ker :=
+  ⟨fun _ => degenerateCurvatureOperatorFamily 0,
+    fun _ _ x => degenerateCurvatureOperatorFamily_nonneg 0 le_rfl x,
+    fun _ _ => rfl⟩
+
 end LinearMap
 
 end

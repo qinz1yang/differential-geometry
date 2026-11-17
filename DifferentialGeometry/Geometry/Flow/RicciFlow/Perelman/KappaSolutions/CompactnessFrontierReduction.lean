@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.LocalMetricCompactnessStaircase
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSplittingFrontier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSplittingNegativeTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalAncientFlowCompactnessReduction
@@ -40,14 +41,6 @@ theorem localStaircaseCompactnessFrontier_of_uniform
       StaircaseMetricCompactSeedFrontier (I := I) Y) :
     LocalStaircaseCompactnessFrontier (I := I) X :=
   fun _ _ => h _
-
-theorem staircaseApproximateIsometryFrontier_of_seqBoundedGeometry
-    (Y : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hgeom : SeqBoundedGeometry (I := I) Y) :
-    StaircaseApproximateIsometryFrontier (I := I) Y :=
-  fun hcomplete hconnected hinj _hball =>
-    hasSubsequencePairwiseApproximateIsometries_of_seqBoundedGeometry (I := I) Y
-      hcomplete hconnected hgeom hinj
 
 omit [CompleteSpace E] in
 theorem localStaircaseCompactnessFrontier_of_seqBoundedGeometry
