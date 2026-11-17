@@ -1060,6 +1060,7 @@ public import DifferentialGeometry.Analysis.Complex.ConformalBoundary
 public import DifferentialGeometry.Analysis.Complex.ConformalGradientHolder
 public import DifferentialGeometry.Analysis.Complex.ConformalJacobian
 public import DifferentialGeometry.Analysis.Complex.ConformalStrictRadius
+public import DifferentialGeometry.Analysis.Complex.Continuity
 public import DifferentialGeometry.Analysis.Complex.DirectionalRegularity
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Argument
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Automorphism

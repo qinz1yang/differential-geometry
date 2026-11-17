@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatCover
+public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatFold
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryFold
 import all Mathlib.Algebra.Algebra.Rat
@@ -50,66 +51,7 @@ open TwoConeFold
 
 section Sectors
 
-theorem arg_mem_Icc_of_sides {w : ℂ} {θ : ℝ} (hθ0 : 0 < θ) (hθ : θ ≤ Real.pi / 2) (hw : w ≠ 0)
-    (h1 : 0 ≤ w.im) (h2 : (exp (-((θ : ℂ) * I)) * w).im ≤ 0) : 0 ≤ arg w ∧ arg w ≤ θ := by
-  refine ⟨arg_nonneg_iff.mpr h1, ?_⟩
-  by_contra hlt
-  push Not at hlt
-  have hπ := arg_le_pi w
-  have heq : arg (exp ((-θ : ℝ) * I) * w) = -θ + arg w :=
-    arg_exp_mul_of_mem hw (by linarith [Real.pi_pos]) (by linarith)
-  have hexp : exp (((-θ : ℝ) : ℂ) * I) = exp (-((θ : ℂ) * I)) := by
-    congr 1; push_cast; ring
-  rw [hexp] at heq
-  have hne : exp (-((θ : ℂ) * I)) * w ≠ 0 := mul_ne_zero (Complex.exp_ne_zero _) hw
-  have hsin := Complex.sin_arg (exp (-((θ : ℂ) * I)) * w)
-  rw [heq] at hsin
-  have hpos : 0 < Real.sin (-θ + arg w) := Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)
-  rw [hsin] at hpos
-  have hn : 0 < ‖exp (-((θ : ℂ) * I)) * w‖ := norm_pos_iff.mpr hne
-  have := (div_pos_iff_of_pos_right hn).mp hpos
-  linarith
-
 variable {σ : Euclidean.EuclidShape}
-
-theorem triangle_sector_one {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.vertexOne) :
-    σ.rotOne z ≠ 0 ∧ -(σ.θ₁ / 2) < arg (σ.rotOne z) ∧ arg (σ.rotOne z) < 3 * σ.θ₁ / 2 := by
-  have hne : σ.rotOne z ≠ 0 := by
-    intro h
-    apply h1
-    rw [Euclidean.EuclidShape.rotOne, neg_eq_zero, mul_eq_zero] at h
-    rcases h with h | h
-    · exact absurd h (Complex.exp_ne_zero _)
-    · exact sub_eq_zero.mp h
-  have a := hz 1
-  have b := hz 2
-  rw [σ.wallSide_one_eq_im_rotOne] at a
-  rw [σ.wallSide_two_eq_rotOne] at b
-  obtain ⟨c1, c2⟩ := arg_mem_Icc_of_sides σ.θ₁_pos σ.θ₁_le hne a (by linarith)
-  exact ⟨hne, by linarith only [c1, σ.θ₁_pos], by linarith only [c2, σ.θ₁_pos]⟩
-
-theorem triangle_sector_two {z : ℂ} (hz : z ∈ σ.triangle) (h2 : z ≠ σ.vertexTwo) :
-    σ.rotTwo z ≠ 0 ∧ -(σ.θ₂ / 2) < arg (σ.rotTwo z) ∧ arg (σ.rotTwo z) < 3 * σ.θ₂ / 2 := by
-  have hne : σ.rotTwo z ≠ 0 := by
-    intro h
-    apply h2
-    rw [Euclidean.EuclidShape.rotTwo, neg_eq_zero, mul_eq_zero] at h
-    rcases h with h | h
-    · exact absurd h (Complex.exp_ne_zero _)
-    · exact sub_eq_zero.mp h
-  have a : 0 ≤ (σ.rotTwo z).im := hz 2
-  have b := hz 0
-  rw [σ.wallSide_zero_eq_rotTwo] at b
-  obtain ⟨c1, c2⟩ := arg_mem_Icc_of_sides σ.θ₂_pos σ.θ₂_le hne a (by linarith)
-  exact ⟨hne, by linarith only [c1, σ.θ₂_pos], by linarith only [c2, σ.θ₂_pos]⟩
-
-theorem triangle_sector_three {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) :
-    z ≠ 0 ∧ -(σ.θ₃ / 2) < arg z ∧ arg z < 3 * σ.θ₃ / 2 := by
-  have a : 0 ≤ z.im := hz 0
-  have b := hz 1
-  rw [σ.wallSide_one_eq_rotThree] at b
-  obtain ⟨c1, c2⟩ := arg_mem_Icc_of_sides σ.θ₃_pos σ.θ₃_le h0 a (by linarith)
-  exact ⟨h0, by linarith only [c1, σ.θ₃_pos], by linarith only [c2, σ.θ₃_pos]⟩
 
 end Sectors
 
@@ -142,13 +84,13 @@ theorem flatMap_of_triangle {x : ModelCoordinates} (hz : planeOf x ∈ (𝒦).σ
   · exact ⟨flatMap_of_main C hc h3 h0 D hm, hdom (Or.inl hm)⟩
   · refine ⟨?_, hdom (Or.inr (Or.inl hd))⟩
     rw [flatMap_of_discOne C hc h3 _ hd]
-    exact tubeOne_eq_liftP C hc h3 h0 D hd (triangle_sector_one hz hz1)
+    exact tubeOne_eq_liftP C hc h3 h0 D hd (Geometry.Euclidean.EuclidShape.triangle_sector_one hz hz1)
   · refine ⟨?_, hdom (Or.inr (Or.inr (Or.inl hd)))⟩
     rw [flatMap_of_discTwo C hc h3 _ hd]
-    exact tubeTwo_eq_liftP C hc h3 h0 D hd (triangle_sector_two hz hz2)
+    exact tubeTwo_eq_liftP C hc h3 h0 D hd (Geometry.Euclidean.EuclidShape.triangle_sector_two hz hz2)
   · refine ⟨?_, hdom (Or.inr (Or.inr (Or.inr hd)))⟩
     rw [flatMap_of_discThree C hc h3 _ hd]
-    exact tubeThree_eq_liftP C hc h3 h0 D hd (triangle_sector_three hz hz0)
+    exact tubeThree_eq_liftP C hc h3 h0 D hd (Geometry.Euclidean.EuclidShape.triangle_sector_three hz hz0)
 
 theorem flatMap_of_conjTriangle {x : ModelCoordinates}
     (hz : conj (planeOf x) ∈ (𝒦).σ.triangle) (hz0 : conj (planeOf x) ≠ 0)
@@ -173,15 +115,15 @@ theorem flatMap_of_conjTriangle {x : ModelCoordinates}
   · have hd' : planeOf x ∈ discOneMirror (𝒦).D := (mem_discOneMirror_iff _).2 hd
     refine ⟨?_, hdom (Or.inr (Or.inl hd'))⟩
     rw [flatMap_of_discOneMirror C hc h3 _ hd']
-    exact tubeOne_eq_liftM C hc h3 h0 D hd (triangle_sector_one hz hz1)
+    exact tubeOne_eq_liftM C hc h3 h0 D hd (Geometry.Euclidean.EuclidShape.triangle_sector_one hz hz1)
   · have hd' : planeOf x ∈ discTwo (𝒦).D := hconj (fun w hw => conj_mem_discTwo _ hw) hd
     refine ⟨?_, hdom (Or.inr (Or.inr (Or.inl hd')))⟩
     rw [flatMap_of_discTwo C hc h3 _ hd']
-    exact tubeTwo_eq_liftM C hc h3 h0 D hd' (triangle_sector_two hz hz2)
+    exact tubeTwo_eq_liftM C hc h3 h0 D hd' (Geometry.Euclidean.EuclidShape.triangle_sector_two hz hz2)
   · have hd' : planeOf x ∈ discThree (𝒦).D := hconj (fun w hw => conj_mem_discThree _ hw) hd
     refine ⟨?_, hdom (Or.inr (Or.inr (Or.inr hd')))⟩
     rw [flatMap_of_discThree C hc h3 _ hd']
-    exact tubeThree_eq_liftM C hc h3 h0 D hd' (triangle_sector_three hz hz0)
+    exact tubeThree_eq_liftM C hc h3 h0 D hd' (Geometry.Euclidean.EuclidShape.triangle_sector_three hz hz0)
 
 theorem surjective_flatMap (q : W.pieceInterior ⊤) :
     ∃ x ∈ flatDomain (𝒦), flatMap C hc h3 (𝒦) x = q := by

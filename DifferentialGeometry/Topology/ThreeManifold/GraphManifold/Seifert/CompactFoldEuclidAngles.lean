@@ -1,6 +1,9 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
+public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
+public import DifferentialGeometry.Analysis.Complex.Continuity
+public import DifferentialGeometry.Analysis.Complex.Polar
 public import DifferentialGeometry.Analysis.Complex.PolarJacobian
 public import DifferentialGeometry.Geometry.Euclidean.CircleAngle
 
@@ -39,15 +42,6 @@ theorem continuous_circ (c z : ℂ) : Continuous (circ c z) := by
 
 theorem norm_circ_sub (c z : ℂ) (t : ℝ) : ‖circ c z t - c‖ = ‖z - c‖ := by
   rw [circ, add_sub_cancel_left, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
-
-theorem hasDerivAt_norm_curve {γ : ℝ → ℂ} {V : ℂ} (hγ : HasDerivAt γ V 0) (q : ℂ)
-    (h : γ 0 ≠ q) :
-    HasDerivAt (fun t => ‖γ t - q‖)
-      (((γ 0 - q).re * V.re + (γ 0 - q).im * V.im) / ‖γ 0 - q‖) 0 := by
-  have hmain := HasDerivAt.norm_sub hγ h
-  refine hmain.congr_deriv ?_
-  simp only [Complex.inner, mul_re, conj_re, conj_im, sub_re, sub_im]
-  ring
 
 theorem eventually_circ_mem {c z : ℂ} {s : Set ℂ} (hs : IsOpen s) (hz : z ∈ s) :
     ∀ᶠ t in 𝓝 (0 : ℝ), circ c z t ∈ s := by
@@ -119,29 +113,6 @@ open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable (σ : Geometry.Euclidean.EuclidShape)
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.hasDerivAt_wallSide_zero_curve {γ : ℝ → ℂ} {V : ℂ} (hγ : HasDerivAt γ V 0) :
-    HasDerivAt (fun t => σ.wallSide 0 (γ t)) V.im 0 := by
-  have h : HasDerivAt (fun t => (γ t).im) V.im 0 := by
-    refine (imCLM.hasFDerivAt.comp_hasDerivAt (0 : ℝ) hγ).congr_deriv ?_
-    simp
-  exact h
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.hasDerivAt_wallSide_one_curve {γ : ℝ → ℂ} {V : ℂ} (hγ : HasDerivAt γ V 0) :
-    HasDerivAt (fun t => σ.wallSide 1 (γ t))
-      (Real.sin σ.θ₃ * V.re - Real.cos σ.θ₃ * V.im) 0 := by
-  have hre : HasDerivAt (fun t => (γ t).re) V.re 0 := by
-    refine (reCLM.hasFDerivAt.comp_hasDerivAt (0 : ℝ) hγ).congr_deriv ?_
-    simp
-  have him : HasDerivAt (fun t => (γ t).im) V.im 0 := by
-    refine (imCLM.hasFDerivAt.comp_hasDerivAt (0 : ℝ) hγ).congr_deriv ?_
-    simp
-  have e : (fun t => σ.wallSide 1 (γ t)) =
-      fun t => Real.sin σ.θ₃ * (γ t).re - Real.cos σ.θ₃ * (γ t).im := by
-    funext t
-    rw [Geometry.Euclidean.EuclidShape.wallSide_one_apply]
-  rw [e]
-  exact (hre.const_mul _).sub (him.const_mul _)
-
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.hasDerivAt_wallSide_two_curve {γ : ℝ → ℂ} {V : ℂ} (hγ : HasDerivAt γ V 0) :
     HasDerivAt (fun t => σ.wallSide 2 (γ t))
       (-(Real.sin σ.θ₂ * V.re) - Real.cos σ.θ₂ * V.im) 0 := by
@@ -159,46 +130,11 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.hasDerivAt_wa
   refine ((hasDerivAt_const _ _).sub (hre.const_mul _)).sub (him.const_mul _) |>.congr_deriv ?_
   ring
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.vertexTwo_im' : σ.vertexTwo.im = 0 := by
-  simp only [Geometry.Euclidean.EuclidShape.vertexTwo, ofReal_im]
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.inner_circOne_zero (z : ℂ) :
-    z.re * ((z - σ.vertexOne) * I).re + z.im * ((z - σ.vertexOne) * I).im =
-      Real.sin σ.θ₂ * σ.wallSide 1 z := by
-  rw [Geometry.Euclidean.EuclidShape.wallSide_one_apply]
-  simp only [mul_re, mul_im, sub_re, sub_im, I_re, I_im, σ.vertexOne_re, σ.vertexOne_im]
-  ring
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.inner_circOne_two (z : ℂ) :
-    (z - σ.vertexTwo).re * ((z - σ.vertexOne) * I).re +
-      (z - σ.vertexTwo).im * ((z - σ.vertexOne) * I).im = -(Real.sin σ.θ₃ * σ.wallSide 2 z) := by
-  have he := σ.sin_θ₁_eq
-  rw [Geometry.Euclidean.EuclidShape.wallSide_two_apply]
-  simp only [mul_re, mul_im, sub_re, sub_im, I_re, I_im, σ.vertexOne_re, σ.vertexOne_im,
-    show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _, σ.vertexTwo_im']
-  linear_combination z.im * he
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.inner_circTwo_zero (z : ℂ) :
-    z.re * ((z - σ.vertexTwo) * I).re + z.im * ((z - σ.vertexTwo) * I).im =
-      -(Real.sin σ.θ₁ * σ.wallSide 0 z) := by
-  rw [Geometry.Euclidean.EuclidShape.wallSide_zero_apply]
-  simp only [mul_re, mul_im, sub_re, sub_im, I_re, I_im, show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _, σ.vertexTwo_im']
-  ring
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.inner_circTwo_one (z : ℂ) :
-    (z - σ.vertexOne).re * ((z - σ.vertexTwo) * I).re +
-      (z - σ.vertexOne).im * ((z - σ.vertexTwo) * I).im = Real.sin σ.θ₃ * σ.wallSide 2 z := by
-  have he := σ.sin_θ₁_eq
-  rw [Geometry.Euclidean.EuclidShape.wallSide_two_apply]
-  simp only [mul_re, mul_im, sub_re, sub_im, I_re, I_im, σ.vertexOne_re, σ.vertexOne_im,
-    show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _, σ.vertexTwo_im']
-  linear_combination (-(z.im)) * he
-
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.inner_circThree_two (z : ℂ) :
     (z - σ.vertexTwo).re * (z * I).re + (z - σ.vertexTwo).im * (z * I).im =
       Real.sin σ.θ₁ * σ.wallSide 0 z := by
   rw [Geometry.Euclidean.EuclidShape.wallSide_zero_apply]
-  simp only [mul_re, mul_im, sub_re, sub_im, I_re, I_im, show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _, σ.vertexTwo_im']
+  simp only [mul_re, mul_im, sub_re, sub_im, I_re, I_im, show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _, σ.vertexTwo_im]
   ring
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.inner_circThree_one (z : ℂ) :
@@ -256,15 +192,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.modThree_circ
   rw [sub_zero, sub_zero] at this
   rw [this]
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.wall_deriv_one_one (z : ℂ) :
-    Real.sin σ.θ₃ * ((z - σ.vertexOne) * I).re - Real.cos σ.θ₃ * ((z - σ.vertexOne) * I).im =
-      (σ.rotOne z).re := by
-  simp only [Geometry.Euclidean.EuclidShape.rotOne, neg_re, mul_re, mul_im, sub_re, sub_im, I_re, I_im,
-    σ.vertexOne_re, σ.vertexOne_im]
-  rw [show -((σ.θ₃ : ℂ) * I) = ((-σ.θ₃ : ℝ) : ℂ) * I by push_cast; ring,
-    Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, Real.cos_neg, Real.sin_neg]
-  ring
-
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.wall_deriv_one_two (z : ℂ) :
     -(Real.sin σ.θ₂ * ((z - σ.vertexOne) * I).re) - Real.cos σ.θ₂ * ((z - σ.vertexOne) * I).im =
       (σ.rotTwo z).re - Real.sin σ.θ₃ := by
@@ -285,14 +212,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.wall_deriv_tw
       (σ.rotTwo z).re := by
   simp only [Geometry.Euclidean.EuclidShape.rotTwo, neg_re, mul_re, mul_im, sub_re, sub_im, I_re, I_im,
     Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im]
-  ring
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.wall_deriv_three_one (z : ℂ) :
-    Real.sin σ.θ₃ * (z * I).re - Real.cos σ.θ₃ * (z * I).im =
-      -(exp (-((σ.θ₃ : ℂ) * I)) * z).re := by
-  rw [show -((σ.θ₃ : ℂ) * I) = ((-σ.θ₃ : ℝ) : ℂ) * I by push_cast; ring]
-  simp only [mul_re, mul_im, I_re, I_im, Complex.exp_ofReal_mul_I_re,
-    Complex.exp_ofReal_mul_I_im, Real.cos_neg, Real.sin_neg]
   ring
 
 def _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleOneAtOne (z : ℂ) : ℝ :=
@@ -393,15 +312,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_hasDer
       have := div_pos this (by norm_num : (0 : ℝ) < 3 / 2)
       linarith
     linarith
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.norm_sub_vertexOne_eq_rotTwo (z : ℂ) :
-    ‖z - σ.vertexOne‖ = ‖(Real.sin σ.θ₃ : ℂ) - σ.rotTwo z‖ := by
-  have hm := σ.vertexTwo_sub_vertexOne
-  have e : (Real.sin σ.θ₃ : ℂ) - σ.rotTwo z = exp ((σ.θ₂ : ℂ) * I) * (z - σ.vertexOne) := by
-    rw [Geometry.Euclidean.EuclidShape.rotTwo, show z - σ.vertexTwo = (z - σ.vertexOne) - (σ.vertexTwo - σ.vertexOne) by ring,
-      hm, mul_sub, mul_left_comm, ← Complex.exp_add, add_neg_cancel, Complex.exp_zero, mul_one]
-    ring
-  rw [e, norm_mul, norm_exp_ofReal_mul_I, one_mul]
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_hasDerivAt_angleTwoAtOne {z : ℂ} (hz : z ∈ σ.domTwo)
     (hpos : 0 < σ.modOne z - ((σ.bridgeTwo z).re - 3 / 2)) :
@@ -531,7 +441,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_hasDer
       apply DifferentialGeometry.Topology.ThreeManifold.Seifert.re_pos_of_im_eq_zero_sph
       · rw [← norm_neg, neg_sub, sub_re, show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _]
         exact hz.2.1
-      · rw [sub_im, σ.vertexTwo_im', zero_sub, neg_eq_zero]
+      · rw [sub_im, σ.vertexTwo_im, zero_sub, neg_eq_zero]
         exact hw
     have hv : ((σ.vertexTwo - z) * I).im = -((z - σ.vertexTwo) * I).im := by
       rw [← neg_sub, neg_mul, neg_im]
@@ -663,76 +573,47 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_hasDer
     have := div_pos this (by norm_num : (0 : ℝ) < 3 / 2)
     linarith
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_re_comp {f : ℂ → ℂ} {z : ℂ} (hf : ContDiffAt ℝ ∞ f z) :
-    ContDiffAt ℝ ∞ (fun u => (f u).re) z := reCLM.contDiff.contDiffAt.comp z hf
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_im_comp {f : ℂ → ℂ} {z : ℂ} (hf : ContDiffAt ℝ ∞ f z) :
-    ContDiffAt ℝ ∞ (fun u => (f u).im) z := imCLM.contDiff.contDiffAt.comp z hf
-
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_angleOneAtOne {z : ℂ} (hz : z ∈ σ.domOne)
     (hpos : 0 < σ.modOne z + ((σ.bridgeOne z).re - 3 / 2)) :
     ContDiffAt ℝ ∞ σ.angleOneAtOne z :=
   ConeShape.contDiffAt_halfArg_comp (σ.contDiffAt_modOne (σ.ne_vertexOne_of_mem_domOne hz))
-    ((Geometry.Euclidean.EuclidShape.contDiffAt_re_comp (σ.contDiffAt_bridgeOne hz)).sub contDiffAt_const)
-    (Geometry.Euclidean.EuclidShape.contDiffAt_im_comp (σ.contDiffAt_bridgeOne hz)) hpos
+    ((Complex.contDiffAt_re_comp (σ.contDiffAt_bridgeOne hz)).sub contDiffAt_const)
+    (Complex.contDiffAt_im_comp (σ.contDiffAt_bridgeOne hz)) hpos
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_angleTwoAtOne {z : ℂ} (hz : z ∈ σ.domTwo)
     (hpos : 0 < σ.modOne z - ((σ.bridgeTwo z).re - 3 / 2)) :
     ContDiffAt ℝ ∞ σ.angleTwoAtOne z :=
   ConeShape.contDiffAt_negHalfArg_comp (σ.contDiffAt_modOne (σ.ne_vertexOne_of_mem_domTwo hz))
-    ((Geometry.Euclidean.EuclidShape.contDiffAt_re_comp (σ.contDiffAt_bridgeTwo hz)).sub contDiffAt_const)
-    (Geometry.Euclidean.EuclidShape.contDiffAt_im_comp (σ.contDiffAt_bridgeTwo hz)) hpos
+    ((Complex.contDiffAt_re_comp (σ.contDiffAt_bridgeTwo hz)).sub contDiffAt_const)
+    (Complex.contDiffAt_im_comp (σ.contDiffAt_bridgeTwo hz)) hpos
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_angleTwoAtTwo {z : ℂ} (hz : z ∈ σ.domTwo)
     (hpos : 0 < σ.modTwo z + ((σ.bridgeTwo z).re + 3 / 2)) :
     ContDiffAt ℝ ∞ σ.angleTwoAtTwo z :=
   ConeShape.contDiffAt_halfArg_comp (σ.contDiffAt_modTwo (σ.ne_vertexTwo_of_mem_domTwo hz))
-    ((Geometry.Euclidean.EuclidShape.contDiffAt_re_comp (σ.contDiffAt_bridgeTwo hz)).add contDiffAt_const)
-    (Geometry.Euclidean.EuclidShape.contDiffAt_im_comp (σ.contDiffAt_bridgeTwo hz)) hpos
+    ((Complex.contDiffAt_re_comp (σ.contDiffAt_bridgeTwo hz)).add contDiffAt_const)
+    (Complex.contDiffAt_im_comp (σ.contDiffAt_bridgeTwo hz)) hpos
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_angleZeroAtTwo {z : ℂ} (hz : z ∈ σ.domZero)
     (hpos : 0 < σ.modTwo z - ((σ.bridgeZero z).re + 3 / 2)) :
     ContDiffAt ℝ ∞ σ.angleZeroAtTwo z :=
   ConeShape.contDiffAt_negHalfArg_comp (σ.contDiffAt_modTwo (σ.ne_vertexTwo_of_mem_domZero hz))
-    ((Geometry.Euclidean.EuclidShape.contDiffAt_re_comp (σ.contDiffAt_bridgeZero hz)).add contDiffAt_const)
-    (Geometry.Euclidean.EuclidShape.contDiffAt_im_comp (σ.contDiffAt_bridgeZero hz)) hpos
+    ((Complex.contDiffAt_re_comp (σ.contDiffAt_bridgeZero hz)).add contDiffAt_const)
+    (Complex.contDiffAt_im_comp (σ.contDiffAt_bridgeZero hz)) hpos
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_angleOneAtThree {z : ℂ} (hz : z ∈ σ.domOne)
     (hpos : 0 < σ.modThree z + (σ.bridgeOne z).re) :
     ContDiffAt ℝ ∞ σ.angleOneAtThree z :=
   ConeShape.contDiffAt_halfArg_comp (σ.contDiffAt_modThree (σ.ne_zero_of_mem_domOne hz))
-    (Geometry.Euclidean.EuclidShape.contDiffAt_re_comp (σ.contDiffAt_bridgeOne hz))
-    (Geometry.Euclidean.EuclidShape.contDiffAt_im_comp (σ.contDiffAt_bridgeOne hz)) hpos
+    (Complex.contDiffAt_re_comp (σ.contDiffAt_bridgeOne hz))
+    (Complex.contDiffAt_im_comp (σ.contDiffAt_bridgeOne hz)) hpos
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_angleZeroAtThree {z : ℂ} (hz : z ∈ σ.domZero)
     (hpos : 0 < σ.modThree z - (σ.bridgeZero z).re) :
     ContDiffAt ℝ ∞ σ.angleZeroAtThree z :=
   ConeShape.contDiffAt_negHalfArg_comp (σ.contDiffAt_modThree (σ.ne_zero_of_mem_domZero hz))
-    (Geometry.Euclidean.EuclidShape.contDiffAt_re_comp (σ.contDiffAt_bridgeZero hz))
-    (Geometry.Euclidean.EuclidShape.contDiffAt_im_comp (σ.contDiffAt_bridgeZero hz)) hpos
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.polar_of_norm_sub (u c : ℂ) {S : ℝ} (hc : c.im = 0) (h : ‖u - c‖ = S) :
-    (u.re - c.re) ^ 2 + u.im ^ 2 = S ^ 2 := by
-  have := ConeShape.sq_add_sq_eq_of_norm h
-  simpa [hc] using this
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.eq_of_polar {u : ℂ} {c S θ : ℝ}
-    (h : (⟨u.re - c, u.im⟩ : ℂ) = (S : ℂ) * exp ((θ : ℂ) * I)) :
-    u = c + (S : ℂ) * exp ((θ : ℂ) * I) := by
-  rw [← h]
-  apply Complex.ext <;> simp
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.eq_of_polar_add {u : ℂ} {c S θ : ℝ}
-    (h : (⟨u.re + c, u.im⟩ : ℂ) = (S : ℂ) * exp ((θ : ℂ) * I)) :
-    u = ((-c : ℝ) : ℂ) + (S : ℂ) * exp ((θ : ℂ) * I) := by
-  rw [← h]
-  apply Complex.ext <;> simp
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.eq_of_polar_zero {u : ℂ} {S θ : ℝ}
-    (h : (⟨u.re, u.im⟩ : ℂ) = (S : ℂ) * exp ((θ : ℂ) * I)) :
-    u = ((0 : ℝ) : ℂ) + (S : ℂ) * exp ((θ : ℂ) * I) := by
-  rw [← h]
-  apply Complex.ext <;> simp
+    (Complex.contDiffAt_re_comp (σ.contDiffAt_bridgeZero hz))
+    (Complex.contDiffAt_im_comp (σ.contDiffAt_bridgeZero hz)) hpos
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.bridgeOne_eq_polar_one {z : ℂ} (hz : z ∈ σ.domOne)
     (hpos : 0 < σ.modOne z + ((σ.bridgeOne z).re - 3 / 2)) :
@@ -740,9 +621,9 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.bridgeOne_eq_
   have hn : ‖σ.bridgeOne z - ((3 / 2 : ℝ) : ℂ)‖ = σ.modOne z := by
     push_cast
     exact (σ.norm_bridgeOne hz).2
-  have hsq := Geometry.Euclidean.EuclidShape.polar_of_norm_sub (σ.bridgeOne z) ((3 / 2 : ℝ) : ℂ) (by simp) hn
+  have hsq := Complex.polar_of_norm_sub (σ.bridgeOne z) ((3 / 2 : ℝ) : ℂ) (by simp) hn
   rw [ofReal_re] at hsq
-  exact Geometry.Euclidean.EuclidShape.eq_of_polar (DifferentialGeometry.Geometry.Euclidean.halfArg_polar (σ.modOne_pos z) hpos hsq)
+  exact Complex.eq_of_polar (DifferentialGeometry.Geometry.Euclidean.halfArg_polar (σ.modOne_pos z) hpos hsq)
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.bridgeTwo_eq_polar_one {z : ℂ} (hz : z ∈ σ.domTwo)
     (hpos : 0 < σ.modOne z - ((σ.bridgeTwo z).re - 3 / 2)) :
@@ -750,9 +631,9 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.bridgeTwo_eq_
   have hn : ‖σ.bridgeTwo z - ((3 / 2 : ℝ) : ℂ)‖ = σ.modOne z := by
     push_cast
     exact (σ.norm_bridgeTwo hz).1
-  have hsq := Geometry.Euclidean.EuclidShape.polar_of_norm_sub (σ.bridgeTwo z) ((3 / 2 : ℝ) : ℂ) (by simp) hn
+  have hsq := Complex.polar_of_norm_sub (σ.bridgeTwo z) ((3 / 2 : ℝ) : ℂ) (by simp) hn
   rw [ofReal_re] at hsq
-  exact Geometry.Euclidean.EuclidShape.eq_of_polar (negHalfArg_polar (σ.modOne_pos z) hpos hsq)
+  exact Complex.eq_of_polar (negHalfArg_polar (σ.modOne_pos z) hpos hsq)
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.bridgeTwo_eq_polar_two {z : ℂ} (hz : z ∈ σ.domTwo)
     (hpos : 0 < σ.modTwo z + ((σ.bridgeTwo z).re + 3 / 2)) :
@@ -762,9 +643,9 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.bridgeTwo_eq_
     push_cast
     rw [sub_neg_eq_add]
     exact (σ.norm_bridgeTwo hz).2
-  have hsq := Geometry.Euclidean.EuclidShape.polar_of_norm_sub (σ.bridgeTwo z) ((-(3 / 2) : ℝ) : ℂ) (by simp) hn
+  have hsq := Complex.polar_of_norm_sub (σ.bridgeTwo z) ((-(3 / 2) : ℝ) : ℂ) (by simp) hn
   rw [ofReal_re, sub_neg_eq_add] at hsq
-  exact Geometry.Euclidean.EuclidShape.eq_of_polar_add (DifferentialGeometry.Geometry.Euclidean.halfArg_polar (σ.modTwo_pos z) hpos hsq)
+  exact Complex.eq_of_polar_add (DifferentialGeometry.Geometry.Euclidean.halfArg_polar (σ.modTwo_pos z) hpos hsq)
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.bridgeZero_eq_polar_two {z : ℂ} (hz : z ∈ σ.domZero)
     (hpos : 0 < σ.modTwo z - ((σ.bridgeZero z).re + 3 / 2)) :
@@ -774,9 +655,9 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.bridgeZero_eq
     push_cast
     rw [sub_neg_eq_add]
     exact (σ.norm_bridgeZero hz).2
-  have hsq := Geometry.Euclidean.EuclidShape.polar_of_norm_sub (σ.bridgeZero z) ((-(3 / 2) : ℝ) : ℂ) (by simp) hn
+  have hsq := Complex.polar_of_norm_sub (σ.bridgeZero z) ((-(3 / 2) : ℝ) : ℂ) (by simp) hn
   rw [ofReal_re, sub_neg_eq_add] at hsq
-  exact Geometry.Euclidean.EuclidShape.eq_of_polar_add (negHalfArg_polar (σ.modTwo_pos z) hpos hsq)
+  exact Complex.eq_of_polar_add (negHalfArg_polar (σ.modTwo_pos z) hpos hsq)
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.bridgeOne_eq_polar_three {z : ℂ} (hz : z ∈ σ.domOne)
     (hpos : 0 < σ.modThree z + (σ.bridgeOne z).re) :
@@ -785,9 +666,9 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.bridgeOne_eq_
     push_cast
     rw [sub_zero]
     exact (σ.norm_bridgeOne hz).1
-  have hsq := Geometry.Euclidean.EuclidShape.polar_of_norm_sub (σ.bridgeOne z) ((0 : ℝ) : ℂ) (by simp) hn
+  have hsq := Complex.polar_of_norm_sub (σ.bridgeOne z) ((0 : ℝ) : ℂ) (by simp) hn
   rw [ofReal_re, sub_zero] at hsq
-  exact Geometry.Euclidean.EuclidShape.eq_of_polar_zero (DifferentialGeometry.Geometry.Euclidean.halfArg_polar (σ.modThree_pos hz.2.2) hpos hsq)
+  exact Complex.eq_of_polar_zero (DifferentialGeometry.Geometry.Euclidean.halfArg_polar (σ.modThree_pos hz.2.2) hpos hsq)
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.bridgeZero_eq_polar_three {z : ℂ} (hz : z ∈ σ.domZero)
     (hpos : 0 < σ.modThree z - (σ.bridgeZero z).re) :
@@ -797,9 +678,9 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.bridgeZero_eq
     push_cast
     rw [sub_zero]
     exact (σ.norm_bridgeZero hz).1
-  have hsq := Geometry.Euclidean.EuclidShape.polar_of_norm_sub (σ.bridgeZero z) ((0 : ℝ) : ℂ) (by simp) hn
+  have hsq := Complex.polar_of_norm_sub (σ.bridgeZero z) ((0 : ℝ) : ℂ) (by simp) hn
   rw [ofReal_re, sub_zero] at hsq
-  exact Geometry.Euclidean.EuclidShape.eq_of_polar_zero (negHalfArg_polar (σ.modThree_pos hz.2.2) hpos hsq)
+  exact Complex.eq_of_polar_zero (negHalfArg_polar (σ.modThree_pos hz.2.2) hpos hsq)
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.halfArg_mem_Ico {S R J : ℝ} (hSR : 0 < S + R) (hJ : 0 ≤ J) :
     0 ≤ halfArg S R J ∧ halfArg S R J < Real.pi := by
@@ -839,8 +720,8 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleOneAtOne
     (hw1 : 0 ≤ σ.wallSide 1 z) (hw2 : 0 ≤ σ.wallSide 2 z)
     (hre : (σ.bridgeTwo z).re ≤ (σ.bridgeOne z).re) :
     σ.angleOneAtOne z ≤ σ.angleTwoAtOne z := by
-  have hn1 := Geometry.Euclidean.EuclidShape.polar_of_norm_sub (σ.bridgeOne z) (3 / 2) (by simp) (σ.norm_bridgeOne hz1).2
-  have hn2 := Geometry.Euclidean.EuclidShape.polar_of_norm_sub (σ.bridgeTwo z) (3 / 2) (by simp) (σ.norm_bridgeTwo hz2).1
+  have hn1 := Complex.polar_of_norm_sub (σ.bridgeOne z) (3 / 2) (by simp) (σ.norm_bridgeOne hz1).2
+  have hn2 := Complex.polar_of_norm_sub (σ.bridgeTwo z) (3 / 2) (by simp) (σ.norm_bridgeTwo hz2).1
   simp only [div_ofNat_re, Complex.re_ofNat] at hn1 hn2
   have hI1 : 0 ≤ (σ.bridgeOne z).im := by
     rw [Geometry.Euclidean.EuclidShape.bridgeOne, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]
@@ -862,8 +743,8 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleTwoAtTwo
     rw [sub_neg_eq_add]; exact (σ.norm_bridgeTwo hz2).2
   have e0 : ‖σ.bridgeZero z - -(3 / 2)‖ = σ.modTwo z := by
     rw [sub_neg_eq_add]; exact (σ.norm_bridgeZero hz0).2
-  have hn2 := Geometry.Euclidean.EuclidShape.polar_of_norm_sub (σ.bridgeTwo z) (-(3 / 2)) (by simp) e2
-  have hn0 := Geometry.Euclidean.EuclidShape.polar_of_norm_sub (σ.bridgeZero z) (-(3 / 2)) (by simp) e0
+  have hn2 := Complex.polar_of_norm_sub (σ.bridgeTwo z) (-(3 / 2)) (by simp) e2
+  have hn0 := Complex.polar_of_norm_sub (σ.bridgeZero z) (-(3 / 2)) (by simp) e0
   simp only [neg_re, div_ofNat_re, Complex.re_ofNat, sub_neg_eq_add] at hn2 hn0
   have hI2 : 0 ≤ (σ.bridgeTwo z).im := by
     rw [bridgeTwo, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]
@@ -885,8 +766,8 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleOneAtThr
     rw [sub_zero]; exact (σ.norm_bridgeOne hz1).1
   have e0 : ‖σ.bridgeZero z - 0‖ = σ.modThree z := by
     rw [sub_zero]; exact (σ.norm_bridgeZero hz0).1
-  have hn1 := Geometry.Euclidean.EuclidShape.polar_of_norm_sub (σ.bridgeOne z) 0 (by simp) e1
-  have hn0 := Geometry.Euclidean.EuclidShape.polar_of_norm_sub (σ.bridgeZero z) 0 (by simp) e0
+  have hn1 := Complex.polar_of_norm_sub (σ.bridgeOne z) 0 (by simp) e1
+  have hn0 := Complex.polar_of_norm_sub (σ.bridgeZero z) 0 (by simp) e0
   simp only [zero_re, sub_zero] at hn1 hn0
   have hI1 : 0 ≤ (σ.bridgeOne z).im := by
     rw [Geometry.Euclidean.EuclidShape.bridgeOne, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]
@@ -905,12 +786,7 @@ def _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.psiTwo (z : ℂ) 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_discAngle_comp {f : ℂ → ℂ} {z : ℂ} (hf : ContDiffAt ℝ ∞ f z)
     (h : 0 < ‖f z‖ + (f z).re) : ContDiffAt ℝ ∞ (fun u => discAngle (f u)) z :=
   ConeShape.contDiffAt_halfArg_comp (hf.norm ℝ (ne_zero_of_pos_norm_add_re_sph h))
-    (Geometry.Euclidean.EuclidShape.contDiffAt_re_comp hf) (Geometry.Euclidean.EuclidShape.contDiffAt_im_comp hf) h
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiff_rotOne : ContDiff ℝ ∞ σ.rotOne := by
-  have h : σ.rotOne = fun z => -(exp (-((σ.θ₃ : ℂ) * I)) * (z - σ.vertexOne)) := rfl
-  rw [h]
-  exact ((Geometry.Euclidean.EuclidShape.contDiff_mul_aux _).comp (contDiff_id.sub contDiff_const)).neg
+    (Complex.contDiffAt_re_comp hf) (Complex.contDiffAt_im_comp hf) h
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_psiOne {z : ℂ} (h : 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re) :
     ContDiffAt ℝ ∞ σ.psiOne z :=

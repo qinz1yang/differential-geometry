@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCover
+public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeInjective
 public import DifferentialGeometry.Analysis.Calculus.CircularArc
@@ -922,7 +923,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.valid
   have d0 : z ∈ σ.domZero := by
     refine ⟨norm_add_re_pos_of_im_ne himp.ne', ?_, hz2⟩
     have hne : (σ.vertexTwo - z).im ≠ 0 := by
-      rw [sub_im, Geometry.Euclidean.EuclidShape.vertexTwo_im']
+      rw [sub_im, Geometry.Euclidean.EuclidShape.vertexTwo_im]
       exact (sub_neg.mpr himp).ne
     have := norm_add_re_pos_of_im_ne hne
     rwa [← norm_neg, neg_sub, sub_re, show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _] at this

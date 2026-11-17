@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCorners
+public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
 public import Mathlib.Analysis.Complex.Trigonometric
 
@@ -238,7 +239,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.incenter_re :
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.incenter_im : σ.incenter.im =
     Real.sin σ.θ₁ * (Real.sin σ.θ₂ * Real.sin σ.θ₃) / σ.sinSum := by
-  simp only [incenter, add_im, im_ofReal_mul, σ.vertexOne_im, σ.vertexTwo_im', mul_zero,
+  simp only [incenter, add_im, im_ofReal_mul, σ.vertexOne_im, σ.vertexTwo_im, mul_zero,
     add_zero]
   ring
 
@@ -264,7 +265,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.wallSide_two_
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.rotTwo_re_eq (z : ℂ) : (σ.rotTwo z).re = -(Real.cos σ.θ₂ * z.re) +
     Real.cos σ.θ₂ * Real.sin σ.θ₁ + Real.sin σ.θ₂ * z.im := by
   simp only [Geometry.Euclidean.EuclidShape.rotTwo, neg_re, mul_re, sub_re, sub_im, Complex.exp_ofReal_mul_I_re,
-    Complex.exp_ofReal_mul_I_im, show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _, σ.vertexTwo_im']
+    Complex.exp_ofReal_mul_I_im, show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _, σ.vertexTwo_im]
   ring
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.rotTwo_incenter_re : (σ.rotTwo σ.incenter).re = σ.radTwo := by

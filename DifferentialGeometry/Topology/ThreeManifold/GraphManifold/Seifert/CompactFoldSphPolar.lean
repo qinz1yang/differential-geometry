@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Analysis.Complex.PolarJacobian
+public import DifferentialGeometry.Analysis.Complex.Continuity
+public import DifferentialGeometry.Analysis.Complex.Polar
 public import DifferentialGeometry.Geometry.Euclidean.CircleAngle
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidAngles
@@ -73,46 +75,46 @@ theorem contDiffAt_sphAngleOneAtOne {z : ℂ} (hz : z ∈ σ.sphDomOne)
     ContDiffAt ℝ ∞ σ.sphAngleOneAtOne z :=
   ConeShape.contDiffAt_halfArg_comp (contDiffAt_sphModOne hs
       (one_add_conj_vertexOne_ne_of_domOne hz) (sphMoeb_vertexOne_ne_of_domOne hs hz))
-    ((Geometry.Euclidean.EuclidShape.contDiffAt_re_comp (contDiffAt_sphBridgeOne hs hz)).sub contDiffAt_const)
-    (Geometry.Euclidean.EuclidShape.contDiffAt_im_comp (contDiffAt_sphBridgeOne hs hz)) hpos
+    ((Complex.contDiffAt_re_comp (contDiffAt_sphBridgeOne hs hz)).sub contDiffAt_const)
+    (Complex.contDiffAt_im_comp (contDiffAt_sphBridgeOne hs hz)) hpos
 
 theorem contDiffAt_sphAngleTwoAtOne {z : ℂ} (hz : z ∈ σ.sphDomTwo)
     (hpos : 0 < σ.sphModOne z - ((σ.sphBridgeTwo z).re - 3 / 2)) :
     ContDiffAt ℝ ∞ σ.sphAngleTwoAtOne z :=
   ConeShape.contDiffAt_negHalfArg_comp (contDiffAt_sphModOne hs hz.2.1
       (sphMoeb_vertexOne_ne_of_domTwo hs hz))
-    ((Geometry.Euclidean.EuclidShape.contDiffAt_re_comp (contDiffAt_sphBridgeTwo hs hz)).sub contDiffAt_const)
-    (Geometry.Euclidean.EuclidShape.contDiffAt_im_comp (contDiffAt_sphBridgeTwo hs hz)) hpos
+    ((Complex.contDiffAt_re_comp (contDiffAt_sphBridgeTwo hs hz)).sub contDiffAt_const)
+    (Complex.contDiffAt_im_comp (contDiffAt_sphBridgeTwo hs hz)) hpos
 
 theorem contDiffAt_sphAngleTwoAtTwo {z : ℂ} (hz : z ∈ σ.sphDomTwo)
     (hpos : 0 < σ.sphModTwo z + ((σ.sphBridgeTwo z).re + 3 / 2)) :
     ContDiffAt ℝ ∞ σ.sphAngleTwoAtTwo z :=
   ConeShape.contDiffAt_halfArg_comp (contDiffAt_sphModTwo hs
       (one_add_vertexTwo_ne_of_domTwo hz) (sphMoeb_vertexTwo_ne_of_domTwo hs hz))
-    ((Geometry.Euclidean.EuclidShape.contDiffAt_re_comp (contDiffAt_sphBridgeTwo hs hz)).add contDiffAt_const)
-    (Geometry.Euclidean.EuclidShape.contDiffAt_im_comp (contDiffAt_sphBridgeTwo hs hz)) hpos
+    ((Complex.contDiffAt_re_comp (contDiffAt_sphBridgeTwo hs hz)).add contDiffAt_const)
+    (Complex.contDiffAt_im_comp (contDiffAt_sphBridgeTwo hs hz)) hpos
 
 theorem contDiffAt_sphAngleZeroAtTwo {z : ℂ} (hz : z ∈ σ.sphDomZero)
     (hpos : 0 < σ.sphModTwo z - ((σ.sphBridgeZero z).re + 3 / 2)) :
     ContDiffAt ℝ ∞ σ.sphAngleZeroAtTwo z :=
   ConeShape.contDiffAt_negHalfArg_comp (contDiffAt_sphModTwo hs
       (one_add_vertexTwo_ne_of_domZero hz) (sphMoeb_vertexTwo_ne_of_domZero hz))
-    ((Geometry.Euclidean.EuclidShape.contDiffAt_re_comp (contDiffAt_sphBridgeZero hs hz)).add contDiffAt_const)
-    (Geometry.Euclidean.EuclidShape.contDiffAt_im_comp (contDiffAt_sphBridgeZero hs hz)) hpos
+    ((Complex.contDiffAt_re_comp (contDiffAt_sphBridgeZero hs hz)).add contDiffAt_const)
+    (Complex.contDiffAt_im_comp (contDiffAt_sphBridgeZero hs hz)) hpos
 
 theorem contDiffAt_sphAngleOneAtThree {z : ℂ} (hz : z ∈ σ.sphDomOne)
     (hpos : 0 < σ.sphModThree z + (σ.sphBridgeOne z).re) :
     ContDiffAt ℝ ∞ σ.sphAngleOneAtThree z :=
   ConeShape.contDiffAt_halfArg_comp (contDiffAt_sphModThree hs (ne_zero_of_domOne hz))
-    (Geometry.Euclidean.EuclidShape.contDiffAt_re_comp (contDiffAt_sphBridgeOne hs hz))
-    (Geometry.Euclidean.EuclidShape.contDiffAt_im_comp (contDiffAt_sphBridgeOne hs hz)) hpos
+    (Complex.contDiffAt_re_comp (contDiffAt_sphBridgeOne hs hz))
+    (Complex.contDiffAt_im_comp (contDiffAt_sphBridgeOne hs hz)) hpos
 
 theorem contDiffAt_sphAngleZeroAtThree {z : ℂ} (hz : z ∈ σ.sphDomZero)
     (hpos : 0 < σ.sphModThree z - (σ.sphBridgeZero z).re) :
     ContDiffAt ℝ ∞ σ.sphAngleZeroAtThree z :=
   ConeShape.contDiffAt_negHalfArg_comp (contDiffAt_sphModThree hs (ne_zero_of_domZero hz))
-    (Geometry.Euclidean.EuclidShape.contDiffAt_re_comp (contDiffAt_sphBridgeZero hs hz))
-    (Geometry.Euclidean.EuclidShape.contDiffAt_im_comp (contDiffAt_sphBridgeZero hs hz)) hpos
+    (Complex.contDiffAt_re_comp (contDiffAt_sphBridgeZero hs hz))
+    (Complex.contDiffAt_im_comp (contDiffAt_sphBridgeZero hs hz)) hpos
 
 theorem sphBridgeOne_eq_polar_one {z : ℂ} (hz : z ∈ σ.sphDomOne)
     (hpos : 0 < σ.sphModOne z + ((σ.sphBridgeOne z).re - 3 / 2)) :
@@ -121,9 +123,9 @@ theorem sphBridgeOne_eq_polar_one {z : ℂ} (hz : z ∈ σ.sphDomOne)
   have hn : ‖σ.sphBridgeOne z - ((3 / 2 : ℝ) : ℂ)‖ = σ.sphModOne z := by
     push_cast
     exact (norm_sphBridgeOne hs hz).2
-  have hsq := Geometry.Euclidean.EuclidShape.polar_of_norm_sub (σ.sphBridgeOne z) ((3 / 2 : ℝ) : ℂ) (by simp) hn
+  have hsq := Complex.polar_of_norm_sub (σ.sphBridgeOne z) ((3 / 2 : ℝ) : ℂ) (by simp) hn
   rw [ofReal_re] at hsq
-  exact Geometry.Euclidean.EuclidShape.eq_of_polar (DifferentialGeometry.Geometry.Euclidean.halfArg_polar (sphModOne_pos hs z) hpos hsq)
+  exact Complex.eq_of_polar (DifferentialGeometry.Geometry.Euclidean.halfArg_polar (sphModOne_pos hs z) hpos hsq)
 
 theorem sphBridgeTwo_eq_polar_one {z : ℂ} (hz : z ∈ σ.sphDomTwo)
     (hpos : 0 < σ.sphModOne z - ((σ.sphBridgeTwo z).re - 3 / 2)) :
@@ -132,9 +134,9 @@ theorem sphBridgeTwo_eq_polar_one {z : ℂ} (hz : z ∈ σ.sphDomTwo)
   have hn : ‖σ.sphBridgeTwo z - ((3 / 2 : ℝ) : ℂ)‖ = σ.sphModOne z := by
     push_cast
     exact (norm_sphBridgeTwo hs hz).1
-  have hsq := Geometry.Euclidean.EuclidShape.polar_of_norm_sub (σ.sphBridgeTwo z) ((3 / 2 : ℝ) : ℂ) (by simp) hn
+  have hsq := Complex.polar_of_norm_sub (σ.sphBridgeTwo z) ((3 / 2 : ℝ) : ℂ) (by simp) hn
   rw [ofReal_re] at hsq
-  exact Geometry.Euclidean.EuclidShape.eq_of_polar (negHalfArg_polar (sphModOne_pos hs z) hpos hsq)
+  exact Complex.eq_of_polar (negHalfArg_polar (sphModOne_pos hs z) hpos hsq)
 
 theorem sphBridgeTwo_eq_polar_two {z : ℂ} (hz : z ∈ σ.sphDomTwo)
     (hpos : 0 < σ.sphModTwo z + ((σ.sphBridgeTwo z).re + 3 / 2)) :
@@ -144,9 +146,9 @@ theorem sphBridgeTwo_eq_polar_two {z : ℂ} (hz : z ∈ σ.sphDomTwo)
     push_cast
     rw [sub_neg_eq_add]
     exact (norm_sphBridgeTwo hs hz).2
-  have hsq := Geometry.Euclidean.EuclidShape.polar_of_norm_sub (σ.sphBridgeTwo z) ((-(3 / 2) : ℝ) : ℂ) (by simp) hn
+  have hsq := Complex.polar_of_norm_sub (σ.sphBridgeTwo z) ((-(3 / 2) : ℝ) : ℂ) (by simp) hn
   rw [ofReal_re, sub_neg_eq_add] at hsq
-  exact Geometry.Euclidean.EuclidShape.eq_of_polar_add (DifferentialGeometry.Geometry.Euclidean.halfArg_polar (sphModTwo_pos hs z) hpos hsq)
+  exact Complex.eq_of_polar_add (DifferentialGeometry.Geometry.Euclidean.halfArg_polar (sphModTwo_pos hs z) hpos hsq)
 
 theorem sphBridgeZero_eq_polar_two {z : ℂ} (hz : z ∈ σ.sphDomZero)
     (hpos : 0 < σ.sphModTwo z - ((σ.sphBridgeZero z).re + 3 / 2)) :
@@ -156,9 +158,9 @@ theorem sphBridgeZero_eq_polar_two {z : ℂ} (hz : z ∈ σ.sphDomZero)
     push_cast
     rw [sub_neg_eq_add]
     exact (norm_sphBridgeZero hs hz).2
-  have hsq := Geometry.Euclidean.EuclidShape.polar_of_norm_sub (σ.sphBridgeZero z) ((-(3 / 2) : ℝ) : ℂ) (by simp) hn
+  have hsq := Complex.polar_of_norm_sub (σ.sphBridgeZero z) ((-(3 / 2) : ℝ) : ℂ) (by simp) hn
   rw [ofReal_re, sub_neg_eq_add] at hsq
-  exact Geometry.Euclidean.EuclidShape.eq_of_polar_add (negHalfArg_polar (sphModTwo_pos hs z) hpos hsq)
+  exact Complex.eq_of_polar_add (negHalfArg_polar (sphModTwo_pos hs z) hpos hsq)
 
 theorem sphBridgeOne_eq_polar_three {z : ℂ} (hz : z ∈ σ.sphDomOne)
     (hpos : 0 < σ.sphModThree z + (σ.sphBridgeOne z).re) :
@@ -168,9 +170,9 @@ theorem sphBridgeOne_eq_polar_three {z : ℂ} (hz : z ∈ σ.sphDomOne)
     push_cast
     rw [sub_zero]
     exact (norm_sphBridgeOne hs hz).1
-  have hsq := Geometry.Euclidean.EuclidShape.polar_of_norm_sub (σ.sphBridgeOne z) ((0 : ℝ) : ℂ) (by simp) hn
+  have hsq := Complex.polar_of_norm_sub (σ.sphBridgeOne z) ((0 : ℝ) : ℂ) (by simp) hn
   rw [ofReal_re, sub_zero] at hsq
-  exact Geometry.Euclidean.EuclidShape.eq_of_polar_zero
+  exact Complex.eq_of_polar_zero
     (DifferentialGeometry.Geometry.Euclidean.halfArg_polar (sphModThree_pos (sphCanon_bounds_one hs hz).2) hpos hsq)
 
 theorem sphBridgeZero_eq_polar_three {z : ℂ} (hz : z ∈ σ.sphDomZero)
@@ -181,9 +183,9 @@ theorem sphBridgeZero_eq_polar_three {z : ℂ} (hz : z ∈ σ.sphDomZero)
     push_cast
     rw [sub_zero]
     exact (norm_sphBridgeZero hs hz).1
-  have hsq := Geometry.Euclidean.EuclidShape.polar_of_norm_sub (σ.sphBridgeZero z) ((0 : ℝ) : ℂ) (by simp) hn
+  have hsq := Complex.polar_of_norm_sub (σ.sphBridgeZero z) ((0 : ℝ) : ℂ) (by simp) hn
   rw [ofReal_re, sub_zero] at hsq
-  exact Geometry.Euclidean.EuclidShape.eq_of_polar_zero
+  exact Complex.eq_of_polar_zero
     (negHalfArg_polar (sphModThree_pos (sphCanon_bounds_zero hs hz).2) hpos hsq)
 
 theorem sphAngleOneAtOne_le_sphAngleTwoAtOne {z : ℂ} (hz1 : z ∈ σ.sphDomOne)
@@ -192,9 +194,9 @@ theorem sphAngleOneAtOne_le_sphAngleTwoAtOne {z : ℂ} (hz1 : z ∈ σ.sphDomOne
     (hw1 : 0 ≤ σ.wallSide 1 z) (hw2 : 0 ≤ σ.sphSideTwo z)
     (hre : (σ.sphBridgeTwo z).re ≤ (σ.sphBridgeOne z).re) :
     σ.sphAngleOneAtOne z ≤ σ.sphAngleTwoAtOne z := by
-  have hn1 := Geometry.Euclidean.EuclidShape.polar_of_norm_sub (σ.sphBridgeOne z) (3 / 2) (by simp)
+  have hn1 := Complex.polar_of_norm_sub (σ.sphBridgeOne z) (3 / 2) (by simp)
     (norm_sphBridgeOne hs hz1).2
-  have hn2 := Geometry.Euclidean.EuclidShape.polar_of_norm_sub (σ.sphBridgeTwo z) (3 / 2) (by simp)
+  have hn2 := Complex.polar_of_norm_sub (σ.sphBridgeTwo z) (3 / 2) (by simp)
     (norm_sphBridgeTwo hs hz2).1
   simp only [div_ofNat_re, Complex.re_ofNat] at hn1 hn2
   have hI1 : 0 ≤ (σ.sphBridgeOne z).im := by
@@ -218,8 +220,8 @@ theorem sphAngleTwoAtTwo_le_sphAngleZeroAtTwo {z : ℂ} (hz2 : z ∈ σ.sphDomTw
     rw [sub_neg_eq_add]; exact (norm_sphBridgeTwo hs hz2).2
   have e0 : ‖σ.sphBridgeZero z - -(3 / 2)‖ = σ.sphModTwo z := by
     rw [sub_neg_eq_add]; exact (norm_sphBridgeZero hs hz0).2
-  have hn2 := Geometry.Euclidean.EuclidShape.polar_of_norm_sub (σ.sphBridgeTwo z) (-(3 / 2)) (by simp) e2
-  have hn0 := Geometry.Euclidean.EuclidShape.polar_of_norm_sub (σ.sphBridgeZero z) (-(3 / 2)) (by simp) e0
+  have hn2 := Complex.polar_of_norm_sub (σ.sphBridgeTwo z) (-(3 / 2)) (by simp) e2
+  have hn0 := Complex.polar_of_norm_sub (σ.sphBridgeZero z) (-(3 / 2)) (by simp) e0
   simp only [neg_re, div_ofNat_re, Complex.re_ofNat, sub_neg_eq_add] at hn2 hn0
   have hI2 : 0 ≤ (σ.sphBridgeTwo z).im := by
     rw [sphBridgeTwo, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]
@@ -242,8 +244,8 @@ theorem sphAngleOneAtThree_le_sphAngleZeroAtThree {z : ℂ} (hz1 : z ∈ σ.sphD
     rw [sub_zero]; exact (norm_sphBridgeOne hs hz1).1
   have e0 : ‖σ.sphBridgeZero z - 0‖ = σ.sphModThree z := by
     rw [sub_zero]; exact (norm_sphBridgeZero hs hz0).1
-  have hn1 := Geometry.Euclidean.EuclidShape.polar_of_norm_sub (σ.sphBridgeOne z) 0 (by simp) e1
-  have hn0 := Geometry.Euclidean.EuclidShape.polar_of_norm_sub (σ.sphBridgeZero z) 0 (by simp) e0
+  have hn1 := Complex.polar_of_norm_sub (σ.sphBridgeOne z) 0 (by simp) e1
+  have hn0 := Complex.polar_of_norm_sub (σ.sphBridgeZero z) 0 (by simp) e0
   simp only [zero_re, sub_zero] at hn1 hn0
   have hI1 : 0 ≤ (σ.sphBridgeOne z).im := by
     rw [sphBridgeOne, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryChart
+public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatLifts
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
 import all Mathlib.Algebra.Algebra.Rat
@@ -437,13 +438,6 @@ theorem tubeTwo_fst_ne_zero (K : FlatDatum) {x : ModelCoordinates}
     (h : K.σ.rotTwo (planeOf x) ≠ 0) : (K.tubeTwo x).1 ≠ 0 :=
   mul_ne_zero h (Circle.coe_ne_zero _)
 
-theorem rotTwo_ne_zero_of_conj (σ : Euclidean.EuclidShape) {z : ℂ} (h : σ.rotTwo (conj z) ≠ 0) :
-    σ.rotTwo z ≠ 0 := by
-  intro h0
-  apply h
-  change σ.rotTwo (σ.refl 0 z) = 0
-  rw [σ.rotTwo_refl_zero, h0, map_zero, mul_zero]
-
 variable (h0 : d.orbChi = 0) (D : (C.closedEuclidShape hc h3 h0).toCompactShape.FoldData)
 
 set_option hygiene false in
@@ -506,7 +500,7 @@ theorem tubeTwo_eq_liftM {x : ModelCoordinates} (hd : planeOf x ∈ discTwo (�
       arg ((𝒦).σ.rotTwo (planeOf (reflectMap (𝒦).c₀ x))) < 3 * (𝒦).σ.θ₂ / 2 := by
     rw [planeOf_reflectMap]; exact hs
   have hne : ((𝒦).tubeTwo x).1 ≠ 0 :=
-    tubeTwo_fst_ne_zero _ (rotTwo_ne_zero_of_conj _ hs.1)
+    tubeTwo_fst_ne_zero _ (Geometry.Euclidean.EuclidShape.rotTwo_ne_zero_of_conj _ hs.1)
   unfold FlatDatum.liftM
   rw [(𝒦).liftP_eq_seamFwd_tubeTwo hd' hs', ← seamFwd_conjPair,
     (𝒦).conjPair_tubeTwo_reflect hd]

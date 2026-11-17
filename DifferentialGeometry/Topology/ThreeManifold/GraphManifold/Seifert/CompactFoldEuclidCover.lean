@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidPieces
+public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
 public import Mathlib.Analysis.Complex.Trigonometric
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
@@ -241,7 +242,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.im_pos_of_cor
     linarith [σ.radOne_lt_altitude]
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.wallSide_one_vertexTwo' : σ.wallSide 1 σ.vertexTwo = Real.sin σ.θ₁ * Real.sin σ.θ₃ := by
-  rw [Geometry.Euclidean.EuclidShape.wallSide_one_apply, show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _, Geometry.Euclidean.EuclidShape.vertexTwo_im']
+  rw [Geometry.Euclidean.EuclidShape.wallSide_one_apply, show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _, Geometry.Euclidean.EuclidShape.vertexTwo_im]
   ring
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.abs_wallSide_one_sub_le (z w : ℂ) : |σ.wallSide 1 z - σ.wallSide 1 w| ≤ ‖z - w‖ := by
@@ -316,7 +317,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.foldBlend_lt_
   have hcs := Real.sin_sq_add_cos_sq σ.θ₃
   have h2 : ‖z - σ.vertexTwo‖ = Real.sin σ.θ₁ - z.re := by
     rw [← pow_left_inj₀ (norm_nonneg _) (by linarith) two_ne_zero,
-      Geometry.sq_norm_complex, sub_re, sub_im, show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _, Geometry.Euclidean.EuclidShape.vertexTwo_im', hy]
+      Geometry.sq_norm_complex, sub_re, sub_im, show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _, Geometry.Euclidean.EuclidShape.vertexTwo_im, hy]
     ring
   have h1 : ‖z - σ.vertexOne‖ ^ 2 - (Real.sin σ.θ₂ - z.re) ^ 2 =
       2 * z.re * Real.sin σ.θ₂ * (1 - Real.cos σ.θ₃) := by
@@ -375,7 +376,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.foldBlend_gt_
     linear_combination (t - Real.sin σ.θ₂) ^ 2 * hcs
   have h2 : ‖z - σ.vertexTwo‖ ^ 2 - (Real.sin σ.θ₁ - t) ^ 2 =
       2 * t * Real.sin σ.θ₁ * (1 - Real.cos σ.θ₃) := by
-    rw [Geometry.sq_norm_complex, sub_re, sub_im, show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _, Geometry.Euclidean.EuclidShape.vertexTwo_im', hxr, hyr]
+    rw [Geometry.sq_norm_complex, sub_re, sub_im, show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _, Geometry.Euclidean.EuclidShape.vertexTwo_im, hxr, hyr]
     linear_combination t ^ 2 * hcs
   have hpos : 0 < 2 * t * Real.sin σ.θ₁ * (1 - Real.cos σ.θ₃) := by
     have : 0 < 1 - Real.cos σ.θ₃ := by linarith

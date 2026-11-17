@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatMoves
+public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.EuclideanDomain.Basic
 import all Mathlib.Algebra.EuclideanDomain.Field
@@ -333,24 +334,6 @@ theorem iterate_screwThree {x : ModelCoordinates} (hd : planeOf x ∈ discThree 
     rw [K.planeOf_screwThree, hrot, pow_succ]
     ring
 
-theorem rotOne_eq_zero_iff (σ : Euclidean.EuclidShape) {z : ℂ} : σ.rotOne z = 0 ↔ z = σ.vertexOne := by
-  constructor
-  · intro h
-    rw [Euclidean.EuclidShape.rotOne, neg_eq_zero, mul_eq_zero] at h
-    rcases h with h | h
-    · exact absurd h (Complex.exp_ne_zero _)
-    · exact sub_eq_zero.mp h
-  · rintro rfl; exact σ.rotOne_vertexOne
-
-theorem rotTwo_eq_zero_iff (σ : Euclidean.EuclidShape) {z : ℂ} : σ.rotTwo z = 0 ↔ z = σ.vertexTwo := by
-  constructor
-  · intro h
-    rw [Euclidean.EuclidShape.rotTwo, neg_eq_zero, mul_eq_zero] at h
-    rcases h with h | h
-    · exact absurd h (Complex.exp_ne_zero _)
-    · exact sub_eq_zero.mp h
-  · rintro rfl; exact σ.rotTwo_vertexTwo
-
 theorem circle_pow_mul_ne_zero (a : ℝ) (k : ℕ) {w : ℂ} (hw : w ≠ 0) :
     (Circle.exp a : ℂ) ^ k * w ≠ 0 :=
   mul_ne_zero (pow_ne_zero _ (Circle.coe_ne_zero _)) hw
@@ -360,7 +343,7 @@ theorem exists_reduced_discOne {x : ModelCoordinates} (hd : planeOf x ∈ discOn
       y ∈ reducedSet K := by
   by_cases h : K.σ.rotOne (planeOf x) = 0
   · exact ⟨x, FoldRel.refl (flatDomain K).isOpen (discOne_subset_domain K hd),
-      Or.inl ((rotOne_eq_zero_iff K.σ).1 h)⟩
+      Or.inl ((Geometry.Euclidean.EuclidShape.rotOne_eq_zero_iff K.σ).1 h)⟩
   have hθ := K.σ.θ₁_pos
   have hθ' := K.σ.θ₁_le
   obtain ⟨k, hk1, hk2⟩ := exists_rot_window (a := -K.σ.θ₁) K.p₁_pos K.σ.θ₁_mul
@@ -390,7 +373,7 @@ theorem exists_reduced_discTwo {x : ModelCoordinates} (hd : planeOf x ∈ discTw
       y ∈ reducedSet K := by
   by_cases h : K.σ.rotTwo (planeOf x) = 0
   · exact ⟨x, FoldRel.refl (flatDomain K).isOpen (discTwo_subset_domain K hd),
-      Or.inr (Or.inl ((rotTwo_eq_zero_iff K.σ).1 h))⟩
+      Or.inr (Or.inl ((Geometry.Euclidean.EuclidShape.rotTwo_eq_zero_iff K.σ).1 h))⟩
   have hθ := K.σ.θ₂_pos
   have hθ' := K.σ.θ₂_le
   obtain ⟨k, hk1, hk2⟩ := exists_rot_window (a := 0) K.p₂_pos K.σ.θ₂_mul

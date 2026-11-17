@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatWalls
+public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Algebra.AddConstMap.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Biproducts
@@ -133,56 +134,6 @@ variable {σ : Geometry.Euclidean.EuclidShape} (D : σ.toCompactShape.FoldData)
 theorem ofReal_mem_wedgeSet {x a : ℝ} (hx : 0 < x) (ha : 0 < a) : (x : ℂ) ∈ wedgeSet a :=
   ⟨by exact_mod_cast hx.ne', by rw [arg_ofReal_of_nonneg hx.le, abs_zero]; exact ha⟩
 
-omit D in
-theorem rotOne_smul_vertexOne (t : ℝ) :
-    σ.rotOne ((t : ℂ) * σ.vertexOne) = (((1 - t) * Real.sin σ.θ₂ : ℝ) : ℂ) := by
-  rw [Geometry.Euclidean.EuclidShape.rotOne, Geometry.Euclidean.EuclidShape.vertexOne]
-  have e : exp (-((σ.θ₃ : ℂ) * I)) * exp ((σ.θ₃ : ℂ) * I) = 1 := by
-    rw [← Complex.exp_add, neg_add_cancel, Complex.exp_zero]
-  rw [ofReal_mul, ofReal_sub, ofReal_one]
-  linear_combination (((1 : ℂ) - t) * ((Real.sin σ.θ₂ : ℝ) : ℂ)) * e
-
-omit D in
-theorem rot_smul_vertexOne (t : ℝ) :
-    exp (-((σ.θ₃ : ℂ) * I)) * ((t : ℂ) * σ.vertexOne) = ((t * Real.sin σ.θ₂ : ℝ) : ℂ) := by
-  rw [Geometry.Euclidean.EuclidShape.vertexOne]
-  have e : exp (-((σ.θ₃ : ℂ) * I)) * exp ((σ.θ₃ : ℂ) * I) = 1 := by
-    rw [← Complex.exp_add, neg_add_cancel, Complex.exp_zero]
-  rw [ofReal_mul]
-  linear_combination ((t : ℂ) * ((Real.sin σ.θ₂ : ℝ) : ℂ)) * e
-
-omit D in
-theorem rotTwo_smul_vertexTwo (t : ℝ) :
-    exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo ((t : ℂ) * σ.vertexTwo) =
-      (((1 - t) * Real.sin σ.θ₁ : ℝ) : ℂ) := by
-  rw [Geometry.Euclidean.EuclidShape.rotTwo, Geometry.Euclidean.EuclidShape.vertexTwo]
-  have e : exp (-((σ.θ₂ : ℂ) * I)) * exp ((σ.θ₂ : ℂ) * I) = 1 := by
-    rw [← Complex.exp_add, neg_add_cancel, Complex.exp_zero]
-  rw [ofReal_mul, ofReal_sub, ofReal_one]
-  linear_combination (((1 : ℂ) - t) * ((Real.sin σ.θ₁ : ℝ) : ℂ)) * e
-
-omit D in
-theorem rotTwo_segTwo (t : ℝ) :
-    σ.rotTwo (σ.vertexTwo + (t : ℂ) * (σ.vertexOne - σ.vertexTwo)) =
-      ((t * Real.sin σ.θ₃ : ℝ) : ℂ) := by
-  rw [Geometry.Euclidean.EuclidShape.rotTwo, add_sub_cancel_left, ← neg_sub σ.vertexTwo σ.vertexOne,
-    σ.vertexTwo_sub_vertexOne]
-  have e : exp ((σ.θ₂ : ℂ) * I) * exp (-((σ.θ₂ : ℂ) * I)) = 1 := by
-    rw [← Complex.exp_add, add_neg_cancel, Complex.exp_zero]
-  rw [ofReal_mul]
-  linear_combination ((t : ℂ) * ((Real.sin σ.θ₃ : ℝ) : ℂ)) * e
-
-omit D in
-theorem rot_rotOne_segTwo (t : ℝ) :
-    exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne (σ.vertexTwo + (t : ℂ) * (σ.vertexOne - σ.vertexTwo)) =
-      (((1 - t) * Real.sin σ.θ₃ : ℝ) : ℂ) := by
-  have hz : σ.vertexTwo + (t : ℂ) * (σ.vertexOne - σ.vertexTwo) =
-      σ.vertexOne + ((1 - t : ℝ) : ℂ) * (σ.vertexTwo - σ.vertexOne) := by push_cast; ring
-  rw [hz, rotOne_segOne]
-  have e : exp (-((σ.θ₁ : ℂ) * I)) * exp ((σ.θ₁ : ℂ) * I) = 1 := by
-    rw [← Complex.exp_add, neg_add_cancel, Complex.exp_zero]
-  linear_combination ((((1 - t) * Real.sin σ.θ₃ : ℝ)) : ℂ) * e
-
 theorem kap_lt_mul {r s : ℝ} (hr : 0 < r) (hrr : r = radOne D ∨ r = radTwo D ∨ r = radThree D)
     (hs0 : 0 < s) (hs : sProd σ ≤ s) : kap D < r * s := by
   have := kap_le_of D hr hrr hs
@@ -224,9 +175,9 @@ theorem mem_cover_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
   have ht1 : t < 1 := lt_of_le_of_ne n1 (fun h => h1 (by rw [hzb, h, ofReal_one, one_mul]))
   refine ⟨foldWall_diff_subset_V' D 1 ⟨⟨hz, hw⟩, h0⟩, hk0, hk2, by rwa [hr], by rwa [hr],
     (re_f_wallOne D hz hw h0 h1).1, Or.inr ?_, Or.inr ?_⟩
-  · rw [hzb, rotOne_smul_vertexOne]
+  · rw [hzb, Geometry.Euclidean.EuclidShape.rotOne_smul_vertexOne]
     exact ofReal_mem_wedgeSet (by nlinarith) (by linarith [σ.θ₁_pos])
-  · rw [hzb, rot_smul_vertexOne]
+  · rw [hzb, Geometry.Euclidean.EuclidShape.rot_smul_vertexOne]
     exact ofReal_mem_wedgeSet (by nlinarith) (by linarith [σ.θ₃_pos])
 
 theorem mem_cover_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSide 0 z = 0)
@@ -265,7 +216,7 @@ theorem mem_cover_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSi
   have ht1 : t < 1 := lt_of_le_of_ne n1 (fun h => h2 (by rw [hzb, h, ofReal_one, one_mul]))
   refine ⟨foldWall_diff_subset_V' D 0 ⟨⟨hz, hw⟩, h0⟩, hk1, hk2, by rwa [hr], by rwa [hr],
     (re_f_wallZero D hz hw h0 h2).2, Or.inr ?_, Or.inr ?_⟩
-  · rw [hzb, rotTwo_smul_vertexTwo]
+  · rw [hzb, Geometry.Euclidean.EuclidShape.rotTwo_smul_vertexTwo]
     exact ofReal_mem_wedgeSet (by nlinarith) (by linarith [σ.θ₂_pos])
   · rw [hzb, Geometry.Euclidean.EuclidShape.vertexTwo, ← ofReal_mul]
     exact ofReal_mem_wedgeSet (by nlinarith) (by linarith [σ.θ₃_pos])
@@ -316,9 +267,9 @@ theorem mem_cover_of_wallTwo {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
     hre.1, hre.2, ?_, Or.inr ?_, Or.inr ?_⟩
   · rw [normSq_apply, him, mul_zero, add_zero]
     nlinarith [hre.1, hre.2]
-  · rw [hzb, rot_rotOne_segTwo]
+  · rw [hzb, Geometry.Euclidean.EuclidShape.rot_rotOne_segTwo]
     exact ofReal_mem_wedgeSet (by nlinarith) (by linarith [σ.θ₁_pos])
-  · rw [hzb, rotTwo_segTwo]
+  · rw [hzb, Geometry.Euclidean.EuclidShape.rotTwo_segTwo]
     exact ofReal_mem_wedgeSet (by nlinarith) (by linarith [σ.θ₂_pos])
 
 theorem triangle_diff_subset_cover :

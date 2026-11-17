@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidLayout
+public import DifferentialGeometry.Analysis.Complex.Continuity
+public import DifferentialGeometry.Analysis.Complex.Polar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGerms
 
@@ -93,7 +95,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.det_fderiv_br
   have h1 := σ.ne_vertexOne_of_mem_domOne hz
   have hcont : ContinuousAt (fun u => σ.modOne u + ((σ.bridgeOne u).re - 3 / 2)) z :=
     ((σ.contDiffAt_modOne h1).continuousAt).add
-      ((Geometry.Euclidean.EuclidShape.contDiffAt_re_comp (σ.contDiffAt_bridgeOne hz)).continuousAt.sub continuousAt_const)
+      ((Complex.contDiffAt_re_comp (σ.contDiffAt_bridgeOne hz)).continuousAt.sub continuousAt_const)
   have hev : σ.bridgeOne =ᶠ[𝓝 z] fun u => ((3 / 2 : ℝ) : ℂ) +
       ((3 / 2 + Geometry.Euclidean.EuclidShape.profileSlope * (‖u - σ.vertexOne‖ - σ.radOne) : ℝ) : ℂ) *
         exp ((σ.angleOneAtOne u : ℂ) * I) := by
@@ -109,7 +111,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.det_fderiv_br
   have h1 := σ.ne_vertexOne_of_mem_domTwo hz
   have hcont : ContinuousAt (fun u => σ.modOne u - ((σ.bridgeTwo u).re - 3 / 2)) z :=
     ((σ.contDiffAt_modOne h1).continuousAt).sub
-      ((Geometry.Euclidean.EuclidShape.contDiffAt_re_comp (σ.contDiffAt_bridgeTwo hz)).continuousAt.sub continuousAt_const)
+      ((Complex.contDiffAt_re_comp (σ.contDiffAt_bridgeTwo hz)).continuousAt.sub continuousAt_const)
   have hev : σ.bridgeTwo =ᶠ[𝓝 z] fun u => ((3 / 2 : ℝ) : ℂ) +
       ((3 / 2 + Geometry.Euclidean.EuclidShape.profileSlope * (‖u - σ.vertexOne‖ - σ.radOne) : ℝ) : ℂ) *
         exp ((σ.angleTwoAtOne u : ℂ) * I) := by
@@ -125,7 +127,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.det_fderiv_br
   have h2 := σ.ne_vertexTwo_of_mem_domZero hz
   have hcont : ContinuousAt (fun u => σ.modTwo u - ((σ.bridgeZero u).re + 3 / 2)) z :=
     ((σ.contDiffAt_modTwo h2).continuousAt).sub
-      ((Geometry.Euclidean.EuclidShape.contDiffAt_re_comp (σ.contDiffAt_bridgeZero hz)).continuousAt.add continuousAt_const)
+      ((Complex.contDiffAt_re_comp (σ.contDiffAt_bridgeZero hz)).continuousAt.add continuousAt_const)
   have hev : σ.bridgeZero =ᶠ[𝓝 z] fun u => ((-(3 / 2) : ℝ) : ℂ) +
       ((3 / 2 + Geometry.Euclidean.EuclidShape.profileSlope * (‖u - σ.vertexTwo‖ - σ.radTwo) : ℝ) : ℂ) *
         exp ((σ.angleZeroAtTwo u : ℂ) * I) := by
@@ -471,40 +473,40 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.preFold_eq_ju
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.sq_of_bridgeOne_one {z : ℂ} (hz : z ∈ σ.domOne) :
     ((σ.bridgeOne z).re - 3 / 2) ^ 2 + (σ.bridgeOne z).im ^ 2 = σ.modOne z ^ 2 := by
-  have h := Geometry.Euclidean.EuclidShape.polar_of_norm_sub (σ.bridgeOne z) (3 / 2) (by simp) (σ.norm_bridgeOne hz).2
+  have h := Complex.polar_of_norm_sub (σ.bridgeOne z) (3 / 2) (by simp) (σ.norm_bridgeOne hz).2
   simpa using h
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.sq_of_bridgeTwo_one {z : ℂ} (hz : z ∈ σ.domTwo) :
     ((σ.bridgeTwo z).re - 3 / 2) ^ 2 + (σ.bridgeTwo z).im ^ 2 = σ.modOne z ^ 2 := by
-  have h := Geometry.Euclidean.EuclidShape.polar_of_norm_sub (σ.bridgeTwo z) (3 / 2) (by simp) (σ.norm_bridgeTwo hz).1
+  have h := Complex.polar_of_norm_sub (σ.bridgeTwo z) (3 / 2) (by simp) (σ.norm_bridgeTwo hz).1
   simpa using h
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.sq_of_bridgeTwo_two {z : ℂ} (hz : z ∈ σ.domTwo) :
     ((σ.bridgeTwo z).re + 3 / 2) ^ 2 + (σ.bridgeTwo z).im ^ 2 = σ.modTwo z ^ 2 := by
   have e : ‖σ.bridgeTwo z - -(3 / 2)‖ = σ.modTwo z := by
     rw [sub_neg_eq_add]; exact (σ.norm_bridgeTwo hz).2
-  have h := Geometry.Euclidean.EuclidShape.polar_of_norm_sub (σ.bridgeTwo z) (-(3 / 2)) (by simp) e
+  have h := Complex.polar_of_norm_sub (σ.bridgeTwo z) (-(3 / 2)) (by simp) e
   simpa using h
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.sq_of_bridgeZero_two {z : ℂ} (hz : z ∈ σ.domZero) :
     ((σ.bridgeZero z).re + 3 / 2) ^ 2 + (σ.bridgeZero z).im ^ 2 = σ.modTwo z ^ 2 := by
   have e : ‖σ.bridgeZero z - -(3 / 2)‖ = σ.modTwo z := by
     rw [sub_neg_eq_add]; exact (σ.norm_bridgeZero hz).2
-  have h := Geometry.Euclidean.EuclidShape.polar_of_norm_sub (σ.bridgeZero z) (-(3 / 2)) (by simp) e
+  have h := Complex.polar_of_norm_sub (σ.bridgeZero z) (-(3 / 2)) (by simp) e
   simpa using h
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.sq_of_bridgeOne_three {z : ℂ} (hz : z ∈ σ.domOne) :
     (σ.bridgeOne z).re ^ 2 + (σ.bridgeOne z).im ^ 2 = σ.modThree z ^ 2 := by
   have e : ‖σ.bridgeOne z - 0‖ = σ.modThree z := by
     rw [sub_zero]; exact (σ.norm_bridgeOne hz).1
-  have h := Geometry.Euclidean.EuclidShape.polar_of_norm_sub (σ.bridgeOne z) 0 (by simp) e
+  have h := Complex.polar_of_norm_sub (σ.bridgeOne z) 0 (by simp) e
   simpa using h
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.sq_of_bridgeZero_three {z : ℂ} (hz : z ∈ σ.domZero) :
     (σ.bridgeZero z).re ^ 2 + (σ.bridgeZero z).im ^ 2 = σ.modThree z ^ 2 := by
   have e : ‖σ.bridgeZero z - 0‖ = σ.modThree z := by
     rw [sub_zero]; exact (σ.norm_bridgeZero hz).1
-  have h := Geometry.Euclidean.EuclidShape.polar_of_norm_sub (σ.bridgeZero z) 0 (by simp) e
+  have h := Complex.polar_of_norm_sub (σ.bridgeZero z) 0 (by simp) e
   simpa using h
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.good_cornerOne {z : ℂ} (hz : z ∈ σ.pieceCornerOne) :
@@ -581,15 +583,15 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_re_rot
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_reBridgeOne {z : ℂ} (hz : z ∈ σ.domOne) :
     ContinuousAt (fun u => (σ.bridgeOne u).re) z :=
-  (Geometry.Euclidean.EuclidShape.contDiffAt_re_comp (σ.contDiffAt_bridgeOne hz)).continuousAt
+  (Complex.contDiffAt_re_comp (σ.contDiffAt_bridgeOne hz)).continuousAt
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_reBridgeTwo {z : ℂ} (hz : z ∈ σ.domTwo) :
     ContinuousAt (fun u => (σ.bridgeTwo u).re) z :=
-  (Geometry.Euclidean.EuclidShape.contDiffAt_re_comp (σ.contDiffAt_bridgeTwo hz)).continuousAt
+  (Complex.contDiffAt_re_comp (σ.contDiffAt_bridgeTwo hz)).continuousAt
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_reBridgeZero {z : ℂ} (hz : z ∈ σ.domZero) :
     ContinuousAt (fun u => (σ.bridgeZero u).re) z :=
-  (Geometry.Euclidean.EuclidShape.contDiffAt_re_comp (σ.contDiffAt_bridgeZero hz)).continuousAt
+  (Complex.contDiffAt_re_comp (σ.contDiffAt_bridgeZero hz)).continuousAt
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_foldBlend {z : ℂ} (hψ : 0 < ‖z‖ + z.re) (h1 : z ≠ σ.vertexOne)
     (h2 : z ≠ σ.vertexTwo) : ContinuousAt σ.foldBlend z :=

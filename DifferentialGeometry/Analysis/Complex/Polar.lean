@@ -24,3 +24,31 @@ theorem eq_polar_of_re_pos {a b r : ℝ} (hr : 0 < r) (ha : 0 < a)
     field_simp
 
 end DifferentialGeometry.Analysis
+
+namespace Complex
+
+theorem polar_of_norm_sub (u c : ℂ) {S : ℝ} (hc : c.im = 0) (h : ‖u - c‖ = S) :
+    (u.re - c.re) ^ 2 + u.im ^ 2 = S ^ 2 := by
+  rw [← h, Complex.sq_norm, Complex.normSq_apply]
+  simp [hc]
+  ring
+
+theorem eq_of_polar {u : ℂ} {c S θ : ℝ}
+    (h : (⟨u.re - c, u.im⟩ : ℂ) = (S : ℂ) * exp ((θ : ℂ) * I)) :
+    u = c + (S : ℂ) * exp ((θ : ℂ) * I) := by
+  rw [← h]
+  apply Complex.ext <;> simp
+
+theorem eq_of_polar_add {u : ℂ} {c S θ : ℝ}
+    (h : (⟨u.re + c, u.im⟩ : ℂ) = (S : ℂ) * exp ((θ : ℂ) * I)) :
+    u = ((-c : ℝ) : ℂ) + (S : ℂ) * exp ((θ : ℂ) * I) := by
+  rw [← h]
+  apply Complex.ext <;> simp
+
+theorem eq_of_polar_zero {u : ℂ} {S θ : ℝ}
+    (h : (⟨u.re, u.im⟩ : ℂ) = (S : ℂ) * exp ((θ : ℂ) * I)) :
+    u = ((0 : ℝ) : ℂ) + (S : ℂ) * exp ((θ : ℂ) * I) := by
+  rw [← h]
+  apply Complex.ext <;> simp
+
+end Complex

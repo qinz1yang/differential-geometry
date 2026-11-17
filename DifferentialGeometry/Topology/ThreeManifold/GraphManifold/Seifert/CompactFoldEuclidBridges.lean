@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
+public import DifferentialGeometry.Analysis.Complex.Continuity
 public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 
@@ -491,13 +492,10 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiff_re_a
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiff_im_aux : ContDiff ℝ ∞ (fun z : ℂ => z.im) := imCLM.contDiff
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiff_mul_aux (c : ℂ) : ContDiff ℝ ∞ (fun z : ℂ => c * z) :=
-  contDiff_const.mul contDiff_id
-
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiff_rotTwo : ContDiff ℝ ∞ σ.rotTwo := by
   have h : σ.rotTwo = fun z => -(exp ((σ.θ₂ : ℂ) * I) * (z - σ.vertexTwo)) := rfl
   rw [h]
-  exact ((Geometry.Euclidean.EuclidShape.contDiff_mul_aux _).comp (contDiff_id.sub contDiff_const)).neg
+  exact ((Complex.contDiff_const_mul _).comp (contDiff_id.sub contDiff_const)).neg
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiff_wallSide (i : Fin 3) : ContDiff ℝ ∞ (σ.wallSide i) := by
   fin_cases i
@@ -529,7 +527,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_co
   have h0 := σ.ne_zero_of_mem_domOne hz
   have h1 := σ.ne_vertexOne_of_mem_domOne hz
   have hr : ContDiffAt ℝ ∞ (fun u : ℂ => (exp (-((σ.θ₃ : ℂ) * I)) * u).re) z :=
-    (contDiff_re_aux.comp (Geometry.Euclidean.EuclidShape.contDiff_mul_aux _)).contDiffAt
+    (contDiff_re_aux.comp (Complex.contDiff_const_mul _)).contDiffAt
   have hn0 : ContDiffAt ℝ ∞ (fun u : ℂ => ‖u‖) z := contDiffAt_norm ℝ h0
   have hn1 : ContDiffAt ℝ ∞ (fun u : ℂ => ‖u - σ.vertexOne‖) z :=
     (contDiffAt_id.sub contDiffAt_const).norm ℝ (sub_ne_zero.2 h1)
