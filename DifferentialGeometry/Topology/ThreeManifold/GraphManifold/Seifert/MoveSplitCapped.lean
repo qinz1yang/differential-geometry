@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitSphere
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSeam
 public import DifferentialGeometry.Topology.ThreeManifold.TorusPresentation
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Inverse
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -610,7 +611,7 @@ theorem bijective_mfderiv_coreMap_pieceMap (hC : E.CappedConditions h a δ₂)
   have hcm := isLocalDiffeomorphAt_coreMap_pieceMap (K := K) hC k q
   rw [mfderiv_comp q (hcm.mdifferentiableAt (by simp))
     ((E.contMDiff_pieceMap k.1).mdifferentiableAt (by simp)), ContinuousLinearMap.coe_comp]
-  exact (bijective_mfderiv_of_isLocalDiffeomorphAt hcm).comp (E.bijective_mfderiv_pieceMap k.1 q)
+  exact (DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_isLocalDiffeomorphAt hcm).comp (E.bijective_mfderiv_pieceMap k.1 q)
 
 theorem cappedMap_mfderiv_bijective (D : E.SideData h K a δ₂) (hC : E.CappedConditions h a δ₂) :
     ∀ (i : E.CappedPiece j b) (q : (cappedBase hC i).surface.Carrier × Circle),

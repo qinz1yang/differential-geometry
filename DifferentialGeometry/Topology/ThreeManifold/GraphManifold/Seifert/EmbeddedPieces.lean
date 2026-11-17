@@ -8,6 +8,9 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
 public import DifferentialGeometry.Topology.Manifold.Collar.InwardHomotopy
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Inverse
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingBoundary
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -76,87 +79,6 @@ open scoped Manifold ContDiff Topology
 universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-section InteriorInverse
-
-variable {E F H H' M N : Type*}
-  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
-  [TopologicalSpace H] [TopologicalSpace H']
-  {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
-  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
-
-omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I ∞ M] [IsManifold J ∞ N] in
-theorem fderiv_writtenInExtChartAt_of_isInteriorPoint {f : M → N} {x : M}
-    (hf : ContMDiffAt I J ∞ f x) (hx : I.IsInteriorPoint x) :
-    fderiv ℝ (writtenInExtChartAt I J x f) (extChartAt I x x) = mfderiv I J f x := by
-  rw [(hf.mdifferentiableAt (by simp)).mfderiv]
-  exact (fderivWithin_of_mem_nhds (mem_interior_iff_mem_nhds.mp hx)).symm
-
-omit [FiniteDimensional ℝ F] in
-private theorem eventually_isInvertible_fderiv' {G : E → F} {V : Set E} {a : E}
-    (hV : IsOpen V) (ha : a ∈ V) (hG : ContDiffOn ℝ ∞ G V)
-    (hinv : (fderiv ℝ G a).IsInvertible) : ∀ᶠ y in 𝓝 a, (fderiv ℝ G y).IsInvertible := by
-  obtain ⟨e, he⟩ := hinv
-  have hn : {L : E →L[ℝ] F | L.IsInvertible} ∈ 𝓝 (fderiv ℝ G a) := by
-    rw [← he]
-    exact e.nhds
-  exact ((hG.contDiffAt (hV.mem_nhds ha)).continuousAt_fderiv (by simp)).preimage_mem_nhds hn
-
-omit [FiniteDimensional ℝ F] in
-theorem isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective {f : M → N} {x : M}
-    (hf : ContMDiff I J ∞ f) (hx : I.IsInteriorPoint x)
-    (hb : Function.Bijective (mfderiv I J f x)) : IsLocalDiffeomorphAt I J ∞ f x := by
-  have hy : J.IsInteriorPoint (f x) :=
-    (hf.mdifferentiableAt (by simp)).isInteriorPoint_of_surjective_mfderiv hb.2 hx
-  let c := DifferentialGeometry.Manifold.interiorChart I ∞ x
-  let d := DifferentialGeometry.Manifold.interiorChart J ∞ (f x)
-  have hxc : x ∈ c.source :=
-    (DifferentialGeometry.Manifold.mem_interiorChart_source_iff I ∞ x).mpr hx
-  have hyd : f x ∈ d.source :=
-    (DifferentialGeometry.Manifold.mem_interiorChart_source_iff J ∞ (f x)).mpr hy
-  let V : Set E := c.target ∩ (c.symm : E → M) ⁻¹' (f ⁻¹' d.source)
-  let K : E → F := fun w => d (f (c.symm w))
-  have hV : IsOpen V :=
-    c.symm.contMDiffOn_toFun.continuousOn.isOpen_inter_preimage c.open_target
-      (d.open_source.preimage hf.continuous)
-  have hcxV : c x ∈ V := by
-    refine ⟨c.map_source hxc, ?_⟩
-    change f ((extChartAt I x).symm (extChartAt I x x)) ∈ d.source
-    rw [(extChartAt I x).left_inv (mem_extChartAt_source x)]
-    exact hyd
-  have hinner : ContMDiffOn 𝓘(ℝ, E) J ∞ (fun w => f (c.symm w)) V :=
-    hf.comp_contMDiffOn (c.contMDiffOn_invFun.mono inter_subset_left)
-  have hK : ContDiffOn ℝ ∞ K V :=
-    (d.contMDiffOn_toFun.comp hinner (fun w hw => hw.2)).contDiffOn
-  have hinvK : (fderiv ℝ K (c x)).IsInvertible := by
-    have hKdef : K = writtenInExtChartAt I J x f := rfl
-    have hcz : c x = extChartAt I x x := rfl
-    rw [hKdef, hcz, fderiv_writtenInExtChartAt_of_isInteriorPoint hf.contMDiffAt hx]
-    exact ⟨(LinearEquiv.ofBijective (mfderiv I J f x).toLinearMap hb).toContinuousLinearEquiv,
-      rfl⟩
-  have hevent := eventually_isInvertible_fderiv' hV hcxV hK hinvK
-  obtain ⟨W, hWsub, hW, hcxW⟩ := mem_nhds_iff.mp (inter_mem hevent (hV.mem_nhds hcxV))
-  exact DifferentialGeometry.Coordinates.isLocalDiffeomorphAt_of_coordinates c d hW hxc hcxW
-    (fun w hw => (hWsub hw).2.2) (hK.mono fun w hw => (hWsub hw).2)
-    (fun w hw => (hWsub hw).1)
-
-omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I ∞ M] [IsManifold J ∞ N] in
-theorem isOpen_image_of_isLocalDiffeomorphAt {f : M → N} {U : Set M} (hU : IsOpen U)
-    (hf : ∀ x ∈ U, IsLocalDiffeomorphAt I J ∞ f x) : IsOpen (f '' U) := by
-  refine isOpen_iff_mem_nhds.mpr ?_
-  rintro _ ⟨x, hx, rfl⟩
-  obtain ⟨Φ, hxΦ, hΦ⟩ := hf x hx
-  have himg : Φ '' (Φ.source ∩ U) ⊆ f '' U := by
-    rintro _ ⟨z, hz, rfl⟩
-    exact ⟨z, hz.2, hΦ hz.1⟩
-  refine Filter.mem_of_superset ?_ himg
-  rw [hΦ hxΦ]
-  exact (Φ.toOpenPartialHomeomorph.isOpen_image_of_subset_source (Φ.open_source.inter hU)
-    inter_subset_left).mem_nhds ⟨x, ⟨hxΦ, hx⟩, rfl⟩
-
-end InteriorInverse
 
 theorem clampHalf_of_nonneg {s : ℝ} (hs : 0 ≤ s) : DifferentialGeometry.Topology.Manifold.collarHalfPoint s = halfSpacePoint s hs :=
   (halfPoint_eq_self (DifferentialGeometry.Topology.Manifold.collarHalfPoint s) hs (max_eq_left hs).symm).symm
@@ -513,7 +435,7 @@ theorem fold_eq_or_mem {x y : S.Cut} (h : S.fold x = S.fold y) :
 
 theorem isLocalDiffeomorphAt_fold {x : S.Cut} (hx : k.model.IsInteriorPoint x) :
     IsLocalDiffeomorphAt k.model W.model ∞ S.fold x :=
-  isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective S.contMDiff_fold hx
+  DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective S.contMDiff_fold hx
     (S.mfderiv_fold_bijective x)
 
 theorem eq_leftPt_or_eq_rightPt {x : S.Cut} {c : Fin S.seamCount} {t : Torus}
@@ -546,7 +468,7 @@ theorem eq_leftPt_or_eq_rightPt {x : S.Cut} {c : Fin S.seamCount} {t : Torus}
     DifferentialGeometry.Topology.Manifold.dense_manifold_interior.inter_open_nonempty _ hN0
       ⟨x, hxN0⟩
   have himg : IsOpen (S.fold '' N) :=
-    isOpen_image_of_isLocalDiffeomorphAt hNo fun z hz => S.isLocalDiffeomorphAt_fold hz.2
+    DifferentialGeometry.Topology.Manifold.isOpen_image_of_isLocalDiffeomorphAt hNo fun z hz => S.isLocalDiffeomorphAt_fold hz.2
   have hnot : ¬ S.fold '' N ⊆ S.seamTorusSet := by
     intro hsub
     have := interior_maximal hsub himg
@@ -1128,7 +1050,7 @@ theorem reconstruction_quotientMap (x : S.Cut) :
 
 def interiorImage : TopologicalSpace.Opens W.Carrier :=
   ⟨S.fold '' S.cutCarrier.interior,
-    isOpen_image_of_isLocalDiffeomorphAt S.cutCarrier.interior.isOpen
+    DifferentialGeometry.Topology.Manifold.isOpen_image_of_isLocalDiffeomorphAt S.cutCarrier.interior.isOpen
       fun _ hx => S.isLocalDiffeomorphAt_fold hx⟩
 
 def interiorMap (x : S.cutCarrier.interior) : S.interiorImage :=
@@ -1560,29 +1482,6 @@ def PlanarBase.cutModelTrivialization {k : ℕ} (B : PlanarBase.{u} k)
   ((B.cutModelDiffeomorph hk).prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞)).trans
     (cutModelProduct k)
 
-section DiffeoComp
-
-variable {E F H H' M N : Type*}
-  [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
-  [TopologicalSpace H] [TopologicalSpace H']
-  {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
-  [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace H' N]
-  {E' H'' P : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H'']
-  {K : ModelWithCorners ℝ E' H''} [TopologicalSpace P] [ChartedSpace H'' P]
-
-theorem mfderiv_comp_diffeomorph_symm_bijective {f : M → N} (Φ : P ≃ₘ⟮K, I⟯ M)
-    (hf : ContMDiff I J ∞ f) (q : P) (hb : Bijective (mfderiv I J f (Φ q))) :
-    Bijective (mfderiv K J (f ∘ Φ) q) := by
-  have hΦ : Bijective (mfderiv K I Φ q) :=
-    (Φ.isInvertible_mfderiv (x := q) (by simp)).bijective
-  have hcomp : mfderiv K J (f ∘ Φ) q =
-      (mfderiv I J f (Φ q)).comp (mfderiv K I Φ q) :=
-    mfderiv_comp q (hf.mdifferentiableAt (by simp))
-      (Φ.contMDiff.mdifferentiableAt (by simp))
-  exact hcomp.symm ▸ hb.comp hΦ
-
-end DiffeoComp
-
 namespace EmbeddedPieceSystem
 
 variable {W : CompactCarrier.{u}} (P : EmbeddedPieceSystem W)
@@ -1603,7 +1502,7 @@ def toCutSystem : EmbeddedCutSystem W .withBoundary where
   connected j := (P.theta j).toHomeomorph.surjective.connectedSpace (P.theta j).continuous
   map j q := P.map j ((P.theta j).symm q)
   smooth j := (P.smooth j).comp (P.theta j).symm.contMDiff
-  mfderiv_bijective j q := mfderiv_comp_diffeomorph_symm_bijective (P.theta j).symm (P.smooth j) q
+  mfderiv_bijective j q := DifferentialGeometry.Topology.Manifold.bijective_mfderiv_comp_diffeomorph_symm (P.theta j).symm (P.smooth j) q
     (P.mfderiv_bijective j _)
   covers := by
     refine eq_univ_of_forall fun w => ?_
@@ -1727,22 +1626,6 @@ theorem toElementaryPresentation_components_count :
 
 end EmbeddedPieceSystem
 
-section DiffeoBijective
-
-variable {E F H H' M N : Type*}
-  [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
-  [TopologicalSpace H] [TopologicalSpace H']
-  {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
-  [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace H' N]
-
-theorem bijective_mfderiv_of_isLocalDiffeomorphAt {f : M → N} {x : M}
-    (hf : IsLocalDiffeomorphAt I J ∞ f x) : Bijective (mfderiv I J f x) := by
-  obtain ⟨e, he⟩ := hf.isInvertible_mfderiv (by simp)
-  rw [← he, ContinuousLinearEquiv.coe_coe]
-  exact e.bijective
-
-end DiffeoBijective
-
 namespace TorusPresentation
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
@@ -1785,7 +1668,7 @@ theorem bijective_mfderiv_cutMap_val (j : Fin T.components.count) (q : T.compone
     T.quotient_smooth.mdifferentiableAt (by simp)
   rw [show (fun x : T.components.piece j => T.cutMap x.val) = T.cutMap ∘ Subtype.val from rfl,
     mfderiv_comp q hc (hval.mdifferentiableAt (by simp)), ContinuousLinearMap.coe_comp]
-  exact (T.bijective_mfderiv_cutMap q.val).comp (bijective_mfderiv_of_isLocalDiffeomorphAt hval)
+  exact (T.bijective_mfderiv_cutMap q.val).comp (DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_isLocalDiffeomorphAt hval)
 
 theorem covers_cutMap :
     ⋃ j, range (fun x : T.components.piece j => T.cutMap x.val) = univ := by
@@ -1999,7 +1882,7 @@ theorem bijective_mfderiv_pieceMap (j : Fin E.toTorus.components.count)
   rw [mfderiv_comp q (hg.mdifferentiableAt (by simp))
     ((E.piece j).trivialization.contMDiff.mdifferentiableAt (by simp)),
     ContinuousLinearMap.coe_comp]
-  exact hgb.comp (bijective_mfderiv_of_isLocalDiffeomorphAt
+  exact hgb.comp (DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_isLocalDiffeomorphAt
     ((E.piece j).trivialization.isLocalDiffeomorph q))
 
 theorem covers_pieceMap : ⋃ j, range (E.pieceMap j) = univ := by
@@ -2114,7 +1997,7 @@ def productPieceSystem (k : ℕ) (hk : k = 2 ∨ k = 3) :
   map _ := productDiffeomorph k
   smooth _ := (productDiffeomorph k).contMDiff
   mfderiv_bijective _ q :=
-    bijective_mfderiv_of_isLocalDiffeomorphAt ((productDiffeomorph k).isLocalDiffeomorph q)
+    DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_isLocalDiffeomorphAt ((productDiffeomorph k).isLocalDiffeomorph q)
   covers := eq_univ_of_forall fun w =>
     mem_iUnion.2 ⟨⟨0, Nat.one_pos⟩, (productDiffeomorph k).surjective w⟩
   seamCount := 0

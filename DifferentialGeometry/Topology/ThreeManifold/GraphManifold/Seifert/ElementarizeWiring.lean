@@ -3,6 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Icc
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniqueness
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Inverse
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs
@@ -227,7 +228,7 @@ theorem bijective_mfderiv_collarPieceMap
     (q : (planarBase.{u} 2 (Or.inl rfl)).surface.Carrier × Circle) :
     Function.Bijective (mfderiv ((SurfaceModel.model
       (planarBase.{u} 2 (Or.inl rfl)).surface.kind).prod (𝓡 1)) I (collarPieceMap L K) q) :=
-  mfderiv_comp_diffeomorph_symm_bijective (annulusProduct L) hK q (hKb _)
+  DifferentialGeometry.Topology.Manifold.bijective_mfderiv_comp_diffeomorph_symm (annulusProduct L) hK q (hKb _)
 
 omit [TopologicalSpace X] in
 theorem injective_collarPieceMap {K : Torus × Set.Icc (0 : ℝ) L → X}

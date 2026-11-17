@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawRefinement
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativePieceClosed
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingBoundary
 import all Mathlib.Algebra.Group.Nat.Defs
 import all Mathlib.Algebra.Module.Pi
 import all Mathlib.Algebra.Ring.Defs
@@ -86,7 +87,7 @@ private def localRawClosedPieceDiffeomorph {C : CompactCarrier.{u}} [ConnectedSp
     R.quotient_smooth.comp contMDiff_subtype_val
   have hf : IsLocalDiffeomorph R.cutCarrier.model C.model ∞
       (fun x : R.components.piece j => R.toTorusPresentation.cutMap x.val) := fun x =>
-    isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective hs (hint x)
+    DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective hs (hint x)
       (R.toTorusPresentation.bijective_mfderiv_cutMap_val j x)
   refine hf.diffeomorphOfBijective ⟨?_, ?_⟩
   · intro x y hxy
@@ -156,7 +157,7 @@ private def localRawClosedSystemFibration (C : CompactCarrier.{u}) (hk : C.kind 
     obtain ⟨l, hl⟩ := Set.mem_iUnion.mp hb
     exact l.elim0
   have hf : IsLocalDiffeomorph CarrierModel.withBoundary.model C.model ∞ (S.map j) :=
-    fun x => isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective
+    fun x => DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective
       (S.smooth j) (hint x) (S.mfderiv_bijective j x)
   let e : S.Piece j ≃ₘ⟮CarrierModel.withBoundary.model, C.model⟯ C.Carrier :=
     hf.diffeomorphOfBijective ⟨fun x y h => Subtype.ext h,

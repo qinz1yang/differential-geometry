@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ContractAlongPresentation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminal
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingBoundary
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Data.List.Sort
 
@@ -191,7 +193,7 @@ theorem selectedLocal_interior_local {x : (T.subCarrier S).Carrier}
       (T.restrictAlongPairing S K hK).quotientMap x := by
   let := T.restrictAlongChartedSpace S K hK hext
   let := T.restrictAlong_isManifold S K hK hext
-  exact isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective
+  exact DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective
     (T.selectedLocal_quotient_smooth S K hK hext) hx
     (T.selectedLocal_quotient_mfderiv_bijective S K hK hext x)
 
@@ -200,7 +202,7 @@ def selectedLocal_interiorImage :
   let := T.restrictAlongChartedSpace S K hK hext
   let := T.restrictAlong_isManifold S K hK hext
   exact ⟨(T.restrictAlongPairing S K hK).quotientMap '' (T.subCarrier S).interior,
-    isOpen_image_of_isLocalDiffeomorphAt (T.subCarrier S).interior.isOpen
+    DifferentialGeometry.Topology.Manifold.isOpen_image_of_isLocalDiffeomorphAt (T.subCarrier S).interior.isOpen
       (fun x hx => T.selectedLocal_interior_local S K hK hext hx)⟩
 
 def selectedLocal_interiorMap (x : (T.subCarrier S).interior) :

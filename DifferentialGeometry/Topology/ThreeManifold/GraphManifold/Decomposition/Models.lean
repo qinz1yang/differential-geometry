@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BasicModels
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusMonodromy
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Inverse
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Constructions
@@ -75,7 +76,7 @@ def EdgeHandle.reverse {W : CompactCarrier.{u}} (H : EdgeHandle W) : EdgeHandle 
   map := H.map ∘ handleReflect
   smooth := H.smooth.comp handleReflect.contMDiff
   mfderiv_bijective p :=
-    DifferentialGeometry.Topology.ThreeManifold.Seifert.mfderiv_comp_diffeomorph_symm_bijective handleReflect H.smooth p
+    DifferentialGeometry.Topology.Manifold.bijective_mfderiv_comp_diffeomorph_symm handleReflect H.smooth p
       (H.mfderiv_bijective _)
   injective := H.injective.comp handleReflect.injective
   interior := by

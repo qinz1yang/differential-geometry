@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringMobiusData
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringMobiusSystem
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringRefinement
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingBoundary
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -271,7 +272,7 @@ theorem exists_gseam (a : P.pieces.MobiusPieceIndex × Fin S.seamCount) :
     S.seam_interior a.2 (shrinkSignedCollar_target_subset hδ _ (g.map_source hy))
   have hχloc : ∀ y ∈ g.source, IsLocalDiffeomorphAt mobiusBundleCarrier.{u}.model
       T.cutCarrier.model ∞ (Wd.χ a.1) (g y) := fun y hy =>
-    isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective (Wd.smoothχ a.1) (hgint y hy)
+    DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective (Wd.smoothχ a.1) (hgint y hy)
       (Wd.bijχ a.1 _)
   have hloc : IsLocalDiffeomorphOn signedCollarModel T.cutCarrier.model ∞ (Wd.χ a.1 ∘ g)
       signedCollarSource := by

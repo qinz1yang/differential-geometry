@@ -151,3 +151,31 @@ theorem isLocalDiffeomorph_comp
     rfl
 
 end DifferentialGeometry
+
+namespace DifferentialGeometry.Topology.Manifold
+
+open Set Filter Function
+open scoped ContDiff
+
+variable {E F H H' M N : Type*}
+  [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [TopologicalSpace H] [TopologicalSpace H']
+  {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
+  [TopologicalSpace M] [ChartedSpace H M]
+  [TopologicalSpace N] [ChartedSpace H' N]
+
+theorem isOpen_image_of_isLocalDiffeomorphAt {f : M → N} {U : Set M} (hU : IsOpen U)
+    (hf : ∀ x ∈ U, IsLocalDiffeomorphAt I J ∞ f x) : IsOpen (f '' U) := by
+  refine isOpen_iff_mem_nhds.mpr ?_
+  rintro _ ⟨x, hx, rfl⟩
+  obtain ⟨Φ, hxΦ, hΦ⟩ := hf x hx
+  have himg : Φ '' (Φ.source ∩ U) ⊆ f '' U := by
+    rintro _ ⟨z, hz, rfl⟩
+    exact ⟨z, hz.2, hΦ hz.1⟩
+  refine Filter.mem_of_superset ?_ himg
+  rw [hΦ hxΦ]
+  exact (Φ.toOpenPartialHomeomorph.isOpen_image_of_subset_source (Φ.open_source.inter hU)
+    inter_subset_left).mem_nhds ⟨x, ⟨hxΦ, hx⟩, rfl⟩
+
+end DifferentialGeometry.Topology.Manifold

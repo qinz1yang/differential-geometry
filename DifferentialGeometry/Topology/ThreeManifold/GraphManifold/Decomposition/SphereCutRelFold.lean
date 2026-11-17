@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutOrientCore
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecTransport
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringComponent
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingBoundary
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -71,10 +72,10 @@ theorem isLocalDiffeomorphAt_capFold {x : X.Q.Carrier} (hx : x ∈ X.capCompleme
   rcases X.C.model.isInteriorPoint_or_isBoundaryPoint y with hi | hb
   · have hfold : IsLocalDiffeomorphAt X.C.model W.model ∞ (X.capFold ∘ X.capping.core) y := by
       rw [X.capFold_comp_core]
-      exact isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective X.smooth hi
+      exact DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective X.smooth hi
         (X.bijective_mfderiv_fold y)
     have hcore : IsLocalDiffeomorphAt X.C.model X.Q.model ∞ X.capping.core y :=
-      isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective X.capping.core_embedding.contMDiff hi
+      DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective X.capping.core_embedding.contMDiff hi
         (X.capping.core_positive y hi).1
     exact DifferentialGeometry.isLocalDiffeomorphAt_of_comp hfold hcore
   · have hb' : y ∈ X.C.model.boundary X.C.Carrier := hb

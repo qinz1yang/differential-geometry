@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringSeam
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinateFlow
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundlePieces
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingBoundary
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -173,7 +174,7 @@ theorem isBoundaryPoint_of_level {j : Fin P.pieceCount} {x : (P.base j).surface.
   have hemb := P.isSmoothEmbedding j
   have hb := DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_isImmersionAt _ _
     (P.inclusion j) x (hemb.isImmersion.isImmersionAt x) (by simp)
-  have hloc := isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective hemb.contMDiff hint hb
+  have hloc := DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective hemb.contMDiff hint hb
   have hi := (hloc.isInteriorPoint_iff (by simp)).mp hint
   exact ((SurfaceModel.model D.core.kind).isInteriorPoint_iff_not_isBoundaryPoint _).mp hi
     ((D.core_isBoundaryPoint_iff _).mpr hx)

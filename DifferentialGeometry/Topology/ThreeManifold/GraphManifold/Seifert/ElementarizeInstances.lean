@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CliffordBlocks
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeProof
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Inverse
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs
@@ -82,7 +83,7 @@ def elementaryTrivialPieceSystem (i : Fin E.toTorus.components.count) :
   base j := (E.piece i).base
   map j := (E.piece i).trivialization
   smooth j := (E.piece i).trivialization.contMDiff
-  mfderiv_bijective j q := bijective_mfderiv_of_isLocalDiffeomorphAt
+  mfderiv_bijective j q := DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_isLocalDiffeomorphAt
     ((E.piece i).trivialization.isLocalDiffeomorph q)
   covers := eq_univ_of_forall fun q =>
     mem_iUnion.2 ⟨⟨0, Nat.one_pos⟩, (E.piece i).trivialization.surjective q⟩

@@ -74,4 +74,37 @@ theorem bijective_mfderiv_of_leftInverse {E H M F G N : Type*} [NormedAddCommGro
   exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim'
     (f := (mfderiv I J f x : TangentSpace I x →ₗ[ℝ] TangentSpace J (f x)))).mp hinj⟩
 
+section BijectiveMFDeriv
+
+variable {E F H H' M N : Type*}
+  [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [TopologicalSpace H] [TopologicalSpace H']
+  {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
+  [TopologicalSpace M] [ChartedSpace H M]
+  [TopologicalSpace N] [ChartedSpace H' N]
+
+theorem bijective_mfderiv_of_isLocalDiffeomorphAt {f : M → N} {x : M}
+    (hf : IsLocalDiffeomorphAt I J ∞ f x) : Bijective (mfderiv I J f x) := by
+  obtain ⟨e, he⟩ := hf.isInvertible_mfderiv (by simp)
+  rw [← he, ContinuousLinearEquiv.coe_coe]
+  exact e.bijective
+
+variable {E' H'' P : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
+  [TopologicalSpace H''] {K : ModelWithCorners ℝ E' H''}
+  [TopologicalSpace P] [ChartedSpace H'' P]
+
+theorem bijective_mfderiv_comp_diffeomorph_symm {f : M → N} (Φ : P ≃ₘ⟮K, I⟯ M)
+    (hf : ContMDiff I J ∞ f) (q : P) (hb : Bijective (mfderiv I J f (Φ q))) :
+    Bijective (mfderiv K J (f ∘ Φ) q) := by
+  have hΦ : Bijective (mfderiv K I Φ q) :=
+    (Φ.isInvertible_mfderiv (x := q) (by simp)).bijective
+  have hcomp : mfderiv K J (f ∘ Φ) q =
+      (mfderiv I J f (Φ q)).comp (mfderiv K I Φ q) :=
+    mfderiv_comp q (hf.mdifferentiableAt (by simp))
+      (Φ.contMDiff.mdifferentiableAt (by simp))
+  exact hcomp.symm ▸ hb.comp hΦ
+
+end BijectiveMFDeriv
+
 end DifferentialGeometry.Topology.Manifold

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PortCollar
 public import DifferentialGeometry.Topology.Connected.Sublevel
 public import DifferentialGeometry.Topology.Manifold.MaximumPrinciple
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingBoundary
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -84,7 +85,7 @@ theorem isInteriorPoint_of_mem_Ioo
     (hKb : ∀ q, Bijective (mfderiv (torusModel.prod (𝓡∂ 1)) C.model (fun q => (K q).val) q))
     (p : Torus) {r : Icc (0 : ℝ) ℓ} (h0 : 0 < r.1) (h1 : r.1 < ℓ) :
     C.model.IsInteriorPoint (K (p, r)).val := by
-  have h := isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective hK
+  have h := DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective hK
     (isInteriorPoint_torus_Icc p h0 h1) (hKb _)
   exact (h.isInteriorPoint_iff (by simp)).mp (isInteriorPoint_torus_Icc p h0 h1)
 

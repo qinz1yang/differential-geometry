@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HalfSpaceLiftPoint
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingBoundary
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -102,7 +103,7 @@ theorem isLocalDiffeomorphAt_collarDepthMap {k : ℕ} (Q : PlanarBase.{u} k) (l 
   have hint : ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)).IsInteriorPoint
       (Q.collar l (t.1, lift r), t.2) :=
     (h123.isInteriorPoint_iff (by simp)).mp BoundarylessManifold.isInteriorPoint
-  have h4 := isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective hΦ hint (hb _)
+  have h4 := DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective hΦ hint (hb _)
   exact h123.comp _ _ h4
 
 def torusReflect (a : ℝ) : (Torus × ℝ) ≃ₘ⟮signedCollarModel, signedCollarModel⟯ (Torus × ℝ) where

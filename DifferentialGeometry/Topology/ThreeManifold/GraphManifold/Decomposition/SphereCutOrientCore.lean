@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutShellCollar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingBoundary
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -47,11 +48,11 @@ theorem bijective_mfderiv_fold (x : X.C.Carrier) :
 
 theorem isLocalDiffeomorphAt_fold {y : X.C.Carrier} (hy : X.C.model.IsInteriorPoint y) :
     IsLocalDiffeomorphAt X.C.model W.model ∞ X.fold y :=
-  isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective X.smooth hy (X.bijective_mfderiv_fold y)
+  DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective X.smooth hy (X.bijective_mfderiv_fold y)
 
 theorem isLocalDiffeomorphAt_core {y : X.C.Carrier} (hy : X.C.model.IsInteriorPoint y) :
     IsLocalDiffeomorphAt X.C.model X.Q.model ∞ X.capping.core y :=
-  isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective X.capping.core_embedding.contMDiff hy
+  DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective X.capping.core_embedding.contMDiff hy
     (X.capping.core_positive y hy).1
 
 theorem isLocalDiffeomorphAt_coreFold {y : X.C.Carrier} (hy : X.C.model.IsInteriorPoint y) :

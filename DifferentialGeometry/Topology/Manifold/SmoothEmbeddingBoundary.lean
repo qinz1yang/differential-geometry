@@ -26,7 +26,7 @@ variable {E F H H' M N : Type*}
   [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I ∞ M] [IsManifold J ∞ N] in
-private theorem fderiv_writtenInExtChartAt_of_isInteriorPoint {f : M → N} {x : M}
+theorem fderiv_writtenInExtChartAt_of_isInteriorPoint {f : M → N} {x : M}
     (hf : ContMDiffAt I J ∞ f x) (hx : I.IsInteriorPoint x) :
     fderiv ℝ (writtenInExtChartAt I J x f) (extChartAt I x x) = mfderiv I J f x := by
   rw [(hf.mdifferentiableAt (by simp)).mfderiv]
@@ -43,7 +43,7 @@ private theorem eventually_isInvertible_fderiv {G : E → F} {V : Set E} {a : E}
   exact ((hG.contDiffAt (hV.mem_nhds ha)).continuousAt_fderiv (by simp)).preimage_mem_nhds hn
 
 omit [FiniteDimensional ℝ F] in
-private theorem isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective {f : M → N} {x : M}
+theorem isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective {f : M → N} {x : M}
     (hf : ContMDiff I J ∞ f) (hx : I.IsInteriorPoint x)
     (hb : Function.Bijective (mfderiv I J f x)) : IsLocalDiffeomorphAt I J ∞ f x := by
   have hy : J.IsInteriorPoint (f x) :=
