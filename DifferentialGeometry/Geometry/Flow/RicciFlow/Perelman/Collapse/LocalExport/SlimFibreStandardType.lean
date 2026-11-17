@@ -82,7 +82,7 @@ theorem SlimChart.exists_standard_level_embedding {g : SmoothRiemannianMetric �
       ContMDiff 𝓘S 𝓘(ℝ, E3) ∞ ι ∧ Topology.IsEmbedding ι ∧
         (∀ y, Injective (mfderiv 𝓘S 𝓘(ℝ, E3) ι y)) ∧
         range ι = {x | x ∈ ball p (10 ^ 6 * Δ) ∧ c.coord x = a} := fun a ha =>
-    c.exists_embedding_fibre hΔ0 ⟨a, mem_lineBallOpens_iff.mpr ha⟩
+    c.exists_embedding_fibre hΔ0 ⟨a, mem_normedBallOpens_iff.mpr (by rw [Real.norm_eq_abs]; exact ha)⟩
   rcases c.zero_fibre_standard_type hK hΔ P Q with ⟨⟨d⟩⟩ | ⟨⟨d⟩⟩
   · refine Or.inl fun a ha => ?_
     obtain ⟨ι, hι, he, hi, hr⟩ := hemb a ha

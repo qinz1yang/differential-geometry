@@ -73,7 +73,8 @@ structure SlimChart (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g) (
   trivial : ∀ R (hR : 0 < R) (hRr : R < 905 * 10 ^ 3 * Δ),
     let f := realSlabMap (ball p (10 ^ 6 * Δ)) isOpen_ball coord
       lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ)
-    let y₀ : lineBallOpens (905 * 10 ^ 3 * Δ) := ⟨0, zero_mem_lineBallOpens (hR.trans hRr)⟩
+    let y₀ : normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
+      ⟨0, zero_mem_normedBallOpens (hR.trans hRr)⟩
     let _ := regularFiberChartedSpace f y₀
       (contMDiff_realSlabMap isOpen_ball
         (contMDiffOn_coord.mono (ball_subset_closedBall.trans closedBall_subset_domain)) _)
@@ -81,12 +82,12 @@ structure SlimChart (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g) (
         (contMDiffOn_coord.mono (ball_subset_closedBall.trans closedBall_subset_domain)) regular x)
     let U : TopologicalSpace.Opens (realSlabOpens (ball p (10 ^ 6 * Δ)) isOpen_ball coord
         lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ)) :=
-      ⟨f ⁻¹' lineBallInner (905 * 10 ^ 3 * Δ) R,
-        (lineBallInner (905 * 10 ^ 3 * Δ) R).isOpen.preimage
+      ⟨f ⁻¹' normedBallInner (F := ℝ) (905 * 10 ^ 3 * Δ) R,
+        (normedBallInner (F := ℝ) (905 * 10 ^ 3 * Δ) R).isOpen.preimage
           (continuous_realSlabMap isOpen_ball _ _)⟩
-    ∃ (hy : y₀ ∈ lineBallInner (905 * 10 ^ 3 * Δ) R) (Θ : Diffeomorph
+    ∃ (hy : y₀ ∈ normedBallInner (F := ℝ) (905 * 10 ^ 3 * Δ) R) (Θ : Diffeomorph
         (𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ) → ℝ).prod 𝓘(ℝ, ℝ)) I
-        ({x // f x = y₀} × lineBallInner (905 * 10 ^ 3 * Δ) R) U ∞),
+        ({x // f x = y₀} × normedBallInner (F := ℝ) (905 * 10 ^ 3 * Δ) R) U ∞),
       (∀ q, f (Θ q).1 = q.2.1) ∧ (∀ x, (Θ (x, ⟨y₀, hy⟩)).1 = x.1)
   cutoff : M → ℝ
   contMDiff_cutoff : ContMDiff I 𝓘(ℝ, ℝ) ∞ cutoff

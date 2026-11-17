@@ -142,8 +142,8 @@ theorem slimCentre_comparison_upgrade_threshold {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ)
             ∃ Q : SlimSurfaceFactor P,
               let f := realSlabMap (ball j (10 ^ 6 * Δ)) isOpen_ball c.coord
                 c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ)
-              let z₀ : lineBallOpens (905 * 10 ^ 3 * Δ) :=
-                ⟨0, zero_mem_lineBallOpens (by positivity)⟩
+              let z₀ : normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
+                ⟨0, zero_mem_normedBallOpens (by positivity)⟩
               let _ := regularFiberChartedSpace f z₀
                 (contMDiff_realSlabMap isOpen_ball
                   (c.contMDiffOn_coord.mono
@@ -343,8 +343,8 @@ theorem eventually_simultaneous_slim_cover_with_sphere_or_torus_comparison
                 ∃ Q : SlimSurfaceFactor P,
                   let f := realSlabMap (ball j (10 ^ 6 * Δ)) isOpen_ball c.coord
                     c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ)
-                  let z₀ : lineBallOpens (905 * 10 ^ 3 * Δ) :=
-                    ⟨0, zero_mem_lineBallOpens (mul_pos (by norm_num)
+                  let z₀ : normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
+                    ⟨0, zero_mem_normedBallOpens (mul_pos (by norm_num)
                       ((div_pos (by norm_num) hβ₂pos).trans hΔβ₂))⟩
                   let _ := regularFiberChartedSpace f z₀
                     (contMDiff_realSlabMap isOpen_ball

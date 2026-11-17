@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.Ehresmann.BallTrivialization
+public import DifferentialGeometry.Topology.FiberBundle.BallTrivialization
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Topology.Maps.Proper.Basic
 public import DifferentialGeometry.Topology.ProperMap.SigmaCompact
@@ -21,28 +21,6 @@ open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Analysis.ODE
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-
-def normedBallOpens (r : ℝ) : TopologicalSpace.Opens F := ⟨ball 0 r, isOpen_ball⟩
-
-omit [NormedSpace ℝ F] in
-theorem mem_normedBallOpens_iff {r : ℝ} {w : F} :
-    w ∈ normedBallOpens (F := F) r ↔ ‖w‖ < r := by
-  change w ∈ ball (0 : F) r ↔ _
-  rw [mem_ball, dist_zero_right]
-
-omit [NormedSpace ℝ F] in
-theorem zero_mem_normedBallOpens {r : ℝ} (hr : 0 < r) :
-    (0 : F) ∈ normedBallOpens (F := F) r :=
-  mem_normedBallOpens_iff.mpr (by simpa using hr)
-
-def normedBallInner (r R : ℝ) : TopologicalSpace.Opens (normedBallOpens (F := F) r) :=
-  ⟨Subtype.val ⁻¹' ball 0 R, isOpen_ball.preimage continuous_subtype_val⟩
-
-omit [NormedSpace ℝ F] in
-theorem mem_normedBallInner_iff {r R : ℝ} {z : normedBallOpens (F := F) r} :
-    z ∈ normedBallInner r R ↔ ‖(z : F)‖ < R := by
-  change (z : F) ∈ ball (0 : F) R ↔ _
-  rw [mem_ball, dist_zero_right]
 
 variable {M : Type*} [TopologicalSpace M]
 
@@ -152,41 +130,40 @@ theorem exists_trivialization_of_proper_submersion {E H M : Type*}
       (∀ x, Surjective (mfderiv I 𝓘(ℝ, ℝ²) f x)) ∧ IsProperMap f ∧ Surjective f ∧
       (∀ z, IsCompact (f ⁻¹' {z}) ∧ IsConnected (f ⁻¹' {z})) ∧
       ∀ R (hR : 0 < R) (hRr : R < r),
-        let y₀ : planeBallOpens r := ⟨0, zero_mem_planeBallOpens (hR.trans hRr)⟩
+        let y₀ : normedBallOpens (F := ℝ²) r := ⟨0, zero_mem_normedBallOpens (hR.trans hRr)⟩
         let _ := regularFiberChartedSpace f y₀ (contMDiff_diskPreimageMap hW hη r)
           (fun x _ ↦ surjective_mfderiv_diskPreimageMap hW hη hreg r x)
         let U : TopologicalSpace.Opens (diskPreimageOpens W hW η hη.continuousOn r) :=
-          ⟨f ⁻¹' (planeBallInner r R : Set (planeBallOpens r)), by
+          ⟨f ⁻¹' (normedBallInner (F := ℝ²) r R : Set (normedBallOpens (F := ℝ²) r)), by
             change IsOpen (diskPreimageMap W hW η hη.continuousOn r ⁻¹'
-              (planeBallInner r R : Set (planeBallOpens r)))
-            exact (planeBallInner r R).isOpen.preimage
+              (normedBallInner (F := ℝ²) r R : Set (normedBallOpens (F := ℝ²) r)))
+            exact (normedBallInner (F := ℝ²) r R).isOpen.preimage
               (continuous_diskPreimageMap hW hη.continuousOn r)⟩
-        ∃ (hy : y₀ ∈ planeBallInner r R) (Θ : Diffeomorph
+        ∃ (hy : y₀ ∈ normedBallInner (F := ℝ²) r R) (Θ : Diffeomorph
             (𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ²) → ℝ).prod 𝓘(ℝ, ℝ²)) I
-            ({x // f x = y₀} × planeBallInner r R) U ∞),
+            ({x // f x = y₀} × normedBallInner (F := ℝ²) r R) U ∞),
           (∀ q, f (Θ q).1 = q.2.1) ∧ (∀ x, (Θ (x, ⟨y₀, hy⟩)).1 = x.1) := by
   intro f
   have hf : ContMDiff I 𝓘(ℝ, ℝ²) ∞ f := contMDiff_diskPreimageMap hW hη r
   have hsub : ∀ x, Surjective (mfderiv I 𝓘(ℝ, ℝ²) f x) :=
     surjective_mfderiv_diskPreimageMap hW hη hreg r
   have hprop : IsProperMap f := isProperMap_diskPreimageMap hW hη.continuousOn hK hKW hencl
-  have hloc : LocallyCompactSpace (planeBallOpens r) :=
-    (planeBallOpens r).isOpen.locallyCompactSpace
-  have hsigmaBall : SigmaCompactSpace (planeBallOpens r) := inferInstance
-  have hsigmaNormed : SigmaCompactSpace (normedBallOpens (F := ℝ²) r) := hsigmaBall
+  have hloc : LocallyCompactSpace (normedBallOpens (F := ℝ²) r) :=
+    (normedBallOpens (F := ℝ²) r).isOpen.locallyCompactSpace
   have : SigmaCompactSpace (diskPreimageOpens W hW η hη.continuousOn r) :=
     DifferentialGeometry.Topology.sigmaCompactSpace_of_isProperMap hprop
   have htriv : ∀ R (hR : 0 < R) (hRr : R < r),
-      let y₀ : planeBallOpens r := ⟨0, zero_mem_planeBallOpens (hR.trans hRr)⟩
+      let y₀ : normedBallOpens (F := ℝ²) r := ⟨0, zero_mem_normedBallOpens (hR.trans hRr)⟩
       let _ := regularFiberChartedSpace f y₀ hf (fun x _ ↦ hsub x)
       let U : TopologicalSpace.Opens (diskPreimageOpens W hW η hη.continuousOn r) :=
-        ⟨f ⁻¹' (planeBallInner r R : Set (planeBallOpens r)), (planeBallInner r R).isOpen.preimage hf.continuous⟩
-      ∃ (hy : y₀ ∈ planeBallInner r R) (Θ : Diffeomorph
+        ⟨f ⁻¹' (normedBallInner (F := ℝ²) r R : Set (normedBallOpens (F := ℝ²) r)),
+          (normedBallInner (F := ℝ²) r R).isOpen.preimage hf.continuous⟩
+      ∃ (hy : y₀ ∈ normedBallInner (F := ℝ²) r R) (Θ : Diffeomorph
           (𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ²) → ℝ).prod 𝓘(ℝ, ℝ²)) I
-          ({x // f x = y₀} × planeBallInner r R) U ∞),
+          ({x // f x = y₀} × normedBallInner (F := ℝ²) r R) U ∞),
         (∀ q, f (Θ q).1 = q.2.1) ∧ (∀ x, (Θ (x, ⟨y₀, hy⟩)).1 = x.1) := by
     intro R hR hRr
-    exact exists_trivialization_over_planeBall_of_proper (f := f) hf hprop hsub hR hRr
+    exact exists_trivialization_over_normedBallInner_of_proper (f := f) hf hprop hsub hR hRr
   have hpS := (hjoin p hpW hp).mem
   have hρ : 0 < ρ := by
     have h := hpS.1.2
@@ -196,7 +173,7 @@ theorem exists_trivialization_of_proper_submersion {E H M : Type*}
     refine ⟨hpW, ?_⟩
     rw [mem_preimage, hp]
     exact mem_ball_self hr
-  set y₀ : planeBallOpens r := ⟨0, zero_mem_planeBallOpens hr⟩ with hy₀def
+  set y₀ : normedBallOpens (F := ℝ²) r := ⟨0, zero_mem_normedBallOpens hr⟩ with hy₀def
   let _ := regularFiberChartedSpace f y₀ hf (fun x _ ↦ hsub x)
   have hfp : f ⟨p, hpU⟩ = y₀ := Subtype.ext hp
   set p₀ : {x // f x = y₀} := ⟨⟨p, hpU⟩, hfp⟩
@@ -212,9 +189,10 @@ theorem exists_trivialization_of_proper_submersion {E H M : Type*}
       ⟨(hγ t).1, by
         rw [mem_preimage, mem_ball, dist_zero_right]
         exact (hγ t).2.trans hρr⟩
-    have hγQ : ∀ t, f ⟨γ t, hγU t⟩ ∈ planeBallInner r R₁ := fun t =>
-      mem_planeBallInner_iff.mpr ((hγ t).2.trans_le (le_max_left _ _))
-    let γU : unitInterval → {u // f u ∈ planeBallInner r R₁} := fun t => ⟨⟨γ t, hγU t⟩, hγQ t⟩
+    have hγQ : ∀ t, f ⟨γ t, hγU t⟩ ∈ normedBallInner (F := ℝ²) r R₁ := fun t =>
+      mem_normedBallInner_iff.mpr ((hγ t).2.trans_le (le_max_left _ _))
+    let γU : unitInterval → {u // f u ∈ normedBallInner (F := ℝ²) r R₁} :=
+      fun t => ⟨⟨γ t, hγU t⟩, hγQ t⟩
     have hγUc : Continuous γU := (γ.continuous.subtype_mk _).subtype_mk _
     let c : unitInterval → {x // f x = y₀} := fun t => (Θ.symm (γU t)).1
     have hc : Continuous c := continuous_fst.comp (Θ.symm.continuous.comp hγUc)
@@ -230,17 +208,17 @@ theorem exists_trivialization_of_proper_submersion {E H M : Type*}
       ⟨0, hend a 0 (by simp)⟩, isPreconnected_range hc⟩
   have : ConnectedSpace {x // f x = y₀} :=
     { isPreconnected_univ := hconn0, toNonempty := ⟨p₀⟩ }
-  have hfib : ∀ z : planeBallOpens r,
+  have hfib : ∀ z : normedBallOpens (F := ℝ²) r,
       (f ⁻¹' {z}).Nonempty ∧ IsConnected (f ⁻¹' {z}) := by
     intro z
-    have hz := mem_planeBallOpens_iff.mp z.2
+    have hz := mem_normedBallOpens_iff.mp z.2
     have hRz : 0 < (‖(z : ℝ²)‖ + r) / 2 := by
       have := norm_nonneg (z : ℝ²)
       linarith
     have hRzr : (‖(z : ℝ²)‖ + r) / 2 < r := by linarith
     obtain ⟨hy, Θ, hover, -⟩ := htriv _ hRz hRzr
-    have hzQ : z ∈ planeBallInner r ((‖(z : ℝ²)‖ + r) / 2) :=
-      mem_planeBallInner_iff.mpr (by linarith)
+    have hzQ : z ∈ normedBallInner (F := ℝ²) r ((‖(z : ℝ²)‖ + r) / 2) :=
+      mem_normedBallInner_iff.mpr (by linarith)
     let φ : {x // f x = y₀} → diskPreimageOpens W hW η hη.continuousOn r :=
       fun a => (Θ (a, ⟨z, hzQ⟩)).1
     have hφ : Continuous φ :=
@@ -250,8 +228,8 @@ theorem exists_trivialization_of_proper_submersion {E H M : Type*}
       constructor
       · intro hu
         have hu' : f u = z := hu
-        have huQ : f u ∈ planeBallInner r ((‖(z : ℝ²)‖ + r) / 2) := hu' ▸ hzQ
-        let uu : {u // f u ∈ planeBallInner r ((‖(z : ℝ²)‖ + r) / 2)} := ⟨u, huQ⟩
+        have huQ : f u ∈ normedBallInner (F := ℝ²) r ((‖(z : ℝ²)‖ + r) / 2) := hu' ▸ hzQ
+        let uu : {u // f u ∈ normedBallInner (F := ℝ²) r ((‖(z : ℝ²)‖ + r) / 2)} := ⟨u, huQ⟩
         have hq2 : (Θ.symm uu).2 = ⟨z, hzQ⟩ := by
           apply Subtype.ext
           rw [← hover, Diffeomorph.apply_symm_apply]
@@ -267,48 +245,6 @@ theorem exists_trivialization_of_proper_submersion {E H M : Type*}
     (hfib z).2⟩, htriv⟩
   obtain ⟨u, hu⟩ := (hfib z).1
   exact ⟨u, hu⟩
-
-section PlaneBall
-
-def planeDiskPreimageMap (W : Set M) (hW : IsOpen W) (η : M → ℝ²) (hη : ContinuousOn η W)
-    (r : ℝ) : diskPreimageOpens W hW η hη r → planeBallOpens r :=
-  diskPreimageMap W hW η hη r
-
-theorem planeDiskPreimageMap_coe (W : Set M) (hW : IsOpen W) (η : M → ℝ²) (hη : ContinuousOn η W)
-    (r : ℝ) (x : diskPreimageOpens W hW η hη r) :
-    (planeDiskPreimageMap W hW η hη r x : ℝ²) = η x :=
-  diskPreimageMap_coe W hW η hη r x
-
-theorem continuous_planeDiskPreimageMap {W : Set M} (hW : IsOpen W) {η : M → ℝ²}
-    (hη : ContinuousOn η W) (r : ℝ) :
-    Continuous (planeDiskPreimageMap W hW η hη r) :=
-  continuous_diskPreimageMap hW hη r
-
-theorem isProperMap_planeDiskPreimageMap [T2Space M] {W : Set M} (hW : IsOpen W) {η : M → ℝ²}
-    (hη : ContinuousOn η W) {r : ℝ} {K : Set M} (hK : IsCompact K) (hKW : K ⊆ W)
-    (hencl : ∀ x ∈ W, ‖η x‖ < r → x ∈ K) : IsProperMap (planeDiskPreimageMap W hW η hη r) :=
-  isProperMap_diskPreimageMap hW hη hK hKW hencl
-
-theorem contMDiff_planeDiskPreimageMap [ChartedSpace H M] {W : Set M} (hW : IsOpen W)
-    {η : M → ℝ²} (hη : ContMDiffOn I 𝓘(ℝ, ℝ²) ∞ η W) (r : ℝ) :
-    ContMDiff I 𝓘(ℝ, ℝ²) ∞ (planeDiskPreimageMap W hW η hη.continuousOn r) :=
-  contMDiff_diskPreimageMap hW hη r
-
-theorem mfderiv_planeDiskPreimageMap {W : Set M} [ChartedSpace H M]
-    (hW : IsOpen W) {η : M → ℝ²} (hη : ContMDiffOn I 𝓘(ℝ, ℝ²) ∞ η W) (r : ℝ)
-    (x : diskPreimageOpens W hW η hη.continuousOn r) :
-    mfderiv I 𝓘(ℝ, ℝ²) (planeDiskPreimageMap W hW η hη.continuousOn r) x =
-      mfderiv I 𝓘(ℝ, ℝ²) η x.1 :=
-  mfderiv_diskPreimageMap hW hη r x
-
-theorem surjective_mfderiv_planeDiskPreimageMap {W : Set M} [ChartedSpace H M]
-    (hW : IsOpen W) {η : M → ℝ²} (hη : ContMDiffOn I 𝓘(ℝ, ℝ²) ∞ η W)
-    (hreg : ∀ x ∈ W, Surjective (mfderiv I 𝓘(ℝ, ℝ²) η x)) (r : ℝ)
-    (x : diskPreimageOpens W hW η hη.continuousOn r) :
-    Surjective (mfderiv I 𝓘(ℝ, ℝ²) (planeDiskPreimageMap W hW η hη.continuousOn r) x) :=
-  surjective_mfderiv_diskPreimageMap hW hη hreg r x
-
-end PlaneBall
 
 end DifferentialGeometry.Topology.Ehresmann
 

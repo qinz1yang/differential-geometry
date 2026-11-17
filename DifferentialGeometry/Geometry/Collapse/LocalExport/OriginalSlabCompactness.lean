@@ -118,9 +118,10 @@ theorem isCompact_closedSlab (c : SlimChart g hEnorm Δ σ α) {a : ℝ}
     IsCompact {x | x ∈ ball p (10 ^ 6 * Δ) ∧ |c.coord x| ≤ a} := by
   set f := realSlabMap (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord
     c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ)
-  have hK : IsCompact {z : lineBallOpens (905 * 10 ^ 3 * Δ) | |(z : ℝ)| ≤ a} := by
+  have hK : IsCompact {z : normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) | |(z : ℝ)| ≤ a} := by
     rw [Subtype.isCompact_iff]
-    have himg : Subtype.val '' {z : lineBallOpens (905 * 10 ^ 3 * Δ) | |(z : ℝ)| ≤ a} =
+    have himg : Subtype.val ''
+        {z : normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) | |(z : ℝ)| ≤ a} =
         Icc (-a) a := by
       ext t
       constructor
@@ -128,10 +129,12 @@ theorem isCompact_closedSlab (c : SlimChart g hEnorm Δ σ α) {a : ℝ}
         exact abs_le.mp hz
       · intro ht
         have ht' : |t| ≤ a := abs_le.mpr ht
-        exact ⟨⟨t, mem_lineBallOpens_iff.mpr (ht'.trans_lt ha)⟩, ht', rfl⟩
+        exact ⟨⟨t, mem_normedBallOpens_iff.mpr (by rw [Real.norm_eq_abs]; exact ht'.trans_lt ha)⟩,
+          ht', rfl⟩
     rw [himg]
     exact isCompact_Icc
-  have heq : Subtype.val '' (f ⁻¹' {z : lineBallOpens (905 * 10 ^ 3 * Δ) | |(z : ℝ)| ≤ a}) =
+  have heq : Subtype.val ''
+      (f ⁻¹' {z : normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) | |(z : ℝ)| ≤ a}) =
       {x | x ∈ ball p (10 ^ 6 * Δ) ∧ |c.coord x| ≤ a} := by
     ext x
     constructor

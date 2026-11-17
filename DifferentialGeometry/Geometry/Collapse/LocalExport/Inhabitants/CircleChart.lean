@@ -138,7 +138,7 @@ def standardCircleChart : CircleChart circleModelCorners CircleModel where
     intro R hR hRr
     let instLocal : LocallyCompactSpace circleModelDomain :=
       circleModelDomain.isOpen.locallyCompactSpace
-    exact exists_trivialization_over_planeBall_of_proper circleModelProjection
+    exact exists_trivialization_over_normedBallInner_of_proper circleModelProjection
       (contMDiff_diskPreimageMap isOpen_ball circleModel_fst_smooth.contMDiffOn 100)
       circleModelProjection_proper
       (fun x => surjective_mfderiv_diskPreimageMap isOpen_ball

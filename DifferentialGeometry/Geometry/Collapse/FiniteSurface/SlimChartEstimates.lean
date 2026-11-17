@@ -111,20 +111,20 @@ theorem slimChart_properties_of_coordinate (g : SmoothRiemannianMetric I M)
         (905 * 10 ^ 3 * Δ)
       IsProperMap f ∧
       ∀ R (hR : 0 < R) (hRr : R < 905 * 10 ^ 3 * Δ),
-        let y₀ : lineBallOpens (905 * 10 ^ 3 * Δ) :=
-          ⟨0, zero_mem_lineBallOpens (hR.trans hRr)⟩
+        let y₀ : normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
+          ⟨0, zero_mem_normedBallOpens (hR.trans hRr)⟩
         let _ := regularFiberChartedSpace f y₀
           (contMDiff_realSlabMap isOpen_ball (hη.mono (ball_subset_closedBall.trans hLO)) _)
           (fun x _ ↦ surjective_mfderiv_realSlabMap isOpen_ball
             (hη.mono (ball_subset_closedBall.trans hLO)) hreg x)
         let U : TopologicalSpace.Opens (realSlabOpens (ball p (10 ^ 6 * Δ)) isOpen_ball η
             hηl.continuous.continuousOn (905 * 10 ^ 3 * Δ)) :=
-          ⟨f ⁻¹' lineBallInner (905 * 10 ^ 3 * Δ) R,
-            (lineBallInner (905 * 10 ^ 3 * Δ) R).isOpen.preimage
+          ⟨f ⁻¹' normedBallInner (F := ℝ) (905 * 10 ^ 3 * Δ) R,
+            (normedBallInner (F := ℝ) (905 * 10 ^ 3 * Δ) R).isOpen.preimage
               (continuous_realSlabMap isOpen_ball _ _)⟩
-        ∃ (hy : y₀ ∈ lineBallInner (905 * 10 ^ 3 * Δ) R) (Θ : Diffeomorph
+        ∃ (hy : y₀ ∈ normedBallInner (F := ℝ) (905 * 10 ^ 3 * Δ) R) (Θ : Diffeomorph
             (𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ) → ℝ).prod 𝓘(ℝ, ℝ)) I
-            ({x // f x = y₀} × lineBallInner (905 * 10 ^ 3 * Δ) R) U ∞),
+            ({x // f x = y₀} × normedBallInner (F := ℝ) (905 * 10 ^ 3 * Δ) R) U ∞),
           (∀ q, f (Θ q).1 = q.2.1) ∧ (∀ x, (Θ (x, ⟨y₀, hy⟩)).1 = x.1)) ∧
     (∀ (ψ : ℝ → ℝ) (c : ℝ), ContDiff ℝ ∞ ψ → c ≤ 905 * 10 ^ 3 * Δ →
       (∀ s, c < |s| → ψ s = 0) →

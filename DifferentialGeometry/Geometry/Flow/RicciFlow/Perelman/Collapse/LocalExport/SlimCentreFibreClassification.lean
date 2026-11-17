@@ -40,7 +40,7 @@ variable {M : Type*} [MetricSpace M] [ChartedSpace E3 M] [IsManifold 𝓘(ℝ, E
 theorem SlimZeroLevelChart.slim_fibre_standard_type (P : SlimZeroLevelChart g hEnorm Δ σ α) {K : ℕ}
     (hK : 5 ≤ K) (hΔ : 1 ≤ Δ) (PM : SlimProductModel P.toSlimChart K)
     (oM : ManifoldOrientation 𝓘(ℝ, E3) M 3) {r : ℝ} (hr : r ≤ 905 * 10 ^ 3 * Δ)
-    (a : lineBallOpens r)
+    (a : normedBallOpens (F := ℝ) r)
     (h : realSlabOpens (ball p (10 ^ 6 * Δ)) isOpen_ball P.coord
       P.lipschitz.continuous.continuousOn r × ℝ → ℝ)
     (hh : ContMDiff (𝓘(ℝ, E3).prod 𝓘(ℝ)) 𝓘(ℝ, ℝ) ∞ h) (h0 : ∀ y, h (y, 0) = P.coord y.1)
@@ -93,7 +93,7 @@ theorem SlimCentre.slim_fibre_standard_type
       radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j))
     letI : CompleteSpace X :=
       (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
-    ∀ {r : ℝ} (_ : r ≤ 905 * 10 ^ 3 * Δ) (a : lineBallOpens r)
+    ∀ {r : ℝ} (_ : r ≤ 905 * 10 ^ 3 * Δ) (a : normedBallOpens (F := ℝ) r)
       (h : realSlabOpens (ball j (10 ^ 6 * Δ)) isOpen_ball P.coord
         P.lipschitz.continuous.continuousOn r × ℝ → ℝ)
       (hh : ContMDiff (𝓘(ℝ, E3).prod 𝓘(ℝ)) 𝓘(ℝ, ℝ) ∞ h) (_ : ∀ y, h (y, 0) = P.coord y.1)

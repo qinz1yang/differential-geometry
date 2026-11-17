@@ -95,8 +95,8 @@ theorem slimChart_oriented_zeroFibre_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (h
                     (P.e.symm (toLp 2 (0, Q.ψ s)))) ∧
             let f := realSlabMap (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord
               c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ)
-            let z₀ : lineBallOpens (905 * 10 ^ 3 * Δ) :=
-              ⟨0, zero_mem_lineBallOpens (by positivity)⟩
+            let z₀ : normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
+              ⟨0, zero_mem_normedBallOpens (by positivity)⟩
             let := regularFiberChartedSpace f z₀
               (contMDiff_realSlabMap isOpen_ball
                 (c.contMDiffOn_coord.mono
@@ -176,8 +176,8 @@ theorem slimChart_oriented_zeroLevel_sphere_or_torus_threshold {Δ σ : ℝ} (h�
                     (P.e.symm (toLp 2 (0, Q.ψ s)))) ∧
             let f := realSlabMap (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord
               c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ)
-            let z₀ : lineBallOpens (905 * 10 ^ 3 * Δ) :=
-              ⟨0, zero_mem_lineBallOpens (by positivity)⟩
+            let z₀ : normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
+              ⟨0, zero_mem_normedBallOpens (by positivity)⟩
             let := regularFiberChartedSpace f z₀
               (contMDiff_realSlabMap isOpen_ball
                 (c.contMDiffOn_coord.mono

@@ -104,8 +104,8 @@ theorem eventually_slim_zero_fibres_smooth_sphere_or_torus
           ∃ c : SlimChart gR hnR Δ σs αs,
             let f := realSlabMap (ball j (10 ^ 6 * Δ)) isOpen_ball c.coord
               c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ)
-            let z₀ : lineBallOpens (905 * 10 ^ 3 * Δ) :=
-              ⟨0, zero_mem_lineBallOpens (mul_pos (by norm_num)
+            let z₀ : normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
+              ⟨0, zero_mem_normedBallOpens (mul_pos (by norm_num)
                 ((div_pos (by norm_num) hβ₂pos).trans hΔβ₂))⟩
             let _ := regularFiberChartedSpace f z₀
               (contMDiff_realSlabMap isOpen_ball

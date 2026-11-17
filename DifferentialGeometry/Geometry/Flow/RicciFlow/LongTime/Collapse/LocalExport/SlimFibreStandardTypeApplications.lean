@@ -61,7 +61,8 @@ theorem fibre_standard_type (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j)
   obtain ⟨Q⟩ := SlimProductModel.nonempty_slimSurfaceFactor_of_oriented_source hK hΔ PM oM
   have htype := P.toSlimChart.zero_fibre_standard_type.{0} hK hΔ PM Q
   refine ⟨_, _, i₀, hman, hcpt, hconn, htype, fun a ha => ?_⟩
-  let a' : lineBallOpens (905 * 10 ^ 3 * Δ) := ⟨a, mem_lineBallOpens_iff.mpr ha⟩
+  let a' : normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
+    ⟨a, mem_normedBallOpens_iff.mpr (by rw [Real.norm_eq_abs]; exact ha)⟩
   obtain ⟨ι, hsm, hemb, hinj, hrange⟩ := P.exists_embedding_fibre hΔ0 a'
   refine ⟨ι, hsm, hemb, hinj, ?_⟩
   rw [hrange]

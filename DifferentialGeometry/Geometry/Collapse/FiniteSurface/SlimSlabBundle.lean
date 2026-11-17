@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Topology.Ehresmann.DiskFibration
-public import DifferentialGeometry.Topology.Ehresmann.LineBallTrivialization
 public import DifferentialGeometry.Topology.ProperMap.Slab
 public import DifferentialGeometry.Topology.ProperMap.SigmaCompact
 
@@ -31,8 +30,10 @@ theorem mem_realSlabOpens_iff {W : Set M} {hW : IsOpen W} {η : M → ℝ} {hη 
   rw [mem_ball, dist_zero_right, Real.norm_eq_abs]
 
 def realSlabMap (W : Set M) (hW : IsOpen W) (η : M → ℝ) (hη : ContinuousOn η W) (r : ℝ) :
-    realSlabOpens W hW η hη r → lineBallOpens r :=
-  fun x => ⟨η x, mem_lineBallOpens_iff.mpr (mem_realSlabOpens_iff.mp x.2).2⟩
+    realSlabOpens W hW η hη r → normedBallOpens (F := ℝ) r :=
+  fun x => ⟨η x, mem_normedBallOpens_iff.mpr (by
+    rw [Real.norm_eq_abs]
+    exact (mem_realSlabOpens_iff.mp x.2).2)⟩
 
 theorem realSlabMap_coe (W : Set M) (hW : IsOpen W) (η : M → ℝ) (hη : ContinuousOn η W) (r : ℝ)
     (x : realSlabOpens W hW η hη r) : (realSlabMap W hW η hη r x : ℝ) = η x :=
@@ -45,7 +46,7 @@ theorem continuous_realSlabMap {W : Set M} (hW : IsOpen W) {η : M → ℝ} (hη
 theorem contMDiff_realSlabMap {W : Set M} (hW : IsOpen W) {η : M → ℝ}
     (hη : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ η W) (r : ℝ) :
     ContMDiff I 𝓘(ℝ, ℝ) ∞ (realSlabMap W hW η hη.continuousOn r) := by
-  apply (ContMDiff.subtypeVal_comp_iff (lineBallOpens r) _).mp
+  apply (ContMDiff.subtypeVal_comp_iff (normedBallOpens (F := ℝ) r) _).mp
   exact hη.comp_contMDiff contMDiff_subtype_val (fun x => x.2.1)
 
 theorem mfderiv_realSlabMap {W : Set M} (hW : IsOpen W) {η : M → ℝ}
@@ -58,7 +59,7 @@ theorem mfderiv_realSlabMap {W : Set M} (hW : IsOpen W) {η : M → ℝ}
     ((hη x.1 x.2.1).contMDiffAt (hW.mem_nhds x.2.1)).mdifferentiableAt (by simp)
   have h1 : HasMFDerivAt I 𝓘(ℝ, ℝ) (Subtype.val ∘ f) x
       ((ContinuousLinearMap.id ℝ ℝ).comp (mfderiv I 𝓘(ℝ, ℝ) f x)) :=
-    (DifferentialGeometry.hasMFDerivAt_subtype_val (I := 𝓘(ℝ, ℝ)) (lineBallOpens r)
+    (DifferentialGeometry.hasMFDerivAt_subtype_val (I := 𝓘(ℝ, ℝ)) (normedBallOpens (F := ℝ) r)
       (f x)).comp x hfd.hasMFDerivAt
   have h2 : HasMFDerivAt I 𝓘(ℝ, ℝ) (η ∘ Subtype.val) x
       ((mfderiv I 𝓘(ℝ, ℝ) η x.1).comp (ContinuousLinearMap.id ℝ E)) :=
@@ -100,25 +101,26 @@ theorem exists_trivial_proper_slab_of_enclosure [FiniteDimensional ℝ E] [I.Bou
     let f := realSlabMap W hW η hη.continuousOn r
     ContMDiff I 𝓘(ℝ, ℝ) ∞ f ∧ (∀ x, Surjective (mfderiv I 𝓘(ℝ, ℝ) f x)) ∧ IsProperMap f ∧
       ∀ R (hR : 0 < R) (hRr : R < r),
-        let y₀ : lineBallOpens r := ⟨0, zero_mem_lineBallOpens (hR.trans hRr)⟩
+        let y₀ : normedBallOpens (F := ℝ) r := ⟨0, zero_mem_normedBallOpens (hR.trans hRr)⟩
         let _ := regularFiberChartedSpace f y₀ (contMDiff_realSlabMap hW hη r)
           (fun x _ ↦ surjective_mfderiv_realSlabMap hW hη hreg x)
         let U : TopologicalSpace.Opens (realSlabOpens W hW η hη.continuousOn r) :=
-          ⟨f ⁻¹' lineBallInner r R,
-            (lineBallInner r R).isOpen.preimage (continuous_realSlabMap hW _ r)⟩
-        ∃ (hy : y₀ ∈ lineBallInner r R) (Θ : Diffeomorph
+          ⟨f ⁻¹' normedBallInner (F := ℝ) r R,
+            (normedBallInner (F := ℝ) r R).isOpen.preimage (continuous_realSlabMap hW _ r)⟩
+        ∃ (hy : y₀ ∈ normedBallInner (F := ℝ) r R) (Θ : Diffeomorph
             (𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ) → ℝ).prod 𝓘(ℝ, ℝ)) I
-            ({x // f x = y₀} × lineBallInner r R) U ∞),
+            ({x // f x = y₀} × normedBallInner (F := ℝ) r R) U ∞),
           (∀ q, f (Θ q).1 = q.2.1) ∧ (∀ x, (Θ (x, ⟨y₀, hy⟩)).1 = x.1) := by
   intro f
   have hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f := contMDiff_realSlabMap hW hη r
   have hsub : ∀ x, Surjective (mfderiv I 𝓘(ℝ, ℝ) f x) :=
     surjective_mfderiv_realSlabMap hW hη hreg
   have hprop : IsProperMap f := isProperMap_realSlabMap hW hη.continuousOn hK hKW hencl
-  have : LocallyCompactSpace (lineBallOpens r) := (lineBallOpens r).isOpen.locallyCompactSpace
+  have : LocallyCompactSpace (normedBallOpens (F := ℝ) r) :=
+    (normedBallOpens (F := ℝ) r).isOpen.locallyCompactSpace
   have : SigmaCompactSpace (realSlabOpens W hW η hη.continuousOn r) :=
     DifferentialGeometry.Topology.sigmaCompactSpace_of_isProperMap hprop
   exact ⟨hf, hsub, hprop, fun R hR hRr =>
-    exists_trivialization_over_lineBall_of_proper f hf hprop hsub hR hRr⟩
+    exists_trivialization_over_normedBallInner_of_proper f hf hprop hsub hR hRr⟩
 
 end DifferentialGeometry.Geometry.Collapse

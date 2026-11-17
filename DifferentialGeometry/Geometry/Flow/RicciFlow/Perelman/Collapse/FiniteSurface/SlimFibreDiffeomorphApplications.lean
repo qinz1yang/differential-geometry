@@ -72,8 +72,8 @@ theorem slimChart_zeroFibre_smooth_type_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ)
           ∃ Q : SlimSurfaceFactor P,
             let f := realSlabMap (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord
               c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ)
-            let z₀ : lineBallOpens (905 * 10 ^ 3 * Δ) :=
-              ⟨0, zero_mem_lineBallOpens (by positivity)⟩
+            let z₀ : normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
+              ⟨0, zero_mem_normedBallOpens (by positivity)⟩
             let _ := regularFiberChartedSpace f z₀
               (contMDiff_realSlabMap isOpen_ball
                 (c.contMDiffOn_coord.mono (ball_subset_closedBall.trans c.closedBall_subset_domain)) _)

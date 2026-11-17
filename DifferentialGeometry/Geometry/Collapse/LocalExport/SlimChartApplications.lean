@@ -145,9 +145,9 @@ theorem SlimChart.isCompact_zeroLevel {g : SmoothRiemannianMetric I M} {hEnorm :
   have ha : (0 : ℝ) < 905 * 10 ^ 3 * Δ := by positivity
   set f := realSlabMap (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord
     c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ)
-  have h0 : IsCompact (f ⁻¹' {⟨0, zero_mem_lineBallOpens ha⟩}) :=
+  have h0 : IsCompact (f ⁻¹' {⟨0, zero_mem_normedBallOpens ha⟩}) :=
     c.isProperMap.isCompact_preimage isCompact_singleton
-  have heq : Subtype.val '' (f ⁻¹' {⟨0, zero_mem_lineBallOpens ha⟩}) =
+  have heq : Subtype.val '' (f ⁻¹' {⟨0, zero_mem_normedBallOpens ha⟩}) =
       {x | x ∈ ball p (10 ^ 6 * Δ) ∧ c.coord x = 0} := by
     ext x
     constructor

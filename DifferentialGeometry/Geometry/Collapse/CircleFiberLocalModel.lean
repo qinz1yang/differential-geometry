@@ -83,11 +83,10 @@ theorem circleFiber_local_model (g : SmoothRiemannianMetric I M) (hEnorm : IsMet
             (𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ²) → ℝ).prod 𝓘(ℝ, ℝ²)) I
             ({x // f x = y₀} × normedBallInner (F := ℝ²) 100 R) U ∞),
           (∀ q, f (Θ q).1 = q.2.1) ∧ (∀ x, (Θ (x, ⟨y₀, hy⟩)).1 = x.1) := by
-  convert exists_trivialization_of_proper_submersion (r := 100) isOpen_ball hη hrank
+  exact exists_trivialization_of_proper_submersion (r := 100) isOpen_ball hη hrank
     (soul_isCompact_closedBall g hEnorm p 102) (closedBall_subset_ball (by norm_num))
     (fun x hx hx100 => ball_subset_closedBall (h102 x hx hx100)) (mem_ball_self (by norm_num)) hp
     (by norm_num : (4 : ℝ) < 100)
-    (fun x hx hx0 => joinedIn_of_lipschitz_two g hEnorm hlip hp (h2 x hx hx0)) using 1
-  rfl
+    (fun x hx hx0 => joinedIn_of_lipschitz_two g hEnorm hlip hp (h2 x hx hx0))
 
 end DifferentialGeometry.Geometry.Collapse

@@ -104,8 +104,8 @@ theorem slimCentre_zeroFibre_smooth_type_of_comparison {Δ σs : ℝ} (hΔ1 : 1 
               ∃ Q : SlimSurfaceFactor P,
                 let f := realSlabMap (ball j (10 ^ 6 * Δ)) isOpen_ball c.coord
                   c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ)
-                let z₀ : lineBallOpens (905 * 10 ^ 3 * Δ) :=
-                  ⟨0, zero_mem_lineBallOpens (by positivity)⟩
+                let z₀ : normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
+                  ⟨0, zero_mem_normedBallOpens (by positivity)⟩
                 let _ := regularFiberChartedSpace f z₀
                   (contMDiff_realSlabMap isOpen_ball
                     (c.contMDiffOn_coord.mono
@@ -138,8 +138,8 @@ theorem slimCentre_zeroFibre_smooth_type_of_comparison {Δ σs : ℝ} (hΔ1 : 1 
         ∃ c : SlimChart gR hnR Δ σs αs,
           let f := realSlabMap (ball j (10 ^ 6 * Δ)) isOpen_ball c.coord
             c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ)
-          let z₀ : lineBallOpens (905 * 10 ^ 3 * Δ) :=
-            ⟨0, zero_mem_lineBallOpens (by positivity)⟩
+          let z₀ : normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
+            ⟨0, zero_mem_normedBallOpens (by positivity)⟩
           let _ := regularFiberChartedSpace f z₀
             (contMDiff_realSlabMap isOpen_ball
               (c.contMDiffOn_coord.mono

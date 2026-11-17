@@ -97,7 +97,8 @@ theorem slim_level_standard (C : StageChain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 
     radialScaledManifold (m := mX) g hmetric (ρ i.1)⁻¹ (inv_pos.mpr hri)
   let kR : CompleteSpace X :=
     (mX.rescale_completeSpace_iff (ρ i.1)⁻¹ (inv_pos.mpr hri)).mpr hMc
-  let a' : lineBallOpens (5 * (10 ^ 5 * Δ)) := ⟨a, mem_lineBallOpens_iff.mpr (by linarith only [ha, hΔ0])⟩
+  let a' : normedBallOpens (F := ℝ) (5 * (10 ^ 5 * Δ)) :=
+    ⟨a, mem_normedBallOpens_iff.mpr (by rw [Real.norm_eq_abs]; linarith only [ha, hΔ0])⟩
   let U : TopologicalSpace.Opens X := realSlabOpens (ball i.1 (10 ^ 6 * Δ)) isOpen_ball P'.coord
     P'.lipschitz.continuous.continuousOn (5 * (10 ^ 5 * Δ))
   have hSl : ∀ y : U, y.1 ∈ Yi := by

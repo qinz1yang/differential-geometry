@@ -68,7 +68,7 @@ theorem SlimChart.exists_section (c : SlimChart g hEnorm Δ σ α) {R : ℝ} (hR
   let _ := regularFiberChartedSpace
     (realSlabMap (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord c.lipschitz.continuous.continuousOn
       (905 * 10 ^ 3 * Δ))
-    (⟨0, zero_mem_lineBallOpens (hR.trans hRr)⟩ : lineBallOpens (905 * 10 ^ 3 * Δ))
+    (⟨0, zero_mem_normedBallOpens (hR.trans hRr)⟩ : normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ))
     (contMDiff_realSlabMap isOpen_ball
       (c.contMDiffOn_coord.mono (ball_subset_closedBall.trans c.closedBall_subset_domain)) _)
     (fun x _ ↦ surjective_mfderiv_realSlabMap isOpen_ball
@@ -83,22 +83,19 @@ theorem SlimChart.exists_section (c : SlimChart g hEnorm Δ σ α) {R : ℝ} (hR
     mem_realSlabOpens_iff.mpr ⟨hxb, by rw [hx0, abs_zero]; linarith⟩
   have hx₀ : realSlabMap (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord
       c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ) ⟨x, hxs⟩ =
-      ⟨0, zero_mem_lineBallOpens (hR.trans hRr)⟩ := Subtype.ext hx0
-  have hmem : ∀ a : ball (0 : ℝ) R, (a : ℝ) ∈ lineBallOpens (905 * 10 ^ 3 * Δ) := fun a =>
-    mem_lineBallOpens_iff.mpr (by
+      ⟨0, zero_mem_normedBallOpens (hR.trans hRr)⟩ := Subtype.ext hx0
+  have hmem : ∀ a : ball (0 : ℝ) R, (a : ℝ) ∈ normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
+    fun a => mem_normedBallOpens_iff.mpr (by
       have := mem_ball_zero_iff.mp a.2
-      rw [Real.norm_eq_abs] at this
       linarith)
-  let ι : ball (0 : ℝ) R → lineBallInner (905 * 10 ^ 3 * Δ) R := fun a =>
-    ⟨⟨a, hmem a⟩, mem_lineBallInner_iff.mpr (by
-      have := mem_ball_zero_iff.mp a.2
-      rwa [Real.norm_eq_abs] at this)⟩
+  let ι : ball (0 : ℝ) R → normedBallInner (F := ℝ) (905 * 10 ^ 3 * Δ) R := fun a =>
+    ⟨⟨a, hmem a⟩, mem_normedBallInner_iff.mpr (mem_ball_zero_iff.mp a.2)⟩
   have hι : Continuous ι :=
     (continuous_subtype_val.subtype_mk _).subtype_mk _
   refine ⟨fun a => ((Θ (⟨⟨x, hxs⟩, hx₀⟩, ι a)).1 : M), ?_, fun a => ⟨?_, ?_⟩⟩
   · exact continuous_subtype_val.comp (continuous_subtype_val.comp
       (Θ.continuous.comp (continuous_const.prodMk hι)))
-  · exact congrArg (fun z : lineBallOpens (905 * 10 ^ 3 * Δ) => (z : ℝ))
+  · exact congrArg (fun z : normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) => (z : ℝ))
       (hΘ (⟨⟨x, hxs⟩, hx₀⟩, ι a))
   · exact ((Θ (⟨⟨x, hxs⟩, hx₀⟩, ι a)).1).2.1
 

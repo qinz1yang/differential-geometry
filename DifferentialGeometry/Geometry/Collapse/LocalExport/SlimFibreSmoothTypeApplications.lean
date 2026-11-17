@@ -57,7 +57,8 @@ theorem fibre_smooth_type (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) (
   obtain ⟨hman, -, hcpt, hconn, htype, -⟩ :=
     P.smooth_fibre_type hΔ le_rfl (SlimChart.zeroPoint hΔ)
   refine ⟨_, _, i₀, hman, hcpt, hconn, htype, fun a ha => ?_⟩
-  let a' : lineBallOpens (905 * 10 ^ 3 * Δ) := ⟨a, mem_lineBallOpens_iff.mpr ha⟩
+  let a' : normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
+    ⟨a, mem_normedBallOpens_iff.mpr (by rw [Real.norm_eq_abs]; exact ha)⟩
   obtain ⟨ι, hsm, hemb, hinj, hrange⟩ := P.exists_embedding_fibre hΔ a'
   refine ⟨ι, hsm, hemb, hinj, ?_⟩
   rw [hrange]
