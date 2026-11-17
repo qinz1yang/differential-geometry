@@ -714,6 +714,13 @@ theorem exists_universal_cover (X : Type u) [TopologicalSpace X] [ConnectedSpace
     DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.proj,
     DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.proj_isCoveringMap⟩
 
+theorem universalCover_proj_surjective_of_pathConnected {X : Type*} [TopologicalSpace X]
+    [Inhabited X] [PathConnectedSpace X] :
+    Function.Surjective
+      (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.proj :
+        DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X → X) :=
+  fun x => ⟨⟨x, Path.Homotopic.Quotient.mk (PathConnectedSpace.somePath default x)⟩, rfl⟩
+
 end DifferentialGeometry.Topology
 
 end

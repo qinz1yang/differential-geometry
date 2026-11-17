@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckCutCapInstance
+public import DifferentialGeometry.Geometry.Manifold.Sum
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import DifferentialGeometry.Analysis.LinearAlgebra.Basis
 public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceForm
@@ -621,16 +622,6 @@ theorem mdifferentiableAt_standardSphere_val (z : Sphere 3) :
     MDifferentiableAt (𝓡 3) (𝓡 4) (Subtype.val : Sphere 3 → ChartE4) z :=
   (contMDiff_coe_sphere (n := 3) (m := ∞)).mdifferentiableAt (by simp : (∞ : ℕ∞ω) ≠ 0)
 
-theorem mdifferentiableAt_sumInl (z : Sphere 3) :
-    MDifferentiableAt (𝓡 3) ThreeModel (Sum.inl : Sphere 3 → Sphere 3 ⊕ Sphere 3) z :=
-  (ContMDiff.inl (I := ThreeModel) (M := Sphere 3) (M' := Sphere 3)).mdifferentiableAt
-    (by simp : (∞ : ℕ∞ω) ≠ 0)
-
-theorem mdifferentiableAt_sumInr (z : Sphere 3) :
-    MDifferentiableAt (𝓡 3) ThreeModel (Sum.inr : Sphere 3 → Sphere 3 ⊕ Sphere 3) z :=
-  (ContMDiff.inr (I := ThreeModel) (M := Sphere 3) (M' := Sphere 3)).mdifferentiableAt
-    (by simp : (∞ : ℕ∞ω) ≠ 0)
-
 theorem mfderiv_standardNeckCapping_apply_false
     (v : TangentSpace (𝓡∂ 3) (0 : Topology.Manifold.ThreeBall)) :
     (mfderiv (𝓡 3) (𝓡 4) (Subtype.val : Sphere 3 → ChartE4) (standardNeckCapFun false 0))
@@ -641,7 +632,7 @@ theorem mfderiv_standardNeckCapping_apply_false
       = (mfderiv (𝓡∂ 3) (𝓡 3) (standardNeckCapFun false) 0) v := by
     rw [standardNeckCapping_cap_false,
       mfderiv_comp_apply (0 : Topology.Manifold.ThreeBall)
-        (mdifferentiableAt_sumInl (standardNeckCapFun false 0))
+        (DifferentialGeometry.Geometry.Manifold.mdifferentiableAt_sumInl (standardNeckCapFun false 0))
         (mdifferentiableAt_standardNeckCapFun false) v]
     exact congrFun (congrArg DFunLike.coe (mfderiv_sumInl (M := Sphere 3) (M' := Sphere 3)
       (I := ThreeModel) (p := (Sum.inl (standardNeckCapFun false 0) : Sphere 3 ⊕ Sphere 3))
@@ -661,7 +652,7 @@ theorem mfderiv_standardNeckCapping_apply_true
       = (mfderiv (𝓡∂ 3) (𝓡 3) (standardNeckCapFun true) 0) v := by
     rw [standardNeckCapping_cap_true,
       mfderiv_comp_apply (0 : Topology.Manifold.ThreeBall)
-        (mdifferentiableAt_sumInr (standardNeckCapFun true 0))
+        (DifferentialGeometry.Geometry.Manifold.mdifferentiableAt_sumInr (standardNeckCapFun true 0))
         (mdifferentiableAt_standardNeckCapFun true) v]
     exact congrFun (congrArg DFunLike.coe (mfderiv_sumInr (M := Sphere 3) (M' := Sphere 3)
       (I := ThreeModel) (q' := standardNeckCapFun true 0)))

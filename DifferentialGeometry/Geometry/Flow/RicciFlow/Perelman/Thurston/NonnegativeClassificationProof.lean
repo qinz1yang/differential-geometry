@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.Thurston.ModelAtlas.Descent
 public import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedral
 public import DifferentialGeometry.Geometry.Thurston.SphericalProductUniversalCover
 public import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationProof
+public import DifferentialGeometry.Topology.Covering.UniversalCover
+public import DifferentialGeometry.Geometry.Metric.Quotient
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceIsometryInvariantRoundMetric
 public import DifferentialGeometry.Geometry.Thurston.NonnegativeGeometrizes
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.DimensionThree.PositiveRicci.Classification
@@ -216,7 +218,8 @@ theorem exists_sphericalProductStructure_of_parallelLine
   let : PathConnectedSpace M := pathConnectedSpace_iff_connectedSpace.mpr inferInstance
   let G₀ : GeometricStructure J M :=
     GeometricStructure.ofFold gU hatlas (by decide) UniversalCover.proj (proj_localDiffeo (I := J))
-    proj_surjective_of_pathConnected hcompat (foldMetric_complete_of_compact _ _ _ _ _)
+    DifferentialGeometry.Topology.universalCover_proj_surjective_of_pathConnected hcompat
+      (foldMetric_complete_of_compact _ _ _ _ _)
   exact ⟨G₀.pullback idJ, rfl⟩
 
 theorem exists_geometricStructure_of_sectional_nonneg (g : SmoothRiemannianMetric (𝓡 3) M)

@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import DifferentialGeometry.Topology.Manifold.SphereOrientationIsotopy
+public import DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientation
 
 @[expose] public section
@@ -274,5 +275,32 @@ theorem sphereDiffeomorphDegree_eq_one_of_preservesOrientation
   rw [sphereDiffeomorphDegree_eq_one_iff f v]
   exact det_fderiv_sphereRadialExtension_pos_of_preservesOrientation f hf
     (ne_zero_of_mem_unit_sphere v)
+
+theorem sphereDiffeomorphDegree_sphereDiffeo
+    (B : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3))
+    (hB : LinearMap.det (B.toLinearEquiv :
+      EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] EuclideanSpace ℝ (Fin 3)) = 1) :
+    sphereDiffeomorphDegree (DifferentialGeometry.Geometry.sphereDiffeo (n := 2) B) = 1 := by
+  let v : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 :=
+    ⟨EuclideanSpace.single 0 1, by simp⟩
+  rw [sphereDiffeomorphDegree_eq_one_iff _ v]
+  have hext : sphereRadialExtension (DifferentialGeometry.Geometry.sphereDiffeo (n := 2) B) =
+      (B : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) := by
+    funext x
+    by_cases hx : x = 0
+    · subst hx
+      simp [sphereRadialExtension]
+    · rw [sphereRadialExtension_of_ne_zero _ hx, DifferentialGeometry.Geometry.sphereDiffeo_coe]
+      change ‖x‖ • B (‖x‖⁻¹ • x) = B x
+      rw [map_smul, smul_smul, mul_inv_cancel₀ (norm_ne_zero_iff.mpr hx), one_smul]
+  rw [hext]
+  have hd : fderiv ℝ (B : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (v : EuclideanSpace ℝ (Fin 3)) =
+      (B.toContinuousLinearEquiv : EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3)) :=
+    B.toContinuousLinearEquiv.toContinuousLinearMap.fderiv
+  rw [hd]
+  change 0 < LinearMap.det (B.toLinearEquiv :
+    EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] EuclideanSpace ℝ (Fin 3))
+  rw [hB]
+  exact one_pos
 
 end DifferentialGeometry.Topology.Manifold

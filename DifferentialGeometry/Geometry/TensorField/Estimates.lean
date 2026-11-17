@@ -10,6 +10,7 @@ public import DifferentialGeometry.Geometry.Curvature.DifferenceFields
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDerivative
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
+public import DifferentialGeometry.Topology.Compactness.Finite
 
 @[expose] public section
 
@@ -480,5 +481,24 @@ theorem normSq_metricTrace_product_le (g : SmoothRiemannianMetric I M) {a b r : 
     normSq0S_product (I := I) g x basis hinv A B
   rw [hcongr, hprod] at htr
   exact htr
+
+section SlabBound
+
+variable [CompactSpace M]
+
+omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+theorem exists_normSq_bound_on_slab {a c : ℝ} {s : ℕ}
+    (g : ℝ → SmoothRiemannianMetric I M)
+    (A : ℝ → (x : M) → Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
+    (hA : ContinuousOn (fun p : ℝ × M => normSq0S (I := I) (g p.1) p.2 s (A p.1 p.2))
+      (Set.Icc a c ×ˢ (Set.univ : Set M))) :
+    ∃ B : ℝ, 0 ≤ B ∧
+      ∀ t ∈ Set.Icc a c, ∀ x : M, normSq0S (I := I) (g t) x s (A t x) ≤ B := by
+  obtain ⟨B, hB0, hB⟩ :=
+    DifferentialGeometry.Topology.exists_abs_bound_on_compact_slab (M := M)
+      (fun t x => normSq0S (I := I) (g t) x s (A t x)) hA
+  exact ⟨B, hB0, fun t ht x => (le_abs_self _).trans (hB t ht x)⟩
+
+end SlabBound
 
 end DifferentialGeometry.Geometry

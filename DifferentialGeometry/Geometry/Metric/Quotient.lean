@@ -5,6 +5,8 @@ public import Mathlib.Topology.Homotopy.Lifting
 public import DifferentialGeometry.Geometry.Metric.Completeness
 public import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
 public import DifferentialGeometry.Topology.Covering.DeckDiffeomorph
+public import DifferentialGeometry.Topology.Covering.DeckAction
+public import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
 public import DifferentialGeometry.Geometry.DifferentialForm.Descent
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -901,5 +903,21 @@ theorem min_le_dist_of_ball_image_eq_of_lipschitz_invariant
   have hcalta : c * a < |b q - b p| := by
     simpa [mul_comm] using (lt_div_iff₀ hc).mp haδ
   linarith
+
+open DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+
+theorem metricFiberCompatible_proj_of_deck_invariant {E H : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H]
+    {I : ModelWithCorners ℝ E H} [I.Boundaryless] {M : Type*} [TopologicalSpace M]
+    [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+    [LocallyPathConnectedSpace M] [Riemannian.Topology.SemilocallySimplyConnectedSpace M]
+    [Inhabited M] (g : SmoothRiemannianMetric I (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M))
+    (hinv : ∀ a : FundamentalGroup M (default : M),
+      Diffeomorph.pullbackMetric g (deckDiffeo (I := I) a) = g) :
+    metricFiberCompatible g DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.proj (proj_localDiffeo (I := I)) := by
+  intro x y hxy
+  obtain ⟨a, rfl⟩ := (proj_eq_iff_smul y x).mp hxy.symm
+  exact localPushInner_eq_of_fiber_preserving_isometry g DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.proj (proj_localDiffeo (I := I))
+    (deckDiffeo (I := I) a) (funext fun _ => rfl) (hinv a) y
 
 end DifferentialGeometry.Geometry

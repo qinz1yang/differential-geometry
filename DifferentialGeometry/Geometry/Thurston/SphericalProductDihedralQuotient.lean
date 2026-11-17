@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Thurston.SphericalProductCyclicQuotient
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Quotient
 
 @[expose] public section
 
@@ -160,7 +161,8 @@ theorem dihedralCylinderQuotientIsProjectiveSum_of_standard
   intro Z _ _ _ c₁ c₂ hne pr
   obtain ⟨pr₀⟩ := h
   let pr' := CylinderQuotientPresentation.normalizeDihedral hne pr
-  exact nonempty_diffeomorph_of_same_fibres pr'.proj pr'.isLocalDiffeomorph pr'.surjective
+  exact DifferentialGeometry.Topology.Manifold.nonempty_diffeomorph_of_same_fibres pr'.proj
+    pr'.isLocalDiffeomorph pr'.surjective
     pr₀.proj pr₀.isLocalDiffeomorph pr₀.surjective
     (fun a b => (pr'.fibres a b).trans (pr₀.fibres a b).symm)
 

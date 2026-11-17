@@ -41,24 +41,6 @@ local notation "CI" => SpatialNeckCylinderModel
 local notation "MM2" => DifferentialGeometry.Topology.Morse.MorseModel 2
 local notation "MM3" => DifferentialGeometry.Topology.Morse.MorseModel 3
 
-theorem metricFiberCompatible_proj_of_deck_invariant {E H : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H]
-    {I : ModelWithCorners ℝ E H} [I.Boundaryless] {M : Type*} [TopologicalSpace M]
-    [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-    [LocallyPathConnectedSpace M] [Riemannian.Topology.SemilocallySimplyConnectedSpace M]
-    [Inhabited M] (g : SmoothRiemannianMetric I (UniversalCover M))
-    (hinv : ∀ a : FundamentalGroup M (default : M),
-      Diffeomorph.pullbackMetric g (deckDiffeo (I := I) a) = g) :
-    metricFiberCompatible g UniversalCover.proj (proj_localDiffeo (I := I)) := by
-  intro x y hxy
-  obtain ⟨a, rfl⟩ := (proj_eq_iff_smul y x).mp hxy.symm
-  exact localPushInner_eq_of_fiber_preserving_isometry g UniversalCover.proj (proj_localDiffeo (I := I))
-    (deckDiffeo (I := I) a) (funext fun _ => rfl) (hinv a) y
-
-theorem proj_surjective_of_pathConnected {X : Type*} [TopologicalSpace X] [Inhabited X]
-    [PathConnectedSpace X] : Function.Surjective (UniversalCover.proj : UniversalCover X → X) :=
-  fun x => ⟨⟨x, Path.Homotopic.Quotient.mk (PathConnectedSpace.somePath default x)⟩, rfl⟩
-
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace E3 M]
   [IsManifold (𝓡 3) ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
 

@@ -10,6 +10,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.UniformBounds
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.JointGramRegularity
 public import DifferentialGeometry.Geometry.Metric.Comparison
 public import DifferentialGeometry.Topology.Compactness.Finite
+public import DifferentialGeometry.Geometry.TensorField.Estimates
 
 @[expose] public section
 
@@ -45,16 +46,6 @@ variable [CompactSpace M] [I.Boundaryless]
 section SlabSup
 
 variable {a c : Real}
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] in
-theorem normSqSlabBound {s : Nat} (g : Real → SmoothRiemannianMetric I M)
-    (A : Real → (x : M) → Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
-    (hA : ContinuousOn (fun p : Real × M => normSq0S (I := I) (g p.1) p.2 s (A p.1 p.2))
-      (Icc a c ×ˢ (univ : Set M))) :
-    ∃ B : Real, 0 ≤ B ∧
-      ∀ t ∈ Icc a c, ∀ x : M, normSq0S (I := I) (g t) x s (A t x) ≤ B := by
-  obtain ⟨B, hB0, hB⟩ := DifferentialGeometry.Topology.exists_abs_bound_on_compact_slab (M := M) (fun t x => normSq0S (I := I) (g t) x s (A t x)) hA
-  exact ⟨B, hB0, fun t ht x => (le_abs_self _).trans (hB t ht x)⟩
 
 end SlabSup
 
@@ -210,7 +201,7 @@ theorem normSqSlabSup {s : Nat} (g : Real → SmoothRiemannianMetric I M)
         (Icc a c ×ˢ (univ : Set M)) (t, x₀)) :
     ∃ B : Real, 0 ≤ B ∧
       ∀ t ∈ Icc a c, ∀ x : M, normSq0S (I := I) (g t) x s (A t x) ≤ B :=
-  normSqSlabBound (I := I) g A
+  DifferentialGeometry.Geometry.exists_normSq_bound_on_slab (I := I) g A
     ((normSq0S_jointContMDiffOn (I := I) g A hgram hA).continuousOn)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] in

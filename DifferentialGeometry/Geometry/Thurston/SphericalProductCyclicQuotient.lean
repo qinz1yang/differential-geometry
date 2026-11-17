@@ -4,6 +4,7 @@ public import Mathlib.Topology.Homeomorph.Quotient
 public import DifferentialGeometry.Geometry.Thurston.SphericalProductQuotient
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Quotient
+public import DifferentialGeometry.Topology.Manifold.SphereDiffeomorphDegree
 public import DifferentialGeometry.Topology.ThreeManifold.SphereMappingTorusTrivialization
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.EuclideanDomain.Basic
@@ -79,29 +80,6 @@ private theorem isLocalDiffeomorphAt_congr_open
   refine ⟨DifferentialGeometry.Topology.PartialDiffeomorph.restrict Φ U hU, ⟨hxΦ, hx⟩,
     fun y hy => ?_⟩
   exact (hfg y hy.2).symm.trans (hΦ hy.1)
-
-theorem sphereDiffeomorphDegree_sphereDiffeo (B : E3 ≃ₗᵢ[ℝ] E3)
-    (hB : LinearMap.det (B.toLinearEquiv : E3 →ₗ[ℝ] E3) = 1) :
-    Manifold.sphereDiffeomorphDegree (Geometry.sphereDiffeo (n := 2) B) = 1 := by
-  let v : S2 := ⟨EuclideanSpace.single 0 1, by simp⟩
-  rw [Manifold.sphereDiffeomorphDegree_eq_one_iff _ v]
-  have hext : Manifold.sphereRadialExtension (Geometry.sphereDiffeo (n := 2) B) =
-      (B : E3 → E3) := by
-    funext x
-    by_cases hx : x = 0
-    · subst hx
-      simp [Manifold.sphereRadialExtension]
-    · rw [Manifold.sphereRadialExtension_of_ne_zero _ hx, Geometry.sphereDiffeo_coe]
-      change ‖x‖ • B (‖x‖⁻¹ • x) = B x
-      rw [map_smul, smul_smul, mul_inv_cancel₀ (norm_ne_zero_iff.mpr hx), one_smul]
-  rw [hext]
-  have hd : fderiv ℝ (B : E3 → E3) (v : E3) =
-      (B.toContinuousLinearEquiv : E3 →L[ℝ] E3) :=
-    B.toContinuousLinearEquiv.toContinuousLinearMap.fderiv
-  rw [hd]
-  change 0 < LinearMap.det (B.toLinearEquiv : E3 →ₗ[ℝ] E3)
-  rw [hB]
-  exact one_pos
 
 section Twist
 
@@ -311,18 +289,6 @@ theorem cylinderUntwist_eq_iff {c : ℝ} (hc : c ≠ 0) (a b : SpatialNeckCylind
 
 end Twist
 
-theorem nonempty_diffeomorph_of_same_fibres
-    {F₂ F₃ H₂ H₃ Y W : Type*} [NormedAddCommGroup F₂] [NormedSpace ℝ F₂]
-    [NormedAddCommGroup F₃] [NormedSpace ℝ F₃] [TopologicalSpace H₂] [TopologicalSpace H₃]
-    {I₂ : ModelWithCorners ℝ F₂ H₂} {I₃ : ModelWithCorners ℝ F₃ H₃}
-    [TopologicalSpace Y] [ChartedSpace H₂ Y] [TopologicalSpace W] [ChartedSpace H₃ W]
-    (p : SpatialNeckCylinder → Y) (hp : IsLocalDiffeomorph CM I₂ ∞ p)
-    (hps : Function.Surjective p) (q : SpatialNeckCylinder → W)
-    (hq : IsLocalDiffeomorph CM I₃ ∞ q) (hqs : Function.Surjective q)
-    (hfib : ∀ a b, p a = p b ↔ q a = q b) : Nonempty (Y ≃ₘ⟮I₂, I₃⟯ W) := by
-  exact DifferentialGeometry.Topology.Manifold.nonempty_diffeomorph_of_same_fibres
-    p hp hps q hq hqs hfib
-
 theorem nonempty_diffeomorph_of_cyclic_presentation
     {Z : Type u} [TopologicalSpace Z] [ChartedSpace E3 Z]
     (A : E3 ≃ₗᵢ[ℝ] E3) (c : ℝ) (hA : LinearMap.det (A.toLinearEquiv : E3 →ₗ[ℝ] E3) = 1)
@@ -339,7 +305,7 @@ theorem nonempty_diffeomorph_of_cyclic_presentation
     rw [LinearMap.det_comp, hA, mul_one, LinearMap.det_id] at h
     exact h
   have hdeg : Manifold.sphereDiffeomorphDegree (sphereRot A (-1)) = 1 :=
-    sphereDiffeomorphDegree_sphereDiffeo _ hdet
+    DifferentialGeometry.Topology.Manifold.sphereDiffeomorphDegree_sphereDiffeo _ hdet
   obtain ⟨D, -, hD, hDi, hlow, hup⟩ := exists_sphereMappingTorusIsotopy_of_degree_one _ hdeg
   let v := cylinderUntwist A D c
   have hv : IsLocalDiffeomorph CM ((𝓡 2).prod (𝓡 1)) ∞ v :=

@@ -19328,6 +19328,7 @@ public import DifferentialGeometry.Geometry.Manifold.SmoothEmbedding
 public import DifferentialGeometry.Geometry.Manifold.Sublevel
 public import DifferentialGeometry.Geometry.Manifold.Submersion.Criteria
 public import DifferentialGeometry.Geometry.Manifold.SubmersionOfCharts
+public import DifferentialGeometry.Geometry.Manifold.Sum
 public import DifferentialGeometry.Geometry.Manifold.ZeroDifferential
 public import DifferentialGeometry.Geometry.Measure.Area.AnnulusCompetitor
 public import DifferentialGeometry.Geometry.Measure.Area.AreaBridge

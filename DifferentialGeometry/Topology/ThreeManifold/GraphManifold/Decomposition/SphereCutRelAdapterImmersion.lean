@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelAdapterDrill
 public import DifferentialGeometry.Topology.Embedding.FiniteDimension
+public import DifferentialGeometry.Topology.Manifold.Immersion
 import all Mathlib.Geometry.Manifold.Immersion
 
 @[expose] public section
@@ -17,101 +18,6 @@ open scoped Manifold ContDiff Topology
 universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-
-section Pointwise
-
-variable {E E' F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup E']
-  [NormedSpace ℝ E'] [NormedAddCommGroup F] [NormedSpace ℝ F]
-  {H G : Type*} [TopologicalSpace H] [TopologicalSpace G]
-  {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ E' G}
-  {W W' M N : Type*} [TopologicalSpace W] [ChartedSpace H W] [TopologicalSpace W']
-  [ChartedSpace H W'] [TopologicalSpace M] [ChartedSpace G M] [TopologicalSpace N]
-  [ChartedSpace G N]
-
-theorem isImmersionAtOfComplement_partialDiffeomorph_comp [IsManifold J ∞ N]
-    (Φ : PartialDiffeomorph J J M N ∞) {f : W → M} {x : W}
-    (hf : IsImmersionAtOfComplement F I J ∞ f x) (hfc : ContinuousAt f x) (hx : f x ∈ Φ.source) :
-    IsImmersionAtOfComplement F I J ∞ (Φ ∘ f) x := by
-  classical
-  let U : Set W := interior (f ⁻¹' Φ.source)
-  have hU : IsOpen U := isOpen_interior
-  have hxU : x ∈ U :=
-    mem_interior_iff_mem_nhds.mpr (hfc.preimage_mem_nhds (Φ.open_source.mem_nhds hx))
-  let φ := hf.domChart.restr U
-  let ψ := Φ.symm.toOpenPartialHomeomorph.trans hf.codChart
-  have hψ : ψ ∈ IsManifold.maximalAtlas J ∞ N := by
-    apply ψ.mem_maximalAtlas_of_contMDiffOn
-    · exact (contMDiffOn_of_mem_maximalAtlas hf.codChart_mem_maximalAtlas).comp
-        (Φ.symm.contMDiffOn_toFun.mono (fun _ hz ↦ hz.1)) (fun _ hz ↦ hz.2)
-    · exact Φ.symm.contMDiffOn_invFun.comp
-        ((contMDiffOn_symm_of_mem_maximalAtlas hf.codChart_mem_maximalAtlas).mono
-          (fun _ hz ↦ hz.1)) (fun _ hz ↦ hz.2)
-  have hφ : φ ∈ IsManifold.maximalAtlas I ∞ W :=
-    restr_mem_maximalAtlas _ hf.domChart_mem_maximalAtlas hU
-  have hfx : (Φ ∘ f) x ∈ ψ.source := by
-    refine ⟨Φ.map_source hx, ?_⟩
-    have hl : Φ.symm.toPartialEquiv (Φ.toPartialEquiv (f x)) = f x := Φ.toPartialEquiv.left_inv hx
-    change Φ.symm.toPartialEquiv (Φ.toPartialEquiv (f x)) ∈ hf.codChart.source
-    rw [hl]
-    exact hf.mem_codChart_source
-  have hcont : ContinuousAt (Φ ∘ f) x :=
-    (Φ.contMDiffOn_toFun.continuousOn.continuousAt (Φ.open_source.mem_nhds hx)).comp hfc
-  apply IsImmersionAtOfComplement.mk_of_continuousAt hcont hf.equiv φ ψ
-    (by change x ∈ hf.domChart.source ∩ interior U
-        rw [hU.interior_eq]
-        exact ⟨hf.mem_domChart_source, hxU⟩) hfx hφ hψ
-  intro z hz
-  have hm : (hf.domChart.extend I).symm z ∈ hf.domChart.source ∩ U := by
-    simpa only [OpenPartialHomeomorph.extend_source, φ,
-      OpenPartialHomeomorph.restr_source, hU.interior_eq,
-      OpenPartialHomeomorph.extend_coe_symm, Function.comp_apply,
-      OpenPartialHomeomorph.restr_symm_apply] using (φ.extend I).map_target hz
-  have hz' : z ∈ (hf.domChart.extend I).target := by
-    have hz₁ := hz
-    simp only [φ, OpenPartialHomeomorph.extend_target,
-      OpenPartialHomeomorph.restr_target, hU.interior_eq] at hz₁ ⊢
-    exact ⟨hz₁.1.1, hz₁.2⟩
-  have hleft : Φ.symm.toPartialEquiv (Φ.toPartialEquiv (f ((hf.domChart.extend I).symm z))) =
-      f ((hf.domChart.extend I).symm z) :=
-    Φ.toPartialEquiv.left_inv (interior_subset (s := f ⁻¹' Φ.source) hm.2)
-  change J (hf.codChart (Φ.symm.toPartialEquiv
-    (Φ.toPartialEquiv (f ((hf.domChart.extend I).symm z))))) = _
-  rw [hleft]
-  exact hf.writtenInCharts hz'
-
-theorem isImmersionAtOfComplement_comp_partialDiffeomorph [IsManifold I ∞ W']
-    (Φ : PartialDiffeomorph I I W' W ∞) {f : W → M} {x : W'} (hx : x ∈ Φ.source)
-    (hf : IsImmersionAtOfComplement F I J ∞ f (Φ x)) :
-    IsImmersionAtOfComplement F I J ∞ (f ∘ Φ) x := by
-  classical
-  let ψ := Φ.toOpenPartialHomeomorph.trans hf.domChart
-  have hψ : ψ ∈ IsManifold.maximalAtlas I ∞ W' := by
-    apply ψ.mem_maximalAtlas_of_contMDiffOn
-    · exact (contMDiffOn_of_mem_maximalAtlas hf.domChart_mem_maximalAtlas).comp
-        (Φ.contMDiffOn_toFun.mono (fun _ hz ↦ hz.1)) (fun _ hz ↦ hz.2)
-    · exact Φ.contMDiffOn_invFun.comp
-        ((contMDiffOn_symm_of_mem_maximalAtlas hf.domChart_mem_maximalAtlas).mono
-          (fun _ hz ↦ hz.1)) (fun _ hz ↦ hz.2)
-  apply IsImmersionAtOfComplement.mk_of_charts hf.equiv ψ hf.codChart
-    ⟨hx, hf.mem_domChart_source⟩ hf.mem_codChart_source hψ hf.codChart_mem_maximalAtlas
-  · intro y hy
-    exact hf.source_subset_preimage_source hy.2
-  · intro z hz
-    have hz₁ := hz
-    simp only [ψ, OpenPartialHomeomorph.extend_target, OpenPartialHomeomorph.trans_target,
-      mem_inter_iff, mem_preimage] at hz₁
-    have hz' : z ∈ (hf.domChart.extend I).target := by
-      rw [OpenPartialHomeomorph.extend_target]
-      exact ⟨hz₁.1.1, hz₁.2⟩
-    have hright : Φ.toPartialEquiv (Φ.symm.toPartialEquiv (hf.domChart.symm (I.symm z))) =
-        hf.domChart.symm (I.symm z) :=
-      Φ.toPartialEquiv.right_inv hz₁.1.2
-    change J (hf.codChart (f (Φ.toPartialEquiv (Φ.symm.toPartialEquiv
-      (hf.domChart.symm (I.symm z)))))) = _
-    rw [hright]
-    exact hf.writtenInCharts hz'
-
-end Pointwise
 
 theorem isSmoothEmbedding_comp_of_partialInverses {C L₁ L₂ : CompactCarrier.{u}}
     (hk₁ : L₁.kind = .withBoundary) (hk₂ : L₂.kind = .withBoundary)
@@ -147,7 +53,7 @@ theorem isSmoothEmbedding_comp_of_partialInverses {C L₁ L₂ : CompactCarrier.
         filter_upwards [hη₂.contMDiff.continuous.continuousAt.preimage_mem_nhds
           (O₁.open_target.mem_nhds hxt)] with z hz
         exact RelativeDrill.symm_apply_of_mem_target O₁ hO₁ hz
-      exact (isImmersionAtOfComplement_partialDiffeomorph_comp O₁.symm (h₂ x)
+      exact (DifferentialGeometry.Topology.Manifold.isImmersionAtOfComplement_partialDiffeomorph_comp O₁.symm (h₂ x)
         hη₂.contMDiff.continuous.continuousAt hxt).congr_of_eventuallyEq hev
     · have hxt : x ∈ O₂.target := by
         rw [hO₂t]
@@ -159,7 +65,7 @@ theorem isSmoothEmbedding_comp_of_partialInverses {C L₁ L₂ : CompactCarrier.
         rw [RelativeDrill.symm_apply_of_mem_target O₂ hO₂ hz]
       have h₁x := h₁ (η₂ x)
       rw [← hsx] at h₁x
-      exact (isImmersionAtOfComplement_comp_partialDiffeomorph O₂.symm hxt
+      exact (DifferentialGeometry.Topology.Manifold.isImmersionAtOfComplement_comp_partialDiffeomorph O₂.symm hxt
         h₁x).congr_of_eventuallyEq hev
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
