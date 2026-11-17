@@ -16,7 +16,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance ballCharts_ASML1bU : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+local instance BallNeckCompression.ballCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
 theorem compress_nonpos_iff {l a : ℝ} (hl : 0 < l) (ha : 0 ≤ a) {τ : ℝ} :

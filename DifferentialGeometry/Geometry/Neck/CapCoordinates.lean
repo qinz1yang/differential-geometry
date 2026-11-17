@@ -25,7 +25,7 @@ namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
 universe u
 
-def standardCapL : ℝ := standardCapA0 + 1
+def standardCapL : ℝ := standardCapShift + 1
 
 theorem standardCapL_eq_transitionEnd :
     standardCapL = DifferentialGeometry.RicciFlow.StandardCap.transitionEnd := rfl
@@ -49,19 +49,19 @@ theorem standardCapEta_eq_smoothTransition (x : ℝ) :
 
 theorem standardCapAngle_eq_angle (r : ℝ) :
     standardCapAngle r = DifferentialGeometry.RicciFlow.StandardCap.angle r := by
-  have h1 : (∫ u in (0 : ℝ)..r, standardCapEta (u - standardCapA0)) =
+  have h1 : (∫ u in (0 : ℝ)..r, standardCapEta (u - standardCapShift)) =
       (∫ u in (0 : ℝ)..r,
         Real.smoothTransition
           (DifferentialGeometry.RicciFlow.StandardCap.transitionEnd - u)) := by
     apply intervalIntegral.integral_congr
     intro u _
-    change standardCapEta (u - standardCapA0) =
+    change standardCapEta (u - standardCapShift) =
       Real.smoothTransition
         (DifferentialGeometry.RicciFlow.StandardCap.transitionEnd - u)
     rw [standardCapEta_eq_smoothTransition]
     congr 1
-    simp only [standardCapA0,
-      RicciFlow.Surgery.Topology.standardCapA0,
+    simp only [standardCapShift,
+      RicciFlow.Surgery.Topology.standardCapShift,
       DifferentialGeometry.RicciFlow.StandardCap.transitionEnd]
     ring
   simp only [standardCapAngle, DifferentialGeometry.RicciFlow.StandardCap.angle, one_div]
@@ -106,8 +106,8 @@ theorem standardCapConformalCoordinate_eq_conformalCoordinate (r : Ioi (0 : ℝ)
       DifferentialGeometry.Geometry.Coordinates.conformalCoordinate r.1 := by
   simp only [standardCapConformalCoordinate,
     DifferentialGeometry.Geometry.Coordinates.conformalCoordinate, standardCapL,
-    standardCapA0, DifferentialGeometry.RicciFlow.StandardCap.transitionEnd,
-    RicciFlow.Surgery.Topology.standardCapA0, div_eq_mul_inv]
+    standardCapShift, DifferentialGeometry.RicciFlow.StandardCap.transitionEnd,
+    RicciFlow.Surgery.Topology.standardCapShift, div_eq_mul_inv]
   simp only [standardCapWarp_eq_warpingFunction]
   rw [intervalIntegral.integral_const_mul]
 

@@ -54,10 +54,10 @@ abbrev TipCurvature.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev TipCurvature.S3 := Metric.sphere (0 : TipCurvature.E4) 1
 
 theorem metricRm04_tip (p : TipCurvature.S3) {x : TipCurvature.E3} (hxr : ‖x‖ < roundNormalRadius p)
-    (hxa : ‖x‖ < RicciFlow.Surgery.Topology.standardCapA0) (v w : TipCurvature.E3) :
+    (hxa : ‖x‖ < RicciFlow.Surgery.Topology.standardCapShift) (v w : TipCurvature.E3) :
     metricRm04StandardAt metric x v w w v =
       (1 / 2 : ℝ) * (metric.inner x v v * metric.inner x w w - (metric.inner x v w) ^ 2) := by
-  let U : Opens TipCurvature.E3 := ⟨Metric.ball 0 (min (roundNormalRadius p) RicciFlow.Surgery.Topology.standardCapA0), Metric.isOpen_ball⟩
+  let U : Opens TipCurvature.E3 := ⟨Metric.ball 0 (min (roundNormalRadius p) RicciFlow.Surgery.Topology.standardCapShift), Metric.isOpen_ball⟩
   let Φ := roundNormalDiffeomorph p
   have hU : (U : Set TipCurvature.E3) ⊆ Φ.source := by
     intro y hy
@@ -80,7 +80,7 @@ theorem metricRm04_tip (p : TipCurvature.S3) {x : TipCurvature.E3} (hxr : ‖x�
       metric.inner (y : TipCurvature.E3) u z = h.inner (Ψ y : TipCurvature.S3)
         (mfderiv (𝓡 3) (𝓡 3) (Ψ : U → V) y u)
         (mfderiv (𝓡 3) (𝓡 3) (Ψ : U → V) y z) := by
-    have hy : ‖(y : TipCurvature.E3)‖ < min (roundNormalRadius p) RicciFlow.Surgery.Topology.standardCapA0 := by
+    have hy : ‖(y : TipCurvature.E3)‖ < min (roundNormalRadius p) RicciFlow.Surgery.Topology.standardCapShift := by
       simpa only [U, Opens.mem_mk, Metric.mem_ball, dist_zero_right] using y.property
     rw [hΨd, hΨd]
     change metric.inner (y : TipCurvature.E3) u z = 2 * roundMetric.inner (roundNormalMap p (y : TipCurvature.E3))
@@ -110,7 +110,7 @@ theorem metricRm04_tip (p : TipCurvature.S3) {x : TipCurvature.E3} (hxr : ‖x�
     _ = _ := by rw [hv, hw, hvw]; ring
 
 theorem sectionalCurvature_tip (p : TipCurvature.S3) {x : TipCurvature.E3}
-    (hxr : ‖x‖ < roundNormalRadius p) (hxa : ‖x‖ < RicciFlow.Surgery.Topology.standardCapA0) (v w : TipCurvature.E3)
+    (hxr : ‖x‖ < roundNormalRadius p) (hxa : ‖x‖ < RicciFlow.Surgery.Topology.standardCapShift) (v w : TipCurvature.E3)
     (hvw : metric.inner x v v * metric.inner x w w - (metric.inner x v w) ^ 2 ≠ 0) :
     sectionalCurvature metric x v w = 1 / 2 := by
   exact (sectionalCurvature_eq_metricRm04StandardAt_div metric x v w).trans

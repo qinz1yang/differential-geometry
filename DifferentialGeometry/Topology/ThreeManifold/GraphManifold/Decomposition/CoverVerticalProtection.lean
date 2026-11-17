@@ -21,7 +21,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-local instance diskCharts_GCVP : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance CoverVerticalProtection.diskCharts : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
 local instance diskSmooth : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=

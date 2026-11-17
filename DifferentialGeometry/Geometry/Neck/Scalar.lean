@@ -20,7 +20,7 @@ abbrev Scalar.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev Scalar.E4 := EuclideanSpace ℝ (Fin 4)
 
 theorem metricScalarAt_tip (p : Metric.sphere (0 : Scalar.E4) 1) {x : Scalar.E3}
-    (hxr : ‖x‖ < roundNormalRadius p) (hxa : ‖x‖ < RicciFlow.Surgery.Topology.standardCapA0) :
+    (hxr : ‖x‖ < roundNormalRadius p) (hxa : ‖x‖ < RicciFlow.Surgery.Topology.standardCapShift) :
     metricScalarAt metric x = 3 := by
   have h := metricScalarAt_of_constant_sectional metric x (1 / 2)
     (fun u v => metricRm04_tip p hxr hxa u v)

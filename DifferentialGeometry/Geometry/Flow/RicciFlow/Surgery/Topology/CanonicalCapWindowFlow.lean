@@ -154,7 +154,7 @@ private theorem canonical_cap_window_norm_lt_of_radius_lower_bound
   have htend : StandardCap.transitionEnd < 5 := by
     have hsqrt : 1 ≤ Real.sqrt 2 := Real.one_le_sqrt.mpr (by norm_num)
     have hdiv := div_le_self Real.pi_pos.le hsqrt
-    dsimp only [StandardCap.transitionEnd, Topology.standardCapA0]
+    dsimp only [StandardCap.transitionEnd, Topology.standardCapShift]
     linarith only [hdiv, Real.pi_lt_four]
   exact (hv.trans_lt htend).trans_le
     ((by norm_num : (5 : ℝ) ≤ 65).trans

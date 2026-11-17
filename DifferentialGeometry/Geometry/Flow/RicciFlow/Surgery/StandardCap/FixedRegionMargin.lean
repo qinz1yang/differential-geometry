@@ -59,7 +59,7 @@ open scoped Manifold ContDiff Topology InnerProductSpace
 namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev FixedRegionMargin.E3 := EuclideanSpace ℝ (Fin 3)
 
-theorem metricRm04_round_region {x : FixedRegionMargin.E3} (hx : ‖x‖ < Surgery.Topology.standardCapA0) (u v : FixedRegionMargin.E3) :
+theorem metricRm04_round_region {x : FixedRegionMargin.E3} (hx : ‖x‖ < Surgery.Topology.standardCapShift) (u v : FixedRegionMargin.E3) :
     metricRm04StandardAt StandardCap.metric x u v v u = (1 / 2 : ℝ) *
       (StandardCap.metric.inner x u u * StandardCap.metric.inner x v v - StandardCap.metric.inner x u v ^ 2) := by
   by_cases hx0 : x = 0
@@ -85,7 +85,7 @@ theorem metricRm04_round_region {x : FixedRegionMargin.E3} (hx : ‖x‖ < Surge
     rw [hdd, hd]
     ring
 
-theorem sectionalCurvature_round_region {x : FixedRegionMargin.E3} (hx : ‖x‖ < Surgery.Topology.standardCapA0) (u v : FixedRegionMargin.E3)
+theorem sectionalCurvature_round_region {x : FixedRegionMargin.E3} (hx : ‖x‖ < Surgery.Topology.standardCapShift) (u v : FixedRegionMargin.E3)
     (hplane : StandardCap.metric.inner x u u * StandardCap.metric.inner x v v - StandardCap.metric.inner x u v ^ 2 ≠ 0) :
     sectionalCurvature StandardCap.metric x u v = 1 / 2 := by
   exact (sectionalCurvature_eq_metricRm04StandardAt_div StandardCap.metric x u v).trans
@@ -99,8 +99,8 @@ theorem fixed_positive_region_uniform_margin (A : ℝ) :
         sectionalCurvature StandardCap.metric x u v = 1 / 2 := by
   have hs : 0 < Real.sqrt 2 := by positivity
   have hs2 : Real.sqrt 2 ≤ 2 := (Real.sqrt_le_iff).mpr ⟨by norm_num, by norm_num⟩
-  have hhalf : (1 / 2 : ℝ) ≤ Surgery.Topology.standardCapA0 := by
-    unfold Surgery.Topology.standardCapA0
+  have hhalf : (1 / 2 : ℝ) ≤ Surgery.Topology.standardCapShift := by
+    unfold Surgery.Topology.standardCapShift
     have hratio : 1 ≤ Real.pi / Real.sqrt 2 := (le_div_iff₀ hs).mpr (by linarith [Real.two_le_pi])
     linarith
   have hd : deepRadius A < 1 := (fixed_radii_bounds A).2.2.1.trans_le (min_le_left _ _)

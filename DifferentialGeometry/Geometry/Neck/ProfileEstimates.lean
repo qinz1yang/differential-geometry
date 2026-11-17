@@ -65,13 +65,13 @@ theorem one_le_warpingFunction_derivative_combination {r : ℝ} (hr : 0 < r) :
   linarith [neg_deriv_deriv_warpingFunction_div_nonneg hr,
     half_le_one_sub_deriv_warpingFunction_sq_div hr]
 
-theorem deriv_angle_eq_of_le_transitionStart {r : ℝ} (hr : r ≤ RicciFlow.Surgery.Topology.standardCapA0) :
+theorem deriv_angle_eq_of_le_transitionStart {r : ℝ} (hr : r ≤ RicciFlow.Surgery.Topology.standardCapShift) :
     deriv angle r = 1 / Real.sqrt 2 := by
   rw [deriv_angle, Real.smoothTransition.one_of_one_le, mul_one]
   dsimp only [transitionEnd]
   linarith
 
-theorem deriv_deriv_angle_eq_zero_of_lt_transitionStart {r : ℝ} (hr : r < RicciFlow.Surgery.Topology.standardCapA0) :
+theorem deriv_deriv_angle_eq_zero_of_lt_transitionStart {r : ℝ} (hr : r < RicciFlow.Surgery.Topology.standardCapShift) :
     deriv (deriv angle) r = 0 := by
   have heq : deriv angle =ᶠ[𝓝 r] fun _ => 1 / Real.sqrt 2 := by
     filter_upwards [eventually_lt_nhds hr] with x hx
@@ -79,7 +79,7 @@ theorem deriv_deriv_angle_eq_zero_of_lt_transitionStart {r : ℝ} (hr : r < Ricc
   rw [heq.deriv_eq, deriv_const]
 
 theorem neg_deriv_deriv_warpingFunction_div_eq_half_of_lt_transitionStart
-    {r : ℝ} (hr : 0 < r) (hround : r < RicciFlow.Surgery.Topology.standardCapA0) :
+    {r : ℝ} (hr : 0 < r) (hround : r < RicciFlow.Surgery.Topology.standardCapShift) :
     -deriv (deriv warpingFunction) r / warpingFunction r = 1 / 2 := by
   rw [neg_deriv_deriv_warpingFunction_div_eq_angle hr,
     deriv_angle_eq_of_le_transitionStart hround.le,
@@ -87,7 +87,7 @@ theorem neg_deriv_deriv_warpingFunction_div_eq_half_of_lt_transitionStart
     mul_zero, sub_zero, div_pow, one_pow, Topology.ThreeManifold.GraphManifold.sqrt_two_sq]
 
 theorem one_sub_deriv_warpingFunction_sq_div_eq_half_of_lt_transitionStart
-    {r : ℝ} (hr : 0 < r) (hround : r < RicciFlow.Surgery.Topology.standardCapA0) :
+    {r : ℝ} (hr : 0 < r) (hround : r < RicciFlow.Surgery.Topology.standardCapShift) :
     (1 - (deriv warpingFunction r) ^ 2) / (warpingFunction r) ^ 2 = 1 / 2 := by
   rw [one_sub_deriv_warpingFunction_sq_div_eq_angle,
     deriv_angle_eq_of_le_transitionStart hround.le,

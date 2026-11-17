@@ -102,18 +102,18 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private theorem standardCapA0_gt_neg_three : -3 < standardCapA0 := by
+private theorem standardCapShift_gt_neg_three : -3 < standardCapShift := by
   have hpi : 0 < Real.pi / Real.sqrt 2 :=
     div_pos Real.pi_pos (Real.sqrt_pos.2 (by norm_num))
-  rw [standardCapA0]
+  rw [standardCapShift]
   linarith
 
-private theorem standardCapA0_lt_four : standardCapA0 < 4 := by
+private theorem standardCapShift_lt_four : standardCapShift < 4 := by
   have hsqrt : (1 : ℝ) ≤ Real.sqrt 2 := Real.one_le_sqrt.mpr (by norm_num)
   have hpi : Real.pi / Real.sqrt 2 ≤ Real.pi := by
     rw [div_le_iff₀ (Real.sqrt_pos.2 (by norm_num))]
     nlinarith [Real.pi_pos]
-  rw [standardCapA0]
+  rw [standardCapShift]
   linarith [Real.pi_lt_four]
 
 theorem standardCapClosedCore_eq_riemannianClosedBallOf :
@@ -121,7 +121,7 @@ theorem standardCapClosedCore_eq_riemannianClosedBallOf :
   have hL : 0 < Geometry.Neck.StandardCap.standardCapL := by
     have hpi : 0 < Real.pi / Real.sqrt 2 :=
       div_pos Real.pi_pos (Real.sqrt_pos.2 (by norm_num))
-    rw [Geometry.Neck.StandardCap.standardCapL, standardCapA0]
+    rw [Geometry.Neck.StandardCap.standardCapL, standardCapShift]
     linarith
   ext y
   rw [standardCapClosedCore, Metric.mem_closedBall, riemannianClosedBallOf, Set.mem_ofPred_eq,
@@ -186,16 +186,16 @@ theorem standardCapBall_sandwich_of_quadratic_close
     (hupper : ∀ x v, h.inner x v v ≤ (1 + ε) * Geometry.Neck.StandardCap.standardCapMetric.inner x v v)
     (hlower : ∀ x v, (1 - ε) * Geometry.Neck.StandardCap.standardCapMetric.inner x v v ≤ h.inner x v v)
     (p : ThreeSpace) :
-    riemannianBallOf h p ((standardCapA0 + 3) * s) ⊆
-        riemannianBallOf Geometry.Neck.StandardCap.standardCapMetric p ((standardCapA0 + 4) * s) ∧
-      riemannianBallOf Geometry.Neck.StandardCap.standardCapMetric p ((standardCapA0 + 4) * s) ⊆
-        riemannianClosedBallOf h p ((standardCapA0 + 5) * s) := by
-  have h1 := standardCapA0_gt_neg_three
-  have h2 := standardCapA0_lt_four
-  have hmain := riemannianBallOf_sandwich_of_quadratic_close (R := standardCapA0 + 4) h hε0 hε
+    riemannianBallOf h p ((standardCapShift + 3) * s) ⊆
+        riemannianBallOf Geometry.Neck.StandardCap.standardCapMetric p ((standardCapShift + 4) * s) ∧
+      riemannianBallOf Geometry.Neck.StandardCap.standardCapMetric p ((standardCapShift + 4) * s) ⊆
+        riemannianClosedBallOf h p ((standardCapShift + 5) * s) := by
+  have h1 := standardCapShift_gt_neg_three
+  have h2 := standardCapShift_lt_four
+  have hmain := riemannianBallOf_sandwich_of_quadratic_close (R := standardCapShift + 4) h hε0 hε
     (by linarith) (by linarith) hs hupper hlower p
-  simpa only [show standardCapA0 + 4 - 1 = standardCapA0 + 3 from by ring,
-    show standardCapA0 + 4 + 1 = standardCapA0 + 5 from by ring] using hmain
+  simpa only [show standardCapShift + 4 - 1 = standardCapShift + 3 from by ring,
+    show standardCapShift + 4 + 1 = standardCapShift + 5 from by ring] using hmain
 
 namespace OrientedThreeStage
 

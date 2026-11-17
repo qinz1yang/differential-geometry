@@ -27,10 +27,10 @@ def standardCapRho (r : ℝ) : ℝ := if r ≤ 0 then 0 else Real.exp (-1 / r)
 def standardCapEta (r : ℝ) : ℝ :=
   standardCapRho (1 - r) / (standardCapRho r + standardCapRho (1 - r))
 
-def standardCapA0 : ℝ := Real.pi / Real.sqrt 2 - 1 / 2
+def standardCapShift : ℝ := Real.pi / Real.sqrt 2 - 1 / 2
 
 def standardCapAngle (r : ℝ) : ℝ :=
-  (Real.sqrt 2)⁻¹ * ∫ u in (0 : ℝ)..r, standardCapEta (u - standardCapA0)
+  (Real.sqrt 2)⁻¹ * ∫ u in (0 : ℝ)..r, standardCapEta (u - standardCapShift)
 
 def standardCapWarp (r : ℝ) : ℝ := Real.sqrt 2 * Real.sin (standardCapAngle r)
 

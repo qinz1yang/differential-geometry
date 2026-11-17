@@ -26,7 +26,7 @@ local instance instContinuousSMulThreeSpace : ContinuousSMul ℝ ThreeSpace :=
   IsBoundedSMul.continuousSMul
 
 theorem pi_div_four_le_transitionStart_div :
-    Real.pi / 4 ≤ Topology.standardCapA0 / Real.sqrt 2 := by
+    Real.pi / 4 ≤ Topology.standardCapShift / Real.sqrt 2 := by
   have hs0 : 0 < Real.sqrt 2 := by positivity
   have hsq : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
   have hs1 : 1 ≤ Real.sqrt 2 := by nlinarith
@@ -35,17 +35,17 @@ theorem pi_div_four_le_transitionStart_div :
   have hdiv : Real.pi / Real.sqrt 2 = Real.pi * Real.sqrt 2 / 2 := by
     rw [div_eq_div_iff hs0.ne' (by norm_num)]
     linear_combination (-Real.pi) * hsq
-  rw [le_div_iff₀ hs0, Topology.standardCapA0, hdiv]
+  rw [le_div_iff₀ hs0, Topology.standardCapShift, hdiv]
   nlinarith
 
 theorem transitionStart_div_le_pi_div_two :
-    Topology.standardCapA0 / Real.sqrt 2 ≤ Real.pi / 2 := by
+    Topology.standardCapShift / Real.sqrt 2 ≤ Real.pi / 2 := by
   have hs0 : 0 < Real.sqrt 2 := by positivity
   have hsq : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
   have hdiv : Real.pi / Real.sqrt 2 = Real.pi * Real.sqrt 2 / 2 := by
     rw [div_eq_div_iff hs0.ne' (by norm_num)]
     linear_combination (-Real.pi) * hsq
-  rw [div_le_iff₀ hs0, Topology.standardCapA0, hdiv]
+  rw [div_le_iff₀ hs0, Topology.standardCapShift, hdiv]
   nlinarith
 
 theorem warpingFunction_ge_div {r K : ℝ} (hr : 0 < r) (hrK : r ≤ K)
@@ -54,7 +54,7 @@ theorem warpingFunction_ge_div {r K : ℝ} (hr : 0 < r) (hrK : r ≤ K)
   have hKpos : 0 < K := lt_of_lt_of_le (by positivity) hK
   have hs0 : 0 < Real.sqrt 2 := by positivity
   have hsq : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
-  rcases le_total r Topology.standardCapA0 with hrs | hrs
+  rcases le_total r Topology.standardCapShift with hrs | hrs
   · rw [StandardCap.warpingFunction_eq_sqrt_two_mul_sin hrs]
     have hy0 : 0 ≤ r / Real.sqrt 2 := div_nonneg hr.le hs0.le
     have hy1 : r / Real.sqrt 2 ≤ Real.pi / 2 :=
@@ -445,7 +445,7 @@ theorem hshort_of_collar (E : MetricCutCapEvent P Q a s)
   have hTE0 := StandardCap.transitionEnd_pos
   have hTE1 : 1 < 𝒯 := by
     have h := StandardCap.transitionStart_pos
-    have h' : 𝒯 = Topology.standardCapA0 + 1 := rfl
+    have h' : 𝒯 = Topology.standardCapShift + 1 := rfl
     linarith only [h, h']
   have hKpos : 0 < 𝒯 + 11 := by linarith only [hTE0]
   have hD0 : 0 < D - (𝒯 + 10) := by linarith only [hD]

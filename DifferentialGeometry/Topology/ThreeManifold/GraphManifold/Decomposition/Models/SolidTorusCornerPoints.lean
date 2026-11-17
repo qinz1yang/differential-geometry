@@ -51,7 +51,7 @@ theorem im_sq_qRim {τ : ℝ} (hτ : τ = 0 ∨ τ = 1) : (qRim τ).im ^ 2 = 119
   rw [Complex.sq_norm, Complex.normSq_apply, re_qRim hτ] at h
   nlinarith
 
-theorem sqrt119 : (√119 / 20) ^ 2 = (119 / 400 : ℝ) := by
+theorem sqrt_119_div_twenty_sq : (√119 / 20) ^ 2 = (119 / 400 : ℝ) := by
   rw [div_pow, Real.sq_sqrt (by norm_num)]
   norm_num
 
@@ -63,7 +63,7 @@ theorem im_qRim_zero : (qRim 0).im = √119 / 20 := by
     exact div_pos (mul_pos (mul_pos two_pos rr_pos) this) (by positivity)
   have h := im_sq_qRim (Or.inl rfl : (0 : ℝ) = 0 ∨ (0 : ℝ) = 1)
   have hs : 0 ≤ √119 / 20 := by positivity
-  nlinarith [sqrt119]
+  nlinarith [sqrt_119_div_twenty_sq]
 
 theorem im_qRim_one : (qRim 1).im = -(√119 / 20) := by
   have hc := cR_pos kap_lt_rr
@@ -77,7 +77,7 @@ theorem im_qRim_one : (qRim 1).im = -(√119 / 20) := by
     exact ⟨by nlinarith, h3⟩
   have h := im_sq_qRim (Or.inr rfl : (1 : ℝ) = 0 ∨ (1 : ℝ) = 1)
   have hs : 0 ≤ √119 / 20 := by positivity
-  nlinarith [sqrt119]
+  nlinarith [sqrt_119_div_twenty_sq]
 
 theorem qRim_zero : qRim 0 = qPlus :=
   Complex.ext (re_qRim (Or.inl rfl)) im_qRim_zero
