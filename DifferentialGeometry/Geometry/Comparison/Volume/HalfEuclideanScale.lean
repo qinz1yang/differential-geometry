@@ -11,7 +11,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
-open Bundle _root_.Manifold Filter Set MeasureTheory
+open _root_.Bundle _root_.Manifold Filter Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Comparison.Volume

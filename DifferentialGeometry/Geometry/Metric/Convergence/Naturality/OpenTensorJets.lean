@@ -12,7 +12,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Metric.Convergence
 
-open Bundle Set
+open _root_.Bundle Set
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff
 

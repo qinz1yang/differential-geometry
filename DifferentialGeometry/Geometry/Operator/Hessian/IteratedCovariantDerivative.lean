@@ -14,7 +14,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Operator
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow

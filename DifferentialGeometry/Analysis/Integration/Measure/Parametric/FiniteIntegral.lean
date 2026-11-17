@@ -183,7 +183,7 @@ end DifferentialGeometry.Integral.Measure
 namespace DifferentialGeometry.Analysis.Integration.Measure
 
 open Filter MeasureTheory Set
-open scoped Topology ContDiff
+open scoped _root_.Topology ContDiff
 
 private theorem hasDerivAt_integral_compactOn_scalar
     {X : Type*} [NormedAddCommGroup X]

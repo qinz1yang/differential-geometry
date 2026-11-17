@@ -79,7 +79,7 @@ end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 namespace DifferentialGeometry.Geometry.Comparison.Volume
 
-open Bundle Filter MeasureTheory Set TopologicalSpace
+open _root_.Bundle Filter MeasureTheory Set TopologicalSpace
 open _root_.Manifold
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Riemannian

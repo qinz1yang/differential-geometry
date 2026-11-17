@@ -10,7 +10,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open Bundle Manifold Filter Set
+open _root_.Bundle Manifold Filter Set
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff _root_.Topology
 

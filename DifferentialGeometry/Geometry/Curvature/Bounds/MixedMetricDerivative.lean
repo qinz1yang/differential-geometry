@@ -11,7 +11,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Manifold DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.TensorMetric
   (reLower reLower_apply reLowerPair reLowerPermutationWithTwoInputs
     traceNormSq_le reLowerPairSq_le sharpFlat inner_sharpFlat)

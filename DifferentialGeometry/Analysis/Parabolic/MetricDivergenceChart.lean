@@ -107,7 +107,7 @@ variable {n : ℕ} [NeZero n]
   {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 open Geometry.Curvature Laplacian.MetricExtension
-open scoped Matrix
+open scoped _root_.Matrix
 local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 local instance instMeasurableSpaceMetricDivergenceChart : MeasurableSpace EuN := borel EuN

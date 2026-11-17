@@ -19,7 +19,7 @@ namespace Geometry
 namespace Riemannian
 namespace InjectivityRadius
 
-open Bundle _root_.Manifold MeasureTheory _root_.Metric Set
+open _root_.Bundle _root_.Manifold MeasureTheory _root_.Metric Set
 open _root_.DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
 open DifferentialGeometry.Geometry.Riemannian.Exponential

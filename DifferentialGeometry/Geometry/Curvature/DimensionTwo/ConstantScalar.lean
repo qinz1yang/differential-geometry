@@ -17,7 +17,7 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle
+open _root_.Bundle
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology

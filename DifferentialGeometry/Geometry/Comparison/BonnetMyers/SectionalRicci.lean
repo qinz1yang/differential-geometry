@@ -17,7 +17,7 @@ open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Riemannian.BonnetMyers
 
-open Bundle
+open _root_.Bundle
 open scoped _root_.Manifold
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

@@ -214,10 +214,10 @@ theorem slimCentre_orientation_upgrade_threshold {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ
                 mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) (𝓡 3)
                   (fun q : ℝ × Q.S => P.e.symm (toLp 2 (q.1, Q.ψ q.2))) (0, s) v) ∧
               (∀ (s : Q.S) (b : Basis (Fin (finrank ℝ E2)) ℝ E2),
-                b.orientation = (manifoldOrientationCast (by simp) Q.orientation).orientation s ↔
+                b.orientation = (ManifoldOrientation.cast (by simp) Q.orientation).orientation s ↔
                   (splitFrameBasis (Basis.singleton (Fin 1) ℝ) b lineSurfaceIndex
                     (L s).toLinearEquiv).orientation =
-                    (manifoldOrientationCast (by simp) oN).orientation
+                    (ManifoldOrientation.cast (by simp) oN).orientation
                       (P.e.symm (toLp 2 (0, Q.ψ s)))) ∧
               let f := realSlabMap (ball j (10 ^ 6 * Δ)) isOpen_ball c.coord
                 c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ)
@@ -384,10 +384,10 @@ private theorem slimOrientationTailBound_apply {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ) 
                 mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) (𝓡 3)
                   (fun q : ℝ × Q.S => P.e.symm (toLp 2 (q.1, Q.ψ q.2))) (0, s) v) ∧
               (∀ (s : Q.S) (b : Basis (Fin (finrank ℝ E2)) ℝ E2),
-                b.orientation = (manifoldOrientationCast (by simp) Q.orientation).orientation s ↔
+                b.orientation = (ManifoldOrientation.cast (by simp) Q.orientation).orientation s ↔
                   (splitFrameBasis (Basis.singleton (Fin 1) ℝ) b lineSurfaceIndex
                     (L s).toLinearEquiv).orientation =
-                    (manifoldOrientationCast (by simp) oN).orientation
+                    (ManifoldOrientation.cast (by simp) oN).orientation
                       (P.e.symm (toLp 2 (0, Q.ψ s)))) ∧
               let f := realSlabMap (ball j (10 ^ 6 * Δ)) isOpen_ball c.coord
                 c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ)
@@ -539,11 +539,11 @@ theorem eventually_simultaneous_slim_cover_with_orientation
                     mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) (𝓡 3)
                       (fun q : ℝ × Q.S => P.e.symm (toLp 2 (q.1, Q.ψ q.2))) (0, s) v) ∧
                   (∀ (s : Q.S) (b : Basis (Fin (finrank ℝ E2)) ℝ E2),
-                    b.orientation = (manifoldOrientationCast (by simp) Q.orientation).orientation
+                    b.orientation = (ManifoldOrientation.cast (by simp) Q.orientation).orientation
                       s ↔
                       (splitFrameBasis (Basis.singleton (Fin 1) ℝ) b lineSurfaceIndex
                         (L s).toLinearEquiv).orientation =
-                        (manifoldOrientationCast (by simp) oN).orientation
+                        (ManifoldOrientation.cast (by simp) oN).orientation
                           (P.e.symm (toLp 2 (0, Q.ψ s)))) ∧
                   let f := realSlabMap (ball j (10 ^ 6 * Δ)) isOpen_ball c.coord
                     c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ)

@@ -14,7 +14,7 @@ namespace DifferentialGeometry.Geometry.Connection
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.CheegerGromovCompactness
-open Bundle
+open _root_.Bundle
 
 open scoped Manifold ContDiff BigOperators
 

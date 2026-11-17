@@ -11,7 +11,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 open DifferentialGeometry.Tensor.Coordinates
-open Bundle Manifold Set
+open _root_.Bundle Manifold Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure

@@ -19,7 +19,7 @@ namespace DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.TensorMetric (metricDiffAt metricDiffAt_apply metricDiffSq
   metricDiffSq_def traceNormSq_le)
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow

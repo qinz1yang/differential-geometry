@@ -17,7 +17,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle _root_.Manifold Set
+open _root_.Bundle _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open scoped _root_.Manifold ContDiff ENNReal

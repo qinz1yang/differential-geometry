@@ -9,7 +9,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Comparison
 
-open Bundle Filter _root_.Manifold MeasureTheory Set
+open _root_.Bundle Filter _root_.Manifold MeasureTheory Set
 open DifferentialGeometry.Geometry.Riemannian
 open scoped _root_.Topology _root_.Manifold ContDiff ENNReal
 

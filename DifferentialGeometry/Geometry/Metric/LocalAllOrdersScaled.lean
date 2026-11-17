@@ -32,8 +32,8 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle
-open scoped _root_.Manifold ContDiff BigOperators Bundle _root_.Topology
+open _root_.Bundle
+open scoped _root_.Manifold ContDiff BigOperators _root_.Bundle _root_.Topology
 
 section MetricRescaling
 

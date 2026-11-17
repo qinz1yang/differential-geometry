@@ -843,7 +843,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 
 namespace Geometry.Riemannian
 
-open Bundle _root_.Manifold Set TopologicalSpace
+open _root_.Bundle _root_.Manifold Set TopologicalSpace
 open scoped BigOperators ContDiff _root_.Manifold NNReal _root_.Topology
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates

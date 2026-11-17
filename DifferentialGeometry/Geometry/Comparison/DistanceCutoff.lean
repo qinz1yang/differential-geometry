@@ -56,7 +56,7 @@ theorem continuousOn_distance_cutoff
   exact Analysis.CutoffProfile.continuous_evalue.comp_continuousOn (hmul.comp_continuousOn hd)
 
 omit [SigmaCompactSpace M] in
-open scoped Bundle ENNReal NNReal in
+open scoped _root_.Bundle ENNReal NNReal in
 open Geometry.Operator in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -146,7 +146,7 @@ theorem abs_inner_grad_distance_cutoff_le_of_linear_growth
 
 section
 open Filter
-open scoped ENNReal NNReal _root_.Topology Bundle
+open scoped ENNReal NNReal _root_.Topology _root_.Bundle
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

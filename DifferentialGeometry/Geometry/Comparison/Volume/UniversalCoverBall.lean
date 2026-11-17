@@ -14,7 +14,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Comparison.Volume
 
-open MeasureTheory Set Bundle _root_.Manifold
+open MeasureTheory Set _root_.Bundle _root_.Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.Topology
 open DifferentialGeometry.Integral.Measure

@@ -13,7 +13,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
-open Bundle _root_.Manifold Set MeasureTheory
+open _root_.Bundle _root_.Manifold Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential

@@ -18,7 +18,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Metric.Convergence
 
-open Bundle Set TopologicalSpace
+open _root_.Bundle Set TopologicalSpace
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped ContDiff Manifold _root_.Topology
 

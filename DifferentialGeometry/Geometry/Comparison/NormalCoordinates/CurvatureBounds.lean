@@ -13,10 +13,10 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 
-open Bundle Set _root_.Manifold
+open _root_.Bundle Set _root_.Manifold
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Curvature
-open scoped _root_.Manifold ContDiff _root_.Topology ENNReal Bundle
+open scoped _root_.Manifold ContDiff _root_.Topology ENNReal _root_.Bundle
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace

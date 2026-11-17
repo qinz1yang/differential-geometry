@@ -25,7 +25,7 @@ namespace DifferentialGeometry
 attribute [local instance] Fintype.ofFinite
 namespace CheegerGromovCompactness
 
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 section ScalarLogDerivative
 

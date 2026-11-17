@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Geometry.Metric
 
 universe u
 
-open Bundle _root_.Metric _root_.Manifold
+open _root_.Bundle _root_.Metric _root_.Manifold
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.Topology

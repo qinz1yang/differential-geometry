@@ -11,7 +11,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle
+open _root_.Bundle
 open DifferentialGeometry.Geometry.Riemannian (SectionalBoundedBelowAt
   ricci_lower_of_sectionalBoundedBelowAt)
 open scoped _root_.Manifold ContDiff

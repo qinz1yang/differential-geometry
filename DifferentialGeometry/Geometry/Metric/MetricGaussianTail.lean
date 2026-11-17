@@ -12,7 +12,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open Bundle MeasureTheory
+open _root_.Bundle MeasureTheory
 open scoped ContDiff ENNReal _root_.Manifold
 
 open DifferentialGeometry.Analysis.Parabolic.Euclidean

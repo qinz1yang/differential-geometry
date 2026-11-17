@@ -14,7 +14,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
-open Set Bundle _root_.Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open Set _root_.Bundle _root_.Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Riemannian
 open scoped _root_.Manifold ContDiff BigOperators

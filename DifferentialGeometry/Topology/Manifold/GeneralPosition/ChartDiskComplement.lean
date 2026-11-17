@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Manifold.GeneralPosition.PushOff
 
 namespace DifferentialGeometry.Topology
 
-open scoped Manifold ContDiff ContinuousMap
+open scoped _root_.Manifold ContDiff ContinuousMap
 open Metric Set _root_.Topology unitInterval
 
 universe u

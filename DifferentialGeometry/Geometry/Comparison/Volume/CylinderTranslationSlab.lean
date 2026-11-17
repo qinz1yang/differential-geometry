@@ -20,7 +20,7 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Comparison.Volume
 
-open Bundle Set MeasureTheory
+open _root_.Bundle Set MeasureTheory
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Riemannian.Topology
 open DifferentialGeometry.Integral.Measure

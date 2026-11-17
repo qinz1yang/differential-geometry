@@ -57,7 +57,7 @@ end DifferentialGeometry.Geometry.MinimalSurface
 
 namespace DifferentialGeometry.Geometry.MinimalSurface
 
-open Bundle Filter DifferentialGeometry.Geometry.MinimalSurface
+open _root_.Bundle Filter DifferentialGeometry.Geometry.MinimalSurface
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MinimalSurface
 open scoped _root_.Topology
 

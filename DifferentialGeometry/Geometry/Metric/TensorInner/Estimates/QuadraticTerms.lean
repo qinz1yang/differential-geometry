@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.TensorMetric
   (metricDiffSq metricDiffSq_def traceNormSq_le)
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature

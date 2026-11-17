@@ -78,7 +78,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Comparison.Volume
 
-open Bundle _root_.Manifold Filter Set MeasureTheory TopologicalSpace
+open _root_.Bundle _root_.Manifold Filter Set MeasureTheory TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
