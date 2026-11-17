@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev CuttingAnnulusOrientation.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev E2 := EuclideanSpace ℝ (Fin 2)
 abbrev CuttingAnnulusOrientation.S2 := Metric.sphere (0 : CuttingAnnulusOrientation.E3) 1
-abbrev CuttingAnnulusOrientation.IR := (𝓡 2).prod (𝓡∂ 1)
+abbrev CuttingAnnulusOrientation.halfSpaceProdModel := (𝓡 2).prod (𝓡∂ 1)
 abbrev CuttingAnnulusOrientation.IC := (𝓡 2).prod 𝓘(ℝ)
 private abbrev IH := ModelProd E2 (EuclideanHalfSpace 1)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -34,11 +34,11 @@ include hdim hs in
 theorem cuttingCollarAmbient_mfderiv_bijective (b : ι × Bool)
     (q : CuttingAnnulusOrientation.S2 × Ico (0 : ℝ) (cuttingCollarWidth (precision b.1))) :
     letI := halfClosedIntervalChartedSpace (cuttingCollarWidth_pos (hδ b.1))
-    Bijective (mfderiv CuttingAnnulusOrientation.IR I
+    Bijective (mfderiv CuttingAnnulusOrientation.halfSpaceProdModel I
       (Subtype.val ∘ cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b) q) := by
   let := halfClosedIntervalChartedSpace (cuttingCollarWidth_pos (hδ b.1))
   let : ChartedSpace IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  exact bijective_mfderiv_comp CuttingAnnulusOrientation.IR CuttingAnnulusOrientation.IR I
+  exact bijective_mfderiv_comp CuttingAnnulusOrientation.halfSpaceProdModel CuttingAnnulusOrientation.halfSpaceProdModel I
     (cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b) (Subtype.val : cutCore f → M)
     (cuttingCollarMap_isLocalDiffeomorph I hdim hδ f hf hdisj hs b).contMDiff
     (cutCore_ambientInclusion_isSmoothEmbedding I hdim hδ f hf hdisj hs).contMDiff
@@ -50,15 +50,15 @@ theorem cuttingCollarSmoothOrientation_ambient_apply (b : ι × Bool) (o : Smoot
     letI := halfClosedIntervalChartedSpace (cuttingCollarWidth_pos (hδ b.1))
     letI := halfClosedInterval_isManifold (cuttingCollarWidth_pos (hδ b.1))
     (cuttingCollarSmoothOrientation I hdim hδ f hf hdisj hs b o).val q =
-      (pullbackSmoothOrientation CuttingAnnulusOrientation.IR I
+      (pullbackSmoothOrientation CuttingAnnulusOrientation.halfSpaceProdModel I
         (Subtype.val ∘ cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b)
         (cuttingCollarAmbient_contMDiff I hδ f (fun i => (hf i).injective) hdisj (fun i => (hs i).contMDiff) b)
         (cuttingCollarAmbient_mfderiv_bijective I hdim hδ f hf hdisj hs b) o).val q := by
   let := halfClosedIntervalChartedSpace (cuttingCollarWidth_pos (hδ b.1))
   let := halfClosedInterval_isManifold (cuttingCollarWidth_pos (hδ b.1))
   let : ChartedSpace IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold CuttingAnnulusOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
-  exact (pullbackSmoothOrientation_comp_apply CuttingAnnulusOrientation.IR CuttingAnnulusOrientation.IR I
+  let : IsManifold CuttingAnnulusOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  exact (pullbackSmoothOrientation_comp_apply CuttingAnnulusOrientation.halfSpaceProdModel CuttingAnnulusOrientation.halfSpaceProdModel I
     (cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b) (Subtype.val : cutCore f → M)
     (cuttingCollarMap_isLocalDiffeomorph I hdim hδ f hf hdisj hs b).contMDiff
     (cutCore_ambientInclusion_isSmoothEmbedding I hdim hδ f hf hdisj hs).contMDiff
@@ -105,15 +105,15 @@ theorem exists_radialOrientation_matching_collar_and_annulus {L : ℝ} (hL : 0 <
   let OCollar := cuttingCollarSmoothOrientation I hdim hδ f hf hdisj hs b o
   let ORadial := radialCollarSmoothOrientation hL (cuttingCollarWidth_pos (hδ b.1)) oE
   have hcomp : (pullbackSmoothOrientation (𝓡 3) I F hF hbF o).val x =
-      (pullbackSmoothOrientation (𝓡 3) CuttingAnnulusOrientation.IR a ha hba (pullbackSmoothOrientation CuttingAnnulusOrientation.IR I A hA hbA o)).val x :=
-    pullbackSmoothOrientation_comp_apply (𝓡 3) CuttingAnnulusOrientation.IR I a A ha hA hba hbA hbF o x
-  have hc : (pullbackSmoothOrientation (𝓡 3) CuttingAnnulusOrientation.IR a ha hba (pullbackSmoothOrientation CuttingAnnulusOrientation.IR I A hA hbA o)).val x =
-      (pullbackSmoothOrientation (𝓡 3) CuttingAnnulusOrientation.IR a ha hba OCollar).val x :=
-    congrArg (tangentOrientationEquiv (differentialEquivOfBijective (𝓡 3) CuttingAnnulusOrientation.IR a hba x).symm.toLinearEquiv)
+      (pullbackSmoothOrientation (𝓡 3) CuttingAnnulusOrientation.halfSpaceProdModel a ha hba (pullbackSmoothOrientation CuttingAnnulusOrientation.halfSpaceProdModel I A hA hbA o)).val x :=
+    pullbackSmoothOrientation_comp_apply (𝓡 3) CuttingAnnulusOrientation.halfSpaceProdModel I a A ha hA hba hbA hbF o x
+  have hc : (pullbackSmoothOrientation (𝓡 3) CuttingAnnulusOrientation.halfSpaceProdModel a ha hba (pullbackSmoothOrientation CuttingAnnulusOrientation.halfSpaceProdModel I A hA hbA o)).val x =
+      (pullbackSmoothOrientation (𝓡 3) CuttingAnnulusOrientation.halfSpaceProdModel a ha hba OCollar).val x :=
+    congrArg (tangentOrientationEquiv (differentialEquivOfBijective (𝓡 3) CuttingAnnulusOrientation.halfSpaceProdModel a hba x).symm.toLinearEquiv)
       (cuttingCollarSmoothOrientation_ambient_apply I hdim hδ f hf hdisj hs b o (a x)).symm
-  have hr : (pullbackSmoothOrientation (𝓡 3) CuttingAnnulusOrientation.IR a ha hba ORadial).val x =
-      (pullbackSmoothOrientation (𝓡 3) CuttingAnnulusOrientation.IR a ha hba OCollar).val x :=
-    congrArg (tangentOrientationEquiv (differentialEquivOfBijective (𝓡 3) CuttingAnnulusOrientation.IR a hba x).symm.toLinearEquiv) (hmatch (a x))
+  have hr : (pullbackSmoothOrientation (𝓡 3) CuttingAnnulusOrientation.halfSpaceProdModel a ha hba ORadial).val x =
+      (pullbackSmoothOrientation (𝓡 3) CuttingAnnulusOrientation.halfSpaceProdModel a ha hba OCollar).val x :=
+    congrArg (tangentOrientationEquiv (differentialEquivOfBijective (𝓡 3) CuttingAnnulusOrientation.halfSpaceProdModel a hba x).symm.toLinearEquiv) (hmatch (a x))
   have he : (pullbackSmoothOrientation (𝓡 3) I F hF hbF o).val x = oE :=
     hcomp.trans (hc.trans (hr.symm.trans
       (cuttingAnnulusCollar_pullback_radialOrientation hL (hδ b.1) oE x)))

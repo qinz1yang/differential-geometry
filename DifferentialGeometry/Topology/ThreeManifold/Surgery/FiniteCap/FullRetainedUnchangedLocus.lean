@@ -17,7 +17,7 @@ abbrev FullRetainedUnchangedLocus.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev FullRetainedUnchangedLocus.E2 := EuclideanSpace ℝ (Fin 2)
 abbrev FullRetainedUnchangedLocus.S2 := Metric.sphere (0 : FullRetainedUnchangedLocus.E3) 1
 abbrev FullRetainedUnchangedLocus.IC := (𝓡 2).prod 𝓘(ℝ)
-abbrev FullRetainedUnchangedLocus.IR := (𝓡 2).prod (𝓡∂ 1)
+abbrev FullRetainedUnchangedLocus.halfSpaceProdModel := (𝓡 2).prod (𝓡∂ 1)
 abbrev FullRetainedUnchangedLocus.IH := ModelProd FullRetainedUnchangedLocus.E2 (EuclideanHalfSpace 1)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
@@ -35,15 +35,15 @@ local notation "Q" => FiniteCapQuotient hL hδ f (fun i => _root_.Topology.IsEmb
 def FullRetainedUnchangedLocusGeometry : Prop :=
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
   let : ChartedSpace FullRetainedUnchangedLocus.IH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
-  let : IsManifold FullRetainedUnchangedLocus.IR ∞ (retainedCore f R) := retainedCore_isManifold I hdim hδ f hf hdisj R hs
+  let : IsManifold FullRetainedUnchangedLocus.halfSpaceProdModel ∞ (retainedCore f R) := retainedCore_isManifold I hdim hδ f hf hdisj R hs
   let : ChartedSpace FullRetainedUnchangedLocus.E3 Q := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ Q := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
   let Φ := finiteRetainedCoreInclusion hL hδ f hf hdisj R
   let Ψ := retainedCoreDomainMap f R U hRet
   let ν := fun i => originalTubularMap (hδ i) (hδ1 i) (f i)
   ∃ K : Set (retainedCore f R), K = univ ∧ IsCompact K ∧
-    IsSmoothEmbedding FullRetainedUnchangedLocus.IR FullRetainedUnchangedLocus.IR ∞ (id : retainedCore f R → retainedCore f R) ∧
-    IsSmoothEmbedding FullRetainedUnchangedLocus.IR I ∞ Ψ ∧ IsSmoothEmbedding FullRetainedUnchangedLocus.IR (𝓡 3) ∞ Φ ∧
+    IsSmoothEmbedding FullRetainedUnchangedLocus.halfSpaceProdModel FullRetainedUnchangedLocus.halfSpaceProdModel ∞ (id : retainedCore f R → retainedCore f R) ∧
+    IsSmoothEmbedding FullRetainedUnchangedLocus.halfSpaceProdModel I ∞ Ψ ∧ IsSmoothEmbedding FullRetainedUnchangedLocus.halfSpaceProdModel (𝓡 3) ∞ Φ ∧
     MapsTo (fun p : retainedCore f R => p.val.val) K U ∧
     ((univ : Set (retainedCore f R)) \ (fun p => p.val.val) ⁻¹'
       (⋃ i, ν i '' {q : FullRetainedUnchangedLocus.S2 × Icc (-2 : ℝ) 2 | q.2.val ∈ Ioo (-2 : ℝ) 2})) ⊆ K ∧
@@ -55,7 +55,7 @@ theorem fullRetainedUnchangedLocusGeometry [CompactSpace M] :
     FullRetainedUnchangedLocusGeometry I hdim hL hδ f hf hdisj hs hδ1 R U hRet := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
   let : ChartedSpace FullRetainedUnchangedLocus.IH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
-  let : IsManifold FullRetainedUnchangedLocus.IR ∞ (retainedCore f R) := retainedCore_isManifold I hdim hδ f hf hdisj R hs
+  let : IsManifold FullRetainedUnchangedLocus.halfSpaceProdModel ∞ (retainedCore f R) := retainedCore_isManifold I hdim hδ f hf hdisj R hs
   let : ChartedSpace FullRetainedUnchangedLocus.E3 Q := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ Q := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
   let : CompactSpace (retainedCore f R) := isCompact_iff_compactSpace.mp

@@ -14,7 +14,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev CuttingAnnulusCoordinates.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CuttingAnnulusCoordinates.S2 := Metric.sphere (0 : CuttingAnnulusCoordinates.E3) 1
-abbrev CuttingAnnulusCoordinates.IC := (𝓡 2).prod 𝓘(ℝ)
+abbrev CuttingAnnulusCoordinates.CollarModel := (𝓡 2).prod 𝓘(ℝ)
 
 def cuttingAnnulus (L δ : ℝ) : Opens CuttingAnnulusCoordinates.E3 :=
   ⟨{x | L < ‖x‖ ∧ ‖x‖ < L + cuttingCollarWidth δ},
@@ -46,7 +46,7 @@ theorem cuttingAnnulusCylinderMap_val {L δ : ℝ} (hL : 0 < L) (hδ : 0 < δ)
       ((cuttingAnnulusCollar hL x).1, Topology.boolSign b + Topology.boolSign b * (‖x.val‖ - L)) := rfl
 
 theorem contMDiff_cuttingAnnulusCylinderMap {L δ : ℝ} (hL : 0 < L) (hδ : 0 < δ) (b : Bool) :
-    ContMDiff (𝓡 3) CuttingAnnulusCoordinates.IC ∞ (cuttingAnnulusCylinderMap hL hδ b) := by
+    ContMDiff (𝓡 3) CuttingAnnulusCoordinates.CollarModel ∞ (cuttingAnnulusCylinderMap hL hδ b) := by
   have hn : ContMDiff (𝓡 3) 𝓘(ℝ) ∞ (fun x : cuttingAnnulus L δ => ‖x.val‖) := by
     intro x
     apply (contMDiffAt_subtype_iff (U := cuttingAnnulus L δ)).mpr
@@ -65,8 +65,8 @@ def cuttingCylinderRadialMap (L δ : ℝ) (b : Bool) (q : bufferedCylinder δ) :
   (L + Topology.boolSign b * q.val.2 - 1) • q.val.1.val
 
 theorem contMDiff_cuttingCylinderRadialMap (L δ : ℝ) (b : Bool) :
-    ContMDiff CuttingAnnulusCoordinates.IC (𝓡 3) ∞ (cuttingCylinderRadialMap L δ b) := by
-  have hv := contMDiff_subtype_val (n := ∞) (I := CuttingAnnulusCoordinates.IC) (U := bufferedCylinder δ)
+    ContMDiff CuttingAnnulusCoordinates.CollarModel (𝓡 3) ∞ (cuttingCylinderRadialMap L δ b) := by
+  have hv := contMDiff_subtype_val (n := ∞) (I := CuttingAnnulusCoordinates.CollarModel) (U := bufferedCylinder δ)
   exact ((contMDiff_const.add (contMDiff_const.mul (contMDiff_snd.comp hv))).sub contMDiff_const).smul
     ((contMDiff_coe_sphere (n := 2)).comp (contMDiff_fst.comp hv))
 
@@ -92,25 +92,25 @@ theorem cuttingAnnulusCylinderMap_injective {L δ : ℝ} (hL : 0 < L) (hδ : 0 <
 
 theorem cuttingAnnulusCylinderMap_mfderiv_injective {L δ : ℝ} (hL : 0 < L) (hδ : 0 < δ)
     (b : Bool) (x : cuttingAnnulus L δ) :
-    Injective (mfderiv (𝓡 3) CuttingAnnulusCoordinates.IC (cuttingAnnulusCylinderMap hL hδ b) x) := by
+    Injective (mfderiv (𝓡 3) CuttingAnnulusCoordinates.CollarModel (cuttingAnnulusCylinderMap hL hδ b) x) := by
   let F := cuttingAnnulusCylinderMap hL hδ b
   let G := cuttingCylinderRadialMap L δ b
   have he : G ∘ F = (Subtype.val : cuttingAnnulus L δ → CuttingAnnulusCoordinates.E3) :=
     funext (cuttingCylinderRadialMap_annulus hL hδ b)
-  have hd := mfderiv_comp (I := 𝓡 3) (I' := CuttingAnnulusCoordinates.IC) (I'' := 𝓡 3) x
+  have hd := mfderiv_comp (I := 𝓡 3) (I' := CuttingAnnulusCoordinates.CollarModel) (I'' := 𝓡 3) x
     ((contMDiff_cuttingCylinderRadialMap L δ b).mdifferentiable (by decide) (F x))
     ((contMDiff_cuttingAnnulusCylinderMap hL hδ b).mdifferentiable (by decide) x)
   change mfderiv (𝓡 3) (𝓡 3) (G ∘ F) x =
-    (mfderiv CuttingAnnulusCoordinates.IC (𝓡 3) G (F x)).comp (mfderiv (𝓡 3) CuttingAnnulusCoordinates.IC F x) at hd
+    (mfderiv CuttingAnnulusCoordinates.CollarModel (𝓡 3) G (F x)).comp (mfderiv (𝓡 3) CuttingAnnulusCoordinates.CollarModel F x) at hd
   rw [he, DifferentialGeometry.mfderiv_subtype_val] at hd
   intro v w hvw
-  have h := congrArg (mfderiv CuttingAnnulusCoordinates.IC (𝓡 3) G (F x)) hvw
+  have h := congrArg (mfderiv CuttingAnnulusCoordinates.CollarModel (𝓡 3) G (F x)) hvw
   have hv := congrArg (fun D => D v) hd
   have hw := congrArg (fun D => D w) hd
   exact hv.trans (h.trans hw.symm)
 
 theorem cuttingAnnulusCylinderMap_isLocalDiffeomorph {L δ : ℝ} (hL : 0 < L) (hδ : 0 < δ) (b : Bool) :
-    IsLocalDiffeomorph (𝓡 3) CuttingAnnulusCoordinates.IC ∞ (cuttingAnnulusCylinderMap hL hδ b) :=
+    IsLocalDiffeomorph (𝓡 3) CuttingAnnulusCoordinates.CollarModel ∞ (cuttingAnnulusCylinderMap hL hδ b) :=
   DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv _
     (contMDiff_cuttingAnnulusCylinderMap hL hδ b)
     (cuttingAnnulusCylinderMap_mfderiv_injective hL hδ b) (by simp)

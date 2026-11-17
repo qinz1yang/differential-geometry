@@ -19,7 +19,7 @@ abbrev FiniteCapBallOrientation.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev FiniteCapBallOrientation.Ball (L : ℝ) := {x : FiniteCapBallOrientation.E3 // ‖x‖ ≤ L}
 abbrev FiniteCapBallOrientation.E2 := EuclideanSpace ℝ (Fin 2)
 private abbrev ER := FiniteCapBallOrientation.E2 × EuclideanSpace ℝ (Fin 1)
-abbrev FiniteCapBallOrientation.IR := (𝓡 2).prod (𝓡∂ 1)
+abbrev FiniteCapBallOrientation.halfSpaceProdModel := (𝓡 2).prod (𝓡∂ 1)
 abbrev FiniteCapBallOrientation.IH := ModelProd FiniteCapBallOrientation.E2 (EuclideanHalfSpace 1)
 abbrev FiniteCapBallOrientation.S2 := Metric.sphere (0 : FiniteCapBallOrientation.E3) 1
 abbrev FiniteCapBallOrientation.IC := (𝓡 2).prod 𝓘(ℝ)
@@ -71,7 +71,7 @@ theorem exists_finiteCapSmoothOrientation_preserving_core_and_caps (o : SmoothOr
     letI := closedBallChartedSpace hL
     letI := closedBall_isManifold hL
     let : ChartedSpace FiniteCapBallOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold FiniteCapBallOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    let : IsManifold FiniteCapBallOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     let : ChartedSpace FiniteCapBallOrientation.E3 OrientedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ OrientedQ := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
     ∃ oE : (ι × Bool) → Orientation ℝ FiniteCapBallOrientation.E3 (Fin (Module.finrank ℝ FiniteCapBallOrientation.E3)),
@@ -88,7 +88,7 @@ theorem exists_finiteCapSmoothOrientation_preserving_core_and_caps (o : SmoothOr
         (∀ (b : ι × Bool) (p : finiteCapNeighborhoodOpens hL hδ f hf hdisj b),
           oQ.val p.val = (finiteCapNeighborhoodSmoothOrientation I hdim hL hδ f hf hdisj hs b (oE b)).val p) ∧
         (∀ p : cutCore f,
-          tangentOrientationEquiv (differentialEquivOfBijective FiniteCapBallOrientation.IR (𝓡 3)
+          tangentOrientationEquiv (differentialEquivOfBijective FiniteCapBallOrientation.halfSpaceProdModel (𝓡 3)
             (finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj)
             (finiteCoreInclusion_mfderiv_bijective I hdim hL hδ f hf hdisj hs) p).toLinearEquiv
               ((cutCoreSmoothOrientation I hdim hδ f hf hdisj hs o).val p) =
@@ -102,7 +102,7 @@ theorem exists_finiteCapSmoothOrientation_preserving_core_and_caps (o : SmoothOr
   let := closedBallChartedSpace hL
   let := closedBall_isManifold hL
   let : ChartedSpace FiniteCapBallOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold FiniteCapBallOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  let : IsManifold FiniteCapBallOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   let : ChartedSpace FiniteCapBallOrientation.E3 OrientedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ OrientedQ := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
   obtain ⟨oE, oQ, hsign, hcollar, hOld, hCap, hCore⟩ :=

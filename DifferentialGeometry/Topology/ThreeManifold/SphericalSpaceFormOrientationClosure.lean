@@ -17,15 +17,15 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-abbrev SphericalSpaceFormOrientationClosure.W4 := EuclideanSpace ℝ (Fin 4)
-abbrev SphericalSpaceFormOrientationClosure.S3 := Metric.sphere (0 : SphericalSpaceFormOrientationClosure.W4) 1
+abbrev SphericalSpaceFormOrientationClosure.E4 := EuclideanSpace ℝ (Fin 4)
+abbrev SphericalSpaceFormOrientationClosure.S3 := Metric.sphere (0 : SphericalSpaceFormOrientationClosure.E4) 1
 
 noncomputable def conjSphericalSpaceFormGroupSubgroup (G : SphericalSpaceFormGroup)
-    (φ : SphericalSpaceFormOrientationClosure.W4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.W4) : Subgroup (SphericalSpaceFormOrientationClosure.W4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.W4) :=
+    (φ : SphericalSpaceFormOrientationClosure.E4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.E4) : Subgroup (SphericalSpaceFormOrientationClosure.E4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.E4) :=
   G.group.map (MulAut.conj φ)
 
 theorem conjSphericalSpaceFormGroupSubgroup_finite (G : SphericalSpaceFormGroup)
-    (φ : SphericalSpaceFormOrientationClosure.W4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.W4) : Finite ↥(conjSphericalSpaceFormGroupSubgroup G φ) :=
+    (φ : SphericalSpaceFormOrientationClosure.E4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.E4) : Finite ↥(conjSphericalSpaceFormGroupSubgroup G φ) :=
   Finite.of_surjective (fun γ : G.group =>
     (⟨(MulAut.conj φ) γ.val, ⟨γ.val, γ.2, rfl⟩⟩ :
       ↥(conjSphericalSpaceFormGroupSubgroup G φ)))
@@ -33,27 +33,27 @@ theorem conjSphericalSpaceFormGroupSubgroup_finite (G : SphericalSpaceFormGroup)
       obtain ⟨γ₀, hγ₀G, hγ₀⟩ := Subgroup.mem_map.mp η.2
       exact ⟨⟨γ₀, hγ₀G⟩, Subtype.ext hγ₀⟩)
 
-theorem sphereDiffeo_conj_apply_iff (φ γ : SphericalSpaceFormOrientationClosure.W4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.W4) (x : SphericalSpaceFormOrientationClosure.S3) :
+theorem sphereDiffeo_conj_apply_iff (φ γ : SphericalSpaceFormOrientationClosure.E4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.E4) (x : SphericalSpaceFormOrientationClosure.S3) :
     Geometry.sphereDiffeo (n := 3) (MulAut.conj φ γ) x = x ↔
       Geometry.sphereDiffeo (n := 3) γ (Geometry.sphereDiffeo (n := 3) φ.symm x) =
         Geometry.sphereDiffeo (n := 3) φ.symm x := by
   constructor
   · intro h
-    have hE : ((MulAut.conj φ γ) (x : SphericalSpaceFormOrientationClosure.W4)) = (x : SphericalSpaceFormOrientationClosure.W4) := by
+    have hE : ((MulAut.conj φ γ) (x : SphericalSpaceFormOrientationClosure.E4)) = (x : SphericalSpaceFormOrientationClosure.E4) := by
       simpa only [Geometry.sphereDiffeo_coe] using congrArg Subtype.val h
     rw [MulAut.conj_apply] at hE
     apply Subtype.ext
     have := congrArg (fun z => φ.symm z) hE
     simpa using this
   · intro h
-    have hE : γ (φ.symm (x : SphericalSpaceFormOrientationClosure.W4)) = φ.symm (x : SphericalSpaceFormOrientationClosure.W4) := by
+    have hE : γ (φ.symm (x : SphericalSpaceFormOrientationClosure.E4)) = φ.symm (x : SphericalSpaceFormOrientationClosure.E4) := by
       simpa only [Geometry.sphereDiffeo_coe] using congrArg Subtype.val h
     apply Subtype.ext
     rw [MulAut.conj_apply]
     have := congrArg (fun z => φ z) hE
     simpa using this
 
-theorem sphereDiffeo_conj_apply (φ γ : SphericalSpaceFormOrientationClosure.W4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.W4) (x : SphericalSpaceFormOrientationClosure.S3) :
+theorem sphereDiffeo_conj_apply (φ γ : SphericalSpaceFormOrientationClosure.E4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.E4) (x : SphericalSpaceFormOrientationClosure.S3) :
     Geometry.sphereDiffeo (n := 3) (MulAut.conj φ γ) (Geometry.sphereDiffeo (n := 3) φ x) =
       Geometry.sphereDiffeo (n := 3) φ (Geometry.sphereDiffeo (n := 3) γ x) := by
   apply Subtype.ext
@@ -61,20 +61,20 @@ theorem sphereDiffeo_conj_apply (φ γ : SphericalSpaceFormOrientationClosure.W4
   rw [show (φ * γ * φ⁻¹) (φ x) = φ (γ (φ⁻¹ (φ x))) by simp]
   simp
 
-theorem sphereDiffeo_apply_symm (φ : SphericalSpaceFormOrientationClosure.W4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.W4) (x : SphericalSpaceFormOrientationClosure.S3) :
+theorem sphereDiffeo_apply_symm (φ : SphericalSpaceFormOrientationClosure.E4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.E4) (x : SphericalSpaceFormOrientationClosure.S3) :
     Geometry.sphereDiffeo (n := 3) φ (Geometry.sphereDiffeo (n := 3) φ.symm x) = x := by
   apply Subtype.ext
   simp only [Geometry.sphereDiffeo_coe]
-  exact LinearIsometryEquiv.apply_symm_apply φ (x : SphericalSpaceFormOrientationClosure.W4)
+  exact LinearIsometryEquiv.apply_symm_apply φ (x : SphericalSpaceFormOrientationClosure.E4)
 
-theorem sphereDiffeo_symm_apply (φ : SphericalSpaceFormOrientationClosure.W4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.W4) (x : SphericalSpaceFormOrientationClosure.S3) :
+theorem sphereDiffeo_symm_apply (φ : SphericalSpaceFormOrientationClosure.E4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.E4) (x : SphericalSpaceFormOrientationClosure.S3) :
     Geometry.sphereDiffeo (n := 3) φ.symm (Geometry.sphereDiffeo (n := 3) φ x) = x := by
   apply Subtype.ext
   simp only [Geometry.sphereDiffeo_coe]
-  exact LinearIsometryEquiv.symm_apply_apply φ (x : SphericalSpaceFormOrientationClosure.W4)
+  exact LinearIsometryEquiv.symm_apply_apply φ (x : SphericalSpaceFormOrientationClosure.E4)
 
 theorem conjSphericalSpaceFormGroupSubgroup_positive (G : SphericalSpaceFormGroup)
-    (φ : SphericalSpaceFormOrientationClosure.W4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.W4) (γ : ↥(conjSphericalSpaceFormGroupSubgroup G φ)) :
+    (φ : SphericalSpaceFormOrientationClosure.E4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.E4) (γ : ↥(conjSphericalSpaceFormGroupSubgroup G φ)) :
     (Geometry.sphereDiffeo (n := 3) γ.val).preservesOrientation
       (sphereOrientation 3 (by decide)) (sphereOrientation 3 (by decide)) := by
   obtain ⟨γ₀, hγ₀G, hγ₀⟩ := Subgroup.mem_map.mp γ.2
@@ -83,13 +83,13 @@ theorem conjSphericalSpaceFormGroupSubgroup_positive (G : SphericalSpaceFormGrou
   · have hγ₀1 : γ₀ = 1 := congrArg Subtype.val h1
     rw [hγ₀1, map_one]
     refine Geometry.sphereDiffeo_preservesOrientation_of_det_eq_one _ ?_
-    change LinearMap.det (1 : SphericalSpaceFormOrientationClosure.W4 →ₗ[ℝ] SphericalSpaceFormOrientationClosure.W4) = 1
+    change LinearMap.det (1 : SphericalSpaceFormOrientationClosure.E4 →ₗ[ℝ] SphericalSpaceFormOrientationClosure.E4) = 1
     exact LinearMap.det_id
   · refine Geometry.sphereDiffeo_preservesOrientation_of_fixed_point_free _ (fun x hx => h1 ?_)
     exact G.free ⟨γ₀, hγ₀G⟩ _ ((sphereDiffeo_conj_apply_iff φ γ₀ x).mp hx)
 
 theorem conjSphericalSpaceFormGroupSubgroup_free (G : SphericalSpaceFormGroup)
-    (φ : SphericalSpaceFormOrientationClosure.W4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.W4) (γ : ↥(conjSphericalSpaceFormGroupSubgroup G φ)) (x : SphericalSpaceFormOrientationClosure.S3)
+    (φ : SphericalSpaceFormOrientationClosure.E4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.E4) (γ : ↥(conjSphericalSpaceFormGroupSubgroup G φ)) (x : SphericalSpaceFormOrientationClosure.S3)
     (hx : Geometry.sphereDiffeo (n := 3) γ.val x = x) : γ = 1 := by
   obtain ⟨γ₀, hγ₀G, hγ₀⟩ := Subgroup.mem_map.mp γ.2
   have hsub : (MulAut.conj φ) γ₀ = γ.val := hγ₀
@@ -98,14 +98,14 @@ theorem conjSphericalSpaceFormGroupSubgroup_free (G : SphericalSpaceFormGroup)
   have h3 : (⟨γ₀, hγ₀G⟩ : G.group) = 1 :=
     G.free ⟨γ₀, hγ₀G⟩ _ ((sphereDiffeo_conj_apply_iff φ γ₀ x).mp hx')
   have hγ₀1 : γ₀ = 1 := by
-    have := congrArg (fun y : ↥G.group => (y : SphericalSpaceFormOrientationClosure.W4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.W4)) h3
+    have := congrArg (fun y : ↥G.group => (y : SphericalSpaceFormOrientationClosure.E4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.E4)) h3
     simpa using this
   refine Subtype.ext ?_
   rw [← hsub, hγ₀1, map_one]
   rfl
 
 noncomputable def conjSphericalSpaceFormGroup (G : SphericalSpaceFormGroup)
-    (φ : SphericalSpaceFormOrientationClosure.W4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.W4) : SphericalSpaceFormGroup where
+    (φ : SphericalSpaceFormOrientationClosure.E4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.E4) : SphericalSpaceFormGroup where
   group := conjSphericalSpaceFormGroupSubgroup G φ
   finite := conjSphericalSpaceFormGroupSubgroup_finite G φ
   positive := conjSphericalSpaceFormGroupSubgroup_positive G φ
@@ -117,7 +117,7 @@ theorem orbitSetoid_iff_projection_eq (G : SphericalSpaceFormGroup) (a b : Spher
     Quotient.mk G.orbitSetoid a = Quotient.mk G.orbitSetoid b
   exact Quotient.eq.symm
 
-theorem conjOrbit_projection_eq_iff (G : SphericalSpaceFormGroup) (φ : SphericalSpaceFormOrientationClosure.W4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.W4)
+theorem conjOrbit_projection_eq_iff (G : SphericalSpaceFormGroup) (φ : SphericalSpaceFormOrientationClosure.E4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.E4)
     (a b : SphericalSpaceFormOrientationClosure.S3) :
     G.projection a = G.projection b ↔
       (conjSphericalSpaceFormGroup G φ).projection (Geometry.sphereDiffeo (n := 3) φ a) =
@@ -138,18 +138,18 @@ theorem conjOrbit_projection_eq_iff (G : SphericalSpaceFormGroup) (φ : Spherica
     rw [sphereDiffeo_conj_apply] at hη'
     exact ⟨⟨γ₀, hγ₀G⟩, (Geometry.sphereDiffeo (n := 3) φ).injective hη'⟩
 
-theorem conjOrbitSetoid_iff (G : SphericalSpaceFormGroup) (φ : SphericalSpaceFormOrientationClosure.W4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.W4) (a b : SphericalSpaceFormOrientationClosure.S3) :
+theorem conjOrbitSetoid_iff (G : SphericalSpaceFormGroup) (φ : SphericalSpaceFormOrientationClosure.E4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.E4) (a b : SphericalSpaceFormOrientationClosure.S3) :
     G.orbitSetoid a b ↔ (conjSphericalSpaceFormGroup G φ).orbitSetoid
       (Geometry.sphereDiffeo (n := 3) φ a) (Geometry.sphereDiffeo (n := 3) φ b) :=
   (orbitSetoid_iff_projection_eq G a b).trans
     ((conjOrbit_projection_eq_iff G φ a b).trans
       (orbitSetoid_iff_projection_eq (conjSphericalSpaceFormGroup G φ) _ _).symm)
 
-noncomputable def conjOrbitEquiv (G : SphericalSpaceFormGroup) (φ : SphericalSpaceFormOrientationClosure.W4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.W4) :
+noncomputable def conjOrbitEquiv (G : SphericalSpaceFormGroup) (φ : SphericalSpaceFormOrientationClosure.E4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.E4) :
     G.Orbit ≃ (conjSphericalSpaceFormGroup G φ).Orbit :=
   Quotient.congr (Geometry.sphereDiffeo (n := 3) φ).toEquiv (conjOrbitSetoid_iff G φ)
 
-theorem conjOrbitEquiv_projection (G : SphericalSpaceFormGroup) (φ : SphericalSpaceFormOrientationClosure.W4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.W4)
+theorem conjOrbitEquiv_projection (G : SphericalSpaceFormGroup) (φ : SphericalSpaceFormOrientationClosure.E4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.E4)
     (x : SphericalSpaceFormOrientationClosure.S3) :
     conjOrbitEquiv G φ (G.projection x) =
       (conjSphericalSpaceFormGroup G φ).projection (Geometry.sphereDiffeo (n := 3) φ x) := by
@@ -159,7 +159,7 @@ theorem conjOrbitEquiv_projection (G : SphericalSpaceFormGroup) (φ : SphericalS
       (Geometry.sphereDiffeo (n := 3) φ x)
   exact Quotient.congr_mk _ _ x
 
-theorem conjOrbitEquiv_symm_projection (G : SphericalSpaceFormGroup) (φ : SphericalSpaceFormOrientationClosure.W4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.W4)
+theorem conjOrbitEquiv_symm_projection (G : SphericalSpaceFormGroup) (φ : SphericalSpaceFormOrientationClosure.E4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.E4)
     (y : SphericalSpaceFormOrientationClosure.S3) :
     (conjOrbitEquiv G φ).symm ((conjSphericalSpaceFormGroup G φ).projection y) =
       G.projection (Geometry.sphereDiffeo (n := 3) φ.symm y) := by
@@ -167,7 +167,7 @@ theorem conjOrbitEquiv_symm_projection (G : SphericalSpaceFormGroup) (φ : Spher
   rw [sphereDiffeo_apply_symm] at h
   rw [← h, Equiv.symm_apply_apply]
 
-theorem conjOrbitEquiv_contMDiff (G : SphericalSpaceFormGroup) (φ : SphericalSpaceFormOrientationClosure.W4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.W4) :
+theorem conjOrbitEquiv_contMDiff (G : SphericalSpaceFormGroup) (φ : SphericalSpaceFormOrientationClosure.E4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.E4) :
     ContMDiff (𝓡 3) (𝓡 3) ∞ (conjOrbitEquiv G φ) := by
   refine IsLocalDiffeomorph.contMDiff_of_comp_of_surjective
     G.projection_isLocalDiffeomorph G.projection_surjective ?_
@@ -178,7 +178,7 @@ theorem conjOrbitEquiv_contMDiff (G : SphericalSpaceFormGroup) (φ : SphericalSp
   exact ((conjSphericalSpaceFormGroup G φ).projection_isLocalDiffeomorph.contMDiff).comp
     (Geometry.sphereDiffeo (n := 3) φ).contMDiff
 
-theorem conjOrbitEquiv_symm_contMDiff (G : SphericalSpaceFormGroup) (φ : SphericalSpaceFormOrientationClosure.W4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.W4) :
+theorem conjOrbitEquiv_symm_contMDiff (G : SphericalSpaceFormGroup) (φ : SphericalSpaceFormOrientationClosure.E4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.E4) :
     ContMDiff (𝓡 3) (𝓡 3) ∞ (conjOrbitEquiv G φ).symm := by
   refine IsLocalDiffeomorph.contMDiff_of_comp_of_surjective
     (conjSphericalSpaceFormGroup G φ).projection_isLocalDiffeomorph
@@ -189,13 +189,13 @@ theorem conjOrbitEquiv_symm_contMDiff (G : SphericalSpaceFormGroup) (φ : Spheri
   exact (G.projection_isLocalDiffeomorph.contMDiff).comp
     (Geometry.sphereDiffeo (n := 3) φ.symm).contMDiff
 
-noncomputable def conjOrbitDiffeomorph (G : SphericalSpaceFormGroup) (φ : SphericalSpaceFormOrientationClosure.W4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.W4) :
+noncomputable def conjOrbitDiffeomorph (G : SphericalSpaceFormGroup) (φ : SphericalSpaceFormOrientationClosure.E4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.E4) :
     Diffeomorph (𝓡 3) (𝓡 3) G.Orbit (conjSphericalSpaceFormGroup G φ).Orbit ∞ where
   toEquiv := conjOrbitEquiv G φ
   contMDiff_toFun := conjOrbitEquiv_contMDiff G φ
   contMDiff_invFun := conjOrbitEquiv_symm_contMDiff G φ
 
-theorem sphereDiffeo_eq_sphereLinearIsometryDiffeomorph (φ : SphericalSpaceFormOrientationClosure.W4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.W4) :
+theorem sphereDiffeo_eq_sphereLinearIsometryDiffeomorph (φ : SphericalSpaceFormOrientationClosure.E4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.E4) :
     Geometry.sphereDiffeo (n := 3) φ = sphereLinearIsometryDiffeomorph φ := by
   apply Diffeomorph.ext
   intro x
@@ -203,7 +203,7 @@ theorem sphereDiffeo_eq_sphereLinearIsometryDiffeomorph (φ : SphericalSpaceForm
   rfl
 
 theorem conjOrbitDiffeomorph_preservesOrientation_opposite
-    (G : SphericalSpaceFormGroup) (φ : SphericalSpaceFormOrientationClosure.W4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.W4)
+    (G : SphericalSpaceFormGroup) (φ : SphericalSpaceFormOrientationClosure.E4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.E4)
     (hφ : (Geometry.sphereDiffeo (n := 3) φ).preservesOrientation
       (sphereOrientation 3 (by decide)) (sphereOrientation 3 (by decide)).opposite) :
     (conjOrbitDiffeomorph G φ).preservesOrientation
@@ -223,7 +223,7 @@ theorem conjOrbitDiffeomorph_preservesOrientation_opposite
 
 theorem sphericalSpaceFormOrientationClosure_holds : sphericalSpaceFormOrientationClosure := by
   intro G
-  let v : SphericalSpaceFormOrientationClosure.W4 := (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis 0
+  let v : SphericalSpaceFormOrientationClosure.E4 := (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis 0
   have hv : v ≠ 0 := (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis.ne_zero 0
   have hφ : (Geometry.sphereDiffeo (n := 3) ((ℝ ∙ v)ᗮ.reflection)).preservesOrientation
       (sphereOrientation 3 (by decide)) (sphereOrientation 3 (by decide)).opposite := by

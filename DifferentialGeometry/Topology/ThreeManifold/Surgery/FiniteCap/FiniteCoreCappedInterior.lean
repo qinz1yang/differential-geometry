@@ -18,7 +18,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev CappedInteriorE3 := EuclideanSpace ℝ (Fin 3)
 abbrev CappedInteriorE2 := EuclideanSpace ℝ (Fin 2)
-abbrev CappedInteriorIR := (𝓡 2).prod (𝓡∂ 1)
+abbrev cappedInteriorHalfSpaceProdModel := (𝓡 2).prod (𝓡∂ 1)
 abbrev CappedInteriorIC := (𝓡 2).prod 𝓘(ℝ)
 abbrev CappedInteriorIH := ModelProd CappedInteriorE2 (EuclideanHalfSpace 1)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -36,11 +36,11 @@ include hs in
 theorem finiteCoreInclusion_isImmersionAt_interior (x : coreInteriorDomain f) :
     let : ChartedSpace CappedInteriorIH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
     let : ChartedSpace CappedInteriorE3 CappedInteriorQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
-    IsImmersionAtOfComplement Unit CappedInteriorIR (𝓡 3) ∞
+    IsImmersionAtOfComplement Unit cappedInteriorHalfSpaceProdModel (𝓡 3) ∞
       (finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj)
       (coreInteriorInclusion f x) := by
   let : ChartedSpace CappedInteriorIH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold CappedInteriorIR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  let : IsManifold cappedInteriorHalfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   let : ChartedSpace CappedInteriorE3 CappedInteriorQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ CappedInteriorQ := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
   let old := finiteCoreInteriorMap hL hδ f (fun i => (hf i).injective) hdisj
@@ -69,7 +69,7 @@ theorem finiteCoreInclusion_isImmersionAt_interior (x : coreInteriorDomain f) :
     d.mem_maximalAtlas_of_contMDiffOn
       (contMDiffOn_lift_openEmbedding I (𝓡 3) (𝓡 3) old hi ho e he)
       (contMDiffOn_lift_openEmbedding_symm I (𝓡 3) (𝓡 3) old hi ho.contMDiff e he')
-  have hc : c ∈ maximalAtlas CappedInteriorIR ∞ (cutCore f) := subset_maximalAtlas (Or.inl ⟨x, rfl⟩)
+  have hc : c ∈ maximalAtlas cappedInteriorHalfSpaceProdModel ∞ (cutCore f) := subset_maximalAtlas (Or.inl ⟨x, rfl⟩)
   let Lnormal := (ContinuousLinearEquiv.prodUnique ℝ (CappedInteriorE2 × EuclideanSpace ℝ (Fin 1)) Unit).trans
     ((coreBoundaryAmbientLinearEquiv hdim).trans Alinear)
   apply IsImmersionAtOfComplement.mk_of_continuousAt
@@ -80,38 +80,38 @@ theorem finiteCoreInclusion_isImmersionAt_interior (x : coreInteriorDomain f) :
   have hzold := hz.2
   rw [cutCoreInteriorHalfChart_target_original] at hzold
   have hchart := (chartAt H x).right_inv hzold.2
-  change d (finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj (c.symm (CappedInteriorIR.symm z))) = Lnormal (z, 0)
+  change d (finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj (c.symm (cappedInteriorHalfSpaceProdModel.symm z))) = Lnormal (z, 0)
   dsimp only [c]
   rw [cutCoreInteriorHalfChart_symm_original]
   change d (old ((chartAt H x).symm ((coreInteriorModelDiffeomorph I hdim).symm
-    ((CappedInteriorIR.symm z).1, (CappedInteriorIR.symm z).2.val 0 + a)))) = Lnormal (z, 0)
+    ((cappedInteriorHalfSpaceProdModel.symm z).1, (cappedInteriorHalfSpaceProdModel.symm z).2.val 0 + a)))) = Lnormal (z, 0)
   dsimp only [d]
   rw [OpenPartialHomeomorph.lift_openEmbedding_apply]
   change A (ψ₀ (ψ.symm (chartAt H x ((chartAt H x).symm ((coreInteriorModelDiffeomorph I hdim).symm
-    ((CappedInteriorIR.symm z).1, (CappedInteriorIR.symm z).2.val 0 + a)))))) = Lnormal (z, 0)
+    ((cappedInteriorHalfSpaceProdModel.symm z).1, (cappedInteriorHalfSpaceProdModel.symm z).2.val 0 + a)))))) = Lnormal (z, 0)
   change chartAt H x ((chartAt H x).symm ((coreInteriorModelDiffeomorph I hdim).symm
-    ((CappedInteriorIR.symm z).1, (CappedInteriorIR.symm z).2.val 0 + a))) =
+    ((cappedInteriorHalfSpaceProdModel.symm z).1, (cappedInteriorHalfSpaceProdModel.symm z).2.val 0 + a))) =
       (coreInteriorModelDiffeomorph I hdim).symm
-        ((CappedInteriorIR.symm z).1, (CappedInteriorIR.symm z).2.val 0 + a) at hchart
+        ((cappedInteriorHalfSpaceProdModel.symm z).1, (cappedInteriorHalfSpaceProdModel.symm z).2.val 0 + a) at hchart
   rw [hchart]
   have hψ : ψ.symm ((coreInteriorModelDiffeomorph I hdim).symm
-      ((CappedInteriorIR.symm z).1, (CappedInteriorIR.symm z).2.val 0 + a)) =
-        ((CappedInteriorIR.symm z).1, (CappedInteriorIR.symm z).2.val 0) := by
+      ((cappedInteriorHalfSpaceProdModel.symm z).1, (cappedInteriorHalfSpaceProdModel.symm z).2.val 0 + a)) =
+        ((cappedInteriorHalfSpaceProdModel.symm z).1, (cappedInteriorHalfSpaceProdModel.symm z).2.val 0) := by
     apply ψ.injective
     rw [ψ.apply_symm_apply]
     change (coreInteriorModelDiffeomorph I hdim).symm
-      ((CappedInteriorIR.symm z).1, (CappedInteriorIR.symm z).2.val 0 + a) =
+      ((cappedInteriorHalfSpaceProdModel.symm z).1, (cappedInteriorHalfSpaceProdModel.symm z).2.val 0 + a) =
         (coreInteriorModelDiffeomorph I hdim).symm
-          ((CappedInteriorIR.symm z).1, a + 1 * (CappedInteriorIR.symm z).2.val 0)
+          ((cappedInteriorHalfSpaceProdModel.symm z).1, a + 1 * (cappedInteriorHalfSpaceProdModel.symm z).2.val 0)
     simp only [one_mul, add_comm]
   rw [hψ]
-  change Alinear (I (ψ₀ ((CappedInteriorIR.symm z).1, (CappedInteriorIR.symm z).2.val 0))) = Lnormal (z, 0)
+  change Alinear (I (ψ₀ ((cappedInteriorHalfSpaceProdModel.symm z).1, (cappedInteriorHalfSpaceProdModel.symm z).2.val 0))) = Lnormal (z, 0)
   rw [coreAmbientNormalizingHomeomorph_extend]
   simp only [one_mul, zero_add]
-  have hzcoords : ((CappedInteriorIR.symm z).1, (CappedInteriorIR.symm z).2.val 0) =
+  have hzcoords : ((cappedInteriorHalfSpaceProdModel.symm z).1, (cappedInteriorHalfSpaceProdModel.symm z).2.val 0) =
       (z.1, z.2 0) :=
     congrArg (fun v : CappedInteriorE2 × EuclideanSpace ℝ (Fin 1) => (v.1, v.2 0))
-      (CappedInteriorIR.right_inv (by rw [← CappedInteriorIR.target_eq]; exact hz.1))
+      (cappedInteriorHalfSpaceProdModel.right_inv (by rw [← cappedInteriorHalfSpaceProdModel.target_eq]; exact hz.1))
   rw [hzcoords]
   rfl
 end DifferentialGeometry.Topology.ThreeManifold.Surgery

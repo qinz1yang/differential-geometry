@@ -35,7 +35,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev CuttingCollarOrientation.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CuttingCollarOrientation.E2 := EuclideanSpace ℝ (Fin 2)
 abbrev CuttingCollarOrientation.S2 := Metric.sphere (0 : CuttingCollarOrientation.E3) 1
-abbrev CuttingCollarOrientation.IR := (𝓡 2).prod (𝓡∂ 1)
+abbrev CuttingCollarOrientation.halfSpaceProdModel := (𝓡 2).prod (𝓡∂ 1)
 abbrev CuttingCollarOrientation.IC := (𝓡 2).prod 𝓘(ℝ)
 abbrev CuttingCollarOrientation.IH := ModelProd CuttingCollarOrientation.E2 (EuclideanHalfSpace 1)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -53,7 +53,7 @@ theorem cuttingCollarMap_mfderiv_bijective (b : ι × Bool)
     (q : CuttingCollarOrientation.S2 × Ico (0 : ℝ) (cuttingCollarWidth (precision b.1))) :
     letI := halfClosedIntervalChartedSpace (cuttingCollarWidth_pos (hδ b.1))
     let : ChartedSpace CuttingCollarOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    Bijective (mfderiv CuttingCollarOrientation.IR CuttingCollarOrientation.IR (cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b) q) := by
+    Bijective (mfderiv CuttingCollarOrientation.halfSpaceProdModel CuttingCollarOrientation.halfSpaceProdModel (cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b) q) := by
   let := halfClosedIntervalChartedSpace (cuttingCollarWidth_pos (hδ b.1))
   let : ChartedSpace CuttingCollarOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
   exact ((cuttingCollarMap_isLocalDiffeomorph I hdim hδ f hf hdisj hs b q).mfderivToContinuousLinearEquiv
@@ -62,12 +62,12 @@ theorem cuttingCollarMap_mfderiv_bijective (b : ι × Bool)
 def cuttingCollarSmoothOrientation (b : ι × Bool) (o : SmoothOrientation I M) :
     letI := halfClosedIntervalChartedSpace (cuttingCollarWidth_pos (hδ b.1))
     letI := halfClosedInterval_isManifold (cuttingCollarWidth_pos (hδ b.1))
-    SmoothOrientation CuttingCollarOrientation.IR (CuttingCollarOrientation.S2 × Ico (0 : ℝ) (cuttingCollarWidth (precision b.1))) := by
+    SmoothOrientation CuttingCollarOrientation.halfSpaceProdModel (CuttingCollarOrientation.S2 × Ico (0 : ℝ) (cuttingCollarWidth (precision b.1))) := by
   let := halfClosedIntervalChartedSpace (cuttingCollarWidth_pos (hδ b.1))
   let := halfClosedInterval_isManifold (cuttingCollarWidth_pos (hδ b.1))
   let : ChartedSpace CuttingCollarOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold CuttingCollarOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
-  exact pullbackSmoothOrientation CuttingCollarOrientation.IR CuttingCollarOrientation.IR
+  let : IsManifold CuttingCollarOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  exact pullbackSmoothOrientation CuttingCollarOrientation.halfSpaceProdModel CuttingCollarOrientation.halfSpaceProdModel
     (cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b)
     (cuttingCollarMap_isLocalDiffeomorph I hdim hδ f hf hdisj hs b).contMDiff
     (cuttingCollarMap_mfderiv_bijective I hdim hδ f hf hdisj hs b)
@@ -78,9 +78,9 @@ theorem cuttingCollarSmoothOrientation_apply (b : ι × Bool) (o : SmoothOrienta
     letI := halfClosedIntervalChartedSpace (cuttingCollarWidth_pos (hδ b.1))
     letI := halfClosedInterval_isManifold (cuttingCollarWidth_pos (hδ b.1))
     let : ChartedSpace CuttingCollarOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold CuttingCollarOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    let : IsManifold CuttingCollarOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     (cuttingCollarSmoothOrientation I hdim hδ f hf hdisj hs b o).val q =
-      tangentOrientationEquiv (differentialEquivOfBijective CuttingCollarOrientation.IR CuttingCollarOrientation.IR
+      tangentOrientationEquiv (differentialEquivOfBijective CuttingCollarOrientation.halfSpaceProdModel CuttingCollarOrientation.halfSpaceProdModel
         (cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b)
         (cuttingCollarMap_mfderiv_bijective I hdim hδ f hf hdisj hs b) q).symm.toLinearEquiv
           ((cutCoreSmoothOrientation I hdim hδ f hf hdisj hs o).val

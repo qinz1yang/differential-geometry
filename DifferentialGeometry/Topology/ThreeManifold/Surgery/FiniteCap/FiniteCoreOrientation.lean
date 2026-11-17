@@ -19,7 +19,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev FiniteCoreOrientation.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev FiniteCoreOrientation.E2 := EuclideanSpace ℝ (Fin 2)
 private abbrev ER := FiniteCoreOrientation.E2 × EuclideanSpace ℝ (Fin 1)
-abbrev FiniteCoreOrientation.IR := (𝓡 2).prod (𝓡∂ 1)
+abbrev FiniteCoreOrientation.halfSpaceProdModel := (𝓡 2).prod (𝓡∂ 1)
 abbrev FiniteCoreOrientation.IH := ModelProd FiniteCoreOrientation.E2 (EuclideanHalfSpace 1)
 abbrev FiniteCoreOrientation.S2 := Metric.sphere (0 : FiniteCoreOrientation.E3) 1
 abbrev FiniteCoreOrientation.IC := (𝓡 2).prod 𝓘(ℝ)
@@ -36,7 +36,7 @@ local notation "OrientedQ" => FiniteCapQuotient hL hδ f (fun i => _root_.Topolo
 
 theorem exists_finiteCapSmoothOrientation_preserving_core (o : SmoothOrientation I M) :
     let : ChartedSpace FiniteCoreOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold FiniteCoreOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    let : IsManifold FiniteCoreOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     let : ChartedSpace FiniteCoreOrientation.E3 OrientedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ OrientedQ := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
     ∃ oE : (ι × Bool) → Orientation ℝ FiniteCoreOrientation.E3 (Fin (Module.finrank ℝ FiniteCoreOrientation.E3)),
@@ -53,13 +53,13 @@ theorem exists_finiteCapSmoothOrientation_preserving_core (o : SmoothOrientation
         (∀ (b : ι × Bool) (p : finiteCapNeighborhoodOpens hL hδ f hf hdisj b),
           oQ.val p.val = (finiteCapNeighborhoodSmoothOrientation I hdim hL hδ f hf hdisj hs b (oE b)).val p) ∧
         ∀ p : cutCore f,
-          tangentOrientationEquiv (differentialEquivOfBijective FiniteCoreOrientation.IR (𝓡 3)
+          tangentOrientationEquiv (differentialEquivOfBijective FiniteCoreOrientation.halfSpaceProdModel (𝓡 3)
             (finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj)
             (finiteCoreInclusion_mfderiv_bijective I hdim hL hδ f hf hdisj hs) p).toLinearEquiv
               ((cutCoreSmoothOrientation I hdim hδ f hf hdisj hs o).val p) =
                 oQ.val (finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj p) := by
   let : ChartedSpace FiniteCoreOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold FiniteCoreOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  let : IsManifold FiniteCoreOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   let : ChartedSpace FiniteCoreOrientation.E3 OrientedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ OrientedQ := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
   obtain ⟨oE, oQ, hsign, hcollar, hOld, hCap⟩ := exists_finiteCapSmoothOrientation I hdim hL hδ f hf hdisj hs o
@@ -68,7 +68,7 @@ theorem exists_finiteCapSmoothOrientation_preserving_core (o : SmoothOrientation
   let hbj := finiteCoreInclusion_mfderiv_bijective I hdim hL hδ f hf hdisj hs
   let OCore := cutCoreSmoothOrientation I hdim hδ f hf hdisj hs o
   have hPresCollar : ∀ (b : ι × Bool) (q : FiniteCoreOrientation.S2 × Ico (0 : ℝ) (cuttingCollarWidth (precision b.1))),
-      tangentOrientationEquiv (differentialEquivOfBijective FiniteCoreOrientation.IR (𝓡 3) j hbj
+      tangentOrientationEquiv (differentialEquivOfBijective FiniteCoreOrientation.halfSpaceProdModel (𝓡 3) j hbj
         (cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b q)).toLinearEquiv
           (OCore.val (cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b q)) =
             oQ.val (j (cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b q)) := by
@@ -79,12 +79,12 @@ theorem exists_finiteCapSmoothOrientation_preserving_core (o : SmoothOrientation
     let ρ := radialCollarOrientationMap L (cuttingCollarWidth (precision b.1))
     let pN := finiteCoreCollarLift hL hδ f hf hdisj b q
     let C := finiteCapRadialCoordinateMap I hdim hL hδ f hf hdisj hs b
-    let eK : ER ≃L[ℝ] ER := differentialEquivOfBijective FiniteCoreOrientation.IR FiniteCoreOrientation.IR κ
+    let eK : ER ≃L[ℝ] ER := differentialEquivOfBijective FiniteCoreOrientation.halfSpaceProdModel FiniteCoreOrientation.halfSpaceProdModel κ
       (cuttingCollarMap_mfderiv_bijective I hdim hδ f hf hdisj hs b) q
-    let eJ : ER ≃L[ℝ] FiniteCoreOrientation.E3 := differentialEquivOfBijective FiniteCoreOrientation.IR (𝓡 3) j hbj (κ q)
+    let eJ : ER ≃L[ℝ] FiniteCoreOrientation.E3 := differentialEquivOfBijective FiniteCoreOrientation.halfSpaceProdModel (𝓡 3) j hbj (κ q)
     let eC : FiniteCoreOrientation.E3 ≃L[ℝ] FiniteCoreOrientation.E3 := differentialEquivOfBijective (𝓡 3) (𝓡 3) C
       (finiteCapRadialCoordinateMap_mfderiv_bijective I hdim hL hδ f hf hdisj hs b) pN
-    let eR : ER ≃L[ℝ] FiniteCoreOrientation.E3 := differentialEquivOfBijective FiniteCoreOrientation.IR (𝓡 3) ρ
+    let eR : ER ≃L[ℝ] FiniteCoreOrientation.E3 := differentialEquivOfBijective FiniteCoreOrientation.halfSpaceProdModel (𝓡 3) ρ
       (radialCollarOrientationMap_mfderiv_bijective hL (cuttingCollarWidth_pos (hδ b.1))) q
     let OK := (cuttingCollarSmoothOrientation I hdim hδ f hf hdisj hs b o).val q
     let OR := (radialCollarSmoothOrientation hL (cuttingCollarWidth_pos (hδ b.1)) (oE b)).val q
@@ -94,11 +94,11 @@ theorem exists_finiteCapSmoothOrientation_preserving_core (o : SmoothOrientation
       exact congrArg (fun D : ER →L[ℝ] FiniteCoreOrientation.E3 => D v)
         (finiteCoreCollarLift_radial_mfderiv I hdim hL hδ f hf hdisj hs b q)
     have hK : tangentOrientationEquiv eK.toLinearEquiv OK = OCore.val (κ q) :=
-      pullbackSmoothOrientation_pushforward FiniteCoreOrientation.IR FiniteCoreOrientation.IR κ
+      pullbackSmoothOrientation_pushforward FiniteCoreOrientation.halfSpaceProdModel FiniteCoreOrientation.halfSpaceProdModel κ
         (cuttingCollarMap_isLocalDiffeomorph I hdim hδ f hf hdisj hs b).contMDiff
         (cuttingCollarMap_mfderiv_bijective I hdim hδ f hf hdisj hs b) OCore q
     have hR : tangentOrientationEquiv eR.toLinearEquiv OR = oE b :=
-      pullbackSmoothOrientation_pushforward FiniteCoreOrientation.IR (𝓡 3) ρ
+      pullbackSmoothOrientation_pushforward FiniteCoreOrientation.halfSpaceProdModel (𝓡 3) ρ
         (radialCollarOrientationMap_isSmoothEmbedding hL (cuttingCollarWidth_pos (hδ b.1))).contMDiff
         (radialCollarOrientationMap_mfderiv_bijective hL (cuttingCollarWidth_pos (hδ b.1)))
         (euclideanSmoothOrientation FiniteCoreOrientation.E3 (oE b)) q
@@ -133,8 +133,8 @@ theorem exists_finiteCapSmoothOrientation_preserving_core (o : SmoothOrientation
     let pK : finiteCoreOldDomainOpens f := ⟨p, hpK⟩
     let qO := finiteCoreOldLift hL hδ f hf hdisj pK
     let σ := finiteOldAmbientCoordinateMap I hdim hL hδ f hf hdisj hs
-    let eJ : ER ≃L[ℝ] FiniteCoreOrientation.E3 := differentialEquivOfBijective FiniteCoreOrientation.IR (𝓡 3) j hbj p
-    let eA : ER ≃L[ℝ] E := differentialEquivOfBijective FiniteCoreOrientation.IR I (Subtype.val : cutCore f → M)
+    let eJ : ER ≃L[ℝ] FiniteCoreOrientation.E3 := differentialEquivOfBijective FiniteCoreOrientation.halfSpaceProdModel (𝓡 3) j hbj p
+    let eA : ER ≃L[ℝ] E := differentialEquivOfBijective FiniteCoreOrientation.halfSpaceProdModel I (Subtype.val : cutCore f → M)
       (cutCore_ambientInclusion_mfderiv_bijective I hdim hδ f hf hdisj hs) p
     let eO : FiniteCoreOrientation.E3 ≃L[ℝ] E := differentialEquivOfBijective (𝓡 3) I σ
       (finiteOldAmbientCoordinateMap_mfderiv_bijective I hdim hL hδ f hf hdisj hs) qO

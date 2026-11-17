@@ -38,7 +38,7 @@ end ModelWithCorners
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev NormalE2 := EuclideanSpace ℝ (Fin 2)
 abbrev NormalC := NormalE2 × ℝ
-abbrev NormalIC := (𝓡 2).prod 𝓘(ℝ)
+abbrev NormalCollarModel := (𝓡 2).prod 𝓘(ℝ)
 abbrev NormalH := ModelProd NormalE2 ℝ
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
@@ -60,22 +60,22 @@ def coreAmbientCoordinateDiffeomorph : H ≃ₘ⟮I, 𝓘(ℝ, NormalC)⟯ Norma
     (coreAmbientLinearEquiv hdim)).contMDiff_invFun
 
 def coreAmbientNormalizingHomeomorph (a σ : ℝ) (hσ : σ ^ 2 = 1) : NormalH ≃ₜ H :=
-  (NormalIC.toHomeomorph.trans
+  (NormalCollarModel.toHomeomorph.trans
     (cylinderAxialDiffeomorph (I := 𝓡 2) (M := NormalE2) a σ hσ).toHomeomorph).trans
       (coreAmbientCoordinateDiffeomorph I hdim).symm.toHomeomorph
 
 theorem coreAmbientNormalizingHomeomorph_contMDiff (a σ : ℝ) (hσ : σ ^ 2 = 1) :
-    ContMDiff NormalIC I ∞ (coreAmbientNormalizingHomeomorph I hdim a σ hσ) := by
+    ContMDiff NormalCollarModel I ∞ (coreAmbientNormalizingHomeomorph I hdim a σ hσ) := by
   have hA : ContDiff ℝ ∞ (fun z : NormalC => (z.1, a + σ * z.2)) := by fun_prop
   exact (coreAmbientCoordinateDiffeomorph I hdim).symm.contMDiff.comp
-    (hA.contMDiff.comp NormalIC.contMDiff)
+    (hA.contMDiff.comp NormalCollarModel.contMDiff)
 
 theorem coreAmbientNormalizingHomeomorph_symm_contMDiff (a σ : ℝ) (hσ : σ ^ 2 = 1) :
-    ContMDiff I NormalIC ∞ (coreAmbientNormalizingHomeomorph I hdim a σ hσ).symm := by
+    ContMDiff I NormalCollarModel ∞ (coreAmbientNormalizingHomeomorph I hdim a σ hσ).symm := by
   have hA : ContDiff ℝ ∞ (fun z : NormalC => (z.1, σ * (z.2 - a))) := by fun_prop
-  have hIC : ContMDiff 𝓘(ℝ, NormalC) NormalIC ∞ NormalIC.symm := by
-    rw [← contMDiffOn_univ, ← NormalIC.range_eq_univ]
-    exact NormalIC.contMDiffOn_symm
+  have hIC : ContMDiff 𝓘(ℝ, NormalC) NormalCollarModel ∞ NormalCollarModel.symm := by
+    rw [← contMDiffOn_univ, ← NormalCollarModel.range_eq_univ]
+    exact NormalCollarModel.contMDiffOn_symm
   exact hIC.comp (hA.contMDiff.comp (coreAmbientCoordinateDiffeomorph I hdim).contMDiff)
 
 theorem coreAmbientNormalizingHomeomorph_extend (a σ : ℝ) (hσ : σ ^ 2 = 1) (z : NormalH) :

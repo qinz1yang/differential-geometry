@@ -44,7 +44,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology
 
-abbrev SphereMappingTorusSmooth.IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
+abbrev SphereMappingTorusSmooth.CollarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
 
 namespace SphereMappingTorusIsotopy
 
@@ -73,15 +73,15 @@ theorem flatten_upper (D : SphereMappingTorusIsotopy) {t : ℝ} (ht : 2 / 3 ≤ 
   exact D.isotopy_one
 
 theorem contMDiff_flatten_apply (D : SphereMappingTorusIsotopy)
-    (hD : ContMDiff SphereMappingTorusSmooth.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => D.isotopy p.2 p.1)) :
-    ContMDiff SphereMappingTorusSmooth.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => D.flatten.isotopy p.2 p.1) :=
+    (hD : ContMDiff SphereMappingTorusSmooth.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => D.isotopy p.2 p.1)) :
+    ContMDiff SphereMappingTorusSmooth.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => D.flatten.isotopy p.2 p.1) :=
   hD.comp (contMDiff_fst.prodMk
     (Real.smoothTransition.contDiff.contMDiff.comp
       (contMDiff_const.mul contMDiff_snd |>.sub contMDiff_const)))
 
 theorem contMDiff_flatten_symm_apply (D : SphereMappingTorusIsotopy)
-    (hD : ContMDiff SphereMappingTorusSmooth.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (D.isotopy p.2).symm p.1)) :
-    ContMDiff SphereMappingTorusSmooth.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (D.flatten.isotopy p.2).symm p.1) :=
+    (hD : ContMDiff SphereMappingTorusSmooth.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (D.isotopy p.2).symm p.1)) :
+    ContMDiff SphereMappingTorusSmooth.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (D.flatten.isotopy p.2).symm p.1) :=
   hD.comp (contMDiff_fst.prodMk
     (Real.smoothTransition.contDiff.contMDiff.comp
       (contMDiff_const.mul contMDiff_snd |>.sub contMDiff_const)))
@@ -116,11 +116,11 @@ theorem sphereMappingTorusHomeomorph_flatten_seam (D : SphereMappingTorusIsotopy
     simp only [AddCircle.coe_add, AddCircle.coe_period, zero_add]
 
 private theorem isLocalDiffeomorph_sphere_prod_circle :
-    IsLocalDiffeomorph SphereMappingTorusSmooth.IC SphereMappingTorusSmooth.IC ∞
+    IsLocalDiffeomorph SphereMappingTorusSmooth.CollarModel SphereMappingTorusSmooth.CollarModel ∞
       (fun p : SphereTwo × ℝ => (p.1, (p.2 : AddCircle (1 : ℝ)))) := by
   intro p
   obtain ⟨d, hp, hd⟩ := AddCircle.isLocalDiffeomorph_coe p.2
-  let F : PartialDiffeomorph SphereMappingTorusSmooth.IC SphereMappingTorusSmooth.IC (SphereTwo × ℝ) (SphereTwo × AddCircle (1 : ℝ)) ∞ :=
+  let F : PartialDiffeomorph SphereMappingTorusSmooth.CollarModel SphereMappingTorusSmooth.CollarModel (SphereTwo × ℝ) (SphereTwo × AddCircle (1 : ℝ)) ∞ :=
     { toPartialEquiv := (PartialEquiv.refl SphereTwo).prod d.toPartialEquiv
       open_source := isOpen_univ.prod d.open_source
       open_target := isOpen_univ.prod d.open_target
@@ -140,14 +140,14 @@ def sphereMappingTorusChartedSpace (D : SphereMappingTorusIsotopy) :
 
 def sphereMappingTorusDiffeomorph (D : SphereMappingTorusIsotopy) :
     let _ := sphereMappingTorusChartedSpace D
-    Diffeomorph SphereMappingTorusSmooth.IC SphereMappingTorusSmooth.IC (SphereMappingTorus D.target) (SphereTwo × AddCircle (1 : ℝ)) ∞ :=
+    Diffeomorph SphereMappingTorusSmooth.CollarModel SphereMappingTorusSmooth.CollarModel (SphereMappingTorus D.target) (SphereTwo × AddCircle (1 : ℝ)) ∞ :=
   DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph
-    (I := SphereMappingTorusSmooth.IC) (n := ∞) (sphereMappingTorusHomeomorph D)
+    (I := SphereMappingTorusSmooth.CollarModel) (n := ∞) (sphereMappingTorusHomeomorph D)
 
 theorem sphereMappingTorusSeam_isLocalDiffeomorph (D : SphereMappingTorusIsotopy) :
     let _ : ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) (SphereMappingTorus D.target) :=
       sphereMappingTorusChartedSpace D.flatten
-    IsLocalDiffeomorph SphereMappingTorusSmooth.IC SphereMappingTorusSmooth.IC ∞ (sphereMappingTorusSeam D.target) := by
+    IsLocalDiffeomorph SphereMappingTorusSmooth.CollarModel SphereMappingTorusSmooth.CollarModel ∞ (sphereMappingTorusSeam D.target) := by
   let _ : ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) (SphereMappingTorus D.target) :=
       sphereMappingTorusChartedSpace D.flatten
   have hproj := DifferentialGeometry.isLocalDiffeomorph_restrict_open
@@ -169,9 +169,9 @@ theorem sphereMappingTorusSeam_isLocalDiffeomorph (D : SphereMappingTorusIsotopy
 namespace SphereMappingTorusIsotopy
 
 def track (D : SphereMappingTorusIsotopy)
-    (hD : ContMDiff SphereMappingTorusSmooth.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => D.isotopy p.2 p.1))
-    (hDi : ContMDiff SphereMappingTorusSmooth.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (D.isotopy p.2).symm p.1)) :
-    Diffeomorph SphereMappingTorusSmooth.IC SphereMappingTorusSmooth.IC (SphereTwo × ℝ) (SphereTwo × ℝ) ∞ where
+    (hD : ContMDiff SphereMappingTorusSmooth.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => D.isotopy p.2 p.1))
+    (hDi : ContMDiff SphereMappingTorusSmooth.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (D.isotopy p.2).symm p.1)) :
+    Diffeomorph SphereMappingTorusSmooth.CollarModel SphereMappingTorusSmooth.CollarModel (SphereTwo × ℝ) (SphereTwo × ℝ) ∞ where
   toFun p := (D.isotopy p.2 p.1, p.2)
   invFun p := ((D.isotopy p.2).symm p.1, p.2)
   left_inv p := Prod.ext ((D.isotopy p.2).symm_apply_apply p.1) rfl
@@ -195,10 +195,10 @@ theorem sphereMappingTorusHomeomorph_interior (D : SphereMappingTorusIsotopy)
       (D.isotopy p.val.2 p.val.1, (p.val.2 : AddCircle (1 : ℝ))) := rfl
 
 theorem sphereMappingTorusInterior_isLocalDiffeomorph (D : SphereMappingTorusIsotopy)
-    (hD : ContMDiff SphereMappingTorusSmooth.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => D.isotopy p.2 p.1))
-    (hDi : ContMDiff SphereMappingTorusSmooth.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (D.isotopy p.2).symm p.1)) :
+    (hD : ContMDiff SphereMappingTorusSmooth.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => D.isotopy p.2 p.1))
+    (hDi : ContMDiff SphereMappingTorusSmooth.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (D.isotopy p.2).symm p.1)) :
     let _ := sphereMappingTorusChartedSpace D
-    IsLocalDiffeomorph SphereMappingTorusSmooth.IC SphereMappingTorusSmooth.IC ∞ (sphereMappingTorusInterior D.target) := by
+    IsLocalDiffeomorph SphereMappingTorusSmooth.CollarModel SphereMappingTorusSmooth.CollarModel ∞ (sphereMappingTorusInterior D.target) := by
   let _ := sphereMappingTorusChartedSpace D
   have hfull := DifferentialGeometry.isLocalDiffeomorph_comp
     isLocalDiffeomorph_sphere_prod_circle (D.track hD hDi).isLocalDiffeomorph
@@ -214,7 +214,7 @@ theorem sphereMappingTorusInterior_isLocalDiffeomorph (D : SphereMappingTorusIso
     apply (sphereMappingTorusHomeomorph D).injective
     change sphereMappingTorusHomeomorph D ((sphereMappingTorusHomeomorph D).symm _) = _
     rw [Homeomorph.apply_symm_apply, sphereMappingTorusHomeomorph_interior]
-  change IsLocalDiffeomorph SphereMappingTorusSmooth.IC SphereMappingTorusSmooth.IC ∞ ((sphereMappingTorusDiffeomorph D).symm ∘
+  change IsLocalDiffeomorph SphereMappingTorusSmooth.CollarModel SphereMappingTorusSmooth.CollarModel ∞ ((sphereMappingTorusDiffeomorph D).symm ∘
     (fun p : sphereMappingTorusInteriorDomain =>
       (D.isotopy p.val.2 p.val.1, (p.val.2 : AddCircle (1 : ℝ))))) at h
   rw [heq] at h
@@ -245,18 +245,18 @@ theorem sphereMappingTorus_interior_seam_cover
         rfl
 
 theorem sphereMappingTorus_flatten_smooth_charts (D : SphereMappingTorusIsotopy)
-    (hD : ContMDiff SphereMappingTorusSmooth.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => D.isotopy p.2 p.1))
-    (hDi : ContMDiff SphereMappingTorusSmooth.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (D.isotopy p.2).symm p.1)) :
+    (hD : ContMDiff SphereMappingTorusSmooth.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => D.isotopy p.2 p.1))
+    (hDi : ContMDiff SphereMappingTorusSmooth.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (D.isotopy p.2).symm p.1)) :
     let _ : ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) (SphereMappingTorus D.target) :=
       sphereMappingTorusChartedSpace D.flatten
-    IsManifold SphereMappingTorusSmooth.IC ∞ (SphereMappingTorus D.target) ∧
-      IsLocalDiffeomorph SphereMappingTorusSmooth.IC SphereMappingTorusSmooth.IC ∞ (sphereMappingTorusInterior D.target) ∧
-      IsLocalDiffeomorph SphereMappingTorusSmooth.IC SphereMappingTorusSmooth.IC ∞ (sphereMappingTorusSeam D.target) := by
+    IsManifold SphereMappingTorusSmooth.CollarModel ∞ (SphereMappingTorus D.target) ∧
+      IsLocalDiffeomorph SphereMappingTorusSmooth.CollarModel SphereMappingTorusSmooth.CollarModel ∞ (sphereMappingTorusInterior D.target) ∧
+      IsLocalDiffeomorph SphereMappingTorusSmooth.CollarModel SphereMappingTorusSmooth.CollarModel ∞ (sphereMappingTorusSeam D.target) := by
   let _ : ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) (SphereMappingTorus D.target) :=
     sphereMappingTorusChartedSpace D.flatten
   refine ⟨?_, ?_, sphereMappingTorusSeam_isLocalDiffeomorph D⟩
   · exact DifferentialGeometry.Manifold.Homeomorph.instIsManifoldPullback
-      (I := SphereMappingTorusSmooth.IC) (n := ∞) (sphereMappingTorusHomeomorph D.flatten)
+      (I := SphereMappingTorusSmooth.CollarModel) (n := ∞) (sphereMappingTorusHomeomorph D.flatten)
   · exact sphereMappingTorusInterior_isLocalDiffeomorph D.flatten
       (D.contMDiff_flatten_apply hD) (D.contMDiff_flatten_symm_apply hDi)
 
