@@ -24,7 +24,6 @@ import all Mathlib.Tactic.Ring.Common
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Extinction.Families
 
 open DifferentialGeometry.Analysis.ODE
 

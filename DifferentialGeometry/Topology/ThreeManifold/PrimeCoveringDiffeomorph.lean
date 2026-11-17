@@ -11,4 +11,3 @@ noncomputable section
 
 open Set Function
 open scoped Manifold ContDiff Topology
-

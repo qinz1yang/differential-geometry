@@ -21,7 +21,6 @@ open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Extinction.Families
 
 universe u
 
@@ -128,7 +127,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Extinction.Families
 
 theorem hasCoreCompatibleObservationTower_of_retainedCoreTower_uniformRecordsAbove
     (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)

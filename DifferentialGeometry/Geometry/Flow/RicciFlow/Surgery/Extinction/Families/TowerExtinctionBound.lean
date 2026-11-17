@@ -11,7 +11,6 @@ import all Mathlib.Analysis.Normed.Group.Real
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Extinction.Families
 
 open DifferentialGeometry.Analysis.ODE
 

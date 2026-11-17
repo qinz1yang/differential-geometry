@@ -29,7 +29,7 @@ theorem SmoothDisk.transportedArea_eq_diskArea_pullbackMetric
     (u : SmoothDisk (I := I) (Q := Q)) (G : ℝ → SmoothRiemannianMetric I Q)
     (Φ : ℝ → Q ≃ₘ⟮I, I⟯ Q) (t : ℝ) :
     u.transportedArea G Φ t = diskArea (Diffeomorph.pullbackMetric (G t) (Φ t)) u.map := by
-  rw [SmoothDisk.transportedArea, ← diskArea_comp_diffeomorph (Φ t) (G t) u,
+  rw [SmoothDisk.transportedArea, ← DifferentialGeometry.Geometry.diskArea_pullbackMetricCross (G t) (Φ t) u.map,
     Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
 
 section ParameterPullbackSmoothness

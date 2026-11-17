@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Operator.Gradient.RegularSublevel
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypes
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlowRadius
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWeakEdgeDensity
 
 @[expose] public section

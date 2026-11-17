@@ -271,4 +271,3 @@ theorem has_hyperbolic_atlas_scaleMetric
 
 end DifferentialGeometry.Geometry.Hyperbolic
 end
-

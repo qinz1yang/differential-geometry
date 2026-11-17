@@ -238,4 +238,3 @@ theorem chartGram_sub_le
   rfl
 
 end DifferentialGeometry.CheegerGromovCompactness
-
