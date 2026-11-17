@@ -216,7 +216,7 @@ def wiringSide {n m : ℕ} (kindP : Fin n → ℕ) (cutSide : Fin m → Bool →
   | .inr s, true => ⟨Sum.inr s, (1 : Fin 2)⟩
   | .inr s, false => ⟨Sum.inl (βs s).1, (βs s).2⟩
 
-theorem inl_sigma_injective {n : ℕ} (kindP : Fin n → ℕ) {ε : Type*} {w w' : Σ j, Fin (kindP j)}
+private theorem inl_sigma_injective {n : ℕ} (kindP : Fin n → ℕ) {ε : Type*} {w w' : Σ j, Fin (kindP j)}
     (h : (⟨Sum.inl w.1, w.2⟩ : Σ x : Fin n ⊕ ε, Fin (Sum.elim kindP (fun _ => 2) x)) =
       ⟨Sum.inl w'.1, w'.2⟩) : w = w' := by
   obtain ⟨j, l⟩ := w

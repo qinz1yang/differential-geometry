@@ -105,7 +105,7 @@ theorem history_nonnegative_volume (H : ObservedHistory.{u})
       ht (ObservedHistory.time_le_of_mem_stageDomain H ht) hnext
     exact ⟨hs, hv.trans hvnext⟩
 
-theorem nonnegative_volume_transport {A B : OrientedThreeStage.{u}}
+private theorem nonnegative_volume_transport {A B : OrientedThreeStage.{u}}
     (hAB : A = B) {gA : A.Metric} {gB : B.Metric} (hg : HEq gA gB) {V : ℝ≥0∞}
     (h : (∀ x, 0 ≤ metricScalarAt gA x) ∧
       riemannianVolumeMeasure ThreeModel A.Carrier gA univ ≤ V) :

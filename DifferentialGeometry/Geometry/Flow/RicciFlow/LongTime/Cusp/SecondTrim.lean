@@ -72,7 +72,7 @@ theorem exists_radius_forall_injective_and_immersion_extension_of_smooth_approxi
   exact h r hr hr1 (fun n z => diskExtension (un n) (r • z)) (Eventually.of_forall hv) hinj
     hval hchart hder
 
-theorem noTransverse_of_second_trim_open
+private theorem noTransverse_of_second_trim_open
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
     {O : Opens M} {gO : SmoothRiemannianMetric 𝓘(ℝ, E) O} {Γ : freeLoop O}

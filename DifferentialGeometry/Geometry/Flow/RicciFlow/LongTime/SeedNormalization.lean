@@ -27,7 +27,7 @@ theorem carrier_transfer {n : ℕ} {S : Fin n → OrientedThreeStage.{u}}
   obtain rfl := eq_of_heq hz
   exact Iff.rfl
 
-theorem carrier_transfer2 {n : ℕ} {S : Fin n → OrientedThreeStage.{u}}
+private theorem carrier_transfer2 {n : ℕ} {S : Fin n → OrientedThreeStage.{u}}
     {Pr : ∀ j, (S j).Carrier → (S j).Carrier → Prop} {j j' : Fin n} (h : j = j')
     {z w : (S j).Carrier} {z' w' : (S j').Carrier} (hz : HEq z z') (hw : HEq w w') :
     Pr j z w ↔ Pr j' z' w' := by

@@ -21,18 +21,18 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem mem_lookahead_of_seed {t r s : ℝ} (hr : 2 * r ^ 2 < t) (hlo : t - r ^ 2 ≤ s)
+private theorem mem_lookahead_of_seed {t r s : ℝ} (hr : 2 * r ^ 2 < t) (hlo : t - r ^ 2 ≤ s)
     (hst : s ≤ t) : t ∈ Icc s (2 * s) :=
   ⟨hst, by nlinarith [sq_nonneg r]⟩
 
-theorem nodeR_le_of_lookahead {nr : ℝ → ℝ} {rad s t r ϱ₀ : ℝ}
+private theorem nodeR_le_of_lookahead {nr : ℝ → ℝ} {rad s t r ϱ₀ : ℝ}
     (hcov : ∀ T ∈ Icc s (2 * s), rad ≤ nr T) (ht : t ∈ Icc s (2 * s))
     (hscale : nr t / 100 ≤ r) (hϱ₀ : nr t / 100 ≤ ϱ₀) :
     rad / 100 ≤ nr t / 100 ∧ rad / 100 ≤ r ∧ rad / 100 ≤ ϱ₀ := by
   have h := hcov t ht
   refine ⟨by linarith, by linarith, by linarith⟩
 
-theorem nodeR_le_of_seed {nr : ℝ → ℝ} {rad s t r ϱ₀ : ℝ}
+private theorem nodeR_le_of_seed {nr : ℝ → ℝ} {rad s t r ϱ₀ : ℝ}
     (hcov : ∀ T ∈ Icc s (2 * s), rad ≤ nr T) (hr : 2 * r ^ 2 < t) (hlo : t - r ^ 2 ≤ s)
     (hst : s ≤ t) (hscale : nr t / 100 ≤ r) (hϱ₀ : nr t / 100 ≤ ϱ₀) :
     rad / 100 ≤ nr t / 100 ∧ rad / 100 ≤ r ∧ rad / 100 ≤ ϱ₀ :=
@@ -89,7 +89,7 @@ theorem dyadicLookahead_covers {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0)
   exact hanti (Set.mem_Ici.mpr hT0) (Set.mem_Ici.mpr (blockTime_pos _).le)
     (by linarith [hT.2])
 
-theorem seedGuard_of_test {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0)) {v t ρ r : ℝ}
+private theorem seedGuard_of_test {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0)) {v t ρ r : ℝ}
     (hv : 0 ≤ v) (hvt : v ≤ t) (hρ : 0 < ρ) (hlow : nr v / 100 ≤ ρ) (hup : ρ < r / 100) :
     nr t / 100 ≤ r := by
   have h := hanti (Set.mem_Ici.mpr hv) (Set.mem_Ici.mpr (hv.trans hvt)) hvt

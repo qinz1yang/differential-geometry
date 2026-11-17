@@ -100,7 +100,7 @@ theorem not_riemannianEDistOf_restrictOpen_le_puncturedLine :
   rw [htop, hbase] at hbad
   exact absurd hbad (by simp)
 
-theorem exists_scaling_of_uniform_quad_bound_witness {α : Type*} {Q : ℝ → α → ℝ}
+private theorem exists_scaling_of_uniform_quad_bound_witness {α : Type*} {Q : ℝ → α → ℝ}
     {s₀ T : ℝ} (hT : s₀ < T) (hQ : ∀ s x, 0 ≤ Q s x) :
     ∃ s₁ ∈ Ioo s₀ T, ∃ ell : ℝ → ℝ, (∀ s ∈ Ioo s₁ T, 1 ≤ ell s) ∧
       Filter.Tendsto ell (𝓝[<] T) (𝓝 1) ∧
@@ -110,7 +110,7 @@ theorem exists_scaling_of_uniform_quad_bound_witness {α : Type*} {Q : ℝ → �
       rw [sub_self, abs_zero]
       exact mul_nonneg hε.le (hQ s x)⟩
 
-theorem not_quad_bound_shape_zero :
+private theorem not_quad_bound_shape_zero :
     ¬ (∃ ell : ℝ → ℝ, ∀ s ∈ Ioo (0 : ℝ) 1, (1 : ℝ) ≤ (ell s) ^ 2 * 0) := by
   rintro ⟨ell, h⟩
   have h1 := h (1 / 2) ⟨by norm_num, by norm_num⟩

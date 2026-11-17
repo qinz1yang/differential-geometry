@@ -46,7 +46,7 @@ theorem nominal_time_of_incomingBackwardNeck
     have hle := (backward α).left_nonneg
     linarith
 
-theorem exists_pos_mul_sq_gt {r δ : ℝ} (hδ : 0 < δ) :
+private theorem exists_pos_mul_sq_gt {r δ : ℝ} (hδ : 0 < δ) :
     ∃ ρ : ℝ, 0 < ρ ∧ r < δ ^ 2 * ρ := by
   refine ⟨max (r / δ ^ 2) 0 + 1, by positivity, ?_⟩
   have hmax : r / δ ^ 2 ≤ max (r / δ ^ 2) 0 := le_max_left _ _

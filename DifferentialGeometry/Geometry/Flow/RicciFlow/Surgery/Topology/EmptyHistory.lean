@@ -16,7 +16,7 @@ universe u
 
 namespace OrientedThreeStage
 
-theorem metric_eq_of_isEmpty (P : OrientedThreeStage.{u}) [IsEmpty P.Carrier]
+private theorem metric_eq_of_isEmpty (P : OrientedThreeStage.{u}) [IsEmpty P.Carrier]
     (g h : P.Metric) : g = h :=
   SmoothRiemannianMetric.ext_inner fun x => isEmptyElim x
 

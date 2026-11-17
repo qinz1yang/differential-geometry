@@ -31,7 +31,7 @@ private theorem regularCrossing_iff_of_samePresentation
   cases eq_of_heq R.oldOutput_heq
   rfl
 
-theorem curvature_normSq_eq_of_open_eq
+private theorem curvature_normSq_eq_of_open_eq
     {P : OrientedThreeStage.{u}} {U V : TopologicalSpace.Opens P.Carrier}
     (hUV : U = V) (gU : SmoothRiemannianMetric ThreeModel U)
     (gV : SmoothRiemannianMetric ThreeModel V) (hg : HEq gU gV)

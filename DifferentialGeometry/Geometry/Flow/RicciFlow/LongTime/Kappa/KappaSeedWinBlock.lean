@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem seedWin_of_sameBlock {nr : ℝ → ℝ} {b c : ℕ → ℝ}
+private theorem seedWin_of_sameBlock {nr : ℝ → ℝ} {b c : ℕ → ℝ}
     (hconst : ∀ k w, b k < w → w ≤ b (k + 1) → nr w = c k) {t r : ℝ} {k : ℕ}
     (hleft : b k < t - r ^ 2 / 2) (hright : t ≤ b (k + 1)) (hle : nr t ≤ r) :
     nr (t - r ^ 2 / 2) ≤ r := by
@@ -34,14 +34,14 @@ theorem eventually_seedWin_of_eventually_sameBlock {nr : ℝ → ℝ} {b c : ℕ
   obtain ⟨k, h1, h2⟩ := hn
   exact seedWin_of_sameBlock hconst h1 h2 hl
 
-theorem exists_band {t : ℝ} (ht : (5 / 6 : ℝ) < t) :
+private theorem exists_band {t : ℝ} (ht : (5 / 6 : ℝ) < t) :
     ∃ k : ℕ, (5 / 6 : ℝ) * 3 ^ k < t ∧ t ≤ (5 / 6 : ℝ) * 3 ^ (k + 1) := by
   obtain ⟨k, hk, _⟩ :=
     _root_.DifferentialGeometry.Analysis.exists_geometric_band (a := 5 / 6) (b := 3)
       (by norm_num) (by norm_num) ht
   exact ⟨k, hk⟩
 
-theorem window_band {t r : ℝ} {k : ℕ} (htime : 2 * r ^ 2 < t)
+private theorem window_band {t r : ℝ} {k : ℕ} (htime : 2 * r ^ 2 < t)
     (ht : (5 / 6 : ℝ) * 3 ^ (k + 1) < t) :
     (5 / 6 : ℝ) * 3 ^ (k + 1) < t - r ^ 2 / 2 ∨
       ((5 / 6 : ℝ) * 3 ^ k < t - r ^ 2 / 2 ∧ t - r ^ 2 / 2 ≤ (5 / 6 : ℝ) * 3 ^ (k + 1)) := by

@@ -331,7 +331,7 @@ theorem lateDelta_of_thr (q : CutoffParameters) (hδq : Tendsto q.delta atTop (�
     q.recenterConstant * q.delta t ≤ 1 / 2 ∧ 2 * q.delta t ^ 2 ≤ Cb n :=
   Classical.choose_spec (exists_lateDelta q hδq hCb n) t ht
 
-theorem exists_farRadius_violates {s Cb rprev : ℝ} (hs : 0 < s) (hCb : 0 < Cb)
+private theorem exists_farRadius_violates {s Cb rprev : ℝ} (hs : 0 < s) (hCb : 0 < Cb)
     (hr : 0 < rprev) :
     ∃ r : ℝ, 0 < r ∧ r ≤ rprev ∧ ∀ Q : ℝ, (r ^ 2)⁻¹ ≤ Q → ¬ Q ≤ Cb * s := by
   set r := min rprev (1 / (Cb * s + 1)) with hrdef
@@ -348,7 +348,7 @@ theorem exists_farRadius_violates {s Cb rprev : ℝ} (hs : 0 < s) (hCb : 0 < Cb)
       _ = (Cb * s + 1)⁻¹ := one_div _
   linarith
 
-theorem sub_sq_div_le_sub_div {σ L R : ℝ} (hL : 1 ≤ L) (hR : 0 < R) :
+private theorem sub_sq_div_le_sub_div {σ L R : ℝ} (hL : 1 ≤ L) (hR : 0 < R) :
     σ - L ^ 2 / R ≤ σ - L / R := by
   have h : L / R ≤ L ^ 2 / R := div_le_div_of_nonneg_right (by nlinarith) hR.le
   linarith

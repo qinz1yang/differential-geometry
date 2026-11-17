@@ -91,7 +91,7 @@ theorem budget_construction (β : ℕ → ℕ → ℝ) (hβ : ∀ j ℓ, 0 < β 
   have h2 := hβ j n
   linarith
 
-theorem tendsto_not_budget :
+private theorem tendsto_not_budget :
     ∃ δ β : ℕ → ℝ, (∀ n, 0 < δ n) ∧ (∀ n, 0 < β n) ∧ Tendsto δ atTop (𝓝 0) ∧
       Tendsto β atTop (𝓝 0) ∧ ∀ n, 1 ≤ n → β n < δ n := by
   refine ⟨fun n => (1 / 2 : ℝ) ^ n, fun n => (1 / 4 : ℝ) ^ n, fun n => by positivity,

@@ -26,7 +26,7 @@ theorem adjustmentMap_eventuallyEq_id (Q : Submodule ℝ H) [Q.HasOrthogonalProj
 
 variable {X : Type*}
 
-theorem stage_step_local (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (S : Set H)
+private theorem stage_step_local (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (S : Set H)
     (sel : H → X) (ρ : X → ℝ) (plane : H → Submodule ℝ H)
     (Pst : H → H) (ψ : H → ℝ) {Ξ sg E : ℝ}
     (hΞ : 0 ≤ Ξ) (hsg : 0 < sg) (hE0 : 0 ≤ E) (hE : E ≤ 3 * sg / 10)

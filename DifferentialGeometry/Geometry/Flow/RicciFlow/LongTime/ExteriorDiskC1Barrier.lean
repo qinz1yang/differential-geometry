@@ -178,7 +178,7 @@ theorem exists_C1_barrier_exteriorDiskArea_of_transport
   · filter_upwards [hspan] with s hs hsS
     exact ⟨hsS, hs hsS⟩
 
-theorem lt_barrier_bound_of_estimate {d A t₀ c β D : ℝ}
+private theorem lt_barrier_bound_of_estimate {d A t₀ c β D : ℝ}
     (hd : d ≤ 3 * A / (4 * (t₀ + c)) - 2 * Real.pi + β) (hβ : β < D) :
     d < 3 * A / (4 * (t₀ + c)) - 2 * Real.pi + D := by linarith
 

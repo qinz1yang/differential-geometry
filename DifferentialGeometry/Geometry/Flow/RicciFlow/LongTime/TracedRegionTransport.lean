@@ -53,7 +53,7 @@ end Restrict
 
 section Heq
 
-theorem sectional_heq {P Q : OrientedThreeStage.{u}} {g : P.Metric} {h : Q.Metric}
+private theorem sectional_heq {P Q : OrientedThreeStage.{u}} {g : P.Metric} {h : Q.Metric}
     (hPQ : P = Q) (hgh : HEq g h) {p : P.Carrier} {q : Q.Carrier} (hpq : HEq p q) {c : ℝ} :
     SectionalBoundedBelowAt g p c ↔ SectionalBoundedBelowAt h q c := by
   subst Q

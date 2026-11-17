@@ -206,7 +206,7 @@ theorem chain16_noCtimeCoupling (H : ObservedHistory.{u}) {η C1 C2 : ℝ} (Ctim
     ¬ H.HasSpatialCanonicalTimeControl η C1 C2 Ctime v z :=
   fun h => hbad h.1
 
-theorem chain18_threshold {R x : ℝ} (hR : 0 ≤ R) (h : 8 * R ≤ x) : 4 * R ≤ x := by
+private theorem chain18_threshold {R x : ℝ} (hR : 0 ≤ R) (h : 8 * R ≤ x) : 4 * R ≤ x := by
   linarith
 
 theorem chain19_ceilingTerms (Γ : ClosedBirthConstants) :

@@ -89,7 +89,7 @@ theorem eventually_seedWin_of_rbar {nr : ℝ → ℝ} (hnr1 : ∀ s, 0 ≤ s →
     ∀ᶠ n in atTop, nr (t n - r n ^ 2 / 2) ≤ r n :=
   eventually_seedWin_of_large hnr1 htime (eventually_one_le_of_rbar hrbar hband hlate)
 
-theorem exists_subseq_seedWin_or_eventually_fresh {nr : ℝ → ℝ} {c : ℕ → ℝ}
+private theorem exists_subseq_seedWin_or_eventually_fresh {nr : ℝ → ℝ} {c : ℕ → ℝ}
     (hconst : ∀ k w, (5 / 6 : ℝ) * 3 ^ k < w → w ≤ (5 / 6 : ℝ) * 3 ^ (k + 1) → nr w = c k)
     {t r : ℕ → ℝ} (hlate : Tendsto t atTop atTop) (htime : ∀ n, 2 * r n ^ 2 < t n)
     (hle : ∀ᶠ n in atTop, nr (t n) ≤ r n) :
@@ -138,7 +138,7 @@ theorem seedWin_of_badSeed {Kh : ℕ → ObservedHistory.{u}} (q : CutoffParamet
     (fun n => q.neckRadius_pos _ (t n).2.1) hr hceil hdiv
   exact eventually_seedWin_of_fresh hconst hlate htime hle hfresh
 
-theorem leftShift_window {t r σ σ' R R' L T : ℝ} (hR : 0 < R) (hT : 0 ≤ T)
+private theorem leftShift_window {t r σ σ' R R' L T : ℝ} (hR : 0 < R) (hT : 0 ≤ T)
     (hroom : t - r ^ 2 / 2 ≤ σ - L ^ 2 / R) (hshift : σ - σ' ≤ L ^ 2 / (2 * R))
     (hRR : R / 2 ≤ R') (hL : 4 * T ≤ L ^ 2) :
     t - r ^ 2 / 2 ≤ σ' - T / R' := by
@@ -152,7 +152,7 @@ theorem leftShift_window {t r σ σ' R R' L T : ℝ} (hR : 0 < R) (hT : 0 ≤ T)
   have h3 : L ^ 2 / R / 2 = L ^ 2 / (2 * R) := by ring
   linarith
 
-theorem leftShift_radii {r R R' : ℕ → ℝ} (hR : ∀ n, 0 < R n) (hRR : ∀ n, R n / 2 ≤ R' n)
+private theorem leftShift_radii {r R R' : ℕ → ℝ} (hR : ∀ n, 0 < R n) (hRR : ∀ n, R n / 2 ≤ R' n)
     (hradii : Tendsto (fun n => r n / 200 * Real.sqrt (R n)) atTop atTop) :
     Tendsto (fun n => r n / 200 * Real.sqrt (R' n)) atTop atTop := by
   refine tendsto_atTop_mono' atTop ?_ (hradii.atTop_div_const (by norm_num : (0 : ℝ) < 2))

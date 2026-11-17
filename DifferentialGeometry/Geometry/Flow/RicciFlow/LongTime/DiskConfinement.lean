@@ -18,7 +18,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [CompleteSpace E]
   {X : Type*} [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℝ, E) ∞ X]
 
-theorem confined_of_neck_bands_of_intrinsic_radius_bound (g' : SmoothRiemannianMetric 𝓘(ℝ, E) X)
+private theorem confined_of_neck_bands_of_intrinsic_radius_bound (g' : SmoothRiemannianMetric 𝓘(ℝ, E) X)
     {v : C(closedDisk, X)} (hv : DiskSmoothInterior (E := E) v)
     (hIMS05 : ∀ (z₀ : ℂ) (r : ℝ), z₀ ∈ Metric.ball (0 : ℂ) 1 → 0 < r →
       IsCompact {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧
@@ -42,7 +42,7 @@ theorem confined_of_neck_bands_of_intrinsic_radius_bound (g' : SmoothRiemannianM
     MinimalSurface.not_mem_middle_sphere_of_stability_bound g' hv (hN b) (hZ b) (hcl b) (hdz b) (hR b)
       (DifferentialGeometry.RicciFlow.LongTime.diskTrace_not_mem_of_weakTrace htr (hγband b)) hIMS05
 
-theorem confined_of_neck_bands_of_scaled_metric_and_intrinsic_radius_bound (g : SmoothRiemannianMetric 𝓘(ℝ, E) X) (c : ℝ) (hc : 0 < c)
+private theorem confined_of_neck_bands_of_scaled_metric_and_intrinsic_radius_bound (g : SmoothRiemannianMetric 𝓘(ℝ, E) X) (c : ℝ) (hc : 0 < c)
     {v : C(closedDisk, X)} (hv : DiskSmoothInterior (E := E) v)
     (hg : ∀ σ : ℝ, 0 < σ → ∀ (z₀ : ℂ) (r : ℝ), z₀ ∈ Metric.ball (0 : ℂ) 1 → 0 < r →
       IsCompact {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧

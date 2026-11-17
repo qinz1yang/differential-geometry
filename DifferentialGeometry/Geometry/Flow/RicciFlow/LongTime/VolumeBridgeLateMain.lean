@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem vol_transport {A B : OrientedThreeStage.{u}} (h : A = B) {m1 : A.Metric}
+private theorem vol_transport {A B : OrientedThreeStage.{u}} (h : A = B) {m1 : A.Metric}
     {m2 : B.Metric} (hm : HEq m1 m2) :
     riemannianVolumeMeasure ThreeModel A.Carrier m1 univ =
       riemannianVolumeMeasure ThreeModel B.Carrier m2 univ := by

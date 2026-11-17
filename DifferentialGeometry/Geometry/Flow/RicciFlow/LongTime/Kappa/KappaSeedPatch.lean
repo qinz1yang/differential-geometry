@@ -191,7 +191,7 @@ theorem isParabolicallyRmControlledBall_of_seed {H : ObservedHistory.{u}}
   exact ⟨A.restrictFirst le_rfl (H.activeStage_mono hat),
     hA.restrictFirst A hr.le hrr le_rfl hat⟩
 
-theorem exp_nine_quarters_lt_ten : Real.exp (9 / 4) < 10 := by
+private theorem exp_nine_quarters_lt_ten : Real.exp (9 / 4) < 10 := by
   have h1 : Real.exp (9 / 4) ^ 4 = Real.exp 1 ^ 9 := by
     rw [← Real.exp_nat_mul, ← Real.exp_nat_mul]
     norm_num

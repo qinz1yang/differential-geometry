@@ -26,7 +26,7 @@ theorem s16d_opens_heq {P P' : OrientedThreeStage.{u}} (h : P' = P) {O' : Opens 
   subst h
   exact heq_of_eq (Opens.ext (Set.ext fun q => hmem q))
 
-theorem s16d_val_heq {P P' : OrientedThreeStage.{u}} (h : P' = P) {O' : Opens P'.Carrier}
+private theorem s16d_val_heq {P P' : OrientedThreeStage.{u}} (h : P' = P) {O' : Opens P'.Carrier}
     {O : Opens P.Carrier} (hO : HEq O' O) {x' : O'} {x : O} (hx : HEq x' x) :
     HEq x'.val x.val := by
   subst h
@@ -34,14 +34,14 @@ theorem s16d_val_heq {P P' : OrientedThreeStage.{u}} (h : P' = P) {O' : Opens P'
   cases eq_of_heq hx
   rfl
 
-theorem s16d_subtype_heq {P P' : OrientedThreeStage.{u}} (h : P' = P) {O' : Opens P'.Carrier}
+private theorem s16d_subtype_heq {P P' : OrientedThreeStage.{u}} (h : P' = P) {O' : Opens P'.Carrier}
     {O : Opens P.Carrier} (hO : HEq O' O) {x' : O'} {x : O} (hx : HEq x'.val x.val) :
     HEq x' x := by
   subst h
   cases eq_of_heq hO
   exact heq_of_eq (Subtype.ext (eq_of_heq hx))
 
-theorem s16d_localPull_heq {P P' Q Q' : OrientedThreeStage.{u}} (hP : P' = P) (hQ : Q' = Q)
+private theorem s16d_localPull_heq {P P' Q Q' : OrientedThreeStage.{u}} (hP : P' = P) (hQ : Q' = Q)
     {O' : Opens P'.Carrier} {O : Opens P.Carrier} (hO : HEq O' O)
     {T' : Opens Q'.Carrier} {T : Opens Q.Carrier} (hT : HEq T' T)
     {m' : SmoothRiemannianMetric ThreeModel T'} {m : SmoothRiemannianMetric ThreeModel T}

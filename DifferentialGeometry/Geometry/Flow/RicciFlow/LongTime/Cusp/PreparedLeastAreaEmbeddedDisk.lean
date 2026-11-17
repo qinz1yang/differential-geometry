@@ -118,7 +118,7 @@ variable (hR14 : ∀ {M M' : Type}
 
 include hspine hR10 hcaps hR11 hR14
 
-theorem flatDisk_injective_of_tower (g : SmoothRiemannianMetric 𝓘(ℝ, Euclidean3) Euclidean3)
+private theorem flatDisk_injective_of_tower (g : SmoothRiemannianMetric 𝓘(ℝ, Euclidean3) Euclidean3)
     (Γ : freeLoop Euclidean3) (hf : IsMorreyDisk g Γ flatDisk) :
     Function.Injective flatDisk :=
   Geometry.prepared_least_area_embedded (E := Euclidean3) (M := Euclidean3) (g := g) (Γ := Γ)

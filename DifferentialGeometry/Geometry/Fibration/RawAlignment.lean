@@ -26,7 +26,7 @@ section RealLine
 
 variable (Y : Type*) [MetricSpace Y]
 
-theorem realProdFinOneIsometry_apply_fst (z : WithLp 2 (ℝ × Y)) :
+private theorem realProdFinOneIsometry_apply_fst (z : WithLp 2 (ℝ × Y)) :
     (realProdFinOneIsometry Y z).fst = EuclideanSpace.single 0 z.fst := rfl
 
 end RealLine

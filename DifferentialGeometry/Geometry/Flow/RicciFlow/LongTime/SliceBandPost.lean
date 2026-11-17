@@ -47,7 +47,7 @@ theorem inner_eq_of_heq_homeo {A X : OrientedThreeStage.{u}} (h : X = A) {gX : X
   rw [eq_of_heq hg]
   rfl
 
-theorem scaleMetric_heq {A X : OrientedThreeStage.{u}} (h : X = A) {gX : X.Metric}
+private theorem scaleMetric_heq {A X : OrientedThreeStage.{u}} (h : X = A) {gX : X.Metric}
     {gA : A.Metric} (hg : HEq gX gA) (c : ℝ) (hc : 0 < c) :
     HEq (scaleMetric c hc gX) (scaleMetric c hc gA) := by
   subst h

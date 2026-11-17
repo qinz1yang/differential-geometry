@@ -54,7 +54,7 @@ private theorem mulVanish_deriv {f A : Real -> Real} {A' : Real} {s : Set Real} 
   DifferentialGeometry.hasDerivWithinAt_mul_of_eq_zero hf hA hA0
 
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-theorem vecCurve_deriv
+private theorem vecCurve_deriv
     (g : Real -> SmoothRiemannianMetric I M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (V : Real -> TangentSpace I x) (a : Idx -> Real)
@@ -105,7 +105,7 @@ section Curvature
 variable {Idx : Type*} [Fintype Idx] {x : M}
 
 omit [SigmaCompactSpace M] in
-theorem rmVec_deriv
+private theorem rmVec_deriv
     (g : Real -> SmoothRiemannianMetric I M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (X Y Z : TangentSpace I x) (rhs : Idx -> Real)

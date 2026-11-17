@@ -23,7 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [hNonempty : Nonempty M] [SigmaCompactSpace M]
   {D : RealTimeInterval} {a b : ℝ}
 
-theorem exists_not_slope_bound_data :
+private theorem exists_not_slope_bound_data :
     ∀ {S : ℝ → ℝ} {a : ℝ}, S a = 0 →
       ¬ (∀ t ∈ Ico a (a + 1), ∀ ε > 0, ∃ δ > 0,
           ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ a + 1 →

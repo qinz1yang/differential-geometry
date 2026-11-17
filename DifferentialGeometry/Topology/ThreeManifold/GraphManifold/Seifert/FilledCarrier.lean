@@ -427,7 +427,7 @@ theorem filledFunction_regular {ζ : ℂ} (hz : filledFunction ζ = 0) :
     simp only [sqDist, sub_zero]
     nlinarith
 
-theorem comp_mul_ne_zero {L : ℂ →L[ℝ] ℝ} (hL : L ≠ 0) {d : ℂ} (hd : d ≠ 0) :
+private theorem comp_mul_ne_zero {L : ℂ →L[ℝ] ℝ} (hL : L ≠ 0) {d : ℂ} (hd : d ≠ 0) :
     L.comp (((1 : ℂ →L[ℂ] ℂ).smulRight d).restrictScalars ℝ) ≠ 0 := by
   intro h
   apply hL

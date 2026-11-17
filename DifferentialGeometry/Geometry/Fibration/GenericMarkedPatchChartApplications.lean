@@ -120,7 +120,7 @@ theorem horizontal_line_graph_eq_at (c : ℝ) :
     change ((c : ℂ) + Complex.I + ((t : ℂ) + 0)).im = 1
     simp [im_eq_zero_of_mem_realAxis t.property]
 
-theorem re_lower_bound_realAxis : ∀ v' ∈ realAxis, 1 * ‖v'‖ ≤ ‖Complex.reCLM v'‖ := by
+private theorem re_lower_bound_realAxis : ∀ v' ∈ realAxis, 1 * ‖v'‖ ≤ ‖Complex.reCLM v'‖ := by
   intro v' hv'
   have h0 := im_eq_zero_of_mem_realAxis hv'
   have hv : v' = (v'.re : ℂ) := by apply Complex.ext <;> simp [h0]

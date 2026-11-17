@@ -35,7 +35,7 @@ theorem BackwardPointTrace.point_heq {H : ObservedHistory.{u}}
   subst h
   rfl
 
-theorem six_lt_of_nominal_scale {n : ℕ} (hn : 2 ≤ n) {Q s : ℝ}
+private theorem six_lt_of_nominal_scale {n : ℕ} (hn : 2 ≤ n) {Q s : ℝ}
     (h : ((n : ℝ) + 1) * max ((n : ℝ) + 1) Q ≤ s) : 6 < s := by
   have hn' : (3 : ℝ) ≤ (n : ℝ) + 1 := by
     have : (2 : ℝ) ≤ n := by exact_mod_cast hn
@@ -57,7 +57,7 @@ theorem six_lt_rescaled_scale {n : ℕ} (hn : 2 ≤ n) {c Q s : ℝ} (hc : 0 < c
       _ ≤ c * s := this
   nlinarith
 
-theorem eventually_six_lt_scale {ι : ℕ → Type*} {sc : ∀ n, ι n → ℝ} {Q : ℕ → ℝ}
+private theorem eventually_six_lt_scale {ι : ℕ → Type*} {sc : ∀ n, ι n → ℝ} {Q : ℕ → ℝ}
     (h : ∀ n (j : ι n), ((n : ℝ) + 1) * max ((n : ℝ) + 1) (Q n) ≤ sc n j) :
     ∀ᶠ n in atTop, ∀ j : ι n, 6 < sc n j := by
   filter_upwards [eventually_ge_atTop 2] with n hn j

@@ -24,7 +24,7 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-theorem div_sqrt_le_inv_sqrt {c Ry Rp : ℝ} (hc : 0 < c) (hRy : 0 < Ry) (hRp : 0 < Rp)
+private theorem div_sqrt_le_inv_sqrt {c Ry Rp : ℝ} (hc : 0 < c) (hRy : 0 < Ry) (hRp : 0 < Rp)
     (h : c ^ 2 * Rp ≤ Ry) : c / Real.sqrt Ry ≤ (Real.sqrt Rp)⁻¹ := by
   have hsy : 0 < Real.sqrt Ry := Real.sqrt_pos.mpr hRy
   have hsp : 0 < Real.sqrt Rp := Real.sqrt_pos.mpr hRp

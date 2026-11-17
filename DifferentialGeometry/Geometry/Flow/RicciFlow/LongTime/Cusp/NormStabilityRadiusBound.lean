@@ -31,7 +31,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {X : Type*} [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℝ, E) ∞ X] [T2Space X]
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ X] [T2Space X] in
-theorem injective_mfderiv_diskExtension_comp_val {U : TopologicalSpace.Opens X}
+private theorem injective_mfderiv_diskExtension_comp_val {U : TopologicalSpace.Opens X}
     {q : C(closedDisk, U)} {Q : ℂ → U} (hQ : SmoothDiskExtension (E := E) q Q) {z : ℂ}
     (hz : z ∈ Metric.ball (0 : ℂ) 1)
     (hinj : Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) Q z)) :

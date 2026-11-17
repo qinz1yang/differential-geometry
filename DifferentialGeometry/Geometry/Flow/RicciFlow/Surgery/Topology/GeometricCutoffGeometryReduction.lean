@@ -23,19 +23,19 @@ namespace CutCapTopology
 variable {M Q D N : Type*} [TopologicalSpace M] [TopologicalSpace Q] [TopologicalSpace D]
   [TopologicalSpace N]
 
-theorem iUnion_range_cap_eq_empty (E : CutCapTopology M Q D N) [IsEmpty E.tubes.Index] :
+private theorem iUnion_range_cap_eq_empty (E : CutCapTopology M Q D N) [IsEmpty E.tubes.Index] :
     (⋃ b : E.tubes.Boundary, Set.range (E.capping.cap b)) = ∅ := by
   ext x
   simp only [Set.mem_iUnion, Set.mem_empty_iff_false, iff_false, not_exists]
   exact fun b => isEmptyElim b.1
 
-theorem range_coreInclusion_eq_univ (E : CutCapTopology M Q D N) [IsEmpty E.tubes.Index] :
+private theorem range_coreInclusion_eq_univ (E : CutCapTopology M Q D N) [IsEmpty E.tubes.Index] :
     Set.range E.capping.coreInclusion = Set.univ := by
   have h := E.capping.exhaustive
   rw [iUnion_range_cap_eq_empty E, Set.union_empty] at h
   exact h
 
-theorem exists_notMem_retainedCore (E : CutCapTopology M Q D N) [IsEmpty E.tubes.Index] :
+private theorem exists_notMem_retainedCore (E : CutCapTopology M Q D N) [IsEmpty E.tubes.Index] :
     ∃ x : E.tubes.core, x ∉ E.retainedCore := by
   rcases E.nontrivial with h | h
   · exact isEmptyElim h.some
@@ -97,7 +97,7 @@ theorem canonicalNominalRadius_sq {ι : Type*} {s : ι → ℝ} (hpos : ∀ a, 0
       Real.sq_sqrt (le_of_lt (inv_pos.2 (hpos a)))]
   rw [hsq, inv_inv]
 
-theorem scale_const_of_scale_eq_shape {ι : Type*} {s : ι → ℝ} {r : Nonempty ι → ℝ}
+private theorem scale_const_of_scale_eq_shape {ι : Type*} {s : ι → ℝ} {r : Nonempty ι → ℝ}
     (h : ∀ α, s α = ((r ⟨α⟩) ^ 2)⁻¹) : ∀ α β, s α = s β := by
   intro α β
   have hp : (⟨α⟩ : Nonempty ι) = ⟨β⟩ := Subsingleton.elim _ _

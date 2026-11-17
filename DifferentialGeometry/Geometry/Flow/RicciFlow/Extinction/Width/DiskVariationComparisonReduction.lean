@@ -25,7 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [hBoundary : I.Boundaryless] [hSigma : SigmaCompactSpace Q]
 
 omit hT2 hCompact hBoundary hSigma in
-theorem not_forall_slope_ge_sub_of_lower_contact :
+private theorem not_forall_slope_ge_sub_of_lower_contact :
     ¬ (∀ (F L : ℝ → ℝ) (t₀ variation a b : ℝ), t₀ ∈ Ico a b →
       HasDerivWithinAt F variation (Icc a b) t₀ → (∀ t ∈ Icc a b, L t ≤ F t) →
       L t₀ = F t₀ → ∀ epsilon > 0, ∃ delta > 0, ∀ h ∈ Ioo (0 : ℝ) delta,

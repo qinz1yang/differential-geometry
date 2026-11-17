@@ -93,7 +93,7 @@ private theorem tensor0S_pullback_hasDerivWithinAt_laplacian
     rw [add_apply]
     rfl
 
-theorem hamilton_test_jet_realization_pullback
+private theorem hamilton_test_jet_realization_pullback
     (g : SmoothRiemannianMetric I M) (x : M) (clock : HarnackClock)
     (Ric : Tensor0SSpace 2 I x)
     (U₀ : HamiltonHarnackTwoForm (TangentSpace I x))
@@ -204,7 +204,7 @@ private theorem tensor0S_pullback_joint_contMDiffOn
   have h := hA'.contMDiffOn.multilinear_bundle_comp (fun _ => hφ)
   exact h
 
-theorem exists_hamilton_test_jets_in_fixed_bundle
+private theorem exists_hamilton_test_jets_in_fixed_bundle
     (gSource : RiemannianMetric (TangentSpace I : M → Type _))
     (g : SmoothRiemannianMetric I M) (x : M) (clock : HarnackClock)
     (Ric : Tensor0SSpace 2 I x)

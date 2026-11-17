@@ -28,7 +28,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [CompleteSpace E]
   {X : Type*} [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℝ, E) ∞ X] [T2Space X]
 
-theorem confined_of_neck_bands (g : SmoothRiemannianMetric 𝓘(ℝ, E) X)
+private theorem confined_of_neck_bands (g : SmoothRiemannianMetric 𝓘(ℝ, E) X)
     {U : TopologicalSpace.Opens X} (G : SmoothRiemannianMetric 𝓘(ℝ, E) U)
     {γU : freeLoop U} {q : C(closedDisk, U)} (hMor : IsMorreyDisk G γU q)
     (hloc : ∀ z : closedDisk, ∀ᶠ y : U in 𝓝 (q z), G.inner y = (g.restrictOpen U).inner y)
@@ -63,7 +63,7 @@ theorem confined_of_neck_bands (g : SmoothRiemannianMetric 𝓘(ℝ, E) X)
       (diskTrace_not_mem_of_weakTrace htr (hγband b)) h)
     hUs hV hUV hsep hUK hγ htr
 
-theorem hconf_of_neck_bands (g : SmoothRiemannianMetric 𝓘(ℝ, E) X) (γ : freeLoop X)
+private theorem hconf_of_neck_bands (g : SmoothRiemannianMetric 𝓘(ℝ, E) X) (γ : freeLoop X)
     (W : Set X)
     (hlamP : ∀ (U : TopologicalSpace.Opens X) (G : SmoothRiemannianMetric 𝓘(ℝ, E) U)
       (γU : freeLoop U) (q : C(closedDisk, U)),

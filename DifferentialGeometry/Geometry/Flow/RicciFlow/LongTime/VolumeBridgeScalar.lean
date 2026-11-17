@@ -12,7 +12,7 @@ open DifferentialGeometry.RicciFlow.LongTime
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem lower_transport {A B : OrientedThreeStage.{u}} (hAB : A = B) {mA : A.Metric}
+private theorem lower_transport {A B : OrientedThreeStage.{u}} (hAB : A = B) {mA : A.Metric}
     {mB : B.Metric} (hm : HEq mA mB) {r : ℝ}
     (h : ∀ x : A.Carrier, r ≤ metricScalarAt mA x) : ∀ x : B.Carrier, r ≤ metricScalarAt mB x := by
   subst hAB

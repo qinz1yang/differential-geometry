@@ -67,7 +67,7 @@ theorem thr_le {c σ T₁ BR : ℝ} (hc : 0 < c) (hσ1 : 1 ≤ σ) (hk2 : 2 * T�
   rw [div_le_iff₀ hc]
   nlinarith [mul_nonneg (show (0 : ℝ) ≤ σ / 2 - BR by linarith) hc.le]
 
-theorem inv_sq_le {nom S ε ρ : ℝ} (hn : 0 < nom) (hS : 0 < S) (hρ : 0 < ρ)
+private theorem inv_sq_le {nom S ε ρ : ℝ} (hn : 0 < nom) (hS : 0 < S) (hρ : 0 < ρ)
     (hB1 : 1 ≤ 2 * nom ^ 2 * S) (hnε : nom ≤ ε * ρ) : (ρ ^ 2)⁻¹ ≤ 2 * ε ^ 2 * S := by
   have h2 : nom ^ 2 ≤ (ε * ρ) ^ 2 := pow_le_pow_left₀ hn.le hnε 2
   have h3 := mul_le_mul_of_nonneg_right h2 (by positivity : (0 : ℝ) ≤ 2 * S)
@@ -88,13 +88,13 @@ theorem age_le {c S nom t τ : ℝ} (hc : 0 < c) (hS : 0 < S) (hn : 0 < nom)
   refine le_of_mul_le_mul_right ?_ (by positivity : (0 : ℝ) < 2 * S)
   nlinarith
 
-theorem nom_lt {nom d r r₀ : ℝ} (hs : nom < d ^ 2 * r) (hd0 : 0 < d) (hd1 : d < 1)
+private theorem nom_lt {nom d r r₀ : ℝ} (hs : nom < d ^ 2 * r) (hd0 : 0 < d) (hd1 : d < 1)
     (hr : 0 < r) (hra : r ≤ r₀) : nom < r₀ := by
   have hdd : d ^ 2 < 1 := by nlinarith
   have : d ^ 2 * r ≤ r := by nlinarith
   linarith
 
-theorem false_of_le_mul_lt_two_mul_le {cc c S X R Q ε : ℝ} (hc : 0 < c) (hS : 0 < S) (hcws : cc * (c * S) ≤ X)
+private theorem false_of_le_mul_lt_two_mul_le {cc c S X R Q ε : ℝ} (hc : 0 < c) (hS : 0 < S) (hcws : cc * (c * S) ≤ X)
     (hX : X < 2 * R) (hR : R ≤ c * Q) (hQS : Q ≤ 2 * ε ^ 2 * S) (hεcc : 4 * ε ^ 2 ≤ cc) :
     False := by
   have h1 := mul_le_mul_of_nonneg_right hεcc hS.le

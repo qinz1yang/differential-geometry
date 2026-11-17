@@ -22,7 +22,7 @@ section SameCap
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p q : CutoffParameters}
 
-theorem s17_sign_mem (c : Bool) : (if c then (1 : ℝ) else -1) ∈ Icc (-2 : ℝ) 2 := by
+private theorem s17_sign_mem (c : Bool) : (if c then (1 : ℝ) else -1) ∈ Icc (-2 : ℝ) 2 := by
   cases c <;> norm_num
 
 theorem s17_static_center_eq (R : GeometricCutoffRecord H i p)

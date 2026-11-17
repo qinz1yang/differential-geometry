@@ -29,7 +29,7 @@ theorem thetaCap_lt_one (n : ℕ) : 1 - 1 / ((n : ℝ) + 2) < 1 := by
   have : (0 : ℝ) < 1 / ((n : ℝ) + 2) := by positivity
   linarith
 
-theorem theta0_le_thetaCap {θ₀ : ℝ} (h : θ₀ ≤ 1 / 2) (n : ℕ) :
+private theorem theta0_le_thetaCap {θ₀ : ℝ} (h : θ₀ ≤ 1 / 2) (n : ℕ) :
     θ₀ ≤ 1 - 1 / ((n : ℝ) + 2) :=
   h.trans (half_le_thetaCap n)
 

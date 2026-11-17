@@ -26,7 +26,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] interiorCharted interiorManifold
 
-theorem chartPiece_univ :
+private theorem chartPiece_univ :
     ∃ (κ : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2))
       (φ : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2))
       (O' : Set (EuclideanSpace ℝ (Fin 2))), ContDiff ℝ ∞ κ ∧ IsOpen O' ∧
@@ -39,7 +39,7 @@ theorem chartPiece_univ :
     (σ := id) contDiff_id IsEmbedding.id
     (by rw [fderiv_id]; exact fun _ _ h => h) isOpen_univ (by simp)
 
-theorem chartedBase_univ :
+private theorem chartedBase_univ :
     ∃ _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) ↥(univ : Set (EuclideanSpace ℝ (Fin 2))),
       IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) ∞ ↥(univ : Set (EuclideanSpace ℝ (Fin 2))) ∧
       ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) ∞

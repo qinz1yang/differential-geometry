@@ -19,7 +19,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem isClosed_marker_union {X ι : Type*} [TopologicalSpace X] {I : Set ι}
+private theorem isClosed_marker_union {X ι : Type*} [TopologicalSpace X] {I : Set ι}
     (hI : I.Finite) {M V P : Set X} (hM : IsClosed M) (hV : IsClosed V) {m w : ι → X → ℝ}
     {R : ι → ℝ} {c : ℝ} (hm : ∀ i ∈ I, ContinuousOn (m i) M) (hw : ∀ i ∈ I, ContinuousOn (w i) M)
     (hbase : ∀ x ∈ P, x ∈ M ∧ x ∈ V ∧ ∃ i ∈ I, m i x = R i ∧ |w i x| < c * R i)
@@ -49,7 +49,7 @@ theorem isClosed_marker_union {X ι : Type*} [TopologicalSpace X] {I : Set ι}
   rw [hset]
   exact (h1.inter h2).inter hV
 
-theorem isCompact_marker_union {X ι : Type*} [TopologicalSpace X] {I : Set ι}
+private theorem isCompact_marker_union {X ι : Type*} [TopologicalSpace X] {I : Set ι}
     (hI : I.Finite) {M V P : Set X} (hMc : IsCompact M) (hM : IsClosed M) (hV : IsClosed V)
     {m w : ι → X → ℝ} {R : ι → ℝ} {c : ℝ} (hm : ∀ i ∈ I, ContinuousOn (m i) M)
     (hw : ∀ i ∈ I, ContinuousOn (w i) M)

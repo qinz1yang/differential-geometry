@@ -45,7 +45,7 @@ local instance instMetricCSC_GAF4n
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem stage_small_marker_near_block {κ : Type*} [Fintype κ] {A M : Type*}
+private theorem stage_small_marker_near_block {κ : Type*} [Fintype κ] {A M : Type*}
     (v : A → BlockSpace (fun _ : κ => ℝ²) →L[ℝ] ℝ) (R : A → ℝ) (hR : ∀ a, 0 < R a) (ρ : M → ℝ)
     (hρ : ∀ p, 0 < ρ p) (ζ : A → M → ℝ) (hζ0 : ∀ a p, 0 ≤ ζ a p)
     (F : M → BlockSpace (fun _ : κ => ℝ²)) (hvF : ∀ a p, v a (F p) = R a * ζ a p)

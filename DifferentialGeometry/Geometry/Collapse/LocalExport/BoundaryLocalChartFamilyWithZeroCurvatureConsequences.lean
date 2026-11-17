@@ -78,7 +78,7 @@ end Abstract
 
 attribute [local instance] interiorCharted interiorManifold
 
-theorem boundary_cover_regions {Y : Type} (D : Y → ℝ≥0∞) :
+private theorem boundary_cover_regions {Y : Type} (D : Y → ℝ≥0∞) :
     {x | ENNReal.ofReal 35 ≤ D x} ⊆ {x | ENNReal.ofReal 10 < D x} := fun _ hx =>
   lt_of_lt_of_le ((ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr (by norm_num)) hx
 

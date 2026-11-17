@@ -20,7 +20,7 @@ open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem guard_le_of_start_bound {q Q Rz s c t cg : ℝ} (hq : 0 < q) (hqQ : q ≤ Q)
+private theorem guard_le_of_start_bound {q Q Rz s c t cg : ℝ} (hq : 0 < q) (hqQ : q ≤ Q)
     (hRz : Rz ≤ 2 * Q) (hct : c ≤ t) (hcs : c ≤ s) (hcg : 2 * Q * (s - c) ≤ cg) :
     (s - t) * max q Rz ≤ cg := by
   have hM0 : 0 ≤ max q Rz := hq.le.trans (le_max_left _ _)
@@ -31,13 +31,13 @@ theorem guard_le_of_start_bound {q Q Rz s c t cg : ℝ} (hq : 0 < q) (hqQ : q �
     _ = 2 * Q * (s - c) := by ring
     _ ≤ cg := hcg
 
-theorem window_budget {s θ Q A cg : ℝ} (hQ : 0 < Q) (h : 2 * (A * θ) ≤ cg) :
+private theorem window_budget {s θ Q A cg : ℝ} (hQ : 0 < Q) (h : 2 * (A * θ) ≤ cg) :
     2 * (A * Q) * (s - (s - θ / Q)) ≤ cg := by
   have heq : 2 * (A * Q) * (s - (s - θ / Q)) = 2 * (A * θ) := by field_simp; ring
   rw [heq]
   exact h
 
-theorem window_budget_one {s θ Q cg : ℝ} (hQ : 0 < Q) (h : 2 * θ ≤ cg) :
+private theorem window_budget_one {s θ Q cg : ℝ} (hQ : 0 < Q) (h : 2 * θ ≤ cg) :
     2 * Q * (s - (s - θ / Q)) ≤ cg := by
   have heq : 2 * Q * (s - (s - θ / Q)) = 2 * θ := by field_simp; ring
   rw [heq]

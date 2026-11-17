@@ -116,7 +116,7 @@ theorem exists_wholeCap_metric_domination (A : ℝ) (hA : 0 < A) :
     2 * (StandardCap.metric.restrictOpen (insertionBall δ⁻¹)).inner q u u
   linarith
 
-theorem ofReal_sqrt_inv_pow_three_eq_ofReal_rpow_neg_three_halves (Q : ℝ) (hQ : 0 < Q) :
+private theorem ofReal_sqrt_inv_pow_three_eq_ofReal_rpow_neg_three_halves (Q : ℝ) (hQ : 0 < Q) :
     ENNReal.ofReal (Real.sqrt Q⁻¹) ^ 3 = ENNReal.ofReal (Q ^ (-3 / 2 : ℝ)) := by
   rw [← ENNReal.ofReal_pow (Real.sqrt_nonneg _) 3]
   congr 1

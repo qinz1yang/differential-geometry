@@ -42,7 +42,7 @@ theorem ureBlockKappa_pos (A : ℝ) : 0 < ureBlockKappa A := by
   unfold ureBlockKappa
   positivity
 
-theorem sqrt_three_quarters_mul (r : ℝ) :
+private theorem sqrt_three_quarters_mul (r : ℝ) :
     Real.sqrt (3 / 4) * r = Real.sqrt 3 * r / 2 := by
   have h4 : Real.sqrt 4 = 2 := by
     rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]

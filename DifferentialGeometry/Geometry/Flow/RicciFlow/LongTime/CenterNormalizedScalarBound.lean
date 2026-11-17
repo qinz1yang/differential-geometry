@@ -26,13 +26,13 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem div_Rc_le {R Rc x : ℝ} (hR : 0 < R) (h : R / 2 < Rc) (hx : 0 ≤ x) :
+private theorem div_Rc_le {R Rc x : ℝ} (hR : 0 < R) (h : R / 2 < Rc) (hx : 0 ≤ x) :
     x / Rc ≤ 2 * x / R := by
   have hRc : 0 < Rc := by linarith
   rw [div_le_div_iff₀ hRc hR]
   nlinarith
 
-theorem ofReal_div_sqrt_Rc_le {R Rc x : ℝ} (hR : 0 < R) (h : R / 2 < Rc) (hx : 0 ≤ x) :
+private theorem ofReal_div_sqrt_Rc_le {R Rc x : ℝ} (hR : 0 < R) (h : R / 2 < Rc) (hx : 0 ≤ x) :
     ENNReal.ofReal (x / Real.sqrt Rc) ≤ ENNReal.ofReal (2 * x / Real.sqrt R) := by
   have hRc : 0 < Rc := by linarith
   refine ENNReal.ofReal_le_ofReal ?_
@@ -42,7 +42,7 @@ theorem ofReal_div_sqrt_Rc_le {R Rc x : ℝ} (hR : 0 < R) (h : R / 2 < Rc) (hx :
   rw [div_le_div_iff₀ (Real.sqrt_pos.2 hRc) (Real.sqrt_pos.2 hR)]
   nlinarith [Real.sqrt_nonneg R]
 
-theorem ne_top_of_comp_gate {dt ds : ℝ≥0∞} {u v w : ℝ} (hcomp : dt ≤ ds + ENNReal.ofReal u)
+private theorem ne_top_of_comp_gate {dt ds : ℝ≥0∞} {u v w : ℝ} (hcomp : dt ≤ ds + ENNReal.ofReal u)
     (hgate : ds + ENNReal.ofReal v ≤ ENNReal.ofReal w) : dt ≠ ⊤ := by
   have hds : ds ≠ ⊤ := fun h => by
     rw [h, top_add] at hgate

@@ -413,7 +413,7 @@ theorem sphere_arcBase_end (j : Fin 2) (e : Bool) :
       circCorner (sphereHandleCorner (finTwoEquiv.symm e) (e != finTwoEquiv j)) (0, 0) := by
   rw [sphere_corner_eq_arcBase, sphere_arcEnd_label, Equiv.apply_symm_apply]
 
-theorem iUnion_fin_zero {α : Type*} (P : Fin 0 → Prop) (s : Fin 0 → Set α) :
+private theorem iUnion_fin_zero {α : Type*} (P : Fin 0 → Prop) (s : Fin 0 → Set α) :
     (⋃ (j : Fin 0) (_ : P j), s j) = ∅ :=
   iUnion_of_empty (fun j : Fin 0 => ⋃ (_ : P j), s j)
 

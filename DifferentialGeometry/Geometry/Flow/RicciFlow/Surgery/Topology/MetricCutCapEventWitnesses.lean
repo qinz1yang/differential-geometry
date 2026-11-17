@@ -41,7 +41,7 @@ theorem isEmpty_metricCutCapEvent_of_isEmpty_source {P Q : OrientedThreeStage.{u
     (hP : IsEmpty P.Carrier) : IsEmpty (MetricCutCapEvent P Q a s) :=
   ⟨fun E => hP.false E.transition.source_nonempty.some⟩
 
-theorem isEmpty_cutCapTopology_pempty : IsEmpty (CutCapTopology PEmpty PEmpty PEmpty PEmpty) :=
+private theorem isEmpty_cutCapTopology_pempty : IsEmpty (CutCapTopology PEmpty PEmpty PEmpty PEmpty) :=
   ⟨fun E => by
     rcases E.nontrivial with h | h
     · obtain ⟨a⟩ := h

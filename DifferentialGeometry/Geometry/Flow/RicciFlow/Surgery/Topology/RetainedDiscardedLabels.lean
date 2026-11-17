@@ -34,7 +34,7 @@ theorem presentationComponentEquiv_mk (x : E.capped.Carrier) :
     presentationComponentEquiv E (ConnectedComponents.mk x) =
       ConnectedComponents.mk (E.presentation x) := rfl
 
-theorem retained_discarded_component_ne (q : Q.Carrier) (d : E.discarded.Carrier) :
+private theorem retained_discarded_component_ne (q : Q.Carrier) (d : E.discarded.Carrier) :
     ConnectedComponents.mk (Sum.inl q : Q.Carrier ⊕ E.discarded.Carrier) ≠
       ConnectedComponents.mk (Sum.inr d) := by
   intro h

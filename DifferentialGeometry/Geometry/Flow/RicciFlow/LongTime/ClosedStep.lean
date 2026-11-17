@@ -22,7 +22,7 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem continuous_cast {A B : OrientedThreeStage.{u}} (h : A = B) :
+private theorem continuous_cast {A B : OrientedThreeStage.{u}} (h : A = B) :
     Continuous (cast (congrArg OrientedThreeStage.Carrier h)) := by
   subst h
   exact continuous_id

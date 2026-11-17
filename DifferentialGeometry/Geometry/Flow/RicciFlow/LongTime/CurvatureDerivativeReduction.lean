@@ -26,7 +26,7 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-theorem inv_sqrt_two_div_four_lt_one_div_four : (Real.sqrt 2)⁻¹ / 4 < 1 / 4 := by
+private theorem inv_sqrt_two_div_four_lt_one_div_four : (Real.sqrt 2)⁻¹ / 4 < 1 / 4 := by
   have h1 : 1 < Real.sqrt 2 := by
     rw [show (1 : ℝ) = Real.sqrt 1 by simp]
     exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)

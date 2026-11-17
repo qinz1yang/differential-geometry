@@ -52,7 +52,7 @@ theorem sideCond_no {Cext Ctime' : ℝ≥0} {Cg Q T : ℝ} (hQ : 2 ≤ Q) (hT : 
       4 * ((Cext : ℝ) * Q * T) + 2 * ((Ctime' : ℝ) * max Cg 1 * Q * T) := by ring
   linarith
 
-theorem depthStep_mono {Cext Ctime' : ℝ≥0} {Cg M : ℝ} (hM : 0 ≤ M) :
+private theorem depthStep_mono {Cext Ctime' : ℝ≥0} {Cg M : ℝ} (hM : 0 ≤ M) :
     1 / (32 * (((Cext + Ctime' * Real.toNNReal (max Cg 1) : ℝ≥0) : ℝ) + 1) * (M + 1)) ≤
       1 / (32 * ((Cext : ℝ) + 1) * (M + 1)) := by
   have hle : (Cext : ℝ) ≤ ((Cext + Ctime' * Real.toNNReal (max Cg 1) : ℝ≥0) : ℝ) :=

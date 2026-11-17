@@ -16,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-theorem range_cast_eq_of_pointwise {X Y : Type u} {A : Type v}
+private theorem range_cast_eq_of_pointwise {X Y : Type u} {A : Type v}
     (hXY : X = Y) (f : A → X) (g : A → Y) (e : A ≃ A)
     (hpoint : ∀ x, cast hXY (f (e x)) = g x) :
     range (fun x => cast hXY (f x)) = range g := by
@@ -27,7 +27,7 @@ theorem range_cast_eq_of_pointwise {X Y : Type u} {A : Type v}
   · rintro ⟨x, rfl⟩
     exact ⟨e x, hpoint x⟩
 
-theorem heq_range_of_cast_range_eq {X Y : Type u} {A : Type v}
+private theorem heq_range_of_cast_range_eq {X Y : Type u} {A : Type v}
     (hXY : X = Y) (f : A → X) (g : A → Y)
     (hrange : range (fun x => cast hXY (f x)) = range g) :
     HEq (range f) (range g) := by

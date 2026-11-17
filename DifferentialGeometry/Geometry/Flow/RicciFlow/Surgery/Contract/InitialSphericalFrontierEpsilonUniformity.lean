@@ -39,7 +39,7 @@ theorem hasInitialSphericalFrontier_epsilon_step {τ ε ε' Λ : ℝ} (hε : ε 
       Nonempty (TerminalCorePresentation.{u} D ε' Λ) :=
   fun D hD => (h D hD).map (fun P => P.monoEpsilon hε)
 
-theorem exists_epsilon_upwardMonotoneFamily_not_forall :
+private theorem exists_epsilon_upwardMonotoneFamily_not_forall :
     ∃ F : ℝ → Prop, (∀ ⦃ε ε' : ℝ⦄, ε ≤ ε' → F ε → F ε') ∧
       (∃ ε : ℝ, 0 < ε ∧ ε < 1 ∧ F ε) ∧
         ¬ (∀ ε : ℝ, 0 < ε → ε < 1 → F ε) := by

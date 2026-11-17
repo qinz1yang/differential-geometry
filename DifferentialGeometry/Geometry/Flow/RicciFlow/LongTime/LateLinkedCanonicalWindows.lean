@@ -128,7 +128,7 @@ theorem hrec6_of_nomDiag {P : OrientedThreeStage.{u}} {g : P.Metric}
       ((recordsK k (i k) hk).static b).rescale_scale (c k) (hc k)
     exact lt_of_lt_of_eq (six_lt_rescaled_scale hk4 (hc k) (hsc k (i k) hk b)) e.symm
 
-theorem six_lt_rescaled_of_sq {c s : ℝ} (hc : 0 < c)
+private theorem six_lt_rescaled_of_sq {c s : ℝ} (hc : 0 < c)
     (h : 2 * (max 1 (3 / c)) ^ 2 < s) : 6 < c * s := by
   have hS1 : (1 : ℝ) ≤ max 1 (3 / c) := le_max_left _ _
   have hS2 : 3 / c ≤ max 1 (3 / c) := le_max_right _ _

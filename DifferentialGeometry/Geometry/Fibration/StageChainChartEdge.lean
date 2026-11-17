@@ -23,13 +23,13 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem nine_twenty_le {Sg ρj ρq ρs : ℝ} (hS : 0 ≤ Sg) (h1 : 3 / 5 * ρq ≤ ρs)
+private theorem nine_twenty_le {Sg ρj ρq ρs : ℝ} (hS : 0 ≤ Sg) (h1 : 3 / 5 * ρq ≤ ρs)
     (h2 : 3 / 4 * ρj ≤ ρq) : 9 / 20 * Sg * ρj ≤ Sg * ρs := by
   have h : 9 / 20 * ρj ≤ ρs := by linarith
   calc 9 / 20 * Sg * ρj = Sg * (9 / 20 * ρj) := by ring
     _ ≤ Sg * ρs := mul_le_mul_of_nonneg_left h hS
 
-theorem quarter_le_three_inv_mul {Ξ x : ℝ} (hΞ : 0 < Ξ) (hΞ1 : Ξ ≤ 1 / 10) (hx : 0 ≤ x) :
+private theorem quarter_le_three_inv_mul {Ξ x : ℝ} (hΞ : 0 < Ξ) (hΞ1 : Ξ ≤ 1 / 10) (hx : 0 ≤ x) :
     x / 4 ≤ 3 * Ξ⁻¹ * x := by
   have hinv : 10 ≤ Ξ⁻¹ := by
     rw [le_inv_comm₀ (by norm_num) hΞ]

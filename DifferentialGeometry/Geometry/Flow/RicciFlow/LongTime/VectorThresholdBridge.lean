@@ -43,7 +43,7 @@ theorem mem_event_times_history_iff {T : ObservationTower P g} (n : ℕ) {u : �
     rw [← h2, ← h1] at h3
     exact h3.1
 
-theorem seed_transport {A B : OrientedThreeStage.{u}} (h : A = B) (gA : A.Metric) (gB : B.Metric)
+private theorem seed_transport {A B : OrientedThreeStage.{u}} (h : A = B) (gA : A.Metric) (gB : B.Metric)
     (hg : HEq gA gB) {c : ℝ} (hc : 0 < c) (a v L ε : ℝ)
     (HA : ∀ p : A.Carrier,
       (∀ q ∈ riemannianBallOf (scaleMetric c⁻¹ (inv_pos.mpr hc) gA) p a,

@@ -56,7 +56,7 @@ theorem IncomingBackwardNeck.derivNorm_le (B : IncomingBackwardNeck H i neck r)
   rw [← h2]
   exact h
 
-theorem real_aux (a b W U p : ℝ) (hb : 0 ≤ b) (hW : 2 * a ≤ W) (hU : 2 * b ≤ U)
+private theorem real_aux (a b W U p : ℝ) (hb : 0 ≤ b) (hW : 2 * a ≤ W) (hU : 2 * b ≤ U)
     (hcs : p ^ 2 ≤ a * b) (hp : U = p) (hU0 : 0 ≤ U) (hW0 : 0 ≤ W) : U ≤ W / 4 := by
   subst hp
   have h1 : (2 * a) * (2 * b) ≤ W * U := mul_le_mul hW hU (by positivity) hW0

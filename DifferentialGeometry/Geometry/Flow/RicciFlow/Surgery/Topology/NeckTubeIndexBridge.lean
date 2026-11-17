@@ -18,12 +18,12 @@ universe u
 theorem mem_neckBuffer_iff {δ : ℝ} {z : NeckCylinder} :
     z ∈ neckBuffer δ ↔ -δ⁻¹ - 1 < z.2 ∧ z.2 < δ⁻¹ + 1 := Iff.rfl
 
-theorem inv_add_one_le_two_iff {δ : ℝ} (hδ : 0 < δ) :
+private theorem inv_add_one_le_two_iff {δ : ℝ} (hδ : 0 < δ) :
     δ⁻¹ + 1 ≤ 2 ↔ 1 ≤ δ := by
   rw [show (2 : ℝ) = 1 + 1 by norm_num, add_le_add_iff_right]
   exact inv_le_one₀ hδ
 
-theorem not_exists_precision_lt_one_and_buffer_le_two :
+private theorem not_exists_precision_lt_one_and_buffer_le_two :
     ¬ ∃ δ : ℝ, 0 < δ ∧ δ < 1 ∧ δ⁻¹ + 1 ≤ 2 := by
   rintro ⟨δ, h0, h1, hle⟩
   exact absurd ((inv_add_one_le_two_iff h0).mp hle) (not_le.mpr h1)

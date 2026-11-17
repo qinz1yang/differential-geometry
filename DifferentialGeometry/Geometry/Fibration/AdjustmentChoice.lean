@@ -59,7 +59,7 @@ end Constants
 
 section Choice
 
-theorem one_le_five_thirds : (1 : ℝ) ≤ 5 / 3 := by norm_num
+private theorem one_le_five_thirds : (1 : ℝ) ≤ 5 / 3 := by norm_num
 
 theorem exists_three_stage_adjustment_choice (K : ℕ) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ),

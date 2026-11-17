@@ -22,7 +22,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k j : ℕ}
 
-theorem lowerOrder_controlledMetric (d : normalizedDatum g x₀ δ k) (hjk : j ≤ k) :
+private theorem lowerOrder_controlledMetric (d : normalizedDatum g x₀ δ k) (hjk : j ≤ k) :
     (d.lowerOrder hjk).controlledMetric = d.controlledMetric := rfl
 
 theorem lowerOrder_positiveRetainedMap (d : normalizedDatum g x₀ δ k) (hjk : j ≤ k) :

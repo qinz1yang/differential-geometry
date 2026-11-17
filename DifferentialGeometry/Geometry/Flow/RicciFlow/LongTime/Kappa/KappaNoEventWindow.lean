@@ -72,7 +72,7 @@ theorem cutoffMin_le_of_noEventWindow {P : OrientedThreeStage.{u}} {g : P.Metric
   exact weightedMinBound_of_traced R identification records ha₀ hinit hBf hbt seedTrace hb
     x hT hbound
 
-theorem halfClock_shift_zero {r : ℝ} (hr : 0 < r) :
+private theorem halfClock_shift_zero {r : ℝ} (hr : 0 < r) :
     1 - 2 * (r / Real.sqrt 2) ^ 2 / r ^ 2 = 0 := by
   rw [div_pow, Real.sq_sqrt (by norm_num)]
   field_simp

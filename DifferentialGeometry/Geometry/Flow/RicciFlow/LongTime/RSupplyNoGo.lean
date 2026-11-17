@@ -176,7 +176,7 @@ theorem affine_last_stage {K J : RetainedCoreHistory.{u}} {c : ℝ} {offset : �
   exact ⟨h1.symm.trans (A.stage_eq (Fin.last K.eventCount)),
     h2.symm.trans (A.initialMetric_heq (Fin.last K.eventCount))⟩
 
-theorem exists_scalar_ge_transport {A B : OrientedThreeStage.{u}} (hAB : A = B)
+private theorem exists_scalar_ge_transport {A B : OrientedThreeStage.{u}} (hAB : A = B)
     {gA : A.Metric} {gB : B.Metric} (hg : HEq gA gB) {c : ℝ}
     (h : ∃ y : A.Carrier, c ≤ metricScalarAt gA y) : ∃ y : B.Carrier, c ≤ metricScalarAt gB y := by
   subst hAB
