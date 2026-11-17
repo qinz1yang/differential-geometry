@@ -4,6 +4,8 @@ public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
 public import DifferentialGeometry.Analysis.Calculus.SmoothGluing
 public import Mathlib.Geometry.Manifold.VectorBundle.Basic
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import DifferentialGeometry.Topology.Manifold.ImmersionInterior
 
 @[expose] public section
@@ -157,6 +159,84 @@ theorem exists_contDiff_eqOn_of_compact_embedding
   have hEq := hGeq i his (f x) ⟨⟨x, hxK, rfl⟩, hxU⟩
   rw [hEq]
   exact congrArg g (hleft i x hxVi)
+
+
+section SmoothPositiveField
+
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+omit [I.Boundaryless] in
+theorem exists_contMDiff_field_deriv_pos [T2Space M] [SigmaCompactSpace M] {f : M → ℝ}
+    (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {K : Set M} (hK : IsClosed K)
+    (hreg : ∀ x ∈ K, mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) :
+    ∃ Y : (x : M) → TangentSpace I x,
+      ContMDiff I I.tangent ∞ (fun x => (⟨x, Y x⟩ : TangentBundle I M)) ∧
+        ∀ x ∈ K, 0 < mvfderiv I f x (Y x) := by
+  classical
+  have hloc : ∀ x₀ : M, ∃ U ∈ 𝓝 x₀, ∃ sl : (x : M) → TangentSpace I x,
+      ContMDiffOn I I.tangent ∞ (fun y => (⟨y, sl y⟩ : TangentBundle I M)) U ∧
+      ∀ y ∈ U, sl y ∈ {w : TangentSpace I y | y ∈ K → 0 < mvfderiv I f y w} := by
+    intro x₀
+    by_cases hx₀ : x₀ ∈ K
+    · obtain ⟨w₀, hw₀⟩ : ∃ w₀ : TangentSpace I x₀, 0 < mvfderiv I f x₀ w₀ := by
+        by_contra hneg
+        push Not at hneg
+        apply hreg x₀ hx₀
+        apply ContinuousLinearMap.ext
+        intro v
+        have h1 := hneg v
+        have h2 := hneg (-v)
+        rw [map_neg] at h2
+        have h3 : mvfderiv I f x₀ v = 0 := le_antisymm h1 (by linarith)
+        exact h3
+      let t := trivializationAt E (TangentSpace I : M → Type _) x₀
+      have hxt : x₀ ∈ t.baseSet := FiberBundle.mem_baseSet_trivializationAt' x₀
+      let v₀ : E := t.continuousLinearEquivAt ℝ x₀ hxt w₀
+      let sl : (y : M) → TangentSpace I y := fun y => t.symmL ℝ y v₀
+      have hon : ContMDiffOn I I.tangent ∞ (fun y => (⟨y, sl y⟩ : TangentBundle I M))
+          t.baseSet := by
+        rw [t.contMDiffOn_section_baseSet_iff]
+        refine (contMDiffOn_const (c := v₀)).congr fun y hy => ?_
+        change (t ⟨y, t.symmL ℝ y v₀⟩).2 = v₀
+        rw [t.symmL_apply (R := ℝ) hy, t.apply_mk_symm hy]
+      have hsl0 : sl x₀ = w₀ := by
+        change t.symmL ℝ x₀ v₀ = w₀
+        rw [← t.symm_continuousLinearEquivAt_eq (R := ℝ) hxt]
+        exact (t.continuousLinearEquivAt ℝ x₀ hxt).symm_apply_apply w₀
+      have hcont : ContinuousAt (fun y => mvfderiv I f y (sl y)) x₀ := by
+        have ht := (hf.contMDiff_tangentMap (m := ∞) (by simp)).contMDiffAt.comp x₀
+          (hon.contMDiffAt (t.open_baseSet.mem_nhds hxt))
+        exact ((contMDiff_snd_tangentBundle_modelSpace ℝ 𝓘(ℝ, ℝ)).contMDiffAt.comp x₀
+          ht).continuousAt
+      have hpos0 : 0 < mvfderiv I f x₀ (sl x₀) := by rw [hsl0]; exact hw₀
+      refine ⟨t.baseSet ∩ {y | 0 < mvfderiv I f y (sl y)},
+        Filter.inter_mem (t.open_baseSet.mem_nhds hxt)
+          (hcont.preimage_mem_nhds (Ioi_mem_nhds hpos0)), sl,
+        hon.mono inter_subset_left, fun y hy _ => hy.2⟩
+    · refine ⟨Kᶜ, hK.isOpen_compl.mem_nhds hx₀, fun y => 0, ?_, fun y hy hyK => (hy hyK).elim⟩
+      exact (Bundle.contMDiff_zeroSection ℝ (TangentSpace I : M → Type _) (F := E)
+        (IB := I)).contMDiffOn
+  obtain ⟨s, hs⟩ := exists_contMDiffSection_forall_mem_convex_of_local I (n := ⊤)
+    (F_fiber := E) (TangentSpace I : M → Type _)
+    (fun y => {w : TangentSpace I y | y ∈ K → 0 < mvfderiv I f y w})
+    (fun y => by
+      by_cases hy : y ∈ K
+      · have h : {w : TangentSpace I y | y ∈ K → 0 < mvfderiv I f y w} =
+            (mvfderiv I f y).toLinearMap ⁻¹' Ioi 0 := by
+          ext w
+          simp only [mem_ofPred_eq, hy, true_implies, mem_preimage, mem_Ioi]
+          rfl
+        rw [h]
+        exact (convex_Ioi 0).linear_preimage _
+      · have h : {w : TangentSpace I y | y ∈ K → 0 < mvfderiv I f y w} = univ := by
+          ext w
+          simp only [mem_ofPred_eq, hy, false_implies, mem_univ]
+        rw [h]
+        exact convex_univ)
+    hloc
+  exact ⟨fun x => s x, s.contMDiff, fun x hx => hs x hx⟩
+
+end SmoothPositiveField
 
 end Geometry
 end DifferentialGeometry

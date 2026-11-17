@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.SlimFibreChart
 public import DifferentialGeometry.Topology.Ehresmann.CompactTransverseTransport
 public import Mathlib.Analysis.Normed.Module.Connected
 public import DifferentialGeometry.Topology.Ehresmann.FiberType
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Isolation
 
 @[expose] public section
 
@@ -19,41 +20,6 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
-
-section Generic
-
-variable {E₁ H₁ F₁ G₁ G₂ Y₁ N₁ N₂ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
-  [FiniteDimensional ℝ E₁] [TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ E₁ H₁}
-  [I₁.Boundaryless] [NormedAddCommGroup F₁] [NormedSpace ℝ F₁] [FiniteDimensional ℝ F₁]
-  [TopologicalSpace G₁] [TopologicalSpace G₂] {J₁ : ModelWithCorners ℝ F₁ G₁}
-  {J₂ : ModelWithCorners ℝ F₁ G₂} [J₁.Boundaryless] [J₂.Boundaryless]
-  [TopologicalSpace Y₁] [ChartedSpace H₁ Y₁] [IsManifold I₁ ∞ Y₁]
-  [TopologicalSpace N₁] [ChartedSpace G₁ N₁] [IsManifold J₁ ∞ N₁]
-  [TopologicalSpace N₂] [ChartedSpace G₂ N₂] [IsManifold J₂ ∞ N₂]
-
-theorem nonempty_diffeomorph_regularFiber_of_iff (f₁ : Y₁ → N₁) (b₁ : N₁)
-    (hf₁ : ContMDiff I₁ J₁ ∞ f₁) (hr₁ : ∀ y, f₁ y = b₁ → Surjective (mfderiv I₁ J₁ f₁ y))
-    (f₂ : Y₁ → N₂) (b₂ : N₂) (hf₂ : ContMDiff I₁ J₂ ∞ f₂)
-    (hr₂ : ∀ y, f₂ y = b₂ → Surjective (mfderiv I₁ J₂ f₂ y))
-    (hiff : ∀ y, f₁ y = b₁ ↔ f₂ y = b₂) :
-    letI := regularFiberChartedSpace f₁ b₁ hf₁ hr₁
-    letI := regularFiberChartedSpace f₂ b₂ hf₂ hr₂
-    Nonempty ({y // f₁ y = b₁} ≃ₘ⟮𝓘(ℝ, Fin (Module.finrank ℝ E₁ - Module.finrank ℝ F₁) → ℝ),
-      𝓘(ℝ, Fin (Module.finrank ℝ E₁ - Module.finrank ℝ F₁) → ℝ)⟯ {y // f₂ y = b₂}) := by
-  let _ := regularFiberChartedSpace f₁ b₁ hf₁ hr₁
-  let _ := regularFiberChartedSpace f₂ b₂ hf₂ hr₂
-  let φ : {y // f₁ y = b₁} → {y // f₂ y = b₂} := fun y => ⟨y.1, (hiff y.1).mp y.2⟩
-  let ψ : {y // f₂ y = b₂} → {y // f₁ y = b₁} := fun y => ⟨y.1, (hiff y.1).mpr y.2⟩
-  exact ⟨{ toFun := φ
-           invFun := ψ
-           left_inv := fun y => rfl
-           right_inv := fun y => rfl
-           contMDiff_toFun := (contMDiff_regularFiber_iff f₂ b₂ hf₂ hr₂ φ).mpr
-             (contMDiff_regularFiberInclusion f₁ b₁ hf₁ hr₁)
-           contMDiff_invFun := (contMDiff_regularFiber_iff f₁ b₁ hf₁ hr₁ ψ).mpr
-             (contMDiff_regularFiberInclusion f₂ b₂ hf₂ hr₂) }⟩
-
-end Generic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -389,7 +355,7 @@ theorem slim_fibre_type (P : SlimZeroLevelChart g hEnorm Δ σ α) (hΔ : 0 < Δ
   let _ := regularFiberChartedSpace (fun y => h (y, 1)) a.1 (contMDiff_familySlice hh 1)
     (hreg 1 (right_mem_Icc.mpr zero_le_one))
   obtain ⟨-, ⟨Φ₁⟩, hcpt, hconn, htype, -⟩ := P.smooth_fibre_type hΔ hr a
-  obtain ⟨Φ₂⟩ := nonempty_diffeomorph_regularFiber_of_iff (P.slabMap r) a
+  obtain ⟨Φ₂⟩ := DifferentialGeometry.Manifold.RegularLevel.nonempty_diffeomorph_regularFiber_of_iff (P.slabMap r) a
     (P.contMDiff_slabMap r) (fun x _ => P.surjective_mfderiv_slabMap hr x)
     (fun y => h (y, 0)) a.1 (contMDiff_familySlice hh 0)
     (hreg 0 (left_mem_Icc.mpr zero_le_one)) (fun y => by

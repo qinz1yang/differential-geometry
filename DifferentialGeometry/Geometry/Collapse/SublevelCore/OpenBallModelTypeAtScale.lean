@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFun
 public import DifferentialGeometry.Geometry.Metric.Convergence.BufferedMapsAtScale
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.JointWitnessConeRadial
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallSublevelType
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlowOpenCore
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowOpenCore
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.RadialClausesAtScale
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirectionsApplications
 
@@ -23,6 +23,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Manifold
 open DifferentialGeometry.MetricGeometry
 

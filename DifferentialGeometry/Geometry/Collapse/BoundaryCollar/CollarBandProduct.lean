@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBandVerticalChartInterior
+public import DifferentialGeometry.Topology.Morse.RegularLevel.VerticalBand
 
 @[expose] public section
 

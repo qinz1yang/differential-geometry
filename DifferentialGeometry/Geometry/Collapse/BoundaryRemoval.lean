@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBas
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutCover
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CuspFaceModels
 public import DifferentialGeometry.Topology.RelativeInterior
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Isolation
 
 @[expose] public section
 
@@ -27,24 +28,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 attribute [local instance] interiorCharted interiorManifold
-
-theorem relInt_slimPiece_of_faces {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    {f : X → Y} (hf : Continuous f) {Xs A : Set X} (hXs : IsOpen Xs) {Bs K D : Set Y}
-    (hmap : ∀ y ∈ Xs, f y ∈ Bs) (hD : Xs ∩ f ⁻¹' D = A ∩ Xs) {x : X} (hx : x ∈ Xs)
-    (hxA : x ∈ A)
-    (hfx : f x ∈ Subtype.val '' interior (Subtype.val ⁻¹' K : Set Bs)) :
-    x ∈ Topology.relInterior A (Xs ∩ f ⁻¹' (K ∩ D)) := by
-  obtain ⟨q, hq, hqx⟩ := hfx
-  obtain ⟨t, hts, hto, hqt⟩ := mem_interior.1 hq
-  obtain ⟨U, hU, hUt⟩ := isOpen_induced_iff.1 hto
-  have hqU : q.val ∈ U := (congrArg (fun s : Set Bs => q ∈ s) hUt).mpr hqt
-  refine mem_relInt_iff_exists_open.2
-    ⟨hxA, Xs ∩ f ⁻¹' U, hXs.inter (hU.preimage hf),
-      ⟨hx, (congrArg (fun z : Y => z ∈ U) hqx).mp hqU⟩, ?_⟩
-  intro y hy
-  have hyT : (⟨f y, hmap y hy.1.1⟩ : Bs) ∈ t := hUt ▸ hy.1.2
-  have hyD : y ∈ Xs ∩ f ⁻¹' D := hD.symm ▸ (show y ∈ A ∩ Xs from ⟨hy.2, hy.1.1⟩)
-  exact ⟨hy.1.1, hts hyT, hyD.2⟩
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -72,7 +55,7 @@ theorem frontier_slim_relInt (zc : BoundaryZeroCuspExitOfBufferedDecomposition C
     (C.zeroCuspComplement_eq zc) ▸ DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.isClosed_zeroCuspComplement zc.zero zc.cusp
   have hxX : x ∈ dec.bases.source 2 := hxs.1
   have hfx := dec.slim.faces_subset ⟨x, ⟨hxf, hxX⟩, rfl⟩
-  exact relInt_slimPiece_of_faces (f := C.toChain.stageMap 2)
+  exact DifferentialGeometry.Topology.Manifold.relInterior_preimage_inter_of_local_homeomorph (f := C.toChain.stageMap 2)
     (C.contMDiff_stageMap 2).continuous (dec.bases.isOpen_source 2 (by decide))
     (fun y hy => (dec.bases.image_eq 2) ▸ ⟨y, hy, rfl⟩)
     (dec.zero.slimSource_inter_preimage) hxX (hM1c.frontier_subset hxf) hfx

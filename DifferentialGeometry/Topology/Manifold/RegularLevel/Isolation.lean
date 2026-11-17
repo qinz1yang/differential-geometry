@@ -9,6 +9,8 @@ public import DifferentialGeometry.Topology.Manifold.ModelChangeRoundtrip
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.LevelAtlas
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.ManifoldField
 public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+public import DifferentialGeometry.Topology.Manifold.SubmersionFiber
+public import DifferentialGeometry.Topology.RelativeInterior
 public import DifferentialGeometry.Topology.SigmaCompactOpen
 
 @[expose] public section
@@ -19,7 +21,38 @@ noncomputable section
 
 open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
+
+
+
+namespace DifferentialGeometry.Topology.Manifold
+
+section RelativeInterior
+
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+
+theorem relInterior_preimage_inter_of_local_homeomorph {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    {f : X → Y} (hf : Continuous f) {Xs A : Set X} (hXs : IsOpen Xs) {Bs K D : Set Y}
+    (hmap : ∀ y ∈ Xs, f y ∈ Bs) (hD : Xs ∩ f ⁻¹' D = A ∩ Xs) {x : X} (hx : x ∈ Xs)
+    (hxA : x ∈ A)
+    (hfx : f x ∈ Subtype.val '' interior (Subtype.val ⁻¹' K : Set Bs)) :
+    x ∈ DifferentialGeometry.Topology.relInterior A (Xs ∩ f ⁻¹' (K ∩ D)) := by
+  obtain ⟨q, hq, hqx⟩ := hfx
+  obtain ⟨t, hts, hto, hqt⟩ := mem_interior.1 hq
+  obtain ⟨U, hU, hUt⟩ := isOpen_induced_iff.1 hto
+  have hqU : q.val ∈ U := (congrArg (fun s : Set Bs => q ∈ s) hUt).mpr hqt
+  refine DifferentialGeometry.Topology.mem_image_interior_preimage_val_iff.2
+    ⟨hxA, Xs ∩ f ⁻¹' U, hXs.inter (hU.preimage hf),
+      ⟨hx, (congrArg (fun z : Y => z ∈ U) hqx).mp hqU⟩, ?_⟩
+  intro y hy
+  have hyT : (⟨f y, hmap y hy.1.1⟩ : Bs) ∈ t := hUt ▸ hy.1.2
+  have hyD : y ∈ Xs ∩ f ⁻¹' D := hD.symm ▸ (show y ∈ A ∩ Xs from ⟨hy.2, hy.1.1⟩)
+  exact ⟨hy.1.1, hts hyT, hyD.2⟩
+
+end RelativeInterior
+
+end DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Manifold.RegularLevel
 
@@ -191,5 +224,41 @@ theorem exists_isOpen_superset_of_isCompact_embedded_level
     rw [hGeq] at hgL
     obtain ⟨z, hz⟩ := hgL
     exact ⟨z, congrArg (fun y : {y : R // f'' y = c} => ((y.1 : O) : M)) hz⟩
+
+
+section RegularFiberIff
+
+variable {E₁ H₁ F₁ G₁ G₂ Y₁ N₁ N₂ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
+  [FiniteDimensional ℝ E₁] [TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ E₁ H₁}
+  [I₁.Boundaryless] [NormedAddCommGroup F₁] [NormedSpace ℝ F₁] [FiniteDimensional ℝ F₁]
+  [TopologicalSpace G₁] [TopologicalSpace G₂] {J₁ : ModelWithCorners ℝ F₁ G₁}
+  {J₂ : ModelWithCorners ℝ F₁ G₂} [J₁.Boundaryless] [J₂.Boundaryless]
+  [TopologicalSpace Y₁] [ChartedSpace H₁ Y₁] [IsManifold I₁ ∞ Y₁]
+  [TopologicalSpace N₁] [ChartedSpace G₁ N₁] [IsManifold J₁ ∞ N₁]
+  [TopologicalSpace N₂] [ChartedSpace G₂ N₂] [IsManifold J₂ ∞ N₂]
+
+theorem nonempty_diffeomorph_regularFiber_of_iff (f₁ : Y₁ → N₁) (b₁ : N₁)
+    (hf₁ : ContMDiff I₁ J₁ ∞ f₁) (hr₁ : ∀ y, f₁ y = b₁ → Surjective (mfderiv I₁ J₁ f₁ y))
+    (f₂ : Y₁ → N₂) (b₂ : N₂) (hf₂ : ContMDiff I₁ J₂ ∞ f₂)
+    (hr₂ : ∀ y, f₂ y = b₂ → Surjective (mfderiv I₁ J₂ f₂ y))
+    (hiff : ∀ y, f₁ y = b₁ ↔ f₂ y = b₂) :
+    letI := regularFiberChartedSpace f₁ b₁ hf₁ hr₁
+    letI := regularFiberChartedSpace f₂ b₂ hf₂ hr₂
+    Nonempty ({y // f₁ y = b₁} ≃ₘ⟮𝓘(ℝ, Fin (Module.finrank ℝ E₁ - Module.finrank ℝ F₁) → ℝ),
+      𝓘(ℝ, Fin (Module.finrank ℝ E₁ - Module.finrank ℝ F₁) → ℝ)⟯ {y // f₂ y = b₂}) := by
+  let _ := regularFiberChartedSpace f₁ b₁ hf₁ hr₁
+  let _ := regularFiberChartedSpace f₂ b₂ hf₂ hr₂
+  let φ : {y // f₁ y = b₁} → {y // f₂ y = b₂} := fun y => ⟨y.1, (hiff y.1).mp y.2⟩
+  let ψ : {y // f₂ y = b₂} → {y // f₁ y = b₁} := fun y => ⟨y.1, (hiff y.1).mpr y.2⟩
+  exact ⟨{ toFun := φ
+           invFun := ψ
+           left_inv := fun y => rfl
+           right_inv := fun y => rfl
+           contMDiff_toFun := (contMDiff_regularFiber_iff f₂ b₂ hf₂ hr₂ φ).mpr
+             (contMDiff_regularFiberInclusion f₁ b₁ hf₁ hr₁)
+           contMDiff_invFun := (contMDiff_regularFiber_iff f₁ b₁ hf₁ hr₁ ψ).mpr
+             (contMDiff_regularFiberInclusion f₂ b₂ hf₂ hr₂) }⟩
+
+end RegularFiberIff
 
 end DifferentialGeometry.Manifold.RegularLevel

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBandVerticalChart
+public import DifferentialGeometry.Topology.Morse.RegularLevel.VerticalBand
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
 
 @[expose] public section

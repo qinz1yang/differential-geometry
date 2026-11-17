@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryParamCompat
 public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 public import DifferentialGeometry.Analysis.Real.PowBandIndex
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import all Mathlib.Data.Nat.Find
 
 @[expose] public section
@@ -75,20 +76,16 @@ theorem qcanSup_natCast_le_of_le_ceil (S : PreparedSpatialChain pBase C P g) {N 
 
 end Chain
 
-theorem exists_three_pow_gt (v : ℝ) : ∃ m : ℕ, v < (3 : ℝ) ^ m :=
-  ⟨DifferentialGeometry.Analysis.Real.powBandIndex 3 (by norm_num) v,
-    DifferentialGeometry.Analysis.Real.powBandIndex_spec (by norm_num) v⟩
-
 def bandIdx (v : ℝ) : ℕ :=
-  Nat.find (exists_three_pow_gt v)
+  Nat.find (pow_unbounded_of_one_lt (y := (3 : ℝ)) v (by norm_num))
 
 private theorem bandIdx_P6JS_eq_powBandIndex (v : ℝ) :
     bandIdx v = DifferentialGeometry.Analysis.Real.powBandIndex 3 (by norm_num) v := by
   apply le_antisymm
-  · exact Nat.find_min' (exists_three_pow_gt v)
+  · exact Nat.find_min' (pow_unbounded_of_one_lt (y := (3 : ℝ)) v (by norm_num))
       (DifferentialGeometry.Analysis.Real.powBandIndex_spec (by norm_num) v)
   · exact DifferentialGeometry.Analysis.Real.powBandIndex_min (by norm_num)
-      (Nat.find_spec (exists_three_pow_gt v))
+      (Nat.find_spec (pow_unbounded_of_one_lt (y := (3 : ℝ)) v (by norm_num)))
 
 theorem bandIdx_spec (v : ℝ) : v < (3 : ℝ) ^ bandIdx v := by
   rw [bandIdx_P6JS_eq_powBandIndex v]

@@ -25764,6 +25764,7 @@ public import DifferentialGeometry.Topology.Morse.RegularLevel.SublevelIsotopy
 public import DifferentialGeometry.Topology.Morse.RegularLevel.Superlevel
 public import DifferentialGeometry.Topology.Morse.RegularLevel.SuperlevelAtlas
 public import DifferentialGeometry.Topology.Morse.RegularLevel.VectorField
+public import DifferentialGeometry.Topology.Morse.RegularLevel.VerticalBand
 public import DifferentialGeometry.Topology.Morse.RegularSublevelBoundary
 public import DifferentialGeometry.Topology.Morse.RegularZeroAtlas
 public import DifferentialGeometry.Topology.Morse.RegularZeroCoordinates
