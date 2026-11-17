@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Morse.Cancellation.CancellingPair
+public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelModel
 public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelSetup
 public import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerDefs
 
@@ -1062,7 +1063,7 @@ private theorem meetsRightOnce_of_shrunk_partner
     apply hother x hx hxp hxq ((D.chart x hx).χ (t • z)) ⟨t • z, ?_, rfl⟩
       (Ioo_subset_Icc_self hmemI)
     change morseNorm n (t • z) < (D.chart x hx).r₀
-    rw [ModelField.morseNorm_smul, abs_of_pos ht0]
+    rw [CancelModel.morseNorm_smul, abs_of_pos ht0]
     nlinarith only [hz', ht0, ht1, (D.chart x hx).hr₀,
       ModelField.morseNorm_nonneg z]
   have hw : ∀ t : ℝ, (fun i => circ2 t (Fin.cast hkq i)) ≠ 0 := by

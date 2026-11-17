@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Data.Set.Operations
 public import Mathlib.Data.Set.Function
+public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelModel
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Configuration.MiddleTransport
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Homology.MiddleHomology
 public import DifferentialGeometry.Analysis.Calculus.RegularValue
@@ -185,7 +186,7 @@ theorem nonempty_homeomorph_level_diff (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       intro l hl0 hl1
       have hr₀ := (D.chart p hp).hr₀
       have hm : morseNorm n (l • y) < (D.chart p hp).r₀ := by
-        rw [ModelField.morseNorm_smul, abs_of_nonneg hl0]
+        rw [CancelModel.morseNorm_smul, abs_of_nonneg hl0]
         nlinarith only [hl0, hl1, hr₀, hy', ModelField.morseNorm_nonneg y]
       refine ⟨⟨l • y, hm, rfl⟩, ?_⟩
       rw [(D.chart p hp).hnorm _ (hm.le.trans (D.r₀_lt_R p hp).le), hnf,

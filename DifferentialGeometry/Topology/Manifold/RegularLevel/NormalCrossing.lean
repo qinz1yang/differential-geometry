@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Surjectivity
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSliceImmersion
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
 
@@ -57,21 +58,11 @@ theorem isCompact_normalCrossingTraceSet {f : ι → M → ℝ} {i : ι}
   · intro x hx
     exact hx.1
 
-theorem surjective_of_ne_zero {V : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
-    (L : V →L[ℝ] ℝ) (h : L ≠ 0) : Surjective L := by
-  obtain ⟨v, hv⟩ : ∃ v, L v ≠ 0 := by
-    by_contra hc
-    exact h (ContinuousLinearMap.ext fun v => not_not.mp fun hn => hc ⟨v, hn⟩)
-  intro t
-  refine ⟨(t / L v) • v, ?_⟩
-  rw [map_smul, smul_eq_mul]
-  field_simp
-
 theorem normalCrossing_defining_mfderiv_surjective {f : ι → M → ℝ} {i : ι}
     (hreg : ∀ j x, f j x = 0 → mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (f j) x ≠ 0)
     {x : M} (hx : f i x = 0) :
     Surjective (mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (f i) x) :=
-  surjective_of_ne_zero _ (hreg i x hx)
+  MFDeriv.surjective_of_ne_zero (hreg i x hx)
 
 theorem exists_restrict_sliceChart_pos
     (Phi : PartialDiffeomorph (𝓡 2) ((𝓡∂ 1).prod 𝓘(ℝ, ℝ))

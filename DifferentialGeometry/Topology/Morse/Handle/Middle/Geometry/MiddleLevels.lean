@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
+public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelModel
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Homology.MiddleHandleHomology
 public import DifferentialGeometry.Analysis.ODE.Flow.IsotopyGenerator
 
@@ -601,7 +602,7 @@ theorem exists_level_pushOff (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
     apply hU _ (Ioo_subset_Icc_self ht1) p hp
     refine ⟨t • y, ?_, rfl⟩
     change morseNorm n (t • y) < (D.chart p hp).r₀
-    rw [ModelField.morseNorm_smul, abs_of_pos ht2.1]
+    rw [CancelModel.morseNorm_smul, abs_of_pos ht2.1]
     have hr₀ := (D.chart p hp).hr₀
     calc t * morseNorm n y ≤ t * (D.chart p hp).r₀ := mul_le_mul_of_nonneg_left hy' ht2.1.le
       _ < (D.chart p hp).r₀ := by

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Surjectivity
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.NormalCrossing
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
@@ -46,7 +47,7 @@ theorem CircleRegion.defining_nonpos {c : R.Base} (hc : c ∈ R.cornerBase)
 theorem CircleRegion.defining_mfderiv_surjective {l : Fin R.definingCount} {c : R.Base}
     (hc : R.defining l c = 0) :
     Surjective (mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (R.defining l) c) :=
-  DifferentialGeometry.Topology.Manifold.surjective_of_ne_zero _ (R.defining_regular l c hc)
+  DifferentialGeometry.Topology.Manifold.MFDeriv.surjective_of_ne_zero (R.defining_regular l c hc)
 
 theorem exists_restrict_sliceChart_pos {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M]

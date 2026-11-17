@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelModel
 public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelSetup
 public import DifferentialGeometry.Analysis.InnerProductSpace.Transport
 public import DifferentialGeometry.Analysis.ODE.Linear.Invariant
@@ -1096,7 +1097,7 @@ theorem transverseField_chart_p_smul {y : Fin n → ℝ} (hy : morseNorm n y < c
   have hyR : morseNorm n y ≤ c.e.R := hy.le.trans hR
   have hny : 0 ≤ morseNorm n y := ModelField.morseNorm_nonneg y
   have hty : morseNorm n (t • y) = t * morseNorm n y := by
-    rw [ModelField.morseNorm_smul, abs_of_pos ht0]
+    rw [CancelModel.morseNorm_smul, abs_of_pos ht0]
   have htyR : morseNorm n (t • y) < c.D.rm p c.hp := by
     rw [hty]
     calc
@@ -1130,14 +1131,14 @@ theorem transverseField_chart_p_smul {y : Fin n → ℝ} (hy : morseNorm n y < c
       have hmz : 0 ≤ morseNorm n z := hzpos.le
       obtain ⟨l, hl0, hl1, hl⟩ := flow_ray_of_index_zero (D := c.D) c.hkp hzrm hs0
       have htz_le : morseNorm n (t • z) ≤ c.e.R := by
-        rw [ModelField.morseNorm_smul, abs_of_pos ht0]
+        rw [CancelModel.morseNorm_smul, abs_of_pos ht0]
         calc
           t * morseNorm n z ≤ 1 * morseNorm n z :=
             mul_le_mul_of_nonneg_right ht1 hmz
           _ = morseNorm n z := one_mul _
           _ ≤ c.e.R := hzR
       have hlz_le : morseNorm n (l • z) ≤ c.e.R := by
-        rw [ModelField.morseNorm_smul, abs_of_pos hl0]
+        rw [CancelModel.morseNorm_smul, abs_of_pos hl0]
         calc
           l * morseNorm n z ≤ 1 * morseNorm n z :=
             mul_le_mul_of_nonneg_right hl1 hmz
@@ -1145,11 +1146,11 @@ theorem transverseField_chart_p_smul {y : Fin n → ℝ} (hy : morseNorm n y < c
           _ ≤ c.e.R := hzR
       have hftz_chart : f (c.e.χ (t • z)) =
           f p + t ^ 2 * morseNorm n z ^ 2 / 2 := by
-        rw [c.f_chart_p htz_le, ModelField.morseNorm_smul, abs_of_pos ht0]
+        rw [c.f_chart_p htz_le, CancelModel.morseNorm_smul, abs_of_pos ht0]
         ring
       have hflz_chart : f (c.e.χ (l • z)) =
           f p + l ^ 2 * morseNorm n z ^ 2 / 2 := by
-        rw [c.f_chart_p hlz_le, ModelField.morseNorm_smul, abs_of_pos hl0]
+        rw [c.f_chart_p hlz_le, CancelModel.morseNorm_smul, abs_of_pos hl0]
         ring
       have hsub : f (c.e.χ z) - s = f xt := by
         rw [hzf, hs]
@@ -1202,7 +1203,7 @@ theorem transverseField_chart_p_smul {y : Fin n → ℝ} (hy : morseNorm n y < c
     have htz : morseNorm n (t • z) < c.D.rm p c.hp := by
       have := htyR
       rw [hty] at this
-      rw [ModelField.morseNorm_smul, abs_of_pos ht0, hz_norm]
+      rw [CancelModel.morseNorm_smul, abs_of_pos ht0, hz_norm]
       exact this
     rw [hld, hz', c.chart_p_symm_eq htz]
   have h1 := c.hasDerivAt_symm_levelDeformation_p htyR hxt

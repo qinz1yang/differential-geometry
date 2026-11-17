@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelModel
 public import DifferentialGeometry.Topology.Morse.Strip.Substrip
 
 @[expose] public section
@@ -26,10 +27,6 @@ theorem modelField_index_zero_apply {k : ℕ} (hk : k = 0) (r₀ : ℝ) (y : Fin
     modelField k r₀ y i = -(theta r₀ y * y i) := by
   subst hk
   simp [modelField, modelDesc]
-
-theorem morseNorm_smul (l : ℝ) (y : Fin n → ℝ) : morseNorm n (l • y) = |l| * morseNorm n y := by
-  change ‖(WithLp.toLp 2 (l • y) : EuclideanSpace ℝ (Fin n))‖ = _
-  rw [WithLp.toLp_smul, norm_smul, Real.norm_eq_abs]
 
 end ModelField
 
@@ -153,7 +150,7 @@ theorem flow_ray_of_index_zero {p : M} {hp : p ∈ crit} (hk : (D.chart p hp).k 
     rw [this]
     exact div_pos hpos (by positivity)
   · have h1 := hγle t htI
-    rw [hray t htI, ModelField.morseNorm_smul] at h1
+    rw [hray t htI, CancelModel.morseNorm_smul] at h1
     have hny : 0 < morseNorm n y := lt_of_le_of_ne (ModelField.morseNorm_nonneg y)
       fun h => hy0 ((ModelField.morseNorm_eq_zero_iff y).1 h.symm)
     have : |γ t i₀ / y i₀| ≤ 1 := le_of_mul_le_mul_right (by linarith) hny
@@ -393,12 +390,12 @@ theorem flow_z₀_ray {s : ℝ} (hs₁ : c.transitTime ≤ s) (hs₂ : s < c.tra
   have hf1 : f (c.D.flow s c.z₀) = f q - c.ε - s :=
     c.f_flow_z₀' (c.transitTime_pos.le.trans hs₁) hs₂
   have hnorm : morseNorm n (l • c.y₀) ≤ c.e.R := by
-    rw [ModelField.morseNorm_smul, abs_of_pos hl0]
+    rw [CancelModel.morseNorm_smul, abs_of_pos hl0]
     have := c.morseNorm_y₀_lt.le.trans (c.D.hrm p c.hp).2
     have := ModelField.morseNorm_nonneg c.y₀
     nlinarith
   have hf2 := c.f_chart_p hnorm
-  rw [← hl, hf1, ModelField.morseNorm_smul, abs_of_pos hl0, mul_pow, c.morseNorm_y₀_sq] at hf2
+  rw [← hl, hf1, CancelModel.morseNorm_smul, abs_of_pos hl0, mul_pow, c.morseNorm_y₀_sq] at hf2
   have hsq : l ^ 2 = (2 * c.ε - 2 * (s - c.transitTime)) / (2 * c.ε) := by
     have hε := c.hε
     have hT : c.transitTime = f q - f p - 2 * c.ε := rfl

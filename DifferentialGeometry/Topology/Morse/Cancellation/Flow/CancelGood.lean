@@ -225,7 +225,7 @@ theorem sheetAxialDefect_eq_axialDefect (hk : k.Good) {x : M} (hx : x ∈ c.pBal
     rw [hHσ, hl]
     have hy' : morseNorm n y ^ 2 < 3 * c.ε := hy
     have hly : morseNorm n (l • y) ^ 2 < 3 * c.ε := by
-      rw [ModelField.morseNorm_smul, abs_of_pos hl0, mul_pow]
+      rw [CancelModel.morseNorm_smul, abs_of_pos hl0, mul_pow]
       have hl2 : l ^ 2 ≤ 1 := by nlinarith
       nlinarith [mul_le_mul_of_nonneg_right hl2 (sq_nonneg (morseNorm n y))]
     rw [c.chart_p_symm_eq' hly, axialDefect_smul c.e₁ hl0]
@@ -240,7 +240,7 @@ theorem sheetAxialDefect_eq_axialDefect (hk : k.Good) {x : M} (hx : x ∈ c.pBal
     rw [hl] at hxz
     have hz' : morseNorm n z ^ 2 < 3 * c.ε := hz
     have hlz : morseNorm n (l • z) ^ 2 < 3 * c.ε := by
-      rw [ModelField.morseNorm_smul, abs_of_pos hl0, mul_pow]
+      rw [CancelModel.morseNorm_smul, abs_of_pos hl0, mul_pow]
       have hl2 : l ^ 2 ≤ 1 := by nlinarith
       nlinarith [mul_le_mul_of_nonneg_right hl2 (sq_nonneg (morseNorm n z))]
     have hyz : y = l • z := by

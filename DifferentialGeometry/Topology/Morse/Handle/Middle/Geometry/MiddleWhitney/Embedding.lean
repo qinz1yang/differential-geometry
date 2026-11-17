@@ -8,6 +8,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 public import Mathlib.Geometry.Manifold.Instances.Icc
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Topology.TietzeExtension
+public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelModel
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.GenericPosition
 
 @[expose] public section
@@ -664,7 +665,7 @@ theorem exists_whitney_smoothing (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     apply hU _ (Ioo_subset_Icc_self ht1) p hp
     refine ⟨t • y, ?_, rfl⟩
     change morseNorm n (t • y) < (D.chart p hp).r₀
-    rw [ModelField.morseNorm_smul, abs_of_pos ht2.1]
+    rw [CancelModel.morseNorm_smul, abs_of_pos ht2.1]
     have hr₀ := (D.chart p hp).hr₀
     calc t * morseNorm n y ≤ t * (D.chart p hp).r₀ := mul_le_mul_of_nonneg_left hy' ht2.1.le
       _ < (D.chart p hp).r₀ := mul_lt_of_lt_one_left hr₀ ht2.2
