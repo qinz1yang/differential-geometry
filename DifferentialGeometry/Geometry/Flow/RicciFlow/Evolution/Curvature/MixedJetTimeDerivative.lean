@@ -1,6 +1,7 @@
 module
 public import DifferentialGeometry.Geometry.Connection.Coordinates.ChristoffelCurvature
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.Components
+public import DifferentialGeometry.Geometry.Operator.TensorComponents
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Intrinsic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.PolynomialField

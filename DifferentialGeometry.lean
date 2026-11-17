@@ -22098,6 +22098,7 @@ public import DifferentialGeometry.Geometry.TensorField.BundleTrivialization.Ten
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.BasisEvaluation
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.BundleBasis
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.Components
+public import DifferentialGeometry.Geometry.Operator.TensorComponents
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.Conventions
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.CoordinateBasis
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.Derivative
