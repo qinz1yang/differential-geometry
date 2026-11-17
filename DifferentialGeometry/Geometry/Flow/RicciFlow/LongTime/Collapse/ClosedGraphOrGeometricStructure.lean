@@ -24,7 +24,7 @@ namespace ClosedModel
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
   (M : Boundary.ClosedModel W g)
 
-end Boundary.ClosedModel
+end ClosedModel
 
 theorem a02_closed_univ (K : ℕ) (hK : staticDerivativeOrder ≤ K) (A : ℝ → ℝ) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
