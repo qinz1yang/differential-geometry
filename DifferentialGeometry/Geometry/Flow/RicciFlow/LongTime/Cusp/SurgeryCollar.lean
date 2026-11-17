@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
+public import DifferentialGeometry.Geometry.Neck.StaticCap
 
 @[expose] public section
 
@@ -16,12 +17,6 @@ section Neck
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-
-omit [T2Space M] [SigmaCompactSpace M] in
-theorem neck_chart_isOpenEmbedding {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ}
-    (N : NormalizedNeck h δ k) : Topology.IsOpenEmbedding N.chart :=
-  ⟨N.chart_smooth.isEmbedding, Manifold.isOpen_range_of_isSmoothEmbedding
-    (by simp [ThreeSpace]) N.chart_smooth⟩
 
 def collarOpen (δ : ℝ) : Set (neckBuffer δ) := {y | 0 < y.1.2 ∧ y.1.2 < δ⁻¹}
 
@@ -50,7 +45,7 @@ theorem collar_mem_interior_retained (y : neckBuffer (R.static b).delta)
       interior (Subtype.val '' (H.event i).transition.trace.retainedCore) := by
   have hO : IsOpen (Subtype.val '' ((R.static b).neck.chart '' collarOpen (R.static b).delta)) :=
     (H.event i).incoming.terminalRegularOpen.isOpen.isOpenMap_subtype_val _
-      ((neck_chart_isOpenEmbedding (R.static b).neck).isOpenMap _
+      (((R.static b).neck.isOpenEmbedding_chart).isOpenMap _
         (isOpen_collarOpen _))
   exact interior_maximal (collar_image_subset_retained R b) hO ⟨_, ⟨y, hy, rfl⟩, rfl⟩
 
@@ -89,7 +84,7 @@ theorem exists_collar_partialDiffeomorph :
   let δ := (R.static b).delta
   have hδ : 0 < δ := N.delta_pos
   let W : TopologicalSpace.Opens (H.event i).incoming.terminalRegularOpen :=
-    ⟨N.chart '' collarOpen δ, (neck_chart_isOpenEmbedding N).isOpenMap _
+    ⟨N.chart '' collarOpen δ, (N.isOpenEmbedding_chart).isOpenMap _
       (isOpen_collarOpen δ)⟩
   let y₀ : neckBuffer δ := ⟨(N.sphereMark, δ⁻¹ / 2), by
     have := inv_pos.mpr hδ

@@ -4,6 +4,7 @@ public import Mathlib.Geometry.Manifold.Riemannian.PathELength
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalToGlobal
 public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 public import DifferentialGeometry.Geometry.Metric.BundleInnerContinuity
+public import DifferentialGeometry.Analysis.InnerProductSpace.ChordAngle
 
 @[expose] public section
 
@@ -380,3 +381,32 @@ theorem exists_ball_dist_chart_symm_le (g : SmoothRiemannianMetric I M)
   rwa [hv, map_sub_rev] at this
 
 end DifferentialGeometry.Geometry.Collapse
+
+namespace DifferentialGeometry.Geometry.Comparison
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
+theorem sqrt_finite_inner_sub_le_arccos {n : ℕ∞ω}
+    (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) {q : M}
+    {v v' : TangentSpace I q} (hv : g.inner q v v = 1) (hv' : g.inner q v' v' = 1) :
+    Real.sqrt (g.inner q (v - v') (v - v')) ≤ Real.arccos (g.inner q v v') := by
+  let _ : Bundle.RiemannianBundle (TangentSpace I : M → Type _) :=
+    ⟨g.toContinuousRiemannianMetric.toRiemannianMetric⟩
+  have hinner (x y : TangentSpace I q) : inner ℝ x y = g.inner q x y := rfl
+  have hnorm (x : TangentSpace I q) : ‖x‖ = Real.sqrt (g.inner q x x) := by
+    rw [norm_eq_sqrt_real_inner, hinner x x]
+  have hvnorm : ‖v‖ = 1 := by rw [hnorm, hv, Real.sqrt_one]
+  have hv'norm : ‖v'‖ = 1 := by rw [hnorm, hv', Real.sqrt_one]
+  have h := DifferentialGeometry.Analysis.InnerProductSpace.norm_sub_le_arccos_inner
+    hvnorm hv'norm
+  rw [hnorm (v - v'), hinner v v'] at h
+  exact h
+
+end DifferentialGeometry.Geometry.Comparison

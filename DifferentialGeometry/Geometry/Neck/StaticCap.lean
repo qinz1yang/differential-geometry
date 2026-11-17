@@ -9,6 +9,11 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
 public import DifferentialGeometry.Geometry.Metric.CurveVariation.WeakLength
 public import DifferentialGeometry.Geometry.Metric.Cylinder
 public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Manifold.ImmersionRange
+public import DifferentialGeometry.Topology.Manifold.Background
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientation
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+public import DifferentialGeometry.Topology.Manifold.Orientation
 
 @[expose] public section
 
@@ -367,3 +372,98 @@ theorem norm_le_add_of_quad_edist
     metric g hc hu hf ha hzy
 
 end DifferentialGeometry.Geometry.Neck.StandardCap
+
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
+theorem isPreconnected_neckCentralDomain (δ : ℝ) : IsPreconnected (neckCentralDomain δ) := by
+  apply (_root_.Topology.IsInducing.subtypeVal.isPreconnected_image).mp
+  have himage : (Subtype.val : neckBuffer δ → NeckCylinder) '' neckCentralDomain δ =
+      (univ : Set (Sphere 2)) ×ˢ Ioo (-δ⁻¹) δ⁻¹ := by
+    ext p
+    constructor
+    · rintro ⟨q, hq, rfl⟩
+      exact ⟨mem_univ _, hq⟩
+    · rintro ⟨_, hp⟩
+      refine ⟨⟨p, ?_⟩, hp, rfl⟩
+      change -δ⁻¹ - 1 < p.2 ∧ p.2 < δ⁻¹ + 1
+      constructor <;> linarith [hp.1, hp.2]
+  erw [himage]
+  exact isPreconnected_univ.prod isPreconnected_Ioo
+
+theorem isCompact_standardCapWindow_norm_le (D : ℝ) :
+    IsCompact {y : standardCapWindow D | ‖y.val‖ ≤ D} := by
+  rw [Subtype.isCompact_iff]
+  have himage : Subtype.val '' {y : standardCapWindow D | ‖y.val‖ ≤ D} =
+      Metric.closedBall (0 : ThreeSpace) D := by
+    ext z
+    constructor
+    · rintro ⟨y, hy, rfl⟩
+      simpa using hy
+    · intro hz
+      have hz' : ‖z‖ ≤ D := by simpa using hz
+      exact ⟨⟨z, show ‖z‖ < D + 1 by linarith⟩, hz', rfl⟩
+  rw [himage]
+  exact isCompact_closedBall 0 D
+
+variable (δ : ℝ) (ζ a : Sphere 2 ≃ₜ Sphere 2) (B : Topology.Manifold.ThreeBall ≃ₜ Topology.Manifold.ThreeBall)
+  (hboundary : ∀ y, B (Topology.Manifold.sphereToThreeBall y) = Topology.Manifold.sphereToThreeBall (a y))
+
+include hboundary in
+theorem staticCapGluingRel_reparametrize_iff
+    (x y : neckRetainedCollar δ ⊕ Topology.Manifold.ThreeBall) :
+    staticCapGluingRel δ (a.trans ζ) x y ↔
+      staticCapGluingRel δ ζ
+        (Homeomorph.sumCongr (Homeomorph.refl (neckRetainedCollar δ)) B x)
+        (Homeomorph.sumCongr (Homeomorph.refl (neckRetainedCollar δ)) B y) := by
+  let e := Homeomorph.sumCongr (Homeomorph.refl (neckRetainedCollar δ)) B
+  constructor
+  · rintro ⟨z, hz, rfl, rfl⟩
+    refine ⟨a z, hz, ?_, rfl⟩
+    exact congrArg Sum.inr (hboundary z)
+  · rintro ⟨z, hz, hx, hy⟩
+    refine ⟨a.symm z, hz, ?_, ?_⟩
+    · apply e.injective
+      change e x = Sum.inr (B (Topology.Manifold.sphereToThreeBall (a.symm z)))
+      rw [hboundary, a.apply_symm_apply]
+      exact hx
+    · apply e.injective
+      change e y = Sum.inl (⟨(ζ (a (a.symm z)), 0), le_rfl, hz⟩ : neckRetainedCollar δ)
+      rw [a.apply_symm_apply]
+      exact hy
+
+end DifferentialGeometry.Geometry.Neck
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+  [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+
+omit [T2Space M] [SigmaCompactSpace M] in
+theorem NormalizedNeck.isOpenEmbedding_chart {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ}
+    (N : NormalizedNeck h δ k) : Topology.IsOpenEmbedding N.chart :=
+  ⟨N.chart_smooth.isEmbedding, Manifold.isOpen_range_of_isSmoothEmbedding
+    (by simp [ThreeSpace]) N.chart_smooth⟩
+
+theorem nonempty_tangentOrientationSection_standardCapWindow (D : ℝ) :
+    Nonempty (TangentOrientationSection (standardCapWindow D)) := by
+  let e := (finCongr (by simp : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3)).symm
+  let o := DifferentialGeometry.Topology.Manifold.euclideanSmoothOrientation
+    (EuclideanSpace ℝ (Fin 3))
+    (Orientation.reindex ℝ (EuclideanSpace ℝ (Fin 3)) e
+      ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation))
+  obtain ⟨O, _⟩ :=
+    DifferentialGeometry.Topology.Manifold.exists_manifoldOrientation_eq_of_smoothOrientation
+      (𝓡 3) o
+  have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by simp
+  let O₃ : DifferentialGeometry.ManifoldOrientation (𝓡 3) (EuclideanSpace ℝ (Fin 3)) 3 :=
+    cast (congrArg (fun n =>
+      DifferentialGeometry.ManifoldOrientation (𝓡 3) (EuclideanSpace ℝ (Fin 3)) n) hdim) O
+  let oE : TangentOrientationSection (EuclideanSpace ℝ (Fin 3)) :=
+    { orientation := O₃.orientation, locally_constant := O₃.locally_constant }
+  exact ⟨oE.restrictOpen (standardCapWindow D)⟩
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology

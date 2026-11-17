@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornComponents
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckCoordinates
+public import DifferentialGeometry.Geometry.Neck.StaticCap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffRemainingFields
 public import DifferentialGeometry.Topology.Connected.CoverBySides
 
@@ -43,7 +44,8 @@ theorem neckCentralDomain_subset_positive_horn_of_scale_gt
     (hscale : Λ * (P.coreRadius ^ 2)⁻¹ < (1 - 4323 * δ) * N.scale) :
     N.chart '' neckCentralDomain δ ⊆ P.horn c e '' (univ ×ˢ Ioi (0 : ℝ)) := by
   apply P.subset_positive_horn_of_isPreconnected_of_scalar_gt c e
-    ((isPreconnected_neckCentralDomain δ).image _ N.chart.continuous.continuousOn)
+    ((DifferentialGeometry.Geometry.Neck.isPreconnected_neckCentralDomain δ).image _
+      N.chart.continuous.continuousOn)
   · let z : neckBuffer δ := ⟨(N.sphereMark, 0), by
       change -δ⁻¹ - 1 < 0 ∧ 0 < δ⁻¹ + 1
       constructor <;> linarith [inv_pos.mpr N.delta_pos]⟩

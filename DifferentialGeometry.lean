@@ -21760,6 +21760,7 @@ public import DifferentialGeometry.Geometry.Neck.ResidualExpression
 public import DifferentialGeometry.Geometry.Neck.RetainedVolume
 public import DifferentialGeometry.Geometry.Neck.RicciActionExpression
 public import DifferentialGeometry.Geometry.Neck.RicciRayleigh
+public import DifferentialGeometry.Geometry.Neck.RoundCylinderVertical
 public import DifferentialGeometry.Geometry.Neck.Scalar
 public import DifferentialGeometry.Geometry.Neck.ScalarBounds
 public import DifferentialGeometry.Geometry.Neck.ScalarControl
@@ -28840,6 +28841,7 @@ public import DifferentialGeometry.Topology.Schoenflies.SphereCompression
 public import DifferentialGeometry.Topology.Semicontinuity
 public import DifferentialGeometry.Topology.Semicontinuity.Infimum
 public import DifferentialGeometry.Topology.Semicontinuity.Sequential
+public import DifferentialGeometry.Topology.Separation.Basic
 public import DifferentialGeometry.Topology.Separation.ClosedCover
 public import DifferentialGeometry.Topology.Separation.ComplementPair
 public import DifferentialGeometry.Topology.Separation.FiniteCompact
@@ -28859,6 +28861,7 @@ public import DifferentialGeometry.Topology.Sequences.SeedGuardRegime
 public import DifferentialGeometry.Topology.Sequences.Subsequence
 public import DifferentialGeometry.Topology.Sequences.UniformEventually
 public import DifferentialGeometry.Topology.Sets.Basic
+public import DifferentialGeometry.Topology.Sets.InteriorClosure
 public import DifferentialGeometry.Topology.Sets.RegularClosed
 public import DifferentialGeometry.Topology.SigmaCompactOpen
 public import DifferentialGeometry.Topology.Simplex

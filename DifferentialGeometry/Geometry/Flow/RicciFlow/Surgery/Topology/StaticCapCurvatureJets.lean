@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullbackScaling
+public import DifferentialGeometry.Geometry.Neck.StaticCap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardActionComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCurvatureComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PresentedStaticCapHistory
@@ -20,21 +21,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem isCompact_standardCapWindow_norm_le (D : ℝ) :
-    IsCompact {y : standardCapWindow D | ‖y.val‖ ≤ D} := by
-  rw [Subtype.isCompact_iff]
-  have himage : Subtype.val '' {y : standardCapWindow D | ‖y.val‖ ≤ D} =
-      Metric.closedBall (0 : ThreeSpace) D := by
-    ext z
-    constructor
-    · rintro ⟨y, hy, rfl⟩
-      simpa using hy
-    · intro hz
-      have hz' : ‖z‖ ≤ D := by simpa using hz
-      exact ⟨⟨z, show ‖z‖ < D + 1 by linarith⟩, hz', rfl⟩
-  rw [himage]
-  exact isCompact_closedBall 0 D
-
 namespace MetricCutCapEvent.PresentedStaticCap
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
@@ -47,7 +33,7 @@ theorem metricDerivNorm_window_lt {i : ℕ} (hi : i ≤ m) (x : standardCapWindo
       (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) x < ε := by
   have hclose := S.witness.window_closeness
   rw [standardCapMetric_eq_metric] at hclose
-  obtain ⟨C, -, hC⟩ := metricDerivNorm_bddOn (isCompact_standardCapWindow_norm_le D) m
+  obtain ⟨C, -, hC⟩ := metricDerivNorm_bddOn (DifferentialGeometry.Geometry.Neck.isCompact_standardCapWindow_norm_le D) m
     S.witness.windowMetric (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
     (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
   have hbdd : BddAbove {r : ℝ | ∃ a' : ℕ, a' ≤ m ∧ ∃ y : standardCapWindow D,

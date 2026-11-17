@@ -1,10 +1,12 @@
 module
 
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateInverse
 
 @[expose] public section
 
 noncomputable section
+open Set
 open scoped ContDiff Topology
 
 namespace DifferentialGeometry.Analysis
@@ -54,5 +56,22 @@ theorem exists_localInverse_of_hasFDerivAt_equiv
       ContDiffOn ℝ ∞ e e.source ∧ ContDiffOn ℝ ∞ e.symm e.target ∧
       (∀ x, e x = f x) :=
   exists_localInverse_of_hasFDerivAt_equiv_of_ne_zero (𝕜 := ℝ) (n := ∞) (by simp) hf hU hx₀ hdf
+
+theorem real_line_coordinate_inverse (R : ℝ) :
+    IsOpen (Subtype.val '' Metric.ball (0 : (⊤ : Submodule ℝ ℝ)) R) ∧
+      ∃ σ : ℝ → (⊤ : Submodule ℝ ℝ),
+        InvOn σ (fun t : (⊤ : Submodule ℝ ℝ) => t.val) (Metric.ball 0 R)
+          (Subtype.val '' Metric.ball (0 : (⊤ : Submodule ℝ ℝ)) R) ∧
+        ContDiffOn ℝ ∞ σ (Subtype.val '' Metric.ball (0 : (⊤ : Submodule ℝ ℝ)) R) := by
+  simpa only [ContinuousLinearMap.id_apply, add_zero, zero_add] using
+    exists_smooth_inverse_retained_coordinate_graph (⊤ : Submodule ℝ ℝ)
+      (ContinuousLinearMap.id ℝ ℝ) (ContinuousLinearMap.norm_id_le)
+      (m := 1) (a := 0) (fun v hv => by simp) (by norm_num) (by simp)
+      (fun _t => (0 : ℝ)) contDiffOn_const (fun t _ht => by
+        have hd : fderiv ℝ (fun _t : (⊤ : Submodule ℝ ℝ) => (0 : ℝ)) t = 0 :=
+          (hasFDerivAt_const (0 : ℝ) t).fderiv
+        rw [hd]
+        change ‖(0 : (⊤ : Submodule ℝ ℝ) →L[ℝ] ℝ)‖ ≤ (0 : ℝ)
+        exact le_of_eq ContinuousLinearMap.opNorm_zero) (0 : ℝ)
 
 end DifferentialGeometry.Analysis

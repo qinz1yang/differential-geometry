@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.GlobalSmoothing
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalApproximation
 public import DifferentialGeometry.Analysis.InnerProductSpace.ChordAngle
+public import DifferentialGeometry.Geometry.Comparison.AdaptedStabilityRiemannian
 
 @[expose] public section
 
@@ -11,8 +12,9 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter Manifold Set
-open scoped Topology ContDiff Manifold NNReal
+open scoped Topology ContDiff Manifold NNReal Bundle
 open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -141,3 +143,55 @@ theorem exists_localized_point_distance_smoothing (g : SmoothRiemannianMetric I 
     (Set.subset_compl_singleton_iff.mpr hpU) hdiam hC hCU he
 
 end DifferentialGeometry.Geometry.Collapse
+
+namespace DifferentialGeometry.Geometry.Comparison
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+variable [RiemannianBundle (fun x : M => TangentSpace I x)]
+  [IsRiemannianManifold I M] [CompleteSpace M]
+  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
+
+theorem radial_adapted_of_lipschitz_comparison (g : SmoothRiemannianMetric I M)
+    (hEnorm : IsMetricNorm g) (p q : M) {η φ Φ : M → ℝ} {γ t ε ζ : ℝ}
+    (hγ : 0 < γ) (ht : 0 ≤ t) (hε : 0 ≤ ε) (hζ : γ + (t + ε) ≤ ζ)
+    (hηs : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ η (Metric.ball q 1))
+    (hφs : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ φ (Metric.ball q 1)) (hφq : φ q = 0)
+    (hηdiff : ∀ x y, |(η x - dist x p) - (η y - dist y p)| ≤ ε * dist x y)
+    (hcomp : ∀ x y, |((dist p x - dist p q) - φ x) -
+      ((dist p y - dist p q) - φ y)| ≤ t * dist x y)
+    (hφlip : ∀ x ∈ Metric.ball q 1, ∀ y ∈ Metric.ball q 1,
+      |φ x - φ y| ≤ (1 + γ) * dist x y)
+    (hφ1 : ∀ x ∈ Metric.ball q 1, Metric.infDist (φ x) (Ioo (-1 : ℝ) 1) ≤ γ)
+    (hφ2 : ∀ s ∈ Ioo (-1 : ℝ) 1, Metric.infDist s (φ '' Metric.ball q 1) ≤ γ)
+    (hφtest : ∀ x ∈ Metric.ball q 1, ∀ y ∈ Metric.ball q γ⁻¹, 1 < dist x y →
+      ∀ w : TangentSpace I x, g.inner x w w = 1 →
+      intrinsicGeodesic g hEnorm x w (dist x y) = y →
+      |mvfderiv (I := I) φ x w - (Φ y - Φ x) / dist x y| < γ) :
+    (∀ x ∈ Metric.ball q 1, ∀ y ∈ Metric.ball q 1,
+      |(η x - η q) - (η y - η q)| ≤ (1 + ζ) * dist x y) ∧
+    (∀ x ∈ Metric.ball q 1, Metric.infDist (η x - η q) (Ioo (-1 : ℝ) 1) ≤ ζ) ∧
+    (∀ s ∈ Ioo (-1 : ℝ) 1,
+      Metric.infDist s ((fun x => η x - η q) '' Metric.ball q 1) ≤ ζ) ∧
+    ∀ x ∈ Metric.ball q 1, ∀ y ∈ Metric.ball q ζ⁻¹, 1 < dist x y →
+      ∀ w : TangentSpace I x, g.inner x w w = 1 →
+      intrinsicGeodesic g hEnorm x w (dist x y) = y →
+      |mvfderiv (I := I) (fun x => η x - η q) x w - (Φ y - Φ x) / dist x y| < ζ := by
+  apply adapted_of_lipschitz_perturbation g hEnorm q hγ (add_nonneg ht hε) hζ
+    hφs (hηs.sub contMDiffOn_const) hφq (sub_self _) hφlip hφ1 hφ2 hφtest
+  intro x _hx y _hy
+  have hsplit : ((η x - η q) - φ x) - ((η y - η q) - φ y) =
+      ((η x - dist x p) - (η y - dist y p)) +
+        (((dist p x - dist p q) - φ x) - ((dist p y - dist p q) - φ y)) := by
+    rw [dist_comm x p, dist_comm y p]
+    ring
+  rw [hsplit]
+  exact (abs_add_le _ _).trans ((add_le_add (hηdiff x y) (hcomp x y)).trans_eq (by ring))
+
+end DifferentialGeometry.Geometry.Comparison

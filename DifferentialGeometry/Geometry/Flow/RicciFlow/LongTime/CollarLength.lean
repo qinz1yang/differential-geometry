@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Neck.RecenteringBounds
+public import DifferentialGeometry.Geometry.Neck.RoundCylinderVertical
 public import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierProductModel
 
@@ -45,16 +46,6 @@ theorem collarCurve_val_of_mem (δ : ℝ) (hδ : 0 < δ) (y : Sphere 2) {z : ℝ
     {t : ℝ} (ht : t ∈ Icc 0 z) :
     (((collarCurve δ hδ y z hz t).1 : neckBuffer δ) : NeckCylinder) = (y, t) := by
   rw [collarCurve_val, min_eq_left ht.2, max_eq_right ht.1]
-
-theorem roundCylinder_vertical (x : NeckCylinder) (V : TangentSpace NeckCylinderModel x)
-    (h1 : V.1 = 0) (h2 : V.2 = 1) : roundCylinderMetric.inner x V V = 1 := by
-  rw [roundCylinderMetric_eq_geometry, DifferentialGeometry.Geometry.Metric.roundCylinderMetric_inner,
-    h1, h2]
-  have hz : DifferentialGeometry.Geometry.dIncl (E := ThreeSpace) (n := 2) x.1
-      (0 : TangentSpace (𝓡 2) x.1) = 0 := map_zero _
-  simp only [inner_self_eq_norm_sq_to_K, Real.ringHom_apply, mul_one, add_eq_right, mul_eq_zero,
-    OfNat.ofNat_ne_zero, ne_eq, not_false_eq_true, pow_eq_zero_iff, norm_eq_zero, false_or]
-  exact hz
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -135,7 +126,7 @@ theorem collar_length_le {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpa
       ((0 : TangentSpace (𝓡 2) y), (1 : ℝ))
     have hone : (roundCylinderMetric.restrictOpen (neckBuffer δ)).inner (γ t).1 V V = 1 := by
       rw [SmoothRiemannianMetric.restrictOpen_inner]
-      exact roundCylinder_vertical ((γ t).1 : NeckCylinder) V rfl rfl
+      exact DifferentialGeometry.Geometry.roundCylinder_vertical ((γ t).1 : NeckCylinder) V rfl rfl
     have hb := (DifferentialGeometry.Geometry.Metric.inner_bounds_of_metricDerivNorm_le (roundCylinderMetric.restrictOpen (neckBuffer δ))
       N.normalizedMetric (γ t).1 hsmall V).2
     have hN := N.normalized_inner (γ t).1 V V

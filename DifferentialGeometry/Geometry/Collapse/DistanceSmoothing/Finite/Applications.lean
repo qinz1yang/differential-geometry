@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.LocalizedDistanceSmoothing
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.ChartMetric
 public import DifferentialGeometry.Analysis.InnerProductSpace.ChordAngle
 
 @[expose] public section
@@ -23,23 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem sqrt_finite_inner_sub_le_arccos {n : ℕ∞ω}
-    (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) {q : M}
-    {v v' : TangentSpace I q} (hv : g.inner q v v = 1) (hv' : g.inner q v' v' = 1) :
-    Real.sqrt (g.inner q (v - v') (v - v')) ≤ Real.arccos (g.inner q v v') := by
-  let _ : Bundle.RiemannianBundle (TangentSpace I : M → Type _) :=
-    ⟨g.toContinuousRiemannianMetric.toRiemannianMetric⟩
-  have hinner (x y : TangentSpace I q) : inner ℝ x y = g.inner q x y := rfl
-  have hnorm (x : TangentSpace I q) : ‖x‖ = Real.sqrt (g.inner q x x) := by
-    rw [norm_eq_sqrt_real_inner, hinner x x]
-  have hvnorm : ‖v‖ = 1 := by rw [hnorm, hv, Real.sqrt_one]
-  have hv'norm : ‖v'‖ = 1 := by rw [hnorm, hv', Real.sqrt_one]
-  have h := DifferentialGeometry.Analysis.InnerProductSpace.norm_sub_le_arccos_inner
-    hvnorm hv'norm
-  rw [hnorm (v - v'), hinner v v'] at h
-  exact h
-
 variable [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
 
 theorem exists_localized_distance_smoothing_finite_of_arccos [CompleteSpace M] {r : ℕ∞}
@@ -60,7 +44,7 @@ theorem exists_localized_distance_smoothing_finite_of_arccos [CompleteSpace M] {
       ∀ x ∈ O, ∀ v ∈ finiteMinimizingDirectionsTo g Y x, ∀ w : TangentSpace I x,
         |mvfderiv (I := I) F x w + g.inner x v w| ≤ ε / 25 * Real.sqrt (g.inner x w w) :=
   exists_localized_distance_smoothing_with_gradient_bound g hr hnorm hε hY hYne hU hUY
-    (fun q hq v hv v' hv' => (sqrt_finite_inner_sub_le_arccos g hv.1 hv'.1).trans_lt
+    (fun q hq v hv v' hv' => (DifferentialGeometry.Geometry.Comparison.sqrt_finite_inner_sub_le_arccos g hv.1 hv'.1).trans_lt
       (hdir q hq v hv v' hv')) hC hCU he
 
 theorem exists_localized_point_distance_smoothing_with_gradient_bound [CompleteSpace M] {r : ℕ∞}

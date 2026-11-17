@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessUniformTransport
+public import DifferentialGeometry.Geometry.Neck.StaticCap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardActionComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardClosenessEndpointWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSpatialCanonicalMargins
@@ -21,24 +22,6 @@ namespace DifferentialGeometry.RicciFlow
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-
-theorem nonempty_tangentOrientationSection_standardCapWindow (D : ℝ) :
-    Nonempty (TangentOrientationSection (standardCapWindow D)) := by
-  let e := (finCongr (by simp : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3)).symm
-  let o := DifferentialGeometry.Topology.Manifold.euclideanSmoothOrientation
-    (EuclideanSpace ℝ (Fin 3))
-    (Orientation.reindex ℝ (EuclideanSpace ℝ (Fin 3)) e
-      ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation))
-  obtain ⟨O, _⟩ :=
-    DifferentialGeometry.Topology.Manifold.exists_manifoldOrientation_eq_of_smoothOrientation
-      (𝓡 3) o
-  have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by simp
-  let O₃ : DifferentialGeometry.ManifoldOrientation (𝓡 3) (EuclideanSpace ℝ (Fin 3)) 3 :=
-    cast (congrArg (fun n =>
-      DifferentialGeometry.ManifoldOrientation (𝓡 3) (EuclideanSpace ℝ (Fin 3)) n) hdim) O
-  let oE : TangentOrientationSection (EuclideanSpace ℝ (Fin 3)) :=
-    { orientation := O₃.orientation, locally_constant := O₃.locally_constant }
-  exact ⟨oE.restrictOpen (standardCapWindow D)⟩
 
 private theorem le_mul_of_half_scalar_lower {τ c₀ T RS RQ : ℝ} (hτ : 0 ≤ τ) (hc₀ : 0 < c₀)
     (hT1 : T < 1) (hQ : c₀ / (1 - T) ≤ RQ) (hS : 1 / 2 * RQ ≤ RS)

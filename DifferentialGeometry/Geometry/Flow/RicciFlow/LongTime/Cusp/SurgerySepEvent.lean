@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryCollar
+public import DifferentialGeometry.Topology.Separation.Basic
+public import DifferentialGeometry.Geometry.Neck.StaticCap
 
 @[expose] public section
 
@@ -11,53 +13,6 @@ open DifferentialGeometry DifferentialGeometry.RicciFlow.Surgery.Topology Differ
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
-
-section Abstract
-
-variable {X : Type*} [TopologicalSpace X] {ι : Type*} [Finite ι]
-
-theorem exists_slab_separation {Rt : Set X} (hRt : IsClosed Rt) {A O S : ι → Set X}
-    (hA : ∀ b, IsClosed (A b)) (hO : ∀ b, IsOpen (O b)) (hAO : ∀ b, A b ⊆ O b ∪ S b)
-    (hRO : ∀ b, Rt ∩ O b ⊆ A b) (hfr : ∀ x ∈ Rt, x ∉ interior Rt → ∃ b, x ∈ A b ∩ O b) :
-    IsOpen (Rt \ ⋃ b, A b) ∧ IsClosed (Rt \ ⋃ b, O b) ∧ Rt \ ⋃ b, O b ⊆ interior Rt ∧
-      Rt \ ⋃ b, A b ⊆ interior (Rt \ ⋃ b, O b) ∧
-      closure (Rt \ ⋃ b, A b) ⊆ (Rt \ ⋃ b, A b) ∪ ⋃ b, S b := by
-  have hUint : Rt \ ⋃ b, A b ⊆ interior Rt := by
-    rintro x ⟨hxR, hxA⟩
-    by_contra hx
-    obtain ⟨b, hb⟩ := hfr x hxR hx
-    exact hxA (mem_iUnion.2 ⟨b, hb.1⟩)
-  have hUopen : IsOpen (Rt \ ⋃ b, A b) := by
-    have : Rt \ ⋃ b, A b = interior Rt \ ⋃ b, A b := by
-      ext x
-      exact ⟨fun h => ⟨hUint h, h.2⟩, fun h => ⟨interior_subset h.1, h.2⟩⟩
-    rw [this]
-    exact isOpen_interior.sdiff (isClosed_iUnion_of_finite hA)
-  have hKclosed : IsClosed (Rt \ ⋃ b, O b) := hRt.sdiff (isOpen_iUnion hO)
-  have hKint : Rt \ ⋃ b, O b ⊆ interior Rt := by
-    rintro x ⟨hxR, hxO⟩
-    by_contra hx
-    obtain ⟨b, hb⟩ := hfr x hxR hx
-    exact hxO (mem_iUnion.2 ⟨b, hb.2⟩)
-  have hUK : Rt \ ⋃ b, A b ⊆ Rt \ ⋃ b, O b := by
-    rintro u ⟨huR, huA⟩
-    refine ⟨huR, fun huO => ?_⟩
-    obtain ⟨b, hb⟩ := mem_iUnion.1 huO
-    exact huA (mem_iUnion.2 ⟨b, hRO b ⟨huR, hb⟩⟩)
-  refine ⟨hUopen, hKclosed, hKint, interior_maximal hUK hUopen, ?_⟩
-  intro x hx
-  have hxR : x ∈ Rt := closure_minimal (fun u hu => hu.1) hRt hx
-  by_cases hxU : x ∈ Rt \ ⋃ b, A b
-  · exact Or.inl hxU
-  · right
-    obtain ⟨b, hxA⟩ := mem_iUnion.1 (by_contra fun h => hxU ⟨hxR, h⟩ : x ∈ ⋃ b, A b)
-    by_cases hxS : x ∈ S b
-    · exact mem_iUnion.2 ⟨b, hxS⟩
-    · have hxO : x ∈ O b := (hAO b hxA).resolve_right hxS
-      obtain ⟨u, huO, huU⟩ := mem_closure_iff.1 hx (O b) (hO b) hxO
-      exact absurd (mem_iUnion.2 ⟨b, hRO b ⟨huU.1, huO⟩⟩) huU.2
-
-end Abstract
 
 section Event
 
@@ -82,7 +37,7 @@ theorem isOpen_neckSlab (R : GeometricCutoffRecord H i p)
       exact ⟨y, hy, rfl⟩
   rw [h2]
   exact (H.event i).incoming.terminalRegularOpen.isOpen.isOpenMap_subtype_val _
-    ((neck_chart_isOpenEmbedding (R.static b).neck).isOpenMap _ h1)
+    (((R.static b).neck.isOpenEmbedding_chart).isOpenMap _ h1)
 
 theorem isCompact_neckSlab (R : GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex) {S : Set ℝ} (hS : IsCompact S)
@@ -295,7 +250,7 @@ theorem exists_event_separation (R : GeometricCutoffRecord H i p)
       have h1 := hcol b
       have h2 := hS hz
       constructor <;> linarith [h2.1, h2.2]
-  obtain ⟨hUo, hKc, hKint, hUK, hcl⟩ := exists_slab_separation
+  obtain ⟨hUo, hKc, hKint, hUK, hcl⟩ := DifferentialGeometry.Topology.exists_slab_separation
     (ι := (H.event i).RetainedBoundaryIndex) hRtc.isClosed
     (A := fun b => neckSlab R b (Icc 0 50)) (O := fun b => neckSlab R b (Ioo (-2) 50))
     (S := fun b => neckSlab R b {50})

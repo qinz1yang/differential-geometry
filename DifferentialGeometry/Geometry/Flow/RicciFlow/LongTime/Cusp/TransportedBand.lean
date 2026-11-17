@@ -18,17 +18,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem not_mem_closure_of_open_neg {X : Type*} [TopologicalSpace X] (S : X → ℝ)
-    {O B : Set X} (hO : IsOpen O) (hneg : ∀ x ∈ O, S x < 0) (hB : ∀ p ∈ B, 1 / 2 ≤ S p)
-    {x : X} (hx : x ∈ O) : x ∉ closure B := by
-  exact Set.not_mem_closure_of_isOpen_of_lt_of_le (S := S) (O := O) (B := B)
-    (a := 0) (b := 1 / 2) hO (by norm_num) hneg hB hx
-
-theorem image_subset_interior_closure {D X : Type*} [TopologicalSpace D] (ι : D → X)
-    {C D' : Set D} (hCD : C ⊆ D') (hD' : IsOpen D') :
-    ι '' C ⊆ ι '' interior (closure D') :=
-  image_mono (hCD.trans (interior_maximal subset_closure hD'))
-
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 

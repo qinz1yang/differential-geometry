@@ -2,6 +2,7 @@ module
 
 public import Batteries.Tactic.OpenPrivate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HornSeparationSliceTransfer
+public import DifferentialGeometry.Geometry.Neck.StaticCap
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HornCentralSphereSeparation
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -50,7 +51,8 @@ theorem neck_chart_notMem_core_of_frontier_scalar_lt
     constructor <;> linarith [inv_pos.mpr hδpos]
   have hmark : N.chart z0 = N.center := N.marked
   have hS : IsPreconnected (N.chart '' neckCentralDomain δ) :=
-    (isPreconnected_neckCentralDomain δ).image _ N.chart.continuous.continuousOn
+    (DifferentialGeometry.Geometry.Neck.isPreconnected_neckCentralDomain δ).image _
+      N.chart.continuous.continuousOn
   have hcenter_core : N.center ∉ P.core c := by
     intro hcore
     have hbase : N.center ∈ (range fun p : HalfNeckCylinder => P.horn c e p.1) ∩ P.core c :=
@@ -93,7 +95,8 @@ theorem neckCentralDomain_subset_horn_of_frontier_scalar_lt
   have hmark : N.chart z = N.center := N.marked
   let S := N.chart '' neckCentralDomain δ
   have hS : IsPreconnected S :=
-    (isPreconnected_neckCentralDomain δ).image _ N.chart.continuous.continuousOn
+    (DifferentialGeometry.Geometry.Neck.isPreconnected_neckCentralDomain δ).image _
+      N.chart.continuous.continuousOn
   have hne : S.Nonempty := ⟨N.chart z, ⟨z, hz, rfl⟩⟩
   have hcenterS : N.center ∈ S := hmark ▸ mem_image_of_mem N.chart hz
   have hcenterc : ConnectedComponents.mk N.center = c := by

@@ -17,12 +17,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem not_mem_closure_of_open_neg_nonneg {X : Type*} [TopologicalSpace X] (S : X → ℝ)
-    {O B : Set X} (hO : IsOpen O) (hneg : ∀ x ∈ O, S x < 0) (hB : ∀ p ∈ B, 0 ≤ S p)
-    {x : X} (hx : x ∈ O) : x ∉ closure B := by
-  exact Set.not_mem_closure_of_isOpen_of_lt_of_le (S := S) (O := O) (B := B)
-    (a := 0) (b := 0) hO le_rfl hneg hB hx
-
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 

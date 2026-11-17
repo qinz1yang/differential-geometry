@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.TerminalCoreTruncation
+public import DifferentialGeometry.Geometry.Neck.StaticCap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChartTailHornBridge
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
@@ -19,21 +20,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
-theorem isPreconnected_neckCentralDomain (δ : ℝ) : IsPreconnected (neckCentralDomain δ) := by
-  apply (_root_.Topology.IsInducing.subtypeVal.isPreconnected_image).mp
-  have himage : (Subtype.val : neckBuffer δ → NeckCylinder) '' neckCentralDomain δ =
-      (univ : Set (Sphere 2)) ×ˢ Ioo (-δ⁻¹) δ⁻¹ := by
-    ext p
-    constructor
-    · rintro ⟨q, hq, rfl⟩
-      exact ⟨mem_univ _, hq⟩
-    · rintro ⟨_, hp⟩
-      refine ⟨⟨p, ?_⟩, hp, rfl⟩
-      change -δ⁻¹ - 1 < p.2 ∧ p.2 < δ⁻¹ + 1
-      constructor <;> linarith [hp.1, hp.2]
-  erw [himage]
-  exact isPreconnected_univ.prod isPreconnected_Ioo
 
 namespace TerminalCorePresentation
 
@@ -64,7 +50,8 @@ theorem neckCentralDomain_subset_horn_of_scalar_high
   have hmark : N.chart z = N.center := N.marked
   let S := N.chart '' neckCentralDomain δ
   have hS : IsPreconnected S :=
-    (isPreconnected_neckCentralDomain δ).image _ N.chart.continuous.continuousOn
+    (DifferentialGeometry.Geometry.Neck.isPreconnected_neckCentralDomain δ).image _
+      N.chart.continuous.continuousOn
   have hne : S.Nonempty := ⟨N.chart z, ⟨z, hz, rfl⟩⟩
   have hcenterS : N.center ∈ S := hmark ▸ mem_image_of_mem N.chart hz
   have hcenterc : ConnectedComponents.mk N.center = c := by
