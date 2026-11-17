@@ -276,4 +276,24 @@ theorem exists_rankOne_coordinate_value_tolerance {L T e σ : ℝ} (hL : 0 < L)
   · intro x hx x' hx' hxx' w hw hwx'
     exact (hφtest x hx x' (hballT hx') hxx' w hw hwx').trans (by linarith)
 
+theorem rankOne_coordinate_derivative_lower (g : SmoothRiemannianMetric I M)
+    (hEnorm : IsMetricNorm (I := I) g) {Y : Type*} [MetricSpace Y] (p : M) (y₀ : Y)
+    {L T e σ : ℝ} (hL : 0 < L) (hT : 2 * L < T) (he : 0 < e) (hσ : 0 < σ) (hσone : σ < 1) :
+    ∃ β₀ : ℝ, 0 < β₀ ∧ ∀ β : ℝ, 0 < β → β < β₀ →
+      ∀ α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β,
+      (∀ y ∈ Metric.ball p β⁻¹, SectionalBoundedBelowAt g y (-β ^ 2)) →
+      ∃ η : M → ℝ, η p = 0 ∧ (∀ x ∈ Metric.ball p L, |η x - (α.toFun x).fst| < e) ∧
+        ∀ x ∈ Metric.ball p L, ∀ x' ∈ Metric.ball p T, L < dist x x' →
+          ∀ w : TangentSpace I x, g.inner x w w = 1 →
+          intrinsicGeodesic g hEnorm x w (dist x x') = x' → ∀ κ : ℝ,
+          1 - κ ≤ ((α.toFun x').fst - (α.toFun x).fst) / dist x x' →
+          1 - κ - σ < mvfderiv (I := I) η x w := by
+  obtain ⟨β₀, hβ₀, hcoord⟩ := exists_rankOne_coordinate_value_tolerance hL hT he hσ hσone
+  refine ⟨β₀, hβ₀, fun β hβ hβsmall α hsec => ?_⟩
+  obtain ⟨η, -, -, -, -, hηp, -, hvalue, -, -, htest⟩ :=
+    hcoord β hβ hβsmall E H I M g hEnorm Y p y₀ α hsec
+  refine ⟨η, hηp, hvalue, fun x hx x' hx' hxx' w hw hwx' κ hκ => ?_⟩
+  have h := (abs_lt.mp (htest x hx x' hx' hxx' w hw hwx')).1
+  linarith
+
 end DifferentialGeometry.Geometry.Comparison

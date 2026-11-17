@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.OverlapBindings
+public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingOverlapComparison
 public import DifferentialGeometry.Geometry.Fibration.RiemannianOverlapComparison
 
 @[expose] public section

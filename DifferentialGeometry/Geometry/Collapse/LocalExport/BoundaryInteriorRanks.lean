@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.RankStrataBallLocality
+public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankLocality
 public import DifferentialGeometry.Geometry.Boundary.InteriorCompletion
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 

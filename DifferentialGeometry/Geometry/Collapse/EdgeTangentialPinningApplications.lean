@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeTangentialPinning
-public import DifferentialGeometry.Geometry.Collapse.RankOneValueCoordinatesApplications
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RankOneValueCoordinates
 
 @[expose] public section
 
@@ -50,21 +50,22 @@ theorem exists_pinned_edge_tangential_coordinate (g : SmoothRiemannianMetric I M
   have hσs : 0 < σ ∧ σ ≤ σ₀ ∧ σ < 1 :=
     ⟨lt_min hσ₀hpin.1 one_half_pos, min_le_left _ _, (min_le_right _ _).trans_lt one_half_lt_one⟩
   refine ⟨σ₀, hσ₀hpin.1, fun Δ hΔ => ?_⟩
-  obtain ⟨β₀, hβ₀hcoord⟩ := exists_edge_tangential_coordinate hΔ hμ hσs.1 hσs.2.2
+  obtain ⟨β₀, hβ₀hcoord⟩ := Comparison.exists_rankOne_coordinate_value_tolerance
+    (by linarith : (0 : ℝ) < 100 * Δ) (by linarith : 2 * (100 * Δ) < 1000 * Δ)
+    (by positivity : 0 < μ * Δ) hσs.1 hσs.2.2
   obtain ⟨b₁, hb₁hpin⟩ := hσ₀hpin.2 Δ (zero_lt_one.trans_le hΔ)
   refine ⟨min β₀ b₁, lt_min hβ₀hcoord.1 hb₁hpin.1, fun b hb hbsmall α hsec => ?_⟩
-  obtain ⟨f, O, hbody⟩ :=
+  obtain ⟨f, O, hO, hCO, hf, hfp, hfl, hvalue, -, -, htest⟩ :=
     hβ₀hcoord.2 b hb (hbsmall.trans_le (min_le_left _ _)) E H I M g hEnorm Y p y₀ α hsec
-  exact ⟨f, O, hbody.1, hbody.2.1, hbody.2.2.1, hbody.2.2.2.1, hbody.2.2.2.2.2.1,
+  exact ⟨f, O, hO, hCO, hf, hfp, hvalue,
     fun y hy a ha1 ha2 hD v hv hva X =>
-      let hO : IsOpen O := hbody.1
-      let hyO : y ∈ O := hbody.2.1 (mem_closedBall.mpr (by
+      let hyO : y ∈ O := hCO (mem_closedBall.mpr (by
         have : dist y p < 16 * Δ := hy
         linarith))
       let hfy : MDifferentiableAt I 𝓘(ℝ, ℝ) f y :=
-        ((hbody.2.2.1 y hyO).contMDiffAt (hO.mem_nhds hyO)).mdifferentiableAt (by simp)
+        ((hf y hyO).contMDiffAt (hO.mem_nhds hyO)).mdifferentiableAt (by simp)
       hb₁hpin.2 σ σ₀ b (le_of_lt hσs.1) hσs.2.1 le_rfl hb (hbsmall.trans_le (min_le_right _ _))
-        E H I M g hEnorm Y p y₀ α hsec f hbody.2.2.2.2.1 hbody.2.2.2.2.2.2 y hy hfy a ha1
+        E H I M g hEnorm Y p y₀ α hsec f hfl htest y hy hfy a ha1
         ha2 hD v hv hva X⟩
 
 end DifferentialGeometry.Geometry.Collapse

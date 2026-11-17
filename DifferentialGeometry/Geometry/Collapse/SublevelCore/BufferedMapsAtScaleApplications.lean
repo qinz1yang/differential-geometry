@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.BufferedMapsAtScale
+public import DifferentialGeometry.Geometry.Metric.Convergence.BufferedMapsAtScale
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
 

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularStrainers
+public import DifferentialGeometry.Geometry.Comparison.AnnularStrainers
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousCircleProduction
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution

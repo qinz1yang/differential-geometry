@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorTransfer
-public import DifferentialGeometry.Geometry.Collapse.RankStrataBallLocality
+public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankLocality
 
 @[expose] public section
 

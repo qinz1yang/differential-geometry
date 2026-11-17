@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.EdgeRowThreshold
-public import DifferentialGeometry.Geometry.Collapse.SmallEdgeRows
+public import DifferentialGeometry.Geometry.Comparison.SmallModelDirections
 public import DifferentialGeometry.Geometry.Collapse.SmallZeroRows
 public import DifferentialGeometry.Geometry.Collapse.SmallEdgeThreshold
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteZeroCore.CompactClassification

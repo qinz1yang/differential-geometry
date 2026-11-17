@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunctionAtScaleApplications
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.BufferedMapsAtScale
+public import DifferentialGeometry.Geometry.Metric.Convergence.BufferedMapsAtScale
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.JointWitnessConeRadial
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallSublevelType
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlowOpenCore

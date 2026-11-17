@@ -24,7 +24,7 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Manifold
 
 universe u
 
@@ -51,17 +51,17 @@ theorem smallModel_gradient_add_inner (g : SmoothRiemannianMetric I3 M)
     (F : M → ℝ) (x : S.Carrier) (u : TangentSpace I3 x)
     (hF : MDifferentiableAt I3 𝓘(ℝ, ℝ) F (S.diffeo x)) :
     (S.metric g).inner x
-      (Operator.gradFun (S.metric g) (F ∘ S.diffeo) x + u)
-      (Operator.gradFun (S.metric g) (F ∘ S.diffeo) x + u) =
+      (Geometry.Operator.gradFun (S.metric g) (F ∘ S.diffeo) x + u)
+      (Geometry.Operator.gradFun (S.metric g) (F ∘ S.diffeo) x + u) =
       g.inner (S.diffeo x)
-        (Operator.gradFun g F (S.diffeo x) + mfderiv I3 I3 S.diffeo x u)
-        (Operator.gradFun g F (S.diffeo x) + mfderiv I3 I3 S.diffeo x u) := by
+        (Geometry.Operator.gradFun g F (S.diffeo x) + mfderiv I3 I3 S.diffeo x u)
+        (Geometry.Operator.gradFun g F (S.diffeo x) + mfderiv I3 I3 S.diffeo x u) := by
   let d := S.diffeo.mfderivToContinuousLinearEquiv (by simp) x
-  have hd : d (Operator.gradFun (S.metric g) (F ∘ S.diffeo) x) =
-      Operator.gradFun g F (S.diffeo x) := by
-    have hgrad : Operator.gradFun (S.metric g) (F ∘ S.diffeo) x =
-        d.symm (Operator.gradFun g F (S.diffeo x)) :=
-      Operator.gradientFun_pullbackCross g S.diffeo F x hF
+  have hd : d (Geometry.Operator.gradFun (S.metric g) (F ∘ S.diffeo) x) =
+      Geometry.Operator.gradFun g F (S.diffeo x) := by
+    have hgrad : Geometry.Operator.gradFun (S.metric g) (F ∘ S.diffeo) x =
+        d.symm (Geometry.Operator.gradFun g F (S.diffeo x)) :=
+      Geometry.Operator.gradientFun_pullbackCross g S.diffeo F x hF
     rw [hgrad]
     exact d.apply_symm_apply _
   rw [S.metric_inner]
@@ -115,4 +115,4 @@ theorem smallModel_minimizingDirection (g : SmoothRiemannianMetric I3 M)
     rw [ContMDiffRiemannianMetric.expMap_smul_eq_intrinsicGeodesic (S.metric g) hS] at hend
     exact hend
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Manifold

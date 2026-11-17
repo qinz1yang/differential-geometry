@@ -14,7 +14,7 @@ open Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.MetricGeometry
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.MetricGeometry
 
 theorem pointedGHConverges_punit_of_rescale {X : Type*} [m : MetricSpace X]
     (hb : Bornology.IsBounded (univ : Set X)) (c : ℕ → ℝ) (hc : ∀ j, 0 < c j)
@@ -114,4 +114,4 @@ theorem compactManifold_bounded_cone_scale (g : SmoothRiemannianMetric I M) {δ 
 
 end Manifold
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.MetricGeometry

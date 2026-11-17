@@ -12,7 +12,7 @@ noncomputable section
 open Set Complex
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Topology
 
 attribute [local instance] finrank_real_complex_fact'
 
@@ -37,9 +37,9 @@ theorem circle_tilted_subgraph_isotopic :
       Φ 1 '' {z | z.2 ≤ 1 + (z.1 : ℂ).re / 2} = {z | z.2 ≤ 1} ∧
       Φ 1 '' {z | z.2 = 1 + (z.1 : ℂ).re / 2} = {z | z.2 = 1} := by
   obtain ⟨Φ, h0, -, -, -, -, -, hS, hle, heq, -⟩ :=
-    Topology.exists_graphIsotopy_compactSupport (n := ⊤) (a := 0) (b := 3) (ρ := 1)
+    exists_graphIsotopy_compactSupport (n := ⊤) (a := 0) (b := 3) (ρ := 1)
       (fun z : Circle => 1 + (z : ℂ).re / 2) contMDiff_circle_tilt
       (fun z => (circle_tilt_mem z).1) (fun z => (circle_tilt_mem z).2) ⟨by norm_num, by norm_num⟩
   exact ⟨Φ, h0, hS, hle, heq⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Topology

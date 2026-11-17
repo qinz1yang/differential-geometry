@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.RankOneValueCoordinatesApplications
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RankOneValueCoordinates
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCollars
 
 @[expose] public section
@@ -62,7 +62,9 @@ theorem exists_edge_coordinate_at_centre {Δ μ σ : ℝ} (hΔ : 1 ≤ Δ) (hμ 
           ∀ w : TangentSpace I x, gR.inner x w w = 1 →
           intrinsicGeodesic gR hnR x w (dist x x') = x' →
           |mvfderiv (I := I) f x w - ((Fp.toFun x').fst - (Fp.toFun x).fst) / dist x x'| < σ := by
-  obtain ⟨b₁, hb₁, h⟩ := exists_edge_tangential_coordinate.{uE, uH, u, v} hΔ hμ hσ hσone
+  obtain ⟨b₁, hb₁, h⟩ := Comparison.exists_rankOne_coordinate_value_tolerance.{uE, uH, u, v}
+    (by linarith : (0 : ℝ) < 100 * Δ) (by linarith : 2 * (100 * Δ) < 1000 * Δ)
+    (by positivity : 0 < μ * Δ) hσ hσone
   refine ⟨b₁, hb₁, fun b hb hbb M m _ _ _ g hmetric R hR p Y _ q Fp hsec => ?_⟩
   have hsecR := radialScaled_sectional_bound g (r := b⁻¹) hR hsec
   intro hMc gR hnR
@@ -73,7 +75,9 @@ theorem exists_edge_coordinate_at_centre {Δ μ σ : ℝ} (hΔ : 1 ≤ Δ) (hμ 
   let iR : IsRiemannianManifold I M :=
     radialScaledManifold (m := m) g hmetric R⁻¹ (inv_pos.mpr hR)
   let kR : CompleteSpace M := (m.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
-  exact h b hb hbb E H I M gR hnR Y p q Fp hsecR
+  obtain ⟨f, O, hO, hCO, hf, hfp, hfl, hvalue, -, -, htest⟩ :=
+    h b hb hbb E H I M gR hnR Y p q Fp hsecR
+  exact ⟨f, O, hO, hCO, hf, hfp, hfl, hvalue, htest⟩
 
 theorem eventually_simultaneous_local_cover_with_edge_coordinates (hdim : Module.finrank ℝ E = 3) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧

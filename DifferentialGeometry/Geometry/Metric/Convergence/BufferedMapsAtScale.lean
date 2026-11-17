@@ -14,7 +14,7 @@ noncomputable section
 open Set Filter Bundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Manifold
@@ -94,4 +94,4 @@ theorem exists_shifted_buffered_maps_at_scale {N : Type*} [MetricSpace N] [Chart
     change dist x n < 11 * R
     linarith
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.CheegerGromovCompactness
