@@ -267,6 +267,44 @@ noncomputable def toSmoothCutCapCompletion (X : SmoothCutCapTransition P Q D N)
     (hboundary : X.boundaryFrameReversing) : SmoothCutCapCompletion X :=
   SmoothCutCapCompletion.ofSphericalCappingCompletion X (X.toSphericalCappingCompletion hboundary)
 
+theorem outwardNormalFirst_iff_boundaryFrameReversing_of_attaching_eq_refl
+    {P Q D N : OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N)
+    (h : ∀ b, X.attaching b = Diffeomorph.refl (𝓡 2)
+      (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞) :
+    ((SphericalTubeSystem.ofSmoothCutCapTransition X)
+        |>.outwardNormalFirstIsStandardSphereOrientation) ↔ X.boundaryFrameReversing := by
+  constructor
+  · intro hout b z v w
+    have hb := hout b z v w
+    dsimp only
+    rw [h b]
+    exact hb
+  · intro hb b z v w
+    have hbz := hb b z v w
+    dsimp only at hbz
+    rw [h b] at hbz
+    exact hbz
+
+theorem nonempty_sphericalCappingCompletion_of_attaching_eq_refl
+    {P Q D N : OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N)
+    (h : ∀ b, X.attaching b = Diffeomorph.refl (𝓡 2)
+      (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞)
+    (hout : (SphericalTubeSystem.ofSmoothCutCapTransition X)
+      |>.outwardNormalFirstIsStandardSphereOrientation) :
+    Nonempty (SphericalCappingCompletion X) :=
+  ⟨X.toSphericalCappingCompletion
+    ((X.outwardNormalFirst_iff_boundaryFrameReversing_of_attaching_eq_refl h).mp hout)⟩
+
+theorem nonempty_smoothCutCapCompletion_of_attaching_eq_refl
+    {P Q D N : OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N)
+    (h : ∀ b, X.attaching b = Diffeomorph.refl (𝓡 2)
+      (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞)
+    (hout : (SphericalTubeSystem.ofSmoothCutCapTransition X)
+      |>.outwardNormalFirstIsStandardSphereOrientation) :
+    Nonempty (SmoothCutCapCompletion X) :=
+  ⟨X.toSmoothCutCapCompletion
+    ((X.outwardNormalFirst_iff_boundaryFrameReversing_of_attaching_eq_refl h).mp hout)⟩
+
 end SmoothCutCapTransition
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

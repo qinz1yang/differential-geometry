@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.Curvature
 public import DifferentialGeometry.Geometry.Exponential.GaussLemma.Framed
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Lift
+public import DifferentialGeometry.Geometry.Comparison.Hadamard.CoveringMap
 
 @[expose] public section
 
@@ -25,46 +26,6 @@ open DifferentialGeometry DifferentialGeometry.Topology
 universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
-
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_isCoveringMap_of_nonpos (P : ConnectedClosedOrientedManifold.{u} 3)
-    (g : SmoothRiemannianMetric (𝓡 3) P.Carrier)
-    (hc : DifferentialGeometry.RiemannianMetricComplete g)
-    (hR : ∀ (x : P.Carrier) (v Y : TangentSpace (𝓡 3) x),
-      g.inner x (riemannOp (leviCivitaConnection (I := 𝓡 3) g)
-        (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := 𝓡 3) g) x v Y Y) v ≤ 0) :
-    ∃ p : E3 → P.Carrier, IsCoveringMap p ∧ Function.Surjective p ∧
-      IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p := by
-  let : IsManifold (𝓡 3) 1 P.Carrier :=
-    IsManifold.of_le (I := 𝓡 3) (M := P.Carrier) (n := (∞ : WithTop ℕ∞)) (by decide)
-  let : TopologicalSpace.MetrizableSpace P.Carrier := Manifold.metrizableSpace (𝓡 3) P.Carrier
-  let : T3Space P.Carrier := inferInstance
-  let : RiemannianBundle (fun x : P.Carrier => TangentSpace (𝓡 3) x) :=
-    ⟨g.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle E3 (fun x : P.Carrier => TangentSpace (𝓡 3) x) :=
-    ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  let : EMetricSpace P.Carrier := EMetricSpace.ofRiemannianMetric (𝓡 3) P.Carrier
-  let : CompleteSpace P.Carrier := hc.complete
-  have hEg : IsMetricNorm (I := 𝓡 3) (M := P.Carrier) g := fun z v =>
-    tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := 𝓡 3) g z v
-  obtain ⟨x₀⟩ := (inferInstance : Nonempty P.Carrier)
-  exact ⟨_, DifferentialGeometry.Geometry.Riemannian.Exponential.framedExpMap_isCoveringMap_of_nonpos g hEg x₀ hR,
-    DifferentialGeometry.Geometry.Riemannian.Exponential.framedExpMap_surjective g hEg x₀,
-    DifferentialGeometry.Geometry.Riemannian.Exponential.framedExpMap_isLocalDiffeomorph_of_nonpos g hEg x₀ hR⟩
-
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection in
-theorem isIrreducible_of_nonpos (P : ConnectedClosedOrientedManifold.{u} 3)
-    (g : SmoothRiemannianMetric (𝓡 3) P.Carrier)
-    (hc : DifferentialGeometry.RiemannianMetricComplete g)
-    (hR : ∀ (x : P.Carrier) (v Y : TangentSpace (𝓡 3) x),
-      g.inner x (riemannOp (leviCivitaConnection (I := 𝓡 3) g)
-        (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := 𝓡 3) g) x v Y Y) v ≤ 0) :
-    ThreeManifold.IsIrreducible P := by
-  obtain ⟨p, hp, hsurj, hlocal⟩ := exists_isCoveringMap_of_nonpos P g hc hR
-  exact isIrreducible_of_isCoveringMap P hp hsurj hlocal
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection in
 theorem inner_riemannOp_le_zero_of_hyperbolic {P : ConnectedClosedOrientedManifold.{u} 3}
@@ -84,7 +45,7 @@ theorem exists_isCoveringMap_of_hyperbolic (P : ConnectedClosedOrientedManifold.
     (g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .hyperbolic) :
     ∃ p : E3 → P.Carrier, IsCoveringMap p ∧ Function.Surjective p ∧
       IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p :=
-  exists_isCoveringMap_of_nonpos P g.metric g.complete
+  DifferentialGeometry.Geometry.exists_isCoveringMap_of_nonpos_curvature P g.metric g.complete
     (inner_riemannOp_le_zero_of_hyperbolic g hg)
 
 theorem isIrreducible_of_hyperbolicStructure (P : ConnectedClosedOrientedManifold.{u} 3)

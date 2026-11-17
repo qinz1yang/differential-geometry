@@ -393,6 +393,34 @@ theorem hom_inner_congr
       LinearEquiv.conj_apply]
   rw [heq, LinearMap.trace_conj']
 
+
+theorem hom_inner_congr_of_inner_eq {V W : Type*}
+    [AddCommGroup V] [Module Real V]
+    [FiniteDimensional Real V]
+    [AddCommGroup W] [Module Real W]
+    [FiniteDimensional Real W]
+    (DV DV' : MetricFiberData V) (DW DW' : MetricFiberData W)
+    (hV : ∀ v w : V, DV.inner v w = DV'.inner v w)
+    (hW : ∀ v w : W, DW.inner v w = DW'.inner v w) (A B : V →ₗ[Real] W) :
+    (hom DV DW).inner A B = (hom DV' DW').inner A B := by
+  simpa using hom_inner_congr DV' DW' DV DW
+    (LinearEquiv.refl Real V) (LinearEquiv.refl Real W)
+    (fun v w => by simpa using hV v w) (fun v w => by simpa using hW v w) A B
+
+theorem homCLM_inner_congr_of_inner_eq {V W : Type*}
+    [AddCommGroup V] [Module Real V] [TopologicalSpace V] [IsTopologicalAddGroup V]
+    [ContinuousSMul Real V] [T2Space V] [FiniteDimensional Real V]
+    [AddCommGroup W] [Module Real W] [TopologicalSpace W] [IsTopologicalAddGroup W]
+    [ContinuousSMul Real W] [FiniteDimensional Real W]
+    (DV DV' : MetricFiberData V) (DW DW' : MetricFiberData W)
+    (hV : ∀ v w : V, DV.inner v w = DV'.inner v w)
+    (hW : ∀ v w : W, DW.inner v w = DW'.inner v w) (A B : V →L[Real] W) :
+    (homCLM DV DW).inner A B =
+      (homCLM DV' DW').inner A B := by
+  rw [homCLM, homCLM, pullback_inner, pullback_inner]
+  exact hom_inner_congr_of_inner_eq DV DV' DW DW' hV hW _ _
+
+
 end Isometries
 
 section InnerProductSpace

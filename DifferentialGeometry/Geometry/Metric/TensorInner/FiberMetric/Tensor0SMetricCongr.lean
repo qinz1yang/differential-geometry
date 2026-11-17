@@ -49,4 +49,42 @@ theorem inner0S_domDomCongr {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     Equiv.coe_refl, Function.comp, id_eq]
   rfl
 
+theorem inner0S_eq_of_inner_eq (g h : SmoothRiemannianMetric I M) (x : M)
+    (hgh : ∀ v w : TangentSpace I x, g.inner x v w = h.inner x v w) :
+    ∀ (s : Nat) (A B : Tensor0SSpace s I x), inner0S (I := I) g x s A B =
+      inner0S (I := I) h x s A B := by
+  intro s
+  induction s using Nat.strong_induction_on with
+  | _ s ih =>
+    intro A B
+    rcases s with _ | _ | s
+    · exact rfl
+    · change cotangentInner (I := I) g x A B = cotangentInner (I := I) h x A B
+      have hsharp : (tangentMetricData (I := I) g x).metric.sharp =
+          (tangentMetricData (I := I) h x).metric.sharp := by
+        have hflat : (tangentMetricData (I := I) g x).metric.flat =
+            (tangentMetricData (I := I) h x).metric.flat := by
+          refine LinearEquiv.ext fun v => LinearMap.ext fun w => ?_
+          rw [← MetricFiberData.inner_apply, ← MetricFiberData.inner_apply,
+            TangentMetricData.inner_eq (tangentMetricData (I := I) g x) v w,
+            TangentMetricData.inner_eq (tangentMetricData (I := I) h x) v w]
+          exact hgh v w
+        rw [MetricFiberData.sharp, MetricFiberData.sharp, hflat]
+      rw [cotangentInner, cotangentInner, cotangentSharpLinear, cotangentSharpLinear, hsharp]
+      exact hgh _ _
+    · have hD : ∀ (P Q : Tensor0SSpace (s + 1) I x),
+          (tensor0SMetricData (I := I) g x (s + 1)).inner P Q =
+            (tensor0SMetricData (I := I) h x (s + 1)).inner P Q :=
+        ih (s + 1) (by omega)
+      have hDt : ∀ (P Q : TangentSpace I x),
+          (tangentMetricData (I := I) g x).metric.inner P Q =
+            (tangentMetricData (I := I) h x).metric.inner P Q := by
+        intro P Q
+        rw [TangentMetricData.inner_eq (tangentMetricData (I := I) g x) P Q,
+          TangentMetricData.inner_eq (tangentMetricData (I := I) h x) P Q]
+        exact hgh P Q
+      simp only [inner0S, tensor0SMetricData, tensor0SMetricStep, MetricFiberData.pullback_inner]
+      exact MetricFiberData.homCLM_inner_congr_of_inner_eq _ _ _ _ hDt hD _ _
+
+
 end DifferentialGeometry.Tensor0SBundle

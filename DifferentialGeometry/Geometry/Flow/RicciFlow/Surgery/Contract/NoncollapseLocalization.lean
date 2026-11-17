@@ -23,33 +23,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [T2Space M]
 
-theorem MetricFiberData.hom_inner_congr_of_inner_eq {V W : Type*}
-    [AddCommGroup V] [Module Real V]
-    [FiniteDimensional Real V]
-    [AddCommGroup W] [Module Real W]
-    [FiniteDimensional Real W]
-    (DV DV' : MetricFiberData V) (DW DW' : MetricFiberData W)
-    (hV : ∀ v w : V, DV.inner v w = DV'.inner v w)
-    (hW : ∀ v w : W, DW.inner v w = DW'.inner v w) (A B : V →ₗ[Real] W) :
-    (MetricFiberData.hom DV DW).inner A B = (MetricFiberData.hom DV' DW').inner A B := by
-  simpa using MetricFiberData.hom_inner_congr DV' DW' DV DW
-    (LinearEquiv.refl Real V) (LinearEquiv.refl Real W)
-    (fun v w => by simpa using hV v w) (fun v w => by simpa using hW v w) A B
-
-theorem MetricFiberData.homCLM_inner_congr_of_inner_eq {V W : Type*}
-    [AddCommGroup V] [Module Real V] [TopologicalSpace V] [IsTopologicalAddGroup V]
-    [ContinuousSMul Real V] [T2Space V] [FiniteDimensional Real V]
-    [AddCommGroup W] [Module Real W] [TopologicalSpace W] [IsTopologicalAddGroup W]
-    [ContinuousSMul Real W] [FiniteDimensional Real W]
-    (DV DV' : MetricFiberData V) (DW DW' : MetricFiberData W)
-    (hV : ∀ v w : V, DV.inner v w = DV'.inner v w)
-    (hW : ∀ v w : W, DW.inner v w = DW'.inner v w) (A B : V →L[Real] W) :
-    (MetricFiberData.homCLM DV DW).inner A B =
-      (MetricFiberData.homCLM DV' DW').inner A B := by
-  rw [MetricFiberData.homCLM, MetricFiberData.homCLM, MetricFiberData.pullback_inner,
-    MetricFiberData.pullback_inner]
-  exact MetricFiberData.hom_inner_congr_of_inner_eq DV DV' DW DW' hV hW _ _
-
 end DifferentialGeometry.Tensor0SBundle
 
 namespace DifferentialGeometry.RicciFlow.Perelman
@@ -60,44 +33,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensio
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [T2Space M]
-
-omit [T2Space M] in
-theorem inner0S_eq_of_inner_eq (g h : SmoothRiemannianMetric I M) (x : M)
-    (hgh : ∀ v w : TangentSpace I x, g.inner x v w = h.inner x v w) :
-    ∀ (s : Nat) (A B : Tensor0SSpace s I x), inner0S (I := I) g x s A B =
-      inner0S (I := I) h x s A B := by
-  intro s
-  induction s using Nat.strong_induction_on with
-  | _ s ih =>
-    intro A B
-    rcases s with _ | _ | s
-    · exact rfl
-    · change cotangentInner (I := I) g x A B = cotangentInner (I := I) h x A B
-      have hsharp : (tangentMetricData (I := I) g x).metric.sharp =
-          (tangentMetricData (I := I) h x).metric.sharp := by
-        have hflat : (tangentMetricData (I := I) g x).metric.flat =
-            (tangentMetricData (I := I) h x).metric.flat := by
-          refine LinearEquiv.ext fun v => LinearMap.ext fun w => ?_
-          rw [← MetricFiberData.inner_apply, ← MetricFiberData.inner_apply,
-            TangentMetricData.inner_eq (tangentMetricData (I := I) g x) v w,
-            TangentMetricData.inner_eq (tangentMetricData (I := I) h x) v w]
-          exact hgh v w
-        rw [MetricFiberData.sharp, MetricFiberData.sharp, hflat]
-      rw [cotangentInner, cotangentInner, cotangentSharpLinear, cotangentSharpLinear, hsharp]
-      exact hgh _ _
-    · have hD : ∀ (P Q : Tensor0SSpace (s + 1) I x),
-          (tensor0SMetricData (I := I) g x (s + 1)).inner P Q =
-            (tensor0SMetricData (I := I) h x (s + 1)).inner P Q :=
-        ih (s + 1) (by omega)
-      have hDt : ∀ (P Q : TangentSpace I x),
-          (tangentMetricData (I := I) g x).metric.inner P Q =
-            (tangentMetricData (I := I) h x).metric.inner P Q := by
-        intro P Q
-        rw [TangentMetricData.inner_eq (tangentMetricData (I := I) g x) P Q,
-          TangentMetricData.inner_eq (tangentMetricData (I := I) h x) P Q]
-        exact hgh P Q
-      simp only [inner0S, tensor0SMetricData, tensor0SMetricStep, MetricFiberData.pullback_inner]
-      exact MetricFiberData.homCLM_inner_congr_of_inner_eq _ _ _ _ hDt hD _ _
 
 variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 
@@ -164,14 +99,6 @@ theorem riemannianVolumeMeasure_congr_of_inner_eqOn (g g' : SmoothRiemannianMetr
       (I := I) (M := M) g' g (C := 1) one_pos hK fun x hx v => by
         rw [← heq x hx v v, one_mul]
     simpa only [one_pow, Real.sqrt_one, ENNReal.ofReal_one, one_mul] using h
-
-omit [FiniteDimensional Real E] [T2Space M] [SigmaCompactSpace M] in
-theorem riemannianBallOf_subset_of_inner_le (g g' : SmoothRiemannianMetric I M)
-    (hle : ∀ (z : M) (v : TangentSpace I z), g'.inner z v v ≤ g.inner z v v)
-    (p : M) (r : Real) :
-    riemannianBallOf (I := I) g p r ⊆ riemannianBallOf (I := I) g' p r :=
-  fun y hy =>
-    lt_of_le_of_lt (edistOf_mono (I := I) g' g (fun z v => hle z v) p y) hy
 
 end DifferentialGeometry
 

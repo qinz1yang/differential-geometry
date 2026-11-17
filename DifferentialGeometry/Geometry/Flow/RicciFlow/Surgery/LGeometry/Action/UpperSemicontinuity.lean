@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Window
+public import DifferentialGeometry.Analysis.Calculus.Manifold.AbsolutelyContinuous
 public import DifferentialGeometry.Geometry.Geodesic.AbsoluteContinuity
 
 @[expose] public section

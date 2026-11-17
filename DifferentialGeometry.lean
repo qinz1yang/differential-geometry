@@ -8594,6 +8594,7 @@ public import DifferentialGeometry.Geometry.Comparison.GlobalTangentDimension
 public import DifferentialGeometry.Geometry.Comparison.GoodAnnulusConeScaleRiemannianApplications
 public import DifferentialGeometry.Geometry.Comparison.GradientLipschitz
 public import DifferentialGeometry.Geometry.Comparison.GreatestTangentRank
+public import DifferentialGeometry.Geometry.Comparison.Hadamard.CoveringMap
 public import DifferentialGeometry.Geometry.Comparison.Hadamard.GeodesicLoop
 public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Basic
 public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Gradient
@@ -28791,6 +28792,7 @@ public import DifferentialGeometry.Topology.Schoenflies.BrownTwoFiberTransport
 public import DifferentialGeometry.Topology.Schoenflies.CollarRescale
 public import DifferentialGeometry.Topology.Schoenflies.CollaredSphereMap
 public import DifferentialGeometry.Topology.Schoenflies.CrosscutSeparation
+public import DifferentialGeometry.Topology.Schoenflies.EuclideanSphereBoundsBall
 public import DifferentialGeometry.Topology.Schoenflies.OpenEmbeddingCollapse
 public import DifferentialGeometry.Topology.Schoenflies.SaturatedImage
 public import DifferentialGeometry.Topology.Schoenflies.SphereCompression
@@ -30962,8 +30964,10 @@ public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardSumClo
 public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardUnion
 public import DifferentialGeometry.Topology.ThreeManifold.PresentationSplice
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeCovering
+public import DifferentialGeometry.Topology.ThreeManifold.PrimeCoveringDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.CutCapExistence
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Irreducible
+public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.NonpositiveIrreducible
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.PrimeOfIrreducible
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Rank
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.SphereTube
@@ -31191,6 +31195,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCo
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphericalCappingCompletion
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphericalTransitionBridge
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.ThreeBallInterior
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.WorldBridges
 public import DifferentialGeometry.Topology.ThreeManifold.TopHomologyCriterion
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCurve

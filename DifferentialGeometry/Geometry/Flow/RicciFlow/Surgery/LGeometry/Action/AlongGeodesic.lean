@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ClosedIntervalExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.UpperSemicontinuity
+public import DifferentialGeometry.Analysis.Calculus.Manifold.AbsolutelyContinuous
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.ClosedStart
 public import DifferentialGeometry.Topology.Compactness.LocallyBounded
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ClosedStartVelocity

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HextBoundaryFrameReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCorePresentation
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphericalCappingCompletion
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckCutCapInstance
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Module.Defs
@@ -54,38 +55,6 @@ theorem SmoothCutCapTransition.boundaryFrameReversing_of_attaching_eq_refl
     X.boundaryFrameReversing :=
   (X.boundaryFrameReversing_iff_attachingFrameReversing hout).mpr
     (X.attachingFrameReversing_of_attaching_eq_refl h)
-
-theorem SmoothCutCapTransition.outwardNormalFirst_iff_boundaryFrameReversing_of_attaching_eq_refl
-    {P Q D N : OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N)
-    (h : ∀ b, X.attaching b = Diffeomorph.refl (𝓡 2)
-      (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞) :
-    ((SphericalTubeSystem.ofSmoothCutCapTransition X)
-        |>.outwardNormalFirstIsStandardSphereOrientation) ↔ X.boundaryFrameReversing := by
-  refine ⟨fun hout => X.boundaryFrameReversing_of_attaching_eq_refl h hout, fun hb => ?_⟩
-  intro b z v w
-  have hb' := hb b z v w
-  simp only [Function.comp_apply] at hb'
-  rw [h b] at hb'
-  simp only [Diffeomorph.coe_refl, id_eq, Function.comp_id] at hb'
-  exact hb'
-
-theorem SmoothCutCapTransition.nonempty_sphericalCappingCompletion_of_attaching_eq_refl
-    {P Q D N : OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N)
-    (h : ∀ b, X.attaching b = Diffeomorph.refl (𝓡 2)
-      (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞)
-    (hout : (SphericalTubeSystem.ofSmoothCutCapTransition X)
-      |>.outwardNormalFirstIsStandardSphereOrientation) :
-    Nonempty (SphericalCappingCompletion X) :=
-  ⟨X.toSphericalCappingCompletion (X.boundaryFrameReversing_of_attaching_eq_refl h hout)⟩
-
-theorem SmoothCutCapTransition.nonempty_smoothCutCapCompletion_of_attaching_eq_refl
-    {P Q D N : OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N)
-    (h : ∀ b, X.attaching b = Diffeomorph.refl (𝓡 2)
-      (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞)
-    (hout : (SphericalTubeSystem.ofSmoothCutCapTransition X)
-      |>.outwardNormalFirstIsStandardSphereOrientation) :
-    Nonempty (SmoothCutCapCompletion X) :=
-  ⟨X.toSmoothCutCapCompletion (X.boundaryFrameReversing_of_attaching_eq_refl h hout)⟩
 
 theorem MetricCutCapEvent.hasCutCapCompletion_of_attaching_eq_refl
     {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
@@ -159,20 +128,5 @@ theorem not_orientation_map_eq_of_sphereOutwardDeterminant_not_pos
     rw [Module.Basis.orientation_map, ← htarget]
     exact heq
   exact hframe ((sphereOrientation_characterization 3 (by decide) _ _).mp hb)
-
-theorem threeBall_isInteriorPoint_zero : (𝓡∂ 3).IsInteriorPoint (0 : Topology.Manifold.ThreeBall) := by
-  rw [ModelWithCorners.isInteriorPoint_iff_not_isBoundaryPoint]
-  intro h
-  have hb : (0 : Topology.Manifold.ThreeBall) ∈ (𝓡∂ 3).boundary Topology.Manifold.ThreeBall := h
-  rw [Topology.ThreeManifold.Surgery.threeBall_boundary_eq_sphere] at hb
-  obtain ⟨y, hy⟩ := hb
-  have hy1 : (y : ThreeSpace) = 0 := by
-    have h2 := congrArg (fun z : Topology.Manifold.ThreeBall => (z : ThreeSpace)) hy
-    simp only [Topology.Manifold.sphereToThreeBall, ContinuousMap.coe_mk] at h2
-    simpa using h2
-  have hy2 : ‖(y : ThreeSpace)‖ = 1 := by
-    simpa only [Metric.mem_sphere, dist_eq_norm, sub_zero] using y.2
-  rw [hy1, norm_zero] at hy2
-  exact absurd hy2.symm (by norm_num)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

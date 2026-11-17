@@ -429,3 +429,274 @@ theorem absolutelyContinuousOnInterval_comp_contMDiff
       (by simpa only [uIcc_comm] using hmaps)).symm
 
 end Manifold
+
+private theorem absolutelyContinuousOnInterval_same {X : Type*} [PseudoMetricSpace X]
+    (f : ℝ → X) (t : ℝ) : AbsolutelyContinuousOnInterval f t t := by
+  apply LipschitzOnWith.absolutelyContinuousOnInterval (K := 0)
+  intro x hx y hy
+  rw [uIcc_self, mem_singleton_iff] at hx hy
+  simp [hx, hy]
+
+theorem AbsolutelyContinuousOnInterval.of_forall_nhds {X : Type*} [PseudoMetricSpace X]
+    {f : ℝ → X} {c d : ℝ} (hcd : c ≤ d)
+    (h : ∀ t ∈ Icc c d, ∃ U ∈ 𝓝 t, ∀ x y, x ≤ y → Icc x y ⊆ U → Icc x y ⊆ Icc c d →
+      AbsolutelyContinuousOnInterval f x y) :
+    AbsolutelyContinuousOnInterval f c d := by
+  choose U hU hP using h
+  obtain ⟨δ, hδ, hball⟩ := lebesgue_number_lemma_of_metric (isCompact_Icc (a := c) (b := d))
+    (c := fun t : Icc c d => interior (U t.1 t.2)) (fun _ => isOpen_interior)
+    (fun t ht => mem_iUnion.2 ⟨⟨t, ht⟩, mem_interior_iff_mem_nhds.2 (hU t ht)⟩)
+  obtain ⟨N, hN⟩ := exists_nat_gt ((d - c) / δ)
+  have hNpos : (0 : ℝ) < N := (div_nonneg (sub_nonneg.2 hcd) hδ.le).trans_lt hN
+  set w := (d - c) / N with hw
+  have hw0 : 0 ≤ w := div_nonneg (sub_nonneg.2 hcd) hNpos.le
+  have hwδ : w < δ := by
+    rw [hw, div_lt_iff₀ hNpos]
+    rw [div_lt_iff₀ hδ] at hN
+    linarith
+  have hend : c + N * w = d := by
+    rw [hw]
+    field_simp
+    ring
+  have hstep : ∀ k : ℕ, k < N →
+      AbsolutelyContinuousOnInterval f (c + k * w) (c + (k + 1) * w) := by
+    intro k hk
+    have hk' : ((k : ℝ) + 1) ≤ N := by exact_mod_cast hk
+    have hkw : ((k : ℝ) + 1) * w ≤ N * w := mul_le_mul_of_nonneg_right hk' hw0
+    have hk0 : (0 : ℝ) ≤ k := Nat.cast_nonneg k
+    have hx : c + k * w ∈ Icc c d := ⟨by nlinarith, by nlinarith⟩
+    obtain ⟨i, hi⟩ := hball _ hx
+    apply hP i.1 i.2 _ _ (by nlinarith)
+    · intro y hy
+      apply interior_subset
+      apply hi
+      rw [Metric.mem_ball, Real.dist_eq, abs_lt]
+      constructor <;> nlinarith [hy.1, hy.2]
+    · intro y hy
+      exact ⟨by nlinarith [hy.1], by nlinarith [hy.2]⟩
+  have hall : ∀ k : ℕ, k ≤ N → AbsolutelyContinuousOnInterval f c (c + k * w) := by
+    intro k
+    induction k with
+    | zero =>
+      intro _
+      simpa only [Nat.cast_zero, zero_mul, add_zero] using absolutelyContinuousOnInterval_same f c
+    | succ k ih =>
+      intro hk
+      have hk' : k < N := hk
+      have hj := AbsolutelyContinuousOnInterval.piecewise_Iic
+        (by nlinarith [Nat.cast_nonneg (α := ℝ) k] : c ≤ c + k * w)
+        (by nlinarith : c + k * w ≤ c + (k + 1) * w) (ih hk'.le) (hstep k hk') rfl
+      rw [piecewise_same] at hj
+      simpa only [Nat.cast_succ] using hj
+  simpa only [hend] using hall N le_rfl
+
+namespace Manifold
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+
+private theorem absolutelyContinuousOnInterval_same (γ : ℝ → M) (t : ℝ) :
+    absolutelyContinuousOnInterval I γ t t := by
+  refine ⟨by rw [uIcc_self]; exact continuousOn_singleton _ _, fun p c d hsub _ => ?_⟩
+  have hc : c = t := by simpa using hsub left_mem_uIcc
+  have hd : d = t := by simpa using hsub right_mem_uIcc
+  subst hc hd
+  apply LipschitzOnWith.absolutelyContinuousOnInterval (K := 0)
+  intro x hx y hy
+  rw [uIcc_self, mem_singleton_iff] at hx hy
+  simp [hx, hy]
+
+theorem absolutelyContinuousOnInterval_of_forall_left_right {γ : ℝ → M} {c d : ℝ}
+    (hcd : c ≤ d)
+    (hleft : ∀ t ∈ Ioc c d, ∃ s < t, absolutelyContinuousOnInterval I γ s t)
+    (hright : ∀ t ∈ Ico c d, ∃ s, t < s ∧ absolutelyContinuousOnInterval I γ t s) :
+    absolutelyContinuousOnInterval I γ c d := by
+  have hL : ∀ t ∈ Icc c d, ∃ s < t, ∀ x y, s ≤ x → y ≤ t → x ≤ y → c ≤ x →
+      absolutelyContinuousOnInterval I γ x y := by
+    intro t ht
+    rcases eq_or_lt_of_le ht.1 with h | h
+    · refine ⟨t - 1, by linarith, fun x y _ hy hxy hx => ?_⟩
+      have hxy' : x = y := by linarith
+      subst hxy'
+      exact absolutelyContinuousOnInterval_same γ x
+    · obtain ⟨s, hs, hac⟩ := hleft t ⟨h, ht.2⟩
+      refine ⟨s, hs, fun x y hx hy hxy _ => absolutelyContinuousOnInterval_mono hac ?_⟩
+      rw [uIcc_of_le hxy, uIcc_of_le hs.le]
+      exact Icc_subset_Icc hx hy
+  have hR : ∀ t ∈ Icc c d, ∃ s, t < s ∧ ∀ x y, t ≤ x → y ≤ s → x ≤ y → y ≤ d →
+      absolutelyContinuousOnInterval I γ x y := by
+    intro t ht
+    rcases eq_or_lt_of_le ht.2 with h | h
+    · refine ⟨t + 1, by linarith, fun x y hx _ hxy hy => ?_⟩
+      have hxy' : x = y := by linarith
+      subst hxy'
+      exact absolutelyContinuousOnInterval_same γ x
+    · obtain ⟨s, hs, hac⟩ := hright t ⟨ht.1, h⟩
+      refine ⟨s, hs, fun x y hx hy hxy _ => absolutelyContinuousOnInterval_mono hac ?_⟩
+      rw [uIcc_of_le hxy, uIcc_of_le hs.le]
+      exact Icc_subset_Icc hx hy
+  choose sL hsL hPL using hL
+  choose sR hsR hPR using hR
+  refine ⟨?_, fun p c' d' hsub hsrc => ?_⟩
+  · rw [uIcc_of_le hcd]
+    intro t ht
+    have hl : ContinuousWithinAt γ (Icc c t) t := by
+      have hle := max_le (hsL t ht).le ht.1
+      have hac := hPL t ht (max (sL t ht) c) t (le_max_left _ _) le_rfl hle (le_max_right _ _)
+      have hc := hac.1 t (by rw [uIcc_of_le hle]; exact ⟨hle, le_rfl⟩)
+      rw [uIcc_of_le hle] at hc
+      exact hc.mono_of_mem_nhdsWithin (mem_nhdsWithin.2 ⟨Ioi (sL t ht), isOpen_Ioi,
+        hsL t ht, fun y hy => ⟨max_le hy.1.le hy.2.1, hy.2.2⟩⟩)
+    have hr : ContinuousWithinAt γ (Icc t d) t := by
+      have hle := le_min (hsR t ht).le ht.2
+      have hac := hPR t ht t (min (sR t ht) d) le_rfl (min_le_left _ _) hle (min_le_right _ _)
+      have hc := hac.1 t (by rw [uIcc_of_le hle]; exact ⟨le_rfl, hle⟩)
+      rw [uIcc_of_le hle] at hc
+      exact hc.mono_of_mem_nhdsWithin (mem_nhdsWithin.2 ⟨Iio (sR t ht), isOpen_Iio,
+        hsR t ht, fun y hy => ⟨hy.2.1, le_min hy.1.le hy.2.2⟩⟩)
+    have hu := hl.union hr
+    rwa [Icc_union_Icc_eq_Icc ht.1 ht.2] at hu
+  have hmain : ∀ c' d', c' ≤ d' → Icc c' d' ⊆ Icc c d →
+      MapsTo γ (Icc c' d') (chartAt H p).source →
+      AbsolutelyContinuousOnInterval ((extChartAt I p) ∘ γ) c' d' := by
+    intro c' d' hcd' hsub' hsrc'
+    have heuc : ∀ x y, x ≤ y → Icc x y ⊆ Icc c' d' →
+        absolutelyContinuousOnInterval I γ x y →
+        AbsolutelyContinuousOnInterval ((extChartAt I p) ∘ γ) x y := by
+      intro x y hxy hxy' hac
+      exact hac.2 p x y subset_rfl (by rw [uIcc_of_le hxy]; exact hsrc'.mono_left hxy')
+    apply AbsolutelyContinuousOnInterval.of_forall_nhds hcd'
+    intro t ht
+    have htc := hsub' ht
+    refine ⟨Ioo (sL t htc) (sR t htc), Ioo_mem_nhds (hsL t htc) (hsR t htc),
+      fun x y hxy hU hI => ?_⟩
+    have hx : x ∈ Icc x y := left_mem_Icc.2 hxy
+    have hy : y ∈ Icc x y := right_mem_Icc.2 hxy
+    have hxc : c ≤ x := (hsub' (hI hx)).1
+    have hyd : y ≤ d := (hsub' (hI hy)).2
+    by_cases hyt : y ≤ t
+    · exact heuc x y hxy hI (hPL t htc x y (hU hx).1.le hyt hxy hxc)
+    by_cases htx : t ≤ x
+    · exact heuc x y hxy hI (hPR t htc x y htx (hU hy).2.le hxy hyd)
+    rw [not_le] at hyt htx
+    have h1 := heuc x t htx.le (fun r hr => hI ⟨hr.1, hr.2.trans hyt.le⟩)
+      (hPL t htc x t (hU hx).1.le le_rfl htx.le hxc)
+    have h2 := heuc t y hyt.le (fun r hr => hI ⟨htx.le.trans hr.1, hr.2⟩)
+      (hPR t htc t y le_rfl (hU hy).2.le hyt.le hyd)
+    have hj := AbsolutelyContinuousOnInterval.piecewise_Iic htx.le hyt.le h1 h2 rfl
+    rwa [piecewise_same] at hj
+  rcases le_total c' d' with h | h
+  · exact hmain c' d' h (by rw [← uIcc_of_le h, ← uIcc_of_le hcd]; exact hsub)
+      (by rw [← uIcc_of_le h]; exact hsrc)
+  · exact (hmain d' c' h (by rw [← uIcc_of_le h, ← uIcc_of_le hcd, uIcc_comm]; exact hsub)
+      (by rw [← uIcc_of_le h, uIcc_comm]; exact hsrc)).symm
+
+theorem absolutelyContinuousOnInterval_of_subset_iUnion_Icc {ι : Type*} [Finite ι]
+    (l r : ι → ℝ) {γ : ℝ → M} {c d : ℝ} (hcd : c ≤ d)
+    (hcover : Icc c d ⊆ ⋃ j, Icc (l j) (r j))
+    (hac : ∀ j, absolutelyContinuousOnInterval I γ (l j) (r j)) :
+    absolutelyContinuousOnInterval I γ c d := by
+  classical
+  apply absolutelyContinuousOnInterval_of_forall_left_right hcd
+  · intro t ht
+    let A : ι → Set ℝ := fun j => if r j < t then Icc (l j) (r j) else ∅
+    have hA : IsClosed (⋃ j, A j) := isClosed_iUnion_of_finite (fun j => by
+      simp only [A]
+      split_ifs
+      exacts [isClosed_Icc, isClosed_empty])
+    have htA : t ∉ ⋃ j, A j := by
+      simp only [A, mem_iUnion]
+      rintro ⟨j, hj⟩
+      split_ifs at hj with h
+      exacts [(not_le.2 h) hj.2, hj]
+    obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 hA.isOpen_compl t htA
+    set s := max c (t - ε / 2)
+    have hst : s < t := max_lt ht.1 (by linarith)
+    have hs : s ∈ Icc c d := ⟨le_max_left _ _, hst.le.trans ht.2⟩
+    obtain ⟨j, hj⟩ := mem_iUnion.1 (hcover hs)
+    have hrt : t ≤ r j := by
+      by_contra h
+      apply hball (show s ∈ Metric.ball t ε from ?_)
+      · exact mem_iUnion.2 ⟨j, by simp only [A, ite_eq_left (not_le.1 h)]; exact hj⟩
+      · rw [Metric.mem_ball, Real.dist_eq, abs_lt]
+        constructor <;> linarith [le_max_right c (t - ε / 2)]
+    refine ⟨s, hst, absolutelyContinuousOnInterval_mono (hac j) ?_⟩
+    rw [uIcc_of_le hst.le, uIcc_of_le (hj.1.trans (hst.le.trans hrt))]
+    exact Icc_subset_Icc hj.1 hrt
+  · intro t ht
+    let A : ι → Set ℝ := fun j => if t < l j then Icc (l j) (r j) else ∅
+    have hA : IsClosed (⋃ j, A j) := isClosed_iUnion_of_finite (fun j => by
+      simp only [A]
+      split_ifs
+      exacts [isClosed_Icc, isClosed_empty])
+    have htA : t ∉ ⋃ j, A j := by
+      simp only [A, mem_iUnion]
+      rintro ⟨j, hj⟩
+      split_ifs at hj with h
+      exacts [(not_le.2 h) hj.1, hj]
+    obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 hA.isOpen_compl t htA
+    set s := min d (t + ε / 2)
+    have hst : t < s := lt_min ht.2 (by linarith)
+    have hs : s ∈ Icc c d := ⟨ht.1.trans hst.le, min_le_left _ _⟩
+    obtain ⟨j, hj⟩ := mem_iUnion.1 (hcover hs)
+    have hlt : l j ≤ t := by
+      by_contra h
+      apply hball (show s ∈ Metric.ball t ε from ?_)
+      · exact mem_iUnion.2 ⟨j, by simp only [A, ite_eq_left (not_le.1 h)]; exact hj⟩
+      · rw [Metric.mem_ball, Real.dist_eq, abs_lt]
+        constructor <;> linarith [min_le_right d (t + ε / 2)]
+    refine ⟨s, hst, absolutelyContinuousOnInterval_mono (hac j) ?_⟩
+    rw [uIcc_of_le hst.le, uIcc_of_le (hlt.trans (hst.le.trans hj.2))]
+    exact Icc_subset_Icc hlt hj.2
+
+variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
+  {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
+
+theorem absolutelyContinuousOnInterval_comp_of_contMDiffOn [I.Boundaryless]
+    [IsManifold I 1 M] [IsManifold J 1 N] {f : M → N} {U : Set M} (hU : IsOpen U)
+    (hf : ContMDiffOn I J 1 f U) {γ : ℝ → M} {a b : ℝ}
+    (hγ : absolutelyContinuousOnInterval I γ a b) (hmaps : MapsTo γ (uIcc a b) U) :
+    absolutelyContinuousOnInterval J (f ∘ γ) a b := by
+  refine ⟨hf.continuousOn.comp hγ.1 hmaps, fun p c d hsub hsrc => ?_⟩
+  have hmain : ∀ c d, c ≤ d → uIcc c d ⊆ uIcc a b →
+      MapsTo (f ∘ γ) (Icc c d) (chartAt G p).source →
+      AbsolutelyContinuousOnInterval ((extChartAt J p) ∘ f ∘ γ) c d := by
+    intro c d hcd hsub hsrc
+    apply AbsolutelyContinuousOnInterval.of_forall_nhds hcd
+    intro t ht
+    have htab : t ∈ uIcc a b := hsub (by rw [uIcc_of_le hcd]; exact ht)
+    have hfq : ContMDiffAt I J 1 f (γ t) := hf.contMDiffAt (hU.mem_nhds (hmaps htab))
+    have hsm := (contMDiffAt_iff_of_mem_source (mem_chart_source H (γ t)) (hsrc ht)).1 hfq
+    rw [I.range_eq_univ, contDiffWithinAt_univ] at hsm
+    obtain ⟨K, V, hV, hLip⟩ := hsm.2.exists_lipschitzOnWith
+    have hS : (chartAt H (γ t)).source ∩ extChartAt I (γ t) ⁻¹' V ∈ 𝓝 (γ t) :=
+      inter_mem ((chartAt H (γ t)).open_source.mem_nhds (mem_chart_source H (γ t)))
+        ((continuousAt_extChartAt (γ t)).preimage_mem_nhds hV)
+    have hcw : ContinuousWithinAt γ (Icc c d) t :=
+      (hγ.1 t htab).mono (by rw [← uIcc_of_le hcd]; exact hsub)
+    obtain ⟨W, hW, hWsub⟩ :=
+      mem_nhdsWithin_iff_exists_mem_nhds_inter.1 (hcw.preimage_mem_nhdsWithin hS)
+    refine ⟨W, hW, fun x y hxy hxW hxI => ?_⟩
+    have hmapsW : MapsTo γ (uIcc x y)
+        ((chartAt H (γ t)).source ∩ extChartAt I (γ t) ⁻¹' V) := by
+      rw [uIcc_of_le hxy]
+      exact fun r hr => hWsub ⟨hxW hr, hxI hr⟩
+    have hsubxy : uIcc x y ⊆ uIcc a b := by
+      rw [uIcc_of_le hxy]
+      exact hxI.trans (by rw [← uIcc_of_le hcd]; exact hsub)
+    have hac := hγ.2 (γ t) x y hsubxy (fun r hr => (hmapsW hr).1)
+    have hcomp := hLip.comp_absolutelyContinuousOnInterval (fun r hr => (hmapsW hr).2) hac
+    apply AbsolutelyContinuousOnInterval.congr hcomp
+    intro r hr
+    have hsrc' : γ r ∈ (extChartAt I (γ t)).source := by
+      rw [extChartAt_source]
+      exact (hmapsW hr).1
+    simp only [Function.comp_apply, (extChartAt I (γ t)).left_inv hsrc']
+  rcases le_total c d with h | h
+  · exact hmain c d h hsub (by rw [← uIcc_of_le h]; exact hsrc)
+  · exact (hmain d c h (by rw [uIcc_comm]; exact hsub)
+      (by rw [← uIcc_of_le h, uIcc_comm]; exact hsrc)).symm
+
+end Manifold
