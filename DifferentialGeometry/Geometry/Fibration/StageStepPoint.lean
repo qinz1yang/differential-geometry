@@ -57,7 +57,7 @@ private theorem stage_step_local (Q : Submodule ℝ H) [Q.HasOrthogonalProjectio
     have hsel0 : 0 < ρ (sel (Q.starProjection (F p))) := by linarith
     nlinarith
   refine ⟨hxS, hball, ?_⟩
-  have h := norm_sub_self_le_of_affine (plane (Q.starProjection (F p)))
+  have h := Submodule.norm_sub_self_le_of_affine (plane (Q.starProjection (F p)))
     (hPst _ hxS _ hball)
   have h3 : Ξ * (sg * ρ (sel (Q.starProjection (F p)))) ≤ Ξ * (sg * (5 / 3 * ρ p)) :=
     mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hr2 hsg.le) hΞ
