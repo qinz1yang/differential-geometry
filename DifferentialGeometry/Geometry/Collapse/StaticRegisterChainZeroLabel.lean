@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRimSmooth
+public import DifferentialGeometry.Topology.Attachment.ClosedCellConnected
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageHorizontalDisks
 
 @[expose] public section
@@ -80,7 +81,8 @@ theorem exists_unmatched_zero_boundary_face_of_edge_disk (A : SmoothStageBases S
   obtain ⟨φ, hφe, hφ⟩ := Rw.edgeFacts.fibre_disk e.1
   have hdisk_eq : Rw.edge.disk e.1 = range φ := hφ.symm
   have hφc : Continuous φ := hφe.isEmbedding.continuous
-  obtain ⟨hpre, z₀, hz₀⟩ := isPreconnected_range_closedCell hφc
+  obtain ⟨hpre, z₀, hz₀⟩ :=
+    DifferentialGeometry.Topology.isPreconnected_range_closedCell hφc
   have hz₀d : z₀ ∈ Rw.edge.disk e.1 := hdisk_eq ▸ hz₀
   have hfemb : Topology.IsClosedEmbedding (zero.rows.piece i).map :=
     (zero.rows.piece i).isClosedEmbedding_map

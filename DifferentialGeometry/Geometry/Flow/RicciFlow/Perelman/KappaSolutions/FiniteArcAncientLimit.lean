@@ -33,19 +33,6 @@ theorem exists_lt_apply_of_strictMono {f : ℕ → ℕ} (hf : StrictMono f) (m :
     omega
   omega
 
-theorem exists_strictMono_forall_shift_ne :
-    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ n k : ℕ, φ (n + k) ≠ n := by
-  refine DifferentialGeometry.Analysis.Order.exists_strictMono_forall_shift
-    (fun n φ => ∀ k : ℕ, φ k ≠ n) ?_ ?_
-  · intro n φ ψ hφ _ k
-    exact hφ (ψ k)
-  · intro n φ hφ
-    refine ⟨fun k => n + 1 + k, strictMono_nat_of_lt_succ fun k => by omega, ?_⟩
-    intro k
-    change φ (n + 1 + k) ≠ n
-    have h : n + 1 + k ≤ φ (n + 1 + k) := hφ.id_le (n + 1 + k)
-    omega
-
 def windowInterval (n : ℕ) : RealTimeInterval :=
   RealTimeInterval.closed (-(n : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg n))
 

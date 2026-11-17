@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.EdgeFaceStructure
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeZeroFaceExplicit
+public import DifferentialGeometry.Topology.Attachment.ClosedCellConnected
 
 @[expose] public section
 

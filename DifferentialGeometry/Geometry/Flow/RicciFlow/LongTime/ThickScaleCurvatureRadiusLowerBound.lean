@@ -68,8 +68,9 @@ theorem thick_scale_lower_bound {P : OrientedThreeStage.{u}} {g : P.Metric}
       hclosed (riemannianClosedBallOf_subset_closure_riemannianBallOf s.stage s.normalizedMetric p hρ hy)
     change curvatureDerivativeNorm s.normalizedMetric 0 y < M0 + 1
     linarith
-  obtain ⟨r', hρr', hr'sub⟩ := exists_gt_ball_subset_of_closedBall_subset s.stage
-    s.normalizedMetric p hρ hUopen hsubU
+  obtain ⟨r', hρr', hr'sub⟩ :=
+    exists_gt_riemannianBallOf_subset_of_riemannianClosedBallOf_subset
+      s.normalizedMetric p hρ hUopen hsubU
   have hρ2 : 0 < ρ ^ 2 := pow_pos hρ 2
   have hρinv : 0 < (ρ ^ 2)⁻¹ := inv_pos.mpr hρ2
   have hρinv1 : 1 ≤ (ρ ^ 2)⁻¹ := by

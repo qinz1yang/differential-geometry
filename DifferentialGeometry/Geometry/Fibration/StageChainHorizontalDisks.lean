@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgePieces
+public import DifferentialGeometry.Topology.Attachment.ClosedCellConnected
 
 @[expose] public section
 

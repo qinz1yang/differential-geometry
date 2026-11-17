@@ -165,4 +165,16 @@ theorem map_eq_map_shift {φ : ℕ → ℕ} (hφ : StrictMono φ) (N : ℕ) :
     exact Nat.sub_add_cancel (le_trans (Nat.le_add_left N m) h1)
   rw [hfun, ← Filter.map_map, Filter.map_add_atTop_eq_nat]
 
+theorem exists_strictMono_forall_shift_ne :
+    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ n k : ℕ, φ (n + k) ≠ n := by
+  refine exists_strictMono_forall_shift (fun n φ => ∀ k : ℕ, φ k ≠ n) ?_ ?_
+  · intro n φ ψ hφ _ k
+    exact hφ (ψ k)
+  · intro n φ hφ
+    refine ⟨fun k => n + 1 + k, strictMono_nat_of_lt_succ fun k => by omega, ?_⟩
+    intro k
+    change φ (n + 1 + k) ≠ n
+    have h : n + 1 + k ≤ φ (n + 1 + k) := hφ.id_le (n + 1 + k)
+    omega
+
 end DifferentialGeometry.Analysis.Order

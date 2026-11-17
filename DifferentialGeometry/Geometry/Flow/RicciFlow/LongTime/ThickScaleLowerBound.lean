@@ -34,25 +34,6 @@ section Geometry
 
 variable (Q : OrientedThreeStage.{u}) (ĝ : Q.Metric)
 
-theorem exists_gt_ball_subset_of_closedBall_subset (p : Q.Carrier) {ρ : ℝ} (hρ : 0 < ρ)
-    {U : Set Q.Carrier} (hU : IsOpen U) (hsub : riemannianClosedBallOf ĝ p ρ ⊆ U) :
-    ∃ r' : ℝ, ρ < r' ∧ riemannianBallOf ĝ p r' ⊆ U :=
-  letI : EMetricSpace Q.Carrier := inducedEMetricSpace ĝ
-  show ∃ r' : ℝ, ρ < r' ∧ riemannianBallOf ĝ p r' ⊆ U from by
-    have hsub' : Metric.closedEBall p (ENNReal.ofReal ρ) ⊆ U := by
-      intro x hx
-      apply hsub
-      rw [Metric.mem_closedEBall] at hx
-      rw [edist_comm] at hx
-      exact hx
-    obtain ⟨r', hr', hball⟩ :=
-      DifferentialGeometry.Topology.exists_eball_subset_of_closedEBall_subset p hρ hU hsub'
-    refine ⟨r', hr', ?_⟩
-    intro x hx
-    apply hball
-    rw [Metric.mem_eball, edist_comm]
-    exact hx
-
 theorem sec_lower_on_ball_of_curvatureRadius (p : Q.Carrier) {ρ : ℝ} (hρ : 0 < ρ)
     (hcr : curvatureRadius ĝ p = ENNReal.ofReal ρ) :
     ∀ q ∈ riemannianBallOf ĝ p ρ, SectionalBoundedBelowAt ĝ q (-(ρ ^ 2)⁻¹) := by

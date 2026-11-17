@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Completeness
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Geometry.Metric.Distance.Topology
+public import DifferentialGeometry.Topology.MetricSpace.BallTube
 
 @[expose] public section
 
@@ -175,6 +176,26 @@ theorem isRiemannianManifold_of_aligned {Y : Type} [MetricSpace Y] [ChartedSpace
   intro a b
   change edist a b = riemannianEDistOf g a b
   rw [edist_dist, hmetric]
+
+theorem exists_gt_riemannianBallOf_subset_of_riemannianClosedBallOf_subset
+    [T3Space M] [CompactSpace M] (g : SmoothRiemannianMetric I M) (p : M) {ρ : ℝ} (hρ : 0 < ρ)
+    {U : Set M} (hU : IsOpen U) (hsub : riemannianClosedBallOf g p ρ ⊆ U) :
+    ∃ r' : ℝ, ρ < r' ∧ riemannianBallOf g p r' ⊆ U :=
+  letI : EMetricSpace M := inducedEMetricSpace g
+  show ∃ r' : ℝ, ρ < r' ∧ riemannianBallOf g p r' ⊆ U from by
+    have hsub' : Metric.closedEBall p (ENNReal.ofReal ρ) ⊆ U := by
+      intro x hx
+      apply hsub
+      rw [Metric.mem_closedEBall] at hx
+      rw [edist_comm] at hx
+      exact hx
+    obtain ⟨r', hr', hball⟩ :=
+      DifferentialGeometry.Topology.exists_eball_subset_of_closedEBall_subset p hρ hU hsub'
+    refine ⟨r', hr', ?_⟩
+    intro x hx
+    apply hball
+    rw [Metric.mem_eball, edist_comm]
+    exact hx
 
 end DifferentialGeometry
 

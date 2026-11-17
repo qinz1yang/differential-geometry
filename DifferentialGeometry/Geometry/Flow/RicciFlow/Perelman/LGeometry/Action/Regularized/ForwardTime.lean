@@ -106,24 +106,6 @@ variable {E F H G M N : Type*}
   [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
   {D D' : RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem scalar_kinetic_eq_of_parabolic_localPullMetric
-    (S : SolutionOn (I := I) (M := M) D)
-    (gflow : ℝ → SmoothRiemannianMetric J N) (Phi : M → N)
-    (hPhi : IsLocalDiffeomorph I J ∞ Phi) {birth q t : ℝ} (hq : 0 < q)
-    (hmetric : S.base.metric t =
-      localPullMetric (scaleMetric q hq (gflow (birth + t / q))) Phi hPhi)
-    (beta : ℝ → M) (hbeta : MDifferentiableAt 𝓘(ℝ, ℝ) I beta t) :
-    metricScalarAt (gflow (birth + t / q)) (Phi (beta t)) +
-        (gflow (birth + t / q)).inner (Phi (beta t))
-          (lVelocity (I := J) (fun s => Phi (beta (q * (s - birth)))) (birth + t / q))
-          (lVelocity (I := J) (fun s => Phi (beta (q * (s - birth)))) (birth + t / q)) =
-      q * (S.scalar t (beta t) + (S.base.metric t).inner (beta t)
-        (lVelocity (I := I) beta t) (lVelocity (I := I) beta t)) := by
-  exact DifferentialGeometry.Geometry.Metric.scalar_add_speedSq_eq_of_parabolic_localPullMetric
-    (gM := S.base.metric t) (gN := gflow (birth + t / q)) Phi hPhi hq hmetric beta hbeta
-
 theorem lRegularizedAction_eq_integral_of_parabolic_localPullMetric
     (S : SolutionOn (I := I) (M := M) D) (U : SolutionOn (I := J) (M := N) D')
     (Phi : M → N) (hPhi : IsLocalDiffeomorph I J ∞ Phi)
@@ -171,8 +153,9 @@ theorem lRegularizedAction_eq_integral_of_parabolic_localPullMetric
     apply intervalIntegral.integral_congr_uIoo
     intro t ht
     have ht' : t ∈ Ioo a b := by simpa [uIoo, min_eq_left hab, max_eq_right hab] using ht
-    have hh := scalar_kinetic_eq_of_parabolic_localPullMetric S U.base.metric Phi hPhi hq
-      (hmetric t ht') beta (hbeta t ht')
+    have hh := DifferentialGeometry.Geometry.Metric.scalar_add_speedSq_eq_of_parabolic_localPullMetric
+      (gM := S.base.metric t) (gN := U.base.metric (birth + t / q))
+      Phi hPhi (birth := birth) hq (hmetric t ht') beta (hbeta t ht')
     have hclock : q * (birth + t / q - birth) = t := by field_simp; ring
     dsimp only
     change Real.sqrt (T - (birth + t / q)) *
@@ -183,6 +166,7 @@ theorem lRegularizedAction_eq_integral_of_parabolic_localPullMetric
     rw [hpoint, hh]
     rw [show T - (birth + t / q) = T - birth - t / q by ring]
     field_simp
+    rfl
   have hclocka : T - (birth + a / q) = T - birth - a / q := by ring
   have hclockb : T - (birth + b / q) = T - birth - b / q := by ring
   simpa only [gamma, hclocka, hclockb] using hforward.trans (hchange.symm.trans hcongr)
