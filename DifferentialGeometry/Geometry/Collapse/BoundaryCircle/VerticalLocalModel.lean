@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleFaceSaturation
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Decomposition
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.WithBounds
@@ -50,17 +51,6 @@ theorem not_isBoundaryPoint_of_mem_source {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → 
     iInf_le (fun q : W.model.boundary W.Carrier => riemannianEDistOf g p q) ⟨p, hb⟩
   rw [riemannianEDistOf_self] at hle
   exact ENNReal.not_lt_zero (h5.trans_le hle)
-
-theorem finrank_range_prod_zero {V F : Type*} [TopologicalSpace V] [AddCommGroup V]
-    [Module ℝ V] [NormedAddCommGroup F] [NormedSpace ℝ F] (A : V →L[ℝ] F) :
-    Module.finrank ℝ (LinearMap.range ((A.prod (0 : V →L[ℝ] ℝ) : V →L[ℝ] F × ℝ) :
-      V →ₗ[ℝ] F × ℝ)) = Module.finrank ℝ (LinearMap.range (A : V →ₗ[ℝ] F)) := by
-  have h : ((A.prod (0 : V →L[ℝ] ℝ) : V →L[ℝ] F × ℝ) : V →ₗ[ℝ] F × ℝ) =
-      (LinearMap.inl ℝ F ℝ).comp (A : V →ₗ[ℝ] F) := by
-    ext v <;> simp
-  rw [h, LinearMap.range_comp]
-  exact (Submodule.equivMapOfInjective (LinearMap.inl ℝ F ℝ) LinearMap.inl_injective
-    (LinearMap.range (A : V →ₗ[ℝ] F))).finrank_eq.symm
 
 variable (S) in
 def circleHeight (x : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) : ℝ :=

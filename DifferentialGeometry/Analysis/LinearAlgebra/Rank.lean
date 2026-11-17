@@ -1,8 +1,10 @@
 module
 
+public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.LinearAlgebra.Prod
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
 
 @[expose] public section
 
@@ -11,6 +13,8 @@ set_option autoImplicit false
 noncomputable section
 
 namespace DifferentialGeometry.Analysis
+
+open Function
 
 variable {V H E : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup H]
   [Module ℝ H] [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
@@ -101,5 +105,87 @@ theorem finrank_range_prod_eq_two_of_surjective_comp
 theorem surjective_of_apply_ne_zero {V : Type*} [AddCommGroup V] [Module ℝ V]
     (A : V →ₗ[ℝ] ℝ) {v : V} (hv : A v ≠ 0) : Function.Surjective A := fun y =>
   ⟨(y / A v) • v, by rw [map_smul, smul_eq_mul, div_mul_cancel₀ _ hv]⟩
+
+theorem surjective_pair_of_linear_maps {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (c b : V →ₗ[ℝ] ℝ) {u w : V} (hu : c u ≠ 0) (hw : c w = 0) (hbw : b w ≠ 0) :
+    Surjective fun v : V => (c v, b v) := by
+  intro ⟨α, β⟩
+  refine ⟨(α / c u) • u + ((β - α / c u * b u) / b w) • w, ?_⟩
+  simp only [map_add, map_smul, smul_eq_mul, hw, mul_zero, add_zero, Prod.mk.injEq]
+  constructor
+  · field_simp
+  · field_simp
+    ring
+
+theorem exists_mem_ne_zero_of_finrank_range {V F : Type*} [AddCommGroup V] [Module ℝ V]
+    [FiniteDimensional ℝ V] [AddCommGroup F] [Module ℝ F] (A : V →ₗ[ℝ] F) (b : V →ₗ[ℝ] ℝ)
+    (hV : Module.finrank ℝ V = 3) (P : Submodule ℝ V) (hP : Module.finrank ℝ P = 2)
+    (hA : ∀ w ∈ P, A w = 0) (hrk : Module.finrank ℝ (LinearMap.range (A.prod b)) = 2) :
+    ∃ w ∈ P, b w ≠ 0 := by
+  by_contra h
+  have h' : ∀ w ∈ P, b w = 0 := fun w hw => not_not.mp fun hb => h ⟨w, hw, hb⟩
+  have hker : P ≤ LinearMap.ker (A.prod b) := fun w hw =>
+    LinearMap.mem_ker.mpr (Prod.ext (hA w hw) (h' w hw))
+  have h1 := LinearMap.finrank_range_add_finrank_ker (A.prod b)
+  have h2 := Submodule.finrank_mono hker
+  omega
+
+theorem finrank_range_prod_zero {V F : Type*} [TopologicalSpace V] [AddCommGroup V]
+    [Module ℝ V] [NormedAddCommGroup F] [NormedSpace ℝ F] (A : V →L[ℝ] F) :
+    Module.finrank ℝ (LinearMap.range ((A.prod (0 : V →L[ℝ] ℝ) : V →L[ℝ] F × ℝ) :
+      V →ₗ[ℝ] F × ℝ)) = Module.finrank ℝ (LinearMap.range (A : V →ₗ[ℝ] F)) := by
+  have h : ((A.prod (0 : V →L[ℝ] ℝ) : V →L[ℝ] F × ℝ) : V →ₗ[ℝ] F × ℝ) =
+      (LinearMap.inl ℝ F ℝ).comp (A : V →ₗ[ℝ] F) := by
+    ext v <;> simp
+  rw [h, LinearMap.range_comp]
+  exact (Submodule.equivMapOfInjective (LinearMap.inl ℝ F ℝ) LinearMap.inl_injective
+    (LinearMap.range (A : V →ₗ[ℝ] F))).finrank_eq.symm
+
+theorem surjective_const_of_ne_zero {ι V : Type*} [AddCommGroup V] [Module ℝ V] [Subsingleton ι]
+    (ℓ : V →ₗ[ℝ] ℝ) (hℓ : ℓ ≠ 0) : Surjective fun v : V => fun _ : ι => ℓ v := by
+  obtain ⟨v₀, hv₀⟩ : ∃ v₀, ℓ v₀ ≠ 0 := by
+    by_contra h
+    exact hℓ (LinearMap.ext fun v => not_not.mp fun hv => h ⟨v, hv⟩)
+  intro w
+  by_cases hι : Nonempty ι
+  · obtain ⟨i₀⟩ := hι
+    refine ⟨(w i₀ / ℓ v₀) • v₀, funext fun i => ?_⟩
+    change ℓ ((w i₀ / ℓ v₀) • v₀) = w i
+    rw [Subsingleton.elim i i₀, map_smul, smul_eq_mul, div_mul_cancel₀ _ hv₀]
+  · exact ⟨0, funext fun i => absurd ⟨i⟩ hι⟩
+
+theorem finrank_prod_euclidean_one_eq_euclidean_three : Module.finrank ℝ
+      ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1)) =
+      Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) := by
+  simp [Module.finrank_prod]
+
+theorem exists_family_linearMap_finrank_ne_two_not_constant :
+    ∃ A : ℝ → (Fin 3 → ℝ) →ₗ[ℝ] (Fin 3 → ℝ),
+      (∀ t : ℝ, Module.finrank ℝ (A t).range ≠ 2) ∧
+        ¬ ∃ q : ℕ, ∀ t : ℝ, Module.finrank ℝ (A t).range = q := by
+  let id3 : (Fin 3 → ℝ) →ₗ[ℝ] (Fin 3 → ℝ) := LinearMap.id
+  have hbot : Module.finrank ℝ (LinearMap.range ((0 : ℝ) • id3)) = 0 := by
+    rw [zero_smul ℝ id3, LinearMap.range_zero]
+    simp
+  have htop : Module.finrank ℝ (LinearMap.range ((1 : ℝ) • id3)) = 3 := by
+    rw [one_smul ℝ id3, LinearMap.range_id, finrank_top, Module.finrank_fintype_fun_eq_card,
+      Fintype.card_fin]
+  refine ⟨fun t => t • id3, ?_, ?_⟩
+  · intro t
+    by_cases ht : t = 0
+    · subst ht
+      rw [hbot]
+      norm_num
+    · have hrange : LinearMap.range (t • id3) = ⊤ := by
+        refine LinearMap.range_eq_top.mpr fun y => ⟨t⁻¹ • y, ?_⟩
+        simp [id3, ht, smul_smul]
+      rw [hrange, finrank_top, Module.finrank_fintype_fun_eq_card, Fintype.card_fin]
+      norm_num
+  · rintro ⟨q, hq⟩
+    have h0 := hq 0
+    have h1 := hq 1
+    rw [hbot] at h0
+    rw [htop] at h1
+    omega
 
 end DifferentialGeometry.Analysis

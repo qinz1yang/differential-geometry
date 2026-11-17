@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.ZeroLocalModel
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Decomposition
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.WithBounds

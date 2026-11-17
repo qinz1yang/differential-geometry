@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 public import DifferentialGeometry.Analysis.Calculus.Taylor.JetProd
 public import DifferentialGeometry.Geometry.Metric.Pullback.ChartJet
 public import DifferentialGeometry.Geometry.Collapse.CuspNaturality
@@ -251,7 +252,7 @@ theorem CuspEmbedding.exists_taylorPatch {W : CompactCarrier.{u}}
     have hinj : Injective (fderiv ℝ φ y₀) := by
       exact hme ▸ e.immersion p hp
     exact ⟨((fderiv ℝ φ y₀).toLinearMap.linearEquivOfInjective hinj
-      DifferentialGeometry.Geometry.Collapse.finrank_cusp).toContinuousLinearEquiv, rfl⟩
+      DifferentialGeometry.Analysis.finrank_prod_euclidean_one_eq_euclidean_three).toContinuousLinearEquiv, rfl⟩
   have hy₀V : y₀ ∈ V := by
     refine ⟨⟨c'.map_source hpc', ?_⟩, ?_⟩
     · change ψ y₀ ∈ d'.target

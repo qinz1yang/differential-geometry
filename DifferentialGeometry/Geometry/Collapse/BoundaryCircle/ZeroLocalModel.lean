@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerLabels
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Decomposition
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.WithBounds
@@ -39,19 +40,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-
-theorem surjective_const_of_ne_zero {ι V : Type*} [AddCommGroup V] [Module ℝ V] [Subsingleton ι]
-    (ℓ : V →ₗ[ℝ] ℝ) (hℓ : ℓ ≠ 0) : Surjective fun v : V => fun _ : ι => ℓ v := by
-  obtain ⟨v₀, hv₀⟩ : ∃ v₀, ℓ v₀ ≠ 0 := by
-    by_contra h
-    exact hℓ (LinearMap.ext fun v => not_not.mp fun hv => h ⟨v, hv⟩)
-  intro w
-  by_cases hι : Nonempty ι
-  · obtain ⟨i₀⟩ := hι
-    refine ⟨(w i₀ / ℓ v₀) • v₀, funext fun i => ?_⟩
-    change ℓ ((w i₀ / ℓ v₀) • v₀) = w i
-    rw [Subsingleton.elim i i₀, map_smul, smul_eq_mul, div_mul_cancel₀ _ hv₀]
-  · exact ⟨0, funext fun i => absurd ⟨i⟩ hι⟩
 
 namespace BoundaryStageChainWithBounds
 

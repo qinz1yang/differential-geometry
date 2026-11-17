@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
-public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.ZeroCut
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.CountEqZero
 
 @[expose] public section
 

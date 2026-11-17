@@ -371,35 +371,6 @@ theorem klim_terminal_curvature_trichotomy_of_namedFrontiers {kappa : ℝ}
     (hG2 hK hdim) (hG3 hK hdim)
     (fun _q hq h1 => hsplit hK hdim (fun x => (hq x).trans h1) (hG4 hK hdim))
 
-theorem terminalRankFrontier_not_constantRank_countermodel :
-    ∃ A : ℝ → (Fin 3 → ℝ) →ₗ[ℝ] (Fin 3 → ℝ),
-      (∀ t : ℝ, Module.finrank ℝ (A t).range ≠ 2) ∧
-        ¬ ∃ q : ℕ, ∀ t : ℝ, Module.finrank ℝ (A t).range = q := by
-  let id3 : (Fin 3 → ℝ) →ₗ[ℝ] (Fin 3 → ℝ) := LinearMap.id
-  have hbot : Module.finrank ℝ (LinearMap.range ((0 : ℝ) • id3)) = 0 := by
-    rw [zero_smul ℝ id3, LinearMap.range_zero]
-    simp
-  have htop : Module.finrank ℝ (LinearMap.range ((1 : ℝ) • id3)) = 3 := by
-    rw [one_smul ℝ id3, LinearMap.range_id, finrank_top, Module.finrank_fintype_fun_eq_card,
-      Fintype.card_fin]
-  refine ⟨fun t => t • id3, ?_, ?_⟩
-  · intro t
-    by_cases ht : t = 0
-    · subst ht
-      rw [hbot]
-      norm_num
-    · have hrange : LinearMap.range (t • id3) = ⊤ := by
-        refine LinearMap.range_eq_top.mpr fun y => ⟨t⁻¹ • y, ?_⟩
-        simp [id3, ht, smul_smul]
-      rw [hrange, finrank_top, Module.finrank_fintype_fun_eq_card, Fintype.card_fin]
-      norm_num
-  · rintro ⟨q, hq⟩
-    have h0 := hq 0
-    have h1 := hq 1
-    rw [hbot] at h0
-    rw [htop] at h1
-    omega
-
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

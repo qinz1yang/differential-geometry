@@ -10637,6 +10637,7 @@ public import DifferentialGeometry.Geometry.Curvature.SmoothRoundCylinderLeastRi
 public import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
 public import DifferentialGeometry.Geometry.Curvature.SphericalCover
 public import DifferentialGeometry.Geometry.Curvature.SplittingFactorCurvature
+public import DifferentialGeometry.Geometry.Curvature.SplittingFactorSectionalCurvature
 public import DifferentialGeometry.Geometry.Curvature.Stability.SectionalLowerBound
 public import DifferentialGeometry.Geometry.Curvature.StabilityConformal
 public import DifferentialGeometry.Geometry.Curvature.SumRangeInvSqrtPow
@@ -21061,6 +21062,7 @@ public import DifferentialGeometry.Geometry.Metric.Splitting.Distance
 public import DifferentialGeometry.Geometry.Metric.Splitting.FirstCoordinate
 public import DifferentialGeometry.Geometry.Metric.Splitting.LineVelocity
 public import DifferentialGeometry.Geometry.Metric.Splitting.ProductDistance
+public import DifferentialGeometry.Geometry.Metric.Splitting.ProductDistanceComparison
 public import DifferentialGeometry.Geometry.Metric.Splitting.ProductMap
 public import DifferentialGeometry.Geometry.Metric.Splitting.ProductMetric
 public import DifferentialGeometry.Geometry.Metric.Splitting.ProductRegularity
@@ -31350,6 +31352,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.TorusCurve
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.ComponentInterior
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Compression
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.CompressionTransport
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.CountEqZero
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Coverage
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.CylinderIncompressibility
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition

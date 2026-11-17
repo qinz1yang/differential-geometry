@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.FacePartitionSupport
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CuspLocalModel
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.VerticalLocalModel

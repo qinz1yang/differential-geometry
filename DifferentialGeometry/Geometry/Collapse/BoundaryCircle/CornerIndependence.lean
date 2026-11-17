@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParent
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Decomposition
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.WithBounds
@@ -35,30 +36,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
     δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-
-theorem surjective_pair_of_witnesses {V : Type*} [AddCommGroup V] [Module ℝ V]
-    (c b : V →ₗ[ℝ] ℝ) {u w : V} (hu : c u ≠ 0) (hw : c w = 0) (hbw : b w ≠ 0) :
-    Surjective fun v : V => (c v, b v) := by
-  intro ⟨α, β⟩
-  refine ⟨(α / c u) • u + ((β - α / c u * b u) / b w) • w, ?_⟩
-  simp only [map_add, map_smul, smul_eq_mul, hw, mul_zero, add_zero, Prod.mk.injEq]
-  constructor
-  · field_simp
-  · field_simp
-    ring
-
-theorem exists_mem_ne_zero_of_finrank_range {V F : Type*} [AddCommGroup V] [Module ℝ V]
-    [FiniteDimensional ℝ V] [AddCommGroup F] [Module ℝ F] (A : V →ₗ[ℝ] F) (b : V →ₗ[ℝ] ℝ)
-    (hV : Module.finrank ℝ V = 3) (P : Submodule ℝ V) (hP : Module.finrank ℝ P = 2)
-    (hA : ∀ w ∈ P, A w = 0) (hrk : Module.finrank ℝ (LinearMap.range (A.prod b)) = 2) :
-    ∃ w ∈ P, b w ≠ 0 := by
-  by_contra h
-  have h' : ∀ w ∈ P, b w = 0 := fun w hw => not_not.mp fun hb => h ⟨w, hw, hb⟩
-  have hker : P ≤ LinearMap.ker (A.prod b) := fun w hw =>
-    LinearMap.mem_ker.mpr (Prod.ext (hA w hw) (h' w hw))
-  have h1 := LinearMap.finrank_range_add_finrank_ker (A.prod b)
-  have h2 := Submodule.finrank_mono hker
-  omega
 
 namespace BoundaryStageChainWithBounds
 
@@ -110,7 +87,7 @@ theorem surjective_faceFun_height_of_plane {Bs : Bases C.toChain}
   obtain ⟨u, hu⟩ : ∃ u, mvfderiv W.model Fn p u ≠ 0 := by
     by_contra h
     exact hFn (ContinuousLinearMap.ext fun u => not_not.mp fun hu => h ⟨u, hu⟩)
-  exact surjective_pair_of_witnesses (mvfderiv W.model Fn p : TangentSpace W.model p →ₗ[ℝ] ℝ)
+  exact surjective_pair_of_linear_maps (mvfderiv W.model Fn p : TangentSpace W.model p →ₗ[ℝ] ℝ)
     (mvfderiv W.model C.toChain.heightRatio p : TangentSpace W.model p →ₗ[ℝ] ℝ) hu
     (hFP w hwP) hbw
 
@@ -201,7 +178,7 @@ theorem surjective_faceFun_height_of_plane {Bs : Bases C.toChain}
   obtain ⟨u, hu⟩ : ∃ u, mvfderiv W.model Fn p u ≠ 0 := by
     by_contra h
     exact hFn (ContinuousLinearMap.ext fun u => not_not.mp fun hu => h ⟨u, hu⟩)
-  exact surjective_pair_of_witnesses (mvfderiv W.model Fn p : TangentSpace W.model p →ₗ[ℝ] ℝ)
+  exact surjective_pair_of_linear_maps (mvfderiv W.model Fn p : TangentSpace W.model p →ₗ[ℝ] ℝ)
     (mvfderiv W.model C.toChain.heightRatio p : TangentSpace W.model p →ₗ[ℝ] ℝ) hu
     (hFP w hwP) hbw
 

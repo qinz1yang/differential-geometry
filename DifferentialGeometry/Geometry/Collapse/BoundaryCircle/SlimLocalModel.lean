@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.SlimSide
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleFaceSaturation
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Decomposition

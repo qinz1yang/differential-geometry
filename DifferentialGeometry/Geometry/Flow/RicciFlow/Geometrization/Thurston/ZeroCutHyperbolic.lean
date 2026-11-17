@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Thurston.ZeroCutHyperbolic
-public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.ZeroCut
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.CountEqZero
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Thurston.HyperbolicPrime
 
 @[expose] public section

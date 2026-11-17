@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 public import DifferentialGeometry.Geometry.Metric.Pullback.DerivativeNorm
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
@@ -38,9 +39,6 @@ def cuspInterior : Opens CuspHalfSpace :=
 theorem cuspInterior_subset {p : CuspHalfSpace} (hp : p ∈ cuspInterior) :
     p ∈ cuspDomain := hp.2
 
-instance sigmaCompact_halfSpace : SigmaCompactSpace (EuclideanHalfSpace 1) :=
-  _root_.EuclideanHalfSpace.sigmaCompactSpace 1
-
 instance sigmaCompact_cuspInterior : SigmaCompactSpace cuspInterior :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen halfCollarModel cuspInterior.isOpen)
@@ -53,11 +51,6 @@ variable {W : CompactCarrier.{u}} {H : FiniteVolumeHyperbolicModel.{u}}
 theorem cuspMap_immersion (x : CuspHalfSpace) :
     Function.Injective (mfderiv halfCollarModel (𝓡 3) (T.cuspMap i) x) :=
   ((T.cuspEmbedding i).isImmersion.isImmersionAt x).mfderiv_injective (by simp)
-
-theorem finrank_cusp : Module.finrank ℝ
-      ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1)) =
-      Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) := by
-  simp [Module.finrank_prod]
 
 def cuspInteriorMap : cuspInterior → H.Carrier := fun x => T.cuspMap i x
 
@@ -85,7 +78,7 @@ theorem isLocalDiffeomorph_cuspInterior :
   isLocalDiffeomorphAt_of_isInteriorPoint_of_injective_mfderiv
     (contMDiff_cuspInteriorMap T i)
     ((halfCollarModel.isInteriorPoint_iff_isInteriorPoint_val).mpr (Geometry.Collapse.cusp_isInteriorPoint_of_height_pos x.2.1))
-    (finrank_cusp) (cuspInteriorMap_immersion T i x)
+    (DifferentialGeometry.Analysis.finrank_prod_euclidean_one_eq_euclidean_three) (cuspInteriorMap_immersion T i x)
 
 def cuspInteriorDiffeo :
     cuspInterior ≃ₘ⟮halfCollarModel, 𝓡 3⟯ (isLocalDiffeomorph_cuspInterior T i).image :=
