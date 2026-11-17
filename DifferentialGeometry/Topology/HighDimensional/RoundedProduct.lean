@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.Schoenflies.BrownSchoenflies
 
 namespace DifferentialGeometry.Topology
 
-open Set Metric _root_.Topology
+open Set _root_.Metric _root_.Topology
 open scoped _root_.Manifold ContDiff ContinuousMap
 
 theorem poincare_smooth_of_five_le {m : ℕ} (h5 : 5 ≤ m + 1) {M : Type*}

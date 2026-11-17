@@ -19,7 +19,7 @@ namespace DifferentialGeometry.Geometry.Metric
 
 open Bundle DifferentialGeometry MeasureTheory
 open DifferentialGeometry.Analysis.Calculus
-open scoped Manifold ContDiff ENNReal Topology
+open scoped Manifold ContDiff ENNReal _root_.Topology
 
 open DifferentialGeometry.Analysis.Calculus (abs_deriv_inv_sqrt_le)
 

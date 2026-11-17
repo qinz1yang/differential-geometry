@@ -73,7 +73,7 @@ open ConnectedSumQuotient
 
 section ScaledCaps
 
-open Metric
+open _root_.Metric
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3}
   (c : OrientedBallChart M.toClosedOrientedManifold) (b : ProjectiveCapCylinder.E3 → M.Carrier)

@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.Manifold.GeneralPosition.PushOff
 namespace DifferentialGeometry.Topology
 
 open scoped _root_.Manifold ContDiff ContinuousMap
-open Metric Set _root_.Topology unitInterval
+open _root_.Metric Set _root_.Topology unitInterval
 
 theorem nonempty_of_homotopyEquiv {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     [Nonempty Y] (e : X ≃ₕ Y) : Nonempty X :=

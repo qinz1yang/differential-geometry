@@ -155,7 +155,7 @@ section FundamentalClassCriterion
 
 universe u
 
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 open _root_.DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology

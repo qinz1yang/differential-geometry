@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.Morse.Strip.ModelTransport
 namespace DifferentialGeometry.Topology
 
 open scoped _root_.Manifold ContDiff ContinuousMap
-open Metric Set _root_.Topology
+open _root_.Metric Set _root_.Topology
 
 theorem poincare_smooth_ge6 {n : ℕ} (h6 : 6 ≤ n) {M : Type*} [TopologicalSpace M] [T2Space M]
     [CompactSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [IsManifold (𝓡 n) ∞ M]

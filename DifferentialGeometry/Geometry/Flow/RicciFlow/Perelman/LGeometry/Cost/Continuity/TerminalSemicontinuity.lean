@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature
-open scoped ContDiff Manifold _root_.Topology Interval
+open scoped ContDiff _root_.Manifold _root_.Topology Interval
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]

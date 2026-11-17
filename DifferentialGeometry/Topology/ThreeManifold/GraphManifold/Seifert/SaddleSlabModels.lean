@@ -823,7 +823,7 @@ end MobiusTopology
 
 section NonOrientable
 
-open Bundle Module
+open _root_.Bundle Module
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 def mobiusLoop (t : ℝ) : ℝ × ℝ := (t, Real.sqrt 2 * Real.sin t)

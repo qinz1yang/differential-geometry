@@ -21,7 +21,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] kleinMetricSpace
+attribute [local instance] Klein.kleinMetricSpace
 
 theorem le_dist_kleinPi_collapsed (P : Klein.KleinPeriods) (u v : E3) :
     Real.sqrt (Real.periodicDist P.a (u 0 - v 0) ^ 2 +

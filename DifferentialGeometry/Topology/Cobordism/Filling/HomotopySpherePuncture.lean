@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Cobordism.HomotopySphere
 
 namespace DifferentialGeometry.Topology
 
-open Set Metric _root_.Topology
+open Set _root_.Metric _root_.Topology
 open scoped _root_.Manifold ContDiff ContinuousMap
 
 universe u

@@ -119,7 +119,7 @@ end DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology
 
-open CategoryTheory CategoryTheory.Limits ContinuousMap Metric
+open CategoryTheory CategoryTheory.Limits ContinuousMap _root_.Metric
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {X : Type u} [TopologicalSpace X]
