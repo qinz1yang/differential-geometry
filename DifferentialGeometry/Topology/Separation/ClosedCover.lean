@@ -63,11 +63,6 @@ theorem eq_empty_of_subset_biUnion_closed {ι : Type*} (F : ι → Set X)
   have hdis' : ∀ i, Disjoint U (interior (G i)) := fun i => hdis i i.2
   exact eq_empty_of_subset_iUnion_closed_of_disjoint_interiors (F := G) hG hU hsub' hdis'
 
-theorem eq_empty_of_subset_iUnion_closed {ι : Type*} [Finite ι] (F : ι → Set X)
-    (hF : ∀ i, IsClosed (F i)) {U : Set X} (hU : IsOpen U) (hsub : U ⊆ ⋃ i, F i)
-    (hdis : ∀ i, Disjoint U (interior (F i))) : U = ∅ := by
-  exact eq_empty_of_subset_iUnion_closed_of_disjoint_interiors hF hU hsub hdis
-
 theorem eq_empty_of_subset_union_three {U A B G : Set X} (hU : IsOpen U) (hA : IsClosed A)
     (hB : IsClosed B) (hsub : U ⊆ A ∪ B ∪ G) (hdA : Disjoint U (interior A))
     (hdB : Disjoint U (interior B)) (hdG : Disjoint U (interior G)) : U = ∅ := by
