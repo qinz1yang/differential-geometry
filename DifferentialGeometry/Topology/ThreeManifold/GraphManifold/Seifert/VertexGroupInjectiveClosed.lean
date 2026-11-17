@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.FundamentalGroup.BasedMapComposition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledGoodness
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PieceInteriorSurjective
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.VertexGroupInjective
@@ -39,7 +40,7 @@ theorem injective_piece_of_ports (hext : G.externalCount = 0)
   let y := G.pieceInwardEndpoint i x
   have hy : Function.Injective
       (FundamentalGroup.map (G.pieceToCarrier i) (G.pieceInteriorToPiece i y)) := by
-    apply DifferentialGeometry.Topology.ThreeManifold.Seifert.injective_fundamentalGroup_map_of_comp (G.pieceInteriorToPiece i)
+    apply DifferentialGeometry.Topology.injective_fundamentalGroup_map_of_comp_right (G.pieceInteriorToPiece i)
       (G.pieceToCarrier i) y (G.surjective_pieceInteriorToPiece i y)
     rw [← G.pieceInteriorToCarrier_eq_pieceToCarrier_comp i]
     exact G.injective_pieceInterior_of_ports hext hports i y

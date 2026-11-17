@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Topology.FundamentalGroup.Retraction
+public import DifferentialGeometry.Topology.FundamentalGroup.BasedMapComposition
 public import DifferentialGeometry.Topology.Manifold.Collar.CarrierInteriorPush
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.VertexGroupInjective
 
@@ -110,11 +112,11 @@ theorem injective_cutMap (hext : G.externalCount = 0)
   have hcl : IsClopen (G.components.piece i : Set G.cutCarrier.Carrier) :=
     ⟨G.components.closed i, (G.components.piece i).isOpen⟩
   have hsurj : Function.Surjective (FundamentalGroup.map v z) :=
-    surjective_fundamentalGroup_map_of_clopen v (pieceRetraction (G := G) i z) hr _ hcl
+    surjective_fundamentalGroup_map_of_clopen_retract v (pieceRetraction (G := G) i z) hr _ hcl
       (fun y hy => by
         change (if y ∈ (G.components.piece i : Set G.cutCarrier.Carrier) then y else z.val) = y
         exact ite_eq_left hy) z hi
-  exact injective_fundamentalGroup_map_of_comp v (cutMapC G) z hsurj
+  exact injective_fundamentalGroup_map_of_comp_right v (cutMapC G) z hsurj
     (injective_pieceMapC hext hports i z)
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert

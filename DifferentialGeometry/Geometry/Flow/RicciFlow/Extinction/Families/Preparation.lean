@@ -2,6 +2,8 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import DifferentialGeometry.Analysis.Calculus.DyadicVelocity
+public import DifferentialGeometry.Analysis.Calculus.IteratedDeriv.Composition
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.Seam
 public import DifferentialGeometry.Geometry.Comparison.Distance.DistanceSpeed
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
@@ -544,65 +546,6 @@ theorem FlatteningProfile.iteratedDeriv_beta_one (P : FlatteningProfile) {m : �
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
   [TopologicalSpace H] [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
   hT2 hCompact hConnected hBoundary in
-theorem iteratedDeriv_comp_eq_zero_of_flat {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {φ : ℝ → F} {ψ : ℝ → ℝ} {x₀ : ℝ} (hφ : ContDiff ℝ ∞ φ) (hψ : ContDiff ℝ ∞ ψ)
-    (hflat : ∀ m, 0 < m → iteratedDeriv m ψ x₀ = 0) {m : ℕ} (hm : 0 < m) :
-    iteratedDeriv m (φ ∘ ψ) x₀ = 0 := by
-  rw [iteratedDeriv_vcomp_eq_sum_orderedFinpartition hφ.contDiffAt hψ.contDiffAt
-    (by exact_mod_cast le_top : (m : ℕ∞ω) ≤ ∞)]
-  refine Finset.sum_eq_zero fun c _ => ?_
-  obtain ⟨j, -⟩ := c.cover (⟨0, hm⟩ : Fin m)
-  have hzero : (fun j : Fin c.length => iteratedDeriv (c.partSize j) ψ x₀) = 0 := by
-    funext j
-    exact hflat (c.partSize j) (c.partSize_pos j)
-  rw [hzero]
-  exact ContinuousMultilinearMap.map_coord_zero _ j (by simp)
-
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
-  [TopologicalSpace H] [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
-  hT2 hCompact hConnected hBoundary in
-theorem iteratedDeriv_comp_eq_zero_of_flat_of_contDiffAt {F : Type*}
-    [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {φ : ℝ → F} {ψ : ℝ → ℝ} {x₀ : ℝ} (hφ : ContDiffAt ℝ ∞ φ (ψ x₀))
-    (hψ : ContDiffAt ℝ ∞ ψ x₀) (hflat : ∀ m, 0 < m → iteratedDeriv m ψ x₀ = 0)
-    {m : ℕ} (hm : 0 < m) : iteratedDeriv m (φ ∘ ψ) x₀ = 0 := by
-  rw [iteratedDeriv_vcomp_eq_sum_orderedFinpartition hφ hψ
-    (by exact_mod_cast le_top : (m : ℕ∞ω) ≤ (∞ : ℕ∞ω))]
-  refine Finset.sum_eq_zero fun c _ => ?_
-  obtain ⟨j, -⟩ := c.cover (⟨0, hm⟩ : Fin m)
-  have hzero : (fun j : Fin c.length => iteratedDeriv (c.partSize j) ψ x₀) = 0 := by
-    funext j
-    exact hflat (c.partSize j) (c.partSize_pos j)
-  rw [hzero]
-  exact ContinuousMultilinearMap.map_coord_zero _ j (by simp)
-
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
-  [TopologicalSpace H] [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
-  hT2 hCompact hConnected hBoundary in
-theorem iteratedDeriv_comp_const_mul_sub {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {f : ℝ → F} {m : ℕ} (hf : ContDiff ℝ m f) (N i x : ℝ) :
-    iteratedDeriv m (fun y : ℝ => f (N * y - i)) x = N ^ m • iteratedDeriv m f (N * x - i) := by
-  set c : ℝ := N * x - i with hc
-  have hfun : (fun y : ℝ => f (N * y - i)) =
-      fun y : ℝ => (fun z : ℝ => f (N * z + c)) (y - x) := by
-    funext y
-    congr 1
-    rw [hc]; ring
-  rw [hfun, iteratedDeriv_comp_sub_const m (fun z : ℝ => f (N * z + c)) x]
-  simp only
-  have hcomp := iteratedDeriv_comp_const_smul
-    (f := fun w : ℝ => f (w + c)) (hf.comp (contDiff_id.add contDiff_const)) N
-  rw [hcomp]
-  simp only
-  have h2 : iteratedDeriv m (fun w : ℝ => f (w + c)) 0 = iteratedDeriv m f c := by
-    rw [iteratedDeriv_comp_add_const m f c]
-    simp only [zero_add]
-  have hNz : N * (x - x) = (0 : ℝ) := by rw [sub_self, mul_zero]
-  rw [hNz, h2, hc]
-
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
-  [TopologicalSpace H] [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
-  hT2 hCompact hConnected hBoundary in
 theorem iteratedDeriv_comp_beta_mul_sub_eq_zero (P : FlatteningProfile) {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] {φ : ℝ → F} {c : ℝ}
     (hφ : ContDiffAt ℝ ∞ φ (P.beta c)) {N : ℝ} (hN : N ≠ 0) (i : ℝ)
@@ -618,10 +561,10 @@ theorem iteratedDeriv_comp_beta_mul_sub_eq_zero (P : FlatteningProfile) {F : Typ
   have hψ' : ContDiffAt ℝ ∞ (fun y : ℝ => P.beta (N * y - i)) ((i + c) / N) :=
     ContDiffAt.comp (f := fun y : ℝ => N * y - i) (g := P.beta) ((i + c) / N)
       (by rw [harg]; exact P.contDiff_beta.contDiffAt) hinner
-  refine iteratedDeriv_comp_eq_zero_of_flat_of_contDiffAt (ψ := fun y : ℝ => P.beta (N * y - i))
+  refine Analysis.iteratedDeriv_comp_eq_zero_of_flat_of_contDiffAt (ψ := fun y : ℝ => P.beta (N * y - i))
     (x₀ := (i + c) / N) hφ' hψ' ?_ hm
   intro k hk
-  rw [iteratedDeriv_comp_const_mul_sub (f := P.beta) (m := k)
+  rw [Analysis.iteratedDeriv_comp_const_mul_sub (f := P.beta) (m := k)
       (P.contDiff_beta.of_le (by exact_mod_cast le_top : (k : ℕ∞ω) ≤ (∞ : ℕ∞ω))) N i ((i + c) / N),
     harg]
   rw [hbeta k hk, smul_zero]
@@ -820,33 +763,6 @@ private lemma deriv_beta_affine (P : FlatteningProfile) (N : ℕ) (i : ℤ) (x :
     (P.hasDerivAt_beta _).comp x hinner
   rw [h2.deriv, mul_comm]
 
-omit [CompleteSpace E] [FiniteDimensional ℝ E] [IsManifold I ∞ Q]
-  hT2 hCompact hConnected hBoundary in
-lemma curveVelocity_comp (f : ℝ → Q) (φ : ℝ → ℝ) (t : ℝ)
-    (hf : MDifferentiableAt 𝓘(ℝ, ℝ) I f (φ t)) (hφ : DifferentiableAt ℝ φ t) :
-    mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => f (φ s)) t (1 : ℝ) =
-      deriv φ t • mfderiv 𝓘(ℝ, ℝ) I f (φ t) (1 : ℝ) := by
-  have ha : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) φ t := hφ.mdifferentiableAt
-  have hcomp : mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => f (φ s)) t (1 : ℝ) =
-      (mfderiv 𝓘(ℝ, ℝ) I f (φ t)) ((mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) φ t) (1 : ℝ)) :=
-    mfderiv_comp_apply (f := φ) (g := f) (x := t) hf ha (1 : ℝ)
-  have ha_one : (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) φ t) (1 : ℝ) = deriv φ t := by
-    have hclm : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) φ t =
-        ContinuousLinearMap.toSpanSingleton ℝ (deriv φ t) := by
-      exact hφ.hasDerivAt.hasFDerivAt.hasMFDerivAt.mfderiv
-    have h := congrArg (fun L : ℝ →L[ℝ] ℝ => L 1) hclm
-    rw [ContinuousLinearMap.toSpanSingleton_apply, one_smul] at h
-    exact h
-  rw [hcomp, ha_one]
-  let A := mfderiv 𝓘(ℝ, ℝ) I f (φ t)
-  have hA : A ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, ℝ)) (φ t)).symm (deriv φ t)) =
-      deriv φ t • A ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, ℝ)) (φ t)).symm 1) := by
-    rw [← A.map_smul]
-    congr 1
-    apply (tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, ℝ)) (φ t)).injective
-    simp
-  with_unfolding_all exact hA
-
 omit [CompleteSpace E] hCompact hConnected in
 theorem shortSegment_comp_beta_speed (g : SmoothRiemannianMetric I Q) (P : FlatteningProfile)
     {p q : Q} (hseg : IsShortSegment g p q (shortSegment g p q)) {N : ℕ} {i : ℤ} {x : ℝ}
@@ -868,8 +784,22 @@ theorem shortSegment_comp_beta_speed (g : SmoothRiemannianMetric I Q) (P : Flatt
     have hinner : Differentiable ℝ (fun y : ℝ => (N : ℝ) * y - (i : ℝ)) := by
       simpa using ((differentiable_id.const_mul (N : ℝ)).sub_const (i : ℝ))
     simpa only [Function.comp_def] using (P.differentiable_beta.comp hinner).differentiableAt
-  have hchain := curveVelocity_comp (shortSegment g p q)
-    (fun y : ℝ => P.beta ((N : ℝ) * y - (i : ℝ))) x hSmd hφd
+  have hchain : mfderiv 𝓘(ℝ, ℝ) I
+      (fun y : ℝ => shortSegment g p q (P.beta ((N : ℝ) * y - (i : ℝ)))) x (1 : ℝ) =
+      deriv (fun y : ℝ => P.beta ((N : ℝ) * y - (i : ℝ))) x •
+        mfderiv 𝓘(ℝ, ℝ) I (shortSegment g p q)
+          (P.beta ((N : ℝ) * x - (i : ℝ))) (1 : ℝ) := by
+    have h := Analysis.Calculus.mfderiv_curve_comp_scalar (u := shortSegment g p q)
+      (φ := fun y : ℝ => P.beta ((N : ℝ) * y - (i : ℝ))) (t := x)
+      (c := deriv (fun y : ℝ => P.beta ((N : ℝ) * y - (i : ℝ))) x) hSmd hφd.hasDerivAt
+    change mfderiv 𝓘(ℝ, ℝ) I
+        (fun r : ℝ => shortSegment g p q (P.beta ((N : ℝ) * r - (i : ℝ)))) x
+        (1 : TangentSpace 𝓘(ℝ, ℝ) x) =
+      deriv (fun y : ℝ => P.beta ((N : ℝ) * y - (i : ℝ))) x •
+        mfderiv 𝓘(ℝ, ℝ) I (shortSegment g p q)
+          (P.beta ((N : ℝ) * x - (i : ℝ)))
+          (1 : TangentSpace 𝓘(ℝ, ℝ) (P.beta ((N : ℝ) * x - (i : ℝ)))) at h
+    exact h
   have hderiv := deriv_beta_affine P N i x
   have hnn : 0 ≤ (N : ℝ) * P.psi ((N : ℝ) * x - (i : ℝ)) :=
     mul_nonneg (Nat.cast_nonneg N) (P.nonneg _ haI)

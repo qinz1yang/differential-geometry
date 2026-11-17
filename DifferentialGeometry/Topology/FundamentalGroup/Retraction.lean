@@ -86,4 +86,39 @@ theorem isSimplyConnected_preimage_of_contractible {B : Type*} [TopologicalSpace
   have : ContractibleSpace ↥(ε ⁻¹' T) := (hε.homeomorphImage (ε ⁻¹' T)).contractibleSpace
   exact SimplyConnectedSpace.ofContractible ↥(ε ⁻¹' T)
 
+theorem surjective_fundamentalGroup_map_of_clopen_retract
+    {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
+    (i : C(Z, Y)) (r : C(Y, Z)) (hr : Function.LeftInverse r i)
+    (S : Set Y) (hS : IsClopen S) (hiS : ∀ y ∈ S, i (r y) = y) (z : Z) (hz : i z ∈ S) :
+    Function.Surjective (FundamentalGroup.map i z) := by
+  intro γ
+  refine ⟨FundamentalGroup.mapOfEq r (hr z) γ, ?_⟩
+  induction γ using Path.Homotopic.Quotient.ind with
+  | mk p =>
+    have hpS : ∀ s, p s ∈ S := by
+      have hcl : IsClopen (p ⁻¹' S) := hS.preimage p.continuous
+      have h0 : (0 : unitInterval) ∈ p ⁻¹' S := by
+        change p 0 ∈ S
+        rw [Path.source]
+        exact hz
+      have huniv := hcl.eq_univ ⟨0, h0⟩
+      intro s
+      have hs : s ∈ p ⁻¹' S := huniv ▸ Set.mem_univ s
+      exact hs
+    rw [FundamentalGroup.mapOfEq_apply]
+    change Path.Homotopic.Quotient.mk
+      (((p.map r.continuous).cast (hr z).symm (hr z).symm).map i.continuous) =
+        Path.Homotopic.Quotient.mk p
+    congr 1
+    ext s
+    exact hiS _ (hpS s)
+
+theorem bijective_fundamentalGroup_map_of_clopen_retract
+    {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
+    (i : C(Z, Y)) (r : C(Y, Z)) (hr : Function.LeftInverse r i)
+    (S : Set Y) (hS : IsClopen S) (hiS : ∀ y ∈ S, i (r y) = y) (z : Z) (hz : i z ∈ S) :
+    Function.Bijective (FundamentalGroup.map i z) :=
+  ⟨injective_fundamentalGroup_map_of_leftInverse i r hr z,
+    surjective_fundamentalGroup_map_of_clopen_retract i r hr S hS hiS z hz⟩
+
 end DifferentialGeometry.Topology

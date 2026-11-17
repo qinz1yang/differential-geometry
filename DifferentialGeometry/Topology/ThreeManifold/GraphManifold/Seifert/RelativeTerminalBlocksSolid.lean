@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.FundamentalGroup.CommutativeCover
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksFrozen
 public import DifferentialGeometry.Topology.FundamentalGroup.InjectiveCompHomeomorph
 
@@ -74,7 +75,7 @@ theorem solid_seam_not_protected
         (show σ.seamPiece k false = σ.seamPiece j b from h)).1 ▸ hj)
   let m : Fin (Fintype.card (σ.toTorus.OwnedSide i)) :=
     ⟨0, by rw [P.card_ownedSide]; decide⟩
-  have hnon := not_isCyclic_of_injective
+  have hnon := DifferentialGeometry.Topology.Group.not_isCyclic_of_injective
     (FundamentalGroup.map ((σ.toTorus.pieceBoundaryTori i).boundaryMap m) (1, 1))
     (hin m (1, 1)) (indecomposableNoncyclic_torus (1, 1)).2
   exact hnon (P.isCyclic_fundamentalGroup
@@ -116,7 +117,7 @@ theorem solid_incident_seam_not_injective
     apply DifferentialGeometry.Topology.injective_inner_of_composite _ (T.pieceToCarrier i) (1, 1)
     rw [heq]
     exact hf (1, 1)
-  exact (not_isCyclic_of_injective _ hport (indecomposableNoncyclic_torus (1, 1)).2)
+  exact (DifferentialGeometry.Topology.Group.not_isCyclic_of_injective _ hport (indecomposableNoncyclic_torus (1, 1)).2)
     (P.isCyclic_fundamentalGroup ((T.pieceBoundaryTori i).boundaryMap m (1, 1)))
 
 theorem terminal_inner_solid_host_ne_two (ht : σ.IsTerminal)

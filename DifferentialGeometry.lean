@@ -531,6 +531,7 @@ public import DifferentialGeometry.Analysis.Calculus.InverseFamily
 public import DifferentialGeometry.Analysis.Calculus.InverseFunction.QuantitativeInjectivity
 public import DifferentialGeometry.Analysis.Calculus.InverseFunctionTheorem.Stability
 public import DifferentialGeometry.Analysis.Calculus.Invertible
+public import DifferentialGeometry.Analysis.Calculus.IteratedDeriv.Composition
 public import DifferentialGeometry.Analysis.Calculus.IteratedDeriv.Power
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.BasisRepresentationBounds
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.BinomialBounds

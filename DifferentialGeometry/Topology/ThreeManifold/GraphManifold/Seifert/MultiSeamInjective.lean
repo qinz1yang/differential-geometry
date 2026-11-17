@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.FundamentalGroup.BasedMapComposition
 public import DifferentialGeometry.Analysis.Convex.UnitInterval
 public import DifferentialGeometry.Topology.Connected.Clopen
 public import DifferentialGeometry.Topology.FundamentalGroup.InjectiveCompHomeomorph
@@ -752,7 +753,7 @@ theorem injective_seamTorus_of_levelNeg (k : Fin G.pairing.count)
   have hmem := fun t => G.levelMap_mem_seamCollar k (-2⁻¹) ⟨by norm_num, by norm_num⟩ t
   have h1 : Function.Injective (FundamentalGroup.map ((subsetToAmbient (G.seamCollar k)).comp
       (toSubset (G.levelNeg k) (G.seamCollar k) hmem)) (1, 1)) := h (1, 1)
-  have h3 := injective_fundamentalGroup_map_of_comp _ _ (1, 1)
+  have h3 := injective_fundamentalGroup_map_of_comp_right _ _ (1, 1)
     (G.bijective_collar_gapLevel k (-2⁻¹) ⟨by norm_num, by norm_num⟩ (by norm_num) (1, 1)).2 h1
   have h4 := (DifferentialGeometry.Topology.injective_fundamentalGroup_map_iff (subsetToAmbient (G.seamCollar k)) _
     (G.seamTorusIn k (G.seamCollar k) le_rfl (1, 1))).mp h3

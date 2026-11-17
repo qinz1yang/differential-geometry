@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Topology.FundamentalGroup.Retraction
+public import DifferentialGeometry.Topology.FundamentalGroup.BasedMapComposition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MultiSeamInjective
 
 @[expose] public section
@@ -77,7 +79,7 @@ theorem inclusionInj_of_pathComponentIn [LocallyPathConnectedSpace M] {O O' : Se
     by_cases hd : y ∈ pathComponentIn O (x : M)
     · exact Or.inl hd
     · exact Or.inr ⟨hy, hd⟩
-  have hs := surjective_fundamentalGroup_map_of_clopen (inclusionMap hDO)
+  have hs := surjective_fundamentalGroup_map_of_clopen_retract (inclusionMap hDO)
     (clopenRetraction _ O hcl ⟨(x : M), hx⟩)
     (fun z => Subtype.ext (clopenRetraction_apply_of_mem _ O hcl _ _ z.2)) _ hcl
     (fun y hy => Subtype.ext (clopenRetraction_apply_of_mem _ O hcl _ y hy)) ⟨(x : M), hx⟩ hx
@@ -86,7 +88,7 @@ theorem inclusionInj_of_pathComponentIn [LocallyPathConnectedSpace M] {O O' : Se
     ContinuousMap.ext fun _ => rfl
   have hc := hinj ⟨(x : M), hx⟩
   rw [he] at hc
-  exact injective_fundamentalGroup_map_of_comp (inclusionMap hDO) (inclusionMap hOO')
+  exact injective_fundamentalGroup_map_of_comp_right (inclusionMap hDO) (inclusionMap hOO')
     ⟨(x : M), hx⟩ hs hc
 
 theorem InclusionInj.union_of_amalgam {A V : Set M} (hA : IsOpen A) (hV : IsOpen V)

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.FundamentalGroup.BasedMapComposition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MultiSeamInjective
 
 @[expose] public section
@@ -64,7 +65,7 @@ theorem injective_iff_homeo2 {Y Y' Z Z' : Type*} [TopologicalSpace Y] [Topologic
       Function.Injective (FundamentalGroup.map g (e y)) := by
     constructor
     · intro hc
-      exact injective_fundamentalGroup_map_of_comp (e : C(Y, Y')) g y hbe hc
+      exact injective_fundamentalGroup_map_of_comp_right (e : C(Y, Y')) g y hbe hc
     · intro hg
       rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
       exact hg.comp (injective_fundamentalGroup_map_of_leftInverse (e : C(Y, Y'))

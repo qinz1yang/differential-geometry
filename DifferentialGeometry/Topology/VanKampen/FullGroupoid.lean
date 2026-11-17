@@ -18,6 +18,24 @@ universe u v
 
 namespace DifferentialGeometry.Topology.VanKampen
 
+section Anchored
+variable {C : Type u} [Groupoid.{u} C] {H : Type u} [Group H]
+
+theorem map_comp_end {c₀ : C} (h : End c₀ →* H) (x y : c₀ ⟶ c₀) : h (x ≫ y) = h y * h x :=
+  h.map_mul y x
+
+end Anchored
+
+section GroupoidLemmas
+variable {C : Type*} [Groupoid C]
+
+theorem map_conj_three {D : Type*} [Groupoid D] (F : C ⥤ D) {a b c d : C} (f : a ⟶ b)
+    (g : b ⟶ c) (h : d ⟶ c) :
+    F.map (f ≫ g ≫ Groupoid.inv h) = F.map f ≫ F.map g ≫ Groupoid.inv (F.map h) := by
+  simp
+
+end GroupoidLemmas
+
 def subsetToAmbient {X : Type u} [TopologicalSpace X] (A : Set X) : C(A, X) where
   toFun x := x.1
   continuous_toFun := continuous_subtype_val

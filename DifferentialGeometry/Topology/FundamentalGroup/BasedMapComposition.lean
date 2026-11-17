@@ -103,4 +103,16 @@ theorem bijective_fundamentalGroup_map_of_comp_right {T Y Z : Type*}
   · obtain ⟨x, hx⟩ := hgf.2 c
     exact ⟨_, hx⟩
 
+theorem injective_fundamentalGroup_map_of_comp_right {T Y Z : Type*}
+    [TopologicalSpace T] [TopologicalSpace Y] [TopologicalSpace Z]
+    (f : C(T, Y)) (g : C(Y, Z)) (t : T)
+    (hf : Function.Surjective (FundamentalGroup.map f t))
+    (hgf : Function.Injective (FundamentalGroup.map (g.comp f) t)) :
+    Function.Injective (FundamentalGroup.map g (f t)) := by
+  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp] at hgf
+  intro a b hab
+  obtain ⟨a', rfl⟩ := hf a
+  obtain ⟨b', rfl⟩ := hf b
+  rw [hgf hab]
+
 end DifferentialGeometry.Topology

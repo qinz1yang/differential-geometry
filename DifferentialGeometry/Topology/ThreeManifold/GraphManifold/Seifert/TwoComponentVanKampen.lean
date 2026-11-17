@@ -3,6 +3,8 @@ module
 public import Mathlib.GroupTheory.HNNExtension
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Gluing
 public import DifferentialGeometry.Topology.VanKampen.FullGroupoid
+public import DifferentialGeometry.Analysis.Convex.Combination
+public import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 public import DifferentialGeometry.Topology.FundamentalGroup.BasedMapComposition
 public import Mathlib.Combinatorics.Quiver.ReflQuiver
 
@@ -24,12 +26,6 @@ attribute [local instance] uliftGroupoid
 section Anchored
 variable {C : Type u} [Groupoid.{u} C] {H : Type u} [Group H]
 
-theorem map_comp_end {c₀ : C} (h : End c₀ →* H) (x y : c₀ ⟶ c₀) : h (x ≫ y) = h y * h x :=
-  h.map_mul y x
-
-theorem map_id_end {c₀ : C} (h : End c₀ →* H) : h (𝟙 c₀) = 1 :=
-  h.map_one
-
 def anchoredFunctor (c₀ : C) (τ : ∀ c, c₀ ⟶ c) (h : End c₀ →* H) (κ : C → H) :
     C ⥤ ULift.{u} (SingleObj H) where
   obj _ := ⟨SingleObj.star H⟩
@@ -37,7 +33,10 @@ def anchoredFunctor (c₀ : C) (τ : ∀ c, c₀ ⟶ c) (h : End c₀ →* H) (�
   map_id a := by
     have h1 : τ a ≫ 𝟙 a ≫ Groupoid.inv (τ a) = 𝟙 c₀ := by simp
     change κ a * h (τ a ≫ 𝟙 a ≫ Groupoid.inv (τ a)) * (κ a)⁻¹ = (1 : H)
-    rw [h1, map_id_end, mul_one, mul_inv_cancel]
+    have hmid : h (𝟙 c₀) = 1 := by
+      rw [← End.one_def]
+      exact h.map_one
+    rw [h1, hmid, mul_one, mul_inv_cancel]
   map_comp {a b c} p q := by
     have hm : τ a ≫ (p ≫ q) ≫ Groupoid.inv (τ c) =
         (τ a ≫ p ≫ Groupoid.inv (τ b)) ≫ (τ b ≫ q ≫ Groupoid.inv (τ c)) := by
@@ -74,15 +73,6 @@ theorem twist_conj {x y z : C} (ka kb : x ⟶ x) (A : x ⟶ y) (P : y ⟶ z) (B 
     endOf kb * endOf (A ≫ P ≫ Groupoid.inv B) * (endOf ka)⁻¹ =
       (Groupoid.inv ka ≫ A) ≫ P ≫ Groupoid.inv (Groupoid.inv kb ≫ B) := by
   change Groupoid.inv ka ≫ (A ≫ P ≫ Groupoid.inv B) ≫ kb = _
-  simp
-
-theorem map_groupoidInv {D : Type*} [Groupoid D] (F : C ⥤ D) {a b : C} (f : a ⟶ b) :
-    F.map (Groupoid.inv f) = Groupoid.inv (F.map f) := by
-  simp
-
-theorem map_conj_three {D : Type*} [Groupoid D] (F : C ⥤ D) {a b c d : C} (f : a ⟶ b)
-    (g : b ⟶ c) (h : d ⟶ c) :
-    F.map (f ≫ g ≫ Groupoid.inv h) = F.map f ≫ F.map g ≫ Groupoid.inv (F.map h) := by
   simp
 
 def conjHom {a b : C} (γ : a ⟶ b) : End b →* End a where
@@ -438,7 +428,12 @@ theorem connectorLoop_relation (a : K.rightEdge.range) :
     refine (K.ambient_transition _).trans ?_
     change (FundamentalGroupoid.map (subsetToAmbient V)).map (K.rightConnector ≫
       (FundamentalGroupoid.map (interToRight U V)).map ℓ ≫ Groupoid.inv K.rightConnector) = _
-    rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, map_groupoidInv,
+    have hrightInv :
+        (FundamentalGroupoid.map (subsetToAmbient V)).map (Groupoid.inv K.rightConnector) =
+          Groupoid.inv ((FundamentalGroupoid.map (subsetToAmbient V)).map K.rightConnector) := by
+      simpa only [Groupoid.inv_eq_inv] using
+        CategoryTheory.Functor.map_inv (FundamentalGroupoid.map (subsetToAmbient V)) K.rightConnector
+    rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, hrightInv,
       DifferentialGeometry.Topology.VanKampen.ambient_right_map]
     rfl
   have hL : @Eq (FundamentalGroup X K.base.1)
@@ -447,7 +442,12 @@ theorem connectorLoop_relation (a : K.rightEdge.range) :
         Groupoid.inv K.leftConnectorAmbient) := by
     change (FundamentalGroupoid.map (subsetToAmbient U)).map (K.leftConnector ≫
       (FundamentalGroupoid.map (interToLeft U V)).map ℓ ≫ Groupoid.inv K.leftConnector) = _
-    rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, map_groupoidInv,
+    have hleftInv :
+        (FundamentalGroupoid.map (subsetToAmbient U)).map (Groupoid.inv K.leftConnector) =
+          Groupoid.inv ((FundamentalGroupoid.map (subsetToAmbient U)).map K.leftConnector) := by
+      simpa only [Groupoid.inv_eq_inv] using
+        CategoryTheory.Functor.map_inv (FundamentalGroupoid.map (subsetToAmbient U)) K.leftConnector
+    rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, hleftInv,
       DifferentialGeometry.Topology.VanKampen.ambient_left_map]
     rfl
   rw [hR, hL]
@@ -506,7 +506,11 @@ theorem ambientFunctor_rightConnectorAmbient :
 theorem toExtension_connectorLoop : K.toExtension K.connectorLoop = HNNExtension.t := by
   change @Eq K.Extension (K.ambientFunctor.map (K.rightConnectorAmbient ≫
     Groupoid.inv K.leftConnectorAmbient)) _
-  rw [CategoryTheory.Functor.map_comp, map_groupoidInv, K.ambientFunctor_leftConnectorAmbient,
+  have hleftInv : K.ambientFunctor.map (Groupoid.inv K.leftConnectorAmbient) =
+      Groupoid.inv (K.ambientFunctor.map K.leftConnectorAmbient) := by
+    simpa only [Groupoid.inv_eq_inv] using
+      CategoryTheory.Functor.map_inv K.ambientFunctor K.leftConnectorAmbient
+  rw [CategoryTheory.Functor.map_comp, hleftInv, K.ambientFunctor_leftConnectorAmbient,
     K.ambientFunctor_rightConnectorAmbient]
   exact (by rw [inv_one, one_mul] : (1 : K.Extension)⁻¹ * HNNExtension.t = HNNExtension.t)
 
@@ -696,70 +700,9 @@ theorem injective_fundamentalGroup_map_left :
 
 end TwoComponentCover
 
-section Retract
-variable {Y Z T : Type*} [TopologicalSpace Y] [TopologicalSpace Z] [TopologicalSpace T]
-
-theorem surjective_fundamentalGroup_map_of_clopen (i : C(Z, Y)) (r : C(Y, Z))
-    (hr : Function.LeftInverse r i) (S : Set Y) (hS : IsClopen S)
-    (hiS : ∀ y ∈ S, i (r y) = y) (z : Z) (hz : i z ∈ S) :
-    Function.Surjective (FundamentalGroup.map i z) := by
-  intro γ
-  refine ⟨FundamentalGroup.mapOfEq r (hr z) γ, ?_⟩
-  induction γ using Path.Homotopic.Quotient.ind with
-  | mk p =>
-    have hpS : ∀ s, p s ∈ S := by
-      have hcl : IsClopen (p ⁻¹' S) := hS.preimage p.continuous
-      have h0 : (0 : unitInterval) ∈ p ⁻¹' S := by
-        change p 0 ∈ S
-        rw [Path.source]
-        exact hz
-      have huniv := hcl.eq_univ ⟨0, h0⟩
-      intro s
-      have hs : s ∈ p ⁻¹' S := huniv ▸ Set.mem_univ s
-      exact hs
-    rw [FundamentalGroup.mapOfEq_apply]
-    change Path.Homotopic.Quotient.mk
-      (((p.map r.continuous).cast (hr z).symm (hr z).symm).map i.continuous) =
-        Path.Homotopic.Quotient.mk p
-    congr 1
-    ext s
-    exact hiS _ (hpS s)
-
-theorem bijective_fundamentalGroup_map_of_clopen (i : C(Z, Y)) (r : C(Y, Z))
-    (hr : Function.LeftInverse r i) (S : Set Y) (hS : IsClopen S)
-    (hiS : ∀ y ∈ S, i (r y) = y) (z : Z) (hz : i z ∈ S) :
-    Function.Bijective (FundamentalGroup.map i z) :=
-  ⟨injective_fundamentalGroup_map_of_leftInverse i r hr z,
-    surjective_fundamentalGroup_map_of_clopen i r hr S hS hiS z hz⟩
-
-theorem injective_fundamentalGroup_map_of_comp (f : C(T, Y)) (g : C(Y, Z)) (t : T)
-    (hf : Function.Surjective (FundamentalGroup.map f t))
-    (hgf : Function.Injective (FundamentalGroup.map (g.comp f) t)) :
-    Function.Injective (FundamentalGroup.map g (f t)) := by
-  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp] at hgf
-  intro a b hab
-  obtain ⟨a', rfl⟩ := hf a
-  obtain ⟨b', rfl⟩ := hf b
-  rw [hgf hab]
-
-end Retract
-
 section Slab
 
 def slab (a b : ℝ) : Set (Torus × ℝ) := {p | a < p.2 ∧ p.2 < b}
-
-theorem convex_mem_slab {a b c s : ℝ} (hc : a < c ∧ c < b) (hs : a < s ∧ s < b)
-    (τ : unitInterval) : a < (1 - (τ : ℝ)) * c + (τ : ℝ) * s ∧
-      (1 - (τ : ℝ)) * c + (τ : ℝ) * s < b := by
-  have h0 := τ.2.1
-  have h1 := τ.2.2
-  rcases le_total c s with hcs | hcs
-  · constructor
-    · nlinarith [mul_nonneg h0 (sub_nonneg.2 hcs)]
-    · nlinarith [mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 hcs)]
-  · constructor
-    · nlinarith [mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 hcs)]
-    · nlinarith [mul_nonneg h0 (sub_nonneg.2 hcs)]
 
 def slabCore (a b c : ℝ) (hc : a < c ∧ c < b) : C(Torus, slab a b) :=
   ⟨fun t => ⟨(t, c), hc⟩, by fun_prop⟩
@@ -770,7 +713,7 @@ def slabProjection (a b : ℝ) : C(slab a b, Torus) :=
 def slabShrink (a b c : ℝ) (hc : a < c ∧ c < b) :
     ((slabCore a b c hc).comp (slabProjection a b)).Homotopy (ContinuousMap.id (slab a b)) where
   toFun z := ⟨(z.2.1.1, (1 - (z.1 : ℝ)) * c + (z.1 : ℝ) * z.2.1.2),
-    convex_mem_slab hc z.2.2 z.1⟩
+    Analysis.convex_mem_slab hc z.2.2 z.1⟩
   continuous_toFun := Continuous.subtype_mk (by fun_prop) _
   map_zero_left p := Subtype.ext (Prod.ext rfl (by simp [slabCore, slabProjection]))
   map_one_left _ := Subtype.ext (Prod.ext rfl (by simp))
@@ -985,7 +928,7 @@ theorem bijective_gapLevel_neg (t : Torus) :
   have hc : G.gapLevel j (-2⁻¹) ⟨by norm_num, by norm_num⟩ (by norm_num) =
       (G.negativeInclusion j).comp (slabCore (-1) 0 (-2⁻¹) ⟨by norm_num, by norm_num⟩) := rfl
   rw [hc, DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
-  refine (bijective_fundamentalGroup_map_of_clopen _ _ (G.negativeRetraction_leftInverse j) _
+  refine (bijective_fundamentalGroup_map_of_clopen_retract _ _ (G.negativeRetraction_leftInverse j) _
     (G.isClopen_gapTime_neg j) (G.negativeInclusion_retraction j) _ ?_).comp
     (bijective_slabCore _ _ _ _ t)
   change G.gapTime j (G.gapLevel j (-2⁻¹) ⟨by norm_num, by norm_num⟩ (by norm_num) t) < 0
@@ -998,7 +941,7 @@ theorem bijective_gapLevel_pos (t : Torus) :
   have hc : G.gapLevel j 2⁻¹ ⟨by norm_num, by norm_num⟩ (by norm_num) =
       (G.positiveInclusion j).comp (slabCore 0 1 2⁻¹ ⟨by norm_num, by norm_num⟩) := rfl
   rw [hc, DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
-  refine (bijective_fundamentalGroup_map_of_clopen _ _ (G.positiveRetraction_leftInverse j) _
+  refine (bijective_fundamentalGroup_map_of_clopen_retract _ _ (G.positiveRetraction_leftInverse j) _
     (G.isClopen_gapTime_pos j) (G.positiveInclusion_retraction j) _ ?_).comp
     (bijective_slabCore _ _ _ _ t)
   change 0 < G.gapTime j (G.gapLevel j 2⁻¹ ⟨by norm_num, by norm_num⟩ (by norm_num) t)
@@ -1064,9 +1007,9 @@ def nonSeparatingCover [ConnectedSpace W.Carrier] (h : ¬ G.IsSeparating j) (t�
       norm_num
   right_bijective := DifferentialGeometry.Topology.bijective_fundamentalGroup_map_of_comp_right _ _ t₀
     (G.bijective_gapLevel_neg j t₀) (G.bijective_collar_gapLevel j _ _ _ t₀)
-  left_injective := injective_fundamentalGroup_map_of_comp _ _ t₀
+  left_injective := injective_fundamentalGroup_map_of_comp_right _ _ t₀
     (G.bijective_gapLevel_neg j t₀).2 hl
-  left_injective_far := injective_fundamentalGroup_map_of_comp _ _ t₀
+  left_injective_far := injective_fundamentalGroup_map_of_comp_right _ _ t₀
     (G.bijective_gapLevel_pos j t₀).2 hr
   right_injective_far := (DifferentialGeometry.Topology.bijective_fundamentalGroup_map_of_comp_right _ _ t₀
     (G.bijective_gapLevel_pos j t₀) (G.bijective_collar_gapLevel j _ _ _ t₀)).1
@@ -1102,7 +1045,7 @@ theorem injective_seamTorus_of_not_isSeparating [ConnectedSpace W.Carrier]
         ((interToRight (G.seamSurface j)ᶜ (G.seamCollar j)).comp
           (G.gapLevel j (-2⁻¹) ⟨by norm_num, by norm_num⟩ (by norm_num))) := rfl
   rw [h2] at h1
-  have h3 := injective_fundamentalGroup_map_of_comp _ _ t₀
+  have h3 := injective_fundamentalGroup_map_of_comp_right _ _ t₀
     (G.bijective_collar_gapLevel j _ _ _ t₀).2 h1
   have h4 := (DifferentialGeometry.Topology.injective_fundamentalGroup_map_iff (subsetToAmbient (G.seamCollar j)) _
     (G.seamTorusIn j (G.seamCollar j) le_rfl t₀)).mp h3

@@ -331,7 +331,7 @@ theorem indecomposableNoncyclic_of_commute (hB : B.IsGoodBlock) (hp : d.ports �
   have hq := B.fibreClass_commute_transfer p q hp'
   have hz := B.fibreClass_freePort_ne_one hB r (1, 1)
   have hnc : ¬ IsCyclic (FundamentalGroup W.Carrier (B.productToCarrier q)) :=
-    not_isCyclic_of_injective _ (B.injective_freePort hB r (1, 1))
+    DifferentialGeometry.Topology.Group.not_isCyclic_of_injective _ (B.injective_freePort hB r (1, 1))
       (indecomposableNoncyclic_torus _).2
   have hq' : IndecomposableNoncyclic (FundamentalGroup W.Carrier (B.productToCarrier q)) :=
     ⟨DifferentialGeometry.GroupTheory.freelyIndecomposable_of_center_nontrivial _ _ hz hq, hnc⟩

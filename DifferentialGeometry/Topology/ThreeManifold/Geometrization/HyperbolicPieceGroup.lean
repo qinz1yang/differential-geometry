@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.FundamentalGroup.CommutativeCover
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeGraph
 
 @[expose] public section
@@ -76,7 +77,7 @@ theorem not_isCyclic_piece_of_port (hports : (G.pieceBoundaryTori i).incompressi
   let t : Torus := (1, 1)
   have hnc : ¬ IsCyclic (FundamentalGroup (G.components.piece i)
       ((G.pieceBoundaryTori i).boundaryMap m t)) :=
-    not_isCyclic_of_injective _ (hports m t) (indecomposableNoncyclic_torus t).2
+    DifferentialGeometry.Topology.Group.not_isCyclic_of_injective _ (hports m t) (indecomposableNoncyclic_torus t).2
   intro hc
   exact hnc ((FundamentalGroup.fundamentalGroupMulEquivOfPathConnected x _).isCyclic.mp hc)
 

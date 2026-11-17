@@ -180,8 +180,8 @@ theorem pi1Injective_union_of_amalgam {M : Type u} {T : Type v}
   have hFV : Function.Injective (FundamentalGroup.map ((interToRight
       (Subtype.val ⁻¹' A : Set (A ∪ V : Set M)) (Subtype.val ⁻¹' V)).comp F) t₀) :=
     (pi1Injective_liftTo_iff (A ∪ V) V hVX f (fun t => (hf t).2) t₀).mpr (hfV.2 t₀)
-  have hl := injective_fundamentalGroup_map_of_comp F _ t₀ hFs hFU
-  have hr := injective_fundamentalGroup_map_of_comp F _ t₀ hFs hFV
+  have hl := injective_fundamentalGroup_map_of_comp_right F _ t₀ hFs hFU
+  have hr := injective_fundamentalGroup_map_of_comp_right F _ t₀ hFs hFV
   have hleft := DifferentialGeometry.Topology.VanKampen.injective_fundamentalGroup_map_left _ _ hU'o hV'o hcov (F t₀) hl hr
   have hright := DifferentialGeometry.Topology.VanKampen.injective_fundamentalGroup_map_right _ _ hU'o hV'o hcov (F t₀) hl hr
   exact ⟨pi1Injective_of_preimage hAX hApc _ hleft,
@@ -240,11 +240,11 @@ theorem pi1Injective_union_of_hnn {M : Type u} {T : Type v}
             (hsub N₁ hN₁s)).joined_subtype)
       right_bijective := DifferentialGeometry.Topology.bijective_fundamentalGroup_map_of_comp_right F₀ _ t₀ hF₀
         (pi1Bijective_liftTo (A ∪ V) V hVX f₀ (fun t => (hf₀ t).2) t₀ hb₀V)
-      left_injective := injective_fundamentalGroup_map_of_comp F₀ _ t₀ hF₀.2
+      left_injective := injective_fundamentalGroup_map_of_comp_right F₀ _ t₀ hF₀.2
         ((pi1Injective_liftTo_iff (A ∪ V) A hAX f₀ (fun t => (hf₀ t).1) t₀).mpr (hi₀A.2 t₀))
-      left_injective_far := injective_fundamentalGroup_map_of_comp F₁ _ t₀ hF₁
+      left_injective_far := injective_fundamentalGroup_map_of_comp_right F₁ _ t₀ hF₁
         ((pi1Injective_liftTo_iff (A ∪ V) A hAX f₁ (fun t => (hf₁ t).1) t₀).mpr (hi₁A.2 t₀))
-      right_injective_far := injective_fundamentalGroup_map_of_comp F₁ _ t₀ hF₁
+      right_injective_far := injective_fundamentalGroup_map_of_comp_right F₁ _ t₀ hF₁
         ((pi1Injective_liftTo_iff (A ∪ V) V hVX f₁ (fun t => (hf₁ t).2) t₀).mpr (hi₁V.2 t₀)) }
   exact pi1Injective_of_preimage hAX hApc _ K.injective_fundamentalGroup_map_left
 

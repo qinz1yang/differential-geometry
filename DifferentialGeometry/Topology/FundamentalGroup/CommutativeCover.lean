@@ -108,6 +108,10 @@ theorem commute_of_injective_of_isCyclic {G H : Type*} [Group G] [Group H] (f : 
   rw [map_mul, map_mul]
   exact IsCyclic.commGroup.mul_comm _ _
 
+theorem not_isCyclic_of_injective {G H : Type*} [Group G] [Group H] (f : G →* H)
+    (hf : Function.Injective f) (hG : ¬ IsCyclic G) : ¬ IsCyclic H :=
+  fun _ => hG (isCyclic_of_injective f hf)
+
 end Group
 
 theorem commute_of_openCover {X : Type u} [TopologicalSpace X] (U V : Set X) (hU : IsOpen U)

@@ -2,6 +2,7 @@ module
 
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DerivIntegrable
 public import DifferentialGeometry.Analysis.Calculus.Arctan
+public import DifferentialGeometry.Analysis.Calculus.DyadicVelocity
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Reparametrization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.InitialRampBounds
 public import DifferentialGeometry.Analysis.Calculus.Variation.UnimodalArctan
@@ -296,7 +297,15 @@ theorem initialRamp_Dx_unitTangent_of_reparam_geodesic
         a s • (mfderiv 𝓘(ℝ, ℝ) I γ (φ s) (1 : ℝ) : E) := by
     filter_upwards [hcev, hγev, hφ, hderiv] with s hcs hγs hφs hds
     have hm := congrArg (fun L : ℝ →L[ℝ] E => L 1) (hcs.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := I))
-    have hchain := curveVelocity_comp γ φ s (hγs.mdifferentiableAt (by norm_num)) hφs
+    have hchain : mfderiv 𝓘(ℝ, ℝ) I (fun z => γ (φ z)) s (1 : ℝ) =
+        deriv φ s • mfderiv 𝓘(ℝ, ℝ) I γ (φ s) (1 : ℝ) := by
+      have h := Analysis.Calculus.mfderiv_curve_comp_scalar (u := γ) (φ := φ) (t := s) (c := deriv φ s)
+        (hγs.mdifferentiableAt (by norm_num)) hφs.hasDerivAt
+      change mfderiv 𝓘(ℝ, ℝ) I (fun z : ℝ => γ (φ z)) s
+          (1 : TangentSpace 𝓘(ℝ, ℝ) s) =
+        deriv φ s • mfderiv 𝓘(ℝ, ℝ) I γ (φ s)
+          (1 : TangentSpace 𝓘(ℝ, ℝ) (φ s)) at h
+      exact h
     have hchainE : (mfderiv 𝓘(ℝ, ℝ) I (fun z => γ (φ z)) s (1 : ℝ) : E) =
         deriv φ s • (mfderiv 𝓘(ℝ, ℝ) I γ (φ s) (1 : ℝ) : E) := hchain
     rw [hds] at hchainE
