@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus
@@ -78,7 +78,7 @@ theorem surjective_mfderiv_comp_symm {F : Type*} [NormedAddCommGroup F] [NormedS
     hG.contMDiffAt.mdifferentiableAt (by simp)
   have hchain := mfderiv_comp w hGm hsymm
   have hb : Bijective (mfderiv (𝓡∂ 3) (𝓡 3) edgeChartW.symm w) :=
-    bijective_mfderiv_of_mem_source edgeChartW.symm hw
+    PartialDiffeomorph.bijective_mfderiv_of_mem_source edgeChartW.symm hw
   rw [hchain]
   have hG' : mfderiv (𝓡 3) 𝓘(ℝ, F) G (edgeChartW.symm w) =
       fderiv ℝ G (edgeChartW.symm w) := mfderiv_eq_fderiv
@@ -279,7 +279,7 @@ theorem edgeRank_two (x : edgeParent) (hx : edgeHeight x = edgeLevel) :
       (mfderiv (𝓡∂ 3) (𝓡 1) edgeProj x v,
         mfderiv (𝓡∂ 3) 𝓘(ℝ, ℝ) edgeHeight x v) := by
   have hb : Bijective (mfderiv (𝓡∂ 3) (𝓡 3) edgeChartW.symm x.val) :=
-    bijective_mfderiv_of_mem_source edgeChartW.symm x.2
+    PartialDiffeomorph.bijective_mfderiv_of_mem_source edgeChartW.symm x.2
   set x₀ := edgeInv x.val.val with hx₀
   have hρ : x₀ 0 ^ 2 + x₀ 1 ^ 2 = 1 := by
     have h := edgeHeight_eq x

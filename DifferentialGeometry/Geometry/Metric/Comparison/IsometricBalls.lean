@@ -268,6 +268,43 @@ theorem riemannianEDistOf_map_eq_of_isometricOn [CompactSpace N]
   change riemannianEDistOf h x y ≤ ENNReal.ofReal s at hball
   rwa [hsdef, ENNReal.ofReal_toReal hfin] at hball
 
+omit [FiniteDimensional ℝ F] in
+theorem image_riemannianBallOf_of_isometricOnOpen [CompactSpace N]
+    (g₁ : SmoothRiemannianMetric I N)
+    (h₁ : SmoothRiemannianMetric J M) (Φ : PartialDiffeomorph I J N M ∞) {S : Set N}
+    (hSs : S ⊆ Φ.source)
+    (hiso : ∀ x ∈ S, ∀ v w : TangentSpace I x,
+      g₁.inner x v w = h₁.inner (Φ x) (mfderiv I J Φ x v) (mfderiv I J Φ x w))
+    {p : N} {r : ℝ} (hball : riemannianBallOf g₁ p r ⊆ S) :
+    Φ '' riemannianBallOf g₁ p r = riemannianBallOf h₁ (Φ p) r :=
+  image_riemannianBallOf_eq_of_isometricOn g₁ h₁ Φ (hball.trans hSs)
+    (fun x hx v => (hiso x (hball hx) v v).symm)
+
+omit [FiniteDimensional ℝ F] in
+theorem riemannianEDistOf_of_isometricOnOpen [CompactSpace N]
+    (g₁ : SmoothRiemannianMetric I N)
+    (h₁ : SmoothRiemannianMetric J M) (Φ : PartialDiffeomorph I J N M ∞) {S : Set N}
+    (hSs : S ⊆ Φ.source)
+    (hiso : ∀ x ∈ S, ∀ v w : TangentSpace I x,
+      g₁.inner x v w = h₁.inner (Φ x) (mfderiv I J Φ x v) (mfderiv I J Φ x w))
+    {p : N} {r : ℝ} (hball : riemannianBallOf g₁ p r ⊆ S) {x y : N}
+    (hx : x ∈ riemannianBallOf g₁ p (r / 4)) (hy : y ∈ riemannianBallOf g₁ p (r / 4)) :
+    riemannianEDistOf h₁ (Φ x) (Φ y) = riemannianEDistOf g₁ x y :=
+  riemannianEDistOf_map_eq_of_isometricOn g₁ h₁ Φ (hball.trans hSs)
+    (fun z hz v => (hiso z (hball hz) v v).symm) hx hy
+
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [T2Space N] [T2Space M] in
+theorem scaleMetric_isometricOn (g₁ : SmoothRiemannianMetric I N)
+    (h₁ : SmoothRiemannianMetric J M) (Φ : PartialDiffeomorph I J N M ∞) {S : Set N}
+    (hiso : ∀ x ∈ S, ∀ v w : TangentSpace I x,
+      g₁.inner x v w = h₁.inner (Φ x) (mfderiv I J Φ x v) (mfderiv I J Φ x w))
+    {c : ℝ} (hc : 0 < c) :
+    ∀ x ∈ S, ∀ v w : TangentSpace I x,
+      (scaleMetric c hc g₁).inner x v w =
+        (scaleMetric c hc h₁).inner (Φ x) (mfderiv I J Φ x v) (mfderiv I J Φ x w) := by
+  intro x hx v w
+  rw [scaleMetric_inner, scaleMetric_inner, hiso x hx v w]
+
 end DifferentialGeometry.Geometry
 
 end

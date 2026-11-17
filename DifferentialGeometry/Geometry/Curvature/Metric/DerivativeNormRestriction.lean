@@ -55,4 +55,43 @@ theorem curvatureDerivativeNorm_restrictOpen
   rw [hRm, Geometry.Tensor.iter_cov_restrict_open]
   exact congrArg Real.sqrt (normSq0S_restrictOpen_apply g U (4 + k) x _)
 
+theorem curvatureDerivativeNorm_of_isometricOnOpen [SigmaCompactSpace M]
+    (g₁ : SmoothRiemannianMetric I M)
+    (h₁ : SmoothRiemannianMetric J N) (Φ : PartialDiffeomorph I J M N ∞)
+    (S : TopologicalSpace.Opens M) (hSs : (S : Set M) ⊆ Φ.source)
+    (hiso : ∀ x ∈ S, ∀ v w : TangentSpace I x,
+      g₁.inner x v w = h₁.inner (Φ x) (mfderiv I J Φ x v) (mfderiv I J Φ x w))
+    (k : ℕ) {x : M} (hx : x ∈ S) :
+    curvatureDerivativeNorm g₁ k x = curvatureDerivativeNorm h₁ k (Φ x) := by
+  have : SigmaCompactSpace S := isSigmaCompact_iff_sigmaCompactSpace.mp
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I S.isOpen)
+  have hf : IsLocalDiffeomorph I J ∞ (fun y : S => Φ y.val) :=
+    isLocalDiffeomorph_restrict_open S (fun y => Φ.isLocalDiffeomorphAt I J ∞ (hSs y.2))
+  have hinj : Function.Injective (fun y : S => Φ y.val) := fun a b hab =>
+    Subtype.ext (Φ.injOn (hSs a.2) (hSs b.2) hab)
+  have hd : ∀ (y : S) (v : TangentSpace I y),
+      mfderiv I J (fun y : S => Φ y.val) y v = mfderiv I J Φ y.val v := by
+    intro y v
+    have hΦd : MDifferentiableAt I J Φ y.val :=
+      (Φ.contMDiffOn_toFun.contMDiffAt (Φ.open_source.mem_nhds (hSs y.2))).mdifferentiableAt
+        (by decide)
+    have hval : MDifferentiableAt I I (Subtype.val : S → M) y :=
+      ((contMDiff_subtype_val (I := I) (U := S)).contMDiffAt).mdifferentiableAt
+        (by decide : (∞ : WithTop ℕ∞) ≠ 0)
+    have hcomp := mfderiv_comp (I' := I) y hΦd hval
+    change mfderiv I J (Φ ∘ Subtype.val) y v = _
+    rw [hcomp, ContinuousLinearMap.comp_apply, mfderiv_subtype_val_apply]
+  have hmet : ∀ (y : S) (v w : TangentSpace I y),
+      (g₁.restrictOpen S).inner y v w =
+        h₁.inner ((fun y : S => Φ y.val) y) (mfderiv I J (fun y : S => Φ y.val) y v)
+          (mfderiv I J (fun y : S => Φ y.val) y w) := by
+    intro y v w
+    rw [hd y v, hd y w]
+    exact hiso y.val y.2 v w
+  have h1 := curvatureDerivativeNorm_of_injective_local_isometry (g₁.restrictOpen S) h₁
+    (fun y : S => Φ y.val) hf hinj hmet k ⟨x, hx⟩
+  refine Eq.trans ?_ h1
+  symm
+  apply curvatureDerivativeNorm_restrictOpen
+
 end DifferentialGeometry.Geometry.Curvature

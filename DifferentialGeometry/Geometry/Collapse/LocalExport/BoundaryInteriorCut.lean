@@ -149,7 +149,7 @@ private theorem completion_cut_metric_transfer_BDRY1
     exact Eq.ndrec
       (motive := fun y => curvatureDerivativeNorm h₁ k y = curvatureDerivativeNorm g₁ k x.val)
       h.symm (interiorInclusion_symm_val W x)
-  · have h := ballVolume_of_isometricOnOpen g₁ h₁ (interiorInclusion W).symm
+  · have h := DifferentialGeometry.Geometry.Measure.ballVolume_of_isometricOnOpen g₁ h₁ (interiorInclusion W).symm
       U.isOpen hsrc hiso hball
     exact Eq.ndrec (motive := fun y => ballVolume h₁ y r = ballVolume g₁ q.val r)
       h (interiorInclusion_symm_val W q)
@@ -173,7 +173,7 @@ theorem completion_cut_local_data {a : ℝ} (ha : 0 ≤ a)
           ballVolume (normalizedCenterMetric g ρ hρ) q.val r := by
   have := Seifert.connectedSpace_pieceInterior_top W
   obtain ⟨hsrc, hiso⟩ := completion_isometric_cut W g ĝ heq
-  have hisoN := scaleMetric_isometric g ĝ _ hiso (inv_pos.mpr (sq_pos_of_pos hρ))
+  have hisoN := scaleMetric_isometricOn g ĝ _ hiso (inv_pos.mpr (sq_pos_of_pos hρ))
   have h := completion_cut_metric_transfer_BDRY1 W g ĝ (regionCut W g a) hsrc hiso
   have hN := completion_cut_metric_transfer_BDRY1 W (normalizedCenterMetric g ρ hρ)
     (normalizedCenterMetric ĝ ρ hρ) (regionCut W g a) hsrc hisoN

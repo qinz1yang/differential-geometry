@@ -15,7 +15,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus
@@ -217,10 +217,10 @@ theorem handleMap_smooth :
 
 theorem handleMap_bijective (p : ClosedCell 2 × Icc (0 : ℝ) 1) :
     Bijective (mfderiv ((𝓡∂ 2).prod (𝓡∂ 1)) (𝓡∂ 3) handleMap p) :=
-  bijective_mfderiv_comp (handleEuclid_smooth.mdifferentiableAt (by simp))
+  bijective_mfderiv_comp_of_mdifferentiableAt (handleEuclid_smooth.mdifferentiableAt (by simp))
     ((edgeChartW.mdifferentiableAt (by simp) (rho2_handleEuclid_lt p)))
     (handleEuclid_bijective p)
-    (bijective_mfderiv_of_mem_source edgeChartW (rho2_handleEuclid_lt p))
+    (PartialDiffeomorph.bijective_mfderiv_of_mem_source edgeChartW (rho2_handleEuclid_lt p))
 
 theorem handleMap_injective : Injective handleMap := by
   intro p q h

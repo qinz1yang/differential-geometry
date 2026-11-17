@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Invertibility
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClassicalInputs
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Composition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingDisc
@@ -362,7 +363,7 @@ theorem contDiff_filledFunction : ContDiff ℝ ∞ filledFunction :=
 
 theorem norm_add_three_halves_ge (ζ : ℂ) :
     3 - ‖ζ - ((3 / 2 : ℝ) : ℂ)‖ ≤ ‖ζ - ((-(3 / 2) : ℝ) : ℂ)‖ := by
-  have := le_norm_sub_planarCenter ζ (3 / 2) (-(3 / 2))
+  have := DifferentialGeometry.Analysis.Complex.abs_sub_sub_norm_le_norm_sub ζ (3 / 2) (-(3 / 2))
   rw [show |(3 / 2 : ℝ) - -(3 / 2)| = 3 by norm_num] at this
   linarith
 
@@ -577,15 +578,6 @@ theorem contMDiff_solidFold : ContMDiff (𝓡∂ 3) (𝓡∂ 3) ∞ c.solidFold.
 theorem contMDiff_filledFold : ContMDiff (𝓡∂ 3) (𝓡∂ 3) ∞ c.filledFold.{u} :=
   ContMDiff.sumElim c.contMDiff_productFold c.contMDiff_solidFold
 
-theorem bijective_mfderiv_of_isLocalDiffeomorphAt {E H M F G N : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
-    [ChartedSpace H M] [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace G]
-    {J : ModelWithCorners ℝ F G} [TopologicalSpace N] [ChartedSpace G N]
-    {f : M → N} {x : M} (h : IsLocalDiffeomorphAt I J ∞ f x) :
-    Bijective (mfderiv I J f x) := by
-  rw [← h.mfderivToContinuousLinearEquiv_coe (by simp)]
-  exact (h.mfderivToContinuousLinearEquiv (by simp)).bijective
-
 theorem mfderiv_productFold_bijective (x : productSet.{u} 3) :
     Bijective (mfderiv (𝓡∂ 3) (𝓡∂ 3) c.productFold x) := by
   have hx := ne_three_halves_of_mem_productSet x
@@ -600,7 +592,7 @@ theorem mfderiv_productFold_bijective (x : productSet.{u} 3) :
   change Bijective (mfderiv (𝓡∂ 3) PlaneCircleModel (c.coneLift ∘ Subtype.val) x)
   rw [mfderiv_comp x hlift hval, ContinuousLinearMap.coe_comp]
   refine Bijective.comp ?_ ((productAtlas.{u} 3).mfderiv_subtypeVal_bijective x)
-  exact bijective_mfderiv_of_isLocalDiffeomorphAt
+  exact DifferentialGeometry.Topology.Manifold.IsLocalDiffeomorphAt.bijective_mfderiv
     (c.coneLiftPartialDiffeomorph.isLocalDiffeomorphAt PlaneCircleModel PlaneCircleModel ∞ hx)
 
 theorem mfderiv_solidFold_bijective (x : solidSet.{u}) :

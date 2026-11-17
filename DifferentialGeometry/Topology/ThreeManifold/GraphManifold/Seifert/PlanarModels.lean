@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Analysis.Complex.Norm
+public import DifferentialGeometry.Analysis.Real.NonnegSquare
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Decomposition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Peripheral
 public import DifferentialGeometry.Topology.Manifold.ConnectedInterior
@@ -296,21 +298,16 @@ theorem planarFunction_nonpos_iff {k : ℕ} (hk : k = 2 ∨ k = 3) (z : ℂ) :
       exact mul_nonpos_iff.mpr (Or.inr ⟨by nlinarith only [h0, h1],
         mul_nonneg (by nlinarith only [hb0, h2]) (by nlinarith only [hc0, h3])⟩)
 
-theorem sq_sub_sq_eq_zero_iff {a ρ : ℝ} (ha : 0 ≤ a) (hρ : 0 ≤ ρ) :
-    a ^ 2 - ρ ^ 2 = 0 ↔ a = ρ := by
-  rw [sub_eq_zero]
-  exact pow_left_inj₀ ha hρ two_ne_zero
-
 theorem planarFunction_eq_zero_iff {k : ℕ} (hk : k = 2 ∨ k = 3) (z : ℂ) :
     planarFunction k z = 0 ↔ ∃ j : Fin k, ‖z - planarCenter k j‖ = planarRadius j := by
   have h3 : (0 : ℝ) ≤ 3 := by norm_num
   have h12 : (0 : ℝ) ≤ 1 / 2 := by norm_num
   rcases hk with rfl | rfl
-  · rw [planarFunction_two, mul_eq_zero, sq_sub_sq_eq_zero_iff (norm_nonneg _) h3,
-      sq_sub_sq_eq_zero_iff (norm_nonneg _) h12, Fin.exists_fin_two]
+  · rw [planarFunction_two, mul_eq_zero, DifferentialGeometry.Analysis.Real.sq_sub_sq_eq_zero_iff (norm_nonneg _) h3,
+      DifferentialGeometry.Analysis.Real.sq_sub_sq_eq_zero_iff (norm_nonneg _) h12, Fin.exists_fin_two]
     simp [planarCenter, planarRadius]
-  · rw [planarFunction_three, mul_eq_zero, mul_eq_zero, sq_sub_sq_eq_zero_iff (norm_nonneg _) h3,
-      sq_sub_sq_eq_zero_iff (norm_nonneg _) h12, sq_sub_sq_eq_zero_iff (norm_nonneg _) h12,
+  · rw [planarFunction_three, mul_eq_zero, mul_eq_zero, DifferentialGeometry.Analysis.Real.sq_sub_sq_eq_zero_iff (norm_nonneg _) h3,
+      DifferentialGeometry.Analysis.Real.sq_sub_sq_eq_zero_iff (norm_nonneg _) h12, DifferentialGeometry.Analysis.Real.sq_sub_sq_eq_zero_iff (norm_nonneg _) h12,
       Fin.exists_fin_succ, Fin.exists_fin_succ, Fin.exists_fin_one]
     simp [planarCenter, planarRadius]
 
@@ -640,13 +637,6 @@ theorem two_le_abs_planarCenter_sub {k : ℕ} (hk : k = 2 ∨ k = 3) {j j' : Fin
   · fin_cases j <;> fin_cases j' <;> simp_all
   · fin_cases j <;> fin_cases j' <;> simp_all [planarCenter] <;> norm_num
 
-theorem le_norm_sub_planarCenter (z : ℂ) (c c' : ℝ) :
-    |c - c'| - ‖z - c‖ ≤ ‖z - c'‖ := by
-  have h := norm_sub_le (z - c') (z - c)
-  rw [show z - (c' : ℂ) - (z - c) = ((c - c' : ℝ) : ℂ) by push_cast; ring, Complex.norm_real,
-    Real.norm_eq_abs] at h
-  linarith
-
 theorem planarCollarFormula_mem {k : ℕ} (hk : k = 2 ∨ k = 3) (j : Fin k) (t : Circle) {s : ℝ}
     (hs0 : 0 ≤ s) (hs1 : s ≤ 1) : planarCollarFormula k j ((t : ℂ), s) ∈ planarModel k := by
   set p := planarCollarFormula k j ((t : ℂ), s)
@@ -666,7 +656,7 @@ theorem planarCollarFormula_mem {k : ℕ} (hk : k = 2 ∨ k = 3) (j : Fin k) (t 
     · subst hjj
       linarith only [hn, hs0]
     · have hsep := two_le_abs_planarCenter_sub hk hj hj' hjj
-      have hbound := le_norm_sub_planarCenter p (planarCenter k j) (planarCenter k j')
+      have hbound := DifferentialGeometry.Analysis.Complex.abs_sub_sub_norm_le_norm_sub p (planarCenter k j) (planarCenter k j')
       linarith only [hsep, hbound, hn, hs1]
 
 theorem halfSpaceOneLift_coord (h : EuclideanHalfSpace 1) :
@@ -848,7 +838,7 @@ theorem planarCollar_disjoint {k : ℕ} (hk : k = 2 ∨ k = 3) :
     · exact key j i hj' hi' hj hi
     · simp only [planarSign, planarRadius, hi', hj', ↓reduceIte, one_mul] at hi hj
       have := two_le_abs_planarCenter_sub hk hi' hj' hij
-      have := le_norm_sub_planarCenter z (planarCenter k i) (planarCenter k j)
+      have := DifferentialGeometry.Analysis.Complex.abs_sub_sub_norm_le_norm_sub z (planarCenter k i) (planarCenter k j)
       linarith
 
 theorem planarSet_boundary_eq {k : ℕ} (hk : k = 2 ∨ k = 3) :

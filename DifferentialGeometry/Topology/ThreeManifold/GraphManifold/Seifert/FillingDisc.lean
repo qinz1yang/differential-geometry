@@ -193,7 +193,7 @@ theorem sqDist_nonpos_iff (c : ℂ) {ρ : ℝ} (hρ : 0 ≤ ρ) (z : ℂ) :
 theorem sqDist_eq_zero_iff (c : ℂ) {ρ : ℝ} (hρ : 0 ≤ ρ) (z : ℂ) :
     sqDist c ρ z = 0 ↔ ‖z - c‖ = ρ := by
   rw [sqDist]
-  exact sq_sub_sq_eq_zero_iff (norm_nonneg _) hρ
+  exact DifferentialGeometry.Analysis.Real.sq_sub_sq_eq_zero_iff (norm_nonneg _) hρ
 
 theorem sqDist_neg_iff (c : ℂ) {ρ : ℝ} (hρ : 0 ≤ ρ) (z : ℂ) :
     sqDist c ρ z < 0 ↔ ‖z - c‖ < ρ := by

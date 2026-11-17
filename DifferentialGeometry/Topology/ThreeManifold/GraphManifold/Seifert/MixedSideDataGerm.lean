@@ -217,7 +217,7 @@ theorem isLocalDiffeomorphAt_germSolid_interior (t : Bool)
   refine ⟨hs.contMDiffAt.comp q contMDiff_embeddingProd.contMDiffAt, ?_⟩
   rw [mfderiv_comp q (hs.contMDiffAt.mdifferentiableAt (by simp))
     (contMDiff_embeddingProd.mdifferentiableAt (by simp)), ContinuousLinearMap.coe_comp]
-  exact (ConeFilling.bijective_mfderiv_of_isLocalDiffeomorphAt hs).comp (bijective_mfderiv_embeddingProd q)
+  exact (DifferentialGeometry.Topology.Manifold.IsLocalDiffeomorphAt.bijective_mfderiv hs).comp (bijective_mfderiv_embeddingProd q)
 
 theorem germSolid_boundary (t : Bool) {q : (discPlanarBase.{u} 1).surface.Carrier × Circle}
     (h3 : ‖(discPlanarBase.{u} 1).embedding q.1‖ = 3) :
@@ -292,8 +292,8 @@ theorem germSolid_boundary (t : Bool) {q : (discPlanarBase.{u} 1).surface.Carrie
     (hcY.mdifferentiableAt (by simp)), mfderiv_comp q (hcut.contMDiffAt.mdifferentiableAt (by simp))
     (hY.contMDiffAt.mdifferentiableAt (by simp)), ContinuousLinearMap.coe_comp,
     ContinuousLinearMap.coe_comp]
-  exact (ConeFilling.bijective_mfderiv_of_isLocalDiffeomorphAt hc).comp
-    ((σ.bijective_mfderiv_cutMap' _).comp (ConeFilling.bijective_mfderiv_of_isLocalDiffeomorphAt hY))
+  exact (DifferentialGeometry.Topology.Manifold.IsLocalDiffeomorphAt.bijective_mfderiv hc).comp
+    ((σ.bijective_mfderiv_cutMap' _).comp (DifferentialGeometry.Topology.Manifold.IsLocalDiffeomorphAt.bijective_mfderiv hY))
 
 theorem germSolid_smooth_bijective (t : Bool)
     (q : (discPlanarBase.{u} 1).surface.Carrier × Circle) :

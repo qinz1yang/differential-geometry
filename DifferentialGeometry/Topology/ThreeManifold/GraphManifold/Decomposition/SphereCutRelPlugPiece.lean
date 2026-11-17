@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold Metric
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -430,7 +430,7 @@ theorem contMDiffAt_placedPlugMap (hsμ : ∀ t, s₀ t + μ t < 1) (ha : 0 < a)
       rfl
     refine ⟨(N.contMDiffOn.contMDiffAt (N.open_source.mem_nhds hyN)).congr_of_eventuallyEq hev, ?_⟩
     rw [hev.mfderiv_eq]
-    exact bijective_mfderiv_of_mem_source N hyN
+    exact PartialDiffeomorph.bijective_mfderiv_of_mem_source N hyN
   · have ha1 : a < 1 := by linarith only [haη, Y.germ_le]
     let G := F ∘ (Y.placedMap Ψ φ Θ ∘ Y.cut.capComplementFold.symm)
     have hev : Y.placedPlugMap F Ψ φ Θ h =ᶠ[𝓝 y] G := by
@@ -450,11 +450,11 @@ theorem contMDiffAt_placedPlugMap (hsμ : ∀ t, s₀ t + μ t < 1) (ha : 0 < a)
       F.contMDiffOn.contMDiffAt (F.open_source.mem_nhds hTs)
     refine ⟨(h3'.comp y (h2.comp y h1)).congr_of_eventuallyEq hev, ?_⟩
     rw [hev.mfderiv_eq]
-    have hb12 := bijective_mfderiv_comp (h1.mdifferentiableAt (by simp))
-      (h2.mdifferentiableAt (by simp)) (bijective_mfderiv_of_mem_source _ hyt)
+    have hb12 := bijective_mfderiv_comp_of_mdifferentiableAt (h1.mdifferentiableAt (by simp))
+      (h2.mdifferentiableAt (by simp)) (PartialDiffeomorph.bijective_mfderiv_of_mem_source _ hyt)
       (Y.bijective_mfderiv_placedMap h3 _)
-    exact bijective_mfderiv_comp ((h2.comp y h1).mdifferentiableAt (by simp))
-      (h3'.mdifferentiableAt (by simp)) hb12 (bijective_mfderiv_of_mem_source F hTs)
+    exact bijective_mfderiv_comp_of_mdifferentiableAt ((h2.comp y h1).mdifferentiableAt (by simp))
+      (h3'.mdifferentiableAt (by simp)) hb12 (PartialDiffeomorph.bijective_mfderiv_of_mem_source F hTs)
 
 theorem placedPlugMap_mem_neckW (haη : a ≤ Y.germ) (hmono : StrictMono h)
     (h₀ : ∀ σ, a ≤ σ → h σ = s₀ 0 + μ 0 / 2 * σ) (h₁ : ∀ σ, σ ≤ -a → h σ = -s₀ 1 + μ 1 / 2 * σ)

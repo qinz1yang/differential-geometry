@@ -62,11 +62,6 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.parabolicTime_mem_backwardRegu
     dsimp only [DifferentialGeometry.RicciFlow.parabolicTime]
     linarith
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.sqrt_mul_renormalizedScale {B scale sigma : ℝ} (hB : 0 ≤ B) :
-    Real.sqrt (B * scale) * sigma = Real.sqrt B * (Real.sqrt scale * sigma) := by
-  rw [Real.sqrt_mul hB]
-  ring
-
 end Bookkeeping
 
 section Crossing
@@ -252,7 +247,7 @@ theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
         (Real.sqrt ((X n).scale (i n)) * sigma) ((X n).noncollapse (i n))
       have hres := parabolicallyKappaNoncollapsedBelowScale_timeRestrict (S := _) (D' := Dfun n)
         (hcarSub n) hpara
-      rw [← sqrt_mul_renormalizedScale hBpos.le] at hres
+      rw [← mul_assoc, ← Real.sqrt_mul hBpos.le] at hres
       exact hres
     pinching := fun n u hu x => by
       let := smoothOne n

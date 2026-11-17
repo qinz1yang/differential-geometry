@@ -1,0 +1,46 @@
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Manifold
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Topology.Manifold
+
+variable {E E' E'' H H' H'' M M' M'' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup E'] [NormedSpace ℝ E'] [NormedAddCommGroup E''] [NormedSpace ℝ E'']
+  [TopologicalSpace H] [TopologicalSpace H'] [TopologicalSpace H'']
+  {I : ModelWithCorners ℝ E H} {I' : ModelWithCorners ℝ E' H'} {I'' : ModelWithCorners ℝ E'' H''}
+  [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace M'] [ChartedSpace H' M']
+  [TopologicalSpace M''] [ChartedSpace H'' M'']
+
+theorem bijective_mfderiv_comp_of_mdifferentiableAt {f : M → M'} {g : M' → M''} {x : M}
+    (hf : MDifferentiableAt I I' f x) (hg : MDifferentiableAt I' I'' g (f x))
+    (hbf : Bijective (mfderiv I I' f x)) (hbg : Bijective (mfderiv I' I'' g (f x))) :
+    Bijective (mfderiv I I'' (g ∘ f) x) := by
+  rw [mfderiv_comp x hg hf]
+  exact hbg.comp hbf
+
+theorem PartialDiffeomorph.bijective_mfderiv_of_mem_source
+    (φ : PartialDiffeomorph I I' M M' ∞) {x : M}
+    (hx : x ∈ φ.source) : Bijective (mfderiv I I' φ x) := by
+  have h := φ.isLocalDiffeomorphAt _ _ _ hx
+  exact (h.mfderivToContinuousLinearEquiv (by simp)).bijective
+
+theorem Diffeomorph.bijective_mfderiv (Φ : M ≃ₘ⟮I, I'⟯ M') (x : M) :
+    Bijective (mfderiv I I' Φ x) :=
+  PartialDiffeomorph.bijective_mfderiv_of_mem_source Φ.toPartialDiffeomorph (mem_univ x)
+
+theorem IsLocalDiffeomorphAt.bijective_mfderiv {f : M → M'} {x : M}
+    (h : IsLocalDiffeomorphAt I I' ∞ f x) : Bijective (mfderiv I I' f x) := by
+  rw [← h.mfderivToContinuousLinearEquiv_coe (by simp)]
+  exact (h.mfderivToContinuousLinearEquiv (by simp)).bijective
+
+end DifferentialGeometry.Topology.Manifold

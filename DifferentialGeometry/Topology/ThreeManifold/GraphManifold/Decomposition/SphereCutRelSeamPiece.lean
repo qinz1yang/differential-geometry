@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -37,8 +37,8 @@ theorem exists_drilledPiece {W Q : CompactCarrier.{u}}
       Ψ.symm.contMDiff.mdifferentiableAt (by simp)
     have h3 : MDifferentiableAt Q.model W.model F (Ψ.symm (η x)) :=
       F.mdifferentiableAt (by simp) (hsrc x)
-    have hb12 := bijective_mfderiv_comp h1 h2 (hηb x) (bijective_mfderiv_diffeomorph Ψ.symm _)
-    exact bijective_mfderiv_comp (h2.comp x h1) h3 hb12 (bijective_mfderiv_of_mem_source F (hsrc x))
+    have hb12 := bijective_mfderiv_comp_of_mdifferentiableAt h1 h2 (hηb x) (Diffeomorph.bijective_mfderiv Ψ.symm _)
+    exact bijective_mfderiv_comp_of_mdifferentiableAt (h2.comp x h1) h3 hb12 (PartialDiffeomorph.bijective_mfderiv_of_mem_source F (hsrc x))
   obtain ⟨A, e, hA⟩ := exists_pieceFold_of_carrier L hLk _ hf hb
   refine ⟨A, e, hA, fun a b hab => ?_⟩
   rw [← e.apply_symm_apply a, ← e.apply_symm_apply b, hA, hA] at hab

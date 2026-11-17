@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Invertibility
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelPlaceBox
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelPlugData
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapTopology
@@ -12,7 +13,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold Metric
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -20,33 +21,6 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
-
-section Bijective
-
-variable {E E' E'' H H' H'' M M' M'' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [NormedAddCommGroup E'] [NormedSpace ℝ E'] [NormedAddCommGroup E''] [NormedSpace ℝ E'']
-  [TopologicalSpace H] [TopologicalSpace H'] [TopologicalSpace H'']
-  {I : ModelWithCorners ℝ E H} {I' : ModelWithCorners ℝ E' H'} {I'' : ModelWithCorners ℝ E'' H''}
-  [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace M'] [ChartedSpace H' M']
-  [TopologicalSpace M''] [ChartedSpace H'' M'']
-
-theorem bijective_mfderiv_comp {f : M → M'} {g : M' → M''} {x : M}
-    (hf : MDifferentiableAt I I' f x) (hg : MDifferentiableAt I' I'' g (f x))
-    (hbf : Bijective (mfderiv I I' f x)) (hbg : Bijective (mfderiv I' I'' g (f x))) :
-    Bijective (mfderiv I I'' (g ∘ f) x) := by
-  rw [mfderiv_comp x hg hf]
-  exact hbg.comp hbf
-
-theorem bijective_mfderiv_of_mem_source (φ : PartialDiffeomorph I I' M M' ∞) {x : M}
-    (hx : x ∈ φ.source) : Bijective (mfderiv I I' φ x) := by
-  have h := φ.isLocalDiffeomorphAt _ _ _ hx
-  exact (h.mfderivToContinuousLinearEquiv (by simp)).bijective
-
-theorem bijective_mfderiv_diffeomorph (Φ : M ≃ₘ⟮I, I'⟯ M') (x : M) :
-    Bijective (mfderiv I I' Φ x) :=
-  bijective_mfderiv_of_mem_source Φ.toPartialDiffeomorph (mem_univ x)
-
-end Bijective
 
 section Fill
 
@@ -106,10 +80,10 @@ theorem bijective_mfderiv_solidTubeFill
   have hφ : MDifferentiableAt (𝓘(ℝ, ℂ).prod (𝓡 1)) I φ (planeCircleThird x.val) :=
     (φ.contMDiffOn.contMDiffAt (φ.open_source.mem_nhds (planeCircleThird_mem_source h3 x))).mdifferentiableAt
       (by simp)
-  apply bijective_mfderiv_comp (ht.comp x hv) hφ
-  · exact bijective_mfderiv_comp hv ht (solidAtlas.mfderiv_subtypeVal_bijective x)
-      (bijective_mfderiv_diffeomorph planeCircleThird _)
-  · exact bijective_mfderiv_of_mem_source φ (planeCircleThird_mem_source h3 x)
+  apply bijective_mfderiv_comp_of_mdifferentiableAt (ht.comp x hv) hφ
+  · exact bijective_mfderiv_comp_of_mdifferentiableAt hv ht (solidAtlas.mfderiv_subtypeVal_bijective x)
+      (Diffeomorph.bijective_mfderiv planeCircleThird _)
+  · exact PartialDiffeomorph.bijective_mfderiv_of_mem_source φ (planeCircleThird_mem_source h3 x)
 
 theorem range_solidTubeFill :
     range (solidTubeFill φ) = φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1} := by
@@ -234,14 +208,14 @@ theorem bijective_mfderiv_placedSide
   have h4 : MDifferentiableAt X.Q.model X.Q.model f4 (f3 (f2 (f1 x))) :=
     Ψ.symm.contMDiff.mdifferentiableAt (by simp)
   have hb12 : Bijective (mfderiv Y.cut.Q.model (𝓡∂ 3) (f2 ∘ f1) x) :=
-    bijective_mfderiv_comp (f := f1) (g := f2) h1 h2 (bijective_mfderiv_diffeomorph _ _)
-      (bijective_mfderiv_diffeomorph _ _)
+    bijective_mfderiv_comp_of_mdifferentiableAt (f := f1) (g := f2) h1 h2 (Diffeomorph.bijective_mfderiv _ _)
+      (Diffeomorph.bijective_mfderiv _ _)
   have hb123 : Bijective (mfderiv Y.cut.Q.model X.Q.model (f3 ∘ (f2 ∘ f1)) x) :=
-    bijective_mfderiv_comp (f := f2 ∘ f1) (g := f3) (h2.comp x h1) h3' hb12
+    bijective_mfderiv_comp_of_mdifferentiableAt (f := f2 ∘ f1) (g := f3) (h2.comp x h1) h3' hb12
       (bijective_mfderiv_solidTubeFill (h3 t) _)
   rw [he]
-  exact bijective_mfderiv_comp (f := f3 ∘ (f2 ∘ f1)) (g := f4) (h3'.comp x (h2.comp x h1)) h4
-    hb123 (bijective_mfderiv_diffeomorph _ _)
+  exact bijective_mfderiv_comp_of_mdifferentiableAt (f := f3 ∘ (f2 ∘ f1)) (g := f4) (h3'.comp x (h2.comp x h1)) h4
+    hb123 (Diffeomorph.bijective_mfderiv _ _)
 
 theorem contMDiff_placedMap
     (h3 : ∀ t, {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ (φ t).source) :
@@ -266,7 +240,7 @@ theorem bijective_mfderiv_placedMap
       ((Y.pieceInv t).open_source.mem_nhds hxs)).mdifferentiableAt (by simp)
   have hs : MDifferentiableAt Y.cut.Q.model X.Q.model (Y.placedSide Ψ φ Θ t) (Y.pieceInv t x) :=
     (Y.contMDiff_placedSide h3 t).mdifferentiableAt (by simp)
-  exact bijective_mfderiv_comp hi hs (bijective_mfderiv_of_mem_source _ hxs)
+  exact bijective_mfderiv_comp_of_mdifferentiableAt hi hs (PartialDiffeomorph.bijective_mfderiv_of_mem_source _ hxs)
     (Y.bijective_mfderiv_placedSide h3 t _)
 
 theorem placedSide_mem (t : Fin 2) (x : Y.piece t) :
