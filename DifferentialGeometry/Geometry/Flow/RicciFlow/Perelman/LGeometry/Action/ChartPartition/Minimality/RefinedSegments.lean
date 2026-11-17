@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Combinatorics.FinInterval
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Minimality.AdjacentSegments
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.StrictChartPartition
 
@@ -37,22 +38,6 @@ theorem lChartAction_cast {a b : Real} (h : a = b)
     lChartAction S T s p (h.symm ▸ v : timeH1 E a) = lChartAction S T s p v := by
   subst b
   rfl
-
-theorem fin_castSucc_succAbove_castSucc_of_ne {m : Nat} (j k : Fin (m + 2)) (hkj : k ≠ j) :
-    ((j.castSucc).succAbove k).castSucc =
-      (j.castSucc.succ).succAbove k.castSucc := by
-  apply Fin.ext
-  simp only [Fin.val_castSucc, Fin.succAbove]
-  split_ifs <;> simp_all <;> omega
-
-theorem fin_succ_succAbove_succ {m : Nat} (j k : Fin (m + 2)) :
-    ((j.castSucc).succAbove k).succ =
-      (j.castSucc.succ).succAbove k.succ := by
-  apply Fin.ext
-  simp only [Fin.val_succ, Fin.succAbove]
-  split_ifs
-  all_goals simp_all
-  omega
 
 omit [NeZero (Module.finrank Real E)] [T2Space M] [CompactSpace M] in
 theorem lChartAction_refined_adjacent_pair_le_of_lRegularizedAction_minimizer
@@ -131,17 +116,17 @@ theorem lChartAction_refined_adjacent_pair_le_of_lRegularizedAction_minimizer
     simp only [tr, Fin.insertNth_apply_same]
   have htrTail1 : tr (head.succAbove j).succ = t j.succ := by
     rw [show (head.succAbove j).succ = node.succAbove j.succ by
-      simpa only [head, node] using fin_succ_succAbove_succ j j]
+      simpa only [head, node] using DifferentialGeometry.FinInterval.fin_succ_succAbove_succ j j]
     simp only [tr, Fin.insertNth_apply_succAbove]
   have htrOld0 (k : Fin (m + 2)) (hkj : k ≠ j) :
       tr (head.succAbove k).castSucc = t k.castSucc := by
     rw [show (head.succAbove k).castSucc = node.succAbove k.castSucc by
-      simpa only [head, node] using fin_castSucc_succAbove_castSucc_of_ne j k hkj]
+      simpa only [head, node] using DifferentialGeometry.FinInterval.fin_castSucc_succAbove_castSucc_of_ne j k hkj]
     simp only [tr, Fin.insertNth_apply_succAbove]
   have htrOld1 (k : Fin (m + 2)) :
       tr (head.succAbove k).succ = t k.succ := by
     rw [show (head.succAbove k).succ = node.succAbove k.succ by
-      simpa only [head, node] using fin_succ_succAbove_succ j k]
+      simpa only [head, node] using DifferentialGeometry.FinInterval.fin_succ_succAbove_succ j k]
     simp only [tr, Fin.insertNth_apply_succAbove]
   have haTail : 0 ≤ c - t j.castSucc := sub_nonneg.mpr hc0.le
   let uTail0 : timeH1 E (partitionIntervalLength t j - (c - t j.castSucc)) :=

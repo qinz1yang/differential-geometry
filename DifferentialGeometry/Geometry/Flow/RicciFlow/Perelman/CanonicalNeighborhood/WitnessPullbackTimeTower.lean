@@ -34,24 +34,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 private local instance _root_.DifferentialGeometry.Geometry.Neck.pullbackTimeSourceC1 : IsManifold I 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
-omit [T2Space M] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.exists_partial_pullback_time_tower
-    (Phi : PartialDiffeomorph I I N M ∞)
-    (A : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2)
-    (chi : N → ℝ) (hchi : ContMDiff I 𝓘(ℝ) ∞ chi)
-    (hsupp : tsupport chi ⊆ Phi.source) (J : Set ℝ)
-    (hA : ∀ q t, t ∈ J → ∀ x : M,
-      HasDerivWithinAt (fun s => A q s x) (A (q + 1) t x) J t) :
-    ∃ B : ℕ → ℝ → Tensor0SField (I := I) (M := N) (n := ∞) 2,
-      (∀ q t, ∀ y ∈ Phi.source, ∀ v : Fin 2 → TangentSpace I y,
-        B q t y v = chi y * A q t (Phi y) (fun j => mfderiv I I Phi y (v j))) ∧
-      (∀ q t, ∀ y : N, y ∉ Phi.source → B q t y = 0) ∧
-      ∀ q t, t ∈ J → ∀ y : N,
-        HasDerivWithinAt (fun s => B q s y) (B (q + 1) t y) J t := by
-  exact DifferentialGeometry.exists_partial_pullback_tensor_time_tower Phi
-    ⟨Phi.source, Phi.open_source⟩ Subset.rfl A chi hchi hsupp J
-    (fun q t ht x _hx => hA q t ht x)
-
 theorem exists_closedWindow_pullback_metric_time_tower
     [I.Boundaryless] [SigmaCompactSpace M]
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
@@ -68,8 +50,10 @@ theorem exists_closedWindow_pullback_metric_time_tower
       ∀ q t, t ∈ Icc c b → ∀ y : N,
         HasDerivWithinAt (fun s => B q s y) (B (q + 1) t y) (Icc c b) t := by
   obtain ⟨A, hzero, hA⟩ := exists_closedWindow_metric_time_fields S hS hac hcb hslab hreg
-  obtain ⟨B, hvalue, hout, hderiv⟩ := Geometry.Neck.exists_partial_pullback_time_tower Phi A chi hchi hsupp
-    (Icc c b) (fun q t ht x => (hA q t ht x).2)
+  obtain ⟨B, hvalue, hout, hderiv⟩ :=
+    DifferentialGeometry.exists_partial_pullback_tensor_time_tower Phi
+      ⟨Phi.source, Phi.open_source⟩ Subset.rfl A chi hchi hsupp (Icc c b)
+      (fun q t ht x _hx => (hA q t ht x).2)
   refine ⟨B, ?_, hout, hderiv⟩
   intro t y hy v
   rw [hvalue 0 t y hy v, hzero t, metricTensorField_apply]

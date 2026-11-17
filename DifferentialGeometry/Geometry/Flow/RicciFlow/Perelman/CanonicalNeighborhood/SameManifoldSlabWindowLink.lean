@@ -230,15 +230,6 @@ theorem exists_strictMono_windowConverges_of_slabSameManifoldWindowCompactness {
     (fun m φ ψ L hψ hconv =>
       KappaSolutions.FiniteArcFlowSeq.windowConverges_subseqClosure _ hTend m φ ψ L hψ hconv)
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.eventually_of_eventually_add (P : ℕ → Prop) {N : ℕ}
-    (h : ∀ᶠ k : ℕ in Filter.atTop, P (N + k)) :
-    ∀ᶠ k : ℕ in Filter.atTop, P k := by
-  obtain ⟨k0, hk0⟩ := Filter.eventually_atTop.mp h
-  refine Filter.eventually_atTop.mpr ⟨N + k0, fun k hk => ?_⟩
-  have hNk : N ≤ k := by omega
-  have : P (N + (k - N)) := hk0 (k - N) (by omega)
-  rwa [Nat.add_sub_cancel' hNk] at this
-
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace DifferentialGeometry.CheegerGromovCompactness

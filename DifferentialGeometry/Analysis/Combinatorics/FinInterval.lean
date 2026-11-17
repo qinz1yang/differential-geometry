@@ -1,8 +1,10 @@
 module
 
 public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Fin.SuccPred
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Tactic
 
 @[expose] public section
 
@@ -53,5 +55,21 @@ theorem exists_prefix_lt {m : ℕ} {t : Fin (m + 1) → ℝ} (ht : StrictMono t)
     exact (ht.monotone hj).trans_lt hmax
   · intro hj
     exact Finset.le_max' S j (by simp [S, hj])
+
+theorem fin_castSucc_succAbove_castSucc_of_ne {m : Nat} (j k : Fin (m + 2)) (hkj : k ≠ j) :
+    ((j.castSucc).succAbove k).castSucc =
+      (j.castSucc.succ).succAbove k.castSucc := by
+  apply Fin.ext
+  simp only [Fin.val_castSucc, Fin.succAbove]
+  split_ifs <;> simp_all <;> omega
+
+theorem fin_succ_succAbove_succ {m : Nat} (j k : Fin (m + 2)) :
+    ((j.castSucc).succAbove k).succ =
+      (j.castSucc.succ).succAbove k.succ := by
+  apply Fin.ext
+  simp only [Fin.val_succ, Fin.succAbove]
+  split_ifs
+  all_goals simp_all
+  omega
 
 end DifferentialGeometry.FinInterval

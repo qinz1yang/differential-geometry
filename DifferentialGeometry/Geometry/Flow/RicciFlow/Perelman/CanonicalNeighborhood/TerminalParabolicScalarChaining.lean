@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalParabolicScalarComparison
+public import DifferentialGeometry.Analysis.Calculus.Sequences.Basic
 public import DifferentialGeometry.Analysis.ODE.RiccatiChaining
 public import DifferentialGeometry.Analysis.Pinching.Admissible
 
@@ -46,50 +47,6 @@ theorem riemannianEDistOf_le_sum_range_of_chain (g : SmoothRiemannianMetric I M)
       _ = ∑ k ∈ Finset.range (n + 1), ENNReal.ofReal (r k) := by
           rw [Finset.sum_range_succ]
 
-theorem sum_range_one_div_sqrt_mul_lt {D Q : Real} (hD : 1 < D) (hQ : 0 < Q) (n : ℕ) :
-    ∑ k ∈ Finset.range n, 1 / Real.sqrt (D ^ k * Q) <
-      1 / Real.sqrt Q * (1 - 1 / Real.sqrt D)⁻¹ := by
-  have hDpos : 0 < D := lt_trans zero_lt_one hD
-  have hupos : 0 < (Real.sqrt D)⁻¹ := inv_pos.2 (Real.sqrt_pos.2 hDpos)
-  have hult : (Real.sqrt D)⁻¹ < 1 := by
-    rw [inv_lt_one₀ (Real.sqrt_pos.2 hDpos)]
-    simpa using Real.sqrt_lt_sqrt (by norm_num) hD
-  have hterm : ∀ k : ℕ, (Real.sqrt (D ^ k * Q))⁻¹ =
-      (Real.sqrt Q)⁻¹ * (Real.sqrt D)⁻¹ ^ k := by
-    intro k
-    induction k with
-    | zero => simp
-    | succ k ih =>
-      have hpow : D ^ (k + 1) * Q = D * (D ^ k * Q) := by ring
-      rw [hpow, Real.sqrt_mul hDpos.le, mul_inv, ih, pow_succ]
-      ring
-  have hgeom : (∑ k ∈ Finset.range n, (Real.sqrt D)⁻¹ ^ k) <
-      (1 - (Real.sqrt D)⁻¹)⁻¹ := by
-    have hne : (1 : Real) - (Real.sqrt D)⁻¹ ≠ 0 := by linarith
-    have hmul := geom_sum_mul_neg (Real.sqrt D)⁻¹ n
-    have hsum_eq : (∑ k ∈ Finset.range n, (Real.sqrt D)⁻¹ ^ k) =
-        (1 - (Real.sqrt D)⁻¹ ^ n) / (1 - (Real.sqrt D)⁻¹) := by
-      rw [eq_div_iff hne]
-      exact hmul
-    have hlt : 1 - (Real.sqrt D)⁻¹ ^ n < 1 := by
-      have hp := pow_pos hupos n
-      linarith
-    have hpos : 0 < 1 - (Real.sqrt D)⁻¹ := by linarith
-    have hconv : (1 - (Real.sqrt D)⁻¹)⁻¹ = 1 / (1 - (Real.sqrt D)⁻¹) :=
-      (one_div (1 - (Real.sqrt D)⁻¹)).symm
-    rw [hsum_eq, hconv]
-    exact div_lt_div_of_pos_right hlt hpos
-  have hmain : ∑ k ∈ Finset.range n, (Real.sqrt (D ^ k * Q))⁻¹ <
-      (Real.sqrt Q)⁻¹ * (1 - (Real.sqrt D)⁻¹)⁻¹ :=
-    calc ∑ k ∈ Finset.range n, (Real.sqrt (D ^ k * Q))⁻¹
-        = ∑ k ∈ Finset.range n, (Real.sqrt Q)⁻¹ * (Real.sqrt D)⁻¹ ^ k :=
-          Finset.sum_congr rfl fun k _ => hterm k
-      _ = (Real.sqrt Q)⁻¹ * ∑ k ∈ Finset.range n, (Real.sqrt D)⁻¹ ^ k :=
-          (Finset.mul_sum _ _ _).symm
-      _ < (Real.sqrt Q)⁻¹ * (1 - (Real.sqrt D)⁻¹)⁻¹ :=
-          mul_lt_mul_of_pos_left hgeom (inv_pos.2 (Real.sqrt_pos.2 hQ))
-  simpa only [one_div] using hmain
-
 theorem riemannianEDistOf_lt_geomSeries_of_chain (g : SmoothRiemannianMetric I M)
     {p : ℕ → M} {Q D : Real} (hD : 1 < D) (hQ : 0 < Q)
     (hchain : ∀ k : ℕ, riemannianEDistOf (I := I) g (p k) (p (k + 1)) ≤
@@ -116,7 +73,7 @@ theorem riemannianEDistOf_lt_geomSeries_of_chain (g : SmoothRiemannianMetric I M
   refine lt_of_le_of_lt
     (riemannianEDistOf_le_sum_range_of_chain (I := I) g hchain n) ?_
   rw [← ENNReal.ofReal_sum_of_nonneg (fun k _ => htermpos k)]
-  exact (ENNReal.ofReal_lt_ofReal_iff hgeom).2 (sum_range_one_div_sqrt_mul_lt hD hQ n)
+  exact (ENNReal.ofReal_lt_ofReal_iff hgeom).2 (DifferentialGeometry.Analysis.Calculus.Sequences.sum_range_one_div_sqrt_mul_lt hD hQ n)
 
 end Chain
 

@@ -25,31 +25,6 @@ abbrev flowOn (L : ℝ → SmoothRiemannianMetric ThreeModel V) (θ' : ℝ) (hθ
     SolutionOn (I := ThreeModel) (M := V) (RealTimeInterval.closed (-θ') 0 (by linarith)) :=
   { base.metric := L }
 
-omit [SigmaCompactSpace V] in
-theorem exists_uniform_metric_lower (g : ℝ → SmoothRiemannianMetric ThreeModel V)
-    (L : ℕ → ℝ → SmoothRiemannianMetric ThreeModel V) {θ Ex : ℝ} (hθ : 0 ≤ θ) (hEx : 0 < Ex)
-    (hLeq : ∀ n, ∀ s ∈ Icc (-θ) 0, ∀ y (v : TangentSpace ThreeModel y),
-      (L n 0).inner y v v ≤ Ex * (L n s).inner y v v)
-    {K : Set V}
-    (hconv : ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ s ∈ Icc (-θ) 0, ∀ y ∈ K,
-      metricDerivNorm 0 (L n s) (g s) (g 0) y < ε) :
-    ∃ lam : ℝ, 0 < lam ∧ ∃ N : ℕ, ∀ n ≥ N, ∀ s ∈ Icc (-θ) 0, ∀ y ∈ K,
-      ∀ v : TangentSpace ThreeModel y,
-        lam * (g 0).inner y v v ≤ (L n s).inner y v v ∧
-          lam * (g 0).inner y v v ≤ (g s).inner y v v := by
-  exact DifferentialGeometry.CheegerGromovCompactness.exists_uniform_inner_lower_of_tendsto
-    (g := g) (L := L) hθ hEx hLeq (K := K) hconv
-
-omit [SigmaCompactSpace V] in
-theorem metricCovDerivNorm_le_add (a : ℕ) (u u' R : SmoothRiemannianMetric ThreeModel V)
-    (y : V) :
-    metricCovDerivNorm a u R y ≤ metricCovDerivNorm a u' R y + metricDerivNorm a u u' R y := by
-  unfold metricCovDerivNorm metricDerivNorm metricDiffCovDerivAt
-  have h := Tensor0SBundle.sqrt_normSq0S_add_le R y (a + 2) (metricCovDeriv u' R a y)
-    (metricCovDeriv u R a y - metricCovDeriv u' R a y)
-  rw [add_sub_cancel] at h
-  exact h
-
 theorem uniform_scalar_close (g : ℝ → SmoothRiemannianMetric ThreeModel V)
     (L : ℕ → ℝ → SmoothRiemannianMetric ThreeModel V) {θ Ex : ℝ} (hθ : 0 ≤ θ) (hEx : 0 < Ex)
     (hS : IsSolutionOn (flowOn g θ hθ))
@@ -62,7 +37,7 @@ theorem uniform_scalar_close (g : ℝ → SmoothRiemannianMetric ThreeModel V)
     ∀ η : ℝ, 0 < η → ∃ N : ℕ, ∀ n ≥ N, ∀ s ∈ Icc s₁ s₂, ∀ y ∈ K,
       |metricScalarAt (L n s) y - metricScalarAt (g s) y| < η := by
   intro η hη
-  obtain ⟨lam, hlam, N₁, hN₁⟩ := exists_uniform_metric_lower g L hθ hEx hLeq (K := K)
+  obtain ⟨lam, hlam, N₁, hN₁⟩ := exists_uniform_inner_lower_of_tendsto (g := g) (L := L) (θ := θ) (Ex := Ex) hθ hEx hLeq (K := K)
     (fun ε hε => by
       obtain ⟨N, hN⟩ := hconv ε hε
       exact ⟨N, fun n hn s hs y hy => hN n hn s hs y hy 0 (by norm_num)⟩)
@@ -81,7 +56,7 @@ theorem uniform_scalar_close (g : ℝ → SmoothRiemannianMetric ThreeModel V)
       min 1 (η / (4 * C)) := fun z hz a ha => hN₂ n hn₂ s hsθ z hz a ha
   have h := hdiff (L n s) (g s) (fun z hz ξ => (hN₁ n hn₁ s hsθ z hz ξ).1)
     (fun z hz ξ => (hN₁ n hn₁ s hsθ z hz ξ).2)
-    (fun z hz a ha => (metricCovDerivNorm_le_add a (L n s) (g s) (g 0) z).trans
+    (fun z hz a ha => (covNorm_le_add a (L n s) (g s) (g 0) z).trans
       (add_le_add (hB a ha s hs z hz) ((hsmall z hz a ha).le.trans (min_le_left _ _))))
     (fun z hz a ha => (hB a ha s hs z hz).trans (by linarith)) y hy
   have hsum : ∑ q ∈ Finset.range 3, metricDerivNorm q (L n s) (g s) (g 0) y ≤
@@ -315,7 +290,7 @@ theorem scalar_upper_limit {F : DifferentialGeometry.RicciFlow.Surgery.RawSurger
     · exact ((measure_mono hBK).trans_lt hK.measure_lt_top).ne
   obtain ⟨N₁, hN₁⟩ := uniform_scalar_close g L hθ hEx hS hLeq hK (hconv K hK)
     hs₁θ hs₂0 η hη
-  obtain ⟨lam, hlam, N₀, hN₀⟩ := exists_uniform_metric_lower g L hθ hEx hLeq
+  obtain ⟨lam, hlam, N₀, hN₀⟩ := exists_uniform_inner_lower_of_tendsto (g := g) (L := L) (θ := θ) (Ex := Ex) hθ hEx hLeq
     (K := K) (fun ε hε => by
       obtain ⟨N, hN⟩ := hconv K hK ε hε
       exact ⟨N, fun n hn s hs y hy => hN n hn s hs y hy 0 (by norm_num)⟩)

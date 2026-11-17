@@ -7,6 +7,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Ord
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.FiberLpThreeSixComparison
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.H1L6
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.UniformRS
+public import DifferentialGeometry.Analysis.Integration.L2.Pairing.PointwiseDomination
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Grid.ConvexJets
 
 @[expose] public section
@@ -50,40 +51,6 @@ variable
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-theorem continuous_fiberLpFun
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) : Continuous (fiberLpFun g r s S) := by
-  apply Real.continuous_sqrt.comp
-  have h := SmoothCcTensor.continuous_inner_self (I := I) (M := M) S
-  refine h.congr (fun x => ?_)
-  rw [riemannianFiberNormSq_eq_tensorInnerPointwise
-    (I := I) (M := M) g r s x (S.toSection x),
-    ← SmoothCcTensor.toFun_apply (I := I) (M := M) S x]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem fiber_nonneg
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (x : M) :
-    0 ≤ fiberLpFun g r s S x := Real.sqrt_nonneg _
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
-theorem abs_inner_le_integral_fiberLpFun_mul
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (Q B : SmoothCcTensor g r s)
-    (rA sA rC sC : ℕ)
-    (A : SmoothCcTensor g rA sA) (C : SmoothCcTensor g rC sC)
-    (K : ℝ)
-    (hQ : ∀ x : M,
-      fiberLpFun g r s Q x ≤
-        K * fiberLpFun g rA sA A x * fiberLpFun g rC sC C x) :
-    |Inner.inner ℝ Q B| ≤
-      K * ∫ x, fiberLpFun g rA sA A x * fiberLpFun g r s B x *
-          fiberLpFun g rC sC C x
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  exact DifferentialGeometry.Analysis.Integral.L2.abs_inner_le_integral_of_pointwise_fiberNorm_le
-    (I := I) (M := M) g r s Q B rA sA rC sC A C K hQ
 
 theorem top_order_path_pairing_permuted_h4_uniform_bound
     (hDim : Module.finrank ℝ E = 3)
@@ -373,7 +340,7 @@ theorem top_order_path_pairing_permuted_h4_uniform_bound
           fiberLpFun g 0 2 LT p * fiberLpFun g 0 4 D2T p *
             fiberLpFun g 0 2 V p
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
-        abs_inner_le_integral_fiberLpFun_mul (I := I) (M := M) g 0 4 QTL D2T
+        DifferentialGeometry.Analysis.Integral.L2.abs_inner_le_integral_of_pointwise_fiberNorm_le (I := I) (M := M) g 0 4 QTL D2T
           0 2 0 2 LT V Kedge hQTL
       _ ≤ Kedge *
           (lpNorm (fiberLpFun g 0 2 LT) 6
@@ -408,7 +375,7 @@ theorem top_order_path_pairing_permuted_h4_uniform_bound
           fiberLpFun g 0 2 T p * fiberLpFun g 0 4 D2LT p *
             fiberLpFun g 0 2 V p
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
-        abs_inner_le_integral_fiberLpFun_mul (I := I) (M := M) g 0 4 QLT D2LT
+        DifferentialGeometry.Analysis.Integral.L2.abs_inner_le_integral_of_pointwise_fiberNorm_le (I := I) (M := M) g 0 4 QLT D2LT
           0 2 0 2 T V Kedge hQLT
       _ ≤ Kedge * ((Cmor * C2 * R) * ‖D2LT‖ * ‖V‖) :=
         mul_le_mul_of_nonneg_left hholderLT hKedge
@@ -607,7 +574,7 @@ theorem top_order_path_pairing_diagonal_h4_uniform_bound
           fiberLpFun g 0 2 T p * fiberLpFun g 0 4 D2T p *
             fiberLpFun g 0 2 V p
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
-        abs_inner_le_integral_fiberLpFun_mul (I := I) (M := M) g 0 4 PTT D2T
+        DifferentialGeometry.Analysis.Integral.L2.abs_inner_le_integral_of_pointwise_fiberNorm_le (I := I) (M := M) g 0 4 PTT D2T
           0 2 0 2 T V Kedge hPTT
       _ ≤ Kedge * ((Cmor * C2 * R) * ‖D2T‖ * ‖V‖) :=
         mul_le_mul_of_nonneg_left hholder hKedge
