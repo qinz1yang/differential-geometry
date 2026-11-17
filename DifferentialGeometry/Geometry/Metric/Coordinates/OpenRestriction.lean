@@ -85,3 +85,47 @@ theorem chartGramOnE_eventuallyEq_restrictOpen
   exact chartGramMatrix_restrictOpen g U a ((extChartAt I a).symm y) hzM i j
 
 end DifferentialGeometry.Geometry.Operator
+
+namespace DifferentialGeometry.Geometry.Operator
+
+open DifferentialGeometry.Tensor.Coordinates
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+theorem chartGramOnE_restrictOpen_on_target (g : SmoothRiemannianMetric I M)
+    (U : TopologicalSpace.Opens M) [T2Space U] (p : U) {y : E}
+    (hy : y ∈ (extChartAt I p).target) (i j : Fin (Module.finrank ℝ E)) :
+    chartGramOnE (I := I) (g.restrictOpen (I := I) U) p i j y =
+      chartGramOnE (I := I) g (p : M) i j y := by
+  have hz := (extChartAt I p).map_target hy
+  have hzM : (((extChartAt I p).symm y : U) : M) ∈ (chartAt H (p : M)).source := by
+    rw [extChartAt_source, TopologicalSpace.Opens.chartAt_eq,
+      OpenPartialHomeomorph.subtypeRestr_source] at hz
+    exact hz
+  have hcoe : (((extChartAt I p).symm y : U) : M) =
+      (extChartAt I (p : M)).symm y := by
+    have hxU : (extChartAt I p).symm y ∈ (chartAt H p).source := by
+      rw [← extChartAt_source (I := I) p]
+      exact (extChartAt I p).map_target hy
+    have hxM : (((extChartAt I p).symm y : U) : M) ∈
+        (extChartAt I (p : M)).source := by
+      rw [extChartAt_source]
+      rw [TopologicalSpace.Opens.chartAt_eq, OpenPartialHomeomorph.subtypeRestr_source] at hxU
+      exact hxU
+    have hforward : (extChartAt I (p : M)) (((extChartAt I p).symm y : U) : M) = y :=
+      (extChartAt I p).right_inv hy
+    calc
+      (((extChartAt I p).symm y : U) : M) =
+          (extChartAt I (p : M)).symm
+            ((extChartAt I (p : M)) (((extChartAt I p).symm y : U) : M)) :=
+        ((extChartAt I (p : M)).left_inv hxM).symm
+      _ = (extChartAt I (p : M)).symm y := congrArg _ hforward
+  have hh := chartGramMatrix_restrictOpen (I := I) g U p ((extChartAt I p).symm y) hzM i j
+  rw [hcoe] at hh
+  rw [chartGramOnE_def, chartGramOnE_def]
+  exact hh
+
+end DifferentialGeometry.Geometry.Operator

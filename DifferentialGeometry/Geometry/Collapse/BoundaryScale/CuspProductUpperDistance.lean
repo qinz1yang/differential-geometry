@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspMetricEquivalence
 public import DifferentialGeometry.Geometry.Metric.CurveSpeed
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 
 @[expose] public section
 
@@ -205,38 +206,6 @@ theorem CuspEmbedding.riemannianEDistOf_le_of_torus_path {W : CompactCarrier.{u}
         rw [hm]
         field_simp
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_constant_speed_path_of_compact {E H M : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
-    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-    [ConnectedSpace M] [T2Space (TangentBundle I M)] (g : SmoothRiemannianMetric I M)
-    (t t' : M) :
-    ∃ (γ : ℝ → M) (L s : ℝ), 0 < L ∧ 0 ≤ s ∧ ContMDiff 𝓘(ℝ, ℝ) I 1 γ ∧
-      γ 0 = t ∧ γ L = t' ∧
-      (∀ r ∈ Ioo 0 L, g.inner (γ r) (mfderiv 𝓘(ℝ, ℝ) I γ r 1) (mfderiv 𝓘(ℝ, ℝ) I γ r 1) = s ^ 2) ∧
-      s * L = (riemannianEDistOf g t t').toReal := by
-  by_cases htt : t = t'
-  · subst htt
-    refine ⟨fun _ => t, 1, 0, one_pos, le_rfl, contMDiff_const, rfl, rfl, fun r _ => ?_, ?_⟩
-    · rw [mfderiv_const]
-      simp
-    · simp [riemannianEDistOf_self]
-  · let := inducedMetricSpace g
-    let : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
-    obtain ⟨hRM, hEnorm, hcont⟩ := inducedMetricSpace_riemannian g
-    have := hRM
-    have := hcont
-    have : CompleteSpace M := complete_of_compact
-    obtain ⟨γ, L, hL, hγ0, hγL, hγsm, -, hunit, -, hdist⟩ :=
-      Riemannian.Exponential.exists_smooth_unit_speed_minimizing_geodesic_between_points_of_ne
-        g hEnorm t t' htt
-    refine ⟨γ, L, 1, hL, zero_le_one, hγsm.of_le (by simp), hγ0, hγL,
-      fun r _ => by rw [one_pow]; exact hunit r, ?_⟩
-    change 1 * L = (riemannianEDist I t t').toReal
-    rw [hdist, ENNReal.toReal_ofReal hL.le, one_mul]
-
 theorem HyperbolicCusp.exists_torus_path (Hc : HyperbolicCusp) (t t' : Topology.Torus) :
     ∃ (γ : ℝ → Topology.Torus) (L s : ℝ), 0 < L ∧ 0 ≤ s ∧ ContMDiff 𝓘(ℝ, ℝ) torusModel 1 γ ∧
       γ 0 = t ∧ γ L = t' ∧
@@ -245,7 +214,7 @@ theorem HyperbolicCusp.exists_torus_path (Hc : HyperbolicCusp) (t t' : Topology.
       s * L = (riemannianEDistOf Hc.torusMetric t t').toReal := by
   have : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))) :=
     ⟨by simp [Module.finrank_prod]⟩
-  exact exists_constant_speed_path_of_compact Hc.torusMetric t t'
+  exact DifferentialGeometry.Geometry.Riemannian.Exponential.exists_constant_speed_path_of_compact Hc.torusMetric t t'
 
 theorem CuspEmbedding.riemannianEDistOf_le_frozen_product {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}

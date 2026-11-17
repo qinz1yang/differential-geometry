@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts
+public import DifferentialGeometry.Analysis.Complex.Smooth
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.Algebra.AddConstMap.Basic
@@ -163,16 +164,6 @@ def bandScaleDiffeo : (ℝ × ℝ) ≃ₘ⟮PlaneModel, PlaneModel⟯ (ℝ × �
     refine ContMDiff.prodMk ?_ contMDiff_snd
     exact contMDiff_real_comp (contDiff_fst.mul (contDiff_angleScale.comp contDiff_snd))
 
-theorem contDiff_complex_mk {f g : ℝ × ℝ → ℝ} (hf : ContDiff ℝ ∞ f) (hg : ContDiff ℝ ∞ g) :
-    ContDiff ℝ ∞ (fun q => (⟨f q, g q⟩ : ℂ)) := by
-  have h : (fun q => (⟨f q, g q⟩ : ℂ)) =
-      fun q => ((f q : ℝ) : ℂ) + ((g q : ℝ) : ℂ) * Complex.I := by
-    funext q
-    apply Complex.ext <;> simp
-  rw [h]
-  exact (Complex.ofRealCLM.contDiff.comp hf).add
-    ((Complex.ofRealCLM.contDiff.comp hg).mul contDiff_const)
-
 def stripInv (l : Fin 3) (w : ℂ) : ℝ × ℝ :=
   (w.im, (stripCenter l * stripBump w.im - w.re) / (tubeSlope * stripWidth w.im))
 
@@ -198,7 +189,7 @@ def stripDiffeo (l : Fin 3) : (ℝ × ℝ) ≃ₘ⟮PlaneModel, 𝓘(ℝ, ℂ)�
       ring
     · rfl
   contMDiff_toFun := by
-    have h : ContDiff ℝ ∞ (strip l) := contDiff_complex_mk
+    have h : ContDiff ℝ ∞ (strip l) := DifferentialGeometry.Analysis.contDiff_complex_mk
       (((contDiff_const.mul contDiff_snd).neg.mul (contDiff_stripWidth.comp contDiff_fst)).add
         (contDiff_const.mul (contDiff_stripBump.comp contDiff_fst))) contDiff_fst
     have h2 : ContMDiff PlaneModel 𝓘(ℝ, ℝ × ℝ) ∞ (fun q : ℝ × ℝ => q) :=

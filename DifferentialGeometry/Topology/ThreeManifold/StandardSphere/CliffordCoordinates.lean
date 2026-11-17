@@ -68,6 +68,12 @@ theorem norm_sq_eq_pairCoordinates (x : EuclideanSpace ℝ (Fin 4)) :
 
 abbrev SphereCarrier : Type u := standardThreeSphereLift.{u}.Carrier
 
+theorem secondCountableTopology_sphereCarrier : SecondCountableTopology SphereCarrier.{u} :=
+  ChartedSpace.secondCountable_of_sigmaCompact (EuclideanSpace ℝ (Fin 3)) _
+
+instance instSecondCountableTopologySphereCarrier : SecondCountableTopology SphereCarrier.{u} :=
+  secondCountableTopology_sphereCarrier
+
 def sphereDownPoint (p : SphereCarrier.{u}) : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 :=
   standardThreeSphereLiftDiffeomorph.{u}.symm p
 

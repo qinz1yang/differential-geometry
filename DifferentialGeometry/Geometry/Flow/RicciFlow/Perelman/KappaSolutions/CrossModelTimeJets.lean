@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OpenChartTimeJets
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WithinTower
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Defs
@@ -57,7 +58,10 @@ theorem timeTensorJets_pullbackCross
       HasDerivWithinAt (g a) (g (a + 1) s) times s :=
     (tensor0SEvalCLM (I := J) (x := Phi x) w).hasFDerivAt.comp_hasDerivWithinAt s
       (hB a s hs (Phi x))
-  exact scalar_time_towers_eq htimes f g hf hg (fun s hs => hzero s hs x v) q t ht
+  exact (DifferentialGeometry.Analysis.derivWithin_tower_eq f g
+    (fun q t ht => ((hf q t ht).derivWithin (htimes t ht)).symm)
+    (fun q t ht => ((hg q t ht).derivWithin (htimes t ht)).symm)
+    (fun s hs => hzero s hs x v) q) ht
 
 theorem mixedTensorJetNorm_pullbackCross [SigmaCompactSpace M]
     (Phi : M ≃ₘ⟮I, J⟯ N) {times : Set ℝ} (htimes : UniqueDiffOn ℝ times)

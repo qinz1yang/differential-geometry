@@ -1114,6 +1114,7 @@ public import DifferentialGeometry.Analysis.Complex.RiemannMapping.DiskImage
 public import DifferentialGeometry.Analysis.Complex.RiemannMapping.InverseBoundary
 public import DifferentialGeometry.Analysis.Complex.RiemannMapping.LipschitzExtension
 public import DifferentialGeometry.Analysis.Complex.RiemannMapping.Onto
+public import DifferentialGeometry.Analysis.Complex.Smooth
 public import DifferentialGeometry.Analysis.Complex.SmoothImageCircle
 public import DifferentialGeometry.Analysis.Complex.SmoothMul
 public import DifferentialGeometry.Analysis.Complex.SquareRoot

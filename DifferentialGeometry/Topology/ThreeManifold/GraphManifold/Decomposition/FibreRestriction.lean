@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.Manifold.Gluing.OpenCoverAtlas
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Topology.Embedding.Lift
+public import DifferentialGeometry.Analysis.Complex.Smooth
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.Algebra.AddConstMap.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Biproducts
@@ -156,22 +157,11 @@ variable {E E' H H' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H] [TopologicalSpace H']
   (I : ModelWithCorners ℝ E H) (J : ModelWithCorners ℝ E' H')
 
-theorem fibreRestrictionModel_smooth (e : H ≃ₜ H') (L : E ≃L[ℝ] E')
-    (h : ∀ x, J (e x) = L (I x)) : ContMDiff I J ∞ e := by
-  intro x
-  rw [contMDiffAt_iff]
-  refine ⟨e.continuous.continuousAt, ?_⟩
-  change ContDiffWithinAt ℝ ∞ (J ∘ e ∘ I.symm) (range I) (I x)
-  apply L.contDiff.contDiffAt.contDiffWithinAt.congr_of_mem
-    (fun v hv => ?_) (mem_range_self x)
-  change J (e (I.symm v)) = L v
-  rw [h, I.right_inv hv]
-
 def fibreRestrictionModelDiffeomorph (e : H ≃ₜ H') (L : E ≃L[ℝ] E')
     (h : ∀ x, J (e x) = L (I x)) : H ≃ₘ⟮I, J⟯ H' where
   toEquiv := e.toEquiv
-  contMDiff_toFun := fibreRestrictionModel_smooth I J e L h
-  contMDiff_invFun := fibreRestrictionModel_smooth J I e.symm L.symm (by
+  contMDiff_toFun := DifferentialGeometry.Analysis.contMDiff_of_intertwines_complexStructures I J e L h
+  contMDiff_invFun := DifferentialGeometry.Analysis.contMDiff_of_intertwines_complexStructures J I e.symm L.symm (by
     intro x
     have he := congrArg L.symm (h (e.symm x))
     rw [e.apply_symm_apply, L.symm_apply_apply] at he

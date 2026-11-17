@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessOpennessPreparation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessOriginalError
 public import DifferentialGeometry.Geometry.Metric.Convergence.StrictJetBounds
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WithinTower
 
 @[expose] public section
 
@@ -285,21 +286,27 @@ private theorem pullback_tower_chart_eq {D : RealTimeInterval}
     chartBasisVecFiber_open U p x hxchart (slots j)
   rw [← (hC q τ hτ x).1]
   rw [← hxcoe]
-  have heq := scalar_time_towers_eq (uniqueDiffOn_Icc hcb)
-    (fun k s => C k s x vU) (fun k s => A k s (x : N) v)
-    (fun k s hs => (tensor0SEvalCLM (I := Topology.Manifold.ThreeSpaceModel) (M := U) (x := x) vU).hasFDerivAt
-      |>.comp_hasDerivWithinAt s (hC k s hs x).2)
-    (fun k s hs => (tensor0SEvalCLM (I := Topology.Manifold.ThreeSpaceModel) (M := N) (x := (x : N)) v).hasFDerivAt
-      |>.comp_hasDerivWithinAt s (hA k s hs x x.property))
-    (fun s _ => by
-      rw [hC0 s, metricTensorField_apply, hzero s x x.property v]
-      change (Diffeomorph.pullbackMetric ((X.base.metric s).restrictOpen W) e).inner x
-        (vU 0) (vU 1) = _
-      rw [Diffeomorph.pullbackMetric_inner, SmoothRiemannianMetric.restrictOpen_inner]
-      rw [DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU x (vU 0),
-        DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU x (vU 1),
-        hvv 0, hvv 1]
-      rfl) q τ hτ
+  have heq : (fun k s => C k s x vU) q τ = (fun k s => A k s (x : N) v) q τ :=
+    (DifferentialGeometry.Analysis.derivWithin_tower_eq
+      (fun k s => C k s x vU) (fun k s => A k s (x : N) v)
+      (fun k s hs =>
+        (((tensor0SEvalCLM (I := Topology.Manifold.ThreeSpaceModel) (M := U) (x := x) vU).hasFDerivAt
+          |>.comp_hasDerivWithinAt s (hC k s hs x).2).derivWithin
+            (uniqueDiffOn_Icc hcb s hs)).symm)
+      (fun k s hs =>
+        (((tensor0SEvalCLM (I := Topology.Manifold.ThreeSpaceModel) (M := N) (x := (x : N)) v).hasFDerivAt
+          |>.comp_hasDerivWithinAt s (hA k s hs x x.property)).derivWithin
+            (uniqueDiffOn_Icc hcb s hs)).symm)
+      (fun s _ => by
+        change C 0 s x vU = A 0 s (x : N) v
+        rw [hC0 s, metricTensorField_apply, hzero s x x.property v]
+        change (Diffeomorph.pullbackMetric ((X.base.metric s).restrictOpen W) e).inner x
+          (vU 0) (vU 1) = _
+        rw [Diffeomorph.pullbackMetric_inner, SmoothRiemannianMetric.restrictOpen_inner]
+        rw [DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU x (vU 0),
+          DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU x (vU 1),
+          hvv 0, hvv 1]
+        rfl) q) hτ
   exact heq
 
 theorem uniform_pullback_time_tower_chart_jets_of_metric_convergence {D : RealTimeInterval}

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneCone
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCornerWalls
+public import DifferentialGeometry.Analysis.Complex.PolarJacobian
 
 @[expose] public section
 
@@ -13,22 +14,6 @@ open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-theorem halfArg_mem_Ico {S R J : ℝ} (hJ : 0 ≤ J) (hSR : 0 < S + R) :
-    0 ≤ halfArg S R J ∧ halfArg S R J < Real.pi := by
-  unfold halfArg
-  have h1 : 0 ≤ J / (S + R) := div_nonneg hJ hSR.le
-  have h2 := Real.arctan_lt_pi_div_two (J / (S + R))
-  have h3 : 0 ≤ Real.arctan (J / (S + R)) := Real.arctan_nonneg.2 h1
-  constructor <;> linarith
-
-theorem negHalfArg_mem_Ioc {S R J : ℝ} (hJ : 0 ≤ J) (hSR : 0 < S - R) :
-    0 < negHalfArg S R J ∧ negHalfArg S R J ≤ Real.pi := by
-  unfold negHalfArg
-  have h1 : 0 ≤ J / (S - R) := div_nonneg hJ hSR.le
-  have h2 := Real.arctan_lt_pi_div_two (J / (S - R))
-  have h3 : 0 ≤ Real.arctan (J / (S - R)) := Real.arctan_nonneg.2 h1
-  constructor <;> linarith
 
 theorem norm_ofReal_mul_exp (S θ : ℝ) (hS : 0 ≤ S) : ‖(S : ℂ) * exp ((θ : ℂ) * I)‖ = S := by
   rw [norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real, Real.norm_eq_abs,

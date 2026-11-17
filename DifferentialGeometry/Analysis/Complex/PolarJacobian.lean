@@ -48,6 +48,22 @@ theorem negHalfArg_mem {S R J : ℝ} : negHalfArg S R J ∈ Set.Ioo 0 (2 * Real.
   have h2 := Real.arctan_lt_pi_div_two (J / (S - R))
   constructor <;> unfold negHalfArg <;> linarith
 
+theorem halfArg_mem_Ico {S R J : ℝ} (hJ : 0 ≤ J) (hSR : 0 < S + R) :
+    0 ≤ halfArg S R J ∧ halfArg S R J < Real.pi := by
+  unfold halfArg
+  have h1 : 0 ≤ J / (S + R) := div_nonneg hJ hSR.le
+  have h2 := Real.arctan_lt_pi_div_two (J / (S + R))
+  have h3 : 0 ≤ Real.arctan (J / (S + R)) := Real.arctan_nonneg.2 h1
+  constructor <;> linarith
+
+theorem negHalfArg_mem_Ioc {S R J : ℝ} (hJ : 0 ≤ J) (hSR : 0 < S - R) :
+    0 < negHalfArg S R J ∧ negHalfArg S R J ≤ Real.pi := by
+  unfold negHalfArg
+  have h1 : 0 ≤ J / (S - R) := div_nonneg hJ hSR.le
+  have h2 := Real.arctan_lt_pi_div_two (J / (S - R))
+  have h3 : 0 ≤ Real.arctan (J / (S - R)) := Real.arctan_nonneg.2 h1
+  constructor <;> linarith
+
 theorem halfArg_neg (S R J : ℝ) : halfArg S R (-J) = -halfArg S R J := by
   simp [halfArg, neg_div, Real.arctan_neg]
 

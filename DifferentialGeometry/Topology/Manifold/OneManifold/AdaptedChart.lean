@@ -2,6 +2,12 @@ module
 
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import DifferentialGeometry.Topology.Manifold.InverseFunction
+public import DifferentialGeometry.Topology.Embedding.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
+public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Geometry.Manifold.Instances.Sphere
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -222,5 +228,69 @@ theorem exists_adaptedChart {C : Set Base}
       have : y ∈ {c' | c' ∈ U ∧ 0 ≤ φ c'} := ⟨hsub hy, h0⟩
       rw [← heq] at this
       exact this.1
+
+end DifferentialGeometry.Topology.Manifold.OneManifold
+
+namespace DifferentialGeometry.Topology.Manifold.OneManifold
+
+section Embeddings
+
+variable {Base : Type*} [TopologicalSpace Base] [T2Space Base]
+  [ChartedSpace (EuclideanSpace ℝ (Fin 1)) Base] [IsManifold (𝓡 1) ∞ Base] {C : Set Base}
+  [ChartedSpace (EuclideanHalfSpace 1) C] [IsManifold (𝓡∂ 1) ∞ C]
+
+omit [IsManifold (𝓡 1) ∞ Base] in
+theorem isSmoothEmbedding_arc
+    (hι : Manifold.IsImmersion (𝓡∂ 1) (𝓡 1) ∞ (Subtype.val : C → Base))
+    (U : TopologicalSpace.Opens C) (φ : Icc (0 : ℝ) 1 ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ U) :
+    Manifold.IsSmoothEmbedding (𝓡∂ 1) (𝓡 1) ∞ (fun t => (((φ t : U) : C) : Base)) := by
+  have h1 : Manifold.IsImmersion (𝓡∂ 1) (𝓡∂ 1) ∞ (Subtype.val : U → C) :=
+    Manifold.IsImmersion.of_opens U
+  have h2 := Manifold.IsImmersion.comp_of_smoothBoundary h1 hι
+  have h3 := Manifold.IsImmersion.precomp_diffeomorph h2 φ
+  have hcont : Continuous (fun t => (((φ t : U) : C) : Base)) :=
+    continuous_subtype_val.comp (continuous_subtype_val.comp φ.continuous)
+  have hinj : Injective (fun t => (((φ t : U) : C) : Base)) := fun s t h =>
+    φ.injective (Subtype.ext (Subtype.ext h))
+  exact ⟨h3, (hcont.isClosedEmbedding hinj).isEmbedding⟩
+
+theorem isSmoothEmbedding_loop
+    (hι : Manifold.IsImmersion (𝓡∂ 1) (𝓡 1) ∞ (Subtype.val : C → Base))
+    (U : TopologicalSpace.Opens C) (ψ : Circle ≃ₘ⟮𝓡 1, 𝓡∂ 1⟯ U) :
+    Manifold.IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ (fun z => (((ψ z : U) : C) : Base)) := by
+  have hn : (∞ : WithTop ℕ∞) ≠ 0 := by simp
+  have h1 : Manifold.IsImmersion (𝓡∂ 1) (𝓡∂ 1) ∞ (Subtype.val : U → C) :=
+    Manifold.IsImmersion.of_opens U
+  have hιs : ContMDiff (𝓡∂ 1) (𝓡 1) ∞ (Subtype.val : C → Base) := hι.contMDiff
+  have hvs : ContMDiff (𝓡∂ 1) (𝓡∂ 1) ∞ (Subtype.val : U → C) := contMDiff_subtype_val
+  have hcomp : ContMDiff (𝓡 1) (𝓡 1) ∞ (fun z => (((ψ z : U) : C) : Base)) :=
+    hιs.comp (hvs.comp ψ.contMDiff)
+  have hinj : ∀ z, Injective (mfderiv (𝓡 1) (𝓡 1) (fun z => (((ψ z : U) : C) : Base)) z) := by
+    intro z
+    have hψd : MDifferentiableAt (𝓡 1) (𝓡∂ 1) ψ z := (ψ.contMDiff z).mdifferentiableAt hn
+    have hvd : MDifferentiableAt (𝓡∂ 1) (𝓡∂ 1) (Subtype.val : U → C) (ψ z) :=
+      (hvs (ψ z)).mdifferentiableAt hn
+    have hιd : MDifferentiableAt (𝓡∂ 1) (𝓡 1) (Subtype.val : C → Base) ((ψ z : U) : C) :=
+      (hιs _).mdifferentiableAt hn
+    have hc : mfderiv (𝓡 1) (𝓡 1) (fun z => (((ψ z : U) : C) : Base)) z =
+        (mfderiv (𝓡∂ 1) (𝓡 1) (Subtype.val : C → Base) ((ψ z : U) : C)).comp
+          ((mfderiv (𝓡∂ 1) (𝓡∂ 1) (Subtype.val : U → C) (ψ z)).comp
+            (mfderiv (𝓡 1) (𝓡∂ 1) ψ z)) := by
+      have := mfderiv_comp z hιd (hvd.comp z hψd)
+      rw [mfderiv_comp z hvd hψd] at this
+      exact this
+    have hinv : Injective (mfderiv (𝓡 1) (𝓡∂ 1) ψ z) := by
+      obtain ⟨e, he⟩ := ψ.isInvertible_mfderiv (x := z) (by simp)
+      rw [← he]
+      exact e.injective
+    rw [hc]
+    exact (hι.mfderiv_injective hn _).comp ((h1.mfderiv_injective hn _).comp hinv)
+  have himm := DifferentialGeometry.Topology.Manifold.isImmersion_of_injective_mfderiv hn hcomp hinj
+  have hcont : Continuous (fun z => (((ψ z : U) : C) : Base)) := hcomp.continuous
+  have hinj' : Injective (fun z => (((ψ z : U) : C) : Base)) := fun s t h =>
+    ψ.injective (Subtype.ext (Subtype.ext h))
+  exact ⟨himm, (hcont.isClosedEmbedding hinj').isEmbedding⟩
+
+end Embeddings
 
 end DifferentialGeometry.Topology.Manifold.OneManifold

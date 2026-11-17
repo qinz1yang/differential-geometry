@@ -46,12 +46,6 @@ def CircleFibration.ofProductDiffeomorph {C : CompactCarrier.{u}}
       (fun _ => trivial)).symm.prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞)))
   projection_trivialization _ _ := rfl
 
-theorem secondCountableTopology_sphereCarrier : SecondCountableTopology SphereCarrier.{u} :=
-  ChartedSpace.secondCountable_of_sigmaCompact (EuclideanSpace ℝ (Fin 3)) _
-
-instance sphereCarrierSecondCountable : SecondCountableTopology SphereCarrier.{u} :=
-  secondCountableTopology_sphereCarrier
-
 def solidTorusSet : Set SphereCarrier.{u} := {p | cliffordHeight p ≤ 0}
 
 def solidTorusAtlas : SmoothBoundaryAtlas (𝓡 3) 3 solidTorusSet.{u} :=
