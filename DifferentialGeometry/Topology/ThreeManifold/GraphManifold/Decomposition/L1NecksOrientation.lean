@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksFlip
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.OrientationSign
 public import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
+public import DifferentialGeometry.Topology.Manifold.OrientationMap
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.Module.Defs
@@ -53,11 +54,6 @@ section Linear
 variable {V₁ V₂ V₃ : Type*} [AddCommGroup V₁] [Module ℝ V₁] [AddCommGroup V₂] [Module ℝ V₂]
   [AddCommGroup V₃] [Module ℝ V₃]
 
-theorem orientationMap_trans {ι : Type*} (e : V₁ ≃ₗ[ℝ] V₂) (f : V₂ ≃ₗ[ℝ] V₃)
-    (o : Orientation ℝ V₁ ι) :
-    Orientation.map ι (e.trans f) o = Orientation.map ι f (Orientation.map ι e o) :=
-  DifferentialGeometry.orientation_map_trans e f o
-
 theorem orientationMap_eq_iff_det_pos [FiniteDimensional ℝ V₁] (h3 : Module.finrank ℝ V₁ = 3)
     {D : V₁ ≃ₗ[ℝ] V₂} (G : V₂ ≃ₗ[ℝ] V₁) {o : Orientation ℝ V₁ (Fin 3)}
     {oT : Orientation ℝ V₂ (Fin 3)} :
@@ -65,7 +61,7 @@ theorem orientationMap_eq_iff_det_pos [FiniteDimensional ℝ V₁] (h3 : Module.
       (Orientation.map (Fin 3) G oT = o ↔ 0 < LinearMap.det ((D.trans G : V₁ ≃ₗ[ℝ] V₁) :
         V₁ →ₗ[ℝ] V₁)) := by
   have hcard : Fintype.card (Fin 3) = Module.finrank ℝ V₁ := by rw [h3, Fintype.card_fin]
-  rw [← (Orientation.map (Fin 3) G).injective.eq_iff, ← orientationMap_trans]
+  rw [← (Orientation.map (Fin 3) G).injective.eq_iff, ← DifferentialGeometry.Topology.Manifold.Orientation.map_trans]
   rcases Orientation.eq_or_eq_neg (Orientation.map (Fin 3) G oT) o hcard with hT | hT
   · rw [hT, Orientation.map_eq_iff_det_pos _ _ hcard]
     simp
@@ -246,7 +242,7 @@ theorem PieceEmbedding.neckPreservesAt_iff_ballSide {W : CompactCarrier.{u}}
         (B.mfderiv_bijective (e.symm x))).symm (neckDiffEquiv N h (neckSpaceEquiv v))) = _
     rw [hcomp, neckDiffEquiv_apply]
     rfl
-  rw [neckPreservesAt_iff h, neckSpaceOrientation, ← orientationMap_trans, ← hx]
+  rw [neckPreservesAt_iff h, neckSpaceOrientation, ← DifferentialGeometry.Topology.Manifold.Orientation.map_trans, ← hx]
   rw [← hdet]
   exact orientationMap_eq_iff_det_pos h3 _
 

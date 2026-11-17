@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutOrientCore
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ConnectedSumFixedFold
 public import DifferentialGeometry.Topology.ThreeManifold.ClosedOrientedStage
+public import DifferentialGeometry.Topology.Manifold.OrientationMap
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -19,59 +20,6 @@ open scoped Manifold ContDiff Topology
 universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-
-section Comp
-
-variable {E H E' H' E'' H'' M N P : Type*}
-  [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
-  [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
-  [NormedAddCommGroup E''] [NormedSpace ℝ E''] [TopologicalSpace H'']
-  {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ E' H'} {K : ModelWithCorners ℝ E'' H''}
-  [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace H' N]
-  [TopologicalSpace P] [ChartedSpace H'' P]
-
-theorem exists_orientation_map_comp {f : M → N} {g : N → P} {x : M}
-    (hf : MDifferentiableAt I J f x) (hg : MDifferentiableAt J K g (f x))
-    {o₁ : Orientation ℝ (TangentSpace I x) (Fin 3)} {o₂ : Orientation ℝ (TangentSpace J (f x)) (Fin 3)}
-    {o₃ : Orientation ℝ (TangentSpace K (g (f x))) (Fin 3)}
-    (h₁ : ∃ L : TangentSpace I x ≃ₗ[ℝ] TangentSpace J (f x),
-      (∀ v, L v = mfderiv I J f x v) ∧ Orientation.map (Fin 3) L o₁ = o₂)
-    (h₂ : ∃ L : TangentSpace J (f x) ≃ₗ[ℝ] TangentSpace K (g (f x)),
-      (∀ v, L v = mfderiv J K g (f x) v) ∧ Orientation.map (Fin 3) L o₂ = o₃) :
-    ∃ L : TangentSpace I x ≃ₗ[ℝ] TangentSpace K ((g ∘ f) x),
-      (∀ v, L v = mfderiv I K (g ∘ f) x v) ∧ Orientation.map (Fin 3) L o₁ = o₃ := by
-  obtain ⟨L₁, hL₁, ho₁⟩ := h₁
-  obtain ⟨L₂, hL₂, ho₂⟩ := h₂
-  refine ⟨L₁.trans L₂, fun v => ?_, ?_⟩
-  · rw [mfderiv_comp_apply x hg hf, LinearEquiv.trans_apply, hL₂, hL₁]
-  · rw [orientation_map_trans, ho₁, ho₂]
-
-theorem exists_orientation_map_of_preservesOrientation
-    [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] [IsManifold I ∞ M] [IsManifold J ∞ N]
-    (e : M ≃ₘ⟮I, J⟯ N) {oM : ManifoldOrientation I M 3} {oN : ManifoldOrientation J N 3}
-    (he : e.preservesOrientation oM oN) (x : M) :
-    ∃ L : TangentSpace I x ≃ₗ[ℝ] TangentSpace J (e x),
-      (∀ v, L v = mfderiv I J e x v) ∧ Orientation.map (Fin 3) L (oM.orientation x) =
-        oN.orientation (e x) :=
-  ⟨(e.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv, fun _ => rfl, he x⟩
-
-theorem exists_orientation_map_subtype_val (U : TopologicalSpace.Opens M) (x : U)
-    (o : Orientation ℝ (TangentSpace I (x : M)) (Fin 3)) :
-    ∃ L : TangentSpace I x ≃ₗ[ℝ] TangentSpace I (Subtype.val x : M),
-      (∀ v, L v = mfderiv I I (Subtype.val : U → M) x v) ∧ Orientation.map (Fin 3) L o = o :=
-  ⟨LinearEquiv.refl ℝ E, fun v => (DifferentialGeometry.mfderiv_subtype_val_apply U x v).symm,
-    by induction o using Module.Ray.ind with | h v hv => rfl⟩
-
-theorem orientation_map_eq_of_point_eq {x : M} {w w' : N} (hw : w = w')
-    (A : TangentSpace I x ≃ₗ[ℝ] TangentSpace J w) (L : TangentSpace I x ≃ₗ[ℝ] TangentSpace J w')
-    (h : ∀ v, A v = L v) (o : Orientation ℝ (TangentSpace I x) (Fin 3))
-    (oN : (w : N) → Orientation ℝ (TangentSpace J w) (Fin 3))
-    (hL : Orientation.map (Fin 3) L o = oN w') : Orientation.map (Fin 3) A o = oN w := by
-  subst hw
-  obtain rfl : A = L := LinearEquiv.ext h
-  exact hL
-
-end Comp
 
 section Sign
 
@@ -195,13 +143,13 @@ theorem orientation_map_of_eventuallyEq_coreFold [ConnectedSpace W.Carrier]
     ⇑bW ∘ X.coreFold ∘ (Subtype.val : DQ.piece p → X.Q.Carrier) ∘ ⇑bQ ∘
       (Subtype.val : β.interior → (componentModel X.Q DQ hQ p).Carrier)
   have hGeq : g =ᶠ[𝓝 x] G := heq
-  have h1 := exists_orientation_map_subtype_val (I := 𝓡 3) β.interior x
+  have h1 := DifferentialGeometry.Topology.Manifold.exists_orientation_map_subtype_val (I := 𝓡 3) β.interior x
     ((componentModel X.Q DQ hQ p).orientation.orientation x.val)
-  have h2 := exists_orientation_map_of_preservesOrientation bQ hbQ x.val
-  have h3 := exists_orientation_map_subtype_val (I := X.Q.model) (DQ.piece p) (bQ x.val)
+  have h2 := DifferentialGeometry.Topology.Manifold.exists_orientation_map_of_preservesOrientation bQ hbQ x.val
+  have h3 := DifferentialGeometry.Topology.Manifold.exists_orientation_map_subtype_val (I := X.Q.model) (DQ.piece p) (bQ x.val)
     (X.Q.orientation.orientation (Subtype.val (bQ x.val)))
   have h4 := X.coreFold_oriented' hx
-  have h5 := exists_orientation_map_of_preservesOrientation bW
+  have h5 := DifferentialGeometry.Topology.Manifold.exists_orientation_map_of_preservesOrientation bW
     (boundaryEmptyClosedDiffeomorph_preservesOrientation W hW)
     (X.coreFold (Subtype.val x.val))
   have hd1 : MDifferentiableAt (𝓡 3) (𝓡 3)
@@ -214,13 +162,13 @@ theorem orientation_map_of_eventuallyEq_coreFold [ConnectedSpace W.Carrier]
   have hd4 := X.mdifferentiableAt_coreFold hx
   have hd5 : MDifferentiableAt W.model (𝓡 3) bW (X.coreFold (Subtype.val x.val)) :=
     bW.mdifferentiable (by simp) _
-  have k12 := exists_orientation_map_comp hd1 hd2 h1 h2
-  have k123 := exists_orientation_map_comp (hd2.comp x hd1) hd3 k12 h3
-  have k1234 := exists_orientation_map_comp (hd3.comp x (hd2.comp x hd1)) hd4 k123 h4
+  have k12 := DifferentialGeometry.Topology.Manifold.exists_orientation_map_comp hd1 hd2 h1 h2
+  have k123 := DifferentialGeometry.Topology.Manifold.exists_orientation_map_comp (hd2.comp x hd1) hd3 k12 h3
+  have k1234 := DifferentialGeometry.Topology.Manifold.exists_orientation_map_comp (hd3.comp x (hd2.comp x hd1)) hd4 k123 h4
   obtain ⟨L, hL, hoL⟩ :=
-    exists_orientation_map_comp (hd4.comp x (hd3.comp x (hd2.comp x hd1))) hd5 k1234 h5
+    DifferentialGeometry.Topology.Manifold.exists_orientation_map_comp (hd4.comp x (hd3.comp x (hd2.comp x hd1))) hd5 k1234 h5
   have hd : mfderiv (𝓡 3) (𝓡 3) g x = mfderiv (𝓡 3) (𝓡 3) G x := hGeq.mfderiv_eq
-  exact orientation_map_eq_of_point_eq hGeq.self_of_nhds _ L
+  exact DifferentialGeometry.Topology.Manifold.orientation_map_eq_of_point_eq hGeq.self_of_nhds _ L
     (fun v => (congrArg (fun T => T v) hd).trans (hL v).symm) _
     (boundaryEmptyClosedModel W hW).orientation.orientation hoL
 

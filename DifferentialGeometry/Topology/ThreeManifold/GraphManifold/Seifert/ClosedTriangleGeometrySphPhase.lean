@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryPhase
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericShape
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 @[expose] public section
 
@@ -218,11 +219,6 @@ theorem contDiffAt_theta {z₀ u₀ : ℂ} (h1 : u₀ ∈ phaseDomain (3 / 2))
 
 end SphPhaseData
 
-theorem θ_pos_le (p : ℕ) (hp : 2 ≤ p) : 0 < Real.pi / p ∧ Real.pi / p ≤ Real.pi / 2 := by
-  have hp' : (2 : ℝ) ≤ p := by exact_mod_cast hp
-  refine ⟨div_pos Real.pi_pos (by linarith), ?_⟩
-  exact div_le_div_of_nonneg_left Real.pi_pos.le (by norm_num) hp'
-
 section Excess
 
 variable (σ : CompactShape)
@@ -277,9 +273,9 @@ theorem sideTan_sq_sph (hσ : σ.curv = .spherical) (a b c : ℝ) (ha : 0 < a)
 
 theorem two_mul_arg_one_add_vertexTwo_mul_vertexOne (hσ : σ.curv = .spherical) :
     2 * arg (1 + σ.vertexTwo * σ.vertexOne) = σ.θ₁ + σ.θ₂ + σ.θ₃ - Real.pi := by
-  obtain ⟨h1, h1'⟩ := θ_pos_le σ.p₁ σ.two_le_p₁
-  obtain ⟨h2, h2'⟩ := θ_pos_le σ.p₂ σ.two_le_p₂
-  obtain ⟨h3, h3'⟩ := θ_pos_le σ.p₃ σ.two_le_p₃
+  obtain ⟨h1, h1'⟩ := DifferentialGeometry.Analysis.pi_div_pos_le_half σ.p₁ σ.two_le_p₁
+  obtain ⟨h2, h2'⟩ := DifferentialGeometry.Analysis.pi_div_pos_le_half σ.p₂ σ.two_le_p₂
+  obtain ⟨h3, h3'⟩ := DifferentialGeometry.Analysis.pi_div_pos_le_half σ.p₃ σ.two_le_p₃
   change 0 < σ.θ₁ at h1
   change σ.θ₁ ≤ Real.pi / 2 at h1'
   change 0 < σ.θ₂ at h2

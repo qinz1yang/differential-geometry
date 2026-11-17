@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PresentedStaticCapHistory
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapCoordinates
 public import DifferentialGeometry.Topology.Manifold.ImmersionInterior
+public import DifferentialGeometry.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -18,20 +19,6 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
-
-theorem range_mem_nhds_of_isLocalDiffeomorphAt
-    {E F H H' M N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H] [TopologicalSpace H']
-    {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
-    [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace H' N]
-    {f : M → N} {x : M} (h : IsLocalDiffeomorphAt I J ∞ f x) :
-    Set.range f ∈ 𝓝 (f x) := by
-  have hloc : IsLocalDiffeomorphOn I J ∞ f {x} := by
-    intro y
-    simpa [Set.mem_singleton_iff.mp y.2] using h
-  have hnhds := (IsLocalDiffeomorphOn.isLocalHomeomorphOn hloc).map_nhds_eq (Set.mem_singleton x)
-  rw [← hnhds]
-  exact Filter.range_mem_map
 
 theorem exists_removedBand_near_boundarySphere {M : Type*} [TopologicalSpace M]
     (T : TubeSystem M) (b : T.Boundary) (y : Sphere 2) {U : Set M}
@@ -115,7 +102,7 @@ theorem window_ne_of_regularCrossing_of_radial
   have hloc :=
     DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_isInteriorPoint_of_isImmersion
       E.old_induced.isImmersion hw rfl
-  have hnhds := range_mem_nhds_of_isLocalDiffeomorphAt hloc
+  have hnhds := DifferentialGeometry.Geometry.Manifold.range_mem_nhds_of_isLocalDiffeomorphAt hloc
   have hpt : (w.1.1 : P.Carrier) = E.transition.trace.tubes.boundarySphere b.1 y := by
     rw [← hwy]
     rfl

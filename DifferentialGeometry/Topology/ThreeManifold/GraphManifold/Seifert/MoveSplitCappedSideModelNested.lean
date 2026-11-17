@@ -9,6 +9,8 @@ public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.SimpleRing.Principal
 public import Mathlib.RingTheory.TotallySplit
+public import DifferentialGeometry.Analysis.LinearAlgebra.PlanarLinearMap
+public import DifferentialGeometry.Geometry.Manifold.LocalDiffeomorph
 public import Mathlib.Algebra.AddConstMap.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Biproducts
 public import Mathlib.Algebra.Category.ModuleCat.Products
@@ -356,20 +358,6 @@ section LocalDiffeo
 
 open DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening
 
-theorem isLocalDiffeomorphAt_of_comp_left {E F G H H' H'' M N P : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [NormedAddCommGroup G] [NormedSpace ℝ G] [TopologicalSpace H] [TopologicalSpace H']
-    [TopologicalSpace H''] [TopologicalSpace M] [TopologicalSpace N] [TopologicalSpace P]
-    [ChartedSpace H M] [ChartedSpace H' N] [ChartedSpace H'' P]
-    {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'} {K : ModelWithCorners ℝ G H''}
-    {f : M → N} {g : N → P} {x : M} (hf : IsLocalDiffeomorphAt I J ∞ f x)
-    (hgf : IsLocalDiffeomorphAt I K ∞ (g ∘ f) x) : IsLocalDiffeomorphAt J K ∞ g (f x) := by
-  have h := hf.localInverse_isLocalDiffeomorphAt.comp (P := P) (K := K) (n := ∞)
-    (hf.localInverse_left_inv hf.localInverse_mem_target ▸ hgf)
-  refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ h
-  filter_upwards [hf.localInverse.open_source.mem_nhds hf.localInverse_mem_source] with y hy
-  simp only [Function.comp_apply, hf.localInverse_right_inv hy]
-
 theorem hasDerivAt_coe_cexp (t : ℝ) :
     HasDerivAt (fun s : ℝ => (cexp s : ℂ)) (2 * Real.pi * Complex.I * (cexp t : ℂ)) t := by
   have he : (fun s : ℝ => (cexp s : ℂ)) =
@@ -387,40 +375,6 @@ theorem hasDerivAt_coe_cexp (t : ℝ) :
   push_cast
   ring
 
-theorem injective_of_im_ne {A B : ℂ} (hA : A ≠ 0) (h : (starRingEnd ℂ A * B).im ≠ 0) :
-    Injective ((ContinuousLinearMap.fst ℝ ℝ ℝ).smulRight A +
-      (ContinuousLinearMap.snd ℝ ℝ ℝ).smulRight B) := by
-  have H : ∀ x y : ℝ, x • A + y • B = 0 → x = 0 ∧ y = 0 := by
-    intro x y hxy
-    have e : starRingEnd ℂ A * (x • A + y • B) = 0 := by rw [hxy, mul_zero]
-    have hi := congrArg Complex.im e
-    have hexp : starRingEnd ℂ A * (x • A + y • B) =
-        (x * Complex.normSq A : ℝ) + (y : ℂ) * (starRingEnd ℂ A * B) := by
-      rw [Complex.real_smul, Complex.real_smul, mul_add]
-      push_cast
-      rw [Complex.normSq_eq_conj_mul_self]
-      ring
-    rw [hexp] at hi
-    simp only [Complex.add_im, Complex.ofReal_im, Complex.mul_im, Complex.ofReal_re, zero_mul,
-      add_zero, zero_add, Complex.zero_im] at hi
-    have hy : y = 0 := by
-      rcases mul_eq_zero.mp hi with h0 | h0
-      · exact h0
-      · exact absurd (by rw [Complex.mul_im]; exact h0) h
-    rw [hy, zero_smul, add_zero] at hxy
-    refine ⟨?_, hy⟩
-    rcases smul_eq_zero.mp hxy with h0 | h0
-    · exact h0
-    · exact absurd h0 hA
-  intro p q hpq
-  have h0 : ((ContinuousLinearMap.fst ℝ ℝ ℝ).smulRight A +
-      (ContinuousLinearMap.snd ℝ ℝ ℝ).smulRight B) (p - q) = 0 := by
-    rw [map_sub, hpq, sub_self]
-  simp only [add_apply, ContinuousLinearMap.smulRight_apply,
-    ContinuousLinearMap.coe_fst', ContinuousLinearMap.coe_snd'] at h0
-  obtain ⟨h1, h2⟩ := H _ _ h0
-  exact Prod.ext (sub_eq_zero.mp h1) (sub_eq_zero.mp h2)
-
 theorem im_conj_mul_aux (R : ℝ) (w c' : ℂ) (r' : ℝ) (hw : starRingEnd ℂ w * w = 1) :
     (starRingEnd ℂ ((R : ℂ) * (2 * Real.pi * Complex.I * w)) * (c' + (r' : ℂ) * w)).im =
       -(2 * Real.pi * R) * ((starRingEnd ℂ w * c').re + r') := by
@@ -431,80 +385,6 @@ theorem im_conj_mul_aux (R : ℝ) (w c' : ℂ) (r' : ℝ) (hw : starRingEnd ℂ 
     linear_combination (-(2 * (Real.pi : ℂ) * R) * Complex.I * r') * hw
   rw [e]
   simp [Complex.mul_im, Complex.mul_re]
-
-theorem isLocalDiffeomorphAt_circleFamily {c : ℝ → ℂ} {r : ℝ → ℝ} {O : Set ℝ} (hO : IsOpen O)
-    (hc : ContDiffOn ℝ ∞ c O) (hr : ContDiffOn ℝ ∞ r O) {v : Circle} {ρ : ℝ} (hρ : ρ ∈ O)
-    {c' : ℂ} {r' : ℝ} (hc' : HasDerivAt c c' ρ) (hr' : HasDerivAt r r' ρ) (hr0 : 0 < r ρ)
-    (hd : ‖c'‖ < -r') :
-    IsLocalDiffeomorphAt ((𝓡 1).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℂ) ∞
-      (fun q : Circle × ℝ => c q.2 + (r q.2 : ℂ) * (q.1 : ℂ)) (v, ρ) := by
-  obtain ⟨t, rfl⟩ := cexp_surjective v
-  set F : ℝ × ℝ → ℂ := fun p => c p.2 + (r p.2 : ℂ) * (cexp p.1 : ℂ) with hF
-  have hE : IsLocalDiffeomorphAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) ((𝓡 1).prod 𝓘(ℝ, ℝ)) ∞
-      (Prod.map cexp id) (t, ρ) :=
-    (isLocalDiffeomorph_cexp t).prodMap ((Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞).isLocalDiffeomorph ρ)
-  set A : ℂ := (r ρ : ℂ) * (2 * Real.pi * Complex.I * (cexp t : ℂ)) with hA
-  set B : ℂ := c' + (r' : ℂ) * (cexp t : ℂ) with hB
-  have hderiv : HasFDerivAt F ((ContinuousLinearMap.fst ℝ ℝ ℝ).smulRight A +
-      (ContinuousLinearMap.snd ℝ ℝ ℝ).smulRight B) (t, ρ) := by
-    have h1 : HasFDerivAt (fun p : ℝ × ℝ => c p.2)
-        ((ContinuousLinearMap.snd ℝ ℝ ℝ).smulRight c') (t, ρ) := by
-      exact (hc'.hasFDerivAt.comp (f := (Prod.snd : ℝ × ℝ → ℝ)) (t, ρ)
-        hasFDerivAt_snd).congr_fderiv (ContinuousLinearMap.ext fun p => rfl)
-    have h2 : HasFDerivAt (fun p : ℝ × ℝ => (r p.2 : ℂ))
-        ((ContinuousLinearMap.snd ℝ ℝ ℝ).smulRight (r' : ℂ)) (t, ρ) := by
-      exact ((hr'.ofReal_comp).hasFDerivAt.comp (f := (Prod.snd : ℝ × ℝ → ℝ)) (t, ρ)
-        hasFDerivAt_snd).congr_fderiv (ContinuousLinearMap.ext fun p => rfl)
-    have h3 : HasFDerivAt (fun p : ℝ × ℝ => (cexp p.1 : ℂ))
-        ((ContinuousLinearMap.fst ℝ ℝ ℝ).smulRight (2 * Real.pi * Complex.I * (cexp t : ℂ)))
-        (t, ρ) := by
-      exact ((hasDerivAt_coe_cexp t).hasFDerivAt.comp (f := (Prod.fst : ℝ × ℝ → ℝ)) (t, ρ)
-        hasFDerivAt_fst).congr_fderiv (ContinuousLinearMap.ext fun p => rfl)
-    have h4 := h1.add (h2.mul h3)
-    refine h4.congr_fderiv ?_
-    apply ContinuousLinearMap.ext
-    intro p
-    simp only [add_apply, smul_apply,
-      ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.coe_fst',
-      ContinuousLinearMap.coe_snd', smul_eq_mul, Complex.real_smul, hA, hB, mul_add]
-    ac_rfl
-  have hsmooth : ContDiffOn ℝ ∞ F (univ ×ˢ O) := by
-    have hcexp : ContDiff ℝ ∞ (fun s : ℝ => (cexp s : ℂ)) :=
-      contMDiff_iff_contDiff.mp (contMDiff_circle_coe.comp contMDiff_cexp)
-    refine (hc.comp contDiffOn_snd (fun p hp => hp.2)).add
-      (((Complex.ofRealCLM.contDiff.comp_contDiffOn (hr.comp contDiffOn_snd
-        (fun p hp => hp.2)))).mul (hcexp.comp contDiff_fst).contDiffOn)
-  have hFl : IsLocalDiffeomorphAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℂ) ∞ F (t, ρ) := by
-    rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod]
-    refine isLocalDiffeomorphAt_of_injective_mfderiv hsmooth.contMDiffOn
-      (isOpen_univ.prod hO) ⟨mem_univ _, hρ⟩ (by simp) ?_
-    rw [mfderiv_eq_fderiv, hderiv.fderiv]
-    refine injective_of_im_ne ?_ ?_
-    · rw [hA]
-      refine mul_ne_zero (Complex.ofReal_ne_zero.mpr hr0.ne') (mul_ne_zero (mul_ne_zero
-        (mul_ne_zero two_ne_zero (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero)) Complex.I_ne_zero)
-        (Circle.coe_ne_zero _))
-    · have hu : starRingEnd ℂ (cexp t : ℂ) * (cexp t : ℂ) = 1 := by
-        rw [← Complex.normSq_eq_conj_mul_self, Complex.normSq_eq_norm_sq, Circle.norm_coe]
-        simp
-      have hval := im_conj_mul_aux (r ρ) (cexp t : ℂ) c' r' hu
-      rw [← hA, ← hB] at hval
-      rw [hval]
-      have hre : (starRingEnd ℂ (cexp t : ℂ) * c').re ≤ ‖c'‖ := by
-        refine (Complex.re_le_norm _).trans ?_
-        rw [norm_mul, Complex.norm_conj, Circle.norm_coe, one_mul]
-      have : (starRingEnd ℂ (cexp t : ℂ) * c').re + r' < 0 := by
-        calc
-          _ = r' + (starRingEnd ℂ (cexp t : ℂ) * c').re := add_comm _ _
-          _ < r' + -r' := add_lt_add_right (hre.trans_lt hd) r'
-          _ = 0 := add_neg_cancel r'
-      have h2 : 0 < 2 * Real.pi * r ρ := mul_pos (mul_pos zero_lt_two Real.pi_pos) hr0
-      exact mul_ne_zero (neg_ne_zero.mpr h2.ne') this.ne
-  have hcomp : (fun q : Circle × ℝ => c q.2 + (r q.2 : ℂ) * (q.1 : ℂ)) ∘ Prod.map cexp id = F := by
-    funext p
-    rfl
-  have := isLocalDiffeomorphAt_of_comp_left hE (hcomp ▸ hFl)
-  exact this
 
 theorem contDiffAt_blaschkeVal {a : ℝ} {z : ℂ} (h : 1 + (a : ℂ) * z ≠ 0) :
     ContDiffAt ℝ ∞ (fun q : ℝ × ℂ => blaschkeVal q.1 q.2) (a, z) := by
@@ -581,7 +461,7 @@ theorem isLocalDiffeomorphAt_nestedPoint {O : Set ℝ} (hO : IsOpen O)
     IsLocalDiffeomorphAt ((𝓡 1).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℂ) ∞ (nestedPoint c r μ a) (u, ρ) := by
   have h1 := (cylTwist μ a hO hμ ha ha1).isLocalDiffeomorphAt _ _ ∞
     (show (u, ρ) ∈ (cylTwist μ a hO hμ ha ha1).source from ⟨mem_univ _, hρ⟩)
-  have h2 := isLocalDiffeomorphAt_circleFamily (v := μ ρ * blaschke (a ρ) u) hO hc hr hρ hc' hr'
+  have h2 := DifferentialGeometry.isLocalDiffeomorphAt_circle_family (v := μ ρ * blaschke (a ρ) u) hO hc hr hρ hc' hr'
     hr0 hd
   exact h1.comp _ _ h2
 

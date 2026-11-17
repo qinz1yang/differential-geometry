@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorb
+public import DifferentialGeometry.Geometry.Torus.DehnFilling
+public import DifferentialGeometry.Topology.Manifold.OrientationMap
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Int.Defs
@@ -54,8 +56,6 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace Merge
-
-theorem isPrimitive_one_left (q : ℤ) : IsPrimitive (1, q) := Int.gcd_one_left q
 
 def sectionSlope (q : ℤ) : PrimitiveSlope := PrimitiveSlope.mk (1, q) (isPrimitive_one_left q)
 
@@ -410,14 +410,6 @@ theorem twistPD_source {C : CompactCarrier.{u}}
   rw [hc, Set.univ_inter]
   rfl
 
-theorem orientation_map_trans_symm {A B D : Type*} [AddCommGroup A] [Module ℝ A]
-    [AddCommGroup B] [Module ℝ B] [AddCommGroup D] [Module ℝ D] {m : ℕ} (e : A ≃ₗ[ℝ] B)
-    (f : B ≃ₗ[ℝ] D) (o : Orientation ℝ D (Fin m)) :
-    Orientation.map (Fin m) (e.trans f).symm o =
-      Orientation.map (Fin m) e.symm (Orientation.map (Fin m) f.symm o) := by
-  induction o using Module.Ray.ind with
-  | h v hv => rfl
-
 theorem reverses_twist {C : CompactCarrier.{u}} {l r : Torus × EuclideanHalfSpace 1 → C.Carrier}
     (σ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
     (hl : ∀ t, MDifferentiableAt halfCollarModel C.model l (t, halfZero))
@@ -436,8 +428,8 @@ theorem reverses_twist {C : CompactCarrier.{u}} {l r : Torus × EuclideanHalfSpa
   · change R (D v) = mfderiv halfCollarModel C.model (r ∘ twistCollar σ) (t, halfZero) v
     rw [mfderiv_comp (t, halfZero) (hr (σ t)) hG]
     exact hR (D v)
-  · refine (orientation_map_trans_symm D L _).trans ?_
-    refine Eq.trans ?_ (congrArg Neg.neg (orientation_map_trans_symm D R _).symm)
+  · refine (DifferentialGeometry.Topology.Manifold.orientation_map_trans_symm D L _).trans ?_
+    refine Eq.trans ?_ (congrArg Neg.neg (DifferentialGeometry.Topology.Manifold.orientation_map_trans_symm D R _).symm)
     refine (congrArg (Orientation.map (Fin 3) D.symm) ho).trans ?_
     exact Orientation.map_neg _ _
 

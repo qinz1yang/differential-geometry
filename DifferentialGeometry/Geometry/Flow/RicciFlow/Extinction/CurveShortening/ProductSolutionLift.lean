@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductSolutionReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.WindowGluing
+public import DifferentialGeometry.Topology.Manifold.HalfClosedInterval
 
 @[expose] public section
 
@@ -63,7 +64,7 @@ theorem product_solution_lift_of_coverCurve
       (fun t => quotientProductMetric A (g t) lambda hlambda) J) :
     ĉ.IsSolutionOn g lambda J ∧ ∀ z t, t ∈ J → ĉ.map z t = c z t := by
   have huniq : ∀ t ∈ J, UniqueMDiffWithinAt 𝓘(ℝ, ℝ) J t :=
-    fun t ht => uniqueMDiffWithinAt_of_mem_Ico_or_Icc hsu hJ ht
+    fun t ht => DifferentialGeometry.Topology.Manifold.uniqueMDiffWithinAt_of_mem_Ico_or_Icc hsu hJ ht
   refine ⟨?_, hmap⟩
   let := A.charts
   let := A.smoothManifold

@@ -4,10 +4,16 @@ public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.Topology.Compactification.OnePoint.ProjectiveLine
 public import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGroup
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
+public import DifferentialGeometry.Topology.FundamentalGroup.CirclePowerDegree
+public import DifferentialGeometry.Topology.FundamentalGroup.TorusHomeomorphMatrixCoherence
+public import DifferentialGeometry.Topology.FundamentalGroup.TorusSlope
+public import Mathlib.Topology.Algebra.Group.Basic
+public import Mathlib.Topology.ContinuousMap.Algebra
 
 @[expose] public section
 
 noncomputable section
+open Multiplicative
 open DifferentialGeometry.Topology
 open scoped Manifold ContDiff
 
@@ -18,6 +24,19 @@ abbrev torusBase : Torus := (1, 1)
 def torusCoordinates : FundamentalGroup Torus torusBase ≃* Multiplicative (Fin 2 → ℤ) :=
   DifferentialGeometry.Topology.torusFundamentalGroup.trans ((MulEquiv.prodMultiplicative ℤ ℤ).symm.trans
     (AddEquiv.toMultiplicative (LinearEquiv.finTwoArrow ℤ ℤ).toAddEquiv.symm))
+
+theorem toAdd_torusCoordinates_eq (g : FundamentalGroup Torus torusBase) :
+    toAdd (torusCoordinates g) =
+      ![toAdd (DifferentialGeometry.Topology.torusFundamentalGroup g).1,
+        toAdd (DifferentialGeometry.Topology.torusFundamentalGroup g).2] :=
+  rfl
+
+theorem toAdd_torusCoordinates_slope (v : Fin 2 → ℤ) (a : FundamentalGroup Circle 1) :
+    toAdd (torusCoordinates (FundamentalGroup.mapOfEq (Circle.slopeContinuousMap v)
+      (Circle.slopeContinuousMap_one v) a)) = toAdd (fundamentalGroupCircleEquivInt a) • v := by
+  rw [toAdd_torusCoordinates_eq, DifferentialGeometry.Topology.torusFundamentalGroup_map_slope]
+  ext i
+  fin_cases i <;> simp [mul_comm]
 
 theorem torus_mul_comm (a b : FundamentalGroup Torus torusBase) : a * b = b * a :=
   torusCoordinates.injective (by rw [map_mul, map_mul, mul_comm])
@@ -65,6 +84,10 @@ theorem torusAut_eq (f : C(Torus, Torus)) (γ : Path torusBase (f torusBase)) :
     torusAut f = DifferentialGeometry.Topology.markedMap f torusBase γ :=
   markedMap_torus_eq f _ γ
 
+theorem torusAut_eq_mapOfEq (f : C(Torus, Torus)) (h : f torusBase = torusBase) :
+    torusAut f = FundamentalGroup.mapOfEq f h := by
+  rw [torusAut_eq f ((Path.refl torusBase).cast rfl h), markedMap_refl_cast_eq_mapOfEq]
+
 theorem torusAut_comp (f g : C(Torus, Torus)) :
     torusAut (g.comp f) = (torusAut g).comp (torusAut f) := by
   rw [torusAut_eq (g.comp f) ((PathConnectedSpace.somePath torusBase (g torusBase)).trans
@@ -92,9 +115,25 @@ theorem torusMapMatrix_id : torusMapMatrix (ContinuousMap.id Torus) = 1 := by
   rw [torusMapMatrix, torusAut_id, ← LinearMap.toMatrix'_id]
   exact congrArg _ (LinearMap.ext fun v => by simp [coordinateLinear])
 
+theorem torusMapMatrix_eq_torusHomeomorphMatrix (e : Torus ≃ₜ Torus) :
+    torusMapMatrix (e : C(Torus, Torus)) = (DifferentialGeometry.Topology.torusHomeomorphMatrix e).val := by
+  refine Matrix.ext_iff_mulVec.2 fun v => ?_
+  obtain ⟨g, rfl⟩ : ∃ g, toAdd (torusCoordinates g) = v := ⟨torusCoordinates.symm (ofAdd v), by simp⟩
+  rw [show (torusMapMatrix (e : C(Torus, Torus))).mulVec (toAdd (torusCoordinates g)) =
+      toAdd (torusCoordinates (torusAut (e : C(Torus, Torus)) g)) by
+    rw [torusMapMatrix, LinearMap.toMatrix'_mulVec]
+    simp [coordinateLinear],
+    torusAut_eq _ (PathConnectedSpace.somePath torusBase (e torusBase)),
+    toAdd_torusCoordinates_eq, toAdd_torusCoordinates_eq,
+    DifferentialGeometry.Topology.torusHomeomorphMatrix_mulVec]
+
 def torusMatrix (φ : Torus ≃ₘ⟮(𝓡 1).prod (𝓡 1), (𝓡 1).prod (𝓡 1)⟯ Torus) :
     Matrix (Fin 2) (Fin 2) ℤ :=
   torusMapMatrix ⟨φ, φ.continuous⟩
+
+theorem torusMatrix_eq_torusHomeomorphMatrix (φ : Torus ≃ₘ⟮(𝓡 1).prod (𝓡 1), (𝓡 1).prod (𝓡 1)⟯ Torus) :
+    torusMatrix φ = (DifferentialGeometry.Topology.torusHomeomorphMatrix φ.toHomeomorph).val :=
+  torusMapMatrix_eq_torusHomeomorphMatrix φ.toHomeomorph
 
 theorem torusMatrix_trans (φ ψ : Torus ≃ₘ⟮(𝓡 1).prod (𝓡 1), (𝓡 1).prod (𝓡 1)⟯ Torus) :
     torusMatrix (φ.trans ψ) = torusMatrix ψ * torusMatrix φ :=
@@ -108,6 +147,10 @@ def torusUnit (φ : Torus ≃ₘ⟮(𝓡 1).prod (𝓡 1), (𝓡 1).prod (𝓡 1
     by rw [← torusMatrix_trans, Diffeomorph.symm_trans_self, torusMatrix_refl],
     by rw [← torusMatrix_trans, Diffeomorph.self_trans_symm, torusMatrix_refl]⟩
 
+theorem torusUnit_eq_torusHomeomorphMatrix (φ : Torus ≃ₘ⟮(𝓡 1).prod (𝓡 1), (𝓡 1).prod (𝓡 1)⟯ Torus) :
+    torusUnit φ = DifferentialGeometry.Topology.torusHomeomorphMatrix φ.toHomeomorph :=
+  Units.ext (torusMatrix_eq_torusHomeomorphMatrix φ)
+
 namespace ElementaryPresentation
 
 theorem torusUnit_symm (φ : Torus ≃ₘ⟮(𝓡 1).prod (𝓡 1), (𝓡 1).prod (𝓡 1)⟯ Torus) :
@@ -117,6 +160,8 @@ theorem torusUnit_symm (φ : Torus ≃ₘ⟮(𝓡 1).prod (𝓡 1), (𝓡 1).pro
 end ElementaryPresentation
 
 def IsPrimitive (v : ℤ × ℤ) : Prop := Int.gcd v.1 v.2 = 1
+
+theorem isPrimitive_one_left (q : ℤ) : IsPrimitive (1, q) := Int.gcd_one_left q
 
 instance : DecidablePred IsPrimitive := fun v => inferInstanceAs (Decidable (Int.gcd v.1 v.2 = 1))
 
@@ -192,6 +237,7 @@ end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace DifferentialGeometry.Geometry
 
+open Multiplicative
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff
@@ -206,3 +252,11 @@ theorem primitiveFillingCorrection_preserves_meridian
   exact inv_smul_smul (torusUnit φ') meridianSlope
 
 end DifferentialGeometry.Geometry
+
+namespace DifferentialGeometry.Topology
+
+theorem circlePowerMap_eq_zpow (k : ℤ) : circlePowerMap k = ContinuousMap.id Circle ^ k := by
+  ext z
+  simp [circlePowerMap]
+
+end DifferentialGeometry.Topology

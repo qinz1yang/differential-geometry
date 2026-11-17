@@ -6,6 +6,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SolidTo
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SolidTorusMeridian
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClassicalInputs
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsDegrees
+public import DifferentialGeometry.Geometry.Torus.DehnFilling
 
 @[expose] public section
 
@@ -20,10 +21,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section CircleDegree
 
-theorem circlePowerMap_eq_zpow (k : ℤ) : circlePowerMap k = ContinuousMap.id Circle ^ k := by
-  ext z
-  simp [circlePowerMap]
-
 def circleDegreeHom : C(Circle, Circle) →* Multiplicative ℤ :=
   MonoidHom.mk' (fun u => ofAdd (circleDegree u)) fun u v => by rw [circleDegree_mul, ofAdd_add]
 
@@ -33,33 +30,11 @@ theorem circleDegree_zpow (u : C(Circle, Circle)) (k : ℤ) :
   simpa [circleDegreeHom, toAdd_zpow, smul_eq_mul] using h
 
 theorem circleDegree_circlePowerMap (k : ℤ) : circleDegree (circlePowerMap k) = k := by
-  rw [circlePowerMap_eq_zpow, circleDegree_zpow, circleDegree_id, mul_one]
+  rw [DifferentialGeometry.Topology.circlePowerMap_eq_zpow, circleDegree_zpow, circleDegree_id, mul_one]
 
 end CircleDegree
 
 section TorusMatrix
-
-theorem toAdd_torusCoordinates_eq (g : FundamentalGroup Torus torusBase) :
-    toAdd (torusCoordinates g) =
-      ![toAdd (DifferentialGeometry.Topology.torusFundamentalGroup g).1,
-        toAdd (DifferentialGeometry.Topology.torusFundamentalGroup g).2] :=
-  rfl
-
-theorem torusMapMatrix_eq_torusHomeomorphMatrix (e : Torus ≃ₜ Torus) :
-    torusMapMatrix (e : C(Torus, Torus)) = (DifferentialGeometry.Topology.torusHomeomorphMatrix e).val := by
-  refine Matrix.ext_iff_mulVec.2 fun v => ?_
-  obtain ⟨g, rfl⟩ := exists_toAdd_torusCoordinates v
-  rw [torusMapMatrix_mulVec, torusAut_eq _ (PathConnectedSpace.somePath torusBase (e torusBase)),
-    toAdd_torusCoordinates_eq, toAdd_torusCoordinates_eq,
-    DifferentialGeometry.Topology.torusHomeomorphMatrix_mulVec]
-
-theorem torusMatrix_eq_torusHomeomorphMatrix (φ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :
-    torusMatrix φ = (DifferentialGeometry.Topology.torusHomeomorphMatrix φ.toHomeomorph).val :=
-  torusMapMatrix_eq_torusHomeomorphMatrix φ.toHomeomorph
-
-theorem torusUnit_eq_torusHomeomorphMatrix (φ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :
-    torusUnit φ = DifferentialGeometry.Topology.torusHomeomorphMatrix φ.toHomeomorph :=
-  Units.ext (torusMatrix_eq_torusHomeomorphMatrix φ)
 
 theorem linearTorusDiffeomorph_eq_matrixDiffeomorph (A : GL (Fin 2) ℤ) :
     linearTorusDiffeomorph A = Circle.matrixDiffeomorph A :=
@@ -83,10 +58,6 @@ theorem surjective_torusUnit : Function.Surjective torusUnit :=
 end TorusMatrix
 
 section MarkedMaps
-
-theorem torusAut_eq_mapOfEq (f : C(Torus, Torus)) (h : f torusBase = torusBase) :
-    torusAut f = FundamentalGroup.mapOfEq f h := by
-  rw [torusAut_eq f ((Path.refl torusBase).cast rfl h), markedMap_refl_cast_eq_mapOfEq]
 
 theorem torusMapMatrix_matrixContinuousMap (A : Matrix (Fin 2) (Fin 2) ℤ) :
     torusMapMatrix (Circle.matrixContinuousMap A) = A := by
@@ -213,13 +184,6 @@ theorem linearTorusDiffeomorph_image_slopeSet (A : GL (Fin 2) ℤ) (s : Primitiv
       Circle.slopeSet (primitiveSlopeEquiv (A • s)) := by
   rw [linearTorusDiffeomorph_eq_matrixDiffeomorph, Circle.matrixDiffeomorph_image_slopeSet,
     primitiveSlopeEquiv_smul]
-
-theorem toAdd_torusCoordinates_slope (v : Fin 2 → ℤ) (a : FundamentalGroup Circle 1) :
-    toAdd (torusCoordinates (FundamentalGroup.mapOfEq (Circle.slopeContinuousMap v)
-      (Circle.slopeContinuousMap_one v) a)) = toAdd (fundamentalGroupCircleEquivInt a) • v := by
-  rw [toAdd_torusCoordinates_eq, DifferentialGeometry.Topology.torusFundamentalGroup_map_slope]
-  ext i
-  fin_cases i <;> simp [mul_comm]
 
 end Slopes
 

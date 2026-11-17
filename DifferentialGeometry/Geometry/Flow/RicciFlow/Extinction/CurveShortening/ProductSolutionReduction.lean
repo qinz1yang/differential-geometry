@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.TangentCone.Real
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductCoveringDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductCurveSmoothLift
+public import DifferentialGeometry.Topology.Manifold.HalfClosedInterval
 
 @[expose] public section
 
@@ -18,15 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-theorem uniqueMDiffWithinAt_of_mem_Ico_or_Icc {s u t : ℝ} {J : Set ℝ} (hsu : s < u)
-    (hJ : J = Ico s u ∨ J = Icc s u) (ht : t ∈ J) :
-    UniqueMDiffWithinAt 𝓘(ℝ, ℝ) J t := by
-  have h : UniqueDiffWithinAt ℝ J t := by
-    rcases hJ with rfl | rfl
-    · exact uniqueDiffOn_Ico s u t ht
-    · exact uniqueDiffOn_Icc hsu t ht
-  exact h.uniqueMDiffWithinAt
 
 namespace ProductCurve
 
@@ -92,7 +84,7 @@ theorem product_solution_iff_of_frontiers
   let := A.charts
   let := A.smoothManifold
   have huniq : ∀ t ∈ J, UniqueMDiffWithinAt 𝓘(ℝ, ℝ) J t :=
-    fun _ ht => uniqueMDiffWithinAt_of_mem_Ico_or_Icc hsu hJ ht
+    fun _ ht => DifferentialGeometry.Topology.Manifold.uniqueMDiffWithinAt_of_mem_Ico_or_Icc hsu hJ ht
   exact ⟨c.map_isSolutionOn_of_frontiers A g lambda hlambda hU huniq,
     c.isSolutionOn_of_map_isSolutionOn_of_coverSmoothLift A g lambda hlambda
       hyc hU huniq⟩

@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductCurveFieldRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductSolutionLift
+public import DifferentialGeometry.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.HalfClosedInterval
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Int.Defs
@@ -59,7 +61,7 @@ private theorem exists_contDiffWithinAt_addCircle_lift {U : Set (ℝ × ℝ)} {q
   let r₀ : ℝ := ((AddCircle.equivIco (1 : ℝ) 0 (f q) : Ico (0 : ℝ) (0 + 1)) : ℝ)
   have hr₀ : (r₀ : AddCircle (1 : ℝ)) = f q :=
     AddCircle.coe_equivIco (p := (1 : ℝ)) (a := (0 : ℝ))
-  obtain ⟨Φ, hqΦ, hΦ⟩ := isLocalDiffeomorphAt_addCircle_coe r₀
+  obtain ⟨Φ, hqΦ, hΦ⟩ := DifferentialGeometry.isLocalDiffeomorphAt_addCircle_coe r₀
   have hΦq : Φ (r₀) = f q := (hΦ hqΦ).symm.trans hr₀
   have hfq : f q ∈ Φ.target := by
     rw [← hΦq]
@@ -95,7 +97,7 @@ theorem product_solution_iff [T2Space M] [I.Boundaryless]
   let := A.charts
   let := A.smoothManifold
   have huniq : ∀ t ∈ J, UniqueMDiffWithinAt 𝓘(ℝ, ℝ) J t :=
-    fun _ ht => uniqueMDiffWithinAt_of_mem_Ico_or_Icc hsu hJ ht
+    fun _ ht => DifferentialGeometry.Topology.Manifold.uniqueMDiffWithinAt_of_mem_Ico_or_Icc hsu hJ ht
   constructor
   · intro hc
     exact c.map_isSolutionOn_of_interval_of_isSolutionOn A g lambda hlambda hsu hJ hc
@@ -235,7 +237,7 @@ theorem product_solution_lift [T2Space M] [I.Boundaryless]
     CurveMap.isSolutionOn_congr (I := I.prod 𝓘(ℝ, ℝ)) (M := M × Surgery.Topology.Circle)
       (fun x t ht => hmap_eq _ _ ht) hc
   have huniq : ∀ t ∈ J, UniqueMDiffWithinAt 𝓘(ℝ, ℝ) J t :=
-    fun _ ht => uniqueMDiffWithinAt_of_mem_Ico_or_Icc hsu hJ ht
+    fun _ ht => DifferentialGeometry.Topology.Manifold.uniqueMDiffWithinAt_of_mem_Ico_or_Icc hsu hJ ht
   exact ⟨ĉ, ĉ.isSolutionOn_of_map_isSolutionOn_of_coverSmoothLift A g lambda hlambda
     hyc hU huniq hm, hmap_eq⟩
 

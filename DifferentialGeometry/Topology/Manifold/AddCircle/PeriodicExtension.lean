@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
 public import DifferentialGeometry.Topology.Manifold.IntervalExtension
+public import DifferentialGeometry.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 
@@ -51,3 +52,18 @@ theorem exists_contMDiff_extension_of_periodic
   exact ite_eq_left ht
 
 end AddCircle
+
+namespace DifferentialGeometry.Topology
+
+theorem contDiffOn_of_contMDiffOn_addCircle_lift {U : Set (ℝ × ℝ)}
+    {f : ℝ × ℝ → AddCircle (1 : ℝ)} {y : ℝ × ℝ → ℝ}
+    (hf : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ) ∞ f U)
+    (hy : ∀ p, (y p : AddCircle (1 : ℝ)) = f p)
+    (hyc : ContinuousOn y U) : ContDiffOn ℝ ∞ y U := by
+  refine (contMDiffOn_of_contMDiffOn_comp_isLocalDiffeomorph
+    (p := fun s : ℝ => (s : AddCircle (1 : ℝ))) (s := y) (U := U)
+    (fun t => isLocalDiffeomorphAt_addCircle_coe t) hyc ?_).contDiffOn
+  show ContMDiffOn 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ) ∞ (fun p => (y p : AddCircle (1 : ℝ))) U
+  simpa only [hy] using hf
+
+end DifferentialGeometry.Topology

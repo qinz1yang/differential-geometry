@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Geometry.Manifold.Instances.Icc
+public import Mathlib.Analysis.Calculus.TangentCone.Real
 public import DifferentialGeometry.Topology.Handle.Manifold
 
 @[expose] public section
@@ -99,5 +100,15 @@ theorem isSmoothEmbedding_halfClosedInterval_inclusion {a b : ℝ} (hab : a < b)
     rw [halfClosedInterval_extChartAt_apply hab] at heq0
     change -a + ((extChartAt (𝓡∂ 1) p).symm z).val = z 0
     linarith
+
+theorem uniqueMDiffWithinAt_of_mem_Ico_or_Icc {s u t : ℝ} {J : Set ℝ} (hsu : s < u)
+    (hJ : J = Ico s u ∨ J = Icc s u) (ht : t ∈ J) :
+    UniqueMDiffWithinAt 𝓘(ℝ, ℝ) J t := by
+  have h : UniqueDiffWithinAt ℝ J t := by
+    rcases hJ with rfl | rfl
+    · exact uniqueDiffOn_Ico s u t ht
+    · exact uniqueDiffOn_Icc hsu t ht
+  exact h.uniqueMDiffWithinAt
+
 
 end DifferentialGeometry.Topology.Manifold

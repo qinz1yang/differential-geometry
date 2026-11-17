@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitStage
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationMoves
+public import DifferentialGeometry.Topology.Manifold.OrientationMap
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -278,29 +279,6 @@ private theorem cutMap_orientedAt {W : CompactCarrier.{u}} (G : TorusPresentatio
     G.cutMap G.quotient_smooth x]
   exact hL v
 
-theorem orientedAt_comp {E H E' H' E'' H'' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace H] [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
-    [NormedAddCommGroup E''] [NormedSpace ℝ E''] [TopologicalSpace H'']
-    {I : ModelWithCorners ℝ E H} {I' : ModelWithCorners ℝ E' H'}
-    {I'' : ModelWithCorners ℝ E'' H''} {A B C : Type*} [TopologicalSpace A] [ChartedSpace H A]
-    [TopologicalSpace B] [ChartedSpace H' B] [TopologicalSpace C] [ChartedSpace H'' C]
-    {f : A → B} {g : B → C} {x : A} (hf : MDifferentiableAt I I' f x)
-    (hg : MDifferentiableAt I' I'' g (f x)) {oA : Orientation ℝ (TangentSpace I x) (Fin 3)}
-    {oB : Orientation ℝ (TangentSpace I' (f x)) (Fin 3)}
-    {oC : Orientation ℝ (TangentSpace I'' (g (f x))) (Fin 3)}
-    (Hf : ∃ L : TangentSpace I x ≃ₗ[ℝ] TangentSpace I' (f x),
-      (∀ v, L v = mfderiv I I' f x v) ∧ Orientation.map (Fin 3) L oA = oB)
-    (Hg : ∃ L : TangentSpace I' (f x) ≃ₗ[ℝ] TangentSpace I'' (g (f x)),
-      (∀ v, L v = mfderiv I' I'' g (f x) v) ∧ Orientation.map (Fin 3) L oB = oC) :
-    ∃ L : TangentSpace I x ≃ₗ[ℝ] TangentSpace I'' (g (f x)),
-      (∀ v, L v = mfderiv I I'' (g ∘ f) x v) ∧ Orientation.map (Fin 3) L oA = oC := by
-  obtain ⟨L₁, h₁, o₁⟩ := Hf
-  obtain ⟨L₂, h₂, o₂⟩ := Hg
-  refine ⟨L₁.trans L₂, fun v => ?_, ?_⟩
-  · rw [mfderiv_comp x hg hf, ContinuousLinearMap.comp_apply, ← h₁, ← h₂]
-    rfl
-  · rw [orientation_map_trans, o₁, o₂]
-
 theorem coreMap_orientedAt {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
     (K : SphericalCapping M N T) (y : T.core)
     (hint : letI := K.coreCharts; (𝓡∂ 3).IsInteriorPoint y) :
@@ -393,13 +371,13 @@ theorem frozenDiffeo_oriented (c : ConnectedComponents X.capped.Carrier)
       contMDiff_subtype_val)).mdifferentiableAt (by simp)
   · obtain ⟨hcore, hne⟩ := hC.piece k.1 k.2.1 k.2.2 x.val x.2
     have hint := SplitTube.isInteriorPoint_of_forall_ne X.capping ⟨_, hcore⟩ hne
-    exact orientedAt_comp
+    exact DifferentialGeometry.Topology.Manifold.orientedAt_comp
       ((σ.toTorus.quotient_smooth.comp contMDiff_subtype_val).mdifferentiableAt (by simp))
       ((SplitTube.isLocalDiffeomorphAt_coreMap X.capping ⟨_, hcore⟩ hint).mdifferentiableAt
         (by simp))
       (cutMap_orientedAt σ.toTorus _ x)
       (coreMap_orientedAt X.capping ⟨_, hcore⟩ hint)
-  · exact orientedAt_comp
+  · exact DifferentialGeometry.Topology.Manifold.orientedAt_comp
       (((capStage D hC c).toTorus.quotient_smooth.comp contMDiff_subtype_val).mdifferentiableAt
         (by simp))
       ((contMDiff_subtype_val (n := ∞)).mdifferentiableAt (by simp))

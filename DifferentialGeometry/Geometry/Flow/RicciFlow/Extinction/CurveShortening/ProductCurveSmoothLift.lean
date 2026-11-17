@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Normed.LinearMap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductCoveringMap
 public import DifferentialGeometry.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.AddCircle.PeriodicExtension
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -48,44 +49,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-theorem isLocalDiffeomorphAt_addCircle_coe (t : ℝ) :
-    IsLocalDiffeomorphAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞
-      (fun s : ℝ => (s : AddCircle (1 : ℝ))) t := by
-  have hinv : ∀ y ∈ (univ : Set ℝ),
-      (fderiv ℝ
-        (writtenInExtChartAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) y
-          (fun s : ℝ => (s : AddCircle (1 : ℝ))))
-        (extChartAt 𝓘(ℝ, ℝ) y y)).IsInvertible := by
-    intro y _
-    have hmd : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ)
-        (fun s : ℝ => (s : AddCircle (1 : ℝ))) y :=
-      AddCircle.contMDiff_coe.mdifferentiableAt (by decide : (∞ : ℕ∞ω) ≠ 0)
-    have hderiv : fderiv ℝ
-          (writtenInExtChartAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) y
-            (fun s : ℝ => (s : AddCircle (1 : ℝ))))
-          (extChartAt 𝓘(ℝ, ℝ) y y) =
-        mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s : ℝ => (s : AddCircle (1 : ℝ))) y := by
-      rw [hmd.mfderiv_abuse, ModelWithCorners.Boundaryless.range_eq_univ, fderivWithin_univ]
-    rw [hderiv]
-    exact ContinuousLinearMap.isInvertible_of_injective
-      (AddCircle.bijective_mfderiv_coe y).1
-  obtain ⟨Φ, htΦ, -, hEq⟩ :=
-    DifferentialGeometry.Coordinates.exists_partialDiffeomorph_of_contMDiffOn_infty
-      (I := 𝓘(ℝ, ℝ)) (J := 𝓘(ℝ, ℝ)) (M := ℝ) (N := AddCircle (1 : ℝ))
-      (x := t) isOpen_univ (mem_univ t) AddCircle.contMDiff_coe.contMDiffOn hinv
-  exact ⟨Φ, htΦ, hEq⟩
-
-theorem contDiffOn_of_contMDiffOn_addCircle_lift {U : Set (ℝ × ℝ)}
-    {f : ℝ × ℝ → AddCircle (1 : ℝ)} {y : ℝ × ℝ → ℝ}
-    (hf : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ) ∞ f U)
-    (hy : ∀ p, (y p : AddCircle (1 : ℝ)) = f p)
-    (hyc : ContinuousOn y U) : ContDiffOn ℝ ∞ y U := by
-  refine (contMDiffOn_of_contMDiffOn_comp_isLocalDiffeomorph
-    (p := fun s : ℝ => (s : AddCircle (1 : ℝ))) (s := y) (U := U)
-    (fun t => isLocalDiffeomorphAt_addCircle_coe t) hyc ?_).contDiffOn
-  show ContMDiffOn 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ) ∞ (fun p => (y p : AddCircle (1 : ℝ))) U
-  simpa only [hy] using hf
 
 omit [CompleteSpace E] in
 theorem contMDiff_fst_quotientProductAtlas (A : QuotientProductAtlas I M) [I.Boundaryless] :
@@ -168,7 +131,7 @@ theorem contDiffOn_height_of_map_smoothOn_of_continuousOn (A : QuotientProductAt
     ContDiffOn ℝ ∞ (fun p : ℝ × ℝ => c.y p.1 p.2) (univ ×ˢ J) := by
   let := A.charts
   let := A.smoothManifold
-  refine contDiffOn_of_contMDiffOn_addCircle_lift ?_ (fun p => c.lift_eq p.1 p.2) hyc
+  refine DifferentialGeometry.Topology.contDiffOn_of_contMDiffOn_addCircle_lift ?_ (fun p => c.lift_eq p.1 p.2) hyc
   refine ((contMDiff_snd_quotientProductAtlas (I := I) (M := M) A).comp_contMDiffOn hm).congr
     (fun p _ => ?_)
   rfl

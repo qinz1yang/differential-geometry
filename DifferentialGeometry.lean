@@ -2619,6 +2619,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.Orientation.Split
 public import DifferentialGeometry.Analysis.LinearAlgebra.OrientationReindex
 public import DifferentialGeometry.Analysis.LinearAlgebra.OrientedUnitLine
 public import DifferentialGeometry.Analysis.LinearAlgebra.PlanarBilinear
+public import DifferentialGeometry.Analysis.LinearAlgebra.PlanarLinearMap
 public import DifferentialGeometry.Analysis.LinearAlgebra.PositiveCovector
 public import DifferentialGeometry.Analysis.LinearAlgebra.PositivePlanarLinearMap
 public import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.GramFactorization
@@ -4727,6 +4728,7 @@ public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Angle
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.AngleEstimates
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.AngleTriangle
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.CosineInverseEstimate
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.HyperbolicEstimates
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.HyperbolicLogShift
@@ -24610,6 +24612,7 @@ public import DifferentialGeometry.Topology.Manifold.OrientationExhaustion
 public import DifferentialGeometry.Topology.Manifold.OrientationFrameDictionary
 public import DifferentialGeometry.Topology.Manifold.OrientationLimit
 public import DifferentialGeometry.Topology.Manifold.OrientationLinearVariation
+public import DifferentialGeometry.Topology.Manifold.OrientationMap
 public import DifferentialGeometry.Topology.Manifold.OrientationNormal
 public import DifferentialGeometry.Topology.Manifold.OrientationTransport
 public import DifferentialGeometry.Topology.Manifold.OrientationTransportVariation

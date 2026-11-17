@@ -4,6 +4,9 @@ public import DifferentialGeometry.Topology.Manifold.Orientation.SurfaceFrame
 public import DifferentialGeometry.Topology.Morse.Hessian
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniqueness
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
+public import DifferentialGeometry.Topology.Manifold.OrientationMap
+public import DifferentialGeometry.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.Algebra.AddConstMap.Basic
@@ -753,23 +756,6 @@ theorem isPreconnected_mobiusHeight_two : IsPreconnected (mobiusHeight ⁻¹' {2
   exact (isPreconnected_Icc.image _ (continuous_id.prodMk
     continuous_mobiusHigh).continuousOn).image _ continuous_mobiusProj.continuousOn
 
-theorem cos_two_mul_nonpos_iff {θ : ℝ} (hθ : θ ∈ Icc 0 Real.pi) :
-    Real.cos (2 * θ) ≤ 0 ↔ θ ∈ Icc (Real.pi / 4) (3 * Real.pi / 4) := by
-  have hπ := Real.pi_pos
-  constructor
-  · intro hc
-    by_contra hn
-    rcases not_and_or.mp hn with h | h
-    · have hpos : 0 < Real.cos (2 * θ) := Real.cos_pos_of_mem_Ioo
-        ⟨by linarith [hθ.1], by linarith [not_le.mp h]⟩
-      linarith
-    · have hpos : 0 < Real.cos (2 * θ - 2 * Real.pi) := Real.cos_pos_of_mem_Ioo
-        ⟨by linarith [not_le.mp h], by linarith [hθ.2]⟩
-      rw [Real.cos_sub_two_pi] at hpos
-      linarith
-  · rintro ⟨h1, h2⟩
-    exact Real.cos_nonpos_of_pi_div_two_le_of_le (by linarith) (by linarith)
-
 theorem mobiusHeight_preimage_zero_eq :
     mobiusHeight ⁻¹' {0} = mobiusProj ''
       ((fun θ => (θ, mobiusLow θ)) '' Icc (Real.pi / 4) (3 * Real.pi / 4) ∪
@@ -784,7 +770,7 @@ theorem mobiusHeight_preimage_zero_eq :
     rw [mem_preimage, ← mobiusProj_smul (mobiusZ n), mobiusHeight_mk, mobiusHeightLift,
       mem_singleton_iff] at hx
     have hc : Real.cos (2 * m₁.1) ≤ 0 := by nlinarith [sq_nonneg m₁.2]
-    have hθ := (cos_two_mul_nonpos_iff ⟨hn.1, hn.2.le⟩).mp hc
+    have hθ := (DifferentialGeometry.Analysis.cos_two_mul_nonpos_iff ⟨hn.1, hn.2.le⟩).mp hc
     have hlow : mobiusLow m₁.1 = |m₁.2| := by
       unfold mobiusLow
       rw [max_eq_right (by linarith), show -Real.cos (2 * m₁.1) = m₁.2 ^ 2 by linarith,
@@ -805,7 +791,7 @@ theorem mobiusHeight_preimage_zero_eq :
     rw [mem_preimage, mobiusHeight_mk, mobiusHeightLift, mem_singleton_iff]
     have key (θ : ℝ) (hθ : θ ∈ Icc (Real.pi / 4) (3 * Real.pi / 4)) :
         mobiusLow θ ^ 2 + Real.cos (2 * θ) = 0 := by
-      have hc := (cos_two_mul_nonpos_iff ⟨by linarith [hθ.1], by linarith [hθ.2]⟩).mpr hθ
+      have hc := (DifferentialGeometry.Analysis.cos_two_mul_nonpos_iff ⟨by linarith [hθ.1], by linarith [hθ.2]⟩).mpr hθ
       unfold mobiusLow
       rw [Real.sq_sqrt (le_max_left _ _), max_eq_right (by linarith)]
       ring
@@ -855,39 +841,9 @@ theorem mobiusLoop_pi : mobiusLoop Real.pi = mobiusZ 1 • mobiusLoop 0 := by
   rw [mobiusZ_smul]
   simp [mobiusLoop]
 
-theorem basis_orientation_ne_of_neg {V : Type*} [AddCommGroup V] [Module ℝ V]
-    (b₀ b₁ : Basis (Fin 2) ℝ V) (hfirst : b₁ 0 = b₀ 0) (hsecond : b₁ 1 = -(b₀ 1)) :
-    b₀.orientation ≠ b₁.orientation := by
-  intro horientation
-  have hdet : b₀.det b₁ = -1 := by
-    rw [Basis.det_apply, Matrix.det_fin_two]
-    simp [Basis.toMatrix_apply, hfirst, hsecond]
-  have hpos := (b₀.orientation_eq_iff_det_pos b₁).mp horientation
-  rw [hdet] at hpos
-  norm_num at hpos
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
-
-theorem continuousAt_tangentMap_of_isLocalDiffeomorphAt {Q : ℝ × ℝ → M} {p : ℝ × ℝ}
-    (hQ : IsLocalDiffeomorphAt 𝓘(ℝ, ℝ × ℝ) I ∞ Q p) (v : ℝ × ℝ) :
-    ContinuousAt (tangentMap 𝓘(ℝ, ℝ × ℝ) I Q)
-      (TotalSpace.mk' (ℝ × ℝ) (E := TangentSpace 𝓘(ℝ, ℝ × ℝ)) p v) := by
-  obtain ⟨Φ, hp, heq⟩ := hQ
-  have hV : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞ Q Φ.source :=
-    Φ.contMDiffOn.congr fun y hy => heq hy
-  have hT := hV.continuousOn_tangentMapWithin (by norm_cast)
-    Φ.open_source.uniqueMDiffOn
-  have hopen : IsOpen (TotalSpace.proj ⁻¹' Φ.source :
-      Set (TangentBundle 𝓘(ℝ, ℝ × ℝ) (ℝ × ℝ))) :=
-    Φ.open_source.preimage (FiberBundle.continuous_proj (ℝ × ℝ) _)
-  have hmem : TotalSpace.mk' (ℝ × ℝ) (E := TangentSpace 𝓘(ℝ, ℝ × ℝ)) p v ∈
-      (TotalSpace.proj ⁻¹' Φ.source : Set (TangentBundle 𝓘(ℝ, ℝ × ℝ) (ℝ × ℝ))) := hp
-  refine ((hT.continuousAt (hopen.mem_nhds hmem)).congr ?_)
-  filter_upwards [hopen.mem_nhds hmem] with w hw
-  exact tangentMapWithin_eq_tangentMap (Φ.open_source.uniqueMDiffOn _ hw)
-    ((hV.contMDiffAt (Φ.open_source.mem_nhds hw)).mdifferentiableAt (by simp))
 
 theorem SurfaceOrientation.not_mobius_localDiffeomorph (o : SurfaceOrientation I M)
     (q : MobiusBand → M)
@@ -915,7 +871,7 @@ theorem SurfaceOrientation.not_mobius_localDiffeomorph (o : SurfaceOrientation I
     exact ContinuousAt.comp (x := t)
       (f := fun t : ℝ => TotalSpace.mk' (ℝ × ℝ) (E := TangentSpace 𝓘(ℝ, ℝ × ℝ))
         (mobiusLoop t) (e i))
-      (continuousAt_tangentMap_of_isLocalDiffeomorphAt (hQ t) (e i)) hlift.continuousAt
+      (DifferentialGeometry.continuousAt_tangentMap_of_isLocalDiffeomorphAt (hQ t) (e i)) hlift.continuousAt
   have hloop : γ 0 = γ Real.pi := by
     change q (mobiusProj (mobiusLoop 0)) = q (mobiusProj (mobiusLoop Real.pi))
     rw [mobiusLoop_pi, mobiusProj_smul]
@@ -957,7 +913,7 @@ theorem SurfaceOrientation.not_mobius_localDiffeomorph (o : SurfaceOrientation I
         (-(ContinuousLinearMap.snd ℝ ℝ ℝ))) (e 1)) := (hB 0 1).trans (hd (e 1)).symm
     rw [h1, h2, he1, L.map_neg]
     exact (neg_neg (L (e 1))).symm
-  exact basis_orientation_ne_of_neg (B 0) (B Real.pi) hfirst hsecond horientation
+  exact DifferentialGeometry.Topology.Manifold.basis_orientation_ne_of_neg (B 0) (B Real.pi) hfirst hsecond horientation
 
 end NonOrientable
 
