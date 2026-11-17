@@ -190,14 +190,14 @@ theorem modelNeck_pieces (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (
       have hwin := eq_of_window (len := len) (a := ((k : ℕ) : ℤ)) (b := ((j : ℕ) : ℤ)) (m := m)
         (x := xb) (y := -(ballCoord (x : EuclideanSpace ℝ (Fin 3))).2)
         (by push_cast; linarith) (by rw [abs_lt]; constructor <;> linarith)
-      have : j = k := fin_eq_of_int_eq (m := -m) (by linarith)
+      have : j = k := Fin.fin_eq_of_int_eq (m := -m) (by linarith)
       subst this
       exact ⟨x, by rw [rimBall_false]; exact hx⟩
     · have hx' := hxt rfl
       have hwin := eq_of_window (len := len) (a := ((k : ℕ) : ℤ) + 1) (b := ((j : ℕ) : ℤ))
         (m := m) (x := xb - 4) (y := -(ballCoord (x : EuclideanSpace ℝ (Fin 3))).2)
         (by push_cast; linarith) (by rw [abs_lt]; constructor <;> linarith)
-      have : j = finRotate len k := eq_finRotate_of_int_eq (m := -m) (by linarith)
+      have : j = finRotate len k := Fin.eq_finRotate_of_int_eq (m := -m) (by linarith)
       subst this
       exact ⟨x, by rw [rimBall_true]; exact hx⟩
   · obtain ⟨j, q', hq'⟩ := Set.mem_iUnion.mp hp
@@ -213,7 +213,7 @@ theorem modelNeck_pieces (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (
     have hwin := eq_of_window (len := len) (a := ((k : ℕ) : ℤ)) (b := ((j : ℕ) : ℤ)) (m := m)
       (x := xb) (y := zoneHeight ‖(q'.1 : ModelPlane)‖ (q'.2 : ℝ))
       (by push_cast; linarith) (by rw [abs_lt]; constructor <;> linarith)
-    have : j = k := fin_eq_of_int_eq (m := -m) (by linarith)
+    have : j = k := Fin.fin_eq_of_int_eq (m := -m) (by linarith)
     subst this
     exact ⟨q', hq'⟩
 
@@ -236,7 +236,7 @@ theorem modelBall_disjoint (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 8)
     (x := -(ballCoord (x : EuclideanSpace ℝ (Fin 3))).2)
     (y := -(ballCoord (x' : EuclideanSpace ℝ (Fin 3))).2)
     (by push_cast; linarith) (by rw [abs_lt]; constructor <;> linarith)
-  exact fin_eq_of_int_eq hwin
+  exact Fin.fin_eq_of_int_eq hwin
 
 theorem modelHandle_disjoint (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 8) :
     Pairwise fun j j' : Fin len => Disjoint (range (modelHandle.{u} len ε j))
@@ -254,7 +254,7 @@ theorem modelHandle_disjoint (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 
     (x := zoneHeight ‖(q.1 : ModelPlane)‖ (q.2 : ℝ))
     (y := zoneHeight ‖(q'.1 : ModelPlane)‖ (q'.2 : ℝ))
     (by push_cast; linarith) (by rw [abs_lt]; constructor <;> linarith)
-  exact fin_eq_of_int_eq hwin
+  exact Fin.fin_eq_of_int_eq hwin
 
 theorem handleEnd_mem_neckDomain_of_end (hε : 0 < ε) (b : Bool) {q : ClosedCell 2 × Icc (0 : ℝ) 1}
     (hq : q.2 = iccEnd b) : handleEnd b q ∈ neckDomain ε ∧ (handleEnd b q).2 = 0 := by
@@ -321,7 +321,7 @@ theorem modelHandle_ball_inter (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 
     rcases le_or_gt U 2 with hU2 | hU2
     · have hwin := eq_of_window (len := len) (a := ((k : ℕ) : ℤ)) (b := ((j : ℕ) : ℤ)) (m := m)
         (x := U) (y := -h) (by push_cast; linarith) (by rw [abs_lt]; constructor <;> linarith)
-      have hjk : j = k := fin_eq_of_int_eq (m := -m) (by linarith)
+      have hjk : j = k := Fin.fin_eq_of_int_eq (m := -m) (by linarith)
       subst hjk
       have hm0 : m = 0 := by
         have : ((len : ℤ) * m) = 0 := by linarith
@@ -358,7 +358,7 @@ theorem modelHandle_ball_inter (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 
     · have hwin := eq_of_window (len := len) (a := ((k : ℕ) : ℤ) + 1) (b := ((j : ℕ) : ℤ))
         (m := m) (x := U - 4) (y := -h) (by push_cast; linarith)
         (by rw [abs_lt]; constructor <;> linarith)
-      have hjk : j = finRotate len k := eq_finRotate_of_int_eq (m := -m) (by linarith)
+      have hjk : j = finRotate len k := Fin.eq_finRotate_of_int_eq (m := -m) (by linarith)
       have hUh : U - 4 = -h := by
         have h4 : (4 : ℝ) * ((k : ℕ) + 1) = 4 * (j : ℕ) + 4 * len * m := by
           have : (((k : ℕ) : ℤ) + 1 : ℤ) = (j : ℕ) + len * m := hwin

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Complex.Ray
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCore
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypLayout
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypWalls
@@ -716,9 +717,9 @@ theorem exists_hypFoldCore {E : ℂ → ℂ} {G : Set ℂ} {p : ℂ} {t m : ℝ}
   have hSc : IsPreconnected S :=
     ((isPreconnected_hypCoreOut h hp hm ht0 htm hcore).image E hEcont).union u₀
       ⟨zt, hztout, rfl⟩ ⟨1, mem_Ici.2 le_rfl, by simp only [ofReal_one, one_mul]⟩
-      (isPreconnected_ray u₀)
+      (DifferentialGeometry.Analysis.Complex.isPreconnected_ray u₀)
   have hSb : ¬ Bornology.IsBounded S := fun hb =>
-    not_isBounded_ray hu0 (hb.subset subset_union_right)
+    DifferentialGeometry.Analysis.Complex.not_isBounded_ray hu0 (hb.subset subset_union_right)
   have hSd : Disjoint S (E' '' sphere 0 t) := by
     rw [disjoint_left]
     rintro v (⟨y, hy, hyv⟩ | hv) ⟨q, hq, hqv⟩
@@ -727,7 +728,7 @@ theorem exists_hypFoldCore {E : ℂ → ℂ} {G : Set ℂ} {p : ℂ} {t m : ℝ}
       have h2 := hy.2.2
       rw [e, mob_mobInv_of_norm hp (by rw [hq']; exact ht1), hq'] at h2
       exact lt_irrefl _ h2
-    · have h1 := norm_ray_ge hv
+    · have h1 := DifferentialGeometry.Analysis.Complex.norm_mem_ray_ge hv
       have h2 : ‖E' q‖ ≤ M := hmax hq
       rw [hqv] at h2
       exact (not_le_of_gt hnE) (h1.trans h2)

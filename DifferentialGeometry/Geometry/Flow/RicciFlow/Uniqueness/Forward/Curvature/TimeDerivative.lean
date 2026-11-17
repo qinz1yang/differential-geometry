@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.Frame
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Difference
+public import DifferentialGeometry.Geometry.Operator.RoughLaplacian
 public import DifferentialGeometry.Geometry.Metric.Family.DualityDerivative
 public import DifferentialGeometry.Geometry.Curvature.MetricPairing
 
@@ -303,61 +304,7 @@ def rmDotRem (g₁ g₂ : SmoothRiemannianMetric I M)
 
 end DivergenceForm
 
-section LaplacianAlgebra
 
-variable {s : ℕ}
-
-omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
-theorem roughLap0SField_sub (g : SmoothRiemannianMetric I M)
-    (T U : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) s) :
-    roughLap0SField (I := I) g (T - U) =
-      roughLap0SField (I := I) g T - roughLap0SField (I := I) g U := by
-  rw [roughLap0SField, roughLap0SField, roughLap0SField, metricNabla0S_sub,
-    covDiv0SField_sub]
-
-omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
-theorem roughLapSub_apply (g : SmoothRiemannianMetric I M)
-    (T U : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) s) (x : M) (v : Fin s -> TangentSpace I x) :
-    roughLap0SField (I := I) g (T - U) x v =
-      roughLap0SField (I := I) g T x v - roughLap0SField (I := I) g U x v := by
-  have hfield : roughLap0SField (I := I) g (T - U) x =
-      roughLap0SField (I := I) g T x - roughLap0SField (I := I) g U x := by
-    rw [roughLap0SField_sub]; rfl
-  rw [hfield]
-  exact Tensor0SSpace.sub_apply (I := I) s x _ _ v
-
-omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
-theorem lapDiffFlux_apply_vec (g₁ g₂ : SmoothRiemannianMetric I M)
-    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) s) (x : M) (v : Fin s -> TangentSpace I x) :
-    roughLap0SField (I := I) g₁ T x v - roughLap0SField (I := I) g₂ T x v =
-      covDiv0SField (I := I) g₁ (lapDiffFlux (I := I) g₁ g₂ T) x v +
-        Geometry.Operator.lapDiffRem (I := I) g₁ g₂ T x v := by
-  have hf := Geometry.Operator.lapDiff_eq_div_flux (I := I) g₁ g₂ T
-  have hx₁ : (roughLap0SField (I := I) g₁ T - roughLap0SField (I := I) g₂ T) x =
-      roughLap0SField (I := I) g₁ T x - roughLap0SField (I := I) g₂ T x := rfl
-  have hx₂ : (covDiv0SField (I := I) g₁ (lapDiffFlux (I := I) g₁ g₂ T) +
-      Geometry.Operator.lapDiffRem (I := I) g₁ g₂ T) x =
-      covDiv0SField (I := I) g₁ (lapDiffFlux (I := I) g₁ g₂ T) x +
-        Geometry.Operator.lapDiffRem (I := I) g₁ g₂ T x := rfl
-  have h : roughLap0SField (I := I) g₁ T x - roughLap0SField (I := I) g₂ T x =
-      covDiv0SField (I := I) g₁ (lapDiffFlux (I := I) g₁ g₂ T) x +
-        Geometry.Operator.lapDiffRem (I := I) g₁ g₂ T x := by
-    rw [← hx₁, ← hx₂, hf]
-  have hl : (roughLap0SField (I := I) g₁ T x -
-      roughLap0SField (I := I) g₂ T x) v =
-      roughLap0SField (I := I) g₁ T x v - roughLap0SField (I := I) g₂ T x v :=
-    Tensor0SSpace.sub_apply (I := I) s x _ _ v
-  have hr : (covDiv0SField (I := I) g₁ (lapDiffFlux (I := I) g₁ g₂ T) x +
-      Geometry.Operator.lapDiffRem (I := I) g₁ g₂ T x) v =
-      covDiv0SField (I := I) g₁ (lapDiffFlux (I := I) g₁ g₂ T) x v +
-        Geometry.Operator.lapDiffRem (I := I) g₁ g₂ T x v :=
-    add_apply _ _ v
-  rw [← hl, ← hr, h]
-
-end LaplacianAlgebra
 
 section Capstone
 
@@ -395,9 +342,9 @@ theorem rmDiffComp_deriv
             (frameVec4 (I := I) frame x i j k l) +
           Geometry.Operator.lapDiffRem (I := I) g₁ g₂ T₂ x (frameVec4 (I := I) frame x i j k l) := by
     rw [hL₁, hL₂]
-    have hk := lapDiffFlux_apply_vec (I := I) g₁ g₂ T₂ x
+    have hk := DifferentialGeometry.Geometry.roughLap_sub_eq_covDiv_add_rem (I := I) g₁ g₂ T₂ x
       (frameVec4 (I := I) frame x i j k l)
-    have hd := roughLapSub_apply (I := I) g₁ T₁ T₂ x (frameVec4 (I := I) frame x i j k l)
+    have hd := DifferentialGeometry.Geometry.roughLap_sub (I := I) g₁ T₁ T₂ x (frameVec4 (I := I) frame x i j k l)
     linarith [hk, hd]
   rw [rmDotRem]
   linarith [hlap]

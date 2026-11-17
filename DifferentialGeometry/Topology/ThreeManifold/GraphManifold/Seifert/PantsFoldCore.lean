@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Complex.Ray
 public import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
 public import DifferentialGeometry.Topology.PlanarJordan.BoundaryGermExtension
@@ -121,27 +122,6 @@ theorem norm_foldMap_quarter {Y : ℝ} (hY : 9 / 20 ≤ Y) :
   rw [foldMap_quarter hY, norm_cornerInf (by simp; linarith)]
   simp
 
-theorem not_isBounded_ray {u : ℂ} (hu : u ≠ 0) :
-    ¬ Bornology.IsBounded ((fun t : ℝ => (t : ℂ) * u) '' Set.Ici 1) := by
-  rw [isBounded_iff_forall_norm_le]
-  rintro ⟨C, hC⟩
-  have hn : 0 < ‖u‖ := norm_pos_iff.2 hu
-  set t : ℝ := max 1 ((|C| + 1) / ‖u‖)
-  have ht := hC ((t : ℂ) * u) ⟨t, Set.mem_Ici.2 (le_max_left _ _), rfl⟩
-  rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (by positivity)] at ht
-  have h1 : (|C| + 1) / ‖u‖ ≤ t := le_max_right _ _
-  rw [div_le_iff₀ hn] at h1
-  linarith [le_abs_self C]
-
-theorem isPreconnected_ray (u : ℂ) :
-    IsPreconnected ((fun t : ℝ => (t : ℂ) * u) '' Set.Ici 1) :=
-  isPreconnected_Ici.image _ (by fun_prop)
-
-theorem norm_ray_ge {u v : ℂ} (hv : v ∈ (fun t : ℝ => (t : ℂ) * u) '' Set.Ici 1) : ‖u‖ ≤ ‖v‖ := by
-  obtain ⟨t, ht, rfl⟩ := hv
-  rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (by linarith [Set.mem_Ici.1 ht])]
-  nlinarith [norm_nonneg u, Set.mem_Ici.1 ht]
-
 theorem sphere_subset_foldOuter : Metric.sphere foldCenter (1 / 10) ⊆ foldOuter := by
   intro w hw
   rw [mem_sphere_iff_norm] at hw
@@ -188,7 +168,7 @@ theorem exists_unbounded_of_outside {z : ℂ} (hz : z ∈ triangleSet)
     (continuousAt_foldMap_of_norm (hPΔ hw).1 (hPout w hw)).continuousWithinAt
   refine ⟨foldMap '' P ∪ (fun t : ℝ => (t : ℂ) * u₀) '' Set.Ici 1,
     (hP.image _ hcont).union u₀ ⟨_, htop, rfl⟩ ⟨1, Set.mem_Ici.2 le_rfl, by simp⟩
-      (isPreconnected_ray u₀), Or.inl ⟨z, hzP, rfl⟩, ?_, ?_⟩
+      (DifferentialGeometry.Analysis.Complex.isPreconnected_ray u₀), Or.inl ⟨z, hzP, rfl⟩, ?_, ?_⟩
   · rw [Set.disjoint_left]
     rintro v (⟨p, hp, rfl⟩ | hv) ⟨q, hq, hpq⟩
     · have hq' := sphere_subset_foldOuter hq
@@ -198,12 +178,12 @@ theorem exists_unbounded_of_outside {z : ℂ} (hz : z ∈ triangleSet)
       have h2 := hPout p hp
       rw [← this, hq] at h2
       exact lt_irrefl _ h2
-    · have h1 := norm_ray_ge hv
+    · have h1 := DifferentialGeometry.Analysis.Complex.norm_mem_ray_ge hv
       have h2 := norm_foldMap_sphere_le hq
       rw [hpq] at h2
       linarith
   · intro hb
-    exact not_isBounded_ray hu0 (hb.subset Set.subset_union_right)
+    exact DifferentialGeometry.Analysis.Complex.not_isBounded_ray hu0 (hb.subset Set.subset_union_right)
 
 theorem foldMap_outside_ray {u : ℂ} (hu : u ∉ foldPantsUpper) :
     ∃ S : Set ℂ, IsPreconnected S ∧ u ∈ S ∧ Disjoint S foldPantsUpper ∧
@@ -237,10 +217,10 @@ theorem foldMap_outside_ray {u : ℂ} (hu : u ∉ foldPantsUpper) :
       intro h0
       rw [h0, norm_zero] at h3
       linarith
-    refine ⟨_, isPreconnected_ray u, ⟨1, Set.mem_Ici.2 le_rfl, by simp⟩,
-      Set.disjoint_left.2 ?_, not_isBounded_ray hu00⟩
+    refine ⟨_, DifferentialGeometry.Analysis.Complex.isPreconnected_ray u, ⟨1, Set.mem_Ici.2 le_rfl, by simp⟩,
+      Set.disjoint_left.2 ?_, DifferentialGeometry.Analysis.Complex.not_isBounded_ray hu00⟩
     intro v hv hvp
-    have := norm_ray_ge hv
+    have := DifferentialGeometry.Analysis.Complex.norm_mem_ray_ge hv
     have := ((planarFunction_three_neg_iff v).1 hvp.1).1
     linarith
   · push Not at h3
@@ -322,10 +302,10 @@ theorem exists_foldCore :
   have hout : ∃ z₁, 1 / 10 < ‖z₁ - foldCenter‖ ∧ ‖z₁ - foldCenter‖ < 1 / 10 + 1 / 250 ∧
       ∃ S : Set ℂ, IsPreconnected S ∧ foldMap z₁ ∈ S ∧
         Disjoint S (foldMap '' Metric.sphere foldCenter (1 / 10)) ∧ ¬ Bornology.IsBounded S := by
-    refine ⟨z₀, by rw [hz₀n]; norm_num, by rw [hz₀n]; norm_num, _, isPreconnected_ray _,
-      ⟨1, Set.mem_Ici.2 le_rfl, by simp⟩, Set.disjoint_left.2 ?_, not_isBounded_ray hu0⟩
+    refine ⟨z₀, by rw [hz₀n]; norm_num, by rw [hz₀n]; norm_num, _, DifferentialGeometry.Analysis.Complex.isPreconnected_ray _,
+      ⟨1, Set.mem_Ici.2 le_rfl, by simp⟩, Set.disjoint_left.2 ?_, DifferentialGeometry.Analysis.Complex.not_isBounded_ray hu0⟩
     rintro v hv ⟨q, hq, rfl⟩
-    have h1 := norm_ray_ge hv
+    have h1 := DifferentialGeometry.Analysis.Complex.norm_mem_ray_ge hv
     have h2 := norm_foldMap_sphere_le hq
     linarith
   obtain ⟨Q, hQs, hQi, hQd, ⟨V, hVo, hsV, hQV⟩, hQc⟩ :=

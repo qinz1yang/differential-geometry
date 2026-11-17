@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.Manifold.Diffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryQuotientAtlas
 
 @[expose] public section
@@ -27,44 +28,6 @@ variable {E F H K M N Q : Type*}
   [TopologicalSpace N] [TopologicalSpace Q]
   [ChartedSpace H M] [ChartedSpace H N] [ChartedSpace K Q]
   {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F K}
-
-theorem surgery_unlift_contMDiffOn (a : M ≃ₘ⟮I, I⟯ N)
-    (e : OpenPartialHomeomorph M Q)
-    (hs : ContMDiffOn I J ∞ (a.symm.toHomeomorph.toOpenPartialHomeomorph.trans e)
-      (a.symm.toHomeomorph.toOpenPartialHomeomorph.trans e).source) :
-    ContMDiffOn I J ∞ e e.source := by
-  intro x hx
-  have hm : a x ∈ (a.symm.toHomeomorph.toOpenPartialHomeomorph.trans e).source := by
-    refine ⟨mem_univ _, ?_⟩
-    change a.symm (a x) ∈ e.source
-    rwa [a.symm_apply_apply]
-  have h := (hs.contMDiffAt
-    ((a.symm.toHomeomorph.toOpenPartialHomeomorph.trans e).open_source.mem_nhds hm)).comp x
-      a.contMDiff.contMDiffAt
-  apply h.contMDiffWithinAt.congr
-  · intro y hy
-    change e y = e (a.symm (a y))
-    rw [a.symm_apply_apply]
-  · change e x = e (a.symm (a x))
-    rw [a.symm_apply_apply]
-
-theorem surgery_unlift_inverse_contMDiffOn (a : M ≃ₘ⟮I, I⟯ N)
-    (e : OpenPartialHomeomorph M Q)
-    (hs : ContMDiffOn J I ∞ (a.symm.toHomeomorph.toOpenPartialHomeomorph.trans e).symm
-      (a.symm.toHomeomorph.toOpenPartialHomeomorph.trans e).target) :
-    ContMDiffOn J I ∞ e.symm e.target := by
-  intro q hq
-  have hm : q ∈ (a.symm.toHomeomorph.toOpenPartialHomeomorph.trans e).target := by
-    exact ⟨hq, mem_univ _⟩
-  have h := a.symm.contMDiff.contMDiffAt.comp q
-    (hs.contMDiffAt
-      ((a.symm.toHomeomorph.toOpenPartialHomeomorph.trans e).open_target.mem_nhds hm))
-  apply h.contMDiffWithinAt.congr
-  · intro y hy
-    change e.symm y = a.symm (a (e.symm y))
-    rw [a.symm_apply_apply]
-  · change e.symm q = a.symm (a (e.symm q))
-    rw [a.symm_apply_apply]
 
 end Unlift
 
@@ -94,10 +57,10 @@ def surgeryInteriorDiffeomorphism : PartialDiffeomorph C.model k.model
 def surgerySeamDiffeomorphism (j : Fin P.count) :
     PartialDiffeomorph signedCollarModel k.model (Torus × ℝ) P.QuotientSpace ∞ where
   __ := P.surgerySignedSeam hd j
-  contMDiffOn_toFun := surgery_unlift_contMDiffOn
+  contMDiffOn_toFun := DifferentialGeometry.Analysis.contMDiffOn_of_comp_diffeomorph
     (uliftDiffeomorph.{0, u} signedCollarModel (Torus × ℝ))
     (P.surgerySignedSeam hd j) (hpatch (.inl (some j))).1
-  contMDiffOn_invFun := surgery_unlift_inverse_contMDiffOn
+  contMDiffOn_invFun := DifferentialGeometry.Analysis.contMDiffOn_symm_of_comp_diffeomorph
     (uliftDiffeomorph.{0, u} signedCollarModel (Torus × ℝ))
     (P.surgerySignedSeam hd j) (hpatch (.inl (some j))).2
 
@@ -105,10 +68,10 @@ def surgeryExternalDiffeomorphism (j : Fin n) :
     PartialDiffeomorph halfCollarModel k.model (Torus × EuclideanHalfSpace 1)
       P.QuotientSpace ∞ where
   __ := P.surgeryExternalCollar E he j
-  contMDiffOn_toFun := surgery_unlift_contMDiffOn
+  contMDiffOn_toFun := DifferentialGeometry.Analysis.contMDiffOn_of_comp_diffeomorph
     (uliftDiffeomorph.{0, u} halfCollarModel (Torus × EuclideanHalfSpace 1))
     (P.surgeryExternalCollar E he j) (hpatch (.inr j)).1
-  contMDiffOn_invFun := surgery_unlift_inverse_contMDiffOn
+  contMDiffOn_invFun := DifferentialGeometry.Analysis.contMDiffOn_symm_of_comp_diffeomorph
     (uliftDiffeomorph.{0, u} halfCollarModel (Torus × EuclideanHalfSpace 1))
     (P.surgeryExternalCollar E he j) (hpatch (.inr j)).2
 

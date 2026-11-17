@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Al
 public import DifferentialGeometry.Geometry.Curvature.Metric.Relowering
 public import DifferentialGeometry.Geometry.Curvature.Relowering
 public import DifferentialGeometry.Geometry.Operator.RoughLaplacian
+public import DifferentialGeometry.Geometry.Operator.CovariantTensor
 public import DifferentialGeometry.Geometry.Connection.Difference
 public import DifferentialGeometry.Analysis.Multilinear.Basic
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.IndexRaising
@@ -457,7 +458,7 @@ private theorem sdec_core
   have hlapD : roughLap0SField (I := I) (g₁ t) (Tf₁ t - Tf₂ t) =
       roughLap0SField (I := I) (g₁ t) (Sfield t) -
         roughLap0SField (I := I) (g₁ t) (reLower (I := I) (g₂ t) (g₁ t) P - P) := by
-    rw [hsplit, roughLap0SField_sub]
+    rw [hsplit, DifferentialGeometry.Geometry.Operator.roughLap0SField_sub]
   have hlapG := DifferentialGeometry.Geometry.roughLap_reLower_sub (I := I) (g₁ t) (g₂ t) P
   refine ContinuousMultilinearMap.toMultilinearMap_injective
     (Module.Basis.ext_multilinear (fun _ : Fin 4 => basisAt x) fun w => ?_)

@@ -140,3 +140,27 @@ theorem covDiv0SField_sub (g : SmoothRiemannianMetric I M)
 end Operators
 
 end DifferentialGeometry.RicciFlow
+
+namespace DifferentialGeometry.Geometry.Operator
+
+open scoped ContDiff
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Tensor0SBundle
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
+variable [FiniteDimensional Real E]
+variable {H : Type*} [TopologicalSpace H]
+variable {I : ModelWithCorners Real E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+variable [T2Space M]
+variable {s : ℕ}
+
+theorem roughLap0SField_sub (g : SmoothRiemannianMetric I M)
+    (T U : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) s) :
+    roughLap0SField (I := I) g (T - U) =
+      roughLap0SField (I := I) g T - roughLap0SField (I := I) g U := by
+  rw [roughLap0SField, roughLap0SField, roughLap0SField, metricNabla0S_sub,
+    covDiv0SField_sub]
+
+end DifferentialGeometry.Geometry.Operator

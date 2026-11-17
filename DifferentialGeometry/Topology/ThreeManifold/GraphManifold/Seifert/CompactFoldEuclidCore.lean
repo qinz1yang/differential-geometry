@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Complex.Ray
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidWalls
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldCore
@@ -50,10 +51,10 @@ theorem outside_halfSeven {u : ℂ} (hu : u ∉ openHalfSeven) :
       intro h0
       rw [h0, norm_zero] at h3
       linarith
-    refine ⟨_, isPreconnected_ray u, ⟨1, mem_Ici.2 le_rfl, by simp⟩, disjoint_left.2 ?_,
-      not_isBounded_ray hu0⟩
+    refine ⟨_, DifferentialGeometry.Analysis.Complex.isPreconnected_ray u, ⟨1, mem_Ici.2 le_rfl, by simp⟩, disjoint_left.2 ?_,
+      DifferentialGeometry.Analysis.Complex.not_isBounded_ray hu0⟩
     intro v hv hvp
-    have := norm_ray_ge hv
+    have := DifferentialGeometry.Analysis.Complex.norm_mem_ray_ge hv
     linarith [hvp.1]
 
 theorem det_pos_of_ne_zero {Q : ℂ → ℂ} (hQ : ContDiff ℝ ∞ Q)
@@ -303,9 +304,9 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_foldCo
   have hztout : zt ∈ σ.coreOut := ⟨hztT, hzt0, hztc⟩
   have hSc : IsPreconnected S :=
     (σ.isPreconnected_coreOut.image E hEcont).union u₀ ⟨zt, hztout, rfl⟩
-      ⟨1, mem_Ici.2 le_rfl, by simp⟩ (isPreconnected_ray u₀)
+      ⟨1, mem_Ici.2 le_rfl, by simp⟩ (DifferentialGeometry.Analysis.Complex.isPreconnected_ray u₀)
   have hSb : ¬ Bornology.IsBounded S := fun hb =>
-    not_isBounded_ray hu0 (hb.subset subset_union_right)
+    DifferentialGeometry.Analysis.Complex.not_isBounded_ray hu0 (hb.subset subset_union_right)
   have hSd : Disjoint S (E '' sphere c r) := by
     rw [disjoint_left]
     rintro v (⟨x, hx, hxv⟩ | hv) ⟨q, hq, hqv⟩
@@ -314,7 +315,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_foldCo
       have h2 := hx.2.2
       rw [this, hq'] at h2
       exact lt_irrefl _ h2
-    · have h1 := norm_ray_ge hv
+    · have h1 := DifferentialGeometry.Analysis.Complex.norm_mem_ray_ge hv
       have h2 : ‖E q‖ ≤ M := hmax hq
       rw [hqv] at h2
       linarith only [h1, h2, hnE]

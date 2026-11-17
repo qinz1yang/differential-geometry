@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Complex.Ray
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldBijective
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCoreTopology
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeInjective
@@ -57,10 +58,10 @@ theorem outside_ray {u : ℂ} (hu : u ∉ openTargetBefore) :
   by_cases h3 : 3 ≤ ‖u‖
   · have hu00 : u ≠ 0 := by
       intro h0; rw [h0, norm_zero] at h3; linarith
-    refine ⟨_, isPreconnected_ray u, ⟨1, mem_Ici.2 le_rfl, by simp⟩, disjoint_left.2 ?_,
-      not_isBounded_ray hu00⟩
+    refine ⟨_, DifferentialGeometry.Analysis.Complex.isPreconnected_ray u, ⟨1, mem_Ici.2 le_rfl, by simp⟩, disjoint_left.2 ?_,
+      DifferentialGeometry.Analysis.Complex.not_isBounded_ray hu00⟩
     intro v hv hvp
-    have := norm_ray_ge hv
+    have := DifferentialGeometry.Analysis.Complex.norm_mem_ray_ge hv
     linarith [hvp.1]
   · push Not at h3
     have hhole : ‖u - 3 / 2‖ ≤ 1 / 2 := by
@@ -291,9 +292,9 @@ theorem exists_foldCore {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Real.pi)
       |>.continuousAt.continuousWithinAt
   have hSc : IsPreconnected S :=
     ((σ.isPreconnected_coreOut h₁ h₂).image E hEcont).union u₀ ⟨zt, hzt_out, rfl⟩
-      ⟨1, mem_Ici.2 le_rfl, by simp⟩ (isPreconnected_ray u₀)
+      ⟨1, mem_Ici.2 le_rfl, by simp⟩ (DifferentialGeometry.Analysis.Complex.isPreconnected_ray u₀)
   have hSb : ¬ Bornology.IsBounded S := fun hb =>
-    not_isBounded_ray hu0 (hb.subset subset_union_right)
+    DifferentialGeometry.Analysis.Complex.not_isBounded_ray hu0 (hb.subset subset_union_right)
   have hSd : Disjoint S (Ew '' sphere (0 : ℂ) (87 / 1000)) := by
     rw [disjoint_left]
     rintro v (⟨x, hx, hxv⟩ | hv) ⟨q, hq, hqv⟩
@@ -303,7 +304,7 @@ theorem exists_foldCore {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Real.pi)
       rw [← this] at hqm
       rw [hqm, hq'] at h2
       exact lt_irrefl _ h2
-    · have h1 := norm_ray_ge hv
+    · have h1 := DifferentialGeometry.Analysis.Complex.norm_mem_ray_ge hv
       have h2 : ‖Ew q‖ ≤ M := hmax hq
       rw [hqv] at h2
       linarith

@@ -3,6 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Icc
 public import DifferentialGeometry.Topology.Manifold.ClosedCellOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelCharts
+public import DifferentialGeometry.Analysis.Combinatorics.FinRotate
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelPieces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NeckBox
 public import DifferentialGeometry.Topology.ThreeManifold.SolidTorus.CliffordModel
@@ -273,7 +274,7 @@ theorem ballMap_add (ε c d : ℝ) (x : EuclideanSpace ℝ (Fin 3)) :
 theorem modelBase_finRotate {len : ℕ} (hlen : 0 < len) (k : Fin len) (x : ModelPlane) (v : ℝ) :
     cliffordParametrization.{u} len (x, modelBase (finRotate len k) + v) =
       cliffordParametrization.{u} len (x, modelBase k + 4 + v) := by
-  obtain ⟨m, hm⟩ := finRotate_eq_add_one k
+  obtain ⟨m, hm⟩ := Fin.finRotate_eq_add_one k
   have hm' : modelBase (finRotate len k) = modelBase k + 4 + 4 * len * m := by
     unfold modelBase
     have : (((finRotate len k : Fin len) : ℕ) : ℝ) = (k : ℕ) + 1 + len * m := by exact_mod_cast hm
@@ -404,7 +405,7 @@ theorem modelNeck_disjoint (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 8)
   unfold modelBase at hm
   have hwin := eq_of_window (len := len) (a := ((k : ℕ) : ℤ)) (b := ((k' : ℕ) : ℤ)) (m := m)
     (x := x) (y := x') (by push_cast; linarith) (by rw [abs_lt]; constructor <;> linarith)
-  have hkk : k = k' := fin_eq_of_int_eq hwin
+  have hkk : k = k' := Fin.fin_eq_of_int_eq hwin
   subst hkk
   have hm0 : m = 0 := by
     have : ((len : ℤ) * m) = 0 := by linarith

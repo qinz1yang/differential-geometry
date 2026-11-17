@@ -1030,6 +1030,7 @@ public import DifferentialGeometry.Analysis.Calculus.Young
 public import DifferentialGeometry.Analysis.Calculus.ZeroSet
 public import DifferentialGeometry.Analysis.Combinatorics.CompositionGrid
 public import DifferentialGeometry.Analysis.Combinatorics.FinInterval
+public import DifferentialGeometry.Analysis.Combinatorics.FinRotate
 public import DifferentialGeometry.Analysis.Combinatorics.FiniteChain
 public import DifferentialGeometry.Analysis.Complex.AbsolutelyContinuous
 public import DifferentialGeometry.Analysis.Complex.AnalyticCoordinates
@@ -1112,6 +1113,7 @@ public import DifferentialGeometry.Analysis.Complex.PrimitiveCurveJordanPlane
 public import DifferentialGeometry.Analysis.Complex.RadialMoments
 public import DifferentialGeometry.Analysis.Complex.RadialSuspension
 public import DifferentialGeometry.Analysis.Complex.RadialVariation
+public import DifferentialGeometry.Analysis.Complex.Ray
 public import DifferentialGeometry.Analysis.Complex.RiemannMapping.BoundaryGrowth
 public import DifferentialGeometry.Analysis.Complex.RiemannMapping.BoundaryHomeomorphism
 public import DifferentialGeometry.Analysis.Complex.RiemannMapping.BoundaryModulus
@@ -6148,6 +6150,7 @@ public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Range
 public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.SpacetimeKernel
 public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.VectorBundle
 public import DifferentialGeometry.Geometry.Bundle.SmoothSubmersionTrivialization
+public import DifferentialGeometry.Geometry.Bundle.Tangent.OpenRestriction
 public import DifferentialGeometry.Geometry.Bundle.Tangent.SmoothSectionExtension
 public import DifferentialGeometry.Geometry.Bundle.TangentChart
 public import DifferentialGeometry.Geometry.Bundle.TangentCoordChange

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Complex.Ray
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCore
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphInjective
 public import DifferentialGeometry.Analysis.Complex.ConformalJacobian
@@ -1154,9 +1155,9 @@ theorem exists_sphFoldCore_of {c : ℂ} {r δ : ℝ} (hδ : 0 < δ) (hδr : δ <
   set S := E' '' O ∪ (fun t : ℝ => (t : ℂ) * u₀) '' Ici 1 with hSdef
   have hSc : IsPreconnected S :=
     (hOc.image E' hE'O).union u₀ ⟨ζt, hζtO, rfl⟩ ⟨1, mem_Ici.2 le_rfl, by simp⟩
-      (isPreconnected_ray u₀)
+      (DifferentialGeometry.Analysis.Complex.isPreconnected_ray u₀)
   have hSb : ¬ Bornology.IsBounded S := fun hb =>
-    not_isBounded_ray hu0 (hb.subset subset_union_right)
+    DifferentialGeometry.Analysis.Complex.not_isBounded_ray hu0 (hb.subset subset_union_right)
   have hSd : Disjoint S (E' '' sphere c r) := by
     rw [disjoint_left]
     rintro v (⟨x, hx, hxv⟩ | hv) ⟨q, hq, hqv⟩
@@ -1168,7 +1169,7 @@ theorem exists_sphFoldCore_of {c : ℂ} {r δ : ℝ} (hδ : 0 < δ) (hδr : δ <
       have h2 := hx.2.2
       rw [hxq, hq'] at h2
       exact lt_irrefl _ h2
-    · have h1 := norm_ray_ge hv
+    · have h1 := DifferentialGeometry.Analysis.Complex.norm_mem_ray_ge hv
       have h2 : ‖E' q‖ ≤ M := hmax hq
       rw [hqv] at h2
       exact (not_lt_of_ge (h1.trans h2)) hnE

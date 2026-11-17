@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.Manifold.Diffeomorph
 public import DifferentialGeometry.Geometry.Collapse.CutPieceBalls
 public import DifferentialGeometry.Topology.Manifold.ClosedBall.InteriorChart
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutShellCollar
@@ -257,32 +258,6 @@ theorem capCollar_image_eq (s₀ : ℝ) :
     change K.core (B.sphere i (ULift.up q.1.down, halfSpaceOneLift (q.2.val 0))) = _
     rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.halfSpaceOneLift_coord]
 
-theorem image_symm_frontier_closure
-    (φ : PartialDiffeomorph (𝓡 3) Q.model (EuclideanSpace ℝ (Fin 3)) Q.Carrier ∞)
-    {A : Set Q.Carrier} (hA : IsOpen A) (hcl : closure A ⊆ φ.target)
-    (hcpt : IsCompact (closure A)) :
-    closure (φ.symm '' A) = φ.symm '' closure A ∧
-      frontier (φ.symm '' A) = φ.symm '' frontier A := by
-  have hcl' : closure A ⊆ (φ.toOpenPartialHomeomorph.toPartialHomeomorph).target := hcl
-  have hsymm : ((φ.toOpenPartialHomeomorph.toPartialHomeomorph).symm :
-      Q.Carrier → EuclideanSpace ℝ (Fin 3)) = φ.symm := rfl
-  have hc : closure (φ.symm '' A) = φ.symm '' closure A := by
-    simpa only [hsymm] using PartialHomeomorph.closure_image_symm
-      (φ.toOpenPartialHomeomorph.toPartialHomeomorph) hA hcl' hcpt
-  have hAt : A ⊆ φ.target := subset_closure.trans hcl
-  have ho : IsOpen (φ.symm '' A) :=
-    φ.toOpenPartialHomeomorph.symm.isOpen_image_of_subset_source hA hAt
-  refine ⟨hc, ?_⟩
-  rw [frontier, frontier, hc, ho.interior_eq, hA.interior_eq]
-  ext y
-  constructor
-  · rintro ⟨⟨x, hx, rfl⟩, hn⟩
-    exact ⟨x, ⟨hx, fun h => hn ⟨x, h, rfl⟩⟩, rfl⟩
-  · rintro ⟨x, ⟨hx, hnx⟩, rfl⟩
-    refine ⟨⟨x, hx, rfl⟩, ?_⟩
-    rintro ⟨x', hx', he⟩
-    exact hnx (φ.symm.injOn (hAt hx') (hcl hx) he ▸ hx')
-
 theorem RelativeSphereCapping.exists_shellBallChart {C Q : CompactCarrier.{u}}
     {B : MixedBoundaryCertificate C} (K : RelativeSphereCapping C Q B) (i : Fin B.sphereCount) :
     ∃ (c : PartialDiffeomorph (𝓡 3) Q.model (EuclideanSpace ℝ (Fin 3)) Q.Carrier ∞)
@@ -333,7 +308,7 @@ theorem RelativeSphereCapping.exists_shellBallChart {C Q : CompactCarrier.{u}}
     · exact hcapT hy
     · exact hT p hp.1 (by linarith [hp.2])
   have hcpt := isCompact_capRegionClosed K i ha'
-  obtain ⟨hcl, hfr⟩ := image_symm_frontier_closure φ hA (hclA ▸ hAT) (hclA ▸ hcpt)
+  obtain ⟨hcl, hfr⟩ := DifferentialGeometry.Analysis.image_symm_frontier_closure φ hA (hclA ▸ hAT) (hclA ▸ hcpt)
   rw [hclA] at hcl
   rw [frontier_capRegion K i ha ha'] at hfr
   have hcont : ContinuousOn φ.symm φ.target := φ.contMDiffOn_invFun.continuousOn
