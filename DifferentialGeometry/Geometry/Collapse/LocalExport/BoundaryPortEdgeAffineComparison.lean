@@ -46,7 +46,7 @@ theorem EdgeFamilyOn.abs_deriv_le
     ((F.contMDiffOn_coord hj).contMDiffAt (isOpen_ball.mem_nhds hx)).mdifferentiableAt (by simp)
   have h := abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_univ (mem_univ x) hud
     (fun y _ z _ => F.coord_lipschitz_of_nonneg hσ hj y z) w
-  rw [sqrt_inv_sq_mul_KC2 hri, abs_mul, abs_of_pos (div_pos hrj hri)]
+  rw [sqrt_inv_sq_mul hri, abs_mul, abs_of_pos (div_pos hrj hri)]
   have hq := Real.sqrt_nonneg (g.inner x w w)
   calc ρ j / ρ i * |mvfderiv 𝓘(ℝ, E3) (F.coord j) x w|
       ≤ ρ j / ρ i * ((1 + σc) / ρ j * Real.sqrt (g.inner x w w)) :=

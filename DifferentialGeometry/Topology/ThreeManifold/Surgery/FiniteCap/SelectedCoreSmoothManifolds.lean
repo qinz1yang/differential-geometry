@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
+public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingRestriction
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreIntrinsicBoundary
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreSmoothEmbedding
@@ -15,8 +17,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev SelectedCoreE2 := EuclideanSpace ℝ (Fin 2)
 abbrev selectedCoreHalfSpaceProdModel := (𝓡 2).prod (𝓡∂ 1)
-abbrev SelectedCoreIC := (𝓡 2).prod 𝓘(ℝ)
-abbrev SelectedCoreIH := ModelProd SelectedCoreE2 (EuclideanHalfSpace 1)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -31,25 +31,25 @@ def retainedCoreOpen : Opens (cutCore f) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
   exact ⟨retainedCore f R, (isClopen_retained_discardedCore hδ f hf hdisj R).1.isOpen⟩
 
-@[instance_reducible] def retainedCoreChartedSpace : ChartedSpace SelectedCoreIH (retainedCore f R) := by
-  let : ChartedSpace SelectedCoreIH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  exact inferInstanceAs (ChartedSpace SelectedCoreIH (retainedCoreOpen I hdim hδ f hf hdisj R))
+@[instance_reducible] def retainedCoreChartedSpace : ChartedSpace DifferentialGeometry.Manifold.ProdModel (retainedCore f R) := by
+  let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+  exact inferInstanceAs (ChartedSpace DifferentialGeometry.Manifold.ProdModel (retainedCoreOpen I hdim hδ f hf hdisj R))
 
-variable (hs : ∀ i, IsLocalDiffeomorph SelectedCoreIC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph SphereCylinderModel I ∞ (f i))
 
 include hs in
 theorem retainedCore_isManifold :
-    let : ChartedSpace SelectedCoreIH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
+    let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
     IsManifold selectedCoreHalfSpaceProdModel ∞ (retainedCore f R) := by
-  let : ChartedSpace SelectedCoreIH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+  let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
   let : IsManifold selectedCoreHalfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   exact inferInstanceAs (IsManifold selectedCoreHalfSpaceProdModel ∞ (retainedCoreOpen I hdim hδ f hf hdisj R))
 
 include hs in
 theorem retainedCore_ambientInclusion_isSmoothEmbedding :
-    let : ChartedSpace SelectedCoreIH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
+    let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
     IsSmoothEmbedding selectedCoreHalfSpaceProdModel I ∞ (fun p : retainedCore f R => p.val.val) := by
-  let : ChartedSpace SelectedCoreIH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+  let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
   let : IsManifold selectedCoreHalfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   exact isSmoothEmbedding_restrictOpen selectedCoreHalfSpaceProdModel I (Subtype.val : cutCore f → M)
     (cutCore_ambientInclusion_isSmoothEmbedding I hdim hδ f hf hdisj hs)
@@ -57,11 +57,11 @@ theorem retainedCore_ambientInclusion_isSmoothEmbedding :
 
 include hs in
 theorem retainedCore_boundary_eq_cuttingSpheres :
-    let : ChartedSpace SelectedCoreIH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
+    let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
     selectedCoreHalfSpaceProdModel.boundary (retainedCore f R) = (Subtype.val : retainedCore f R → cutCore f) ⁻¹'
       range (cuttingSphereAttachment hδ f (fun i => (hf i).injective) hdisj) := by
-  let : ChartedSpace SelectedCoreIH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : ChartedSpace SelectedCoreIH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
+  let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+  let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
   have hb : selectedCoreHalfSpaceProdModel.boundary (cutCore f) =
       range (cuttingSphereAttachment hδ f (fun i => (hf i).injective) hdisj) :=
     cutCore_boundary_eq_cuttingSpheres I hdim hδ f hf hdisj hs
@@ -70,8 +70,8 @@ theorem retainedCore_boundary_eq_cuttingSpheres :
 
 include hs in
 theorem retained_discardedCore_smooth_embeddings :
-    let : ChartedSpace SelectedCoreIH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
-    let : ChartedSpace SelectedCoreIH (discardedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj Rᶜ
+    let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
+    let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (discardedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj Rᶜ
     IsManifold selectedCoreHalfSpaceProdModel ∞ (retainedCore f R) ∧
     IsManifold selectedCoreHalfSpaceProdModel ∞ (discardedCore f R) ∧
     IsSmoothEmbedding selectedCoreHalfSpaceProdModel I ∞ (fun p : retainedCore f R => p.val.val) ∧

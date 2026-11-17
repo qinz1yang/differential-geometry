@@ -17,7 +17,6 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
 abbrev FullMetricWindowCover.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev FullMetricWindowCover.IC := (𝓡 2).prod 𝓘(ℝ)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [Fact (Module.finrank ℝ E = 3)] [TopologicalSpace H]
@@ -27,7 +26,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   (hδ : ∀ i, 0 < precision i) (f : ∀ i : ι, bufferedCylinder (precision i) → M)
   (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
   (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-  (hs : ∀ i, IsLocalDiffeomorph FullMetricWindowCover.IC I ∞ (f i))
+  (hs : ∀ i, IsLocalDiffeomorph CylinderModel I ∞ (f i))
   (R : Set (ConnectedComponents (cutCore f))) (c : ℝ) (hc : 4 ≤ c)
 
 local notation "Q" => FiniteCapQuotient transitionEnd_pos hδ f

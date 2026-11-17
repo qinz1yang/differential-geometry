@@ -348,7 +348,7 @@ theorem zero_derivative
     have hb := abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_ball (mem_ball_self hrx)
       hdiff hlip' z
     have hg0 := Real.sqrt_nonneg (g.inner x z z)
-    rw [smul_apply, smul_eq_mul, abs_mul, abs_of_pos hs0, sqrt_inv_sq_mul_KC2 hri]
+    rw [smul_apply, smul_eq_mul, abs_mul, abs_of_pos hs0, sqrt_inv_sq_mul hri]
     have hk' : (P.zero.zero k hk).radius / ρ i *
         ((1 + ζ) * (P.zero.zero k hk).radius⁻¹ * Real.sqrt (g.inner x z z)) =
         (1 + ζ) * ((ρ i)⁻¹ * Real.sqrt (g.inner x z z)) := by field_simp

@@ -223,7 +223,7 @@ theorem reference_bounds_wide
         (by simp)
     have h := abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_univ (mem_univ q) hud
       (fun y _ z _ => F.coord_lipschitz_max hi y z) w
-    rw [sqrt_inv_sq_mul_KC2 hri]
+    rw [sqrt_inv_sq_mul hri]
     have hmax : max (1 + σc) 0 ≤ 2 := max_le (by linarith) (by norm_num)
     have hs := Real.sqrt_nonneg (g.inner q w w)
     have hk : 0 ≤ (ρ i)⁻¹ * Real.sqrt (g.inner q w w) := by positivity

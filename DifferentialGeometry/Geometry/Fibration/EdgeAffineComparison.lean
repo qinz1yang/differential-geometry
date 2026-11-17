@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.InnerProductSpace.AsymmetricTestSaturation
 public import DifferentialGeometry.Geometry.Fibration.BlockBudgets
 public import DifferentialGeometry.Geometry.Fibration.EdgeChartTests
+public import DifferentialGeometry.Geometry.Fibration.FreezeScale
 
 @[expose] public section
 
@@ -30,10 +31,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ : ℝ}
 
-theorem sqrt_inv_sq_mul_KC2 {R q : ℝ} (hR : 0 < R) :
-    Real.sqrt ((R)⁻¹ ^ 2 * q) = R⁻¹ * Real.sqrt q := by
-  rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (inv_pos.mpr hR).le]
-
 theorem EdgeFamily.abs_deriv_le
     (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) (hσ : 0 ≤ 1 + σc) {i j : X}
     (hj : j ∈ F.centres) {x : X} (hx : x ∈ ball j (100 * Δ * ρ j)) (w : TangentSpace 𝓘(ℝ, E3) x) :
@@ -45,7 +42,7 @@ theorem EdgeFamily.abs_deriv_le
     ((F.contMDiffOn_coord hj).contMDiffAt (isOpen_ball.mem_nhds hx)).mdifferentiableAt (by simp)
   have h := abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_univ (mem_univ x) hud
     (fun y _ z _ => F.coord_lipschitz hσ hj y z) w
-  rw [sqrt_inv_sq_mul_KC2 hri, abs_mul, abs_of_pos (div_pos hrj hri)]
+  rw [sqrt_inv_sq_mul hri, abs_mul, abs_of_pos (div_pos hrj hri)]
   have hq := Real.sqrt_nonneg (g.inner x w w)
   calc ρ j / ρ i * |mvfderiv 𝓘(ℝ, E3) (F.coord j) x w|
       ≤ ρ j / ρ i * ((1 + σc) / ρ j * Real.sqrt (g.inner x w w)) :=

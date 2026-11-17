@@ -21,7 +21,6 @@ open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev FullMetricInitialComparison.ModelGE3 := EuclideanSpace ℝ (Fin 3)
-abbrev FullMetricInitialComparison.ModelGIC := (𝓡 2).prod 𝓘(ℝ)
 private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace FullMetricInitialComparison.ModelGE3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
@@ -89,7 +88,7 @@ theorem exists_uniform_finiteFullPreparedMetric_initial_standard_cap_comparison
       (hδ : ∀ i, 0 < precision i) (f : ∀ i : ι, bufferedCylinder (precision i) → M)
       (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
       (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-      (hs : ∀ i, IsLocalDiffeomorph FullMetricInitialComparison.ModelGIC I ∞ (f i))
+      (hs : ∀ i, IsLocalDiffeomorph CylinderModel I ∞ (f i))
       (U : Opens M) (g : SmoothRiemannianMetric I U)
       (R : Set (ConnectedComponents (cutCore f)))
       (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R) U)

@@ -17,50 +17,6 @@ namespace DifferentialGeometry.MetricGeometry
 
 universe u
 
-theorem cfs05_row_CFSA (k : ℕ) (C : ℝ) (hC : 0 ≤ C) :
-    ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∃ F : ℕ → ℝ, (∀ m, 0 ≤ F m) ∧
-      ∀ (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-        [FiniteDimensional ℝ H] (S T : Set H), S ⊆ T → TotallyBounded S →
-        ∀ (r : H → ℝ) (P : H → Submodule ℝ H),
-        (∀ x ∈ S, Module.finrank ℝ (P x) = k) →
-        ∀ rmin R δ : ℝ, 0 < rmin →
-        (∀ x ∈ S, rmin ≤ r x) → (∀ x ∈ S, r x ≤ R) →
-        0 < δ → δ ≤ δ₀ →
-        (∀ x ∈ S, ∀ y ∈ S, |r y - r x| ≤ C * (dist x y + r x)) →
-        (∀ x ∈ S, hausdorffEDist (T ∩ ball x (r x / δ))
-          ((AffineSubspace.mk' x (P x) : Set H) ∩ ball x (r x / δ)) ≤
-            ENNReal.ofReal (δ * r x)) →
-        let ℓ : ℝ := 1 / (100 * (C + 1))
-        let α : ℝ := ℓ / 4
-        ∃ (I : Set H) (hI : I.Finite), I ⊆ S ∧
-          I.PairwiseDisjoint (fun i => ball i (ℓ * r i)) ∧
-          ((⋃ x ∈ S, ball x (ℓ * r x)) ⊆ ⋃ i ∈ I, ball i (5 * ℓ * r i)) ∧
-          let w : H → H → ℝ := fun i y =>
-            ballCutoff i (10 * ℓ * r i) (2 * (10 * ℓ * r i)) y /
-              (∑ a ∈ hI.toFinset, ballCutoff a (10 * ℓ * r a) (2 * (10 * ℓ * r a)) y)
-          let Q : H → Submodule ℝ H := fun y =>
-            ⨆ μ ∈ ball (1 : ℝ) (1 / 2), Module.End.eigenspace
-              (∑ i ∈ hI.toFinset, w i y • (P i)ᗮ.starProjection).toLinearMap μ
-          let η : H → H := fun y => (Q y).starProjection
-            (y - ∑ i ∈ hI.toFinset, w i y • i)
-          ContDiffOn ℝ ∞ η (⋃ i ∈ I, ball i (6 * ℓ * r i)) ∧
-          let Ω : Set H := ⋃ i ∈ I, ball i (6 * ℓ * r i)
-          let Z : Set H := {z | z ∈ Ω ∧ η z = 0}
-          IsProperMap (fun z : Z => (⟨z.1, z.2.1⟩ : Ω)) ∧
-          (∃ cs : ChartedSpace (Fin k → ℝ) Z,
-            let _ := cs
-            IsManifold 𝓘(ℝ, Fin k → ℝ) ∞ Z ∧
-            Manifold.IsSmoothEmbedding 𝓘(ℝ, Fin k → ℝ) 𝓘(ℝ, H) ∞ (Subtype.val : Z → H)) ∧
-          ∀ i ∈ I, ∃ g : P i → (P i)ᗮ,
-            ContDiffOn ℝ ∞ g (ball 0 (α * r i)) ∧
-            (∀ t ∈ ball 0 (α * r i), ‖g t‖ ≤ α * r i / 4 ∧
-              η (i + orthogonalCoordinateSum (P i) (t, g t)) = 0) ∧
-            (∀ t ∈ ball 0 (α * r i), ∀ n ∈ closedBall 0 (α * r i),
-              η (i + orthogonalCoordinateSum (P i) (t, n)) = 0 ↔ n = g t) ∧
-            ∀ m, ∀ t ∈ ball 0 (α * r i), ∀ j, j ≤ m →
-              ‖iteratedFDeriv ℝ j g t‖ ≤ F m * δ * r i * ((r i)⁻¹) ^ j :=
-  exists_uniform_cloud_smooth_interpolant.{u} k C hC
-
 end DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -280,7 +236,7 @@ theorem cloud_cover (st : Fin 3) :
         ∃ I : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), I.Finite ∧
           I ⊆ gafCloud P.toLocalChartFamily P.zero st ∧
           I.PairwiseDisjoint (fun i => ball i (1 / 300 * (sg * ρ (sel i)))) := by
-  obtain ⟨δ₀, hδ₀, F, -, hker⟩ := cfs05_row_CFSA.{0} (gafStageDim st) 2 (by norm_num)
+  obtain ⟨δ₀, hδ₀, F, -, hker⟩ := exists_uniform_cloud_smooth_interpolant.{0} (gafStageDim st) 2 (by norm_num)
   refine ⟨δ₀, hδ₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
     hΛ hΔ hμ hτ he hLΛ sel hsel sg hsg hsg2 plane hdim δc hδc hδcd hcloud
