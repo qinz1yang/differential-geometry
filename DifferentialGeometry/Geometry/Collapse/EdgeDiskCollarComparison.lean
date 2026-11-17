@@ -9,6 +9,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.Buf
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.Calculus.Threshold
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
 
 @[expose] public section
 

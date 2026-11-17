@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.UnitVolumeNoncollapsing
 public import DifferentialGeometry.Geometry.Comparison.AlmostEuclideanSubballReduction
+public import DifferentialGeometry.Analysis.Integration.Measure.OpenSubtypeBall
+public import DifferentialGeometry.Geometry.Metric.Restriction
 
 @[expose] public section
 

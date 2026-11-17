@@ -26,6 +26,8 @@ public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 public import Mathlib.Topology.Metrizable.ContinuousMap
 public import Mathlib.Topology.Order.IsLocallyClosed
 public import Mathlib.Topology.UniformSpace.Ascoli
+public import DifferentialGeometry.Analysis.Integration.Measure.NormalizedHausdorffMeasure
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
 
 @[expose] public section
 

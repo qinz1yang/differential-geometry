@@ -12,6 +12,7 @@ public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadra
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Geometry.Metric.Splitting.CompactCylinder
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
 
 @[expose] public section
 

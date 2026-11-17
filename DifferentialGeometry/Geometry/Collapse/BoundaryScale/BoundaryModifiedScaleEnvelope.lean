@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarCom
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarStatementG
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.StandingSequence
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScale
+public import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 
 @[expose] public section
 

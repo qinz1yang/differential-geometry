@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Metric.Volume.RestrictOpenBall
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Geometry.Metric.Gluing
 public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Geometry.Comparison.Volume.AsymptoticVolumeRatio
+public import DifferentialGeometry.Geometry.Measure.RiemannianBallVolume
 
 @[expose] public section
 

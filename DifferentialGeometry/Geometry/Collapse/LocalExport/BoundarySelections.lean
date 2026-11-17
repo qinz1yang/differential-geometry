@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
 public import DifferentialGeometry.Geometry.Metric.SupportComparisonLists
 public import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgeSelection
+public import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 
 @[expose] public section
 
