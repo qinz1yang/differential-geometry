@@ -48,7 +48,7 @@ theorem exists_positive_surface_local_product_of_curvatureOperator_rank_one
       phi (0, 0) = x ∧
       (localPullMetric g
         (fun y : K × O => phi (y.1.1, y.2.1)) hPhi =
-          h.prod ((euclideanMetric (E := ℝ)).restrictOpen O)) ∧
+          h.prod ((DifferentialGeometry.euclideanMetric (E := ℝ)).restrictOpen O)) ∧
       (∀ k : K, 0 < metricScalarAt h k) ∧
       (∀ (k : K) (v w : TangentSpace (perpModel g x e) k),
         LinearIndependent ℝ ![v, w] → 0 < Geometry.Riemannian.sectionalCurvature h k v w) ∧
