@@ -21,7 +21,7 @@ open Set Function Metric Topology Manifold
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology DifferentialGeometry.Manifold.RegularLevel
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Topology.Ehresmann
 
 attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc
   DifferentialGeometry.Topology.Handle.closedCellIsManifold
@@ -338,4 +338,4 @@ theorem exists_diskChart_of_sideBoundary_trivialization
 
 end Kernel
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Topology.Ehresmann

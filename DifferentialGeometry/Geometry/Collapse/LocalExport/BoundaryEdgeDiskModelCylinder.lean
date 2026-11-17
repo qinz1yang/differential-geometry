@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskChartFromTrivialization
+public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryDiskChart
 public import DifferentialGeometry.Topology.Embedding.Graph
 public import DifferentialGeometry.Topology.Handle.Embedding
 
@@ -50,7 +50,7 @@ theorem modelCylinder_diskChart :
   have hnorm : ∀ v : ℝ², 0 ≤ 1 - ‖v‖ ^ 2 ↔ ‖v‖ ≤ 1 := by
     intro v
     rw [sub_nonneg, pow_le_one_iff_of_nonneg (norm_nonneg v) two_ne_zero]
-  refine exists_diskChart_of_sideBoundary_trivialization hdim
+  refine Ehresmann.exists_diskChart_of_sideBoundary_trivialization hdim
     (Prod.snd : ℝ² × ℝ¹ → ℝ¹) (fun z => 1 - ‖z.1‖ ^ 2) contDiff_snd.contMDiff
     (contDiff_const.sub ((contDiff_norm_sq ℝ).comp contDiff_fst)).contMDiff univ isOpen_univ
     one_pos ?_ ?_ ?_ (fun w => ((w : ℝ²), (0 : ℝ¹)))

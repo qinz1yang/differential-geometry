@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.DiscCoreEmbedding
+public import DifferentialGeometry.Topology.VectorBundle.DiscCoreEmbedding
 public import DifferentialGeometry.Topology.Manifold.MorseHalfSpaceSmooth
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SelectedSmoothCore
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreConnectedness
@@ -19,7 +19,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.VectorBundle
 open DifferentialGeometry.Topology.Morse
-open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Manifold (morseHalfSpaceHomeomorphism morseHalfSpaceHomeomorphism_model
   morseEuclideanCoordinates morseHalfSpaceEuclideanChartedSpace morseHalfSpaceEuclidean_isManifold
   contMDiff_chartedSpaceTransHomeomorph_source_iff contMDiff_chartedSpaceTransHomeomorph_iff

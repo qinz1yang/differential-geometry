@@ -12,7 +12,7 @@ noncomputable section
 open Set Function _root_.Metric
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Klein
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -92,4 +92,4 @@ theorem le_edist_kleinPi (P : Klein.KleinPeriods) (x y : E3) (r : ℝ)
   rw [DifferentialGeometry.riemannianEDistOf_euclid, hg]
   exact ENNReal.ofReal_le_ofReal (h g)
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Klein

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.RankStrataApplications
+public import DifferentialGeometry.Geometry.Metric.Approximation.ScaledSplittingRankBounds
 public import DifferentialGeometry.Geometry.Metric.Approximation.RayConeAtInfinityApplications
 public import DifferentialGeometry.Geometry.Metric.Approximation.RayConeLimitProperties
 
@@ -64,7 +64,7 @@ theorem exists_eventually_scaledSplittingRank_le_two_of_dimH_le_two :
           @scaledSplittingRank.{u, u} Y mY (fun _ => R)
             (fun _ => hR) β q ≤ 2 := by
   obtain ⟨η, hη, hη10, hex⟩ :=
-    DifferentialGeometry.Geometry.Collapse.exists_uniform_scaled_rank_bound_of_model.{u, u}
+    exists_uniform_scaled_rank_bound_of_model.{u, u}
   refine ⟨η, hη, fun Y mY _ hcomp hseg hdim q β hβ => ?_⟩
   obtain ⟨C, mC, o, -, -, hCc, hCseg, hCcomp, hCdim, hK⟩ :=
     exists_cone_at_infinity_package_of_fourPointComparison_zero hcomp hseg q

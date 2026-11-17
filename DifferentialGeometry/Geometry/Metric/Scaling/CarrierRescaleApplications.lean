@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.CarrierRescale
+public import DifferentialGeometry.Geometry.Metric.Scaling.CarrierRescale
 
 @[expose] public section
 
@@ -37,7 +37,8 @@ theorem rescaledCarrier_minimizingDirections {S : Type} [mS : MetricSpace S] [Ch
         (letI := mS.rescale Δ⁻¹ (inv_pos.mpr hΔ)
          u ∈ κΔ.finiteMinimizingDirectionsTo Y s) →
           Δ⁻¹ • u ∈ κ.finiteMinimizingDirectionsTo Y s := by
-  obtain ⟨κΔ, -, hsec, -, hback, hpack⟩ := exists_rescaled_carrier_metric κ hκnorm hκsec hΔ
+  obtain ⟨κΔ, -, hsec, -, hback, hpack⟩ :=
+    Geometry.Metric.exists_rescaled_carrier_metric κ hκnorm hκsec hΔ
   refine ⟨κΔ, hsec, ?_, fun u hu => hback Y s u hu⟩
   have neZero_LFR28R12 : NeZero (Module.finrank ℝ E2) :=
     ⟨by rw [finrank_euclideanSpace_fin]; norm_num⟩

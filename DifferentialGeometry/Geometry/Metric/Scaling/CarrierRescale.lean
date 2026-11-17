@@ -15,7 +15,7 @@ open Bundle Set Filter Metric Manifold MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
 
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Metric
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -94,4 +94,4 @@ theorem exists_rescaled_carrier_metric {S : Type} [mS : MetricSpace S] [ChartedS
   · exact isRiemannianManifold_rescale_finiteScaleMetric inferInstance κ hκnorm inferInstance hΔi |>.imp_right
       fun h => ⟨(MetricSpace.rescale_completeSpace_iff mS Δ⁻¹ hΔi).mpr hcS, h⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Metric

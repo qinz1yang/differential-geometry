@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskChartFromTrivialization
+public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryDiskChart
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartLocal
 
 @[expose] public section
@@ -167,7 +167,7 @@ theorem smoothDiskChartAt_of_localRecord (hdim : Module.finrank ℝ E = 1 + 1 + 
     rw [← hψrim w]
     exact sub_eq_zero.trans eq_comm
   obtain ⟨ε', hε', hball, Φ, hΦemb, hΦrange, hΦg, hΦrim⟩ :=
-    exists_diskChart_of_sideBoundary_trivialization hdim g Bh hg hBh R hR hε hregR hregbR
+    Ehresmann.exists_diskChart_of_sideBoundary_trivialization hdim g Bh hg hBh R hR hε hregR hregbR
       hhprop ψ hψ hψr' hrim
   obtain ⟨h0, hσsm, hσemb, hσinj, -, hσrange⟩ := baseChart_of_localRecord κ σ₀ Wb Mk
     (O' ∩ Pi) ha hb hc hy' hε' (hball.trans hsub) (fun b hb' => hO b (hball hb'))

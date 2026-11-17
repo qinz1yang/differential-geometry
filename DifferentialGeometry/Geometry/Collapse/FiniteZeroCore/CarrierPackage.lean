@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierComparisonMaps
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierRechartApplications
+public import DifferentialGeometry.Geometry.Metric.Pullback.CarrierRechartRiemannian
 
 @[expose] public section
 
@@ -100,8 +100,8 @@ theorem exists_carrierRechart_with_unitRadialField
   obtain ⟨Λ⟩ := FiniteDimensional.nonempty_continuousLinearEquiv_of_finrank_eq hfin
   have instNZ_LFR49FIN : NeZero (Module.finrank ℝ E3) :=
     ⟨by rw [finrank_euclideanSpace_fin]; norm_num⟩
-  have hmn := carrierRechart_order_le r
-  have hms := carrierRechart_order_add_one_le (le_trans (by norm_num) hr : (4 : ℕ∞) ≤ r)
+  have hmn := Metric.carrierRechart_order_le r
+  have hms := Metric.carrierRechart_order_add_one_le (le_trans (by norm_num) hr : (4 : ℕ∞) ≤ r)
   let G' := Metric.CarrierRechart.metric Λ e G hmn hms
   let rb : RiemannianBundle
       (fun y : Metric.CarrierRechart e.toHomeomorph Λ => TangentSpace I3 y) := ⟨G'.toRiemannianMetric⟩
@@ -116,7 +116,7 @@ theorem exists_carrierRechart_with_unitRadialField
   let Ψ := Metric.CarrierRechart.ofTransported e.toHomeomorph Λ
   have hinf : (∞ : ℕ∞ω) ≠ 0 := by simp
   refine ⟨Metric.CarrierRechart e.toHomeomorph Λ, inferInstance, inferInstance, inferInstance, rb, hRM,
-    r - 4, carrierRechart_two_le_order hr, G', Metric.CarrierRechart.isometryEquiv e.toHomeomorph Λ,
+    r - 4, Metric.carrierRechart_two_le_order hr, G', Metric.CarrierRechart.isometryEquiv e.toHomeomorph Λ,
     Metric.CarrierRechart.diffeomorph e.toHomeomorph Λ, Metric.pushField Ψ W, jt, inferInstance,
     Metric.CarrierRechart.enorm_eq Λ e G hmn hms, hκ1, fun y v w => rfl, fun z => rfl,
     Metric.contMDiff_pushField Ψ hW, fun y => ?_, fun y hy => ?_, hjtpt, hjtexh, hjtconv, hjtdist,

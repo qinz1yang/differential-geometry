@@ -13,9 +13,8 @@ noncomputable section
 open Bundle Manifold Set Filter Function Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.FiniteSoul
 
-open DifferentialGeometry.Geometry.FiniteSoul
 open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -85,4 +84,4 @@ theorem hcone_isometryEquiv_iff {N N' C : Type*} [mN : MetricSpace N] [mN' : Met
 
 end Metric
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.FiniteSoul

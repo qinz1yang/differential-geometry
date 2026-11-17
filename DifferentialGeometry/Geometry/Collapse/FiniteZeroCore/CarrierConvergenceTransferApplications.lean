@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierConvergenceTransfer
+public import DifferentialGeometry.Geometry.Metric.Pullback.CarrierRechartConvergence
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.Module.Defs

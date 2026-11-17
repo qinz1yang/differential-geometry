@@ -13,7 +13,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Topology ContDiff Manifold
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 section Radial
 
@@ -102,4 +102,4 @@ theorem exists_soul_normal_radialProduct_homeomorph
 
 end SoulNormalBundle
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison.Soul

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.ApproxRankWiring
-public import DifferentialGeometry.Geometry.Collapse.MetricRank.SplittingOfThinProduct
+public import DifferentialGeometry.Geometry.Metric.Approximation.ThinProductSplitting
 
 @[expose] public section
 

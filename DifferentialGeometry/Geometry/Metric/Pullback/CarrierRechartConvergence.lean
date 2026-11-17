@@ -15,7 +15,7 @@ noncomputable section
 open Set Filter Bundle Metric Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Metric
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.MetricSmoothing
@@ -191,13 +191,13 @@ theorem _root_.DifferentialGeometry.Geometry.Metric.CarrierRechart.mapCPConverge
         (fun i => pullbackMetricCoefficients (g i)
           ((j i : N → Y i) ∘ (extChartAt 𝓘(ℝ, E) x).symm))
         (chartCoeff G x))
-    (y : Metric.CarrierRechart e.toHomeomorph Λ) {L : Set E} (hL : IsCompact L)
+    (y : CarrierRechart e.toHomeomorph Λ) {L : Set E} (hL : IsCompact L)
     (hLt : L ⊆ (extChartAt 𝓘(ℝ, E) y).target) :
     MapCPConvergenceOn L m
       (fun i => pullbackMetricCoefficients (g i)
-        ((j i : N → Y i) ∘ Metric.CarrierRechart.identity Λ e ∘ (extChartAt 𝓘(ℝ, E) y).symm))
-      (chartCoeff (Metric.CarrierRechart.metric Λ e G hmn hms) y) :=
-  mapCPConvergenceOn_chartCoeff_of_diffeomorph hms hmn (Metric.CarrierRechart.identity Λ e) G
-    (Metric.CarrierRechart.metric Λ e G hmn hms) (fun _ _ _ => rfl) g hmk j hexh hconv y hL hLt
+        ((j i : N → Y i) ∘ CarrierRechart.identity Λ e ∘ (extChartAt 𝓘(ℝ, E) y).symm))
+      (chartCoeff (CarrierRechart.metric Λ e G hmn hms) y) :=
+  mapCPConvergenceOn_chartCoeff_of_diffeomorph hms hmn (CarrierRechart.identity Λ e) G
+    (CarrierRechart.metric Λ e G hmn hms) (fun _ _ _ => rfl) g hmk j hexh hconv y hL hLt
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Metric

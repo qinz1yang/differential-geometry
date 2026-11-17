@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDiskSlice
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingSlice
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsOfBufferedDecomposition
 public import DifferentialGeometry.Topology.Fibration.Slice
 
@@ -100,17 +100,22 @@ theorem BoundaryStageGeometryOfBufferedDecomposition.edge_fibre_disk :
   have hy : P.ιedge c.1 ∈ dec.bases.base 1 := P.edge_range ⟨c.1, rfl⟩
   obtain ⟨σ, φ, O, h0, -, hσe, -, -, -, hφ, hrange, hf, -⟩ := dec.fibres.edge_chart _ hy
   refine ⟨fun z => φ (0, z), ?_, ?_⟩
-  · refine isSmoothEmbedding_slice_of_interior W φ hφ ?_
-    rintro _ ⟨p, rfl⟩
-    have hp : φ p ∈ dec.bases.source 1 := by
-      have : φ p ∈ range φ := mem_range_self p
-      rw [hrange] at this
-      exact this.1
-    rw [dec.bases.parent.edgeParent_cut] at hp
-    have : φ p ∈ P.edge.parent := by
-      rw [← SetLike.mem_coe, P.edge_ident.parent_eq]
-      exact hp.1
-    exact P.edge.parent_interior this
+  · have hr : range φ ⊆ (W.interior : Set W.Carrier) := by
+      rintro _ ⟨p, rfl⟩
+      have hp : φ p ∈ dec.bases.source 1 := by
+        have : φ p ∈ range φ := mem_range_self p
+        rw [hrange] at this
+        exact this.1
+      rw [dec.bases.parent.edgeParent_cut] at hp
+      have : φ p ∈ P.edge.parent := by
+        rw [← SetLike.mem_coe, P.edge_ident.parent_eq]
+        exact hp.1
+      exact P.edge.parent_interior this
+    cases W with
+    | mk k C o =>
+      cases k
+      · exact isSmoothEmbedding_slice_of_isSmoothEmbedding_prod hφ
+      · exact isSmoothEmbedding_slice_of_isSmoothEmbedding_prod_halfSpace hφ hr
   · rw [← P.edge_fibre_eq c]
     exact range_slice_eq_fibre h0 hσe.injective hrange hf
 

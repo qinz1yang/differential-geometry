@@ -34,10 +34,9 @@ noncomputable section
 open Set Function Bundle Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Topology.VectorBundle
 
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.VectorBundle
 open DifferentialGeometry.Topology.Morse
 open DifferentialGeometry.Manifold.RegularLevel
 
@@ -144,4 +143,4 @@ theorem discCore_comp_isSmoothEmbedding
 
 end DiscCore
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Topology.VectorBundle

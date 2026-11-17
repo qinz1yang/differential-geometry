@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.Klein.Metric
+public import DifferentialGeometry.Geometry.Metric.Klein.Metric
 
 @[expose] public section
 
@@ -18,7 +18,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] kleinMetricSpace
+attribute [local instance] Klein.kleinMetricSpace
 
 def kleinGlide (P : Klein.KleinPeriods) : Klein.KleinGroup P := ⟨0, 0, 1⟩
 
@@ -43,8 +43,8 @@ theorem kleinGlide_lifts_ne (P : Klein.KleinPeriods) (x y t : ℝ) :
 
 theorem dist_kleinPi_le (P : Klein.KleinPeriods) (x y : E3) :
     dist (Klein.kleinPi P x) (Klein.kleinPi P y) ≤ ‖x - y‖ := by
-  have h := edist_kleinPi_le P x y
-  rw [kleinMetricSpace_riemannianEDist_eq_dist P] at h
+  have h := Klein.edist_kleinPi_le P x y
+  rw [Klein.kleinMetricSpace_riemannianEDist_eq_dist P] at h
   exact (ENNReal.ofReal_le_ofReal_iff (norm_nonneg _)).mp h
 
 theorem dist_kleinPi_le_smul (P : Klein.KleinPeriods) (x y : E3) (g : Klein.KleinGroup P) :
@@ -56,8 +56,8 @@ theorem dist_kleinPi_le_smul (P : Klein.KleinPeriods) (x y : E3) (g : Klein.Klei
 theorem le_dist_kleinPi (P : Klein.KleinPeriods) (x y : E3) (r : ℝ)
     (h : ∀ g : Klein.KleinGroup P, r ≤ ‖x - g • y‖) :
     r ≤ dist (Klein.kleinPi P x) (Klein.kleinPi P y) := by
-  have h' := le_edist_kleinPi P x y r h
-  rw [kleinMetricSpace_riemannianEDist_eq_dist P] at h'
+  have h' := Klein.le_edist_kleinPi P x y r h
+  rw [Klein.kleinMetricSpace_riemannianEDist_eq_dist P] at h'
   exact (ENNReal.ofReal_le_ofReal_iff dist_nonneg).mp h'
 
 def kleinUnit : Klein.KleinPeriods := ⟨1, 1, 1, one_pos, one_pos, one_pos⟩

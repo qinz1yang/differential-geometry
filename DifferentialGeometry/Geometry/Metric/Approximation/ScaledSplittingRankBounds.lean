@@ -15,7 +15,7 @@ open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 
@@ -52,7 +52,7 @@ theorem exists_uniform_scaled_rank_bound_of_model :
   exact @hex M (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) p C mC hc c
     hseg hdim hcomp σ β hσ hβ f
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 

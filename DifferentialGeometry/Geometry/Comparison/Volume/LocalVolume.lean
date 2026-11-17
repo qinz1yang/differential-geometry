@@ -21,8 +21,9 @@ open Set Metric Filter Bundle Manifold Real
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Comparison.Toponogov DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Collapse
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison
 
 universe u
 
@@ -151,4 +152,4 @@ theorem eventually_local_coordinate_cubes_of_limit_dimension
     _ < r / 2 + 1 / 2 := add_lt_add hz hy
     _ < 2 := by linarith [hrsmall]
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison

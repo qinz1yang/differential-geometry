@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeModelGradientClauseApplications
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.CarrierRescale
+public import DifferentialGeometry.Geometry.Metric.Scaling.CarrierRescale
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowModelSurface
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.EdgeCoreGlobalSmoothingUniform
 import all DifferentialGeometry.Geometry.Exponential.Flat.FlatTorusSmooth
@@ -172,7 +172,8 @@ theorem edgeRowModelSurface {N W S : Type} [MetricSpace N] [ChartedSpace E3 N]
   have hk' : (3 : ℕ∞) ≤ (k : ℕ∞) := ENat.natCast_le_natCast.mpr hk
   have hk2 : (2 : ℕ∞) ≤ (k : ℕ∞) := le_trans (by norm_num) hk'
   have hm0 : m ≠ 0 := ne_of_gt (lt_of_lt_of_le (by norm_num) hm)
-  obtain ⟨κΔ, hκΔ, hsecΔ, htrans, -, hpkg⟩ := exists_rescaled_carrier_metric κ hκnorm hκsec hΔ
+  obtain ⟨κΔ, hκΔ, hsecΔ, htrans, -, hpkg⟩ :=
+    Geometry.Metric.exists_rescaled_carrier_metric κ hκnorm hκsec hΔ
   obtain ⟨hRiemR, hcR, hnR⟩ := hpkg
   have hψw : ψ (ψ.symm w₀) = w₀ := ψ.apply_symm_apply w₀
   have hdR : ∀ y y' : S, @dist S (mS.rescale Δ⁻¹ hΔi).toDist y y' = dist (ψ y) (ψ y') / Δ := by
