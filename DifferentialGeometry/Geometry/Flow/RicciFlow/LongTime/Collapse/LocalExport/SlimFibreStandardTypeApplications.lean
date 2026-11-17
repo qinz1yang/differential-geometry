@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelOrientation
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbedding
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.LocalExport.SlimFibreStandardType
 
@@ -112,11 +113,11 @@ theorem LocalChartFamilyWithZeroSublevelTypes.slim_level_standard_embedding
   rcases htype with ⟨⟨d⟩⟩ | ⟨⟨d⟩⟩
   · refine Or.inl fun a ha => ?_
     obtain ⟨ι, hι, he, hi, hr⟩ := hemb a ha
-    obtain ⟨h1, h2⟩ := isSmoothEmbedding_comp_diffeomorph_symm ι hι he hi d
+    obtain ⟨h1, h2⟩ := IsSmoothEmbedding.comp_diffeomorph_symm ι hι he hi d
     exact ⟨ι ∘ d.symm, h1, h2.trans hr⟩
   · refine Or.inr fun a ha => ?_
     obtain ⟨ι, hι, he, hi, hr⟩ := hemb a ha
-    obtain ⟨h1, h2⟩ := isSmoothEmbedding_comp_diffeomorph_symm ι hι he hi d
+    obtain ⟨h1, h2⟩ := IsSmoothEmbedding.comp_diffeomorph_symm ι hι he hi d
     exact ⟨ι ∘ d.symm, h1, h2.trans hr⟩
 
 end DifferentialGeometry.Geometry.Collapse

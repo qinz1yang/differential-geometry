@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.Ehresmann.CornerTubeChart
 public import DifferentialGeometry.Geometry.Fibration.EdgeCornerRegularity
 public import DifferentialGeometry.Geometry.Fibration.EdgeRimFibre
+public import DifferentialGeometry.Topology.Separation.NormalClosureSeparation
 
 @[expose] public section
 
@@ -36,18 +37,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
-
-theorem inter_frontier_nonempty_of_isPreconnected {Y : Type*} [TopologicalSpace Y]
-    {s t : Set Y} (hs : IsPreconnected s) (h1 : (s ∩ t).Nonempty) (h2 : (s ∩ tᶜ).Nonempty) :
-    (s ∩ frontier t).Nonempty := by
-  have hcov : s ⊆ closure t ∪ closure tᶜ := fun y _ => by
-    by_cases hy : y ∈ t
-    · exact Or.inl (subset_closure hy)
-    · exact Or.inr (subset_closure hy)
-  obtain ⟨y, hys, hyt⟩ := isPreconnected_closed_iff.mp hs _ _ isClosed_closure isClosed_closure hcov
-    (h1.mono (inter_subset_inter_right _ subset_closure))
-    (h2.mono (inter_subset_inter_right _ subset_closure))
-  exact ⟨y, hys, by rw [frontier_eq_closure_inter_closure]; exact hyt⟩
 
 namespace StageChainWithPlanes
 

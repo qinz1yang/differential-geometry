@@ -1,6 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.StageChainBaseFibres
+public import DifferentialGeometry.Topology.Manifold.Submersion
+public import DifferentialGeometry.Topology.Ehresmann.LocalTriviality
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbedding
 
 @[expose] public section
 
@@ -33,30 +36,6 @@ section Generic
 variable {E F H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-
-theorem regularLevel_open_inclusion {M : Type*} [TopologicalSpace M]
-    [ChartedSpace H M] [IsManifold I ∞ M] (V : TopologicalSpace.Opens M) (f : V → F) (a : F)
-    (hf : ContMDiff I 𝓘(ℝ, F) ∞ f) (hreg : ∀ x, f x = a → Surjective (mfderiv I 𝓘(ℝ, F) f x)) :
-    let _ := regularFiberChartedSpace f a hf hreg
-    ContMDiff 𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) I ∞
-        ((Subtype.val : V → M) ∘ (Subtype.val : {x // f x = a} → V)) ∧
-      Topology.IsEmbedding ((Subtype.val : V → M) ∘ (Subtype.val : {x // f x = a} → V)) ∧
-      ∀ y, Injective (mfderiv 𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) I
-        ((Subtype.val : V → M) ∘ (Subtype.val : {x // f x = a} → V)) y) := by
-  have h : PLift (letI := regularFiberChartedSpace f a hf hreg
-      ContMDiff 𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) I ∞
-          ((Subtype.val : V → M) ∘ (Subtype.val : {x // f x = a} → V)) ∧
-        Topology.IsEmbedding ((Subtype.val : V → M) ∘
-          (Subtype.val : {x // f x = a} → V)) ∧
-        ∀ y, Injective (mfderiv 𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) I
-          ((Subtype.val : V → M) ∘ (Subtype.val : {x // f x = a} → V)) y)) := by
-    letI := regularFiberChartedSpace f a hf hreg
-    letI : IsManifold 𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) ∞
-        {x // f x = a} := regularFiberIsManifold f a hf hreg
-    have hemb := isSmoothEmbedding_regularFiberInclusion V f a hf hreg
-    exact ⟨hemb.contMDiff, hemb.isEmbedding,
-      fun y => hemb.isImmersion.mfderiv_injective (by simp) y⟩
-  exact h.down
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [LocallyCompactSpace M] [SecondCountableTopology M]
@@ -129,7 +108,7 @@ theorem exists_embedding_pair_level_on_open (hdim : Module.finrank ℝ F < Modul
   obtain ⟨φ⟩ := nonempty_diffeomorph_levelSet_of_compact_transport h hh a hreg hQV hloc
   have he0 := isSmoothEmbedding_regularFiberInclusion V (fun y => h (y, 0)) a hh0 hreg0
   have he1 := isSmoothEmbedding_regularFiberInclusion V (fun y => h (y, 1)) a hh1 hreg1
-  obtain ⟨he1', hr1⟩ := isSmoothEmbedding_comp_diffeomorph_symm _ he1.contMDiff he1.isEmbedding
+  obtain ⟨he1', hr1⟩ := IsSmoothEmbedding.comp_diffeomorph_symm _ he1.contMDiff he1.isEmbedding
     (fun y => he1.isImmersion.mfderiv_injective (by simp) y) φ.symm
   have h0 : ∀ y : V, h (y, 0) = η y := fun y => by
     change (1 - 0 : ℝ) • η y + (0 : ℝ) • g y = η y
@@ -152,75 +131,6 @@ theorem exists_embedding_pair_level_on_open (hdim : Module.finrank ℝ F < Modul
       exact ⟨y.1.2, (h1 y.1).symm.trans y.2⟩
     · rintro ⟨hx, hxa⟩
       exact ⟨⟨⟨x, hx⟩, (h1 ⟨x, hx⟩).trans hxa⟩, rfl⟩
-
-omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
-  [LocallyCompactSpace M] [SecondCountableTopology M] in
-theorem chart_bundle_of_open {U : Set M} (hU : IsOpen U) {O : Set F} (hO : IsOpen O)
-    {f : M → F} (hf : ContMDiffOn I 𝓘(ℝ, F) ∞ f U) (hmaps : ∀ x ∈ U, f x ∈ O)
-    (hreg : ∀ x ∈ U, Surjective (mfderiv I 𝓘(ℝ, F) f x))
-    (hprop : ∀ Kc ⊆ O, IsCompact Kc → IsCompact {x | x ∈ U ∧ f x ∈ Kc})
-    (hsurj : ∀ y ∈ O, ∃ x ∈ U, f x = y) :
-    ContMDiff I 𝓘(ℝ, F) ∞ (fun x : (⟨U, hU⟩ : TopologicalSpace.Opens M) =>
-        (⟨f x, hmaps x x.2⟩ : (⟨O, hO⟩ : TopologicalSpace.Opens F))) ∧
-      IsProperMap (fun x : (⟨U, hU⟩ : TopologicalSpace.Opens M) =>
-        (⟨f x, hmaps x x.2⟩ : (⟨O, hO⟩ : TopologicalSpace.Opens F))) ∧
-      Surjective (fun x : (⟨U, hU⟩ : TopologicalSpace.Opens M) =>
-        (⟨f x, hmaps x x.2⟩ : (⟨O, hO⟩ : TopologicalSpace.Opens F))) ∧
-      ∀ x, Surjective (mfderiv I 𝓘(ℝ, F) (fun x : (⟨U, hU⟩ : TopologicalSpace.Opens M) =>
-        (⟨f x, hmaps x x.2⟩ : (⟨O, hO⟩ : TopologicalSpace.Opens F))) x) := by
-  let V : TopologicalSpace.Opens M := ⟨U, hU⟩
-  let W : TopologicalSpace.Opens F := ⟨O, hO⟩
-  let fW : V → W := fun x => ⟨f x, hmaps x x.2⟩
-  have hfV : ContMDiff I 𝓘(ℝ, F) ∞ (fun x : V => f x) :=
-    hf.comp_contMDiff (contMDiff_subtype_val (I := I)) (fun y => y.2)
-  have hsm : ContMDiff I 𝓘(ℝ, F) ∞ fW :=
-    (DifferentialGeometry.Manifold.contMDiff_subtypeVal_comp_iff W fW).mp hfV
-  refine ⟨hsm, ?_, fun y => ?_, fun x => ?_⟩
-  · rw [_root_.isProperMap_iff_isCompact_preimage]
-    refine ⟨hsm.continuous, fun Kc hK => ?_⟩
-    have hK' : IsCompact ((Subtype.val : W → F) '' Kc) := hK.image continuous_subtype_val
-    have hsub : (Subtype.val : W → F) '' Kc ⊆ O := by
-      rintro _ ⟨z, -, rfl⟩
-      exact z.2
-    rw [Topology.IsEmbedding.subtypeVal.isCompact_iff]
-    convert hprop _ hsub hK' using 1
-    ext x
-    constructor
-    · rintro ⟨y, hy, rfl⟩
-      exact ⟨y.2, fW y, hy, rfl⟩
-    · rintro ⟨hx, z, hz, hzx⟩
-      refine ⟨⟨x, hx⟩, ?_, rfl⟩
-      have : fW ⟨x, hx⟩ = z := Subtype.ext hzx.symm
-      change fW ⟨x, hx⟩ ∈ Kc
-      rw [this]
-      exact hz
-  · obtain ⟨x, hx, hfx⟩ := hsurj y.1 y.2
-    exact ⟨⟨x, hx⟩, Subtype.ext hfx⟩
-  · have h1 := DifferentialGeometry.mfderiv_subtypeVal_comp (I := I) (J := 𝓘(ℝ, F)) fW x
-    have h2 := DifferentialGeometry.mfderiv_restrict_open (I := I) (J := 𝓘(ℝ, F)) f V x
-    change Surjective (mfderiv I 𝓘(ℝ, F) fW x)
-    rw [← h1]
-    change Surjective (mfderiv I 𝓘(ℝ, F) (fun z : V => f z) x)
-    rw [h2]
-    exact hreg x.1 x.2
-
-theorem local_trivial_of_proper_submersion {E' F' H' H'' M' N' : Type*}
-    [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
-    [NormedAddCommGroup F'] [NormedSpace ℝ F'] [FiniteDimensional ℝ F']
-    [TopologicalSpace H'] [TopologicalSpace H''] [TopologicalSpace M'] [ChartedSpace H' M']
-    [TopologicalSpace N'] [ChartedSpace H'' N'] {I' : ModelWithCorners ℝ E' H'}
-    {J' : ModelWithCorners ℝ F' H''} [I'.Boundaryless] [J'.Boundaryless] [IsManifold I' ∞ M']
-    [IsManifold J' ∞ N'] [T2Space M'] [SigmaCompactSpace M'] [T2Space N']
-    (f : M' → N') (hf : ContMDiff I' J' ∞ f) (hproper : IsProperMap f)
-    (hreg : ∀ x, Surjective (mfderiv I' J' f x)) (y : N') :
-    ∃ (Q : TopologicalSpace.Opens N') (hy : y ∈ Q) (hQ : IsOpen (f ⁻¹' Q))
-      (_ : ChartedSpace (Fin (Module.finrank ℝ E' - Module.finrank ℝ F') → ℝ) {x // f x = y})
-      (Θ : Diffeomorph (𝓘(ℝ, Fin (Module.finrank ℝ E' - Module.finrank ℝ F') → ℝ).prod J') I'
-        ({x : M' // f x = y} × Q) (⟨f ⁻¹' Q, hQ⟩ : TopologicalSpace.Opens M') ∞),
-      (∀ p, f (Θ p).1 = p.2.1) ∧ ∀ x, (Θ (x, ⟨y, hy⟩)).1 = x.1 := by
-  obtain ⟨Q, hy, Θ, h1, h2⟩ := ehresmann_local_triviality f hf hproper hreg y
-  exact ⟨Q, hy, Q.isOpen.preimage hf.continuous,
-    regularFiberChartedSpace f y hf (fun x _ => hreg x), Θ, h1, h2⟩
 
 end Generic
 
@@ -571,7 +481,13 @@ theorem circle_local_trivial (C : StageChain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1
   have : LocallyCompactSpace
       (⟨_, C.isOpen_circleChartSource i⟩ : TopologicalSpace.Opens X) :=
     (C.isOpen_circleChartSource i).locallyCompactSpace
-  exact ⟨hmaps, fun y => local_trivial_of_proper_submersion _ hsm hpr hreg y⟩
+  exact ⟨hmaps, fun y => by
+    let fW : (⟨_, C.isOpen_circleChartSource i⟩ : TopologicalSpace.Opens X) →
+        (⟨ball (0 : ℝ²) 4, isOpen_ball⟩ : TopologicalSpace.Opens ℝ²) :=
+      fun x => ⟨C.circleChartCoord i x, hmaps x x.2⟩
+    obtain ⟨Q, hy, Θ, h1, h2⟩ := ehresmann_local_triviality fW hsm hpr hreg y
+    exact ⟨Q, hy, Q.isOpen.preimage hsm.continuous,
+      regularFiberChartedSpace fW y hsm (fun x _ => hreg x), Θ, h1, h2⟩⟩
 
 theorem slim_local_trivial (C : StageChain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (i : P.toLocalChartFamily.slim.finite_centres.toFinset) :
@@ -592,7 +508,13 @@ theorem slim_local_trivial (C : StageChain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 /
   have : LocallyCompactSpace
       (⟨_, C.isOpen_slimChartSource i⟩ : TopologicalSpace.Opens X) :=
     (C.isOpen_slimChartSource i).locallyCompactSpace
-  exact ⟨hmaps, fun y => local_trivial_of_proper_submersion _ hsm hpr hreg y⟩
+  exact ⟨hmaps, fun y => by
+    let fW : (⟨_, C.isOpen_slimChartSource i⟩ : TopologicalSpace.Opens X) →
+        (⟨ball (0 : ℝ) (4 * (10 ^ 5 * Δ)), isOpen_ball⟩ : TopologicalSpace.Opens ℝ) :=
+      fun x => ⟨C.slimChartCoord i x, hmaps x x.2⟩
+    obtain ⟨Q, hy, Θ, h1, h2⟩ := ehresmann_local_triviality fW hsm hpr hreg y
+    exact ⟨Q, hy, Q.isOpen.preimage hsm.continuous,
+      regularFiberChartedSpace fW y hsm (fun x _ => hreg x), Θ, h1, h2⟩⟩
 
 theorem circle_level_nonempty (C : StageChain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10)

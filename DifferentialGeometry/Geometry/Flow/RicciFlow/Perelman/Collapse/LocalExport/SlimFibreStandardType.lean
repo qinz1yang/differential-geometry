@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreStandardType
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbedding
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.SlimFibreDiffeomorph
 
 @[expose] public section
@@ -86,10 +87,10 @@ theorem SlimChart.exists_standard_level_embedding {g : SmoothRiemannianMetric �
   rcases c.zero_fibre_standard_type hK hΔ P Q with ⟨⟨d⟩⟩ | ⟨⟨d⟩⟩
   · refine Or.inl fun a ha => ?_
     obtain ⟨ι, hι, he, hi, hr⟩ := hemb a ha
-    obtain ⟨h1, h2⟩ := isSmoothEmbedding_comp_diffeomorph_symm ι hι he hi d
+    obtain ⟨h1, h2⟩ := IsSmoothEmbedding.comp_diffeomorph_symm ι hι he hi d
     exact ⟨ι ∘ d.symm, h1, h2.trans hr⟩
   · refine Or.inr fun a ha => ?_
     obtain ⟨ι, hι, he, hi, hr⟩ := hemb a ha
-    obtain ⟨h1, h2⟩ := isSmoothEmbedding_comp_diffeomorph_symm ι hι he hi d
+    obtain ⟨h1, h2⟩ := IsSmoothEmbedding.comp_diffeomorph_symm ι hι he hi d
     exact ⟨ι ∘ d.symm, h1, h2.trans hr⟩
 end DifferentialGeometry.Geometry.Collapse

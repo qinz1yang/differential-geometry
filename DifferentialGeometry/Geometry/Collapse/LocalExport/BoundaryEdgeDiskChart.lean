@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryDiskChart
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartLocal
+public import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
 
 @[expose] public section
 
@@ -31,33 +32,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {HM : Type} [TopologicalSpace HM] {IM : ModelWithCorners ℝ EM HM}
   {M : Type} [TopologicalSpace M] [ChartedSpace HM M]
   {H : Type} [NormedAddCommGroup H] [NormedSpace ℝ H]
-
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ N] [T2Space N]
-  [LocallyCompactSpace N] [SecondCountableTopology N] in
-theorem surjective_mfderiv_pair_const_sub {g : N → ℝ¹} {t : N → ℝ} {x : N} (a : ℝ)
-    (hg : MDifferentiableAt I 𝓘(ℝ, ℝ¹) g x) (ht : MDifferentiableAt I 𝓘(ℝ, ℝ) t x)
-    (hs : Surjective (mfderiv I 𝓘(ℝ, ℝ¹ × ℝ) (fun z => (g z, t z)) x)) :
-    Surjective (mfderiv I 𝓘(ℝ, ℝ¹ × ℝ) (fun z => (g z, a - t z)) x) := by
-  let L : (ℝ¹ × ℝ) →L[ℝ] ℝ¹ × ℝ :=
-    (ContinuousLinearMap.fst ℝ ℝ¹ ℝ).prod (-(ContinuousLinearMap.snd ℝ ℝ¹ ℝ))
-  have hF : HasMFDerivAt I 𝓘(ℝ, ℝ¹ × ℝ) (fun z => (g z, t z)) x
-      (mfderiv I 𝓘(ℝ, ℝ¹ × ℝ) (fun z => (g z, t z)) x) :=
-    (hg.prodMk_space ht).hasMFDerivAt
-  have hA := ((L.hasMFDerivAt (x := (g x, t x))).comp x hF).add
-    (hasMFDerivAt_const (I := I) (I' := 𝓘(ℝ, ℝ¹ × ℝ)) ((0 : ℝ¹), a) x)
-  have heq : (fun z => (g z, a - t z)) =
-      ((L ∘ fun z => (g z, t z)) + fun _ => ((0 : ℝ¹), a)) := by
-    funext z
-    refine Prod.ext (add_zero _).symm ?_
-    change a - t z = -t z + a
-    ring
-  intro q
-  obtain ⟨v, hv⟩ := hs (q.1, -q.2)
-  refine ⟨v, ?_⟩
-  rw [heq, hA.mfderiv]
-  change L (mfderiv I 𝓘(ℝ, ℝ¹ × ℝ) (fun z => (g z, t z)) x v) + 0 = q
-  rw [hv, add_zero]
-  exact Prod.ext rfl (neg_neg _)
 
 theorem smoothDiskChartAt_of_localRecord (hdim : Module.finrank ℝ E = 1 + 1 + 1)
     (ι : N → M) (hιe : IsEmbedding ι)
@@ -159,7 +133,7 @@ theorem smoothDiskChartAt_of_localRecord (hdim : Module.finrank ℝ E = 1 + 1 + 
       Surjective (mfderiv I 𝓘(ℝ, ℝ¹ × ℝ) (fun z => (g z, Bh z)) x) := by
     intro x hx hxB
     have hTa : T (ι x) = a := (sub_eq_zero.mp hxB).symm
-    exact surjective_mfderiv_pair_const_sub a ((hg x).mdifferentiableAt (by simp))
+    exact DifferentialGeometry.Analysis.surjective_mfderiv_pair_const_sub a ((hg x).mdifferentiableAt (by simp))
       ((hT x).mdifferentiableAt (by simp))
       (hregb x ((hXmem x).mpr ⟨hx.1, hxB.ge⟩) hTa hx.2.1.1 hx.2.1.2)
   have hrim : ∀ w, Bh (ψ w) = 0 ↔ ‖(w : ℝ²)‖ = 1 := by
@@ -207,13 +181,6 @@ theorem smoothDiskChartAt_of_localRecord (hdim : Module.finrank ℝ E = 1 + 1 + 
     change T (ι (Φ (x, w))) = a ↔ a - T (ι (Φ (x, w))) = 0
     rw [sub_eq_zero]
     exact eq_comm
-
-omit [T2Space N] [LocallyCompactSpace N] [SecondCountableTopology N] in
-theorem isSmoothEmbedding_comp_diskChart_of_boundaryless [FiniteDimensional ℝ EM]
-    [IM.Boundaryless] {ι : N → M} (hι : IsSmoothEmbedding I IM ∞ ι)
-    (Φ : ℝ¹ × ClosedCell 2 → N) (hΦ : IsSmoothEmbedding ((𝓡 1).prod (𝓡∂ 2)) I ∞ Φ) :
-    IsSmoothEmbedding ((𝓡 1).prod (𝓡∂ 2)) IM ∞ (ι ∘ Φ) :=
-  hι.comp_of_boundarylessManifold_middle hΦ (by simp)
 
 end Chart
 

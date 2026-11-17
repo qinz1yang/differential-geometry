@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.StageChainCircleFibration
 public import DifferentialGeometry.Geometry.Fibration.SlimLevelSet
 public import DifferentialGeometry.Analysis.Calculus.LinearFunctionals
+public import DifferentialGeometry.Geometry.Metric.WholeFiberLevelTypeNu
 
 @[expose] public section
 
@@ -31,34 +32,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
-
-theorem surjective_mfderiv_straightLine_restrict {M : Type*} [TopologicalSpace M]
-    [ChartedSpace E3 M] (U : TopologicalSpace.Opens M) (η f : M → ℝ) (y : U) {τ : ℝ}
-    (hτ : τ ∈ Icc (0 : ℝ) 1) (hη : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) η y)
-    (hf : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) f y) (ν : E3 → ℝ) {c K : ℝ} (hc : 0 ≤ c)
-    (hcK : c * K < 1)
-    (hR : ∃ R : ℝ →L[ℝ] E3, (show E3 →L[ℝ] ℝ from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) η y).comp R =
-      ContinuousLinearMap.id ℝ ℝ ∧ ∀ w, ν (R w) ≤ K * ‖w‖)
-    (hD : ∀ v : E3, ‖(show E3 →L[ℝ] ℝ from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) f y) v -
-      (show E3 →L[ℝ] ℝ from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) η y) v‖ ≤ c * ν v) :
-    Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun z : U => (1 - τ) • η z + τ • f z) y) := by
-  rw [DifferentialGeometry.mfderiv_restrict_open (fun x => (1 - τ) • η x + τ • f x) U y]
-  have hd := (hη.hasMFDerivAt.const_smul (1 - τ)).add (hf.hasMFDerivAt.const_smul τ)
-  rw [show (fun x => (1 - τ) • η x + τ • f x) = (1 - τ) • η + τ • f from rfl, hd.mfderiv]
-  obtain ⟨R, hRid, hRn⟩ := hR
-  set Dη : E3 →L[ℝ] ℝ := mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) η y
-  set Df : E3 →L[ℝ] ℝ := mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) f y
-  refine surjective_of_right_inverse_perturbation_nu Dη ((1 - τ) • Dη + τ • Df) R hRid ν
-    hRn (fun v => ?_) hc hcK
-  have hdiff : ((1 - τ) • Dη + τ • Df) v - Dη v = τ • (Df v - Dη v) := by
-    have hap : ((1 - τ) • Dη + τ • Df) v = (1 - τ) • Dη v + τ • Df v := rfl
-    rw [hap, sub_smul, one_smul, smul_sub]
-    abel
-  rw [hdiff, norm_smul, Real.norm_eq_abs, abs_of_nonneg hτ.1]
-  have h1 := hD v
-  have h0 : 0 ≤ ‖Df v - Dη v‖ := norm_nonneg _
-  calc τ * ‖Df v - Dη v‖ ≤ 1 * ‖Df v - Dη v‖ := mul_le_mul_of_nonneg_right hτ.2 h0
-    _ ≤ c * ν v := by rw [one_mul]; exact h1
 
 theorem nonempty_homeomorph_circleLevel_circle (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs
     K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)

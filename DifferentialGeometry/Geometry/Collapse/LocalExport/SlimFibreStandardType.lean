@@ -43,25 +43,4 @@ def addTorusDiffeomorph :
     contMDiff_invFun := (AddCircle.diffeomorphCircle.symm.contMDiff.comp contMDiff_fst).prodMk
       (AddCircle.diffeomorphCircle.symm.contMDiff.comp contMDiff_snd) }
 
-theorem isSmoothEmbedding_comp_diffeomorph_symm {EF HF ES HS EN HN : Type*}
-    [NormedAddCommGroup EF] [NormedSpace ℝ EF] [NormedAddCommGroup ES]
-    [NormedSpace ℝ ES] [FiniteDimensional ℝ ES] [Nontrivial ES] [NormedAddCommGroup EN]
-    [NormedSpace ℝ EN] [FiniteDimensional ℝ EN] [TopologicalSpace HF] [TopologicalSpace HS]
-    [TopologicalSpace HN] {IF : ModelWithCorners ℝ EF HF} {IS : ModelWithCorners ℝ ES HS}
-    {IN : ModelWithCorners ℝ EN HN} [IS.Boundaryless] [IN.Boundaryless]
-    {F S N : Type*} [TopologicalSpace F] [ChartedSpace HF F]
-    [TopologicalSpace S] [ChartedSpace HS S] [IsManifold IS ∞ S]
-    [TopologicalSpace N] [ChartedSpace HN N] [IsManifold IN ∞ N]
-    (ι : F → N) (hι : ContMDiff IF IN ∞ ι) (hemb : Topology.IsEmbedding ι)
-    (hinj : ∀ y, Injective (mfderiv IF IN ι y)) (d : F ≃ₘ⟮IF, IS⟯ S) :
-    IsSmoothEmbedding IS IN ∞ (ι ∘ d.symm) ∧ range (ι ∘ d.symm) = range ι := by
-  refine ⟨isSmoothEmbedding_of_injective_mfderiv_of_interior (by simp)
-    (hι.comp d.symm.contMDiff) (hemb.comp d.symm.toHomeomorph.isEmbedding) (fun y => ?_)
-    (fun _ => BoundarylessManifold.isInteriorPoint), d.symm.surjective.range_comp ι⟩
-  have hιd : MDifferentiableAt IF IN ι (d.symm y) := (hι _).mdifferentiableAt (by simp)
-  have hdd : MDifferentiableAt IS IF d.symm y := d.symm.contMDiff.contMDiffAt.mdifferentiableAt
-    (by simp)
-  rw [mfderiv_comp y hιd hdd]
-  exact (hinj (d.symm y)).comp (d.symm.mfderivToContinuousLinearEquiv (by simp) y).injective
-
 end DifferentialGeometry.Geometry.Collapse

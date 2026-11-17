@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainSmoothBases
 public import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
 public import DifferentialGeometry.Topology.Manifold.LinearChartAtlas
 public import DifferentialGeometry.Topology.Manifold.LinearChartMaps
+public import DifferentialGeometry.Topology.Manifold.Submersion
 
 @[expose] public section
 
@@ -23,50 +24,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-
-theorem surjective_mfderiv_of_immersion {E H' : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [TopologicalSpace H'] {I : ModelWithCorners ℝ E H'} {M : Type*}
-    [TopologicalSpace M] [ChartedSpace H' M] {EN HN : Type*} [NormedAddCommGroup EN]
-    [NormedSpace ℝ EN] [FiniteDimensional ℝ EN] [TopologicalSpace HN]
-    {J : ModelWithCorners ℝ EN HN} {N : Type*} [TopologicalSpace N] [ChartedSpace HN N]
-    {H E' : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [FiniteDimensional ℝ H]
-    [NormedAddCommGroup E'] [NormedSpace ℝ E'] (F : M → N) (ψ : N → H) (κ : H →L[ℝ] E') {x : M}
-    (hF : MDifferentiableAt I J F x) (hψ : MDifferentiableAt J 𝓘(ℝ, H) ψ (F x))
-    (hψi : Injective (mfderiv J 𝓘(ℝ, H) ψ (F x)))
-    (hdim : Module.finrank ℝ E' = Module.finrank ℝ EN)
-    (hs : Surjective (mfderiv I 𝓘(ℝ, E') (fun q => κ (ψ (F q))) x)) :
-    Surjective (mfderiv I J F x) := by
-  have hκ : MDifferentiableAt 𝓘(ℝ, H) 𝓘(ℝ, E') κ (ψ (F x)) := κ.differentiableAt.mdifferentiableAt
-  have hψF : MDifferentiableAt I 𝓘(ℝ, H) (fun q => ψ (F q)) x := hψ.comp x hF
-  have h1 : mfderiv I 𝓘(ℝ, H) (fun q => ψ (F q)) x =
-      (mfderiv J 𝓘(ℝ, H) ψ (F x)).comp (mfderiv I J F x) := mfderiv_comp x hψ hF
-  have h2 : mfderiv I 𝓘(ℝ, E') (fun q => κ (ψ (F q))) x =
-      (mfderiv 𝓘(ℝ, H) 𝓘(ℝ, E') κ (ψ (F x))).comp (mfderiv I 𝓘(ℝ, H) (fun q => ψ (F q)) x) :=
-    mfderiv_comp x hκ hψF
-  rw [h2, h1] at hs
-  have : FiniteDimensional ℝ (TangentSpace 𝓘(ℝ, H) (ψ (F x))) :=
-    inferInstanceAs (FiniteDimensional ℝ H)
-  have : FiniteDimensional ℝ (TangentSpace J (F x)) := inferInstanceAs (FiniteDimensional ℝ EN)
-  let Al := (mfderiv I J F x).toLinearMap
-  let Dl := (mfderiv J 𝓘(ℝ, H) ψ (F x)).toLinearMap
-  let Ll := (mfderiv 𝓘(ℝ, H) 𝓘(ℝ, E') κ (ψ (F x))).toLinearMap
-  have hs2 : Surjective (Ll ∘ₗ (Dl ∘ₗ Al)) := hs
-  have hRD : Module.finrank ℝ (LinearMap.range Dl) = Module.finrank ℝ EN :=
-    LinearMap.finrank_range_of_inj hψi
-  have hRT : LinearMap.range (Dl ∘ₗ Al) ≤ LinearMap.range Dl := LinearMap.range_comp_le_range Al Dl
-  have hge : Module.finrank ℝ E' ≤ Module.finrank ℝ (LinearMap.range (Dl ∘ₗ Al)) := by
-    have h3 : Module.finrank ℝ (LinearMap.range (Ll ∘ₗ (Dl ∘ₗ Al))) = Module.finrank ℝ E' := by
-      rw [LinearMap.range_eq_top.mpr hs2, finrank_top]
-      rfl
-    rw [← h3, LinearMap.range_comp]
-    exact Submodule.finrank_map_le _ _
-  have heq : LinearMap.range (Dl ∘ₗ Al) = LinearMap.range Dl :=
-    Submodule.eq_of_le_of_finrank_le hRT (by rw [hRD, ← hdim]; exact hge)
-  intro t
-  have ht : Dl t ∈ LinearMap.range Dl := ⟨t, rfl⟩
-  rw [← heq] at ht
-  obtain ⟨v, hv⟩ := ht
-  exact ⟨v, hψi hv⟩
 
 variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}

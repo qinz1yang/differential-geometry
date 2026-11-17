@@ -4,7 +4,10 @@ public import Mathlib.Geometry.Manifold.Submersion
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalSubmersion
+public import DifferentialGeometry.Topology.Manifold.OpenTarget
+public import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.Module.Defs
@@ -35,6 +38,7 @@ import all Mathlib.Topology.Neighborhoods
 set_option autoImplicit false
 noncomputable section
 
+open Function
 open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Topology.Manifold
@@ -288,6 +292,118 @@ theorem isSubmersion_iff_surjective_mfderiv
     Manifold.IsSubmersion I J ∞ f ↔ ∀ x, Function.Surjective (mfderiv I J f x) :=
   ⟨fun h x ↦ (mfderiv_hasRightInverse_of_isSubmersionAt (h.isSubmersionAt x)).surjective,
     isSubmersion_of_surjective_mfderiv f hf⟩
+
+section BundleChart
+
+variable {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [TopologicalSpace M] [ChartedSpace H M]
+
+theorem chart_bundle_of_open {U : Set M} (hU : IsOpen U) {O : Set F} (hO : IsOpen O)
+    {f : M → F} (hf : ContMDiffOn I 𝓘(ℝ, F) ∞ f U) (hmaps : ∀ x ∈ U, f x ∈ O)
+    (hreg : ∀ x ∈ U, Surjective (mfderiv I 𝓘(ℝ, F) f x))
+    (hprop : ∀ Kc ⊆ O, IsCompact Kc → IsCompact {x | x ∈ U ∧ f x ∈ Kc})
+    (hsurj : ∀ y ∈ O, ∃ x ∈ U, f x = y) :
+    ContMDiff I 𝓘(ℝ, F) ∞ (fun x : (⟨U, hU⟩ : TopologicalSpace.Opens M) =>
+        (⟨f x, hmaps x x.2⟩ : (⟨O, hO⟩ : TopologicalSpace.Opens F))) ∧
+      IsProperMap (fun x : (⟨U, hU⟩ : TopologicalSpace.Opens M) =>
+        (⟨f x, hmaps x x.2⟩ : (⟨O, hO⟩ : TopologicalSpace.Opens F))) ∧
+      Surjective (fun x : (⟨U, hU⟩ : TopologicalSpace.Opens M) =>
+        (⟨f x, hmaps x x.2⟩ : (⟨O, hO⟩ : TopologicalSpace.Opens F))) ∧
+      ∀ x, Surjective (mfderiv I 𝓘(ℝ, F) (fun x : (⟨U, hU⟩ : TopologicalSpace.Opens M) =>
+        (⟨f x, hmaps x x.2⟩ : (⟨O, hO⟩ : TopologicalSpace.Opens F))) x) := by
+  let V : TopologicalSpace.Opens M := ⟨U, hU⟩
+  let W : TopologicalSpace.Opens F := ⟨O, hO⟩
+  let fW : V → W := fun x => ⟨f x, hmaps x x.2⟩
+  have hfV : ContMDiff I 𝓘(ℝ, F) ∞ (fun x : V => f x) :=
+    hf.comp_contMDiff (contMDiff_subtype_val (I := I)) (fun y => y.2)
+  have hsm : ContMDiff I 𝓘(ℝ, F) ∞ fW :=
+    (DifferentialGeometry.Manifold.contMDiff_subtypeVal_comp_iff W fW).mp hfV
+  refine ⟨hsm, ?_, fun y => ?_, fun x => ?_⟩
+  · rw [_root_.isProperMap_iff_isCompact_preimage]
+    refine ⟨hsm.continuous, fun Kc hK => ?_⟩
+    have hK' : IsCompact ((Subtype.val : W → F) '' Kc) := hK.image continuous_subtype_val
+    have hsub : (Subtype.val : W → F) '' Kc ⊆ O := by
+      rintro _ ⟨z, -, rfl⟩
+      exact z.2
+    rw [Topology.IsEmbedding.subtypeVal.isCompact_iff]
+    convert hprop _ hsub hK' using 1
+    ext x
+    constructor
+    · rintro ⟨y, hy, rfl⟩
+      exact ⟨y.2, fW y, hy, rfl⟩
+    · rintro ⟨hx, z, hz, hzx⟩
+      refine ⟨⟨x, hx⟩, ?_, rfl⟩
+      have : fW ⟨x, hx⟩ = z := Subtype.ext hzx.symm
+      change fW ⟨x, hx⟩ ∈ Kc
+      rw [this]
+      exact hz
+  · obtain ⟨x, hx, hfx⟩ := hsurj y.1 y.2
+    exact ⟨⟨x, hx⟩, Subtype.ext hfx⟩
+  · have h1 := DifferentialGeometry.mfderiv_subtypeVal_comp (I := I) (J := 𝓘(ℝ, F)) fW x
+    have h2 := DifferentialGeometry.mfderiv_restrict_open (I := I) (J := 𝓘(ℝ, F)) f V x
+    change Surjective (mfderiv I 𝓘(ℝ, F) fW x)
+    rw [← h1]
+    change Surjective (mfderiv I 𝓘(ℝ, F) (fun z : V => f z) x)
+    rw [h2]
+    exact hreg x.1 x.2
+
+end BundleChart
+
+section ImmersionSurjective
+
+variable {E H' M EN HN N H E' : Type*}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H']
+  {I : ModelWithCorners ℝ E H'} [TopologicalSpace M] [ChartedSpace H' M]
+  [NormedAddCommGroup EN] [NormedSpace ℝ EN] [FiniteDimensional ℝ EN]
+  [TopologicalSpace HN] {J : ModelWithCorners ℝ EN HN}
+  [TopologicalSpace N] [ChartedSpace HN N]
+  [NormedAddCommGroup H] [NormedSpace ℝ H] [FiniteDimensional ℝ H]
+  [NormedAddCommGroup E'] [NormedSpace ℝ E']
+
+theorem surjective_mfderiv_of_immersion (F : M → N) (ψ : N → H) (κ : H →L[ℝ] E') {x : M}
+    (hF : MDifferentiableAt I J F x) (hψ : MDifferentiableAt J 𝓘(ℝ, H) ψ (F x))
+    (hψi : Injective (mfderiv J 𝓘(ℝ, H) ψ (F x)))
+    (hdim : Module.finrank ℝ E' = Module.finrank ℝ EN)
+    (hs : Surjective (mfderiv I 𝓘(ℝ, E') (fun q => κ (ψ (F q))) x)) :
+    Surjective (mfderiv I J F x) := by
+  have hκ : MDifferentiableAt 𝓘(ℝ, H) 𝓘(ℝ, E') κ (ψ (F x)) :=
+    κ.differentiableAt.mdifferentiableAt
+  have hψF : MDifferentiableAt I 𝓘(ℝ, H) (fun q => ψ (F q)) x := hψ.comp x hF
+  have h1 : mfderiv I 𝓘(ℝ, H) (fun q => ψ (F q)) x =
+      (mfderiv J 𝓘(ℝ, H) ψ (F x)).comp (mfderiv I J F x) := mfderiv_comp x hψ hF
+  have h2 : mfderiv I 𝓘(ℝ, E') (fun q => κ (ψ (F q))) x =
+      (mfderiv 𝓘(ℝ, H) 𝓘(ℝ, E') κ (ψ (F x))).comp
+        (mfderiv I 𝓘(ℝ, H) (fun q => ψ (F q)) x) :=
+    mfderiv_comp x hκ hψF
+  rw [h2, h1] at hs
+  have : FiniteDimensional ℝ (TangentSpace 𝓘(ℝ, H) (ψ (F x))) :=
+    inferInstanceAs (FiniteDimensional ℝ H)
+  have : FiniteDimensional ℝ (TangentSpace J (F x)) := inferInstanceAs (FiniteDimensional ℝ EN)
+  let Al := (mfderiv I J F x).toLinearMap
+  let Dl := (mfderiv J 𝓘(ℝ, H) ψ (F x)).toLinearMap
+  let Ll := (mfderiv 𝓘(ℝ, H) 𝓘(ℝ, E') κ (ψ (F x))).toLinearMap
+  have hs2 : Surjective (Ll ∘ₗ (Dl ∘ₗ Al)) := hs
+  have hRD : Module.finrank ℝ (LinearMap.range Dl) = Module.finrank ℝ EN :=
+    LinearMap.finrank_range_of_inj hψi
+  have hRT : LinearMap.range (Dl ∘ₗ Al) ≤ LinearMap.range Dl := LinearMap.range_comp_le_range Al Dl
+  have hge : Module.finrank ℝ E' ≤ Module.finrank ℝ (LinearMap.range (Dl ∘ₗ Al)) := by
+    have h3 : Module.finrank ℝ (LinearMap.range (Ll ∘ₗ (Dl ∘ₗ Al))) = Module.finrank ℝ E' := by
+      rw [LinearMap.range_eq_top.mpr hs2, finrank_top]
+      rfl
+    rw [← h3, LinearMap.range_comp]
+    exact Submodule.finrank_map_le _ _
+  have heq : LinearMap.range (Dl ∘ₗ Al) = LinearMap.range Dl :=
+    Submodule.eq_of_le_of_finrank_le hRT (by rw [hRD, ← hdim]; exact hge)
+  intro t
+  have ht : Dl t ∈ LinearMap.range Dl := ⟨t, rfl⟩
+  rw [← heq] at ht
+  obtain ⟨v, hv⟩ := ht
+  exact ⟨v, hψi hv⟩
+
+end ImmersionSurjective
+
 
 end Manifold
 

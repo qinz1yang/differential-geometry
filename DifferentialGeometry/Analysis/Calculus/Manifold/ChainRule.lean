@@ -251,4 +251,42 @@ theorem ker_mfderiv_comp_eq_of_left_inverse {f : M → F} {Θ : F → G}
 
 end Kernel
 
+
+section PairConstSub
+
+variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [TopologicalSpace M] [ChartedSpace H M]
+
+theorem surjective_mfderiv_pair_const_sub {g : M → EuclideanSpace ℝ (Fin 1)} {t : M → ℝ} {x : M}
+    (a : ℝ)
+    (hg : MDifferentiableAt I 𝓘(ℝ, EuclideanSpace ℝ (Fin 1)) g x)
+    (ht : MDifferentiableAt I 𝓘(ℝ, ℝ) t x)
+    (hs : Surjective (mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin 1) × ℝ) (fun z => (g z, t z)) x)) :
+    Surjective (mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin 1) × ℝ) (fun z => (g z, a - t z)) x) := by
+  let L : (EuclideanSpace ℝ (Fin 1) × ℝ) →L[ℝ] EuclideanSpace ℝ (Fin 1) × ℝ :=
+    (ContinuousLinearMap.fst ℝ (EuclideanSpace ℝ (Fin 1)) ℝ).prod
+      (-(ContinuousLinearMap.snd ℝ (EuclideanSpace ℝ (Fin 1)) ℝ))
+  have hF : HasMFDerivAt I 𝓘(ℝ, EuclideanSpace ℝ (Fin 1) × ℝ) (fun z => (g z, t z)) x
+      (mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin 1) × ℝ) (fun z => (g z, t z)) x) :=
+    (hg.prodMk_space ht).hasMFDerivAt
+  have hA := ((L.hasMFDerivAt (x := (g x, t x))).comp x hF).add
+    (hasMFDerivAt_const (I := I) (I' := 𝓘(ℝ, EuclideanSpace ℝ (Fin 1) × ℝ))
+      ((0 : EuclideanSpace ℝ (Fin 1)), a) x)
+  have heq : (fun z => (g z, a - t z)) =
+      ((L ∘ fun z => (g z, t z)) + fun _ => ((0 : EuclideanSpace ℝ (Fin 1)), a)) := by
+    funext z
+    refine Prod.ext (add_zero _).symm ?_
+    change a - t z = -t z + a
+    ring
+  intro q
+  obtain ⟨v, hv⟩ := hs (q.1, -q.2)
+  refine ⟨v, ?_⟩
+  rw [heq, hA.mfderiv]
+  change L (mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin 1) × ℝ) (fun z => (g z, t z)) x v) + 0 = q
+  rw [hv, add_zero]
+  exact Prod.ext rfl (neg_neg _)
+
+end PairConstSub
+
 end DifferentialGeometry.Analysis

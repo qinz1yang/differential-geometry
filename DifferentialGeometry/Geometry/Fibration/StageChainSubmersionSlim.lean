@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
 public import DifferentialGeometry.Geometry.Fibration.StageChainLater
 public import DifferentialGeometry.Geometry.Fibration.StageChainSubmersionInputsApplications
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+public import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
 
 @[expose] public section
 
@@ -37,27 +39,6 @@ theorem slim_rank_small {δ Ξ Ω Cu e : ℝ} (hΩ : 1 ≤ Ω) (hΞ0 : 0 ≤ Ξ)
   have h2 : Ξ * (3 * (Ω + 1)) < 3 / 1000 := by linarith only [hΞ]
   linarith only [hδ, h1, h2]
 
-theorem mvfderiv_clm_comp_apply {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
-    [TopologicalSpace H'] {I : ModelWithCorners ℝ E' H'} {M : Type*} [TopologicalSpace M]
-    [ChartedSpace H' M] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] (A : F →L[ℝ] F)
-    {f : M → F} {x : M} (hf : MDifferentiableAt I 𝓘(ℝ, F) f x) (v : TangentSpace I x) :
-    mvfderiv I (A ∘ f) x v = A (mvfderiv I f x v) := by
-  have hA : MDifferentiableAt I 𝓘(ℝ, F →L[ℝ] F) (fun _ : M => A) x :=
-    mdifferentiableAt_const
-  have h := MDifferentiableAt.mvfderiv_clm_apply (I := I)
-    (A := fun _ : M => A) (v := f) hA hf
-  have hv := congrArg (fun L => L v) h
-  simpa [Function.comp_def, mvfderiv_const] using hv
-
-theorem surjective_mfderiv_of_eventuallyEq {E' H' : Type*} [NormedAddCommGroup E']
-    [NormedSpace ℝ E'] [TopologicalSpace H'] {I : ModelWithCorners ℝ E' H'} {M : Type*}
-    [TopologicalSpace M] [ChartedSpace H' M] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {f f' : M → F} {x : M} {L : TangentSpace I x →L[ℝ] F} (hev : f =ᶠ[𝓝 x] f')
-    (hL : HasMFDerivAt I 𝓘(ℝ, F) f' x L) (hs : Surjective L) :
-    Surjective (mfderiv I 𝓘(ℝ, F) f x) := by
-  rw [hev.mfderiv_eq, hL.mfderiv]
-  exact hs
-
 variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -80,7 +61,7 @@ theorem mvfderiv_projMap_stage_two (C : StageChain P.toLocalChartAtlas Kj Ξ Γ 
         cgpGlobalMap P.toLocalChartFamily P.zero :=
     funext fun q => (gafStageQ_starProjection_globalMap P.toLocalChartFamily P.zero 2 q).symm
   rw [hfun]
-  exact mvfderiv_clm_comp_apply _ ((C.globalMap_smooth p).mdifferentiableAt (by simp)) w
+  exact mvfderiv_clm_comp _ ((C.globalMap_smooth p).mdifferentiableAt (by simp)) w
 
 theorem slim_stage_input_close (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
     (p : X) {Hd : ℝ} (hHdb : ∀ (q : X) (w : TangentSpace 𝓘(ℝ, E3) q),
@@ -319,10 +300,10 @@ theorem stage_submersion_slim_of_active (C : StageChain P.toLocalChartAtlas Kj �
   have hη7 : |(P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord p| ≤
       7 * 10 ^ 5 * Δ := by linarith only [hη, hΔ]
   have hz := C.slim_stage_input_mem hpl
-  exact surjective_mfderiv_of_eventuallyEq (C.slim_kappa_eventuallyEq j hO hpl)
-    (C.slim_stage_mfderiv j O p
-      (O.ambient_value_deriv (slimCloud_mem j hp6 hη7) hz).2.1)
-    (C.slim_stage_core R j O hp6 hη7 hz)
+  refine surjective_mfderiv_congr_eventually (C.slim_kappa_eventuallyEq j hO hpl) ?_
+  rw [(C.slim_stage_mfderiv j O p
+      (O.ambient_value_deriv (slimCloud_mem j hp6 hη7) hz).2.1).mfderiv]
+  exact C.slim_stage_core R j O hp6 hη7 hz
 
 theorem stage_submersion_slim (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
     (R : RoughStratumCharts C) (j : P.slim.finite_centres.toFinset) {p : X}

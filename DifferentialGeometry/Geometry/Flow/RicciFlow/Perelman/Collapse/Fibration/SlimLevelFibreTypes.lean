@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.CircleFibreType
+public import DifferentialGeometry.Geometry.Metric.WholeFiberLevelTypeNu
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbedding
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.LocalExport.SlimCentreFibreClassification
 
 @[expose] public section
@@ -176,10 +178,10 @@ theorem slim_level_standard (C : StageChain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 
       simp only [h, sub_self, zero_smul, one_smul, zero_add]
       exact hxa
   rcases key with ⟨⟨d⟩⟩ | ⟨⟨d⟩⟩
-  · obtain ⟨h1, h2⟩ := isSmoothEmbedding_comp_diffeomorph_symm _ hemb.contMDiff hemb.isEmbedding
+  · obtain ⟨h1, h2⟩ := IsSmoothEmbedding.comp_diffeomorph_symm _ hemb.contMDiff hemb.isEmbedding
       (fun y => hemb.isImmersion.mfderiv_injective (by simp) y) d
     exact Or.inl ⟨_, h1, h2.trans hrange⟩
-  · obtain ⟨h1, h2⟩ := isSmoothEmbedding_comp_diffeomorph_symm _ hemb.contMDiff hemb.isEmbedding
+  · obtain ⟨h1, h2⟩ := IsSmoothEmbedding.comp_diffeomorph_symm _ hemb.contMDiff hemb.isEmbedding
       (fun y => hemb.isImmersion.mfderiv_injective (by simp) y) d
     exact Or.inr ⟨_, h1, h2.trans hrange⟩
 

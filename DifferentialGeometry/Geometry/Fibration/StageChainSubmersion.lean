@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.BaseImages
 public import DifferentialGeometry.Geometry.Fibration.StageChainStageSubmersion
 public import DifferentialGeometry.Geometry.Fibration.StageChainSubmersionSlim
+public import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
 
 @[expose] public section
 
@@ -22,14 +23,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-
-theorem surjective_mfderiv_congr {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
-    [TopologicalSpace H'] {I : ModelWithCorners ℝ E' H'} {M : Type*} [TopologicalSpace M]
-    [ChartedSpace H' M] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {f f' : M → F}
-    (h : f = f') {x : M} (hs : Surjective (mfderiv I 𝓘(ℝ, F) f' x)) :
-    Surjective (mfderiv I 𝓘(ℝ, F) f x) := by
-  subst h
-  exact hs
 
 variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -84,7 +77,7 @@ theorem submersion_circle (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw
   refine ⟨?_, ?_⟩
   · rw [C.finalBase_inter_circle j, C.factor 0 p]
     exact Set.mem_image_of_mem _ (C.circle_mem_patch_of_domain5 j hp hη)
-  · exact surjective_mfderiv_congr (C.circle_kappa_eq j)
+  · exact surjective_mfderiv_of_eq (C.circle_kappa_eq j)
       (C.stage_submersion_circle R j hp (hη.trans (by norm_num)))
 
 theorem submersion_edge (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
@@ -101,7 +94,7 @@ theorem submersion_edge (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
   have h56 : 5 * Δ < 6 * Δ :=
     mul_lt_mul_of_pos_right (by norm_num : (5 : ℝ) < 6)
       (lt_of_lt_of_le zero_lt_one C.std.2.1)
-  refine ⟨?_, surjective_mfderiv_congr (I := 𝓘(ℝ, E3)) (x := p)
+  refine ⟨?_, surjective_mfderiv_of_eq (I := 𝓘(ℝ, E3)) (x := p)
     (C.edge_kappa_eq j)
     (C.stage_submersion_edge R j hp (hη.trans h56) (ht.trans h56))⟩
   exact (Set.ext_iff.mp (C.finalBase_inter_edge j) _).mpr
@@ -123,7 +116,7 @@ theorem submersion_slim (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
   refine ⟨?_, ?_⟩
   · rw [C.finalBase_inter_slim j, C.factor 2 p]
     exact Set.mem_image_of_mem _ (C.slim_mem_patch_of_domain5 j hp hη)
-  · exact surjective_mfderiv_congr (C.slim_kappa_eq j)
+  · exact surjective_mfderiv_of_eq (C.slim_kappa_eq j)
       (C.stage_submersion_slim R j hp
         (hη.trans (mul_lt_mul_of_pos_right (by norm_num)
           (mul_pos (by norm_num) (lt_of_lt_of_le zero_lt_one hΔ)))))
