@@ -52,6 +52,7 @@ theorem mixed_curvature_components_contDiffOn_on_Ioc {D : RealTimeInterval}
   intro y _hy
   rw [hA]
 
+omit [BoundarylessManifold I M] in
 theorem mixed_curvature_components_mapCInf_of_gram_on_closed_interval {D D₀ : RealTimeInterval}
     (S : ℕ → SolutionOn (I := I) (M := M) D) (hS : ∀ n, IsSolutionOn (S n))
     (S₀ : SolutionOn (I := I) (M := M) D₀) (hS₀ : IsSolutionOn S₀)
@@ -221,6 +222,7 @@ private theorem ordinary_metric_time_jet_components_mapCInf_of_jets {D D₀ : Re
       (fun n y hy => hcomp (S n) J (τ n) (fun x basis => hformula n q x basis slots) y hy)
       (fun y hy => hcomp S₀ J₀ t₀ (fun x basis => hformula₀ q x basis slots) y hy)
 
+omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem ordinary_metric_time_jet_components_mapCInf_of_gram {D D₀ : RealTimeInterval}
     (S : ℕ → SolutionOn (I := I) (M := M) D) (hS : ∀ n, IsSolutionOn (S n))
