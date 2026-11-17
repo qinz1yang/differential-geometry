@@ -19280,6 +19280,7 @@ public import DifferentialGeometry.Geometry.Manifold.IntegralCurve.Flow
 public import DifferentialGeometry.Geometry.Manifold.IntegralCurve.SmoothDependence
 public import DifferentialGeometry.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Geometry.Manifold.LocallyPathConnected
+public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Affine
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.ChartReading
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Contraction
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.ExtChartAt

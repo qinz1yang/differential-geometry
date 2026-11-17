@@ -57,4 +57,17 @@ theorem not_scaleWindowCover_geometric
     rwa [mul_div_cancel₀ _ he1.ne'] at h
   exact absurd (lt_of_le_of_lt hle hcontr) (lt_irrefl _)
 
+
+theorem scaleWindowCover_mono {rho : ℕ → ℝ} {e e' : ℝ} (hee : e ≤ e')
+    (h : ScaleWindowCover rho e) : ScaleWindowCover rho e' := by
+  obtain ⟨a₀, ha₀, hcov⟩ := h
+  refine ⟨a₀, ha₀, fun a ha ha' => ?_⟩
+  obtain ⟨j, hlo, hhi⟩ := hcov a ha ha'
+  exact ⟨j, hlo, lt_of_lt_of_le hhi (mul_le_mul_of_nonneg_right (by simpa only [add_comm] using add_le_add_left hee 1) ha.le)⟩
+
+theorem not_scaleWindowCover_one_div_eight {e : ℝ} (he : 0 < e) (he8 : 1 + e < 8) :
+    ¬ ScaleWindowCover (fun j : ℕ => (1 / 8 : ℝ) ^ j) e := by
+  exact not_scaleWindowCover_geometric
+    (c := (1 / 8 : ℝ)) (e := e) (by norm_num) (by norm_num) he (by simpa using he8)
+
 end DifferentialGeometry.Analysis

@@ -26,13 +26,6 @@ universe u
 def _root_.DifferentialGeometry.Geometry.Neck.RadialScaleCover (rho : ℕ → ℝ) : Prop :=
   ∀ e : ℝ, 0 < e → e < 1 / 10 → DifferentialGeometry.Analysis.ScaleWindowCover rho e
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.radialScaleWindowCover_mono {rho : ℕ → ℝ} {e e' : ℝ} (hee : e ≤ e')
-    (h : DifferentialGeometry.Analysis.ScaleWindowCover rho e) : DifferentialGeometry.Analysis.ScaleWindowCover rho e' := by
-  obtain ⟨a₀, ha₀, hcov⟩ := h
-  refine ⟨a₀, ha₀, fun a ha ha' => ?_⟩
-  obtain ⟨j, hlo, hhi⟩ := hcov a ha ha'
-  exact ⟨j, hlo, lt_of_lt_of_le hhi (mul_le_mul_of_nonneg_right (by simpa only [add_comm] using add_le_add_left hee 1) ha.le)⟩
-
 theorem _root_.DifferentialGeometry.Geometry.Neck.radialScaleCover_of_one_div_nat :
     RadialScaleCover (fun j : ℕ => 1 / ((j : ℝ) + 1)) := by
   intro e he he10
@@ -73,14 +66,9 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.radialScaleCover_of_one_div_na
       _ < (1 + e) * (a * m) := h3
       _ = (1 + e) * a * m := (mul_assoc _ _ _).symm
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.not_radialScaleWindowCover_of_sparseLevels {e : ℝ} (he : 0 < e) (he8 : 1 + e < 8) :
-    ¬ DifferentialGeometry.Analysis.ScaleWindowCover (fun j : ℕ => (1 / 8 : ℝ) ^ j) e := by
-  exact DifferentialGeometry.Analysis.not_scaleWindowCover_geometric
-    (c := (1 / 8 : ℝ)) (e := e) (by norm_num) (by norm_num) he (by simpa using he8)
-
 theorem _root_.DifferentialGeometry.Geometry.Neck.not_radialScaleCover_of_sparseLevels :
     ¬ RadialScaleCover (fun j : ℕ => (1 / 8 : ℝ) ^ j) :=
-  fun h => not_radialScaleWindowCover_of_sparseLevels (e := 1 / 20) (by norm_num) (by norm_num)
+  fun h => DifferentialGeometry.Analysis.not_scaleWindowCover_one_div_eight (e := 1 / 20) (by norm_num) (by norm_num)
     (h (1 / 20) (by norm_num) (by norm_num))
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]

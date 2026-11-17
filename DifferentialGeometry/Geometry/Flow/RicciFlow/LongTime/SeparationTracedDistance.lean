@@ -1,9 +1,11 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDistanceLateSelection
+public import DifferentialGeometry.Analysis.Order.Archimedean
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistortionResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateCoreSelection
+public import DifferentialGeometry.Analysis.Asymptotics.EventualBounds
 
 @[expose] public section
 
@@ -24,15 +26,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
-
-theorem eventually_map_shift {P : ℕ → Prop} (N : ℕ) {φ : ℕ → ℕ} (hφ : StrictMono φ) :
-    (∀ᶠ n in map φ atTop, P n) ↔ ∀ᶠ k in map (fun m => φ (m + N) - N) atTop, P (k + N) := by
-  have he : ∀ m, φ (m + N) - N + N = φ (m + N) := fun m =>
-    Nat.sub_add_cancel ((Nat.le_add_left N m).trans (hφ.id_le (m + N)))
-  rw [Filter.eventually_map, Filter.eventually_map]
-  simp only [he]
-  exact ⟨fun h => (tendsto_add_atTop_nat N).eventually h,
-    fun h => Geometry.Collapse.eventually_atTop_of_eventually_add_nat (P := fun n => P (φ n)) N h⟩
 
 theorem hdistC_of_sep {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -83,7 +76,7 @@ theorem hdistC_of_sep {K : ℕ → RetainedCoreHistory.{u}}
             ENNReal.ofReal (L n / 4 / Real.sqrt (R n)) := by
   subst hKh
   obtain ⟨ε₀, hε₀, hC⟩ := hdistC_of_traced_anySeed.{u}
-  obtain ⟨N, hN⟩ := exists_tail_index hε₀ (StandardCap.transitionEnd + 10)
+  obtain ⟨N, hN⟩ := DifferentialGeometry.Analysis.Order.exists_add_nat_inv_le_and_lt hε₀ (StandardCap.transitionEnd + 10)
   have hhalf : ∀ n, (Tn n : ℝ) - r n ^ 2 / 2 ≤ (σ n : ℝ) := fun n => by
     have : 0 ≤ L n ^ 2 / R n := div_nonneg (sq_nonneg _) (hRpos n).le
     linarith [hroom n]
@@ -103,7 +96,7 @@ theorem hdistC_of_sep {K : ℕ → RetainedCoreHistory.{u}}
     have h1 : φ (a + N) < φ (b + N) := hφ (Nat.add_lt_add_right hab N)
     have h2 : a + N ≤ φ (a + N) := hφ.id_le (a + N)
     exact Nat.sub_lt_sub_right ((Nat.le_add_left N a).trans h2) h1
-  have htr' := (eventually_map_shift N hφ).1 htr
+  have htr' := (DifferentialGeometry.Analysis.eventually_map_shift_strictMono N hφ).1 htr
   have key := hC (fun m => K (m + N)) (fun m => j (m + N)) (fun m => t (m + N))
     (fun m => hjt (m + N)) (fun m => htj (m + N)) (fun m => σ (m + N)) (fun m => y (m + N))
     (fun m => R (m + N)) (fun m => r (m + N)) (fun m => L (m + N) / 4) (fun m => Tn (m + N))
@@ -116,7 +109,7 @@ theorem hdistC_of_sep {K : ℕ → RetainedCoreHistory.{u}}
     (fun m => recordsK (m + N)) (fun m => hcanK (m + N)) hacc' hord' hrad'
     (fun T' hT' C hC' => (tendsto_add_atTop_nat N).eventually (hsepWK T' hT' C hC'))
     (fun T' _ => (tendsto_add_atTop_nat N).eventually (hT₀ T')) _ hφ' D T Kc hD hT hKc htr'
-  refine (eventually_map_shift N hφ).2 ?_
+  refine (DifferentialGeometry.Analysis.eventually_map_shift_strictMono N hφ).2 ?_
   exact key
 
 namespace ObservedHistory

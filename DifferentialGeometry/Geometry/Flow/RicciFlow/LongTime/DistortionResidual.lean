@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.HdistCondAnySeed
+public import DifferentialGeometry.Analysis.Order.Archimedean
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeAtScale
 
 @[expose] public section
@@ -19,21 +20,6 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
-theorem exists_tail_index {ε₀ : ℝ} (hε₀ : 0 < ε₀) (B : ℝ) :
-    ∃ N : ℕ, ∀ m : ℕ, 1 / (((m + N : ℕ) : ℝ) + 1) ≤ ε₀ ∧ B < ((m + N : ℕ) : ℝ) + 1 := by
-  obtain ⟨N, hN⟩ := exists_nat_gt (max (1 / ε₀) B)
-  refine ⟨N, fun m => ⟨?_, ?_⟩⟩
-  · have h1 : 1 / ε₀ < (N : ℝ) := (le_max_left _ _).trans_lt hN
-    have h2 : 1 < (N : ℝ) * ε₀ := (div_lt_iff₀ hε₀).1 h1
-    have hm : (0 : ℝ) ≤ m := m.cast_nonneg
-    rw [div_le_iff₀ (by positivity)]
-    push_cast
-    nlinarith
-  · have h1 : B < (N : ℝ) := (le_max_right _ _).trans_lt hN
-    have hm : (0 : ℝ) ≤ m := m.cast_nonneg
-    push_cast
-    linarith
 
 theorem hdistQ_of_traced_sep {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -84,7 +70,7 @@ theorem hdistQ_of_traced_sep {K : ℕ → RetainedCoreHistory.{u}}
             ENNReal.ofReal (L n / 4 / Real.sqrt (R n)) := by
   subst hKh
   obtain ⟨ε₀, hε₀, hC⟩ := hdistC_of_traced_anySeed.{u}
-  obtain ⟨N, hN⟩ := exists_tail_index hε₀ (StandardCap.transitionEnd + 10)
+  obtain ⟨N, hN⟩ := DifferentialGeometry.Analysis.Order.exists_add_nat_inv_le_and_lt hε₀ (StandardCap.transitionEnd + 10)
   have hhalf : ∀ n, (Tn n : ℝ) - r n ^ 2 / 2 ≤ (σ n : ℝ) := fun n => by
     have : 0 ≤ L n ^ 2 / R n := div_nonneg (sq_nonneg _) (hRpos n).le
     linarith [hroom n]

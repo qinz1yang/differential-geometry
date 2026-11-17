@@ -41,6 +41,23 @@ theorem eventually_le_mul_of_forall_nat_mul_le
     _ = C * (((m : ℝ) + 1) * f x) := by ring
     _ ≤ C * g x := mul_le_mul_of_nonneg_left hx hC.le
 
+
+theorem eventually_map_shift_strictMono {P : ℕ → Prop} (N : ℕ) {φ : ℕ → ℕ} (hφ : StrictMono φ) :
+    (∀ᶠ n in map φ atTop, P n) ↔ ∀ᶠ k in map (fun m => φ (m + N) - N) atTop, P (k + N) := by
+  have he : ∀ m, φ (m + N) - N + N = φ (m + N) := fun m =>
+    Nat.sub_add_cancel ((Nat.le_add_left N m).trans (hφ.id_le (m + N)))
+  rw [Filter.eventually_map, Filter.eventually_map]
+  simp only [he]
+  constructor
+  · intro h
+    exact (tendsto_add_atTop_nat N).eventually h
+  · intro h
+    obtain ⟨K, hK⟩ := eventually_atTop.1 h
+    refine eventually_atTop.2 ⟨K + N, fun n hn => ?_⟩
+    have hNn : N ≤ n := (Nat.le_add_left N K).trans hn
+    have hnK : K ≤ n - N := by omega
+    simpa [Nat.sub_add_cancel hNn] using hK (n - N) hnK
+
 end DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Analysis.Asymptotics

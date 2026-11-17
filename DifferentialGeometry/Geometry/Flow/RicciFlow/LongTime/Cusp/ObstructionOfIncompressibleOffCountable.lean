@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ObstructionOfIncompressible
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaBarrier
+public import DifferentialGeometry.Topology.FundamentalGroup.AreaObstruction
 
 @[expose] public section
 
@@ -17,24 +18,6 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
-
-theorem injective_of_morrey_obstruction_off_countable {X Y : Type*} [TopologicalSpace X]
-    [TopologicalSpace Y] (φ : C(X, Y)) (x : X)
-    (harea : ¬ Function.Injective (FundamentalGroup.map φ x) →
-      ∃ (T c : ℝ) (A : ℝ → ℝ) (E : Set ℝ), E.Countable ∧ 0 ≤ T ∧ 0 < c ∧
-        (∀ t ∈ Ici T, 0 ≤ A t) ∧
-        (∀ t ∈ Ici T, ∀ ε > (0 : ℝ), ∃ δ > (0 : ℝ),
-          ∀ s ∈ Ici T, t - δ < s → s < t → A t ≤ Real.exp ε * A s) ∧
-        (∀ t ∈ Ici T ∩ E, ∀ ε > (0 : ℝ), ∃ δ > (0 : ℝ),
-          ∀ s, t < s → s < t + δ → A s ≤ Real.exp ε * A t) ∧
-        (∀ t ∈ Ici T \ E, ∃ (U : Set ℝ) (B : ℝ → ℝ) (d : ℝ), IsOpen U ∧ t ∈ U ∧
-          HasDerivAt B d t ∧ B t = A t ∧ (∀ s ∈ U ∩ Ici T, A s ≤ B s) ∧
-          d < 3 * A t / (4 * (t + c)) - Real.pi)) :
-    Function.Injective (FundamentalGroup.map φ x) := by
-  by_contra h
-  obtain ⟨T, c, A, E, hE, hT, hc, hn, hleft, hright, hbar⟩ := harea h
-  exact not_nonnegative_of_C1_majorants_off_countable_pi_shift A T c E hE (by linarith) hn
-    hleft hright hbar
 
 theorem hasAttainedExteriorAreaObstructionAfter_of_morrey_chain_off_countable
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}

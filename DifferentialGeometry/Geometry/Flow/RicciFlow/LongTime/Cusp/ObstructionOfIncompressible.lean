@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfEnhanced
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutDerivativeBoundsOfEnhanced
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PrescribedCuspMeridianTopExistence
+public import DifferentialGeometry.Topology.FundamentalGroup.AreaObstruction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateDecomposition
 
 @[expose] public section
@@ -27,18 +28,6 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_injective
         (FundamentalGroup.map (D.reconstructionAtlas.torusInPrime D.reconstruction i) x)) :
     hasAttainedExteriorAreaObstructionAfter F D :=
   fun i x hn => absurd (hinj i x) hn
-
-theorem injective_of_morrey_obstruction {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    (φ : C(X, Y)) (x : X)
-    (harea : ¬ Function.Injective (FundamentalGroup.map φ x) →
-      ∃ (T c : ℝ) (A : ℝ → ℝ), 0 ≤ T ∧ 0 < c ∧
-        ContinuousOn A (Ici T) ∧ (∀ t ∈ Ici T, 0 ≤ A t) ∧
-        (∀ t ∈ Ici T, hasLocalSmoothUpperBarrier A (Ici T) t
-          (3 * A t / (4 * (t + c)) - Real.pi))) :
-    Function.Injective (FundamentalGroup.map φ x) := by
-  by_contra h
-  obtain ⟨T, c, A, hT, hc, hcont, hn, hb⟩ := harea h
-  exact not_nonnegative_area_upper_barriers_pi_shift A T c (by linarith) hcont hn hb
 
 theorem hasAttainedExteriorAreaObstructionAfter_of_morrey_chain
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}

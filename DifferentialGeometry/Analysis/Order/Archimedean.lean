@@ -76,4 +76,20 @@ theorem lt_of_le_max {c Θ R Qt : ℕ → ℝ} (hQt : ∀ n, Qt n < R n)
     ∀ n, c n * Θ n < R n :=
   fun n => (henv n).trans_lt (max_lt (hQt n) (hR1 n))
 
+
+theorem exists_add_nat_inv_le_and_lt {ε₀ : ℝ} (hε₀ : 0 < ε₀) (B : ℝ) :
+    ∃ N : ℕ, ∀ m : ℕ, 1 / (((m + N : ℕ) : ℝ) + 1) ≤ ε₀ ∧ B < ((m + N : ℕ) : ℝ) + 1 := by
+  obtain ⟨N, hN⟩ := exists_nat_gt (max (1 / ε₀) B)
+  refine ⟨N, fun m => ⟨?_, ?_⟩⟩
+  · have h1 : 1 / ε₀ < (N : ℝ) := (le_max_left _ _).trans_lt hN
+    have h2 : 1 < (N : ℝ) * ε₀ := (div_lt_iff₀ hε₀).1 h1
+    have hm : (0 : ℝ) ≤ m := m.cast_nonneg
+    rw [div_le_iff₀ (by positivity)]
+    push_cast
+    nlinarith
+  · have h1 : B < (N : ℝ) := (le_max_right _ _).trans_lt hN
+    have hm : (0 : ℝ) ≤ m := m.cast_nonneg
+    push_cast
+    linarith
+
 end DifferentialGeometry.Analysis.Order

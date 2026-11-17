@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ShorterMetricTimeBounds
 public import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
+public import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
 
 @[expose] public section
 
@@ -23,19 +24,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 def qSeq {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (t : ℝ) (ht : 0 < t) :
     ℕ → ℝ → SmoothRiemannianMetric I M :=
   fun _ τ => scaleMetric t⁻¹ (inv_pos.2 ht) (S.base.metric (t * τ))
-
-omit [CompleteSpace E] in
-theorem ricCovTower_scaleMetric_left (c : ℝ) (hc : 0 < c) (g h : SmoothRiemannianMetric I M)
-    (s : ℕ) :
-    ricCovTower (I := I) (scaleMetric c hc g) h s = ricCovTower (I := I) g h s := by
-  unfold ricCovTower
-  simp only [lcConn_scaleMetric]
-
-theorem ricCovTower_scaleMetric_right (c : ℝ) (hc : 0 < c) (g h : SmoothRiemannianMetric I M)
-    (s : ℕ) :
-    ricCovTower (I := I) g (scaleMetric c hc h) s = ricCovTower (I := I) g h s := by
-  unfold ricCovTower
-  exact DifferentialGeometry.Geometry.Tensor.iterCov_scaleMetric h c hc 2 _ s
 
 omit [CompleteSpace E] in
 theorem nablaRicReal_qSeq {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)

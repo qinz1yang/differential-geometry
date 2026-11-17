@@ -9,6 +9,10 @@ public import Mathlib.MeasureTheory.Function.ContinuousMapDense
 public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 public import Mathlib.RingTheory.Derivation.Lie
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciUpper
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.Curvature
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RiemannFromRicci
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
 
 @[expose] public section
 
@@ -18,10 +22,10 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle
+open _root_.Bundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff BigOperators
+open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -129,6 +133,41 @@ theorem sqrt_metricRm_normSq_le_finrank_sq_mul_scalar
         change (Module.finrank ℝ E : ℝ) ^ 4 * R ^ 2 = _
         ring
   exact (Real.sqrt_le_left (mul_nonneg (sq_nonneg _) hR)).mpr hnorm
+
+theorem normSq_metricRm04_le_scalar_sq_of_ricci_nonnegative
+    (g : SmoothRiemannianMetric I M) (x : M) (hdim : Module.finrank ℝ E = 3)
+    (hRic : RicciNonnegAt (I := I) (metricRicciAt (I := I) (M := M) g x)) :
+    normSq0S (I := I) g x 4 (metricRm04 (I := I) (M := M) g x) ≤
+      100 ^ 2 * (metricScalarAt (I := I) (M := M) g x) ^ 2 := by
+  have hdimx : Module.finrank ℝ (TangentSpace I x) = 3 := hdim
+  obtain ⟨B, hB⟩ := exists_orthonormalBasisAt (I := I) g x hdimx
+  have hinv : MetricInverseInBasis (I := I) g x B delta3 :=
+    orthonormal_invBasis3 (I := I) g B hB
+  have hsymm : RicciSymAt (I := I) (metricRicciAt (I := I) (M := M) g x) :=
+    ricciSym_of_basis (I := I) B _ (fun i j => metricRicciSymm (I := I) g B delta3 hinv i j)
+  have hbound := normSqLeOfFirstTrace (I := I) (g := g)
+    (Ric := metricRicciAt (I := I) (M := M) g x)
+    (scalar := metricScalarAt (I := I) (M := M) g x)
+    (Rm04 := metricRm04At (I := I) (M := M) g x) hdimx hsymm hRic
+    (fun basis horth => metricRiemannFromRicci3DTraceDataAt (I := I) g x basis horth)
+  simpa only [metricRm04_apply] using hbound
+
+theorem sqrt_normSq_metricRm04_le_hundred_mul_scalar_of_ricci_nonnegative
+    (g : SmoothRiemannianMetric I M) (x : M) (hdim : Module.finrank ℝ E = 3)
+    (hRic : RicciNonnegAt (I := I) (metricRicciAt (I := I) (M := M) g x))
+    (hscal : 0 ≤ metricScalarAt (I := I) (M := M) g x) :
+    Real.sqrt (normSq0S (I := I) g x 4 (metricRm04 (I := I) (M := M) g x)) ≤
+      100 * metricScalarAt (I := I) (M := M) g x := by
+  have h := normSq_metricRm04_le_scalar_sq_of_ricci_nonnegative (I := I) g x hdim hRic
+  have hsq : 100 ^ 2 * (metricScalarAt (I := I) (M := M) g x) ^ 2 =
+      (100 * metricScalarAt (I := I) (M := M) g x) ^ 2 := by ring
+  calc Real.sqrt (normSq0S (I := I) g x 4 (metricRm04 (I := I) (M := M) g x))
+      ≤ Real.sqrt (100 ^ 2 * (metricScalarAt (I := I) (M := M) g x) ^ 2) :=
+        Real.sqrt_le_sqrt h
+    _ = Real.sqrt ((100 * metricScalarAt (I := I) (M := M) g x) ^ 2) := by rw [hsq]
+    _ = |100 * metricScalarAt (I := I) (M := M) g x| := Real.sqrt_sq_eq_abs _
+    _ = 100 * metricScalarAt (I := I) (M := M) g x :=
+        abs_of_nonneg (by linarith)
 
 end DifferentialGeometry.Geometry.Curvature
 

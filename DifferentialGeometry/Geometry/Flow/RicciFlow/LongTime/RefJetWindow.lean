@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RefJetScale
+public import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
 
 @[expose] public section
 

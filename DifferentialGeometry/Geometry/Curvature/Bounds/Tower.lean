@@ -5,6 +5,8 @@ public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
+public import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
 
 @[expose] public section
 
@@ -47,5 +49,30 @@ noncomputable def ricCovTower
       (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)) s
 
+
 end CheegerGromovCompactness
 end DifferentialGeometry
+
+namespace DifferentialGeometry.CheegerGromovCompactness
+
+open scoped _root_.Manifold ContDiff _root_.Topology
+open DifferentialGeometry.Geometry.Connection
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [CompleteSpace E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+
+omit [CompleteSpace E] in
+theorem ricCovTower_scaleMetric_left (c : ℝ) (hc : 0 < c) (g h : SmoothRiemannianMetric I M)
+    (s : ℕ) :
+    ricCovTower (I := I) (scaleMetric c hc g) h s = ricCovTower (I := I) g h s := by
+  unfold ricCovTower
+  simp only [lcConn_scaleMetric]
+
+theorem ricCovTower_scaleMetric_right (c : ℝ) (hc : 0 < c) (g h : SmoothRiemannianMetric I M)
+    (s : ℕ) :
+    ricCovTower (I := I) g (scaleMetric c hc h) s = ricCovTower (I := I) g h s := by
+  unfold ricCovTower
+  exact DifferentialGeometry.Geometry.Tensor.iterCov_scaleMetric h c hc 2 _ s
+
+end DifferentialGeometry.CheegerGromovCompactness
