@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.SurfaceOrientation
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceOrientation
+public import DifferentialGeometry.Topology.Manifold.Orientation.Cast
 
 @[expose] public section
 

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleLiftField
+public import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.CircleLiftField
 
 @[expose] public section
 
@@ -26,7 +26,7 @@ theorem exists_circleLiftField_of_edgeCirclePiece {W : CompactCarrier.{u}}
           mfderiv 𝓘(ℝ, ℝ) (𝓡∂ 3) γ 0 1 = X q) ∧
       ∀ q, mfderiv (𝓡∂ 3) (𝓡 1) P.proj q (X q) =
         mfderiv 𝓘(ℝ, ℝ) (𝓡 1) (fun t : ℝ => Circle.exp t * P.proj q) 0 1 :=
-  exists_circleLiftField_of_boundary_submersion P.proj P.proj_smooth P.proj_submersion
+  DifferentialGeometry.Manifold.BoundaryTangentFlow.exists_circleLiftField_of_boundary_submersion P.proj P.proj_smooth P.proj_submersion
     P.boundary_submersion
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

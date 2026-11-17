@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Euclidean.Inversion.Calculus
 public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
 public import Mathlib.Order.Interval.Set.IsoIoo
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.InverseSmooth
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.InverseSmooth
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Lift
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
@@ -50,7 +50,7 @@ theorem exists_lift_of_injective (hinj : Injective P.map)
     rw [(P.isClosedEmbedding_map hinj).isInducing.continuousOn_iff]
     exact continuousOn_id.congr fun y hy => hmg y hy
   have hgs : ContMDiffOn W.model (𝓡∂ 3) ∞ g c.target :=
-    contMDiffOn_of_leftInverse_of_bijective_mfderiv
+    DifferentialGeometry.Topology.Manifold.SmoothApproximation.contMDiffOn_of_leftInverse_of_bijective_mfderiv
       (f := P.map) (g := g) (A := P.map ⁻¹' c.target) (B := c.target)
       (c.open_target.preimage P.continuous_map) c.open_target
       (P.smooth.contMDiffOn.mono (subset_univ _))

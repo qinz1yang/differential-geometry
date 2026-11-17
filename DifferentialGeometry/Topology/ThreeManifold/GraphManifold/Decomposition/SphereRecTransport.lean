@@ -178,7 +178,7 @@ theorem continuousOn_cutInverse : ContinuousOn X.cutInverse S.zeroSphereᶜ :=
 
 theorem contMDiffOn_cutInverse :
     ContMDiffOn W.model X.C.model ∞ X.cutInverse S.zeroSphereᶜ :=
-  contMDiffOn_of_leftInverse_of_bijective_mfderiv (A := X.cutSpheresᶜ)
+  DifferentialGeometry.Topology.Manifold.SmoothApproximation.contMDiffOn_of_leftInverse_of_bijective_mfderiv (A := X.cutSpheresᶜ)
     X.isClosed_cutSpheres.isOpen_compl S.isClosed_zeroSphere.isOpen_compl
     X.smooth.contMDiffOn (fun _ hy h => hy (X.fold_mem_zeroSphere_iff.mp h))
     (fun _ hx => X.cutInverse_notMem_cutSpheres hx) (fun x _ => X.fold_cutInverse x)
@@ -251,7 +251,7 @@ theorem mfderiv_core_bijective (y : X.C.Carrier) :
 
 theorem contMDiffOn_coreInverse :
     ContMDiffOn X.Q.model X.C.model ∞ X.coreInverse X.capSetᶜ :=
-  contMDiffOn_of_leftInverse_of_bijective_mfderiv (A := X.cutSpheresᶜ)
+  DifferentialGeometry.Topology.Manifold.SmoothApproximation.contMDiffOn_of_leftInverse_of_bijective_mfderiv (A := X.cutSpheresᶜ)
     X.isClosed_cutSpheres.isOpen_compl X.isClosed_capSet.isOpen_compl
     X.capping.core_embedding.contMDiff.contMDiffOn
     (fun _ hy h => hy (X.core_mem_capSet_iff.mp h))

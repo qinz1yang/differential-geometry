@@ -127,9 +127,9 @@ theorem exists_finite_model_compact_surface_factor
                         (ambientSplitFrameEquiv 𝓘(ℝ, E3) (𝓡 2) (Subtype.val ∘ φ)
                           (fun s => splittingFrame (finiteMetricReindex K hK G) e (φ s).val) hbij s).toLinearEquiv).orientation =
                         (smoothOrientationOfManifoldOrientation (𝓡 3)
-                          (manifoldOrientationCast (by simp) oN)).val (φ s).val) ∧
+                          (DifferentialGeometry.ManifoldOrientation.cast (by simp) oN)).val (φ s).val) ∧
                     ∃ O : ManifoldOrientation (𝓡 2) S 2,
-                      O = manifoldOrientationCast (by simp)
+                      O = DifferentialGeometry.ManifoldOrientation.cast (by simp)
                         (Classical.choose (exists_manifoldOrientation_eq_of_smoothOrientation (𝓡 2) oS)))) := by
   obtain ⟨φ, hφ, N, mN, cN, hMN, G, q, j, oN, hprop, hconn, hRiem, hGH, hpt, hexh, hconv, hdist,
       hcov, hor, hsecG, W, m, w, -, hcpt, hdiam, hzW, e, he, hcoord⟩ :=

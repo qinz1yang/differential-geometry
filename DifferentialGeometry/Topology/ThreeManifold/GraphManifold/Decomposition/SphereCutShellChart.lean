@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.CutPieceBalls
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutBallChart
+public import DifferentialGeometry.Topology.Manifold.ClosedBall.InteriorChart
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutShellCollar
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
 public import DifferentialGeometry.Topology.Diffeomorph.SphereGermExtension
@@ -294,8 +294,18 @@ theorem RelativeSphereCapping.exists_shellBallChart {C Q : CompactCarrier.{u}}
             (add_nonneg hs₀.le (mul_nonneg hμ.le (sub_nonneg.mpr hr)))))) ∧
       c '' Metric.ball 0 1 =
         range (K.cap i) ∪ K.core '' (B.sphere i '' {p | p.2.val 0 < s₀}) := by
-  obtain ⟨φ, hφs, hφI, hφc⟩ := exists_ballChart_of_closedCell_interior (K.cap i)
-    (K.cap_embedding i) (cap_isInteriorPoint K i)
+  let _ : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) := Handle.closedCellChartedSpaceSucc 2
+  let _ : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) := Handle.closedCellIsManifold 2
+  have _ : IsManifold Q.model ∞ Q.Carrier := Q.smooth
+  obtain ⟨φ, hφs, hφI, hφc⟩ :=
+    DifferentialGeometry.Topology.Manifold.exists_ballChart_of_closedCell_interior (m := 2)
+      (K.cap i) (K.cap_embedding i).contMDiff (K.cap_embedding i).isEmbedding.injective
+      (fun x =>
+        have hinj : Injective (mfderiv (𝓡∂ 3) Q.model (K.cap i) x) :=
+          (K.cap_embedding i).isImmersion.mfderiv_injective (by simp) x
+        ⟨hinj, LinearMap.injective_iff_surjective.mp
+          (show Injective (mfderiv (𝓡∂ 3) Q.model (K.cap i) x).toLinearMap from hinj)⟩)
+      (cap_isInteriorPoint K i)
   have hcapT : range (K.cap i) ⊆ φ.target := by
     rintro _ ⟨x, rfl⟩
     rw [← hφc x]

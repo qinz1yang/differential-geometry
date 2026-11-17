@@ -109,9 +109,9 @@ theorem nonempty_orientation_of_splittingFactor_homeomorph {N W : Type u} [Metri
         (congrArg (fun L => L b) hd).symm)
   let oS := splittingCarrierOrientation G hk hnorm e (Module.Basis.singleton (Fin 1) ℝ)
     lineSurfaceIndex φ (hφ.of_le h1k) hDφ
-    (smoothOrientationOfManifoldOrientation (𝓡 3) (manifoldOrientationCast (by simp) oN))
+    (smoothOrientationOfManifoldOrientation (𝓡 3) (DifferentialGeometry.ManifoldOrientation.cast (by simp) oN))
   obtain ⟨O, -⟩ := exists_manifoldOrientation_eq_of_smoothOrientation (𝓡 2) oS
-  exact ⟨manifoldOrientationCast (by simp) O⟩
+  exact ⟨DifferentialGeometry.ManifoldOrientation.cast (by simp) O⟩
 
 theorem surfaceFactor_smoothCarrier_noncompact {N W : Type u} [MetricSpace N] [ChartedSpace E3 N]
     [IsManifold 𝓘(ℝ, E3) ∞ N] [RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x)]

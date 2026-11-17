@@ -1,22 +1,18 @@
 module
 
-public import DifferentialGeometry.Topology.Manifold.ClosedBall.Extension
 public import DifferentialGeometry.Topology.Manifold.InteriorAtlas
-public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
-public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
-public import Mathlib.Geometry.Manifold.Sheaf.Basic
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Order.ZeroLEOne
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.Immersion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Neighborhoods
-public import DifferentialGeometry.Topology.Manifold.ClosedBall.InteriorChart
 
 @[expose] public section
 
@@ -28,9 +24,7 @@ open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-universe u
-
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+namespace DifferentialGeometry.Topology.Manifold
 
 section InteriorAtlas
 
@@ -133,30 +127,4 @@ theorem isSmoothEmbedding_interiorAtlas [IsManifold J ∞ N] [BoundarylessManifo
 
 end InteriorAtlas
 
-section BallChart
-
-local instance cellCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
-  Handle.closedCellChartedSpaceSucc 2
-
-local instance cellSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
-  Handle.closedCellIsManifold 2
-
-variable {H M : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 3)) H}
-  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-
-theorem exists_ballChart_of_closedCell_interior (c : ClosedCell 3 → M)
-    (hc : IsSmoothEmbedding (𝓡∂ 3) I ∞ c) (hcI : ∀ x, I.IsInteriorPoint (c x)) :
-    ∃ φ : PartialDiffeomorph (𝓡 3) I (EuclideanSpace ℝ (Fin 3)) M ∞,
-      Metric.closedBall 0 1 ⊆ φ.source ∧ (∀ y ∈ φ.target, I.IsInteriorPoint y) ∧
-      ∀ x : ClosedCell 3, φ x.val = c x := by
-  refine DifferentialGeometry.Topology.Manifold.exists_ballChart_of_closedCell_interior
-    (m := 2) c hc.contMDiff hc.isEmbedding.injective ?_ hcI
-  intro x
-  have hinj : Injective (mfderiv (𝓡∂ 3) I c x) :=
-    hc.isImmersion.mfderiv_injective (by simp) x
-  exact ⟨hinj, LinearMap.injective_iff_surjective.mp (show
-    Injective (mfderiv (𝓡∂ 3) I c x).toLinearMap from hinj)⟩
-
-end BallChart
-
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+end DifferentialGeometry.Topology.Manifold

@@ -160,7 +160,7 @@ theorem SlimSurfaceFactor.product_frame {P : SlimProductModel c K}
 private theorem slimOrientationCast_roundtrip {S : Type*} [instTopS : TopologicalSpace S]
     [instChartedS : ChartedSpace E2 S] [instManifoldS : IsManifold (𝓡 2) ∞ S]
     {n m : ℕ} (h : n = m) (O : ManifoldOrientation (𝓡 2) S n) :
-    manifoldOrientationCast h.symm (manifoldOrientationCast h O) = O := by
+    DifferentialGeometry.ManifoldOrientation.cast h.symm (DifferentialGeometry.ManifoldOrientation.cast h O) = O := by
   cases h
   rfl
 
@@ -171,10 +171,10 @@ theorem exists_slimSurfaceFactor_orientation (hK : 4 ≤ K) (P : SlimProductMode
         mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) (𝓡 3)
           (fun q : ℝ × Q.S => P.e.symm (toLp 2 (q.1, Q.ψ q.2))) (0, s) v) ∧
       (∀ (s : Q.S) (b : Basis (Fin (finrank ℝ E2)) ℝ E2),
-        b.orientation = (manifoldOrientationCast (by simp) Q.orientation).orientation s ↔
+        b.orientation = (DifferentialGeometry.ManifoldOrientation.cast (by simp) Q.orientation).orientation s ↔
           (splitFrameBasis (Basis.singleton (Fin 1) ℝ) b lineSurfaceIndex
             (L s).toLinearEquiv).orientation =
-            (manifoldOrientationCast (by simp) oN).orientation
+            (DifferentialGeometry.ManifoldOrientation.cast (by simp) oN).orientation
               (P.e.symm (toLp 2 (0, Q.ψ s)))) := by
   obtain ⟨Q⟩ := nonempty_slimSurfaceFactor hK P oN
   have hdim2 : finrank ℝ E2 = 2 := by rw [finrank_euclideanSpace_fin]
@@ -188,7 +188,7 @@ theorem exists_slimSurfaceFactor_orientation (hK : 4 ≤ K) (P : SlimProductMode
   have hinj : ∀ s, Injective (mfderiv (𝓡 2) 𝓘(ℝ, P2) φ s) :=
     Q.zeroCarrier_mfderiv_injective hK
   let oM : SmoothOrientation (𝓡 3) P.N := smoothOrientationOfManifoldOrientation (𝓡 3)
-    (manifoldOrientationCast hdim3.symm oN)
+    (DifferentialGeometry.ManifoldOrientation.cast hdim3.symm oN)
   let oS : SmoothOrientation (𝓡 2) Q.S := splittingCarrierOrientation P.G hk P.enorm P.e
     (Basis.singleton (Fin 1) ℝ) lineSurfaceIndex φ hφ hinj oM
   obtain ⟨O, hO⟩ := exists_manifoldOrientation_eq_of_smoothOrientation (𝓡 2) oS
@@ -203,13 +203,13 @@ theorem exists_slimSurfaceFactor_orientation (hK : 4 ≤ K) (P : SlimProductMode
     intro s v
     exact congrArg (fun A => A v) (Q.product_frame hK s)
   have hcompat : ∀ (s : Q.S) (b : Basis (Fin (finrank ℝ E2)) ℝ E2),
-      b.orientation = (manifoldOrientationCast hdim2.symm
-        (manifoldOrientationCast hdim2 O)).orientation s ↔
+      b.orientation = (DifferentialGeometry.ManifoldOrientation.cast hdim2.symm
+        (DifferentialGeometry.ManifoldOrientation.cast hdim2 O)).orientation s ↔
         (splitFrameBasis (Basis.singleton (Fin 1) ℝ) b lineSurfaceIndex
           (L s).toLinearEquiv).orientation = oM.val (P.e.symm (toLp 2 (0, Q.ψ s))) := by
     intro s b
-    have hcast : (manifoldOrientationCast hdim2.symm
-        (manifoldOrientationCast hdim2 O)).orientation s = oS.val s := by
+    have hcast : (DifferentialGeometry.ManifoldOrientation.cast hdim2.symm
+        (DifferentialGeometry.ManifoldOrientation.cast hdim2 O)).orientation s = oS.val s := by
       exact (congrArg
         (fun O' : ManifoldOrientation (𝓡 2) Q.S (finrank ℝ E2) => O'.orientation s)
         (slimOrientationCast_roundtrip hdim2 O)).trans (congrFun hO s)
@@ -227,7 +227,7 @@ theorem exists_slimSurfaceFactor_orientation (hK : 4 ≤ K) (P : SlimProductMode
       exact (hiff.mp (hb.trans hcast)).trans (congrArg oM.val hvalue)
     · intro hb
       exact (hiff.mpr (hb.trans (congrArg oM.val hvalue).symm)).trans hcast.symm
-  let Q' : SlimSurfaceFactor P := { Q with orientation := manifoldOrientationCast hdim2 O }
+  let Q' : SlimSurfaceFactor P := { Q with orientation := DifferentialGeometry.ManifoldOrientation.cast hdim2 O }
   exact ⟨Q', L, hL, hcompat⟩
 
 end DifferentialGeometry.Geometry.Collapse

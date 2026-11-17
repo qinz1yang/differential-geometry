@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingOrientation
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceOrientation
+public import DifferentialGeometry.Topology.Manifold.Orientation.Cast
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
@@ -55,16 +55,16 @@ theorem surfaceFactor_oriented_smoothCarrier {N W : Type u} [MetricSpace N] [Cha
             (ambientSplitFrameEquiv 𝓘(ℝ, E3) (𝓡 2) (Subtype.val ∘ φ)
               (fun s => splittingFrame G e (φ s).val) hbij s).toLinearEquiv).orientation =
             (smoothOrientationOfManifoldOrientation (𝓡 3)
-              (manifoldOrientationCast (by simp) oN)).val (φ s).val) ∧
+              (DifferentialGeometry.ManifoldOrientation.cast (by simp) oN)).val (φ s).val) ∧
         ∃ O : ManifoldOrientation (𝓡 2) S 2,
-          O = manifoldOrientationCast (by simp)
+          O = DifferentialGeometry.ManifoldOrientation.cast (by simp)
             (Classical.choose (exists_manifoldOrientation_eq_of_smoothOrientation (𝓡 2) oS)) := by
   let _ := splittingFactorChartedSpace G hk hnorm e
   let _ := splittingFactor_isManifold_one G hk hnorm e
   obtain ⟨S, mS, cS, iS, φ, hφ, hφs, hbij, oS, hiff⟩ :=
     exists_oriented_smoothCarrier_splittingFactor G hk hnorm e splittingSurfaceModelEquiv
       (Basis.singleton (Fin 1) ℝ) lineSurfaceIndex
-      (smoothOrientationOfManifoldOrientation (𝓡 3) (manifoldOrientationCast (by simp) oN))
+      (smoothOrientationOfManifoldOrientation (𝓡 3) (DifferentialGeometry.ManifoldOrientation.cast (by simp) oN))
   exact ⟨S, mS, cS, iS, φ, hφ, hφs, hbij, oS, hiff, _, rfl⟩
 
 theorem surfaceFactor_smoothCarrier_orientable {N W : Type u} [MetricSpace N] [ChartedSpace E3 N]

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateApplications
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ClosedModelApplications
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.InverseSmooth
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.InverseSmooth
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusBundleRawApplications
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Sectional
 
@@ -72,7 +72,7 @@ def diffeomorphOfRangeEqUniv (hr : range P.map = univ) :
   contMDiff_toFun := P.smooth
   contMDiff_invFun := by
     rw [← contMDiffOn_univ]
-    exact contMDiffOn_of_leftInverse_of_bijective_mfderiv isOpen_univ isOpen_univ
+    exact DifferentialGeometry.Topology.Manifold.SmoothApproximation.contMDiffOn_of_leftInverse_of_bijective_mfderiv isOpen_univ isOpen_univ
       P.smooth.contMDiffOn (mapsTo_univ _ _) (mapsTo_univ _ _)
       (fun y _ => (Equiv.ofBijective P.map (P.bijective_map_of_range_eq_univ hr)).apply_symm_apply y)
       (fun x _ => (Equiv.ofBijective P.map (P.bijective_map_of_range_eq_univ hr)).symm_apply_apply x)

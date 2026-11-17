@@ -163,4 +163,31 @@ theorem subset_of_isClosed_of_locally_saturated_fibre
       exact mem_univ _
     exact hxA
 
+theorem preimage_singleton_subset_of_frontier {X B : Type*} [TopologicalSpace X] (f : X → B)
+    {S : Set X} (hconn : ∀ x : X, IsPreconnected (f ⁻¹' {f x}))
+    (hfront : ∀ x ∈ frontier S, f ⁻¹' {f x} ⊆ S) :
+    ∀ x ∈ S, f ⁻¹' {f x} ⊆ S := by
+  intro x hx y hy
+  by_cases hmeet : (f ⁻¹' {f x} ∩ frontier S).Nonempty
+  · obtain ⟨z, hzD, hzF⟩ := hmeet
+    have h := hfront z hzF
+    rw [show f z = f x from hzD] at h
+    exact h hy
+  · have hdisj : Disjoint (f ⁻¹' {f x}) (frontier S) :=
+      disjoint_left.mpr fun z hz hzF => hmeet ⟨z, hz, hzF⟩
+    rcases isPreconnected_subset_interior_or_subset_compl_closure
+      (hconn x) hdisj with h | h
+    · exact interior_subset (h hy)
+    · exact absurd (subset_closure hx) (h (mem_preimage.mpr rfl))
+
+theorem saturated_closed_image_of_frontier {X B : Type*} [TopologicalSpace X] [TopologicalSpace B]
+    {f : X → B} (hf : IsProperMap f) {S : Set X} (hS : IsClosed S)
+    (hconn : ∀ x : X, IsPreconnected (f ⁻¹' {f x}))
+    (hfront : ∀ x ∈ frontier S, f ⁻¹' {f x} ⊆ S) :
+    f ⁻¹' (f '' S) = S ∧ IsClosed (f '' S) := by
+  obtain ⟨hcl, hpre⟩ := isClosed_image_and_preimage_image_eq f hf S hS
+    fun x y hxy hx => preimage_singleton_subset_of_frontier f hconn hfront x hx
+      (mem_preimage.mpr hxy.symm)
+  exact ⟨hpre, hcl⟩
+
 end DifferentialGeometry.Topology

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceSign
+public import DifferentialGeometry.Topology.Manifold.Corner
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceTop
 
 @[expose] public section
@@ -151,13 +151,13 @@ theorem false_of_two_owners {x : Rw.circle.domain}
   obtain ⟨v, hv⟩ := Rw.circle.proj_submersion x w
   have hψd : ∀ f ∈ L, MDifferentiableAt W.model 𝓘(ℝ, ℝ) (fun y => φ f (Rw.circle.proj y)) x :=
     fun f hf => (hφat f hf).comp x hproj
-  have hv₀ : ∀ f ∈ L, dirDeriv W.model (fun y => φ f (Rw.circle.proj y)) x v < 0 := by
+  have hv₀ : ∀ f ∈ L, DifferentialGeometry.Topology.Manifold.dirDeriv W.model (fun y => φ f (Rw.circle.proj y)) x v < 0 := by
     intro f hf
-    have hval : dirDeriv W.model (fun y => φ f (Rw.circle.proj y)) x v = -1 := by
+    have hval : DifferentialGeometry.Topology.Manifold.dirDeriv W.model (fun y => φ f (Rw.circle.proj y)) x v = -1 := by
       have hcomp := mfderiv_comp x (hφat f hf) hproj
       have h1 := congrFun hw ⟨f, hf⟩
       simp only at h1
-      unfold dirDeriv mderivR
+      unfold DifferentialGeometry.Topology.Manifold.dirDeriv DifferentialGeometry.Topology.Manifold.mderivR
       change ((mfderiv W.model 𝓘(ℝ, ℝ) (φ f ∘ Rw.circle.proj) x) v : ℝ) = -1
       rw [hcomp, ContinuousLinearMap.comp_apply, hv]
       exact h1
@@ -207,7 +207,7 @@ theorem false_of_two_owners {x : Rw.circle.domain}
           Rw.circle a')} := fun a a' h =>
     Set.disjoint_left.2 fun y hy hy' =>
       Set.disjoint_left.1 (Rw.junctions.interiors_disjoint h) hy hy'
-  exact false_of_three_sides hxint L (fun f y => φ f (Rw.circle.proj y)) hψd
+  exact DifferentialGeometry.Topology.Manifold.false_of_three_sides hxint L (fun f y => φ f (Rw.circle.proj y)) hψd
     (fun f hf => (hφ f hf).2.1) hv₀ had (Rw.residualSet_subset F hF).2 hda had'
     (Rw.residualSet_subset F' hF').2 hda' hR hA hA'
     (hdisj (.inr false) (.inl _) (by simp)) (hdisj (.inr false) (.inl _) (by simp))

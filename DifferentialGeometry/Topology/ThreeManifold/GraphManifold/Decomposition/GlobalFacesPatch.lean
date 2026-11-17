@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceSign
+public import DifferentialGeometry.Topology.Manifold.Corner
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 
 @[expose] public section
@@ -75,20 +75,20 @@ theorem exists_regular_open {φ : M → ℝ} {U : Set M} (hU : IsOpen U)
   let S : Set Uo := {u | Surjective (mfderiv (𝓡 2) 𝓘(ℝ, ℝ) φU u)}
   have hS : IsOpen S := DifferentialGeometry.Topology.Ehresmann.isOpen_setOf_surjective_mfderiv hφU
   have hder : ∀ u : Uo, mfderiv (𝓡 2) 𝓘(ℝ, ℝ) φU u =
-      mderivR (𝓡 2) φ u := by
+      DifferentialGeometry.Topology.Manifold.mderivR (𝓡 2) φ u := by
     intro u
     rw [DifferentialGeometry.mfderiv_restrict_open]
     rfl
   refine ⟨Subtype.val '' S, hU.isOpenMap_subtype_val S hS, ⟨⟨c, hcU⟩, ?_, rfl⟩, ?_, ?_⟩
   · change Surjective (mfderiv (𝓡 2) 𝓘(ℝ, ℝ) φU ⟨c, hcU⟩)
     rw [hder]
-    exact (surjective_iff_ne_zero (L := mderivR (𝓡 2) φ c)).2 hc
+    exact (surjective_iff_ne_zero (L := DifferentialGeometry.Topology.Manifold.mderivR (𝓡 2) φ c)).2 hc
   · rintro y ⟨u, -, rfl⟩
     exact u.2
   · rintro y ⟨u, huS, rfl⟩
     change Surjective (mfderiv (𝓡 2) 𝓘(ℝ, ℝ) φU u) at huS
     rw [hder] at huS
-    exact (surjective_iff_ne_zero (L := mderivR (𝓡 2) φ u)).1 huS
+    exact (surjective_iff_ne_zero (L := DifferentialGeometry.Topology.Manifold.mderivR (𝓡 2) φ u)).1 huS
 
 theorem exists_bump_cover {Q : Set M} (hQ : IsCompact Q) (N : M → Set M)
     (hN : ∀ y ∈ Q, N y ∈ 𝓝 y) :

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingOrientation
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceOrientation
+public import DifferentialGeometry.Topology.Manifold.Orientation.Cast
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.OrientedSplittingLimitMerge
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -194,7 +194,7 @@ theorem exists_finite_model_exact_splitting_oriented
                          (fun s => splittingFrame (finiteOrderMetricReindex K hK G) e (ψ s).val)
                          hbij s).toLinearEquiv).orientation =
                        (smoothOrientationOfManifoldOrientation 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
-                         (manifoldOrientationCast (finrank_euclideanSpace_fin).symm oN)).val
+                         (DifferentialGeometry.ManifoldOrientation.cast (finrank_euclideanSpace_fin).symm oN)).val
                          (ψ s).val) := by
   have hne : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) :=
     ⟨by rw [finrank_euclideanSpace_fin]; omega⟩
@@ -223,7 +223,7 @@ theorem exists_finite_model_exact_splitting_oriented
       (ContinuousLinearEquiv.refl ℝ
         (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)) - Module.finrank ℝ F) → ℝ)) bF σ
       (smoothOrientationOfManifoldOrientation 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
-        (manifoldOrientationCast (finrank_euclideanSpace_fin).symm oN))
+        (DifferentialGeometry.ManifoldOrientation.cast (finrank_euclideanSpace_fin).symm oN))
   exact ⟨φ, hφ, N, mN, cN, hMN, G, q, j, oN, hprop, hRiem, hconn,
     hlimit.1, hlimit.2.1, hlimit.2.2.1, hlimit.2.2.2.1, hlimit.2.2.2.2.1,
     hlimit.2.2.2.2.2.1, hlimit.2.2.2.2.2.2.1, hsecG,

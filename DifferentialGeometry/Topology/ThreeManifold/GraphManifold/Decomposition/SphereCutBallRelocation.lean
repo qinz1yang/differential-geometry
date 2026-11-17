@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutBallChart
+public import DifferentialGeometry.Topology.Manifold.ClosedBall.InteriorChart
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelocationApplications
 
 @[expose] public section
@@ -285,7 +285,16 @@ theorem exists_capRelocation_into_fibrePiece (Q : CompactCarrier.{u}) [Connected
               ((R.fibration j).neighborhood b) : Set (R.components.piece j))) ∩
             (R.cutCarrier.interior : Set R.cutCarrier.Carrier)) := by
   have hcI' : ∀ x, Q.model.IsInteriorPoint (c x) := fun x => hcI ⟨x, rfl⟩
-  obtain ⟨φ₀, hφ₀, hφ₀I, hφ₀c⟩ := exists_ballChart_of_closedCell_interior c hc hcI'
+  have _ : IsManifold Q.model ∞ Q.Carrier := Q.smooth
+  obtain ⟨φ₀, hφ₀, hφ₀I, hφ₀c⟩ :=
+    DifferentialGeometry.Topology.Manifold.exists_ballChart_of_closedCell_interior (m := 2) c
+      hc.contMDiff hc.isEmbedding.injective
+      (fun x =>
+        have hinj : Injective (mfderiv (𝓡∂ 3) Q.model c x) :=
+          hc.isImmersion.mfderiv_injective (by simp) x
+        ⟨hinj, LinearMap.injective_iff_surjective.mp
+          (show Injective (mfderiv (𝓡∂ 3) Q.model c x).toLinearMap from hinj)⟩)
+      hcI'
   obtain ⟨j, b, hOpen, hne⟩ := exists_capRelocationTarget_inter_interior R
   obtain ⟨Ψ, hΨ, hΨ0, ⟨K, hK, hKI, hfix⟩, hA⟩ :=
     exists_interiorIsotopy_image_subset_of_ballChart φ₀ hφ₀ hφ₀I

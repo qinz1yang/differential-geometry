@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.InteriorEmbeddingLift
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RegularSublevelEmbedding
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimFlowEdgeHandle
 
 @[expose] public section
@@ -89,7 +89,7 @@ theorem EdgeBundle.edge_interval_product (P : EdgeBundle W) (β : Icc (0 : ℝ) 
       exact ⟨w, Subtype.ext ((hDφ w).trans hw)⟩
   have hrimiff : ∀ w : ClosedCell 2,
       w ∈ diskRim ↔ P.level - P.height (edgeSlabIncl P V hV (D w)) = 0 := fun _ =>
-    isBoundaryPoint_iff_of_range_eq_regularSublevel (d := 1) hdim hP hB
+    DifferentialGeometry.Manifold.RegularLevel.isBoundaryPoint_iff_of_range_eq_regularSublevel (d := 1) hdim hP hB
       (fun y _ _ => hreg y) (fun y _ hy => hregb y hy) hDemb hDr
   obtain ⟨Hm, hHm, hinj, himm, hPB, hrangeHm, -, r', hr', hBHm, U, Fl, hFl, hFl0, hgrp, hDU,
     hHmFl, hFlP, hFlB⟩ :=

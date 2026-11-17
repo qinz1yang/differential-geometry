@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.InverseSmooth
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.InverseSmooth
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Seams
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
@@ -197,7 +197,7 @@ theorem exists_halfCollar_of_torusSeam_of_range {W : CompactCarrier.{u}} (S : To
           continuous_subtype_val)).comp continuous_snd)).continuousOn hκsrc
     exact hκc.congr fun p hp => hL0 p hp
   have hL0sm : ContMDiffOn halfCollarModel (𝓡∂ 3) ∞ L0 halfCollarSource :=
-    contMDiffOn_of_leftInverse_of_bijective_mfderiv hAopen DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeFilling.isOpen_halfCollarSource hΨ'sm hΨ'src
+    DifferentialGeometry.Topology.Manifold.SmoothApproximation.contMDiffOn_of_leftInverse_of_bijective_mfderiv hAopen DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeFilling.isOpen_halfCollarSource hΨ'sm hΨ'src
       hLA hΨL hLΨ hL0c hbijΨ'
   let L : PartialDiffeomorph halfCollarModel (𝓡∂ 3) (Torus × EuclideanHalfSpace 1) P.Piece ∞ :=
     { toFun := L0

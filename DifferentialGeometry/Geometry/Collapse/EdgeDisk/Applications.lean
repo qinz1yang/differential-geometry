@@ -6,7 +6,8 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.AdjustedScale
 public import DifferentialGeometry.Analysis.Calculus.WeightedBlendBounds
 public import DifferentialGeometry.Topology.Maps.CompactRelativeRemoval
 public import DifferentialGeometry.Analysis.LinearAlgebra.RankTwoSurjective
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.FibreSaturation
+public import DifferentialGeometry.Topology.Maps.SaturatedFaces
+public import DifferentialGeometry.Topology.Manifold.OneManifold.Embedding
 public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
 public import DifferentialGeometry.Analysis.Calculus.Derivative.QuotientDifference
 public import DifferentialGeometry.Topology.Maps.ProperRestriction
@@ -76,7 +77,7 @@ theorem circleHeight_upper_isProperMap :
 
 theorem circle_surjective_of_injective {c : Circle → Circle} (hc : Continuous c)
     (hinj : Function.Injective c) : Function.Surjective c := by
-  have hrange := range_eq_of_range_subset_of_isEmbedding (F := EuclideanSpace ℝ (Fin 1))
+  have hrange := DifferentialGeometry.Topology.Manifold.OneManifold.range_eq_of_range_subset_of_isEmbedding (F := EuclideanSpace ℝ (Fin 1))
     (d := (id : Circle → Circle)) hc hinj Topology.IsEmbedding.id
     (by first | (intro x _; exact ⟨x, rfl⟩))
   rw [range_id] at hrange

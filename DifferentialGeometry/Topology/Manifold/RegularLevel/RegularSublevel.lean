@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Topology.Embedding.Diffeomorph
 public import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelSlice
 import all Mathlib.Algebra.CharZero.Defs
@@ -213,6 +214,28 @@ theorem regularSublevel_isSmoothEmbedding_val
       (hreg x.1 x.2.1 x.2.2)
     exact regularSublevel_isImmersionAt_of_chart hdim hΨ hB hreg hregb x Φ le_rfl hΦ hxΦ
       (hΦpos x.1 hxΦ)
+
+theorem isBoundaryPoint_iff_of_range_eq_regularSublevel
+    (hdim : Module.finrank ℝ E = d + 1 + Module.finrank ℝ G)
+    {Ψ : M → G} (hΨ : ContMDiff I 𝓘(ℝ, G) ∞ Ψ)
+    {B : M → ℝ} (hB : ContMDiff I 𝓘(ℝ, ℝ) ∞ B)
+    (hreg : ∀ x, Ψ x = 0 → 0 ≤ B x → Surjective (mfderiv I 𝓘(ℝ, G) Ψ x))
+    (hregb : ∀ x, Ψ x = 0 → B x = 0 →
+      Surjective (mfderiv I 𝓘(ℝ, G × ℝ) (fun y => (Ψ y, B y)) x))
+    {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace (d + 1)) X]
+    {D : X → M}
+    (hD : IsSmoothEmbedding (𝓡∂ (d + 1)) I ∞ D)
+    (hDr : range D = {y | Ψ y = 0 ∧ 0 ≤ B y}) {x : X} :
+    (𝓡∂ (d + 1)).IsBoundaryPoint x ↔ B (D x) = 0 := by
+  let _ := regularSublevelChartedSpace hdim hΨ hB hreg hregb
+  have _ := regularSublevel_isManifold hdim hΨ hB hreg hregb
+  have hs := regularSublevel_isSmoothEmbedding_val hdim hΨ hB hreg hregb
+  have hr : range D = range (Subtype.val : {x : M // Ψ x = 0 ∧ 0 ≤ B x} → M) := by
+    rw [hDr, Subtype.range_coe_subtype]
+  let e := hD.diffeomorphOfRangeEq hs hr
+  have hDx : D x = (e x).1 := (hD.comp_diffeomorphOfRangeEq hs hr x).symm
+  rw [((e.isLocalDiffeomorph x).isBoundaryPoint_iff (by simp)),
+    regularSublevel_isBoundaryPoint_iff hdim hΨ hB hreg hregb, hDx]
 
 end Sublevel
 

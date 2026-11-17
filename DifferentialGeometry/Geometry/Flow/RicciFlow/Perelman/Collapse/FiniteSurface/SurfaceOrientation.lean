@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceOrientation
+public import DifferentialGeometry.Topology.Manifold.Orientation.Cast
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.SurfaceCarrier
 public import DifferentialGeometry.Topology.Manifold.AmbientHypersurfaceOrientation
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
@@ -131,10 +131,10 @@ theorem surfaceFactor_smoothCarrier_oriented {N W : Type u} [MetricSpace N] [Cha
       exact hab
     exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hfin).mp hinj⟩
   let oN' : SmoothOrientation (𝓡 3) N :=
-    smoothOrientationOfManifoldOrientation (𝓡 3) (manifoldOrientationCast (by simp) oN)
+    smoothOrientationOfManifoldOrientation (𝓡 3) (DifferentialGeometry.ManifoldOrientation.cast (by simp) oN)
   let oS := ambientHypersurfaceSmoothOrientation f hf ν hν hbij oN'
   obtain ⟨O, -⟩ := exists_manifoldOrientation_eq_of_smoothOrientation (𝓡 2) oS
-  let O2 : ManifoldOrientation (𝓡 2) S 2 := manifoldOrientationCast (by simp) O
+  let O2 : ManifoldOrientation (𝓡 2) S 2 := DifferentialGeometry.ManifoldOrientation.cast (by simp) O
   exact ⟨S, mS, cS, iS, hc, hconn, ⟨O2⟩, φ, hφ, hφs, κ, hκ, hsecS, hor ⟨O2⟩⟩
 
 end DifferentialGeometry.Geometry.Collapse

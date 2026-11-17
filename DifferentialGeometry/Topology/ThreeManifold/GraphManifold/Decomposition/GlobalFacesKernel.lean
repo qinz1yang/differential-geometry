@@ -77,20 +77,20 @@ theorem exists_globalFaceFunctions_kernel {ι ε : Type*} [Finite ι] [Finite ε
     exact ⟨O, hOo, hpO, fun u hu => (hO u hu).2, fun u hu => (hO u hu).1⟩
   choose O hOo hpO hOV hOF using hOa
   have hderX : ∀ e, ∀ c ∈ O e, HasMFDerivAt (𝓡 2) 𝓘(ℝ, ℝ) (F (a e)) c
-      (-mderivR (𝓡 2) (X e) c) := by
+      (-DifferentialGeometry.Topology.Manifold.mderivR (𝓡 2) (X e) c) := by
     intro e c hc
     have hXd : MDifferentiableAt (𝓡 2) 𝓘(ℝ, ℝ) (X e) c :=
       ((hX e c (hOV e hc)).contMDiffAt ((hV e).mem_nhds (hOV e hc))).mdifferentiableAt (by simp)
-    have h : HasMFDerivAt (𝓡 2) 𝓘(ℝ, ℝ) (-(X e)) c (-mderivR (𝓡 2) (X e) c) :=
+    have h : HasMFDerivAt (𝓡 2) 𝓘(ℝ, ℝ) (-(X e)) c (-DifferentialGeometry.Topology.Manifold.mderivR (𝓡 2) (X e) c) :=
       hXd.hasMFDerivAt.neg
     refine h.congr_of_eventuallyEq ?_
     filter_upwards [(hOo e).mem_nhds hc] with u hu using (hOF e u hu).1
   have hderY : ∀ e, ∀ c ∈ O e, HasMFDerivAt (𝓡 2) 𝓘(ℝ, ℝ) (F (b e)) c
-      (-mderivR (𝓡 2) (Y e) c) := by
+      (-DifferentialGeometry.Topology.Manifold.mderivR (𝓡 2) (Y e) c) := by
     intro e c hc
     have hYd : MDifferentiableAt (𝓡 2) 𝓘(ℝ, ℝ) (Y e) c :=
       ((hY e c (hOV e hc)).contMDiffAt ((hV e).mem_nhds (hOV e hc))).mdifferentiableAt (by simp)
-    have h : HasMFDerivAt (𝓡 2) 𝓘(ℝ, ℝ) (-(Y e)) c (-mderivR (𝓡 2) (Y e) c) :=
+    have h : HasMFDerivAt (𝓡 2) 𝓘(ℝ, ℝ) (-(Y e)) c (-DifferentialGeometry.Topology.Manifold.mderivR (𝓡 2) (Y e) c) :=
       hYd.hasMFDerivAt.neg
     refine h.congr_of_eventuallyEq ?_
     filter_upwards [(hOo e).mem_nhds hc] with u hu using (hOF e u hu).2
@@ -168,13 +168,13 @@ theorem exists_globalFaceFunctions_kernel {ι ε : Type*} [Finite ι] [Finite ε
           have h1 := congrArg Prod.fst hw
           have h2 := congrArg Prod.snd hw
           simp only at h1 h2
-          have h1' : mderivR (𝓡 2) (X e) (p e) w = -r.1 := h1
-          have h2' : mderivR (𝓡 2) (Y e) (p e) w = -r.2 := h2
+          have h1' : DifferentialGeometry.Topology.Manifold.mderivR (𝓡 2) (X e) (p e) w = -r.1 := h1
+          have h2' : DifferentialGeometry.Topology.Manifold.mderivR (𝓡 2) (Y e) (p e) w = -r.2 := h2
           refine Prod.ext ?_ ?_
-          · change -(mderivR (𝓡 2) (X e) (p e) w) = r.1
+          · change -(DifferentialGeometry.Topology.Manifold.mderivR (𝓡 2) (X e) (p e) w) = r.1
             rw [h1']
             exact neg_neg _
-          · change -(mderivR (𝓡 2) (Y e) (p e) w) = r.2
+          · change -(DifferentialGeometry.Topology.Manifold.mderivR (𝓡 2) (Y e) (p e) w) = r.2
             rw [h2']
             exact neg_neg _
         · subst h'
@@ -185,13 +185,13 @@ theorem exists_globalFaceFunctions_kernel {ι ε : Type*} [Finite ι] [Finite ε
           have h1 := congrArg Prod.fst hw
           have h2 := congrArg Prod.snd hw
           simp only at h1 h2
-          have h1' : mderivR (𝓡 2) (X e) (p e) w = -r.2 := h1
-          have h2' : mderivR (𝓡 2) (Y e) (p e) w = -r.1 := h2
+          have h1' : DifferentialGeometry.Topology.Manifold.mderivR (𝓡 2) (X e) (p e) w = -r.2 := h1
+          have h2' : DifferentialGeometry.Topology.Manifold.mderivR (𝓡 2) (Y e) (p e) w = -r.1 := h2
           refine Prod.ext ?_ ?_
-          · change -(mderivR (𝓡 2) (Y e) (p e) w) = r.1
+          · change -(DifferentialGeometry.Topology.Manifold.mderivR (𝓡 2) (Y e) (p e) w) = r.1
             rw [h2']
             exact neg_neg _
-          · change -(mderivR (𝓡 2) (X e) (p e) w) = r.2
+          · change -(DifferentialGeometry.Topology.Manifold.mderivR (𝓡 2) (X e) (p e) w) = r.2
             rw [h1']
             exact neg_neg _
         · exact absurd h'.symm hff'

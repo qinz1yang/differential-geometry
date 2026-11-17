@@ -120,8 +120,8 @@ theorem exists_globalFaceFunctions (Rw : Rows W E) :
         obtain ⟨hsmf, -, hBf⟩ := hφ f hfL
         refine ⟨U, U.isOpen, hcU, φ f, hsmf, fun h0 => ?_, fun y hy => ?_, fun y hy hyK => ?_⟩
         · obtain ⟨w, hw⟩ := hsurj fun _ : L => (1 : ℝ)
-          have h1 : mderivR (𝓡 2) (φ f) c w = 1 := congrFun hw ⟨f, hfL⟩
-          have h2 : mderivR (𝓡 2) (φ f) c = 0 := h0
+          have h1 : DifferentialGeometry.Topology.Manifold.mderivR (𝓡 2) (φ f) c w = 1 := congrFun hw ⟨f, hfL⟩
+          have h2 : DifferentialGeometry.Topology.Manifold.mderivR (𝓡 2) (φ f) c = 0 := h0
           rw [h2] at h1
           exact zero_ne_one (h1 : (0 : ℝ) = 1)
         · have h := Set.ext_iff.1 hcb y
