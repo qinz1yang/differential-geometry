@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.Bounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Pullback
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+public import DifferentialGeometry.Geometry.Curvature.Naturality
 
 @[expose] public section
 
@@ -21,19 +23,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [SigmaCompactSpace M] [T2Space M]
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 
-omit [I.Boundaryless] in
-omit [SigmaCompactSpace M] in
-theorem metricUniformEquivalentOnWindow_pullback
-    (K : Set N) (β ψ : ℝ) (gRef : SmoothRiemannianMetric I N)
-    (gSeq : ℕ → ℝ → SmoothRiemannianMetric I N) (B : ℝ → ℝ)
-    (hequiv : MetricUniformEquivalentOnWindow (I := I) K β ψ gRef gSeq B)
-    (Φ : M ≃ₘ⟮I, I⟯ N) {V : Set M} (hV : ∀ x ∈ V, (Φ : M → N) x ∈ K) :
-    MetricUniformEquivalentOnWindow (I := I) V β ψ
-      (Diffeomorph.pullbackMetric (I := I) gRef Φ)
-      (fun i t => Diffeomorph.pullbackMetric (I := I) (gSeq i t) Φ) B := by
-  intro i t ht
-  exact metricUniformEquivalentOn_pullback (I := I) K gRef (gSeq i t) (B t)
-    (hequiv i t ht) Φ hV
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -51,36 +40,6 @@ theorem solutionSubsequenceMetricLowerBound_pullback
   rw [Diffeomorph.pullbackMetric_inner, Diffeomorph.pullbackMetric_inner]
   exact hbound k (Φ x) (mfderiv I I (Φ : M → N) x v)
 
-omit [I.Boundaryless] [SigmaCompactSpace M] in
-theorem metricCovDerivOrderBoundOn_pullback
-    [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
-    [IsManifold I 1 N] [IsManifold I 2 N] [IsManifold I ((∞ : WithTop ℕ∞) + 1) N]
-    [T2Space N]
-    (K : Set N) (a : ℕ) (h gRef : SmoothRiemannianMetric I N) (C : ℝ)
-    (hbound : MetricCovDerivOrderBoundOn (I := I) K a h gRef C)
-    (Φ : M ≃ₘ⟮I, I⟯ N) {V : Set M} (hV : ∀ x ∈ V, (Φ : M → N) x ∈ K) :
-    MetricCovDerivOrderBoundOn (I := I) V a
-      (Diffeomorph.pullbackMetric (I := I) h Φ)
-      (Diffeomorph.pullbackMetric (I := I) gRef Φ) C := by
-  intro x hx
-  rw [metricCovDerivNorm_pullback (I := I) a h gRef Φ x]
-  exact hbound (Φ x) (hV x hx)
-
-omit [I.Boundaryless] in
-omit [SigmaCompactSpace M] in
-theorem metricCovDerivOrderBoundOnWindow_pullback
-    [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
-    [IsManifold I 1 N] [IsManifold I 2 N] [IsManifold I ((∞ : WithTop ℕ∞) + 1) N]
-    [T2Space N]
-    (K : Set N) (β ψ : ℝ) (gSeq : ℕ → ℝ → SmoothRiemannianMetric I N)
-    (gRef : SmoothRiemannianMetric I N) (a : ℕ) (C : ℝ)
-    (hbound : MetricCovDerivOrderBoundOnWindow (I := I) K β ψ gSeq gRef a C)
-    (Φ : M ≃ₘ⟮I, I⟯ N) {V : Set M} (hV : ∀ x ∈ V, (Φ : M → N) x ∈ K) :
-    MetricCovDerivOrderBoundOnWindow (I := I) V β ψ
-      (fun i t => Diffeomorph.pullbackMetric (I := I) (gSeq i t) Φ)
-      (Diffeomorph.pullbackMetric (I := I) gRef Φ) a C := by
-  intro i t ht
-  exact metricCovDerivOrderBoundOn_pullback (I := I) K a (gSeq i t) gRef C (hbound i t ht) Φ hV
 
 noncomputable def solutionZeroOrderMetricBoundsPullback
     [BoundarylessManifold I M] [BoundarylessManifold I N]

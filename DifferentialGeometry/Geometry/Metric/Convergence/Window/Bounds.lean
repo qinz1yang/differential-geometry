@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivati
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
 public import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivativeBounds
 
@@ -563,6 +564,42 @@ theorem exists_uniform_zero_order_metric_covariant_derivative_bound
   exact le_trans hcomp (by rw [hself])
 
 end FixedDomain
+
+theorem metricCovDerivOrderBoundOn_pullback
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+    {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
+    [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
+    [IsManifold I 1 N] [IsManifold I 2 N] [IsManifold I ((∞ : WithTop ℕ∞) + 1) N]
+    [T2Space N]
+    (K : Set N) (a : ℕ) (h gRef : SmoothRiemannianMetric I N) (C : ℝ)
+    (hbound : MetricCovDerivOrderBoundOn (I := I) K a h gRef C)
+    (Φ : M ≃ₘ⟮I, I⟯ N) {V : Set M} (hV : ∀ x ∈ V, (Φ : M → N) x ∈ K) :
+    MetricCovDerivOrderBoundOn (I := I) V a
+      (Diffeomorph.pullbackMetric (I := I) h Φ)
+      (Diffeomorph.pullbackMetric (I := I) gRef Φ) C := by
+  intro x hx
+  rw [metricCovDerivNorm_pullback (I := I) a h gRef Φ x]
+  exact hbound (Φ x) (hV x hx)
+
+theorem metricCovDerivOrderBoundOnWindow_pullback
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+    {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
+    [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
+    [IsManifold I 1 N] [IsManifold I 2 N] [IsManifold I ((∞ : WithTop ℕ∞) + 1) N]
+    [T2Space N]
+    (K : Set N) (β ψ : ℝ) (gSeq : ℕ → ℝ → SmoothRiemannianMetric I N)
+    (gRef : SmoothRiemannianMetric I N) (a : ℕ) (C : ℝ)
+    (hbound : MetricCovDerivOrderBoundOnWindow (I := I) K β ψ gSeq gRef a C)
+    (Φ : M ≃ₘ⟮I, I⟯ N) {V : Set M} (hV : ∀ x ∈ V, (Φ : M → N) x ∈ K) :
+    MetricCovDerivOrderBoundOnWindow (I := I) V β ψ
+      (fun i t => Diffeomorph.pullbackMetric (I := I) (gSeq i t) Φ)
+      (Diffeomorph.pullbackMetric (I := I) gRef Φ) a C := by
+  intro i t ht
+  exact metricCovDerivOrderBoundOn_pullback (I := I) K a (gSeq i t) gRef C (hbound i t ht) Φ hV
 
 end CheegerGromovCompactness
 end DifferentialGeometry

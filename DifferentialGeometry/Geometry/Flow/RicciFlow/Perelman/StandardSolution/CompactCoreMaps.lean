@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Metric.CompactDoubleCoreCharts
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+
 @[expose] public section
 
 noncomputable section

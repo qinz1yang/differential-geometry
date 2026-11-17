@@ -10452,6 +10452,7 @@ public import DifferentialGeometry.Geometry.Curvature.MetricPairing
 public import DifferentialGeometry.Geometry.Curvature.ModelChange
 public import DifferentialGeometry.Geometry.Curvature.ModelExamples
 public import DifferentialGeometry.Geometry.Curvature.MorreyOpenTarget
+public import DifferentialGeometry.Geometry.Curvature.Naturality
 public import DifferentialGeometry.Geometry.Curvature.Naturality.FlatCover
 public import DifferentialGeometry.Geometry.Curvature.Naturality.MetricLocality
 public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction

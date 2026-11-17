@@ -163,5 +163,20 @@ theorem metricDerivNormSupOn_self
       obtain ⟨a, _ha, x, _hx, rfl⟩ := hr
       rw [metricDerivNorm_self])
 
+theorem covDerivOfField_apply_eq_iterCov
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [CompleteSpace E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [IsManifold I 1 M]
+    (gRef : SmoothRiemannianMetric I M)
+    (A0 : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H)
+      (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
+    (m : ℕ) (x : M) (slots : Fin (m + 2) → TangentSpace I x) :
+    covDerivOfField (I := I) gRef A0 m x slots
+      = iterCov (I := I) gRef 2 A0 m x (slots ∘ ⇑(acEquiv m)) := by
+  rw [covDerivOfField_eq_iterCov]
+  rfl
+
 end CheegerGromovCompactness
 end DifferentialGeometry

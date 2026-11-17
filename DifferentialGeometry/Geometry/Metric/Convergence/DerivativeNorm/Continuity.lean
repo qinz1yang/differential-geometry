@@ -30,7 +30,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I]
 
 omit [CompleteSpace E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [IsManifold I 2 M] in
-private theorem normSq_continuous_in_frame {Q : Type*} [TopologicalSpace Q] {d r : ℕ}
+theorem normSq_continuous_in_frame {Q : Type*} [TopologicalSpace Q] {d r : ℕ}
     (b : Module.Basis (Fin d) ℝ E) (p : M)
     (x : Q → M) (g : Q → SmoothRiemannianMetric I M)
     (A : (q : Q) → Tensor0SSpace r I (x q))
@@ -75,7 +75,7 @@ private theorem normSq_continuous_in_frame {Q : Type*} [TopologicalSpace Q] {d r
 
 omit [CompleteSpace E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [IsManifold I 2 M]
   [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
-private theorem tensorFamily_frame_continuousOn {d r : ℕ} {J : Set ℝ}
+theorem tensorFamily_frame_continuousOn {d r : ℕ} {J : Set ℝ}
     {A : (t : ℝ) → (x : M) → Tensor0SSpace r I x}
     (hA : tensor0SFamilyContinuousOnSet r J A) (p : M)
     (b : Module.Basis (Fin d) ℝ E) (n : Fin r → Fin d) :

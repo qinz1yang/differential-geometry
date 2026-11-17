@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedBufferedCurvatureJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedFixedReferenceEquivalence
 
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PartialTensorPullback
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -136,7 +138,7 @@ theorem exists_pointed_uniform_positive_covariant_bound
   have hcurv (i q : ℕ) {t : ℝ} (ht : t ≤ 0) (x : L.M) (hx : x ∈ U) :
       Real.sqrt (Tensor0SBundle.normSq0S (I := I) (gSeq i t) x (2 + q)
         (ricCovTower (I := I) (gSeq i t) (gSeq i t) q x)) ≤ Cjet q := by
-    rw [@ricCovTower_normSq_eq_of_local_pullback E _ _ _ _ H _ I _
+    rw [@DifferentialGeometry.ricCovTower_normSq0S_localPullback E _ _ _ _ H _ I _
       L.M L.topology L.charted L.smooth L.t2 (X.term (phi (i + N0))).M
       (X.term (phi (i + N0))).topology (X.term (phi (i + N0))).charted
       (X.term (phi (i + N0))).smooth (X.term (phi (i + N0))).t2

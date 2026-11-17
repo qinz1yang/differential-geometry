@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Comparison.CompactLowerBound
 public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 public import DifferentialGeometry.Geometry.Metric.Convergence.Window.Bounds
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
 
 @[expose] public section
 
@@ -519,6 +520,53 @@ theorem edistOf_le_of_quad_of_metricDerivNorm
   nlinarith [hbnd.1]
 
 end
+
+theorem metricUniformEquivalentOn_restrictOpen
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    (K : Set M) (gRef h : SmoothRiemannianMetric I M) (C : Real)
+    (hEq : MetricUniformEquivalentOn (I := I) K gRef h C)
+    (U : TopologicalSpace.Opens M) [SigmaCompactSpace U] [T2Space U]
+    {V : Set U} (hV : ∀ x ∈ V, (x : M) ∈ K) :
+    MetricUniformEquivalentOn (I := I) V
+      (gRef.restrictOpen (I := I) U) (h.restrictOpen (I := I) U) C := by
+  let _ := (inferInstance : (SigmaCompactSpace ↥U))
+  refine ⟨hEq.1, fun x hx v => ?_⟩
+  simp only [SmoothRiemannianMetric.restrictOpen_inner]
+  exact hEq.2 (x : M) (hV x hx) v
+
+theorem metricUniformEquivalentOnWindow_restrictOpen
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    (K : Set M) (β ψ : Real) (gRef : SmoothRiemannianMetric I M)
+    (gSeq : Nat -> Real -> SmoothRiemannianMetric I M) (B : Real -> Real)
+    (hEq : MetricUniformEquivalentOnWindow (I := I) K β ψ gRef gSeq B)
+    (U : TopologicalSpace.Opens M) [SigmaCompactSpace U] [T2Space U]
+    {V : Set U} (hV : ∀ x ∈ V, (x : M) ∈ K) :
+    MetricUniformEquivalentOnWindow (I := I) V β ψ
+      (gRef.restrictOpen (I := I) U)
+      (fun i t => (gSeq i t).restrictOpen (I := I) U) B := by
+  intro i t ht
+  exact metricUniformEquivalentOn_restrictOpen (I := I) K gRef (gSeq i t) (B t)
+    (hEq i t ht) U hV
+
+theorem metricUniformEquivalentOnWindow_pullback
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+    {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
+    (K : Set N) (β ψ : ℝ) (gRef : SmoothRiemannianMetric I N)
+    (gSeq : ℕ → ℝ → SmoothRiemannianMetric I N) (B : ℝ → ℝ)
+    (hequiv : MetricUniformEquivalentOnWindow (I := I) K β ψ gRef gSeq B)
+    (Φ : M ≃ₘ⟮I, I⟯ N) {V : Set M} (hV : ∀ x ∈ V, (Φ : M → N) x ∈ K) :
+    MetricUniformEquivalentOnWindow (I := I) V β ψ
+      (Diffeomorph.pullbackMetric (I := I) gRef Φ)
+      (fun i t => Diffeomorph.pullbackMetric (I := I) (gSeq i t) Φ) B := by
+  intro i t ht
+  exact metricUniformEquivalentOn_pullback (I := I) K gRef (gSeq i t) (B t)
+    (hequiv i t ht) Φ hV
 
 end CheegerGromovCompactness
 end DifferentialGeometry

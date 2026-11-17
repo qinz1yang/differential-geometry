@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Tower
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
+public import DifferentialGeometry.Geometry.Curvature.Naturality
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
@@ -27,71 +28,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boun
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 
-omit [NeZero (Module.finrank ℝ E)] in
-omit [I.Boundaryless] in
-theorem covDerivOfField_apply_eq_iterCov
-    [T2Space M]
-    [IsManifold I 1 M]
-    (gRef : SmoothRiemannianMetric I M)
-    (A0 : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H)
-      (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
-    (m : ℕ) (x : M) (slots : Fin (m + 2) → TangentSpace I x) :
-    covDerivOfField (I := I) gRef A0 m x slots
-      = iterCov (I := I) gRef 2 A0 m x (slots ∘ ⇑(acEquiv m)) := by
-  rw [covDerivOfField_eq_iterCov]
-  rfl
-
-omit [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem ricCovTower_pullback
-    [T2Space M] [BoundarylessManifold I M]
-    [T2Space N] [BoundarylessManifold I N]
-    [IsManifold I 1 M] [IsManifold I 2 M]
-    [IsManifold I 1 N] [IsManifold I 2 N]
-    (g : SmoothRiemannianMetric I N) (Φ : M ≃ₘ⟮I, I⟯ N) (s : ℕ) (x : M)
-    (slots : Fin (2 + s) → TangentSpace I x) :
-    ricCovTower (I := I) (Diffeomorph.pullbackMetric (I := I) g Φ)
-        (Diffeomorph.pullbackMetric (I := I) g Φ) s x slots
-      = ricCovTower (I := I) g g s (Φ x)
-          (fun q => mfderiv I I (Φ : M → N) x (slots q)) := by
-  have hpb := covDerivOfField_pullback (I := I) g Φ
-    (CovariantDerivative.ricciSection (I := I)
-      (leviCivitaConnection (I := I) (Diffeomorph.pullbackMetric (I := I) g Φ))
-      (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I)
-        (Diffeomorph.pullbackMetric (I := I) g Φ)))
-    (CovariantDerivative.ricciSection (I := I)
-      (leviCivitaConnection (I := I) g)
-      (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g))
-    (ricciSection_pullback (I := I) g Φ) s x (slots ∘ (acEquiv s).symm)
-  rw [covDerivOfField_apply_eq_iterCov, covDerivOfField_apply_eq_iterCov] at hpb
-  have e1 : (slots ∘ ⇑(acEquiv s).symm) ∘ ⇑(acEquiv s) = slots := by
-    funext i; simp [Function.comp, Equiv.symm_apply_apply]
-  have e2 : (fun q => mfderiv I I (Φ : M → N) x ((slots ∘ ⇑(acEquiv s).symm) q))
-        ∘ ⇑(acEquiv s)
-      = fun q => mfderiv I I (Φ : M → N) x (slots q) := by
-    funext i; simp [Function.comp, Equiv.symm_apply_apply]
-  rw [e1, e2] at hpb
-  exact hpb
-
-omit [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem ricCovTower_normSq0S_pullback
-    [T2Space M] [BoundarylessManifold I M]
-    [T2Space N] [BoundarylessManifold I N]
-    [IsManifold I 1 M] [IsManifold I 2 M]
-    [IsManifold I 1 N] [IsManifold I 2 N]
-    (g : SmoothRiemannianMetric I N) (Φ : M ≃ₘ⟮I, I⟯ N) (s : ℕ) (x : M) :
-    Tensor0SBundle.normSq0S (I := I) (Diffeomorph.pullbackMetric (I := I) g Φ) x (2 + s)
-        (ricCovTower (I := I) (Diffeomorph.pullbackMetric (I := I) g Φ)
-          (Diffeomorph.pullbackMetric (I := I) g Φ) s x)
-      = Tensor0SBundle.normSq0S (I := I) g (Φ x) (2 + s)
-          (ricCovTower (I := I) g g s (Φ x)) := by
-  obtain ⟨B, hB⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (Diffeomorph.pullbackMetric (I := I) g Φ) x
-  exact normSq0S_pullback_eval_of_orthonormal (I := I) g Φ x (2 + s) B hB
-    (ricCovTower (I := I) (Diffeomorph.pullbackMetric (I := I) g Φ)
-      (Diffeomorph.pullbackMetric (I := I) g Φ) s x)
-    (ricCovTower (I := I) g g s (Φ x))
-    (fun slots => ricCovTower_pullback (I := I) g Φ s x slots)
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in

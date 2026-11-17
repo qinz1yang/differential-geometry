@@ -414,41 +414,6 @@ theorem sourceFlow_metric_eq
         gInf).pullbackMetric t := by
   rfl
 
-section RestrictOpenEquiv
-
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [T2Space M] [SigmaCompactSpace M]
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-theorem metricUniformEquivalentOn_restrictOpen
-    (K : Set M) (gRef h : SmoothRiemannianMetric I M) (C : Real)
-    (hEq : MetricUniformEquivalentOn (I := I) K gRef h C)
-    (U : TopologicalSpace.Opens M) [SigmaCompactSpace U] [T2Space U]
-    {V : Set U} (hV : ∀ x ∈ V, (x : M) ∈ K) :
-    MetricUniformEquivalentOn (I := I) V
-      (gRef.restrictOpen (I := I) U) (h.restrictOpen (I := I) U) C := by
-  let _ := (inferInstance : (SigmaCompactSpace ↥U))
-  refine ⟨hEq.1, fun x hx v => ?_⟩
-  simp only [SmoothRiemannianMetric.restrictOpen_inner]
-  exact hEq.2 (x : M) (hV x hx) v
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-theorem metricUniformEquivalentOnWindow_restrictOpen
-    (K : Set M) (β ψ : Real) (gRef : SmoothRiemannianMetric I M)
-    (gSeq : Nat -> Real -> SmoothRiemannianMetric I M) (B : Real -> Real)
-    (hEq : MetricUniformEquivalentOnWindow (I := I) K β ψ gRef gSeq B)
-    (U : TopologicalSpace.Opens M) [SigmaCompactSpace U] [T2Space U]
-    {V : Set U} (hV : ∀ x ∈ V, (x : M) ∈ K) :
-    MetricUniformEquivalentOnWindow (I := I) V β ψ
-      (gRef.restrictOpen (I := I) U)
-      (fun i t => (gSeq i t).restrictOpen (I := I) U) B := by
-  intro i t ht
-  exact metricUniformEquivalentOn_restrictOpen (I := I) K gRef (gSeq i t) (B t)
-    (hEq i t ht) U hV
-
-end RestrictOpenEquiv
 
 end CheegerGromovCompactness
 end DifferentialGeometry

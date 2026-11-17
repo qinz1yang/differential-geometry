@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Source.CovariantLipschitz
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricControl
 
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+
 @[expose] public section
 
 set_option autoImplicit false

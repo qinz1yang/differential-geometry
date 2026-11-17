@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Re
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
+
 @[expose] public section
 
 set_option autoImplicit false

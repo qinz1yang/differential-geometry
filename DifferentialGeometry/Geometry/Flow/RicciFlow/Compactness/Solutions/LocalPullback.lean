@@ -69,37 +69,5 @@ theorem exists_local_solution_of_pullback
   intro x v w
   exact (hmetric t x v w).trans (hmet t (x : M) x.property v w).symm
 
-theorem ricCovTower_normSq_eq_of_local_pullback
-    (Phi : PartialDiffeomorph I I M N ∞)
-    (U : TopologicalSpace.Opens M)
-    (hU : (U : Set M) ⊆ Phi.source)
-    (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric I N)
-    (hmet : ∀ x ∈ U, ∀ v w : TangentSpace I x,
-      g.inner x v w = h.inner (Phi x)
-        (mfderiv I I (Phi : M → N) x v) (mfderiv I I (Phi : M → N) x w))
-    (p : ℕ) (x : U) :
-    Tensor0SBundle.normSq0S (I := I) g (x : M) (2 + p)
-        (ricCovTower (I := I) g g p (x : M)) =
-      Tensor0SBundle.normSq0S (I := I) h (Phi (x : M)) (2 + p)
-        (ricCovTower (I := I) h h p (Phi (x : M))) := by
-  let V : TopologicalSpace.Opens N :=
-    ⟨(Phi : M → N) '' (U : Set M), image_opens_isOpen Phi hU⟩
-  let : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I V.isOpen)
-  let e : U ≃ₘ⟮I, I⟯ V := PartialDiffeomorph.toOpensDiffeo Phi hU
-  have heq : Diffeomorph.pullbackMetric (I := I) (h.restrictOpen (I := I) V) e =
-      g.restrictOpen (I := I) U := by
-    apply SmoothRiemannianMetric.ext_inner
-    intro y v w
-    rw [Diffeomorph.pullbackMetric_inner, SmoothRiemannianMetric.restrictOpen_inner,
-      SmoothRiemannianMetric.restrictOpen_inner]
-    exact (congrArg₂ (fun v' w' => h.inner (Phi (y : M)) v' w')
-      (PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU y v)
-      (PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU y w)).trans
-      (hmet (y : M) y.property v w).symm
-  rw [← ricCovTower_normSq0S_restrictOpen (I := I) g U p x, ← heq,
-    ricCovTower_normSq0S_pullback (I := I) (h.restrictOpen (I := I) V) e p x,
-    ricCovTower_normSq0S_restrictOpen (I := I) h V p (e x)]
-  rfl
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

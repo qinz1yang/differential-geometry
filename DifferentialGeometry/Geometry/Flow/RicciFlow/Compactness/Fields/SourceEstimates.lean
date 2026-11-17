@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Restr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.WindowPullback
 public import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllPoints
 
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+
 @[expose] public section
 
 open DifferentialGeometry.RicciFlow

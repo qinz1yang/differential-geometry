@@ -18,6 +18,8 @@ public import DifferentialGeometry.Analysis.Spectral.HamiltonBlockCoercivity
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
+
 @[expose] public section
 
 open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Analysis.Spectral
