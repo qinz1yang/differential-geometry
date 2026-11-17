@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Topology.Algebra.Order.Field
 public import Mathlib.Tactic.FieldSimp
@@ -50,5 +51,18 @@ theorem eventually_exp_pinching_mul_inv_le_two
     simpa only [Real.exp_zero] using h
   filter_upwards [hexp.eventually (Iio_mem_nhds (by norm_num : (1 : ℝ) < 2))] with x hx
   exact le_of_lt hx
+
+theorem exp_mul_one_sub_le_one (x : ℝ) : Real.exp x * (1 - x) ≤ 1 := by
+  have h := Real.add_one_le_exp (-x)
+  have h1 : Real.exp x * Real.exp (-x) = 1 := by rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
+  have h2 : 0 < Real.exp x := Real.exp_pos x
+  nlinarith
+
+theorem exp_half_lt_two : Real.exp (1 / 2) < 2 := by
+  have h := Real.exp_one_lt_d9
+  have hsq : Real.exp (1 / 2) * Real.exp (1 / 2) = Real.exp 1 := by
+    rw [← Real.exp_add]
+    norm_num
+  nlinarith [Real.exp_pos (1 / 2)]
 
 end DifferentialGeometry.Analysis

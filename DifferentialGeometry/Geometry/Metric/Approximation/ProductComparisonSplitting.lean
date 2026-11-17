@@ -1,9 +1,12 @@
 module
 
+public import Mathlib.Logic.Function.Basic
 public import DifferentialGeometry.Geometry.Metric.Approximation.Bilipschitz
 public import DifferentialGeometry.Geometry.Metric.Approximation.RealSplitting
 
 @[expose] public section
+
+open Function
 
 set_option autoImplicit false
 
@@ -32,5 +35,41 @@ theorem hasEuclideanSplitting_one_of_bilipschitz_product {X : Type u} [MetricSpa
         exact ⟨⟨x, hx⟩, hxy⟩)
   exact hasEuclideanSplitting_one_iff.mpr
     ⟨Y, inferInstance, y₀, ⟨f.toKleinerLott hβ hβ1⟩⟩
+
+theorem hasEuclideanSplitting_of_coordinate_bounds {Xs : Type u} [MetricSpace Xs] {p₀ : Xs}
+    {β a c : ℝ} (hβ : 0 < β) (hβ1 : β < 1) (ha : 0 ≤ a) (ha1 : a < 1)
+    (herr : 2 * a * (β⁻¹ + β) < β / 4) {T : Type} (Φ : Xs → ℝ) (τ : Xs → T)
+    (dT : T → T → ℝ) (hbase : Φ p₀ = 0)
+    (hdist : ∀ x x', dist x p₀ ≤ β⁻¹ + β → dist x' p₀ ≤ β⁻¹ + β →
+      (1 - a) * dist x x' ≤ Real.sqrt ((Φ x - Φ x') ^ 2 + (c * dT (τ x) (τ x')) ^ 2) ∧
+        Real.sqrt ((Φ x - Φ x') ^ 2 + (c * dT (τ x) (τ x')) ^ 2) ≤ (1 + a) * dist x x')
+    (hcov : ∀ (s : ℝ) (t : T),
+      Real.sqrt (s ^ 2 + (c * dT t (τ p₀)) ^ 2) ≤ β⁻¹ + β - β / 4 →
+        ∃ x, dist x p₀ ≤ β⁻¹ + β ∧ Real.sqrt ((s - Φ x) ^ 2 + (c * dT t (τ x)) ^ 2) < β / 4)
+    {Y : Type} [MetricSpace Y] (φT : T → Y) (hφT : Surjective φT)
+    (hdY : ∀ t t', dist (φT t) (φT t') = c * dT t t') :
+    HasEuclideanSplitting.{u, 0} p₀ 1 β := by
+  have hd : ∀ (u u' : ℝ) (t t' : T),
+      dist (WithLp.toLp 2 (u, φT t) : WithLp 2 (ℝ × Y)) (WithLp.toLp 2 (u', φT t')) =
+        Real.sqrt ((u - u') ^ 2 + (c * dT t t') ^ 2) := by
+    intro u u' t t'
+    have h := WithLp.prod_dist_sq_eq_add_sq (WithLp.toLp 2 (u, φT t) : WithLp 2 (ℝ × Y))
+      (WithLp.toLp 2 (u', φT t'))
+    simp only [WithLp.toLp_fst, WithLp.toLp_snd, Real.dist_eq, sq_abs, hdY] at h
+    rw [← h, Real.sqrt_sq dist_nonneg]
+  refine hasEuclideanSplitting_one_of_bilipschitz_product hβ hβ1 ha ha1 herr
+    (fun x => WithLp.toLp 2 (Φ x, φT (τ x))) (by rw [hbase]) (fun x x' hx hx' => ?_)
+    (fun y hy => ?_)
+  · rw [hd]
+    exact hdist x x' hx hx'
+  · obtain ⟨t, ht⟩ := hφT y.snd
+    have hy' : y = WithLp.toLp 2 (y.fst, φT t) := by
+      rw [ht]
+      rfl
+    rw [hy', hd, sub_zero] at hy
+    obtain ⟨x, hx, hxy⟩ := hcov y.fst t hy
+    refine ⟨x, hx, ?_⟩
+    rw [hy', hd]
+    exact hxy
 
 end DifferentialGeometry.MetricGeometry

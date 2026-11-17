@@ -44,12 +44,5 @@ theorem modelVolume_neg_sq_three_le {q R : ℝ} (hq : 0 ≤ q) (hR : 0 ≤ R) :
   exact DifferentialGeometry.Geometry.Comparison.modelVolume_neg_sq_le_euclidean_mul_exp
     (n := 3) (by norm_num) hq hR
 
-theorem exp_half_lt_two : Real.exp (1 / 2) < 2 := by
-  have h := Real.exp_one_lt_d9
-  have hsq : Real.exp (1 / 2) * Real.exp (1 / 2) = Real.exp 1 := by
-    rw [← Real.exp_add]
-    norm_num
-  nlinarith [Real.exp_pos (1 / 2)]
-
 
 end DifferentialGeometry.Geometry.Collapse

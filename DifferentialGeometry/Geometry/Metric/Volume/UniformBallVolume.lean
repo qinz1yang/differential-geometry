@@ -13,21 +13,14 @@ noncomputable section
 open Set MeasureTheory
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Metric
+namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.Integral.Measure
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-variable [T2Space M] [SigmaCompactSpace M]
-
-private theorem exists_real_pos_ofReal_le {p : ℝ≥0∞} (hp : 0 < p) :
+theorem exists_real_pos_ofReal_le {p : ℝ≥0∞} (hp : 0 < p) :
     ∃ u : ℝ, 0 < u ∧ ENNReal.ofReal u ≤ p := by
   obtain ⟨u, hu0, hu1, hu2⟩ := ENNReal.lt_iff_exists_real_btwn.mp hp
   exact ⟨u, ENNReal.ofReal_pos.mp hu1, hu2.le⟩
 
-private theorem exists_finset_lower {X : Type*} (f : X → ℝ≥0∞) (hf : ∀ x, 0 < f x)
+theorem exists_finset_lower {X : Type*} (f : X → ℝ≥0∞) (hf : ∀ x, 0 < f x)
     (s : Finset X) : ∃ v : ℝ, 0 < v ∧ ∀ x ∈ s, ENNReal.ofReal v ≤ f x := by
   classical
   induction s using Finset.induction_on with
@@ -39,6 +32,17 @@ private theorem exists_finset_lower {X : Type*} (f : X → ℝ≥0∞) (hf : ∀
     rcases Finset.mem_insert.mp hx with rfl | hx
     · exact (ENNReal.ofReal_le_ofReal (min_le_right _ _)).trans hua
     · exact (ENNReal.ofReal_le_ofReal (min_le_left _ _)).trans (hvs x hx)
+
+end DifferentialGeometry.Geometry
+
+namespace DifferentialGeometry.Geometry.Metric
+
+open DifferentialGeometry.Integral.Measure
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+variable [T2Space M] [SigmaCompactSpace M]
 
 theorem exists_pos_le_ballVolume_of_isCompact (g : SmoothRiemannianMetric I M)
     {K : Set M} (hK : IsCompact K) {ρ : ℝ} (hρ : 0 < ρ) :
@@ -55,7 +59,7 @@ theorem exists_pos_le_ballVolume_of_isCompact (g : SmoothRiemannianMetric I M)
     hopen (fun x _ => mem_iUnion.mpr ⟨x, hself x⟩)
   have : (riemannianVolumeMeasure I M g).IsOpenPosMeasure :=
     riemannianVolumeMeasure_isOpenPosMeasure g
-  obtain ⟨v, hv, hvt⟩ := exists_finset_lower
+  obtain ⟨v, hv, hvt⟩ := DifferentialGeometry.Geometry.exists_finset_lower
     (fun x : M => riemannianVolumeMeasure I M g (riemannianBallOf g x (ρ / 2)))
     (fun x => (hopen x).measure_pos _ ⟨x, hself x⟩) t
   refine ⟨v, hv, fun y hy => ?_⟩

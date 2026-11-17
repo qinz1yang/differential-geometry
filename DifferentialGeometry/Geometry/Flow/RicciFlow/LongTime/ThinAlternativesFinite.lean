@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundaryWiringG2
 
 @[expose] public section
@@ -29,17 +30,12 @@ theorem exists_negative_plane_of_nearlyCuspidal {W : CompactCarrier.{u}}
   exact ⟨_, not_sectionalBoundedBelowAt_collar e (by omega) le_rfl _ hz
     (by change (0 : ℝ) < 1; norm_num)⟩
 
-theorem curvatureRadius_ne_top_of_not_nonneg {W : CompactCarrier.{u}}
-    [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
-    (h : ¬ SectionalBoundedBelow g 0) (p : W.Carrier) : curvatureRadius g p ≠ ⊤ :=
-  fun htop => h ((curvatureRadius_eq_top_iff p).mp htop)
-
 theorem curvatureRadius_ne_top_of_nearlyCuspidal {W : CompactCarrier.{u}}
     [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
     (B : NearlyCuspidalBoundary W g (K + 4) (1 / 10000)) (p : W.Carrier) :
     curvatureRadius g p ≠ ⊤ := by
   obtain ⟨q, hq⟩ := exists_negative_plane_of_nearlyCuspidal B
-  refine curvatureRadius_ne_top_of_not_nonneg (fun h => hq ?_) p
+  refine curvatureRadius_ne_top_of_not_sectionalBoundedBelow (fun h => hq ?_) p
   exact (h q).mono (by norm_num)
 
 theorem _root_.DifferentialGeometry.Topology.TorusDecomposition.component_connected
@@ -61,7 +57,7 @@ theorem finite_scales_field {M : ConnectedClosedOrientedManifold.{u} 3}
   rcases hcases i hi with hB | h
   · obtain ⟨B⟩ := hB
     exact curvatureRadius_ne_top_of_nearlyCuspidal B p
-  · exact curvatureRadius_ne_top_of_not_nonneg h p
+  · exact curvatureRadius_ne_top_of_not_sectionalBoundedBelow h p
 
 theorem finite_scales_of_early_false {M : ConnectedClosedOrientedManifold.{u} 3}
     (D : TorusDecomposition M)

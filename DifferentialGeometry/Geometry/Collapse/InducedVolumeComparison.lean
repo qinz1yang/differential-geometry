@@ -93,16 +93,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-theorem sectionalBoundedBelowAt_of_ofReal_le_curvatureRadius (g : SmoothRiemannianMetric I M)
-    {p : M} {r : ℝ} (hr : 0 < r) (hR : ENNReal.ofReal r ≤ curvatureRadius g p) :
-    ∀ q ∈ riemannianBallOf g p r, SectionalBoundedBelowAt g q (-(r ^ 2)⁻¹) := by
-  rcases hR.lt_or_eq with hlt | heq
-  · exact fun q hq => sectionalBoundedBelowAt_of_lt_curvatureRadius g hlt hq
-  · have hfin : curvatureRadius g p ≠ ⊤ := heq ▸ ENNReal.ofReal_ne_top
-    have hreal : (curvatureRadius g p).toReal = r := by
-      rw [← heq, ENNReal.toReal_ofReal hr.le]
-    simpa only [hreal] using sectionalBoundedBelowAt_of_curvatureRadius_ne_top g hfin
-
 end CurvatureScale
 end Geometry.Collapse
 

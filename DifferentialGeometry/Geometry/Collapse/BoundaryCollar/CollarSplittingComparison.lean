@@ -1,5 +1,8 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Approximation.ProductComparisonSplitting
+public import DifferentialGeometry.Analysis.Asymptotics.ExponentialBounds
+public import DifferentialGeometry.Analysis.Calculus.Inequalities.Quadratic
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightChordEstimate
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplitting
 public import DifferentialGeometry.Geometry.Comparison.MeanValue
@@ -99,62 +102,6 @@ theorem CuspEmbedding.abs_sub_le_mul_of_mvfderiv_le [ConnectedSpace W.Carrier]
       _ = τ / 2 := by field_simp
   nlinarith
 
-theorem abs_sqrt_add_sq_sub_le (u w T : ℝ) :
-    |Real.sqrt ((u + w) ^ 2 + T ^ 2) - Real.sqrt (u ^ 2 + T ^ 2)| ≤ |w| := by
-  have key : ∀ a b : ℝ, Real.sqrt ((a + b) ^ 2 + T ^ 2) ≤ Real.sqrt (a ^ 2 + T ^ 2) + |b| := by
-    intro a b
-    have ha : |a| ≤ Real.sqrt (a ^ 2 + T ^ 2) := by
-      rw [← Real.sqrt_sq_eq_abs]
-      exact Real.sqrt_le_sqrt (by nlinarith [sq_nonneg T])
-    rw [Real.sqrt_le_left (by positivity)]
-    have hS := Real.sq_sqrt (show 0 ≤ a ^ 2 + T ^ 2 by positivity)
-    have hab : a * b ≤ |a| * |b| := by
-      rw [← abs_mul]
-      exact le_abs_self _
-    nlinarith [abs_nonneg a, abs_nonneg b, sq_abs b, Real.sqrt_nonneg (a ^ 2 + T ^ 2)]
-  rw [abs_le]
-  constructor
-  · have h := key (u + w) (-w)
-    rw [add_neg_cancel_right, abs_neg] at h
-    linarith
-  · linarith [key u w]
-
-theorem hasEuclideanSplitting_of_coordinate_bounds {Xs : Type u} [MetricSpace Xs] {p₀ : Xs}
-    {β a c : ℝ} (hβ : 0 < β) (hβ1 : β < 1) (ha : 0 ≤ a) (ha1 : a < 1)
-    (herr : 2 * a * (β⁻¹ + β) < β / 4) {T : Type} (Φ : Xs → ℝ) (τ : Xs → T)
-    (dT : T → T → ℝ) (hbase : Φ p₀ = 0)
-    (hdist : ∀ x x', dist x p₀ ≤ β⁻¹ + β → dist x' p₀ ≤ β⁻¹ + β →
-      (1 - a) * dist x x' ≤ Real.sqrt ((Φ x - Φ x') ^ 2 + (c * dT (τ x) (τ x')) ^ 2) ∧
-        Real.sqrt ((Φ x - Φ x') ^ 2 + (c * dT (τ x) (τ x')) ^ 2) ≤ (1 + a) * dist x x')
-    (hcov : ∀ (s : ℝ) (t : T),
-      Real.sqrt (s ^ 2 + (c * dT t (τ p₀)) ^ 2) ≤ β⁻¹ + β - β / 4 →
-        ∃ x, dist x p₀ ≤ β⁻¹ + β ∧ Real.sqrt ((s - Φ x) ^ 2 + (c * dT t (τ x)) ^ 2) < β / 4)
-    {Y : Type} [MetricSpace Y] (φT : T → Y) (hφT : Surjective φT)
-    (hdY : ∀ t t', dist (φT t) (φT t') = c * dT t t') :
-    HasEuclideanSplitting.{u, 0} p₀ 1 β := by
-  have hd : ∀ (u u' : ℝ) (t t' : T),
-      dist (WithLp.toLp 2 (u, φT t) : WithLp 2 (ℝ × Y)) (WithLp.toLp 2 (u', φT t')) =
-        Real.sqrt ((u - u') ^ 2 + (c * dT t t') ^ 2) := by
-    intro u u' t t'
-    have h := WithLp.prod_dist_sq_eq_add_sq (WithLp.toLp 2 (u, φT t) : WithLp 2 (ℝ × Y))
-      (WithLp.toLp 2 (u', φT t'))
-    simp only [WithLp.toLp_fst, WithLp.toLp_snd, Real.dist_eq, sq_abs, hdY] at h
-    rw [← h, Real.sqrt_sq dist_nonneg]
-  refine hasEuclideanSplitting_one_of_bilipschitz_product hβ hβ1 ha ha1 herr
-    (fun x => WithLp.toLp 2 (Φ x, φT (τ x))) (by rw [hbase]) (fun x x' hx hx' => ?_)
-    (fun y hy => ?_)
-  · rw [hd]
-    exact hdist x x' hx hx'
-  · obtain ⟨t, ht⟩ := hφT y.snd
-    have hy' : y = WithLp.toLp 2 (y.fst, φT t) := by
-      rw [ht]
-      rfl
-    rw [hy', hd, sub_zero] at hy
-    obtain ⟨x, hx, hxy⟩ := hcov y.fst t hy
-    refine ⟨x, hx, ?_⟩
-    rw [hy', hd]
-    exact hxy
-
 theorem collar_exp_bounds {β δ ρ ρ' : ℝ} (hβ : 0 < β) (hβ1 : β < 1) (hδ0 : 0 ≤ δ)
     (hδ : δ ≤ β ^ 2 / 1000) (hρ0 : 0 < ρ) (hρ : ρ ≤ β ^ 2 / 1000) (hρ' : ρ' ≤ ρ) :
     Real.exp (4 * ρ) ≤ (1 + β ^ 2 / 40) * Real.sqrt (1 - δ) ∧
@@ -167,8 +114,8 @@ theorem collar_exp_bounds {β δ ρ ρ' : ℝ} (hβ : 0 < β) (hβ1 : β < 1) (h
     have h0 : 0 ≤ 1 - δ := by nlinarith
     calc 1 - δ = Real.sqrt ((1 - δ) ^ 2) := (Real.sqrt_sq h0).symm
       _ ≤ Real.sqrt (1 - δ) := Real.sqrt_le_sqrt (by nlinarith)
-  have hE4 := exp_mul_one_sub_le_one (4 * ρ)
-  have hE1 := exp_mul_one_sub_le_one ρ'
+  have hE4 := DifferentialGeometry.Analysis.exp_mul_one_sub_le_one (4 * ρ)
+  have hE1 := DifferentialGeometry.Analysis.exp_mul_one_sub_le_one ρ'
   have hE4p : 0 < Real.exp (4 * ρ) := Real.exp_pos _
   have hE1p : 0 < Real.exp ρ' := Real.exp_pos _
   refine ⟨?_, ?_, ?_⟩
@@ -323,7 +270,7 @@ theorem CuspEmbedding.bilipschitz_product_comparison [ConnectedSpace W.Carrier] 
     rw [hΔq, hΔq']
     ring
   rw [hsplit]
-  have hdiff := abs_sqrt_add_sq_sub_le ((q.2.val 0 - q'.2.val 0) / r) ((Δq - Δq') / r)
+  have hdiff := DifferentialGeometry.Analysis.abs_sqrt_add_sq_sub_le ((q.2.val 0 - q'.2.val 0) / r) ((Δq - Δq') / r)
     (r⁻¹ * Real.exp (-z₀ / 2) * dT)
   rw [hfrozen] at hdiff
   have hw : |(Δq - Δq') / r| ≤ ε' * (r⁻¹ * D) := by
@@ -446,7 +393,7 @@ theorem CuspEmbedding.coordinate_image (e : CuspEmbedding W g K δ X)
     have hle : (riemannianEDistOf g (e.toFun q) p₀).toReal ≤
         Real.sqrt ((1 + δ) * Real.exp |s| * s ^ 2) :=
       ENNReal.toReal_le_of_le_ofReal (Real.sqrt_nonneg _) hcov
-    have hE := exp_mul_one_sub_le_one |s|
+    have hE := DifferentialGeometry.Analysis.exp_mul_one_sub_le_one |s|
     have hEp : 0 < Real.exp |s| := Real.exp_pos _
     have hfac : (1 + δ) * Real.exp |s| * (1 - γ / 2) ^ 2 < 1 := by
       have hsq : (1 - γ / 2) ^ 2 ≤ 1 - γ / 2 := by nlinarith

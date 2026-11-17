@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Approximation.ProductComparisonSplitting
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingComparison
 
 @[expose] public section

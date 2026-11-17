@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Asymptotics.ExponentialBounds
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarLowerApplications
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspTorusDiameter
 public import DifferentialGeometry.Geometry.Metric.Approximation.ProductComparisonSplitting
@@ -414,12 +415,6 @@ theorem CuspEmbedding.hasEuclideanSplitting_frozen [ConnectedSpace W.Carrier]
     ((inducedMetricSpace e.cusp.torusMetric).rescale (r⁻¹ * Real.exp (-(q₀.2.val 0) / 2))
       (mul_pos (inv_pos.mpr hr) (Real.exp_pos _))) id surjective_id (fun _ _ => rfl)
 
-theorem exp_mul_one_sub_le_one (x : ℝ) : Real.exp x * (1 - x) ≤ 1 := by
-  have h := Real.add_one_le_exp (-x)
-  have h1 : Real.exp x * Real.exp (-x) = 1 := by rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
-  have h2 : 0 < Real.exp x := Real.exp_pos x
-  nlinarith
-
 theorem collarSplit_scale_le {β r : ℝ} (hβ : 0 < β) (hβ1 : β < 1)
     (hrβ : r ≤ β ^ 3 / 2000) : r * (β⁻¹ + β) ≤ β ^ 2 / 1000 := by
   have hinv : β * β⁻¹ = 1 := mul_inv_cancel₀ hβ.ne'
@@ -450,8 +445,8 @@ theorem CuspEmbedding.hasEuclideanSplitting_frozen_of_small [ConnectedSpace W.Ca
     have h1 : 1 - δ ≤ 1 := by linarith
     calc 1 - δ = Real.sqrt ((1 - δ) ^ 2) := (Real.sqrt_sq h0).symm
       _ ≤ Real.sqrt (1 - δ) := Real.sqrt_le_sqrt (by nlinarith)
-  have hE4 := exp_mul_one_sub_le_one (4 * ρ₁)
-  have hE1 := exp_mul_one_sub_le_one ρ₁
+  have hE4 := DifferentialGeometry.Analysis.exp_mul_one_sub_le_one (4 * ρ₁)
+  have hE1 := DifferentialGeometry.Analysis.exp_mul_one_sub_le_one ρ₁
   have hE4p : 0 < Real.exp (4 * ρ₁) := Real.exp_pos _
   have hE1p : 0 < Real.exp ρ₁ := Real.exp_pos _
   refine e.hasEuclideanSplitting_frozen (a := b / 40) hβ hβ1 (by positivity) (by linarith) ?_ hr

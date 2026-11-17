@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Balls
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Convergence
+public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpaceApplications
 
 @[expose] public section
@@ -57,6 +58,52 @@ theorem ricciBoundedBelowOn_of_lt_curvatureRadius [I.Boundaryless] [T2Space M]
   intro x hx v
   exact ricci_lower_of_sectionalBoundedBelowAt g x
     (sectionalBoundedBelowAt_of_lt_curvatureRadius g hR hx) v
+
+omit [CompleteSpace E] in
+theorem sectionalBoundedBelowAt_of_ofReal_le_curvatureRadius (g : SmoothRiemannianMetric I M)
+    {p : M} {r : ℝ} (hr : 0 < r) (hR : ENNReal.ofReal r ≤ curvatureRadius g p) :
+    ∀ q ∈ riemannianBallOf g p r, SectionalBoundedBelowAt g q (-(r ^ 2)⁻¹) := by
+  rcases hR.lt_or_eq with hlt | heq
+  · exact fun q hq => sectionalBoundedBelowAt_of_lt_curvatureRadius g hlt hq
+  · have hreal : (curvatureRadius g p).toReal = r := by
+      rw [← heq, ENNReal.toReal_ofReal hr.le]
+    have hclosed : ∀ q ∈ riemannianBallOf g p (curvatureRadius g p).toReal,
+        SectionalBoundedBelowAt g q (-(((curvatureRadius g p).toReal) ^ 2)⁻¹) := by
+      have hRpos : 0 < (curvatureRadius g p).toReal := by
+        rw [hreal]
+        exact hr
+      intro q hq v w
+      have hqlt : riemannianEDistOf (I := I) g p q <
+          ENNReal.ofReal (curvatureRadius g p).toReal := hq
+      have hd : riemannianEDistOf (I := I) g p q ≠ ⊤ := ne_top_of_lt hqlt
+      have hd0 : 0 ≤ (riemannianEDistOf (I := I) g p q).toReal := ENNReal.toReal_nonneg
+      have hdR : (riemannianEDistOf (I := I) g p q).toReal < (curvatureRadius g p).toReal := by
+        rw [← ENNReal.ofReal_toReal hd] at hqlt
+        exact (ENNReal.ofReal_lt_ofReal_iff hRpos).mp hqlt
+      have hev : ∀ᶠ s in 𝓝[<] (curvatureRadius g p).toReal,
+          -(s ^ 2)⁻¹ * (g.inner q v v * g.inner q w w - g.inner q v w ^ 2) ≤
+            metricRm04StandardAt (I := I) (M := M) g q v w w v := by
+        filter_upwards [Ioo_mem_nhdsLT hdR] with s hs
+        have hs0 : 0 < s := lt_of_le_of_lt hd0 hs.1
+        have hlt : ENNReal.ofReal s < curvatureRadius g p := by
+          rw [← heq]
+          exact (ENNReal.ofReal_lt_ofReal_iff hr).mpr (by simpa only [hreal] using hs.2)
+        have hqr : q ∈ riemannianBallOf g p s := by
+          change riemannianEDistOf (I := I) g p q < ENNReal.ofReal s
+          rw [← ENNReal.ofReal_toReal hd]
+          exact (ENNReal.ofReal_lt_ofReal_iff hs0).mpr hs.1
+        exact sectionalBoundedBelowAt_of_lt_curvatureRadius g hlt hqr v w
+      have hcont : ContinuousAt
+          (fun s : ℝ => -(s ^ 2)⁻¹ * (g.inner q v v * g.inner q w w - g.inner q v w ^ 2))
+          (curvatureRadius g p).toReal := by
+        have hne : (curvatureRadius g p).toReal ^ 2 ≠ 0 := by positivity
+        exact (((continuousAt_id.pow 2).inv₀ hne).neg).mul continuousAt_const
+      exact le_of_tendsto (hcont.tendsto.mono_left nhdsWithin_le_nhds) hev
+    intro q hq
+    have hq' : q ∈ riemannianBallOf g p (curvatureRadius g p).toReal := by
+      simpa only [hreal] using hq
+    have h := hclosed q hq'
+    simpa only [hreal] using h
 
 theorem ricciBoundedBelowOn_curvatureScale [I.Boundaryless] [T2Space M]
     (g : SmoothRiemannianMetric I M) {p : M} (hfin : curvatureRadius g p ≠ ⊤)

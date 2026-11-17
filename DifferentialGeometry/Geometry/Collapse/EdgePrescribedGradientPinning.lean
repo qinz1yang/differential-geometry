@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.Inequalities.Quadratic
 public import DifferentialGeometry.Geometry.Collapse.EdgeFullCollar
 public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointModel
 
@@ -21,17 +22,6 @@ open DifferentialGeometry.MetricGeometry
 namespace DifferentialGeometry.Geometry.Collapse
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-
-theorem abs_mul_sub_le_of_abs_sub_le {φX vX nX q ι' : ℝ}
-    (hq0 : 0 ≤ q) (hq1 : q ≤ 2) (hv : |vX| ≤ nX) (h : |φX - vX| ≤ ι' * nX) :
-    |q * φX - vX| ≤ (2 * ι' + |q - 1|) * nX := by
-  have h1 : q * φX - vX = q * (φX - vX) + (q - 1) * vX := by ring
-  rw [h1]
-  calc |q * (φX - vX) + (q - 1) * vX| ≤ |q * (φX - vX)| + |(q - 1) * vX| := abs_add_le _ _
-    _ = q * |φX - vX| + |q - 1| * |vX| := by rw [abs_mul, abs_mul, abs_of_nonneg hq0]
-    _ ≤ 2 * (ι' * nX) + |q - 1| * nX := by
-        gcongr
-    _ = (2 * ι' + |q - 1|) * nX := by ring
 
 universe uE uH uM uY
 
@@ -270,7 +260,7 @@ theorem exists_edge_prescribed_gradient_pinning {ι : ℝ} (hι : 0 < ι) :
       have hcs := DifferentialGeometry.Geometry.Riemannian.abs_inner_le_sqrt_mul_sqrt (I := I) g y v X
       rw [hv1, Real.sqrt_one, one_mul] at hcs
       exact hcs
-    have hmain := abs_mul_sub_le_of_abs_sub_le
+    have hmain := DifferentialGeometry.Analysis.abs_mul_sub_le_of_abs_sub_le
       (by linarith only [hq1] : (0 : ℝ) ≤ ρ x) (by linarith only [hq2] : ρ x ≤ 2) hvX hpin0
     refine hmain.trans ?_
     refine mul_le_mul_of_nonneg_right ?_ (Real.sqrt_nonneg _)

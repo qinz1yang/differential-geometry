@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Covering
+public import DifferentialGeometry.Analysis.Asymptotics.ExponentialBounds
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarComparison
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarStatementG
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.StandingSequence
@@ -159,7 +161,7 @@ theorem NearlyCuspidalBoundary.firstVolumeScale_sub_le {W : CompactCarrier.{u}}
         _ ≤ ENNReal.ofReal (4 * (S * l)) := ENNReal.ofReal_le_ofReal (by linarith only [hdS, hl, hSl0])
     have hsec := sectionalBoundedBelowAt_of_ofReal_le_curvatureRadius g
       (by positivity : (0 : ℝ) < 4 * (S * l)) hR4.le
-    exact hfinal (Real.exp (1 / 2)) exp_half_lt_two
+    exact hfinal (Real.exp (1 / 2)) DifferentialGeometry.Analysis.exp_half_lt_two
       (ballVolume_toReal_mul_cube_le_exp_half_of_distanceToBoundary W g q hu huSl hint
         fun y hy => hsec y (hincl2 hy))
   · have hDp : distanceToBoundary W g p ≤ ENNReal.ofReal (S * l + d) := by

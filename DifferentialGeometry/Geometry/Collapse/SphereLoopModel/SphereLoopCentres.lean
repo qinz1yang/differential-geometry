@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Asymptotics.ExponentialBounds
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusCircleMultiplicity
 public import DifferentialGeometry.Geometry.Collapse.SphereLoopModel.SphereLoopKleinerLott
 public import Mathlib.Data.Int.Star
@@ -35,7 +36,7 @@ theorem slim_multiplicity_const_ge :
   have hlow := euclid_le_modelVolume_neg_sq_three hq (R := 3 * 2000000 + 2 / 3) (by norm_num)
   have hup := modelVolume_neg_sq_three_le hq (R := 1 / 3) (by norm_num)
   have hexp : Real.exp (2 * (1 / 2000000) * (1 / 3)) < 2 :=
-    lt_of_le_of_lt (Real.exp_le_exp.mpr (by norm_num)) exp_half_lt_two
+    lt_of_le_of_lt (Real.exp_le_exp.mpr (by norm_num)) DifferentialGeometry.Analysis.exp_half_lt_two
   have hpos : 0 < modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (1 / 3) :=
     lt_of_lt_of_le (by positivity) (euclid_le_modelVolume_neg_sq_three hq (R := 1 / 3)
       (by norm_num))

@@ -10206,6 +10206,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Balls
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Basic
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Convergence
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Covering
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Finiteness
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.NegativePlane
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Restriction
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Scaling
