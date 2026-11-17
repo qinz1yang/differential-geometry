@@ -95,9 +95,9 @@ def metricDifference2JetNorm (g₀ g₁ g₂ : SmoothRiemannianMetric I M) (x : 
     Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
   letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 4 I b) :=
     Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 4
-  ‖metricDifference02MixedSection (I := I) g₁ g₂ x‖
-    + ‖metricDifference02CovMixedSection (I := I) g₀ g₁ g₂ x‖
-    + ‖metricDifference02CovIterateMixedSection (I := I) g₀ g₁ g₂ x‖
+  ‖metricDifferenceMixedSection (I := I) g₁ g₂ x‖
+    + ‖metricDifferenceCovariantDerivativeMixedSection (I := I) g₀ g₁ g₂ x‖
+    + ‖metricDifferenceSecondCovariantDerivativeMixedSection (I := I) g₀ g₁ g₂ x‖
 
 attribute [-instance] Bundle.continuousMultilinearMap.instNormedAddCommGroup
   Bundle.continuousMultilinearMap.instNormedSpace
@@ -117,9 +117,9 @@ theorem metricDifference2JetNorm_eq_riemannianNorm_sum
     letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 4 I b) :=
       Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 4
     metricDifference2JetNorm (I := I) g₀ g₁ g₂ x =
-      ‖metricDifference02MixedSection (I := I) g₁ g₂ x‖
-        + ‖metricDifference02CovMixedSection (I := I) g₀ g₁ g₂ x‖
-        + ‖metricDifference02CovIterateMixedSection (I := I) g₀ g₁ g₂ x‖ :=
+      ‖metricDifferenceMixedSection (I := I) g₁ g₂ x‖
+        + ‖metricDifferenceCovariantDerivativeMixedSection (I := I) g₀ g₁ g₂ x‖
+        + ‖metricDifferenceSecondCovariantDerivativeMixedSection (I := I) g₀ g₁ g₂ x‖ :=
   rfl
 
 attribute [-instance] Bundle.continuousMultilinearMap.instNormedAddCommGroup
@@ -143,9 +143,9 @@ theorem metricDifference2JetNorm_nonneg
   rw [metricDifference2JetNorm_eq_riemannianNorm_sum (I := I) g₀ g₁ g₂ x]
   exact add_nonneg
     (add_nonneg
-      (norm_nonneg (metricDifference02MixedSection (I := I) g₁ g₂ x))
-      (norm_nonneg (metricDifference02CovMixedSection (I := I) g₀ g₁ g₂ x)))
-    (norm_nonneg (metricDifference02CovIterateMixedSection (I := I) g₀ g₁ g₂ x))
+      (norm_nonneg (metricDifferenceMixedSection (I := I) g₁ g₂ x))
+      (norm_nonneg (metricDifferenceCovariantDerivativeMixedSection (I := I) g₀ g₁ g₂ x)))
+    (norm_nonneg (metricDifferenceSecondCovariantDerivativeMixedSection (I := I) g₀ g₁ g₂ x))
 
 attribute [-instance] Bundle.continuousMultilinearMap.instNormedAddCommGroup
   Bundle.continuousMultilinearMap.instNormedSpace
@@ -192,21 +192,21 @@ theorem metricDifference2JetNorm_continuous
       (fun b : M => TensorRSSpace 0 4 I b) :=
     TensorRSRiemannianBundleContinuous.tensorRS_isContinuousRiemannianBundle
       (I := I) (M := M) g₀ 0 4
-  have h0 : Continuous (fun x : M => ‖metricDifference02MixedSection (I := I) g₁ g₂ x‖) :=
+  have h0 : Continuous (fun x : M => ‖metricDifferenceMixedSection (I := I) g₁ g₂ x‖) :=
     DifferentialGeometry.Bundle.continuous_norm_of_continuous_section
       (F := TensorRSModel 0 2 ℝ E) (V := fun b : M => TensorRSSpace 0 2 I b)
-      (σ := fun x => metricDifference02MixedSection (I := I) g₁ g₂ x)
-      (metricDifference02MixedSection (I := I) g₁ g₂).contMDiff.continuous
-  have h1 : Continuous (fun x : M => ‖metricDifference02CovMixedSection (I := I) g₀ g₁ g₂ x‖) :=
+      (σ := fun x => metricDifferenceMixedSection (I := I) g₁ g₂ x)
+      (metricDifferenceMixedSection (I := I) g₁ g₂).contMDiff.continuous
+  have h1 : Continuous (fun x : M => ‖metricDifferenceCovariantDerivativeMixedSection (I := I) g₀ g₁ g₂ x‖) :=
     DifferentialGeometry.Bundle.continuous_norm_of_continuous_section
       (F := TensorRSModel 0 3 ℝ E) (V := fun b : M => TensorRSSpace 0 3 I b)
-      (σ := fun x => metricDifference02CovMixedSection (I := I) g₀ g₁ g₂ x)
-      (metricDifference02CovMixedSection (I := I) g₀ g₁ g₂).contMDiff.continuous
-  have h2 : Continuous (fun x : M => ‖metricDifference02CovIterateMixedSection (I := I) g₀ g₁ g₂ x‖) :=
+      (σ := fun x => metricDifferenceCovariantDerivativeMixedSection (I := I) g₀ g₁ g₂ x)
+      (metricDifferenceCovariantDerivativeMixedSection (I := I) g₀ g₁ g₂).contMDiff.continuous
+  have h2 : Continuous (fun x : M => ‖metricDifferenceSecondCovariantDerivativeMixedSection (I := I) g₀ g₁ g₂ x‖) :=
     DifferentialGeometry.Bundle.continuous_norm_of_continuous_section
       (F := TensorRSModel 0 4 ℝ E) (V := fun b : M => TensorRSSpace 0 4 I b)
-      (σ := fun x => metricDifference02CovIterateMixedSection (I := I) g₀ g₁ g₂ x)
-      (metricDifference02CovIterateMixedSection (I := I) g₀ g₁ g₂).contMDiff.continuous
+      (σ := fun x => metricDifferenceSecondCovariantDerivativeMixedSection (I := I) g₀ g₁ g₂ x)
+      (metricDifferenceSecondCovariantDerivativeMixedSection (I := I) g₀ g₁ g₂).contMDiff.continuous
   have hsum := (h0.add h1).add h2
   refine hsum.congr (fun x => ?_)
   rw [metricDifference2JetNorm_eq_riemannianNorm_sum (I := I) g₀ g₁ g₂ x]

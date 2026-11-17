@@ -52,7 +52,7 @@ private theorem tcp05_plane_block_assembly
     ‖R⁻¹ • F x - orthogonalBlocks φ (η x)‖ ≤ Real.sqrt (A.card : ℝ) * b ∧
       ∀ w, ‖R⁻¹ • mvfderiv I F x w - fderiv ℝ (orthogonalBlocks φ) (η x) (mvfderiv I η x w)‖ ≤
         Real.sqrt (A.card : ℝ) * (b * ν w) := by
-  exact Analysis.block_assembly_le (κ := κ) (W := fun _ : κ => WithLp 2 (ℝ² × ℝ)) (E := E) (H := H)
+  exact Analysis.orthogonalBlocks_approximation_le (κ := κ) (W := fun _ : κ => WithLp 2 (ℝ² × ℝ)) (E := E) (H := H)
     (I := I) (M := M) (Ep := ℝ²) (G := F) (x := x) hF hφ η R A hb ν hν hin hout
 
 end Generic

@@ -17,7 +17,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
 
-def slimLoopQ (x : slimWc.Carrier) : Circle := slimLoopProj74 ⟨x, trivial⟩
+def slimLoopQ (x : slimWc.Carrier) : Circle := slimLoopProjectionOnUniv ⟨x, trivial⟩
 
 theorem slimLoop_slimLink :
     SlimLink (Equiv.refl slimWc.Carrier)

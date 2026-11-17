@@ -23,16 +23,16 @@ abbrev slimWc : CompactCarrier.{0} := NoCuts.carrier sphereTwoTimesCircleLift
 def slimLoopDiffeomorph : slimWc.Carrier ≃ₘ⟮𝓡 3, 𝓡∂ 3⟯ slimPiece.Piece :=
   (wholeDiffeomorph sphereTwoTimesCircleLift).symm
 
-def slimLoopProj74 : C((⊤ : TopologicalSpace.Opens slimWc.Carrier), Circle) where
+def slimLoopProjectionOnUniv : C((⊤ : TopologicalSpace.Opens slimWc.Carrier), Circle) where
   toFun x := slimProjection (slimLoopDiffeomorph x.1)
   continuous_toFun :=
     slimProjection_smooth.continuous.comp (slimLoopDiffeomorph.continuous.comp continuous_subtype_val)
 
-theorem slimLoopProj74_smooth : ContMDiff slimWc.model (𝓡 1) ∞ slimLoopProj74 :=
+theorem slimLoopProjectionOnUniv_contMDiff : ContMDiff slimWc.model (𝓡 1) ∞ slimLoopProjectionOnUniv :=
   slimProjection_smooth.comp (slimLoopDiffeomorph.contMDiff.comp contMDiff_subtype_val)
 
-theorem slimLoopProj74_submersion (x : (⊤ : TopologicalSpace.Opens slimWc.Carrier)) :
-    Surjective (mfderiv slimWc.model (𝓡 1) slimLoopProj74 x) := by
+theorem slimLoopProjectionOnUniv_submersion (x : (⊤ : TopologicalSpace.Opens slimWc.Carrier)) :
+    Surjective (mfderiv slimWc.model (𝓡 1) slimLoopProjectionOnUniv x) := by
   intro v
   obtain ⟨u', hu'⟩ := slimProjection_submersion (slimLoopDiffeomorph x.1) v
   obtain ⟨u, hu⟩ := (slimLoopDiffeomorph.mfderivToContinuousLinearEquiv (by simp) x.1).surjective u'
@@ -59,9 +59,9 @@ def slimLoopSubmersion : SlimSubmersion slimWc where
   parent := ⊤
   parent_interior := fun x _ =>
     ((NoCuts.interiorDiffeomorph sphereTwoTimesCircleLift).symm x).property
-  proj := slimLoopProj74
-  proj_smooth := slimLoopProj74_smooth
-  proj_submersion := slimLoopProj74_submersion
+  proj := slimLoopProjectionOnUniv
+  proj_smooth := slimLoopProjectionOnUniv_contMDiff
+  proj_submersion := slimLoopProjectionOnUniv_submersion
   C₃ := univ
   slabImage := ∅
   facePoints := ∅
@@ -100,25 +100,25 @@ def slimLoopSlimCut : SlimCutPieces slimLoopDecompositionGeometry slimLoopCutCho
   piece_range := fun j => by
     ext x
     refine ⟨fun _ => ⟨trivial, ?_⟩, fun _ => ?_⟩
-    · change slimLoopProj74 ⟨x, trivial⟩ ∈ (Component.of (mem_univ (1 : Circle))).1
+    · change slimLoopProjectionOnUniv ⟨x, trivial⟩ ∈ (Component.of (mem_univ (1 : Circle))).1
       rw [actualComponent_univ_circle74]
       exact mem_univ _
     · exact (wholePiece_range sphereTwoTimesCircleLift).symm ▸ mem_univ x
   shared_eq := fun e _ _ => e.2.elim
 
-theorem slimRegionM1_c : zeroCuspComplement (W := slimWc) slimZero slimCusps = univ := slimRegionM1
+theorem slimRegionM1_c : zeroCuspComplement (W := slimWc) slimZero slimCusps = univ := slim_zeroCuspComplement_eq_univ
 
 theorem relativeInteriorUniv_c : relInterior (univ : Set slimWc.Carrier) univ = univ :=
   relativeInteriorUniv _
 
-theorem slimLoopCutChoice74_M₂ : slimLoopCutChoice.M₂ = ∅ := by
+theorem slimLoopCutChoice_excisedRegion_eq_empty : slimLoopCutChoice.M₂ = ∅ := by
   change zeroCuspComplement (W := slimWc) slimZero slimCusps \ relInterior (zeroCuspComplement (W := slimWc) slimZero
     slimCusps) slimLoopCutChoice.slimSet = ∅
   rw [slimRegionM1_c, slimLoopCutChoice_slimSet, relativeInteriorUniv_c, sdiff_self]
 
 def slimLoopCutGeometry : CutGeometry slimLoopDecompositionGeometry slimLoopCutChoice :=
   CutGeometry.ofSlim slimZero slimCusps slimLoopSubmersion slimLoopCutChoice
-    slimLoopSlimCut slimLoopCutChoice74_M₂
+    slimLoopSlimCut slimLoopCutChoice_excisedRegion_eq_empty
     (eq_univ_of_univ_subset fun x _ => Or.inl (Or.inr (slimLoopCutChoice_slimSet ▸ mem_univ x)))
     (fun x _ => slimRegionM1_c ▸ mem_univ x)
     (fun i _ => i.elim0)

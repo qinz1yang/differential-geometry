@@ -48,7 +48,7 @@ def sphereCutChoice : CutChoice sphereStageGeometry :=
 
 theorem sphereCutChoice_slimBoundaryRegion_eq_empty : sphereCutChoice.M₂ = ∅ := by
   change zeroCuspComplement zeroDomains zeroCusps \ _ = ∅
-  rw [zeroRegionM1, empty_sdiff]
+  rw [zeroCuspComplement_zeroDomains_eq_empty, empty_sdiff]
 
 theorem sphereCutChoice_slimSet_eq_empty : sphereCutChoice.slimSet = ∅ :=
   eq_empty_of_forall_notMem fun _ ⟨_, hx⟩ => hx

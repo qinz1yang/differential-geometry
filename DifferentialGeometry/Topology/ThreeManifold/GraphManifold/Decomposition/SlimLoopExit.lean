@@ -27,7 +27,7 @@ theorem slimLoopProjection_smooth : ContMDiff slimWc.model (𝓡 1) ∞ slimLoop
 
 theorem slimLoopProjection_submersion (x : slimWc.Carrier) :
     Surjective (mfderiv slimWc.model (𝓡 1) slimLoopProjection x) := by
-  have h := slimLoopProj74_submersion (⟨x, trivial⟩ : (⊤ : TopologicalSpace.Opens slimWc.Carrier))
+  have h := slimLoopProjectionOnUniv_submersion (⟨x, trivial⟩ : (⊤ : TopologicalSpace.Opens slimWc.Carrier))
   have h2 := DifferentialGeometry.mfderiv_restrict_open (I := slimWc.model) (J := 𝓡 1)
     slimLoopProjection (⊤ : TopologicalSpace.Opens slimWc.Carrier) ⟨x, trivial⟩
   exact h2 ▸ h
@@ -124,7 +124,7 @@ instance slimLoopOfExit_shared_isEmpty :
 def slimLoopCutGeometryOfExit :
     CutGeometry slimLoopDecompositionGeometry slimLoopCutChoice :=
   CutGeometry.ofSlim slimZero slimCusps slimLoopSubmersion slimLoopCutChoice
-    slimLoopSlimCutOfExit slimLoopCutChoice74_M₂
+    slimLoopSlimCutOfExit slimLoopCutChoice_excisedRegion_eq_empty
     (eq_univ_of_univ_subset fun x _ => Or.inl (Or.inr (slimLoopCutChoice_slimSet ▸ mem_univ x)))
     (fun x _ => slimRegionM1_c ▸ mem_univ x)
     (fun i _ => i.elim0) slimLoopOfExit_residual_isEmpty slimLoopOfExit_shared_isEmpty

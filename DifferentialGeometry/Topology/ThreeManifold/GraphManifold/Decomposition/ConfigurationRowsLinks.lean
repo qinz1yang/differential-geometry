@@ -97,17 +97,17 @@ theorem regionsLink_configuration (b : Bool) :
   cases b
   · refine ⟨∅, ∅, ∅, ?_, ?_, ?_⟩
     · rw [image_empty]
-      exact zeroRegionM1
+      exact zeroCuspComplement_zeroDomains_eq_empty
     · rw [image_empty]
-      exact configurationRegionM2 false
+      exact configurationSlimExcisedRegion_eq_empty false
     · rw [image_empty]
-      exact configurationRegionM3 false
+      exact configurationEdgeExcisedRegion_eq_empty false
   · refine ⟨univ, ∅, ∅, ?_, ?_, ?_⟩
     · rw [image_univ]
-      exact (slimRegionM1.trans (Equiv.surjective _).range_eq.symm)
+      exact (slim_zeroCuspComplement_eq_univ.trans (Equiv.surjective _).range_eq.symm)
     · rw [image_empty]
-      exact configurationRegionM2 true
+      exact configurationSlimExcisedRegion_eq_empty true
     · rw [image_empty]
-      exact configurationRegionM3 true
+      exact configurationEdgeExcisedRegion_eq_empty true
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration

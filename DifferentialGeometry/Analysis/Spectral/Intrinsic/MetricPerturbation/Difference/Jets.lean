@@ -70,32 +70,32 @@ attribute [local instance]
   pointwiseTensorRSTotalSpaceTopology
   pointwiseTensorRSFiberBundle
 
-def metricDifference02 (g₁ g₂ : SmoothRiemannianMetric I M) :
+def metricDifference (g₁ g₂ : SmoothRiemannianMetric I M) :
     Π b : M, TangentSpace I b →L[ℝ] TangentSpace I b →L[ℝ] ℝ :=
   fun b => metricTensor02 (I := I) g₁ b - metricTensor02 (I := I) g₂ b
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
-@[simp] theorem metricDifference02_apply
+@[simp] theorem metricDifference_apply
     (g₁ g₂ : SmoothRiemannianMetric I M) (b : M) (v w : TangentSpace I b) :
-    metricDifference02 (I := I) g₁ g₂ b v w =
+    metricDifference (I := I) g₁ g₂ b v w =
       g₁.inner b v w - g₂.inner b v w := by
   change (metricTensor02 (I := I) g₁ b - metricTensor02 (I := I) g₂ b) v w =
     g₁.inner b v w - g₂.inner b v w
   rw [sub_apply, sub_apply]
   rfl
 
-def metricDifference02Cov (g₀ g₁ g₂ : SmoothRiemannianMetric I M) (b : M) :
+def metricDifferenceCovariantDerivative (g₀ g₁ g₂ : SmoothRiemannianMetric I M) (b : M) :
     TangentSpace I b →L[ℝ]
       (TangentSpace I b →L[ℝ] TangentSpace I b →L[ℝ] ℝ) :=
   (tensor02Cov (leviCivitaConnection (I := I) g₀)).toFun
-    (metricDifference02 (I := I) g₁ g₂) b
+    (metricDifference (I := I) g₁ g₂) b
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem metricDifference02Cov_eq_sub
+theorem metricDifferenceCovariantDerivative_eq_sub
     (g₀ g₁ g₂ : SmoothRiemannianMetric I M) (b : M) :
-    metricDifference02Cov (I := I) g₀ g₁ g₂ b =
+    metricDifferenceCovariantDerivative (I := I) g₀ g₁ g₂ b =
       (tensor02Cov (leviCivitaConnection (I := I) g₀)).toFun
           (metricTensor02 (I := I) g₁) b
         - (tensor02Cov (leviCivitaConnection (I := I) g₀)).toFun
@@ -151,29 +151,29 @@ theorem metricTensor02Cov_mdiffAtTensor03
     hcovOn.contMDiff (σ := metricTensor02 (I := I) g) hmetric₁
   exact (contMDiffOn_univ.mp hsmooth x).mdifferentiableAt (by simp)
 
-def metricDifference02CovIterate (g₀ g₁ g₂ : SmoothRiemannianMetric I M) (b : M) :
+def metricDifferenceSecondCovariantDerivative (g₀ g₁ g₂ : SmoothRiemannianMetric I M) (b : M) :
     TangentSpace I b →L[ℝ]
       (TangentSpace I b →L[ℝ] TangentSpace I b →L[ℝ] TangentSpace I b →L[ℝ] ℝ) :=
-  tensor02CovIterate (leviCivitaConnection (I := I) g₀) (metricDifference02 (I := I) g₁ g₂) b
+  tensor02CovIterate (leviCivitaConnection (I := I) g₀) (metricDifference (I := I) g₁ g₂) b
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-theorem metricDifference02CovIterate_eq_sub
+theorem metricDifferenceSecondCovariantDerivative_eq_sub
     (g₀ g₁ g₂ : SmoothRiemannianMetric I M) (b : M) :
-    metricDifference02CovIterate (I := I) g₀ g₁ g₂ b =
+    metricDifferenceSecondCovariantDerivative (I := I) g₀ g₁ g₂ b =
       tensor02CovIterate (leviCivitaConnection (I := I) g₀) (metricTensor02 (I := I) g₁) b
         - tensor02CovIterate (leviCivitaConnection (I := I) g₀) (metricTensor02 (I := I) g₂) b := by
   classical
   set cov := leviCivitaConnection (I := I) g₀ with hcov_def
-  have hinner_eq : (tensor02Cov cov).toFun (metricDifference02 (I := I) g₁ g₂) =
+  have hinner_eq : (tensor02Cov cov).toFun (metricDifference (I := I) g₁ g₂) =
       (tensor02Cov cov).toFun (metricTensor02 (I := I) g₁)
         - (tensor02Cov cov).toFun (metricTensor02 (I := I) g₂) := by
     funext c
-    have h := metricDifference02Cov_eq_sub (I := I) g₀ g₁ g₂ c
-    have hlhs : metricDifference02Cov (I := I) g₀ g₁ g₂ c =
-        (tensor02Cov cov).toFun (metricDifference02 (I := I) g₁ g₂) c := rfl
+    have h := metricDifferenceCovariantDerivative_eq_sub (I := I) g₀ g₁ g₂ c
+    have hlhs : metricDifferenceCovariantDerivative (I := I) g₀ g₁ g₂ c =
+        (tensor02Cov cov).toFun (metricDifference (I := I) g₁ g₂) c := rfl
     rw [hlhs] at h
     rw [h]
     rfl
@@ -183,9 +183,9 @@ theorem metricDifference02CovIterate_eq_sub
   have hS₂ : MDiffAtTensor03 (I := I)
       ((tensor02Cov cov).toFun (metricTensor02 (I := I) g₂)) b :=
     metricTensor02Cov_mdiffAtTensor03 (I := I) g₀ g₂ b
-  calc metricDifference02CovIterate (I := I) g₀ g₁ g₂ b
+  calc metricDifferenceSecondCovariantDerivative (I := I) g₀ g₁ g₂ b
       = (tensor03Cov cov).toFun
-          ((tensor02Cov cov).toFun (metricDifference02 (I := I) g₁ g₂)) b := rfl
+          ((tensor02Cov cov).toFun (metricDifference (I := I) g₁ g₂)) b := rfl
     _ = (tensor03Cov cov).toFun
           ((tensor02Cov cov).toFun (metricTensor02 (I := I) g₁)
             - (tensor02Cov cov).toFun (metricTensor02 (I := I) g₂)) b := by

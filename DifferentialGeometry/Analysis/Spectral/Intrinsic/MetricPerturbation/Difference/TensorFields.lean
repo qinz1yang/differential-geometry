@@ -179,31 +179,31 @@ private theorem metricDifference02_contMDiff (g₁ g₂ : SmoothRiemannianMetric
     ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun b : M => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
         (E := fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) b
-        (metricDifference02 (I := I) g₁ g₂ b)) := by
+        (metricDifference (I := I) g₁ g₂ b)) := by
   refine (g₁.contMDiff.sub_section g₂.contMDiff).congr (fun x => ?_)
   rfl
 
-def metricDifference02ModelFun (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
+def metricDifferenceModelFun (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
     Tensor0SSpace 2 I x :=
   Tensor0SSpace.ofModel (I := I)
-    (biForm₂ToModel (TangentSpace I x) (metricDifference02 (I := I) g₁ g₂ x))
+    (biForm₂ToModel (TangentSpace I x) (metricDifference (I := I) g₁ g₂ x))
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
 private theorem metricDifference02ModelFun_toModel_apply
     (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) (v : Fin 2 → TangentSpace I x) :
-    Tensor0SSpace.toModel (metricDifference02ModelFun (I := I) g₁ g₂ x) v =
-      metricDifference02 (I := I) g₁ g₂ x (v 0) (v 1) := by
-  unfold metricDifference02ModelFun
+    Tensor0SSpace.toModel (metricDifferenceModelFun (I := I) g₁ g₂ x) v =
+      metricDifference (I := I) g₁ g₂ x (v 0) (v 1) := by
+  unfold metricDifferenceModelFun
   change (biForm₂ToModel (TangentSpace I x)
-    (metricDifference02 (I := I) g₁ g₂ x)) v = _
-  exact biForm₂ToModel_apply (TangentSpace I x) (metricDifference02 (I := I) g₁ g₂ x) v
+    (metricDifference (I := I) g₁ g₂ x)) v = _
+  exact biForm₂ToModel_apply (TangentSpace I x) (metricDifference (I := I) g₁ g₂ x) v
 
-def metricDifference02Field (g₁ g₂ : SmoothRiemannianMetric I M) :
+def metricDifferenceField (g₁ g₂ : SmoothRiemannianMetric I M) :
     Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) ∞ 2 :=
   letI := tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
   letI := TangentBundle.contMDiffVectorBundle (I := I) (M := M) (n := ∞)
-  ⟨fun x => metricDifference02ModelFun (I := I) g₁ g₂ x, by
+  ⟨fun x => metricDifferenceModelFun (I := I) g₁ g₂ x, by
     let d := Module.finrank ℝ E
     let b : Module.Basis (Fin d) ℝ E := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
     refine (contMDiff_multilinearSection_iff_coord
@@ -211,7 +211,7 @@ def metricDifference02Field (g₁ g₂ : SmoothRiemannianMetric I M) :
       (n := (∞ : WithTop ℕ∞)) b _).mpr
       fun σ x₀ => ?_
     have hcomp : ContMDiffOn I 𝓘(ℝ, ℝ) ∞
-        (fun x : M => metricDifference02 (I := I) g₁ g₂ x
+        (fun x : M => metricDifference (I := I) g₁ g₂ x
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (σ 0) x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (σ 1) x))
         (chartAt H x₀).source :=
       chartFrame_component_contMDiffOn (I := I)
@@ -227,17 +227,17 @@ def metricDifference02Field (g₁ g₂ : SmoothRiemannianMetric I M) :
       (trivializationAt E (TangentSpace I) x₀).open_baseSet.mem_nhds hx₀_base
     filter_upwards [h_base_nhd] with x hx
     rw [continuousMultilinearMap_basis_repr]
-    change Tensor0SSpace.toModel (metricDifference02ModelFun (I := I) g₁ g₂ x)
+    change Tensor0SSpace.toModel (metricDifferenceModelFun (I := I) g₁ g₂ x)
         (fun j => (trivializationAt E (TangentSpace I) x₀).symmL ℝ x (b (σ j))) = _
     rw [metricDifference02ModelFun_toModel_apply]
     rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 include hT2Space in
-@[simp] theorem metricDifference02Field_toModel_apply
+@[simp] theorem metricDifferenceField_apply
     (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) (v : Fin 2 → TangentSpace I x) :
-    metricDifference02Field (I := I) g₁ g₂ x v =
-      metricDifference02 (I := I) g₁ g₂ x (v 0) (v 1) :=
+    metricDifferenceField (I := I) g₁ g₂ x v =
+      metricDifference (I := I) g₁ g₂ x (v 0) (v 1) :=
   rfl
 
 omit hIBoundaryless in
@@ -249,10 +249,10 @@ private theorem metricDifference02Cov_contMDiff (g₀ g₁ g₂ : SmoothRiemanni
       (fun x : M => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ)
         (E := fun x : M =>
           TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) x
-        (metricDifference02Cov (I := I) g₀ g₁ g₂ x)) := by
+        (metricDifferenceCovariantDerivative (I := I) g₀ g₁ g₂ x)) := by
   refine ((tensor02Cov_metric_contMDiff (I := I) g₀ g₁).sub_section
     (tensor02Cov_metric_contMDiff (I := I) g₀ g₂)).congr (fun x => ?_)
-  rw [metricDifference02Cov_eq_sub]
+  rw [metricDifferenceCovariantDerivative_eq_sub]
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
@@ -293,27 +293,27 @@ private theorem chartFrame_component3_contMDiffOn
     rw [hc i, hc j, hc k]
   exact h_chart_at.contMDiffWithinAt
 
-def metricDifference02CovModelFun (g₀ g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
+def metricDifferenceCovariantDerivativeModelFun (g₀ g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
     Tensor0SSpace 3 I x :=
   Tensor0SSpace.ofModel (I := I)
-    (triFormToModel (TangentSpace I x) (metricDifference02Cov (I := I) g₀ g₁ g₂ x))
+    (triFormToModel (TangentSpace I x) (metricDifferenceCovariantDerivative (I := I) g₀ g₁ g₂ x))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [T2Space M] [SigmaCompactSpace M] in
 private theorem metricDifference02CovModelFun_toModel_apply
     (g₀ g₁ g₂ : SmoothRiemannianMetric I M) (x : M) (v : Fin 3 → TangentSpace I x) :
-    Tensor0SSpace.toModel (metricDifference02CovModelFun (I := I) g₀ g₁ g₂ x) v =
-      metricDifference02Cov (I := I) g₀ g₁ g₂ x (v 0) (v 1) (v 2) := by
-  unfold metricDifference02CovModelFun
+    Tensor0SSpace.toModel (metricDifferenceCovariantDerivativeModelFun (I := I) g₀ g₁ g₂ x) v =
+      metricDifferenceCovariantDerivative (I := I) g₀ g₁ g₂ x (v 0) (v 1) (v 2) := by
+  unfold metricDifferenceCovariantDerivativeModelFun
   change (triFormToModel (TangentSpace I x)
-    (metricDifference02Cov (I := I) g₀ g₁ g₂ x)) v = _
-  exact triFormToModel_apply (TangentSpace I x) (metricDifference02Cov (I := I) g₀ g₁ g₂ x) v
+    (metricDifferenceCovariantDerivative (I := I) g₀ g₁ g₂ x)) v = _
+  exact triFormToModel_apply (TangentSpace I x) (metricDifferenceCovariantDerivative (I := I) g₀ g₁ g₂ x) v
 
-def metricDifference02CovField (g₀ g₁ g₂ : SmoothRiemannianMetric I M) :
+def metricDifferenceCovariantDerivativeField (g₀ g₁ g₂ : SmoothRiemannianMetric I M) :
     Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) ∞ 3 :=
   letI := tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 3
   letI := TangentBundle.contMDiffVectorBundle (I := I) (M := M) (n := ∞)
-  ⟨fun x => metricDifference02CovModelFun (I := I) g₀ g₁ g₂ x, by
+  ⟨fun x => metricDifferenceCovariantDerivativeModelFun (I := I) g₀ g₁ g₂ x, by
     let d := Module.finrank ℝ E
     let b : Module.Basis (Fin d) ℝ E := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
     refine (contMDiff_multilinearSection_iff_coord
@@ -321,7 +321,7 @@ def metricDifference02CovField (g₀ g₁ g₂ : SmoothRiemannianMetric I M) :
       (n := (∞ : WithTop ℕ∞)) b _).mpr
       fun σ x₀ => ?_
     have hcomp : ContMDiffOn I 𝓘(ℝ, ℝ) ∞
-        (fun x : M => metricDifference02Cov (I := I) g₀ g₁ g₂ x
+        (fun x : M => metricDifferenceCovariantDerivative (I := I) g₀ g₁ g₂ x
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (σ 0) x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (σ 1) x)
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (σ 2) x))
         (chartAt H x₀).source :=
@@ -338,7 +338,7 @@ def metricDifference02CovField (g₀ g₁ g₂ : SmoothRiemannianMetric I M) :
       (trivializationAt E (TangentSpace I) x₀).open_baseSet.mem_nhds hx₀_base
     filter_upwards [h_base_nhd] with x hx
     rw [continuousMultilinearMap_basis_repr]
-    change Tensor0SSpace.toModel (metricDifference02CovModelFun (I := I) g₀ g₁ g₂ x)
+    change Tensor0SSpace.toModel (metricDifferenceCovariantDerivativeModelFun (I := I) g₀ g₁ g₂ x)
         (fun j => (trivializationAt E (TangentSpace I) x₀).symmL ℝ x (b (σ j))) = _
     rw [metricDifference02CovModelFun_toModel_apply]
     rfl⟩
@@ -348,10 +348,10 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 include hIBoundaryless hT2Space in
 omit hIBoundaryless in
-@[simp] theorem metricDifference02CovField_toModel_apply
+@[simp] theorem metricDifferenceCovariantDerivativeField_apply
     (g₀ g₁ g₂ : SmoothRiemannianMetric I M) (x : M) (v : Fin 3 → TangentSpace I x) :
-    metricDifference02CovField (I := I) g₀ g₁ g₂ x v =
-      metricDifference02Cov (I := I) g₀ g₁ g₂ x (v 0) (v 1) (v 2) :=
+    metricDifferenceCovariantDerivativeField (I := I) g₀ g₁ g₂ x v =
+      metricDifferenceCovariantDerivative (I := I) g₀ g₁ g₂ x (v 0) (v 1) (v 2) :=
   rfl
 
 omit hIBoundaryless in
@@ -363,11 +363,11 @@ private theorem metricDifference02CovIterate_contMDiff (g₀ g₁ g₂ : SmoothR
       (fun x : M => TotalSpace.mk' (E →L[ℝ] (E →L[ℝ] (E →L[ℝ] (E →L[ℝ] ℝ))))
         (E := fun x : M => TangentSpace I x →L[ℝ]
           (TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] ℝ)))) x
-        (metricDifference02CovIterate (I := I) g₀ g₁ g₂ x)) := by
+        (metricDifferenceSecondCovariantDerivative (I := I) g₀ g₁ g₂ x)) := by
   have hS₁ := tensor02CovIterate_metric_contMDiff (I := I) g₀ g₁
   have hS₂ := tensor02CovIterate_metric_contMDiff (I := I) g₀ g₂
   refine (hS₁.sub_section hS₂).congr (fun x => ?_)
-  rw [metricDifference02CovIterate_eq_sub]
+  rw [metricDifferenceSecondCovariantDerivative_eq_sub]
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
@@ -409,10 +409,10 @@ private theorem chartFrame_component4_contMDiffOn
     rw [hc i, hc j, hc k, hc l]
   exact h_chart_at.contMDiffWithinAt
 
-def metricDifference02CovIterateModelFun (g₀ g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
+def metricDifferenceSecondCovariantDerivativeModelFun (g₀ g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
     Tensor0SSpace 4 I x :=
   Tensor0SSpace.ofModel (I := I)
-    (quadFormToModel (TangentSpace I x) (metricDifference02CovIterate (I := I) g₀ g₁ g₂ x))
+    (quadFormToModel (TangentSpace I x) (metricDifferenceSecondCovariantDerivative (I := I) g₀ g₁ g₂ x))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] in
@@ -431,16 +431,16 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [T2Space M] [SigmaCompactSpace M] in
 private theorem metricDifference02CovIterateModelFun_toModel_apply
     (g₀ g₁ g₂ : SmoothRiemannianMetric I M) (x : M) (v : Fin 4 → TangentSpace I x) :
-    Tensor0SSpace.toModel (metricDifference02CovIterateModelFun (I := I) g₀ g₁ g₂ x) v =
-      metricDifference02CovIterate (I := I) g₀ g₁ g₂ x (v 0) (v 1) (v 2) (v 3) := by
+    Tensor0SSpace.toModel (metricDifferenceSecondCovariantDerivativeModelFun (I := I) g₀ g₁ g₂ x) v =
+      metricDifferenceSecondCovariantDerivative (I := I) g₀ g₁ g₂ x (v 0) (v 1) (v 2) (v 3) := by
   exact tensor04_toModel_ofModel_apply (I := I) x
-    (metricDifference02CovIterate (I := I) g₀ g₁ g₂ x) v
+    (metricDifferenceSecondCovariantDerivative (I := I) g₀ g₁ g₂ x) v
 
-def metricDifference02CovIterateField (g₀ g₁ g₂ : SmoothRiemannianMetric I M) :
+def metricDifferenceSecondCovariantDerivativeField (g₀ g₁ g₂ : SmoothRiemannianMetric I M) :
     Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) ∞ 4 :=
   letI := tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 4
   letI := TangentBundle.contMDiffVectorBundle (I := I) (M := M) (n := ∞)
-  ⟨fun x => metricDifference02CovIterateModelFun (I := I) g₀ g₁ g₂ x, by
+  ⟨fun x => metricDifferenceSecondCovariantDerivativeModelFun (I := I) g₀ g₁ g₂ x, by
     let d := Module.finrank ℝ E
     let b : Module.Basis (Fin d) ℝ E := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
     refine (contMDiff_multilinearSection_iff_coord
@@ -448,7 +448,7 @@ def metricDifference02CovIterateField (g₀ g₁ g₂ : SmoothRiemannianMetric I
       (n := (∞ : WithTop ℕ∞)) b _).mpr
       fun σ x₀ => ?_
     have hcomp : ContMDiffOn I 𝓘(ℝ, ℝ) ∞
-        (fun x : M => metricDifference02CovIterate (I := I) g₀ g₁ g₂ x
+        (fun x : M => metricDifferenceSecondCovariantDerivative (I := I) g₀ g₁ g₂ x
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (σ 0) x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (σ 1) x)
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (σ 2) x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (σ 3) x))
         (chartAt H x₀).source :=
@@ -465,7 +465,7 @@ def metricDifference02CovIterateField (g₀ g₁ g₂ : SmoothRiemannianMetric I
       (trivializationAt E (TangentSpace I) x₀).open_baseSet.mem_nhds hx₀_base
     filter_upwards [h_base_nhd] with x hx
     rw [continuousMultilinearMap_basis_repr]
-    change Tensor0SSpace.toModel (metricDifference02CovIterateModelFun (I := I) g₀ g₁ g₂ x)
+    change Tensor0SSpace.toModel (metricDifferenceSecondCovariantDerivativeModelFun (I := I) g₀ g₁ g₂ x)
         (fun j => (trivializationAt E (TangentSpace I) x₀).symmL ℝ x (b (σ j))) = _
     rw [metricDifference02CovIterateModelFun_toModel_apply]
     rfl⟩
@@ -475,26 +475,26 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 include hIBoundaryless hT2Space in
 omit hIBoundaryless in
-@[simp] theorem metricDifference02CovIterateField_toModel_apply
+@[simp] theorem metricDifferenceSecondCovariantDerivativeField_apply
     (g₀ g₁ g₂ : SmoothRiemannianMetric I M) (x : M) (v : Fin 4 → TangentSpace I x) :
-    metricDifference02CovIterateField (I := I) g₀ g₁ g₂ x v =
-      metricDifference02CovIterate (I := I) g₀ g₁ g₂ x (v 0) (v 1) (v 2) (v 3) :=
+    metricDifferenceSecondCovariantDerivativeField (I := I) g₀ g₁ g₂ x v =
+      metricDifferenceSecondCovariantDerivative (I := I) g₀ g₁ g₂ x (v 0) (v 1) (v 2) (v 3) :=
   rfl
 
-def metricDifference02MixedSection (g₁ g₂ : SmoothRiemannianMetric I M) :
+def metricDifferenceMixedSection (g₁ g₂ : SmoothRiemannianMetric I M) :
     Cₛ^∞⟮I; TensorRSModel 0 2 ℝ E, (fun x : M => TensorRSSpace 0 2 I x)⟯ :=
   MixedSection.fromMultilinearSection (𝕜 := ℝ) (F := E) (IB := I)
-    (E := (TangentSpace I : M → Type _)) ∞ (metricDifference02Field (I := I) g₁ g₂)
+    (E := (TangentSpace I : M → Type _)) ∞ (metricDifferenceField (I := I) g₁ g₂)
 
-def metricDifference02CovMixedSection (g₀ g₁ g₂ : SmoothRiemannianMetric I M) :
+def metricDifferenceCovariantDerivativeMixedSection (g₀ g₁ g₂ : SmoothRiemannianMetric I M) :
     Cₛ^∞⟮I; TensorRSModel 0 3 ℝ E, (fun x : M => TensorRSSpace 0 3 I x)⟯ :=
   MixedSection.fromMultilinearSection (𝕜 := ℝ) (F := E) (IB := I)
-    (E := (TangentSpace I : M → Type _)) ∞ (metricDifference02CovField (I := I) g₀ g₁ g₂)
+    (E := (TangentSpace I : M → Type _)) ∞ (metricDifferenceCovariantDerivativeField (I := I) g₀ g₁ g₂)
 
-def metricDifference02CovIterateMixedSection (g₀ g₁ g₂ : SmoothRiemannianMetric I M) :
+def metricDifferenceSecondCovariantDerivativeMixedSection (g₀ g₁ g₂ : SmoothRiemannianMetric I M) :
     Cₛ^∞⟮I; TensorRSModel 0 4 ℝ E, (fun x : M => TensorRSSpace 0 4 I x)⟯ :=
   MixedSection.fromMultilinearSection (𝕜 := ℝ) (F := E) (IB := I)
-    (E := (TangentSpace I : M → Type _)) ∞ (metricDifference02CovIterateField (I := I) g₀ g₁ g₂)
+    (E := (TangentSpace I : M → Type _)) ∞ (metricDifferenceSecondCovariantDerivativeField (I := I) g₀ g₁ g₂)
 
 end Spectral
 end Analysis

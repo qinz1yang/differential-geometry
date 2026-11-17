@@ -138,7 +138,7 @@ theorem fderiv_orthogonalBlocks_apply [Finite κ] {φ : ∀ t, E → W t}
   rw [h.fderiv]
   rfl
 
-theorem block_assembly_le {G : M → PiLp 2 W} {x : M}
+theorem orthogonalBlocks_approximation_le {G : M → PiLp 2 W} {x : M}
     (hG : MDifferentiableAt I 𝓘(ℝ, PiLp 2 W) G x) {φ : ∀ t, Ep → W t}
     (hφ : ∀ t, Differentiable ℝ (φ t)) (η : M → Ep) (R : ℝ) (A : Finset κ) {b : ℝ}
     (hb : 0 ≤ b) (ν : TangentSpace I x → ℝ) (hν : ∀ w, 0 ≤ ν w)
