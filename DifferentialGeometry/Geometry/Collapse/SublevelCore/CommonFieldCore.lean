@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBand
+public import DifferentialGeometry.Topology.Morse.RegularLevel.FieldBand
 public import DifferentialGeometry.Topology.Diffeomorph.GraphLevelIsotopy
 public import DifferentialGeometry.Geometry.Comparison.Soul.SmoothFlowCrossing
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Sign
@@ -77,7 +77,7 @@ theorem exists_crossing_height_of_common_outward_field {η : M → ℝ} (hη : C
         ContMDiffOn I 𝓘(ℝ, ℝ) ∞ ht (η ⁻¹' Ioo a b) := by
   classical
   obtain ⟨Φ, hΦ0, hΦj, -, hadd, hlevel, -, hvel, -⟩ :=
-    exists_field_band_product_of_contMDiffOn hη hW hηW hab (c := a) ⟨le_rfl, hab.le⟩ hK hKW Y hY
+    Topology.Morse.exists_field_band_product_of_contMDiffOn hη hW hηW hab (c := a) ⟨le_rfl, hab.le⟩ hK hKW Y hY
       hpos
   have hΦ0x : ∀ x, Φ 0 x = x := fun x => by rw [hΦ0]; rfl
   have hγc : ∀ x, Continuous (fun s : ℝ => Φ (s - η x) x) := fun x =>

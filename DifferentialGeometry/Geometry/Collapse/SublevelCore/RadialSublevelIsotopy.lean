@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfe
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphCompactTarget
 public import DifferentialGeometry.Geometry.Comparison.Soul.DirectionMargin
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.GradientBand
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.RadialGraphIsotopy
+public import DifferentialGeometry.Topology.Morse.RegularLevel.BandGraphIsotopy
 public import DifferentialGeometry.Geometry.Metric.Comparison.BufferedEmbedding
 public import DifferentialGeometry.Topology.Sublevel
 
@@ -119,7 +119,7 @@ theorem radialSublevels_isotopic (g : SmoothRiemannianMetric I M)
   have hKann := radialBand_subset_annulus hclose he
   obtain ⟨Φ, hΦ0, hΦc, -, hΦadd, hval, -⟩ :=
     radialBand_gradient_product g hEnorm hε1 he hclose hlip hW hCW hηW hgrad
-  obtain ⟨G, hG0, hGc, -, hT, himg⟩ := exists_band_sublevel_isotopy_of_contMDiffOn hη hW hηW
+  obtain ⟨G, hG0, hGc, -, hT, himg⟩ := Topology.Morse.exists_band_sublevel_isotopy_of_contMDiffOn hη hW hηW
     (by norm_num : (1 / 8 : ℝ) < 3) (⟨by norm_num, by norm_num⟩ : (1 : ℝ) ∈ Icc (1 / 8 : ℝ) 3)
     (⟨by linarith [hρ.1], by linarith [hρ.2]⟩ : ρ ∈ Ioo (1 / 8 : ℝ) 3)
     (⟨by linarith [hρ'.1], by linarith [hρ'.2]⟩ : ρ' ∈ Ioo (1 / 8 : ℝ) 3) hK

@@ -13,7 +13,7 @@ noncomputable section
 open Set Function Filter Bundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Topology.Morse
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -290,4 +290,4 @@ theorem exists_field_band_product_of_contMDiffOn {η : M → ℝ} (hη : Continu
   · intro x
     exact hebase (L x)
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Topology.Morse

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallDiffeomorph
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiscCoreType
+public import DifferentialGeometry.Topology.VectorBundle.DiscCoreInterior
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceCoreApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceCoreBinding
 

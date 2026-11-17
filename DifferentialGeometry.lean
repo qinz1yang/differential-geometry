@@ -7547,14 +7547,12 @@ public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CollarFieldTra
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CollarFieldTransferApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCore
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCoreApplications
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonOutwardField
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonOutwardFieldApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactSublevelType
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreSublevelIsotopy
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DiscCoreRow
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DiscCoreRowApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DistanceBallIsotopy
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBand
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBandSmooth
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBandSmoothApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBandVerticalChart
@@ -7576,8 +7574,6 @@ public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelT
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeAtScaleApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeJoint
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallSublevelType
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiscCoreType
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundleApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenGraphStraightening
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceCore
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceCoreApplications
@@ -7591,9 +7587,7 @@ public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointOutwardNo
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointOutwardNormalFlowApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ProperSublevel
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ProperSublevelLipschitz
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PushedCollarMarginApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.RadialClausesAtScale
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.RadialGraphIsotopy
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.RadialGraphTransfer
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.RadialSublevelIsotopy
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
@@ -8840,6 +8834,7 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalTube
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalTubeInjectivity
 public import DifferentialGeometry.Geometry.Comparison.Soul.OutwardFieldCollar
+public import DifferentialGeometry.Geometry.Comparison.Soul.OutwardFieldTwoTargets
 public import DifferentialGeometry.Geometry.Comparison.Soul.Point
 public import DifferentialGeometry.Geometry.Comparison.Soul.PointNormalBundle
 public import DifferentialGeometry.Geometry.Comparison.Soul.PositiveEuclidean
@@ -19856,6 +19851,7 @@ public import DifferentialGeometry.Geometry.Metric.Comparison.BallImage
 public import DifferentialGeometry.Geometry.Metric.Comparison.BallImageLower
 public import DifferentialGeometry.Geometry.Metric.Comparison.BallMonotonicity
 public import DifferentialGeometry.Geometry.Metric.Comparison.BoundaryDetour
+public import DifferentialGeometry.Geometry.Metric.Comparison.BufferedCoreTransfer
 public import DifferentialGeometry.Geometry.Metric.Comparison.BufferedEmbedding
 public import DifferentialGeometry.Geometry.Metric.Comparison.BufferedOutwardGradient
 public import DifferentialGeometry.Geometry.Metric.Comparison.CompactBilipschitz
@@ -25595,11 +25591,13 @@ public import DifferentialGeometry.Topology.Morse.Rearrangement.SelfIndexing
 public import DifferentialGeometry.Topology.Morse.Rearrangement.Swap
 public import DifferentialGeometry.Topology.Morse.Rearrangement.Transversality
 public import DifferentialGeometry.Topology.Morse.RegularLevel.Band
+public import DifferentialGeometry.Topology.Morse.RegularLevel.BandGraphIsotopy
 public import DifferentialGeometry.Topology.Morse.RegularLevel.Bicollar
 public import DifferentialGeometry.Topology.Morse.RegularLevel.Components
 public import DifferentialGeometry.Topology.Morse.RegularLevel.CriticalSeparation
 public import DifferentialGeometry.Topology.Morse.RegularLevel.DirectionalField
 public import DifferentialGeometry.Topology.Morse.RegularLevel.Family
+public import DifferentialGeometry.Topology.Morse.RegularLevel.FieldBand
 public import DifferentialGeometry.Topology.Morse.RegularLevel.Flow
 public import DifferentialGeometry.Topology.Morse.RegularLevel.HeightComponents
 public import DifferentialGeometry.Topology.Morse.RegularLevel.Isotopy
@@ -31370,6 +31368,7 @@ public import DifferentialGeometry.Topology.VectorBundle.DiscBundle
 public import DifferentialGeometry.Topology.VectorBundle.DiscBundle.Scaling
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreClosedCell
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreConnectedness
+public import DifferentialGeometry.Topology.VectorBundle.DiscCoreInterior
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
 public import DifferentialGeometry.Topology.VectorBundle.DiscRadiusDiffeomorph
 public import DifferentialGeometry.Topology.VectorBundle.Equiv.Continuity

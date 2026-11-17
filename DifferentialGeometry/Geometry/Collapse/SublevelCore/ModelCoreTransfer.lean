@@ -245,7 +245,7 @@ theorem exists_model_core_collar_isotopy (gN : SmoothRiemannianMetric I N)
     rw [riemannianEDistOf_self]
     exact bot_le)
   have hcompact := hcpt.of_isClosed_subset hDNc hDN10
-  obtain ⟨hAD, hDb, hfrdist⟩ := transverse_core_enclosure gN g hEnorm j n hlam0 hlam1
+  obtain ⟨hAD, hDb, hfrdist⟩ := Metric.Comparison.transverse_core_enclosure gN g hEnorm j n hlam0 hlam1
     hcpt hsrc hlower hupper he hclose hDNc hin hout
   have hη : Continuous η :=
     (hlip.continuous.add (continuous_const.dist continuous_id)).congr

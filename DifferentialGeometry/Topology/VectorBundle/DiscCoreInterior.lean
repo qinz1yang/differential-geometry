@@ -45,9 +45,7 @@ noncomputable section
 open Bundle Manifold Set Topology
 open scoped ContDiff Manifold
 
-namespace DifferentialGeometry.Geometry.Collapse
-
-open DifferentialGeometry.Topology.VectorBundle
+namespace DifferentialGeometry.Topology.VectorBundle
 
 variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -62,13 +60,6 @@ include IB in
 theorem continuous_fiberNorm : Continuous (fun z : TotalSpace F V => ‖z.2‖) := by
   have h := (contMDiff_fiberRadiusSquared (IB := IB) (F := F) (V := V)).continuous.sqrt
   simpa only [fiberRadiusSquared, ← norm_eq_sqrt_real_inner] using h
-
-variable (IB) in
-include IB in
-theorem interior_closedDisc_eq_openDisc {T : ℝ} (hT : 0 < T) :
-    interior {z : TotalSpace F V | ‖z.2‖ ≤ T} = {z | ‖z.2‖ < T} :=
-  DifferentialGeometry.VectorBundle.interior_closedDisc_eq_openDisc
-    (continuous_fiberNorm IB (F := F) (V := V)) hT
 
 variable {EN : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN]
   {HN : Type*} [TopologicalSpace HN] {IN : ModelWithCorners ℝ EN HN}
@@ -111,7 +102,8 @@ theorem exists_partialDiffeomorph_discCore_interior
     have hint : interior (e.symm ⁻¹' {z : TotalSpace F V | ‖z.2‖ ≤ T}) =
         e.symm ⁻¹' interior {z : TotalSpace F V | ‖z.2‖ ≤ T} :=
       (e.symm.toHomeomorph.preimage_interior _).symm
-    rw [hOdef, hpre, hint, interior_closedDisc_eq_openDisc IB hT]
+    rw [hOdef, hpre, hint, DifferentialGeometry.VectorBundle.interior_closedDisc_eq_openDisc
+      (continuous_fiberNorm IB (F := F) (V := V)) hT]
     exact image_preimage_eq _ e.symm.surjective
   obtain ⟨Φ₀, hΦ₀s, hΦ₀t, hΦ₀⟩ := Topology.Manifold.exists_partialDiffeomorph_restrict
     e.symm.toPartialDiffeomorph isOpen_interior (subset_univ O)
@@ -131,4 +123,4 @@ theorem exists_partialDiffeomorph_discCore_interior
     rw [hΦ₀t, hOimg', ← hQdisc, ← hΨ₀s]
     exact h1
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Topology.VectorBundle

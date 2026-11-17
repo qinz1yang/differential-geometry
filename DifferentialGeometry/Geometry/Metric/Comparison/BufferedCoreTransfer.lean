@@ -13,7 +13,7 @@ noncomputable section
 open Set Filter Bundle
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Metric.Comparison
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
@@ -142,9 +142,9 @@ theorem transverse_core_enclosure (gN : SmoothRiemannianMetric I N)
     constructor <;> nlinarith
 
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Metric.Comparison
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Metric.Comparison
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
@@ -236,4 +236,4 @@ theorem eventually_transverse_core (gN : SmoothRiemannianMetric I N)
     (fun w => (hb x (hfr10 x hx) w).1) (fun w => (hb x (hfr10 x hx) w).2) hm (hmv x hx)
     (hdi x hx) (by norm_num; linarith)
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Metric.Comparison

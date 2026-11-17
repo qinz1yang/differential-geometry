@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBand
+public import DifferentialGeometry.Topology.Morse.RegularLevel.FieldBand
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ProperSublevel
 public import DifferentialGeometry.Geometry.Metric.CurveSpeed
 public import DifferentialGeometry.Geometry.Metric.Distance.LipschitzLevel
@@ -92,7 +92,7 @@ theorem radialBand_gradient_product (g : SmoothRiemannianMetric I M)
     rw [hdY]
     exact lt_of_lt_of_le (by positivity) (hnorm x hx)
   obtain ⟨Φ, hΦ0, hΦc, hΦs, hΦadd, hval, hsupp, hvel, e, he1, he2, he3, he4, he5⟩ :=
-    exists_field_band_product_of_contMDiffOn hη hW hηW (by norm_num : (1 / 8 : ℝ) < 3)
+    Topology.Morse.exists_field_band_product_of_contMDiffOn hη hW hηW (by norm_num : (1 / 8 : ℝ) < 3)
       (⟨by norm_num, by norm_num⟩ : (1 : ℝ) ∈ Icc (1 / 8 : ℝ) 3) hK hKW
       (gradientFun (I := I) g η) hY hpos
   have hvel' : ∀ x t, η (Φ t x) ∈ Icc (1 / 8 : ℝ) 3 →

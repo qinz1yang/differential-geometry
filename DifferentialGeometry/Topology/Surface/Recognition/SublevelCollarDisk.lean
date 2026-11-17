@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBand
+public import DifferentialGeometry.Topology.Morse.RegularLevel.FieldBand
 public import DifferentialGeometry.Topology.Surface.Recognition.DiskCollarGluing
 
 @[expose] public section
@@ -12,7 +12,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.Surface
 
-open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]

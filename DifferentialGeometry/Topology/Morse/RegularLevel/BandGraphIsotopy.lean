@@ -12,7 +12,7 @@ noncomputable section
 open Set Function Filter Bundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Topology.Morse
 
 private theorem mem_Icc_of_strictMono_fix {ψ : ℝ → ℝ} (hψ : StrictMono ψ) {a' b' : ℝ}
     (hfix : ∀ u, u ∉ Icc a' b' → ψ u = u) {u : ℝ} (hu : u ∈ Icc a' b') : ψ u ∈ Icc a' b' := by
@@ -437,4 +437,4 @@ theorem exists_band_sublevel_isotopy_of_contMDiffOn {η : M → ℝ} (hη : Cont
 
 end Binding
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Topology.Morse

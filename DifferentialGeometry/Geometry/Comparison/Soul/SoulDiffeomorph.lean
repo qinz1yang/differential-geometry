@@ -139,4 +139,38 @@ theorem exists_soul_normal_diffeomorph
       exact hflow)
   exact ⟨e, hezero⟩
 
+theorem soul_openDisk_bundle_onto_manifold
+    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hsec : ∀ x : M, metricRm04At (I := I) g x ∈
+      tensor04SectionalNonnegativeCone (I := I) (M := M)) (p : M) :
+    ∃ (S : Set M) (hconv : IsTotallyConvex g S) (hB : relBoundary I S = ∅),
+      S.Nonempty ∧ IsCompact S ∧
+      let hS := isEmbeddedSlice_of_relBoundary_eq_empty hEnorm hconv hB
+      let _ := embeddedSliceChartedSpace hS
+      let a := normalBundlePrebundle g hEnorm hconv hB
+      let _ := a.totalSpaceTopology
+      let _ := a.toFiberBundle
+      let _ := a.toVectorBundle
+      ∃ Ψ : PartialDiffeomorph
+          ((𝓘(ℝ, Fin (maxSliceDim I S) → ℝ)).prod
+            𝓘(ℝ, Fin (Module.finrank ℝ E - maxSliceDim I S) → ℝ))
+          ((𝓘(ℝ, Fin (maxSliceDim I S) → ℝ)).prod
+            𝓘(ℝ, Fin (Module.finrank ℝ E - maxSliceDim I S) → ℝ))
+          (TotalSpace (Fin (Module.finrank ℝ E - maxSliceDim I S) → ℝ) (normalBundleFiber g S))
+          (TotalSpace (Fin (Module.finrank ℝ E - maxSliceDim I S) → ℝ) (normalBundleFiber g S)) ∞,
+        ∃ Θ : TotalSpace (Fin (Module.finrank ℝ E - maxSliceDim I S) → ℝ)
+            (normalBundleFiber g S) ≃ₘ⟮
+              (𝓘(ℝ, Fin (maxSliceDim I S) → ℝ)).prod
+                𝓘(ℝ, Fin (Module.finrank ℝ E - maxSliceDim I S) → ℝ), I⟯ M,
+          Ψ.source = {z | g.inner z.proj.1 z.snd.1 z.snd.1 < 1} ∧ Ψ.target = univ ∧
+          ∀ q : S, Θ (Ψ ⟨q, 0⟩) = q.1 := by
+  obtain ⟨S, hconv, hB, hSne, hScomp, -, -, -, -, Θ, hΘ⟩ :=
+    exists_soul_normal_diffeomorph (I := I) g hEnorm hsec p
+  refine ⟨S, hconv, hB, hSne, hScomp, ?_⟩
+  obtain ⟨Ψ, hs, ht, hΨ⟩ := Comparison.Soul.exists_soul_normal_openDisk_partialDiffeomorph (I := I) g hEnorm hconv hB
+  refine ⟨Ψ, Θ, hs, ht, fun q => ?_⟩
+  rw [hΨ]
+  simp only [smul_zero]
+  exact hΘ q
+
 end DifferentialGeometry.Geometry.Topology

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCore
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreTransfer
+public import DifferentialGeometry.Geometry.Metric.Comparison.BufferedCoreTransfer
 public import DifferentialGeometry.Geometry.Metric.Comparison.BufferedOutwardGradient
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ProperSublevel
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Frontier
@@ -161,11 +161,11 @@ theorem transverse_core_isotopy {N : Type*} [TopologicalSpace N] [ChartedSpace H
     change riemannianEDistOf gN n z ≤ _
     exact h.le.trans (ENNReal.ofReal_le_ofReal (by norm_num))
   have hDNcpt : IsCompact DN := hcpt.of_isClosed_subset hDNc hDN10
-  obtain ⟨hAD, hDb, -⟩ := transverse_core_enclosure gN g hEnorm j n hlam0 hlam1 hcpt hsrc
+  obtain ⟨hAD, hDb, -⟩ := Metric.Comparison.transverse_core_enclosure gN g hEnorm j n hlam0 hlam1 hcpt hsrc
     hlower hupper he hclose hDNc hin hout
   have hηd : ∀ x ∈ frontier DN, MDifferentiableAt I 𝓘(ℝ, ℝ) η (j x) := by
     intro x hx
-    obtain ⟨-, -, hfr⟩ := transverse_core_enclosure gN g hEnorm j n hlam0 hlam1 hcpt hsrc
+    obtain ⟨-, -, hfr⟩ := Metric.Comparison.transverse_core_enclosure gN g hEnorm j n hlam0 hlam1 hcpt hsrc
       hlower hupper he hclose hDNc hin hout
     have h := hfr x hx
     have hW' : j x ∈ W := hCW (j x) (by linarith [h.1]) (by linarith [h.2])

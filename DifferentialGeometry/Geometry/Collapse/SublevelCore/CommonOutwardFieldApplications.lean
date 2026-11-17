@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonOutwardField
+public import DifferentialGeometry.Geometry.Comparison.Soul.OutwardFieldTwoTargets
 
 @[expose] public section
 
@@ -43,7 +43,7 @@ theorem twoTarget_field_ball_collar
         ∀ q ∈ closure U, g.inner q (X q) (X q) ≤ B ^ 2 ∧
           ∀ v ∈ inwardMinimizingDirections (I := I) g hEnorm p q, g.inner q (X q) v ≤ -(2 * α) := by
   obtain ⟨A₀, A₁, hA₀, hA₀₁, hSball, X, -, hX0, hX⟩ :=
-    exists_smooth_outward_field_two_targets (I := I) g hEnorm hsec p
+    Comparison.Soul.exists_smooth_outward_field_two_targets (I := I) g hEnorm hsec p
       (soul_isCompact_closedBall (I := I) g hEnorm p 1)
   have hA₁ : 0 < A₁ := hA₀.trans hA₀₁
   let C₀ : Set M := {q | A₁ ≤ dist p q ∧ dist p q ≤ A₁ + 1}

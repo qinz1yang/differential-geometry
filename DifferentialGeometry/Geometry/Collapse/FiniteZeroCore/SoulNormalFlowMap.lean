@@ -108,7 +108,7 @@ theorem exists_soul_normalFlow_map_data [NoncompactSpace M]
   have hrε : r ≤ ε := min_le_right _ _
   obtain ⟨W₀, hW₀bound, hW₀rad, hW₀out⟩ := hfields r hr hrr₀
   obtain ⟨A₀, A₁, hA₀, hA₀₁, -, X, hXbound, -, hXout⟩ :=
-    exists_smooth_outward_field_two_targets (I := I) g hEnorm hsec p hScomp
+    Comparison.Soul.exists_smooth_outward_field_two_targets (I := I) g hEnorm hsec p hScomp
   set T : Set M := {q : M | r / 4 ≤ infDist q S ∧ infDist q S ≤ r / 2} with hTdef
   have hT : IsCompact T :=
     (isCompact_infDist_sublevel g hEnorm hScomp hSne (r / 2)).of_isClosed_subset

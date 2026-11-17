@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiscCoreType
+public import DifferentialGeometry.Topology.VectorBundle.DiscCoreInterior
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlowRadius
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Analysis.Normed.Group.Constructions
