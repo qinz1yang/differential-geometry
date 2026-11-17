@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Convergence
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
-public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleRestriction
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Restriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.CutPieceBallsApplications
 
 @[expose] public section

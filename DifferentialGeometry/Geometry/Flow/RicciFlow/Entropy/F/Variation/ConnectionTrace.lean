@@ -3,13 +3,14 @@ module
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Divergence.FrameInvariance
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.RicciCoord
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.Connection
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.TraceAlgebra
+public import DifferentialGeometry.Geometry.Operator.Scalar.ConnectionTraceAlgebra
 
 @[expose] public section
 
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 

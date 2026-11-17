@@ -6142,9 +6142,7 @@ public import DifferentialGeometry.Geometry.Bundle.VelocityLift.Continuity
 public import DifferentialGeometry.Geometry.CenterOfMass.Basic
 public import DifferentialGeometry.Geometry.CenterOfMass.NormalCoordinates.Equation
 public import DifferentialGeometry.Geometry.Collapse.AnnularAdaptedCoordinates
-public import DifferentialGeometry.Geometry.Collapse.AnnularDirections
 public import DifferentialGeometry.Geometry.Collapse.BindingThresholds
-public import DifferentialGeometry.Geometry.Collapse.BlockMapDerivative
 public import DifferentialGeometry.Geometry.Collapse.Boundary.Charts
 public import DifferentialGeometry.Geometry.Collapse.Boundary.Completion
 public import DifferentialGeometry.Geometry.Collapse.Boundary.Cusp
@@ -6437,7 +6435,6 @@ public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleCoverApplicat
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleCoverSelection
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleMaximalSelection
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleNearbyVolume
-public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleRestriction
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleVolumeComparison
 public import DifferentialGeometry.Geometry.Collapse.CuspBoundary
 public import DifferentialGeometry.Geometry.Collapse.CuspBoundaryDerivativeBounds
@@ -6465,7 +6462,6 @@ public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Boundary.
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScale
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScaleApplications
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.Applications
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.FiniteOrderSmoothing
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.LocalizedDistanceSmoothing
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunction
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunctionAtScale
@@ -6485,7 +6481,6 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeDensityTail
 public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.Applications
 public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerRelativeInterior
 public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerTube
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.ReplacementStratum
 public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
 public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarComparison
@@ -6503,7 +6498,6 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarTwoStratum
 public import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarTwoStratumApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgeInterpolationDiskBundle
 public import DifferentialGeometry.Geometry.Collapse.EdgeLowSmoothingCharts
-public import DifferentialGeometry.Geometry.Collapse.EdgeModelDirectionTransferApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgeModelFibreDisk
 public import DifferentialGeometry.Geometry.Collapse.EdgeModelGradientClauseApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgePointRigidity
@@ -6529,7 +6523,6 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeSourceCutoff
 public import DifferentialGeometry.Geometry.Collapse.EdgeSourceCutoffApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgeSourceDerivatives
 public import DifferentialGeometry.Geometry.Collapse.EdgeSourceDerivativesApplications
-public import DifferentialGeometry.Geometry.Collapse.EdgeSourceHeightsApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabDiskBundle
 public import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabDiskBundleApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabDiskBundleHpreserving
@@ -7342,7 +7335,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalVolumeRescaledCubes
 public import DifferentialGeometry.Geometry.Collapse.LongTestValuesRiemannian
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.ApproxRankWiring
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.NotSmallFactor
-public import DifferentialGeometry.Geometry.Collapse.MetricRank.RankAdapters
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.RankAdaptersBinding
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.RankAdaptersExamples
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.SplittingOfThinProduct
@@ -7582,11 +7574,9 @@ public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBandSmoot
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBandVerticalChart
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBandVerticalChartApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBandVerticalChartInterior
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteCollarTransfer
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteCollarTransferApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteCoreIsotopy
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteCoreIsotopyApplications
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteUniformCollarApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.GradientBand
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.GraphIsotopyApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.JointWitnessCompact
@@ -8141,6 +8131,7 @@ public import DifferentialGeometry.Geometry.Comparison.AngleReversal
 public import DifferentialGeometry.Geometry.Comparison.AngleShortening
 public import DifferentialGeometry.Geometry.Comparison.AngularDistanceEmbedding
 public import DifferentialGeometry.Geometry.Comparison.AngularObstruction
+public import DifferentialGeometry.Geometry.Comparison.AnnularDirections
 public import DifferentialGeometry.Geometry.Comparison.AnnularStrainers
 public import DifferentialGeometry.Geometry.Comparison.ArbitraryQualityPairedAngles
 public import DifferentialGeometry.Geometry.Comparison.BairePairedComparisons
@@ -8337,6 +8328,7 @@ public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.ChartMe
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.DirectionTestIntegration
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.FiniteChartMetric
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.FiniteLocalApproximation
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.FiniteOrderSmoothing
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.GlobalSmoothing
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LipschitzSmoothing
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalApproximation
@@ -8401,6 +8393,7 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalTangentG
 public import DifferentialGeometry.Geometry.Comparison.FiniteEuclideanComparison
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.ApproximatingHingeComparison
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.BufferedSmoothHinge
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FiniteCollarMargins
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FirstVariation
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FourPoint
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FourPointApproximants
@@ -8421,6 +8414,7 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.SquaredDista
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.SquaredDistanceGeodesic
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.SquaredDistanceGeodesicApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.UniformCollar
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.UniformCollarTransfer
 public import DifferentialGeometry.Geometry.Comparison.FiniteRadialComparison
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.BandProduct
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.BilinearSeparation
@@ -11692,9 +11686,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.WeakEquation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.ConnectionTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.FirstVariation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.Formula
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.Geometric
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.TraceAlgebra
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.Monotonicity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Estimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Functional
@@ -19751,6 +19743,7 @@ public import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
 public import DifferentialGeometry.Geometry.Metric.BilinearTrace
 public import DifferentialGeometry.Geometry.Metric.Bilipschitz
 public import DifferentialGeometry.Geometry.Metric.BlockMap
+public import DifferentialGeometry.Geometry.Metric.BlockMapDerivative
 public import DifferentialGeometry.Geometry.Metric.Bundle.Smoothness
 public import DifferentialGeometry.Geometry.Metric.BundleAlternating
 public import DifferentialGeometry.Geometry.Metric.BundleContinuity
@@ -22019,8 +22012,10 @@ public import DifferentialGeometry.Geometry.Operator.RoughLaplacian.Commutator
 public import DifferentialGeometry.Geometry.Operator.RoughLaplacian.CovariantStep
 public import DifferentialGeometry.Geometry.Operator.RoughLaplacian.Hessian
 public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+public import DifferentialGeometry.Geometry.Operator.Scalar.ConnectionTraceAlgebra
 public import DifferentialGeometry.Geometry.Operator.Scalar.DivergenceGradient
 public import DifferentialGeometry.Geometry.Operator.Scalar.WeightedCalculus
+public import DifferentialGeometry.Geometry.Operator.Scalar.WeightedVariationFormula
 public import DifferentialGeometry.Geometry.Operator.Scalar.WeightedVariationTerms
 public import DifferentialGeometry.Geometry.Operator.Scaling
 public import DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism

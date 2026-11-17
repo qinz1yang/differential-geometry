@@ -12,7 +12,9 @@ open Bundle Filter Manifold Set Metric
 open scoped Topology ContDiff Manifold NNReal
 open DifferentialGeometry.Geometry.Riemannian Bundle.ContMDiffRiemannianMetric
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
+
+open DifferentialGeometry.Geometry.Collapse
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -27,7 +29,7 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifol
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I ∞ M] in
 variable (I) in
 include I in
-theorem exists_riemannian_segment_of_isRiemannianManifold [CompleteSpace M] (x y : M) :
+private theorem exists_riemannian_segment_of_isRiemannianManifold [CompleteSpace M] (x y : M) :
     ∃ c : ℝ → M, Continuous c ∧ c 0 = x ∧ c 1 = y ∧
       ∀ s t, s ≤ t → dist (c s) (c t) ≤ dist x y * (t - s) := by
   obtain ⟨c₀, hc0, hc1, hseg⟩ := Manifold.exists_unit_speed_segment_of_isRiemannianManifold I x y
@@ -61,7 +63,7 @@ theorem exists_riemannian_segment_of_isRiemannianManifold [CompleteSpace M] (x y
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I ∞ M] in
 variable (I) in
 include I in
-theorem connectedSpace_of_isRiemannianManifold_complete [CompleteSpace M] [Nonempty M] :
+private theorem connectedSpace_of_isRiemannianManifold_complete [CompleteSpace M] [Nonempty M] :
     ConnectedSpace M := by
   obtain ⟨x₀⟩ := ‹Nonempty M›
   refine { isPreconnected_univ := ?_, toNonempty := ‹Nonempty M› }
@@ -71,7 +73,7 @@ theorem connectedSpace_of_isRiemannianManifold_complete [CompleteSpace M] [Nonem
     ⟨1, ⟨zero_le_one, le_rfl⟩, hc1⟩, ?_⟩
   exact (isPreconnected_Icc).image c hc.continuousOn
 
-theorem exists_lipschitzWith_of_contMDiff_hasCompactSupport_finite [CompleteSpace M] {r : ℕ∞}
+private theorem exists_lipschitzWith_of_contMDiff_hasCompactSupport_finite [CompleteSpace M] {r : ℕ∞}
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
@@ -329,4 +331,4 @@ theorem exists_smoothing_of_local_approximations_finite [CompleteSpace M] {r : �
     have := hL.dist_le_mul x y
     rwa [Real.dist_eq, Real.coe_toNNReal _ (by positivity)] at this
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison.DistanceSmoothing

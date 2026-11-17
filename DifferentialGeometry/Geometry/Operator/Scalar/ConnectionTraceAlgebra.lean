@@ -11,7 +11,7 @@ open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.RicciFlow.Entropy
+namespace DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
@@ -406,7 +406,7 @@ def christoffelWeightedDivergenceTrace
       ∑ j : CoordinateIdx (𝕜 := Real) E,
         inverseMetricFlatModelInChartComponent (I := I) g x i j
             (extChartAt I x x) *
-          Geometry.Operator.christoffelWeightedDivergenceInFrame nablaChristoffelVariation
+          christoffelWeightedDivergenceInFrame nablaChristoffelVariation
             christoffelVariation gradPotential x i j
 
 theorem weightedTrace_eq
@@ -426,7 +426,7 @@ theorem weightedTrace_eq
   classical
   funext x
   unfold christoffelWeightedDivergenceTrace gammaRawDivergenceTrace
-    gammaActionTrace Geometry.Operator.christoffelWeightedDivergenceInFrame
+    gammaActionTrace christoffelWeightedDivergenceInFrame
   rw [show
       (∑ i : CoordinateIdx (𝕜 := Real) E,
         ∑ j : CoordinateIdx (𝕜 := Real) E,
@@ -614,4 +614,4 @@ end GeometricFirstVariationFormula
 
 end
 
-end DifferentialGeometry.RicciFlow.Entropy
+end DifferentialGeometry.Geometry.Operator

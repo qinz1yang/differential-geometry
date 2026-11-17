@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteCollarTransfer
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteUniformCollarApplications
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.UniformCollarTransfer
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FiniteCollarMargins
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ModelCoreTransfer
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 public import DifferentialGeometry.Geometry.Metric.Comparison.CoreEnclosure
@@ -21,6 +21,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.MetricSmoothing
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace

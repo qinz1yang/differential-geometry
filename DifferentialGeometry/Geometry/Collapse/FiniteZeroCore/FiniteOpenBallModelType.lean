@@ -1,8 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.PulledCoreType
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteCollarTransfer
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteUniformCollarApplications
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.UniformCollarTransfer
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FiniteCollarMargins
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.JointWitnessConeRadial
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.RadialClausesAtScale
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirectionsApplications
@@ -25,6 +25,7 @@ open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.MetricSmoothing
 open DifferentialGeometry.Manifold
 open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace

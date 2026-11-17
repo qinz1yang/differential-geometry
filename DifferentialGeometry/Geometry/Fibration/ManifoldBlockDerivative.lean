@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
-public import DifferentialGeometry.Geometry.Collapse.BlockMapDerivative
+public import DifferentialGeometry.Geometry.Metric.BlockMapDerivative
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 @[expose] public section

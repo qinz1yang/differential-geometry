@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.FiniteOrderSmoothing
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.FiniteOrderSmoothing
 public import DifferentialGeometry.Geometry.Comparison.Distance.GradientEstimate
 
 @[expose] public section
@@ -14,6 +14,8 @@ open scoped Topology ContDiff Manifold NNReal
 open DifferentialGeometry.Geometry.Riemannian Bundle.ContMDiffRiemannianMetric
 
 namespace DifferentialGeometry.Geometry.Collapse
+
+open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]

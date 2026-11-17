@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteCollarTransfer
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.UniformCollarTransfer
 
 @[expose] public section
 
@@ -15,6 +15,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.MetricSmoothing
+open DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace

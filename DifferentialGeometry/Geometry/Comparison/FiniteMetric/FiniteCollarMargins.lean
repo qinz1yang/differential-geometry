@@ -12,7 +12,9 @@ noncomputable section
 open Set Filter Bundle Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison.FiniteMetric
+
+open DifferentialGeometry.Geometry.Collapse
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -36,7 +38,7 @@ theorem exists_uniform_margin_on_frontier_finite {r : ℕ∞} (hr : 2 ≤ r)
     ∃ α : ℝ, 0 < α ∧ ∀ x ∈ frontier D, ∀ v ∈ G.finiteMinimizingDirectionsTo {n} x,
       G.inner x (V x) v ≤ -(2 * α) := by
   obtain ⟨α, B, hα, hB, U, hUo, hDU, hcpt, hsub, hU⟩ :=
-    Comparison.FiniteMetric.exists_uniform_collar_of_frontier_finite hr G hGnorm n hDc hin hout hO hDO V hV hneg
+    exists_uniform_collar_of_frontier_finite hr G hGnorm n hDc hin hout hO hDO V hV hneg
   exact ⟨α, hα, fun x hx v hv => (hU x (subset_closure (hDU hx))).2 v hv⟩
 
 end Limit
@@ -64,4 +66,4 @@ theorem inner_le_of_mem_inwardMinimizingDirections_of_finite
 
 end Smooth
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison.FiniteMetric

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.AnnularDirections
+public import DifferentialGeometry.Geometry.Comparison.AnnularDirections
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RankOneAdaptedCoordinates
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScaleSmooth
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionApplications
@@ -16,6 +16,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.MetricGeometry
 open scoped Manifold ContDiff ENNReal Topology NNReal

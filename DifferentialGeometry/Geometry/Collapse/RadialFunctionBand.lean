@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.AnnularDirections
+public import DifferentialGeometry.Geometry.Comparison.AnnularDirections
 public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceGradientPerturbation
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 public import DifferentialGeometry.Geometry.Metric.RadialConeData
@@ -16,6 +16,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison
 
 namespace DifferentialGeometry.Geometry.Collapse
 

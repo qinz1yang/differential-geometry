@@ -12,7 +12,7 @@ open DifferentialGeometry.Geometry.Operator
 set_option autoImplicit false
 
 open DifferentialGeometry.Geometry.Connection
-namespace DifferentialGeometry.RicciFlow.Entropy
+namespace DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
@@ -803,4 +803,4 @@ end GeometricFirstVariationFormula
 
 end
 
-end DifferentialGeometry.RicciFlow.Entropy
+end DifferentialGeometry.Geometry.Operator

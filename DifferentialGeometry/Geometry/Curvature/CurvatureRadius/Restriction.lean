@@ -5,6 +5,10 @@ public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
 public import DifferentialGeometry.Geometry.Metric.Completeness
 public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
 public import DifferentialGeometry.Geometry.Metric.Restriction
+public import DifferentialGeometry.Analysis.Integration.Measure.OpenSubtypeBall
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
+public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormRestriction
 
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Topology.Connected.Clopen
@@ -98,6 +102,29 @@ theorem curvatureRadius_restrictOpen_of_isClosed
         (riemannianEDistOf_le_restrictOpen g U p q).trans_lt hq
       exact (sectionalBoundedBelowAt_restrictOpen_iff g U q _).mpr (hsec q.val hqM)
     exact le_iSup_of_le r (le_iSup_of_le hr (le_iSup_of_le hrestricted le_rfl))
+
+
+theorem curvatureDerivativesControlled_restrictOpen_of_isClosed
+    [I.Boundaryless] [SigmaCompactSpace M]
+    (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
+    (hU : IsClosed (U : Set M)) {K : ℕ} {A : ℝ → ℝ} {w₀ : ℝ}
+    (h : curvatureDerivativesControlled g K A w₀) :
+    letI : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
+      (Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+    curvatureDerivativesControlled (g.restrictOpen U) K A w₀ := by
+  let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
+    (Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+  intro p w r hw hc hr hρ hv k hk q hq
+  have hρM : ENNReal.ofReal r < curvatureRadius g p.val := by
+    rwa [curvatureRadius_restrictOpen_of_isClosed g U hU p] at hρ
+  have hvolume : ballVolume (g.restrictOpen U) p r = ballVolume g p.val r := by
+    exact Integral.Measure.riemannianVolumeMeasure_ball_restrictOpen_of_isClosed g U hU p r
+  have hvM : ENNReal.ofReal (w * r ^ 3) ≤ ballVolume g p.val r := by
+    rwa [hvolume] at hv
+  have hqM : q.val ∈ riemannianBallOf g p.val r :=
+    (riemannianEDistOf_le_restrictOpen g U p q).trans_lt hq
+  rw [curvatureDerivativeNorm_restrictOpen]
+  exact h p.val w r hw hc hr hρM hvM k hk q.val hqM
 
 end DifferentialGeometry.Geometry.Riemannian
 

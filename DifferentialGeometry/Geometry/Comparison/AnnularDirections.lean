@@ -25,7 +25,9 @@ open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.MetricGeometry
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison
+
+open DifferentialGeometry.Geometry.Collapse
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -82,7 +84,7 @@ theorem exists_outward_unit_direction_of_kleinerLottApprox (g : SmoothRiemannian
   have hb : 0 < b := ha.trans_le hab
   have hδ := φ.error_pos
   obtain ⟨q', hq'2, hq'lo, hq'hi⟩ := φ.exists_outward_point_on_annulus H
-    (Comparison.exists_riemannian_metric_segment g hEnorm) ha hab (by linarith) hδb hq
+    (exists_riemannian_metric_segment g hEnorm) ha hab (by linarith) hδb hq
   set ℓ := dist q q' with hℓ_def
   have hℓ : 0 < ℓ := hr.trans_le hq'lo
   obtain ⟨w, hw, hwend⟩ := exists_unit_intrinsic_vector_of_pos_distance g hEnorm q q'
@@ -163,4 +165,4 @@ theorem exists_outward_unit_direction_of_kleinerLottApprox (g : SmoothRiemannian
   · have hs := Real.sin_lt (show 0 < τ / 2 by linarith)
     linarith
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison

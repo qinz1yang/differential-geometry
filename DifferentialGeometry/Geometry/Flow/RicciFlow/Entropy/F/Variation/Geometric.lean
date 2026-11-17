@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.ConnectionTrace
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.Formula
+public import DifferentialGeometry.Geometry.Operator.Scalar.WeightedVariationFormula
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Ring.Defs

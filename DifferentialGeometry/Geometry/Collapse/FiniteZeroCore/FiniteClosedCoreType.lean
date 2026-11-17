@@ -21,6 +21,7 @@ open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.MetricSmoothing
 open DifferentialGeometry.Manifold
 open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
