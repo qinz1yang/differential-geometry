@@ -37,27 +37,27 @@ namespace DifferentialGeometry.Topology.SmoothTwoSidedCollar
 
 abbrev E2 := EuclideanSpace ℝ (Fin 2)
 abbrev SmoothCollarBoundary.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev I2 := modelWithCornersSelf ℝ E2
-abbrev I3 := modelWithCornersSelf ℝ SmoothCollarBoundary.E3
+abbrev euclideanModelTwo := modelWithCornersSelf ℝ E2
+abbrev euclideanModelThree := modelWithCornersSelf ℝ SmoothCollarBoundary.E3
 
 variable {S M : Type} [TopologicalSpace S] [ChartedSpace E2 S]
-    [IsManifold I2 ∞ S] [TopologicalSpace M] [ChartedSpace SmoothCollarBoundary.E3 M]
-    {e : S → M} (h : SmoothTwoSidedCollar I2 I3 e)
+    [IsManifold euclideanModelTwo ∞ S] [TopologicalSpace M] [ChartedSpace SmoothCollarBoundary.E3 M]
+    {e : S → M} (h : SmoothTwoSidedCollar euclideanModelTwo euclideanModelThree e)
 
 def boundaryChart (x : h.neighborhood) (positive : Bool) :
-    _root_.PartialDiffeomorph I3 I3 M SmoothCollarBoundary.E3 ∞ :=
-  (((PartialDiffeomorph.subtypeVal (I := I3) h.neighborhood ⟨x⟩).symm.trans
+    _root_.PartialDiffeomorph euclideanModelThree euclideanModelThree M SmoothCollarBoundary.E3 ∞ :=
+  (((PartialDiffeomorph.subtypeVal (I := euclideanModelThree) h.neighborhood ⟨x⟩).symm.trans
     h.toDiffeomorph.symm.toPartialDiffeomorph).trans
       (PartialDiffeomorph.prod
-        (PartialDiffeomorph.extendedChart (I := I2) (h.toDiffeomorph.symm x).1)
+        (PartialDiffeomorph.extendedChart (I := euclideanModelTwo) (h.toDiffeomorph.symm x).1)
         (PartialDiffeomorph.subtypeVal (I := modelWithCornersSelf ℝ ℝ)
           (symmetricOpenInterval h.radius)
           ⟨⟨0, neg_lt_zero.mpr h.radius_pos, h.radius_pos⟩⟩))).trans
     (signedNormalFirstDiffeomorph 2 positive).toPartialDiffeomorph
 
-omit [IsManifold I2 ∞ S] in
+omit [IsManifold euclideanModelTwo ∞ S] in
 private theorem neighborhood_inverse (x : h.neighborhood) {y : M} (hy : y ∈ h.neighborhood) :
-    (PartialDiffeomorph.subtypeVal (I := I3) h.neighborhood ⟨x⟩).symm y = ⟨y, hy⟩ := by
+    (PartialDiffeomorph.subtypeVal (I := euclideanModelThree) h.neighborhood ⟨x⟩).symm y = ⟨y, hy⟩ := by
   apply Subtype.ext
   exact (h.neighborhood.openPartialHomeomorphSubtypeCoe ⟨x⟩).right_inv
     (by simpa using hy)
@@ -68,8 +68,8 @@ theorem boundaryChart_mem_source (x : h.neighborhood) (positive : Bool) :
   · change x.val ∈ (h.neighborhood.openPartialHomeomorphSubtypeCoe ⟨x⟩).target
     simp
   · change (h.toDiffeomorph.symm
-      ((PartialDiffeomorph.subtypeVal (I := I3) h.neighborhood ⟨x⟩).symm x.val)).1 ∈
-      (extChartAt I2 (h.toDiffeomorph.symm x).1).source
+      ((PartialDiffeomorph.subtypeVal (I := euclideanModelThree) h.neighborhood ⟨x⟩).symm x.val)).1 ∈
+      (extChartAt euclideanModelTwo (h.toDiffeomorph.symm x).1).source
     rw [h.neighborhood_inverse x x.property]
     exact mem_extChartAt_source _
 
@@ -86,11 +86,11 @@ theorem boundaryChart_zero (x : h.neighborhood) (positive : Bool) {y : M}
       if positive then h.finiteTime ⟨y, h.boundaryChart_source_subset x positive hy⟩
       else -h.finiteTime ⟨y, h.boundaryChart_source_subset x positive hy⟩ := by
   change signedNormalFirstEquiv 2 positive
-    ((extChartAt I2 (h.toDiffeomorph.symm x).1)
+    ((extChartAt euclideanModelTwo (h.toDiffeomorph.symm x).1)
       (h.toDiffeomorph.symm
-        ((PartialDiffeomorph.subtypeVal (I := I3) h.neighborhood ⟨x⟩).symm y)).1,
+        ((PartialDiffeomorph.subtypeVal (I := euclideanModelThree) h.neighborhood ⟨x⟩).symm y)).1,
       ((h.toDiffeomorph.symm
-        ((PartialDiffeomorph.subtypeVal (I := I3) h.neighborhood ⟨x⟩).symm y)).2 : ℝ)) 0 = _
+        ((PartialDiffeomorph.subtypeVal (I := euclideanModelThree) h.neighborhood ⟨x⟩).symm y)).2 : ℝ)) 0 = _
   rw [signedNormalFirstEquiv_zero, h.neighborhood_inverse x
     (h.boundaryChart_source_subset x positive hy)]
   rfl
@@ -98,24 +98,24 @@ theorem boundaryChart_zero (x : h.neighborhood) (positive : Bool) {y : M}
 variable [CompactSpace S] [Nonempty S] [ConnectedSpace S] [T2Space M]
     [ConnectedSpace M] [LocallyPathConnectedSpace M] [SimplyConnectedSpace M]
 
-omit [IsManifold I2 ∞ S] in
+omit [IsManifold euclideanModelTwo ∞ S] in
 theorem finiteTime_eq_zero_iff_mem_sphere (x : h.neighborhood) :
     h.finiteTime x = 0 ↔ x.val ∈ range e := by
   rw [← h.collarSignedValue_eq_zero_iff,
     ← h.sideDefiningFunction_of_mem_neighborhood x.property]
   exact h.sideDefiningFunction_eq_zero_iff x.val
 
-variable [IsManifold I3 ∞ M]
+variable [IsManifold euclideanModelThree ∞ M]
 
 theorem exists_boundaryAtlas_of_collar_side
     (positive : Bool) {K V : Set M} (hV : IsOpen V) (hK : K = V ∪ range e)
     (hdisj : Disjoint V (range e))
     (hmem : ∀ y : h.neighborhood, y.val ∈ K ↔
       0 ≤ if positive then h.finiteTime y else -h.finiteTime y) :
-    ∃ C : SmoothBoundaryAtlas I3 3 K,
+    ∃ C : SmoothBoundaryAtlas euclideanModelThree 3 K,
       ∀ x : K, C.ambientChart x x.val 0 = 0 ↔ x.val ∈ range e := by
   classical
-  have hc : ∀ x : K, ∃ φ : _root_.PartialDiffeomorph I3 I3 M SmoothCollarBoundary.E3 ∞,
+  have hc : ∀ x : K, ∃ φ : _root_.PartialDiffeomorph euclideanModelThree euclideanModelThree M SmoothCollarBoundary.E3 ∞,
       x.val ∈ φ.source ∧ (∀ y ∈ φ.source, y ∈ K ↔ 0 ≤ φ y 0) ∧
       (φ x.val 0 = 0 ↔ x.val ∈ range e) := by
     intro x
@@ -140,7 +140,7 @@ theorem exists_boundaryAtlas_of_collar_side
   exact ⟨{ ambientChart := φ, mem_source := hm, mem_iff := hi }, hz⟩
 
 theorem exists_boundaryAtlas_closure_negativeSide :
-    ∃ C : SmoothBoundaryAtlas I3 3 (closure h.toTwoSidedCollar.negativeSide),
+    ∃ C : SmoothBoundaryAtlas euclideanModelThree 3 (closure h.toTwoSidedCollar.negativeSide),
       ∀ x : (closure h.toTwoSidedCollar.negativeSide : Set M),
         C.ambientChart x x.val 0 = 0 ↔ x.val ∈ range e := by
   apply h.exists_boundaryAtlas_of_collar_side false h.toTwoSidedCollar.isOpen_negativeSide
@@ -152,7 +152,7 @@ theorem exists_boundaryAtlas_closure_negativeSide :
   simp [le_iff_lt_or_eq]
 
 theorem exists_boundaryAtlas_closure_positiveSide :
-    ∃ C : SmoothBoundaryAtlas I3 3 (closure h.toTwoSidedCollar.positiveSide),
+    ∃ C : SmoothBoundaryAtlas euclideanModelThree 3 (closure h.toTwoSidedCollar.positiveSide),
       ∀ x : (closure h.toTwoSidedCollar.positiveSide : Set M),
         C.ambientChart x x.val 0 = 0 ↔ x.val ∈ range e := by
   apply h.exists_boundaryAtlas_of_collar_side true h.toTwoSidedCollar.isOpen_positiveSide

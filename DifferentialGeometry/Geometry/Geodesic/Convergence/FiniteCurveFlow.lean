@@ -66,10 +66,10 @@ theorem finite_curve_chart_confinement {r : ℕ∞} (hr : 1 ≤ r)
   have hstageODE : ∀ i, ∀ t ∈ Icc a b, Γ i t ∈ e.source →
       HasDerivWithinAt (e ∘ Γ i) (v q.proj i (e (Γ i t))) (Icc a b) t :=
     fun i t ht hs => hderiv i t ht ((heSource _).mp hs)
-  have hstay := eventually_mapsTo_chart_of_coordinate_ODE e hab Γ gammaInf (v q.proj)
+  have hstay := eventually_mapsTo_chart_of_coordinate_integralCurve e hab Γ gammaInf (v q.proj)
     (metricSpray (chartCoeff G q.proj)) hcont hsourceInf hstageODE hlimitODE hfield hfieldConv
     hinit
-  refine ⟨?_, tendstoUniformlyOn_chart_of_coordinate_ODE e hab Γ gammaInf (v q.proj)
+  refine ⟨?_, tendstoUniformlyOn_chart_of_coordinate_integralCurve e hab Γ gammaInf (v q.proj)
     (metricSpray (chartCoeff G q.proj)) hcont hsourceInf hstageODE hlimitODE hfield hfieldConv
     hinit⟩
   filter_upwards [hstay] with i hi t ht

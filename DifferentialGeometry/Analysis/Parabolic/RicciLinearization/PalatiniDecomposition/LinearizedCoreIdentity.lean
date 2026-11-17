@@ -878,7 +878,7 @@ private lemma lrOmegaHat_unitModel_apply (g₀ gm : SmoothRiemannianMetric I M)
   simp only [ContinuousLinearEquiv.symm_apply_apply]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
     Matrix.cons_val_two, Matrix.tail_cons]
-  exact palatiniG0_inner_lambda (I := I) (M := M) g₀ gm x
+  exact metricComparisonEndomorphism_inner (I := I) (M := M) g₀ gm x
     (RicciFlow.DeTurck.connectionDifference (I := I) gm g₀ x (m 1) (m 2)) (m 0)
 
 def connectionDifferenceQuadraticPairedTensor (g₀ gm : SmoothRiemannianMetric I M) : SmoothCcTensor g₀ 0 4 :=

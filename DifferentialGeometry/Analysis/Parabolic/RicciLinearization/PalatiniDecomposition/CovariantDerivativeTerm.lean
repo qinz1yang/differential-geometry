@@ -1514,7 +1514,7 @@ open DifferentialGeometry.Analysis.Sobolev.TensorHilbert (metricComparisonEndomo
   inverseMetricSharpFib_g0FlatCLM cotangentToDual_g0FlatCLM g0FlatCLM) in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-lemma palatiniG0_inner_lambda (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
+lemma metricComparisonEndomorphism_inner (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     (u v : TangentSpace I x) :
     g₀.inner x u (metricComparisonEndomorphism (I := I) g₁ g₀ x v) = g₁.inner x u v := by
   rw [metricComparisonEndomorphism_apply]
@@ -1567,7 +1567,7 @@ private lemma palatiniXdHalf_unitModel_apply (g₀ g₁ g_bg : SmoothRiemannianM
     Function.update_of_ne (by decide : (3 : Fin 4) ≠ 0), Function.update_self,
     tangentLinearMapToModel_apply, ContinuousLinearEquiv.symm_apply_apply]
   rw [metricComparisonEndomorphismField_apply]
-  exact palatiniG0_inner_lambda (I := I) (M := M) g₀ g₁ x
+  exact metricComparisonEndomorphism_inner (I := I) (M := M) g₀ g₁ x
     (connectionDifferenceCovDerivOp (I := I) g₁ g_bg x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2))

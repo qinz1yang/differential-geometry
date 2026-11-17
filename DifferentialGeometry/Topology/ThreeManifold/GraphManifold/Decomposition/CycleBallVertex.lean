@@ -17,10 +17,10 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance ballCharts_ASMCYC3 : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+local instance Vertex.ballCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-local instance ballSmooth_ASMCYC3 : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
+local instance Vertex.ballSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
 def Vertex.IsBall {W : CompactCarrier.{u}} (v : Vertex W) : Prop :=

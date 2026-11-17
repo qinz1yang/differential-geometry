@@ -113,10 +113,10 @@ theorem geodesicFlow_chart_confinement_of_metricCP
       (hCe.trans heTarget)
   have hstageODE := fun i t ht hs => hderiv (g i) (p i) t (hdom i t ht) hs
   have hlimitODE := fun t ht => hderiv gInf pInf t (hdomInf t ht) (hsourceInf ht)
-  have hstay := eventually_mapsTo_chart_of_coordinate_ODE e hab gamma gammaInf
+  have hstay := eventually_mapsTo_chart_of_coordinate_integralCurve e hab gamma gammaInf
     (fun i => metricSpray (coeff (g i))) (metricSpray (coeff gInf)) hcontinuous
     hsourceInf hstageODE hlimitODE hfield hfieldConv hinit
-  refine ⟨?_, tendstoUniformlyOn_chart_of_coordinate_ODE e hab gamma gammaInf
+  refine ⟨?_, tendstoUniformlyOn_chart_of_coordinate_integralCurve e hab gamma gammaInf
     (fun i => metricSpray (coeff (g i))) (metricSpray (coeff gInf)) hcontinuous
       hsourceInf hstageODE hlimitODE hfield hfieldConv hinit⟩
   filter_upwards [hstay] with i hi t ht

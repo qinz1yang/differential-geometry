@@ -31,10 +31,10 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance ballCharts_ASML1bG : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+local instance BallNeckGerm.ballCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-local instance ballSmooth_ASML1bG : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
+local instance BallNeckGerm.ballSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
 theorem isSmoothEmbedding_cellVal : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞

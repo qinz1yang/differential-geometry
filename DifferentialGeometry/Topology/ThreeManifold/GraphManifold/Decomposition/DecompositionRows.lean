@@ -82,8 +82,8 @@ theorem rowsOfDecompositionGeometry_link (A : SmoothDecompositionGeometry W E) (
       circle_region := D.region_circleBundleOfCut H.rows.circleFacts }
   regions :=
     { regionM1_eq := rfl
-      regionM2_eq := H.rows.regionM2_eq
-      regionM3_eq := H.rows.regionM3_eq
+      regionM2_eq := H.rows.slimExcisedRegion_eq
+      regionM3_eq := H.rows.edgeExcisedRegion_eq
       region_M3 := region_eq_M₃ H }
 
 theorem rows_of_smooth_stage_geometry74 (A : SmoothDecompositionGeometry W E) (D : CutChoice A)

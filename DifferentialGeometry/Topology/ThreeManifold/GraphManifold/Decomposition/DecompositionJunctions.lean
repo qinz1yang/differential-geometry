@@ -59,14 +59,14 @@ variable {A : SmoothDecompositionGeometry W E} {D : CutChoice A} (R : CutRows A 
 theorem edgePiece_eq : R.edge.edgePiece = D.edgeSet :=
   D.edgePiece_edgeBundleOfCut R.edgeFacts
 
-theorem regionM2_eq : slimExcisedRegion R.slimPieces = D.M₂ := by
+theorem slimExcisedRegion_eq : slimExcisedRegion R.slimPieces = D.M₂ := by
   change zeroCuspComplement A.zero A.cusp \ Topology.relInterior (zeroCuspComplement A.zero A.cusp) R.slimPieces.union = _
   rw [R.slim.union_eq]
   rfl
 
-theorem regionM3_eq : edgeExcisedRegion R.slimPieces R.edge = D.M₃ := by
+theorem edgeExcisedRegion_eq : edgeExcisedRegion R.slimPieces R.edge = D.M₃ := by
   change slimExcisedRegion R.slimPieces \ Topology.relInterior (slimExcisedRegion R.slimPieces) R.edge.edgePiece = _
-  rw [R.regionM2_eq, R.edgePiece_eq]
+  rw [R.slimExcisedRegion_eq, R.edgePiece_eq]
   rfl
 
 end CutRows
@@ -216,15 +216,15 @@ def junctions_of_decomposition74 (A : SmoothDecompositionGeometry W E) (D : CutC
     exact H.rims.edge_region
   local_faces := H.rims.local_faces
   region_eq := by
-    rw [H.rows.regionM3_eq, region_eq_M₃ H]
+    rw [H.rows.edgeExcisedRegion_eq, region_eq_M₃ H]
   frontier_slimExcisedRegion_eq_residualBoundary := by
-    rw [H.rows.regionM2_eq]
+    rw [H.rows.slimExcisedRegion_eq]
     exact H.faces.frontier_M2
   region_boundary := by
     rw [region_eq_M₃ H]
     exact H.faces.region_boundary
   slim_union_inter_slimExcisedRegion_eq_iUnion_endSet := by
-    rw [H.rows.slim.union_eq, H.rows.regionM2_eq]
+    rw [H.rows.slim.union_eq, H.rows.slimExcisedRegion_eq]
     exact H.faces.slim_M2
   shared_removed := fun σ => by
     rw [H.rows.slim.union_eq]

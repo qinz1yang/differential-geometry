@@ -16,11 +16,11 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusBall DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-local instance carrierCharts_RimsSTR : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
+local instance Rims.carrierCharts : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
   exact inferInstance
 
-local instance carrierSmooth_RimsSTR : IsManifold (𝓡∂ 3) ∞ Wc.Carrier := by
+local instance Rims.carrierSmooth : IsManifold (𝓡∂ 3) ∞ Wc.Carrier := by
   change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
   exact inferInstance
 

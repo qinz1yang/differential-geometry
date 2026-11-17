@@ -130,10 +130,10 @@ theorem finite_geodesicFlow_chart_confinement {r : ℕ∞} (hr : 1 ≤ r)
       hco (hconv q.proj) hC (hCe.trans heTarget)
   have hstageODE := fun i t ht hs => hderiv (h i) (p i) t (hdom i t ht) hs
   have hlimitODE := fun t ht => hderiv g pInf t (hdomInf t ht) (hsourceInf ht)
-  have hstay := eventually_mapsTo_chart_of_coordinate_ODE e hab gamma gammaInf
+  have hstay := eventually_mapsTo_chart_of_coordinate_integralCurve e hab gamma gammaInf
     (fun i => metricSpray (chartCoeff (h i) q.proj)) (metricSpray (chartCoeff g q.proj))
     hcontinuous hsourceInf hstageODE hlimitODE hfield hfieldConv hinit
-  refine ⟨?_, tendstoUniformlyOn_chart_of_coordinate_ODE e hab gamma gammaInf
+  refine ⟨?_, tendstoUniformlyOn_chart_of_coordinate_integralCurve e hab gamma gammaInf
     (fun i => metricSpray (chartCoeff (h i) q.proj)) (metricSpray (chartCoeff g q.proj))
     hcontinuous hsourceInf hstageODE hlimitODE hfield hfieldConv hinit⟩
   filter_upwards [hstay] with i hi t ht

@@ -28,7 +28,7 @@ variable (Rw : Rows W E)
 def rowBoundary (a : Rw.slim.RowIndex) : Set W.Carrier :=
   (Rw.rowPiece a).map '' (𝓡∂ 3).boundary (Rw.rowPiece a).Piece
 
-theorem regionM2_subset : slimExcisedRegion Rw.slim ⊆ Rw.circle.region ∪ Rw.edge.edgePiece := by
+theorem slimExcisedRegion_subset_region_union_edgePiece : slimExcisedRegion Rw.slim ⊆ Rw.circle.region ∪ Rw.edge.edgePiece := by
   intro x hx
   by_cases h : x ∈ Topology.relInterior (slimExcisedRegion Rw.slim) Rw.edge.edgePiece
   · right
@@ -38,7 +38,7 @@ theorem regionM2_subset : slimExcisedRegion Rw.slim ⊆ Rw.circle.region ∪ Rw.
     rw [← Rw.junctions.region_eq]
     exact ⟨hx, h⟩
 
-theorem newEndSet_subset_regionM2 (e : Rw.slim.NewEnd) :
+theorem endSet_subset_slimExcisedRegion (e : Rw.slim.NewEnd) :
     Rw.slim.endSet e.1 ⊆ slimExcisedRegion Rw.slim := by
   intro x hx
   have h : x ∈ ⋃ e : Rw.slim.NewEnd, Rw.slim.endSet e.1 := mem_iUnion.2 ⟨e, hx⟩
@@ -54,7 +54,7 @@ theorem newEnd_disjoint_residualNeighbour (e : Rw.slim.NewEnd)
   have hGG : G ≠ G' := Sum.inr_ne_inl
   have hxe' : x ∈ Rw.slim.residualSet G := hxe
   have hxF' : x ∈ Rw.slim.residualSet G' := hxF
-  rcases Rw.regionM2_subset (Rw.newEndSet_subset_regionM2 e hxe) with hR | hP
+  rcases Rw.slimExcisedRegion_subset_region_union_edgePiece (Rw.endSet_subset_slimExcisedRegion e hxe) with hR | hP
   · exact hGG (Rw.residualFace_eq_of_mem_region hR hxe' hxF')
   · have h1 : x ∈ Rw.edge.edgePiece ∩ Rw.slim.residualSet G := ⟨hP, hxe'⟩
     have h2 : x ∈ Rw.edge.edgePiece ∩ Rw.slim.residualSet G' := ⟨hP, hxF'⟩

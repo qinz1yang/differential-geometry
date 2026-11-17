@@ -30,13 +30,13 @@ theorem exists_lift_of_bijective (u₀ : C(loopCircle, Circle)) (hb : Function.B
       simp only [affineCircleMap_coe, AddCircle.coe_neg]
     rw [← hρ, h1, coe_mk_eq_exp]
 
-def sphereCircle_CPP2 : sphere (0 : Plane) 1 ≃ₜ Circle :=
+def sphereCircleHomeomorph : sphere (0 : Plane) 1 ≃ₜ Circle :=
   (planeHomeo.subtype (p := fun z : ℂ => z ∈ sphere (0 : ℂ) 1)
     (q := fun z : Plane => z ∈ sphere (0 : Plane) 1) fun z => by
       rw [mem_sphere_zero_iff_norm, mem_sphere_zero_iff_norm, planeHomeo_norm]).symm
 
-theorem sphereCircle_coe (z : sphere (0 : Plane) 1) :
-    ((sphereCircle_CPP2 z : Circle) : ℂ) = planeHomeo.symm (z : Plane) := rfl
+theorem sphereCircleHomeomorph_coe (z : sphere (0 : Plane) 1) :
+    ((sphereCircleHomeomorph z : Circle) : ℂ) = planeHomeo.symm (z : Plane) := rfl
 
 theorem degree_zero_of_outside (Ω : loopCircle → Plane) (hΩc : Continuous Ω)
     (hinj : Function.Injective Ω) (hne : ∀ θ, Ω θ ≠ 0)
@@ -46,7 +46,7 @@ theorem degree_zero_of_outside (Ω : loopCircle → Plane) (hΩc : Continuous Ω
       Circle.exp (2 * Real.pi * F t))
     (hshift : ∀ t, F (t + 1) = F t + n) : n = 0 := by
   let φ : loopCircle ≃ₜ Circle := AddCircle.homeomorphCircle (one_ne_zero : (1 : ℝ) ≠ 0)
-  let sph : loopCircle ≃ₜ sphere (0 : Plane) 1 := φ.trans sphereCircle_CPP2.symm
+  let sph : loopCircle ≃ₜ sphere (0 : Plane) 1 := φ.trans sphereCircleHomeomorph.symm
   have hΩemb : Topology.IsEmbedding Ω := (hΩc.isClosedEmbedding hinj).isEmbedding
   have hemb : Topology.IsEmbedding (fun z : sphere (0 : Plane) 1 => Ω (sph.symm z)) := by
     refine (Continuous.isClosedEmbedding (hΩc.comp sph.symm.continuous) ?_).isEmbedding

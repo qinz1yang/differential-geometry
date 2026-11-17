@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
 
 open DifferentialGeometry.Analysis.ODE.GeodesicLimits
 
-theorem eventually_mapsTo_chart_of_coordinate_ODE
+theorem eventually_mapsTo_chart_of_coordinate_integralCurve
     {X E : Type*} [TopologicalSpace X] [T2Space X]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     (e : OpenPartialHomeomorph X E) {a b : ℝ} (hab : a ≤ b)
@@ -120,7 +120,7 @@ theorem eventually_mapsTo_chart_of_coordinate_ODE
     exact hfront.2 (hOInt hinside)
   exact fun t ht => hKsource (hstay ht)
 
-theorem tendstoUniformlyOn_chart_of_coordinate_ODE
+theorem tendstoUniformlyOn_chart_of_coordinate_integralCurve
     {X E : Type*} [TopologicalSpace X] [T2Space X]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     (e : OpenPartialHomeomorph X E) {a b : ℝ} (hab : a ≤ b)
@@ -138,7 +138,7 @@ theorem tendstoUniformlyOn_chart_of_coordinate_ODE
     (hinit : Tendsto (fun i => gamma i a) atTop (𝓝 (gammaInf a))) :
     TendstoUniformlyOn (fun i => e ∘ gamma i) (e ∘ gammaInf) atTop (Icc a b) := by
   classical
-  have hstay := eventually_mapsTo_chart_of_coordinate_ODE e hab gamma gammaInf v vInf
+  have hstay := eventually_mapsTo_chart_of_coordinate_integralCurve e hab gamma gammaInf v vInf
     hcontinuous hsourceInf hderiv hderivInf hfield hconv hinit
   let good (i : ℕ) := MapsTo (gamma i) (Icc a b) e.source
   let z (i : ℕ) := if good i then e ∘ gamma i else e ∘ gammaInf
@@ -186,7 +186,7 @@ theorem real_constant_chart_trajectories_converge {a b : ℝ} (hab : a ≤ b) :
   let e := OpenPartialHomeomorph.refl ℝ
   change TendstoUniformlyOn (fun i : ℕ => e ∘ (fun _time => 1 / (i + 1 : ℝ)))
     (e ∘ (fun _time => 0)) atTop (Icc a b)
-  apply tendstoUniformlyOn_chart_of_coordinate_ODE e hab
+  apply tendstoUniformlyOn_chart_of_coordinate_integralCurve e hab
     (fun i : ℕ => fun _time => 1 / (i + 1 : ℝ)) (fun _time => 0)
     (fun _i : ℕ => fun _x : ℝ => 0) (fun _x : ℝ => 0)
   · exact fun _i => continuousOn_const
