@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.ODE.Gronwall.Backward
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileHypotheses
 
 @[expose] public section
@@ -16,112 +17,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem backward_doubling {f : ℝ → ℝ} {c b M C : ℝ} (hC : 0 < C) (hM : 0 < M)
-    (hcont : ContinuousOn f (Icc c b))
-    (hdiff : ∀ t ∈ Ioc c b, DifferentiableWithinAt ℝ f (Iic t) t)
-    (hP2 : ∀ t ∈ Ioc c b, M < f t → |derivWithin f (Iic t) t| ≤ C * f t ^ 2)
-    (hb : f b ≤ M) (hwin : b - c ≤ (12 * C * M)⁻¹) :
-    ∀ t ∈ Icc c b, f t ≤ 2 * M := by
-  set β : ℝ := 2 / (3 * M) with hβ
-  let h : ℝ → ℝ := fun σ => f (b - σ)
-  let h' : ℝ → ℝ := fun σ => -derivWithin f (Iic (b - σ)) (b - σ)
-  let den : ℝ → ℝ := fun σ => β - 2 * C * σ
-  let B : ℝ → ℝ := fun σ => (den σ)⁻¹
-  let B' : ℝ → ℝ := fun σ => 2 * C / den σ ^ 2
-  have hwin' : (b - c) * (12 * C * M) ≤ 1 := by
-    have hpos : 0 < 12 * C * M := by positivity
-    calc (b - c) * (12 * C * M) ≤ (12 * C * M)⁻¹ * (12 * C * M) :=
-          mul_le_mul_of_nonneg_right hwin hpos.le
-      _ = 1 := inv_mul_cancel₀ hpos.ne'
-  have hden : ∀ σ, 0 ≤ σ → σ ≤ b - c → 1 / (2 * M) ≤ den σ := by
-    intro σ hσ0 hσ
-    have h1 : σ * (12 * C * M) ≤ 1 :=
-      le_trans (mul_le_mul_of_nonneg_right hσ (by positivity)) hwin'
-    have h2 : 2 * C * σ ≤ 1 / (6 * M) := by
-      rw [le_div_iff₀ (by positivity)]; nlinarith
-    have h3 : β = 1 / (2 * M) + 1 / (6 * M) := by
-      rw [hβ]; field_simp; ring
-    change 1 / (2 * M) ≤ β - 2 * C * σ
-    linarith
-  have hdenpos : ∀ σ, 0 ≤ σ → σ ≤ b - c → 0 < den σ := fun σ h0 h1 =>
-    lt_of_lt_of_le (by positivity) (hden σ h0 h1)
-  have hB_le : ∀ σ, 0 ≤ σ → σ ≤ b - c → B σ ≤ 2 * M := by
-    intro σ h0 h1
-    have hd := hden σ h0 h1
-    have hp : 0 < 1 / (2 * M) := by positivity
-    calc B σ = (den σ)⁻¹ := rfl
-      _ ≤ (1 / (2 * M))⁻¹ := inv_anti₀ hp hd
-      _ = 2 * M := by rw [one_div, inv_inv]
-  have hB_ge : ∀ σ, 0 ≤ σ → σ ≤ b - c → 3 * M / 2 ≤ B σ := by
-    intro σ h0 h1
-    have hd := hdenpos σ h0 h1
-    have hle : den σ ≤ β := by
-      change β - 2 * C * σ ≤ β
-      nlinarith
-    calc 3 * M / 2 = β⁻¹ := by rw [hβ]; field_simp
-      _ ≤ (den σ)⁻¹ := inv_anti₀ hd hle
-  have hh' : ∀ σ ∈ Ico (0 : ℝ) (b - c), HasDerivWithinAt h (h' σ) (Ici σ) σ := by
-    intro σ hσ
-    have ht : b - σ ∈ Ioc c b := ⟨by linarith [hσ.2], by linarith [hσ.1]⟩
-    have hf := (hdiff (b - σ) ht).hasDerivWithinAt
-    have hlin : HasDerivWithinAt (fun σ : ℝ => b - σ) (-1) (Ici σ) σ :=
-      ((hasDerivAt_id σ).const_sub b).hasDerivWithinAt
-    have hmaps : MapsTo (fun σ : ℝ => b - σ) (Ici σ) (Iic (b - σ)) := by
-      intro x hx; simp only [mem_Ici] at hx; simp only [mem_Iic]; linarith
-    have hcomp := hf.comp σ hlin hmaps
-    have heq : derivWithin f (Iic (b - σ)) (b - σ) * (-1) = h' σ := by
-      simp only [h', mul_neg, mul_one]
-    rw [heq] at hcomp
-    exact hcomp
-  have hhc : ContinuousOn h (Icc 0 (b - c)) := by
-    have hmaps : MapsTo (fun σ : ℝ => b - σ) (Icc 0 (b - c)) (Icc c b) := by
-      intro x hx; exact ⟨by linarith [hx.2], by linarith [hx.1]⟩
-    exact hcont.comp (continuousOn_const.sub continuousOn_id) hmaps
-  have hBc : ContinuousOn B (Icc 0 (b - c)) := by
-    refine ContinuousOn.inv₀ (continuousOn_const.sub (continuousOn_const.mul continuousOn_id))
-      ?_
-    intro σ hσ; exact (hdenpos σ hσ.1 hσ.2).ne'
-  have hB' : ∀ σ ∈ Ico (0 : ℝ) (b - c), HasDerivWithinAt B (B' σ) (Ici σ) σ := by
-    intro σ hσ
-    have hd : HasDerivAt den (-(2 * C)) σ := by
-      have := ((hasDerivAt_id σ).const_mul (2 * C)).const_sub β
-      simpa [den, mul_one] using this
-    have hinv := hd.inv (hdenpos σ hσ.1 hσ.2.le).ne'
-    have heq : -(-(2 * C)) / den σ ^ 2 = B' σ := by simp only [neg_neg, B']
-    rw [heq] at hinv
-    exact hinv.hasDerivWithinAt
-  intro t0 ht0
-  have hbc : 0 ≤ b - c := by linarith [ht0.1, ht0.2]
-  have ha : h 0 ≤ B 0 := by
-    have h0 := hB_ge 0 le_rfl hbc
-    change f (b - 0) ≤ B 0
-    rw [sub_zero]
-    linarith
-  have bound : ∀ σ ∈ Ico (0 : ℝ) (b - c), h σ = B σ → h' σ < B' σ := by
-    intro σ hσ heq
-    have ht : b - σ ∈ Ioc c b := ⟨by linarith [hσ.2], by linarith [hσ.1]⟩
-    have hge := hB_ge σ hσ.1 hσ.2.le
-    have hd := hdenpos σ hσ.1 hσ.2.le
-    have hfM : M < f (b - σ) := by
-      change f (b - σ) = B σ at heq
-      rw [heq]; linarith
-    have hd2 := hP2 (b - σ) ht hfM
-    have hfB : f (b - σ) = (den σ)⁻¹ := heq
-    rw [hfB] at hd2
-    have hneg : h' σ ≤ |derivWithin f (Iic (b - σ)) (b - σ)| := by
-      simp only [h']; exact neg_le_abs _
-    have hsq : C * ((den σ)⁻¹) ^ 2 < B' σ := by
-      simp only [B', inv_pow, div_eq_mul_inv]
-      have : 0 < (den σ ^ 2)⁻¹ := by positivity
-      nlinarith
-    linarith
-  have hcmp := image_le_of_deriv_right_lt_deriv_boundary' hhc hh' ha hBc hB' bound
-  have hσ : b - t0 ∈ Icc (0 : ℝ) (b - c) := ⟨by linarith [ht0.2], by linarith [ht0.1]⟩
-  have h1 := hcmp hσ
-  have h2 := hB_le (b - t0) hσ.1 hσ.2
-  have : h (b - t0) = f t0 := by simp only [h, sub_sub_cancel]
-  linarith
-
 theorem incoming_scalar_backward_doubling {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) (y : P.Carrier) {θ : ℝ → ℝ} {C : ℝ≥0}
     (hP2 : ∀ t ∈ Ioo a s, θ t < G.flow.scalar t y →
@@ -133,7 +28,7 @@ theorem incoming_scalar_backward_doubling {P : OrientedThreeStage.{u}} {a s : �
       (scalarEvolutionRate (G.flow.base.metric t) y) t := fun t ht =>
     G.hasDerivAt_scalar_scalarEvolutionRate (hcb ht) y
   have hC1 : (0 : ℝ) < (C : ℝ) + 1 := by positivity
-  refine backward_doubling hC1 hM ?_ ?_ ?_ hb hwin
+  refine DifferentialGeometry.Analysis.backward_doubling_of_quadratic_ode hC1 hM ?_ ?_ ?_ hb hwin
   · exact fun t ht => (hder t ht).continuousAt.continuousWithinAt
   · exact fun t ht => (hder t (Ioc_subset_Icc_self ht)).differentiableAt.differentiableWithinAt
   · intro t ht hMt

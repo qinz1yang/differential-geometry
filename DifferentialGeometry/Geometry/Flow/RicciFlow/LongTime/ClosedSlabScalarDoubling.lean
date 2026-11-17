@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.ODE.Gronwall.Backward
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBackwardDoubling
 
 @[expose] public section
@@ -25,7 +26,7 @@ theorem closed_scalar_backward_doubling {P : OrientedThreeStage.{u}} {a s : ℝ}
     exact DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.differentiableAt_scalar_time
       G.equation (hcb ht) y
   have hC1 : (0 : ℝ) < (C : ℝ) + 1 := by positivity
-  refine backward_doubling hC1 hM ?_ ?_ ?_ hb hwin
+  refine DifferentialGeometry.Analysis.backward_doubling_of_quadratic_ode hC1 hM ?_ ?_ ?_ hb hwin
   · exact fun t ht => (hder t ht).continuousAt.continuousWithinAt
   · exact fun t ht => (hder t (Ioc_subset_Icc_self ht)).differentiableWithinAt
   · intro t ht hMt

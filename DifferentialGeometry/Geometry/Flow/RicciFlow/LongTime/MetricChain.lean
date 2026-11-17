@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.Inequalities.Elementary
+public import DifferentialGeometry.Analysis.ODE.Gronwall.Backward
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GronwallStage
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurvivorFlowIdent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TrackedRestrict
@@ -35,26 +37,6 @@ theorem pushInner_self (K : ObservedHistory.{u}) (j : Fin (K.eventCount + 1)) (h
     funext x
     exact K.backwardSurvivorMap_last j j hle x
   rw [he, mfderiv_subtype_val_apply]
-
-theorem chain_combine {x1 x2 x3 t b s η : ℝ} (ht : 0 < t) (htb : t ≤ b) (hbs : b ≤ s)
-    (h1 : x1 / t ≤ (b / t) ^ η * (x2 / b) ∧ x2 / b ≤ (b / t) ^ η * (x1 / t))
-    (h2 : x2 / b ≤ (s / b) ^ η * (x3 / s) ∧ x3 / s ≤ (s / b) ^ η * (x2 / b)) :
-    x1 / t ≤ (s / t) ^ η * (x3 / s) ∧ x3 / s ≤ (s / t) ^ η * (x1 / t) := by
-  have hb : 0 < b := ht.trans_le htb
-  have hs : 0 < s := hb.trans_le hbs
-  have hA : 0 ≤ (b / t) ^ η := (Real.rpow_pos_of_pos (div_pos hb ht) _).le
-  have hB : 0 ≤ (s / b) ^ η := (Real.rpow_pos_of_pos (div_pos hs hb) _).le
-  have hAB : (b / t) ^ η * (s / b) ^ η = (s / t) ^ η := by
-    rw [← Real.mul_rpow (div_pos hb ht).le (div_pos hs hb).le]
-    congr 1
-    field_simp
-  constructor
-  · calc x1 / t ≤ (b / t) ^ η * (x2 / b) := h1.1
-      _ ≤ (b / t) ^ η * ((s / b) ^ η * (x3 / s)) := mul_le_mul_of_nonneg_left h2.1 hA
-      _ = (s / t) ^ η * (x3 / s) := by rw [← hAB]; ring
-  · calc x3 / s ≤ (s / b) ^ η * (x2 / b) := h2.2
-      _ ≤ (s / b) ^ η * ((b / t) ^ η * (x1 / t)) := mul_le_mul_of_nonneg_left h1.2 hB
-      _ = (s / t) ^ η * (x1 / t) := by rw [← hAB]; ring
 
 theorem Icc_subset_stageDomain (K : ObservedHistory.{u}) (j : Fin (K.eventCount + 1)) {s : ℝ}
     (hs : s ∈ K.stageDomain j) : Icc (K.time j) s ⊆ K.stageDomain j := by
@@ -92,7 +74,7 @@ theorem metric_chain (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X 
           (s / a) ^ η * ((K.stageMetric last a).inner y.val V V / a) := by
     intro a ha hTa has hta
     have hsub : Icc (K.time last) s ⊆ K.stageDomain last := Icc_subset_stageDomain K last hsdom
-    refine gronwall_variation_open (rv := fun ρ => ricciTensor (K.stageMetric last ρ) y.val V V)
+    refine DifferentialGeometry.Analysis.gronwall_variation_open (rv := fun ρ => ricciTensor (K.stageMetric last ρ) y.val V V)
       ha has ((stage_inner_ricci_continuousOn K last y.val V).2.mono
         (fun ρ hρ => hsub ⟨hTa.trans hρ.1, hρ.2⟩)) (fun ρ hρ => ?_) (fun ρ hρ => ?_)
     · exact stage_inner_hasDerivAt K last y.val V
@@ -126,7 +108,7 @@ theorem metric_chain (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X 
         SmoothRiemannianMetric.restrictOpen_inner, K.stageMetric_initial]
     have p1 : (G t).inner y V V / t ≤ (K.time last / t) ^ η * ((G (K.time last)).inner y V V / K.time last) ∧
         (G (K.time last)).inner y V V / K.time last ≤ (K.time last / t) ^ η * ((G t).inner y V V / t) := by
-      refine gronwall_variation_open (gv := fun ρ => (G ρ).inner y V V)
+      refine DifferentialGeometry.Analysis.gronwall_variation_open (gv := fun ρ => (G ρ).inner y V V)
         (rv := fun ρ => ricciTensor (G ρ) y V V) ht0 hTt
         ((hsol.smoothMetric.coeff_cont y V V).mono (fun ρ hρ => ⟨hj0t.trans hρ.1, hρ.2⟩))
         (fun ρ hρ => ?_) (fun ρ hρ => ?_)
@@ -147,6 +129,6 @@ theorem metric_chain (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X 
         exact hD
     rw [hx1, hx2] at p1
     have hTpos : 0 < K.time last := ht0.trans_le hTt
-    exact chain_combine ht0 hTt hTs p1 (piece2 (K.time last) hTpos le_rfl hTs hTt)
+    exact DifferentialGeometry.Analysis.chain_combine ht0 hTt hTs p1 (piece2 (K.time last) hTpos le_rfl hTs hTt)
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildComparisonFrontierReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalRegionConvexity
+public import DifferentialGeometry.Geometry.Metric.CurveVariation.Basic
+public import DifferentialGeometry.Geometry.Metric.Distance.RestrictOpen
 
 @[expose] public section
 
@@ -141,7 +143,7 @@ theorem localRegionLengthComparison_of_regionEDistComparison
   obtain ⟨U, hU, hUsub, hU'⟩ := hlocal c s hs x hx
   refine ⟨U, hU, hUsub, ?_⟩
   intro a b γ hab hγ hγU hlen
-  refine riemannianCurveLength_comp_le_of_mapsTo
+  refine DifferentialGeometry.Geometry.riemannianCurveVariation_comp_le_of_mapsTo
     (((H.event i).incoming.flow.base.metric s).restrictOpen (regionOfComponent G c))
     ((H.stage i.succ).componentMetric (H.event i).outputMetric c)
     (fun u : ↥(regionOfComponent G c) => (Kc c).canonicalWholeParentMap ⟨u.1, u.2.1⟩)

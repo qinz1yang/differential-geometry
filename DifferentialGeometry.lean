@@ -3135,6 +3135,7 @@ public import DifferentialGeometry.Analysis.Order.MonotoneBound
 public import DifferentialGeometry.Analysis.Order.SSup
 public import DifferentialGeometry.Analysis.Order.SmallConstants
 public import DifferentialGeometry.Analysis.Order.StableLevel
+public import DifferentialGeometry.Analysis.Order.WithTop
 public import DifferentialGeometry.Analysis.Order.WithTopENat
 public import DifferentialGeometry.Analysis.PDE.Quasilinear.Linearization
 public import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.MaximalRegularity

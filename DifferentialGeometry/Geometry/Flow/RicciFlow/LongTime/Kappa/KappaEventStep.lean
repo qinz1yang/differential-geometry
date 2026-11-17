@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Act
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleBirthStagePropagationPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.IncomingStageWeightedRestart
 public import DifferentialGeometry.Analysis.Real.SquareDensity
+public import DifferentialGeometry.Analysis.Calculus.Inequalities.Elementary
+public import DifferentialGeometry.Analysis.Order.WithTop
 
 @[expose] public section
 
@@ -129,18 +131,6 @@ theorem clock_exponent_le {C r k : ℝ} (hC : 0 ≤ C) (hr : 0 < r) (hk : 0 ≤ 
       mul_le_mul_of_nonneg_left hkr (by norm_num : (0 : ℝ) ≤ 32)
   linarith
 
-theorem sq_le_half_of_le {c r : ℝ} (hc0 : 0 ≤ c) (hc : c ≤ r / Real.sqrt 2) :
-    c ^ 2 ≤ r ^ 2 / 2 := by
-  have h := pow_le_pow_left₀ hc0 hc 2
-  rwa [div_pow, Real.sq_sqrt (by norm_num)] at h
-
-theorem le_coe_of_untopD_le {M : WithTop ℝ} {u : ℝ} (hM : M ≠ ⊤) (h : M.untopD 0 ≤ u) :
-    M ≤ (u : WithTop ℝ) := by
-  obtain ⟨m, hm⟩ := WithTop.ne_top_iff_exists.mp hM
-  rw [← hm] at h ⊢
-  rw [WithTop.untopD_coe] at h
-  exact WithTop.coe_le_coe.mpr h
-
 theorem exists_entry_clock (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     (i : Fin H.eventCount) {k : ℝ} (hk : 0 < k) (hevent : t.val - k ^ 2 = H.time i.succ) :
     ∃ a : ℝ, 0 < a ∧ a < k ∧ t.val - a ^ 2 < H.stageEndTime i.succ := by
@@ -195,12 +185,12 @@ theorem tracedMin_le_of_stageStart {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hDP := ObservedHistory.distinct_pole_initial_minimum_receives_pole_stage_continuation
     (windowBarrierA₀ P g) parameters.recenterConstant 0 hspec.1 request hSupport H
     parameters records le_rfl hinit.1 hinit.2 t p x r A hr hA hT hseed aSeed hSeedTime
-    hSeedClock seedTrace ϱ₀ c hc0 (sq_le_half_of_le hc0.le hc) hage htest hdist
+    hSeedClock seedTrace ϱ₀ c hc0 (DifferentialGeometry.Analysis.sq_le_half_of_le hc0.le hc) hage htest hdist
   intro w hw
   have h1 := hDP.1 w hw
   dsimp only at h1
   obtain ⟨hne, -, hle⟩ := h1
-  exact le_coe_of_untopD_le hne hle
+  exact DifferentialGeometry.Analysis.le_coe_of_untopD_le hne hle
 
 theorem tracedMin_le_of_birth {P : OrientedThreeStage.{u}} {g : P.Metric}
     (Cderiv : ℝ≥0) (H : ObservedHistory.{u}) (identification : InitialIdentification P g H)
@@ -243,14 +233,14 @@ theorem tracedMin_le_of_birth {P : OrientedThreeStage.{u}} {g : P.Metric}
     (kappaEventRequest P g parameters.recenterConstant Cderiv) hRequest hWindow hSupport
     H parameters records (le_max_left _ _) hinit.1 hinit.2 t p x r A hr hA hT hseed hdist
     aSeed hSeedTime hSeedClock seedTrace i hactive hbirth c (nodeA i) (nodeE i) (nodeR i)
-    (nodeQ i) (nodeRho i) hc0 (sq_le_half_of_le hc0.le hc) hage hE hR hQ hRho
+    (nodeQ i) (nodeRho i) hc0 (DifferentialGeometry.Analysis.sq_le_half_of_le hc0.le hc) hage hE hR hQ hRho
     (hc.trans hEge) hRle hball hfit hdelta hneck S hDcap hncap hεcap hcan hscale
   obtain ⟨_hfS, hB1⟩ := hB
   intro w hw
   have h1 := hB1.1 w hw
   dsimp only at h1
   obtain ⟨hne, -, hle⟩ := h1
-  exact le_coe_of_untopD_le hne hle
+  exact DifferentialGeometry.Analysis.le_coe_of_untopD_le hne hle
 
 theorem tracedMin_le_of_eventStep {P : OrientedThreeStage.{u}} {g : P.Metric}
     (Cderiv : ℝ≥0) (H : ObservedHistory.{u}) (identification : InitialIdentification P g H)
@@ -283,7 +273,7 @@ theorem tracedMin_le_of_eventStep {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hspec := windowBarrierA₀_spec P g
   have hinit := hspec.2.1 H identification
   have hC : 0 ≤ cutoffBarrierConst A := cutoffBarrierConst_nonneg (by linarith)
-  have hc2 : c ^ 2 ≤ r ^ 2 / 2 := sq_le_half_of_le (hk.le.trans hkc) hc
+  have hc2 : c ^ 2 ≤ r ^ 2 / 2 := DifferentialGeometry.Analysis.sq_le_half_of_le (hk.le.trans hkc) hc
   have hk2 : k ^ 2 ≤ r ^ 2 / 2 := (pow_le_pow_left₀ hk.le hkc 2).trans hc2
   obtain ⟨a, ha, hak, hentry⟩ := exists_entry_clock H t i hk hevent
   have hbudget : 2 * r * k * Real.exp (cutoffBarrierConst A * k ^ 2 / r ^ 2 + 32 * k / r) ≤
@@ -379,6 +369,6 @@ theorem tracedMin_le_of_eventStep {P : OrientedThreeStage.{u}} {g : P.Metric}
         fun b => ⟨Dcap', εcap', ncap', S' b, hD', hn', hε', hcan' b, hscale' b⟩⟩)
     (fun j hij hj => (hnode j hj (hwinOf j hij)).2.2.2.2.2.2.2.2.2.2.2.2) hNormalized
   intro w hw
-  exact le_coe_of_untopD_le (hR'.1 w hw).1 (hR'.2.2 w hw).2
+  exact DifferentialGeometry.Analysis.le_coe_of_untopD_le (hR'.1 w hw).1 (hR'.2.2 w hw).2
 
 end DifferentialGeometry.RicciFlow.LongTime

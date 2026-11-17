@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 public import DifferentialGeometry.Geometry.Metric.CurveVariation.Basic
+public import DifferentialGeometry.Geometry.Metric.CurveVariation.WeakLength
 
 @[expose] public section
 
@@ -137,5 +138,20 @@ theorem riemannianCurveVariation_scaleMetric (c : ℝ) (hc : 0 < c)
     simp
   · exact le_riemannianCurveVariation_of_quad g (scaleMetric (I := I) c hc g) hc
       (fun x v => by simp) γ a b
+
+namespace Metric.CurveVariation
+
+theorem curveLengthComparison_scaleMetric
+    (g : SmoothRiemannianMetric I M) {ell : ℝ} (hell : 1 ≤ ell) (γ : ℝ → M) (a b : ℝ) :
+    Geometry.Metric.CurveVariation.riemannianCurveLength (scaleMetric (I := I) (ell ^ 2)
+        (pow_pos (lt_of_lt_of_le zero_lt_one hell) 2) g) γ a b ≤
+      ENNReal.ofReal ell * Geometry.Metric.CurveVariation.riemannianCurveLength g γ a b := by
+  change riemannianCurveVariation (scaleMetric (I := I) (ell ^ 2)
+      (pow_pos (lt_of_lt_of_le zero_lt_one hell) 2) g) γ a b ≤
+    ENNReal.ofReal ell * riemannianCurveVariation g γ a b
+  rw [DifferentialGeometry.Geometry.riemannianCurveVariation_scaleMetric (ell ^ 2)
+    (pow_pos (lt_of_lt_of_le zero_lt_one hell) 2) g γ a b, Real.sqrt_sq (zero_le_one.trans hell)]
+
+end Metric.CurveVariation
 
 end DifferentialGeometry.Geometry

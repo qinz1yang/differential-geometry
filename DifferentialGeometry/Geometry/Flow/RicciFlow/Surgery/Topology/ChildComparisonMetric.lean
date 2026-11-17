@@ -18,24 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem riemannianCurveLength_le_of_quad (g h : SmoothRiemannianMetric I M) {c : ℝ}
-    (hc : 0 < c) (hgh : ∀ x v, h.inner x v v ≤ c * g.inner x v v)
-    (γ : ℝ → M) (a b : ℝ) :
-    Geometry.Metric.CurveVariation.riemannianCurveLength h γ a b ≤
-      ENNReal.ofReal (Real.sqrt c) * Geometry.Metric.CurveVariation.riemannianCurveLength g γ a b := by
-  exact DifferentialGeometry.Geometry.riemannianCurveVariation_le_of_quad g h hc hgh γ a b
-theorem le_riemannianCurveLength_of_quad (g h : SmoothRiemannianMetric I M) {c : ℝ}
-    (hc : 0 < c) (hl : ∀ x v, c * g.inner x v v ≤ h.inner x v v)
-    (γ : ℝ → M) (a b : ℝ) :
-    ENNReal.ofReal (Real.sqrt c) * Geometry.Metric.CurveVariation.riemannianCurveLength g γ a b ≤
-      Geometry.Metric.CurveVariation.riemannianCurveLength h γ a b := by
-  exact DifferentialGeometry.Geometry.le_riemannianCurveVariation_of_quad g h hc hl γ a b
-theorem riemannianCurveLength_scaleMetric (c : ℝ) (hc : 0 < c)
-    (g : SmoothRiemannianMetric I M) (γ : ℝ → M) (a b : ℝ) :
-    Geometry.Metric.CurveVariation.riemannianCurveLength (scaleMetric (I := I) c hc g) γ a b =
-      ENNReal.ofReal (Real.sqrt c) * Geometry.Metric.CurveVariation.riemannianCurveLength g γ a b := by
-  exact DifferentialGeometry.Geometry.riemannianCurveVariation_scaleMetric c hc g γ a b
-
 namespace GeometricCutoffRecord
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}

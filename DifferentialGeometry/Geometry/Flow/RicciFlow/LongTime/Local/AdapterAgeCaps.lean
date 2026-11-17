@@ -89,8 +89,18 @@ def StaticCapWitness.rescale {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ
             riemannianEDistOf h (neck.chart y.1) (neck.chart z.1)) := by ring
     collapse_length := by
       intro γ a b hab hγ hfin
-      rw [riemannianCurveLength_scaleMetric] at hfin ⊢
-      rw [riemannianCurveLength_scaleMetric]
+      have hscale : ∀ {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
+          [IsManifold ThreeModel ∞ N] (g : SmoothRiemannianMetric ThreeModel N)
+          (hc : 0 < μ⁻¹) (γ : ℝ → N) (a b : ℝ),
+          Geometry.Metric.CurveVariation.riemannianCurveLength
+            (scaleMetric (I := ThreeModel) μ⁻¹ hc g) γ a b =
+          ENNReal.ofReal (Real.sqrt μ⁻¹) *
+            Geometry.Metric.CurveVariation.riemannianCurveLength g γ a b := by
+        intro N _ _ _ g hc γ a b
+        exact DifferentialGeometry.Geometry.riemannianCurveVariation_scaleMetric μ⁻¹
+          hc g γ a b
+      rw [hscale] at hfin ⊢
+      rw [hscale]
       have hfin' : ENNReal.ofReal (Real.sqrt μ⁻¹) *
           Geometry.Metric.CurveVariation.riemannianCurveLength h (fun t => neck.chart (γ t).1) a b ≠ ⊤ := hfin
       have hne : Geometry.Metric.CurveVariation.riemannianCurveLength h (fun t => neck.chart (γ t).1) a b ≠ ⊤ := by

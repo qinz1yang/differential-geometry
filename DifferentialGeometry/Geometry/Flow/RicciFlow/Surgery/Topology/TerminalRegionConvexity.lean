@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CollapseDegreeFrontierReduction
+public import DifferentialGeometry.Geometry.Metric.Distance.RestrictOpen
 
 @[expose] public section
 
@@ -15,31 +16,6 @@ namespace DifferentialGeometry.Geometry.Metric
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-
-theorem riemannianEDistOf_restrictOpen_le_of_subset
-    (g : SmoothRiemannianMetric I M) {U V : TopologicalSpace.Opens M} (hUV : U ≤ V)
-    (x y : U) :
-    riemannianEDistOf (g.restrictOpen V) (TopologicalSpace.Opens.inclusion hUV x)
-        (TopologicalSpace.Opens.inclusion hUV y) ≤
-      riemannianEDistOf (g.restrictOpen U) x y := by
-  rw [edistOf_iInf, edistOf_iInf]
-  refine le_iInf fun γ => le_iInf fun hγ => ?_
-  let γ' : Path (TopologicalSpace.Opens.inclusion hUV x)
-      (TopologicalSpace.Opens.inclusion hUV y) :=
-    γ.map (f := TopologicalSpace.Opens.inclusion hUV) (continuous_inclusion hUV)
-  have hγ' : CMDiff 1 γ' := by
-    change CMDiff 1 (fun t => TopologicalSpace.Opens.inclusion hUV (γ t))
-    exact (contMDiff_inclusion (I := I) hUV).comp hγ
-  refine iInf_le_of_le γ' (iInf_le_of_le hγ' ?_)
-  apply le_of_eq
-  apply lintegral_congr
-  intro t
-  have hc := mfderiv_comp t
-    ((contMDiff_inclusion (I := I) hUV).contMDiffAt.mdifferentiableAt one_ne_zero)
-    (hγ.mdifferentiableAt one_ne_zero)
-  change mfderiv% γ' t = _ at hc
-  rw [hc, mfderiv_opens_incl]
-  rfl
 
 def OpenEDistDomination (g : SmoothRiemannianMetric I M)
     (A B : TopologicalSpace.Opens M) : Prop :=

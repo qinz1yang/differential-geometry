@@ -174,6 +174,14 @@ theorem edistBall_scale
   have hatop : a ≠ (∞ : ℝ≥0∞) := ENNReal.ofReal_ne_top
   exact ENNReal.mul_lt_mul_iff_right ha0 hatop
 
+theorem edistComparison_scaleMetric
+    (g : SmoothRiemannianMetric I M) {ell : ℝ} (hell : 1 ≤ ell) (y z : M) :
+    riemannianEDistOf (scaleMetric (I := I) (ell ^ 2)
+        (pow_pos (lt_of_lt_of_le zero_lt_one hell) 2) g) y z =
+      ENNReal.ofReal ell * riemannianEDistOf g y z := by
+  rw [DifferentialGeometry.edistOf_scale (ell ^ 2)
+    (pow_pos (lt_of_lt_of_le zero_lt_one hell) 2) g y z, Real.sqrt_sq (zero_le_one.trans hell)]
+
 end DifferentialGeometry
 
 end

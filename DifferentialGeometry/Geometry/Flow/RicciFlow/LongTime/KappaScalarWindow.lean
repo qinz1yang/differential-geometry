@@ -339,11 +339,6 @@ theorem KappaScalarWindow.mono {θ₀ θ₁ : ℝ} (hθ : θ₀ ≤ θ₁) (h : 
   exact ⟨h1, fun x hx v' hv' hle => h2 x hx v' hv' (by linarith),
     fun τ hτ => h3 τ (by linarith)⟩
 
-theorem buffer_time_mono {tf s θ θ' Q : ℝ} (hQ : 0 < Q) (hθ' : θ' ≤ θ)
-    (h : tf ≤ s - θ / Q) : tf ≤ s - θ' / Q := by
-  have := div_le_div_of_nonneg_right hθ' hQ.le
-  linarith
-
 theorem window_depth_eq {R t θ : ℝ} (hR : 0 < R) : R * (t - (t - θ / R)) = θ := by
   rw [sub_sub_cancel]
   field_simp
