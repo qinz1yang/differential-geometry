@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SupportedExtension
 public import Mathlib.Data.Int.Star
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Int.Defs
@@ -56,75 +58,6 @@ open scoped Manifold ContDiff Topology
 universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-section Twist
-
-variable {E F H G M N : Type*}
-  [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
-  [TopologicalSpace H] [TopologicalSpace G]
-  {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F G}
-  [TopologicalSpace M] [ChartedSpace H M] [T2Space M]
-  [TopologicalSpace N] [ChartedSpace G N]
-
-theorem exists_chartTwist (e : PartialDiffeomorph J I N M ∞) (D : N ≃ₘ⟮J, J⟯ N) {K : Set N}
-    (hK : IsCompact K) (hKs : K ⊆ e.source) (hfix : ∀ z, z ∉ K → D z = z) :
-    ∃ Θ : M ≃ₘ⟮I, I⟯ M, (∀ z, z ∈ e.source → Θ (e z) = e (D z)) ∧
-      ∀ x, x ∉ e '' K → Θ x = x := by
-  obtain ⟨Fam, -, -, heq, -, -, hfam⟩ := e.exists_diffeomorph_family_extension (IP := 𝓘(ℝ))
-    (fun _ : ℝ => D) (D.contMDiff.comp contMDiff_snd) (D.symm.contMDiff.comp contMDiff_snd)
-    hK hKs (fun _ z hz => hfix z hz)
-  refine ⟨Fam 0, fun z hz => ?_, fun x hx => (hfam 0 x hx).1⟩
-  classical
-  rw [(heq 0 (e z)).1, OpenPartialHomeomorph.extendById]
-  change (if e z ∈ e.target then e (D (e.symm (e z))) else e z) = e (D z)
-  have h1 : e.symm.toPartialEquiv (e.toPartialEquiv z) = z := e.toPartialEquiv.left_inv hz
-  rw [ite_eq_left (e.map_source hz), h1]
-
-theorem exists_multiTwist {k : ℕ} (e : Fin k → PartialDiffeomorph J I N M ∞) {S K : Set N}
-    (hsrc : ∀ m, (e m).source = S)
-    (hdisj : Pairwise fun m m' => Disjoint (e m).target (e m').target)
-    (D : Fin k → N ≃ₘ⟮J, J⟯ N) (hK : IsCompact K) (hKS : K ⊆ S)
-    (hfix : ∀ m z, z ∉ K → D m z = z) (hS : ∀ m z, z ∈ S → D m z ∈ S) :
-    ∃ Θ : M ≃ₘ⟮I, I⟯ M, ∀ m z, z ∈ S → Θ (e m z) = e m (D m z) := by
-  classical
-  have key : ∀ l : List (Fin k), l.Nodup → ∃ Θ : M ≃ₘ⟮I, I⟯ M,
-      ∀ m z, z ∈ S → Θ (e m z) = if m ∈ l then e m (D m z) else e m z := by
-    intro l
-    induction l with
-    | nil => exact fun _ => ⟨Diffeomorph.refl I M ∞, fun m z _ => by simp⟩
-    | cons a l ih =>
-      intro hl
-      obtain ⟨Θ, hΘ⟩ := ih (List.nodup_cons.mp hl).2
-      obtain ⟨τ, hτ, hτfix⟩ := exists_chartTwist (e a) (D a) hK ((hsrc a).symm ▸ hKS) (hfix a)
-      refine ⟨τ.trans Θ, fun m z hz => ?_⟩
-      rw [Diffeomorph.coe_trans, Function.comp_apply]
-      by_cases hma : m = a
-      · subst hma
-        rw [hτ z ((hsrc m).symm ▸ hz), hΘ m _ (hS m z hz), ite_eq_right (List.nodup_cons.mp hl).1,
-          ite_eq_left List.mem_cons_self]
-      · have hne : e m z ∉ e a '' K := by
-          rintro ⟨y, hy, hya⟩
-          exact Set.disjoint_left.mp (hdisj hma) ((e m).map_source ((hsrc m).symm ▸ hz))
-            (hya ▸ (e a).map_source ((hsrc a).symm ▸ hKS hy))
-        rw [hτfix _ hne, hΘ m z hz]
-        simp only [List.mem_cons, hma, false_or]
-  obtain ⟨Θ, hΘ⟩ := key (List.finRange k) (List.nodup_finRange k)
-  exact ⟨Θ, fun m z hz => by rw [hΘ m z hz, ite_eq_left (List.mem_finRange m)]⟩
-
-omit [T2Space M] in
-theorem toPartialDiffeomorph_trans_source (D : N ≃ₘ⟮J, J⟯ N) (e : PartialDiffeomorph J I N M ∞) :
-    (D.toPartialDiffeomorph.trans e).source = D ⁻¹' e.source := by
-  rw [PartialDiffeomorph.trans_source]
-  exact Set.univ_inter _
-
-omit [T2Space M] in
-theorem toPartialDiffeomorph_trans_target (D : N ≃ₘ⟮J, J⟯ N) (e : PartialDiffeomorph J I N M ∞) :
-    (D.toPartialDiffeomorph.trans e).target = e.target := by
-  change (D.toPartialDiffeomorph.toPartialEquiv.trans e.toPartialEquiv).target = e.target
-  rw [PartialEquiv.trans_target]
-  exact Set.inter_univ _
-
-end Twist
 
 section Slice
 
@@ -292,8 +225,8 @@ def linearPairing {C : CompactCarrier.{u}} (P : TorusPairing C) : TorusPairing C
   rightCollar j := (collarSlice hL (P.matching j)).toPartialDiffeomorph.trans (P.rightCollar j)
   left_source := P.left_source
   right_source j := by
-    rw [toPartialDiffeomorph_trans_source, P.right_source j]
-    rfl
+    rw [PartialDiffeomorph.trans_source, P.right_source j]
+    exact Set.univ_inter _
   left_zero := P.left_zero
   right_zero j t := by
     rw [PartialDiffeomorph.trans_apply, Diffeomorph.toPartialDiffeomorph.eq_1]
@@ -327,8 +260,8 @@ def linearPresentation (T : TorusPresentation W) : TorusPresentation W where
   interior_map := T.interior_map
   seam j := (seamSlice hL (T.pairing.matching j)).toPartialDiffeomorph.trans (T.seam j)
   seam_source j := by
-    rw [toPartialDiffeomorph_trans_source, T.seam_source j]
-    rfl
+    rw [PartialDiffeomorph.trans_source, T.seam_source j]
+    exact Set.univ_inter _
   seam_zero j t := by
     change T.seam j (seamTwist hL (T.pairing.matching j) 0 t, 0) = _
     rw [seamTwist_of_le hL _ (by norm_num)]
@@ -343,12 +276,12 @@ def linearPresentation (T : TorusPresentation W) : TorusPresentation W where
     change T.seam j (seamTwist hL (T.pairing.matching j) s t, s) = _
     rw [seamTwist_of_le hL _ (by linarith)]
     exact T.seam_negative j t s hs hs1
-  seam_interior j := (le_of_eq (toPartialDiffeomorph_trans_target _ _)).trans (T.seam_interior j)
-  seam_disjoint i j hij := Disjoint.mono (le_of_eq (toPartialDiffeomorph_trans_target _ _))
-    (le_of_eq (toPartialDiffeomorph_trans_target _ _)) (T.seam_disjoint hij)
+  seam_interior j := (le_of_eq (Diffeomorph.toPartialDiffeomorph_trans_target _ _)).trans (T.seam_interior j)
+  seam_disjoint i j hij := Disjoint.mono (le_of_eq (Diffeomorph.toPartialDiffeomorph_trans_target _ _))
+    (le_of_eq (Diffeomorph.toPartialDiffeomorph_trans_target _ _)) (T.seam_disjoint hij)
   marked_collar := T.marked_collar
   external_seam_disjoint i j := Disjoint.mono le_rfl
-    (le_of_eq (toPartialDiffeomorph_trans_target _ _)) (T.external_seam_disjoint i j)
+    (le_of_eq (Diffeomorph.toPartialDiffeomorph_trans_target _ _)) (T.external_seam_disjoint i j)
   leftPiece := T.leftPiece
   rightPiece := T.rightPiece
   left_owned := T.left_owned
@@ -388,7 +321,7 @@ theorem exists_pieceTwist (T : TorusPresentation W) (i : Fin T.components.count)
     ∃ Θ : T.components.piece i ≃ₘ⟮T.cutCarrier.model, T.cutCarrier.model⟯ T.components.piece i,
       ∀ m z, z ∈ halfCollarSource →
         Θ (T.pieceCollar i (port m) z) = T.pieceCollar i (port m) (sideTwist hL T (port m).1 z) :=
-  exists_multiTwist (fun m => T.pieceCollar i (port m)) (fun m => T.pieceCollar_source i _)
+  PartialDiffeomorph.exists_diffeomorph_extend_family_of_compact_support (fun m => T.pieceCollar i (port m)) (fun m => T.pieceCollar_source i _)
     (fun m m' hm => Disjoint.mono (le_of_eq (T.pieceCollar_target i _))
       (le_of_eq (T.pieceCollar_target i _))
       ((T.sideCollar_disjoint fun h => hm (port.injective (Subtype.ext h))).preimage _))
@@ -507,7 +440,7 @@ theorem isMoveFree_linearize : (E.linearize hL).IsMoveFree ↔ E.IsMoveFree := b
 
 theorem seam_target_linearize (j : Fin E.toTorus.pairing.count) :
     ((E.linearize hL).toTorus.seam j).target = (E.toTorus.seam j).target :=
-  toPartialDiffeomorph_trans_target _ _
+  Diffeomorph.toPartialDiffeomorph_trans_target _ _
 
 end ElementaryPresentation
 

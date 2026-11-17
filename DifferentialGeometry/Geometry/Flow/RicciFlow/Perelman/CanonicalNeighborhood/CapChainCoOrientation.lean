@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapChainTransition
 public import DifferentialGeometry.Geometry.Neck.AxialReflection
 public import DifferentialGeometry.Geometry.Neck.CylinderCoOrientation
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 
 @[expose] public section
 
@@ -16,33 +17,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Neck
-
-section Composition
-
-variable {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
-  {H₁ : Type*} [TopologicalSpace H₁] {J₁ : ModelWithCorners ℝ E₁ H₁}
-  {E₂ : Type*} [NormedAddCommGroup E₂] [NormedSpace ℝ E₂]
-  {H₂ : Type*} [TopologicalSpace H₂] {J₂ : ModelWithCorners ℝ E₂ H₂}
-  {E₃ : Type*} [NormedAddCommGroup E₃] [NormedSpace ℝ E₃]
-  {H₃ : Type*} [TopologicalSpace H₃] {J₃ : ModelWithCorners ℝ E₃ H₃}
-  {A : Type*} [TopologicalSpace A] [ChartedSpace H₁ A]
-  {B : Type*} [TopologicalSpace B] [ChartedSpace H₂ B]
-  {C : Type*} [TopologicalSpace C] [ChartedSpace H₃ C]
-
-theorem _root_.DifferentialGeometry.Geometry.Neck.PartialDiffeomorph.eq_of_toPartialEquiv_eq {Φ Ψ : PartialDiffeomorph J₁ J₂ A B ∞}
-    (h : Φ.toPartialEquiv = Ψ.toPartialEquiv) : Φ = Ψ :=
-  (PartialDiffeomorph.mk.injEq Φ.toPartialEquiv Φ.open_source Φ.open_target Φ.contMDiffOn_toFun
-    Φ.contMDiffOn_invFun Ψ.toPartialEquiv Ψ.open_source Ψ.open_target Ψ.contMDiffOn_toFun
-    Ψ.contMDiffOn_invFun).mpr h
-
-theorem _root_.DifferentialGeometry.Geometry.Neck.PartialDiffeomorph.trans_target (Φ : PartialDiffeomorph J₁ J₂ A B ∞)
-    (Ψ : PartialDiffeomorph J₂ J₃ B C ∞) :
-    (Φ.trans Ψ).target = Ψ.target ∩ Ψ.symm ⁻¹' Φ.target := by
-  rw [PartialDiffeomorph.trans_toPartialEquiv, OpenPartialHomeomorph.trans_toPartialEquiv,
-    PartialEquiv.trans_target]
-  rfl
-
-end Composition
 
 section CylinderModels
 

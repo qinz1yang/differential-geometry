@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderCoOrientationReduction
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Terminal
 
 @[expose] public section
@@ -25,13 +26,13 @@ def cylinderAxialReflectionShift (c : ℝ) : PartialDiffeomorph CylinderModel Cy
 
 theorem cylinderAxialReflectionShift_source (c : ℝ) :
     (cylinderAxialReflectionShift c).source = Set.univ := by
-  rw [cylinderAxialReflectionShift, _root_.DifferentialGeometry.Geometry.Neck.PartialDiffeomorph.trans_source]
+  rw [cylinderAxialReflectionShift, _root_.PartialDiffeomorph.trans_source]
   simp [cylinderAxialReflection, cylinderAxialShift]
 
 @[simp]
 theorem cylinderAxialReflectionShift_apply (c : ℝ) (y : Cylinder) :
     cylinderAxialReflectionShift c y = (y.1, c - y.2) := by
-  rw [cylinderAxialReflectionShift, _root_.DifferentialGeometry.Geometry.Neck.PartialDiffeomorph.trans_apply,
+  rw [cylinderAxialReflectionShift, _root_.PartialDiffeomorph.trans_apply,
     cylinderAxialReflection_apply]
   simp only [cylinderAxialShift, sub_eq_add_neg, add_comm]
 
@@ -86,7 +87,7 @@ theorem not_cylinderCoOriented_cylinderAxialReflectionShift (c : ℝ) :
 theorem cylinderAxialReflectionShift_trans_reflection_apply (c : ℝ) (y : Cylinder) :
     (cylinderAxialReflectionShift c).trans cylinderAxialReflection y =
       cylinderAxialShift (-c) y := by
-  rw [_root_.DifferentialGeometry.Geometry.Neck.PartialDiffeomorph.trans_apply, cylinderAxialReflectionShift_apply,
+  rw [_root_.PartialDiffeomorph.trans_apply, cylinderAxialReflectionShift_apply,
     cylinderAxialReflection_apply]
   apply Prod.ext
   · rfl

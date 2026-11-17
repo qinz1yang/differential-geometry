@@ -146,4 +146,52 @@ theorem exists_diffeomorph_family_extension [T2Space M]
     exact ⟨OpenPartialHomeomorph.extendById_eq_of_notMem_image c _ (fun z hz ↦ hfix p z hz) hx,
       OpenPartialHomeomorph.extendById_eq_of_notMem_image c _ (fun z hz ↦ hfixi p z hz) hx⟩
 
+theorem exists_diffeomorph_extend_of_compact_support [T2Space M]
+    (e : PartialDiffeomorph J I N M ∞) (D : Diffeomorph J J N N ∞) {K : Set N}
+    (hK : IsCompact K) (hKs : K ⊆ e.source) (hfix : ∀ z, z ∉ K → D z = z) :
+    ∃ Θ : Diffeomorph I I M M ∞, (∀ z, z ∈ e.source → Θ (e z) = e (D z)) ∧
+      ∀ x, x ∉ e '' K → Θ x = x := by
+  obtain ⟨Fam, -, -, heq, -, -, hfam⟩ := e.exists_diffeomorph_family_extension (IP := 𝓘(ℝ))
+    (fun _ : ℝ => D) (D.contMDiff.comp contMDiff_snd) (D.symm.contMDiff.comp contMDiff_snd)
+    hK hKs (fun _ z hz => hfix z hz)
+  refine ⟨Fam 0, fun z hz => ?_, fun x hx => (hfam 0 x hx).1⟩
+  classical
+  rw [(heq 0 (e z)).1, OpenPartialHomeomorph.extendById]
+  change (if e z ∈ e.target then e (D (e.symm (e z))) else e z) = e (D z)
+  have h1 : e.symm.toPartialEquiv (e.toPartialEquiv z) = z := e.toPartialEquiv.left_inv hz
+  rw [ite_eq_left (e.map_source hz), h1]
+
+theorem exists_diffeomorph_extend_family_of_compact_support [T2Space M] {k : ℕ}
+    (e : Fin k → PartialDiffeomorph J I N M ∞) {S K : Set N}
+    (hsrc : ∀ m, (e m).source = S)
+    (hdisj : Pairwise fun m m' => Disjoint (e m).target (e m').target)
+    (D : Fin k → Diffeomorph J J N N ∞) (hK : IsCompact K) (hKS : K ⊆ S)
+    (hfix : ∀ m z, z ∉ K → D m z = z) (hS : ∀ m z, z ∈ S → D m z ∈ S) :
+    ∃ Θ : Diffeomorph I I M M ∞, ∀ m z, z ∈ S → Θ (e m z) = e m (D m z) := by
+  classical
+  have key : ∀ l : List (Fin k), l.Nodup → ∃ Θ : Diffeomorph I I M M ∞,
+      ∀ m z, z ∈ S → Θ (e m z) = if m ∈ l then e m (D m z) else e m z := by
+    intro l
+    induction l with
+    | nil => exact fun _ => ⟨Diffeomorph.refl I M ∞, fun m z _ => by simp⟩
+    | cons a l ih =>
+      intro hl
+      obtain ⟨Θ, hΘ⟩ := ih (List.nodup_cons.mp hl).2
+      obtain ⟨τ, hτ, hτfix⟩ := exists_diffeomorph_extend_of_compact_support (e a) (D a) hK
+        ((hsrc a).symm ▸ hKS) (hfix a)
+      refine ⟨τ.trans Θ, fun m z hz => ?_⟩
+      rw [Diffeomorph.coe_trans, Function.comp_apply]
+      by_cases hma : m = a
+      · subst hma
+        rw [hτ z ((hsrc m).symm ▸ hz), hΘ m _ (hS m z hz), ite_eq_right (List.nodup_cons.mp hl).1,
+          ite_eq_left List.mem_cons_self]
+      · have hne : e m z ∉ e a '' K := by
+          rintro ⟨y, hy, hya⟩
+          exact Set.disjoint_left.mp (hdisj hma) ((e m).map_source ((hsrc m).symm ▸ hz))
+            (hya ▸ (e a).map_source ((hsrc a).symm ▸ hKS hy))
+        rw [hτfix _ hne, hΘ m z hz]
+        simp only [List.mem_cons, hma, false_or]
+  obtain ⟨Θ, hΘ⟩ := key (List.finRange k) (List.nodup_finRange k)
+  exact ⟨Θ, fun m z hz => by rw [hΘ m z hz, ite_eq_left (List.mem_finRange m)]⟩
+
 end PartialDiffeomorph

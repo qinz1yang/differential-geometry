@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProduct
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SupportedExtension
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Smooth
 
 @[expose] public section
@@ -1037,7 +1038,7 @@ theorem exists_boundaryMultiExtension_of_isotopic_identity {C : CompactCarrier} 
   have hS : ∀ j z, z ∈ halfCollarSource → D j z ∈ halfCollarSource := by
     intro j z hz
     exact hz
-  obtain ⟨Θ, hΘ⟩ := exists_multiTwist b.collar b.source_eq b.disjoint D hK hKs hfix hS
+  obtain ⟨Θ, hΘ⟩ := PartialDiffeomorph.exists_diffeomorph_extend_family_of_compact_support b.collar b.source_eq b.disjoint D hK hKs hfix hS
   refine ⟨Θ, fun j t s hs => ?_⟩
   have hsrc : (t, s) ∈ halfCollarSource := by
     change s.val 0 < 1

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.EndNeckContractReduction
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 public import DifferentialGeometry.Geometry.Neck.CylinderCoOrientation
 
 @[expose] public section
@@ -45,7 +46,7 @@ theorem cylinderAxialReflectionShift_target (c : ℝ) :
 theorem cylinderAxialReflectionShift_trans_target (c d : ℝ) :
     ((Geometry.Neck.cylinderAxialReflectionShift c).trans (Geometry.Neck.cylinderAxialReflectionShift d)).target =
       Set.univ := by
-  rw [Geometry.Neck.PartialDiffeomorph.trans_target, cylinderAxialReflectionShift_target,
+  rw [PartialDiffeomorph.trans_target_infty, cylinderAxialReflectionShift_target,
     cylinderAxialReflectionShift_target]
   simp
 

@@ -25,29 +25,6 @@ theorem cylinderAxialShift_fiberPreserving (c : ℝ) :
 
 end FiberPreserving
 
-section Composition
-
-variable {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
-  {H₁ : Type*} [TopologicalSpace H₁] {J₁ : ModelWithCorners ℝ E₁ H₁}
-  {E₂ : Type*} [NormedAddCommGroup E₂] [NormedSpace ℝ E₂]
-  {H₂ : Type*} [TopologicalSpace H₂] {J₂ : ModelWithCorners ℝ E₂ H₂}
-  {E₃ : Type*} [NormedAddCommGroup E₃] [NormedSpace ℝ E₃]
-  {H₃ : Type*} [TopologicalSpace H₃] {J₃ : ModelWithCorners ℝ E₃ H₃}
-  {A : Type*} [TopologicalSpace A] [ChartedSpace H₁ A]
-  {B : Type*} [TopologicalSpace B] [ChartedSpace H₂ B]
-  {C : Type*} [TopologicalSpace C] [ChartedSpace H₃ C]
-
-theorem PartialDiffeomorph.trans_source (Φ : PartialDiffeomorph J₁ J₂ A B ∞)
-    (Ψ : PartialDiffeomorph J₂ J₃ B C ∞) :
-    (Φ.trans Ψ).source = Φ.source ∩ Φ ⁻¹' Ψ.source := by
-  rw [PartialDiffeomorph.trans_toPartialEquiv, OpenPartialHomeomorph.trans_source]
-  rfl
-
-theorem PartialDiffeomorph.trans_apply (Φ : PartialDiffeomorph J₁ J₂ A B ∞)
-    (Ψ : PartialDiffeomorph J₂ J₃ B C ∞) (z : A) : (Φ.trans Ψ) z = Ψ (Φ z) := rfl
-
-end Composition
-
 section Distinctness
 
 theorem cylinderAxialShift_ne_cylinderAxialShift {c d : ℝ} (hcd : c ≠ d) :

@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.TerminalSurfaceProductEuclidean
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SurfaceProductSplitting
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Metric
 public import DifferentialGeometry.Geometry.Metric.ModelChange
 public import DifferentialGeometry.Topology.Manifold.ModelWithCorners
 
@@ -31,36 +33,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space N] [SigmaCompactSpace N] [ConnectedSpace N]
   [LocallyPathConnectedSpace N] [SemilocallySimplyConnectedSpace N] [Inhabited N]
 
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [SigmaCompactSpace N] [ConnectedSpace N] in
-theorem liftedMetric_transContinuousLinearEquiv
-    (g : SmoothRiemannianMetric I N) (e : E ≃L[ℝ] F) :
-    liftedMetric (I := I.transContinuousLinearEquiv e) (g.transContinuousLinearEquiv e) =
-      (liftedMetric (I := I) g).transContinuousLinearEquiv e := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro x v w
-  have hL : (g.transContinuousLinearEquiv e).inner (proj x) v w =
-      g.inner (proj x) (e.symm v) (e.symm w) := by
-    have h := SmoothRiemannianMetric.transContinuousLinearEquiv_inner (I := I) g e (proj x) v w
-    exact h
-  have hR : ((liftedMetric (I := I) g).transContinuousLinearEquiv e).inner x v w =
-      g.inner (proj x) (e.symm v) (e.symm w) := by
-    have h := SmoothRiemannianMetric.transContinuousLinearEquiv_inner (I := I)
-      (liftedMetric (I := I) g) e x v w
-    exact h.trans rfl
-  rw [show (liftedMetric (I := I.transContinuousLinearEquiv e)
-        (g.transContinuousLinearEquiv e)).inner x v w =
-        (g.transContinuousLinearEquiv e).inner (proj x) v w from rfl]
-  exact hL.trans hR.symm
-
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [SigmaCompactSpace N] [ConnectedSpace N] in
-theorem liftedMetric_transContinuousLinearEquiv_symm
-    (g : SmoothRiemannianMetric I N) (e : E ≃L[ℝ] F) :
-    Diffeomorph.pullbackMetricCross (liftedMetric (I := I) g)
-        (ContinuousLinearEquiv.toTransContinuousLinearEquiv I (UniversalCover N) e).symm =
-      liftedMetric (I := I.transContinuousLinearEquiv e)
-        (g.transContinuousLinearEquiv e) :=
-  (liftedMetric_transContinuousLinearEquiv (I := I) g e).symm
-
 end DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -90,38 +62,6 @@ private theorem flatModelMetric_inner_mul (s a c : ℝ) :
   rw [RCLike.inner_apply]
   simp
   ring
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] [T2Space N] [SigmaCompactSpace N]
-  [ConnectedSpace N] [Nonempty N] in
-theorem _root_.DifferentialGeometry.Geometry.Curvature.DimensionThree.TerminalSurfaceProduct.pullbackMetricCross_Phi [Inhabited N]
-    {g : SmoothRiemannianMetric I N} (P : TerminalSurfaceProduct (I := I) g) :
-    Diffeomorph.pullbackMetricCross (liftedMetric (I := I) g) P.Phi =
-      P.h.prod (flatModelMetric ℝ) := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro z v w
-  obtain ⟨y, s⟩ := z
-  have h1 := Diffeomorph.pullbackMetricCross_inner (liftedMetric (I := I) g) P.Phi (y, s) v w
-  have h2 := P.product y s v.1 w.1 v.2 w.2
-  have h3 := SmoothRiemannianMetric.prod_inner P.h (flatModelMetric ℝ) (y, s)
-    (v.1, v.2) (w.1, w.2)
-  have h4 := flatModelMetric_inner_mul s v.2 w.2
-  calc (Diffeomorph.pullbackMetricCross (liftedMetric (I := I) g) P.Phi).inner (y, s) v w
-      = (liftedMetric (I := I) g).inner (P.Phi (y, s))
-          (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I (P.Phi : P.S × ℝ → UniversalCover N) (y, s) v)
-          (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I (P.Phi : P.S × ℝ → UniversalCover N) (y, s) w) :=
-        h1
-    _ = (liftedMetric (I := I) g).inner (P.Phi (y, s))
-          (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I (P.Phi : P.S × ℝ → UniversalCover N) (y, s)
-            (v.1, v.2))
-          (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I (P.Phi : P.S × ℝ → UniversalCover N) (y, s)
-            (w.1, w.2)) := by
-        rw [show v = (v.1, v.2) from (Prod.eta v).symm,
-          show w = (w.1, w.2) from (Prod.eta w).symm]
-    _ = P.h.inner y v.1 w.1 + v.2 * w.2 := h2
-    _ = (P.h.prod (flatModelMetric ℝ)).inner (y, s) (v.1, v.2) (w.1, w.2) := by
-        rw [h3, h4]
-    _ = (P.h.prod (flatModelMetric ℝ)).inner (y, s) v w := by
-        rw [show (v.1, v.2) = v from Prod.eta v, show (w.1, w.2) = w from Prod.eta w]
 
 omit [CompleteSpace F] [CompleteSpace E] [I.Boundaryless] [SigmaCompactSpace N]
   [ConnectedSpace N] in

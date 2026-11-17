@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 
@@ -39,3 +40,57 @@ theorem apply_symm_apply (Φ : PartialDiffeomorph I J M N n) {y : N} (hy : y ∈
     Φ (Φ.symm y) = y := Φ.toPartialEquiv.right_inv hy
 
 end PartialDiffeomorph
+
+namespace PartialDiffeomorph
+
+section RealComposition
+
+open Set Manifold
+open scoped Manifold ContDiff Topology
+
+variable {E₁ F₁ G₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
+  [NormedAddCommGroup F₁] [NormedSpace ℝ F₁]
+  [NormedAddCommGroup G₁] [NormedSpace ℝ G₁]
+  {H₁ H₁' H₁'' : Type*} [TopologicalSpace H₁] [TopologicalSpace H₁'] [TopologicalSpace H₁'']
+  {I₁ : ModelWithCorners ℝ E₁ H₁} {J₁ : ModelWithCorners ℝ F₁ H₁'}
+  {K₁ : ModelWithCorners ℝ G₁ H₁''}
+  {A B C : Type*} [TopologicalSpace A] [ChartedSpace H₁ A] [TopologicalSpace B] [ChartedSpace H₁' B]
+  [TopologicalSpace C] [ChartedSpace H₁'' C]
+
+theorem eq_of_toPartialEquiv_eq {Φ Ψ : PartialDiffeomorph I₁ J₁ A B ∞}
+    (h : Φ.toPartialEquiv = Ψ.toPartialEquiv) : Φ = Ψ :=
+  (PartialDiffeomorph.mk.injEq Φ.toPartialEquiv Φ.open_source Φ.open_target Φ.contMDiffOn_toFun
+    Φ.contMDiffOn_invFun Ψ.toPartialEquiv Ψ.open_source Ψ.open_target Ψ.contMDiffOn_toFun
+    Ψ.contMDiffOn_invFun).mpr h
+
+theorem trans_target_infty (Φ : PartialDiffeomorph I₁ J₁ A B ∞)
+    (Ψ : PartialDiffeomorph J₁ K₁ B C ∞) :
+    (Φ.trans Ψ).target = Ψ.target ∩ Ψ.symm ⁻¹' Φ.target := by
+  rw [PartialDiffeomorph.trans_toPartialEquiv, OpenPartialHomeomorph.trans_toPartialEquiv,
+    PartialEquiv.trans_target]
+  rfl
+
+end RealComposition
+
+end PartialDiffeomorph
+
+namespace Diffeomorph
+
+open Set Manifold
+open scoped Manifold ContDiff Topology
+
+variable {E₁ F₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
+  [NormedAddCommGroup F₁] [NormedSpace ℝ F₁]
+  {H₁ H₁' : Type*} [TopologicalSpace H₁] [TopologicalSpace H₁']
+  {I₁ : ModelWithCorners ℝ E₁ H₁} {J₁ : ModelWithCorners ℝ F₁ H₁'}
+  {A B : Type*} [TopologicalSpace A] [ChartedSpace H₁ A] [TopologicalSpace B] [ChartedSpace H₁' B]
+
+theorem toPartialDiffeomorph_trans_target (D : B ≃ₘ⟮J₁, J₁⟯ B)
+    (e : PartialDiffeomorph J₁ I₁ B A ∞) :
+    (D.toPartialDiffeomorph.trans e).target = e.target := by
+  change (D.toPartialDiffeomorph.toPartialEquiv.trans e.toPartialEquiv).target = e.target
+  rw [PartialEquiv.trans_target]
+  exact Set.inter_univ _
+
+end Diffeomorph
+

@@ -8,6 +8,8 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Normed.Operator.LinearIsometry
 public import Mathlib.Topology.VectorBundle.Riemannian
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.Smoothness
+public import DifferentialGeometry.Geometry.Metric.ModelChange
+public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
 
 @[expose] public section
 
@@ -89,6 +91,42 @@ theorem liftedMetric_injective :
   let x' : UniversalCover M := ⟨x, ⟦PathConnectedSpace.somePath default x⟧⟩
   exact congrArg (fun k : DifferentialGeometry.SmoothRiemannianMetric I (UniversalCover M) =>
     k.inner x' v w) heq
+
+section ModelChange
+
+variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+
+omit [FiniteDimensional ℝ E] [I.Boundaryless] [SigmaCompactSpace M] [ConnectedSpace M] in
+theorem liftedMetric_transContinuousLinearEquiv
+    (g : SmoothRiemannianMetric I M) (e : E ≃L[ℝ] F) :
+    liftedMetric (I := I.transContinuousLinearEquiv e) (g.transContinuousLinearEquiv e) =
+      (liftedMetric (I := I) g).transContinuousLinearEquiv e := by
+  apply SmoothRiemannianMetric.ext_inner
+  intro x v w
+  have hL : (g.transContinuousLinearEquiv e).inner (proj x) v w =
+      g.inner (proj x) (e.symm v) (e.symm w) := by
+    have h := SmoothRiemannianMetric.transContinuousLinearEquiv_inner (I := I) g e (proj x) v w
+    exact h
+  have hR : ((liftedMetric (I := I) g).transContinuousLinearEquiv e).inner x v w =
+      g.inner (proj x) (e.symm v) (e.symm w) := by
+    have h := SmoothRiemannianMetric.transContinuousLinearEquiv_inner (I := I)
+      (liftedMetric (I := I) g) e x v w
+    exact h.trans rfl
+  rw [show (liftedMetric (I := I.transContinuousLinearEquiv e)
+        (g.transContinuousLinearEquiv e)).inner x v w =
+        (g.transContinuousLinearEquiv e).inner (proj x) v w from rfl]
+  exact hL.trans hR.symm
+
+omit [FiniteDimensional ℝ E] [I.Boundaryless] [SigmaCompactSpace M] [ConnectedSpace M] in
+theorem liftedMetric_transContinuousLinearEquiv_symm
+    (g : SmoothRiemannianMetric I M) (e : E ≃L[ℝ] F) :
+    Diffeomorph.pullbackMetricCross (liftedMetric (I := I) g)
+        (ContinuousLinearEquiv.toTransContinuousLinearEquiv I (UniversalCover M) e).symm =
+      liftedMetric (I := I.transContinuousLinearEquiv e)
+        (g.transContinuousLinearEquiv e) :=
+  (liftedMetric_transContinuousLinearEquiv (I := I) g e).symm
+
+end ModelChange
 
 end UniversalCover
 end Topology

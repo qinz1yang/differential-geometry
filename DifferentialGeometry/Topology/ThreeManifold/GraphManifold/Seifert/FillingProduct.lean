@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CliffordBlocks
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ContractAlongPresentation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SupportedExtension
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMerge
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundle
 public import DifferentialGeometry.Geometry.Operator.ConnectionLaplacian.PointwiseCurvatureBound
@@ -264,7 +265,7 @@ theorem exists_collarExtension_of_isotopic_identity {C : CompactCarrier}
     change (F (seamCut (z.2.val 0)) z.1, z.2) = z
     rw [seamCut_of_ge hle, hF1]
     rfl
-  obtain ⟨Θ, hΘ, hΘfix⟩ := exists_chartTwist c D hK hKs hfix
+  obtain ⟨Θ, hΘ, hΘfix⟩ := PartialDiffeomorph.exists_diffeomorph_extend_of_compact_support c D hK hKs hfix
   refine ⟨Θ, ?_, hΘfix⟩
   intro t s hs
   have hsrc : (t, s) ∈ c.source := by

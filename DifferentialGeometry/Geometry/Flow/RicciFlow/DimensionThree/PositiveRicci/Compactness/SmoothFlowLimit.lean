@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.Family.Regularity
+public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.QuadraticForm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Source.Bound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Completeness
@@ -44,20 +45,6 @@ variable [SigmaCompactSpace M] [T2Space M]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [CompleteSpace E] [I.Boundaryless] [SigmaCompactSpace M] [T2Space M] in
-theorem srm_eq_of_inner
-    {g g' : SmoothRiemannianMetric I M}
-    (h : ∀ (x : M) (v w : TangentSpace I x),
-      g.inner x v w = g'.inner x v w) :
-    g = g' := by
-  obtain ⟨i₁, s₁, p₁, b₁, c₁⟩ := g
-  obtain ⟨i₂, s₂, p₂, b₂, c₂⟩ := g'
-  have hi : i₁ = i₂ :=
-    funext fun x =>
-      ContinuousLinearMap.ext fun v =>
-        ContinuousLinearMap.ext fun w => h x v w
-  subst hi
-  rfl
-
 def hamiltonCommonD :
     DifferentialGeometry.Geometry.Curvature.RealTimeInterval :=
   DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closed
@@ -1725,7 +1712,7 @@ noncomputable def hamiltonSourceLink
           ((hamiltonRescaledSolution (I := I) P Q hsel
             (hamiltonStart (I := I) P Q hsel hwindow + i)).base.metric t)
           (_root_.Diffeomorph.refl I M ∞)
-    apply srm_eq_of_inner
+    apply SmoothRiemannianMetric.ext_inner
     intro x v w
     rw [Diffeomorph.pullbackMetricCross_inner]
     have hmfd :
