@@ -13,7 +13,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measu
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.ReducedVolume
+namespace DifferentialGeometry.RicciFlow.Perelman.ReducedVolume
 
 universe u
 
@@ -155,4 +155,4 @@ theorem _root_.DifferentialGeometry.RicciFlow.Perelman.ReducedVolume.exists_ball
         ← ENNReal.ofReal_mul (div_pos hC₀ hθρ3).le, hone, _root_.ENNReal.ofReal_one, mul_one]
     _ ≤ _ := measure_mono (DifferentialGeometry.riemannianBallOf_mono _ _ (by linarith : ρ / 2 ≤ ρ))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.ReducedVolume
+end DifferentialGeometry.RicciFlow.Perelman.ReducedVolume

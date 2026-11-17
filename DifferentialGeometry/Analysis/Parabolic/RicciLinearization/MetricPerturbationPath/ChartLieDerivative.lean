@@ -103,7 +103,7 @@ theorem hasDerivAt_metricPerturbationPath_chartDeTurckVFComp (g₀ : SmoothRiema
       (deTurckVFDerivRaw (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) g_bg x
         (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x) k y) s₀ := by
   have hG := metricPerturbationPath_chartGramFamilyJointSmoothOn (I := I) g₀ T T' hδ hδ' x
-  have h := DifferentialGeometry.PDE.DeTurck.DeTurckLinearization.hasDerivAt_chartDeTurckVFComp
+  have h := DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization.hasDerivAt_chartDeTurckVFComp
     (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ') g_bg x
     (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x) s₀
     (fun p q z hz => hasDerivAt_metricPerturbationPath_chartGramOnE (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'

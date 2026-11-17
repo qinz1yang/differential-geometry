@@ -256,7 +256,7 @@ theorem hasDerivAt_metricPerturbationPath_chartChristoffel (g₀ : SmoothRiemann
               DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l
                 (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x i j) y))) s₀ := by
   have hG := metricPerturbationPath_chartGramFamilyJointSmoothOn (I := I) g₀ T T' hδ hδ' x
-  have h := DifferentialGeometry.PDE.DeTurck.DeTurckLinearization.hasDerivAt_chartChristoffel
+  have h := DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization.hasDerivAt_chartChristoffel
     (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ') x
     (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x) s₀
     (fun p q z hz => hasDerivAt_metricPerturbationPath_chartGramOnE (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'

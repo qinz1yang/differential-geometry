@@ -34,7 +34,7 @@ theorem ricci_of_scalar_eq_flow (g : ℝ → SmoothRiemannianMetric ThreeModel V
     (hR : ∀ s ∈ Icc a b, ∀ x, metricScalarAt (g s) x = -3 / (2 * (σ₀ + s))) :
     ∀ s ∈ Icc a b, RicciEqualsMetricMultiple (g s) (-(2 * (σ₀ + s))⁻¹) := by
   intro s hs
-  exact DifferentialGeometry.PDE.RicciFlow.ricci_eq_of_scalar_eq_of_ricci_flow
+  exact DifferentialGeometry.RicciFlow.ricci_eq_of_scalar_eq_of_ricci_flow
     hab hpos hS hR s hs
 
 omit [SigmaCompactSpace V] in

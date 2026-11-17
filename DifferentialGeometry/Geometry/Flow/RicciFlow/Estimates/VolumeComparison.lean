@@ -16,7 +16,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 universe u uE uH
 
@@ -66,4 +66,4 @@ theorem _root_.DifferentialGeometry.RicciFlow.volumeMeasure_le_exp_of_ricci_lowe
     rw [hsquare, Real.sqrt_sq (Real.exp_pos _).le]
   rwa [hroot] at hvol
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

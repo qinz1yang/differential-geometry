@@ -52,7 +52,7 @@ noncomputable section
 open Filter
 open scoped Topology Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Estimates
+namespace DifferentialGeometry.RicciFlow.Estimates
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -136,4 +136,4 @@ theorem _root_.DifferentialGeometry.RicciFlow.Estimates.metric_time_lipschitz_of
     (fun y hy r hr => hric r ⟨hr.1, hr.2.trans_lt hψ.2⟩ y hy)
     s ⟨hs.1, le_max_left _ _⟩ t ⟨ht.1, le_max_right _ _⟩ x hx
 
-end DifferentialGeometry.PDE.RicciFlow.Estimates
+end DifferentialGeometry.RicciFlow.Estimates

@@ -1092,7 +1092,7 @@ end SolutionFrame
 
 end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open scoped Matrix BigOperators
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Dim3Reaction
@@ -1644,4 +1644,4 @@ theorem uhlenbeckBTensorInFrame_eq_sum_toMatrix
 
 
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

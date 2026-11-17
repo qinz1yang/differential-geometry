@@ -30,7 +30,7 @@ public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 noncomputable section
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Estimates
+namespace DifferentialGeometry.RicciFlow.Estimates
 
 open Filter Set
 open DifferentialGeometry.CheegerGromovCompactness
@@ -285,6 +285,6 @@ theorem _root_.DifferentialGeometry.RicciFlow.Estimates.source_curvature_jets_un
     exact hbound m s ⟨hs.1.le, hs.2⟩ x hx
   · exact hbound m t ⟨ht.1, lt_of_le_of_ne ht.2 ht0⟩ x hx
 
-end DifferentialGeometry.PDE.RicciFlow.Estimates
+end DifferentialGeometry.RicciFlow.Estimates
 
 end

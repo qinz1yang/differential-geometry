@@ -852,11 +852,11 @@ lemma uhlenbeckBTensorInFrame_fixedFrame_pullback
     simpa [mul_comm, mul_left_comm, mul_assoc] using
       (fixedFrame_ginvP_eq_kd (I := I) (M := M) S t e f P (fun i j => gInv t x i j)
         hP horth hginv i j)
-  have hmain := DifferentialGeometry.PDE.RicciFlow.uhlenbeckBTensorInFrame_eq_sum_toMatrix
+  have hmain := DifferentialGeometry.RicciFlow.uhlenbeckBTensorInFrame_eq_sum_toMatrix
     (P := P) (gInv := fun i j => gInv t x i j) (R := R) (Re := Re) hgInv hRe a b c d
   have hleft : uhlenbeckBTensorInFrame gInv
       (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a)) t x a b c d =
-      DifferentialGeometry.PDE.RicciFlow.uhlenbeckB (fun i j => gInv t x i j) Re a b c d := by
+      DifferentialGeometry.RicciFlow.uhlenbeckB (fun i j => gInv t x i j) Re a b c d := by
     rfl
   rw [hleft, hmain]
   symm
@@ -2239,7 +2239,7 @@ private theorem riemann_component_evolution_fixed_frame_matrixCompPointwise
     simpa [hEq, solutionRm04CompInFrame, rm04Comp] using hdev
   exact hfin
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-theorem _root_.DifferentialGeometry.PDE.RicciFlow.riemann_component_evolution_fixed_frame
+theorem _root_.DifferentialGeometry.RicciFlow.riemann_component_evolution_fixed_frame
     {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
     (t : D.RegularTime) (x : M)

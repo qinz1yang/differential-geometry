@@ -714,7 +714,7 @@ theorem hasDerivAt_chartDeTurckVFComp_of_hasDerivAt
 
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma hasDerivAt_chartChristoffel
+private lemma hasDerivAt_chartChristoffel_family
     {g₀ : SmoothRiemannianMetric I M} {α : M} {h : ChartMetricPerturbation E}
     {gfam : ℝ → SmoothRiemannianMetric I M}
     (hfam : IsMetricPerturbationFamily (I := I) g₀ α h gfam)
@@ -871,7 +871,7 @@ private lemma hasDerivAt_partial_chartChristoffel
       (fun y => chartLinearizedChristoffelPrincipal (I := I) g₀ α h i j k y +
         christoffelFirstOrderCorrection (I := I) g₀ α h i j k y) := by
     filter_upwards [isOpen_interior.mem_nhds hy] with y hy'
-    exact (hasDerivAt_chartChristoffel (I := I) hfam i j k hy').deriv
+    exact (hasDerivAt_chartChristoffel_family (I := I) hfam i j k hy').deriv
   have hcomm := hasDerivAt_partialDeriv_comm
     (fun p : ℝ × E => chartChristoffel (I := I) (gfam p.1) α i j k p.2) m y₀
     (joint_contDiffAt_chartChristoffel (I := I) hfam i j k hy)
@@ -1012,10 +1012,10 @@ lemma hasDerivAt_chartRicciTensor
     rw [heq]
     refine HasDerivAt.fun_sum (fun j _ => ?_)
     refine HasDerivAt.fun_sum (fun m _ => ?_)
-    have hΓ1 := hasDerivAt_chartChristoffel (I := I) hfam j m j hy
-    have hΓ2 := hasDerivAt_chartChristoffel (I := I) hfam i k m hy
-    have hΓ3 := hasDerivAt_chartChristoffel (I := I) hfam k m j hy
-    have hΓ4 := hasDerivAt_chartChristoffel (I := I) hfam i j m hy
+    have hΓ1 := hasDerivAt_chartChristoffel_family (I := I) hfam j m j hy
+    have hΓ2 := hasDerivAt_chartChristoffel_family (I := I) hfam i k m hy
+    have hΓ3 := hasDerivAt_chartChristoffel_family (I := I) hfam k m j hy
+    have hΓ4 := hasDerivAt_chartChristoffel_family (I := I) hfam i j m hy
     have hp1 := (hΓ1.mul hΓ2)
     have hp2 := (hΓ3.mul hΓ4)
     have hsub := hp1.sub hp2
@@ -1114,7 +1114,7 @@ def deTurckVFFirstOrderCorrection (g₀ g_bg : SmoothRiemannianMetric I M) (α :
 
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma hasDerivAt_chartDeTurckVFComp
+private lemma hasDerivAt_chartDeTurckVFComp_family
     {g₀ : SmoothRiemannianMetric I M} {α : M} {h : ChartMetricPerturbation E}
     {gfam : ℝ → SmoothRiemannianMetric I M}
     (hfam : IsMetricPerturbationFamily (I := I) g₀ α h gfam)
@@ -1172,7 +1172,7 @@ private lemma hasDerivAt_partial_chartDeTurckVFComp
       (fun y => chartLinearizedDeTurckVFPrincipal (I := I) g₀ α h k y +
         deTurckVFFirstOrderCorrection (I := I) g₀ g_bg α h k y) := by
     filter_upwards [isOpen_interior.mem_nhds hy] with y hy'
-    exact (hasDerivAt_chartDeTurckVFComp (I := I) hfam g_bg k hy').deriv
+    exact (hasDerivAt_chartDeTurckVFComp_family (I := I) hfam g_bg k hy').deriv
   have hcomm := hasDerivAt_partialDeriv_comm
     (fun p : ℝ × E => chartDeTurckVFComp (I := I) (gfam p.1) g_bg α k p.2) m y₀
     (joint_contDiffAt_chartDeTurckVFComp (I := I) hfam g_bg k hy)
@@ -1253,7 +1253,7 @@ lemma hasDerivAt_chartLieDeTurckComp
             DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g₀ α i j) y +
           chartDeTurckVFComp (I := I) g₀ g_bg α k y * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (h i j) y)) 0 := by
     refine HasDerivAt.fun_sum (fun k _ => ?_)
-    have hW := hasDerivAt_chartDeTurckVFComp (I := I) hfam g_bg k hy
+    have hW := hasDerivAt_chartDeTurckVFComp_family (I := I) hfam g_bg k hy
     have hG := hasDerivAt_partial_chartGramOnE (I := I) hfam i j k hy
     have hprod := hW.mul hG
     simp only [hg0] at hprod
@@ -1712,7 +1712,7 @@ end DifferentialGeometry
 
 
 namespace DifferentialGeometry
-namespace PDE
+namespace RicciFlow
 namespace DeTurck
 namespace DeTurckLinearization
 
@@ -1904,7 +1904,7 @@ theorem hasDerivAt_chartDeTurckVFComp
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
   [I.Boundaryless] in
-theorem hasDerivAt_chartLieDeTurckComp
+theorem hasDerivAt_chartLieDeTurckComp_of_hasDerivAt
     (gfam : ℝ → SmoothRiemannianMetric I M) (g_bg : SmoothRiemannianMetric I M) (α : M)
     (h : ChartMetricPerturbation E) (s₀ : ℝ)
     (hderiv : ∀ (i j : Fin (Module.finrank ℝ E)) (y : E),
@@ -1926,7 +1926,7 @@ theorem hasDerivAt_chartLieDeTurckComp
 
 end DeTurckLinearization
 end DeTurck
-end PDE
+end RicciFlow
 end DifferentialGeometry
 
 end

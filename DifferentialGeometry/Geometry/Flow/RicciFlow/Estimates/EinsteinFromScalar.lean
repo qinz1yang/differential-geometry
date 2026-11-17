@@ -18,7 +18,7 @@ open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 universe u
 
@@ -116,4 +116,4 @@ theorem ricci_eq_of_scalar_eq_of_ricci_flow {V : Type u} [TopologicalSpace V]
     simpa using this
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

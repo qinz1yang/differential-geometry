@@ -49,7 +49,7 @@ noncomputable section
 open Filter
 open scoped Topology Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Estimates
+namespace DifferentialGeometry.RicciFlow.Estimates
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
@@ -140,4 +140,4 @@ theorem _root_.DifferentialGeometry.RicciFlow.Estimates.metric_covariant_bounds_
   exact ⟨max B 0, le_max_right _ _, fun t ht x hx =>
     (hB 0 t ht x hx).trans (le_max_left _ _)⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Estimates
+end DifferentialGeometry.RicciFlow.Estimates
