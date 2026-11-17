@@ -377,7 +377,7 @@ private theorem slab_eventually
     apply hslab
     apply sqrt_back_mem htau.le s
     simpa only [uIcc_of_le (Real.sqrt_nonneg tau)] using hs
-  filter_upwards [lRegularizedTime_nhds D T 0 (Real.sqrt tau) hreg] with R hback
+  filter_upwards [DifferentialGeometry.Geometry.Curvature.RealTimeInterval.eventually_sub_sq_mem_regular_nhds D T 0 (Real.sqrt tau) hreg] with R hback
   apply back_slab
   intro s hs
   apply hback s

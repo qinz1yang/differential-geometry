@@ -26,23 +26,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [SigmaCompactSpace M] [T2Space M]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] in
-theorem scalar_pos_of_ricci
-    (g0 : SmoothRiemannianMetric I M)
-    (hdim : Module.finrank Real E = 3)
-    (hpos : ∀ x : M, ∀ v : TangentSpace I x, v ≠ 0 →
-      0 < metricRicciAt (I := I) (M := M) g0 x
-        (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v v)) :
-    ∀ x : M, 0 < metricScalarAt (I := I) (M := M) g0 x := by
-  intro x
-  have hdimx : Module.finrank Real (TangentSpace I x) = 3 := by
-    change Module.finrank Real E = 3
-    exact hdim
-  simpa [metricScalarAt, DifferentialGeometry.Geometry.Curvature.metricScalarAt] using
-    (DifferentialGeometry.Geometry.Curvature.metricTrace_pos_of_posDef
-      (I := I) (M := M) g0 (metricRicciAt (I := I) (M := M) g0 x)
-      hdimx (hpos x))
-
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] in
 private theorem initialMin_of_start
     {T c0 : Real} {hT : 0 < T}
     (g0 : SmoothRiemannianMetric I M)

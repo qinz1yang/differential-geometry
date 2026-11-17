@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Identities
 public import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
+public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.Curvature
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.UhlenbeckReaction
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
@@ -861,4 +863,86 @@ theorem drift_piece (R : Fin 3 → Fin 3 → ℝ) (a : Fin 3) (g : Fin 3 → ℝ
     rw [← Finset.sum_mul, ric_trace, neg_mul]
   simp only [h, Finset.sum_neg_distrib]
 
+
+omit [FiniteDimensional ℝ E] in
+theorem orthonormal_invBasis3
+    (g : SmoothRiemannianMetric I M)
+    (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
+    (horth : OrthonormalBasisAt (I := I) g x basis) :
+    MetricInverseInBasis (I := I) g x basis delta3 := by
+  have h00 : g.inner x (basis 0) (basis 0) = 1 := by
+    simpa [delta3] using horth 0 0
+  have h01 : g.inner x (basis 0) (basis 1) = 0 := by
+    simpa [delta3] using horth 0 1
+  have h02 : g.inner x (basis 0) (basis 2) = 0 := by
+    simpa [delta3] using horth 0 2
+  have h10 : g.inner x (basis 1) (basis 0) = 0 := by
+    simpa [delta3] using horth 1 0
+  have h11 : g.inner x (basis 1) (basis 1) = 1 := by
+    simpa [delta3] using horth 1 1
+  have h12 : g.inner x (basis 1) (basis 2) = 0 := by
+    simpa [delta3] using horth 1 2
+  have h20 : g.inner x (basis 2) (basis 0) = 0 := by
+    simpa [delta3] using horth 2 0
+  have h21 : g.inner x (basis 2) (basis 1) = 0 := by
+    simpa [delta3] using horth 2 1
+  have h22 : g.inner x (basis 2) (basis 2) = 1 := by
+    simpa [delta3] using horth 2 2
+  intro i j
+  constructor <;>
+    fin_cases i <;> fin_cases j <;>
+      simp [delta3, h00, h01, h02, h10, h11, h12, h20, h21, h22]
+
+theorem ricciEndAt_metricRicciAt_eq_ricciSharp
+    [T2Space M] [BoundarylessManifold I M]
+    (g : SmoothRiemannianMetric I M) (x : M) (w : TangentSpace I x) :
+    ricciEndAt (I := I) g (metricRicciAt (I := I) g x) w = ricciSharp (I := I) g x w := by
+  refine DifferentialGeometry.Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq g (fun z => ?_)
+  rw [ricciEnd_inner (I := I) g (metricRicciAt (I := I) g x) w z,
+    metricRicciAt_apply_eq_ricciTensor (I := I) g x w z,
+    inner_ricciSharp (I := I) g x w z]
+
+theorem ricciRealizesRm04FirstTraceAt_delta3
+    {x : M} (g : SmoothRiemannianMetric I M)
+    {basis : Module.Basis (Fin 3) Real (TangentSpace I x)}
+    (horth : DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) g x basis)
+    (Ric : DifferentialGeometry.Geometry.Curvature.Tensor02At (I := I) (M := M) x)
+    (Rm13 : DifferentialGeometry.Geometry.Curvature.Tensor13At (I := I) (M := M) x)
+    (Rm04 : DifferentialGeometry.Geometry.Curvature.Tensor04At (I := I) (M := M) x)
+    (hRic : Ric = DifferentialGeometry.Geometry.Curvature.ricciFromRm13At (I := I) (M := M) Rm13)
+    (hLower : DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I) g x Rm13 Rm04) :
+    DifferentialGeometry.Geometry.Curvature.RicciRealizesRm04FirstTraceAt (I := I) Ric Rm04
+      DifferentialGeometry.Geometry.Curvature.delta3 basis := by
+  classical
+  have hinv :
+      Tensor0SBundle.MetricInverseInBasis (I := I) g x basis
+        DifferentialGeometry.Geometry.Curvature.delta3 :=
+    DifferentialGeometry.Geometry.Curvature.orthonormal_invBasis3 (I := I) g basis horth
+  exact DifferentialGeometry.Geometry.Curvature.ricciFirstTraceAt_of_rm13 (I := I) g basis
+    DifferentialGeometry.Geometry.Curvature.delta3 hinv Ric Rm13 Rm04 hRic hLower
+
+omit [FiniteDimensional ℝ E] in
+theorem ricciSymAt_of_rm04
+    {Idx : Type*} [Fintype Idx]
+    {x : M}
+    (basis : Module.Basis Idx Real (TangentSpace I x))
+    (gInv : Idx -> Idx -> Real)
+    (Ric : DifferentialGeometry.Geometry.Curvature.Tensor02At (I := I) (M := M) x)
+    (Rm04 : DifferentialGeometry.Geometry.Curvature.Tensor04At (I := I) (M := M) x)
+    (hTrace : DifferentialGeometry.Geometry.Curvature.RicciRealizesRm04FirstTraceAt (I := I) Ric
+      Rm04
+      gInv basis)
+    (hPair : ∀ W X Y Z : TangentSpace I x,
+      Rm04 (DifferentialGeometry.Geometry.Curvature.vec4 (I := I) W X Y Z) =
+        Rm04 (DifferentialGeometry.Geometry.Curvature.vec4 (I := I) Y Z W X))
+    (hOutput : DifferentialGeometry.Geometry.Curvature.Rm04OutputSkewAt (I := I) Rm04)
+    (hInput : ∀ X Y Z W : TangentSpace I x,
+      Rm04 (DifferentialGeometry.Geometry.Curvature.vec4 (I := I) Y X Z W) =
+        -Rm04 (DifferentialGeometry.Geometry.Curvature.vec4 (I := I) X Y Z W))
+    (hInv : ∀ i j : Idx, gInv i j = gInv j i) :
+    DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I) Ric := by
+  exact ricciSym_of_basis (I := I) basis Ric
+    (fun i j =>
+      DifferentialGeometry.Geometry.Curvature.ricciSymm_of_rm04 (I := I) basis gInv Ric Rm04 hTrace
+        hPair hOutput hInput hInv i j)
 end DifferentialGeometry.Geometry.Curvature

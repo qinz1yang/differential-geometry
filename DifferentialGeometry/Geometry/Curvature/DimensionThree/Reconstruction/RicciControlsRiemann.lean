@@ -394,35 +394,6 @@ private theorem scalar_eq_of_trace_diag
       simp [standardScalar3, h00, h11, h22, ricciEigenScalar3]
     _ = scalar0 := hscalar0.symm
 
-omit [FiniteDimensional ℝ E] in
-theorem orthonormal_invBasis3
-    (g : SmoothRiemannianMetric I M)
-    (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
-    (horth : OrthonormalBasisAt (I := I) g x basis) :
-    MetricInverseInBasis (I := I) g x basis delta3 := by
-  have h00 : g.inner x (basis 0) (basis 0) = 1 := by
-    simpa [delta3] using horth 0 0
-  have h01 : g.inner x (basis 0) (basis 1) = 0 := by
-    simpa [delta3] using horth 0 1
-  have h02 : g.inner x (basis 0) (basis 2) = 0 := by
-    simpa [delta3] using horth 0 2
-  have h10 : g.inner x (basis 1) (basis 0) = 0 := by
-    simpa [delta3] using horth 1 0
-  have h11 : g.inner x (basis 1) (basis 1) = 1 := by
-    simpa [delta3] using horth 1 1
-  have h12 : g.inner x (basis 1) (basis 2) = 0 := by
-    simpa [delta3] using horth 1 2
-  have h20 : g.inner x (basis 2) (basis 0) = 0 := by
-    simpa [delta3] using horth 2 0
-  have h21 : g.inner x (basis 2) (basis 1) = 0 := by
-    simpa [delta3] using horth 2 1
-  have h22 : g.inner x (basis 2) (basis 2) = 1 := by
-    simpa [delta3] using horth 2 2
-  intro i j
-  constructor <;>
-    fin_cases i <;> fin_cases j <;>
-      simp [delta3, h00, h01, h02, h10, h11, h12, h20, h21, h22]
-
 def sec12Ric3 (l1 l2 l3 : Real) : Real :=
   (l1 + l2 - l3) / 2
 
@@ -742,4 +713,66 @@ theorem normSq_le_of_first_trace_realizations
   exact traceDataOfFirst (I := I) horth (hcurv basis horth)
     (hRic basis horth) (hScalar basis horth)
 
+
+theorem scalar_pos_of_ricci_posDef
+    (g0 : SmoothRiemannianMetric I M)
+    (hdim : Module.finrank Real E = 3)
+    (hpos : ∀ x : M, ∀ v : TangentSpace I x, v ≠ 0 →
+      0 < metricRicciAt (I := I) (M := M) g0 x
+        (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v v)) :
+    ∀ x : M, 0 < metricScalarAt (I := I) (M := M) g0 x := by
+  intro x
+  have hdimx : Module.finrank Real (TangentSpace I x) = 3 := by
+    change Module.finrank Real E = 3
+    exact hdim
+  simpa [metricScalarAt, DifferentialGeometry.Geometry.Curvature.metricScalarAt] using
+    (DifferentialGeometry.Geometry.Curvature.metricTrace_pos_of_posDef
+      (I := I) (M := M) g0 (metricRicciAt (I := I) (M := M) g0 x)
+      hdimx (hpos x))
+
+theorem scalarRealizesRicciTraceAt_delta3 {x : M}
+    (g : SmoothRiemannianMetric I M)
+    (Ric : DifferentialGeometry.Geometry.Curvature.Tensor02At (I := I) (M := M) x)
+    {basis : Module.Basis (Fin 3) Real (TangentSpace I x)}
+    (horth : DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) g x basis) :
+    DifferentialGeometry.Geometry.Curvature.ScalarRealizesRicciTraceAt (I := I)
+      (DifferentialGeometry.Geometry.Operator.metricTracePair0SAt (I := I) g Ric)
+      Ric DifferentialGeometry.Geometry.Curvature.delta3 basis := by
+  classical
+  have hinv :
+      Tensor0SBundle.MetricInverseInBasis (I := I) g x basis
+        DifferentialGeometry.Geometry.Curvature.delta3 :=
+    DifferentialGeometry.Geometry.Curvature.orthonormal_invBasis3 (I := I) g basis horth
+  unfold DifferentialGeometry.Geometry.Curvature.ScalarRealizesRicciTraceAt
+  rw [DifferentialGeometry.Geometry.Operator.metricTracePair0SAt_eq_sum_basis
+    (I := I) g basis DifferentialGeometry.Geometry.Curvature.delta3 hinv Ric]
+
+omit [FiniteDimensional ℝ E] in
+theorem scalar_eq_of_scalarRealizesRicciTraceAt_of_ricciDiagAt {x : M}
+    {Ric : DifferentialGeometry.Geometry.Curvature.Tensor02At (I := I) (M := M) x}
+    {scalar scalar0 l1 l2 l3 : Real}
+    {basis : Module.Basis (Fin 3) Real (TangentSpace I x)}
+    (hScalar : DifferentialGeometry.Geometry.Curvature.ScalarRealizesRicciTraceAt
+      (I := I) scalar Ric DifferentialGeometry.Geometry.Curvature.delta3 basis)
+    (hdiag : DifferentialGeometry.Geometry.Curvature.RicciDiagAt
+      (I := I) Ric scalar0 l1 l2 l3 basis) :
+    scalar = scalar0 := by
+  classical
+  rcases hdiag with ⟨hscalar0, hric⟩
+  have h00 :
+      Ric (DifferentialGeometry.Geometry.Curvature.vec2 (basis 0) (basis 0)) = l1 := by
+    simpa [DifferentialGeometry.Geometry.Curvature.ricciCompAt_apply,
+      DifferentialGeometry.Geometry.Curvature.ricciDiag3] using hric 0 0
+  have h11 :
+      Ric (DifferentialGeometry.Geometry.Curvature.vec2 (basis 1) (basis 1)) = l2 := by
+    simpa [DifferentialGeometry.Geometry.Curvature.ricciCompAt_apply,
+      DifferentialGeometry.Geometry.Curvature.ricciDiag3] using hric 1 1
+  have h22 :
+      Ric (DifferentialGeometry.Geometry.Curvature.vec2 (basis 2) (basis 2)) = l3 := by
+    simpa [DifferentialGeometry.Geometry.Curvature.ricciCompAt_apply,
+      DifferentialGeometry.Geometry.Curvature.ricciDiag3] using hric 2 2
+  rw [hScalar, hscalar0]
+  rw [Fin.sum_univ_three]
+  simp [DifferentialGeometry.Geometry.Curvature.delta3, h00, h11, h22,
+    DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3]
 end DifferentialGeometry.Geometry.Curvature

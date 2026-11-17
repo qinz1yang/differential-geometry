@@ -76,7 +76,7 @@ theorem mixedCurvatureJet_value_succ_leftEndpoint {T : ℝ} (hT : 0 < T)
         (ricciEndAt (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric 0)
           (metricRicciAt (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric 0) x) (v j))) := by
   have hmem : (0 : ℝ) ∈ (RealTimeInterval.closedOpen 0 T hT).carrier := ⟨le_rfl, hT⟩
-  have hzero := derivWithin_closedOpen_inter_Iic_leftEndpoint
+  have hzero := DifferentialGeometry.Geometry.Curvature.derivWithin_closedOpen_inter_Iic_leftEndpoint
     (fun s : ℝ => J.value a b s x v) hT
   have h := J.time a b 0 hmem x v
   rw [hzero, zero_add] at h

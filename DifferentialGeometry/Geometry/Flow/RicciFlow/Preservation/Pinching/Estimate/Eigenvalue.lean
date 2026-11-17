@@ -97,12 +97,12 @@ theorem cubic_reaction_sub_pinching_term_nonneg_at
   have hScalarTrace :
       DifferentialGeometry.Geometry.Curvature.ScalarRealizesRicciTraceAt (I := I)
         (S.scalar t x) (S.ricciAt t x) DifferentialGeometry.Geometry.Curvature.delta3 basis := by
-    have htr := scalarTrace_delta (I := I) (S.base.metric t)
+    have htr := scalarRealizesRicciTraceAt_delta3 (I := I) (S.base.metric t)
       (S.ricciAt t x) horth
     simpa [SolutionOn.scalar_eq_metricTrace] using htr
   have hscalar :
       S.scalar t x = DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3 l1 l2 l3 :=
-    scalar_eq_diag (I := I) hScalarTrace hdiag0
+    scalar_eq_of_scalarRealizesRicciTraceAt_of_ricciDiagAt (I := I) hScalarTrace hdiag0
   have hscalarMetric :
       DifferentialGeometry.Geometry.Operator.metricTracePair0SAt (I := I)
           (S.base.metric t) (S.base.ricciAt t x) =

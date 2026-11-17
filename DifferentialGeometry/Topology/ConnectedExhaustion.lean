@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.Topology.Connected.TotallyDisconnected
 public import Mathlib.Topology.Compactness.SigmaCompact
 public import DifferentialGeometry.Topology.Exhaustion
 
@@ -84,3 +85,43 @@ theorem exists_connected_open_exhaustion [PreconnectedSpace X]
     ((connectedComponentIn_subset (V n) p).trans interior_subset)
 
 end CompactExhaustion
+
+namespace DifferentialGeometry.Topology
+
+open Set DifferentialGeometry.CheegerGromovCompactness
+
+theorem connectedSpace_of_exhaustsByOpen_isConnected {M : Type*} [TopologicalSpace M]
+    {U : ℕ → Set M} (hU : ExhaustsByOpen U) (hconn : ∀ k, IsConnected (U k)) :
+    ConnectedSpace M := by
+  have hcover : (⋃ k, U k) = Set.univ := by
+    refine Set.eq_univ_of_forall fun x => ?_
+    obtain ⟨k₀, hk₀⟩ := hU.subset ({x} : Set M) isCompact_singleton
+    exact Set.mem_iUnion.2 ⟨k₀, hk₀ k₀ le_rfl (Set.mem_singleton x)⟩
+  have hdir : DirectedOn (· ⊆ ·) (Set.range U) := by
+    rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩
+    exact ⟨U (max i j), ⟨max i j, rfl⟩, hU.subset_of_le (le_max_left i j),
+      hU.subset_of_le (le_max_right i j)⟩
+  have hpre : IsPreconnected (⋃ k, U k) := by
+    rw [← Set.sUnion_range]
+    exact IsPreconnected.sUnion_directed hdir fun s hs => by
+      obtain ⟨k, rfl⟩ := hs
+      exact (hconn k).isPreconnected
+  rw [connectedSpace_iff_univ, ← hcover]
+  refine ⟨?_, hpre⟩
+  obtain ⟨x, hx⟩ := (hconn 0).nonempty
+  exact ⟨x, Set.subset_iUnion U 0 hx⟩
+
+theorem not_connectedSpace_bool : ¬ ConnectedSpace Bool := by
+  intro hconn
+  exact Bool.false_ne_true
+    (PreconnectedSpace.constant hconn.toPreconnectedSpace (f := id) continuous_id
+      (x := false) (y := true))
+
+theorem exists_exhaustsByOpen_not_connected :
+    ∃ U : ℕ → Set Bool, ExhaustsByOpen U ∧ ¬ ConnectedSpace Bool :=
+  ⟨fun _ => Set.univ,
+    ⟨fun _ => isOpen_univ, fun _ => Set.subset_univ _,
+      fun _ _ => ⟨0, fun _ _ => Set.subset_univ _⟩⟩,
+    not_connectedSpace_bool⟩
+
+end DifferentialGeometry.Topology

@@ -132,7 +132,7 @@ theorem limit_einstein_of_tracefree_ricci_zero
     hsym with
     ⟨basis, l1, l2, l3, horth, hdiag⟩
   have hscalarTrace :=
-    DifferentialGeometry.RicciFlow.scalarTrace_delta (I := I) (M := L.N) g Ric horth
+    DifferentialGeometry.Geometry.Curvature.scalarRealizesRicciTraceAt_delta3 (I := I) (M := L.N) g Ric horth
   have hscalar :
       L.S.scalar t0 x = DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3 l1 l2 l3 := by
     calc
@@ -145,7 +145,7 @@ theorem limit_einstein_of_tracefree_ricci_zero
         Ric := by
             rfl
       _ = DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3 l1 l2 l3 := by
-            exact DifferentialGeometry.RicciFlow.scalar_eq_diag (I := I) hscalarTrace hdiag
+            exact DifferentialGeometry.Geometry.Curvature.scalar_eq_of_scalarRealizesRicciTraceAt_of_ricciDiagAt (I := I) hscalarTrace hdiag
   have hinv :
       Tensor0SBundle.MetricInverseInBasis (I := I) (M := L.N) g x basis
         DifferentialGeometry.Geometry.Curvature.delta3 :=

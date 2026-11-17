@@ -68,14 +68,6 @@ variable {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [T2Space M] [BoundarylessManifold I M]
 
-theorem ricciEndAt_metricRicciAt_eq_ricciSharp
-    (g : SmoothRiemannianMetric I M) (x : M) (w : TangentSpace I x) :
-    ricciEndAt (I := I) g (metricRicciAt (I := I) g x) w = ricciSharp (I := I) g x w := by
-  refine Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq g (fun z => ?_)
-  rw [ricciEnd_inner (I := I) g (metricRicciAt (I := I) g x) w z,
-    metricRicciAt_apply_eq_ricciTensor (I := I) g x w z,
-    inner_ricciSharp (I := I) g x w z]
-
 end RicciEnd
 
 section Bridge

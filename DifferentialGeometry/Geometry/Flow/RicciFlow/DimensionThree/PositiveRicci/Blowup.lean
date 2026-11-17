@@ -335,12 +335,12 @@ private theorem hamilton_rm_scalar_ctl
           (P.S.scalar t x) (P.S.ricciAt t x) DifferentialGeometry.Geometry.Curvature.delta3
             basis := by
       have htr :=
-        DifferentialGeometry.RicciFlow.scalarTrace_delta (I := I) (P.S.base.metric t)
+        DifferentialGeometry.Geometry.Curvature.scalarRealizesRicciTraceAt_delta3 (I := I) (P.S.base.metric t)
           (P.S.ricciAt t x) horth
       simpa [DifferentialGeometry.RicciFlow.SolutionOn.scalar_eq_metricTrace] using htr
     have hscalar_eq :
         P.S.scalar t x = DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3 l1 l2 l3 :=
-      DifferentialGeometry.RicciFlow.scalar_eq_diag (I := I) hScalarTrace hdiag
+      DifferentialGeometry.Geometry.Curvature.scalar_eq_of_scalarRealizesRicciTraceAt_of_ricciDiagAt (I := I) hScalarTrace hdiag
     change 0 <= P.S.scalar t x
     rw [hscalar_eq]
     unfold DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3
@@ -960,12 +960,12 @@ theorem hamilton_rescaled_curvature_bound
           (P.S.scalar τ x) (P.S.ricciAt τ x) DifferentialGeometry.Geometry.Curvature.delta3
             basis := by
       have htr :=
-        DifferentialGeometry.RicciFlow.scalarTrace_delta (I := I) (P.S.base.metric τ)
+        DifferentialGeometry.Geometry.Curvature.scalarRealizesRicciTraceAt_delta3 (I := I) (P.S.base.metric τ)
           (P.S.ricciAt τ x) horth
       simpa [DifferentialGeometry.RicciFlow.SolutionOn.scalar_eq_metricTrace] using htr
     have hscalar_eq :
         P.S.scalar τ x = DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3 l1 l2 l3 :=
-      DifferentialGeometry.RicciFlow.scalar_eq_diag (I := I) hScalarTrace hdiag
+      DifferentialGeometry.Geometry.Curvature.scalar_eq_of_scalarRealizesRicciTraceAt_of_ricciDiagAt (I := I) hScalarTrace hdiag
     change 0 <= P.S.scalar τ x
     rw [hscalar_eq]
     unfold DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3

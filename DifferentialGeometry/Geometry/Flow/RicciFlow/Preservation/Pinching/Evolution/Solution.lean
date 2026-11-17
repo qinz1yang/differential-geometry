@@ -271,7 +271,7 @@ theorem ricci_is_symmetric
     DifferentialGeometry.Geometry.Curvature.ricciFirstTraceAt_of_rm13 (I := I) (S.base.metric t)
       basis gInv hinv (S.ricciAt t x) (S.base.rm13 t x) (S.base.rm04 t x)
       hRic13 hLowerAt
-  exact ricciSym_rm04 (I := I) basis gInv
+  exact ricciSymAt_of_rm04 (I := I) basis gInv
     (S.ricciAt t x) (S.base.rm04 t x) hTrace
     (DifferentialGeometry.Geometry.Connection.rm04PairSymmAt_of_leviCivita_realizes
       (I := I) (g := S.base.metric t)
@@ -354,13 +354,13 @@ theorem riemann_from_ricci_trace
       DifferentialGeometry.Geometry.Curvature.RicciRealizesRm04FirstTraceAt (I := I)
         (S.ricciAt t x)
         (S.base.rm04 t x) DifferentialGeometry.Geometry.Curvature.delta3 basis :=
-    firstTrace_delta (I := I) (S.base.metric t) horth
+    ricciRealizesRm04FirstTraceAt_delta3 (I := I) (S.base.metric t) horth
       (S.ricciAt t x) (S.base.rm13 t x) (S.base.rm04 t x)
       hRic13 hLowerAt
   have hScalarTrace :
       DifferentialGeometry.Geometry.Curvature.ScalarRealizesRicciTraceAt (I := I) (S.scalar t x)
         (S.ricciAt t x) DifferentialGeometry.Geometry.Curvature.delta3 basis := by
-    have htr := scalarTrace_delta (I := I) (S.base.metric t)
+    have htr := scalarRealizesRicciTraceAt_delta3 (I := I) (S.base.metric t)
       (S.ricciAt t x) horth
     simpa [SolutionOn.scalar_eq_metricTrace] using htr
   exact DifferentialGeometry.Geometry.Curvature.traceDataOfFirst (I := I) (M := M) horth
@@ -387,13 +387,13 @@ theorem trace_free_ricci_reaction_relation_of_smooth_solution
   have hScalarTrace :
       DifferentialGeometry.Geometry.Curvature.ScalarRealizesRicciTraceAt (I := I) (S.scalar t x)
         (S.ricciAt t x) DifferentialGeometry.Geometry.Curvature.delta3 basis := by
-    have htr := scalarTrace_delta (I := I) (S.base.metric t)
+    have htr := scalarRealizesRicciTraceAt_delta3 (I := I) (S.base.metric t)
       (S.ricciAt t x) horth
     simpa [SolutionOn.scalar_eq_metricTrace] using htr
   have hscalar :
       S.scalar t x =
         DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3 l1 l2 l3 :=
-    scalar_eq_diag (I := I) hScalarTrace hdiag0
+    scalar_eq_of_scalarRealizesRicciTraceAt_of_ricciDiagAt (I := I) hScalarTrace hdiag0
   have hdiag :
       DifferentialGeometry.Geometry.Curvature.RicciDiagAt (I := I) (S.ricciAt t x)
         (S.scalar t x) l1 l2 l3 basis := by
@@ -662,7 +662,7 @@ theorem trace_free_ricci_norm_sq_nonneg
       (S.ricciAt t x) (hdim t x) (ricci_is_symmetric (I := I) S t x) with
     ⟨basis, l1, l2, l3, horth, hdiag⟩
   have hscalarTrace :=
-    scalarTrace_delta (I := I) (S.base.metric t) (S.ricciAt t x) horth
+    scalarRealizesRicciTraceAt_delta3 (I := I) (S.base.metric t) (S.ricciAt t x) horth
   have hscalar :
       S.scalar t x = DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3 l1 l2 l3 := by
     calc
@@ -672,7 +672,7 @@ theorem trace_free_ricci_norm_sq_nonneg
       _ = DifferentialGeometry.Geometry.Operator.metricTracePair0SAt (I := I) (S.base.metric t)
             (S.ricciAt t x) := by rfl
       _ = DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3 l1 l2 l3 := by
-            exact scalar_eq_diag (I := I) hscalarTrace hdiag
+            exact scalar_eq_of_scalarRealizesRicciTraceAt_of_ricciDiagAt (I := I) hscalarTrace hdiag
   have hinv :
       MetricInverseInBasis (I := I) (S.base.metric t) x basis
         DifferentialGeometry.Geometry.Curvature.delta3 :=

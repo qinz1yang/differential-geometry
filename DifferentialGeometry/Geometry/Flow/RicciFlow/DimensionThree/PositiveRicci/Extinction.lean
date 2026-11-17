@@ -49,7 +49,7 @@ theorem exists_hamilton_finite_time_flow_on_closed_open
   have hdim : Module.finrank Real E = 3 := hM.2.2.2
   have hscalar_pos : ∀ x : M,
       0 < metricScalarAt (I := I) (M := M) g0 x :=
-    scalar_pos_of_ricci (I := I) (M := M) g0 hdim hpos
+    scalar_pos_of_ricci_posDef (I := I) (M := M) g0 hdim hpos
   rcases exists_max_flow (I := I) (M := M) g0 hdim hscalar_pos with
     ⟨omega, h0ω, Smax, hSmax, hstart, hmax⟩
   have hcurv : Rm04NormSqUnboundedAt (I := I) Smax Smax.base.rm04 :=

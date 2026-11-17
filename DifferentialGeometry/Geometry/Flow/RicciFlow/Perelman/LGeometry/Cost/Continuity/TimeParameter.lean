@@ -98,25 +98,6 @@ theorem lRegularizedLag_time_cont
   rw [heq]
   exact hlag
 
-theorem lRegularizedTime_nhds (D : RealTimeInterval) (T a b : Real)
-    (hreg : ∀ s ∈ uIcc a b, T - s ^ 2 ∈ D.regular) :
-    ∀ᶠ R in nhds T, ∀ s ∈ uIcc a b, R - s ^ 2 ∈ D.regular := by
-  let J₀ : Set Real := (fun s : Real ↦ T - s ^ 2) '' uIcc a b
-  have hJ₀c : IsCompact J₀ :=
-    isCompact_uIcc.image_of_continuousOn
-      (continuous_const.sub (continuous_id.pow 2)).continuousOn
-  have hJ₀regularity : J₀ ⊆ D.regular := by
-    rintro _ ⟨s, hs, rfl⟩
-    exact hreg s hs
-  obtain ⟨delta, hdelta, hthick⟩ :=
-    hJ₀c.exists_thickening_subset_open D.regular_isOpen hJ₀regularity
-  filter_upwards [Metric.ball_mem_nhds T hdelta] with R hR s hs
-  apply hthick
-  apply Metric.mem_thickening_iff.mpr
-  refine ⟨T - s ^ 2, ⟨s, hs, rfl⟩, ?_⟩
-  rw [Metric.mem_ball] at hR
-  simpa only [dist_sub_right] using hR
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [CompactSpace M] in
@@ -127,7 +108,7 @@ theorem lRegularizedAction_T_cont
     (hreg : ∀ s ∈ uIcc a b, T - s ^ 2 ∈ D.regular) :
     ContinuousAt (fun R ↦ lRegularizedAction S R alpha a b) T := by
   obtain ⟨V, hVsub, hVopen, hTV⟩ := mem_nhds_iff.mp
-    (lRegularizedTime_nhds D T a b hreg)
+    (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.eventually_sub_sq_mem_regular_nhds D T a b hreg)
   have hlag := lRegularizedLag_time_cont (I := I) S hS alpha halpha
   have hlagV : ContinuousOn
       (fun q : ℝ × ℝ => lRegularizedLagrangian S q.1 alpha q.2)
@@ -159,7 +140,7 @@ theorem lCost_lt_T_event
     simpa only [uIcc_of_le hb0.le] using hreg
   have hregEvent : ∀ᶠ n in atTop, ∀ s ∈ Icc (0 : Real) (Real.sqrt tau),
       Tn n - s ^ 2 ∈ D.regular := by
-    have hnh := lRegularizedTime_nhds D T 0 (Real.sqrt tau) hregU
+    have hnh := DifferentialGeometry.Geometry.Curvature.RealTimeInterval.eventually_sub_sq_mem_regular_nhds D T 0 (Real.sqrt tau) hregU
     filter_upwards [hTn.eventually hnh] with n hn
     simpa only [uIcc_of_le hb0.le] using hn
   have hactEvent : ∀ᶠ n in atTop,

@@ -89,17 +89,6 @@ theorem not_exists_pastWindow_containing_zero_of_kLim {kappa : ℝ}
     simpa only [hK.regular_eq] using hreg h0
   exact lt_irrefl 0 (Set.mem_Iio.mp hmem)
 
-theorem exists_regular_window_containing_zero :
-    ∃ (D : RealTimeInterval) (a b : ℝ), Set.Ioo a b ⊆ D.regular ∧ (0 : ℝ) ∈ Set.Ioo a b := by
-  refine ⟨{ carrier := Set.univ
-            regular := Set.univ
-            initial := 0
-            initial_mem := trivial
-            regular_subset := fun _ _ => trivial
-            regular_isOpen := isOpen_univ
-            regular_mem_nhds := fun {_} _ => Filter.univ_mem },
-    -1, 1, fun _ _ => trivial, ⟨by norm_num, by norm_num⟩⟩
-
 theorem terminalSliceCurvatureKernelAt_parallel_of_sliceConstantRank_of_past
     {kappa : ℝ} (hK : KLim (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)
     {a b t : ℝ} (hb : b ≤ 0) (hreg : Set.Ioo a b ⊆ D.regular) (ht : t ∈ Set.Ioo a b)

@@ -1,11 +1,13 @@
 module
 
+public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Order.Interval.Set.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Topology.Algebra.Monoid
 public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.MetricSpace.Thickening
 public import Mathlib.Topology.Order.OrderClosed
 public import Mathlib.Topology.Order.Real
 
@@ -13,7 +15,8 @@ public import Mathlib.Topology.Order.Real
 
 set_option autoImplicit false
 
-open scoped Topology
+open Filter Set
+open scoped Topology Interval
 
 namespace DifferentialGeometry.Geometry.Curvature
 
@@ -100,6 +103,7 @@ structure RealTimeInterval where
   regular_subset : regular ⊆ carrier
   regular_isOpen : IsOpen regular
   regular_mem_nhds : ∀ {t : Real}, t ∈ regular -> carrier ∈ 𝓝 t
+
 
 namespace RealTimeInterval
 
@@ -826,6 +830,67 @@ theorem closedOpen_carrier_inter_Iic_ssubset {T t : ℝ} (hT : 0 < T)
   have hgt : t < (t + T) / 2 := by linarith [ht.2]
   exact absurd (Set.mem_of_mem_inter_right (hsub hmid)) (not_le.mpr hgt)
 
+
+theorem exists_regular_window_containing_zero :
+    ∃ (D : RealTimeInterval) (a b : ℝ), Set.Ioo a b ⊆ D.regular ∧ (0 : ℝ) ∈ Set.Ioo a b := by
+  refine ⟨{ carrier := Set.univ
+            regular := Set.univ
+            initial := 0
+            initial_mem := trivial
+            regular_subset := fun _ _ => trivial
+            regular_isOpen := isOpen_univ
+            regular_mem_nhds := fun {_} _ => Filter.univ_mem },
+    -1, 1, fun _ _ => trivial, ⟨by norm_num, by norm_num⟩⟩
+
+theorem eventually_sub_sq_mem_regular_nhds (D : RealTimeInterval) (T a b : Real)
+    (hreg : ∀ s ∈ uIcc a b, T - s ^ 2 ∈ D.regular) :
+    ∀ᶠ R in nhds T, ∀ s ∈ uIcc a b, R - s ^ 2 ∈ D.regular := by
+  let J₀ : Set Real := (fun s : Real ↦ T - s ^ 2) '' uIcc a b
+  have hJ₀c : IsCompact J₀ :=
+    isCompact_uIcc.image_of_continuousOn
+      (continuous_const.sub (continuous_id.pow 2)).continuousOn
+  have hJ₀regularity : J₀ ⊆ D.regular := by
+    rintro _ ⟨s, hs, rfl⟩
+    exact hreg s hs
+  obtain ⟨delta, hdelta, hthick⟩ :=
+    hJ₀c.exists_thickening_subset_open D.regular_isOpen hJ₀regularity
+  filter_upwards [Metric.ball_mem_nhds T hdelta] with R hR s hs
+  apply hthick
+  apply Metric.mem_thickening_iff.mpr
+  refine ⟨T - s ^ 2, ⟨s, hs, rfl⟩, ?_⟩
+  rw [Metric.mem_ball] at hR
+  simpa only [dist_sub_right] using hR
 end RealTimeInterval
 
+
+private theorem not_uniqueDiffWithinAt_singleton_zero :
+    ¬ UniqueDiffWithinAt ℝ ({0} : Set ℝ) 0 := by
+  intro h
+  have hcone : ∀ y ∈ tangentConeAt ℝ ({0} : Set ℝ) 0, y = 0 := by
+    intro y hy
+    obtain ⟨α, l, hl, c, d, hd0, hds, hcd⟩ := exists_fun_of_mem_tangentConeAt hy
+    have hzero : ∀ᶠ n in l, d n = 0 := by
+      filter_upwards [hds] with n hn
+      simpa using hn
+    have hlim : Tendsto (fun n => c n • d n) l (𝓝 0) := by
+      refine Tendsto.congr' ?_ tendsto_const_nhds
+      filter_upwards [hzero] with n hn
+      simp [hn]
+    exact tendsto_nhds_unique hcd hlim
+  have hspan : (Submodule.span ℝ (tangentConeAt ℝ ({0} : Set ℝ) 0) : Set ℝ) ⊆ {0} := by
+    intro y hy
+    exact Submodule.span_induction (p := fun z _ => z = 0)
+      (fun z hz => hcone z hz) rfl
+      (fun a b _ _ ha hb => by rw [ha, hb, add_zero])
+      (fun a b _ hb => by rw [hb, smul_zero]) hy
+  have hd : Dense ({0} : Set ℝ) := h.dense_tangentConeAt.mono hspan
+  have huniv : (Set.univ : Set ℝ) = {0} := by rw [← hd.closure_eq, closure_singleton]
+  have h10 : (1 : ℝ) = 0 := by
+    simpa using congrArg (fun s : Set ℝ => (1 : ℝ) ∈ s) huniv
+  norm_num at h10
+
+theorem derivWithin_closedOpen_inter_Iic_leftEndpoint (f : ℝ → ℝ) {T : ℝ} (hT : 0 < T) :
+    derivWithin f ((RealTimeInterval.closedOpen 0 T hT).carrier ∩ Set.Iic 0) 0 = 0 := by
+  rw [RealTimeInterval.closedOpen_carrier_inter_Iic_leftEndpoint hT]
+  exact derivWithin_zero_of_not_uniqueDiffWithinAt not_uniqueDiffWithinAt_singleton_zero
 end DifferentialGeometry.Geometry.Curvature

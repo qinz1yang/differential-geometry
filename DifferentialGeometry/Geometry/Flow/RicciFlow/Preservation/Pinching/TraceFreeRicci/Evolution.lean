@@ -408,7 +408,7 @@ theorem exists_eigenbasis_and_cubic_trace_with_trace_free_ricci_norm_sq_heat_equ
     have hscalar :
         scalar t x =
           DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3 (l1 t x) (l2 t x) (l3 t x) :=
-      scalar_eq_diag (I := I) (hScalarTrace t x (eigBasis t x) (heigOn t x))
+      scalar_eq_of_scalarRealizesRicciTraceAt_of_ricciDiagAt (I := I) (hScalarTrace t x (eigBasis t x) (heigOn t x))
         (hdiag0 t x)
     exact ⟨hscalar, hric⟩
   have hcube : ∀ t x,
@@ -625,7 +625,7 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_reactio
     have hscalar :
         scalar t x =
           DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3 (l1 t x) (l2 t x) (l3 t x) :=
-      scalar_eq_diag (I := I) (hScalarTrace t x (eigBasis t x) (heigOn t x))
+      scalar_eq_of_scalarRealizesRicciTraceAt_of_ricciDiagAt (I := I) (hScalarTrace t x (eigBasis t x) (heigOn t x))
         (hdiag0 t x)
     exact ⟨hscalar, hric⟩
   have hcube : ∀ t x,
@@ -736,7 +736,7 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_scalar_
     h_inv h_ricci h_lap hheatBasis hheat hdim hRicSymAt hcurv hRicFirst ?_
     hInv hRicSym
   intro t x basis horth
-  have htr := scalarTrace_delta (I := I) (S.base.metric t)
+  have htr := scalarRealizesRicciTraceAt_delta3 (I := I) (S.base.metric t)
     (S.ricciAt t x) horth
   simpa [SolutionOn.scalar_eq_metricTrace] using htr
 
@@ -810,7 +810,7 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_curvatu
     ricciNormLap nablaRic scalarLap gradScalarNormSq hscalarHeat h_inv
     h_ricci h_lap hheatBasis hheat hdim hRicSymAt hcurv ?_ hInv ?_
   · intro t x basis horth
-    exact firstTrace_delta (I := I) (S.base.metric t) horth
+    exact ricciRealizesRm04FirstTraceAt_delta3 (I := I) (S.base.metric t) horth
       (S.ricciAt t x) (Rm13 t x) (Rm04 t x) (hRic13 t x) (hLower t x)
   · intro t x i j
     simpa [ricciCompInFrame] using
@@ -896,9 +896,9 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_levi_ci
         DifferentialGeometry.Geometry.Curvature.RicciRealizesRm04FirstTraceAt (I := I)
           (S.ricciAt t x)
           (Rm04 t x) DifferentialGeometry.Geometry.Curvature.delta3 (heatBasis t x) :=
-      firstTrace_delta (I := I) (S.base.metric t) (hheat t x)
+      ricciRealizesRm04FirstTraceAt_delta3 (I := I) (S.base.metric t) (hheat t x)
         (S.ricciAt t x) (Rm13 t x) (Rm04 t x) (hRic13 t x) hLowerAt
-    exact ricciSym_rm04 (I := I) (heatBasis t x) DifferentialGeometry.Geometry.Curvature.delta3
+    exact ricciSymAt_of_rm04 (I := I) (heatBasis t x) DifferentialGeometry.Geometry.Curvature.delta3
       (S.ricciAt t x) (Rm04 t x) hTrace
       (DifferentialGeometry.Geometry.Connection.rm04PairSymmAt_of_leviCivita_realizes
         (I := I) (g := S.base.metric t)
@@ -1087,10 +1087,10 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_ricci_n
         DifferentialGeometry.Geometry.Curvature.RicciRealizesRm04FirstTraceAt (I := I)
           (S.ricciAt t x)
           (S.base.rm04 t x) DifferentialGeometry.Geometry.Curvature.delta3 (heatBasis t x) :=
-      firstTrace_delta (I := I) (S.base.metric t) (hheat t x)
+      ricciRealizesRm04FirstTraceAt_delta3 (I := I) (S.base.metric t) (hheat t x)
         (S.ricciAt t x) (S.base.rm13 t x) (S.base.rm04 t x)
         (hRic13 t x) hLowerAt
-    exact ricciSym_rm04 (I := I) (heatBasis t x) DifferentialGeometry.Geometry.Curvature.delta3
+    exact ricciSymAt_of_rm04 (I := I) (heatBasis t x) DifferentialGeometry.Geometry.Curvature.delta3
       (S.ricciAt t x) (S.base.rm04 t x) hTrace
       (DifferentialGeometry.Geometry.Connection.rm04PairSymmAt_of_leviCivita_realizes
         (I := I) (g := S.base.metric t)
@@ -1120,11 +1120,11 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_ricci_n
           (S.base.metric t))
         (Rm13 := S.base.rm13 t) (Rm04 := S.base.rm04 t)
         (hRm13 t) (hRm04 t) x
-    exact firstTrace_delta (I := I) (S.base.metric t) horth
+    exact ricciRealizesRm04FirstTraceAt_delta3 (I := I) (S.base.metric t) horth
       (S.ricciAt t x) (S.base.rm13 t x) (S.base.rm04 t x)
       (hRic13 t x) hLowerAt
   · intro t x basis horth
-    have htr := scalarTrace_delta (I := I) (S.base.metric t)
+    have htr := scalarRealizesRicciTraceAt_delta3 (I := I) (S.base.metric t)
       (S.ricciAt t x) horth
     simpa [SolutionOn.scalar_eq_metricTrace] using htr
 
@@ -1279,10 +1279,10 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_metric_
         DifferentialGeometry.Geometry.Curvature.RicciRealizesRm04FirstTraceAt (I := I)
           (S.ricciAt t x)
           (S.base.rm04 t x) DifferentialGeometry.Geometry.Curvature.delta3 (heatBasis t x) :=
-      firstTrace_delta (I := I) (S.base.metric t) (hheat t x)
+      ricciRealizesRm04FirstTraceAt_delta3 (I := I) (S.base.metric t) (hheat t x)
         (S.ricciAt t x) (S.base.rm13 t x) (S.base.rm04 t x)
         (hRic13 t x) hLowerAt
-    exact ricciSym_rm04 (I := I) (heatBasis t x) DifferentialGeometry.Geometry.Curvature.delta3
+    exact ricciSymAt_of_rm04 (I := I) (heatBasis t x) DifferentialGeometry.Geometry.Curvature.delta3
       (S.ricciAt t x) (S.base.rm04 t x) hTrace
       (DifferentialGeometry.Geometry.Connection.rm04PairSymmAt_of_leviCivita_realizes
         (I := I) (g := S.base.metric t)
