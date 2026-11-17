@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaTwoParameterDerivative
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaTwoParameterSmoothness
 public import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierOffCountable
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaMetricVariation
 public import DifferentialGeometry.Geometry.Measure.Area.Pullback
@@ -19,65 +20,6 @@ open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
 
-section Fixed
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-  [CompactSpace M] [T2Space M]
-
-theorem SmoothDiskExtension.exists_C1_barrier_of_area_two_parameter
-    {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
-    {Φ : ℝ → M ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M} {T : Set ℝ}
-    (hT : IsOpen T) (hT₀ : t₀ ∈ T)
-    (hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞
-      (fun p : ℝ × M => Φ p.1 p.2) (T ×ˢ univ))
-    (hΦ₀ : Φ t₀ = Diffeomorph.refl 𝓘(ℝ, E) M ∞)
-    (hconf : ∀ z ∈ Metric.closedBall 0 1, DiskMapConformalAt (G t₀) U z)
-    (hharm : ∀ z ∈ Metric.ball 0 1, diskMapTension (G t₀) U z = 0)
-    {A : ℝ → ℝ} {S : Set ℝ}
-    (hdom : ∀ᶠ s in 𝓝 t₀, s ∈ S → A s ≤ riemannianDiskArea (G s)
-      ((⟨Φ s, (Φ s).contMDiff.continuous⟩ : C(M, M)).comp u))
-    (hmin : A t₀ = riemannianDiskArea (G t₀) u) {b : ℝ}
-    (hb : (∫ z in Metric.closedBall (0 : ℂ) 1, diskMapMetricVariationDensity G t₀ U z) -
-      (∫ θ in -Real.pi..Real.pi,
-        (G t₀).inner (U (circleMap 0 1 θ))
-          (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun r => Φ r (U (circleMap 0 1 θ))) t₀ 1)
-          (diskMapInwardConormal (G t₀) U (circleMap 0 1 θ)) *
-            Real.sqrt (diskMapConformalCoefficient (G t₀) U (circleMap 0 1 θ))) < b) :
-    ∃ (V : Set ℝ) (F : ℝ → ℝ) (d : ℝ), IsOpen V ∧ t₀ ∈ V ∧ HasDerivAt F d t₀ ∧
-      F t₀ = A t₀ ∧ (∀ s ∈ V ∩ S, A s ≤ F s) ∧ d < b := by
-  have hd := (hu.hasDerivAt_area_two_parameter hG ht₀ hT hT₀ hΦ hΦ₀ hconf hharm).2.2
-  obtain ⟨O, hOsub, hO, hO₀⟩ := _root_.mem_nhds_iff.mp hdom
-  have hcomp : (⟨Φ t₀, (Φ t₀).contMDiff.continuous⟩ : C(M, M)).comp u = u := by
-    ext z
-    simp [hΦ₀]
-  refine ⟨O, fun t => riemannianDiskArea (G t)
-    ((⟨Φ t, (Φ t).contMDiff.continuous⟩ : C(M, M)).comp u), _, hO, hO₀, hd, ?_, ?_, hb⟩
-  · beta_reduce
-    rw [hmin, hcomp]
-  · intro s hs
-    exact hOsub hs.1 hs.2
-
-end Fixed
-
-section Cross
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  {A : Type*} [TopologicalSpace A] [ChartedSpace E A] [IsManifold 𝓘(ℝ, E) ∞ A] [T2Space A]
-  {Q : Type*} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q]
-
-theorem SmoothDiskExtension.area_comp_pullbackMetricCross
-    (Ψ : A ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ Q) (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
-    {w : C(closedDisk, A)} {W : ℂ → A} (hw : SmoothDiskExtension (E := E) w W) :
-    riemannianDiskArea g ((⟨Ψ, Ψ.contMDiff.continuous⟩ : C(A, Q)).comp w) =
-      riemannianDiskArea (Diffeomorph.pullbackMetricCross g Ψ) w := by
-  exact riemannianDiskArea_comp_of_pairing Ψ Ψ.contMDiff
-    (Diffeomorph.pullbackMetricCross g Ψ) g
-    (fun p v u => Diffeomorph.pullbackMetricCross_inner g Ψ p v u) hw
-
-end Cross
 
 end DifferentialGeometry.Geometry
 
@@ -126,7 +68,7 @@ theorem exists_C1_barrier_of_transport
             Real.sqrt (diskMapConformalCoefficient (G t₀) U (circleMap 0 1 θ))) < b) :
     ∃ (V : Set ℝ) (F : ℝ → ℝ) (d : ℝ), IsOpen V ∧ t₀ ∈ V ∧ HasDerivAt F d t₀ ∧
       F t₀ = A t₀ ∧ (∀ s ∈ V ∩ S, A s ≤ F s) ∧ d < b := by
-  refine hu.exists_C1_barrier_of_area_two_parameter hG ht₀ hTn hTn₀ hΦ hΦ₀ hconf hharm
+  refine hu.exists_c1_barrier_of_area_two_parameter hG ht₀ hTn hTn₀ hΦ hΦ₀ hconf hharm
     (A := A) (S := S) ?_ hmin hb
   filter_upwards [hspan] with s hs hsS
   have hw : SmoothDiskExtension (E := EuclideanSpace ℝ (Fin 3))

@@ -24,6 +24,8 @@ public import Mathlib.Topology.MetricSpace.HausdorffDimension
 public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalExistence
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.SliceDerivative
+public import DifferentialGeometry.Analysis.Calculus.Continuity.Extremum
+public import DifferentialGeometry.Analysis.Multilinear.Norm.OperatorNorm
 
 @[expose] public section
 
@@ -41,40 +43,11 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-theorem iteratedDerivWithin_slice_eq_iteratedFDerivWithin_apply
-    {F : ℝ × ℝ → G} {J : Set ℝ} (hJ : UniqueDiffOn ℝ J)
-    (hF : ContDiffOn ℝ ∞ F (univ ×ˢ J)) :
-    ∀ (n : ℕ) (x t : ℝ), t ∈ J →
-      iteratedDerivWithin n (fun y : ℝ => F (y, t)) univ x =
-        (iteratedFDerivWithin ℝ n F (univ ×ˢ J) (x, t)) (fun _ : Fin n => (1, 0)) := by
-  exact DifferentialGeometry.Analysis.iteratedDerivWithin_slice_eq_iteratedFDerivWithin_apply hJ hF
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
-theorem norm_sub_apply_le {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
-    {m : ℕ} (L₁ L₂ : (ℝ × ℝ) [×m]→L[ℝ] G) (u : Fin m → ℝ × ℝ) (hu : ‖u‖ ≤ 1) :
-    ‖L₁ u - L₂ u‖ ≤ ‖L₁ - L₂‖ := by
-  have h : (L₁ - L₂) u = L₁ u - L₂ u := sub_apply L₁ L₂ u
-  rw [← h]
-  calc ‖(L₁ - L₂) u‖ ≤ ‖L₁ - L₂‖ * ∏ i, ‖u i‖ := ContinuousMultilinearMap.le_opNorm _ _
-    _ ≤ ‖L₁ - L₂‖ * 1 := by
-        have hprod : ∏ i, ‖u i‖ ≤ ∏ _ : Fin m, (1 : ℝ) :=
-          Finset.prod_le_prod₀ (fun i _ => norm_nonneg _)
-            (fun i _ => (norm_le_pi_norm u i).trans hu)
-        simpa using mul_le_mul_of_nonneg_left hprod (norm_nonneg (L₁ - L₂))
-    _ = ‖L₁ - L₂‖ := mul_one _
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
 theorem contDiffOn_liftMap {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
     {c : CurveMap M} {J : Set ℝ} (hc : c.SmoothOn (I := I) J) :
     ContDiffOn ℝ ∞ (fun q : ℝ × ℝ => e.map (c.lift q.1 q.2)) (univ ×ˢ J) :=
   (e.smooth.comp_contMDiffOn hc).contDiffOn
-
-theorem exists_pos_le_of_continuousOn_pos {f : ℝ → ℝ}
-    (hf : ContinuousOn f (Icc (0 : ℝ) 1)) (hpos : ∀ x ∈ Icc (0 : ℝ) 1, 0 < f x) :
-    ∃ η > 0, ∀ x ∈ Icc (0 : ℝ) 1, η ≤ f x := by
-  obtain ⟨x₀, hx₀, hmin⟩ := isCompact_Icc.exists_isMinOn ⟨0, le_rfl, zero_le_one⟩ hf
-  refine ⟨f x₀ / 2, half_pos (hpos x₀ hx₀), fun x hx => ?_⟩
-  exact (by linarith [hpos x₀ hx₀] : f x₀ / 2 ≤ f x₀).trans (hmin hx)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
 theorem exists_nhds_slice_jet_variation {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
@@ -207,7 +180,7 @@ theorem exists_nhds_slice_jet_close {N : ℕ} (e : Width.SmoothLoopEmbedding (I 
               (univ ×ˢ Icc a d) (x, q.2.1)) (fun _ : Fin m => (1, 0)) -
             (iteratedFDerivWithin ℝ m (fun s : ℝ × ℝ => e.map ((c q₀.1).lift s.1 s.2))
               (univ ×ˢ Icc a d) (x, q.2.1)) (fun _ : Fin m => (1, 0))‖ ≤ ρ :=
-        (norm_sub_apply_le _ _ _ hu).trans (hρb (x, q.2.1) ⟨hx, q.2.2⟩)
+        (DifferentialGeometry.Analysis.norm_sub_apply_le _ _ _ hu).trans (hρb (x, q.2.1) ⟨hx, q.2.2⟩)
       have hb2 : ‖(iteratedFDerivWithin ℝ m (fun s : ℝ × ℝ => e.map ((c q₀.1).lift s.1 s.2))
               (univ ×ˢ Icc a d) (x, q.2.1)) (fun _ : Fin m => (1, 0)) -
             (iteratedFDerivWithin ℝ m (fun s : ℝ × ℝ => e.map ((c q₀.1).lift s.1 s.2))
@@ -241,7 +214,7 @@ theorem continuousAt_slice_smoothImmersion {N : ℕ}
           iteratedDeriv m (fun y : ℝ => e.map (c₁.map (y : AddCircle (1 : ℝ)))) x‖)
         (Icc (0 : ℝ) 1) :=
       continuousOn_const.sub (hgbase.sub hgc₁).norm
-    obtain ⟨η, hηpos, hη⟩ := exists_pos_le_of_continuousOn_pos hgap
+    obtain ⟨η, hηpos, hη⟩ := DifferentialGeometry.Analysis.exists_pos_le_of_continuousOn_pos hgap
       (fun x hx => sub_pos.mpr (hV x hx))
     obtain ⟨O, hO, hOb⟩ := exists_nhds_slice_jet_close e had hc hs m q₀
       (by linarith : 0 < η / 2)
@@ -503,7 +476,7 @@ theorem tendsto_slice_of_terminalClosure {N : ℕ}
         iteratedDeriv m (fun y : ℝ => e.map (d₀.map (y : AddCircle (1 : ℝ)))) x‖)
       (Icc (0 : ℝ) 1) :=
     continuousOn_const.sub (hcontT.sub hcont₀).norm
-  obtain ⟨η, hηpos, hη⟩ := exists_pos_le_of_continuousOn_pos hgap
+  obtain ⟨η, hηpos, hη⟩ := DifferentialGeometry.Analysis.exists_pos_le_of_continuousOn_pos hgap
     (fun x hx => sub_pos.mpr (hV x hx))
   obtain ⟨δ, hδpos, hδb⟩ := exists_nhds_slice_jet_variation e haT hsol.smooth m
     ⟨haT.le, le_rfl⟩ (by linarith : (0 : ℝ) < η / 2)

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurvivorConfinement
+public import DifferentialGeometry.Geometry.MinimalSurface.DiskConformal
 public import DifferentialGeometry.Geometry.MinimalSurface.NeckExclusion
 
 @[expose] public section

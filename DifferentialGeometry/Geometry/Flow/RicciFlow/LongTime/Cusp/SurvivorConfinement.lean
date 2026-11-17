@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ConformalDiskRadiusBound
+public import DifferentialGeometry.Geometry.MinimalSurface.DiskConformal
 public import DifferentialGeometry.Geometry.MinimalSurface.SurvivorConfinement
 
 @[expose] public section
@@ -54,6 +55,6 @@ theorem disk_range_subset_of_neck_exclusion (g : SmoothRiemannianMetric 𝓘(ℝ
     (htr : DiskWeakJordanTrace γ ((⟨Subtype.val, continuous_subtype_val⟩ : C(U, X)).comp q)) :
     range ((⟨Subtype.val, continuous_subtype_val⟩ : C(U, X)).comp q) ⊆ K₀ :=
   confined_in_survivor_of_neck_exclusion _ N Z hUs hV hUV hsep hUK hγ htr fun b =>
-    hNECK b (radius_bound g G hMor hloc (by norm_num) hlam)
+    hNECK b (radius_bound_of_conformal_open g G hMor hloc (by norm_num) hlam)
 
 end DifferentialGeometry.RicciFlow.LongTime

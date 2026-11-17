@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ConformalDiskRadiusBound
+public import DifferentialGeometry.Geometry.MinimalSurface.DiskConformal
 public import DifferentialGeometry.Geometry.MinimalSurface.PlanarStabilityForm
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 

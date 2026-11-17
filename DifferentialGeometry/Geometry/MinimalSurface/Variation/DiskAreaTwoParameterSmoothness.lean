@@ -7,6 +7,7 @@ public import Mathlib.MeasureTheory.Measure.Haar.Unique
 public import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierMajorant
 public import DifferentialGeometry.Geometry.Measure.Area.Positivity
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaTwoParameterDerivative
+public import DifferentialGeometry.Geometry.Measure.Area.Pullback
 public import DifferentialGeometry.Analysis.Integration.ParametricIntegral
 
 @[expose] public section
@@ -131,5 +132,76 @@ theorem SmoothDiskExtension.hasLocalSmoothUpperBarrier_of_area_two_parameter
   · rw [hmin, hcomp]
   · intro s hs
     exact hOsub hs.1.2 hs.2
+
+theorem SmoothDiskExtension.exists_c1_barrier_of_area_two_parameter
+    {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
+    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
+    {Φ : ℝ → M ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M} {T : Set ℝ}
+    (hT : IsOpen T) (hT₀ : t₀ ∈ T)
+    (hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞
+      (fun p : ℝ × M => Φ p.1 p.2) (T ×ˢ univ))
+    (hΦ₀ : Φ t₀ = Diffeomorph.refl 𝓘(ℝ, E) M ∞)
+    (hconf : ∀ z ∈ Metric.closedBall 0 1, DiskMapConformalAt (G t₀) U z)
+    (hharm : ∀ z ∈ Metric.ball 0 1, diskMapTension (G t₀) U z = 0)
+    {A : ℝ → ℝ} {S : Set ℝ}
+    (hdom : ∀ᶠ s in 𝓝 t₀, s ∈ S → A s ≤ riemannianDiskArea (G s)
+      ((⟨Φ s, (Φ s).contMDiff.continuous⟩ : C(M, M)).comp u))
+    (hmin : A t₀ = riemannianDiskArea (G t₀) u) {b : ℝ}
+    (hb : (∫ z in Metric.closedBall (0 : ℂ) 1, diskMapMetricVariationDensity G t₀ U z) -
+      (∫ θ in -Real.pi..Real.pi,
+        (G t₀).inner (U (circleMap 0 1 θ))
+          (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun r => Φ r (U (circleMap 0 1 θ))) t₀ 1)
+          (diskMapInwardConormal (G t₀) U (circleMap 0 1 θ)) *
+            Real.sqrt (diskMapConformalCoefficient (G t₀) U (circleMap 0 1 θ))) < b) :
+    ∃ (V : Set ℝ) (F : ℝ → ℝ) (d : ℝ), IsOpen V ∧ t₀ ∈ V ∧ HasDerivAt F d t₀ ∧
+      F t₀ = A t₀ ∧ (∀ s ∈ V ∩ S, A s ≤ F s) ∧ d < b := by
+  have hd := (hu.hasDerivAt_area_two_parameter hG ht₀ hT hT₀ hΦ hΦ₀ hconf hharm).2.2
+  obtain ⟨O, hOsub, hO, hO₀⟩ := _root_.mem_nhds_iff.mp hdom
+  have hcomp : (⟨Φ t₀, (Φ t₀).contMDiff.continuous⟩ : C(M, M)).comp u = u := by
+    ext z
+    simp [hΦ₀]
+  refine ⟨O, fun t => riemannianDiskArea (G t)
+    ((⟨Φ t, (Φ t).contMDiff.continuous⟩ : C(M, M)).comp u), _, hO, hO₀, hd, ?_, ?_, hb⟩
+  · beta_reduce
+    rw [hmin, hcomp]
+  · intro s hs
+    exact hOsub hs.1 hs.2
+
+section Cross
+
+variable {A : Type*} [TopologicalSpace A] [ChartedSpace E A] [IsManifold 𝓘(ℝ, E) ∞ A] [T2Space A]
+  {Q : Type*} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q]
+
+theorem SmoothDiskExtension.area_comp_pullbackMetricCross
+    (Ψ : A ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ Q) (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
+    {w : C(closedDisk, A)} {W : ℂ → A} (hw : SmoothDiskExtension (E := E) w W) :
+    riemannianDiskArea g ((⟨Ψ, Ψ.contMDiff.continuous⟩ : C(A, Q)).comp w) =
+      riemannianDiskArea (Diffeomorph.pullbackMetricCross g Ψ) w := by
+  exact riemannianDiskArea_comp_of_pairing Ψ Ψ.contMDiff
+    (Diffeomorph.pullbackMetricCross g Ψ) g
+    (fun p v u => Diffeomorph.pullbackMetricCross_inner g Ψ p v u) hw
+
+omit [FiniteDimensional ℝ E] [T2Space A] in
+theorem SmoothDiskExtension.area_transport_map
+    (ι : A → Q) (hι : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ ι)
+    (G : SmoothRiemannianMetric 𝓘(ℝ, E) A) (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
+    (hGι : ∀ (p : A) (v w : TangentSpace 𝓘(ℝ, E) p), G.inner p v w =
+      g.inner (ι p) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) ι p v) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) ι p w))
+    (Φ : A ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ A) {u : C(closedDisk, A)} {U : ℂ → A}
+    (hu : SmoothDiskExtension (E := E) u U) (v : C(closedDisk, Q))
+    (hv : ∀ z, v z = ι (Φ (u z))) :
+    riemannianDiskArea g v =
+      riemannianDiskArea G ((⟨Φ, Φ.contMDiff.continuous⟩ : C(A, A)).comp u) := by
+  have hw : SmoothDiskExtension (E := E) ((⟨Φ, Φ.contMDiff.continuous⟩ : C(A, A)).comp u)
+      (⇑Φ ∘ U) := hu.comp (⟨Φ, Φ.contMDiff.continuous⟩ : C(A, A)) Φ.contMDiff
+  have hveq : v = (⟨ι, hι.continuous⟩ : C(A, Q)).comp
+      ((⟨Φ, Φ.contMDiff.continuous⟩ : C(A, A)).comp u) := by
+    ext z
+    exact hv z
+  rw [hveq]
+  exact riemannianDiskArea_comp_of_pairing ι hι G g hGι hw
+
+end Cross
 
 end DifferentialGeometry.Geometry

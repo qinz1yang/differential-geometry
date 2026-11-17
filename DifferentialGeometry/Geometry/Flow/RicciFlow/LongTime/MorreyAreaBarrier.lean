@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskC1Barrier
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaTwoParameterSmoothness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaSemicontinuity
 
@@ -57,7 +58,7 @@ theorem exists_C1_barrier_of_window {t₀ : ℝ} (ht₀ : T ≤ t₀)
             Real.sqrt (diskMapConformalCoefficient (G t₀) U (circleMap 0 1 θ))) < b) :
     ∃ (V : Set ℝ) (B : ℝ → ℝ) (d : ℝ), IsOpen V ∧ t₀ ∈ V ∧ HasDerivAt B d t₀ ∧
       B t₀ = A t₀ ∧ (∀ s ∈ V ∩ Ici T, A s ≤ B s) ∧ d < b := by
-  refine hu.exists_C1_barrier_of_area_two_parameter hG hD hI ht₀I hΦ hΦ₀ hconf hharm
+  refine hu.exists_c1_barrier_of_area_two_parameter hG hD hI ht₀I hΦ hΦ₀ hconf hharm
     (A := A) (S := Ici T) ?_ (by rw [hG₀]; exact hmin) hb
   filter_upwards [hI.mem_nhds ht₀I] with s hs hsT
   obtain ⟨ι, hGι, hγι, hWι⟩ := hι s hs hsT

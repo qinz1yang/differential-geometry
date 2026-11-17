@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskC1Barrier
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaTwoParameterSmoothness
 public import DifferentialGeometry.Geometry.Measure.Area.Pullback
 
 @[expose] public section
@@ -15,34 +16,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
-
-section Pairing
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  {A : Type*} [TopologicalSpace A] [ChartedSpace E A] [IsManifold 𝓘(ℝ, E) ∞ A] [T2Space A]
-  {Q : Type*} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q]
-
-omit [FiniteDimensional ℝ E] [T2Space A] in
-theorem SmoothDiskExtension.area_transport_map
-    (ι : A → Q) (hι : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ ι)
-    (G : SmoothRiemannianMetric 𝓘(ℝ, E) A) (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
-    (hGι : ∀ (p : A) (v w : TangentSpace 𝓘(ℝ, E) p), G.inner p v w =
-      g.inner (ι p) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) ι p v) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) ι p w))
-    (Φ : A ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ A) {u : C(closedDisk, A)} {U : ℂ → A}
-    (hu : SmoothDiskExtension (E := E) u U) (v : C(closedDisk, Q))
-    (hv : ∀ z, v z = ι (Φ (u z))) :
-    riemannianDiskArea g v =
-      riemannianDiskArea G ((⟨Φ, Φ.contMDiff.continuous⟩ : C(A, A)).comp u) := by
-  have hw : SmoothDiskExtension (E := E) ((⟨Φ, Φ.contMDiff.continuous⟩ : C(A, A)).comp u)
-      (⇑Φ ∘ U) := hu.comp (⟨Φ, Φ.contMDiff.continuous⟩ : C(A, A)) Φ.contMDiff
-  have hveq : v = (⟨ι, hι.continuous⟩ : C(A, Q)).comp
-      ((⟨Φ, Φ.contMDiff.continuous⟩ : C(A, A)).comp u) := by
-    ext z
-    exact hv z
-  rw [hveq]
-  exact riemannianDiskArea_comp_of_pairing ι hι G g hGι hw
-
-end Pairing
 
 end DifferentialGeometry.Geometry
 
@@ -85,7 +58,7 @@ theorem exists_C1_barrier_of_transport_map
             Real.sqrt (diskMapConformalCoefficient (G t₀) U (circleMap 0 1 θ))) < b) :
     ∃ (V : Set ℝ) (F : ℝ → ℝ) (d : ℝ), IsOpen V ∧ t₀ ∈ V ∧ HasDerivAt F d t₀ ∧
       F t₀ = A t₀ ∧ (∀ s ∈ V ∩ S, A s ≤ F s) ∧ d < b := by
-  refine hu.exists_C1_barrier_of_area_two_parameter hG ht₀ hTn hTn₀ hΦ hΦ₀ hconf hharm
+  refine hu.exists_c1_barrier_of_area_two_parameter hG ht₀ hTn hTn₀ hΦ hΦ₀ hconf hharm
     (A := A) (S := S) ?_ hmin hb
   filter_upwards [hspan, hI] with s hs hsI hsS
   have hcont : Continuous fun z => ι s (Φ s (u z)) :=
