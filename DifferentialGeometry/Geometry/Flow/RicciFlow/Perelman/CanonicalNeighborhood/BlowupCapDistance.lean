@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalCapTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundModelCoveringBall
+public import DifferentialGeometry.Geometry.Metric.Distance.Scaling
 
 @[expose] public section
 
@@ -108,7 +109,8 @@ theorem BlowupLimit.eventually_deep_image
       Real.sqrt (S.scalar (t (L.subseq i)) (x (L.subseq i))) *
         Geometry.Metric.metricDistance (S.base.metric (t (L.subseq i))) (x (L.subseq i)) (L.map i z) := by
     dsimp [gi]
-    simp only [rescaledMetric, parabolicTime_zero, Geometry.Neck.metricDistance_scaleMetric, p, L.base_eq]
+    simp only [rescaledMetric, parabolicTime_zero, Geometry.Metric.metricDistance,
+      Geometry.riemannianEDistOf_toReal_scaleMetric, p, L.base_eq]
   rw [hscale] at hnormalized
   exact (div_le_iff₀ (Real.sqrt_pos.mpr (L.scale_pos i))).2 (by
     simpa only [mul_comm] using hnormalized)

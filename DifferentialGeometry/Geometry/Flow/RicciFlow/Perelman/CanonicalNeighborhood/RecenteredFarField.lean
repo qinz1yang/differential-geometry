@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornBoundedCurvatureFrontier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RecenteredScalarBoundReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundModelCoveringBall
+public import DifferentialGeometry.Geometry.Metric.Distance.Scaling
 public import DifferentialGeometry.Geometry.Metric.IntermediateValueDistance
 public import DifferentialGeometry.Analysis.Pinching.Admissible
 
@@ -329,8 +330,10 @@ theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
         Real.sqrt B * D + 1
     rw [DifferentialGeometry.RicciFlow.parabolicSolution_metric]
     simp only [DifferentialGeometry.RicciFlow.parabolicTime_zero]
-    rw [Geometry.Neck.metricDistance_scaleMetric]
-    nlinarith [Real.sqrt_nonneg B, hwy n]
+    rw [Geometry.Metric.metricDistance, Geometry.riemannianEDistOf_toReal_scaleMetric]
+    have hwy' : (riemannianEDistOf (((X n).term (i n)).S.base.metric (s n)) (w n) (y n)).toReal ≤ D :=
+      hwy n
+    nlinarith [Real.sqrt_nonneg B, hwy']
   have hscal : C < (termFn n).S.scalar 0 (y n) := by
     change C < (DifferentialGeometry.RicciFlow.parabolicSolution ((X n).term (i n)).S
       (s n) B hBpos (hmem n)).scalar 0 (y n)

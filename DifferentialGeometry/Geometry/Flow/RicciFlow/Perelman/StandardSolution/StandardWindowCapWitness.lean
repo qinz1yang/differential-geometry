@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCapSpatialCanonical
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardWindowBallPlacement
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardWindowComparison
+public import DifferentialGeometry.Geometry.Operator.Gradient.RegularSublevel
 
 @[expose] public section
 
@@ -136,8 +137,8 @@ theorem exists_window_cap_spatialCanonicalWitness_of_standard_close {ε Θ r : �
     (W0.domain.compact.image_of_continuousOn
       (F.contMDiffOn_toFun.continuousOn.mono hdomsrc)).isClosed
   have hfr : IsPreconnected (frontier W'.domain.carrier) := by
-    rw [hdom, ← Geometry.Neck.partialDiffeomorph_image_frontier_of_subset_source F hdomsrc
-      W0.domain.compact.isClosed himg]
+    rw [hdom, ← Geometry.Operator.partialDiffeomorph_image_frontier_of_subset_source F
+      W0.domain.compact.isClosed hdomsrc himg]
     exact (W0.isPreconnected_frontier_of_alternative_eq_cap hcd0).image _
       (F.contMDiffOn_toFun.continuousOn.mono ((frontier_subset_closure).trans
         (W0.domain.compact.isClosed.closure_subset.trans hdomsrc)))

@@ -3,6 +3,9 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalAlternativeTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapChainTransition
 public import DifferentialGeometry.Geometry.Neck.CompactDomainTransport
+public import DifferentialGeometry.Geometry.Operator.Gradient.RegularSublevel
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SourceTarget
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 
 @[expose] public section
 
@@ -22,34 +25,6 @@ universe u
 
 variable {M : Type u} {N : Type u} [TopologicalSpace M] [TopologicalSpace N]
   [ChartedSpace ThreeSpace M] [ChartedSpace ThreeSpace N]
-
-theorem _root_.DifferentialGeometry.Geometry.Neck.partialDiffeomorph_injOn_of_subset_source (F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel M N ∞)
-    {s : Set M} (hs : s ⊆ F.source) : InjOn (F : M → N) s := by
-  intro x hx y hy hxy
-  have h := congrArg F.invFun hxy
-  rwa [F.left_inv' (hs hx), F.left_inv' (hs hy)] at h
-
-theorem _root_.DifferentialGeometry.Geometry.Neck.partialDiffeomorph_image_inter_of_subset_source (F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel M N ∞)
-    {s t : Set M} (hs : s ⊆ F.source) (ht : t ⊆ F.source) :
-    F '' (s ∩ t) = F '' s ∩ F '' t :=
-  Set.image_inter_on fun _x hx _y hy hxy =>
-    partialDiffeomorph_injOn_of_subset_source F (Set.union_subset hs ht)
-      (Or.inr hx) (Or.inl hy) hxy
-
-theorem _root_.DifferentialGeometry.Geometry.Neck.partialDiffeomorph_isImage_image_of_subset_source (F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel M N ∞)
-    {s : Set M} (hs : s ⊆ F.source) :
-    F.toOpenPartialHomeomorph.IsImage s (F '' s) :=
-  F.toOpenPartialHomeomorph.isImage_image_of_subset_source hs
-
-theorem _root_.DifferentialGeometry.Geometry.Neck.partialDiffeomorph_image_interior_of_subset_source (F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel M N ∞)
-    {s : Set M} (hs : s ⊆ F.source) :
-    F '' interior s = interior (F '' s) :=
-  F.toOpenPartialHomeomorph.image_interior_of_subset_source hs
-
-theorem _root_.DifferentialGeometry.Geometry.Neck.partialDiffeomorph_image_frontier_of_subset_source (F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel M N ∞)
-    {s : Set M} (hs : s ⊆ F.source) (hsc : IsClosed s) (htc : IsClosed (F '' s)) :
-    F '' frontier s = frontier (F '' s) :=
-  F.toOpenPartialHomeomorph.image_frontier_of_subset_source hs hsc htc
 
 variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
@@ -130,7 +105,7 @@ def orderedNeckChainTransport
       obtain ⟨w, ⟨hw1, hw2⟩, hwe⟩ := hmem
       have : w = (c.necks i).map z := by
         rw [hmap i, partialDiffeomorph_trans_apply] at hwe
-        exact partialDiffeomorph_injOn_of_subset_source e (subset_refl e.source) hw1 hzs hwe
+        exact _root_.PartialDiffeomorph.injOn_of_subset_source e (subset_refl e.source) hw1 hzs hwe
       rwa [this] at hw2
     have hsrc := c.transition_increasing i j hij z hz0 hkj
     rw [StrongNeck.axial_fderiv_eq_of_right_trans e (hmap j) (hmap i) hz hzs]
@@ -184,9 +159,10 @@ def LocalCap.map
     core_boundary_eq := ?_ }
   · change e '' L.core.carrier ⊆ interior (e '' Um)
     exact (Set.image_mono L.core_inside).trans
-      (le_of_eq (partialDiffeomorph_image_interior_of_subset_source e hU))
+      (le_of_eq (e.toOpenPartialHomeomorph.image_interior_of_subset_source hU))
   · change e ym ∈ interior (e '' L.core.carrier)
-    rw [← partialDiffeomorph_image_interior_of_subset_source e hcore]
+    rw [← show e '' interior L.core.carrier = interior (e '' L.core.carrier) from
+      e.toOpenPartialHomeomorph.image_interior_of_subset_source hcore]
     exact ⟨ym, L.center_inside, rfl⟩
   · intro z hz
     rw [partialDiffeomorph_trans_source]
@@ -196,24 +172,24 @@ def LocalCap.map
     rw [← Set.image_union]
     exact congrArg _ L.union_eq
   · change e '' L.core.carrier ∩ e '' L.tube = frontier (e '' L.core.carrier)
-    rw [← partialDiffeomorph_image_inter_of_subset_source e hcore htube, L.overlap_eq,
-      partialDiffeomorph_image_frontier_of_subset_source e hcore hcore_closed hecore_closed]
+    rw [← _root_.PartialDiffeomorph.image_inter_of_subset_source e hcore htube, L.overlap_eq,
+      Geometry.Operator.partialDiffeomorph_image_frontier_of_subset_source e hcore_closed hcore hecore_closed]
   · change (L.tubeMap.trans e) '' (Set.univ ×ˢ ({0} : Set ℝ)) =
       frontier (e '' L.core.carrier)
     rw [partialDiffeomorph_image_trans, L.inner_boundary,
-      partialDiffeomorph_image_frontier_of_subset_source e hcore hcore_closed hecore_closed]
+      Geometry.Operator.partialDiffeomorph_image_frontier_of_subset_source e hcore_closed hcore hecore_closed]
   · rw [partialDiffeomorph_image_trans, L.outer_boundary,
-      partialDiffeomorph_image_frontier_of_subset_source e hU hU_closed heU_closed]
+      Geometry.Operator.partialDiffeomorph_image_frontier_of_subset_source e hU_closed hU heU_closed]
   · change frontier (e '' L.tube) = frontier (e '' L.core.carrier) ∪ frontier (e '' Um)
-    rw [← partialDiffeomorph_image_frontier_of_subset_source e htube htube_closed hetube_closed,
+    rw [← Geometry.Operator.partialDiffeomorph_image_frontier_of_subset_source e htube_closed htube hetube_closed,
       L.boundary_eq, Set.image_union,
-      partialDiffeomorph_image_frontier_of_subset_source e hcore hcore_closed hecore_closed,
-      partialDiffeomorph_image_frontier_of_subset_source e hU hU_closed heU_closed]
+      Geometry.Operator.partialDiffeomorph_image_frontier_of_subset_source e hcore_closed hcore hecore_closed,
+      Geometry.Operator.partialDiffeomorph_image_frontier_of_subset_source e hU_closed hU heU_closed]
   · change Disjoint (frontier (e '' L.core.carrier)) (frontier (e '' Um))
-    rw [← partialDiffeomorph_image_frontier_of_subset_source e hcore hcore_closed hecore_closed,
-      ← partialDiffeomorph_image_frontier_of_subset_source e hU hU_closed heU_closed]
+    rw [← Geometry.Operator.partialDiffeomorph_image_frontier_of_subset_source e hcore_closed hcore hecore_closed,
+      ← Geometry.Operator.partialDiffeomorph_image_frontier_of_subset_source e hU_closed hU heU_closed]
     exact L.boundaries_disjoint.image
-      (partialDiffeomorph_injOn_of_subset_source e (subset_refl e.source))
+      (_root_.PartialDiffeomorph.injOn_of_subset_source e (subset_refl e.source))
       (hcore_closed.frontier_subset.trans hcore) (hU_closed.frontier_subset.trans hU)
   · intro z
     rw [partialDiffeomorph_trans_apply, L.core_boundary_eq]

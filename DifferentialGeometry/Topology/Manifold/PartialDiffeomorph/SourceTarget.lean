@@ -45,4 +45,17 @@ noncomputable def sourceTargetDiffeomorph
       (fun y : t => (⟨e.symm (y : N), e.symm.toPartialEquiv.map_source y.2⟩ : s))).mp (by
         simpa only [Function.comp_def] using hbase)
 
+theorem injOn_of_subset_source (Φ : PartialDiffeomorph I J M N ∞) {s : Set M}
+    (hs : s ⊆ Φ.source) : InjOn (Φ : M → N) s := by
+  intro x hx y hy hxy
+  have h := congrArg Φ.invFun hxy
+  rwa [Φ.left_inv' (hs hx), Φ.left_inv' (hs hy)] at h
+
+theorem image_inter_of_subset_source (Φ : PartialDiffeomorph I J M N ∞) {s t : Set M}
+    (hs : s ⊆ Φ.source) (ht : t ⊆ Φ.source) :
+    Φ '' (s ∩ t) = Φ '' s ∩ Φ '' t :=
+  Set.image_inter_on fun _x hx _y hy hxy =>
+    injOn_of_subset_source Φ (Set.union_subset hs ht)
+      (Or.inr hx) (Or.inl hy) hxy
+
 end PartialDiffeomorph

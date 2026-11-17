@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.ChainDistance
+public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
+public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 public import DifferentialGeometry.Geometry.Metric.Scaling
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 
@@ -33,6 +35,13 @@ theorem riemannianCurveELength_scaleMetric (c : ℝ) (hc : 0 < c)
     unfold riemannianCurveSpeed
     rw [scaleMetric_inner, Real.sqrt_mul hc.le]]
   rw [ENNReal.ofReal_mul (Real.sqrt_nonneg _)]
+
+theorem riemannianEDistOf_toReal_scaleMetric (c : ℝ) (hc : 0 < c)
+    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x y : M) :
+    (riemannianEDistOf (scaleMetric c hc g) x y).toReal =
+      Real.sqrt c * (riemannianEDistOf g x y).toReal := by
+  rw [edistOf_scale (I := 𝓘(ℝ, E)) c hc g x y, ENNReal.toReal_mul,
+    ENNReal.toReal_ofReal (Real.sqrt_nonneg c)]
 
 theorem chainEDist_scale {α : Type*} {S : Set α} (c : ℝ) (hc : 0 < c)
     (L Lc : α → α → ℝ≥0∞)

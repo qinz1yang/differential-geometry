@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WholeComponentTransfer
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 
 @[expose] public section
 
@@ -393,7 +394,8 @@ theorem exists_round_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤
         hepsc
     linarith
   have hxint : F x ∈ interior (W.domain.map F hdomF).carrier := by
-    rw [CompactDomain.map_carrier, ← Geometry.Neck.partialDiffeomorph_image_interior_of_subset_source F hdomF]
+    rw [CompactDomain.map_carrier, ← show F '' interior W.domain.carrier = interior (F '' W.domain.carrier) from
+      F.toOpenPartialHomeomorph.image_interior_of_subset_source hdomF]
     exact ⟨x, W.center_inside, rfl⟩
   let A' : SpatialCanonicalAlternative g' eps' C2' (F x) (W.domain.map F hdomF).carrier :=
     SpatialCanonicalAlternative.round himg R'

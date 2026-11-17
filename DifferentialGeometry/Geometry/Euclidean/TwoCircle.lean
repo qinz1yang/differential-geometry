@@ -112,6 +112,26 @@ theorem twoCircle_neg (a b A B w P : ℝ) :
     twoCircle a b A B (-w) P = conj (twoCircle a b A B w P) := by
   apply Complex.ext <;> simp [neg_div]
 
+theorem twoCircle_congr_im {a b A B w P w' P' : ℝ}
+    (h : w * Real.sqrt P = w' * Real.sqrt P') :
+    twoCircle a b A B w P = twoCircle a b A B w' P' := by
+  unfold twoCircle
+  rw [h]
+
+theorem twoCircle_neg_neg (a b A B w P : ℝ) :
+    twoCircle (-a) (-b) A B w P = -conj (twoCircle a b A B w P) := by
+  apply Complex.ext
+  · simp only [twoCircle_re, neg_re, conj_re]
+    by_cases hb : b - a = 0
+    · have : -b - -a = 0 := by linarith
+      rw [hb, this]
+      simp
+    · have : -b - -a ≠ 0 := by intro h; apply hb; linarith
+      field_simp
+      ring
+  · simp only [twoCircle_im, neg_im, conj_im, neg_neg]
+    rw [show -b - -a = -(b - a) by ring, abs_neg]
+
 theorem twoCircle_im_pos (hab : a ≠ b) (hw : 0 < w) (hP : 0 < P) :
     0 < (twoCircle a b A B w P).im := by
   rw [twoCircle_im]

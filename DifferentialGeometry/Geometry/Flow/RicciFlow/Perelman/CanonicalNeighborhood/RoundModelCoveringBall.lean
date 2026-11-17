@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Diameter
 public import DifferentialGeometry.Geometry.Metric.Convergence.CrossModelDistanceTransfer
+public import DifferentialGeometry.Geometry.Metric.Distance.Scaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundCanonicalWitness
 
 @[expose] public section
@@ -21,14 +22,6 @@ universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-
-omit [T2Space M] [SigmaCompactSpace M] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.metricDistance_scaleMetric (c : ℝ) (hc : 0 < c)
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (x y : M) :
-    Metric.metricDistance (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) c hc g) x y =
-      Real.sqrt c * Metric.metricDistance g x y := by
-  rw [Metric.metricDistance, Metric.metricDistance, edistOf_scale, ENNReal.toReal_mul,
-    ENNReal.toReal_ofReal (Real.sqrt_nonneg c)]
 
 omit [SigmaCompactSpace M] in
 theorem metricDistance_le_of_roundComponent_diameterBound
@@ -101,10 +94,10 @@ theorem metricDistance_le_of_roundComponent_diameterBound
     rw [Metric.metricDistance]
     exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top hb).trans_eq
       (ENNReal.toReal_ofReal (by positivity))
-  rw [Geometry.Neck.metricDistance_scaleMetric (S.scalar t x) RC.Q_pos (S.base.metric t)
-    (RC.map RC.p) (RC.map z)] at hmd
+  rw [Geometry.Metric.metricDistance, Geometry.riemannianEDistOf_toReal_scaleMetric
+    (S.scalar t x) RC.Q_pos (S.base.metric t) (RC.map RC.p) (RC.map z)] at hmd
   rw [le_div_iff₀ hspos]
-  simpa only [mul_comm] using hmd
+  simpa only [Geometry.Metric.metricDistance, mul_comm] using hmd
 
 def RoundComponentEdistDiameterBound (Dia : ℝ) : Prop :=
   0 ≤ Dia ∧ ∀ {D : RealTimeInterval} {M : Type u} [TopologicalSpace M]

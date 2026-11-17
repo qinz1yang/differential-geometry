@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1HandleProductMap
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.MonotoneGluing
+public import DifferentialGeometry.Analysis.LinearAlgebra.Determinant
 
 @[expose] public section
 
@@ -22,15 +23,6 @@ local instance diskCharts_ASML1b3H : ChartedSpace (EuclideanHalfSpace 2) (Closed
 
 local instance diskSmooth_ASML1b3H : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
-
-theorem det_trans_symm_eq_one {A₀ A₁ : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2)}
-    (hA : LinearMap.det A₀.toLinearMap = LinearMap.det A₁.toLinearMap) :
-    LinearMap.det (A₁.trans A₀.symm).toLinearMap = 1 := by
-  have e : (A₁.trans A₀.symm).toLinearMap = A₀.symm.toLinearMap ∘ₗ A₁.toLinearMap := rfl
-  have e' : A₀.symm.toLinearMap ∘ₗ A₀.toLinearMap = LinearMap.id := by
-    ext x
-    simp
-  rw [e, LinearMap.det_comp, ← hA, ← LinearMap.det_comp, e', LinearMap.det_id]
 
 theorem EdgeHandle.exists_reparam_eq_necks_of_product {W : CompactCarrier.{u}} (H : EdgeHandle W)
     {ε : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 8)
@@ -54,7 +46,7 @@ theorem EdgeHandle.exists_reparam_eq_necks_of_product {W : CompactCarrier.{u}} (
       ∀ b (q : ClosedCell 2 × Icc (0 : ℝ) 1), |(q.2 : ℝ) - (iccEnd b : ℝ)| < 2 * ε →
         h q = N b (handleEnd b q) := by
   obtain ⟨α, hα⟩ := Geometry.Euclidean.exists_handlePlaneRot_eq ((A true).trans (A false).symm)
-    (det_trans_symm_eq_one hA)
+    (DifferentialGeometry.Analysis.det_trans_symm_eq_one hA)
   have h2ε : 2 * ε < 1 - 2 * ε := by linarith
   obtain ⟨φ, hφ, hφd, hφ0, hφ1⟩ := Analysis.exists_handleHeight (a := 2 * ε) (by linarith) (by linarith)
     (hT false) (hT true) (fun s hs => hTmono false s hs.1 hs.2)

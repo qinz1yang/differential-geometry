@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedTransfer
+public import DifferentialGeometry.Geometry.Metric.Distance.Scaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessProjection
 public import DifferentialGeometry.Topology.SigmaCompactOpen
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -98,7 +99,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.hasMargins_scaleMetric {g : Sm
         SpatialCanonicalAlternative.cap cc d at heq
       cases heq
       intro y hy
-      rw [hdiv, metricDistance_scaleMetric]
+      rw [hdiv, Geometry.Metric.metricDistance, Geometry.riemannianEDistOf_toReal_scaleMetric]
       exact mul_le_mul_of_nonneg_left (hdeep data deep hW y hy) hsc.le
     | positive whole data sec =>
       rw [hW] at heq

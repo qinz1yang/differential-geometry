@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapComparisonTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessTransport
+public import DifferentialGeometry.Geometry.Operator.Gradient.RegularSublevel
 
 @[expose] public section
 
@@ -191,7 +192,7 @@ theorem SpatialCanonicalAlternative.exists_transport_tolerance_of_metricComparis
     refine ⟨SpatialCanonicalAlternative.neck { neck := nk', region_eq := ?_, boundary_eq := ?_ }⟩
     · rw [hmap, partialDiffeomorph_image_trans]
       exact congrArg (fun s => F '' s) n.region_eq
-    · rw [← Geometry.Neck.partialDiffeomorph_image_frontier_of_subset_source F hWF hWc.isClosed hc.isClosed,
+    · rw [← Geometry.Operator.partialDiffeomorph_image_frontier_of_subset_source F hWc.isClosed hWF hc.isClosed,
         hmap, partialDiffeomorph_image_trans]
       exact congrArg (fun s => F '' s) n.boundary_eq
   · obtain ⟨hout, hmargin, hrho, hroom, hcpt, hball, htube, hdeep⟩ := hcap c d rfl

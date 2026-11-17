@@ -2,6 +2,10 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalCapTransport
+public import DifferentialGeometry.Geometry.Metric.Distance.Scaling
+public import DifferentialGeometry.Geometry.Operator.Gradient.RegularSublevel
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SourceTarget
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ParabolicRescalingReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundModelCoveringBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
@@ -151,7 +155,8 @@ theorem _root_.DifferentialGeometry.Geometry.Curvature.deep_scaleMetric {T : Set
     ∀ y ∈ T, 10000 / Real.sqrt (metricScalarAt (DifferentialGeometry.scaleMetric c hc g) x) ≤
       metricDistance (DifferentialGeometry.scaleMetric c hc g) x y := by
   intro y hy
-  rw [metricScalarAt_scaleMetric, div_sqrt_inv_mul_eq hc, Geometry.Neck.metricDistance_scaleMetric]
+  rw [metricScalarAt_scaleMetric, div_sqrt_inv_mul_eq hc, Geometry.Metric.metricDistance,
+    Geometry.riemannianEDistOf_toReal_scaleMetric]
   exact mul_le_mul_of_nonneg_left (deep y hy) (Real.sqrt_nonneg c)
 
 def _root_.DifferentialGeometry.Geometry.Neck.SpatialCanonicalAlternative.scaleMetric :
@@ -580,7 +585,7 @@ def _root_.DifferentialGeometry.Geometry.Neck.SpatialOrderedNeckChain.transport 
     apply ch.transition_increasing i j hij z hz.1
     obtain ⟨w, ⟨hw1, hw2⟩, hwe⟩ := hmem
     have hw : w = (ch.necks i).map z :=
-      Geometry.Neck.partialDiffeomorph_injOn_of_subset_source e (subset_refl e.source) hw1 hz.2 hwe
+      _root_.PartialDiffeomorph.injOn_of_subset_source e (subset_refl e.source) hw1 hz.2 hwe
     rwa [hw] at hw2
 
 omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
@@ -608,7 +613,7 @@ def _root_.DifferentialGeometry.Geometry.Neck.SpatialLocalNeck.pushforward {x : 
   boundary_eq := by
     have hc : IsCompact (e '' V) :=
       hVc.image_of_continuousOn (e.contMDiffOn_toFun.continuousOn.mono hV)
-    rw [← Geometry.Neck.partialDiffeomorph_image_frontier_of_subset_source e hV hVc.isClosed hc.isClosed,
+    rw [← Geometry.Operator.partialDiffeomorph_image_frontier_of_subset_source e hVc.isClosed hV hc.isClosed,
       DifferentialGeometry.Geometry.Neck.SpatialNeck.pushforward_map, partialDiffeomorph_image_trans]
     exact congrArg (fun s => e '' s) n.boundary_eq
 
@@ -653,9 +658,10 @@ def _root_.DifferentialGeometry.Geometry.Neck.SpatialLocalCap.pushforward {eps' 
     core_boundary_eq := ?_ }
   · change e '' L.core.carrier ⊆ interior (e '' V)
     exact (image_mono L.core_inside).trans
-      (le_of_eq (Geometry.Neck.partialDiffeomorph_image_interior_of_subset_source e hV))
+      (le_of_eq (e.toOpenPartialHomeomorph.image_interior_of_subset_source hV))
   · change e x ∈ interior (e '' L.core.carrier)
-    rw [← Geometry.Neck.partialDiffeomorph_image_interior_of_subset_source e hcore]
+    rw [← show e '' interior L.core.carrier = interior (e '' L.core.carrier) from
+      e.toOpenPartialHomeomorph.image_interior_of_subset_source hcore]
     exact ⟨x, L.center_inside, rfl⟩
   · intro z hz
     exact ⟨L.tube_domain hz, htube (L.tube_eq ▸ ⟨z, hz, rfl⟩)⟩
@@ -664,23 +670,23 @@ def _root_.DifferentialGeometry.Geometry.Neck.SpatialLocalCap.pushforward {eps' 
     rw [← image_union]
     exact congrArg _ L.union_eq
   · change e '' L.core.carrier ∩ e '' L.tube = frontier (e '' L.core.carrier)
-    rw [← Geometry.Neck.partialDiffeomorph_image_inter_of_subset_source e hcore htube, L.overlap_eq,
-      Geometry.Neck.partialDiffeomorph_image_frontier_of_subset_source e hcore hcoreC hecore]
+    rw [← _root_.PartialDiffeomorph.image_inter_of_subset_source e hcore htube, L.overlap_eq,
+      Geometry.Operator.partialDiffeomorph_image_frontier_of_subset_source e hcoreC hcore hecore]
   · change (L.tubeMap.trans e) '' (univ ×ˢ ({0} : Set ℝ)) = frontier (e '' L.core.carrier)
     rw [partialDiffeomorph_image_trans, L.inner_boundary,
-      Geometry.Neck.partialDiffeomorph_image_frontier_of_subset_source e hcore hcoreC hecore]
+      Geometry.Operator.partialDiffeomorph_image_frontier_of_subset_source e hcoreC hcore hecore]
   · rw [partialDiffeomorph_image_trans, L.outer_boundary,
-      Geometry.Neck.partialDiffeomorph_image_frontier_of_subset_source e hV hVc.isClosed heV]
+      Geometry.Operator.partialDiffeomorph_image_frontier_of_subset_source e hVc.isClosed hV heV]
   · change frontier (e '' L.tube) = frontier (e '' L.core.carrier) ∪ frontier (e '' V)
-    rw [← Geometry.Neck.partialDiffeomorph_image_frontier_of_subset_source e htube htubeC hetube,
+    rw [← Geometry.Operator.partialDiffeomorph_image_frontier_of_subset_source e htubeC htube hetube,
       L.boundary_eq, image_union,
-      Geometry.Neck.partialDiffeomorph_image_frontier_of_subset_source e hcore hcoreC hecore,
-      Geometry.Neck.partialDiffeomorph_image_frontier_of_subset_source e hV hVc.isClosed heV]
+      Geometry.Operator.partialDiffeomorph_image_frontier_of_subset_source e hcoreC hcore hecore,
+      Geometry.Operator.partialDiffeomorph_image_frontier_of_subset_source e hVc.isClosed hV heV]
   · change Disjoint (frontier (e '' L.core.carrier)) (frontier (e '' V))
-    rw [← Geometry.Neck.partialDiffeomorph_image_frontier_of_subset_source e hcore hcoreC hecore,
-      ← Geometry.Neck.partialDiffeomorph_image_frontier_of_subset_source e hV hVc.isClosed heV]
+    rw [← Geometry.Operator.partialDiffeomorph_image_frontier_of_subset_source e hcoreC hcore hecore,
+      ← Geometry.Operator.partialDiffeomorph_image_frontier_of_subset_source e hVc.isClosed hV heV]
     exact L.boundaries_disjoint.image
-      (Geometry.Neck.partialDiffeomorph_injOn_of_subset_source e (subset_refl e.source))
+      (_root_.PartialDiffeomorph.injOn_of_subset_source e (subset_refl e.source))
       (hcoreC.frontier_subset.trans hcore) (hVc.isClosed.frontier_subset.trans hV)
   · intro z
     rw [partialDiffeomorph_trans_apply, L.core_boundary_eq]
@@ -866,7 +872,7 @@ theorem _root_.DifferentialGeometry.Geometry.Curvature.metricDistance_le_of_isom
   obtain ⟨y', hy', hyy⟩ := hmem
   have hy's : y' ∈ e.source := hsrc (riemannianClosedBallOf_mono h x hdR.le hy')
   have hyy' : y' = y :=
-    Geometry.Neck.partialDiffeomorph_injOn_of_subset_source e (subset_refl e.source) hy's hy hyy
+    _root_.PartialDiffeomorph.injOn_of_subset_source e (subset_refl e.source) hy's hy hyy
   subst hyy'
   exact ENNReal.toReal_le_of_le_ofReal hd hy'
 
@@ -874,7 +880,7 @@ omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [IsMan
   [SigmaCompactSpace N] in
 private theorem _root_.DifferentialGeometry.Geometry.Curvature.injective_isoSource (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞) :
     Function.Injective (fun q : isoSource e => e q) := fun p q hpq =>
-  Subtype.ext (Geometry.Neck.partialDiffeomorph_injOn_of_subset_source e (subset_refl e.source) p.2 q.2 hpq)
+  Subtype.ext (_root_.PartialDiffeomorph.injOn_of_subset_source e (subset_refl e.source) p.2 q.2 hpq)
 
 theorem _root_.DifferentialGeometry.Geometry.Curvature.riemannianVolumeMeasure_image_eq_of_isometryOn (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞)
     (hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace ThreeSpaceModel z,
@@ -1020,7 +1026,8 @@ def _root_.DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.pushforwar
     volume := ?_
     gradient := ?_ }
   · change e x ∈ interior (e '' W.domain.carrier)
-    rw [← Geometry.Neck.partialDiffeomorph_image_interior_of_subset_source e hdom]
+    rw [← show e '' interior W.domain.carrier = interior (e '' W.domain.carrier) from
+      e.toOpenPartialHomeomorph.image_interior_of_subset_source hdom]
     exact ⟨x, W.center_inside, rfl⟩
   · change riemannianBallOf g (e x) W.radius ⊆ e '' W.domain.carrier
     rw [← hB1]

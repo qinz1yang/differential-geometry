@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeCorner
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
+public import DifferentialGeometry.Analysis.LinearAlgebra.Determinant
 
 @[expose] public section
 
@@ -22,26 +23,6 @@ theorem outerBridge_neg_b (K y η w q : ℝ) :
   · simp only [outerBridge, hq, DifferentialGeometry.Geometry.Euclidean.twoCircle_re, neg_re, conj_re]
     ring
   · simp [outerBridge, hq, DifferentialGeometry.Geometry.Euclidean.twoCircle_im, abs_neg]
-
-theorem twoCircle_congr_im {a b A B w P w' P' : ℝ}
-    (h : w * Real.sqrt P = w' * Real.sqrt P') :
-    DifferentialGeometry.Geometry.Euclidean.twoCircle a b A B w P = DifferentialGeometry.Geometry.Euclidean.twoCircle a b A B w' P' := by
-  unfold DifferentialGeometry.Geometry.Euclidean.twoCircle
-  rw [h]
-
-theorem twoCircle_neg_ab (a b A B w P : ℝ) :
-    DifferentialGeometry.Geometry.Euclidean.twoCircle (-a) (-b) A B w P = -conj (DifferentialGeometry.Geometry.Euclidean.twoCircle a b A B w P) := by
-  apply Complex.ext
-  · simp only [DifferentialGeometry.Geometry.Euclidean.twoCircle_re, neg_re, conj_re]
-    by_cases hb : b - a = 0
-    · have : -b - -a = 0 := by linarith
-      rw [hb, this]
-      simp
-    · have : -b - -a ≠ 0 := by intro h; apply hb; linarith
-      field_simp
-      ring
-  · simp only [DifferentialGeometry.Geometry.Euclidean.twoCircle_im, neg_im, conj_im, neg_neg]
-    rw [show -b - -a = -(b - a) by ring, abs_neg]
 
 namespace ConeShape
 
@@ -290,7 +271,7 @@ theorem swap_bridgeTwoC {z : ℂ} (hz : z ∈ σ.domTwoC) (hz' : σ.swapPt z ∈
         _ = (b * Real.sqrt q') * σ.wallSide 2 z := by rw [h3]
         _ = b * σ.wallSide 2 z * Real.sqrt q' := by ring
   rw [bridgeTwoC, bridgeTwoC, σ.swap_etaOne hθ, σ.swap_etaTwoC hθ, σ.swap_constK hθ, innerBridge,
-    innerBridge, ← twoCircle_neg_ab]
+    innerBridge, ← DifferentialGeometry.Geometry.Euclidean.twoCircle_neg_neg]
   conv_rhs => rw [twoCircle_swap, neg_neg]
   set C := (coneProfile σ.constK (σ.etaTwoC z) + coneProfile σ.constK (σ.etaOne z) + 3) *
     (9 - (coneProfile σ.constK (σ.etaTwoC z) - coneProfile σ.constK (σ.etaOne z)) ^ 2) *
@@ -305,7 +286,7 @@ theorem swap_bridgeTwoC {z : ℂ} (hz : z ∈ σ.domTwoC) (hz' : σ.swapPt z ∈
     have h1 := innerCofactor_pos hK hη₂ hη₁ hq
     rw [innerCofactor_eq, ← hC] at h1
     nlinarith [h1]
-  apply twoCircle_congr_im
+  apply DifferentialGeometry.Geometry.Euclidean.twoCircle_congr_im
   rw [innerCofactor_eq, innerCofactor_eq, hC', ← hC, Real.sqrt_mul hC0, Real.sqrt_mul hC0]
   linear_combination (Real.sqrt C) * key.symm
 
@@ -314,14 +295,6 @@ theorem contDiffAt_mirror {g : ℂ → ℂ} {z : ℂ} (hg : ContDiffAt ℝ ∞ g
   have hs : ContDiffAt ℝ ∞ σ.swapPt z :=
     (contDiffAt_const.sub (conjCLE : ℂ →L[ℝ] ℂ).contDiff.contDiffAt)
   exact (-(conjCLE : ℂ →L[ℝ] ℂ)).contDiff.contDiffAt.comp z (hg.comp z hs)
-
-theorem det_neg_conj_comp (A : ℂ →L[ℝ] ℂ) :
-    ((-(conjCLE : ℂ →L[ℝ] ℂ)).comp (A.comp (-(conjCLE : ℂ →L[ℝ] ℂ)))).det = A.det := by
-  simp only [ContinuousLinearMap.det]
-  change LinearMap.det (((-(conjCLE : ℂ →L[ℝ] ℂ) : ℂ →L[ℝ] ℂ) : ℂ →ₗ[ℝ] ℂ) ∘ₗ
-    ((A : ℂ →ₗ[ℝ] ℂ) ∘ₗ ((-(conjCLE : ℂ →L[ℝ] ℂ) : ℂ →L[ℝ] ℂ) : ℂ →ₗ[ℝ] ℂ))) = _
-  rw [LinearMap.det_comp, LinearMap.det_comp, det_neg_conj_clm]
-  ring
 
 theorem det_fderiv_mirror {g : ℂ → ℂ} {z : ℂ} (hg : DifferentiableAt ℝ g (σ.swapPt z)) :
     (fderiv ℝ (fun w => -conj (g (σ.swapPt w))) z).det = (fderiv ℝ g (σ.swapPt z)).det := by
@@ -333,7 +306,7 @@ theorem det_fderiv_mirror {g : ℂ → ℂ} {z : ℂ} (hg : DifferentiableAt ℝ
       ((-(conjCLE : ℂ →L[ℝ] ℂ)).comp ((fderiv ℝ g (σ.swapPt z)).comp
         (-(conjCLE : ℂ →L[ℝ] ℂ)))) z :=
     (-(conjCLE : ℂ →L[ℝ] ℂ)).hasFDerivAt.comp z h1
-  rw [h2.fderiv, det_neg_conj_comp]
+  rw [h2.fderiv, DifferentialGeometry.Analysis.det_neg_conj_comp]
 
 theorem continuous_swapPt : Continuous σ.swapPt :=
   continuous_const.sub continuous_conj

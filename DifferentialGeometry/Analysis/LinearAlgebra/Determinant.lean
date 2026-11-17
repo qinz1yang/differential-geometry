@@ -1,9 +1,13 @@
 module
 
+public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Operator.LinearIsometry
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.Topology.Algebra.Module.Determinant
+public import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
 
 @[expose] public section
 
@@ -108,5 +112,31 @@ theorem sign_det_comp_eq_sign_det_frame
   change SignType.sign (LinearMap.det (L.comp Φ)) = SignType.sign A.det
   rw [← hMdet]
   exact hsign.symm
+
+namespace Analysis
+
+open Complex
+
+theorem det_trans_symm_eq_one {A₀ A₁ : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2)}
+    (hA : LinearMap.det A₀.toLinearMap = LinearMap.det A₁.toLinearMap) :
+    LinearMap.det (A₁.trans A₀.symm).toLinearMap = 1 := by
+  have e : (A₁.trans A₀.symm).toLinearMap = A₀.symm.toLinearMap ∘ₗ A₁.toLinearMap := rfl
+  have e' : A₀.symm.toLinearMap ∘ₗ A₀.toLinearMap = LinearMap.id := by
+    ext x
+    simp
+  rw [e, LinearMap.det_comp, ← hA, ← LinearMap.det_comp, e', LinearMap.det_id]
+
+theorem det_neg_conj_comp (A : ℂ →L[ℝ] ℂ) :
+    ((-(conjCLE : ℂ →L[ℝ] ℂ)).comp (A.comp (-(conjCLE : ℂ →L[ℝ] ℂ)))).det = A.det := by
+  have hdet : LinearMap.det ((-(conjCLE : ℂ →L[ℝ] ℂ) : ℂ →L[ℝ] ℂ) : ℂ →ₗ[ℝ] ℂ) = -1 := by
+    rw [Geometry.complex_linearMap_det]
+    simp
+  simp only [ContinuousLinearMap.det]
+  change LinearMap.det (((-(conjCLE : ℂ →L[ℝ] ℂ) : ℂ →L[ℝ] ℂ) : ℂ →ₗ[ℝ] ℂ) ∘ₗ
+    ((A : ℂ →ₗ[ℝ] ℂ) ∘ₗ ((-(conjCLE : ℂ →L[ℝ] ℂ) : ℂ →L[ℝ] ℂ) : ℂ →ₗ[ℝ] ℂ))) = _
+  rw [LinearMap.det_comp, LinearMap.det_comp, hdet]
+  ring
+
+end Analysis
 
 end DifferentialGeometry
