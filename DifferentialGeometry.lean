@@ -31457,3 +31457,6 @@ public import DifferentialGeometry.Geometry.Neck.SpatialNeckCurvatureBound
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckCurvatureDistance
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckDetection
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckNormalization
+public import DifferentialGeometry.Analysis.Calculus.Complex.Mul
+public import DifferentialGeometry.Analysis.Calculus.MeanValue.Arrival
+public import DifferentialGeometry.Topology.Torus.Basic

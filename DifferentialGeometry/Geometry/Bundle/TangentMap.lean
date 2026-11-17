@@ -103,6 +103,10 @@ theorem contMDiffOn_source_partialWithin {r : V → M} {U : Set V}
   (contMDiffOn_source_tangentMapWithin hU hr hmn).comp
     (contMDiff_id.prodMk contMDiff_const).contMDiffOn (fun _ hz => ⟨hz, mem_univ _⟩)
 
+theorem continuous_tangentFibre_real :
+    Continuous fun v : TangentBundle 𝓘(ℝ, ℝ) ℝ => (v.2 : ℝ) :=
+  continuous_snd.comp (tangentBundleModelSpaceHomeomorph 𝓘(ℝ, ℝ)).continuous
+
 end DifferentialGeometry.Geometry
 
 end

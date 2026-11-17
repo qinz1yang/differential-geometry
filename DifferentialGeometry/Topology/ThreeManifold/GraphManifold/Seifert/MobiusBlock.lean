@@ -6,6 +6,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusRefibration
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledGluing
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
+public import DifferentialGeometry.Analysis.Calculus.Complex.Mul
+public import DifferentialGeometry.Topology.Torus.Basic
 
 @[expose] public section
 
@@ -77,13 +79,6 @@ theorem pantsFirstScale_pos {ζ : ℂ} (h1 : ζ ≠ 3 / 2) (h2 : ζ ≠ -(3 / 2)
 theorem pantsFirstScale_nonneg (ζ : ℂ) : 0 ≤ pantsFirstScale ζ := Real.sqrt_nonneg _
 
 theorem pantsSecondScale_nonneg (ζ : ℂ) : 0 ≤ pantsSecondScale ζ := Real.sqrt_nonneg _
-
-theorem contMDiffAt_complex_mul {F G X : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [TopologicalSpace G] {J : ModelWithCorners ℝ F G} [TopologicalSpace X] [ChartedSpace G X]
-    {f g : X → ℂ} {x : X} (hf : ContMDiffAt J 𝓘(ℝ, ℂ) ∞ f x)
-    (hg : ContMDiffAt J 𝓘(ℝ, ℂ) ∞ g x) : ContMDiffAt J 𝓘(ℝ, ℂ) ∞ (fun y => f y * g y) x := by
-  have hm : ContDiff ℝ ∞ (fun q : ℂ × ℂ => q.1 * q.2) := contDiff_fst.mul contDiff_snd
-  exact hm.contMDiff.contMDiffAt.comp x (hf.prodMk_space hg)
 
 theorem norm_pantsPair (ζ : ℂ) (μ v : Circle) :
     ‖(pantsFirstScale ζ : ℂ) * (μ : ℂ) * ((v⁻¹ : Circle) : ℂ)‖ ^ 2 +
@@ -193,11 +188,11 @@ theorem contMDiffAt_pantsSectionPoint {y : PlaneLift.{u} × Circle} (hy : pantsG
     (hs.mem_nhds (show (y, v) ∈ s from hy))
   · intro p hp
     simp only [pantsSectionPoint, sphereFirst_sphereOfPair]
-    exact (contMDiffAt_complex_mul (contMDiffAt_complex_mul (hA p hp) (hμ p))
+    exact (Analysis.contMDiffAt_complex_mul (Analysis.contMDiffAt_complex_mul (hA p hp) (hμ p))
       (hvi p)).contMDiffWithinAt
   · intro p hp
     simp only [pantsSectionPoint, sphereSecond_sphereOfPair]
-    exact (contMDiffAt_complex_mul (hB p hp) (hv p)).contMDiffWithinAt
+    exact (Analysis.contMDiffAt_complex_mul (hB p hp) (hv p)).contMDiffWithinAt
 
 theorem contMDiffAt_pantsSection {y : PlaneLift.{u} × Circle} (hy : pantsGood y) :
     ContMDiffAt PlaneCircleModel (𝓡 3) ∞ pantsSection.{u} y :=
@@ -650,11 +645,11 @@ theorem contMDiffAt_solidSectionPoint {y : PlaneLift.{u} × Circle} (hy : coneGo
     (hs.mem_nhds (show (y, v) ∈ s from hy))
   · intro p hp
     simp only [solidSectionPoint, sphereFirst_sphereOfPair]
-    exact (contMDiffAt_complex_mul (contMDiffAt_complex_mul (hA p hp) (hz p))
+    exact (Analysis.contMDiffAt_complex_mul (Analysis.contMDiffAt_complex_mul (hA p hp) (hz p))
       (hvi p)).contMDiffWithinAt
   · intro p hp
     simp only [solidSectionPoint, sphereSecond_sphereOfPair]
-    exact (contMDiffAt_complex_mul (hB p hp) (hv p)).contMDiffWithinAt
+    exact (Analysis.contMDiffAt_complex_mul (hB p hp) (hv p)).contMDiffWithinAt
 
 theorem contMDiffAt_solidSection {y : PlaneLift.{u} × Circle} (hy : coneGood y) :
     ContMDiffAt PlaneCircleModel (𝓡 3) ∞ solidSection.{u} y :=
@@ -843,12 +838,6 @@ theorem seamMatching_meridian :
   rw [torusMatrix_seamMatching]
   simp [smulVec, seamMatrix]
 
-theorem circle_seam_inv (t : Torus) :
-    conj (((t.1 ^ (-2 : ℤ) * t.2 : Circle)) : ℂ) = (t.1 : ℂ) ^ 2 * ((t.2⁻¹ : Circle) : ℂ) := by
-  rw [← Circle.coe_inv_eq_conj, mul_inv_rev, zpow_neg, inv_inv, Circle.coe_mul, Circle.coe_zpow,
-    mul_comm]
-  norm_cast
-
 theorem productCollar_hole_val (j : Fin 3) (t : Torus) :
     (productCollar.{u} 3 (Or.inr rfl) j (t, halfZero)).val =
       (ULift.up (planarCircleMap 3 j t.1), t.2) :=
@@ -869,7 +858,7 @@ theorem mobiusBundleBase_mobiusPantsFold_hole (j : Fin 3) (hj : j.val ≠ 0) (t 
         (mobiusPantsFold (productCollar.{u} 3 (Or.inr rfl) j (seamMatching t, halfZero))) =
       (planarCenter 3 j : ℂ) + (t.1 : ℂ) ^ 2 * ((t.2⁻¹ : Circle) : ℂ) / 2 := by
   rw [mobiusBundleBase_mobiusPantsFold, productCollar_hole_val, planarCircleMap_hole j hj,
-    seamMatching_apply, circle_seam_inv]
+    seamMatching_apply, Torus.conj_zpow_neg_two_mul]
   ring
 
 theorem mobiusBundleFibre_mobiusPantsFold_hole (j : Fin 3) (t : Torus) :
@@ -1011,12 +1000,12 @@ theorem contMDiffAt_solidNegSectionPoint {y : PlaneLift.{u} × Circle} (hy : con
     change ContMDiffWithinAt (PlaneCircleModel.prod (𝓡 1)) 𝓘(ℝ, ℂ) ∞
       (fun p : (PlaneLift.{u} × Circle) × Circle =>
         (coneSecondScaleP (conePairNeg p.1) : ℂ) * ((p.2⁻¹ : Circle) : ℂ)) s p
-    exact (contMDiffAt_complex_mul (hB p hp) (hvi p)).contMDiffWithinAt
+    exact (Analysis.contMDiffAt_complex_mul (hB p hp) (hvi p)).contMDiffWithinAt
   · intro p hp
     change ContMDiffWithinAt (PlaneCircleModel.prod (𝓡 1)) 𝓘(ℝ, ℂ) ∞
       (fun p : (PlaneLift.{u} × Circle) × Circle =>
         (coneFirstScaleP (conePairNeg p.1) : ℂ) * (conePairNeg p.1).1 * (p.2 : ℂ)) s p
-    exact (contMDiffAt_complex_mul (contMDiffAt_complex_mul (hA p hp) (hz p))
+    exact (Analysis.contMDiffAt_complex_mul (Analysis.contMDiffAt_complex_mul (hA p hp) (hz p))
       (hv p)).contMDiffWithinAt
 
 theorem contMDiffAt_solidNegSection {y : PlaneLift.{u} × Circle} (hy : coneNegGood y) :
@@ -1287,7 +1276,7 @@ theorem mobiusPantsFold_collar_eq_seam (j : Fin 3) (hj : j.val ≠ 0) (t : Torus
       mobiusSeamPoint j t s := by
   refine eq_mobiusSeamPoint j hj t (by linarith) hs1 _ ?_ ?_
   · rw [mobiusBundleBase_mobiusPantsFold, productCollar_hole_val_height j hj _ hs hs1,
-      seamMatching_apply, circle_seam_inv, seamBasePoint]
+      seamMatching_apply, Torus.conj_zpow_neg_two_mul, seamBasePoint]
   · rw [mobiusBundleFibre_mobiusPantsFold, productCollar_hole_val_height j hj _ hs hs1,
       seamMatching_apply]
 
@@ -1356,8 +1345,8 @@ theorem contMDiffAt_mobiusSeamPoint (j : Fin 3) (hj : j.val ≠ 0) {t : Torus} {
         (fun p : Torus × ℝ => ((p.1.2⁻¹ : Circle) : ℂ)) :=
       contMDiff_circle_coe.comp ((contMDiff_snd.comp contMDiff_fst).inv)
     intro p
-    exact contMDiffAt_const.add (contMDiffAt_complex_mul (hr p)
-      (contMDiffAt_complex_mul (h1' p) (h2' p)))
+    exact contMDiffAt_const.add (Analysis.contMDiffAt_complex_mul (hr p)
+      (Analysis.contMDiffAt_complex_mul (h1' p) (h2' p)))
   have hin : ContMDiff signedCollarModel PlaneCircleModel ∞
       (fun p : Torus × ℝ => ((ULift.up (seamBasePoint j p.1 p.2) : PlaneLift.{u}), p.1.1)) :=
     (contMDiff_planeLift_up.comp hbase).prodMk (contMDiff_fst.comp contMDiff_fst)

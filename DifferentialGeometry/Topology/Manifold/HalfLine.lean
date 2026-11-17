@@ -1,8 +1,10 @@
 module
 
 public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Geometry.Manifold.Instances.Icc
 public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.Interval.Tangent
 
 @[expose] public section
 
@@ -117,5 +119,91 @@ theorem injective_mfderiv_scaledHalfSpaceOneProductCoordinate
     have hs := congrArg (fun p : TangentSpace I x.1 × ℝ ↦ p.2) hvw
     change σ * T v.2 = σ * T w.2 at hs
     exact mul_left_cancel₀ hσ hs
+
+theorem continuous_halfSpaceOneLift : Continuous fun s : ℝ => halfSpaceOneLift s := by
+  rw [show (fun s : ℝ => halfSpaceOneLift s) =
+    fun s => (halfSpaceOneHomeomorph.symm ⟨max 0 s, le_max_left 0 s⟩) from
+    funext halfSpaceOneLift_eq]
+  exact halfSpaceOneHomeomorph.symm.continuous.comp
+    ((continuous_const.max continuous_id).subtype_mk _)
+
+theorem hasMFDerivAt_halfSpaceOneLift {t : ℝ} (ht : 0 < t) :
+    HasMFDerivAt 𝓘(ℝ, ℝ) (𝓡∂ 1) halfSpaceOneLift t
+      ((1 : ℝ →L[ℝ] ℝ).smulRight (EuclideanSpace.single (0 : Fin 1) (1 : ℝ))) := by
+  let T := PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)
+  have hd : MDifferentiableAt 𝓘(ℝ, ℝ) (𝓡∂ 1) halfSpaceOneLift t :=
+    (contMDiffOn_halfSpaceOneLift.contMDiffAt (Ici_mem_nhds ht)).mdifferentiableAt (by simp)
+  have hcomp := (hasMFDerivAt_halfSpaceOneCoordinate (halfSpaceOneLift t)).comp t hd.hasMFDerivAt
+  have hid : (fun t' : ℝ => (halfSpaceOneLift t').1 0) =ᶠ[𝓝 t] id := by
+    filter_upwards [Ioi_mem_nhds ht] with t' ht'
+    change max t' 0 = t'
+    exact max_eq_left ht'.le
+  have h1 : T.toContinuousLinearMap.comp (mfderiv 𝓘(ℝ, ℝ) (𝓡∂ 1) halfSpaceOneLift t) =
+      ContinuousLinearMap.id ℝ ℝ := by
+    have h2 := (hcomp.congr_of_eventuallyEq hid.symm).mfderiv
+    rw [mfderiv_id] at h2
+    exact h2.symm
+  have h3 : mfderiv 𝓘(ℝ, ℝ) (𝓡∂ 1) halfSpaceOneLift t = T.symm.toContinuousLinearMap := by
+    refine ContinuousLinearMap.ext fun v => ?_
+    have h4 : T (mfderiv 𝓘(ℝ, ℝ) (𝓡∂ 1) halfSpaceOneLift t v) = v :=
+      congrArg (fun L => L v) h1
+    change _ = T.symm v
+    conv_rhs => rw [← h4]
+    exact (T.symm_apply_apply _).symm
+  have h5 : T.symm.toContinuousLinearMap =
+      (1 : ℝ →L[ℝ] ℝ).smulRight (EuclideanSpace.single (0 : Fin 1) (1 : ℝ)) := by
+    refine ContinuousLinearMap.ext_ring ?_
+    change T.symm 1 = (1 : ℝ) • EuclideanSpace.single (0 : Fin 1) (1 : ℝ)
+    rw [one_smul]
+    ext i
+    fin_cases i
+    simp [T]
+  exact hd.hasMFDerivAt.congr_mfderiv (h3.trans h5)
+
+theorem contMDiff_halfSpace_constSection (v : EuclideanSpace ℝ (Fin 1)) :
+    ContMDiff (𝓡∂ 1) (𝓡∂ 1).tangent ∞
+      (fun h : EuclideanHalfSpace 1 =>
+        (⟨h, v⟩ : TangentBundle (𝓡∂ 1) (EuclideanHalfSpace 1))) := by
+  intro h
+  apply Bundle.contMDiffAt_totalSpace.mpr
+  refine ⟨contMDiffAt_id, ?_⟩
+  convert contMDiffAt_const (c := v) using 1
+  ext h'
+  simp
+
+section
+
+variable {ℓ : ℝ} [Fact (0 < ℓ)]
+
+theorem injective_mfderiv_subtypeVal_Icc (z : Icc (0 : ℝ) ℓ) :
+    Function.Injective (mfderiv (𝓡∂ 1) 𝓘(ℝ, ℝ) (Subtype.val : Icc (0 : ℝ) ℓ → ℝ) z) := by
+  intro v w h
+  apply (DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc z).injective
+  rw [DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc_apply,
+    DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc_apply, h]
+
+theorem contMDiff_liftIcc :
+    ContMDiff (𝓡∂ 1) (𝓡∂ 1) ∞ (fun s : Icc (0 : ℝ) ℓ => halfSpaceOneLift s.1) :=
+  contMDiffOn_halfSpaceOneLift.comp_contMDiff contMDiff_subtypeVal_Icc fun s => s.2.1
+
+theorem injective_mfderiv_liftIcc (z : Icc (0 : ℝ) ℓ) :
+    Function.Injective
+      (mfderiv (𝓡∂ 1) (𝓡∂ 1) (fun s : Icc (0 : ℝ) ℓ => halfSpaceOneLift s.1) z) := by
+  have hc := mfderiv_comp z
+    (contMDiff_halfSpaceOneCoordinate.mdifferentiableAt (by simp))
+    ((contMDiff_liftIcc (ℓ := ℓ)).mdifferentiableAt (x := z) (by simp))
+  have heq : (fun t : EuclideanHalfSpace 1 => t.1 0) ∘
+      (fun s : Icc (0 : ℝ) ℓ => halfSpaceOneLift s.1) = Subtype.val := by
+    funext s
+    change max s.1 0 = s.1
+    exact max_eq_left s.2.1
+  rw [heq] at hc
+  intro v w h
+  apply injective_mfderiv_subtypeVal_Icc z
+  rw [hc]
+  exact congrArg (mfderiv (𝓡∂ 1) 𝓘(ℝ, ℝ) (fun t : EuclideanHalfSpace 1 => t.1 0)
+    (halfSpaceOneLift z.1)) h
+
+end
 
 end DifferentialGeometry.Topology.Manifold

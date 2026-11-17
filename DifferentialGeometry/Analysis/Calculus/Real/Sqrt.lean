@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Basic.ENNReal.Real
 public import Mathlib.Tactic
 
@@ -35,5 +36,13 @@ theorem ofReal_sqrt_le_two_mul (a b : ℝ) (h : a ≤ 2 * b) :
     _ = ((2 : NNReal) : ENNReal) * ENNReal.ofReal (Real.sqrt b) := by
         rw [ENNReal.ofReal_mul (by norm_num)]
         simp
+
+namespace Analysis
+
+theorem rpow_three_halves_eq {x : ℝ} (hx : 0 < x) : x ^ ((3 : ℝ) / 2) = x * Real.sqrt x := by
+  rw [show (3 : ℝ) / 2 = 1 + 1 / 2 by norm_num, Real.rpow_add hx, Real.rpow_one,
+    Real.sqrt_eq_rpow]
+
+end Analysis
 
 end DifferentialGeometry

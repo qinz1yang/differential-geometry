@@ -7,6 +7,11 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapVertical
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreBoundary
 public import DifferentialGeometry.Analysis.ODE.FlowBox
+public import DifferentialGeometry.Topology.Manifold.HalfLine
+public import DifferentialGeometry.Analysis.Calculus.Derivative.RealAffine
+public import DifferentialGeometry.Analysis.Calculus.MeanValue.Arrival
+public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Contraction
+public import DifferentialGeometry.Topology.Morse.RegularLevel.VectorField
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -177,17 +182,6 @@ theorem pos_mfderiv_halfCollarNormal {E' H' X : Type*} [NormedAddCommGroup E']
 
 section NormalField
 
-theorem contMDiff_halfSpace_constSection (v : EuclideanSpace ℝ (Fin 1)) :
-    ContMDiff (𝓡∂ 1) (𝓡∂ 1).tangent ∞
-      (fun h : EuclideanHalfSpace 1 =>
-        (⟨h, v⟩ : TangentBundle (𝓡∂ 1) (EuclideanHalfSpace 1))) := by
-  intro h
-  apply Bundle.contMDiffAt_totalSpace.mpr
-  refine ⟨contMDiffAt_id, ?_⟩
-  convert contMDiffAt_const (c := v) using 1
-  ext h'
-  simp
-
 theorem contMDiff_halfCollarNormal :
     ContMDiff halfCollarModel halfCollarModel.tangent ∞
       (fun q : Torus × EuclideanHalfSpace 1 =>
@@ -196,7 +190,7 @@ theorem contMDiff_halfCollarNormal :
   have h1 : ContMDiff torusModel torusModel.tangent ∞
       (fun p : Torus => (⟨p, 0⟩ : TangentBundle torusModel Torus)) :=
     Bundle.contMDiff_zeroSection ℝ (TangentSpace torusModel)
-  have h2 := contMDiff_halfSpace_constSection (EuclideanSpace.single 0 1)
+  have h2 := Manifold.contMDiff_halfSpace_constSection (EuclideanSpace.single 0 1)
   exact contMDiff_equivTangentBundleProd_symm.comp ((h1.comp contMDiff_fst).prodMk
     (h2.comp contMDiff_snd))
 
@@ -224,7 +218,7 @@ theorem hasMFDerivAt_collarRay
     HasMFDerivAt 𝓘(ℝ) I (fun s => e (p, Manifold.halfSpaceOneLift s)) t
       ((1 : ℝ →L[ℝ] ℝ).smulRight (collarNormalField e (e (p, Manifold.halfSpaceOneLift t)))) := by
   have hg := (hasMFDerivAt_const (I := 𝓘(ℝ)) (I' := torusModel) p t).prodMk
-    (Geometry.Collapse.hasMFDerivAt_halfSpaceOneLift ht)
+    (Manifold.hasMFDerivAt_halfSpaceOneLift ht)
   have he := (e.mdifferentiableAt (by simp) hsrc).hasMFDerivAt
   have hcomp := he.comp t hg
   rw [collarNormalField_apply e hsrc]
@@ -327,23 +321,6 @@ theorem portCollar_apply_val {q : Torus × EuclideanHalfSpace 1} (hq : q ∈ c�
 end PortSetup
 
 section CollarWidth
-
-theorem continuous_tangentFibre_real :
-    Continuous fun v : TangentBundle 𝓘(ℝ, ℝ) ℝ => (v.2 : ℝ) :=
-  continuous_snd.comp (tangentBundleModelSpaceHomeomorph 𝓘(ℝ, ℝ)).continuous
-
-theorem continuousOn_mfderiv_apply_const {E' H' X : Type*} [NormedAddCommGroup E']
-    [NormedSpace ℝ E'] [TopologicalSpace H'] {I : ModelWithCorners ℝ E' H'} [TopologicalSpace X]
-    [ChartedSpace H' X] [IsManifold I ∞ X] {g : X → ℝ} {s : Set X} (hs : IsOpen s)
-    (hg : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ g s) (V : (x : X) → TangentSpace I x)
-    (hV : Continuous fun x => (⟨x, V x⟩ : TangentBundle I X)) :
-    ContinuousOn (fun x => (mfderiv I 𝓘(ℝ, ℝ) g x (V x) : ℝ)) s := by
-  have h1 := hg.continuousOn_tangentMapWithin (by simp) hs.uniqueMDiffOn
-  have h2 : ContinuousOn (fun x => tangentMapWithin I 𝓘(ℝ, ℝ) g s ⟨x, V x⟩) s :=
-    h1.comp hV.continuousOn fun x hx => hx
-  refine (continuous_tangentFibre_real.comp_continuousOn h2).congr fun x hx => ?_
-  change (mfderiv I 𝓘(ℝ, ℝ) g x (V x) : ℝ) = (mfderivWithin I 𝓘(ℝ, ℝ) g s x (V x) : ℝ)
-  rw [mfderivWithin_of_isOpen hs hx]
 
 theorem exists_collarWidth {E' H' X : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H'] {I : ModelWithCorners ℝ E' H'} [TopologicalSpace X]
@@ -735,24 +712,12 @@ theorem hasDerivAt_portRay (p : Torus) {σ : ℝ} (hσ : 0 < σ)
     rw [one_smul]
   exact h4.hasDerivAt.congr_deriv h6
 
-theorem continuousOn_mfderiv_apply {E' H' X : Type*} [NormedAddCommGroup E']
-    [NormedSpace ℝ E'] [TopologicalSpace H'] {I : ModelWithCorners ℝ E' H'} [TopologicalSpace X]
-    [ChartedSpace H' X] [IsManifold I ∞ X] {f : X → ℝ} {s : Set X} (hs : IsOpen s)
-    (hf : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f s) (V : (x : X) → TangentSpace I x)
-    (hV : ContinuousOn (fun x => (⟨x, V x⟩ : TangentBundle I X)) s) :
-    ContinuousOn (fun x => (mfderiv I 𝓘(ℝ, ℝ) f x (V x) : ℝ)) s := by
-  have h1 := hf.continuousOn_tangentMapWithin (by simp) hs.uniqueMDiffOn
-  have h2 : ContinuousOn (fun x => tangentMapWithin I 𝓘(ℝ, ℝ) f s ⟨x, V x⟩) s :=
-    h1.comp hV fun x hx => hx
-  refine (continuous_tangentFibre_real.comp_continuousOn h2).congr fun x hx => ?_
-  change (mfderiv I 𝓘(ℝ, ℝ) f x (V x) : ℝ) = (mfderivWithin I 𝓘(ℝ, ℝ) f s x (V x) : ℝ)
-  rw [mfderivWithin_of_isOpen hs hx]
-
 include hg in
 theorem continuousOn_portNormalDerivative :
     ContinuousOn (fun x => (mfderiv C.model 𝓘(ℝ, ℝ) g x (collarNormalField e x) : ℝ))
       e.target := by
-  refine continuousOn_mfderiv_apply e.open_target (hg.contMDiffOn (s := e.target)) _ ?_
+  refine Geometry.Manifold.continuousOn_mfderiv_apply e.open_target
+    (hg.contMDiffOn (s := e.target)) _ ?_
   intro x hx
   exact (DifferentialGeometry.VectorField.contMDiffAt_mpullback_partialDiffeomorph e.symm
     (by simp) hx (contMDiff_halfCollarNormal (e.symm x))).continuousAt.continuousWithinAt
@@ -831,86 +796,7 @@ theorem heightRate_portField_of_bump_zero (x : U) (hb : portBump e a M x = 0)
 
 end FieldDerivative
 
-section BandAnalysis
-
-theorem affine_of_rate_in_band_of_le {h h' : ℝ → ℝ} (hd : ∀ t, HasDerivAt h (h' t) t)
-    {α β c t₀ t₁ : ℝ} (hrate : ∀ t, h t ∈ Ioo α β → h' t = c) (h0 : h t₀ ∈ Ioo α β)
-    (h1 : h t₀ + c * (t₁ - t₀) ∈ Ioo α β) (ht : t₀ ≤ t₁) :
-    h t₁ = h t₀ + c * (t₁ - t₀) := by
-  have hcont : Continuous h := continuous_iff_continuousAt.mpr fun t => (hd t).continuousAt
-  have hmem : ∀ x ∈ Icc t₀ t₁, h t₀ + c * (x - t₀) ∈ Ioo α β := by
-    intro x hx
-    obtain ⟨hx1, hx2⟩ := hx
-    obtain ⟨h0a, h0b⟩ := h0
-    obtain ⟨h1a, h1b⟩ := h1
-    rcases le_total 0 c with hc | hc
-    · constructor <;> nlinarith
-    · constructor <;> nlinarith
-  have key : Icc t₀ t₁ ⊆ {x | h x = h t₀ + c * (x - t₀)} := by
-    apply IsClosed.Icc_subset_of_forall_mem_nhdsWithin
-    · exact (isClosed_eq hcont (by fun_prop)).inter isClosed_Icc
-    · change h t₀ = h t₀ + c * (t₀ - t₀)
-      ring
-    · rintro x ⟨hx, hxI⟩
-      have hx' : h x = h t₀ + c * (x - t₀) := hx
-      have hxb : h x ∈ Ioo α β := by
-        rw [hx']
-        exact hmem x (Ico_subset_Icc_self hxI)
-      obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp (isOpen_Ioo.preimage hcont) x hxb
-      have hD : ∀ z ∈ Ioo (x - ε) (x + ε),
-          HasDerivWithinAt (fun z => h z - c * z) 0 (Ioo (x - ε) (x + ε)) z := by
-        intro z hz
-        have hzb : h z ∈ Ioo α β := hball (by
-          rw [Metric.mem_ball, Real.dist_eq, abs_lt]
-          constructor <;> linarith [hz.1, hz.2])
-        have h2 : HasDerivAt (fun z => h z - c * z) (h' z - c * 1) z :=
-          (hd z).sub ((hasDerivAt_id z).const_mul c)
-        rw [hrate z hzb, mul_one, sub_self] at h2
-        exact h2.hasDerivWithinAt
-      refine Filter.mem_of_superset (Ico_mem_nhdsGT (by linarith : x < x + ε)) ?_
-      intro y hy
-      have hxm : x ∈ Ioo (x - ε) (x + ε) := ⟨by linarith, by linarith⟩
-      have hym : y ∈ Ioo (x - ε) (x + ε) := ⟨by linarith [hy.1], hy.2⟩
-      have hn := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le hD (C := 0)
-        (fun y hy => by simp) (convex_Ioo _ _) hxm hym
-      have h3 : (h y - c * y) - (h x - c * x) = 0 :=
-        norm_le_zero_iff.mp (by simpa only [zero_mul] using hn)
-      change h y = h t₀ + c * (y - t₀)
-      linarith
-  exact key ⟨ht, le_rfl⟩
-
-theorem affine_of_rate_in_band {h h' : ℝ → ℝ} (hd : ∀ t, HasDerivAt h (h' t) t)
-    {α β c t₀ t₁ : ℝ} (hrate : ∀ t, h t ∈ Ioo α β → h' t = c) (h0 : h t₀ ∈ Ioo α β)
-    (h1 : h t₀ + c * (t₁ - t₀) ∈ Ioo α β) : h t₁ = h t₀ + c * (t₁ - t₀) := by
-  rcases le_total t₀ t₁ with ht | ht
-  · exact affine_of_rate_in_band_of_le hd hrate h0 h1 ht
-  · have hd' : ∀ t, HasDerivAt (fun t => h (-t)) (-h' (-t)) t := by
-      intro t
-      have h2 : HasDerivAt (fun t => h (-t)) (h' (-t) * -1) t := (hd (-t)).comp t (hasDerivAt_neg t)
-      rw [mul_neg_one] at h2
-      exact h2
-    have h2 := affine_of_rate_in_band_of_le (h := fun t => h (-t)) hd' (c := -c) (t₀ := -t₀)
-      (t₁ := -t₁) (fun t ht => by rw [hrate (-t) ht]) (by simpa only [neg_neg] using h0)
-      (by
-        have h3 : h (- -t₀) + -c * (-t₁ - -t₀) = h t₀ + c * (t₁ - t₀) := by
-          rw [neg_neg]
-          ring
-        change h (- -t₀) + -c * (-t₁ - -t₀) ∈ Ioo α β
-        rw [h3]
-        exact h1) (by linarith)
-    simp only [neg_neg] at h2
-    linarith
-
-end BandAnalysis
-
 section RayMonotone
-
-theorem continuous_halfSpaceOneLift : Continuous fun s : ℝ => Manifold.halfSpaceOneLift s := by
-  rw [show (fun s : ℝ => Manifold.halfSpaceOneLift s) =
-    fun s => (Manifold.halfSpaceOneHomeomorph.symm ⟨max 0 s, le_max_left 0 s⟩) from
-    funext Manifold.halfSpaceOneLift_eq]
-  exact Manifold.halfSpaceOneHomeomorph.symm.continuous.comp
-    ((continuous_const.max continuous_id).subtype_mk _)
 
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
   (e : PartialDiffeomorph halfCollarModel C.model (Torus × EuclideanHalfSpace 1) U ∞)
@@ -925,7 +811,7 @@ theorem continuousOn_portRay (hsrc : e.source = halfCollarSource) {g : U → ℝ
     (hg : Continuous g) (p : Torus) :
     ContinuousOn (fun s => g (e (p, Manifold.halfSpaceOneLift s))) (Iio 1) := by
   refine hg.comp_continuousOn (e.toOpenPartialHomeomorph.continuousOn.comp
-    (continuous_const.prodMk continuous_halfSpaceOneLift).continuousOn ?_)
+    (continuous_const.prodMk Manifold.continuous_halfSpaceOneLift).continuousOn ?_)
   intro s hs
   exact lift_mem_source e hsrc p hs
 
@@ -1637,7 +1523,7 @@ theorem injective_mfderiv_portFlowMap (q : Torus × ℝ) :
     (hheq.mfderivToContinuousLinearEquiv (by simp)).injective
   have h0 : HasFDerivAt (fun t' : ℝ => 2 * a + t') (ContinuousLinearMap.id ℝ ℝ) 0 :=
     (hasFDerivAt_id 0).const_add (2 * a)
-  have hl := (Geometry.Collapse.hasMFDerivAt_halfSpaceOneLift (by linarith : 0 < 2 * a + 0)).comp 0
+  have hl := (Manifold.hasMFDerivAt_halfSpaceOneLift (by linarith : 0 < 2 * a + 0)).comp 0
     (hasMFDerivAt_iff_hasFDerivAt.mpr h0)
   have hin := (hasMFDerivAt_fst (I := torusModel) (I' := 𝓘(ℝ, ℝ)) (p, (0 : ℝ))).prodMk
     (hl.comp (p, (0 : ℝ)) (hasMFDerivAt_snd (I := torusModel) (I' := 𝓘(ℝ, ℝ)) (p, (0 : ℝ))))
@@ -1770,7 +1656,7 @@ theorem arrival_char {ℓ κ b T : ℝ} (hκ : 0 < κ) (hb : 0 < b)
     constructor <;> linarith [hκb]
   have hloc : ∀ t, |t - T| < b → h t = ℓ + κ * (t - T) := by
     intro t ht
-    have h1 := affine_of_rate_in_band hd hband (t₀ := T) (t₁ := t) hTb (by
+    have h1 := Analysis.affine_of_rate_in_band hd hband (t₀ := T) (t₁ := t) hTb (by
       rw [hT]
       obtain ⟨h2, h3⟩ := abs_lt.mp ht
       constructor <;> nlinarith)
@@ -1803,58 +1689,6 @@ theorem arrival_char {ℓ κ b T : ℝ} (hκ : 0 < κ) (hb : 0 < b)
       exact lt_irrefl _ h1
     · linarith [habove t h3]
 
-include hd hmono in
-theorem exists_arrival {ℓ μ ε t₁ : ℝ} (hε : 0 < ε) (hμℓ : μ ≤ ℓ) (h1 : μ ≤ h t₁)
-    (hrate : ∀ t, h t ∈ Icc μ ℓ → ε ≤ h' t) (h0 : h 0 ≤ ℓ) (ht₁ : 0 ≤ t₁) :
-    ∃ T, 0 ≤ T ∧ h T = ℓ := by
-  have hcont : Continuous h := continuous_iff_continuousAt.mpr fun t => (hd t).continuousAt
-  set t₂ := t₁ + (ℓ - μ) / ε with ht₂
-  have h12 : t₁ ≤ t₂ := by
-    have : 0 ≤ (ℓ - μ) / ε := div_nonneg (by linarith) hε.le
-    linarith
-  have hreach : ℓ ≤ h t₂ := by
-    by_contra hlt
-    push Not at hlt
-    have hmem : ∀ t ∈ Icc t₁ t₂, h t ∈ Icc μ ℓ := fun t ht =>
-      ⟨h1.trans (hmono ht.1), ((hmono ht.2).trans hlt.le)⟩
-    have hmvt := Convex.mul_sub_le_image_sub_of_le_deriv (convex_Icc t₁ t₂)
-      hcont.continuousOn (fun t ht => (hd t).differentiableAt.differentiableWithinAt)
-      (C := ε) (fun t ht => by
-        rw [(hd t).deriv]
-        exact hrate t (hmem t (interior_subset ht))) t₁ ⟨le_rfl, h12⟩ t₂ ⟨h12, le_rfl⟩ h12
-    have hε' : ε * (t₂ - t₁) = ℓ - μ := by
-      rw [ht₂]
-      field_simp
-      ring
-    linarith
-  obtain ⟨T, hT, hTv⟩ := intermediate_value_Icc (ht₁.trans h12) hcont.continuousOn ⟨h0, hreach⟩
-  exact ⟨T, hT.1, hTv⟩
-
-include hd hmono in
-theorem le_arrival {α β ν T : ℝ} (hν : 0 < ν) (hαβ : α ≤ β) (h0 : h 0 ≤ α) (hT : β ≤ h T)
-    (hT0 : 0 ≤ T) (hslow : ∀ t, h t ∈ Icc α β → h' t ≤ ν) : (β - α) / ν ≤ T := by
-  have hcont : Continuous h := continuous_iff_continuousAt.mpr fun t => (hd t).continuousAt
-  obtain ⟨ta, hta, htav⟩ := intermediate_value_Icc hT0 hcont.continuousOn
-    ⟨h0, hαβ.trans hT⟩
-  obtain ⟨tb, htb, htbv⟩ := intermediate_value_Icc hta.2 hcont.continuousOn
-    ⟨htav.symm ▸ hαβ, hT⟩
-  have hmvt := Convex.image_sub_le_mul_sub_of_deriv_le (convex_Icc ta tb)
-    hcont.continuousOn (fun t ht => (hd t).differentiableAt.differentiableWithinAt)
-    (C := ν) (fun t ht => by
-      rw [interior_Icc] at ht
-      rw [(hd t).deriv]
-      refine hslow t ⟨?_, ?_⟩
-      · rw [← htav]
-        exact hmono ht.1.le
-      · rw [← htbv]
-        exact hmono ht.2.le) ta ⟨le_rfl, htb.1⟩ tb ⟨htb.1, le_rfl⟩ htb.1
-  rw [htav, htbv] at hmvt
-  rw [div_le_iff₀ hν]
-  have hA : β - α ≤ h tb - h ta := by linarith [htav, htbv, htb.2]
-  have hC : ν * (tb - ta) ≤ ν * T :=
-    mul_le_mul_of_nonneg_left (by linarith [hta.1, htb.2]) hν.le
-  linarith
-
 end ArrivalAnalysis
 
 section ArrivalSmooth
@@ -1880,7 +1714,7 @@ theorem contMDiff_arrival {G : Torus × ℝ → U}
     rw [hT p₀]
     exact Ioo_mem_nhds (by linarith) (by linarith)
   filter_upwards [hslice.continuous.continuousAt.preimage_mem_nhds hmem] with p hp
-  have h1 := affine_of_rate_in_band (hd p) (hband p) (t₀ := T p₀)
+  have h1 := Analysis.affine_of_rate_in_band (hd p) (hband p) (t₀ := T p₀)
     (t₁ := T p₀ + (ℓ - g (G (p, T p₀))) / κ) hp (by
       have h2 : g (G (p, T p₀)) + κ * (T p₀ + (ℓ - g (G (p, T p₀))) / κ - T p₀) = ℓ := by
         field_simp
@@ -2026,61 +1860,15 @@ section PieceMap
 
 variable {ℓ : ℝ} [Fact (0 < ℓ)]
 
-theorem injective_mfderiv_subtypeVal_Icc (z : Icc (0 : ℝ) ℓ) :
-    Function.Injective (mfderiv (𝓡∂ 1) 𝓘(ℝ, ℝ) (Subtype.val : Icc (0 : ℝ) ℓ → ℝ) z) := by
-  intro v w h
-  apply (DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc z).injective
-  rw [DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc_apply,
-    DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc_apply, h]
-
-theorem contMDiff_liftIcc :
-    ContMDiff (𝓡∂ 1) (𝓡∂ 1) ∞ (fun s : Icc (0 : ℝ) ℓ => Manifold.halfSpaceOneLift s.1) :=
-  Manifold.contMDiffOn_halfSpaceOneLift.comp_contMDiff contMDiff_subtypeVal_Icc fun s => s.2.1
-
-theorem injective_mfderiv_liftIcc (z : Icc (0 : ℝ) ℓ) :
-    Function.Injective
-      (mfderiv (𝓡∂ 1) (𝓡∂ 1) (fun s : Icc (0 : ℝ) ℓ => Manifold.halfSpaceOneLift s.1) z) := by
-  have hc := mfderiv_comp z
-    (Manifold.contMDiff_halfSpaceOneCoordinate.mdifferentiableAt (by simp))
-    ((contMDiff_liftIcc (ℓ := ℓ)).mdifferentiableAt (x := z) (by simp))
-  have heq : (fun t : EuclideanHalfSpace 1 => t.1 0) ∘
-      (fun s : Icc (0 : ℝ) ℓ => Manifold.halfSpaceOneLift s.1) = Subtype.val := by
-    funext s
-    change max s.1 0 = s.1
-    exact max_eq_left s.2.1
-  rw [heq] at hc
-  intro v w h
-  apply injective_mfderiv_subtypeVal_Icc z
-  rw [hc]
-  exact congrArg (mfderiv (𝓡∂ 1) 𝓘(ℝ, ℝ) (fun t : EuclideanHalfSpace 1 => t.1 0)
-    (Manifold.halfSpaceOneLift z.1)) h
-
 theorem contMDiff_collarIcc :
     ContMDiff (torusModel.prod (𝓡∂ 1)) halfCollarModel ∞
       (fun q : Torus × Icc (0 : ℝ) ℓ => (q.1, Manifold.halfSpaceOneLift q.2.1)) :=
-  contMDiff_fst.prodMk ((contMDiff_liftIcc (ℓ := ℓ)).comp contMDiff_snd)
+  contMDiff_fst.prodMk ((Manifold.contMDiff_liftIcc (ℓ := ℓ)).comp contMDiff_snd)
 
 theorem contMDiff_valIcc :
     ContMDiff (torusModel.prod (𝓡∂ 1)) (torusModel.prod 𝓘(ℝ, ℝ)) ∞
       (fun q : Torus × Icc (0 : ℝ) ℓ => (q.1, q.2.1)) :=
   contMDiff_fst.prodMk (contMDiff_subtypeVal_Icc.comp contMDiff_snd)
-
-theorem bijective_of_injective_tangent {C : CompactCarrier.{u}} {q : Torus × Icc (0 : ℝ) ℓ}
-    {x : C.Carrier}
-    (L : TangentSpace (torusModel.prod (𝓡∂ 1)) q →L[ℝ] TangentSpace C.model x)
-    (hL : Function.Injective L) : Function.Bijective L := by
-  let _ : FiniteDimensional ℝ (TangentSpace (torusModel.prod (𝓡∂ 1)) q) :=
-    inferInstanceAs (FiniteDimensional ℝ
-      ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1)))
-  let _ : FiniteDimensional ℝ (TangentSpace C.model x) :=
-    inferInstanceAs (FiniteDimensional ℝ (EuclideanSpace ℝ (Fin 3)))
-  have hd : Module.finrank ℝ (TangentSpace (torusModel.prod (𝓡∂ 1)) q) =
-      Module.finrank ℝ (TangentSpace C.model x) := by
-    change Module.finrank ℝ
-      ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1)) =
-      Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))
-    simp [Module.finrank_prod]
-  exact ⟨hL, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hd).mp hL⟩
 
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
   (e : PartialDiffeomorph halfCollarModel C.model (Torus × EuclideanHalfSpace 1) U ∞)
@@ -2152,7 +1940,7 @@ theorem injective_mfderiv_portPieceMap (hsrc : e.source = halfCollarSource) {a :
     have heinj : Function.Injective (mfderiv halfCollarModel C.model e
         (q.1, Manifold.halfSpaceOneLift q.2.1)) :=
       (hloc.mfderivToContinuousLinearEquiv (by simp)).injective
-    have hι := ((contMDiff_liftIcc (ℓ := ℓ)).mdifferentiableAt (x := q.2) (by simp)).hasMFDerivAt
+    have hι := ((Manifold.contMDiff_liftIcc (ℓ := ℓ)).mdifferentiableAt (x := q.2) (by simp)).hasMFDerivAt
     have hin := (hasMFDerivAt_fst (I := torusModel) (I' := 𝓡∂ 1) q).prodMk
       (hι.comp q (hasMFDerivAt_snd (I := torusModel) (I' := 𝓡∂ 1) q))
     have hK := (he.comp q hin).congr_of_eventuallyEq_abuse
@@ -2166,7 +1954,7 @@ theorem injective_mfderiv_portPieceMap (hsrc : e.source = halfCollarSource) {a :
     change mfderiv (𝓡∂ 1) (𝓡∂ 1) (fun s : Icc (0 : ℝ) ℓ => Manifold.halfSpaceOneLift s.1) q.2
       v.2 = mfderiv (𝓡∂ 1) (𝓡∂ 1) (fun s : Icc (0 : ℝ) ℓ => Manifold.halfSpaceOneLift s.1) q.2
       w.2 at h2
-    exact Prod.ext h1 (injective_mfderiv_liftIcc q.2 h2)
+    exact Prod.ext h1 (Manifold.injective_mfderiv_liftIcc q.2 h2)
   · have hq' : a < q.2.1 := by linarith [not_lt.mp hq]
     have hAd := (hA.mdifferentiableAt (x := (q.1, q.2.1)) (by simp)).hasMFDerivAt
     have hv := ((contMDiff_subtypeVal_Icc (x := (0 : ℝ)) (y := ℓ) (n := ∞)).mdifferentiableAt
@@ -2183,7 +1971,7 @@ theorem injective_mfderiv_portPieceMap (hsrc : e.source = halfCollarSource) {a :
     change v.1 = w.1 at h1
     change mfderiv (𝓡∂ 1) 𝓘(ℝ, ℝ) (Subtype.val : Icc (0 : ℝ) ℓ → ℝ) q.2 v.2 =
       mfderiv (𝓡∂ 1) 𝓘(ℝ, ℝ) (Subtype.val : Icc (0 : ℝ) ℓ → ℝ) q.2 w.2 at h2
-    exact Prod.ext h1 (injective_mfderiv_subtypeVal_Icc q.2 h2)
+    exact Prod.ext h1 (Manifold.injective_mfderiv_subtypeVal_Icc q.2 h2)
 
 end PieceMap
 
@@ -2484,8 +2272,8 @@ theorem exists_rate_lower_bound {Y : (x : U) → TangentSpace C.model x}
     ∃ ε > 0, ∀ x, portHeight F D x ∈ Icc α β → ε ≤ heightRate F D x (Y x) := by
   have hK := isCompact_portHeight F D α β
   have hcont : ContinuousOn (fun x => heightRate F D x (Y x)) univ :=
-    continuousOn_mfderiv_apply isOpen_univ (contMDiff_portHeight F D).contMDiffOn Y
-      hY.continuous.continuousOn
+    Geometry.Manifold.continuousOn_mfderiv_apply isOpen_univ
+      (contMDiff_portHeight F D).contMDiffOn Y hY.continuous.continuousOn
   rcases eq_empty_or_nonempty {x : U | portHeight F D x ∈ Icc α β} with h | h
   · refine ⟨1, one_pos, fun x hx => ?_⟩
     have hx' : x ∈ {x : U | portHeight F D x ∈ Icc α β} := hx
@@ -2536,7 +2324,7 @@ theorem exists_portArrival (hsrc : e.source = halfCollarSource)
   have hex : ∀ p, ∃ T, 0 ≤ T ∧
       portHeight F D (Φ T (e (p, Manifold.halfSpaceOneLift (2 * a)))) = D.level 0 := by
     intro p
-    refine exists_arrival (hd p) (hmono _) hε (by linarith) (t₁ := a₁ - 2 * a) ?_
+    refine Analysis.exists_arrival (hd p) (hmono _) hε (by linarith) (t₁ := a₁ - 2 * a) ?_
       (fun t ht => hεr _ ht) ?_ (by linarith)
     · rw [hray₁ p]
       exact hμ₁ p
@@ -2552,7 +2340,7 @@ theorem exists_portArrival (hsrc : e.source = halfCollarSource)
     (hband' p) (hT p)
   have hTℓ : ∀ p, D.level 0 ≤ T p := by
     intro p
-    have h1 := le_arrival (hd p) (hmono _) hν (α := D.level 0 / 4)
+    have h1 := Analysis.le_arrival (hd p) (hmono _) hν (α := D.level 0 / 4)
       (β := D.level 0 - D.κ * w) (T := T p) (by linarith) (by
         rw [hΦ0]
         linarith [hlow0 p])
@@ -2795,7 +2583,14 @@ theorem exists_portPiece
     contMDiff_subtype_val.comp hKs, hKi, fun q => ?_, hrange, fun p s hs => ?_,
       fun p s hs => ?_⟩
   · rw [hKval q]
-    exact bijective_of_injective_tangent _ (hKd q)
+    refine ⟨hKd q, ?_⟩
+    have hd : Module.finrank ℝ (TangentSpace (torusModel.prod (𝓡∂ 1)) q) =
+        Module.finrank ℝ (TangentSpace C.model (K q).val) := by
+      change Module.finrank ℝ
+        ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1)) =
+        Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))
+      simp [Module.finrank_prod]
+    exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hd).mp (hKd q)
   · rw [hK]
     exact portPieceMap_of_lt e A a₁ (lt_of_lt_of_le hs ((min_le_right _ _).trans
       (min_le_left _ _)))
@@ -2894,7 +2689,9 @@ theorem exists_oldPortCollarPiece (F : CircleFibration C U) (D : BaseMorseData F
     simp only at h
     rw [DifferentialGeometry.Geometry.Collapse.halfSpaceOneLift_zero_eq_halfZero, portHeight_collar_zero e F D hbe] at h
     exact h
-  obtain ⟨V₀, hV₀s, hV₀⟩ := exists_unitField_of_isCompact (contMDiff_portHeight F D)
+  obtain ⟨V₀, hV₀s, hV₀⟩ :=
+    DifferentialGeometry.Topology.Morse.exists_unitSpeedVectorField_on_compact_of_interior
+      C.model (contMDiff_portHeight F D)
     (isCompact_portHeight F D (μ / 2) (D.level 0 + D.κ * w))
     (fun x hx => isInteriorPoint_of_portHeight_pos F D (by
       have h1 : μ / 2 ≤ portHeight F D x := hx.1

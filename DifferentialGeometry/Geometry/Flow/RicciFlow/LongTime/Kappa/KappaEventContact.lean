@@ -33,11 +33,6 @@ theorem two_le_eventLevelE {A : ℝ} (hA : 0 ≤ A) : 2 ≤ eventLevelE A := by
   unfold eventLevelE
   linarith
 
-theorem le_div_sqrt_two_of_sq_le {k r : ℝ} (hk : 0 ≤ k) (hr : 0 < r)
-    (hhalf : k ^ 2 ≤ r ^ 2 / 2) : k ≤ r / Real.sqrt 2 := by
-  have hk0 : 0 ≤ k := hk
-  exact DifferentialGeometry.le_div_sqrt_two_of_sq_le hr hhalf
-
 theorem seedTrace_isRmControlled {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
     {p : (H.stageAt t).Carrier} {r : ℝ} (hsmall : hasSmallParabolicCurvature H t p r)
     {aSeed : Icc (0 : ℝ) H.horizon} (hSeedTime : aSeed ≤ t)
@@ -138,7 +133,7 @@ theorem eventLowSublevelContact_of_nodeData {P : OrientedThreeStage.{u}} {g : P.
     rw [hevent]
     exact (H.mem_stageDomain_iff (H.stageTime i.succ) i.succ).mpr
       (H.activeStage_stageTime i.succ)
-  have hkE : k ≤ nodeE i := (DifferentialGeometry.RicciFlow.LongTime.le_div_sqrt_two_of_sq_le hk.le hr hk2).trans hEge
+  have hkE : k ≤ nodeE i := (DifferentialGeometry.le_div_sqrt_two_of_sq_le hr hk2).trans hEge
   have hsqrtClock : Real.sqrt (t.val - H.time i.succ) = k := by
     have hclock : t.val - H.time i.succ = k ^ 2 := by linarith only [hevent]
     rw [hclock, Real.sqrt_sq hk.le]

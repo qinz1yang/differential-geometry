@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryB
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarOneEndLowerDistance
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspVolumeTransfer
 public import DifferentialGeometry.Analysis.Integration.Measure.ExpDensity
+public import DifferentialGeometry.Geometry.Hyperbolic.CuspVolume
+public import DifferentialGeometry.Analysis.Calculus.Real.Sqrt
 public import Mathlib.MeasureTheory.Measure.RegularityCompacts
 import all DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspVolumeTransfer
 import all Mathlib.Algebra.Group.Basic
@@ -75,69 +77,6 @@ attribute [local instance] DifferentialGeometry.Geometry.Collapse.instMeasTorus
 private local instance instBorelTorus : BorelSpace Topology.Torus := ⟨rfl⟩
 
 universe u
-
-theorem measurableSet_halfEllipsoid (gT : SmoothRiemannianMetric torusModel Topology.Torus) (x : Topology.Torus)
-    (z₁ ρ : ℝ) :
-    MeasurableSet[borel (Topology.Torus × ℝ)] {p : Topology.Torus × ℝ | 0 ≤ p.2 ∧
-      (p.2 - z₁) ^ 2 + (riemannianEDistOf gT x p.1).toReal ^ 2 < ρ ^ 2} := by
-  let : MeasurableSpace (Topology.Torus × ℝ) := borel (Topology.Torus × ℝ)
-  have : BorelSpace (Topology.Torus × ℝ) := ⟨rfl⟩
-  have hD : Continuous fun t : Topology.Torus => (riemannianEDistOf gT x t).toReal :=
-    ENNReal.continuousOn_toReal.comp_continuous
-      (Geometry.Riemannian.continuous_riemannianEDist gT x) fun t => riemannianEDistOf_ne_top gT x t
-  exact (isClosed_le continuous_const continuous_snd).measurableSet.inter
-    (isOpen_lt (((continuous_snd.sub continuous_const).pow 2).add ((hD.comp continuous_fst).pow 2))
-      continuous_const).measurableSet
-
-theorem halfEllipsoid_measure_ne_top (gT : SmoothRiemannianMetric torusModel Topology.Torus) (x : Topology.Torus)
-    (z₁ ρ : ℝ) :
-    (@Measure.prod Topology.Torus ℝ (borel Topology.Torus) _ (riemannianVolumeMeasure torusModel Topology.Torus gT) volume)
-      {p : Topology.Torus × ℝ | 0 ≤ p.2 ∧
-        (p.2 - z₁) ^ 2 + (riemannianEDistOf gT x p.1).toReal ^ 2 < ρ ^ 2} ≠ ⊤ := by
-  have : IsFiniteMeasure (riemannianVolumeMeasure torusModel Topology.Torus gT) :=
-    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := torusModel) (M := Topology.Torus) gT
-  have hsub : {p : Topology.Torus × ℝ | 0 ≤ p.2 ∧
-      (p.2 - z₁) ^ 2 + (riemannianEDistOf gT x p.1).toReal ^ 2 < ρ ^ 2} ⊆
-      univ ×ˢ Icc (z₁ - |ρ|) (z₁ + |ρ|) := by
-    rintro p ⟨-, hp⟩
-    have h2 : (p.2 - z₁) ^ 2 < |ρ| ^ 2 := by
-      rw [sq_abs]
-      nlinarith [sq_nonneg (riemannianEDistOf gT x p.1).toReal]
-    have := abs_lt_of_sq_lt_sq' h2 (abs_nonneg ρ)
-    exact ⟨mem_univ _, by linarith [this.1], by linarith [this.2]⟩
-  refine ne_top_of_le_ne_top ?_ (measure_mono hsub)
-  rw [Measure.prod_prod, Real.volume_Icc]
-  exact ENNReal.mul_ne_top (measure_ne_top _ _) ENNReal.ofReal_ne_top
-
-theorem cuspMeasure_le_flat (gT : SmoothRiemannianMetric torusModel Topology.Torus)
-    {S : Set (Topology.Torus × ℝ)} (hS : MeasurableSet[borel (Topology.Torus × ℝ)] S) (hSd : ∀ p ∈ S, 0 ≤ p.2) :
-    ((@Measure.prod Topology.Torus ℝ (borel Topology.Torus) _ (riemannianVolumeMeasure torusModel Topology.Torus gT)
-        volume).withDensity fun p => ENNReal.ofReal (Real.exp (-p.2))) S ≤
-      (@Measure.prod Topology.Torus ℝ (borel Topology.Torus) _ (riemannianVolumeMeasure torusModel Topology.Torus gT)
-        volume) S := by
-  let : IsFiniteMeasure (riemannianVolumeMeasure torusModel Topology.Torus gT) :=
-    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := torusModel) (M := Topology.Torus) gT
-  exact MeasureTheory.withDensity_exp_le_prod
-    (mu := riemannianVolumeMeasure torusModel Topology.Torus gT)
-    (measurableSet_prod_of_borel hS) hSd
-
-theorem exp_mul_flat_le_cuspMeasure (gT : SmoothRiemannianMetric torusModel Topology.Torus)
-    {S : Set (Topology.Torus × ℝ)} (hS : MeasurableSet[borel (Topology.Torus × ℝ)] S) {h : ℝ}
-    (hSd : ∀ p ∈ S, p.2 ≤ h) :
-    ENNReal.ofReal (Real.exp (-h)) *
-        (@Measure.prod Topology.Torus ℝ (borel Topology.Torus) _ (riemannianVolumeMeasure torusModel Topology.Torus gT)
-          volume) S ≤
-      ((@Measure.prod Topology.Torus ℝ (borel Topology.Torus) _ (riemannianVolumeMeasure torusModel Topology.Torus gT)
-        volume).withDensity fun p => ENNReal.ofReal (Real.exp (-p.2))) S := by
-  let : IsFiniteMeasure (riemannianVolumeMeasure torusModel Topology.Torus gT) :=
-    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := torusModel) (M := Topology.Torus) gT
-  exact MeasureTheory.withDensity_exp_ge_const_mul
-    (mu := riemannianVolumeMeasure torusModel Topology.Torus gT)
-    (measurableSet_prod_of_borel hS) hSd
-
-theorem rpow_three_halves_eq {x : ℝ} (hx : 0 < x) : x ^ ((3 : ℝ) / 2) = x * Real.sqrt x := by
-  rw [show (3 : ℝ) / 2 = 1 + 1 / 2 by norm_num, Real.rpow_add hx, Real.rpow_one,
-    Real.sqrt_eq_rpow]
 
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
 
@@ -209,7 +148,7 @@ theorem NearlyCuspidalBoundary.ball_sandwich (B : NearlyCuspidalBoundary W g K �
   have hlm2 : lm ^ 2 = (1 - δ) * Real.exp (-(4 / 100)) :=
     Real.sq_sqrt (mul_nonneg (sub_nonneg.mpr hδ1.le) (Real.exp_pos _).le)
   have hlm3 : lm ^ 3 ≤ (1 - δ) ^ ((3 : ℝ) / 2) * Real.exp (-(4 / 100)) := by
-    rw [rpow_three_halves_eq (sub_pos.mpr hδ1), ← hm]
+    rw [Analysis.rpow_three_halves_eq (sub_pos.mpr hδ1), ← hm]
     have h3 : lm ^ 3 = lm ^ 2 * lm := by ring
     rw [h3, hlm2]
     have hpos : 0 ≤ (1 - δ) * Real.exp (-(4 / 100)) :=
@@ -220,7 +159,7 @@ theorem NearlyCuspidalBoundary.ball_sandwich (B : NearlyCuspidalBoundary W g K �
         mul_le_mul_of_nonneg_left hlm_le_m hpos
       _ = (1 - δ) * m * Real.exp (-(4 / 100)) := by ring
   have hlp3 : (1 + δ) ^ ((3 : ℝ) / 2) = lp ^ 3 := by
-    rw [rpow_three_halves_eq (by linarith only [hδ0] : (0 : ℝ) < 1 + δ)]
+    rw [Analysis.rpow_three_halves_eq (by linarith only [hδ0] : (0 : ℝ) < 1 + δ)]
     change (1 + δ) * lp = lp ^ 3
     rw [← hlp2]
     ring
@@ -302,10 +241,14 @@ theorem NearlyCuspidalBoundary.ball_sandwich (B : NearlyCuspidalBoundary W g K �
     (hEd (r / lp) hrlp0 (by linarith only [hrlp, hr1]))).1
   have hup := (e.volume_transfer hδ0 hδ1 (hEm (r / lm))
     (hEd (r / lm) hrlm0 (by linarith only [hrlm]))).2
-  have hHlow := exp_mul_flat_le_cuspMeasure gT (hEm (r / lp)) (h := 4 / 100) fun p hp => by
+  have hHlow := MeasureTheory.withDensity_exp_ge_const_mul
+    (mu := riemannianVolumeMeasure torusModel Topology.Torus gT)
+    (measurableSet_prod_of_borel (hEm (r / lp))) (h := 4 / 100) fun p hp => by
     have := hEheight (r / lp) hrlp0 p hp
     linarith only [this, hz₁2, hrlp, hr1]
-  have hHup := cuspMeasure_le_flat gT (hEm (r / lm)) fun p hp => hp.1
+  have hHup := MeasureTheory.withDensity_exp_le_prod
+    (mu := riemannianVolumeMeasure torusModel Topology.Torus gT)
+    (measurableSet_prod_of_borel (hEm (r / lm))) fun p hp => hp.1
   have hFtop : ∀ ρ, μ₀ (E ρ) ≠ ⊤ := fun ρ => halfEllipsoid_measure_ne_top gT x z₁ ρ
   constructor
   · have hENN : ENNReal.ofReal (lm ^ 3) * μ₀ (E (r / lp)) ≤ ballVolume g q r := by

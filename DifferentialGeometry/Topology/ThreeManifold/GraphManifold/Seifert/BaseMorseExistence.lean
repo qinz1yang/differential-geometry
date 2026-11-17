@@ -10,6 +10,7 @@ public import DifferentialGeometry.Topology.Manifold.Small
 public import DifferentialGeometry.Analysis.Calculus.FiniteLevels
 public import DifferentialGeometry.Topology.Morse.ExtremumChart
 public import DifferentialGeometry.Topology.Morse.InteriorRestriction
+public import DifferentialGeometry.Topology.Morse.RegularLevel.VectorField
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
@@ -79,24 +80,6 @@ theorem circleClassification : CircleClassification.{uE, uH, uM} := by
   exact
     DifferentialGeometry.Topology.Manifold.OneManifold.nonempty_circle_diffeomorph_of_finrank_eq_one
       E H F J hdim
-
-section Field
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  [SecondCountableTopology M]
-
-theorem exists_unitField_of_isCompact {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
-    {K : Set M} (hK : IsCompact K) (hint : ∀ x ∈ K, I.IsInteriorPoint x)
-    (hreg : ∀ x ∈ K, mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) :
-    ∃ V : (x : M) → TangentSpace I x,
-      ContMDiff I I.tangent ∞ (fun x => (⟨x, V x⟩ : TangentBundle I M)) ∧
-      ∀ x ∈ K, mfderiv I 𝓘(ℝ, ℝ) f x (V x) = 1 := by
-  exact DifferentialGeometry.Topology.Morse.exists_unitSpeedVectorField_on_compact_of_interior
-    (I := I) hf hK hint hreg
-
-end Field
 
 section Thin
 
@@ -314,7 +297,8 @@ private theorem exists_baseMorseData_of_morse {B : CompactSurface.{0}} {r : B.Ca
     have h := hdist i (r x) hxv
     have h1 : |level i - r x| ≤ 2 * κ := abs_le.mpr ⟨by linarith [hi.2], by linarith [hi.1]⟩
     linarith
-  obtain ⟨V, hV, hVK⟩ := exists_unitField_of_isCompact hr hK hKint hKreg
+  obtain ⟨V, hV, hVK⟩ := DifferentialGeometry.Topology.Morse.exists_unitSpeedVectorField_on_compact_of_interior
+    I hr hK hKint hKreg
   obtain ⟨y₀, hy₀⟩ := (DifferentialGeometry.Topology.Manifold.dense_manifold_interior
     (I := I) (M := B.Carrier)).nonempty
   obtain ⟨p₀, -, hp₀⟩ := isCompact_univ.exists_isMaxOn univ_nonempty hr.continuous.continuousOn
@@ -561,9 +545,9 @@ theorem exists_baseMorseData (B : CompactSurface.{u}) : Nonempty (BaseMorseData 
     rw [hz] at hu
     have h01 : (0 : ℝ) = 1 := hu
     norm_num at h01
-  obtain ⟨V, hV, hVK⟩ := exists_unitField_of_isCompact (E := EuclideanSpace ℝ (Fin 2))
-    (H := SurfaceModel.Space B.kind) (I := SurfaceModel.model B.kind) (M := B.Carrier)
-    hf hK hKint hKreg
+  obtain ⟨V, hV, hVK⟩ := DifferentialGeometry.Topology.Morse.exists_unitSpeedVectorField_on_compact_of_interior
+    (E := EuclideanSpace ℝ (Fin 2)) (H := SurfaceModel.Space B.kind) (M := B.Carrier)
+    (SurfaceModel.model B.kind) hf hK hKint hKreg
   refine ⟨{
     f := f
     smooth := hf
@@ -671,9 +655,9 @@ theorem exists_level_zero_eq (D : BaseMorseData B) {a : ℝ} (ha : 0 < a) (haD :
       rw [hz] at hu
       have h01 : (0 : ℝ) = 1 := hu
       norm_num at h01
-  obtain ⟨V, hV, hVK⟩ := exists_unitField_of_isCompact (E := EuclideanSpace ℝ (Fin 2))
-    (H := SurfaceModel.Space B.kind) (I := SurfaceModel.model B.kind) (M := B.Carrier)
-    D.smooth hK hKint hKreg
+  obtain ⟨V, hV, hVK⟩ := DifferentialGeometry.Topology.Morse.exists_unitSpeedVectorField_on_compact_of_interior
+    (E := EuclideanSpace ℝ (Fin 2)) (H := SurfaceModel.Space B.kind) (M := B.Carrier)
+    (SurfaceModel.model B.kind) D.smooth hK hKint hKreg
   refine ⟨{
     f := D.f
     smooth := D.smooth

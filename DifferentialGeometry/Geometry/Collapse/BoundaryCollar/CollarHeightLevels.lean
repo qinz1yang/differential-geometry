@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarBandProduct
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarSublevel
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.Blend
+public import DifferentialGeometry.Topology.Manifold.HalfLine
 
 @[expose] public section
 
@@ -176,39 +177,6 @@ theorem CuspEmbedding.exists_localized_height (e : CuspEmbedding W g K δ X) {η
       h3 h97
     rw [heq] at h3 h97
     exact ⟨p, hpd, by linarith [hb.1], by linarith [hb.2], rfl, heq⟩
-
-theorem hasMFDerivAt_halfSpaceOneLift {t : ℝ} (ht : 0 < t) :
-    HasMFDerivAt 𝓘(ℝ, ℝ) (𝓡∂ 1) halfSpaceOneLift t
-      ((1 : ℝ →L[ℝ] ℝ).smulRight (EuclideanSpace.single (0 : Fin 1) (1 : ℝ))) := by
-  let T := PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)
-  have hd : MDifferentiableAt 𝓘(ℝ, ℝ) (𝓡∂ 1) halfSpaceOneLift t :=
-    (contMDiffOn_halfSpaceOneLift.contMDiffAt (Ici_mem_nhds ht)).mdifferentiableAt (by simp)
-  have hcomp := (hasMFDerivAt_halfSpaceOneCoordinate (halfSpaceOneLift t)).comp t hd.hasMFDerivAt
-  have hid : (fun t' : ℝ => (halfSpaceOneLift t').1 0) =ᶠ[𝓝 t] id := by
-    filter_upwards [Ioi_mem_nhds ht] with t' ht'
-    change max t' 0 = t'
-    exact max_eq_left ht'.le
-  have h1 : T.toContinuousLinearMap.comp (mfderiv 𝓘(ℝ, ℝ) (𝓡∂ 1) halfSpaceOneLift t) =
-      ContinuousLinearMap.id ℝ ℝ := by
-    have h2 := (hcomp.congr_of_eventuallyEq hid.symm).mfderiv
-    rw [mfderiv_id] at h2
-    exact h2.symm
-  have h3 : mfderiv 𝓘(ℝ, ℝ) (𝓡∂ 1) halfSpaceOneLift t = T.symm.toContinuousLinearMap := by
-    refine ContinuousLinearMap.ext fun v => ?_
-    have h4 : T (mfderiv 𝓘(ℝ, ℝ) (𝓡∂ 1) halfSpaceOneLift t v) = v :=
-      congrArg (fun L => L v) h1
-    change _ = T.symm v
-    conv_rhs => rw [← h4]
-    exact (T.symm_apply_apply _).symm
-  have h5 : T.symm.toContinuousLinearMap =
-      (1 : ℝ →L[ℝ] ℝ).smulRight (EuclideanSpace.single (0 : Fin 1) (1 : ℝ)) := by
-    refine ContinuousLinearMap.ext_ring ?_
-    change T.symm 1 = (1 : ℝ) • EuclideanSpace.single (0 : Fin 1) (1 : ℝ)
-    rw [one_smul]
-    ext i
-    fin_cases i
-    simp [T]
-  exact hd.hasMFDerivAt.congr_mfderiv (h3.trans h5)
 
 theorem CuspEmbedding.hasDerivAt_vertical (e : CuspEmbedding W g K δ X) {f : W.Carrier → ℝ}
     {x : Topology.Torus} {s : ℝ} (hs : 0 < s) (hs' : s < cuspDepth)
