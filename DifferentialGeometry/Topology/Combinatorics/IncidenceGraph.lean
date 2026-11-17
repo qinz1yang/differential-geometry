@@ -49,4 +49,32 @@ theorem cycleRank_add_card {V : Type v} {I : Type w} [Finite I] (ends : I → Sy
   rw [cycleRank]
   omega
 
+theorem eq_cycleRank_of_add_card {V : Type v} {I : Type w} [Finite I] (ends : I → Sym2 V)
+    (hconn : (incidenceGraph ends).Connected) {b : ℕ} (hb : b + Nat.card V = Nat.card I + 1) :
+    b = cycleRank V I := by
+  have := cycleRank_add_card ends hconn
+  omega
+
+theorem cycleRank_parallel_two : cycleRank (Fin 2) (Fin 2) = 1 := by
+  simp [cycleRank]
+
+theorem cycleRank_punit_punit : cycleRank PUnit.{v + 1} PUnit.{w + 1} = 1 := by
+  simp [cycleRank]
+
+theorem cycleRank_fin_two_punit : cycleRank (Fin 2) PUnit.{w + 1} = 0 := by
+  simp [cycleRank]
+
+theorem incidenceGraph_parallel_two_connected :
+    (incidenceGraph fun _ : Fin 2 => s((0 : Fin 2), 1)).Connected := by
+  have hadj : (incidenceGraph fun _ : Fin 2 => s((0 : Fin 2), 1)).Adj 0 1 := by
+    rw [incidenceGraph, _root_.SimpleGraph.fromRel_adj]
+    exact ⟨by decide, Or.inl ⟨0, rfl⟩⟩
+  refine ⟨fun a b => ?_⟩
+  have key : ∀ c : Fin 2, (incidenceGraph fun _ : Fin 2 => s((0 : Fin 2), 1)).Reachable 0 c := by
+    intro c
+    fin_cases c
+    · exact _root_.SimpleGraph.Reachable.refl _
+    · exact hadj.reachable
+  exact (key a).symm.trans (key b)
+
 end DifferentialGeometry.Topology.Combinatorics

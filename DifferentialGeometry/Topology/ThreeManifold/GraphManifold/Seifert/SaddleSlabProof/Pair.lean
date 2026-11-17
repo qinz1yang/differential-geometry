@@ -31,22 +31,6 @@ theorem good_of_bounds {r : ℝ} (hr : 0 < r) {w : MorseModel 2}
   · rw [morseNorm_lt_iff (by linarith)]
     nlinarith
 
-theorem coord_zero_ne {w : MorseModel 2} (h : saddleK w ≠ 0 ∨ saddleQ w < 0) : w 0 ≠ 0 := by
-  intro h0
-  rcases h with h | h
-  · apply h
-    simp [saddleK, h0]
-  · simp only [saddleQ, h0] at h
-    nlinarith [sq_nonneg (w 1)]
-
-theorem coord_one_ne {w : MorseModel 2} (h : saddleK w ≠ 0 ∨ 0 < saddleQ w) : w 1 ≠ 0 := by
-  intro h1
-  rcases h with h | h
-  · apply h
-    simp [saddleK, h1]
-  · simp only [saddleQ, h1] at h
-    nlinarith [sq_nonneg (w 0)]
-
 variable {H H' : Type} [TopologicalSpace H] [TopologicalSpace H'] {M M' : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace M'] [ChartedSpace H' M']
   {I : ModelWithCorners ℝ (MorseModel 2) H} {I' : ModelWithCorners ℝ (MorseModel 2) H'}

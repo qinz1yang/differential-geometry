@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Morse.Strip.Foundations.SaddleModel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Components
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Pair
 
@@ -204,7 +205,7 @@ theorem mapIII_eq_mapI (D : GradientLikeStrip I f a b {p})
       obtain ⟨z, hz, -, hzq, hzk, -⟩ := flow_chart_pair D D' hk hk' hr hrm hrm'
         (y := y) (T := saddleQ y - eps D) 1 fun w hwk hwq => by
           rw [sub_sub_cancel, uIcc_of_ge hQe.le] at hwq
-          refine ⟨good_of_bounds (r₀_pos D) (Or.inl ?_) ?_, coord_one_ne (Or.inr ?_)⟩
+          refine ⟨good_of_bounds (r₀_pos D) (Or.inl ?_) ?_, saddle_coord_one_ne_zero (Or.inr ?_)⟩
           · rw [abs_of_pos (by linarith [hwq.1]), show (ch D).r₀ ^ 2 = eps D from rfl]
             linarith [hwq.1]
           · rw [hwk, abs_of_pos (by linarith [hwq.1]), show (ch D).r₀ ^ 2 = eps D from rfl]
@@ -228,7 +229,7 @@ theorem mapIII_eq_mapI (D : GradientLikeStrip I f a b {p})
           rw [mem_uIcc] at hwq
           rw [abs_lt]
           rcases hwq with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> constructor <;> linarith
-        refine ⟨good_of_bounds (r₀_pos D) ?_ ?_, coord_zero_ne ?_⟩
+        refine ⟨good_of_bounds (r₀_pos D) ?_ ?_, saddle_coord_zero_ne_zero ?_⟩
         · rcases hcase with hc | hc
           · right
             rw [hwk]
@@ -254,7 +255,7 @@ theorem mapIII_eq_mapI (D : GradientLikeStrip I f a b {p})
             rw [mem_uIcc] at hwq
             rcases hwq with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> linarith
     have hzq' : saddleQ z = -eps D := by rw [hzq]; ring
-    obtain ⟨σ, hσ, hzσ⟩ := eq_footPt_of_saddleQ hzq'
+    obtain ⟨σ, hσ, hzσ⟩ := eq_footPt_of_saddleQ_eq_neg hzq'
     have ht : z 1 ^ 2 ≤ 2 * eps D := sq_le_of_abs_saddleK_footPt hε hσ (by
       rw [← hzσ, hzk]
       unfold eps at hK ⊢
@@ -308,7 +309,7 @@ theorem mapII_eq_mapI (D : GradientLikeStrip I f a b {p})
       have hw2 : saddleQ w < 2 * eps D := by
         rw [mem_uIcc] at hwq
         rcases hwq with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> linarith
-      refine ⟨good_of_bounds (r₀_pos D) (Or.inl ?_) ?_, coord_one_ne (Or.inr (by linarith))⟩
+      refine ⟨good_of_bounds (r₀_pos D) (Or.inl ?_) ?_, saddle_coord_one_ne_zero (Or.inr (by linarith))⟩
       · rw [abs_of_pos (by linarith), hεr]
         linarith
       · rw [hwk, abs_of_pos (by linarith), hεr]
@@ -356,7 +357,7 @@ theorem mapII_eq_mapIII (D : GradientLikeStrip I f a b {p})
             rw [mem_uIcc] at hvq
             rcases hvq with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> constructor <;> linarith
           refine ⟨annulus_of_good D hrm (good_of_bounds (r₀_pos D) (Or.inl ?_) ?_),
-            coord_one_ne (Or.inr (by linarith))⟩
+            saddle_coord_one_ne_zero (Or.inr (by linarith))⟩
           · rw [abs_of_pos (by linarith), hεr]
             linarith
           · rw [hvk, abs_of_pos (by linarith), hεr]
@@ -378,7 +379,7 @@ theorem mapII_eq_mapIII (D : GradientLikeStrip I f a b {p})
         rw [mem_uIcc] at hvq
         rw [abs_le]
         rcases hvq with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> constructor <;> linarith
-      refine ⟨good_of_bounds (r₀_pos D) (Or.inr ?_) ?_, coord_zero_ne (Or.inl ?_)⟩
+      refine ⟨good_of_bounds (r₀_pos D) (Or.inr ?_) ?_, saddle_coord_zero_ne_zero (Or.inl ?_)⟩
       · rw [hvk, hεr]
         linarith
       · rw [hvk, hεr]
@@ -388,7 +389,7 @@ theorem mapII_eq_mapIII (D : GradientLikeStrip I f a b {p})
         rw [h0, abs_zero] at hKw
         linarith
   have hzq' : saddleQ z = -eps D := by rw [hzq, hwq]; ring
-  obtain ⟨σ, hσ, hzσ⟩ := eq_footPt_of_saddleQ hzq'
+  obtain ⟨σ, hσ, hzσ⟩ := eq_footPt_of_saddleQ_eq_neg hzq'
   have ht : z 1 ^ 2 ≤ 2 * eps D := sq_le_of_abs_saddleK_footPt hε hσ (by
     rw [← hzσ, hzk]
     linarith)

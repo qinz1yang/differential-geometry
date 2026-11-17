@@ -243,4 +243,15 @@ theorem hasDerivAt_canonForm_line {ρ : ℂ → ℝ} {z N : ℂ} {τ b : ℝ}
   rw [h0] at this
   exact this
 
+theorem hTan_lt_oplus {α β γ : ℝ} (hα : 0 < α) (hα' : α ≤ Real.pi / 2) (hβ : 0 < β)
+    (hβ' : β ≤ Real.pi / 2) (hγ : 0 < γ) (hγ' : γ ≤ Real.pi / 2) (hs : α + β + γ < Real.pi) :
+    hTan α β γ < oplus (hTan α γ β) (hTan β γ α) :=
+  lt_oplus_of_placement_sq (hTan_pos hα hα' hγ hγ' hβ hβ' (by linarith))
+    (hTan_pos hβ hβ' hγ hγ' hα hα' (by linarith))
+    (hTan_lt_one hα hα' hγ hγ' hβ hβ' (by linarith))
+    (hTan_lt_one hβ hβ' hγ hγ' hα hα' (by linarith))
+    (hTan_pos hα hα' hβ hβ' hγ hγ' hs).le (Real.cos_nonneg_of_mem_Icc ⟨by linarith, hγ'⟩)
+    (Real.cos_le_one γ)
+    (normSq_circle_placement_eq (hTan_placement hα hα' hβ hβ' hγ hγ' hs))
+
 end DifferentialGeometry.Geometry.Hyperbolic

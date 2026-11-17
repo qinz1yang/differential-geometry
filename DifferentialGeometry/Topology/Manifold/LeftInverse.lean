@@ -90,4 +90,20 @@ theorem injective_mfderiv_of_diffeomorph_zeroSection {n : ℕ∞ω} (hn : n ≠ 
 
 end Generic
 
+theorem injective_mfderiv_of_eventually_leftInverse {E F H G X Y : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H]
+    [TopologicalSpace G] {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F G}
+    [TopologicalSpace X] [ChartedSpace H X] [TopologicalSpace Y] [ChartedSpace G Y]
+    {g : X → Y} {l : Y → X} {x : X} (hg : MDifferentiableAt I J g x)
+    (hl : MDifferentiableAt J I l (g x)) (hlg : l ∘ g =ᶠ[𝓝 x] id) :
+    Injective (mfderiv I J g x) := by
+  have h1 := mfderiv_comp x hl hg
+  rw [hlg.mfderiv_eq, mfderiv_id] at h1
+  intro v w hvw
+  have h2 := congrArg (fun L => L v) h1
+  have h3 := congrArg (fun L => L w) h1
+  simp only [ContinuousLinearMap.coe_comp, comp_apply, ContinuousLinearMap.coe_id', id_eq]
+    at h2 h3
+  exact (tangentSpaceCast I x (l (g x))).injective (h2.trans ((congrArg _ hvw).trans h3.symm))
+
 end DifferentialGeometry.Manifold

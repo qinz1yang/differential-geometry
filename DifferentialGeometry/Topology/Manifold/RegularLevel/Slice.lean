@@ -82,4 +82,29 @@ theorem mfderiv_subtype_val_ne_zero_of_pair_surjective {m : ℕ} {H : Type*}
   rw [hval] at hz
   norm_num at hz
 
+theorem exists_open_inter_eq_connectedComponentIn_level {H : Type} [TopologicalSpace H]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    {I : ModelWithCorners ℝ (MorseModel 2) H} [IsManifold I ∞ M] [I.Boundaryless]
+    {f : M → ℝ} {a b : ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hab : a < b)
+    (hreg : ∀ x, f x = a ∨ f x = b → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) {y : M} (hy : f y = a) :
+    ∃ V : Set M, IsOpen V ∧ V ∩ f ⁻¹' {a} = connectedComponentIn (f ⁻¹' {a}) y := by
+  let _ := hab
+  let _ := DifferentialGeometry.Manifold.RegularLevel.levelChartedSpace (m := 1) I hf
+    (fun x hx => hreg x (Or.inl hx))
+  let : LocallyConnectedSpace (f ⁻¹' {a}) :=
+    ChartedSpace.locallyConnectedSpace (MorseModel 1) {z : M // f z = a}
+  obtain ⟨V, hV, hVeq⟩ := isOpen_induced_iff.mp
+    (isOpen_connectedComponent (x := (⟨y, hy⟩ : f ⁻¹' {a})))
+  refine ⟨V, hV, ?_⟩
+  rw [connectedComponentIn_eq_image (show y ∈ f ⁻¹' {a} from hy)]
+  ext x
+  constructor
+  · rintro ⟨hxV, hxa⟩
+    refine ⟨⟨x, hxa⟩, ?_, rfl⟩
+    rw [← hVeq]
+    exact hxV
+  · rintro ⟨z, hz, rfl⟩
+    rw [← hVeq] at hz
+    exact ⟨hz, z.2⟩
+
 end DifferentialGeometry.Topology.Manifold

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Morse.Strip.Foundations.SaddleModel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Arcs
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.LevelCircle
 public import Mathlib.Algebra.Order.Star.Real
@@ -191,29 +192,6 @@ theorem f_arc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hk : (ch D).k = 1)
   rw [f_flow_from_bottom D hf hk ha hb hz ⟨by linarith, le_rfl⟩, hz]
   ring
 
-theorem eq_footPt_of_saddleQ {ε : ℝ} {w : MorseModel 2} (hw : saddleQ w = -ε) :
-    ∃ σ : ℝ, σ ^ 2 = 1 ∧ w = footPt ε σ (w 1) := by
-  have hw0 : w 0 ^ 2 = 2 * ε + w 1 ^ 2 := by
-    unfold saddleQ at hw
-    linarith
-  have hsq : Real.sqrt (2 * ε + w 1 ^ 2) = |w 0| := by
-    rw [← hw0, Real.sqrt_sq_eq_abs]
-  rcases le_or_gt 0 (w 0) with h | h
-  · refine ⟨1, by norm_num, ?_⟩
-    ext i
-    fin_cases i
-    · simp only [footPt, hsq, abs_of_nonneg h, one_mul]
-      rfl
-    · simp only [footPt]
-      rfl
-  · refine ⟨-1, by norm_num, ?_⟩
-    ext i
-    fin_cases i
-    · simp only [footPt, hsq, abs_of_neg h, neg_one_mul, neg_neg]
-      rfl
-    · simp only [footPt]
-      rfl
-
 theorem sq_le_of_abs_saddleK_footPt {ε σ t : ℝ} (hε : 0 < ε) (hσ : σ ^ 2 = 1)
     (hK : |saddleK (footPt ε σ t)| ≤ 2 * ε) : t ^ 2 ≤ 2 * ε := by
   rw [saddleK_footPt] at hK
@@ -234,41 +212,13 @@ theorem eq_arc_of_flow_mem_boxSet (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hk : 
     ∃ σ t, σ ^ 2 = 1 ∧ |saddleK (footPt (eps D) σ t)| ≤ eps D ∧ y = arc D σ t ∧
       f p - eps D - a ≤ s := by
   obtain ⟨w, hw, hwq, hyw, hs⟩ := eq_flow_of_flow_mem_boxSet D hf hk hrm ha hy hsb hu hmem
-  obtain ⟨σ, hσ, hwσ⟩ := eq_footPt_of_saddleQ hwq
+  obtain ⟨σ, hσ, hwσ⟩ := eq_footPt_of_saddleQ_eq_neg hwq
   refine ⟨σ, w 1, hσ, ?_, ?_, by rw [show eps D = (ch D).r₀ ^ 2 from rfl]; exact hs⟩
   · rw [show eps D = (ch D).r₀ ^ 2 from rfl, ← hwσ]
     exact hw.2
   · unfold arc
     rw [show eps D = (ch D).r₀ ^ 2 from rfl, ← hwσ]
     exact hyw
-
-theorem ordConnected_attach {ε σ : ℝ} (hσ : σ ^ 2 = 1) (c : ℝ) :
-    OrdConnected {t : ℝ | |saddleK (footPt ε σ t)| ≤ c} := by
-  have hval : ∀ t, |saddleK (footPt ε σ t)| = |t| * Real.sqrt (2 * ε + t ^ 2) := by
-    intro t
-    rw [saddleK_footPt, abs_mul, abs_mul, abs_of_nonneg (Real.sqrt_nonneg _)]
-    have : |σ| = 1 := by
-      have h := sq_abs σ
-      rw [hσ] at h
-      nlinarith [abs_nonneg σ, sq_nonneg (|σ| - 1), sq_nonneg (|σ| + 1)]
-    rw [this, one_mul]
-  refine ⟨fun x hx y hy t ht => ?_⟩
-  simp only [mem_ofPred_eq, hval] at hx hy ⊢
-  have hmax : |t| ≤ max |x| |y| := by
-    rcases le_total 0 t with h | h
-    · exact (abs_of_nonneg h ▸ (ht.2.trans (le_abs_self y))).trans (le_max_right _ _)
-    · have : -t ≤ -x := by linarith [ht.1]
-      exact (abs_of_nonpos h ▸ (this.trans (neg_le_abs x))).trans (le_max_left _ _)
-  have hmono : ∀ {r s : ℝ}, |r| ≤ |s| →
-      |r| * Real.sqrt (2 * ε + r ^ 2) ≤ |s| * Real.sqrt (2 * ε + s ^ 2) := by
-    intro r s hrs
-    apply mul_le_mul hrs (Real.sqrt_le_sqrt (by nlinarith [sq_abs r, sq_abs s, abs_nonneg r]))
-      (Real.sqrt_nonneg _) (abs_nonneg _)
-  rcases le_total |x| |y| with h | h
-  · rw [max_eq_right h] at hmax
-    exact (hmono hmax).trans hy
-  · rw [max_eq_left h] at hmax
-    exact (hmono hmax).trans hx
 
 theorem isOpen_lowDomain (hf : Continuous f) (hrm : 8 * (ch D).r₀ ≤ rmD D) :
     IsOpen (lowDomain D) := by
@@ -291,14 +241,6 @@ theorem isOpen_lowDomain (hf : Continuous f) (hrm : 8 * (ch D).r₀ ≤ rmD D) :
   obtain ⟨u, v, -, hv, hsu, hxv, huv⟩ := generalized_tube_lemma isCompact_Icc isCompact_singleton
     (hC.isOpen_compl.preimage hGc) hsub
   exact ⟨v, fun x' hx' l hl => huv ⟨hsu hl, hx'⟩, hv, hxv rfl⟩
-
-theorem contDiff_footPt {ε : ℝ} (hε : 0 < ε) (σ : ℝ) : ContDiff ℝ ∞ (footPt ε σ) := by
-  have hs : ContDiff ℝ ∞ (fun t : ℝ => Real.sqrt (2 * ε + t ^ 2)) :=
-    (contDiff_const.add (contDiff_id.pow 2)).sqrt fun t => by positivity
-  refine contDiff_pi.2 fun i => ?_
-  fin_cases i
-  · exact contDiff_const.mul hs
-  · exact contDiff_id
 
 omit [T2Space M] [I.Boundaryless] in
 theorem footPt_mem_ball (hrm : 8 * (ch D).r₀ ≤ rmD D) {σ t : ℝ} (hσ : σ ^ 2 = 1)
@@ -364,7 +306,7 @@ theorem connectedComponentIn_eq_arc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hk 
     have hsq : ∀ t' : ℝ, |saddleK (footPt (eps D) σ t')| ≤ eps D → t' ^ 2 ≤ 2 * eps D :=
       fun t' ht' => sq_le_of_abs_saddleK_footPt hε hσ (ht'.trans (by linarith))
     have hApre : IsPreconnected A := by
-      refine ((ordConnected_attach hσ _).isPreconnected).image _ ?_
+      refine ((ordConnected_abs_saddleK_footPt_le hσ _).isPreconnected).image _ ?_
       intro t' ht'
       exact (contMDiffAt_arc D hrm hσ ((hsq t' ht').trans (by linarith))).continuousAt
         |>.continuousWithinAt

@@ -25,6 +25,9 @@ theorem hDelta_swap_left (α β γ : ℝ) : hDelta β α γ = hDelta α β γ :=
   unfold hDelta
   ring
 
+theorem hTan_swap_left (α β γ : ℝ) : hTan β α γ = hTan α β γ := by
+  rw [hTan, hTan, hDelta_swap_left, ← Real.cos_neg (β - α), neg_sub]
+
 theorem hDelta_swap_right (α β γ : ℝ) : hDelta α γ β = hDelta α β γ := by
   unfold hDelta
   ring
@@ -142,6 +145,26 @@ theorem hTan_sq (hα : 0 < α) (hα' : α ≤ Real.pi / 2) (hβ : 0 < β) (hβ' 
   have hD := hTan_den_pos hα hα' hβ hβ' hγ hγ'
   rw [hTan, div_pow, Real.sq_sqrt (hDelta_pos hα hα' hβ hβ' hγ hγ' hs).le, hDelta_eq]
   field_simp
+
+theorem hTan_pos (hα : 0 < α) (hα' : α ≤ Real.pi / 2) (hβ : 0 < β) (hβ' : β ≤ Real.pi / 2)
+    (hγ : 0 < γ) (hγ' : γ ≤ Real.pi / 2) (hs : α + β + γ < Real.pi) : 0 < hTan α β γ :=
+  div_pos (Real.sqrt_pos.2 (hDelta_pos hα hα' hβ hβ' hγ hγ' hs))
+    (hTan_den_pos hα hα' hβ hβ' hγ hγ')
+
+theorem hTan_lt_one (hα : 0 < α) (hα' : α ≤ Real.pi / 2) (hβ : 0 < β) (hβ' : β ≤ Real.pi / 2)
+    (hγ : 0 < γ) (hγ' : γ ≤ Real.pi / 2) (hs : α + β + γ < Real.pi) : hTan α β γ < 1 := by
+  have hD := hTan_den_pos hα hα' hβ hβ' hγ hγ'
+  have hp := hTan_pos hα hα' hβ hβ' hγ hγ' hs
+  have h2 := hTan_sq hα hα' hβ hβ' hγ hγ' hs
+  have hsa := Real.sin_pos_of_pos_of_lt_pi hα (by linarith [Real.pi_pos])
+  have hsb := Real.sin_pos_of_pos_of_lt_pi hβ (by linarith [Real.pi_pos])
+  have hlt : Real.cos (α + β) < Real.cos (α - β) := by
+    rw [Real.cos_add, Real.cos_sub]
+    nlinarith
+  have : hTan α β γ ^ 2 < 1 := by
+    rw [h2, div_lt_one hD]
+    linarith
+  nlinarith
 
 end DifferentialGeometry.Geometry.Hyperbolic
 

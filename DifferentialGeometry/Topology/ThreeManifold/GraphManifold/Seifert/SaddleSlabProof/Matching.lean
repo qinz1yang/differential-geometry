@@ -1,6 +1,9 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.AddCircle.ArcDiffeomorphism
+public import DifferentialGeometry.Topology.Manifold.LeftInverse
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Slice
+public import DifferentialGeometry.Topology.Morse.Strip.Foundations.SaddleModel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Inverse
 
 @[expose] public section
@@ -15,34 +18,6 @@ open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
 open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm)
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
-
-theorem injective_mfderiv_of_leftInverse {E F H G X Y : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H]
-    [TopologicalSpace G] {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F G}
-    [TopologicalSpace X] [ChartedSpace H X] [TopologicalSpace Y] [ChartedSpace G Y]
-    {g : X → Y} {l : Y → X} {x : X} (hg : MDifferentiableAt I J g x)
-    (hl : MDifferentiableAt J I l (g x)) (hlg : l ∘ g =ᶠ[𝓝 x] id) :
-    Injective (mfderiv I J g x) := by
-  have h1 := mfderiv_comp x hl hg
-  rw [hlg.mfderiv_eq, mfderiv_id] at h1
-  intro v w hvw
-  have h2 := congrArg (fun L => L v) h1
-  have h3 := congrArg (fun L => L w) h1
-  simp only [ContinuousLinearMap.coe_comp, comp_apply, ContinuousLinearMap.coe_id', id_eq]
-    at h2 h3
-  exact (tangentSpaceCast I x (l (g x))).injective (h2.trans ((congrArg _ hvw).trans h3.symm))
-
-theorem deriv_footPt_ne_zero {ε : ℝ} (hε : 0 < ε) (σ t : ℝ) : deriv (footPt ε σ) t ≠ 0 := by
-  intro h0
-  have hd : HasDerivAt (footPt ε σ) (deriv (footPt ε σ) t) t :=
-    ((contDiff_footPt hε σ).differentiable (by simp) t).hasDerivAt
-  have h1 := (hasDerivAt_pi.mp hd) 1
-  have h2 : HasDerivAt (fun s => footPt ε σ s 1) 1 t := by
-    simp only [footPt_one]
-    exact hasDerivAt_id t
-  have h3 := h1.unique h2
-  rw [h0] at h3
-  simp at h3
 
 variable {H : Type} [TopologicalSpace H] {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {I : ModelWithCorners ℝ (MorseModel 2) H} [IsManifold I ∞ M] [T2Space M] [I.Boundaryless]
@@ -66,11 +41,12 @@ theorem mfderiv_arc_ne_zero (D : GradientLikeStrip I f a b {p}) (hrm : 8 * (ch D
       (D.flow (f p - eps D - a) ((ch D).χ y)) :=
     (D.contMDiff_flow _).contMDiffAt.mdifferentiableAt (by simp)
   have hinjχ : Injective (mfderiv 𝓘(ℝ, MorseModel 2) I (ch D).χ y) :=
-    injective_mfderiv_of_leftInverse hχ hχs (eventually_of_mem
-      (Metric.isOpen_ball.mem_nhds hball) fun z hz => (ch D).χ.left_inv ((ch D).hball hz))
+    DifferentialGeometry.Manifold.injective_mfderiv_of_eventually_leftInverse hχ hχs
+      (eventually_of_mem (Metric.isOpen_ball.mem_nhds hball) fun z hz =>
+        (ch D).χ.left_inv ((ch D).hball hz))
   have hinjfl : Injective (mfderiv I I (D.flow (f p - eps D - a)) ((ch D).χ y)) :=
-    injective_mfderiv_of_leftInverse hfl hfl' (Eventually.of_forall fun z =>
-      GradientLikeStrip.flow_neg_flow D z _)
+    DifferentialGeometry.Manifold.injective_mfderiv_of_eventually_leftInverse hfl hfl'
+      (Eventually.of_forall fun z => GradientLikeStrip.flow_neg_flow D z _)
   have hcomp : mfderiv 𝓘(ℝ, ℝ) I (arc D σ) t =
       (mfderiv I I (D.flow (f p - eps D - a)) ((ch D).χ y)).comp
         ((mfderiv 𝓘(ℝ, MorseModel 2) I (ch D).χ y).comp
@@ -180,25 +156,6 @@ theorem exists_circle (D : GradientLikeStrip I f a b {p}) (hf : ContMDiff I 𝓘
     rw [h2]
     rfl
 
-omit [T2Space M] in
-theorem exists_open_inter_eq_component (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hab : a < b)
-    (hreg : ∀ x, f x = a ∨ f x = b → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) {y : M} (hy : f y = a) :
-    ∃ V : Set M, IsOpen V ∧ V ∩ f ⁻¹' {a} = connectedComponentIn (f ⁻¹' {a}) y := by
-  have := locallyConnectedSpace_level (Module.finrank_fin_fun ℝ) hf hab hreg
-  obtain ⟨V, hV, hVeq⟩ := isOpen_induced_iff.mp
-    (isOpen_connectedComponent (x := (⟨y, hy⟩ : f ⁻¹' {a})))
-  refine ⟨V, hV, ?_⟩
-  rw [connectedComponentIn_eq_image (show y ∈ f ⁻¹' {a} from hy)]
-  ext x
-  constructor
-  · rintro ⟨hxV, hxa⟩
-    refine ⟨⟨x, hxa⟩, ?_, rfl⟩
-    rw [← hVeq]
-    exact hxV
-  · rintro ⟨z, hz, rfl⟩
-    rw [← hVeq] at hz
-    exact ⟨hz, z.2⟩
-
 theorem component_cases (D : GradientLikeStrip I f a b {p}) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hk : (ch D).k = 1) (hrm : 8 * (ch D).r₀ ≤ rmD D) (ha : a < f p - 2 * eps D)
     (hb : f p + 2 * eps D < b) (hreg : ∀ x, f x = a ∨ f x = b → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0)
@@ -245,7 +202,9 @@ theorem contMDiffWithinAt_branch (D : GradientLikeStrip I f a b {p})
     (hF : ∀ z ∈ range ι, F z = κ (k (invFun ι z))) {x : M} (hx : x ∈ lowDomain D)
     (hz : D.π a x ∈ range ι) :
     ContMDiffWithinAt I I'' ∞ (fun y => F (D.π a y)) (f ⁻¹' Icc a b) x := by
-  obtain ⟨V, hV, hVeq⟩ := exists_open_inter_eq_component hf hab hreg hy₀
+  obtain ⟨V, hV, hVeq⟩ :=
+    DifferentialGeometry.Topology.Manifold.exists_open_inter_eq_connectedComponentIn_level
+      hf hab hreg hy₀
   rw [← hrange] at hVeq
   set W := lowDomain D ∩ D.π a ⁻¹' V with hW
   have hWo : IsOpen W := (isOpen_lowDomain D hf.continuous hrm).inter

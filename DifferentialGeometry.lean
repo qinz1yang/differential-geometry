@@ -19570,6 +19570,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.EuclideanProduc
 public import DifferentialGeometry.Geometry.Metric.Approximation.EveryBorderLift
 public import DifferentialGeometry.Geometry.Metric.Approximation.ExactLimitApproximation
 public import DifferentialGeometry.Geometry.Metric.Approximation.ExactRadiusLifts
+public import DifferentialGeometry.Geometry.Metric.Approximation.ExactSplitting
 public import DifferentialGeometry.Geometry.Metric.Approximation.FactorDimension
 public import DifferentialGeometry.Geometry.Metric.Approximation.FactorEndpointRecognition
 public import DifferentialGeometry.Geometry.Metric.Approximation.FactorGlobalModels

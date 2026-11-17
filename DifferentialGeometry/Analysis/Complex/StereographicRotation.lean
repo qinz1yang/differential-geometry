@@ -65,18 +65,84 @@ theorem sphMoeb_comp {a b z : ℂ} (h1 : 1 + conj a * z ≠ 0) (h2 : 1 + conj a 
     (mul_ne_zero h3 h2)]
   ring
 
-private theorem sq_norm_sub_sph (a b : ℂ) :
+theorem re_conj_mul (a b : ℂ) : (conj a * b).re = a.re * b.re + a.im * b.im := by
+  simp only [mul_re, conj_re, conj_im]
+  ring
+
+theorem sq_norm_sub_eq_add_sub_two_re_conj_mul (a b : ℂ) :
     ‖b - a‖ ^ 2 = ‖a‖ ^ 2 + ‖b‖ ^ 2 - 2 * (conj a * b).re := by
   rw [Complex.sq_norm, Complex.sq_norm, Complex.sq_norm, Complex.normSq_sub]
   simp only [Complex.normSq_apply, Complex.mul_re, Complex.conj_re, Complex.conj_im]
   ring
 
-private theorem sq_norm_one_add_sph (a b : ℂ) :
+theorem sq_norm_one_add_conj_mul (a b : ℂ) :
     ‖1 + conj a * b‖ ^ 2 = 1 + ‖a‖ ^ 2 * ‖b‖ ^ 2 + 2 * (conj a * b).re := by
   rw [Complex.sq_norm, Complex.sq_norm, Complex.sq_norm, Complex.normSq_add,
     Complex.normSq_one, Complex.normSq_mul, Complex.normSq_conj]
   simp only [one_mul]
   rw [Complex.conj_re]
+
+theorem norm_one_add_conj_mul_pos {a b : ℂ} (hab : ‖a‖ * ‖b‖ < 1)
+    (hc : -(‖a‖ * ‖b‖) < (conj a * b).re) : 0 < ‖1 + conj a * b‖ := by
+  have h2 := sq_norm_one_add_conj_mul a b
+  have hsq : 0 < ‖1 + conj a * b‖ ^ 2 := by
+    rw [h2]
+    nlinarith [mul_nonneg (norm_nonneg a) (norm_nonneg b)]
+  by_contra h
+  push Not at h
+  have := le_antisymm h (norm_nonneg _)
+  rw [this] at hsq
+  norm_num at hsq
+
+theorem norm_sphMoeb_lt_add_div_one_sub_mul {a b : ℂ} (hab : ‖a‖ * ‖b‖ < 1)
+    (hc : -(‖a‖ * ‖b‖) < (conj a * b).re) :
+    ‖sphMoeb a b‖ < (‖a‖ + ‖b‖) / (1 - ‖a‖ * ‖b‖) := by
+  have hD := norm_one_add_conj_mul_pos hab hc
+  have h1 := sq_norm_sub_eq_add_sub_two_re_conj_mul a b
+  have h2 := sq_norm_one_add_conj_mul a b
+  rw [sphMoeb, norm_div, div_lt_div_iff₀ hD (by linarith)]
+  have hl : 0 ≤ ‖b - a‖ * (1 - ‖a‖ * ‖b‖) := mul_nonneg (norm_nonneg _) (by linarith)
+  have hr : 0 ≤ (‖a‖ + ‖b‖) * ‖1 + conj a * b‖ :=
+    mul_nonneg (add_nonneg (norm_nonneg _) (norm_nonneg _)) (norm_nonneg _)
+  refine (pow_lt_pow_iff_left₀ hl hr two_ne_zero).1 ?_
+  rw [mul_pow, mul_pow, h1, h2]
+  set A := ‖a‖
+  set B := ‖b‖
+  set c := (conj a * b).re
+  have key : (A + B) ^ 2 * (1 + A ^ 2 * B ^ 2 + 2 * c) -
+      (A ^ 2 + B ^ 2 - 2 * c) * (1 - A * B) ^ 2 =
+      2 * ((A + B) ^ 2 + (1 - A * B) ^ 2) * (c + A * B) := by ring
+  have hpos : 0 < 2 * ((A + B) ^ 2 + (1 - A * B) ^ 2) * (c + A * B) := by
+    have : 0 < (1 - A * B) ^ 2 := by nlinarith
+    have : 0 < c + A * B := by linarith
+    positivity
+  linarith
+
+theorem sph_canon_add_eq {ϖ μ τ₁ τ₂ t : ℝ} (ht : τ₁ + τ₂ = t * (1 - τ₁ * τ₂))
+    (h1 : 1 + ϖ * τ₁ ≠ 0) (h2 : 1 + μ * τ₂ ≠ 0) :
+    (ϖ - τ₁) / (1 + ϖ * τ₁) + (μ - τ₂) / (1 + μ * τ₂) =
+      (1 - τ₁ * τ₂) * (ϖ + μ - t * (1 - ϖ * μ)) / ((1 + ϖ * τ₁) * (1 + μ * τ₂)) := by
+  rw [div_add_div _ _ h1 h2]
+  congr 1
+  linear_combination (-(1 - ϖ * μ)) * ht
+
+theorem norm_add_norm_sphMoeb_ofReal_eq {t : ℝ} {ζ : ℂ} (ht : 0 < t) (hY : ζ.im = 0)
+    (hX0 : 0 ≤ ζ.re) (hXt : ζ.re ≤ t) :
+    ‖ζ‖ + ‖sphMoeb t ζ‖ - t * (1 - ‖ζ‖ * ‖sphMoeb t ζ‖) = 0 := by
+  have hζ : ζ = (ζ.re : ℂ) := by
+    apply Complex.ext <;> simp [hY]
+  set X := ζ.re
+  have h1 : 0 < 1 + t * X := by positivity
+  have hn : ‖ζ‖ = X := by rw [hζ, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hX0]
+  have hm : ‖sphMoeb t ζ‖ = (t - X) / (1 + t * X) := by
+    rw [hζ, sphMoeb, Complex.conj_ofReal]
+    have e : ((X : ℂ) - t) / (1 + t * X) = (((X - t) / (1 + t * X) : ℝ) : ℂ) := by push_cast; rfl
+    rw [e, Complex.norm_real, Real.norm_eq_abs, abs_of_nonpos (div_nonpos_of_nonpos_of_nonneg
+      (by linarith) h1.le)]
+    ring
+  rw [hn, hm]
+  field_simp
+  ring
 
 private theorem norm_mul_exp_I_sph (ζ : ℂ) (t : ℝ) : ‖ζ * exp ((t : ℂ) * I)‖ = ‖ζ‖ := by
   rw [norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one]
@@ -98,8 +164,8 @@ private theorem hasDerivAt_re_conj_mul_exp (p W : ℂ) :
 theorem norm_sphMoeb_eq_sqrt (b w : ℂ) : ‖sphMoeb b w‖ =
     Real.sqrt ((‖b‖ ^ 2 + ‖w‖ ^ 2 - 2 * (conj b * w).re) /
       (1 + ‖b‖ ^ 2 * ‖w‖ ^ 2 + 2 * (conj b * w).re)) := by
-  rw [sphMoeb, norm_div, ← sq_norm_sub_sph, ← sq_norm_one_add_sph, ← div_pow,
-    Real.sqrt_sq (div_nonneg (norm_nonneg _) (norm_nonneg _))]
+  rw [sphMoeb, norm_div, ← sq_norm_sub_eq_add_sub_two_re_conj_mul, ← sq_norm_one_add_conj_mul,
+    ← div_pow, Real.sqrt_sq (div_nonneg (norm_nonneg _) (norm_nonneg _))]
 
 theorem one_sub_conj_mul_sphMoeb_ne {a z : ℂ} (h : 1 + conj a * z ≠ 0) :
     1 - conj a * sphMoeb a z ≠ 0 := by
@@ -146,8 +212,8 @@ theorem hasDerivAt_norm_sphMoeb_rot {b ζ : ℂ} (h1 : 1 + conj b * ζ ≠ 0)
         (B + 2 * (conj b * (ζ * exp ((t : ℂ) * I))).re)) := by
     funext t
     rw [norm_sphMoeb_eq_sqrt, norm_mul_exp_I_sph]
-  have hD : B + 2 * X = ‖1 + conj b * ζ‖ ^ 2 := by rw [sq_norm_one_add_sph]
-  have hN : A - 2 * X = ‖ζ - b‖ ^ 2 := by rw [sq_norm_sub_sph]
+  have hD : B + 2 * X = ‖1 + conj b * ζ‖ ^ 2 := by rw [sq_norm_one_add_conj_mul]
+  have hN : A - 2 * X = ‖ζ - b‖ ^ 2 := by rw [sq_norm_sub_eq_add_sub_two_re_conj_mul]
   have hDpos : 0 < ‖1 + conj b * ζ‖ := norm_pos_iff.2 h1
   have hr : ‖sphMoeb b ζ‖ = ‖ζ - b‖ / ‖1 + conj b * ζ‖ := by rw [sphMoeb, norm_div]
   have hpos : 0 < ‖sphMoeb b ζ‖ := norm_pos_iff.2 h0
