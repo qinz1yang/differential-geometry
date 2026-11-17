@@ -56,8 +56,8 @@ private theorem quality_common_prefix_open_stage
   let tJ : Icc (0 : ℝ) J.horizon := ⟨s, hs0, hsJ.le⟩
   let tK : Icc (0 : ℝ) K.horizon := ⟨s, hs0, hsH.trans hH.horizon_le⟩
   let k := J.activeStage tJ
-  let hn := PDE.RicciFlow.Surgery.Topology.eventCount_le_of_isPrefixOf hH
-  let hm := PDE.RicciFlow.Surgery.Topology.eventCount_le_of_isPrefixOf hJ
+  let hn := DifferentialGeometry.RicciFlow.Surgery.Topology.eventCount_le_of_isPrefixOf hH
+  let hm := DifferentialGeometry.RicciFlow.Surgery.Topology.eventCount_le_of_isPrefixOf hJ
   have hHD := quality_prefix_stage hH hn j
   have hJD := quality_prefix_stage hJ hm k
   have hHactive : K.activeStage tK = j.castLE (Nat.succ_le_succ hn) :=

@@ -119,7 +119,7 @@ theorem exists_surgery_with_spatial_control_and_decay
     change (S.tower.history m).toHistory.time (i.castLE (hc hnm)).succ ∈ Icc (t / 2) t
     rw [ht]
     exact hi
-  exact PDE.RicciFlow.Surgery.Topology.nominal_bound_of_samePresentation hE.symm _ _
+  exact DifferentialGeometry.RicciFlow.Surgery.Topology.nominal_bound_of_samePresentation hE.symm _ _
     ((hOld n m hnm).2 i).1.symm
     (hlocal t htt m htm (i.castLE (hc hnm)) hi')
 

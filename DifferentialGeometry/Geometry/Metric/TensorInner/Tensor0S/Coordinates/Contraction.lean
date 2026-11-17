@@ -22,7 +22,7 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-def tensorPair04 {x : M}
+def tensor02Product {x : M}
     (A B : DifferentialGeometry.Geometry.Curvature.Tensor02At (I := I) (M := M) x) :
     DifferentialGeometry.Geometry.Curvature.Tensor04At (I := I) (M := M) x :=
   (tensor0SSpaceFiberContinuousLinearEquiv
@@ -37,13 +37,13 @@ def tensorPair04 {x : M}
       (Equiv.swap (1 : Fin 4) (2 : Fin 4)))
 
 omit [FiniteDimensional Real E] in
-@[simp] theorem tensorPair04_apply {x : M}
+@[simp] theorem tensor02Product_apply {x : M}
     (A B : DifferentialGeometry.Geometry.Curvature.Tensor02At (I := I) (M := M) x)
     (v : Fin 4 -> TangentSpace I x) :
-    tensorPair04 (I := I) A B v =
+    tensor02Product (I := I) A B v =
       A (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (v 0) (v 2)) *
         B (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (v 1) (v 3)) := by
-  unfold tensorPair04
+  unfold tensor02Product
   change (ContinuousMultilinearMap.domDomCongr (Equiv.swap (1 : Fin 4) (2 : Fin 4))
       (Bundle.continuousMultilinearMap.productFun
         (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x A)
@@ -101,7 +101,7 @@ theorem sum_mul_sum_eq_sum {Idx : Type*} [Fintype Idx]
   rw [Finset.mul_sum]
 
 omit [FiniteDimensional Real E] in
-theorem sum_tensorPair04_weight
+theorem sum_tensor02Product_weight
     {Idx : Type*} [Fintype Idx] {x : M}
     (gInv : Idx -> Idx -> Real)
     (A B : DifferentialGeometry.Geometry.Curvature.Tensor02At (I := I) (M := M) x)
@@ -109,7 +109,7 @@ theorem sum_tensorPair04_weight
     (i j k l : Idx) :
     (∑ u : Fin 4 -> Idx,
       (∏ q : Fin 4, gInv (slot4ikjl i j k l q) (u q)) *
-        tensorPair04 (I := I) A B (fun q : Fin 4 => basis (u q))) =
+        tensor02Product (I := I) A B (fun q : Fin 4 => basis (u q))) =
       (∑ a : Idx, ∑ c : Idx,
         gInv i a * gInv j c *
           A (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis a) (basis c))) *
@@ -128,7 +128,7 @@ theorem sum_tensorPair04_weight
     refine Finset.sum_congr rfl fun c _ => ?_
     refine Finset.sum_congr rfl fun b _ => ?_
     refine Finset.sum_congr rfl fun d _ => ?_
-    simp [slot4ikjl, tensorPair04_apply, Fin.prod_univ_four]
+    simp [slot4ikjl, tensor02Product_apply, Fin.prod_univ_four]
     ring_nf
   · exact (sum_mul_sum_eq_sum
       (fun a c : Idx =>
@@ -139,13 +139,13 @@ theorem sum_tensorPair04_weight
           B (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis b) (basis d)))).symm
 
 omit [FiniteDimensional Real E] in
-theorem coordInner0S_tensorPair04_eq_sum
+theorem coordInner0S_tensor02Product_eq_sum
     {Idx : Type*} [Fintype Idx] {x : M}
     (gInv : Idx -> Idx -> Real)
     (A B : DifferentialGeometry.Geometry.Curvature.Tensor02At (I := I) (M := M) x)
     (R : DifferentialGeometry.Geometry.Curvature.Tensor04At (I := I) (M := M) x)
     (basis : Module.Basis Idx Real (TangentSpace I x)) :
-    coordInner0S (I := I) (x := x) 4 gInv R (tensorPair04 (I := I) A B) basis =
+    coordInner0S (I := I) (x := x) 4 gInv R (tensor02Product (I := I) A B) basis =
       ∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
         R (DifferentialGeometry.Geometry.Curvature.vec4 (I := I)
             (basis i) (basis k) (basis j) (basis l)) *
@@ -167,13 +167,13 @@ theorem coordInner0S_tensorPair04_eq_sum
     (∑ u : Fin 4 -> Idx,
         ((∏ q : Fin 4, gInv (slot4ikjl i j k l q) (u q)) *
             R (fun q : Fin 4 => basis (slot4ikjl i j k l q))) *
-          tensorPair04 (I := I) A B (fun q : Fin 4 => basis (u q)))
+          tensor02Product (I := I) A B (fun q : Fin 4 => basis (u q)))
         =
         R (DifferentialGeometry.Geometry.Curvature.vec4 (I := I)
             (basis i) (basis k) (basis j) (basis l)) *
           (∑ u : Fin 4 -> Idx,
             (∏ q : Fin 4, gInv (slot4ikjl i j k l q) (u q)) *
-              tensorPair04 (I := I) A B (fun q : Fin 4 => basis (u q))) := by
+              tensor02Product (I := I) A B (fun q : Fin 4 => basis (u q))) := by
           rw [Finset.mul_sum]
           refine Finset.sum_congr rfl fun u _ => ?_
           have hRm :
@@ -195,7 +195,7 @@ theorem coordInner0S_tensorPair04_eq_sum
               gInv k b * gInv l d *
                 B (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis b)
                   (basis d)))) := by
-          rw [sum_tensorPair04_weight (I := I) gInv A B basis i j k l]
+          rw [sum_tensor02Product_weight (I := I) gInv A B basis i j k l]
     _ =
         R (DifferentialGeometry.Geometry.Curvature.vec4 (I := I)
             (basis i) (basis k) (basis j) (basis l)) *

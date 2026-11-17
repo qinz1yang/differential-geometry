@@ -77,8 +77,8 @@ theorem Rows.transport74_sets :
       (Rw.transport74 e hk).slim.residualBoundary = e '' Rw.slim.residualBoundary :=
   ⟨Rw.zero.mapCarrier_union e, Rw.slim.mapCarrier_union e,
     EdgeBundle.mapCarrier_edgePiece e hk Rw.edge, Rw.circle.mapCarrier_region e,
-    regionM1_mapCarrier74 e Rw.zero Rw.cusp, regionM2_mapCarrier74 e Rw.slim,
-    regionM3_mapCarrier74 e hk Rw.slim Rw.edge, boundaryM2_mapCarrier74 e Rw.slim⟩
+    zeroCuspComplement_mapCarrier e Rw.zero Rw.cusp, slimExcisedRegion_mapCarrier e Rw.slim,
+    edgeExcisedRegion_mapCarrier e hk Rw.slim Rw.edge, residualBoundary_mapCarrier e Rw.slim⟩
 
 end Projections
 

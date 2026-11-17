@@ -29,7 +29,7 @@ theorem range_diff_pieceBoundary_subset_interior (P : PieceEmbedding W) :
     · exact absurd ⟨q, (show q ∈ (𝓡∂ 3).boundary P.Piece from h), rfl⟩ hb
   exact P.toPieceFold.map_mem_interior_range hq
 
-theorem mem_regionM1_iff_of_disjoint {Z : ZeroDomains W} {C : CuspCores W E}
+theorem mem_zeroCuspComplement_iff_of_disjoint {Z : ZeroDomains W} {C : CuspCores W E}
     {O : Set W.Carrier} (hO : IsOpen O) (hOC : Disjoint O (⋃ b, range (C.piece b).map))
     {x : W.Carrier} (hx : x ∈ O) :
     x ∈ zeroCuspComplement Z C ↔ x ∉ interior (⋃ i, range (Z.piece i).map) := by
@@ -59,7 +59,7 @@ theorem neighbourSet_cuspFrontFace (Z : ZeroDomains W) (C : CuspCores W E) (b : 
   rw [C.internalModelFace_eq b, ← range_comp]
   rfl
 
-theorem cusp_range_inter_regionM1_subset_front (Z : ZeroDomains W) (C : CuspCores W E)
+theorem mem_cuspFront_of_mem_cuspPiece_of_mem_zeroCuspComplement (Z : ZeroDomains W) (C : CuspCores W E)
     (b : Fin n) {x : W.Carrier} (hxr : x ∈ range (C.piece b).map) (hM : x ∈ zeroCuspComplement Z C) :
     x ∈ cuspFront C b := by
   by_contra hfront
@@ -185,7 +185,7 @@ theorem faceModel_zero_of_cutCover (R : CutRows A D) (cov : CutCoverFacts A D)
         refine mem_iUnion.2 ⟨i, ?_⟩
         rw [A.zero.range_eq i]
         exact (show A.zero.ratio i y < 0 from hy).le
-    rw [hM2, mem_regionM1_iff_of_disjoint (Z := A.zero) (C := A.cusp) hCc.isOpen_compl
+    rw [hM2, mem_zeroCuspComplement_iff_of_disjoint (Z := A.zero) (C := A.cusp) hCc.isOpen_compl
       disjoint_compl_left hxC, hint, not_lt]
   · intro x hx hr
     obtain ⟨-, hxOf⟩ := hx
@@ -194,18 +194,18 @@ theorem faceModel_zero_of_cutCover (R : CutRows A D) (cov : CutCoverFacts A D)
       exact hr
     exact (Set.ext_iff.1 hOfeq x).1 ⟨hxOf, hxb⟩
 
-theorem not_mem_cusp_of_slim_regionM2 (hKR : ∀ F : NeighbourFace A.zero A.cusp,
+theorem not_mem_cuspUnion_of_mem_slimSet (hKR : ∀ F : NeighbourFace A.zero A.cusp,
       neighbourSet F ∩ D.slimSet ⊆ Topology.relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet)
     {x₀ : W.Carrier} (hsl : x₀ ∈ D.slimSet) (hM : x₀ ∈ D.M₂) :
     x₀ ∉ ⋃ b, range (A.cusp.piece b).map := by
   intro h
   obtain ⟨b, hb⟩ := mem_iUnion.1 h
   have hM' : x₀ ∈ zeroCuspComplement A.zero A.cusp \ Topology.relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet := hM
-  have hf := cusp_range_inter_regionM1_subset_front A.zero A.cusp b hb hM'.1
+  have hf := mem_cuspFront_of_mem_cuspPiece_of_mem_zeroCuspComplement A.zero A.cusp b hb hM'.1
   rw [← neighbourSet_cuspFrontFace A.zero A.cusp b] at hf
   exact hM'.2 (hKR _ ⟨hf, hsl⟩)
 
-theorem not_mem_zero_of_slim_regionM2 (hKR : ∀ F : NeighbourFace A.zero A.cusp,
+theorem not_mem_zeroUnion_of_mem_slimSet_of_not_mem_cuspUnion (hKR : ∀ F : NeighbourFace A.zero A.cusp,
       neighbourSet F ∩ D.slimSet ⊆ Topology.relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet)
     {x₀ : W.Carrier} (hsl : x₀ ∈ D.slimSet) (hM : x₀ ∈ D.M₂)
     (hC : x₀ ∉ ⋃ b, range (A.cusp.piece b).map) :
@@ -215,7 +215,7 @@ theorem not_mem_zero_of_slim_regionM2 (hKR : ∀ F : NeighbourFace A.zero A.cusp
   have hM' : x₀ ∈ zeroCuspComplement A.zero A.cusp \ Topology.relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet := hM
   have hle : A.zero.ratio i x₀ ≤ 0 := (Set.ext_iff.1 (A.zero.range_eq i) x₀).1 hi
   rcases hle.lt_or_eq with hlt | h0
-  · have hM1' := (mem_regionM1_iff_of_disjoint (Z := A.zero) (C := A.cusp)
+  · have hM1' := (mem_zeroCuspComplement_iff_of_disjoint (Z := A.zero) (C := A.cusp)
       (isClosed_cuspUnion A.cusp).isOpen_compl disjoint_compl_left hC).1 hM'.1
     apply hM1'
     refine mem_interior.2 ⟨{y | A.zero.ratio i y < 0}, ?_,
@@ -254,12 +254,12 @@ theorem faceModel_slimEnd_of_neighbourFaces (R : CutRows A D)
     exact mem_iUnion.2 ⟨e.1.1.1, hx₀r⟩
   have hCc := isClosed_cuspUnion A.cusp
   have hnoC : x₀ ∉ ⋃ b, range (A.cusp.piece b).map :=
-    not_mem_cusp_of_slim_regionM2 hKR hx₀sl hM
+    not_mem_cuspUnion_of_mem_slimSet hKR hx₀sl hM
   have hnoZ : x₀ ∉ ⋃ i, range (A.zero.piece i).map :=
-    not_mem_zero_of_slim_regionM2 hKR hx₀sl hM hnoC
+    not_mem_zeroUnion_of_mem_slimSet_of_not_mem_cuspUnion hKR hx₀sl hM hnoC
   have hM1 : ∀ x ∈ (⋃ b, range (A.cusp.piece b).map)ᶜ,
       x ∈ zeroCuspComplement A.zero A.cusp ↔ x ∉ interior (⋃ i, range (A.zero.piece i).map) :=
-    fun x hx => mem_regionM1_iff_of_disjoint (Z := A.zero) (C := A.cusp) hCc.isOpen_compl
+    fun x hx => mem_zeroCuspComplement_iff_of_disjoint (Z := A.zero) (C := A.cusp) hCc.isOpen_compl
       disjoint_compl_left hx
   let Sj : Set W.Carrier :=
     ⋃ j ∈ {j : Fin R.slimPieces.count | j ≠ e.1.1.1}, range (R.slimPieces.piece j).map

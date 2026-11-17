@@ -77,8 +77,8 @@ theorem Rows.transportCrossKind_sets :
       (Rw.transportCrossKind e).slim.residualBoundary = e '' Rw.slim.residualBoundary :=
   ⟨Rw.zero.mapCarrier_union e, Rw.slim.mapCarrier_union e,
     EdgeBundle.mapCarrierCrossKind_edgePiece e Rw.edge, Rw.circle.mapCarrier_region e,
-    regionM1_mapCarrier74 e Rw.zero Rw.cusp, regionM2_mapCarrier74 e Rw.slim,
-    edgeExcisedRegion_mapCarrierCrossKind e Rw.slim Rw.edge, boundaryM2_mapCarrier74 e Rw.slim⟩
+    zeroCuspComplement_mapCarrier e Rw.zero Rw.cusp, slimExcisedRegion_mapCarrier e Rw.slim,
+    edgeExcisedRegion_mapCarrierCrossKind e Rw.slim Rw.edge, residualBoundary_mapCarrier e Rw.slim⟩
 
 end Projections
 

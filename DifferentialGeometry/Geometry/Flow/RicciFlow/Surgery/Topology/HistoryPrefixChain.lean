@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Set DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -96,4 +96,4 @@ theorem nominalRadius_le_of_prefixChain
       have hkm' : k ≤ m := (Nat.le_succ k).trans hkm
       exact hnew'.trans (ha hkm')
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

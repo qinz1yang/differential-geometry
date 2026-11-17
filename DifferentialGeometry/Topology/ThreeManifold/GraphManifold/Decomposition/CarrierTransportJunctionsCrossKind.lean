@@ -110,19 +110,19 @@ def Junctions.mapCarrierCrossKind (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.mo
   region_eq := by
     rw [edgeExcisedRegion_mapCarrierCrossKind e S P, J.region_eq, CircleBundle.mapCarrier_region]
   frontier_slimExcisedRegion_eq_residualBoundary := by
-    rw [regionM2_mapCarrier74, ← image_frontier e, J.frontier_slimExcisedRegion_eq_residualBoundary, boundaryM2_mapCarrier74]
+    rw [slimExcisedRegion_mapCarrier, ← image_frontier e, J.frontier_slimExcisedRegion_eq_residualBoundary, residualBoundary_mapCarrier]
   region_boundary := by
-    rw [CircleBundle.mapCarrier_region, boundaryM2_mapCarrier74,
+    rw [CircleBundle.mapCarrier_region, residualBoundary_mapCarrier,
       EdgeBundle.mapCarrierCrossKind_horizontalDisks, relInt_image,
       ← image_inter (carrier_injective e), J.region_boundary,
       image_sdiff (carrier_injective e)]
   slim_union_inter_slimExcisedRegion_eq_iUnion_endSet := by
-    rw [S.mapCarrier_union e, regionM2_mapCarrier74,
+    rw [S.mapCarrier_union e, slimExcisedRegion_mapCarrier,
       ← image_inter (carrier_injective e), J.slim_union_inter_slimExcisedRegion_eq_iUnion_endSet,
       iUnion_newEnd_mapCarrier]
   shared_removed σ := by
     have h := J.shared_removed ⟨slimEndOfMap e S.model σ.1, σ.2⟩
-    rw [regionM1_mapCarrier74, S.mapCarrier_union e, relInt_image,
+    rw [zeroCuspComplement_mapCarrier, S.mapCarrier_union e, relInt_image,
       endSet_mapCarrier_of]
     exact image_mono h
 

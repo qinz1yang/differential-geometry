@@ -34,7 +34,7 @@ theorem exists_prefix_containing_events_before
       ∀ (n : ℕ) (hNn : N ≤ n) (j : Fin (H n).eventCount),
         (H n).time j.succ ≤ T →
         ∃! i : Fin (H N).eventCount,
-          i.castLE (DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.eventCount_le_of_isPrefixOf (hmono N n hNn)) = j := by
+          i.castLE (DifferentialGeometry.RicciFlow.Surgery.Topology.eventCount_le_of_isPrefixOf (hmono N n hNn)) = j := by
   obtain ⟨N, hTN⟩ := exists_nat_gt T
   refine ⟨N, hTN, ?_⟩
   intro n hNn j hj

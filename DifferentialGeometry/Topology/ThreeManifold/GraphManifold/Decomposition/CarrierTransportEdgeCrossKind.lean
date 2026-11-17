@@ -101,7 +101,7 @@ theorem edgeExcisedRegion_mapCarrierCrossKind (S : SlimPieces W₀ Z C)
     (P : EdgeBundle W₀) :
     edgeExcisedRegion (S.mapCarrier e) (P.mapCarrierCrossKind e) = e '' edgeExcisedRegion S P := by
   unfold edgeExcisedRegion
-  rw [regionM2_mapCarrier74, EdgeBundle.mapCarrierCrossKind_edgePiece, relInt_image,
+  rw [slimExcisedRegion_mapCarrier, EdgeBundle.mapCarrierCrossKind_edgePiece, relInt_image,
     image_sdiff (carrier_injective e)]
 
 end Regions

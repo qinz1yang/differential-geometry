@@ -21,7 +21,7 @@ theorem tail_records_bound
     (r : ℕ → ℝ) (hr_nonneg : ∀ m, 0 ≤ r m) (hr_anti : Antitone r)
     (hpref : ∀ m, (Hs m).IsPrefixOf (Hs (m + 1)))
     (hpres : ∀ m (i : Fin (Hs m).eventCount),
-      HEq (recs (m + 1) (i.castLE (PDE.RicciFlow.Surgery.Topology.eventCount_le_of_isPrefixOf (hpref m)))).nominalRadius
+      HEq (recs (m + 1) (i.castLE (DifferentialGeometry.RicciFlow.Surgery.Topology.eventCount_le_of_isPrefixOf (hpref m)))).nominalRadius
         (recs m i).nominalRadius)
     (hrecent : ∀ k (i : Fin (Hs (k + 1)).eventCount),
       (Hs k).horizon < (Hs (k + 1)).time i.succ →
@@ -33,7 +33,7 @@ theorem tail_records_bound
     intro m n hmn
     exact mul_le_mul (cutoffFactor_antitone hmn)
       (hr_anti (Nat.succ_le_succ hmn)) (hr_nonneg _) (by positivity)
-  exact DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.nominalRadius_le_of_prefixChain
+  exact DifferentialGeometry.RicciFlow.Surgery.Topology.nominalRadius_le_of_prefixChain
     recs ha hpref hpres hrecent hkm
 
 theorem neckRadius_band (ps : ℕ → CutoffParameters) (r : ℕ → ℝ)

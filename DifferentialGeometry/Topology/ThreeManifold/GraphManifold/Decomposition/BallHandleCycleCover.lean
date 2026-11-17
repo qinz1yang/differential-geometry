@@ -17,16 +17,16 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance ballChartsUA : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+local instance BallHandleCycleCover.ballCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-local instance ballSmoothUA : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
+local instance BallHandleCycleCover.ballSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
-local instance diskChartsUA : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance BallHandleCycleCover.diskCharts : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance diskSmoothUA : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance BallHandleCycleCover.diskSmooth : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
 namespace DecompositionCertificate

@@ -162,8 +162,8 @@ theorem ricciPair04_apply {x : M}
     ricciPair04 (I := I) Ric v =
       Ric (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (v 0) (v 2)) *
         Ric (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (v 1) (v 3)) := by
-  rw [show ricciPair04 (I := I) Ric = tensorPair04 (I := I) Ric Ric from rfl]
-  exact tensorPair04_apply (I := I) Ric Ric v
+  rw [show ricciPair04 (I := I) Ric = tensor02Product (I := I) Ric Ric from rfl]
+  exact tensor02Product_apply (I := I) Ric Ric v
 
 private abbrev generalSlot4ikjl {Idx : Type*} := slot4ikjl (Idx := Idx)
 
@@ -216,8 +216,8 @@ private theorem pairSum_eq
         gInv k b * gInv l d *
           Ric (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis b) (basis d))) := by
   classical
-  rw [show ricciPair04 (I := I) Ric = tensorPair04 (I := I) Ric Ric from rfl]
-  exact sum_tensorPair04_weight (I := I) gInv Ric Ric basis i j k l
+  rw [show ricciPair04 (I := I) Ric = tensor02Product (I := I) Ric Ric from rfl]
+  exact sum_tensor02Product_weight (I := I) gInv Ric Ric basis i j k l
 
 omit [FiniteDimensional ℝ E] in
 private theorem coordPair4_eq
@@ -239,8 +239,8 @@ private theorem coordPair4_eq
               Ric (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis b)
                 (basis d))) := by
   classical
-  rw [show ricciPair04 (I := I) Ric = tensorPair04 (I := I) Ric Ric from rfl]
-  exact coordInner0S_tensorPair04_eq_sum (I := I) gInv Ric Ric Rm04 basis
+  rw [show ricciPair04 (I := I) Ric = tensor02Product (I := I) Ric Ric from rfl]
+  exact coordInner0S_tensor02Product_eq_sum (I := I) gInv Ric Ric Rm04 basis
 
 private def ricciDataOfFrame
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}

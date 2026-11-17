@@ -1649,7 +1649,7 @@ abbrev GapJSecond (P : OrientedThreeStage.{u}) (g : P.Metric)
             ((Kh n).event j').incoming.flow.scalar s z ≤
               C * ((Kh n).event j').incoming.flow.scalar v w)
 
-abbrev GapJ8Second (P : OrientedThreeStage.{u}) (g : P.Metric)
+abbrev GeometricCutoffRecordSupplyWithEightfoldScalarLowerBound (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ)
     (Csel :
       ∀ {pB : CutoffParameters}, ClosedBirthConstants →
@@ -1869,7 +1869,7 @@ abbrev GapJ8Second (P : OrientedThreeStage.{u}) (g : P.Metric)
             ((Kh n).event j').incoming.flow.scalar s z ≤
               C * ((Kh n).event j').incoming.flow.scalar v w)
 
-abbrev GapJFSecond (P : OrientedThreeStage.{u}) (g : P.Metric)
+abbrev GeometricCutoffRecordSupplyOnLastEventSlab (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ)
     (Csel :
       ∀ {pB : CutoffParameters}, ClosedBirthConstants →
@@ -2141,7 +2141,7 @@ abbrev GapJFSecond (P : OrientedThreeStage.{u}) (g : P.Metric)
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)))
 
-abbrev GapJF8Second (P : OrientedThreeStage.{u}) (g : P.Metric)
+abbrev GeometricCutoffRecordSupplyOnLastEventSlabWithEightfoldScalarLowerBound (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ)
     (Csel :
       ∀ {pB : CutoffParameters}, ClosedBirthConstants →
@@ -2535,9 +2535,9 @@ theorem enhanced_surgery_full_existence_of_slots_and_records (P : OrientedThreeS
       Monotone (T₀sel Γ T F q) ∧ Monotone (Qtsel Γ T F q))
     (Cgsel : ClosedBirthConstants → ClosedBirthConstants → ℝ)
     (hgapJ : GapJSecond P g εP6 Csel T₀sel Qtsel)
-    (hgapJ8 : GapJ8Second P g εP6 Csel T₀sel Qtsel)
-    (hgapJF : GapJFSecond P g εP6 Csel T₀sel Qtsel)
-    (hgapJF8 : GapJF8Second P g εP6 Csel T₀sel Qtsel)
+    (hgapJ8 : GeometricCutoffRecordSupplyWithEightfoldScalarLowerBound P g εP6 Csel T₀sel Qtsel)
+    (hgapJF : GeometricCutoffRecordSupplyOnLastEventSlab P g εP6 Csel T₀sel Qtsel)
+    (hgapJF8 : GeometricCutoffRecordSupplyOnLastEventSlabWithEightfoldScalarLowerBound P g εP6 Csel T₀sel Qtsel)
     (hmargin : TwoLevelTimeFromSlotsRecords.Margin P g εP6)
     (hpinch : TwoLevelTimeFromSlotsRecords.Pinch P g εP6)
     (hderivL : TwoLevelTimeFromSlotsRecords.DerivL P g εP6 Cgsel)

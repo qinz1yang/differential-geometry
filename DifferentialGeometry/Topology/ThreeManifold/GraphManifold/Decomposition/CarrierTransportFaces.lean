@@ -117,7 +117,7 @@ theorem rowSet_mapCarrier (i : S.RowIndex) :
   · exact PieceEmbedding.range_mapCarrier e (C.piece b)
   · exact PieceEmbedding.range_mapCarrier e (S.piece j)
 
-theorem boundaryM2_mapCarrier74 :
+theorem residualBoundary_mapCarrier :
     (S.mapCarrier e).residualBoundary = e '' S.residualBoundary := by
   rw [SlimPieces.residualBoundary, SlimPieces.residualBoundary, image_iUnion,
     ← (S.residualFaceEquiv e).surjective.iUnion_comp]
@@ -152,23 +152,23 @@ theorem CuspCores.mapCarrier_union (C : CuspCores W₀ E) :
 theorem carrier_injective : Injective (e : W₀.Carrier → W₁.Carrier) :=
   e.toEquiv.injective
 
-theorem regionM1_mapCarrier74 (Z : ZeroDomains W₀) (C : CuspCores W₀ E) :
+theorem zeroCuspComplement_mapCarrier (Z : ZeroDomains W₀) (C : CuspCores W₀ E) :
     zeroCuspComplement (Z.mapCarrier e) (C.mapCarrier e) = e '' zeroCuspComplement Z C := by
   unfold zeroCuspComplement
   rw [Z.mapCarrier_union e, C.mapCarrier_union e, ← image_union, ← image_interior e,
     image_compl_eq (EquivLike.bijective e)]
 
-theorem regionM2_mapCarrier74 (S : SlimPieces W₀ Z C) :
+theorem slimExcisedRegion_mapCarrier (S : SlimPieces W₀ Z C) :
     slimExcisedRegion (S.mapCarrier e) = e '' slimExcisedRegion S := by
   unfold slimExcisedRegion
-  rw [regionM1_mapCarrier74, S.mapCarrier_union e, relInt_image,
+  rw [zeroCuspComplement_mapCarrier, S.mapCarrier_union e, relInt_image,
     image_sdiff (carrier_injective e)]
 
-theorem regionM3_mapCarrier74 (hk : W₀.kind = W₁.kind) (S : SlimPieces W₀ Z C)
+theorem edgeExcisedRegion_mapCarrier (hk : W₀.kind = W₁.kind) (S : SlimPieces W₀ Z C)
     (P : EdgeBundle W₀) :
     edgeExcisedRegion (S.mapCarrier e) (P.mapCarrier e hk) = e '' edgeExcisedRegion S P := by
   unfold edgeExcisedRegion
-  rw [regionM2_mapCarrier74, EdgeBundle.mapCarrier_edgePiece, relInt_image,
+  rw [slimExcisedRegion_mapCarrier, EdgeBundle.mapCarrier_edgePiece, relInt_image,
     image_sdiff (carrier_injective e)]
 
 end Regions

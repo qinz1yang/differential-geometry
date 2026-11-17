@@ -53,7 +53,7 @@ private theorem tail_records_bound (k m : ℕ) (hkm : k + 1 ≤ m) :
   | succ m hkm ih =>
     intro i hafter
     by_cases hpast : (S.state (m + 1)).history.time i.succ ≤ (S.state m).history.horizon
-    · exact PDE.RicciFlow.Surgery.Topology.nominalRadius_le_of_prefix (S.state m).records (S.state (m + 1)).records
+    · exact DifferentialGeometry.RicciFlow.Surgery.Topology.nominalRadius_le_of_prefix (S.state m).records (S.state (m + 1)).records
         (S.successor m).initial_prefix.1 (S.successor m).count_le
         (fun j => ((S.successor m).records_preserved j).1) ih i hpast hafter
     · intro h
