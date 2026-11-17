@@ -135,7 +135,7 @@ theorem slotInsertEndo_metricComparisonDifference_antidiagonalTupleGridWindow_le
           have hgb : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (m + 1)) x
               ((iteratedCovGrad (I := I) g₀ 0 2 (m + 1) P).toSection x) =
               covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x (m + 1) := rfl
-          have hsg := Combinatorics.single_factor_mul_antidiagonalTupleGrid_le
+          have hsg := Combinatorics.single_factor_mul_compositionGrid_le
             (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) hbnn 0 (m + 1) (by omega)
           rw [Combinatorics.antidiagonalTupleGrid_zero, mul_one, zero_add] at hsg
           have hle : covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x (m + 1) ≤

@@ -419,7 +419,7 @@ private lemma mark_one_antidiagonalTupleGridWindow (b : ℕ → ℝ) (hb : ∀ j
     have hcn : c ≤ n := by
       rw [Finset.mem_range] at hc
       omega
-    have hsingle := Combinatorics.single_factor_mul_antidiagonalTupleGrid_le
+    have hsingle := Combinatorics.single_factor_mul_compositionGrid_le
       b hb 0 (c + 1) (by omega)
     rw [Combinatorics.antidiagonalTupleGrid_zero, mul_one, zero_add] at hsingle
     have hsingle' : b (c + 1) ≤

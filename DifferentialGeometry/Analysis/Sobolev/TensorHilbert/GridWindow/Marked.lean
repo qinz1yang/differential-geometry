@@ -210,7 +210,7 @@ theorem hasMarkedGridWindow_base (g₀ : SmoothRiemannianMetric I M) (P : Smooth
     | (k + 1) =>
         refine le_trans ?_ (Combinatorics.antidiagonalTupleGrid_le_window b hb
           (k := k + 1) (w := k + 1 + 1) (by omega))
-        have h := Combinatorics.single_factor_mul_antidiagonalTupleGrid_le b hb 0 (k + 1)
+        have h := Combinatorics.single_factor_mul_compositionGrid_le b hb 0 (k + 1)
           (by omega)
         rwa [Combinatorics.antidiagonalTupleGrid_zero, mul_one, Nat.zero_add] at h
   rw [one_mul]

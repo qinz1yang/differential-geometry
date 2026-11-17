@@ -44,55 +44,6 @@ private lemma consQ_mem (q k n : ℕ) (e : Fin n → ℕ)
     consQ q n e ∈ Finset.Nat.antidiagonalTuple (n + 1) (k + q) :=
   general_consQ_mem q k n e he
 
-lemma single_factor_mul_antidiagonalTupleGrid_le
-    (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (k q : ℕ) (hq : 1 ≤ q) :
-    b q * compositionGrid b k ≤ compositionGrid b (k + q) := by
-  classical
-  have hterm : ∀ n : ℕ,
-      b q * (∑ e ∈ Finset.Nat.antidiagonalTuple n k, ∏ m : Fin n, b (e m)) ≤
-        ∑ e' ∈ Finset.Nat.antidiagonalTuple (n + 1) (k + q), ∏ m : Fin (n + 1), b (e' m) := by
-    intro n
-    rw [Finset.mul_sum]
-    have hcons : ∀ e ∈ Finset.Nat.antidiagonalTuple n k,
-        b q * ∏ m : Fin n, b (e m) =
-          ∏ m : Fin (n + 1), b (consQ q n e m) := by
-      intro e _
-      rw [consQ, Fin.prod_univ_succ, Fin.cons_zero]
-      refine congrArg (fun t => b q * t) (Finset.prod_congr rfl (fun m _ => ?_))
-      rw [Fin.cons_succ]
-    rw [Finset.sum_congr rfl hcons]
-    rw [← Finset.sum_image
-      (f := fun e' : Fin (n + 1) → ℕ => ∏ m : Fin (n + 1), b (e' m))
-      (g := consQ q n)
-      ((consQ_injective q n).injOn)]
-    refine Finset.sum_le_sum_of_subset_of_nonneg ?_
-      (fun e' _ _ => Finset.prod_nonneg (fun _ _ => hb _))
-    intro e' he'
-    rw [Finset.mem_image] at he'
-    obtain ⟨e, he, rfl⟩ := he'
-    exact consQ_mem q k n e he
-  have hstep : b q * compositionGrid b k ≤
-      ∑ n ∈ Finset.range (k + 1),
-        ∑ e' ∈ Finset.Nat.antidiagonalTuple (n + 1) (k + q), ∏ m : Fin (n + 1), b (e' m) := by
-    rw [compositionGrid, Finset.mul_sum]
-    exact Finset.sum_le_sum (fun n _ => hterm n)
-  refine hstep.trans ?_
-  rw [compositionGrid]
-  have hshift : ∑ n ∈ Finset.range (k + 1),
-        ∑ e' ∈ Finset.Nat.antidiagonalTuple (n + 1) (k + q), ∏ m : Fin (n + 1), b (e' m) =
-      ∑ N ∈ Finset.Ico 1 (k + 2),
-        ∑ e' ∈ Finset.Nat.antidiagonalTuple N (k + q), ∏ m : Fin N, b (e' m) := by
-    rw [Finset.sum_Ico_eq_sum_range]
-    refine Finset.sum_congr (by rw [show k + 2 - 1 = k + 1 from by omega]) (fun n _ => ?_)
-    rw [show 1 + n = n + 1 from by omega]
-  rw [hshift]
-  refine Finset.sum_le_sum_of_subset_of_nonneg ?_
-    (fun N _ _ => Finset.sum_nonneg (fun e' _ => Finset.prod_nonneg (fun _ _ => hb _)))
-  intro N hN
-  rw [Finset.mem_Ico] at hN
-  rw [Finset.mem_range]
-  omega
-
 noncomputable def antidiagonalTupleGridCoefficientSum (A : ℝ) (B : ℕ → ℝ) : ℕ → ℝ × ℝ
   | 0 => (A, A)
   | (n + 1) => let p := Combinatorics.antidiagonalTupleGridCoefficientSum A B n; (B n * p.2, p.2 + B n * p.2)
@@ -152,7 +103,7 @@ theorem antidiagonalTupleGrid_convolution_bound
           _ ≤ (antidiagonalTupleGridCoefficientSum A B k).1 *
                 compositionGrid b (k + ((m - k) + 1)) :=
               mul_le_mul_of_nonneg_left
-                (single_factor_mul_antidiagonalTupleGrid_le b hb k ((m - k) + 1)
+                (single_factor_mul_compositionGrid_le b hb k ((m - k) + 1)
                   (by omega)) hCk_nn
           _ = (antidiagonalTupleGridCoefficientSum A B k).1 * compositionGrid b (m + 1) := by
               rw [show k + ((m - k) + 1) = m + 1 from by omega]

@@ -511,7 +511,7 @@ theorem connectionDifferenceSection_lowOrder_jetL2_radiusFree
           (iteratedCovGrad (I := I) g₀ 1 2 q (raisedKoszul (I := I) g₀ g₁))
           (sharpFlatEndoCc (I := I) g₀ g₁) with hHd_def
       have hbq1_grid : b (q + 1) ≤ Combinatorics.compositionGrid b (q + 1) := by
-        have hsf := Combinatorics.single_factor_mul_antidiagonalTupleGrid_le b hb 0 (q + 1)
+        have hsf := Combinatorics.single_factor_mul_compositionGrid_le b hb 0 (q + 1)
           (by omega)
         rwa [Combinatorics.antidiagonalTupleGrid_zero, mul_one, Nat.zero_add] at hsf
       have hrem_fold : (∑ k ∈ Finset.range q,
@@ -522,7 +522,7 @@ theorem connectionDifferenceSection_lowOrder_jetL2_radiusFree
             ≤ ∑ _k ∈ Finset.range q, Combinatorics.compositionGrid b (q + 1) := by
               refine Finset.sum_le_sum (fun k hk => ?_)
               rw [Finset.mem_range] at hk
-              have hsf := Combinatorics.single_factor_mul_antidiagonalTupleGrid_le b hb
+              have hsf := Combinatorics.single_factor_mul_compositionGrid_le b hb
                 (k + 1) (q - k) (by omega)
               rwa [show (k + 1) + (q - k) = q + 1 from by omega] at hsf
           _ = (q : ℝ) * Combinatorics.compositionGrid b (q + 1) := by
@@ -835,7 +835,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceSection_antidiag
       (iteratedCovGrad (I := I) g₀ 1 2 l (raisedKoszul (I := I) g₀ g₁))
       (sharpFlatEndoCc (I := I) g₀ g₁) with hHd_def
   have hbq1_grid : b (l + 1) ≤ Combinatorics.compositionGrid b (l + 1) := by
-    have hsf := Combinatorics.single_factor_mul_antidiagonalTupleGrid_le b hb 0 (l + 1) (by omega)
+    have hsf := Combinatorics.single_factor_mul_compositionGrid_le b hb 0 (l + 1) (by omega)
     rwa [Combinatorics.antidiagonalTupleGrid_zero, mul_one, Nat.zero_add] at hsf
   have hrem_fold : (∑ k ∈ Finset.range l,
         b (l - k) * Combinatorics.compositionGrid b (k + 1)) ≤
@@ -844,7 +844,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceSection_antidiag
         ≤ ∑ _k ∈ Finset.range l, Combinatorics.compositionGrid b (l + 1) := by
           refine Finset.sum_le_sum (fun k hk => ?_)
           rw [Finset.mem_range] at hk
-          have hsf := Combinatorics.single_factor_mul_antidiagonalTupleGrid_le b hb
+          have hsf := Combinatorics.single_factor_mul_compositionGrid_le b hb
             (k + 1) (l - k) (by omega)
           rwa [show (k + 1) + (l - k) = l + 1 from by omega] at hsf
       _ = (l : ℝ) * Combinatorics.compositionGrid b (l + 1) := by
@@ -1184,7 +1184,7 @@ lemma exists_riemannianFiberNormSq_connectionDifferenceSection_le_iteratedCovGra
         ≤ ∑ _k ∈ Finset.range l, Combinatorics.compositionGrid b (l + 1) := by
           refine Finset.sum_le_sum (fun k hk => ?_)
           rw [Finset.mem_range] at hk
-          have hsf := Combinatorics.single_factor_mul_antidiagonalTupleGrid_le b hb
+          have hsf := Combinatorics.single_factor_mul_compositionGrid_le b hb
             (k + 1) (l - k) (by omega)
           rwa [show (k + 1) + (l - k) = l + 1 from by omega] at hsf
       _ = (l : ℝ) * Combinatorics.compositionGrid b (l + 1) := by

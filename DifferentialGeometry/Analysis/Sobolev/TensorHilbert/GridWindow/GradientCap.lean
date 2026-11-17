@@ -98,7 +98,7 @@ private lemma capBaseLe (g₀ : SmoothRiemannianMetric I M) (P : SmoothCcTensor 
   set b : ℕ → ℝ := covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x with hb_def
   have hb : ∀ k, 0 ≤ b k := covariantJetFiberNormSqGrid_nonneg (I := I) (M := M) g₀ P x
   have hb' : ∀ k, 0 ≤ (fun k => b (k + 1)) k := fun k => hb _
-  have hsingle := Combinatorics.single_factor_mul_antidiagonalTupleGrid_le
+  have hsingle := Combinatorics.single_factor_mul_compositionGrid_le
     (fun k => b (k + 1)) hb' 0 j hj
   rw [Combinatorics.antidiagonalTupleGrid_zero, mul_one, zero_add] at hsingle
   refine le_trans hsingle ?_

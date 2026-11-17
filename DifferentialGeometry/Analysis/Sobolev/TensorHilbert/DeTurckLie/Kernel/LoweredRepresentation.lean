@@ -849,7 +849,7 @@ theorem connectionDifferenceSection_covariant_antidiagonal_sum_bound
       ((iteratedCovGrad (I := I) g₀ 1 1 l (sharpFlatEndoCc (I := I) g₀ g₁)).toSection x)
     have hb_le_grid : b (i + 1) * Combinatorics.compositionGrid b l ≤
         Combinatorics.compositionGrid b (l + (i + 1)) :=
-      Combinatorics.single_factor_mul_antidiagonalTupleGrid_le b hb l (i + 1) (by omega)
+      Combinatorics.single_factor_mul_compositionGrid_le b hb l (i + 1) (by omega)
     have hgrid_le_G : Combinatorics.compositionGrid b (l + (i + 1)) ≤ G := by
       rw [hG_def]
       refine antidiagonalTupleGrid_le_partialSum b hb ?_

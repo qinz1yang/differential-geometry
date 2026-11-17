@@ -1784,7 +1784,7 @@ lemma sum_mul_antidiagonalTupleGrid_le_count_product_sum_mul_window (b : ℕ →
   have hg_nn : 0 ≤ Combinatorics.compositionGrid b (k + 1) :=
     Combinatorics.antidiagonalTupleGrid_nonneg b hb (k + 1)
   have h1 : b (j - k) ≤ Combinatorics.compositionGrid b (j - k) := by
-    have hsf := Combinatorics.single_factor_mul_antidiagonalTupleGrid_le b hb 0 (j - k) (by omega)
+    have hsf := Combinatorics.single_factor_mul_compositionGrid_le b hb 0 (j - k) (by omega)
     rwa [Combinatorics.antidiagonalTupleGrid_zero, mul_one, Nat.zero_add] at hsf
   have h2 : Combinatorics.compositionGrid b (j - k) *
       Combinatorics.compositionGrid b (k + 1) ≤

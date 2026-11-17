@@ -195,7 +195,7 @@ lemma prodLeGrid (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (hb0 : b 0 ≤ 1) :
           exact le_trans (mul_le_of_le_one_left htail hb0) hih
       | (q + 1) =>
           refine le_trans (mul_le_mul_of_nonneg_left hih (hb _)) ?_
-          have h := single_factor_mul_antidiagonalTupleGrid_le b hb
+          have h := single_factor_mul_compositionGrid_le b hb
             (∑ m : Fin n, e m.succ) (q + 1) (by omega)
           rwa [Nat.add_comm (∑ m : Fin n, e m.succ) (q + 1)] at h
 

@@ -600,7 +600,7 @@ theorem palatiniOmRecover_gridWindow (g₀ : SmoothRiemannianMetric I M)
         have h2 : b (m + 1) ≤ Combinatorics.antidiagonalTupleGridWindow b (m + 1 + 1) := by
           have h3 : b (m + 1) * Combinatorics.compositionGrid b 0 ≤
               Combinatorics.compositionGrid b (0 + (m + 1)) :=
-            Combinatorics.single_factor_mul_antidiagonalTupleGrid_le b hb 0 (m + 1)
+            Combinatorics.single_factor_mul_compositionGrid_le b hb 0 (m + 1)
               (by omega)
           rw [Combinatorics.compositionGrid_zero, mul_one] at h3
           refine le_trans h3 ?_
