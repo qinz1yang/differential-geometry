@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.TubeExcision
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Immersion
 import all Mathlib.Geometry.Manifold.Immersion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusMonodromy
@@ -20,30 +21,6 @@ open scoped Manifold ContDiff Topology ComplexConjugate
 universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration
-
-section Parameter
-
-variable {E F G H H' H'' M P N : Type*}
-  [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [NormedAddCommGroup F] [NormedSpace ℝ F]
-  [NormedAddCommGroup G] [NormedSpace ℝ G]
-  [TopologicalSpace H] [TopologicalSpace H'] [TopologicalSpace H'']
-  [TopologicalSpace M] [ChartedSpace H M]
-  [TopologicalSpace P] [ChartedSpace H' P]
-  [TopologicalSpace N] [ChartedSpace H'' N]
-  {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
-  {Z : ModelWithCorners ℝ G H''} [IsManifold J ∞ P]
-
-theorem isImmersionAtOfComplement_of_comp_partialDiffeomorph
-    (e : PartialDiffeomorph I J M P ∞) (f : P → N)
-    (hf : ContMDiff J Z ∞ f) (θ : H ≃ₘ⟮I, J⟯ H') (L : E ≃L[ℝ] F)
-    (hθ : ∀ y, J (θ y) = L (I y)) {p : M} (hp : p ∈ e.source)
-    (h : IsImmersionAtOfComplement PUnit.{1} I Z ∞ (f ∘ e) p) :
-    IsImmersionAtOfComplement PUnit.{1} J Z ∞ f (e p) := by
-  exact DifferentialGeometry.Geometry.Manifold.is_immersion_at_of_comp_partial_diffeomorph
-    e f hf θ L hθ hp h
-
-end Parameter
 
 private abbrev BoundedE3 := EuclideanSpace ℝ (Fin 3)
 
@@ -805,7 +782,7 @@ private theorem retainedImmersion_model (k : CarrierModel)
       apply hid.congr_of_eventuallyEq
       filter_upwards [e.open_source.mem_nhds hp] with y hy
       exact ((he (e y) (e.map_source hy)).trans (e.left_inv hy)).symm
-    have h := isImmersionAtOfComplement_of_comp_partialDiffeomorph e f hf (Diffeomorph.refl (𝓡∂ 3) _ ∞)
+    have h := DifferentialGeometry.PartialDiffeomorph.isImmersionAt_of_comp e f hf (Diffeomorph.refl (𝓡∂ 3) _ ∞)
       (ContinuousLinearEquiv.refl ℝ BoundedE3) (fun y => rfl) hp hcomp
     have hright : e p = x := e.right_inv hx
     exact hright ▸ h
@@ -839,7 +816,7 @@ private theorem boundedExcisionVal_immersion (x : boundedExcisionSet C φ) :
       apply hn.congr_of_eventuallyEq
       filter_upwards [e.open_source.mem_nhds hp] with y hy
       exact (annulusPatch_apply C φ hφ y hy).symm
-    have h := isImmersionAtOfComplement_of_comp_partialDiffeomorph e Subtype.val (boundedExcisionVal_smooth C φ hφ)
+    have h := DifferentialGeometry.PartialDiffeomorph.isImmersionAt_of_comp e Subtype.val (boundedExcisionVal_smooth C φ hφ)
       (Diffeomorph.refl (𝓡∂ 3) _ ∞) (ContinuousLinearEquiv.refl ℝ BoundedE3)
       (fun y => rfl) hp hc
     have hright : e p = x := e.right_inv hx

@@ -46,7 +46,7 @@ theorem ancient_lintegral_terminal_gaussian_ne_top
   have hdim' : Module.finrank ℝ E ≠ 0 := by
     intro hzero
     obtain ⟨t, ht, x, hx⟩ := hF.notFlat
-    have hb := ancientKappa_rmNormLeScalar_finrank F hF t ht x
+    have hb := hF.rmNorm_le_scalar t ht x
     rw [hzero, Nat.cast_zero] at hb
     norm_num at hb
     have hn : 0 ≤ F.rmNormSq (I := I) t x := by

@@ -78,7 +78,7 @@ theorem ancientKappa_rmNormSq_eq_zero_of_scalar_eq_zero
     (hF : IsAncientKappaSolution kappa F)
     {t : Real} (ht : t ≤ 0) (x : F.M) (hx : F.S.scalar t x = 0) :
     F.rmNormSq (I := I) t x = 0 := by
-  have hbound := ancientKappa_rmNormLeScalar_finrank F hF t
+  have hbound := hF.rmNorm_le_scalar t
     (by simpa only [hF.carrier_eq, Set.mem_Iic] using ht) x
   rw [hx, mul_zero] at hbound
   have hzero : Real.sqrt (F.rmNormSq (I := I) t x) = 0 :=

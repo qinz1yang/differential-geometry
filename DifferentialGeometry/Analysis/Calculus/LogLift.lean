@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Hyperbolic.LogPointDeriv
 public import DifferentialGeometry.Geometry.Thurston.Models
 public import DifferentialGeometry.Geometry.Thurston.Models.CoordinateMetrics
 public import DifferentialGeometry.Topology.Manifold.InverseFunction
@@ -31,18 +32,6 @@ private theorem injective_of_det_ne_zero {A : ℂ →L[ℝ] ℂ} (h : A.det ≠ 
 
 private theorem finrank_complex_prod_real : Module.finrank ℝ (ℂ × ℝ) = 3 := by
   rw [Module.finrank_prod, Complex.finrank_real_complex, Module.finrank_self]
-
-theorem eq_zero_of_logPointDeriv_eq_zero {q v : ModelCoordinates}
-    (h : logPointDeriv q v = 0) : v 0 = 0 ∧ v 1 = 0 := by
-  rw [logPointDeriv_apply] at h
-  have h0 := congrArg Complex.re h
-  have h1 := congrArg Complex.im h
-  simp only [add_re, ofReal_re, mul_re, ofReal_im, I_re, mul_zero, I_im, mul_one, sub_zero,
-    add_zero, zero_re, add_im, mul_im, zero_add, zero_im] at h0 h1
-  refine ⟨by simpa using h0, ?_⟩
-  have he := Real.exp_pos (q 1)
-  have : Real.exp (q 1) * v 1 = 0 := by simpa using h1
-  exact (mul_eq_zero.1 this).resolve_left he.ne'
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert
 

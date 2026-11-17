@@ -6220,6 +6220,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerIndepe
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerLabels
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerLabelsCover
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerReduction
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerSource
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerZero
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerZeroReduction
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.Corners
@@ -19026,6 +19027,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.IsometryDescent
 public import DifferentialGeometry.Geometry.Hyperbolic.IsometryDiffeomorph
 public import DifferentialGeometry.Geometry.Hyperbolic.IsometrySmooth
 public import DifferentialGeometry.Geometry.Hyperbolic.IsotopyBall
+public import DifferentialGeometry.Geometry.Hyperbolic.LogPointDeriv
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Action
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Accumulation
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.ChartAction
@@ -31614,3 +31616,12 @@ public import DifferentialGeometry.Topology.VectorField.RiemannianGradientLinear
 public import DifferentialGeometry.Topology.VectorField.Spanning
 public import DifferentialGeometry.Topology.VectorField.Transport
 public import DifferentialGeometry.Topology.VectorField.VerticalLinearization
+public import DifferentialGeometry.Analysis.Calculus.PinchingEnvelope
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.Decomposition
+public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.AdjustedScale
+public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.MetricDistortion
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimGraph
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParabolicMappingTheory
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid

@@ -171,7 +171,7 @@ theorem exists_eventually_scalar_pos_of_ancient
       (I := I) (F.S.base.metric t) x 4 (F.S.base.rm04 t x)
   have hpos : 0 < F.S.scalar t x :=
     pos_of_mul_pos_right ((Real.sqrt_pos.mpr (lt_of_le_of_ne hnonneg hx.symm)).trans_le
-      (ancientKappa_rmNormLeScalar_finrank F hF t ht x)) (sq_nonneg _)
+      (hF.rmNorm_le_scalar t ht x)) (sq_nonneg _)
   have ht0 : t ≤ 0 := by simpa only [hF.carrier_eq, mem_Iic] using ht
   have hzero : 0 < F.S.scalar 0 x := hpos.trans_le
     (ancientKappa_scalar_monotoneOn F hF x ht0 (mem_Iic.mpr le_rfl) ht0)

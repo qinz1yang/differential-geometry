@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerSource
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerZero
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.SlimLocalModel
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Decomposition
@@ -374,17 +375,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 
 namespace SlimCorner
 
-theorem not_isBoundaryPoint_of_mem_source {Bs : Bases C.toChain}
-    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) {st : Fin 3} {p : W.Carrier}
-    (hp : p ∈ Bs.source st) : ¬ W.model.IsBoundaryPoint p := by
-  intro hb
-  have h5 : ENNReal.ofReal 5 < distanceToBoundary W g p := WF.source_buffered st hp
-  have hle : distanceToBoundary W g p ≤ riemannianEDistOf g p p :=
-    iInf_le (fun q : W.model.boundary W.Carrier => riemannianEDistOf g p q) ⟨p, hb⟩
-  rw [riemannianEDistOf_self] at hle
-  exact ENNReal.not_lt_zero (h5.trans_le hle)
-
-
 theorem remainder_inter_eq_corner_M₂ {Bs : Bases C.toChain}
     (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) (Kc : CompactSlimChoice Bs)
     {g : W.Carrier → ℝ} (hgs : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ g) {U : Set W.Carrier}
@@ -421,7 +411,7 @@ theorem remainder_inter_eq_corner_M₂ {Bs : Bases C.toChain}
     have hTeq : C.toChain.heightRatio p = 4 * Δ := le_antisymm hTle hle
     have hint : W.model.IsInteriorPoint p :=
       (W.model.isInteriorPoint_iff_not_isBoundaryPoint p).mpr
-        (not_isBoundaryPoint_of_mem_source WF hpX)
+        (WF.not_isBoundaryPoint_of_mem_source hpX)
     rcases eq_or_lt_of_le h0 with hg0 | hgpos
     · have hpX₂ : p ∈ Bs.source 1 := by
         rw [Bs.parent.edgeParent_cut]
@@ -447,7 +437,7 @@ theorem remainder_inter_eq_corner_M₂ {Bs : Bases C.toChain}
         change mfderiv W.model 𝓘(ℝ, ℝ) C.toChain.heightRatio p v = 0
         rw [h0']
         rfl
-      exact not_isBoundaryPoint_of_mem_source WF hpX
+      exact WF.not_isBoundaryPoint_of_mem_source hpX
         (isBoundaryPoint_of_isLocalMax_of_mfderiv_ne_zero hmax hreg)
 
 end SlimCorner

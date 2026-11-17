@@ -893,24 +893,6 @@ theorem plane_le_stageQ (st : Fin 3) :
 
 end BoundaryAugmentedPlaneModel
 
-namespace AugmentedData
-
-theorem stageSel_spec (D : AugmentedData P M Bscale F Φ) (st : Fin 3) :
-    ∀ x ∈ Φ.stageCloudEnlarged st,
-      Φ.stageProj st (Φ.stageMap (D.stageSel st x).val) = x := by
-  fin_cases st
-  · exact D.circle.planes.rsel_spec (Classical.arbitrary _)
-      (fun q : W.pieceInterior ⊤ => Φ.stageProj 0 (Φ.stageMap q.val))
-      fun x => D.circle.rpre_spec x
-  · exact D.edge.planes.rsel_spec (Classical.arbitrary _)
-      (fun q : W.pieceInterior ⊤ => Φ.stageProj 1 (Φ.stageMap q.val))
-      fun x => D.edge.rpre_spec x
-  · exact D.slim.planes.rsel_spec (Classical.arbitrary _)
-      (fun q : W.pieceInterior ⊤ => Φ.stageProj 2 (Φ.stageMap q.val))
-      fun x => D.slim.rpre_spec x
-
-end AugmentedData
-
 namespace BoundaryAugmentedPlaneModel
 
 theorem contributor_zeroBlock_window {Ξs : ℝ} (hΞ : 0 < Ξs) (st : Fin 3)

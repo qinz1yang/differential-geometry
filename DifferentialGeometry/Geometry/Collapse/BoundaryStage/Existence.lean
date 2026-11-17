@@ -53,6 +53,8 @@ theorem norm_stageProj_sub_le (st : Fin 3)
   rw [← map_sub, ← stageQ_starProjection]
   exact Submodule.norm_starProjection_apply_le _ _
 
+namespace AugmentedData
+
 theorem stageSel_spec (D : AugmentedData P M Bscale F Φ) (st : Fin 3) :
     ∀ x ∈ Φ.stageCloudEnlarged st,
       Φ.stageProj st (Φ.stageMap (D.stageSel st x).val) = x := by
@@ -67,6 +69,8 @@ theorem stageSel_spec (D : AugmentedData P M Bscale F Φ) (st : Fin 3) :
       (fun q : W.pieceInterior ⊤ => Φ.stageProj 2 (Φ.stageMap q.val))
       fun x => D.slim.rpre_spec x
 
+end AugmentedData
+
 variable {Γ Sg eg : Fin 3 → ℝ}
 
 theorem stageRadius_bounds (DP : AugmentedPlaneModel P M Bscale F Φ Γ Sg eg) {st : Fin 3} {sg : ℝ}
@@ -77,7 +81,7 @@ theorem stageRadius_bounds (DP : AugmentedPlaneModel P M Bscale F Φ Γ Sg eg) {
         5 / 3 * (sg * Bscale.rho q) := by
   have hx : Φ.stageProj st (Φ.stageMap q.val) ∈ Φ.stageCloudEnlarged st :=
     ⟨q, DP.cloud_subset st hq, rfl⟩
-  have hsel := stageSel_spec DP.toAugmentedData st _ hx
+  have hsel := DP.toAugmentedData.stageSel_spec st _ hx
   have h1 := DP.preimage_comparable st _ hx q _ rfl hsel
   have h2 := DP.preimage_comparable st _ hx _ q hsel rfl
   change 3 / 5 * (sg * Bscale.rho q) ≤ sg * Bscale.rho (DP.stageSel st _) ∧

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Hyperbolic.LogPointDeriv
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldApex
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryIsometries
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometrySeam
@@ -179,15 +180,6 @@ theorem injective_of_det_ne_zero' {f : ℂ →L[ℝ] ℂ} (h : f.det ≠ 0) : Fu
     (LinearMap.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 h)
   exact LinearMap.ker_eq_bot.1 ((LinearMap.isUnit_iff_ker_eq_bot _).1 hu)
 
-theorem logPointDeriv_eq_zero {p v : ModelCoordinates} (h : logPointDeriv p v = 0) :
-    v 0 = 0 ∧ v 1 = 0 := by
-  rw [logPointDeriv_apply] at h
-  have h0 : v 0 = 0 := by simpa using congrArg Complex.re h
-  have h1 : (exp ((p 1 : ℝ) : ℂ)).re = 0 ∨ v 1 = 0 := by simpa using congrArg Complex.im h
-  refine ⟨h0, h1.resolve_left ?_⟩
-  rw [exp_ofReal_re]
-  exact (Real.exp_pos _).ne'
-
 theorem hasFDerivAt_eC_two (p : ModelCoordinates) :
     ∃ L : ModelCoordinates →L[ℝ] ℂ, HasFDerivAt (fun x : ModelCoordinates => (eC (x 2) : ℂ)) L p ∧
       ∀ v, L v = ((2 * Real.pi : ℝ) : ℂ) * I * (eC (p 2) : ℂ) * ((v 2 : ℝ) : ℂ) := by
@@ -282,7 +274,7 @@ theorem isLocalDiffeomorphAt_baseLift {f : ℂ → ℂ} {Ψ : ℂ → Circle} {O
   rw [ContinuousLinearMap.comp_apply] at hv1
   have hz0 : logPointDeriv p v = 0 :=
     injective_of_det_ne_zero' hdet (hv1.trans (map_zero _).symm)
-  obtain ⟨h0, h1'⟩ := logPointDeriv_eq_zero hz0
+  obtain ⟨h0, h1'⟩ := eq_zero_of_logPointDeriv_eq_zero hz0
   have key : (eC (p 2) : ℂ) * fderiv ℝ (fun z => (Ψ z : ℂ)) (zOf p) (logPointDeriv p v) +
       (Ψ (zOf p) : ℂ) * Le v = 0 := hv2
   rw [hz0, map_zero, mul_zero, zero_add, hLe] at key
@@ -377,7 +369,7 @@ theorem isLocalDiffeomorphAt_tubeLift {v : ℂ} (hv : 0 < v.im) {μ : ℂ} (hμ 
     have hzmul : logPointDeriv p w * d = 0 :=
       (mul_eq_zero.mp ((mul_eq_zero.mp h1).resolve_left (Circle.coe_ne_zero _))).resolve_left hμ
     exact (mul_eq_zero.mp hzmul).resolve_right hdne
-  obtain ⟨h0, h1'⟩ := logPointDeriv_eq_zero hzw
+  obtain ⟨h0, h1'⟩ := eq_zero_of_logPointDeriv_eq_zero hzw
   have h2' : w 2 = 0 := by
     have := htw0
     rw [htw] at this

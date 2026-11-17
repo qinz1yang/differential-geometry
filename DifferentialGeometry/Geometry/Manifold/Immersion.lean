@@ -5,6 +5,7 @@ public import Mathlib.Geometry.Manifold.Immersion
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenPartialHomeomorph
 public import DifferentialGeometry.Topology.Manifold.ModelWithCorners
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Immersion
 
 @[expose] public section
 
@@ -90,15 +91,6 @@ theorem is_immersion_at_of_comp_partial_diffeomorph_of_continuousAt
     h.equiv (L.symm v, 0) at hw
   rw [hinv, hright] at hw
   exact hw
-
-theorem is_immersion_at_of_comp_partial_diffeomorph
-    (e : PartialDiffeomorph I J M P ∞) (f : P → N)
-    (hf : ContMDiff J Z ∞ f) (θ : H ≃ₘ⟮I, J⟯ H') (L : E ≃L[ℝ] F)
-    (hθ : ∀ y, J (θ y) = L (I y)) {p : M} (hp : p ∈ e.source)
-    (h : IsImmersionAtOfComplement PUnit.{1} I Z ∞ (f ∘ e) p) :
-    IsImmersionAtOfComplement PUnit.{1} J Z ∞ f (e p) :=
-  is_immersion_at_of_comp_partial_diffeomorph_of_continuousAt
-    e f (p := p) (hf (e p)).continuousAt θ L hθ hp h
 
 section LocalDiffeo
 
