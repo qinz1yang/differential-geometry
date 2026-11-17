@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.InverseSmooth
+public import DifferentialGeometry.Analysis.Normed.FiniteSum
 
 @[expose] public section
 
@@ -135,7 +136,7 @@ theorem localFrameInv_time
       (fun a b => (localFrameInv_real (I := I) S frame hframe t x hx a b).1)
       (fun a b => (localFrameInv_real (I := I) S frame hframe t x hx a b).2)]
     simpa using
-      (sum_mul_pi_single (Idx := Idx)
+      (Finset.sum_mul_pi_single (Idx := Idx)
         (fun k => localFrameInv (I := I) S frame hframe t x i k) j).symm
   · simpa [localFrameInv, hx] using
       (contDiffOn_const (c := (0 : Real)) :

@@ -90,7 +90,7 @@ theorem CurvatureExpression.eval_norm_le {D : RealTimeInterval}
     Real.sqrt (normSq0S (S.base.metric t) x s (A.eval S t x)) ≤
       A.normBound (Module.finrank ℝ E) C := by
   let g := S.base.metric t
-  obtain ⟨n, frame, basis, _, horth⟩ := exists_orthoBasisFrameAt S t x
+  obtain ⟨n, frame, basis, _, horth⟩ := SolutionOn.exists_orthonormal_basis_at S t x
   have hinv := metricInverseInBasis_identity_of_orthonormal g basis horth
   induction A with
   | curvature k => exact hbound k le_rfl

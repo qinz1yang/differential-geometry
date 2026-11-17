@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Operator.Gradient.CotangentSharpSmoo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.FrozenSlot
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.ComponentBounds
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Curvature.Bounds.Reaction
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 
 @[expose] public section
 
@@ -33,16 +35,6 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [IsManifold I 2 M]
 variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
-
-omit [I.Boundaryless] [IsManifold I 2 M] in
-omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
-theorem solution_isMetricCompatible
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) :
-    DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I)
-      (S.family.connection t) (S.base.metric t) := by
-  simpa [SolutionFamily.connection, metricCov] using
-    leviCivitaConnection_isMetricCompatible (I := I) (S.base.metric t)
 
 open DifferentialGeometry.Integral.DivergenceTheorem
   DifferentialGeometry.Integral.Measure in
@@ -447,7 +439,7 @@ theorem nabla3Rm04Field_antisym_eq_sum_nablaRm04_metricRm04
                 (cotangentSharp (I := I) (S.base.metric (t : Real)) y
                   (rmFrozenSlotField (I := I) S (t : Real) q Vm y))) := by
     funext y
-    rw [curvatureAction0SAt_eq_neg_sum_riemannCurvature04_raise (I := I) (S.base.metric (t : Real))
+    rw [curvatureAction0SAt_eq_neg_sum_riemann04_raise (I := I) (S.base.metric (t : Real))
       (S.base.rm13 (t : Real)) (S.base.rm04 (t : Real) y)
       (solution_rm04LowersRm13At (I := I) S (t : Real) y)
       (S.base.rm04 (t : Real) y) (Vb y) (Vc y) (fun i : Fin 4 => Vm i y)]
@@ -500,141 +492,6 @@ theorem nabla3Rm04Field_antisym_eq_sum_nablaRm04_metricRm04
 section T1Bound
 
 variable {n : ℕ}
-
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M]
-    [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem tensor_zero_five_vec_five_sum_last
-    {x : M}
-    (T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 x)
-    (A B C D : TangentSpace I x)
-    (coef : Fin n → Real) (vecs : Fin n → TangentSpace I x) :
-    T (vec5 (I := I) A B C D (∑ e : Fin n, coef e • vecs e)) =
-      ∑ e : Fin n, coef e * T (vec5 (I := I) A B C D (vecs e)) := by
-  classical
-  have hupd : ∀ Z : TangentSpace I x,
-      vec5 (I := I) A B C D Z =
-        Function.update (vec5 (I := I) A B C D (0 : TangentSpace I x)) 4 Z := by
-    intro Z; funext i; fin_cases i <;> simp [vec5, Function.update]
-  rw [hupd]
-  rw [show T (Function.update (vec5 (I := I) A B C D (0 : TangentSpace I x)) 4
-        (∑ e : Fin n, coef e • vecs e)) =
-      T.toMultilinearMap (Function.update
-        (vec5 (I := I) A B C D (0 : TangentSpace I x)) 4
-        (∑ e : Fin n, coef e • vecs e)) from rfl]
-  rw [T.toMultilinearMap.map_update_sum]
-  refine Finset.sum_congr rfl fun e _ => ?_
-  rw [show T.toMultilinearMap (Function.update
-        (vec5 (I := I) A B C D (0 : TangentSpace I x)) 4 (coef e • vecs e)) =
-      T (Function.update (vec5 (I := I) A B C D (0 : TangentSpace I x)) 4
-        (coef e • vecs e)) from rfl]
-  rw [T.map_update_smul, ← hupd]
-  simp [smul_eq_mul]
-
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M]
-    [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem tensor_zero_four_vec_four_sum_last
-    {x : M}
-    (T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x)
-    (A B C : TangentSpace I x)
-    (coef : Fin n → Real) (vecs : Fin n → TangentSpace I x) :
-    T (vec4 (I := I) A B C (∑ e : Fin n, coef e • vecs e)) =
-      ∑ e : Fin n, coef e * T (vec4 (I := I) A B C (vecs e)) := by
-  classical
-  have hupd : ∀ Z : TangentSpace I x,
-      vec4 (I := I) A B C Z =
-        Function.update (vec4 (I := I) A B C (0 : TangentSpace I x)) 3 Z := by
-    intro Z; funext i; fin_cases i <;> simp [vec4, Function.update]
-  rw [hupd]
-  rw [show T (Function.update (vec4 (I := I) A B C (0 : TangentSpace I x)) 3
-        (∑ e : Fin n, coef e • vecs e)) =
-      T.toMultilinearMap (Function.update
-        (vec4 (I := I) A B C (0 : TangentSpace I x)) 3
-        (∑ e : Fin n, coef e • vecs e)) from rfl]
-  rw [T.toMultilinearMap.map_update_sum]
-  refine Finset.sum_congr rfl fun e _ => ?_
-  rw [show T.toMultilinearMap (Function.update
-        (vec4 (I := I) A B C (0 : TangentSpace I x)) 3 (coef e • vecs e)) =
-      T (Function.update (vec4 (I := I) A B C (0 : TangentSpace I x)) 3
-        (coef e • vecs e)) from rfl]
-  rw [T.map_update_smul, ← hupd]
-  simp [smul_eq_mul]
-
-omit [Module.Finite ℝ E] in
-omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E]
-    [SigmaCompactSpace M] [T2Space M] in
-theorem abs_tensor05_sharp_last_le
-    [FiniteDimensional Real E]
-    (g : SmoothRiemannianMetric I M) {x : M}
-    (basis : Module.Basis (Fin n) Real (TangentSpace I x))
-    (horth : ∀ i j : Fin n,
-      g.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
-    (T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 x)
-    (A B C D : TangentSpace I x)
-    (β : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x) :
-    |T (vec5 (I := I) A B C D (cotangentSharp (I := I) g x β))| ≤
-      (Fintype.card (Fin n) : Real) *
-        (Real.sqrt (∑ e : Fin n, (T (vec5 (I := I) A B C D (basis e))) ^ 2) *
-          Real.sqrt (∑ e : Fin n, (β (fun _ : Fin 1 => basis e)) ^ 2)) := by
-  classical
-  let A' : Fin 4 → TangentSpace I x := vec4 (I := I) A B C D
-  have h := abs_tensor_sharp_last_le (I := I) (r := 4) g basis horth T A' β
-  have hvec : ∀ Z : TangentSpace I x,
-      vec5 (I := I) A B C D Z = Fin.snoc A' Z := by
-    intro Z
-    funext i
-    fin_cases i <;> rfl
-  simpa only [← hvec, Fintype.card_fin] using h
-omit [Module.Finite ℝ E] in
-omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E]
-    [SigmaCompactSpace M] [T2Space M] in
-theorem abs_tensor04_sharp_last_le
-    [FiniteDimensional Real E]
-    (g : SmoothRiemannianMetric I M) {x : M}
-    (basis : Module.Basis (Fin n) Real (TangentSpace I x))
-    (horth : ∀ i j : Fin n,
-      g.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
-    (T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x)
-    (A B C : TangentSpace I x)
-    (β : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x) :
-    |T (vec4 (I := I) A B C (cotangentSharp (I := I) g x β))| ≤
-      (Fintype.card (Fin n) : Real) *
-        (Real.sqrt (∑ e : Fin n, (T (vec4 (I := I) A B C (basis e))) ^ 2) *
-          Real.sqrt (∑ e : Fin n, (β (fun _ : Fin 1 => basis e)) ^ 2)) := by
-  classical
-  let A' : Fin 3 → TangentSpace I x := vec3 (I := I) A B C
-  have h := abs_tensor_sharp_last_le (I := I) (r := 3) g basis horth T A' β
-  have hvec : ∀ Z : TangentSpace I x,
-      vec4 (I := I) A B C Z = Fin.snoc A' Z := by
-    intro Z
-    funext i
-    fin_cases i <;> rfl
-  simpa only [← hvec, Fintype.card_fin] using h
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M]
-    [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem sum_sq_update_le_compNormSqMulti {r : ℕ}
-    {x : M}
-    (T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) r x)
-    (basis : Module.Basis (Fin n) Real (TangentSpace I x))
-    (idx : Fin r → Fin n) (q : Fin r) :
-    (∑ e : Fin n,
-        (T (fun p : Fin r => basis (Function.update idx q e p))) ^ 2) ≤
-      compNormSqMulti (fun jdx : Fin r → Fin n => T (fun p => basis (jdx p))) := by
-  classical
-  set F : Fin n → (Fin r → Fin n) := fun e => Function.update idx q e with hF
-  set P : (Fin r → Fin n) → Real :=
-    fun jdx => (T (fun p => basis (jdx p))) ^ 2 with hP
-  have hinj : Set.InjOn F (Finset.univ : Finset (Fin n)) := by
-    intro e₁ _ e₂ _ heq
-    have := congrFun heq q
-    simpa [hF, Function.update_self] using this
-  have himg : (∑ e : Fin n, P (F e)) = ∑ jdx ∈ Finset.univ.image F, P jdx :=
-    (Finset.sum_image (fun e _ e' _ h => hinj (Finset.mem_univ e) (Finset.mem_univ e') h)).symm
-  have hlhs : (∑ e : Fin n,
-        (T (fun p : Fin r => basis (Function.update idx q e p))) ^ 2) =
-      ∑ e : Fin n, P (F e) := rfl
-  rw [hlhs, himg]
-  exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
-    (fun i _ _ => sq_nonneg _)
 
 end T1Bound
 
@@ -710,10 +567,28 @@ theorem abs_nablaLapComm_T1_covConst_le
               (cotangentSharp (I := I) g x₀
                 (rmFrozenSlotField (I := I) S (t : Real) q Vm x₀)))| ≤
           (Fintype.card (Fin n) : Real) * (Nnab * NRm) := by
-      have hCS := abs_tensor05_sharp_last_le (I := I) g basis horth
-        (nablaRm04Field (I := I) S (t : Real) x₀)
-        (X x₀) (Vb x₀) (Vc x₀) (Vm q x₀)
-        (rmFrozenSlotField (I := I) S (t : Real) q Vm x₀)
+      have hCS :
+          |nablaRm04Field (I := I) S (t : Real) x₀
+              (vec5 (I := I) (X x₀) (Vb x₀) (Vc x₀) (Vm q x₀)
+                (cotangentSharp (I := I) g x₀
+                  (rmFrozenSlotField (I := I) S (t : Real) q Vm x₀)))| ≤
+            (Fintype.card (Fin n) : Real) *
+              (Real.sqrt (∑ e : Fin n,
+                  (nablaRm04Field (I := I) S (t : Real) x₀
+                    (vec5 (I := I) (X x₀) (Vb x₀) (Vc x₀) (Vm q x₀)
+                      (basis e))) ^ 2) *
+                Real.sqrt (∑ e : Fin n,
+                  ((rmFrozenSlotField (I := I) S (t : Real) q Vm x₀)
+                    (fun _ : Fin 1 => basis e)) ^ 2)) := by
+        have hbase := abs_tensor_sharp_last_le (I := I) (r := 4) g basis horth
+          (nablaRm04Field (I := I) S (t : Real) x₀)
+          (vec4 (I := I) (X x₀) (Vb x₀) (Vc x₀) (Vm q x₀))
+          (rmFrozenSlotField (I := I) S (t : Real) q Vm x₀)
+        have hvec : ∀ Z : TangentSpace I x₀,
+            vec5 (I := I) (X x₀) (Vb x₀) (Vc x₀) (Vm q x₀) Z =
+              Fin.snoc (vec4 (I := I) (X x₀) (Vb x₀) (Vc x₀) (Vm q x₀)) Z := by
+          intro Z; funext i; fin_cases i <;> rfl
+        simpa only [hvec, Fintype.card_fin] using hbase
       refine le_trans hCS ?_
       have hf1 :
           Real.sqrt (∑ e : Fin n,
@@ -759,11 +634,32 @@ theorem abs_nablaLapComm_T1_covConst_le
                 (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x₀
                   (nablaRmFrozenSlotField (I := I) S (t : Real) q Vm x₀) (X x₀))))| ≤
           (Fintype.card (Fin n) : Real) * (Nnab * NRm) := by
-      have hCS := abs_tensor04_sharp_last_le (I := I) g basis horth
-        (S.base.rm04 (t : Real) x₀)
-        (Vb x₀) (Vc x₀) (Vm q x₀)
-        (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x₀
-          (nablaRmFrozenSlotField (I := I) S (t : Real) q Vm x₀) (X x₀))
+      have hCS :
+          |S.base.rm04 (t : Real) x₀
+              (vec4 (I := I) (Vb x₀) (Vc x₀) (Vm q x₀)
+                (cotangentSharp (I := I) g x₀
+                  (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x₀
+                    (nablaRmFrozenSlotField (I := I) S (t : Real) q Vm x₀)
+                    (X x₀))))| ≤
+            (Fintype.card (Fin n) : Real) *
+              (Real.sqrt (∑ e : Fin n,
+                  (S.base.rm04 (t : Real) x₀
+                    (vec4 (I := I) (Vb x₀) (Vc x₀) (Vm q x₀)
+                      (basis e))) ^ 2) *
+                Real.sqrt (∑ e : Fin n,
+                  ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x₀
+                    (nablaRmFrozenSlotField (I := I) S (t : Real) q Vm x₀)
+                    (X x₀)) (fun _ : Fin 1 => basis e)) ^ 2)) := by
+        have hbase := abs_tensor_sharp_last_le (I := I) (r := 3) g basis horth
+          (S.base.rm04 (t : Real) x₀)
+          (vec3 (I := I) (Vb x₀) (Vc x₀) (Vm q x₀))
+          (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x₀
+            (nablaRmFrozenSlotField (I := I) S (t : Real) q Vm x₀) (X x₀))
+        have hvec : ∀ Z : TangentSpace I x₀,
+            vec4 (I := I) (Vb x₀) (Vc x₀) (Vm q x₀) Z =
+              Fin.snoc (vec3 (I := I) (Vb x₀) (Vc x₀) (Vm q x₀)) Z := by
+          intro Z; funext i; fin_cases i <;> rfl
+        simpa only [hvec, Fintype.card_fin] using hbase
       refine le_trans hCS ?_
       have hf1 :
           Real.sqrt (∑ e : Fin n,
@@ -908,42 +804,6 @@ section ReactionBound
 
 variable {n : ℕ}
 
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M]
-    [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem compNormSqMulti_eq_compNormSq4_basis
-    {x₀ : M}
-    (T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x₀)
-    (basis : Module.Basis (Fin n) Real (TangentSpace I x₀)) :
-    compNormSqMulti (fun idx : Fin 4 → Fin n => T (fun p => basis (idx p))) =
-      compNormSq4 (fun i j k l : Fin n =>
-        T (vec4 (I := I) (basis i) (basis j) (basis k) (basis l))) := by
-  classical
-  set A : (Fin 4 → Fin n) → Real := fun idx => T (fun p => basis (idx p)) with hA
-  unfold compNormSqMulti compNormSq4
-  rw [sum_pi_fin_succ (fun idx => (A idx) ^ 2)]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [sum_pi_fin_succ (fun idx => (A (Fin.cons i idx)) ^ 2)]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [sum_pi_fin_succ (fun idx => (A (Fin.cons i (Fin.cons j idx))) ^ 2)]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  rw [sum_pi_fin_succ (fun idx => (A (Fin.cons i (Fin.cons j (Fin.cons k idx)))) ^ 2)]
-  refine Finset.sum_congr rfl fun l _ => ?_
-  rw [Finset.sum_eq_single (default : Fin 0 → Fin n)]
-  · have htuple :
-        (Fin.cons i (Fin.cons j (Fin.cons k
-          (Fin.cons l (default : Fin 0 → Fin n)))) : Fin 4 → Fin n) =
-          ![i, j, k, l] := by
-      funext p; fin_cases p <;> rfl
-    change (A (Fin.cons i (Fin.cons j (Fin.cons k (Fin.cons l (default : Fin 0 → Fin n)))))) ^ 2 = _
-    rw [htuple, hA]
-    dsimp only
-    have hvec : (fun p : Fin 4 => basis ((![i, j, k, l] : Fin 4 → Fin n) p)) =
-        vec4 (I := I) (basis i) (basis j) (basis k) (basis l) := by
-      funext p; fin_cases p <;> rfl
-    rw [hvec]
-  · intro y _ hy; exact absurd (Subsingleton.elim y default) hy
-  · intro h; exact absurd (Finset.mem_univ _) h
-
 omit [I.Boundaryless] in
 omit [Module.Finite ℝ E] in
 omit [SigmaCompactSpace M] in
@@ -974,7 +834,7 @@ theorem abs_nablaLapCommReactionTermF_orthoBasis_le
   refine le_trans (abs_add_le _ _) ?_
   have hT1 := abs_nablaLapComm_T1_orthoBasis_le (I := I) S t x₀ frame basis hframe
     horth a b c m
-  rw [compNormSqMulti_eq_compNormSq4_basis (I := I) (S.base.rm04 (t : Real) x₀) basis] at hT1
+  rw [compNormSqMulti_eq_compNormSq4 (I := I) (S.base.rm04 (t : Real) x₀) basis] at hT1
   have hT2 := abs_nablaLapComm_T2_orthoBasis_le (I := I) S (t : Real) x₀ frame basis
     hframe horth' a b c m
   have hsum := add_le_add hT1 hT2
@@ -1052,7 +912,7 @@ theorem abs_spatialCommNablaRm_orthoFrame_le
                     (frame i y) (frame j y) (frame k y) (frame l y) (frame p y)))
                 (deltaInvMetric (M := M)) (t : Real) x₀)) := by
   classical
-  obtain ⟨n, frame, basis, hframe, horth⟩ := exists_orthoBasisFrameAt (I := I) S (t : Real) x₀
+  obtain ⟨n, frame, basis, hframe, horth⟩ := SolutionOn.exists_orthonormal_basis_at (I := I) S (t : Real) x₀
   refine ⟨n, frame, ?_, deltaInvMetric_orthonormal (M := M) (t : Real) x₀, ?_⟩
   · intro i j; rw [hframe i, hframe j]; exact horth i j
   intro c m

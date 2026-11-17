@@ -3,6 +3,8 @@ module
 public import Mathlib.Geometry.Manifold.Algebra.Monoid
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.RicciNorm
+public import DifferentialGeometry.Analysis.LinearAlgebra.Matrix.ScalarInverse
+public import DifferentialGeometry.Analysis.Normed.FiniteSum
 
 @[expose] public section
 
@@ -126,67 +128,6 @@ theorem frameGramCLM_spacetimeSmooth
   intro j _hj
   exact (hreg.frameMetricSpacetimeSmooth i j).smul contMDiffOn_const
 
-theorem metric_mul_inverse_apply
-    [DecidableEq Idx]
-    (metric gInv : Idx -> Idx -> Real)
-    (hright : forall a b : Idx,
-      (∑ k : Idx, metric a k * gInv k b) = (if a = b then 1 else 0))
-    (v : Idx -> Real) (i : Idx) :
-    (∑ j : Idx, metric i j * (∑ k : Idx, gInv j k * v k)) = v i := by
-  classical
-  calc
-    (∑ j : Idx, metric i j * (∑ k : Idx, gInv j k * v k))
-        = ∑ j : Idx, ∑ k : Idx, metric i j * (gInv j k * v k) := by
-            simp [Finset.mul_sum]
-    _ = ∑ k : Idx, ∑ j : Idx, metric i j * (gInv j k * v k) := by
-            rw [Finset.sum_comm]
-    _ = ∑ k : Idx, (∑ j : Idx, metric i j * gInv j k) * v k := by
-            refine Finset.sum_congr rfl fun k _hk => ?_
-            rw [Finset.sum_mul]
-            refine Finset.sum_congr rfl fun j _hj => ?_
-            ring
-    _ = ∑ k : Idx, (if i = k then 1 else 0) * v k := by
-            refine Finset.sum_congr rfl fun k _hk => ?_
-            rw [hright i k]
-    _ = v i := by
-            simp
-
-theorem inverse_mul_metric_apply
-    [DecidableEq Idx]
-    (metric gInv : Idx -> Idx -> Real)
-    (hleft : forall a b : Idx,
-      (∑ k : Idx, gInv a k * metric k b) = (if a = b then 1 else 0))
-    (v : Idx -> Real) (i : Idx) :
-    (∑ j : Idx, gInv i j * (∑ k : Idx, metric j k * v k)) = v i := by
-  classical
-  calc
-    (∑ j : Idx, gInv i j * (∑ k : Idx, metric j k * v k))
-        = ∑ j : Idx, ∑ k : Idx, gInv i j * (metric j k * v k) := by
-            simp [Finset.mul_sum]
-    _ = ∑ k : Idx, ∑ j : Idx, gInv i j * (metric j k * v k) := by
-            rw [Finset.sum_comm]
-    _ = ∑ k : Idx, (∑ j : Idx, gInv i j * metric j k) * v k := by
-            refine Finset.sum_congr rfl fun k _hk => ?_
-            rw [Finset.sum_mul]
-            refine Finset.sum_congr rfl fun j _hj => ?_
-            ring
-    _ = ∑ k : Idx, (if i = k then 1 else 0) * v k := by
-            refine Finset.sum_congr rfl fun k _hk => ?_
-            rw [hleft i k]
-    _ = v i := by
-            simp
-
-theorem sum_mul_pi_single
-    [DecidableEq Idx] (f : Idx -> Real) (j : Idx) :
-    (∑ k : Idx, f k * Pi.single (M := fun _ : Idx => Real) j (1 : Real) k) = f j := by
-  classical
-  rw [Finset.sum_eq_single j]
-  · simp
-  · intro b _hb hbj
-    simp [Pi.single_eq_of_ne hbj]
-  · intro hnot
-    exact False.elim (hnot (Finset.mem_univ j))
-
 theorem matrixInvDerivEntry
     [DecidableEq Idx]
     (gInv ric : Idx -> Idx -> Real)
@@ -206,7 +147,7 @@ theorem matrixInvDerivEntry
         =
         2 * (∑ a : Idx, ∑ b : Idx, gInv i a * gInv b j * ric a b) := by
           simp [mul_apply_eq_comp, Finset.mul_sum,
-            mul_assoc, mul_left_comm, mul_comm, sum_mul_pi_single]
+            mul_assoc, mul_left_comm, mul_comm, Finset.sum_mul_pi_single]
     _ = 2 * (∑ a : Idx, ∑ b : Idx, gInv i a * gInv j b * ric a b) := by
           congr 1
           refine Finset.sum_congr rfl fun a _ha => ?_
@@ -227,7 +168,7 @@ theorem frameGramCLM_comp_frameGInvCLM
   classical
   ext v i
   simpa [ContinuousLinearMap.comp_apply] using
-    metric_mul_inverse_apply
+    Matrix.mul_right_inverse_vec_apply
       (metric := fun a b => metricCompInFrame (I := I) S frame p.1 p.2 a b)
       (gInv := fun a b => gInv p.1 p.2 a b)
       (fun a b => (hinv p.1 p.2 (Set.mem_univ p.2) a b).2)
@@ -247,7 +188,7 @@ theorem frameGInvCLM_comp_frameGramCLM
   classical
   ext v i
   simpa [ContinuousLinearMap.comp_apply] using
-    inverse_mul_metric_apply
+    Matrix.left_inverse_mul_vec_apply
       (metric := fun a b => metricCompInFrame (I := I) S frame p.1 p.2 a b)
       (gInv := fun a b => gInv p.1 p.2 a b)
       (fun a b => (hinv p.1 p.2 (Set.mem_univ p.2) a b).1)
@@ -299,7 +240,7 @@ theorem frameGramCLM_comp_frameGInvCLM_at
   classical
   ext v i
   simpa [ContinuousLinearMap.comp_apply] using
-    metric_mul_inverse_apply
+    Matrix.mul_right_inverse_vec_apply
       (metric := fun a b => metricCompInFrame (I := I) S frame p.1 p.2 a b)
       (gInv := fun a b => gInv p.1 p.2 a b)
       hright v i
@@ -322,7 +263,7 @@ theorem frameGInvCLM_comp_frameGramCLM_at
   classical
   ext v i
   simpa [ContinuousLinearMap.comp_apply] using
-    inverse_mul_metric_apply
+    Matrix.left_inverse_mul_vec_apply
       (metric := fun a b => metricCompInFrame (I := I) S frame p.1 p.2 a b)
       (gInv := fun a b => gInv p.1 p.2 a b)
       hleft v i
@@ -416,18 +357,6 @@ theorem frameGramCLM_hasDerivWithinAt
                 (metricCompInFrame_hasDerivWithinAt
                   (I := I) S hS frame t x a b).smul_const
                     (frameEntryCLM (Idx := Idx) a b)))))
-
-theorem hasFDerivAt_clmInv
-    (A : (Idx -> Real) →L[Real] (Idx -> Real))
-    (hA : A.IsInvertible) :
-    HasFDerivAt ContinuousLinearMap.inverse
-      (-(ContinuousLinearMap.mulLeftRight Real
-          ((Idx -> Real) →L[Real] (Idx -> Real)) A.inverse A.inverse))
-      A := by
-  rcases hA with ⟨e, rfl⟩
-  rw [← ContinuousLinearMap.ringInverse_eq_inverse]
-  simpa [ContinuousLinearMap.inverse_equiv, ContinuousLinearEquiv.toUnit] using
-    (hasFDerivAt_ringInverse (ContinuousLinearEquiv.toUnit e))
 
 omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem coordInvCLM_eq
@@ -585,7 +514,7 @@ theorem coordInvSmooth
   refine hcoord.congr ?_
   intro p hp
   simpa using
-    (sum_mul_pi_single (Idx := DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E)
+    (Finset.sum_mul_pi_single (Idx := DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E)
       (fun k => coordInv (I := I) S x0 p.1 p.2 i k) j).symm
 
 omit [SigmaCompactSpace M] in
@@ -696,7 +625,7 @@ theorem coordInvContOn
   refine hcoord.congr ?_
   intro p hp
   simpa using
-    (sum_mul_pi_single (Idx := DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E)
+    (Finset.sum_mul_pi_single (Idx := DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E)
       (fun k => coordInv (I := I) S x0 p.1 p.2 i k) j).symm
 
 omit [SigmaCompactSpace M] in
@@ -849,7 +778,7 @@ theorem gInv_spacetimeSmooth
   refine hcoord.congr ?_
   intro p hp
   simpa using
-    (sum_mul_pi_single (Idx := Idx) (fun k => gInv p.1 p.2 i k) j).symm
+    (Finset.sum_mul_pi_single (Idx := Idx) (fun k => gInv p.1 p.2 i k) j).symm
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem MetricFrameSpacetimeRegularityInFrameOnLocal.gInv_mdiffAt

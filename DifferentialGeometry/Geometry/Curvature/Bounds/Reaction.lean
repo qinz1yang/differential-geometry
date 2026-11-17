@@ -3,6 +3,9 @@ module
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Tactic
+public import DifferentialGeometry.Analysis.Normed.FiniteSum
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.Norm
 
 @[expose] public section
 
@@ -12,7 +15,9 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open scoped BigOperators
+open Bundle DifferentialGeometry.Tensor0SBundle
+
+open scoped Manifold ContDiff BigOperators
 
 variable {Idx : Type*} [Fintype Idx]
 
@@ -200,5 +205,51 @@ theorem abs_rmReaction_le
     _ = 16 * (Fintype.card Idx : Real) ^ 6 *
           (compNormSq4 R * Real.sqrt (compNormSq4 R)) := by
           ring
+
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
+variable [FiniteDimensional Real E]
+variable {H : Type*} [TopologicalSpace H]
+variable {I : ModelWithCorners Real E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+section
+variable [IsManifold I 1 M]
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
+theorem compNormSqMulti_eq_compNormSq4
+    {n : ℕ} {x₀ : M}
+    (T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x₀)
+    (basis : Module.Basis (Fin n) Real (TangentSpace I x₀)) :
+    compNormSqMulti (fun idx : Fin 4 → Fin n => T (fun p => basis (idx p))) =
+      compNormSq4 (fun i j k l : Fin n =>
+        T (vec4 (I := I) (basis i) (basis j) (basis k) (basis l))) := by
+  classical
+  set A : (Fin 4 → Fin n) → Real := fun idx => T (fun p => basis (idx p)) with hA
+  unfold compNormSqMulti compNormSq4
+  rw [Finset.sum_pi_fin_succ (fun idx => (A idx) ^ 2)]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [Finset.sum_pi_fin_succ (fun idx => (A (Fin.cons i idx)) ^ 2)]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [Finset.sum_pi_fin_succ (fun idx => (A (Fin.cons i (Fin.cons j idx))) ^ 2)]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [Finset.sum_pi_fin_succ (fun idx => (A (Fin.cons i (Fin.cons j (Fin.cons k idx)))) ^ 2)]
+  refine Finset.sum_congr rfl fun l _ => ?_
+  rw [Finset.sum_eq_single (default : Fin 0 → Fin n)]
+  · have htuple :
+        (Fin.cons i (Fin.cons j (Fin.cons k
+          (Fin.cons l (default : Fin 0 → Fin n)))) : Fin 4 → Fin n) =
+          ![i, j, k, l] := by
+      funext p; fin_cases p <;> rfl
+    change (A (Fin.cons i (Fin.cons j (Fin.cons k (Fin.cons l (default : Fin 0 → Fin n)))))) ^ 2 = _
+    rw [htuple, hA]
+    dsimp only
+    have hvec : (fun p : Fin 4 => basis ((![i, j, k, l] : Fin 4 → Fin n) p)) =
+        vec4 (I := I) (basis i) (basis j) (basis k) (basis l) := by
+      funext p; fin_cases p <;> rfl
+    rw [hvec]
+  · intro y _ hy; exact absurd (Subsingleton.elim y default) hy
+  · intro h; exact absurd (Finset.mem_univ _) h
+
+end
 
 end DifferentialGeometry.Geometry.Curvature

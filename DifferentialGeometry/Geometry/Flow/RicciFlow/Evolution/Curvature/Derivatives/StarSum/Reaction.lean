@@ -531,7 +531,7 @@ theorem nablaKRm04Field_antisym_eq_sum_nablaRm04_metricRm04
                 (cotangentSharp (I := I) (S.base.metric (t : Real)) y
                   (nablaKRmFrozenSlotField (I := I) S (t : Real) k q Vm y))) := by
     funext y
-    rw [curvatureAction0SAt_eq_neg_sum_riemannCurvature04_raise (I := I) (S.base.metric (t : Real))
+    rw [curvatureAction0SAt_eq_neg_sum_riemann04_raise (I := I) (S.base.metric (t : Real))
       (S.base.rm13 (t : Real)) (S.base.rm04 (t : Real) y)
       (solution_rm04LowersRm13At (I := I) S (t : Real) y)
       (nablaKRm04Field (I := I) S (t : Real) k y) (Vb y) (Vc y)
@@ -664,10 +664,28 @@ theorem abs_nablaK_antisym_covConst_le
               (cotangentSharp (I := I) g x₀
                 (nablaKRmFrozenSlotField (I := I) S (t : Real) k q Vm x₀)))| ≤
           (Fintype.card (Fin n) : Real) * (Nnab * Nk) := by
-      have hCS := abs_tensor05_sharp_last_le (I := I) g basis horth
-        (nablaRm04Field (I := I) S (t : Real) x₀)
-        (X x₀) (Vb x₀) (Vc x₀) (Vm q x₀)
-        (nablaKRmFrozenSlotField (I := I) S (t : Real) k q Vm x₀)
+      have hCS :
+          |nablaRm04Field (I := I) S (t : Real) x₀
+              (vec5 (I := I) (X x₀) (Vb x₀) (Vc x₀) (Vm q x₀)
+                (cotangentSharp (I := I) g x₀
+                  (nablaKRmFrozenSlotField (I := I) S (t : Real) k q Vm x₀)))| ≤
+            (Fintype.card (Fin n) : Real) *
+              (Real.sqrt (∑ e : Fin n,
+                  (nablaRm04Field (I := I) S (t : Real) x₀
+                    (vec5 (I := I) (X x₀) (Vb x₀) (Vc x₀) (Vm q x₀)
+                      (basis e))) ^ 2) *
+                Real.sqrt (∑ e : Fin n,
+                  ((nablaKRmFrozenSlotField (I := I) S (t : Real) k q Vm x₀)
+                    (fun _ : Fin 1 => basis e)) ^ 2)) := by
+        have hbase := abs_tensor_sharp_last_le (I := I) (r := 4) g basis horth
+          (nablaRm04Field (I := I) S (t : Real) x₀)
+          (vec4 (I := I) (X x₀) (Vb x₀) (Vc x₀) (Vm q x₀))
+          (nablaKRmFrozenSlotField (I := I) S (t : Real) k q Vm x₀)
+        have hvec : ∀ Z : TangentSpace I x₀,
+            vec5 (I := I) (X x₀) (Vb x₀) (Vc x₀) (Vm q x₀) Z =
+              Fin.snoc (vec4 (I := I) (X x₀) (Vb x₀) (Vc x₀) (Vm q x₀)) Z := by
+          intro Z; funext i; fin_cases i <;> rfl
+        simpa only [hvec, Fintype.card_fin] using hbase
       refine le_trans hCS ?_
       have hf1 :
           Real.sqrt (∑ e : Fin n,
@@ -713,11 +731,32 @@ theorem abs_nablaK_antisym_covConst_le
                 (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x₀
                   (nablaKRmNablaFrozenSlotField (I := I) S (t : Real) k q Vm x₀) (X x₀))))| ≤
           (Fintype.card (Fin n) : Real) * (NRm * Nk1) := by
-      have hCS := abs_tensor04_sharp_last_le (I := I) g basis horth
-        (S.base.rm04 (t : Real) x₀)
-        (Vb x₀) (Vc x₀) (Vm q x₀)
-        (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x₀
-          (nablaKRmNablaFrozenSlotField (I := I) S (t : Real) k q Vm x₀) (X x₀))
+      have hCS :
+          |S.base.rm04 (t : Real) x₀
+              (vec4 (I := I) (Vb x₀) (Vc x₀) (Vm q x₀)
+                (cotangentSharp (I := I) g x₀
+                  (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x₀
+                    (nablaKRmNablaFrozenSlotField (I := I) S (t : Real) k q Vm x₀)
+                    (X x₀))))| ≤
+            (Fintype.card (Fin n) : Real) *
+              (Real.sqrt (∑ e : Fin n,
+                  (S.base.rm04 (t : Real) x₀
+                    (vec4 (I := I) (Vb x₀) (Vc x₀) (Vm q x₀)
+                      (basis e))) ^ 2) *
+                Real.sqrt (∑ e : Fin n,
+                  ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x₀
+                    (nablaKRmNablaFrozenSlotField (I := I) S (t : Real) k q Vm x₀)
+                    (X x₀)) (fun _ : Fin 1 => basis e)) ^ 2)) := by
+        have hbase := abs_tensor_sharp_last_le (I := I) (r := 3) g basis horth
+          (S.base.rm04 (t : Real) x₀)
+          (vec3 (I := I) (Vb x₀) (Vc x₀) (Vm q x₀))
+          (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x₀
+            (nablaKRmNablaFrozenSlotField (I := I) S (t : Real) k q Vm x₀) (X x₀))
+        have hvec : ∀ Z : TangentSpace I x₀,
+            vec4 (I := I) (Vb x₀) (Vc x₀) (Vm q x₀) Z =
+              Fin.snoc (vec3 (I := I) (Vb x₀) (Vc x₀) (Vm q x₀)) Z := by
+          intro Z; funext i; fin_cases i <;> rfl
+        simpa only [hvec, Fintype.card_fin] using hbase
       refine le_trans hCS ?_
       have hf1 :
           Real.sqrt (∑ e : Fin n,
@@ -911,7 +950,7 @@ theorem abs_spatialBracket_nablaKRm_ortho_le
     simp only [DifferentialGeometry.Geometry.Curvature.compNormSq4,
       Geometry.Curvature.compNormSq4]
   rw [hsq] at hC
-  rw [← compNormSqMulti_eq_compNormSq4_basis (I := I) (S.base.rm04 (t : Real) x₀) basis] at hC
+  rw [← compNormSqMulti_eq_compNormSq4 (I := I) (S.base.rm04 (t : Real) x₀) basis] at hC
   exact hC
 
 omit [I.Boundaryless] in

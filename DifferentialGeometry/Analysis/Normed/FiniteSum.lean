@@ -42,4 +42,27 @@ theorem norm_neg_sum_add_sum_sq_le
   have hysum : 0 ≤ ∑ j ∈ t, ‖y j‖ ^ 2 := sum_nonneg fun _ _ => sq_nonneg _
   nlinarith [mul_nonneg hs hysum, mul_nonneg ht hxsum]
 
+
+variable {Idx : Type*} [Fintype Idx]
+
+theorem sum_pi_fin_succ {k : ℕ}
+    (f : (Fin (k + 1) → Idx) → Real) :
+    (∑ idx : Fin (k + 1) → Idx, f idx) =
+      ∑ a : Idx, ∑ rest : Fin k → Idx, f (Fin.cons a rest) := by
+  classical
+  rw [← (Fin.consEquiv (fun _ : Fin (k + 1) => Idx)).sum_comp f]
+  rw [Fintype.sum_prod_type]
+  rfl
+
+theorem sum_mul_pi_single
+    [DecidableEq Idx] (f : Idx -> Real) (j : Idx) :
+    (∑ k : Idx, f k * Pi.single (M := fun _ : Idx => Real) j (1 : Real) k) = f j := by
+  classical
+  rw [Finset.sum_eq_single j]
+  · simp
+  · intro b _hb hbj
+    simp [Pi.single_eq_of_ne hbj]
+  · intro hnot
+    exact False.elim (hnot (Finset.mem_univ j))
+
 end Finset

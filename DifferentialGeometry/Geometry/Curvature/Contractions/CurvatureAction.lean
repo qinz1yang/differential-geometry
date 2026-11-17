@@ -253,6 +253,31 @@ theorem abs_curvatureAction0SAt_le
     ring
   rw [hconst]
 
+
+omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E]
+    [SigmaCompactSpace M] [T2Space M] in
+theorem curvatureAction0SAt_eq_neg_sum_riemann04_raise
+    (g : SmoothRiemannianMetric I M)
+    (Rm13 : Tensor13Section (I := I) (M := M))
+    {x : M} {s : ℕ}
+    (Rm04 : Tensor04At (I := I) (M := M) x)
+    (hLower : DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I) g x (Rm13 x) Rm04)
+    (alpha : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
+    (X Y : TangentSpace I x) (slots : Fin s → TangentSpace I x) :
+    curvatureAction0SAt (I := I) Rm13 alpha X Y slots =
+      -∑ q : Fin s,
+        Rm04 (vec4 (I := I) X Y (slots q)
+          (cotangentSharp (I := I) g x
+            (oneFormAtSlot0S (I := I) alpha slots q))) := by
+  change
+    -∑ q : Fin s,
+      Rm13 x (oneFormAtSlot0S (I := I) alpha slots q)
+        (vec3 (I := I) X Y (slots q)) = _
+  congr 1
+  refine Finset.sum_congr rfl fun q _ => ?_
+  exact riemannCurvature13_apply_eq_riemannCurvature04_raise (I := I) g (Rm13 x) Rm04 hLower
+    (oneFormAtSlot0S (I := I) alpha slots q) X Y (slots q)
+
 end AbstractBound
 
 end DifferentialGeometry.Geometry.Curvature

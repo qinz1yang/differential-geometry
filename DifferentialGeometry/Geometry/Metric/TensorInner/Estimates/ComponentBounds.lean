@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.CoerciveBilinearInverse
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Bianchi
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.Norm
 
 @[expose] public section
 
@@ -14,6 +16,8 @@ universe u uE uH
 
 namespace DifferentialGeometry
 namespace Tensor0SBundle
+
+open DifferentialGeometry.Geometry.Curvature
 
 open scoped Manifold ContDiff BigOperators
 
@@ -241,7 +245,7 @@ theorem cotangentSharp_eq_sum_orthonormal_basis
   · intro h; exact absurd (Finset.mem_univ i) h
 
 omit [FiniteDimensional ℝ E] in
-private theorem tensor0S_snoc_sum_last
+theorem tensor0S_snoc_sum_last
     {n r : ℕ} {x : M}
     (T : Tensor0SSpace (r + 1) I x)
     (A : Fin r → TangentSpace I x)
@@ -271,6 +275,67 @@ private theorem tensor0S_snoc_sum_last
         (Fin.last r) (coef e • vecs e)) from rfl]
   rw [T.map_update_smul, ← hupd (vecs e)]
   simp [smul_eq_mul]
+
+
+section
+variable [IsManifold I 1 M]
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
+theorem tensor0S_vec5_sum_last
+    {n : ℕ} {x : M}
+    (T : Tensor0SSpace 5 I x)
+    (A B C D : TangentSpace I x)
+    (coef : Fin n → ℝ) (vecs : Fin n → TangentSpace I x) :
+    T (vec5 (I := I) A B C D (∑ e : Fin n, coef e • vecs e)) =
+      ∑ e : Fin n, coef e * T (vec5 (I := I) A B C D (vecs e)) := by
+  classical
+  have hupd : ∀ Z : TangentSpace I x,
+      vec5 (I := I) A B C D Z =
+        Function.update (vec5 (I := I) A B C D (0 : TangentSpace I x)) 4 Z := by
+    intro Z; funext i; fin_cases i <;> simp [vec5, Function.update]
+  rw [hupd]
+  rw [show T (Function.update (vec5 (I := I) A B C D (0 : TangentSpace I x)) 4
+        (∑ e : Fin n, coef e • vecs e)) =
+      T.toMultilinearMap (Function.update
+        (vec5 (I := I) A B C D (0 : TangentSpace I x)) 4
+        (∑ e : Fin n, coef e • vecs e)) from rfl]
+  rw [T.toMultilinearMap.map_update_sum]
+  refine Finset.sum_congr rfl fun e _ => ?_
+  rw [show T.toMultilinearMap (Function.update
+        (vec5 (I := I) A B C D (0 : TangentSpace I x)) 4 (coef e • vecs e)) =
+      T (Function.update (vec5 (I := I) A B C D (0 : TangentSpace I x)) 4
+        (coef e • vecs e)) from rfl]
+  rw [T.map_update_smul, ← hupd]
+  simp [smul_eq_mul]
+
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
+theorem tensor0S_vec4_sum_last
+    {n : ℕ} {x : M}
+    (T : Tensor0SSpace 4 I x)
+    (A B C : TangentSpace I x)
+    (coef : Fin n → ℝ) (vecs : Fin n → TangentSpace I x) :
+    T (vec4 (I := I) A B C (∑ e : Fin n, coef e • vecs e)) =
+      ∑ e : Fin n, coef e * T (vec4 (I := I) A B C (vecs e)) := by
+  classical
+  have hupd : ∀ Z : TangentSpace I x,
+      vec4 (I := I) A B C Z =
+        Function.update (vec4 (I := I) A B C (0 : TangentSpace I x)) 3 Z := by
+    intro Z; funext i; fin_cases i <;> simp [vec4, Function.update]
+  rw [hupd]
+  rw [show T (Function.update (vec4 (I := I) A B C (0 : TangentSpace I x)) 3
+        (∑ e : Fin n, coef e • vecs e)) =
+      T.toMultilinearMap (Function.update
+        (vec4 (I := I) A B C (0 : TangentSpace I x)) 3
+        (∑ e : Fin n, coef e • vecs e)) from rfl]
+  rw [T.toMultilinearMap.map_update_sum]
+  refine Finset.sum_congr rfl fun e _ => ?_
+  rw [show T.toMultilinearMap (Function.update
+        (vec4 (I := I) A B C (0 : TangentSpace I x)) 3 (coef e • vecs e)) =
+      T (Function.update (vec4 (I := I) A B C (0 : TangentSpace I x)) 3
+        (coef e • vecs e)) from rfl]
+  rw [T.map_update_smul, ← hupd]
+  simp [smul_eq_mul]
+
+end
 
 theorem abs_tensor_sharp_last_le
     {n r : ℕ} (g : SmoothRiemannianMetric I M) {x : M}
@@ -314,6 +379,37 @@ theorem abs_tensor_sharp_last_le
           (fun i _ => sq_nonneg _) (Finset.mem_univ e))
     exact mul_le_mul hTbnd hβbnd (abs_nonneg _) hNTnn
   · rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+
+
+section
+variable [IsManifold I 1 M]
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
+theorem sum_sq_update_le_compNormSqMulti {n r : ℕ}
+    {x : M}
+    (T : Tensor0SSpace r I x)
+    (basis : Module.Basis (Fin n) ℝ (TangentSpace I x))
+    (idx : Fin r → Fin n) (q : Fin r) :
+    (∑ e : Fin n,
+        (T (fun p : Fin r => basis (Function.update idx q e p))) ^ 2) ≤
+      compNormSqMulti (fun jdx : Fin r → Fin n => T (fun p => basis (jdx p))) := by
+  classical
+  set F : Fin n → (Fin r → Fin n) := fun e => Function.update idx q e with hF
+  set P : (Fin r → Fin n) → ℝ :=
+    fun jdx => (T (fun p => basis (jdx p))) ^ 2 with hP
+  have hinj : Set.InjOn F (Finset.univ : Finset (Fin n)) := by
+    intro e₁ _ e₂ _ heq
+    have := congrFun heq q
+    simpa [hF, Function.update_self] using this
+  have himg : (∑ e : Fin n, P (F e)) = ∑ jdx ∈ Finset.univ.image F, P jdx :=
+    (Finset.sum_image (fun e _ e' _ h => hinj (Finset.mem_univ e) (Finset.mem_univ e') h)).symm
+  have hlhs : (∑ e : Fin n,
+        (T (fun p : Fin r => basis (Function.update idx q e p))) ^ 2) =
+      ∑ e : Fin n, P (F e) := rfl
+  rw [hlhs, himg]
+  exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
+    (fun i _ _ => sq_nonneg _)
+
+end
 
 end Tensor0SBundle
 end DifferentialGeometry

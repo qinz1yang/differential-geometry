@@ -50,7 +50,7 @@ theorem CurvatureExpression.eval_differentiableWithinAt {D : RealTimeInterval}
       (-2 * metricRicciAt (S.base.metric (t : ℝ)) x (vec2 v w)) D.carrier (t : ℝ) at h
     rw [metricRicciAt_apply_eq_ricciTensor] at h
     exact h
-  obtain ⟨n, frame, basis, _, horth⟩ := exists_orthoBasisFrameAt S (t : ℝ) x
+  obtain ⟨n, frame, basis, _, horth⟩ := SolutionOn.exists_orthonormal_basis_at S (t : ℝ) x
   induction A with
   | curvature k => exact (hasDerivWithinAt_curvature_canonical_residual S hS k t x).differentiableWithinAt
   | zero s => exact (hasDerivWithinAt_const (t : ℝ) D.carrier (0 : Tensor0SSpace s I x)).differentiableWithinAt
@@ -87,7 +87,7 @@ theorem CurvatureExpression.eval_timeDerivative {D : RealTimeInterval}
       (-2 * metricRicciAt (S.base.metric (t : ℝ)) x (vec2 v w)) D.carrier (t : ℝ) at h
     rw [metricRicciAt_apply_eq_ricciTensor] at h
     exact h
-  obtain ⟨n, frame, basis, _, horth⟩ := exists_orthoBasisFrameAt S (t : ℝ) x
+  obtain ⟨n, frame, basis, _, horth⟩ := SolutionOn.exists_orthonormal_basis_at S (t : ℝ) x
   induction A with
   | curvature k => exact covariantTimeDerivWithin_curvature_timeLeaf S hS k t x
   | zero s => exact covariantTimeDerivWithin_zero S.base.metric D.carrier (t : ℝ)

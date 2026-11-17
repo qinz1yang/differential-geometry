@@ -56,7 +56,7 @@ theorem rm04NormSqInFrame_orthoBasis_eq_normSq0S
     (deltaInvMetric_orthonormal (M := M) (t : Real) x₀)]
   rw [← compNormSqMulti_orthoBasis_eq_normSq0S (I := I) (S.base.metric (t : Real))
     basis horth (S.base.rm04 (t : Real) x₀)]
-  rw [compNormSqMulti_eq_compNormSq4_basis (I := I) (S.base.rm04 (t : Real) x₀) basis]
+  rw [compNormSqMulti_eq_compNormSq4 (I := I) (S.base.rm04 (t : Real) x₀) basis]
   refine Finset.sum_congr rfl fun i _ => ?_
   refine Finset.sum_congr rfl fun j _ => ?_
   refine Finset.sum_congr rfl fun k _ => ?_
@@ -137,7 +137,7 @@ theorem abs_spatialCommNablaRm_intrinsic_le
   obtain ⟨n, frame, hortho, hinv, hbnd⟩ :=
     abs_spatialCommNablaRm_orthoFrame_le (I := I) S t x₀
   obtain ⟨n', frame', basis, hframe', horth'⟩ :=
-    exists_orthoBasisFrameAt (I := I) S (t : Real) x₀
+    SolutionOn.exists_orthonormal_basis_at (I := I) S (t : Real) x₀
   refine ⟨n', frame', ?_, deltaInvMetric_orthonormal (M := M) (t : Real) x₀, ?_⟩
   · intro i j; rw [hframe' i, hframe' j]; exact horth' i j
   intro c m

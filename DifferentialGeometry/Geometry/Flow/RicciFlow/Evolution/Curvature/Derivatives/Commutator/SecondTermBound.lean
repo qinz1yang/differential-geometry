@@ -4,6 +4,8 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Raising
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Frame.Orthonormal
 public import DifferentialGeometry.Geometry.Curvature.Contractions.CurvatureAction
+public import DifferentialGeometry.Analysis.Normed.FiniteSum
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 
 @[expose] public section
 
@@ -33,43 +35,6 @@ variable [IsManifold I 1 M] [IsManifold I 2 M]
 variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
 section OrthoBasisFrame
-
-omit [I.Boundaryless] [IsManifold I 2 M] in
-omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
-theorem exists_orthoBasisFrameAt
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x₀ : M) :
-    ∃ (n : ℕ) (frame : Fin n → (x : M) → TangentSpace I x)
-      (basis : Module.Basis (Fin n) Real (TangentSpace I x₀)),
-      (∀ i : Fin n, frame i x₀ = basis i) ∧
-      (∀ i j : Fin n,
-        (S.family.metric t).inner x₀ (basis i) (basis j) =
-          if i = j then (1 : Real) else 0) := by
-  classical
-  set g := S.family.metric t with hg_def
-  let cd : InnerProductSpace.Core Real (TangentSpace I x₀) := g.toRiemannianMetric.toCore x₀
-  have hc : ContinuousAt (fun v : TangentSpace I x₀ => cd.inner v v) 0 :=
-    g.toRiemannianMetric.continuousAt x₀
-  have hbnd : Bornology.IsVonNBounded Real {v : TangentSpace I x₀ |
-      RCLike.re (cd.inner v v) < 1} :=
-    g.toRiemannianMetric.isVonNBounded x₀
-  let nag : NormedAddCommGroup (TangentSpace I x₀) :=
-    cd.toNormedAddCommGroupOfTopology hc hbnd
-  let ips : InnerProductSpace Real (TangentSpace I x₀) :=
-    InnerProductSpace.ofCoreOfTopology cd hc hbnd
-  set n : ℕ := Module.finrank Real (TangentSpace I x₀) with hn_def
-  set e : OrthonormalBasis (Fin n) Real (TangentSpace I x₀) :=
-    stdOrthonormalBasis Real (TangentSpace I x₀) with he_def
-  have hinner_eq : ∀ u v : TangentSpace I x₀, (inner Real u v : Real) = g.inner x₀ u v :=
-    fun u v => rfl
-  refine ⟨n, fun i _x => e i, e.toBasis, ?_, ?_⟩
-  · intro i; rw [OrthonormalBasis.coe_toBasis]
-  · intro i j
-    have horth : Orthonormal Real (fun i : Fin n => e i) := e.orthonormal
-    have hite := (orthonormal_iff_ite (𝕜 := Real) (E := TangentSpace I x₀)).mp horth i j
-    change (g.inner x₀) (e i) (e j) = if i = j then (1 : Real) else 0
-    rw [← hinner_eq (e i) (e j)]
-    simpa using hite
 
 end OrthoBasisFrame
 
@@ -114,30 +79,21 @@ theorem abs_nablaLapComm_T2_orthoBasis_le
   simpa [Geometry.Curvature.compNormSq4,
     DifferentialGeometry.Geometry.Curvature.compNormSq4] using hmain
 
-theorem sum_pi_fin_succ {Idx : Type*} [Fintype Idx] {k : ℕ}
-    (f : (Fin (k + 1) → Idx) → Real) :
-    (∑ idx : Fin (k + 1) → Idx, f idx) =
-      ∑ a : Idx, ∑ rest : Fin k → Idx, f (Fin.cons a rest) := by
-  classical
-  rw [← (Fin.consEquiv (fun _ : Fin (k + 1) => Idx)).sum_comp f]
-  rw [Fintype.sum_prod_type]
-  rfl
-
 theorem compNormSqMulti_eq_compNormSq5
     {Idx : Type*} [Fintype Idx] (A : (Fin 5 → Idx) → Real) :
     compNormSqMulti A =
       compNormSq5 (fun m a b c d : Idx => A ![m, a, b, c, d]) := by
   classical
   unfold compNormSqMulti compNormSq5
-  rw [sum_pi_fin_succ (fun idx => (A idx) ^ 2)]
+  rw [Finset.sum_pi_fin_succ (fun idx => (A idx) ^ 2)]
   refine Finset.sum_congr rfl fun m _ => ?_
-  rw [sum_pi_fin_succ (fun idx => (A (Fin.cons m idx)) ^ 2)]
+  rw [Finset.sum_pi_fin_succ (fun idx => (A (Fin.cons m idx)) ^ 2)]
   refine Finset.sum_congr rfl fun a _ => ?_
-  rw [sum_pi_fin_succ (fun idx => (A (Fin.cons m (Fin.cons a idx))) ^ 2)]
+  rw [Finset.sum_pi_fin_succ (fun idx => (A (Fin.cons m (Fin.cons a idx))) ^ 2)]
   refine Finset.sum_congr rfl fun b _ => ?_
-  rw [sum_pi_fin_succ (fun idx => (A (Fin.cons m (Fin.cons a (Fin.cons b idx)))) ^ 2)]
+  rw [Finset.sum_pi_fin_succ (fun idx => (A (Fin.cons m (Fin.cons a (Fin.cons b idx)))) ^ 2)]
   refine Finset.sum_congr rfl fun c _ => ?_
-  rw [sum_pi_fin_succ (fun idx => (A (Fin.cons m (Fin.cons a (Fin.cons b (Fin.cons c idx))))) ^ 2)]
+  rw [Finset.sum_pi_fin_succ (fun idx => (A (Fin.cons m (Fin.cons a (Fin.cons b (Fin.cons c idx))))) ^ 2)]
   refine Finset.sum_congr rfl fun d _ => ?_
   rw [Finset.sum_eq_single (default : Fin 0 → Idx)]
   · have htuple :
@@ -171,7 +127,7 @@ theorem abs_nablaLapComm_T2_orthoFrame_le
               Real.sqrt (compNormSqMulti (fun idx : Fin 5 → Fin n =>
                 nablaRm04Field (I := I) S t x₀ (fun p => frame (idx p) x₀)))) := by
   classical
-  obtain ⟨n, frame, basis, hframe, horth⟩ := exists_orthoBasisFrameAt (I := I) S t x₀
+  obtain ⟨n, frame, basis, hframe, horth⟩ := SolutionOn.exists_orthonormal_basis_at (I := I) S t x₀
   refine ⟨n, frame, ?_, deltaInvMetric_orthonormal (M := M) t x₀, ?_⟩
   · intro i j; rw [hframe i, hframe j]; exact horth i j
   · intro a b c m

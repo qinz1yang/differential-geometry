@@ -10,6 +10,11 @@ public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCiv
 import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
 import all Mathlib.Geometry.Manifold.VectorField.LieBracket
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.Laplacian.HeatCommutator
+public import DifferentialGeometry.Analysis.Calculus.Inverse.RingBounds
+public import DifferentialGeometry.Analysis.LinearAlgebra.Matrix.ScalarInverse
+public import DifferentialGeometry.Analysis.Normed.FiniteSum
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.ComponentBounds
 
 @[expose] public section
 
@@ -417,7 +422,7 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
             (V e y) (V a y) (fun r => tail r y)) =
         fun y : M => -∑ r : Fin q, F r y := by
     funext y
-    rw [curvatureAction0SAt_eq_neg_sum_riemannCurvature04_raise (I := I)
+    rw [curvatureAction0SAt_eq_neg_sum_riemann04_raise (I := I)
       (S.base.metric (t : Real)) (S.base.rm13 (t : Real))
       (S.base.rm04 (t : Real) y)
       (solution_rm04LowersRm13At (I := I) S (t : Real) y)]
@@ -501,7 +506,7 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
     rw [frozenSlotSharpSection_apply]
     rw [cotangentSharp_orthoBasis_expand (I := I)
       (S.base.metric (t : Real)) basis horth]
-    rw [tensor_zero_five_vec_five_sum_last]
+    rw [tensor0S_vec5_sum_last]
     refine Finset.sum_congr rfl fun d _ => ?_
     rw [Geometry.Metric.freezeAllBut0SField_apply_vec]
     congr 2
@@ -572,7 +577,7 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
               (vec4 (I := I) (basis e) (basis a) (basis (slots r)) (basis d)) := by
     rw [cotangentSharp_orthoBasis_expand (I := I)
       (S.base.metric (t : Real)) basis horth]
-    rw [tensor_zero_four_vec_four_sum_last]
+    rw [tensor0S_vec4_sum_last]
     refine Finset.sum_congr rfl fun d _ => ?_
     rw [hDBcomponent r d]
   have hFirstSkew (r : Fin q) :
@@ -668,135 +673,6 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
               DA x (Fin.cons (basis e)
                 (fun p => basis (Function.update slots r d p))) := by
         rw [Finset.sum_add_distrib]
-
-theorem covariantTensorSecondDerivativeCommutatorComponents_of_orthonormalBasis
-    {n q : Nat} {x : M}
-    (g : SmoothRiemannianMetric I M)
-    (Rm13 : Tensor13Section (I := I) (M := M))
-    (Rm04 : Tensor04At (I := I) (M := M) x)
-    (hLower : Rm04LowersRm13At (I := I) g x (Rm13 x) Rm04)
-    (basis : Module.Basis (Fin n) Real (TangentSpace I x))
-    (horth : forall i j,
-      g.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
-    (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) q x)
-    (D2A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (q + 2) x)
-    (hId : Tensor0SRicciIdentityAt (I := I) Rm13 A D2A)
-    (hSkewLast : forall a b c d,
-      Rm04 (vec4 (I := I) (basis a) (basis b) (basis c) (basis d)) =
-        -Rm04 (vec4 (I := I) (basis a) (basis b) (basis d) (basis c))) :
-    covariantTensorSecondDerivativeCommutatorComponents
-      (fun a b c d =>
-        Rm04 (vec4 (I := I) (basis a) (basis b) (basis c) (basis d)))
-      (fun slots => A (fun r => basis (slots r)))
-      (fun a b slots =>
-        D2A (Fin.cons (basis a) (Fin.cons (basis b) (fun r => basis (slots r))))) := by
-  classical
-  intro a b slots
-  change
-    D2A (Fin.cons (basis a) (Fin.cons (basis b) (fun r => basis (slots r)))) -
-        D2A (Fin.cons (basis b) (Fin.cons (basis a) (fun r => basis (slots r)))) =
-      (1 / 2 : Real) * ∑ c : Fin n, ∑ d : Fin n,
-        Rm04 (vec4 (I := I) (basis a) (basis b) (basis d) (basis c)) *
-          covariantTensorSkewAction
-            (fun slots => A (fun r => basis (slots r))) c d slots
-  calc
-      D2A (Fin.cons (basis a) (Fin.cons (basis b) (fun r => basis (slots r)))) -
-          D2A (Fin.cons (basis b) (Fin.cons (basis a) (fun r => basis (slots r)))) =
-        curvatureAction0SAt (I := I) Rm13 A (basis a) (basis b)
-          (fun r => basis (slots r)) := by
-            have hinputA :
-                metricTraceInput (I := I) (basis a) (basis b)
-                    (fun r => basis (slots r)) =
-                  Fin.cons (basis a) (Fin.cons (basis b) (fun r => basis (slots r))) := by
-              funext r
-              refine Fin.cases ?_ (fun r => ?_) r
-              · rfl
-              · refine Fin.cases ?_ (fun r => ?_) r
-                · rfl
-                · rfl
-            have hinputB :
-                metricTraceInput (I := I) (basis b) (basis a)
-                    (fun r => basis (slots r)) =
-                  Fin.cons (basis b) (Fin.cons (basis a) (fun r => basis (slots r))) := by
-              funext r
-              refine Fin.cases ?_ (fun r => ?_) r
-              · rfl
-              · refine Fin.cases ?_ (fun r => ?_) r
-                · rfl
-                · rfl
-            simpa only [hinputA, hinputB] using
-              hId (basis a) (basis b) (fun r => basis (slots r))
-      _ = -∑ r : Fin q, ∑ d : Fin n,
-          A (fun p => basis (Function.update slots r d p)) *
-            Rm04 (vec4 (I := I) (basis a) (basis b) (basis (slots r)) (basis d)) :=
-        curvatureAction0SAt_orthoBasis_eq_sum
-          (I := I) g Rm13 Rm04 hLower basis horth A a b slots
-      _ = ∑ r : Fin q, ∑ d : Fin n,
-          Rm04 (vec4 (I := I) (basis a) (basis b) (basis d) (basis (slots r))) *
-            A (fun p => basis (Function.update slots r d p)) := by
-        rw [← Finset.sum_neg_distrib]
-        refine Finset.sum_congr rfl fun r _ => ?_
-        rw [← Finset.sum_neg_distrib]
-        refine Finset.sum_congr rfl fun d _ => ?_
-        rw [hSkewLast a b (slots r) d]
-        ring
-      _ = (1 / 2 : Real) * ∑ c : Fin n, ∑ d : Fin n,
-          Rm04 (vec4 (I := I) (basis a) (basis b) (basis d) (basis c)) *
-            covariantTensorSkewAction
-              (fun slots => A (fun r => basis (slots r))) c d slots := by
-        symm
-        exact half_curvature_skew_action_eq_slots
-          (fun i j k l =>
-            Rm04 (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)))
-          (fun indices => A (fun r => basis (indices r))) hSkewLast a b slots
-
-theorem tensorGradientRicciIdentityComponents_of_orthonormalBasis
-    {n q : Nat} {x : M}
-    (g : SmoothRiemannianMetric I M)
-    (Rm13 : Tensor13Section (I := I) (M := M))
-    (Rm04 : Tensor04At (I := I) (M := M) x)
-    (hLower : Rm04LowersRm13At (I := I) g x (Rm13 x) Rm04)
-    (basis : Module.Basis (Fin n) Real (TangentSpace I x))
-    (horth : forall i j,
-      g.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
-    (DA : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (q + 1) x)
-    (D3A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (q + 3) x)
-    (hId : Tensor0SRicciIdentityAt (I := I) Rm13 DA D3A)
-    (hSkewLast : forall a b c d,
-      Rm04 (vec4 (I := I) (basis a) (basis b) (basis c) (basis d)) =
-        -Rm04 (vec4 (I := I) (basis a) (basis b) (basis d) (basis c))) :
-    tensorGradientRicciIdentityComponents
-      (fun a b c d =>
-        Rm04 (vec4 (I := I) (basis a) (basis b) (basis c) (basis d)))
-      (fun e slots => DA (Fin.cons (basis e) (fun r => basis (slots r))))
-      (fun e f d slots =>
-        D3A (Fin.cons (basis e)
-          (Fin.cons (basis f) (Fin.cons (basis d) (fun r => basis (slots r)))))) := by
-  have hcomm :=
-    covariantTensorSecondDerivativeCommutatorComponents_of_orthonormalBasis
-      (I := I) g Rm13 Rm04 hLower basis horth DA D3A hId hSkewLast
-  intro e a slots
-  have hslots :
-      (fun r : Fin (q + 1) =>
-        basis ((Fin.cons e slots : Fin (q + 1) -> Fin n) r)) =
-        Fin.cons (basis e) (fun r => basis (slots r)) := by
-    funext r
-    refine Fin.cases ?_ (fun r => ?_) r
-    · rfl
-    · rfl
-  have hDA :
-      prependCovariantDerivativeComponents
-          (fun d slots => DA (Fin.cons (basis d) (fun r => basis (slots r)))) =
-        fun slots : Fin (q + 1) -> Fin n => DA (fun r => basis (slots r)) := by
-    funext b
-    rw [prependCovariantDerivativeComponents]
-    congr 1
-    funext r
-    refine Fin.cases ?_ (fun r => ?_) r
-    · rfl
-    · rfl
-  rw [hDA]
-  simpa only [hslots] using hcomm e a (Fin.cons e slots)
 
 noncomputable def metricNabla3RicField
     [T2Space M]
@@ -6369,13 +6245,13 @@ private theorem basisInvMetric_hasDerivWithinAt_of_solution
         ContinuousLinearMap.id Real (Idx -> Real) := by
     ext v a
     simpa [G, metric, mul_apply_eq_comp] using
-      metric_mul_inverse_apply (metric s) (gInv s) (fun p q => (hinv s p q).2) v a
+      Matrix.mul_right_inverse_vec_apply (metric s) (gInv s) (fun p q => (hinv s p q).2) v a
   have hInvG (s : Real) :
       matrixCLM (Idx := Idx) (gInv s) * G s =
         ContinuousLinearMap.id Real (Idx -> Real) := by
     ext v a
     simpa [G, metric, mul_apply_eq_comp] using
-      inverse_mul_metric_apply (metric s) (gInv s) (fun p q => (hinv s p q).1) v a
+      Matrix.left_inverse_mul_vec_apply (metric s) (gInv s) (fun p q => (hinv s p q).1) v a
   have hGinvertible (s : Real) : (G s).IsInvertible :=
     ContinuousLinearMap.IsInvertible.of_inverse (hGInv s) (hInvG s)
   have hInverse (s : Real) :
@@ -6409,7 +6285,7 @@ private theorem basisInvMetric_hasDerivWithinAt_of_solution
         (fun s : Real => ContinuousLinearMap.inverse (G s))
         dInv D.carrier (t : Real) := by
     have hF :=
-      (hasFDerivAt_clmInv (G (t : Real)) (hGinvertible (t : Real))).comp_hasFDerivWithinAt
+      (DifferentialGeometry.Analysis.continuousLinearMap_hasFDerivAt_inverse (G (t : Real)) (hGinvertible (t : Real))).comp_hasFDerivWithinAt
         (t : Real) hG.hasFDerivWithinAt
     have hderiv := hF.hasDerivWithinAt
     rw [show (ContinuousLinearMap.inverse ∘ G) =
@@ -6432,9 +6308,9 @@ private theorem basisInvMetric_hasDerivWithinAt_of_solution
       gInv, ric] using hentry
   · intro s _hs
     rw [hInverse s]
-    simp [gInv, sum_mul_pi_single]
+    simp [gInv, Finset.sum_mul_pi_single]
   · rw [hInverse (t : Real)]
-    simp [gInv, sum_mul_pi_single]
+    simp [gInv, Finset.sum_mul_pi_single]
 
 noncomputable def oneTimeUhlenbeckVector
     [T2Space M]

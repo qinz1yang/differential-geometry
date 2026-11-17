@@ -143,12 +143,50 @@ theorem metricCompatible {D : DifferentialGeometry.Geometry.Curvature.RealTimeIn
   exact DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
     (I := I) (S.base.metric (t : Real))
 
+
 def family {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) :
     DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn (I := I) (M := M) D where
   metric := S.base.metric
   connection := S.base.connection
   metricCompatible := S.metricCompatible
+
+
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
+theorem exists_orthonormal_basis_at
+    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x₀ : M) :
+    ∃ (n : ℕ) (frame : Fin n → (x : M) → TangentSpace I x)
+      (basis : Module.Basis (Fin n) Real (TangentSpace I x₀)),
+      (∀ i : Fin n, frame i x₀ = basis i) ∧
+      (∀ i j : Fin n,
+        (S.family.metric t).inner x₀ (basis i) (basis j) =
+          if i = j then (1 : Real) else 0) := by
+  classical
+  set g := S.family.metric t with hg_def
+  let cd : InnerProductSpace.Core Real (TangentSpace I x₀) := g.toRiemannianMetric.toCore x₀
+  have hc : ContinuousAt (fun v : TangentSpace I x₀ => cd.inner v v) 0 :=
+    g.toRiemannianMetric.continuousAt x₀
+  have hbnd : Bornology.IsVonNBounded Real {v : TangentSpace I x₀ |
+      RCLike.re (cd.inner v v) < 1} :=
+    g.toRiemannianMetric.isVonNBounded x₀
+  let nag : NormedAddCommGroup (TangentSpace I x₀) :=
+    cd.toNormedAddCommGroupOfTopology hc hbnd
+  let ips : InnerProductSpace Real (TangentSpace I x₀) :=
+    InnerProductSpace.ofCoreOfTopology cd hc hbnd
+  set n : ℕ := Module.finrank Real (TangentSpace I x₀) with hn_def
+  set e : OrthonormalBasis (Fin n) Real (TangentSpace I x₀) :=
+    stdOrthonormalBasis Real (TangentSpace I x₀) with he_def
+  have hinner_eq : ∀ u v : TangentSpace I x₀, (inner Real u v : Real) = g.inner x₀ u v :=
+    fun u v => rfl
+  refine ⟨n, fun i _x => e i, e.toBasis, ?_, ?_⟩
+  · intro i; rw [OrthonormalBasis.coe_toBasis]
+  · intro i j
+    have horth : Orthonormal Real (fun i : Fin n => e i) := e.orthonormal
+    have hite := (orthonormal_iff_ite (𝕜 := Real) (E := TangentSpace I x₀)).mp horth i j
+    change (g.inner x₀) (e i) (e j) = if i = j then (1 : Real) else 0
+    rw [← hinner_eq (e i) (e j)]
+    simpa using hite
 
 def ricci {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) :
@@ -316,5 +354,16 @@ def ricciReact
   fun t x =>
     -inner0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x)
       (ricciPair04 (I := I) (S.ricciAt t x))
+
+
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
+theorem solution_isMetricCompatible
+    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    (S : SolutionOn (I := I) (M := M) D) (t : Real) :
+    DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I)
+      (S.family.connection t) (S.base.metric t) := by
+  simpa [SolutionFamily.connection, metricCov] using
+    DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
+      (I := I) (S.base.metric t)
 
 end DifferentialGeometry.RicciFlow

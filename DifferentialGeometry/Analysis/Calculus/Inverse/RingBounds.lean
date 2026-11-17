@@ -160,5 +160,20 @@ theorem norm_iteratedFDeriv_inverse_comp_le
       Units.isOpen.uniqueDiffOn hs_open.uniqueDiffOn hmaps hxs hC hD'
   rwa [iteratedFDerivWithin_of_isOpen m hs_open hxs] at hcomp
 
+
+variable {Idx : Type*} [Fintype Idx]
+
+theorem continuousLinearMap_hasFDerivAt_inverse
+    (A : (Idx -> Real) →L[Real] (Idx -> Real))
+    (hA : A.IsInvertible) :
+    HasFDerivAt ContinuousLinearMap.inverse
+      (-(ContinuousLinearMap.mulLeftRight Real
+          ((Idx -> Real) →L[Real] (Idx -> Real)) A.inverse A.inverse))
+      A := by
+  rcases hA with ⟨e, rfl⟩
+  rw [← ContinuousLinearMap.ringInverse_eq_inverse]
+  simpa [ContinuousLinearMap.inverse_equiv, ContinuousLinearEquiv.toUnit] using
+    (hasFDerivAt_ringInverse (ContinuousLinearEquiv.toUnit e))
+
 end Analysis
 end DifferentialGeometry
