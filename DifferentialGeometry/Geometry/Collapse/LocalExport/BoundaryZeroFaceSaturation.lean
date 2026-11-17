@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCuspFrontier
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCoreSaturation
+public import DifferentialGeometry.Topology.Connected.Frontier
 
 @[expose] public section
 
@@ -41,7 +42,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 theorem isPreconnected_circleFibre (WF : WholeFiberSpec C Bs) {y : _}
     (hy : y ∈ Bs.base 0) : IsPreconnected (Bs.fibre 0 y) := by
   obtain ⟨e⟩ := WF.circle_fibre y hy
-  exact isPreconnected_of_homeomorph e
+  exact DifferentialGeometry.Topology.isPreconnected_of_homeomorph e
 
 theorem isPreconnected_fibre (WF : WholeFiberSpec C Bs) {st : Fin 3}
     (hst : st ≠ 1) {y : _} (hy : y ∈ Bs.base st) : IsPreconnected (Bs.fibre st y) := by
@@ -94,14 +95,14 @@ theorem face_saturated {Bs : Bases C.toChain}
   have hA : (⋃ j, P j) = (⋃ k, C.toChain.actualZeroDomain k) ∪ C.toChain.cuspCores :=
     Set.iUnion_sum
   have hfr : frontier ((⋃ k, C.toChain.actualZeroDomain k) ∪ C.toChain.cuspCores) ⊆
-      ⋃ j, frontier (P j) := hA ▸ frontier_iUnion_subset_of_finite P
+      ⋃ j, frontier (P j) := hA ▸ DifferentialGeometry.Topology.frontier_iUnion_subset_of_finite P
   have hFA : Disjoint (⋃ j, frontier (P j))
       (interior ((⋃ k, C.toChain.actualZeroDomain k) ∪ C.toChain.cuspCores)) :=
-    hA ▸ disjoint_iUnion_frontier_interior P hcl hdisj
+    hA ▸ DifferentialGeometry.Topology.disjoint_iUnion_frontier_interior P hcl hdisj
   intro st hst p hp q hq hpq hpA hqI
   have hy : C.toChain.stageMap st p ∈ Bs.base st := Bs.image_eq st ▸ mem_image_of_mem _ hp
   have hZ := isPreconnected_fibre WF hst hy
-  refine hpA (mem_interior_of_isPreconnected hZ hfr hFA ?_ ⟨hp, rfl⟩ ⟨hq, hpq⟩ hqI)
+  refine hpA (DifferentialGeometry.Topology.mem_interior_of_isPreconnected hZ hfr hFA ?_ ⟨hp, rfl⟩ ⟨hq, hpq⟩ hqI)
   rintro ⟨r, ⟨hrX, hr⟩, hrF⟩ x ⟨hxX, hx⟩
   have hxr : C.toChain.stageMap st x = C.toChain.stageMap st r := hx.trans hr.symm
   obtain ⟨j, hj⟩ := mem_iUnion.mp hrF

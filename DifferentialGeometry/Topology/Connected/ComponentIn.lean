@@ -155,3 +155,46 @@ theorem ContinuousOn.mem_closure_connectedComponentIn_inter
     exact ⟨le_rfl, hab.le⟩
   exact ((hγ a ⟨le_rfl, hab.le⟩).mono Ioo_subset_Icc_self).mem_closure ha
     (fun t ht => ⟨hsub (mem_image_of_mem γ ⟨ht.1, ht.2.le⟩), hW ht⟩)
+
+namespace DifferentialGeometry.Topology
+
+variable {X : Type*} [TopologicalSpace X]
+
+theorem eq_connectedComponentIn_of_closed_split {H Q F : Set X} (hHc : IsClosed H)
+    (hQc : IsClosed Q) (hHQ : Disjoint H Q) (hH : IsPreconnected H) (hHF : H ⊆ F)
+    (hF : F ⊆ H ∪ Q) {p : X} (hp : p ∈ H) : H = connectedComponentIn F p := by
+  refine Subset.antisymm (hH.subset_connectedComponentIn hp hHF) ?_
+  have hpc : IsPreconnected (connectedComponentIn F p) := isPreconnected_connectedComponentIn
+  have hpF : p ∈ connectedComponentIn F p := mem_connectedComponentIn (hHF hp)
+  have hsub : connectedComponentIn F p ⊆ F := connectedComponentIn_subset F p
+  rcases isPreconnected_iff_subset_of_disjoint_closed.mp hpc H Q hHc hQc (hsub.trans hF)
+    (by rw [hHQ.inter_eq, inter_empty]) with h | h
+  · exact h
+  · exact absurd (h hpF) (Set.disjoint_left.mp hHQ hp)
+
+theorem connectedComponentIn_eq_of_closed_pair {Y : Type*} [TopologicalSpace Y]
+    {A U V : Set Y} (hA : A = U ∪ V) (hUc : IsClosed U) (hVc : IsClosed V) (hd : Disjoint U V)
+    (hU : IsConnected U) {x : Y} (hx : x ∈ U) : connectedComponentIn A x = U := by
+  refine Subset.antisymm ?_
+    (hU.isPreconnected.subset_connectedComponentIn hx (hA ▸ subset_union_left))
+  have hxA : x ∈ A := hA ▸ Or.inl hx
+  have hC := isPreconnected_connectedComponentIn (F := A) (x := x)
+  have hsub : connectedComponentIn A x ⊆ U ∪ V := hA ▸ connectedComponentIn_subset A x
+  have hdisj : connectedComponentIn A x ∩ (U ∩ V) = ∅ := by
+    rw [Set.disjoint_iff_inter_eq_empty.mp hd]
+    simp
+  rcases (isPreconnected_iff_subset_of_disjoint_closed.mp hC) U V hUc hVc hsub hdisj with h | h
+  · exact h
+  · exact absurd (h (mem_connectedComponentIn hxA)) (Set.disjoint_left.mp hd hx)
+
+theorem isPreconnected_of_homeomorph {Y : Type*} [TopologicalSpace Y] [PreconnectedSpace Y]
+    {s : Set X} (e : s ≃ₜ Y) : IsPreconnected s := by
+  have h := isPreconnected_range (f := fun y : Y => ((e.symm y : s) : X))
+    (continuous_subtype_val.comp e.symm.continuous)
+  have hr : range (fun y : Y => ((e.symm y : s) : X)) = s := by
+    ext x
+    refine ⟨fun ⟨y, hy⟩ => hy ▸ (e.symm y).2, fun hx => ⟨e ⟨x, hx⟩, ?_⟩⟩
+    simp
+  rwa [hr] at h
+
+end DifferentialGeometry.Topology

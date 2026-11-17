@@ -275,3 +275,29 @@ theorem connectedComponentIn_interior_union_eq_of_incident_components
         (interior_subset_connectedComponentIn_interior_union_of_incident_component hB hb hz)).symm
 
 end DifferentialGeometry.Topology
+
+namespace DifferentialGeometry.Topology
+
+open Function
+
+variable {X : Type*} [TopologicalSpace X]
+
+theorem interior_iUnion_of_disjoint_closed {ι : Type*} [Finite ι] {P : ι → Set X}
+    (hc : ∀ i, IsClosed (P i)) (hd : Pairwise (Disjoint on P)) :
+    interior (⋃ i, P i) = ⋃ i, interior (P i) := by
+  refine Subset.antisymm (fun x hx => ?_) (iUnion_subset fun i => interior_mono
+    (subset_iUnion P i))
+  obtain ⟨i, hi⟩ := mem_iUnion.mp (interior_subset hx)
+  have hopen : IsOpen (interior (⋃ j, P j) ∩ ⋂ j : {j // j ≠ i}, (P j)ᶜ) :=
+    isOpen_interior.inter (isOpen_iInter_of_finite fun j => (hc j).isOpen_compl)
+  have hxN : x ∈ interior (⋃ j, P j) ∩ ⋂ j : {j // j ≠ i}, (P j)ᶜ :=
+    ⟨hx, mem_iInter.mpr fun j hxj => Set.disjoint_left.mp (hd j.2.symm) hi hxj⟩
+  have hsub : interior (⋃ j, P j) ∩ ⋂ j : {j // j ≠ i}, (P j)ᶜ ⊆ P i := by
+    rintro y ⟨hy, hy'⟩
+    obtain ⟨j, hj⟩ := mem_iUnion.mp (interior_subset hy)
+    by_cases hji : j = i
+    · exact hji ▸ hj
+    · exact absurd hj (mem_iInter.mp hy' ⟨j, hji⟩)
+  exact mem_iUnion.mpr ⟨i, mem_interior.mpr ⟨_, hsub, hopen, hxN⟩⟩
+
+end DifferentialGeometry.Topology

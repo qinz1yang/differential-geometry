@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCor
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainDefiningFunctionExistence
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.FoundationBoundaryCollarBlock
 public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupersetOfExteriorCompression
+public import DifferentialGeometry.Topology.Connected.Frontier
 
 @[expose] public section
 
@@ -58,7 +59,7 @@ theorem isPreconnected_slim_fibre (WF : BoundarySmoothWholeFiberSpec C Bs) {y : 
 theorem isPreconnected_circle_fibre (WF : BoundarySmoothWholeFiberSpec C Bs) {y : _}
     (hy : y ∈ Bs.base 0) : IsPreconnected (Bs.fibre 0 y) := by
   obtain ⟨e⟩ := WF.circle_fibre y hy
-  exact isPreconnected_of_homeomorph e
+  exact DifferentialGeometry.Topology.isPreconnected_of_homeomorph e
 
 theorem isPreconnected_fibre_of_sourceBufferedFive (WF : BoundarySmoothWholeFiberSpec C Bs) {st : Fin 3}
     (hst : st ≠ 1) {y : _} (hy : y ∈ Bs.base st) : IsPreconnected (Bs.fibre st y) := by
@@ -111,10 +112,10 @@ theorem saturated_frontier_fibre_subset {Bs : Bases C.toChain}
   have hA : (⋃ j, P j) = (⋃ k, C.toChain.actualZeroDomain k) ∪ C.toChain.cuspCores :=
     Set.iUnion_sum
   have hfr : frontier ((⋃ k, C.toChain.actualZeroDomain k) ∪ C.toChain.cuspCores) ⊆
-      ⋃ j, frontier (P j) := hA ▸ frontier_iUnion_subset_of_finite P
+      ⋃ j, frontier (P j) := hA ▸ DifferentialGeometry.Topology.frontier_iUnion_subset_of_finite P
   have hFA : Disjoint (⋃ j, frontier (P j))
       (interior ((⋃ k, C.toChain.actualZeroDomain k) ∪ C.toChain.cuspCores)) :=
-    hA ▸ disjoint_iUnion_frontier_interior P hcl hdisj
+    hA ▸ DifferentialGeometry.Topology.disjoint_iUnion_frontier_interior P hcl hdisj
   intro st hst p hp q hq hpq hpA hqI
   have hy : C.toChain.stageMap st p ∈ Bs.base st := Bs.image_eq st ▸ mem_image_of_mem _ hp
   have hZ := isPreconnected_fibre_of_sourceBufferedFive WF hst hy

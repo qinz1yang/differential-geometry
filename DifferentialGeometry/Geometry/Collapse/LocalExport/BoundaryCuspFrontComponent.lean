@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCuspFrontier
+public import DifferentialGeometry.Topology.Connected.ComponentIn
 
 @[expose] public section
 
@@ -20,18 +21,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 section Generic
 
 variable {X : Type*} [TopologicalSpace X]
-
-theorem eq_connectedComponentIn_of_closed_split {H Q F : Set X} (hHc : IsClosed H)
-    (hQc : IsClosed Q) (hHQ : Disjoint H Q) (hH : IsPreconnected H) (hHF : H ⊆ F)
-    (hF : F ⊆ H ∪ Q) {p : X} (hp : p ∈ H) : H = connectedComponentIn F p := by
-  refine Subset.antisymm (hH.subset_connectedComponentIn hp hHF) ?_
-  have hpc : IsPreconnected (connectedComponentIn F p) := isPreconnected_connectedComponentIn
-  have hpF : p ∈ connectedComponentIn F p := mem_connectedComponentIn (hHF hp)
-  have hsub : connectedComponentIn F p ⊆ F := connectedComponentIn_subset F p
-  rcases isPreconnected_iff_subset_of_disjoint_closed.mp hpc H Q hHc hQc (hsub.trans hF)
-    (by rw [hHQ.inter_eq, inter_empty]) with h | h
-  · exact h
-  · exact absurd (h hpF) (Set.disjoint_left.mp hHQ hp)
 
 theorem isClosed_sdiff_relInterior {M : Set X} (hM : IsClosed M) (A : Set X) :
     IsClosed (M \ relInterior M A) := by
@@ -217,7 +206,7 @@ theorem cuspFront_component_frontier_M₂ {Bs : Bases C.toChain}
   obtain ⟨Q, hQc, hHQ, hSQ, hHF, hF⟩ := C.cuspFront_split Z hrd hrd4 hrdc hprem hθ hK i hi
   obtain ⟨hcl, -⟩ := C.faceFront_closed_disjoint Z.toBoundaryZeroDefining hrd hrd4 hrdc
     hprem hθ
-  exact ⟨hHF, hHQ.mono_right hSQ, eq_connectedComponentIn_of_closed_split (hcl (Sum.inr i)) hQc
+  exact ⟨hHF, hHQ.mono_right hSQ, DifferentialGeometry.Topology.eq_connectedComponentIn_of_closed_split (hcl (Sum.inr i)) hQc
     hHQ (C.isPreconnected_cuspFront hrd hrd4 hrdc hprem hθ i) hHF hF hp⟩
 
 theorem cuspFront_component_frontier_remainder {Bs : Bases C.toChain}
@@ -248,7 +237,7 @@ theorem cuspFront_component_frontier_remainder {Bs : Bases C.toChain}
       · exact Or.inl h
       · exact Or.inr (Or.inl h)
     · exact Or.inr (Or.inr hx2)
-  exact ⟨hHR hp, eq_connectedComponentIn_of_closed_split (hcl (Sum.inr i)) (hQc.union hPe)
+  exact ⟨hHR hp, DifferentialGeometry.Topology.eq_connectedComponentIn_of_closed_split (hcl (Sum.inr i)) (hQc.union hPe)
     (hHQ.union_right hdisk) (C.isPreconnected_cuspFront hrd hrd4 hrdc hprem hθ i) hHFR hFR hp,
     hdisk⟩
 

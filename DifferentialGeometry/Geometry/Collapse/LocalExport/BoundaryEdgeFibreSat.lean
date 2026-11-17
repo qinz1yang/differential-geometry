@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHorizon
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFibreCollarCertificate
 public import DifferentialGeometry.Topology.FiberBundle.ProductChart
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainBasesSplit
+public import DifferentialGeometry.Topology.Attachment.ClosedCell
+public import DifferentialGeometry.Topology.Connected.Frontier
 
 @[expose] public section
 
@@ -48,8 +50,8 @@ theorem isPreconnected_edgeFibre {Bs : Bases C.toChain}
     {y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)} (hy : y ∈ Bs.base 1) :
     IsPreconnected (Bs.fibre 1 y) := by
   obtain ⟨ed, -⟩ := WF.edge_fibre y hy
-  have := closedCell_preconnectedSpace 2
-  exact isPreconnected_of_homeomorph ed
+  have := DifferentialGeometry.Topology.ClosedCell.preconnectedSpace 2
+  exact DifferentialGeometry.Topology.isPreconnected_of_homeomorph ed
 
 theorem stageMap_two_eq_of_one {p q : W.Carrier}
     (h : C.toChain.stageMap 1 q = C.toChain.stageMap 1 p) :
@@ -107,14 +109,14 @@ theorem face_saturated_edge {Bs : Bases C.toChain}
   have hA : (⋃ j, P j) = (⋃ k, C.toChain.actualZeroDomain k) ∪ C.toChain.cuspCores :=
     Set.iUnion_sum
   have hfr : frontier ((⋃ k, C.toChain.actualZeroDomain k) ∪ C.toChain.cuspCores) ⊆
-      ⋃ j, frontier (P j) := hA ▸ frontier_iUnion_subset_of_finite P
+      ⋃ j, frontier (P j) := hA ▸ DifferentialGeometry.Topology.frontier_iUnion_subset_of_finite P
   have hFA : Disjoint (⋃ j, frontier (P j))
       (interior ((⋃ k, C.toChain.actualZeroDomain k) ∪ C.toChain.cuspCores)) :=
-    hA ▸ disjoint_iUnion_frontier_interior P hcl hdisj
+    hA ▸ DifferentialGeometry.Topology.disjoint_iUnion_frontier_interior P hcl hdisj
   intro p hp q hq hpq hpA hqI
   have hy : C.toChain.stageMap 1 p ∈ Bs.base 1 := Bs.image_eq 1 ▸ mem_image_of_mem _ hp
   have hZ := C.isPreconnected_edgeFibre WF hy
-  refine hpA (mem_interior_of_isPreconnected hZ hfr hFA ?_ ⟨hp, rfl⟩ ⟨hq, hpq⟩ hqI)
+  refine hpA (DifferentialGeometry.Topology.mem_interior_of_isPreconnected hZ hfr hFA ?_ ⟨hp, rfl⟩ ⟨hq, hpq⟩ hqI)
   rintro ⟨r, ⟨hrX, hr⟩, hrF⟩ x ⟨hxX, hx⟩
   have hxr : C.toChain.stageMap 1 x = C.toChain.stageMap 1 r := hx.trans hr.symm
   obtain ⟨j, hj⟩ := mem_iUnion.mp hrF

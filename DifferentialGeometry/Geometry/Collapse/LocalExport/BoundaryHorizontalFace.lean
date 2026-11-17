@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFrontComponent
+public import DifferentialGeometry.Topology.Attachment.ClosedCell
 
 @[expose] public section
 
@@ -16,12 +17,6 @@ open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold Differenti
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
-
-theorem closedCell_preconnectedSpace (n : ℕ) : PreconnectedSpace (ClosedCell n) := by
-  have hconv : Convex ℝ ({x : EuclideanSpace ℝ (Fin n) | ‖x‖ ≤ 1} : Set _) := by
-    simpa only [Metric.closedBall, dist_zero_right] using
-      (convex_closedBall (0 : EuclideanSpace ℝ (Fin n)) (1 : ℝ))
-  exact Subtype.preconnectedSpace hconv.isPreconnected
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -118,7 +113,7 @@ theorem isPreconnected_edgeFibre (WF : WholeFiberSpec C Bs)
     {y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)} (hy : y ∈ Bs.base 1) :
     IsPreconnected (Bs.fibre 1 y) := by
   obtain ⟨ed, -⟩ := WF.edge_fibre y hy
-  have := closedCell_preconnectedSpace 2
+  have := DifferentialGeometry.Topology.ClosedCell.preconnectedSpace 2
   have hrange : Bs.fibre 1 y = range (fun z : ClosedCell 2 => ((ed.symm z : Bs.fibre 1 y) :
       W.Carrier)) := by
     ext q

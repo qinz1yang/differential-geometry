@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.Injectivity
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
+public import DifferentialGeometry.Topology.Connected.ComponentIn
 
 @[expose] public section
 
@@ -67,22 +68,6 @@ def pieceOfProduct (hX : IsCompact X)
     smooth := hval
     mfderiv_bijective := mfderiv_val_bijective_of_product D hemb
     injective := Subtype.val_injective }
-
-omit [ChartedSpace (EuclideanHalfSpace 3) X] [IsManifold (𝓡∂ 3) ∞ X] in
-theorem connectedComponentIn_eq_of_closed_pair {Y : Type*} [TopologicalSpace Y]
-    {A U V : Set Y} (hA : A = U ∪ V) (hUc : IsClosed U) (hVc : IsClosed V) (hd : Disjoint U V)
-    (hU : IsConnected U) {x : Y} (hx : x ∈ U) : connectedComponentIn A x = U := by
-  refine Subset.antisymm ?_
-    (hU.isPreconnected.subset_connectedComponentIn hx (hA ▸ subset_union_left))
-  have hxA : x ∈ A := hA ▸ Or.inl hx
-  have hC := isPreconnected_connectedComponentIn (F := A) (x := x)
-  have hsub : connectedComponentIn A x ⊆ U ∪ V := hA ▸ connectedComponentIn_subset A x
-  have hdisj : connectedComponentIn A x ∩ (U ∩ V) = ∅ := by
-    rw [Set.disjoint_iff_inter_eq_empty.mp hd]
-    simp
-  rcases (isPreconnected_iff_subset_of_disjoint_closed.mp hC) U V hUc hVc hsub hdisj with h | h
-  · exact h
-  · exact absurd (h (mem_connectedComponentIn hxA)) (Set.disjoint_left.mp hd hx)
 
 omit [IsManifold (𝓡∂ 3) ∞ X] in
 theorem range_end_of_product
@@ -159,9 +144,9 @@ theorem exists_modelFaces_of_product (hX : IsCompact X)
     rw [hbound]
     exact Or.inl ⟨t₀, rfl⟩
   have hcomp1 : ∀ x ∈ B1, connectedComponentIn ((𝓡∂ 3).boundary X) x = B1 := fun x hx =>
-    connectedComponentIn_eq_of_closed_pair hbound hB1c hB0c hdisj hB1 hx
+    DifferentialGeometry.Topology.connectedComponentIn_eq_of_closed_pair hbound hB1c hB0c hdisj hB1 hx
   have hcomp0 : ∀ x ∈ B0, connectedComponentIn ((𝓡∂ 3).boundary X) x = B0 := fun x hx =>
-    connectedComponentIn_eq_of_closed_pair (hbound.trans (Set.union_comm _ _)) hB0c hB1c
+    DifferentialGeometry.Topology.connectedComponentIn_eq_of_closed_pair (hbound.trans (Set.union_comm _ _)) hB0c hB1c
       hdisj.symm hB0 hx
   refine ⟨Component.of hx0, Component.of hx1, hcomp1 _ ⟨t₀, rfl⟩,
     hcomp0 _ ⟨t₀, rfl⟩, ?_⟩

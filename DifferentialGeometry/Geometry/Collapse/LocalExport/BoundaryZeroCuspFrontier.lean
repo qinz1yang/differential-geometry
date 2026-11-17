@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreOnChain
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcsFromIntervals
+public import DifferentialGeometry.Topology.Connected.FiniteClosedCover
+public import DifferentialGeometry.Topology.Connected.Frontier
 
 @[expose] public section
 
@@ -26,72 +28,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] interiorCharted interiorManifold
 
-section Topology
-
-variable {X ι : Type*} [TopologicalSpace X] [Finite ι] {P : ι → Set X}
-
-theorem interior_iUnion_of_disjoint_closed (hc : ∀ i, IsClosed (P i))
-    (hd : Pairwise (Disjoint on P)) : interior (⋃ i, P i) = ⋃ i, interior (P i) := by
-  refine Subset.antisymm (fun x hx => ?_) (iUnion_subset fun i => interior_mono
-    (subset_iUnion P i))
-  obtain ⟨i, hi⟩ := mem_iUnion.mp (interior_subset hx)
-  have hopen : IsOpen (interior (⋃ j, P j) ∩ ⋂ j : {j // j ≠ i}, (P j)ᶜ) :=
-    isOpen_interior.inter (isOpen_iInter_of_finite fun j => (hc j).isOpen_compl)
-  have hxN : x ∈ interior (⋃ j, P j) ∩ ⋂ j : {j // j ≠ i}, (P j)ᶜ :=
-    ⟨hx, mem_iInter.mpr fun j hxj => Set.disjoint_left.mp (hd j.2.symm) hi hxj⟩
-  have hsub : interior (⋃ j, P j) ∩ ⋂ j : {j // j ≠ i}, (P j)ᶜ ⊆ P i := by
-    rintro y ⟨hy, hy'⟩
-    obtain ⟨j, hj⟩ := mem_iUnion.mp (interior_subset hy)
-    by_cases hji : j = i
-    · exact hji ▸ hj
-    · exact absurd hj (mem_iInter.mp hy' ⟨j, hji⟩)
-  exact mem_iUnion.mpr ⟨i, mem_interior.mpr ⟨_, hsub, hopen, hxN⟩⟩
-
-theorem frontier_compl_interior_iUnion {F : ι → Set X} (hc : ∀ i, IsClosed (P i))
-    (hd : Pairwise (Disjoint on P)) (hF : ∀ i, frontier (P i) = F i)
-    (hreg : ∀ i, F i ⊆ closure (interior (P i))) :
-    frontier (interior (⋃ i, P i))ᶜ = ⋃ i, F i := by
-  have hcl : ∀ i, closure (interior (P i)) = P i := fun i =>
-    Subset.antisymm (closure_minimal interior_subset (hc i)) (by
-      intro x hx
-      by_cases hxi : x ∈ interior (P i)
-      · exact subset_closure hxi
-      · exact hreg i (hF i ▸ ((hc i).frontier_eq ▸ ⟨hx, hxi⟩)))
-  rw [frontier_compl, isOpen_interior.frontier_eq, interior_iUnion_of_disjoint_closed hc hd,
-    closure_iUnion_of_finite]
-  simp_rw [hcl]
-  ext x
-  simp only [Set.mem_sdiff, mem_iUnion, not_exists]
-  constructor
-  · rintro ⟨⟨i, hi⟩, hn⟩
-    exact ⟨i, hF i ▸ (hc i).frontier_eq ▸ ⟨hi, hn i⟩⟩
-  · rintro ⟨i, hi⟩
-    rw [← hF i, (hc i).frontier_eq] at hi
-    refine ⟨⟨i, hi.1⟩, fun j hj => ?_⟩
-    by_cases hji : j = i
-    · exact hi.2 (hji ▸ hj)
-    · exact Set.disjoint_left.mp (hd hji) (interior_subset hj) hi.1
-
-theorem subset_piece_of_isPreconnected {F : ι → Set X} (hc : ∀ i, IsClosed (F i))
-    (hd : Pairwise (Disjoint on F)) {s : Set X} (hs : IsPreconnected s) (hsub : s ⊆ ⋃ i, F i)
-    {p : X} (hps : p ∈ s) {i : ι} (hpi : p ∈ F i) : s ⊆ F i := by
-  have hv : IsClosed (⋃ j : {j // j ≠ i}, F j) := isClosed_iUnion_of_finite fun j => hc j
-  have huv : F i ∩ ⋃ j : {j // j ≠ i}, F j = ∅ := by
-    refine eq_empty_iff_forall_notMem.mpr fun x ⟨hx, hx'⟩ => ?_
-    obtain ⟨j, hj⟩ := mem_iUnion.mp hx'
-    exact Set.disjoint_left.mp (hd j.2.symm) hx hj
-  have hcover : s ⊆ F i ∪ ⋃ j : {j // j ≠ i}, F j := by
-    intro x hx
-    obtain ⟨j, hj⟩ := mem_iUnion.mp (hsub hx)
-    by_cases hji : j = i
-    · exact Or.inl (hji ▸ hj)
-    · exact Or.inr (mem_iUnion.mpr ⟨⟨j, hji⟩, hj⟩)
-  rcases isPreconnected_iff_subset_of_disjoint_closed.mp hs _ _ (hc i) hv hcover
-      (by rw [huv, inter_empty]) with h | h
-  · exact h
-  · exact absurd (show p ∈ F i ∩ ⋃ j : {j // j ≠ i}, F j from ⟨hpi, h hps⟩) (by rw [huv]; simp)
-
-end Topology
 
 section Fermat
 
@@ -290,7 +226,7 @@ theorem frontier_M₁_of_defining (Zd : BoundaryZeroDefining C.toChain) {rd : �
     rw [iUnion_sum]
     rfl
   rw [hM, hR]
-  refine frontier_compl_interior_iUnion ?_ ?_ ?_ ?_
+  refine DifferentialGeometry.Topology.frontier_compl_interior_iUnion ?_ ?_ ?_ ?_
   · rintro (k | i)
     · exact (C.isCompact_actualZeroDomain k).isClosed
     · exact (hcomp i).compact_core.isClosed
@@ -373,11 +309,11 @@ theorem zeroFace_fibre_subset {Bs : Bases C.toChain}
     hF.symm.subset (mem_iUnion.mpr ⟨Sum.inl k, hp⟩)
   obtain ⟨hc, hd⟩ := C.faceFront_closed_disjoint Z.toBoundaryZeroDefining hrd hrd4 hrdc
     hprem hθ
-  exact subset_piece_of_isPreconnected
-    (F := Sum.elim C.toChain.actualZeroFace C.toChain.cuspFront)
-    (s := Bs.fibre 2 (C.toChain.stageMap 2 p)) (p := p) (i := Sum.inl k) hc hd
-    (isPreconnected_slimFibre WF (Bs.image_eq 2 ▸ mem_image_of_mem _ hpX))
-    ((fibre_subset_frontier_M₁ WF Z hpF hpX).trans hF.subset) ⟨hpX, rfl⟩ hp
+  exact IsPreconnected.subset_of_subset_iUnion_disjoint_closed
+    (C := Sum.elim C.toChain.actualZeroFace C.toChain.cuspFront)
+    (S := Bs.fibre 2 (C.toChain.stageMap 2 p)) (i := Sum.inl k)
+    (isPreconnected_slimFibre WF (Bs.image_eq 2 ▸ mem_image_of_mem _ hpX)) hc hd
+    ((fibre_subset_frontier_M₁ WF Z hpF hpX).trans hF.subset) ⟨p, ⟨hpX, rfl⟩, hp⟩
 
 theorem cuspFront_fibre_subset {Bs : Bases C.toChain}
     (WF : WholeFiberSpec C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
@@ -391,11 +327,11 @@ theorem cuspFront_fibre_subset {Bs : Bases C.toChain}
     hF.symm.subset (mem_iUnion.mpr ⟨Sum.inr i, hp⟩)
   obtain ⟨hc, hd⟩ := C.faceFront_closed_disjoint Z.toBoundaryZeroDefining hrd hrd4 hrdc
     hprem hθ
-  exact subset_piece_of_isPreconnected
-    (F := Sum.elim C.toChain.actualZeroFace C.toChain.cuspFront)
-    (s := Bs.fibre 2 (C.toChain.stageMap 2 p)) (p := p) (i := Sum.inr i) hc hd
-    (isPreconnected_slimFibre WF (Bs.image_eq 2 ▸ mem_image_of_mem _ hpX))
-    ((fibre_subset_frontier_M₁ WF Z hpF hpX).trans hF.subset) ⟨hpX, rfl⟩ hp
+  exact IsPreconnected.subset_of_subset_iUnion_disjoint_closed
+    (C := Sum.elim C.toChain.actualZeroFace C.toChain.cuspFront)
+    (S := Bs.fibre 2 (C.toChain.stageMap 2 p)) (i := Sum.inr i)
+    (isPreconnected_slimFibre WF (Bs.image_eq 2 ▸ mem_image_of_mem _ hpX)) hc hd
+    ((fibre_subset_frontier_M₁ WF Z hpF hpX).trans hF.subset) ⟨p, ⟨hpX, rfl⟩, hp⟩
 
 end BoundaryStageChainWithBounds
 

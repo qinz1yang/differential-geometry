@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialBoundedCurvatureAtDistance
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalToGlobal
+public import DifferentialGeometry.Geometry.Metric.Convergence.Path
 
 @[expose] public section
 
@@ -50,75 +51,9 @@ theorem ray_continuousOn {LM : Type u} [TopologicalSpace LM] [ChartedSpace Three
   have hc : Continuous (fun t : Ico (0 : ℝ) ρ => γ t) := hiso.continuous
   exact continuousOn_iff_continuous_domRestrict.mpr hc
 
-theorem preconnected_meets_frontier {X : Type*} [TopologicalSpace X] {S C : Set X}
-    (hS : IsPreconnected S) {a b : X} (haS : a ∈ S) (hbS : b ∈ S) (ha : a ∈ interior C)
-    (hb : b ∉ closure C) : ∃ x ∈ S, x ∈ frontier C := by
-  by_contra h
-  push Not at h
-  have hsub : S ⊆ interior C ∪ (closure C)ᶜ := fun x hx => by
-    by_cases hxi : x ∈ interior C
-    · exact Or.inl hxi
-    · exact Or.inr fun hxc => h x hx ⟨hxc, hxi⟩
-  obtain ⟨x, -, hx1, hx2⟩ := hS _ _ isOpen_interior isClosed_closure.isOpen_compl hsub
-    ⟨a, haS, ha⟩ ⟨b, hbS, hb⟩
-  exact hx2 (interior_subset.trans subset_closure hx1)
-
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
-theorem edist_sep {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-    [IsManifold ThreeModel ∞ N] (g : SmoothRiemannianMetric ThreeModel N) {C : Set N} {y p : N}
-    (hy : y ∉ closure C) (hp : p ∈ interior C) {r : ℝ≥0∞}
-    (hr : riemannianEDistOf g y p < r) :
-    ∃ a ∈ frontier C, riemannianEDistOf g y a + riemannianEDistOf g a p < r := by
-  let _ : RiemannianBundle (TangentSpace Manifold.ThreeSpaceModel : N → Type _) := ⟨g.toRiemannianMetric⟩
-  obtain ⟨c, hc0, hc1, hcs, hlen⟩ := Manifold.exists_lt_of_riemannianEDist_lt (I := Manifold.ThreeSpaceModel) hr
-  have hpre : IsPreconnected (c '' Icc (0 : ℝ) 1) :=
-    isPreconnected_Icc.image _ hcs.continuousOn
-  obtain ⟨-, ⟨τ, hτ, rfl⟩, hτf⟩ := preconnected_meets_frontier hpre
-    ⟨1, ⟨zero_le_one, le_rfl⟩, rfl⟩ ⟨0, ⟨le_rfl, zero_le_one⟩, rfl⟩ (by rw [hc1]; exact hp)
-    (by rw [hc0]; exact hy)
-  refine ⟨c τ, hτf, ?_⟩
-  have h1 : riemannianEDistOf g y (c τ) ≤ Manifold.pathELength Manifold.ThreeSpaceModel c 0 τ :=
-    Manifold.riemannianEDist_le_pathELength (hcs.mono (Icc_subset_Icc le_rfl hτ.2)) hc0 rfl hτ.1
-  have h2 : riemannianEDistOf g (c τ) p ≤ Manifold.pathELength Manifold.ThreeSpaceModel c τ 1 :=
-    Manifold.riemannianEDist_le_pathELength (hcs.mono (Icc_subset_Icc hτ.1 le_rfl)) rfl hc1 hτ.2
-  calc riemannianEDistOf g y (c τ) + riemannianEDistOf g (c τ) p
-      ≤ Manifold.pathELength Manifold.ThreeSpaceModel c 0 τ + Manifold.pathELength Manifold.ThreeSpaceModel c τ 1 := add_le_add h1 h2
-    _ = Manifold.pathELength Manifold.ThreeSpaceModel c 0 1 := Manifold.pathELength_add hτ.1 hτ.2
-    _ < r := hlen
-
 variable {N : ℕ → Type u} [∀ k, TopologicalSpace (N k)] [∀ k, ChartedSpace ThreeSpace (N k)]
   [∀ k, IsManifold ThreeModel ∞ (N k)]
   {LM : Type u} [TopologicalSpace LM] [ChartedSpace ThreeSpace LM] [IsManifold ThreeModel ∞ LM]
-
-theorem path_data (g : ∀ k, SmoothRiemannianMetric ThreeModel (N k)) (y : ∀ k, N k)
-    (hy : Tendsto (fun k => metricScalarAt (g k) (y k)) atTop atTop)
-    (gL : SmoothRiemannianMetric ThreeModel LM) (x₀ : LM) (φ : ∀ k, LM → N k)
-    (src : ℕ → Set LM) (hsrc : ∀ K : Set LM, IsCompact K → ∀ᶠ k in atTop, K ⊆ src k)
-    (hφ : ∀ k, ContinuousOn (φ k) (src k))
-    (hconv : ∀ K : Set LM, IsCompact K → ∀ e : ℝ, 0 < e → ∀ᶠ k in atTop, ∀ x ∈ K,
-      |metricScalarAt (g k) (φ k x) / metricScalarAt (g k) (y k) - metricScalarAt gL x| < e ∧
-      |Real.sqrt (metricScalarAt (g k) (y k)) *
-          (riemannianEDistOf (g k) (y k) (φ k x)).toReal -
-        (riemannianEDistOf gL x₀ x).toReal| < e)
-    {γ : ℝ → LM} {t' : ℝ} (hx₀ : γ 0 = x₀) (hγc : ContinuousOn γ (Icc (0 : ℝ) t'))
-    (hγd : ∀ s ∈ Icc (0 : ℝ) t', ∀ s' ∈ Icc (0 : ℝ) t',
-      riemannianEDistOf gL (γ s) (γ s') = ENNReal.ofReal |s - s'|)
-    {e : ℝ} (he : 0 < e) :
-    ∀ᶠ k in atTop, 0 < metricScalarAt (g k) (y k) ∧
-      ContinuousOn (fun s => φ k (γ s)) (Icc (0 : ℝ) t') ∧
-      (∀ s ∈ Icc (0 : ℝ) t', |metricScalarAt (g k) (φ k (γ s)) / metricScalarAt (g k) (y k) -
-        metricScalarAt gL (γ s)| < e) ∧
-      ∀ s ∈ Icc (0 : ℝ) t',
-        |(Real.sqrt (metricScalarAt (g k) (y k)) *
-          (riemannianEDistOf (g k) (y k) (φ k (γ s))).toReal) - s| < e := by
-  have hK : IsCompact (γ '' Icc (0 : ℝ) t') := isCompact_Icc.image_of_continuousOn hγc
-  filter_upwards [hconv _ hK e he, hy.eventually_gt_atTop 0, hsrc _ hK] with k hk hpos hks
-  refine ⟨hpos, ((hφ k).mono hks).comp hγc (fun s hs => ⟨s, hs, rfl⟩),
-    fun s hs => (hk (γ s) ⟨s, hs, rfl⟩).1, fun s hs => ?_⟩
-  have h := (hk (γ s) ⟨s, hs, rfl⟩).2
-  rwa [← hx₀, hγd 0 ⟨le_rfl, hs.1.trans hs.2⟩ s hs, zero_sub, abs_neg,
-    abs_of_nonneg hs.1, ENNReal.toReal_ofReal hs.1] at h
 
 theorem noWhole_eventually [∀ k, T2Space (N k)] [∀ k, SigmaCompactSpace (N k)]
     (g : ∀ k, SmoothRiemannianMetric ThreeModel (N k)) (y : ∀ k, N k)
@@ -139,7 +74,7 @@ theorem noWhole_eventually [∀ k, T2Space (N k)] [∀ k, SigmaCompactSpace (N k
     (hbig : C2 * (metricScalarAt gL (γ t) + 1) + 1 < metricScalarAt gL (γ t')) :
     ∀ᶠ k in atTop, ∀ W : Geometry.Neck.SpatialCanonicalWitness (g k) ε C1 C2 (φ k (γ t)),
       ¬ W.alternative.isWholeComponent := by
-  filter_upwards [path_data g y hy gL x₀ φ src hsrc hφ hconv hx₀ hγc hγd one_pos] with k hk
+  filter_upwards [DifferentialGeometry.Geometry.path_data g y hy gL x₀ φ src hsrc hφ hconv hx₀ hγc hγd one_pos] with k hk
   obtain ⟨hpos, hσ, hratio, -⟩ := hk
   intro W hW
   have hC2 : 0 < C2 := lt_of_lt_of_le one_pos W.one_le_comparison_constant

@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDom
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SublevelPieces
 public import DifferentialGeometry.Topology.Manifold.MFDeriv.Surjectivity
 public import DifferentialGeometry.Topology.Manifold.RegularSublevel
+public import DifferentialGeometry.Topology.Connected.InteriorUnion
 
 @[expose] public section
 
@@ -41,7 +42,7 @@ theorem compl_interior_iUnion_sublevel [Fintype ι] {t : ι → W.Carrier → �
   classical
   have hI : ∀ i, interior {x | t i x ≤ 0} = {x | t i x < 0} := fun i =>
     interior_sublevel_eq (hsm i) (hreg i) (hint i)
-  rw [interior_iUnion_of_disjoint_closed
+  rw [DifferentialGeometry.Topology.interior_iUnion_of_disjoint_closed
     (fun i => isClosed_le (hsm i).continuous continuous_const) hdisj]
   simp_rw [hI]
   ext x

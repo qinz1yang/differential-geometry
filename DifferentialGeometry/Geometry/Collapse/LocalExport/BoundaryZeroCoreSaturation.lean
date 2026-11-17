@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlot
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceCoresSat
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceCorollaries
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRigidityEstimates
+public import DifferentialGeometry.Topology.Connected.Frontier
 
 @[expose] public section
 
@@ -28,68 +29,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] interiorCharted interiorManifold
 
-section Topology
-
-variable {X : Type*} [TopologicalSpace X]
-
-theorem mem_interior_of_isPreconnected {A F Z : Set X} (hZ : IsPreconnected Z)
-    (hfr : frontier A ⊆ F) (hFA : Disjoint F (interior A))
-    (hsat : (Z ∩ F).Nonempty → Z ⊆ F) {p q : X} (hp : p ∈ Z) (hq : q ∈ Z)
-    (hqA : q ∈ interior A) : p ∈ interior A := by
-  have hZF : ¬ (Z ∩ F).Nonempty := fun h => Set.disjoint_left.mp hFA (hsat h hq) hqA
-  have hcover : Z ⊆ interior A ∪ (closure A)ᶜ := by
-    intro x hx
-    by_cases hxi : x ∈ interior A
-    · exact Or.inl hxi
-    · refine Or.inr fun hxc => hZF ⟨x, hx, hfr ⟨hxc, hxi⟩⟩
-  have hdisj : Disjoint (interior A) (closure A)ᶜ :=
-    Set.disjoint_left.mpr fun x hx hxc => hxc (interior_subset.trans subset_closure hx)
-  exact hZ.subset_left_of_subset_union isOpen_interior isClosed_closure.isOpen_compl hdisj hcover
-    ⟨q, hq, hqA⟩ hp
-
-theorem isPreconnected_of_homeomorph {Y : Type*} [TopologicalSpace Y] [PreconnectedSpace Y]
-    {s : Set X} (e : s ≃ₜ Y) : IsPreconnected s := by
-  have h := isPreconnected_range (f := fun y : Y => ((e.symm y : s) : X))
-    (continuous_subtype_val.comp e.symm.continuous)
-  have hr : range (fun y : Y => ((e.symm y : s) : X)) = s := by
-    ext x
-    refine ⟨fun ⟨y, hy⟩ => hy ▸ (e.symm y).2, fun hx => ⟨e ⟨x, hx⟩, ?_⟩⟩
-    simp
-  rwa [hr] at h
-
-theorem frontier_iUnion_subset_of_finite {ι : Type*} [Finite ι] (P : ι → Set X) :
-    frontier (⋃ i, P i) ⊆ ⋃ i, frontier (P i) := by
-  intro x ⟨hxc, hxi⟩
-  rw [closure_iUnion_of_finite] at hxc
-  obtain ⟨i, hi⟩ := mem_iUnion.mp hxc
-  refine mem_iUnion.mpr ⟨i, hi, fun hint => hxi ?_⟩
-  exact interior_mono (subset_iUnion P i) hint
-
-theorem disjoint_iUnion_frontier_interior {ι : Type*} [Finite ι] (P : ι → Set X)
-    (hcl : ∀ i, IsClosed (P i)) (hd : Pairwise (Disjoint on P)) :
-    Disjoint (⋃ i, frontier (P i)) (interior (⋃ i, P i)) := by
-  rw [Set.disjoint_left]
-  intro x hx hxA
-  obtain ⟨j, hxj⟩ := mem_iUnion.mp hx
-  have hxPj : x ∈ P j := (hcl j).frontier_subset hxj
-  set U : Set X := interior (⋃ i, P i) ∩ (⋃ i ∈ ({j}ᶜ : Set ι), P i)ᶜ with hU
-  have hcl' : IsClosed (⋃ i ∈ ({j}ᶜ : Set ι), P i) :=
-    (Set.toFinite _).isClosed_biUnion fun i _ => hcl i
-  have hUo : IsOpen U := isOpen_interior.inter hcl'.isOpen_compl
-  have hxU : x ∈ U := by
-    refine ⟨hxA, ?_⟩
-    simp only [mem_compl_iff, mem_iUnion, not_exists]
-    intro i hi hxi
-    exact Set.disjoint_left.mp (hd (Ne.symm hi)) hxPj hxi
-  have hUP : U ⊆ P j := by
-    intro y ⟨hyA, hyo⟩
-    obtain ⟨i, hyi⟩ := mem_iUnion.mp (interior_subset hyA)
-    by_contra hyj
-    have hij : i ≠ j := fun h => hyj (h ▸ hyi)
-    exact hyo (mem_biUnion (show i ∈ ({j}ᶜ : Set ι) from hij) hyi)
-  exact hxj.2 (interior_maximal hUP hUo hxU)
-
-end Topology
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -174,10 +113,10 @@ theorem isPreconnected_fibre (WF : BoundaryWholeFiberSpec C Bs) {st : Fin 3} (hs
     IsPreconnected (Bs.fibre st y) := by
   fin_cases st
   · obtain ⟨e⟩ := WF.circle_fibre y hy
-    exact isPreconnected_of_homeomorph e
+    exact DifferentialGeometry.Topology.isPreconnected_of_homeomorph e
   · exact absurd rfl hst
   · obtain ⟨e⟩ := WF.slim_fibre y hy
-    exact isPreconnected_of_homeomorph e
+    exact DifferentialGeometry.Topology.isPreconnected_of_homeomorph e
 
 def toSat_of_frontier (ZC : BoundaryInitialCoresSpec C) (WF : BoundaryWholeFiberSpec C Bs)
     (F : Set W.Carrier) (hfr : frontier ((⋃ k, ZC.core k) ∪ C.cuspCores) ⊆ F)
@@ -189,7 +128,7 @@ def toSat_of_frontier (ZC : BoundaryInitialCoresSpec C) (WF : BoundaryWholeFiber
   face_saturated := fun st hst p hp q hq hpq hpA hqA => by
     have hy : C.stageMap st p ∈ Bs.base st := Bs.image_eq st ▸ mem_image_of_mem _ hp
     have hZ := isPreconnected_fibre WF hst hy
-    refine hpA (mem_interior_of_isPreconnected hZ hfr hFA ?_ ⟨hp, rfl⟩ ⟨hq, hpq⟩ hqA)
+    refine hpA (DifferentialGeometry.Topology.mem_interior_of_isPreconnected hZ hfr hFA ?_ ⟨hp, rfl⟩ ⟨hq, hpq⟩ hqA)
     rintro ⟨r, ⟨hrX, hr⟩, hrF⟩ x ⟨hxX, hx⟩
     exact hFsat st hst r hrX x hxX (hx.trans hr.symm) hrF
 
@@ -213,10 +152,10 @@ def toSat_of_faces (ZC : BoundaryInitialCoresSpec C) (WF : BoundaryWholeFiberSpe
     BoundaryInitialCoresSpecSat C Bs :=
   ZC.toSat_of_frontier WF (⋃ j, frontier (Sum.elim ZC.core C.cuspCore j))
     (by
-      have h := frontier_iUnion_subset_of_finite (Sum.elim ZC.core C.cuspCore)
+      have h := DifferentialGeometry.Topology.frontier_iUnion_subset_of_finite (Sum.elim ZC.core C.cuspCore)
       rwa [Set.iUnion_sum] at h)
     (by
-      have h := disjoint_iUnion_frontier_interior (Sum.elim ZC.core C.cuspCore)
+      have h := DifferentialGeometry.Topology.disjoint_iUnion_frontier_interior (Sum.elim ZC.core C.cuspCore)
         (fun j => by
           rcases j with k | i
           · exact (ZC.isCompact_core k).isClosed

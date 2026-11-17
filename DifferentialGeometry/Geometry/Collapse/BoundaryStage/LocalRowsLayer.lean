@@ -9,6 +9,8 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRim
 public import DifferentialGeometry.Topology.Maps.SaturatedFaces
 public import DifferentialGeometry.Topology.Surface.Recognition.TorusComponentNoDisk
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryToriOfPieces
+public import DifferentialGeometry.Topology.Connected.ComponentIn
+public import DifferentialGeometry.Topology.Connected.Frontier
 
 @[expose] public section
 
@@ -335,7 +337,7 @@ theorem frontier_M₁_of_defining (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw 
     rw [iUnion_sum]
     rfl
   rw [hM, hR]
-  refine frontier_compl_interior_iUnion ?_ ?_ ?_ ?_
+  refine DifferentialGeometry.Topology.frontier_compl_interior_iUnion ?_ ?_ ?_ ?_
   · rintro (k | i)
     · exact (isCompact_actualZeroDomain C hmap hcore htr hztm k (hzt k)).isClosed
     · exact (hcomp i).compact_core.isClosed
@@ -874,7 +876,7 @@ theorem cuspFront_component_frontier_M₂ (C : WithBounds P M Bscale F Φ DP Kj 
       hrow2 hcore hzt htr hztm Z hrd hrd4 hrdc hprem hθ hK i hi
   obtain ⟨hcl, -⟩ := C.faceFront_closed_disjoint hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2
       hcore hzt htr hztm Z.toBoundaryZeroDefining hrd hrd4 hrdc hprem hθ
-  exact ⟨hHF, hHQ.mono_right hSQ, eq_connectedComponentIn_of_closed_split (hcl (Sum.inr i)) hQc
+  exact ⟨hHF, hHQ.mono_right hSQ, DifferentialGeometry.Topology.eq_connectedComponentIn_of_closed_split (hcl (Sum.inr i)) hQc
     hHQ (isPreconnected_cuspFront C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore htr hztm
         hrd hrd4 hrdc hprem hθ i) hHF hF hp⟩
 
@@ -928,7 +930,7 @@ theorem cuspFront_component_frontier_remainder (C : WithBounds P M Bscale F Φ D
       · exact Or.inl h
       · exact Or.inr (Or.inl h)
     · exact Or.inr (Or.inr hx2)
-  exact ⟨hHR hp, eq_connectedComponentIn_of_closed_split (hcl (Sum.inr i)) (hQc.union hPe)
+  exact ⟨hHR hp, DifferentialGeometry.Topology.eq_connectedComponentIn_of_closed_split (hcl (Sum.inr i)) (hQc.union hPe)
     (hHQ.union_right hdisk) (isPreconnected_cuspFront C hmap hcusp hcircle hedge hslim hrow0 hrow1
         hrow2 hcore htr hztm hrd hrd4 hrdc hprem hθ i) hHFR hFR hp,
     hdisk⟩

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryResidualFaceDefiningFunction
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HorizontalDiskResidualFaces
+public import DifferentialGeometry.Topology.Attachment.ClosedCell
 
 @[expose] public section
 
@@ -38,7 +39,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 omit [ConnectedSpace W.Carrier] in
 theorem isPreconnected_disk (P : EdgeBundle W) (c : P.Base) : IsPreconnected (P.disk c) := by
   obtain ⟨φ, hφ, hr⟩ := P.fibre_disk c
-  have := closedCell_preconnectedSpace 2
+  have := DifferentialGeometry.Topology.ClosedCell.preconnectedSpace 2
   have h : IsPreconnected (range φ) := isPreconnected_range hφ.isEmbedding.continuous
   rw [hr] at h
   exact h

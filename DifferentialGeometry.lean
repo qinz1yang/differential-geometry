@@ -22339,6 +22339,7 @@ public import DifferentialGeometry.Topology.Attachment.BoundaryGluingUniverseLif
 public import DifferentialGeometry.Topology.Attachment.CappingComponents
 public import DifferentialGeometry.Topology.Attachment.CellExtension
 public import DifferentialGeometry.Topology.Attachment.ChartMap
+public import DifferentialGeometry.Topology.Attachment.ClosedCell
 public import DifferentialGeometry.Topology.Attachment.ClosedCellRetract
 public import DifferentialGeometry.Topology.Attachment.ClosedCoverGluing
 public import DifferentialGeometry.Topology.Attachment.CollarAbsorption

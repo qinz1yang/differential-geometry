@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Topology.Connected.Clopen
 public import DifferentialGeometry.Topology.Frontier
+public import DifferentialGeometry.Topology.Connected.InteriorUnion
 
 @[expose] public section
 
@@ -211,3 +212,97 @@ theorem IsPreconnected.exists_mem_interior_inter_of_frontier_subset
   rcases hx with hx | hx
   · exact hx (interior_subset hxP)
   · exact hne ⟨x, ⟨hxN, hx⟩, hxP⟩
+
+namespace DifferentialGeometry.Topology
+
+open Function
+
+variable {X : Type*} [TopologicalSpace X]
+
+theorem disjoint_iUnion_frontier_interior {ι : Type*} [Finite ι] (P : ι → Set X)
+    (hcl : ∀ i, IsClosed (P i)) (hd : Pairwise (Disjoint on P)) :
+    Disjoint (⋃ i, frontier (P i)) (interior (⋃ i, P i)) := by
+  rw [Set.disjoint_left]
+  intro x hx hxA
+  obtain ⟨j, hxj⟩ := mem_iUnion.mp hx
+  have hxPj : x ∈ P j := (hcl j).frontier_subset hxj
+  set U : Set X := interior (⋃ i, P i) ∩ (⋃ i ∈ ({j}ᶜ : Set ι), P i)ᶜ with hU
+  have hcl' : IsClosed (⋃ i ∈ ({j}ᶜ : Set ι), P i) :=
+    (Set.toFinite _).isClosed_biUnion fun i _ => hcl i
+  have hUo : IsOpen U := isOpen_interior.inter hcl'.isOpen_compl
+  have hxU : x ∈ U := by
+    refine ⟨hxA, ?_⟩
+    simp only [mem_compl_iff, mem_iUnion, not_exists]
+    intro i hi hxi
+    exact Set.disjoint_left.mp (hd (Ne.symm hi)) hxPj hxi
+  have hUP : U ⊆ P j := by
+    intro y ⟨hyA, hyo⟩
+    obtain ⟨i, hyi⟩ := mem_iUnion.mp (interior_subset hyA)
+    by_contra hyj
+    have hij : i ≠ j := fun h => hyj (h ▸ hyi)
+    exact hyo (mem_biUnion (show i ∈ ({j}ᶜ : Set ι) from hij) hyi)
+  exact hxj.2 (interior_maximal hUP hUo hxU)
+
+theorem frontier_iUnion_subset_of_finite {ι : Type*} [Finite ι] (P : ι → Set X) :
+    frontier (⋃ i, P i) ⊆ ⋃ i, frontier (P i) := by
+  intro x ⟨hxc, hxi⟩
+  rw [closure_iUnion_of_finite] at hxc
+  obtain ⟨i, hi⟩ := mem_iUnion.mp hxc
+  refine mem_iUnion.mpr ⟨i, hi, fun hint => hxi ?_⟩
+  exact interior_mono (subset_iUnion P i) hint
+
+theorem mem_interior_of_isPreconnected {A F Z : Set X} (hZ : IsPreconnected Z)
+    (hfr : frontier A ⊆ F) (hFA : Disjoint F (interior A))
+    (hsat : (Z ∩ F).Nonempty → Z ⊆ F) {p q : X} (hp : p ∈ Z) (hq : q ∈ Z)
+    (hqA : q ∈ interior A) : p ∈ interior A := by
+  have hZF : ¬ (Z ∩ F).Nonempty := fun h => Set.disjoint_left.mp hFA (hsat h hq) hqA
+  have hcover : Z ⊆ interior A ∪ (closure A)ᶜ := by
+    intro x hx
+    by_cases hxi : x ∈ interior A
+    · exact Or.inl hxi
+    · refine Or.inr fun hxc => hZF ⟨x, hx, hfr ⟨hxc, hxi⟩⟩
+  have hdisj : Disjoint (interior A) (closure A)ᶜ :=
+    Set.disjoint_left.mpr fun x hx hxc => hxc (interior_subset.trans subset_closure hx)
+  exact hZ.subset_left_of_subset_union isOpen_interior isClosed_closure.isOpen_compl hdisj hcover
+    ⟨q, hq, hqA⟩ hp
+
+theorem frontier_compl_interior_iUnion {ι : Type*} [Finite ι] {P : ι → Set X}
+    {F : ι → Set X} (hc : ∀ i, IsClosed (P i))
+    (hd : Pairwise (Disjoint on P)) (hF : ∀ i, frontier (P i) = F i)
+    (hreg : ∀ i, F i ⊆ closure (interior (P i))) :
+    frontier (interior (⋃ i, P i))ᶜ = ⋃ i, F i := by
+  have hcl : ∀ i, closure (interior (P i)) = P i := fun i =>
+    Subset.antisymm (closure_minimal interior_subset (hc i)) (by
+      intro x hx
+      by_cases hxi : x ∈ interior (P i)
+      · exact subset_closure hxi
+      · exact hreg i (hF i ▸ ((hc i).frontier_eq ▸ ⟨hx, hxi⟩)))
+  rw [frontier_compl, isOpen_interior.frontier_eq, interior_iUnion_of_disjoint_closed hc hd,
+    closure_iUnion_of_finite]
+  simp_rw [hcl]
+  ext x
+  simp only [Set.mem_sdiff, mem_iUnion, not_exists]
+  constructor
+  · rintro ⟨⟨i, hi⟩, hn⟩
+    exact ⟨i, hF i ▸ (hc i).frontier_eq ▸ ⟨hi, hn i⟩⟩
+  · rintro ⟨i, hi⟩
+    rw [← hF i, (hc i).frontier_eq] at hi
+    refine ⟨⟨i, hi.1⟩, fun j hj => ?_⟩
+    by_cases hji : j = i
+    · exact hi.2 (hji ▸ hj)
+    · exact Set.disjoint_left.mp (hd hji) (interior_subset hj) hi.1
+
+theorem preconnected_meets_frontier {S C : Set X}
+    (hS : IsPreconnected S) {a b : X} (haS : a ∈ S) (hbS : b ∈ S) (ha : a ∈ interior C)
+    (hb : b ∉ closure C) : ∃ x ∈ S, x ∈ frontier C := by
+  by_contra h
+  push Not at h
+  have hsub : S ⊆ interior C ∪ (closure C)ᶜ := fun x hx => by
+    by_cases hxi : x ∈ interior C
+    · exact Or.inl hxi
+    · exact Or.inr fun hxc => h x hx ⟨hxc, hxi⟩
+  obtain ⟨x, -, hx1, hx2⟩ := hS _ _ isOpen_interior isClosed_closure.isOpen_compl hsub
+    ⟨a, haS, ha⟩ ⟨b, hbS, hb⟩
+  exact hx2 (interior_subset.trans subset_closure hx1)
+
+end DifferentialGeometry.Topology

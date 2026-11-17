@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.Holder.Path
 public import DifferentialGeometry.Analysis.Calculus.Holder.MetricDifference
+public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 
 @[expose] public section
 
@@ -176,3 +177,47 @@ theorem metricConst_ball
     _ = (C : ℝ≥0∞) := by simp [C]
 
 end DifferentialGeometry.RicciFlow
+
+local notation "ThreeSpace" => EuclideanSpace ℝ (Fin 3)
+local notation "ThreeModel" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
+
+namespace DifferentialGeometry.Geometry
+
+open Filter
+
+universe u
+
+variable {N : ℕ → Type u} [∀ k, TopologicalSpace (N k)] [∀ k, ChartedSpace ThreeSpace (N k)]
+  [∀ k, IsManifold ThreeModel ∞ (N k)]
+  {LM : Type u} [TopologicalSpace LM] [ChartedSpace ThreeSpace LM] [IsManifold ThreeModel ∞ LM]
+
+theorem path_data (g : ∀ k, SmoothRiemannianMetric ThreeModel (N k)) (y : ∀ k, N k)
+    (hy : Tendsto (fun k => metricScalarAt (g k) (y k)) atTop atTop)
+    (gL : SmoothRiemannianMetric ThreeModel LM) (x₀ : LM) (φ : ∀ k, LM → N k)
+    (src : ℕ → Set LM) (hsrc : ∀ K : Set LM, IsCompact K → ∀ᶠ k in atTop, K ⊆ src k)
+    (hφ : ∀ k, ContinuousOn (φ k) (src k))
+    (hconv : ∀ K : Set LM, IsCompact K → ∀ e : ℝ, 0 < e → ∀ᶠ k in atTop, ∀ x ∈ K,
+      |metricScalarAt (g k) (φ k x) / metricScalarAt (g k) (y k) - metricScalarAt gL x| < e ∧
+      |Real.sqrt (metricScalarAt (g k) (y k)) *
+          (riemannianEDistOf (g k) (y k) (φ k x)).toReal -
+        (riemannianEDistOf gL x₀ x).toReal| < e)
+    {γ : ℝ → LM} {t' : ℝ} (hx₀ : γ 0 = x₀) (hγc : ContinuousOn γ (Icc (0 : ℝ) t'))
+    (hγd : ∀ s ∈ Icc (0 : ℝ) t', ∀ s' ∈ Icc (0 : ℝ) t',
+      riemannianEDistOf gL (γ s) (γ s') = ENNReal.ofReal |s - s'|)
+    {e : ℝ} (he : 0 < e) :
+    ∀ᶠ k in atTop, 0 < metricScalarAt (g k) (y k) ∧
+      ContinuousOn (fun s => φ k (γ s)) (Icc (0 : ℝ) t') ∧
+      (∀ s ∈ Icc (0 : ℝ) t', |metricScalarAt (g k) (φ k (γ s)) / metricScalarAt (g k) (y k) -
+        metricScalarAt gL (γ s)| < e) ∧
+      ∀ s ∈ Icc (0 : ℝ) t',
+        |(Real.sqrt (metricScalarAt (g k) (y k)) *
+          (riemannianEDistOf (g k) (y k) (φ k (γ s))).toReal) - s| < e := by
+  have hK : IsCompact (γ '' Icc (0 : ℝ) t') := isCompact_Icc.image_of_continuousOn hγc
+  filter_upwards [hconv _ hK e he, hy.eventually_gt_atTop 0, hsrc _ hK] with k hk hpos hks
+  refine ⟨hpos, ((hφ k).mono hks).comp hγc (fun s hs => ⟨s, hs, rfl⟩),
+    fun s hs => (hk (γ s) ⟨s, hs, rfl⟩).1, fun s hs => ?_⟩
+  have h := (hk (γ s) ⟨s, hs, rfl⟩).2
+  rwa [← hx₀, hγd 0 ⟨le_rfl, hs.1.trans hs.2⟩ s hs, zero_sub, abs_neg,
+    abs_of_nonneg hs.1, ENNReal.toReal_ofReal hs.1] at h
+
+end DifferentialGeometry.Geometry

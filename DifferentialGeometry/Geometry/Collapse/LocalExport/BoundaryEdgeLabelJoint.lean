@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeLabelFun
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimCover
+public import DifferentialGeometry.Topology.Connected.InteriorUnion
 
 @[expose] public section
 
@@ -26,17 +27,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 attribute [local instance] interiorCharted interiorManifold
-
-theorem interior_iUnion_eq_of_disjoint {X : Type*} [TopologicalSpace X] {ι : Type*}
-    [Finite ι] (P : ι → Set X) (hcl : ∀ i, IsClosed (P i)) (hd : Pairwise (Disjoint on P)) :
-    interior (⋃ i, P i) = ⋃ i, interior (P i) := by
-  refine Set.Subset.antisymm (fun x hx => ?_)
-    (iUnion_subset fun i => interior_mono (subset_iUnion P i))
-  obtain ⟨j, hj⟩ := mem_iUnion.mp (interior_subset hx)
-  refine mem_iUnion.mpr ⟨j, ?_⟩
-  by_contra hnot
-  exact Set.disjoint_left.mp (disjoint_iUnion_frontier_interior P hcl hd)
-    (mem_iUnion.mpr ⟨j, subset_closure hj, hnot⟩) hx
 
 namespace BoundaryStageChainWithBounds
 
@@ -107,7 +97,7 @@ theorem interior_zeroCusp_eq {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     rw [iUnion_sum]
     rfl
   rw [hA, hB]
-  refine interior_iUnion_eq_of_disjoint _ ?_ ?_
+  refine DifferentialGeometry.Topology.interior_iUnion_of_disjoint_closed ?_ ?_
   · rintro (k | i)
     · exact (C.isCompact_actualZeroDomain k).isClosed
     · exact (hcomp i).compact_core.isClosed
