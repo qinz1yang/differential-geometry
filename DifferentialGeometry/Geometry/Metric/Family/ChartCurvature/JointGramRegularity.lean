@@ -7,6 +7,7 @@ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
 
 @[expose] public section
 
@@ -15,7 +16,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Set
-open scoped Manifold ContDiff BigOperators Matrix
+open scoped Manifold ContDiff BigOperators Matrix _root_.Topology
 
 namespace DifferentialGeometry.Geometry.Curvature
 
@@ -130,5 +131,40 @@ theorem chartGram_inverse_jointContMDiffOn (g : ℝ → SmoothRiemannianMetric I
       (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2).det ≠ 0 :=
     ne_of_gt (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (I := I) (g p.1) x₀ hp)
   exact (contDiffAt_inv _ hdet_ne).contMDiffAt.comp_contMDiffWithinAt p (hdet p ⟨hpJ, hp⟩)
+
+private theorem prodOpen_nhdsWithin {S : Set M} (hS : IsOpen S) {x₀ : M} (hx₀ : x₀ ∈ S)
+    (J : Set ℝ) (t : ℝ) :
+    J ×ˢ S ∈ 𝓝[J ×ˢ (Set.univ : Set M)] ((t, x₀) : ℝ × M) := by
+  rw [mem_nhdsWithin_prod_iff]
+  exact ⟨J, self_mem_nhdsWithin, S, mem_nhdsWithin_of_mem_nhds (hS.mem_nhds hx₀),
+    fun p hp => hp⟩
+
+theorem metricChart_jointContMDiffWithinAt (g : ℝ → SmoothRiemannianMetric I M) {J : Set ℝ}
+    (x₀ : M)
+    (hgram : ∀ i j : Fin (Module.finrank ℝ E),
+      ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
+        (fun p : ℝ × M =>
+          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+        (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
+    (K : Fin 2 → Fin (Module.finrank ℝ E)) {t : ℝ} (ht : t ∈ J) :
+    ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
+      (fun p : ℝ × M => DifferentialGeometry.Tensor0SBundle.metricTensorField (I := I) (g p.1) p.2
+        (fun a : Fin 2 =>
+          DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (K a) p.2))
+      (J ×ˢ (Set.univ : Set M)) (t, x₀) := by
+  have hfun : (fun p : ℝ × M =>
+        DifferentialGeometry.Tensor0SBundle.metricTensorField (I := I) (g p.1) p.2
+          (fun a : Fin 2 =>
+            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (K a) p.2)) =
+      fun p : ℝ × M =>
+        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 (K 0) (K 1) := by
+    funext p
+    rw [DifferentialGeometry.Tensor0SBundle.metricTensorField_apply,
+      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
+  rw [hfun]
+  exact (hgram (K 0) (K 1) ((t, x₀) : ℝ × M)
+    ⟨ht, FiberBundle.mem_baseSet_trivializationAt' x₀⟩).mono_of_mem_nhdsWithin
+    (prodOpen_nhdsWithin (trivializationAt E (TangentSpace I) x₀).open_baseSet
+      (FiberBundle.mem_baseSet_trivializationAt' x₀) J t)
 
 end DifferentialGeometry.Geometry.Curvature

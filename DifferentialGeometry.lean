@@ -9916,6 +9916,7 @@ public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Cova
 public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Inverse
 public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Basic
 public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.CoordFrameStep
+public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.MetricNablaSmoothness
 public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Basic
 public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.ConnectionProduct
 public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Moving
@@ -19836,6 +19837,7 @@ public import DifferentialGeometry.Geometry.Metric.CompactTangentBall
 public import DifferentialGeometry.Geometry.Metric.CompactlySupportedIsotopy
 public import DifferentialGeometry.Geometry.Metric.Compactness.BoundedGeometry
 public import DifferentialGeometry.Geometry.Metric.Compactness.DerivativeBounds
+public import DifferentialGeometry.Geometry.Metric.Comparison
 public import DifferentialGeometry.Geometry.Metric.Comparison.ActionCoercivity
 public import DifferentialGeometry.Geometry.Metric.Comparison.ActionComparison
 public import DifferentialGeometry.Geometry.Metric.Comparison.ApproximateIsometry
@@ -20150,6 +20152,8 @@ public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartFrameBounds
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGramContinuity
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGramDifference
+public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGramExtensionality
+public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGramInner
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartVelocityBound
 public import DifferentialGeometry.Geometry.Metric.Coordinates.FiberExpansion
 public import DifferentialGeometry.Geometry.Metric.Coordinates.FrameBounds
@@ -20371,6 +20375,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.GradientCoefficients
 public import DifferentialGeometry.Geometry.Metric.Family.InverseMetric.Regularity
 public import DifferentialGeometry.Geometry.Metric.Family.InverseMetric.Smoothness
 public import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
+public import DifferentialGeometry.Geometry.Metric.Family.LeftLimit
 public import DifferentialGeometry.Geometry.Metric.Family.LocalEquivalence
 public import DifferentialGeometry.Geometry.Metric.Family.Measurable
 public import DifferentialGeometry.Geometry.Metric.Family.MetricDifference
@@ -20397,6 +20402,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.TimeDerivative
 public import DifferentialGeometry.Geometry.Metric.Family.TimeGluing
 public import DifferentialGeometry.Geometry.Metric.Family.TimeShift
 public import DifferentialGeometry.Geometry.Metric.Family.Uhlenbeck
+public import DifferentialGeometry.Geometry.Metric.Family.UniformBounds
 public import DifferentialGeometry.Geometry.Metric.Family.UniformComparison
 public import DifferentialGeometry.Geometry.Metric.Family.UniformEquivalence
 public import DifferentialGeometry.Geometry.Metric.Family.WindowComparison
@@ -22115,6 +22121,7 @@ public import DifferentialGeometry.Geometry.TensorField.RankZero
 public import DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot
 public import DifferentialGeometry.Geometry.TensorField.Reindexing.Permutation
 public import DifferentialGeometry.Geometry.TensorField.SlotSubstitution
+public import DifferentialGeometry.Geometry.TensorField.Smoothness
 public import DifferentialGeometry.Geometry.TensorField.Smoothness.Parametric
 public import DifferentialGeometry.Geometry.TensorField.Tensoriality
 public import DifferentialGeometry.Geometry.Thurston.Atlas
@@ -22422,6 +22429,7 @@ public import DifferentialGeometry.Topology.Compactness.EventualLocality
 public import DifferentialGeometry.Topology.Compactness.ExtremaConvergence
 public import DifferentialGeometry.Topology.Compactness.ExtremalSequence
 public import DifferentialGeometry.Topology.Compactness.ExtremumNeighborhood
+public import DifferentialGeometry.Topology.Compactness.Finite
 public import DifferentialGeometry.Topology.Compactness.FiniteIndexSelection
 public import DifferentialGeometry.Topology.Compactness.FiniteRefinement
 public import DifferentialGeometry.Topology.Compactness.FiniteReplacement
@@ -22599,6 +22607,7 @@ public import DifferentialGeometry.Topology.ConnectedCompactNeighborhood
 public import DifferentialGeometry.Topology.ConnectedExhaustion
 public import DifferentialGeometry.Topology.ConnectedInterior
 public import DifferentialGeometry.Topology.ConnectedSum.FiniteFundamentalGroup
+public import DifferentialGeometry.Topology.Connectedness.Components
 public import DifferentialGeometry.Topology.Continuous.PiecewiseBoundary
 public import DifferentialGeometry.Topology.ContinuousMap.ClosedEmbeddingExtension
 public import DifferentialGeometry.Topology.ContinuousMap.ClosedReplacement

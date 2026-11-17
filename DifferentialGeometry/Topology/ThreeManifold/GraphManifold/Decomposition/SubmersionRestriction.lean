@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkOfStageGlobal
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkOfStage
+public import DifferentialGeometry.Topology.Connectedness.Components
 
 @[expose] public section
 
@@ -70,36 +71,15 @@ section Components
 
 variable {Y : Type v} {Z : Type w} [TopologicalSpace Y] [TopologicalSpace Z]
 
-theorem image_connectedComponentIn {ι : Y → Z} (hι : Topology.IsEmbedding ι) {S : Set Y}
-    {x : Y} (hx : x ∈ S) :
-    ι '' connectedComponentIn S x = connectedComponentIn (ι '' S) (ι x) := by
-  refine (hι.continuous.continuousOn.image_connectedComponentIn_subset hx).antisymm ?_
-  set C' := connectedComponentIn (ι '' S) (ι x)
-  have hC'S : C' ⊆ ι '' S := connectedComponentIn_subset _ _
-  have hC'r : C' ⊆ range ι := hC'S.trans (image_subset_range _ _)
-  have hpre : IsPreconnected (ι ⁻¹' C') := by
-    rw [← hι.isInducing.isPreconnected_image, image_preimage_eq_of_subset hC'r]
-    exact isPreconnected_connectedComponentIn
-  have hsub : ι ⁻¹' C' ⊆ S := fun y hy => by
-    obtain ⟨z, hz, hzy⟩ := hC'S hy
-    rw [← hι.injective hzy]
-    exact hz
-  have hxC : x ∈ ι ⁻¹' C' :=
-    mem_connectedComponentIn (mem_image_of_mem ι hx)
-  have h := hpre.subset_connectedComponentIn hxC hsub
-  intro z hz
-  obtain ⟨y, -, rfl⟩ := hC'r hz
-  exact mem_image_of_mem ι (h hz)
-
 def actualComponentEquiv (ι : Y → Z) (hι : Topology.IsEmbedding ι) (S : Set Y) :
     Component S ≃ Component (ι '' S) where
   toFun c := ⟨ι '' c.1, by
     obtain ⟨x, hx, hc⟩ := c.2
-    exact ⟨ι x, mem_image_of_mem ι hx, by rw [hc]; exact image_connectedComponentIn hι hx⟩⟩
+    exact ⟨ι x, mem_image_of_mem ι hx, by rw [hc]; exact DifferentialGeometry.Topology.IsEmbedding.image_connectedComponentIn hι hx⟩⟩
   invFun c := ⟨ι ⁻¹' c.1, by
     obtain ⟨z, ⟨x, hx, rfl⟩, hc⟩ := c.2
     refine ⟨x, hx, ?_⟩
-    rw [hc, ← image_connectedComponentIn hι hx, preimage_image_eq _ hι.injective]⟩
+    rw [hc, ← DifferentialGeometry.Topology.IsEmbedding.image_connectedComponentIn hι hx, preimage_image_eq _ hι.injective]⟩
   left_inv c := Subtype.ext (preimage_image_eq _ hι.injective)
   right_inv c := by
     apply Subtype.ext

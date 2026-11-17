@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Inequality
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Measure.DensityRegularity
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
 public import DifferentialGeometry.Analysis.Integration.Measure.PositiveWeight
 public import Mathlib.Algebra.Ring.IsFormallyReal
 
@@ -51,7 +52,7 @@ theorem metric_eq_of_weighted_energy_zero
       exact normSq0S_nonneg (g₁ t) x 2 _
     exact le_antisymm ((metricDiffSq_le_dens g₁ g₂ t x).trans_eq hx) hmnn
   have hcont : Continuous (fun x => metricDiffSq (I := I) (g₁ t) (g₂ t) x) :=
-    normSq0S_continuous (g₁ t) (metricTensorField (g₁ t) - metricTensorField (g₂ t))
+    DifferentialGeometry.Tensor0SBundle.normSq0S_cont (I := I) (M := M) (g₁ t) (metricTensorField (g₁ t) - metricTensorField (g₂ t))
   have hpoint : ∀ x : M, metricDiffSq (I := I) (g₁ t) (g₂ t) x = 0 := by
     let : (riemannianMeasureFamily (I := I) g₁ t).IsOpenPosMeasure := by
       rw [riemannianMeasureFamily_def]

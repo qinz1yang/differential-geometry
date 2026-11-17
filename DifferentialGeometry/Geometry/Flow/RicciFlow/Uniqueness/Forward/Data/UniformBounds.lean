@@ -6,6 +6,10 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Al
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Curvature.Regularity
 public import DifferentialGeometry.Geometry.Curvature.Components.Trace
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.ReloweringNorm
+public import DifferentialGeometry.Geometry.Metric.Family.UniformBounds
+public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.JointGramRegularity
+public import DifferentialGeometry.Geometry.Metric.Comparison
+public import DifferentialGeometry.Topology.Compactness.Finite
 
 @[expose] public section
 
@@ -42,24 +46,6 @@ section SlabSup
 
 variable {a c : Real}
 
-omit [T2Space M] in
-theorem slabBound (F : Real → M → Real)
-    (hF : ContinuousOn (fun p : Real × M => F p.1 p.2) (Icc a c ×ˢ (univ : Set M))) :
-    ∃ C : Real, 0 ≤ C ∧ ∀ t ∈ Icc a c, ∀ x : M, |F t x| ≤ C := by
-  obtain ⟨C, hC⟩ :=
-    (isCompact_Icc.prod (isCompact_univ : IsCompact (univ : Set M))).exists_bound_of_continuousOn hF
-  refine ⟨max C 0, le_max_right _ _, fun t ht x => ?_⟩
-  have h := hC (t, x) ⟨ht, mem_univ x⟩
-  rw [Real.norm_eq_abs] at h
-  exact h.trans (le_max_left _ _)
-
-omit [T2Space M] in
-theorem slabBound_ioo (F : Real → M → Real)
-    (hF : ContinuousOn (fun p : Real × M => F p.1 p.2) (Icc a c ×ˢ (univ : Set M))) :
-    ∃ C : Real, 0 ≤ C ∧ ∀ t ∈ Ioo a c, ∀ x : M, F t x ≤ C := by
-  obtain ⟨C, hC0, hC⟩ := slabBound (M := M) F hF
-  exact ⟨C, hC0, fun t ht x => (le_abs_self _).trans (hC t (Ioo_subset_Icc_self ht) x)⟩
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] in
 theorem normSqSlabBound {s : Nat} (g : Real → SmoothRiemannianMetric I M)
     (A : Real → (x : M) → Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
@@ -67,7 +53,7 @@ theorem normSqSlabBound {s : Nat} (g : Real → SmoothRiemannianMetric I M)
       (Icc a c ×ˢ (univ : Set M))) :
     ∃ B : Real, 0 ≤ B ∧
       ∀ t ∈ Icc a c, ∀ x : M, normSq0S (I := I) (g t) x s (A t x) ≤ B := by
-  obtain ⟨B, hB0, hB⟩ := slabBound (M := M) (fun t x => normSq0S (I := I) (g t) x s (A t x)) hA
+  obtain ⟨B, hB0, hB⟩ := DifferentialGeometry.Topology.exists_abs_bound_on_compact_slab (M := M) (fun t x => normSq0S (I := I) (g t) x s (A t x)) hA
   exact ⟨B, hB0, fun t ht x => (le_abs_self _).trans (hB t ht x)⟩
 
 end SlabSup
@@ -239,7 +225,7 @@ theorem metricDiffSlabSup (g₁ g₂ : Real → SmoothRiemannianMetric I M)
         (Icc a c ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     ∃ B : Real, 0 ≤ B ∧ ∀ t ∈ Icc a c, ∀ x : M,
       metricDiffSq (I := I) (g₁ t) (g₂ t) x ≤ B := by
-  obtain ⟨B, hB0, hB⟩ := slabBound (M := M)
+  obtain ⟨B, hB0, hB⟩ := DifferentialGeometry.Topology.exists_abs_bound_on_compact_slab (M := M)
     (fun t x => metricDiffSq (I := I) (g₁ t) (g₂ t) x)
     ((metricDiffSq_jointContMDiffOn (I := I) g₁ g₂ hgram₁ hgram₂).continuousOn)
   exact ⟨B, hB0, fun t ht x => (le_abs_self _).trans (hB t ht x)⟩
@@ -257,7 +243,7 @@ theorem metricSlabSup (g₁ g₂ : Real → SmoothRiemannianMetric I M)
     ∃ B : Real, 0 ≤ B ∧ ∀ t ∈ Icc a c, ∀ x : M,
       normSq0S (I := I) (g₁ t) x 2 (metricTensorField (I := I) (g₂ t) x) ≤ B :=
   normSqSlabSup (I := I) g₁ (fun t x => metricTensorField (I := I) (g₂ t) x) hgram₁
-    (fun x₀ K _ ht => metricChartJoint (I := I) g₂ x₀ (hgram₂ x₀) K ht)
+    (fun x₀ K _ ht => DifferentialGeometry.Geometry.Curvature.metricChart_jointContMDiffWithinAt (I := I) g₂ x₀ (hgram₂ x₀) K ht)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem rm04SlabSup (gN gL gC : Real → SmoothRiemannianMetric I M)
@@ -395,7 +381,7 @@ theorem crossRm1SlabSup
           (metricCov_smooth (I := I) (gC t))))
     hgramN
     (fun x₀ K _ ht =>
-      crossRm1ChartJoint (I := I) gL gC gD x₀
+      DifferentialGeometry.Geometry.Curvature.crossRm1Chart_jointContMDiffWithinAt (I := I) gL gC gD x₀
         (hgramL x₀) (hgramC x₀) (hgramD x₀) K ht)
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -433,31 +419,8 @@ theorem crossRm2SlabSup
             (metricCov_smooth (I := I) (gC t)))))
     hgramN
     (fun x₀ K _ ht =>
-      crossRm2ChartJoint (I := I) gL gC gD x₀
+      DifferentialGeometry.Geometry.Curvature.crossRm2Chart_jointContMDiffWithinAt (I := I) gL gC gD x₀
         (hgramL x₀) (hgramC x₀) (hgramD x₀) K ht)
-
-omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
-theorem forwardUniqueness_metric_comp_le (g₁ g₂ : SmoothRiemannianMetric I M) (x : M)
-    (v : TangentSpace I x) :
-    g₁.inner x v v ≤
-      Real.sqrt (normSq0S (I := I) g₂ x 2 (metricTensorField (I := I) g₁ x)) *
-        g₂.inner x v v := by
-  classical
-  have hvv : (0 : Real) ≤ g₂.inner x v v := by
-    rcases eq_or_ne v 0 with hv0 | hv0
-    · rw [hv0]; simp
-    · exact (g₂.pos x v hv0).le
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g₂ x
-  have h := abs_apply_le_sqrt_normSq0S (I := I) g₂ x 2 basis hON
-    (metricTensorField (I := I) g₁ x) (fun _ : Fin 2 => v)
-  have hval : metricTensorField (I := I) g₁ x (fun _ : Fin 2 => v) = g₁.inner x v v :=
-    metricTensorField_apply (I := I) g₁ x (fun _ : Fin 2 => v)
-  have hprod : (∏ _d : Fin 2, Real.sqrt (g₂.inner x v v)) = g₂.inner x v v := by
-    rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
-    rw [sq]
-    exact Real.mul_self_sqrt hvv
-  rw [hval, hprod] at h
-  exact (le_abs_self _).trans h
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] in
 theorem metricCompSlab (g₁ g₂ : Real → SmoothRiemannianMetric I M)
@@ -477,7 +440,7 @@ theorem metricCompSlab (g₁ g₂ : Real → SmoothRiemannianMetric I M)
     rcases eq_or_ne v 0 with hv0 | hv0
     · rw [hv0]; simp
     · exact ((g₂ t).pos x v hv0).le
-  refine (forwardUniqueness_metric_comp_le (I := I) (g₁ t) (g₂ t) x v).trans ?_
+  refine (DifferentialGeometry.Geometry.inner_le_sqrt_normSq_metricTensor_mul (I := I) (g₁ t) (g₂ t) x v).trans ?_
   exact mul_le_mul_of_nonneg_right (Real.sqrt_le_sqrt (hB t ht x)) hvv
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] in

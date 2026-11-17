@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.ODE.Gronwall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Vanishing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Measure.DensityRegularity
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
 public import DifferentialGeometry.Geometry.Metric.DensityUniqueness
 
 @[expose] public section
@@ -58,7 +59,7 @@ theorem metric_eq_of_energy_zero_noncompact
     rw [congrFun hden x] at hmle
     exact le_antisymm hmle hmnn
   have hcont : Continuous (fun x => metricDiffSq (I := I) (g₁ t) (g₂ t) x) :=
-    normSq0S_continuous (g₁ t) (metricTensorField (g₁ t) - metricTensorField (g₂ t))
+    DifferentialGeometry.Tensor0SBundle.normSq0S_cont (I := I) (M := M) (g₁ t) (metricTensorField (g₁ t) - metricTensorField (g₂ t))
   have hfun : (fun x => metricDiffSq (I := I) (g₁ t) (g₂ t) x) = fun _ => (0 : ℝ) :=
     funext hpoint
   refine DifferentialGeometry.metric_eq_of_integral_density_eq_zero (I := I) (M := M)

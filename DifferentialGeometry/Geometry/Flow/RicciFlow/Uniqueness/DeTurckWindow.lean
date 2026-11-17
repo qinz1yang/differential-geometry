@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.SmoothStrongPair
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
+public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGramExtensionality
+public import DifferentialGeometry.Geometry.Metric.Family.LeftLimit
 
 @[expose] public section
 
@@ -23,106 +25,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M]
-
-private theorem continuousOn_prod_slice
-    {α β γ : Type*} [TopologicalSpace α] [TopologicalSpace β] [TopologicalSpace γ]
-    {s : Set α} {t : Set β} {f : α × β → γ}
-    (hf : ContinuousOn f (s ×ˢ t)) {x : β} (hx : x ∈ t) :
-    ContinuousOn (fun y => f (y, x)) s :=
-  hf.comp (continuous_id.prodMk continuous_const).continuousOn
-    (fun _y hy => ⟨hy, hx⟩)
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] [T2Space M] in
-theorem metric_eq_chartGram
-    (g h : SmoothRiemannianMetric I M)
-    (hgram : ∀ (x : M) (i j : Fin (Module.finrank Real E)),
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x i j =
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) h x x i j) :
-    g = h := by
-  have hinner : g.inner = h.inner := by
-    funext x
-    have hx : x ∈ (trivializationAt E (TangentSpace I) x).baseSet :=
-      FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) x
-    let basis := DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) x hx
-    have hb (i j : Fin (Module.finrank Real E)) :
-        g.inner x (basis i) (basis j) = h.inner x (basis i) (basis j) := by
-      simpa only [basis, DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply] using
-        hgram x i j
-    have hcoe : (g.inner x).toLinearMap = (h.inner x).toLinearMap := by
-      apply Module.Basis.ext basis
-      intro i
-      have hrow : ((g.inner x) (basis i)).toLinearMap =
-          ((h.inner x) (basis i)).toLinearMap := by
-        apply Module.Basis.ext basis
-        intro j
-        exact hb i j
-      ext z
-      exact LinearMap.congr_fun hrow z
-    ext v w
-    have hv := LinearMap.congr_fun hcoe v
-    exact congrArg (fun eta => eta w) hv
-  cases g with
-  | mk gi gsymm gpos gvon gcont =>
-    cases h with
-    | mk hi hsymm hpos hvon hcont =>
-      cases hinner
-      rfl
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] [T2Space M] in
-theorem metric_eq_leftLim
-    (g₁ g₂ : Real → SmoothRiemannianMetric I M) {a b c d : Real}
-    (hd : d ∈ Ioo a b) (hcd : c < d)
-    (hcont₁ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
-      ContinuousOn
-        (fun p : Real × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
-        (Ico a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
-    (hcont₂ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
-      ContinuousOn
-        (fun p : Real × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₂ p.1) x₀ p.2 i j)
-        (Ico a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
-    (heq : ∀ t ∈ Ico c d, g₁ t = g₂ t) :
-    g₁ d = g₂ d := by
-  apply metric_eq_chartGram
-  intro x i j
-  let f₁ : Real → Real := fun t =>
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ t) x x i j
-  let f₂ : Real → Real := fun t =>
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₂ t) x x i j
-  have hx : x ∈ (trivializationAt E (TangentSpace I) x).baseSet :=
-    FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) x
-  have hf₁ : ContinuousOn f₁ (Ico a b) := by
-    change ContinuousOn
-      (fun t : Real => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ t) x x i j) (Ico a b)
-    exact continuousOn_prod_slice (hcont₁ x i j) hx
-  have hf₂ : ContinuousOn f₂ (Ico a b) := by
-    change ContinuousOn
-      (fun t : Real => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₂ t) x x i j) (Ico a b)
-    exact continuousOn_prod_slice (hcont₂ x i j) hx
-  have hdmem : d ∈ Ico a b := ⟨hd.1.le, hd.2⟩
-  have hdnhds : Ico a b ∈ 𝓝 d := Ico_mem_nhds hd.1 hd.2
-  have hf₁d : ContinuousAt f₁ d := (hf₁ d hdmem).continuousAt hdnhds
-  have hf₂d : ContinuousAt f₂ d := (hf₂ d hdmem).continuousAt hdnhds
-  have hclos : d ∈ closure (Ico c d) := by
-    rw [closure_Ico (ne_of_lt hcd)]
-    exact ⟨hcd.le, le_rfl⟩
-  have hcluster : (𝓝[Ico c d] d).NeBot := by
-    rw [mem_closure_iff_clusterPt] at hclos
-    exact hclos
-  have hlim₁ : Tendsto f₁ (𝓝[Ico c d] d) (𝓝 (f₁ d)) :=
-    hf₁d.tendsto.mono_left inf_le_left
-  have hlim₂ : Tendsto f₂ (𝓝[Ico c d] d) (𝓝 (f₂ d)) :=
-    hf₂d.tendsto.mono_left inf_le_left
-  have heqGram : EqOn f₁ f₂ (Ico c d) := by
-    intro t ht
-    simp only [f₁, f₂]
-    rw [heq t ht]
-  have hlim₁' : Tendsto f₁ (𝓝[Ico c d] d) (𝓝 (f₂ d)) :=
-    hlim₂.congr' (heqGram.eventuallyEq_of_mem self_mem_nhdsWithin).symm
-  exact tendsto_nhds_unique hlim₁ hlim₁'
 
 theorem chartDeTurckRicci_eq_on_right_of_eq_at
     (g₁ g₂ : ℝ → SmoothRiemannianMetric I M) {a b c : ℝ} (hab : a < b)
@@ -257,7 +159,7 @@ theorem chartDeTurckRicci_eq_on_Ico_of_eq_at
     rcases eq_or_lt_of_le hdIcc.1 with hdc | hcd
     · rw [← hdc]
       exact hagree
-    · apply metric_eq_leftLim (I := I) (M := M) g₁ g₂
+    · apply DifferentialGeometry.Geometry.Metric.eq_of_continuousOn_chartGram_of_eqOn_Ico (I := I) (M := M) g₁ g₂
         (⟨lt_trans hc.1 hcd, lt_of_le_of_lt hdIcc.2 ht.2⟩ : d ∈ Ioo a b)
         hcd hcont₁ hcont₂ heqBelow
   have hdS : d ∈ S := by

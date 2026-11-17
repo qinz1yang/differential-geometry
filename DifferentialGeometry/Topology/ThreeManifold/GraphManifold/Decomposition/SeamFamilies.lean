@@ -17,14 +17,6 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-theorem exists_open_separation_of_pairwise_disjoint_compact {X : Type*} [TopologicalSpace X]
-    [T2Space X] {ι : Type*} [Finite ι] (K : ι → Set X) (hK : ∀ k, IsCompact (K k))
-    (hd : Pairwise fun k l => Disjoint (K k) (K l)) :
-    ∃ N : ι → Set X, (∀ k, IsOpen (N k)) ∧ (∀ k, K k ⊆ N k) ∧
-      Pairwise fun k l => Disjoint (N k) (N l) :=
-  DifferentialGeometry.Topology.Compactness.exists_open_supersets_preserving_disjointness K hK (fun k l => k ≠ l)
-    (fun _ _ h => hd h)
-
 def portAvoidingSet {W : CompactCarrier.{u}} {n : ℕ} (E : BoundaryTori W n) : Set W.Carrier :=
   ⋂ i, (closure (E.collar i).target)ᶜ
 
@@ -92,7 +84,10 @@ theorem exists_seamFamilies_of_regular_levels (W : CompactCarrier.{u}) {m m' : �
     · exact hcross k l
     · exact (hcross l j).symm
     · exact hdisj' fun h => hab (congrArg Sum.inr h)
-  obtain ⟨N, hNo, hKN, hNd⟩ := exists_open_separation_of_pairwise_disjoint_compact K hK hKd
+  obtain ⟨N, hNo, hKN, hNd0⟩ :=
+    DifferentialGeometry.Topology.Compactness.exists_open_supersets_preserving_disjointness
+      K hK (fun a b => a ≠ b) (fun _ _ h => hKd h)
+  have hNd : Pairwise fun a b => Disjoint (N a) (N b) := fun a b h => hNd0 a b h
   let P := portAvoidingSet E
   have hP := isOpen_portAvoidingSet E
   have ht : ∀ k, ∃ (δ : ℝ) (_ : 0 < δ) (S : TorusSeam W),

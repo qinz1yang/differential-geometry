@@ -16,23 +16,13 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 
 variable {H : Type*} [TopologicalSpace H] [T2Space H] {N : ℕ} {pc : Fin N → Set H}
 
-theorem isClosed_otherPieces (hcpt : ∀ i, IsCompact (pc i)) (i : Fin N) :
-    IsClosed (⋃ j ∈ ({i}ᶜ : Set (Fin N)), pc j) :=
-  (Set.toFinite _).isClosed_biUnion fun j _ => (hcpt j).isClosed
-
-theorem connectedComponentIn_arcPiece (hcpt : ∀ i, IsCompact (pc i))
-    (hpre : ∀ i, IsPreconnected (pc i)) (hdisj : Pairwise fun i j => Disjoint (pc i) (pc j))
-    {i : Fin N} {x : H} (hx : x ∈ pc i) : connectedComponentIn (⋃ j, pc j) x = pc i := by
-  exact DifferentialGeometry.Topology.connectedComponentIn_iUnion_of_isCompact_isPreconnected
-    hcpt hpre hdisj hx
-
 def arcPieceComponentEquiv (hcpt : ∀ i, IsCompact (pc i))
     (hpre : ∀ i, IsPreconnected (pc i)) (hne : ∀ i, (pc i).Nonempty)
     (hdisj : Pairwise fun i j => Disjoint (pc i) (pc j)) :
     Fin N ≃ Component (⋃ j, pc j) :=
   Equiv.ofBijective
     (fun i => ⟨pc i, (hne i).some, mem_iUnion.mpr ⟨i, (hne i).some_mem⟩,
-      (connectedComponentIn_arcPiece hcpt hpre hdisj (hne i).some_mem).symm⟩)
+      (DifferentialGeometry.Topology.connectedComponentIn_iUnion_of_isCompact_isPreconnected hcpt hpre hdisj (hne i).some_mem).symm⟩)
     ⟨fun i i' h => by
       by_contra hne'
       have h' : pc i = pc i' := congrArg Subtype.val h
@@ -43,7 +33,7 @@ def arcPieceComponentEquiv (hcpt : ∀ i, IsCompact (pc i))
     fun C => by
       obtain ⟨C, x, hx, rfl⟩ := C
       obtain ⟨i, hi⟩ := mem_iUnion.mp hx
-      exact ⟨i, Subtype.ext (connectedComponentIn_arcPiece hcpt hpre hdisj hi).symm⟩⟩
+      exact ⟨i, Subtype.ext (DifferentialGeometry.Topology.connectedComponentIn_iUnion_of_isCompact_isPreconnected hcpt hpre hdisj hi).symm⟩⟩
 
 theorem arcPieceComponentEquiv_val (hcpt : ∀ i, IsCompact (pc i))
     (hpre : ∀ i, IsPreconnected (pc i)) (hne : ∀ i, (pc i).Nonempty)
